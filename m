@@ -1,97 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795904643;
-	b=KCiKqQfvYYiVcQuRbQpccWO0eHlH6atSaKK9z2s2znzcEALkrAj7laeGvAOs2MOAKbHe
-	 4thQmxp3gKMyMSxHOCE2+LEQtt9SjljmwdLho8IMBBiu8bQy32+wzhuT29FfGp+wuE3UH
-	 gKO3vF0PXOR6GkWKwX7vQA85vYfs/B6O314Qiy0aa2y+bNxxEuBym7Rlem/zBrLC0JbhH
-	 AzfJP+yPow0AddZBgZVj+AqG649lLfqkT5pkhaoo2caMshnePK1Fx1Pg9ENLgTyKCe/y9
-	 fqo5+AvMBCORvhQEhbDclknEOnsSu+PgotkyTsnc366fhVJ58m1kUP076K5qZlNyIVw==
+	t=1795904782;
+	b=OjwUTgPaD9oZsW9g8qUZ9gZN/JkTNsQG3eHoLSMcC0GOVzsrqr2buP6flzrCd/UjPo7U
+	 PD/hJEDFuo48xvTbNZysg3P40ZABcG8iQsRjBzRhxn4+H229GW1zbMM+4WvB+cAGO7nAh
+	 Li919MfeYAZKKfjkQsvaxLB2J5HBaz0rveqFQAbyNjNcs4gSscyxwXUZzHOXihvY9RWiT
+	 hwzvywk+Bmm/uzeti+GMBZiCK21awQNBvWCfBzI3xecmJuImXCO7niGOPtctOwV1+lgSi
+	 sUCq7h8ZBgAphJzl++cQ44HrMfW+98ZlbVlJkGoGmJx2pWopsSfKLk5nw0YIaQTBODQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795904643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795904782;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=f2Ysxn/8+LOmkSO9AmZKtuhypnBusmHGX6FIpHxjMwM=;
-	b=Fcn2SYQ8rcUNwX4O3YvHaN/gCXY94n1kIw1Y5oJwIhcnUWGjnFeZBPCiL9SkAZxuufKA
-	 JcWc75M0V8xlucBLEQFY0yBWi3pAdtghPnDhXRBjtRJH1mP2tvZnbw+vt2yjLI/A1zDT9
-	 IoUQ+nKWPhRuEV6FTjUXMwSIoQdOiifIUplor8sLDMTZbTqSfFVyf75HetDfOwvh4uAnT
-	 9tWooZn3URii0fc4dW+9I+eGQ/n/85nuthg6IMSUvo9zLxyArFLqS6iRdHiMqmxs4imOv
-	 mr67HpvJFlRWa1ZV0AWSpSP2bMIfmKXLTlsDPg5K82paNO89g2JUDnTLPCK1ry93zSQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=O6FbT7Nime5bVbnH7IhGl8EigJl0Oc8RyHcErtd4jp0=;
+	b=Sg36mtEMhxLiO8pNgzOr0iHbvFzPvQ8HjiYfKrLpg3DwH2NVZwjQpo3k24jPPgvR/uC/
+	 aVONoOOC5AxrXOqYbXDDBub+vvkEaRQhc0NGIa3BKffTUNKS/7+k1N/SJmNuMnvEVr/Bf
+	 tbykCHCxL5KM6kC04knsLa93shv/RncV+Ww4W00Dc1sS+xI+IYy6QXxIkUfvDUr5wqAMC
+	 QVLffzxQPiHCZgBRKZDKiaaWLkm9lPA0MMyjiwGeeeEaJp52fX+dPXWOf2G3iOMB2O6wU
+	 rM9l5BBo2zbFYYYG19S2ndlxNwaV/qbvQTpyTrlpkwLudfRBEC4GjZFgJ8PNVJBC/yg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDrbdcu0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a60ZmWIt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92149606A323
-	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 22:24:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92149606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890AF606A31C
+	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 22:26:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 890AF606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDrbdcu0
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb77a462c6so72683225e9.1
-        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 14:24:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795904641; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a60ZmWIt
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so7409910a12.1
+        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 14:26:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795904781; cv=none;
         d=google.com; s=arc-20260327;
-        b=py85wLcx/1MzJpkeMPCPczc9P7YmwV5p4KN8Hxnie3gtaHXBTAtwdsN9AhPatm5PIC
-         COLJyCAoE3la6CGxt77QJaZEGJwZ4Qaa1WXwxllsmyirGmb6ObpeoCZYtPZHlD9INv+M
-         oH0d6EpyGoO5tIZkJ/2pBoH6gTjvqoA+iY3GJ+Urrc9tN6QdzJAlq28jkpwvXDsc6KwF
-         BP8666rRJ2ba6g+/MzuLUPX+BI3aLoo9Os9ymLkF6fARhbq57a0pcYMMfw31vFzzHW/t
-         cS6zKsXMNc1dhb4iFLw+DV/xwIt7IPMrMa0N7DUPlXUbOf4buEdcMfzv1XmCp/YYUvcu
-         ZCDw==
+        b=WjYhhxY+sVLmmGJ1ec6+vKZzQ4NdB52+fOU9jSy8xeF0oOSFNFmfj3DN6L9q9wvUc/
+         E9bo80gEqSHCCp7JPNc0Vbxxww16tZ38pqT4+ydlxMB/KbmpKXiOg3rJQg7CRPLYtKg8
+         1h4jVwUsUfmEMAUVGdsdRO1vF2Wf3q3ryCmPZg+0HrllBfHwqdb5WY6UhGj+VZEWyowU
+         N7gSvTRj+md+Zz5YFdvCIQV7J6R7C5NXVzbVJO8erhqcjt3hok8/JzirmpqFigM1EY+6
+         ZWA+kpkSzxtaOeXCGAvRodYCo4ud7DAVXucJ6mI/bTI0SlKqVjx7xG2rZQ9NOrNNM9aU
+         KOpQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=f2Ysxn/8+LOmkSO9AmZKtuhypnBusmHGX6FIpHxjMwM=;
-        fh=RvEWwL4CdzthXqFPrJY1v5EhszSUJtREhzms1oh7XMQ=;
-        b=cmZ8lJAfZ5SF+9sVj7W0jo12FjKbpt1lruablhHaAIOpIPFtrRJd5PpcX0gV6DYDD+
-         +1kGrbmzlt2gJxJJAzCEEkRn7wxJ4vQ/MQpW4xCXGeO/fQOEA6B55Lwwz2tV1w9X2Jdq
-         mFeeAv9c2/HhMg7Y/obfEoG7VNY26WePw3rua1dzY4PjKWsWfCaJB+WmUXhugkutI2dL
-         I0pKXFO+ReABMlzULzipZF+oSGW7L4N+5azxoTb+290XOveZJW6v2KVdwhu+8krp7OrK
-         hQ4S2QWWvDVGEIuCMnh3lb5mTduf/9ciLdLhIwgd17ge+dA2mohjXcGQBH/fVY7e4qEb
-         VDDQ==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=O6FbT7Nime5bVbnH7IhGl8EigJl0Oc8RyHcErtd4jp0=;
+        fh=pYqbr7apA0cKMOxhGq3jsEeA+W+mM6+sL4BGSIFYMa8=;
+        b=s/qQQrr9D4T6spcRJ+/p+37RdrIJpuvhc3RQGGwJ4EBHg87ewswwLbdW4kgNR3sR2h
+         EIkE6QWCeyQvks5dk+SqxWXseirLtQ+/GO0jf7MvorN6N/FZSB8WGKF6r1tJf3GSDAL2
+         jHVJgoAwlW+78XG5bfCmvoh/5njjtPpUe56hnmCGZQgxWhenQWtf07bHntJcM73afmlA
+         VSM4dETaFQJ6PjDqj1bl26O6b6xZHiBXICrH4cmmSuunes4XjGU+8R88y6vBVNwzMjRK
+         +TVzwXgaum7iJX7cOOGiHtJztGTem8rIDNcL45iylU2QRwhamljPspCnM6S1CAhWjCyB
+         DlOQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795904641; x=1796509441; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=f2Ysxn/8+LOmkSO9AmZKtuhypnBusmHGX6FIpHxjMwM=;
-        b=IDrbdcu0oI7CAwNKCW3zn/Scy+lTmFYL5X0SZ4ubFcadpxNNzoqAnqJq0s1I8QNEfh
-         kmXAQPkHo3NBLlQKXoZY4Vl3hEHdkM6toIH3UvMibHRFbzPDp+VYmJAxTzz9cwP6dOeI
-         +kyh2l9MdYL/7TGYFauXBPqfKnBOolcsF+IAyZKcX6Jv7JX0w9YjX4zZiRySOUzD7gsh
-         S3BNfzsYllf3DZauzz7C4UFO61geeC9kil0Qcono6/+iJptQvDtncxeyuV9Nl1moG+vF
-         CewA5i/i0NPE36tjM3kePI8wjJDSKVfmlJfEnKu7z+XgMNpdUrvDFbI15miJHerJKyrV
-         wwGQ==
+        d=gmail.com; s=20260707; t=1795904781; x=1796509581; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=O6FbT7Nime5bVbnH7IhGl8EigJl0Oc8RyHcErtd4jp0=;
+        b=a60ZmWItglzAjOj5sDAPmvlsgOIOn9wNIf/MgXLB0jmPqiSby+J2HISkr6Er7hlIjg
+         AwAU7Rv4AbSL2+z3P4wFTz8nmoPF/JS3yRE0IAXNYvwzn0bQ09LLDI5a+uQgu7GHP48I
+         aIB6ommF3fCmaLXPj/bpf/r0zXB1/fI1Q1XQaUVfcTZTbWrNwm2/O23gCztuw4NYik+g
+         +FcVczO+K1s4de/Xr1B3ASQ74ciqKbn0Q+23AF/v/EafH9XE1OwA7ju0+P2UVUyLIelr
+         Cg8qCfGjLCgWivuMGjkFN0YnrWFhHPrmWPlh/+j0BA4hrTKZJe1yq0xAVjub4RNhW1r3
+         Bppw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795904641; x=1796509441;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1795904781; x=1796509581;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=f2Ysxn/8+LOmkSO9AmZKtuhypnBusmHGX6FIpHxjMwM=;
-        b=ejGOlpMfZ0giu3yWO4X/sRxYBIJNqQFhcHsqE+rp1Tb4mdDZOM95iz86FkKABeP2Bh
-         c9BOfDg0DCV2YVBBqQZKPZhRYxxHA0VCXOji5pcZP3xAakKc3cEnbxThrj38nrdrkIC/
-         QwUvE7YjS+Es3DS7MLBWDEIx5AL5zz4+f1IuqinDztTA6mqZGUw7YvXoI4RnsPcmMENT
-         XVVV5XAv7HupV3oWpuK26Kh0PjSg1RpNSjb/TwTdcPSXvVr8ixBUEx8/Uers7Kabki6R
-         UMhpB1rNttwF2TGLHufAjsocxvlIWpcqVcUZZYlLsT+cRQble6G0/KyHbkg4c7CsdQtz
-         4n0Q==
-X-Gm-Message-State: APuU4Z+6AYiNDXyNZTUjpArozgC8C1lR34ACbSSPcECTj+OqyVsNdyeI
-	PiUwHFM5wjCqnZXkUC72KDFzd4iarnwnRL32OUT2n4GduRRaKCV5B6DOmYNGswfOdO20sa4yFnq
-	ZV20dNE2IAhVOns5xHRzAUubgVsxAT4AIUA==
-X-Gm-Gg: AZFdTZfhjZGfMWpkoLmJ+voRQChuNHN2K84hDUjjWvk0KF3mN6yCASlZFemMlPPwg4o
-	nfIKVmV30clgQS7E9CQ/0W+Vq+4w1Qv9myHYtbt3xfFzxESTGqi/zAl0JFHNyizmk2yHYNXFtUt
-	VyVOXkhGwq2ivWEY183887A0012jh+ctmUYDfFIb8RbSwtfrRbYV/ldiozruNU6dciNH7SOXLtt
-	WSXt5gtqvycRqRjRG42IRHIh37Y/jqy+tIme+MsSacFmkuR1mql8H2RiY4qnOSq7gFOvujMlAzg
-	Pq8Xne4RBxEoBcsh5QCu1y/u6fqxlZwwMlWW0zAPM7zuOJePPB3i5B2zhUJlLdI6h4NSB6ZRI6B
-	TbFZo9+mQPoARnKLt0CKz7GpTljw+jOBzzQ==
-X-Received: by 2002:a05:600c:6749:b0:4bb:5d38:259f with SMTP id
- 5b1f17b1804b1-4bb8881099cmr558179515e9.12.1795904640797; Sat, 28 Nov 2026
- 14:24:00 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 28 Nov 2026 17:24:00 -0500
+        bh=O6FbT7Nime5bVbnH7IhGl8EigJl0Oc8RyHcErtd4jp0=;
+        b=qcyOssZ1oEOQSb+APqHaBEJOy3jm9xDQmZsHgWnXIeyM7jKZkYlhh4lRWSyWOlT67g
+         Wlj6tGJo4kWz1aGCXOqDOzQDEnDTJNi7a+XCF0ROsRAhsnzUcXKnbaR7wZ3lXuiBPq9C
+         EKQLb19+tEkKtOopREckGEShZ2IQBTxeIvk9T/29IRokF7LU3aEvisCedIYiO3t8qTFf
+         7oPMpdCw1uWXwNJ0wHnqWBb0muR25sUsEP9V0/6/xsHfGp0aMSIS4Jh1J2E0thsBXwDe
+         ya4bA8dOHO6xIdJWA4PjD8V5J68IzfKG7wVE0Ea1iy277y68kn6c4BN5wJ1ymUvNtuHc
+         R1Tw==
+X-Gm-Message-State: APuU4Z8yP+C8iNMxSj9daQvVnjCrKRP6BIVP2NKpvxrOYSg3Oa8ZNB1O
+	VkGLj6bI2L9p2iHSpBB1qbrBQyP4DlhapO6Nkfdu9fHWynPNTMLbNcMiT/+50JtfPOAe4pvP/BE
+	vceBqTXDKhD7UjTL7psnOCs3aorpPDOPrCoy6piY=
+X-Gm-Gg: AZFdTZf+B+gJcrH1z0zuzDpBIW+nPCAM56qYI7O/noVwfFrnMy0habw+ENRbVThnRGR
+	IA2Wi22uiQy/euVfgyRa5xVeZO4AYvNTlsuD/cGOkR7L8Oe2u0STuqRbpPColPPBWGnYbXaTDb/
+	5zLUIXxNZM1AZAMWt6dD+THZ4KJRsOtudK7B5XcmkC9PW0JTG2ChcI/6DDetYIto0bPPkRcSdIj
+	iSmc+q3mIOKX2BU/VCLuKSzbf9lTQrPTrEEJL5kC+n14nr3igVY7Wwjn/K+4gyRK7hTIVmarPrG
+	ITeZHc5XjKxiNs73l8xdulfXQgX9XCpvLu4wcJMMlT2rG/OA95r5l9Ph6PM/mOVRwRWHXDdo+jR
+	g+sG69rf7/ydk/OeYd7LsLcmjJn/Sl8nppGxnmtS211MVyXeI9nHNVaOgI5is9jLUg4SAOA==
+X-Received: by 2002:a05:6402:90d:b0:6ba:6f74:981f with SMTP id
+ 4fb4d7f45d1cf-6ba6f749c2cmr17326260a12.15.1795904780652; Sat, 28 Nov 2026
+ 14:26:20 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,26 +103,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Josh Yorko <joshua.yorko@gmail.com>
-Date: Sat, 28 Nov 2026 17:24:00 -0500
-X-Gm-Features: Aa3M54rSnkJHHvwTMAL1LcTExlRArkgzexCdNNxJsYiemu-cetKasFpxnSCwyfI
-Message-ID: <CAE3f5j2600y76AyOVvCCHC1FbsSGDkF+JRDYpaPj2R0vO6hoLQ@mail.gmail.com>
-Subject: [stable request] btrfs: fix the fsverity callback where unexpected
- range is verified
-To: stable@vger.kernel.org
+References: <20261125143849.205329330@linuxfoundation.org> <20261125143856.607580328@linuxfoundation.org>
+ <0f55c0e8-f7b1-4707-ad8e-654b176f34ad@oracle.com>
+In-Reply-To: <0f55c0e8-f7b1-4707-ad8e-654b176f34ad@oracle.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sat, 28 Nov 2026 23:26:08 +0100
+X-Gm-Features: Aa3M54pomBX6sT0UndE5hF3qGu43BclCCfe4DLd6xx39DCFbCQlkTAqBaXCZpmg
+Message-ID: <CAOQ4uxhOsNBBKOwqWis7ykvC=ARZ7x-D6RVuCaa97CBWzpW9+w@mail.gmail.com>
+Subject: Re: [PATCH 6.12 320/816] ovl: allow idmapping overlay mounts
+To: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev, 
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Please consider upstream commit
-254e15591ee4590064e0c55285cdcb4f4519133c (btrfs: fix the fsverity
-callback where unexpected range is verified) for 7.3.y.
+On Sat, Nov 28, 2026 at 6:30=E2=80=AFPM Harshit Mogalapalli
+<harshit.m.mogalapalli@oracle.com> wrote:
+>
+> Hi Greg/Sasha,
+>
+> On 25/11/26 8:01 pm, Greg Kroah-Hartman wrote:
+> > 6.12-stable review patch.  If anyone has any objections, please let me =
+know.
+> >
+> > ------------------
+> >
+> > From: Christian Brauner <brauner@kernel.org>
+> >
+> > [ Upstream commit adedb6a00a1e4c77b1de9ea1f63b5008ad0c21f5 ]
+> >
+> > Now that every overlay inode operation honors the overlay mount idmap,
+> > allow the merged overlay mount itself to be idmapped by setting
+> > FS_ALLOW_IDMAP on ovl_fs_type.  mount_setattr(MOUNT_ATTR_IDMAP) can
+> > then apply an idmapping to an overlay mount, exposing the merged tree
+> > under a different ownership view.
+> >
+> > The composition is clean because overlayfs already normalizes every
+> > underlying id through the relevant layer idmap when it copies
+> > attributes into the overlay inode (ovl_copyattr()); the overlay inode's
+> > i_{u,g}id are thus "overlay-final" ids.  The overlay mount idmap
+> > composes on top of that pivot: it is applied to (getattr) and removed
+> > from (setattr, create) those ids at the overlay-inode boundary -
+> > permission, getattr, setattr, ACL owner checks and inode_init_owner() -
+> > while the underlying layers keep being accessed with the mounter's
+> > credentials through their own, possibly idmapped, mounts.  The mount
+> > idmap therefore only changes how the caller sees the overlay inode and
+> > never widens the mounter's access to the layers.
+> >
+> > This is deliberately the final code patch of the series: only once
+> > every operation honors the mount idmap is it safe to make overlay
+> > mounts idmappable.
+> >
+> > Link: https://patch.msgid.link/20260615-work-idmapped-overlayfs-v1-6-73=
+81632aa402@kernel.org
+> > Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+> > Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> > Stable-dep-of: cb6c084182d4 ("ovl: release the upperdir/workdir in-use =
+locks before the umount sync")
+> > Signed-off-by: Sasha Levin <sashal@kernel.org>
+> > ---
+> >   fs/overlayfs/super.c | 2 +-
+> >   1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+> > index b0cf671b4200d..6a9db5b742598 100644
+> > --- a/fs/overlayfs/super.c
+> > +++ b/fs/overlayfs/super.c
+> > @@ -1491,7 +1491,7 @@ struct file_system_type ovl_fs_type =3D {
+> >       .name                   =3D "overlay",
+> >       .init_fs_context        =3D ovl_init_fs_context,
+> >       .parameters             =3D ovl_parameter_spec,
+> > -     .fs_flags               =3D FS_USERNS_MOUNT,
+> > +     .fs_flags               =3D FS_USERNS_MOUNT | FS_ALLOW_IDMAP,
+> >       .kill_sb                =3D kill_anon_super,
+>
+> I ran an AI-assisted backport review, and the finding looks correct to me=
+.
+>
+> In 6.12.120-rc2, this backport commit adds FS_ALLOW_IDMAP while
+> OverlayFS inode operations still ignore the overlay mount's mapping.
+>
+>
+> In fs/overlayfs/inode.c, ovl_permission() retains:
+>
+>      err =3D generic_permission(&nop_mnt_idmap, inode, mask);
+>
+> Upstream adedb6a00a1e uses the caller mount mapping:
+>
+>      err =3D generic_permission(idmap, inode, mask);
+>
+> Previously the VFS rejected idmapped OverlayFS mounts. They now pass the
+> gate but can grant owner permissions to the raw rather than mapped
+> owner. The mounter's underlying-layer check does not replace this caller
+> check.
+>
+> Please drop this standalone enablement from 6.12.y. Taking this
+> prerequisite commit to 6.12.y 21b9aa3b8025 ("ovl: handle idmapped mounts
+> in ovl_permission()") is insufficient; So lets drop this maybe ?
+>
 
-On Bluefin Dakota with kernel 7.3.1, I see false fs-verity FILE
-CORRUPTED! warnings; the affected OS objects pass independent
-cryptographic checks. The fix limits verification to the range
-actually read.
+Oh wow! Thank you Harshit.
 
-Report: https://github.com/projectbluefin/dakota/issues/1832
-Upstream: https://git.kernel.org/linus/254e15591ee4590064e0c55285cdcb4f4519133c
+Greg, Sasha,
+
+Please adjust your bots/prompts to never pull something like this again.
+
+Backport an fs_flags change commit as Stable-dep
+This is seriously wrong and needs to be black listed.
+
+Not to mention that the so-called dependency is a trivial context diff
+that today's bot can easily deal with.
 
 Thanks,
-Josh Yorko
+Amir.
