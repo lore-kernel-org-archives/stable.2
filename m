@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795878924;
-	b=md8rnzms/pCeWh5bVAVlHWc3qHTh1O2CqJdEjIdd1ta+hCHYrT/KL0eE2Ue9Hm5gCKZs
-	 u3ehnf0FJ1N8tMFfzOHG6RAFdH62l5ym1g0gYuNe22UJMo5eltPSGQN9yX6NSjcpQFJjI
-	 zVD2GA0MQ1Bm6gLYLNeP+qDXkVZivvCMzxOUdJPEA136gRN+g7iZ+paTmUxRReycX7PZV
-	 ADvwx2lESQyGrqZayV6znz9JriPOwGMjbeZGPCIGIIcujxYP+ij4rjM8Atu9GT84aagqm
-	 sMzRwkZu9tH1PzKLkbN2xs6nPx2iP1jiyAPBDj190bD7Hlz6bGIaazX24CzIBxIoJaw==
+	t=1795880348;
+	b=ZqZy5BDEWo/fX9VLyJ6uTYfiVnMuNIGN6BBvq3bCE35w0ApCDVlPzEwREJ6QRYdl+URB
+	 e3Bo+2BP0wTaJsYHAanvEOAtosb0LCSD2jGqsF/jD2F0/4aUvh+6mEbgSaIZ1iEmluZAF
+	 ey7/P8Ez1jCIec/B1piSgvQC4utgvcEYy/md5w9D1za0Bj3+8qNSLC37BMBAR5xXy7Jux
+	 DpXN34MWUwshCCAIjvfNgtglK16z4Trvq8+ZB+g/do50ez6QpooZ1xxahjXWXDKcOzr0v
+	 J7wmW+nmJUC1dHBDIhLNi5nrD+7AJPq9huJf/L2HX8SLStzxIkf5DdPnKJ1r4YljpTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795878924;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=RMwrcgS+wttATcFdx3zdl218asDjD1J1a7yELE9y27Y=;
-	b=PNFP2mZaFI9NkwlfJ8B1SGmq52rmdC4373YOi4ZFURS1IuoytRHXbkb/0jAchOb/vUvJ
-	 8Ie/VV/XPagW8mveGgskv4TtvItWIKx/q2ivhvTwNmh2RM6Tt9wYNSDF278jJY6gDvnHC
-	 ymwuAFHDgc1zfQUvqylU0Pv8X9NOV5uYXtEaD6uevvC/PCw7wc/ndAjCeMtVxJ+G54MCn
-	 6GlZr2hzyBjdSjfFCLZ98jhqlK10S2XRZRyM9ymPSBz46psHwfdVqb8DFBIWAn5tvSaHW
-	 xzEBHsYNdCOARr/MFf3DaEwCmiPKHdD/HtkZ3MK0JcpLdabozIQWA/b7ZTdCnmVMKWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795880348;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Fmy4rzhXADrFx5343JuQbx0N6B9LmQdVdPfeQBW7Weo=;
+	b=vvxXB8Gn2u0ugDPyUuDyf7bp9aS1I8pyINMxFcv9qyiHEUjZKg4LRaPajuq24UbyIbYT
+	 lcWy2l0xnd+e6ZhWvPdAiRjNiwwTEtk8GRfgDjAubZRoSqNV1a+7hDeaMqBgRsYJgAIE9
+	 aQ+r7HajaRRRv4o0M+Y6rAR2mnPhVcObqYYMXHSh70MPsNsTMWwW5qS0keQm+1NJSPQRs
+	 LkoFCPzvPNLUgwXJGl72IQqALYLAP0nju78BqrET/MYua0gINV50lLVKVFvmpj749UAr3
+	 Esisrd27cxOjZFoCx2w6RQ3UsqjcEtQboSbXRdLCu9OXlKufDREl6nLCqJqO3lbETpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="fThXE/kT";
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4HLycHz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 894CD606A31C;
-	Sat, 28 Nov 2026 15:15:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 894CD606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB0E4606A31C;
+	Sat, 28 Nov 2026 15:39:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=fThXE/kT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=RMwrcgS+wttATcFdx3zdl218asDjD1J1a7yELE9y27Y=;
-	b=fThXE/kTU1xGc2NNHoU4LAl1QiHMuxSJ2TCflVDqhOOC7zGFTi5GfI9CQcjsk3
-	jFTLrApWgkGpSySqEC9LPW6Vtsmd+I1qVwUBEOdfAizFuJRxb6OFg7ahW2V5x5+c
-	URJH+trDW21RetSdcobATd7HcvBjiF2Qg9jiLGKtWq/Yw=
-Received: from linux-media-submit.eml (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDXf6Dm7wprCW4xLA--.17027S2;
-	Sat, 28 Nov 2026 23:14:46 +0800 (CST)
-From: Sun Xiaoyi <sunxiaoyinjust@163.com>
-To: linux-media@vger.kernel.org
-Cc: Michael Riesch <michael.riesch@collabora.com>,
-    Gerald Loacker <gerald.loacker@wolfvision.net>,
-    Sakari Ailus <sakari.ailus@linux.intel.com>,
-    Mauro Carvalho Chehab <mchehab@kernel.org>,
-    stable@vger.kernel.org
-Subject: [PATCH] media: i2c: imx415: Report the supported frame size in set_fmt
-Date: Sat, 28 Nov 2026 23:13:01 +0800
-Message-ID: <20261128151301.e2e2826046a249b1-1-sunxiaoyinjust@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4HLycHz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9B5E1F00897;
+	Sat, 28 Nov 2026 15:39:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795880348;
+	bh=Fmy4rzhXADrFx5343JuQbx0N6B9LmQdVdPfeQBW7Weo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=T4HLycHz+E9dYAD4kDKrJ99qUUlZbBlt7F9Lbcasa8pC0wGPZK5AT0diEyk+6EBdN
+	 Ue9nMuYqHfpQmNxpCciq+fzgh2FFENBLixHsR6MErCpQYmH/oJeHcemsGbsdXlwT4K
+	 ZxfHICQTe2OedD+rSr4JWtdm0l+BO4a3OHyfpFtnprH29vJ7Qj3QMM1NmXyhDyspOL
+	 MQ1hIw+pqxbQb93tvnjy6I2zREhw7tXMcb6DUSoOiBPXm+x38BfVnCUDNxpL2e0unE
+	 5/aB8cjX9uCgrpNvrqQe+YVLPjK/yOXMiRBmEXsl52dxY3hG8xgzVwKoctKNJCSrDe
+	 GjypCfOIPO+Ng==
+Subject:
+ Re: [PATCH v3 1/3] net: atlantic: AQC113: Ensure L2 filter count is valid
+From: netdev-bot+sashiko@kernel.org
+To: j@jannau.net
+Cc: sukhdeeps@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Sat, 28 Nov 2026 15:39:07 +0000
+Message-ID: <179588034739.3135.6933254779227340437@kernel.org>
+In-Reply-To: <20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-1-b5efbc124dcc@jannau.net>
+References: <20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-1-b5efbc124dcc@jannau.net>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,57 +63,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:_____wDXf6Dm7wprCW4xLA--.17027S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJr1kCFyUGFWxKFyxWw48WFg_yoW8ZrWfpa
-	yfArn0kr95XF48XF1DA3yjyas5Gwn5ArZFgrW3Aw18u3y5CFyjyr1UK34DZF4qkryrXr1Y
-	gFW5Jr97ZFWq9rJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jYdgAUUUUU=
-X-CM-SenderInfo: xvxq5xpdr1x0hmxv3qqrwthudrp/xtbC7waS1GsK7+bVbwAA39
 
-The IMX415 driver enumerates a single frame size of 3864x2192 on its
-source pad. However, imx415_set_format() copies the requested width and
-height into the pad state. A request for 641x481 therefore succeeds,
-and a subsequent G_FMT reports 641x481 for either TRY or ACTIVE.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Use the same pixel array dimensions as imx415_enum_frame_size() when
-setting the pad format. This keeps the negotiated size consistent with
-the only size the driver advertises.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-For the test on my RK3568 board, I chose to compare the same eight
-requests on the IMX415 source pad before and after the fix. The sensor
-wiring and power configuration stayed the same.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Before the fix, TRY and ACTIVE both returned the requested dimensions
-for all six requests with non-native sizes. With the fix, all eight
-requests returned 3864x2192 with MEDIA_BUS_FMT_SGBRG10_1X10 in both
-states.
-G_FMT on two independently opened file handles confirmed the result.
-Testing covered format negotiation only. No frames were captured.
+- [Medium] In hw_atl2_utils_get_filter_caps()
+  (drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c,…
 
-Fixes: 14cd15e7a1e2 ("media: i2c: add imx415 cmos image sensor driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sun Xiaoyi <sunxiaoyinjust@163.com>
----
- drivers/media/i2c/imx415.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+--
 
-diff --git a/drivers/media/i2c/imx415.c b/drivers/media/i2c/imx415.c
-index 7bb27bdf1446..31527794f846 100644
---- a/drivers/media/i2c/imx415.c
-+++ b/drivers/media/i2c/imx415.c
-@@ -1029,8 +1029,8 @@ static int imx415_set_format(struct v4l2_subdev *sd,
- 
- 	format = v4l2_subdev_state_get_format(state, fmt->pad);
- 
--	format->width = fmt->format.width;
--	format->height = fmt->format.height;
-+	format->width = IMX415_PIXEL_ARRAY_WIDTH;
-+	format->height = IMX415_PIXEL_ARRAY_HEIGHT;
- 	format->code = MEDIA_BUS_FMT_SGBRG10_1X10;
- 	format->field = V4L2_FIELD_NONE;
- 	format->colorspace = V4L2_COLORSPACE_RAW;
+net: atlantic: AQC113: Ensure L2 filter count is valid
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+This commit checks the firmware-provided l2_filter_count in
+hw_atl2_utils_get_filter_caps(). If the value is outside [1, HW_ATL2_MAC_MAX],
+the count is recomputed from the already validated l2_filters_base_index.
 
+> diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c
+> index dc9b2ef4640b1..9ad5bbb11bdf8 100644
+> --- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c
+> +++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c
+> @@ -629,6 +629,8 @@ int hw_atl2_utils_get_filter_caps(struct aq_hw_s *self)
+>  	if (priv->l2_filters_base_index >= HW_ATL2_MAC_MAX)
+>  		priv->l2_filters_base_index = HW_ATL2_MAC_UC;
+>  	priv->l2_filter_count = filter_caps.l2_filter_count;
+> +	if (priv->l2_filter_count < 1 || priv->l2_filter_count > HW_ATL2_MAC_MAX)
+> +		priv->l2_filter_count = HW_ATL2_MAC_MAX - priv->l2_filters_base_index;
+
+[Severity: Medium]
+Should the upper bound here be HW_ATL2_MAC_MAX - l2_filters_base_index
+instead of HW_ATL2_MAC_MAX?
+
+The fallback treats the count as the number of slots from the base to the
+end of the 38-entry table. The accept condition does not apply that bound,
+so a count that does not fit after the base still gets through.
+
+For example, base = 30 passes the base check (it is below 38), and
+count = 38 passes the new check.
+
+Later patches in this series use l2_filter_count as the bound for
+multicast programming:
+
+hw_atl2_get_multicast_address_max():
+	return min_t(unsigned int, priv->l2_filter_count - 1,
+		     AQ_HW_MULTICAST_ADDRESS_MAX);
+
+hw_atl2_hw_multicast_list_set():
+	if (count > (priv->l2_filter_count - 1)) {
+
+With base = 30 and count = 38, this advertises 32 multicast slots. The
+loop then writes slots base_location + i, which is 31..62.
+
+The register addresses are linear in the slot index:
+
+	#define HW_ATL_RPFL2UC_DAFLSW_ADR(filter) (0x00005110 + (filter) * 0x8)
+
+Slots 38..62 would land on MMIO 0x5240..0x5304, which is past the L2
+unicast filter block. Can this misprogram unrelated RPF registers?
+
+In the final series, hw_atl2_hw_packet_filter_set() clamps with
+min(HW_ATL2_MAC_MAX - base_location, l2_filter_count - 1). The multicast
+paths above use the raw l2_filter_count without that clamp.
+
+Something like this would give every consumer the same window:
+
+	if (count < 1 || count > HW_ATL2_MAC_MAX - base)
+
+The Apple firmware reports base = 9 and count = 29, which is consistent. So
+this only applies to firmware that reports a mismatched base/count pair.
+
+>  	priv->etype_filter_base_index = filter_caps.ethertype_filter_base_index;
+>  	priv->etype_filter_count = filter_caps.ethertype_filter_count;
+>  	priv->etype_filter_tag_top =
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-0-b5efbc124dcc%40jannau.net
