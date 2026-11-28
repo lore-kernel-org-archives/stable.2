@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795877474;
-	b=DD224q+A5A4HPg2M4J+nIagm0e/YMCjXBw5Za8p23TDX+yI1DZudjUAcJTM1ppm2p9mD
-	 lr+ASuCLU+hmiNtitcUPdfXsA/7QfMPrUbU/U/eBSDfZp61/RIPJyT+CmvfC79isYTaZ0
-	 lwFmC9/L0FD05lvUpQuFdKjI2lvjIJeVcdcnKpxOFa3oetB1azmN4NYiYewObPvctWQDq
-	 wmGTYo+YSvdmQwxwgY83AH59ZfyPvIPktz4+PBKX9gWTjJ4yk7iEpypj6A1EwCQ6CvQ+t
-	 qBxRYjpM7CY8OBwkiJNOiamExhMSEifqINDCoI8Tw4XYSQ7E6gQhZgUECalwIMB2FTA==
+	t=1795877789;
+	b=zef+koAev+ggY0J7YuM0G5b1B7aJTj8OBpATXHP5UYk2zITKNW9N6Pdd8iBZRn/ZxroP
+	 6osS+uLlVfsFQUbnmuyc9dt488R6NJUH6sUJgs1P6IHpViBz9mFAS0kdlieKuDGeqU7/p
+	 GphrAsCj6DLW/CneOMm9/E4zG9/ri8MxTtDMu8xMHCamgzB45CaRv+q1Wdc4e6mxkwKtu
+	 3yb8z0jdXaMgfrZOfOS+6HYiMPGP5ojpC9L0W/xcyud0Vbo5insOdg0DxrC8RrUfHDLy4
+	 dljQbwD/z5h5sDGsPg0qmcqSyMvMeYA4gPY2vb/PseuXPp2OtkmHwh9/r8k/IaocYJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795877474;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=F7AAOkPtKyHl14n/1pUH45zuu9Y3FehYVFQHOAjNISw=;
-	b=cn3TjV8IdNRq/6OluaLuPck3l88u5jJ+XanMPbyOWXIjEbBbPYjLzsahZrH8gKdQ3FqB
-	 TnmPJ7yTwWR6egtjEMWtWZXdRoW0T4M2swOqqbw2tsLwcmfoYtvuhJqWkrR7uZnRsZu2D
-	 1PxKULpmUM0vNgav/OBLuHFOJ1VZsFHEJUTiE7V1JPg70LbcCCpvgonM00Q73YoEQHdSq
-	 fd1KXfElrVPuDBdb2LGfiIj2NCW/qnCAwFst2tI0UBGmw4HXs5Bt1nCSwWorv8UDzM9Fk
-	 wATgJ+10ICFQOkfH2qcqmi6G4XzNMhkPx3iX5LPOUjTf3Yd8f1bMHkggzBLTgjlQHaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795877789;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=IZuKv3u+So4Yz6dZtGkBuRY1y8Boh0X5Sfzui0rZHgk=;
+	b=Zy0xvSkNX8RMq4jVdL7Nx2fyyPnK1gIJfuMb26MJI462vzhcHtEsKAy6b2f2G/DLNHIs
+	 GqMUB8j1TFx+v38E02x9W63m2psH9fgI669VwIxu+OqA5Hqsh7swKjAfh65/niqm0KuW2
+	 FufJFa3BdciAqyd6JhMLO3RKMhXlhMl443O6gOglKOzr+0C9yURP5xd0iM1bTN+gjWd0T
+	 fOHt4WPudtV1NUeJi4kCDS/ZJEUffDywmSGfAding8uPEuDJhB5MA6UL0iiS5Tm0fMKvF
+	 2yxXVZjiqymO4vtHnwrG2tYZVQOfJHH2VdgTU5O8yjGSTDq3+9aj8kfYqmaV+6cc/uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=GpgMYx+r;
-	arc=none smtp.remote-ip=115.124.28.197
-Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L+ry/bbx";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF0B606A31C;
-	Sat, 28 Nov 2026 14:51:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EF0B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD44606A31C;
+	Sat, 28 Nov 2026 14:56:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=GpgMYx+r
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1795877463; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=F7AAOkPtKyHl14n/1pUH45zuu9Y3FehYVFQHOAjNISw=;
-	b=GpgMYx+rb15Nv5SnKS22VATPK9TYRkQJRV8k0bgUbS6MXIpCoAoogKINh1pFUuQO/3cxsLuvgrffJ0Mg8mRrUTWxIA3Rlw9ubelBuYA7J+MKA5mt+zsn0zI8qRdMmKtw8u147Kvf8R9bYgycQarTvMofhltF+bsEQrOTtKbBq9s=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04448237|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0179192-0.00131583-0.980765;FP=12576371053077663860|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kCCZ-Vw_1795877462;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kCCZ-Vw_1795877462 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sat, 28 Nov 2026 22:51:03 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: herbert@gondor.apana.org.au,
-	davem@davemloft.net
-Cc: linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] crypto: scomp - Bound the single-page source scratch buffer
-Date: Sat, 28 Nov 2026 22:50:56 +0800
-Message-ID: <20261128145056.78807-1-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L+ry/bbx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12CE91F000C1;
+	Sat, 28 Nov 2026 14:56:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795877788;
+	bh=IZuKv3u+So4Yz6dZtGkBuRY1y8Boh0X5Sfzui0rZHgk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=L+ry/bbxCl7JgzkKM1xt8Btg4QDT7vIhzohr4AV864/O5sesRX/GEwM69T5FQZvap
+	 TCTq9JS1fSXsfZLaT2xWnHrIR0pn9I9Cs9xq9q4B1oUIpqn6H4jD1LqY5T5628oCF6
+	 m2BVwHFI6/pK5xNF1XxkWH49ypv6vgGSuz9fj3ceQBUBdoQwUVFBhvzrH/SrLq3Jh1
+	 JxxCp+f3s/4QBBC+/DldH4SCez/8XvZ0oUJiskFE58d4+HvXoZ/HkWXNGguvAYXc8r
+	 NcukTxbJA0tWHoQ2vfA735lAbx8NTW0h8oP1rg92i6hmU6XXWeXxSHr66mVpgDqtpI
+	 ApXwDXPK3PxIQ==
+Subject: Re: [PATCH ipsec] xfrm: iptfs: report the too big error to the
+ frame's own socket
+From: netdev-bot+sashiko@kernel.org
+To: rmustafin@cloudlinux.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, chopps@labn.net, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, sashiko-bot@kernel.org,
+ stable@vger.kernel.org
+Date: Sat, 28 Nov 2026 14:56:27 +0000
+Message-ID: <179587778754.3135.634434342885030903@kernel.org>
+In-Reply-To: <20261127142550.66326-1-rmustafin@cloudlinux.com>
+References: <20261127142550.66326-1-rmustafin@cloudlinux.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,90 +65,189 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-scomp_acomp_comp_decomp() linearises a non-trivial source scatterlist into
-a per-CPU scratch buffer that is exactly one page in size, because the buffer
-is allocated with alloc_pages_node(..., 0).  The destination side bails out
-with -ENOSYS on non-trivial SG lists, but the source side hands slen straight
-to memcpy_from_sglist() with no bound at all.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-When a request's source spans several SG entries whose total length exceeds
-PAGE_SIZE and the source cannot be mapped directly, memcpy_from_sglist()
-copies slen bytes into the one-page scratch buffer and writes past its end.
-This is an out-of-bounds write into the adjacent direct-mapped page: the
-overflow is silent, the compress returns success, and neighbouring kernel
-memory is corrupted.
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 1
 
-Reject scratch-path requests whose slen exceeds the buffer size with -EINVAL,
-and perform the check before taking the per-CPU scratch lock so a request we
-can never serve does not take that lock.  Commit 2d3553ecb4e3 shrank the source
-scratch to a single page and dropped the old SCOMP_SCRATCH_SIZE bound along
-with it; this restores a length check that matches the buffer actually
-allocated.  Only requests that genuinely need the scratch buffer are affected:
-a directly mappable source, however long, still bypasses the copy as before.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 2d3553ecb4e3 ("crypto: scomp - Remove support for some non-trivial SG lists")
-Cc: stable@vger.kernel.org
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
----
- Reproduction / validation (evidence, not part of the commit message):
- 
-   Env: v7.3-rc7 (d998a300b881), CONFIG_KASAN=y (generic),
-        QEMU 8.2.2 with KVM.  The scratch buffer is allocated directly from
-        the page allocator, which does not add a kmalloc-style
-        allocation-boundary redzone; generic KASAN therefore does not
-        necessarily detect this overflow.  In our reproduction no KASAN
-        reports were observed across runs, so the deterministic evidence is a
-        WARN_ON_ONCE(slen > PAGE_SIZE) probe plus a synthetic caller that
-        forces the scratch path (non-virt, multi-entry SG, slen > PAGE_SIZE),
-        which the real in-tree callers do not hit with an overflow on x86_64
-        (IPComp linearises skb->len > PAGE_SIZE into one directly-mappable
-        entry and bypasses the copy).
- 
-   Unpatched baseline (probe build):
-     WARNING: crypto/scompress.c:239 at scomp_acomp_comp_decomp+0x66b/0x7f0
-     F077PROBE slen=8192 PAGE_SIZE=4096 scratch=ff11000004c92000
-     F077TRIG compress ret=0 slen=8192      # overflow "succeeded", silent
-     (grep -c 'BUG: KASAN' = 0 -> no sanitizer report)
- 
-   Fixed (this patch), same synthetic trigger:
-     F077TRIG accept slen=4096 ret=0        # scratch path still served
-     F077TRIG reject slen=8192 ret=-22      # -EINVAL, checked before the lock
- crypto/scompress.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+- [High] The fix is incomplete.
+- [Low] The commit message says the new check works "as
+  xfrm4_tunnel_check_size() does".
 
-diff --git a/crypto/scompress.c b/crypto/scompress.c
-index de54227203ce..02438d8f1751 100644
---- a/crypto/scompress.c
-+++ b/crypto/scompress.c
-@@ -232,8 +232,16 @@ static int scomp_acomp_comp_decomp(struct acomp_req *req, int dir)
- 	struct crypto_acomp_stream *stream = crypto_acomp_lock_stream_bh(&crypto_scomp_alg(scomp)->streams);
- 
- 	if (!src_isvirt && !src) {
--		struct scomp_scratch *scratch = scomp_lock_scratch();
--		const u8 *src = scratch->src;
-+		struct scomp_scratch *scratch;
-+		const u8 *src;
-+
-+		if (slen > PAGE_SIZE) {
-+			ret = -EINVAL;
-+			goto out;
-+		}
-+
-+		scratch = scomp_lock_scratch();
-+		src = scratch->src;
- 
- 		memcpy_from_sglist(scratch->src, req->src, 0, slen);
- 
-@@ -252,6 +260,7 @@ static int scomp_acomp_comp_decomp(struct acomp_req *req, int dir)
- 		ret = crypto_scomp_decompress(scomp, src, slen,
- 					      dst, &dlen, stream->ctx);
- 
-+out:
- 	crypto_acomp_unlock_stream_bh(stream);
- 
- 	req->dlen = dlen;
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  iptfs_output_collect() takes spin_lock_bh(&x->lock)…
+
+--
+
+xfrm: iptfs: report the too big error to the frame's own socket
+
+This patch changes iptfs_is_too_big() to pick between xfrm_local_error()
+and an ICMP error using skb_to_full_sk(skb). Before, it used the sk
+argument passed to dst_output(). This fixes a NULL pointer dereference in
+xfrm_local_error() when vxlan forwards an oversized frame over an IP-TFS
+SA with dont-frag set.
+
+Closes: https://lore.kernel.org/all/179551712630.3135.52212996809224784@kernel.org/
+
+> Check the frame's own full socket instead, as xfrm4_tunnel_check_size()
+> does, so a forwarded frame gets the ICMP error. Drop the now unused sk
+> argument.
+
+[Severity: Low]
+Is the comparison to xfrm4_tunnel_check_size() accurate? That function
+checks:
+
+net/xfrm/xfrm_output.c:xfrm4_tunnel_check_size() {
+    ...
+		if (skb->sk && sk_fullsock(skb->sk))
+			xfrm_local_error(skb, mtu);
+		else
+			icmp_send(skb, ICMP_DEST_UNREACH,
+				  ICMP_FRAG_NEEDED, htonl(mtu));
+    ...
+}
+
+The skb_to_full_sk(skb) check used here is the one in
+xfrm6_tunnel_check_size(). The two checks behave differently for request
+sockets. sk_to_full_sk() maps a TCP_NEW_SYN_RECV socket to its listener,
+while sk_fullsock() returns false for it.
+
+So an oversized IPv4 SYN-ACK goes to xfrm_local_error() here, where
+xfrm4_tunnel_check_size() would call icmp_send(). That is harmless,
+because xfrm4_local_error() resolves skb_to_full_sk() itself. Still, the
+wording could be more precise.
+
+Also, the oops described only happens with an IPv6 outer header. For
+IPv4, xfrm_local_error()->xfrm4_local_error() found no full socket and
+returned without doing anything, so the old behaviour was a silent drop.
+With this patch those frames now get icmp_send(ICMP_FRAG_NEEDED).
+
+Could the commit message mention this change in IPv4 behaviour?
+
+> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+> index 76272b0a18296..8a5276c1c002e 100644
+> --- a/net/xfrm/xfrm_iptfs.c
+> +++ b/net/xfrm/xfrm_iptfs.c
+
+[ ... ]
+
+> @@ -1832,7 +1832,7 @@ static int iptfs_is_too_big(struct sock *sk, struct sk_buff *skb, u32 pmtu)
+>  	if (skb->dev)
+>  		XFRM_INC_STATS(dev_net(skb->dev), LINUX_MIB_XFRMOUTERROR);
+>  
+> -	if (sk)
+> +	if (skb_to_full_sk(skb))
+>  		xfrm_local_error(skb, pmtu);
+
+[Severity: High]
+This fixes the IP-TFS caller. Is the same NULL dereference still
+reachable through __xfrm6_output() when the SA is a plain IPv6
+tunnel-mode ESP SA rather than IP-TFS?
+
+__xfrm6_output() still checks the sk argument from dst_output():
+
+net/ipv6/xfrm6_output.c:__xfrm6_output() {
+    ...
+	} else if (!skb->ignore_df && toobig && sk) {
+		xfrm_local_error(skb, mtu);
+		kfree_skb(skb);
+		return -EMSGSIZE;
+	}
+    ...
+}
+
+For IPv6, xfrm_local_error() dereferences skb->sk without a NULL check:
+
+net/xfrm/xfrm_output.c:xfrm_local_error() {
+    ...
+	else if (skb->protocol == htons(ETH_P_IPV6) &&
+		 skb->sk->sk_family == AF_INET6)
+    ...
+}
+
+With routed vxlan over an IPv6 underlay, the path looks like this:
+
+ip6_forward()
+  vxlan_xmit_one()
+    skb_tunnel_check_pmtu(..., reply=false)   /* returns 0 */
+    skb_scrub_packet()                         /* ignore_df = 0 */
+    udp_tunnel6_xmit_skb(ndst, sock6->sk, skb, ...)
+      ip6tunnel_xmit()
+        ip6_local_out(net, sk, skb)  /* sk = vxlan sock, skb->sk NULL */
+          dst_output()
+            xfrm6_output()
+              __xfrm6_output()
+                xfrm_local_error()   /* skb->sk->sk_family */
+
+xfrm6_local_dontfrag(sk) is false, because vxlan never sets DONTFRAG.
+xfrm6_noneed_fragment() returns 0, because nexthdr is UDP. So the first
+forwarded frame larger than the xfrm dst MTU minus the vxlan headroom
+seems to hit the same oops. The only difference is that __xfrm6_output()
+crashes instead of iptfs_output_collect().
+
+The check in __xfrm6_output() came from commit 1620c88887b1 ("xfrm: Fix
+the usage of skb->sk").
+
+Since this is tagged for stable, could __xfrm6_output() also check
+skb_to_full_sk(skb)? Another option is to harden xfrm_local_error()
+itself, so it uses skb_to_full_sk() or bails out when skb->sk is NULL.
+xfrm4_local_error() and xfrm6_local_error() already do that internally.
+
+[ ... ]
+
+> @@ -1916,7 +1916,7 @@ static int iptfs_output_collect(struct net *net, struct sock *sk, struct sk_buff
+>  		/* If the user indicated no iptfs fragmenting check before
+>  		 * enqueue.
+>  		 */
+> -		if (xtfs->cfg.dont_frag && iptfs_is_too_big(sk, skb, pmtu)) {
+> +		if (xtfs->cfg.dont_frag && iptfs_is_too_big(skb, pmtu)) {
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can this deadlock on
+x->lock?
+
+iptfs_output_collect() holds spin_lock_bh(&x->lock) across the whole
+segment loop. iptfs_is_too_big() sends the ICMP error synchronously from
+inside that loop:
+
+iptfs_output_collect()
+  spin_lock_bh(&x->lock)
+  iptfs_is_too_big()
+    icmp_send() / icmpv6_send()
+      ip_push_pending_frames()->ip_send_skb()->ip_local_out()
+        dst_output()
+          iptfs_output_collect()   /* dst->output of an IP-TFS bundle */
+            spin_lock_bh(&x'->lock)
+
+xfrm_bundle_create() installs mode_cbs->output as dst->output. If the
+ICMP route back to the sender resolves to an IP-TFS SA, this function is
+entered again while x->lock is still held.
+
+If x' == x, the CPU spins on its own lock with BH disabled. One example is
+a forwarded flow that hairpins back through the same tunnel.
+
+With two IP-TFS dont-frag SAs in a hub-and-spoke setup, the lock order can
+invert. CPU0 forwards A->B and CPU1 forwards B->A, so they could
+deadlock on x_A->lock and x_B->lock.
+
+If the return SA is not IP-TFS, xfrm_output_one() takes a lock of the same
+lockdep class, which would produce a recursive locking report.
+
+This patch sends a few more frames to the ICMP branch: vxlan frames with
+skb->sk == NULL and frames owned by a TIME_WAIT socket. Most of the risk
+comes from the existing forwarded path.
+
+Would it be safer to send the ICMP or local error after spin_unlock_bh()?
+That could mean doing the too-big check before taking the lock, or
+collecting the rejected skbs and handling them after unlocking.
+
 -- 
-2.50.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127142550.66326-1-rmustafin%40cloudlinux.com
