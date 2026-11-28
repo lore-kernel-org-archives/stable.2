@@ -1,83 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=98.137.66.83
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795905411;
-	b=zH2cGAYEsWgUOEhYyIi5mCA/lwhjv0NMZ5BBSzfDew4Muuo8a4Hwelx+2odaKGgxFgjN
-	 FdLc9LRxmjRsij2fqoXUBWEvIasVet4Dy3mhFr4LkU0XgS/406bf0VFVb3BKSA20UIH5l
-	 KoLxLCrTOEz8rzfebO1hJlaZI6O3zmWtsOKrvePsKQhJzxp3JFnUX2Y6GEnFcmH3gi9yP
-	 SBwbrHQwHvA9qM+mHlDovFXm3d5o0J/YZzoQ0ja71j+4hxiZ7w2ZDfrMfD18HzCuv3EVU
-	 1ktOgQX81Ke4FZThEqtmxzwZHgQY6WiAHEL9KyMuPotq3SwaCpi6XPWzJ5gjnwZHCSw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795905411;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Date:From:To:Cc:Message-ID:References:Subject:
-	 MIME-Version:Content-Type:X-Mailer;
-	bh=53Md1q/y1X6rjx3FNK7Hnyo7fo5Y373r2njTS/a4BdU=;
-	b=tz0etjEInZn+6GmnPWYJtrSLj4yK4xRc5ZppALqtWVO9I3cW5IqcfOz7p97taANvAw2V
-	 HWtbH9E/kXhhRLWWJHX4xCl4gjp2WMw0T1mAB7STsm7L/ZRNmGtqFEKQPTnA2HdbDYT+h
-	 Zm/EfrhE2o06fKWXUOcP0r+H7KgIyelENUBVxDUXiPGmiaMkMczskP8BnXJBc/Lit17BX
-	 +hqcmgproBNYNzuRgSBrBoKrIVo6pwl7IK3y0y6OgbOcpE9aHhCjiVdOtoxRnCSPhsiV1
-	 FZTtMuNEibnJUuDU5QTMdtMoRgyUrqqiT8CPYQRL4kCbVXp7gjFEs3SeR9J7x2dCdsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yahoo.com;
-	spf=pass smtp.mailfrom=yahoo.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=GNugHDEZ;
-	arc=none smtp.remote-ip=98.137.66.83
-Received: from sonic321-20.consmr.mail.gq1.yahoo.com (sonic321-20.consmr.mail.gq1.yahoo.com [98.137.66.83])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795905599;
+	b=WAeURFoIa3gfHfo9/lEo/HE1POvH4iDiYU8+5VkMicbEnrmj+cCkaVdsGfE2fWkJElc/
+	 SEB8mo8xI0gcU9XUYiUILV3QdFGgaYwVf73Dvwv0egJClkvI6Buydu0VMCwYI263TW1CP
+	 EkYoyZcuCPX7wrDZUIlPnWc7dJxu8oI7eF7CGcxk/bfu4aXvUs1M9fIO4uANTQmJgTlem
+	 1LztuIp9f4jGFK0fYxZBKXoODqEPYKrB8U18zOHOmgCPutxfWQmokLfE4tRaw4+xGO7HE
+	 I1QNReZc2lNHMot3aQ3Eva7Hi4ItDp0af3Nc9P36k3SUgAexlMoldWV8pTWuDMsWbMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795905599;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=59Tqav9un/jTCe1snp/YHnq4pu4C/P/Sjkwqvl2opY4=;
+	b=5DQ69yqCtIBWa5nZCcFXVXq+Gdc2LJr15m2w4xtkmbqVhIa4KbHmGg8bAiirESapRTWy
+	 Y34JdXQMxVN+GojbYRlXGllng1O2hL6SGFryplBbF1upaomI+b0LuxIQXpxdUhOxSe5Dy
+	 wd9/g1aa7qeeDlDIz76wUBDFo88qXHd6kdzGPK3DlaKFhZ4OZk09CtKkJ2FpSGhYnP6S8
+	 yS6f0warUylMxMg9/K4UIhgUD0W081fPdXb2BqnuOadWC1M/iszzamWt1T/K/+RQmTGDC
+	 sMFQU2gwjOmBU0Yguq6jUQbxsrfMcGgeDKajyM0hzRfqbyUXpGWU/TROmqS0a3fRLwg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UPDfavsJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D0C606A31C
-	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 22:36:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69D0C606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15975606A321
+	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 22:39:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15975606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=GNugHDEZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795905410; bh=53Md1q/y1X6rjx3FNK7Hnyo7fo5Y373r2njTS/a4BdU=; h=Date:From:To:Cc:References:Subject:Content-Type:From:Subject:Reply-To:Content-Type; b=GNugHDEZ59XQVX6pJkv2cU2UjgoaqgHUxkfg8W1B5Ti213nSo9dSDS+l0IzYzW2i7KbqxZNx+nlFd0UczqvPsY0a8nRixnYvuhGjzVPKIgf+ZTfBJH4M+MRj3kOV2C5fWgifeFv37jrbLMZQI4/07+FSg2ssSDV62RFEc/UVIjF3nypkcOuARb5GRZPNfUdfJhGqgEZ9keWHOAfLrY+yy5t3Rz38FuuUjO6AuLfRXzIo9/lrHfDiHZIbDzSVF9KMjNO1Jf7dmnmLJrszmqJm0/Rm4u+c9Bj/kVZXoB+17StYZe5js+NP5PC+v8lZm9f9iuwssja4F58YUltstEO6bw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795905410; bh=QX/URzDdbyRTM/fTYeWbKzMPbQ4xpKjrIuzZQAnfFPW=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=dQmHxNe+TrZieQ8bVGGs/QbL78gZGfepZm1xKQVjm58Kx3Zn3CCBz1c/j/GSNQd+PK1eAe5NOh85wPXNOp/msnYHtLqDMLFjfiCYRuL6lfFL1e+P3FmXwxepQ49zZUd/RLM1XfzzQ9H1WEfe/0BeGJdqkx8AVMjEM6NkQJqV9UFN5MHqab9aMQRQ9JctJPjDiVHHAC0hnUHRvRh4rdTmcVerqaRwUDtqy6DQnaDKpw3l++cfHoSXXedJFSCqNbbNiH2fxDUWoy183SLyYmTeE7GBqBDsEkzgBLE52qcshaJ+/xp+N3P+8aPKA5lsFmlHAQm8dxxG0b1RDRZinHRfEQ==
-X-YMail-OSG: 9GRU2PIVM1npoD1zohoJsE8hnuvEaVPsJiEW3i3AaPueKrkXFHW7fwraSy1dBDh
- HIroQCw4ui3ybWQ1rvuLoQkoHzrX6Zx2OOgxq1M8jcmwJpDZA4TjK5pEnak21S6gjVkWGBawX0Tv
- 3XpRqmrdvUxdqyRxEl7f5AsqSBRWQoOmEztaNuTvgkwuH9EdvEE0W7gtWwL6_vZidUNT6xApBSkv
- ZG3giVcjgGpp0vuXQIh.nr5T9MSlCltM.9ZACxk3vg9_7zGTBDq9bFXn.bP8nuFQRX01B8y1IElU
- WQycWR8TpEHpbt5MOYg40.1qPKSOJXdsFEgu9wLy7Mvckz5_7j7Oqm6PzrHK.632HA67OnVzzNlJ
- HwbERSwH150VY2B_CDWAoDMz7r95L8db5ALIhn6UaFBeHNTf1z0qLp7oubExvtWOMooEXrEnQ3b_
- v1lCFBsTQhYw8ybScBPAFPCMX19lszBMyaAWVLQlRwSTT1vrXCyVwW0wwl5.IMn2PAO7zMnbol9K
- 0XK.SGUj.dyvqa_grNAttXamLaezEOuTYX1hAICE5ysNRYhxxN4Y1f.NW4Jm4BVCfH5tmdHkoXo4
- O65DlrhgpMHF8ExekDSa2Y7jiSHOWsIFSP8G3rI3DPNUuHg0IK_JhSpnawY9Tco9QVd1OrCHBl12
- isP1mCf209KOBLsr0FQ7adLSnuIrFCd9.nmLBdi.Ja7uxWjCL1iHJcfNINZaj7FQEWoQ9hrY.nlz
- atdfjpWmYp.uVTUgXu97RiRxaWz8TgByR6C5JtdisHcY3qPQJ0tzIV_DhXtrL7A_QlLRqrPBMsh2
- dsKLGyOtJ_Tw1BVGA1aOtbi_LTLHrV1scJTBDl9MMqMS.Vijk8sq__X6NwROmT0pyQX5iwoilZy7
- 9rcWq6Y8bBMwjBADX6uFPJzQ3VTjiC7DxHOAreRWd7f2huS9p7IVU_T.nffolZK6suNgzJdngvgn
- luG2nwzKiGM.n5QxZeNN5VfojV8RFdwBqY8M.dY9kF04ENrXQTIhAEJf57AYH_fgSuXQqLepL8_c
- 4XL1133nzS6Y6fqcsqBS5OBTgDD7ui2zDIhBlprkDrDdFKvJJFcoedG2KCFfnY50RL7sT3DT15GQ
- qe4wsUgm7lv.bDNIZsO4Rk.gLhk90oDJJdEoifCdEsWj5R6TU_iqyar1cwjiMPXwd3C2N05IM48j
- 1tRSAY4vgbRdUIMkzPHRQAV_b4V1RSqQs7r6CsJtZM0GpgFr5I_.0Ku6hPrlfrlCPYvRF7.vp7_R
- NRSqIZLkm1H8TVr1JZQxWpIEi0k.rLzeI7LUDjaHA9yruxmbnkyjWuqGgj58EewR4wLAqPZmfVkA
- v1f_AdpzxSlDj4afH1ShyMXyjV6JgMWXuXfPz2nkFtD_RoncBcjk1PD9yDL7XQ0AjwDKO3yKRaad
- h2.ke3Qai8kERUrbgb7ajqkKT3JfgAP5PMimg8W9xGyY9d7KTCzWHN9w5Ti82sQrrLihOVIs9HEH
- 3qpNxoJH8VbCs3PeCZ_dfOmrJ6INBIyWT0y6cwl6O.eylp7S80pNgybz85HRW6UMu9q.XNmN4ENU
- 6yRJ._g8btMmSzmmWRAMB0s0bQ_b4ugvxXX.HZFkRsfaZVcqI.bXUAxKMdBoF4oeMYcCP5hDw1qQ
- eOjKveNPBkrj97JC05vwxwxFrWsXFjtIDT.gJ4PmuGhVWysHxqDuW4IXCp2iEAGjo_nbTsbpL0Gi
- IdJrMBKwbcfaiF5Fu4G0qS5YvEJIB8jbBSet1BOgDVyWquOfOvR5ZGpmP1kEbDXhuVnB7Ct1W.xs
- YHS0r3Ppub.Rjwb0.duNtsEo0KqMgbA4qflgpiZJhyF_JCa4w4PT5ONwYcAKPauNRxCV0hmafTEb
- qaMQ3zbjX6rzXnaaOnB6x8_YGs7nduXJ_JuXdBV1IV52wFBnUPFaaw32XO2Y0iPM2Hs_BN2RU6aj
- 855GiR3cR839eFOnnDsQsMRJXAfjss3g2xYysAdZLmXmbh9y2tUuqsIx.vLdYgKL16EwzUW18I_E
- uawYXyMoVRk316lngbMGSuEcTr2iIPtE73p.cQ0E4f9HZWNNJ.EeSwFG2DZUEHYNoZimdQMBd2UR
- LYOm6PrqZr14fSL.JJeha.LcF4dd9Qxiw7jxALkVW3aorDrcKg_.UYxVka.NsdljRH3N.6NzqDCw
- SQy8rM28scjiXkny7Uze_Z_1UqbEMtkhyOzg879rE5fGjyZu8XnC8pTpC7zjGjcTXO7SvW35aufa
- XudJc5Ig_WyY-
-X-Sonic-MF: <metatron320@yahoo.com>
-X-Sonic-ID: ae50ab3f-6616-4484-91f3-8c1084ab95fd
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic321.consmr.mail.gq1.yahoo.com with HTTP; Sat, 28 Nov 2026 22:36:50 +0000
-Date: Sat, 28 Nov 2026 22:36:45 +0000 (UTC)
-From: "metatron320@yahoo.com" <metatron320@yahoo.com>
-To: "stable@vger.kernel.org" <stable@vger.kernel.org>
-Cc: "regressions@lists.linux.dev" <regressions@lists.linux.dev>, 
-	"linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>
-Message-ID: <505718284.984961.1795905405648@mail.yahoo.com>
-References: <505718284.984961.1795905405648.ref@mail.yahoo.com>
-Subject: [REGRESSION] 6.1.191+: list_del corruption in hci_chan_del from
- l2cap_chan_destroy
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UPDfavsJ
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so10851074a12.1
+        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 14:39:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795905596; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f8wlEAlkSrQyo7c+pDXPprWhQKjqMXYRFYFnpcZHznLzwdTXMw5X8ssrAAS0IzDN3E
+         aGyOaZkaBUb8+LFZzWuz3hDIEKGbm6Y7n7lgtnwoT21KxilM8BtvTRZnZ6UttzO8etQH
+         MCsRwGqAM1LNFKMKtzWwVsGFjVaL9uHQQ31fWUVctreRWYvjOf37awNohlVsPyGHBgLX
+         2LmtoZwQgSHlGE+X1hHL6KsacYwRHcmSpISYwCQKh1FyehvQnQZKh30LOWhX/uYVj/D+
+         GGEC8fhVuZdywXXVEv7rQFYrC3OejEffAtE0CQ9r2XHV0FrfYCdUyfbaTOlFQa1Y7y4Q
+         EDgQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=59Tqav9un/jTCe1snp/YHnq4pu4C/P/Sjkwqvl2opY4=;
+        fh=SnzQGnEt4ZXl9GMWF4jbYABYTkmwSEDA7yOWrftaa8Y=;
+        b=QD8NcWh6143JglX1DPfkwT9IlEisaoJnCgj9EadovuRqOcaxQIDk13aes679gre6gi
+         /7n97HJjL1uiRZOOtNQckqaMCpT2vj8QtjBMDz2poTqTbiNtKV+cg8lFKfHFgNR+Wrh3
+         HiPZpo4l/LlO/7ShyouZM/JU6pVeJhNNwRqWDPPbTVa/yQ3NzlaJ7UOWnXBMluZCmhh5
+         lVkBbxsncioS9LXy7GsnsOo+Ry9eSnsKQyiKekKkK/Qf/eVaep7+fw2LKAcpGnk+WGaT
+         iePJ+/JMjH0S939S2b97Ot+6nL7Gw06QkAv5DDhNUi4VjE73dImecBXfdXMAqLQ4lBi5
+         aNJQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795905596; x=1796510396; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=59Tqav9un/jTCe1snp/YHnq4pu4C/P/Sjkwqvl2opY4=;
+        b=UPDfavsJVXfRDkPSz6rikIbunruxEq7a5l+mypQAtPs63khL/buUAV1RC2yHTnnpOm
+         tByaneLm4eD3n3diPmeX4TWz0/zfQZlfX3M65IuzNfLQ0hwVtU1vJYpf9ir5AeoFk/TD
+         HzFRQOsYpWKMVqsqdRGV/xk8uhDaXdfmbP+Vm9yvo4jB2mYXb4mRwegau8yufjDVFTcC
+         EWhzeLK8bULpC3xT1r04GOZ6yrnQ1GO6UUmIq74TqHfuPaV/OeDrqwatj8er35R6PZqU
+         YUbrPVFyxDkP4EMwDP54LTfZ3JRK8p1gunkVwL4Pj9N2kMfZeWsIPPRhxFVY7JHMBlVY
+         n8xA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795905596; x=1796510396;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=59Tqav9un/jTCe1snp/YHnq4pu4C/P/Sjkwqvl2opY4=;
+        b=YkYS+6F9vTNYTsC1b27ilIF6Gu+xKWPWwX8dscS1o/QJRr4AX9dbBGeRn8L4gsfppZ
+         ZXCf0ZK7oOU270mP7DSfelgoYRNqDh8ogfw9i3LYKKfemTZ1bx0xd3tPoSrRmbb3o/SZ
+         zDpbvUAOQFUr+kmjsjCkGMjrMLZB1oUQDoNPca2i/5jXSUeXPkXcbI2AsMeBF9SpjsuY
+         604WdXkFTF7aE/b5tLk/xS5Lh2mopEdlwlbVvdER4MUz2ViTi1tBnz3z/jua044BwGda
+         b1ttsb5K/ipc9j+DuIw08ScdkMnZtTYrILE4WqkwIluT6pAyAPI7hZyNqnfTIEmMTPwG
+         JjrA==
+X-Gm-Message-State: APuU4Z+5/nGHWYTbrcN76TW6Oi3E1exEaKV/8dT50sZPctX2wcedUh56
+	BgDeqqEquHnSPcFX6nhJxRfE/vvlymugE8FVs2CK/O0JxKwdIivvSM6Cf1I8+9qGctPJb/b+Vem
+	FvzmOLP62EjAKWlJYF50yyRqH5AtrZx8=
+X-Gm-Gg: AZFdTZcMerK95XZg+Lkki/xFWcOnSgCe+YdjfFe39pmbij4AJFCZRo9ic3tq1P6XO/s
+	zY7o+dY31j6m004P2lu5CZwiyUs14+ORPaeb/DCc/ueJZQxYVOsaZ55v97PfdYOxv2EMrhF9eo2
+	gUAD8w0CYRDSTJqnY5WJRol9gqR60Hm5xGsZqp2ZfMs+fY/WOtgaGCXk3Oft5Uhr/ahRYEQW4JL
+	XDZiQEqxGx06oYhSuopETE2Nov8y/t/7ioYdEjZMizuNJm0BSQHA26QhVwEDmWps/Urbwi/PEZO
+	Q16kgzsEbynyw7Oth5Tf7J/o1mox0XkhtJx8ry1d4k3G3GbkeeVru5VBnPxXBZKqAWeyVvnfkTE
+	ZGdwGZBNDOS5z2zQekxlgTIwa5PyHDpIeIBOtQAWlWXp/M57xkANMa+tmN3UMOwpqs7dMUw==
+X-Received: by 2002:a05:6402:42c2:b0:6ba:b1ea:398f with SMTP id
+ 4fb4d7f45d1cf-6bab1ea3a36mr13840692a12.10.1795905595932; Sat, 28 Nov 2026
+ 14:39:55 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,179 +103,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; 
-	boundary="----=_Part_984960_1108387354.1795905405647"
-X-Mailer: WebService/1.1.27100 YMailNovation
+References: <20261125143822.072087159@linuxfoundation.org> <20261125143831.890380138@linuxfoundation.org>
+In-Reply-To: <20261125143831.890380138@linuxfoundation.org>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Sat, 28 Nov 2026 23:39:44 +0100
+X-Gm-Features: Aa3M54rZ-2UkLwlhZSEsllVNlJgPms6Dv_0e_B8N_qhQzlbMf2Qi-iRvE-uuwYY
+Message-ID: <CAOQ4uxivZ2RzuXePZdkXGzVT2Gs6wC-8uH4tz6eoYNJG1_mauQ@mail.gmail.com>
+Subject: Re: [PATCH 6.18 418/990] ovl: allow idmapping overlay mounts
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev, 
+	"Christian Brauner (Amutable)" <brauner@kernel.org>, Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-------=_Part_984960_1108387354.1795905405647
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+On Wed, Nov 25, 2026 at 4:54=E2=80=AFPM Greg Kroah-Hartman
+<gregkh@linuxfoundation.org> wrote:
+>
+> 6.18-stable review patch.  If anyone has any objections, please let me kn=
+ow.
+>
+> ------------------
+>
+> From: Christian Brauner <brauner@kernel.org>
+>
+> [ Upstream commit adedb6a00a1e4c77b1de9ea1f63b5008ad0c21f5 ]
+>
+> Now that every overlay inode operation honors the overlay mount idmap,
+> allow the merged overlay mount itself to be idmapped by setting
+> FS_ALLOW_IDMAP on ovl_fs_type.  mount_setattr(MOUNT_ATTR_IDMAP) can
+> then apply an idmapping to an overlay mount, exposing the merged tree
+> under a different ownership view.
+>
+> The composition is clean because overlayfs already normalizes every
+> underlying id through the relevant layer idmap when it copies
+> attributes into the overlay inode (ovl_copyattr()); the overlay inode's
+> i_{u,g}id are thus "overlay-final" ids.  The overlay mount idmap
+> composes on top of that pivot: it is applied to (getattr) and removed
+> from (setattr, create) those ids at the overlay-inode boundary -
+> permission, getattr, setattr, ACL owner checks and inode_init_owner() -
+> while the underlying layers keep being accessed with the mounter's
+> credentials through their own, possibly idmapped, mounts.  The mount
+> idmap therefore only changes how the caller sees the overlay inode and
+> never widens the mounter's access to the layers.
+>
+> This is deliberately the final code patch of the series: only once
+> every operation honors the mount idmap is it safe to make overlay
+> mounts idmappable.
+>
+> Link: https://patch.msgid.link/20260615-work-idmapped-overlayfs-v1-6-7381=
+632aa402@kernel.org
+> Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> Stable-dep-of: cb6c084182d4 ("ovl: release the upperdir/workdir in-use lo=
+cks before the umount sync")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+>  fs/overlayfs/super.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/fs/overlayfs/super.c b/fs/overlayfs/super.c
+> index 52d6f32a5a7c3..71ce12e203ea0 100644
+> --- a/fs/overlayfs/super.c
+> +++ b/fs/overlayfs/super.c
+> @@ -1611,7 +1611,7 @@ struct file_system_type ovl_fs_type =3D {
+>         .name                   =3D "overlay",
+>         .init_fs_context        =3D ovl_init_fs_context,
+>         .parameters             =3D ovl_parameter_spec,
+> -       .fs_flags               =3D FS_USERNS_MOUNT,
+> +       .fs_flags               =3D FS_USERNS_MOUNT | FS_ALLOW_IDMAP,
+>         .kill_sb                =3D kill_anon_super,
+>  };
+>  MODULE_ALIAS_FS("overlay");
+> --
+> 2.53.0
+>
 
-Hello Linux Kernel Team,
+Please drop this patch and teach the bot to never
+backport an fs_flags change commit as Stable-dep
 
-Since 6.1.191, closing an L2CAP socket after the HCI link is gone crashes with "list_del corruption, ...->prev is LIST_POISON2" in hci_chan_del(), called from l2cap_sock_release() -> l2cap_chan_destroy(). 6.1.190 is good; 6.1.191, 6.1.192 and 6.1.193 are affected.
-
-6.1.191 includes 967473b1e8bb, the backport of b4f82f9ed43a ("Bluetooth: L2CAP: Fix slab-use-after-free Read in l2cap_send_cmd"). It moves hci_chan_del(conn->hchan) from l2cap_conn_del() to l2cap_conn_free() and drops "conn->hchan = NULL". hci_conn cleanup still frees the channel via hci_chan_list_flush(), so the final l2cap_conn_put() deletes it a second time. Upstream fixed this with ab4eedb790ca ("Bluetooth: L2CAP: Fix corrupted list in hci_chan_del"), which is not in 6.1.y.
-
-Please either backport ab4eedb790ca (and its follow-ups) to 6.1.y or revert 967473b1e8bb. The same crash has also been reported on Debian's 6.1.192 kernel.
-
-A trimmed except of the crash trace from my system is attached here (ELRepo kernel-lt build of upstream 6.1.193). An investigation into where the potential bug was committed is included below. Note: a faulty DIMM was present at the time of this crash and has since been replaced. The double deletion follows from the code paths above independently of memory errors, and the same crash has been reported on other systems running 6.1.192.
-
-
-
-== Suspect commit in 6.1.191 (ChangeLog-6.1.191) ==
-commit 967473b1e8bb6d941e034ec1f76de40ccf54a8cf
-Bluetooth: L2CAP: Fix slab-use-after-free Read in l2cap_send_cmd
-[ Upstream commit b4f82f9ed43aefa79bec2504ae8c29be0c0f5d1d ]
-
-== Its effect (patch-6.1.190-191, net/bluetooth/l2cap_core.c) ==
-@@ -1843,10 +1857,7 @@ static void l2cap_conn_del(struct hci_conn *hcon, int err)
-mutex_unlock(&conn->chan_lock);
-- hci_chan_del(conn->hchan);
--
-hcon->l2cap_data = NULL;
-- conn->hchan = NULL;
-l2cap_conn_put(conn);
-}
-@@ -1854,6 +1865,7 @@ static void l2cap_conn_free(struct kref *ref)
-{
-struct l2cap_conn *conn = container_of(ref, struct l2cap_conn, ref);
-+ hci_chan_del(conn->hchan);
-hci_conn_put(conn->hcon);
-kfree(conn);
-}
-
-== v6.1.193: channel still flushed by hci_conn cleanup ==
-net/bluetooth/hci_conn.c:
-149: hci_chan_list_flush(conn);
-2798:void hci_chan_list_flush(struct hci_conn *conn)
-2805: hci_chan_del(chan);
-net/bluetooth/l2cap_core.c:
-1844:static void l2cap_conn_del(struct hci_conn *hcon, int err)
-1890:static void l2cap_conn_free(struct kref *ref)
-1894: hci_chan_del(conn->hchan);
-
-== Mainline: deletion back in l2cap_conn_del() ==
-net/bluetooth/l2cap_core.c:
-1965: hci_chan_del(conn->hchan);
-1966: conn->hchan = NULL;
-1976:static void l2cap_conn_free(struct kref *ref)
-
-== Upstream follow-up ab4eedb790ca absent from 6.1.y ==
-ChangeLog matches for "Fix corrupted list in hci_chan_del":
-6.1.191: 0
-6.1.192: 0
-6.1.193: 0
-------=_Part_984960_1108387354.1795905405647
-Content-Type: text/plain
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="bt-crash-excerpt-6.1.193.txt"
-Content-ID: <cfeba4d3-f9f0-1d43-fb41-72b8d752be72@yahoo.com>
-
-WyAgICAwLjAwMDAwMF0gTGludXggdmVyc2lvbiA2LjEuMTkzLTEuZWw5LmVscmVwby54ODZfNjQg
-KG1vY2tidWlsZEAxMDVjOWI5ZDNiOGI0NjcwYWZhOWQxNjE4NWE2ZjEzOCkgKGdjYyAoR0NDKSAx
-MS41LjAgMjAyNDA3MTkgKFJlZCBIYXQgMTEuNS4wLTE3KSwgR05VIGxkIHZlcnNpb24gMi4zNS4y
-LTcyLmVsOSkgIzEgU01QIFBSRUVNUFRfRFlOQU1JQyBNb24gTm92IDIzIDEyOjU5OjQxIEVTVCAy
-MDI2ClsgICAgMC4wMDAwMDBdIERNSTogQVNVUyBTeXN0ZW0gUHJvZHVjdCBOYW1lL1BSSU1FIFo1
-OTBNLVBMVVMsIEJJT1MgMTgwMSAxMi8yNi8yMDIyClsuLi5dClsgICAgNC40ODE0MjFdIEJsdWV0
-b290aDogQ29yZSB2ZXIgMi4yMgpbICAgIDQuNDgxNDQ0XSBCbHVldG9vdGg6IEhDSSBkZXZpY2Ug
-YW5kIGNvbm5lY3Rpb24gbWFuYWdlciBpbml0aWFsaXplZApbICAgIDQuNDgxNDQ3XSBCbHVldG9v
-dGg6IEhDSSBzb2NrZXQgbGF5ZXIgaW5pdGlhbGl6ZWQKWyAgICA0LjQ4MTQ0OV0gQmx1ZXRvb3Ro
-OiBMMkNBUCBzb2NrZXQgbGF5ZXIgaW5pdGlhbGl6ZWQKWyAgICA0LjQ4MTQ1Ml0gQmx1ZXRvb3Ro
-OiBTQ08gc29ja2V0IGxheWVyIGluaXRpYWxpemVkClsgICAgNC40ODg5MTVdIHVzYmNvcmU6IHJl
-Z2lzdGVyZWQgbmV3IGludGVyZmFjZSBkcml2ZXIgYnR1c2IKWyAgICA0Ljc5Njc1OF0gQmx1ZXRv
-b3RoOiBoY2kwOiBDU1I6IFNldHRpbmcgdXAgZG9uZ2xlIHdpdGggSENJIHZlcj02IHJldj0yMmJi
-OyBMTVAgdmVyPTYgc3VidmVyPTIyYmI7IG1hbnVmYWN0dXJlcj0xMApbICAgIDcuOTcxNzg1XSBC
-bHVldG9vdGg6IEJORVAgKEV0aGVybmV0IEVtdWxhdGlvbikgdmVyIDEuMwpbICAgIDcuOTcxNzg5
-XSBCbHVldG9vdGg6IEJORVAgZmlsdGVyczogcHJvdG9jb2wgbXVsdGljYXN0ClsgICAgNy45NzE3
-OTNdIEJsdWV0b290aDogQk5FUCBzb2NrZXQgbGF5ZXIgaW5pdGlhbGl6ZWQKWyAgICA3Ljk3Mzg3
-Ml0gQmx1ZXRvb3RoOiBNR01UIHZlciAxLjIyClsgICAxMi4xMjA4NzNdIEJsdWV0b290aDogUkZD
-T01NIFRUWSBsYXllciBpbml0aWFsaXplZApbICAgMTIuMTIwODgxXSBCbHVldG9vdGg6IFJGQ09N
-TSBzb2NrZXQgbGF5ZXIgaW5pdGlhbGl6ZWQKWyAgIDEyLjEyMDkzNV0gQmx1ZXRvb3RoOiBSRkNP
-TU0gdmVyIDEuMTEKWy4uLl0KWzEyNjYxLjE2OTcwMl0gbGlzdF9kZWwgY29ycnVwdGlvbiwgZmZm
-ZjhhMzRjM2NlMTc0MC0+cHJldiBpcyBMSVNUX1BPSVNPTjIgKGRlYWQwMDAwMDAwMDAxMjIpClsx
-MjY2MS4xNjk3MTVdIC0tLS0tLS0tLS0tLVsgY3V0IGhlcmUgXS0tLS0tLS0tLS0tLQpbMTI2NjEu
-MTY5NzE2XSBrZXJuZWwgQlVHIGF0IGxpYi9saXN0X2RlYnVnLmM6NTYhClsxMjY2MS4xNjk3MjFd
-IGludmFsaWQgb3Bjb2RlOiAwMDAwIFsjMV0gUFJFRU1QVCBTTVAgTk9QVEkKWzEyNjYxLjE2OTcy
-NF0gQ1BVOiA3IFBJRDogMTc1NiBDb21tOiBibHVldG9vdGhkIEtkdW1wOiBsb2FkZWQgVGFpbnRl
-ZDogRyAgICAgICAgICAgIEUgICAgICA2LjEuMTkzLTEuZWw5LmVscmVwby54ODZfNjQgIzEKWzEy
-NjYxLjE2OTcyN10gSGFyZHdhcmUgbmFtZTogQVNVUyBTeXN0ZW0gUHJvZHVjdCBOYW1lL1BSSU1F
-IFo1OTBNLVBMVVMsIEJJT1MgMTgwMSAxMi8yNi8yMDIyClsxMjY2MS4xNjk3MjldIFJJUDogMDAx
-MDpfX2xpc3RfZGVsX2VudHJ5X3ZhbGlkLmNvbGQrMHg0Yi8weDZmClsxMjY2MS4xNjk3MzRdIENv
-ZGU6IGZlIGZmIDBmIDBiIDQ4IDg5IGYyIDQ4IDg5IGZlIDQ4IGM3IGM3IDI4IGZhIGJmIGEyIGU4
-IGJhIDlhIGZlIGZmIDBmIDBiIDQ4IDg5IGZlIDQ4IDg5IGNhIDQ4IGM3IGM3IGYwIGY5IGJmIGEy
-IGU4IGE2IDlhIGZlIGZmIDwwZj4gMGIgNDggODkgZmUgNDggYzcgYzcgYjggZjkgYmYgYTIgZTgg
-OTUgOWEgZmUgZmYgMGYgMGIgNDggODkgZmUKWzEyNjYxLjE2OTczNl0gUlNQOiAwMDE4OmZmZmZj
-ZDdkYzE0OWJlMDAgRUZMQUdTOiAwMDAxMDI0NgpbMTI2NjEuMTY5NzM5XSBSQVg6IDAwMDAwMDAw
-MDAwMDAwNGUgUkJYOiBmZmZmOGEzNTVjMjM0MDAwIFJDWDogMDAwMDAwMDAwMDAwMDAwMApbMTI2
-NjEuMTY5NzQxXSBSRFg6IDAwMDAwMDAwMDAwMDAwMDAgUlNJOiBmZmZmZmZmZmEyYmU4MmIzIFJE
-STogMDAwMDAwMDBmZmZmZmZmZgpbMTI2NjEuMTY5NzQzXSBSQlA6IGZmZmY4YTM0YzNjZTE3NDAg
-UjA4OiAwMDAwMDAwMDAwMDAwMDAwIFIwOTogMDAwMDAwMDBmZmZmN2ZmZgpbMTI2NjEuMTY5NzQ1
-XSBSMTA6IGZmZmZjZDdkYzE0OWJjYjAgUjExOiBmZmZmZmZmZmEzN2U4N2M4IFIxMjogZmZmZjhh
-MzRlYzAzMjgwMApbMTI2NjEuMTY5NzQ2XSBSMTM6IDAwMDAwMDAwMDAwMDAwMDAgUjE0OiBmZmZm
-OGEzNGVjMDMyYWYwIFIxNTogZmZmZjhhMzRlYzAzMWExOApbMTI2NjEuMTY5NzQ4XSBGUzogIDAw
-MDA3Zjc3M2UyMTk4MDAoMDAwMCkgR1M6ZmZmZjhhM2JmYzVjMDAwMCgwMDAwKSBrbmxHUzowMDAw
-MDAwMDAwMDAwMDAwClsxMjY2MS4xNjk3NTBdIENTOiAgMDAxMCBEUzogMDAwMCBFUzogMDAwMCBD
-UjA6IDAwMDAwMDAwODAwNTAwMzMKWzEyNjYxLjE2OTc1Ml0gQ1IyOiAwMDAwMGFiNWY2NWQyMGE4
-IENSMzogMDAwMDAwMDFkNWRmNDAwMiBDUjQ6IDAwMDAwMDAwMDAzNzA2ZTAKWzEyNjYxLjE2OTc1
-NF0gQ2FsbCBUcmFjZToKWzEyNjYxLjE2OTc1Nl0gIDxUQVNLPgpbMTI2NjEuMTY5NzU5XSAgaGNp
-X2NoYW5fZGVsKzB4MTgvMHg5MCBbYmx1ZXRvb3RoXQpbMTI2NjEuMTY5Nzk1XSAgbDJjYXBfY2hh
-bl9kZXN0cm95KzB4YzQvMHgxMDAgW2JsdWV0b290aF0KWzEyNjYxLjE2OTgzMF0gIGwyY2FwX3Nv
-Y2tfcmVsZWFzZSsweGNjLzB4MTAwIFtibHVldG9vdGhdClsxMjY2MS4xNjk4NjddICBfX3NvY2tf
-cmVsZWFzZSsweDNkLzB4YjAKWzEyNjYxLjE2OTg3Ml0gIHNvY2tfY2xvc2UrMHgxMS8weDIwClsx
-MjY2MS4xNjk4NzVdICBfX2ZwdXQrMHg5Ni8weDI1MApbMTI2NjEuMTY5ODgwXSAgdGFza193b3Jr
-X3J1bisweDZlLzB4YzAKWzEyNjYxLjE2OTg4NV0gIGV4aXRfdG9fdXNlcl9tb2RlX2xvb3ArMHgx
-M2MvMHgxNzAKWzEyNjYxLjE2OTg5MF0gIGV4aXRfdG9fdXNlcl9tb2RlX3ByZXBhcmUrMHg1Ni8w
-eDYwClsxMjY2MS4xNjk4OTNdICBzeXNjYWxsX2V4aXRfdG9fdXNlcl9tb2RlKzB4MTcvMHg0MApb
-MTI2NjEuMTY5ODk3XSAgZG9fc3lzY2FsbF82NCsweDQyLzB4OTAKWzEyNjYxLjE2OTkwMF0gIGVu
-dHJ5X1NZU0NBTExfNjRfYWZ0ZXJfaHdmcmFtZSsweDZlLzB4ZDgKWzEyNjYxLjE2OTkwM10gUklQ
-OiAwMDMzOjB4N2Y3NzNlMGZmYzc3ClsxMjY2MS4xNjk5MDZdIENvZGU6IGZmIGU4IDBkIGVlIDAx
-IDAwIDY2IDJlIDBmIDFmIDg0IDAwIDAwIDAwIDAwIDAwIDBmIDFmIDAwIGYzIDBmIDFlIGZhIDY0
-IDhiIDA0IDI1IDE4IDAwIDAwIDAwIDg1IGMwIDc1IDEwIGI4IDAzIDAwIDAwIDAwIDBmIDA1IDw0
-OD4gM2QgMDAgZjAgZmYgZmYgNzcgNDEgYzMgNDggODMgZWMgMTggODkgN2MgMjQgMGMgZTggMjMg
-ODEgZjggZmYKWzEyNjYxLjE2OTkwOF0gUlNQOiAwMDJiOjAwMDA3ZmZlZGQ4Y2JkYTggRUZMQUdT
-OiAwMDAwMDI0NiBPUklHX1JBWDogMDAwMDAwMDAwMDAwMDAwMwpbMTI2NjEuMTY5OTExXSBSQVg6
-IDAwMDAwMDAwMDAwMDAwMDAgUkJYOiAwMDAwNTYzNWY4MGVhZDAwIFJDWDogMDAwMDdmNzczZTBm
-ZmM3NwpbMTI2NjEuMTY5OTEyXSBSRFg6IDAwMDAwMDAwMDAwMDAwMDAgUlNJOiAwMDAwMDAwMDAw
-MDAwMDAwIFJESTogMDAwMDAwMDAwMDAwMDAxYwpbMTI2NjEuMTY5OTE0XSBSQlA6IDAwMDAwMDAw
-MDAwMDAwMDAgUjA4OiAwMDAwMDAwMDAwMTc5MzMzIFIwOTogMDAwMDAwMDAwMDAwMDAyMQpbMTI2
-NjEuMTY5OTE1XSBSMTA6IDAwMDAwMDAwMDAwMDAwMjAgUjExOiAwMDAwMDAwMDAwMDAwMjQ2IFIx
-MjogMDAwMDAwMDAwMDAwMDAwMQpbMTI2NjEuMTY5OTE3XSBSMTM6IDAwMDAwMDAwMDAwMDAwMDEg
-UjE0OiAwMDAwMDAwMDAwMDAwMDAwIFIxNTogMDAwMDAwMDAwMDAwMDAwMApbMTI2NjEuMTY5OTIw
-XSAgPC9UQVNLPgpbMTI2NjEuMTY5OTIxXSBNb2R1bGVzIGxpbmtlZCBpbjogbmN0Njc3NShFKSBu
-Y3Q2Nzc1X2NvcmUoRSkgaHdtb25fdmlkKEUpIHJmY29tbShFKSBzbmRfc2VxX2R1bW15KEUpIHNu
-ZF9ocnRpbWVyKEUpIGhpZF9sb2dpdGVjaF9oaWRwcChFKSBoaWRfbG9naXRlY2hfZGooRSkgam95
-ZGV2KEUpIGJpbmZtdF9taXNjKEUpIGJuZXAoRSkgcmNfaGF1cHBhdWdlKEUpIGVtMjh4eF9yYyhF
-KSByY19jb3JlKEUpIHNpMjE1NyhFKSBsZ2R0MzMwNmEoRSkgaTJjX211eChFKSBlbTI4eHhfZHZi
-KEUpIGR2Yl9jb3JlKEUpIHN1bnJwYyhFKSBuZnRfY2hhaW5fbmF0KEUpIG5mX25hdChFKSBpcHRf
-UkVKRUNUKEUpIG5mX3JlamVjdF9pcHY0KEUpIHh0X3NldChFKSB4dF9jb25udHJhY2soRSkgbmZf
-Y29ubnRyYWNrKEUpIG5mX2RlZnJhZ19pcHY2KEUpIG5mX2RlZnJhZ19pcHY0KEUpIG5mdF9jb21w
-YXQoRSkgbmZfdGFibGVzKEUpIHFydHIoRSkgb3ZlcmxheShFKSBpcF9zZXRfaGFzaF9uZXQoRSkg
-aXBfc2V0KEUpIG5mbmV0bGluayhFKSB2ZmF0KEUpIGZhdChFKSBleHQ0KEUpIG1iY2FjaGUoRSkg
-amJkMihFKSBidHVzYihFKSBidHJ0bChFKSBidGJjbShFKSBidGludGVsKEUpIGJ0bXRrKEUpIGJs
-dWV0b290aChFKSBlbTI4eHgoRSkgdHZlZXByb20oRSkgdmlkZW9kZXYoRSkgbWMoRSkgc25kX2hk
-YV9jb2RlY19oZG1pKEUpIGludGVsX3JhcGxfbXNyKEUpIG1laV9weHAoRSkgbWVpX2hkY3AoRSkg
-ZWUxMDA0KEUpIGlUQ09fd2R0KEUpIGludGVsX3BtY19ieHQoRSkgaVRDT192ZW5kb3Jfc3VwcG9y
-dChFKSBzbmRfaGRhX2NvZGVjX3JlYWx0ZWsoRSkgc25kX2hkYV9jb2RlY19nZW5lcmljKEUpIHNu
-ZF9oZGFfaW50ZWwoRSkgc25kX2ludGVsX2RzcGNmZyhFKSBzbmRfaW50ZWxfc2R3X2FjcGkoRSkg
-c25kX2hkYV9jb2RlYyhFKSBpbnRlbF9yYXBsX2NvbW1vbihFKSBzbmRfaGRhX2NvcmUoRSkgaW50
-ZWxfdGNjX2Nvb2xpbmcoRSkgc25kX2h3ZGVwKEUpClsxMjY2MS4xNjk5NjZdICB4ODZfcGtnX3Rl
-bXBfdGhlcm1hbChFKSBpbnRlbF9wb3dlcmNsYW1wKEUpIHNuZF9zZXEoRSkgY29yZXRlbXAoRSkg
-c25kX3NlcV9kZXZpY2UoRSkgZWVlcGNfd21pKEUpIHJhcGwoRSkgc25kX3BjbShFKSBpbnRlbF9j
-c3RhdGUoRSkgYXN1c193bWkoRSkgbGVkdHJpZ19hdWRpbyhFKSBzcGFyc2Vfa2V5bWFwKEUpIHBs
-YXRmb3JtX3Byb2ZpbGUoRSkgaW50ZWxfdW5jb3JlKEUpIHNuZF90aW1lcihFKSByZmtpbGwoRSkg
-Y2RjX2FjbShFKSB3bWlfYm1vZihFKSBwY3Nwa3IoRSkgc25kKEUpIGkyY19pODAxKEUpIG1laV9t
-ZShFKSBpMmNfZGVzaWdud2FyZV9wbGF0Zm9ybShFKSBzb3VuZGNvcmUoRSkgb25ib2FyZF91c2Jf
-aHViKEUpIGkyY19zbWJ1cyhFKSBtZWkoRSkgaTJjX2Rlc2lnbndhcmVfY29yZShFKSBpZG1hNjQo
-RSkgaW50ZWxfcG1jX2NvcmUoRSkgYWNwaV9wYWQoRSkgYWNwaV90YWQoRSkgcmFpZDEwKEUpIHhm
-cyhFKSBsaWJjcmMzMmMoRSkgc2RfbW9kKEUpIHNnKEUpIGk5MTUoRSkgaTJjX2FsZ29fYml0KEUp
-IGRybV9idWRkeShFKSBpbnRlbF9ndHQoRSkgZHJtX2Rpc3BsYXlfaGVscGVyKEUpIGRybV9rbXNf
-aGVscGVyKEUpIGNlYyhFKSB0dG0oRSkgY3JjdDEwZGlmX3BjbG11bChFKSBjcmMzMl9wY2xtdWwo
-RSkgY3JjMzJjX2ludGVsKEUpIHBvbHl2YWxfY2xtdWxuaShFKSBhaGNpKEUpIG52bWUoRSkgbXB0
-M3NhcyhFKSBsaWJhaGNpKEUpIHBvbHl2YWxfZ2VuZXJpYyhFKSBkcm0oRSkgbnZtZV9jb3JlKEUp
-IGxpYmF0YShFKSByYWlkX2NsYXNzKEUpIGdoYXNoX2NsbXVsbmlfaW50ZWwoRSkgcjgxNjkoRSkg
-dDEwX3BpKEUpIHNjc2lfdHJhbnNwb3J0X3NhcyhFKSB2aWRlbyhFKSB3bWkoRSkgcGluY3RybF90
-aWdlcmxha2UoRSkgZG1fbWlycm9yKEUpIGRtX3JlZ2lvbl9oYXNoKEUpIGRtX2xvZyhFKSBkbV9t
-b2QoRSkgaTJjX2RldihFKSBmdXNlKEUpCg==
-
-------=_Part_984960_1108387354.1795905405647--
+Thanks,
+Amir.
