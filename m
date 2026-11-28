@@ -1,64 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795903529;
-	b=CFf812+OvhXMwmydoBn2h0kdWkqsEbaakIWzXEYjE/TJminKznasRlXAIw9r+QHPGYML
-	 cKV4q6BTy7RjfSK4ix0qI7cLB/2cfjyKCTWAxoSzFy/JJT1yTMRE0HW0VZrp1ZAKJZamK
-	 UcCW8ZraAEd4P8eLs5e0gBdEvqXrsrZVj8g2xUY7UVn+KjRNhDU9QyZiK+ERUtavXasy7
-	 KJW4UWKJiyWR48piOQRbbSaJXFPt8lDWx93fdKwkg9L4QkD/LTp0ZtiFDa2vy/vFrEMbr
-	 z0g8aQrhPrZC4VArY6JW9RbJtyU43BQ+uGD58hV7PIk2aWyiTONpnS/t7HNBzDpOU+A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795903529;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=2zD/UHnInbAJX8C4oaoF4HYAY8nK5DQgExytRsKjTbg=;
-	b=bNGes/fjSDI28SgPIEWfQ0ugOVHnVSjHI66FOeuYNUgPdz6tcwKn1s08I1RVP5fZjdny
-	 UDa6LO6Cwydq6SDL/D9PmT7VVZXo/ic797NUrNM9iCyv5spIGNXfjAEY/pZ4ZgKaBbgoN
-	 f5QB1n1Gdc9HTWu2a/pqgkYf77xUFj3KCBjlVfPD+TwTaZ6+xlRlR7EzklR+UhGbWv2z5
-	 4svedJgZ0VRZhqZVDXOOsuxfF2K1nnD0FPgns6NLHOBkqWzfTnOb4CXEiGS2q1AyEzIMU
-	 n/cETiSCw0kajtYyNBQNgmNinmmgnPv/QB/OYQb/PGTcwvMgLLWD4f5QC2yjRldbLeA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=uPKEGYDD;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795904643;
+	b=KCiKqQfvYYiVcQuRbQpccWO0eHlH6atSaKK9z2s2znzcEALkrAj7laeGvAOs2MOAKbHe
+	 4thQmxp3gKMyMSxHOCE2+LEQtt9SjljmwdLho8IMBBiu8bQy32+wzhuT29FfGp+wuE3UH
+	 gKO3vF0PXOR6GkWKwX7vQA85vYfs/B6O314Qiy0aa2y+bNxxEuBym7Rlem/zBrLC0JbhH
+	 AzfJP+yPow0AddZBgZVj+AqG649lLfqkT5pkhaoo2caMshnePK1Fx1Pg9ENLgTyKCe/y9
+	 fqo5+AvMBCORvhQEhbDclknEOnsSu+PgotkyTsnc366fhVJ58m1kUP076K5qZlNyIVw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795904643;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=f2Ysxn/8+LOmkSO9AmZKtuhypnBusmHGX6FIpHxjMwM=;
+	b=Fcn2SYQ8rcUNwX4O3YvHaN/gCXY94n1kIw1Y5oJwIhcnUWGjnFeZBPCiL9SkAZxuufKA
+	 JcWc75M0V8xlucBLEQFY0yBWi3pAdtghPnDhXRBjtRJH1mP2tvZnbw+vt2yjLI/A1zDT9
+	 IoUQ+nKWPhRuEV6FTjUXMwSIoQdOiifIUplor8sLDMTZbTqSfFVyf75HetDfOwvh4uAnT
+	 9tWooZn3URii0fc4dW+9I+eGQ/n/85nuthg6IMSUvo9zLxyArFLqS6iRdHiMqmxs4imOv
+	 mr67HpvJFlRWa1ZV0AWSpSP2bMIfmKXLTlsDPg5K82paNO89g2JUDnTLPCK1ry93zSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDrbdcu0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 56CF8606A321
-	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 22:05:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56CF8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92149606A323
+	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 22:24:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92149606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=uPKEGYDD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1795903526;
-	bh=2zD/UHnInbAJX8C4oaoF4HYAY8nK5DQgExytRsKjTbg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=uPKEGYDDCLRul6xVs/C6HyHqqtP2IlAlNcI76C3EQ56qVkU4r1hnV275/VUh11n1k
-	 +UupmDn8S937VZzN53lmiydChRLq8XoArTNYWghzanetLqXIC7FYt7dRRKMttI6OEk
-	 IUo+acClPFen6RHkwQ/0B8b+sB1Xp+w2jbYQ/fcZyD3nZVFeroIUMON5tqJtLBIkOU
-	 uQI512pnkwASDZz2sjzURz8uNKPhcglh9wIUREI08gwMgYuNMRidO4e2Jwytz+YMgA
-	 FZ9g0iUoq2QS6sSPQEWVBEttEQQw92Gyw/7Lzwsiof9oR9D0d6Hem2mCAl2gXHO6LL
-	 whJCvGWJBcTcw==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 4947E60085;
-	Sat, 28 Nov 2026 23:05:26 +0100 (CET)
-Date: Sat, 28 Nov 2026 23:05:23 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>, patches@lists.linux.dev,
-	Jaeyeong Lee <iostreampy@proton.me>,
-	Mark Bundschuh <mkbund@amazon.com>
-Subject: Re: [PATCH 6.12 002/816] netfilter: nft_ct: move custom expectation
- support to helper
-Message-ID: <awtQI-oB6jp7z7Qz@chamomile>
-References: <20261125143849.205329330@linuxfoundation.org>
- <20261125143849.271192413@linuxfoundation.org>
- <4b81813c-6a7b-4a1e-bb6d-6831e2358a44@oracle.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IDrbdcu0
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb77a462c6so72683225e9.1
+        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 14:24:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795904641; cv=none;
+        d=google.com; s=arc-20260327;
+        b=py85wLcx/1MzJpkeMPCPczc9P7YmwV5p4KN8Hxnie3gtaHXBTAtwdsN9AhPatm5PIC
+         COLJyCAoE3la6CGxt77QJaZEGJwZ4Qaa1WXwxllsmyirGmb6ObpeoCZYtPZHlD9INv+M
+         oH0d6EpyGoO5tIZkJ/2pBoH6gTjvqoA+iY3GJ+Urrc9tN6QdzJAlq28jkpwvXDsc6KwF
+         BP8666rRJ2ba6g+/MzuLUPX+BI3aLoo9Os9ymLkF6fARhbq57a0pcYMMfw31vFzzHW/t
+         cS6zKsXMNc1dhb4iFLw+DV/xwIt7IPMrMa0N7DUPlXUbOf4buEdcMfzv1XmCp/YYUvcu
+         ZCDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=f2Ysxn/8+LOmkSO9AmZKtuhypnBusmHGX6FIpHxjMwM=;
+        fh=RvEWwL4CdzthXqFPrJY1v5EhszSUJtREhzms1oh7XMQ=;
+        b=cmZ8lJAfZ5SF+9sVj7W0jo12FjKbpt1lruablhHaAIOpIPFtrRJd5PpcX0gV6DYDD+
+         +1kGrbmzlt2gJxJJAzCEEkRn7wxJ4vQ/MQpW4xCXGeO/fQOEA6B55Lwwz2tV1w9X2Jdq
+         mFeeAv9c2/HhMg7Y/obfEoG7VNY26WePw3rua1dzY4PjKWsWfCaJB+WmUXhugkutI2dL
+         I0pKXFO+ReABMlzULzipZF+oSGW7L4N+5azxoTb+290XOveZJW6v2KVdwhu+8krp7OrK
+         hQ4S2QWWvDVGEIuCMnh3lb5mTduf/9ciLdLhIwgd17ge+dA2mohjXcGQBH/fVY7e4qEb
+         VDDQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795904641; x=1796509441; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=f2Ysxn/8+LOmkSO9AmZKtuhypnBusmHGX6FIpHxjMwM=;
+        b=IDrbdcu0oI7CAwNKCW3zn/Scy+lTmFYL5X0SZ4ubFcadpxNNzoqAnqJq0s1I8QNEfh
+         kmXAQPkHo3NBLlQKXoZY4Vl3hEHdkM6toIH3UvMibHRFbzPDp+VYmJAxTzz9cwP6dOeI
+         +kyh2l9MdYL/7TGYFauXBPqfKnBOolcsF+IAyZKcX6Jv7JX0w9YjX4zZiRySOUzD7gsh
+         S3BNfzsYllf3DZauzz7C4UFO61geeC9kil0Qcono6/+iJptQvDtncxeyuV9Nl1moG+vF
+         CewA5i/i0NPE36tjM3kePI8wjJDSKVfmlJfEnKu7z+XgMNpdUrvDFbI15miJHerJKyrV
+         wwGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795904641; x=1796509441;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=f2Ysxn/8+LOmkSO9AmZKtuhypnBusmHGX6FIpHxjMwM=;
+        b=ejGOlpMfZ0giu3yWO4X/sRxYBIJNqQFhcHsqE+rp1Tb4mdDZOM95iz86FkKABeP2Bh
+         c9BOfDg0DCV2YVBBqQZKPZhRYxxHA0VCXOji5pcZP3xAakKc3cEnbxThrj38nrdrkIC/
+         QwUvE7YjS+Es3DS7MLBWDEIx5AL5zz4+f1IuqinDztTA6mqZGUw7YvXoI4RnsPcmMENT
+         XVVV5XAv7HupV3oWpuK26Kh0PjSg1RpNSjb/TwTdcPSXvVr8ixBUEx8/Uers7Kabki6R
+         UMhpB1rNttwF2TGLHufAjsocxvlIWpcqVcUZZYlLsT+cRQble6G0/KyHbkg4c7CsdQtz
+         4n0Q==
+X-Gm-Message-State: APuU4Z+6AYiNDXyNZTUjpArozgC8C1lR34ACbSSPcECTj+OqyVsNdyeI
+	PiUwHFM5wjCqnZXkUC72KDFzd4iarnwnRL32OUT2n4GduRRaKCV5B6DOmYNGswfOdO20sa4yFnq
+	ZV20dNE2IAhVOns5xHRzAUubgVsxAT4AIUA==
+X-Gm-Gg: AZFdTZfhjZGfMWpkoLmJ+voRQChuNHN2K84hDUjjWvk0KF3mN6yCASlZFemMlPPwg4o
+	nfIKVmV30clgQS7E9CQ/0W+Vq+4w1Qv9myHYtbt3xfFzxESTGqi/zAl0JFHNyizmk2yHYNXFtUt
+	VyVOXkhGwq2ivWEY183887A0012jh+ctmUYDfFIb8RbSwtfrRbYV/ldiozruNU6dciNH7SOXLtt
+	WSXt5gtqvycRqRjRG42IRHIh37Y/jqy+tIme+MsSacFmkuR1mql8H2RiY4qnOSq7gFOvujMlAzg
+	Pq8Xne4RBxEoBcsh5QCu1y/u6fqxlZwwMlWW0zAPM7zuOJePPB3i5B2zhUJlLdI6h4NSB6ZRI6B
+	TbFZo9+mQPoARnKLt0CKz7GpTljw+jOBzzQ==
+X-Received: by 2002:a05:600c:6749:b0:4bb:5d38:259f with SMTP id
+ 5b1f17b1804b1-4bb8881099cmr558179515e9.12.1795904640797; Sat, 28 Nov 2026
+ 14:24:00 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sat, 28 Nov 2026 17:24:00 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,114 +101,26 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <4b81813c-6a7b-4a1e-bb6d-6831e2358a44@oracle.com>
+From: Josh Yorko <joshua.yorko@gmail.com>
+Date: Sat, 28 Nov 2026 17:24:00 -0500
+X-Gm-Features: Aa3M54rSnkJHHvwTMAL1LcTExlRArkgzexCdNNxJsYiemu-cetKasFpxnSCwyfI
+Message-ID: <CAE3f5j2600y76AyOVvCCHC1FbsSGDkF+JRDYpaPj2R0vO6hoLQ@mail.gmail.com>
+Subject: [stable request] btrfs: fix the fsverity callback where unexpected
+ range is verified
+To: stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+Please consider upstream commit
+254e15591ee4590064e0c55285cdcb4f4519133c (btrfs: fix the fsverity
+callback where unexpected range is verified) for 7.3.y.
 
-On Sat, Nov 28, 2026 at 10:44:53PM +0530, Harshit Mogalapalli wrote:
-> Hi Greg/Sasha,
-> 
-> On 25/11/26 7:55 pm, Greg Kroah-Hartman wrote:
-> > 6.12-stable review patch.  If anyone has any objections, please let me know.
-> > 
-> > ------------------
-> > 
-> > From: Pablo Neira Ayuso <pablo@netfilter.org>
-> > 
-> > [ Upstream commit 3679da4ad8be84cddaf40bc307fef1fe13e051ff ]
-> > 
-> > Originally, the ct expectation support called nf_ct_helper_ext_add() for
-> > confirmed conntracks, which is invalid, triggering a splat. This was
-> > fixed by commit 1710eb913bdc ("netfilter: nft_ct: skip expectations for
-> > confirmed conntrack") which restricted it to unconfirmed conntracks.
-> > 
-> > However, early insertion of expectations into the expectations list when
-> > the conntrack is unconfirmed leads to stale entries pointing to the
-> > wrong hlist_head through .pprev due to ct extension reallocation.
-> > 
-> > Commit 7c9664351980 ("netfilter: move nat hlist_head to nf_conn") moved
-> > the nat hlist_head to nf_conn for this reason:
-> > 
-> >       1. ...
-> >       2. When reallocation of extension area occurs we need to fixup the
-> >          bysource hash head via hlist_replace_rcu.
-> > 
-> > I'd rather not increase the size of the struct nf_conn for this feature
-> > has very limited scope: only one expectation can be created at a time
-> > given expect_clash() will make nf_ct_expect_related() reports EBUSY.
-> > For this reason, relax nf_ct_expect_related() not to drop packets in
-> > case expectation creation fails, therefore, expectation creation becomes
-> > best effort.
-> > 
-> > To address this issue, add an internal ct helper and attach it to the
-> > conntrack entry to streamline the custom ct expectation support with
-> > existing ct helpers.
-> > 
-> > Expose a new nf_conntrack_helper_release() function to release the
-> > internal helper that is allocated and attached to the conntrack entry to
-> > create the custom expectations. The nft_ct module removal always waits
-> > for rcu grace period, then the NULL helper callback is observed after
-> > this.
-> > 
-> > This patch also restricts the creation of expectations to different
-> > helpers other than this custom helper that is created for this type of
-> > expectations.
-> > 
-> > Fixes: 857b46027d6f ("netfilter: nft_ct: add ct expectations support")
-> > Reported-by: Jaeyeong Lee <iostreampy@proton.me>
-> > Link: https://patch.msgid.link/20260715144755.00ea7dfcd9f@proton.me
-> > Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-> > [ - ac46f3f35b6e ("netfilter: nf_conntrack_helper: add refcounting from
-> >      datapath") is not backported because it reworks helper lifetime
-> >      around a datapath ct_refcnt in 9 files, so one static nft_ct_expect
-> >      helper is unhelped at nft_ct module exit.
-> >    - d4beefc90a66 ("netfilter: nft_ct: support expectation creation for
-> >      natted flows") is not backported because it adds expectation support
-> >      for NATed flows, so the moved expectation code has no NAT
-> >      follow-master part.
-> >    - Context differs due to commit: 6031487d4e27 ]
-> > Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
-> > Signed-off-by: Sasha Levin <sashal@kernel.org>
-> > ---
-> >   include/net/netfilter/nf_conntrack_helper.h |   1 +
-> ...
-> 
-> 
-> > +
-> > +static const struct nf_conntrack_expect_policy nft_ct_expect_helper_policy = {
-> > +	.max_expected	= NF_CT_EXPECT_MAX_CNT,
-> 
-> 
-> I ran an AI-assisted backport review, and the finding looks correct to me.
-> 
-> This backport replaces the configured expectation limit with a shared
-> maximum of 255.
-> 
-> 
-> In net/netfilter/nft_ct.c, upstream 3679da4ad8be gives each object its
-> configured helper policy:
-> 
->     ct_expect_helper->expect_policy[NF_CT_EXPECT_CLASS_DEFAULT]
->         .max_expected = priv->size;
-> 
-> The backport instead gives every object the shared maximum:
-> 
->     static const struct nf_conntrack_expect_policy
->         nft_ct_expect_helper_policy = {
->         .max_expected   = NF_CT_EXPECT_MAX_CNT,
->     };
-> 
-> The backport removes the evaluator's priv->size check without replacing
-> it. A size-one object now supplies 255 to ctnetlink's eviction check
-> instead of one. The supplied tip remains affected.
-> 
-> I think we should drop this patch.
+On Bluefin Dakota with kernel 7.3.1, I see false fs-verity FILE
+CORRUPTED! warnings; the affected OS objects pass independent
+cryptographic checks. The fix limits verification to the range
+actually read.
 
-No, this feature is actually broken if you run it.
+Report: https://github.com/projectbluefin/dakota/issues/1832
+Upstream: https://git.kernel.org/linus/254e15591ee4590064e0c55285cdcb4f4519133c
 
-You cannot create more than one single expectation anyway because
-expect_clash() will not allow it.
-
-So no, the AI assisted report is non-sense.
+Thanks,
+Josh Yorko
