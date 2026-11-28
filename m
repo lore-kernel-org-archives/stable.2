@@ -1,100 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.72
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795885480;
-	b=R/IbQx+cFGIuOG8yaGR3ednMPL+uJVgZzNoi92RmPq5M+t0gPOUSi/Ug+AKi+K0S/pfb
-	 lVC7Nh2AB4CRvP8FIOZ4Tymna4c2VKnhqeKcHuwCpN7gvtXNyC+QkTTctbzSbpiWstoGV
-	 sIFBhXDhrx5Ira5oRrXX/LMAXS1InWRAuOE148a819P4R1wtQ9CQ3KHgfqh5Mjs/qrz1c
-	 7wGUA/IRYD4AD2AutQgk/NWiL10kI9gVlB5AEvAfIz1E9pAx93UX3v1rocg5u5Ay3uWmy
-	 fNkXKA3fIc+xvUC1sUVlCIefPfCL7l+oqPgU6FaNyXPo9JvmUEfQTM6U0/WDsBiRYmQ==
+	t=1795886140;
+	b=t+FZOs4c4gcgrl5qE+Ij4MkSXVa52iRmaIdGLPt5ALhj0fhB0G5if5fxFVMw6mWJAQOv
+	 sjxDWyqnLO4m5VbCYw4Ky+E83kviFYM4PHnOHell1a971KNkw4c0NagUbF1hf8rSGoUzR
+	 T7lYrgnar3PFlDKS9CtJcrE2znnQxZR4+IgXNoew9acwliX6THg/dKB89Xklu8X5lweBl
+	 QHOpoUgTdnbErWBedptco+G4sD/NQCi+2K0VtLp3gm+4BpmL3/w6lHW0Se56pcKlIC6Pl
+	 OK8nFd5nAZU2HmUbIn/3dqV6Gw6TxGtBqgU920KwRBRFgHa25ELLp7oXgMnk/SM53Ag==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795885480;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=YFk6Za4CYwXIVVpxUdtvGqdseF42wvFF5V+WRnpuZmQ=;
-	b=HIlodh8oRap2xKmF4MPZOyVdSYEq9tJiqXxSsY2S+7BrFvl5f0ZyCKYB+p0n5rjDn5AF
-	 Fssnf9kIr+qZ8ksh9+fVW6cfV6gwqG8AL92bcEMRtYkkZgoxBJ1u1+EBbnfDj+OBF2rXp
-	 lWYV1ogAC1TT5ciu3VxnQ66/8zkwyADSv+OCAMk2+dsJvu9u7kNoF7J1vRC5387aoBHP2
-	 IiTHezJdRJtFeMc7Z14eDvhAPQQgQfxEB/aQE1tJwYX+XyVuuwG9GNqOSC6cI/vJa9w1b
-	 VenDl42vfWXmAvnRZEeWeRE4jjuuRuQmi3yazbobM5sKEaveLXhWIClbx/XfLriMUKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795886140;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
+	 To:Cc:References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis;
+	bh=aZG8999XE6Rlvw5u9ohd5PEwjS0L8PZpIy8NLJGeKsc=;
+	b=lfhWzk67DLAhtJaBTTmpr/zWN3FiWgjO3uydeCLrA3FEEKPyuFmpGdg+Mu3cQoZ4SlFD
+	 VtrKvl7Doz39Jh9UcHxeEriLzphPrjTvZZI+ma90ubEWnIc5lJ1YInDFMsGZTpV7XlkmG
+	 VYDYlsZLtzvZEylV0K4c1HJuDMSBfSt9KIMssUek0UaHpSVp+lSBzRA8r8AZ+PYJFPHXi
+	 F78G+tE2wsgMXOWN0XCcKHjHgeZv4fiY5tDF6x1b6RCAdHjwQij4FkLAyIgR07DkGVHQ3
+	 DV8e9GHYishQe81NhcRW51OYqn8nOihOEBuKkDz3ObsWMJWJ1sJ1tNdgBMpy0An8jJg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rz7iziIF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.72
-Received: from mail-lr2-f8.google.com (mail-lr2-f8.google.com [74.125.230.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oracle.com;
+	spf=pass smtp.mailfrom=oracle.com;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=HReRjbDp;
+	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=OmMH+tcj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
+Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A9B606A323
-	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 17:04:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A9B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2CA606A325
+	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 17:15:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA2CA606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rz7iziIF
-Received: by mail-lr2-f8.google.com with SMTP id 38308e7fff4ca-3adf2030cdbso40190041fa.0
-        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 09:04:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795885478; cv=none;
-        d=google.com; s=arc-20260327;
-        b=C+V4DcgT5paeF8ZYAvfQa2P02gvn62RqAkX1es5YI02VNgRTrXxfSteKBa87VAdYrJ
-         5FuqO4raCBQRe1vRpdXeeAEERsFMw32wYntuHmYckhmXT+sZ4GQKw/Li72aLGP/e7Pk0
-         o0g9FiO5uGbTqX6wchpy1mjoxSmqRfMaH8H3CJXlleC7vMf6Hggx5pOke4r76Rr21nsB
-         HbLTS/d2CB7iuMeA+1eDJPfgQby7r/TzVcolrKJ+2CL12ZlREcuXpLFYrhZ5sK1FBumd
-         wIPoq9BOxrwFYYHb+G6drUPBZ1YPOluLOEHt9Ma7GRKAKKwgOx/z9xaofjWZ+ropGhyO
-         9NZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=YFk6Za4CYwXIVVpxUdtvGqdseF42wvFF5V+WRnpuZmQ=;
-        fh=dtXLNwp3WbfEYshbnbuIl+jaS8ZjJ0ll8+FM31v3Yho=;
-        b=P1pEJCWamJYF8jwYWZuRsPmS5ViGDnXgQCpn2rxfTXYnIBpPpRkSnR2xsrLmg/1KYS
-         d2lNN/JAHPADAAZ7UvAzLfk0A239c1MUrWaJTTst/tTUIOII9CLfIannMbhXjedOQhCo
-         U6CAPY5qqhSOy02T0xgnhuJzPjn8swQW8CmPSwnVijnqhriGTzN6Q9EWM/q/FsNeNXyK
-         LpWRixw/FQZjTgzAu/uFLgPiagMmt6LoC//iYgQ7xdyADCjNVgtM5MHgNPdFJE2FozvQ
-         V1wt4hkBBeVeLKQj49w5ypTzvc2kNcApmsKgeI5est6Xri2h/p+6p11PigJYmuR4e19I
-         HNfA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=HReRjbDp;
+	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=OmMH+tcj
+Received: from pps.filterd (m0333520.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ASHF4OG1749540;
+	Sat, 28 Nov 2026 17:15:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	corp-2026-11-19; bh=aZG8999XE6Rlvw5u9ohd5PEwjS0L8PZpIy8NLJGeKsc=; b=
+	HReRjbDpKxl8AftjJeLLrR0P0YGKp5K9xjOTtsVNW7K1unO7yf289fO82m4tsFa3
+	c0oXGKOeVAwSuo2pxeUMYoBke0FKqBzZulxCxXAYt6W3uYSlnMQJCvJHMAjap5a3
+	C8A3MEDOL/swfndF9XdBUd/xxZ0YwDzIuJkRrNlheLwHWcjNQcMs5UnbZs/zKZRK
+	OUNtzpAtyp5plHWBBn7T/QEvfEj8qsa9K0Yu7hwYEaLX2BuoTwJ2oqFagmRrZ7Nk
+	Ne6bdl4rzuXizv0pENMtEMeROdpmL/LHIRNXaULvdXd1C2L2OK8A/pUTM4n0I/41
+	hYdzJg4A+AT0aJR4wP9iqA==
+Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (iadpaimrmta03.appoci.oracle.com [130.35.103.27])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4j7q0b89rc-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
+	Sat, 28 Nov 2026 17:15:08 +0000 (GMT)
+Received: from pps.filterd (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+	by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6ASBTIrs3858066;
+	Sat, 28 Nov 2026 17:15:08 GMT
+Received: from byapr05cu005.outbound.protection.outlook.com (mail-westusazon11010053.outbound.protection.outlook.com [52.101.85.53])
+	by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id 4j7x4f57d5-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
+	Sat, 28 Nov 2026 17:15:08 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jYNWIsa9qMTfaL2kSptBrlovoWZCcbG8eb0E2x93TJyoJDKIcXObrFmqAKu0NjcvUWGW1oliEuta09nG9RJNH9N1TrHMrHSTMoC5W88Vy4nHM9ejrpy0qnVkfjDief6aYIJGOycSgNd2oSn/zo3g+XtRynYKM8CKBRCmJcnqW13a/CKT7+n9Ac3RUavVpNMQTO542K12TNDkWtxIHv0Xff0NQH5+X9SGsK5COGH6xQeB8NGA00GOY5pnhAUjBYvHC/BWE4M9Kr9BaMrJ/oEYflzPe4pGlOKNKVNnJgmMkS5PdrFjyEk6fbOjmfmd46xDQlg2hwf5W57rvs6u26Ir7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=aZG8999XE6Rlvw5u9ohd5PEwjS0L8PZpIy8NLJGeKsc=;
+ b=CfQl8YYFlPKfyNJsE7lgETS1tGNUIeFMlqKvdTWSbQZnPdDRpvjQ0FVRM2fO9kYuzXlgdKoS8mnQRJb7D/+ZwX9OdDRcCVfZUWFBftWkvwJUOIenNpwx1kcuG9p18tpwPNiTPhUI/MkZZgQJ+ct5Rmj6Zv+0CvBjFj+Zqu3jBO9Z7c6Db2wgQao/aGxp+pG68f9Hma00tyqHV17+6iAlep5lklP8jPUSSfzzmVQOe2Siw70Xkoa3dyW7/hA55SEUOKDxPDUOxQu6ClkdKeKBhlIkqTok9YbhJsMwQICVR0FUzespO+hu68CsdpHPtSA6gdgalXEkrljNqnAZHyDAJg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
+ dkim=pass header.d=oracle.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795885478; x=1796490278; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=YFk6Za4CYwXIVVpxUdtvGqdseF42wvFF5V+WRnpuZmQ=;
-        b=Rz7iziIFE1nPpNcIHczT3U3TqLFlE1boSvszBAoE9Abu+y3M0l695MSdXxJr7drNKE
-         8A//vfZ52z0K63ZB/1eM9rnUrXn1z+UZHnP1+FQrmXa4/k3SzBhNya3U6BPioxtLtvJa
-         s/gfeQYzWe7aiJfs+f5xlegXRDAMlzf65dgnF7e+xh7SEl/ikvgTV9hKrxJacHQmMCRU
-         SM/RnWo8dOQOtN0BBhaHBRUoI2X3VdQCddEbelGSoY/N2YdyV5bEwmkn0tABQbqA9P12
-         +mF57fO2OFEGI4EzexZ2Hprrp+BTeONfKpGjFpaPUD/gQg6fksEN3JCXiZneB4bXTllg
-         vM/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795885478; x=1796490278;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YFk6Za4CYwXIVVpxUdtvGqdseF42wvFF5V+WRnpuZmQ=;
-        b=pV/kVxjhLM6+DVKBRnIHYEtQe2mgu+/zbgj36jPUasjWFGmgxDpIrWJWVhHptiLfXl
-         2eL8/806+nxStj0MelGJXZUHjHfd221M9tipmIu/f9JZiPrf8TTtuKov6/OL7krS+G5U
-         dd25HUgTSaC/uGOOedSqI52VWpc2u0zznQtdegMeICyq5CYcGLCWtXDDPpgGmYduY36g
-         coCt+NgI//OpOinJ/d50FytAr0gEfVcupgpQj7DZsT4FISerI8skuLD/e75xPfE1+YCx
-         eokNsNZH+fINnVdcSfuMCa65WLI1wAlEre94N2nwOxOhVuI+FZhldtbPygjYjfgg0Kwq
-         AtRQ==
-X-Forwarded-Encrypted: i=1; AL+hErHsJ012ryKUWwsQj0p6M+8m2TDOu/Zm/zfTD2F/up/kKThUFHxmwZ1LVoU/BzaoWFzcrVD4E/0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9oMe7Px60qRmPt5asudqnn0oR/kNfUTAxwG8Um3pXWMTw7Fzn2
-	0vqy/bcweOLURWwLLiz/INg8BBDk34RsClr7kREOCV20xplfH8in223PemMzBLX907+sUZdA3SL
-	Fu2enEbxcJ2JBWB4ZplIC437Xk4S3bvA=
-X-Gm-Gg: AZFdTZdAP1Bx/NHt5EI+bDJUVu/Jm80MF8OwWDjIT0UhDRTFWKcgGFKolrWDUUKbQwn
-	cAsmo/XPDCfdtRckBrJjhoEffvXe38lCIHz4vY7hxaOUzOlTpXvvtEpe6H1hySrHyp67cgj1Fvu
-	Sv/a1QinAExwtonSM4yp5h+S1iEr9xJ9PifmvFu6pAoYVedLHX3xOG1q+imOWleOLOSEP2nydkp
-	ciJm9zl9te42WiZCRJPi2798+S59nY9JxT2Xw2MTUCYxDfQlTPZUU4lzvu8XPYsbC7DOJzPpTEk
-	RcIElR9cxZst3GPZDPnh0TgB4JqCGarOWu8m4n24qCLIw0Js1NyK+uXwHPveobR4xlCV7PhRaL/
-	EL6ErDimKzQWgGq4HNBtllOgSpN0wLTFK7NTDFg==
-X-Received: by 2002:a05:6512:3187:b0:5c1:9752:4a4a with SMTP id
- 2adb3069b0e04-5c1bc85a157mr7454419e87.65.1795885477641; Sat, 28 Nov 2026
- 09:04:37 -0800 (PST)
+ d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=aZG8999XE6Rlvw5u9ohd5PEwjS0L8PZpIy8NLJGeKsc=;
+ b=OmMH+tcjq7BM40GloSzAz0gB6SdJlDbKwulncTdIZGGqavuMsVCXwcXH4Ka239PWWnXS9MRlJQNkYeAFKeZgeLTVvt1kdMlujEmXlPk29i37poLcdNSq5PEj/lmgz0Dxjs1z2MIQSKK7p9aC/FLRV1Wm8dTUlEYDSOvbRhLd8JY=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oracle.com;
+Received: from SJ0PR10MB5834.namprd10.prod.outlook.com (2603:10b6:a03:3ee::16)
+ by DS0PR10MB6775.namprd10.prod.outlook.com (2603:10b6:8:13f::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sat, 28 Nov
+ 2026 17:15:06 +0000
+Received: from SJ0PR10MB5834.namprd10.prod.outlook.com
+ ([fe80::2444:1d33:3ce:d83a]) by SJ0PR10MB5834.namprd10.prod.outlook.com
+ ([fe80::2444:1d33:3ce:d83a%6]) with mapi id 15.21.0662.004; Sat, 28 Nov 2026
+ 17:15:05 +0000
+Message-ID: <4b81813c-6a7b-4a1e-bb6d-6831e2358a44@oracle.com>
+Date: Sat, 28 Nov 2026 22:44:53 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.12 002/816] netfilter: nft_ct: move custom expectation
+ support to helper
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org,
+        Sasha Levin <sashal@kernel.org>
+Cc: patches@lists.linux.dev, Jaeyeong Lee <iostreampy@proton.me>,
+        Pablo Neira Ayuso <pablo@netfilter.org>,
+        Mark Bundschuh <mkbund@amazon.com>
+References: <20261125143849.205329330@linuxfoundation.org>
+ <20261125143849.271192413@linuxfoundation.org>
+From: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+Content-Language: en-US
+In-Reply-To: <20261125143849.271192413@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR3P281CA0090.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:1f::6) To SJ0PR10MB5834.namprd10.prod.outlook.com
+ (2603:10b6:a03:3ee::16)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,224 +133,211 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128143710.811389-1-bsdhenrymartin@gmail.com>
-In-Reply-To: <20261128143710.811389-1-bsdhenrymartin@gmail.com>
-From: henry martin <bsdhenrymartin@gmail.com>
-Date: Sun, 29 Nov 2026 01:04:26 +0800
-X-Gm-Features: Aa3M54r4mxqw4hOwuSyAiB_We0PbACcqTXIjRA3xrvM7mv69PygmogMNYPuod0s
-Message-ID: <CAEnQdOpWPRRjNepc4zoL56hQqPFr32UoUbuaGmHKj8TPRkADjg@mail.gmail.com>
-Subject: Re: [PATCH net] netfilter: ipv6: fix out-of-bounds write in fragment reassembly
-To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
-	Peter Oskolkov <posk@google.com>
-Cc: netdev@vger.kernel.org, netfilter-devel@vger.kernel.org, 
-	coreteam@netfilter.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR10MB5834:EE_|DS0PR10MB6775:EE_
+X-MS-Office365-Filtering-Correlation-Id: 510475bf-d186-45a6-ad5e-08df4d73257c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|10067099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261022113327099003|261021121427099003|261102123227099003|261009223027099003|22082099003|18002099003|5023799004|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	8X4ZXB5XM/x40OkgfRmVGltRCdn1e03DQIQp/j8n1eak9oOKEGycxOSIkgvo0fEC9K5qXXXNnMWe3lkfYABDJrap44xUSIupBRIIPRWloDe+iDZ34LS0uVRzR7babii+f3BDdYAOfFiFn2VnEO5tssl5QmOQMSPEHYC1MdPXkExeLK4iPQAxF0FxgZJE9rruirg7W6Yle1dINLC0DScWBJKImwBE7kKDy/3cOFJD8CSRCekUYdo7w4dArNArfUHfM5kQlYmZP5CIlLEUAXxFQGpVZnFjs8wrSXybqQ5QfK6gCqv7E43er5ps5rv5S32FuB53T9zETZXhZOh0ZIZFJ12bBs6oP7aktnHOCBkw/OTmqKap7Se3A2QT+kIkFYiC8+77x3Pvv/S1lZADbHjo0rSNpYIAPHFJVcBMyB77ViWhbVsMHR8kIgMZP2dlzj7jPCZYyLgf5CBV+ca8mIomhk1qL+OQbx9EHHbtwv2Bbf4PiM3kxp7wS9DlfSPY01IQHUgbmHKt8PW8qYBdiyeuwt+AnQk7rQsuEh5mJ14QZoeudBqcXF25bcPq6P7NerMS6xb/p2BWvQ6VaezMf3YH5YL6ik99wJhiLbyPyhmk3FEVj6mZSlpRf/2RzJWghCvd
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR10MB5834.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(10067099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261022113327099003)(261021121427099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(5023799004)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?VW44K29PNE14bDhwb1NzTFRhaFYwMGdzR2tkdUtiQnVDalZOV1h5N1kvYTY5?=
+ =?utf-8?B?bENtc2JOS0hQRjFTU2cweHM4U24yaWQvaGdlcDNSRjlkRVBMT0RvV0FPeS9K?=
+ =?utf-8?B?blFBYitDT244Ukt6K2E2SDNtRk4wYzZKR3F0MDlpY0xlaSsyYndWZVE4eXla?=
+ =?utf-8?B?ZWFjRUtldlpVVFlxdWVmYkUzd2NlNGE0My8rT2taRXlxL2FUZ1Z6ckNPYmVF?=
+ =?utf-8?B?RU5aMHhRSi9wK2hIdEhlbFIyNTloY0ZWWTk1N1Bkd0w5Vm5rTmxaclllUFJu?=
+ =?utf-8?B?SjZ1VUQyeUl4YmQrV01YRm1XbnhCMUxKdWM5cG9Vd2VPU0gxZEJmcFdQeCs5?=
+ =?utf-8?B?NXNEMWZQN1hISUI4ZWxvZG84T2RDYnVtRjFFOHZKRWJubk4xSHR3QmhvcUtv?=
+ =?utf-8?B?UjNPOGR3WWRIUjZxUE9EZFIrVWNXd3Fja29ucEtLVElSL2FQVWd6bWVIY0VF?=
+ =?utf-8?B?QlB1aUNpdGl4VzMvRGtGQWcrWXpWdHJ1alRwV25jUVZEdG9oaHdiWmhQREUz?=
+ =?utf-8?B?K2tnYTBIYTA2KzZFVXA5RkpsMDMzZ2JEOWJ0MUg0T3E2VXE3NmRZaHA3YktO?=
+ =?utf-8?B?dkRzbW9IMHBwcTd1RmVHUE1HRlBDclRtd0VaYXRCejl6NHkrL0NoaHBZc3JR?=
+ =?utf-8?B?ZGcreUU4cGVzYkYyczErc1Rxalc2NTdFUWpVb3NjeGVCV0M3YW1lelJPOWtE?=
+ =?utf-8?B?TllrcE0yeDVJb3VjMVBGTFF5cTRxc2hKQXlZUWg5QkI5SU96UHVyWHBOVllW?=
+ =?utf-8?B?WFhzbENEV2xQVC9KV3g1S0JpeWZ4RDZBZUUvZk5tZDFJY2lwSmVvMVMwb01X?=
+ =?utf-8?B?cFFCakFDeHk4N1A1eHhOcjFEckxZZGNFMzNzUjdscWVqcjhuOG56T0o4VE9k?=
+ =?utf-8?B?bHFrY0R3dytHRndDL2RNWTZrMEg4d2R4VzU2QTlyck04bEpIZUxIcDdBU1NM?=
+ =?utf-8?B?c201Y0o1Z0VTZ1hCdkF0TDR6MDYyUG5hNGVkRjQyeDRpelpua2JrOUEzTXBK?=
+ =?utf-8?B?R3JhdEJUMWZZOVAxZ1liSUo3V3lpUytEY09SKzFzdk02WFoyaUtCTmNkTUJv?=
+ =?utf-8?B?MU9HRGhldytjZm9GRUc3VXRna05QQnJFZ3UvWkZxU29qUjE0Q1orc0F5dmNX?=
+ =?utf-8?B?VUs1L3YzK29oVGpFKzM3OEYrOVRmK0FCeGF0a3pQbnBxcE5UbFpmRVBSc09H?=
+ =?utf-8?B?RjFhMFpad2FDSnE2dUhGL09KYnQ3ak1yUzJLcWNQSFlVS29xZ2FaZCtuMmRq?=
+ =?utf-8?B?REduaGw4Y204WGttVkhCWGFIVXljYlc2ZUtpc1F2T1hBdWoxenFIbzJVZ0Zq?=
+ =?utf-8?B?MUVWVHFzWVUrcWh2Y2hrOXlnbjJncnhSeWJnSllqbFc5RkpZdkJKSFowekNm?=
+ =?utf-8?B?ZnpDaTRxR3JycnJrckRCdERBd3lXbFZsa09FdXhvWTdyenpnSThrOUxQUGRl?=
+ =?utf-8?B?cHI0SGJIYUNQOWh4Y1dnWG1zRW4zakpCb3ZNZlp5eWl5VlJTcjRFNFB3NXN0?=
+ =?utf-8?B?K1ZCQU1xcXJKS3Rab01wYU1GUjNSMUJuQUd4Ylh4bTBXdWlHNjVFWndpR1FK?=
+ =?utf-8?B?SlVvR0l4MS9Udy9LeEhjTC9oS0U2YkYvZGVGK1JGRkpHVXAxRjFTOXQxbkRq?=
+ =?utf-8?B?TitWUFN2a01hb1lTNnlMMHJDLy81Q3RuZm0zdTgzV3RNa2ZYMW9RRm8wN1oz?=
+ =?utf-8?B?SkpFVEhYbDRJeHU5Tm1BRm45bS9qNkhUSGV1ZXd0eERuM1VWMThGckhaMHhM?=
+ =?utf-8?B?UFIzNnJHUytoNTZtRlJMVDl5YS9mZlhYKzJGQlI1MS9JWituN25PMzRuN2VC?=
+ =?utf-8?B?c3FiMDFUTHhjMnZIdEhpQTJHbUJaQnk4N1RnUFhlUUxvQ1ppaFB0cTBQNXp0?=
+ =?utf-8?B?K1pTMWVqWWJua2NxUkUwYm42anFlTy9JZWFlWVorRlhHbEo2U1lOMGdmSXJq?=
+ =?utf-8?B?N2FhNk1kYWlqalJ1a1lzN2lkc25henpwbWVVREpIaDhMQXE1dWlZOE8yOXpo?=
+ =?utf-8?B?dEppNXNBM0xNUFFjK0NaeHdkYWxwRUJsTnFjNzZOQ0VDNW9DQXNMSmx3ZnNZ?=
+ =?utf-8?B?VE55cXdPRG1sVjNGVnlHYWZPcFBYRUI5Vk5id0p6M3VnMUNlKzJldnhSRnl1?=
+ =?utf-8?B?MmpndnlvS3dtQk9GeFVLc0FXa25hMnBib25sT2NWeENyT1JvQlRLUFhKeGdZ?=
+ =?utf-8?B?c2IwTU5sTzNDazNFbTQ3WUtVVmM1L0d0M3RiaC9tZmJHUTM4cEVhZnVFN3Fz?=
+ =?utf-8?B?S0VjREVEdTdoNGx4aXh5bmhYLy9yWjdsN214K0ZMWjdxZ2hUU2ZrWXRaYWc1?=
+ =?utf-8?B?b0lsY3NxUkVGVGVHWXBxbHJaZWNDUW80SitSbG12dUg2OVRwVlhUTlFQcENy?=
+ =?utf-8?Q?9HhiHIFloCOv0sNJvg5r36IcpQdQuP/qCRSC9?=
+X-Exchange-RoutingPolicyChecked:
+	l+ZGuKO0QGdxddZJKWj6jgKVY+6x2nOE4Vo6GjUIO67JJHh6NnoMSexH7zjyxv74WE3BmmJ0bRK13M6bJDltbvyFKVVRN5E6HiN2hD/n6oJxmJmB2eK67dMlp470iQjN1oBgUIMzp7Lq/eDOZTdC5boj+njyKLUd8fX82tgBvamyt7kd1qs/lXymMZcfGZ6ya5lQxlLee4HOlYzMGPfDOM4kvjv0Rcjmq7UFyC63+0325UktSDgoCBjqO6xLI7fmfQHaKqa8aiIQ6pIEPE9vFiYyNeQaBcZLsu9No+SpRd2j/JhDeyNYk01lBeI6yNVR81ZXHsf/OuArampBLsZ2lQ==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	usVOtRZl4I6mQyrS+gjEb7mpueA8psPBVFrEOp1RT4qy2BIa7QLhrDTSN09pge1yw/othucQjrss6GNvo6ar73ElakyB9Xcq0xP3sRppWhKk8XUzAeF1l/sy/T6bKV4idlp4HtjXWqGfjeLT9WEfPGwOLvRD799vHS/4fS0el80PEEXCJbD0XY27MmJlJHOHJ9Nvp1ldi8+m7OpY4OV2cqPJ5COio9TVBioYLjaOjmTd0oLSuvDlW3Cmlz5pKZlsvjtxby53qIfJBVOc2Wrnu+PH2HhJFN0qjhOmbTkdbAA/MEPEEFFES05LBd5UbFfgJRjm0SFSs6emzzl4LIMGYP+O0vAV5K2r6lhUSRJTCeDMl/xJ5kvbfQlR+F8h9ncpmo3RWnylGDHNKaenk0utoJGd3sn5fWJBtnQh9syEpDXmIxV3axcwp4n190UoCc+wkSqe8ZPh/pXdVYgxguxVxdGA2sQWMWYxMSh4A7AiM8u/yTk7NxMpiy9xqBzyzIq7JTuQpRrm2Umu8f3C1AVm7biojfvQQf4Cm38zlZCrIsXMiJW6sXo68Y4E9hJkBZEniTcsUc0HoLLOixQLEBNwhRtAZWOrkcfIWJx8QKtOlno=
+X-OriginatorOrg: oracle.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 510475bf-d186-45a6-ad5e-08df4d73257c
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR10MB5834.namprd10.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Nov 2026 17:15:05.7045
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZFUomw9oVpzdqlfKYkTQjLPqnM8sYEl7tzLktpVjaT7kwgl0+dO3rZ/iKC5yumK3NS3SfHeK7f2zOyh9nNXMgBQopRY8lJ1Xwi3aBdLwEWddRcp/LaTNxtpZCNJoDIyL
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR10MB6775
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-28_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
+ spamscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ mlxlogscore=999 mlxscore=0 malwarescore=0 classifier=spam adjust=0 reason=mlx
+ scancount=1 engine=8.22.0-2611040001 definitions=main-2611280068
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI4MDA2OCBTYWx0ZWRfX1OuZaSjlyLJQ
+ 76zoLgkiI8fKS7V0kdbjfLn4GozegAa2csFZke73yQ85F6d4NZY+eGA0wbSSF9T3E2DELJhmRQN
+ IBsqnoMrkm05NxXJKzV3NH02giKlxHGGKy/UBBCNJQDobllZjqibJ0+q9m/e06Xc7+4t8LobLTh
+ VLh282gDz7jKKDzkPKS3YbZJbLUT4heE9GN55yJ1h6t6DqP1jJQbALYbTPG6Kq+NNrGfBVqczmG
+ 1hWa5a+Rx/YRJ+sIp92L/gIgBdCydIEgiUOjdXeuJPCndtrCfwwT/H5lCWVPcnCnDOXme46OwAP
+ n53hovm0AgmjsdXc3Eus48v3LkcEmozihBYOaikGW0o8XjA83sF9GcUuMRaNEIluWrCSYGfa/vF
+ d6VJYiZgio0vRMpQ9k5SncYiIlaijG6VB3fbdAQA5eeq2dPHDKk0B+JkMPN64/I9Zza1AvU6ho5
+ Jl0cWg0F1eizr+VC3BAkxMqCysZxafz7j2Iv8Rls=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI4MDA2OCBTYWx0ZWRfXxBfOj4lER1Wu
+ 1dHYlbkwajSBmQs+/NCxkjFbCUSxY+Hmz1uDIaI7ICdGe58REuwGqo8AWy0IB882J9DX1ngYakO
+ QItn121shmwzHrrDZ9oX1bwhHhzbUoAjPfIgZpDZC4DomoqrsocJ
+X-Proofpoint-GUID: F-H1xYqltO4NXPKoZESNvzY-ZT1GEloI
+X-Proofpoint-ORIG-GUID: F-H1xYqltO4NXPKoZESNvzY-ZT1GEloI
+X-Authority-Analysis: v=2.4 cv=OO+yTiaB c=1 sm=1 tr=0 ts=6b0b0c1d b=1 cx=c_pps
+ a=qoll8+KPOyaMroiJ2sR5sw==:117 a=qoll8+KPOyaMroiJ2sR5sw==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=zJRp6_cAMcgA:10 a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=jiCTI4zE5U7BLdzWsZGv:22 a=BqU2WV_vvsyTyxaotp0D:22 a=bC-a23v3AAAA:8
+ a=3HDBlxybAAAA:8 a=vggBfdFIAAAA:8 a=VwQbUJbxAAAA:8 a=7KCOOp1hwXTkaIIAEgUA:9
+ a=QEXdDO2ut3YA:10 a=FO4_E8m0qiDe52t0p3_H:22 a=laEoCiVfU_Unz3mSdgXN:22
+ a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22 cc=ntf awl=host:12101
 
-Sorry for the noise - this posting is a duplicate of
+Hi Greg/Sasha,
 
-    https://lore.kernel.org/netdev/20261128144437.819730-1-bsdhenrymartin@g=
-mail.com/
-
- Please disregard this copy and follow up in the other thread instead.
- The patch content is identical in both postings.
-
- Thanks,
- Henry
-
-Henry Martin <bsdhenrymartin@gmail.com> =E4=BA=8E2026=E5=B9=B411=E6=9C=8828=
-=E6=97=A5=E5=91=A8=E5=85=AD 22:37=E5=86=99=E9=81=93=EF=BC=9A
->
-> nf_ct_frag6_queue() trusts the on-wire payload_len, which IPV6_HDRINCL
-> lets diverge from the real packet length.  A fragment whose payload_len
-> is smaller than its extension header chain yields end < offset.  Only
-> end =3D=3D offset was rejected, pskb_trim_rcsum() takes the negative leng=
-th
-> as a huge unsigned value and does not trim, and the lying fragment is
-> queued as is.
->
-> inet_frag_queue_insert() walks the rb-tree by offset, so a fragment with
-> end < offset lands on the wrong side and breaks the invariant that
-> rb_first() is the first fragment.  When the queue completes,
-> nf_ct_frag6_reasm() mistakes a small later fragment for the head and
-> stores the trailing nexthdr byte at
-> skb_network_header(skb)[fq->nhoffset].  nhoffset is controlled through
-> the extension header chain and can point far beyond the head buffer.
->
-> The result is a one-byte controlled out-of-bounds write past a heap
-> object, which corrupts neighbouring slab objects and panics the kernel,
-> e.g. on mainline v7.4.0-rc4 (KASAN build):
->
->  Oops: general protection fault, probably for non-canonical address
->  0xed6d696d6d6d6d6d: 0000 [#1] SMP KASAN NOPTI
->  CPU: 0 UID: 1000 PID: 78 Comm: poc Tainted: G        W
->  RIP: 0010:skb_release_data+0x1e7/0x640
->  Call Trace:
->   <IRQ>
->   sk_skb_reason_drop+0xbd/0x320
->   nf_ct_frag6_gather+0x13f2/0x28a0
->   ipv6_defrag+0xa6/0x190
->   nf_hook_slow+0xa5/0x1c0
->   ipv6_rcv+0x147/0x260
->  Kernel panic - not syncing: Fatal exception in interrupt
->
-> Fix the class rather than a single comparison:
->
->  * reject a payload_len that promises more than the skb holds before it
->    is used to derive end;
->  * reject end <=3D offset right after the range check and before the
->    MF/LAST_IN state machine, so a dropped fragment cannot leave
->    fq->q.len and INET_FRAG_LAST_IN modified;
->  * apply the same ordering to ip6_frag_queue() and ip_frag_queue(),
->    which share the check and the rb-tree invariant.
->
-> end =3D=3D offset was already rejected; end < offset is never a valid
-> fragment.
->
-> This issue was discovered by Tencent CodeBuddy Security.
->
-> Cc: stable@vger.kernel.org
-> Fixes: fa0f527358bd9 ("ip: use rb trees for IP frag queue.")
-> Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+On 25/11/26 7:55 pm, Greg Kroah-Hartman wrote:
+> 6.12-stable review patch.  If anyone has any objections, please let me know.
+> 
+> ------------------
+> 
+> From: Pablo Neira Ayuso <pablo@netfilter.org>
+> 
+> [ Upstream commit 3679da4ad8be84cddaf40bc307fef1fe13e051ff ]
+> 
+> Originally, the ct expectation support called nf_ct_helper_ext_add() for
+> confirmed conntracks, which is invalid, triggering a splat. This was
+> fixed by commit 1710eb913bdc ("netfilter: nft_ct: skip expectations for
+> confirmed conntrack") which restricted it to unconfirmed conntracks.
+> 
+> However, early insertion of expectations into the expectations list when
+> the conntrack is unconfirmed leads to stale entries pointing to the
+> wrong hlist_head through .pprev due to ct extension reallocation.
+> 
+> Commit 7c9664351980 ("netfilter: move nat hlist_head to nf_conn") moved
+> the nat hlist_head to nf_conn for this reason:
+> 
+>       1. ...
+>       2. When reallocation of extension area occurs we need to fixup the
+>          bysource hash head via hlist_replace_rcu.
+> 
+> I'd rather not increase the size of the struct nf_conn for this feature
+> has very limited scope: only one expectation can be created at a time
+> given expect_clash() will make nf_ct_expect_related() reports EBUSY.
+> For this reason, relax nf_ct_expect_related() not to drop packets in
+> case expectation creation fails, therefore, expectation creation becomes
+> best effort.
+> 
+> To address this issue, add an internal ct helper and attach it to the
+> conntrack entry to streamline the custom ct expectation support with
+> existing ct helpers.
+> 
+> Expose a new nf_conntrack_helper_release() function to release the
+> internal helper that is allocated and attached to the conntrack entry to
+> create the custom expectations. The nft_ct module removal always waits
+> for rcu grace period, then the NULL helper callback is observed after
+> this.
+> 
+> This patch also restricts the creation of expectations to different
+> helpers other than this custom helper that is created for this type of
+> expectations.
+> 
+> Fixes: 857b46027d6f ("netfilter: nft_ct: add ct expectations support")
+> Reported-by: Jaeyeong Lee <iostreampy@proton.me>
+> Link: https://patch.msgid.link/20260715144755.00ea7dfcd9f@proton.me
+> Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+> [ - ac46f3f35b6e ("netfilter: nf_conntrack_helper: add refcounting from
+>      datapath") is not backported because it reworks helper lifetime
+>      around a datapath ct_refcnt in 9 files, so one static nft_ct_expect
+>      helper is unhelped at nft_ct module exit.
+>    - d4beefc90a66 ("netfilter: nft_ct: support expectation creation for
+>      natted flows") is not backported because it adds expectation support
+>      for NATed flows, so the moved expectation code has no NAT
+>      follow-master part.
+>    - Context differs due to commit: 6031487d4e27 ]
+> Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 > ---
->  net/ipv4/ip_fragment.c                  | 13 +++++++++++--
->  net/ipv6/netfilter/nf_conntrack_reasm.c | 18 +++++++++++++++---
->  net/ipv6/reassembly.c                   | 17 ++++++++++++++---
->  3 files changed, 40 insertions(+), 8 deletions(-)
->
-> diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-> index 0688be8142c4b..3cc12e8b1786b 100644
-> --- a/net/ipv4/ip_fragment.c
-> +++ b/net/ipv4/ip_fragment.c
-> @@ -294,6 +294,17 @@ static int ip_frag_queue(struct ipq *qp, struct sk_b=
-uff *skb, int *refs)
->         end =3D offset + skb->len - skb_network_offset(skb) - ihl;
->         err =3D -EINVAL;
->
-> +       /* A fragment must carry at least one byte after its IP header,
-> +        * otherwise end < offset and the rb-tree ordering breaks.  Rejec=
-t
-> +        * before touching any qp state.
-> +        */
-> +       if (end <=3D offset)
-> +               goto discard_qp;
+>   include/net/netfilter/nf_conntrack_helper.h |   1 +
+...
+
+
 > +
-> +       /* tot_len must fit in the skb; IP_HDRINCL lets it diverge. */
-> +       if (ntohs(ip_hdr(skb)->tot_len) > skb->len - skb_network_offset(s=
-kb))
-> +               goto discard_qp;
+> +static const struct nf_conntrack_expect_policy nft_ct_expect_helper_policy = {
+> +	.max_expected	= NF_CT_EXPECT_MAX_CNT,
+
+
+I ran an AI-assisted backport review, and the finding looks correct to me.
+
+This backport replaces the configured expectation limit with a shared 
+maximum of 255.
+
+
+In net/netfilter/nft_ct.c, upstream 3679da4ad8be gives each object its
+configured helper policy:
+
+     ct_expect_helper->expect_policy[NF_CT_EXPECT_CLASS_DEFAULT]
+         .max_expected = priv->size;
+
+The backport instead gives every object the shared maximum:
+
+     static const struct nf_conntrack_expect_policy
+         nft_ct_expect_helper_policy = {
+         .max_expected   = NF_CT_EXPECT_MAX_CNT,
+     };
+
+The backport removes the evaluator's priv->size check without replacing
+it. A size-one object now supplies 255 to ctnetlink's eviction check
+instead of one. The supplied tip remains affected.
+
+I think we should drop this patch.
+
+thanks,
+Harshit
+> +};
 > +
->         /* Is this the final fragment? */
->         if ((flags & IP_MF) =3D=3D 0) {
->                 /* If we already have some bits beyond end
-> @@ -317,8 +328,6 @@ static int ip_frag_queue(struct ipq *qp, struct sk_bu=
-ff *skb, int *refs)
->                         qp->q.len =3D end;
->                 }
->         }
-> -       if (end =3D=3D offset)
-> -               goto discard_qp;
->
->         err =3D -ENOMEM;
->         if (!pskb_pull(skb, skb_network_offset(skb) + ihl))
-> diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter=
-/nf_conntrack_reasm.c
-> index f25ff2a12a824..953eb25e440c7 100644
-> --- a/net/ipv6/netfilter/nf_conntrack_reasm.c
-> +++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-> @@ -184,6 +184,14 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, =
-struct sk_buff *skb,
->
->         payload_len =3D ntohs(ipv6_hdr(skb)->payload_len);
->
-> +       /* IPV6_HDRINCL allows payload_len to differ from the real packet
-> +        * length.  Never let it promise more than the skb actually holds=
-.
-> +        */
-> +       if (payload_len + sizeof(struct ipv6hdr) > skb->len) {
-> +               pr_debug("payload_len exceeds skb length.\n");
-> +               goto err;
-> +       }
-> +
->         offset =3D ntohs(fhdr->frag_off) & ~0x7;
->         end =3D offset + (payload_len -
->                         ((u8 *)(fhdr + 1) - (u8 *)(ipv6_hdr(skb) + 1)));
-> @@ -193,6 +201,13 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, =
-struct sk_buff *skb,
->                 return -EINVAL;
->         }
->
-> +       /* A fragment must carry at least one byte after its fragment
-> +        * header, otherwise end < offset and the rb-tree ordering breaks=
-.
-> +        * Reject before touching any fq state.
-> +        */
-> +       if (end <=3D offset)
-> +               goto err;
-> +
->         ecn =3D ip6_frag_ecn(ipv6_hdr(skb));
->
->         if (skb->ip_summed =3D=3D CHECKSUM_COMPLETE) {
-> @@ -236,9 +251,6 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, s=
-truct sk_buff *skb,
->                 }
->         }
->
-> -       if (end =3D=3D offset)
-> -               goto err;
-> -
->         /* Point into the IP datagram 'data' part. */
->         if (!pskb_pull(skb, (u8 *) (fhdr + 1) - skb->data)) {
->                 pr_debug("queue: message is too short.\n");
-> diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
-> index 91a65fe673500..2f20b0f745cf5 100644
-> --- a/net/ipv6/reassembly.c
-> +++ b/net/ipv6/reassembly.c
-> @@ -124,6 +124,13 @@ static int ip6_frag_queue(struct net *net,
->         }
->
->         err =3D -EINVAL;
-> +
-> +       /* IPV6_HDRINCL allows payload_len to differ from the real packet
-> +        * length.  Never let it promise more than the skb actually holds=
-.
-> +        */
-> +       if (ntohs(ipv6_hdr(skb)->payload_len) + sizeof(struct ipv6hdr) > =
-skb->len)
-> +               goto discard_fq;
-> +
->         offset =3D ntohs(fhdr->frag_off) & ~0x7;
->         end =3D offset + (ntohs(ipv6_hdr(skb)->payload_len) -
->                         ((u8 *)(fhdr + 1) - (u8 *)(ipv6_hdr(skb) + 1)));
-> @@ -138,6 +145,13 @@ static int ip6_frag_queue(struct net *net,
->                 return -1;
->         }
->
-> +       /* A fragment must carry at least one byte after its fragment
-> +        * header, otherwise end < offset and the rb-tree ordering breaks=
-.
-> +        * Reject before touching any fq state.
-> +        */
-> +       if (end <=3D offset)
-> +               goto discard_fq;
-> +
->         ecn =3D ip6_frag_ecn(ipv6_hdr(skb));
->
->         if (skb->ip_summed =3D=3D CHECKSUM_COMPLETE) {
-> @@ -178,9 +192,6 @@ static int ip6_frag_queue(struct net *net,
->                 }
->         }
->
-> -       if (end =3D=3D offset)
-> -               goto discard_fq;
-> -
->         err =3D -ENOMEM;
->         /* Point into the IP datagram 'data' part. */
->         if (!pskb_pull(skb, (u8 *) (fhdr + 1) - skb->data))
-> --
-> 2.53.0
->
+> +/* No need to register this helper, this is internal. */
+> +static struct nf_conntrack_helper nft_ct_expect_helper = {
+> +	.name		= "nft_ct_expect",
+> +	.me		= THIS_MODULE,
+> +	.expect_policy	= &nft_ct_expect_helper_policy,
+> +	.help		= ct_expect_help,
+> +};
