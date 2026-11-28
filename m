@@ -1,106 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795884546;
-	b=s3+ng2VvVDlKmsa0olswQqKIc+0oCmptm8DRSitYNYivbeJmGEYOiA0d7wUTlUjsO14X
-	 MJQxjOAtuzA2wmikjyyG+G8pW9SkgO8+twG8WNsvD50FI6p5FJl5J4RTnQhSWSgsfSgSZ
-	 7Gyyy/D4QxehoGP38YL/1tFDOedBhBQyTMEe4eZUwXvYVAjdl1ximLYPLqV5v4gTK32oF
-	 blkIYALllDuVbJqZtXjYJaZFY4rcAmHCgKz341LcrqpQuk43FPbqjk97yMYifG6yPgs/h
-	 3fQg/1UwC3ERRL0yGwkkpoGXfoY2QnyHOZwK2whiM7o42qICi9CWqozXqcCofL3xB+g==
+	t=1795885103;
+	b=3m0evbdliNQfpENe+z/hk1lyHjfXFaL6LKaTFCqj3395iE+jXhzFYm4tOLRimrB6BRvD
+	 BEQ0DAl4qj+efY6vfuVQ4vsNRXhYSpA8UnFA6cCr1MliFxJMhoZpBWgVPVwI8z5jRZTm/
+	 H9vnWUBT+BWqhvLKQDIJwl34CG9BJlTkhl4uRELRln/n74H81soJXRduYze+ch4jqEcr1
+	 KCwhugH1FBzRZBCbZDGSYZwq73ZRTytuReUDajUx5leTN85cIYKFrDzoOdJSCtgGF2HIw
+	 ms0kjqpFdSJYMDPqKPMgOZzWjfibQ40yCo6Y9lLGO0EuMI410z97qRBa52e8VrXkSbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795884546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795885103;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8OqGmw2SGfVamCZPfshvrjdEmwowQ0IvqMg1UoSlGds=;
-	b=Fh+QANWyd1+sT6JZgvBqNYHWVsCnOrqD4qpylO5Ij0GibRsgbJojRHW980XTXS+SiHlG
-	 KuSrXZaIdL2hXqdtefSVGOF4ibvUWalOegxwMDip3lgj6qEErZDuEUGf6Pk2jqwdhAmxv
-	 cjD2r+29StViXG79trRMw6huScBlyBUaxIbAeWv/66qaz/dwY7K1nB8kTjMTZ+uGU8tf0
-	 onBUJ8QlqlvBkz+kL9/UL2B0/L57rC4bZQbdm6QLk9Qo4+V+BEgqu+aQgsLXgDq1kdvZG
-	 pXXI1nGM5OviZafSvuaeB85/Irkgg3F0xqPbAvhgH8fRsuW03fDzXkscw8NImw04m3Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9ILCeNtw6TJMqEBerWeWNF4jhp1/rFCO5JoGYAlQeqU=;
+	b=fcnB+x2o/Ygbfs1Ft5WqdikoRzoSKBMH/Fnhu1dTk6aROJf7BP4jNxVIrpV4jKKE7qHq
+	 X4CkYW6Qgnj1/AsWPdTYQKm3ppIM3OkO0GTatlh6vETTvngy+4VSSrh9odlFkpR+eXVdb
+	 ZgCeBhcSnn/OCGhjjZj8nYKHSbU4cgdeoQA69WbYdz8o3/+j1MuHLlD0n79T5DIeM1XBH
+	 2dn7cPVNsLh2+v8Cy5pb5FOPirhBFXCYp7XVY6icwwkcVyu1NoOIqEW5up3UME9c8wfKo
+	 fzH52hbUqckAepWNUMNSqRYVZxkwfmgcu6ADVhwP7nBYMdJjcm7z1ebRnwnMBPC0BHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NNPOuEnl;
-	arc=none smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cKP8AQzM;
+	arc=none smtp.remote-ip=209.85.216.68
+Received: from mail-pj1-f68.google.com (mail-pj1-f68.google.com [209.85.216.68])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CAD606A31C
-	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 16:49:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90CAD606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9FD5606A321
+	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 16:58:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9FD5606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NNPOuEnl
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so10317442a12.0
-        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 08:49:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cKP8AQzM
+Received: by mail-pj1-f68.google.com with SMTP id 98e67ed59e1d1-3ae6b4c669fso7681889a91.0
+        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 08:58:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795884545; x=1796489345; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8OqGmw2SGfVamCZPfshvrjdEmwowQ0IvqMg1UoSlGds=;
-        b=NNPOuEnla4149HTj55clLGPcI2MmPBNdbmLkQra7cL3fe/pwivLkttNmE12cxMJ9va
-         sxn8mwbFu9x7luw3fPrZIti1I6ZFNRNuKOp3ZM2u8ujdMTc7QPHJmwZ/6DcbZNyCZ9mF
-         Wq9Cwcwq4IdMXlJ9/DcB5wYWU5RzLsLZX1wugI6lW2rTM/B6k6jrrf9sX+uGg4bryhAX
-         z2aSyNUU6ucIcqymmsw9lVtI3+cQgOecAzwME7sJFaVZl/q3E/zzxp7kkLH0zn9QzXb6
-         E5pKV30LtkUeqHDPFLxywGcDNFH5WPuG9d7M+yC7Of5DVxNJuhH6KnVldlLUIqgxma9x
-         t8hQ==
+        d=gmail.com; s=20260707; t=1795885102; x=1796489902; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9ILCeNtw6TJMqEBerWeWNF4jhp1/rFCO5JoGYAlQeqU=;
+        b=cKP8AQzME8tLzuG8qYhT3Fc6sKoLVFUaEqJoi+z3JahKDKRjMiUJEDhlgL0FKeVrSG
+         5yJU337rD/3pjYEoHHkJGzErNHKILa/+b/I/5aMUqtfLEOrVGcVgUri5honcG83dIJkW
+         behfFksP7EnyaOAt2kvUNSIMVKrarOd0b7+LMXo8Eo1cBgruo9fWsPJbPOJZVZeqflYb
+         596GvHpDxEPzG4iBmhbi+Tp0FclKQVbBc02cBSJmIWxHVOgMMFz/HamDsYHJocGnbvV+
+         jAN1DVSzslx+5DPu7YEf6K6F+1ff2wjMzC6bIptR+GBf8typX5RdKEEuMEa+Pibcb3Lc
+         FTEg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795884545; x=1796489345;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8OqGmw2SGfVamCZPfshvrjdEmwowQ0IvqMg1UoSlGds=;
-        b=CzG3S1eL31XpPJSb8QDXoJhg1gR3dkFd9YymCgdPdvLmLpuDofN+l5Qr5+HzESKSHf
-         2k+jCn+t/6S3kLZhpifnYluvQGXsvl7VHMiQ/Lena/HEWPdYPvw+p9L40m3+JS5nYdEN
-         YuhCGfllTCMZkqd02ekxOvz7lPzIuklUYq0i0bcv1gWi2lSfl0d2cyDZ5ppRKlGUFW8Q
-         Kk5gqLuG0j21qiUwCvtr/gC+gzFEh8V9YOn6tfhb7ubhoG5lpILJHEFn8UTg+ceHLUgk
-         q9uqYkg94AbAR4blqNPubE0VAdOn3UYgIiQ+4BHCPUTY5tPhVOihq7SvmeVbIaGCIshU
-         Yg3g==
-X-Forwarded-Encrypted: i=1; AL+hErGWj6DlYJglX+qSBNf33Cp5p1IlmPTjv/avRZdOM65IMBbNWEl393UjpdpOq2Tby9uvWzIQRFM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/w4TV++WwJWdYTc/GTqP8PJ+R0Q0JdIueLdzHnN/KcE2Z3tZIf
-	+QK1VQe9nwjMXisIxBPWnlRH4cqeVvIT5hkGUR+lL/lk4L95PzvdJ6qAYUmOYdSOGqOO7jM0RvQ
-	FN7ZcIfnx
-X-Gm-Gg: AZFdTZdN9K9200kVXkUakfrhzxgRFe6HpHMA8I0EoBnL6EAM83z0Aih943MEbvHkmRU
-	//Uvv2HYYdpItH8ykgu2DgHxJnOsFNmw6qGMsoqGLYtS4wf4b7SpnPfZy6mwpp8rUnffZisGv71
-	XSmUY3uHkirQuCngoXiEAh0+xJRtHXzaAftCf7u0d/OI9l9h4DfRCWOygSipub3toCs5qCIZBh2
-	F23qjFKlQ+tpiD2NwN7ZhDGbC+RQIsq7EOoVALHy0gqiDZIZuFH4Tb0Zt4M0ne45g4MleWJF79J
-	b8WzQyDmZ/xZT7YijGD1VmGrezAlYTk5CM3WlsJjsCrqM5CQ3xgzQDJK4Ua7OeJ4puo/hGqtdHb
-	UuRsII+c3kj8XQN2NjiO3Y/osWo1qo4wFlMMa5zhNbeAsPxv2u2IeXXnkTf48VS9D6NoyPY7WBX
-	CWDhvMl/COqEdkXHIPzzu2JrbS0B4JO6DPaak0HKUQ5igLOJ6pqRzrcyyVe657zeokc1aTIlUCP
-	/Bk1jUkNCy/xnz33c/f+99S2ilevsfzZer4DHRsZmcV2Ll+5BUADALq73uObBWb8lWXY0jw0R0g
-	eQmU9SftA3mPBYmeZJYpw9+/Jmx7EqWTiGF+BF/Pn1Ys7G9WvqLIS9VNGCH0VW/iTqo6RvXEgs8
-	3EJyzzXQn6OcXxj/QBomKlysfqiVp2NqxPGeB/6uVvyLSBrnbYi54mKVcd95hiHB1efjqDObx2A
-	SsgZtc8RANefNQgRak2qnl/1eR9CEfn7EKGr/PP5UYM68SP9W1RPZI1V7v4RFCczKGyoQtaHANz
-	L+0peK5mrQyPpu8Ih9YIRj7hzg1NidCBISgQ+B2ffPxFrZR44XIeygtlDqcB/ksBEfZGkY8J1zp
-	rR7aDbqrbqZHGk08CtTRuQrTaEgipaASXLQ=
-X-Received: by 2002:a05:6402:400d:b0:6b8:7803:30ad with SMTP id 4fb4d7f45d1cf-6ba37e648b8mr20120651a12.16.1795884543964;
-        Sat, 28 Nov 2026 08:49:03 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370e78a7sm11806825a12.16.2026.11.28.08.49.03
+        d=1e100.net; s=20260707; t=1795885102; x=1796489902;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9ILCeNtw6TJMqEBerWeWNF4jhp1/rFCO5JoGYAlQeqU=;
+        b=xJ9013DS0JQ7dce/MK6eDi8NoBpsQ5vInzEWWtkU1inHjTUsNfnEFYvgTlXbPlsKfr
+         czlKae3EKgkw8/kn40buxYSw4WoJD4s0ITHxSVKGqc6REKbQyChfQTCmBxGzcBBzkTuV
+         ESl4lxE1Z1tB81wWZ3scyAObuz41dwSMXWfSXOSv1YQn2nH5BC06MpobeJIn4kjLx7Ou
+         +y3GgNvt2N/wU8lJuR6lASxX7pma42DGg+oh8bucRcxT6CHYzH2pLeWwG7G0GSpi5zhy
+         3Y9LU2yFKgimOfG6tsSN8HKg+tWuust8td6kHjmt5z0ZxsNt7vlL/RydfBVyv8oZo1Ld
+         iQ1A==
+X-Forwarded-Encrypted: i=1; AL+hErGL2BVImpQ2sQ5WTC2bNiExaWOA0pkD/cC4D3M7FJoLaF0ejwyROdkDj+ItNCDg/BDemZR0KHI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QubUtA5Yntmjx+p85DjZcp87LaKCVKOoT8m3sAE1k3ExGRRWe
+	R8AajhtcONDybFbjYmW5NLrmvI4BJBy7hK561MV389g29pR/QGUVlL4t0qaGzFlE+kiBEw==
+X-Gm-Gg: AZFdTZcSjOkNv+LyWs193SAx3sUGsReyzpAMGipvmunTyr1SgMNq0ShVtIPfisUDoGH
+	7f7NMXQuCs7pbPjF2ieJeBkVlueJRQK2dOy3iLdQuR232jIkatWwPyjf8o4X4GD1EzY11dF4ip+
+	ZJnajDyUau8fSBeo5nYNYmjeoIbclfHd9YQssPRaxN2jJOM7XMbW3NnYwKQ8epIKQwfoKVrK3hE
+	lyk4EYcJ9PffkX06RA6lZ0sg24Km9gKZf5O7ljbitiRl/HkFt8p1rK/KLQcVU27NrjfYD9j47mJ
+	oOFjBlH3rDLZxpCSkn9WPplIqUwuG2Z4xQwvtJyR/NECIzOV2iZSBcJVZ0DQHuypEpCOClqwXYD
+	FOzTtVjgfDT57y+DzHwkYXXG98h0mm3XUydqaRbN9dhSGIHfpAvswofla3N+8NTHO0ldccK4rTr
+	E7Kzpx+sGK9MWnH5KvZ6aE8/XDw7Gha+0Y0SBptoMoUzQ+jivB/QV71zRFLMzefxrkEKZN8ubTO
+	qChL6V8zslcABcDGPJSpWjaKZdIC83LtgLQJKY+Fe62qWGuqGC9bB7qWPOJsLq7hkVmvQNJtj17
+	b8NVpj3Du3W84cktSqdRtK5RGwFvTqXrvzBjT6IUxNF4044=
+X-Received: by 2002:a17:90b:2247:b0:3b3:fe38:d8d4 with SMTP id 98e67ed59e1d1-3b40a5f92ddmr23046039a91.34.1795885101740;
+        Sat, 28 Nov 2026 08:58:21 -0800 (PST)
+Received: from AERO17.orionisli.com ([64.118.149.232])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea770asm15102730a12.3.2026.11.28.08.58.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 08:49:03 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: willemdebruijn.kernel@gmail.com
-Cc: netdev@vger.kernel.org,
-	davem@davemloft.net,
-	kuba@kernel.org,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	willemb@google.com,
-	stable@vger.kernel.org,
-	hassansultan@google.com
-Subject: Re: [PATCH net v2 2/2] net: gso: fall back to skb_segment when fraglist cannot satisfy checksum
-Date: Sat, 28 Nov 2026 17:49:07 +0100
-Message-ID: <20261128164907.3052292-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <willemdebruijn.kernel.609ac1383a60@gmail.com>
-References: <20261120044733.222627-1-willemdebruijn.kernel@gmail.com> <20261120044733.222627-3-willemdebruijn.kernel@gmail.com> <20261122164204.4058652-1-julius@bairaktaris.de> <willemdebruijn.kernel.609ac1383a60@gmail.com>
+        Sat, 28 Nov 2026 08:58:21 -0800 (PST)
+From: Pufan Jin <cyan2254650260@gmail.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] reset: core: translate GPIO specifier via of_xlate for reset GPIO devices
+Date: Sun, 29 Nov 2026 00:58:14 +0800
+Message-ID: <20261128165814.740455-1-cyan2254650260@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,36 +94,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Willem de Bruijn wrote:
-> How about splitting into two series.
->
-> One that is not ipmr specific: patches 1 and 3.
+In __reset_add_reset_gpio_device(), when parsing GPIO arguments from
+firmware nodes, the code assigns:
+  offset = args->args[0];
+  flags = args->args[1];
 
-Agreed. They are "net: gso: segment length of encapsulated GSO
-packets", with a third patch that counts the SCTP header of
-encapsulated SCTP GSO packets:
-https://lore.kernel.org/netdev/cover.1795884313.git.julius@bairaktaris.de/
+However, this assumes a direct mapping between the devicetree GPIO
+specifier argument and the driver's internal GPIO chip pin offset. While
+this holds for controllers using the standard simple 2-cell binding,
+it fails on GPIO controllers that implement a custom of_xlate() callback
+(such as Tegra's tegra186-gpio, where GPIOs are addressed as
+TEGRA186_MAIN_GPIO(port, pin)).
 
->     Checking only !(gso_type & SKB_GSO_IPXIP4) lets compound tunnels with
->     SKB_GSO_IPXIP4 set slip through: FOU/GUE over IPIP/SIT
+This leads to two issues on such platforms:
+1. Wrong pin assignment or lookup failure: Since args->args[0] is not
+   translated through chip->of_xlate, the GPIO hardware offset passed to
+   PROPERTY_ENTRY_GPIO() does not match the chip-relative pin offset,
+   causing the driver to request the wrong GPIO pin or fail with -EINVAL.
+2. Unparsed or corrupted flags: Devicetree GPIO flags are not parsed
+   through chip->of_xlate(), preventing drivers from translating or
+   validating custom cell flags.
 
-Agreed. The filter is gone in v7, and FOU/GUE aggregates carrying IPIP
-or SIT are segmented before ip_encap() like every other encapsulated
-GSO packet.
+Fix this by looking up the gpio_device from args->fwnode earlier,
+retrieving its gpio_chip, and invoking chip->of_xlate() when the node is
+an OF node. The resulting translated hardware offset and flags are then
+used for subsequent reset-gpio device registration.
 
->   2. Full fix (matching ipip netdev semantics): Segment already-encapsulated GSO skbs (skb_gso_segment(skb, 0) / software GSO) before calling
->   ip_encap() in ipmr_queue_{fwd,output}_xmit()
+Fixes: c721f189e89c ("reset: Instantiate reset GPIO controller for shared reset-gpios")
+Cc: stable@vger.kernel.org
+Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
+---
+ drivers/reset/core.c | 35 ++++++++++++++++++++++++++++++-----
+ 1 file changed, 30 insertions(+), 5 deletions(-)
 
-Agreed. v7 1/2 does this in both ipmr_queue_fwd_xmit() and
-ipmr_queue_output_xmit():
-https://lore.kernel.org/netdev/cover.1795882892.git.julius@bairaktaris.de/
+diff --git a/drivers/reset/core.c b/drivers/reset/core.c
+index 1ae7ca1e8..ce524820b 100644
+--- a/drivers/reset/core.c
++++ b/drivers/reset/core.c
+@@ -1072,6 +1072,36 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
+ 	offset = args->args[0];
+ 	flags = args->args[1];
+ 
++	struct gpio_device *gdev __free(gpio_device_put) =
++			gpio_device_find_by_fwnode(args->fwnode);
++	if (!gdev)
++		return -EPROBE_DEFER;
++
++#if IS_ENABLED(CONFIG_OF_GPIO)
++	if (is_of_node(args->fwnode)) {
++		struct gpio_chip *chip = gpio_device_get_chip(gdev);
++
++		if (chip && chip->of_xlate) {
++			struct of_phandle_args of_args;
++			u32 of_flags = flags;
++			unsigned int i;
++			int xlate_ret;
++
++			of_args.np = to_of_node(args->fwnode);
++			of_args.args_count = args->nargs;
++			for (i = 0; i < args->nargs; i++)
++				of_args.args[i] = args->args[i];
++
++			xlate_ret = chip->of_xlate(chip, &of_args, &of_flags);
++			if (xlate_ret < 0)
++				return xlate_ret;
++
++			offset = xlate_ret;
++			flags = of_flags;
++		}
++	}
++#endif
++
+ 	/*
+ 	 * Later we map GPIO flags between OF and Linux, however not all
+ 	 * constants from include/dt-bindings/gpio/gpio.h and
+@@ -1086,11 +1116,6 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
+ 		return -EINVAL;
+ 	}
+ 
+-	struct gpio_device *gdev __free(gpio_device_put) =
+-			gpio_device_find_by_fwnode(args->fwnode);
+-	if (!gdev)
+-		return -EPROBE_DEFER;
+-
+ 	guard(mutex)(&reset_gpio_lookup_mutex);
+ 
+ 	list_for_each_entry(rgpio_dev, &reset_gpio_lookup_list, list) {
+-- 
+2.56.1
 
->     Use skb_csum_hwoffload_help(skb, 0) instead, matching
->     validate_xmit_skb() on an ipip device.
-
-Agreed. v7 1/2 completes the checksum with skb_csum_hwoffload_help(skb, 0).
-
-Julius
