@@ -1,61 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795889862;
-	b=SwFkJ0WUfPiFhWLWyKjHl0v/hr0f1MIW4H7YLj4uJ2j+hjIqkfEPdTmzXsYL0Zwlpavv
-	 GdLzSn+5C7t9tIHFSKQO2MVj3IgU2nlqM8cFTIJ93VF3ubIrmfvB29zoLq+h/s+FVcAHM
-	 1IYX8lY2t1n+wEgu4bP09HtoWBLktnGWJAXQo7v3ftEmolYhNtStm33XRmIFP+AaZc8+Z
-	 2E/hcjm/bX5zjhiKUlqrfyH0a0ZMMjjOt7ioenVXEIJK0tjyLxm8rQbfJYU8k8xo9LypD
-	 pQKvbdNKXiBa6ImOekUtUiwx9fMjMZvPfzp/QPZcoyM9+Xlioh6oPh/ySTshE7LRpcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795889862;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZdRFz1P+O2wUOFarXzrOPnFL0+E/BJQ0reSXyFaBVtI=;
-	b=y83U6wp0T89fHGCgOfUGlV9UHetZ29ofSWFE4cRAmMe9lpTVPCSe6Cd4YwpesIVxpl4u
-	 rvN7UcaRZzdb8VczSlFoykpI+0oKMFipm9C3vLublXvy0XYT7KpJ7Ndf0JU6/5BSZU/+F
-	 NmCx/rimoQ9ixYORmuRv9wfeS34UUoZV5ouxSRpnat+eHSl1eBSQ3gREO3fLfLmfFugBr
-	 NV6hSReBY6xUEljKebQL0mU8HrDGoWf6W/Cr4w3EMZMbrhB4j6KmKZAZsh2+Wlpnxmfyu
-	 RIKFuGNZxqj+SPWEAL2gGBwtkis/KCN9mEpassbdtomcDaq27CY3+4X2/ZGjvjo/xCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPPOsXkS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795890523;
+	b=BRPMGWL7uTbWZqz2uOaV6YHPIVMHgBM4LOy6URhZbE74701LNA5VK6+jhKVGSEELsi4L
+	 k4ZTzKIHo6xqwrsDYgqDeO7M1aTuwFr20ZIbhQMoCwkFDp4u8ZHRTEU8Q+rR8D4a5NAs9
+	 dzFnM9c1/dmytOmqVbub/5suqmn54ia6d4fOZITjG0qqxmYy3xURRpw+ViO5HdnZeEgjs
+	 8zaHmjtxMisCF6sr9jObzIwnVAWwd3+ry+o3JdXc/CrTlXvdgMGNtGpp3rlhf2mp04qRN
+	 Gume8X4sRMB2M3clzgiwbiycjjCs+9QKtIOraQ2Jbo/LP3GFXzfzPHi+o5N1Nu7pGmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795890523;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=H5KDlshZO6k8zli7g0nQDjEZH6UyTaQrsaLykwKCups=;
+	b=DDJFb1Io1CYpvhBdIgxNLZV0UmnGoAt4KBSilfU3/SolHe9pKRbmwVGUa8ZcQEIFk61b
+	 gjKM52VW+csrBCO9xFrnuRYMa+4lDOcRJLp/0jNb9iNbgLfk4xEcLMocB93u5D3UjFNoA
+	 7TZccGvsji5KzCwEfOAdkRjFczulEAssmICgGwBQ9cwGR8pMTY8aR5CqZ9LfCwsZ33mGH
+	 0hjkHOwFd3x0DB8NjnKmCTnld5oz0KJZRN+w7LACOVcZb8U5USh8TWCHCV/pNtu11gbSY
+	 waOZfah84Sy2bnCF2w5JXvjWgJL8P9GlhXDMrhGuX0bxWENPBggaJKy6uJe2nrm+l7w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.tenstorrent.com;
+	spf=pass smtp.mailfrom=tenstorrent.com;
+	dkim=pass header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=QGSQe0st;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E47606A31C;
-	Sat, 28 Nov 2026 18:17:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9852606A321
+	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 18:28:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9852606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oss.tenstorrent.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tenstorrent.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPPOsXkS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFF461F00897;
-	Sat, 28 Nov 2026 18:17:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795889861;
-	bh=ZdRFz1P+O2wUOFarXzrOPnFL0+E/BJQ0reSXyFaBVtI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QPPOsXkSK7ugcz0Fu71I9XF37uIkWIs5HzufIFmcmOMq4/27XFFN95o47G8YSWTaA
-	 xQC6Km6ErfPsjr8XX7zIvyT9zyc9jtJ9Sb4P6ThRMLyKZ0Q6E5OXfG2FDNqmxBaNXA
-	 8/+TVKgdpRJdQolucSbw95cIL8DfOetZfX5U1XWI1E6/fnx0AbvmCTBRqG2GR02k65
-	 UOnxKTYERLb6OACKFCooCBoc5mtJn9hNNArprCl/GGooOmNa7LaKRXOkJVd9fCI0iQ
-	 R8yHx3XIRQE+WR0xAmGfx0Wuxt4SnAkE7qurjCkzKdRMUPXtcZc4GpV99YNGrXrEKE
-	 tMnEgbFmHFf/Q==
-Subject: Re: [PATCH net v3] net/smc: bound the DMB-nocopy send-buffer credit
- by what was sent
-From: netdev-bot+sashiko@kernel.org
-To: piyus@iiitd.ac.in
-Cc: wenjia@linux.ibm.com, jaka@linux.ibm.com, alibuda@linux.alibaba.com,
- tonylu@linux.alibaba.com, guwen@linux.alibaba.com, netdev@vger.kernel.org,
- linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- kapil@presceralabs.ai, stable@vger.kernel.org
-Date: Sat, 28 Nov 2026 18:17:40 +0000
-Message-ID: <179588986049.3135.2340709178320333740@kernel.org>
-In-Reply-To: <20261124180257.622064-1-piyus@iiitd.ac.in>
-References: <20261124180257.622064-1-piyus@iiitd.ac.in>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=QGSQe0st
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67da69e7c31so10047175d50.3
+        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 10:28:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795890522; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ceWs2sD8eU6JuqhkF25TxIyAkv/M72Wy8xCnuSCVy0g9+0zT7gnQRPE7VYVOUK2Y5E
+         PK1xmGzCtZOqi+io6XwaEh7B4IcasVY2T/PkvzDEKifGJPgo9F4EAoYKm6iKAQsksyPN
+         qx0exvhycs4BAzBJoElfnVgm0SyChG3IAFQcVvqerhGqWeLgVdBv9tm/hRzEKE2KQtGJ
+         JqTkkugQ1l3iu4CcxVZhG0JEwp0+0uWMwBV8pc5clZ9NuINOn63ygLFLre1T6Xu9+gkV
+         CJrbWifEZQc+azrigTDBFSukT3S/rR20E03OhHeJJDa66ut3MsxuzkmvcSy8e7uxJfk4
+         YTZg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=H5KDlshZO6k8zli7g0nQDjEZH6UyTaQrsaLykwKCups=;
+        fh=aD4PqyGMBbs2mdQR0ZCePNlo7yXXCC95jhpLgoCp734=;
+        b=CZ4WGEBentmlfPQfiRxxzz8gNG3+2siokA+74hpG80/rJs4GM2fJHXcBj4ePRJx/XV
+         JFDGoSTIfAvXb3bvyMLDaA0cG36TV7ppJT4b8JKt/jOiKBu7Kgy4yARPhb/NrWTx2r3s
+         i81Dk2YdwrpfAKInC2lMvN4HXBSzpSufxWe3E4iKIj/yZx2t5srcs5cngNNVofikClAN
+         GxRkX6mzHiq7gS3o1/QpGLXz3o/vDBVFIl2Q9//u1XB6c2RNxa0zMCyEAkR8URedmHYY
+         SrcHAPmkOFNsTKplWU/VrC5EOHC0ezLToqeF6MnvaKpomNsV3KjzLquOSdyMrEuLo5ok
+         FtCw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tenstorrent.com; s=google; t=1795890522; x=1796495322; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=H5KDlshZO6k8zli7g0nQDjEZH6UyTaQrsaLykwKCups=;
+        b=QGSQe0stvKDF81xmNZprrubBauOHFkvGuED7xREr3io27eVMW6FPMr5wDqVegg6Dd7
+         FmTFp130tXSKGMZ5kRYtrzQIYjdmW1tqR1mr9RISxJjWoL/tHPoz4dqiFd+fghLizpOr
+         5qFaYsw28/ZeU5qBleAfVtF+mF4XjnZGTco0F2WkdIwUJFa/+iUM1Dgd1RmaNqzOhHRg
+         a9qnhnGGD7qhro2/TrYB0og96UYap3ETnsD029MzpSa+YxMRRkmPnTCCgPGmGpnYRift
+         djUnoWoa38uFrPXk3iAUKKWbmbhBuBdq6U2RfYMa8lrPYJ/4NZWDWBcrBDbYOR+9igvG
+         gGug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795890522; x=1796495322;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=H5KDlshZO6k8zli7g0nQDjEZH6UyTaQrsaLykwKCups=;
+        b=xIblNBCBjf+379XQNTBvrOrpB66RiiBhQ4XAVvJVFq/4ovC3jD/6j5YZ6taKCeFDYT
+         sdJq64J3oKf2pGK7vVDeD8GiRLWk2ovmxgj0U+hyL6dAiyS+6xrEqtUZ/Rwl6gRE5oqJ
+         6XcOEBaKeMWqFBtHs0E3h7MAZ+S64MrZUAfyGLPQlYmgT2p2gCNSQwIzIfqtD+4EQion
+         OyUC1EbwHo3YAzTwGvyAuZ8b3RxkI3cFlS0mfxsGE2YmNQUwYQlaLQKJVRGjHZ3Yed9y
+         tsR5mhwJ9EoxpBd8UUn5xx0Vbk2KMnO0cR6xFttP6R3wzSV3UV2yOTqrfaJs3aydimEB
+         CGsw==
+X-Forwarded-Encrypted: i=1; AL+hErGpcaGvsp25EapZOaXevxU1ocbwc4pGR8Ny2J0Qu+Fdy/x7QVZplz0OohWH2vHUa0l/yxNUuXo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9TELFxAX4vk5aMGOi6efBbat6VUPC5o5g9ID/ZrrHXXmlmnjMu
+	BbqZ4TJBevNdTyGGDuG1bInDzJ7r8NrjbdPI3nQVhOjaY7s6yR6svOiAq/UB9cURKmGsDNpxHB1
+	BfXyDBVLJNc+w+BhKWOUqTNoU0Iba3MRF/vJygm0wlrPvkHC5TNbzjSoHlA==
+X-Gm-Gg: AZFdTZd61U8Zdz4Wqzvjx1g3VghSvetTk9ByTI7MHs91IA8AX2e3hP30NZgbfPmV0Fy
+	sENd1WzJqk5K8xeVtYnvPlvzNKkG423GfyIz0QwxQGRxGaj/zP6s4dXfbkg5YduMwCJ3KA4Tlqr
+	X5o7VdMzZQYkNocFql4KTTQen+mchuizA4Ziq6xQ1MTg1DB3ukFbWbENGwPpOCxhMdQiPTMqT0/
+	95UK+t8iB+j8AjtftDFYlwNPRHAH2IyH6KReIkTDhRqrj95wj4TnV3bJ17n6wVx9ZkQUA0KoFJ5
+	uunFw7b3VpM1LdS7GRSUj2RNRllDLbClVppo8tnA9UY9wLUSGNdyOqbH4LK2aTL6omgqPCcw2LA
+	j9hzGa9LJ/xMHQC6ac9SLwkMO4naAMA0czcdPG4NeE8NoQ+dPO1+EbxuXpxfQTXqnHBW1wUFqDj
+	i/KrB6T5nfimXc+QQWuOmykaUjAQ==
+X-Received: by 2002:a05:690e:4891:10b0:67d:be3c:9582 with SMTP id
+ 956f58d0204a3-67df449824cmr9371427d50.74.1795890522147; Sat, 28 Nov 2026
+ 10:28:42 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,206 +105,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261127132958.2714501-1-lee@kernel.org>
+In-Reply-To: <20261127132958.2714501-1-lee@kernel.org>
+From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+Date: Sat, 28 Nov 2026 12:28:31 -0600
+X-Gm-Features: Aa3M54oQdM03MJf4PgL0Ruo6EP2JNZQRLh_LJ7oypx9cVxd1wyP_7u-WnMa9NlU
+Message-ID: <CAEev2e9aYuRtYg=W=+PNi+bfhxUv8JHn=yJBzgZTDdT8Cy3STg@mail.gmail.com>
+Subject: Re: [PATCH v2] clk: tenstorrent: Use prepare/unprepare ops for
+ Atlantis PLL
+To: Lee Jones <lee@kernel.org>
+Cc: Drew Fustini <fustini@kernel.org>, Joel Stanley <jms@oss.tenstorrent.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, linux-riscv@lists.infradead.org, 
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Hi Lee,
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+On Fri, Nov 27, 2026 at 7:30=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
+>
+> The Common Clock Framework invokes .enable callbacks in atomic context
+> with interrupts disabled and enable_lock held.  In atlantis_clk_pll_ops,
+> atlantis_clk_pll_enable() is registered as the .enable callback yet
+> waits for PLL lock using regmap_read_poll_timeout() with a 500 us sleep
+> interval, triggering a sleep-in-atomic bug via usleep_range().
+>
+> Convert atlantis_clk_pll_ops to use .prepare, .unprepare, and
+> .is_prepared instead of .enable, .disable, and .is_enabled so that the
+> PLL lock wait executes under the sleeping prepare_lock rather than
+> atomic enable_lock.
+>
+> Fixes: 23c8ebc95284 ("clk: tenstorrent: Add Atlantis clock controller dri=
+ver")
+> Closes: https://sashiko.dev/#/bug/linux-980395a6-f282-478a-bf18-b5695a725=
+735
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+> v1 =3D> v2:
+>  - Switch from .enable/.disable/.is_enabled to .prepare/.unprepare/.is_pr=
+epared so PLL lock polling runs under the sleeping prepare_lock instead of =
+enable_lock, per Brian Masney's review.
+>  - Keep regmap_read_poll_timeout() rather than switching to the atomic va=
+riant.
+>  - Drop Anirudh Srinivasan's v1 Reviewed-by tag due to the implementation=
+ change.
+>  - Drop the other patches from v1 that were already applied or superseded=
+.
+>
+>  drivers/clk/tenstorrent/atlantis-prcm.c | 12 ++++++------
+>  1 file changed, 6 insertions(+), 6 deletions(-)
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+This patch fixes the follow error reported by enabling
+CONFIG_DEBUG_ATOMIC_SLEEP.
 
-- [Medium] The new bound in smc_cdc_msg_recv_action()
-  (net/smc/smc_cdc.c:381-384) reads the live cursor conn->tx_curs_sent…
-- [Low] The commit message says "smc_switch_cursor() uses the longer
-  distance, but it rewinds tx_curs_sent to tx_curs_fin first and…
-- [Low] The commit message says the problem "is not reachable from a
-  hostile peer today" and that "this is hardening rather than a fix for…
-- [Low] The new block comment in smc_cdc_msg_recv_action()
-  (net/smc/smc_cdc.c:365-380) refers to "the fin <= sent <= prep order…
+[    0.295960] BUG: sleeping function called from invalid context at
+drivers/clk/tenstorrent/atlantis-prcm.c:329
+[    0.296056] in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid:
+1, name: swapper/0
+[    0.296089] preempt_count: 1, expected: 0
+[    0.296484] CPU: 0 UID: 0 PID: 1 Comm: swapper/0 Not tainted
+7.2.0-00071-g9a0518d4d70d #2 PREEMPTLAZY
+[    0.296651] Hardware name: Tenstorrent Atlantis RISC-V Machine (DT)
 
---
-
-net/smc: bound the DMB-nocopy send-buffer credit by what was sent
-
-On the SMC-D DMB-nocopy path, the send-buffer credit taken from the
-peer's consumer cursor in smc_cdc_msg_recv_action() is now bounded by
-the bytes sent but not yet confirmed (tx_curs_fin to tx_curs_sent).
-tx_curs_fin is advanced by the bounded amount instead of being assigned
-the reported cursor.
-
-Link: https://lore.kernel.org/all/179552966151.3135.8162716126718648323@kernel.org/
-
-> Unlike the failover path in smc_switch_cursor() this is not reachable
-> from a hostile peer today.
-
-[ ... ]
-
-> So this is
-> hardening rather than a fix for an observed attack
-
-[Severity: Low]
-The message describes this as hardening with no in-tree trigger, but it
-also carries:
-
-> Fixes: cc0ab806fc52 ("net/smc: adapt cursor update when sndbuf and peer DMB are merged")
-
-v2 was also posted against net.
-
-The patched branch only runs when smc_ism_support_dmb_nocopy() is true.
-The only provider of support_mmapped_rdmb() is
-drivers/dibs/dibs_loopback.c. The overflow was only reproduced with a
-debug patch that forges the cursor.
-
-Should this go to net-next without the Fixes: tag instead? The maintainers
-will need to decide which tree it targets and whether the tag stays.
-
-> smc_switch_cursor() uses the longer
-> distance, but it rewinds tx_curs_sent to tx_curs_fin first and advances
-> both, so the order holds there; here only tx_curs_fin moves.
-
-[Severity: Low]
-Is this accurate for the tree this patch lands in? In this tree,
-smc_switch_cursor() applies an unbounded diff taken from the peer's
-cursor:
-
-net/smc/smc_core.c:smc_switch_cursor() {
-    ...
-	if (smc_curs_comp(conn->peer_rmbe_size, &cons, &fin) < 0) {
-		...
-		diff = smc_curs_diff(conn->peer_rmbe_size, &fin, &cons);
-		smc_curs_add(conn->sndbuf_desc->len,
-			     &conn->tx_curs_sent, diff);
-		smc_curs_add(conn->sndbuf_desc->len,
-			     &conn->tx_curs_fin, diff);
-
-		smp_mb__before_atomic();
-		atomic_add(diff, &conn->sndbuf_space);
-    ...
-}
-
-It has no sndbuf_desc->len - sndbuf_space limit. That bound seems to come
-from the companion patch "net/smc: drop the connection when the peer's
-failover cursor is impossible". This commit neither contains that patch
-nor names it as a prerequisite.
-
-Could the sentence be dropped, or could it name the companion patch
-explicitly?
-
-> diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
-> index 32d6d03df3214..ecac93023d327 100644
-> --- a/net/smc/smc_cdc.c
-> +++ b/net/smc/smc_cdc.c
-
-[ ... ]
-
-> @@ -361,13 +362,34 @@ static void smc_cdc_msg_recv_action(struct smc_sock *smc,
->  			diff_tx = smc_curs_diff(conn->sndbuf_desc->len,
->  						&conn->tx_curs_fin,
->  						&conn->local_rx_ctrl.cons);
-> +			/* This difference comes from the cursor the peer
-> +			 * reported, which is taken as it arrives.  The peer
-> +			 * can only have consumed what this side actually
-> +			 * sent - smc_tx_rdma_writes() advances tx_curs_sent
-> +			 * together with the producer cursor the peer sees -
-> +			 * so bound it by that and advance tx_curs_fin by the
-> +			 * bounded amount rather than assigning the reported
-> +			 * cursor.  The invariant below then holds by
-> +			 * construction, tx_curs_fin stays inside the send
-> +			 * buffer, and it stays at or behind tx_curs_sent:
-> +			 * bounding by sndbuf_desc->len - sndbuf_space would
-> +			 * also admit bytes that are only PREPARED, which
-> +			 * would move tx_curs_fin past tx_curs_sent and break
-> +			 * the fin <= sent <= prep order the three cursors are
-> +			 * documented with.
-> +			 */
-
-[Severity: Low]
-Where is this order documented? The commit message also says "the
-fin <= sent <= prep order the three cursors are documented with in
-smc.h".
-
-In net/smc/smc.h, struct smc_connection describes each cursor on its own
-and states no ordering between them:
-
-	union smc_host_cursor	tx_curs_prep;	/* tx - prepared data
-						 * snd_max..wmem_alloc
-						 */
-	union smc_host_cursor	tx_curs_sent;	/* tx - sent data
-						 * snd_nxt ?
-						 */
-	union smc_host_cursor	tx_curs_fin;	/* tx - confirmed by peer
-						 * snd-wnd-begin ?
-						 */
-
-Could the order be added to the smc.h struct comment, or stated here as
-its own rule?
-
-> +			unconfirmed = smc_curs_diff(conn->sndbuf_desc->len,
-> +						    &conn->tx_curs_fin,
-> +						    &conn->tx_curs_sent);
-> +			diff_tx = min_t(int, diff_tx, unconfirmed);
-
-[Severity: Medium]
-Can this read of conn->tx_curs_sent tear? smc_curs_diff() loads
-new->wrap and new->count separately. Nothing here takes a snapshot of
-tx_curs_sent, and send_lock is not held.
-
-The writer can run at the same time on another CPU:
-
-smc_tx_sendmsg()                     (lock_sock() owner, slock dropped)
-  smc_tx_sndbuf_nonempty()
-    smcd_tx_sndbuf_nonempty()        (spin_lock_bh(&conn->send_lock))
-      smc_tx_rdma_writes()
-        smc_curs_copy(&conn->tx_curs_sent, &sent, conn);
-
-The reader runs as:
-
-smcd_cdc_rx_tsklet()
-  smc_cdc_msg_recv()                 (bh_lock_sock() only)
-    smc_cdc_msg_recv_action()
-
-Take fin = {W, f}, old sent = {W, c1} and new sent = {W+1, c2}, with
-c2 <= f.
-
-If the read sees {W, c2}, unconfirmed is 0 and a valid credit is
-dropped. Neither sndbuf_space nor tx_curs_fin advances, although the peer
-has confirmed those bytes. The credit only comes back on a later CDC that
-moves cons.
-
-If the lost amount is more than half the buffer, the receiver's
-smc_tx_consumer_update() may never send another update. Could a
-unidirectional sender then block in smc_tx_wait() with
-sndbuf_space == 0? This stall was not traced end to end.
-
-If the read sees {W+1, c1}, which needs load reordering, unconfirmed is
->= len. min_t() then does not limit a forged cursor, so the overflow this
-patch closes is open again inside that window.
-
-Other readers of tx_curs_sent outside send_lock take a snapshot first.
-One example is smc_tx_prepared_sends(), which this function calls a few
-lines later:
-
-net/smc/smc_tx.h:smc_tx_prepared_sends() {
-    ...
-	smc_curs_copy(&sent, &conn->tx_curs_sent, conn);
-	smc_curs_copy(&prep, &conn->tx_curs_prep, conn);
-	return smc_curs_diff(sndbuf_desc->len, &sent, &prep);
-}
-
-Would it work to take a local snapshot with
-smc_curs_copy(&sent, &conn->tx_curs_sent, conn) and diff against &sent?
-A stale but consistent value should be safe for this bound.
-
-> +
->  			/* increase local sndbuf space and fin_curs */
->  			smp_mb__before_atomic();
->  			atomic_add(diff_tx, &conn->sndbuf_space);
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124180257.622064-1-piyus%40iiitd.ac.in
+Reviewed-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
