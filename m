@@ -1,129 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795886140;
-	b=t+FZOs4c4gcgrl5qE+Ij4MkSXVa52iRmaIdGLPt5ALhj0fhB0G5if5fxFVMw6mWJAQOv
-	 sjxDWyqnLO4m5VbCYw4Ky+E83kviFYM4PHnOHell1a971KNkw4c0NagUbF1hf8rSGoUzR
-	 T7lYrgnar3PFlDKS9CtJcrE2znnQxZR4+IgXNoew9acwliX6THg/dKB89Xklu8X5lweBl
-	 QHOpoUgTdnbErWBedptco+G4sD/NQCi+2K0VtLp3gm+4BpmL3/w6lHW0Se56pcKlIC6Pl
-	 OK8nFd5nAZU2HmUbIn/3dqV6Gw6TxGtBqgU920KwRBRFgHa25ELLp7oXgMnk/SM53Ag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795886140;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
-	 To:Cc:References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis;
-	bh=aZG8999XE6Rlvw5u9ohd5PEwjS0L8PZpIy8NLJGeKsc=;
-	b=lfhWzk67DLAhtJaBTTmpr/zWN3FiWgjO3uydeCLrA3FEEKPyuFmpGdg+Mu3cQoZ4SlFD
-	 VtrKvl7Doz39Jh9UcHxeEriLzphPrjTvZZI+ma90ubEWnIc5lJ1YInDFMsGZTpV7XlkmG
-	 VYDYlsZLtzvZEylV0K4c1HJuDMSBfSt9KIMssUek0UaHpSVp+lSBzRA8r8AZ+PYJFPHXi
-	 F78G+tE2wsgMXOWN0XCcKHjHgeZv4fiY5tDF6x1b6RCAdHjwQij4FkLAyIgR07DkGVHQ3
-	 DV8e9GHYishQe81NhcRW51OYqn8nOihOEBuKkDz3ObsWMJWJ1sJ1tNdgBMpy0An8jJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oracle.com;
-	spf=pass smtp.mailfrom=oracle.com;
-	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=HReRjbDp;
-	dkim=pass header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=OmMH+tcj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.177.32
-Received: from mx0b-00069f02.pphosted.com (mx0b-00069f02.pphosted.com [205.220.177.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795886443;
+	b=y+Hr/SDxBrdyBICO0vHkYYHNVMJtwb8XrUpVoCUs1r1PzkHXcN3EBiM/c4k96sDJ2SA2
+	 fs8U7PWd/upnbuLCTCsD9ZuG/EGO5Rz8Bssklr7qck9z+kQZEN84/guPyB3RgV9kaMcz1
+	 IyLCqnXLFc9RSrP2TYejIQDzaWnZZan0zHK+KAFWTSEuyZyyzH3NKgP9bpBsAHtmHCZB7
+	 X+HVs/2bCuadaVI7twvQ7FBq02iur4peg1GZpeZCOanMksPWRCfL3sVaNZb3X7djZYkPd
+	 wotX6gc7YMBeqQUsEtatf4eN0oE8O/Dn23ak+OZtwsAZomJ1le/DE6zJc9xmf6VX9rQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795886443;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=11Mi+fL3w0fj7mLlPaCOBuZ2CzRrFt6hh9UvAMZZPmY=;
+	b=fOfiKudh7fhMYVFOUwthgs6VucpxOs6nBVfpyJY2/nwgHrxFrytf016D8ju0iO1IMSBI
+	 Qc58AubUu7HDuaNf2LaW0XNzxwQXIAnG5adVd90Cs8aBGqXhkBVW6sp+BkNK2lVhPm0Bb
+	 hz5XvUyplskh9BBvfoo27xDvPXAFtUqVi4AJriFJkmDHMrI8fBcS+LfDueATwtMmAHY5M
+	 feP7RWHE9odk/4j3tGijAIQfnWvHnKxiilPLnD605m7f2sMnNxAKe7M4yQAdiAmT0kgif
+	 IM6YSVomoGc+1/DeoBTZcTap/j1np/lmVMYDYY7vBIsJ1zsfFPfE946hTJWF7gf0quQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JfntTNM6;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2CA606A325
-	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 17:15:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA2CA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 835E4606A325
+	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 17:20:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 835E4606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=HReRjbDp;
-	dkim=pass (1024-bit key) header.d=oracle.onmicrosoft.com header.i=@oracle.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-oracle-onmicrosoft-com header.b=OmMH+tcj
-Received: from pps.filterd (m0333520.ppops.net [127.0.0.1])
-	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ASHF4OG1749540;
-	Sat, 28 Nov 2026 17:15:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	corp-2026-11-19; bh=aZG8999XE6Rlvw5u9ohd5PEwjS0L8PZpIy8NLJGeKsc=; b=
-	HReRjbDpKxl8AftjJeLLrR0P0YGKp5K9xjOTtsVNW7K1unO7yf289fO82m4tsFa3
-	c0oXGKOeVAwSuo2pxeUMYoBke0FKqBzZulxCxXAYt6W3uYSlnMQJCvJHMAjap5a3
-	C8A3MEDOL/swfndF9XdBUd/xxZ0YwDzIuJkRrNlheLwHWcjNQcMs5UnbZs/zKZRK
-	OUNtzpAtyp5plHWBBn7T/QEvfEj8qsa9K0Yu7hwYEaLX2BuoTwJ2oqFagmRrZ7Nk
-	Ne6bdl4rzuXizv0pENMtEMeROdpmL/LHIRNXaULvdXd1C2L2OK8A/pUTM4n0I/41
-	hYdzJg4A+AT0aJR4wP9iqA==
-Received: from iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (iadpaimrmta03.appoci.oracle.com [130.35.103.27])
-	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4j7q0b89rc-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=OK);
-	Sat, 28 Nov 2026 17:15:08 +0000 (GMT)
-Received: from pps.filterd (iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
-	by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6ASBTIrs3858066;
-	Sat, 28 Nov 2026 17:15:08 GMT
-Received: from byapr05cu005.outbound.protection.outlook.com (mail-westusazon11010053.outbound.protection.outlook.com [52.101.85.53])
-	by iadpaimrmta03.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTPS id 4j7x4f57d5-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=FAIL);
-	Sat, 28 Nov 2026 17:15:08 +0000 (GMT)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jYNWIsa9qMTfaL2kSptBrlovoWZCcbG8eb0E2x93TJyoJDKIcXObrFmqAKu0NjcvUWGW1oliEuta09nG9RJNH9N1TrHMrHSTMoC5W88Vy4nHM9ejrpy0qnVkfjDief6aYIJGOycSgNd2oSn/zo3g+XtRynYKM8CKBRCmJcnqW13a/CKT7+n9Ac3RUavVpNMQTO542K12TNDkWtxIHv0Xff0NQH5+X9SGsK5COGH6xQeB8NGA00GOY5pnhAUjBYvHC/BWE4M9Kr9BaMrJ/oEYflzPe4pGlOKNKVNnJgmMkS5PdrFjyEk6fbOjmfmd46xDQlg2hwf5W57rvs6u26Ir7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aZG8999XE6Rlvw5u9ohd5PEwjS0L8PZpIy8NLJGeKsc=;
- b=CfQl8YYFlPKfyNJsE7lgETS1tGNUIeFMlqKvdTWSbQZnPdDRpvjQ0FVRM2fO9kYuzXlgdKoS8mnQRJb7D/+ZwX9OdDRcCVfZUWFBftWkvwJUOIenNpwx1kcuG9p18tpwPNiTPhUI/MkZZgQJ+ct5Rmj6Zv+0CvBjFj+Zqu3jBO9Z7c6Db2wgQao/aGxp+pG68f9Hma00tyqHV17+6iAlep5lklP8jPUSSfzzmVQOe2Siw70Xkoa3dyW7/hA55SEUOKDxPDUOxQu6ClkdKeKBhlIkqTok9YbhJsMwQICVR0FUzespO+hu68CsdpHPtSA6gdgalXEkrljNqnAZHyDAJg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oracle.com; dmarc=pass action=none header.from=oracle.com;
- dkim=pass header.d=oracle.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JfntTNM6
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso69712485e9.0
+        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 09:20:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oracle.onmicrosoft.com; s=selector2-oracle-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aZG8999XE6Rlvw5u9ohd5PEwjS0L8PZpIy8NLJGeKsc=;
- b=OmMH+tcjq7BM40GloSzAz0gB6SdJlDbKwulncTdIZGGqavuMsVCXwcXH4Ka239PWWnXS9MRlJQNkYeAFKeZgeLTVvt1kdMlujEmXlPk29i37poLcdNSq5PEj/lmgz0Dxjs1z2MIQSKK7p9aC/FLRV1Wm8dTUlEYDSOvbRhLd8JY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oracle.com;
-Received: from SJ0PR10MB5834.namprd10.prod.outlook.com (2603:10b6:a03:3ee::16)
- by DS0PR10MB6775.namprd10.prod.outlook.com (2603:10b6:8:13f::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Sat, 28 Nov
- 2026 17:15:06 +0000
-Received: from SJ0PR10MB5834.namprd10.prod.outlook.com
- ([fe80::2444:1d33:3ce:d83a]) by SJ0PR10MB5834.namprd10.prod.outlook.com
- ([fe80::2444:1d33:3ce:d83a%6]) with mapi id 15.21.0662.004; Sat, 28 Nov 2026
- 17:15:05 +0000
-Message-ID: <4b81813c-6a7b-4a1e-bb6d-6831e2358a44@oracle.com>
-Date: Sat, 28 Nov 2026 22:44:53 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.12 002/816] netfilter: nft_ct: move custom expectation
- support to helper
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org,
-        Sasha Levin <sashal@kernel.org>
-Cc: patches@lists.linux.dev, Jaeyeong Lee <iostreampy@proton.me>,
-        Pablo Neira Ayuso <pablo@netfilter.org>,
-        Mark Bundschuh <mkbund@amazon.com>
-References: <20261125143849.205329330@linuxfoundation.org>
- <20261125143849.271192413@linuxfoundation.org>
-From: Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Content-Language: en-US
-In-Reply-To: <20261125143849.271192413@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR3P281CA0090.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:1f::6) To SJ0PR10MB5834.namprd10.prod.outlook.com
- (2603:10b6:a03:3ee::16)
+        d=gmail.com; s=20260707; t=1795886442; x=1796491242; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=11Mi+fL3w0fj7mLlPaCOBuZ2CzRrFt6hh9UvAMZZPmY=;
+        b=JfntTNM62puMyg6/XYZzBfDuAjSkuaXjKxTE/mByM1mnr2A0KnPQSKInEg7/8aHGM4
+         Kh+CUsToOTu2/M4U1TO8nWMOhLDy1bsCcCGBavU36PlsuAf+tBd1bqdKkgTBoK1DxwMH
+         32nBsxu8mXlodve6muMSyE50UBYIPwVQZLJkilTgWGaSTagTo9THm6iEh+WC4y+7e0rE
+         9qkUdzjXoOeJDujMOpuVnIz3vKun+dbqjq7oORBjuWUMV8iWvz4bX4lt7BUxk2bZ+0yw
+         mtFr+DoKQVVJO60LmymiIkHhPBihusRgjEVzr0MAMs7Mbuh6QOBE8AqH3g9YImxOTO4p
+         Wvqw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795886442; x=1796491242;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=11Mi+fL3w0fj7mLlPaCOBuZ2CzRrFt6hh9UvAMZZPmY=;
+        b=PY2d0xBM4pNEuBBlNvqk35bPYZncIc7iW7YwzJN6lzh2rwJ+R1QUiCrPyAmyyrCLyc
+         Ueh46Hjk3oMNdp7ISgGUF8ips4Jwq5xw94jrav2HP7m0veifPHnH4HlmAaec+5w+KBnW
+         rb5mTE5tf6hRdra4SyKhG2WVmd1MgnKyLnPlFQyZ1XNk1yFGZx5fknl3NcZx861bk9n5
+         m36rOOk0Ht+nTu3Qx2GXXQi8Xs+Qij3tGYbyvmbCQUe+tJ6ZtUDPx5QDuz3bNQApjzMP
+         oXaKmQhrEDTasDZpNztl4dv11B76hGVZDzLLVPlYS/iUktHARQG82+H96GJ4PyIlesqI
+         JolQ==
+X-Gm-Message-State: APuU4Z+i/7Nda9j553/oSUyR2/jkD3jPpTvKGa9/VU/Wp1xAKbZnxHZ9
+	mksRB35YsHMIaUH5T3Gok6nNQFSFeS22Pn44M3s/CehchpihSA+bGHIa
+X-Gm-Gg: AZFdTZdo0/pYzGnLlVPZYJQqrNpWsiR/ieuSZz2sudKeNxQ3QwCUxGLk1Q87zB6xBTr
+	nIiOi4s0bTWeTczBw7F6sS5p61eRVXWcOTrolyVv3SBSpl2QySm6Y67TK/scBJ/sT/UV2sgtcn3
+	ryq8dkdb3cpsk/wnTxJbAW9gLW3keJQ4Gx1OEDRCqbZMwm7bCIcvCCGx7WXsfzGTnOUcqVGbZzd
+	ly4DiZEKJJgSRBR8qxSRlQl1KDb7F/h6tJISSZxgzRlTxIrYKS9U9fA4OWTT05r33qMGvFCFJTx
+	eJ8x6pitWNUtf/SAfCNLtq2bPSi8SB7DyK8mMaYtbl4Ogk8v2gcJpPHqv8bREQEsI1ArkU7vAhR
+	VFk2LQi7jkbKSWJQBR2NcNz5jt6BYWY/iQcZzEDoKvyHR4chq/nPyskIveSh5khmfMLU1UqEyVG
+	qUqrgTRW/QyyUELjkt79e3fZMkkDd3nA7frkTcqV3U5741KhQ4xneeFNJPtw/RiqPF+kbcNTjhK
+	wbW6LnuaSqTBQo9+WkoLBRCpByanBP4d7UHPxgpHbBiqi8HGBPuXBfJj23fd8PYlFuV8WCswwHw
+	HMEPQtOFaBCsqCIqyPvN8S/q0RksAWXvxIDRJwICePLGHFHWlMfw7N0Gjz0chvad/wfJyO5vZI3
+	JPj12qPhYIraRKrMcaQfqLyctWc6G5j9k0jrvz96b/6bLKz2BDQCfey4bRfhHjLpaKPw7S19Wbr
+	akkegkJQXZnGx5Aml1BorN9qP4rt+gIPkCqbspSjG9hyd1a/yVDbkuwzmVbrX2YiOW3xLQlGgYL
+	2JwShNCs9z3JBiEeg2v7kjehw==
+X-Received: by 2002:a05:600c:1d03:b0:4bb:6118:4f57 with SMTP id 5b1f17b1804b1-4bb888130cfmr647905425e9.18.1795886441600;
+        Sat, 28 Nov 2026 09:20:41 -0800 (PST)
+Received: from jernej-laptop.localnet ([2a00:ee2:6a02:9300:bb69:6bcf:1b11:e85b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb97e5356sm113082735e9.4.2026.11.28.09.20.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 09:20:40 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Chen-Yu Tsai <wens@kernel.org>,
+ Samuel Holland <samuel@sholland.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+ Takashi Iwai <tiwai@suse.com>, bui duc phuc <phucduc.bui@gmail.com>,
+ Kees Cook <kees+treewide@kernel.org>, Daniel Golle <daniel@makrotopia.org>,
+ Ryan Walklin <ryan@testtoast.com>, Andre Przywara <andre.przywara@arm.com>,
+ linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-sound@vger.kernel.org,
+ Daniel Golle <daniel@makrotopia.org>
+Cc: stable@vger.kernel.org, Marcus Cooper <codekipper@gmail.com>,
+ Philippe Simons <simons.philippe@gmail.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>
+Subject:
+ Re: [PATCH 1/1] clk: sunxi-ng: h616: fix audio PLL and codec clock rates
+Date: Sat, 28 Nov 2026 18:20:38 +0100
+Message-ID: <hJTjmTRiQyqIclDed76TBQ@gmail.com>
+In-Reply-To:
+ <9b134cf8ba90d4524188d4b5977fd1d8335dc751.1795815223.git.daniel@makrotopia.org>
+References:
+ <cover.1795815223.git.daniel@makrotopia.org>
+ <9b134cf8ba90d4524188d4b5977fd1d8335dc751.1795815223.git.daniel@makrotopia.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -133,211 +113,144 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ0PR10MB5834:EE_|DS0PR10MB6775:EE_
-X-MS-Office365-Filtering-Correlation-Id: 510475bf-d186-45a6-ad5e-08df4d73257c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|10067099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022105027099003|261022113327099003|261021121427099003|261102123227099003|261009223027099003|22082099003|18002099003|5023799004|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	8X4ZXB5XM/x40OkgfRmVGltRCdn1e03DQIQp/j8n1eak9oOKEGycxOSIkgvo0fEC9K5qXXXNnMWe3lkfYABDJrap44xUSIupBRIIPRWloDe+iDZ34LS0uVRzR7babii+f3BDdYAOfFiFn2VnEO5tssl5QmOQMSPEHYC1MdPXkExeLK4iPQAxF0FxgZJE9rruirg7W6Yle1dINLC0DScWBJKImwBE7kKDy/3cOFJD8CSRCekUYdo7w4dArNArfUHfM5kQlYmZP5CIlLEUAXxFQGpVZnFjs8wrSXybqQ5QfK6gCqv7E43er5ps5rv5S32FuB53T9zETZXhZOh0ZIZFJ12bBs6oP7aktnHOCBkw/OTmqKap7Se3A2QT+kIkFYiC8+77x3Pvv/S1lZADbHjo0rSNpYIAPHFJVcBMyB77ViWhbVsMHR8kIgMZP2dlzj7jPCZYyLgf5CBV+ca8mIomhk1qL+OQbx9EHHbtwv2Bbf4PiM3kxp7wS9DlfSPY01IQHUgbmHKt8PW8qYBdiyeuwt+AnQk7rQsuEh5mJ14QZoeudBqcXF25bcPq6P7NerMS6xb/p2BWvQ6VaezMf3YH5YL6ik99wJhiLbyPyhmk3FEVj6mZSlpRf/2RzJWghCvd
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR10MB5834.namprd10.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(10067099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022105027099003)(261022113327099003)(261021121427099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(5023799004)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?VW44K29PNE14bDhwb1NzTFRhaFYwMGdzR2tkdUtiQnVDalZOV1h5N1kvYTY5?=
- =?utf-8?B?bENtc2JOS0hQRjFTU2cweHM4U24yaWQvaGdlcDNSRjlkRVBMT0RvV0FPeS9K?=
- =?utf-8?B?blFBYitDT244Ukt6K2E2SDNtRk4wYzZKR3F0MDlpY0xlaSsyYndWZVE4eXla?=
- =?utf-8?B?ZWFjRUtldlpVVFlxdWVmYkUzd2NlNGE0My8rT2taRXlxL2FUZ1Z6ckNPYmVF?=
- =?utf-8?B?RU5aMHhRSi9wK2hIdEhlbFIyNTloY0ZWWTk1N1Bkd0w5Vm5rTmxaclllUFJu?=
- =?utf-8?B?SjZ1VUQyeUl4YmQrV01YRm1XbnhCMUxKdWM5cG9Vd2VPU0gxZEJmcFdQeCs5?=
- =?utf-8?B?NXNEMWZQN1hISUI4ZWxvZG84T2RDYnVtRjFFOHZKRWJubk4xSHR3QmhvcUtv?=
- =?utf-8?B?UjNPOGR3WWRIUjZxUE9EZFIrVWNXd3Fja29ucEtLVElSL2FQVWd6bWVIY0VF?=
- =?utf-8?B?QlB1aUNpdGl4VzMvRGtGQWcrWXpWdHJ1alRwV25jUVZEdG9oaHdiWmhQREUz?=
- =?utf-8?B?K2tnYTBIYTA2KzZFVXA5RkpsMDMzZ2JEOWJ0MUg0T3E2VXE3NmRZaHA3YktO?=
- =?utf-8?B?dkRzbW9IMHBwcTd1RmVHUE1HRlBDclRtd0VaYXRCejl6NHkrL0NoaHBZc3JR?=
- =?utf-8?B?ZGcreUU4cGVzYkYyczErc1Rxalc2NTdFUWpVb3NjeGVCV0M3YW1lelJPOWtE?=
- =?utf-8?B?TllrcE0yeDVJb3VjMVBGTFF5cTRxc2hKQXlZUWg5QkI5SU96UHVyWHBOVllW?=
- =?utf-8?B?WFhzbENEV2xQVC9KV3g1S0JpeWZ4RDZBZUUvZk5tZDFJY2lwSmVvMVMwb01X?=
- =?utf-8?B?cFFCakFDeHk4N1A1eHhOcjFEckxZZGNFMzNzUjdscWVqcjhuOG56T0o4VE9k?=
- =?utf-8?B?bHFrY0R3dytHRndDL2RNWTZrMEg4d2R4VzU2QTlyck04bEpIZUxIcDdBU1NM?=
- =?utf-8?B?c201Y0o1Z0VTZ1hCdkF0TDR6MDYyUG5hNGVkRjQyeDRpelpua2JrOUEzTXBK?=
- =?utf-8?B?R3JhdEJUMWZZOVAxZ1liSUo3V3lpUytEY09SKzFzdk02WFoyaUtCTmNkTUJv?=
- =?utf-8?B?MU9HRGhldytjZm9GRUc3VXRna05QQnJFZ3UvWkZxU29qUjE0Q1orc0F5dmNX?=
- =?utf-8?B?VUs1L3YzK29oVGpFKzM3OEYrOVRmK0FCeGF0a3pQbnBxcE5UbFpmRVBSc09H?=
- =?utf-8?B?RjFhMFpad2FDSnE2dUhGL09KYnQ3ak1yUzJLcWNQSFlVS29xZ2FaZCtuMmRq?=
- =?utf-8?B?REduaGw4Y204WGttVkhCWGFIVXljYlc2ZUtpc1F2T1hBdWoxenFIbzJVZ0Zq?=
- =?utf-8?B?MUVWVHFzWVUrcWh2Y2hrOXlnbjJncnhSeWJnSllqbFc5RkpZdkJKSFowekNm?=
- =?utf-8?B?ZnpDaTRxR3JycnJrckRCdERBd3lXbFZsa09FdXhvWTdyenpnSThrOUxQUGRl?=
- =?utf-8?B?cHI0SGJIYUNQOWh4Y1dnWG1zRW4zakpCb3ZNZlp5eWl5VlJTcjRFNFB3NXN0?=
- =?utf-8?B?K1ZCQU1xcXJKS3Rab01wYU1GUjNSMUJuQUd4Ylh4bTBXdWlHNjVFWndpR1FK?=
- =?utf-8?B?SlVvR0l4MS9Udy9LeEhjTC9oS0U2YkYvZGVGK1JGRkpHVXAxRjFTOXQxbkRq?=
- =?utf-8?B?TitWUFN2a01hb1lTNnlMMHJDLy81Q3RuZm0zdTgzV3RNa2ZYMW9RRm8wN1oz?=
- =?utf-8?B?SkpFVEhYbDRJeHU5Tm1BRm45bS9qNkhUSGV1ZXd0eERuM1VWMThGckhaMHhM?=
- =?utf-8?B?UFIzNnJHUytoNTZtRlJMVDl5YS9mZlhYKzJGQlI1MS9JWituN25PMzRuN2VC?=
- =?utf-8?B?c3FiMDFUTHhjMnZIdEhpQTJHbUJaQnk4N1RnUFhlUUxvQ1ppaFB0cTBQNXp0?=
- =?utf-8?B?K1pTMWVqWWJua2NxUkUwYm42anFlTy9JZWFlWVorRlhHbEo2U1lOMGdmSXJq?=
- =?utf-8?B?N2FhNk1kYWlqalJ1a1lzN2lkc25henpwbWVVREpIaDhMQXE1dWlZOE8yOXpo?=
- =?utf-8?B?dEppNXNBM0xNUFFjK0NaeHdkYWxwRUJsTnFjNzZOQ0VDNW9DQXNMSmx3ZnNZ?=
- =?utf-8?B?VE55cXdPRG1sVjNGVnlHYWZPcFBYRUI5Vk5id0p6M3VnMUNlKzJldnhSRnl1?=
- =?utf-8?B?MmpndnlvS3dtQk9GeFVLc0FXa25hMnBib25sT2NWeENyT1JvQlRLUFhKeGdZ?=
- =?utf-8?B?c2IwTU5sTzNDazNFbTQ3WUtVVmM1L0d0M3RiaC9tZmJHUTM4cEVhZnVFN3Fz?=
- =?utf-8?B?S0VjREVEdTdoNGx4aXh5bmhYLy9yWjdsN214K0ZMWjdxZ2hUU2ZrWXRaYWc1?=
- =?utf-8?B?b0lsY3NxUkVGVGVHWXBxbHJaZWNDUW80SitSbG12dUg2OVRwVlhUTlFQcENy?=
- =?utf-8?Q?9HhiHIFloCOv0sNJvg5r36IcpQdQuP/qCRSC9?=
-X-Exchange-RoutingPolicyChecked:
-	l+ZGuKO0QGdxddZJKWj6jgKVY+6x2nOE4Vo6GjUIO67JJHh6NnoMSexH7zjyxv74WE3BmmJ0bRK13M6bJDltbvyFKVVRN5E6HiN2hD/n6oJxmJmB2eK67dMlp470iQjN1oBgUIMzp7Lq/eDOZTdC5boj+njyKLUd8fX82tgBvamyt7kd1qs/lXymMZcfGZ6ya5lQxlLee4HOlYzMGPfDOM4kvjv0Rcjmq7UFyC63+0325UktSDgoCBjqO6xLI7fmfQHaKqa8aiIQ6pIEPE9vFiYyNeQaBcZLsu9No+SpRd2j/JhDeyNYk01lBeI6yNVR81ZXHsf/OuArampBLsZ2lQ==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	usVOtRZl4I6mQyrS+gjEb7mpueA8psPBVFrEOp1RT4qy2BIa7QLhrDTSN09pge1yw/othucQjrss6GNvo6ar73ElakyB9Xcq0xP3sRppWhKk8XUzAeF1l/sy/T6bKV4idlp4HtjXWqGfjeLT9WEfPGwOLvRD799vHS/4fS0el80PEEXCJbD0XY27MmJlJHOHJ9Nvp1ldi8+m7OpY4OV2cqPJ5COio9TVBioYLjaOjmTd0oLSuvDlW3Cmlz5pKZlsvjtxby53qIfJBVOc2Wrnu+PH2HhJFN0qjhOmbTkdbAA/MEPEEFFES05LBd5UbFfgJRjm0SFSs6emzzl4LIMGYP+O0vAV5K2r6lhUSRJTCeDMl/xJ5kvbfQlR+F8h9ncpmo3RWnylGDHNKaenk0utoJGd3sn5fWJBtnQh9syEpDXmIxV3axcwp4n190UoCc+wkSqe8ZPh/pXdVYgxguxVxdGA2sQWMWYxMSh4A7AiM8u/yTk7NxMpiy9xqBzyzIq7JTuQpRrm2Umu8f3C1AVm7biojfvQQf4Cm38zlZCrIsXMiJW6sXo68Y4E9hJkBZEniTcsUc0HoLLOixQLEBNwhRtAZWOrkcfIWJx8QKtOlno=
-X-OriginatorOrg: oracle.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 510475bf-d186-45a6-ad5e-08df4d73257c
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR10MB5834.namprd10.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Nov 2026 17:15:05.7045
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 4e2c6054-71cb-48f1-bd6c-3a9705aca71b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZFUomw9oVpzdqlfKYkTQjLPqnM8sYEl7tzLktpVjaT7kwgl0+dO3rZ/iKC5yumK3NS3SfHeK7f2zOyh9nNXMgBQopRY8lJ1Xwi3aBdLwEWddRcp/LaTNxtpZCNJoDIyL
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR10MB6775
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-28_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
- spamscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- mlxlogscore=999 mlxscore=0 malwarescore=0 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.22.0-2611040001 definitions=main-2611280068
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI4MDA2OCBTYWx0ZWRfX1OuZaSjlyLJQ
- 76zoLgkiI8fKS7V0kdbjfLn4GozegAa2csFZke73yQ85F6d4NZY+eGA0wbSSF9T3E2DELJhmRQN
- IBsqnoMrkm05NxXJKzV3NH02giKlxHGGKy/UBBCNJQDobllZjqibJ0+q9m/e06Xc7+4t8LobLTh
- VLh282gDz7jKKDzkPKS3YbZJbLUT4heE9GN55yJ1h6t6DqP1jJQbALYbTPG6Kq+NNrGfBVqczmG
- 1hWa5a+Rx/YRJ+sIp92L/gIgBdCydIEgiUOjdXeuJPCndtrCfwwT/H5lCWVPcnCnDOXme46OwAP
- n53hovm0AgmjsdXc3Eus48v3LkcEmozihBYOaikGW0o8XjA83sF9GcUuMRaNEIluWrCSYGfa/vF
- d6VJYiZgio0vRMpQ9k5SncYiIlaijG6VB3fbdAQA5eeq2dPHDKk0B+JkMPN64/I9Zza1AvU6ho5
- Jl0cWg0F1eizr+VC3BAkxMqCysZxafz7j2Iv8Rls=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI4MDA2OCBTYWx0ZWRfXxBfOj4lER1Wu
- 1dHYlbkwajSBmQs+/NCxkjFbCUSxY+Hmz1uDIaI7ICdGe58REuwGqo8AWy0IB882J9DX1ngYakO
- QItn121shmwzHrrDZ9oX1bwhHhzbUoAjPfIgZpDZC4DomoqrsocJ
-X-Proofpoint-GUID: F-H1xYqltO4NXPKoZESNvzY-ZT1GEloI
-X-Proofpoint-ORIG-GUID: F-H1xYqltO4NXPKoZESNvzY-ZT1GEloI
-X-Authority-Analysis: v=2.4 cv=OO+yTiaB c=1 sm=1 tr=0 ts=6b0b0c1d b=1 cx=c_pps
- a=qoll8+KPOyaMroiJ2sR5sw==:117 a=qoll8+KPOyaMroiJ2sR5sw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=zJRp6_cAMcgA:10 a=GoEa3M9JfhUA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=jiCTI4zE5U7BLdzWsZGv:22 a=BqU2WV_vvsyTyxaotp0D:22 a=bC-a23v3AAAA:8
- a=3HDBlxybAAAA:8 a=vggBfdFIAAAA:8 a=VwQbUJbxAAAA:8 a=7KCOOp1hwXTkaIIAEgUA:9
- a=QEXdDO2ut3YA:10 a=FO4_E8m0qiDe52t0p3_H:22 a=laEoCiVfU_Unz3mSdgXN:22
- a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22 cc=ntf awl=host:12101
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Hi Greg/Sasha,
+Dne petek, 27. november 2026 ob 22:42:44 Srednjeevropski standardni =C4=8Da=
+s je Daniel Golle napisal(a):
+> The sigma-delta table of the H616 audio PLL holds the PLL_AUDIO(4X)
+> rates of 90.3168 and 98.304 MHz, which already include the M0 output
+> divider of 2, and ccu_nm divides the table rate by fixed_post_div once
+> more. The PLL and the 4x, 2x and 1x clocks derived from it are therefore
+> reported at half their real frequency: N =3D 40, P =3D 5, M0 =3D 2 and
+> pattern 0xc001eb85 (a fractional N of 40.96) give 24 MHz * 40.96 / 5 /
+> 2 =3D 98.304 MHz for PLL_AUDIO(4X). Store the rates in front of the post
+> divider.
+>=20
+> The H616 codec only played at the right speed because of this: its DAC
+> needs a module clock of 49.152 MHz for the 48 kHz family and 45.1584 MHz
+> for the 44.1 kHz family, and the 24.576 MHz requested by the sun4i-codec
+> rate table landed on pll-audio-2x running at 49.152 MHz. Request twice
+> the table rate on the H616, in the same change, as either half on its
+> own leaves the codec playing at the wrong speed.
+>=20
+> Fixes: d0c322b6e4bf ("clk: sunxi-ng: h616: Add sigma-delta modulation set=
+tings for audio PLL")
+> Fixes: 9155c321a1d0 ("ASoC: sun4i-codec: support allwinner H616 codec")
 
-On 25/11/26 7:55 pm, Greg Kroah-Hartman wrote:
-> 6.12-stable review patch.  If anyone has any objections, please let me know.
-> 
-> ------------------
-> 
-> From: Pablo Neira Ayuso <pablo@netfilter.org>
-> 
-> [ Upstream commit 3679da4ad8be84cddaf40bc307fef1fe13e051ff ]
-> 
-> Originally, the ct expectation support called nf_ct_helper_ext_add() for
-> confirmed conntracks, which is invalid, triggering a splat. This was
-> fixed by commit 1710eb913bdc ("netfilter: nft_ct: skip expectations for
-> confirmed conntrack") which restricted it to unconfirmed conntracks.
-> 
-> However, early insertion of expectations into the expectations list when
-> the conntrack is unconfirmed leads to stale entries pointing to the
-> wrong hlist_head through .pprev due to ct extension reallocation.
-> 
-> Commit 7c9664351980 ("netfilter: move nat hlist_head to nf_conn") moved
-> the nat hlist_head to nf_conn for this reason:
-> 
->       1. ...
->       2. When reallocation of extension area occurs we need to fixup the
->          bysource hash head via hlist_replace_rcu.
-> 
-> I'd rather not increase the size of the struct nf_conn for this feature
-> has very limited scope: only one expectation can be created at a time
-> given expect_clash() will make nf_ct_expect_related() reports EBUSY.
-> For this reason, relax nf_ct_expect_related() not to drop packets in
-> case expectation creation fails, therefore, expectation creation becomes
-> best effort.
-> 
-> To address this issue, add an internal ct helper and attach it to the
-> conntrack entry to streamline the custom ct expectation support with
-> existing ct helpers.
-> 
-> Expose a new nf_conntrack_helper_release() function to release the
-> internal helper that is allocated and attached to the conntrack entry to
-> create the custom expectations. The nft_ct module removal always waits
-> for rcu grace period, then the NULL helper callback is observed after
-> this.
-> 
-> This patch also restricts the creation of expectations to different
-> helpers other than this custom helper that is created for this type of
-> expectations.
-> 
-> Fixes: 857b46027d6f ("netfilter: nft_ct: add ct expectations support")
-> Reported-by: Jaeyeong Lee <iostreampy@proton.me>
-> Link: https://patch.msgid.link/20260715144755.00ea7dfcd9f@proton.me
-> Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-> [ - ac46f3f35b6e ("netfilter: nf_conntrack_helper: add refcounting from
->      datapath") is not backported because it reworks helper lifetime
->      around a datapath ct_refcnt in 9 files, so one static nft_ct_expect
->      helper is unhelped at nft_ct module exit.
->    - d4beefc90a66 ("netfilter: nft_ct: support expectation creation for
->      natted flows") is not backported because it adds expectation support
->      for NATed flows, so the moved expectation code has no NAT
->      follow-master part.
->    - Context differs due to commit: 6031487d4e27 ]
-> Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+This patch is correct. However, split it to two different patches, one
+for clock and one for audio codec.
+
+Best regards,
+Jernej
+
+> Cc: stable@vger.kernel.org
+> Cc: Ryan Walklin <ryan@testtoast.com>
+> Cc: Andre Przywara <andre.przywara@arm.com>
+> Cc: Marcus Cooper <codekipper@gmail.com>
+> Cc: Philippe Simons <simons.philippe@gmail.com>
+> Cc: Krzysztof Kozlowski <krzk@kernel.org>
+> Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 > ---
->   include/net/netfilter/nf_conntrack_helper.h |   1 +
-...
-
-
+> Measurements on an H618 (X98H TV box), DAC drain rate from AC_DAC_CNT
+> and aplay run time of a 4 s 48 kHz stereo file:
+>=20
+>   kernel           CODEC_1X_CLK  real module clock  drain    run time
+>   unpatched        mux 2X        49.152 MHz         96360/s  4.06 s
+>   CCU fix only     mux 1X        24.576 MHz         48160/s  8.03 s
+>   CCU fix, 2X mux  mux 2X        49.152 MHz         96360/s  real time
+>   this patch       mux 2X        49.152 MHz         -        4.06 s
+>=20
+> With this patch the 44.1 kHz family runs at 45.1584 MHz and also plays
+> in real time. Codec streams of either family keep their rate when they
+> alternate with streams of the out-of-tree Audio Hub HDMI driver, which
+> retunes the PLL between the two settings. A guitar tuner held to
+> headphones on the line out read 440 Hz for 60 s sines of 440 Hz at 48
+> and at 44.1 kHz, and 880 Hz on the right channel only for a 60 s 880 Hz
+> right-channel sine at 48 kHz.
+>=20
+> The real rates follow the PLL_AUDIO_CTRL formula of the H616 manual
+> (3.3.5.12) from the register contents (0xb9042701 with pattern
+> 0xc001eb85 for the 48 kHz family, 0xb9021501 with 0xc001288d for 44.1
+> kHz). The same halving made sun4i-spdif run at twice its rate whenever
+> the codec had moved the PLL to its sigma-delta setting first (a 4 s
+> file played in 2.01 s). With the fix it plays in real time whenever the
+> PLL already runs in the rate family of the stream; the spdif clock
+> cannot retune the PLL itself, which is a separate problem.
+>=20
+> ---
+>  drivers/clk/sunxi-ng/ccu-sun50i-h616.c | 4 ++--
+>  sound/soc/sunxi/sun4i-codec.c          | 8 ++++++++
+>  2 files changed, 10 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c b/drivers/clk/sunxi-n=
+g/ccu-sun50i-h616.c
+> index 955c614830fae..6af0c1318ccf2 100644
+> --- a/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
+> +++ b/drivers/clk/sunxi-ng/ccu-sun50i-h616.c
+> @@ -223,8 +223,8 @@ static struct ccu_nkmp pll_de_clk =3D {
+>   * frequencies with less error.
+>   */
+>  static struct ccu_sdm_setting pll_audio_sdm_table[] =3D {
+> -	{ .rate =3D 90316800, .pattern =3D 0xc001288d, .m =3D 3, .n =3D 22 },
+> -	{ .rate =3D 98304000, .pattern =3D 0xc001eb85, .m =3D 5, .n =3D 40 },
+> +	{ .rate =3D 180633600, .pattern =3D 0xc001288d, .m =3D 3, .n =3D 22 },
+> +	{ .rate =3D 196608000, .pattern =3D 0xc001eb85, .m =3D 5, .n =3D 40 },
+>  };
+> =20
+>  #define SUN50I_H616_PLL_AUDIO_REG	0x078
+> diff --git a/sound/soc/sunxi/sun4i-codec.c b/sound/soc/sunxi/sun4i-codec.c
+> index 9d5bc3d7b4dfa..759343bec42a8 100644
+> --- a/sound/soc/sunxi/sun4i-codec.c
+> +++ b/sound/soc/sunxi/sun4i-codec.c
+> @@ -333,6 +333,7 @@ struct sun4i_codec {
+>  	struct reset_control *rst;
+>  	struct gpio_desc *gpio_pa;
+>  	struct gpio_desc *gpio_hp;
+> +	bool double_mod_freq;
+> =20
+>  	/* ADC_FIFOC register is at different offset on different SoCs */
+>  	struct regmap_field *reg_adc_fifoc;
+> @@ -661,6 +662,9 @@ static int sun4i_codec_hw_params(struct snd_pcm_subst=
+ream *substream,
+>  	if (!clk_freq)
+>  		return -EINVAL;
+> =20
+> +	if (scodec->double_mod_freq)
+> +		clk_freq *=3D 2;
 > +
-> +static const struct nf_conntrack_expect_policy nft_ct_expect_helper_policy = {
-> +	.max_expected	= NF_CT_EXPECT_MAX_CNT,
-
-
-I ran an AI-assisted backport review, and the finding looks correct to me.
-
-This backport replaces the configured expectation limit with a shared 
-maximum of 255.
-
-
-In net/netfilter/nft_ct.c, upstream 3679da4ad8be gives each object its
-configured helper policy:
-
-     ct_expect_helper->expect_policy[NF_CT_EXPECT_CLASS_DEFAULT]
-         .max_expected = priv->size;
-
-The backport instead gives every object the shared maximum:
-
-     static const struct nf_conntrack_expect_policy
-         nft_ct_expect_helper_policy = {
-         .max_expected   = NF_CT_EXPECT_MAX_CNT,
-     };
-
-The backport removes the evaluator's priv->size check without replacing
-it. A size-one object now supplies 255 to ctnetlink's eviction check
-instead of one. The supplied tip remains affected.
-
-I think we should drop this patch.
-
-thanks,
-Harshit
-> +};
+>  	ret =3D clk_set_rate(scodec->clk_module, clk_freq);
+>  	if (ret)
+>  		return ret;
+> @@ -2147,6 +2151,7 @@ struct sun4i_codec_quirks {
+>  	unsigned int reg_adc_rxdata;	/* RX FIFO offset for DMA config */
+>  	bool has_reset;
+>  	bool playback_only;
+> +	bool double_mod_freq;
+>  	u32 dma_max_burst;
+>  };
+> =20
+> @@ -2237,6 +2242,7 @@ static const struct sun4i_codec_quirks sun50i_h616_=
+codec_quirks =3D {
+>  	.reg_dac_txdata	=3D SUN8I_H3_CODEC_DAC_TXDATA,
+>  	.has_reset	=3D true,
+>  	.playback_only	=3D true,
+> +	.double_mod_freq =3D true,
+>  	.dma_max_burst	=3D SUN4I_DMA_MAX_BURST,
+>  };
+> =20
+> @@ -2365,6 +2371,8 @@ static int sun4i_codec_probe(struct platform_device=
+ *pdev)
+>  		return dev_err_probe(&pdev->dev, PTR_ERR(scodec->reg_dac_fifoc),
+>  				     "Failed to create regmap fields\n");
+> =20
+> +	scodec->double_mod_freq =3D quirks->double_mod_freq;
 > +
-> +/* No need to register this helper, this is internal. */
-> +static struct nf_conntrack_helper nft_ct_expect_helper = {
-> +	.name		= "nft_ct_expect",
-> +	.me		= THIS_MODULE,
-> +	.expect_policy	= &nft_ct_expect_helper_policy,
-> +	.help		= ct_expect_help,
-> +};
+>  	/* DMA configuration for TX FIFO */
+>  	scodec->playback_dma_data.addr =3D res->start + quirks->reg_dac_txdata;
+>  	scodec->playback_dma_data.maxburst =3D quirks->dma_max_burst;
+>=20
+
+
+
+
