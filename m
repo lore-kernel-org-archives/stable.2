@@ -1,90 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.68
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795885103;
-	b=3m0evbdliNQfpENe+z/hk1lyHjfXFaL6LKaTFCqj3395iE+jXhzFYm4tOLRimrB6BRvD
-	 BEQ0DAl4qj+efY6vfuVQ4vsNRXhYSpA8UnFA6cCr1MliFxJMhoZpBWgVPVwI8z5jRZTm/
-	 H9vnWUBT+BWqhvLKQDIJwl34CG9BJlTkhl4uRELRln/n74H81soJXRduYze+ch4jqEcr1
-	 KCwhugH1FBzRZBCbZDGSYZwq73ZRTytuReUDajUx5leTN85cIYKFrDzoOdJSCtgGF2HIw
-	 ms0kjqpFdSJYMDPqKPMgOZzWjfibQ40yCo6Y9lLGO0EuMI410z97qRBa52e8VrXkSbw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795885103;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.72
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795885480;
+	b=R/IbQx+cFGIuOG8yaGR3ednMPL+uJVgZzNoi92RmPq5M+t0gPOUSi/Ug+AKi+K0S/pfb
+	 lVC7Nh2AB4CRvP8FIOZ4Tymna4c2VKnhqeKcHuwCpN7gvtXNyC+QkTTctbzSbpiWstoGV
+	 sIFBhXDhrx5Ira5oRrXX/LMAXS1InWRAuOE148a819P4R1wtQ9CQ3KHgfqh5Mjs/qrz1c
+	 7wGUA/IRYD4AD2AutQgk/NWiL10kI9gVlB5AEvAfIz1E9pAx93UX3v1rocg5u5Ay3uWmy
+	 fNkXKA3fIc+xvUC1sUVlCIefPfCL7l+oqPgU6FaNyXPo9JvmUEfQTM6U0/WDsBiRYmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795885480;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9ILCeNtw6TJMqEBerWeWNF4jhp1/rFCO5JoGYAlQeqU=;
-	b=fcnB+x2o/Ygbfs1Ft5WqdikoRzoSKBMH/Fnhu1dTk6aROJf7BP4jNxVIrpV4jKKE7qHq
-	 X4CkYW6Qgnj1/AsWPdTYQKm3ppIM3OkO0GTatlh6vETTvngy+4VSSrh9odlFkpR+eXVdb
-	 ZgCeBhcSnn/OCGhjjZj8nYKHSbU4cgdeoQA69WbYdz8o3/+j1MuHLlD0n79T5DIeM1XBH
-	 2dn7cPVNsLh2+v8Cy5pb5FOPirhBFXCYp7XVY6icwwkcVyu1NoOIqEW5up3UME9c8wfKo
-	 fzH52hbUqckAepWNUMNSqRYVZxkwfmgcu6ADVhwP7nBYMdJjcm7z1ebRnwnMBPC0BHw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YFk6Za4CYwXIVVpxUdtvGqdseF42wvFF5V+WRnpuZmQ=;
+	b=HIlodh8oRap2xKmF4MPZOyVdSYEq9tJiqXxSsY2S+7BrFvl5f0ZyCKYB+p0n5rjDn5AF
+	 Fssnf9kIr+qZ8ksh9+fVW6cfV6gwqG8AL92bcEMRtYkkZgoxBJ1u1+EBbnfDj+OBF2rXp
+	 lWYV1ogAC1TT5ciu3VxnQ66/8zkwyADSv+OCAMk2+dsJvu9u7kNoF7J1vRC5387aoBHP2
+	 IiTHezJdRJtFeMc7Z14eDvhAPQQgQfxEB/aQE1tJwYX+XyVuuwG9GNqOSC6cI/vJa9w1b
+	 VenDl42vfWXmAvnRZEeWeRE4jjuuRuQmi3yazbobM5sKEaveLXhWIClbx/XfLriMUKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cKP8AQzM;
-	arc=none smtp.remote-ip=209.85.216.68
-Received: from mail-pj1-f68.google.com (mail-pj1-f68.google.com [209.85.216.68])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rz7iziIF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.72
+Received: from mail-lr2-f8.google.com (mail-lr2-f8.google.com [74.125.230.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9FD5606A321
-	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 16:58:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9FD5606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A9B606A323
+	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 17:04:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A9B606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cKP8AQzM
-Received: by mail-pj1-f68.google.com with SMTP id 98e67ed59e1d1-3ae6b4c669fso7681889a91.0
-        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 08:58:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rz7iziIF
+Received: by mail-lr2-f8.google.com with SMTP id 38308e7fff4ca-3adf2030cdbso40190041fa.0
+        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 09:04:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795885478; cv=none;
+        d=google.com; s=arc-20260327;
+        b=C+V4DcgT5paeF8ZYAvfQa2P02gvn62RqAkX1es5YI02VNgRTrXxfSteKBa87VAdYrJ
+         5FuqO4raCBQRe1vRpdXeeAEERsFMw32wYntuHmYckhmXT+sZ4GQKw/Li72aLGP/e7Pk0
+         o0g9FiO5uGbTqX6wchpy1mjoxSmqRfMaH8H3CJXlleC7vMf6Hggx5pOke4r76Rr21nsB
+         HbLTS/d2CB7iuMeA+1eDJPfgQby7r/TzVcolrKJ+2CL12ZlREcuXpLFYrhZ5sK1FBumd
+         wIPoq9BOxrwFYYHb+G6drUPBZ1YPOluLOEHt9Ma7GRKAKKwgOx/z9xaofjWZ+ropGhyO
+         9NZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YFk6Za4CYwXIVVpxUdtvGqdseF42wvFF5V+WRnpuZmQ=;
+        fh=dtXLNwp3WbfEYshbnbuIl+jaS8ZjJ0ll8+FM31v3Yho=;
+        b=P1pEJCWamJYF8jwYWZuRsPmS5ViGDnXgQCpn2rxfTXYnIBpPpRkSnR2xsrLmg/1KYS
+         d2lNN/JAHPADAAZ7UvAzLfk0A239c1MUrWaJTTst/tTUIOII9CLfIannMbhXjedOQhCo
+         U6CAPY5qqhSOy02T0xgnhuJzPjn8swQW8CmPSwnVijnqhriGTzN6Q9EWM/q/FsNeNXyK
+         LpWRixw/FQZjTgzAu/uFLgPiagMmt6LoC//iYgQ7xdyADCjNVgtM5MHgNPdFJE2FozvQ
+         V1wt4hkBBeVeLKQj49w5ypTzvc2kNcApmsKgeI5est6Xri2h/p+6p11PigJYmuR4e19I
+         HNfA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795885102; x=1796489902; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9ILCeNtw6TJMqEBerWeWNF4jhp1/rFCO5JoGYAlQeqU=;
-        b=cKP8AQzME8tLzuG8qYhT3Fc6sKoLVFUaEqJoi+z3JahKDKRjMiUJEDhlgL0FKeVrSG
-         5yJU337rD/3pjYEoHHkJGzErNHKILa/+b/I/5aMUqtfLEOrVGcVgUri5honcG83dIJkW
-         behfFksP7EnyaOAt2kvUNSIMVKrarOd0b7+LMXo8Eo1cBgruo9fWsPJbPOJZVZeqflYb
-         596GvHpDxEPzG4iBmhbi+Tp0FclKQVbBc02cBSJmIWxHVOgMMFz/HamDsYHJocGnbvV+
-         jAN1DVSzslx+5DPu7YEf6K6F+1ff2wjMzC6bIptR+GBf8typX5RdKEEuMEa+Pibcb3Lc
-         FTEg==
+        d=gmail.com; s=20260707; t=1795885478; x=1796490278; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YFk6Za4CYwXIVVpxUdtvGqdseF42wvFF5V+WRnpuZmQ=;
+        b=Rz7iziIFE1nPpNcIHczT3U3TqLFlE1boSvszBAoE9Abu+y3M0l695MSdXxJr7drNKE
+         8A//vfZ52z0K63ZB/1eM9rnUrXn1z+UZHnP1+FQrmXa4/k3SzBhNya3U6BPioxtLtvJa
+         s/gfeQYzWe7aiJfs+f5xlegXRDAMlzf65dgnF7e+xh7SEl/ikvgTV9hKrxJacHQmMCRU
+         SM/RnWo8dOQOtN0BBhaHBRUoI2X3VdQCddEbelGSoY/N2YdyV5bEwmkn0tABQbqA9P12
+         +mF57fO2OFEGI4EzexZ2Hprrp+BTeONfKpGjFpaPUD/gQg6fksEN3JCXiZneB4bXTllg
+         vM/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795885102; x=1796489902;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9ILCeNtw6TJMqEBerWeWNF4jhp1/rFCO5JoGYAlQeqU=;
-        b=xJ9013DS0JQ7dce/MK6eDi8NoBpsQ5vInzEWWtkU1inHjTUsNfnEFYvgTlXbPlsKfr
-         czlKae3EKgkw8/kn40buxYSw4WoJD4s0ITHxSVKGqc6REKbQyChfQTCmBxGzcBBzkTuV
-         ESl4lxE1Z1tB81wWZ3scyAObuz41dwSMXWfSXOSv1YQn2nH5BC06MpobeJIn4kjLx7Ou
-         +y3GgNvt2N/wU8lJuR6lASxX7pma42DGg+oh8bucRcxT6CHYzH2pLeWwG7G0GSpi5zhy
-         3Y9LU2yFKgimOfG6tsSN8HKg+tWuust8td6kHjmt5z0ZxsNt7vlL/RydfBVyv8oZo1Ld
-         iQ1A==
-X-Forwarded-Encrypted: i=1; AL+hErGL2BVImpQ2sQ5WTC2bNiExaWOA0pkD/cC4D3M7FJoLaF0ejwyROdkDj+ItNCDg/BDemZR0KHI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+QubUtA5Yntmjx+p85DjZcp87LaKCVKOoT8m3sAE1k3ExGRRWe
-	R8AajhtcONDybFbjYmW5NLrmvI4BJBy7hK561MV389g29pR/QGUVlL4t0qaGzFlE+kiBEw==
-X-Gm-Gg: AZFdTZcSjOkNv+LyWs193SAx3sUGsReyzpAMGipvmunTyr1SgMNq0ShVtIPfisUDoGH
-	7f7NMXQuCs7pbPjF2ieJeBkVlueJRQK2dOy3iLdQuR232jIkatWwPyjf8o4X4GD1EzY11dF4ip+
-	ZJnajDyUau8fSBeo5nYNYmjeoIbclfHd9YQssPRaxN2jJOM7XMbW3NnYwKQ8epIKQwfoKVrK3hE
-	lyk4EYcJ9PffkX06RA6lZ0sg24Km9gKZf5O7ljbitiRl/HkFt8p1rK/KLQcVU27NrjfYD9j47mJ
-	oOFjBlH3rDLZxpCSkn9WPplIqUwuG2Z4xQwvtJyR/NECIzOV2iZSBcJVZ0DQHuypEpCOClqwXYD
-	FOzTtVjgfDT57y+DzHwkYXXG98h0mm3XUydqaRbN9dhSGIHfpAvswofla3N+8NTHO0ldccK4rTr
-	E7Kzpx+sGK9MWnH5KvZ6aE8/XDw7Gha+0Y0SBptoMoUzQ+jivB/QV71zRFLMzefxrkEKZN8ubTO
-	qChL6V8zslcABcDGPJSpWjaKZdIC83LtgLQJKY+Fe62qWGuqGC9bB7qWPOJsLq7hkVmvQNJtj17
-	b8NVpj3Du3W84cktSqdRtK5RGwFvTqXrvzBjT6IUxNF4044=
-X-Received: by 2002:a17:90b:2247:b0:3b3:fe38:d8d4 with SMTP id 98e67ed59e1d1-3b40a5f92ddmr23046039a91.34.1795885101740;
-        Sat, 28 Nov 2026 08:58:21 -0800 (PST)
-Received: from AERO17.orionisli.com ([64.118.149.232])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cea770asm15102730a12.3.2026.11.28.08.58.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 08:58:21 -0800 (PST)
-From: Pufan Jin <cyan2254650260@gmail.com>
-To: Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] reset: core: translate GPIO specifier via of_xlate for reset GPIO devices
-Date: Sun, 29 Nov 2026 00:58:14 +0800
-Message-ID: <20261128165814.740455-1-cyan2254650260@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1795885478; x=1796490278;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YFk6Za4CYwXIVVpxUdtvGqdseF42wvFF5V+WRnpuZmQ=;
+        b=pV/kVxjhLM6+DVKBRnIHYEtQe2mgu+/zbgj36jPUasjWFGmgxDpIrWJWVhHptiLfXl
+         2eL8/806+nxStj0MelGJXZUHjHfd221M9tipmIu/f9JZiPrf8TTtuKov6/OL7krS+G5U
+         dd25HUgTSaC/uGOOedSqI52VWpc2u0zznQtdegMeICyq5CYcGLCWtXDDPpgGmYduY36g
+         coCt+NgI//OpOinJ/d50FytAr0gEfVcupgpQj7DZsT4FISerI8skuLD/e75xPfE1+YCx
+         eokNsNZH+fINnVdcSfuMCa65WLI1wAlEre94N2nwOxOhVuI+FZhldtbPygjYjfgg0Kwq
+         AtRQ==
+X-Forwarded-Encrypted: i=1; AL+hErHsJ012ryKUWwsQj0p6M+8m2TDOu/Zm/zfTD2F/up/kKThUFHxmwZ1LVoU/BzaoWFzcrVD4E/0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9oMe7Px60qRmPt5asudqnn0oR/kNfUTAxwG8Um3pXWMTw7Fzn2
+	0vqy/bcweOLURWwLLiz/INg8BBDk34RsClr7kREOCV20xplfH8in223PemMzBLX907+sUZdA3SL
+	Fu2enEbxcJ2JBWB4ZplIC437Xk4S3bvA=
+X-Gm-Gg: AZFdTZdAP1Bx/NHt5EI+bDJUVu/Jm80MF8OwWDjIT0UhDRTFWKcgGFKolrWDUUKbQwn
+	cAsmo/XPDCfdtRckBrJjhoEffvXe38lCIHz4vY7hxaOUzOlTpXvvtEpe6H1hySrHyp67cgj1Fvu
+	Sv/a1QinAExwtonSM4yp5h+S1iEr9xJ9PifmvFu6pAoYVedLHX3xOG1q+imOWleOLOSEP2nydkp
+	ciJm9zl9te42WiZCRJPi2798+S59nY9JxT2Xw2MTUCYxDfQlTPZUU4lzvu8XPYsbC7DOJzPpTEk
+	RcIElR9cxZst3GPZDPnh0TgB4JqCGarOWu8m4n24qCLIw0Js1NyK+uXwHPveobR4xlCV7PhRaL/
+	EL6ErDimKzQWgGq4HNBtllOgSpN0wLTFK7NTDFg==
+X-Received: by 2002:a05:6512:3187:b0:5c1:9752:4a4a with SMTP id
+ 2adb3069b0e04-5c1bc85a157mr7454419e87.65.1795885477641; Sat, 28 Nov 2026
+ 09:04:37 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,94 +104,224 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261128143710.811389-1-bsdhenrymartin@gmail.com>
+In-Reply-To: <20261128143710.811389-1-bsdhenrymartin@gmail.com>
+From: henry martin <bsdhenrymartin@gmail.com>
+Date: Sun, 29 Nov 2026 01:04:26 +0800
+X-Gm-Features: Aa3M54r4mxqw4hOwuSyAiB_We0PbACcqTXIjRA3xrvM7mv69PygmogMNYPuod0s
+Message-ID: <CAEnQdOpWPRRjNepc4zoL56hQqPFr32UoUbuaGmHKj8TPRkADjg@mail.gmail.com>
+Subject: Re: [PATCH net] netfilter: ipv6: fix out-of-bounds write in fragment reassembly
+To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
+	Peter Oskolkov <posk@google.com>
+Cc: netdev@vger.kernel.org, netfilter-devel@vger.kernel.org, 
+	coreteam@netfilter.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In __reset_add_reset_gpio_device(), when parsing GPIO arguments from
-firmware nodes, the code assigns:
-  offset = args->args[0];
-  flags = args->args[1];
+Sorry for the noise - this posting is a duplicate of
 
-However, this assumes a direct mapping between the devicetree GPIO
-specifier argument and the driver's internal GPIO chip pin offset. While
-this holds for controllers using the standard simple 2-cell binding,
-it fails on GPIO controllers that implement a custom of_xlate() callback
-(such as Tegra's tegra186-gpio, where GPIOs are addressed as
-TEGRA186_MAIN_GPIO(port, pin)).
+    https://lore.kernel.org/netdev/20261128144437.819730-1-bsdhenrymartin@g=
+mail.com/
 
-This leads to two issues on such platforms:
-1. Wrong pin assignment or lookup failure: Since args->args[0] is not
-   translated through chip->of_xlate, the GPIO hardware offset passed to
-   PROPERTY_ENTRY_GPIO() does not match the chip-relative pin offset,
-   causing the driver to request the wrong GPIO pin or fail with -EINVAL.
-2. Unparsed or corrupted flags: Devicetree GPIO flags are not parsed
-   through chip->of_xlate(), preventing drivers from translating or
-   validating custom cell flags.
+ Please disregard this copy and follow up in the other thread instead.
+ The patch content is identical in both postings.
 
-Fix this by looking up the gpio_device from args->fwnode earlier,
-retrieving its gpio_chip, and invoking chip->of_xlate() when the node is
-an OF node. The resulting translated hardware offset and flags are then
-used for subsequent reset-gpio device registration.
+ Thanks,
+ Henry
 
-Fixes: c721f189e89c ("reset: Instantiate reset GPIO controller for shared reset-gpios")
-Cc: stable@vger.kernel.org
-Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
----
- drivers/reset/core.c | 35 ++++++++++++++++++++++++++++++-----
- 1 file changed, 30 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-index 1ae7ca1e8..ce524820b 100644
---- a/drivers/reset/core.c
-+++ b/drivers/reset/core.c
-@@ -1072,6 +1072,36 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 	offset = args->args[0];
- 	flags = args->args[1];
- 
-+	struct gpio_device *gdev __free(gpio_device_put) =
-+			gpio_device_find_by_fwnode(args->fwnode);
-+	if (!gdev)
-+		return -EPROBE_DEFER;
-+
-+#if IS_ENABLED(CONFIG_OF_GPIO)
-+	if (is_of_node(args->fwnode)) {
-+		struct gpio_chip *chip = gpio_device_get_chip(gdev);
-+
-+		if (chip && chip->of_xlate) {
-+			struct of_phandle_args of_args;
-+			u32 of_flags = flags;
-+			unsigned int i;
-+			int xlate_ret;
-+
-+			of_args.np = to_of_node(args->fwnode);
-+			of_args.args_count = args->nargs;
-+			for (i = 0; i < args->nargs; i++)
-+				of_args.args[i] = args->args[i];
-+
-+			xlate_ret = chip->of_xlate(chip, &of_args, &of_flags);
-+			if (xlate_ret < 0)
-+				return xlate_ret;
-+
-+			offset = xlate_ret;
-+			flags = of_flags;
-+		}
-+	}
-+#endif
-+
- 	/*
- 	 * Later we map GPIO flags between OF and Linux, however not all
- 	 * constants from include/dt-bindings/gpio/gpio.h and
-@@ -1086,11 +1116,6 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
- 		return -EINVAL;
- 	}
- 
--	struct gpio_device *gdev __free(gpio_device_put) =
--			gpio_device_find_by_fwnode(args->fwnode);
--	if (!gdev)
--		return -EPROBE_DEFER;
--
- 	guard(mutex)(&reset_gpio_lookup_mutex);
- 
- 	list_for_each_entry(rgpio_dev, &reset_gpio_lookup_list, list) {
--- 
-2.56.1
-
+Henry Martin <bsdhenrymartin@gmail.com> =E4=BA=8E2026=E5=B9=B411=E6=9C=8828=
+=E6=97=A5=E5=91=A8=E5=85=AD 22:37=E5=86=99=E9=81=93=EF=BC=9A
+>
+> nf_ct_frag6_queue() trusts the on-wire payload_len, which IPV6_HDRINCL
+> lets diverge from the real packet length.  A fragment whose payload_len
+> is smaller than its extension header chain yields end < offset.  Only
+> end =3D=3D offset was rejected, pskb_trim_rcsum() takes the negative leng=
+th
+> as a huge unsigned value and does not trim, and the lying fragment is
+> queued as is.
+>
+> inet_frag_queue_insert() walks the rb-tree by offset, so a fragment with
+> end < offset lands on the wrong side and breaks the invariant that
+> rb_first() is the first fragment.  When the queue completes,
+> nf_ct_frag6_reasm() mistakes a small later fragment for the head and
+> stores the trailing nexthdr byte at
+> skb_network_header(skb)[fq->nhoffset].  nhoffset is controlled through
+> the extension header chain and can point far beyond the head buffer.
+>
+> The result is a one-byte controlled out-of-bounds write past a heap
+> object, which corrupts neighbouring slab objects and panics the kernel,
+> e.g. on mainline v7.4.0-rc4 (KASAN build):
+>
+>  Oops: general protection fault, probably for non-canonical address
+>  0xed6d696d6d6d6d6d: 0000 [#1] SMP KASAN NOPTI
+>  CPU: 0 UID: 1000 PID: 78 Comm: poc Tainted: G        W
+>  RIP: 0010:skb_release_data+0x1e7/0x640
+>  Call Trace:
+>   <IRQ>
+>   sk_skb_reason_drop+0xbd/0x320
+>   nf_ct_frag6_gather+0x13f2/0x28a0
+>   ipv6_defrag+0xa6/0x190
+>   nf_hook_slow+0xa5/0x1c0
+>   ipv6_rcv+0x147/0x260
+>  Kernel panic - not syncing: Fatal exception in interrupt
+>
+> Fix the class rather than a single comparison:
+>
+>  * reject a payload_len that promises more than the skb holds before it
+>    is used to derive end;
+>  * reject end <=3D offset right after the range check and before the
+>    MF/LAST_IN state machine, so a dropped fragment cannot leave
+>    fq->q.len and INET_FRAG_LAST_IN modified;
+>  * apply the same ordering to ip6_frag_queue() and ip_frag_queue(),
+>    which share the check and the rb-tree invariant.
+>
+> end =3D=3D offset was already rejected; end < offset is never a valid
+> fragment.
+>
+> This issue was discovered by Tencent CodeBuddy Security.
+>
+> Cc: stable@vger.kernel.org
+> Fixes: fa0f527358bd9 ("ip: use rb trees for IP frag queue.")
+> Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+> ---
+>  net/ipv4/ip_fragment.c                  | 13 +++++++++++--
+>  net/ipv6/netfilter/nf_conntrack_reasm.c | 18 +++++++++++++++---
+>  net/ipv6/reassembly.c                   | 17 ++++++++++++++---
+>  3 files changed, 40 insertions(+), 8 deletions(-)
+>
+> diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
+> index 0688be8142c4b..3cc12e8b1786b 100644
+> --- a/net/ipv4/ip_fragment.c
+> +++ b/net/ipv4/ip_fragment.c
+> @@ -294,6 +294,17 @@ static int ip_frag_queue(struct ipq *qp, struct sk_b=
+uff *skb, int *refs)
+>         end =3D offset + skb->len - skb_network_offset(skb) - ihl;
+>         err =3D -EINVAL;
+>
+> +       /* A fragment must carry at least one byte after its IP header,
+> +        * otherwise end < offset and the rb-tree ordering breaks.  Rejec=
+t
+> +        * before touching any qp state.
+> +        */
+> +       if (end <=3D offset)
+> +               goto discard_qp;
+> +
+> +       /* tot_len must fit in the skb; IP_HDRINCL lets it diverge. */
+> +       if (ntohs(ip_hdr(skb)->tot_len) > skb->len - skb_network_offset(s=
+kb))
+> +               goto discard_qp;
+> +
+>         /* Is this the final fragment? */
+>         if ((flags & IP_MF) =3D=3D 0) {
+>                 /* If we already have some bits beyond end
+> @@ -317,8 +328,6 @@ static int ip_frag_queue(struct ipq *qp, struct sk_bu=
+ff *skb, int *refs)
+>                         qp->q.len =3D end;
+>                 }
+>         }
+> -       if (end =3D=3D offset)
+> -               goto discard_qp;
+>
+>         err =3D -ENOMEM;
+>         if (!pskb_pull(skb, skb_network_offset(skb) + ihl))
+> diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter=
+/nf_conntrack_reasm.c
+> index f25ff2a12a824..953eb25e440c7 100644
+> --- a/net/ipv6/netfilter/nf_conntrack_reasm.c
+> +++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
+> @@ -184,6 +184,14 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, =
+struct sk_buff *skb,
+>
+>         payload_len =3D ntohs(ipv6_hdr(skb)->payload_len);
+>
+> +       /* IPV6_HDRINCL allows payload_len to differ from the real packet
+> +        * length.  Never let it promise more than the skb actually holds=
+.
+> +        */
+> +       if (payload_len + sizeof(struct ipv6hdr) > skb->len) {
+> +               pr_debug("payload_len exceeds skb length.\n");
+> +               goto err;
+> +       }
+> +
+>         offset =3D ntohs(fhdr->frag_off) & ~0x7;
+>         end =3D offset + (payload_len -
+>                         ((u8 *)(fhdr + 1) - (u8 *)(ipv6_hdr(skb) + 1)));
+> @@ -193,6 +201,13 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, =
+struct sk_buff *skb,
+>                 return -EINVAL;
+>         }
+>
+> +       /* A fragment must carry at least one byte after its fragment
+> +        * header, otherwise end < offset and the rb-tree ordering breaks=
+.
+> +        * Reject before touching any fq state.
+> +        */
+> +       if (end <=3D offset)
+> +               goto err;
+> +
+>         ecn =3D ip6_frag_ecn(ipv6_hdr(skb));
+>
+>         if (skb->ip_summed =3D=3D CHECKSUM_COMPLETE) {
+> @@ -236,9 +251,6 @@ static int nf_ct_frag6_queue(struct frag_queue *fq, s=
+truct sk_buff *skb,
+>                 }
+>         }
+>
+> -       if (end =3D=3D offset)
+> -               goto err;
+> -
+>         /* Point into the IP datagram 'data' part. */
+>         if (!pskb_pull(skb, (u8 *) (fhdr + 1) - skb->data)) {
+>                 pr_debug("queue: message is too short.\n");
+> diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
+> index 91a65fe673500..2f20b0f745cf5 100644
+> --- a/net/ipv6/reassembly.c
+> +++ b/net/ipv6/reassembly.c
+> @@ -124,6 +124,13 @@ static int ip6_frag_queue(struct net *net,
+>         }
+>
+>         err =3D -EINVAL;
+> +
+> +       /* IPV6_HDRINCL allows payload_len to differ from the real packet
+> +        * length.  Never let it promise more than the skb actually holds=
+.
+> +        */
+> +       if (ntohs(ipv6_hdr(skb)->payload_len) + sizeof(struct ipv6hdr) > =
+skb->len)
+> +               goto discard_fq;
+> +
+>         offset =3D ntohs(fhdr->frag_off) & ~0x7;
+>         end =3D offset + (ntohs(ipv6_hdr(skb)->payload_len) -
+>                         ((u8 *)(fhdr + 1) - (u8 *)(ipv6_hdr(skb) + 1)));
+> @@ -138,6 +145,13 @@ static int ip6_frag_queue(struct net *net,
+>                 return -1;
+>         }
+>
+> +       /* A fragment must carry at least one byte after its fragment
+> +        * header, otherwise end < offset and the rb-tree ordering breaks=
+.
+> +        * Reject before touching any fq state.
+> +        */
+> +       if (end <=3D offset)
+> +               goto discard_fq;
+> +
+>         ecn =3D ip6_frag_ecn(ipv6_hdr(skb));
+>
+>         if (skb->ip_summed =3D=3D CHECKSUM_COMPLETE) {
+> @@ -178,9 +192,6 @@ static int ip6_frag_queue(struct net *net,
+>                 }
+>         }
+>
+> -       if (end =3D=3D offset)
+> -               goto discard_fq;
+> -
+>         err =3D -ENOMEM;
+>         /* Point into the IP datagram 'data' part. */
+>         if (!pskb_pull(skb, (u8 *) (fhdr + 1) - skb->data))
+> --
+> 2.53.0
+>
