@@ -1,59 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795880349;
-	b=gUq4EZEgYKApTpOy2BS4+x6q/+I7QvfmEG7Mh1ZxL/iopdg/v/xXvRYO86YfJA4mN69B
-	 /ZGJuteAkmseHrVMQcmoYB/bzAsMWQ3lfL+x+0Ux3k2sc/5ycvTnl60PFT/UEJuhL1z9S
-	 AszHlxWBquG+ciLWj/fw4PzX/SlzURuSssEghFNenRp/pfKIR3RmAIdk6Zr944fIdea3/
-	 xGXJnWseIVMLrDnFPkDlPyrsSt4EAd/Ec3xOg05BnkhEZZUCcL2wzLbYd3m4+mvskZ1lb
-	 wIhAjHZthSLWx90bXR9BgUBx4ls5wwQsG4MNIGLskvxVo9zInYZHVr4/lQGNmhYdw2w==
+	t=1795880651;
+	b=Ghgb68arP7K2evtA07QuRzYocpyMgX8QecTpPJd/WbwNplGU7ocQBFOU0x5XCTFNtYFm
+	 DBZpc08nKmUKXSvBd7P3uOqDTuDPc0MKvQ75NmcsC3DVI3z5Qk7WLg+DUrzApNaXKrmtA
+	 RwrKUiYzc+5HjNWbda2vfTfA0ftfXaciwWBxeYgDirGykt4qZkkm28ttpCcdg0Q75ci/J
+	 bzeB9x7U6epsR6ScNSVIUla7AmOZwFVMfOdGHekBaS4UyEpjT/Cm2Gq/n6spyEaAtqzYr
+	 nrr1P/PwStT/t+J6fQKytbr3LtrztC1VGB1C3TrnuH1IoXgJ6dhdsvlSaTK7AngvK0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795880349;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=LShtitvz7DRRsTeVyGIjUpCoy6XLU9LzpKYb3S4c5x0=;
-	b=IvY4+TvDMZnQ5RzmsiAT3LKGEr9qyYt1MykcGubzG2LRE8HNSzSVVH/BszUW+c7mqtx9
-	 hosoS0fmWFRqx04i6nZhOm9N2jH8/Idv2XMcquW+yhOKoUSNUy6PvLxwI9USn8fq7hLVv
-	 77z1L0lnNVXFHlK33zZ9ShU1saeUChQvLXdKlTwUPM7n711VM5MTlr2KdhPKK9cLe3x4a
-	 x6xog1SbrgsYtUQQnY7jVm7CGCLdcpccazgzPUA637LfEka+mgvGTz0F0RoNoSbMi1AGE
-	 RbwJeQtU8oZL7XujPTPyR1Zvz88YTl1hsmnzjWQQ3u6yRJ+tqTdwl+HGZhf4iBQp/ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795880651;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=jmXAwhrQ5ymbsUfCpF+AujjmPlx/SR9pWQPVUIPpwIw=;
+	b=z7SQrCQu+sp4v/Q4TMrSXvFEftx6LuhooC2zoLhAm0DJ9YtxalVcUdRqoAcvA1FsbDSd
+	 3nZLZwUNuyqwBnJ3AnH8I4wqS2Ee5877EuAbKrzcuumItHgCjEUD/S4M/TkmoHY2cz/gx
+	 PIK+CRj2Tru+oxQUOKj+UprWYlxSBamJ1VMY0exWG2ThWWDCK4dNsE76ngiY1rvZbo42e
+	 lwM8xLi3LNIXp/HmpnLLO0hlTVJBj7oEt8jGyL+v5RJ10gqv3EhDIoew9pNGhnxOiogXb
+	 +UI+JD2U2/EiR8YafbDPaa3mo1B79XN+8/SVIwSDI3JHL5ya9PJjAqAUF8u4KYUFKCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGuT6NUG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o+886Xs8;
+	arc=none smtp.remote-ip=95.215.58.156
+Received: from mta1.migadu.com (out-156.mta1.migadu.com [95.215.58.156])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF0F606A32C;
-	Sat, 28 Nov 2026 15:39:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5A9606A329
+	for <stable@vger.kernel.org>; Sat, 28 Nov 2026 15:44:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5A9606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGuT6NUG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01E1E1F00893;
-	Sat, 28 Nov 2026 15:39:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795880349;
-	bh=LShtitvz7DRRsTeVyGIjUpCoy6XLU9LzpKYb3S4c5x0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EGuT6NUGO5FCeAjYFWE5zDDrS46diaMjUQmPrYMgee1ztUNv7HzCH2/hu4MjIoPTi
-	 /TvR5m7v5+97FyuTamoca18j8dQHZPRTgoACUxO0XeYCIKwOpdCZ/C7KDpRxt4g8aM
-	 G1d68NM/jcvbCsCPgpSHaqrbvjQa1R1LppdxXAvO35hTg4kCOWtrpyJZ1gBCV2EFo7
-	 J5nUEvIr1+1B8h4gTaa1ZpnB5Dcgoa1QL+KNYZqCg6px0D+ND1KAP3inxz3gsER0Wv
-	 zLaCWevGfD5ZcqMlXbarweKW+d4w6BfNa4h6hp90dnU87yOEOYr53AQzoXoTGS7Qmq
-	 zwsdGlM/AmodQ==
-Subject: Re: [PATCH v3 2/3] net: atlantic: AQC113: Limit multicast filters to
- available slots
-From: netdev-bot+sashiko@kernel.org
-To: j@jannau.net
-Cc: sukhdeeps@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Sat, 28 Nov 2026 15:39:08 +0000
-Message-ID: <179588034859.3135.5963966861559896048@kernel.org>
-In-Reply-To: <20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-2-b5efbc124dcc@jannau.net>
-References: <20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-2-b5efbc124dcc@jannau.net>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o+886Xs8
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=h9/ojpyf9XJxk3yOP6Ru5jzVP3UP2xz3CkNyDRojkGg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1795880648; v=1; x=1796485448;
+ b=o+886Xs8o09HN95+H6BNv2G9a8HOj8lPBZAfRodQOQvprQkPheS2nACCviSxc7AEVdPlOSFL
+ LqhU4rAEXS5N/K8i8u0TQGYc4puiIRfjAaUKB9MZdQ09oOnVYFDc9qxz/0TocRzNAROUAMCVhym
+ XTMEv08+s2bc1BbXZ9uNgXFY=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id ecf4b895d0f29da1;
+	Sat, 28 Nov 2026 15:44:07 +0000
+X-Mizu-Trace-ID: ecf4b895d0f29da1
+X-Migadu-Flow: FLOW_OUT
+Date: Sat, 28 Nov 2026 15:44:07 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: ndokutovich@gmail.com
+CC: brauner@kernel.org, jack@suse.cz, jlayton@kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, viro@zeniv.linux.org.uk
+Subject: Re: [PATCH 0/2] listns(): validate the reserved spare2 field
+In-Reply-To: <20261128140623.19-1-ndokutovich@gmail.com>
+Message-ID: <2DE3E250-2C87-4816-B96F-CD951F02BD6E@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,112 +64,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On 28 November 2026 14:06:21 GMT, Nikolai Dokutovich
+<ndokutovich@gmail.com> wrote:
+>copy_ns_id_req() rejects a non-zero @spare but not @spare2, although
+>struct ns_id_req documents both as reserved.  Validate @spare2 the same
+>way, and extend the error-case selftest to cover it instead of only
+>@spare.
+>
+>Nikolai Dokutovich (2):
+>  nstree: reject a non-zero spare2 in the listns() request
+>  selftests/namespaces: check that listns() rejects a non-zero spare2
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Had a nice read through, thanks for the tests, for the whole series, let's
+put,
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
 
-- [Medium] The new helper hw_atl2_get_multicast_address_max() returns
-  `min(priv->l2_filter_count - 1, AQ_HW_MULTICAST_ADDRESS_MAX)`.
+Also, a nice question, since I tend to be a bit ^Winsane^W
 
---
+Is this bug a edge case? Most bugs found nowadays in the kernel are edge
+cases, but they would still need to be merged, because again, it's still a
+case that can be reached.
 
-net: atlantic: AQC113: Limit multicast filters to available slots
+My question to you, is could this bug be actually reached? Like, would a
+future caller set spare2 as non zero? would the driver maintainer for
+example be silly enough to set non zero spare2, probably knowing the
+consequences (if they understood the code), well, if they didn't, it'd be
+their problem, no?
 
-This adds a hw_get_multicast_address_max() hw op. With it,
-aq_nic_set_multicast_list() can fall back to IFF_PROMISC or IFF_ALLMULTI
-based on how many L2 filter slots the firmware really provides. hw_atl2
-takes the value from the firmware-reported l2_filter_count, and the bounds
-check in hw_atl2_hw_multicast_list_set() now uses l2_filter_count too.
+I had a look at some callers, mostly selftests, and they all patch up this
+correctly, so this wouldn't be reachable RIGHT now. I added my tag because
+we will have to account for the future callers silliness (adding non zero
+spare2)...
 
-> diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-> index 25dd7150aaaf2..0b5a5bc420e92 100644
-> --- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-> +++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-> @@ -777,7 +777,7 @@ static int hw_atl2_hw_multicast_list_set(struct aq_hw_s *self,
->  	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
->  	int err = 0;
->  
-> -	if (count > (HW_ATL2_MAC_MAX - HW_ATL2_MAC_MIN)) {
-> +	if (count > (priv->l2_filter_count - 1)) {
->  		err = -EBADRQC;
->  		goto err_exit;
->  	}
 
-[ ... ]
 
-> @@ -1602,6 +1602,14 @@ static int hw_atl2_hw_vlan_ctrl(struct aq_hw_s *self, bool enable)
->  	return aq_hw_err_from_flags(self);
->  }
->  
-> +static unsigned int hw_atl2_get_multicast_address_max(struct aq_hw_s *self)
-> +{
-> +	struct hw_atl2_priv *priv = self->priv;
-> +
-> +	return min_t(unsigned int, priv->l2_filter_count - 1,
-> +		     AQ_HW_MULTICAST_ADDRESS_MAX);
-> +}
+>
+> kernel/nstree.c                                  |  2 +-
+> tools/testing/selftests/namespaces/listns_test.c | 11 +++++++++++
+> 2 files changed, 12 insertions(+), 1 deletion(-)
+>
+>
 
-[Severity: Medium]
-Should this helper also account for the firmware base index?
-hw_atl2_hw_multicast_list_set() writes slots starting at
-l2_filters_base_index + 1. Neither this helper nor the new check above
-limits the count to the part of the HW_ATL2_MAC_MAX (38) entry bank that
-sits above that base.
-
-hw_atl2_utils_get_filter_caps() checks the two firmware values separately:
-
-    priv->l2_filters_base_index = filter_caps.l2_filters_base_index;
-    if (priv->l2_filters_base_index >= HW_ATL2_MAC_MAX)
-        priv->l2_filters_base_index = HW_ATL2_MAC_UC;
-    priv->l2_filter_count = filter_caps.l2_filter_count;
-    if (priv->l2_filter_count < 1 || priv->l2_filter_count > HW_ATL2_MAC_MAX)
-        priv->l2_filter_count = HW_ATL2_MAC_MAX - priv->l2_filters_base_index;
-
-This means firmware caps such as base=9 and count=38 are accepted. With
-those values:
-
-  - this helper returns 32
-  - aq_nic_set_multicast_list() can pass 32 addresses
-  - the count > 37 check in hw_atl2_hw_multicast_list_set() passes
-
-The loop then writes the DA LSW/MSW, tag and enable registers at
-base_location + i, which covers slots 10 to 41. Slots 38 to 41 are past the
-L2 unicast filter bank that hw_atl2_hw_init() initialises.
-
-HW_ATL_RPFL2UC_DAFLSW_ADR(f) is 0x5110 + f * 8. So slot 40 maps to 0x5250,
-which is HW_ATL_RPFL2MC_ENF_ADR(0), and slot 41 maps to ENF_ADR(2) and
-ENF_ADR(3).
-
-Can this overwrite the L2 multicast filter registers? The Apple values
-(9 + 29) add up to exactly 38, so this only happens with firmware that
-reports base + count > 38.
-
-The later patch in this series, "net: atlantic: AQC113: Fix
-hw_atl2_hw_packet_filter_set for L2 filter base index > 0", sizes the same
-slot range like this:
-
-    min_t(unsigned int, HW_ATL2_MAC_MAX - base_location,
-          priv->l2_filter_count - 1);
-
-At the end of the series, three places therefore use different slot
-counts:
-
-  - this helper
-  - the check in hw_atl2_hw_multicast_list_set()
-  - the loop in hw_atl2_hw_packet_filter_set()
-
-Could the helper and the check both use the same limit?
-
-    min(HW_ATL2_MAC_MAX - (l2_filters_base_index + 1),
-        l2_filter_count - 1, AQ_HW_MULTICAST_ADDRESS_MAX)
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-0-b5efbc124dcc%40jannau.net
+--- Thanks!
