@@ -1,96 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795960508;
-	b=H+JGcFedmV75w9OMgRUjXS4nTFUGsdAfF8xhG91s6/+zkclH8X3YimcCMpnYgJkH8a3v
-	 3uXV7cpUzG51PwE0raiX4wzFfFb4BHJTj5tez8UP/KmA/zHJRJjzy3PRRjH9uqazEEi9X
-	 Utkd/Ih7ZfKGkEW/jKPGTt9xk6Ce8CAq3Ml/E1rVeg+zSiOH1a5q4QdRaaGTfcw/fHh43
-	 NKbig90jCLC+kN9C3Uy8JdmdZycqsgur3W0e8AF28jDQwYVzWe4NL4r5f2UdxeNOKskKS
-	 Ds8JkHfmHgsIPBPZhZz+RZ6/rQIxw6059AZx85BDTFUt+w/qagZpFQn1zo594LD+vAw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960508;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=p4WjKG5oZ99IX6Z2sjbc1SR3oojGRyDtZKEUtoBjAdc=;
-	b=dshG9Pn6qiczmykkcfmHlQl/PS9Mqa+TAIbHvH/LSDGFDPYUsE+H8FwvIBW1/LOimwoa
-	 pntwJWnxaD2Q12WVxXyHFd6nEvolL//ORKRN9ZsBFq7DjFYn9dmoLLV8dkcXD9G/4kXmB
-	 MmzXN4ApIy38SwTshOaUvvMpPIHFtlF8tMfc5P2eXWDWrcAsYx8C5KE8KM1eUbvGimqHh
-	 CtQnRTTWlpnQt45YdC8DEP2rVgNtv53l8la+YgAHNly5b169cfefcKSCUk5Resl5ZRMt6
-	 Jfm4gIu5B1Tb+YaMxVunRXbW0G/9EwZGqJwCYfd9xRZpr/ZnIFbf1R6sxH+8xBcJN8w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fxYDv3Sh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.45
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013045.outbound.protection.outlook.com [40.93.201.45])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795960711;
+	b=Bqxeg/CUx6WCPwAbyZvdwckDWwb3wno5uqGHWTAPu2mzr9FcG/IPFl7gTZQj392DzmMM
+	 NUe5kWjJ0EEuRTkEZZZnLdlvVOMbr6QliqVRqn5u7ykP83HQ/IvnC0Mq40RNlKe03LeDa
+	 3DkIwXlaoqAaFioW2KW82X+DMnv3Nrf3JzwLc5aymUA5Hw1tMOG4/cI/+6xu3dc87PB05
+	 a9Fnw7lWnzDRR/XburzwRL6/WBcZq/eVYV0aCC1rEHrigJy4vdTIeZn//YYedzE0P7J4d
+	 88Axk5vM6nZKjB+7JobL8MUnctT3TjL9FmgyDu12TpPvSL91br7rmibF/pHd5wWySqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960711;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=L+KiwBiQG3aZ/sXduPfsjYirFu6gsFEHBPLK4+2CEfM=;
+	b=AMPQ0+cypgo8KxNPU2Aa4/iLmG/a8Sg3LtrpDHjFoAGVfDEvIRvoy/0N7Ly1mk14jEC4
+	 aFC4x7uxH1aT9uc6FJKYD+XWVTcfOt2xTNdBjLr2dd+uUfLgyycLpHKQ+Ccg5jh26ntb8
+	 9HApwEw+iEkufvI0ow2N6g54glbh4UvE4Hxkvr9qj1vh0zI0ec1dyX9Y/TWUxN5ObaDHh
+	 OhxMflIj2HYKFj8/80WJfnCVEU8kXVLYgO6pQvVeQvNXeDsd4ju8bYoF4nUZImkigmRVI
+	 zIPKuJDYjqPxz/jHvkvQlXXnTkNb6PqgSJwRrQtoD3KUq/7JbCQZXVpRsF+ZmxcEpiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="nfQ/qCqw";
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1362606A31C
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 13:55:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1362606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C417606A333
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 13:58:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C417606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fxYDv3Sh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qDTWhUkds3Gi5Ld+mAODzZzHqaVOIM9fPBXC2z/DA/tFEhFXxEmfMqr5tCD2sr0p9ORbVLUd/i8jAVDI8rx5XHcXWmJp0PIYnDuTs9y9pLPs9r7HPJK0Tdf6WyfBu1zJKGhs4TziPdlzLacFpyW14X/jlcOgb7NsUHFrAwo1IekuJYDhPc6I9L6KO+Us2HJu7+GVc1nldsZWQ9zw41hzkHn8Ho8DH1vUbVr0BSMA88oknv96i/2syi5mt997B1PkcNO380f8NJFsr/B2S3K5Fkq9rCewThUwab6kTan15PAIduYdSxi4FXmT9l5PAq1hEhcr6aMvX5kMXpEIPuiTcg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=p4WjKG5oZ99IX6Z2sjbc1SR3oojGRyDtZKEUtoBjAdc=;
- b=P3CvXug3Gy3X3BkPx8Dg6Ri3VyIQtDYxNeOywANBsFU/8nqOS1i/+YZKrr6MhyyjBC9apU2g52qiQ40FnAsRjkBsQW9+/Nitu2kXAeGV9a+SPibTVsDtMdKrYuHSG7T6vMdg3/nkdnhwyW2ItYomhgRq9U1bHj51n/kdIR95I5sYYOTU4omaJnPrOdCwCaDKUd3fi7VSJ8gJgi+p86xUE08kn+89JB0eHm9ZHVdL408LGqyZTqWRc/GQN2RpjsHUZuNvOJHQKYxTAvFU1P87virVWQrrLyiX/tz3RZAeyGGh0wdTnNYu9kiE/j3qGhN3w/CW7ClbSiCgQWEwZ9BQew==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=p4WjKG5oZ99IX6Z2sjbc1SR3oojGRyDtZKEUtoBjAdc=;
- b=fxYDv3ShMU5m7aS82/60PuF3C3hSBTICslkgaUX1IFVOs3A2n9NWNGYMCL21JecHHaRK8UVoKpTQxuX+w3STQBNw9LJmIdrRDYnZH2Ph/t2eyCC2Mz/W4vkt6J3tScWJKCAPvVEIAcD5flYGDCV0jPvZyjszJaxsVZxkwVemZDOxXJyn6yjHq2BrR1I9sVQA8Hy4pooMto0qVV4IDQUHFn9y8SI5zLfSl43TE+DVNFPuny4sNerAmil3UllpcfK9scy/51AK8LlaPoeJSvGpK+E4xADxNAflPpS07bISdLQuF8t53jba3x5JmfHBzMOPBeAY2+8rI3gPbVjgy+eQkw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
- by DS7PR12MB6021.namprd12.prod.outlook.com (2603:10b6:8:87::5) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.7; Sun, 29 Nov 2026 13:55:04 +0000
-Received: from BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
- ([fe80::58de:822b:868:96e9%6]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 13:55:04 +0000
-Date: Sun, 29 Nov 2026 14:54:52 +0100
-From: Andrea Righi <arighi@nvidia.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, Tejun Heo <tj@kernel.org>,
-	David Vernet <void@manifault.com>,
-	Changwoo Min <changwoo@igalia.com>, Sasha Levin <sashal@kernel.org>,
-	Kuba Piecuch <jpiecuch@google.com>,
-	fangqiurong <fangqiurong@kylinos.cn>,
-	Rahad Bhuiya <rahadbhuiya2021@gmail.com>, sched-ext@lists.linux.dev
-Subject: Re: [PATCH 7.1.y 0/8] sched_ext: Backport dispatch and task-state
- fixes
-Message-ID: <awwurFP9mJLaEyd-@gpd4>
-References: <20261128102535.655465-1-arighi@nvidia.com>
- <2026112913-sizzling-predict-0c02@gregkh>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2026112913-sizzling-predict-0c02@gregkh>
-X-ClientProxiedBy: MI2PEPF00000B7F.ITAP293.PROD.OUTLOOK.COM
- (2603:10a6:298:1::413) To BL1PR12MB5174.namprd12.prod.outlook.com
- (2603:10b6:208:31c::19)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nfQ/qCqw
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38190551625so18178991eec.1
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 05:58:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795960710; x=1796565510; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L+KiwBiQG3aZ/sXduPfsjYirFu6gsFEHBPLK4+2CEfM=;
+        b=nfQ/qCqwGNEGN7zTNYa/PHxHeWXE9wULBXjvZdvjLt/jgVUQ+3YR+tiWCGqXJxe1+u
+         HJg1e34uYsEwE9mHAqL9oralzUGILJSPCBiY2E08/bUjw63ap7kV68UGCu+dtd1uK/qi
+         jP0lWd6FrmCyoHaovUMN8zh36iZUx05BbMPfdzzOUqUQcF1TEfb9l5PFaPPfM/Zw7pPr
+         OwQpucy3POAaxOJevaEx0g9SDIUYuoS2TllQFwyixWzaqUiRb6RBgMmbUjqQ8G9vkUsk
+         tVxw1zJDqOxB1CmEXQjQcds7gJ73hLJcdijzImuZ5zya1tf0ebnBQbPJXegShbNazu0c
+         XZ3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795960710; x=1796565510;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L+KiwBiQG3aZ/sXduPfsjYirFu6gsFEHBPLK4+2CEfM=;
+        b=slpy8xhi7XhH7ME814cQ69D8wGtopzPPC7t1nIZy5iKK+kmzd4I5T/iXcwzL5UE06c
+         Cepx47/fHYZWYM2IgnLsuoAL54v9eeWwXprs70+30QywLvEAlAAN0Qb+Y3o5eDbLMXW1
+         kqB52MdpzBFu92GE0fP3FlvQNFwCNMhqE9qmrPqtm3nj1iabr+URBLHuPpFnqYvH5Pzg
+         phxtFpMFBfo3p+H27bNEHjcQxyNGtMhT9nVyhc6fvxUAGwivrfPCPGDlJwzhJnKY7y7Z
+         ipMB+FyQmeywMjd8rtKPRe5FINIY6Slahde8Z2HgJnAHS5SVPv1Zam2haqwt5DHPFJFt
+         A3BA==
+X-Forwarded-Encrypted: i=1; AL+hErHQI4R5a2GQa4UyzEfd6NwJk5CGsmlO8KDCDdEQZS2+9SlVQcpWBbFwpxyiVo9/lkKbDHYEJf4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8K9zreQY7gjaHcIpJmiICle9JezAy/tq37pDfIH6efI8QuM+cg
+	jLy9yaETals0IRubza1g/t6KRdWwyqKB6doq/GqNb7OdLowXNmmtItNr
+X-Gm-Gg: AZFdTZeV7O/36PDK623eloKgyqG0lTsp7f/36PE/aemmfHUOckd0Rk3p7OCrVPRIXT/
+	UamANixDiBg7tAIJMrl5RdNzae4+Yej6/MlNEiLPD4AcYWwhm6J4YJpMp4CZdJFklGAqi9dFlAV
+	kI3yHmWSMMWxK7aLknGCLlFa5HV7V7796kgHXI1IIvcjvB0JC8bo2CIWpL3xIrV1FbmzDZdyaw5
+	WEvlNXJRjkqmywxwxyzfkLyw+rX0pCf7FEQgewjk79zZ4ehAsY/oHFPCwK2kGfLswIJJ1eEq82s
+	opUGP/mJsMqFOshePzjM8df/ElyqwCND9INKhtIpT5AGmOSYusJIVYFNzxO4GNhuvwN+fdB3gQs
+	0an8+OziUo75GDcsxwhegVGWryXfhxmrL7vvGwOjy55Do9Pup4Ryjwuv7QI/F4sXzHcLRH3p6Ep
+	P1ZzvddbaGacWFkL/MgqxoJ7BIawGz6vdZ+4LPiI+KwNIAFyjNeW8M4ldEurwTxwpVYthzhs4d8
+	MO66q5QZDFhaWdVAkilVsXSjlj7o1/i6SxepKmtWsjY0LpMR/gMc/zRcOG0PZ1pCUo7XmRJwsEQ
+	lGeoCbwrEALyXrtQgzf/Np7o+tI90Lv4k2UwMcmB84dglXSQ7zVxIIP5C2QBU3P9lqLN30A2PL1
+	kL+w8ceZYnFAWSpJKzwVTShbo+wDHhfHZfw1unyi9MwIyzGuF4IpyQw5L2A==
+X-Received: by 2002:a05:693c:8850:b0:386:b351:d5eb with SMTP id 5a478bee46e88-386b351dcddmr19018770eec.7.1795960710414;
+        Sun, 29 Nov 2026 05:58:30 -0800 (PST)
+Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672c6f31sm89299313eec.15.2026.11.29.05.58.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 05:58:30 -0800 (PST)
+From: Jaegyun Lee <dreams200260@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>
+Cc: Jaegyun Lee <dreams200260@gmail.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] usb: gadget: f_printer: take dev->lock on copy_from_user() failure
+Date: Sun, 29 Nov 2026 22:58:24 +0900
+Message-Id: <20261129135824.450263-1-dreams200260@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,75 +98,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|DS7PR12MB6021:EE_
-X-MS-Office365-Filtering-Correlation-Id: cd99a3d3-25a4-497c-494f-08df4e205e46
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|7416014|23010399003|1800799024|11063799006|56012099006|5023799004|4143699003|10067099003|261102123227099003|261026140227099003|261028144727099003|261026121527099003|261022105027099003|261021121427099003|18002099003|22082099003;
-X-Microsoft-Antispam-Message-Info:
-	K9RRjkjF5X0wy3irFEX9jTrRsDy6E8/pENy8Ahy67TW/7RkRaiB5vA73El5d+m30Sh/o/vtlqOMacVFQZ7f2ESOAs7vpv9ypyJo7UpCAW3irKTOiqy5PaYUA/AiYOOL3EpHmEZ28qnOX6vfLBNvXnHU/2Pv9eRT7/tNbNfizQqeFoKf6Z+VZHN8a0Aer97+3cLgtTcNZ26NlMEhblCckzy/LoL9K4+B+anWvjuDBwIPUsP+8l/6mBteamgt4RE55EwcxLkhyV1M0W49GnBOxYXO9AkgqQub6gPruMj1ftpxEHc7PexRCzByXFqlNEO99SXZ9Mug3wnsS0YR41gqgTiHU91xI4tO9/k7Rf41LbY3e3ghbKhb9IKec3qh8shewvStyLgsrx8HzcyJmfEC/z9+K4ovVKGCOxJOjeVLLj4haXPmIMbjZOa20JpRXAT5dfPr1TeJrVG3y6SGeaz8Nv2Ny4bf+Wjllvet8AL253/mQJKtJzUCZFMn8hAeAYRVdun6Oy9ZmZ1/CSNJMdnXaJyRI9hiEaluj7dTnOW1UTTRKyzt9U5Wjk0cdYp+/AnixB2yxUcXC4nAP3oZxlis9fIIMM5WJ/nKgCMXtLrdNPF5Gubg3bSRU5dh2y7MpKoAqJNAYl6YO5OFhLbUv73lU0N4EGwpMkp4gHQND1G5WEgg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(7416014)(23010399003)(1800799024)(11063799006)(56012099006)(5023799004)(4143699003)(10067099003)(261102123227099003)(261026140227099003)(261028144727099003)(261026121527099003)(261022105027099003)(261021121427099003)(18002099003)(22082099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?58Vi25q/r2GI0f/aoKyvW6llAvj/4ljoe6asBV5563beeypDcDRRAyQo0D1X?=
- =?us-ascii?Q?zvHRTvUekRWc9WaiWCwTsf0JwR+AVp3JchZIDtvccTy1fnZ2V5MfCeEeXPzO?=
- =?us-ascii?Q?pGyAqsR90LEcu7TgI1/2oKMRsosr16+nHv8m44T+aSz0v9FmBFmCOt5QJC8X?=
- =?us-ascii?Q?iTePzK8c7U+atwnOqAesFg73hW97F0PcmvmOTX2Aalf8t2Ti1CpSJmPwoAbF?=
- =?us-ascii?Q?GfffID6yx+ZH8ZV6v91E1sfJYh/b/x3NEiXQYf/rTe7hijmOzeiQNwSA8OW4?=
- =?us-ascii?Q?bOkxdlkFHFzSwhyoeQ0aaMwIudAXcUgDHdJTuAmcJR7ETGb9YaQsAsvIl+yQ?=
- =?us-ascii?Q?vfh34hhAqNuuySpihWy21I8L3eu6DhEnyS5U06b0kCS9nKYd84xDaKUXrGIn?=
- =?us-ascii?Q?+CaFS4szjUbwJD2jgcAJBO6oHf2SkfL5petwhzlNOkUnZ1P644La4R2OgH1r?=
- =?us-ascii?Q?tv0y8zY7qgdIN+XNI/9YQAWofpnuMtZk2jsENnzbNiJDY04EYOHtwZp/Yg6p?=
- =?us-ascii?Q?kjtZJ8sSYUn8wqdiAuTo1PZW8tAwBjvygkJ5oiUz4c04bKooxSoxZ/g7lpYo?=
- =?us-ascii?Q?bj9arCY3ZWds9+NPr2MluaTXxTn9rCNbkeWxNPg/hQCIUP70SkLAZaHweGU9?=
- =?us-ascii?Q?jwS/TpXctsWi/UwZLJRkxMm9DqZbdlA8yrAH8LG+XEvH3vj+ZkTBTCjPi8sW?=
- =?us-ascii?Q?iqzuYyteWhFrqAn6cv5ZnrLB2LlEiS2VNQHJKYF9wPmQA4N4QLlKtem+k0mZ?=
- =?us-ascii?Q?hpckQAW7BVecmlrXI72t9a/hJfc85JMadIAWdOIG9lleJ6l8Y89qzp6xCGAC?=
- =?us-ascii?Q?rGqb0x7w3Hpbnut5XqqH1t4/lYYuFN7eofi2VcnVkw/pFagw/sn3Dnp/12so?=
- =?us-ascii?Q?E+FUu3glcN5qkl9WQuFQOIjwNZ9hm0HnzvKnqdG9NUevP8tLqyAn69Xf34vd?=
- =?us-ascii?Q?dkdmpkgKTrmSIRrwf5XSHb1HJcYIP331Is4DgGzIsEsKvvco1pZm/6u1kw/I?=
- =?us-ascii?Q?2CihZVNyGrxDVl5VkOhZ/BHY7SuJR1JKj3RGQoPiPRuBR0XxNO3z1dcpp/cm?=
- =?us-ascii?Q?9HWyeY+P59KDHUnTjacGHCdzLLZOOrTi9pCFflTWmqQEi57VTkIT78M82vb8?=
- =?us-ascii?Q?G4L50NXy9GwpWdYdycivjKSlGsHdmn5THT1TdBHFiV5jpN9LtCZKvqW3nBVs?=
- =?us-ascii?Q?Y92gdVFucjhOay0oFMdGBdAH3doIK0Igj2wo3qFJSXRObTJBPeLDBtIZtDmy?=
- =?us-ascii?Q?yAsaMuT6wRXQkUgaL7EB6XqYzglfwvGqC383XNWRG0Qz+ZeSNQwilb9oPfXx?=
- =?us-ascii?Q?RWti6gVgLYqiztIwbF7MmpZWSuX5P2AmllgxzcZ2eVblbwjj4IZkeoiDtTv7?=
- =?us-ascii?Q?BG8l2VCrNC9wck5V/2CUFjMNlpzY5FDGLALyTfYA0knTCjJ6ieeAW7TDT1tp?=
- =?us-ascii?Q?tU29fX/Eh3FyIZ1nfs42d0WibcNGmKI7S5EvCQ/BIJVCv8VsXTWxWEmgX2K0?=
- =?us-ascii?Q?nbkLxlMARorqHMHjWHmy1ZMhsI1GkCh5tBQb57mUZ3lYZsyJoDapkS/DqF5X?=
- =?us-ascii?Q?4qhjMymoiO4LtY81EpBMpu7ua/Trepmib5F40bymAs3NvIq/j20NW+8yRbM2?=
- =?us-ascii?Q?8mCSLlfxNGee7TCUuWc9UAhbTdMJvDpWhWyDd2EZVuunyKXlVGHENIvgBY7c?=
- =?us-ascii?Q?i9tS8ZBbR042/7VgwWlvAjODkYf1JCbwvFIS6JestVHndHZh?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cd99a3d3-25a4-497c-494f-08df4e205e46
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 13:55:03.9069
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +VnY6YIKaWUSEOQr1FHiUKwzDluNfjb8kJHFcfZTn0Is+5UwRllCc/KrykOLQ4yizwEWJ35DeBWltACHAT7OPg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6021
+Content-Transfer-Encoding: 8bit
 
-Hi Greg,
+printer_write() drops dev->lock around copy_from_user(). When the
+copy fails it puts the request back on dev->tx_reqs without taking
+the lock again, racing with tx_complete(), which adds completed
+requests to the same list under dev->lock from the UDC giveback.
 
-On Sun, Nov 29, 2026 at 01:21:16PM +0100, Greg Kroah-Hartman wrote:
-> On Sat, Nov 28, 2026 at 11:23:43AM +0100, Andrea Righi wrote:
-> > Backport sched_ext ops.dequeue() and stale task state fixes.
-> 
-> 7.1 has been end-of-life since September 2, 2026.  There's nothing we
-> can do here with these, why did you backport them at all?  Why are you
-> still using this obsolete and insecure kernel tree?
-> 
-> confused,
+Reproduced: a printer function where one gadget thread writes 64 KiB
+buffers to /dev/g_printer0 and another writes from a PROT_NONE buffer,
+while the host drains bulk IN:
 
-Ouch, for some reason I had it in my head that 7.1.y was still
-maintained.
+[   40.986249][    C1]  slab kmalloc-128 start ffff888024617600 pointer offset 88 size 128
+[   40.986284][    C1] list_add corruption. next->prev should be prev (ffff88802afa9170), but was ffff888024ee6d58. (next=ffff888024617658).
+[   40.986774][    C1] ------------[ cut here ]------------
+[   40.986779][    C1] kernel BUG at lib/list_debug.c:29!
+[   40.986795][    C1] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+[   40.990506][    C1] CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full) 
+[   40.991508][    C1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+[   40.992428][    C1] RIP: 0010:__list_add_valid_or_report+0xf0/0x1a0
+[   40.993076][    C1] Code: 00 00 00 00 fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 a6 00 00 00 49 8b 54 24 08 4c 89 e1 48 c7 c7 a0 bc 66 8c e8 31 46 a3 fc 90 <0f> 0b 48 89 f7 48 89 34 24 e8 72 7e 17 fd 48 8b 34 24 48 b8 00 00
+[   40.994976][    C1] RSP: 0018:ffffc900001f8c10 EFLAGS: 00010086
+[   40.995575][    C1] RAX: 0000000000000075 RBX: ffff888024617e10 RCX: 0000000000000102
+[   40.996356][    C1] RDX: 0000000000000000 RSI: ffffffff81a10b90 RDI: 0000000000000005
+[   40.997138][    C1] RBP: ffff88802afa9000 R08: ffffffff81a092f1 R09: 0000000000000000
+[   40.997917][    C1] R10: ffffffff8fcfa1ab R11: 0000000000000000 R12: ffff888024617658
+[   40.998695][    C1] R13: ffff888024617e58 R14: ffff888024617660 R15: ffff88802afa9170
+[   40.999474][    C1] FS:  0000000000000000(0000) GS:ffff8880e9493000(0000) knlGS:0000000000000000
+[   41.000346][    C1] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[   41.000995][    C1] CR2: 0000561c51e97730 CR3: 0000000050d84000 CR4: 0000000000350ef0
+[   41.001767][    C1] Call Trace:
+[   41.002107][    C1]  <IRQ>
+[   41.002392][    C1]  tx_complete+0x16d/0x340
+[   41.002839][    C1]  dummy_timer+0x19a3/0x35c0
+[   41.003308][    C1]  ? find_held_lock+0x2b/0x80
+[   41.003781][    C1]  ? find_held_lock+0x2b/0x80
+[   41.004255][    C1]  ? __pfx_dummy_timer+0x10/0x10
+[   41.004747][    C1]  ? _raw_spin_unlock_irqrestore+0x5a/0x70
+[   41.005337][    C1]  __hrtimer_run_queues+0x17f/0xa00
+[   41.005859][    C1]  ? __pfx_dummy_timer+0x10/0x10
+[   41.006358][    C1]  hrtimer_run_softirq+0x1c9/0x360
+[   41.006872][    C1]  handle_softirqs+0x20e/0x9e0
+[   41.007359][    C1]  __irq_exit_rcu+0x184/0x240
+[   41.007829][    C1]  irq_exit_rcu+0x9/0x30
+[   41.008262][    C1]  sysvec_apic_timer_interrupt+0xa8/0xc0
+[   41.008823][    C1]  </IRQ>
+[   41.009121][    C1]  <TASK>
+[   41.009413][    C1]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
+[   41.010011][    C1] RIP: 0010:pv_native_safe_halt+0x1e/0x30
+[   41.010581][    C1] Code: 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 0f 1f 44 00 00 eb 0c 0f 1f 44 00 00 0f 00 2d 29 f8 15 00 0f 1f 44 00 00 fb f4 <c3> cc cc cc cc 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 00 90 90 90 90
+[   41.012330][    C1] RSP: 0018:ffffc9000047fdf8 EFLAGS: 00000202
+[   41.012855][    C1] RAX: 0000000000011ba1 RBX: ffff8880404b0000 RCX: ffffffff8bd63249
+[   41.013541][    C1] RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
+[   41.014227][    C1] RBP: ffffed1008096000 R08: 0000000000000001 R09: ffffed100fdc6825
+[   41.014906][    C1] R10: ffff88807ee3412b R11: 0000000000000001 R12: dffffc0000000000
+[   41.015591][    C1] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+[   41.016279][    C1]  ? ct_kernel_exit+0x1d9/0x240
+[   41.016705][    C1]  default_idle+0xe/0x20
+[   41.017086][    C1]  default_idle_call+0x6c/0xb0
+[   41.017505][    C1]  do_idle+0x3c1/0x5c0
+[   41.017866][    C1]  ? __pfx_do_idle+0x10/0x10
+[   41.018281][    C1]  ? _raw_spin_unlock_irq_enable+0x120/0x160
+[   41.018806][    C1]  ? lockdep_hardirqs_on+0x7d/0x110
+[   41.019272][    C1]  cpu_startup_entry+0x4f/0x60
+[   41.019691][    C1]  start_secondary+0x21d/0x2d0
+[   41.020122][    C1]  ? __pfx_start_secondary+0x10/0x10
+[   41.020585][    C1]  common_startup_64+0x13e/0x158
+[   41.021034][    C1]  </TASK>
+[   41.021301][    C1] Modules linked in:
+[   41.021644][    C1] ---[ end trace 0000000000000000 ]---
 
-Please ignore this series and sorry for the noise.
+sashiko pointed this out in its review of "usb: gadget: f_printer: Fix
+fsync waiting for active transfers".
 
--Andrea
+Take dev->lock around the list_add() on the failure path.
+
+Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
+Link: https://lore.kernel.org/all/sashiko-outbox-206117@kernel.org/
+Cc: stable@vger.kernel.org
+Assisted-by: ZCode:GLM-5.4
+Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
+---
+ drivers/usb/gadget/function/f_printer.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
+--- a/drivers/usb/gadget/function/f_printer.c
++++ b/drivers/usb/gadget/function/f_printer.c
+@@ -665,7 +665,9 @@ printer_write(struct file *fd, const cha
+ 		spin_unlock_irqrestore(&dev->lock, flags);
+ 
+ 		if (copy_from_user(req->buf, buf, size)) {
++			spin_lock_irqsave(&dev->lock, flags);
+ 			list_add(&req->list, &dev->tx_reqs);
++			spin_unlock_irqrestore(&dev->lock, flags);
+ 			mutex_unlock(&dev->lock_printer_io);
+ 			return bytes_copied;
+ 		}
