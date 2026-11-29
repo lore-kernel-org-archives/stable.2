@@ -1,136 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795969061;
-	b=QdicWH5BlQ3O7ZI5CQMZ/qIUv2iGRPg28cS077+zwMJwb225FO0XIr+OUmz82+FjnT/J
-	 ruSuDMTXu6q+9vs70m8+F8zQdEKA11aScnFk0itusMr7/ZAPoyzYKx6qb+bEYaanK2ptc
-	 G9BdE3dUYNfSwkqDb+5/fTHAVfQPBwZ2HPcSOrxUS54OdQDAUA8U1R5foKPFZ43V7CmnX
-	 P9f36C+iABwGRWcT7oIfmxEpn1DuyiojzKCMBhtpY3t5QQ+yniViYW5kmjXR1UcsQ1yh/
-	 yP5pewcl8nMjf+0JH5RU5RV35XGney9w9Be/HGvGs6yspiU6GN7sRCTBxLzP62eCQyQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795969061;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=GEz8AF4k4rpwtFsjzUHvZgwHoysD/XslKj1q9QWJqt4=;
-	b=Pjx8jCTT4o6GKoKM6RA+X8Jsg33H0bV3z4zRR9CogQjYEDRD78FvlymIcrPg2KMnDZWF
-	 dW2/C3dq3AaqAmt/9GZmrK/pvI52lDvqPmk7dRF0ilM9Wey/b9CX+RL5oykStP0zsMokg
-	 6GWVOf/TbSOpVy0hxhlzNt+WpaQTgdVJ44lpScJ+o+X5hQL1k9PNvredyG2oT7EJ6TzPl
-	 HdVOPII2xeH4Ax5H+mvT//8W7OLLBNhKerYyNt/o8XnRDjoY3ft58HLfHD2+baJrTvehi
-	 g1B8tZRK8OGxaxD8b7w48/KVQ62JLWu49qvBPGbaUxvrSrYprnNfRUM8LzZx4hVHZdA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eLuIYff0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.227
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795969135;
+	b=wDJlKiAfnWeXMHvbD2oG0u/aXXsR7Nq0etuClaXsE4wUtgaU5GCGDquCpQ2rrnuEU+rh
+	 jZtzK6pFOeHS61tXjz1uuSd+nU6Sqlv2LyLuDoYCpA2B94n7tI67qOtKLdUeolBcal9AN
+	 gjYzgSkhc0diKkwejrmC2KIG2U/bu7oXHw2rtu4UBSyLuK8qYE9u6X2n4KX6FdPR90pKu
+	 hnRBJiYu08mrljhdtU2s6q+J+azKNxTEjMRWvY2BA4pCfxAbPEP91r2aJ2ft06+NR1mQQ
+	 PlocSnuDJRv6465MOVlrcPte0Y6yZZ+dfAY1qLfrNIoaSWUXNd4eFygqsT7YC/XuexA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969135;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gEKrT5h9VYR5pGbJG96BoP+04UbdElIDp4sdY5/XPBI=;
+	b=YnX8Scs9uVLYnGdG+cPyUVYIa1giDGnc+WhPzJjd72PK0vJIjb4Fu4FhNFkFCT9racqC
+	 +VSLBQQ+AcAEEystysDk8iO4eaQfcn17MjLioL7NsQapUQ8Xh1jRhz6z8toRwETgcSlIk
+	 hvZddcuh8w6sC80LC9m9TOdLohXkWc23EsgB57eYSdQjXPuy6a4gqw0Vz3vYIA2mpSoHR
+	 VWA+YX71Zg3NtYMX4CzoXqsXFhrpcD74hqeqpRF2thze9BvePSkdPzfV7ogRa0QtIzxo2
+	 Bwi9KXm5hPDPob6R4l1XIt5sq4EHA4I8FU24PPO3Z3ke4+J70wTsYlmst/WgbHD02Yw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=BMjLhh82;
+	arc=none smtp.remote-ip=209.85.215.227
+Received: from mail-pg1-f227.google.com (mail-pg1-f227.google.com [209.85.215.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC153606A31C;
-	Sun, 29 Nov 2026 16:17:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC153606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75BC5606A32C
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 16:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75BC5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eLuIYff0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1795969061; x=1827505061;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=w5oDG+5Rc/lulY6afP6oBGZ8yxP6RCnq5v3u/KG6SXE=;
-  b=eLuIYff0A9dL/A6ccusTs34wdzvTnKXHZ5Wja3P1+JCd1AcZqrR0fjQ/
-   CQb14HTAy/Sgu7iLZIeVhYsMPVeb/MbRIEsjPVsxbmXn2NHU0Hj2TWA8X
-   urf+NoOuRDSGa5+y+RKBWktKcP9QzPsjouF4E8QBDL09qC5ZrwBjEyYC2
-   OMMZNkfXnKoom5vDwmE3ygQ+Mp/PCLeI2aBWA6It68GahJbEHSYXc8MUo
-   7AmObc36N7EjhTJodXCRdLfhtOta8tx1FRAHMSTcXda0J8pDSeqa25qcK
-   wFOBbT6qbf5Xy3TuKDWKpXo4z9xo2RtMPOCTVVGT/CatiU8DxTpH2YKAu
-   A==;
-X-CSE-ConnectionGUID: ptBKf8GPSG6oeHZNfoh0fQ==
-X-CSE-MsgGUID: fQ84PTUHQkmNrHGYDC25UA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4808924"
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="4808924"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 08:17:41 -0800
-X-CSE-ConnectionGUID: vtvUGVcFTkW0eGbCnGRi3A==
-X-CSE-MsgGUID: 0OMndeDtT2e9/ONLUVB4PA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
-   d="scan'208";a="13059050"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa008.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 08:17:41 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 29 Nov 2026 08:17:39 -0800
-Received: from fmsedg901.ED.cps.intel.com (10.1.192.143) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Sun, 29 Nov 2026 08:17:39 -0800
-Received: from CH1PR05CU001.outbound.protection.outlook.com (52.101.193.33) by
- edgegateway.intel.com (192.55.55.81) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 29 Nov 2026 08:17:39 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vMRFDt6+wr696+Kelv0wNzr0k3nfAzkQgxVVnN5Tdydz5jpooC6j6qxc4ahqfJakWlKyKY2upnV3+OVQoUTA1ujvCvyNmLKFLpzF5Hg978hKwt4rhJTWac3A3Sq72spV4bhZMhYisg6fsr+KkPCbCgJkWc3YmRoarnq7thhIrdTNDp5rzI9mRKZZ/lsSjlJWKNzH0Sod8B2IpWUBracTv/qNPv4BdYwc7hH20BCRJIvVh3eQMwjhfqLM2XzxU6dxVLX2VUUFuLVSeVov3HnFo7hRwoOlwj4Nyx964Wokbt6EQYC4V28OESyBSCJVS8xTGOfWQCDF/Sx9t3Xj3+Rn2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GEz8AF4k4rpwtFsjzUHvZgwHoysD/XslKj1q9QWJqt4=;
- b=mXUZv+BsVczHmRWsypsedILZiLMdcQ1r2Pv2F2+aVsEE2skhJrMxszMlXPDWHP4yQnGZaESr/on3im8STUorIp6xrTpoQC8r6KaS1MK5fJXMwpJy4pdGbPGi1udNDwlGs6d9DI4C9uya+ZbSp1kxwyeDHzKOpJs9e3JPqx+LjMBRg+CyC8yUk5WdkM0/Rjx49Gr7yHVivHZdmzbv8ShhTXycbPCixqhCBl/R5GB0Ai/1iwDqThYL6m+t39UwLHshy/3F0kKcw1POt+3Fp8XU+KdjBpxBI+YwaeS1kMZQZxueLSazQO1ETP7Z7Ys9ptyl2OjshFHzl4z8xCIrD2UCVA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com (2603:10b6:208:419::15)
- by PH7PR11MB5887.namprd11.prod.outlook.com (2603:10b6:510:136::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Sun, 29 Nov
- 2026 16:17:37 +0000
-Received: from IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456]) by IA1PR11MB7198.namprd11.prod.outlook.com
- ([fe80::2c4e:e92a:4fa:a456%3]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 16:17:36 +0000
-Message-ID: <a8b55eef-6ddf-4afd-83ec-b6c5f201dc34@intel.com>
-Date: Sun, 29 Nov 2026 18:17:30 +0200
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mmc: mmc_test: Set "cnt" to the allocated size explicitly
-To: Kees Cook <kees@kernel.org>, Ulf Hansson <ulfh@kernel.org>
-CC: "Gustavo A. R. Silva" <gustavoars@kernel.org>, Wolfram Sang
-	<wsa+renesas@sang-engineering.com>, Shawn Lin <shawn.lin@rock-chips.com>,
-	Geert Uytterhoeven <geert+renesas@glider.be>, Lad Prabhakar
-	<prabhakar.mahadev-lad.rj@bp.renesas.com>, <linux-mmc@vger.kernel.org>,
-	<linux-hardening@vger.kernel.org>, <stable@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-References: <20261113065859.i.967-kees@kernel.org>
-Content-Language: en-US
-From: Adrian Hunter <adrian.hunter@intel.com>
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park,
- 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606-4,
- Domiciled in Helsinki
-In-Reply-To: <20261113065859.i.967-kees@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DUZPR01CA0140.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:4bd::23) To IA1PR11MB7198.namprd11.prod.outlook.com
- (2603:10b6:208:419::15)
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=BMjLhh82
+Received: by mail-pg1-f227.google.com with SMTP id 41be03b00d2f7-cddac941ed1so4272892a12.2
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 08:18:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1795969135; x=1796573935; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gEKrT5h9VYR5pGbJG96BoP+04UbdElIDp4sdY5/XPBI=;
+        b=BMjLhh829h8bxFQETvSUdqPchB7wfV7vJyPiB1UYwIjnQOCnw/eht5GARCdu5vhq12
+         uLHXgS1qtaCOG1Ed6y4xzANvyTuiY67sae+iNE0a0Ptwdhw1w5WW0T2phFi8SC+dJZWL
+         fTlM9hgcyk/nf2u5V9IPb+el73tN/Zg15MhebZ1xJU5wYqQO7fWEwEpcN3CHSYH9d96q
+         rJfusRxmVPHsNFcLtHkADxpvLOOoq3En4o10yqnbnborJw3wNE+77S/MahsrGeW8ZO3t
+         XBVKjSNO6o/FM6Sh4f7VDwSAHIHnqn1fTj5cd2P0+UNwQD7tw9N0xzRWiKoCIHF9FW5a
+         cjNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795969135; x=1796573935;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gEKrT5h9VYR5pGbJG96BoP+04UbdElIDp4sdY5/XPBI=;
+        b=oryKYNwJTcPzp5dedXT9h6HbydYxF6LY4hDw9DIi6WchMSGcPSp7hBIKGBU/LvrXRp
+         pWe0QOMqu1R1uNIg49cI73lIU16O46upHuthOgGqHLvHopYKvyZ8r7FfpLVAWF8mLNEM
+         bfpkSj8CZivBcwauDFpSXbpsBNHmvpvNqe0UVO7mDtITtz2mlH5iYHsB03pCVANUNw9+
+         AhWsuFKgHKSEDTgW2xVUzLRjT0vIRlcUEvx+jpyAHj4PUPSBPU6ivwWMQCzeJfFzCdXa
+         Dj/dvD0wH0vRIJNYPmT/8Z37+qWVsPCbCIjoPUBoFLhRWpxorWEiRDt69vSDn4VBaWA4
+         MZdg==
+X-Forwarded-Encrypted: i=1; AL+hErHfBKmh+AfIxywT9WtIeTO2wFaIhyVuOTfQqDin+B14o2c8tN4DJP/jnf2esiD1R2ZepCFaqEA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9DpHcEGRzN8CB7I5/HIsevTIuYQZShTp4Vm01etMALf3LzXXL9
+	/retRrtsR0baqOQNQE/h0sBjwkCMxmxdspR8wvzMIXlft+DUWzARgWI+JHQ8RQc+f+kyF4S/ATL
+	zU7G5dNhVr9XqoZ9tY07xgV50Q+3PaeeB6vgAUpeQDMEPD4sXeD7i
+X-Gm-Gg: AZFdTZf9bdQCdZ6V/J9C15GRziTKMJyL3i7MTbYDy/3S7hvuYKu9EjqnS9vxpRdI4Gb
+	o/T4qDINy4Vd1y96bBty7HpdF9oltb6VBODQ3m+MkKiwai8mHOX/ORthbqLNEtHoPYiBj2xMbxZ
+	UkStwVj0dnjv39mRzBHqT8h74sk6zt+uiLcbCTny7Fq9rRsElwUILpZLQd0+zo536fmyZG7nJhG
+	cPsDH8LZPw6+PFVXDTswDAc4QHNz8LaeTnGw9lcgwZygVow8OFoTvBQdWUQtTfkSjrshoaRhYHd
+	PQSLcy+ekaxFnTB6KNDGPweP08LBMtTc8N13/vlHMWMJYPnsFIU04ITYYvvHDlSQ9JQ6dTbvHsS
+	lIsE+EDoS/QkvG+gcPGWlDs32XN8=
+X-Received: by 2002:a17:90b:1e4f:b0:3b5:35eb:5e88 with SMTP id 98e67ed59e1d1-3b535eb5fadmr8790749a91.27.1795969134747;
+        Sun, 29 Nov 2026 08:18:54 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ae59fa2sm19848386a91.8.2026.11.29.08.18.54
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 08:18:54 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Christian Hopps <chopps@labn.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Andrii Tereshchenko <opensource@andrii.net>,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec] xfrm: iptfs: free the first skb on checksum error
+Date: Sun, 29 Nov 2026 09:18:52 -0700
+Message-ID: <3cb0955a-5a30-4c85-b032-c9a829131406@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -140,104 +104,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA1PR11MB7198:EE_|PH7PR11MB5887:EE_
-X-MS-Office365-Filtering-Correlation-Id: f30204b1-e772-4a10-0305-08df4e34480d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|7416014|376014|10067099003|56012099006|261021121427099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006;
-X-Microsoft-Antispam-Message-Info: mpmUCBWkj2SgBtV/KT0XrTNSM3Op5DVqZxjEDJSpJLD7WVnNEXK7BTApZE01y3+9qUFTRYXDlv/RQ7m9OB5evCEPjO3T2ZwGOWSNJV6hhpFLjkZUD3g7MYDhiCZ0rJIve4FOqUWyhEQZMin3Ge+gx0ZDZ56G99fGc5G0buxD/m8qfe+A+CvP6MS7IyzTEsujbdyvDdXDdYnvXK90/Jc5g45EMIk44OaGbTK3eQWjNjJQ2Wp3340ARsKamj5SluPAtznWIAh+HIUZIQ9bQ4ECELUfBnfw7mwYlqAMIjpB0CyVIulXyimwLPVFoqVBza5l/ftg26gim2IuiS+65XxRGGKt2M+Vw3s3sQu52iPpm+X1mcJFabR+IpihSXK29FXXrpoZKzH8YqPkyxpYgG/z1GBpfEocDc1EyYctTftZVJDLuyOBg1cEKp0WY86wBQogXuhR+r08zcjnEh7/Ecg0ByXS9R2JIKf+KQIsSlZnlsz8AlMZY8PSovpfV7b5TUoewV2vIfQEsnrAPp/AmbwSNtKaENspeqtGGYYY7OA/RohMLIRp6m50cOAJVuyJsMlfvb8Ka92OvFVq6KEHytFu8FmTq1Vfkyww5sTU+9Ka4pdBt2O/spQ6+AodNUW0L0IcDLRE3VlsOtMg1bYObUD2NiZ/JBlFpXXfOSO0dSSi0rw=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR11MB7198.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(7416014)(376014)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Zzdxdzc3WWtiVExmMXdJbit5MytEVktRaFhHMDVwaHRDRHhsZjZKZzRad0wz?=
- =?utf-8?B?TXcwcGsrRHFBQmVrOXU3Z2Z3S3RwQXpqWmlvVFlnM3k0NllQMTZTTlhOTmFK?=
- =?utf-8?B?b1Z2OEkyK2dMcEJDS2VEd3FNeGRQaU9rbFZkQXliQnQ4YjFZQytlZEdvaDk5?=
- =?utf-8?B?YW84Nk5qSTFpeDRUTFU5TDRyVHZiamkzUi9scWR4Tk9VNGVzK2tXbUJ3b01J?=
- =?utf-8?B?R3c5dE1tT1B3OEJ0UWVja0VobGtPY3ZKcHN1Qmo4MWZ5R2FKUkhSaGQ4NEda?=
- =?utf-8?B?NnJDNjhGUzZ0dnVWdlpSNjNJeFlzTzhQSzBtNjFTWWhHbU5aMk45NmgvSCtL?=
- =?utf-8?B?VFQrVndTR0VsSElhQ2duK1YzTHhyT1A3Y0crVWZ3YjNTcUYrUVVncjNhdysz?=
- =?utf-8?B?NXFOUzZiblpTeXk5ejJhcWJMaEFsdm1KTnkrazNEdlUzWTlDQ0U1L2NQYzRK?=
- =?utf-8?B?NFJBZFZxL3RSZis3UGlHTFd3c29ZeFpIWnZPTGxHS1FKQ0NSUEZlVTk1RkFM?=
- =?utf-8?B?VkFTV3MveHJBRW9UcUU0WFhzblRORHRMN014dFF0R2ZyL3MwZHN5QXNNVGJm?=
- =?utf-8?B?eWE2K1pzVDRmZ0QxQ0FqVDNkTkFIQVVDRmxXZFhjYVJ4WFVkSG1FVGVKTXRQ?=
- =?utf-8?B?dFZINy9OajgxRXlaOWhzVEs5NE1jc1h0Y0tJdGlWTm5ONmRDQmNjNEFlSWc4?=
- =?utf-8?B?NUdyeElwQWUxREVERURIUW5aRmdRNm5kZ0Y1ZVRIblpsQ1kwd2RHdVJFa3ov?=
- =?utf-8?B?UytSRDNuSmhrN1NJSVBDTEZYbHduMTlENjVhR012NTY4NW9tS2FqU2kxTEJB?=
- =?utf-8?B?eEJkZnNpQ3pNSG9YMmdCdDFZSTU4Tnp4Yy84VG0xVWlJUWFaN1hUZEJSVVZj?=
- =?utf-8?B?b0RYU2FFTmVJRFJGWEtmcGlPOTZPVi82djAvb2dLZ2dZaklCQWlUWmo4RHgr?=
- =?utf-8?B?WDVTbHlLZ0hOVk56WTFPYU1VK0JBYit4eFRZRnBtZTUzWTdxb0hCcEVFRnhp?=
- =?utf-8?B?RUkzeVU0eEcyQTZuY1V3YzBwb0RCbUcyMzNpbE04Y3VzTEUyTFl3TDJrVHRx?=
- =?utf-8?B?TXlmem9jaWJQaE91MERiZ0MrUC8reDRETTMxQmpPL3ZYK3FKTFdmd0V4cUV3?=
- =?utf-8?B?TkVpYjY4cFRNbjJQcTc4VVVqWW4rVHJSUjV5N2N6RWl4VU1URkhVV0EvZHZQ?=
- =?utf-8?B?ZU5MZU1DT29iUCtOY1VpaUh1OWVscTlJVlV3VlQ2RTluNVNVbDREY0g4d0Q1?=
- =?utf-8?B?MzYvZS9IYnY0dExyZnpjS3ljb3o2QlAzVDBQYUFoNVU0TVJFd1VkdzlSR3Vn?=
- =?utf-8?B?WDNYa0dEUmpUNzhySDA3YUZ4emJ0MUF3N2lrSStxcTgrOFQvZlkxUzZqNjVy?=
- =?utf-8?B?NXNPRlpCalFiUWJWcGwwQXAvcktNMVZQVktpSXNFOS9hMXdxR3pySlJyQzBV?=
- =?utf-8?B?U0tkZndIY3NmN08yVVdpbUJUbERaYm5aaDVQKytneHcwY25JMWkyaUZVdTRU?=
- =?utf-8?B?QlhSVkhBUVp4TFRUUlhSRm83YU5MN0hXQ084MnF2SDZvUXpudWdWOUN2OE9V?=
- =?utf-8?B?TktSVW54alJWU0Y2U1ZQYzk4UmlMWk5tY0xjWldnbmlFZmFOUWxJcFhrWEln?=
- =?utf-8?B?cWZYek1SY242cUE3V1JTaVRyRDlzVmQrTWV3VkRGUEJJZE01TXNjYlVMQVQ2?=
- =?utf-8?B?OHpRYnQ5UWFQbzludG1yQlVpSXIyS2ZtZ0g1cmhmZE9wRUJwRDR6c0FjbkQ2?=
- =?utf-8?B?YzJJbmVSZk1Wbi9aY3NVYUxRQjRyTElZU080N1gyTGN3TDBMNXlZcUorem5Y?=
- =?utf-8?B?RS92YVVPRFVoSXpLWEJaOGxLUy9hek1ncnJoL2xRRDBsdlVvR3VrWUY1Q0NZ?=
- =?utf-8?B?L3BVRkphWGpYZTQvYThKNWExYUN0RlpZSS9WNEZVSkk4Vkl3QXh2V0xYREdw?=
- =?utf-8?B?SW10US9Vd2V6OWhiRmhvVWw1NTNYS1N1d0V5VG95d2dzQXI3TUlTWWpUV1Za?=
- =?utf-8?B?ZGNWQkxqSDNLcS95MDd4ODlWM3NQN2JRQmlkbTNNNitXQUNIdEVoQXlXcVVz?=
- =?utf-8?B?NUl0bFI5bGlCLzg5YnlmL2JUVkFvUFAwVzJuWkhKRCtnZzJzYUEyS2VXeXNk?=
- =?utf-8?B?YmFhbmk2SjJuZFFEa2xQZ2FiVmZGcUxRR2xlYU9HejVkVDA5UmsvMEV3cDRR?=
- =?utf-8?B?WWlWMDFwclprdkFlS0YvOWdQdUVhekdna3BXRDE4N0VZRDBjRUVvMFlud2xy?=
- =?utf-8?B?Wisxd2g1NVFHaHpucVMvZ3htSjh2MEE0VzNQdzdndzV3eWxmNWpXejZhaFpT?=
- =?utf-8?B?aVEzSFBBVGMwYTNPbWt2T1puNWZReENXbjBWNkFjLzlaQWpwWUtMT3VDK2pM?=
- =?utf-8?Q?PY8UsFy5RtxqT0HE=3D?=
-X-Exchange-RoutingPolicyChecked: Xl7JPGT0VNrndcq4E0V8ZtqqgbHgRVc5LVQuLL82wLOE9nTddOHPe00fyOgijGa9tJDCGW7Utr9WISy3YYhKRbJkczdVCerDKQEqMHc4eq/lCoj1YJZZN/JTlc4XRbQ1EBrzDFNi1VhOuXPSnZQ/l8j0P+9eEr1k/Nu94qvIiEPs+DH2U8+F1CIIDbmenGN0xVFB3u2kyN/5FMsQGPrdslnl4eIQPqRasL67mXVcXhZccsIkf/7peLMazIRSPmeFL0usFPkJ1ktQ6LiF0ctlPxJjIyxVuxkKmtKt+pFGlVcYG9wFGrFlkk5EonuKJK33oulcqDgiH44wEkMsT6RJiQ==
-X-MS-Exchange-CrossTenant-Network-Message-Id: f30204b1-e772-4a10-0305-08df4e34480d
-X-MS-Exchange-CrossTenant-AuthSource: IA1PR11MB7198.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 16:17:36.7311
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Vgo7kNzNLDBdI4QVjrVMP7D2I9FukksbKH9RUNuqCGORBB9PlPQSXz7zMMotTokrUvmivYiXtkzby6lAsbqpUg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR11MB5887
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-On 13/11/2026 08:59, Kees Cook wrote:
-> Since commit c35fac6481a1d ("mmc: mmc_test: Fix __counted_by handling
-> after kzalloc_flex() conversion"), mmc_test_alloc_mem() bounds its fill
-> loop with mem->cnt, relying on kzalloc_flex() to have set it to
-> "max_segs". kzalloc_flex() only sets the __counted_by() counter when the
-> compiler supports __builtin_counted_by_ref(). Otherwise mem->cnt is still
-> zero after the first segment is stored.
-> 
-> Set mem->cnt after the allocation, as that commit's description intends.
-> 
-> Build tested ARCH=x86_64 defconfig with CONFIG_MMC_TEST=m and W=1, with
-> GCC 16.2.0.
-> 
-> Fixes: c35fac6481a1d ("mmc: mmc_test: Fix __counted_by handling after kzalloc_flex() conversion")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kees Cook <kees@kernel.org>
+iptfs_first_skb() returns a skb_checksum_help() error without freeing
+the dequeued skb, and its caller moves on: the skb leaks, with its dst
+and socket reference. Commit 8579d342ea2b ("xfrm: iptfs: add
+fragmenting of larger than MTU user packets") moved this check out of
+iptfs_output_queued() and dropped its kfree_skb().
 
-The kzalloc_flex() and mem->cnt usage is confusing, but this fix
-works so:
+Free it and count the error, as the other error paths do.
 
-Reviewed-by: Adrian Hunter <adrian.hunter@intel.com>
+The patch was written with an AI coding assistant and reviewed by the
+submitter.
 
-> ---
->  drivers/mmc/core/mmc_test.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/mmc/core/mmc_test.c b/drivers/mmc/core/mmc_test.c
-> index 4dc16649e61d..aa30df9d33d8 100644
-> --- a/drivers/mmc/core/mmc_test.c
-> +++ b/drivers/mmc/core/mmc_test.c
-> @@ -357,6 +357,7 @@ static struct mmc_test_mem *mmc_test_alloc_mem(unsigned long min_sz,
->  	mem = kzalloc_flex(*mem, arr, max_segs);
->  	if (!mem)
->  		return NULL;
-> +	mem->cnt = max_segs;
->  
->  	while (max_page_cnt) {
->  		struct page *page;
+Fixes: 8579d342ea2b ("xfrm: iptfs: add fragmenting of larger than MTU user packets")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+---
+Found by an AI code review agent. Validated with fault injection:
+failslab failing allocations under skb_checksum_help() while TCP
+sendfile() traffic crosses an IP-TFS tunnel. Tested the same way with
+kmemleak: the skbs leak without this patch (3 boots) and nothing leaks
+with it (2 boots, KASAN, panic_on_warn=1). A selftest doing this is
+available; it needs kmemleak and failslab, so I left it out.
+
+ net/xfrm/xfrm_iptfs.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index 76272b0a18296..24f2f25ec4fdc 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -2132,8 +2132,11 @@ static int iptfs_first_skb(struct sk_buff **skbp, struct xfrm_iptfs_data *xtfs,
+ 	/* The opportunity for HW offload has ended */
+ 	if (skb->ip_summed == CHECKSUM_PARTIAL) {
+ 		err = skb_checksum_help(skb);
+-		if (err)
++		if (err) {
++			XFRM_INC_STATS(xs_net(xtfs->x), LINUX_MIB_XFRMOUTERROR);
++			kfree_skb(skb);
+ 			return err;
++		}
+ 	}
+ 
+ 	/* We've split gso up before queuing */
+
+base-commit: 1213df0bc5993e479706c5eba5830243d778f164
+-- 
+2.53.0
 
