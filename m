@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795975321;
-	b=wVW3VwUdgDHctKkW/6YOswj+eDhpcYLcvtPTmiG2C8OPTv3mn/5I4LTcp+PshMuISK/Y
-	 nN8EPckqp9MT1LRn5qfVEn6HnatbtnsuzG+DtBCf7V2IS2z8KOXHlLEipbcfm5SOL5ml3
-	 AwDMDxtpbeQFmjcg9J6hEJQqpyw3EWgq0MzQMV4lxa/vs0hWteM+nCqlZtmgm6ma8kIx8
-	 v14a1wzBtGBAyJ8WvcwckKWp3nUF0zti/xvIKPEToeMe7LVRhRm3PWdufEzslywGAu2LV
-	 HN6k+vvDTL1beLmbuRJBsXLjgt4ILXM8Lq9DAFlWsGlffY2+6bQWfjsmySIRHW1pfNg==
+	t=1795976844;
+	b=ETNOVCblH9eigdPkdk63eoJ2W9U4APHuDgYyXN7FHihX0g+mDmuX0d+neOnE2bCyc+Lm
+	 7964UJB4HEE8eAvCPg/YGZGj4cLf246Fo6CQGx1NnBW70zrhsztHCZIjTUSTfzKR7u8fd
+	 JvP0aQHSCOZ6Yh/Ja47GxeIv47Khdzldfp6xxlEk4Cf3IwFuWHWOMrR7fwE2Bfu+epeUB
+	 Y1LjqdonJdI508AS6/+x/cFJsOEotEhzQTNTLqPkVUb0cnbvbtz3Etfk/QwN/hLLhHzUh
+	 AygLSdzqBdaIdVuXQ5ZX3AkuoeKe73zm0xpzcBpSxOLJor2RM4tMyXICuZJV5wh7ljQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795975321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795976844;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=SnuDfaevAVVFAxSE2w/Cg7tBqPiIj4UO4mfpTs5pOCY=;
-	b=LDBx3BJ7qFknGN/VfDrYyAsvqb4Epssd0Cuw78cYdCS7Lzacu39l3y/IvD0VKmtaRlVX
-	 jFSQEgypeRFyZijjOo9jIvaurXVIwvR/rYCwrRMuuXTMcpkpVdl0NuMkCRVQ+5BBYfS/N
-	 HXpH0lw4/Ev6YqEWG6NGzNujN6EFer5f1tcWkf3Z3bLfscgTw4UWlmu3rm3ml2LCoM3tZ
-	 dUeORPjXqCB4qht5T8/mYYst6eCyMaio2b5YWpBqWvNst0WUYTyEM9AWKGdAKZMbxem4a
-	 YcX3wJAvao4MEu3z2ar0u43nKE4ofHmjkU9r/UJ1zBHlCiTixYcGFk8tZUVYEc8d6jA==
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SAiCl7tJPVN5JJTidqc02y4J3duwohczAy+gjwL6z4A=;
+	b=w2mpVcDmrlUhZ8F1lGY3CTXVrFUDHAhwkt1xKkHFLuS5tPenvrTk2xJsBClNVxZDHv2Q
+	 IeRTPHWhVNsQe9ViJrMA4pz87nazVXhxqlMAxo4ykpWxf0pPT+1d3M4jYAAyCtwMPVm5T
+	 iMUU4FnmT3d3a7R9TF8/+JS9a4IzgSAL1ExTsFvtgZWvAxrdUHO8QXKe/vdAZL6mCLrZ0
+	 00rVqxH9I4OlssR3JETXVN8pqOlKYYSaFySnDzvFL1X2TOZL7v6s832/WfFVRvVBph7l0
+	 3vPlXMFrMBjeOdVmDZPw50rdlHt91FX2yRdYGIjFNpbZbQGw3EMUDV3XMG/MnxTzEAQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Q+Hv7zJ/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4jIfGTw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E6E9606A33B;
-	Sun, 29 Nov 2026 18:02:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D8FB606A31C;
+	Sun, 29 Nov 2026 18:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q+Hv7zJ/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L4jIfGTw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795975320;
-	b=O6NUtSOxNbX+AbshfWONq0Q9b8R66/pL3dRocV4HfHXyH44d+L74FNbCXUaSj0uSJFr/
-	 I0XsxKj6+AzH1JR71VutyHtm8gY4hIu7oixe/QgAimVx8TEj0US5xxc0Z5Uw4V6YZc2xf
-	 BZAKmqo+kOJ6HDYPMAX8SISJSjUnVvkPp2eusxWyt6c5dfl2nJ5ksdsD4Tt4ejyt1S8aY
-	 AVm4MLWvYCb3hfpvEjxCl1yabo3xNWAfjr+X2KJ2iKnj98F00c1GuGh1L2YQPUFoy36XW
-	 cLQgrBy7ptFGrhFniJlAQe/1nP6wzxzdoccgT9e2qHvycim6emNiuImkwF+hBmV79Ig==
+	t=1795976842;
+	b=TQ2v+gnIAFOGVwJd2yVe0SvhvzMUdEb4r9Uq6/83CYrEbwwupPazffzC2AdyQvvwZdLU
+	 AZV5iv6e7YTPglctlmPhFUOpnkq0a182dOpSfHEPtvVkXD5W0oPn6SKXDrZt59r5JnlL6
+	 w8kzVc/yZ8Iv3Ov1+9JkDF1HTI8Px89XcBObr1X/zKtXwhrmF2GeggySdSscmwDtTfVd+
+	 6Oslcf9Ta7XuSdJn/BRBQgQviWMNu+eKS5kp0Vm/NHinmyEAUI5nVU44pFiyrDXGHZ9V+
+	 aLaU83lNbPma4v3E3vdIVdyaTpXzn4vG9SPFMy766JFNyhZEAZrugFtHRmT7TTFodyg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795975320;
+	c=relaxed/relaxed; t=1795976842;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=SnuDfaevAVVFAxSE2w/Cg7tBqPiIj4UO4mfpTs5pOCY=;
-	b=yBwULfonJSoqtJe5yQeD+HTSoTOqUnwkbWvRVR/5NYfJFQa7FvPCN9hI6cOQopW2ravq
-	 j7HLLHbWSZZM8v9dKLuPRqucupHLgV9F0n7qd8GWRthk2enYoK9KNzwvlQoB2SHhkDyAj
-	 Goalxi9qf76SjVIotkrRuNInPWUkjX3CtikJgM+PKmi9DVZuHLz1oA9VvIvHILzxbR7CV
-	 zEIx0J0MwyJdtT2qRjnRlAJQRs7Lr7zD+FnKMdOPr1UYtEsKbdOEHtBF5OV7/+XHRdkuK
-	 cULNNF5cSmvOjbfl79EfiKwmkoYhXlfnu1ZL+dVuItJTFbvJ9SbACXaeW6U8sTkzy5Q==
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SAiCl7tJPVN5JJTidqc02y4J3duwohczAy+gjwL6z4A=;
+	b=k22eL0EnBl9OT+jfxWqv4oG1Hj9feU01/9VV7GyPQH6kp/4qFZBy9821k3qE6B6N8O/8
+	 NVCpV/c7R+/Jbcj3yyfZwqflwSPTklHmPipCQk4/yRT0l9fqJ6OkT1btUQ4Sstq3R2koF
+	 mZ/MzPDCrBW5oO4ZMtrqu3Zv2WKETGWe5BrUvgb6wPjSyfVofGQ//pWVTM0LHdloapbt3
+	 vMTH6z0VZawBWPh2qnPR/LfJRI8m04bHutBOrCRKUdSNCkmQbEsJNY8R8Dcd1pnW9rwOk
+	 rWpMHcNMh1hbOtGJtG6LW62UtDE5z3/PKXqLeKD7ZJLvXXkG9PY4EMDRCZUJM0fikOw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 22EA71F00898;
-	Sun, 29 Nov 2026 18:01:56 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7B0511F00899;
+	Sun, 29 Nov 2026 18:27:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795975320;
-	bh=SnuDfaevAVVFAxSE2w/Cg7tBqPiIj4UO4mfpTs5pOCY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Q+Hv7zJ/crYjq28nuxoeCJGgFsaQ42+iVcJi5fdNnhRmD+37dKFo0FKbkKXmsSG+F
-	 MdDEnWfWJoOi8wQ96TUgMVrFwy+lnFPuhAOl0QAmQj6dbY0EQ6FDkjMAbR0B3fb9N1
-	 VSjxCNU4zqGgpu/ecjBtTDvpzqARW7GQqsIWV/T/XqA2SHLJuqqgFWE0PVyVVZ3YP9
-	 CNLcp/9FJSrEYask9YVKZXvr12yHI4bDIqIIpxlYep+Wz0ZlHhnclAPjHo6zPeXmqz
-	 azfiJaM3h0+Lg1QCcHt5aL8vXalT2YrVxT2KFH0epKS3r4otmVwp7ESxNPe7WJY0iP
-	 6Wc2NfFiAlLtA==
+	s=k20260515; t=1795976842;
+	bh=SAiCl7tJPVN5JJTidqc02y4J3duwohczAy+gjwL6z4A=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=L4jIfGTwpMFUObygXRCeh0RS4VtUgAfZE5h6gzfQcsuJ8BJVJNUN/Ydmqx45l71ie
+	 XkmS1pKf9LUrKXjudL0hOYbuFjGsEojJ34GIlREtPEb+Ip8TTk1VhAZyIeQqW8kzzh
+	 3phubNlLeyhK620jnrs96+0LE4latCIAuX2ongIvlVt8f0GT9mXCI5U3/QLH/kUSOx
+	 j7FO0+I2BNrYyHEK6Y3wnQOlZFovxn06DjuNKgnxFefbR+DNXk67r1CmzhW1382C69
+	 qaJUf2Nlw9SvfZbqgkazt9e7Kw9LMUcSGZ+MeKByg6YcYdQ5xyMJCfxI7BXBLBGYyX
+	 zq9dDp1Jfih9g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9B0E44E549;
-	Sun, 29 Nov 2026 18:01:55 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sun, 29 Nov 2026 17:58:42 +0000
-Subject: [PATCH 6.1.y 3/3] zram: read slot block idx under slot lock
+	by lkml.kernel.org (Postfix) with ESMTP id CB89D4E554;
+	Sun, 29 Nov 2026 18:27:14 +0000 (UTC)
+From: Markus Rankl via B4 Relay <devnull+markus.rankl.mesutronic.de@kernel.org>
+Date: Sun, 29 Nov 2026 19:26:49 +0100
+Subject: [PATCH] module/decompress: fix kunmap_local() address in gzip path
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,81 +83,101 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-module-decompress-fix-v1-1-c05da174f5fe@mesutronic.de>
+X-B4-Tracking: v=1; b=H4sIAGhuDGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDQyNL3dz8lNKcVN2U1OT83IKi1OJi3bTMCl2TVCNDUwsjyyRjw1QloF6
+ gDFAYbG50bG0tAGdPr+BnAAAA
+X-Change-ID: 20261129-module-decompress-fix-4e215829b31e
+To: Luis Chamberlain <mcgrof@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>, 
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+ Aaron Tomlin <atomlin@atomlin.com>
+Cc: "Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>, 
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Markus Rankl <markus.rankl@mesutronic.de>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795976834; l=2565;
+ i=markus.rankl@mesutronic.de; s=20261129; h=from:subject:message-id;
+ bh=fPBray6HW+YQ82tFVGAH1q1nkvy7JJAiJgDc6/1+8wg=;
+ b=PaXEcz9m0mxCnEvl/lQtp+CVAz5mMcBcWfczxLDb7ELzVOmf8sQhMflJSRu4U7dfcHzKGj6T8
+ zCCJLqk2/tdBdFtqrNEUMxoiOLBnY9YQojNQeMq3PCrCXNYJTXZysEQ
+X-Developer-Key: i=markus.rankl@mesutronic.de; a=ed25519;
+ pk=Ao4GDNbVJL4M31lfTKVK7L7wpGzHciEyvreSAMHbkKw=
+X-Endpoint-Received: by B4 Relay for markus.rankl@mesutronic.de/20261129
+ with auth_id=1687
+X-Original-From: Markus Rankl <markus.rankl@mesutronic.de>
+Reply-To: markus.rankl@mesutronic.de
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-zram-sync-61c-v1-3-01e080d45ad1@certik.com>
-References: <20261129-zram-sync-61c-v1-0-01e080d45ad1@certik.com>
-In-Reply-To: <20261129-zram-sync-61c-v1-0-01e080d45ad1@certik.com>
-To: stable@vger.kernel.org
-Cc: hch@lst.de, akpm@linux-foundation.org, senozhatsky@chromium.org, 
- minchan@kernel.org, ngupta@vflare.org, linux-block@vger.kernel.org, 
- axboe@kernel.dk, shenxiaogll@gmail.com
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795975119; l=2214;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=veCPVIyCCnf7anpOjI8JrEHitxOFDDes5xMSLK3BmC0=;
- b=/5Afh61OdGbyHavCnT2hdFYEEsO++Vh7lSnBmb9hzzIBacqIgMXPBnKP28jSxafm3kNBiv9kP
- AccALG3NsaNClYG3G2e/LvegxFq/8mLfH+SUbRazqEQPiBH78XBc6tQ
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
 
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
+From: Markus Rankl <markus.rankl@mesutronic.de>
 
-commit 1b1a4e4d6797a57fefa40569fc920ce573bbf75b upstream.
+zlib_inflate() advances s.next_out past the bytes it has written, and
+module_gzip_decompress() then passes that pointer to kunmap_local().
+kunmap_local() rounds the address down to its page, so this works while
+the page is only partly filled. All pages of a module except the last
+one are filled completely, though, and s.next_out then points to the
+start of the following page.
 
-Read slot's block id under slot-lock.  We release the slot-lock for bdev
-read so, technically, slot still can get freed in the meantime, but at
-least we will read bdev block (page) that holds previous know slot data,
-not from slot->handle bdev block, which can be anything at that point.
+For a highmem page that address is the neighbouring kmap_local fixmap
+slot. kunmap_local_indexed() warns about the mismatch, clears the wrong
+PTE and leaves the page mapped, and a later kmap_local_page() on that
+slot hits the BUG_ON() in __kmap_local_pfn_prot(). Lowmem pages are not
+affected because kunmap_local() does nothing for them.
 
-Link: https://lkml.kernel.org/r/20251122074029.3948921-7-senozhatsky@chromium.org
-Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Brian Geffon <bgeffon@google.com>
-Cc: Minchan Kim <minchan@google.com>
-Cc: Richard Chang <richardycc@google.com>
-Cc: Yuwen Chen <ywen.chen@foxmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-[ adapted to 6.1.y: snapshot zram_get_element() under the slot lock ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Seen on a 32-bit ARM board (AM437x, 1 GiB RAM, CONFIG_HIGHMEM) loading
+gzip-compressed modules with CONFIG_MODULE_DECOMPRESS:
+
+  WARNING: CPU: 0 PID: 224 at mm/highmem.c:623 kunmap_local_indexed+0x17c/0x184
+  Call trace:
+   kunmap_local_indexed from module_decompress+0x1ac/0x2d0
+   module_decompress from init_module_from_file+0xc8/0xe4
+   init_module_from_file from sys_finit_module+0x13c/0x304
+   sys_finit_module from ret_fast_syscall+0x0/0x54
+  ...
+  kernel BUG at mm/highmem.c:565!
+  PC is at __kmap_local_pfn_prot+0x164/0x168
+
+Unmap the address returned by kmap_local_page(), as the xz and zstd
+paths do.
+
+Fixes: 554694ba120b ("module: Replace kmap() with kmap_local_page()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Markus Rankl <markus.rankl@mesutronic.de>
 ---
-6.1 keeps the backing block index in the slot element, so this reads
-zram_get_element() under the slot lock where upstream reads the handle.
+ kernel/module/decompress.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
-
- drivers/block/zram/zram_drv.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index 0a7d83f2e7cb..8da719a562e0 100644
---- a/drivers/block/zram/zram_drv.c
-+++ b/drivers/block/zram/zram_drv.c
-@@ -1272,6 +1272,7 @@ static int __zram_bvec_read(struct zram *zram, struct page *page, u32 index,
- 	zram_slot_lock(zram, index);
- 	if (zram_test_flag(zram, index, ZRAM_WB)) {
- 		struct bio_vec bvec;
-+		unsigned long blk_idx = zram_get_element(zram, index);
+diff --git a/kernel/module/decompress.c b/kernel/module/decompress.c
+index cce098671be97513e67c64bc38f0f72c6e790e11..67894a78ccf60c0ae53ea05c883f0ceede413c6d 100644
+--- a/kernel/module/decompress.c
++++ b/kernel/module/decompress.c
+@@ -113,16 +113,18 @@ static ssize_t module_gzip_decompress(struct load_info *info,
  
- 		zram_slot_unlock(zram, index);
- 		/* A null bio means rw_page was used, we must fallback to bio */
-@@ -1281,9 +1282,7 @@ static int __zram_bvec_read(struct zram *zram, struct page *page, u32 index,
- 		bvec.bv_page = page;
- 		bvec.bv_len = PAGE_SIZE;
- 		bvec.bv_offset = 0;
--		return read_from_bdev(zram, &bvec,
--				zram_get_element(zram, index),
--				bio, partial_io);
-+		return read_from_bdev(zram, &bvec, blk_idx, bio, partial_io);
- 	}
+ 	do {
+ 		struct page *page = module_get_next_page(info);
++		void *dst;
  
- 	handle = zram_get_handle(zram, index);
+ 		if (IS_ERR(page)) {
+ 			retval = PTR_ERR(page);
+ 			goto out_inflate_end;
+ 		}
+ 
+-		s.next_out = kmap_local_page(page);
++		dst = kmap_local_page(page);
++		s.next_out = dst;
+ 		s.avail_out = PAGE_SIZE;
+ 		rc = zlib_inflate(&s, 0);
+-		kunmap_local(s.next_out);
++		kunmap_local(dst);
+ 
+ 		new_size += PAGE_SIZE - s.avail_out;
+ 	} while (rc == Z_OK);
 
+---
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+change-id: 20261129-module-decompress-fix-4e215829b31e
+
+Best regards,
 -- 
-2.43.0
+Markus Rankl <markus.rankl@mesutronic.de>
 
 
