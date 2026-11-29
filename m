@@ -1,95 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795989992;
-	b=s5s3lZkgkRnDz02+f8BjmUA5Pwma5iUmBKaWfNmfAAKwY2Yf8auVj3UVfETlBXs3lqFr
-	 HW1W445t2747aS8W+ETDXxOttnlkQsoVkHw5YUaNz+BluJwtaQCFEOsRbDyYpQTDllVhz
-	 +Ppb7rk5G6D3ujLa1gG4Pp9IVQN/MJYaJ+gyS6AKgTET+fL8RXRMA5WkjJM/IjRkdg0Z2
-	 uBEQ94kxgZ74SpxQaTKZAd0rl7J17kdSkY3BqGsmEjV1FaaCUOB1cNNfF/4LcNChTTNfg
-	 uRTbIFR8RUzPEON5vFKqWJndbnRQczaAl8obx9K9OvTH7I8/TIYqOl9FtR2pQnM9OcA==
+	t=1795990389;
+	b=K++tuqGMN7ev+NFBQnmq+/pUKHCeIqBpCH25TmaA/Jb5Y3sh75Okh5KkBlynWrRqIMzb
+	 6iVLzzbQiLdnEn7uzMy/mdiGCL2Y7iSxaBejJeXKc+1wuZka7J/wHpjVzTx0X4YXElsgF
+	 LdVNs2ZnJfmh8kOy3lWHYFYSaHB0T9ORFhueEiXY+Z0vtMsWpnc/5csrshvLuiXjEbAnP
+	 As7OQxm5zLCwxw1J78XWkxqXdfC2VmgJxYXpZwVJuGuIOiHVinTXzbTaz7ma/9KuqreEf
+	 Qhj4ikVqkXMvXk194lYXZWNcRKVTnSyh/ccIlmdsovVRByXDPhhjOZUMC5Z9oX/y2aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795989992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795990389;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=QY7wrP+yk9/zMNH1BB+A9OoA5tnhusKVXWW5+sSQX4E=;
-	b=f3UmLeVrsqN5It4zFtw7v/6LBbsqIvizI2dX/TapOWB7Hb+jl6qw+QylUSBLWeIfg7V/
-	 jJQOnXQ3CHZO9EMKr3AmQVJZW+gzlmrOSVMRs7TTuMx5iN9wIx6tioz1o5yAsK5GLdTJ1
-	 4gHPk5rZ9pwHwUgAzHbdQY9PYiG2eEFzLziW2kIhMe/Ii7BPh4F8dn/0NzMS7h8Qo4u/d
-	 Xc+DIrOH0ncoajNcBCA2fe8+3J/ySQuZgx8+M0B2R5TKWARDQZ0kbbEQoL4Z2fBlj8xvV
-	 gp/uqd+8hz279lTsqgMQSktNtXdV2yjYamy5onohMQcMnLvsgfoYS+lUJhFwUv2E9ug==
+	bh=cfMR1BGMakHlkTt5sRrodvjaQPofLCO2w+qtffXL1fk=;
+	b=JccIrs8+NgLu1z+RljNH83GkkysQ224uQWVarmFvo2oFpKwoPzd9FbiZvY5C7cNaA9iC
+	 Mf7T75Xq04V5jvWeyhjE7VsFaekAjE9f4/FtPsEZagb04y16bq1x8IxH41ZowjyQ9zN7E
+	 +FckhBi961E0S6iBeheRf9ygEeXFosimcEdtVo8ybTK20yD11ixWx9v/haerh5EOLwc7l
+	 0GZPLcHepesRGLsdTqabAG0+IKAa1LP9ilxlntNCFqeji+83LHUYRTmXYAk+Y+TgUlwVQ
+	 0hk5kGemaE+yhyMLA0rQfk2/alCi/EBxUj8TpbEt6ETVuQfpyvP6681FKPEi9ShGL3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAaKyeUP;
-	arc=none smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eY4skEhi;
+	arc=none smtp.remote-ip=209.85.161.42
+Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95006606A31C
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 22:06:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95006606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D673C606A327
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 22:13:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D673C606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAaKyeUP
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-86156cf8a7eso7640910a34.1
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 14:06:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eY4skEhi
+Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71b45386310so4693339eaf.3
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 14:13:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795989990; x=1796594790; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795990388; x=1796595188; darn=vger.kernel.org;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=QY7wrP+yk9/zMNH1BB+A9OoA5tnhusKVXWW5+sSQX4E=;
-        b=qAaKyeUP9LF5ENC6DtUeLVlxLMso+S8ZcV0uT14wVNwkDzjBQXsd1tJKwiGe1mMsfX
-         yvdzf2TvxcTsB/5nmKQ74/w3mSKMeBQMWjd8Vb4XU7YCKSunlFyggtyxldo1euFSqoa2
-         wjaiCpksed7slppsvjUXxscjMQzlOVKgvdAnqzpFidjkUzY6sBFORS8KvDF9VaEIlU/i
-         Pdn5eby2aXH8xEpN6mNX2kJaMyElPzwwx5hx0Ncc7hbMgLQTVEIEzpsOJKiMqXoZJuII
-         AR3QyDaYmHPSlKZTYJ/HdH/aqM74D/34fMzJg/PsfZen70bvT555UhZB/PrhIX8nOH/C
-         JBaQ==
+        bh=cfMR1BGMakHlkTt5sRrodvjaQPofLCO2w+qtffXL1fk=;
+        b=eY4skEhikMu+6CU/z6wkTodfnIGzP3+6ezMPRr1xaelSBYvAKZqwNZg74Pa1zNK3es
+         PfuRtqkx89j3Y7Vugpx0h+5URfpyyAzb0s5Uz7kCGjFLXGwgQyslFhkL7Ac2YJ9FJup5
+         ScieYGx69nf+E2igVNIY4OMaefH8D3ET5GJgmuBCaZ+y0JbKK9A/guYjBtLHlDYv7ktZ
+         hXOaS9ejDOXQTz4sRRckYgHWxNfO5QL+kLFG2CxIqNHabSuVdTgEotK6oEHJUe1HPzDc
+         BsW5XipDJsJ2CqRvHnJyz6Sw9as1Gn3ywqZELgk4uFIMRXGIfl8RwMVUK5IruXCSFVuo
+         +g/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795989990; x=1796594790;
+        d=1e100.net; s=20260707; t=1795990388; x=1796595188;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QY7wrP+yk9/zMNH1BB+A9OoA5tnhusKVXWW5+sSQX4E=;
-        b=DfIdbNqxiJZk25UN6NhkVDKf9ZzBd2hZ7MM+heHdcKJlba5AgsjHNPiYh1+vfsacpk
-         eDR1yChy/Gbi+9SBg5lKdNBwK70YXQsFca7UNxqBIqCcCmh6pIJsNR+s2xaXNm+wdriV
-         a5+pnVFsr4cf7v+8HCs9TIwJgnvcHN6tFzM8bzgYxjtHPEL9W5WH0RfoWngIITPEnFuk
-         Ei9GRpxrEM42nEhl4SdOnsxZgz2IgvEBSAuVxNKbiTyHCC1t13EiAS7XFde22HqdlfEK
-         oFlmj1fOEFV++YQQ4i0IDI8D5EX7WqaKoWkhwo95A0Q+MGldZzrl7QSdgs/lBncSJWRH
-         eMGg==
-X-Forwarded-Encrypted: i=1; AL+hErEtBRLqtWypnfcCopP9I3qs7tzmoieZqEHqIcWjbkRb0IFL9gP4thAkfnrMnsUjpwlwVqry+XA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85P3UjZIqNSzJMvB0p6nZQ9i5ooL04c/+eBiWMCBg4EQYlBOyg
-	j0Whz43+fpXvIBDmcSzzpvzi+0NCt6EGVaiuLZWNpAi3aNF7I8XMO5A=
-X-Gm-Gg: AZFdTZddIZL0jZyj5+Vd+hoMd9+zEx77k2kTH0+X3Wy8hd85OVOCrY/l5JLkSEIZE35
-	vPrvmOHCVk0oQM/TAF899H4PgCWTVHf6NkOe3Oy2BOQwZUGUL8hMozcnlZjjizv1UK3cmogukg4
-	uCpMWrtMgTCnjt86ZYTJMjLxfL/r9fQZx6CT3xOgkRRJP4KFbPaY9sJsckaDxKY+dCVX4gwD8Ra
-	zsNBJsbb2h4aHGv1Ze7dQFBAqY4/jStvmhtpQmoxRxRjDtKBm5Mg5U36zI5kFnEeB90ijdgi8w1
-	5A5Yss4B4qe+QiaTnwBJYQdR0BbnfQpW1O3wenpXT1jiXf5rDncI4MQIQc2QhtdIajClFAf+ET3
-	GUzGxtyQ7E5q/X1PnTxvfpNpcQf9sy9r4dDP/sudkswcsO+M4QEbK75Zvp/Jln47KwMc/a2CDsd
-	ZDWKqx4rXk2ixdbhWYmUYRZq7CTXLBPv7xvvV96HxwwJViASlvhVm6VEQ65p2X7s87cFON9Xz7x
-	MWXk+YjFHicvPJnscqr606JUTjxPQn3BuvAmKECL0LJPs8HWqlth+q+UXk4Whk2+FR7nH2W2iID
-	1EDSuQrCWwmM1E/BzR+5yaYXDs+JqW+atTk5PyKJy9VafQ/OLy/FswkUEHraNLsNvBJF1FhHBS4
-	VY2LhyYjc9pUMooRhfiE8AH1uV/Rb48hRq7XhItLKwwTYfkwhNJ/jqFnB30i8uQBRp3kxMkodh3
-	q4QY7jpDw6ZO5m
-X-Received: by 2002:a05:6820:190e:b0:71a:de89:ba50 with SMTP id 006d021491bc7-71b326d1250mr22099356eaf.27.1795989990498;
-        Sun, 29 Nov 2026 14:06:30 -0800 (PST)
+        bh=cfMR1BGMakHlkTt5sRrodvjaQPofLCO2w+qtffXL1fk=;
+        b=F2mjVrOo5JMo0ZaE/M/jfNjSCPwvS0xvOxy4AHlZWhQWhT/Pm7gdMOrzQYhHCYSg8W
+         eGBMWOmu1HBj8wXAcEtU8z//Y4VAQDm0gvsC42P/f7Bydl/+zHQ8kLM4Fs207UCA7Rnb
+         fcLkm4haLZxQqFavN/IIGkm0uWxkp6OeIdTvuQj8kyeNvEV+ZbvzK2NxLLQXNM7m83au
+         n1TWdX1FLG71Oc3KRUw9IcXD6UDKaa6wq/lm+w0Cq97jkjFXs/5iSUsjOJN/Wk3IWblr
+         +wghz8I4usq1RAcgHw6ZcuSn72ZmY8OmNblWGkR/vjmcsU6WB0fzg8hFFSbinyNPNoKk
+         5orQ==
+X-Forwarded-Encrypted: i=1; AL+hErGFr4qAxA9x8vYLfTdNzL1N3NRArbeWtX/EGNdcqEKxzf7yDHmJkkNX1RupOKJ++VVKKEZelrc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ynduG692kSerInkQcLhS8hiph729TjLVuCM5zk2HmrP/Bt6+K
+	3YuS1KzKQNAzcLbBs4qoG9r9oQi0zB+h+YkMfyEf3AK/25aGCaqGuRc=
+X-Gm-Gg: AZFdTZfeoAZClZNmHBk1XfM/eCV9nEQJJzEpHDXyf9vdFEqHa0Q1gmpv98CDj8jee3G
+	bIDVpLXUuR/W9GlaaPKHjo+VlIDp+RJY63JAi/cgJP9fijZAq83sQvQAwStkJF5y0afMFkG5GDP
+	DSLdHigKK1ij+TDJub6ijLvj+GibCUOaP8cIOr7gCeNN/bYeY6LmWQtvz6O/RBR3lxUFzachRe3
+	451UqFgP3xCIo0FJFE5zk0btlltNBXqGqx3FSYqZeqstaWWmJ+KAXxGYC79Q94ZK6f17RqGcpUv
+	ggbzsQdfhjCs8qhtLnjfaFeYJJNBoQ4E/SYteDhpf34abkKiesWUFPSgKdHqAuiAI83A/V0Y7V2
+	wYkp0mx8CZKHyYgqGNN+0kPK3uArCrwJ8fuhnR6E20QgX1/tetRdpC2rbCmBmvJr3Yq182vns7z
+	xYfcuCLnPFrksgAZijm3LkVArUGrUFE/qW6PrKM9zlRKTye3rbxuiENqnrXQxSx26BWTZSX6oJ6
+	HS0ojMJus+JM0pOD7eaSmATSG5FRm7/iipIXTTxfoIhcW6RaS8ShzmV8DfVOYev3kfuWJUZSA1a
+	g9k+w1ZLMrOOygqq1wTRbWEn8nBPZOonBSjonVNBeRa/27Yt/EG8yrJnWD6ZiNCRbGqO9rGXnuF
+	j8We2o9TBgjrzqURCsY4ZM7PJmjPxOfQYBwI3gU0HqWE6ML8QyrKcjAA4axS+wbAFYNywuwST+0
+	f1nFYhh18PN+EE
+X-Received: by 2002:a4a:ec44:0:b0:703:4766:16c with SMTP id 006d021491bc7-71b3929439cmr26712960eaf.1.1795990387589;
+        Sun, 29 Nov 2026 14:13:07 -0800 (PST)
 Received: from [192.168.75.157] (162-232-235-235.lightspeed.livnmi.sbcglobal.net. [162.232.235.235])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc61081159sm27167371fac.15.2026.11.29.14.06.28
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc6108104esm26623482fac.14.2026.11.29.14.13.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 14:06:30 -0800 (PST)
-Message-ID: <6611465edc18c4cf6c2910ba756fb479fe813cec.camel@gmail.com>
-Subject: Re: [PATCH v2] NFS: pin the superblock across migration recovery
+        Sun, 29 Nov 2026 14:13:06 -0800 (PST)
+Message-ID: <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
+Subject: Re: [PATCH v3 3/3] xprtrdma: Wake connect worker on device removal
 From: Trond Myklebust <trondmy@gmail.com>
-To: teel4res@gmail.com
-Cc: anna@kernel.org, linux-nfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, 	stable@vger.kernel.org
-Date: Sun, 29 Nov 2026 17:06:28 -0500
-In-Reply-To: <20261026105222.1150121-1-teel4res@gmail.com>
-References: <20261026105222.1150121-1-teel4res@gmail.com>
+To: lixiasong1@huawei.com
+Cc: cel@kernel.org, jlayton@kernel.org, neil@brown.name,
+ okorniev@redhat.com, 	Dai.Ngo@oracle.com, tom@talpey.com, anna@kernel.org,
+ linux-nfs@vger.kernel.org, 	linux-rdma@vger.kernel.org,
+ stable@vger.kernel.org, yuehaibing@huawei.com, 	zhangchangzhong@huawei.com,
+ weiyongjun1@huawei.com
+Date: Sun, 29 Nov 2026 17:13:03 -0500
+In-Reply-To: <20261124021842.130141-4-lixiasong1@huawei.com>
+References: <20261124021842.130141-4-lixiasong1@huawei.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
@@ -103,261 +106,530 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Mon, 26 Oct 2026 03:52:22 -0700, Cheng Yongkang <teel4res@gmail.com>
+On Tue, 24 Nov 2026 10:18:42 +0800, Li Xiasong <lixiasong1@huawei.com>
 wrote:
-> Umount may now wait for the migration attempt to finish, bounded by
-the
-> mount's RPC timeouts, the same trade-off as the other nfs_sb_active()
-> users.
+> diff --git a/net/sunrpc/xprtrdma/verbs.c
+b/net/sunrpc/xprtrdma/verbs.c
+> index b8dfdabd8a5a..1f2a3cea073f 100644
+> --- a/net/sunrpc/xprtrdma/verbs.c
+> +++ b/net/sunrpc/xprtrdma/verbs.c
 
-Is this description accurate? While the pin is held, umount(2) returns
-as soon as its deactivate_super() call has decremented s_active:
+[ ... ]
 
-fs/super.c:deactivate_super() {
- if (!atomic_add_unless(&s->s_active, -1, 1)) {
- __super_lock_excl(s);
- deactivate_locked_super(s);
- }
+> case RDMA_CM_EVENT_ESTABLISHED:
+> - rpcrdma_ep_get(ep);
+> - ep->re_connect_status =3D 1;
+> + if (READ_ONCE(ep->re_connect_status))
+> + return 0;
+> rpcrdma_update_cm_private(ep, &event->param.conn);
+
+[ ... ]
+
+> case RDMA_CM_EVENT_DISCONNECTED:
+> - ep->re_connect_status =3D -ECONNABORTED;
+> - rpcrdma_force_disconnect(ep);
+> - return rpcrdma_ep_put(ep);
+> + rpcrdma_ep_disconnect(ep, -ECONNABORTED, true);
+> + return 0;
+
+[ ... ]
+
+> @@ -369,6 +385,7 @@ static struct rdma_cm_id
+*rpcrdma_create_id(struct rpcrdma_xprt *r_xprt,
+>  static void rpcrdma_ep_destroy(struct kref *kref)
+>  {
+> struct rpcrdma_ep *ep =3D container_of(kref, struct rpcrdma_ep,
+re_kref);
+> + struct ib_device *device =3D ep->re_id->device;
+> =20
+> if (ep->re_id->qp) {
+> rdma_destroy_qp(ep->re_id);
+
+With the ESTABLISHED reference gone, rdma_destroy_qp() now runs from
+rpcrdma_xprt_disconnect() right after rdma_disconnect() and the drain,
+while the connection is still closing. On iWARP devices, can this block
+until the iWARP close completes?
+
+rdma_disconnect() starts a graceful close there with
+iw_cm_disconnect(id, 0), and the iw_cm holds a QP reference from
+iw_cm_connect() until the IW_CM_EVENT_CLOSE upcall or
+iw_destroy_cm_id():
+
+drivers/infiniband/core/iwcm.c:iw_cm_connect() {
+    ...
+ cm_id->device->ops.iw_add_ref(qp);
+ cm_id_priv->qp =3D qp;
+    ...
 }
 
-The wait goes the other way. The last nfs_sb_deactive() in the state
-manager runs the unmount teardown. There are questions about that
-below.
+Provider destroy paths wait for that reference, for example:
+
+drivers/infiniband/hw/cxgb4/qp.c:c4iw_destroy_qp() {
+    ...
+ c4iw_qp_rem_ref(ib_qp);
+
+ wait_for_completion(&qhp->qp_rel_comp);
+    ...
+}
+
+rdma_destroy_id() would drop the iw_cm reference, but it now runs after
+rdma_destroy_qp():
+
+xprt_autoclose()
+  xprt_rdma_close()
+    rpcrdma_xprt_disconnect()     <- takes rx_unmap_rwsem for write
+      rdma_disconnect()           <- graceful iWARP close starts
+      rpcrdma_xprt_drain()
+      rpcrdma_ep_put()
+        rpcrdma_ep_destroy()
+          rdma_destroy_qp()
+            c4iw_destroy_qp()     <- waits for IW_CM_EVENT_CLOSE
+          rdma_destroy_id()
+
+On cxgb4 the close upcall arrives when the peer completes the TCP
+close, or from the endpoint timer (ep_timeout_secs, 60 seconds by
+default) when the peer does not answer. XPRT_LOCKED and rx_unmap_rwsem
+stay held for that time, so reconnects and frwr_unmap_sync() wait as
+well.
+
+Before this patch, the DISCONNECTED handler made the final put after
+cm_close_handler() had already dropped the iw_cm QP reference. Commit
+e28ce90083f0 ("xprtrdma: kmalloc rpcrdma_ep separate from
+rpcrdma_xprt")
+describes that as intended:
+
+    Change the rpcrdma_xprt_disconnect() function so that it no longer
+    waits for the DISCONNECTED event.  This prevents blocking if the
+    remote is unresponsive.
+
+Is the synchronous wait on iWARP intended? IB and RoCE do not appear to
+be affected, since cm_destroy_id() cancels an outstanding DREQ and
+enters timewait without waiting for the DREP.
 
 [ ... ]
 
-> Fixes: c9fdeb280b8c ("NFS: Add basic migration support to state
-manager thread")
+I've kept 1/3 and 2/3 in my testing branch, but dropped this one for
+now.
 
-This isn't a bug, but nfs4_handle_lease_moved() was added by commit
-b7f7a66e420a ("NFS: Support NFS4ERR_LEASE_MOVED recovery in state
-manager"). Should that commit get a Fixes: tag too?
-
-[ ... ]
-
-> diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
-> index a5dec04..ff866f6 100644
-> --- a/fs/nfs/nfs4state.c
-> +++ b/fs/nfs/nfs4state.c
-> @@ -2169,8 +2169,12 @@ restart:
-> &server->mig_status))
-> continue;
->
-> + if (!server->super || !nfs_sb_active(server->super))
-> + continue;
-> +
-> rcu_read_unlock();
-> status =3D nfs4_try_migration(server, cred);
-> + nfs_sb_deactive(server->super);
-
-When this drops the last reference, deactivate_super() runs
-nfs_kill_super() and generic_shutdown_super() here, on the state
-manager
-thread.
-
-NFS4CLNT_MANAGER_RUNNING is still set at that point. Once
-nfs4_try_migration() has called nfs4_begin_drain_session(),
-NFS4_SLOT_TBL_DRAINING is set too. Only the nfs4_end_drain_session()
-call
-at the bottom of the nfs4_state_manager() loop clears it.
-
-Can this deadlock against sync(2) on a pNFS mount? A pending
-LAYOUTCOMMIT
-does not hold an active superblock reference, because
-pnfs_set_layoutcommit() takes only an lseg reference.
-
-While a write delegation is held, nfs4_file_flush() may only start
-writeback. A close that sends no CLOSE, for example one for an open
-satisfied from the delegation, never reaches nfs4_do_close() and
-pnfs_roc(). If sync(2) reaches such an inode while the migration
-attempt
-has the table drained:
-
-sync(2)
-  iterate_supers()
-    super_lock(sb, false)                    <- s_umount held shared
-    sync_inodes_sb()
-      nfs4_write_inode()                     <- flusher, WB_SYNC_ALL
-        pnfs_layoutcommit_inode(inode, true)
-          nfs4_proc_layoutcommit(data, true) <- not privileged
-            nfs4_layoutcommit_prepare()
-              nfs4_setup_sequence()
-                rpc_sleep_on(&tbl->slot_tbl_waitq, task, NULL)
-
-state manager
-  nfs4_handle_migration()
-    nfs4_try_migration()
-      nfs4_begin_drain_session()
-    nfs_sb_deactive()                        <- umount already returned
-      deactivate_super()
-        __super_lock_excl()                  <- waits for sync(2)
-
-Only nfs4_end_drain_slot_table() can wake the LAYOUTCOMMIT, and the
-state
-manager never gets back to it.
-
-Without pNFS there does not seem to be a deadlock. Dirty and unstable
-pages keep an open context, and with it an nfs_sb_active() reference,
-until their WRITE or COMMIT completes. The DELEGRETURN and LAYOUTRETURN
-sent from nfs4_evict_inode() become privileged once the inode is being
-freed.
-
-The teardown still runs inside the drain, though. evict_inodes() sends
-a
-synchronous DELEGRETURN for each delegation. Until it finishes, every
-non-privileged RPC for every mount that shares this nfs_client waits on
-slot_tbl_waitq. Before this patch the umount thread did that work, and
-the state manager went on to lift the drain.
-
-nfs_reap_expired_delegations() and nfs4_do_reclaim() already drop
-superblock references inside a drain in the same way, so this may need
-a
-common fix. Could the reference be held until after
-nfs4_end_drain_session() and nfs4_clear_state_manager_bit()? That is
-where nfs_client_return_marked_delegations() already runs.
-
-> if (status < 0) {
-> put_cred(cred);
-> return status;
-> @@ -2212,13 +2216,20 @@ restart:
-
-[ ... ]
-
-> inode =3D d_inode(server->super->s_root);
-> status =3D nfs4_proc_fsid_present(inode, cred);
-> - if (status !=3D -NFS4ERR_MOVED)
-> + if (status !=3D -NFS4ERR_MOVED) {
-> + nfs_sb_deactive(server->super);
-> goto restart; /* wasn't this one */
-> - if (nfs4_try_migration(server, cred) =3D=3D -NFS4ERR_LEASE_MOVED)
-> + }
-> + status =3D nfs4_try_migration(server, cred);
-> + nfs_sb_deactive(server->super);
-> + if (status =3D=3D -NFS4ERR_LEASE_MOVED)
-
-The same question applies to both nfs_sb_deactive() calls added to
-nfs4_handle_lease_moved(). After a restart for -NFS4ERR_LEASE_MOVED,
-the
-"wasn't this one" release also runs inside the drain left by the
-previous nfs4_try_migration().
-
-[ ... ]
-
-I've dropped this from my testing branch for now.
-
-On Mon, Oct 26, 2026 06:52 AM, Cheng Yongkang <teel4res@gmail.com>
+On Mon, Nov 23, 2026 08:53 PM, Li Xiasong <lixiasong1@huawei.com>
 wrote:
-> The NFSv4 state manager walks clp->cl_superblocks under RCU in
-> nfs4_handle_migration() and nfs4_handle_lease_moved(), then drops the
-> lock and calls nfs4_try_migration() without holding a reference on
+> Device removal only forces a transport disconnect, leaving a connect
+> worker asleep while re_connect_status is zero and blocking endpoint
+> cleanup.
+>=20
+> Set -ENODEV and wake pending connects on removal. Give -ENODEV
+> precedence over other failures so late CM events cannot mask device
+> removal. Force established connections to disconnect and use atomic
+> transitions to prevent late ESTABLISHED events from overwriting
+> errors.
+> Handle REJECTED with an atomic status update. Wake the connect worker
+> if the connection is still pending, or force an established
+> connection
+> to disconnect without relying on CQ flushes.
+>=20
+> The final endpoint put can free id->context before rdma_destroy_id()
+> synchronizes with CM callbacks. Destroy the CM ID in the endpoint
+> destructor before freeing its context to close this window. Remove
 > the
-> nfs_server or its superblock.=C2=A0 A concurrent umount can therefore run
-> nfs_kill_super() -> nfs_free_server() while migration recovery is
-> still
-> inside nfs4_update_server(): the server is removed from
-> cl_superblocks a
-> second time (DEBUG_LIST BUG), and once freed by call_rcu() the
-> migration
-> path still writes server->mig_status and touches server->super-
-> >s_root.
+> CM callback get/put pairs so final puts occur outside CM callbacks.
+> Initialize the connect waitqueue before notification registration.
 >=20
-> Pin the superblock with nfs_sb_active() before dropping RCU, as
-> nfs_client_for_each_server() already does, and drop it again with
-> nfs_sb_deactive() on every path: umount then detaches the superblock
-> but
-> cannot reach nfs_kill_super()/nfs_free_server() until migration
-> recovery
-> has finished and restored the server's list membership.
-> nfs4_handle_migration() releases the pin after nfs4_try_migration();
-> nfs4_handle_lease_moved() releases it on both restart paths and
-> before
-> its final return.
+> If transport pinning fails, fail and wake a pending connect under the
+> device mutex before skipping the notification. The final transport
+> put
+> can be waiting for that worker to release XPRT_LOCKED.
 >=20
-> Umount may now wait for the migration attempt to finish, bounded by
-> the
-> mount's RPC timeouts, the same trade-off as the other nfs_sb_active()
-> users.
+> Translate -ENODEV from the connection status to -ENOTCONN so pending
+> RPCs retry on a hard mount when the device disappears during setup.
 >=20
-> Link:
->
-https://lore.kernel.org/all/20261025180323.349533-1-teel4res@gmail.com/
-> Fixes: c9fdeb280b8c ("NFS: Add basic migration support to state
-> manager thread")
-> Cc: stable@vger.kernel.org
-> Assisted-by: LLM
-> Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
+> Fixes: 3f4eb9ff9234 ("xprtrdma: Handle device removal outside of the
+> CM event handler")
+> Signed-off-by: Li Xiasong <lixiasong1@huawei.com>
 > ---
-> v2: add Link, Fixes and stable tags, and remove local validation
-> details from the
-> commit message.
+> =C2=A0net/sunrpc/xprtrdma/transport.c |=C2=A0 =C2=A02 +-
+> =C2=A0net/sunrpc/xprtrdma/verbs.c=C2=A0 =C2=A0 =C2=A0| 120 ++++++++++++++=
+++++++----------
+> --
+> =C2=A02 files changed, 75 insertions(+), 47 deletions(-)
 >=20
-> =C2=A0fs/nfs/nfs4state.c | 15 +++++++++++++--
-> =C2=A01 file changed, 13 insertions(+), 2 deletions(-)
+> diff --git a/net/sunrpc/xprtrdma/transport.c
+> b/net/sunrpc/xprtrdma/transport.c
+> index e38637c2ec78..88bf9c9d9cf5 100644
+> --- a/net/sunrpc/xprtrdma/transport.c
+> +++ b/net/sunrpc/xprtrdma/transport.c
+> @@ -488,7 +488,7 @@ xprt_rdma_connect(struct rpc_xprt *xprt, struct
+> rpc_task *task)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 WARN_ON_ONCE(!xprt_lock_connect(xprt, task, r=
+_xprt));
 >=20
-> diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
-> index a5dec04..ff866f6 100644
-> --- a/fs/nfs/nfs4state.c
-> +++ b/fs/nfs/nfs4state.c
-> @@ -2169,8 +2169,12 @@ restart:
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 delay =3D 0;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ep && ep->re_connect_status !=3D 0) {
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ep && READ_ONCE(ep->re_connect_status)) {
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 delay =3D xprt_re=
+connect_delay(xprt);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 xprt_reconnect_ba=
+ckoff(xprt, RPCRDMA_INIT_REEST_TO);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 }
+> diff --git a/net/sunrpc/xprtrdma/verbs.c
+> b/net/sunrpc/xprtrdma/verbs.c
+> index b8dfdabd8a5a..1f2a3cea073f 100644
+> --- a/net/sunrpc/xprtrdma/verbs.c
+> +++ b/net/sunrpc/xprtrdma/verbs.c
+> @@ -75,7 +75,7 @@ static void rpcrdma_reps_unmap(struct rpcrdma_xprt
+> *r_xprt);
+> =C2=A0static void rpcrdma_mrs_create(struct rpcrdma_xprt *r_xprt);
+> =C2=A0static void rpcrdma_mrs_destroy(struct rpcrdma_xprt *r_xprt);
+> =C2=A0static void rpcrdma_ep_get(struct rpcrdma_ep *ep);
+> -static int rpcrdma_ep_put(struct rpcrdma_ep *ep);
+> +static void rpcrdma_ep_put(struct rpcrdma_ep *ep);
+> =C2=A0static struct rpcrdma_regbuf *
+> =C2=A0rpcrdma_regbuf_alloc_node(size_t size, enum dma_data_direction
+> direction,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 int node);
+> @@ -124,6 +124,23 @@ void rpcrdma_force_disconnect(struct rpcrdma_ep
+> *ep)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 xprt_force_discon=
+nect(ep->re_xprt);
+> =C2=A0}
+>=20
+> +/* Device removal takes precedence over other connection failures.
+> */
+> +static void rpcrdma_ep_disconnect(struct rpcrdma_ep *ep, int status,
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0bool force_disconnect)
+> +{
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0int old =3D READ_ONCE(ep->re_connect_status);
+> +
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0do {
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (old =3D=3D -E=
+NODEV || (old < 0 && status !=3D -ENODEV))
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0return;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0} while (!try_cmpxchg(&ep->re_connect_status,=
+ &old, status));
+> +
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (!old)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0wake_up_all(&ep->=
+re_connect_wait);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0else if (old =3D=3D 1 && force_disconnect)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_force_dis=
+connect(ep);
+> +}
+> +
+> =C2=A0/**
+> =C2=A0 * rpcrdma_flush_disconnect - Disconnect on flushed completion
+> =C2=A0 * @r_xprt: transport to disconnect
+> @@ -222,13 +239,14 @@ static void rpcrdma_update_cm_private(struct
+> rpcrdma_ep *ep,
+> =C2=A0 * @id: rdma_cm_id on which an event has occurred
+> =C2=A0 * @event: details of the event
+> =C2=A0 *
+> - * Called with @id's mutex held. Returns 1 if caller should
+> - * destroy @id, otherwise 0.
+> + * Called with @id's mutex held. Always returns 0: the endpoint
+> owner
+> + * destroys @id and waits for these callbacks before freeing @id's
+> context.
+> =C2=A0 */
+> =C2=A0static int
+> =C2=A0rpcrdma_cm_event_handler(struct rdma_cm_id *id, struct rdma_cm_even=
+t
+> *event)
+> =C2=A0{
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct rpcrdma_ep *ep =3D id->context;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0int status;
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 might_sleep();
+>=20
+> @@ -247,41 +265,32 @@ rpcrdma_cm_event_handler(struct rdma_cm_id *id,
+> struct rdma_cm_event *event)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 complete(&ep->re_=
+done);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 case RDMA_CM_EVENT_ADDR_CHANGE:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0switch (xchg(&ep-=
+>re_connect_status, -ENODEV)) {
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case 0:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0goto wake_connect_worker;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0case 1:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0/* The later DISCONNECTED event balances the
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 * ESTABLISHED get; do not put here.
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 */
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0rpcrdma_force_disconnect(ep);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0return 0;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_discon=
+nect(ep, -ENODEV, true);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 case RDMA_CM_EVENT_ESTABLISHED:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_get(ep=
+);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ep->re_connect_st=
+atus =3D 1;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (READ_ONCE(ep-=
+>re_connect_status))
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 rpcrdma_update_cm=
+_private(ep, &event->param.conn);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (cmpxchg(&ep->=
+re_connect_status, 0, 1))
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 trace_xprtrdma_in=
+line_thresh(ep);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 wake_up_all(&ep->=
+re_connect_wait);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0break;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 case RDMA_CM_EVENT_CONNECT_ERROR:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ep->re_connect_st=
+atus =3D -ENOTCONN;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto wake_connect=
+_worker;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_discon=
+nect(ep, -ENOTCONN, true);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 case RDMA_CM_EVENT_UNREACHABLE:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ep->re_connect_st=
+atus =3D -ENETUNREACH;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto wake_connect=
+_worker;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_discon=
+nect(ep, -ENETUNREACH, true);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 case RDMA_CM_EVENT_REJECTED:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ep->re_connect_st=
+atus =3D -ECONNREFUSED;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0status =3D -ECONN=
+REFUSED;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (event->status=
+ =3D=3D IB_CM_REJ_STALE_CONN)
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0ep->re_connect_status =3D -ENOTCONN;
+> -wake_connect_worker:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0wake_up_all(&ep->=
+re_connect_wait);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0status =3D -ENOTCONN;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_discon=
+nect(ep, status, true);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 case RDMA_CM_EVENT_DISCONNECTED:
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ep->re_connect_st=
+atus =3D -ECONNABORTED;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_force_dis=
+connect(ep);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return rpcrdma_ep=
+_put(ep);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_discon=
+nect(ep, -ECONNABORTED, true);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 default:
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 break;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 }
+> @@ -308,11 +317,18 @@ static void rpcrdma_ep_removal_done(struct
+> rpcrdma_notification *rn,
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* for the connect worker, which may nee=
+d the mutex to
+> unregister.
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 xprt =3D xprt_get(ep->re_xprt);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0if (!xprt)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (!xprt) {
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0/*
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * The final xprt=
+_put() can be waiting for the
+> connect worker's
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * XPRT_LOCKED bi=
+t. The device mutex protects @ep
+> until
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 * unregister. Wa=
+ke pending connects without using
+> the transport.
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_discon=
+nect(ep, -ENODEV, false);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0}
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 release->release =3D rpcrdma_xprt_removal_put=
+;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 release->data =3D xprt;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_force_disconnect(ep);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_disconnect(ep, -ENODEV, true);
+> =C2=A0}
+>=20
+> =C2=A0static struct rdma_cm_id *rpcrdma_create_id(struct rpcrdma_xprt
+> *r_xprt,
+> @@ -369,6 +385,7 @@ static struct rdma_cm_id
+> *rpcrdma_create_id(struct rpcrdma_xprt *r_xprt,
+> =C2=A0static void rpcrdma_ep_destroy(struct kref *kref)
+> =C2=A0{
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 struct rpcrdma_ep *ep =3D container_of(kref, =
+struct rpcrdma_ep,
+> re_kref);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0struct ib_device *device =3D ep->re_id->devic=
+e;
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (ep->re_id->qp) {
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 rdma_destroy_qp(e=
+p->re_id);
+> @@ -386,7 +403,14 @@ static void rpcrdma_ep_destroy(struct kref
+> *kref)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ib_dealloc_pd(ep-=
+>re_pd);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep->re_pd =3D NULL;
+>=20
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_rn_unregister(ep->re_id->device, &ep-=
+>re_rn);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Removal callbacks also access re_id, inclu=
+ding from
+> tracepoints. */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_rn_unregister(device, &ep->re_rn);
+> +
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0/*
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * All puts occur outside CM callbacks. Fence=
+ queued and
+> running
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * callbacks before freeing the context, even=
+ if no
+> connection formed.
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0rdma_destroy_id(ep->re_id);
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 kfree(ep);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 module_put(THIS_MODULE);
+> @@ -397,13 +421,10 @@ static noinline void rpcrdma_ep_get(struct
+> rpcrdma_ep *ep)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 kref_get(&ep->re_kref);
+> =C2=A0}
+>=20
+> -/* Returns:
+> - *=C2=A0 =C2=A0 =C2=A0%0 if @ep still has a positive kref count, or
+> - *=C2=A0 =C2=A0 =C2=A0%1 if @ep was destroyed successfully.
+> - */
+> -static noinline int rpcrdma_ep_put(struct rpcrdma_ep *ep)
+> +/* Must not be called from an RDMA CM event handler. */
+> +static noinline void rpcrdma_ep_put(struct rpcrdma_ep *ep)
+> =C2=A0{
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0return kref_put(&ep->re_kref, rpcrdma_ep_dest=
+roy);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0kref_put(&ep->re_kref, rpcrdma_ep_destroy);
+> =C2=A0}
+>=20
+> =C2=A0static int rpcrdma_ep_create(struct rpcrdma_xprt *r_xprt)
+> @@ -419,6 +440,7 @@ static int rpcrdma_ep_create(struct rpcrdma_xprt
+> *r_xprt)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -ENOTCONN;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep->re_xprt =3D &r_xprt->rx_xprt;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 kref_init(&ep->re_kref);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0init_waitqueue_head(&ep->re_connect_wait);
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 id =3D rpcrdma_create_id(r_xprt, ep);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (IS_ERR(id)) {
+> @@ -446,7 +468,6 @@ static int rpcrdma_ep_create(struct rpcrdma_xprt
+> *r_xprt)
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep->re_send_batch =3D ep->re_max_requests >> =
+3;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep->re_send_count =3D ep->re_send_batch;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0init_waitqueue_head(&ep->re_connect_wait);
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep->re_attr.send_cq =3D ib_alloc_cq_any(devic=
+e, r_xprt,
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
 =A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0 &server->mig_status))
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 continue;
+=C2=A0 =C2=A0 ep-
+> >re_attr.cap.max_send_wr,
+> @@ -514,7 +535,6 @@ static int rpcrdma_ep_create(struct rpcrdma_xprt
+> *r_xprt)
 >=20
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!server->supe=
-r || !nfs_sb_active(server->super))
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0continue;
-> +
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 rcu_read_unlock()=
-;
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 status =3D nfs4_t=
-ry_migration(server, cred);
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0nfs_sb_deactive(s=
-erver->super);
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (status < 0) {
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 put_cred(cred);
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 return status;
-> @@ -2212,13 +2216,20 @@ restart:
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 continue;
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 server->mig_gen =
-=3D clp->cl_mig_gen;
+> =C2=A0out_destroy:
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 rpcrdma_ep_put(ep);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0rdma_destroy_id(id);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 return rc;
+> =C2=A0}
 >=20
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!server->supe=
-r || !nfs_sb_active(server->super))
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0continue;
-> +
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 rcu_read_unlock()=
-;
+> @@ -550,12 +570,17 @@ int rpcrdma_xprt_connect(struct rpcrdma_xprt
+> *r_xprt)
 >=20
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 inode =3D d_inode=
-(server->super->s_root);
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 status =3D nfs4_p=
-roc_fsid_present(inode, cred);
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (status !=3D -=
-NFS4ERR_MOVED)
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (status !=3D -=
-NFS4ERR_MOVED) {
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (xprt->reestablish_timeout < RPCRDMA_INIT_=
+REEST_TO)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 xprt->reestablish=
+_timeout =3D RPCRDMA_INIT_REEST_TO;
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0wait_event_interruptible(ep->re_connect_wait,
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ep->re_connect_status !=3D 0);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ep->re_connect_status <=3D 0) {
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rc =3D ep->re_con=
+nect_status;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0rc =3D wait_event_interruptible(ep->re_connec=
+t_wait,
 > +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0nfs_sb_deactive(server->super);
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 goto restart;=C2=A0 =C2=A0/* wasn't this one */
-> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (nfs4_try_migr=
-ation(server, cred) =3D=3D -
-> NFS4ERR_LEASE_MOVED)
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0status =3D nfs4_t=
-ry_migration(server, cred);
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0nfs_sb_deactive(s=
-erver->super);
-> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (status =3D=3D=
- -NFS4ERR_LEASE_MOVED)
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 goto restart;=C2=A0 =C2=A0/* there are more */
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0READ_ONCE(ep-
+> >re_connect_status));
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rc)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0goto out;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0/* The ESTABLISHED cmpxchg publishes the nego=
+tiated CM
+> parameters. */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0rc =3D smp_load_acquire(&ep->re_connect_statu=
+s);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0/* Let pending RPC tasks retry after the devi=
+ce disappears.
+> */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rc =3D=3D -ENODEV)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rc =3D -ENOTCONN;
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rc < 0)
 > =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 goto out;
-> =C2=A0 =C2=A0 =C2=A0 =C2=A0 }
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0}
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 rc =3D rpcrdma_sendctxs_create(r_xprt);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (rc) {
+> @@ -622,8 +647,11 @@ void rpcrdma_xprt_disconnect(struct rpcrdma_xprt
+> *r_xprt)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 rpcrdma_reqs_reset(r_xprt);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 rpcrdma_mrs_destroy(r_xprt);
+>=20
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0if (rpcrdma_ep_put(ep))
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0rdma_destroy_id(i=
+d);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0/*
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * The destructor destroys the CM ID, fencing=
+ any callback
+> still
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 * returning before the endpoint context is f=
+reed.
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 */
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0rpcrdma_ep_put(ep);
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 r_xprt->rx_ep =3D NULL;
+>=20
+> @@ -920,7 +948,7 @@ void rpcrdma_mrs_refresh(struct rpcrdma_xprt
+> *r_xprt)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 /* If there is no underlying connection, it's=
+ no use
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0* to wake the refresh worker.
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*/
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0if (ep->re_connect_status !=3D 1)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0if (READ_ONCE(ep->re_connect_status) !=3D 1)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 queue_work(system_highpri_wq, &buf->rb_refres=
+h_worker);
+> =C2=A0}
+> --=20
+> 2.34.1
+>=20
+>=20
+
+--=20
+Trond Myklebust
+Linux NFS client maintainer, Hammerspace
+trondmy@kernel.org, trond.myklebust@hammerspace.com
