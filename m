@@ -1,89 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795972988;
-	b=tvqMS9bNkJTybQGM+e3ewXANIxQPGOL96fEKIb9TZbn9qJ+DKRZe63YvaTI/8N0OkXXf
-	 yyZAvuh0hf+3Thj+U7VFfVaLJ6TiqrrZr0dmLAHPMy0LbtBkK5fFs8PHD3zzT2zDxehwz
-	 PwWcm271rwrBMhabAFm4ZXTxZbe5KSNKFSm13+KxJA/M+aENEiVhwY756+Ja4Ojg+X8D3
-	 6PfmvB0eW774zaHrB0KtlrKrLs7Yw6570RL+F8lQPqvGlSK0eu//7nRvO8V/FL6qiWCbi
-	 Z2Mejt5wuFLbBZpOeiJUZO4MBd+tFVhi02dKdOss2xjwQwuQ5rS8YYLVVWOerntYQ0A==
+	t=1795973577;
+	b=FaGPUMP8/yCkRt4kL2TFRRR3LzOldfOUkfXMi+zBiC9vN6zlekeCum4bkTjvJUOBqBCW
+	 NzBepDSY2oOZUyiP+W7LssP9q5O/9Mu4vYgGe0uCvQyb76Pv3XNvxgQLkNRA1P/uLo+nW
+	 WNNqVicLfC5LXcgqDtAokxfbeqrQnkWIxM9zm1peoPw0S4/RBZ9nVFDSRK3s1V190AOQv
+	 3rcFNmX1i9dwsKJpfyYKeWUopyIYf2NYA066blN7/CYUqF7o6oia4YymLk98l3Hht0WY/
+	 AmQ8hsc6GuHX4ckwtwdg4rdH17o6XNSQ7BheRyPFA213NE3ah5sHd2++Pg1BfoG/24g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795972988;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=b9/Nt+s1rtOws5eYfZT7JMgRJ5Sad+gYH0nxL/Id1ro=;
-	b=dqwM/IROdxC2XFPV0FhS0ZHCltLmah/oENsny0dk2dbqBmGE+whYdfCK51JRND03x/UA
-	 q3h3kl9vH90CPgyGx8HjWb9CFuSqN4RrdMhT2t32stU0sF9pn7SX6GNhBQV/OWfqoEkz4
-	 QKzYUzu0UovFPZo2fLZiph8SDmQ3Sxt2ktLFj7kaQ9E+EmHb0848RS2uKzjNby7oszdRQ
-	 ldxsBhaaAwxHz6IGnmMwb/IhkyJ+4YcMiEvi+0g1jM73oswDJ1OKDrOHZJDtGM2AtOLx0
-	 IegU/EHgMlUwKSC5BA2eCPzeDBVLS6Ug1driGIbxpstU61p81/IVRmujZHn+mTf6lNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795973577;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=fWJ/mJW7iTHcKjn+Ud4j4i6Py01cVDZG2lmby9BGpBc=;
+	b=U9XI25WS8StjqumD9FztE1h4ZDMI9x7cduAdgK/YRmyBgbx+U6Rz+MFbUagh6ZZaMHkL
+	 4ultalAMMKSsBHTtEtlOqYuzgyly0STmHpnzZBbY4gsv8jM0CJPpWmnrjGyOTwX4k8t8o
+	 AD9fJ1d8FTEwOP189R2OBU0ajPGk+K2VHO2dgbRuWpg94SLvIXVz+BCfqXaHH24XXYtCV
+	 GOrZLOmURN9wJe+HepM43gAkwiqT3+tvnQ6jvF6oVzZ1kHc9CrEvSzXDYeHO1EKc2fmvx
+	 15dodklW/+7MDSPTaKoI3AOzCod6HQDmHPE9/zDh5R+CLDj6pg0w9j7I3ZI9KxZdIvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFnIaDdW;
-	arc=none smtp.remote-ip=209.85.210.54
-Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=rWuvKivE;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bLuj+3R8;
+	arc=none smtp.remote-ip=202.12.124.159
+Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A01606A31C
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 17:23:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74A01606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881C7606A331
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 17:32:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 881C7606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aFnIaDdW
-Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-862b98b2e47so3780777a34.2
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 09:23:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795972986; x=1796577786; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=b9/Nt+s1rtOws5eYfZT7JMgRJ5Sad+gYH0nxL/Id1ro=;
-        b=aFnIaDdWjiFVD69p3ecggizLaUI44YKq7nUBxo13TykbLyZzxwH2r1O3VQ9Gl6cYgX
-         ZPeDrTbnhGu7fLXGMozBTtvLD72LU2z+HcCu89YKI3rwqX5w+GcvY93dc9cNvq2r0sCd
-         dazuyS1YJ22XpAQulP+WAkoSKJJHam34IsJDOH5DIaFe2ZximNSELzX6dXzbIq9E79Lk
-         byXQsi6AsQjjcOkfQZw4SvCYRSiQsnmKm2lQD2hn8hujU68eRaZbgi6Gjga4NrT2vhmi
-         OYrp5ar5qjzVMQ1ETL4btUUikIUA67Ow1WZuVAj93XTr7dZkCJFjFOtg5XLTfojCCaYA
-         7WEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795972986; x=1796577786;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=b9/Nt+s1rtOws5eYfZT7JMgRJ5Sad+gYH0nxL/Id1ro=;
-        b=1dHpOw/vFvv6zAYKWteGtzejUefy4s7yN5N9qF1UKzVWW736WZmHF7SarDPbGKorVi
-         sBQhHe95Fcp+bV32y1aHMRnd2KtKLqfJG2xhpTbrB5f04qw/bsVKX1mpw4leH1qHpsEm
-         0E7rFZIoFj/voJaWZzjSEuFm+QY0ivlsfx1p/gOx/Q+l6YhNBFBxKqS4+PF3fHjXexRV
-         bb8aSSbSObXqEEo7JyXj8H5uAjeE949pO00FUmY622Ev8qsSSkcFKlggicZ8RgRfgIqM
-         Jgcv4Y5SFaLQDqgLw3Agjgo5z+0bB0K1znlkZeS2vDz4HvcYKq1cF66riiGgJF7mBv6x
-         FAlA==
-X-Forwarded-Encrypted: i=1; AL+hErHOK9V1wo3FHrkiy+T75wDdv/B25FPGu1VP1V8BIQQ8hxmzBsHT0yZnNpY8VoK7QlGfC6LEFPs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/GkUWHTpOAmu5jZbIvkG0yN7vdsAQNPt1uB5Pqglj0/hKYW7Dt
-	b+f5CSgrT/gK8RVu8/mV59yLeJNTWC+HFPoNAiENVcafllCBrbs5HZHw
-X-Gm-Gg: AZFdTZex+UKl/OInnKPsJ5DlpWdPMRDJjziiZs9rMtsCSTQcEer9TNHlP7QdsaXkyjP
-	kDFbn6oPywiXo70SFoyGE9gkFePPkSklfhUdRVwDAqwM7XXRPdQ+xF6uQZFET+uB9B8u7Rxpmbc
-	qxAD5cWvEaIihagIzZ7aoWbA9YOiuoPuWfZgtaisGEMmXYmXBAaYEtuZmqVI/8XpLTIAUaPN7BX
-	9i1tFTW6+RFVKqpUtvFw3JlUxjiUFW3nIEDoMVPEwGoGT2mDfhZh7O/zd8EXZqVS0LGm+3GMYTm
-	cd2ss85XQukctGtrPGqoFYgEz/iRXURbUtk2t8wzo/+4WK/zlB+d/Vy2lPNrioGrVBPd4WRu1m4
-	3FoKQ1WpJEMzrRTIVyHLMzbeliooYWAsTchSIf1YfwOJa8+/X3wvV4p/OQfLwDDOHwKUQnE4+jx
-	7/QfN0p9kOslWppFBcDjSReOZakIAbWBXa6n9/jl9IpuRsi/bv9y5AtUe2GnUme33bd0nfmRSPx
-	nZLSQb4xq9xwdsEiOtTFB19wRoItzCOK6J1dakSCLpjp2ji63eDJ0uwmebH6aw3/FDaPSl2Ddh4
-	V7byB+Q4RtfnLHc2fDi95f0+6/P6ilRecdf/sygEU4zqIp99UcA75iJeHnnR2wqp17Pih8CoyLI
-	n/0AbdnuwWHyvH16E4n63QQxkZ0O8sK2jOa/38GRvgZsYOKWiM08Gw9kijo5LKgyMaCIFVwxzxb
-	iVxiKUhkZ0Foe+n4mNgT24Td/HMnXjJHYv/QyYpzoWdrs9JMEdQ3Of8kE=
-X-Received: by 2002:a05:6830:2692:b0:862:c6cb:2e09 with SMTP id 46e09a7af769-8631561b926mr31158194a34.13.1795972986259;
-        Sun, 29 Nov 2026 09:23:06 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86316822ad4sm20924445a34.3.2026.11.29.09.23.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 09:23:05 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 29 Nov 2026 10:22:54 -0700
-Subject: [PATCH v3] mtd: serialize dynamic partition registration with
- removal
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=rWuvKivE;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=bLuj+3R8
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 070897A0497
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 12:32:56 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-03.internal (MEProxy); Sun, 29 Nov 2026 12:32:56 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm2; t=1795973574; x=1796059974; bh=fW
+	J/mJW7iTHcKjn+Ud4j4i6Py01cVDZG2lmby9BGpBc=; b=rWuvKivE97NrTPH8Zs
+	gWekbyplUFtrvuf9k3fu0DXiisR+Kig7q9w7TzIeefhleaUeBBsOvkWLqx5+eDjZ
+	ziHkxVhG2MecKs3e85sI30VmXCfbkXLqsmqTYRa6q5B1p0mvoRQiZli5R3YK4u2Z
+	u3+PyNsQ7rrcBvC0w1jMj0vZqbaRyukTgu3NJdZdox4eyEsZ4KEmCAvJ+K2Ly+Ge
+	nPXkBRRbFx1CY5obu/oQtl0+bkiQkKHaxasVfg6sgv3tK1zL0UKWLPxe29KcFvqR
+	wKjEMh44Rfo7yMStr6VvP9g7x6pYSbS61k6fYI2s5E+AyWo/2yDiR4ZZzK4JbVSe
+	6fCQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm3; t=1795973574; x=1796059974; bh=fWJ/mJW7iTHcKjn+Ud4j4i6Py01c
+	VDZG2lmby9BGpBc=; b=bLuj+3R8v2ZIcT6pVuJnEF8BCtyOg34rMU8/AHdZkwSO
+	DAa6wc9o7DSXnQ9vMma62AXCMHxC90z5vHo6eNJf5hiuL74KIIUY4cGHnBuJ7Q65
+	wDPZWSijm7kVK6/z7GZdgQZRrdAVt/4HftaOdi8xzbxnGhOHteFj2YXNwIx+XHqR
+	PqKQmWHGWkPXVcbnyH45+AlmvXrJtgRJzN7VbbJie5kbGMa/ZoDr3ptIsJmIX/u7
+	HkIlOviFfjnGS4zwdbK+481qcTTQQDPe9H//n+BF8oetgBPl21lonulutQwnyfjs
+	Maq4jmCgPsN5dp6MZgKhUXrselbohbzs0/1vDx8sJg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795973574; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=; rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:i8mFufdnL1c6/REfdll96trLIrVZfADjiOwNyLsZvu07K4r
+	1tGlngIFixCiago7cwY6hupP1UAyjC+rhIu4QbI9dTc5ydi9W7elPSbR74pHwtXt
+	jRK6HPsklueEFnQUAnV2gDR6wa/LmV0x4D02clEnQpU+W1aq0Vq72Iqu96XXEtqi
+	JTiP0Y3A9L5xQrLnd0G5JjPDAi+oKy3X0IvQFibnVYEDDUIvJrgr2mPKClrVRP3L
+	JtWvah8xsEUgsG7sdVn5aVWHYywVzxfpTpwW0uWKuFRxs6FRi9flUJ583I4TeO8B
+	tDt3MW8zS6WI6Pw65+JAhNzAO83klouVJm0ZtrQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:gRrlA/j5LkL+cLa8/jEAUIdxxjJWTAwnZZTz1gsoCO8=:40vJI898iK2tT5Tb3AwAkpkXCYP2GjR/Vulq9ZH92ZE=;
+X-ME-Sender: <xms:xmEMa9aE3Aj7OSKcBE4FNl1ct1wywbiSLCRNMW-WcmyXQq1yEZLnPw>
+    <xme:xmEMa6ZKh8dIvldhsN1SNbi78OwQbtOlHU43yE--6etVEUOq54lvZ950hBp1oqem8
+    XkEhfjo979HZ1KOzaAjTyW7WLonzpqWaWRZuPT-NVeHNQoxjBRchzo>
+X-ME-Received: <xmr:xmEMa6xVdNq_ULWoODC8RjhmyxOUoowvCIAWSKcBh6hP87b2ETYPjK2R1BePO1wpb7_lr4JhJJkmNmitNHw_H7bRA54pxTEXi0Brzg>
+X-ME-Proxy-Cause: dmFkZTFh4Y6w20Ww0My0TLqe938KzJhYslUQNdq+1RdZgOphbJZqniANCIJRyQK/vvakbe
+    onMaAZ88uX90azamLfxzTeGVB3jRr3iWx8g6TOIz0VdaRIhdTGpja2xP/ih5f4j1R9lnU+
+    a2fXkMa1HXjt7d2zy1L5laK6REui/RORCWdLAA7Q85OT5F0phU7TLOy9CNbnP1hIPaN1g4
+    mRrCoJ+XHk8kmTKWyCFZbVxgXB5TUKs6HcDeVkPHBsUkMcW1HfLWLhwnG0ba3FD+s2I8M9
+    h49kkmjhPIs5XICBafaOqccDBXbQE8suO53fBQ3NFShJExBGdgjA2LXHB2nTvWFAtQ5zrl
+    49sEYgZQW2sqOie532/FhrqwD/vhG+0xA/h/qXael5O+OMaQw+KEyFa9pXtapReSKitOnV
+    KUc9Gn9A/wArTE7DV/hX1UsUD2oz7WvWdXTc7zMsL2yroATVNiXacV3ptGpDU0NLGRj9iS
+    wZiRtAs102GRiAek+5MHm9l0He0jqJUx7bXeJW4EfEXKTwsAmPHzsVA44OtC/yinoH4jNT
+    JQa4uiAMAgEz6+az+RMUMEEDuq6augf1sglT2bJ6GCR9gdtmtmWqk8Gmvm6/s6EzvlqLi5
+    norwowG73K9nEkoOne94mooV67+TeOgOmcgHXLRCSs8RCKwP9KfMd6zJ9MPg
+X-ME-Proxy: <xmx:xmEMa-cSg20ieI91qU0_YkRxTJmmwNQJKC6o5Y-979S-smwAZSYvGw>
+    <xmx:xmEMa35YOazPPyEvVJxfWjpFnVckIxl25diQB5812LEB6j3w_xTMbw>
+    <xmx:xmEMa7JnjBQbJK_cWR0-17tbKFWG8r5rPOQ0U78_u2nAL5nYkDCRpA>
+    <xmx:xmEMa3xWWNBrXZHW4lWWoYjGvyUD0VOlBIk8se827rh5n5of2anQTQ>
+    <xmx:xmEMa9Xz6_-aLQcdJZkdFT0PvDazrCh9q7rfCrsbdVMrEzQIDKRgOGsz>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 12:32:53 -0500 (EST)
+From: Janne Grunau <j@jannau.net>
+Subject: [PATCH v4 0/3] net: atlantic: AQC113: Fix regression on Apple
+ silicon systems
+Date: Sun, 29 Nov 2026 18:32:46 +0100
+Message-Id: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,388 +121,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-submit-mtd-partition-publication-v1-v3-1-add0dd55fbc8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOSQ7CMAxFr4KyJhCnpbSsuAdikaQuNaKDklCBU
- O+OUzYsQbIlfw/P/yUCesIgDquX8DhRoKFnka1XwrWmv6CkmrXQShcAqpThbjuKsou1HI2PFPl
- Ajnd7I2eWegKZF7qyWOX1HgvBpNFjQ4/ly+n80Yy5oosJnTasCSitN71rU4vp25SfK563FOLgn
- 4vNCRLnP0ccIJ1tGq0sZDvA46UzdNu4oRPJ0aS/mFr9xtTMLFVVuhoVVAV8M+d5fgM4JPpuXAE
- AAA==
-X-Change-ID: 20261108-submit-mtd-partition-publication-v1-4629be94d7e6
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/53NsU7DMBCA4Vexbs4hnx0nTibeA3VwnAs1spxgm
+ 6ioyrujdgHEVNZ/+P4rFM6BC4ziCpn3UMKaYBRtI8CfXXplDDOMApRUHUnVYeKKrkaXavDo3ok
+ 0um2LjFHhEmLljCWutWCnW2XIeKPJQiNgy7yEy331cmoEnEOpa/68n3e61X9MdkKJc694GKZuM
+ FY/v7mU3MdT4gq3y66+ZZL2AVmhRDkN1s5Sk+/tH1n/kFX/gKxR4mR4mTypdvb+l3wcxxfo7tR
+ alQEAAA==
+X-Change-ID: 20261026-net-atlantic-aq113-apple-l2-filter-slots-6342515c5318
+To: Sukhdeep Singh <sukhdeeps@marvell.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Janne Grunau <j@jannau.net>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3507; i=j@jannau.net;
+ s=yk2025; h=from:subject:message-id;
+ bh=40vJI898iK2tT5Tb3AwAkpkXCYP2GjR/Vulq9ZH92ZE=;
+ b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmyexMPva+fmmFmvNj3MOn9zkmRR0LbO5oz3QV+sszwPV
+ utHaFh0lLIwiHExyIopsiRpv+xgWF2jGFP7IAxmDisTyBAGLk4BmMjXdIb/1bteM5UX2CruEfiU
+ +LlZOczg3LTGp6FSre8Lqx+dVrSczPBX0itEsdj8wvETx9xftV/w3vbstZPR9P5fLJJ5emLPnW8
+ yAAA=
+X-Developer-Key: i=j@jannau.net; a=openpgp;
+ fpr=8B336A6BE4E5695E89B8532B81E806F586338419
 
-If a flash driver is unbound during BLKPG_ADD_PARTITION, removal can
-find a new partition before its device is registered or while the ioctl
-is creating its sysfs files. An open master can also accept a new
-partition after teardown. With CONFIG_MTD_PARTITIONED_MASTER, the same
-race is possible if partition parsing fails after the master is visible.
+Hej,
 
-Allow dynamic partition updates only after registration succeeds. Use
-the master's ioctl mutex to finish any active update and close admission
-before teardown, without holding the partition-list mutex across the
-bad-block scan or add notifiers. Both native and compat BLKPG already
-hold the ioctl mutex; direct callers take it in the exported helpers.
+commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter
+slot, MAC address") broke data transmission on Apple silicon systems
+with integrated AQC113. The commit uses the queried filter caps from the
+firmware which may result in using L2 filter slots starting from
+`l2_filters_base_index`.
+hw_atl_b0_hw_packet_filter_set() is not aware of this change and enables
+/disables L2 filter slots starting from index 0. When the firmware
+reported `l2_filters_base_index` is high enough (9 on Apple systems) it
+will likely disable the L2 filter for the NIC's own MAC address
+resulting in a complete loss of data transmission.
+Another issue is that the number of available L2 filter slots might
+smaller than AQ_HW_MULTICAST_ADDRESS_MAX (32). This is the case on Apple
+systems with `l2_filter_count` == 29. To avoid -EBADRQC when L2 filters
+run out query the number of filter slots from the hardware.
 
-Virtual concat registers a master directly, without partition parsing.
-Initialize and open the update gate in the direct registration path, and
-drain updates and remove its partitions before deleting that master.
-The parsed-registration path keeps the gate closed until parsing and
-publication finish.
+The fixes in this series restores Ethernet data transmission on an Apple
+M1 Max Mac Studio and supersedes my previous "fix" in [1].
 
-plat-ram can register the same master a second time to expose the whole
-device. Keep its existing partition list and locks, and reject an
-already published partitioned master before starting error cleanup.
+Link: https://lore.kernel.org/r/20261024-net-atlantic-aq113-apple-regression-v1-1-b8305415a8b1@jannau.net [1]
 
-Fixes: 5daa7b21496a ("mtd: prepare partition add and del functions for ioctl requests")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Janne Grunau <j@jannau.net>
 ---
+Changes in v4:
+- clamp fw supplied l2_filter_count to 1 - HW_ATL2_MAC_MAX - l2_filters_base_index
+- simplified min_t to plain min()
+- fix 0 vs. 1 based indexing error in hw_atl2_hw_packet_filter_set()
+- rewritten commit messages
+- Link to v3: https://lore.kernel.org/r/20261127-net-atlantic-aq113-apple-l2-filter-slots-v3-0-b5efbc124dcc@jannau.net
+
 Changes in v3:
-- Use chrdev_lock to serialize BLKPG and direct partition updates with
-  unregister. Keep the existing partition-list lock scopes.
-- Open dynamic updates only after registration succeeds, including on
-  masters exposed before parsing. Preserve the locks on a second call.
-- Handle the virtual concat master's direct registration and teardown
-  through the shared MTD publication paths.
-- Link to v2: https://patch.msgid.link/20261120-submit-mtd-partition-publication-v1-v2-1-8098cde01961@gmail.com
+- fix off-by-one error in hw_atl2_hw_packet_filter_set()
+- ensure hw_atl2_hw_packet_filter_set programs only valid L2 filter slots
+- validate firmware provided l2_filter_count
+- swap order of changes to avoid introducing temporary issues with the
+  main fix
+- rename added hw ops function and switched return value to unsigned int
+- fix typos and rewrite commit messages
+- Link to v2: https://lore.kernel.org/r/20261108-net-atlantic-aq113-apple-l2-filter-slots-v2-0-0b988d031c78@jannau.net
 
 Changes in v2:
-- Use mutex guards to keep publication and teardown lock scopes explicit.
-- Link to v1: https://patch.msgid.link/20261108-submit-mtd-partition-publication-v1-v1-1-cbff20b1351e@gmail.com
----
- drivers/mtd/mtdchar.c   |  4 +--
- drivers/mtd/mtdcore.c   | 93 +++++++++++++++++++++++++++++++++++++++----------
- drivers/mtd/mtdcore.h   |  3 ++
- drivers/mtd/mtdpart.c   | 31 +++++++++++++++--
- include/linux/mtd/mtd.h |  6 ++++
- 5 files changed, 114 insertions(+), 23 deletions(-)
-
-diff --git a/drivers/mtd/mtdchar.c b/drivers/mtd/mtdchar.c
-index bf01e6ac7293..ec79cf68b90d 100644
---- a/drivers/mtd/mtdchar.c
-+++ b/drivers/mtd/mtdchar.c
-@@ -559,14 +559,14 @@ static int mtdchar_blkpg_ioctl(struct mtd_info *mtd,
- 		/* Sanitize user input */
- 		p.devname[BLKPG_DEVNAMELTH - 1] = '\0';
- 
--		return mtd_add_partition(mtd, p.devname, p.start, p.length);
-+		return mtd_add_partition_locked(mtd, p.devname, p.start, p.length);
- 
- 	case BLKPG_DEL_PARTITION:
- 
- 		if (p.pno < 0)
- 			return -EINVAL;
- 
--		return mtd_del_partition(mtd, p.pno);
-+		return mtd_del_partition_locked(mtd, p.pno);
- 
- 	default:
- 		return -EINVAL;
-diff --git a/drivers/mtd/mtdcore.c b/drivers/mtd/mtdcore.c
-index b170c3144ca8..db11fb05c4c4 100644
---- a/drivers/mtd/mtdcore.c
-+++ b/drivers/mtd/mtdcore.c
-@@ -692,7 +692,7 @@ static void mtd_check_of_node(struct mtd_info *mtd)
- }
- 
- /**
-- *	add_mtd_device - register an MTD device
-+ *	__add_mtd_device - register an MTD device
-  *	@mtd: pointer to new MTD device info structure
-  *
-  *	Add a device to the list of MTD devices present in the system, and
-@@ -700,7 +700,7 @@ static void mtd_check_of_node(struct mtd_info *mtd)
-  *	zero on success or non-zero on failure.
-  */
- 
--int add_mtd_device(struct mtd_info *mtd)
-+static int __add_mtd_device(struct mtd_info *mtd)
- {
- 	struct device_node *np = mtd_get_of_node(mtd);
- 	struct mtd_info *master = mtd_get_master(mtd);
-@@ -866,7 +866,7 @@ int add_mtd_device(struct mtd_info *mtd)
- }
- 
- /**
-- *	del_mtd_device - unregister an MTD device
-+ *	__del_mtd_device - unregister an MTD device
-  *	@mtd: pointer to MTD device info structure
-  *
-  *	Remove a device from the list of MTD devices present in the system,
-@@ -875,7 +875,7 @@ int add_mtd_device(struct mtd_info *mtd)
-  *	if the requested device does not appear to be present in the list.
-  */
- 
--int del_mtd_device(struct mtd_info *mtd)
-+static int __del_mtd_device(struct mtd_info *mtd)
- {
- 	int ret;
- 	struct mtd_notifier *not;
-@@ -914,10 +914,64 @@ static void mtd_set_dev_defaults(struct mtd_info *mtd)
- 	} else {
- 		pr_debug("mtd device won't show a device symlink in sysfs\n");
- 	}
-+}
-+
-+static void mtd_set_partition_updates(struct mtd_info *master, bool allowed)
-+{
-+	guard(mutex)(&master->master.chrdev_lock);
-+	master->master.partition_updates_allowed = allowed;
-+}
-+
-+static void mtd_init_partition_updates(struct mtd_info *master)
-+{
-+	if (!master->master.partitions_initialized) {
-+		INIT_LIST_HEAD(&master->partitions);
-+		mutex_init(&master->master.partitions_lock);
-+		mutex_init(&master->master.chrdev_lock);
-+		master->master.partitions_initialized = true;
-+	}
-+	mtd_set_partition_updates(master, false);
-+}
-+
-+/* A directly registered master has no partition parser to wait for. */
-+int add_mtd_device(struct mtd_info *mtd)
-+{
-+	int ret;
-+
-+	if (mtd_is_partition(mtd))
-+		return __add_mtd_device(mtd);
-+	if (device_is_registered(&mtd->dev))
-+		return -EEXIST;
-+
-+	mtd_init_partition_updates(mtd);
-+	ret = __add_mtd_device(mtd);
-+	if (!ret)
-+		mtd_set_partition_updates(mtd, true);
-+
-+	return ret;
-+}
-+
-+static int mtd_del_master(struct mtd_info *master)
-+{
-+	int ret;
-+
-+	ret = del_mtd_partitions(master);
-+	if (ret || !device_is_registered(&master->dev))
-+		return ret;
-+
-+	return __del_mtd_device(master);
-+}
-+
-+int del_mtd_device(struct mtd_info *mtd)
-+{
-+	if (mtd_is_partition(mtd))
-+		return __del_mtd_device(mtd);
-+
-+	if (!device_is_registered(&mtd->dev))
-+		return -ENODEV;
- 
--	INIT_LIST_HEAD(&mtd->partitions);
--	mutex_init(&mtd->master.partitions_lock);
--	mutex_init(&mtd->master.chrdev_lock);
-+	mtd_set_partition_updates(mtd, false);
-+	return mtd_del_master(mtd);
- }
- 
- static ssize_t mtd_otp_size(struct mtd_info *mtd, bool is_user)
-@@ -1125,14 +1179,18 @@ int mtd_device_parse_register(struct mtd_info *mtd, const char * const *types,
- {
- 	int ret, err;
- 
-+	if (IS_ENABLED(CONFIG_MTD_PARTITIONED_MASTER) && device_is_registered(&mtd->dev))
-+		return -EEXIST;
-+
- 	mtd_set_dev_defaults(mtd);
-+	mtd_init_partition_updates(mtd);
- 
- 	ret = mtd_otp_nvmem_add(mtd);
- 	if (ret)
- 		goto out;
- 
- 	if (IS_ENABLED(CONFIG_MTD_PARTITIONED_MASTER)) {
--		ret = add_mtd_device(mtd);
-+		ret = __add_mtd_device(mtd);
- 		if (ret)
- 			goto out;
- 	}
-@@ -1153,7 +1211,7 @@ int mtd_device_parse_register(struct mtd_info *mtd, const char * const *types,
- 	else if (nr_parts)
- 		ret = add_mtd_partitions(mtd, parts, nr_parts);
- 	else if (!device_is_registered(&mtd->dev))
--		ret = add_mtd_device(mtd);
-+		ret = __add_mtd_device(mtd);
- 	else
- 		ret = 0;
- 
-@@ -1180,6 +1238,7 @@ int mtd_device_parse_register(struct mtd_info *mtd, const char * const *types,
- 		register_reboot_notifier(&mtd->reboot_notifier);
- 	}
- 
-+	mtd_set_partition_updates(mtd, true);
- out:
- 	if (ret) {
- 		nvmem_unregister(mtd->otp_user_nvmem);
-@@ -1187,7 +1246,7 @@ int mtd_device_parse_register(struct mtd_info *mtd, const char * const *types,
- 	}
- 
- 	if (ret && device_is_registered(&mtd->dev)) {
--		err = del_mtd_device(mtd);
-+		err = __del_mtd_device(mtd);
- 		if (err)
- 			pr_err("Error when deleting MTD device (%d)\n", err);
- 	}
-@@ -1206,6 +1265,11 @@ int mtd_device_unregister(struct mtd_info *master)
- {
- 	int err;
- 
-+	if (!master->master.partitions_initialized)
-+		return 0;
-+
-+	mtd_set_partition_updates(master, false);
-+
- 	if (master->_reboot) {
- 		unregister_reboot_notifier(&master->reboot_notifier);
- 		memset(&master->reboot_notifier, 0, sizeof(master->reboot_notifier));
-@@ -1219,14 +1283,7 @@ int mtd_device_unregister(struct mtd_info *master)
- 		if (err)
- 			return err;
- 	}
--	err = del_mtd_partitions(master);
--	if (err)
--		return err;
--
--	if (!device_is_registered(&master->dev))
--		return 0;
--
--	return del_mtd_device(master);
-+	return mtd_del_master(master);
- }
- EXPORT_SYMBOL_GPL(mtd_device_unregister);
- 
-diff --git a/drivers/mtd/mtdcore.h b/drivers/mtd/mtdcore.h
-index b014861a06a6..caf359f8c21d 100644
---- a/drivers/mtd/mtdcore.h
-+++ b/drivers/mtd/mtdcore.h
-@@ -12,6 +12,9 @@ int __must_check add_mtd_device(struct mtd_info *mtd);
- int del_mtd_device(struct mtd_info *mtd);
- int add_mtd_partitions(struct mtd_info *, const struct mtd_partition *, int);
- int del_mtd_partitions(struct mtd_info *);
-+int mtd_add_partition_locked(struct mtd_info *parent, const char *name,
-+			     long long offset, long long length);
-+int mtd_del_partition_locked(struct mtd_info *mtd, int partno);
- void release_mtd_partition(struct mtd_info *mtd);
- 
- struct mtd_partitions;
-diff --git a/drivers/mtd/mtdpart.c b/drivers/mtd/mtdpart.c
-index ddded0dbe77e..3810740f783c 100644
---- a/drivers/mtd/mtdpart.c
-+++ b/drivers/mtd/mtdpart.c
-@@ -246,8 +246,8 @@ static int mtd_add_partition_attrs(struct mtd_info *new)
- 	return ret;
- }
- 
--int mtd_add_partition(struct mtd_info *parent, const char *name,
--		      long long offset, long long length)
-+int mtd_add_partition_locked(struct mtd_info *parent, const char *name,
-+			     long long offset, long long length)
- {
- 	struct mtd_info *master = mtd_get_master(parent);
- 	u64 parent_size = mtd_is_partition(parent) ?
-@@ -256,6 +256,10 @@ int mtd_add_partition(struct mtd_info *parent, const char *name,
- 	struct mtd_info *child;
- 	int ret = 0;
- 
-+	lockdep_assert_held(&master->master.chrdev_lock);
-+	if (!master->master.partition_updates_allowed)
-+		return -ENODEV;
-+
- 	/* the direct offset is expected */
- 	if (offset == MTDPART_OFS_APPEND ||
- 	    offset == MTDPART_OFS_NXTBLK ||
-@@ -303,6 +307,15 @@ int mtd_add_partition(struct mtd_info *parent, const char *name,
- 
- 	return ret;
- }
-+
-+int mtd_add_partition(struct mtd_info *parent, const char *name,
-+		      long long offset, long long length)
-+{
-+	struct mtd_info *master = mtd_get_master(parent);
-+
-+	guard(mutex)(&master->master.chrdev_lock);
-+	return mtd_add_partition_locked(parent, name, offset, length);
-+}
- EXPORT_SYMBOL_GPL(mtd_add_partition);
- 
- /**
-@@ -374,11 +387,15 @@ int del_mtd_partitions(struct mtd_info *mtd)
- 	return ret;
- }
- 
--int mtd_del_partition(struct mtd_info *mtd, int partno)
-+int mtd_del_partition_locked(struct mtd_info *mtd, int partno)
- {
- 	struct mtd_info *child, *master = mtd_get_master(mtd);
- 	int ret = -EINVAL;
- 
-+	lockdep_assert_held(&master->master.chrdev_lock);
-+	if (!master->master.partition_updates_allowed)
-+		return -ENODEV;
-+
- 	mutex_lock(&master->master.partitions_lock);
- 	list_for_each_entry(child, &mtd->partitions, part.node) {
- 		if (child->index == partno) {
-@@ -390,6 +407,14 @@ int mtd_del_partition(struct mtd_info *mtd, int partno)
- 
- 	return ret;
- }
-+
-+int mtd_del_partition(struct mtd_info *mtd, int partno)
-+{
-+	struct mtd_info *master = mtd_get_master(mtd);
-+
-+	guard(mutex)(&master->master.chrdev_lock);
-+	return mtd_del_partition_locked(mtd, partno);
-+}
- EXPORT_SYMBOL_GPL(mtd_del_partition);
- 
- /*
-diff --git a/include/linux/mtd/mtd.h b/include/linux/mtd/mtd.h
-index 8d10d9d2e830..29ea70e76de0 100644
---- a/include/linux/mtd/mtd.h
-+++ b/include/linux/mtd/mtd.h
-@@ -223,7 +223,11 @@ struct mtd_part {
-  * @partitions_lock: lock protecting accesses to the partition list. Protects
-  *		     not only the master partition list, but also all
-  *		     sub-partitions.
-+ * @chrdev_lock: serializes character-device ioctls and dynamic partition updates
-  * @suspended: set to 1 when the device is suspended, 0 otherwise
-+ * @partitions_initialized: the partition list and its locks have been initialized
-+ * @partition_updates_allowed: dynamic updates are allowed after registration;
-+ *			       protected by chrdev_lock
-  *
-  * This struct is embedded in mtd_info and contains master-specific
-  * properties/fields. The master is the root MTD device from the MTD partition
-@@ -233,6 +237,8 @@ struct mtd_master {
- 	struct mutex partitions_lock;
- 	struct mutex chrdev_lock;
- 	unsigned int suspended : 1;
-+	bool partitions_initialized;
-+	bool partition_updates_allowed;
- };
- 
- struct mtd_info {
+- Leave atl_b0 as is and copy hw_atl_b0_hw_packet_filter_set to hw_atl2
+  to adapt it
+- Enable L2 filters for multicast addresses correctly
+- Query the number of available L2 filter slots from HW to avoid
+  -EBADRQC if it exceeds `l2_filter_count - 1` and use promiscuous mode
+  instead in aq_nic_set_multicast_list()
+- Link to v1: https://lore.kernel.org/r/20261026-net-atlantic-aq113-apple-l2-filter-slots-v1-0-d72e99b69583@jannau.net
 
 ---
-base-commit: 14b6830335eb6d70dec7a235094d66c22d38eb07
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git mtd/fixes
-change-id: 20261108-submit-mtd-partition-publication-v1-4629be94d7e6
+Janne Grunau (3):
+      net: atlantic: AQC113: Clamp L2 filter count to [1, 38]
+      net: atlantic: AQC113: Limit multicast filters to available slots
+      net: atlantic: AQC113: Fix hw_atl2_hw_packet_filter_set for L2 filter base index > 0
+
+ drivers/net/ethernet/aquantia/atlantic/aq_hw.h     |  2 +
+ drivers/net/ethernet/aquantia/atlantic/aq_nic.c    |  9 +++--
+ .../ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c  |  7 ++++
+ .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c  | 11 ++++-
+ .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h  |  3 --
+ .../ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c   | 47 +++++++++++++++++++++-
+ .../aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c   |  4 +-
+ 7 files changed, 72 insertions(+), 11 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261026-net-atlantic-aq113-apple-l2-filter-slots-6342515c5318
 
 Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+-- 
+Janne Grunau <j@jannau.net>
 
