@@ -1,100 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795970291;
-	b=3dWr1tK+oc3o3KwVE9CfvRNlUOUKWFQWpYOdf3Nl47dh5Le+N/7byBdEzyQm5QDV8Sw1
-	 O6BGu+c4RFwNLfVKN4gN0cZdXLMfdRcRhlmca6lobJqRrymfvzCUMJWAUGafEwlS33Lvn
-	 BAuqOYmLUdrmZXbJbL0lh9y5zy9MvkeRUCrvrpFBTMryjOot4yJBM6IeYTtxxDnnIj8O0
-	 gFWweD5PXz6kGhAsZ1cb7FmfTcjQpTpM1cwxKIFltkqG79tA9I+YWkmlwnWv3cmNPyu48
-	 vTnt1sUciNS00GCingQTzGuyjoI20rE64X13g/q+tbWKNSlLFtzyCRyjG88kv3AUW5Q==
+	t=1795970548;
+	b=rgZTjQz/aZhKi+9TV8KtJf9eHA2KAyMIvcg5yYwNZcUKhTS8l5j2OwHshu6w7WKshr7Y
+	 8pJDAQD7Elg2iVobknLzR/U0lgtQ2fuNRmzDYsKpvBBzCwyKs/aFTOkO0n/fZPiCRxyVw
+	 jlkTOAyU29q6yq3rgaWUg62sIRDMzHTF9NvMYFAfD1RDP+/qhB7dyQtmD/ttibpKZCSrQ
+	 NiPHgoG8xyBtL9z/khetv6rjhrLANw8rwW++juq28CWrLnx1R76CCIAu+5t15GIESy+gz
+	 kv7zz0xnT3PU0u/DVAwxW1j6Zrpyz49nB3WQpqXl8ErFnjH5EQ6m/YjthRJAwwzVHOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795970291;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=VSpo/LkAQ/H+wVvjPeUMXkIh2ARkcjT4tlKUYf6VrL8=;
-	b=wdfeRjswOttw6i7VkjxVPpYxSb0BSSemixqP0Wrhr+XEFX0nHyp/gPUlj4qak0dWgQte
-	 Z3qXBIURnIvxRz6h/1NyMypdnvaVeQ4PcUob4yp6sKzTyY1so4kPy4EMyKTPE+YmAMa4G
-	 ZOrpXjgagz8KkeLLMj0fz5eQFKZ8YvnsPAYa+JVFUvbtLJz/CJ2jSoXt2o9U7QlHYfp0v
-	 7+2vd0wtEYDBUeiy3zqvypBFi0VmcWO6qmOuB6iCwly/PAE2KHVjzuo8Bt2ZuJEegfoj2
-	 38L8K0ctPM31TDWqXm9e6rp5CsuR03uFITW9HYr6djXFl0lbPrKmFZIVC8Jc/H240UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795970548;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=8b6CeBG+LhAq9+RVoIYphAyGlJ8F9NUMWy4ZeOF5f9s=;
+	b=St7sXHHmbqdYrlgYnV3kCFuBjAaRcvP/DfRNJgD2OrpEfcdG4v0Fi8JYIgBgugFGxFc+
+	 3JV+dPH8CuLsIhbiz8HiurlHxtWUAhyXrKAdKFkKCwJDKlh8txNVDgEOTASYWqERfALx/
+	 BS5DoIzap5wmtZnF0qZerGHkG8rrTCUrQAzZ8PUqPlhr6w8LOX8EK/YItrBnIPkGhZRq/
+	 +gu2vofO4ky8WktqSQdQoJlh8lhS8CFqCsx+zdx6m0wTJATdA2B1oH3btG2ghIycRLOIY
+	 ARsmAac4fi014l3FLrQvyiBiODLC9NgEcFS45IupkcbQse/Ctl9Af9cLsCndWbTjG4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IhMXdH2z;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pxGAcs4Q;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003F1606A32A
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 16:38:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 003F1606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBDD2606A31C;
+	Sun, 29 Nov 2026 16:42:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBDD2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IhMXdH2z
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so78898225e9.3
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 08:38:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795970289; x=1796575089; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VSpo/LkAQ/H+wVvjPeUMXkIh2ARkcjT4tlKUYf6VrL8=;
-        b=IhMXdH2zmgDCASadZpBtwJnYyhuG8X2dPU/oxhX2YwZTjIaWEc7ORzWv4G5inZ6s5x
-         y2wmqWCUH04EKxNVl5L12n/AAh39J5bvUpiivjhfgdEOAdhuAz3iwnc1MKwRBTgVEy7Z
-         O+JPpsziiPPMGZu+tg9nIvqss7aC5lki+wO0ZuVrjo5PwHlFJ7JOhA+2lasgHzZrL9Ac
-         Sncm7383squ1b+Y2r0JDNxinZasdK8rKY24asjQ/E7fAvD890tlz49Co90H9yakSMK9h
-         us2a+/vrxmRpH+MCFUrrAc9cVUpU0kn56QuPvKs/vGBx9939ARG5/rBV9ZaPZrfhpxk7
-         euig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795970289; x=1796575089;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VSpo/LkAQ/H+wVvjPeUMXkIh2ARkcjT4tlKUYf6VrL8=;
-        b=RryDOGo1I4RS+f4b4GjzrJp3aQ1hyWVX/hIy4tMFcjB/mK3ivbzteIsNe3dZfx9Gcb
-         TAtB0vvkp9/PNCJ2Tt3oHIVt4pYSEt6l5qWfjx6X65U8YP+HITTw+5ocfzAy1sT1eDzL
-         1MlloFqJrVGSqcAdDUrIF/10yHaiW0L+W+GJdiJ8TE23qeQFhoOsuEW1+E3sxx71D+LZ
-         tXZmC7nAXhsdOSIhpuyaqXUgAmMJ8myMVrbhCl0RWUzvOF22Y9FXZg8IX+wfBsQTplYG
-         ZaJ14eav8UGobOAOHCv0UN4nsRSvj1WCfe1R+HMDNFEUgQzb/mu36pWjsk0zvvCpmhdw
-         tu9Q==
-X-Forwarded-Encrypted: i=1; AL+hErHvZ79I4zfBfuQwjAClUBNKn2kg+MFhSqxneGOr2F15dL8umTG4anQv7VXHMDYzH2qLmBkta38=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/aIbbN/INPKHmr4rjI+gxQhYIVCaK+5coPTLjugsWS4gSezc2
-	dYYINVlro7YE8ju2gcXbMKzJbTARzanuq/1MyWz9yfVrk9fA9zlio/d8
-X-Gm-Gg: AZFdTZcmjxJjvzDfcSta3n9kVLKjU3/jGXxV4fkU/f4VqYmrME5LZNeR29zsRIcz1um
-	OdDfVNyK5gkEfIKQo1RUvhAIO1FDa5Fm4D2Mv9aQUJxxN2QDnXT0rBQ/siG5Ir2htAnMCGqcnln
-	8G1rS/6dA/oID+LqC3QWs6rPbQgyH1SJ3qa4QTIeV6xbTZBnRO/T18Qc7ubk+Es/NgcUiLIwVti
-	nw0buXH8WuEwKoiPKwf3Byo6M4pcga8APRHu15t/UdTm4vKxggMiItzBWkzDniv+qNtkQaOBSUH
-	R128IWCVxkcByJgL7PSEe5eGU6m9oS5KooSSQKDzuExAcom86v/jZRFScw8m/BH/kAi6LzMZpQx
-	P2QEvxNTjorRDdiM59Tqemtwwx1aAa+aNWA9c0qR9kbjzkorPfd2VwMZKJkO0DHT7iCQi4T1bpD
-	3xU5Y+W5hyWh99YJzPa4+tiu9ZfFcT8IK2tL48gDwFWTKInr1Y7MLtxQZ4NDClwpMtUFRdiKLaP
-	Bgn8YNSsPiWHofZfe0y24lfdKWVH9I/2VgJMKrNh3vK4DV/ck4t3MPTBF5JWlt0Vo+TDxOY6M28
-	97YNLVgPNpet3VZhr5SdNYAKj3DwqTGid2n7BoKHEQ==
-X-Received: by 2002:a05:600c:6298:b0:4bb:6375:aa41 with SMTP id 5b1f17b1804b1-4bb88934652mr599783345e9.27.1795970289183;
-        Sun, 29 Nov 2026 08:38:09 -0800 (PST)
-Received: from localhost.localdomain ([104.28.179.233])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865a2sm900861855e9.3.2026.11.29.08.38.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 08:38:08 -0800 (PST)
-From: Eli Gavril <eli.gavril@gmail.com>
-To: Niko Mauno <niko.mauno@vaisala.com>
-Cc: gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	michal.simek@amd.com,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	jakub.turek@elsta.tech,
-	andriy.shevchenko@linux.intel.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] serial: xilinx_uartps: fix oops when disabling RS-485
-Date: Sun, 29 Nov 2026 18:37:58 +0200
-Message-ID: <20261129163758.146604-1-eli.gavril@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261113145000.17691-1-niko.mauno@vaisala.com>
-References: <20261113145000.17691-1-niko.mauno@vaisala.com>
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=pxGAcs4Q
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=8b6CeBG+LhAq9+RVoIYphAyGlJ8F9NUMWy4ZeOF5f9s=; b=pxGAcs4QromTjS9b4YT5Z6p1Z/
+	hnDITyf+7Ytx6Kk60/FQVIaY+3r7v/2Bt8zlUog/QAocqmd85JSxUFp3l7FUPmIPlWwCahqqxNMuB
+	VJ+kLjr8x5AuJaI7XSyzyqVaUeeiKtr+1dVvW2th/hWRv+K3ASKqXVuSGKu3h5ASIg09t2wERWBe8
+	ikqDnGkyvveg8JFg7H2J58Kn81jSwwCTbObVnKl9epOFuSxbRMk7Shnd+0D2kCjndG8Cxl0XQpVZR
+	HllGyu70piGaUI3dNiyIza/5u5WGToOIbG2zsF2POOAYae0AK72WVESHf1eUBnF6dQgnI87QypuCy
+	s2GbE4IQ==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: lee@kernel.org, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Thomas Abraham <thomas.ab@samsung.com>,
+ Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Lee Jones <lee@kernel.org>
+Cc: stable@vger.kernel.org
+Subject:
+ Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before registering
+ notifier
+Date: Sun, 29 Nov 2026 17:42:17 +0100
+Message-ID: <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
+In-Reply-To: <20261127192620.3443537-6-lee@kernel.org>
+References:
+ <20261127192620.3443537-1-lee@kernel.org>
+ <20261127192620.3443537-6-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,11 +69,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Hit the same oops on a Zynq UltraScale+ RFSoC (XCZU47DR, arm64) when
-minicom opened a uartps port. With this patch on 6.18, disabling,
-enabling and disabling RS-485 again with TIOCSRS485 on ttyPS1 runs
-without an oops.
+Am Freitag, 27. November 2026, 20:25:29 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Lee Jones:
+> rockchip_clk_register_cpuclk() registers cpuclk->clk_nb before
+> allocating cpuclk->rate_table, and on clk_register() failure frees
+> cpuclk->rate_table before unregistering the notifier.  A concurrent
+> parent rate change can therefore observe a NULL rate_table while
+> rate_count is already non-zero, or dereference the freed rate_table
+> before clk_notifier_unregister() completes.
+>=20
+> Allocate and populate cpuclk->rate_table before calling
+> clk_notifier_register(), and reverse the error-path teardown so the
+> notifier is unregistered before cpuclk->rate_table is freed.
+>=20
+> Fixes: f6fba5f6967d ("clk: rockchip: add new clock-type for the cpuclk")
+> Closes: https://sashiko.dev/#/bug/linux-c0f18cf6-69e2-4cc3-8b2b-7b25245cc=
+d06
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/clk/rockchip/clk-cpu.c | 26 +++++++++++++-------------
+>  1 file changed, 13 insertions(+), 13 deletions(-)
+>=20
+> diff --git a/drivers/clk/rockchip/clk-cpu.c b/drivers/clk/rockchip/clk-cp=
+u.c
+> index eb6b8b878e4d..27d5b6f6987d 100644
+> --- a/drivers/clk/rockchip/clk-cpu.c
+> +++ b/drivers/clk/rockchip/clk-cpu.c
+> @@ -360,36 +360,36 @@ struct clk *rockchip_clk_register_cpuclk(const char=
+ *name,
+>  		goto free_alt_parent;
+>  	}
+> =20
+> -	ret =3D clk_notifier_register(clk, &cpuclk->clk_nb);
+> -	if (ret) {
+> -		pr_err("%s: failed to register clock notifier for %s\n",
+> -				__func__, name);
+> -		goto free_alt_parent;
+> -	}
+> -
+>  	if (nrates > 0) {
+> -		cpuclk->rate_count =3D nrates;
+>  		cpuclk->rate_table =3D kmemdup_array(rates, nrates, sizeof(*rates),
+>  						   GFP_KERNEL);
+>  		if (!cpuclk->rate_table) {
+>  			ret =3D -ENOMEM;
+> -			goto unregister_notifier;
+> +			goto free_alt_parent;
+>  		}
+> +		cpuclk->rate_count =3D nrates;
+> +	}
+> +
+> +	ret =3D clk_notifier_register(clk, &cpuclk->clk_nb);
+> +	if (ret) {
+> +		pr_err("%s: failed to register clock notifier for %s\n",
+> +		       __func__, name);
+> +		goto free_rate_table;
+>  	}
+> =20
+>  	cclk =3D clk_register(NULL, &cpuclk->hw);
+>  	if (IS_ERR(cclk)) {
+> -		pr_err("%s: could not register cpuclk %s\n", __func__,	name);
+> +		pr_err("%s: could not register cpuclk %s\n", __func__, name);
+>  		ret =3D PTR_ERR(cclk);
+> -		goto free_rate_table;
+> +		goto unregister_notifier;
+>  	}
+> =20
+>  	return cclk;
 
-Tested-by: Eli Gavril <eli.gavril@gmail.com>
+nothing against this patch, but it's interesting that sashiko did not
+notice that rockchip_clk_register_cpuclk_multi_pll() has a similar
+pattern?
+
+(notifier before ratet-table and rate-count before kmemdup)
+
+
+Heiko
+
+
