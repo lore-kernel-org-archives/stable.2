@@ -1,151 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.77.139
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795989823;
-	b=E+dE2wPtsd7PvEQIgsQvF++VhMxfNRwle2qs8YaaWrfcB/gZVISBvJb8kuevuCozFYyE
-	 rx3eA9BL3sB7oSjJFDkvL1Yb1TBw849uwneC+wZA7UCx1T4po9gljdcvUzpIa5Pm1DtTt
-	 mdmSLlYe9NbA27uph+Lrva8Qtgu5+9yzFm+92gSNmTX6dMZytz6IjEgYn49TimJcWO5XS
-	 jnVoekHER5QhCJuW3EAym2ej8LNPU++eYbSZglJq+/6LZsB8jExWpJzfqvt2zpBsTPOcG
-	 BQjFIDtMf5Z4CWKqawsPuA5FmhuGTTrdNy7Ea+rXWAZvfrpLSR3XG4nZQmYmRGUnUpg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795989823;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RGSdFS4DbakOU1kQmqv+727r1gezHuO63h4jyu+xwno=;
-	b=RMCiB+DRZaCTpHUjf+9G/oVzvdx0IT9vJTiGnR+bdePtFKyVU04n0csRlz86C18RUlL1
-	 atxQZxwic2F5OKQ81g48Ltcd+gTckkEuHxWfm2KFaDFvWPk7LtkbEbD+rrwQgeaRJaIiT
-	 +leG9vblxQi1wMzWndrqVLH4ke2dguGM0y1ZwVWf+7HyoZjX0m/rloLtWfEI56t3OYF+v
-	 VdGNuEbW+fegkstbfZ41a9p0wFonqpGO6P5LYqV/5EsQ2NhlGoyAQCizRilDjh6otEG5v
-	 ABEM7Rby96sQxTl8Um0mFQj39iWKLMNtyytZlSl8mfYGqBcjTMylzdOSRknOdW85xPA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tritechsolutions.se;
-	spf=pass smtp.mailfrom=tritechsolutions.se;
-	dkim=pass header.d=tritechsolutions.se header.i=@tritechsolutions.se header.a=rsa-sha256 header.s=selector1 header.b=iH9UosGk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.77.139
-Received: from MM0P280CU010.outbound.protection.outlook.com (mail-swedensouthazon11022139.outbound.protection.outlook.com [52.101.77.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795989992;
+	b=s5s3lZkgkRnDz02+f8BjmUA5Pwma5iUmBKaWfNmfAAKwY2Yf8auVj3UVfETlBXs3lqFr
+	 HW1W445t2747aS8W+ETDXxOttnlkQsoVkHw5YUaNz+BluJwtaQCFEOsRbDyYpQTDllVhz
+	 +Ppb7rk5G6D3ujLa1gG4Pp9IVQN/MJYaJ+gyS6AKgTET+fL8RXRMA5WkjJM/IjRkdg0Z2
+	 uBEQ94kxgZ74SpxQaTKZAd0rl7J17kdSkY3BqGsmEjV1FaaCUOB1cNNfF/4LcNChTTNfg
+	 uRTbIFR8RUzPEON5vFKqWJndbnRQczaAl8obx9K9OvTH7I8/TIYqOl9FtR2pQnM9OcA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795989992;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=QY7wrP+yk9/zMNH1BB+A9OoA5tnhusKVXWW5+sSQX4E=;
+	b=f3UmLeVrsqN5It4zFtw7v/6LBbsqIvizI2dX/TapOWB7Hb+jl6qw+QylUSBLWeIfg7V/
+	 jJQOnXQ3CHZO9EMKr3AmQVJZW+gzlmrOSVMRs7TTuMx5iN9wIx6tioz1o5yAsK5GLdTJ1
+	 4gHPk5rZ9pwHwUgAzHbdQY9PYiG2eEFzLziW2kIhMe/Ii7BPh4F8dn/0NzMS7h8Qo4u/d
+	 Xc+DIrOH0ncoajNcBCA2fe8+3J/ySQuZgx8+M0B2R5TKWARDQZ0kbbEQoL4Z2fBlj8xvV
+	 gp/uqd+8hz279lTsqgMQSktNtXdV2yjYamy5onohMQcMnLvsgfoYS+lUJhFwUv2E9ug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAaKyeUP;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456EA606A31C;
-	Sun, 29 Nov 2026 22:03:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 456EA606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tritechsolutions.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tritechsolutions.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95006606A31C
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 22:06:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95006606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tritechsolutions.se header.i=@tritechsolutions.se header.a=rsa-sha256 header.s=selector1 header.b=iH9UosGk
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eLUt1AMXzgjkmWNEa2KyyFdhIhGmU5NpPnIySMf1Gsd4JsSwHbgZeTNwsOiQiV7iT1TYZsYV3LxmxhZTomuz4WguYAZUH2F4tll9oxTzQpMfcQf6iEfrN6J2PnmHtshPz9gYCXboirsCvTIyiNqojGe3hM5i3FgzRrixJI9r4+HT1aV6dLUeUHkYxXkEqX8rzKK/GeFx2tzvLze5vicZF4AeYE4kLRILbSYGDDSVquR8pxA21/gr6Zud2Bg/9lphx0IpmYn5Lgmf7WZJlIjQ9hvKO5aPfoBeiebpRfmW7owJC7c/DSMlbkzw6Xbjyis7uuNGftyvl/UdAiGu4dsYlw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RGSdFS4DbakOU1kQmqv+727r1gezHuO63h4jyu+xwno=;
- b=BjkQ/waesF1jjbMt0+r+mK32d03OqWenZlc5C5hb95d9iRi8qfQfLMu6tfQonhmT6YUaA17vmIWDRMU1R1em9OzkdoHzBrUzxNZagEY0gbGOKw1lEHK4T2o6q4WhOlsF6QrIYEzC/0UV/SyCURBBphq///VYkdJrlTa4Fbr1ctaPDIQh2VqJEVDr0RHAn95zhYVo9+oS0lnJbZK/NkYVw+8ujr6Nso9AY2CzkKUHK0mqonFZAR4PHFWm78/PWVq0Izfn/apiZGbW2hrlRFukHqluXgDK1yZZ4ExvObbo7t/DVMVu1rnm6fbsIcNk6y3Dk3oKZupt0JAdRZbgcUq1zQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=tritechsolutions.se; dmarc=pass action=none
- header.from=tritechsolutions.se; dkim=pass header.d=tritechsolutions.se;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tritechsolutions.se;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RGSdFS4DbakOU1kQmqv+727r1gezHuO63h4jyu+xwno=;
- b=iH9UosGkvbbV7VUa0lgHlXsYq0G1ey3AfJPBfVc+z+IW7kSGZFFruyoEKNC17/PZRbMuOyrwBxBIFAUCbmjYa+woThpYPzIs575dxeV4C5BxRvQfGooKQ1yD3IbYDlHLPla8SU6x2RywYIlcUJ7bLT74ftyebLiFYbEIfg9QKnLVx3PUA3zxydCdwPQ8/vyQiXgkM6phrhijhGn1hNmKUPIYSBpD8hrpqElhehatrHhfkW1WHP62323u0kFDfrgU4x+U2QyKvr2/TKgLoBWDjgB9i2cG4gnBKwVpVnZHjhEHi7OeQelGDzQDUfeK6Dw+H7fFMIVWS2Npgln4uJhQzQ==
-Received: from MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM (2603:10a6:190:100::9)
- by GVZP280MB1971.SWEP280.PROD.OUTLOOK.COM (2603:10a6:150:23a::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.14; Sun, 29 Nov
- 2026 22:03:37 +0000
-Received: from MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM
- ([fe80::5d03:b37f:107f:8f3e]) by MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM
- ([fe80::5d03:b37f:107f:8f3e%3]) with mapi id 15.21.0639.011; Sun, 29 Nov 2026
- 22:03:37 +0000
-From: "Wiholm Willie, Tritech Solutions AB"
-	<willie.wiholm@tritechsolutions.se>
-To: Andrew Lunn <andrew@lunn.ch>
-CC: Heiner Kallweit <hkallweit1@gmail.com>, Russell King
-	<linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Thomas Haemmerle <thomas.haemmerle@wolfvision.net>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH RFC net 1/2] net: phy: dp83867: set INT_OE when enabling
- Wake-on-LAN
-Thread-Topic: [PATCH RFC net 1/2] net: phy: dp83867: set INT_OE when enabling
- Wake-on-LAN
-Thread-Index: AQHdfp9v1NYBF7P0JkGnB0vbhGeXcLdCROCAgANT5ms=
-Date: Sun, 29 Nov 2026 22:03:37 +0000
-Message-ID:
- <MM0SPR01MB62788E40E924E4B7BF92EFF76F94F2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
-References: <20261127-wol-net-v1-0-769a2aff91df@tritechsolutions.se>
- <20261127-wol-net-v1-1-769a2aff91df@tritechsolutions.se>
- <8abecae4-8a6d-4608-bf97-45423d69541c@lunn.ch>
-In-Reply-To: <8abecae4-8a6d-4608-bf97-45423d69541c@lunn.ch>
-Accept-Language: sv-SE, en-US
-Content-Language: sv-SE
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=tritechsolutions.se;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MM0SPR01MB62788:EE_|GVZP280MB1971:EE_
-x-ms-office365-filtering-correlation-id: aaaf5cc1-6567-498e-0b96-08df4e649e7f
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|376014|1800799024|7416014|23010399003|366016|22082099003|6133799003|18002099003|56012099006|4143699003|10067099003|11063799006|261102123227099003|261021121427099003|261022115727099003|38070700021;
-x-microsoft-antispam-message-info:
- +feAcdEiHBL5owcqSixYVupQqk+kPxQKGIxglg5VVM1UBb+2jCqyTOhHKbX610jJzZQW80X34YCsH1qKO1O8wUEBIFuXDrRe6FQgsj5CTsRUEnDKoYAxdkn6j4dsQj/FqohWXyxYaX8acflwz48LFWAWi9uQQDTV5UobCiAyS9odrfHB4uVzEqtvOpwqI4g013P00PMTjhkWx6+8giR2siJPZZcFrKyk39m94BkZToPkvk61W6OS3P0tuWNwrDIXvll17uZJckr+WyXu3r96cYtQuB4dTKuBTKffWvCI+rnoyhs06Wdd/CqYdVf+CgOywcCBrjix2jSCoUmE7uN4BcQPvcFFiGmNGBwhXwZPH6d5UYQ0bc/F9qFQfxPr2MtjIR07kBjUUESqdtujYkNqoygiOJlSlHonLjJoQ042AT3zl8zRbxfxColrz0+Y5LvfnYFoebPumKHcazc3dtttj8328KJi4kUuhlwj+vXtoxZfP0EW9xH7QMwNLhAMUERNxQnFcJ83u9hVlnDpEZNB/WyNPnaVe/pI77Cgnq4JnDs1IrzmV/EDwAdr9K8ccoovDrnYBkhKUYqaGZY7n+c/p9Wufxw78QjRBN6ucArLlc7/NtJoTVD6elXOe+Su8QhJYWHqhcN+C8bZKpk5aJfdNtyszL9Whii+yUjH+CC0fL/wy5YrWWZ6TEgSwBdJBc11qLzvZpIBahBKzNssedAem8T/vlC83ABoHCBMStp3NBo=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(23010399003)(366016)(22082099003)(6133799003)(18002099003)(56012099006)(4143699003)(10067099003)(11063799006)(261102123227099003)(261021121427099003)(261022115727099003)(38070700021);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?bV7nAbMJmmI6M8tovhvWX5yRl0kEOvOFLksflsYpIYCrjo9dQ0a2JwXyc6?=
- =?iso-8859-1?Q?UdHjowDfsNlQlWYuJJSbtlcOl5Td5X4E7RMqjVtIXhH5wqG4Gr7fgdS0+l?=
- =?iso-8859-1?Q?f+IDxo1pxvhYZvR9uqBaig69S8WVVKkRCchnAN5Cp+h6a7JNk7BAdozAYQ?=
- =?iso-8859-1?Q?yR+DwqP97wjibN/ea7Uf4jC5GwghDAW8VW+vnwWukBidHtPnfpxio/LEs1?=
- =?iso-8859-1?Q?+A1xRS+ewzzjamGZbrWz/ORVMQiXWGGf3+bFJpF52bF1SVd1GLpIxsikXl?=
- =?iso-8859-1?Q?rN+leaG5F+ulu3Fnh18+X644ThMBsIUheiE19mamfywNdD0yt75iWKoEPB?=
- =?iso-8859-1?Q?f1fvN3/bN6ffOOcVI1xI5cbHYn9G2Foh+KrT6YU/yZP/dxyDqZBZ13SurI?=
- =?iso-8859-1?Q?mg2yfgBHv5OTflY+BzJk30GAZVCwxSPejLsLxaNuEcLZnFUmJlV7GxQki1?=
- =?iso-8859-1?Q?42VDAs0NkMhMXVEyx6clF1vnOJEqv6V4gqqpSshmtri+HhIt/5WO5ZMxE8?=
- =?iso-8859-1?Q?eudfRWGEKulpR+vKDjvoxV24wGgb/qPQr4XPmuiOQqJRQ+hBRih2vAIxBw?=
- =?iso-8859-1?Q?Ove6QDJA+WJsNv2BzjpB5Kf+sRRVWuKTrpi1/JGKZyZoe2bwUptl+DIaNs?=
- =?iso-8859-1?Q?FZNEkFDnX3DBHYD4zSBLRT7PXXXj5iDpomyggal5eLY/OFtR4ejbhEngZj?=
- =?iso-8859-1?Q?uGOJGaPKwBopkg3kILf9tK4rYpR2Ct3gKmcTIxxbIGSMQHmuuIVMzfZRiv?=
- =?iso-8859-1?Q?xk3NDTAFicAYmIPTPJvW5Eax1h4qySeUlDRzholZE+OXRDcAigjK7by2k+?=
- =?iso-8859-1?Q?xc4/CjBVmjOorKGcPtzt390tvkWOpJ5+WgTXovkdHjJq/bsxkeEgNB4o7D?=
- =?iso-8859-1?Q?eo4mEx75MkkHhZ3teOJyVhKv4kAk6BVC8R3SqIQEflkYTMHovIt7BlddWO?=
- =?iso-8859-1?Q?k9/VR4f+lSg1phuWuHafOnLPdnxPbiB4+HZYiNPjOwh5hdDOhuT0DvcAdT?=
- =?iso-8859-1?Q?ME5IanLlFLVWh99nDnvq8U9onUTwgdUBGwyjmieIbiP3nWnTlgxCidU44Z?=
- =?iso-8859-1?Q?m9g8IuACAUjUa0NGC3iiYzb4uzmBFcyDX/JNqwsMFUnmWxX+ohJmxtTKgf?=
- =?iso-8859-1?Q?g4ZpssRvW8hmyR5JquP6eaGj1dSysMCObguYxnogrMYJHsC+P2GaQPsgg2?=
- =?iso-8859-1?Q?iDQnji7pgFGRosxaWmT2gie50h0kFkWbKYDQehOH8D/idUYPZtvY/EmV6y?=
- =?iso-8859-1?Q?IEd+hU0pOSpRtNUn7aNwfxc6AC6gEnT92M949ke1GcFFbg50tM9Q9VJpRf?=
- =?iso-8859-1?Q?4Xg2m7rHvPFq97zwN2n45SNvQS2FxPRxEWPlMxdGUUSzYWsBR5W0XzaokN?=
- =?iso-8859-1?Q?/CqGhqrAuLjkLDAHsRB23X32nWtU1sjRUqv1Tu8xIzfdpUjfS9fPmmQiPE?=
- =?iso-8859-1?Q?5vmXlhzzExQprKurhGPu5m4XfPjiuSfo3ldC9wudLhElnJhfd8JGbfnHJe?=
- =?iso-8859-1?Q?Iq7dWmYBehYGMlmAa1P8PvRCTm682TAQFffRfievJ5iauSNpsaOvOtOL78?=
- =?iso-8859-1?Q?LB0xoTjxDps+7Ucw2aPNu+nkjT8ySGb/6cjhgdLFrjGNpiUFz8pRZiG1kD?=
- =?iso-8859-1?Q?vsU4me6W2jUVIcPnjI2tFlrxEtQ5sH/IrLJ5JSnaNf8OMtbCKJkc7vHFKl?=
- =?iso-8859-1?Q?6Gsx5y5VHXS/+TOWjWPlk5VHwOzBl6TGyAnPu5KWxNPS5VvjYPXtDh/iZQ?=
- =?iso-8859-1?Q?CTdZK25Nn4Q3L1QCbBFWpl7PpryHG19/MrTDloMsLYLy91meafyWgtgiNh?=
- =?iso-8859-1?Q?ItW8y8Ze05Z7+wgeS2oJ2BJvaqDoxKI=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qAaKyeUP
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-86156cf8a7eso7640910a34.1
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 14:06:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795989990; x=1796594790; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=QY7wrP+yk9/zMNH1BB+A9OoA5tnhusKVXWW5+sSQX4E=;
+        b=qAaKyeUP9LF5ENC6DtUeLVlxLMso+S8ZcV0uT14wVNwkDzjBQXsd1tJKwiGe1mMsfX
+         yvdzf2TvxcTsB/5nmKQ74/w3mSKMeBQMWjd8Vb4XU7YCKSunlFyggtyxldo1euFSqoa2
+         wjaiCpksed7slppsvjUXxscjMQzlOVKgvdAnqzpFidjkUzY6sBFORS8KvDF9VaEIlU/i
+         Pdn5eby2aXH8xEpN6mNX2kJaMyElPzwwx5hx0Ncc7hbMgLQTVEIEzpsOJKiMqXoZJuII
+         AR3QyDaYmHPSlKZTYJ/HdH/aqM74D/34fMzJg/PsfZen70bvT555UhZB/PrhIX8nOH/C
+         JBaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795989990; x=1796594790;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QY7wrP+yk9/zMNH1BB+A9OoA5tnhusKVXWW5+sSQX4E=;
+        b=DfIdbNqxiJZk25UN6NhkVDKf9ZzBd2hZ7MM+heHdcKJlba5AgsjHNPiYh1+vfsacpk
+         eDR1yChy/Gbi+9SBg5lKdNBwK70YXQsFca7UNxqBIqCcCmh6pIJsNR+s2xaXNm+wdriV
+         a5+pnVFsr4cf7v+8HCs9TIwJgnvcHN6tFzM8bzgYxjtHPEL9W5WH0RfoWngIITPEnFuk
+         Ei9GRpxrEM42nEhl4SdOnsxZgz2IgvEBSAuVxNKbiTyHCC1t13EiAS7XFde22HqdlfEK
+         oFlmj1fOEFV++YQQ4i0IDI8D5EX7WqaKoWkhwo95A0Q+MGldZzrl7QSdgs/lBncSJWRH
+         eMGg==
+X-Forwarded-Encrypted: i=1; AL+hErEtBRLqtWypnfcCopP9I3qs7tzmoieZqEHqIcWjbkRb0IFL9gP4thAkfnrMnsUjpwlwVqry+XA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85P3UjZIqNSzJMvB0p6nZQ9i5ooL04c/+eBiWMCBg4EQYlBOyg
+	j0Whz43+fpXvIBDmcSzzpvzi+0NCt6EGVaiuLZWNpAi3aNF7I8XMO5A=
+X-Gm-Gg: AZFdTZddIZL0jZyj5+Vd+hoMd9+zEx77k2kTH0+X3Wy8hd85OVOCrY/l5JLkSEIZE35
+	vPrvmOHCVk0oQM/TAF899H4PgCWTVHf6NkOe3Oy2BOQwZUGUL8hMozcnlZjjizv1UK3cmogukg4
+	uCpMWrtMgTCnjt86ZYTJMjLxfL/r9fQZx6CT3xOgkRRJP4KFbPaY9sJsckaDxKY+dCVX4gwD8Ra
+	zsNBJsbb2h4aHGv1Ze7dQFBAqY4/jStvmhtpQmoxRxRjDtKBm5Mg5U36zI5kFnEeB90ijdgi8w1
+	5A5Yss4B4qe+QiaTnwBJYQdR0BbnfQpW1O3wenpXT1jiXf5rDncI4MQIQc2QhtdIajClFAf+ET3
+	GUzGxtyQ7E5q/X1PnTxvfpNpcQf9sy9r4dDP/sudkswcsO+M4QEbK75Zvp/Jln47KwMc/a2CDsd
+	ZDWKqx4rXk2ixdbhWYmUYRZq7CTXLBPv7xvvV96HxwwJViASlvhVm6VEQ65p2X7s87cFON9Xz7x
+	MWXk+YjFHicvPJnscqr606JUTjxPQn3BuvAmKECL0LJPs8HWqlth+q+UXk4Whk2+FR7nH2W2iID
+	1EDSuQrCWwmM1E/BzR+5yaYXDs+JqW+atTk5PyKJy9VafQ/OLy/FswkUEHraNLsNvBJF1FhHBS4
+	VY2LhyYjc9pUMooRhfiE8AH1uV/Rb48hRq7XhItLKwwTYfkwhNJ/jqFnB30i8uQBRp3kxMkodh3
+	q4QY7jpDw6ZO5m
+X-Received: by 2002:a05:6820:190e:b0:71a:de89:ba50 with SMTP id 006d021491bc7-71b326d1250mr22099356eaf.27.1795989990498;
+        Sun, 29 Nov 2026 14:06:30 -0800 (PST)
+Received: from [192.168.75.157] (162-232-235-235.lightspeed.livnmi.sbcglobal.net. [162.232.235.235])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc61081159sm27167371fac.15.2026.11.29.14.06.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 14:06:30 -0800 (PST)
+Message-ID: <6611465edc18c4cf6c2910ba756fb479fe813cec.camel@gmail.com>
+Subject: Re: [PATCH v2] NFS: pin the superblock across migration recovery
+From: Trond Myklebust <trondmy@gmail.com>
+To: teel4res@gmail.com
+Cc: anna@kernel.org, linux-nfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, 	stable@vger.kernel.org
+Date: Sun, 29 Nov 2026 17:06:28 -0500
+In-Reply-To: <20261026105222.1150121-1-teel4res@gmail.com>
+References: <20261026105222.1150121-1-teel4res@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -155,30 +102,262 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: tritechsolutions.se
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: aaaf5cc1-6567-498e-0b96-08df4e649e7f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Nov 2026 22:03:37.1952
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 150427fe-46aa-4d8a-8b27-19fb6f0a7670
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 1UAcxl4zFIPu7EZb9fcZr9o9exr6o5/snHblMyldfMxj3SxMqlwlmamTDpbJD8MkBW8icGm/2MJIJSjfKWNDkpdlLUVUf6z0WxBj+XnjwwzIBu8Lb7w0OGrplzgbGS19
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVZP280MB1971
 
-On Fri, Nov 27, 2026 at 07:56:51PM +0100, Andrew Lunn wrote:=0A=
-> Can this pin on the MAC actually generate interrupts? It would be=0A=
-> better to turn it into an interrupt controller, so all the usual=0A=
-> mechanisms just work, like PHY interrupts, not just WoL wake up.=0A=
-=0A=
-Yes, by setting the PHYIE bit in the MAC_INTERRUPT_ENABLE=0A=
-register I can generate interrupts. It also requires=0A=
-PHY2MAC_INTR_POL in the GCR register which was not set=0A=
-by the firmware on my board.=0A=
-=0A=
-I tested it by manually setting PHY2MAC_INTR_POL, PHYIE=0A=
-and INT_OE (DP83867 CFG3). Magic packet then triggers=0A=
-an interrupt in eno1:mac.=0A=
-=0A=
-Willie=
+On Mon, 26 Oct 2026 03:52:22 -0700, Cheng Yongkang <teel4res@gmail.com>
+wrote:
+> Umount may now wait for the migration attempt to finish, bounded by
+the
+> mount's RPC timeouts, the same trade-off as the other nfs_sb_active()
+> users.
+
+Is this description accurate? While the pin is held, umount(2) returns
+as soon as its deactivate_super() call has decremented s_active:
+
+fs/super.c:deactivate_super() {
+ if (!atomic_add_unless(&s->s_active, -1, 1)) {
+ __super_lock_excl(s);
+ deactivate_locked_super(s);
+ }
+}
+
+The wait goes the other way. The last nfs_sb_deactive() in the state
+manager runs the unmount teardown. There are questions about that
+below.
+
+[ ... ]
+
+> Fixes: c9fdeb280b8c ("NFS: Add basic migration support to state
+manager thread")
+
+This isn't a bug, but nfs4_handle_lease_moved() was added by commit
+b7f7a66e420a ("NFS: Support NFS4ERR_LEASE_MOVED recovery in state
+manager"). Should that commit get a Fixes: tag too?
+
+[ ... ]
+
+> diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
+> index a5dec04..ff866f6 100644
+> --- a/fs/nfs/nfs4state.c
+> +++ b/fs/nfs/nfs4state.c
+> @@ -2169,8 +2169,12 @@ restart:
+> &server->mig_status))
+> continue;
+>
+> + if (!server->super || !nfs_sb_active(server->super))
+> + continue;
+> +
+> rcu_read_unlock();
+> status =3D nfs4_try_migration(server, cred);
+> + nfs_sb_deactive(server->super);
+
+When this drops the last reference, deactivate_super() runs
+nfs_kill_super() and generic_shutdown_super() here, on the state
+manager
+thread.
+
+NFS4CLNT_MANAGER_RUNNING is still set at that point. Once
+nfs4_try_migration() has called nfs4_begin_drain_session(),
+NFS4_SLOT_TBL_DRAINING is set too. Only the nfs4_end_drain_session()
+call
+at the bottom of the nfs4_state_manager() loop clears it.
+
+Can this deadlock against sync(2) on a pNFS mount? A pending
+LAYOUTCOMMIT
+does not hold an active superblock reference, because
+pnfs_set_layoutcommit() takes only an lseg reference.
+
+While a write delegation is held, nfs4_file_flush() may only start
+writeback. A close that sends no CLOSE, for example one for an open
+satisfied from the delegation, never reaches nfs4_do_close() and
+pnfs_roc(). If sync(2) reaches such an inode while the migration
+attempt
+has the table drained:
+
+sync(2)
+  iterate_supers()
+    super_lock(sb, false)                    <- s_umount held shared
+    sync_inodes_sb()
+      nfs4_write_inode()                     <- flusher, WB_SYNC_ALL
+        pnfs_layoutcommit_inode(inode, true)
+          nfs4_proc_layoutcommit(data, true) <- not privileged
+            nfs4_layoutcommit_prepare()
+              nfs4_setup_sequence()
+                rpc_sleep_on(&tbl->slot_tbl_waitq, task, NULL)
+
+state manager
+  nfs4_handle_migration()
+    nfs4_try_migration()
+      nfs4_begin_drain_session()
+    nfs_sb_deactive()                        <- umount already returned
+      deactivate_super()
+        __super_lock_excl()                  <- waits for sync(2)
+
+Only nfs4_end_drain_slot_table() can wake the LAYOUTCOMMIT, and the
+state
+manager never gets back to it.
+
+Without pNFS there does not seem to be a deadlock. Dirty and unstable
+pages keep an open context, and with it an nfs_sb_active() reference,
+until their WRITE or COMMIT completes. The DELEGRETURN and LAYOUTRETURN
+sent from nfs4_evict_inode() become privileged once the inode is being
+freed.
+
+The teardown still runs inside the drain, though. evict_inodes() sends
+a
+synchronous DELEGRETURN for each delegation. Until it finishes, every
+non-privileged RPC for every mount that shares this nfs_client waits on
+slot_tbl_waitq. Before this patch the umount thread did that work, and
+the state manager went on to lift the drain.
+
+nfs_reap_expired_delegations() and nfs4_do_reclaim() already drop
+superblock references inside a drain in the same way, so this may need
+a
+common fix. Could the reference be held until after
+nfs4_end_drain_session() and nfs4_clear_state_manager_bit()? That is
+where nfs_client_return_marked_delegations() already runs.
+
+> if (status < 0) {
+> put_cred(cred);
+> return status;
+> @@ -2212,13 +2216,20 @@ restart:
+
+[ ... ]
+
+> inode =3D d_inode(server->super->s_root);
+> status =3D nfs4_proc_fsid_present(inode, cred);
+> - if (status !=3D -NFS4ERR_MOVED)
+> + if (status !=3D -NFS4ERR_MOVED) {
+> + nfs_sb_deactive(server->super);
+> goto restart; /* wasn't this one */
+> - if (nfs4_try_migration(server, cred) =3D=3D -NFS4ERR_LEASE_MOVED)
+> + }
+> + status =3D nfs4_try_migration(server, cred);
+> + nfs_sb_deactive(server->super);
+> + if (status =3D=3D -NFS4ERR_LEASE_MOVED)
+
+The same question applies to both nfs_sb_deactive() calls added to
+nfs4_handle_lease_moved(). After a restart for -NFS4ERR_LEASE_MOVED,
+the
+"wasn't this one" release also runs inside the drain left by the
+previous nfs4_try_migration().
+
+[ ... ]
+
+I've dropped this from my testing branch for now.
+
+On Mon, Oct 26, 2026 06:52 AM, Cheng Yongkang <teel4res@gmail.com>
+wrote:
+> The NFSv4 state manager walks clp->cl_superblocks under RCU in
+> nfs4_handle_migration() and nfs4_handle_lease_moved(), then drops the
+> lock and calls nfs4_try_migration() without holding a reference on
+> the
+> nfs_server or its superblock.=C2=A0 A concurrent umount can therefore run
+> nfs_kill_super() -> nfs_free_server() while migration recovery is
+> still
+> inside nfs4_update_server(): the server is removed from
+> cl_superblocks a
+> second time (DEBUG_LIST BUG), and once freed by call_rcu() the
+> migration
+> path still writes server->mig_status and touches server->super-
+> >s_root.
+>=20
+> Pin the superblock with nfs_sb_active() before dropping RCU, as
+> nfs_client_for_each_server() already does, and drop it again with
+> nfs_sb_deactive() on every path: umount then detaches the superblock
+> but
+> cannot reach nfs_kill_super()/nfs_free_server() until migration
+> recovery
+> has finished and restored the server's list membership.
+> nfs4_handle_migration() releases the pin after nfs4_try_migration();
+> nfs4_handle_lease_moved() releases it on both restart paths and
+> before
+> its final return.
+>=20
+> Umount may now wait for the migration attempt to finish, bounded by
+> the
+> mount's RPC timeouts, the same trade-off as the other nfs_sb_active()
+> users.
+>=20
+> Link:
+>
+https://lore.kernel.org/all/20261025180323.349533-1-teel4res@gmail.com/
+> Fixes: c9fdeb280b8c ("NFS: Add basic migration support to state
+> manager thread")
+> Cc: stable@vger.kernel.org
+> Assisted-by: LLM
+> Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
+> ---
+> v2: add Link, Fixes and stable tags, and remove local validation
+> details from the
+> commit message.
+>=20
+> =C2=A0fs/nfs/nfs4state.c | 15 +++++++++++++--
+> =C2=A01 file changed, 13 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
+> index a5dec04..ff866f6 100644
+> --- a/fs/nfs/nfs4state.c
+> +++ b/fs/nfs/nfs4state.c
+> @@ -2169,8 +2169,12 @@ restart:
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 &server->mig_status))
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 continue;
+>=20
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!server->supe=
+r || !nfs_sb_active(server->super))
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0continue;
+> +
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 rcu_read_unlock()=
+;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 status =3D nfs4_t=
+ry_migration(server, cred);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0nfs_sb_deactive(s=
+erver->super);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (status < 0) {
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 put_cred(cred);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 return status;
+> @@ -2212,13 +2216,20 @@ restart:
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 continue;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 server->mig_gen =
+=3D clp->cl_mig_gen;
+>=20
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (!server->supe=
+r || !nfs_sb_active(server->super))
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0continue;
+> +
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 rcu_read_unlock()=
+;
+>=20
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 inode =3D d_inode=
+(server->super->s_root);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 status =3D nfs4_p=
+roc_fsid_present(inode, cred);
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (status !=3D -=
+NFS4ERR_MOVED)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (status !=3D -=
+NFS4ERR_MOVED) {
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0nfs_sb_deactive(server->super);
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 goto restart;=C2=A0 =C2=A0/* wasn't this one */
+> -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (nfs4_try_migr=
+ation(server, cred) =3D=3D -
+> NFS4ERR_LEASE_MOVED)
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0status =3D nfs4_t=
+ry_migration(server, cred);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0nfs_sb_deactive(s=
+erver->super);
+> +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (status =3D=3D=
+ -NFS4ERR_LEASE_MOVED)
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 goto restart;=C2=A0 =C2=A0/* there are more */
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 goto out;
+> =C2=A0 =C2=A0 =C2=A0 =C2=A0 }
