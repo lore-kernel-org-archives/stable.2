@@ -1,58 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.144.164.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795990407;
-	b=FS+rs1Hh8bV/0f9zHVtnhfzWUvlq/g+f4neJ8XhjAhonDhc+8AOg+7uCsFZVFtOmgj/J
-	 i8W5btCfGqq6KMLEvgG81/EHL1jFahtBi9ty+vx+g+80kMBCL1jPAIKtUxHRdEnYNjF5h
-	 cYjdQWT2krPbkk39lZPIaEMRSbeG1+RGZL9oxjV1GW1VmcAv3sM066vXwBsYm5HjvfWUC
-	 +8v4aBfyUvR1Rum5aSeQXc7FvRXTC+2ReqViQ+9gLSoMKF1Y1LSfZzY48qK/zeuFkbGHF
-	 Jrrhoi5judxJaGo9DWWNIEdARrM6agNujZknkTD42s5C6vIiKtwbX+/SBCNETjWSbJQ==
+	t=1795990794;
+	b=k/U1oajd4g4o1u8ERCvkGSf4bCwp5PBPhFOuK3U1LVMQKij8clyo7rnxjmQHMv0HyKhk
+	 sl3IfpvH+3ASDKalVCumXiAcGzDq4Rl8gs5SJVx5vzCeH7WaGgliNYI9vybl1MZhVPB6V
+	 u5jEH1ewy1pXxhmU/PZryI7/mu5QgK3wnBvm8OubKxi8S2sqZR7xGxmMbmEAaNCqkP3i4
+	 MEABARnFjsTH4YoMcvJHNIBjSVrbjZhBA3wYUU/BB5wQlVGXKSCrlxatpmlLQebRodhAS
+	 N1Ab3U1GV/2NGbut7xi518nSsETPrNTCD8wKtW87j/3QSr9UJoHoZOvE27tQerlRl4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795990407;
-	h=DMARC-Filter:Received:Date:From:To:CC:Subject:User-Agent:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+tM39PLfWiPqbg0KUb63uPCJqU62iQs7JGEsJxRt2U8=;
-	b=mD2BNR5U2Y6se3TC+pL8c74aMyommcdrYB1ksNPz9GqWb4k6vzzzeclpoDUC6DUV81EO
-	 9msl+cGn8WNJSp2aLroa9ZzoIvsbz5UnOq0Car32GATbOiVucx4pDq9Vbg8KrTtYz5NgF
-	 6hpL+0c6G5hjSaTl0bsEmpPA4Ix9khrKxGtc1j75eGTD6oA/5NUwGGkbGOljJ1EEMHOrF
-	 VwP1jAHi/EZYxT0Mwsfh68+MLit9LgQooOUR23IiU/1i9T+9cjji4Spj+NDPvOz/C5yZM
-	 nKLisLlsLDpUvrIlUD+th+WQb/hjokxhNEhWiP721gpfhbnoWf0TJc+tVQmPD6jxO5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795990794;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=kqWUQJ1p6dGCw/zNRiTqI9El8Si5rADr5HBXoZg+W0Y=;
+	b=j3uWqf0ccKrD63mdkfjisQ0SK/ltJRlJx2EQWu9tuo8HPBMvhPL9/eTIOFMmNGkfVk0L
+	 KneJYzk1zJqj3T9O4tYHJwDF++IBr1rTqOGzkRPlaE/GTYVd4VfLfikiDlwNu3geXFJ8Z
+	 qsWG0r8VjNMD3LxwXM6vyWipUjx+0DFNfnpBBQAb47U1EenFWJi+tCiig92yP4bMjrjKM
+	 3YaZvyk0xdEBbgaPP5wC0ReqYe9UA5QZzdaiXzx1090GSvp3TT/FnRFx8OBSmwZPE6t5+
+	 Iy7VmP6u+/+3utWyF7Jrpz3zXKW7hjAA7+CWC3axZctBlCOfgCPe3Mqw/SnJge4WEQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=somainline.org;
-	spf=pass smtp.mailfrom=somainline.org;
-	arc=none smtp.remote-ip=5.144.164.170
-Received: from m-r1.th.seeweb.it (m-r1.th.seeweb.it [5.144.164.170])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="Nx/VAv7F";
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E33F606A327;
-	Sun, 29 Nov 2026 22:13:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E33F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=somainline.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=somainline.org
-Received: from ehlo.thunderbird.net (94-211-6-86.cable.dynamic.v4.ziggo.nl [94.211.6.86])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by m-r1.th.seeweb.it (Postfix) with ESMTPSA id 6D6781F89B;
-	Sun, 29 Nov 2026 23:13:17 +0100 (CET)
-Date: Sun, 29 Nov 2026 23:13:18 +0100
-From: Marijn Suijten <marijn.suijten@somainline.org>
-To: alex.andries.aa@gmail.com,
- =?UTF-8?Q?Alexandru_Andrie=C8=99_via_B4_Relay?= <devnull+alex.andries.aa.gmail.com@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-CC: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org,
- =?UTF-8?Q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
-Subject: Re: [PATCH] drm/msm/dpu: use single DSC encoder when slice_count is 1
-User-Agent: Thunderbird for Android
-In-Reply-To: <20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-v1-1-4744ad5b9747@gmail.com>
-References: <20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-v1-1-4744ad5b9747@gmail.com>
-Message-ID: <4AC9B201-F638-4ABE-B7E5-ADBA91DBD997@somainline.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4286606A325;
+	Sun, 29 Nov 2026 22:19:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4286606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Nx/VAv7F
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=kqWUQJ1p6dGCw/zNRiTqI9El8Si5rADr5HBXoZg+W0Y=; b=Nx/VAv7FbxjZ9ongnff8z0QoUm
+	fSwZTyas+87gqz0UxY+oy+8uDyUrrddxHE9epTlAQZjLa0ZZMrlaPGZ6U032qzxwpB+/WB9+cCcNM
+	JCgXYNv2UEHIHZBKVwYtkeDPSTeohqi0A0XDG+pW7z8/H8cXwnwBERKX2otqEHjR6RMU=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xXnFF-002DCY-F2; Sun, 29 Nov 2026 23:19:41 +0100
+Date: Sun, 29 Nov 2026 23:19:41 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: "Wiholm Willie, Tritech Solutions AB" <willie.wiholm@tritechsolutions.se>
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Thomas Haemmerle <thomas.haemmerle@wolfvision.net>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH RFC net 1/2] net: phy: dp83867: set INT_OE when enabling
+ Wake-on-LAN
+Message-ID: <fc0234cd-f01b-4e9d-b25e-e496b95ced55@lunn.ch>
+References: <20261127-wol-net-v1-0-769a2aff91df@tritechsolutions.se>
+ <20261127-wol-net-v1-1-769a2aff91df@tritechsolutions.se>
+ <8abecae4-8a6d-4608-bf97-45423d69541c@lunn.ch>
+ <MM0SPR01MB62788E40E924E4B7BF92EFF76F94F2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,83 +71,30 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <MM0SPR01MB62788E40E924E4B7BF92EFF76F94F2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
 
-On 19 November 2026 01:47:58 CET, "Alexandru Andrie=C8=99 via B4 Relay" <de=
-vnull+alex=2Eandries=2Eaa=2Egmail=2Ecom@kernel=2Eorg> wrote:
->From: Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
->
->dpu_encoder_update_topology() currently selects 2 DSC encoders whenever
->catalog->dsc_count >=3D 2, even when the panel only uses a single DSC
->slice (dsc->slice_count =3D=3D 1)=2E
->
->A single slice cannot be split across two DSC encoders: merge mode
->halves the per-encoder input width below slice_width and, on DPU 7=2E0+,
->computes num_active_slice_per_enc =3D dsc->slice_count / 2 =3D 0 in
->dpu_hw_dsc_config_1_2(), dividing by zero in
->_dsc_calc_output_buf_max_addr()=2E
->
->Require dsc->slice_count >=3D 2 before selecting 2 DSC encoders on a
->single interface so single-slice panels use 1 DSC encoder=2E
->
->Fixes: b6090ffb30f3 ("drm/msm/dpu: Fall back to a single DSC encoder (1:1=
-:1) on small SoCs")
+On Sun, Nov 29, 2026 at 10:03:37PM +0000, Wiholm Willie, Tritech Solutions AB wrote:
+> On Fri, Nov 27, 2026 at 07:56:51PM +0100, Andrew Lunn wrote:
+> > Can this pin on the MAC actually generate interrupts? It would be
+> > better to turn it into an interrupt controller, so all the usual
+> > mechanisms just work, like PHY interrupts, not just WoL wake up.
+> 
+> Yes, by setting the PHYIE bit in the MAC_INTERRUPT_ENABLE
+> register I can generate interrupts. It also requires
+> PHY2MAC_INTR_POL in the GCR register which was not set
+> by the firmware on my board.
+> 
+> I tested it by manually setting PHY2MAC_INTR_POL, PHYIE
+> and INT_OE (DP83867 CFG3). Magic packet then triggers
+> an interrupt in eno1:mac.
 
-Your AI hallucinated the wrong fixes tag=2E
+Great. So you need a Linux interrupt controller, so you can then
+ideally reference it in DT, in the PHY node, in the normal way.
 
-Before that commit, everything was assumed to be 2 and my patch makes a sp=
-ecific attempt to not change any of the original fauly behaviour except whe=
-n there is truly no more than 1 DSC encoder in the topology (not even when =
-it's already reserved in RM, that's the next step)=2E
+There are a couple of DSA drivers which embed an interrupt controller
+in them, which you can use as an example. They support more than one
+interrupt, so are a bit more complex than what you need.
 
->Cc: stable@vger=2Ekernel=2Eorg
->Signed-off-by: Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
->---
->Testing:
->- Tested on a Xiaomi MIX 4 (SM8350, DPU 7=2E0) with a 1080x2400@120Hz
->  single-DSI single-slice DSC panel; dual-DSI topologies were not
->  hardware-tested=2E
->
->AI disclosure:
->- Debugged and drafted with assistance from Gemini 4 Carbon
->  (Antigravity), and reviewed and tested on hardware by the submitter=2E
->---
-> drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec | 5 +++--
-> 1 file changed, 3 insertions(+), 2 deletions(-)
->
->diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec b/drivers/gpu/=
-drm/msm/disp/dpu1/dpu_encoder=2Ec
->index 0a6be69a3e83=2E=2Effccee6b41f1 100644
->--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec
->+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder=2Ec
->@@ -680,13 +680,14 @@ void dpu_encoder_update_topology(struct drm_encoder=
- *drm_enc,
-> 		/*
-> 		 * Use 2 DSC encoders, 2 layer mixers and 1 or 2 interfaces
-> 		 * when Display Stream Compression (DSC) is enabled,
->-		 * and when enough DSC blocks are available=2E
->+		 * and when enough DSC blocks and slices are available=2E
-> 		 * This is power-optimal and can drive up to (including) 4k
-> 		 * screens=2E
-> 		 */
-> 		WARN(topology->num_intf > 2,
-> 		     "DSC topology cannot support more than 2 interfaces\n");
->-		if (topology->num_intf >=3D 2 || dpu_kms->catalog->dsc_count >=3D 2)
->+		if (topology->num_intf >=3D 2 ||
->+		    (dpu_kms->catalog->dsc_count >=3D 2 && dsc->slice_count >=3D 2))
-> 			topology->num_dsc =3D 2;
-> 		else
-> 			topology->num_dsc =3D 1;
->
->---
->base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
->change-id: 20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-557cca7c984c
->
->Best regards,
->-- =20
->Alexandru Andrie=C8=99 <alex=2Eandries=2Eaa@gmail=2Ecom>
->
->
-
+   Andrew
