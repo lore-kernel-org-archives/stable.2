@@ -1,55 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795925778;
-	b=cNyzSOKz7fDRAsCd3keXYgmSWzyMlftv4P45eTkXijpPFy/b5yI/oxiaZUFwzO/57OP3
-	 bfxEkhCdNC6w67ZQA6sYFGp4Vfi+Ta0xGn2ZmPBIc2TAv+Zbb9/aBwGxVDxPh4FmOQ4lt
-	 /4GdWdoZHD10/R1Bt2NvYkozSnZvtE3ElpZPHyvJxnKxtbVRzohHynfaNOXaNNVyn3PaH
-	 rNVT7qG8FGEJA8/FVvJtcByPxzfP/hf6dkxJ2R8PYUOrgr1DL5a86O4Kg4c5WB2oHTl4y
-	 vSBN92RH1fmdehi7uQvnhFmjya2EESChcXImS0kLLd1FS5GjOtxcZfcfsjLphyz3VDw==
+	t=1795925859;
+	b=ojYDLae0yvPlAeMXfzU76cjVwNlQPNpuLbRurv7NJJfubvdA2p/HIGulL1WSliSmQGh/
+	 wi1VAedOODJ9YlX8p86CVB0maeLrsRRNqyqRp+HzWQ/NMJhnNfsPT+sQ3p8ptpphHWTdX
+	 492xQlLXpysf46OnkkUm2C3TtANojTOkLbtemdCimStAu+h59u9f6A/iGT2vboYplaryO
+	 H4E2SX6yw3CUqwvuxT+xtjZ8Ak3PIOpi9lnQK/1pC89PPXaY69Ui5TyGUYPGnWX3b6Iie
+	 c2mvJ/hbYMevUzyWi0Gnf2O8KBgsgtmC1V3mRkTfZdPrrAcpwz/wxYuuP1onoSDqiJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795925778;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DqtUyU+vikwvf3IhJl3omjghmDpK71N85I1LwaEcJRM=;
-	b=47d1Biek6Ufi1nZDTjxesWAF1uCO+GgslddHwZ1lJv+atSybOwwBMlITXpxyn5L3OpKR
-	 Gyavb3km4cVIZBXPNOIHnO0PS9VHDi20AVZmoU1S9srgCppv6qXwSmiI+XohnrK61aK+p
-	 TaXBXcRoRX7D25uzec5Bc/dOUrWAbm9ehE3w0zUiiXtZxIYN8oUm/jLDOneQfqdUXEd8T
-	 snzOAl10KmkiyhxjyvqDAswMYUVs2Z+7D6l27Il6rcPxQZvrIqw61Qru2l1ejuDn67ti8
-	 7gmFH0Pbmi6rW5lML3rNlW71oQKn/Cf6xlRuU5o4e6KOPaz+0lK2x0zQYtpCmY1Nuhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795925859;
+	h=DMARC-Filter:DKIM-Signature:Date:Content-Type:Received:User-Agent:
+	 Message-Id:In-Reply-To:Content-Transfer-Encoding:X-Lms-Return-Path:
+	 Reply-To:Cc:Subject:Mime-Version:References:To:From:X-Original-From;
+	bh=ASJuQOd6wIIxt3OIHdI+av9itFUkpM/CPuvvZI0dpnE=;
+	b=puSrzOI6oOQ+34+CJ/bf4w4E7XG2b/PHhEh2xROA3Nd7wrhtDNmCrlfr0w9oopcRL8NC
+	 VLjz1ZYT4RuIF66+9DbFk3ZP1jgAShaeDWu/6OG6PapGiMNh9t/IHVtmhv4teyXkTdpby
+	 r8W4uo6ymcjikOL2oKeXX2yFlQBIsyzNcvCxmhiFwgPR12KmuS12gFybYz56OCELOsABL
+	 KTFE7gc0TzYYCgfekNo+NoWCmRjEZnfiGRjmqvkku3eewTUABZki8sa+8Rf2T895aaoly
+	 YtYe7dD4lfmGtIBr1X+AdHhmCuDfXmGDO7tqVOvsQ6TuysE77kj231iMlDVY4MiMkYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3F9+d4y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=HGe37jdO;
+	arc=none smtp.remote-ip=209.127.231.44
+Received: from va-2-44.ptr.blmpb.com (va-2-44.ptr.blmpb.com [209.127.231.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD26606A31C
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 04:16:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95072606A31C
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 04:17:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95072606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3F9+d4y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78FE81F0089B
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 04:16:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795925778;
-	bh=DqtUyU+vikwvf3IhJl3omjghmDpK71N85I1LwaEcJRM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=D3F9+d4ygPU37CtOZQ+5ZySc9HFEC46eZySzd1wCv0kYQE2U8V4ubHVLeuJ5QQhTr
-	 gqBFg2ESQwtX3a1iqAlGEzmvjhh3TFPE12BTMBtIXQm/c8CqubPy4hM/L2SvA4o9s2
-	 i/XkMjcXivFqM+5QK1sBGqCorTflOOLR4YebdB85GHwbo5ENXbjSki9ky5dpj4BSef
-	 3mBUCHB2EK75QDegLQ3AuDfgFOFbOKUWFgYQGTzSHGUHly6Y9OxL/FaXStMM2Cev/v
-	 icL1VL1XxtyyH0Efw5EfsM/nZ/h4MrkwGn7XPY+il8p0YtjJDwQM5bxdUlrr/U3Pb9
-	 Omrq1fadCA3pQ==
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6a642495d81so14571204a12.2
-        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 20:16:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGbE19cU8B7rjirOwF5vvePhktA9gij2HUOSAc3g73bzy3NneAsPwlqiPi98xNi77B8pKIByZA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8yKXNQB9Jd3q1JQiUsv8ggcJo39WtmEzBPC4QnEIVZitYJlJZ0
-	iPITcE4oJOA42j9Wp9pInqQh/nEUs7HICdPJrPyuYabRPj2brtEDTQJBxiJTOdFVznOXPrhsUBl
-	5GKMmjkFt5t+i9f5mwYwki/qZFvMaq2E=
-X-Received: by 2002:a05:6402:1e8e:b0:6ba:5993:cec5 with SMTP id
- 4fb4d7f45d1cf-6ba5993f458mr19038880a12.35.1795925777091; Sat, 28 Nov 2026
- 20:16:17 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=HGe37jdO
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795925854;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=ASJuQOd6wIIxt3OIHdI+av9itFUkpM/CPuvvZI0dpnE=;
+ b=HGe37jdOAakBoo+45kSK/2aCT3541RKrI79spGw6uNv7Cl96Tf9DwkpvT7Nkxdn0ZHhWra
+ HpyiYgPuNHLv5a5i59IqmY2u9ieI3s41K7T4n1OL/ZZCT5xYoCWrZfcY2fiju6B6gXkR+B
+ Y7vGnxvWEgTNwwM9NsSrVu8929Gkx6nu7qkoHaAR8+goHFDjhVC52h3Kg+ZFLtCM9TrZsx
+ RXDFKHW3x8zATdrkySIc8ptkoh2odmgz6i1N21UxKhRHu+/tD7EBQbUWrGb1x1SmctL9Pd
+ i872e+bgIU4DUQrueqf0u/OqiymY/SIBFaO29RXY3EMU7wdf9psEh5+SfjD0Kw==
+Date: Sun, 29 Nov 2026 12:17:28 +0800
+Content-Type: text/plain; charset=UTF-8
+Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 04:17:32 +0000
+User-Agent: Mozilla Thunderbird
+Message-Id: <4232814c-d0ea-4532-92da-9c4402e3ce1a@fygo.io>
+In-Reply-To: <c6d8950738e77f0b5a44c4e00aa7364395dccdff.1795458253.git.bvanassche@acm.org>
+Content-Transfer-Encoding: quoted-printable
+X-Lms-Return-Path: <lba+26b0ba75d+f6bc06+vger.kernel.org+yukuai@fygo.io>
+Reply-To: yukuai@fygo.io
+Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
+	<linux-raid@vger.kernel.org>, <stable@vger.kernel.org>, 
+	"Patrick Bernier" <patbernier@google.com>
+Subject: Re: [PATCH] md/raid5: Fix out-of-bounds access on non-contiguous NUMA nodes
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,28 +64,69 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <cover.1795794871.git.metze@samba.org>
-In-Reply-To: <cover.1795794871.git.metze@samba.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Sun, 29 Nov 2026 13:16:04 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9E9Dka_=0VfzFAXr+QTFpyaZLmzv3LvcjW_PerTxhixw@mail.gmail.com>
-X-Gm-Features: Aa3M54p9HJI1LppcwBVV-WnSgWFr1ciwZFzOfNHWitcZ9lrBFzA6EEUbs9K-GbA
-Message-ID: <CAKYAXd9E9Dka_=0VfzFAXr+QTFpyaZLmzv3LvcjW_PerTxhixw@mail.gmail.com>
-Subject: Re: [PATCH v2 00/13] smb: smbdirect: urgent fixes for teardown races,
- sends and MR invalidation
-To: Stefan Metzmacher <metze@samba.org>
-Cc: Paulo Alcantara <pc@manguebit.org>, Ronnie Sahlberg <ronniesahlberg@gmail.com>, 
-	Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>, 
-	Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org, 
-	samba-technical@lists.samba.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <c6d8950738e77f0b5a44c4e00aa7364395dccdff.1795458253.git.bvanassche@acm.org>
+To: "Bart Van Assche" <bvanassche@acm.org>, "Song Liu" <song@kernel.org>, 
+	"yu kuai" <yukuai@fygo.io>
+From: "yu kuai" <yukuai@fygo.io>
+X-Original-From: yu kuai <yukuai@fygo.io>
 
-On Sat, Nov 28, 2026 at 1:40=E2=80=AFAM Stefan Metzmacher <metze@samba.org>=
- wrote:
+Hi,
+
+=E5=9C=A8 2026/11/24 2:24, Bart Van Assche =E5=86=99=E9=81=93:
+
+> Prevent out-of-bounds array accesses in raid5_wakeup_stripe_thread() and
+> __get_priority_stripe() on systems with non-contiguous NUMA node IDs.
+> alloc_thread_groups() sized the worker_groups array using
+> num_possible_nodes(), which returns the count of possible NUMA nodes.
+> However, the array is indexed by cpu_to_group(), which maps to
+> cpu_to_node() and returns the raw NUMA node ID.
 >
-> Hi Namjae, hi Paulo,
-I=E2=80=99ve been checking Sashiko=E2=80=99s review of the v2 series. Could=
- you take a
-look at the findings? Are they all false alarms?
+> On systems with non-contiguous NUMA node IDs (e.g. POWER9 with nodes 0
+> and 8), num_possible_nodes() returns 2 while cpu_to_node() can return 8,
+> causing an out-of-bounds access into conf->worker_groups.
+>
+> Avoid the following crash when group_thread_cnt is set to any non-zero
+> value via sysfs:
+>
+>    BUG: Unable to handle kernel data access at 0x6f776b6f6f625f73
+>    NIP: __list_add_valid+0x2c/0x100
+>    LR:  raid5_wakeup_stripe_thread+0x258/0x340 [raid456]
+>    Call Trace:
+>      raid5_wakeup_stripe_thread+0x258/0x340 [raid456]
+>      raid5d+0x2a4/0x9c0 [raid456]
+>      md_thread+0x108/0x280 [md_mod]
+>
+> Use nr_node_ids (the highest possible node ID + 1) so that the array is
+> correctly sized for indexing by raw NUMA node ID.
+>
+> Fixes: 851c30c9badf ("raid5: offload stripe handle to workqueue")
+> Cc: stable@vger.kernel.org
+> Reported-by: Patrick Bernier <patbernier@google.com>
+
+Since there is not report URL followed by Reported-by, this tag is removed.
+
+> Signed-off-by: Bart Van Assche <bvanassche@acm.org>
+> ---
+>   drivers/md/raid5.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+Applied
+>
+> diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
+> index d52adf81065a..c7b4576b8f91 100644
+> --- a/drivers/md/raid5.c
+> +++ b/drivers/md/raid5.c
+> @@ -7465,7 +7465,7 @@ static int alloc_thread_groups(struct r5conf *conf,=
+ int cnt, int *group_cnt,
+>   		*worker_groups =3D NULL;
+>   		return 0;
+>   	}
+> -	*group_cnt =3D num_possible_nodes();
+> +	*group_cnt =3D nr_node_ids;
+>   	size =3D sizeof(struct r5worker) * cnt;
+>   	workers =3D kcalloc(size, *group_cnt, GFP_NOIO);
+>   	*worker_groups =3D kzalloc_objs(struct r5worker_group, *group_cnt,
+
+--=20
+Thanks,
+Kuai
