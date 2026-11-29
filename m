@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1795966457;
-	b=G6mTlgZY5qPeig8FVHyayAijHbYIh1YAUvNLS1x5aabftX9/YJaBoUCS2J2+yQiu4g7M
-	 bZOMW/ToYNHCLUOh4UB0Ux8fAje1txHeXlQpaTbSEyf+FYTLokR+sAztYYoP0/kmbrbL0
-	 f/xDvoz+X1rEH33jSnD4pJq4q0oa4JTEzWySeAZ3nxxMqDXWlc4XsdNP4nt+VcbRxKcH7
-	 U3ovBjEfv9NbTpgay23zY24+zHZyiQsVyas1T+x7B9S5fyo9QB0XcoLTUX0id7djagx4j
-	 zcSb2D7gKNU89wCATv8NEWIPM0dGSP+mg8ZbuymC6gCl23KUmNChGXFUpX+nVnmqY5Q==
+	b=u64mLIjXs+n7kDKj9LRbtI7HVAZzKjsYLcJ9Awmvz1juSHUV8sxwQNmcDC91IL9EpkOM
+	 zlVXwvf60/mffFng9ombl9MmP03Lqc7KsTaAT+oWb+6ynEbE2GgKH8UBDutykeEWtSh8l
+	 SXVrqtbYqzCumhDLGKlOAeyOiZBhB9KTzTH7TzuN7cg5i/pNu9+cHLF9T6bhobE+3HiLU
+	 oj+gyhIf9vaLoB59H0PDCm8d58eDB+qd9LoPmTAEdSl5NM7GSyiaPopc20yscFn7unSg1
+	 Nii0S2SKjSvUZcqNxMzhAXBkZYhcEsmtGCP9ec/e/howdK6Dcxi3tRS7m8aZ9idIQsw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795966457;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
@@ -13,68 +13,68 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-Change-ID:In-Reply-To:References:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=fcW5G2tTsm3LrxD6wli98IqQAQvlTgLKgaMVtpxBxrI=;
-	b=w+VWuxeLpMt7lSTtZudzwrjEaqwrwo7LSF+ztUONaHswYyIvGURBH+j46NIOwI+ncFEk
-	 1yc1ePMBbY8oqpGN91cPZ1vipKPHZa2wTMvkdGFZUZpbUy356CgNbNY2vbD4u3wj/MgvR
-	 XaYupvCEYO6zHnOO7bnN+BA7IZZLY0KlFUm7X5BJdLlIsOjS1R5cFoW+g/m8TA2f0tGKg
-	 OTAStx3hmPC8ykCXqXGBpyscAnxNMUuCRUieGHexEOylWfAH98VV6/ofHDDW4Ib2cesaR
-	 is0wh8pLZAFaHmkUpb35A2IZF4Z8fDs0UPU3rNCTU31OpHPjuhL6v5/L9GKtr0OLtYQ==
+	bh=kb4edsRx23d52VCjiA2Eflc3qwk3gfB8Kjp8vm8Sv3Q=;
+	b=dW0NKIbZ5Mw8bJlLQ9jKOaJJd51kr5OjTP9MkNl2i0I/DN0Y113Uin8TSY/R4zVZkvyY
+	 wCbPG9zhqq0XLD0oJzOhJWVl633qt+GqIcZzhijRkCeodrU/2hC3Lh57oEAItGqKq4d4D
+	 fMQG5yfOiJ0dopzjeZq90wnKM4JF3L/PedkSVtl5wzJln/uHtXuYa5evxoZNW2OHjzK6P
+	 6uO6No9dIFkw79l+qE1xmzcUwoTcsFhUJfHUaP6LZEqV398h6weCK21pEJUoOy06bLr29
+	 Pfxae4YgrUE8ovtVbeASpPAxTCA9QKoewc3UCcjdqU4zeS9wN1ckdIDIT8sebP3cwhQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UM7beKh8;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IX6Z6hQE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A4A5606A31C
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 15:34:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A554606A323;
+	Sun, 29 Nov 2026 15:34:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UM7beKh8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IX6Z6hQE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1795966457;
-	b=rnz063rdGk0iWBX0Zs7i7HLuqZlsAyZD2eTBYjgWlSDRNEB9Roq0O7mJUnMcubrwKKir
-	 RpBsa5J4m/7wDBxWWyT5Tkqs7A42bj9JozRROQDPOKndezMiDeDg5govbTMivOdRgOf+O
-	 6AR+zTEI4BtsqJCOIIXGC8xSww1dZijukPdBjdSnn9CQBISRfRjaDuiarFWnpSzlvlEnT
-	 nBoTuT53lKDwjTpGmWDn1FIfQWioKU58sUBsmdtrmSgplX3PqHNBwiMDfrpHSP0KU8Qxf
-	 zvGU+1YRflKwly5dhzi9N/rUGBHdFSOZbfFj0Z+5dqhfiFUmRcvJ7nO/cSVmf4PXz3g==
+	b=U1MCmy3BOuWQHwLjQXgsfiiQu2KR6pge77136NOL6Mt5E7Lce6i86jBGg0DW3kzqetjo
+	 zc5lPtLpsxOQJdFyJttr5RUAybEHOuXC77eTOhybb66qCByMh9jWIUZHl8jgK1UWWsbTv
+	 h6vDckPW+acqbSL5vKnI3P0Y7h2Sx1RVo7m/mcKFlq1wCKCWIvkKb0UBShsSW4oCujoCk
+	 de+TCU4AxXIG5dapmXQFYP0Y3l4psySXMlyQ+iKLyzn6oJ/wVYMmK5SUIKFqak5YCgp+d
+	 rdb5K4Fxb1FaZ9xD4G/9e7t2A0k+L2Pf3Zf3T2H38npQWndbyV2Kd9Bv6yn6z2kfT1w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1795966457;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:
 	 In-Reply-To:References:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=fcW5G2tTsm3LrxD6wli98IqQAQvlTgLKgaMVtpxBxrI=;
-	b=qtSvZ/A/9tI/jb/3VtAWXpWnMNZjtMxJTW7otm15VF0jJILod0XLu6zRVwctq/3KQ1NJ
-	 rr50yuvZ6+If/KT3MmGvOmL8xHLfMhXSP4+ffYnAuQo/MUKeKh4z4WdH1BW5yPeKCd9H9
-	 XSJzN/2BF/ePo7KYqhlhjxcGFqzxs3YGgKTKnie4rKQv9YY7RTwoBnqQ7QwcMLsWSIHBW
-	 HytobCQlus6jntyyJGnOIKd7C79X05RvJwBOrWmOmKHiBs850cCCFAt7AE77GtKRCwzqr
-	 DDFNz7TLMYMQ9IEYM+E/UF+r+u1X9lVb3R0dE64fRdZKHlPKd7z/Oe8hEB6McOZIopQ==
+	bh=kb4edsRx23d52VCjiA2Eflc3qwk3gfB8Kjp8vm8Sv3Q=;
+	b=mjv8fbayUOMan61t5N58+d6YoZMRmU1jNV+SeuiimyTqZaaO7yII6HzlULaS4S4qjPs3
+	 t4TpoOvs7v6+2yCKsdkf/rlX9ozqOL3AaMRosQ5emiAmJUPUgtjDNZDHG4mniPkEv8NfM
+	 WDgn9Q4CFJP8Vsei+6ab3U/Wn9FVzWRxRnhQ0XFWTeHfxb3wrk7/vx48BY4Qt256uCE9z
+	 UZWP53P23RqqjVxBLR3aeH5ua+uHRHM0KMK+he+KGhperFVvFUout08uRQM77cmoWCfPR
+	 R44El0ZmUtt1qzDrS5QMjd2BnQhoSSLvwdO489B9vwTf152LHwIU2wPaVKEMTSdZj5g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 91DB81F0089B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 549121F0089A;
 	Sun, 29 Nov 2026 15:34:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1795966457;
-	bh=fcW5G2tTsm3LrxD6wli98IqQAQvlTgLKgaMVtpxBxrI=;
+	bh=kb4edsRx23d52VCjiA2Eflc3qwk3gfB8Kjp8vm8Sv3Q=;
 	h=From:Date:Subject:In-Reply-To:References:To:Cc:Reply-To;
-	b=UM7beKh8QIf4/ZjRdBopMWHMO4Dllthul/DOK6m7hec/v/7K/Q7r7XCEzBIu4dAau
-	 +s1pcDUN/OAuS2wvMFKVDvlOKYuk/BZ7mehUJziswRnt+Ty9Tt6izJgGYjUPQFVflb
-	 U/dFXDiGGRC1H0F018wf/4zTgI2+hKiTANYMtUWZyuounzPGRg82KiL4w38tbKjTUV
-	 ehdpZ5AMHLL1e0V18GF8W13qMskU2V5+KT/sEVBE8OtJQIEyrELtzA9OReMZijuHZ/
-	 f/I0ABJEjNk7bXv2OXNIozu0cDFTk1UjKQBE9vTo9J0L0gCQxVoewTWFLo4VRjRSjj
-	 CSVZFIlZ44p1Q==
+	b=IX6Z6hQEIqsH70rP7/mWsKVfEcfOBqwTsFUbavbpYvOT+3MMTMBMq0F9R2Cqt27AG
+	 jHlgNPgrbVlRuQ0Eyr+ynoqpGjfFcaRsSVbpHOsCD1gXLYwOl28DPb4jBWyvX8Gx7l
+	 maOVpqZDwq6bomxhwWh6YqxPG6SDH+sf0jarCYIcBiL+P8mVIyKWq/B+bh/S6LpUmQ
+	 1nrJkZ7lhJoKqiToZ6Oq7SUbDWo4bSbaawngJeiO5jpAGxY6aozZQQLX3VQiIdasGK
+	 XR7JM8KzFMwtvcVxMoV6CdXSth28u46TiUohP7LWvWMPq/6DYLRYX3RSeltOB6B/SM
+	 7AJpxcjNyaz0Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1C0924E4FC;
-	Sun, 29 Nov 2026 15:34:15 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C23404E4FE;
+	Sun, 29 Nov 2026 15:34:14 +0000 (UTC)
 From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Sun, 29 Nov 2026 15:30:55 +0000
-Subject: [PATCH 6.1.y] rxrpc: Also unshare DATA/RESPONSE packets when paged
- frags are present
+Date: Sun, 29 Nov 2026 15:27:53 +0000
+Subject: [PATCH 6.6.y] media: cec: disable delayed work before freeing an
+ interrupted transmit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,22 +86,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-rxrpc-frag-61-v1-1-49b8e1820511@certik.com>
-X-B4-Tracking: v=1; b=H4sIAC5FDGsC/1WNzQ6CMBCEX4Xs2UVbYmN9FeKhP1uoMYVs0WAI7
- 26rJ4/zZeabDTJxpAzXZgOmV8xxSiWIQwNuNGkgjL5kkCephJAaeeXZYWAzoBJ4drbT2l86Fwj
- KZmYKcf36elCtaN9w++H8tHdyS3XVojWZ0LJJbqwoU/LLND2w8uPfB+z7B0z/GXumAAAA
-X-Change-ID: 20261129-rxrpc-frag-61-5cb399d83cfe
-In-Reply-To: <2026051117-cassette-storeroom-241e@gregkh>
-References: <2026051117-cassette-storeroom-241e@gregkh>
+Message-Id: <20261129-cec-xmit-66-v1-1-16e56acc44be@certik.com>
+X-B4-Tracking: v=1; b=H4sIAHhEDGsC/02NwQ7CIBBEf6XZs1sFDSn+ivEAdLEYBcOiqWn67
+ 4JePM7LzJsFmHIghmO3QKZX4JBiDWLTgZtMvBCGsWaQO6mEkBodOZzvoaBSaDxZvdd+EIcB6uK
+ RyYf5azuB6lX/hvMP89NeyZVmakVrmNBmE93UEFMcS0o3bHz79wDr+gGkQS2+ogAAAA==
+X-Change-ID: 20261129-cec-xmit-66-afeb939f8148
+In-Reply-To: <2026090930-spry-diving-8f70@gregkh>
+References: <2026090930-spry-diving-8f70@gregkh>
 To: stable@vger.kernel.org
-Cc: dhowells@redhat.com, jiayuan.chen@linux.dev, imv4bel@gmail.com, 
- torvalds@linux-foundation.org, linux-afs@lists.infradead.org
+Cc: hdanton@sina.com, birenpandya@gmail.com, hverkuil+cisco@kernel.org, 
+ linux-media@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795966254; l=3514;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795966072; l=3748;
  i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=OhcqZAGbUP8wJPzC2lQriiCwetIzPFh9pxYjY4sB7sU=;
- b=93M4upNBZayQ0VFZqOHBk9et2Rxy0F0J3CkpEkGuOeGniIW0yQfcvindaCxVzsJEyCRPcPtYz
- l7JuEw2efMKAaBRrSmbg2XsCWMMcizfl3cZz9gWD1xPYkei3ySBXWVs
+ bh=yP374bViYNBiKC5HwOJFEqRNKIgVmGWp7G1C7PKeSEI=;
+ b=lL+keawocsbQjs4U66NZEto59IeNbw8GcfG1IU2Jt4qkTx9fvFu9u1jSPNqM6/LcNQXmuQ3Zn
+ 1FpGPZ8fHYnDtMEysKceTwAN+FLGg7jEMKtuOoT4WSuy68s7/20yYJb
 X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
  pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
 X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
@@ -109,92 +109,92 @@ X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
 X-Original-From: Dickson Wu <dickson.wu@certik.com>
 Reply-To: dickson.wu@certik.com
 
-From: Hyunwoo Kim <imv4bel@gmail.com>
+From: Biren Pandya <birenpandya@gmail.com>
 
-commit aa54b1d27fe0c2b78e664a34fd0fdf7cd1960d71 upstream.
+commit 0fbd5c2327020858c45b2d1c65775d64cdeca523 upstream.
 
-The DATA-packet handler in rxrpc_input_call_event() and the RESPONSE
-handler in rxrpc_verify_response() copy the skb to a linear one before
-calling into the security ops only when skb_cloned() is true.  An skb
-that is not cloned but still carries externally-owned paged fragments
-(e.g. SKBFL_SHARED_FRAG set by splice() into a UDP socket via
-__ip_append_data, or a chained skb_has_frag_list()) falls through to
-the in-place decryption path, which binds the frag pages directly into
-the AEAD/skcipher SGL via skb_to_sgvec().
+cec_transmit_msg_fh() drops adap->lock to wait for a blocking transmit in
+wait_for_completion_killable(). If that wait is interrupted by a signal,
+cancel_delayed_work_sync() can run before the CEC kthread arms the reply
+timeout via schedule_delayed_work(&data->work) in cec_transmit_done_ts().
+The work is then armed after the cancel, and the data is freed with its
+delayed_work still pending:
 
-Extend the gate to also unshare when skb_has_frag_list() or
-skb_has_shared_frag() is true.  This catches the splice-loopback vector
-and other externally-shared frag sources while preserving the
-zero-copy fast path for skbs whose frags are kernel-private (e.g. NIC
-page_pool RX, GRO).  The OOM/trace handling already in place is reused.
+  ODEBUG: free active (active state 0) object: ... hint: cec_wait_timeout
 
-Fixes: d0d5c0cd1e71 ("rxrpc: Use skb_unshare() rather than skb_cow_data()")
+Use disable_delayed_work_sync(): it cancels the work and disables it, so
+the later schedule_delayed_work() becomes a no-op and the work cannot be
+re-armed. The data is freed right after, so it need not be re-enabled.
+
+Fixes: 490d84f6d73c ("media: cec: forgot to cancel delayed work")
+Reported-by: syzbot+051024d603432b4ab395@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=051024d603432b4ab395
+Suggested-by: Hillf Danton <hdanton@sina.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Acked-by: David Howells <dhowells@redhat.com>
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
-[ adapted to 6.1.y: copy DATA at input; RESPONSE already private ]
+Signed-off-by: Biren Pandya <birenpandya@gmail.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+[ adapted to 6.6.y: detach blocked transmit before draining timeout ]
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
-In 6.1 the unshare happens once in rxrpc_input_packet(), before the
-packet is queued, so the extended check goes there. skb_unshare() only
-copies cloned skbs, so it becomes skb_copy() and the original is freed.
-The RESPONSE half isn't needed here: 6.1 only has rxkad, and
-rxkad_verify_response() already copies the response and ticket into
-private buffers before decrypting.
+6.6 has no disable_delayed_work_sync(), so the waiter can't stop the
+timeout work from being re-armed. Instead it drains the work only after
+cec_data_cancel() has taken the transmit off the adapter, when nothing
+can schedule it again, and cec_received_msg_ts() leaves that drain to
+the blocking waiter. list_del() becomes list_del_init() so a late
+cec_wait_timeout() sees an empty list and returns.
 
-Tested on v6.1.193: W=1 build of net/rxrpc/input.o, base vs patched
-with the same config, no new warnings. Both kernels booted in a KVM
-guest and registered RxRPC. I didn't exercise the shared-frag
-decryption path at runtime.
+Tested on v6.6.163: W=1 build of drivers/media/cec/core/cec-adap.o,
+base vs patched with the same config, no new warnings. Both kernels
+booted in a KVM guest with vivid and registered two CEC devices. I
+didn't reproduce the interrupted-transmit race itself.
 
 The backport and the test runs were prepared with AI coding tools
 (OpenAI Codex agents, with review by Claude). I went over the result
 before signing off.
 ---
- net/rxrpc/input.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ drivers/media/cec/core/cec-adap.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/net/rxrpc/input.c b/net/rxrpc/input.c
-index 721d847ba92b..2c9da0978f75 100644
---- a/net/rxrpc/input.c
-+++ b/net/rxrpc/input.c
-@@ -1313,19 +1313,21 @@ int rxrpc_input_packet(struct sock *udp_sk, struct sk_buff *skb)
- 		/* Unshare the packet so that it can be modified for in-place
- 		 * decryption.
- 		 */
--		if (sp->hdr.securityIndex != 0) {
--			struct sk_buff *nskb = skb_unshare(skb, GFP_ATOMIC);
-+		if (sp->hdr.securityIndex != 0 &&
-+		    (skb_cloned(skb) ||
-+		     skb_has_frag_list(skb) ||
-+		     skb_has_shared_frag(skb))) {
-+			struct sk_buff *nskb = skb_copy(skb, GFP_ATOMIC);
-+
- 			if (!nskb) {
--				rxrpc_eaten_skb(skb, rxrpc_skb_unshared_nomem);
-+				rxrpc_free_skb(skb, rxrpc_skb_unshared_nomem);
- 				goto out;
- 			}
+diff --git a/drivers/media/cec/core/cec-adap.c b/drivers/media/cec/core/cec-adap.c
+index 6bd1dbf0e24a..863fd200e4cd 100644
+--- a/drivers/media/cec/core/cec-adap.c
++++ b/drivers/media/cec/core/cec-adap.c
+@@ -919,7 +919,6 @@ int cec_transmit_msg_fh(struct cec_adapter *adap, struct cec_msg *msg,
+ 	 */
+ 	mutex_unlock(&adap->lock);
+ 	err = wait_for_completion_killable(&data->c);
+-	cancel_delayed_work_sync(&data->work);
+ 	mutex_lock(&adap->lock);
  
--			if (nskb != skb) {
--				rxrpc_eaten_skb(skb, rxrpc_skb_received);
--				skb = nskb;
--				rxrpc_new_skb(skb, rxrpc_skb_unshared);
--				sp = rxrpc_skb(skb);
--			}
-+			rxrpc_free_skb(skb, rxrpc_skb_freed);
-+			skb = nskb;
-+			rxrpc_new_skb(skb, rxrpc_skb_unshared);
-+			sp = rxrpc_skb(skb);
- 		}
- 		break;
+ 	if (err)
+@@ -936,9 +935,12 @@ int cec_transmit_msg_fh(struct cec_adapter *adap, struct cec_msg *msg,
+ 	/* The transmit completed (possibly with an error) */
+ 	*msg = data->msg;
+ 	if (WARN_ON(!list_empty(&data->list)))
+-		list_del(&data->list);
++		list_del_init(&data->list);
+ 	if (WARN_ON(!list_empty(&data->xfer_list)))
+-		list_del(&data->xfer_list);
++		list_del_init(&data->xfer_list);
++	mutex_unlock(&adap->lock);
++	cancel_delayed_work_sync(&data->work);
++	mutex_lock(&adap->lock);
+ 	kfree(data);
+ 	return 0;
+ }
+@@ -1211,7 +1213,7 @@ void cec_received_msg_ts(struct cec_adapter *adap,
+ 			list_del_init(&data->list);
  
+ 			/* Cancel the pending timeout work */
+-			if (!cancel_delayed_work(&data->work)) {
++			if (!cancel_delayed_work(&data->work) && !data->blocking) {
+ 				mutex_unlock(&adap->lock);
+ 				cancel_delayed_work_sync(&data->work);
+ 				mutex_lock(&adap->lock);
 
 ---
-base-commit: 1ca1436ccc68275d0b43b6a730b3940fcc46b7c2
-change-id: 20261129-rxrpc-frag-61-5cb399d83cfe
+base-commit: e2bb30811e063ce0db964484357973b855b06572
+change-id: 20261129-cec-xmit-66-afeb939f8148
 
 Best regards,
 --  
