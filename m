@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795978842;
-	b=5YQ24zj6Uifr87f1i5i/doT2dcKYRTxCQOTdZocrjC0e3aEhUJzYaAXmgOUgZkexzzen
-	 AOGPpnni16l/SrH/ySHWlGila0WL8dR49slSKgSWioToAULZYRkojmsNfko3v4M0A4329
-	 vQ7Q+LS+Dltmdqx29sjhDESHqA96XsHqedHxOsOWyDtwcQmCOOREO0pbWR/k5sP1OorSR
-	 YA+xwsZpA8hK+1NFGswiU9eXFAMf7aExDc9VjxkEylJtJFbUYGQxf9KLYDHsQLo6coohG
-	 jQeyqD9v+ownUJLE6W4LqH6xBLEQ1AVE9W+SZFQ7zZDw3QuDAYO9iso0reAGGlfoL0Q==
+	t=1795978848;
+	b=1bHAprUgtrTNC4MPCdRT3YXWYpKrKKShte43wRl9cUYrHnIr5CFKIohXlSg/oLSTHVWx
+	 vbSHI3zn65xgIfXQ082x1YUwGfwcx5T7qE3dnJviMV48ydgQUG5MjbLypds5wl3XiqsE0
+	 gxkkrgp/zUMDpUIa40Kob6mAUamK2IMCMmwSElYsTaFD5iZaRnacX1PqnGl9VoUEtSVet
+	 FT5aQDfGp6x58Pbi0bVX1mUVv0hAus3SDJt0HtwDXWgFZt6Agu8byB+PPqvtJgYYcoT8v
+	 g+enJ78j1ppWspTAvcTS7lS/7O7+NxXYEGN+fcTxspWHggs4lgB0MsMVPGk9HGQd0aA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795978842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795978848;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=TT9yPK6GsFjeyTM25dtaH8osdk2lFjMeg2rn/DhsJlY=;
-	b=eY+Qv+P+oPT+/h0v2pLQdWMT76vBSuU78+YAsy1QJiDqTo7Pm4OhSTImyNGCOb1GZYbu
-	 O8wmFHYE6nawgY/EISSuv//xlBvsQuyDGbe3KxhXpev89l9IX4nQORdgMmiO8Cpm1m+6G
-	 67SGzt+I9Tm8IgomNfX6ml2/gTtA3AafU4uTwhQgKgvOg3DF2mkm/KU1PH9MtTYQPt8Wq
-	 Vx2QKOKL1tWW/ggOAUlIqt2N/z9CagLhVMPc3LYecZvdUc2g4iCabb1rCxOf8GsNDH+pk
-	 IXk/MHkWjh/y+gRDSFAv5WXEyM7Ks4s/aFT40hvOXgwRfXwvZyotTIG8sSvNL/cSBhw==
+	bh=wjQWk0tBjUnlfBR8fc6KOvt0Jq2/nFVJA2Lzo0JWV0U=;
+	b=1C71wyY7n3mQS2SvrU5vgmDpgkXK1b9DyTQc2iWrhHfDN/Ae+Tdw8cjIENS9d+G9do8Q
+	 yC4iogpqWbyyLqIjC1fqnkqZerVRbBUxGT7louT3dVFnunhWtcrFWLbnlFf4lWXyf0o6o
+	 UDPTnHYxLg4LD+xeo5bAUWRJoiTrxKLG+XdATN5UdUvn2bFrq8PAoBV05w1M6AqjLBi4x
+	 vgKuFu2B3riWtLXntnIcsadra7WWbzbqZtZBrnqp0oXysV30RweNdUBEKMvsQ1JCPSaEE
+	 qoKE+4k9K9Laqt0KSB3iZN0pOCsv5KZHRNoSYnVPX/QzdzFTLhHIGJ3cdsM70r8/XqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awXLthH5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2Qk1muj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E47606A329;
-	Sun, 29 Nov 2026 19:00:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC663606A31C;
+	Sun, 29 Nov 2026 19:00:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=awXLthH5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1A691F000C1;
-	Sun, 29 Nov 2026 19:00:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2Qk1muj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E3981F008A0;
+	Sun, 29 Nov 2026 19:00:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978841;
-	bh=TT9yPK6GsFjeyTM25dtaH8osdk2lFjMeg2rn/DhsJlY=;
+	s=k20260515; t=1795978848;
+	bh=wjQWk0tBjUnlfBR8fc6KOvt0Jq2/nFVJA2Lzo0JWV0U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=awXLthH55UWZjCfUQlCru3rk6jb1ni+ClvvLQs/7Fvujzna/N9boLsWQjhlrBTW6j
-	 6F+ULiMixECl14p4g8FRoQnNW6qrYtY26bdbuj/clsu3iJcf+yNsHi5sD5rwiglabX
-	 MoPTvD0JyGvVLHjd1UQwb85uOA5Nnc7b7m/ywbaAte2G9zJdT2DM8ocl1I1V71aktl
-	 Ny0RVALtl7aLsJmRxOQ6Vf5MUzbZ9ImuBrNuhZAwwJMwnADb6WjKM9JQi8SNlnoXt5
-	 EeVuthmsEtTSaPDtBXXpaq47gE/WzL+gHuRyrTcQypkjoy/nY8bpuHC84yYgcyxDnw
-	 KDQ5rAWdw0YCg==
+	b=T2Qk1mujltDPd13NAwXoOieZxJdj653abT8j9CwwVPSWHvqyIz9uxiCwK/nHc63UI
+	 2h0PlG5HAEL5ZnsLSAmjne7WWv2+Bbwbi+sM8wSC14ZSJKxO397qj+SYHndDG+9HEs
+	 1Ne88axp2AK6GypwM4Z8Or+fDqfuydNd2uF9iT/g6mJSH0E3lS4lOnQhahijUOAxM4
+	 nOAHJtpbjBs/Prnp0Fw1XkwSadCtYQCG+LeSOHu5ddfuson0EK3CA3TBVMOqV8HCEG
+	 n/Kc01t5PedjXhbIzI28NML83pythoXXBiPiGz9wZJbx+jsP90oX9koCrrnnrtZNHu
+	 KDulYWeuHVnRA==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Eric Dumazet <edumazet@google.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	netdev@vger.kernel.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 5.15.y] ipvlan: inherit needed_headroom and needed_tailroom from phy_dev
-Date: Sun, 29 Nov 2026 13:59:56 -0500
-Message-ID: <2026-11-28-1-daily-reply-0029@kernel.org>
+	patches@lists.linux.dev,
+	Linfeng Sun <linfeng.sun.dev@gmail.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+Subject: Re: [PATCH 5.15 074/319] vhost-scsi: reject delayed virtqueue setup
+Date: Sun, 29 Nov 2026 14:00:00 -0500
+Message-ID: <2026-11-28-1-daily-reply-0033@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261127-so4-ipvlan-515-v1-1-b8cbc7c7d37a@certik.com>
-References: <20261127-so4-ipvlan-515-v1-1-b8cbc7c7d37a@certik.com>
+In-Reply-To: <07fc48dc-70fa-43bf-8d03-305fe587bf3d@oracle.com>
+References: <07fc48dc-70fa-43bf-8d03-305fe587bf3d@oracle.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,12 +64,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> 6.1.y and newer already have this fix. 5.15.y sets gso_max_size and
-> gso_max_segs directly instead of calling netif_inherit_tso_max(), so
-> the two new assignments sit next to those lines; the added lines are
-> the same as upstream.
+> Upstream already has 5dd639a1646e ("vhost-scsi: Fix handling of multiple
+> calls to vhost_scsi_set_endpoint"), which keeps the first failed
+> attachment from publishing the pointer.
+>
+> We might need to take the prerequisite before this backport ?
 
-Queued for 5.15, thanks.
+Yes, it's now queued on 5.15 and 5.10 ahead of this one, thanks.
 
 -- 
 Thanks,
