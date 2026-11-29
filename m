@@ -1,61 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795925859;
-	b=ojYDLae0yvPlAeMXfzU76cjVwNlQPNpuLbRurv7NJJfubvdA2p/HIGulL1WSliSmQGh/
-	 wi1VAedOODJ9YlX8p86CVB0maeLrsRRNqyqRp+HzWQ/NMJhnNfsPT+sQ3p8ptpphHWTdX
-	 492xQlLXpysf46OnkkUm2C3TtANojTOkLbtemdCimStAu+h59u9f6A/iGT2vboYplaryO
-	 H4E2SX6yw3CUqwvuxT+xtjZ8Ak3PIOpi9lnQK/1pC89PPXaY69Ui5TyGUYPGnWX3b6Iie
-	 c2mvJ/hbYMevUzyWi0Gnf2O8KBgsgtmC1V3mRkTfZdPrrAcpwz/wxYuuP1onoSDqiJQ==
+	t=1795927817;
+	b=Vt+TIEegKoTRzbadpPuD/0k+nXcdIM/MgpoofXZb7KfDFj/qQJgngkVdZPh0+Dmg3kkp
+	 Wk6ziXJX6pWUaAj4ebB4FFz3Ev+qMszUeaYB5t3pQSAbWW/p1VBHHhg65zsmPORFDCjp8
+	 M2GdzIG5r1BNkhHhfWaGcD9+yMBxaxvhbITBa8Wao7KbximxM2c/DgjnhvVJEiu4Quuu/
+	 f4oQHBUjR3GVp71SMfwmcB9q4chKvR5EX6dzuNfsGKWj2nmYnG5DUQqKjLk0+0ahWrD+8
+	 m5sYzfBUgI0x+GKUIuBBTrXC7wWZIs3dBwoF5gFZdNhz1BOUzIp+pAS+5z34WSWFdUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795925859;
-	h=DMARC-Filter:DKIM-Signature:Date:Content-Type:Received:User-Agent:
-	 Message-Id:In-Reply-To:Content-Transfer-Encoding:X-Lms-Return-Path:
-	 Reply-To:Cc:Subject:Mime-Version:References:To:From:X-Original-From;
-	bh=ASJuQOd6wIIxt3OIHdI+av9itFUkpM/CPuvvZI0dpnE=;
-	b=puSrzOI6oOQ+34+CJ/bf4w4E7XG2b/PHhEh2xROA3Nd7wrhtDNmCrlfr0w9oopcRL8NC
-	 VLjz1ZYT4RuIF66+9DbFk3ZP1jgAShaeDWu/6OG6PapGiMNh9t/IHVtmhv4teyXkTdpby
-	 r8W4uo6ymcjikOL2oKeXX2yFlQBIsyzNcvCxmhiFwgPR12KmuS12gFybYz56OCELOsABL
-	 KTFE7gc0TzYYCgfekNo+NoWCmRjEZnfiGRjmqvkku3eewTUABZki8sa+8Rf2T895aaoly
-	 YtYe7dD4lfmGtIBr1X+AdHhmCuDfXmGDO7tqVOvsQ6TuysE77kj231iMlDVY4MiMkYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795927817;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gbrXwQs8XUqOqQsXAOf+RdWxjtot3nXgdtzKGTEtFjM=;
+	b=G/kB90XxvtKVpybzW1nCnEFezYFIQLJcxq0G/zZEbbD54L0bC+1vXtccQyDnN4u1R2dJ
+	 HWOjVnOjriT8T0XoMuatH7IDVWWQSxXjShF2+BCuAvgotDACtbkwv3awUNuCwCAH+xJW2
+	 PT6N+l8eGkF8r6RloNrypSJWlORRn2iZGDcueOR2spcOFnqr8yZi+CYXgAikG/duhDVV/
+	 KxN8y9RpzWwttbnXda8rmLZRqEdxLu2IwzMd2cJMx/Nfw6wzBitn/vBfNzK+Ao/2Zeg18
+	 o1qH1Akp1gYw0lbIn2E0DHnBbpHdpToBvEFnbim9wbrl2bO2m88xvSBjJ14dj91v6FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fygo.io;
-	spf=pass smtp.mailfrom=fygo.io;
-	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=HGe37jdO;
-	arc=none smtp.remote-ip=209.127.231.44
-Received: from va-2-44.ptr.blmpb.com (va-2-44.ptr.blmpb.com [209.127.231.44])
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=dr8hvMRH;
+	arc=none smtp.remote-ip=74.125.82.227
+Received: from mail-dy1-f227.google.com (mail-dy1-f227.google.com [74.125.82.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95072606A31C
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 04:17:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95072606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD110606A325
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 04:50:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD110606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=HGe37jdO
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1795925854;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=ASJuQOd6wIIxt3OIHdI+av9itFUkpM/CPuvvZI0dpnE=;
- b=HGe37jdOAakBoo+45kSK/2aCT3541RKrI79spGw6uNv7Cl96Tf9DwkpvT7Nkxdn0ZHhWra
- HpyiYgPuNHLv5a5i59IqmY2u9ieI3s41K7T4n1OL/ZZCT5xYoCWrZfcY2fiju6B6gXkR+B
- Y7vGnxvWEgTNwwM9NsSrVu8929Gkx6nu7qkoHaAR8+goHFDjhVC52h3Kg+ZFLtCM9TrZsx
- RXDFKHW3x8zATdrkySIc8ptkoh2odmgz6i1N21UxKhRHu+/tD7EBQbUWrGb1x1SmctL9Pd
- i872e+bgIU4DUQrueqf0u/OqiymY/SIBFaO29RXY3EMU7wdf9psEh5+SfjD0Kw==
-Date: Sun, 29 Nov 2026 12:17:28 +0800
-Content-Type: text/plain; charset=UTF-8
-Received: from [192.168.1.104] ([39.182.0.140]) by smtp.larksuite.com with ESMTPS; Sun, 29 Nov 2026 04:17:32 +0000
-User-Agent: Mozilla Thunderbird
-Message-Id: <4232814c-d0ea-4532-92da-9c4402e3ce1a@fygo.io>
-In-Reply-To: <c6d8950738e77f0b5a44c4e00aa7364395dccdff.1795458253.git.bvanassche@acm.org>
-Content-Transfer-Encoding: quoted-printable
-X-Lms-Return-Path: <lba+26b0ba75d+f6bc06+vger.kernel.org+yukuai@fygo.io>
-Reply-To: yukuai@fygo.io
-Cc: "Li Nan" <magiclinan@didiglobal.com>, "Xiao Ni" <xiao@kernel.org>, 
-	<linux-raid@vger.kernel.org>, <stable@vger.kernel.org>, 
-	"Patrick Bernier" <patbernier@google.com>
-Subject: Re: [PATCH] md/raid5: Fix out-of-bounds access on non-contiguous NUMA nodes
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=dr8hvMRH
+Received: by mail-dy1-f227.google.com with SMTP id 5a478bee46e88-38431138772so12419912eec.1
+        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 20:50:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1795927816; x=1796532616; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gbrXwQs8XUqOqQsXAOf+RdWxjtot3nXgdtzKGTEtFjM=;
+        b=dr8hvMRHaeJ1tD4ucU92fQXz0+lTkkvbt+HoYwjVvFlbbCTjs0BX3gZMJ0fdi1E4wA
+         pZkKUpfb54yfUxRDm2wyHiSANoME+8lmHUv4pbCzYmuTkz+TodnJmnpm05zO3mZg6Ffd
+         X0Vi7bCpXUkSoPK6ISePPjLt2mhrwQ0pwusTRZFOLG2spxMv2NcoCaK8d7IjId7zXAZJ
+         tryQ4xJsy2paUPQDzvtgfyTyZgQpi3NW5qgrwHej5rywH9MDSJ9TC8ZVaYLuu+hk+l0k
+         PwSsmWJHhM1bepYHT4s84H2YAI4MijNXuORE44XPyGG9U926eUmW4rI5yMkDtAnhCoTx
+         xnlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795927816; x=1796532616;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gbrXwQs8XUqOqQsXAOf+RdWxjtot3nXgdtzKGTEtFjM=;
+        b=sKdjK62/JEMk1j4neVh7Je7AkuUcgt+vh3S91a2P4keJmO5KJ/O/50fbZDEm/KGcD8
+         eqIU/2RbVBRjMicKm0dVErTG2VKLXIRkl9ZZsE4jmZslnnX936EpIfX/LAJ+fuDpaOqv
+         rPUNY96/6eI+7F6Lc6+lgVnfgtC9oMi/4UkWis67RJ7UblbdEeWGItG8PVfDyvp63oet
+         6crILdtk0qQtDtdoLgEyQVMAuorTP1kGeYVLO7t/2q7m/LaI6g/b1RUWE4gcU2NJPHnH
+         KfJOp/+K6jE8kgCaAgXAY/Ws2fmv6JPjZpKvvGAZV23pyv1/tjxR0FgmM+gebpzFT46F
+         bi4w==
+X-Forwarded-Encrypted: i=1; AL+hErGlA1YkyVY5hZOn0ioOoGGJS9eTkOTBnG5OZFffVFimFnbepU6P0CXqdnuR61M+/B/QVWZs4ig=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8M++TrIcoTb8rDJggziyitQHTZwl7LgRDUrzks47LpM/NSl7vX
+	Z0sjaihOxytRzj38W2qm1awiK9vbLKmoTLjk1Za8PpudOvgCHvCtglMYSUBsRy8zWYVGQHzuz9u
+	xgNCrkvoyOWwKl5i+DUv4xj09MUxTmvD5di0I5aZ6oqwhEwQxerm8
+X-Gm-Gg: AZFdTZdWExHeqh9XtLIj8tZ/zM6Y8i/UUdMD/nxqm0PWJgjqiZcxYosutYRoerM6fBU
+	Ge0veAWXbqpKr18QeBm5ep78nChEK10eBhlBK8+Lu2goYPb7EzOKo8vdxLhce1sshEGoKx3jasB
+	seZne9hsCZ7LcNQxwmAl7A3Ahu8wbgQY8OrHRAReQQvrnKPeZ2LU39IQRRmYCKIrzM2fkC88rfi
+	hSXQdQVXE8bvO+uASB3Fg6bRbklCIKahYRPJiYZ5rnXVbF4gJDz4cp+F0LHlG6uuLky+ZmNonF8
+	lp8qFbIWUv/jTijvyCkpiJbexJ5TA+VXZY5flbXRQCfs4RpE0sDt7OU4BBt+2fpViFYY5FZ8BjB
+	E7Rr3jMQrSqjMfVBjx9lsQxnxRpk=
+X-Received: by 2002:a05:7301:160c:b0:382:c1cf:163b with SMTP id 5a478bee46e88-38571419d38mr27216705eec.32.1795927815999;
+        Sat, 28 Nov 2026 20:50:15 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38566dd1e87sm4856399eec.11.2026.11.28.20.50.15
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 28 Nov 2026 20:50:15 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Christian Hopps <chopps@labn.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec 0/3] xfrm: iptfs: fix the outer packet size arithmetic
+Date: Sat, 28 Nov 2026 21:50:08 -0700
+Message-ID: <8cfaaaca-0668-485f-bc87-f9fde6c4b25d@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,69 +102,36 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <c6d8950738e77f0b5a44c4e00aa7364395dccdff.1795458253.git.bvanassche@acm.org>
-To: "Bart Van Assche" <bvanassche@acm.org>, "Song Liu" <song@kernel.org>, 
-	"yu kuai" <yukuai@fygo.io>
-From: "yu kuai" <yukuai@fygo.io>
-X-Original-From: yu kuai <yukuai@fygo.io>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Three bugs in how IP-TFS sizes its outer packets:
 
-=E5=9C=A8 2026/11/24 2:24, Bart Van Assche =E5=86=99=E9=81=93:
+1/3 the inner MTU wraps around when the SA's overhead exceeds the path
+    MTU; with ESP offload an unprivileged user can panic the kernel.
+2/3 ESP pads the IP-TFS header that the inner MTU leaves out, so full
+    outer packets of AES-CBC SAs exceed the MTU and are dropped.
+3/3 pkt_size leaves out ESP's padding, trailer and ICV, and is not
+    converted again when the SA is migrated.
 
-> Prevent out-of-bounds array accesses in raid5_wakeup_stripe_thread() and
-> __get_priority_stripe() on systems with non-contiguous NUMA node IDs.
-> alloc_thread_groups() sized the worker_groups array using
-> num_possible_nodes(), which returns the count of possible NUMA nodes.
-> However, the array is indexed by cpu_to_group(), which maps to
-> cpu_to_node() and returns the raw NUMA node ID.
->
-> On systems with non-contiguous NUMA node IDs (e.g. POWER9 with nodes 0
-> and 8), num_possible_nodes() returns 2 while cpu_to_node() can return 8,
-> causing an out-of-bounds access into conf->worker_groups.
->
-> Avoid the following crash when group_thread_cnt is set to any non-zero
-> value via sysfs:
->
->    BUG: Unable to handle kernel data access at 0x6f776b6f6f625f73
->    NIP: __list_add_valid+0x2c/0x100
->    LR:  raid5_wakeup_stripe_thread+0x258/0x340 [raid456]
->    Call Trace:
->      raid5_wakeup_stripe_thread+0x258/0x340 [raid456]
->      raid5d+0x2a4/0x9c0 [raid456]
->      md_thread+0x108/0x280 [md_mod]
->
-> Use nr_node_ids (the highest possible node ID + 1) so that the array is
-> correctly sized for indexing by raw NUMA node ID.
->
-> Fixes: 851c30c9badf ("raid5: offload stripe handle to workqueue")
-> Cc: stable@vger.kernel.org
-> Reported-by: Patrick Bernier <patbernier@google.com>
+All three were found by an AI code review agent and reproduced on
+ipsec master in KVM guests; each patch says how it was tested. 1/3 was
+reported privately to the IPsec maintainers and security@kernel.org on
+2026-11-20. A selftest for all three follows once 1/3 is in the
+stable trees.
 
-Since there is not report URL followed by Reported-by, this tag is removed.
+Andrii Tereshchenko
 
-> Signed-off-by: Bart Van Assche <bvanassche@acm.org>
-> ---
->   drivers/md/raid5.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-Applied
->
-> diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-> index d52adf81065a..c7b4576b8f91 100644
-> --- a/drivers/md/raid5.c
-> +++ b/drivers/md/raid5.c
-> @@ -7465,7 +7465,7 @@ static int alloc_thread_groups(struct r5conf *conf,=
- int cnt, int *group_cnt,
->   		*worker_groups =3D NULL;
->   		return 0;
->   	}
-> -	*group_cnt =3D num_possible_nodes();
-> +	*group_cnt =3D nr_node_ids;
->   	size =3D sizeof(struct r5worker) * cnt;
->   	workers =3D kcalloc(size, *group_cnt, GFP_NOIO);
->   	*worker_groups =3D kzalloc_objs(struct r5worker_group, *group_cnt,
+Andrii Tereshchenko (3):
+  xfrm: iptfs: don't let the inner MTU wrap around
+  xfrm: iptfs: count the IP-TFS header in the ESP padding
+  xfrm: iptfs: keep outer packets within pkt_size
 
---=20
-Thanks,
-Kuai
+ net/xfrm/xfrm_iptfs.c | 50 +++++++++++++++++++++++++++----------------
+ 1 file changed, 32 insertions(+), 18 deletions(-)
+
+
+base-commit: 1213df0bc5993e479706c5eba5830243d778f164
+-- 
+2.53.0
+
