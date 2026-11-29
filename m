@@ -1,63 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795962939;
-	b=qSy0XC+NkA4pHEf4CfLcG2eJAjekgwI24jn6/B/gWVTGp3HJy1c2wxKbN34oMkdAW5/V
-	 hPMd9XSydVFqGcUZey2Whgl1okSyRjbrLkSZlrjAHo+XDC6Kmq2NkL+8bqhHvdSPrMTNa
-	 S7PTm85LKYTaXo96l+CPXcLxZ0Zm2THm1qA1UYPWg+5AgYMG/N+A5z7GvTAd8EJTOjFeX
-	 Xjfr3sTfvLAC41RNRKbBbGRVeJguTZgwA+PkzgN/Z+ErCg9wVZ47Xx20b0NKI0CUqcZi3
-	 u1D3088ohI3sSoPrmAx3nPfkBpzj1NWm0hfdYqyto4lbL1TT7PuKHCDUsxDUkOsJ3og==
+	t=1795963116;
+	b=KTT8Z7cB7+tU3RCfhH1aYxOpWe0/dY6H64VOJv+Uw9yyn4yPA+Fv95pPdCJegso8RGjm
+	 bF/r1Tmwekh8MKvCxdoPhub+uuKUVEpVVLdJ49Mu15iDBMcY9t0nPDgMXzVBNLnp/mO77
+	 NU1q1tyk6PKvTTFIZxSqakv630J0L7vY/hzlyT9Fnz2JeOmHDvy+oIMUO5GNn6PWIwqWq
+	 hxPjWMUzfybDk1QLvl2S3IkInNmzSjMBtTGQToJUQ2aQU514EqO0KMKdvAPI5so0J002a
+	 ZJNnJd/K7SOb8hBXPu9Wyw8inAlX30pknjyKbHdgx7h0bJ1ElapiQRCT9tii4dcQ8wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795962939;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nRRE54ZWiiDBcdVuwp9Af+I4syeZ2EfAkDyaXBdkaU4=;
-	b=At6qmH5zqoh2EPSSUWSJTUBJEXR+IyPjZyN3JMABN7sNrzLBhibNtzfhLD2mC+WMAPXp
-	 smJga6ToWgRp51SsePLObQmZbBjeSO31RyzbIGbzeCsR63RfF9u3p6Xy0ZEUyHCw1BuDJ
-	 7pt0vLRUV8ynwO72ahCd13OtnPGA7ur4z64y3u8fPUPWfWO4Zk/JqWm6HVbrQQtybaz/F
-	 /YYJlXMKvwQnreWKiLavYfD26vwxDUtya8LDX+Vk9ff4rNmzQlv1I0XqhCUBKJC0RKcAL
-	 jwWCktksVeXk286f6DKxWG0wKYSazaoLV2TqO3fHRX037MHC7/If3plD5bEOxiB+jRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795963116;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=qrazpSDmUqZmBzI85MTbGEO3hQxkAHF1sikeDvegTiM=;
+	b=P7b/4nnyE4FtJFUgCvOrgA+ZTH3Y5UPLb53mEM/HzlkvChchD2Qq/d7KOCrHNhdiZl+H
+	 IjB9CnM5P5tHNWDA4gBEPKJ8zX6+ee/gxgp5sazIZu+XPaw9lN7HZaHQQqGV6+POqpBGO
+	 llrR4n7a1HJRqzMB6npwiaKMO9KgYKzkJpJQWPJZSVvaSTEu88eb25M2Xqo0wujoXRT0+
+	 G6LytW+hjZp7cz2i7+c9JbaGysjYk/WzNep3XnxwHSjPC3Woh0qsCTMAgctWhZbvDTcfg
+	 V+sJp6x3cXVnV/RT0jHzin34aECSrQbRzd5jrskgX6HMgofu3LfSh9t0SBwnvD/kagQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZT5ggG8/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYxGBmND;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A200606A31C;
-	Sun, 29 Nov 2026 14:35:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F7B606A31C;
+	Sun, 29 Nov 2026 14:38:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZT5ggG8/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBD841F00896;
-	Sun, 29 Nov 2026 14:35:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYxGBmND
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2CB91F000C1;
+	Sun, 29 Nov 2026 14:38:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795962938;
-	bh=nRRE54ZWiiDBcdVuwp9Af+I4syeZ2EfAkDyaXBdkaU4=;
-	h=From:To:Cc:Subject:Date;
-	b=ZT5ggG8/TtyuxY9Smkq/976laE4B3Hfcc13Js/Yf4H03p82m+PBvU1DTOfN3jMx8O
-	 AD6QhltU+gOIHV8A2/j+BS9rHD9t8Muuc+t5om8EVn6PedbnCulsRfFy66przF/25U
-	 ty2dKiRyRVlig4zNyNvUD79VTSeg65HlmSgYz/Q3qWpSXev9c5hzO+C+Boc9Bjudy4
-	 KfI1qA8nWwjljh5OVMtfdejRzEKGqSAmMK4UjDuTzgosZ8SvLzNwEBkeicCeG1zfmy
-	 woQBrPCjdIZqY0uXgOwEzd8Cw10q9IT9bpIO/sciYk0g/OkWzk7Py16Z+ojAKzX9R7
-	 isOANial9T6mw==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: Benno Lossin <lossin@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	Miguel Ojeda <ojeda@kernel.org>
-Cc: rust-for-linux@vger.kernel.org,
-	Boqun Feng <boqun@kernel.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] rust: init: clean Rust 1.102.0's `clippy::large_unopt_stack_frames` lint
-Date: Sun, 29 Nov 2026 15:35:28 +0100
-Message-ID: <20261129143528.142974-1-ojeda@kernel.org>
+	s=k20260515; t=1795963116;
+	bh=qrazpSDmUqZmBzI85MTbGEO3hQxkAHF1sikeDvegTiM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=AYxGBmNDwVO5HC78Sqm0JCsFZCozatgsFArbYA8mSS51RF5qqphYSUvMk7cDQDU+e
+	 Ftrw9xCWN7MP5pZJjQc6HsqWQWHwjXQENZksBL8TqqLAm2TAX4kyJLx89Riijaykga
+	 lVYRIV6s7iSFnANW2AvAk88Oex2CZb3FH0pzCkrVEq4VtoZKW2bSafjhyDc6K3tTZV
+	 h40nsBMk31E0hTezOCJwHsz8bnJ4J3UDwSliG41M/+ooB+E53DIXIazrtl0du8Wknb
+	 ++ergDkY/fYo7K9/3Sa5IUHOR+VAIT5ACM6r4pTsWknvtEr9JZlG3IIh4pmcD1o/LG
+	 G5pJKNYfSC1Vw==
+From: "Barry Song (Xiaomi)" <baohua@kernel.org>
+To: akpm@linux-foundation.org
+Cc: hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	kasong@tencent.com,
+	axelrasmussen@google.com,
+	yuanchu@google.com,
+	weixugc@google.com,
+	baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,
+	mason@kernel.org,
+	david@kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	ridong.chen@linux.dev,
+	yuzhao@google.com,
+	stable@vger.kernel.org,
+	Barry Song <baohua@kernel.org>
+Subject: [PATCH 2/3] mm/mglru: test PG_lru before taking a folio reference
+Date: Sun, 29 Nov 2026 22:37:58 +0800
+Message-Id: <20261129143759.96221-3-baohua@kernel.org>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <20261129143759.96221-1-baohua@kernel.org>
+References: <20261129143759.96221-1-baohua@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,83 +76,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Starting with Rust 1.102.0 (expected 2027-02-04), Clippy renames the
-`large_stack_frames` lint to `large_unopt_stack_frames` and moves it to
-`suspicious` from `nursery` [1], and thus we start to see it in the
-examples of `try_init!` and `try_pin_init!`:
+From: Chris Mason <mason@kernel.org>
 
-    warning: closure generated by this macro may allocate a lot of stack space
-        --> rust/doctests_kernel_generated.rs:6716:9
-         |
-    6716 | /         try_init!(Self {
-    6717 | |             big: KBox::init(init_zeroed(), GFP_KERNEL)?,
-    6718 | |             small: [0; 1024 * 1024],
-    6719 | |         }? Error)
-         | |_________________^
-         |
-         = help: for further information visit https://clippy.rust-lang.org/main/index.html#large_unopt_stack_frames
-         = note: `-W clippy::large-unopt-stack-frames` implied by `-W clippy::all`
-         = help: to override `-W clippy::all` add `#[allow(clippy::large_unopt_stack_frames)]`
+With MGLRU, reclaim that races with compaction for a folio can deadlock
+on the lruvec->lru_lock that it already holds.
 
-The 1 MiB array is initialized by value, thus the closure that is
-generated would need to hold it in its stack frame (without optimizations,
-which is what the lint goes by).
+isolate_folio() runs under the lru_lock. It takes a reference, and drops
+it again if another isolator has already cleared PG_lru. That
+folio_put() must not be the last one, since the free path takes the
+lru_lock if PG_lru is set. But compaction can release the lru_lock while
+the folio is still on the list with PG_lru clear. If the folio is
+truncated or unmapped meanwhile, the two isolators hold the only
+references:
 
-Thus make it actually small (128 bytes), as the name of the field says,
-which allows to keep initializing it by value.
+    isolate_migratepages_block()  evict_folios()
+    ============================  ==============
+    folio_get_nontail_page()
+    folio_test_clear_lru()
+    goto isolate_abort
+    lruvec_unlock_irqrestore()
+                                  lruvec_lock_irq()
+                                  isolate_folio()
+                                    folio_try_get()
+                                    folio_test_clear_lru() fails
+    folio_set_lru()
+    folio_put()
+                                    folio_put()
+                                      __page_cache_release()
+                                        folio_lruvec_lock_irqsave()
 
-Cc: stable@vger.kernel.org # 6.12.x (Rust is pinned in older LTSs)
-Link: https://github.com/rust-lang/rust-clippy/pull/17749 [1]
-Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+The fix used here is to leave a folio alone if PG_lru is already clear,
+before a reference is taken, as isolate_lru_folios() does. An isolator
+that clears PG_lru after that test has to take the lru_lock before it
+drops its own reference.
+
+Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[Kairui: Improved the comment]
+Signed-off-by: Kairui Song <kasong@tencent.com>
+Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
 ---
-v2:
-  - Made `small` actually small (128 bytes) and kept the by-value
-    initialization instead.
-v1: https://lore.kernel.org/rust-for-linux/20261126131456.87524-1-ojeda@kernel.org/
+ mm/vmscan.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
- rust/kernel/init.rs | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 60c416819c57..5fb3055a4302 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4802,6 +4802,15 @@ static bool isolate_folio(struct lruvec *lruvec, struct folio *folio, struct sca
+ {
+ 	bool success;
+ 
++	/*
++	 * If PG_lru is set, the folio_put() below can't be the last one and
++	 * free the folio: whoever clears the flag keeps its reference until
++	 * it sets the flag again or takes the folio off the list, and it has
++	 * to take the lru_lock we hold before it can do either.
++	 */
++	if (!folio_test_lru(folio))
++		return false;
++
+ 	/* raced with release_pages() */
+ 	if (!folio_try_get(folio))
+ 		return false;
+-- 
+2.39.3 (Apple Git-146)
 
-diff --git a/rust/kernel/init.rs b/rust/kernel/init.rs
-index 1fdc3963e3e3..a8df7b6a2749 100644
---- a/rust/kernel/init.rs
-+++ b/rust/kernel/init.rs
-@@ -204,14 +204,14 @@ fn init<E>(init: impl Init<T, E>, flags: Flags) -> error::Result<Self>
- /// use pin_init::init_zeroed;
- /// struct BigBuf {
- ///     big: KBox<[u8; 1024 * 1024 * 1024]>,
--///     small: [u8; 1024 * 1024],
-+///     small: [u8; 128],
- /// }
- ///
- /// impl BigBuf {
- ///     fn new() -> impl Init<Self, Error> {
- ///         try_init!(Self {
- ///             big: KBox::init(init_zeroed(), GFP_KERNEL)?,
--///             small: [0; 1024 * 1024],
-+///             small: [0; 128],
- ///         }? Error)
- ///     }
- /// }
-@@ -255,7 +255,7 @@ macro_rules! try_init {
- /// #[pin_data]
- /// struct BigBuf {
- ///     big: KBox<[u8; 1024 * 1024 * 1024]>,
--///     small: [u8; 1024 * 1024],
-+///     small: [u8; 128],
- ///     ptr: *mut u8,
- /// }
- ///
-@@ -263,7 +263,7 @@ macro_rules! try_init {
- ///     fn new() -> impl PinInit<Self, Error> {
- ///         try_pin_init!(Self {
- ///             big: KBox::init(init_zeroed(), GFP_KERNEL)?,
--///             small: [0; 1024 * 1024],
-+///             small: [0; 128],
- ///             ptr: core::ptr::null_mut(),
- ///         }? Error)
- ///     }
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
---
-2.56.1
