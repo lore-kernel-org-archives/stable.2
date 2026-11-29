@@ -1,88 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795987665;
-	b=fO+/k+7iLgF9CUTO3B18vnDVDCMjPe800upH99LIeQFq0+su8Dc6Qzzcm+viDjNqHKld
-	 j33awA1V7IdkEzzxRINRLvigL/Z+2L17ZcBU+ZP/Wj9T/fqzYuLedjE4RpP7/eMPv8OJE
-	 0yIbVLB5dlkkyfZ+CufaSrpIZJD3xqYVppNopJxof6s6IfAsbZai/hpzhzb6xT1DsIMiS
-	 E6fSWTSl46DRppjLpwZnY2J0gZZ8JnNgwEZzZTkmqvx5a6fQa/++R2l6l7NnX6uq05URU
-	 6RHp+5+0YXLVQ4lRipLVy5XwNaz558gzkMtvyvSlMzYGVvePsAVOg7AfuKuvGPXwWjA==
+	t=1795988483;
+	b=HNMV/9pD5jnRsXcJUZQT3l1G/jbPRrUEi8XJHtK9DqzfPvOsxlzNPodptuFRRUpMY8QT
+	 rNggdSiwJheuE3d33XMjCxePkD3SHq76O4QQYznTUG/4UJsP4R0c6B1DDGmoaCgJzP28E
+	 lMEya8PBVCAMMF3kVviUJU8wK8Uqii24AvXQodswi2cJEZcLFAc3BskH1RM5t9JcZ441K
+	 yTB4DJvV6tl9Xr4NpZGlYrKhtW3O+SvvkbRMrsFv8dSwpstTG1p4DbigJN+ct63abKK6/
+	 eV8QPW6GuhfrFTIQibOG0z5gLH1sz3aoTJj8tvaYB17WTiMXnNrSx5QhOn5/tx6sh3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987665;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=o/t/0vOTfQke3VZjGdsG5gFXl3A1Ci3/GF7SQb4B+j4=;
-	b=A/hMEOTtUfdU9WRkkKSH4w23NR5BCsP2KmRCHqOOJ+ukWNsrIn1o8d9po7c7NjTWtHpY
-	 1Gb3Vc9AhTA9a+Z/ikrx3XNntHFfS4fvfMlVGJsDezE3u+kGrXRcgUy+MeFUK2Kzx/Ysn
-	 o04J/IeB8QXj7v18gQBo/AfA6dUB7bWs0epCn4rmww6s77nDjyf2ckXpUHc5pt2ECII+q
-	 0I67JnvDc3PtEwR4mDvN2h3UiYiearIRTLnxNemwWEcT1QuYcmU4DkBIF3uWK/v+EeaWu
-	 qP8BNQvV7z7OIntw9l4USg42mU7bbqHgbeMGzo9fW1bY29VtYc+bHpM6YilCEgCnn/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795988483;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=nY6zUm6Wj99LULzuy9o59+OtkWMuzjr6ZV01CGut4Eg=;
+	b=bE8iOdec934pvlVxiqjC5v7PA1Nj/7UqSjzNidvjGROnnYNOTae7tEVaAqLeFSnSod7/
+	 zj5slSN87othKTCgnP9FYdtXRZ4CoycVwdb49uHWdz5TsB4U8XG9neot6H9tlvHVkKudd
+	 PqA1QaCr7v1XVLIMfR1LkYBpH3iEzPpYtDeFGluHQUzcb9JlZ2Mn6fkEP5+2NL+wH4P9y
+	 P4b1aoPEY20OmKUejp1RTbjeWpcZs9ZJaQBl0iQP7v7oMrYkwX7eRZJNqEagec+bwws4I
+	 IZciCft6EloIngWQ4bbZYcooaQMPcXS/EVE7/UW66g5/guhnFYE9972/0wy/Ubdzc6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WKzzUt37;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNFwSlW2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524B1606A68F
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 21:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 524B1606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DA862606A31C;
+	Sun, 29 Nov 2026 21:41:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WKzzUt37
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so6160556f8f.2
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 13:27:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795987664; x=1796592464; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o/t/0vOTfQke3VZjGdsG5gFXl3A1Ci3/GF7SQb4B+j4=;
-        b=WKzzUt37EEDW4ntqs3/qGjJ6+56wNMbvS5jVnM2/4bSWnMSZn04CfZIbhZOdUT+fLh
-         X1lGMv4vaSUVLAsRnhR+4fPcA9qtjmqMrO54H9SMwgKMga6zxJLznt0uWvVJ4RRGUg5s
-         9sFBEvD8Sk1LSe+aSB3TeoFnVgxMbMaMFoiRUhadVTn0deChBXSPDN7lz1go6ngIAM2L
-         NTXKVCSFu2arTw+MFQHElgRfNcaJpOyd7AHlCzs0qQ7fr6KG78VldtmDzPYc85ofHqyV
-         J/MsKnTlgTkpGDidEQLHenui70+1vqD8y9PveEVokGhq+hUVc5zcounGGmwoOvYe5snu
-         mkVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795987664; x=1796592464;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=o/t/0vOTfQke3VZjGdsG5gFXl3A1Ci3/GF7SQb4B+j4=;
-        b=WYbah5if6vHBCxwsrdE2DR4XW5T8K+1cuvHB312KjCA5FLxKESJRaTH0XUI6Vue/sp
-         6qqthu/aYI5ce9/K0hncGECkPDvS7kLQDdKK2onjq3ffrwbubqVaBAxO4EMaljXJUa0U
-         lRpcTH1UrIDox/N11kYdNV41g1gnrIG93VPWTf3BDB4nxkgWeVSo1oaIfYBOaIVNPFUa
-         dP2SFhwVC6XGe9Y9cxA4cXzT6dmWiO2k7oFrbydyVkq3JaOeLxOj0EEcRmU/uEQeDJYL
-         238CP+pBEa6qHlEXOI0Vf7BYJk9T8lO9C0AQqIX1sLHEYInTnsbFCw/KpBtzEhFmHd3U
-         R7Pw==
-X-Forwarded-Encrypted: i=1; AL+hErE3gBEKRGMLyk2dno0yqFkYlLcTfhiKN+g2YTRPtfowxFok/moQgDw6dgCE0ytj5T9m+F+9E5I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rPryevMhjtommGcf8gI4An7oLB1S/dyRZaRVFJdmq8oEGADfq
-	Kc7mJmqnSOXPBqA9aJtLBkUyXbk3/JpKSB99d12aRZk4JuMMCBCYRfmi
-X-Gm-Gg: AZFdTZcTsAsMEHsX6O+qVcjvGzW2DAOovblrvkFSWhJTlXtN++SuwT0VlJSvGr6JScV
-	7X5GDbxjLmyG0zoFofXeZVt9+WGAK73FvKhS7gKkK3dzE9DEtJDIsaw3m2VB5zhFeB/HVVT0/yw
-	OZje27aDEAnBqDQZ70AvM17iQDt+IqJwe+xrJ6hsrbToKBI0afT1sSCojL0dHLfv5A7X3HHhS7+
-	8VyTgS8OKsQAhfZEANIvfvCvrvCKYmrgJtIDpRgdnSLJfMMwm1jxlbHsjl9g5wMfhafPBDYoxXP
-	/NZcNScBWxhPKEOVH8vRJA4nSunR70zHGj7s+PT8TLgWBfsyEamI1FBkXX0xHM5l2suI4M0zSop
-	0K1Tw6zivNkkpFyCmLX1YWaD2IKdfPtUiMIZLc90cbG3goRrB6CdyB2PHi2stnBLtYVsIBHlnqm
-	tq3UdrsDhg7uoi8bzmUx/uUNBz83LFOX24fsxH5+u6Y2IsTLy1+8WCkM7mKaJ3NcEkgcwRxvoJP
-	tn8ed/Bz//nu8Uz9g0wkKxUMuld+NDxseZxPRkohibOznuwMYk3FLgwaijL/MA8qvjQTZ82Hebj
-	8YAWd+osIxEVWDOCYcm4aNVZ
-X-Received: by 2002:a05:6000:26ca:b0:4a7:1fca:e52b with SMTP id ffacd0b85a97d-4abb0e469damr64381801f8f.19.1795987663566;
-        Sun, 29 Nov 2026 13:27:43 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm69370543f8f.24.2026.11.29.13.27.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 13:27:43 -0800 (PST)
-Message-ID: <2057c2e3-a564-4703-ab24-f3b90c5ce3a6@gmail.com>
-Date: Sun, 29 Nov 2026 22:27:39 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DNFwSlW2
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E57DA1F00899;
+	Sun, 29 Nov 2026 21:41:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795988483;
+	bh=nY6zUm6Wj99LULzuy9o59+OtkWMuzjr6ZV01CGut4Eg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DNFwSlW2R8eLTTtBf86ZQcTHxefB2tYHw3CVfqYRZ3TUeAwaWzHgpZ5adKXNVkUXv
+	 krCGNXvm8yKUpYNUOVblr2V03OFMINI7CfIjH/ryEgTOA9KbOzDpbgDy8aCifawzIn
+	 TgbTuf9rdSfJqLnhN9lATJl37ic9tHUsp2LGo7pzMWf52xS22fOJgAzaI/L0tdK9hk
+	 lck+Iewy5zXdr1fINFeLkWMLtykEEQsoaZ1+x73qhnCi0gkJhIzOhWXZ6UimjeZKu0
+	 Fd+5bbZKgAHs+Pji8SNoDWD2afzzy0P0jqvxeg+elFx2swKdy3RAFvFm6538PPws/U
+	 vKi28jM0NNG+A==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-doc@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	Guicai Ma <maguicai@kylinos.cn>,
+	James Morris <jmorris@namei.org>,
+	Jann Horn <jannh@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Paul Moore <paul@paul-moore.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] KEYS: Return user session keyring on lookup
+Date: Sun, 29 Nov 2026 23:41:13 +0200
+Message-ID: <20261129214115.3043489-2-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261129214115.3043489-1-jarkko@kernel.org>
+References: <20261129214115.3043489-1-jarkko@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,101 +69,139 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
-> kmalloc_nolock() must not wait for locks, including seqlocks.
-> get_from_any_partial() therefore skips read_mems_allowed_begin() if
-> spinning is not allowed.
-> 
-> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
-> mempolicy_slab_node() calls interleave_nodes() or
-> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
-> since commit 274519ed414b ("mm/mempolicy: protect task interleave
-> functions with tsk->mems_allowed_seq"). The same applies to
-> apply_strict_numa_policy() with slab_strict_numa.
-> 
-> Consequently, a BPF program that allocates using kmalloc_nolock() within
-> the write section of that seqcount, for example in
-> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
-> the seqcount can then even sleep in atomic context.
-> 
-> Let's fix it by passing whether spinning is allowed to
-> mempolicy_slab_node(), simply using the local node for interleave
-> policies if disallowed.
-> 
-> While not perfect, it shouldn't matter in practice, is in line with
-> !in_task() handling, and slab interleaving is best-effort either way,
-> unless slab_strict_numa is set.
-> 
-> This has low urgency, as it requires a BPF program to allocate with
-> kmalloc_nolock() while the task's mems_allowed are being updated.
-> 
-> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+In lookup_user_key(), looking up KEY_SPEC_SESSION_KEYRING without
+KEY_LOOKUP_CREATE installs the user session keyring into the task's
+credentials when no session keyring is present.
 
-LGTM:
+Mutating credentials on a read-only lookup leaves credentials cached by
+other subsystems, such as file->f_cred, out of sync with the task.
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Return the user session keyring directly without installing it, and check
+the resolved keyring in keyctl_session_to_parent().
 
+Cc: stable@vger.kernel.org # v5.10+
+Fixes: d84f4f992cbd ("CRED: Inaugurate COW credentials")
+Suggested-by: Jann Horn <jannh@google.com>
+Closes: https://lore.kernel.org/keyrings/CAG48ez0XjVSR=M--UBauTm8sJuc+ZbhKzaPa3a6wrSVHyoKevw@mail.gmail.com/
+Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
+Tested-by: Guicai Ma <maguicai@kylinos.cn>
+Link: https://lore.kernel.org/r/20261127121433.2400766-1-jarkko@kernel.org
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+---
+ Documentation/security/keys/core.rst |  6 ++--
+ security/keys/keyctl.c               |  5 ++--
+ security/keys/process_keys.c         | 44 +++++++---------------------
+ 3 files changed, 16 insertions(+), 39 deletions(-)
+
+diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
+index 37ed42382f16..e3a215e55f81 100644
+--- a/Documentation/security/keys/core.rst
++++ b/Documentation/security/keys/core.rst
+@@ -165,8 +165,10 @@ The key service provides a number of features besides keys:
+      When a process changes its real UID, if it used to have no session key, it
+      will be subscribed to the default session key for the new UID.
+ 
+-     If a process attempts to access its session key when it doesn't have one,
+-     it will be subscribed to the default for its current UID.
++     If a process attempts to access its session keyring when it doesn't have
++     one, the default user session keyring for its current UID is returned
++     without being installed into its credentials.  If creation is requested,
++     an anonymous session keyring is installed.
+ 
+   *  Each user has two quotas against which the keys they own are tracked. One
+      limits the total number of keys and keyrings, the other limits the total
+diff --git a/security/keys/keyctl.c b/security/keys/keyctl.c
+index d6b10fd67627..b11716f88ded 100644
+--- a/security/keys/keyctl.c
++++ b/security/keys/keyctl.c
+@@ -1682,8 +1682,7 @@ long keyctl_session_to_parent(void)
+ 	 * there's no point */
+ 	mycred = current_cred();
+ 	pcred = __task_cred(parent);
+-	if (mycred == pcred ||
+-	    mycred->session_keyring == pcred->session_keyring) {
++	if (cred->session_keyring == pcred->session_keyring) {
+ 		ret = 0;
+ 		goto unlock;
+ 	}
+@@ -1701,7 +1700,7 @@ long keyctl_session_to_parent(void)
+ 	/* the keyrings must have the same UID */
+ 	if ((pcred->session_keyring &&
+ 	     !uid_eq(pcred->session_keyring->uid, mycred->euid)) ||
+-	    !uid_eq(mycred->session_keyring->uid, mycred->euid))
++	    !uid_eq(cred->session_keyring->uid, mycred->euid))
+ 		goto unlock;
+ 
+ 	/* cancel an already pending keyring replacement */
+diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
+index 3af71c6322af..cdf03b8124d0 100644
+--- a/security/keys/process_keys.c
++++ b/security/keys/process_keys.c
+@@ -356,31 +356,6 @@ int install_session_keyring_to_cred(struct cred *cred, struct key *keyring)
+ 	return 0;
+ }
+ 
+-/*
+- * Install the given keyring as the session keyring of the current task,
+- * replacing the existing one if any.  If the given keyring is NULL, then
+- * install a new anonymous session keyring.
+- *
+- * Return: 0 on success; -errno on failure.
+- */
+-static int install_session_keyring(struct key *keyring)
+-{
+-	struct cred *new;
+-	int ret;
+-
+-	new = prepare_creds();
+-	if (!new)
+-		return -ENOMEM;
+-
+-	ret = install_session_keyring_to_cred(new, keyring);
+-	if (ret < 0) {
+-		abort_creds(new);
+-		return ret;
+-	}
+-
+-	return commit_creds(new);
+-}
+-
+ /*
+  * Handle the fsuid changing.
+  */
+@@ -720,20 +695,21 @@ key_ref_t lookup_user_key(key_serial_t id, unsigned long lflags,
+ 
+ 	case KEY_SPEC_SESSION_KEYRING:
+ 		if (!ctx.cred->session_keyring) {
+-			/* always install a session keyring upon access if one
+-			 * doesn't exist yet */
+ 			ret = look_up_user_keyrings(NULL, &user_session);
+ 			if (ret < 0)
+ 				goto error;
+-			if (lflags & KEY_LOOKUP_CREATE)
++
++			if (lflags & KEY_LOOKUP_CREATE) {
++				key_put(user_session);
+ 				ret = join_session_keyring(NULL);
+-			else
+-				ret = install_session_keyring(user_session);
++				if (ret < 0)
++					goto error;
++				goto reget_creds;
++			}
+ 
+-			key_put(user_session);
+-			if (ret < 0)
+-				goto error;
+-			goto reget_creds;
++			key = user_session;
++			key_ref = make_key_ref(key, 1);
++			break;
+ 		} else if (test_bit(KEY_FLAG_UID_KEYRING,
+ 				    &ctx.cred->session_keyring->flags) &&
+ 			   lflags & KEY_LOOKUP_CREATE) {
 -- 
-cheers,
-jose a. p-a
+2.47.3
+
