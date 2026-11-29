@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795917944;
-	b=rXEP/ia5rNyL1rVoSfqjuHx0ZCmcnTCj5onl70WUXK41UC88AVERkYS6g4oZP9okkVXi
-	 qoJGChq48wzUoBbbxB+frdONhOIG4WL021k7HUvcDb8Psp5lYKP2XGau5qQoFM/wFuIXd
-	 6IE+ZJFoFbjWW/ghhk2ujB8KJ/tFjPFjSJSfndna+hLwDvBM9xSo0G6f0hdw9OWguvPI1
-	 rlH1WQcJc+gWf7d6C/ATs1DlRKn1IY16AnlewUdNZfKOLBUP6ByitCBuB/N2hQkvr5ZvD
-	 zWGDZ26DC8RuKyItV/kNA+D2cRxMQFELz4bhLieWyBwWHmueVSgQKPjH2fgbTDu7MEg==
+	t=1795918108;
+	b=igClbV+kkcqyDSbdzgXo+pzKGqgU/RUBvc+KP3zvUvEVSheh0JjCPP1LqWPXMboLH724
+	 0bhIbZPfGYcNdxVCHxo+kqbGoX6eYZRLGoflYcCwqXlh+BakA2dAgE28Nk5FHInoTt3Wg
+	 jGaKeSpZSb1NzPwKgDRGLkV6ydGN+M6b7wkGLrS03LgQ5LL6egeNiGHfQT1t6NzUB2i49
+	 WBuGnJ03GSmbiFqlfme/D4s+Bafuy7K+hvfgPzipX/kwMkF5jU6bY2h/Bl6aKNlD25MhI
+	 NfU6gXu+c4psqN0Wch0kyajQpoGWKGu/Z9JlpP3IsSepYNcB5Hf1ww5DwvNERRgL31w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795917944;
-	h=DMARC-Filter:DKIM-Signature:To:X-Mailer:Cc:From:Date:Mime-Version:
-	 X-Original-From:Message-Id:Content-Transfer-Encoding:Content-Type:
-	 Subject:X-Lms-Return-Path;
-	bh=pjN+ykfGG6wgHMfBjUlVq97lCbwitzbnv4vorEy7WuM=;
-	b=VxklQlIuy5ySP3JROyF8YllbWUEfuYZCRUahOi10AMo+DCIQgf2BsbzDsCs5kX6Hh58o
-	 PWGjgt9TZ8iw3UrQE1SPWtiDMZ78SV24gLnK7kKUtR6D/3R6JI0yEb9G0L5RKuxszUnEF
-	 kb/NcoRo0mCGXTrVx2lvo+om3+7O5og1qM0QFvWt4jBSFLxGUpVTj3j9IqqM/JiCnQ8Jp
-	 3tRo7egK7Gnk5R7vp3TrRudjcV8hmdU7iRO0m4tnhftlArrZV15t4PUtex7K9UWofpUR8
-	 eOVYfcl9i/PEogavzM2r/jB744mXNrzSVa3Eof/s77PRsXJvuDeC/hGj/oSBGf3UKqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795918108;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=CSosha9ZEjfYEy5t0nItoEb1y5qdowSyxb7K4qjuE269BHVeN9gVCZCDI4bMDpCenG6+
+	 Naf8nhv0nHRDHFySk6x4J7L1lQIuqqNMqmaP3Z8eizc2OaGW8eS72J2nHjw3hYODAMyXK
+	 XNwBTGn15F9nD1hQhhgtLZHCONjlEfJI3hve8Lz3TGV92h/acsUw6qe1wPfa+EM9FRrDn
+	 gGlhhdCGKAAY1ym2hMCB7rMz/XgCnXzGnbCiMlEuy+oik6UMWlt5JbliXU9yUPXFbWy2c
+	 wm2Jzx26nU4yMZBzolqdx/j80SHPN+dSh9zKuSw+ciBkMheQlHd9x0dU0xIdHBtlwtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=F01avAuy;
-	arc=none smtp.remote-ip=209.127.230.113
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArQo9CVK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA7AE606A31C
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 02:05:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA7AE606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E410606A323;
+	Sun, 29 Nov 2026 02:08:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=F01avAuy
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1795917937; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=pjN+ykfGG6wgHMfBjUlVq97lCbwitzbnv4vorEy7WuM=;
- b=F01avAuyw2QqVmHY4qUE9jByiivLZ8UirjKJjM1iuY0X47KeaEH9VRfmPqIb+NytzKGCBB
- Rvq+Nx1qokF3G2d+1rK8SiW1S3/UKc14TceTBU6ZVDsVo4sLDYfgh0EfrUkadZWLkKxGe+
- 3rbRo5pnkX2qx3gFjV6xDpyQUwOWsi3slocz5Dzo8x/ctOTkFG1SeXyPtLiihvVP/ysXA6
- aibYqwkHbVyGdVqwe5E02v23W6c5l6uMDvenHS6mJX43FbjpO4xNzhoKEuQAT2yEk+a9Bw
- Eh+CEPQs3Q1gjKeyaycwG2sSM1IhtybCLze5dEuHX4N8wQI/xKmFTVLjImNhrA==
-To: <netdev@vger.kernel.org>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Cc: "Zhao Gongyi" <zhaogongyi@bytedance.com>, 
-	"Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, 
-	"Jason Wang" <jasowangio@gmail.com>, 
-	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
-	"David S . Miller" <davem@davemloft.net>, 
-	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
-	"Paolo Abeni" <pabeni@redhat.com>, 
-	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
-	"Narcisa Vasile" <narcisav.kernel@gmail.com>, <stable@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
-Date: Sun, 29 Nov 2026 10:05:08 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArQo9CVK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD991F000C1;
+	Sun, 29 Nov 2026 02:08:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795918108;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ArQo9CVKQaYd1eX3c7X21XmpAmG1/J+dJXJpItZzeeEoNG2N3xu4xt1XLQ9zaxb4u
+	 qa4QccQvrTi/Eennq0nhyW4YNrl5RXQk5mNrMDoHOArlf1CPHABoVMcYb3cOK6R9wq
+	 siYRTCTzmQI5ttsUtxdUDgwPxsDKTLfMh42lh+RH9MyHj9QdzRozXyz0wdi8VLNNmR
+	 /p42G/HWvrqfzKXYHCiadSnVj1qGxZKR5DJwLM9AIFgKGaF1QOIt3vIoFGLCh8GP30
+	 LDDTAuXVlxJdx7CbPlWPkDdwEA+6subZcyyEUOJC/H78wSmFys1fjnlYSOS25gODG1
+	 Cn30ggV1VCYdw==
+From: netdev-bot+sinfo@kernel.org
+To: Zhao Gongyi <zhaogongyi@bytedance.com>
+Cc: netdev@vger.kernel.org, Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+ Jason Wang <jasowangio@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
+ Narcisa Vasile <narcisav.kernel@gmail.com>, stable@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] tun: reject oversized skb head allocations
+Date: Sun, 29 Nov 2026 02:08:26 +0000
+Message-ID: <179591810699.3294.15462851973224225151@kernel.org>
+In-Reply-To: <20261129020508.70428-1-zhaogongyi@bytedance.com>
+References: <20261129020508.70428-1-zhaogongyi@bytedance.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,65 +65,23 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-Message-Id: <20261129020508.70428-1-zhaogongyi@bytedance.com>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset=UTF-8
-Subject: [PATCH net] tun: reject oversized skb head allocations
-X-Lms-Return-Path: <lba+26b0b886f+a2f420+vger.kernel.org+zhaogongyi@bytedance.com>
+MIME-Version: 1.0
 
-tun_alloc_skb() moves payload beyond the page-fragment capacity into
-the linear head without checking the resulting allocation size.
-If the head exceeds KMALLOC_MAX_SIZE, kmalloc_reserve() retries
-without __GFP_NOWARN for tasks eligible for pfmemalloc reserves. This
-can trigger a warning and panic when panic_on_warn is enabled:
+Hi!
 
-  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x111/0x140
-  Call Trace:
-   kmalloc_reserve
-   __alloc_skb
-   alloc_skb_with_frags
-   sock_alloc_send_pskb
-   tun_get_user
-   tun_chr_write_iter
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Reject requests whose aligned head, including headroom and
-skb_shared_info, exceeds KMALLOC_MAX_SIZE with -EMSGSIZE before
-allocation.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Link: https://lore.kernel.org/netdev/20261108180953.67715-1-yanhaishuang@cmss.chinamobile.com/
-Cc: stable@vger.kernel.org
-Cc: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Cc: Narcisa Vasile <narcisav.kernel@gmail.com>
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
----
-Full W=1 builds on net (x86-64, GCC 12.2.0) passed under
-allyesconfig and allmodconfig with CONFIG_WERROR=n. With WERROR=y,
-baseline and patched builds failed on the same existing warnings.
-No new diagnostics were observed after applying the patch.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-TUN/TAP selftests had identical A/B results: TUN 7 pass / 84 fail /
-12 xfail; TAP 0 pass / 3 fail. Geneve and interface setup failures
-limit regression coverage.
-
- drivers/net/tun.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index ae05b1e58..771c8bba8 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -1570,6 +1570,9 @@ static struct sk_buff *tun_alloc_skb(struct tun_file *tfile,
- 
- 	if (len - linear > MAX_SKB_FRAGS * (PAGE_SIZE << PAGE_ALLOC_COSTLY_ORDER))
- 		linear = len - MAX_SKB_FRAGS * (PAGE_SIZE << PAGE_ALLOC_COSTLY_ORDER);
-+	if (unlikely(SKB_HEAD_ALIGN(prepad + linear) > KMALLOC_MAX_SIZE))
-+		return ERR_PTR(-EMSGSIZE);
-+
- 	skb = sock_alloc_send_pskb(sk, prepad + linear, len - linear, noblock,
- 				   &err, PAGE_ALLOC_COSTLY_ORDER);
- 	if (!skb)
-
-base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
