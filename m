@@ -1,95 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996599;
-	b=OAxgymb2/6BS+gqvSvIVZl4aLdAxQ1weyGd5IdIsusAgSCjC8OaDlMRiEiQbr9fR7+uw
-	 8l+DNYzk6H5/DAjFODJFOkrz1NpkzqMLDfg7U179Wc3Y/g1fzA+FxuRiiUG+MpDQr2feG
-	 fJIllkzjQgrsD5+F3XqagbzSFI2rr5uw+rAsQIUNHG4QyG/Z22KBzY2MUh0RCm/GF46yh
-	 hdTyLVQuPjSBtBb3gPlUVl/irWpU3o8NohU2PG4bdigrxy/OiLgyLZUN4WUnp2QRCXQiF
-	 KMpOs29TIExdeFC5hOgzAAu9EJG0VDHc8uhfRs//kpX/7nmQ99wGDS4ZvOhhyasYpcA==
+	t=1795996633;
+	b=tD4vRSC0ZCVmBomNa1zKVCd5eOj/SHzPX/36YeH6CgCVKS+ubR2X6axMpdT7xEcLXVrm
+	 lUeFq0raGvo3A8Yvg61hxcrtFYwY1C1XmYLrq3+m78DM8m0/h8tw4+WDIJADB+Phz5k1u
+	 85Ek6/+d5Rc2life12PiBJvEn8v/IUSG7Ka2buQK48bXUf2emVYLRJLlIGzxDL00mZLJn
+	 jtPGFcIDBCPCWLfDIli/DxWFD5V+yW/39tEGVJCDnyZrPbVvuLCtJQ773t+AVSFeFGr4w
+	 HSaeNy9i5T2psS/A9hxFw+sd4neC6CaSw5j+cyjbHl/aL5cXNc0ieSikUau26lZn1Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795996633;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ApdBbJ3yMi/WN8mzTwjrkq9JhvtZqkWS8OJcmo4nqmE=;
-	b=b7AkLVz9+gse/4CXKHmbPiilWfhEUH+Wa1l/Pt+f4F6AH5pKcPHe0in3sU98X8o2IuAG
-	 rIh0ZQEYJTT4WP2IZqVbx5S4ExRxQaZHF8ETo+UljPGxox1EwPpVydgjoTdBHh2l9oKc1
-	 udsE4VYNKjztUIFh845XaX+s4FYv50E5NSzf6jw+9JnoTaDK3MOx59CySiVUF9yacAa9W
-	 3RsudKSBXZwBfuUlaECya1ozDVhGRESpH+E64gzFG/MDc55vaD+4HpxNFLGjoJB7PeNG/
-	 2GZ6uq2QUE7cEIUOMX52kDrH32m4qxh8posqtpQuki6cWxob+EkEy42Br0zan8+gaHg==
+	bh=U5sFoP6Gcpm6Cw2rr4JItJ4kaazb+8lpwmxRGguEC/g=;
+	b=g7QejUExdr6TIIzBqyyqJYYTmZSZtiVVwTv383edeC/36xeAc82LmM21x2myf0VYB3Er
+	 77N8h2H11BA85Gm8dF/UNQqJczdIL4ArfbWYtcULcgCRdA7l5f1bgA0sMcNr6zpKys3eY
+	 G6V1MncmGBsvQ9NUQXo1UP7of6i7Xn3BZHLMSRhCNCUhrzISvIIgTLT82oeUe2qlxP5Z5
+	 IZGx1PyQu6IbNV6RvKCkWWpdtOH3FZMvQzijMjxYroWLWFOi8ZsyV34Ew6ILCO5H52k22
+	 eRcRXVx1/MNfTQBWMMvZKhj/hvpUgpTmwkmP8IO/1JvRTO3wWynMWldyIPAKNF7UEmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andrii.net;
 	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=W3OBEZAy;
-	arc=none smtp.remote-ip=209.85.215.226
-Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com [209.85.215.226])
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=mf8wkX1J;
+	arc=none smtp.remote-ip=74.125.82.227
+Received: from mail-dy1-f227.google.com (mail-dy1-f227.google.com [74.125.82.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD38606A31C
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 23:56:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFD38606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42E5606A325
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 23:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42E5606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=W3OBEZAy
-Received: by mail-pg1-f226.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so6052043a12.0
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 15:56:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=mf8wkX1J
+Received: by mail-dy1-f227.google.com with SMTP id 5a478bee46e88-386b8f2f671so5677743eec.1
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 15:57:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1795996598; x=1796601398; darn=vger.kernel.org;
+        d=andrii.net; s=gmail-2025; t=1795996632; x=1796601432; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ApdBbJ3yMi/WN8mzTwjrkq9JhvtZqkWS8OJcmo4nqmE=;
-        b=W3OBEZAyg9M0BN/h8DX+RBTnvV9Oebe/9SM90Juin5IntmarD38s6HCkEMlUFYbfnP
-         D4iITIsu8EON10siuSYpsV1MgiO3AHRhxrCnVfVS6HJxzxjubVOtezG0cwv4NdeVJ7/A
-         V4Hqa/sF1c5QYLk9gVE7x77pyv9GfTrRzci4SjJRpQBYV4Vxz0wiatmPLUcdl3Q4IRBc
-         t3YREJxrpXKsOt+PCUeB2GBaHGkBQOEYPQqc1QENAYETygbCCZyutLHY8u3iiM3LwbBW
-         JF+PYCawCwUd6F4/FtjdOcR+JCk+Zc6oTrqQq8NM2eELtQTDqylWUG0RrEO0Glcy+EJT
-         rzdw==
+        bh=U5sFoP6Gcpm6Cw2rr4JItJ4kaazb+8lpwmxRGguEC/g=;
+        b=mf8wkX1JQOxI5Kk9Ie6sAuTJLK/4LbV+nLzR981zTZAWLV68F7ziKjxC6ML2dnugUc
+         iE3443NwVgk6lWF7SdMf4ZRCqeqtQLi177IWYdAR+huUlwnKWmeJvs27FpthVKAEuS34
+         gos0q46/ikfIy2NcfmbJF02gQFhwS2w1+bTy/9ckOATbTQSl0dwgRdMT0BPaAlzIUS69
+         jmn2WY/N+122cqaCwM1XoKFuYu7irUX7DsPG08YA5f7oUZOUSUUwxtF5ViX1m8a0uYMj
+         q+oVOo5o4shv4FqOh5rrD3YliLeMpEajA5prEugfDO1w5d22qipcNpKZld2Qw76VnUIY
+         QTuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795996598; x=1796601398;
+        d=1e100.net; s=20260707; t=1795996632; x=1796601432;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ApdBbJ3yMi/WN8mzTwjrkq9JhvtZqkWS8OJcmo4nqmE=;
-        b=J5DzdkbZjSyNqnqtVhG0IRhEdjc9pu+xC/+P0jXeYBnJpCktHHsMPBsiBFCH/QOO0w
-         6lPhh0lbYURYbK0FUe6buRcEIiCN5WbmDD6TR0bqIUeaEp8mjcF6cMt/ZpmNECqoO7Mi
-         Kd15QCzphwckBOcNTTEfmRM9UhjtyBCuX2F58+1Ll5V2eCNE+4oyX7C3W/Q9F9i1zTGR
-         HNgd5+TJhR+33zilOOE2LafeQbK3PXBqdTHShiuBhJfp/KCkSHkWGjSk+OIxWyORxWjX
-         U1rluEAQ4RE5BgEDwv3YzkYcK7hF0SIT/X3l8hzp+UEPlyKj8Mk6G2hyqVGhIc7uwrpU
-         BlHg==
-X-Forwarded-Encrypted: i=1; AL+hErFwSCDO/JkMkD7R83zHnRMCbKbG5WvRMcPOY80s823OVt0qXZkxnojBPyHUsLdrO9wKlvPplfo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z943QrS5P9aIiBDzWu47ZkKv3F3JaYpqw3AlGl1pW3+MCO4IpCt
-	68f6wiKpP/+H+lcoCdwzuRvX12VVdrh3e7c5gMZjdplIZNwK6jX7rpTVMiLqhers0b65zXmNdXs
-	rJWjTroP8tH++0LRDlUL+T2RelyQYpasp2KRli4jcaWQ0TniQhQUA
-X-Gm-Gg: AZFdTZeMpMRaDhE8bPayrJS9zpSBuQGBx+Ev8oXk5i8Xa3uUHYhui7maAZPS+L0DX/c
-	1h8ry+WLjOsb989PRwXel/klYz7JFn4ikoXMXXYFb8peKkbC20pl34DHOT1bCrwEZP+F9mDN99l
-	Elx68eFlRBAA5z+IOhqK55mp49oipXFZCYdnuZKTGAH+4SbOUkVWbSjtZpb7hO7uGi0xcBObGd1
-	k01I8rUfHzQj3aFMeg413OWC2MomN5cuVYYxeKU+1PmNPzd8zdhG6HcWM8bvGKds0XNhJ+vXaSf
-	FN006T+WpzT0cKRSKaqlhdv2alXJjBYFWugub1EGLZcR0OC3h90vaH7bZq4Pg0QsVfW8Dj248l3
-	dxZgMN5a9GtwYR9zUTyUXHg==
-X-Received: by 2002:a17:90b:3d8d:b0:3b3:b750:d2ed with SMTP id 98e67ed59e1d1-3b41c7b56c9mr32570288a91.8.1795996598156;
-        Sun, 29 Nov 2026 15:56:38 -0800 (PST)
+        bh=U5sFoP6Gcpm6Cw2rr4JItJ4kaazb+8lpwmxRGguEC/g=;
+        b=fJeUNDQp0eJhk/JEGOSviPWFprI1I8QvXztvTnzLVqTPsA5kQhsu3rkBDbrt2fxOCl
+         8sHZ8FUdUAjtmr08myrw4T1Ff9ShN3gS6Z3FtIPkTJXYLRJwuUgUZRHDvpfHDywGELlo
+         +bfuqscUn+5RALzg+vbXhUsiLvo1FZRB0SN4hliRIEawp9RrwNIDZDXTbQLmstEeunC/
+         Am+Q1l6+J4I51DfoHTz0yUb0b5irkeWe/43QqZbhmgbxOWbnz0pu3kdwlRfT4quOzqbB
+         iLWCHSN0Ybmz0uSXCP7ItGX8o6eiK90aOByzgw/NLCRLNTpH1LQSDgeaxD74l+FLBNMK
+         kQ0A==
+X-Forwarded-Encrypted: i=1; AL+hErGEz5/B1DzprlU+BxlUVCLJFLxR58f5B2Ovswv9TXDrZi+E541ydfQb1G3TWVFUA9Cefs8lPXo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8/5B7SOxZWyoYvyng13LbRe5Of4YGz8dPakBilN7ZUHKlHR1NQ
+	dnKawpbE7EcH3dZITE9UmuhyMzGT+rIGSF8AOaWCYaOFeZUJc7LDG2XAu2n7la5OYCH7CSryS/B
+	Rg8sA5YOUJglxfKzi5ltkaTZTYcd+aXW5CaVF9Lmv81agzHhm6BSQ
+X-Gm-Gg: AZFdTZfsIaJYvLQayAJCNq/F7xh22LZRC5QMe1VFRsavuZQQzuGdt7cqh6Hmj6hbqeh
+	FV8xF20V5Q1v63CQ7bbvqMdw1/4xNqaW65htf0Qp1kVTxmDgKy5sAN5UaJ9UgqQ3zs1ai5RHCpo
+	gIbvCuz+zBCtPaonEkZxbXKHC1h9dLs+2w1fwfgvuExqElv8mVVxCb+Jaq5kudEdN043uO8JwdQ
+	mMeY4WlQnY9pf6esB+FRiRFscHNj26dUp11MBRRsmWsmxQJgTIChvNf/K+XQBCIAXvdgDsLFo3d
+	04JgoF1F3DEo/nWCv6SuyR2wZY965TGyfNMsMj/ugV+TouQve84X+RiWkIveFzS89rAZ/2GyeEK
+	Ga1Hx0oBFf+byQkRymsl4FA==
+X-Received: by 2002:a05:7300:f68e:b0:386:240c:19d6 with SMTP id 5a478bee46e88-386241b6d72mr27556453eec.6.1795996631870;
+        Sun, 29 Nov 2026 15:57:11 -0800 (PST)
 Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ffed164sm9305808a91.4.2026.11.29.15.56.37
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38567cad5a7sm4903286eec.24.2026.11.29.15.57.10
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 15:56:38 -0800 (PST)
+        Sun, 29 Nov 2026 15:57:11 -0800 (PST)
 X-Relaying-Domain: andrii.net
 From: Andrii Tereshchenko <opensource@andrii.net>
-To: Willem de Bruijn <willemdebruijn.kernel@gmail.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
+To: Eric Dumazet <edumazet@kernel.org>,
+	Neal Cardwell <ncardwell@google.com>
+Cc: Kuniyuki Iwashima <kuniyu@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
 	Sabrina Dubroca <sd@queasysnail.net>,
 	Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	Florian Westphal <fw@strlen.de>,
 	netdev@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net] udp: drop skb extensions before deferring the free of a consumed skb
-Date: Sun, 29 Nov 2026 16:56:37 -0700
-Message-ID: <c3d49b69-bd8d-4c34-b02d-60b64d175610@mid.andrii.net>
+Subject: [PATCH net] tcp: drop skb extensions before queueing a received skb
+Date: Sun, 29 Nov 2026 16:57:10 -0700
+Message-ID: <bd169df0-f88c-417b-91aa-c9b0f11a28b8@mid.andrii.net>
 X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -102,57 +109,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-A datagram that recvmsg() has read can wait on another CPU's defer list
-with its secpath, so its xfrm states can outlive their network
-namespace. Over an IPv6 IPcomp tunnel, as an unprivileged user in a
-user namespace:
+secpath_reset() keeps the xfrm states when another extension is active
+and a clone shares the extensions, so a queued skb can keep an IPv6
+IPcomp tunnel state alive past its network namespace:
 
-  WARNING: net/ipv6/xfrm6_tunnel.c:341 at xfrm6_tunnel_net_exit+0x7a/0x1d0
-  BUG: KASAN: slab-use-after-free in xfrm6_tunnel_destroy+0x3da/0x470
-  Write of size 8 at addr ... by task kworker/0:2/40
+  WARNING: net/ipv6/xfrm6_tunnel.c:341 at xfrm6_tunnel_net_exit+0xb7/0x180
+  BUG: KASAN: slab-use-after-free in xfrm6_tunnel_destroy+0x41b/0x4c0
 
-Drop all extensions before deferring the free. secpath_reset() alone is
-not enough: if a clone shares the extensions (multicast delivery) and
-another extension is active, it leaves the secpath in place.
+Drop all extensions in tcp_cleanup_skb() before the skb is queued, except
+MPTCP's and PSP's, which TCP still needs there; with those, only the
+secpath goes, as before. tcp_add_backlog() keeps secpath_reset(), as PSP
+needs its extension until tcp_v{4,6}_do_rcv().
 
 Made with an AI coding assistant, reviewed by the submitter.
 
-Fixes: 6de1dec1c166 ("udp: do not use skb_release_head_state() before skb_attempt_defer_free()")
-Link: https://lore.kernel.org/netdev/20251014060454.1841122-1-edumazet@google.com/
+Fixes: 9b6412e6979f ("tcp: drop secpath at the same time as we currently drop dst")
 Suggested-by: Eric Dumazet <edumazet@kernel.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 ---
+Sabrina Dubroca's first version of 9b6412e6979f dropped the extensions
+in tcp_eat_recv_skb(); Eric Dumazet asked for the drop at enqueue
+instead, which is where this patch does it, and Paolo Abeni noted
+MPTCP's extension, which it keeps:
+https://lore.kernel.org/netdev/879a4592e4e4bd0c30dbe29ca189e224ec1739a5.1739201151.git.sd@queasysnail.net/
+
 Related, not a dependency: Henry Martin's "net: fix xfrm_state refcount
 underflow and leak in skb_ext COW" (net, v3, 2026-11-25) fixes the
 refcounts of an inactive secpath slot in skb_ext_maybe_cow(); this patch
 does not touch skb_ext and applies with or without it.
 https://lore.kernel.org/netdev/20261125020718.261041-1-bsdhenrymartin@gmail.com/
 
-Found by an AI code review agent. It reproduces on an unmodified kernel,
-without fault injection; a reproducer is available to the maintainers on
-request. Tested with it on net and on 6.18.y, and with the UDP and xfrm
-selftests.
+Found by an AI coding assistant, checking TCP for the shared-extension
+case of the UDP fix posted alongside. It reproduces on unmodified net and
+6.18.y without fault injection; a reproducer is available to the
+maintainers on request. Tested with it, and with the TCP, TLS, MPTCP and
+PSP selftests: no regressions.
 
- net/ipv4/udp.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ include/net/tcp.h       | 26 ++++++++++++++++++++++++--
+ net/ipv4/tcp_fastopen.c |  2 +-
+ net/ipv4/tcp_input.c    |  4 ++--
+ net/ipv4/tcp_ipv4.c     |  6 +++++-
+ 4 files changed, 32 insertions(+), 6 deletions(-)
 
-diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
-index d784faf939c3..365d924c77c5 100644
---- a/net/ipv4/udp.c
-+++ b/net/ipv4/udp.c
-@@ -1862,6 +1862,11 @@ void skb_consume_udp(struct sock *sk, struct sk_buff *skb, int len)
+diff --git a/include/net/tcp.h b/include/net/tcp.h
+index 869e780fcb48..3f14ea632486 100644
+--- a/include/net/tcp.h
++++ b/include/net/tcp.h
+@@ -829,10 +829,32 @@ static inline void tcp_check_space(struct sock *sk)
  
- 	if (!skb_shared(skb)) {
- 		skb_orphan(skb);
-+		/* A deferred skb can wait on another CPU's list indefinitely,
-+		 * and its secpath holds xfrm states. recvmsg() has already
-+		 * used the secpath for IP_CMSG_PASSSEC: drop all extensions.
-+		 */
-+		skb_ext_reset(skb);
- 		skb_attempt_defer_free(skb);
+ void tcp_sack_compress_send_ack(struct sock *sk);
+ 
+-static inline void tcp_cleanup_skb(struct sk_buff *skb)
++/* Drop what the receive queue does not need, here on the RX CPU: dst and
++ * skb extensions. MPTCP may just have attached its own extension, and PSP
++ * checks queued skbs against a new association (psp_sock_set_tx_key()),
++ * so with either one only the secpath goes.
++ */
++static inline bool tcp_skb_keep_ext(const struct sk_buff *skb,
++				    const struct sock *sk)
++{
++	if (sk_is_mptcp(sk))
++		return true;
++#if IS_ENABLED(CONFIG_INET_PSP)
++	if (skb_ext_exist(skb, SKB_EXT_PSP))
++		return true;
++#endif
++	return false;
++}
++
++static inline void tcp_cleanup_skb(struct sk_buff *skb, const struct sock *sk)
+ {
+ 	skb_dst_drop(skb);
+-	secpath_reset(skb);
++	if (unlikely(skb_has_extensions(skb))) {
++		if (tcp_skb_keep_ext(skb, sk))
++			secpath_reset(skb);
++		else
++			skb_ext_reset(skb);
++	}
+ }
+ 
+ static inline void tcp_add_receive_queue(struct sock *sk, struct sk_buff *skb)
+diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
+index 7f7eb3cc1c04..8558c8415e91 100644
+--- a/net/ipv4/tcp_fastopen.c
++++ b/net/ipv4/tcp_fastopen.c
+@@ -265,7 +265,7 @@ void tcp_fastopen_add_skb(struct sock *sk, struct sk_buff *skb)
+ 	if (!skb)
+ 		return;
+ 
+-	tcp_cleanup_skb(skb);
++	tcp_cleanup_skb(skb, sk);
+ 	/* segs_in has been initialized to 1 in tcp_create_openreq_child().
+ 	 * Hence, reset segs_in to 0 before calling tcp_segs_in()
+ 	 * to avoid double counting.  Also, tcp_segs_in() expects
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index d9a66a1342ef..50f3f2760c94 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -5696,7 +5696,7 @@ static void tcp_data_queue(struct sock *sk, struct sk_buff *skb)
+ 		__kfree_skb(skb);
  		return;
  	}
+-	tcp_cleanup_skb(skb);
++	tcp_cleanup_skb(skb, sk);
+ 	__skb_pull(skb, tcp_hdr(skb)->doff * 4);
+ 
+ 	reason = SKB_DROP_REASON_NOT_SPECIFIED;
+@@ -6731,7 +6731,7 @@ void tcp_rcv_established(struct sock *sk, struct sk_buff *skb)
+ 			NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPHPHITS);
+ 
+ 			/* Bulk data transfer: receiver */
+-			tcp_cleanup_skb(skb);
++			tcp_cleanup_skb(skb, sk);
+ 			__skb_pull(skb, tcp_header_len);
+ 			tcp_ecn_received_counters(sk, skb,
+ 						  len - tcp_header_len);
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index 2fc92a7884fc..014364828e0c 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -1926,7 +1926,11 @@ enum skb_drop_reason tcp_add_backlog(struct sock *sk, struct sk_buff *skb)
+ 	 */
+ 	skb_condense(skb);
+ 
+-	tcp_cleanup_skb(skb);
++	/* Only the secpath: PSP needs its extension until tcp_v4_do_rcv(),
++	 * and the full cleanup runs when the backlog is processed.
++	 */
++	skb_dst_drop(skb);
++	secpath_reset(skb);
+ 
+ 	if (unlikely(tcp_checksum_complete(skb))) {
+ 		bh_unlock_sock(sk);
 
 base-commit: a8710eac64316fc48f29eb3c2ae0746af2100e2e
 -- 
