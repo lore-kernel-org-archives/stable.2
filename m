@@ -1,61 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795912628;
-	b=sqbrm7HPwZGiUHXvH5/gS+y/NsAF/LLRedx1m5LeHpUffBotcvoBWcXvozIyALOuOx4T
-	 WfZ8t3CLS5cH3/ZUGp3rxXPXi865k+Y49HzWUKuZXJKXUF8BFRIzPWZYxQ0GmMMGry87+
-	 Q3pbzrGShSMv+VNFJZoql5xIh+HR3lTuJEpOnrCopgH+iF21jSyle3U8h+2zG/OFbiaGp
-	 mg3RzQqwpaR9whnzQxx5SKWut9zCYyPi168yMaQH2q/072FgJTYF9s5TFUmec7n32lbvw
-	 UvH5p4CVPyHfAfwuJN/pBZxNYe1m5A+sCXt3DS+2YXwm/TNJObfpEeDuEP4Dxl/tnKQ==
+	t=1795913797;
+	b=1FC1cwloPu9Y5gnjiqszJz5OsrhyA2N3O4mrn24zex24TE3pJryj8F7Mz3Tq0i/YTQbi
+	 NVYi9fv3LoULy3kaJK56UxAPZPIVQB4o56NRolnbGUFgepdgVHNARqZlHqR9ecOafeeV3
+	 dK29dXAkPT9EjfQ5MfMVw1Y8F7CzajqPePcEiIGsOPXlE1b/XRNEo3wVbIG32FZRvQyfs
+	 Rkpou8xHtdtxp6/0fL9U4vLCGMrngOOelDNUqDpY+JwlBHTlsWQ/DqjqgBTOYMki8lVVA
+	 njte4YoBmYjOiJNU1Jmvvs9o58+lLKaAcefHDvBoOpJFLHe0O8v7tcYvBL6Ojjrca0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795912628;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=kpHARFiZg1sm53i4FkJm3ttTLca6QFWU8cP1YHTrW64=;
-	b=4lUEA/J9stOTiq40YlIRmPONpgYXAjvhl5ZLNp3dSXhgYteLhcD7ia7HK+qkTk4YnztN
-	 vb2cYBKmjhxxXq+KxGi5n+tXp+vjRJaWZvawyLMMAbK9M7nq5+Z1h6/zj5QkKkhWW+6Vl
-	 TynbdN3kY+ER0UzgMUZ/5JfRYj4jFDdP5ecgmp3hC88oCDMivFfPbzbpVE+ZQivMO0WZh
-	 X3Dz+yKW+/gPVsGvl6rqOnbZfDiZptofdKRTFBQUShEWsahgqMohABtUOypWSK085KGGS
-	 6gU5YzXor5Do+P+pjDrVMk+B2+sLvAH0eIrYuhLycj2jDrOEpH2DBswb+lGSrvL1ZjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795913797;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=HiCsX06htCik9qSfCbMtamEKaOh1p77jHrr3MS9ujy8=;
+	b=AIvJSywAmjfPst+bw6c3v7yK4kl5WDItarARPmQqIkt8z2KFGxH6A68fZLZThzyLruHr
+	 KLm4m7NA1tyu/pWTBZkFR6EjgbQocU0cKeiXeYEaaQLe8LqPatKguwmJ8xeukqYhV4Yz5
+	 +gXpfNRISafdQY6XH8M3wuU4E1wIZBA65LaXopGcu9epd8frdnw/4xwHykhIG+uS/Rch4
+	 9pfQGri3Y7beDxLEC3YXF1DCii3kILQoSIqCkoZ0VAL0jOzPu+Hzl2dDkAEfXU/P8SNYr
+	 C/JFujUBwT3i6b+IZm2aBdeXiZy5k4Zegq/I/upKRut2VOxhnj40Tb6gNCAtsn1ivmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWeLkb7v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="n63D//Re";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA66A606A32A;
-	Sun, 29 Nov 2026 00:37:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06278606A31C;
+	Sun, 29 Nov 2026 00:56:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWeLkb7v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C48791F00898;
-	Sun, 29 Nov 2026 00:37:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n63D//Re
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 325951F00896;
+	Sun, 29 Nov 2026 00:56:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795912628;
-	bh=kpHARFiZg1sm53i4FkJm3ttTLca6QFWU8cP1YHTrW64=;
+	s=k20260515; t=1795913796;
+	bh=HiCsX06htCik9qSfCbMtamEKaOh1p77jHrr3MS9ujy8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fWeLkb7vjj3DKqwGdPXFhesczekJfvSbQtaGkGv8Kqo3RqaHTm8v/lcx5QdjBDkEe
-	 RSFhW4l8WinG8/LFR/FU2gCuhY+kev+ZI6TILA6Pek0MfL0FSQJ/Dt2t/ShfCLWnTG
-	 X5ewqVhgK8rp5JGqho6ZKFkMGEeYbF3GRjP1W5nHtWuL9NN9l/0k8zHU5VkywrYnnC
-	 lNnsidichhDe01Tq2NLfRTz2x4rAonQtPbZ0gdWaP+FYhRWhtbuYa2xvWtVVccA7Cf
-	 jqt0a8FUo/ULnmNRgsHmk53qW23P+fnBuTQY+1w3zMhv8UYsxLf7hwH4yShhtBI9AA
-	 vePoEOExIe6Jw==
-Subject: Re: [PATCH net v5 3/6] igb: keep the stack's Rx queues that still
- have an XSK pool
-From: netdev-bot+sashiko@kernel.org
-To: antonio@mandelbit.com
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- janislacis06@gmail.com, kurt@linutronix.de, joe@dama.to,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Sun, 29 Nov 2026 00:37:07 +0000
-Message-ID: <179591262735.3135.13991879696193077438@kernel.org>
-In-Reply-To: <20261124235723.1135808-4-antonio@mandelbit.com>
-References: <20261124235723.1135808-4-antonio@mandelbit.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	b=n63D//ReH6aPqwwVVdEP9dB2YMUxXoFttz6tTETTAseIvyJSeEcBaWiOa1JpoO5ox
+	 BXaUdy0sGLaiDKp0ALiObiycP9GxIM9LYz5o4vQBWavntQgG8cTgRaLq53yUvVFCZ/
+	 Z1JqpSR+16N4dYGDJ2ffwjRhUvN4udHwu9bmLl4kjUhSKUHR/fCAVc4qvLXERLs2/M
+	 xm+3A7AqExMlPr+qe1IMaVY3F7nY4akseReRhy2WFlvqAa76EKDG+b+5AIZM7KJnmO
+	 mnKAg8sc+2P3b5Lu/fHanv9DntGOH/vMM/opBg5zo+bW28cVbeoAwRKWyodHTG7cFK
+	 DLnAI/ASMU7UQ==
+Message-ID: <1ea6f3606dc3c3caaed3e013a1a51a4b2c78d909.camel@kernel.org>
+Subject: Re: [PATCH v2] NFS: keep in-flight slots when shrinking the session
+ slot table
+From: Trond Myklebust <trondmy@kernel.org>
+To: Cheng Yongkang <teel4res@gmail.com>, Anna Schumaker <anna@kernel.org>
+Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Date: Sat, 28 Nov 2026 19:56:35 -0500
+In-Reply-To: <20261026105215.1149970-1-teel4res@gmail.com>
+References: <20261026105215.1149970-1-teel4res@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,101 +63,37 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Mon, 2026-10-26 at 03:52 -0700, Cheng Yongkang wrote:
+> nfs4_reset_slot_table() shrinks the forechannel slot table to the new
+> session's max_reqs without checking whether any of the slots being
+> freed are still in use.=C2=A0 The session drain it follows only snapshots
+> highest_used_slotid once, while nfs4_setup_sequence() and
+> nfs41_assign_slot() deliberately let privileged RPCs (sa_privileged,
+> e.g. the DELEGRETURN sent while an inode is being evicted) allocate a
+> slot after that snapshot.=C2=A0 If such an RPC owns a slot with
+> slot_nr >=3D max_reqs, nfs4_shrink_slot_table() kfree()s it and the
+> reply path (decode_sequence(), nfs41_release_slot(),
+> nfs4_free_slot())
+> later dereferences the freed slot: a slab-use-after-free.
+>=20
+> Clamp the shrink target to highest_used_slotid + 1 when the table is
+> not empty, so only slots above the highest used slot are freed, and
+> stop resetting highest_used_slotid: the high-water mark is still
+> needed
+> to release those slots and to complete a later drain.=C2=A0 max_slotid is
+> still set to the server's new highest slotid, so new RPCs cannot use
+> the preserved slots above the new max_reqs.=C2=A0 A server advertising
+> max_reqs =3D=3D 0 arrives with server_highest_slotid =3D=3D NFS4_NO_SLOT;
+> make
+> that wrap explicit.
+>=20
 
-Low priority / nit picks for your consideration:
+NACK. nfs4_reset_slot_table() is never called on a session table that
+is in use. It is called as part of the create_session workflow, and as
+part of the NFSv4.0 client initialisation.
 
-- [Low] igb_set_real_num_queues()
-  (drivers/net/ethernet/intel/igb/igb_main.c) keeps…
 
---
-
-igb: keep the stack's Rx queues that still have an XSK pool
-
-When igb lowers its own queue counts (an MSI fallback on resume, or a VF
-enable), this patch keeps netdev->real_num_rx_queues up to the highest
-queue that still has an XSK pool. That way the pool can still be found
-and disabled. The count is lowered again at the next open.
-
-Closes: https://lore.kernel.org/netdev/xupy6jbpnziq2qji54zjbvm7neggrwkxg3sfrhlolmrd6ysifl@zptk6ynkbu5f/
-
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index 6b299a1429a8e..47a92447aab27 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-> @@ -4125,6 +4125,26 @@ static int igb_sw_init(struct igb_adapter *adapter)
->  	return 0;
->  }
->  
-> +/* ethtool refuses to remove a queue that still has an XSK pool. igb can't
-> + * refuse when it lowers its queue counts by itself, so keep the stack's Rx
-> + * queue instead, or the pool couldn't be disabled anymore: lower the count
-> + * once it's gone, at the next open.
-> + */
-> +static int igb_set_real_num_queues(struct igb_adapter *adapter)
-> +{
-> +	struct net_device *netdev = adapter->netdev;
-> +	unsigned int rxq = adapter->num_rx_queues;
-> +	unsigned int i;
-> +
-> +	for (i = netdev->real_num_rx_queues; i > rxq; i--)
-> +		if (xsk_get_pool_from_qid(netdev, i - 1)) {
-> +			rxq = i;
-> +			break;
-> +		}
-
-[Severity: Low]
-Should this loop only keep queues whose pool is in zero-copy mode?
-
-As written, any registered pool keeps the count up, including copy-mode
-(XDP_COPY) pools. The comment above gives one reason for keeping the
-queue: otherwise the pool couldn't be disabled. That reason only seems to
-apply to zero-copy pools:
-
-net/xdp/xsk_buff_pool.c:xp_disable_drv_zc() {
-    ...
-	if (pool->umem->zc) {
-		bpf.command = XDP_SETUP_XSK_POOL;
-    ...
-}
-
-A copy-mode pool on a removed queue is cleared by
-__xsk_clear_pool_at_qid(). That function walks dev->_rx[] and dev->_tx[]
-up to the allocated num_rx_queues and num_tx_queues, so the extra queues
-were not needed for that case before this patch.
-
-This case also looks easy to reach. igb only sets the real queue counts
-through this helper, so before the first open real_num_rx_queues is still
-16 from alloc_etherdev_mq(..., IGB_MAX_TX_QUEUES) in igb_probe(). While
-the device is down, xsk_reg_pool_at_qid() accepts any qid below 16.
-
-igb_xsk_pool_enable() rejects a zero-copy bind on such a queue:
-
-	if (qid >= adapter->num_rx_queues)
-		return -EINVAL;
-
-If neither XDP_ZEROCOPY nor XDP_COPY is requested, xp_assign_dev() falls
-back to copy mode and leaves the pool registered at that qid. An explicit
-XDP_COPY bind skips the driver entirely.
-
-On the next __igb_open(), or after a VF enable or MSI fallback with only a
-copy-mode socket on a removed queue, this loop finds that pool and calls
-netif_set_real_num_queues(netdev, num_tx_queues, qid + 1). The stack would
-then report RX queues that have no hardware ring (rx-N sysfs entries and
-netdev-genl queue dumps) until the socket is closed and the device is
-reopened.
-
-Would checking pool->umem->zc here limit the behavior to the case
-described in the commit message and the comment?
-
-> +
-> +	return netif_set_real_num_queues(netdev, adapter->num_tx_queues, rxq);
-> +}
-> +
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124235723.1135808-1-antonio%40mandelbit.com
+--=20
+Trond Myklebust
+Linux NFS client maintainer, Hammerspace
+trondmy@kernel.org, trond.myklebust@hammerspace.com
