@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795978830;
-	b=kI0C0rsfbjbn3Gf25IawS5aAnFeV28XLVL+4t7Lb9heAxzVMgjft8UUaQGs/zhx+4+zu
-	 rY50lM1e/L2svomQOn0H8q7iklioljIPPGWDa1/ij8dFsJ5qOIB9GbESoamXGMD2dqbA3
-	 pSM+IiOQwFvck800AirvzC1TL92n5wYNk/wkxZDeVtD9ejw0d/3d9owhi/LfZRPQl4/BB
-	 kYHRyJd+6LcmuS8ZkWa7d6nUC+MJWjIwd23/lgUPQ1XRORWSNK3IpP6ds0OcbrONWsIOx
-	 +VAHEkTCTiTLEopboU3txxSmdcmdYSNiQcTkxi8vl9I/aMDDJ2cQBJcZqLfZAC0d6HA==
+	t=1795978831;
+	b=MKTNsgClwHQrWs8PkFIk5RFUUz9lZxK659HkDfPoiSTarAFNOY4Pavfe8hiCHpQJzQC7
+	 eD4VFFJz7GcfELxUow/tA3V4ZnKa2+Rho4OnhnojoTdBXayNgwDcU0YKjAM2ALgpxhjUU
+	 Uzthpr027446WFi9tCufWJGTgP+am8NRCt9ONLOTgbvZ9Eb2J6/tJ5fhKjIqL5d8UOpur
+	 y/ohqb3W96lTOXwgws4tbANi1u/xXYoiWjT8T6PLXOjf8eWf0lbomgqKSxQacvUiyxxQC
+	 gEuPBTVFBcjtvkgXa+4WTf+tn18v1aZYW9zXa0oXxvVWhOAwSE3ECLbLRHiPQ11VRqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795978830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795978831;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RaczgxB9OkrsHC9tXJjIUJbbmO2CURh0GHnOW/AoU7g=;
-	b=hc2hPt2t0Y7w/5Br/EXY6WynhIMUiCcPDmYv3xSbMS20HvofZnkSZr+tDDkb2hK72HJE
-	 KGLcRTNquSMTR9gZ1X64doRXVZl/pi74QMKCilP9gB2S0H+m+PIn5JEPcek5b1faog9o2
-	 ixfLtzP+/3mzredqHGV8LBc0ev8Dlck2OiTcT7oEp7KZkTSZnFszmNEZfCQTKgJUBArAs
-	 rrkKwLrxpc49OSY1dbuORVjcCCEPcStk4YeJiGubBkVTgL52MzxYAxXGK65rsQmhNwawS
-	 M2xNn8hyCOAc0OrkejaTc/TTuxDyvJB23wFOBd6Dk7KqSQ1vefm5zPsCN6zNnjbeVcA==
+	bh=ANxT3/cynQbVBXwEBt/oUaB0lcPZ8omaH9UQHy1dm+g=;
+	b=1fkH1tmvlwb+Ujuvq0LG9N2Qw8/lKbKYIyGlnrPSiImis53HanX2KC1zGTcHG8UuKP6y
+	 7aSR653ayCvjskcLNoPrNOur8WovvIXgNAINX8x+6MzBDmq9SQZJAbr1jAyNVYkSVDGL3
+	 lc8PZJtY5n0mdSBFC0p76aJLSvGj7IUeb9Qz18JfuMnDYRZ0yKY0dDRpUOw1A5jDtAoyT
+	 oIxOcoYjtzw+d7GSDXRI967nw3N9u1ld7UAdhAuhyh3eyBEtVZGjnpG4iRb4/UKOV2WIt
+	 KkD6odzDr13z9kgqWuN5ZPZ4nqmCh0fAGRrQPyyKuzNIecos12tZ1rR/UxJW4GkkxpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=japHj7tk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/K7gxOY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59AE1606A31C
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 19:00:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717F6606A31C;
+	Sun, 29 Nov 2026 19:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=japHj7tk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CACC51F000C1;
-	Sun, 29 Nov 2026 19:00:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/K7gxOY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 369631F00899;
+	Sun, 29 Nov 2026 19:00:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978829;
-	bh=RaczgxB9OkrsHC9tXJjIUJbbmO2CURh0GHnOW/AoU7g=;
+	s=k20260515; t=1795978831;
+	bh=ANxT3/cynQbVBXwEBt/oUaB0lcPZ8omaH9UQHy1dm+g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=japHj7tkpjVhJnSo5hWXGDGlfmLO5L0cnyQhjbw5qlhUUyHs/8r8hR72YngUjyKQR
-	 x1x9BCeepYuHm5zk3PRDiyR1Lnw3bUrygrhfDvAFOu8kKuZ/aBFrks0YDQaQ83uyMX
-	 j6usr3BKMJ6HVTpbL3zGYuuHsvOuPt6twKMMPFEY7qSI0xOeJmb6v++gLJrAbtlywZ
-	 1ENKkxxHBAOJn8tz02Ran/WZFvrLXqI/slspFX619mUc/nCFF4oLkgYV8bvLQsKD/U
-	 FpVKtL6dmPC8dwpyzCnELvBh7hjVbGo1IuKpgqOV5LOjNNNvCnCpage8H4HJrYVoIP
-	 q2653t3GHKMCg==
+	b=X/K7gxOYH4Y7lIV6Pu9UjbfsRSkgKseBgOGD1jF6mT2GluuF28FdSdO/H4hT4niCS
+	 kbt5qx/xBBnuEsv2S4xqYkmwD6CgqMLWhxsj3MjuJ2mAsyrn85nW64a4tSvUTsdEmC
+	 4K4BZuDsYaxJ8gIYl/gNT46WDERTxGwufErPA1/UxHNUiD26leC/JQAuUQF0JRmN9T
+	 l+W7L2z2qUvWTKuqlO1g7UYHop//N7eYMZJbOZw3H+oNwgweIkzFGExsx/fU5ODyu5
+	 fiE9DF/ReBVgS8N7bU0HUzc5MTa/JW3Svma+8DMnrUxLKHctSZhyayaCKmjDfEshvu
+	 9i4s6B5K7thoQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Pu Lehui <pulehui@huawei.com>,
-	Lorenzo Stoakes <lorenzo.stoakes@oracle.com>,
-	David Hildenbrand <david@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org,
+	Antoniu Miclaus <antoniu.miclaus@analog.com>,
+	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
+	linux-iio@vger.kernel.org,
 	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
 	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.6.y] mm: fix uprobe pte be overwritten when expanding vma
-Date: Sun, 29 Nov 2026 13:59:47 -0500
-Message-ID: <2026-11-28-1-daily-reply-0020@kernel.org>
+Subject: Re: [PATCH 6.1.y] iio: frequency: admv1013: fix NULL pointer dereference on str
+Date: Sun, 29 Nov 2026 13:59:48 -0500
+Message-ID: <2026-11-28-1-daily-reply-0021@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261128-uprobe-66c-v1-1-aadfd58e836f@certik.com>
-References: <20261128-uprobe-66c-v1-1-aadfd58e836f@certik.com>
+In-Reply-To: <20261128-admv1013-61b-v1-1-c9c20290b9be@certik.com>
+References: <20261128-admv1013-61b-v1-1-c9c20290b9be@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,9 +64,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> commit 2b12d06c37fd3a394376f42f026a7478d826ed63 upstream.
+> [ adapted to 6.1.y: keep strcmp() parsing, fall back on unknown values ]
 
-Queued for 6.6, thanks.
+Queued for 6.1, thanks.
 
 -- 
 Thanks,
