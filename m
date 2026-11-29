@@ -1,106 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942818;
-	b=wImLq6JFCNGuYMN3SDthEXlGb0aJe/YWAaG+xWY+Yfw7nO2e4AQ+4ow3t3mPePba+E7d
-	 /0PNuVkpJdFpd5s4L2tgN9loNPKeaBisOO4oObJHeqoRsmkJUhNkM9UQt4XuiPPjUSfkA
-	 3P7A6hwwVBIX7UmFairGDKhqzyr204xlAJNKTw/F0LDRCs2yMNnH5pxf2Fl0RHM8uLfsw
-	 N/Qi6l7OGZBsBLdLq/Lq4byHbafQQkOahr4jw4m0TThKvJ9Ai+WB2JRuPDPAy4QUHqHDu
-	 p1D3lae8mW7+ORysahfQ9HhjMLetCLWWc0yRnHQf4tIAq7noj0+8hFyVmGTSVZ3s29A==
+	t=1795943095;
+	b=t27/7NhmsTB8J5BbD+jDwcq4oJ8/lHq5H5T07JVLFATiSvky4J/KIcj46ErxmCNb5AsP
+	 gh14eh941q1URZAiKH2pgZLX8iO74ICFWh/pUEBxsBL5AkhgDN+3hbgB4pA9jxhp3xkxy
+	 O7Q1f2POq5hIT/lwZFJ7lsFagqjGM4GNac+VRUH1In2Qy2WFGwVidzkD6ydpr3wpu+CBQ
+	 gyy6MEkbBTOkKvKpJmBzR8LL98OXdy/euurZOB8p+SDtZHO/n9Q5xB4HQGuwxrCTowNuc
+	 ipOm0tIy3vHVgXR/jYjMkQlMfbxgLgniss9v3rZvelpig3sKjHHSChNTAbzcRvuEGwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942818;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BjRdAvV7vfpefgvPjOIwn3YOZ/jl6nYphxqQ3ULCIJ8=;
-	b=yBorf6Eg8oIh9N2UVID6ASJUvClBm7DACV53vz6gEAkqO5iwuvY9I4FQNoCrJ9Q6Dpp3
-	 TBWVs6kzEljfFzCCBq6IT8DvFtv2dCNCynh1EAr/xK2vx2PPtSA3vLuN/7gIVQ2F9EMpL
-	 F6w+nHahXRzDaZokCxiFb489s5b8ooojTDzLb5Lp82YmCdKF3rWWSqskV5a8yFHkhpkb1
-	 y9LZEAwbsPQ/zpWy8yIeOQhEh2mrM3x1+Qkz9c4tBiGTQVb+4tUzWGdKP1+YcdeWeZ1Kd
-	 +mn+HP0hdCOg829dSsUdvtdS9z18oqUCMI1E9STPyzVjkNhQqMb2ZEAdgLm3zo5PmFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943095;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=RTNcp+Eg9vFwLDYN0KJKMb8lOKg8qO7R4rZFt6hqxAo=;
+	b=HXr4nSzwT1liktwqdIk5wNBA0eOGQlcfmnhY3HIxJiuADqqFaiV1clDhyn8N7s3rL/+N
+	 R9CSr87diWABSQ1slLsmmBDKLFOphNlS3jt6LznLun3b08mkNCmKfCL9UQyypa17tpR72
+	 7Zjlevv3oKmVKZ3ZYb4XevnFGV4c1tkfAObCwuG6DXAtBkrr4IDUqfAMBNeENCcQ03keZ
+	 6BgUpWH/zW0xgCcDBfpv7vQBCzR/Tgql2wlgsygqWfhQq0B+zJ3G+Bp5m9G2WSvNFT6dS
+	 NzCCfo1PQiqDqdlsVDUP0WSHVlIRkcVIXBKzJdFBmc1LT2D+sDD6akKfB6AML4jR3kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q5D+WwHO;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="YxZz/c+w";
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 010CD606A323
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 09:00:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 010CD606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21954606A31C;
+	Sun, 29 Nov 2026 09:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21954606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q5D+WwHO
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so99423505e9.0
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 01:00:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795942816; x=1796547616; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BjRdAvV7vfpefgvPjOIwn3YOZ/jl6nYphxqQ3ULCIJ8=;
-        b=q5D+WwHOWxJfUfAsl5IKVWgsb5Jy+pehtlDp9YKXYG97A7jXjlRizm+4sc8TL2rkpS
-         Qs/iLF4/ZblO25MmrpCaS/iY45sYDj9iofHVhFh4Z992Rp4ubIdLVoqRgFZFK4DiErCk
-         Yssk5JrnImh+lv8bis9ItdwXPlzEsMFE0XnIwMjWEsyar+HcDXPGgqT9l+UbVXp6cpu0
-         jkzvMvZCwVMstraFZLuM+Oi4WJjES+bt0dqDKpU5po/RtzenUXBFqnTBm/+8zgLFOQcT
-         bKnYQpeww/B5Oeoq30DUUKtXpGx+VxpEOGE0ALSW0LFDdmy+z37vlzh3x0D77kS/eOrG
-         ygJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795942816; x=1796547616;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BjRdAvV7vfpefgvPjOIwn3YOZ/jl6nYphxqQ3ULCIJ8=;
-        b=dWIbXaJUhYIj8qhxoBLXuuVWjRWvScnHSB4HVMcHU+Q95OG/UIDdFEt265wy2jqyJb
-         dRhOvsMh1kALmQNzbD1p161vcPIEiwVyIU/4UaOIuJN34ongLgBQMMtxkQ1YjoYoPCvk
-         TQ8E5ez+WGQEzcwiMRf4c9w8z6sm+BUGOMd0JhZmNujF6rIH03J0eR5nG/3o2UGLTN7R
-         7gwrYbRk6Kmr1jPw+05Wtjr0I6AdWVFAhH9tUULhwqm+g2iuE7jUSvSw0sp4+JIEs+3C
-         WUTIsmUwXVzsMAkq+5BZg+x84mR1vo9mk3ZblyW8XPbDz/yDHzLywDQ2InXkStqqare+
-         MLcg==
-X-Forwarded-Encrypted: i=1; AL+hErHApjOppihHvbnSmD86wexdC0ZskY/1y01X3uuU3g+99l+YDP3DHMNmN18UpJZTHE8/J1jSkqk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+mxBNN9fhgT0Qd4jYgdbDDGdR8RWv/8YWsiVM9lPBudjuMYNaA
-	Z8QfJ3A8cwI/idQ0nBaypF2jYTNGCJkpmM4K+fF67ucwZqz3AqCmjR+r
-X-Gm-Gg: AZFdTZfp/WT4AofE46e9d1r5IQYStRrd7c9xgnIn1ejeyRB6iMgQ8yQYA/XP/tJWHM2
-	M/01LjJ6/GUC7qEbASiWPYxUKT5gu3iwG0goqyAeKG8QieOXN/0i4e5XxKvkSzNQcgpqtKgH57E
-	LmvMXWiFZSAAHJnKNdN1TWdtw/RKqQ4iLV010eNE7GS19xaTivBRQf8L9wwwt75eT9RZbZdd0RY
-	50u5zu3zKe40oAY7xRfKGRE7qdA4f9cMUJIU73qPvSv+gofOgMNlY+hKCB2wE2I4pveWjT52ALs
-	JbZK3/bGA0RUvEIfyNmG10tD6bgT5JhOkKERppXwdRtAYrQ5wOc447Nop8Nphi6xj9wkLh9Or4V
-	/SpqcPi3eNpbK8ywZkt71KZep9Y4SBxf4WwXaLPkEETWXG1JMr4E6O6g9fAQuOvQ5VFL/F/blvq
-	08NVJ5YftRTHM6A7bpcjuEsQcK6C81WGj1YRZwLor9j4eOueG5YN9joxGx6s7GVEUSDBC+OjPs2
-	vNvq/keo1pTCkHqdgExIPt+JL5QzupMjVDYQ3a5pfxOwzNYb5DKcM/AmgMOXDME/6cU2T+pTUny
-	QQM2c47YEegl/3D4obwnc1KF1J4PLONMVQq/z4NMUyKetM8wCzykz6P75VNsp3ZthlbnCaDxjRo
-	n5WIhIFxk0VvSDOKHpRjI
-X-Received: by 2002:a05:600c:800e:b0:4bb:7757:fe58 with SMTP id 5b1f17b1804b1-4bb8881b9d7mr618645645e9.19.1795942815326;
-        Sun, 29 Nov 2026 01:00:15 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b2c5sm818074695e9.5.2026.11.29.01.00.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 01:00:14 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>
-Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Vladimir Bely <vlwwwwww@gmail.com>,
+	dkim=pass (3072-bit key, unprotected) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=YxZz/c+w
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=RTNcp+Eg9vFwLDYN0KJKMb8lOKg8qO7R4rZFt6hqxAo=; b=YxZz/c+wQdPaGNto7MUmX64iRI
+	CZKWyjcR8Qx3al/81xn0FrX7JFfELcKi3uvOtz6RVwz6kGsmfJQPejfWB9BBKULfDkUjpVrL9MJDG
+	mrwHkHqyvY+vLV8PlaAFOlRspp3ryDroBk4uu0RRDnJgz7BBbCq03o3lIc+oSWzbhOHr7LBZ3nXbO
+	ZqhjIdsyvUwQSba3HXKYhJb6J8bpYb2nLx06cF6s2pzwhEriT1orowzB6sJCHxnVb8Gpypp8GBT8k
+	ejgNEzDJfehdYxNPyzgVnbGnf1tGXJErSCsnoZKlZCVlEV/5RMlLaHyN4rw95UJT6qz7+tk47eubo
+	2vOgVR6YHyLm2/ML27uV8kulVRM2akzUbRp+Za+5Oxg870hgPLM4paCTKHMnE8W4BPqi2u5t44lY+
+	Jytp5pdVFsJtbf3jdUazuVbwcHZVoOdDT2SP+mfPYO2d5mRimRF9vqmNOBdEa1Byp421UQyiVMr0+
+	DZ9en54vDztaw59FYlSc6K2D;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xXapt-00000001mex-1q3d;
+	Sun, 29 Nov 2026 09:04:41 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>
+Cc: metze@samba.org,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3] drm/msm/gem: defer shared GPU VM teardown until last VMA user
-Date: Sun, 29 Nov 2026 12:00:12 +0300
-Message-ID: <20261129090012.183245-1-vlwwwwww@gmail.com>
+Subject: [PATCH v3 00/16] smb: smbdirect: urgent fixes for teardown races, sends and MR invalidation
+Date: Sun, 29 Nov 2026 10:04:17 +0100
+Message-ID: <cover.1795891083.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261129011759.1025516-1-vlwwwwww@gmail.com>
-References: <20261129011759.1025516-1-vlwwwwww@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,148 +71,222 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On GPUs without per-process pagetables (a2xx-a5xx), every context shares
-priv->gpu->vm.  When a buffer is shared between two processes (for example,
-an app and a compositor via dma-buf), closing the handle in one process
-calls msm_gem_close() -> put_iova_spaces(obj, ctx->vm, ...), which tears
-down the single shared GPU VMA while the other process is still rendering
-with it.  On Adreno 306 (MSM8916), this triggers continuous GPU IOMMU
-faults and display corruption.
+Hi Namjae, hi Paulo,
 
-Skip the per-handle teardown in msm_gem_close() when ctx->vm is the shared
-priv->gpu->vm, and instead tear down that mapping in msm_gem_vma_put() once
-vma_ref drops to zero — matching how the shared priv->kms->vm is already
-handled.  Check has_vma() before waiting on fences or locking priv->gpu->vm
-so GPUs with per-process pagetables pay no extra cost.
+these are fixes for fs/smb/smbdirect:
 
-After waiting unlocked for fences, re-check both vma_ref and fence
-signaling under msm_gem_lock_vm_and_obj() before calling put_iova_spaces()
-so a concurrent msm_gem_vma_get() (or a get/submit/put cycle) cannot race
-with teardown.  Also re-check vma_ref under the lock for priv->kms->vm.
+  - Don't register MRs or post sends on a connection that is being
+    torn down concurrently (NULL pointer dereferences of mr->mr and
+    sc->ib.qp, reported by Sashiko).
 
-Fixes: 111fdd2198e6 ("drm/msm: drm_gpuvm conversion")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
----
-Changes in v3:
-- Use msm_gem_lock()/msm_gem_unlock() directly in has_vma() instead of
-  guard(gem_lock) so the patch builds on v7.4/drm-misc-next/stable trees
-  as well as msm-next (reported by kernel test robot and Sashiko AI).
-- Fix the commit subject in the Fixes: trailer.
+  - Handle errors of smbdirect_iter_to_sgt(), an incomplete sg table
+    was registered before.
 
-Changes in v2:
-- Re-check vma_ref after the unlocked dma_resv_wait_timeout() and again
-  under msm_gem_lock_vm_and_obj() for both priv->gpu->vm and priv->kms->vm
-  to close the TOCTOU race with concurrent msm_gem_vma_get() (reported by
-  Sashiko AI review).
-- Re-check dma_resv_test_signaled() under the lock and loop if a new fence
-  was added during an ABA vma_get/submit/vma_put cycle.
+  - A send credit leaked if the wait for a recv credit to grant
+    failed, so all following sends waited until the connection was
+    torn down.
 
- drivers/gpu/drm/msm/msm_gem.c | 63 ++++++++++++++++++++++++++++++++++-
- 1 file changed, 62 insertions(+), 1 deletion(-)
+  - After an error in the middle of a PDU, the fragments built so far
+    were still posted, so the peer appended the next PDU to the
+    incomplete one. Now the connection is torn down instead, also
+    for smbd_send() of the client.
 
-diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
-index 6ee0e7d14..d224082cd 100644
---- a/drivers/gpu/drm/msm/msm_gem.c
-+++ b/drivers/gpu/drm/msm/msm_gem.c
-@@ -53,8 +53,26 @@ static int msm_gem_open(struct drm_gem_object *obj, struct drm_file *file)
- static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm *vm,
- 			    bool close, const char *reason);
- 
-+static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
-+{
-+	struct drm_gpuvm_bo *vm_bo;
-+	bool found = false;
-+
-+	msm_gem_lock(obj);
-+	drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
-+		if (vm_bo->vm == vm) {
-+			found = true;
-+			break;
-+		}
-+	}
-+	msm_gem_unlock(obj);
-+
-+	return found;
-+}
-+
- static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
- {
-+	struct msm_drm_private *priv = obj->dev->dev_private;
- 	struct msm_context *ctx = file->driver_priv;
- 	struct drm_exec exec;
- 
-@@ -69,6 +87,15 @@ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
- 	if (!ctx->vm)
- 		return;
- 
-+	/*
-+	 * Without per-process pagetables, all contexts share priv->gpu->vm,
-+	 * so tearing down the VMA on handle close would break other users of
-+	 * an imported/shared buffer.  Leave it to msm_gem_vma_put() once the
-+	 * last user is gone.
-+	 */
-+	if (priv->gpu && ctx->vm == priv->gpu->vm)
-+		return;
-+
- 	/*
- 	 * VM_BIND does not depend on implicit teardown of VMAs on handle
- 	 * close, but instead on implicit teardown of the VM when the device
-@@ -105,6 +132,39 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
- 	if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
- 		return;
- 
-+	/*
-+	 * Without per-process pagetables, every context maps the object in
-+	 * the shared global GPU VM, see msm_gem_close().  Drop that mapping,
-+	 * and the reference it holds on the object, once the last user is
-+	 * gone.  Check has_vma() first so GPUs with per-process pagetables
-+	 * don't wait on fences or lock the global GPU VM.
-+	 */
-+	if (priv->gpu && priv->gpu->vm && has_vma(obj, priv->gpu->vm)) {
-+		struct drm_exec exec;
-+
-+		for (;;) {
-+			dma_resv_wait_timeout(obj->resv,
-+					      DMA_RESV_USAGE_BOOKKEEP, false,
-+					      MAX_SCHEDULE_TIMEOUT);
-+			if (atomic_read(&to_msm_bo(obj)->vma_ref))
-+				return;
-+
-+			msm_gem_lock_vm_and_obj(&exec, obj, priv->gpu->vm);
-+			if (atomic_read(&to_msm_bo(obj)->vma_ref)) {
-+				drm_exec_fini(&exec);
-+				return;
-+			}
-+			if (dma_resv_test_signaled(obj->resv,
-+						   DMA_RESV_USAGE_BOOKKEEP)) {
-+				put_iova_spaces(obj, priv->gpu->vm, true,
-+						"vma_put");
-+				drm_exec_fini(&exec);
-+				break;
-+			}
-+			drm_exec_fini(&exec);
-+		}
-+	}
-+
- 	if (!priv->kms)
- 		return;
- 
-@@ -112,7 +172,8 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
- 	struct drm_exec exec;
- 
- 	msm_gem_lock_vm_and_obj(&exec, obj, priv->kms->vm);
--	put_iova_spaces(obj, priv->kms->vm, true, "vma_put");
-+	if (!atomic_read(&to_msm_bo(obj)->vma_ref))
-+		put_iova_spaces(obj, priv->kms->vm, true, "vma_put");
- 	drm_exec_fini(&exec);     /* drop locks */
- #endif
- }
+  - If the peer didn't invalidate a remotely invalidated MR, e.g.
+    because of an error in the server, the client also skipped the
+    local invalidation, so the peer kept access to the memory.
+    smbdirect now tracks the remote invalidations itself.
 
-base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
+  - The LOCAL_INV of an MR reused the cqe of the REG_MR and
+    overwrote its done handler, so a not yet polled REG_MR completion
+    finished the invalidation too early and the MR went back to the
+    ready list while the LOCAL_INV was still outstanding. Now the
+    LOCAL_INV has its own cqe.
+
+  - INIT_[DELAYED_]WORK() in the connect and accept code reset the
+    disable count of the work items, so a disable from a concurrent
+    teardown was lost and e.g. the idle timer could be queued again
+    after the socket was freed. Now the teardown sets first_error
+    and disables the work items under a new lock and they are only
+    activated under that lock while first_error is still 0.
+
+  - SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() warned about a status
+    changed by a concurrent teardown, e.g. when the waiter of a
+    connect was interrupted by a signal (reported by syzbot).
+
+  - An IB_WR_REG_MR or IB_WR_LOCAL_INV posted after a status check
+    that raced with smbdirect_socket_destroy() could miss the drain
+    of the QP, its completion then used the mr after it was detached
+    from the socket (reported by Sashiko).
+
+  - The error paths of smbdirect_connection_send_single_iter() gave
+    back credits without waking up the waiters and didn't give back
+    the receive credits granted in the message that wasn't sent
+    (reported by Sashiko).
+
+  - The connect and accept code checked the status and then set the
+    status of the next step, a concurrent teardown in between was
+    overwritten, so rdma_disconnect() could be skipped and
+    rdma_accept() was called for a socket being torn down. A listener
+    being torn down could still accept new connections (reported by
+    Sashiko).
+
+  - The DMA address of the first page was used as iova of our MRs and
+    sent to the peer as offset of the buffer descriptor, without an
+    IOMMU these are physical addresses. Now only the offset within
+    the first page is kept in the low 24 bits, the bits above up to
+    bit 55 are random and the top byte stays 0. This also avoids irdma
+    rejecting an MR ending exactly at 2^64 (IRDMA_AE_AMP_TO_WRAP),
+    which happens with an IOMMU allocating the first 64-bit IOVA
+    range at the very top.
+
+Reports fixed by this series:
+
+  - https://sashiko.dev/#/patchset/cover.1791225453.git.metze%40samba.org
+      smb: smbdirect: don't register MRs on a torn-down connection
+      smb: smbdirect: don't post sends on a torn-down connection
+
+  - https://syzkaller.appspot.com/bug?extid=a989758ffc6f93223eb6
+      smb: smbdirect: don't let INIT_[DELAYED_]WORK() undo a disable from the teardown
+      smb: smbdirect: don't warn about a status changed by a concurrent teardown
+
+  - https://sashiko.dev/#/bug/linux-4461fbd8-a522-43ee-81d1-651432a55de9
+      smb: smbdirect: don't let MR work requests miss the QP drain
+
+  - https://sashiko.dev/#/bug/linux-a2180487-c0d3-4f9a-92d7-208e032dd966
+      smb: smbdirect: wake up the credit waiters after a failed send
+
+  - https://sashiko.dev/#/bug/linux-27f04b17-0356-40b9-94be-b0b865fde826
+      smb: smbdirect: give back granted receive credits if a send fails
+
+  - https://sashiko.dev/#/bug/linux-a45eaa5a-b564-4557-bd53-2c0b037a6acb
+      smb: smbdirect: don't let the connection setup overwrite a teardown status
+
+  - https://sashiko.dev/#/bug/linux-c32e9d93-62f2-4b1e-9c3a-5c3325ce1081
+      smb: smbdirect: don't let the connection setup overwrite a teardown status
+      smb: smbdirect: use the socket argument in __SMBDIRECT_CHECK_STATUS_WARN()
+      smb: smbdirect: don't accept new connections on a listener being torn down
+
+The urgent client fixes and the ksmbd fixes are posted separately,
+they are independent of these, the remaining smbdirect fixes follow
+on top of all of them.
+
+These patches were developed with the help of Claude (Anthropic),
+which was used for code analysis, writing parts of the code and the
+commit messages. I reviewed all changes and take full responsibility
+for them.
+
+Testing: v1, v2 and again v3 on real hardware, client and server running
+the urgent client, smbdirect and ksmbd series together, over RoCE with
+mlx5 (ConnectX), irdma (Intel E810) and rxe:
+
+  - xfstests (59 tests of the cifs and generic groups) and O_DIRECT
+    reads/writes with data verification
+  - removing the local address or setting the link down while a
+    connection is established, the umount finishes in time
+  - 10 ksmbd restarts per device while I/O is running and
+    /proc/fs/cifs/DebugData is read in a loop, each restart reconnects
+  - mounts killed by a signal while their RDMA connect is pending
+    (the syzbot case), no tasks in D state and no warnings
+
+Note I didn't test with iWarp as there are existing problems with it,
+I have patches to fix iWarp, but I'll post them later, as they
+also rely on some rdma-core changes.
+
+As we are already late in the 7.4 cycle, I leave it up to you two to
+decide if they should still go into 7.4 or into the next merge
+window, all of them are marked for stable.
+
+Changes in v3 (thanks to the review by Sashiko):
+
+  - Patch 2: document in smbdirect_socket_destroy() that the owners of
+    the socket don't send while they call smbdirect_socket_release(),
+    the re-check of first_error and the wait for
+    send_io.pending.count are only a safety net, the commit message
+    says that too.
+  - Patch 3: also fail if smbdirect_iter_to_sgt() extracted less than
+    the whole buffer, an MR covering only a part of the buffer must
+    not be registered.
+  - Patch 8: immediate_work and refill_work are activated separately,
+    immediate_work on the accept side before the idle timer is armed,
+    as the timer may queue it as soon as smbdirect_socket_accept()
+    changed the status to SMBDIRECT_SOCKET_CONNECTED.
+  - New patches 14 and 16 for the status races with a concurrent
+    teardown found by Sashiko in the unchanged code, patch 15 fixes
+    __SMBDIRECT_CHECK_STATUS_WARN() to use its socket argument, which
+    patch 16 needs.
+
+v2: https://lore.kernel.org/linux-cifs/cover.1795794871.git.metze@samba.org/
+
+Changes in v2 (thanks to the review by Sashiko):
+
+  - Patch 1: if smbdirect_connection_destroy_mr_list() already
+    disabled the mr, only drop our reference, without setting
+    mr->state to SMBDIRECT_MR_ERROR, which led to a second
+    smbdirect_mr_io_disable_locked() with mr->socket == NULL.
+  - Patch 3: fix the function name in the error message.
+  - Patch 5: smbdirect_connection_send_wait_zero_pending() also waits
+    for the posted messages if the connection is broken, so the
+    device no longer reads the pages of the caller after it returned.
+  - Patch 6: clear need_invalidate before mr->mr is deregistered, so
+    smbdirect_connection_invalidate_rkey() never uses a deregistered
+    mr->mr.
+  - Patch 8: smbdirect_connection_recv_io_done() leaves disabling
+    refill_work to smbdirect_socket_schedule_cleanup(), and refill_work
+    and immediate_work are activated before the receives of the data
+    transfer phase are posted, not in
+    smbdirect_connection_negotiation_done(), as a receive completion
+    may already queue them.
+  - New patches 11-13 for the problems found by Sashiko in the
+    unchanged code, the commit messages of patches 1, 4 and 5 point
+    to them.
+  - Dropped the Cc of Long Li, his address bounces.
+
+v1: https://lore.kernel.org/linux-cifs/cover.1795781300.git.metze@samba.org/
+
+Base: v7.4-rc4, like the other smb series. The patches also apply
+cleanly (git am) on cifs-next (61c581ea62ee), on ksmbd-for-next
+(3c31349456c5) and on both merged, with or without the urgent client
+series, and build on both merged.
+
+Stefan Metzmacher (16):
+  smb: smbdirect: don't register MRs on a torn-down connection
+  smb: smbdirect: don't post sends on a torn-down connection
+  smb: smbdirect: handle errors from smbdirect_iter_to_sgt()
+  smb: smbdirect: give back the send credit if waiting for a recv credit
+    fails
+  smb: smbdirect: don't post a partial PDU after a send error
+  smb: smbdirect: introduce smbdirect_connection_invalidate_rkey() and
+    its logic
+  smb: smbdirect: use separate cqes for MR registration and invalidation
+  smb: smbdirect: don't let INIT_[DELAYED_]WORK() undo a disable from
+    the teardown
+  smb: smbdirect: don't warn about a status changed by a concurrent
+    teardown
+  smb: smbdirect: don't expose DMA addresses as iova of our MRs
+  smb: smbdirect: don't let MR work requests miss the QP drain
+  smb: smbdirect: wake up the credit waiters after a failed send
+  smb: smbdirect: give back granted receive credits if a send fails
+  smb: smbdirect: don't let the connection setup overwrite a teardown
+    status
+  smb: smbdirect: use the socket argument in
+    __SMBDIRECT_CHECK_STATUS_WARN()
+  smb: smbdirect: don't accept new connections on a listener being torn
+    down
+
+ fs/smb/client/smbdirect.c     |  14 +-
+ fs/smb/smbdirect/accept.c     |  64 ++++++---
+ fs/smb/smbdirect/connect.c    |  63 ++++++---
+ fs/smb/smbdirect/connection.c | 217 ++++++++++++++++++++++++++-----
+ fs/smb/smbdirect/internal.h   |  12 ++
+ fs/smb/smbdirect/listen.c     |  44 ++++++-
+ fs/smb/smbdirect/mr.c         | 236 +++++++++++++++++++++++++++++++---
+ fs/smb/smbdirect/socket.c     | 175 ++++++++++++++++++++-----
+ fs/smb/smbdirect/socket.h     |  55 ++++++--
+ include/linux/smbdirect.h     |   5 +-
+ 10 files changed, 762 insertions(+), 123 deletions(-)
+
 -- 
 2.43.0
 
