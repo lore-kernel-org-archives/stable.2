@@ -1,62 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795918108;
-	b=igClbV+kkcqyDSbdzgXo+pzKGqgU/RUBvc+KP3zvUvEVSheh0JjCPP1LqWPXMboLH724
-	 0bhIbZPfGYcNdxVCHxo+kqbGoX6eYZRLGoflYcCwqXlh+BakA2dAgE28Nk5FHInoTt3Wg
-	 jGaKeSpZSb1NzPwKgDRGLkV6ydGN+M6b7wkGLrS03LgQ5LL6egeNiGHfQT1t6NzUB2i49
-	 WBuGnJ03GSmbiFqlfme/D4s+Bafuy7K+hvfgPzipX/kwMkF5jU6bY2h/Bl6aKNlD25MhI
-	 NfU6gXu+c4psqN0Wch0kyajQpoGWKGu/Z9JlpP3IsSepYNcB5Hf1ww5DwvNERRgL31w==
+	t=1795920404;
+	b=Vn/Kw0qjAoYPpm4ZMZGY4ZkRRur506mJvwugxIobMJlH6XipBa+CDgaHZxPeisAXcWdN
+	 yPpmWdRu4luoipaUkUmB/z/7WMjpeuBzvds35hPSCiSQOKDFA8GKuCxcUQeeh20QUl2eX
+	 wsUzW7KpIPhaeCJs3Dgc+vYQj5eagEEZCW2EofMudzs0uNqh/49rv3VOU0Ul2+HbHsB8i
+	 73uZAq7bEu+JDY0gyV8W4u/fA4XnkUVDoHDc8SeYYyhS+phDFlr7uCpElNUspgfLqsCDS
+	 CWNlwelvSGKKEEL9FtaDBBrEkHy5TdKbSnu0WaxHsWtJ/LNFcHFPGAvEYAazA4TWkmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795918108;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=CSosha9ZEjfYEy5t0nItoEb1y5qdowSyxb7K4qjuE269BHVeN9gVCZCDI4bMDpCenG6+
-	 Naf8nhv0nHRDHFySk6x4J7L1lQIuqqNMqmaP3Z8eizc2OaGW8eS72J2nHjw3hYODAMyXK
-	 XNwBTGn15F9nD1hQhhgtLZHCONjlEfJI3hve8Lz3TGV92h/acsUw6qe1wPfa+EM9FRrDn
-	 gGlhhdCGKAAY1ym2hMCB7rMz/XgCnXzGnbCiMlEuy+oik6UMWlt5JbliXU9yUPXFbWy2c
-	 wm2Jzx26nU4yMZBzolqdx/j80SHPN+dSh9zKuSw+ciBkMheQlHd9x0dU0xIdHBtlwtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795920404;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=0eTTsfa7EgX6VUIuZohyKvi9I1BULH9Oj7KUvT0XXvs=;
+	b=u+4R9WbqgcoESPZcW09DsYVgCGdahH+AHzmZbnbZqTIJHPK1u4SZ95FpHBfYK+wckNXj
+	 4blpmTKI0ofUvzW7wHgUqEqHGglu9LskCerTH6cxANe6Ob+VLl5lbKs7EDCs4U6jwQBl+
+	 /+uCGfJ8wavVpHGrI8yXQLHbciw2LNRE1/OpSSJRvdHftqtVdDxqcNZkkSvr/1+zYNEkX
+	 xjErblWpCwlRILq0yJtKiFvCkhP7Wb4k4Z5UkBdNoHOIc9KHGKIWFssgO9V+VJDyol7OE
+	 S1JKpUrtyXF5AFf91tXielhOs1t0259UxDY2r6xqBSgHG1024IQ/IM0Z5CzPP+gDOhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArQo9CVK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TdtbmZod;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E410606A323;
-	Sun, 29 Nov 2026 02:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E0F606A323
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 02:46:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34E0F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--zhenwenliang.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArQo9CVK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD991F000C1;
-	Sun, 29 Nov 2026 02:08:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795918108;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ArQo9CVKQaYd1eX3c7X21XmpAmG1/J+dJXJpItZzeeEoNG2N3xu4xt1XLQ9zaxb4u
-	 qa4QccQvrTi/Eennq0nhyW4YNrl5RXQk5mNrMDoHOArlf1CPHABoVMcYb3cOK6R9wq
-	 siYRTCTzmQI5ttsUtxdUDgwPxsDKTLfMh42lh+RH9MyHj9QdzRozXyz0wdi8VLNNmR
-	 /p42G/HWvrqfzKXYHCiadSnVj1qGxZKR5DJwLM9AIFgKGaF1QOIt3vIoFGLCh8GP30
-	 LDDTAuXVlxJdx7CbPlWPkDdwEA+6subZcyyEUOJC/H78wSmFys1fjnlYSOS25gODG1
-	 Cn30ggV1VCYdw==
-From: netdev-bot+sinfo@kernel.org
-To: Zhao Gongyi <zhaogongyi@bytedance.com>
-Cc: netdev@vger.kernel.org, Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Jason Wang <jasowangio@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
- Narcisa Vasile <narcisav.kernel@gmail.com>, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] tun: reject oversized skb head allocations
-Date: Sun, 29 Nov 2026 02:08:26 +0000
-Message-ID: <179591810699.3294.15462851973224225151@kernel.org>
-In-Reply-To: <20261129020508.70428-1-zhaogongyi@bytedance.com>
-References: <20261129020508.70428-1-zhaogongyi@bytedance.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TdtbmZod
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f053f95aadso79886175ad.2
+        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 18:46:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795920402; x=1796525202; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0eTTsfa7EgX6VUIuZohyKvi9I1BULH9Oj7KUvT0XXvs=;
+        b=TdtbmZody+1PSw5WoH6jau6AoVlDShv9u2QKKEp1OH58Y55UcWnwpZ7ZMEJtlx2J9q
+         rWOyfuuDj6zZm5udmL6zTkdg6ExlsJ1tcxr0p2dL9mE9qgIbDHpKltR8nWiQnDRB6f1f
+         FlNeop9MT5Hx5qklkGfl7/bu+sqb0zZ4XxTkhnnJynzjrQiduSfkhQbszlx9cUAu3n5z
+         TZZU1s+gYMnFWaHtYUPEAEjMut8qbSleHFSrnRUn0rcJ/H/dN21SdeEZHywws/IDbOue
+         V4lO1wzRD7Q7zBjl80/hQe5+4q8u9KpYOxGVVTO6hPSWR5WQ0eVrJvwqLuuF35/4qguR
+         dVJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795920402; x=1796525202;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0eTTsfa7EgX6VUIuZohyKvi9I1BULH9Oj7KUvT0XXvs=;
+        b=ETnXr5OcXHVtsRnGrLilBLnFl/5Xzl2GRnQwCSw6iE1hyl/E9utGFapsAtM0ENDAll
+         LhXqyFs4832PERxnyvVbfPOJFq6cqYt43XnD0zJIpUNxLti1cLEzk1ngp9nFt2gyKQ9U
+         jiIWxwIJxN4QKYrzJcOHei6cTzCKXOMRAXNvks9BG2XtAvtu/Gd6aWpz7IHsNgxDNyO0
+         fsMcmOeF899d/L+hXPKII8urVOlfb+p3fdnfYN0IhWVmHU+vFyFuwMjfbaO/+RhjlJcC
+         5WYRHrfI6HrlyQoZfZgoRE5hMW8xU5MNY+R5SRR+K0U7UDOKQNQ/S0S8FakOq3jeYLA7
+         16dQ==
+X-Forwarded-Encrypted: i=1; AL+hErGTfF+Eez0mkWNh3qo9CA8M6t80Ab18cIs+B4jpjJCsnUmkU7nvuRTHeyfOvNwOxHBm2LQkVhU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8qTRLv0AOIaYRd/gQaOj7Eo6RdZi0+3qwBtY1G0qK83ujQCOmQ
+	o6Bbv8F8rMhXT8zTYLMsxzarNqc7xusD30mQrM+zm1VrnFuIMoRsphvOJoqvwedH5Udp41Gnpag
+	MyAiiRYFdv/EJw7y6NJ1XSSkrcV1zhQ==
+X-Received: from plfp11.prod.google.com ([2002:a17:902:e74b:b0:2f0:40fe:b59])
+ (user=zhenwenliang job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:903:4586:b0:2dd:ad73:5b6d with SMTP id d9443c01a7336-2f03f1452bemr279887715ad.29.1795920402227;
+ Sat, 28 Nov 2026 18:46:42 -0800 (PST)
+Date: Sun, 29 Nov 2026 02:46:41 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,23 +75,79 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261129024641.273645-1-zhenwenliang@google.com>
+Subject: [PATCH] ksmbd: add a barrier between atomic_dec() and waitqueue_active()
+From: Zhenwen Liang <zhenwenliang@google.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Marios Makassikis <mmakassikis@freebox.fr>, 
+	linux-cifs@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi!
+ksmbd_conn_try_dequeue_request() decrements conn->req_running with
+atomic_dec() and then calls waitqueue_active() without holding the wait
+queue lock. atomic_dec() does not return a value and is unordered, so the
+load in waitqueue_active() can be satisfied before the decrement is
+visible to other CPUs. The waiter, ksmbd_conn_wait_idle(), adds itself to
+req_running_q, sets its task state (a full barrier) and then checks
+req_running. The waker can therefore see an empty wait queue while the
+waiter still sees the old value of req_running, and the wakeup is lost.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Only requests that are not on the request list, such as SMB2_CANCEL, are
+affected: for them the function returns right after the conditional
+wake_up(). Requests on the list are woken again by the wake_up_all() at
+the end of the function, which takes the wait queue lock.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+When the wakeup is lost, the logoff waiter blocks until another request
+on the same connection completes or the connection is aborted; if the
+client is itself waiting for the logoff reply and sends nothing else, it
+stays blocked.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Add smp_mb__after_atomic() between atomic_dec() and waitqueue_active().
+The comment on waitqueue_active() in include/linux/wait.h requires a full
+barrier here, and the comment on wake_up_var() in kernel/sched/wait_bit.c
+names smp_mb__after_atomic() for a condition updated by atomic_dec(). It
+pairs with the barrier in set_current_state() in the waiter. On x86 it
+compiles to nothing, since atomic_dec() is already fully ordered there.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+A litmus test abstracted from a machine-checked witness execution showed
+the lost wakeup on arm64 in 145093 of 10^8 runs. The fix was checked
+with herd7 on a litmus test derived from the patched code (LKMM and
+AArch64 models: forbidden), and the outcome was not observed in 10^8
+runs of the patched litmus test on the same machine.
+
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
+
+Compile-tested on arm64 (clang) and x86-64 (gcc) with W=1; not
+runtime-tested beyond litmus7 runs of litmus tests on arm64 hardware.
+
+Fixes: 43fb7bce8866 ("ksmbd: fix broken transfers when exceeding max simultaneous operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+---
+ fs/smb/server/connection.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/fs/smb/server/connection.c b/fs/smb/server/connection.c
+index 0fcf90b877ae..e3bad5dbf533 100644
+--- a/fs/smb/server/connection.c
++++ b/fs/smb/server/connection.c
+@@ -373,6 +373,11 @@ void ksmbd_conn_try_dequeue_request(struct ksmbd_work *work)
+ 	struct ksmbd_conn *conn = work->conn;
+ 
+ 	atomic_dec(&conn->req_running);
++	/*
++	 * Order the decrement before the lockless waitqueue_active() check.
++	 * Pairs with the barrier in set_current_state() in the waiter.
++	 */
++	smp_mb__after_atomic();
+ 	if (waitqueue_active(&conn->req_running_q))
+ 		wake_up(&conn->req_running_q);
+ 
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.56.1.839.g22a8290db9-goog
+
