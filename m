@@ -1,76 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795977359;
-	b=ExrzEK5DH7YfrYwAjKlEfxxBgTZbZe6nT9fR7g5nHCcBSVTaYXvmvM/lZ5DzOEOX/pV7
-	 BahaRBT2aSQ7SC7HPRZJR2a8q71HpnAf7oUeuZ/6wUnQNUDjp0s9j3EBrx8XhlRwjn3s7
-	 0ue0A/QjXzFU2NqKsyRTu2Ywy2EU9/6EdaQZ2XoOgxGQPwzMepUzY/EIETb1JMG0SCn7a
-	 cyMU/0ZA4689pyq/2Qx3UNGb9wvwZA6vtVlTnhKXSC1Kqw6Ki+6q1BrjMvfdD/UwuQrfo
-	 qAOCK4VG4aGHgakfDexF1thLYehTe35pW+JTOPmVo5sE4IA3HuH0o1omPW+3oyCj6sQ==
+	t=1795978600;
+	b=Wva96xSXUPnoQ2vCPz8c8/bhSECF/A3V6PRoetyVgXFgnAv1ao4Qphkk6u2MkHlZL8zZ
+	 eya/AO3X7xKVh+g3Y83EogocDdkmQoClTzNCfNMH2npNT5S+o3uyX9VhcNhLx9jFfJTW+
+	 DzFkUftQsmyUpeey7iKRlyMCNIeOf0VAwyBt8lKSpAfowWoDNOR34LrM8hmJ5zcYsTQff
+	 UL2Jbaxvxcui0C30fk+qcJd35dSVY60sXnrLdI1b62pg6+sQpPrNgcwjaB9Xg3EeEK/jt
+	 iX/bWio6dxPuJroMhSBKOMAnmjMwlxyEu/kbFAmji1z1heyYJ/wZ2I58uyAl9oeZHqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795977359;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eX5RCcizbTQwfs0IBxsnOAX6hE/NW7ep6WRLaZGq6aQ=;
-	b=O8HDYi3hthR6HPH7MeF4Se99iOE50p7wgTWwrNzcJOO7jM84FoX4dxgG36CTo5jxZmKq
-	 IWT3vdJw9PnCA5smphlFrFENIJn4oWyvYykhr4E9DIdtNWyBRukAXcHdHaj4df1or+qLw
-	 s0RvWO0qDMh9I/BrWpAfea/aT2RiDz8giHCMQS7FVhOg8pvjDhU1mpMGut/cOgzAkv3Vq
-	 FF7QwlgroTuXFqDOva671BrCk5vTUV631+nUjDx67QHTFlgECPOHySJW0+0ACWcaUHvIP
-	 5pMOc+YY7cMB7ibHC3OFQWKWq/jszCZ7sZQQR9LrLZ8I8b6mzULiqo95BiD+CdPscjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795978600;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AVwq8XeWO+iAUi07pxcvWjjYioa6pwLmt/4/Me3yi0w=;
+	b=utMfH5M3UnkUACNBUV6SVQrfwQ4IXOUPyezi+gtZGMqiiR1/TFj159EFs0YHriMdjBG0
+	 vC3Hu2kFDviHOlHpdzZwUVnpF6aLQnbFpyFIhDnPTS8OgP70eCoyOIhUoESukBxsJbPKe
+	 30mvg3e+GC+O/QQWy/tdzvQ0X/0GI8L2jsok2IsKEvPQhEC9t7xrVt7h1HP+PscSIqzNY
+	 FNIVtD07Cpf6RpkBz6/2HER0xOfeDPA+5Y22oZDZDu4POqrPtSQmAfc70+d+JN+mRjsgI
+	 cMvMiJukltePtnEdlFEoliS9GdSN8jsM/uBy4xvgh1rPITbzcwYBP4NwneI9j9dDySA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mlZJPG8r;
-	arc=none smtp.remote-ip=91.218.175.211
-Received: from mta0.migadu.com (out-211.mta0.migadu.com [91.218.175.211])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkeJYone;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E383D606A33E
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 18:35:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E383D606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1570D606A31C;
+	Sun, 29 Nov 2026 18:56:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mlZJPG8r
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aa1+K4p/1h0ILivyRBDL6auZ/Jo42FZeiDrO/s3LJF8=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795977356; v=1; x=1796582156;
- b=mlZJPG8rlZaZ7GvjQjO3oT5HVBd5i1Xra87VyThw49aeCTXEbqO9y0TBPjQA2EeKyQB751jV
- Ud74pDVH1echkLaxYyfTawD1yxwVfCUOp7x3HZzhiI/EPdHZ29o6W1NDQFukJyetUEcfuOT7K9P
- jhxf0w/bmU092aA46ga9kiE4=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 09b0f708a5565917;
-	Sun, 29 Nov 2026 18:35:56 +0000
-X-Mizu-Trace-ID: 09b0f708a5565917
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Koutny <mkoutny@suse.com>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Christian Brauner <brauner@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Suren Baghdasaryan <surenb@google.com>,
-	"T . J . Mercier" <tjmercier@google.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Meta kernel team <kernel-team@meta.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 3/9] cgroup/freezer: don't update the frozen state of removed cgroups
-Date: Sun, 29 Nov 2026 10:35:18 -0800
-Message-ID: <20261129183524.1052436-4-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261129183524.1052436-1-shakeel.butt@linux.dev>
-References: <20261129183524.1052436-1-shakeel.butt@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hkeJYone
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 791761F00896;
+	Sun, 29 Nov 2026 18:56:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795978599;
+	bh=AVwq8XeWO+iAUi07pxcvWjjYioa6pwLmt/4/Me3yi0w=;
+	h=From:To:Cc:Subject:Date;
+	b=hkeJYoneXF4t9L6nakrJYRU15GrWq6GA8T3DtF+WjEbGsjiQx+3Q+pAq10+Jrj0yW
+	 pveAml+Daqt0AdGKctzRMplxH98CewsG1/JjM9TAOfV6t+rJs5s00KpBejDRRvREY9
+	 NuEX3Ncy8qksSVoAxjWNHiFtQtfChhltyCnm1BnYe5SvqfLomZ95DChbhbl+mc7qzb
+	 8kf9tRi7tuxspeRYO7gy3Wz4Gel7Y0jrioXR2f5v8JuTi2c+L3gsO8QPj91nLgTr6E
+	 G2PyFVjSpFbDhIPvMDCT1hsCMwdxQrD+uHV73b/CFdWfIWFjgcGos6b8AGtDRq+ZW0
+	 vOu2Xk5lsVisQ==
+From: SJ Park <sj@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: SJ Park <sj@kernel.org>,
+	stable@vger.kernel.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: [PATCH mm-hotfixes-unstable] mm/damon/core: do not update stat for core filter rejecting region
+Date: Sun, 29 Nov 2026 10:56:29 -0800
+Message-ID: <20261129185631.89391-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,131 +60,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 93618edf7538 ("cgroup: Defer css percpu_ref kill on rmdir
-until cgroup is depopulated"), rmdir can remove a cgroup while an exiting
-task is still linked to it. The task is unlinked later, in
-cgroup_task_dead(). This breaks the freezer counts:
+damos_apply_scheme() update stats for regions that were unable to apply
+the scheme due to the quota.  Those are counted as tried and failed.  It
+doesn't update stats for regions that were rejected by DAMOS core
+filters.  Those are counted as not tried at all.
 
- - rmdir takes the cgroup out of the ancestors' nr_frozen_descendants only
-   if it is frozen, and a cgroup with an exiting task is not. When the task
-   is unlinked, cgroup_update_frozen() marks the dead cgroup frozen and
-   counts it again in every ancestor. The count stays one too high, so a
-   freezing ancestor reports frozen=1 too early or never.
+However, the DAMOS quota-driven failure is handled before DAMOS core
+filters.  Regions that would be rejected by the core filter can, hence,
+be accounted as tried and failed.  As a result, users could show
+confusing stat changes.
 
- - If the removed cgroup was the parent's last unfrozen descendant, the
-   parent is not checked again and stays at frozen=0.
+Fix by handling core filters before quotas.
 
-Clear CSS_ONLINE, fix the ancestors' counts and check the parent again in
-one css_set_lock section, and make cgroup_update_frozen() skip dead
-cgroups. cgroup_is_dead() can now run with only css_set_lock held, while
-other bits of the same flags word change under cgroup_mutex, so use
-READ_ONCE() and WRITE_ONCE() for CSS_ONLINE. The parent's check relies on
-the previous patch.
+The user impact is not critical.  No crash or leak happens.  Only the
+DAMOS stat could occasionally move in an unexpected way.
 
-Reproduced in a VM: freeze G/P, kill the only task in G/P/C while its exit
-is held on an fsfreeze'd filesystem, remove G/P/C, and let the task finish.
-G/P, empty and freezing, reports frozen=0, and a later freeze of G never
-completes. This patch fixes both.
-
-Fixes: 93618edf7538 ("cgroup: Defer css percpu_ref kill on rmdir until cgroup is depopulated")
-Cc: stable@vger.kernel.org # v7.0+
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
+Cc: <stable@vger.kernel.org> # 6.6.x
+Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
+Signed-off-by: SJ Park <sj@kernel.org>
 ---
- include/linux/cgroup.h  |  2 +-
- kernel/cgroup/cgroup.c  | 33 +++++++++++++++++++--------------
- kernel/cgroup/freezer.c |  8 ++++++++
- 3 files changed, 28 insertions(+), 15 deletions(-)
+Changes from RFC v2
+- RFC v2: https://lore.kernel.org/20261128185140.163079-1-sj@kernel.org
+- Rebase to the latest mm-new.
+- Drop RFC tag.
+Changes from RFC
+- RFC: https://lore.kernel.org/20261127203938.94339-1-sj@kernel.org
+- Update 'sz' in damos_apply_scheme() after the core filter handling.
+- Rebase to latest mm-hotfixes-unstable.
 
-diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-index 2afb4cb2bb4f..1fea62e5028c 100644
---- a/include/linux/cgroup.h
-+++ b/include/linux/cgroup.h
-@@ -462,7 +462,7 @@ static inline bool css_is_self(struct cgroup_subsys_state *css)
- 
- static inline bool cgroup_is_dead(const struct cgroup *cgrp)
- {
--	return !(cgrp->self.flags & CSS_ONLINE);
-+	return !(READ_ONCE(cgrp->self.flags) & CSS_ONLINE);
- }
- 
- static inline void cgroup_get(struct cgroup *cgrp)
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index 3d56f7417fb6..73da6bfb9ebf 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -6397,25 +6397,17 @@ static int cgroup_destroy_locked(struct cgroup *cgrp)
- 	 * further task migration and child creation by disabling
- 	 * cgroup_kn_lock_live().  The latter makes the csets ignored by
- 	 * the migration path.
-+	 *
-+	 * Exiting tasks can stay linked to @cgrp until cgroup_task_dead().
-+	 * Take @cgrp out of its ancestors' descendant counts in the same
-+	 * css_set_lock section, so that cgroup_update_frozen() for those
-+	 * tasks sees @cgrp dead and leaves the counts alone.
- 	 */
--	cgrp->self.flags &= ~CSS_ONLINE;
--
- 	spin_lock_irq(&css_set_lock);
-+	WRITE_ONCE(cgrp->self.flags, cgrp->self.flags & ~CSS_ONLINE);
- 	list_for_each_entry(link, &cgrp->cset_links, cset_link)
- 		link->cset->dead = true;
--	spin_unlock_irq(&css_set_lock);
--
--	for_each_css(css, ssid, cgrp)
--		kill_css_sync(css);
--
--	/* clear and remove @cgrp dir, @cgrp has an extra ref on its kn */
--	css_clear_dir(&cgrp->self);
--	kernfs_remove(cgrp->kn);
--
--	if (cgroup_is_threaded(cgrp))
--		parent->nr_threaded_children--;
- 
--	spin_lock_irq(&css_set_lock);
- 	for (tcgrp = parent; tcgrp; tcgrp = cgroup_parent(tcgrp)) {
- 		tcgrp->nr_descendants--;
- 		tcgrp->nr_dying_descendants++;
-@@ -6426,8 +6418,21 @@ static int cgroup_destroy_locked(struct cgroup *cgrp)
- 		if (test_bit(CGRP_FROZEN, &cgrp->flags))
- 			tcgrp->freezer.nr_frozen_descendants--;
+ mm/damon/core.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 653b25ddea74..a1ac9cd65c33 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -2790,6 +2790,9 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
  	}
-+
-+	/* @cgrp may have been the last unfrozen descendant of a freezing parent */
-+	cgroup_update_frozen(parent);
- 	spin_unlock_irq(&css_set_lock);
  
-+	for_each_css(css, ssid, cgrp)
-+		kill_css_sync(css);
-+
-+	/* clear and remove @cgrp dir, @cgrp has an extra ref on its kn */
-+	css_clear_dir(&cgrp->self);
-+	kernfs_remove(cgrp->kn);
-+
-+	if (cgroup_is_threaded(cgrp))
-+		parent->nr_threaded_children--;
-+
- 	cgroup1_check_for_release(parent);
- 
- 	ret = blocking_notifier_call_chain(&cgroup_lifetime_notifier,
-diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-index 6ecb42084ecc..a85f8897ffa2 100644
---- a/kernel/cgroup/freezer.c
-+++ b/kernel/cgroup/freezer.c
-@@ -53,6 +53,14 @@ void cgroup_update_frozen(struct cgroup *cgrp)
- 
- 	lockdep_assert_held(&css_set_lock);
- 
-+	/*
-+	 * An exiting task can stay linked to a cgroup after rmdir.
-+	 * cgroup_destroy_locked() took the cgroup out of its ancestors' counts
-+	 * when it cleared CSS_ONLINE.  Leave its state alone from then on.
-+	 */
-+	if (cgroup_is_dead(cgrp))
-+		return;
-+
- 	do {
- 		bool frozen;
- 
--- 
-2.53.1-Meta
+ 	if (c->ops.apply_scheme) {
++		if (damos_core_filter_out(c, t, r, s))
++			return;
++		sz = damon_sz_region(r);
+ 		if (damos_quota_is_set(quota) &&
+ 				quota->charged_sz + sz > quota->esz) {
+ 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
+@@ -2799,8 +2802,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
+ 			if (damon_split_region_at(t, r, sz))
+ 				goto update_stat;
+ 		}
+-		if (damos_core_filter_out(c, t, r, s))
+-			return;
+ 		sz = damon_sz_region(r);
+ 		ktime_get_coarse_ts64(&begin);
+ 		trace_damos_before_apply(cidx, sidx, tidx, r, nr_accesses,
 
+base-commit: 4d66b270dd7eeb692c7d31078b54d37274ad8a0f
+-- 
+2.47.3
