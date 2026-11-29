@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795974044;
-	b=zKbylHC+31tWk+tzlbPQo60z8RTJFaH/3oK5LBupfnN735Yj+WZsTrZ6E37rfFI6WySK
-	 qvIkquLB7MO57i0cjl/jjNc4Bdb/OqiDtVsR446D+mVD5Bkq0b1pPCfXVpyFY/Je0QUu4
-	 RdgFLBd/lLmZRKrfapkNtHZa+2wrAhjUBS5n7Beof8+qbRGDuxCYg8uFJXXkO7TR4StYd
-	 GvOrUvy7OGAIrZTStmQFnfkhEUB+EJZe36wW4q/25rh6jkrohoimJIyqLPLlexMZA9hlZ
-	 wlodMiizbe7ekTxZp6b+oEXEGrr9n/SRh2aYMo3VmWQBYyjrdN69JaCPnY0WXi3u08g==
+	t=1795974883;
+	b=Myj6v/qtA8I6z7wUOgNIx9RKXTt93qEjfA5UivzhZQnwTORatH1DV/7+1xuXLgjZEI5c
+	 lYBzg8hxQRqPANVBF91fdD41C8pPdlNVAnQHBqfi169bdPdQXe6GkW2wbotzby7UYtsxV
+	 TCah/6CsAqGhBLh5fwxogidtrAbTiBzP5HbcFX/zceDwWzljVM4BPeeUByovQoQTRB1W0
+	 HvUFo/7PqoxKykWOXgQ/sHnVgkDLQRGUCI1AxxP2pLlg9UdzZ4GFXuITEKuAMyu8+57DD
+	 XmqNkyS9d05ihmL77TAvQZGUfIuD1FXYr8+QEF1OCPF9/W3nuGtOBUYrxoHojCoj/Vw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795974044;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=tHtViJJsVpO7ochSSDMwQjvEK9IB3st1eAn9hl774cE=;
-	b=S4PlCdCGr7KufnOSdGNobX22VUji+vVz8mMwefP3/kkCST/WbaeQ7ItWNMvQ7c3pg5GR
-	 WibNqA1ZnNWcG4Qaq8nZZPClgXpvAFB8jKL6ebqUhz/8ieX0V3llbQELjQgkOGFD5Bd6E
-	 01MEKGdhYM18ioV97gb2HoCIgVe9sf4Dg+/G3XGh+y96TuvpSqEOIIUTDIvrtb9jAeZ1B
-	 XTtFeGojxG/U/WoEaHGsX/7GZJWQNqE8Y7he1MOZBYIlsO7oqVYH28LsgOIQEoOH8doAv
-	 wYKWhtWxIMuPqnzEwyB0KftgpQORVwVjpO0VKU1mCeMN7LKR3SGJjPoCsJjQga1Siug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974883;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=1YFiB+sy90+8qbuGzxLcHIOmjExtwE41wtouXXDw8Yo=;
+	b=k3fkJC7nZTR8nykLmh3/D2u1eQITlMYpt6oWmItEm20KqRCSmIMM1XQupO33GKfok4L2
+	 xn5pu4UPqYFZi6iwyaVlpL87VuJtzIXpgbY2tmDxWX3OVOR4ByEZrteXV3vQC8vbb/A6V
+	 SWNowtOiWS8YaoFOs5CzWZk4U2dIvjlelYkgG74nYv0WPezsvAyHxsSgf2mvSXzpoWfHL
+	 u3RKHrnId0bO8eGIDB+9lAjhvcAWRY2zF1KYF/3uDNebUuhckrjLV3z40bbC5TeE6Q1q+
+	 SipCgI+NhVe+4tB2AHGwS3Ugvz1KVv/5MNPuLD+JQ75rnXo2VoKby7V+kt4Y5vJeLHw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=hTt1uvnj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=N3pjtRbN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2633B606A325
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 17:40:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2633B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2491606A323;
+	Sun, 29 Nov 2026 17:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2491606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=hTt1uvnj
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso4462932a12.2
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 09:40:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795974042; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YQwIt7h7khAKX+40c8i9AIQsie2WSGkLWyfAgTfYL7Ra21zw/tKhxZt2/xxxvMxbO2
-         hdgoMc6bgxZLRNfWL+fR5+ZYfKxExsEWadrHOk+rj7S4Gu+zJ7iHNXBcH2p+4z/zDzgd
-         1Ki6Oftj7rCZAY/bYAxraAdhquU16cUpsSFEkY/QM9LHbQJoEI6B4TQTbGxtp6hbqy6T
-         Hopj1ELb0YXGV4Wn+Gfdnp0/FDj5S12+bg3tScA3ZF5BnsSuSHh0GselqwuP4qjY2PQN
-         lkpLfoCMiTAAZoyBOG7Vv9nCsIE6vnAUiaD7souV2wRs62ZoAEh7g5sD8wK2HLCJz8Zv
-         HWMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=tHtViJJsVpO7ochSSDMwQjvEK9IB3st1eAn9hl774cE=;
-        fh=AQcXy/Lcqi/KvRx/8HVF4LsF2C0yYZKWpB5bb/1Ybr0=;
-        b=HO5iM+Qa8g8M1HrW2/9n4W7JfL3ZCNgBYl+27CbLYFIiDrdWmu2NOZ4wcjZUHoRHyo
-         /gVS/tZecizfzWqKiwnBe6PjyilKTqe5IWJf2BGEFDbzH/e+ZcN3+SyaJb1gG0FkHxBt
-         MupRwP3mNusx+3UWx2UxbyMWqdeIkidl4YkrmWB0N5RvXoOMNoSsNrsxZSRoLLwKRNj6
-         +XluGhYjsy/L2FSUfWnkEkvkSSKhUhMeZZaYidn7zi/0TzkWqlbFL/u/ojAWfwYJCo5W
-         VZDqbeeOfuBSCndegXCDchEk33umwvwjUFEH3IYFmzq3igE/e89bf6MzmHeuj9jIMgRX
-         5tUA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1795974042; x=1796578842; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tHtViJJsVpO7ochSSDMwQjvEK9IB3st1eAn9hl774cE=;
-        b=hTt1uvnjRnJ1pZLFfc+gL5lvRp4Ab1quikjbLWGVt97LE+w8c/luwjh+YSuTbwfBZH
-         LhOCXo6k3coiv9iv1Jpee4ojeHLgGBFSvpzK3g/jIlTtyPzxb3KILDOd8jhcL0bTEyCS
-         wo4SeVAHQFF0Q+dbQaOOZryV6ljC4TegPNEdI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795974042; x=1796578842;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tHtViJJsVpO7ochSSDMwQjvEK9IB3st1eAn9hl774cE=;
-        b=e5WiUg6LLkBmKWIskRw9pAI1q/lsoCrrSvkcSAGsRy/wBmynI9dcIUPI/SU+7mCuX0
-         Zf/FEWo1f7TfsyZQHpFyGNbfCoaz3uF8d6K8cnc7Rtp5hZ9ICMQI5Qw6NbfMePUJq71u
-         N8GC7w/HvJylpeQ2/N8oEEu9UmodCl82ar6UcS033Qk/rexpkqNq5IlaRO55epFLkaq1
-         3FcAtAVaCd489oUdfoF9uYN1gaWIng94Azmoylhxs0/GZGbmcgl+9KgAfSW+keZyG9hr
-         gqNSYe60XUA2xf3CXuEp1eGdYoVEoFSjWdqTOgqQg5o6S8aWw8jgIx74wTaZWpZ+aMx/
-         pLnQ==
-X-Forwarded-Encrypted: i=1; AL+hErFeXQKJI4tD7y6CTsQSGsuq3G21fj1q/OwmzUZNPqyV2tvBaLq21BUTCbm9hxgd4nvGL3uCvpk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+w61VDKJiFhYc+k6VlqjCf5t/M/gFBEoodAC80K2VjOycvEA2P
-	NixMSd7ZSDqsMZucWfZ0kCO6Z7jk/K39dwQcI7u+o+yB9fIm/YyYygicHodvmNE0XjnTeef/GuL
-	u0uZaP6DjOJ4tw4aMXjlYAp6b+xCC+bD37op6jRPBlA==
-X-Gm-Gg: AZFdTZd70lGfdqHxNRYQEFqDIRJWsQemyDbQVNm7FwZKWVCRzv5pxSQq7xz+i9VLk6u
-	XsAI5Au67PmKwscJ4mkpW4smkeBgx9HMaIp9obiN68abG0xc9VdcZ16xfr2vsXRIwZaLbTw1awx
-	V1oxNhpUZyzjY9kGPZymrKV3TW+yNAfEI8Lhd4XMxL1elzxrmIpshFrB+mab4POfefEQ7O0d5/O
-	2CNsIbI2Cj1k27yNeCg2WWOa68cyoXvcyIxX5ReMgchlgc9LAVE3mc996A7oYFdk/azRk87tOgI
-	0Ks5xg+HMnMER1O8tGFjTfXUnItRZsA8HbnGaNoJFDZOdRgW6og2fqY5YEUQaFvxvDaey+fEBLQ
-	E44HCLutceb4kmsXykBSA6W2JeOE+TtGoSf8AzwD46lL7bqLM3CXjmawLfIpM0pDsTS8c0LC6JE
-	pS1Pt8f//2cZDczYMP2c/FkyuXU128saSC8+df+KjIXE47vwmLt3a+5E0=
-X-Received: by 2002:aa7:d94a:0:b0:6b4:2960:d38e with SMTP id
- 4fb4d7f45d1cf-6ba37e874dcmr17141505a12.26.1795974042422; Sun, 29 Nov 2026
- 09:40:42 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=N3pjtRbN
+ARC-Seal: i=1; a=rsa-sha256; t=1795974866; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=FHcIcjVMhp6DukDoK0VCzMjlFF7M+FQ3N/70/yEkWUfBLPe85yFcmgIx+J+Rpf8sy3sVVUERlNGDFznefc45sJDEDq1Ko6NMaxZ6b7CJA6Z/r0v3n7zVzCx/IOYYUwPMR1kEHAEvcSWDl5jnX4kfK5RIY2LC4IfGqJokOlutNuM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1795974866; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=1YFiB+sy90+8qbuGzxLcHIOmjExtwE41wtouXXDw8Yo=; 
+	b=PIWWIC1QNVUPzfwEjGxVLh0ApreM5g6Vx3h903JIiot+vIsM08GKhAiIBr6thvhWiCk9Jn65TCB08D2vbUeYh0e+RqrZRLZa9yJq7K+bo0omEt0JJspuBZtq09eC9qOgIiEgLzXzZF3m2g6JyHgq2lPKkOnTBKpr8HX2SZja0V8=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=N3pjtRbNL99K/BVn5N5MfwssqMLiKzy+DEOl8BgVCK6t9Z4Waka5GHb4ognE43iOmYZ2YCu7vW18loOjeZTuxTdfwcIu6erL+UjYtyT2IdzBytjrPEh/DoEhNFH1QlEBExwnMrRLQ01d708TmJ5B3sLCpEYmCJoeswkTzoC+lOi888XeGkF5X4QRr5/lDG/TDj7gaeoAx52eDmsWu952aFcnBAzRCpvrBpHnckqa9aOYT62zQ3WCnSJp530lPS1s/GyxKhEVHiq+q2EjARJBMxepZkZcjhhfvY3L0GvvhHVvPY+2nBYfZ7cO/RHWxa3HJceOV2i5zvp1GObxesq0Hw==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=1YFiB+sy90+8qbuGzxLcHIOmjExtwE41wtouXXDw8Yo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 17959748635245.764992169899756;
+	Sun, 29 Nov 2026 09:54:23 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Subject: [PATCH v5 00/13] HID: Add hid-plugin framework & convert
+ hid-haptic into a generic plugin
+Date: Mon, 30 Nov 2026 01:52:24 +0800
+Message-Id: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,104 +61,142 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124003526.78471-1-piyus@iiitd.ac.in> <20261124003526.78471-2-piyus@iiitd.ac.in>
- <ac39fb1720fc03069317f8a74aa0f34d86db2e30.camel@sipsolutions.net>
-In-Reply-To: <ac39fb1720fc03069317f8a74aa0f34d86db2e30.camel@sipsolutions.net>
-From: Piyus Kedia <piyus@iiitd.ac.in>
-Date: Sun, 29 Nov 2026 23:10:32 +0530
-X-Gm-Features: Aa3M54qxn3bBLYEHAMHXf21pSJAt-pwUYdMenrkhNTAbF94rdNp7QwVCcPeHZas
-Message-ID: <CADq=QSwzYDiqmrnVtFAT791p0EfsYXaFv4CvcDNyudbMR7f2Og@mail.gmail.com>
-Subject: Re: [PATCH wireless 1/2] wifi: mac80211: do not copy the mesh RSN IE
- twice into the beacon
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2XNQW7DIBCF4atErEsFA4xxVr1H1QWGIaZVTASu1
+ Sry3YvTjRUvnzTfP3dWqSSq7Hy6s0JLqilPbZiXE/Ojmy7EU2ib9ai1xt7xMQU+utucPP+65sA
+ 1WdIgoiUTWVO3QjH9PIrvH/+7fg+f5Octs12Mqc65/D5eLnK7YyAApRRwqC+SC+5UIIOAwQV6K
+ 3m6vF4zsS2+wI5LceTQ+GCVcQI7PyA8cbXn6shV49SF6GyH6EV44nrHwRy5blyoTipn+4gGd3x
+ d1z/PyXytfAEAAA==
+X-Change-ID: 9644469a-hid-haptic-kmod-4e8e420f8e5f
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Rong Zhang <i@rong.moe>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-ce4c1
+X-ZohoMailClient: External
 
-Hi Johannes,
+Several weeks ago, I bought a Logitech MX Master 4 with haptic feedback.
+The hid-haptic already supports the Haptic usage page, but it only works
+with hid-multitouch. I am also working on adding support for the
+LampArray usage page recently [1].
 
-Sorry for the delay. We have submitted another patch by condensing the
-commit message and the comments. The link to the patch is as follows:
-https://lore.kernel.org/all/20261129171732.1877563-1-piyus@iiitd.ac.in/
+The two drivers have a common characteristic, i.e., they targets
+specific HID usage pages instead of specific devices. This leads to
+additional linkage dependences because the device drivers need to call
+functions provided by the usage page drivers.
 
-Please let us know if this is OK.
+Logically, the dependence should be reversed, i.e., a usage page driver
+should be an optional component of the associated device driver and is
+only loaded by the device driver when the device has the usage page.
 
-Thanks and regards,
-Piyus Kedia
-Kapil Vaswani
+Introduce hid-plugin framework for loadable plugin modules to achieve
+the said logical dependence. Each plugin has a unique hid_plugin_id when
+enabled, so that HID drivers can connect to it accordingly. The
+framework loads the plugin module when needed. Once loaded (or if the
+plugin is builtin), plugin connection only requires an RCU dereference
+plusing an module refcount increment. Once connected, the plugin's
+private data is initialized with its pointer stored in hid_device.
 
+On HID driver removal, all HID plugins are automatically disconnected.
+When a plugin turns out to be unsuitable for the associated HID device,
+it's disconnected early to release the resources.
 
-On Tue, Nov 24, 2026 at 7:32=E2=80=AFPM Johannes Berg <johannes@sipsolution=
-s.net> wrote:
->
-> On Tue, 2026-11-24 at 06:05 +0530, Piyus Kedia wrote:
-> > ieee80211_mesh_build_beacon() budgets the user's extra IE blob once:
-> >
-> >       tail_len =3D ... +
-> >                  ifmsh->ie_len;
-> >
-> >       bcn =3D kzalloc(sizeof(*bcn) + head_len + tail_len, GFP_KERNEL);
-> >
-> > but two of the builders that fill the tail draw from that blob.
-> > mesh_add_vendor_ies() emits everything from the first vendor IE to the
-> > end of it:
-> >
-> >       offset =3D ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0)=
-;
-> >
-> >       if (offset < ifmsh->ie_len) {
-> >               len =3D ifmsh->ie_len - offset;
-> >               data =3D ifmsh->ie + offset;
-> >               ...
-> >               skb_put_data(skb, data, len);
-> >
-> > while mesh_add_rsn_ie() searches the whole blob:
-> >
-> >       data =3D cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, ifmsh->ie_len)=
-;
-> >
-> > A blob that begins with a vendor IE therefore has its RSN IE emitted
-> > twice - once inside the verbatim vendor range, once on its own - and th=
-e
-> > tail copy runs past the allocation:
-> >
-> >   BUG: KASAN: slab-out-of-bounds in ieee80211_mesh_build_beacon+0xe3f
-> >   Write of size 479 at addr ffff88805ca1887b by task syz-executor
-> >    __asan_memcpy
-> >    ieee80211_mesh_build_beacon          net/mac80211/mesh.c:1110
-> >    ieee80211_start_mesh                 net/mac80211/mesh.c:1187
-> >    ieee80211_join_mesh                  net/mac80211/cfg.c:3330
-> >    rdev_join_mesh
-> >    __cfg80211_join_mesh                 net/wireless/mesh.c:214
-> >    nl80211_join_mesh                    net/wireless/nl80211.c:15399
-> >
-> > One NL80211_CMD_JOIN_MESH carrying such an NL80211_ATTR_IE is enough.
-> >
-> > Confine the RSN search to the non-vendor part of the blob, so the two
-> > builders cover disjoint ranges and their total cannot exceed the single
-> > ifmsh->ie_len the beacon was sized with.  The blob reaches us having pa=
-ssed
-> > validate_ie_attr(), which walks the element chain and requires it to en=
-d
-> > exactly at the end of the attribute, so the split returns an element
-> > boundary that is not past ifmsh->ie_len.
-> >
-> > An RSN IE placed behind a vendor IE is still emitted, as part of that
-> > verbatim vendor range; nothing that a well-formed configuration sends i=
-s
-> > dropped.
-> >
-> > How this was found: by AI-driven fuzzing built on top of syzkaller.  It=
-s
-> > analysis was checked by hand against the code, the fault was reproduced=
- on
-> > net.git main under KASAN, and the patched kernel is clean on the same
-> > reproducer with ordinary secure-mesh beacons unaffected.
-> >
->
-> Please write a better commit message. This is *mostly* just stating the
-> obvious, as LLMs always do.
->
-> johannes
+When a plugin is disabled, its ID maps to HID_PLUGIN_DISABLED, and calls
+to the plugin helper functions are eliminated by the compiler.
+
+With the framework, convert hid-haptic to the first plugin. After the
+conversion, it connects to hid-input and becomes a generic plugin.
+
+The first few patches fix pre-existing bugs in hid-haptic and
+hid-multitouch. Then the later patches refactor hid-haptic, implement
+the hid-plugin framework and finish the conversion.
+
+I volunteer to maintain the framework as well as its plugins, including
+hid-haptic and future ones.
+
+Thanks Benjamin Tissoires for the inspiration for the implementation.
+
+[1]: I know Texudo folks are working on adding hid-lamparray to connect
+it to hid-generic. I am not in favor of their design, so I decided to
+write a new one. In my local tree, I've had an independent
+implementation with HIDRAW sniff, autonomous mode as an LED trigger,
+RGB/non-RGB LampArray support, per-key LED device support, etc. I will
+submit it once this series settles.
+
+Suggested-by: Benjamin Tissoires <bentiss@kernel.org>
+Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35inqda3exwzs3tk3ff@oagat6g46zto/
+Signed-off-by: Rong Zhang <i@rong.moe>
+---
+Changes in v5:
+- Manage HID plugins' private data in the framework
+- Disconnect all connected HID plugins on HID driver removal
+- Add debug printk()s to track (dis)connection and (un)registration
+- Only use HID_PLUGIN to build Kconfig menuconfig, rather than having
+  plugins depend on it
+  - Enable HID_PLUGIN by default to ease Kconfig migration
+  - Build the hid-plugin framework only if HID_PLUGIN_CORE is selected
+  - HID_HAPTIC selects it, so that olddefconfig preserves HID_HAPTIC's
+    old value
+- Connect hid-haptic to hid-inpput
+- Convert hid-haptic to a generic plugin
+- Add a quirk flag for Logitech MX Master 4
+- Link to v4: https://patch.msgid.link/20261125-hid-haptic-kmod-v4-0-03713a89f656@rong.moe
+
+Changes in v4:
+- Drop get_device()/put_device() and try_module_get()/module_put()
+  completely, as they are needless now (thanks Dmitry Torokhov)
+- Drop synchronize_rcu() during registration as other drivers do, as
+  there is nothing to protect
+- Link to v3: https://patch.msgid.link/20261113-hid-haptic-kmod-v3-0-e7dfa8766c0d@rong.moe
+
+Changes in v3:
+- Correct the Fixes: tag of PATCH 4 (thanks Sashiko)
+- Add missing Return: to hid_plugin_register()'s kernel-doc (ditto)
+- Fix the return value of hid_haptic_connected_to_input() when
+  hid-haptic is disabled (ditto)
+- Link to v2: https://patch.msgid.link/20261110-hid-haptic-kmod-v2-0-b835a067cb62@rong.moe
+
+Changes in v2:
+- Reject touchpad applications with non-force units (thanks Sashiko)
+- Only call runtime methods if the event source is the same input device
+  as the stored one (ditto)
+- Rebase on top of v7.4-rc2 due to the devm_kzalloc_obj() changes
+- Link to v1: https://patch.msgid.link/20261102-hid-haptic-kmod-v1-0-a3de5626dade@rong.moe
+
+---
+Rong Zhang (13):
+      HID: haptic: Get rid of input_ff_destroy() in error paths
+      HID: haptic: Fix use-after-free when draining workqueue
+      HID: haptic, multitouch: Check haptic prerequisite properly
+      HID: haptic: Postpone GET_REPORT to init
+      HID: Add hid-plugin framework for loadable plugin modules
+      HID: haptic: Convert to a loadable plugin module
+      HID: haptic: Adopt pr_fmt, dev_fmt and hid_*() printk helpers
+      HID: Add Ordinal page defines
+      HID: haptic: Handle list reports separately and make auto trigger optional
+      HID: haptic: Decouple from hid-multitouch and support other devices
+      HID: haptic: Add quirk table
+      HID: haptic: Add HID_HAPTIC_QUIRK_NO_RETRIGGER to disable retriggering
+      HID: haptic: Add quirk flag for Logitech MX Master 4
+
+ MAINTAINERS                  |   7 +
+ drivers/hid/Kconfig          |  24 ++-
+ drivers/hid/Makefile         |   4 +-
+ drivers/hid/hid-core.c       |   3 +
+ drivers/hid/hid-haptic.c     | 444 ++++++++++++++++++++++++++++---------------
+ drivers/hid/hid-haptic.h     | 181 ++++++++++++------
+ drivers/hid/hid-input.c      |  50 ++++-
+ drivers/hid/hid-multitouch.c |  41 +---
+ drivers/hid/hid-plugin.c     | 172 +++++++++++++++++
+ drivers/hid/hid-plugin.h     | 208 ++++++++++++++++++++
+ include/linux/hid.h          |  25 +++
+ 11 files changed, 906 insertions(+), 253 deletions(-)
+---
+base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+change-id: 9644469a-hid-haptic-kmod-4e8e420f8e5f
+
+Thanks,
+Rong
+
