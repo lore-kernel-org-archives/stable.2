@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795923376;
-	b=JZlN7rUSS1uTd231UB0bNsjMIxj9Xl0+fBoY20c5E7c7I6Q4CddAX1AN4q/B8RbwudJ5
-	 +0JaFtM3fxgr3zvj4wN8kERZ4bCxy8aBbI0/FXYZJbs2iW+Rj2co3eICM+qvUbQeLfUbq
-	 hurCAxWb//xVsDcBYxOO1FfJTh1jFHQagE7myXwuBPEGtNSA7hGJ7JIstpxNeFzTqJMJv
-	 95mX6uv1ZgQjOIVTcRlDOBJj4NunyaQAY4wZ/ZaNOSOLRCGX8EqPJg0koI2L43ieIaWEj
-	 1asvlCNxw722Ov86EKWR2hIuuHQXMkyLkFJM2DM3Z8Z9jboYEqjOOwJFQkZ57sOGK+A==
+	t=1795924423;
+	b=wwn00Z9Ul4VhNm4CyhEoCaSO/QVProwtwUmfaiI/09lyTTupmvwsfq4FMYTrU/dJlbcA
+	 APZl1SULlB7JCv2mmCjEOb8EjyObfGP6UWT9qq6fuBCj/XPGk09AtKdJ0Yf+425XgaQv+
+	 /yWARNcJrNr8CcogY70jEevV/Q8YYmDAOu8oswCQRsxHy4EVDDqWqINJJfN8fZ0iU8LNS
+	 Zn9ldqkUwaxL1iofTvaYbe06NUV2fL4E3/8fTJOPNXoT8YgA+NRHobRpvIvENWzaeC3sa
+	 QsZn0YrKbHivQnkKL4JCwiPzj5bVMBLmKU0KPj4EfDd0HpqQmMfg2e4J/m7SUAlVJoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795923376;
-	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=7JqYwyeqo0FaS/uphXlwBWCWSPTkXQx5A7rZ+r9cMWc=;
-	b=t6wK5eJN6m8FXVviq35n4dCfbE24b2g8JwvrwGVh1PgyZLdba/c0fK5jWSdRapOtdW6d
-	 fK7A/ubsVpPsFZvLTRSMP+RtVBJmN8nvYm9WEQzMFC5Z5ZW3KgKRgEpZeEB1Y0FdYKGUj
-	 WNnk1eZXWtru19Fu4k0wcS4PwER9wPIo/7Y45awcfBZcinwrV0J4xaR+wuBTTnrAujoi7
-	 +StTMLHRQFP5Pp9Y05qq/ISLmunNF95pyOw083YUFJuH9hVoNXdmEuJ0QOLcjjqlV9omz
-	 3bQXozynuZ/WKHuyXJNJM19bIqtexRas1Uk4eRSnv8hu7oAnx33iAxOUtWM7a6KCoKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795924423;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=lVG0GNLeQbb8Gv3+d2mZOnvMfOcZS9IVo1NIIaeNV9U=;
+	b=zQb18RqHHySAfhYyjOEWfQlmd72ikCvE2i3RTyMcGKpFfzLoc0sHLrKLZ5NZNHbPScAV
+	 nC1akBVaArFMhGt/sn0Tdq5RoX/e9EvpqehN5X66oslSQ/dg+w4SdBRdUIW/CPtl/CwWF
+	 LUJkFHiXArsrFQtde0LPoXvxM4VMSTv5Ke3iVctF5YdvbQ2l1ufAtGvWBNjHcmrdbqvdH
+	 QuEldTr+FR5MdytnbmMiJEvSfExk+ViYmc7NHbxWg0WNiJomDFX97od0ZkaWamD8uhDDk
+	 ezAmRGJ/BWSZykVuKzhk43qDZFgAhUwXqRBQW23QbQDNNfVTZ8U56o0LgMh4Ij9jhgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmSCtx90;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED6F606A31C;
-	Sun, 29 Nov 2026 03:36:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 187351F00897;
-	Sun, 29 Nov 2026 03:36:16 +0000 (UTC)
-Received: by venus (Postfix, from userid 1000)
-	id 8941E1804B1; Sun, 29 Nov 2026 04:36:14 +0100 (CET)
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Sebastian Reichel <sre@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Rui Cao <i@udp0.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261107-mt6360-charger-mivr-v1-1-ae6fcfb21bb9@udp0.com>
-References: <20261107-mt6360-charger-mivr-v1-1-ae6fcfb21bb9@udp0.com>
-Subject: Re: [PATCH] power: supply: mt6360_charger: Set the input voltage
- limit in CHG_CTRL6
-Message-Id: <179592337454.342280.3187420619574184001.b4-ty@b4>
-Date: Sun, 29 Nov 2026 04:36:14 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C552C606A31C
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 03:53:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GmSCtx90
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD8C71F000C1;
+	Sun, 29 Nov 2026 03:53:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795924423;
+	bh=lVG0GNLeQbb8Gv3+d2mZOnvMfOcZS9IVo1NIIaeNV9U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GmSCtx90E+CT0I4XpfGTMh/hRTUmSbzkW0Fp7DGjeayV+0tyL77tDJba3uBK4cuu8
+	 M5nepy+DAeQ1vr6ic3J4YS/vdGF7UKPnze1jrBrJR9w0R51JEgoyYFmIeTFa9AOmkp
+	 Y3+h6CGWqRS0OHaimsubeuMiYhttx9cDtzxk5xhfjc9Whzt1Nc2IcRYcbkk1MvwyzB
+	 gpoRMTQx3sxZviqgVNQArObKg/BdViSGBVzD6uclAAE9A6HTHvk754sPUg1RbTj050
+	 b9brVrDKfGzIW9Bxc54t8RvpXCqto3oxYoXHVUI72DGMcUXfxq4t/YT8uMzahOn83F
+	 Qa9EU4VTPZJqw==
+Message-ID: <692ccd19-1bfe-4f14-b2ec-8af6eba99472@kernel.org>
+Date: Sat, 28 Nov 2026 21:53:36 -0600
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,29 +51,235 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/5] drm/connector: Handle scaling mode property
+ allocation failures
+Content-Language: en-US
+To: Alex Kazinsky <a.kazinsky@ideco.ru>,
+ Alex Deucher <alexander.deucher@amd.com>
+Cc: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Patrik Jakobsson <patrik.r.jakobsson@gmail.com>,
+ Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
+ Lu Yao <yaolu@kylinos.cn>, Jani Nikula <jani.nikula@intel.com>,
+ =?UTF-8?Q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>,
+ Dave Airlie <airlied@redhat.com>, Eric Anholt <eric@anholt.net>,
+ Jesse Barnes <jbarnes@virtuousgeek.org>, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+ lvc-project@linuxtesting.org, stable@vger.kernel.org
+References: <20261126081602.2901498-1-a.kazinsky@ideco.ru>
+ <20261126081602.2901498-5-a.kazinsky@ideco.ru>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <20261126081602.2901498-5-a.kazinsky@ideco.ru>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
 
-
-On Sat, 07 Nov 2026 19:09:36 +0800, Rui Cao wrote:
-> mt6360_charger_set_mivr() updates the MIVR field (bits 7:1) of
-> CHG_CTRL3, but MIVR lives in CHG_CTRL6, where mt6360_charger_get_mivr()
-> reads it and MediaTek's own MT6360 charger driver writes it. CHG_CTRL3
-> holds the input current limit (AICR, bits 7:2) instead.
+On 11/26/26 02:15, Alex Kazinsky wrote:
+> drm_mode_create_scaling_mode_property() returns success even when
+> drm_property_create_enum() fails. Drivers then continue initialization
+> and may pass the NULL property to drm_object_attach_property(), causing
+> a NULL pointer dereference.
 > 
-> Writing input_voltage_limit therefore never changed the voltage limit
-> and replaced the input current limit with the MIVR selector: 4.5 V, for
-> example, set AICR to 250 mA.
+> Return -ENOMEM if the property cannot be created and handle the error
+> in Nouveau, AMDGPU, Radeon and GMA500 before creating connectors.
 > 
-> [...]
+> In GMA500, create the property during modeset initialization and
+> propagate failures to the driver load path. Remove the redundant
+> creation call from the Cedarview output initialization.
+> 
+> Fixes: f453ba046074 ("DRM: add mode setting support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Alex Kazinsky <a.kazinsky@ideco.ru>
 
-Applied, thanks!
+Although this change may make sense in all the drivers - I think you 
+should split it up across logical drivers in case of regressions caused 
+by it.
 
-[1/1] power: supply: mt6360_charger: Set the input voltage limit in CHG_CTRL6
-      commit: 0f281bc667fd465440be7fa67a448f62d717b3f4
-
-Best regards,
--- 
-Sebastian Reichel <sebastian.reichel@collabora.com>
+> ---
+>   drivers/gpu/drm/amd/amdgpu/amdgpu_display.c |  6 ++++--
+>   drivers/gpu/drm/drm_connector.c             |  5 ++++-
+>   drivers/gpu/drm/gma500/cdv_device.c         |  2 --
+>   drivers/gpu/drm/gma500/framebuffer.c        | 17 +++++++++++------
+>   drivers/gpu/drm/gma500/psb_drv.c            |  4 +++-
+>   drivers/gpu/drm/gma500/psb_drv.h            |  2 +-
+>   drivers/gpu/drm/nouveau/nouveau_display.c   |  5 +++--
+>   drivers/gpu/drm/radeon/radeon_display.c     |  6 ++++--
+>   8 files changed, 30 insertions(+), 17 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
+> index 677d199ca931..79ce4414a32f 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_display.c
+> @@ -1576,7 +1576,7 @@ static int amdgpu_display_setup_abm_prop(struct amdgpu_device *adev)
+>   
+>   int amdgpu_display_modeset_create_props(struct amdgpu_device *adev)
+>   {
+> -	int sz;
+> +	int sz, ret;
+>   
+>   	adev->mode_info.coherent_mode_property =
+>   		drm_property_create_range(adev_to_drm(adev), 0, "coherent", 0, 1);
+> @@ -1588,7 +1588,9 @@ int amdgpu_display_modeset_create_props(struct amdgpu_device *adev)
+>   	if (!adev->mode_info.load_detect_property)
+>   		return -ENOMEM;
+>   
+> -	drm_mode_create_scaling_mode_property(adev_to_drm(adev));
+> +	ret = drm_mode_create_scaling_mode_property(adev_to_drm(adev));
+> +	if (ret)
+> +		return ret;
+>   
+>   	sz = ARRAY_SIZE(amdgpu_underscan_enum_list);
+>   	adev->mode_info.underscan_property =
+> diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
+> index 5ab121860050..af3dbdcaaca5 100644
+> --- a/drivers/gpu/drm/drm_connector.c
+> +++ b/drivers/gpu/drm/drm_connector.c
+> @@ -2495,7 +2495,8 @@ EXPORT_SYMBOL(drm_mode_create_tv_properties);
+>    * instead to correctly assign &drm_connector_state.scaling_mode
+>    * in the atomic state.
+>    *
+> - * Returns: %0
+> + * Returns:
+> + * Zero on success, negative errno on failure.
+>    */
+>   int drm_mode_create_scaling_mode_property(struct drm_device *dev)
+>   {
+> @@ -2508,6 +2509,8 @@ int drm_mode_create_scaling_mode_property(struct drm_device *dev)
+>   		drm_property_create_enum(dev, 0, "scaling mode",
+>   				drm_scaling_mode_enum_list,
+>   				    ARRAY_SIZE(drm_scaling_mode_enum_list));
+> +	if (!scaling_mode)
+> +		return -ENOMEM;
+>   
+>   	dev->mode_config.scaling_mode_property = scaling_mode;
+>   
+> diff --git a/drivers/gpu/drm/gma500/cdv_device.c b/drivers/gpu/drm/gma500/cdv_device.c
+> index fd6ea8998dbe..2a9e9b323005 100644
+> --- a/drivers/gpu/drm/gma500/cdv_device.c
+> +++ b/drivers/gpu/drm/gma500/cdv_device.c
+> @@ -41,8 +41,6 @@ static int cdv_output_init(struct drm_device *dev)
+>   {
+>   	struct drm_psb_private *dev_priv = to_drm_psb_private(dev);
+>   
+> -	drm_mode_create_scaling_mode_property(dev);
+> -
+>   	cdv_disable_vga(dev);
+>   
+>   	cdv_intel_crt_init(dev, &dev_priv->mode_dev);
+> diff --git a/drivers/gpu/drm/gma500/framebuffer.c b/drivers/gpu/drm/gma500/framebuffer.c
+> index 37a9f666c0f2..02d892a146fc 100644
+> --- a/drivers/gpu/drm/gma500/framebuffer.c
+> +++ b/drivers/gpu/drm/gma500/framebuffer.c
+> @@ -43,8 +43,6 @@ static void psb_setup_outputs(struct drm_device *dev)
+>   	struct drm_connector_list_iter conn_iter;
+>   	struct drm_connector *connector;
+>   
+> -	drm_mode_create_scaling_mode_property(dev);
+> -
+>   	/* It is ok for this to fail - we just don't get backlight control */
+>   	if (!dev_priv->backlight_property)
+>   		dev_priv->backlight_property = drm_property_create_range(dev, 0,
+> @@ -98,14 +96,19 @@ static void psb_setup_outputs(struct drm_device *dev)
+>   	drm_connector_list_iter_end(&conn_iter);
+>   }
+>   
+> -void psb_modeset_init(struct drm_device *dev)
+> +int psb_modeset_init(struct drm_device *dev)
+>   {
+>   	struct drm_psb_private *dev_priv = to_drm_psb_private(dev);
+>   	struct psb_intel_mode_device *mode_dev = &dev_priv->mode_dev;
+> -	int i;
+> +	int i, ret;
+> +
+> +	ret = drmm_mode_config_init(dev);
+> +	if (ret)
+> +		return ret;
+>   
+> -	if (drmm_mode_config_init(dev))
+> -		return;
+> +	ret = drm_mode_create_scaling_mode_property(dev);
+> +	if (ret)
+> +		return ret;
+>   
+>   	dev->mode_config.min_width = 0;
+>   	dev->mode_config.min_height = 0;
+> @@ -125,6 +128,8 @@ void psb_modeset_init(struct drm_device *dev)
+>   	        dev_priv->ops->errata(dev);
+>   
+>           dev_priv->modeset = true;
+> +
+> +	return 0;
+>   }
+>   
+>   void psb_modeset_cleanup(struct drm_device *dev)
+> diff --git a/drivers/gpu/drm/gma500/psb_drv.c b/drivers/gpu/drm/gma500/psb_drv.c
+> index d17cb5b4a4bf..6321cbc305bf 100644
+> --- a/drivers/gpu/drm/gma500/psb_drv.c
+> +++ b/drivers/gpu/drm/gma500/psb_drv.c
+> @@ -386,7 +386,9 @@ static int psb_driver_load(struct drm_device *dev, unsigned long flags)
+>   
+>   	dev->max_vblank_count = 0xffffff; /* only 24 bits of frame count */
+>   
+> -	psb_modeset_init(dev);
+> +	ret = psb_modeset_init(dev);
+> +	if (ret)
+> +		goto out_err;
+>   	drm_kms_helper_poll_init(dev);
+>   
+>   	/* Only add backlight support if we have LVDS or MIPI output */
+> diff --git a/drivers/gpu/drm/gma500/psb_drv.h b/drivers/gpu/drm/gma500/psb_drv.h
+> index db197b865b90..416c9db65e5a 100644
+> --- a/drivers/gpu/drm/gma500/psb_drv.h
+> +++ b/drivers/gpu/drm/gma500/psb_drv.h
+> @@ -589,7 +589,7 @@ struct psb_ops {
+>   };
+>   
+>   /* modesetting */
+> -extern void psb_modeset_init(struct drm_device *dev);
+> +int psb_modeset_init(struct drm_device *dev);
+>   extern void psb_modeset_cleanup(struct drm_device *dev);
+>   
+>   /* fbdev */
+> diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
+> index 04e9a512eaec..1e24829e0eac 100644
+> --- a/drivers/gpu/drm/nouveau/nouveau_display.c
+> +++ b/drivers/gpu/drm/nouveau/nouveau_display.c
+> @@ -656,8 +656,9 @@ nouveau_display_create(struct drm_device *dev)
+>   		return -ENOMEM;
+>   
+>   	drm_mode_config_init(dev);
+> -	drm_mode_create_scaling_mode_property(dev);
+> -	ret = drm_mode_create_dvi_i_properties(dev);
+> +	ret = drm_mode_create_scaling_mode_property(dev);
+> +	if (!ret)
+> +		ret = drm_mode_create_dvi_i_properties(dev);
+>   	if (ret) {
+>   		drm_mode_config_cleanup(dev);
+>   		drm->display = NULL;
+> diff --git a/drivers/gpu/drm/radeon/radeon_display.c b/drivers/gpu/drm/radeon/radeon_display.c
+> index aac6733ddd82..c4397edc5913 100644
+> --- a/drivers/gpu/drm/radeon/radeon_display.c
+> +++ b/drivers/gpu/drm/radeon/radeon_display.c
+> @@ -1410,7 +1410,7 @@ static const struct drm_prop_enum_list radeon_output_csc_enum_list[] =
+>   
+>   static int radeon_modeset_create_props(struct radeon_device *rdev)
+>   {
+> -	int sz;
+> +	int sz, ret;
+>   
+>   	if (rdev->is_atom_bios) {
+>   		rdev->mode_info.coherent_mode_property =
+> @@ -1432,7 +1432,9 @@ static int radeon_modeset_create_props(struct radeon_device *rdev)
+>   	if (!rdev->mode_info.load_detect_property)
+>   		return -ENOMEM;
+>   
+> -	drm_mode_create_scaling_mode_property(rdev_to_drm(rdev));
+> +	ret = drm_mode_create_scaling_mode_property(rdev_to_drm(rdev));
+> +	if (ret)
+> +		return ret;
+>   
+>   	sz = ARRAY_SIZE(radeon_tv_std_enum_list);
+>   	rdev->mode_info.tv_std_property =
 
