@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986460;
-	b=O9HwG21HP+GF/z2n0OjegmLzmAtzxP6NIf2XurvUvm5n26sAvGrXC2gf4D2yQNWlRjEl
-	 16NJtsGN/9jItBa4cJ9RDA+B2wjqWww7E0f+jvABIYYspNA4wvEfFTfU2xCcze2jlX7t7
-	 c3ZILi1bSckuBviBIqzefIBIhunSEkDSSVMaJDZS7t9t6y50SSgF/aIUq3eBm6mBO4MKM
-	 zyoMuZGXZYGk0i2HrgYSi6yhcRLEJ6Q+k4WRGZW+5lsoOqKj1ps3lcp/1o8oY9OqWu8mY
-	 xp6OHNcTMCAntF7h/orrYb+Nu3F9wc1ninkOlMN/rmTkfsLAY0pblh4yXgniVs+0dJA==
+	t=1795986464;
+	b=ItuS5iHv7lkZ6rZ4G49uuFZljVgH2dckkaI/s9dkFvQgqM5BDpTLVwuF+ZtIaXqbtW+t
+	 vTJ1Wmo+4mvVR/ahZjSYWkMlBh08ZQ5IL9FSPf1D+QcZcojkAMwtR83sw0pnXqdxnP61R
+	 F2DVnmeT2cNuuvvXWifMo0XSRQv8o0AZfeSw5QBodV5nqa7bIXeDaApqQEaION8IkUYrU
+	 FqedEAtQN3SGlMKExgrtzjOkpqVviy2Ze+EhGY6nrAPfAOh+5C0oMiAqrMFUciwLIzD7s
+	 tMKpNevzvFb0PdqqXSD8bjHDg1jHvo6PXBrkdFHRp8YKt2LQLH9VgBzUPiNAh6/TjNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986464;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=61GxI5/EeGqYisPcZsUdbs1VeOamm+PpcNSKxmx9mOE=;
-	b=ujCQ5RvV9MTqRobSgGXHWRiDK+828S7s47WL+ZdT0C3zHhIaxsXl1iB7+NdVccwmKhpi
-	 fU8ae/utQSMwESXTD1PEYmdzKPIXT3lz8WbusRNx4epPIN7w5SuFMVy8WK4okemQi3hcJ
-	 KockgdJDGB38mI6MHbFrztGyn2HsKa3PeNhUOOgKqM/G4K8kJrVLzz9TLcPdk8G3ZBxf8
-	 sLAWF+eJ2+rz1FdD7LMmPL7UDx8XH5+7/z6lPf+uEv8tIvIfeqpa4tUcyH14VoNyeS7ZE
-	 WCvH9jfQPUpTMs5ENx5bl+jSVosfemAkV/0EA94bAg4Z5ISlJZgUm6I43Kv3JH+Ti5g==
+	bh=tDMtcFnACMcaA8nCCyf4atqQhRw/OLZO7pdZ7pcb+zM=;
+	b=p3S09IQDfsq+1ALIGYpljBvtHMgqLjK9AGA5IFoBBTCPQs8MkcRDIu8EfjIlI7Arm1qO
+	 EkMQPmiRXoZqOoIIdz1auAHqEg++1HEUGWDM1ctYv3hOznof9IRntzjxonFcgYUXQm7XZ
+	 4eBNnlLigKRDx8+r7MAnbtFOBxiMkb+zLJjoKsV9ABePW0w6FF5nm8Rg5ntY7WzLJs5DB
+	 na0G/iW3Gcr8YFUwTNCIyZ1k9sotLETkgLIwLiWUurqIaIQXcq7pMyZXOO5tqa39bRFG/
+	 3Il4AoSP/FQHZ2AiIYVa3yQJYRUrIoEu5dmuDG/tac2VMLqkY/FzUP+iunQnVgrI2Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CE47i3zp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ape8j5kk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4142606A31C;
-	Sun, 29 Nov 2026 21:07:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA5A606A31C;
+	Sun, 29 Nov 2026 21:07:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CE47i3zp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 706D31F00919;
-	Sun, 29 Nov 2026 21:07:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ape8j5kk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1747F1F00924;
+	Sun, 29 Nov 2026 21:07:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795986460;
-	bh=61GxI5/EeGqYisPcZsUdbs1VeOamm+PpcNSKxmx9mOE=;
+	s=k20260515; t=1795986463;
+	bh=tDMtcFnACMcaA8nCCyf4atqQhRw/OLZO7pdZ7pcb+zM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=CE47i3zpPx7pJi2rBGJhhyXYJefUnNaq/MpKFvi1Pzy282BYPQNUZlNevMjfDIv8s
-	 4JwdAts9GMpC9sl3YgbMpHmjX0ioH/DU4Sj/1TrUxtYkEju8oWBH6QebrJp3h7478W
-	 edC2TU6hCD34Rz1uI5jMc/qdnTbp8BSHhUIf6zIyr2R5bc+RgYi5N/4AmapHYVxifr
-	 S/mjvTRQWx9gjo0DqPasxfoYdS0YZ9Vm+n1zg83M7d0G2ygygrnWqDPSCVZ3VW1II7
-	 MiDCslke2ZWlbc7wjBs3lBsL1OlVFMOSTO57xFl6UPjw1oUoOKdlZIJgzuqYWzdOYN
-	 FuJpUYXfkzMmQ==
+	b=ape8j5kkJijIqf5pglcgVoEaIeKeunezxOWuN+GDOrGxKNoujHt/5dXcySo7Jy7vu
+	 aUdTjKgYaQQzDCv9rsigcOzp3jr5/kDM3XUa3HOgO7SD84C2fx3fGL9uSGxEXVoDlD
+	 4ELcrpkrHyw8dj4u36P2+gm6Q0Fvj3MVEfIm5YXCRZ9pEq+Xo65WXhDs02//AK8+eC
+	 EF8j6hYf8b5CGOVEk3Z/hkUl6YqZFrePg2nwDqOdTsmiXCU34915dB6lHaxiqegj1P
+	 YD8ZoB/kAGh39oOyFEZD/5vUkVcLNYHWSZlg9DYJTLXjIM9B7dwyE8nhaavZdEEdw2
+	 HYHdBvqLyafBQ==
 From: Jonathan Cameron <jic23@kernel.org>
-Date: Sun, 29 Nov 2026 21:06:22 +0000
-Subject: [PATCH 11/25] iio: imu: adis16400: don't push stale data if the
- SPI transfer fails
+Date: Sun, 29 Nov 2026 21:06:25 +0000
+Subject: [PATCH 14/25] iio: magnetometer: tlv493d: fix polling for valid
+ data
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-messing-fixes3323-v1-11-f01aa73aa628@oss.qualcomm.com>
+Message-Id: <20261129-messing-fixes3323-v1-14-f01aa73aa628@oss.qualcomm.com>
 References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 In-Reply-To: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -85,66 +85,53 @@ To: Jonathan Cameron <jic23@kernel.org>,
 Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1337;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1294;
  i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=2VOamS2vbpsMom/tkauTZ9o2XDxpSiLClK4xBv/bq4I=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPalt4vBEbX0D5qr9SPNtC31OaFAAkghtKCM
- t1rKoWGXueJAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2hEcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiFtkD/47QCP7pjIF09IMnHsKXdIDIc1Gv270iUC2ZyA1hYN4RSI
- x/2TqvFK87j+pW/vRn7KkMbuJwbtKw9uIOkRVc2LCHXhQ5Lm2JXLwQgv6O2ai/lz0df6QcOWDv+
- NMiJEeEH3oEzbHslinvfY3q5k2YCf4kbCEnWI2IElk24TT2zpJqVFaKXVs0/nNXt67hlyXBYZJ9
- 0iSfxeaFV9lgiPgh5WW4qy2QiVccHyPLXtVOJNK9KsZRtccf1R7x7nS7PYk75FjkxogCfFKMNjs
- bE5zmJm6w6ef14/CGgZoQaXHM0dkFK4rnjWDUOgYX51jT3Cg2TEAlyOQc/adUrOgLZO6D+KFGHf
- 56GCZs8jvoCo+1lMIn9dNVCwlzohk+0+SvnksMZNlUhoSTae8ewjMAQN9cA0R7EEvyoIAfBb5gD
- 7l+GF4Vg9kX7tCL0e5JW6X8guDU2CuXZwS8h3IBI1UZis5G17a5uTCyk7oZZWzCff/Nh59fuslq
- UaoFW1QVvDAY9X4KTmluYOrekJKo9s5Zh/fpkWMqcgPI+XBNYsdcKdBGwvuiYWD1Ji29zvp5Gw5
- +Ia+EJI7vbrooaZKNJpfdCVdmWnKvu4tkjy7/Z4AusQ67rqfsyTqghdH4n8vtN9T1tIR4xpLGhw
- 6XPhzwJI8ZB6pkESxlfBOVEnsxAcao9TkWI9AzA==
+ bh=RPl3Rd9AVoJ73l/caqYZVjoYln8tUkzWNacgGmnyGbY=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPafz+E+N1+CHxr1IAbm6/sApR185Lc9btVf
+ VeBBW40sB+JAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2hEcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiAe4EACqYH/cdGbN1EsXBc0smobuqEbFjC+FHuquk7NheKilYxB
+ 7I0UDJbzjf2Ik0mEwxuDgAlPAtN6dtceWnSLaNqbT1K1GM7UKtTTJrGLDbTI3xag3Xs50jm4tv4
+ A3qOiRs9OcfpO/48+bgR8ZGph1ARPw3ySwP+DTxvTUCuu7GTfAlmVbE0QWsjXbfbQc5hwW9QL9g
+ +nqt0bWYHIv4H7uFKYst3TGjK6uFNk0i6TJYHbMLKD0cAMneAmokaz7kCNsPRrEMUVjFHd5TS30
+ fHIzaUil0x7SapCSJP3XyZyjeINOTTxECTMxrRaRSKavXudjW2RzErMV3RHXf/9aHsVd3x9ZMw0
+ sR56o0Opw+RFT4Iro68ZOCK92JENVnIOcIMu2OZ+7oVU/zUrESTPGsM9LhuMlHZ6fDCfhviNOzR
+ rRg5nAY22AnFHEIzrtAMoi8lBJpfTjfAkP3wpA4EbnqL68lXikKS220+hGA3gw8D2zhqP2Q8UY9
+ Ma1iI6W1zTi2IrxB92nba/HE5BjWGAPPxWAE64mZ9/ZCADDBo5B9MxONM/xeI1qB3gLhoWoGes7
+ F6xR9WBot08ZwBtNRC9xT1xARvYsMTTs+bSsOf5vboFyLD2mhDcjAr2/Eb6noDMRcicRRstzfxX
+ TpRDIsrrVaddMSwFIdbnC4lwmTop9VS+/9edc/Q==
 X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
  fpr=6E2966B387840652912681B154853499C4F41688
 
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-If the SPI transfer fails, the trigger handler logs an error but still
-pushes the buffer, which then holds the data from the previous scan.
-Skip pushing the buffer instead.
+i2c_master_recv() returns the number of bytes read on success, not 0.
+The read_poll_timeout() exit condition tests err for any non zero
+value, so polling stops after the first successful read whether or not
+the TLV493D_TEMP_CHANNEL bit indicates that the data is valid.
 
-Fixes: 5eda3550a3cc ("staging:iio:adis16400: Preallocate transfer message")
+Only stop early on an error from i2c_master_recv().
+
+Fixes: 106511d280c7 ("iio: magnetometer: add support for Infineon TLV493D 3D Magentic sensor")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-
 ---
-LLM found during prep of a large rework.  Will be back to do more
-thorough cleanup of this driver in that series.
----
- drivers/iio/imu/adis16400.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/iio/magnetometer/tlv493d.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/iio/imu/adis16400.c b/drivers/iio/imu/adis16400.c
-index 79f2974d3777..af6042ecdd76 100644
---- a/drivers/iio/imu/adis16400.c
-+++ b/drivers/iio/imu/adis16400.c
-@@ -616,8 +616,10 @@ static irqreturn_t adis16400_trigger_handler(int irq, void *p)
- 	int ret;
- 
- 	ret = spi_sync(adis->spi, &adis->msg);
--	if (ret)
-+	if (ret) {
- 		dev_err(&adis->spi->dev, "Failed to read data: %d\n", ret);
-+		goto out_notify;
-+	}
- 
- 	if (st->variant->flags & ADIS16400_BURST_DIAG_STAT) {
- 		buffer = adis->buffer + sizeof(u16);
-@@ -636,7 +638,7 @@ static irqreturn_t adis16400_trigger_handler(int irq, void *p)
- 						   pf->timestamp);
- 	}
- 
--
-+out_notify:
- 	iio_trigger_notify_done(indio_dev->trig);
- 
- 	return IRQ_HANDLED;
+diff --git a/drivers/iio/magnetometer/tlv493d.c b/drivers/iio/magnetometer/tlv493d.c
+index 234e3ce63ff7..126b68f6d3f6 100644
+--- a/drivers/iio/magnetometer/tlv493d.c
++++ b/drivers/iio/magnetometer/tlv493d.c
+@@ -210,7 +210,7 @@ static int tlv493d_get_measurements(struct tlv493d_data *data, s16 *x, s16 *y,
+ 	 * Poll 3x the time of the sampling time.
+ 	 */
+ 	ret = read_poll_timeout(i2c_master_recv, err,
+-			err || !FIELD_GET(TLV493D_TEMP_CHANNEL, buff[TLV493D_RD_REG_TEMP]),
++			err < 0 || !FIELD_GET(TLV493D_TEMP_CHANNEL, buff[TLV493D_RD_REG_TEMP]),
+ 			sleep_us, 3 * sleep_us, false, data->client, buff,
+ 			ARRAY_SIZE(buff));
+ 	if (ret) {
 
 -- 
 2.56.1
