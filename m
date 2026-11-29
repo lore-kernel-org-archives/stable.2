@@ -1,90 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795968178;
-	b=zwFRjHC3a0KWtlxziPumv4uk2xzy4b5YbRPHatKrY4EIH21gNt2N/JkCeGr3ZZVUXPzk
-	 M//4RhS1+5j3pGoRNccNLENkn4oS/FU2hKLUJvc5+Q9PSUooXLISdTQahn+ZBgIxevbE2
-	 E7I8Hyu9vTtqOEpWj2zvPoDjL8w94mdcOb9Inkz3OhenqhUgrtvB24rNfUJEQBQeeN2hj
-	 5aeKxKENMpf7BzlN++3DlFgN9d9mqO9Iikm6mn0jx857iOk07wuj8D3Fjyyj+0qvdLLiI
-	 aqLBEKq2mJNqCYPsszFIekvhIafxLh05lph88zoHdkMdgklGqllDrg7/QIQrBjWXeTg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968178;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xaBi6Bsibk0T7M3xKxqKrMrwiApwcgdYEplW1OtGNMw=;
-	b=MSPSjKHPqP5sRqf0llYKVIbOnLXX/lJmyQoMg+vingAOFjDIFPHSGfHCkIZ9RAxtFxqf
-	 UvQrf2H+XCXD9G0JrtUYfdvcMgNq7uF0e8yTZ6srzxTnmAyXuHRHmm0wESFj5ai2pscQf
-	 8h3p9Lsy0/g+0Z/F0KzTMdMVXVOA2fgaYKI3a6fxLtnMEhaVQaCHX7XYxge1zbFq+TDUJ
-	 nXcWJabXLDEs0fpt2NxPjni6Ux0vnPDRqgjlVbnn26jgf/NiQxw4KF/cYB9VoR19PtJc2
-	 u7/SOyPNqMQ4gHp68Vwnuzbnh1Vf4W0Qu+dMFMtzUC5IwgYkeTwoSObNZw/Z6x+Vicw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LtwbAcEf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795968505;
+	b=dlHQo/1m5hOOlx+ZFjrf2T25Ufx70VpzorU0230wnz452RcgJu+ckTOfpxB9hV6C/qxP
+	 AcgXg8FFjXcGBsT4xQIzVZWiTqfNbRb8GfOAsj6efcUUdU2i0uJ5Os0MkXOvB2EAysXlJ
+	 /Onack52j/AcnOhOZ6eSfUUfFoFUgnVQEc0OplSLznqLRuxdBH5jitsWVsDi8R2gw8zgO
+	 NUtsuPlqi6i1wg+JFIlxoByCEU4+wxQKNFA4Ow8rX/dp1ySg6l/jKyIE804w+c1HpsfM6
+	 a/Ab9o4vE+0Vj8lIVbsF710GWVjh1e1vtpXFe1CLGa3em403Cfi/GKdA8WvRn20jyGQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968505;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=IwBfE7zzQDcl0k50Bm3s/Nc0vD1Wa7iQ9aDy6w3rUoM=;
+	b=kDGm85OONTP/HE6bUp1KzL043XJOkVwJAPZ6mh94XxMNYhlOz95PFwTw8AH8xD2Uvhs8
+	 G/hxWc4qgye4N6UphAMVr224FBtL8xlZ96xQdLpSPVNb8WHTCoQPexLWEcg/hyBuPPjS8
+	 adwBfkGAotzWlc8PyEGQnezuX8IO/YGQj6TFI1ypIYh9az2nFS59ZKiWEjkCVyWUh6aJM
+	 8n0jHWv+vTzE5Wpcjc5R8BsEA8gIumgvjOlmL/YgKBC5gTjCjdz88wMawyCQYpDTScTfj
+	 0Sj3IY8LFs/rD1KmOEJiNgBXHn8oJ/hakhQJRX00X3I/Q1PYtSvZaNNOlhnTK7sZDmA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=e3Kau8YP;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=FIpeUmSk;
+	arc=none smtp.remote-ip=103.168.172.147
+Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79C0606A31C;
-	Sun, 29 Nov 2026 16:02:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E79C0606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D612606A32A
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 16:08:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D612606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LtwbAcEf
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CAAC62016CA;
-	Sun, 29 Nov 2026 17:02:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795968175;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xaBi6Bsibk0T7M3xKxqKrMrwiApwcgdYEplW1OtGNMw=;
-	b=LtwbAcEf6SrYBebAbBWxVf/mIkold4BR51pqPmiVx2OYr20p5dFZJR2aQOnzGollwXfGzQ
-	Ro6BzTf+B+W/Jxa96eK3+w9Nf32iDEKUDBq8R6gmwq8TdgLMGUeCbjpHdaG43VwsfzOq+l
-	tul7johXzA4nbVuOA0G9gBgwr8HlMiWDNAJG75Yug4GE/7zaeDxRwVPulODzBYGDKkaHOd
-	byfU2Rkae0Tkd/zfMWtKpBiP878+l6D+v71H6pMGLhoCdJiHLkvH88zNMakf97Gj7wrGFX
-	YO3nFhBd10RVWcoTzGXbec6YTRgBc7wWu26mQbAlOOS/KLIa7p9HbAvhfq4KIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795968175;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xaBi6Bsibk0T7M3xKxqKrMrwiApwcgdYEplW1OtGNMw=;
-	b=Z4BFFe+JzqjZFT06ySiAuxI0vNFoMGmiiNlY9r9J589//IDPbcVsW/OcpNwbVUBGPpg6GR
-	rhD2CXxyXsKIFXE6lg24TSW8jBhv892aIeACtB46IaGeQ+s7MEampbRTPB2y45xmLDSIeh
-	+LHilXKJfEmPdAEgtDEsCDgXjWJfeZRGHDo0WzbfxlNJFn8NETSspXoaaKEiqadjCL44Gg
-	DfCK2/+7GnnKDqtOCpRO7uW+K5TOON9DzMJ0e9/4mRlFnTvGuODIvNHUAX/VT7T6pYgX9g
-	jMfx91ri3JcK9BYOExBfvHFIaiDa4m6rMFvDEiLsIUq7V4dp1WNMIfp/HZVSXw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1795968175; a=rsa-sha256;
-	cv=none;
-	b=R7MbbDU1SkRehX83Th0Zed3joX9rOWoyHloYhBYmKBacQxeOEqSx28CG7+3J0WLd+Fg0qg
-	zgKXJJVAH8yXwj9PoQPznvzRGa6w0a1vUGth3ShcBhnehQ2qda+/R/Qb16lR0o+WFEeK+i
-	vMUliMK/8RUTAlKqIMl0OgjO0RFVdUmtxWHN40PYPLhTkSNSaBg0Qb4Qp5Ic9jE/x3o0u4
-	2IF24b2YQ6Zw2oXDP6FZ//nuBom1nnK8S/YB/7tre2J7St/FUrr8yCSEjxrQHvVtTUlpqB
-	0dUwa0uLLwIuZHiPBGrr1UQqWFFLwoVPotCy6Y3sBwjIkiV0tIlGqta13dl+hw==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id B18991BF334; Sun, 29 Nov 2026 17:02:55 +0100 (CET)
-Date: Sun, 29 Nov 2026 17:02:55 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Piyus Kedia <piyus@iiitd.ac.in>
-Cc: Robin van der Gracht <robin@protonic.nl>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Marc Kleine-Budde <mkl@pengutronix.de>, linux-can@vger.kernel.org,
-	netdev@vger.kernel.org, kernel@pengutronix.de,
-	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] can: j1939: reject an out-of-range data packet
- offset
-Message-ID: <awxMr_bAtgqEwbrf@pengutronix.de>
-References: <20261124181757.638280-1-piyus@iiitd.ac.in>
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=e3Kau8YP;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=FIpeUmSk
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.phl.internal (Postfix) with ESMTP id 5B09FEC0A2F
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 11:08:20 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Sun, 29 Nov 2026 11:08:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1795968500; x=
+	1796054900; bh=IwBfE7zzQDcl0k50Bm3s/Nc0vD1Wa7iQ9aDy6w3rUoM=; b=e
+	3Kau8YPcw0Duzrv3Q49TUCujWrtkfXGpAoMH4IVkqCO0O/UC9W5ItN86nwxUrU4L
+	DZaYE9gvRahBoNxUe1yx7jWEXmOpdy5DQSUo+jZ0tGjzshp0uV33BIoKMqiXP3Ry
+	wS3kqi0HKlCT9kLmGgQ2xd4zEpEaCr8s7tKhYwK7Zazjl0gsiXWziLduReL5ouaf
+	1EoiHUEXyWSozIEYZeoI8WuFHBh3/VXy2zV7Fe5azbDfoHEv0Z5KyBB0HtzS0WQu
+	IhzyWbmzt9VbOx4ni/CH5h/NQ3bBU5Cq6MFZomT7aXYdAzciP2l9oABj2bwYZQK6
+	KnoW5pofQtXN9l2B9lKXw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm3; t=1795968500; x=1796054900; bh=I
+	wBfE7zzQDcl0k50Bm3s/Nc0vD1Wa7iQ9aDy6w3rUoM=; b=FIpeUmSkZvBrCir0Y
+	R9VkSoAMe29/h6vsOVEYG5rNCq+UlCysKU27JQiOeky86e7KL0aPnQHISDqfQAaB
+	5d2tH2Q6DxD5lOjqWTXQDuxM+tAzfdJ/6EzlyU21FNX8bnX2tZBK8YeRXvza+xkB
+	yS/oo4u+vzQy9r74cnCZ220/jcVAGbT8186Sdbt56UQrlabOLicgf6B7GM18eHpz
+	TeCqZLbUL8KWdG5XB2gBMnzeLB5ixnPXNtULuv7E+eX//kRNDVMFpCwfjSdBXEYT
+	p2EaXavOTynq9PUiWEMCGvqq4OZN9SbLeVfKB2/Rqa4kgilWMFvYYRnvBhNvbwd6
+	0LU2g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1795968500; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:o28RvEGosrGc+SQCPH3SzcjyoWUJzXNRXQZA4vVEf0Fx7EU
+	JF4qvIe8qnlIM7ERWXdtuTAC3ZZ00PGb7zFpOQXAnW7h72kIbk/X3fVolbrXVdb5
+	iSf9ZzokQQHo34AfaoJNNQxoFoNJQkJddqWJJAtAFKNZ196cjIVWjO33B/tvO7ao
+	miPhpvUeR599rihZRhK9JkzwTorgOIt6JDOug57D/libHwS+cxxyrT3q0XE4n+d0
+	5KXJztBkRfB25nKNWhpd26s7Mhd5nTx14AxpmE1CnI0iJfNL7M2zGp8fSHTWz/pL
+	p4VAT4lvMTHVSsh+iMf0xs1OusPAxbjjygrpLlA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:ZXHskJcAgOqaWp1g2jOF4nN9c9L4hg4btfyP0lpb5pI=:IwBfE7zzQDcl0k50Bm3s/Nc0vD1Wa7iQ9aDy6w3rUoM=;
+X-ME-Sender: <xms:800Max-AYsiTOQhbbd8DY5xY_I65665FgME9BK9Uro-zaRq11dL7wA>
+    <xme:800Ma6ocLd0RAYLQBFI1vWSdIaOuAmDo36_TdzJdOSJY-3EicQLpxNHxTRcSSJMU3
+    ZaYaeOuPbr54yxkCUz7g7j2_9kBFscBsVghqLPZX5wNoJ7kyGR6KGnP>
+X-ME-Received: <xmr:800MazQgLg780gMYwvr0MESJ0Mcdi9RvAuy3DltncTIYxBFyT6wCyco06xcen5iS>
+X-ME-Proxy-Cause: dmFkZTEafOox6zLg1/zE85/aG/YuskAJOmMWP0X7sUJlUs0j/9/qkuYyd0l8Bmp0Hcg8pg
+    xD8O4XVcnyVHCvVAYEW3uzHOORk8hFTlEBHw6Tg0FB8TdGXAYzvguhP2FpBFNpNb1mxPf8
+    V/y4utv+qQRMVnMsWrQZbouJEyk2ZYRsIFJ/1ezml77QILWFI8TEs6QdleX4tzkX3WIxDK
+    UdqLDn3YtLT3HhYNSCpdBhCzAaohrXu6MaorAgICtQk+3YfNUpndiBuBnw3uQavCPZOJa6
+    7VzPQtdsoR41Tivtp3020p6vwcFbzsV86br57HIQU/Jx2lEQmDOKxqRu+J3JMntUDaeXPi
+    XbmJvPzqtxBnBBIhdd5hEr6ykz+S9ZOCyff8iKWuLT4Ld+cUbRP+5wKzOWXMyrAJLHK4Oc
+    VucHhiTw+pgEa3RjIx2/n9mt1ugFFbappKkcCYMIkfPlbSXAnOpeV/w9T1W0hYSFEMuJlO
+    zPUpGwRniirvZ3xNEUSLupw/GZ6wCbcQwRgbcQFERITW4ldeUUclgYkMyAM975JU0YYtR4
+    wzrclvbATsKhpBvB9n6W+lTXBcTOa0PahBieNfoiSS1T7Sw62ryG0WujhYPmPxYnqlY6q3
+    iW5f2HGIzwYPznXgqxidlniGm9+gC0wMhL/pxwNm48DelPrFukKrV3jVgqNg
+X-ME-Proxy: <xmx:800Ma1MkJFRJjY-ipthWYR32qNPX5m1Rjk8ORZqmbbMkvlwLeNF8gg>
+    <xmx:800Ma5gFkYvLvK5Brz-O9bVk4isWyoUsjez_4wlUNQLt3tKVYJg8Uw>
+    <xmx:800Ma6nYsSe1SmzF_xcgaOdwaHlrvHgfb0R_BWsKBbf-3ldQLPfzmA>
+    <xmx:800Ma9hO02xiwQqMIGfek6FptgQMIxq_U2W3W1J2kFEgpBpvT7Ethw>
+    <xmx:9E0Ma5ofgpJYmQfq_xojZdBkr2pHW7VfZlZ1ZPmYFMeyo2AOmgIXerPI>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
+ 29 Nov 2026 11:08:18 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: zhenwenliang@google.com
+Cc: linkinjeon@kernel.org,
+	senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	mmakassikis@freebox.fr,
+	linux-cifs@vger.kernel.org,
+	stable@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: Re: [PATCH] ksmbd: add a barrier between atomic_dec() and waitqueue_active()
+Date: Sun, 29 Nov 2026 10:08:13 -0600
+Message-ID: <20261129160813.1936498-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261129024641.273645-1-zhenwenliang@google.com>
+References: <20261129024641.273645-1-zhenwenliang@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,74 +131,12 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261124181757.638280-1-piyus@iiitd.ac.in>
+Content-Transfer-Encoding: 8bit
 
-Hi Piyus,
+I tested this patch on ksmbd-for-next 4543a3349127 on x86_64 with
+KASAN. smbtorture gives the same results as without the patch, and
+KASAN reported nothing. On x86 the barrier compiles to nothing, so the
+test only shows that nothing else changes.
 
-On Thu, Nov 26, 2026 at 08:33:39PM +0530, Piyus Kedia wrote:
-> Reject an offset that is not below session->pkt.total, and look the
-> completed receive message up at offset 0 rather than at whatever window
-> the peer's last DPO named.
-
-Thank you for the reproducer.
-
-As far as I can see, the range check needs more changes in the session
-code. I would like to keep the fix for stable small.
-
-Could you send the NULL check in j1939_session_completed() as a separate
-patch for stable first? The range check for the DPO can follow as its
-own patch.
-
-For the stable patch, I would expect something like this (untested):
-
-        if (!session->transmission) {
-                se_skb = j1939_session_skb_get(session);
-                if (!se_skb) {
-                        if (net_ratelimit())
-                                netdev_warn(session->priv->ndev, "%s: 0x%p: no skb found for completed session\n",
-                                            __func__, session);
-                        session->err = EPROTO;
-                } else {
-                        /* distribute among j1939 receivers */
-                        j1939_sk_recv(session->priv, se_skb);
-                        consume_skb(se_skb);
-                }
-        }
-
-Other places in transport.c also set session->err without
-active_session_list_lock. As far as I can see, no lock is needed here.
-
-Please say in the commit message that this is only a mitigation. Then
-the review bots should not ask for the protocol checks in this patch.
-Something like this:
-
-  can: j1939: do not pass a NULL skb to the socket layer
-
-  Check for a NULL skb in j1939_session_completed() and end the session
-  with EPROTO, so that sockets reading the error queue get an RX abort.
-  Print a rate-limited warning, because a peer can cause the missing skb.
-
-  A peer can send an ETP DPO at or beyond the end of the message. When
-  the session completes after that, j1939_session_completed() finds no
-  skb and passes NULL to j1939_sk_recv(), which dereferences it.
-
-  This is only a mitigation, and it leaves the transport protocol alone
-  on purpose. The DPO is still not checked when it arrives, and no abort
-  frame is sent to the peer. These checks follow as a separate patch.
-
-  <how it was found and how you tested it>
-
-  Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-  Cc: stable@vger.kernel.org
-
-Several other people have sent fixes for the same crash.
-
-Please send CAN patches only to linux-can and the CAN maintainers, not
-to netdev.
-
-pw-bot: cr
-
-Regards,
-Oleksij
+Reviewed-by: Ian Bridges <icb@fastmail.org>
+Tested-by: Ian Bridges <icb@fastmail.org>
