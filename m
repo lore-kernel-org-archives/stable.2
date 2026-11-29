@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795978848;
-	b=1bHAprUgtrTNC4MPCdRT3YXWYpKrKKShte43wRl9cUYrHnIr5CFKIohXlSg/oLSTHVWx
-	 vbSHI3zn65xgIfXQ082x1YUwGfwcx5T7qE3dnJviMV48ydgQUG5MjbLypds5wl3XiqsE0
-	 gxkkrgp/zUMDpUIa40Kob6mAUamK2IMCMmwSElYsTaFD5iZaRnacX1PqnGl9VoUEtSVet
-	 FT5aQDfGp6x58Pbi0bVX1mUVv0hAus3SDJt0HtwDXWgFZt6Agu8byB+PPqvtJgYYcoT8v
-	 g+enJ78j1ppWspTAvcTS7lS/7O7+NxXYEGN+fcTxspWHggs4lgB0MsMVPGk9HGQd0aA==
+	t=1795980703;
+	b=t5y+jIQAq5Dcb8c0ZmOmoIJA7e58GGPxR6z3+iyk9U4PVfd+bbGBFDcxkEjFieSW+/fW
+	 3UG6D1AApRNpSAtgg2qyX4pU0KzjGPuIyxU+W7TMveb1l/RtQ7tN7x2eoUNzwdEIOPBNB
+	 rsTUSFWxILVgAbBvizkanXc5i+K0FZpa+B1fyAGHKrWFoMEXAwokxSIJvyEzfXsLckfqR
+	 MAAqF2JQ5CFDeKdQeiIj2HAfwZuXYEpTCOfs9+78DxKYkeZhKukMLA9OGzcWaEwCW2go0
+	 +AUDKCIC4eYs1aI1S/kQJ7mYq0M/+1XXU4dvfbQYvsNwC7GR3i5KvcamaVMalAMSx2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795978848;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wjQWk0tBjUnlfBR8fc6KOvt0Jq2/nFVJA2Lzo0JWV0U=;
-	b=1C71wyY7n3mQS2SvrU5vgmDpgkXK1b9DyTQc2iWrhHfDN/Ae+Tdw8cjIENS9d+G9do8Q
-	 yC4iogpqWbyyLqIjC1fqnkqZerVRbBUxGT7louT3dVFnunhWtcrFWLbnlFf4lWXyf0o6o
-	 UDPTnHYxLg4LD+xeo5bAUWRJoiTrxKLG+XdATN5UdUvn2bFrq8PAoBV05w1M6AqjLBi4x
-	 vgKuFu2B3riWtLXntnIcsadra7WWbzbqZtZBrnqp0oXysV30RweNdUBEKMvsQ1JCPSaEE
-	 qoKE+4k9K9Laqt0KSB3iZN0pOCsv5KZHRNoSYnVPX/QzdzFTLhHIGJ3cdsM70r8/XqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980703;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Aqa2SNGgrhK7Tr7daB9hnewe4QIt40jRXnfFSEZpVag=;
+	b=kiYY8hRyyjiE4Jb+bkgR1uLGRbh0LUuTXmbMM1rASOCR/9xrPtRXS96hPXey3gCgovKv
+	 O2Hv0EdgNEWaIHEthIPPFZ7S2GuKhiBxQTtXb1W0aJtY+jaMXy8dnE6t8Cr2Wd1snWU43
+	 ZDK8AES8c4WR8Gkn5HT6eWkmHdmSo21uKy8FHDkpuo6YGjHbuIyDq3sPnVqNJzlJDp1Bm
+	 72FZrCiQLHgumOgZ9QVP+EBuA0vo68AybUtQhhMuGwKjyzOC7wpiJpf6EQ2x83BE2y4Jd
+	 hy2dTwK0//WJU21pPTAUxVDlOB26Y8lIshhKP0WWJqhLx0EG/58xx2V3c99Mn6Wai3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2Qk1muj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nbd.name;
+	spf=pass smtp.mailfrom=nbd.name;
+	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=iSZmnK7v;
+	arc=none smtp.remote-ip=46.4.11.11
+Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC663606A31C;
-	Sun, 29 Nov 2026 19:00:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A8FE606A680;
+	Sun, 29 Nov 2026 19:31:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A8FE606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nbd.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nbd.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2Qk1muj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E3981F008A0;
-	Sun, 29 Nov 2026 19:00:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978848;
-	bh=wjQWk0tBjUnlfBR8fc6KOvt0Jq2/nFVJA2Lzo0JWV0U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T2Qk1mujltDPd13NAwXoOieZxJdj653abT8j9CwwVPSWHvqyIz9uxiCwK/nHc63UI
-	 2h0PlG5HAEL5ZnsLSAmjne7WWv2+Bbwbi+sM8wSC14ZSJKxO397qj+SYHndDG+9HEs
-	 1Ne88axp2AK6GypwM4Z8Or+fDqfuydNd2uF9iT/g6mJSH0E3lS4lOnQhahijUOAxM4
-	 nOAHJtpbjBs/Prnp0Fw1XkwSadCtYQCG+LeSOHu5ddfuson0EK3CA3TBVMOqV8HCEG
-	 n/Kc01t5PedjXhbIzI28NML83pythoXXBiPiGz9wZJbx+jsP90oX9koCrrnnrtZNHu
-	 KDulYWeuHVnRA==
-From: Sasha Levin <sashal@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	patches@lists.linux.dev,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: Re: [PATCH 5.15 074/319] vhost-scsi: reject delayed virtqueue setup
-Date: Sun, 29 Nov 2026 14:00:00 -0500
-Message-ID: <2026-11-28-1-daily-reply-0033@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <07fc48dc-70fa-43bf-8d03-305fe587bf3d@oracle.com>
-References: <07fc48dc-70fa-43bf-8d03-305fe587bf3d@oracle.com>
+	dkim=pass (1024-bit key) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=iSZmnK7v
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nbd.name;
+	s=20160729; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=Aqa2SNGgrhK7Tr7daB9hnewe4QIt40jRXnfFSEZpVag=; b=iSZmnK7vla0i9zaqKjMC++NYvy
+	28eRHFnZMgTluviUxDRlwa7xtWTkMoQBUOqIvlsnbZdeBsRUwN6y9TSalxBbVOWY4jBCzD2IiZ5Y1
+	hnFl6JNnnooIu7zoy5KWJQRYF5vlYu1hZcCJG8W402WaYlIBaDX2P3pDhDAlR+W4jLXc=;
+Received: from p200300cadf03580000000000000005bb.dip0.t-ipconnect.de ([2003:ca:df03:5800::5bb] helo=localhost.localdomain)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <nbd@nbd.name>)
+	id 1xXkcZ-009vfL-0F;
+	Sun, 29 Nov 2026 20:31:35 +0100
+From: Felix Fietkau <nbd@nbd.name>
+To: linux-wireless@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH mt76-next 11/20] wifi: mt76: mt7615: drop RX frame with a header gap past its end
+Date: Sun, 29 Nov 2026 20:31:21 +0100
+Message-ID: <20261129193131.3367661-11-nbd@nbd.name>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261129193131.3367661-1-nbd@nbd.name>
+References: <20261129193131.3367661-1-nbd@nbd.name>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,14 +68,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Upstream already has 5dd639a1646e ("vhost-scsi: Fix handling of multiple
-> calls to vhost_scsi_set_endpoint"), which keeps the first failed
-> attachment from publishing the pointer.
->
-> We might need to take the prerequisite before this backport ?
+mt7615_mac_fill_rx() does not check hdr_gap against the linear data of
+the skb. A frame of several DMA buffers is not linear, and the hardware
+sets the length of the first buffer. If hdr_gap is too large, skb_pull()
+hits the BUG() in __skb_pull(), or fails and leaves no headroom, so the
+__skb_push() in mt76_insert_ccmp_hdr() writes before skb->head. For a
+first fragment, mt7615_reverse_frag0_hdr_trans() reads an Ethernet
+header after hdr_gap, and a frame too short for it makes the skb_push()
+of the LLC header hit skb_under_panic().
 
-Yes, it's now queued on 5.15 and 5.10 ahead of this one, thanks.
+Drop the frame if hdr_gap is not within the linear data, or if a first
+fragment holds no full Ethernet header there.
 
+Fixes: 04b8e65922f6 ("mt76: add mac80211 driver for MT7615 PCIe-based chipsets")
+Fixes: dc5399a50b45 ("mt76: reverse the first fragmented frame to 802.11")
+Cc: stable@vger.kernel.org
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+---
+ drivers/net/wireless/mediatek/mt76/mt7615/mac.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/mac.c b/drivers/net/wireless/mediatek/mt76/mt7615/mac.c
+index ff9c16977858..52c65c50bb60 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7615/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7615/mac.c
+@@ -257,6 +257,9 @@ static int mt7615_reverse_frag0_hdr_trans(struct sk_buff *skb, u16 hdr_gap)
+ 	struct ieee80211_hdr hdr;
+ 	u16 frame_control;
+ 
++	if (skb_headlen(skb) < hdr_gap + sizeof(*eth_hdr))
++		return -EINVAL;
++
+ 	if (le32_get_bits(rxd[1], MT_RXD1_NORMAL_ADDR_TYPE) !=
+ 	    MT_RXD1_NORMAL_U2M)
+ 		return -EINVAL;
+@@ -594,6 +597,9 @@ static int mt7615_mac_fill_rx(struct mt7615_dev *dev, struct sk_buff *skb)
+ 	}
+ 
+ 	hdr_gap = (u8 *)rxd - skb->data + 2 * remove_pad;
++	if (hdr_gap >= skb_headlen(skb))
++		return -EINVAL;
++
+ 	if (hdr_trans && ieee80211_has_morefrags(fc)) {
+ 		if (mt7615_reverse_frag0_hdr_trans(skb, hdr_gap))
+ 			return -EINVAL;
 -- 
-Thanks,
-Sasha
+2.47.3
+
