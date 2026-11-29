@@ -1,49 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983156;
-	b=U0xTVGBOJyjGijPybeWcANfF4u0yMT9aUe3/fIGFmwsxLzuQLUUEkCI7HwvdyA9WoGCL
-	 IMvVpGqp4zC52sE33cBAm95TJTuPVaNEEfrYzZH3KkB8u+ZFkcGczYiraOttumhg5qB04
-	 e3skS8LukWRNqOD3ulTuA3VHbHrgDwLgnLV1jadoB3725R2kdI174AAiLJjZZMhnlajxA
-	 mo4r0XTNwSui95DURnKc4NEW7+3WJJ1XrSkykY8fmIFnuFv1MMKkeClYAdE/HzlBtYKIY
-	 Fkejoc/LD7cHfviT3LxN3ZZjNJyeoJckgzbMxuIFmsYen6Nzrn2hy1EVrT8XfUYp1bw==
+	t=1795983374;
+	b=QPsu3wSh0CHuW2gUftCRaxXNiNfyuKAMFyWnHBE3UtVgpONXqYO8hcQ+XzT4vF5/JhwE
+	 Sp8saKT3AxGyMdRqztUlaPUBbbmmBp45jS1TSSHt4XytvLH6bdTuMUXezpcvLVVKPQU1y
+	 0+Q4PJEN0cDbukth9oPuN/BcCcsUrcB9RocnnUUiRp3Ty3BFfr+xFbJAWkUGQsBDz/eM5
+	 eQ1aQTArrpD1OKCQl1Q03Gj/E9+5UvZSbqOcrG8C8sRpo+Tnie1GRW21ADlwg9lGEa7rW
+	 qQA3Zl6RUNUne3UgxIWzT+JTYwN0u3Cd0HeaJl2TLj1mM1kVFnCO8Bdyl3N6W1WOxvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983156;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=PstFPfwr3hgAkmbLhGs+rCPO+OiQKL6AduRwoIy6GYE=;
-	b=2C+WvwkgXEqGbmIRxujAsc4gqAAhIcPtgy4ebcQF65rsWN2nZiJxrYAVGWr/TWjVQLd7
-	 yC+Oz4Zw6kN3fZ/GVKlqI9ErTdZwE3cONfysRSJ6mcIvvZ2kwQlNc4lyYtq0kGZ/S8/WK
-	 6CvE4xyvEIdIm0BgTEvo8h5I7Hs4OhItEbUn7elNT9VdnTtxfGIq2llQi+Zlh/B4FV1GW
-	 1HeTIMQMjidndAND89GaGqxObDkyfugh7n4/bl+DdKRz6HtN9wYFCypVln5Lq19mPGe5L
-	 UjXcCYdEqo2XOuT1nmH56iRRJ1CyenB0V1+D09oFolY3qPN1qC/AE7Ybi6IOCM2jTZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983374;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=G0napk7pFZIfSHn+lg06sjPKV9bqEVW3tlOkWc61qjs=;
+	b=wxKx8oh+LomCg2EDP9Es3Ul02yt6b2odTY5MwVcI3ENbFXRi7yy9XNTHwZWA77H1gKTx
+	 xQAHzaPcrbzsS+KOZPSqYSBy+v0w7gI5t1UzSnwsnuMrdZyiTVBFI7gGNXEG3uStl1qrY
+	 4bXCxctuy2lpCzH1tkf7QVR+ryvoygfWqv2mJJCXk7cDFII9iDHskDE34FJEnT16W7yij
+	 peeeWo8IKXMDgXAt6Wo9VeejAPbyfh+6UxGMO/qoIBhvt6pzFICv1MvgZ7pBvm+DHYUfc
+	 N/Ef/JDuPXgaqF0BvyYwNrvsZhQ33r3k6E/leRijCOiNKQ7BRh5pzyGHMX92/kgALEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="UlzEBaC/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVzpd3zy;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6294606A31C;
-	Sun, 29 Nov 2026 20:12:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8996606A32F
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 20:16:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8996606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=UlzEBaC/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36D981F000C1;
-	Sun, 29 Nov 2026 20:12:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kVzpd3zy
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so47467465e9.3
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 12:16:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1795983156;
-	bh=PstFPfwr3hgAkmbLhGs+rCPO+OiQKL6AduRwoIy6GYE=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=UlzEBaC/DVTv8Dfs3OvFhuOFnnz2MfZagJ6XFo1c7eAFSFqWWNDNrsHUoGypRht1G
-	 coZqwl5WomvKowhfX0C7zLc7/pxIqiTYCW8TdmtMse/R1gD/9Zx5kDhiU/ruDSfsFW
-	 m2jWzbdc7cD3FUaaUzgSyycINOa/X/pFAJugO18o=
-Date: Sun, 29 Nov 2026 12:12:35 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,sj@kernel.org,
-	akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129185631.89391-1-sj@kernel.org>
-References: <20261129185631.89391-1-sj@kernel.org>
-Subject: + mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch added to mm-hotfixes-unstable branch
-Message-Id: <20261129201236.36D981F000C1@smtp.kernel.org>
+        d=gmail.com; s=20260707; t=1795983372; x=1796588172; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G0napk7pFZIfSHn+lg06sjPKV9bqEVW3tlOkWc61qjs=;
+        b=kVzpd3zy3VbFXcKMuN55lUX0AHSsRXTGQbPoapCku5am+XtDxBy8k+VAixmUu4+yvc
+         U8iaMSz7p/Fmp9pX7jy3jMPjvdbM1rHr+SciiHuoXQ2PlaNPVqHwXoZOgyIkHEz91jRA
+         nECBpHnwi9mVSqto52xHI3xWJ6fxDsYY08JRvdb2LKCuYFlTjrpvHIcZCTL781rTvAjw
+         fUFGbm+xLbxxwQ97Ro4+2pmOGwGlKr/ABVe2PePgLIA5DGYDJOtCjeu1l8+KfXJCDNFz
+         VpPSa+ed43k3Fa8B+7d5TFdGRZH/7Jkwzwbn00Bfe9qQaB5yuK3R3FuX7CuE+2P+AltD
+         qE3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795983372; x=1796588172;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=G0napk7pFZIfSHn+lg06sjPKV9bqEVW3tlOkWc61qjs=;
+        b=mSX3We6cACyWXWc1UsYzXx5U8GxUBXAuWbLltqiJlJgQX7mu0Z9aCnt4ACKnovT1hN
+         r4e52mvCPIuBtUiJBzYiQPxRwOJDxlclCUS+oR5bm3vXuEHdhcek9mjERPSDni9J0J2Q
+         tjmd7XTJWAnslxCOwL9cQF948QfB9dQExyizBmzvW2UcZBq2L/rSyhvkIZKSt8jNkww+
+         B00nKnChNUWvY7hE7bE3+UxTM5JpeeOnZYA4Puao5oZAFbTZ2s4zPsV/f9BicKd2NoI/
+         NB+JS7w+quisxqD1yWJ3UEDtKF+RVy+EIotgVWXBnN3PdOvV0Y2r1NR6/TIWaMAmY5Ym
+         oLLw==
+X-Forwarded-Encrypted: i=1; AL+hErHSHLRY+jw/3oZifE/77wi/zFM1Iq65rmknZV1l1lH5e4pLi/VBvWLK0Hsf1UYWGXMHI8X/3Ag=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/AvPdIWFwYWpwsbSIHURYPqplaoSHLi3d4KE5y6G/YnXLptqwj
+	jj+5/zurfVYOqqrxdGFVTZGSi1TEyhNtTkmonn/EB+X/nvaFDyzN5Neq
+X-Gm-Gg: AZFdTZdfWJqH3lI9x/xzutk3KqhL4o14bRxYh/Z2pRTr6PanuGPBxGSotHkAk9InQbH
+	Biv2wMu9x4w57L+fB2XUdZHLRtvxG5yGFQ1x1/EE8yACrn0/FGHCL60dWd/zU0v8RdvI0/HrPN9
+	yOvLfUogjW3MzutJYxW4S7e9CjyiM9RRtC7br39cafq+WKG1TPMaAxrQP0PNiNi3GugSSxedFhh
+	kEhx2dIxJP/9uXF9l26jT5vTx21PJHSRRn0/XeWNBayD1wo05cHkmRT50BL0fOFdrvFnyYcXw8m
+	7guSLOwkjnxwzMiRrASk1bPRiguJskwtgB/ljPj9UXVUnW9scdI23cgrd980JctG+JDcIw773zX
+	1EUnGwyMZz1Tb0Bd8L573tF/GwXeSuVukX0+zVdX1ES/S1z9+mOeV1a77oRxqMBequyjM/CGe/p
+	qt+ITDYanU2YIQvcgdyf6qt9v0AE7gIAg2WXcJ+xhn5TzE20z+1R/AmaVqFgB8QvhHKK4emG6XE
+	DgPUlaokF+o02RKdF/xR3IPWDm0REMNF7Q856+dYLPU+CNHESpkh4uRZ16AK7v2XWbdC9jovt5R
+	XCYS23iO/I/4rZlQh1SCi6YX
+X-Received: by 2002:a05:600c:4e0b:b0:4bb:6f45:2a79 with SMTP id 5b1f17b1804b1-4bb88817920mr673569435e9.22.1795983372220;
+        Sun, 29 Nov 2026 12:16:12 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1369686895e9.14.2026.11.29.12.16.08
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 12:16:11 -0800 (PST)
+Message-ID: <8b84555f-06c1-4af2-94d8-5fed898977ef@gmail.com>
+Date: Sun, 29 Nov 2026 21:16:08 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,127 +91,78 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 10/32] mm/khugepaged: don't wait for userfaultfd
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-10-f66094116801@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261129-fixes_core_3-v1-10-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+> khugepaged and MADV_COLLAPSE can end up triggering userfaultfd faults if
+> MADV_DONTNEED + UFFDIO_WRITEPROTECT races with collapse. The fault flags
+> are FAULT_FLAG_ALLOW_RETRY alone, so handle_userfault() sleeps in
+> TASK_UNINTERRUPTIBLE.
+> 
 
-The patch titled
-     Subject: mm/damon/core: do not update stat for core filter rejecting region
-has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
-     mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch
+maybe is worth mentioning that the hang also needs the range registered
+with MISSING, IMHO.
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch
+other than that:
 
-This patch will later appear in the mm-hotfixes-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: SJ Park <sj@kernel.org>
-Subject: mm/damon/core: do not update stat for core filter rejecting region
-Date: Sun, 29 Nov 2026 10:56:29 -0800
-
-damos_apply_scheme() update stats for regions that were unable to apply
-the scheme due to the quota.  Those are counted as tried and failed.  It
-doesn't update stats for regions that were rejected by DAMOS core filters.
-Those are counted as not tried at all.
-
-However, the DAMOS quota-driven failure is handled before DAMOS core
-filters.  Regions that would be rejected by the core filter can, hence, be
-accounted as tried and failed.  As a result, users could show confusing
-stat changes.
-
-Fix by handling core filters before quotas.
-
-The user impact is not critical.  No crash or leak happens.  Only the
-DAMOS stat could occasionally move in an unexpected way.
-
-Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
-Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
-Cc: <stable@vger.kernel.org> # 6.6.x
-
- mm/damon/core.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
---- a/mm/damon/core.c~mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region
-+++ a/mm/damon/core.c
-@@ -2790,6 +2790,9 @@ static void damos_apply_scheme(struct da
- 	}
- 
- 	if (c->ops.apply_scheme) {
-+		if (damos_core_filter_out(c, t, r, s))
-+			return;
-+		sz = damon_sz_region(r);
- 		if (damos_quota_is_set(quota) &&
- 				quota->charged_sz + sz > quota->esz) {
- 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
-@@ -2799,8 +2802,6 @@ static void damos_apply_scheme(struct da
- 			if (damon_split_region_at(t, r, sz))
- 				goto update_stat;
- 		}
--		if (damos_core_filter_out(c, t, r, s))
--			return;
- 		sz = damon_sz_region(r);
- 		ktime_get_coarse_ts64(&begin);
- 		trace_damos_before_apply(cidx, sidx, tidx, r, nr_accesses,
-_
-
-Patches currently in -mm which might be from sj@kernel.org are
-
-mm-damon-core-let-kdamond-freezable.patch
-mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
-mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch
-mm-damon-core-copy-only-installed-probe-in-damon_split_region_at.patch
-mm-damon-core-add-damos_filter_type_age_ms.patch
-mm-damon-sysfs-schemes-support-damos_filter_type_age_ms.patch
-docs-mm-damon-design-update-for-age_ms-damos-core-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch
-mm-damon-api-define-damon_filter_type_active.patch
-mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
-mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
-docs-mm-damon-design-update-for-damon_filter_type_active.patch
-maintainers-change-damon-scm-tree-to-mm-damongit.patch
-docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
-docs-mm-damon-maintainer-profile-drop-scm-trees-section.patch
-docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
-mm-damon-api-introduce-struct-damon_report.patch
-mm-damon-core-implement-data-attribute-report-queue.patch
-mm-damon-core-introduce-damon_submit_report.patch
-mm-damon-sysfs-add-admin-reports-directory.patch
-mm-damon-sysfs-add-reports-producers-directory.patch
-mm-damon-sysfs-add-producers-nr_producers-file.patch
-mm-damon-sysfs-implement-report-producer-directory.patch
-mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
-docs-mm-damon-design-update-for-report-system.patch
-docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
-docs-abi-damon-update-for-report-producer-sysfs-files.patch
-mm-damon-core-introduce-damon_filter_type_report_made.patch
-mm-damon-core-introduce-damon_report_exist.patch
-mm-damon-paddr-support-report_made-type-probe-filter.patch
-mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
-mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
-docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
-docs-abi-damon-update-for-report_made-probe-filter.patch
-mm-damon-api-introduce-user_report-report-type.patch
-mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
-mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
-mm-damon-sysfs-implement-submit-command-for-report-producer.patch
-selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
-docs-mm-damon-design-update-for-user-report-support.patch
-docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
-docs-abi-damon-update-for-user_report-report-support.patch
-
+-- 
+cheers,
+jose a. p-a
