@@ -1,79 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795922017;
-	b=PUFKed9j5Xm+NJesill9G18mu0qXsEqKFnvlJwDZ8E9VQJpEyySFj8lDZR5TfN0LAivI
-	 mmzraNjMLZI6ytFn/1nVbz3Uh8dr4isX4kzorOzUlODt+hPg2zCFgrycNaP06UXaBl1mF
-	 /6obPfLtVTy5do+0yBy5peIvWITfmO1Jfb4wDe1XlpfjTg+0VXYv7OHdCfRrN+RTIrRt0
-	 Tx/BG9VmheV5aw4Ev/7b5ot2hLEWPNm/Ex2rdpninB62b5QApJU7f2DsyxWOvehkKOVTX
-	 MJad87Bnza0VG/WROVGPmItfOLr2PDymeBdQVOtHqTFIbvYDzJ+PPq1WPtJ8bG6Lisg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795922017;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KdKnv7f1PLkCfMr4fHGhQgHneXHUphcnh99JKIgV2OM=;
-	b=hC4XgkfeU50Q9u267Cj4xA4gFz8+Zn74jDO3zARXOUSEbRen4FYyhFTeSH/DwQ697Bh4
-	 UhYF3/V/WwKzdEk5EFa1hNlucapVO36/VBC5sIShKwemdIit725Vhmizhwd9LnxLEIFKu
-	 hU148dK4uNIB5gqHta9LGlPEpyG2w/u75BvuuzDkgUeYW0idka4/oo5UoUlr5F/fFGiSx
-	 JjBoWoiAh+1STmEQp6xNNuwdWxGrHp56lE26/axSjUKAGWWGCgdIfCWlzFcbio+8L9Dms
-	 VeJ/VfFZjpR16o/25yz/psrLGHYDBxylMRjRM8z08/TDvIpXG53yL7CpVd8P+N/nN9A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kM8tLOBI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795922170;
+	b=33MBCikIAdsZiNRKMbBl+mJCwtCYjW7HgTaHxKJyNKpq6u0/UwOHbWmlrr7u2CJltqSb
+	 5VPyW5551NxhQ7dSB842Tgqc2RE2d2U1m30O6ws6hGfhD86foU/kAiTippmgrJstvL4dc
+	 bBJxa8jH52BKuaZ9bbwRyKT+v+Ipy3gQUaH0UTcuau6jd9btHPUTwo0v2dzS9jZ//BGe1
+	 MkuJTxMbR0pBQVeQq0JzAx5fSvY2SN4HBEQxRtc87ZPJleCh4LlWRAfDlwJFwvR+yKotp
+	 cgbqNB+eAFxtvOIqBFeAGReOkX2yZhZIF3Lh16NNL58fPs4OdHPuiOrGBwyF3W3cKBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795922170;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=RHjHuj3K9kL8FNejrB3H6OnDF+qb+tjQhQFUfl4N6JE=;
+	b=p/eioouqBYwshCgIAkOGQFJ6LunLXnznZaJQZnOghFQTKZLXaAoLxCNTp6PtiFlKa2Xy
+	 86lJ7d6IunwUS64V4ULZYYMLnrTY5lgZFGXcFX3zhSJjUcc+jrh4Xw34NTEvXnLLyz/GM
+	 PVCgzvcjoqcc06YXBnVedMm43rKi5wQLqM+hNDeEq/7D3LRQiJ2CzGY9Krxj7Fuw25/L6
+	 tn/LWUB7vqPyHmKbBMs0+Ybmhzi/65r31eIlA1htlloXjb0gsSvxDzRSloFJarH0/cuF/
+	 0JJeDxvcqw8EJv3K1DQsEPBrd6JEmWC1z3DDzkvk6Q6rLXTf8G22Q2DjT2ISH/Gs55Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=es4wkLrF;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C53606A31C;
-	Sun, 29 Nov 2026 03:13:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C4F2606A31C;
+	Sun, 29 Nov 2026 03:16:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kM8tLOBI
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795922017;
-	b=iiliWYSec+cG8JYdrOUFOCebDLqxbej+0o0ckAymiCa+btn08w1RMRrkkf+FYoqbAq6l
-	 w2RlwVS8vKC5rcYH904Cbt9Qwtq4dzhT4yybPrylfUlrzPoVYLvjhd0PI3xb03EnxQnLO
-	 8Yt9OsZw7tK+9kyIT6Uh09Gn2VF4X3m+0i3D4NCUrMNZa/jnKVjyWQQ0cQCoMLKb7CgcK
-	 38lCdi+6gsYkGLEbN2s2LolcS+YGDD0IhmteGUxn5eAHlEGptw61exvnytWbApWRYYzuy
-	 X2A3MWWzrbuCv3J49VsgcjBcVB/r8+B5DHotTrcDQ7nnkua3dPJ9jaCnu3vHH6lgEAg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795922017;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KdKnv7f1PLkCfMr4fHGhQgHneXHUphcnh99JKIgV2OM=;
-	b=vp8PcKWRAjXJSxPPZUUsEyoKS1eXS3qNfQMwnJCay7LQcO1rcL9pWu/Qi8Xi3rQH1iPK
-	 9rkeOlddMZ2sZIt54loNMj+zyIuaM5a4PSwDEXvT2xEn1Vg2tAIApE5JNiR1vd7ZuJpnu
-	 BPEXG0ZJoiEOMTAB1dpQFTG3ngJB5NHRM6PM7SGNPaFQbXFaICdGPONnEB20gdtWASXtd
-	 M4KikrCs239iwOPEhL0ygm+WIqiW7z+Ckq//7e5UU0Z9T0GSttbuwIVQcIDfJWtKgY1sg
-	 5v9NxrTjL3OgD5fJWeBRg/u1zCC+tgodeOcw2V4RDS8EYjXv+5aBg5WWMkXCf0yIJlg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5EDC21F00896;
-	Sun, 29 Nov 2026 03:13:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795922016;
-	bh=KdKnv7f1PLkCfMr4fHGhQgHneXHUphcnh99JKIgV2OM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kM8tLOBIRDg5Pl2yUS++sj9sNwPc3gAqTuAV+7hkLzxMKm/RiHNJQrXNNwBaai6g9
-	 +6ZTmMrA9nSGsAUo1J2ni37Ie/iPDWKCfG/8uUAWzKB5ZVGuFMaaArBQcrqrJdvnBt
-	 niIC4yzw4hc4SJid4a6xua7vm/IeleEfkZSZP6o021IkiDs4hp9g1d0xhZ37jYLhF3
-	 gizVBH3tCXpPXXwCugvp6U6nk+ObH0sOnLpXGTLE5lW+I8o4nOQjQTdacxnfhZExbW
-	 dDX071aYp8dBKykEOxzOl5Qk9w3rH1s4CMVYFQiak0Y8SOzzz9ExQ548g2Q0jvZ5TK
-	 1bbniH4aC6+hA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B2FB04E30C;
-	Sun, 29 Nov 2026 03:13:35 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Sat, 28 Nov 2026 21:11:28 -0600
-Subject: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI
- resume
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=es4wkLrF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB8F31F00896;
+	Sun, 29 Nov 2026 03:16:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1795922170;
+	bh=RHjHuj3K9kL8FNejrB3H6OnDF+qb+tjQhQFUfl4N6JE=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=es4wkLrFslNL6PJZcKxhRsiWtp1PDfQEbfrTV/hefcqeigKV5KbFAPN5IIRUA8709
+	 3gnZdbm6Bn+RfoqMSl9wu5k8rXNfVsIgcb/USptc8YmK7JaEK7P93+l6jhA3AGKLu6
+	 t/CkC/YIwdPIklmObd/FAUEVxMG5uY9296jHTN2o=
+Date: Sat, 28 Nov 2026 19:16:09 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,sj@kernel.org,
+	akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261127203116.92895-1-sj@kernel.org>
+References: <20261127203116.92895-1-sj@kernel.org>
+Subject: + mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch added to mm-hotfixes-unstable branch
+Message-Id: <20261129031609.EB8F31F00896@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,157 +52,140 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-kbug-l080-v1-1-90f7309990ea@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAN+XC2sC/yXM0QpAMBSA4VfRubbaRhteRS5mDg5CG1Ly7obLr
- /7+Czw6Qg9FdIHDgzwtc4CII7C9mTtk1ASD5FIJITM21nvHJp5xppXROlEy56mF0K8OWzq/V1n
- 99ns9oN3eAdz3A/pOkcttAAAA
-X-Change-ID: 20261128-kbug-l080-76a77362904c
-To: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>
-Cc: linux-ide@vger.kernel.org, Philipp Stanner <pstanner@redhat.com>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795922015; l=5152;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=+PekEe/DCS+Da0lseHP312Y4/SnPNRazxK36WfbL9kk=;
- b=FT9gJnJM0cz1FC51BTxIolpZtxsj5uVN3/2DjEtNgX8k/vwVtU2mnVCRKlM7B+jZmku6Dbo7Q
- u/bSex2iVLoDeHFee2PXCpb/pTH/rj8/UIeiE6ML493Y7ZTV16QwHTR
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
-Content-Transfer-Encoding: 7bit
 
-From: Weidong Wang <weidongw@illinois.edu>
 
-ata_pci_device_do_suspend() drops the enable reference taken at probe
-time with pci_disable_device(), and ata_pci_device_do_resume() takes it
-back with pcim_enable_device().
+The patch titled
+     Subject: mm/damon/core: cleanup damos->walk_completed in damos_walk_cancel()
+has been added to the -mm mm-hotfixes-unstable branch.  Its filename is
+     mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
 
-Since commit f748a07a0b64 ("PCI: Remove legacy pcim_release()"),
-pcim_enable_device() adds a new pcim_disable_device() devres action on
-every call instead of reusing a single devres entry. The action
-registered at probe time is not removed by the pci_disable_device() on
-suspend, so each suspend/resume cycle leaves one more disable action on
-the device while the enable count stays at one.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
 
-When the driver is then detached (unbind, module unload, hot-unplug),
-every action calls pci_disable_device(). The first one drops the enable
-count to zero; each further one triggers
+This patch will later appear in the mm-hotfixes-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-  WARNING: disabling already-disabled device
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-in pci_disable_device() and makes the enable count negative. With a
-negative count, a later bind of the device no longer disables it on
-detach, as pci_disable_device() only does so when the count reaches
-exactly zero.
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 
-Use pci_enable_device() in ata_pci_device_do_resume(). It balances the
-pci_disable_device() of ata_pci_device_do_suspend() and leaves the
-probe time devres action as the only one.
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
-pata_cs5520 is the one user of ata_pci_device_do_resume() whose suspend
-callback does not disable the device. It was only balanced because
-every resume added both an enable reference and a disable action. Open
-code its resume without the enable call so that its enable count does
-not grow with the change above. As the count was already above zero
-there, the enable call did not touch the hardware, so this does not
-change what is done to the device.
+------------------------------------------------------
+From: SJ Park <sj@kernel.org>
+Subject: mm/damon/core: cleanup damos->walk_completed in damos_walk_cancel()
+Date: Fri, 27 Nov 2026 12:31:15 -0800
 
-This does not cover a detach while the device is still disabled, that
-is after a failed ata_pci_device_do_resume() or a removal before the
-resume callback ran. The probe time action then still calls
-pci_disable_device() with a zero enable count. Before the commit below,
-pcim_release() checked pci_is_enabled() for that; pcim_disable_device()
-does not, and libata cannot cancel that action. This needs a change in
-drivers/pci/devres.c and is left for a separate patch.
+DAMOS walk could be unexpectedly only partially performed.  It can happen
+when there are multiple schemes and the walk is requested after the
+previous walk is canceled.
 
-Found by code inspection with an automated source scanner. Reproduced
-in QEMU with ata_piix: after two suspend/resume cycles with pm_test set
-to "devices", unbinding the driver triggers the warning above and
-leaves the enable count at -2. With this patch the unbind is clean and
-the count is 0. The pata_cs5520 change is compile tested only.
+The expectation of DAMOS walk for a setup that has multiple schemes is
+that it will walk for one snapshot for all schemes.  To know if the walk
+for the one snapshot of a given scheme is done, each damos struct has the
+walk_completed field.  It is set when the walk for the given scheme is
+completed.  The walk skips schemes having the field set.  It is reset for
+all schemes when all the schemes get it set.
 
-The fix and this changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+damos_walk_cancel() cancels all existing walks.  But it does not reset the
+walk_completed field.  damos_walk_cancel() can be called at any kdamond
+loop iteration.  For example, due to DAMON context pause or DAMOS
+watermarks-caused deactivation.  It means that the function can be called
+while only some of the schemes completed their walks.  And users could
+request another walk after the canceled walk.  In the case, because some
+of the schemes still have walk_completed fields set, the walk for them is
+skipped.  As a result, DAMOS walk based user operations such as
+update_schemes_tried_bytes kdamond command could show incomplete output.
 
-Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
----
-The case of a detach while the device is still disabled (failed resume)
-is left out, see the commit message: it would need a pci_is_enabled()
-check in pcim_disable_device(). I can send that as a separate patch if
-the PCI side agrees.
+Fix by unsetting the fields of all schemes in damos_walk_cancel().
 
-pata_mpiix never enables the device at probe but uses these helpers;
-that older imbalance is not touched here.
+The user impact is not critical.  No crash or leak happens.  Only DAMOS
+based monitoring results retrieval could work unexpectedly, under the
+certain setup and the race.  Given the best effort nature of DAMON, such
+occasional monitoring quality degradation would be not critical.
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/ata/libata-core.o drivers/ata/pata_cs5520.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/ata/libata-core.c |  8 +++++++-
- drivers/ata/pata_cs5520.c | 12 ++++++++----
- 2 files changed, 15 insertions(+), 5 deletions(-)
+The issue has found from the Sashiko bug database.
 
-diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
-index f41ab71fc9e2..587a393d2753 100644
---- a/drivers/ata/libata-core.c
-+++ b/drivers/ata/libata-core.c
-@@ -6622,7 +6622,13 @@ int ata_pci_device_do_resume(struct pci_dev *pdev)
- 	pci_set_power_state(pdev, PCI_D0);
- 	pci_restore_state(pdev);
- 
--	rc = pcim_enable_device(pdev);
-+	/*
-+	 * Balance the pci_disable_device() done on suspend. The devres action
-+	 * registered by pcim_enable_device() at probe time is still in place,
-+	 * so do not use pcim_enable_device() here or one more disable action
-+	 * would be added on every resume.
-+	 */
-+	rc = pci_enable_device(pdev);
- 	if (rc) {
- 		dev_err(&pdev->dev,
- 			"failed to enable device after resume (%d)\n", rc);
-diff --git a/drivers/ata/pata_cs5520.c b/drivers/ata/pata_cs5520.c
-index 3163c8d9cef5..4337db7f9359 100644
---- a/drivers/ata/pata_cs5520.c
-+++ b/drivers/ata/pata_cs5520.c
-@@ -225,11 +225,15 @@ static int cs5520_reinit_one(struct pci_dev *pdev)
+Link: https://patch.msgid.link/20261127203116.92895-1-sj@kernel.org
+Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Closes: https://sashiko.dev/#/bug/linux-228a4c52-0545-4c1f-90ce-41114d8272e9
+Cc: <stable@vger.kernel.org> # 6.14.x
+
+ mm/damon/core.c |    4 ++++
+ 1 file changed, 4 insertions(+)
+
+--- a/mm/damon/core.c~mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel
++++ a/mm/damon/core.c
+@@ -2703,6 +2703,7 @@ static void damos_walk_complete(struct d
+ static void damos_walk_cancel(struct damon_ctx *ctx)
  {
- 	struct ata_host *host = pci_get_drvdata(pdev);
- 	u8 pcicfg;
--	int rc;
+ 	struct damos_walk_control *control;
++	struct damos *s;
  
--	rc = ata_pci_device_do_resume(pdev);
--	if (rc)
--		return rc;
-+	/*
-+	 * The device was not disabled on suspend, so do not enable it again
-+	 * as ata_pci_device_do_resume() would: that would leave the enable
-+	 * count unbalanced.
-+	 */
-+	pci_set_power_state(pdev, PCI_D0);
-+	pci_restore_state(pdev);
-+	pci_set_master(pdev);
+ 	mutex_lock(&ctx->walk_control_lock);
+ 	control = ctx->walk_control;
+@@ -2710,6 +2711,9 @@ static void damos_walk_cancel(struct dam
  
- 	pci_read_config_byte(pdev, 0x60, &pcicfg);
- 	if ((pcicfg & 0x40) == 0)
+ 	if (!control)
+ 		return;
++
++	damon_for_each_scheme(s, ctx)
++		s->walk_completed = false;
+ 	control->canceled = true;
+ 	complete(&control->completion);
+ 	mutex_lock(&ctx->walk_control_lock);
+_
 
----
-base-commit: 3391ac405dca60fb78c1ae129240848b631b11eb
-change-id: 20261128-kbug-l080-76a77362904c
+Patches currently in -mm which might be from sj@kernel.org are
 
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
-
+mm-damon-core-let-kdamond-freezable.patch
+mm-damon-core-cleanup-damos-walk_completed-in-damos_walk_cancel.patch
+mm-damon-core-copy-only-installed-probe-in-damon_split_region_at.patch
+mm-damon-core-add-damos_filter_type_age_ms.patch
+mm-damon-sysfs-schemes-support-damos_filter_type_age_ms.patch
+docs-mm-damon-design-update-for-age_ms-damos-core-filter-type.patch
+docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch
+mm-damon-api-define-damon_filter_type_active.patch
+mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
+mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
+docs-mm-damon-design-update-for-damon_filter_type_active.patch
+maintainers-change-damon-scm-tree-to-mm-damongit.patch
+docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
+docs-mm-damon-maintainer-profile-drop-scm-trees-section.patch
+docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
+mm-damon-api-introduce-struct-damon_report.patch
+mm-damon-core-implement-data-attribute-report-queue.patch
+mm-damon-core-introduce-damon_submit_report.patch
+mm-damon-sysfs-add-admin-reports-directory.patch
+mm-damon-sysfs-add-reports-producers-directory.patch
+mm-damon-sysfs-add-producers-nr_producers-file.patch
+mm-damon-sysfs-implement-report-producer-directory.patch
+mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
+docs-mm-damon-design-update-for-report-system.patch
+docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
+docs-abi-damon-update-for-report-producer-sysfs-files.patch
+mm-damon-core-introduce-damon_filter_type_report_made.patch
+mm-damon-core-introduce-damon_report_exist.patch
+mm-damon-paddr-support-report_made-type-probe-filter.patch
+mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
+mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
+docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
+docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
+docs-abi-damon-update-for-report_made-probe-filter.patch
+mm-damon-api-introduce-user_report-report-type.patch
+mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
+mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
+mm-damon-sysfs-implement-submit-command-for-report-producer.patch
+selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
+docs-mm-damon-design-update-for-user-report-support.patch
+docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
+docs-abi-damon-update-for-user_report-report-support.patch
 
