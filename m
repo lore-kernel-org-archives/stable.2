@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986421;
-	b=JVYzoCMU26xEyCFs1EWO9+6GDu4COlw8w4iLxJFrniCUe3XFExcwumutk6Yi6PmIq+wa
-	 sR/NIUfPK0xo6lVi8CF21KZrOj9OfVIoheyzYpAFL4jjZcSsDqDe32w+DY28tgVlrfmaR
-	 sMFqitpBbrRUpbVPBtJm8o67aD8/o11kqu4jhPQg478IQkaNQcXe1bQ0TVeTlCBZ74stO
-	 voE1x7HJE0mhdl1Vf1fzNaaDSiPH9VduC0O7UJTd32ebEPdWws0NnN02qpLNFOOXrV8mR
-	 rasjlQeTxbmY9MrSmGSI1RInuAV+b58GHyy+JFTXfnrsp2Ou558IOHK0MQL0i5H7chw==
+	t=1795986438;
+	b=4SgQTXtP91IG2g8CLSz0o+Vv62agYtvpYbEEFcLid41xjQMVRvtLhTxTuD1r76vWGyYc
+	 aEAu+zfOGFLYAg7xBjnhemlE2BWEJymikgTO029k9cPfC05GzukQsEsVJNjTvXbTsJ3+w
+	 HRcV8jc+jkJnhNeSEkeBcFNK3VbMjD+//Don70QL2ATGJsB4vzMaVrhS7YOm4MeQlHxkM
+	 mQykzi+jQRc9EGGAZY/Ckluko0zS2M/b65CrIRpQ91+z15nUp1TLlSS/DcVLpFQ62IDyn
+	 rlt+fNCyUGavrkAl1Ut3wmhKnUTIQSW+pjmunzy6F3quPnj10gHwtlMJxRUaA1oPSDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986438;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=067AuPsnBJ+sMl1IprxyYpgTvJEMXPgoMw8wVeTb7xs=;
-	b=ha6RKBDzhpobGYyMuT3+ifWHdQXG8/NoQW4DoAK5CqtZFN5QBAiS7nijaPx00PwLp00u
-	 RoakxUG11ECguuq/Sf67NjD45qqvuF87y/p3bYhAGO38yXJ15xIaCA7gdrz3RyBqHs4YD
-	 DL3uptq82FfnQGbozcVasnorjWD8QDTosoDs2e+TXIt1HwjGzpfYZ9OyMf8k4dcX309xS
-	 /lANbWl5sxxIa/1vgO8dwaPEzD0N1fbNaNVQ4qx3bFIq+5mTVo2chvyNYrsxOy0Yt1bMq
-	 5/5sZgmo9XYMWX47uIUpcwxTsP6GXCYS4rhQtFBWXSWNjSn37daDR8zwsj9qmBMEiug==
+	bh=NGkcI2Ij5rogwIjVJLs3fInMpZM4lvwxlGzPvCHQY2s=;
+	b=FvZMkE1DhZjJE1rMLwvWhFfSrjVpVbromRoKU48tRoDMTPKXOwukAhy0IYAwcDBjzhxa
+	 oJJAyv83T86lAy4CIv0vRCNJ4Ab/XVOI7oHdHS1y8CLnaPv+tRNBll7BieSZKK4bYVBIy
+	 Np2NuAeCNRRm9VkefXnlYk9HmfZjJ+D46rpzcJAlmXSPj2gB3+hn3aznvLCw8LzeUtDhz
+	 kpg7qsemBUYyF+rI3T69ZJrywLiNPvK2Q1roJmdsUZKqZlUENonH2WVute1KtX60YYSe+
+	 kroDFlV1NwHLD+xQDmmP+cVa9tMtPHPFRcaumTo6yVq6ywnEOU+aDuVAFitmh+cfo4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9sE5KCW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gbwe395F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 861A6606A31C;
-	Sun, 29 Nov 2026 21:07:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CDA606A31C;
+	Sun, 29 Nov 2026 21:07:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V9sE5KCW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83FBF1F000C1;
-	Sun, 29 Nov 2026 21:06:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gbwe395F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00EF41F0092A;
+	Sun, 29 Nov 2026 21:07:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795986420;
-	bh=067AuPsnBJ+sMl1IprxyYpgTvJEMXPgoMw8wVeTb7xs=;
+	s=k20260515; t=1795986437;
+	bh=NGkcI2Ij5rogwIjVJLs3fInMpZM4lvwxlGzPvCHQY2s=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=V9sE5KCWYJGuuPTPF51/wJRs4UraxcsMni85+ehE39/fKVUhCt1s2PybdIyq+vOSh
-	 ClHmcyhDgEJswfsnSaYsHIRzBoYNIubG6Y7KzLVzfTFBlQ2BCtjBFCWAZEv5bEcvIg
-	 YjmyJ9qd7+ufrdaEsZVHwVOmA8DhlCJ/d9XhhSehEcwel1gtZ/HiNU1/jdvJpejT+b
-	 E/fV6C8MIiojSPTq5eN0uhfuHhZKhIDZ2jeU0Tp2bwhxiufT86xXXsPtRiS0R5bG1w
-	 9BFBKb0mseRWvkTztkp5WoT/JPvF1u9svoPExZKIQ+HbaDzhWd6ea+ynS+DY5ZZYHm
-	 igRMaOp/hpncg==
+	b=Gbwe395Finbfy+tCMVJY3PO9VEKnsAliZiRyq2dAsAG8GnllOXNbvHlz66ttd4xHH
+	 2tw1OeL/GecfwQ24O6HmHgfAU0dLcfjhGpNu0weT6R44URZ8U4W2zuiNp8jWGhXLTM
+	 oTqFGorZ/9QMrz3TnX+CliClHXyNWfuUgz3+WEqKilmNfCPG1gBNSaM94rmecMx58y
+	 7sKALeN9VLPk0kBYcm//XvCtVotQXMTqjOk9CgIPqmjrbPp+j9v9qX05YWz9S1+3JE
+	 Xkzvp784qFOqdcVQfSbtttl8+vDb/NiZyP4css3XWTYQFT2F+0zBXpaE5rua3rXBO0
+	 gY9Kj//+arbug==
 From: Jonathan Cameron <jic23@kernel.org>
-Date: Sun, 29 Nov 2026 21:06:15 +0000
-Subject: [PATCH 04/25] iio: accel: bma220: return error if triggered buffer
- setup fails
+Date: Sun, 29 Nov 2026 21:06:18 +0000
+Subject: [PATCH 07/25] iio: adc: ti-ads8688: don't push an error code as a
+ sample
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-messing-fixes3323-v1-4-f01aa73aa628@oss.qualcomm.com>
+Message-Id: <20261129-messing-fixes3323-v1-7-f01aa73aa628@oss.qualcomm.com>
 References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 In-Reply-To: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -85,52 +85,69 @@ To: Jonathan Cameron <jic23@kernel.org>,
 Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1141;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1428;
  i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=rz8GqkGkd5o9LogHYy2LoTOizi+OVR5cx/LurwesARU=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPZp1LKvQQvObcF3sghlDRMDR1skb2O53F7X
- 9QEH6thGZ2JAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2REcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiFwjEACXUQeduiggOoMl74Bls+2PiUcFGNUftoMjAqFQAjxqDBT
- 6tAk9mxa1ggNjvhOyxgMQxgSaq4LlmMJDnQdmuFTDFc0WUg60i7JmjYxr1S2DM9/ARtAJdudkH/
- EMx5s1VB6qRzBvtm3/icGPv6l47eVFHPtjGj8/HZziVmUPPC88XsQu8LmECDf+BSmX4jI7lFS/u
- oRUaGOVTBL0dLPXS91gJAvwdQ/4k3Sekzcqb0gKmMc0EmW4Mle0JPnsZLsd+11VC6ao83eWq0PL
- Z8ytopy9FLmZI9zq7DfTLTtJCEisrE9xU0HCAM38iBzSlIiIKFv0IZlpyU1Py4WTZyWzEJ5r48e
- xQXmBpMRiyPX3Z/CTYJuc3lA5iCGmbrHHix5pJSyQwnZFNIrE9t+1NZGgnxtgAzrqX7/01cy7Nf
- /cs3LpI2+uegGWvk6aSHXcPh5fxT+SWKoHx+QjKam3otZy8MlmXNLRrd5/0QBGLxszYZkTpGjr/
- 1Nlnr0ltb7I4RJ3dJ85F2i+C2S/P0vaAbwBgsrOvgrFPeBMbTNn2MP0ZI2XqnsotXrKqSZAqMSs
- ORLFOxlnBdB2Nd3Fqpnfgm4gZeaAE35tik9GW4tKftTEx3lblUDzjGpC1iAVx3WsUDmW0KTjgD3
- KybCXNE3CxF6ykx82UkMloawYa4YClSrTxxOGIg==
+ bh=IBxXwR4v4tL+1NSGfnqYPoWRbQbNgNUkBK+M5zhisdA=;
+ b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPapDMrM4SyN1AJVJNMImn1utIudyBoLUZ7k
+ NnKycOqDp2JAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT2hEcamljMjNAa2Vy
+ bmVsLm9yZwAKCRBUhTSZxPQWiBjbEACdA1044IMdPpcuAjnihYZMYS9Y8NHBF/D+AUay6O05inN
+ MEwkOHorg+gJs+Ia/C7VwhAfXEsU81k3d8ZD/0l5hydv2K5HV5sWejICDfrokjNAXrNZLDabcDS
+ jby6cKcwZGEho+vN44x8NokkO07c/3MXUE8VZbMzt5mrcq37kgFvwtlBYaZnslWPUT+X/ZNw8o6
+ ZElkGChXqS7wSpB1CtThncHhMi5JKly9psl2gQ9Nk9Xhw/qQ8mWqhlsShl0HkFi2MYlV33otS7R
+ 9qk26mvYXmvyMNfaTadrPwKAGiTRTuRapHb3b5FF3TFBcXR8v7qbx7ZkvoB0MM/wBqFYwRL8u6u
+ ZKLF7WgSeQIMVezsDSmaJxZ01NRV1JylSWxzkjT19LHianTwX3VoCjoyDZIBbGKBP0wlFhdBvnw
+ QSb3q/IujNqAJ5PWYQB6tAjw7NPGzWflg0EvQ24HdcB3nMHfXPatDuieQcjpYUxwOdA3Oykcef7
+ Quyh7GteNyj9ipm763HxfqSyzheY/jczwJdXMVOcThQGyG9S0tOeEuA1kdaHHBbA7QhgUF9yle1
+ vpbNG/8L5Sn8L7eTNUiv7CupmEI1Rlgp6RGx+ZmDHTKi3aRg3mVAtq9DNv0R3q3plcSIJLME/RE
+ TGKnM0zEKNBuMlIDRxzmd+pO0AqtpRzx9lmt+Pw==
 X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
  fpr=6E2966B387840652912681B154853499C4F41688
 
 From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-The conversion to dev_err_probe() dropped the return of the error code
-when devm_iio_triggered_buffer_setup() fails. Probe then carries on and
-registers the IIO device without a buffer.
+If the SPI transfer in ads8688_read() fails, the trigger handler stores
+the negative error code in the buffer as if it were a sample and pushes
+it to userspace. Skip pushing the scan if any of the reads fail.
 
-Return the error as was done prior to that change.
-
-Fixes: 5c27f1332282 ("iio: accel: bma220: migrate to regmap API")
+Fixes: 2a86487786b5 ("iio: adc: ti-ads8688: add trigger and buffer support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
----
- drivers/iio/accel/bma220_core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/iio/accel/bma220_core.c b/drivers/iio/accel/bma220_core.c
-index 23eff578158c..4771352dee68 100644
---- a/drivers/iio/accel/bma220_core.c
-+++ b/drivers/iio/accel/bma220_core.c
-@@ -554,7 +554,7 @@ int bma220_common_probe(struct device *dev, struct regmap *regmap, int irq)
- 	ret = devm_iio_triggered_buffer_setup(dev, indio_dev, NULL,
- 					      bma220_trigger_handler, NULL);
- 	if (ret < 0)
--		dev_err_probe(dev, ret, "iio triggered buffer setup failed\n");
-+		return dev_err_probe(dev, ret, "iio triggered buffer setup failed\n");
+---
+
+LLM assisted and found during a rework that will change this code a lot
+so minimal fix for now.
+---
+ drivers/iio/adc/ti-ads8688.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/iio/adc/ti-ads8688.c b/drivers/iio/adc/ti-ads8688.c
+index 8ad070b5ec4c..5702b814b940 100644
+--- a/drivers/iio/adc/ti-ads8688.c
++++ b/drivers/iio/adc/ti-ads8688.c
+@@ -379,15 +379,21 @@ static irqreturn_t ads8688_trigger_handler(int irq, void *p)
+ 	/* Ensure naturally aligned timestamp */
+ 	u16 buffer[ADS8688_MAX_CHANNELS + sizeof(s64)/sizeof(u16)] __aligned(8) = { };
+ 	int i, j = 0;
++	int ret;
  
- 	return devm_iio_device_register(dev, indio_dev);
- }
+ 	iio_for_each_active_channel(indio_dev, i) {
+-		buffer[j] = ads8688_read(indio_dev, i);
++		ret = ads8688_read(indio_dev, i);
++		if (ret < 0)
++			goto out;
++
++		buffer[j] = ret;
+ 		j++;
+ 	}
+ 
+ 	iio_push_to_buffers_with_ts(indio_dev, buffer, sizeof(buffer),
+ 				    iio_get_time_ns(indio_dev));
+ 
++out:
+ 	iio_trigger_notify_done(indio_dev->trig);
+ 
+ 	return IRQ_HANDLED;
 
 -- 
 2.56.1
