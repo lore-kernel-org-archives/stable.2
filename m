@@ -1,127 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795968505;
-	b=dlHQo/1m5hOOlx+ZFjrf2T25Ufx70VpzorU0230wnz452RcgJu+ckTOfpxB9hV6C/qxP
-	 AcgXg8FFjXcGBsT4xQIzVZWiTqfNbRb8GfOAsj6efcUUdU2i0uJ5Os0MkXOvB2EAysXlJ
-	 /Onack52j/AcnOhOZ6eSfUUfFoFUgnVQEc0OplSLznqLRuxdBH5jitsWVsDi8R2gw8zgO
-	 NUtsuPlqi6i1wg+JFIlxoByCEU4+wxQKNFA4Ow8rX/dp1ySg6l/jKyIE804w+c1HpsfM6
-	 a/Ab9o4vE+0Vj8lIVbsF710GWVjh1e1vtpXFe1CLGa3em403Cfi/GKdA8WvRn20jyGQ==
+	t=1795968533;
+	b=OngNJxxakneWwdxJ1JqQrKz+6nfU7LNROjefsWup/fR2BehGc7MBlmob+TJ+3oczYZpF
+	 BVP3zjiTMiyupEEWhWMFEbGrJiUbHtFSkAQMOYUaJ4ygE3G2n91wL6s0ySw7xMkSLDRDn
+	 DVRqO0vsOSWb82wrHefkHrDq8KwU+ICUkV6o1f4vgtaH04FsMgy1aUJD0bncRJ2hpooRA
+	 daWQRQM4zvHy2Pp8glhAPTYeNRGR7GjnewWQC9NMdq0JuYjI56TCprLaZqMHdndIynvkN
+	 xn2zDHn4bkOW/ETxwvnO4W4B/uCOp59d+Tz/RMF3GokqvQtCQU4ZcHZ0M4Ias8KwzsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968505;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=IwBfE7zzQDcl0k50Bm3s/Nc0vD1Wa7iQ9aDy6w3rUoM=;
-	b=kDGm85OONTP/HE6bUp1KzL043XJOkVwJAPZ6mh94XxMNYhlOz95PFwTw8AH8xD2Uvhs8
-	 G/hxWc4qgye4N6UphAMVr224FBtL8xlZ96xQdLpSPVNb8WHTCoQPexLWEcg/hyBuPPjS8
-	 adwBfkGAotzWlc8PyEGQnezuX8IO/YGQj6TFI1ypIYh9az2nFS59ZKiWEjkCVyWUh6aJM
-	 8n0jHWv+vTzE5Wpcjc5R8BsEA8gIumgvjOlmL/YgKBC5gTjCjdz88wMawyCQYpDTScTfj
-	 0Sj3IY8LFs/rD1KmOEJiNgBXHn8oJ/hakhQJRX00X3I/Q1PYtSvZaNNOlhnTK7sZDmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795968533;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Al1cSEnp0UNnV4Uf9ytEE9Yz9F7H5QC1Gg/4U2lcXWQ=;
+	b=agWf/5FlS1IXFQd358p3qzYHj1DL2zuZo9b42vRbc/u069rYMfBUjPhzRJqfWtPzlaeK
+	 VGPyiDf78FPURK+Fryx5i23Zt2p87zgnbC+Ua62n8DIfHo0/Mqlxyt1M812rx7ZTPrhN2
+	 Ewy/AuuMsQH0ubkrW9TSDF38Uc7AfY3PrmOoGgmAS4TmC24S6OQw15MH9Ys7zFbanKhBe
+	 26jc0eWrX9gI5PahvS7SuZwy0K4oUPkJn04IaGVT2eFREaIKN6xulug6F4NJcDoIrYqH3
+	 8u76bR99aAdn9uUXYXBisZBGxuBwQ/TDP4m+8mV7+a9FIGk0FFfrRZHf/fXYKGUDOfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=e3Kau8YP;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=FIpeUmSk;
-	arc=none smtp.remote-ip=103.168.172.147
-Received: from fout-a4-smtp.messagingengine.com (fout-a4-smtp.messagingengine.com [103.168.172.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iv7LmhQb;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D612606A32A
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 16:08:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D612606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3005E606A323;
+	Sun, 29 Nov 2026 16:08:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3005E606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=e3Kau8YP;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=FIpeUmSk
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id 5B09FEC0A2F
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 11:08:20 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Sun, 29 Nov 2026 11:08:20 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1795968500; x=
-	1796054900; bh=IwBfE7zzQDcl0k50Bm3s/Nc0vD1Wa7iQ9aDy6w3rUoM=; b=e
-	3Kau8YPcw0Duzrv3Q49TUCujWrtkfXGpAoMH4IVkqCO0O/UC9W5ItN86nwxUrU4L
-	DZaYE9gvRahBoNxUe1yx7jWEXmOpdy5DQSUo+jZ0tGjzshp0uV33BIoKMqiXP3Ry
-	wS3kqi0HKlCT9kLmGgQ2xd4zEpEaCr8s7tKhYwK7Zazjl0gsiXWziLduReL5ouaf
-	1EoiHUEXyWSozIEYZeoI8WuFHBh3/VXy2zV7Fe5azbDfoHEv0Z5KyBB0HtzS0WQu
-	IhzyWbmzt9VbOx4ni/CH5h/NQ3bBU5Cq6MFZomT7aXYdAzciP2l9oABj2bwYZQK6
-	KnoW5pofQtXN9l2B9lKXw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1795968500; x=1796054900; bh=I
-	wBfE7zzQDcl0k50Bm3s/Nc0vD1Wa7iQ9aDy6w3rUoM=; b=FIpeUmSkZvBrCir0Y
-	R9VkSoAMe29/h6vsOVEYG5rNCq+UlCysKU27JQiOeky86e7KL0aPnQHISDqfQAaB
-	5d2tH2Q6DxD5lOjqWTXQDuxM+tAzfdJ/6EzlyU21FNX8bnX2tZBK8YeRXvza+xkB
-	yS/oo4u+vzQy9r74cnCZ220/jcVAGbT8186Sdbt56UQrlabOLicgf6B7GM18eHpz
-	TeCqZLbUL8KWdG5XB2gBMnzeLB5ixnPXNtULuv7E+eX//kRNDVMFpCwfjSdBXEYT
-	p2EaXavOTynq9PUiWEMCGvqq4OZN9SbLeVfKB2/Rqa4kgilWMFvYYRnvBhNvbwd6
-	0LU2g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795968500; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:o28RvEGosrGc+SQCPH3SzcjyoWUJzXNRXQZA4vVEf0Fx7EU
-	JF4qvIe8qnlIM7ERWXdtuTAC3ZZ00PGb7zFpOQXAnW7h72kIbk/X3fVolbrXVdb5
-	iSf9ZzokQQHo34AfaoJNNQxoFoNJQkJddqWJJAtAFKNZ196cjIVWjO33B/tvO7ao
-	miPhpvUeR599rihZRhK9JkzwTorgOIt6JDOug57D/libHwS+cxxyrT3q0XE4n+d0
-	5KXJztBkRfB25nKNWhpd26s7Mhd5nTx14AxpmE1CnI0iJfNL7M2zGp8fSHTWz/pL
-	p4VAT4lvMTHVSsh+iMf0xs1OusPAxbjjygrpLlA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ZXHskJcAgOqaWp1g2jOF4nN9c9L4hg4btfyP0lpb5pI=:IwBfE7zzQDcl0k50Bm3s/Nc0vD1Wa7iQ9aDy6w3rUoM=;
-X-ME-Sender: <xms:800Max-AYsiTOQhbbd8DY5xY_I65665FgME9BK9Uro-zaRq11dL7wA>
-    <xme:800Ma6ocLd0RAYLQBFI1vWSdIaOuAmDo36_TdzJdOSJY-3EicQLpxNHxTRcSSJMU3
-    ZaYaeOuPbr54yxkCUz7g7j2_9kBFscBsVghqLPZX5wNoJ7kyGR6KGnP>
-X-ME-Received: <xmr:800MazQgLg780gMYwvr0MESJ0Mcdi9RvAuy3DltncTIYxBFyT6wCyco06xcen5iS>
-X-ME-Proxy-Cause: dmFkZTEafOox6zLg1/zE85/aG/YuskAJOmMWP0X7sUJlUs0j/9/qkuYyd0l8Bmp0Hcg8pg
-    xD8O4XVcnyVHCvVAYEW3uzHOORk8hFTlEBHw6Tg0FB8TdGXAYzvguhP2FpBFNpNb1mxPf8
-    V/y4utv+qQRMVnMsWrQZbouJEyk2ZYRsIFJ/1ezml77QILWFI8TEs6QdleX4tzkX3WIxDK
-    UdqLDn3YtLT3HhYNSCpdBhCzAaohrXu6MaorAgICtQk+3YfNUpndiBuBnw3uQavCPZOJa6
-    7VzPQtdsoR41Tivtp3020p6vwcFbzsV86br57HIQU/Jx2lEQmDOKxqRu+J3JMntUDaeXPi
-    XbmJvPzqtxBnBBIhdd5hEr6ykz+S9ZOCyff8iKWuLT4Ld+cUbRP+5wKzOWXMyrAJLHK4Oc
-    VucHhiTw+pgEa3RjIx2/n9mt1ugFFbappKkcCYMIkfPlbSXAnOpeV/w9T1W0hYSFEMuJlO
-    zPUpGwRniirvZ3xNEUSLupw/GZ6wCbcQwRgbcQFERITW4ldeUUclgYkMyAM975JU0YYtR4
-    wzrclvbATsKhpBvB9n6W+lTXBcTOa0PahBieNfoiSS1T7Sw62ryG0WujhYPmPxYnqlY6q3
-    iW5f2HGIzwYPznXgqxidlniGm9+gC0wMhL/pxwNm48DelPrFukKrV3jVgqNg
-X-ME-Proxy: <xmx:800Ma1MkJFRJjY-ipthWYR32qNPX5m1Rjk8ORZqmbbMkvlwLeNF8gg>
-    <xmx:800Ma5gFkYvLvK5Brz-O9bVk4isWyoUsjez_4wlUNQLt3tKVYJg8Uw>
-    <xmx:800Ma6nYsSe1SmzF_xcgaOdwaHlrvHgfb0R_BWsKBbf-3ldQLPfzmA>
-    <xmx:800Ma9hO02xiwQqMIGfek6FptgQMIxq_U2W3W1J2kFEgpBpvT7Ethw>
-    <xmx:9E0Ma5ofgpJYmQfq_xojZdBkr2pHW7VfZlZ1ZPmYFMeyo2AOmgIXerPI>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 11:08:18 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: zhenwenliang@google.com
-Cc: linkinjeon@kernel.org,
-	senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	mmakassikis@freebox.fr,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH] ksmbd: add a barrier between atomic_dec() and waitqueue_active()
-Date: Sun, 29 Nov 2026 10:08:13 -0600
-Message-ID: <20261129160813.1936498-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261129024641.273645-1-zhenwenliang@google.com>
-References: <20261129024641.273645-1-zhenwenliang@google.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Iv7LmhQb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1795968532; x=1827504532;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=mKL7Dim8hXlKD81egwg7peSIhRl2oQ/rMA3wIDCvCnU=;
+  b=Iv7LmhQbOkesxftGFeT8WKc13WbiucNIBetw+Ry7T9HIgQMgXXHUERC2
+   dv4/UoW7ApaUjrj5exEM1bt5+WOS3gWAG1npYWvkZJsR4lRvEylR5PFdq
+   Nul4gt4r/rBpEfDuFW5dzbqsLdaD2vSY7b9F6tV87iwfqSlJqCoj9hi/2
+   URi6hXaZzdmLHsBxTPpDbbo7Qul7CclvPyayYFRGMKVXJ4DKed95W0FaX
+   45Yga8pYB9b1vpP5k3THBXURp6qQCSac6tn9hg/AJPLZ2CU3F4JnwKc1x
+   3S0DAuKzm1l/hU9Qlj0Ghi3JerAfLuWb+7g/bSeQ84R/n1XpyGLTtqzy8
+   Q==;
+X-CSE-ConnectionGUID: nyys6QdFTd66dZ+b7vl67g==
+X-CSE-MsgGUID: Qr5XDL/TQG+y1oN3NkBcfQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4709625"
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="4709625"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 08:08:51 -0800
+X-CSE-ConnectionGUID: yEuoheQERE2kBnwawa6yRg==
+X-CSE-MsgGUID: bh1Rh2qBQ+uDP0aSCzkbwQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,241,1787036400"; 
+   d="scan'208";a="12655678"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa003.jf.intel.com with ESMTP; 29 Nov 2026 08:08:48 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xXhSH-00000001ZAV-1IJy;
+	Sun, 29 Nov 2026 16:08:45 +0000
+Date: Mon, 30 Nov 2026 00:08:41 +0800
+From: kernel test robot <lkp@intel.com>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>, achender@kernel.org
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev, jgg@ziepe.ca,
+	leon@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+	netdev@vger.kernel.org, linux-rdma@vger.kernel.org,
+	rds-devel@oss.oracle.com, linux-kernel@vger.kernel.org,
+	hdanton@sina.com,
+	syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com,
+	Aibing Chen <chenaibing@cmss.chinamobile.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
+Message-ID: <20261130000118.mvVQ8b5B-lkp@intel.com>
+References: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -131,12 +89,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
 
-I tested this patch on ksmbd-for-next 4543a3349127 on x86_64 with
-KASAN. smbtorture gives the same results as without the patch, and
-KASAN reported nothing. On x86 the barrier compiles to nothing, so the
-test only shows that nothing else changes.
+Hi Aibing,
 
-Reviewed-by: Ian Bridges <icb@fastmail.org>
-Tested-by: Ian Bridges <icb@fastmail.org>
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on net/main]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Aibing-Chen/net-rds-defer-CM-id-destruction-to-a-workqueue/20261129-174231
+base:   net/main
+patch link:    https://lore.kernel.org/r/20261129094231.1368-1-chenaibing%40cmss.chinamobile.com
+patch subject: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
+config: s390-defconfig (https://download.01.org/0day-ci/archive/20261130/20261130000118.mvVQ8b5B-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261130/20261130000118.mvVQ8b5B-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261130000118.mvVQ8b5B-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> net/rds/ib.c:408:14: error: use of undeclared identifier 'rds_ib_probe_pending'; did you mean 'rds_destroy_pending'?
+     408 |         atomic_dec(&rds_ib_probe_pending);
+         |                     ^~~~~~~~~~~~~~~~~~~~
+         |                     rds_destroy_pending
+   net/rds/rds.h:997:20: note: 'rds_destroy_pending' declared here
+     997 | static inline bool rds_destroy_pending(struct rds_connection *conn)
+         |                    ^
+   1 error generated.
+
+
+vim +408 net/rds/ib.c
+
+   398	
+   399	static void rds_ib_destroy_id_work(struct work_struct *work)
+   400	{
+   401		struct rds_ib_destroy_work *w =
+   402			container_of(work, struct rds_ib_destroy_work, work);
+   403	
+   404		rdma_destroy_id(w->cm_id);
+   405		kfree(w);
+   406	
+   407		/* Matched by the decrement in this function. */
+ > 408		atomic_dec(&rds_ib_probe_pending);
+   409	}
+   410	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
