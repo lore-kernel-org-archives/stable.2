@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795947345;
-	b=hlko+kjfQBpa771A/jM2ZItRqeAQ3GR/IQ6EXmb6/SK3+gMheqYDSYyJh0BzPTgOMSr7
-	 +khKMGJnSkzDE4A6o4R9l1x+ZrtJs1KlXUVJadN2XGTdIqn96eystFFrr8CWVFfiysSUi
-	 sMQzS7Nx95pebhZLUgvIzSQGXLmUkPTQf+/ZDagODUk58oCpj45cRSuMfI8Zv9+yO4DLG
-	 eNWS79SghwbZyeEUeMKIbO6JjbVGe90MySl8MXHx/lOixygxjFetuodRhJyr94t7SrrYA
-	 Zq9cD5HCQikHscc7iPwihcMzWusBXDJlYY7SqpibvsmeGPF+CGr+8n2PcdAB1f1Epag==
+	t=1795947381;
+	b=JxjaDpFEMZiooE1OgZHCjOud88/tTZ2IUBUhoqifrbPbTjpxvL9row1ShpLxbjP+yFe5
+	 mqw76PHeHJpVZF3rWFkls0lv04WrGfiYd4+xTn9Corb85Z8jAHoyukYZu8SGzfO+V924/
+	 o6ovP3JYauwpvax36U3VvpA0WmVMuQOzJSB077GML9i4OhaA6MKkkptQ2Dluoxgr7tpPu
+	 my/prtpcFfXDwOb6gMPZbTrA+Dh5ep/jeAUiEbaTjQoSTlbiz2LIK7BWg0XVHnvyyV9+3
+	 eY4T3WVeXY/Tq3CMW7v63/zGmadWmEIeh5iai9EqZkUi3VwbiIOVV69QKbD4tylVzOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795947345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795947381;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Algu8cur6K3C1RNoeVFgQyiwsQO60lszN/7QII21fnE=;
-	b=05NTou5TPq4seeOvhSg2IM3BRa4IMRQG/bNGZhxW4bt8nXQHn9dShRwjH+S2wsOJwfOv
-	 iv0HadYSDLDyuyOf7p4wLt4HHAqozm9QxzcEujs1BRhw0Uy43kDV0LNOcr1eSyBxPlATS
-	 CW61rUeEqZp4xr50fFKAQ1KdSw+00JX2nFvNPyorIEBj/A7zKmAR9qjelWI0AVDGAUJ4i
-	 T/FIr0iiZUzprk+RsO0+k2ClT327qktCIRSuhCMp2Be1gtDyh5FOiAv69jcei9WjJbwzS
-	 Qljbxugl82Z/azygNOTe/dRTqrG9MrF5QOQhCd5nY+wWdqg1k37Oc5nzUlFbSTO0khA==
+	bh=7SOLWywnS1YGYszspR2gepWpPyi39NWjcMWuYou0e2o=;
+	b=OEHdRP6N6FajgXfp1uI0wK6a9MKl0BX52BAB8DiluNvd8C2QxLHrAPv88L7Aepd9oocZ
+	 6cu17mkOtgy2yszNrzgdWW7c0zUjLBL6B8whsBlYHRS5HrhiQXOxoVMLfO45hKQSbfvvq
+	 klYsP/9Yz3xHgKF/21JXmfLQlEE0/6tP40hoJsMowAvqMvvQiR7USQ8gXfPyFOcUBnjtL
+	 R+L2+gxLnQpdL0cGdba8QE5hgHchaiaQeAZR1rcXp13pA1q68nSR8sjrh3gzbMntML5vP
+	 Dz++dXKZpCwll9iOnVwHsjlXapa0Ev6NbxRPCr+kYg8himNWGy1J2loGEmuWHvo0rmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRK91tAM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mj0McRD3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12A2606A31C;
-	Sun, 29 Nov 2026 10:15:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 306B0606A323;
+	Sun, 29 Nov 2026 10:16:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRK91tAM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C46571F00898;
-	Sun, 29 Nov 2026 10:15:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mj0McRD3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FD1C1F0089A;
+	Sun, 29 Nov 2026 10:16:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947344;
-	bh=Algu8cur6K3C1RNoeVFgQyiwsQO60lszN/7QII21fnE=;
+	s=k20260515; t=1795947380;
+	bh=7SOLWywnS1YGYszspR2gepWpPyi39NWjcMWuYou0e2o=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=JRK91tAMcQsVCdklfT7DWtwoyd63MENJbC5jGlfoWnSvKfksw4uWcYVGdwtHabZXI
-	 xi619TBsI4wjf/rX5p8AqGTJ6LT/3TUG/iAULI4SzZeVN/bedfxa1zZZ3LDk50+541
-	 4i8kdGQGb/ilcPjiCpb26wamlnOBsk/u+dQn+zRaNFxCoueY6vWZkTw0A54SCxO3EO
-	 Nu20Pdn1tpbpWnX/jnj4aXqjxwaM+LfVsHHXK3OUl3Ur9bvAW5WSI/OdP+o8ct0t3r
-	 uzBODlr5ZvZt/ktv8nuTM2vgdAfjilDR262ITdehRIc/ygMN6skGrzo5uALDB1X9jL
-	 bKvVyXycG5wOA==
+	b=mj0McRD3SkxhRZoZXzSqv8IA1JaFQHV4v1H/z/fC9cPN9M/FV713iW0ORDoyFGxa9
+	 ZEkQjgPybBcYtq/Hw2Qrldc6dQzi8Rwjof0HifLHZ3PqfenYreRQXPx1CbhVq1YfAX
+	 Mtfi0kk2LyNa/9kErcIQEjHBQM4SzWAwwwYwBQGygRoCL1vc4R3SVpMVJ4G0ty/xhQ
+	 02cRpScnmeAjGUs//mT/IHcvfAdxyG9wnwQssE7Xto3u5fTbhGFKSQS1XE2vwSgROc
+	 HQyqguWdsDkyQZ9sm2ExuLUtHc9ihQDQYqjSHFFvTvzDQzVrnR+f2xM89Mok4ItTqT
+	 A0seUq2SeaQNQ==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:59 +0100
-Subject: [PATCH 28/32] mm/ksm: don't convert a shared anon folio into a KSM
- folio
+Date: Sun, 29 Nov 2026 11:07:01 +0100
+Subject: [PATCH 30/32] mm/migrate: fix KSM oddity by checking expected
+ refcount without mappings
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-28-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-30-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -106,182 +106,153 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
  Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7356; i=david@kernel.org;
- h=from:subject:message-id; bh=cJ2B91thaeMFoQjMJ8GL3ZTy4vgZtdEylDMDaJgnL00=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+pViE54cLpR4W6Wz+akbTZ1+xSaOxc3LNZtl+7+J
- 81dqLKoo5SFQYyDQVZMkSUo+L7By5fraqvd+Jhh5rAygQxh4OIUgIn8s2Vk+PLLVf79+3sOr/fa
- nfF8c/fvqzcN917fuCZ3ZW9794q9a5oZ/hmtncg+7dnHs9cjdr5z/uddKCK4eoH+g7iD8/Y1pnu
- lVLAAAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5312; i=david@kernel.org;
+ h=from:subject:message-id; bh=1yX6k9D4lD59saFJIWFNqSw53skOx2qPMb3pvSwf//4=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+rxsbwO961blPD19yTtt8Uis9eeVXdTjzM2YXh5n
+ /u16OtvHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzkrhHDP+U+xqmFO6yjJyhZ
+ H/PwcDh7rloqppf764+bGYl7w5bz7WFkWBHLKygSfyt/yYWCLZe7Tq87Xueq6XBrXaHeBCmtDY+
+ LGQE=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-So far we were under the assumption that only VM_MERGEABLE VMAs may
-contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
-KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
-rmap walks) relies on related properties: for example that a KSM folio
-is always mapped at rmap_item->address, also in child processes.
+KSM can add page table mappings to an unmapped folio while it is locked
+and getting migrated. While that is completely inconsistent with
+everything else in MM and should be reworked, changing that is a bigger
+task.
 
-We ignored one scenario: turning a COW-shared folio into a KSM folio in
-one process will make all processes mapping it suddenly see a KSM
-folio, even if VM_MERGEABLE is not set for them.
+When ksmd establishes a new page table mapping, it holds a reference on
+the KSM folio from stable_tree_search() to stable_tree_append(), and
+relies on migration to back off due to the raised reference. However,
+__migrate_folio() considers the mapcount as well, assuming that it is
+simply 0. A mapping that goes away after the mapcount is read and before
+the refcount is read can hide ksmd's reference:
 
-Consequently, rmap walks can miss such folio mappings, resulting in
-the KSM folio no longer being reclaimable or migratable.
+                                         refcount  mapcount
+    unmapped, held by migration and ksmd        2         0
+    replace_page()                              3         1
+      expected_count = mapcount + 1 = 2
+    write fault, COW                            2         0
+      folio_ref_count() == expected_count
 
-Worse, if such a process calls mremap() while the kernel is migrating a
-KSM folio, mremap() moves the migration entry that try_to_migrate()
-installed, and remove_migration_ptes() will not find it at its new
-address. Once migration frees the source folio, the moved PTE still
-holds a migration entry that refers to the freed, and possibly already
-reused, folio: the next access through that PTE will hang, or worse.
+Consequently, folio_migrate_ksm() clears the stable node of the old
+folio, crashing ksmd when dereferencing a NULL pointer.
 
-Further, if ksmd scans the child, rmap walks will not even find the
-parent's VMA: the child's rmap_item references the child's anon_vma,
-which the parent's VMA is not linked into.
+Let's fix it for now by not considering page table mappings in
+__migrate_folio().
 
-Let's fix it all by refusing to convert a folio into a KSM folio if it
-might be shared with another mm. When merging two folios that are not
-KSM folios yet, try both directions: as long as one folio is not shared,
-we can merge.
+This has medium urgency, as ksmd can crash due to a NULL pointer
+dereference, although the race should be very hard to hit.
 
-Shared folios can still be merged into an existing KSM folio, the shared
-zeropage or an identical folio that is not shared. Only identical folios
-that are all shared will no longer be merged, which should be fine for
-the known use cases.
-
-Note that other processes might only hold a swap entry for the folio,
-and map it after swapping it in. As the previous commit only copies KSM
-folios at swap-in into VMAs without VM_MERGEABLE, also refuse to convert
-a folio that is in the swap cache, unless we can free the swap entry.
-
-This has medium urgency, as an unprivileged process can trigger a
-use-after-free if KSM is enabled.
-
-Fixes: 80e148226028 ("ksm: share anon page without allocating")
-Fixes: 5beb49305251 ("mm: change anon_vma linking to fix multi-process server scalability issue")
+Fixes: 86ebd50224c0 ("mm: add folio_expected_ref_count() for reference count calculation")
 Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/ksm.c | 47 ++++++++++++++++++++++++++++++++++++++++++-----
- 1 file changed, 42 insertions(+), 5 deletions(-)
+ include/linux/mm.h | 62 ++++++++++++++++++++++++++++++++++--------------------
+ mm/migrate.c       |  2 +-
+ 2 files changed, 40 insertions(+), 24 deletions(-)
 
-diff --git a/mm/ksm.c b/mm/ksm.c
-index 509bd78156583..fe7b3b60540db 100644
---- a/mm/ksm.c
-+++ b/mm/ksm.c
-@@ -1494,7 +1494,9 @@ static int replace_page(struct vm_area_struct *vma, struct page *page,
-  * @kpage: the KSM page that we want to map instead of page,
-  *         or NULL the first time when we want to use page as kpage.
-  *
-- * This function returns 0 if the pages were merged, -EFAULT otherwise.
-+ * This function returns 0 if the pages were merged, -EBUSY if page must not be
-+ * turned into a KSM folio because another mm maps it or can still swap it in,
-+ * -EFAULT otherwise.
-  */
- static int try_to_merge_one_page(struct vm_area_struct *vma,
- 		unsigned long addr, struct page *page, struct page *kpage)
-@@ -1509,6 +1511,12 @@ static int try_to_merge_one_page(struct vm_area_struct *vma,
- 	if (!folio_test_anon(folio) || folio_test_ksm(folio))
- 		goto out;
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index d09173a94e9cd..a8cb634a227d3 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -3212,6 +3212,42 @@ static inline bool folio_maybe_mapped_shared(struct folio *folio)
+ 	return test_bit(FOLIO_MM_IDS_SHARED_BITNUM, &folio->_mm_ids);
+ }
  
-+	/* Avoid lock+split if the folio is obviously shared. */
-+	if (!kpage && folio_maybe_mapped_shared(folio)) {
-+		err = -EBUSY;
-+		goto out;
-+	}
++/**
++ * folio_expected_unmapped_ref_count - expected refcount ignoring page table
++ *				       mappings
++ * @folio: the folio
++ *
++ * Like folio_expected_ref_count(), but without references from page table
++ * mappings: any page table mapping will be detected as an unexpected reference.
++ *
++ * Returns: the expected folio refcount, excluding page table mappings.
++ */
++static inline int folio_expected_unmapped_ref_count(const struct folio *folio)
++{
++	const int order = folio_order(folio);
++	int ref_count = 0;
 +
- 	/*
- 	 * We need the folio lock to read a stable swapcache flag in
- 	 * write_protect_page().  We trylock because we don't want to wait
-@@ -1524,6 +1532,18 @@ static int try_to_merge_one_page(struct vm_area_struct *vma,
- 		folio = page_folio(page);
- 	}
- 
-+	/*
-+	 * Turning a folio that is shared with other processes, or that other
-+	 * processes could still swap in, into a KSM folio can result in KSM
-+	 * folios showing up in VMAs that never had KSM enabled, or in VMAs that
-+	 * rmap walks cannot find. So just deny on any sign of sharing.
-+	 */
-+	if (!kpage && (folio_maybe_mapped_shared(folio) ||
-+		       (folio_test_swapcache(folio) && !folio_free_swap(folio)))) {
-+		err = -EBUSY;
-+		goto out_unlock;
-+	}
++	if (WARN_ON_ONCE(page_has_type(&folio->page) && !folio_test_hugetlb(folio)))
++		return 0;
 +
- 	/*
- 	 * If this anonymous page is mapped only here, its pte may need
- 	 * to be write-protected.  If it's mapped elsewhere, all of its
-@@ -1598,7 +1618,9 @@ static int try_to_merge_with_zero_page(struct ksm_rmap_item *rmap_item,
-  * try_to_merge_with_ksm_page - like try_to_merge_two_pages,
-  * but no new kernel page is allocated: kpage must already be a ksm page.
-  *
-- * This function returns 0 if the pages were merged, -EFAULT otherwise.
-+ * This function returns 0 if the pages were merged, -EBUSY if page must not be
-+ * turned into a KSM folio because another mm maps it or can still swap it in,
-+ * -EFAULT otherwise.
-  */
- static int try_to_merge_with_ksm_page(struct ksm_rmap_item *rmap_item,
- 				      struct page *page, struct page *kpage)
-@@ -1642,7 +1664,8 @@ static int try_to_merge_with_ksm_page(struct ksm_rmap_item *rmap_item,
-  * to be merged into one page.
-  *
-  * This function returns the kpage if we successfully merged two identical
-- * pages into one ksm page, NULL otherwise.
-+ * pages into one ksm page, ERR_PTR(-EBUSY) if page must not be turned into a
-+ * ksm page, NULL otherwise.
-  *
-  * Note that this function upgrades page to ksm page: if one of the pages
-  * is already a ksm page, try_to_merge_with_ksm_page should be used.
-@@ -1655,6 +1678,8 @@ static struct folio *try_to_merge_two_pages(struct ksm_rmap_item *rmap_item,
- 	int err;
- 
- 	err = try_to_merge_with_ksm_page(rmap_item, page, NULL);
-+	if (err == -EBUSY)
-+		return ERR_PTR(-EBUSY);
- 	if (!err) {
- 		err = try_to_merge_with_ksm_page(tree_rmap_item,
- 							tree_page, page);
-@@ -2359,8 +2384,19 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
- 		struct folio *tree_folio;
- 		bool split;
- 
++	/* One reference per page from the swapcache. */
++	ref_count += folio_test_swapcache(folio) << order;
++
++	if (!folio_test_anon(folio)) {
 +		/*
-+		 * Try merging in both directions: if one folio is shared but
-+		 * the other isn't, one direction will work. Merging will fail
-+		 * if both folios are shared.
++		 * One reference per page from the pagecache.
++		 * Use data_race() since folio might not be locked.
 +		 */
- 		kfolio = try_to_merge_two_pages(rmap_item, page,
- 						tree_rmap_item, tree_page);
-+		if (kfolio == ERR_PTR(-EBUSY))
-+			kfolio = try_to_merge_two_pages(tree_rmap_item, tree_page,
-+							rmap_item, page);
-+		if (IS_ERR(kfolio))
-+			kfolio = NULL;
++		ref_count += !!data_race(folio->mapping) << order;
++		/*
++		 * One reference from filesystem private data.
++		 */
++		ref_count += folio_has_attached_private(folio);
++	}
 +
- 		/* We might have split the folio. */
- 		folio = page_folio(page);
- 		tree_folio = page_folio(tree_page);
-@@ -2375,7 +2411,6 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
- 		 * split_huge_page should succeed.
- 		 */
- 		split = folio == tree_folio;
--		folio_put(tree_folio);
- 		if (kfolio) {
- 			/*
- 			 * The pages were successfully merged: insert new
-@@ -2401,7 +2436,9 @@ static void cmp_and_merge_page(struct page *page, struct ksm_rmap_item *rmap_ite
- 				break_cow(tree_rmap_item);
- 				break_cow(rmap_item);
- 			}
--		} else if (split) {
-+		}
-+		folio_put(tree_folio);
-+		if (!kfolio && split) {
- 			/*
- 			 * We are here if we tried to merge two pages and
- 			 * failed because they both belonged to the same
++	return ref_count;
++}
++
+ /**
+  * folio_expected_ref_count - calculate the expected folio refcount
+  * @folio: the folio
+@@ -3226,7 +3262,8 @@ static inline bool folio_maybe_mapped_shared(struct folio *folio)
+  * the LRU cache does not apply.
+  *
+  * Calling this function on an unmapped folio -- !folio_mapped() -- that is
+- * locked will return a stable result.
++ * locked will return a stable result, unless it is a KSM folio: KSM can map
++ * these without the folio lock.
+  *
+  * Calling this function on a mapped folio will not result in a stable result,
+  * because nothing stops additional page table mappings from coming (e.g.,
+@@ -3247,29 +3284,8 @@ static inline bool folio_maybe_mapped_shared(struct folio *folio)
+  */
+ static inline int folio_expected_ref_count(const struct folio *folio)
+ {
+-	const int order = folio_order(folio);
+-	int ref_count = 0;
+-
+-	if (WARN_ON_ONCE(page_has_type(&folio->page) && !folio_test_hugetlb(folio)))
+-		return 0;
+-
+-	/* One reference per page from the swapcache. */
+-	ref_count += folio_test_swapcache(folio) << order;
+-
+-	if (!folio_test_anon(folio)) {
+-		/*
+-		 * One reference per page from the pagecache.
+-		 * Use data_race() since folio might not be locked.
+-		 */
+-		ref_count += !!data_race(folio->mapping) << order;
+-		/*
+-		 * One reference from filesystem private data.
+-		 */
+-		ref_count += folio_has_attached_private(folio);
+-	}
+-
+ 	/* One reference per page table mapping. */
+-	return ref_count + folio_mapcount(folio);
++	return folio_expected_unmapped_ref_count(folio) + folio_mapcount(folio);
+ }
+ 
+ #ifndef HAVE_ARCH_MAKE_FOLIO_ACCESSIBLE
+diff --git a/mm/migrate.c b/mm/migrate.c
+index bae9b801d7fb2..fbe12c4cd8abd 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -914,7 +914,7 @@ static int __migrate_folio(struct address_space *mapping, struct folio *dst,
+ 			   struct folio *src, void *src_private,
+ 			   enum migrate_mode mode)
+ {
+-	int rc, expected_count = folio_expected_ref_count(src) + 1;
++	int rc, expected_count = folio_expected_unmapped_ref_count(src) + 1;
+ 
+ 	/* Check whether src does not have extra refs before we do more work */
+ 	if (folio_ref_count(src) != expected_count)
 
 -- 
 2.56.1
