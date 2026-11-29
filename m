@@ -1,63 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795978823;
-	b=zI/jpNWgpSbikb+A5y1SuDhkf1mu4o1ekS1dPzroAByJYJ6ToaleJmBVkugTxG4Mmwp7
-	 f9du8zYJvka7yUpkPxmeaVZFIR/e+FsXjOSpGgA+ADD4TAKsQzeb2xb4DbRx1r9ofj8Br
-	 1j/vgNwhrkTMQ8uX98Un4C8CSCu6MAl30yane9tUE41uSDTeW1328HpFT4/ViN61fYHms
-	 uq4h1GC9CX228DDx8fLnHL+21W0sa9eObg+pTSZY/MEJyrpNjJAWqvXBXdh70/TBjuNOx
-	 V7pZHD+rOz6Tl7UuhFR4brM7qYbBJsIjR+Lq6f9ihGJDmlIxZXwRKjQNxg5GoaoKhjA==
+	t=1795978824;
+	b=UPtglOvrY1b8rMsxm7fQrfp8vOd52EA20xDBHzSLgDUyJbn4MNVlKEUgcepaUL3w5Qt1
+	 2LCCOaP6NlVkbzMgbdTspUjttjxdd2AlAFwpkYinSdKWr9+leeNbCuverMA3Okl7oXWWF
+	 nXyPn3zrOXzu23ApZAR1u38ljFoMsepmDX8fzq6wIa8jItzeE40zT+RbzzltJleN3MU8V
+	 t3zad51JRiywFuxktBhawe9IzeNyo5Bqr1AKyWOOaRIQmk2tyUxYa9Ii5XuDHuV2mi7h3
+	 0yGh3m05sYvT0YcEMG5gISX6Eo5VNFCjn4Q3zlRseDFJkH+qlkBN7MJlvaVZ7wdeLbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795978823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795978824;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hHVvm9niXxAj/J8VYpwz01UOC4hvdSUPUCy+7OdEttg=;
-	b=vUcYzL7xHT3qz+g7CfM53xJCNFv9vzdtqQKvkTx2CiUbp/fuAN0uc2Co5AE55KUGtpek
-	 2r8tOkBlFjpY4WzaGX2EmbUWMk5YsOD6MNSqCh5i/MYhxSnt8C2day+HcTKcIC4SDEA88
-	 Ixw65VEzR+635Nd4dGDIDjPtlNAOX/labUn9GaqA41A2cJmS42PtYk7jBXotjXGSG39J3
-	 /sZni3tw6HPIw0AOggRj0lPhMLj3EqaUiogCIJSVJkAqjIEUKEwVCP0tcwivyj5Pvf2sn
-	 dr1SpbyTaEGgt4MFx7DUieV4yqb8jJMswyEvMNFBomY4f4YH3KgwRm8DerBowzi8qjQ==
+	bh=qTxSF9imNP1TEXcQ09pPLpfCv6YorGEmjPLWNej+9zM=;
+	b=Dpt2P6MJ/rv26x/lFn9ZLh9jSC7WjCg/FE8qqHfVcsUjjJZE4riNQjn/8ZGZaIz5Sy4J
+	 /LRYtSyaIbEzeST/txDfqW/7vnflbn0kTxjX4UkhkJnWfB8mvSapjUcbgfpDxynNkzw1y
+	 Z0+KHAbHL3pEUJlotBS2jsOXIegmyEsO+xAya8v0ugz0PNB/I9viEEyxHuga3wT3oZrA6
+	 w/v3PoAKW8snFQwdTeUfsK9OjpU5lZpRw5d/5JrzJhYTeqytYdTXq3RlDuREMyCEi09gv
+	 azQYi7QTST7Gumd5bXB+oPINx3aPGP0Mp+rSUoQofmJ/mVeK1n1H8rZ0p5ib+DOv+ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mifw5pSP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R832IGjN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5393606A32C;
-	Sun, 29 Nov 2026 19:00:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C01F8606A32C
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 19:00:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mifw5pSP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D5A41F0089B;
-	Sun, 29 Nov 2026 19:00:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R832IGjN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C82F71F0089F;
+	Sun, 29 Nov 2026 19:00:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978823;
-	bh=hHVvm9niXxAj/J8VYpwz01UOC4hvdSUPUCy+7OdEttg=;
+	s=k20260515; t=1795978824;
+	bh=qTxSF9imNP1TEXcQ09pPLpfCv6YorGEmjPLWNej+9zM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mifw5pSPI5xBvehyLziSvp+xb2XPhQNM4e6l7hzeuhcfLT/1uD61rN7L4bG1PZ/IU
-	 3nhETP5QpszThNzsQJC8434LZ1bo0naqQy/aa4pmynYtrNr4CoNmkrvtqdJh/cEvQo
-	 QegLMXcbb8oKjaQ1pCBWq0xvo4Uq9BkXEqjh+2NaB53gWu8YIlC9kGspWPu7Tv6Uwx
-	 BCuzg+EPXhljfOOYm4GezqAkGJFDlYxaVR2tQyWLzv2yngZZUbxOInGg3LI/Rni6JM
-	 QwmTHeEhGzfwTywM/sdn91VT6v05uDW7K3YK+jmBlG1XWTnkNrZwlbZKG3LhRDXHnS
-	 i6QF1BaCInK9Q==
+	b=R832IGjN5H6bhdg9ayn1rb4RChuG9dmEmj/C9QMdpCkzkBSJcaIowsJZVJRa0pr7w
+	 BUp2tqmEtPxZmsIcliD98VGE/m4cn0PfarBIlkXh+GqCefSFFaCqSS8m1tcN+KQM83
+	 YpWQq7ZqKQHVaT5G7dVPZ/ShnqR8paE/k0KCYow2UB1K/p6eYUtpF3XhWDBBRCLxNR
+	 1gcBEv4lORJr//VFvWOJxvQm4hj3Qm0e63n/AK2blhsU5DTEg3e0ODK60EdqnD3pb6
+	 EzG0LhEr62kyO1tzwwSSUDU0bIxFJPy52IsByNz5GcJjR5/BQCrIAOOLUT4ePBbXf/
+	 y+SSYgfZrhcWg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Sam James <sam@gentoo.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Eric Biggers <ebiggers@kernel.org>,
-	leitao@debian.org,
-	Nayna Jain <nayna@linux.ibm.com>,
-	Paulo Flabiano Smorigo <pfsmorigo@gmail.com>,
-	linux-crypto@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.12.y] crypto: nx - fix nx_crypto_ctx_exit argument
-Date: Sun, 29 Nov 2026 13:59:42 -0500
-Message-ID: <2026-11-28-1-daily-reply-0015@kernel.org>
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Dust Li <dust.li@linux.alibaba.com>
+Subject: Re: [linux-6.6.y] please pick "31d90deb653a SUNRPC: Don't retry using the same source port if connection failed"
+Date: Sun, 29 Nov 2026 13:59:43 -0500
+Message-ID: <2026-11-28-1-daily-reply-0016@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261128-nx-612-v1-1-7610a67512f3@certik.com>
-References: <20261128-nx-612-v1-1-7610a67512f3@certik.com>
+In-Reply-To: <awlW6x7u9T8bfG0i@linux.alibaba.com>
+References: <awlW6x7u9T8bfG0i@linux.alibaba.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,12 +61,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [ adapted to 6.12.y: pass the skcipher tfm to the legacy exit helper ]
+> Can you please pick the following upstream patch to linux-6.6 ?
+>
+> 31d90deb653a5c34d8d648b8a1b459b929be1a73,
+> SUNRPC: Don't retry using the same source port if connection failed
 
-This is an adapted backport of 4e67f504ee9d ("crypto: nx - fix
-nx_crypto_ctx_exit argument") rather than the upstream diff: only
-nx_crypto_ctx_skcipher_exit() changes. Could you get an ack from the
-crypto/nx folks (Herbert, Eric or Breno) on the adapted version first?
+Queued for 6.6, thanks.
 
 -- 
 Thanks,
