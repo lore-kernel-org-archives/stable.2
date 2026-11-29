@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795978825;
-	b=Gac8WoclsPtmMirtovPhvjokihTWFY4fJJmonXKYVFCjHTQbHKDopU0cExHzQpoKcfCb
-	 xQojviFUfXMhxfzac8AQ/nKZwDtXC5zHnEwytINJ5m0U9ebChNzVN0B7LgG+k+QWIVVmk
-	 3VhwMq0j/rYKKV+mClNlbHomVOLkWII1aABpGNishaT9m1lRUiIvRppAr7slafDfcJeGL
-	 868yyzbZ0lxOCp/kLree7Pp1AtXX7uOX/kLmaNffJyy441kI334curLcyb1E2VEwZbot2
-	 hbyQy9Xl8E2CrcgK9l+zlPKUFk7WQeQDoFaUT7cj57Rt3c17MoN6q9X5T3MI+6c6yxA==
+	t=1795978827;
+	b=QfREPGacplbaOXPXKfjrwq7au7bJb3iKtVMuQ0rvX9edmX2E4xi0jgiK2CfJGQ8haukT
+	 1d8bONPPb5vfAu8ONAkCKl/XaF4nyzon+6tvkE8sRHZf42qBk8BQDQ6oSvnqUZ3fX/ZPP
+	 afeFQ3qvsklwfikdrleNAM5s6gAxWD7qlBf47LuWPcJOEelIH+R0qhBWUALCuL0vpP3we
+	 GkSwzk0ujHCCtkDXchr4AqsIxegsqvltW9extn5mVpVDnMDaC6R9JxxP4SGRW5KXyQUT4
+	 rzFS7t3/3O+OZJ3jG5ixAp+rjPmnEyNP6h2YMLJDu1dDgjRNQF+XMHLg+CW1acdCrPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795978825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795978827;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1z++yPIOCkTK5xm6OhKaaIJgYxgzlg8aDjm3Qi3K8kQ=;
-	b=wmNLUCzR0DOIxgJm7dHMZK4QnHUanBVBAbfyij7f7TwLedceattjnfL8jHmGZ5obmSVE
-	 2131DBcGwU7G74ix5SIvHuXO538mOX4e95mvMyQMdeMY439N6cay5+VoRIKL96EnavZC+
-	 WEGoggsx1kEa4wyW5/RZBhYVEpGVaKSyiEXvcFOfqqCcrIh5k3ALHswX7eFwQWsNk5szA
-	 qfqw55C6jRkEK/sQBSPFd/HL74t/+PPnd6R9zcVa5phTrHPlW4MSqf1aITp495y8S9dnX
-	 6j1QePNUY1dLjhgUbbyO3CtWBMYxwQYY6Ia7rZNMkPy+BnBBsH9e2kl7pZgKc7wL7Bw==
+	bh=NWn8NnJqvwskY4gvr7lZHtwEIvyP/q9b40SRndGZnZ8=;
+	b=uiGftCxmgky2Qu7lPb2jnkUvO3em/9UNtaOrRKKnnIbJT3NldFITV+2zIpUy4SuWLGPx
+	 Tppc0MCjF1wRAfBPvpW7iyEt5UDhAd/LBBSQDh8/5P6eT/7ku6cNCU7T0z6pVfsuRQRVZ
+	 YG8fq7v9BzRJhZ3WoG4nfH8kFus80ANtJEpWamN7wwLa9n/fEbnKE6/kOFmaBv3foTdox
+	 vnQ/m+uN9eqR0mbIXtfmi5UQ20oei70DpOt/ZNRVzN4o8hhPyEPta+4sYrBw8ZWe6y1O2
+	 wxochZI0FYF9Whitjwca0WeE4ZCDqENLfxDoUaFVkrtqjUFvn219CUiNeKW3IkE3w8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPpsl0K6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luID7RzJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B6B606A32C
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 19:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9BD606A329
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 19:00:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPpsl0K6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3331F0089B;
-	Sun, 29 Nov 2026 19:00:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luID7RzJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 057881F00919;
+	Sun, 29 Nov 2026 19:00:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978825;
-	bh=1z++yPIOCkTK5xm6OhKaaIJgYxgzlg8aDjm3Qi3K8kQ=;
+	s=k20260515; t=1795978827;
+	bh=NWn8NnJqvwskY4gvr7lZHtwEIvyP/q9b40SRndGZnZ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MPpsl0K654ntiZpwbBO9T/LDQOWNfLoRUY04Fd1NO3bmif4OgU9RMNZ5TiYrPWE1Y
-	 amH35+7tqVFWBGK3+ygK8bGW139wRgDK7xi3IlLrqhtQN8S6dF2aCDuwl3LHK9wz0w
-	 NnznPQwymU2whLNKNPJ61Q8JwwJknUbc/PkcqZfvm0RlWGAjvR7kA2ZMN+ECTxaaWY
-	 U7UkkqxC9j+p7IpH7O2jyodhfYdw4mFqCepRY4J1R/ofury3xvcWnOaADBtXyTLhRK
-	 DL2wR1K6fKW34lhuvgjDhvTReBnJYG94S0OxdP9Um4oOVuiJyO3gK0NAf5MfsG6xjz
-	 4K3GguPf8tIZw==
+	b=luID7RzJ54oxxKBh7YspgGpfHWeIBgIs9JjOvdKbFCt9Fab9LaGhp/rNQ+VYzIq7d
+	 19wq3Oa0R+1jFrawu+yFE11SF3dKgrxQvTWdDK/Pgqx8VfXnzMOCVO+edIHzyQp3Pq
+	 +Q3aZAlhW6JwgM7N17yfJz2drbyJx1RINyylKf7TqFWWBkXi8JuLuzlk0UQAKbQjfY
+	 1F9Y/eOamKi6/a5iyQqKqnN5FWlQwgndlU2gT7R2IKa/vL2/E5HBIo0KNsGZfxsqq1
+	 VHB4oAZAk1Tr5T47PCBo8XIEJ58J1tDEwhR4IR0WSwQLKyeIBc/5DSv0BpAj4zxGqT
+	 LcbU50+OBEMIQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Dmitry Bogdanov <d.bogdanov@yadro.com>,
-	Daniel Wagner <wagi@kernel.org>,
-	Keith Busch <kbusch@kernel.org>,
-	linux-nvme@lists.infradead.org,
+	Muchun Song <muchun.song@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Vlastimil Babka <vbabka@suse.cz>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org,
 	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
 	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.6.y] nvme-tcp: fix usage of page_frag_cache
-Date: Sun, 29 Nov 2026 13:59:44 -0500
-Message-ID: <2026-11-28-1-daily-reply-0017@kernel.org>
+Subject: Re: [PATCH 6.6.y] mm: list_lru: fix UAF for memory cgroup
+Date: Sun, 29 Nov 2026 13:59:45 -0500
+Message-ID: <2026-11-28-1-daily-reply-0018@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261128-nvme-pfc-66b-v1-1-1e9e62f279aa@certik.com>
-References: <20261128-nvme-pfc-66b-v1-1-1e9e62f279aa@certik.com>
+In-Reply-To: <20261128-listlru-66b-v1-1-38119b440740@certik.com>
+References: <20261128-listlru-66b-v1-1-38119b440740@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,7 +66,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [ adapted to 6.6.y: no lockdep key cleanup in the queue teardown ]
+> 6.6.y picked up the code this fixes later than the other branches:
+> 0a97c01cd20b came to 6.6.y as 32d7120a499d in 6.6.160, but this
+> follow-up didn't come with it, so 6.6 has the unprotected
+> mem_cgroup_from_slab_obj() calls in list_lru_add_obj() and
+> list_lru_del_obj(). It applies cleanly.
 
 Queued for 6.6, thanks.
 
