@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795969226;
-	b=o1PHuPztKUpACeDeJ6vo++41NUz+Ut7jIfeM9spcUw1bxnyylJwD6q8vYklE4ojJzRij
-	 uzXiz8zx0NTPCJoY2UE28+sfQ2Ap1BXn8r6jk9F/gchD7eEdu8DcY3tbno8MZ4vxgZpI/
-	 ZP3gcV1bOpgA5WRu+3nC+DZheDfQLBHLqNpUgHiS7ksoDhbI3FonsTmdi7qiuQFxF/jiO
-	 htLTsl/ZZapJOlilMGVv9MOPE+dOq7qaqVkmYjahUgasDIK0oKnDXqS5zaGJ7iqh2cEgj
-	 KiwT3mlbznQc4cvFpJ/CvxIC2paPjbrq6Eq3kIxihqnFK88BSEDZ/21E21vkRMUprXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795969226;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HyijHNgbwZ1SE/9FZShInCsE/e3oo0Np21IqXkKIWZk=;
-	b=bEoFGnByIZ4JRBrO5WJo7zptTJLJgVp49fi3wmr1uOjHPKnIf7ntqz4GIp9ycTni0Den
-	 9934hGJnZSkOM0bNX4SOSD5q40m6xanhE3MuOB1nyrKdLwjQXEf8Lp6+XmM0NNIGZ29BJ
-	 itG5TR5SUKYgNrl/fopIIlPV7fPevZXAFk03cCiMvNnqaOjXZVKYLBqAw6QLMrFPqrFmR
-	 DZRxgXt9nnH4zVgqooh5XnspsWrbcqMOOgC8FUrsJL7c5vYTieHzSY5G4v2dQZRiZAueP
-	 YmLvzgDLsj/XKMK8UJ92Asy0QpgamfA9bANPlt6HTBM8kwPYIdIUR9nVF/T3Ctr4qTw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVhzrmG+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795969342;
+	b=K7ewkOJ/5e/TF/04DbX9O4oWqiZ0wotxr7lWkKafcqSWtk+cD3V4vU1WXNLBrslaeVqH
+	 738aJohqjzT2f7om+3j/astE52VT3QRpxdlA/i+nUGKeJz6TXFhX2XE6xX8xCEANkWoIK
+	 4UvT1t5Frv6II4U4DP8ec0ZgVTAhVHzlCuU2bJqWxtAOjgr8VYA8yQ9JMbJ1xGt4V2+KD
+	 svrkodLp5/JMgei7x60IC21X1qADeoUklExR9bdwHd3PdzzelcMfZMyNv2IqPrn7epi5t
+	 tG+eP3OXnFgZIBYh/n6C2Qnz/a+CNJa0MoNdRK+WeccuBkmIoW4Lt4CJ3vDgFvu3WEA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969342;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ZP554w0DMWFcoi7qSLByw8fPC+pkmEGozYO8o4zDlvM=;
+	b=erOj/0diZg7zwFe7pWWZZN38DZHuIJvH+G92t1CoHRs10IMQFdIbxR3WpZZV4s73fsmh
+	 Jn1Ao+lm434tDiKIu1fqJmRFq90CMCL8eiR9pv26VXULqD7YF04bcdjmly4XBDhvrjYJw
+	 efnK9NnCwRhH4PZjm4jJmdYPwCvvVEfIHgPoWdGlrvNjsA4Nf5U5Fas5QW3FpMIv9uGil
+	 63ITTMo/zkZJuYmlAbe54thPT4WDb3JZ6mmKbXmCvZbFh/idNXmVmS2RuBsDZ5dXUyoJo
+	 TE1RvWniwk29l/w7KdR4tcj/bYwUX76u2guBCKUVe92VZh5g83nkuuXU3M5cMlAwg+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=XkPxKt6R;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C539E606A31C;
-	Sun, 29 Nov 2026 16:20:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C334A606A31C;
+	Sun, 29 Nov 2026 16:22:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C334A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GVhzrmG+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795969226;
-	b=kwy5EmJl4E+WO6XSkVblIOGJ8iiRLz+P1B9q2aEcIuuGzL9c8I87ss2fWcydf9aUzCPA
-	 CcaTt194u4u5gggjusZcbl0INMYFM93WZ0C2c6nCuW2CLHAAO2biDBf3UPNf6jwdZrrZC
-	 TmptkXnPEZj3sBCvJaJk1RQc+l7D+j+KblwTucxrCrCAU9FX1F4CrFWxu4+BmO5c3eHnb
-	 D3ovCsYskyM1TAg0qoN1p7LlqaFHzRGZ2zRek7UIzMRdG/KYvPd/JWhibLc60KDPE9Ibc
-	 vfXVNvAEiJV6N1jDH431Xl4U1aNj6dFzimg++ENAQOvWIMvN8b+0lFARgbGz0SbrBYw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795969226;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=HyijHNgbwZ1SE/9FZShInCsE/e3oo0Np21IqXkKIWZk=;
-	b=J1+ULCisGrnV44SKmfZRDqqP4mkWrNpC9Y80WUV8LB2z0M/HueeF4e4VzNszx0TMNOwA
-	 lGH0BqmmRfXOp5T+w6TGVgkr+ubpopMyjWS1uGag0n0AulmP2BxLxuIY8QiCZGnpNcKKT
-	 tJ8HlEs4ogsmg4azBYKRrFUzV1SivQIcejBxF8dBhd1JueTfYsbDko7248E1hO/KA3m+H
-	 N3el0BPTjtxZ5MEENVrWA7CRLIF0FuHNzS02enDsMtMbrGxsB4cdSxqqwxgcCJeetq97s
-	 RgWsieHUs26sjhipjkKeYhOvkDW3ZJZs/HJaeEKyxryKDrErg+m6PWyskZ9MUpxR4yA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ADDA01F00896;
-	Sun, 29 Nov 2026 16:20:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795969226;
-	bh=HyijHNgbwZ1SE/9FZShInCsE/e3oo0Np21IqXkKIWZk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=GVhzrmG+ddzc60/8zBfHuCLM3fptLF7GfJyfnbS4aMr/5yHlxS75U91GBPs39pTnE
-	 Zn12qEA8DLB6ZtPBC1vrj0JslqlexrHoOplRVaUfZ1hm7GYAlLXDbdrnUW3A98Jlto
-	 cioSOCo7IANvO9yIdH29Cm1q0iHOkgipa5yFmq51GXOgfByvZfbNusZzC2WeHlbKQN
-	 CZ4goAdOdxcDFj7AoYpvWT8HkxVxb1wldNndAr7eLpbyk2kP5v9AW6MSVBNzc4cuoa
-	 3O+0CLi+FDzJ8ysfZbgt7LIR17oIxn7QAWptyVOzpmXT5/B0RqahFC7HCv1zLg8Jew
-	 nXsz/3Bc73soQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0D5204E50F;
-	Sun, 29 Nov 2026 16:20:25 +0000 (UTC)
-From: Joas Antonio dos Santos via B4 Relay <devnull+joasantonio108.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 16:20:25 +0000
-Subject: [PATCH v2] SUNRPC: serialize pipedir removal on the
- rpc_client_register() error path
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=XkPxKt6R
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=From:Cc:To:Date:Message-ID;
+	bh=ZP554w0DMWFcoi7qSLByw8fPC+pkmEGozYO8o4zDlvM=; b=XkPxKt6RrX9++MULSgHagdh3QA
+	Q4ZSeyWSxrr2lYYJdT9sp8solVR9eZCNsEmViItUaFffRJsB6Z3klQkHBPY8YVHP3aSfXUmgfRJba
+	//lVtAgY6eyJ6a2d5OuKb3RtnSmaJSmMKBJAJG/s3PgH0jIvo3SxIY1nfRJvncpi3EMvtXDbvbNxk
+	SyR6bhvtdJaMirumqmQ28dJjBc8pegX+52DLph5ZvyS7XniuxqnWimLIaZkkYMmw+Ba7FWtVvpGUd
+	vdJMYblD0SdSinPWwHR8MYYJszCw5WNoKCPGzCIXZgQDg43yfUzuzpuP1AFO3O+69cjvtPXHJ9pkd
+	4VptWLcsvwy668zdJXNCg5jKcoyrwNVPH2aEUdxlfwzzuMOJgXJu2SGlflDQIR00YOsFd9aB1Rq5s
+	lnO9LKTH9+a9LYGa8XeQb/MNaXL7+iXv2f6YpfXQ4+F0kY7NdEz+4bs7AWcVHoSJSx2hOciD4hkh7
+	wz3KnL6dVDS6nVFNv7he13hz;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xXhfP-00000001t5p-25l2;
+	Sun, 29 Nov 2026 16:22:19 +0000
+Message-ID: <9922875e-da86-4a54-9d5a-55f996526feb@samba.org>
+Date: Sun, 29 Nov 2026 17:22:19 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,126 +59,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-sunrpc-err-auth-v2-v2-1-7749f7c18ef0@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAMhQDGsC/x3MMQqAMAxA0atIZgM2iKJXEYdqo2apktoiFO9uc
- XzD/xkCq3CAscqgnCTI6QuormA9rN8ZxRUDNdQZQwOG6PVakVXRxvvARNhtzpJzpqV+gRJeyps
- 8/3Sa3/cDoErIDGQAAAA=
-To: Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, 
- joasantonio108@gmail.com
-Cc: Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, 
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, 
- linux-nfs@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, 
- syzbot+2e3c70a51d4ac0f6bdd9@syzkaller.appspotmail.com, 
- stable@vger.kernel.org
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795969224; l=3602;
- i=joasantonio108@gmail.com; s=20261031; h=from:subject:message-id;
- bh=kU3n++SprzMhrKY1yTOEoMlGf1yVRr5JKIHFCEXe4rA=;
- b=kwq7zLrSCzV5p1Zqcv6GFvt9yaXY7QJW9Pbu8sPrnsb+zcEMLGr29b8qAr7VWDlfsQ06Mfqcl
- c0NkOpgEQCKAFrtG7KWA9PIyuSEA7/Ec24vzArz57VHTRNs5oHMmqYi
-X-Developer-Key: i=joasantonio108@gmail.com; a=ed25519;
- pk=ZxAznJT/FcPPdzLrDDFJQm4LLjjHVGBBqDSG3TXS23w=
-X-Endpoint-Received: by B4 Relay for joasantonio108@gmail.com/20261031 with
- auth_id=1371
-X-Original-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
-Reply-To: joasantonio108@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/16] smb: smbdirect: urgent fixes for teardown races,
+ sends and MR invalidation
+To: Paulo Alcantara <pc@manguebit.org>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+ Shyam Prasad N <sprasad@microsoft.com>, Tom Talpey <tom@talpey.com>,
+ Bharath SM <bharathsm@microsoft.com>, linux-cifs@vger.kernel.org,
+ samba-technical@lists.samba.org, stable@vger.kernel.org
+References: <cover.1795891083.git.metze@samba.org>
+ <dfdfec72333bab5b299b082f9bfdb4ea@manguebit.org>
+Content-Language: en-US
+From: Stefan Metzmacher <metze@samba.org>
+In-Reply-To: <dfdfec72333bab5b299b082f9bfdb4ea@manguebit.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+Am 29.11.26 um 17:03 schrieb Paulo Alcantara:
+> Stefan Metzmacher <metze@samba.org> writes:
+> 
+>> Hi Namjae, hi Paulo,
+>>
+>> these are fixes for fs/smb/smbdirect:
+>>
+>>    - Don't register MRs or post sends on a connection that is being
+>>      torn down concurrently (NULL pointer dereferences of mr->mr and
+>>      sc->ib.qp, reported by Sashiko).
+>>
+>>    - Handle errors of smbdirect_iter_to_sgt(), an incomplete sg table
+>>      was registered before.
+>>
+>>    - A send credit leaked if the wait for a recv credit to grant
+>>      failed, so all following sends waited until the connection was
+>>      torn down.
+>>
+>>    - After an error in the middle of a PDU, the fragments built so far
+>>      were still posted, so the peer appended the next PDU to the
+>>      incomplete one. Now the connection is torn down instead, also
+>>      for smbd_send() of the client.
+>>
+>>    - If the peer didn't invalidate a remotely invalidated MR, e.g.
+>>      because of an error in the server, the client also skipped the
+>>      local invalidation, so the peer kept access to the memory.
+>>      smbdirect now tracks the remote invalidations itself.
+>>
+>>    - The LOCAL_INV of an MR reused the cqe of the REG_MR and
+>>      overwrote its done handler, so a not yet polled REG_MR completion
+>>      finished the invalidation too early and the MR went back to the
+>>      ready list while the LOCAL_INV was still outstanding. Now the
+>>      LOCAL_INV has its own cqe.
+>>
+>>    - INIT_[DELAYED_]WORK() in the connect and accept code reset the
+>>      disable count of the work items, so a disable from a concurrent
+>>      teardown was lost and e.g. the idle timer could be queued again
+>>      after the socket was freed. Now the teardown sets first_error
+>>      and disables the work items under a new lock and they are only
+>>      activated under that lock while first_error is still 0.
+>>
+>>    - SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() warned about a status
+>>      changed by a concurrent teardown, e.g. when the waiter of a
+>>      connect was interrupted by a signal (reported by syzbot).
+>>
+>>    - An IB_WR_REG_MR or IB_WR_LOCAL_INV posted after a status check
+>>      that raced with smbdirect_socket_destroy() could miss the drain
+>>      of the QP, its completion then used the mr after it was detached
+>>      from the socket (reported by Sashiko).
+>>
+>>    - The error paths of smbdirect_connection_send_single_iter() gave
+>>      back credits without waking up the waiters and didn't give back
+>>      the receive credits granted in the message that wasn't sent
+>>      (reported by Sashiko).
+>>
+>>    - The connect and accept code checked the status and then set the
+>>      status of the next step, a concurrent teardown in between was
+>>      overwritten, so rdma_disconnect() could be skipped and
+>>      rdma_accept() was called for a socket being torn down. A listener
+>>      being torn down could still accept new connections (reported by
+>>      Sashiko).
+>>
+>>    - The DMA address of the first page was used as iova of our MRs and
+>>      sent to the peer as offset of the buffer descriptor, without an
+>>      IOMMU these are physical addresses. Now only the offset within
+>>      the first page is kept in the low 24 bits, the bits above up to
+>>      bit 55 are random and the top byte stays 0. This also avoids irdma
+>>      rejecting an MR ending exactly at 2^64 (IRDMA_AE_AMP_TO_WRAP),
+>>      which happens with an IOMMU allocating the first 64-bit IOVA
+>>      range at the very top.
+> 
+> Looks good:
+> 
+> Reviewed-by: Paulo Alcantara <pc@manguebit.org>
 
-When rpcauth_create() fails, rpc_client_register() only holds
-sn->pipefs_sb_lock for the pipedir removal if rpc_get_sb_net() finds a
-pipefs superblock.  If it does not, the client is taken off
-sn->all_clients and its directory is removed with no lock held, and a
-pipefs mount in that window gives the client a new directory that is
-then removed while a concurrent umount drops the same dentries.
+Thanks! It seems there are more things sashiko found, I'll post a v4
+later.
 
-syzbot hit this racing rpc_pipefs mount/umount with NFSv4 mounts:
-
-  WARNING: fs/dcache.c:1063 at d_make_discardable+0x28e/0x2f0
-   __simple_recursive_removal+0x276/0x5c0 fs/libfs.c:625
-   rpc_remove_client_dir+0xf0/0x140 net/sunrpc/rpc_pipe.c:898
-   rpc_client_register+0x605/0x6f0 net/sunrpc/clnt.c:333
-   rpc_new_client+0x977/0x1300 net/sunrpc/clnt.c:437
-
-Take pipefs_sb_lock unconditionally around rpc_unregister_client() and
-__rpc_clnt_remove_pipedir(), so no mount or umount notification can run
-between the two.
-
-Fixes: eeee245268c9 ("SUNRPC: Fix a deadlock in rpc_client_register()")
-Reported-by: syzbot+2e3c70a51d4ac0f6bdd9@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=2e3c70a51d4ac0f6bdd9
-Cc: stable@vger.kernel.org
-Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
----
-Tested on Linus' master 4f069ab1ec24 (arm64, QEMU, generic KASAN,
-PROVE_LOCKING, NFSv4 without RPCSEC_GSS_KRB5) with the syzbot C
-reproducer.  The window is narrow, so a test-only msleep(20) was added
-on the err_auth path to widen it (after rpc_get_sb_net() returns NULL
-in the unpatched code; before the lock and between the two calls with
-this patch):
-
-  unpatched + delay:  2 of 2 boots hit d_make_discardable / fast_dput
-                      WARNINGs (9 and 12)
-  patched + delay:    3 of 3 boots (9 runs) clean
-  patched, no delay:  2 of 2 boots (6 runs) clean
-
-No lockdep report.  net/sunrpc/clnt.o builds cleanly with W=1.
----
-Changes in v2:
-- Hold pipefs_sb_lock across rpc_unregister_client() as well, instead of
-  unregistering first and locking afterwards.  v1 left a window where a
-  umount no longer found the client and its directory was never removed
-  (Trond Myklebust).
-- Link to v1: https://lore.kernel.org/r/179327818020.63233.759139320736692367@gmail.com
----
- net/sunrpc/clnt.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
-index 2f076b4bfd54..98fe954944b4 100644
---- a/net/sunrpc/clnt.c
-+++ b/net/sunrpc/clnt.c
-@@ -303,6 +303,7 @@ static int rpc_client_register(struct rpc_clnt *clnt,
- 	};
- 	struct rpc_auth *auth;
- 	struct net *net = rpc_net_ns(clnt);
-+	struct sunrpc_net *sn = net_generic(net, sunrpc_net_id);
- 	struct super_block *pipefs_sb;
- 	int err;
- 
-@@ -328,12 +329,20 @@ static int rpc_client_register(struct rpc_clnt *clnt,
- 	}
- 	return 0;
- err_auth:
--	pipefs_sb = rpc_get_sb_net(net);
-+	/*
-+	 * Hold pipefs_sb_lock across both steps, whether or not pipefs is
-+	 * mounted, so that no mount or umount notification can run between
-+	 * taking the client off the list and removing its directory.
-+	 */
-+	mutex_lock(&sn->pipefs_sb_lock);
- 	rpc_unregister_client(clnt);
- 	__rpc_clnt_remove_pipedir(clnt);
-+	mutex_unlock(&sn->pipefs_sb_lock);
-+	goto out_destroy;
- out:
- 	if (pipefs_sb)
- 		rpc_put_sb_net(net);
-+out_destroy:
- 	rpc_sysfs_client_destroy(clnt);
- 	rpc_clnt_debugfs_unregister(clnt);
- 	return err;
-
----
-base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
-change-id: 20261129-sunrpc-err-auth-v2-6fda2dd1427b
-
-Best regards,
--- 
-Joas Antonio dos Santos <joasantonio108@gmail.com>
-
-
+metze
