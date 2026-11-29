@@ -1,58 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795914387;
-	b=D5NqLbdc+MTOJUQ0YR3FzMkD7xoEFWZyKyFdL/3LOculv/oiJYajTPBJnJfGKA3sCdC0
-	 7zzc9+Xk4COb9KnUU+gbWNfZItiGakSDde2cCKMNY8nifb3uzrqS4wPgaSzpaGm26y5Sg
-	 CfOzQr6Ul0uPlnaJdzcvfBRPl/uNtib6hPyWBkjldBbugObuYXICmarDcCSmzKVc6jUUl
-	 ppY8oMP8hFNrKppWf/9xh4v1hEVmBMLHbzaJDtLWg8dKU0g77uWbey6eOvYdF2zxUkHja
-	 Onh/923YB8fcIbS7OEDOpcgxdQRETM15NYMTRHpC2Iy4JpUyBzAj+ACJC8xxP+M1FPw==
+	t=1795915084;
+	b=feYaBhqrBgfmOsk42S8qRRbrFfqZSAJtJ/PdkmS5nR7TtGJB09TXCzaChEUBMPtNSmGk
+	 5nBH0SZmHOwJLEIa3tLBeytUX4bfwvtdmY90pEzddehPOOpnjBDb0j+NcoPmoC6o/EVky
+	 M6wt6IN/2sAkofXRqbqJnDXZohMCwLnssI40feen7xdCQWOTdKD2PeiFb0TpaekqrxQiU
+	 ujeVb6bfQAvQilV/J8QYYwjGpBFeTmU0T4nK3FJGPoIkyTHb0TOanxzM1qsgIaV15Wre4
+	 ZrbzPBizVRt9B3WDOzzNGljEmUsLK+BF16391mPRMC+CBXnmc9+qpK63I9CLjOIv+Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795914387;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=x/SeFsgpbC9/Be88RHIOUINQ7Y9ndsxgr8UepO8s4VA=;
-	b=uQqBHbRR2/68TVs38RvWzgV9fPutKwaQF6KWF6S5ZZkkWqK2fFZAULJql+7V2+Hsa9+S
-	 H7FNsF6K0dj2udP6gKWwXmt1eBuOiKlfYTMf2c9q57kcmCVM9FLfngiIiqq/AGPpROgM2
-	 Vwo7Qt6SGU3jFIESIcaf/OLyp8lGo1Yos8gk/XaN4cOqu3aRYz/5y3SGamOI3DhQEDyyY
-	 mQKXnoNu4Be9IUCKu1RDQd7IPcMCkeOiTTTD2DhQmm4x5wlAg8WuzdAPZDwYwmk6B6l6S
-	 KsMAQekmt0d8H3+Q7qICTq5xbvB/iHc1RoyqdjfcT4uRaYMd7rPxFL5keaHtbkw6vvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795915084;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=tl4kIay33mipDRaM61u+EywfGNCnygE2i6xUjT3lGA0=;
+	b=hDI4wF7GezRchGZwWN3DkyX5pi9YdRfFesLMA6byfjhkuze325exK9CnqYF47zPKuzry
+	 yGwWaUuYAFRQIFoyT5801DT8WS7HQgpbQX2FyVrMdLs8xfqygAhLqQBvr/3DhOP95EQyc
+	 G6nEhFt/Amil5Iua6ECbDemSiqMR3KPiFLBYkhz2o+eEj3B5VtBXvWbVtpetnEDYg5KUG
+	 N9XNXd3zcO+Ncrn7yhk07ShUMApMQIlFJ72TzW6scZkwGzDpVOHRpSKf6oqkUFP44S9NG
+	 bp3b2iuPhicrNdsJkOT5sL+9YEWtntit/i/Z7uFJpWmxVPbUCacwOP67cheGsqoIIwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ooPGmxBn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhWbmxw5;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BA0606A31C;
-	Sun, 29 Nov 2026 01:06:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B42E2606A323
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 01:18:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B42E2606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ooPGmxBn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 893B51F000C1;
-	Sun, 29 Nov 2026 01:06:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795914387;
-	bh=x/SeFsgpbC9/Be88RHIOUINQ7Y9ndsxgr8UepO8s4VA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ooPGmxBnCplRhcnDLXZs5Co6nwmB9aC+b0U+w/J9TUInSuE34rbudeoiZkgp+hl0k
-	 lPs9bMJODiQDcoi7gjjofgAA6dZlUKpm8Hp+U+RIbOjbqUXh0kmsVYZin5xSdbswhJ
-	 72dViA7jRrddmhevdfvPa97x+Vswfq+xuBqdbIRsxbDn3xmY4CWDvn/f+t9fKbX0XS
-	 GMvK/0liZyu4OnFjmP2fEJE+cmeh6oTDcL7WS1JEYHSDDNjsdQBEimLbQToF+Ar6lJ
-	 eWe1BSNoTl9tGj4zFCHcNzR5anhZUILCLrPQoJtBo3B4xp8KaTNkLrKJEnnPqesf+m
-	 D50jwcioQ7AJA==
-Message-ID: <7efff03de5428b1f203e1d5d44aafcba547cfed9.camel@kernel.org>
-Subject: Re: [PATCH v2] NFS: defer access-cache entry and group_info free
- past RCU
-From: Trond Myklebust <trondmy@kernel.org>
-To: Cheng Yongkang <teel4res@gmail.com>, Anna Schumaker <anna@kernel.org>
-Cc: linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhWbmxw5
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so36335725e9.2
+        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 17:18:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795915082; x=1796519882; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tl4kIay33mipDRaM61u+EywfGNCnygE2i6xUjT3lGA0=;
+        b=NhWbmxw5iyHTJAQ9BwePbHyBLWawr3hneYR97PJCL1gEZnhSlwFZpLHs27HWCHtbvc
+         xeoLkqG7m/ZxZEsXDgWvdyXe8QnQhM/XnY+aes5stsj9Kxl7tQFEdg3siqQlZsKiII8s
+         c9zyjNnkr7t4bQZUjMTxWIdzHAfMBeo1n072hsXqHErVQrNjM9wl/vMbXkLE3CV3Ep2f
+         ztZDLqLitXt/kBhHkq8E4rynjSkLML87QeuHBGbvA3e1+SgW67D9dzUbjI/ceiO2u8IH
+         vRflaL/MZnTZcsO2TzaeugxB+kRgM0XzrZfuDlvwsnsW72U5qqnz6nB/GRnxk4wO8QZE
+         vkJQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795915082; x=1796519882;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tl4kIay33mipDRaM61u+EywfGNCnygE2i6xUjT3lGA0=;
+        b=JRRQ7JX+BRI4ijGTaAYaFQWmyMKdQZxKs0OQ6aQoThIX/+3fs0LglnLV1QjTaoIeHU
+         FQo8btMRqk+MazMbnNEitnCa9QDNIw5wnBGlqlWqL2BbQOJBKK8GjYTwljwrpfnL1+/9
+         ye1Hk2m94idT0adCXptcVT4H8QUS7/dAnXahS6fb5yK6hQ0QgAhVT3rIyruYFQW3i7mz
+         GM4MeJ+OSh7TT0Dgw6mAdCeSz2GpkzI9K5ol9TAvjLG4RiWtSt28jjNWQOho3LdtStby
+         Mpcyg6bo1pqAB5QNibG7BCTAPtfY6C4fbWDVddeKSyER+yOdw41yDstomgU/EGejtd34
+         SSTg==
+X-Forwarded-Encrypted: i=1; AL+hErEUHjoUpNoOO5RDbENz0f9XCQpgmDaN6+ocjpJhDW6kI7kyRweD6QvUP1L0/EN+vElyio4h1WA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/eKiHoRcBn/ad0RZ0pFEfAyvQ98gbq+GmQitmy3r4ge5BpcAx5
+	UkpAcqA0g18qGpIBM+ZkZI6bKsGDBPb80ekGzPrsstwhi0u6/DkC3AYE
+X-Gm-Gg: AZFdTZfeMYLgklRJyNZhLVhxWRywhNVolZms/RsyHGb0YnMHzSzpEfspRVm7J5VuLPM
+	N43gzCvZeVVOkDIpEmlkEB4jRch8ZC1VhvLXDoAZO0XIWp0HgNkvEkH9JL29IB/vQLcx9SU4Tc8
+	k5FaGNlKIG5W47lk6E650sAGgmyeCJRzOsmawCNqKYY1QFSZ3WOQloyUWhXfqEpCvoGIl7l9rDt
+	FdX04c1XHm3uOp7924w04fztwq70+OqVOakBI+jt3/VQmyb3wLvUF1xNNJJiMXipbn3l7lWR2+1
+	ATeWuZXlXJYi6k0/YLiteUGjQAczi0FMkLaLbPvRteiqk1MAHvGC6w4Sfd84IvN4U+Z0pj44j4d
+	D/7Lt05UI9OxuzhRBCMB7WWvRjBENWjAJodhhTievm7922c2L7wADiqpSnWkOSDuOiWUFIki+pg
+	Aprgc0rKVg6YAj2cEY/D4SVd2bYKiah8GYMmo7BJMdH282PkaYWbChoWBdBrNmzUrVWQntGCcgI
+	tX4uI98JS2PwsU0Vh3Ezle7FOVhvg14Lq3F02QJHeNFJcLk3CBqYDw/dexXml1GAigr+4IkcGeT
+	7+xvF34Kv6a2hXpktu3a5vTEJWADG2hIGACXQOEuiBQnaSMyILmE9oET5BWCFhROVXWeCj0widd
+	5
+X-Received: by 2002:a05:600c:468c:b0:4bb:6d61:af7c with SMTP id 5b1f17b1804b1-4bb88944bf5mr572834705e9.35.1795915081911;
+        Sat, 28 Nov 2026 17:18:01 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1125159865e9.11.2026.11.28.17.17.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 17:18:00 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Vladimir Bely <vlwwwwww@gmail.com>,
 	stable@vger.kernel.org
-Date: Sat, 28 Nov 2026 20:06:25 -0500
-In-Reply-To: <20261026105230.1150218-1-teel4res@gmail.com>
-References: <20261026105230.1150218-1-teel4res@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+Subject: [PATCH v2] drm/msm/gem: defer shared GPU VM teardown until last VMA user
+Date: Sun, 29 Nov 2026 04:17:58 +0300
+Message-ID: <20261129011759.1025516-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261129000944.986285-1-vlwwwwww@gmail.com>
+References: <20261129000944.986285-1-vlwwwwww@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,109 +110,137 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, 2026-10-26 at 03:52 -0700, Cheng Yongkang wrote:
-> nfs_access_free_entry() drops the group_info reference synchronously
-> while the nfs_access_entry itself is only freed after an RCU grace
-> period.=C2=A0 The lockless lookup path (nfs_access_get_cached_rcu() ->
-> access_cmp()) can still be walking group_info->ngroups/gid[] after
-> the
-> entry was replaced and unlinked, so put_group_info() can reach
-> groups_free() -> kvfree() under a reader and free the array it is
-> reading: a slab-use-after-free read.
->=20
-> put_group_info() may end in kvfree(), so it cannot run from a plain
-> RCU
-> callback.=C2=A0 Defer both the group_info reference drop and the entry
-> free
-> to process context after a grace period with queue_rcu_work() on
-> nfsiod_workqueue.=C2=A0 The entry accounting (nfs_access_nr_entries) and
-> all
-> call-site locking are unchanged; the work only drops the reference
-> and
-> frees the entry.
->=20
-> On a 7.3 KASAN kernel, the following workload triggers the report: a
-> userspace NFSv3 server plus eight readers doing faccessat() with 2048
-> supplementary gids, and serialized credential replacements that
-> detach
-> the previous killer's group_info reference.
->=20
-> =C2=A0BUG: KASAN: use-after-free in nfs_access_get_cached+0xb8f/0xf80
-> =C2=A0Read of size 4 at addr ... by task poc/9552
-> =C2=A0Call Trace:
-> =C2=A0 nfs_access_get_cached
-> =C2=A0 nfs_do_access
-> =C2=A0 nfs_permission
-> =C2=A0 inode_permission
-> =C2=A0 do_faccessat
-> =C2=A0Page last allocated by task ...:
-> =C2=A0 __kvmalloc_node_noprof
-> =C2=A0 __se_sys_setgroups
-> =C2=A0Page last freed by task ...:
-> =C2=A0 nfs_access_free_entry
-> =C2=A0 nfs_access_add_cache
-> =C2=A0 nfs_do_access
->=20
-> The trigger needs CAP_SETGID in the guest for the setgroups-based
-> credential churn; the faulty read path is the ordinary access(2) /
-> faccessat(2) path used by any NFS user.
->=20
-> Link:
-> https://lore.kernel.org/all/20261025180329.349613-1-teel4res@gmail.com/
-> Fixes: 6238aec83f3f ("NFS: don't store 'struct cred *' in struct
-> nfs_access_entry")
-> Cc: stable@vger.kernel.org
-> Assisted-by: LLM
-> Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
-> ---
-> v2: add Link, Fixes and stable tags, and remove local validation
-> details from the
-> commit message.
->=20
-> =C2=A0fs/nfs/dir.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 21 +++++++++++++++++----
-> =C2=A0include/linux/nfs_fs.h |=C2=A0 3 ++-
-> =C2=A02 files changed, 19 insertions(+), 5 deletions(-)
->=20
-> diff --git a/fs/nfs/dir.c b/fs/nfs/dir.c
-> --- a/fs/nfs/dir.c
-> +++ b/fs/nfs/dir.c
-> @@ -2898,10 +2898,25 @@
-> =C2=A0module_param(nfs_access_max_cachesize, ulong, 0644);
-> =C2=A0MODULE_PARM_DESC(nfs_access_max_cachesize, "NFS access maximum tota=
-l
-> cache length");
->=20
-> -static void nfs_access_free_entry(struct nfs_access_entry *entry)
-> +static void nfs_access_free_entry_work(struct work_struct *work)
-> =C2=A0{
-> +=09struct nfs_access_entry *entry =3D
-> +=09=09container_of(to_rcu_work(work), struct
-> nfs_access_entry, rcu_work);
-> +
-> =C2=A0=09put_group_info(entry->group_info);
-> -=09kfree_rcu(entry, rcu_head);
-> +=09kfree(entry);
-> +}
-> +
-> +static void nfs_access_free_entry(struct nfs_access_entry *entry)
-> +{
-> +=09/*
-> +=09 * The entry can still be reached by RCU readers that
-> dereference
-> +=09 * its group_info in access_cmp().=C2=A0 Drop the group_info
-> reference
-> +=09 * only after a grace period, in process context because
-> +=09 * put_group_info() may end in kvfree().
-> +=09 */
-> +=09INIT_RCU_WORK(&entry->rcu_work, nfs_access_free_entry_work);
-> +=09queue_rcu_work(nfsiod_workqueue, &entry->rcu_work);
+On GPUs without per-process pagetables (a2xx-a5xx), every context shares
+priv->gpu->vm.  When a buffer is shared between two processes (for example,
+an app and a compositor via dma-buf), closing the handle in one process
+calls msm_gem_close() -> put_iova_spaces(obj, ctx->vm, ...), which tears
+down the single shared GPU VMA while the other process is still rendering
+with it.  On Adreno 306 (MSM8916), this triggers continuous GPU IOMMU
+faults and display corruption.
 
-Why is this a workqueue job and not just an RCU callback?
+Skip the per-handle teardown in msm_gem_close() when ctx->vm is the shared
+priv->gpu->vm, and instead tear down that mapping in msm_gem_vma_put() once
+vma_ref drops to zero — matching how the shared priv->kms->vm is already
+handled.  Check has_vma() before waiting on fences or locking priv->gpu->vm
+so GPUs with per-process pagetables pay no extra cost.
 
+After waiting unlocked for fences, re-check both vma_ref and fence
+signaling under msm_gem_lock_vm_and_obj() before calling put_iova_spaces()
+so a concurrent msm_gem_vma_get() (or a get/submit/put cycle) cannot race
+with teardown.  Also re-check vma_ref under the lock for priv->kms->vm.
 
---=20
-Trond Myklebust
-Linux NFS client maintainer, Hammerspace
-trondmy@kernel.org, trond.myklebust@hammerspace.com
+Fixes: 111fdd2198e6 ("drm/msm: Add drm_gpuvm support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+---
+Changes in v2:
+- Re-check vma_ref after the unlocked dma_resv_wait_timeout() and again
+  under msm_gem_lock_vm_and_obj() for both priv->gpu->vm and priv->kms->vm
+  to close the TOCTOU race with concurrent msm_gem_vma_get() (reported by
+  Sashiko AI review).
+- Re-check dma_resv_test_signaled() under the lock and loop if a new fence
+  was added during an ABA vma_get/submit/vma_put cycle.
+
+ drivers/gpu/drm/msm/msm_gem.c | 60 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 59 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
+index 6ee0e7d14..191089304 100644
+--- a/drivers/gpu/drm/msm/msm_gem.c
++++ b/drivers/gpu/drm/msm/msm_gem.c
+@@ -53,8 +53,23 @@ static int msm_gem_open(struct drm_gem_object *obj, struct drm_file *file)
+ static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm *vm,
+ 			    bool close, const char *reason);
+ 
++static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
++{
++	struct drm_gpuvm_bo *vm_bo;
++
++	guard(gem_lock)(obj);
++
++	drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
++		if (vm_bo->vm == vm)
++			return true;
++	}
++
++	return false;
++}
++
+ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
+ {
++	struct msm_drm_private *priv = obj->dev->dev_private;
+ 	struct msm_context *ctx = file->driver_priv;
+ 	struct drm_exec exec;
+ 
+@@ -69,6 +84,15 @@ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
+ 	if (!ctx->vm)
+ 		return;
+ 
++	/*
++	 * Without per-process pagetables, all contexts share priv->gpu->vm,
++	 * so tearing down the VMA on handle close would break other users of
++	 * an imported/shared buffer.  Leave it to msm_gem_vma_put() once the
++	 * last user is gone.
++	 */
++	if (priv->gpu && ctx->vm == priv->gpu->vm)
++		return;
++
+ 	/*
+ 	 * VM_BIND does not depend on implicit teardown of VMAs on handle
+ 	 * close, but instead on implicit teardown of the VM when the device
+@@ -105,6 +129,39 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
+ 	if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
+ 		return;
+ 
++	/*
++	 * Without per-process pagetables, every context maps the object in
++	 * the shared global GPU VM, see msm_gem_close().  Drop that mapping,
++	 * and the reference it holds on the object, once the last user is
++	 * gone.  Check has_vma() first so GPUs with per-process pagetables
++	 * don't wait on fences or lock the global GPU VM.
++	 */
++	if (priv->gpu && priv->gpu->vm && has_vma(obj, priv->gpu->vm)) {
++		struct drm_exec exec;
++
++		for (;;) {
++			dma_resv_wait_timeout(obj->resv,
++					      DMA_RESV_USAGE_BOOKKEEP, false,
++					      MAX_SCHEDULE_TIMEOUT);
++			if (atomic_read(&to_msm_bo(obj)->vma_ref))
++				return;
++
++			msm_gem_lock_vm_and_obj(&exec, obj, priv->gpu->vm);
++			if (atomic_read(&to_msm_bo(obj)->vma_ref)) {
++				drm_exec_fini(&exec);
++				return;
++			}
++			if (dma_resv_test_signaled(obj->resv,
++						   DMA_RESV_USAGE_BOOKKEEP)) {
++				put_iova_spaces(obj, priv->gpu->vm, true,
++						"vma_put");
++				drm_exec_fini(&exec);
++				break;
++			}
++			drm_exec_fini(&exec);
++		}
++	}
++
+ 	if (!priv->kms)
+ 		return;
+ 
+@@ -112,7 +169,8 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
+ 	struct drm_exec exec;
+ 
+ 	msm_gem_lock_vm_and_obj(&exec, obj, priv->kms->vm);
+-	put_iova_spaces(obj, priv->kms->vm, true, "vma_put");
++	if (!atomic_read(&to_msm_bo(obj)->vma_ref))
++		put_iova_spaces(obj, priv->kms->vm, true, "vma_put");
+ 	drm_exec_fini(&exec);     /* drop locks */
+ #endif
+ }
+-- 
+2.43.0
+
