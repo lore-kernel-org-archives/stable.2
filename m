@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795944038;
-	b=pICltD5g74zwjYXezTcOWfuylhX/moDxYUAYGvK2ChsKujEt47SDGsL4zemHBVqPsajj
-	 R7gho7Sc4VQ/SWpYKB2lwdIxHfEMmNbpj1/krtBbS9PpMtooc14PvJeAkNfZUPNq9aZM3
-	 t3sfl/HMSz+WZuBplDNhE1+dWRX5xCasFo44y2MNa5hgrKMthsf2jB2oAXIz6HhvL2JO0
-	 AQgG2J23ipuYzAwFoNN4a7jWg13RF4TjtaSdVOlKJROQYUjT9ntnNU9DE/q2+Ijx67H9M
-	 /KJcYoyUXmyf/cjUirfQCze67Rv4kJ9F5X8WsSE1dktyfChFyfoIkgG9RodoMGubw0A==
+	t=1795945364;
+	b=1qTblaueMiEBXF9jpEK6jYW95cJTIHBM6Gnu8T/t229tng7p9p5jyJFuMw3ZPonyofKn
+	 Uy+0Dqi//jU8BelDI7U7k0yAooT3lXs1/YTgmApvhQiNnw754aXE/k0qrHBkAEuZmL78i
+	 ejUnbCXs1Jz2fjeZY6C/tW6ge41yL3gTA3mX1g2BDExX0mPQc5HFokcnVtCFcTk6k8hq0
+	 EDrwQ7ZESgNK+aVaNlM7htEKmaDJuvecIRUh0OhAb21FMNibrQmh1E6ofmB2t/wP1fEIZ
+	 wYQE4DVsrV5IYi71sUbdMaSE49Z3eIUufPekUiU+nk6L9085Ru7Lhp6DHJVSecCiXUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795944038;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795945364;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=39iGWRRQqR8yKv0AwomLNItSoTikitqdAru2JhevBow=;
-	b=OGXFDTquaUHPDfNg410qNVV3y501nWYnIlRENrJRQn8+y2ezHO1awBlWMu/ea8lozUKq
-	 h85SSDji4m7g0i7TYVRTYPevgjqbi0SQbiWrxCoXasF/BQ2WtigS76Dn8bS0LwHHSjTHV
-	 SSfCjWA33752zfnjcwJ6slbY5umW2Ag4LtbV8qzLO1GL9z5TTIbHdHmEpKVMoQklQldtQ
-	 Vg9ljPPJn6OktDwKOgZ3/hd+wSuIjE+Nf1UxZY0TSCGaEROeih8xbzl5LD53+GjKLVw5j
-	 m1cu6zI8ivIGG5Ggd+Hff7sHXLxdb9zEEjl/vw10t+vWQfcWJzEUSpvlSpEwAJQ/rDw==
+	bh=Yqyxp4oRleRbo5UxCxCekrbhNQ1uFrJ23ulTFkCK5Jg=;
+	b=Ur3W+NmFP/IgEKMUw+hC1mP0OXrEvm74W8CSx/hVzCnB7nmTdaWY4hfy29Naafs2cwl4
+	 z2CeOKdHxdmXVeldcs7Gwu+Gq2o8a6dXC5mgREm/f/EZNrScBB1vWnhuDHfkqb8ownV8x
+	 lyMpBi6Of+V76BSGtYBYqcoD3miyXsWlmRvxap2oLjHNrDjKmZEFdwaBWc3Um1svr3+pH
+	 3xgS6i6RLJwBhZzcHj7RBxVh8nYjRmOqM44/uJ+EiffUjcYA0Raa6YqpAiBW3UzKM8NWQ
+	 YLNTzn/xDCb6i0Ht2B/V9WFEKOqC+5DWpMYNqqXuy7ybe2zU43Tm7H9XLaTtsyME61w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qMfnx6r5;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 639E1606A68E
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 09:20:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 639E1606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=CWWz8uLI;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44EAB606A31C;
+	Sun, 29 Nov 2026 09:42:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44EAB606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qMfnx6r5
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so5889051f8f.0
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 01:20:37 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=CWWz8uLI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795944036; x=1796548836; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=39iGWRRQqR8yKv0AwomLNItSoTikitqdAru2JhevBow=;
-        b=qMfnx6r5UeufdRFyEASwuUPRG44+sZtUud8dqKlsiCyBMfP34U0pzJdkJu6CQprCNJ
-         1djqfqgGvf+76XtFoP+Opr09iFqBaH8My6lOGThySH+RL0duGSGqVntqeoigJ2XrLwzb
-         8CRYLfcffYpgkfHNth1gWRnHtirQw+dzKZE/onvLltOl5PQeA7W+z1xYiYUZryiiVWoi
-         0TfUZBPd/bqcATcJJ47TeKYDOGo9Kq2rOxrm6y/upIAY8CvmcONJ1ge7cZy50uMz9WOE
-         mWjHltxpSkMJ+C4CU+W1Lz9OtOMUOLvjImx15vw7wDYwwCUYst0Dr8RI0X16YXv+CF6v
-         +/FA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795944036; x=1796548836;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=39iGWRRQqR8yKv0AwomLNItSoTikitqdAru2JhevBow=;
-        b=xGXDHsD8VXqwZFW15Jb/cTLIK5hAwrUkrlI/HptZOPwcRRdBbunIeN9Q/Ap8s2Dr0i
-         nFJMWdpDYUR0rpe0ianS0rY0rZt2p0SZeplwQRa9GV1cqX9Nrf0TYNQUULUJ9kFUlD+x
-         v/xQGpqEynRsBNcgzIHgN8LFMCjuaBrfjIM6eC32d/Xo3Kug00jdGcIhZL4bfMbHqfz+
-         kahe11LxlchO8HUxnWp/AN2r9xEx6PS+UGrukXcMyZyiSuePM83VuqgRTK4Q3Nu8Ni0X
-         CUWIHi/Z8zk/HedxTnDsyhbn6d69nIozufwcPK8FfwZgWZ0ZM9939P29PzT3a5epDc53
-         ZszQ==
-X-Forwarded-Encrypted: i=1; AL+hErH7wN/F7sMhmCOGWjGjliX/3n9ndpFsiIl07zNB1ET/x7/PMN29wHRXvw9fak3mnVxhpV2zjwo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/FCnn+RsDEClrgmd8mxPjArUWQyXP8coIrpoh8cCoKZdM1rrsW
-	BJb6JxL5WHCcJqauVp/RqKbRfb0TypA8CsMgndeoJDKKiCESpHBVMGOh
-X-Gm-Gg: AZFdTZcnSu25+7Z3v2TGXAliXHlfFjlOlbBttvRYx3OwAgR7/2wShPA5OGUJWVwOM94
-	pNjIg8mzLv5SGEG3UlwfRv3A2yZDquPfOwu65SZT2xfuiOEnkceqGz+tR5WNizm7eHQojVp79Kv
-	O29pua46CDdCQg1taaHaOa2MqQvc5tATRPO4OtqbWEhHtDlxBdFzgXOeYNhc3qV9IUHcdTF2brB
-	gTHh+65fUmwlJtck2Q4cIB2T2HzS30/FxWSTJcOIeUFSCUZaiv9khzcBgehqz1XLIa5WESsFFDC
-	eBWa8CToyJBl37XMcUMPRyQ9JlbxWRyjGfMAXMZH4VINhj2Ag99Kw7JawkcT9dC8wdhEqWsUIUZ
-	YDtp5KXZpHMzz2PJvk5fiRec1Ky7ar9CnHrN/6IqVLB4MLpm3DFcpvgUngkly09tZ0yIME+Typm
-	mdp35wQROhbfUzqFasGCReQ1KkHNEote5m+jJ3XzCHJPci4Ygg4MOkEiouSrcdZQFpQuUNlZKbo
-	wJ/ymWGm/TPRgY27hA32qVmAkq+T5yaJ3qa5/hb7Tsq7jdCLpTb5xuWo975qRM7Wo9nil78YO5b
-	Eh/LTg56Mw+6KrKl9WQHcH2q5EWsxbIf/tJd6LTat7EC3N3VlK3s5yfn+LrgqK4nJ6Yd4nrgfb8
-	=
-X-Received: by 2002:a05:6000:41d2:b0:4a7:5eea:fd1a with SMTP id ffacd0b85a97d-4abab4f5a9fmr59034510f8f.1.1795944035576;
-        Sun, 29 Nov 2026 01:20:35 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b205443sm60800423f8f.39.2026.11.29.01.20.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 01:20:34 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=CWWz8uLI7gATsYBONc+RDsZBRGvYFB2QeTk7SYLMbq62/TtkFzVUIzLz97vB3rRcRfraD4pReIf0B
+	 Sex9z4YptmDK5bTq1IRfo48rlZcIV8kyf+1qhhR60DSG00UQt5Rg51V9mi3suWgoe9IQ00tYfml3GD
+	 df40gJzngmBYL/P0=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b0bf38a728-ad27c;
+	Sun, 29 Nov 2026 17:42:34 +0800 (CST)
+X-RM-TRANSID:2ee26b0bf38a728-ad27c
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from FHD-W7400297 (unknown[10.55.1.70])
+	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b0bf387c36-cce06;
+	Sun, 29 Nov 2026 17:42:34 +0800 (CST)
+X-RM-TRANSID:2ee96b0bf387c36-cce06
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+To: achender@kernel.org
+Cc: jgg@ziepe.ca,
+	leon@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	rds-devel@oss.oracle.com,
 	linux-kernel@vger.kernel.org,
-	Vladimir Bely <vlwwwwww@gmail.com>,
+	hdanton@sina.com,
+	syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com,
+	Aibing Chen <chenaibing@cmss.chinamobile.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] ASoC: qcom: q6asm-dai: retry playback queuing on -EAGAIN
-Date: Sun, 29 Nov 2026 12:20:28 +0300
-Message-ID: <20261129092028.239529-3-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261129011802.1025539-1-vlwwwwww@gmail.com>
-References: <20261129011802.1025539-1-vlwwwwww@gmail.com>
+Subject: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
+Date: Sun, 29 Nov 2026 17:42:31 +0800
+Message-ID: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <20261117082145.1737-1-chenaibing@cmss.chinamobile.com>
+References: <20261117082145.1737-1-chenaibing@cmss.chinamobile.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,161 +84,172 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-q6asm_dai_ack() sends one ASM_DATA_CMD_WRITE_V2 APR packet per available
-period in a tight loop.  On SoCs with a small SMD FIFO (such as MSM8916),
-an initial playback write burst or a buffer with many periods can fill the
-FIFO, making rpmsg_trysend() return -EAGAIN.  q6asm_dai_ack() currently
-aborts and propagates -EAGAIN to ALSA, causing userspace writes to fail
-and playback to stall.
+rds_ib_laddr_check_cm() destroys the RDMA CM id it created while
+rds_trans_get_preferred() holds rds_trans_sem for reading.  The bind
+path then takes rds_trans_sem and afterwards handler_mutex in
+rdma_destroy_id(), while the CM callback path takes handler_mutex in
+cma_ib_req_handler() and afterwards rds_trans_sem through
+rds_conn_create().  lockdep reports the resulting cycle.
 
-Move playback period queuing into a helper q6asm_dai_queue_playback()
-called with the PCM stream lock held.  Handle appl_ptr wrap around
-runtime->boundary, guard against appl_ptr moving behind queue_ptr (e.g.
-on SNDRV_PCM_IOCTL_RESET or appl_ptr rollback) by requiring
-avail <= runtime->buffer_size, and stop cleanly on -EAGAIN without
-returning an error.
+Queue the destruction on rds_wq instead, so that rds_trans_sem is
+released before handler_mutex is taken.  The work item is allocated
+before the CM id is created and owns the id until rdma_destroy_id()
+has run; if the allocation fails, the address check fails with
+-ENOMEM rather than falling back to the synchronous destroy, which
+would bring the deadlock back under memory pressure.
 
-Defer playback queuing in q6asm_dai_ack() until snd_pcm_running(substream)
-and queue initial periods in q6asm_dai_trigger() after q6asm_run_nowait()
-succeeds so a pre-start burst cannot exhaust the SMD FIFO and fail
-SNDRV_PCM_TRIGGER_START with -EAGAIN.  Retry any remaining periods in
-event_handler() on ASM_CLIENT_EVENT_CMD_RUN_DONE and under a single
-pcm_stream_lock_irqsave critical section with
-snd_pcm_period_elapsed_under_stream_lock() on
-ASM_CLIENT_EVENT_DATA_WRITE_DONE.
+Deferring the destruction leaves each probe cm_id alive on rds_wq
+until the worker runs.  rds_wq is an ordered single-worker queue
+shared with the rest of RDS, and each pending item holds a
+rdma_id_private, a cma_dev reference and an ephemeral RDMA_PS_TCP
+port, so an unprivileged bind() loop could pin memory, exhaust ports
+needed by other RDMA users (NVMe-oF, iSER, NFS/RDMA) and delay IB
+device removal.  Bound the number of pending probe destroys with an
+atomic counter: rds_ib_laddr_check_cm() returns -EAGAIN once
+RDS_IB_MAX_PROBE_PENDING (64) destroys are queued, and the counter is
+released on every error path and in the worker.
 
-Fixes: e386c2cf3df2 ("ASoC: qcom: q6asm-dai: schedule all available frames to avoid dsp under-runs")
+rds_ib_exit() flushes rds_wq after rds_trans_unregister() so that no
+queued destroy runs after the module text is gone.
+
+Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
+Suggested-by: Hillf Danton <hdanton@sina.com>
+Suggested-by: Jason Gunthorpe <jgg@ziepe.ca>
+Suggested-by: Allison Henderson <achender@kernel.org>
+Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
 Cc: stable@vger.kernel.org
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
 ---
-Changes in v3:
-- Only queue in q6asm_dai_ack() when snd_pcm_running(substream), queue
-  initial playback periods in q6asm_dai_trigger() after q6asm_run_nowait()
-  succeeds, and retry on ASM_CLIENT_EVENT_CMD_RUN_DONE so a full SMD FIFO
-  cannot fail SNDRV_PCM_TRIGGER_START with -EAGAIN (reported by Sashiko AI).
-- Use snd_pcm_period_elapsed_under_stream_lock() inside the same
-  pcm_stream_lock_irqsave guard in event_handler().
-- Fix the Fixes: trailer subject.
+v4:
+- bound the number of pending probe destroys with an atomic counter
+  (cap 64, -EAGAIN above it); the deferred destroy leaves each probe
+  cm_id, its cma_dev reference and an ephemeral RDMA_PS_TCP port alive
+  on the ordered rds_wq until the worker runs, and nothing previously
+  limited the backlog (Allison Henderson).
 
-Changes in v2:
-- Bound avail <= runtime->buffer_size and serialize event_handler() via
-  pcm_stream_lock_irqsave + snd_pcm_running(substream).
+v3:
+- allocate the work item before rdma_create_id() and fail with -ENOMEM
+  instead of falling back to the synchronous destroy, which would bring
+  the deadlock back under memory pressure.
+- free the work item when rdma_create_id() fails and drop the now
+  redundant fallback in the out path.
 
- sound/soc/qcom/qdsp6/q6asm-dai.c | 75 ++++++++++++++++++++++++++------
- 1 file changed, 61 insertions(+), 14 deletions(-)
+v2:
+- move the workqueue from RDMA core into RDS, as suggested in review.
+- flush rds_wq in rds_ib_exit() so a queued destroy cannot run after
+  the module text is freed.
+- add the Fixes tag, drop the Tested-by tags.
+---
+ net/rds/ib.c | 65 ++++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 63 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-dai.c
-index 57cbce2bb..b88f431de 100644
---- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-@@ -179,6 +179,40 @@ static const struct snd_compr_codec_caps q6asm_compr_caps = {
- 	.descriptor[0].formats = 0,
- };
+diff --git a/net/rds/ib.c b/net/rds/ib.c
+index 4ea9838d0..b83220de9 100644
+--- a/net/rds/ib.c
++++ b/net/rds/ib.c
+@@ -391,6 +391,31 @@ static void rds6_ib_ic_info(struct socket *sock, unsigned int len,
+ }
+ #endif
  
-+/*
-+ * Queue the periods the application has written so far. Each period is one
-+ * APR packet sent with rpmsg_trysend(), and a burst can fill the small SMD
-+ * FIFO (-EAGAIN). That is not an error: stop and retry when the DSP signals
-+ * CMD_RUN_DONE or DATA_WRITE_DONE. Caller must hold the PCM stream lock.
-+ */
-+static int q6asm_dai_queue_playback(struct q6asm_dai_rtd *prtd)
++struct rds_ib_destroy_work {
++	struct work_struct work;
++	struct rdma_cm_id *cm_id;
++};
++
++static void rds_ib_destroy_id_work(struct work_struct *work)
 +{
-+	struct snd_pcm_runtime *runtime = prtd->substream->runtime;
-+	int ret;
++	struct rds_ib_destroy_work *w =
++		container_of(work, struct rds_ib_destroy_work, work);
 +
-+	while (prtd->state == Q6ASM_STREAM_RUNNING) {
-+		snd_pcm_sframes_t avail = runtime->control->appl_ptr - prtd->queue_ptr;
++	rdma_destroy_id(w->cm_id);
++	kfree(w);
 +
-+		if (avail < 0)
-+			avail += runtime->boundary;
-+		if (avail < runtime->period_size || avail > runtime->buffer_size)
-+			break;
-+
-+		ret = q6asm_write_async(prtd->audio_client, prtd->stream_id,
-+					prtd->pcm_count, 0, 0, 0);
-+		if (ret == -EAGAIN)
-+			break;
-+		if (ret < 0)
-+			return ret;
-+
-+		prtd->queue_ptr += runtime->period_size;
-+		if (prtd->queue_ptr >= runtime->boundary)
-+			prtd->queue_ptr -= runtime->boundary;
-+	}
-+
-+	return 0;
++	/* Matched by the decrement in this function. */
++	atomic_dec(&rds_ib_probe_pending);
 +}
 +
- static void event_handler(uint32_t opcode, uint32_t token,
- 			  void *payload, void *priv)
- {
-@@ -187,11 +221,29 @@ static void event_handler(uint32_t opcode, uint32_t token,
++/*
++ * Bound the number of probe cm_ids pending destruction on rds_wq: each
++ * holds a rdma_id_private, a cma_dev reference and an ephemeral
++ * RDMA_PS_TCP port until the worker runs.
++ */
++#define RDS_IB_MAX_PROBE_PENDING	64
++static atomic_t rds_ib_probe_pending = ATOMIC_INIT(0);
++
+ /*
+  * Early RDS/IB was built to only bind to an address if there is an IPoIB
+  * device with that address set.
+@@ -411,14 +436,42 @@ static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
+ #endif
+ 	struct sockaddr_in sin;
+ 	struct sockaddr *sa;
++	struct rds_ib_destroy_work *w;
+ 	bool isv4;
  
- 	switch (opcode) {
- 	case ASM_CLIENT_EVENT_CMD_RUN_DONE:
-+		if (substream &&
-+		    substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
-+			scoped_guard(pcm_stream_lock_irqsave, substream) {
-+				if (substream->runtime &&
-+				    snd_pcm_running(substream) &&
-+				    q6asm_dai_queue_playback(prtd) < 0)
-+					pr_err_ratelimited("q6asm-dai: Error queuing playback buffer\n");
-+			}
-+		}
- 		break;
- 	case ASM_CLIENT_EVENT_CMD_EOS_DONE:
- 		break;
- 	case ASM_CLIENT_EVENT_DATA_WRITE_DONE:
--		snd_pcm_period_elapsed(substream);
-+		if (substream) {
-+			scoped_guard(pcm_stream_lock_irqsave, substream) {
-+				snd_pcm_period_elapsed_under_stream_lock(substream);
-+				/* Push any periods left behind by a full SMD FIFO */
-+				if (substream->runtime &&
-+				    snd_pcm_running(substream) &&
-+				    q6asm_dai_queue_playback(prtd) < 0)
-+					pr_err_ratelimited("q6asm-dai: Error queuing playback buffer\n");
-+			}
-+		}
- 		break;
- 	case ASM_CLIENT_EVENT_DATA_READ_DONE:
- 		snd_pcm_period_elapsed(substream);
-@@ -321,20 +373,13 @@ static int q6asm_dai_ack(struct snd_soc_component *component, struct snd_pcm_sub
- {
- 	struct snd_pcm_runtime *runtime = substream->runtime;
- 	struct q6asm_dai_rtd *prtd = runtime->private_data;
--	int i, ret = 0, avail_periods;
--
--	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK && prtd->state == Q6ASM_STREAM_RUNNING) {
--		avail_periods = (runtime->control->appl_ptr - prtd->queue_ptr)/runtime->period_size;
--		for (i = 0; i < avail_periods; i++) {
--			ret = q6asm_write_async(prtd->audio_client, prtd->stream_id,
--					   prtd->pcm_count, 0, 0, 0);
-+	int ret = 0;
++	/*
++	 * Bound the probe backlog: each queued destroy pins the cm_id, a
++	 * cma_dev reference and an ephemeral RDMA_PS_TCP port until the
++	 * worker runs.
++	 */
++	if (atomic_inc_return(&rds_ib_probe_pending) > RDS_IB_MAX_PROBE_PENDING) {
++		atomic_dec(&rds_ib_probe_pending);
++		return -EAGAIN;
++	}
++
+ 	isv4 = ipv6_addr_v4mapped(addr);
++
++	w = kzalloc_obj(*w, GFP_KERNEL);
++	if (!w) {
++		atomic_dec(&rds_ib_probe_pending);
++		return -ENOMEM;
++	}
++
+ 	/* Create a CMA ID restricted to IB devices and try to bind it. */
+ 	cm_id = rdma_create_id(&init_net, rds_rdma_cm_event_handler,
+ 			       NULL, RDMA_PS_TCP, IB_QPT_RC);
+-	if (IS_ERR(cm_id))
++	if (IS_ERR(cm_id)) {
++		kfree(w);
++		atomic_dec(&rds_ib_probe_pending);
+ 		return PTR_ERR(cm_id);
++	}
++
++	/*
++	 * The id is destroyed from rds_wq: rds_trans_get_preferred() calls this
++	 * function with rds_trans_sem held for reading, and rdma_destroy_id()
++	 * takes handler_mutex, which the CM callback path acquires before
++	 * taking rds_trans_sem.
++	 */
+ 	ret = rdma_restrict_node_type(cm_id, RDMA_NODE_IB_CA);
+ 	if (ret)
+ 		goto out;
+@@ -484,7 +537,9 @@ static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
+ 		 cm_id->device ? cm_id->device->node_type : -1);
  
--			if (ret < 0) {
--				dev_err(component->dev, "Error queuing playback buffer %d\n", ret);
--				return ret;
--			}
--			prtd->queue_ptr += runtime->period_size;
--		}
-+	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
-+	    snd_pcm_running(substream)) {
-+		ret = q6asm_dai_queue_playback(prtd);
-+		if (ret < 0)
-+			dev_err(component->dev, "Error queuing playback buffer %d\n", ret);
- 	}
+ out:
+-	rdma_destroy_id(cm_id);
++	INIT_WORK(&w->work, rds_ib_destroy_id_work);
++	w->cm_id = cm_id;
++	queue_work(rds_wq, &w->work);
  
  	return ret;
-@@ -353,6 +398,8 @@ static int q6asm_dai_trigger(struct snd_soc_component *component,
- 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
- 		ret = q6asm_run_nowait(prtd->audio_client, prtd->stream_id,
- 				       0, 0, 0);
-+		if (!ret && substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
-+			ret = q6asm_dai_queue_playback(prtd);
- 		break;
- 	case SNDRV_PCM_TRIGGER_STOP:
- 		ret = q6asm_cmd_nowait(prtd->audio_client, prtd->stream_id,
+ }
+@@ -542,6 +597,12 @@ void rds_ib_exit(void)
+ 	rds_ib_sysctl_exit();
+ 	rds_ib_recv_exit();
+ 	rds_trans_unregister(&rds_ib_transport);
++
++	/*
++	 * rds_ib_laddr_check_cm() may have queued rdma_destroy_id() on rds_wq;
++	 * wait for it before the module text goes away.
++	 */
++	flush_workqueue(rds_wq);
+ 	rds_ib_mr_exit();
+ }
+ 
 -- 
-2.43.0
+2.50.1.windows.1
+
+
 
