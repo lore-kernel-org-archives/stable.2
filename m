@@ -1,99 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795951270;
-	b=pFpTWrURUef+TKD5nTQKz1I2OAwWywxhy58U8Us5lrPRpDT54gUvdGudPHnE2Tg7OYw6
-	 mbCy0L399OI5enMHkH5AS6yh7V90P+9StqSZaMJX9oyhktRWF6KFVXuC1FeTTfjtFINpg
-	 6jj2byIFONcyZmL2BpQ2lAcq9UencJVc6ezIWZZqiHqkKw42IYg1z+q7ujehpdAO24aub
-	 kST2ya2tdmZ0etJVw6fMSTRHhw7ZnuZZgXVfDqRUgb0Qk5Ozm8YwqjroXE8gLag67Njk4
-	 jJgxvoMy0mnHxoek1gP7rm9OFU1UvvE0lsYa6bLJyGHorPsVj1gvu2/nj7VK54dAKQg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795951270;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=6rJGOtO2DiRVCVZajMikwxbr3wNBb+ema1W/MJyMpQM=;
-	b=p7VCtSBzT+Y85emYUjoke87C3whtJNDjOFFNfF8SQXxakd4YW+zm5yaL4OuU26OYVvN4
-	 JoLX8DQ5EPGXJo41vZ+x8uw4mupt45+Lbku/hzgAEu9niDgHP9Spht1Lbr8pKJAlq621X
-	 Q72vt4VG9v/sY38pLPw9Hz9y9gy+pmRD5veYbF8EFZrIj4oDxn6vu4MMzF4FxiK/HkAHi
-	 rL4Q6hgDlqz0l5VD94S4CqEOEAMqMxaaVaP7npc16MXeUYJSojEdzWD1K6LynXytODmzf
-	 y+6rKwu/nxDCCwFydQqJbgjbbyIv+ei7s0OSUp+VGTR0kSHbCHSR+x+1EfVgwb6/HHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CeFQwAjD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795951376;
+	b=3/rbOfEapVniBglGmhll4m+wxZLL8Qogm/QiqzF7CqJEIEkoNP6az1gPBO8cmTKxhFvt
+	 Suvs5mIDdGpHEkt9BL4qIpa2awPxLC6xj14hYtwmPqyWp0x2mJY+XH1BnlmHe3WjeIdzv
+	 GQ8XTjNy0ugRSjuRpGas0bNI5JXq7Inu/WThc3em4GS5gYJMS9KzGdPkl4gWT5/mdN0u1
+	 SZQCWfLIbSbNhYymEzyy0IwzkDJFQ/PfQQc7k/skGeZ/LLHc1R+wP65cGZVnIwt1gxGw4
+	 +0lursz7vEEXfoIlllgNv4UjgSJvbP3Of2FM/KfUmRVuHCfKAkV0uOp751JKn49sGXQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795951376;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=6qT08H10VeDi7/qCk/+kj8I3OD0qOLCPfKashb/lo7Y=;
+	b=GRxNpURbXUU25ndx4SgnEszHvjAeQ4hRTlg4i8s4M8BmnfLJ5qGG9G0JAP8yIe/vp6Za
+	 BOgnD3IyfDj6t6zXl068dCcINL3b4bfsnGQKzgcFF/tlUvCrEE+xyS/tHZ1HdEvWRo8wC
+	 ma+zFaDNjr4uw7br5nhywfWhNMSanm+Kb5NbBXAuaa31fXCWTq/2EHNJgp4x7eQLbrZg2
+	 3BRlp7VTMQmE4wlax3sR71+RKPuLYt80DPQrzqnJPt1QRncf+owwwsEnQjX5D/hXpre6O
+	 uWh6sW7hfKMG+/cY5OU9i0lnDKjiB0pEmYUhJ3rmt3ok5mPQ/kz8nHVRfczpxnYjniw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DT1sciqU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECAFC606A323
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 11:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECAFC606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19483606A31C;
+	Sun, 29 Nov 2026 11:22:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CeFQwAjD
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c51373ae637so572130366b.3
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 03:21:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795951268; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qzYbqdopX7wzycT1JPVo712HVZbFtRtMQYoyyR0CdZ+t0H3/GcAFBqMVdAijGMA6qX
-         B0V2vgmY6ggz9W+gDNAUApanG/yYkxvRAqtA5xLW9srX9B22XJ3wVXZHnct6C2tLj0Vh
-         U7O1Za5XZ///Io6u5o5M6jp8lmWrCnUNpRMvuHzYScVh0efffy6uuGLN1LuO2ZrRTwBp
-         33M8RWuZhFgdNRAvwBWA9dbSYTHBisMDa13cb3QK2kJaGetRZrcT78uRD8WdK6QWBsXt
-         Av6lZ6cLZX298cO8WuN0RDZfWr87C4+yLWAgAoRBQY6c1zlve1SPOw/EirvqK2aU73tl
-         nFig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=6rJGOtO2DiRVCVZajMikwxbr3wNBb+ema1W/MJyMpQM=;
-        fh=uYD2erO3Uac7gTwsiP1Cj6WX2zf2ujWavxr92TZLVp8=;
-        b=EBvpd5jrXE+xoUjAqGP2Je8PO6ERTPu3R7KnC8lv849BLOE/4ZcBwAfhPE175reKYA
-         fCdO4iPfR2mk2Spsq8qsKmm9F4Fy1HBfy/vjmp7ejBmMvoeHhXBqtCSmH/0actlBxZEw
-         ZyfBLUsjnWttuhjcOgsRO1IXsK0G77lLk+nPYOSDOomtugfHhhhmVWTv8qL/CGFNNYOd
-         Dd+RxWjS0YdA9l1KH84BvZO7q/iPIRMpW1cDMDoYqoReelnXdteYnGog8AiS7EqKbIZu
-         l9Us+kboINyUtRm+pHWRJntY1zyiEBldY713fWUmrZXijFmrLQrSgaReuBMGS/tsUqdk
-         hjYg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795951268; x=1796556068; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6rJGOtO2DiRVCVZajMikwxbr3wNBb+ema1W/MJyMpQM=;
-        b=CeFQwAjDS3ENJ/aSNhmmVtCXfSLnGCiUyhlx4dhWpT+k3VK3iPuZ3vRrJYbwuJvjbK
-         Q82qIKDWmSQRTz8ck+SzLDlxDJj0dz9iEpUgTrCliDjTgpyAVX9yCcccZgNPtIFlsMc/
-         fjbI4XYshwNYiPmLUJxe2dCeUtOzuOLSuJXijnzLEJQdzfzlGI5Lck+K8W6n4HK9nZkU
-         JwfQKwCjOvdW9yHtWIrp1y81sgPNlsZVfh1B/KF2EQLiqN+9lU++8Z+5FpknPeZCl/We
-         7T+j/mS/4Eaov1IykNYwKYjd7htVT2JsJok5iGay4f1jo9Y6ATJnkKC3yPYNRwyzAMZo
-         7htw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795951268; x=1796556068;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6rJGOtO2DiRVCVZajMikwxbr3wNBb+ema1W/MJyMpQM=;
-        b=rp8xscl1KxpOEvU/4pvf4+y0/nb/nlDVcaHwG36WVXHFSK6pnVf8TmC+LVjivTadhi
-         37bcLyqgc6qV1++GAl0iCy/FOMpcxGZp8FPRs3wRZQXwjDdAUYW54rURUZ9lrYN9J04M
-         facA4xv2meEjwthT/gLQ8GZqYt3YT+VGOUJdLij2bIqalNgJ7qMgdF7mb2ToHJF4vmuC
-         u5a/GGcY9/hVQyTilULjLUOnDNf7IDeAlfPXndX1JAWkBrnn+Qn3manOKT32YKV+knPW
-         eWr/CVp/P6D690MFPf23UyObDr8VWzF3C+YRKdi+Uq1M9iridUB4zGGK+XhH9s0HxZyH
-         a0vw==
-X-Forwarded-Encrypted: i=1; AL+hErHdfXS1Lfv7wsEfOESLeTsp4WAPIi2509uBtxAfGuKGM698PzpFm8I9iF12Mmhute181bzlnXs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8JPTBH0+hoEe8oRHAg8ffxf94+VdGvTShNGVMCgjFxBuoLbCM/
-	ssUvwS2yb+b+1yOoPEzllvuWIBuveuK1Gmoom2i8gY9VeaaB2b5kdm0zs5i5dfRRF+5VJzwOW75
-	TqtAsTK38lafGiJ8BgCOHqfI2+PoqqD0=
-X-Gm-Gg: AZFdTZebALEkROIfVq9boY+A5tyJRW9INHkOXmSLh2Luzv3hpaONn81v47ua3Jcy76z
-	YEj/5QOsMQpDIk5wEOSSBasHdLQAo2/tR4sghl78FpXSNHe5dESgUk5vB3/kS3HVrJ2mz9ixDtU
-	sj3IWnyxgI2QD46uCAzdsaXbm1ZRR8SV+dE3U9CqxepF3h9qKFB/rRmfxPAoH9aFDIQsSe4SLYn
-	Ad+vICDJV3oP1UWVhTkfZoS/8kqQLr1hzFTI8yvHp5gB/DhrN35H7JWvQ85pBuR7ZVtkSIXLKQZ
-	54g5a686cvjrbEHknzVeeUcH9q143jX264ICb4CLWTgPm8tYRarDcxWyLOMYCC5R+Z5UV433Peh
-	S/+4KerXe8QgIte5AMoRUuaRpIQIzXl9cYx4zX7xH1Wa2sWh2hu8dWcssz2TVZI8+AMg1iz4=
-X-Received: by 2002:a17:907:7b92:b0:c51:df9b:8836 with SMTP id
- a640c23a62f3a-c51df9b8986mr536105166b.8.1795951268110; Sun, 29 Nov 2026
- 03:21:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DT1sciqU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC3C21F000C1;
+	Sun, 29 Nov 2026 11:22:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795951375;
+	bh=6qT08H10VeDi7/qCk/+kj8I3OD0qOLCPfKashb/lo7Y=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DT1sciqUcpxVyO6fafEH8Cc9sTAMw0AzB3j2H8RRsRF8MjkcucL+efqwesT0nRrNv
+	 OpC/9+Pk4FvAzNFyzPJswnYNy0Yh34+qvHJO/2xV50+XHnQVSlqg8TdTVk3PBEOZTH
+	 tS8niBJZGM2uKrPLmou7oRPS+4JlqerDbZHzSjtDe4sT8ZXMspVT0kyYABlgvK8l0s
+	 ehfJiybt9VilKg5j/FtdeJkUsf4MztB7f3prKbp+N+K2YWMJf4Qzu33Xxd4gokOepY
+	 x8VrN9YGf1y12CnY0GeSf47qLai7f70oEx/zuEGuLwPUYggXvGvDW7JBwMRQYJXuWg
+	 8cihmli7gOgoQ==
+Message-ID: <937939b6-5762-4ec3-a650-6942e5cf61bf@kernel.org>
+Date: Sun, 29 Nov 2026 12:22:49 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,150 +51,124 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118-file_folio_flush-v1-0-e9e739ed14e0@kernel.org> <20261118-file_folio_flush-v1-4-e9e739ed14e0@kernel.org>
-In-Reply-To: <20261118-file_folio_flush-v1-4-e9e739ed14e0@kernel.org>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Sun, 29 Nov 2026 19:20:31 +0800
-X-Gm-Features: Aa3M54q8v7ICUJhCcRSKG6_3jMsRFeCif4JhCNwJEx3cOyCqTLNS0Fx9tF7H7sQ
-Message-ID: <CAMgjq7DWWCF_iB+GmTciuXr=m=uk7mMmidvY=8yg6MH98X4oPg@mail.gmail.com>
-Subject: Re: [PATCH 4/4] RFC: mm/vmscan: unlock unmapped folios only after the
- deferred TLB flush
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Zhang Peng <zippermonkey@icloud.com>
-Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, "Borislav Petkov (AMD)" <bp@alien8.de>, 
-	=?UTF-8?B?Q2VuayBZxLFsbWF6?= <cenk@deepfinresearch.com>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>, 
-	Sasha Levin <sasha.levin@oracle.com>, Rik van Riel <riel@redhat.com>, Ingo Molnar <mingo@kernel.org>, 
-	Peter Xu <peterx@redhat.com>, Hugh Dickins <hughd@google.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrea Arcangeli <aarcange@redhat.com>, 
-	Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCHv3 2/4] powerpc/watchdog: Disable preemption in
+ arch_touch_nmi_watchdog()
+To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
+Cc: linuxppc-dev@lists.ozlabs.org, Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Venkat Rao Bagalkote <venkat88@linux.ibm.com>, linux-kernel@vger.kernel.org,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, stable@vger.kernel.org
+References: <cover.1795441238.git.ritesh.list@gmail.com>
+ <8a70fa42449a63a73b8340d3296974cc519b5826.1795441238.git.ritesh.list@gmail.com>
+ <awZ2qXSxXPO3XUUb@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
+ <o6bdjkq1.ritesh.list@gmail.com>
+ <76a1d48f-7425-4cd9-a88b-dbb453c6f95c@kernel.org>
+ <jylzkbvr.ritesh.list@gmail.com> <33slw1da.ritesh.list@gmail.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <33slw1da.ritesh.list@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 18, 2026 at 5:22 PM David Hildenbrand (Arm)
-<david@kernel.org> wrote:
-> try_to_unmap() with TTU_BATCH_FLUSH zaps the PTEs, transfers the PTE
-> dirty bit to the folio and defers the TLB flush. Until the TLB is
-> flushed, other CPUs might still access the folio through stale TLB
-> entries.
+Hi Ritesh,
 
-Thanks for taking care of this!
+Le 28/11/2026 à 14:07, Ritesh Harjani a écrit :
+> 
+> Hi Christophe,
+> 
+> Ritesh Harjani (IBM) <ritesh.list@gmail.com> writes:
+> 
+>> "Christophe Leroy (CS GROUP)" <chleroy@kernel.org> writes:
+>>
+>>> Le 25/11/2026 à 10:58, Ritesh Harjani a écrit :
+>>>> Mukesh Kumar Chaurasiya <mkchauras@gmail.com> writes:
+>>>>
+>>>>> On Mon, Nov 23, 2026 at 07:21:51PM +0530, Ritesh Harjani (IBM) wrote:
+>>>>>> touch_nmi_watchdog() can be called from preemptible context, e.g.
+>>>>>> sysrq-w via /proc/sysrq-trigger. The powerpc implementation uses
+>>>>>> smp_processor_id(), so with DEBUG_PREEMPT we get:
+>>>>>>
+>>>>>>     root@buildroot:/# echo w > /proc/sysrq-trigger
+>>>>>>     sysrq: Show Blocked State
+>>>>>>     BUG: using smp_processor_id() in preemptible [00000000] code: bash/238
+>>>>>>     caller is arch_touch_nmi_watchdog+0x3c/0xd4
+>>>>>>     CPU: 0 UID: 0 PID: 238 Comm: bash Not tainted 7.4.0-rc2-00029-g7664547149ae-dirty #126 PREEMPT
+>>>>>>     Call Trace:
+>>>>>>      dump_stack_lvl+0x138/0x150 (unreliable)
+>>>>>>      check_preemption_disabled+0x120/0x158
+>>>>>>      arch_touch_nmi_watchdog+0x3c/0xd4
+>>>>>>      show_state_filter+0xf0/0x338
+>>>>>>      sysrq_handle_showstate_blocked+0x24/0x38
+>>>>>>      __handle_sysrq+0x134/0x3a8
+>>>>>>      write_sysrq_trigger+0x178/0x22c
+>>>>>>      proc_reg_write+0xf4/0x150
+>>>>>>      vfs_write+0xfc/0x71c
+>>>>>>      ksys_write+0x8c/0x150
+>>>>>>      system_call_exception+0x310/0x590
+>>>>>>      system_call_vectored_common+0x15c/0x2ec
+>>>>>>     ---- interrupt: 3000 at 0x7ffd01755b98
+>>>>>>
+>>>>>> Unlike the generic version, which only sets a flag, we update the CPU's
+>>>>>> timebase stamp and its SMP watchdog pending bit, so a migration in
+>>>>>> between touches the state of a CPU we are no longer on.
+>>>>>>
+>>>>>> Disable preemption across the update. While at it, let's also mark the
+>>>>>> function as notrace (since we might be within a tracer when this
+>>>>>> function gets called).
+>>>>> Do we need to also mark wd_smp_clear_cpu_pending as notrace?
+>>>>>
+>>>>
+>>>> aah yes, I didn't see that there is another function which is not
+>>>> inlined. Thanks for spotting that. The reason I added "notrace" was
+>>>> mainly to have consistency with kernel/watchdog.c which is due to this
+>>>> commit:
+>>>>
+>>>> cb9d7fd51d9f ("watchdog: Mark watchdog touch functions as notrace")
+>>>>
+>>>>
+>>>> However, after looking more closely now, I don't think we need notrace
+>>>> here at all. To simply put, on powerpc, we don't use stop_machine() from
+>>>> within arch_ftrace_update_code() like how arch/arm does and besides, I
+>>>> think it is even safe for one cpu to be executing the instruction on
+>>>> powerpc, while another cpu modifying that atomically.
+>>>
+>>> But haven't we identified in another discussion that it might be needed
+>>> to use stop_machine() ? See
+>>> https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Flore.kernel.org%2Fall%2Fqzh06fxn.ritesh.list%40gmail.com%2F&data=05%7C02%7Cchristophe.leroy%40csgroup.eu%7Ca7e4473668e84432906208df4d51244b%7C8b87af7d86474dc78df45f69a2011bb5%7C0%7C0%7C639314683044236632%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=C0E9zD2jpQQUZaWl9COwKyiqLGupuxRB9XlvH0uWjVo%3D&reserved=0
+>>>
+>>
+>> Yes, that is why I also quoted second reason too on why we don't need it
+>> on powerpc. But here is the detailed explaination of what I understood -
+>> while looking at the history of changes on why "notrace" was added to
+>> some arch (like arm or to the generic definition) in the first place.
+>>
+>> On ARM, ftrace call sites were patched under stop_machine() and the code
+>> used to rely on other CPUs not executing any call site meanwhile. (Note
+>> that this itself is not needed on PowerPC see commit ee456bb346e7).
+>> However, with a THUMB-2 instruction set on ARM, a 4byte instruction is
+>> only 2 byte aligned, so while patching the instruction it can result
+>> into a 2 x 16bit stores. Now after commit ce4f06dcbb5d ("stop_machine:
+>> Touch_nmi_watchdog() after MULTI_STOP_PREPARE"), stopped cpus started
+>> calling the watchdog touch functions (which were not marked notrace yet)
+>> from multi_cpu_stop(), so a stopped cpu could therefore execute the
+>> ftrace call site of those functions between the two stores. This
+>> resulted into kernel crashes as seen on ARM while enabling/disabling
+>> ftrace on ARM kernels built with THUMB-2 instruction set.
+>> Therefore commit cb9d7fd51d9f ("watchdog: Mark watchdog touch functions
+>> as notrace") was needed on ARM to fix these crashes.
+>>
+>> So I still think we don't need a "notrace" on arch_touch_nmi_watchdog()
+>> on powerpc, even if tomorrow, we extend the use of stop_machine() for
+>> patching usecase, as we discussed on that other thread.
+>>
+> 
+> Just wondering if this answer your concerns? I see that others have
+> provided their Tested-by on v4 of this patch series. If that looks ok to
+> you - I was hoping if we could get that series queued up in powerpc's
+> next. Thoughts?
 
-> Fix it by reclaiming folios in batches of up to 64 folios:
->
->  (a) Lock each folio, check whether we want to reclaim it, and unmap it.
->      Keep the folio locked if any deferred TLB flush is pending after
->      unmapping it, otherwise unlock it right away.
+Yes your response makes sense, i'm fine with it.
 
-I'm not sure locking that many folios at once is safe under pressure.
-Our first TLB batch flush series internally kept every folio locked,
-but we found that unlock them improved performance further for
-some workloads so we switched to the posted version from Peng.
-But to fix the flush issue we do have to keep them locked though.
-
-There is no deadlock, but seems fragile. e.g. shmem_get_folio_gfp()
-takes a plain folio_lock(), so a thread faulting a parked folio waits for
-the whole batch while holding mmap_lock, and the batch can be
-blocked by any non-trylock part of rmap/splitting. The per-folio hold
-time is much longer too. Maybe we can optimize other parts later
-instead if there is any actual regression.
-
-> Allocating swap space can otherwise only sleep when allocating memory
-> for the swap table, which cannot enter direct reclaim or compaction,
-> as reclaim runs with PF_MEMALLOC.
-
-I'm trying to make the swap table allocation sleepless, so we no longer
-need to worry about that :-D Lian and Chris are pushing on the swap
-queue series and it should come after that.
-
-> +               if (!may_sync_discard)
-> +                       return -EBUSY;
->                 if (swap_sync_discard())
->                         goto again;
-
-Hopefully the swap side can get rid of this too. The discard attempt is a
-historical thing to avoid OOM on super slow discarding devices, reclaim
-throttling (which is being unified for MGLRU) can handle that instead.
-
-> +struct staged_folios {
-> +       /* Locked folios, waiting for the TLB flush. */
-> +       struct list_head unflushed;
-> +       /* Unlocked folios, after the TLB flush (if required). */
-> +       struct list_head flushed;
-> +       /* Number of folios in the current batch. */
-> +       unsigned int nr_folios;
-> +};
-
-Using a list is usually bad for performance IMO, Peng used a folio_batch,
-which I'm also a bit concerned about stack usage-wise.. The overhead
-could be trivial though, I tested this series and it's working
-
-Ultimately I think we want just one or two unified batches for the whole
-reclaim loop: from the very begiing of the call stack,
-SWAP_CLUSTER_MAX is 32 which is the typical starting budget
-under pressure, close to the folio_batch limit 31 already, and
-we have a few of them already too.
-
-> +       /* Collect more folios until we have enough or there are no more. */
-> +       if (staged->nr_folios < MAX_STAGED_FOLIOS && !list_empty(folio_list))
-> +               return NULL;
-> +
-> +       /* Flush the TLB and unlock the folios that waited for the flush. */
-> +       staged_folios_flush(staged);
-
-folio_list can get repopulated from shmem (pageout() passes it to
-shmem_writeout()), so the loop can leave N already-flushed folios behind and
-get NULL from it. Should be fine, but it blurs the two stages.
-
-> +       while (!list_empty(folio_list) || !staged_folios_empty(&staged)) {
-...
-> +               folio = staged_folios_next(&staged, folio_list);
-> +               if (folio) {
-> +                       nr_pages = folio_nr_pages(folio);
-> +                       goto reclaim_staged;
-> +               }
-
-This looks... really weird; it will be much cleaner with Peng's cleanup I
-guess.
-
-> +reclaim_staged:
-> +               if (!folio_trylock(folio))
-> +                       goto keep;
-> +
-> +               /*
-> +                * We failed to unmap the folio, or it was mapped again while it
-> +                * was unlocked.
-> +                */
-> +               if (folio_mapped(folio))
-> +                       goto activate_locked;
-> +               /*
-> +                * While the folio was unlocked, writeback might have started, or
-> +                * it might have been poisoned.
-> +                */
-> +               if (folio_test_writeback(folio) ||
-> +                   folio_contain_hwpoisoned_page(folio))
-> +                       goto keep_locked;
-
-The writeback part may better at least have a folio_set_reclaim() so they
-don't miss a rotation? Better if we can reuse the pre-stage checks by
-splitting that part out properly.
-
-I tested this on x86 under pressure (40 GiB in one process with
-swap, 4 processes concurrently, and 4 memcg-limited cgroups reclaiming
-concurrently): TLB shootdown IPIs dropped by 90%, wall time by 30%.
-Clean page cache seems unchanged, and on arm64 nothing changes
-either. Really nice result!
-
-So it looks good to me, just a few nits and a lot of cleanup to be done.
-
-Reviewed-by: Kairui Song <kasong@tencent.com>
+Christophe
