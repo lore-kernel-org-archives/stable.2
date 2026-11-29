@@ -1,53 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795984863;
-	b=bmx3xKZVVTVu2GkKt3OJjOHs1vcby0Jr9aLhRN+d4PAQcrTmFagpBEVvhFz4ASQX5hpi
-	 wLYPWlFYF7z3Po/wfnO2Rq9StA/rZaOG01LsDruur2jM5fRKatQaTDwyiazwN3CnJAmMT
-	 Yo1pO28fiMlYIm6GeL180zyNxQ+gHAS0PW3MOuGACdZxU/weoK3XAomOPjzqpIaVxEejR
-	 lAYOxZL8xq4Wu6X/5nFU8b/aiguYALOCcT6yktoxg2v08Ehia8FmdF4tccUmSCgdMCW8H
-	 2OPjI+6OMHQkAjR4GaoG8n1yQq4Yzyi/2NbP04erZD3G/S6I92ZsYBUir9PXQo5Ev8g==
+	t=1795984882;
+	b=u7u4BA1O1/Kj2RVGR2dkwkoSjowGyaQEVj1xTltZvu/MKxouF4LavzRYzf+RM/HJM/ge
+	 kNFplaBMOOvNYvEydGtTNSfVff/iccxCBZkO/OSGJAgsQbtRxGG1Zo9rr+kfNNaDeUa4c
+	 FaSMXVkXsc88QN3yt7LjCvQI378LTWLC0v8FclnxW5kJ9vsjbtdxF0iZDnwZkmc9UG3As
+	 wCRQh4hfxajsirYSQ3zjqxoEh60ZYkHeJR5GLmO/INv/oV1GGTLacjvA3a6r20uK9iwxO
+	 tmw9oVyrCfZH7WimXP6xqp6plOUNBldEZtht3ougoRdXHK0lilJj0bfmzRQRBM0arVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795984863;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ygJ/EqXqf2cVSO+qCs/1dfp04wNL9ZDf+lmlfgoD8Po=;
-	b=hNeb6nPpeBLRv7u119AXvAXqiGSWEn/AMbZGvqJjgCN6tPUlGL2rwXV2E9fOMGM5aBq2
-	 pka7ohDgITFwrpcEEEZ5pmAUkeAe+4hn98WgrgpK82NDi3kyYd7anWhNj5xLg6HJ11dBA
-	 zfj2qLR++oznNIuQR5RKXOQhpdvu+9lc1Pkq+CnLZaByyzzrsO6/aADt8Xx2AjnvE5Nw4
-	 AEMTQ0y42VfaYO8QJpVNjEfrKh9Gbv8Q7ZrZkzIG2XMJ/CXjUg/W+X7gS+mhjss19ScJ6
-	 nO8+lpB/zrGtPrSMzOGuyut38HRvMpit+xMm7O1SQB6oUEJOBBP+OOSF39xQ/ikDrhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984882;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=w8XdXS0ZQeqoY1FOiYsXmmoui0VIdIdhn7QsfPJFtnY=;
+	b=4wD3a4NNYVE2mnDB0Z1pex6sjbhsZr9tk2by28TJBuAJeuU9yt1x7zKk3R198KseH94n
+	 UacQSkmuPu0UnqhrsLanYs5LF/HJn5Kqq4oprC4r3QRQv1VS//3aGrAni27s3eZii6ajc
+	 2sdy1SBcBqxJvLXmscZXwLNpq2IhCJayYFWyhV3JJOvWOT//4g/3y0CnD23JONog3Hxdq
+	 J1zuoAkuWxcvPiZItO6F5Co3PaXV8XRC7wrZlsmxGvMXsMy0jNyoLtZp3/+P1mDJsl3VQ
+	 0YUP5CmttdiVPq1bjLTeaLl+ajIipKF4mubZV4kWJ68Ideh21D9NWjyWWZKkXXT1C4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/Dti7Df";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9Vt9Hhm;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E7C8606A325;
-	Sun, 29 Nov 2026 20:41:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2931D606A327
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 20:41:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2931D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/Dti7Df
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CA681F000C1;
-	Sun, 29 Nov 2026 20:41:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795984862;
-	bh=ygJ/EqXqf2cVSO+qCs/1dfp04wNL9ZDf+lmlfgoD8Po=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=H/Dti7Df5+o2V9wj1AXqSArv/wMz5JbJTIjQSwA7wU0+Bw9vTwboHvqBufNXxppR3
-	 uFXWbBm7egoMup5vGP7vp+JzHlwMBUuE75rUBcV2y4UOpli/74vbHXD727Qt7P+zE4
-	 P6FZPshkZPnUpFxJG1619y93oHi69Zbbdt6R9zLJ8djt00uxdhyl6AmXg+bQGOHIL0
-	 NczQJA+8aVZ0eEDm/FvQ56m2TzUXWmVpMes4mIzf0MxyAL439lqJG/dtqEZFuCoMKy
-	 Mh90Y/KWpi7YH3nDyqbpCl576NRL0p7wdPisCfiTbSsLn2YBxKCYW7rWW8gOhQrcg2
-	 Se26hrQPemwKA==
-Date: Sun, 29 Nov 2026 21:41:00 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Felix Fietkau <nbd@nbd.name>
-Cc: linux-wireless@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH mt76-next 18/20] wifi: mt76: mt7925: fix out-of-bounds
- read in mt7925_mac_add_txs
-Message-ID: <awyN3CM_bCWpPHx3@lore-desk>
-References: <20261129193131.3367661-1-nbd@nbd.name>
- <20261129193131.3367661-18-nbd@nbd.name>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f9Vt9Hhm
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so8867553f8f.1
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 12:41:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795984879; x=1796589679; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w8XdXS0ZQeqoY1FOiYsXmmoui0VIdIdhn7QsfPJFtnY=;
+        b=f9Vt9HhmSq28pAy3OwEOryZOlyZLkfG4SyXfJiK260XAZAIzloPrl3SFd4uw7Dpfg+
+         Z98YWUjDuir++x8WPN2dbmwsD0fNu9+HTCy+RHGdg6o0Qdfm941eHlGshpuskNU2O2Ow
+         8oP9M/zGo0qYqQTbL8BiHxr9ztvJDrMCJeVransxGAr7m7w+Ye0kic6w+fisrONytDsh
+         VpvRSpD1P/YRQpEb71znEXIHgJMZEB9wCScRrGxWP9y3gOZhF3EMh24PTl5PwJDz1Kmn
+         HOcwH/VsSaw3nVg1cljJ4L/LdCO2ucGIWIRr51rgPYoPv/T11Oq+2rkYMcRiM1hTOilz
+         Bp/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795984879; x=1796589679;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=w8XdXS0ZQeqoY1FOiYsXmmoui0VIdIdhn7QsfPJFtnY=;
+        b=ieHGzu20XFnhPbE5UUcxXXvX+vyPeHl/EXZTWwXnonqD8PKbvM8Izz3f3ETweu8ayv
+         1EDwbkVjaq+lqkHoxZSaT/I+loKU71wT/T0OUlBiTPlNt7cqC7Uqvu9/u6Hh1hstdDvC
+         9G+L7IzAiCoAOuQPBLkrJ+clqXIdl8T3wofggyw+WrA2ybNJqtmecrMygwkBQxUNix7f
+         p2tONlyX33UEvAllfk321+HA0NV1UneZwhnidGTisyKAAHZ+QmuocRQh1PjYUuR8jila
+         5nVwQpIS/zUPFl0+vFb3ug61QWgFGg+/0T1kQf+ddOT4j/NcVbioG0LoaxHItMaCBvH7
+         PAfA==
+X-Forwarded-Encrypted: i=1; AL+hErEwQ02/4Z76TaX1enq1qCom0+uSCp3q5v6oUXDGALDl6bhRwl+BpOxJQfib331hFXqDryTrhZY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+CerxZGztlx/CSfqvcARCRvnvV9hoIHCOxr8XaSXZr+Du/v2Vs
+	0i6vLxhQwfvAXrRBbnUJxdieTRfzAPD7B5XTYPxTz6TPbs0a3n7KwSmm
+X-Gm-Gg: AZFdTZdzb8yidXeH2i0KC/R9meysjHV4ccDgwVvSWzkC0gYISZ3kKzybndwwGLav52S
+	TsvCJxCEtyyIAz33VKRAi5M/6F9O7TBkTuEiFl7jYctYE+qkQHBxOFRSDsw2YY5tAFrnES9TMCu
+	GIwTfq+zW0VM1fLH0aKUY22xODRe6RcFVHM2TW97yYbrKJfXByshkKVbu24BP8w9TxQgNWaGGvb
+	2dTDR5Dc5Q/Lf5uCGjvuG8qupHUWkk72/G7HwHWyh4mbCFFtK6I97hIdvZwKT1KBQbKnUoTYQ3T
+	BmmFFP3MBF0pMRMrAurQD2sIN/bresE0ahVjjT9cor0fU8TRtgKbahqSOxoqTNVHO1T+cQErZkB
+	pz7Anl3tLbo+CBhdiH2pUqYWEC6GsQ6+18EJrVNywRKUDonYUzFDed7S5enWQToRctYGhT55tdw
+	8fQV4E+NdEuIAi5nCC+wzfBB7Y1asqKldYQdkmJr1+PiP0nhqCyi/o65FsDrjlhttOLfXrl5+2M
+	vcmU0bnQ8NWp6S2f1uAyu7L7wofVhW1Mo5ybE9Ptc3Jh0bqk67B44mhM1wUX4yUckspTdPXEhBG
+	LWHW6nj2hDNfqXID+YA2PKJI
+X-Received: by 2002:a5d:5888:0:b0:48c:4a62:9af7 with SMTP id ffacd0b85a97d-4abb70d6148mr54471697f8f.28.1795984879213;
+        Sun, 29 Nov 2026 12:41:19 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bc8ce06sm57584924f8f.47.2026.11.29.12.41.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 12:41:18 -0800 (PST)
+Message-ID: <4db79aac-b8bd-4dcc-ab19-9008eeb8fb74@gmail.com>
+Date: Sun, 29 Nov 2026 21:41:14 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,64 +92,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="giWHVx0nsHujinpS"
-Content-Disposition: inline
-In-Reply-To: <20261129193131.3367661-18-nbd@nbd.name>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 15/32] mm/huge_memory: don't map huge PFN entries if the
+ arch restricts PFNs
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-15-f66094116801@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261129-fixes_core_3-v1-15-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
---giWHVx0nsHujinpS
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-> mt7925_queue_rx_skb() walks the TXS entries up to skb->len. An skb from
-> the USB scatter-gather RX path in mt76u_process_rx_entry() is not
-> linear, so skb->data only covers skb_headlen(skb) bytes, and the loop
-> reads past the head buffer of the skb.
->=20
-> Bound the walk by skb_headlen(skb). For a linear skb both lengths are
-> equal.
->=20
-> Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for =
-mt7925 chips")
+On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+> change_huge_pmd() and change_huge_pud() temporarily invalidate huge
+> entries, for example during mprotect(). The invalidated entry is not
+> present, but still contains the PFN.
+> 
+> On x86 with L1TF, we invert the PFN of a not-present entry, which for a
+> PFN at or above l1tf_pfn_limit() points into the lower half of the
+> physical address space, where RAM might be. That's why
+> pfn_modify_allowed() forbids such entries for unprivileged users. But
+> we never check it when mapping huge PFN entries.
+> 
+> This was not a problem as long as only DAX used huge PFN mappings,
+> where all PFNs have a memory map. But vfio-pci now maps BARs, which can
+> be at or above the limit, with huge entries.
+> 
+> Consequently, an unprivileged user with access to such a BAR can make us
+> temporarily create not-present entries that point at RAM, which is what
+> the L1TF mitigation is supposed to prevent.
+> 
+> Let's fix it by not mapping huge PFN entries at all in
+> vmf_insert_pfn_pmd() and vmf_insert_pfn_pud() if the architecture
+> restricts PFN modifications, and fall back to PTEs instead. We clear
+> PTEs instead of invalidating them when modifying them, and mprotect()
+> already checks for PROT_NONE PTEs.
+> 
+> This only affects old CPUs that suffer from L1TF; not worth optimizing
+> for.
+> 
+> This has low urgency, as it requires a CPU affected by L1TF and access
+> to a vfio-pci device.
+> 
+> Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Felix Fietkau <nbd@nbd.name>
-
-Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
-
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > ---
->  drivers/net/wireless/mediatek/mt76/mt7925/mac.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c b/drivers/ne=
-t/wireless/mediatek/mt76/mt7925/mac.c
-> index 09156e73df1a..6d5abedcd507 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
-> @@ -1501,7 +1501,7 @@ void mt7925_queue_rx_skb(struct mt76_dev *mdev, enu=
-m mt76_rxq_id q,
->  {
->  	struct mt792x_dev *dev =3D container_of(mdev, struct mt792x_dev, mt76);
->  	__le32 *rxd =3D (__le32 *)skb->data;
-> -	__le32 *end =3D (__le32 *)&skb->data[skb->len];
-> +	__le32 *end =3D (__le32 *)&skb->data[skb_headlen(skb)];
->  	enum rx_pkt_type type;
->  	u16 flag;
-> =20
-> --=20
-> 2.47.3
->=20
->=20
+>  mm/huge_memory.c | 14 ++++++++++++++
+>  1 file changed, 14 insertions(+)
+> 
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 0b4834f843c73..38b16333d3987 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -1732,6 +1732,13 @@ vm_fault_t vmf_insert_pfn_pmd(struct vm_fault *vmf, unsigned long pfn,
+>  	if (unlikely(is_huge_zero_pfn(pfn)))
+>  		return VM_FAULT_SIGBUS;
+>  
+> +	/*
+> +	 * Disallow huge mappings if we cannot reliably temporarily invalidate
+> +	 * them later.
+> +	 */
+> +	if (arch_has_pfn_modify_check())
+> +		return VM_FAULT_FALLBACK;
 
---giWHVx0nsHujinpS
-Content-Type: application/pgp-signature; name=signature.asc
+if I'm not wrong, that only checks the CPU, not the PFN, so
+drm_gem_shmem RAM pages lose the PMD mappings too. is that okay?
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCawyN3AAKCRA6cBh0uS2t
-rAFlAP4t/Dh8DcZKbLVmX0Myj6BAU7w7njZimP9HdXqh/5Y26AEAsL8bREKQZCEz
-0F+1eXBnGmsQG9JJyDuG7F96oD7rSw4=
-=Wl40
------END PGP SIGNATURE-----
-
---giWHVx0nsHujinpS--
+-- 
+cheers,
+jose a. p-a
