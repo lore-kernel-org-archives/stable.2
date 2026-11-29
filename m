@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795908194;
-	b=BgEfMwaJBNRsoOxrk8O2hiKN+dMSXxPxh76ZmVVLE7MWvs19ccTUnhpx+CnSWhhkQoGR
-	 n9UFzxo2NKO5pd6jkDXB9cdi8iVfFkmVKitXs/T7pLjpZGAJ2zWm2xqKkUxfr5bXCakEL
-	 h3/vejOUFP386rBHznMmkCxELCu+O0WHu7WTEjppSD+eCghv3E8JObgskwwFT9KUDK2LM
-	 D5QxfK8c6rgo72tZ3INU30iDWNenG1ud+dMVvhT9t7Y/VfwK4eMgDwMfczNt9DoBz4pmI
-	 i8BN2BoY0iuXpUvpGsqebRWjkCPNuevZOIJhTAyQLarOqfeeaZSVyfLMNUfiUPee4Kw==
+	t=1795910990;
+	b=kGCj5ULPPXqrVDP86V3wOwNFJeZyqGi6JvCTGpziI6SjGC7eWAm0qXULLa0Yad2584ha
+	 rUZwUovMPU0s1Ic8VwCeRd9qlNQuygECBh/m+VZrwr/qKHWtXMyLTzJ2jYJTaltu2y8xh
+	 xwNnwRvDhzDkhVFEHFkcMo616JzmtSIDdAkhLw7HZ8l0PISP9GFl/4H3NUugfGUENlZPZ
+	 sXw/koWv9YXLjygLQfrm7VK6pLFTjFuEJr/vsBAuNPWEq9bgRVtBB8JMWu9A9g77YBcBN
+	 tzw/9gDvDRsX/ZqqrIj8a/S4aXQCUCfgvJjEobtNpRETz1nmoTiHqbLeggMBKtbOz9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795908194;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910990;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vYkVd2p3Y5S3gaTOUsWPi96s52wg2iDxTk8T517wbgA=;
-	b=d1yRyuMKVl31PUyiXJ3X+VPPH1x1UOvjTTJTcRY6GaYKDtMuIgAJqXcvP3GAogTTwMs8
-	 8SKiX37REm+PID7KuazgIfJ9G8IVXllrl3+qD5xdruv+0Phz8jDAksQ42/wQGlISU5O02
-	 GY8REMTd7rQ3Wp7zjS7yWDMiwD9hFX1W3tO2taUT5VoqZ82fqw/sI3vVl3qCgDRtrRn3m
-	 8x4behOIHCU6TCP51U1pYw3pv4fINBSopq1NWBn+/KZbgbdtTnjxBx5bJAmZ9OEf8Fh18
-	 PRVu8VRogHfxr/2Z60MrmfBVHypgr/oVoHLX77IXE8t1A2z9WrHr+5/4LS/ScqteVng==
+	bh=tXCJsGC4FpiLfqbzqDmexK+aSRO3JPPo7mJfxZf5234=;
+	b=dV8KX/KLbT5+SLoXa6Z81nENsgG9iRN/Ym7KD6U8Q/DKkFq1J73tJ/+87CnNFOcOYcP6
+	 kqGm8zfitx9zngWMqQJj7t+BCy6h+T/bSV2rK4g1oz6EEdcYsn1a7OqZNOq7QbsrA7LzM
+	 cVDL/7tGWZAMKo0G/D1cgcjpq4DDQynscG6vBRIZrlT/Wf1SfmZovqFLxiN2iqrgROtW4
+	 WdEeYyCgKm2NLvrTwCxNS7rK8cjVU1e3T3lGMm1dhZZw13bkkvrjYB4ukiHg9LFPsVH0e
+	 ou525QCWbXk7r73bGngtEictsfbQ3FpiaxTqUnzgs4BQ+0HcYqore3SQEibk8/N0sdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVhOIyjM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lhpdHpIJ;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6D6606A31C;
-	Sat, 28 Nov 2026 23:23:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2112B606A323
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 00:09:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2112B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lVhOIyjM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0F8D1F000C1;
-	Sat, 28 Nov 2026 23:23:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795908193;
-	bh=vYkVd2p3Y5S3gaTOUsWPi96s52wg2iDxTk8T517wbgA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=lVhOIyjMihDmxIuneEjY55GcWGeeNCc/LI7v9kUoWfDQyJ18ojpTCxlRu7A1DqljH
-	 vbxYI6I/gTK8ktj1Ec/uUeUQEyQL0jzveMC4IAnaO6ZcYqoyajv+WXjxoKG1Lb6LAq
-	 5aCD8FzufVbzvdiQxZgTTENlGqdEJSH0u8CLvJLR8z+IZh/epkNUDypdlyZ/okX9JD
-	 9FzawDfa3COOCSjYZ+DuXwLYx9vvClEExaqeCS4Zrd2FvsGXZWkTUkvIPEaZJrO4W7
-	 udIVYRvtIEnYr/Xk+Gge2P2VKqPwG4iIdsO2O2xP01Cb6IQJDkYd8gp6ShSnW7PQLb
-	 PoDZvYy6UihaQ==
-Date: Sat, 28 Nov 2026 23:23:07 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Jishnu Prakash
- <jishnu.prakash@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2 5/7] iio: adc: qcom-spmi-adc5-gen3: Free TM auxiliary
- device wrapper in release callback
-Message-ID: <20261128232307.672c92ba@jic23-hlaptop>
-In-Reply-To: <20261123075122.373060-6-lee@kernel.org>
-References: <20261123075122.373060-1-lee@kernel.org>
-	<20261123075122.373060-6-lee@kernel.org>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lhpdHpIJ
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-498f5fa5103so5438315f8f.2
+        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 16:09:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795910988; x=1796515788; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tXCJsGC4FpiLfqbzqDmexK+aSRO3JPPo7mJfxZf5234=;
+        b=lhpdHpIJkQ7UDlv439C8s48fQHZXYQBT0PeG9FIjYaXb1mzJuLRgo0KWfn7EgsILKB
+         wi1tkQNKjFBqCTz3RdCozzk/WOTSGQ73jlsGDxxsj2WfURbEZopBsUzYsjiATqkKf1E2
+         RGjdWarh2sKcZ3iuQ1TDkq6NoL25YE/KeCo9ViQHxkAdPU33eGvuRuuE6A/gkMPHqv7S
+         aL8IdIpSG2ICyJCcpIRG2EBs/l6sU/LsaxYT8xjsrgdTgPxjx5bZmixDj6nYBHIsU9Lj
+         /W9gyB2pbunLqL0iv1Tt2Dguq+pwmFQJIJlAipILLJQAVHOm9qlR/3NBVzkUVghH6bqZ
+         Y+zA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795910988; x=1796515788;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tXCJsGC4FpiLfqbzqDmexK+aSRO3JPPo7mJfxZf5234=;
+        b=teyHVn9KQYiY1GxFEOYfcCT0HGtE2lNeUM8YaiFT4l+MPnko0iWyvqU+7tBHCGJ2GY
+         1ppEdQ4EWVBWdCbiogZjCCj+2O2PCubSBJBWPuv5Kdo0zDTnaQDOin53Z0mkm+7n6bmR
+         s2upgWtVzvP8BKi64f/35TMCEk4H71SsMJTa+PEjsLo1UXQexPuDbGlIp+kiwS5k2nyi
+         UBSizuzYSD29IqlUXqrDcMeX4Nk7sB/P8KhMlHj93A7o/S9bmgBAwp/2JlrYrZzspNbk
+         9yrg94jKchD/2+Jp/ZS00g8vOlplc06G1rhX6UtdrmiYiCPZhboi+fKVw+Xf3K2DIUc1
+         TCPA==
+X-Forwarded-Encrypted: i=1; AL+hErHOtU+eXDfAMAhCYktN0nsD54Aaw8OGaQoxTUMT16NBOVidxwTgw1+dTiAsjZkOBdnVWv6P038=@vger.kernel.org
+X-Gm-Message-State: APuU4Z97QVO3YAOjNMVgJuVvg3m5kJfrB6ux2MAdGBiwAS6AXN3ASWu0
+	IZxyPwgMumi7Nf3gsNQvwJ+U9WbAM16gID6TBCEwo8WHsUlX77UaM6Tt
+X-Gm-Gg: AZFdTZcuEXIWoHJQcEYi65qPTyzc0dMg6lNooeVQJobB2O+rrvSEkauDGsqKN5J8QvM
+	Zoxb/spGv9/YU20sSrJWTgtdje2AW3RtZKbLkax4DXzXG0dcHGi7dvsjfhozMEvd09hDnR5UufD
+	Olb4kcfxgPEBohhEFvtd4Y7stJi4BmKk1GL0ynqip9RtILMcvFrc10uSWREHi5W5SRKAzw7fQ5W
+	wYSavxfMHTGda9xftYkpp9wqZ17KFxE0v0gwBzsJKOwJQCKAsMvAqXaQQpMV/P7DdgT91itqONH
+	YMM9Zh+H7lcOrZohzgUK+eIlUM/AxeqlO2FTwBpY9jzmF8bxw6MNmfwzorF3b5VF/Kjc/M2PWBQ
+	uMEW+VWtk+ZxVsjDSqS4rJmrvSCAEShyh4daPmz9A/UUuY3/iV8ObPFodMo0C79bSM1Pl3+HEAE
+	YjdLGE9EKNYyabMy2NSbLN2PyBoNCRVd7sm8B7mMyyQEQHqh0IXd8Vns5bj9LIaBdJt/sSJhYwk
+	LqCrbv+U75UOmdNAvkdmEVGiDrCqzZ70cHSDIHpEFRCIG2jKb4049NPNNmOa2/fTJAJUp/55Zzd
+	aoaa+noI9h78MEoaKQz6y0a58s0Q6I4RYSlKZ/mEEMazWN9iJGdrmAYUNPG7XhlfhbMXfG4ty5A
+	=
+X-Received: by 2002:a5d:5c05:0:b0:4b7:760c:71ac with SMTP id ffacd0b85a97d-4b7760c729emr33823961f8f.24.1795910988389;
+        Sat, 28 Nov 2026 16:09:48 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm40677127f8f.19.2026.11.28.16.09.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 16:09:47 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>
+Cc: Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Sean Paul <sean@poorly.run>,
+	Marijn Suijten <marijn.suijten@somainline.org>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	freedreno@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Vladimir Bely <vlwwwwww@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/msm/gem: defer shared GPU VM teardown until last VMA user
+Date: Sun, 29 Nov 2026 03:09:44 +0300
+Message-ID: <20261129000944.986285-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,160 +106,119 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 23 Nov 2026 07:50:31 +0000
-Lee Jones <lee@kernel.org> wrote:
+After the conversion to drm_gpuvm, msm_gem_close() tears down the
+object's VMAs in ctx->vm whenever a userspace GEM handle is closed.
 
-> struct tm5_aux_dev_wrapper embeds a reference-counted struct
-> auxiliary_device, whose memory must be released from its dev.release
-> callback once the final device reference is dropped.
-> 
-> Allocating the wrapper and its tm_props array with parent-managed
-> devm_*() helpers and providing an empty adc5_gen3_aux_device_release()
-> causes parent devres teardown to free both allocations immediately when
-> the parent unbinds, even if external references to the embedded struct
-> device are still held.  It also leaks the OF node reference taken by
-> device_set_of_node_from_dev().
-> 
-> Allocate the wrapper and tm_props array without devm, release them
-> together with the OF node reference in adc5_gen3_aux_device_release(),
-> and register auxiliary_device_destroy() via devm_add_action_or_reset()
-> once the auxiliary device has been added.
-> 
-> Fixes: baff45179e90 ("iio: adc: Add support for QCOM PMIC5 Gen3 ADC")
-> Closes: https://sashiko.dev/#/bug/linux-b738d116-f32b-4edf-aa73-77827b79a407
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+On GPUs without per-process pagetables (a2xx..a5xx, or when private VM
+creation falls back to the global GPU VM), every context shares
+priv->gpu->vm. When a buffer is shared between processes (e.g. an
+application and a compositor via dma-buf), closing the handle in one
+process unmaps the buffer from the shared GPU VM while the other process
+is still using it, causing continuous GPU IOMMU faults and display
+corruption.
 
-For this and next looking for a tag from Jishnu or someone else
-familiar with the part.
+Skip tearing down ctx->vm in msm_gem_close() when ctx->vm ==
+priv->gpu->vm, and instead tear down the global GPU VM mapping in
+msm_gem_vma_put() once vma_ref drops to zero (the same mechanism already
+used for the shared kms->vm). Otherwise the drm_gpuvm_bo keeps a
+reference on the GEM object and every GPU-mapped buffer leaks.
 
-thanks,
+Check has_vma() under the object's reservation lock first so GPUs with
+per-process pagetables (where user objects are not mapped in
+priv->gpu->vm) avoid waiting on fences or taking the global GPU VM lock.
 
-Jonathan
+Tested on MSM8916 / Adreno 306 (Samsung Galaxy A3, SM-A300F): eliminates
+GPU IOMMU faults without leaking GEM objects.
 
+Fixes: 111fdd2198e6 ("drm/msm: drm_gpuvm conversion")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+---
+ drivers/gpu/drm/msm/msm_gem.c | 45 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 44 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/gpu/drm/msm/msm_gem.c b/drivers/gpu/drm/msm/msm_gem.c
+index 6ee0e7d14..88a46ec3c 100644
+--- a/drivers/gpu/drm/msm/msm_gem.c
++++ b/drivers/gpu/drm/msm/msm_gem.c
+@@ -56,6 +56,7 @@ static void put_iova_spaces(struct drm_gem_object *obj, struct drm_gpuvm *vm,
+ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
+ {
+ 	struct msm_context *ctx = file->driver_priv;
++	struct msm_drm_private *priv = obj->dev->dev_private;
+ 	struct drm_exec exec;
+ 
+ 	update_ctx_mem(file, -obj->size);
+@@ -77,6 +78,17 @@ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
+ 	if (msm_context_is_vmbind(ctx))
+ 		return;
+ 
++	/*
++	 * GPUs without per-process pagetables (a2xx..a5xx, or when private VM
++	 * creation falls back to the global GPU VM) hand every context
++	 * priv->gpu->vm.  Tearing down VMAs there on handle close unmaps
++	 * buffers that other processes still use (e.g. a dma-buf shared with
++	 * the compositor), which then fault on their stale iova.
++	 * msm_gem_vma_put() above tears them down after the last user.
++	 */
++	if (priv->gpu && ctx->vm == priv->gpu->vm)
++		return;
++
+ 	/*
+ 	 * TODO we might need to kick this to a queue to avoid blocking
+ 	 * in CLOSE ioctl
+@@ -89,8 +101,22 @@ static void msm_gem_close(struct drm_gem_object *obj, struct drm_file *file)
+ 	drm_exec_fini(&exec);     /* drop locks */
+ }
+ 
++static bool has_vma(struct drm_gem_object *obj, struct drm_gpuvm *vm)
++{
++	struct drm_gpuvm_bo *vm_bo;
++
++	guard(gem_lock)(obj);
++
++	drm_gem_for_each_gpuvm_bo(vm_bo, obj) {
++		if (vm_bo->vm == vm)
++			return true;
++	}
++
++	return false;
++}
++
+ /*
+- * Get/put for kms->vm VMA
++ * Get/put for shared (kms->vm and global gpu->vm) VMAs
+  */
+ 
+ void msm_gem_vma_get(struct drm_gem_object *obj)
+@@ -105,6 +131,23 @@ void msm_gem_vma_put(struct drm_gem_object *obj)
+ 	if (atomic_dec_return(&to_msm_bo(obj)->vma_ref))
+ 		return;
+ 
++	/*
++	 * Without per-process pagetables, every context maps the object in
++	 * the shared global GPU VM, see msm_gem_close().  Drop that mapping,
++	 * and the reference it holds on the object, once the last user is
++	 * gone.  Check has_vma() first so GPUs with per-process pagetables
++	 * don't wait on fences or lock the global GPU VM.
++	 */
++	if (priv->gpu && priv->gpu->vm && has_vma(obj, priv->gpu->vm)) {
++		struct drm_exec exec;
++
++		dma_resv_wait_timeout(obj->resv, DMA_RESV_USAGE_BOOKKEEP, false,
++				      MAX_SCHEDULE_TIMEOUT);
++		msm_gem_lock_vm_and_obj(&exec, obj, priv->gpu->vm);
++		put_iova_spaces(obj, priv->gpu->vm, true, "vma_put");
++		drm_exec_fini(&exec);     /* drop locks */
++	}
++
+ 	if (!priv->kms)
+ 		return;
+ 
 
-> ---
-> 
-> v1 => v2:
->  - Allocate tm_props without devm and release it alongside the OF node
->    reference in adc5_gen3_aux_device_release() (Jonathan)
->  - Move auxiliary_device_init() earlier and register
->    auxiliary_device_destroy() via devm_add_action_or_reset(), avoiding
->    devm_release_action() (Andy, Jonathan)
->  - Note: <linux/container_of.h> is already included
-> 
->  drivers/iio/adc/qcom-spmi-adc5-gen3.c | 57 +++++++++++++--------------
->  1 file changed, 27 insertions(+), 30 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-> index a23eb5c9096d..85450aa37e65 100644
-> --- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-> +++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-> @@ -21,9 +21,11 @@
->  #include <linux/kernel.h>
->  #include <linux/module.h>
->  #include <linux/mutex.h>
-> +#include <linux/of.h>
->  #include <linux/platform_device.h>
->  #include <linux/property.h>
->  #include <linux/regmap.h>
-> +#include <linux/slab.h>
->  #include <linux/types.h>
->  #include <linux/unaligned.h>
->  
-> @@ -598,24 +600,22 @@ static int adc5_get_fw_data(struct adc5_chip *adc)
->  	return 0;
->  }
->  
-> -static void adc5_gen3_uninit_aux(void *data)
-> +static void adc5_gen3_aux_device_release(struct device *dev)
->  {
-> -	auxiliary_device_uninit(data);
-> -}
-> +	struct tm5_aux_dev_wrapper *aux_device =
-> +		container_of(dev, struct tm5_aux_dev_wrapper, aux_dev.dev);
->  
-> -static void adc5_gen3_delete_aux(void *data)
-> -{
-> -	auxiliary_device_delete(data);
-> +	of_node_put(dev->of_node);
-> +	kfree(aux_device->tm_props);
-> +	kfree(aux_device);
->  }
->  
-> -static void adc5_gen3_aux_device_release(struct device *dev) {}
-> -
->  static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
->  {
->  	struct tm5_aux_dev_wrapper *aux_device;
->  	int i, ret, i_tm = 0;
->  
-> -	aux_device = devm_kzalloc(adc->dev, sizeof(*aux_device), GFP_KERNEL);
-> +	aux_device = kzalloc_obj(*aux_device);
->  	if (!aux_device)
->  		return -ENOMEM;
->  
-> @@ -624,11 +624,20 @@ static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
->  	aux_device->aux_dev.dev.parent = adc->dev;
->  	aux_device->aux_dev.dev.release = adc5_gen3_aux_device_release;
->  
-> -	aux_device->tm_props = devm_kcalloc(adc->dev, adc->n_tm_channels,
-> -					    sizeof(*aux_device->tm_props),
-> -					    GFP_KERNEL);
-> -	if (!aux_device->tm_props)
-> +	ret = auxiliary_device_init(&aux_device->aux_dev);
-> +	if (ret) {
-> +		kfree(aux_device);
-> +		return ret;
-> +	}
-> +
-> +	device_set_of_node_from_dev(&aux_device->aux_dev.dev, adc->dev);
-> +
-> +	aux_device->tm_props = kzalloc_objs(*aux_device->tm_props,
-> +					    adc->n_tm_channels);
-> +	if (!aux_device->tm_props) {
-> +		auxiliary_device_uninit(&aux_device->aux_dev);
->  		return -ENOMEM;
-> +	}
->  
->  	aux_device->dev_data = &adc->dev_data;
->  
-> @@ -639,28 +648,16 @@ static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
->  		i_tm++;
->  	}
->  
-> -	device_set_of_node_from_dev(&aux_device->aux_dev.dev, adc->dev);
-> -
->  	aux_device->n_tm_channels = adc->n_tm_channels;
->  
-> -	ret = auxiliary_device_init(&aux_device->aux_dev);
-> -	if (ret)
-> -		return ret;
-> -
-> -	ret = devm_add_action_or_reset(adc->dev, adc5_gen3_uninit_aux,
-> -				       &aux_device->aux_dev);
-> -	if (ret)
-> -		return ret;
-> -
->  	ret = auxiliary_device_add(&aux_device->aux_dev);
-> -	if (ret)
-> -		return ret;
-> -	ret = devm_add_action_or_reset(adc->dev, adc5_gen3_delete_aux,
-> -				       &aux_device->aux_dev);
-> -	if (ret)
-> +	if (ret) {
-> +		auxiliary_device_uninit(&aux_device->aux_dev);
->  		return ret;
-> +	}
->  
-> -	return 0;
-> +	return devm_add_action_or_reset(adc->dev, auxiliary_device_destroy,
-> +					&aux_device->aux_dev);
->  }
->  
->  void adc5_gen3_mutex_lock(struct device *dev)
+base-commit: dca2f1b25860f8caa0406f858e76a3a21671a012
+-- 
+2.43.0
 
