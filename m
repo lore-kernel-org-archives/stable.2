@@ -1,101 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795911597;
-	b=UDTOs5PyygiTeYelsbvZejjPdg2Vph5n9IGpn/Ej6QPkriKQyifm3Q2tEawjrQARi+vN
-	 ElcNp+8e9wW5GeMmvNV21AGMNNomdyvwkVnDXFb+WaDgbKIUMflBPmsKI2XjRtyO23u/5
-	 d9w7as42GpDAKFtHvpL1HPvYd0LMVYwX48oPucM7CcOmNVV+UDBnfQGDxC5fyLoqxno7k
-	 ZaRLjiqOBvEKVx8P43T26I1TR3xjvxJblwUwwjlaWnlK15KX5QUN2Vioftfg3YnHEFx0B
-	 IbE1kwgtNj6dKS6Ar05M+ekCm0g88lJPRLs/NMMhIYnkql6BzOZsPbW9ronzKKdh1AA==
+	t=1795912623;
+	b=VYDdUsdzei4QfkHiI6vp7fBFvJRkiMwuarXRvNB7wVtBXN8fZzenyM9d9vN46mHn0Qu5
+	 DV0mfsP/AnVz8CxTnpMbwifSTlEkw3UQfNh/0MgWDKY1La1ZLKWlkO4eIxomTVJEmyN/U
+	 9T1TxveZgPoFkWs15oGs5U5tdcY5BDxjkSd2ui+JfGFobl5X2KnWIEQxtuKmIskweH068
+	 IJ+jt9aux32hccWmVJ1IGGKRIoSARh+OLPV//eLPp6EoKSoXwrcs527SeXk2uFreBEJk+
+	 zmSeS7CfT9QuZ0XQqWeh1nRg9+I/Z5XJ9cZ3fszBLJpfiSmHtbzjSj7KAj5WioVQygA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795911597;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=k2wxmhv6iKeBUcjM0Ad8mVlQNmPadE9RdMepI0RA4dM=;
-	b=FAXKybNJzAU8pyW6Iajo+036dI5TkkXy4SA8wSVOWXkzW/LZFSRNrNmlMDknClJS7GWq
-	 KuncOHXv5ZKdr3ThF1xEFpEOtf8u/Hp2NfufVPuw1p1smr8dRPIoLib6LHSBqtvd8PVa2
-	 ZMSehBaVoYPLvkFfZhsaJgTDVjzGHHXxurAHhVhI7Nadks4TOaudizpBRN8TkhCYNZ7GS
-	 Yn46kTTSV8mXmLBI1xZ/yVeixYJPREiWpSshbznU8CoIuZT2o1RkWgRYZrgy2n9iPdUST
-	 U6MLz0Ctuyechbhpg19i/etgprp8DblcihTZT0B4ddLwfFhiXszSBvCSQdEz87Jjb7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795912623;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9bQU8r5RX/UsBC/kSsT2+z0QnxEmJIL6qJmtdUca0tQ=;
+	b=DAG5A3zBarIlOonraeqcMq8D5XIR2AKZe5rMGzP0DVdxT4n/RP1FFwT9pgnyWGMC4O6I
+	 kq893tQiao0+v97ilb2n5RLI4T+hF61kyhY135Y0vmE3a97vmyHp/aN2s53gFq4c4F9A0
+	 Tl2/IVvFpctW4zKd5EYx8sew/ZFhquD24nzNSjPlUQE8NlhnaHy5IUXJC5rmHDAIZUlDh
+	 Sj/FbGaa5EXlRKGeIAwzgCMODnLEDN+b6ujqKsys85W10lsRsryQUunvbDYttorrOmSNI
+	 rTXDh6LlYnWsH1UCATu5xYGP6HcTgKCnmLpkhGfYSCA4AnCdv9SEKdGEuKrgusX2xbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cQznylAj;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOGtwC4S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3E3E606A338
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 00:19:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3E3E606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98D72606A321;
+	Sun, 29 Nov 2026 00:37:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cQznylAj
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-49d05d51553so64044495e9.2
-        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 16:19:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795911595; x=1796516395; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=k2wxmhv6iKeBUcjM0Ad8mVlQNmPadE9RdMepI0RA4dM=;
-        b=cQznylAjI9VDcE30aH8aUIKlVtLVKRZC5J1/Lb/QkyT+bSUY4qTBAxkBcDC/lwLmdX
-         2Y4gXQyl0iXSRPt5TBrcaFWNLjGKLHwkmyBmcUuvDsEuIHVygRyWxebXJ+XDrScjecNj
-         leocvHP+OVG+DKIU+rG5mzrSaMS+dSUYA4t9BrO53ZHm7dXmG5aqGHolNIYBOxSEEKWu
-         /lPRqTTjtz1Mp3Z50Np0lclyQFjG5awgNKYjIrtXVeNVfDrq9VSwd2jEBbJDSK71nERT
-         dV7DoZSqiJKgR+lt8eN2+X+yhPFLNFODKC9Zln5B4TBCe7phqBQ2hPSPtp4YqTttEnri
-         /cYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795911595; x=1796516395;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=k2wxmhv6iKeBUcjM0Ad8mVlQNmPadE9RdMepI0RA4dM=;
-        b=XfjiczdgDc1xA7cG5Yk4tpLLgXUZg5MmkipRJ5qxpu/0Af18aFISZeFoY5TuCymrSt
-         nhF/qtv5tWgyOnsRCXXh/zS8ISv+jqqlHfgcOBEVNCUVRqnS/EWCkRJ9nm+Sc2uZy4Rr
-         hY5ByqPxg3aKdRePgKc+rHF10wKlD62qIHEgxS8+aXc6i4dtXSGqbVxFH1Cfj1zDitPh
-         /FX6/hnbhpM36dVeBGD29COc1BqeQPkjT+XbarT2eg+ukKhEf+NwW9ry4WfjXLbZfmO2
-         MxVZjzbv0VfiZj7E4Wmzkeg8Tx2bWwACy8YjW+dqj3kjc/7if66qVi2GdtoiRYialOr3
-         pjWg==
-X-Forwarded-Encrypted: i=1; AL+hErGb5MqPSfKgmoMdNnYp102RC1FMjZRRlshx2YSMy4fy9idqxZnuPyRhVRnxXC1VaSGLOakIDLY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Iuz4QGmD/q/4yA8G0VITtw+7LCvJmAiq/B9lDu5qrvYOUuRD2
-	PE4CEJYXPeriSwWMhZeDKiYUVsTgh3Sq9Q/znKgQMW6rHq0brP4Htr1S
-X-Gm-Gg: AZFdTZfhQRoF9zlC8h94OWDJth3991IxvptwGpxbFRwnogfqQ3yAjMEKmVgX4u2j2P8
-	0FhiaIMB+HTFJiAX6jWATGeLZIGgKctyGDtzQaHy0jcKs/QhBsH2c6c+ouYD2YTx3taqKgGQtcD
-	g1t4lwzw85cennoLzhNEibZ8bg7NQGQXZU91qJokBVCVvSXe7fhnzEGgP1OJPCLTXdIZpAg6FwQ
-	qJlOmbdQ/mBN9oqtFBPPlbeeiOy2kDwsHLBClUS39p4qljchr5JgZJw+7MZ4HZRAvN0T1OxTdNe
-	yZn1rjUqZxwYPL3D49w1jab3zXwq553xZ7fRL48ibgqrS6BD/1VnVrsb6vwCLnA7eGzOnwJOTtA
-	ZI9S9K2OOrVLKJbYkuK2o/V9WGzWf6rIEfKbtBfqQ5rEV5tMTFoTSVQ/DtQRrjsFzzTkRvfac02
-	cbDFWMe2X+gTv6TBfX1lEcp1no41o1zW/Xdqk1UN21ZQp6RXoHqGmEzzUw0FJgoz53oMR5nEdCn
-	8/WO10kmM76w27jz0GRNZ6ESxCB9qiDSL2T2mvi4lWrd35mKIv2I/ymYCiBCExzachIpC4gIDIm
-	ZoERbgrKHMqhubsySD/wtZ4r4OWweaUr49evttgknW4Q0KKs2B+TaXbM1StR11Uu4uk8ASML4SP
-	0V+88xZqUb4+fqZGksz28
-X-Received: by 2002:a05:600c:3b91:b0:4bb:7e4e:de53 with SMTP id 5b1f17b1804b1-4bb8881059bmr703514815e9.12.1795911595135;
-        Sat, 28 Nov 2026 16:19:55 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8526cbd0sm1090245385e9.0.2026.11.28.16.19.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 16:19:54 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Vladimir Bely <vlwwwwww@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] ASoC: qcom: q6asm-dai: retry playback queuing on -EAGAIN
-Date: Sun, 29 Nov 2026 03:19:51 +0300
-Message-ID: <20261129001951.991080-3-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261129001951.991080-1-vlwwwwww@gmail.com>
-References: <20261129001951.991080-1-vlwwwwww@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOGtwC4S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A84741F0092F;
+	Sun, 29 Nov 2026 00:37:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795912623;
+	bh=9bQU8r5RX/UsBC/kSsT2+z0QnxEmJIL6qJmtdUca0tQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=lOGtwC4SswG+tgzT3cTlH9b2wOvO8J0kQ0beAfz0KBemcZAgPmJMwtmxqdSVsdELB
+	 jgBlyDez52geTmUnkRqV29/r2bCNncsqi8hEFGLeus2tMGSiRD/FeQ1dztE0GkBW1S
+	 iiSUZpX6rTVl+7jDIAoS1jOtei4vrsDKHhVd0uKhBBvu0xdVcdK7HtWzK9Ttu3nGS/
+	 XM3NYteS/AYuNhwgQkl6UGCSIL1kLPH7kic/FG31c4rrtRWVJp0W8dRDhJ4KbWOrGB
+	 Nd3UuDf2RoJYdhoPNPCeUAd2Hhqg67zBOhkF+juX9NiJ89s0CW97zi4X/q4T7ONPrT
+	 Fy+avWuGb3QrA==
+Subject: Re: [PATCH net v5 1/6] igb: don't touch rings that don't exist when
+ disabling an XSK pool
+From: netdev-bot+sashiko@kernel.org
+To: antonio@mandelbit.com
+Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ janislacis06@gmail.com, kurt@linutronix.de, joe@dama.to,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Sun, 29 Nov 2026 00:37:02 +0000
+Message-ID: <179591262227.3135.16082413579804949790@kernel.org>
+In-Reply-To: <20261124235723.1135808-2-antonio@mandelbit.com>
+References: <20261124235723.1135808-2-antonio@mandelbit.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,121 +65,332 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-q6asm_dai_ack() tries to queue every available playback period to the
-DSP in a single burst via q6asm_write_async(). Each period sends an APR
-packet using rpmsg_trysend(), which can fill the small SMD FIFO on older
-SoCs such as MSM8916 and return -EAGAIN. Currently q6asm_dai_ack()
-treats -EAGAIN as a fatal error and aborts playback right at start.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Extract a locked helper q6asm_dai_queue_playback() (initializing
-prtd->lock in q6asm_dai_open(), which was previously only initialized in
-q6asm_dai_compr_open()) that stops cleanly on -EAGAIN without advancing
-queue_ptr, and call it again from ASM_CLIENT_EVENT_DATA_WRITE_DONE once
-the DSP hands a buffer back. Also wrap queue_ptr against
-runtime->boundary so long-running playback does not underflow.
+Critical: 0 · High: 1 (3) · Medium: 1 (1) · Low: 0
 
-Tested on MSM8916 (Samsung Galaxy A3, SM-A300F).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: e386c2cf3df2 ("ASoC: qcom: q6asm-dai: schedule all available frames to avoid dsp under-runs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
----
- sound/soc/qcom/qdsp6/q6asm-dai.c | 58 +++++++++++++++++++++++++-------
- 1 file changed, 46 insertions(+), 12 deletions(-)
+- [High] At this commit, the new `qid < adapter->num_rx_queues` check in
+  igb_xsk_pool_disable() and the num_tx_queues check in…
+- [Medium] The new comment in igb_xsk_pool_disable()
+  (drivers/net/ethernet/intel/igb/igb_xsk.c:161-163) and the commit…
 
-diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-dai.c
-index 57cbce2bb..a21b93c3e 100644
---- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-@@ -179,6 +179,42 @@ static const struct snd_compr_codec_caps q6asm_compr_caps = {
- 	.descriptor[0].formats = 0,
- };
- 
-+/*
-+ * Queue the periods the application has written so far. Each period is one
-+ * APR packet sent with rpmsg_trysend(), and a burst can fill the small SMD
-+ * FIFO (-EAGAIN). That is not an error: stop and retry when the DSP hands a
-+ * buffer back (DATA_WRITE_DONE).
-+ */
-+static int q6asm_dai_queue_playback(struct q6asm_dai_rtd *prtd)
-+{
-+	struct snd_pcm_runtime *runtime = prtd->substream->runtime;
-+	int ret;
-+
-+	guard(spinlock_irqsave)(&prtd->lock);
-+
-+	while (prtd->state == Q6ASM_STREAM_RUNNING) {
-+		snd_pcm_sframes_t avail = runtime->control->appl_ptr - prtd->queue_ptr;
-+
-+		if (avail < 0)
-+			avail += runtime->boundary;
-+		if (avail < runtime->period_size)
-+			break;
-+
-+		ret = q6asm_write_async(prtd->audio_client, prtd->stream_id,
-+					prtd->pcm_count, 0, 0, 0);
-+		if (ret == -EAGAIN)
-+			break;
-+		if (ret < 0)
-+			return ret;
-+
-+		prtd->queue_ptr += runtime->period_size;
-+		if (prtd->queue_ptr >= runtime->boundary)
-+			prtd->queue_ptr -= runtime->boundary;
-+	}
-+
-+	return 0;
-+}
-+
- static void event_handler(uint32_t opcode, uint32_t token,
- 			  void *payload, void *priv)
- {
-@@ -192,6 +228,9 @@ static void event_handler(uint32_t opcode, uint32_t token,
- 		break;
- 	case ASM_CLIENT_EVENT_DATA_WRITE_DONE:
- 		snd_pcm_period_elapsed(substream);
-+		/* Push the periods left behind by a full SMD FIFO */
-+		if (q6asm_dai_queue_playback(prtd) < 0)
-+			pr_err_ratelimited("q6asm-dai: Error queuing playback buffer\n");
- 		break;
- 	case ASM_CLIENT_EVENT_DATA_READ_DONE:
- 		snd_pcm_period_elapsed(substream);
-@@ -321,19 +360,13 @@ static int q6asm_dai_ack(struct snd_soc_component *component, struct snd_pcm_sub
- {
- 	struct snd_pcm_runtime *runtime = substream->runtime;
- 	struct q6asm_dai_rtd *prtd = runtime->private_data;
--	int i, ret = 0, avail_periods;
--
--	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK && prtd->state == Q6ASM_STREAM_RUNNING) {
--		avail_periods = (runtime->control->appl_ptr - prtd->queue_ptr)/runtime->period_size;
--		for (i = 0; i < avail_periods; i++) {
--			ret = q6asm_write_async(prtd->audio_client, prtd->stream_id,
--					   prtd->pcm_count, 0, 0, 0);
-+	int ret = 0;
- 
--			if (ret < 0) {
--				dev_err(component->dev, "Error queuing playback buffer %d\n", ret);
--				return ret;
--			}
--			prtd->queue_ptr += runtime->period_size;
-+	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
-+		ret = q6asm_dai_queue_playback(prtd);
-+		if (ret < 0) {
-+			dev_err(component->dev, "Error queuing playback buffer %d\n", ret);
-+			return ret;
- 		}
- 	}
- 
-@@ -395,6 +428,7 @@ static int q6asm_dai_open(struct snd_soc_component *component,
- 	if (prtd == NULL)
- 		return -ENOMEM;
- 
-+	spin_lock_init(&prtd->lock);
- 	prtd->substream = substream;
- 	prtd->audio_client = q6asm_audio_client_alloc(dev,
- 				(q6asm_cb)event_handler, prtd, stream_id,
+Pre-existing issues:
+- [High] The new gate in igb_xsk_pool_disable() is `netif_running() &&
+  igb_xdp_is_enabled() && qid < adapter->num_rx_queues`…
+- [High] igb_txrx_ring_disable() zeroes TXDCTL for tx_ring[qid], then
+  calls igb_clean_tx_ring() and later igb_configure_tx_ring() on it.
+- [High] In igb_xsk_pool_disable(), igb_realloc_rx_buffer_info(rx_ring,
+  false) can fail with -ENOMEM (vmalloc).
+- [Medium] This patch adds igb_xsk_tx_ring() ("With VFs, the device has a
+  single Tx queue but can have more Rx queues") and changes the pool-…
+
+--
+
+igb: don't touch rings that don't exist when disabling an XSK pool
+
+This patch makes igb_txrx_ring_disable() and igb_txrx_ring_enable() skip
+the Tx ring when qid is at or beyond num_tx_queues. It also makes
+igb_xsk_pool_disable() skip ring teardown when qid is at or beyond
+num_rx_queues, covering 82576 with VFs and the MSI fallback on resume.
+
+Link: https://lore.kernel.org/netdev/20261116153041.3002666-2-antonio@mandelbit.com/
+
+> diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+> index ce4a7b58cad2f..3b4212a9521e0 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_xsk.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+> @@ -31,15 +31,22 @@ static int igb_realloc_rx_buffer_info(struct igb_ring *ring, bool pool_present)
+>  	return 0;
+>  }
+>  
+> +/* With VFs, the device has a single Tx queue but can have more Rx queues */
+> +static struct igb_ring *igb_xsk_tx_ring(struct igb_adapter *adapter, u16 qid)
+> +{
+> +	return qid < adapter->num_tx_queues ? adapter->tx_ring[qid] : NULL;
+> +}
+> +
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but this helper now treats a
+queue that has an Rx ring using the pool and no Tx ring as a supported
+state. Does igb_xsk_wakeup() need the same handling?
+
+It still rejects such a queue before it gets to the XDP_WAKEUP_RX branch:
+
+igb_xsk_wakeup() {
+    ...
+	if (qid >= adapter->num_tx_queues)
+		return -EINVAL;
+
+	ring = adapter->tx_ring[qid];
+
+	if (!READ_ONCE(ring->xsk_pool))
+		return -EINVAL;
+    ...
+}
+
+Take a socket bound to queue 1 on 82576, with VFs enabled afterwards.
+num_tx_queues becomes 1 while real_num_rx_queues stays 2, and
+igb_configure_rx_ring() keeps Rx ring 1 in zero-copy mode. Every
+need_wakeup Rx kick for that queue would then fail. Rx would only make
+progress on hardware or watchdog interrupts.
+
+igb_xsk_pool_enable() also uses a different validity rule: it checks
+num_rx_queues plus both real_num_*_queues.
+
+>  static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+>  {
+> -	struct igb_ring *tx_ring = adapter->tx_ring[qid];
+> +	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
+>  	struct igb_ring *rx_ring = adapter->rx_ring[qid];
+>  	struct e1000_hw *hw = &adapter->hw;
+>  
+
+[ ... ]
+
+> @@ -47,24 +54,27 @@ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+>  	/* Rx/Tx share the same napi context. */
+>  	napi_disable(&rx_ring->q_vector->napi);
+>  
+> -	igb_clean_tx_ring(tx_ring);
+> +	if (tx_ring) {
+> +		igb_clean_tx_ring(tx_ring);
+> +		memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
+> +	}
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does the "Rx/Tx share the
+same napi context" assumption hold when IGB_FLAG_QUEUE_PAIRS is clear?
+
+igb_set_flag_queue_pairs() leaves the flag clear on 82575/i211. On
+82576/i350/i210 it also stays clear whenever rss_queues is at most
+max_rss_queues / 2, e.g. 82576 or i350 on a host with 4 or fewer CPUs.
+
+In that case igb_set_interrupt_capability() reserves one vector per Tx
+queue, and igb_alloc_q_vectors() allocates the Rx-only vectors first. So
+tx_ring[qid] sits on a different NAPI than rx_ring[qid], and that Tx NAPI
+is still enabled here.
+
+Three things can schedule that Tx NAPI:
+
+  - an interrupt for descriptors completed before TXDCTL was cleared
+  - the watchdog EICS kick
+  - igb_xsk_wakeup(XDP_WAKEUP_TX)
+
+It would then run igb_clean_tx_irq() while igb_clean_tx_ring() walks the
+same tx_buffer_info entries.
+
+igb_clean_tx_irq() doesn't check IGB_RING_FLAG_TX_DISABLED. Can both
+paths free or unmap the same skb or xdp_frame, and both report xsk
+completions?
+
+The re-enable side has the same issue. igb_configure_tx_ring(), called
+from igb_txrx_ring_enable(), can memset tx_buffer_info and reset the
+indices while that NAPI is still walking them.
+
+[ ... ]
+
+> @@ -148,7 +158,12 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
+>  		return -EINVAL;
+>  
+>  	rx_ring = adapter->rx_ring[qid];
+> -	if_running = netif_running(adapter->netdev) && igb_xdp_is_enabled(adapter);
+> +	/* The stack can know more queues than the device has, e.g. after a
+> +	 * fallback to fewer queues on resume: skip the rings it doesn't have.
+> +	 */
+
+[Severity: Medium]
+Is this comment still accurate once a resume has completed?
+__igb_resume() calls __igb_open(netdev, true), which passes the reduced
+counts to the stack:
+
+__igb_open() {
+    ...
+	/* Notify the stack of the actual queue counts. */
+	err = netif_set_real_num_tx_queues(adapter->netdev,
+					   adapter->num_tx_queues);
+    ...
+	err = netif_set_real_num_rx_queues(adapter->netdev,
+					   adapter->num_rx_queues);
+    ...
+}
+
+xsk_get_pool_from_qid() checks queue_id against real_num_rx_queues. After
+the resume, xsk_get_pool_from_qid(dev, 1) returns NULL, so
+igb_xsk_pool_disable() returns at the earlier check:
+
+	pool = xsk_get_pool_from_qid(adapter->netdev, qid);
+	if (!pool)
+		return -EINVAL;
+
+It never reaches the new num_rx_queues test. xsk_pool_dma_unmap() is
+skipped, so the pool's DMA mapping leaks, and xp_disable_drv_zc() hits
+its "Failed to disable zero-copy!" WARN. The leak and the WARN predate
+this patch.
+
+The new check seems to help only during the resume window itself, or
+when __igb_open() fails before netif_set_real_num_*() runs. The same
+applies to this part of the commit message:
+
+  "and igb can fall back from MSI-X to MSI with a single queue on resume"
+
+Two later patches in this series seem to fix this:
+
+  - "igb: fix RTNL assertion when resuming from runtime suspend" stops
+    lowering the real counts in __igb_open() on runtime resume.
+  - "igb: keep the stack's Rx queues that still have an XSK pool" adds
+    igb_set_real_num_queues().
+
+Should the comment and commit message here describe only the cases this
+patch handles?
+
+> +	if_running = netif_running(adapter->netdev) &&
+> +		     igb_xdp_is_enabled(adapter) &&
+> +		     qid < adapter->num_rx_queues;
+> +	if (if_running)
+> +		igb_txrx_ring_disable(adapter, qid);
+>  
+
+[Severity: High]
+This isn't a bug introduced by this patch, since the old gate behaved
+the same way. Does this check catch states where the rings exist and
+num_rx_queues is non-zero, but the rings aren't actually up?
+
+One such state is a failed resume. __igb_resume() first calls
+igb_init_interrupt_scheme(adapter, true), which reallocates the rings
+and q_vectors and restores num_rx_queues. If __igb_open(netdev, true)
+then fails, the error labels free the ring resources, and napi_enable()
+is never reached:
+
+err_set_queues:
+	igb_free_irq(adapter);
+err_req_irq:
+	igb_release_hw_control(adapter);
+	igb_power_down_link(adapter);
+	igb_free_all_rx_resources(adapter);
+err_setup_rx:
+	igb_free_all_tx_resources(adapter);
+
+netif_running() stays true. The real queue counts were not lowered
+either, so the pool is still found.
+
+Another is PCI error recovery. igb_io_error_detected() calls igb_down(),
+which napi_disable()s every q_vector, while netif_running() and the
+queue counts stay the same.
+
+Closing a zero-copy socket in either state takes this path:
+
+xp_release_deferred()
+  rtnl_lock()
+  ndo_bpf
+    igb_xsk_pool_disable()
+      igb_txrx_ring_disable()
+        napi_disable()
+
+This NAPI is already disabled, or was never enabled. Would
+napi_disable_locked() then spin forever with RTNL held?
+
+If napi_disable() did return, igb_txrx_ring_enable() would call:
+
+  - igb_configure_tx_ring(), which memsets the NULL tx_buffer_info
+  - igb_configure_rx_ring(), which writes IGB_RX_DESC(ring, 0) with
+    ring->desc == NULL
+
+This is still the case at the end of the series. The
+pm_runtime_get_sync() added to igb_xdp() later on doesn't help here.
+After a failed runtime resume it returns an error that is ignored, and
+it doesn't cover the PCI error path.
+
+Would checking test_bit(__IGB_DOWN, &adapter->state) here, as
+igb_xsk_wakeup() already does, close this?
+
+[Severity: High]
+Can this check race with a runtime resume?
+
+The new num_rx_queues test here and the num_tx_queues test in
+igb_xsk_tx_ring() rely on RTNL. __igb_resume(dev, true) rebuilds the same
+state without it:
+
+  - igb_init_interrupt_scheme() runs before the "if (!rpm) rtnl_lock()"
+  - __igb_open() also runs without RTNL when rpm is true
+
+igb_set_interrupt_capability() publishes the count:
+
+	adapter->num_rx_queues = adapter->rss_queues;
+
+igb_alloc_q_vectors() only fills adapter->rx_ring[] after that, and the
+NAPIs are enabled later still, in __igb_open().
+
+Suppose a zero-copy socket is closed while a runtime resume is running
+on pm_wq. Can this check pass while rx_ring[qid] is still NULL, so that
+igb_txrx_ring_disable() dereferences rx_ring->reg_idx? Or can it pass
+while the ring is allocated but its NAPI isn't enabled yet, so that
+napi_disable() never returns with RTNL held?
+
+If so, the "socket is closed while the device is runtime suspended" case
+from the commit message would still be reachable during the resume
+itself.
+
+The later patch "igb: resume the device before changing XDP or XSK
+settings" in this series adds pm_runtime_get_sync()/pm_runtime_put()
+around igb_xdp(). rpm_resume() waits for a resume that is already in
+progress, so the window is closed at the end of the series.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the error path right
+after this hunk seems to leave the queue half torn down:
+
+igb_xsk_pool_disable() {
+    ...
+	xsk_pool_dma_unmap(pool, IGB_RX_DMA_ATTR);
+
+	if (if_running) {
+		err = igb_realloc_rx_buffer_info(rx_ring, false);
+		if (err)
+			return err;
+
+		igb_txrx_ring_enable(adapter, qid);
+	}
+    ...
+}
+
+Suppose the vmalloc in igb_realloc_rx_buffer_info() fails. By then
+igb_txrx_ring_disable() has already:
+
+  - zeroed TXDCTL/RXDCTL
+  - set IGB_RING_FLAG_TX_DISABLED
+  - disabled the Rx NAPI
+  - cleaned both rings
+
+None of that is undone.
+
+rx_ring->xsk_pool and tx_ring->xsk_pool also stay set.
+xp_disable_drv_zc() only warns on the error, and xp_release_deferred()
+goes on to xp_destroy(pool).
+
+Would the next igb_down() then spin in napi_disable() on the
+already-disabled NAPI with RTNL held?
+
+When queues aren't paired, can the Tx NAPI, which is still running,
+reach the freed pool through igb_clean_tx_irq()?
+
+	xsk_pool = READ_ONCE(tx_ring->xsk_pool);
+	if (xsk_pool) {
+		if (xsk_frames)
+			xsk_tx_completed(xsk_pool, xsk_frames);
+		if (xsk_uses_need_wakeup(xsk_pool))
+
+igb_xsk_pool_enable() has the same pattern. If
+igb_realloc_rx_buffer_info() fails there, the rings and NAPI disabled by
+igb_txrx_ring_disable() are never re-enabled.
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261124235723.1135808-1-antonio%40mandelbit.com
