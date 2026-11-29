@@ -1,115 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795973588;
-	b=FHvV6UyuO1rG/xsurmlnjP/fnNqUqaWUaHVEpmfRMcrPhq1Fj+uRTBuiEzD7yDQ+CEZB
-	 ldHzbuzkHQyaa/u78BNG6dc6G7q8ZTHUANq7CR8BjGfbJRBREbO1MCiRTZ4yEiq3aunKY
-	 1g44M9BF3Hka3Q6biKwPHsyqIZzpt2EcdKMhm8Po7pKcqeqw8NQlToca6jNfP7cENsL/M
-	 dLrtKSHYaU4pjv/MFWY4qkxhpafkpDYC7fywEJ8+tmgQgX4wUF8rnO40+pWMP3STC/vI/
-	 dhkhfCGhsDyGj8GmJH/bkXJgJOTvkVRWw+1ZYqSnMMjD3YSuC+l0I01FRiFVVbEabAg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795973588;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=U9Eao83M2MmQdClKBZHlRRRX8MS44q73QrbkNsOgmWk=;
-	b=o8BWUXKTchKzOeZwbVkZqXJ7s+gXq2atXOIx8ocX3zMk84qzlOeu51u9jG9etQxvEA3O
-	 6kvxcgtntBQwYMp6rEvLHaNij8/bpOJUhEnxTRDnYmW2fI4soBF6F0oIBka84NaNF8on9
-	 uSh9U+qKP3ktSsch2GwXlGwuGLxujnSpTviOs1x0tLP+Z1F5U98Y3dqfVDeIk+kJmT2AD
-	 l+vU4S7JTB9OalTTieV36UBLBqqGNrdfRdEAlTCaWIMyaHQPRvQdsxnQDnnHrCLEFy96i
-	 hc7TF2umEVReiXZzL+B3s8Vx0Z9ed7MgJK9a434L0xokD5/aGJn3ydX+wWRZDlvLbQg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=cb1tZhrV;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Cm32tz+I;
-	arc=none smtp.remote-ip=202.12.124.145
-Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795974044;
+	b=zKbylHC+31tWk+tzlbPQo60z8RTJFaH/3oK5LBupfnN735Yj+WZsTrZ6E37rfFI6WySK
+	 qvIkquLB7MO57i0cjl/jjNc4Bdb/OqiDtVsR446D+mVD5Bkq0b1pPCfXVpyFY/Je0QUu4
+	 RdgFLBd/lLmZRKrfapkNtHZa+2wrAhjUBS5n7Beof8+qbRGDuxCYg8uFJXXkO7TR4StYd
+	 GvOrUvy7OGAIrZTStmQFnfkhEUB+EJZe36wW4q/25rh6jkrohoimJIyqLPLlexMZA9hlZ
+	 wlodMiizbe7ekTxZp6b+oEXEGrr9n/SRh2aYMo3VmWQBYyjrdN69JaCPnY0WXi3u08g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795974044;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tHtViJJsVpO7ochSSDMwQjvEK9IB3st1eAn9hl774cE=;
+	b=S4PlCdCGr7KufnOSdGNobX22VUji+vVz8mMwefP3/kkCST/WbaeQ7ItWNMvQ7c3pg5GR
+	 WibNqA1ZnNWcG4Qaq8nZZPClgXpvAFB8jKL6ebqUhz/8ieX0V3llbQELjQgkOGFD5Bd6E
+	 01MEKGdhYM18ioV97gb2HoCIgVe9sf4Dg+/G3XGh+y96TuvpSqEOIIUTDIvrtb9jAeZ1B
+	 XTtFeGojxG/U/WoEaHGsX/7GZJWQNqE8Y7he1MOZBYIlsO7oqVYH28LsgOIQEoOH8doAv
+	 wYKWhtWxIMuPqnzEwyB0KftgpQORVwVjpO0VKU1mCeMN7LKR3SGJjPoCsJjQga1Siug==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=hTt1uvnj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3DAE606A32F
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 17:33:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3DAE606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2633B606A325
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 17:40:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2633B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=cb1tZhrV;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Cm32tz+I
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.stl.internal (Postfix) with ESMTP id 326A61D002DE
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 12:33:07 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-03.internal (MEProxy); Sun, 29 Nov 2026 12:33:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1795973585;
-	 x=1796059985; bh=U9Eao83M2MmQdClKBZHlRRRX8MS44q73QrbkNsOgmWk=; b=
-	cb1tZhrVq/00L8Mk3CQz10ArcykkM48VlnSJET9jyNSR4FRgMkkPJj5oHA+vREbs
-	K0x8G77u95//94vCYtNyB5SlMwhiTaz+ocbxi67zVhvgq/gBR6IELQF9zrYjggwC
-	oJnuLnnO8ikQj/zqqhdWXgKtqgK5eJx+/g0rBT5am1rdCbdDf5VC7wEVIfU6CeHE
-	bA3Sm8rKIujA/NE8b6oNWmM+/36a9/pwNHndCDgqXzhH7Fosu9AKCPFUKbBqbrf6
-	OvKd+1Smi8DW3mQ0p2h0ZNojhgjpcKLDItYnfRfmWuWaRALDp5CM90Fqx9G0g0Bz
-	y6vVMw+ZkC34HQO5f8MyOw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1795973585; x=
-	1796059985; bh=U9Eao83M2MmQdClKBZHlRRRX8MS44q73QrbkNsOgmWk=; b=C
-	m32tz+IMWuCL5w+PC+lBQeL/vaIdAhlxtE6PdHdtxwUHyZvAclCn7smq9HlzEqL6
-	eNLfPgUqGshvEOgYx5FFipSIL22s1H78l7M8Ke488iwZXqVuRYrX2cL7h8dJX4Jv
-	pXKtfNXby4L113bgQZ6OHI/J9VkSEw8Xb65YSzQj74bsRHjnM39MeMUV03H+d+pd
-	2NJDV+I9DVfnCzDNwMuNkjEAXuOvv2jcrby84CadCj0RQDCUTH7yifC7MhlOYyf3
-	a6Z0PiNPAp/e+gbOPhOYPnj1PnrTUdd5eo9bNUWV3EfroZ1NAYqUIlmPYkfnTZPu
-	iZPzjwmsCxxDwd+Mr2hIA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1795973585; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=; rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:hNJetSurH2W30jqwkiCa4+4qkApm04J3C4gxiYQbgK1jPFg
-	iyOYQ+rwNXkrkyivjYHkky2T5kvdetfZt6/CzAXQyFaUgBw3FoaKUer32hnGRfYM
-	umUV7y+HNFWFmQFzhx5MioN6hzwqKErrQKS1t1eI+eIhYEMOYoFWEo87A6wDC4Ia
-	EJagY2DlilWpHKFAABnYTDh2vDTw113Akyu4FDPTdJfeJYLnxSxWQCBypj2uCfSn
-	Mag1GIXAGtgI1jl6HkfMfF9AYBrvIl6mLxG7KZ61b3xcKfoV45bbejZvGVWPT7kW
-	Z8zBTLFxeVBAbBHjgN9LXVcQihTicOGR0VrVfQA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Em72HE4Pd9V0a5d9MNX5nMsGY2Rn1jY9Aw0Quuo1CAI=:2EUJrEEwgEPp/vttYWinJPD+t3Ktv8vcgcedSbeN/NI=;
-X-ME-Sender: <xms:0WEMa4VplEKHqrETIbpLl9sqywyYVtY9Bp40uPsLa9DDngC_xiz3Nw>
-    <xme:0WEMaynjnCUSwMWi3Uvt1Hzs4R7I3iB8xbb1xebtIJ0QxrarPd0B_MxOLtiNMAw5y
-    WZMnEAOjx20M6WMceS3Z7jLQ-yrL6tMzvJ77JTU_aAb7-Iyka9NqNbE>
-X-ME-Received: <xmr:0WEMa3P3b4MmZLITWKBnnlhJ-h0GBRbbj1-gpHHhCESw7wjV5Cf3Zs3D63Od7XPVdbM4nN4zzHhLfEMg5_gOO7-uYl0avre7etWNiA>
-X-ME-Proxy-Cause: dmFkZTFQbORf59bO7VqlMjTjx9zIGzr9HPoBlRQTwUBLctL2ouEzB9iQBc2ahpqgI0Yskz
-    vtypaogV66ZexqZbpRYA1zCVcMjYBrkAYTMeSAzV3AYtVZLqUC9eXMyHpDVADU8dw0xHVx
-    Cnc9u1GHXCe4uc3cKLEqTKjJ39UUIl6X1+eyoMNJ9fTOcoHYGX87sPi+oetcGCHQ6C4Kis
-    onCn/+P1IkL8WwEnADcIpe9CPxpHprilLjRokX6JjYAbkay2E1dVrUcZif6e7s8x967Fy3
-    bdMkwJKFTbIX52DBaOwYc0ur0S72SZergwvhQiBYaO7tyQXhwIGBS/OJCGStkIHB2IIokh
-    Q9IviilYT0aJAZgL/KEuXKuePiEVBFvuQSvpoK+qH2OMMrpq1FjPTdT+/w131JL485YdXM
-    QP7seGqjxVim+04HybL4gzqHsDpe6aKQWCQCGQDdepY6/LHrRnflNKAx8cLcnHYnR/0dyQ
-    tyWYYOvNSGTbe5xG+BsUQNwyuwQ7uR0mLyuOH1ZWuXqiYUIWzlVxq9Dc3buTOpTP64S4Rh
-    8bUsGusFaNbJy+tzR9SMjIFe/2lW9JkcPQgQvuWwIwSfDWSVEM9Cby81xP4ANZktLCYm9Q
-    N209q+OA+k5fWjxkzF+RH/spzcyktuA4GBQIsVJDCTup38G+/LP5FGiJ+oqg
-X-ME-Proxy: <xmx:0WEMa6K-cykM_cSdZRfBsUJYArpRhX5iT9-WHFSqFHqAA5YtE47Umg>
-    <xmx:0WEMax15YGY__Ewp1ggHCJlr35Tf57t0U3BRKRGM0rb4r5l129quJQ>
-    <xmx:0WEMa2UlGHOG_VDeT4rjhtwsfsPRCS0npElSWP039zfXA0mRDl8uzg>
-    <xmx:0WEMa7PtSrkQs_WYhVXx0h5X72FfBZiuDXolj9WYaca7QJGSqQLGQg>
-    <xmx:0WEMa7SMhB7mQilfuzoZUkJ5h-pjNEwo_iV5nELNtgMaWLni9OHuxSgT>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 29 Nov 2026 12:33:04 -0500 (EST)
-From: Janne Grunau <j@jannau.net>
-Date: Sun, 29 Nov 2026 18:32:49 +0100
-Subject: [PATCH v4 3/3] net: atlantic: AQC113: Fix
- hw_atl2_hw_packet_filter_set for L2 filter base index > 0
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=hTt1uvnj
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso4462932a12.2
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 09:40:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795974042; cv=none;
+        d=google.com; s=arc-20260327;
+        b=YQwIt7h7khAKX+40c8i9AIQsie2WSGkLWyfAgTfYL7Ra21zw/tKhxZt2/xxxvMxbO2
+         hdgoMc6bgxZLRNfWL+fR5+ZYfKxExsEWadrHOk+rj7S4Gu+zJ7iHNXBcH2p+4z/zDzgd
+         1Ki6Oftj7rCZAY/bYAxraAdhquU16cUpsSFEkY/QM9LHbQJoEI6B4TQTbGxtp6hbqy6T
+         Hopj1ELb0YXGV4Wn+Gfdnp0/FDj5S12+bg3tScA3ZF5BnsSuSHh0GselqwuP4qjY2PQN
+         lkpLfoCMiTAAZoyBOG7Vv9nCsIE6vnAUiaD7souV2wRs62ZoAEh7g5sD8wK2HLCJz8Zv
+         HWMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tHtViJJsVpO7ochSSDMwQjvEK9IB3st1eAn9hl774cE=;
+        fh=AQcXy/Lcqi/KvRx/8HVF4LsF2C0yYZKWpB5bb/1Ybr0=;
+        b=HO5iM+Qa8g8M1HrW2/9n4W7JfL3ZCNgBYl+27CbLYFIiDrdWmu2NOZ4wcjZUHoRHyo
+         /gVS/tZecizfzWqKiwnBe6PjyilKTqe5IWJf2BGEFDbzH/e+ZcN3+SyaJb1gG0FkHxBt
+         MupRwP3mNusx+3UWx2UxbyMWqdeIkidl4YkrmWB0N5RvXoOMNoSsNrsxZSRoLLwKRNj6
+         +XluGhYjsy/L2FSUfWnkEkvkSSKhUhMeZZaYidn7zi/0TzkWqlbFL/u/ojAWfwYJCo5W
+         VZDqbeeOfuBSCndegXCDchEk33umwvwjUFEH3IYFmzq3igE/e89bf6MzmHeuj9jIMgRX
+         5tUA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1795974042; x=1796578842; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tHtViJJsVpO7ochSSDMwQjvEK9IB3st1eAn9hl774cE=;
+        b=hTt1uvnjRnJ1pZLFfc+gL5lvRp4Ab1quikjbLWGVt97LE+w8c/luwjh+YSuTbwfBZH
+         LhOCXo6k3coiv9iv1Jpee4ojeHLgGBFSvpzK3g/jIlTtyPzxb3KILDOd8jhcL0bTEyCS
+         wo4SeVAHQFF0Q+dbQaOOZryV6ljC4TegPNEdI=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795974042; x=1796578842;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tHtViJJsVpO7ochSSDMwQjvEK9IB3st1eAn9hl774cE=;
+        b=e5WiUg6LLkBmKWIskRw9pAI1q/lsoCrrSvkcSAGsRy/wBmynI9dcIUPI/SU+7mCuX0
+         Zf/FEWo1f7TfsyZQHpFyGNbfCoaz3uF8d6K8cnc7Rtp5hZ9ICMQI5Qw6NbfMePUJq71u
+         N8GC7w/HvJylpeQ2/N8oEEu9UmodCl82ar6UcS033Qk/rexpkqNq5IlaRO55epFLkaq1
+         3FcAtAVaCd489oUdfoF9uYN1gaWIng94Azmoylhxs0/GZGbmcgl+9KgAfSW+keZyG9hr
+         gqNSYe60XUA2xf3CXuEp1eGdYoVEoFSjWdqTOgqQg5o6S8aWw8jgIx74wTaZWpZ+aMx/
+         pLnQ==
+X-Forwarded-Encrypted: i=1; AL+hErFeXQKJI4tD7y6CTsQSGsuq3G21fj1q/OwmzUZNPqyV2tvBaLq21BUTCbm9hxgd4nvGL3uCvpk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+w61VDKJiFhYc+k6VlqjCf5t/M/gFBEoodAC80K2VjOycvEA2P
+	NixMSd7ZSDqsMZucWfZ0kCO6Z7jk/K39dwQcI7u+o+yB9fIm/YyYygicHodvmNE0XjnTeef/GuL
+	u0uZaP6DjOJ4tw4aMXjlYAp6b+xCC+bD37op6jRPBlA==
+X-Gm-Gg: AZFdTZd70lGfdqHxNRYQEFqDIRJWsQemyDbQVNm7FwZKWVCRzv5pxSQq7xz+i9VLk6u
+	XsAI5Au67PmKwscJ4mkpW4smkeBgx9HMaIp9obiN68abG0xc9VdcZ16xfr2vsXRIwZaLbTw1awx
+	V1oxNhpUZyzjY9kGPZymrKV3TW+yNAfEI8Lhd4XMxL1elzxrmIpshFrB+mab4POfefEQ7O0d5/O
+	2CNsIbI2Cj1k27yNeCg2WWOa68cyoXvcyIxX5ReMgchlgc9LAVE3mc996A7oYFdk/azRk87tOgI
+	0Ks5xg+HMnMER1O8tGFjTfXUnItRZsA8HbnGaNoJFDZOdRgW6og2fqY5YEUQaFvxvDaey+fEBLQ
+	E44HCLutceb4kmsXykBSA6W2JeOE+TtGoSf8AzwD46lL7bqLM3CXjmawLfIpM0pDsTS8c0LC6JE
+	pS1Pt8f//2cZDczYMP2c/FkyuXU128saSC8+df+KjIXE47vwmLt3a+5E0=
+X-Received: by 2002:aa7:d94a:0:b0:6b4:2960:d38e with SMTP id
+ 4fb4d7f45d1cf-6ba37e874dcmr17141505a12.26.1795974042422; Sun, 29 Nov 2026
+ 09:40:42 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,125 +102,104 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-3-a3dcbe04967d@jannau.net>
-References: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
-In-Reply-To: <20261129-net-atlantic-aq113-apple-l2-filter-slots-v4-0-a3dcbe04967d@jannau.net>
-To: Sukhdeep Singh <sukhdeeps@marvell.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Janne Grunau <j@jannau.net>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4391; i=j@jannau.net;
- s=yk2025; h=from:subject:message-id;
- bh=2EUJrEEwgEPp/vttYWinJPD+t3Ktv8vcgcedSbeN/NI=;
- b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmyexMPZ2ziZhVVObVmqbyDMO9Exa4pB5dy507/byV1yV
- 0/s1JHtKGVhEONikBVTZEnSftnBsLpGMab2QRjMHFYmkCEMXJwCMJHWZkaGzadK7qwtybNz+Of8
- 3YmhRPtDHJv3mZXC9YseX5Xe/m6DKMP/usQLNzaJXtV3sL13avp3z+bsgFqenmXb7Xxetph0um1
- nBQA=
-X-Developer-Key: i=j@jannau.net; a=openpgp;
- fpr=8B336A6BE4E5695E89B8532B81E806F586338419
+References: <20261124003526.78471-1-piyus@iiitd.ac.in> <20261124003526.78471-2-piyus@iiitd.ac.in>
+ <ac39fb1720fc03069317f8a74aa0f34d86db2e30.camel@sipsolutions.net>
+In-Reply-To: <ac39fb1720fc03069317f8a74aa0f34d86db2e30.camel@sipsolutions.net>
+From: Piyus Kedia <piyus@iiitd.ac.in>
+Date: Sun, 29 Nov 2026 23:10:32 +0530
+X-Gm-Features: Aa3M54qxn3bBLYEHAMHXf21pSJAt-pwUYdMenrkhNTAbF94rdNp7QwVCcPeHZas
+Message-ID: <CADq=QSwzYDiqmrnVtFAT791p0EfsYXaFv4CvcDNyudbMR7f2Og@mail.gmail.com>
+Subject: Re: [PATCH wireless 1/2] wifi: mac80211: do not copy the mesh RSN IE
+ twice into the beacon
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-hw_atl2_hw_packet_filter_set() wraps hw_atl_b0_hw_packet_filter_set()
-which has no concept of `l2_filters_base_index` and enables/disables
-filters from `HW_ATL_B0_MAC_MIN` (1) to `HW_ATL_B0_MAC_MAX` (33). After
-commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter
-slot, MAC address") this may result in disabling filters set in
-hw_atl2.c including the l2 filter for the MAC address. This results in
-broken networking on Apple silicon systems with AQC113. The firmware in
-this systems report `l2_filters_base_index = 9`.
-Copy the formerly wrapped `hw_atl_b0_hw_packet_filter_set()` and modify
-it to handle this additional complexity on atl2 hardware.
+Hi Johannes,
 
-Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
-Cc: stable@vger.kernel.org
-Signed-off-by: Janne Grunau <j@jannau.net>
----
- .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c  |  4 +--
- .../ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h  |  3 --
- .../ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c   | 36 +++++++++++++++++++++-
- 3 files changed, 37 insertions(+), 6 deletions(-)
+Sorry for the delay. We have submitted another patch by condensing the
+commit message and the comments. The link to the patch is as follows:
+https://lore.kernel.org/all/20261129171732.1877563-1-piyus@iiitd.ac.in/
 
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-index 639ec472aa0d..608ebad669c5 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
-@@ -1038,8 +1038,8 @@ int hw_atl_b0_hw_irq_read(struct aq_hw_s *self, u64 *mask)
- 
- #define IS_FILTER_ENABLED(_F_) ((packet_filter & (_F_)) ? 1U : 0U)
- 
--int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
--				   unsigned int packet_filter)
-+static int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
-+					  unsigned int packet_filter)
- {
- 	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
- 	unsigned int i = 0U;
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
-index 5298846dd9f7..35c43762c35a 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.h
-@@ -69,7 +69,4 @@ int hw_atl_b0_hw_irq_enable(struct aq_hw_s *self, u64 mask);
- int hw_atl_b0_hw_irq_disable(struct aq_hw_s *self, u64 mask);
- int hw_atl_b0_hw_irq_read(struct aq_hw_s *self, u64 *mask);
- 
--int hw_atl_b0_hw_packet_filter_set(struct aq_hw_s *self,
--				   unsigned int packet_filter);
--
- #endif /* HW_ATL_B0_H */
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-index b6d16ea1e670..ddfec0fc9306 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
-@@ -759,9 +759,43 @@ static int hw_atl2_hw_ring_tx_init(struct aq_hw_s *self,
- static int hw_atl2_hw_packet_filter_set(struct aq_hw_s *self,
- 					unsigned int packet_filter)
- {
-+	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
-+	struct hw_atl2_priv *priv = self->priv;
-+	u32 base_location = priv->l2_filters_base_index + 1;
-+	unsigned int num_l2_filters = min_t(unsigned int,
-+					    HW_ATL2_MAC_MAX - base_location,
-+					    priv->l2_filter_count - 1);
-+	unsigned int i = 0U;
-+	u32 vlan_promisc;
-+	u32 l2_promisc;
-+
- 	hw_atl2_hw_new_rx_filter_promisc(self, IS_FILTER_ENABLED(IFF_PROMISC));
- 
--	return hw_atl_b0_hw_packet_filter_set(self, packet_filter);
-+	l2_promisc = IS_FILTER_ENABLED(IFF_PROMISC) ||
-+		     !!(cfg->priv_flags & BIT(AQ_HW_LOOPBACK_DMA_NET));
-+	vlan_promisc = l2_promisc || cfg->is_vlan_force_promisc;
-+
-+	hw_atl_rpfl2promiscuous_mode_en_set(self, l2_promisc);
-+
-+	hw_atl_rpf_vlan_prom_mode_en_set(self, vlan_promisc);
-+
-+	hw_atl_rpfl2multicast_flr_en_set(self,
-+					 IS_FILTER_ENABLED(IFF_ALLMULTI) &&
-+					 IS_FILTER_ENABLED(IFF_MULTICAST), 0);
-+
-+	hw_atl_rpfl2_accept_all_mc_packets_set(self,
-+					       IS_FILTER_ENABLED(IFF_ALLMULTI) &&
-+					       IS_FILTER_ENABLED(IFF_MULTICAST));
-+
-+	hw_atl_rpfl2broadcast_en_set(self, IS_FILTER_ENABLED(IFF_BROADCAST));
-+
-+	for (i = 0; i < num_l2_filters; ++i)
-+		hw_atl_rpfl2_uc_flr_en_set(self,
-+					   (cfg->is_mc_list_enabled &&
-+					    (i < cfg->mc_list_count)) ?
-+					   1U : 0U, base_location + i);
-+
-+	return aq_hw_err_from_flags(self);
- }
- 
- #undef IS_FILTER_ENABLED
+Please let us know if this is OK.
 
--- 
-2.56.1
+Thanks and regards,
+Piyus Kedia
+Kapil Vaswani
 
+
+On Tue, Nov 24, 2026 at 7:32=E2=80=AFPM Johannes Berg <johannes@sipsolution=
+s.net> wrote:
+>
+> On Tue, 2026-11-24 at 06:05 +0530, Piyus Kedia wrote:
+> > ieee80211_mesh_build_beacon() budgets the user's extra IE blob once:
+> >
+> >       tail_len =3D ... +
+> >                  ifmsh->ie_len;
+> >
+> >       bcn =3D kzalloc(sizeof(*bcn) + head_len + tail_len, GFP_KERNEL);
+> >
+> > but two of the builders that fill the tail draw from that blob.
+> > mesh_add_vendor_ies() emits everything from the first vendor IE to the
+> > end of it:
+> >
+> >       offset =3D ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0)=
+;
+> >
+> >       if (offset < ifmsh->ie_len) {
+> >               len =3D ifmsh->ie_len - offset;
+> >               data =3D ifmsh->ie + offset;
+> >               ...
+> >               skb_put_data(skb, data, len);
+> >
+> > while mesh_add_rsn_ie() searches the whole blob:
+> >
+> >       data =3D cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, ifmsh->ie_len)=
+;
+> >
+> > A blob that begins with a vendor IE therefore has its RSN IE emitted
+> > twice - once inside the verbatim vendor range, once on its own - and th=
+e
+> > tail copy runs past the allocation:
+> >
+> >   BUG: KASAN: slab-out-of-bounds in ieee80211_mesh_build_beacon+0xe3f
+> >   Write of size 479 at addr ffff88805ca1887b by task syz-executor
+> >    __asan_memcpy
+> >    ieee80211_mesh_build_beacon          net/mac80211/mesh.c:1110
+> >    ieee80211_start_mesh                 net/mac80211/mesh.c:1187
+> >    ieee80211_join_mesh                  net/mac80211/cfg.c:3330
+> >    rdev_join_mesh
+> >    __cfg80211_join_mesh                 net/wireless/mesh.c:214
+> >    nl80211_join_mesh                    net/wireless/nl80211.c:15399
+> >
+> > One NL80211_CMD_JOIN_MESH carrying such an NL80211_ATTR_IE is enough.
+> >
+> > Confine the RSN search to the non-vendor part of the blob, so the two
+> > builders cover disjoint ranges and their total cannot exceed the single
+> > ifmsh->ie_len the beacon was sized with.  The blob reaches us having pa=
+ssed
+> > validate_ie_attr(), which walks the element chain and requires it to en=
+d
+> > exactly at the end of the attribute, so the split returns an element
+> > boundary that is not past ifmsh->ie_len.
+> >
+> > An RSN IE placed behind a vendor IE is still emitted, as part of that
+> > verbatim vendor range; nothing that a well-formed configuration sends i=
+s
+> > dropped.
+> >
+> > How this was found: by AI-driven fuzzing built on top of syzkaller.  It=
+s
+> > analysis was checked by hand against the code, the fault was reproduced=
+ on
+> > net.git main under KASAN, and the patched kernel is clean on the same
+> > reproducer with ordinary secure-mesh beacons unaffected.
+> >
+>
+> Please write a better commit message. This is *mostly* just stating the
+> obvious, as LLMs always do.
+>
+> johannes
