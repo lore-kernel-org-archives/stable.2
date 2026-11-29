@@ -1,99 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795982618;
-	b=pSI04yiJEDA8mz516yzXYAtWY5pgOJVamv2ysw7yzkCYRrWH3ylS8WzT2Hoj61JXrzY4
-	 x8E6ntYrqGjrB6XIwTqkkini2q3eUoz5LlJhQ7/mTQlqPwNvu+SJ85KZkvzkJvw252qma
-	 zy395DKSKHH+0/PsguWJeBCIU21PtJBuhl4JjTrSjBL9IEg6x12cI8/aVqQv1JeLk7RYp
-	 agf7vTa/0qqWWr494eFyCb/lNyc1ag5NioZVsh/KSN100npMQ3gPmXNFTe3VCAuRFM+8T
-	 EtFEd8BBR7eIwvMzVd7Ky04YcJieOznitMbEsdxCaUvk8ZSjMEqcfqk8Dop8StF/QGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795982618;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
-	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=bLlGHTrQzhIsHKIOq4gDBHZw1nVLabr76OT0X3vrsbQ=;
-	b=zPOkxlzHhwb6+C4mbL3oj+8cveACOa3DbcItbllJDcGYsNNASu7EB9nG+FroDYjOnjXS
-	 BjZ56s6AFbNM0AM3/IsFKaEX8fuo1KDkTWJ9a/2kC4LX0Oq/0VKUbrbEpOhvdiCUaRQ0+
-	 yfSb5W0i1b1t6/b2rufQxju59UzuLBFU1Cdfw6GY4hfY7Uju/WIpQfjnNWUPybq2BDoL0
-	 neRmIOYiou/mzN+GXocGQqONQX0G50CuDAeDAx6XGPf1PPwvC/Sb/rAt3Zsw4FBFY9/tG
-	 uYGTgr9QICY5zjZoACSDj+MmHRrfBGnI24tkmg/qgnIh7+OR9Z7cYBO8iwJfvtiXZpA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=certik.com;
-	spf=pass smtp.mailfrom=certik.com;
-	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=FGgLRsci;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.43
-Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795982662;
+	b=iTQWaPbkzsIlHb3wAnqKNgVQe/ttsiJd9M32yiIwhu+1mYaG10RlHSHWwWdit3hwnl1a
+	 Ro6YNKkJ06aQ1lNbZpnvADbbr3/bPvKY2V2ZJSbCEL9XRGvThq6F/7+cWXvlP0iME2OB7
+	 oKsmz0QHEgUbReFVr+C72Sb/QByRem1goudvXprAMwiCpJcjP+V114tVJ2CoXAOHOd/rX
+	 Q5L5YOzN4/MlrAmukGse2DT8TYDhcyFglREHdlb4dKwMJlTjRIi6/sB3leZugTVq+C4FT
+	 Xb5ykuV3CM27NF4I4SU/pK0kisAXkGKpDL28qNCkyzBZbSlmfcSfJEo+RqXpdCPUWkQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795982662;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=hcwYCKqq6v618zHJ1m/tYDEJOZfaPFxjIvpLOgV/BBE=;
+	b=CANWrBSVo/rxiA7IS7Wdxcjjx3V/9LhX2eNcUN8bkh/vRjarOsExVQsArutARMZ4LdHO
+	 JloU3p/f2c4boKJ4eM28pYeDZGKyjHo6PESkvtLLjs7NycjK9mRU8tEr/pEDXXzm8jxW4
+	 oIdvPZxGy5oQFsyG9V4AWUK+Ntgj4OkNcBzu9AKOERal7txTiB6ZOhjUM3yXCOPNh2728
+	 HdOmlSs5F/5ZO0kNxERK39sPf0+BYR2r+Wm9cA5RuUkkyQ6UTqcpEvemlOvid01aiSxLq
+	 c2bQZ+0xgPQURYzAti14y+9jZk6pn0gaBijD9j0XgmCt33YUm4nt93WRl/xCtAwzfFQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9SkvCmi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE67606A31C
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 20:03:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AE67606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E88BF606A325;
+	Sun, 29 Nov 2026 20:04:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=FGgLRsci
-Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67db89857abso9962746d50.0
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 12:03:38 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795982617; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RM5nyWqkfbzSPMBg/CxA+dB1b6f+Jh6JSlhHXtfvylSZOG7qXF/go2AxB0s0WBPxvD
-         DPkcMFDsdtiEIGQ722jY5agSnN18VtQX7AmKUQEAJFDzNbdI8YY6BTZ3NAZMQP/ZuvYx
-         XeKD+0LSWwxTwnKIGv8ksxiYRPmIfkNajEbG7OpbzrXd2NqLu3EA7XUXtw+GX7Y+vtGx
-         WgfBlUFo+PsvA8cLygk7+SV3SbyTepULLSfOoJW9/Wfw8D0ZIPMRSL9rQ7PcXndCHY3Q
-         w7YkHjhLdCQUDe/cNRmq64nnTXwcFE7IzyVPw0jpJD/bacb34daoZzbIiLX4rmpAiyDt
-         MxVg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=bLlGHTrQzhIsHKIOq4gDBHZw1nVLabr76OT0X3vrsbQ=;
-        fh=RjJCzc2bU4qQD+V6BHMVS2a93t/G0oK/WdWEkkU06WU=;
-        b=hM1drBUCU3AeXkQlE+7G+vSQ5RI69zrsvSG7Goqce1rg1UETYP98X0pAu6N7FVmv08
-         ZwQ64wa+DoNQbBDeE5H89UP0vQXQ+dTGsljlPhrrSVOku9P0K3Pd7951u/QVK+3xaSmp
-         qeUwexZ/cwqtc8YIbquaK+IcmOmM2tksB2u1YhTHV6tC1unfIJCOKYMbqvUSlS1vNqBu
-         PW9P52MeKY+gJ9zZthZM+ZF2mhmDElLdxhuX8jSDTrIzk7kTJkejov/6iuwi4fAgCFwg
-         aCrwmCH8uaXKQjTsPfkCMXx3MhWkcKIdjfLtCY/NBtbyCEb0CkqHp706U1KFdpuR7K0g
-         EPqQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=certik.com; s=google; t=1795982617; x=1796587417; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bLlGHTrQzhIsHKIOq4gDBHZw1nVLabr76OT0X3vrsbQ=;
-        b=FGgLRsci4c53sJgYHg/muUsh60pY9eVU9ylYxSyDsSxJbkPNyDC/17SyD39mRHmfHt
-         0K8760RhdM5fDVpZKmRCxidIwRFM/OTP2r9ZmaMMeCTFgA20Cv6hJ2r15NSGreiIiKte
-         0fju87DJVwoSGkr+VER3LV2zz37i7hjN3nsJg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795982617; x=1796587417;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bLlGHTrQzhIsHKIOq4gDBHZw1nVLabr76OT0X3vrsbQ=;
-        b=dmyXk0p45MC3eQUko0s3OJOd4NxN4kyy9Yfm4t/5m+Fo4IstNcaO+gpjhhWdGvubB2
-         TlY+ykdmr0qVW0Y/LMNzsHb/hWYzbNWVSUDVp8d6gAsRfTzrHlSM8Xz2WpLyS+ULpy+D
-         0PMrJQN7Ob8XcdnJY8EVuH/+K5IV6c9kh5QffSw+k1WWF9BoBWM0uUNudg1RhlfAZTeR
-         Q3ufN97aElLq47vSFUUtZMSA+fqfhkcVCJoTHqVz1/NPw1egush+ySNEVnNJBCg6Lf6M
-         I0wrpAgHm9bxxvUdxMlOG8zhoAr68tBiAhTEFZTyvSDQiW+CFxH5WOknazOXuDp44Cyb
-         /FEQ==
-X-Gm-Message-State: APuU4Z9/E/VTu1l3MTG+YoTRSeVzoGy3vz+Rh6Ot10KRZVXMKrYA+tmH
-	/xt7r+KgaAWlwdnfLw80+qaB+Hx5jnDrFAhVECosSXQlYsWHc4KDwQOuNFjFxD1EpT/9nZHuEp5
-	0Rlv39Act3VeekgTsaDPHWzvV/61O/baeJ9RWAVt5djURgZecayOlBkE=
-X-Gm-Gg: AZFdTZeURz4jOih4pJ7RYzMCqts8p2RghGHdHYLKYzXWGaNFfxyD/oZ0whExgbNuWsA
-	UJMLzYnasHDAg5kMwQml/LxMovhEzUxionmzyCfs+h61Iz9N+gaU+5XMd3ngcbXHUVDYxao/qRs
-	FG6sM+4GK1fJgO6OuFbuod9px1iz8/++X4b7ApZVyTg9tBxSGFcr2RjwIwrF3fxLnwmRKHcxRvh
-	AHfeCzl9FnsL/NK36JxWp36a/JUqL3YQoXW8Z/D/qjXtpEpzWy8erctXKLHYvcsy8FXlbMrlt9P
-	sW4sdb4p+dwRk8BRcgRRvKCVyZqLZO57eu1b1W2eytC0zUq9DQwaW+gvW37MTP+LQMgA+A7XZjT
-	gMNWiKQwcJS8UhDC8wzFj+km7p3RrNd0UHw6s+xf8UQTvaLFMMcSQnH9LWpQDf9T2oqqc/N+MpU
-	5LGOA8VcUK4t5gWflCy3y8A0ZhxlAnf20OwC2tMLAyRPm5nAQPYCoZMCrxbHI6uuVcxis5k2PYX
-	iKof4omQSwSjAt+swSAiSfP4DJHO2Sj0GRVI6CxXAiMDE4T42p1rjv9Ehw=
-X-Received: by 2002:a05:690e:804:20b0:67b:eda0:b411 with SMTP id
- 956f58d0204a3-67df44259e8mr7435660d50.48.1795982617314; Sun, 29 Nov 2026
- 12:03:37 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 29 Nov 2026 20:03:36 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9SkvCmi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8254C1F0089B;
+	Sun, 29 Nov 2026 20:04:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795982661;
+	bh=hcwYCKqq6v618zHJ1m/tYDEJOZfaPFxjIvpLOgV/BBE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=C9SkvCmiogPgJ84TDj81s5yRzxFkuKO3NQnwGY1wDxJk8rOjG9WqLXosXr2Cuqt4Y
+	 jgfZMiJWxlkx//Z3MlXk3oaIFXOfYxpxv0w89qGGVz1HbRJdlWvF6VYGexxJi0ban2
+	 1aIzcsOfFMhsi8mSYwzWKwKl4YFf9BIz4FP49mVfr0oZtimmmkmSKrHO4wPNBjlum/
+	 rIXOurZgubdSpYv0Jv3YksUUCj0lW9B+cEYmg0CZBVq3204B1wjYg0LUulYqPN1BQP
+	 mOhePMiZFF6PUOqchaa6vKa5rqmM7uh9zLhQAYty+1gQloUzxSTJOU3H8sW/P3aZ03
+	 FX2nUslNIFzCA==
+From: Eric Biggers <ebiggers@kernel.org>
+To: linux-crypto@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	x86@kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 01/11] crypto: aes - Flush dcache in CBC-CTS and XTS linear fast paths
+Date: Sun, 29 Nov 2026 12:02:35 -0800
+Message-ID: <20261129200245.146503-2-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261129200245.146503-1-ebiggers@kernel.org>
+References: <20261129200245.146503-1-ebiggers@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,51 +63,81 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <2026-11-28-1-daily-reply-0015@kernel.org>
-References: <20261128-nx-612-v1-1-7610a67512f3@certik.com> <2026-11-28-1-daily-reply-0015@kernel.org>
-From: Dickson Wu <dickson.wu@certik.com>
-Date: Sun, 29 Nov 2026 20:03:36 +0000
-X-Gm-Features: Aa3M54oI2DCcGGYlW7gIXMt6HV-OzXFvoEEorEPclvpDTAChnMXpI8mUI3CUiIM
-Message-ID: <CAFaZ9epBAggphEZeRKXcFxPdtFaDP720czVTi3+R_=33XQ2QBA@mail.gmail.com>
-Subject: Re: [PATCH 6.12.y] crypto: nx - fix nx_crypto_ctx_exit argument
-To: stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>, Sam James <sam@gentoo.org>, 
-	Herbert Xu <herbert@gondor.apana.org.au>, Eric Biggers <ebiggers@kernel.org>, leitao@debian.org, 
-	Nayna Jain <nayna@linux.ibm.com>, Paulo Flabiano Smorigo <pfsmorigo@gmail.com>, linux-crypto@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, 
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 06:59:42PM +0000, Sasha Levin wrote:
-> This is an adapted backport of 4e67f504ee9d ("crypto: nx - fix
-> nx_crypto_ctx_exit argument") rather than the upstream diff: only
-> nx_crypto_ctx_skcipher_exit() changes. Could you get an ack from the
-> crypto/nx folks (Herbert, Eric or Breno) on the adapted version first?
+The linear fast paths in crypto_aes_cbc_cts_{en,de}crypt() and
+crypto_aes_xts_{en,de}crypt() write directly to sg_virt(req->dst)
+without going through scatterwalk_done_dst(), so they fail to flush the
+dcache on architectures where ARCH_IMPLEMENTS_FLUSH_DCACHE_PAGE is true.
 
-Sure, thanks Sasha.
+Add a small __always_inline helper sg_flush_dcache() and call it from
+those fast paths.  When !ARCH_IMPLEMENTS_FLUSH_DCACHE_PAGE, the helper
+compiles out completely.
 
-Herbert, Eric, Breno: could one of you take a look at the 6.12.y
-version above? 6.12 predates 9420e628e7d8, so the shash exit path that
-the upstream fix changes isn't there and only the skcipher half
-applies. It's a one-line change: nx_crypto_ctx_skcipher_exit() passes
-crypto_skcipher_tfm(tfm) instead of crypto_skcipher_ctx(tfm), so
-nx_crypto_ctx_exit() gets the crypto_tfm it expects. It's build-tested
-only, since I don't have NX hardware.
+Fixes: 20df21a482aa ("crypto: aes - Add CBC and CBC-CTS support using library")
+Fixes: 94efa0c9fb36 ("crypto: aes - Add XTS support using library")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+ crypto/aes.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-An Acked-by from one of you would let Sasha queue it.
+diff --git a/crypto/aes.c b/crypto/aes.c
+index a2db6351feefa..c4541f5bc6e32 100644
+--- a/crypto/aes.c
++++ b/crypto/aes.c
+@@ -240,6 +240,19 @@ skcipher_request_is_linear_lowmem(const struct skcipher_request *req)
+ 	       req->src->length >= req->cryptlen;
+ }
+ 
++/*
++ * Flush the dcache for a linear region [off, off + len) within a single
++ * scatterlist element @sg.  This must be called after writing directly to
++ * sg_virt(sg) without going through scatterwalk_done_dst().
++ */
++static __always_inline void sg_flush_dcache(struct scatterlist *sg,
++					    unsigned int off, unsigned int len)
++{
++	if (ARCH_IMPLEMENTS_FLUSH_DCACHE_PAGE)
++		__scatterwalk_flush_dcache_pages(sg_page(sg), sg->offset + off,
++						 len);
++}
++
+ /*
+  * Call crypt_func() (a function that operates on simple virtual addresses) zero
+  * or more times to en/decrypt 'cryptlen' bytes of data from the source
+@@ -462,6 +475,7 @@ crypto_aes_cbc_cts_encrypt(struct skcipher_request *req)
+ 		/* Fast path */
+ 		aes_cbc_cts_encrypt(sg_virt(req->dst), sg_virt(req->src),
+ 				    req->cryptlen, req->iv, key);
++		sg_flush_dcache(req->dst, 0, req->cryptlen);
+ 		return 0;
+ 	}
+ 	return crypto_aes_cbc_cts_crypt_nonlinear(req, /* enc= */ true);
+@@ -479,6 +493,7 @@ crypto_aes_cbc_cts_decrypt(struct skcipher_request *req)
+ 		/* Fast path */
+ 		aes_cbc_cts_decrypt(sg_virt(req->dst), sg_virt(req->src),
+ 				    req->cryptlen, req->iv, key);
++		sg_flush_dcache(req->dst, 0, req->cryptlen);
+ 		return 0;
+ 	}
+ 	return crypto_aes_cbc_cts_crypt_nonlinear(req, /* enc= */ false);
+@@ -584,6 +599,7 @@ static __maybe_unused int crypto_aes_xts_encrypt(struct skcipher_request *req)
+ 		/* Fast path */
+ 		aes_xts_encrypt(sg_virt(req->dst), sg_virt(req->src),
+ 				req->cryptlen, req->iv, key, /* cont= */ false);
++		sg_flush_dcache(req->dst, 0, req->cryptlen);
+ 		return 0;
+ 	}
+ 	return crypto_aes_xts_crypt_nonlinear(req, /* enc= */ true);
+@@ -600,6 +616,7 @@ static __maybe_unused int crypto_aes_xts_decrypt(struct skcipher_request *req)
+ 		/* Fast path */
+ 		aes_xts_decrypt(sg_virt(req->dst), sg_virt(req->src),
+ 				req->cryptlen, req->iv, key, /* cont= */ false);
++		sg_flush_dcache(req->dst, 0, req->cryptlen);
+ 		return 0;
+ 	}
+ 	return crypto_aes_xts_crypt_nonlinear(req, /* enc= */ false);
+-- 
+2.56.1
 
-Thanks,
-Dickson
-
-
-On Sun, 29 Nov 2026 13:59:42 -0500, Sasha Levin <sashal@kernel.org> wrote:
-> > [ adapted to 6.12.y: pass the skcipher tfm to the legacy exit helper ]
->
-> This is an adapted backport of 4e67f504ee9d ("crypto: nx - fix
-> nx_crypto_ctx_exit argument") rather than the upstream diff: only
-> nx_crypto_ctx_skcipher_exit() changes. Could you get an ack from the
-> crypto/nx folks (Herbert, Eric or Breno) on the adapted version first?
->
-> --
-> Thanks,
-> Sasha
