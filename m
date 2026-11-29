@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795943489;
-	b=qZQATsN/QrGM1N2a8ScVKlp/F07BWecxd1GncPWb/lBLqzOo+RpFVY2eoBHKMwctle6V
-	 9lPz68q8dQ5YNsl+iWQ0RiSSi45Am3tl5WtIuf4qX3BzbYXY7T3jY9lMaCN5M8aPIWPcT
-	 OKLifkdlPD7FHSabt+mOpGxTisdHDIlVpYZDk2CXvoGvO6AuIVOjBCSydOmXN00tQWWRA
-	 FwFaQWOGFUXY1X3wBm5IJFTzXGH9DYa6AUaQMTgX15BGumKGUmvD3oN7LXo4HAKe0NQyG
-	 U8/Dw4W/IBUTTy8LH91yiMmSXJvb7yQ7boRFTEH+sU71prSs8r725srUvlN7+91X7mA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943489;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795944034;
+	b=cexHPU/5pproTbrdMgonL0u5zFWwaey+CCuRMkPFugUixg4LqcSLJWNwCNuI7nN5kAtv
+	 Fkd4gIVbZ6IXyqd8pPCoWE+1Wo9oxlff7NRi+JBhxnuVbUeyD8qTIVNSpJSHwFr09TfpI
+	 zAHgSjUokATlhb8mQJFiAzF3fQ75P9cVToi07j5jdQPxSKMe4gqHulCLBHAdO1tLBxqFU
+	 qUG8CfKRGtwiPOQ8AriYpMnK0JfvV4JTqrJosZ7cPcPixtcjBlS+LkI70+jNJhTKXnqoi
+	 9KZj8jRgR07aR4RZpx5U1DLKrZOxUpaEJddraF1oQsK6btaS7kAl8n9LsXrFKXh9/Zw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795944034;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2AHQQalcn6WJBTLuZW8XpRk84TSp/5cJhVWJBC0uAUU=;
-	b=J6mCHEzJ50spa+cPXPn7isJxbrPwS7thtdiN0NsAzxcQbmoydzF4l0jehJPUrfjzBmSO
-	 V0IEH6RV2//TFkIPFyo+fxekxZX0lamATTp7X0p/wQ/D95ky5d5YMgbfAUhvc6p/fF4HC
-	 39P1yCf9j3/t1HcVO7fbTDr0N0xL+S3mpTxhSnftaxWrP8Wv65uGLNvOuK2fWfuGgyDPi
-	 ncSafDqQ3SpS7VZY5R5bC8UrGqTlJGCzXA3NJDMirYkbpkSyozScUMeHxfV77iOzmhy0q
-	 k4qeCeoR4hEMDLFrBSfvNZZ/qHppUIcbN8Q+lE9nIjegbhpFxFkfCkNjR1nFcJG+4ug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=d/JXmKae9l6LsAh5gG/d1SQhhp/tgnKrE+sYHjvEo3g=;
+	b=CPMDgo4mDd327N/EYj3GOC96RhTiMP6ibWwTGT3mSFkh8PEAhdc0ivK7lB5GiZbHv/ef
+	 3COhsb9F+Lr3GzVNerlHHNAbMfOEsHIZihoHkgkYd4XGFAqQkla0gGMRmrhVIORlLlaH/
+	 FTm2hXM2y+RKcyBN7XO5PglpsBgtKEBoE5T87sgJKNf04/3QbOTw2od3ah297Hx8xmt93
+	 cTC1/8cBPNJ0OxFzJhh5x1bGbR+882vQ3EEPxJgXWG6FyA7unuXXViwf0tsRPU3qS+2sW
+	 RqTJlkYO3NEelilgXvSbWslQkJR71tsISoev95EpHIEPQZYZmbP2iGifDVf6dIeQSgQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xl1EISzV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxz2av0E;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9C4606A323
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 09:11:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B9C4606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D57606A332
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 09:20:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64D57606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xl1EISzV
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ad5529ae64so74206031fa.2
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 01:11:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795943486; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Zi4CVj5xVx1IqrL/I4E1h+ZmYBhQWTaLlA//8MMRYEI/twezhFMDW+ZExMN+kSwl6Z
-         xJKK9BfVg2y9ZmynwGx6iZ9HYBOWQZXWFBlzzs8X/hVd785v8n+EIgyDsmZxGBqo+d+r
-         VThaXJD0iXjVLxPfcKHY+DCE+qxdlhdqeJlmxMHMaq89DBiKkfCIY5ddGHiwjFbSPipq
-         1p7QeRhJhD+bHfnOSE0fq9b9OWC0HkZ8D0cYV7tlaQj2Jnpcsoq4aLbphJcrMyPYi//9
-         eqZp2f60yGc1Xzx3V9r3fN7f1jgdaVFqrzAeLTJ8TXnrCcLdBTxUrAdVlqGYTxv6rBp6
-         jk5w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=2AHQQalcn6WJBTLuZW8XpRk84TSp/5cJhVWJBC0uAUU=;
-        fh=j3eKcSFl5++AtEoVDW8WUSiEFrU6xXOe6sH41sZ38z0=;
-        b=YUCeaFcSKkfv63i8SqViUsAmX1HHou5MM9jAgFfcFYdw1SCODecKaNl9aEH5CV357y
-         ++dTxGoy/o+rslwjqhbWxezh4/gnwv1o8A9orqmX7bHE+mb7dhxQhxpjFc2+Hclu82WB
-         m47aRq5yR5G4qy4wTJja1/owkxdhPwJO0HtgsZpV3n17MmKlqvdHmfk9+N9TAs5uVrwz
-         nXJeiq3eiJwrMsGmOK9LUZiv6Bca9Rkk22nd5kpiz0fcCXWGXMwas1nucxgSjfa0KbcK
-         izcs8x8r7P/O1bDDKnl02LeHcRaFo/0xvsahIl+l1yZ2/iNeFbgaN9qxrS9mHv3zvK4Q
-         rV5Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kxz2av0E
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo222970f8f.0
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 01:20:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795943486; x=1796548286; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=2AHQQalcn6WJBTLuZW8XpRk84TSp/5cJhVWJBC0uAUU=;
-        b=xl1EISzVsXJC2jjeoPEEG1kP68xMhbcxap7o3i3zi508RUcqfhBrkHbYgwlWhy2Lhq
-         gt5hJgIrQSXQWu+/RAcZnX7NsPB1Hc6AgqnJmYYbddpTkPtBtQp5xQpDsP5JW2STfSeX
-         7sYf/pxGLZmeMTLTH/8QpTE1e0ef783m1C69GULMto1Hu2Sfg8RGHBxjy8DSlAseVkke
-         j6jYWNWNI5+8mqoWSEFZt4F19YtxbETHyHktVXYtgnS/6/pTRV2AqpQupJkP+PHFQGcQ
-         FOp/I73DfyjvZ88EE9OkLzr3xpKpi62d8uhOgKl7Gm6DOkCZWULeWBurx6sUXVBSzsPz
-         wZKg==
+        d=gmail.com; s=20260707; t=1795944033; x=1796548833; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d/JXmKae9l6LsAh5gG/d1SQhhp/tgnKrE+sYHjvEo3g=;
+        b=kxz2av0Ei3fDPxtYupTdGk4vGQiwa+TJ8l5OgqgB9UNLo7ZuDKZu4C85oRP3ykY7br
+         S1Bs92l1PG36yIloIvDoNFtKuo5t8ZQDggQ3DE1EjtDwdba8Qs7ttERHWBjEteeCnsSi
+         Ht7xpOdWfpCUXSc54Xgj6JlLVLKtCPmWaAq25kbWCrfR4NSDeAgEkLxo5oLzhgSyCSsp
+         Yp6gadrkOldeqqLfYiRnJpjOut45dAqWZuL4awVSQ2OQjJCpjdl/yqP5Dq08JujrqgC5
+         GEPvIZ8BCl80Dz0b0pSF932W5vt0ydfwM3qpALoelrimkPWajSnUYekwlKROB2HND/Q9
+         4Aug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795943486; x=1796548286;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2AHQQalcn6WJBTLuZW8XpRk84TSp/5cJhVWJBC0uAUU=;
-        b=TGx4fTPNtmUxA05du1E2ByZOuy6FRm03favx1oyy6rJbEONPaa84l8pYCNzc4k+QGA
-         CdCTHih9Q2Y3lKtZp8gdl1RkqQmsyyAeSnlLrUHstKZOrD0HtIEpOt+IaSByNRb2cheE
-         dCTgbO3BOUU6K5Cfzw+uG3sztEgDbhlxQe1+mA8IDSvRBQbQtRQJb1Zo46LNQb8uCqoP
-         mV7NjUO5EWrtoYPHze9nJxiUSPMhyildtDtzxBkWU4YIlxgCMClp2yHT3PJuh/wFczGM
-         edLsWilagcbNC7uxsi1SoHataZ5+ZQ+fSQE0eHlAMol/FUkSHQepFWUndEZtvwd6QHCG
-         +Uww==
-X-Forwarded-Encrypted: i=1; AL+hErFYpousmOeGVyJOhjo0L8J6dKZAMHGH9q5lhy8RD44ZOyuq4tJxEH5/8tMsFMCXnBhO+WbZo08=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9r6NPShaptvohKHJnUav3yYbwqN6zdWdb1OcQhsqdJs3YLYf3e
-	kK0UYgkChwYramWdNdO/h4kQnkG6PCB6oO4cv9mLOVBsPoa/2D+8oUbI9PjO65rk3LJDSH/g5KH
-	iM9gkn3XWnduvfLgZ4BaznZEKTN1tXJY=
-X-Gm-Gg: AZFdTZeeUUyv8VfUZlA8KSFFMZ8Wkopx8rVFT+uNa2pX35uBga19t3s0/KhA1dbN78E
-	Z6qoaxHbDvbdFmKoz3nWftzZ/GBPR6HoBKwwjAOq3aIsOMGcyG6rixVPp7BkVIwL3Mmwck0WRGk
-	xHHTBdO0UNAUMikheordllfoCUOI67GaoYaxnDizi3NNa+GkhTX0E0GH9LaVVoXHjAuH1uLtZpT
-	xlfKhjb6vDxj6uqK3+tip3cdaExQMFMfov4zVEwF84Fcq9LBUEmn2ySHm7lzF5TEmqFEfSlSv/u
-	EFycaMcWqLcoRPWKYo+Dcqgh2h8LD8PgUH9YZqxCdC1S/ePo5kqscb/Zv0kA+AWKqaVVZc5+7ex
-	RdpJGmtxCIf8yhqKZtj+xP7osZTqRX/fbh1SQP/k6+D2VExDyt+Ldzxic692TK58lN5BhD3k1eC
-	GVwZ6lRlg5paM1h7bwsE400nyxV+eDlAlBTguQwKz2quy3q/aj+rdg6Mpud8YGPprZqCKtsaU8
-X-Received: by 2002:a05:6512:23aa:b0:5be:5199:1c11 with SMTP id
- 2adb3069b0e04-5c1bc843931mr8821966e87.60.1795943486170; Sun, 29 Nov 2026
- 01:11:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795944033; x=1796548833;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d/JXmKae9l6LsAh5gG/d1SQhhp/tgnKrE+sYHjvEo3g=;
+        b=b4FAXklC/yRCLGHRxsB77A9oHrtHeNFrXLZy8F1/RQf6HXeIZ24jDh5EPRaUL9gHsT
+         C3KKeK5TrAJrmWJZR0LcU5FUfsjrdihD8/xUUFit159fsvafanNg6ZFxJ1mqEevMXYhQ
+         LR4XMAatXcAwfUtI5LWFlbk/ch+oo0akgTLBrG2vHvYhX2gfOkZQtMrcsR+gQ0MMLdal
+         LV+6d+7+pd/1INE6nQfpzxOVu3l5LcJq0Ov0gA7g//hyEHAqzWeiWMd3l9sKk71/hJ6s
+         E6Citvj7rnuHjxQwvquACo42Uw7Rsn8bQR2ho1quyY/kIxP1p6/DJYe+5dr+w7rWUQ4f
+         nbFA==
+X-Forwarded-Encrypted: i=1; AL+hErF2vRSe4hHjrjr3HVeeq0LAY2LxOSvmCPygoYULuuK5K9nbX6tlPXYeNGwFX6/NmAhjEsx6O4c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8EyTBWeJILpf0/oW9n6pygCqg9Dbl/8dkNflbHkg3gPq69A7k1
+	3HNo0LuFs6sbVjoz9GMicyRUc4WbxuE1jww9t9bNKkMQWJE0ntRrFtcr
+X-Gm-Gg: AZFdTZcarSrNHPp880RunTfejltF7xvTHLP7ZiDXc9kURi3QLQPlOjmKqYFbHm3NoVd
+	A3vQ1XOFjEQkwmt/5XRZPy8wp/uBpm+tYBY0480YPTd93IainCReVlz8yhIoDSsZvmjhUKAHSQa
+	4u13LjlOo7swlsWwmbplPJAFbERYwrGNndXHXGaNUnSJy3lUQw2MXekf4YIQsNiYrpJC/RaF4zR
+	KFRgmEpKkDa4/I1TYG1R8FU8Gs+ukuPvDDnpT3KXEIRMvoSJMJ48lLI/fMZP5LPqSze6HupyDfs
+	5hB4+tWFUzZfHoKh/ESsqOupYgP9CgNzWSBnoHkd8ujm95eNmvN7BmKhWP0vyRjAEQxvUF/sk8N
+	RKsbgG3L0+JkB1XE3pcrnWV0IgH3NgVTRWAM3464vYLNe9I/eJ/pppeBDfpRWFRF22onxxFtPXl
+	PhrfeeQsGp8AYu5prqwR+kITWgmqVgKG4iGLm/4jIOyh5G9RDZVn0JvonYkR/SY1UWLAYtEgsy6
+	U3Bs/tydPXydDh1mxATGyQsiWMjUxTNIR5qXPsmvkG03w2Up/+43FDiW8V4iMLZEkzppszhXAFL
+	MeQ8QHIy/I9YwjIrYg5yY5Y6BOBOB+rDgD/iZ771UVYBBhBfKaV7IL6NIVRGxFU8g1ZZ7t/q5zc
+	=
+X-Received: by 2002:a05:6000:26ca:b0:4a9:faef:7aae with SMTP id ffacd0b85a97d-4abafd02fdcmr64172712f8f.5.1795944032682;
+        Sun, 29 Nov 2026 01:20:32 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b205443sm60800423f8f.39.2026.11.29.01.20.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 01:20:32 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Srinivas Kandagatla <srini@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Vladimir Bely <vlwwwwww@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/2] ASoC: qcom: q6asm: don't advance dsp_buf on failed write or read
+Date: Sun, 29 Nov 2026 12:20:27 +0300
+Message-ID: <20261129092028.239529-2-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261129011802.1025539-1-vlwwwwww@gmail.com>
+References: <20261129011802.1025539-1-vlwwwwww@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,175 +105,132 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127105347.72997-1-kerneljasonxing@gmail.com>
- <20261127105347.72997-3-kerneljasonxing@gmail.com> <87y0aefcsb.fsf@all.your.base.are.belong.to.us>
-In-Reply-To: <87y0aefcsb.fsf@all.your.base.are.belong.to.us>
-From: Jason Xing <kerneljasonxing@gmail.com>
-Date: Sun, 29 Nov 2026 17:10:48 +0800
-X-Gm-Features: Aa3M54peiTi3HCAPcNp7NVFMcd-p7bIyf_QBRyhuI9eJNkXsShlyEWD77FGdnd8
-Message-ID: <CAL+tcoCdz7m=CYDez9OJ_UHgiUch4tQvN-=vJR6DkY2GDswVow@mail.gmail.com>
-Subject: Re: [PATCH net v2 2/2] xsk: fill in header offsets for TX checksum offload
-To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: willemb@google.com, magnus.karlsson@intel.com, 
-	maciej.fijalkowski@intel.com, sdf@fomichev.me, davem@davemloft.net, 
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	netdev@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sat, Nov 28, 2026 at 12:40=E2=80=AFAM Bj=C3=B6rn T=C3=B6pel <bjorn@kerne=
-l.org> wrote:
->
-> Jason Xing <kerneljasonxing@gmail.com> writes:
->
-> > An XDP_TXMD_FLAGS_CHECKSUM request is turned into an skb carrying
-> > CHECKSUM_PARTIAL by xsk_skb_metadata() where csum_start/csum_offset/
-> > ip_summed are set.
-> >
-> > However skb->protocol stays 0, the offload never actually reaches
-> > the hardware and checksum ends up being computed in software every time
-> > (please see skb_checksum_help() in xsk path):
-> > 1. harmonize_features() strips the checksum features on devices.
-> > 2. ice_features_check() rejects the frame on NETIF_F_HW_CSUM capable ic=
-e.
-> >
-> > The frame layout comes from user space, and request.csum_start is
-> > already the offset of the L4 header from the start of the frame, so the
-> > transport header is known exactly.
-> >
-> > Only the L2 length has to be found, by parsing the Ethernet header and,
-> > when present, the VLAN tag stack. skb_header_pointer() is used for that=
-,
-> > so it works for frames whose data is not in the linear part of the skb.
-> >
-> > skb->protocol is set to the outer ethertype, as the rest of the stack d=
-oes
-> > for in-band VLAN tags, so skb_vlan_tagged() and vlan_features_check()
-> > keep seeing the tags. can_checksum_protocol() and the drivers get the L=
-3
-> > type through vlan_get_protocol(). The mac header is anchored by
-> > __dev_direct_xmit() in the previous patch.
-> >
-> > A frame whose L2 header cannot be parsed, whose L3 type is not IPv4 or
-> > IPv6, or whose csum_start does not leave room for an L3 header cannot b=
-e
-> > described to the hardware, so it keeps being checksummed in software
-> > exactly as before.
-> >
-> > The patch is based on Maciej suggestion: 1) do not rely on mac header t=
-hat
-> > probe in AF_PACKET uses, 2) use skb_header_pointer and walk vlan tags t=
-o
-> > inspect the accurate location of each field that existing drivers
-> > possibly use.
-> >
-> > [1]: https://lore.kernel.org/all/arKm5gCaERk6MaGA@boxer/
-> >
-> > Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload sup=
-port")
-> > Cc: stable@vger.kernel.org
-> > Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-> > Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
-> > ---
-> >  net/xdp/xsk.c | 47 +++++++++++++++++++++++++++++++++++++++++++++--
-> >  1 file changed, 45 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-> > index 52d538160e0a..8f566996a6dd 100644
-> > --- a/net/xdp/xsk.c
-> > +++ b/net/xdp/xsk.c
-> > @@ -11,8 +11,12 @@
-> >
-> >  #define pr_fmt(fmt) "AF_XDP: %s: " fmt, __func__
-> >
-> > +#include <linux/if_arp.h>
-> > +#include <linux/if_vlan.h>
-> >  #include <linux/if_xdp.h>
-> >  #include <linux/init.h>
-> > +#include <linux/ip.h>
-> > +#include <linux/ipv6.h>
-> >  #include <linux/sched/mm.h>
-> >  #include <linux/sched/signal.h>
-> >  #include <linux/sched/task.h>
-> > @@ -1027,9 +1031,48 @@ static int xsk_skb_metadata(struct sk_buff *skb,=
- void *buffer,
-> >
-> >  static int xsk_skb_sw_csum(struct sk_buff *skb, struct xsk_buff_pool *=
-pool)
->
-> nit: Name! Now this helper has a second job; parse the Ethernet/VLAN
-> headers and set up the skb for hardware offload, even though the
-> application didn't ask to force software.
+q6asm_write_async() and q6asm_read() increment port->dsp_buf under
+ac->lock and release the lock before calling apr_send_pkt().  If
+apr_send_pkt() fails (for example with -EAGAIN when the SMD FIFO is full
+during a playback write burst on MSM8916), dsp_buf has already moved on
+even though the DSP never received that buffer.  Subsequent writes then
+send out-of-sequence period addresses and tokens, and any retry skips the
+failed period.
 
-Thanks for the review.
+Hold ac->lock across apr_send_pkt() (which is atomic and non-blocking via
+rpmsg_trysend()) and only advance port->dsp_buf when the packet was
+actually accepted.  Also clear port->buf and port->dsp_buf under ac->lock
+in q6asm_audio_client_free_buf() (freeing the saved pointer after unlock)
+and reject q6asm_write_async()/q6asm_read() with -EINVAL when !port->buf
+or !port->num_periods, preventing races with concurrent unmap.
 
-Right, I will accordingly rename it.
+Fixes: 68fd8480bb7b ("ASoC: qdsp6: q6asm: Add support to audio stream apis")
+Fixes: fdbb53d318aa ("ASoC: qdsp6: q6asm: do not sleep while atomic")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+---
+Changes in v3:
+- Fix Fixes: trailer subject for 68fd8480bb7b and add Fixes: fdbb53d318aa
+  (reported by Sashiko AI review).
 
->
-> >  {
-> > -     if (unlikely(pool->tx_sw_csum &&
-> > -                  skb->ip_summed =3D=3D CHECKSUM_PARTIAL))
-> > +     struct ethhdr eth_buf, *eth;
-> > +     int nhoff =3D ETH_HLEN;
-> > +     unsigned int l3_min;
-> > +     __be16 proto;
-> > +
-> > +     if (unlikely(skb->ip_summed !=3D CHECKSUM_PARTIAL))
-> > +             return 0;
-> > +
-> > +     if (unlikely(pool->tx_sw_csum))
-> > +             return skb_checksum_help(skb);
-> > +
-> > +     if (unlikely(skb->dev->type !=3D ARPHRD_ETHER))
-> > +             return 0;
-> > +
-> > +     eth =3D skb_header_pointer(skb, 0, sizeof(*eth), &eth_buf);
-> > +     if (unlikely(!eth))
-> > +             return skb_checksum_help(skb);
-> > +
-> > +     proto =3D eth->h_proto;
-> > +     if (eth_type_vlan(proto)) {
-> > +             proto =3D __vlan_get_protocol(skb, proto, &nhoff);
-> > +             if (unlikely(!proto))
-> > +                     return skb_checksum_help(skb);
-> > +     }
-> > +
-> > +     switch (proto) {
-> > +     case htons(ETH_P_IP):
-> > +             l3_min =3D sizeof(struct iphdr);
-> > +             break;
-> > +     case htons(ETH_P_IPV6):
-> > +             l3_min =3D sizeof(struct ipv6hdr);
-> > +             break;
-> > +     default:
-> >               return skb_checksum_help(skb);
-> > +     }
-> > +
-> > +     if (unlikely(skb_checksum_start_offset(skb) < nhoff + l3_min))
-> > +             return skb_checksum_help(skb);
-> > +
->
-> Forcing software csum when parsing fails seems wrong. Can we return 0
-> and leave the skb unchanged instead?
->
-> Take Ethernet/MPLS/IPv4/UDP with one MPLS label. UDP starts at byte 38
-> and its checksum field is at byte 44. The parser stops at MPLS, but with
-> TX checksum offload enabled, virtio can still pass csum_start=3D38 and
-> csum_offset=3D6 to the backend.
->
-> skb_checksum_help() can sum bytes in fragments, but it requires the
-> checksum start and the result field to be in the linear head. Virtio
-> sets IFF_TX_SKB_NO_LINEAR, so AF_XDP puts all packet bytes in fragments.
-> The helper returns -EINVAL and AF_XDP drops the packet.
->
-> Returning 0 leaves CHECKSUM_PARTIAL and both offsets intact, so the
-> normal TX path can handle the request as before. The old
-> XDP_UMEM_TX_SW_CSUM should case is ok!
+Changes in v2:
+- Clear port->buf and port->dsp_buf under ac->lock in
+  q6asm_audio_client_free_buf() and reject q6asm_write_async()/q6asm_read()
+  when !port->buf or !port->num_periods.
 
-Point taken. Thanks.
+ sound/soc/qcom/qdsp6/q6asm.c | 44 ++++++++++++++++++++++--------------
+ 1 file changed, 27 insertions(+), 17 deletions(-)
 
-I also noticed there are three places that break the previous behavior
-as Sashiko pointed out.
+diff --git a/sound/soc/qcom/qdsp6/q6asm.c b/sound/soc/qcom/qdsp6/q6asm.c
+index ee1930e41..54408fd64 100644
+--- a/sound/soc/qcom/qdsp6/q6asm.c
++++ b/sound/soc/qcom/qdsp6/q6asm.c
+@@ -427,13 +427,16 @@ static int __q6asm_memory_unmap(struct audio_client *ac,
+ static void q6asm_audio_client_free_buf(struct audio_client *ac,
+ 					struct audio_port_data *port)
+ {
++	struct audio_buffer *buf;
+ 	unsigned long flags;
+ 
+ 	spin_lock_irqsave(&ac->lock, flags);
+ 	port->num_periods = 0;
+-	spin_unlock_irqrestore(&ac->lock, flags);
+-	kfree(port->buf);
++	port->dsp_buf = 0;
++	buf = port->buf;
+ 	port->buf = NULL;
++	spin_unlock_irqrestore(&ac->lock, flags);
++	kfree(buf);
+ }
+ 
+ /**
+@@ -1541,6 +1544,10 @@ int q6asm_read(struct audio_client *ac, uint32_t stream_id)
+ 
+ 	spin_lock_irqsave(&ac->lock, flags);
+ 	port = &ac->port[SNDRV_PCM_STREAM_CAPTURE];
++	if (!port->buf || !port->num_periods) {
++		spin_unlock_irqrestore(&ac->lock, flags);
++		return -EINVAL;
++	}
+ 	q6asm_add_hdr(ac, &pkt->hdr, pkt_size, false, stream_id);
+ 	ab = &port->buf[port->dsp_buf];
+ 	pkt->hdr.opcode = ASM_DATA_CMD_READ_V2;
+@@ -1552,16 +1559,16 @@ int q6asm_read(struct audio_client *ac, uint32_t stream_id)
+ 	read->seq_id = port->dsp_buf;
+ 	pkt->hdr.token = port->dsp_buf;
+ 
+-	port->dsp_buf++;
+-
+-	if (port->dsp_buf >= port->num_periods)
+-		port->dsp_buf = 0;
+-
+-	spin_unlock_irqrestore(&ac->lock, flags);
+ 	rc = apr_send_pkt(ac->adev, pkt);
+-	if (rc == pkt_size)
++	if (rc == pkt_size) {
+ 		rc = 0;
+-	else
++		port->dsp_buf++;
++		if (port->dsp_buf >= port->num_periods)
++			port->dsp_buf = 0;
++	}
++	spin_unlock_irqrestore(&ac->lock, flags);
++
++	if (rc)
+ 		pr_err("read op[0x%x]rc[%d]\n", pkt->hdr.opcode, rc);
+ 
+ 	return rc;
+@@ -1657,6 +1664,10 @@ int q6asm_write_async(struct audio_client *ac, uint32_t stream_id, uint32_t len,
+ 
+ 	spin_lock_irqsave(&ac->lock, flags);
+ 	port = &ac->port[SNDRV_PCM_STREAM_PLAYBACK];
++	if (!port->buf || !port->num_periods) {
++		spin_unlock_irqrestore(&ac->lock, flags);
++		return -EINVAL;
++	}
+ 	q6asm_add_hdr(ac, &pkt->hdr, pkt_size, false, stream_id);
+ 
+ 	ab = &port->buf[port->dsp_buf];
+@@ -1673,15 +1684,14 @@ int q6asm_write_async(struct audio_client *ac, uint32_t stream_id, uint32_t len,
+ 
+ 	write->flags = wflags;
+ 
+-	port->dsp_buf++;
+-
+-	if (port->dsp_buf >= port->num_periods)
+-		port->dsp_buf = 0;
+-
+-	spin_unlock_irqrestore(&ac->lock, flags);
+ 	rc = apr_send_pkt(ac->adev, pkt);
+-	if (rc == pkt_size)
++	if (rc == pkt_size) {
+ 		rc = 0;
++		port->dsp_buf++;
++		if (port->dsp_buf >= port->num_periods)
++			port->dsp_buf = 0;
++	}
++	spin_unlock_irqrestore(&ac->lock, flags);
+ 
+ 	return rc;
+ }
+-- 
+2.43.0
 
-Thanks,
-Jason
