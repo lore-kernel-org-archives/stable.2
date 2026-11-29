@@ -1,103 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795917654;
-	b=bf5J2ZdttkgJcSJTNNkMD8p503sloYnOZu5JhDQR61Y2FRaCJvjYR0PFD8qOduh9331v
-	 XQmqYS+6XzOIQy2663xE+1retUTzzNHOInesNSFZcmXlRseU9U91fepUZxRujB+RYY8cu
-	 Pprs0uSQzVnlZl6KotffoSqFR9BF+0CUmHvVIt4IW0yIdWk+2k20vPDyk2+HipRJ4SdzI
-	 /6Ar/iUtYvzODfCMrpS+GFzCAnqWbIlFiDWvjiEYKgbNaXBbw5B6eNDZSOkbVqiFKCvhO
-	 tB9Kp2HXw0xL759D4TiLq09OG+Ufbq28V78O9hdm1uVNpUIH57CKQkoUE6eOJGdzeAg==
+	t=1795917944;
+	b=rXEP/ia5rNyL1rVoSfqjuHx0ZCmcnTCj5onl70WUXK41UC88AVERkYS6g4oZP9okkVXi
+	 qoJGChq48wzUoBbbxB+frdONhOIG4WL021k7HUvcDb8Psp5lYKP2XGau5qQoFM/wFuIXd
+	 6IE+ZJFoFbjWW/ghhk2ujB8KJ/tFjPFjSJSfndna+hLwDvBM9xSo0G6f0hdw9OWguvPI1
+	 rlH1WQcJc+gWf7d6C/ATs1DlRKn1IY16AnlewUdNZfKOLBUP6ByitCBuB/N2hQkvr5ZvD
+	 zWGDZ26DC8RuKyItV/kNA+D2cRxMQFELz4bhLieWyBwWHmueVSgQKPjH2fgbTDu7MEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795917654;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Kr4+CIp0OyMS3P43z0dXIPJU2QAiHr5wTzugTPF8gCI=;
-	b=EXga5cQyDUsBB7o84p1xFDhBoHl+VhgsHjYjwVVAI09yNS8PEyrPlgcERkJcguwqWwkD
-	 ughYjrdA0zdMsJvR2T8m2xcME6sYbD9BSHkWwztd5uVkwIvUNMgOiopCqRRqbd/3lM6/0
-	 /OeqAd8G8YS2aMxEzEpw8wLZR1H4R5utnQaZC+CKxYosjv9cthJRFZcNxaHLlUA4FfZz1
-	 MOmWklOlmYXSxygWaJUGy4SfOcr+Gvd3asgmiWHC7Y0VdnNYT3WZZ2DSVtVb3uCquN4Og
-	 Ngo3Jw9nN0LqlQ1r5P00V6IPzU5A1ddV4kxlzy2eh3B0lUENMsFXdc0jiUoI+ChGcvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795917944;
+	h=DMARC-Filter:DKIM-Signature:To:X-Mailer:Cc:From:Date:Mime-Version:
+	 X-Original-From:Message-Id:Content-Transfer-Encoding:Content-Type:
+	 Subject:X-Lms-Return-Path;
+	bh=pjN+ykfGG6wgHMfBjUlVq97lCbwitzbnv4vorEy7WuM=;
+	b=VxklQlIuy5ySP3JROyF8YllbWUEfuYZCRUahOi10AMo+DCIQgf2BsbzDsCs5kX6Hh58o
+	 PWGjgt9TZ8iw3UrQE1SPWtiDMZ78SV24gLnK7kKUtR6D/3R6JI0yEb9G0L5RKuxszUnEF
+	 kb/NcoRo0mCGXTrVx2lvo+om3+7O5og1qM0QFvWt4jBSFLxGUpVTj3j9IqqM/JiCnQ8Jp
+	 3tRo7egK7Gnk5R7vp3TrRudjcV8hmdU7iRO0m4tnhftlArrZV15t4PUtex7K9UWofpUR8
+	 eOVYfcl9i/PEogavzM2r/jB744mXNrzSVa3Eof/s77PRsXJvuDeC/hGj/oSBGf3UKqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andrii.net;
-	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=GXoqln+N;
-	arc=none smtp.remote-ip=209.85.219.100
-Received: from mail-qv1-f100.google.com (mail-qv1-f100.google.com [209.85.219.100])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=F01avAuy;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC06606A33C
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 02:00:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC06606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA7AE606A31C
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 02:05:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA7AE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=GXoqln+N
-Received: by mail-qv1-f100.google.com with SMTP id 6a1803df08f44-920fed989b2so87272276d6.2
-        for <stable@vger.kernel.org>; Sat, 28 Nov 2026 18:00:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1795917653; x=1796522453; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Kr4+CIp0OyMS3P43z0dXIPJU2QAiHr5wTzugTPF8gCI=;
-        b=GXoqln+NmGvnoMiJbSTZ4bK8VeLYfIuZTcFPeIpb27FWRclLb4Q9v/mQ8iyhilmpo9
-         Y4nuTiHbULAQp5HQGZ2pU51OCHRTkB8MIMMQm9RgEPy/YAXqihLtnMocRKoDjABDp2gP
-         1JsHagsywpLkUYB1Q0RyeLo2+kZJbs043YRLD8+Olh11mP1c5bxSAmvq0OaRJEReVHfj
-         xQg5CV7K6uRgqDW1SRbNbaVSdhCq4FstiNF7DKrC7ebTxAwLUTb6XK6PvsScUPDcqjxW
-         Zzg2AyE2o0eNwr/RJtUNvWyhdprmLXh81HxKIOxBmN0C40UvnmNjwUy5nTlMMKGxYeBz
-         3GGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795917653; x=1796522453;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kr4+CIp0OyMS3P43z0dXIPJU2QAiHr5wTzugTPF8gCI=;
-        b=IrvqlBaio8AGqqEneWbqhTQz5JbsulzfsiszrEo+PHHNWrShKqTvwIkC70kXB8WrFc
-         uz0rYK3+okGx8zvPGY1MUYdI9AM6/z8CYB09i3xUHxJm8ufEJjWh3ip9+KCXD+BTQ+rm
-         0CpT4IwGfLpcHQ9q4OySPvAgGjkejh8Gtnv2sMGRWhhbiWWHXyVrjX/YkvbgXo87St8L
-         y5p/G8whFNIi4TZbBsKEHusNxxBVvDYf8ezRToj9l7l/FlQUUajHqpScAr0TwFfxcrtm
-         n6FysVR/4mXDRYGRzS+b7hXP2IDVtITcoIb56sPeIdN2sYNCUqeq6dC5QLvJss/NtIdt
-         sRPw==
-X-Forwarded-Encrypted: i=1; AL+hErHpv2kLEZJDVdJ7bKRAn7KJ3oEn2N76nCIb6ZomTSUsrV+Nm1uOQALN70HNajCZ1KxqgE8uNHk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hUF4I7ZAwyqEVI38HcZrllj7koQlWhYL0U1QwdhMo8rYc5rgM
-	87CJqDTjjv8s7u4L9DON94liT490FLPRbk08c/lvCTsF+zgvDhMAtWVNZaCpT/qM3MtZhQhtuG3
-	ozktP2CkJwmaJESojjolP4+bVpxciAakM9+rjlMcjsJ1A7AEG6yzY
-X-Gm-Gg: AZFdTZdQpwrh4zkbK99jmHvt5MXYoGCqzziUDGe+3pMbCQU3kNWPFMXA1+BniKWnyuP
-	54L3kX2KTzGniHuW7f6wkmgUcqn0aJuZim4H/HkJbZ0ZXFoFXQMiv3OcJae6V5yTP4vJk7moQMj
-	C8d4GrvZeK/NROKULkzVT35fv1RlwZ1GW5xabZsQFC7nk1VjL8Frm0bh6A3qvbHZSLTBIZqNqB1
-	XJxXhbn7AMmE1IidcEIrnyqHAqgCSTWIXKQCrXarx2hgPvww+AcgJ6ddg4q8hE1pQkkfFTQ0p2z
-	mJ0xNZ+cwp9f4X/ansEVdKrpbcBABU/PxSTo+qum7TiZPcFrlYLmoHndU/iBqXqyk/yHptQxFIN
-	6UtnwtxawVs3Fq/Ue8TKA0Z3GTpQ=
-X-Received: by 2002:a05:620a:2728:b0:93e:fc4e:c490 with SMTP id af79cd13be357-949ba9c721emr5335840485a.15.1795917652572;
-        Sat, 28 Nov 2026 18:00:52 -0800 (PST)
-Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-949bb3de1c9sm246959985a.17.2026.11.28.18.00.50
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 18:00:52 -0800 (PST)
-X-Relaying-Domain: andrii.net
-From: Andrii Tereshchenko <opensource@andrii.net>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Christian Hopps <chopps@labn.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Andrii Tereshchenko <opensource@andrii.net>,
-	stable@vger.kernel.org
-Subject: [PATCH ipsec 1/2] xfrm: iptfs: charge shared fragments to the inner packet's truesize
-Date: Sat, 28 Nov 2026 19:00:43 -0700
-Message-ID: <18d5643f-80ac-426d-9c41-9c23de7ef087@mid.andrii.net>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <11df3eb5-b410-41bb-9198-b6c64654d029@mid.andrii.net>
-References: <11df3eb5-b410-41bb-9198-b6c64654d029@mid.andrii.net>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=F01avAuy
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1795917937; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=pjN+ykfGG6wgHMfBjUlVq97lCbwitzbnv4vorEy7WuM=;
+ b=F01avAuyw2QqVmHY4qUE9jByiivLZ8UirjKJjM1iuY0X47KeaEH9VRfmPqIb+NytzKGCBB
+ Rvq+Nx1qokF3G2d+1rK8SiW1S3/UKc14TceTBU6ZVDsVo4sLDYfgh0EfrUkadZWLkKxGe+
+ 3rbRo5pnkX2qx3gFjV6xDpyQUwOWsi3slocz5Dzo8x/ctOTkFG1SeXyPtLiihvVP/ysXA6
+ aibYqwkHbVyGdVqwe5E02v23W6c5l6uMDvenHS6mJX43FbjpO4xNzhoKEuQAT2yEk+a9Bw
+ Eh+CEPQs3Q1gjKeyaycwG2sSM1IhtybCLze5dEuHX4N8wQI/xKmFTVLjImNhrA==
+To: <netdev@vger.kernel.org>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Cc: "Zhao Gongyi" <zhaogongyi@bytedance.com>, 
+	"Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, 
+	"Jason Wang" <jasowangio@gmail.com>, 
+	"Andrew Lunn" <andrew+netdev@lunn.ch>, 
+	"David S . Miller" <davem@davemloft.net>, 
+	"Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>, 
+	"Paolo Abeni" <pabeni@redhat.com>, 
+	"Haishuang Yan" <yanhaishuang@cmss.chinamobile.com>, 
+	"Narcisa Vasile" <narcisav.kernel@gmail.com>, <stable@vger.kernel.org>, 
+	<linux-kernel@vger.kernel.org>
+From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+Date: Sun, 29 Nov 2026 10:05:08 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,79 +65,65 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
+Message-Id: <20261129020508.70428-1-zhaogongyi@bytedance.com>
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Subject: [PATCH net] tun: reject oversized skb head allocations
+X-Lms-Return-Path: <lba+26b0b886f+a2f420+vger.kernel.org+zhaogongyi@bytedance.com>
 
-iptfs_skb_add_frags() gives an inner packet references to page fragments
-of the outer packet and adds their length to its len and data_len, but
-not to its truesize. Socket receive queues and IP fragment queues then
-take these packets at a fraction of the memory they pin, and reassembling
-inner IP fragments trips the truesize check in skb_try_coalesce(). Any
-host whose large packets cross the tunnel can trigger it, on a receiver
-whose NIC driver builds skbs with page fragments:
+tun_alloc_skb() moves payload beyond the page-fragment capacity into
+the linear head without checking the resulting allocation size.
+If the head exceeds KMALLOC_MAX_SIZE, kmalloc_reserve() retries
+without __GFP_NOWARN for tasks eligible for pfmemalloc reserves. This
+can trigger a warning and panic when panic_on_warn is enabled:
 
-  WARNING: net/core/skbuff.c:6355 at skb_try_coalesce+0x4bd/0x4d0
-   inet_frag_reasm_finish+0x12e/0x2e0
-   ipv6_frag_rcv+0x9b1/0xda0
+  WARNING: mm/slub.c:5459 at ___kmalloc_large_node+0x111/0x140
+  Call Trace:
+   kmalloc_reserve
+   __alloc_skb
+   alloc_skb_with_frags
+   sock_alloc_send_pskb
+   tun_get_user
+   tun_chr_write_iter
 
-With panic_on_warn that brings the receiver down. Charge each shared
-fragment the bytes it references, as skb_segment() does for the
-fragments it shares; their real truesize is not known here.
+Reject requests whose aligned head, including headroom and
+skb_shared_info, exceeds KMALLOC_MAX_SIZE with -EMSGSIZE before
+allocation.
 
-Made with an AI coding assistant, reviewed by the submitter.
-
-Fixes: 5f2b6a909574 ("xfrm: iptfs: add skb-fragment sharing code")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Link: https://lore.kernel.org/netdev/20261108180953.67715-1-yanhaishuang@cmss.chinamobile.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+Cc: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+Cc: Narcisa Vasile <narcisav.kernel@gmail.com>
+Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
 ---
-Tested in KVM guests with 2/2 on ipsec master: without this patch it
-trips the warning and finds a socket charged 1.9 MB for 2.9 MB of
-queued datagrams; with it and panic_on_warn=1 it passes, two boots
-each way, with lockdep, KASAN and UBSAN clean and xfrm_policy.sh /
-xfrm_state.sh passing. Under KCSAN-strict it reports nothing beyond
-the unpatched baseline (tick_nohz boot noise; nothing in xfrm). The
-proposed IP-TFS KUnit tests cover this too (iptfs_add_frags_test and
-two more).
+Full W=1 builds on net (x86-64, GCC 12.2.0) passed under
+allyesconfig and allmodconfig with CONFIG_WERROR=n. With WERROR=y,
+baseline and patched builds failed on the same existing warnings.
+No new diagnostics were observed after applying the patch.
 
-Found by an AI code review agent. Validated with the 2/2 selftest on
-ipsec master, no kernel change or fault injection. Tested against
-that selftest.
+TUN/TAP selftests had identical A/B results: TUN 7 pass / 84 fail /
+12 xfail; TAP 0 pass / 3 fail. Geneve and interface setup failures
+limit regression coverage.
 
- net/xfrm/xfrm_iptfs.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/net/tun.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 0313a43aa8a97..0b9642208c71f 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -460,6 +460,12 @@ static bool iptfs_skb_can_add_frags(const struct sk_buff *skb,
-  * that the destination @skb is compatible with the walk and has space in the
-  * array for the to be added frag references.
-  *
-+ * The truesize of the source fragments is not known here, so @skb is charged
-+ * for the bytes it references, as skb_segment() does for the fragments it
-+ * shares. The source keeps its truesize: from here on it never enters
-+ * socket, fragment or qdisc memory accounting, so the bytes are charged
-+ * once.
-+ *
-  * Return: The number of bytes not added to @skb b/c we reached the end of the
-  * walk before adding all of @len.
-  */
-@@ -495,12 +499,14 @@ static int iptfs_skb_add_frags(struct sk_buff *skb,
- 			tofrag->len = len;
- 			skb->len += len;
- 			skb->data_len += len;
-+			skb->truesize += len;
- 			return 0;
- 		}
- 		/* advance to next source fragment */
- 		len -= fraglen;			/* careful, use dst bv_len */
- 		skb->len += fraglen;		/* careful, "   "    "     */
- 		skb->data_len += fraglen;	/* careful, "   "    "     */
-+		skb->truesize += fraglen;	/* careful, "   "    "     */
- 		walk->past += frag->len;	/* careful, use src bv_len */
- 		walk->fragi++;
- 	}
--- 
-2.53.0
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index ae05b1e58..771c8bba8 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -1570,6 +1570,9 @@ static struct sk_buff *tun_alloc_skb(struct tun_file *tfile,
+ 
+ 	if (len - linear > MAX_SKB_FRAGS * (PAGE_SIZE << PAGE_ALLOC_COSTLY_ORDER))
+ 		linear = len - MAX_SKB_FRAGS * (PAGE_SIZE << PAGE_ALLOC_COSTLY_ORDER);
++	if (unlikely(SKB_HEAD_ALIGN(prepad + linear) > KMALLOC_MAX_SIZE))
++		return ERR_PTR(-EMSGSIZE);
++
+ 	skb = sock_alloc_send_pskb(sk, prepad + linear, len - linear, noblock,
+ 				   &err, PAGE_ALLOC_COSTLY_ORDER);
+ 	if (!skb)
 
+base-commit: 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
