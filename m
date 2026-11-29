@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795987477;
-	b=bRcdvKHMmnQD4p11vrs23lrvNKLuC/GBV3yOdYrz15xXs3fBGT9BLJ8wF7lcW3CvtDnq
-	 gB6r4PZi2CtHtpCVSXZF+4YtxEc8hFWwRcNWjwg6TXubi6dUnK2JyZ6WgvdnZbuapwPSv
-	 uqHKch2lsLfUyG77NgDaX8FvhkJKaa9P4GIoXkKkaukG8PxXi3wPTqLpI/VSz4gDYd9t+
-	 oVS7Ucga6cDebMnvk5GtBjsYfTxmGg+bTD3gbEfJDCILQ66x1H9Cyt9dMyUvkjdGQHAOc
-	 esW/Q6t0aqi9j3x8m/e+GHO5Lz6xvjLMgE+1SGwKncvRUugeyjknSLA1xYwqyOedxaA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795987477;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xazhAqeFOXTXZjgIapHOSEr77+Hzn93clN6lSohDOVo=;
-	b=J/c9aXv5NRwmOs1iT4ZkyF6TdIDfU1iC3WphkMcltM0b0O97H11qsAfldD5Has/863gT
-	 3THlRmBh4jKOPzZe+mKeGgtoPaDgYOmGCmRbBlEXthLYUixeRtzCib/UegN0GCELcM4Fe
-	 jzKf5yu03yQAdz+Rdjiy/HWj+5bXzoviQLA3Hys00aZb9ny6VOEzFHyHlzD1wfX6mzme6
-	 o6UgVqKhBAynBTVKuZ3wSkXZyboCLuCLdqTzsT8yWNX1eJ9YDzDaMlDR3mh1J20BqV+yL
-	 3S/K48piHiw+MdxZ+Id3nb6ZVMqX25bM1sUfbgG6kJxp9BYdxt4edg8iFpcAurtPIMw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y2zneK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4A9606A329;
-	Sun, 29 Nov 2026 21:24:37 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L0Y2zneK
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795987477;
-	b=nAf/nnNGhnd8ZVn9Cv7Xj/I0tx7USfseB3cVYovPBYcvdstwRsru0VnPgLAf63neCgvb
-	 V757E+Mz6s4Jf5sGXLYT0OOQNXFHx1QKSh6/2Fjy0RBYUoetg/ejnxb/MWFO6s3Y5smGa
-	 Edcq59TstHz3eAgXvDcJ6y03mSQzP9QEs7TSJaweWD319yK83UxVog+emtRM5U5jNS5TD
-	 5uDikdzy1M4v0v/hRhLv52fKHrHCI+6FPeuJ1PGZ/BYg2eF0KiOMIf0+D4s6crBYhndbU
-	 25McbjzZLTDqNGobG9ZSMQKv18Tfd8dY4X0tGXBtHNiim2Ep44jz4aHfV4ySY6Y2h5Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795987477;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xazhAqeFOXTXZjgIapHOSEr77+Hzn93clN6lSohDOVo=;
-	b=XUfgzyI8Epyy8FWyEqRb6l0zdXOITZJlvBazN5JsYOzDIXy4/JVcXYqJN3DM7IF8SOGk
-	 ENKF2gdtZUYfXLY0SFLbVWC+9LahmrYYzs6fNMJsUiTfjUKp8uJAzTZZzQcQjqd8/YoD2
-	 iNNSi0NE3UORbW4/Tkwyr8t76XXvnp2VOfGGBpRmri8Zl/AU3SwG5jNw8khzus3nUCysa
-	 0fjJq+DEQwbj//ACMopFYYjHnL4aYNeRORqKHJvpO9zRzvYVXjHfpcQ9QTNfNOwC+WVz5
-	 xKsCaa6qfo702j3ecQuP7ootYSu5T5RE/lGvZ0g9Li8mnvMLtXPLHBeOKo2uhpjpSjg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795987665;
+	b=fO+/k+7iLgF9CUTO3B18vnDVDCMjPe800upH99LIeQFq0+su8Dc6Qzzcm+viDjNqHKld
+	 j33awA1V7IdkEzzxRINRLvigL/Z+2L17ZcBU+ZP/Wj9T/fqzYuLedjE4RpP7/eMPv8OJE
+	 0yIbVLB5dlkkyfZ+CufaSrpIZJD3xqYVppNopJxof6s6IfAsbZai/hpzhzb6xT1DsIMiS
+	 E6fSWTSl46DRppjLpwZnY2J0gZZ8JnNgwEZzZTkmqvx5a6fQa/++R2l6l7NnX6uq05URU
+	 6RHp+5+0YXLVQ4lRipLVy5XwNaz558gzkMtvyvSlMzYGVvePsAVOg7AfuKuvGPXwWjA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987665;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=o/t/0vOTfQke3VZjGdsG5gFXl3A1Ci3/GF7SQb4B+j4=;
+	b=A/hMEOTtUfdU9WRkkKSH4w23NR5BCsP2KmRCHqOOJ+ukWNsrIn1o8d9po7c7NjTWtHpY
+	 1Gb3Vc9AhTA9a+Z/ikrx3XNntHFfS4fvfMlVGJsDezE3u+kGrXRcgUy+MeFUK2Kzx/Ysn
+	 o04J/IeB8QXj7v18gQBo/AfA6dUB7bWs0epCn4rmww6s77nDjyf2ckXpUHc5pt2ECII+q
+	 0I67JnvDc3PtEwR4mDvN2h3UiYiearIRTLnxNemwWEcT1QuYcmU4DkBIF3uWK/v+EeaWu
+	 qP8BNQvV7z7OIntw9l4USg42mU7bbqHgbeMGzo9fW1bY29VtYc+bHpM6YilCEgCnn/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WKzzUt37;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C72CE1F00896;
-	Sun, 29 Nov 2026 21:24:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795987477;
-	bh=xazhAqeFOXTXZjgIapHOSEr77+Hzn93clN6lSohDOVo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=L0Y2zneK/aC9zM3fSoRS1VEwBDcNDB02ug43plIoVgDzef1NSFd9dA1bslvvWQj51
-	 TUCXO//VTYQSiqCORxpREV39qhBEG5aXrz5gaxFW8SW+0uQoFahCp+jcly5p1cmcEc
-	 ibp1iVYAhvWcdQ0eZQZMmBwqzZhiVmdnGfzAHs8jLz2lv6AIjZDQ5ENiIW6g5UbG4N
-	 pHAZ90TPQnvgQSWMDh7zcV82u7SZO49fRPXt0sxsXUMSXUezLqLCs9mDQym6gl+MC6
-	 DdPz8lCFWRKFMNaEa4OJZDeGrjHDXaPqbruturs9oVcsd1VL+BW5pYhLLmF8WMJx+o
-	 cy8nzIShscOLQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5730C4E5A6;
-	Sun, 29 Nov 2026 21:24:34 +0000 (UTC)
-From: Daniel Scheller via B4 Relay <devnull+d.scheller.gmx.net@kernel.org>
-Date: Sun, 29 Nov 2026 22:24:27 +0100
-Subject: [PATCH] media: dvb-frontends: mxl5xx: Fix xpt_nco_clock_rate
- register fields
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 524B1606A68F
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 21:27:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 524B1606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WKzzUt37
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so6160556f8f.2
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 13:27:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795987664; x=1796592464; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=o/t/0vOTfQke3VZjGdsG5gFXl3A1Ci3/GF7SQb4B+j4=;
+        b=WKzzUt37EEDW4ntqs3/qGjJ6+56wNMbvS5jVnM2/4bSWnMSZn04CfZIbhZOdUT+fLh
+         X1lGMv4vaSUVLAsRnhR+4fPcA9qtjmqMrO54H9SMwgKMga6zxJLznt0uWvVJ4RRGUg5s
+         9sFBEvD8Sk1LSe+aSB3TeoFnVgxMbMaMFoiRUhadVTn0deChBXSPDN7lz1go6ngIAM2L
+         NTXKVCSFu2arTw+MFQHElgRfNcaJpOyd7AHlCzs0qQ7fr6KG78VldtmDzPYc85ofHqyV
+         J/MsKnTlgTkpGDidEQLHenui70+1vqD8y9PveEVokGhq+hUVc5zcounGGmwoOvYe5snu
+         mkVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795987664; x=1796592464;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o/t/0vOTfQke3VZjGdsG5gFXl3A1Ci3/GF7SQb4B+j4=;
+        b=WYbah5if6vHBCxwsrdE2DR4XW5T8K+1cuvHB312KjCA5FLxKESJRaTH0XUI6Vue/sp
+         6qqthu/aYI5ce9/K0hncGECkPDvS7kLQDdKK2onjq3ffrwbubqVaBAxO4EMaljXJUa0U
+         lRpcTH1UrIDox/N11kYdNV41g1gnrIG93VPWTf3BDB4nxkgWeVSo1oaIfYBOaIVNPFUa
+         dP2SFhwVC6XGe9Y9cxA4cXzT6dmWiO2k7oFrbydyVkq3JaOeLxOj0EEcRmU/uEQeDJYL
+         238CP+pBEa6qHlEXOI0Vf7BYJk9T8lO9C0AQqIX1sLHEYInTnsbFCw/KpBtzEhFmHd3U
+         R7Pw==
+X-Forwarded-Encrypted: i=1; AL+hErE3gBEKRGMLyk2dno0yqFkYlLcTfhiKN+g2YTRPtfowxFok/moQgDw6dgCE0ytj5T9m+F+9E5I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8rPryevMhjtommGcf8gI4An7oLB1S/dyRZaRVFJdmq8oEGADfq
+	Kc7mJmqnSOXPBqA9aJtLBkUyXbk3/JpKSB99d12aRZk4JuMMCBCYRfmi
+X-Gm-Gg: AZFdTZcTsAsMEHsX6O+qVcjvGzW2DAOovblrvkFSWhJTlXtN++SuwT0VlJSvGr6JScV
+	7X5GDbxjLmyG0zoFofXeZVt9+WGAK73FvKhS7gKkK3dzE9DEtJDIsaw3m2VB5zhFeB/HVVT0/yw
+	OZje27aDEAnBqDQZ70AvM17iQDt+IqJwe+xrJ6hsrbToKBI0afT1sSCojL0dHLfv5A7X3HHhS7+
+	8VyTgS8OKsQAhfZEANIvfvCvrvCKYmrgJtIDpRgdnSLJfMMwm1jxlbHsjl9g5wMfhafPBDYoxXP
+	/NZcNScBWxhPKEOVH8vRJA4nSunR70zHGj7s+PT8TLgWBfsyEamI1FBkXX0xHM5l2suI4M0zSop
+	0K1Tw6zivNkkpFyCmLX1YWaD2IKdfPtUiMIZLc90cbG3goRrB6CdyB2PHi2stnBLtYVsIBHlnqm
+	tq3UdrsDhg7uoi8bzmUx/uUNBz83LFOX24fsxH5+u6Y2IsTLy1+8WCkM7mKaJ3NcEkgcwRxvoJP
+	tn8ed/Bz//nu8Uz9g0wkKxUMuld+NDxseZxPRkohibOznuwMYk3FLgwaijL/MA8qvjQTZ82Hebj
+	8YAWd+osIxEVWDOCYcm4aNVZ
+X-Received: by 2002:a05:6000:26ca:b0:4a7:1fca:e52b with SMTP id ffacd0b85a97d-4abb0e469damr64381801f8f.19.1795987663566;
+        Sun, 29 Nov 2026 13:27:43 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm69370543f8f.24.2026.11.29.13.27.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 13:27:43 -0800 (PST)
+Message-ID: <2057c2e3-a564-4703-ab24-f3b90c5ce3a6@gmail.com>
+Date: Sun, 29 Nov 2026 22:27:39 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,94 +92,101 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-mxl5xx-fix-ncoclock-v1-1-e1746f39f139@gmx.net>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDQyNL3dyKHNOKCt20zArdvOT85Jz85GxdE1PLFFMTixTLNAMjJaDOgqJ
- UoDzY1OhYCL+4NCkrNbkEZJRSbS0AItFJDHcAAAA=
-X-Change-ID: 20261129-mxl5xx-fix-ncoclock-459d548d9f02
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Gero Graubner <j-l-p@gmx.de>, stable@vger.kernel.org, 
- Daniel Scheller <d.scheller@gmx.net>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795987474; l=2751;
- i=d.scheller@gmx.net; s=20261129; h=from:subject:message-id;
- bh=OZjfCS3rn9bWiGRE3R/zTLxFwva39x2pFZYwCGZGTw0=;
- b=3kc5AF9pz+t/p8nsQ9paZQ/Csehtv+HFx7d+HyeMSdDDSCHWLlS1jSMKREORcjlpPTJ6zhWZe
- bsacPC/3RtGAmhRhAOLV179hD/ietloJEKM1XuOLA6fx9Q+k9xhmn4R
-X-Developer-Key: i=d.scheller@gmx.net; a=ed25519;
- pk=2LcH+xQ4VWOYJQT3ZdSU/QHVsQ0fbgmqrzjNQvHryDw=
-X-Endpoint-Received: by B4 Relay for d.scheller@gmx.net/20261129 with
- auth_id=1685
-X-Original-From: Daniel Scheller <d.scheller@gmx.net>
-Reply-To: d.scheller@gmx.net
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+Content-Language: en-US
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Daniel Scheller <d.scheller@gmx.net>
+On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+> kmalloc_nolock() must not wait for locks, including seqlocks.
+> get_from_any_partial() therefore skips read_mems_allowed_begin() if
+> spinning is not allowed.
+> 
+> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
+> mempolicy_slab_node() calls interleave_nodes() or
+> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
+> since commit 274519ed414b ("mm/mempolicy: protect task interleave
+> functions with tsk->mems_allowed_seq"). The same applies to
+> apply_strict_numa_policy() with slab_strict_numa.
+> 
+> Consequently, a BPF program that allocates using kmalloc_nolock() within
+> the write section of that seqcount, for example in
+> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
+> the seqcount can then even sleep in atomic context.
+> 
+> Let's fix it by passing whether spinning is allowed to
+> mempolicy_slab_node(), simply using the local node for interleave
+> policies if disallowed.
+> 
+> While not perfect, it shouldn't matter in practice, is in line with
+> !in_task() handling, and slab interleaving is best-effort either way,
+> unless slab_strict_numa is set.
+> 
+> This has low urgency, as it requires a BPF program to allocate with
+> kmalloc_nolock() while the task's mems_allowed are being updated.
+> 
+> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-The xpt_nco_clock_rate array contains incorrectly resolved register field
-definitions.
+LGTM:
 
-When the original register field macros were converted into explicit
-values, the XPT_NCO_COUNT_MIN base definition was mistakenly used for all
-eight entries, overlooking the individual XPT_NCO_COUNT_MIN0 through
-XPT_NCO_COUNT_MIN7 definitions in the original register header.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-As a result, the numeric suffixes were appended to the bit widths, causing
-values ranging from 80 to 87, while all entries reference the same
-incorrect register address and bit offset.
-
-Resolve the original XPT_NCO_COUNT_MIN0 through XPT_NCO_COUNT_MIN7
-definitions correctly to restore the intended register addresses, bit
-offsets and field widths.
-
-This also fixes the UBSAN-reported negative bit shift caused by the invalid
-register field definitions.
-
-Reported-by: Gero Graubner <j-l-p@gmx.de>
-Link: https://lore.kernel.org/linux-media/8b020d3b140ec3ac5036ee85ebf45f9796275d1e.camel@gmx.de/
-Fixes: 3c4e04153f9a ("media: dvb-frontends: MaxLinear MxL5xx DVB-S/S2 tuner-demodulator driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Scheller <d.scheller@gmx.net>
----
-This fixes the UBSAN reported by Gero Graubner as reported via Link:. As
-this very likely happens in earlier kernel versions aswell and the code
-or rather table in question exists in unchanged form since the initial
-merge around 4.15, I think this is a good candidate for a stable backport.
-
-@Gero If you like, please try this patch and check if it fixes the issue
-for you.
----
- drivers/media/dvb-frontends/mxl5xx.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/media/dvb-frontends/mxl5xx.c b/drivers/media/dvb-frontends/mxl5xx.c
-index 64d83589dfc4..faa2ff63175b 100644
---- a/drivers/media/dvb-frontends/mxl5xx.c
-+++ b/drivers/media/dvb-frontends/mxl5xx.c
-@@ -1432,10 +1432,10 @@ static int config_ts(struct mxl *state, enum MXL_HYDRA_DEMOD_ID_E demod_id,
- 		{0x907001D4, 4, 1}, {0x907001D4, 5, 1},
- 		{0x907001D4, 6, 1}, {0x907001D4, 7, 1} };
- 	static const struct MXL_REG_FIELD_T xpt_nco_clock_rate[MXL_HYDRA_DEMOD_MAX] = {
--		{0x90700044, 16, 80}, {0x90700044, 16, 81},
--		{0x90700044, 16, 82}, {0x90700044, 16, 83},
--		{0x90700044, 16, 84}, {0x90700044, 16, 85},
--		{0x90700044, 16, 86}, {0x90700044, 16, 87} };
-+		{0x90700044, 16, 8}, {0x90700238, 0, 8},
-+		{0x90700238, 8, 8}, {0x90700238, 16, 8},
-+		{0x90700238, 24, 8}, {0x9070023C, 0, 8},
-+		{0x9070023C, 8, 8}, {0x9070023C, 16, 8} };
- 
- 	demod_id = state->base->ts_map[demod_id];
- 
-
----
-base-commit: b7ac871daee981f1963f632586ff9b9d898ce5dd
-change-id: 20261129-mxl5xx-fix-ncoclock-459d548d9f02
-
-Best regards,
---  
-Daniel Scheller <d.scheller@gmx.net>
-
-
+-- 
+cheers,
+jose a. p-a
