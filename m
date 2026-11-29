@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795947879;
-	b=JLGvfDX5EkshvJPWUfJmzOTZQlIDbKcoNhvOU66V8GSxYhY2MddFGURe65jaW4IfWBKC
-	 Haj9nfyTTlyGInyciqx7yv1sNJ+kZQc19cnY23/5+9UR8gk24feJe82kdONPZYC/gWgcj
-	 uhGxdlt5ILqPWL2tm8NE9dh1OnAny/6H+D4zEmQUlMYMm0xF444mzW/NQDXyZ3N5Nv6Om
-	 oT+AFV2mul4NJBO+J713vrG+BNyz2J40LRcwTy6TUIW9159TZCqiiyaLvLn2JCOWzpFbi
-	 7FtcsKL9OkU3BKpQpvtRHShMbc0ruiSeTWd+tLv0KX260zclJwvp7Xh82qltClHZKJg==
+	t=1795947952;
+	b=zsNDTiDI+Zzi28cJtDWM8HscnqG3IKG/u6jHxJNsc2HwgOCZO3+Rpy+lFvwaNiVkQd4Y
+	 wL/ykHCaUYLxxWCPRefYBTg0lydNJJEE51x14UrMkWgTKAnGCndB4Y/O5hGWIVRDKeOEr
+	 EqCm92p+Boga81PW2zi5YpIlTDOkcZYuS4lxC6OJ6WDplweYeHHS8lwZaSeBz5iKz6Izt
+	 66XMMLPgbIClHsj2B65VZuSjYV/Sls4w3O6jK4tMAmWW4fgOigT0G2aM0ZZiVb05vUzaf
+	 hMGFIq1EmUaqFDuv8koOEaEkrf/dNNT/514viDwdmqouH9cAU045lRfm0hgDnO2mAkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795947879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795947952;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=WhDUMKrR8IXxWnhe4ffzVWYiWh5A0hl1IhKyiDij+WM=;
-	b=0+NkXIwk4R3GUqXkVf8SQQWQx6X3sQ1T38hhk5W07ZSx9XbyaRU7LL+65c937tbF0+/N
-	 rKd1qL/Xcd2ljWSwWST5/WZsrRaLNQEFZPbwoquIZTg907ZqkO9LwnQJ3A0Q1Z6mNF80q
-	 ui2Js+3kNnvZdtoOKcIVXhhR7p51ekGsW2C0JsBEuoRuRlLdzxrHKP9/A3+yqcqcP109y
-	 3u1VqjBc9QuKst2V+YTywN1LytRCngQdjh5/6Lh5DTXBDNffa6tWrk2ZEUMe5pffTTEwx
-	 LnfK/7/x3kc5SJQganMfPg0MygU4gr0sy/qZwHwuVN/9F+YctwGRXKMZ0tX1IEXrApA==
+	bh=M6TIl5iyMkhI77xROKdcuot8n/0p6PGbL8Tth4YLIEw=;
+	b=KwdUcLgt5anYRnGw1hXhUK7LydZY8Y4hQSXRDoFuYpIdigYmKaH9apjevCEZT0LMHz18
+	 YHSdUuO7q94mKqJKBN7wpHLuCtaJmO5eU//X6csEeyWK8CxXbTezU4wa6Dd00ab3zo2fs
+	 1vZeLhD6uib2Lgyh6DgHPTHyjM9WSm4pU3a7SmZmGfnPTGvSiqf2vsJDhgrbR7SBmvabq
+	 2m8CIV6LE4pGJGixbqN63W5Q/B8PUO1hn4/olDN2bX5VWVBv9zDE8l0UkEib341XdFqrx
+	 NVH5+i6EOdRCEN3Bt1n+diIvVnI/juYtvBtu0/L3tH9nV89+7g86FSYPjRk50Yl00MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPRyviMB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joyApA7Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309F4606A31C;
-	Sun, 29 Nov 2026 10:24:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F76606A31C;
+	Sun, 29 Nov 2026 10:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DPRyviMB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96F711F00896;
-	Sun, 29 Nov 2026 10:24:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=joyApA7Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15A0A1F00897;
+	Sun, 29 Nov 2026 10:25:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947878;
-	bh=WhDUMKrR8IXxWnhe4ffzVWYiWh5A0hl1IhKyiDij+WM=;
+	s=k20260515; t=1795947952;
+	bh=M6TIl5iyMkhI77xROKdcuot8n/0p6PGbL8Tth4YLIEw=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DPRyviMB1TGcdXUd4LZnucAuhJeEhFBzSIZBTy2PU13Nn6dXfzKJjoF9oJRPkFvqC
-	 g9JDMvVdJq0dMibfzbW0o+M/vZJy4BpYJ6m7AlCDMD/APijS586MHzfedwsEziSzS6
-	 CvAn7/RZjGYkCM9wZgWPuqeqKXDl1VJEkYj4oMwdbKGj1aOli64pBOisaCeMOFZwk9
-	 o/oXjfeJ+bcAqwNGRjxWPPmpbYhea4Ohzu3ygN9xOqSxAh3Rmm1DzYMyA2ykEppKhq
-	 gUlKdUMxnh45iPA3rnMc74XBU1ymNgSBL+7u/4Xv8PhVB4rsmub2rSOfSvMyf09F5N
-	 g0KQi3ps0rVeQ==
-Message-ID: <b176b03a-db74-482a-9e23-03354d5a6338@kernel.org>
-Date: Sun, 29 Nov 2026 11:24:26 +0100
+	b=joyApA7Z28xB04IpygVyQqHh3/2M3I0ir2+iRmGiujENaIWHlsUFI+4eDP/cPmpu9
+	 XpojpTkPUadPKxxvm+ryAn2go3rOYdJzcXP4w/SmG+XpFpA13Q9uZcAAt9LrJJgUQa
+	 2IIF2SXIzFTPf69Sa5cBgz9IrLvLr1gfwPhyxmDIml2yJoDZAJWreELSsMQv7rECM9
+	 QGoI3+MZfq6E3ILcvfLQe7BzRo6041xsfx0TOGoOL0Z9c32gI8knrLA2A7c8FeL4Pe
+	 OwD6zYcopUOU7q1fa0N4zP/WYMVvZY76hTeefgZJxBHv22364i14TAZnYL4PufYoJZ
+	 VHQY7n2VidQwA==
+Message-ID: <3e3e3995-b6a0-4838-99ff-b63e80152c88@kernel.org>
+Date: Sun, 29 Nov 2026 11:25:40 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,8 +52,8 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 3/4] net: skbuff: limit folio refcount when
- splicing pages into skbs
+Subject: Re: [PATCH net v2 1/4] net: skbuff: limit folio refcount when copying
+ skb frag references
 To: netdev-bot+sashiko@kernel.org
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  pabeni@redhat.com, sdf.kernel@gmail.com, willemb@google.com,
@@ -63,8 +63,8 @@ Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
  pfalcato@suse.de, cel@kernel.org, jlayton@kernel.org,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  stable@vger.kernel.org
-References: <20261126-skb_refcount_overflow-v2-3-a6f600a5634a@kernel.org>
- <179581451032.3135.17667643003292457918@kernel.org>
+References: <20261126-skb_refcount_overflow-v2-1-a6f600a5634a@kernel.org>
+ <179581450836.3135.326843222571201832@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -111,26 +111,42 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <179581451032.3135.17667643003292457918@kernel.org>
+In-Reply-To: <179581450836.3135.326843222571201832@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 On 11/27/26 22:21, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in case
+> you want to address the nit picks below when you respin.
 > 
-> Critical: 0 · High: 1 · Medium: 0 · Low: 0
+> Low priority / nit picks for your consideration:
 > 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
+> - [Low] Concern: this commit converts only pskb_expand_head(),
+>   __pskb_copy_fclone(), skb_zerocopy() and pskb_carve_inside_*() to the…
 > 
-> - [High] The refcount-limit fix does not cover kernel TLS, so the case
->   the commit message uses as its example (sunrpc/nfsd sending pagecache…
+> --
+> 
+> net: skbuff: limit folio refcount when copying skb frag references
+> 
+> This commit adds skb_frag_try_ref() and skb_frags_try_ref(). Both take
+> frag page references with try_get_page(), so they refuse a new reference
+> when the folio refcount is at its limit. The commit converts
+> pskb_expand_head(), __pskb_copy_fclone(), skb_zerocopy() and
+> pskb_carve_inside_*() to these helpers, and those functions now fail when
+> a reference can't be taken.
+> 
+>> Let's introduce skb_frag_try_ref() and skb_frags_try_ref(), which use
+>> try_get_page(), and use them in pskb_expand_head(), __pskb_copy_fclone(),
+>> skb_zerocopy() and pskb_carve_inside_*(). All of these can already fail,
+>> and their callers handle that.
+> 
+> [Severity: Low]
+> This isn't a bug, but could the commit message mention the frag reference
+> sites that still use plain skb_frag_ref() at this point in the series?
 
-I think this was answered before and I extended the cover letter.
+I won't be further delaying this patch series because of random minor thing the
+AI nitpicks ;)
 
 -- 
 Cheers,
