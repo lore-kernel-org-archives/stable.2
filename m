@@ -1,48 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795943129;
-	b=mpzyGiA2CPsFW4KrmDwn6vGecEngBhxef1qO+KSOLglj3+OoUXDQnI3Vu2nxWA/ow+h4
-	 EDKkCzu6RONORBpJ8iNj9jDPBRGSIlt+T8dN87Slv067qO2N/+eRnYtkRXtZAj4eMQ9wQ
-	 pcpI70MIzpPWTYUfFnJi26XBuuYT/8zE2tGQwx1Z2UQymBGASnRyBHNXIhVNA2K9LQBJx
-	 7C6DmK3dv0AxnAfdYjb8+TiroSi9vqk45bJeLJ4ghO8qDHQiQdBDCvGFFSKZCFFFeeb65
-	 M1k39M/HAW4eO3ZMevHk6UPvIIm0N8D8chH6sqjM+LSjzZVj3YYJLaefZ8agXJ9YwLA==
+	t=1795943162;
+	b=jLXdG9tIRPdokglHAANtL7RkEiayP5qISk7gidSrrTFNNxLP/HGqbRa00rUcsTVrI+w3
+	 rfvZy56ytBVUkr95qiqC2dsHBRR39dHOfLGRQulRvI7lxmfU+N5WTSMFih3BmnHNO7Zd1
+	 Iaqe1iLgGTn1bcs141SpDRebh+n3wldDSlZxxUjP7NWBBQxB3hbohE7Yz4VAtxDTXdG9v
+	 mZdk6KB0WjDFSzoqXe6EffJaulxFs0grNuLj5IlMor1nbkgCOlOtqc5gSObCA32vpe4QE
+	 1vuooCRrI2UWfksD4annHUsMgP1/6MTDNCCDNEs1TmhL9i80wE6mmd9re3PSL0PoJ2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795943129;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=cDJQqqFuY4VRaas+JDisRGwJYeq8k/IZWnauzyP8Qz4=;
-	b=F+dFafC2YhOcL1UBSu4yW6+i4xLCK8e++ny/bxwRaENYrRgyNTCrmXIx0Njyjv8zPMa3
-	 OPv7xC6z3+tH8QOnN/EAg1E7QiKRA0ZsBzmPiPy8Ssfjt20/BBxIJOJUXr0pa2DJuo72J
-	 LzzZ7vqFWRTIHU1djaPVp1yc/eRWmT098k4ZdgHRqN97UdVSMbVFypL2z1pMFQqJ0h/IS
-	 TSEf+7ZgFhMSpAewYuVuyfkPwEZaWGEYfLb8vzry4/d39DHCDY9hgjsHKWJikE/K+Nz9o
-	 FrXwD4gKcwOkv246b2jo3cNLcrNomSb8mWl2uK5xakR8iroG+l8Qdiz7UXO/r0tT6mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943162;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hKt/VxEAV5Ch6lLElsK3jW8CoILIZ9SA244SSQ+Pdgk=;
+	b=kQksly7xZFd1JjBd+N6lIQFLRr938e7HKjpJm8FkWbONseG0jDuJc3RnQXWwPzLR2+G6
+	 sxVPy1Wdgcc1qcIUj65822nRxE9O0Gjd9JkL3FC5egCzmoKU+hidHGQaOOYW3P9ZS++CN
+	 mOGpb/ywMaiDQxFQl8lEcUwDWIYExjs54uqbSiNqlmxJOmo21g+aGS3wRt9wWFNlvCA4L
+	 Bw/2wI5yqVC/QbMz/apsg2IIvF2ItCH1DcETiF0P4ERQU5e6ADNgP9V/DJ8lxDCK/ivqt
+	 O1pQ80VaWDcdTi89BoaWrUgalbpdL60u3k3x4ezn2y0NcqXTKgXWesah1fPMz6kbLpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YhiM4ud3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=p61D0le0;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD419606A337;
-	Sun, 29 Nov 2026 09:05:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB260606A32A;
+	Sun, 29 Nov 2026 09:06:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB260606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YhiM4ud3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7121F0092F;
-	Sun, 29 Nov 2026 09:05:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795943129;
-	bh=cDJQqqFuY4VRaas+JDisRGwJYeq8k/IZWnauzyP8Qz4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=YhiM4ud3O/+/8MP/mZXzLW/fLGBiUYsU1aZKBbd7kcQqUEKMPfzBR4b80QcHsbhvR
-	 Jj2GGItqy+Wiwz1rdLl8dF/kTVMpx5/rI5zGJU/M/TNyUvNaXtUN14BlWKFZcBHORP
-	 P0r91N09hrIXM33ljUlhHkF9Ry8xmBKaTvOaF2Zh+KxhGKWnoCKS6g3rF5RYfCwsxV
-	 bJDY1YF4fl+mN2ho0+Ka/3JBjjUzRsCUoNoevw5olBj3tYgmPbunTALNhqC3T7Jchq
-	 gAg1JvyZsA4ejXMtcLOtZ8lvawmRgQ0Qr0jh9xexAHKfeGndwFWexYhapZ8B1DW0F/
-	 7QhDMQsTHfibg==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 10:05:10 +0100
-Subject: [PATCH 2/2] mm/filemap: update the folio order range atomically
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=p61D0le0
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=hKt/VxEAV5Ch6lLElsK3jW8CoILIZ9SA244SSQ+Pdgk=; b=p61D0le0qCYTzCpUBOVOUF3bQ3
+	StDMHANRylzTXyzOCUOoHcYTM2rgbeQez69cg7j/PzMCAr/sq/OubS/XQCs1JV8oPGQ8jB54H4FGF
+	okdvs7QGHJv7utl/aYv7dw/baW5w+pCIYckyybUNQBVFGpRSws4c06d5mOG+BuoQrZPaiABtyRgAh
+	urVcEfDe31vS+9/1dfwbziDphuXShAv0fC6ecTjNQ+TQrZZEWTbs4kjktnJOerhz6FY1u9XaAgOkw
+	j8zRtZRPIO/cyUYWRi3DaW2r7DSfcJLJXYfh4wVn2UajNVgjoOHyGvnB5i+IWOqva1WO7MzdL0plD
+	+2c3SnHV1+iWxLsE4ribJi5RYI2S2Sa9r3rpIKrxWY2KAkSXIjSlI2DUizqFGRU+LzY46ZfHG9RcO
+	egK4fa7vMlh4lbtSL2apkfbklATCMvP2Ix1DbeYPY6AGPvRugnRjT7Oov4FsIy/hCKvPMfevOadHO
+	KLPKoc2xgYBUMUbZ7CszYb7Y;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xXaqF-00000001mfn-2XIo;
+	Sun, 29 Nov 2026 09:05:03 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	David Howells <dhowells@redhat.com>
+Subject: [PATCH v3 03/16] smb: smbdirect: handle errors from smbdirect_iter_to_sgt()
+Date: Sun, 29 Nov 2026 10:04:20 +0100
+Message-ID: <49a530144180d3eca2f41d2a44dd0209524eb163.1795891083.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1795891083.git.metze@samba.org>
+References: <cover.1795891083.git.metze@samba.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,107 +72,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-filemap_fixes-v1-2-1546675e3c97@kernel.org>
-References: <20261129-filemap_fixes-v1-0-1546675e3c97@kernel.org>
-In-Reply-To: <20261129-filemap_fixes-v1-0-1546675e3c97@kernel.org>
-To: "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
- Jan Kara <jack@suse.cz>, Andrew Morton <akpm@linux-foundation.org>, 
- Ying Huang <huang.ying.caritas@gmail.com>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- ZhangPeng <zhangpeng362@huawei.com>, Hannes Reinecke <hare@suse.de>, 
- Christian Brauner <brauner@kernel.org>, 
- Luis Chamberlain <mcgrof@kernel.org>, John Garry <john.garry@linux.dev>, 
- Zhang Yi <yi.zhang@huawei.com>, Baokun Li <libaokun1@huawei.com>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, Theodore Ts'o <tytso@mit.edu>
-Cc: linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3170; i=david@kernel.org;
- h=from:subject:message-id; bh=lwp4N6sX9bRrcWddZWr8pK3JDzWGmjqD9UV29NMG9TQ=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5X526rlR0JJZdWe9B6+5SuUVBxqePxJ688Gn929W73
- kmebtPZ2lHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBEmEUYGc4fPP2mpaHv/+ym
- KxO3XPmUezFvdeD27j1dXJMiOFS2PlzP8D9A6lxT7YX0uiDpO6VxufuFrn6ViztUH5EwK+lFgdn
- OjbwA
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+smbdirect_connection_register_mr_io() ignored the return value of
+smbdirect_iter_to_sgt(), so a failing extract_iter_to_sg() went on
+with an incomplete or empty sg table. Fail the registration instead.
 
-mapping_set_folio_order_range() updates mapping->flags with a plain load
-and store, assuming that nobody can modify the flags concurrently.
-However, set_blocksize() and ext4_change_inode_journal_flag() call it on
-active inodes, and none of their locks protects from concurrent
-mm_take_all_locks():
-
-    set_blocksize()               mm_take_all_locks()
-    ===============               ===================
-    load mapping->flags
-                                  test_and_set_bit(AS_MM_ALL_LOCKS)
-                                  down_write(i_mmap_rwsem)
-    store mapping->flags
-                                  mm_drop_all_locks()
-                                    bit is clear, no up_write()
-
-Consequently, we can lose concurrent setting/clearing of AS_MM_ALL_LOCKS,
-resulting in i_mmap_rwsem staying write-locked forever or being released
-by another task.
-
-Let's fix it by updating the order bits atomically, and document what
-callers on an active inode still have to ensure.
-
-This has medium urgency, as an unsuspecting admin can trigger it,
-leaving i_mmap_rwsem locked forever.
-
-Fixes: 3c20917120ce ("block/bdev: enable large folio support for large logical block sizes")
-Fixes: 58fd191f99f3 ("ext4: make data=journal support large block size")
+Fixes: d08089f649a0 ("cifs: Change the I/O paths to use an iterator rather than a page list")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: adjust comment and description ]
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: David Howells <dhowells@redhat.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- include/linux/pagemap.h | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ fs/smb/smbdirect/mr.c | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-index 73af18a373670..0363ce1b1e5ab 100644
---- a/include/linux/pagemap.h
-+++ b/include/linux/pagemap.h
-@@ -411,8 +411,8 @@ static inline size_t mapping_max_folio_size_supported(void)
-  * something the core cannot know).
-  * Do not tune it based on, eg, i_size.
-  *
-- * Context: This should not be called while the inode is active as it
-- * is non-atomic.
-+ * Context: Safe to be called while the inode is active. However, the page
-+ * cache must be empty and must be kept empty while setting the order range.
-  */
- static inline void mapping_set_folio_order_range(struct address_space *mapping,
- 						 unsigned int min,
-@@ -430,8 +430,8 @@ static inline void mapping_set_folio_order_range(struct address_space *mapping,
- 	if (max < min)
- 		max = min;
+diff --git a/fs/smb/smbdirect/mr.c b/fs/smb/smbdirect/mr.c
+index af613a7405e7..182bf64426ea 100644
+--- a/fs/smb/smbdirect/mr.c
++++ b/fs/smb/smbdirect/mr.c
+@@ -242,15 +242,24 @@ static int smbdirect_iter_to_sgt(struct iov_iter *iter,
+ 				 struct sg_table *sgt,
+ 				 unsigned int max_sg)
+ {
+-	int ret;
++	size_t len = iov_iter_count(iter);
++	ssize_t ret;
  
--	mapping->flags = (mapping->flags & ~AS_FOLIO_ORDER_MASK) |
--		(min << AS_FOLIO_ORDER_MIN) | (max << AS_FOLIO_ORDER_MAX);
-+	set_mask_bits(&mapping->flags, AS_FOLIO_ORDER_MASK,
-+		      (min << AS_FOLIO_ORDER_MIN) | (max << AS_FOLIO_ORDER_MAX));
+ 	memset(sgt->sgl, 0, max_sg * sizeof(struct scatterlist));
+ 
+-	ret = extract_iter_to_sg(iter, iov_iter_count(iter), sgt, max_sg, 0);
++	ret = extract_iter_to_sg(iter, len, sgt, max_sg, 0);
+ 	WARN_ON(ret < 0);
+ 	if (sgt->nents > 0)
+ 		sg_mark_end(&sgt->sgl[sgt->nents - 1]);
+ 
++	/*
++	 * Kernel iterators return the bytes extracted so far if the
++	 * extraction stopped early, an MR covering only a part of the
++	 * buffer must not be registered.
++	 */
++	if (ret >= 0 && ret != len)
++		return -EIO;
++
+ 	return ret;
  }
  
- static inline void mapping_set_folio_min_order(struct address_space *mapping,
-@@ -448,8 +448,7 @@ static inline void mapping_set_folio_min_order(struct address_space *mapping,
-  * indicate that the VFS can use large folios to cache the contents of
-  * the file.
-  *
-- * Context: This should not be called while the inode is active as it
-- * is non-atomic.
-+ * Context: See mapping_set_folio_order_range().
-  */
- static inline void mapping_set_large_folios(struct address_space *mapping)
- {
-
+@@ -323,7 +332,13 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
+ 	smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_INFO,
+ 		"num_pages=%u count=%zu depth=%u\n",
+ 		num_pages, iov_iter_count(iter), sp->max_frmr_depth);
+-	smbdirect_iter_to_sgt(iter, &mr->sgt, sp->max_frmr_depth);
++	ret = smbdirect_iter_to_sgt(iter, &mr->sgt, sp->max_frmr_depth);
++	if (ret < 0) {
++		smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_ERR,
++			"smbdirect_iter_to_sgt() num_pages=%u dir=%x ret=%d (%1pe)\n",
++			num_pages, mr->dir, ret, SMBDIRECT_DEBUG_ERR_PTR(ret));
++		goto dma_map_error;
++	}
+ 
+ 	num_mapped = ib_dma_map_sg(sc->ib.dev, mr->sgt.sgl, mr->sgt.nents, mr->dir);
+ 	if (!num_mapped) {
 -- 
-2.56.1
+2.43.0
 
