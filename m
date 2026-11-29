@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795980703;
-	b=1bJkq1ua+mkEOpSsMmluqRaz4icgv6m1TxBvWHnqhZYeySvS0Fko9H80IYxb1KZlBjit
-	 E5cZA/AaY6Rbt6WGgxkthkdKTyL6elRjyiOAkf5ZCAfKjBLGO+6Ndf1CpJDyHbq3mdUdl
-	 Qdkc3Jb2I9E9tdCwxmuaiz8jJy3k1Q3yQaNXhGaF0tm34bEVlZXHKqx+DtVd9F9i+ZukQ
-	 rBEgjnVLGPiMnMXDKejZt0e/qM/h9WTSsV1R3X/jzy+14xHFzIag5Mse66Ta6+YWiS0J2
-	 MdDy8xXmxo4QPIcoZG9G4XXIgPAzr3XbvQfgOdZTJytzI9DmmWl8YwFMoeZaFHDGgLg==
+	b=R59xT4Mkzlv3uUeex+C30253e50q8wbVsa4h8e/yiRHrmuv2MWZDAj+BsXr8Raoogc2+
+	 xrs51gBKt3AgzDA6vbMcx72NeLrqiFqpInR4ViTbLPsWdESC99OKQNNEmyBK0PSqX6S8Q
+	 gfoZf3rpSBbwPtRFJJFMxSMNRp6cAqOC/xMXG1uOWS+VNF2nnXzW5Jity6uj0myIQMdig
+	 dWndWGhPFSAP08OAAwATE7zlXRfEjSi/mhmssvRufzePrmwGVWkM7hUXUcWbGDh0G8hQw
+	 1iTLqygTGSsD0aU0JyGY8iF7pwMUC/iLqV1Givp83rb72bccyFqMbI3QGvjcVrHjAQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795980703;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qx0au7tINXjnE2cHQJlDXEasL8Yo3kwrFPfaFUXPh6E=;
-	b=ulE2kNmMFa/fV0ia5HSBbyETTI01Rnja6npffgM/+K6wsMc8OWZ47pLi7b1o8oJAqM/a
-	 wqOeejlHxN6sVJxIWOWHAZZCnUSjlfR9WN9yV6iNa3fFh60o5/lotyUySeHvDSTyeynZP
-	 JQEviM8J2jVX4rI8PtE9bYBSc4skSro2cHBlvXTgrj2N5QL9uDGlT15HOi1eYiD/4PmRe
-	 iUYq0I7duvp4OMakjuixvR+/C5Z4qmSpP3JjGIpfx1gfwMDpkGteoooLjc25quJlxpjsI
-	 3ZrNL1AiexegYZ0wjxN4ERPmpOfX63Obj9GMW26ot06lMpv2Dt/LTOSNWleE3qVFwug==
+	bh=JMIwOb2dd4dOqqFHVeRnBHSijh5lTQhZppw91u/CTcQ=;
+	b=yFAymrGRHQls2GE9dbqhU6hVjUSD3DRtcVajJEAIwZhrxOkutCA4H7w76PW+kIN+c0N0
+	 chzJ6x2g69j6jORCT2QB3Ub/zyFiQ9YzOGaiI88G3mFpiukiotc8d6rJeaEL5r+bzRtWV
+	 ziKjj3izhf4DMM/jOm01uFcqT6U9jRJbBkn2G1htrF+ahrCBHCcTLSqFhsh5vWZPqBIkv
+	 tipw9roewefIUAddAP+AjrYxUyIyC2NNA1shhT3jJFyiNbjtj9iKYK0QYEVbdNMHEPFfx
+	 1uLQ6/Nu/ljMvCOzBdxIB7p7P4rN08t5HWow6IaI0vptTSYt6DAOPtYAlPLmaTa2EoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nbd.name;
 	spf=pass smtp.mailfrom=nbd.name;
-	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=G+TJnXtX;
+	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=Xn5h3NT+;
 	arc=none smtp.remote-ip=46.4.11.11
 Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59F17606A33F;
-	Sun, 29 Nov 2026 19:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59F17606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A09B606A695;
+	Sun, 29 Nov 2026 19:31:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A09B606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nbd.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nbd.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=G+TJnXtX
+	dkim=pass (1024-bit key) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=Xn5h3NT+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nbd.name;
 	s=20160729; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
 	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=qx0au7tINXjnE2cHQJlDXEasL8Yo3kwrFPfaFUXPh6E=; b=G+TJnXtXFyYb9Y2LVk7orFmAUa
-	w2ILjpfqlxkJEk6TFWjkvTUm7Qb93HMtjnaIx949bX1G+BpddSavj6l0IHEpkMH/8jIaIbCzF8Utd
-	e3IK68usJDhyQnWc13+6u61v2nRwIUq0v78NEsWTkkumE/x1FVyIeUYqufQec6U1tDIU=;
+	bh=JMIwOb2dd4dOqqFHVeRnBHSijh5lTQhZppw91u/CTcQ=; b=Xn5h3NT+A8n7WWy/0RsRnxnr5M
+	HrNNx4usL5TWLvufoHJ81+CW3Hh+iVq4vgmlRdbJbqIRQr+m4AhOYL1jD8Uw1KC0NZbch7Qt4BlFq
+	TsxnmYrTE/M6gVhGh4GeJ2Br1HAR2t/U1aL0d0MuWjrcyZZ5V//ExilolFE+cjWjfvuQ=;
 Received: from p200300cadf03580000000000000005bb.dip0.t-ipconnect.de ([2003:ca:df03:5800::5bb] helo=localhost.localdomain)
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <nbd@nbd.name>)
-	id 1xXkcZ-009vfL-0t;
+	id 1xXkcZ-009vfL-26;
 	Sun, 29 Nov 2026 20:31:35 +0100
 From: Felix Fietkau <nbd@nbd.name>
 To: linux-wireless@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH mt76-next 12/20] wifi: mt76: connac: drop a first fragment without an Ethernet header
-Date: Sun, 29 Nov 2026 20:31:22 +0100
-Message-ID: <20261129193131.3367661-12-nbd@nbd.name>
+Subject: [PATCH mt76-next 14/20] wifi: mt76: mt7921: drop RX frame with a header gap past its end
+Date: Sun, 29 Nov 2026 20:31:24 +0100
+Message-ID: <20261129193131.3367661-14-nbd@nbd.name>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129193131.3367661-1-nbd@nbd.name>
 References: <20261129193131.3367661-1-nbd@nbd.name>
@@ -68,37 +68,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mt76_connac2_reverse_frag0_hdr_trans() reads an Ethernet header after
-hdr_offset, but does not check that the linear data of the skb holds
-one. A frame of several DMA buffers is not linear, and the hardware sets
-the length of the first buffer. For a shorter first buffer, skb_pull()
+mt7921_mac_fill_rx() does not check hdr_gap against the linear data of
+the skb. A frame of several DMA buffers is not linear, and the hardware
+sets the length of the first buffer. If hdr_gap is too large, skb_pull()
 hits the BUG() in __skb_pull(), or fails and leaves no headroom, so the
-skb_push() of the LLC header hits skb_under_panic().
+__skb_push() in mt76_insert_ccmp_hdr() writes before skb->head.
 
-Drop a first fragment whose linear data holds no full Ethernet header
-after the header gap.
+Drop the frame if hdr_gap is not within the linear data.
 
-Fixes: dc5399a50b45 ("mt76: reverse the first fragmented frame to 802.11")
+Fixes: 163f4d22c118 ("mt76: mt7921: add MAC support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
- drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c | 3 +++
+ drivers/net/wireless/mediatek/mt76/mt7921/mac.c | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c b/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
-index 6c2caade62d6..653d5162358e 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
-@@ -976,6 +976,9 @@ int mt76_connac2_reverse_frag0_hdr_trans(struct ieee80211_vif *vif,
- 	struct ieee80211_hdr hdr;
- 	u16 frame_control;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/mac.c b/drivers/net/wireless/mediatek/mt76/mt7921/mac.c
+index 7f80ffbd278c..23bc0d946c56 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/mac.c
+@@ -383,6 +383,9 @@ mt7921_mac_fill_rx(struct mt792x_dev *dev, struct sk_buff *skb)
+ 	}
  
-+	if (skb_headlen(skb) < hdr_offset + sizeof(*eth_hdr))
+ 	hdr_gap = (u8 *)rxd - skb->data + 2 * remove_pad;
++	if (hdr_gap >= skb_headlen(skb))
 +		return -EINVAL;
 +
- 	if (le32_get_bits(rxd[3], MT_RXD3_NORMAL_ADDR_TYPE) !=
- 	    MT_RXD3_NORMAL_U2M)
- 		return -EINVAL;
+ 	if (hdr_trans && ieee80211_has_morefrags(fc)) {
+ 		struct ieee80211_vif *vif;
+ 		int err;
 -- 
 2.47.3
 
