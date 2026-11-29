@@ -1,49 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795986487;
-	b=ZvmsO4k118/Mwgt1GTivIvVCGPHsFcLOhzDe83wZQDrPfmrNuhOFb8Da3piUkCtzoOmf
-	 13foF6/FZkW2UIrYtJP2rQM0NQDEjXh3vB6hfE5sF6TlnBmg5JCVFZPzF/idnT5FA0yaL
-	 ripVO5JB/GdzWP8L19Gs0z5wL0Kmt8aG8Rs64WjjtIgMqsSAoigBfJ+wHGkBrYXL4QdjW
-	 jEA1dglC4mllsUwbiGwqNQuKRRtxiByziAAZ31Ol6swToGqgfvQ7oeQmdxPwK87ry3BK6
-	 mC/Lmc6ue0JBwvRAf6KFNGgxUx5amow1v6ZKa6pN/okebjbzCcs/XXOU3+p5BakNjew==
+	t=1795986959;
+	b=Iy/hV+Gj0dBkzklsNXs4JBLwlzbhMYOJZ/iRw/CCB7qBj0zmW/PdN/6N3flAuar1Frao
+	 mHssBX6MJZV52pt2+yaqsotEdSQ8iknyf6Qdiz0S+e+BacRmdAphK0Ecq/za8nA2ytqLk
+	 oxAZEwhB+g7ZGvCiPyoJa16TYKrWetsNU25ci4EeV+3hgPUbn2dGqteM2oPbY/1sYiYDb
+	 0of+I/5MskNWlFC27+tPHG43B0WILHxOEvkhrI5y5jH5RtLPZTMP/0KD4jpIpvt1UiuB+
+	 oPuc+9wVhGYCzec075kcHifvSX+NNNcYoFCUyGAZetmF7hO8TiMSPceHFd8zORCNYMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795986487;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=rVNmgP/njzWWXQC4CareqdV7d8hDZWI9LkgrU0IEfF0=;
-	b=aU5D/5mDPUxo234ebk/9a3t7/+2B5hDDJnUeATpVE+G3HYCcmsm28fznU59NwLoXHqK8
-	 31EXX3EgFP/ZhFy2IUR41cby5/WRz1iDqzWa4vOt5ya1A93Alw4Syc9XS6UOUJ/KTgFaD
-	 vuKmlL0XVeXbcspBYpQo4w6jiJ3d5uacsV3zfBD6aEa8Y2rFPkCLwEjdfWkTNbHquH2wf
-	 lz1TUAnMTEtQgSg0z4Fjr/sIuFemkatcjNf0MZOPSTL0gvkfzqi1medbU1gBHsRJN+vA0
-	 Nq7S8PCo/nypWPHzAVh8b41+pPkZzEhuz2DBnnPcmE3sOFE2TAvrRg0uwCx3HQxcEUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795986959;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=porC+Ldj8MTfNsPJEfSG3E3KEzkVfV76kZhO+CZd6KU=;
+	b=pHBGu0ajDzcMJ8xcP/PPiLeH+CMJsBO8vOOWetEvarc6r6MmA8E0vSsUB+VL++0CxgwZ
+	 NHpkU3rUUh3IC6BOFL44HvQY8385iFMpYQ8+hCUfSJ1LQFMcumwm6XGWxWEeptqfmuWfi
+	 CjNBm+t48POHLX/iOUKg0q0GW1fKNCnJpzMpEGCDf0t1tFqDO1meU8Ad16wMLC5Lp4Ja4
+	 zgEe9BS2dRaPJBpAgwWrBOiOmYLWyLq3QYI9weaJ5Y29/XTYJ5iMWQUtL8eUcq138+Qd1
+	 xtzEJmfP8Uy6rGkJf4bT9EXMmyNTJGMCsnuR+C34EwR/0sflNB0Tw+uvuM9SQwuAwzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjbpk9MA;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=t6X3pMnX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4CBD606A31C;
-	Sun, 29 Nov 2026 21:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C918606A31C;
+	Sun, 29 Nov 2026 21:15:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjbpk9MA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57B5F1F0092F;
-	Sun, 29 Nov 2026 21:08:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795986487;
-	bh=rVNmgP/njzWWXQC4CareqdV7d8hDZWI9LkgrU0IEfF0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=gjbpk9MAazZV5s0dQVJ4fx6+axhTfnbmHY7pOIWqHO3XWStGSwgspZBwelTImZoGE
-	 kUDCdNXm9XMwkzrSr52O+zpGFsrO/2J4cYnH2u7LLDg/wFQ9KhmePvlpy4K9QBV9PE
-	 3UHxe+9QUYYbSyEBb7Ms9dDy0sdPxDpk8RerfB76tK7KR+jBNB1YKaod8mjgezlt48
-	 IKgn1Rqv8s8SVV+OE4ZiZAwHvpqnlVBVGHCVGPJzNj6Lp1z7xdU29HAG4UgqExKxVN
-	 uMPd8CtcnPQkk4gQOABPPpdZc8QH/9qzOAhv8p/TOISLvpxW+9XLsFybPwbYq4lIDi
-	 BzzIP2+oQvzhA==
-From: Jonathan Cameron <jic23@kernel.org>
-Date: Sun, 29 Nov 2026 21:06:34 +0000
-Subject: [PATCH 23/25] iio: light: as73211: claim direct mode before taking
- the lock in write_raw()
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=t6X3pMnX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0848F1F00896;
+	Sun, 29 Nov 2026 21:15:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1795986959;
+	bh=porC+Ldj8MTfNsPJEfSG3E3KEzkVfV76kZhO+CZd6KU=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=t6X3pMnXwhOFRvVZZq41uQrK+0zfKMDXxDH9M4G6lMxHNUW9k7V/7khBzJ3kvhMnp
+	 BVSEZmdVO1sObqxCyNm1EeNBsQALnnIz+uWCMsX/9sijgDjhvfR4pFtzNEqFUYjsKt
+	 ZmTByP/svyIC7P/hag8qSnShX23Ritbn2+gYPdyM=
+Date: Sun, 29 Nov 2026 13:15:58 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
+	leon@kernel.org,jgg@ziepe.ca,james.bottomley@hansenpartnership.com,
+	hagen@jauu.net,david@kernel.org,mason@kernel.org,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
+References: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
+Subject: + mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch added to mm-new branch
+Message-Id: <20261129211559.0848F1F00896@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,109 +53,121 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-messing-fixes3323-v1-23-f01aa73aa628@oss.qualcomm.com>
-References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
-In-Reply-To: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Tomislav Denis <tomislav.denis@avl.com>, 
- Matt Ranostay <mranostay@gmail.com>, 
- Abhash Jha <abhashkumarjha123@gmail.com>, 
- Petre Rodan <petre.rodan@subdimension.ro>, 
- =?utf-8?q?M=C3=A5rten_Lindahl?= <martenli@axis.com>, 
- Dan Murphy <dmurphy@ti.com>, Sean Nyekjaer <sean@geanix.com>, 
- Tomas Melin <tomas.melin@vaisala.com>, 
- Michael Hennerich <Michael.Hennerich@analog.com>, 
- Lars-Peter Clausen <lars@metafoo.de>, Leonard Crestez <cdleonard@gmail.com>, 
- Peter Meerwald-Stadler <pmeerw@pmeerw.net>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Dixit Parmar <dixitparmar19@gmail.com>, 
- Matti Vaittinen <mazziesaccount@gmail.com>, 
- Stepan Ionichev <sozdayvek@gmail.com>, 
- Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
- Joachim Eastwood <manabian@gmail.com>, 
- Tiberiu Breana <tiberiu.a.breana@intel.com>, 
- Maxwell Doose <maxwell@maxwelld.cc>, Tomasz Duszynski <tduszyns@gmail.com>, 
- Alison Schofield <amsfield22@gmail.com>, Christian Eggers <ceggers@arri.de>, 
- Andreas Klinger <ak@it-klinger.de>, linux-iio@vger.kernel.org, 
- linux@analog.com
-Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1744;
- i=jonathan.cameron@oss.qualcomm.com; h=from:subject:message-id;
- bh=F6qKw2u+0KtdsfpMDc574RLAmSNJXqJuPjOTLnhaqSU=;
- b=owEBfwKA/ZANAwAKAVSFNJnE9BaIAcsmYgBrDJPcn+Wqoc38piohiNY6VpOucTN34bI5bjy9k
- lZek0UHRF+JAkUEAAEKAC8WIQRuKWazh4QGUpEmgbFUhTSZxPQWiAUCawyT3BEcamljMjNAa2Vy
- bmVsLm9yZwAKCRBUhTSZxPQWiForEACbmIlibYLYSVt3oW4DIjJwgtc9z/Ogjf0BYtloQBb7YpQ
- T1IlgVYfuLLV9tfz47NjPZDrXulrlksNpECos1w2y9brIokeQ8Gz9FPBq6KR7dH69P8MHcU2wBQ
- hlFnKTK2jgXG3YuPYN+Qqj/Yr/Hfl2bYR/5ZctynqRf/67o7FDyQrUHjV+lp0xCcplyUEN3Ec+A
- LSxo8jfF41c9ZfKs0mTOz2Pw9XrFkAzBhHD3QFfdvAK5cqyuo3ZUKxG/65cGbHpYdSuXWZHhYym
- gpVQK1NteV0rqwMxsiFitNH0DizKkUUj1yduEZ/Nl3F9QLfxgomMOZcNHm4MDP8rqHaPAw+wcA5
- RIVvD6PZ80N3BeNbYC5cm4spSd8WX0xD7/lk3+UAOvOyomlIPBL00ifgOBT/jivWPB7TLSN9XCN
- kiul9hvDK4VW0wjoXp8MvJMA8LZObguQB3F8wjMbHkGMw7EJ8Pv3dzXkQdGa4sF5sSpipeuGZdu
- 21Sey02BK3Ycrj0asR0OcdnL7hLCWSaPjdV4B1werA0AuhN7mtQx3keqyyTsmor83rnUsSY0uO/
- 3Isjir06d93p+4GGct7Qx/qoOniEJOPtGyQ8EcUf3+9VoO2WB/YVVXxqu8Kk823J1CwkJMcDVgz
- qLh50/nbXe3O/olUebFCyA3CG/4VbycPf9gOn9g==
-X-Developer-Key: i=jonathan.cameron@oss.qualcomm.com; a=openpgp;
- fpr=6E2966B387840652912681B154853499C4F41688
 
-From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-Resolves a fairly hard to hit deadlock.
+The patch titled
+     Subject: mm/hmm: refuse secretmem VMAs in hmm_range_fault()
+has been added to the -mm mm-new branch.  Its filename is
+     mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
 
-write_raw() takes the driver's lock and then claims direct mode, which
-can block on the IIO core's mode lock. The trigger handler takes the
-same driver lock, and disabling the buffer holds the mode lock whilst
-waiting for any running trigger handler to finish. A write racing with
-disabling the buffer can therefore deadlock.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
 
-Claim direct mode, using IIO_DEV_ACQUIRE_DIRECT_MODE(), before taking
-the lock.
+This patch will later appear in the mm-new branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-Fixes: 403e5586b52e ("iio: light: as73211: New driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
----
-Found during preparation of a larger LLM assisted rework.
-Expect wider driver improvements in that.
-Build tested only.
----
- drivers/iio/light/as73211.c | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
 
-diff --git a/drivers/iio/light/as73211.c b/drivers/iio/light/as73211.c
-index 675866029cd7..f947f3eee1dc 100644
---- a/drivers/iio/light/as73211.c
-+++ b/drivers/iio/light/as73211.c
-@@ -609,17 +609,14 @@ static int as73211_write_raw(struct iio_dev *indio_dev, struct iio_chan_spec con
- 			      int val, int val2, long mask)
- {
- 	struct as73211_data *data = iio_priv(indio_dev);
--	int ret;
-+
-+	IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
-+	if (IIO_DEV_ACQUIRE_FAILED(claim))
-+		return -EBUSY;
+The mm-new branch of mm.git is not included in linux-next
+
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: Chris Mason <mason@kernel.org>
+Subject: mm/hmm: refuse secretmem VMAs in hmm_range_fault()
+Date: Sun, 29 Nov 2026 09:47:02 +0100
+
+secretmem folios are removed from the directmap.  GUP refuses secretmem
+VMAs for that reason, but hmm_range_fault() hands out secretmem folios to
+drivers.
+
+Consequently, drivers that are not aware of this might access these folios
+through the direct map, resulting in a kernel page fault.  For example,
+the rxe ODP code accesses the folios through kmap_local_page() when
+copying data or performing atomic operations on a memory region.
+
+Let's fix it by refusing secretmem VMAs in hmm_range_fault(), just like
+GUP does.
+
+This has low urgency, as it requires registering secretmem with a driver
+that uses hmm_range_fault(), such as rxe ODP.
+
+[david@kernel.org: adjust description and comment]
+Link: https://patch.msgid.link/20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org
+Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: James Bottomley <james.bottomley@hansenpartnership.com>
+Cc: Hagen Paul Pfeifer <hagen@jauu.net>
+Cc: <stable@vger.kernel.org>
+
+ mm/hmm.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+--- a/mm/hmm.c~mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault
++++ a/mm/hmm.c
+@@ -28,6 +28,7 @@
+ #include <linux/pci-p2pdma.h>
+ #include <linux/mmu_notifier.h>
+ #include <linux/memory_hotplug.h>
++#include <linux/secretmem.h>
  
- 	guard(mutex)(&data->mutex);
+ #include "internal.h"
  
--	if (!iio_device_claim_direct(indio_dev))
--		return -EBUSY;
--
--	ret = _as73211_write_raw(indio_dev, chan, val, val2, mask);
--	iio_device_release_direct(indio_dev);
--
--	return ret;
-+	return _as73211_write_raw(indio_dev, chan, val, val2, mask);
- }
+@@ -598,7 +599,7 @@ static int hmm_vma_walk_test(unsigned lo
  
- static irqreturn_t as73211_ready_handler(int irq __always_unused, void *priv)
+ 	if (!vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT) &&
+ 	    !vma_test_single_mask(vma, VMA_SHADOW_STACK) &&
+-	    vma_test(vma, VMA_READ_BIT))
++	    !vma_is_secretmem(vma) && vma_test(vma, VMA_READ_BIT))
+ 		return 0;
+ 
+ 	/*
+@@ -611,6 +612,9 @@ static int hmm_vma_walk_test(unsigned lo
+ 	 *
+ 	 * Devices must not gain ordinary write access to shadow stacks.
+ 	 *
++	 * secretmem folios have no directmap and drivers are not aware of
++	 * that; refuse such mappings, just like GUP does.
++	 *
+ 	 * If a fault is requested for an unsupported range then it is a hard
+ 	 * failure.
+ 	 */
+_
 
--- 
-2.56.1
+Patches currently in -mm which might be from mason@kernel.org are
+
+mm-swap-fix-large-swap-in-across-swap-file-extents.patch
+hugetlbfs-do-not-grow-a-sealed-file-in-mmap.patch
+mm-hugetlb-keep-surplus-folios-that-are-reserved.patch
+mm-hugetlb-fix-reservation-leak-on-min_size=-mounts.patch
+mm-cachestat-count-each-page-only-once.patch
+mm-cachestat-restart-the-walk-after-each-entry.patch
+percpu-queue-the-balance-work-on-an-unbound-workqueue.patch
+mm-vma-fix-uncharge-after-failed-stack-relocation.patch
+mm-mremap-apply-the-mmap-offset-limits-on-expansion.patch
+mm-mremap-respect-guard-gaps-on-in-place-expansion.patch
+mm-vma-make-brk-mappings-non-executable-under-mdwe.patch
+mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
 
