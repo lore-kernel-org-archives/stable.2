@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795984946;
-	b=BT/xP4SZn0sPKxaDxaPGYQj6gkAjrhVIfUKtXvouXJgnXZ+KQJeDb85sr/J7ceKPHJy8
-	 IPlw/4G1plU75nQ9HjoR1GS7MkgPUPoxC9klUCJip3MB5toWNpnU3khTp14z2I7hYq5dU
-	 WNGzzE01Pg1jeldpaOJqsxRUhtc8Fe6mg05BwCTuDWngFkcDJ/be8q/PD/GMi36aCwoBk
-	 3SJmygnttn4OUUZmAoG6zC4StjCQ0BxgIx1cALZ8SEzpYrLvEEERWXx28AM9Xj+VEJ1SY
-	 Z1jRN3BfAtb7+6fqsbb3uVIgRP+ntyZIW+lYhWwOn9eaMw0LFqh7MI9iKZOYrHJOFSw==
+	t=1795984997;
+	b=u52l+KfI0vtBBCxePmAn381rSJOLD/2WhhxSUV8Ufm801pxWPm/E+25o6ILj2WztYZEc
+	 E6IqHpc+pMI0pyBrFmTbzDBiORyfBK/E0rDatKPQI0z1nZ/1GpRA0vvh7lv8AKMaEcL27
+	 ZWnDtR2kcMAVW9T9pc76z2B3f3hEv2ZmjX0fyrpIMka88ZVYKuDXTAEFf1XkMN4zXmFRx
+	 E9FBSDZnEQJuZQvlMCpELoRxTYG7KwprY3IqGO/l1f94xMF0X51a+CjFT2n/4yGMybtWC
+	 9zPkZ4ne5YSsH8/GAIwtWV/W/IONS/T5A5dXcjXmXsWx+rMMPGdD7ek8tbYudgXA+9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795984946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984997;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3W9gxyL+Jfvq+x4DDi+nKGvFFifL7eZyJjQxXjUrehc=;
-	b=QdziI5q9euS/+2zqw3irS9GJMZoNmlpOrbp2Ze8eTof3mGv35Wt6MnVITwD9JA6rF1/3
-	 d8evQ6AnXE6XWVrDzgscyLCjx1hEygg9N69mvyOZn0Zbg7Fd6ik+RVtu3/Dx/YJx4ox+k
-	 IplbOk0rcfpZZe4ZXrG+Ei/ckNuqcvWYgHSLnKzOSBAHbLpRc8ekiv+Tmu7WiVL8rEl0h
-	 KUdRJnhlg4af/P8oCiiUKj//zANsMUPuwU+uhLpxFtI4pc4XxGDHy/lOYYePQiG2h4YMA
-	 JOSnsFbDxFczy9tbUhxGX4TRywYWP5V8uMYbtl0No021i91UsYBZvMbY2SCUnWBw0TA==
+	bh=wObj7NM7Nn7YT36IPCUY5Xg8vx2dzlR8N839cb/x6VY=;
+	b=eeQaQO9JdxbC9CWDLPEJ0TphsMuVQQpA9Iwef99wkaD1ScDD3NebOF4UvytoqlNDhLyu
+	 8lJUe9Zb8/MJifPKC+e7L/ihV7vg1zowPoaqaoWhKptyc0N+EUYr7ZmPnjdqO1227oPLk
+	 yC8BU4X0YBpUnNut2N+BRgPUsd+v4P/MT9CLh3BToemqkjGEQwHYqNy5CESEMnFMGsQkH
+	 lVxwSKqQK48dngRmQzENtYSzwlHLfPvoWRXdwUvxyAHlAd34vykEwIq48+CFUsVYUl7+y
+	 ubJB7Cuc01FquTE4Do8MmVm0+OiL4mNJnOXHPY986HgoeARF/UigmcQResCt3p2JfGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idNomsKQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9Qxaxyw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BAED606A31C;
-	Sun, 29 Nov 2026 20:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37359606A31C;
+	Sun, 29 Nov 2026 20:43:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idNomsKQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 691971F000C1;
-	Sun, 29 Nov 2026 20:42:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L9Qxaxyw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41EB01F000C1;
+	Sun, 29 Nov 2026 20:43:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795984946;
-	bh=3W9gxyL+Jfvq+x4DDi+nKGvFFifL7eZyJjQxXjUrehc=;
+	s=k20260515; t=1795984996;
+	bh=wObj7NM7Nn7YT36IPCUY5Xg8vx2dzlR8N839cb/x6VY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=idNomsKQW9lP3NmiMsrEcHp7qlvKAuGLEib41dsOlbjNktWgOJF9TSpf4pk/EA1Q+
-	 DUCvWEdh9pmZypqkrjHlFN5QNKyeqqrisYEtov12W5ymKN01YHRtNn1si++vxyz1KC
-	 M8l32PGYG6B36xU+0QYJEVCZ4EEAUy2Es3YVx0rrje5eshgSih3tqgtr7sS/stLBOE
-	 x6aHUE5eeLJXKAgdiE3S2iV0AWUqcDh8lCQcBBu62RnO5LOWZk/Yo8Rz+FMtAgRIsg
-	 mHAVYHWnokr6WBWWHkqIZdFmtY4KMqhQRpg3vNBFjacBsSuAM6IRZ/XL2gdfPkeWVg
-	 xTyA2gndcMAAQ==
-Date: Sun, 29 Nov 2026 21:42:23 +0100
+	b=L9QxaxywYpbe2B2sMR4VAw+v3J0wAi2ngvoyjUloMZBbmURa9bSxFHjx0S+E+yVn4
+	 GJWTq0enGh7gSDxVZTt4BZKd9+YfGnydiVORcsASZ53eOBkNgib+IIYDAqmzA13N9C
+	 MPZoih98TyF+oRQ3Jl8kvGoCm36A5mWcAgSgodVje+PYJMqZlWxqRnt/si33RPBlt1
+	 4mrfQIp8Il/R1ljz0h4xi9f79LJnTLKt98/9Qn91xxLiFvkmWFrKe+Ts1kZRKlR+Su
+	 TXQI6qIHYaxjZGk+VmyNOMf9/KwUOOVX0UeXsmkiZSAwrrmYW7wzDpD2yrqsx9nEK+
+	 g2LPWyVKdGgGA==
+Date: Sun, 29 Nov 2026 21:43:14 +0100
 From: Lorenzo Bianconi <lorenzo@kernel.org>
 To: Felix Fietkau <nbd@nbd.name>
 Cc: linux-wireless@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH mt76-next 17/20] wifi: mt76: mt7921: fix out-of-bounds
- read in mt7921_mac_add_txs
-Message-ID: <awyOL9Oj6jbWYqCt@lore-desk>
+Subject: Re: [PATCH mt76-next 12/20] wifi: mt76: connac: drop a first
+ fragment without an Ethernet header
+Message-ID: <awyOYvKF2EwuCAY5@lore-desk>
 References: <20261129193131.3367661-1-nbd@nbd.name>
- <20261129193131.3367661-17-nbd@nbd.name>
+ <20261129193131.3367661-12-nbd@nbd.name>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,63 +58,65 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="JhrHbKnOhyvaU9mC"
+	protocol="application/pgp-signature"; boundary="JhV3e3R7m1ZmGfJV"
 Content-Disposition: inline
-In-Reply-To: <20261129193131.3367661-17-nbd@nbd.name>
+In-Reply-To: <20261129193131.3367661-12-nbd@nbd.name>
 
---JhrHbKnOhyvaU9mC
+--JhV3e3R7m1ZmGfJV
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Nov 29, Felix Fietkau wrote:
-> mt7921_queue_rx_skb() walks the TXS entries up to skb->len. An skb from
-> the USB scatter-gather RX path in mt76u_process_rx_entry() is not
-> linear, so skb->data only covers skb_headlen(skb) bytes, and the loop
-> reads past the head buffer of the skb.
+> mt76_connac2_reverse_frag0_hdr_trans() reads an Ethernet header after
+> hdr_offset, but does not check that the linear data of the skb holds
+> one. A frame of several DMA buffers is not linear, and the hardware sets
+> the length of the first buffer. For a shorter first buffer, skb_pull()
+> hits the BUG() in __skb_pull(), or fails and leaves no headroom, so the
+> skb_push() of the LLC header hits skb_under_panic().
 >=20
-> Bound the walk by skb_headlen(skb). For a linear skb both lengths are
-> equal.
+> Drop a first fragment whose linear data holds no full Ethernet header
+> after the header gap.
 >=20
-> Fixes: 0d2afe09fad5 ("mt76: mt7921: add mt7921u driver")
+> Fixes: dc5399a50b45 ("mt76: reverse the first fragmented frame to 802.11")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Felix Fietkau <nbd@nbd.name>
 
 Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
 
 > ---
->  drivers/net/wireless/mediatek/mt76/mt7921/mac.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c | 3 +++
+>  1 file changed, 3 insertions(+)
 >=20
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/mac.c b/drivers/ne=
-t/wireless/mediatek/mt76/mt7921/mac.c
-> index 23bc0d946c56..1eb33d75c35d 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7921/mac.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7921/mac.c
-> @@ -588,7 +588,7 @@ void mt7921_queue_rx_skb(struct mt76_dev *mdev, enum =
-mt76_rxq_id q,
->  {
->  	struct mt792x_dev *dev =3D container_of(mdev, struct mt792x_dev, mt76);
->  	__le32 *rxd =3D (__le32 *)skb->data;
-> -	__le32 *end =3D (__le32 *)&skb->data[skb->len];
-> +	__le32 *end =3D (__le32 *)&skb->data[skb_headlen(skb)];
->  	enum rx_pkt_type type;
->  	u16 flag;
+> diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c b/drive=
+rs/net/wireless/mediatek/mt76/mt76_connac_mac.c
+> index 6c2caade62d6..653d5162358e 100644
+> --- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
+> +++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
+> @@ -976,6 +976,9 @@ int mt76_connac2_reverse_frag0_hdr_trans(struct ieee8=
+0211_vif *vif,
+>  	struct ieee80211_hdr hdr;
+>  	u16 frame_control;
 > =20
+> +	if (skb_headlen(skb) < hdr_offset + sizeof(*eth_hdr))
+> +		return -EINVAL;
+> +
+>  	if (le32_get_bits(rxd[3], MT_RXD3_NORMAL_ADDR_TYPE) !=3D
+>  	    MT_RXD3_NORMAL_U2M)
+>  		return -EINVAL;
 > --=20
 > 2.47.3
 >=20
 >=20
 
---JhrHbKnOhyvaU9mC
+--JhV3e3R7m1ZmGfJV
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCawyOLwAKCRA6cBh0uS2t
-rPBpAQDU0elCpAZHyWr3bhOB3JnqpwNb6ICGvK0fbsK+sVk2LgEA5c0FCep4M/td
-ENoPvcQNkPC6egbI0YRfG1+GwW2BUg8=
-=npQI
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCawyOYgAKCRA6cBh0uS2t
+rJ24AP9C3MVyXDe2YmG/1xB/NfOn5HAylUJT4y6oQ1AJQLaMXQEAthcU3/ZgeZma
+U0agEW0Cwr65yecZJPkbtM7pMVc9xQ8=
+=frJ5
 -----END PGP SIGNATURE-----
 
---JhrHbKnOhyvaU9mC--
+--JhV3e3R7m1ZmGfJV--
