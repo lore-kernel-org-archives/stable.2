@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795931567;
-	b=2tCUh3mfn3HmETF/5Xi78U9j0fWZhr/ILHSolDYs2UC8XTO2ni3yFXWLYIJa97dU3wpq
-	 veW3v3Y7TqPzNdlCa9QXD87BPJvwDtgqrRn10rAqrYmTfdaCPjqIOILSxVMsyN0en2KqM
-	 88fU/17bLEd0gS+bcxSjduHCPP1PD9J/BX/tIxNKjmzo/Sg0lcxhmUOkE/bOxA/w5iAQD
-	 DXHMg3N0+rS82ufo6hqFte55PCOZmVqLze35ykxOFsPjuSXYgi+lZcTOu9gmKsdkGS41y
-	 DJfHTSTJzd2wWgEdERb3uh4jC5RgpXBhHTz9ykRpb7/GU4aYdzwDwvyEsf7Zi7vwY5A==
+	t=1795931995;
+	b=S0nbUu5c8SiMGeXAUct9+KnsRv1efq3plVldlNckTJcOdWXWuHgz9O1gBOGfHGiYwliO
+	 mf5I2H2NOi1NYxJn2ch/tDv2KXtDCPek47PA+UiNvRcSwE2u5eqQZvF9vza5WSXtO39hw
+	 YoVu20wejTQTG9fmMt7qfs9QfD9WBpBo6qjO/siyyjTBpoRE4M2ftCXmXNPPYFfqWTktZ
+	 s81PLsObiABkbkejmt4ZRD7YuAgHc6DyJ607FuVbAFPrYp5/LLqkJhJwfvBIaw9mhsbza
+	 v9AtLHd55VOvwkxrWJYhwvUdbOz4mjZXVUcjh76dlhCZJcLrnYwJLxlXU/d2ksAeQXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795931567;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZhAb32dMYg6GyOOP52jJ/+c+mJX6a5ydMbxZX/G1HvQ=;
-	b=evBKtY/9bex8SkxFxJrZFRm0tS1VvMpH1Ef4hmWpfQjLGKrhb/nHGkMOvUfoQBfkFufu
-	 eOVJ2jlvh0mkdFybrzUsSabCOf4kyLmF0L4+T6evteIgrCMHNjgdpYvH5cXvggspxe0td
-	 avlUM4dKCKZeiH8RMXANiFgGB0OlFS2YjPbe1QmbKcLFoUYIlCfhvrsWMVcPWWLNcFdm8
-	 4rChihZMNQwg+1WrA2jaFd+hBcvqSSGpvgyEMvLDtDn/BYclrUKIpKHfk97FOUSTDbRCv
-	 aQrHivc15sdxktk8toUEj95VfJR9/LJVUEyal6kW7j37+DwTLVQUtnMwTuceGUl73xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795931995;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=99io8xY6rV1J5elAUzJ6j1vYnMzCyCPpdAyB0uvB/fM=;
+	b=a9vtux4lYwMCxd4BBU8kYvbCavSsv2iN1ZoM1DUaQpFn8uKn7XysuK4aeAERLR4Djpjt
+	 tnsyKWwf+ZT+onSiGcNXVzeiXvJvF5f4r4IiuN1OqdloW2hHC8x0AkDQNtC4cKt/bIoP/
+	 UrqsDU/HjU4D+qs+5DvDthBiD0i2C79Yso1Q4t3TRVkZnQ5gml26TOF0TnV1jUhwiK4ej
+	 ub14P6XIja7xI+IDmSBvAVXFEHOvAPT4tAkqzNVvsrENxX6BavjRent7ndHbLJWeXuKZr
+	 WCnZP1V6goGA7d2n2vFU+eOMM2aZs58RmpnZ+PRuAfHVUCHeeuoELW2LqoFGv7mHNSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgy8iBZD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jaeyeong.cc;
+	spf=pass smtp.mailfrom=jaeyeong.cc;
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=PIgh1rR9;
+	arc=none smtp.remote-ip=185.70.43.18
+Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 386D1606A31C;
-	Sun, 29 Nov 2026 05:52:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFA8606A324;
+	Sun, 29 Nov 2026 05:59:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BFA8606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgy8iBZD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91CD21F00897;
-	Sun, 29 Nov 2026 05:52:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795931566;
-	bh=ZhAb32dMYg6GyOOP52jJ/+c+mJX6a5ydMbxZX/G1HvQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mgy8iBZDUQ2MghO+Sw1SdZDg2SlTOttnwTGZcJOH0cFUFVUYaH69Liakn/xzSkLdV
-	 mMZcFfbVbBLg3ibpk9/eI03oC2/L6gCOSZd3XLirX8Q3lhq/WsaFoIIaaZ8KmYrcOF
-	 I5yrEl3o1BlBagGZQMSOBN6iJB27P2Oz8deA0/8CFLHLntKrJT8ZbSpa5V51tsK0kS
-	 PyCMEPXYRiJGICczn5LiHr6c68ujfvWueeelYyw3rQlCp0/+uFfTW5DjbaefjIuK4K
-	 ldzwi/gCVT2FN50SiZgGy7q1oW8SIAkmzs5iwgVWcj5QSb5csqJgtfhrk9BRwGLUoS
-	 aLObLLwLIn29g==
-Date: Sat, 28 Nov 2026 21:52:45 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Joel Stanley <jms@oss.tenstorrent.com>,
-	Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	linux-riscv@lists.infradead.org, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] clk: tenstorrent: Use prepare/unprepare ops for
- Atlantis PLL
-Message-ID: <awu9rfdD9BpYDGVX@thelio>
-References: <20261127132958.2714501-1-lee@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=PIgh1rR9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
+	s=protonmail2; t=1795931991; x=1796191191;
+	bh=99io8xY6rV1J5elAUzJ6j1vYnMzCyCPpdAyB0uvB/fM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=PIgh1rR9JLByh+wzTfoEbTtoeLJM+fSLwiqziQ4TtWUlCCAXn+daMo0SiykOvcaZE
+	 leh0VjmCMct+qFxwQvEkv3vlCfFOYUT57CrqG/HX70xO01mzNKsuvh9aVzSswENzJW
+	 HokfnGLl+X+hvvnyHdirycgSw8ga5VWa8BFa9yqv3sdu9e8mntM6z+yEfGL/GC6LTH
+	 ai3ODdtX1GNQbX2N7uHsj0wvbCgwPK/xogn2f4uMZ/d3D1lQP7LCW1Q3R44J40bGjg
+	 kWNsWF7wHJ5TFYBOErqxfvqDoxepcc0ejKu2ANtbtkWIB4xwjnkQw2VJ1Lz1jxPbym
+	 mju0SUETMch3A==
+Date: Sun, 29 Nov 2026 05:59:44 +0000
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>
+From: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, bpf@vger.kernel.org, Jaeyeong Lee <lee@jaeyeong.cc>, stable@vger.kernel.org
+Subject: [PATCH net] ice: fix XDP ring leaks on setup failures
+Message-ID: <20261129055937.273668-1-lee@jaeyeong.cc>
+Feedback-ID: 177356447:user:proton
+X-Pm-Message-ID: fe1d52c2572d6f1f6da8ffbf59988030f079f048
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,37 +61,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127132958.2714501-1-lee@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 01:29:36PM +0000, Lee Jones wrote:
-> The Common Clock Framework invokes .enable callbacks in atomic context
-> with interrupts disabled and enable_lock held.  In atlantis_clk_pll_ops,
-> atlantis_clk_pll_enable() is registered as the .enable callback yet
-> waits for PLL lock using regmap_read_poll_timeout() with a 500 us sleep
-> interval, triggering a sleep-in-atomic bug via usleep_range().
-> 
-> Convert atlantis_clk_pll_ops to use .prepare, .unprepare, and
-> .is_prepared instead of .enable, .disable, and .is_enabled so that the
-> PLL lock wait executes under the sleeping prepare_lock rather than
-> atomic enable_lock.
-> 
-> Fixes: 23c8ebc95284 ("clk: tenstorrent: Add Atlantis clock controller driver")
-> Closes: https://sashiko.dev/#/bug/linux-980395a6-f282-478a-bf18-b5695a725735
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
-> v1 => v2:
->  - Switch from .enable/.disable/.is_enabled to .prepare/.unprepare/.is_prepared so PLL lock polling runs under the sleeping prepare_lock instead of enable_lock, per Brian Masney's review.
->  - Keep regmap_read_poll_timeout() rather than switching to the atomic variant.
->  - Drop Anirudh Srinivasan's v1 Reviewed-by tag due to the implementation change.
->  - Drop the other patches from v1 that were already applied or superseded.
+When the ring statistics allocation fails, the XDP ring has not yet
+been published in vsi->xdp_rings. ice_free_tx_ring() only releases
+the resources owned by the ring, not the ring allocation itself, so
+the ring is leaked.
 
-Reviewed-by: Drew Fustini <fustini@kernel.org>
+If ice_setup_tx_ring() fails, it leaves desc NULL. The unwind loop
+consequently skips that ring and leaks its ring statistics. The caller
+releases the ring allocation, but not the statistics allocation.
 
-Brian - should I take this through tenstorrent-clk-for-next, or are you
-planning to apply it?
+Free an unpublished ring directly when statistics allocation fails.
+Unwind every published ring regardless of whether descriptor
+allocation completed so that both fully and partially initialized
+rings release their resources.
 
-Thanks,
-Drew
+Fixes: 288ecf491b16 ("ice: Accumulate ring statistics over reset")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+---
+ drivers/net/ethernet/intel/ice/ice_main.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethern=
+et/intel/ice/ice_main.c
+index 47c6798c9..522492d58 100644
+--- a/drivers/net/ethernet/intel/ice/ice_main.c
++++ b/drivers/net/ethernet/intel/ice/ice_main.c
+@@ -2542,7 +2542,7 @@ static int ice_xdp_alloc_setup_rings(struct ice_vsi *=
+vsi)
+=20
+ =09=09ring_stats =3D kzalloc_obj(*ring_stats);
+ =09=09if (!ring_stats) {
+-=09=09=09ice_free_tx_ring(xdp_ring);
++=09=09=09kfree(xdp_ring);
+ =09=09=09goto free_xdp_rings;
+ =09=09}
+=20
+@@ -2568,7 +2568,7 @@ static int ice_xdp_alloc_setup_rings(struct ice_vsi *=
+vsi)
+=20
+ free_xdp_rings:
+ =09for (; i >=3D 0; i--) {
+-=09=09if (vsi->xdp_rings[i] && vsi->xdp_rings[i]->desc) {
++=09=09if (vsi->xdp_rings[i]) {
+ =09=09=09kfree_rcu(vsi->xdp_rings[i]->ring_stats, rcu);
+ =09=09=09vsi->xdp_rings[i]->ring_stats =3D NULL;
+ =09=09=09ice_free_tx_ring(vsi->xdp_rings[i]);
+--=20
+2.43.0
+
+
