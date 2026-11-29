@@ -1,78 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795945364;
-	b=1qTblaueMiEBXF9jpEK6jYW95cJTIHBM6Gnu8T/t229tng7p9p5jyJFuMw3ZPonyofKn
-	 Uy+0Dqi//jU8BelDI7U7k0yAooT3lXs1/YTgmApvhQiNnw754aXE/k0qrHBkAEuZmL78i
-	 ejUnbCXs1Jz2fjeZY6C/tW6ge41yL3gTA3mX1g2BDExX0mPQc5HFokcnVtCFcTk6k8hq0
-	 EDrwQ7ZESgNK+aVaNlM7htEKmaDJuvecIRUh0OhAb21FMNibrQmh1E6ofmB2t/wP1fEIZ
-	 wYQE4DVsrV5IYi71sUbdMaSE49Z3eIUufPekUiU+nk6L9085Ru7Lhp6DHJVSecCiXUQ==
+	t=1795946819;
+	b=b97MYlJJuZWUsfdAhCnbaAbWgWaRRRRg7OGXv/dM5FAQ5imGEJCEWCSGgk03Cjsoew5t
+	 NHvUvwDLm5r2JPyFlol5F54ieBorPb8lLjYf94kH4k2xkZpbyEDXDUEqtk+ZXa7eNwrk+
+	 DPaGINsiqqIu7VP415OYfbgcSJB7nTjApSMdhsGp95zvUgsSmNFa+3yxywxje2gceMOfs
+	 3z2xJouC4Ek0zX06zVwR5j3UMd9Eo0oOIfojxkejxFmNU0ViuUEJS6wkzcMi+JOERQR8z
+	 hrfLnIx40J139KD85c2YKZssxeDh9jl0xqcpBK9ywCZTQKnR2TT6anFmjWkGmMnFvWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795945364;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Yqyxp4oRleRbo5UxCxCekrbhNQ1uFrJ23ulTFkCK5Jg=;
-	b=Ur3W+NmFP/IgEKMUw+hC1mP0OXrEvm74W8CSx/hVzCnB7nmTdaWY4hfy29Naafs2cwl4
-	 z2CeOKdHxdmXVeldcs7Gwu+Gq2o8a6dXC5mgREm/f/EZNrScBB1vWnhuDHfkqb8ownV8x
-	 lyMpBi6Of+V76BSGtYBYqcoD3miyXsWlmRvxap2oLjHNrDjKmZEFdwaBWc3Um1svr3+pH
-	 3xgS6i6RLJwBhZzcHj7RBxVh8nYjRmOqM44/uJ+EiffUjcYA0Raa6YqpAiBW3UzKM8NWQ
-	 YLNTzn/xDCb6i0Ht2B/V9WFEKOqC+5DWpMYNqqXuy7ybe2zU43Tm7H9XLaTtsyME61w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795946819;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=tWc/ojtw/lqba+p1HFkB5nw0PVFE3YMbyhy8tBarzpc=;
+	b=BLDeFoZwJE+1Coc+6MMh1Sn121Glmb6mjQi6ziU9lPV9dnJLR1CvrbVW+sNxv8Nwq6i8
+	 3sZ3QWOL5JGozrG3uhnD/oJqDjqcknlIXb0pURmGHhQkz/xXQj+YqMhv9SVK1CA9DidCl
+	 lXobMs/SwN1g3PO7DP/XBXF1u0mGe92Cv3U19s13QTcODDAHspQIL0PufaUE9IaEvO6/9
+	 NMpGl01gakA1W64Lkjg+ZJ8NuAuHiMd8TPQzy/cI/oOb6BhgPL5TbUMx5amNPL8w/1+G8
+	 AfwZZNEibTNXajo/ts0K1FlENMctIO26FDpacXfhPdI5bMlmi+7s1lLjWk+vQVOv7Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=CWWz8uLI;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44EAB606A31C;
-	Sun, 29 Nov 2026 09:42:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44EAB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+ia5mW5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF6E606A31C;
+	Sun, 29 Nov 2026 10:06:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=CWWz8uLI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=CWWz8uLI7gATsYBONc+RDsZBRGvYFB2QeTk7SYLMbq62/TtkFzVUIzLz97vB3rRcRfraD4pReIf0B
-	 Sex9z4YptmDK5bTq1IRfo48rlZcIV8kyf+1qhhR60DSG00UQt5Rg51V9mi3suWgoe9IQ00tYfml3GD
-	 df40gJzngmBYL/P0=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b0bf38a728-ad27c;
-	Sun, 29 Nov 2026 17:42:34 +0800 (CST)
-X-RM-TRANSID:2ee26b0bf38a728-ad27c
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b0bf387c36-cce06;
-	Sun, 29 Nov 2026 17:42:34 +0800 (CST)
-X-RM-TRANSID:2ee96b0bf387c36-cce06
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: achender@kernel.org
-Cc: jgg@ziepe.ca,
-	leon@kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	rds-devel@oss.oracle.com,
-	linux-kernel@vger.kernel.org,
-	hdanton@sina.com,
-	syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com,
-	Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v4] net/rds: defer CM id destruction to a workqueue
-Date: Sun, 29 Nov 2026 17:42:31 +0800
-Message-ID: <20261129094231.1368-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261117082145.1737-1-chenaibing@cmss.chinamobile.com>
-References: <20261117082145.1737-1-chenaibing@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+ia5mW5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 690F11F00899;
+	Sun, 29 Nov 2026 10:06:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795946818;
+	bh=tWc/ojtw/lqba+p1HFkB5nw0PVFE3YMbyhy8tBarzpc=;
+	h=From:Subject:Date:To:Cc;
+	b=J+ia5mW5otAU7MyPzod8/bA5dsLr5kr8wByQpFjIfLb2268Yo+FhqRv5a3RlkMukL
+	 zC38WNh+daOhPhTmBotadGioCH2Chry0ySzZknhVZSSdZHNkHqp0htTHLxr6pLiuz1
+	 zo7DwyQ9Zb96DFyGyHH/5A8fWSWyUdXDzfDE3mqcYQl0ckXYriyPhwvvzSCySSAeFx
+	 GX3w/ae3qqcE2YC7SSGSz3VP21v3jQsA2Ar8FIcn9ATI8yzKPy8nHi5YZ50t+XHWqa
+	 uFUVOlQc5m9t+hUnzBhXtPAS+eih0G2zlhVHuG3vqAsJUjgQc+IOjXpk2KjNSRUOPd
+	 VQL3Fa6fSqA6g==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 00/32] mm: various (urgent?) fixes, part 3
+Date: Sun, 29 Nov 2026 11:06:31 +0100
+Message-Id: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,174 +53,188 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQqDMBBG4asM/9pAJqUKuYqIpMm0nS5UMioF8
+ e6l7fLxwTtgUlUMkQ5U2dV0nhCJG0J+pukhTgsiIfjQMrN3d32LjXmuMl5c5znlcC1t6QIawlL
+ l54jUD/+27faSvH4fOM8PETI3DnAAAAA=
+X-Change-ID: 20261110-fixes_core_3-701ac25d6d72
+To: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org, 
+ Oleg Nesterov <oleg@redhat.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5601; i=david@kernel.org;
+ h=from:subject:message-id; bh=RkWNuf9kjvb3RhG8rxHT33CNZ/Egi2UyQmrt5tqJe70=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f2rPSJocO+dmy22Vq5GFH5nfZh/LjnziMym4TaGpU
+ 3olV6dFRwkLgxgHg6yYIktQ8H2Dly/X1Va78THDzGFlAhnCwMUpABP5HMzI0DdJTyJr2wGW6CN1
+ X39cMhc1SHvz/t7S0kOVL1REs1uF1jJ8j58Ze/vg4t8TpNY2n9sxVfsR54YTmpa6a1m1HISVNk1
+ kAQA=
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-rds_ib_laddr_check_cm() destroys the RDMA CM id it created while
-rds_trans_get_preferred() holds rds_trans_sem for reading.  The bind
-path then takes rds_trans_sem and afterwards handler_mutex in
-rdma_destroy_id(), while the CM callback path takes handler_mutex in
-cma_ib_req_handler() and afterwards rds_trans_sem through
-rds_conn_create().  lockdep reports the resulting cycle.
+Hi,
 
-Queue the destruction on rds_wq instead, so that rds_trans_sem is
-released before handler_mutex is taken.  The work item is allocated
-before the CM id is created and owns the id until rdma_destroy_id()
-has run; if the allocation fails, the address check fails with
--ENOMEM rather than falling back to the synchronous destroy, which
-would bring the deadlock back under memory pressure.
+this is actually part 3. I didn't indicate part 2 properly, and it
+caused confusion for people monitoring these fixes :)
 
-Deferring the destruction leaves each probe cm_id alive on rds_wq
-until the worker runs.  rds_wq is an ordered single-worker queue
-shared with the rest of RDS, and each pending item holds a
-rdma_id_private, a cma_dev reference and an ephemeral RDMA_PS_TCP
-port, so an unprivileged bind() loop could pin memory, exhaust ports
-needed by other RDMA users (NVMe-oF, iSER, NFS/RDMA) and delay IB
-device removal.  Bound the number of pending probe destroys with an
-atomic counter: rds_ib_laddr_check_cm() returns -EAGAIN once
-RDS_IB_MAX_PROBE_PENDING (64) destroys are queued, and the counter is
-released on every error path and in the worker.
+So, here is another set of fixes for core MM that I will pick up once
+reviewed. This time it's mostly shmem, khugepaged and some nasty, nasty
+KSM things.
 
-rds_ib_exit() flushes rds_wq after rds_trans_unregister() so that no
-queued destroy runs after the module text is gone.
+Mostly AI-reported fixes, with some fixes found while redoing some of
+them properly.
 
-Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
-Suggested-by: Hillf Danton <hdanton@sina.com>
-Suggested-by: Jason Gunthorpe <jgg@ziepe.ca>
-Suggested-by: Allison Henderson <achender@kernel.org>
-Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
-Cc: stable@vger.kernel.org
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+1 fix has high urgency, 12 have medium urgency and 19 have low urgency.
+
+The last patch is not a fix; for a while I thought it would be one. It's
+all confusing. But it's a reasonable locking consistency change in
+migration code.
+
+The really critical ones IMHO are:
+
+- "mm/khugepaged: check the VMA before walking page tables when
+   collapsing" (high)
+- "mm/ksm: copy KSM folios at swap-in without VM_MERGEABLE" (medium)
+- "mm/ksm: don't convert a shared anon folio into a KSM folio" (medium)
+- "mm/memory: don't clear a PUD leaf as bad in a zap" (medium)
+- "mm/migrate_device: don't collect KSM folios" (medium)
+
+I might pick these early to send them to Linus before the merge window.
+OTOH, the merge window is just around the corner ... and the KSM things
+require systems with KSM enabled.
+
+Most fixes are fairly simple, but I consider the following more involved
+and would appreciate some extra careful eyes:
+
+- "mm/ksm: don't convert a shared anon folio into a KSM folio"
+- "mm: taint device sections before setting subsections valid"
+- "mm/khugepaged: check for uffd outside the i_pages lock"
+
+And I am not 100% sure about the following uffd one. It closes a hole
+where UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE behave differently
+than page faults while a hole is punched. But I don't see a more elegant
+solution than just letting these ioctls fail with -EAGAIN, and I am not
+sure about the real impact of the bug and the change:
+
+- "mm/shmem: reject userfaultfd fills during hole punch"
+
+This is based on mm-core/for-next. I did a bunch of testing (selftests,
+some targeted reproducers/tests), but more testing will be highly
+appreciated.
+
+Again, thanks to everyone helping out with moving the flood of fixes
+forward :)
+
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
-v4:
-- bound the number of pending probe destroys with an atomic counter
-  (cap 64, -EAGAIN above it); the deferred destroy leaves each probe
-  cm_id, its cma_dev reference and an ephemeral RDMA_PS_TCP port alive
-  on the ordered rds_wq until the worker runs, and nothing previously
-  limited the backlog (Allison Henderson).
+Chris Mason (10):
+      mm/khugepaged: flush file after unlocking folios in collapse_file()
+      mm/khugepaged: store new folio before adding it to LRU
+      mm/khugepaged: check PMD support with the folios locked
+      mm/memory: drop the swap device ref before do_wp_page()
+      mm/migrate_device: don't collect secretmem pages
+      mm/mempolicy: check access under exec_update_lock
+      mm/mempolicy: reject an empty set of allowed nodes
+      mm/ksm: look up the folio again in cmp_and_merge_page()
+      mm/ksm: copy KSM folios at swap-in without VM_MERGEABLE
+      mm/migrate_device: don't collect KSM folios
 
-v3:
-- allocate the work item before rdma_create_id() and fail with -ENOMEM
-  instead of falling back to the synchronous destroy, which would bring
-  the deadlock back under memory pressure.
-- free the work item when rdma_create_id() fails and drop the now
-  redundant fallback in the out path.
+David Hildenbrand (Arm) (22):
+      mm/shmem: count only the swapped pages in the requested range
+      mm/shmem: don't skip parts of a split swap entry when punching holes
+      mm/shmem: reject userfaultfd fills during hole punch
+      mm/shmem: fix commit limit bypass with very large shmem sizes
+      mm/shmem: don't pin inodes with eviction held off in the huge shrinker
+      mm/shmem: seal the size of SysV and shared anon files
+      mm/khugepaged: check the VMA before walking page tables when collapsing
+      mm/khugepaged: check for uffd outside the i_pages lock
+      mm/khugepaged: don't wait for userfaultfd
+      mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
+      mm/huge_memory: split huge zero PMDs on unshare faults
+      mm/huge_memory: don't map huge PFN entries if the arch restricts PFNs
+      mm/memory: don't clear a PUD leaf as bad in a zap
+      mm: consistently check MMF_UNSTABLE when populating in CoW mappings
+      mm/gup: check for fatal signals in memfd_pin_folios()
+      mm/migrate_device: mark folios leaving device memory dirty
+      mm: taint device sections before setting subsections valid
+      mm/mempolicy: don't wait for mems_allowed_seq in kmalloc_nolock()
+      mm/ksm: don't convert a shared anon folio into a KSM folio
+      mm/ksm: use a migration counter to detect KSM folio migration
+      mm/migrate: fix KSM oddity by checking expected refcount without mappings
+      mm/migrate: use consistent folio locking logic
 
-v2:
-- move the workqueue from RDMA core into RDS, as suggested in review.
-- flush rds_wq in rds_ib_exit() so a queued destroy cannot run after
-  the module text is freed.
-- add the Fixes tag, drop the Tested-by tags.
+ include/linux/mempolicy.h |   2 +-
+ include/linux/mm.h        |  62 ++++++++++++--------
+ include/linux/mmzone.h    |   9 +++
+ include/linux/oom.h       |  48 ++++++++++++----
+ include/linux/shmem_fs.h  |  11 ++++
+ ipc/shm.c                 |   2 +
+ mm/filemap.c              |   9 +++
+ mm/gup.c                  |   5 ++
+ mm/huge_memory.c          |  34 ++++++++++-
+ mm/khugepaged.c           | 124 ++++++++++++++++++++++++++--------------
+ mm/ksm.c                  | 143 ++++++++++++++++++++++++++++++++++++----------
+ mm/memory.c               |  46 ++++++++++-----
+ mm/memory_hotplug.c       |  34 +++--------
+ mm/mempolicy.c            |  38 ++++++++----
+ mm/migrate.c              |  73 ++++++++++++-----------
+ mm/migrate_device.c       |  34 ++++++++++-
+ mm/rmap.c                 |   6 +-
+ mm/shmem.c                |  97 ++++++++++++++++++++++++++-----
+ mm/slub.c                 |  15 +++--
+ mm/sparse-vmemmap.c       |  39 +++++++++----
+ mm/userfaultfd.c          |  37 ++++++++++++
+ 21 files changed, 635 insertions(+), 233 deletions(-)
 ---
- net/rds/ib.c | 65 ++++++++++++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 63 insertions(+), 2 deletions(-)
+base-commit: c6f53520f32302ea64cbcfd7cc25a31081e34548
+change-id: 20261110-fixes_core_3-701ac25d6d72
 
-diff --git a/net/rds/ib.c b/net/rds/ib.c
-index 4ea9838d0..b83220de9 100644
---- a/net/rds/ib.c
-+++ b/net/rds/ib.c
-@@ -391,6 +391,31 @@ static void rds6_ib_ic_info(struct socket *sock, unsigned int len,
- }
- #endif
- 
-+struct rds_ib_destroy_work {
-+	struct work_struct work;
-+	struct rdma_cm_id *cm_id;
-+};
-+
-+static void rds_ib_destroy_id_work(struct work_struct *work)
-+{
-+	struct rds_ib_destroy_work *w =
-+		container_of(work, struct rds_ib_destroy_work, work);
-+
-+	rdma_destroy_id(w->cm_id);
-+	kfree(w);
-+
-+	/* Matched by the decrement in this function. */
-+	atomic_dec(&rds_ib_probe_pending);
-+}
-+
-+/*
-+ * Bound the number of probe cm_ids pending destruction on rds_wq: each
-+ * holds a rdma_id_private, a cma_dev reference and an ephemeral
-+ * RDMA_PS_TCP port until the worker runs.
-+ */
-+#define RDS_IB_MAX_PROBE_PENDING	64
-+static atomic_t rds_ib_probe_pending = ATOMIC_INIT(0);
-+
- /*
-  * Early RDS/IB was built to only bind to an address if there is an IPoIB
-  * device with that address set.
-@@ -411,14 +436,42 @@ static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
- #endif
- 	struct sockaddr_in sin;
- 	struct sockaddr *sa;
-+	struct rds_ib_destroy_work *w;
- 	bool isv4;
- 
-+	/*
-+	 * Bound the probe backlog: each queued destroy pins the cm_id, a
-+	 * cma_dev reference and an ephemeral RDMA_PS_TCP port until the
-+	 * worker runs.
-+	 */
-+	if (atomic_inc_return(&rds_ib_probe_pending) > RDS_IB_MAX_PROBE_PENDING) {
-+		atomic_dec(&rds_ib_probe_pending);
-+		return -EAGAIN;
-+	}
-+
- 	isv4 = ipv6_addr_v4mapped(addr);
-+
-+	w = kzalloc_obj(*w, GFP_KERNEL);
-+	if (!w) {
-+		atomic_dec(&rds_ib_probe_pending);
-+		return -ENOMEM;
-+	}
-+
- 	/* Create a CMA ID restricted to IB devices and try to bind it. */
- 	cm_id = rdma_create_id(&init_net, rds_rdma_cm_event_handler,
- 			       NULL, RDMA_PS_TCP, IB_QPT_RC);
--	if (IS_ERR(cm_id))
-+	if (IS_ERR(cm_id)) {
-+		kfree(w);
-+		atomic_dec(&rds_ib_probe_pending);
- 		return PTR_ERR(cm_id);
-+	}
-+
-+	/*
-+	 * The id is destroyed from rds_wq: rds_trans_get_preferred() calls this
-+	 * function with rds_trans_sem held for reading, and rdma_destroy_id()
-+	 * takes handler_mutex, which the CM callback path acquires before
-+	 * taking rds_trans_sem.
-+	 */
- 	ret = rdma_restrict_node_type(cm_id, RDMA_NODE_IB_CA);
- 	if (ret)
- 		goto out;
-@@ -484,7 +537,9 @@ static int rds_ib_laddr_check_cm(struct net *net, const struct in6_addr *addr,
- 		 cm_id->device ? cm_id->device->node_type : -1);
- 
- out:
--	rdma_destroy_id(cm_id);
-+	INIT_WORK(&w->work, rds_ib_destroy_id_work);
-+	w->cm_id = cm_id;
-+	queue_work(rds_wq, &w->work);
- 
- 	return ret;
- }
-@@ -542,6 +597,12 @@ void rds_ib_exit(void)
- 	rds_ib_sysctl_exit();
- 	rds_ib_recv_exit();
- 	rds_trans_unregister(&rds_ib_transport);
-+
-+	/*
-+	 * rds_ib_laddr_check_cm() may have queued rdma_destroy_id() on rds_wq;
-+	 * wait for it before the module text goes away.
-+	 */
-+	flush_workqueue(rds_wq);
- 	rds_ib_mr_exit();
- }
- 
--- 
-2.50.1.windows.1
-
-
+Best regards,
+--  
+David Hildenbrand (Arm) <david@kernel.org>
 
