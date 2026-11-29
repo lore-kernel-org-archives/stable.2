@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795947139;
-	b=fMd1zCvkOfF0oHV5OISYb9kLdGzEzFYw4n62gJnGF0dBR1SV44G7vxQyvSDqEZT7CXuS
-	 4iq3lDfsoKCnrvgcDSaYIr2jbZ6u2COopip5ojqWAI6nStYu8zHYJAMJdkrWgrxQGcFks
-	 P7C3CjQcYXh+FcmU9TwgI9IyPoojp22dtwnbL3A1WoCLlT28ZJWDMabpBySuMWPSoSySI
-	 QGgSJepzFKzalSVbUkFzjvXYNFWUPUteYuHQ6YJHps7vgzoGo5AIfQkUqwEOImvo1303a
-	 ZtcnsGU6mgAZRGKKmRcIQaPsRg1NdqSmvCZhle5Lq73YhvzqxHEg6cnwAxIV8XmeRbg==
+	t=1795947177;
+	b=dgQ2IOovRtLtt7VBocTLnVHPH1KubR9b5zTtrjCCecEF9YRV2q5RdURX0xNna7uLjJ5Z
+	 pcDD0sIcMM6O7UlSDZrdze5qpCvo5HnUlI7x4XQxD+Hkteymwbl0NnvBdIqUk9qYbjmg4
+	 QidRhOJXFwYNayE0aPNm6v+hLEzbh8NAZNKjPi3lVc05Qtl6KuYRAaoYACz8vumKDZEsb
+	 GfgSiPR8yx4sNPIkst2QdbcXZ2GMJjHCl79mHq5kUtMEn75rwcRscq47hGqeaXT/gGwuh
+	 VPhsoglnaFMMhmCkwHmSSiGLnpr03+EzgvVYNB3LeEQ95oWZ3aJ4JM6tBZgXzNN6hTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795947139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795947177;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=onmcO1nQTjcazgBFRETnpIKx2lkY7XUZF0YchcSTSTc=;
-	b=O+zIHC/ouqbL1HkhBGB/hXmbM+19Gs5oezYNoqVVQlD/83EczOmIs3UW3P62YaY3Sidp
-	 N98WirfgvWIOBU85e5FJLn8QzoG74Cjap6nsLNsoRk7fHcJXcuM9WG9F1SJOPoAcMr6bD
-	 EiU2sBXUiR3ne+e3n6Cpm4pTBv46vFeQ7TDW4hguaj9xSNVXVh1Yj9x5OfCRCIC/VDL3m
-	 0j3EUCokOlqz6JllCZWxO6yZIgxZoZFPxI+lPClVbtvnb3rGWExpVSHeWehoTJ5TxjW9f
-	 BYgQlXpQ2HaCELaFE36l85nyuzAwukZcIqE9Nvbe7ENVh7uZDKKP+soCuOo3eTK20Wg==
+	bh=aadtOgrxt2eFu7Gz3d19rKKke4D1dE+gUQmCL+XP+7U=;
+	b=MLXz4UfQPWkR5qHmSCiJWSrxMTCZ4dr7epDKF08ZADtr6toPYzQkBiwWEnrN/FR6ZtIV
+	 tfk1fnNUdfeVSI1C3/WKpY9R46g/isnmaTx3lUr4YJv3hizXgr5nuYTyhmhX7+15vywJF
+	 TK2zkXHCkPKlZUJrqtReAdhHIA4lYhoK/I+PrGndS0xVWeopmPNDF46JI1OG4RyQFAY6N
+	 4lvwFuT2W4i9ROv+LBDs8CpPZDRTsUcIs+yncDln6AIx+WeYD0Am2SddHrc6tiR+5f3HF
+	 +VY7s2IGjaY87K0BtvgQ0qCTjdxIBd3qSC1Gz0+Ldv3gXGgx1diL3dvyLlLmy5harlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vwtx+0aL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oXYJXtbp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE01B606A323;
-	Sun, 29 Nov 2026 10:12:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021BC606A31C;
+	Sun, 29 Nov 2026 10:12:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vwtx+0aL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48B381F000C1;
-	Sun, 29 Nov 2026 10:12:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oXYJXtbp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178CE1F0089B;
+	Sun, 29 Nov 2026 10:12:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795947139;
-	bh=onmcO1nQTjcazgBFRETnpIKx2lkY7XUZF0YchcSTSTc=;
+	s=k20260515; t=1795947176;
+	bh=aadtOgrxt2eFu7Gz3d19rKKke4D1dE+gUQmCL+XP+7U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Vwtx+0aLXsRdjaPXPz1RiasgY3HyTdVsTkRSnF9qcTQLIQJZfyF/hl+gSFlbgrSzo
-	 77fSDqtwv6JOr58MRKd+GkB9K763XFLQBjCnKubWp2Qn1x+jQ1u5lAZkUbPbBvAIb/
-	 wGIMQSaE1QOZxsc4w6wsObt3DPc9SZxWQ79okGpkrjr3FYz+PhtIuryZdYfzAC827O
-	 UfBdl/tZ8JIMaO5Fblsv1U2F0qH2GFH1/1vYUX/kL1it+mnloPwBOEuzIpJsq1gvPz
-	 LeJ4eAAFKtVp1XkiqwORDs/tIHSAZl1F3y4MZpNZ7cQR8UYowlYfF/Lfa628KAqnUt
-	 FMAcm79rYxxHA==
+	b=oXYJXtbp1lYWo0Tt4eNHY91wYriNzp6R++O7X+CSvnFiaRBbFNYus5K2AEAA10T32
+	 i0ugXw5G8q9/qp5wRypS1msMEZ4HAWzWvhif7pBDSkmOkfeMIx5XJOjSJITkxYeBVe
+	 ohyCvVvp6Ds8cUxOicAz2DJUovXOrcK0g/S69fBnbNXl4loG9/nzi+ZS1xMQdALTOJ
+	 sE+bPZAoFL1uD6seiWjmD579um8M4+35WhFQRyQdsbbZtrIVOwl04wFiqClBiYSiDA
+	 LyABgQb5ce51YrV678KkwHz0qod8U4XhZIzpR7slexFcZ/RP8KEirzBuh4doCAVlWH
+	 93EJl1AQogGsA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Sun, 29 Nov 2026 11:06:48 +0100
-Subject: [PATCH 17/32] mm/memory: drop the swap device ref before
- do_wp_page()
+Date: Sun, 29 Nov 2026 11:06:50 +0100
+Subject: [PATCH 19/32] mm/gup: check for fatal signals in
+ memfd_pin_folios()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-fixes_core_3-v1-17-f66094116801@kernel.org>
+Message-Id: <20261129-fixes_core_3-v1-19-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 In-Reply-To: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
 To: Hugh Dickins <hughd@google.com>, 
@@ -103,76 +103,55 @@ To: Hugh Dickins <hughd@google.com>,
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ "David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org, 
+ Chris Mason <mason@kernel.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2058; i=david@kernel.org;
- h=from:subject:message-id; bh=MTLGBXanUSVC3PzrdOQiV4ZpcxuUxV4/HQOR484hz6U=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+oW9W03lHv+x/msTtR3Vq0P53N/rDt+b/LBWlfNm
- 32/Qip1O0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZjITS2G/56NeU1zFIwlZ6cx
- RR/qWzcljC92vkmnW4+pSvK9Q1snpTIyzKhn+6qq9Fzx4cXttnwvy64LJjfujniZP4FHQCJ75t3
- HzAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1312; i=david@kernel.org;
+ h=from:subject:message-id; bh=tgaCcWQKkyOYBMB4xQ1eBC3YeojWwmM77ORnOwGzNUY=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLK5f+rWmgQnyPJUpay1i9QXffI15VC0tNqF2tpy++y1p
+ 6bKfM3sKGVhEONgkBVTZAkKvm/w8uW62mo3PmaYOaxMIEMYuDgFYCKZOQx/ZcqWf+O9tk5pv3Hu
+ rHnpuUefF+6X3D/96Zw1e6bbM0oeOMTI0Lmn8NKlY13a4mXyt1pz58tv5Nzwz0W4+efVg9PVmyb
+ YcwIA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-From: Chris Mason <mason@kernel.org>
+memfd_pin_folios() retries on -EAGAIN until it can isolate all folios
+that are not longterm pinnable, which can take an unbounded time.
 
-swapoff kills si->users and waits for the last put_swap_device() with
-wait_for_completion(). do_swap_page() currently holds its reference to the
-swap device until it returns to the caller. If it ends up calling into
-do_wp_page() and triggers uffd-wp, we will sleep in handle_userfault()
-until the user space handler has processed the event and woken up the
-thread:
+Consequently, as it never checks for fatal signals, UDMABUF_CREATE, for
+example, cannot be killed while it holds the inode lock of the memfd,
+blocking a fallocate() of the file.
 
-    do_swap_page()                 swapoff
-    ==============                 =======
-    get_swap_device()
-    set_ptes()
-    folio_unlock()
-    do_wp_page()
-      handle_userfault()
-        schedule()
-                                   try_to_unuse() returns 0
-                                   percpu_ref_kill(&p->users)
-                                   wait_for_completion(&p->comp)
-    put_swap_device()
+Let's fix it by checking for fatal signals before each attempt, like
+__get_user_pages() does for __gup_longterm_locked().
 
-Consequently, swapoff hangs until the user space handler resolves the
-fault.
+This has medium urgency, as permanently failing isolation, as recently
+seen with hugetlb, makes the task hang forever.
 
-Let's fix it by dropping the swap device reference before calling
-do_wp_page().
-
-This has medium urgency, as an unprivileged process can make swapoff hang
-for as long as it likes, using a UFFD_USER_MODE_ONLY userfaultfd.
-
-Fixes: 2799e77529c2 ("swap: fix do_swap_page() race with swapoff")
+Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: minor code cleanups, adjust comment and description ]
+Reported-by: Chris Mason <mason@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/memory.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ mm/gup.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/mm/memory.c b/mm/memory.c
-index 1bc450cc359ca..7b0aeb102eff7 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -5390,10 +5390,12 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
- 	 * drop the marker for a non-exclusive page.
- 	 */
- 	if ((vmf->flags & FAULT_FLAG_WRITE) && !pte_write(pte) && !rwp_restore) {
-+		/* do_wp_page() may wait for uffd, clean up first. */
-+		put_swap_device(si);
- 		ret |= do_wp_page(vmf);
- 		if (ret & VM_FAULT_ERROR)
- 			ret &= VM_FAULT_ERROR;
--		goto out;
-+		return ret;
- 	}
- 
- 	/* No need to invalidate - it was non-present before */
+diff --git a/mm/gup.c b/mm/gup.c
+index ec0bc99202169..a50463672f803 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -3623,6 +3623,11 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+ 	flags = memalloc_pin_save();
+ 	do {
+ 		nr_folios = 0;
++		if (fatal_signal_pending(current)) {
++			ret = -EINTR;
++			goto err;
++		}
++
+ 		start_idx = start >> pgshift;
+ 		end_idx = end >> pgshift;
+ 		if (is_file_hugepages(memfd)) {
 
 -- 
 2.56.1
