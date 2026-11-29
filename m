@@ -1,70 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795963116;
-	b=KTT8Z7cB7+tU3RCfhH1aYxOpWe0/dY6H64VOJv+Uw9yyn4yPA+Fv95pPdCJegso8RGjm
-	 bF/r1Tmwekh8MKvCxdoPhub+uuKUVEpVVLdJ49Mu15iDBMcY9t0nPDgMXzVBNLnp/mO77
-	 NU1q1tyk6PKvTTFIZxSqakv630J0L7vY/hzlyT9Fnz2JeOmHDvy+oIMUO5GNn6PWIwqWq
-	 hxPjWMUzfybDk1QLvl2S3IkInNmzSjMBtTGQToJUQ2aQU514EqO0KMKdvAPI5so0J002a
-	 ZJNnJd/K7SOb8hBXPu9Wyw8inAlX30pknjyKbHdgx7h0bJ1ElapiQRCT9tii4dcQ8wg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795963116;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qrazpSDmUqZmBzI85MTbGEO3hQxkAHF1sikeDvegTiM=;
-	b=P7b/4nnyE4FtJFUgCvOrgA+ZTH3Y5UPLb53mEM/HzlkvChchD2Qq/d7KOCrHNhdiZl+H
-	 IjB9CnM5P5tHNWDA4gBEPKJ8zX6+ee/gxgp5sazIZu+XPaw9lN7HZaHQQqGV6+POqpBGO
-	 llrR4n7a1HJRqzMB6npwiaKMO9KgYKzkJpJQWPJZSVvaSTEu88eb25M2Xqo0wujoXRT0+
-	 G6LytW+hjZp7cz2i7+c9JbaGysjYk/WzNep3XnxwHSjPC3Woh0qsCTMAgctWhZbvDTcfg
-	 V+sJp6x3cXVnV/RT0jHzin34aECSrQbRzd5jrskgX6HMgofu3LfSh9t0SBwnvD/kagQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYxGBmND;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795965315;
+	b=edX0WOM7ErYVAQOiQIV6RrTNlo2D//gs46Ry1CVdNRpinUARFWCQ6dVwmebcLurmGGET
+	 80KlQCMcKbSlFqBinRE98ozvgqH8tUc+MbRAzOUWhYIQEaJf6ywibP2tXZWvCPKmHWuQg
+	 WkBHKNmxn/oP+22CN5r6VCeqlWODjufeXCUWQWgEMKlqZ8v6vOE0qP+ueMs7snMwq8BUi
+	 ZW8m/+vSdh+hV3cOy8uwljAvWb1jGVVPxSUIpIRXL5YcVb852WPKjTXc9jaLXE9MtSNln
+	 doL+uZMmnNNEY772mir+NeLJr7yq2QpF3fYNRIdQ+2ZCQXZHS96onLthzKCwsHGmDbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795965315;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=oNFZ6t7HXaFJg25yOl0gLczqZ/9vocUAev4Raq00uEo=;
+	b=KA5ZB7cKxkPWlhBWpDiaNsN2E6eRI+42ReoyGX1/Bl62zKb7McWSgrN3v8BoL1OxUW17
+	 VxGHBE9Hktn3Got36w2NCzCXH22MkMeKhVzRPcFnJ4tEf4sjdDF/3JprvGsBEXnGtrW9X
+	 1kxOHQGtIW6xyg4TR3NTkeGpByXvlnNNSMOFwVNio+SiU9lXft8sept0MeL58C+Gw4bqF
+	 da7e313EQnkeToJR3BickoZc74J+pZvqO5ok+c+fHKsjvs1b7fsRl1+vM6CdxEnU4poT1
+	 TJmxTcH41UEd0nkIDByl5AgwqnXe2HrWm5bmsc9wb7ZlTIbkjclShuCUz7Z8x6A2MBQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=hrEiOtTG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F7B606A31C;
-	Sun, 29 Nov 2026 14:38:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA48606A33C
+	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 15:15:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FA48606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYxGBmND
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2CB91F000C1;
-	Sun, 29 Nov 2026 14:38:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795963116;
-	bh=qrazpSDmUqZmBzI85MTbGEO3hQxkAHF1sikeDvegTiM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AYxGBmNDwVO5HC78Sqm0JCsFZCozatgsFArbYA8mSS51RF5qqphYSUvMk7cDQDU+e
-	 Ftrw9xCWN7MP5pZJjQc6HsqWQWHwjXQENZksBL8TqqLAm2TAX4kyJLx89Riijaykga
-	 lVYRIV6s7iSFnANW2AvAk88Oex2CZb3FH0pzCkrVEq4VtoZKW2bSafjhyDc6K3tTZV
-	 h40nsBMk31E0hTezOCJwHsz8bnJ4J3UDwSliG41M/+ooB+E53DIXIazrtl0du8Wknb
-	 ++ergDkY/fYo7K9/3Sa5IUHOR+VAIT5ACM6r4pTsWknvtEr9JZlG3IIh4pmcD1o/LG
-	 G5pJKNYfSC1Vw==
-From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-To: akpm@linux-foundation.org
-Cc: hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	kasong@tencent.com,
-	axelrasmussen@google.com,
-	yuanchu@google.com,
-	weixugc@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	mason@kernel.org,
-	david@kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	ridong.chen@linux.dev,
-	yuzhao@google.com,
-	stable@vger.kernel.org,
-	Barry Song <baohua@kernel.org>
-Subject: [PATCH 2/3] mm/mglru: test PG_lru before taking a folio reference
-Date: Sun, 29 Nov 2026 22:37:58 +0800
-Message-Id: <20261129143759.96221-3-baohua@kernel.org>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261129143759.96221-1-baohua@kernel.org>
-References: <20261129143759.96221-1-baohua@kernel.org>
+	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=hrEiOtTG
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so46707725e9.3
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 07:15:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795965311; cv=none;
+        d=google.com; s=arc-20260327;
+        b=heufc8aABg6ZpBtVrSi4Bo6Vj3nS3S2gtgVuskygwbviZPCqyrMVUTSdQG/gpBCzqr
+         ImI1GEyUtHEkjByEfzX5bZBzyPS4KBS5/1LrvxGtAYyBadHczC6fsQM2TjHF7jCIs8SL
+         TuZI1Xr71ZPgZ6eoY/l82Cv9FVPZwjEbxlIZsZv7cKxK57r8RyCOfAa/7RxQdz2QeboI
+         5L3l8Wc+E362VFIXO4lgeHM1NYgQvIH0QCdAKiO3snU6hcN/0pXBYR/wzTH/pvtozEl4
+         hDhFDGKGcHpVtPipjcvxWMHX/hY0FJF6FFH7wHnpbdsRWxUSTAzpdFsS0lk85PkYM7tL
+         ux4A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=oNFZ6t7HXaFJg25yOl0gLczqZ/9vocUAev4Raq00uEo=;
+        fh=5BG+9eJV40XRgi7+OwOh7slKKIsMW6ztaAZrTkqlON8=;
+        b=qeqSoEi2bzgoDAmOzhocaDH4Emm850YJ7Z8F3dMTZpMo+Wv9WSVx0xPBWXnYsH+avB
+         gooHi6oGPVA9+K+1eiIcZOXqCUWosoqpzaX+5P4xNA2iO4kHFntjfGaJtzt7dUm+ywET
+         ZHE51Q4ifbqJvkcs2U8yffpqW7dlyClkr81b92+jUZpopgfyzBlY4MV4t9UTEI2wsqu6
+         L+hk17IHKa1m/ZBRf+/xTdvhBdi5iKYa6VKVC6hW4PCGF+AAnfq9hd220B1FBch7eRD8
+         lZC8h6/EbCCVP5oI6VjgF312GeW67NuauNRDUoPxCadSfoVlU06+9bgWa5ZS1wYpNr3u
+         gBrw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=brainfault.org; s=google; t=1795965311; x=1796570111; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oNFZ6t7HXaFJg25yOl0gLczqZ/9vocUAev4Raq00uEo=;
+        b=hrEiOtTGSAVimKrFH4pMjvlHl1hSVwxKuviQsZZ9qfJMG7mdxtF2fQHRvTTB1svfXg
+         vZ7WezfMqt7AxgpiP9oXOK8rOeHHbHkQWQEUhdtoYAiL2SXQEc2Spx642nqs0zK1qqGh
+         VGbxJSI0hoXT6fD1gehXLhiTmuWbtFJpDZ7HHegRyoNzX0MAGFqQsuqvdyO+f/r7CJio
+         P1nNg0p7LbyvSRuSHqDcsYY5f/GY5m75cqwKEqb3EQaNZ9Ye6zrdhYnDG9Rz6ZdKDoJz
+         4MVqsLG1xaiuWN2zrtAXpgl4dSQ8qmgrp2N4kKIk4I7Z/e2C76Y0J7DM1KGkkesUgtiN
+         6CaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795965311; x=1796570111;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oNFZ6t7HXaFJg25yOl0gLczqZ/9vocUAev4Raq00uEo=;
+        b=kULhT6YAlmx90mXjE8h4MeFWK8Mshjlc9CJCPokpZlKRAGHpY0c6C16OHBfeULzT9b
+         NmBFrNXW9bLRxausM7s3hgpqMOwYYmG5jAC4haagNzBmh7upiOpLn08k8OHLFGyeboj0
+         3PLw8AyxVcdv3UZYwefYOthz+y0ZsnoppI4jvn5nPGhMkorNFblQkYC0VAuYIj18ZT6u
+         MT9eeoCFKLhLwSdQDXHCkr0sFTozQI7/lyDjxEaBmCoyH75Lb1p6mBkjTLsgvSKHLX50
+         8tI8z7VFGbWksrFDQ5ghyvZABz0NMv9e21gqsJxgZfFu6Qvk7UdOwo8zMvfhW7NZ7ep7
+         Gf9Q==
+X-Forwarded-Encrypted: i=1; AL+hErEfZqV9/t4cPzjCr3ibSl6HmAcFyQd45WI3avF9/bW1YF2otlPVL3szBB6tTLRlQ/FsE0T5nRc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rtqDI3EdRPE5iRbSSvQZbg796q4qFGNfJEGilR/24FpKQU1pU
+	0FV99w5Id3Y9cwrEufwebodC2cxcFyfde9kkqRRl3dAHi9+aKuXgXpnLC5YLrpJn0b9fSQ+mhWj
+	Ewuelc5qu8U4/g/aH3Jl4brH/IPZTcTPuU4v20ch4ww==
+X-Gm-Gg: AZFdTZc/pQK9gJwzNfbggTQSrmUp7hRoW5C3cMfOYtYmLT/kTkFP8CoW5XHNXJk10m8
+	4F9rAQY7p6dff48bQsRZXg98oOlgKnz5ZIpEgoHcnvgsBMMSGPp1Y5cuiHHC79t2iSqoAWtEGOk
+	fjHFEZVTPBATUV8dO60mQrSxGA9NP7k9nYnBtW5mjf/g7MUGk8e3/nfChb0Ev/8y9kwNXRfwcyb
+	mxwCM9JVYbVdxL+iujbO5R11xpVSaSDWmXNQcjqjACgIcPwh6f+6JyQdMrsJfw1Wq41xh+4TswZ
+	IplEUDmLIUBnExA4MDre11r3558+Db7BgTjJ6Pw6FNNOqoBgAOhnLiU6KT/GHv68nKsbA96dTeN
+	03mwHTtOFe+hABKyzeQjNGf7zZIH5kjygjjFa/3UPaOKjs5G2ZhAQqnBCSw/W+T7OP0/R7RAvFU
+	W+B39s/nR/9Tdj95w3zpvVXo05Y2oB9Df+n7FZDJ/DRl7W1oiGqFWzaUIj
+X-Received: by 2002:a05:600c:a05:b0:4bb:5e6b:49e with SMTP id
+ 5b1f17b1804b1-4bb88807c0fmr617949735e9.6.1795965310649; Sun, 29 Nov 2026
+ 07:15:10 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,73 +105,216 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261106140247.155817-1-suunj1331@gmail.com>
+In-Reply-To: <20261106140247.155817-1-suunj1331@gmail.com>
+From: Anup Patel <anup@brainfault.org>
+Date: Sun, 29 Nov 2026 20:44:58 +0530
+X-Gm-Features: Aa3M54oONXHAyHWBZxOkM1nfU26IBlrONoFDk2NdC5lBUlckzJ93PzyTn2Oo_AA
+Message-ID: <CAAhSdy2Jjmrvf36SB9PANdFXpkNNrg7k9zjrW9JieqVJjdRUNw@mail.gmail.com>
+Subject: Re: [PATCH v2] KVM: riscv: Only fast-path dirty-log write faults on
+ host-writable leaves
+To: SeungJu Cheon <suunj1331@gmail.com>
+Cc: atish.patra@linux.dev, pjw@kernel.org, palmer@dabbelt.com, 
+	aou@eecs.berkeley.edu, alex@ghiti.fr, jinyu.tang@linux.dev, 
+	inochiama@gmail.com, kvm@vger.kernel.org, kvm-riscv@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Chris Mason <mason@kernel.org>
+On Fri, Nov 6, 2026 at 7:33=E2=80=AFPM SeungJu Cheon <suunj1331@gmail.com> =
+wrote:
+>
+> The dirty-log write fault fast path sets _PAGE_WRITE without checking
+> whether the backing page is host-writable. A read fault can install
+> a read-only mapping to the shared zero page. A subsequent guest write
+> then takes the fast path and writes into the zero page instead of
+> going through the slow path to break CoW.
+>
+> Use RSW bit 9 to record host writability before dirty logging forces
+> the mapping read-only. Preserve this bit across write-protection and
+> fall back to the slow path when it is clear.
+>
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-174168@kernel.org/
+> Fixes: 7705be59eb2d ("KVM: riscv: Fast-path dirty logging write faults")
+> Cc: stable@vger.kernel.org # 7.2+
+> Reviewed-by: Jinyu Tang <jinyu.tang@linux.dev>
+> Signed-off-by: SeungJu Cheon <suunj1331@gmail.com>
 
-With MGLRU, reclaim that races with compaction for a folio can deadlock
-on the lruvec->lru_lock that it already holds.
+LGTM.
 
-isolate_folio() runs under the lru_lock. It takes a reference, and drops
-it again if another isolator has already cleared PG_lru. That
-folio_put() must not be the last one, since the free path takes the
-lru_lock if PG_lru is set. But compaction can release the lru_lock while
-the folio is still on the list with PG_lru clear. If the folio is
-truncated or unmapped meanwhile, the two isolators hold the only
-references:
+Reviewed-by: Anup Patel <anup@brainfault.org>
 
-    isolate_migratepages_block()  evict_folios()
-    ============================  ==============
-    folio_get_nontail_page()
-    folio_test_clear_lru()
-    goto isolate_abort
-    lruvec_unlock_irqrestore()
-                                  lruvec_lock_irq()
-                                  isolate_folio()
-                                    folio_try_get()
-                                    folio_test_clear_lru() fails
-    folio_set_lru()
-    folio_put()
-                                    folio_put()
-                                      __page_cache_release()
-                                        folio_lruvec_lock_irqsave()
+Queued this patch for Linux-7.5
 
-The fix used here is to leave a folio alone if PG_lru is already clear,
-before a reference is taken, as isolate_lru_folios() does. An isolator
-that clears PG_lru after that test has to take the lru_lock before it
-drops its own reference.
+Thanks,
+Anup
 
-Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[Kairui: Improved the comment]
-Signed-off-by: Kairui Song <kasong@tencent.com>
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
----
- mm/vmscan.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 60c416819c57..5fb3055a4302 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4802,6 +4802,15 @@ static bool isolate_folio(struct lruvec *lruvec, struct folio *folio, struct sca
- {
- 	bool success;
- 
-+	/*
-+	 * If PG_lru is set, the folio_put() below can't be the last one and
-+	 * free the folio: whoever clears the flag keeps its reference until
-+	 * it sets the flag again or takes the folio off the list, and it has
-+	 * to take the lru_lock we hold before it can do either.
-+	 */
-+	if (!folio_test_lru(folio))
-+		return false;
-+
- 	/* raced with release_pages() */
- 	if (!folio_try_get(folio))
- 		return false;
--- 
-2.39.3 (Apple Git-146)
-
+> ---
+> v2:
+>  - Pass host_writable to kvm_release_faultin_page() as well
+>    (Inochi Amaoto, Sashiko)
+> v1: https://lore.kernel.org/all/20261017030927.345454-1-suunj1331@gmail.c=
+om/
+>
+> Testing (v2, QEMU -cpu rv64,h=3Dtrue, 4 vCPUs):
+>
+>   A selftest makes the guest read an untouched page, then write to it
+>   with dirty logging enabled. Before the fix, the host zero page is
+>   corrupted (0x5a5a5a5a5a5a5a5a !=3D 0). After the fix, CoW allocates a
+>   private page and the zero page stays zero.
+>
+>   dirty_log_perf_test -v 2 -b 128M -i 3 completes for Sv39/Sv48/Sv57
+>   with no warnings in dmesg.
+>
+> v1 was additionally tested on a HiFive Premier P550 (no noticeable
+> regression in dirty_log_perf_test -v 3 -b 256M -i 3). The board is
+> not available for v2.
+>
+> This patch applies on top of the Accessed-bit fix [1].
+>
+> [1] https://lore.kernel.org/all/20261016101458.221648-1-suunj1331@gmail.c=
+om/
+>
+>  arch/riscv/include/asm/kvm_gstage.h |  5 ++++-
+>  arch/riscv/kvm/gstage.c             |  5 ++++-
+>  arch/riscv/kvm/mmu.c                | 17 ++++++++++++++---
+>  3 files changed, 22 insertions(+), 5 deletions(-)
+>
+> diff --git a/arch/riscv/include/asm/kvm_gstage.h b/arch/riscv/include/asm=
+/kvm_gstage.h
+> index aaf080ba1b7..0d19ad6d7df 100644
+> --- a/arch/riscv/include/asm/kvm_gstage.h
+> +++ b/arch/riscv/include/asm/kvm_gstage.h
+> @@ -35,6 +35,9 @@ extern unsigned long kvm_riscv_gstage_max_pgd_levels;
+>  #define kvm_riscv_gstage_pgd_xbits     2
+>  #define kvm_riscv_gstage_pgd_size      (1UL << (HGATP_PAGE_SHIFT + kvm_r=
+iscv_gstage_pgd_xbits))
+>
+> +/* RSW bit 9: the host mapping behind this leaf is writable. */
+> +#define KVM_GSTAGE_PTE_HOST_WRITABLE   BIT(9)
+> +
+>  static inline unsigned long kvm_riscv_gstage_gpa_bits(unsigned long pgd_=
+levels)
+>  {
+>         return (HGATP_PAGE_SHIFT +
+> @@ -61,7 +64,7 @@ bool kvm_riscv_gstage_try_update_pte(struct kvm_gstage =
+*gstage, u32 level,
+>  int kvm_riscv_gstage_map_page(struct kvm_gstage *gstage,
+>                               struct kvm_mmu_memory_cache *pcache,
+>                               gpa_t gpa, phys_addr_t hpa, unsigned long p=
+age_size,
+> -                             bool page_rdonly, bool page_exec,
+> +                             bool page_rdonly, bool page_exec, bool host=
+_writable,
+>                               struct kvm_gstage_mapping *out_map);
+>
+>  bool kvm_riscv_gstage_split_huge(struct kvm_gstage *gstage,
+> diff --git a/arch/riscv/kvm/gstage.c b/arch/riscv/kvm/gstage.c
+> index be70607a33e..d9bfd0c6d5f 100644
+> --- a/arch/riscv/kvm/gstage.c
+> +++ b/arch/riscv/kvm/gstage.c
+> @@ -207,7 +207,7 @@ static void kvm_riscv_gstage_update_pte_prot(struct k=
+vm_gstage *gstage, u32 leve
+>  int kvm_riscv_gstage_map_page(struct kvm_gstage *gstage,
+>                               struct kvm_mmu_memory_cache *pcache,
+>                               gpa_t gpa, phys_addr_t hpa, unsigned long p=
+age_size,
+> -                             bool page_rdonly, bool page_exec,
+> +                             bool page_rdonly, bool page_exec, bool host=
+_writable,
+>                               struct kvm_gstage_mapping *out_map)
+>  {
+>         bool found_leaf;
+> @@ -246,6 +246,9 @@ int kvm_riscv_gstage_map_page(struct kvm_gstage *gsta=
+ge,
+>                         prot =3D PAGE_WRITE;
+>         }
+>
+> +       if (host_writable)
+> +               prot =3D __pgprot(pgprot_val(prot) | KVM_GSTAGE_PTE_HOST_=
+WRITABLE);
+> +
+>         found_leaf =3D kvm_riscv_gstage_get_leaf(gstage, gpa, &ptep, &pte=
+p_level);
+>         if (found_leaf) {
+>                 /*
+> diff --git a/arch/riscv/kvm/mmu.c b/arch/riscv/kvm/mmu.c
+> index 5664383a1a3..b41534dd500 100644
+> --- a/arch/riscv/kvm/mmu.c
+> +++ b/arch/riscv/kvm/mmu.c
+> @@ -586,6 +586,12 @@ static bool kvm_riscv_mmu_dirty_log_write_fault_fast=
+(struct kvm *kvm,
+>                         break;
+>                 }
+>
+> +               /* Let the slow path handle host-side write protection an=
+d CoW. */
+> +               if (!(pte_val(old_pte) & KVM_GSTAGE_PTE_HOST_WRITABLE)) {
+> +                       ret =3D false;
+> +                       break;
+> +               }
+> +
+>                 if (!dirty_marked) {
+>                         mark_page_dirty_in_slot(kvm, memslot, gfn);
+>                         dirty_marked =3D true;
+> @@ -630,6 +636,7 @@ int kvm_riscv_mmu_map(struct kvm_vcpu *vcpu, struct k=
+vm_memory_slot *memslot,
+>         bool is_hugetlb;
+>         bool unused =3D false;
+>         bool writable;
+> +       bool host_writable;
+>         unsigned int vma_pageshift;
+>         gfn_t gfn =3D gpa >> PAGE_SHIFT;
+>         struct vm_area_struct *vma;
+> @@ -714,6 +721,8 @@ int kvm_riscv_mmu_map(struct kvm_vcpu *vcpu, struct k=
+vm_memory_slot *memslot,
+>         if (is_error_noslot_pfn(hfn))
+>                 return -EFAULT;
+>
+> +       host_writable =3D writable;
+> +
+>         /*
+>          * If logging is active then we allow writable pages only
+>          * for write faults.
+> @@ -739,10 +748,12 @@ int kvm_riscv_mmu_map(struct kvm_vcpu *vcpu, struct=
+ kvm_memory_slot *memslot,
+>         if (writable) {
+>                 mark_page_dirty_in_slot(kvm, memslot, gfn);
+>                 ret =3D kvm_riscv_gstage_map_page(&gstage, pcache, gpa, h=
+fn << PAGE_SHIFT,
+> -                                               vma_pagesize, false, true=
+, out_map);
+> +                                               vma_pagesize, false, true=
+, host_writable,
+> +                                               out_map);
+>         } else {
+>                 ret =3D kvm_riscv_gstage_map_page(&gstage, pcache, gpa, h=
+fn << PAGE_SHIFT,
+> -                                               vma_pagesize, true, true,=
+ out_map);
+> +                                               vma_pagesize, true, true,=
+ host_writable,
+> +                                               out_map);
+>         }
+>
+>         if (ret)
+> @@ -750,7 +761,7 @@ int kvm_riscv_mmu_map(struct kvm_vcpu *vcpu, struct k=
+vm_memory_slot *memslot,
+>
+>  out_unlock:
+>         kvm_release_faultin_page(kvm, page,
+> -                                unused || (ret && ret !=3D -EEXIST), wri=
+table);
+> +                                unused || (ret && ret !=3D -EEXIST), hos=
+t_writable);
+>         write_unlock(&kvm->mmu_lock);
+>         return ret;
+>  }
+>
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> prerequisite-patch-id: aea68332f05283074bb715e7dde093a2a316a51a
+> --
+> 2.52.0
+>
