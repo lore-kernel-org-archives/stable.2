@@ -1,97 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795959383;
-	b=kcWJkTCq8cmVJQyLgb09+dPJQDenviAWDz+AdM37m5k/RYPSZcZshbYBmnmQU+RMlUwa
-	 Zrtkq0Mxf/zc3FS4mX1d+ZlYhYOv9x/VTmlmf5+amrxrVklkV0BuPSq33EojUfKv5PIDu
-	 o+tTzAAIEkIPYxczmONj0qLSir22UGLjbUMpy6bVnySheDBLQhjKU7qAL4YqP1mBE+hM/
-	 +SSZ7mR5wqWQbKKqCoWN6LyM/dtpQ+MIFk6xaRQjuNVeYySGesSSEuU+Ew5UzMoO/n4YI
-	 yUt5e4GWRmQ+CTC4JkH3MpO74CgYxoksKGmsstohhjd74py1HyDIRXR+HhLHRjLUrLQ==
+	t=1795959722;
+	b=Qskb2LU7ZJcjQ2AmBTenXIu+avh7Bv1++XTp2zlOOaWY57em45/hdaDVTq7fVqPb5qsQ
+	 zZH+Uz9rTGwK18q99QvsUC5lFoOa4Hq1g7ChWoB70oknitv8W3lW/Cb2ATryZk/k4/1vf
+	 Kr/HM7zLJsayIc2G1QzPKbxm4sNYi1yTuq6z0RjU3Ioxp93HAZ7cQecv4XTVeN+j5c5hE
+	 iKfUwNWf6Y4PYMa47m6lQCF22iFQdtOW+5yJnuHWe2wZOGrD78O3qSKUZOmYbBb+S7V8F
+	 59Iu58qiDqjyX90WDwKXxUjVK8W2El6wYpQL/pq3mrTghvjZ4BUOT75LBt94iHkQwHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795959383;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ntRju/A0mtG+CmTMkbEWLbvE1mRA1viJTCN+dex924I=;
-	b=UFDo1uIldBFYUnkQvatTLX019hX+v+z8RLy7/8DJ5dx6GJVpiY84W8A1oXt3oh2t7led
-	 0Xsu4sNOuyHpqwRajIjI2UA7ljtwbB+7f53aurp3FmfgmWtynrwMtlhPerL3ekShm7UNn
-	 ouALkwek2TFw4Y2aNo2diEKwLbzsXUiAoZ2NA5J2yNmMdMBzNfBbk0Z1zuajcDp2XiK70
-	 SiPfa/OtEKsvSkOgPpE6wHz+H2j3yFuBWRLoG/mZ/QRhx6iuX2ILOJHR/ujcRva2RE4zH
-	 W9B0tCxBpnygWXQ02/xHT1+3mv5opUjDW6pDaE/1LNuQS/v7+XWMNUU4gflgsZRoBeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959722;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jS7ajiZIen88r5WAM8avhqlyCaDgv6SOMXwH0v1KjJ8=;
+	b=Ib+QWvp7onnv8Km9OJ8xxZA2kKRT6J9R+fjnb+o6AHCD9YzlH0/SufYaOJiveSeMV413
+	 b/YYmH0MolOQIiBcNdZyDoDvTUX+ide5+iumiAsPuSuv8QKtpGtLD3dHl+7EemeKSPBkg
+	 fwfIOQBDYUKzn4lLFYz58rcdxDE8b7hLEl844tnxojTen7GXLLTzjMEn7q/l1sWFWJj56
+	 X6i4stf4Dm4uaYIHQ4Sr8uGn7uF5cv0sdbUTzTY8dJc6LM/4+GarZKjJLR1+2P1Dl2I/X
+	 m7o2Rh8FX2jwKT6XNKpho0aNXqIzkpigTRAWzUNA15vSY7be1lbHzrFpK6F0DfDLV7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CZHT85tf;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9UVciKl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17DFA606A327
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 13:36:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17DFA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 557B1606A31C;
+	Sun, 29 Nov 2026 13:42:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CZHT85tf
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso4092749a12.3
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 05:36:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795959382; x=1796564182; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ntRju/A0mtG+CmTMkbEWLbvE1mRA1viJTCN+dex924I=;
-        b=CZHT85tfyzATb2D1z/hdheiEdUw6QezpmxwEWzQ4irHxChF9etK6x/QBKJVBL7OIbR
-         29ypoGHN1FZINQX8ojOITT8O98wK7eH2+ioAZJTruk9R4DEoPmk3FicylH/j9VK544z3
-         3nu9B/dDLDR7CGoMKkxntyMU+ef8DqE+TCJVfsEZtUbJZW0pBZr2460dXcaAb7QomKSJ
-         oj/PEU7+XW++ZSsfYnQvm2BknzcDc/7C4kycEeu7+dXFhEIbvzNG+mL1UgpZMxIgTykS
-         EJG9Tb6XOhf1182d2GueK5LJgE2PmejajHNrT9z6qhsIp7pNSRklL9U7TadnzVzcWJsU
-         gPNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795959382; x=1796564182;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ntRju/A0mtG+CmTMkbEWLbvE1mRA1viJTCN+dex924I=;
-        b=ePqya9s5kjAh84NA1U59QZGWG4lqaVXFwc+35Pku7Af7pUt5gyVxp0EhrBuKQWGDo+
-         8u+QhjF5K18xvUstd9xhBrPkh2jsPvo/sXFDzxJTMjguRKFGEGcXDo2cQ6ae3zHB/CNS
-         B6WMXSK52H5mwa35qN9w/qufQdxasFryZbCT9pg8bdLqAdt3zMLleGN4FGTmlMAt9Hzn
-         BXfcwpSxbkfETcPMijxT44i39IYbMVijEizTJ7MZKkPyGG+3xkMiFpDx8KsXn1f93aG+
-         VIDRswy+X3yiOKH+6OE90u06nOymc4S5vIKccYaPlO9jC/byrgFfeQJaPwhGttlTpB6A
-         JHHg==
-X-Forwarded-Encrypted: i=1; AL+hErHg+c40yQH6qDHEx1K4yuQPTYlhF/vSj8iS9+nUo78uHtR4zgOzNhaLLRi0+ZWh0Q9IAChfrJU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ULTxhaAzF6DsM5xj5xH13Yja+ZLeZaleMhWaLq6aoNQ6CNoVf
-	UUyyp1WwQHwlmHqhhGZHEuVJkgj+qyhVYY1aMHVrf93jdEMoIstqeu8U
-X-Gm-Gg: AZFdTZdKiFbc2GzhaMiihxHfb2oEqNQHOIJeyBPYcVWD37rG0xHmBnhONj3F1NGB4Op
-	FENTH6clzcABO1aUiIxZ1QhxGOt6K6O7B6vMfz3VqgHssVeAAXuGDHZHhbIMm7lM8gJFrIQSkHJ
-	G9FtfTmt7FP+d7+qZq2c7E07rasw8vT+EyFO9oY4bdjMIE3+bWDzr3lKE+UQSnqT810MFRLwz/x
-	0OCjJIkgGYC2JhGlvJ3rqnfkVpZ2z5ESL0QSeVaXO+/KNDO1zG3dSimsqgv2PdTuJbdo37rdvX4
-	P52tNojSADSwRqi13Ag4jw13fhTTkgCJ+i7F5X3XUxAgmkV3vrZw4erVH+jYBxp/rOsD/aZzeyY
-	xmv9Q8LlFFNxbX8+A7iuOBQTfT3upxMxSDL+GhWQJOSqDkyLMYTVsc2PHz7vcfnEpZdu5kWBBHL
-	hEcuxl+PuOOElg0AHm5CN3J/ui3cV8lFOUpuk1meEhWcAcu0HCJ6tPBoQdz05gecb7y/IxabOGh
-	h42ffPHfx+zLaSRYbgXaqQcdZmb3vBNAxssZjjvM5DZdFzrQFq0v5FXdWN0wWQgBrGQ2ViZrUhw
-	HjPb8u4H5qbX0akB2oGeya7CkaXAWRzalPxvoCeJly1uAP1oM9OJCSEk1jEJKKOjGPcOZZrJmLC
-	+iIgRnArKPXT0V9Oo+YQ2Xv2lhO1QvE95BlU6zOKVa23lqEJCmCYGyx4MQw==
-X-Received: by 2002:a17:90a:e7d0:b0:3ab:5832:72af with SMTP id 98e67ed59e1d1-3b41c9cfc12mr26868565a91.32.1795959382357;
-        Sun, 29 Nov 2026 05:36:22 -0800 (PST)
-Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b53479b149sm13827947a91.6.2026.11.29.05.36.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 05:36:21 -0800 (PST)
-From: Jaegyun Lee <dreams200260@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>
-Cc: Jaegyun Lee <dreams200260@gmail.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] usb: gadget: f_ncm: check pending NTB tailroom before appending
-Date: Sun, 29 Nov 2026 22:36:09 +0900
-Message-Id: <20261129133609.403044-2-dreams200260@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261129133609.403044-1-dreams200260@gmail.com>
-References: <20261129133609.403044-1-dreams200260@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q9UVciKl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F12C1F000C1;
+	Sun, 29 Nov 2026 13:41:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795959721;
+	bh=jS7ajiZIen88r5WAM8avhqlyCaDgv6SOMXwH0v1KjJ8=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=Q9UVciKlTlwgHhvigRi+EpvO3n2PMmo6GkbhuN6yLqywyDA2Pn63Iso6GOmKv+5Za
+	 dafuP8roWyJ7UpSmVwtSd5tAq6eLu0A+KR7fmjpPoYfrSUAspT7PE4VrCjHQ5fw5qK
+	 aXkTVwpa7bidHuAivi7yad9hF9kmto+OcEGLIPCttz9MaP1/Wj9cV0R9h8Sw8SPxFo
+	 LI3mEBzzIEmuM8FydP8cHbJ7Kuw963x18kej2QuY3zUDbKpn79a2kCLvXsXBhK/Hml
+	 hPe624aVNbjmVSMWoQ3CzLnj+CEusbn62IdegonkgxPpI0RIuDXWcBSAng1M11IEtC
+	 o9Dl3IbL3S/+g==
+Message-ID: <66f5625e-239c-4378-86ac-3250a686119f@kernel.org>
+Date: Sun, 29 Nov 2026 13:41:56 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,138 +51,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
+ reserved IOVA size
+From: Bryan O'Donoghue <bod@kernel.org>
+To: Jason Gunthorpe <jgg@nvidia.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: iommu@lists.linux.dev, linux-media@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Leon Romanovsky <leon@kernel.org>, Sibi Sankar
+ <sibi.sankar@oss.qualcomm.com>, Honglei Huang <honghuan@amd.com>,
+ prakash.gupta@oss.qualcomm.com, Alex Williamson <alex@shazbot.org>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
+References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
+ <CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
+ <20261127115849.2780625-2-m.szyprowski@samsung.com>
+ <nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
+ <20261127142912.GK114472@nvidia.com>
+ <dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ xsFNBGRJNSgBEADD7Vm2ZFa+v+JGJ2QYTJqQAkqis/uOHkhdFNXqpBarVBd47QU/DMNU5Rxg
+ jedMQEmHoeDbJ6UOpjbrUQ63c5sgG1JbroHJJctwsEI75OOlekMuebEbjIJBLfgENGwPBMHv
+ piv5TgCWr0VgYaXfp2eh2LINFywzqj823HiDPibQAXDrjzvF1ogksi/6cQZs8d4if8YQkLOr
+ YISFouG+eR0nN1I7mUfIddXOWu6lJeTyqbWVurv58k2ekIXKaOC9ixLHFbcfYV0hOgRaTwQC
+ B8CYF9nfqZla19iItfsN9QxN+ZdQjcRoYipp6HPCMfJlKH7GfaFcW93LKc4DKJ2lVL+pg/OQ
+ lythZbjRPY492NG9kZ65aYstCs90uhMUEVVPuGUw7wBEku+6IEwZfrbMVKeWzLlPyM4Hv9hM
+ 8ktxSmxWsPTPqpBC8eyeAQLalMELAyVcZlkaCtEcbj7w4l/JkYz+4l37obG8ZD+B34udBUUz
+ MsAJ8foDFrBh2MOFA3hxD6G90D23mmWsri7pnKA2tZs92aQX7Ee+FbCyg6g5ln62Sq83ZDbf
+ 53DdBs55EVpBadeInWmXhzCHPQx06H+CwTEjShTYIaMmBfrewvYUDKvFTC5iKQhAEUgt6i94
+ JsbG7NoeqcxkUMcBOEUQ3uCQG1D70ugspgXc0wd3Rimiq6535wARAQABzSFCcnlhbiBPJ0Rv
+ bm9naHVlIDxib2RAa2VybmVsLm9yZz7CwZEEEwEIADsWIQTmk/sqq6Nt4Rerb7QicTuzoY3I
+ OgUCZ+R+mwIbAwULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgAAKCRAicTuzoY3IOimUD/94
+ BwVEJX31JRe2sxbB/e1w2p8x1bxvTw5AeIzpV3ox7coJg1bSU2mnGuj1V4o0Yxf/3zmcJzCN
+ VfVjwRF8Ii3GnC7uUXk2t+87piQfKTyJAYQABhZUKgoVJbjJq/S+C3XCKIyBA+EiezoUsgsA
+ jTzwU+FzV7zVWIXFPJNtBERLwboE9w9U3KjAExOa1kSY8eLrsg6kOwlOHWy5UsQqYOjrS96M
+ mzm2xuc1+RCjrndAyYhCnrOKvJ67HsPnBeJCjw7ImGD/U1GchwYbX8o3DO3JNHm3qfC86ZqX
+ 2sCouENg4OzgPTtLKUrueM6xsu6KMM7gj17vxsiR3KQEoJnnMB8D1xtBofN3mFZE0wD9M24m
+ 8yGunZbtntMCUHzIrlJgAPwKWKuGOYtA8UgMTFkccnUJtQrg9KotKtEF/FuftG9zLG9XEkt4
+ 5ZdNgbSoLWgelu3T47mbOJ8LHhiLaCWP7yrovtVAvLUQ1BsiA42u8ECrFCFvQj9nrejE/ICv
+ kP+uqcKtdDvP9HrIGycF1WZyfZLp0RvopKW92FLvI4I1QFWJ+wenk6+LGyJ5bzlrWzevjxmf
+ nHcXE6sJBHrE7eijlbbImDAi3uLYN8Nd9Dm11IDAy4GAIQxSiQn0yblDhPiyGtchy80EVkCm
+ g9k17Wol+2E2mC4DKgVdCkyUtTRSLgsJCs7BTQRkSTUoARAAuTnmWHBS6izRcEE93ajpzI7h
+ dgQO4U3IRvOEsvIKR5NGcNEs0ngGebwsZ/lVULjN4vYU0LleqVhPBidNXUoZCN3A0F0Z2Ov8
+ NZdef+2EhQPBVWxFO7JBzhe8Z3ALj+wFtlg8akJjBzU56azW/iJzAobqHVrudzKoO2b1/CMg
+ VbiAQ+RXjgfN5kY/HqYDU7mw+hXuUV9PbtX1L8xqQQac95oM9rHzKHHpiVwxTeJnGQsa+THi
+ Kze+YET3rCoGHMvOQEJhdrucTv5FpAakKdkOFNel9FFckLRKEuWgCzhpFsjQ7xbirQgFUxG9
+ vlk1+q4hMRGNyEqoD6svYEeqbiUSd0oPUJeioiC3rNMRCNHLVrfZ2J6SCPkxfda08uzSdDQU
+ 1/YPjOh8ZtQDMu7WctZ3XO288Z1gyBR49V7fbFs2w4sQxG+h/enlxqP7fdw1mjUlZjU5huCJ
+ ielS0oEaIpmUpkugli7x4WhwLnhK2EbSoz7nLBC0y+ALUOdMlz/Y1l9xRt+bkDhpmf4O4IcI
+ MxgZ0QMLq8rHDkGaEbsgZZHQPS58T0XE3IP30Q9SNxsruCMXtd2hYtBssf/wohc6JVsTtMg2
+ VYTPDPIFNZFSXupEJB7jlqpDWJ8ooJfJRLBatbjT5+mVQaMYB7Hs/t+zWYWaJKHyc8O6WLEC
+ NUV5Tdt5EkkAEQEAAcLBdgQYAQoAIBYhBOaT+yqro23hF6tvtCJxO7Ohjcg6BQJkSTUoAhsM
+ AAoJECJxO7Ohjcg6LuIQALnXt36OUuK43wqw6UYt0cnN6EbUqJHApAF5eNFn0jCCB2XELjSz
+ JKJwuNAweowBdabiBniJ+501WIW+ewEsz1uby5fUQjZuCEsIkuaIluyfUFPb73qrQyAGuusd
+ 7teA4WT+/jUku9g7lX5sVoRCrKQPkd16f6Bzfztyqyjcn43/X5yQI+wlboQ6HuKe/3I3yiOx
+ OgmCHzOawpC9PvhEcKj79RLM3Zz5Ts5AuHpRX70Jz8Be76LwVFLp5Msx3S24ZTU1lBo2uiJ3
+ xSkay2lTpyVWRPx9vgcwzxGguOPJQJwsQeLb7wpoJMPpD3ERoaRii7Q7hvmxklpZjhKYWB3d
+ t6nQ497Ek9loCrp3MIjRCSDN5xEGffiHks9yTeGMUQwO4tX8RE04uOJPkUY7uCFzFqN6/qey
+ X3oFfPgkULMdiHofPAL1OskZSTzGPSfTYRE46NCJw8yoZBQ/oOyWeqaUQbK0wmW/g81wm8p7
+ LKSGEglMpiX07M1AotgvylN5C8fjbouoK+/RAMsXkk8jba6rPfuuXPaDjCyyKn6zSVHETnHW
+ 3AJbgVY50T8STpnxayBQvWbCvu+6NOEjXCbyaOJig+5l0zlGN9XHjdANXC5HnwmyaGRL9YDq
+ Jh2nVXVJDincOdQRdKcJjYLqaOAoWrYWSDi1iZGspHBTDrnOvfMQzzHY
+In-Reply-To: <dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The host can send SET_NTB_INPUT_SIZE at any time; ncm_ep0out_complete()
-only updates ncm->port.fixed_in_len. ncm_wrap_ntb() reads that value
-for every datagram as max_size and uses it both to allocate a new NTB
-(alloc_skb(max_size)) and to decide whether the next datagram still
-fits in the pending one:
+On 27/11/2026 17:21, Bryan O'Donoghue wrote:
+> 
+> Already has RB from Krzysztof so I'm happy to re-up that.
+> 
+> https://lore.kernel.org/r/20260614145113.84243-1-daniel@quora.org
 
-	if (ncm->skb_tx_data
-	    && (ncm->ndp_dgram_count >= TX_MAX_NUM_DPE
-	    || (ncm->skb_tx_data->len +
-	    div + rem + skb->len +
-	    ncm->skb_tx_ndp->len + ndp_align + (2 * dgram_idx_len))
-	    > max_size)) {
+This won't work any more @reg is a required property => real physical 
+address is required, describing iova like this /reserved-memory is verboten.
 
-If the host raises the input size while an NTB is pending, the pending
-skb was allocated for the old, smaller size, but datagrams keep being
-appended against the new limit until skb_put() runs past the end of
-the buffer.
-
-Reproduced (dummy_hcd): the host toggles
-SET_NTB_INPUT_SIZE between 2048 and 16384 while two threads on the
-gadget send 1514-byte frames on usb0:
-
-[   33.988468][ T9607] skbuff: skb_over_panic: text:ffffffff87d15a83 len:4558 put:1514 head:ffff888021a38000 data:ffff888021a38000 tail:0x11ce end:0xec0 dev:usb0
-[   33.989351][ T9607] ------------[ cut here ]------------
-[   33.989358][ T9607] kernel BUG at net/core/skbuff.c:215!
-[   33.989378][ T9607] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-[   33.996242][ T9607] CPU: 1 UID: 0 PID: 9607 Comm: r Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full) 
-[   33.998336][ T9607] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-[   34.000313][ T9607] RIP: 0010:skb_panic+0x157/0x1d0
-[   34.001427][ T9607] Code: b6 04 01 84 c0 74 04 3c 03 7e 21 41 56 8b 4b 70 45 89 e8 48 c7 c7 e0 0f 43 8d 41 57 56 48 89 ee 52 4c 89 e2 e8 8a e5 07 f8 90 <0f> 0b 4c 89 4c 24 10 48 89 54 24 08 48 89 34 24 e8 74 f5 a1 f8 4c
-[   34.005618][ T9607] RSP: 0018:ffffc900045f7510 EFLAGS: 00010086
-[   34.006953][ T9607] RAX: 000000000000008a RBX: ffff88802460d680 RCX: 0000000000000202
-[   34.008624][ T9607] RDX: 0000000000000000 RSI: ffffffff81a10b90 RDI: 0000000000000005
-[   34.010153][ T9607] RBP: ffffffff8d433400 R08: ffffffff81a092f1 R09: 0000000000000000
-[   34.011678][ T9607] R10: ffffc900045f72e7 R11: 0000000000000000 R12: ffffffff87d15a83
-[   34.013211][ T9607] R13: 00000000000005ea R14: ffff8880489a4120 R15: 0000000000000ec0
-[   34.014739][ T9607] FS:  00007f4ab88fe640(0000) GS:ffff8880e9493000(0000) knlGS:0000000000000000
-[   34.016429][ T9607] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[   34.017699][ T9607] CR2: 00007f4ab88fdb98 CR3: 000000004818d000 CR4: 0000000000350ef0
-[   34.019223][ T9607] Call Trace:
-[   34.019869][ T9607]  <TASK>
-[   34.020440][ T9607]  ? ncm_wrap_ntb+0x5d3/0x11a0
-[   34.021374][ T9607]  skb_put+0x174/0x1b0
-[   34.022189][ T9607]  ncm_wrap_ntb+0x5d3/0x11a0
-[   34.023099][ T9607]  eth_start_xmit+0x3ac/0x1390
-[   34.024049][ T9607]  dev_hard_start_xmit+0x17f/0x790
-[   34.024807][ T9607]  sch_direct_xmit+0x1c6/0xe60
-[   34.025503][ T9607]  ? __pfx_sch_direct_xmit+0x10/0x10
-[   34.026276][ T9607]  ? lock_acquire+0x1bf/0x370
-[   34.026961][ T9607]  ? do_raw_spin_lock+0x12b/0x270
-[   34.027703][ T9607]  ? __pfx_do_raw_spin_lock+0x10/0x10
-[   34.028483][ T9607]  __dev_queue_xmit+0x3685/0x41d0
-[   34.029219][ T9607]  ? __pfx___dev_queue_xmit+0x10/0x10
-[   34.029999][ T9607]  ? __might_fault+0xe0/0x190
-[   34.030684][ T9607]  ? _copy_from_iter+0x14b/0x1740
-[   34.031417][ T9607]  ? __pfx__copy_from_iter+0x10/0x10
-[   34.032200][ T9607]  ? __sanitizer_cov_trace_switch+0x54/0x90
-[   34.033070][ T9607]  ? packet_parse_headers+0x278/0x840
-[   34.033857][ T9607]  ? __pfx_packet_parse_headers+0x10/0x10
-[   34.034689][ T9607]  packet_xmit+0x24f/0x370
-[   34.035341][ T9607]  packet_sendmsg+0x3059/0x4d10
-[   34.036058][ T9607]  ? aa_sk_perm+0x367/0xb90
-[   34.036732][ T9607]  ? __sanitizer_cov_trace_switch+0x54/0x90
-[   34.037587][ T9607]  ? __pfx_aa_sk_perm+0x10/0x10
-[   34.038301][ T9607]  ? tomoyo_socket_sendmsg_permission+0x13b/0x3a0
-[   34.039199][ T9607]  ? __pfx_packet_sendmsg+0x10/0x10
-[   34.039711][ T9607]  ? aa_sock_msg_perm+0x122/0x200
-[   34.040202][ T9607]  ? apparmor_socket_sendmsg+0x161/0x280
-[   34.040753][ T9607]  ? __pfx_packet_sendmsg+0x10/0x10
-[   34.041258][ T9607]  __sys_sendto+0x4cf/0x520
-[   34.041705][ T9607]  ? __pfx___sys_sendto+0x10/0x10
-[   34.042197][ T9607]  ? __fput+0x67c/0xb50
-[   34.042607][ T9607]  ? fput_close_sync+0x114/0x210
-[   34.043096][ T9607]  ? __pfx_fput_close_sync+0x10/0x10
-[   34.043610][ T9607]  ? dnotify_flush+0x79/0x4c0
-[   34.044074][ T9607]  __x64_sys_sendto+0xe0/0x1c0
-[   34.044539][ T9607]  ? lockdep_hardirqs_on+0x7d/0x110
-[   34.045051][ T9607]  do_syscall_64+0x132/0x7c0
-[   34.045511][ T9607]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-[   34.046087][ T9607] RIP: 0033:0x450bf6
-[   34.046468][ T9607] Code: 9c 02 00 44 8b 4c 24 2c 4c 8b 44 24 20 41 89 c4 44 8b 54 24 28 48 8b 54 24 18 b8 2c 00 00 00 48 8b 74 24 10 8b 7c 24 08 0f 05 <48> 3d 00 f0 ff ff 77 3a 44 89 e7 48 89 44 24 08 e8 75 9c 02 00 48
-[   34.048328][ T9607] RSP: 002b:00007f4ab88fdb60 EFLAGS: 00000293 ORIG_RAX: 000000000000002c
-[   34.049130][ T9607] RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 0000000000450bf6
-[   34.049900][ T9607] RDX: 00000000000005ea RSI: 00007f4ab88fdbc0 RDI: 0000000000000004
-[   34.050656][ T9607] RBP: 00007f4ab88fdba0 R08: 00007f4ab88fdba0 R09: 0000000000000014
-[   34.051420][ T9607] R10: 0000000000000000 R11: 0000000000000293 R12: 0000000000000000
-[   34.052180][ T9607] R13: 0000000000000010 R14: 0000000000416740 R15: 00007f4ab80fe000
-[   34.052942][ T9607]  </TASK>
-[   34.053236][ T9607] Modules linked in:
-[   34.053612][ T9607] ---[ end trace 0000000000000000 ]---
-
-Send the pending NTB first when the datagram, its NDP entry and padding
-do not fit in the tailroom left in the pending skb.
-
-Fixes: 6d3865f9d41f ("usb: gadget: NCM: Add transmit multi-frame.")
-Cc: stable@vger.kernel.org
-Assisted-by: ZCode:GLM-5.4
-Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
 ---
- drivers/usb/gadget/function/f_ncm.c |   21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/usb/gadget/function/f_ncm.c b/drivers/usb/gadget/function/f_ncm.c
---- a/drivers/usb/gadget/function/f_ncm.c
-+++ b/drivers/usb/gadget/function/f_ncm.c
-@@ -1039,15 +1039,18 @@ static struct sk_buff *ncm_wrap_ntb(stru
- 		 * ready for new data.
- 		 * NOTE: Assume maximum align for speed of calculation.
- 		 */
--		if (ncm->skb_tx_data
--		    && (ncm->ndp_dgram_count >= TX_MAX_NUM_DPE
--		    || (ncm->skb_tx_data->len +
--		    div + rem + skb->len +
--		    ncm->skb_tx_ndp->len + ndp_align + (2 * dgram_idx_len))
--		    > max_size)) {
--			skb2 = package_for_tx(ncm);
--			if (!skb2)
--				goto err;
-+		if (ncm->skb_tx_data) {
-+			int needed = div + rem + skb->len +
-+				     ncm->skb_tx_ndp->len + ndp_align +
-+				     (2 * dgram_idx_len);
-+
-+			if (ncm->ndp_dgram_count >= TX_MAX_NUM_DPE ||
-+			    ncm->skb_tx_data->len + needed > max_size ||
-+			    skb_tailroom(ncm->skb_tx_data) < needed) {
-+				skb2 = package_for_tx(ncm);
-+				if (!skb2)
-+					goto err;
-+			}
- 		}
- 
- 		if (!ncm->skb_tx_data) {
+bod
