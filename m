@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795978834;
-	b=cB1etqcRODY6VxUzar8B/Ru1KZSzrQRRY/3KzvdRtOH4sQ7IYpBctVlaAo3/la+2qHb+
-	 QsOA3uk5z4cxaRrF0Hs6PGoyDoAu4s6aLIlJKssrxP1oDrz/6q6SH2lQnPrpVVF5AqyHy
-	 Fljzm5x6CXzK0QFqv9dnZNMFJhKsilDiABvsxuLWhyZnLhuIloBoYIulvWKBeuaRIcAMg
-	 4VQUJBHDcESVi4RYxkKAXr2aj+Ds+32l6Y0IlG7+oOJJSJH2AKXPGhI46e478/jc0jZ4B
-	 1QXWUQeAEwGDlrsdqvklhHjjdk1/Iy3JqF+iXPeNAyDoT4A+br5p0JSlsHQJxu0Otdw==
+	t=1795978835;
+	b=Yvo0d7trcciBeJwtN+4kqf7aD6iAT6kjoVsggw4pzduJMJVLHkC792ib/g76gn71kjq9
+	 2SIsUp3OqCL3Ul4gHP0Fjo4dwuIv7jwUDNJjEiMIfcC2XHJcZQiWfhJJGK90ULcH5DC93
+	 eCARIthFI7yNAPeQIJqtseAGE9KIMEfpTV7qwLDWA77nSCe8MFrgXwGFxpVxjuGuoWxmG
+	 arXzW0FC1Artf/im55oEcbmOOU5MfiPoOz+ozrd283vqIfAj20aiiXIcBN0t1Ww+XbR0g
+	 Mpnc6zkZLf7RMK2pHd70uWovLNHufqKZc8azfnV/bgprltOyiDOmsJubh4r6dA2hc4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795978834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795978835;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HtB+tFiNtE7q7YcO+qMtsr/rWWR8lpMumxcAJbVxkuA=;
-	b=dVp0Kc2p8rrs0KTAsV+OG4xLnVVNd0VzD5fy4hvToDi8SGPeK9gGaBol/fmirCJ18L1U
-	 HBkrOMtB/KN1tZ/EoaL4UyvwsBbEdZimI3wAuGNPoMSWbnr8WJhIJJY5sVxcqBInXApjb
-	 Z6O19ha3ruB7Nk/0Qg9Beny4EKVLHgnMiLdUa7NHYyl7JZy7e2n6lAbI0BjQpLKGH55z7
-	 onQYvHkT8MD/VXl1a6KPmRA5kmNqijv+IqCbLic1UwHxbOtI9+xMbchrZOzSQDaP6f54s
-	 gtTAxMMsmG5aJVtpy65zqrGtMunmVZD7dp8VAj9GZ35Mvmxbnec+IIvpBqCrA+mWv7A==
+	bh=E5/GS1XNCPEwQQgk1Wdd8QlMTiywRXVpRRc9WjrdoGs=;
+	b=nGb+c5Bu1twhIEfDYftD4zXER8+9vbskO2RdDzYY4//b38OBHlpAEfFgJbQXFax5GklE
+	 l1YBatOzvbVmljRh7EZiF4U/7CwtFSidVMcvJox7oG6Q2SYWOz1Retbg2z7lgWJn7EAwX
+	 tJW8crk0urL34NciQewBo9DNFQVZVUuYZVlftRtEJvoaGquAk/ltcNfUHABKQ4szd7I0f
+	 5xCx772kSoqT2FYpqbyLB4zWcqII0ySZ3viW5M83LBnmTVj76Vze55gBjT0cslKbIOVTB
+	 6a74wi4VQltcvXzqPcSsAzoS7JtnpLfqnie1YV0nAIahs7UMfwBOxo9++jmV97vRHJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Elt2kXGc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4Nw9Roh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C868606A32F
-	for <stable@vger.kernel.org>; Sun, 29 Nov 2026 19:00:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE96C606A323;
+	Sun, 29 Nov 2026 19:00:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Elt2kXGc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B118C1F00899;
-	Sun, 29 Nov 2026 19:00:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l4Nw9Roh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 391E21F00898;
+	Sun, 29 Nov 2026 19:00:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978833;
-	bh=HtB+tFiNtE7q7YcO+qMtsr/rWWR8lpMumxcAJbVxkuA=;
+	s=k20260515; t=1795978835;
+	bh=E5/GS1XNCPEwQQgk1Wdd8QlMTiywRXVpRRc9WjrdoGs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Elt2kXGcqCGBm3ZXuHZu/TzadnSEoRczClgQ6YQ8mSfICd/RlLyZHuiGhto4Igcfx
-	 fO0cobmgHbiep3jdOh0UqjdzoybrHA5kHcort4NGMG0/R+pyF6dohVHiMrsZyquxfk
-	 XyZa9Ref2hmYwV1DBbvrE3PBcVB70b/rPefXcfrmJSOgEwp7X1Ku26bg94TSJmvz3F
-	 S4Y/v+7hD8BvMemlYUm/+WXQn11Eorvzf01nXBzksfGR0u5l2uI0pQd4I9VPc3NIrR
-	 WfM4VQ8elIYpSiwAhorevSBXQs8+kLKkCXxyizyJuA+9zbE1vExXQtrngDKcaOp1pj
-	 O5NwY8/ng3cjw==
+	b=l4Nw9RohRf+Wa5vH97ACfwW6qe7FuFmQ6bgWl1pzbs3+4i5mfMkZxRQE+JMw7X1Mo
+	 3jkEWFwWDH34CRVk94koMH0Wi/vqhUEhR+tsfZ8CZs/VN0OlXXZVP9ytuXNRS2EggW
+	 C425VEHt81pIuIbHT4zB7KYQU98/ulsQlydAK0RWwWjKdk5HwwLQd91NWgQP+OGhPn
+	 fLyRdubeqb1zBI6mKQyCoZ9NpHzNWb+GGZOWtuGrJpTgUU1fjs5O/N1Y77ePHIujTh
+	 X75l8CJ/wl8czFjyD/RuE9A6mcET9v9VLADpajA+lWyg75DG6TBJ3S5atdoJTsLBVd
+	 yNgYnQmZHcGnQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Hannes Reinecke <hare@kernel.org>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
-	Jens Axboe <axboe@fb.com>,
-	linux-nvme@lists.infradead.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.1.y] nvme-tcp: sanitize request list handling
-Date: Sun, 29 Nov 2026 13:59:50 -0500
-Message-ID: <2026-11-28-1-daily-reply-0023@kernel.org>
+	luiz.von.dentz@intel.com,
+	eadavis@qq.com,
+	marcel@holtmann.org,
+	linux-bluetooth@vger.kernel.org,
+	syzbot+10bd8fe6741eedd2be2e@syzkaller.appspotmail.com,
+	Dan Carpenter <dan.carpenter@linaro.org>,
+	Dominique Martinet <dominique.martinet@atmark-techno.com>,
+	Salvatore Bonaccorso <carnil@debian.org>,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH 6.1] Bluetooth: L2CAP: Fix corrupted list in hci_chan_del
+Date: Sun, 29 Nov 2026 13:59:51 -0500
+Message-ID: <2026-11-28-1-daily-reply-0024@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261128-nvme-r2t-61-v1-1-2c1875964e5c@certik.com>
-References: <20261128-nvme-r2t-61-v1-1-2c1875964e5c@certik.com>
+In-Reply-To: <20261127080307.3214776-1-dominique.martinet@atmark-techno.com>
+References: <20261127080307.3214776-1-dominique.martinet@atmark-techno.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,13 +68,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [ adapted to 6.1.y: open-code absent llist node helpers ]
+> This fixes the following trace by reworking the locking of l2cap_conn
+> so instead of only locking when changing the chan_l list this promotes
+> chan_lock to a general lock of l2cap_conn so whenever it is being held
+> it would prevents the likes of l2cap_conn_del to run:
 
-Could you send the 6.6-style backport instead: d6b3358a2813 ("llist: add
-interface to check if a node is on a list.") as a prerequisite, then
-0bf04c874fcb ("nvme-tcp: sanitize request list handling") unmodified,
-so that 6.1 matches 6.6? This one open-codes init_llist_node() and
-llist_on_list().
+Thanks, but this is superseded by the copy already queued for 6.1:
+ab4eedb790ca ("Bluetooth: L2CAP: Fix corrupted list in hci_chan_del")
+together with its follow-ups 752a6c9596dd ("Bluetooth: L2CAP: Fix
+use-after-free in l2cap_unregister_user") and 115e6a21c88a ("Bluetooth:
+L2CAP: hold l2cap_conn::lock in l2cap_connect_cfm()"). It will be in
+the next 6.1 release.
 
 -- 
 Thanks,
