@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796023046;
-	b=QRg+pnMjGdFY9YJ6nhXuWHeOfsnGU6Q4ww81XfUJDveTQr96thtKhy9b1I2ZHEAnoVWe
-	 CrYiSJ+d9e5Z3VYfqY59x7jhJLEZykq0W5dm9mD9QyvIJ20IvxTdYebEG82JDGKptMaHK
-	 afOELJym6cGUkM0Etf1y34VV3B5AE6LcMsOhbj423HhlBCDvUm9RbM5IXZi8L1rZ7w2hu
-	 FeiT0Az2UyDHJzlYxIXj+zW6S4Md0DLSYXK6OLwmQBmGaJvOFBhuw4POTP4K+ON55BIyM
-	 zAf79RgCf0HVWK+utB0rSVZayJ/gQlI3aDiVoCZhJt96/Js9iLdg3YwD/nVNjtKqARA==
+	t=1796023051;
+	b=YOIuBRD8qwh7yc5psZzlIMkPSqWiGZxRPoEGOXee9Bj4qdr63A9vetcr3ppXBSunY2f2
+	 BTids/U3KWROIER3chbY3xfW4YTjodUQjYh5DSVnxPqrTgmVoIP204odYz32j1CGdLJyu
+	 FauBvxxX5cqEb8cWttDgd909V228bvPLSmJq1ncVvmlv9CSTApr6A6aUTcGMlppWrpUGv
+	 UcAV6IovH39qN4oN4N3cMWUQid5F5WCAMuF2K23TmpXv487FtC2HBw2VXH6LG9XD0+RDg
+	 gyQsiVu6MYpqA+SI1dPlQfBYwhNAsitG5aKjNddw3WmmVMKBT+OvIMJhq2F3D+7acrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796023046;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ei3dcMU36wRdLKz2wmpuEdNRSEdJofJIuAR6QjUsSnc=;
-	b=Mk5Aufc4tYSWfE3CcI3vTNCSI3v+Ev0DWi2CKBYy0JFpQ6EoavBA/McWCiLoMBwwkc7Z
-	 5elDFQ6/l74yKUoE/VtFbU8mqFbhojCra9yMX/Ndg0n0RapotFrKkCR1qQxg6M6ripN6X
-	 NfYlP1VCfBkSWB6K91h0jkO6PpLCi7FCUB5zmTBoBxWwB+YGmkZOLD7HWVdZApM9OmN7J
-	 AyEtfoMOY1Iyx1Qgz0SkARafYli7i1TNzilthc5W/tHYOs6RCH56CwUfB0iP33wcaw1Jk
-	 2Pe2Q7PAhC9gvpYSXZSTEpKCOSocWxtPW8vqtvDOYemjsiCcrAPSf05bj2fhTvAFp2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796023051;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=YN49Xb+Tv7VRdVbxdHXtANxAJLSy8m0ui86HnDgP58k=;
+	b=r3N/XAvwgwMyKMQkahdU7r6ltBr8kVIL1SL6SlHWptCgcz3lVR/xCdlxjtsgoYWxi+L9
+	 dCriIxtx2GXqyyDcKdz2+Yt86+WRNSBmw2LYzH4WlR4LFFp/8reyVcTkQIVV+sAgnj6Gf
+	 8BoX0PH4Ydxdoiop40rooiypcXuyVVnKq/AmBxQdJSeR8CqBsbCeoC4UzVUwUNGeyiuh4
+	 hYct5RywETUG3IWuW42pHk65egO93ByBLfxD9coXfOH27ccR97j3+7k8hXZJb23GQKuSb
+	 fjFFti06zdusUvRTnKG8qDN3hy2s+YdJzSaniuQOWefvS/nXzm/fPhKd7FxeZgzZSqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PvJDihzZ;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jopB+9G6;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44394606A31C;
-	Mon, 30 Nov 2026 07:17:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44394606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C9AD606A339;
+	Mon, 30 Nov 2026 07:17:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C9AD606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PvJDihzZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796023046; x=1827559046;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=ei3dcMU36wRdLKz2wmpuEdNRSEdJofJIuAR6QjUsSnc=;
-  b=PvJDihzZ15tvUYciLDjBchzEaeUlsPteQrR7WImRKZwm27F/QJIHQ3fO
-   3UFFl3lpavy1Rwr4RoJ3WamYX1lqk7kg9zk5NVnyyCyyzsabd3/V29Pbd
-   zCnpP/vJhnuJM6c5idJlT+tSDqlbIRkC6VpA1+BMzg9h0QIxeMDm+xHpo
-   9lcbXPMYg3keW+hWxZFuaAhW+M815/c+wOeQbldI1wVOpPnG/xvSsrWK/
-   8LvA+gm+Bmt1RifX5hypcHnl7u4ePFbEl2oSqF7x43o3cP21YMu7FpZL6
-   1qK7NS+yFRfetM/aEtyGMoQmmEBINNR7op0kU4yS3yKRIs6R5OzOe1jAI
-   Q==;
-X-CSE-ConnectionGUID: ycuh6RYYSdGicGa1WNc+LQ==
-X-CSE-MsgGUID: jHBT7i6FSW6Ln+cYcdU8dw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4804111"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4804111"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:17:25 -0800
-X-CSE-ConnectionGUID: lrC/jRCuQni+ougLBGGxsw==
-X-CSE-MsgGUID: AodnPVq2Tj2xbAoZtwTCVQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12726767"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO pujfalus-desk.intel.com) ([10.245.244.50])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 23:17:25 -0800
-From: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
-To: stable@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	kai.vehmanen@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	broonie@kernel.org
-Subject: [PATCH stable 6.18.y backport v2] ASoC: SOF: Intel: lnl: Enable offload for UAOL link
-Date: Mon, 30 Nov 2026 09:18:08 +0200
-Message-ID: <20261130071808.405-1-peter.ujfalusi@linux.intel.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jopB+9G6
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796023040; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=YN49Xb+Tv7VRdVbxdHXtANxAJLSy8m0ui86HnDgP58k=;
+	b=jopB+9G6tET1WKAUU/2wnR8P+9Q3RWC2Sy6nLWVgT8y9GcIvPHVsrpNerv/OYFj86wtz8ih0Wsne5ioJFRJDT1+fMRXy5bhs+FzHuPQdqS7hcK3lkQISmOehcbcGmPaO3g++5JAFZkowG7RZvmWA1CWoQMzktz3hOkBENoxDMaE=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=26;SR=0;TI=SMTPD_---0XFgxsJQ_1796023036;
+Received: from 30.74.144.138(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XFgxsJQ_1796023036 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 30 Nov 2026 15:17:18 +0800
+Message-ID: <fa878fad-3936-46e0-8dc6-65be23d8dae7@linux.alibaba.com>
+Date: Mon, 30 Nov 2026 15:17:16 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,103 +53,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/3] mm/khugepaged: allocate page tables with NOFS in
+ set_huge_pmd()
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+ David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Zach O'Keefe
+ <zokeefe@google.com>, Hugh Dickins <hughd@google.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+ Dev Jain <dev.jain@arm.com>
+Cc: "Liam R. Howlett" <liam@infradead.org>, Nico Pache
+ <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org, Matthew Wilcox <willy@infradead.org>,
+ Jan Kara <jack@suse.cz>, Johannes Weiner <hannes@cmpxchg.org>,
+ Rik van Riel <riel@surriel.com>, Song Liu <songliubraving@fb.com>,
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+References: <20261127091344.113688-1-azpijr@gmail.com>
+ <20261127091344.113688-3-azpijr@gmail.com>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261127091344.113688-3-azpijr@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-commit fdfbd9ff86a145f09978ab49305ed7acfad66a1d upstream.
 
-The handling of UAOL (USB Audio Offload Link) is similar to SSP and DMIC,
-it is handled by the DSP firmware.
-Set the offload enable for it similar to SSP and DMIC.
 
-Cc: <stable@vger.kernel.org> # 6.18.x
-Signed-off-by: Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
-Reviewed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
-Reviewed-by: Kai Vehmanen <kai.vehmanen@linux.intel.com>
-Link: https://patch.msgid.link/20260520150639.25301-3-peter.ujfalusi@linux.intel.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ Peter: Adjusted to the int returning hdac_bus_eml_enable_offload() as
-  commit 978152b2cab5 ("ASoC: SOF: Intel: hda-mlink/lnl: Convert offload
-  enable functions to void") is not backported. The helper is renamed from
-  hdac_bus_offload_dmic_ssp() to hdac_bus_set_dsp_offload() to match
-  upstream, since it now also handles UAOL.
-  Firmware built with UAOL support reads the UAOL registers and crashes if
-  the host has not granted the DSP access to them. ]
----
-Hi,
+On 11/27/26 5:12 PM, Jose A. Perez de Azpillaga wrote:
+> try_collapse_pte_mapped_thp() calls set_huge_pmd() with the folio
+> locked. When there is no PMD table, set_huge_pmd() allocates the
+> missing p4d/pud/pmd tables there.
+> 
+> Allocating with __GFP_FS while holding a folio lock can deadlock in
+> reclaim. For example, memcg reclaim on cgroup v1 waits for writeback
+> that may be waiting for the folio lock we hold.
+> 
+> Allocate these page tables in a NOFS scope.
+> 
+> Fixes: f8a01513f574 ("mm/khugepaged: do not fail collapse_pte_mapped_thp() on SCAN_PMD_NULL")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+> ---
 
-changes since v1:
-- ignore the return value of hdac_bus_eml_enable_offload() for UAOL
-
-Regards,
-Peter
-
- sound/soc/sof/intel/lnl.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
-
-diff --git a/sound/soc/sof/intel/lnl.c b/sound/soc/sof/intel/lnl.c
-index 2f3222040f98..270805854790 100644
---- a/sound/soc/sof/intel/lnl.c
-+++ b/sound/soc/sof/intel/lnl.c
-@@ -20,8 +20,8 @@
- #include "lnl.h"
- #include <sound/hda-mlink.h>
- 
--/* this helps allows the DSP to setup DMIC/SSP */
--static int hdac_bus_offload_dmic_ssp(struct hdac_bus *bus, bool enable)
-+/* Configure DSP offload for DMIC/SSP/UAOL */
-+static int hdac_bus_set_dsp_offload(struct hdac_bus *bus, bool enable)
- {
- 	int ret;
- 
-@@ -35,6 +35,9 @@ static int hdac_bus_offload_dmic_ssp(struct hdac_bus *bus, bool enable)
- 	if (ret < 0)
- 		return ret;
- 
-+	hdac_bus_eml_enable_offload(bus, true,
-+				    AZX_REG_ML_LEPTR_ID_INTEL_UAOL, enable);
-+
- 	return 0;
- }
- 
-@@ -46,17 +49,17 @@ static int lnl_hda_dsp_probe(struct snd_sof_dev *sdev)
- 	if (ret < 0)
- 		return ret;
- 
--	return hdac_bus_offload_dmic_ssp(sof_to_bus(sdev), true);
-+	return hdac_bus_set_dsp_offload(sof_to_bus(sdev), true);
- }
- 
- static void lnl_hda_dsp_remove(struct snd_sof_dev *sdev)
- {
- 	int ret;
- 
--	ret = hdac_bus_offload_dmic_ssp(sof_to_bus(sdev), false);
-+	ret = hdac_bus_set_dsp_offload(sof_to_bus(sdev), false);
- 	if (ret < 0)
- 		dev_warn(sdev->dev,
--			 "Failed to disable offload for DMIC/SSP: %d\n", ret);
-+			 "Failed to disable offload for DMIC/SSP/UAOL: %d\n", ret);
- 
- 	hda_dsp_remove(sdev);
- }
-@@ -69,7 +72,7 @@ static int lnl_hda_dsp_resume(struct snd_sof_dev *sdev)
- 	if (ret < 0)
- 		return ret;
- 
--	return hdac_bus_offload_dmic_ssp(sof_to_bus(sdev), true);
-+	return hdac_bus_set_dsp_offload(sof_to_bus(sdev), true);
- }
- 
- static int lnl_hda_dsp_runtime_resume(struct snd_sof_dev *sdev)
-@@ -80,7 +83,7 @@ static int lnl_hda_dsp_runtime_resume(struct snd_sof_dev *sdev)
- 	if (ret < 0)
- 		return ret;
- 
--	return hdac_bus_offload_dmic_ssp(sof_to_bus(sdev), true);
-+	return hdac_bus_set_dsp_offload(sof_to_bus(sdev), true);
- }
- 
- static int lnl_dsp_post_fw_run(struct snd_sof_dev *sdev)
--- 
-2.56.1
-
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
