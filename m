@@ -1,124 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048742;
-	b=m0w66EUfGaSUuIHHlpVWn/YFBPFQOPb3pE63GXJYU1DDZfCdW1GM6j3R4JhO0uoZgpkE
-	 xybKlROwnHeH/VRHt7X8+Xc1NVW6k+2nts0OhOwnVUJH44GjNYT89otd+DiBFvDXS2xdN
-	 PRlOpKyukfGWEl1cYa1iRW46cBLQiX6iB9fx7aVHeBtjr4NVkZm7DJlLLj8jep5JzX9iH
-	 VbNW8JEFEZtMVOQUxbl9G2ETK9lx+ziUmfTdX0wT2E/4OTwXB39hjV8bIOh+yDzbx7lao
-	 AUee0sk2yGJPg6lrXK6w+OdaBs7iESUxJnGQG3siLZMQIicQFagw+UNrVSB0ENt+/6Q==
+	t=1796048810;
+	b=f7tXziAm7Fyu86hqZLmZhkRYJgQ7Y6DafaJN71URWirIoEJ/ZhKYutf0aqKTNHMGEuuG
+	 Q7crpgZ7VqIlksN7ztcMqDbTvTDAkIg55psx11SWjYNKH+X90iWpQsBmKgtb2ez5DdwpO
+	 GBkYvwZmi52RTDry0YtSZj2cPpjivekNvLEHIFIPIOvHSfwywpIcX4RNH/o1bZNtJgGkA
+	 1K3otdPl2o5oDIWxAQmpPvcV/OyCYbg7mEBDVWVI1uzhCq0aOB3eCKRoA0SgUCG1tLX91
+	 aXw+Z8zLJT669ukNncrvfM8R4qn9sPSScZWfIcfVedJNeph9bneBVJx8+5rKcjy2fng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048742;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KrZf9GRZmwp570DiRDKnN4DzQosDGKLC6zkZw7L+484=;
-	b=n993PUAmXrRR78mnYtZeeYhWblh8E5hStaq8OUtPaIxPe4acksXYtc6SsNiSaqnlxLoI
-	 dKGlSoKHyUf1Sx/wcYu7XjMavOyyH5PKXk7da/EcuC+lyojOTHQKfrrpQ34e7vyvb3UDn
-	 amwT12C+B5sGibsdunwAvHN9w+GTx9Xgxbws/cbcF03J5FUUUbHDYjbL8J5WYqbBRx4QL
-	 +HFlzdK/sONb8VWjryNGsMKjc+ErAsRt9i55cmQVj8IM7d6BDd80GItPSJLtILT2jp/uC
-	 DG0lMotOxOeP8lbeE2COp/GPw8EkDlPwQSv1YAu5MS9BMcJ6pxrZbkOhZdgYfGJYaRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048810;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=MSOkVIxpqN+IRkCZhGevdavnMHym/8d9fEE4PpZBa64=;
+	b=Ix/AhQPCTd/xHy2wQrkD1zHjm9qmx2fsMJfLMne776fzfBX1vxXfOGIDbSACo6Jjl3g9
+	 yH/6oGG92KQ2TbQ/uv166LLYTIwrN5qc0SOyqKgAK4NNgBxuLzfHQmPJMqlNmL2jqbQ+/
+	 bDtfMd3leHvZxL6EFhao39N3n2ftd9n2i+VBGsm4aHWDXEJKOx+bzKitLyerb70DYPbzv
+	 7cLxXyKVL57kWZPhubHls8HhIQihpEe3fieHGLrKWnxve0uqIfUxkJzh5sHBGtKgXKYIn
+	 db7Qoo9bvOqUsYEqnrUFObQXJSqgXYrDLY4E/TCNcFvySFkGShtqbRtHSOH0120vL2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e3P2DTaH;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=S7KHEBEB;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Suyn8M4x;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C3D3606A32C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:25:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C3D3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D166606A33B;
+	Mon, 30 Nov 2026 14:26:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=e3P2DTaH;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=S7KHEBEB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796048741;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KrZf9GRZmwp570DiRDKnN4DzQosDGKLC6zkZw7L+484=;
-	b=e3P2DTaHu5z93RwJasOJhHj5REgtqHrmCeSpogWFu7fAY6XoUtqeARG2kS0QnfO8Bnn06H
-	qD7xEIY+lr+5vI/wonR7RiNop9ccDN4DVQ3lvrghDDx8pQbkktCyQ6O05tQDqlDdHeYWpT
-	ss3SsyZHu7s/feGE1hcVium1aFkpd/k=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-220-odZyd9X9MdmVCGRlGr36lw-1; Mon, 30 Nov 2026 14:25:39 +0000
-X-MC-Unique: odZyd9X9MdmVCGRlGr36lw-1
-X-Mimecast-MFC-AGG-ID: odZyd9X9MdmVCGRlGr36lw_1796048738
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bbb2a62535so21414085e9.2
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 06:25:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796048738; x=1796653538; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KrZf9GRZmwp570DiRDKnN4DzQosDGKLC6zkZw7L+484=;
-        b=S7KHEBEB+BHb4Xo2ru49QO79JFGocgQCNiw3qVg1zRLXEBQyUNlmEAiPrn1Aq88w41
-         JcFpbP5Rs3mI/fjj0mCt/Eg13AzCmmgD67EGnFlWO+ZgdswPh/Y6Dab1u0zWd+gFizmk
-         N02ljdEBcuUkHH3NlwOCvCGanZAKkoNbwb3PMYQ1cK80W4dre+F+j3TNRqbebcp2Xq3l
-         UB5uJ/Bm0zhd60Yxaf5rNWcZE1Gzii3kn+EYAzPJdZu8NE+V/NWLcHv9dcZFpNXOucPE
-         TcnKlJsHzTunIg/ER6o+FvloaqMVNhaJw/xwPdxt0VChYzTaenbaju7SycN/2U+4LCTL
-         uNPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796048738; x=1796653538;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KrZf9GRZmwp570DiRDKnN4DzQosDGKLC6zkZw7L+484=;
-        b=riWVNJmQfYm8OR3m0u6QrL66Ps1Yfx1YgS56i6ZKAVly4fFkulZGuJVYXmcbI01FBR
-         EUZ9Q1YX2Sy0YPpC5t1lmM3OfTfwVLKFlk4EvcocKuN8uuWKz8Z3PxjgenAw2l30ncBI
-         mgwngc1AAU973wVPuE+PQ3aWN0ym8ph6mO1k70zoGrSfxM8Em1gHx0TPIZeurutArm8w
-         /jBnAkw6lzb6pYU0uh3sDwiluFbmnZ8814kTaX7LoKxcbPV+QFBj60mMWx+WgB3+uwGs
-         S+PK4yhewNa+4WQ95vSzrbaiGaV+46z5OYKD0HVxCBCdkxvv5rQ9I5OQcHiU44XIKjfi
-         GR0A==
-X-Forwarded-Encrypted: i=1; AL+hErEdBoTCS12q6NXaKXkB1i8JTAonaKp+Sz9mQNqWIY6zRsoDMLi+ZDGsmmwUT5qf/hBczEnUxxM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8a894dNrfGMPz9sU15P2yrepPuJMS4YXEV4sa9aIs6aoE7QOOf
-	0r+gCX+JQL09JXPJISh2AbB+cu8g/VGjz5uboJA4N64Rk/+6hK+Y35+m+suqtAMUOuaRwhvw6Ot
-	wNgU1e0Ady7N5e4kQ8hxejMBXyt7+dhPZyntcssS9nK4GJ8ceNd+MqdW/Pw==
-X-Gm-Gg: AZFdTZekwklnTJ09G1sGC36CpB+cKh2QsJylsJDn73dmCm8gpZCyE0qxjiuPVXmGr/y
-	R/5qiSPgnsg7uTwMMhFoqoPGoqb6zkS/9vL09+OohGlrRV4LpDr9AyOg42SL37gXqko/MPMM8UK
-	QaSnpx1VVOymDcfFgutkQNPj/oVk0VmqZdwSomrJvxjkdqYTXpxq6TDtPyrvHKc/pkMIjs7VE1U
-	AE2fpMYEIfLdmNAB4X/YupGecjGPD+E1WWKv98/2gr6YpZzCE3ynns+OeieRueg/AXdFLyuiuXq
-	ilQpFpXEXysSdcGmZQE5Bp5cfl8vbI/BZw4V7sHh+v4qmcj5Et4qbed4Q62GAnEYqCXY7pQdzL/
-	NcOD+n2IZHMf6Dv/tiKkUJP5ntjTF2cO9fll/IK+T97wKOczX5ktogvJP2HwpBWzyiX2yrtNM+7
-	mlH11C
-X-Received: by 2002:a05:600c:3547:b0:4a2:a6e:80f5 with SMTP id 5b1f17b1804b1-4bb888098bfmr685936385e9.11.1796048737992;
-        Mon, 30 Nov 2026 06:25:37 -0800 (PST)
-X-Received: by 2002:a05:600c:3547:b0:4a2:a6e:80f5 with SMTP id 5b1f17b1804b1-4bb888098bfmr685935685e9.11.1796048737478;
-        Mon, 30 Nov 2026 06:25:37 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm867667115e9.12.2026.11.30.06.25.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:25:36 -0800 (PST)
-Date: Mon, 30 Nov 2026 15:25:34 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH v12 23/43] sched/deadline: Hold a reference on the
- deadline donor of a boosted task
-Message-ID: <aw2HXlwi46s8dGIZ@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
- <fc9257df5e5f4a17ad017384f78ae7965f72baed.1795771148.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Suyn8M4x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74A611F00935;
+	Mon, 30 Nov 2026 14:26:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796048809;
+	bh=MSOkVIxpqN+IRkCZhGevdavnMHym/8d9fEE4PpZBa64=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=Suyn8M4x8mlxWuVijo8W5VCkQLlFSjQ7NHsdrMLRlhCQUkwiHuQVTvQvqbJigte6F
+	 kZvFJ2jXL83T5bv6Stot0hZ3tRc2dmGepJvpcLtyNj9scF+Co46LICZoUcURrGro/0
+	 goWAG3A/uJxYyjkV+olmRNVxka4G35mor0dKHWmJmy0FMZHO/g5H8DeqWvBDItPW62
+	 DD3dYMUMUVMr9Um+u79w+hIPQzShLrO9NP1NmDJgw67n2jmti1e/Q5lsSyP8Th5n7Y
+	 7bRpfb90U96YgUaaYWBx+byJhf1BccxUOKADXKNuXpYYfBQkME3FxNmLiqWkhx/teF
+	 VjDWaRub6wEdg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 97E66F4006A;
+	Mon, 30 Nov 2026 09:26:48 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Mon, 30 Nov 2026 09:26:48 -0500
+X-ME-Sender: <xms:qIcNa39l3hMFNwXC8Dg8CPiFKMtfM1B4XDW4miMbL2wpbfARkC786g>
+    <xme:qIcNa-gkhNNrU3-9AMG_pr9Ic7cO1lfO-IsoDmJzmH0ewmuJLugMKGHMCptFGqRf-
+    jrDl-lizgU0BeF01YhhSt6ut0PoC6HXVo2a4qSFczZDcO6Jb2Lk-TQ>
+X-ME-Proxy-Cause: dmFkZTGxT7kkqYthLkLkqCOlN8nGgseUKUVIRunAzneeDtHavffvYvcpHfX+Af9HOjfA0G
+    BC9u9UJxfIesG14fholFCQ2tN2aqu8wfIRqPspXkJTCbaydDM0uRNknm+GeUMhqzZ7K5C7
+    +oSRkEHJ/B7aR+LmE8NYIZU2H2PMGi+HrhKh9M9Ll2zUMKPcsBYC4sL6yAqiUMXRf+ybBc
+    A8DwPXDU/w3yhXKL8OL8xEDM8bdI5io84LEr01KgaBHDyOrnK239NQH4lcPy45qiiG2C0m
+    drqc/vY/LH1mx8/MnyG0RWCN0vltuzIb28svo5deqmZny9muARAPFzDpk93apcnmPJ27dh
+    ywdrIIyCO+BfRMKyr2H+ceOn85jr0MEdrM7qL4G5PXpV/oWfDs3TeaOM9eTOlcezaArFB+
+    TKPVwprCP6QUZUkbLfgS9JwtXzFEmnusKR5PNBv9AOuxgHXBVfob4f8MWE4ljaqCNZkWgY
+    LJpHSalK98lak0hCWihZ+HJi8Rwghrdjr/hVYIvPC+RQ32nrUFvez5dwhAkvq0lg2T23Wj
+    c5kwL+cXDuLFJLPUdv7OEXkUdjmeI3Gv1ZK4YOYXoOhvIr2KxL8wjgdZk4Alflug+027XB
+    nmmFm5e7eaOMTETMGxzTTZaHC9XlHB6y1A2qOp5PzUQyzrA9hkDy4HFa+pvg
+X-ME-Proxy: <xmx:qIcNa5fgW1HimZOk_gbkVOmV_pqyULzE0jV-47MS7BPtZzp80NKbwA>
+    <xmx:qIcNazNI0g1-L8NIYZuMd_ERgGfuzN5XpDwDqCMBq7Q5WdiLJvDCQw>
+    <xmx:qIcNa0vgLRtmSxirTENIgT6DY66t7CNGY7ii9IjMTi0TdY2XvM6zUA>
+    <xmx:qIcNa0DC48szFU5eCiSC7oTl90gABWnFbC31eBus-8ZHomzog2n9Sg>
+    <xmx:qIcNazYKnYoYtkXK1UzL8FxNA9pQp0Z6ofPc8DmtMZt1mzIbj2PJgQlA>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 6E220780070; Mon, 30 Nov 2026 09:26:48 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -128,79 +77,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <fc9257df5e5f4a17ad017384f78ae7965f72baed.1795771148.git.mathieu.desnoyers@efficios.com>
+X-ThreadId: AfM44J6VQxTB
+Date: Mon, 30 Nov 2026 09:26:27 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Tim Menninger" <tmenninger@everpuredata.com>,
+ "Anna Schumaker" <anna@kernel.org>, "Trond Myklebust" <trondmy@kernel.org>
+Cc: ebadger@everpuredata.com, jcurley@everpuredata.com,
+ linux-nfs@vger.kernel.org, slingappa@everpuredata.com, stable@vger.kernel.org
+Message-Id: <9e2b9534-cac0-4d3e-9e86-fb1be03d2ce8@app.fastmail.com>
+In-Reply-To: <20261123190823.1680365-1-tmenninger@everpuredata.com>
+References: <20261123190823.1680365-1-tmenninger@everpuredata.com>
+Subject: Re: [PATCH v2] xprtrdma: Retire the connection generation when a connect
+ attempt fails
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Hello,
 
-On 27/11/26 09:35, Mathieu Desnoyers wrote:
 
-...
-
-> Fix this by holding a reference on the donor's task, for each task whose
-> donor is another task. dl_set_donor() gives a task the donor of its top
-> waiter. dl_clear_donor() ends the boost. Both move the reference. A
-> late walk can still leave P on the parameters of an exited donor for a
-> while. P now reads them from valid memory.
-
-Thanks for implementing this. As far as I can see it covers all the
-writers of pi_se, and it closes the use after free without needing the
-two rtmutex patches before it.
-
-...
-
-> Cc: stable@vger.kernel.org # 6.16.x and older: 8671bad873eb: sched: Do not call __put_task_struct() on rt if pi_blocked_on is set
+On Mon, Nov 23, 2026, at 2:08 PM, Tim Menninger wrote:
+> When a connect attempt fails, xprt_rdma_connect_worker() wakes the tasks
+> waiting on the transport with the connect error. For errors such as
+> -ECONNREFUSED, call_connect_status() can then call
+> xprt_conditional_disconnect() with the task's rq_connect_cookie, which
+> was copied from xprt->connect_cookie when the task started waiting for
+> the connection.
+>
+> The failure path tears down the endpoint through
+> rpcrdma_xprt_disconnect() without advancing connect_cookie, so that
+> cookie still matches and the conditional disconnect requests an
+> autoclose. If another task has already started the next connect attempt,
+> that attempt holds XPRT_LOCKED and the close request sets XPRT_CLOSE_WAIT.
+> When the attempt succeeds and releases the lock, the pending autoclose
+> tears down the newly established connection.
+>
+> This was observed on 7.4-rc3 after restarting the NFS service on a pNFS
+> data server reached over RDMA. Connect attempts made while the server
+> was not yet listening were rejected, and the first connections that then
+> succeeded were closed within a millisecond of being established.
+>
+> Advance connect_cookie once per connect attempt, whether it succeeds or
+> fails, before waking its waiters, so that their conditional disconnects
+> no longer match.
+>
+> Also wake pending tasks before releasing the connect lock. Otherwise, a
+> task can capture the updated cookie and join the pending queue for the
+> next attempt before the previous attempt's error is delivered.
+>
+> Fixes: f99fa50880f5 ("SUNRPC/xprtrdma: Fix reconnection locking")
 > Cc: stable@vger.kernel.org
+> Reviewed-by: Chuck Lever <cel@kernel.org>
+> Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+> ---
+> Changes in v2:
+> - Advance connect_cookie in one place, just after
+>   xprt_clear_connecting(), for every connect attempt (Chuck)
+> - Add a comment explaining why pending tasks are woken before the
+>   connect lock is released (Chuck)
+> - Update the commit message to match
 
-Nit: the second line looks redundant. Also, tryget_task_struct() is only
-there since v6.12, so older trees need something else on top of
-8671bad873eb.
+Reviewed-by: Chuck Lever <cel@kernel.org>
 
-...
 
-> +static inline void dl_set_donor(struct sched_dl_entity *dl_se,
-> +				struct task_struct *pi_task)
-> +{
-> +	struct sched_dl_entity *pi_se;
-> +
-> +	for (;;) {
-> +		pi_se = READ_ONCE(pi_task->dl.pi_se);
-> +		if (pi_se == dl_se->pi_se)
-> +			return;
-> +		if (pi_se == dl_se ||
-> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
-> +			break;
-> +		/* Pairs with the ordering of refcount_dec_and_test(). */
-> +		smp_rmb();
-> +	}
-> +	dl_replace_donor(dl_se, pi_se);
-> +}
-
-I convinced myself that this terminates: tryget can only fail once the
-last reference on the donor is gone, which means the waiter dropped its
-own. The waiter does that only in dl_replace_donor(), after storing the
-new donor in its pi_se, so the re-read after the smp_rmb() finds a
-newer pointer. And the rq lock keeps the old task_struct from being
-freed meanwhile.
-
-Still, this is an open-ended loop with the rq lock and the pi_lock held
-and interrupts disabled, and it ends only as long as every writer of
-pi_se that points it at another task holds a reference on that task. We
-have a few of them already and later patches rework this code. If one of
-them ever gets it wrong we spin here forever, with nothing telling us
-why.
-
-Would it make sense to give up after a few tries, warn, and fall back to
-the top waiter itself? It is blocked, so it cannot go away, and a waiter
-with no parameters of its own is what "sched/deadline: Do not replenish
-a boost from cleared parameters" already handles. The boost is then less
-accurate in a case that should never happen, which looks better to me
-than a silent lockup. Giving up also puts a hard limit on the time spent
-here with interrupts off.
-
-One more thing. Since this fixes a use after free and seems to stand on
-its own, can we move it ahead of the rest of the series?
-
-Thanks,
-Juri
+-- 
+Chuck Lever
