@@ -1,66 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.150
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041972;
-	b=kGgwXx4mpJ1EnWWBOAQSvm1Dp7tltRRpxwwYVGZGTv/pY63BXDCbZC6NEkc+T0fRcSHO
-	 28WlazXti+9e0hqa4CeFvKTa3UgpdyTuBt28q+mfX7KmwbWXuueljKcmJhb3g7fjNl8V8
-	 Ngr64YgqExpOj4JWIjBzfwctZvD573CQ3m26y5YFg/7oaI++9/D6D6LtxdYyd5eBXL+WC
-	 uWA3/I7tMG5Iwr1Y9r1mIIqXAGAtr6Wi9qpUlkX/53H5CSko9GPO31ngqqbZMjCUhqZ9J
-	 vujZ2++8PHd0ElUm1XrYDrUG+/jBnuISIvgq+qvNPX7ZfC2jqin7QN3d+VOsoOtu5lg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041972;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RHVruziRsNaWODZ5SoGbFT6zRXjdMTTLXJU3rdGP0OI=;
-	b=iS087uzOJ0gNYZCjWBGYf/BNFLQ7j9TTQ8adf/foESa++T2OsFtM2Vga5bMQBhlYjQVt
-	 ojs6B8srI83KTxAyYIqV5UoFChGSdWNAekIvIluWzlqbNmCPFTUCZgDefmaNhb6l+zPpf
-	 eBmeUIb/Udd03QuUy12omcszF/GdubR/XP8UZiGnfodNnyxWEgBHrME3iMS7RocqUJp+9
-	 oUDCLRnIifXzqlupoaIeCNEbGW7nm+4pWsjfdR1r4hryHAvIZL2sbho1IvernGJ5Uv/pj
-	 EpgSAb5UZticrHXza8OuRU/d+EVhfsqJDwPsYS4FEQZLZwrrvGbEm2dxUymn6rhY2Ig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=muZrKiXa;
-	arc=none smtp.remote-ip=95.215.58.150
-Received: from mta1.migadu.com (out-150.mta1.migadu.com [95.215.58.150])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.97
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796041974;
+	b=Z8hpBqLUFjeMCuLjiGl6FUzTvhebbFwHQoUDlagU44avmIEJlxcQHj3LGL6zc+N9IVP9
+	 b0hSHut/GyKUF1n/V6qKSpnYX3doj+FyIrk++LR8cZ6CHIEUnhQQ5WrL6wUYAAIX4SD+H
+	 /Js8DHbs885ZR13Jr+wYYuKBKd/ahgb6FnNBUBXz7iJVRYtlllfCWuhcv5gyLnRwlQ2Kf
+	 jf2Dhp2o84yA0vhkJ2ILqmB/BVhNOJCiQt6Kc3GASSeYyUESBuU2ciUExXcHFuN+WOfYY
+	 q0+3vjNvj3Ftfa6CBo2/DBEI1HagnCGaYhbYYdce04QkcFuMG7dVnLextds7rQOB83Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041974;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=SogUIAYvwXKV350MBLF1JdTHY2J9lJFwn1RJsdMiphQ=;
+	b=EFh4HFIOlTGBd0fCHgIKRpALhaTfg7/9xdb8Yg/8fimQ5Nbc5NzTYEBgkSgeFHDyJZod
+	 0fjRfnSnk4zG7A1sDi6Nkwt07/47sP0rLSNr+iscfcMznzaFznzqpdOZkCDFpzk5J2tAT
+	 QAKtBZhyzvr8uIeq+FoGBF7OkHvX3ANF1p0CZYwUYjDYjGIaf0z1Lb91fsCKnTc8L9qqJ
+	 A9tj29h4J6d27CCJP44cIjTXJxrrCDRC98sSNoTnIkU9ak+OOeTlx9/r2MoeDIMAgei46
+	 ISCDxuMx6zEgNsN42wRglgr7kv4qVB+rNOwI3ZNjWg8N6Wq8VO/XaHBKnkqEs2pCnkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=valinux.co.jp;
+	spf=pass smtp.mailfrom=valinux.co.jp;
+	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=Fblu8DQR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.97
+Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11020097.outbound.protection.outlook.com [52.101.228.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59FEE606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 12:32:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59FEE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658BA606A331;
+	Mon, 30 Nov 2026 12:32:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 658BA606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=muZrKiXa
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ImhJOWdrakDRGyOnjMjwvvUZelzHMg3+uCi9fLaK9+0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796041969; v=1; x=1796646769;
- b=muZrKiXaDyjmwRH1/OLttJSmSDITiu1o8df2vnDEcvKWrwV0GIx5gpY1DvsGAPquzjZ+b6ap
- pOKGP5omcQA1R94I45saR4rje04oljYYGIOSwgdtFjWJJX7LkgzL1hpHN/pw1B6wXkhUHobwMqC
- Erhft4EfW7dFzGwMcTqvZxqU=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 4b9c15d651e6cb2c;
-	Mon, 30 Nov 2026 12:32:49 +0000
-X-Mizu-Trace-ID: 4b9c15d651e6cb2c
-X-Migadu-Flow: FLOW_OUT
-From: Lance Yang <lance.yang@linux.dev>
-To: stable@vger.kernel.org
-Cc: syzbot+16bf7cd0ebeb1de93aa5@syzkaller.appspotmail.com,
-	Lance Yang <lance.yang@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>
-Subject: [PATCH 5.15.y v3] khugepaged: fix readahead lock inversion in collapse_file()
-Date: Mon, 30 Nov 2026 20:32:37 +0800
-Message-ID: <20261130123237.41399-1-lance.yang@linux.dev>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <20261109202404-failed-5.15-eadce52a9ef6@kernel.org>
-References: <20261109202404-failed-5.15-eadce52a9ef6@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=Fblu8DQR
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=HIGhjoNeFrdAC7A66MI09KcZvXm9G5lVpH+Lv1xW/e65u9qdLmbp1kHm8Ci30b0Dy7SViY8TAxQKv5IFffLM3By+slcxqFf/8eWKFwzCLWRs2YJVWVV5pMmtOvaPJTqq4+ZssH7Un89oRm59NsIHxGzIHJ4SR4J16S203KaMNo+hRiZ+T8/wRTxLW+i08s4hZUQ8EDYSiNrCt7BSeo298Nsg9D+kNKJ/9bmP2wn6XDR7SW+QwzIoDtXV5g338nOeboohPEe085ttpy5CiA1/RV+Pt7i3azxE0tMu9oiwjZvvu6JPCwKWNjZ0XXSStuM/cRapuvF0zRJwlsKUFBPKYw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=SogUIAYvwXKV350MBLF1JdTHY2J9lJFwn1RJsdMiphQ=;
+ b=KsI4f+m7GVsmPOHdGcrox/dh/hM5nDVHBTJnI2fizsKALka2VRpSa6AyYOnzO4gEapl5RtmHXd6d/Xx5rq7zrUKuf7o5wyzEY3oR6jpf5xQJaLXLOF6bFOuoYuHDoxvsXyZ62q605rzd/2hw4LiulwAtsG5WXmdgvw9IYIEOXrfjiG2YExatp0b7RoS5G5nwo2Gsyw9mf3VoPy49Zbwr45NyTziGqj5yJ4wM5LPxmnTXiuD1M5O+DFiUSItdlu5fVl444S4MhWU2Y1RJHqLW0BjyV7rGhCUB6pcVBZsDbr5IXKD6ZiGm9L6frBwqeZGYyGXPKlkGnWVtou38FudNkQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
+ header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=SogUIAYvwXKV350MBLF1JdTHY2J9lJFwn1RJsdMiphQ=;
+ b=Fblu8DQROnjPD477v+GgBWgzgYKSCjJ7K+UJd8kFip+jalKWInB28PQy86hGsYFE+o2s/JA2DscWEyzoauPQrS2QwGf2Mk0xkEpz5UxpBw5vkmR8oO3tNajIMPd8ecpBLDLdUyQtbdjNBbpOmIJy2OoQuRnG18iAkqrDR2n2y4U=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=valinux.co.jp;
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
+ by TY4P286MB5409.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:264::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 12:32:49 +0000
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 12:32:49 +0000
+Date: Mon, 30 Nov 2026 21:32:47 +0900
+From: Koichiro Den <den@valinux.co.jp>
+To: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+Cc: Jon Mason <jdmason@kudzu.us>, Dave Jiang <dave.jiang@intel.com>, 
+	Allen Hubbe <allenbh@gmail.com>, ntb@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	regressions@lists.linux.dev, yangqixiao <yangqixiao@inspur.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v2] ntb: ntb_tool: accept hexadecimal addresses in
+ peer_mw_trans again
+Message-ID: <aw1hCuLuy095Js8m@z790sl>
+References: <20261127154157.3541-1-kaynak.oguzhan0@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127154157.3541-1-kaynak.oguzhan0@gmail.com>
+X-ClientProxiedBy: TYWPR01CA0047.jpnprd01.prod.outlook.com
+ (2603:1096:400:17f::12) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:325::11)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,150 +97,154 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|TY4P286MB5409:EE_
+X-MS-Office365-Filtering-Correlation-Id: a69a4b35-315e-46d5-979c-08df4ede0b68
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261021121427099003|261021123027099003|261021135927099003|261022105027099003|261009223027099003|18002099003|22082099003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	GwgtjHcGuj4n6IwIymnVgfN7gZgM5ccX+LC78qcYwwwRdXkNsQKDYnpz5uzhvQGDgzxmDiJm8MAAOAH4VH1tLqIm1dUnEAZga/7vH0yxWDTyZclrevnfmUNZbc+tcY0SIlb1YJkFy45xC0WbSpAT16923Eimao9u+sHDmjVs/GodeYOQ8UWaK+c4QA+x6dTsoW4T6nS54un+KgRTnqcP4FKyZRwRS3j5kshl7HxNjIp8/8s9A01LPEPk4yiPTEXAm0xNrKmMqYqJ04CVZlZqT6SE5cJSRwCFNhW9X1HoY3Vso23SWojJRVGSnIJhqojeq1TLdF1QDzW4ox0CZrBHWTeLpNq+DJmgGUuhaB2cUVYUwfyBHNIpZuJqUa7l1btY5DvtskclW+SZDpE/YhTm0EcDCMWDrDkmoyLJYoy6+fN/8yd9Moyruxoitela7ojtCUJuDUGBDrM8h6ycK3YJtCu9I7wK1Q4jmKq5maL9EaRnkUCsSaaabMELxNGmAf7kSOAUTHVsGEY0Kn5w3mXw5Mt+O1VrgKiPu4aEr9NcZ+PJ2qDPsqwYFqe2Ck3SZOe+3zOkaCvcpY6Zb+vNeXxcAMmB/FQIyZa/r6yLT5pHR+KJjUguDZUjEI/IIYhCEUO2
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021121427099003)(261021123027099003)(261021135927099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(6133799003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?dyr3qf4CebHjgVLg2l4epchpoPt1OKLHR+Ft/Q7wW4zVk2TaLBO1NxLhj46F?=
+ =?us-ascii?Q?nL0GURyLkWJjbWsyx5EpFZGnKRTtjLpbosJMOZ5JtD/+uXyYFWop+CYSxTPF?=
+ =?us-ascii?Q?Mqsqd0Fhe08ffz7yFhmaRV314GtsxPGTQaTC9QQQS6Ezm5eRZ1kknGiLkeRM?=
+ =?us-ascii?Q?rtLEA/AbBjPvIA8m9aDTTKtT4LtotDtx72lsZ6ZsUDCAGWGZmb+dIh1IrtbL?=
+ =?us-ascii?Q?RNBjU2RVXUuYuQrC6ESX1SaKX0AsdqBgCqQdlaRNwGk92o96h9CpsqWCWOi2?=
+ =?us-ascii?Q?E3rsXdm3FbuMWwaJn0xVVS+PGvlH7ON9MF+HGUo1wtO9/UqwMoNuKgGuEB8m?=
+ =?us-ascii?Q?6FxCwcQJy3u9rtwzy/UkiQPBLAOGPbFV+XeWft6bnaXTzP4xs8woZ93kNnGY?=
+ =?us-ascii?Q?WwbBnIBmYp8MXVxon/vq+FVaLHza4JewLUOPs2YMUlbX/pMT7JvRdzd67HRB?=
+ =?us-ascii?Q?+vvuc/1F2Tm1AkkIP3LFyFzVdNpVagK6vgDymCm9PdREEV2yirYmGIph/XXo?=
+ =?us-ascii?Q?1X8mZ3IUBUMKibSUAMRSDRQKkzBbejevidL/RWKzysNksG/zT/roeBg4QHGz?=
+ =?us-ascii?Q?bgFjczSjKWAKEucAmZ6bOchDc5bMuZ6WU+fKoDKfBnY4I31uXkygvgGJjjep?=
+ =?us-ascii?Q?tSQBH98kiFo2wnYxrSqWHESVS7IhC+S+Kz13FjxsS4phdif+9HYIA81GxkDY?=
+ =?us-ascii?Q?BExQepI8tpEceoBSObhwwNCWqR7dgaiz5reX1bgh9eNvSeB7d8a/CbZp38ul?=
+ =?us-ascii?Q?hiRjlJCPz2YlQFsHnanSzoik6WliRLt6gmPl6v/GFDuarl4l0OmMQfKMmnhN?=
+ =?us-ascii?Q?LB2eN6Wdu1lLLo4k2Hi101A+NU4oDr/2I6cT2JyPYO6SyyIchLOM1oB1LP+S?=
+ =?us-ascii?Q?33GClJ02+CeZc6zwB+J56a/lTXSVXuAuvcAE+FgMiOoivjR9bn2+7qmsS3TZ?=
+ =?us-ascii?Q?SUVxpMF3NOXTzGA2r4332HRWGJrfj4Wm7AO5gdWcFyUmTxhLjpqxbe3wSz59?=
+ =?us-ascii?Q?rEbF5KNs1zIl/doHqbYBTeTZH9U/i+Te6zYanpwPjyUCL8/lThoUO4rFhXnS?=
+ =?us-ascii?Q?/sc0gMGaFM5Rpf9PlMp1CUdS1KeR4dGTgiNZAmXGZVwJHjq/Ku8R9vYxFyKM?=
+ =?us-ascii?Q?syodS7E6or9wzKlgPoJOBUIpfH4LgcIMxdgcvqTKI11CBj6m3lLrJq+MT+jn?=
+ =?us-ascii?Q?0Be9SFLeBEScTwFc8iBO1cA6drHbOdA7tabMN6TjxqH0WmtYFcUKnPj0zNmd?=
+ =?us-ascii?Q?dvOKkVYoY7v/RDTeIr7aKmdlmaoAmWjJ4DR+7H1anfTYYW9p9894Cub0r84b?=
+ =?us-ascii?Q?QJ1udcnXlZjkvSbIkqiVShdZUC/TCFZKfvKobr2CCZbtZ50LMqbDFFh/iGhS?=
+ =?us-ascii?Q?v51y8Xd5ppm0lVPm0E0VpdJ44geGbXbVO+3i7bfgZOwevjJqOIKA0S1WI/DC?=
+ =?us-ascii?Q?KMs3ufaInyCNFYG0HDiogEm7SXmfVfwMnPKGFJFiUpKlvR1F+w74dkjAwvDA?=
+ =?us-ascii?Q?RDi3n9wD3oC7pT4i0uWJ1fLSkvQBBPuRu8BPn41eCf7gbepAfva6zLPUBzOo?=
+ =?us-ascii?Q?9ecgflmI/vZAIQ9PC8dq7D5ahRSjFc8PS/emoh/5O97eBPA0hn3yi0bD++A4?=
+ =?us-ascii?Q?oNJ48VwgWlj15wTItemMAMcwXMcGclHP87jjr+AlXiHBgJkgwsSRXxsOJqv3?=
+ =?us-ascii?Q?5uPUDxzjwXEAd01cEuyrzKuE9dOZbBUj3UYA1Fyu1FLjV4C3uBI9k7KmEegN?=
+ =?us-ascii?Q?Ub1w1luc+VxNuF/uIKhaGGLM/xuniVsNuogwms7k/C8A94Q7W7F5?=
+X-OriginatorOrg: valinux.co.jp
+X-MS-Exchange-CrossTenant-Network-Message-Id: a69a4b35-315e-46d5-979c-08df4ede0b68
+X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 12:32:49.3824
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ImauVPyF7vFpI9Zc1UJq9IpXgO1L2jzsYw/PlzLVYe00N14lQSh1it+LIrglrWzutW5G21425WAuieCjqQSZJw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4P286MB5409
 
-collapse_file() can call page_cache_sync_readahead() while still holding
-source folios locked. If truncate holds mapping->invalidate_lock
-exclusively and waits for one of those folios, readahead waits for
-invalidate_lock and neither side can make progress.
+On Fri, Nov 27, 2026 at 06:41:57PM +0300, Oguzhan KAYNAK wrote:
+> Commit 21fbdc4d0b1e ("ntb/ntb_tool: correct sscanf format for u64 and
+> size_t in tool_peer_mw_trans_write") changed the format of the
+> peer_mw_trans parser from "%lli:%zi" to "%llu:%zu". Unlike %lli, the
+> kernel's vsscanf() parses %llu in base 10 only, so an address written in
+> hexadecimal is read as 0, the ':' in the format no longer matches, and
+> the write fails with -EINVAL.
+> 
+> This breaks the usage documented at the top of ntb_tool.c
+> ("echo 0xADD0BA5E:16384 > $DBG_DIR/peer0/peer_mw_trans0") and the NTB
+> selftest. tools/testing/selftests/ntb/ntb_test.sh writes back the "DMA
+> Address" that mw_trans<N> prints with %pad, i.e. in hexadecimal. As the
+> address format comes from ntb_tool itself, the first memory window test
+> fails this way independent of the NTB hardware driver:
+> 
+>   Running mw0 tests on: 0000:00:04.0 /  0000:00:05.0
+>   ntb_test.sh: line 117: echo: write error: Invalid argument
+> 
+> Split the input at the ':' and parse the address with kstrtou64() in
+> base 0, which accepts decimal and hexadecimal. A negative address stays
+> rejected, as it is since that commit. The size is parsed with %zu as
+> before.
+> 
+> Found by running the NTB selftest against a virtual NTB device in
+> QEMU; the fix was tested the same way (the unmodified selftest passes,
+> hexadecimal writes to peer_mw_trans0 succeed, and malformed input
+> including a negative address is rejected).
+> 
+> Fixes: 21fbdc4d0b1e ("ntb/ntb_tool: correct sscanf format for u64 and size_t in tool_peer_mw_trans_write")
+> Cc: stable@vger.kernel.org
+> Cc: regressions@lists.linux.dev
+> Cc: yangqixiao <yangqixiao@inspur.com>
+> Suggested-by: Koichiro Den <den@valinux.co.jp>
+> Assisted-by: LLM
+> Signed-off-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+> ---
+> v2:
+> - Keep rejecting a negative address: split at ':' with strsep() and
+>   parse the address with kstrtou64(base 0) instead of going back to
+>   %lli (Koichiro Den).
+> - Koichiro's Reviewed-by on v1 is not carried over, as the code changed.
+> 
+> v1: https://lore.kernel.org/all/20261126031506.165973-1-kaynak.oguzhan0@gmail.com/
+> 
+>  drivers/ntb/test/ntb_tool.c | 15 ++++++++++++---
+>  1 file changed, 12 insertions(+), 3 deletions(-)
+> 
+> --- a/drivers/ntb/test/ntb_tool.c
+> +++ b/drivers/ntb/test/ntb_tool.c
+> @@ -927,7 +927,8 @@ static ssize_t tool_peer_mw_trans_write(
+>  	struct tool_mw *outmw = outmw_wrap->mw;
+>  	size_t buf_size, wsize;
+>  	char buf[TOOL_BUF_LEN];
+> -	int ret, n;
+> +	char *addr_str, *size_str;
+> +	int ret;
+>  	u64 addr;
+>  
+>  	buf_size = min(size, (sizeof(buf) - 1));
+> @@ -936,8 +937,16 @@ static ssize_t tool_peer_mw_trans_write(
+>  
+>  	buf[buf_size] = '\0';
+>  
+> -	n = sscanf(buf, "%llu:%zu", &addr, &wsize);
+> -	if (n != 2)
+> +	size_str = buf;
+> +	addr_str = strsep(&size_str, ":");
+> +	if (!size_str)
+> +		return -EINVAL;
+> +
+> +	ret = kstrtou64(addr_str, 0, &addr);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (sscanf(size_str, "%zu", &wsize) != 1)
 
-We need to release those folio locks before starting readahead. On a page
-cache miss, roll back first, populate the collapse range, and retry once.
-Doing readahead after rollback avoids an extra pass when all folios are
-already present. If another miss occurs on retry, give up rather than keep
-retrying while truncate or reclaim removes folios.
+With v2, "0x1000:0x1000" now just clears the MW and returns success.
+Shouldn't that only happen when the whole size field really represents zero
+(e.g. "0x1000:0")?
 
-Keep page_cache_sync_readahead() and wait for read I/O with
-filemap_lock_folio(), releasing each folio before moving to the next. The
-existing uptodate check during collapse still handles read errors.
+My first thought was to use kstrtou64(.., 0, ..) for both fields. But should
+"010" mean 8 or 10? Looking into it, it seems that "010:010" was (8, 8) before
+21fbdc4d0b1e, is (10, 10) on mainline, and would be (8, 10) with v2.. :(
 
-Shmem uses shmem_get_folio() for swapin and fallocated folios without
-taking mapping->invalidate_lock, so it is unaffected.
+I think the choice of base is the maintainer's call, but AFAIC it would be nice
+to document whichever rule we settle on.
 
-Reported-by: syzbot+16bf7cd0ebeb1de93aa5@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=16bf7cd0ebeb1de93aa5
-Fixes: 730633f0b7f9 ("mm: Protect operations adding pages to page cache with invalidate_lock")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Link: https://patch.msgid.link/20261026152013.10511-1-lance.yang@linux.dev
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Best regards,
+Koichiro Den
 
-(cherry picked from commit eadce52a9ef657d561b3e76c9b5f178bd99735f5)
----
-Backport to 5.15:
-- Use find_lock_page(), unlock_page() and put_page() for the existing
-  page-based collapse code.
-- Drop our reference to the destination huge page before readahead,
-  since a reader may still hold it after rollback. With CONFIG_NUMA
-  disabled, khugepaged_alloc_page() expects a preallocated page. Call
-  khugepaged_prealloc_page() before retrying.
-
-v2 -> v3:
-- Allocate a fresh huge page for the retry (per Sasha) - thanks!
-- https://lore.kernel.org/all/20261127081618.31491-1-lance.yang@linux.dev/
-
-v1 -> v2:
-- Refresh context after the shmem_mapping() update.
-- https://lore.kernel.org/all/20261111132424.88744-1-lance.yang@linux.dev/
-
- mm/khugepaged.c | 52 ++++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 41 insertions(+), 11 deletions(-)
-
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index bd909aa4b8fe..2e2a0b2e1fa0 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -1701,6 +1701,8 @@ static void collapse_file(struct mm_struct *mm,
- 	LIST_HEAD(pagelist);
- 	XA_STATE_ORDER(xas, &mapping->i_pages, start, HPAGE_PMD_ORDER);
- 	int nr_none = 0, result = SCAN_SUCCEED;
-+	bool do_readahead = false;
-+	bool readahead_done = false;
- 	int nr;
- 
- 	VM_BUG_ON(!IS_ENABLED(CONFIG_READ_ONLY_THP_FOR_FS) && !is_shmem);
-@@ -1709,6 +1711,7 @@ static void collapse_file(struct mm_struct *mm,
- 	/* Only allocate from the target node */
- 	gfp = alloc_hugepage_khugepaged_gfpmask() | __GFP_THISNODE;
- 
-+retry:
- 	new_page = khugepaged_alloc_page(hpage, gfp, node);
- 	if (!new_page) {
- 		result = SCAN_ALLOC_HUGE_PAGE_FAIL;
-@@ -1721,6 +1724,9 @@ static void collapse_file(struct mm_struct *mm,
- 	}
- 	count_memcg_page_event(new_page, THP_COLLAPSE_ALLOC);
- 
-+	result = SCAN_SUCCEED;
-+	do_readahead = false;
-+	xas_set_order(&xas, start, HPAGE_PMD_ORDER);
- 	/* This will be less messy when we use multi-index entries */
- 	do {
- 		xas_lock_irq(&xas);
-@@ -1791,17 +1797,9 @@ static void collapse_file(struct mm_struct *mm,
- 			}
- 		} else {	/* !is_shmem */
- 			if (!page || xa_is_value(page)) {
--				xas_unlock_irq(&xas);
--				page_cache_sync_readahead(mapping, &file->f_ra,
--							  file, index,
--							  end - index);
--				/* drain pagevecs to help isolate_lru_page() */
--				lru_add_drain();
--				page = find_lock_page(mapping, index);
--				if (unlikely(page == NULL)) {
--					result = SCAN_FAIL;
--					goto xa_unlocked;
--				}
-+				do_readahead = !readahead_done;
-+				result = SCAN_FAIL;
-+				goto xa_locked;
- 			} else if (PageDirty(page)) {
- 				/*
- 				 * khugepaged only works on read-only fd,
-@@ -2034,6 +2032,38 @@ static void collapse_file(struct mm_struct *mm,
- 	}
- 
- 	unlock_page(new_page);
-+
-+	/* Readahead may take invalidate_lock; source pages are unlocked. */
-+	if (do_readahead) {
-+		bool wait = false;
-+
-+		put_page(new_page);
-+		*hpage = NULL;
-+
-+		for (index = start; index < end; index++) {
-+			struct page *page = find_lock_page(mapping, index);
-+
-+			if (!page) {
-+				page_cache_sync_readahead(mapping, &file->f_ra,
-+							  file, index, end - index);
-+				page = find_lock_page(mapping, index);
-+				if (!page) {
-+					result = SCAN_FAIL;
-+					goto out;
-+				}
-+			}
-+			unlock_page(page);
-+			put_page(page);
-+		}
-+		/* Drain the local LRU batch before retrying isolation. */
-+		lru_add_drain();
-+		if (!khugepaged_prealloc_page(hpage, &wait)) {
-+			result = SCAN_ALLOC_HUGE_PAGE_FAIL;
-+			goto out;
-+		}
-+		readahead_done = true;
-+		goto retry;
-+	}
- out:
- 	VM_BUG_ON(!list_empty(&pagelist));
- 	if (!IS_ERR_OR_NULL(*hpage))
--- 
-2.49.0
-
+>  		return -EINVAL;
+>  
+>  	tool_free_peer_mw(outmw->tc, outmw->widx);
+> -- 
+> 2.34.1
+> 
