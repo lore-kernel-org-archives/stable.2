@@ -1,85 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078365;
-	b=cYalcnul45hP3nWca6Uyy8P+wfcVXnwmukt4vdd/lSG82TLLLigLl9S3tVVb3DUwD2+b
-	 Kxw6LeYqInU4qMzjgy6pIMMlwQSXEMPTvzncKYwmAC53T+H8B9YOFD7IazVeUev1U2fnx
-	 XIsrqlHPYQv9EKWZG/mmGvFnlQ087QNZWjoa6hx2Phb6QbP4atp6Js/8KhtuahjLZtm0h
-	 2c+tIsEUcZ+lfMsYpRjuGoAtn7toI59dCbp8j14y0kmPUWc2V/wbeO4H0RNrckaj59jmR
-	 KQ1p7vqUpeCPozdfzO5WeWNei5cjEgQIITNvYy4EAEjMk2uy0LK2ugE9vB4aBd5/36A==
+	t=1796078389;
+	b=Ceyzybj5ANdysSEWiw2H8eedCHmup2Ceh6cl7KWGeWA6ddge5R8lGnGSCOYmdprf7oAZ
+	 M5LbrAd4GgCCW3hFN5oKvWO9GbVf2Ztv/YJKhS5AM4mO0Yerau7tzGt7JGJCOXBWTgBs0
+	 j/wYxfVaH8p8REYbOLOYmlq5qHQlfaZtnp2VnDj0oZgDwM7bjqRgAZmtUb5iT7EjveP/u
+	 xaLH/NrkPocLO+ikJtPFZfhwz5zbYZ2kBs+3NUIySCEo8/1OLCfX1KPeHyOtnGH2LhJAY
+	 LBQwQsknwwybjhAviiL0tbtTsmz0+B4tQbpL7thBg1aX1El4b84+rerHloDvv2j6HdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078365;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
-	b=dKjX8gHh5TrHKltIPkcGlZD/DllhuqB96YYqO2pDSC24yWhW5ueOTU4OHuzvV0rX5H9y
-	 MtWGxKiCSqa3Q2M+aNik+NOZsjIVmSDYb2wg7C1wnLrJHy88pZPvmytoF2M6DyJ3m9bi1
-	 X3znJHQvRvRNZtohBT4K9ijqPC37SDQ/oJM4X2MbEX2FR6ZzhMoVVEehlfLuAlFvozoWQ
-	 RhaiX62x6aOfJdk5i5fqHwM6wbr6s1aiNB3cGWRajcRYvzP2wm/qifSMmgnzCJjotMbEq
-	 i/mTLQFRpxUJwYmF09OXm559wPOT8qoYUJco7E7rmti7BHaciNEz+o6c01/VBX3QMjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078389;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Organization:Content-Type:
+	 User-Agent:MIME-Version;
+	bh=SNarSp/q/hSF4SsvWBLqRzvTp/APUOt5jl7u3PkeQBs=;
+	b=bbj4mjTjvX37I5ksF5FvS6BUyNsWlo1eYvNnVOW4zBB3EyNP20rHaiMbiw33B6RyiWuT
+	 4NS3Lw/9l/FVAffivNfclVO+QKr/UzckJBbCfT6S+8RvcBdwm2QleMuuPRoH/xYuuzbeU
+	 PU+p1F52bpft2Uz09UCcNh9m0khgg8FQrj+OrfTvEJ6HBXanwuKMHSioSc3ljeKcRHT7o
+	 E4XAXQxdbNdpFHPVKOU0jAbaHcBkpCQS8Pf2aeEdt8sbso4dLH1ZvRJvRZoFGAZpxKJQO
+	 bH+D8CfBPxGccZrVSqfljNgE/LpBein6v7x1qOTqvj1VBnMXVY/1WvyzTYtFqsn0lWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=YoLHdAQA;
-	arc=none smtp.remote-ip=209.85.219.41
-Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=clfUv6gM;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F23E606A32A
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 22:39:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F23E606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2339606A31A;
+	Mon, 30 Nov 2026 22:39:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2339606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=YoLHdAQA
-Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-9213922de73so96473606d6.1
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:39:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796078363; x=1796683163; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
-        b=YoLHdAQAGxCUW8cXKrps9qBYavWh63CY7Q6Udyx1N0bbP86/AJsME078k9CTI2uOUp
-         XqnZ7nO9KFyO7BkHSIUAfDGnMQyanPA3MB/A2a6JaI+T7t6hNnDmXlNlWea5v0xGLkkk
-         K1/NkVArYvDPjOvE30fQZwumCyc9DV7N3Z4+eMCpioxpGJDssQKvKOLYUqrZQpvtXJg/
-         XmCEex2YkXcBPf/1LwbMrraoKx0HEh/pPqfypZ4SVrSr09halswcj5B59wWkSMZcNI4T
-         J77oqPMfiNLlx/jUAFPkpvnk0d3aN7Os3QciMuv7XX9QdKVUrg7U/y6wvw5GdHROd9K3
-         FXEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796078363; x=1796683163;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
-        b=Ka2upuFih5+gyC1Q7UM1hN8F7D1HsDZdcaICUlENr/WGx9aK2lK6G+rvdXtkEAJfQX
-         rVtsYdPF4TrDlJudMq5CjKyqvYrCE0G5Lr2FxOVknyRIonEozcNphq+YHeCNEobDmk5V
-         66k+TLi3ByzyO80ss1lKPuYyluz3xxkIKccokvPyr6Cw2P/THR6dXq2D0pj7u+uluTSC
-         B8bV5tBb6E1GQrSJYeGwh8VKdaJtAR/mdSthnPK+0xyrIspmg0FFxcW90P7F0NZKImuL
-         7jQaVeDM7/eXrGmy6Ruuj3gtprb1uT6ceMDZ+uZr6wnY5y6QfBsY6VrhMUB4QKJ2sbMN
-         sokA==
-X-Forwarded-Encrypted: i=1; AL+hErHILtdGYpcujc2AWRjgDJi1HdzByQNnUeBsbXTFsAKRk+zCoLzX/3SzDxuenmrAdbFmJ8z7kFs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9FVDHNWCcPD1gZRC5WzcCK+OyChAl3jFhHAGSdhc2uDw0IClOd
-	RSGysf8MYg2WQhr6bbHbdlro0NX+cxkWwbCprwWhnqNmNu74BNZqz7lKyt70FqcFRFU=
-X-Gm-Gg: AZFdTZf0ZnqTx0R6LLeUfHE7HKIEa4GmTo8tBMrkqxxim1kTdLB1Vw2cfiuEsVKpKaO
-	IbgRrD0WHWVr+tDWtd1tPCu2LUEODaBEPJIfT+kDN1nXhEdlA4eb+f6LK7lWfbZnTmZede6kuTb
-	LENVO+zHrBJ32Cehw15pGP7QLwS0Yc7BOx699qWo31VAlN1zoQRmfmOcAgEEkm542hPxr+Z+99y
-	EOv/Sz+LNxtqVLheYoLJL5ZKEhMuXdMGkNnPC16/ya4Rvf2dBGW7A5msxj+lF56SEqDL9/YIZ4z
-	EsTom6rvsOOnBoMDoF3RIRKotHbdWfGTLzD7p65OoSvycwE3kgEdWAB9QZPWMnEkKJS/UgzO1Zk
-	teEcMbp3/QyPtRIGYYcJJpHRIkT+CZjaIZKTHEyuUilEe9B3x8DBEUmrQJ8alvbHC2mw9UNIOyd
-	mYiYWFWRgrZ/H82pk3eXR9oXGzQO7JnC2a/wcVo3ZaArRYqgLHLIg33QH+GLQYoa6vPGr0VohwX
-	d8nWamBB6A2GrZqmKZgEnVCMQot3ofb60ddRHRgD4B8h/eY7WsSLeo4Arp23ZzDamNO5fPEKROA
-	Lv50/bJxKew1DxbRwBmg+yIWMicuIpCxrobI3IvWRHavquxgXVZkaXgfkvCY5U6Gb63R/uW/Z8o
-	GQINjXENM4U4fkbEqgcG/Co/85P4i
-X-Received: by 2002:a05:6214:8616:b0:91c:7a04:e7d with SMTP id 6a1803df08f44-9213498ae90mr668582796d6.4.1796078362782;
-        Mon, 30 Nov 2026 14:39:22 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d14d1sm308309456d6.18.2026.11.30.14.39.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:39:22 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=clfUv6gM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796078387;
+	bh=PnNiO1d1CeGqAEpMm62zk9l1Jde5qUct+VsHTukxzHo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
+	b=clfUv6gMJYQ3+x/7/wgYZkBZI+30eHAxoAxGiWL9geT4F27Buuz62SY7jkOK8h5Y1
+	 7T9zkMD335qd0rFXfA6vc/9oEimHy1Q2N+Y+fOMTiZ/LSjUjXhk4CcsDvIKjAeJnoQ
+	 SEB1xMXh3dtXet6vbG+B/CrsZBWjbdKCXQOAqH1n6GGyVx64fcQKpJCJIjjJ4u+DEr
+	 pNzK4SjXmEd6aRfB/DMuZEwqz3vLXSNobXDY9jtEvzhr33o9r7Zb0rbvWJQjWkOqhq
+	 mNHB2e7siherxpsUi+YFtGZiAaE1j/LgVngjiXMAEYCy6ZsBpADbbWLWh3TuJU9Flz
+	 LIK6xC+nCQrXg==
+Received: from [100.64.0.214] (unknown [100.64.0.214])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: nicolas)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 781EA17E0048;
+	Mon, 30 Nov 2026 23:39:45 +0100 (CET)
+Message-ID: <5b0d87ab643bbff722b6dc4e02eca92479c4fecd.camel@collabora.com>
+Subject: Re: [PATCH v3 1/5] media: verisilicon: Size the VP8 segment map for
+ the largest frame
+From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: aiyengar1990@gmail.com, Benjamin Gaignard
+ <benjamin.gaignard@collabora.com>,  Philipp Zabel <p.zabel@pengutronix.de>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Andrzej Pietrasiewicz	
+ <andrzej.p@collabora.com>, Hans Verkuil <hverkuil@kernel.org>, Jernej
+ Skrabec	 <jernej.skrabec@gmail.com>, Ezequiel Garcia
+ <ezequiel@vanguardiasur.com.ar>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 30 Nov 2026 17:39:43 -0500
+In-Reply-To: <20261130-hantro-fixes-v3-1-5324f239c22e@gmail.com>
+References: <20261130-hantro-fixes-v3-0-5324f239c22e@gmail.com>
+	 <20261130-hantro-fixes-v3-1-5324f239c22e@gmail.com>
+Autocrypt: addr=nicolas.dufresne@collabora.com; prefer-encrypt=mutual;
+ keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
+ /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
+ cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
+ CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
+ abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
+ nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
+ AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
+ smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
+ AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
+ iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
+ ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
+ bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
+Organization: Collabora Canada
+Content-Type: multipart/signed; micalg="pgp-sha512";
+	protocol="application/pgp-signature"; boundary="=-11SgrO/uNkaZLNbqCpGB"
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,100 +92,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 04/32] mm/shmem: fix commit limit bypass with very
- large shmem sizes
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
-Date: Mon, 30 Nov 2026 17:39:20 -0500
-Message-Id: <179607836008.412063.11366741692063526398.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> VM_ACCT() uses PAGE_ALIGN() on a loff_t, a signed type, which overflows
-> for sizes in the last page up to LLONG_MAX (MAX_LFS_FILESIZE on 64-bit).
-> 
-> With the default shmmax and shmall, userspace can trigger this through
-> shmget(IPC_PRIVATE, LLONG_MAX, IPC_CREAT).
-> 
-> Consequently, the resulting negative count makes __vm_enough_memory()
-> succeed and lowers vm_committed_as such that it will go negative. This
-> effectively disables the commit limit with vm.overcommit_memory = 2 for
-> as long as the shmem file exists.
-> 
-> Let's fix it by avoiding PAGE_ALIGN() and just using DIV_ROUND_UP_POW2(),
-> which cannot overflow. We now reject such problematic sizes with ENOMEM,
-> like any other size above the limit.
-> 
-> On 32-bit, VM_ACCT() can still return numbers that don't fit into
-> the long that __vm_enough_memory() consumes. However, only ftruncate()
-> to 8 TiB or more, through an fd obtained via /proc/$PID/map_files for a
-> shared anonymous mapping, can trigger that, which requires CAP_SYS_ADMIN
-> or CAP_CHECKPOINT_RESTORE. So we'll leave that alone for now.
-> 
-> This has low urgency, as it only affects systems with
-> vm.overcommit_memory = 2.
-> 
-> Fixes: 09cbfeaf1a5a ("mm, fs: get rid of PAGE_CACHE_* and page_cache_{get,release} macros")
+--=-11SgrO/uNkaZLNbqCpGB
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Le lundi 30 novembre 2026 =C3=A0 21:53 +0000, Arun Iyengar via B4 Relay a =
+=C3=A9crit=C2=A0:
+> From: Arun Iyengar <aiyengar1990@gmail.com>
+>=20
+> The segment map is sized at STREAMON, but the CAPTURE format can grow
+> while streaming and overrun it. Size it for the largest frame, as VP9
+> does.
+
+Its shouldn't really grow while streaming, I wonder if some VP9 feature did=
+n't
+leak into VP8 and if we shouldn't simply protect VP8 against that, instead =
+of
+supported something that will break anyway, and just use more memory for no=
+ good
+reason.
+
+Nicolas
+
+>=20
+> Fixes: bbd267daf4fc ("media: verisilicon: vp9: Allow to change resolution=
+ while streaming")
 > Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Reviewed-by: Benjamin Gaignard <benjamin.gaignard@collabora.com>
+> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> ---
+>  drivers/media/platform/verisilicon/hantro_vp8.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/drivers/media/platform/verisilicon/hantro_vp8.c b/drivers/me=
+dia/platform/verisilicon/hantro_vp8.c
+> index 65648c017e76..19a89722bf05 100644
+> --- a/drivers/media/platform/verisilicon/hantro_vp8.c
+> +++ b/drivers/media/platform/verisilicon/hantro_vp8.c
+> @@ -150,8 +150,8 @@ int hantro_vp8_dec_init(struct hantro_ctx *ctx)
+>  =09int ret;
+> =20
+>  =09/* segment map table size calculation */
+> -=09mb_width =3D DIV_ROUND_UP(ctx->dst_fmt.width, 16);
+> -=09mb_height =3D DIV_ROUND_UP(ctx->dst_fmt.height, 16);
+> +=09mb_width =3D DIV_ROUND_UP(ctx->vpu_src_fmt->frmsize.max_width, 16);
+> +=09mb_height =3D DIV_ROUND_UP(ctx->vpu_src_fmt->frmsize.max_height, 16);
+>  =09segment_map_size =3D round_up(DIV_ROUND_UP(mb_width * mb_height, 4), =
+64);
+> =20
+>  =09/*
 
-reproduced with overcommit_memory=2 and some crafted shmget()'s
+--=-11SgrO/uNkaZLNbqCpGB
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+-----BEGIN PGP SIGNATURE-----
 
--- 
-~Gregory
+iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaw37LwAKCRDZQZRRKWBy
+9MmcAP9dFQ6Tv87ro6OLJ9ZuT1bjwBgqa3CICMwJOQzg4snm9wEAlZyKMdZUTs1x
+yhk368Eu6ryU3Y2Z/QOyT4k/e64bugo=
+=Off9
+-----END PGP SIGNATURE-----
 
+--=-11SgrO/uNkaZLNbqCpGB--
