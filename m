@@ -1,94 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060510;
-	b=Nw7Lq0w6R828W4oYod/+3XykgAqrBPZQPoYYixR7eaakxdpARHBPlHfywEOwnugxwjpU
-	 KcX51h6W5RSUwEyF3eRt4sMj4cJ5VbYg0TP76wnoO1hYuYWZFUwBbPXpXy+3ZiIr/b7Oo
-	 0hCVk/vi0O3fnrC7Ol8OrAfwdH2CNAfJVL4uDuW+f1PUN2N87L8re7xIL8Bo4gWwygSUL
-	 xkKvoAnr6gc7/N/tCx4rdiDBLO2dR1a5rRl4Z5/H7Hcex/GCf3eLUIdMPdMhLI60Nh8mw
-	 HMrtlrhXSo4mizHM9r/uYmulK9lbKSnXX90+021PL0U3Ko00AMRi2zMcfResXSk1qeA==
+	t=1796060744;
+	b=qdmrmrLbg+WkNsrJnx19gkI0VjqBxbrD21iFGUSv47cDGIT7Z4x/btBXdEL25W0tsgUy
+	 f3HLAoxzwRTsye3LiNstXnLWkJ357Ga/VLE4aLpHXMDMz7AYvvuu/2ch/dS83OlH+U57r
+	 wgOUOVqP3OL8xQaiyiUiy3F0+5yOgeFlHcPV1jb6XtSB2KQ4Kh1HNIwwvjFcEthMMjJm4
+	 +iEpg9I0sYG4iwsULFkdDvvJqM2QbpxGLtQqq1XhGnOV+1Ctkj2Odm4cwlKzocpDpIFxU
+	 IGgEIBSRE2fmnwlWeh+DtYSlpVBggGrezdG1ahH3JNrs2Sc+F5VTnltbKTr7RgSA21Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060510;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060744;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=f6h62TE+23AsrhhG79hNJOuY0MhEwQSnuEDAUDvbTpw=;
-	b=GY4BsgUXLvgd6O6L8zYV3/NhvI6RD0uTOJu8/N6gUOpHfRxxRP7JV8dElykz22fA1aZQ
-	 J9Idpy6l4hmt598rc2SBkRBmq58NYhDD4rvOw6i+nlblq2GDBRaUfQH9zG9Fx+OXUN2tJ
-	 dU4n3TY98L4WYlmISZjK0gYoijUQz4u+Ki8J60mjWhaIFzpH4xiXfvfhlXQ1RPWxcBfOf
-	 It6xAWGWvoP006xAaLaQuW2cvMkIigH0TKuvv6uz0XnaM9eKh7tXu8rB2/BzKbQlyoktv
-	 HMlJCop5zX6dvQNlitV7T/hXvu+nq7C+NsDBHHbYv6nLwfDtFuPZGbnVPwYEA04fGPg==
+	bh=TJ+wssgF9rfkXLecw6YrhkALdmzQSluKzwUw5RPWsds=;
+	b=x4NiD8yQl2wNsfy3UwcAIX6n6vCHvCSb4m6LMuaQMGjqH076LB09Tl53vtL/XqngpCie
+	 wBCd1IeHt0HkxJhcwClwmv1lKyV7xsjQ6JxeiCTxEftIVd66LYkGP9CgpPfOqqPodHuDc
+	 lcvvmExHjmwaQWriTrescV1MbEwUpmtqtZkNjBZTZNW2lD3a24lAV7SpdtqMMik3qWUw/
+	 QketcVjpHvk1msvaKKHAVizyi/uf+BW99xKpEwieWADdkn1Yp1W+IYroSR7PhC8T0Mww5
+	 e9Z/u9nXnNtJM6PNa+W1W+6IAy/dPxptZeVHm3lI+BRZE52qYDrfPf8QUr/FV64ui0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oABu1p08;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JPOCrCMW;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E3C606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 17:41:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E3C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E32606A325;
+	Mon, 30 Nov 2026 17:45:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87E32606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oABu1p08
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b271e573adso4596794b3a.2
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 09:41:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JPOCrCMW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796060509; x=1796665309; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=f6h62TE+23AsrhhG79hNJOuY0MhEwQSnuEDAUDvbTpw=;
-        b=oABu1p08o6/m0CQUXS4ou8kPQ7v5mxSwJ2tP7v9gwl+vdllXdRXbXiTsR+jiSmDfOQ
-         25fPoYIFbzSyYuUPSBxkynhCILPvaevQ6souk0hVtQpcDjz+I8LjygmPwND4k4j/kaeO
-         S3n+oQsBDtr28V3lO8ItyCS+dgJhEwzzNPFKGChtWdYU8ygqjeb7mKDk6lzzlj+Tv1To
-         fa62XkmHGG4mgWFsAdT+WCaye0pZYTG2jZmEESt0aDjrcpgsALVjHVFUfHM/hEPUjNqO
-         2h62YnJR2+c7f/b7KymFcvTSxp/K2F1l5i15xZAdyPlWF6cBg+fr6RoV8gAXWPZdwWwY
-         ubDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060509; x=1796665309;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=f6h62TE+23AsrhhG79hNJOuY0MhEwQSnuEDAUDvbTpw=;
-        b=cCdblzUjBhx3addnjq4I7Fo6JwA51DY1+P3piMJBocNsZShRgWGU4KtIqN3T1vwVaF
-         ah5HMODXDhOiSB5P7ogDuezbKwCeHkF2EeTvz2Sk7uzmzSuCe2cQceVA0NtjlDumoAtY
-         116qR6Hm4FoWsrnXaY38vC2dqdsiaro0Vg1nLKSG2ZvvFH0OHQ51fJgpsMDhy04F9Vx+
-         vJI1f7eMmrFASH3SeRSNmzTnEhptq9+y9ZBOM5o1Omi0r5MLAkDURjHmhqDRnBIytA3f
-         DTfZ3AJOATViXWaEa+D68Yn8u5aSmhd5zfMBNDdYFPRxAK8UtUAw/ZE7JKrR0PDlFD52
-         vm4g==
-X-Forwarded-Encrypted: i=1; AL+hErHykyFptA9aPVf8gxLo7EXW7JTWvj61w5jBtSRuJcmCv3cTrPtXxf/QLwBA/EGODufdFT8AI6Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9BSfcg8bQ75r5UIdddrCedFazB0Oz/Fox8WxokROxsFmiTFcBX
-	p4BqbT7zUYjBTTrlxqne5uYKanM85vnI+MXGlNXxKtYvTkeJgO0RAdE0ZGficrr9
-X-Gm-Gg: AZFdTZfB+32TggWcbAfbD19xGB7U/HReLfVdud1OpIrXQTZEVoDmtmf9E3px7nLEQWq
-	yYjag+NJKYRDuupOBI9SIb+JF6TIe3AcxeRFyszXqwWQRE7/sveeZjhfrdASalQft5vLpVm+Cfv
-	oGr2Nt88gsxL84cMCyG5UVnIODuZI2NmCLPATyQBp74+Brnhj7jZHpODhhIeVetMTOa/V4U5CLd
-	D5DsMUum0xoeZVb0aCcb1RwU7uqcFa8g8TWY0xqQR0pud1KdWsh5KzbnVCKnOFIzpP5vuzX1LFQ
-	M/FJtNDvtWN/DSUprynKVKrjy586pkxLvZY7CHOYQ2/N0/cAIp/tnVjJzHOWRFAOn7TgW5vnsiz
-	F/k8PQqe99zyod+7wWPUk+9uy1VlDNCEGmE55FS3l7u47jX7BqPFJB2y/A7mV31ZlD7kLFo1aDD
-	kln+jroVKRpOwWpaRe4RyeXSWSa5G0MZdMy/IOQL+Pr1UzneUTkKZWjYBJmSh2OWOrTaHLt19Io
-	jnPue8DvpOoPHKqP8ts+7wweS8rASkbN+m+kr47Iw1MQCAmahC6KgIOD/1YkMGH58FitcIv4sME
-	W08lBgPxjKDOjICpmK30Vasfdth+Z/DEeMXmbV/FDv2W
-X-Received: by 2002:a05:6a20:c70e:b0:3f1:456d:c018 with SMTP id adf61e73a8af0-4014b56458dmr35112680637.17.1796060508829;
-        Mon, 30 Nov 2026 09:41:48 -0800 (PST)
-Received: from localhost.localdomain ([61.255.248.240])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d03adafsm18846484a12.23.2026.11.30.09.41.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:41:48 -0800 (PST)
-From: Song jeonghak <thdwjdgkr123@gmail.com>
-To: Andreas Gruenbacher <agruenba@redhat.com>
-Cc: gfs2@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Song jeonghak <thdwjdgkr123@gmail.com>,
-	syzbot+70f4e455dee59ab40c80@syzkaller.appspotmail.com,
-	Zheng Zheng <fengaojigui88@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] gfs2: stop the slow statfs walk after one pass over the rgrps
-Date: Tue,  1 Dec 2026 02:39:35 +0900
-Message-ID: <20261130173935.226991-1-thdwjdgkr123@gmail.com>
-X-Mailer: git-send-email 2.43.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796060744; x=1827596744;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=TJ+wssgF9rfkXLecw6YrhkALdmzQSluKzwUw5RPWsds=;
+  b=JPOCrCMW5q9n6TlV/4fex80T0u7VkwKQoFqq6aYZQF/QyK3Gmi3r3Rk8
+   w3BJXY0c5uePLUZkNyFU8nc+ZuV8TwHdiv7Rwg+whnfbY9SUCPhINu0gh
+   B5BTrmFfy/tSBTtCZHo84OTcmm0FaEOLeKwRPebF+Hj8ORXg1vcKMhyIY
+   bgH2QbDMNygRffb+sKuxU+krb9FBotPc9i90WjD3fzAIcvIgVLsn0oSZX
+   oHgi1+cIC7Rtcr5oHst7LiGLqIjjBNKweljiQ0IRNgsuW5dO7k/R2lCoQ
+   wGCUAUJ08f7G3Zz3l5KhsyfWB3K/mbWIOWIrVlaH5OAchgxLSsDg5CNsT
+   w==;
+X-CSE-ConnectionGUID: 8Z6R+O7GSBSf/JOu7oSXUA==
+X-CSE-MsgGUID: /WMXhFAPSlyDtMUGXtlX/Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4810353"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4810353"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:45:43 -0800
+X-CSE-ConnectionGUID: 02unEOgOQdiODSwbUNzDEw==
+X-CSE-MsgGUID: 2JhRlasIRYaizc4KXRqUCQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13318160"
+Received: from smithj1-mobl2.amr.corp.intel.com (HELO [10.125.110.215]) ([10.125.110.215])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:45:41 -0800
+Message-ID: <ab3933d8-4d4d-4d39-8128-20dad9647a9f@intel.com>
+Date: Mon, 30 Nov 2026 09:45:39 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,100 +73,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] x86/cpu/hygon: Work around XSAVES Erratum 1386
+To: Tina Zhang <zhang_wei@open-hieco.net>, x86@kernel.org
+Cc: puwen@hygon.cn, tglx@linutronix.de, mingo@redhat.com, bp@alien8.de,
+ dave.hansen@linux.intel.com, andrew.cooper3@citrix.com,
+ david.laight.linux@gmail.com, hpa@zytor.com, linux-kernel@vger.kernel.org,
+ yangzhen@hygon.cn, dengqiming@hygon.cn, stable@vger.kernel.org
+References: <20261127003818.1208038-1-zhang_wei@open-hieco.net>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ xsFNBE6HMP0BEADIMA3XYkQfF3dwHlj58Yjsc4E5y5G67cfbt8dvaUq2fx1lR0K9h1bOI6fC
+ oAiUXvGAOxPDsB/P6UEOISPpLl5IuYsSwAeZGkdQ5g6m1xq7AlDJQZddhr/1DC/nMVa/2BoY
+ 2UnKuZuSBu7lgOE193+7Uks3416N2hTkyKUSNkduyoZ9F5twiBhxPJwPtn/wnch6n5RsoXsb
+ ygOEDxLEsSk/7eyFycjE+btUtAWZtx+HseyaGfqkZK0Z9bT1lsaHecmB203xShwCPT49Blxz
+ VOab8668QpaEOdLGhtvrVYVK7x4skyT3nGWcgDCl5/Vp3TWA4K+IofwvXzX2ON/Mj7aQwf5W
+ iC+3nWC7q0uxKwwsddJ0Nu+dpA/UORQWa1NiAftEoSpk5+nUUi0WE+5DRm0H+TXKBWMGNCFn
+ c6+EKg5zQaa8KqymHcOrSXNPmzJuXvDQ8uj2J8XuzCZfK4uy1+YdIr0yyEMI7mdh4KX50LO1
+ pmowEqDh7dLShTOif/7UtQYrzYq9cPnjU2ZW4qd5Qz2joSGTG9eCXLz5PRe5SqHxv6ljk8mb
+ ApNuY7bOXO/A7T2j5RwXIlcmssqIjBcxsRRoIbpCwWWGjkYjzYCjgsNFL6rt4OL11OUF37wL
+ QcTl7fbCGv53KfKPdYD5hcbguLKi/aCccJK18ZwNjFhqr4MliQARAQABzUVEYXZpZCBDaHJp
+ c3RvcGhlciBIYW5zZW4gKEludGVsIFdvcmsgQWRkcmVzcykgPGRhdmUuaGFuc2VuQGludGVs
+ LmNvbT7CwXgEEwECACIFAlQ+9J0CGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAAoJEGg1
+ lTBwyZKwLZUP/0dnbhDc229u2u6WtK1s1cSd9WsflGXGagkR6liJ4um3XCfYWDHvIdkHYC1t
+ MNcVHFBwmQkawxsYvgO8kXT3SaFZe4ISfB4K4CL2qp4JO+nJdlFUbZI7cz/Td9z8nHjMcWYF
+ IQuTsWOLs/LBMTs+ANumibtw6UkiGVD3dfHJAOPNApjVr+M0P/lVmTeP8w0uVcd2syiaU5jB
+ aht9CYATn+ytFGWZnBEEQFnqcibIaOrmoBLu2b3fKJEd8Jp7NHDSIdrvrMjYynmc6sZKUqH2
+ I1qOevaa8jUg7wlLJAWGfIqnu85kkqrVOkbNbk4TPub7VOqA6qG5GCNEIv6ZY7HLYd/vAkVY
+ E8Plzq/NwLAuOWxvGrOl7OPuwVeR4hBDfcrNb990MFPpjGgACzAZyjdmYoMu8j3/MAEW4P0z
+ F5+EYJAOZ+z212y1pchNNauehORXgjrNKsZwxwKpPY9qb84E3O9KYpwfATsqOoQ6tTgr+1BR
+ CCwP712H+E9U5HJ0iibN/CDZFVPL1bRerHziuwuQuvE0qWg0+0SChFe9oq0KAwEkVs6ZDMB2
+ P16MieEEQ6StQRlvy2YBv80L1TMl3T90Bo1UUn6ARXEpcbFE0/aORH/jEXcRteb+vuik5UGY
+ 5TsyLYdPur3TXm7XDBdmmyQVJjnJKYK9AQxj95KlXLVO38lczsFNBFRjzmoBEACyAxbvUEhd
+ GDGNg0JhDdezyTdN8C9BFsdxyTLnSH31NRiyp1QtuxvcqGZjb2trDVuCbIzRrgMZLVgo3upr
+ MIOx1CXEgmn23Zhh0EpdVHM8IKx9Z7V0r+rrpRWFE8/wQZngKYVi49PGoZj50ZEifEJ5qn/H
+ Nsp2+Y+bTUjDdgWMATg9DiFMyv8fvoqgNsNyrrZTnSgoLzdxr89FGHZCoSoAK8gfgFHuO54B
+ lI8QOfPDG9WDPJ66HCodjTlBEr/Cwq6GruxS5i2Y33YVqxvFvDa1tUtl+iJ2SWKS9kCai2DR
+ 3BwVONJEYSDQaven/EHMlY1q8Vln3lGPsS11vSUK3QcNJjmrgYxH5KsVsf6PNRj9mp8Z1kIG
+ qjRx08+nnyStWC0gZH6NrYyS9rpqH3j+hA2WcI7De51L4Rv9pFwzp161mvtc6eC/GxaiUGuH
+ BNAVP0PY0fqvIC68p3rLIAW3f97uv4ce2RSQ7LbsPsimOeCo/5vgS6YQsj83E+AipPr09Caj
+ 0hloj+hFoqiticNpmsxdWKoOsV0PftcQvBCCYuhKbZV9s5hjt9qn8CE86A5g5KqDf83Fxqm/
+ vXKgHNFHE5zgXGZnrmaf6resQzbvJHO0Fb0CcIohzrpPaL3YepcLDoCCgElGMGQjdCcSQ+Ci
+ FCRl0Bvyj1YZUql+ZkptgGjikQARAQABwsFfBBgBAgAJBQJUY85qAhsMAAoJEGg1lTBwyZKw
+ l4IQAIKHs/9po4spZDFyfDjunimEhVHqlUt7ggR1Hsl/tkvTSze8pI1P6dGp2XW6AnH1iayn
+ yRcoyT0ZJ+Zmm4xAH1zqKjWplzqdb/dO28qk0bPso8+1oPO8oDhLm1+tY+cOvufXkBTm+whm
+ +AyNTjaCRt6aSMnA/QHVGSJ8grrTJCoACVNhnXg/R0g90g8iV8Q+IBZyDkG0tBThaDdw1B2l
+ asInUTeb9EiVfL/Zjdg5VWiF9LL7iS+9hTeVdR09vThQ/DhVbCNxVk+DtyBHsjOKifrVsYep
+ WpRGBIAu3bK8eXtyvrw1igWTNs2wazJ71+0z2jMzbclKAyRHKU9JdN6Hkkgr2nPb561yjcB8
+ sIq1pFXKyO+nKy6SZYxOvHxCcjk2fkw6UmPU6/j/nQlj2lfOAgNVKuDLothIxzi8pndB8Jju
+ KktE5HJqUUMXePkAYIxEQ0mMc8Po7tuXdejgPMwgP7x65xtfEqI0RuzbUioFltsp1jUaRwQZ
+ MTsCeQDdjpgHsj+P2ZDeEKCbma4m6Ez/YWs4+zDm1X8uZDkZcfQlD9NldbKDJEXLIjYWo1PH
+ hYepSffIWPyvBMBTW2W5FRjJ4vLRrJSUoEfJuPQ3vW9Y73foyo/qFoURHO48AinGPZ7PC7TF
+ vUaNOTjKedrqHkaOcqB185ahG2had0xnFsDPlx5y
+In-Reply-To: <20261127003818.1208038-1-zhang_wei@open-hieco.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-gfs2_statfs_slow() stops queueing glock requests once
-gfs2_rgrpd_get_next() returns NULL. Since the resource groups were
-moved into an rbtree, gfs2_rgrpd_get_next() wraps around to the first
-resource group instead, so with two or more of them the walk can
-request the first resource group's glock again while still holding it:
+On 11/26/26 16:38, Tina Zhang wrote:
+> Family 18h models 00h through 06h and model 10h are affected. Other
+> Family 18h models contain the fix in hardware.
 
-  gfs2: fsid=vda.0: original: statfs_by_dentry+0x8a/0xe0
-  gfs2: fsid=vda.0: new: statfs_by_dentry+0x8a/0xe0
-  kernel BUG at fs/gfs2/glock.c:1490!
+BTW... Is Hygon the only vendor that has valid model 0's? This will
+surely cause more problems going forward if so:
 
-This path is used when mounting with statfs_quantum=0 or after setting
-tune/statfs_slow in sysfs.
-
-Remember the first resource group and stop when the walk returns to it,
-as set_rgrp_preferences() already does.
-
-Tested in QEMU with lock_nolock filesystems: before the change, one
-statfs() after mounting with statfs_quantum=0 hit the BUG with 2, 9 and
-63 resource groups and did not return with 64, 65 and 96; after it,
-statfs() returns the same values as with the default mount.
-
-Claude (Anthropic) was used to help with code analysis, testing and
-review. The fix was written by the submitter.
-
-Fixes: 7c9ca621137c ("GFS2: Use rbtree for resource groups and clean up bitmap buffer ref count scheme")
-Reported-by: syzbot+70f4e455dee59ab40c80@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=70f4e455dee59ab40c80
-Reported-by: Zheng Zheng <fengaojigui88@gmail.com>
-Closes: https://lore.kernel.org/all/CAO-4RZ2nS7ToE6rJxbTJM7CXHVY84YL4zqysFZA7=UzYg3SB0g@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Song jeonghak <thdwjdgkr123@gmail.com>
----
-Testing details: next-20261126 with lockdep in QEMU, lock_nolock
-filesystems made with mkfs.gfs2 3.5.1 (-r 32), statfs() after mount.
-
-                                        before         after
-  2 rgrps, statfs_quantum=0             BUG (3 of 3)   ok (3 of 3)
-  9 rgrps, statfs_quantum=0             BUG (3 of 3)   ok (3 of 3)
-  9 rgrps, tune/statfs_slow=1           BUG (3 of 3)   ok (3 of 3)
-  9 rgrps, remount,statfs_quantum=0     BUG            ok
-  63 rgrps, statfs_quantum=0            BUG            ok
-  64, 65 and 96 rgrps, statfs_quantum=0 no return      ok
-                                        in ~78 s
-  1 rgrp (rindex edited by hand)        ok             ok
-  default mount                         ok             ok
-
-The BUG stops at 63 resource groups: with 64 or more, the first pass
-fills all 64 holder slots, and the first holder is released just
-before the walk requests it again, so statfs() keeps going instead.
-
-After the change, the values from the slow path match those from the
-default mount, also after creating and deleting files and writing
-40 MiB. No lockdep or other warnings were seen. Not tested with
-lock_dlm.
-
-Zheng, your report mentions that the reproducer depends on earlier
-state; on next-20261126 a mount with statfs_quantum=0 (or writing 1 to
-tune/statfs_slow) followed by one statfs() was enough.
-
- fs/gfs2/super.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/fs/gfs2/super.c b/fs/gfs2/super.c
-index 77a1f0a28e04..f1f687c43a99 100644
---- a/fs/gfs2/super.c
-+++ b/fs/gfs2/super.c
-@@ -884,6 +884,7 @@ static int gfs2_statfs_slow(struct gfs2_sbd *sdp, struct gfs2_statfs_change_host
- {
- 	struct gfs2_rgrpd *rgd_next;
- 	struct gfs2_holder *gha, *gh;
-+	struct gfs2_rgrpd *rgd_first;
- 	unsigned int slots = 64;
- 	unsigned int x;
- 	int done;
-@@ -897,6 +898,7 @@ static int gfs2_statfs_slow(struct gfs2_sbd *sdp, struct gfs2_statfs_change_host
- 		gfs2_holder_mark_uninitialized(gha + x);
- 
- 	rgd_next = gfs2_rgrpd_get_first(sdp);
-+	rgd_first = rgd_next;
- 
- 	for (;;) {
- 		done = 1;
-@@ -928,6 +930,9 @@ static int gfs2_statfs_slow(struct gfs2_sbd *sdp, struct gfs2_statfs_change_host
- 							   GL_ASYNC,
- 							   gh);
- 				rgd_next = gfs2_rgrpd_get_next(rgd_next);
-+				/* gfs2_rgrpd_get_next() wraps around */
-+				if (rgd_next == rgd_first)
-+					rgd_next = NULL;
- 				done = 0;
- 			}
- 
--- 
-2.43.0
+#define X86_MODEL_ANY  0
 
