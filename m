@@ -1,54 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055046;
-	b=1kKiIUhYRrxHMUT+r7lhra00u9N10PEqDA3+vpFRHCtdkWWRU7fE5/HNnxMaIFBqI1Ny
-	 +kvlDi1xx5f38TlP9u1NTLQHEAwVoK5mlAALBWqXUWvooXUN1xPzhOnKjOp+JU1XIlaqH
-	 J0goKz5YDAoi7AEmmePGy/4CcVwnyOziRI2ulovtmawmAtv2S/xU3gcqO9g67YcN8n4MU
-	 vjLh8/yt8nblHHxkDPHzOvQ6LfZ2gceBvKcvexeG/y+071K5X37pJ+vuagzXCN2LAgKIL
-	 VzkVYiP6pau4QKxn+Fp5YPFughX6kuyJbFMHxEGZIwAa3Ki1aPFcmf4lFRbqMZUlJyw==
+	t=1796055066;
+	b=xx6on9FSUQ2KHTiP32950GjE1KvjGV0FzoS8Di0wo1xo/EzTnDS0s3BKZQ2EXz8cCAHi
+	 Jb9omsxEcx87Y3K6d10tyd4MI5jx2fQw3WnroX3MQsqW12qHicUjDVQGF6n4a7XnRSWnp
+	 VOk1lphGWncmTX0F7fJSxg2/Jb9/Schktcjn4ZUsreG9oaMXzdzyovUerlTFFhpgDJrcM
+	 aPj9IsMiNzek/uwy9yYr5guLx9k+jqZh4HOR4c4OnzNYSwYVpPuihZZ57icPyeTwdEEXI
+	 UnW63/AAi5Sp7R+cfdmzNfiVHH8CvluBRjwZZuT01Oyi1G1Ol/4V5jA6u23B7XfyI1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055046;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AQerY+P4ueCywFpYTeZPTAWo1e9FZ+QvN/yCvqYJ860=;
-	b=WE6Wwf0jLTHL9sybOy2JDMmn4GbWFzV7uj++Xz0GkQ66r3Pv8gW4nw5u8lTg4mOcxykk
-	 xhkCj4mgblVKcelPq0rbFoEG3WBnoctfjqjrCpd/j+uY1cl0eaEwHDztJzUwDxZkdYMv9
-	 JF0dG1KDAtmCFFS4bfk9eFMsO4dxnD8hn+fVV1WFwVJD0Up/8sxZfFIe9rS6278cQutB3
-	 crUcKLP00twcmNgwHLobJNFoNhIsJAkbD4SHHMw9k+KaeyIYDGrj1OA0oNSV3dEDfZsGy
-	 1nlWU1Fn6QN6Ff9MM24yat6L+uvMlAOO73tpLcVg4CE0uE2SDqvEFnaZdTCoW3rrI0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055066;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Last-TLS-Session-Version;
+	bh=jmMsAy0H4Qa3FJ9RoLsHf0NXZFT9xPxvX6qqA7PkVRk=;
+	b=G9rg1uAyMXEhm8Y/QulsR0EW+/R/V7vktI/aELtWXNqCcDh6MnlJSS+3nlzzqIyCRvLO
+	 nvRT5899rL6aAxPFpC0sp1xsjahzKTtyzyWInnO3khRNTZ7LRLQiPMJuwno/+SPpr+hOL
+	 E82C+vbv2aGTW5CZk0fHZS/LHPhcrpr3kBfDAbFfkLWn01HbEEYTwdMrEvxrQa+GRxSak
+	 hhIZewDfqf0nKBRqxqZDbvbaSOk/HDvt/Oa5n1uYb9B9kSM1SlIJFhqEDkh82kwIO/cK6
+	 BYpv9rRATu/u10+I7DkAl4busOfpCSSiHWegRi/JQb4Vc4hxqOT0oW27tBqEUVYtVFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnzR7TfU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yp62K5TC;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 280DA606A325;
-	Mon, 30 Nov 2026 16:10:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CF9606A320;
+	Mon, 30 Nov 2026 16:11:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9CF9606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JnzR7TfU
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 182951F00897;
-	Mon, 30 Nov 2026 16:10:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055045;
-	bh=AQerY+P4ueCywFpYTeZPTAWo1e9FZ+QvN/yCvqYJ860=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JnzR7TfULC3Xnb+YJyojuk/6HJa6HnRjNxfcv1rgubGA3e0c2yyVQyc7/oD1mkV0u
-	 Fb0B7hXUr+31SmMlBnPHLb9KXoD0iKc4XFCuG9/91inGCPKZrjA9Uu/gb7Hd76mH/F
-	 6brXfDZlqEXTzsG+6x0CmnD0DOwZQoCQt+BukLFsYnJfMvLWMcUkGvleK8YZKyGfu4
-	 otQ33UAZ6VCtOPFHK7GVx4z0jndPdiDyi4N5z5XHwqIWElovK7KKvHvvtxcnEUSPZL
-	 /UjVINdAoKqKoNwnIrm2nCZCj5Fgjcaer5jR5Ci5czWwt8rmEjHkgjLvXhgMTTU3Yy
-	 V5mq3IANdz5xw==
-Date: Mon, 30 Nov 2026 17:10:43 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: keguang.zhang@gmail.com
-Cc: Binbin Zhou <zhoubinbin@loongson.cn>, linux-pwm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4 2/3] pwm: loongson: Reset the counters before enabling
- PWM
-Message-ID: <aw2e2gUE75XjJhv9@monoceros>
-References: <20260920-pwm-loongson-fix-v4-0-41b36b3c6497@gmail.com>
- <20260920-pwm-loongson-fix-v4-2-41b36b3c6497@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yp62K5TC
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id F38F1C2AC6E;
+	Mon, 30 Nov 2026 16:11:12 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CDD6B6007C;
+	Mon, 30 Nov 2026 16:11:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D3A6111EA018C;
+	Mon, 30 Nov 2026 17:10:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796055062; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=jmMsAy0H4Qa3FJ9RoLsHf0NXZFT9xPxvX6qqA7PkVRk=;
+	b=yp62K5TCRPDLRbt1ztFVecdY9uQfLIhEn5zykGqD79w3Ogb7+VXjJvOtl9FGMRvPf8f4gN
+	KBbzmzvLc/sJOIxr0KQpDe7RDMx6gvVkT8ZB5FjZB5BNERiZkvpAAKKYPcw8un8DMeWW0d
+	ymePxa9zGa6SJ00m0k51oIAjoAG0zHMGsrmtqnNrLxPCMISffV1lxvijHJcioHk/pL58/+
+	HHBI/qdWnYNMfV2CWklVHJdLTiTO7ibOagr3rK8grMbEMH5K7uoAp9h1FXEv1rKHW1rxbu
+	GTQQCFbA8sHtlXumo0W+KgTmPAVwa1jjkR8ZJkq028byXtHLv5Z3r1lX7GwuUg==
+Message-ID: <85496e523aa151992d17858ccd141d05f0aca0b6.camel@bootlin.com>
+Subject: Re: [PATCH] PCI: Fix root port reset lock ordering
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, Thomas
+ Petazzoni <thomas.petazzoni@bootlin.com>, 	stable@vger.kernel.org
+Date: Mon, 30 Nov 2026 17:10:56 +0100
+In-Reply-To: <sashiko-outbox-241514@kernel.org>
+References: <20261130153218.189926-1-paul.cercueil@bootlin.com>
+	 <sashiko-outbox-241514@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,86 +74,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="j3qjadi5m6b34qon"
-Content-Disposition: inline
-In-Reply-To: <20260920-pwm-loongson-fix-v4-2-41b36b3c6497@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
+Hi Sashiko,
 
---j3qjadi5m6b34qon
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 2/3] pwm: loongson: Reset the counters before enabling
- PWM
-MIME-Version: 1.0
-
-On Sun, Sep 20, 2026 at 08:02:07PM +0800, Keguang Zhang via B4 Relay wrote:
-> From: Keguang Zhang <keguang.zhang@gmail.com>
+Le lundi 30 novembre 2026 =C3=A0 15:45 +0000, sashiko-bot@kernel.org a =C3=
+=A9crit=C2=A0:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] PCI: pciehp: ABBA deadlock with pci_slot_mutex in
+> =C2=A0 pciehp_lock_rescan_remove()
+> --
 >=20
-> The PWM controller may retain its initial hardware state when the driver
-> binds. Reset the counters before enabling to ensure that the PWM starts
-> from a known state.
+> commit 70e71b321e54d0d7c6157b8dbdebfb52c2965df1
+> Author: Paul Cercueil <paul.cercueil@bootlin.com>
 >=20
-> Fixes: 2b62c89448dd ("pwm: Add Loongson PWM controller support")
-> Fixes: 0de9b836a3bc ("pwm: loongson: Reload PWM configuration through cou=
-nter reset")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Uwe Kleine-K=F6nig <ukleinek@kernel.org>
-> Signed-off-by: Keguang Zhang <keguang.zhang@gmail.com>
-> ---
->  drivers/pwm/pwm-loongson.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
+> PCI: Fix root port reset lock ordering
 >=20
-> diff --git a/drivers/pwm/pwm-loongson.c b/drivers/pwm/pwm-loongson.c
-> index 7af5d4ce1060..977d867bdb8a 100644
-> --- a/drivers/pwm/pwm-loongson.c
-> +++ b/drivers/pwm/pwm-loongson.c
-> @@ -110,6 +110,14 @@ static int pwm_loongson_enable(struct pwm_chip *chip=
-, struct pwm_device *pwm)
->  	struct pwm_loongson_ddata *ddata =3D to_pwm_loongson_ddata(chip);
-> =20
->  	val =3D pwm_loongson_readl(ddata, LOONGSON_PWM_REG_CTRL);
-> +
-> +	/*
-> +	 * Ensure that the values of LOW and PERIOD are sampled into
-> +	 * the shadow register when the hardware starts running.
-> +	 */
-> +	if (!(val & LOONGSON_PWM_CTRL_REG_RST))
-> +		pwm_loongson_writel(ddata, val | LOONGSON_PWM_CTRL_REG_RST, LOONGSON_P=
-WM_REG_CTRL);
-> +
+> This commit adds pciehp_lock_rescan_remove() to temporarily release
+> ctrl->reset_lock while acquiring pci_rescan_remove_lock in
+> pciehp_configure_device() and pciehp_unconfigure_device().
+>=20
+> > diff --git a/drivers/pci/hotplug/pciehp_pci.c
+> > b/drivers/pci/hotplug/pciehp_pci.c
+> > index 65e50bee1a8c0..20549c83870e2 100644
+> > --- a/drivers/pci/hotplug/pciehp_pci.c
+> > +++ b/drivers/pci/hotplug/pciehp_pci.c
+> > @@ -21,11 +21,28 @@
+> > =C2=A0#include "../pci.h"
+> > =C2=A0#include "pciehp.h"
+> > =C2=A0
+> > +static inline void pciehp_lock_rescan_remove(struct controller *ctrl)
+> > +{
+> > +	/*
+> > +	 * pciehp_ist() calls us holding reset_lock, whereas the error-
+> > reset
+> > +	 * path takes pci_rescan_remove_lock before reset_lock.=C2=A0 Drop th=
+e
+> > +	 * reader to acquire the rescan lock as the outermost lock, then
+> > +	 * reacquire reset_lock below it so the order rescan lock ->
+> > +	 * reset_lock is preserved.
+> > +	 */
+> > +	lockdep_assert_held_read(&ctrl->reset_lock);
+> > +	up_read(&ctrl->reset_lock);
+> > +
+> > +	pci_lock_rescan_remove();
+> > +	down_read_nested(&ctrl->reset_lock, ctrl->depth);
+> > +}
+>=20
+> [Severity: High]
+> Does re-acquiring ctrl->reset_lock here leave an ABBA deadlock with
+> pci_slot_mutex?
+>=20
+> CPU0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 CPU1
+> ----=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ----
+> down_read(&ctrl->reset_lock)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 mutex_lock(&pci_slot_mutex)
+> mutex_lock(&pci_slot_mutex)
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 down_write(&ctrl->reset_lock)
+>=20
+> =C2=A0*** DEADLOCK ***
+>=20
+> CPU0: pciehp_ist() -> ... -> pciehp_configure_device() ->
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pciehp_lock_rescan_remove() -> pci_scan_sl=
+ot() -> ... ->
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_setup_device() -> pci_dev_assign_slot(=
+)
+> CPU1: aer_root_reset() -> pci_bus_error_reset() -> pci_reset_bridge() ->
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_slot_reset() -> pci_reset_hotplug_slot=
+() -> pciehp_reset_slot()
+>=20
+> In pciehp_configure_device(), pci_scan_slot() and pci_hp_add_bridge() run
+> while ctrl->reset_lock is held and take pci_slot_mutex via
+> pci_dev_assign_slot().=C2=A0 Meanwhile, pci_reset_bridge() takes pci_slot=
+_mutex
+> before calling into pciehp_reset_slot(), which takes ctrl->reset_lock for
+> writing.
 
-When the PWM transitions from one enabled state to another the driver
-doesn't go through pwm_loongson_disable() + pwm_loongson_enable(). The
-reference manual specifies to do that though (as I already noted in my
-review of patch #3). If this is kept (which might be ok if verified
-properly, and pointed out in a comment that this is against the
-recommendation of the docs), I wonder about
+Ok, that's a deadlock, but it's also a pre-existing one and unrelated to my=
+ fix.
 
-	If the register is reconfigured while PWM is running, it does
-	not complete the currently running period.
+This patch only fixes the rescan lock / reset_lock inversion introduced by =
+the
+link-down recovery path, so I'd like to keep it scoped to that.
 
-which is written at the top of the header. If the internel counter is
-not reset but stays at the current value it might happen to be bigger
-than the new period. What happens then?
+> In pci_host_reset_root_port(), where pci_rescan_remove_lock is held aroun=
+d
+> pci_bus_error_reset(), the lock order is pci_rescan_remove_lock ->
+> pci_slot_mutex -> ctrl->reset_lock, which triggers a lockdep circular
+> locking splat against pciehp_configure_device() (pci_rescan_remove_lock -=
+>
+> ctrl->reset_lock -> pci_slot_mutex).=C2=A0 Callers of pci_reset_bridge() =
+that do
+> not hold pci_rescan_remove_lock, such as aer_root_reset() and
+> reset_subordinate_store(), can deadlock at runtime with
+> pciehp_configure_device().
 
-Best regards
-Uwe
+This is BS. How do you see a deadlock here, while also saying that both
+pci_host_reset_root_port() and pciehp_configure_device() start by grabbing =
+the
+rescan lock?
 
---j3qjadi5m6b34qon
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNoAEACgkQj4D7WH0S
-/k4M3Af/bdzRyQtAqgArbTAxryZh6kHf6wBtkFT2oBqylMf582BW05ApWC5YNnYv
-GXg6K8Bu+0BskANQ71ZW0BrHM88ux20oHbKqrk7hSPOKIZVk/Jt8EJb5xAMbleEQ
-iL20/BmfADU0O/Ig6K7H3NsBr/ThK5BXGCGI7OC1XfyQ7saLQDFNH0g962+07W7x
-+wmz0B7MLuYZU/1E7jfWGe8Ak2Bqnb7/7v4HLzY9SU1BRDG6GxUrWA/gn2OkhQlt
-Hkx0wDmZGlR8ZuIfXKzBFotjOaJWrxJTfjxlbA9Nmr6xmBjHNbT6E+7Ya7QfmwJV
-BzwRg/a3liJoG40wqqEXqoSMNFxOgw==
-=BMFT
------END PGP SIGNATURE-----
-
---j3qjadi5m6b34qon--
+-Paul
