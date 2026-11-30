@@ -1,80 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796044025;
-	b=0xQvrADt2VLJpPLW5lXwflH6LZ70FDJycRrzpOB/Hy9+TnRk4WUAGa75bfvPgljiZPAm
-	 qc06LyU5qSfka4jIwqEu1T9vxpxfwJZDXKNXPTyWxEi7iC9wj4CMy+FQtqdj5b3tbwFvk
-	 OuQ9Hu2qKkQm4xIVsUnZS1IttzPcBHqspteRRcxG+jdF9+v2Hg0VafqlJnF9qz5Q3/Te3
-	 xxv+zldWwWCOTnHVuCBT+nii+5WDIlsdYX5VvjLLr3E/sJj43SPpYBvCIiEoXTIuDO5MG
-	 LlE/ssUNzthpPf552BPrkQB3zuoPN0vi1kZjGVlKzes1r6nH4fUS9nOTK8YnxQkjQ1Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044025;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9/tv4mG5XfHiQcVqoazWxS0Xnu/eIW4VrhD3VWaOHeo=;
-	b=IpO53uUET30SVdmZZT8zNYxt93B3+YOQRpwsSrZhutA19J6VSixUlmvFmwaduTco9ZzY
-	 DrfU546bVnp3+Ck5gXQgcl+p1YOjwwbIefcDTuJcO6lkkoZqWRoiCbwnr1X/ChT69fWhX
-	 wX+H4Bht2rer1Kr74UIX4p7xGzCcAPmT60gb4pTCjgMDZ+pPGBgM/S7e0nOZLyXJ2LS0R
-	 UY7OJfTK+cUEw1P6P31ZQV+YTgSfSTUIZmpGMpUzD+QMLh5u+H2cc5+QpZijdZpF+yTHW
-	 GkNf/nPX43sCgXNCvvuLliCvdWQAISwgK5TXkzSy/LWK0SeGQ8ahHJ/4Q5GA26dmGMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PRBqQ2iR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796044075;
+	b=d/fmqImh9sLx/yApE+qMW3uHyqCKRWHwW5NsRNp7oDtucLcI6hRqYJUw6uIZ6i42srZR
+	 wHNPRFI6tA0h7kA0S+hAjY8rnTfm9DLM1xb80eGY1VI3XskaHYCZkNFPZ4EaytSs2bfLd
+	 0ZYwyI225xUZzvXNM+Y9eC4LW4IyAIYTSEZcaZAO08o7TPFzJAznBkLIBAlloBuAh3smQ
+	 Sw559v5OaRgoXyHvWeCoI1a0Iij6/EFJwj1GZHnZjogzBMzA79JmhLS6Xs1cfhz0nMUoe
+	 baKoelMSZNWXxW5ltok67FLERQTAEYQjbU7AsqEgQHxsVuZY52X8+16BpUfzu6JlOng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044075;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=AWxXeFUPulNh7X/kiGNhPetONcLM37g61mTiP8qMVrg=;
+	b=BxiHoND15XNDJtu4H1ezUs9UwvFmq5sA27GX4qQaAppe5TV32kIZGCFXi8u/oXwVDINM
+	 fp4KoHoklCZGuazR7Eltb2193aqBiegSWQCIKKcdEgjyOlsZPJ7shtjGJAEDpmm9+0TFn
+	 oEIsdH+7cS+7MuuyLPiAo7VC1qtq15Z77WJ1fNPQm/YYZgFtNYP4LVxn91dGdGnVWIrcr
+	 ihb3vDD1KSbKnQoloMw7KtU51jMytMb5AULfCVWucGQJpQIQKtkysrJqjOO4MXllg3Kom
+	 b9g2ubezEtqEg+wjD5Wbd4oDgaL0CSMOXcoJ29Ii1LbwGWy8eEuf2kpmydrS0/Qn/cg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FDYUxuec;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E198606A327;
-	Mon, 30 Nov 2026 13:07:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E198606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BCE5606A31C;
+	Mon, 30 Nov 2026 13:07:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BCE5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PRBqQ2iR
-Received: from hardanger.blackshift.org (p20030102af17cb000b6919cc16900304.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:b69:19cc:1690:304])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 155E6205BA7;
-	Mon, 30 Nov 2026 14:07:02 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796044022;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9/tv4mG5XfHiQcVqoazWxS0Xnu/eIW4VrhD3VWaOHeo=;
-	b=PRBqQ2iRLFZ1RNxS1mq5fod1sWGtR/zcZ/4d1zWCm69Fx2oAMT8bsbd7+LQavjeKPQ8VlQ
-	zSmOTB8uGCWf/Zzht/Yx4mv3/kgGl5gu8xAfKyNOFMRv20Waj/QEWlXuRqHuCI1e9X5uq1
-	yXAVCxLTGinapJzYMRXVvbjqfOH6v+Zrbb5vSU2acRZz/pgJQH5Ah5vtehfOmmNSfT4api
-	8RRhu+LeOeQieLDsfOzxp6wgUvL8Mnz86QAS0k2dwjSoa51OccZ31VTEhtZiHeeATk+OOF
-	DIkFsU/1KTP763ATJLdzRecqdKq8md7Mx9158lkXhEHFgdoUUYVHEKzAagPcAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796044022;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9/tv4mG5XfHiQcVqoazWxS0Xnu/eIW4VrhD3VWaOHeo=;
-	b=AKuGGx2KwB8KAIagDtU2mgMnOsIOdgBulz7ZIir5WVp26YVIncS6J22EnfYU8mXxwLjpap
-	ecPto8QIGrhp5AXYm2vqbRbY/TThOzqsiefAG6IUC8lknYbKjCCNY9XZb1I/qPjne3C3JN
-	1ppyqfM/yJtwVg+V/FpiqoZ839lmxjkP0Gu+FGe+/NVHLl7LuLK3CnZ7Vad9JTf5IA0SE4
-	L+mpL9KPmn7CXm/qBTx4H4OsO/clEwleTHLaxIkZBwIauMrmG9mjuvuoN2sGmNoJnQWQ2b
-	TZ5WTMBFRGJnsfu5i4Wy8XwbZ1Lf6e+pmsaWvw4Lh6lGQMbTqBALzb4Dpp3XIA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796044022; a=rsa-sha256;
-	cv=none;
-	b=LWSczUKYOY4eU+bVTNoY4GMqdb3f1o/sdFPXUN+k4xf4rf6ixIteJ8CFXkf5C03TQmZmXX
-	swBdDw1wLLoRTx6QGG4OTotZh8Q+YnHVN8xMP3DJdlaXwI2GCqjr0PdoQS+fW/PytumCBt
-	PaJlKZyI27oaNB4oZrfKMeSqAQeHAr5bn9CBB0l2Izz8bGN7f8BD8rZdm3knwr5A+U7A+y
-	OcRB+60U1F+YXwGQK4R/VYGlUMhe36i+HtnM31SecAJBlv4+itGZgWNWEAK9TVWSLnPfwY
-	U7ll6BbbXQiLfNGT5gSmt8h0G4bokG8niLtEO73r5ayoSSjumY7lniKGYpXjqA==
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-Date: Mon, 30 Nov 2026 14:06:51 +0100
-Subject: [PATCH can-next v3 4/6] can: bittiming: register_candev(): reject
- unusable bit-timing constants
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=FDYUxuec
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9Yafm2796779;
+	Mon, 30 Nov 2026 13:07:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=AWxXeF
+	UPulNh7X/kiGNhPetONcLM37g61mTiP8qMVrg=; b=FDYUxueclhmVPcgpITMhuG
+	bTqrCwAyzC+SzAwqvc83ZgxCKjapRWO6bQXTsITFo5OXKPLMtQFZh43VeaEdqBuu
+	LKIqZ73SOmqi1jtgzk487qzzkWIQ3mXlbsM9pFNiozVh2PDzF+DGUTN3UY9QsLgx
+	85Uy4USvSHrdlRAM0rJV7Fi7nIJLc0Av7Ruaor6OR//7HJGFAOGie/vu6P3U97zd
+	weIrIqmqItL3gPE8YI7yNhHqOWba/ql85WXjHXeKybqHtKT+Xr9yq8cwDM8sPYIg
+	CF/xLIjdgpX7bpzV2RvSKUiR37ziPce7oNgrKiZSp/QW4hnSXP78mBpEVewAXzQw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pktyfhw-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 13:07:31 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YGC93927071;
+	Mon, 30 Nov 2026 13:07:31 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j899s54xs-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 13:07:31 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUD7Up262063086
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 30 Nov 2026 13:07:30 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 473B75805F;
+	Mon, 30 Nov 2026 13:07:30 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 18E0A58054;
+	Mon, 30 Nov 2026 13:07:29 +0000 (GMT)
+Received: from li-43857255-d5e6-4659-90f1-fc5cee4750ad.ibm.com (unknown [9.61.1.114])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 13:07:28 +0000 (GMT)
+Message-ID: <f565208e83ccca0f27ee62bee9716096ce078829.camel@linux.ibm.com>
+Subject: Re: [PATCH RESEND v2] ima: initialize the real inode attributes of
+ the iint cache
+From: Mimi Zohar <zohar@linux.ibm.com>
+To: Cai Xinchen <caixinchen1@huawei.com>, roberto.sassu@huawei.com,
+        dmitry.kasatkin@gmail.com, eric.snowberg@oracle.com,
+        paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+        amir73il@gmail.com
+Cc: linux-integrity@vger.kernel.org, linux-security-module@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+        lujialin4@huawei.com
+In-Reply-To: <20261127072129.2162668-1-caixinchen1@huawei.com>
+References: <20261127072129.2162668-1-caixinchen1@huawei.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 08:07:28 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,185 +99,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-bittiming-fix-conversion-v3-4-e61f92dc76d0@pengutronix.de>
-References: <20261130-bittiming-fix-conversion-v3-0-e61f92dc76d0@pengutronix.de>
-In-Reply-To: <20261130-bittiming-fix-conversion-v3-0-e61f92dc76d0@pengutronix.de>
-To: Marc Kleine-Budde <mkl@pengutronix.de>, 
- Vincent Mailhol <mailhol@kernel.org>, 
- Oliver Hartkopp <socketcan@hartkopp.net>, 
- Wolfgang Grandegger <wg@grandegger.com>, 
- "David S. Miller" <davem@davemloft.net>
-Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
- YuanZhe Liu <25031212351@stu.xidian.edu.cn>, stable@vger.kernel.org, 
- Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
-X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5563; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=REjI7Qug0oX1kBb3pBsM4WZyl29rWcR9fQOs+3jG078=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYsjmLfmQWKpckR/MUS6l/uT/kqCpoqqrD1rpNCqdVZ/Pm
- 3l2XqF6RykLgxgXg6yYIsvSHycUBQIdSntfJkyCmcPKBDKEgYtTACbS+4iRYeO2kInly+boXbSS
- /OCTaPio437KG51tl7ZuYZ/sx+PYUs3w31HtkX5/h4z/ebm+86q/Htt3rTobe+ai3JqM5Xe25We
- UcwAA
-X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
- fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b0d7514 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8
+ a=i0EeH86SAAAA:8 a=IVVy8AlUIB0KSHSTvWEA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA1MiBTYWx0ZWRfX4VH0d53R1ACV
+ 8Ipi0aAuOJ9iB0+D09548dUB3nJznQWmT+5k3ZgXmi6J5bj1gSwUidOCX6vFYfScFY4fyn10WuL
+ DiHMiAzNy4XtEBDSeqJafnV7lAQUlPFSZbM4pz2DEvkhLcU6FV+lumIA+qm81jhdEM9ymF1QIQf
+ vN22jLbAN+wWXSQ0mRYdCLDYiof+n0w1bHqiba0vxI8jIq2w76sywNQZMwRSHzfG39rJmKEUpi/
+ ekZ1GwY/FFjbT7Fbv5m2NHiYl+tNCzpGhba2n24ak7d2b969tUUBO/NOa3j6DVZlF+b3t9EcxbN
+ 5UyBGBEbYMHeT6h4yoNM1LBBlWGMKt4skS2/7p5M7diBB9wXP3hAZuPyiqb3hkDOUE8jhhQGTEI
+ K7MUKPy4RD2GiCkUYvdcNRY7QVV2C6Jp7ZwhYpUhs0QGQCtisDFCmahU/DbecLDgYLWnDxON5xK
+ ozAQGYXjWh8Zqy5elwA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA1MiBTYWx0ZWRfXwCQ3fAknIn4Z
+ pBm1S8d1O9tm+CtW6bCP/jJMhOd8pEwR+26DwF3HFh8J67ihAQT1mReIDvM6h/RgxhGA33sqOKE
+ mOfSgasbGXfbr5CZ38gDV0593SSdNfQ=
+X-Proofpoint-ORIG-GUID: oQPhUwNBVzxTdWbpwsttkXVLicIq7HGU
+X-Proofpoint-GUID: 6Yc6E58hPcPVWBMUELdEikLwQksxi5Mm
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
+ suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2611300052
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+On Fri, 2026-11-27 at 15:21 +0800, Cai Xinchen wrote:
+> ima_iint_cache objects are allocated with kmem_cache_alloc() from a
+> dedicated slab whose constructor only runs once, when the slab is first
+> created; the constructor does not run again when a freed object is
+> reallocated.  ima_iint_init_always() resets all iint fields except
+> real_inode.ino and real_inode.dev, which therefore keep the values of
+> the previously freed iint.
+>=20
+> integrity_inode_attrs_changed() reads those fields in
+> process_measurement() to detect changes to the backing file on stacked
+> filesystems.  The fields are normally written by
+> integrity_inode_attrs_store() from ima_collect_measurement(), but the
+> IMA_HASH path sets IMA_HASHED without calling it, so on the next file
+> open the stale, uninitialized ino and dev are read.  Depending on the
+> residual values, IMA may skip re-evaluating a file whose backing data
+> or metadata changed, or needlessly re-evaluate it.
+>=20
+> At allocation time there are no valid real-inode attributes yet, so
+> clear the entire real_inode structure.  On stacked filesystems the
+> first comparison against the underlying real inode will then fail until
+> ima_collect_measurement() stores the real inode's attributes, which is
+> the safe, conservative direction.
+>=20
+> Fixes: b836c4d29f27 ("ima: detect changes to the backing overlay file")
+> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
 
-can_bittiming_const_valid() is the hook register_candev() uses to verify
-the constants a driver registers, but it only looks at sjw_max. The values
-can_calc_bittiming() and can_calc_pwm() depend on are not checked.
+Thanks, Cai.  The patch is already queued in the next-integrity branch of l=
+inux-
+integrity.
 
-gs_usb builds its struct can_bittiming_const and its clock frequency from
-the response of the GS_USB_BREQ_BT_CONST control request, so both come from
-the USB device. A device that reports brp_inc = 0 crashes the kernel with a
-division by zero as soon as a user with CAP_NET_ADMIN configures a bitrate:
+https://git.kernel.org/pub/scm/linux/kernel/git/zohar/linux-integrity.git/l=
+og/?h=3Dnext-integrity
 
-  Oops: divide error: 0000 [#1] SMP KASAN
-  RIP: 0010:can_calc_bittiming+0x3dd/0xcd0
-  Call Trace:
-   can_get_bittiming (drivers/net/can/dev/bittiming.c:146)
-   can_changelink (drivers/net/can/dev/netlink.c:594)
-   rtnetlink_rcv_msg (net/core/rtnetlink.c:7137)
-
-Controllers may read the bit timing constants via USB, check the
-minimum/maximum values and avoid divide by zero in the calculation.
-
-Also limit the bit time to CAN_MAX_BIT_TIME_TQ. The loop in
-can_calc_bittiming() walks all time segment candidates from the maxima down
-to the minima; with a bit time near U32_MAX its bounds wrap around and the
-loop does not terminate while RTNL is held. The bit times of the currently
-supported controllers stay well below the limit.
-
-can_calc_bittiming() also divides by the clock frequency, gs_usb and ucan
-take it from the device as well, so reject a zero frequency while the
-device is registered. The data bit timing builds on the nominal bit timing:
-CAN-FD requires CAN-CC, CAN XL requires CAN-FD, and the XL PWM constants
-require CAN XL, validate the constants along the chain.
-
-Reject unusable values during registration, so that a device or driver
-handing out such values fails to probe instead of taking the kernel down
-later.
-
-Fixes: d58ac89d0d38 ("can: dev: register_candev(): ensure that bittiming const are valid")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
----
- drivers/net/can/dev/dev.c | 74 ++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 70 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/can/dev/dev.c b/drivers/net/can/dev/dev.c
-index 3207c0e08712..705c1968b3a6 100644
---- a/drivers/net/can/dev/dev.c
-+++ b/drivers/net/can/dev/dev.c
-@@ -13,6 +13,7 @@
- #include <linux/kernel.h>
- #include <linux/netdevice.h>
- #include <linux/of.h>
-+#include <linux/overflow.h>
- #include <linux/slab.h>
- #include <linux/workqueue.h>
- 
-@@ -595,15 +596,54 @@ static int can_get_termination(struct net_device *ndev)
- 	return 0;
- }
- 
-+/* Upper bound for the bit time in time quanta. The limit keeps the time segment scan in
-+ * can_calc_bittiming() bounded.
-+ */
-+#define CAN_BIT_TIME_TQ_MAX 1024
-+
- static bool
- can_bittiming_const_valid(const struct can_bittiming_const *btc)
- {
--	if (!btc)
--		return true;
-+	u32 bit_time;
-+
-+	/* Controllers may read the bit timing constants via USB, check the
-+	 * minimum/maximum values and avoid divide by zero in the calculation.
-+	 */
-+	if (!btc->tseg1_min || btc->tseg1_min > btc->tseg1_max)
-+		return false;
-+
-+	if (!btc->tseg2_min || btc->tseg2_min > btc->tseg2_max)
-+		return false;
- 
- 	if (!btc->sjw_max)
- 		return false;
- 
-+	if (!btc->brp_min || btc->brp_min > btc->brp_max || !btc->brp_inc)
-+		return false;
-+
-+	if (check_add_overflow(btc->tseg1_max, btc->tseg2_max, &bit_time) ||
-+	    check_add_overflow(bit_time, CAN_SYNC_SEG, &bit_time) ||
-+	    bit_time > CAN_BIT_TIME_TQ_MAX)
-+		return false;
-+
-+	return true;
-+}
-+
-+static bool
-+can_pwm_const_valid(const struct can_pwm_const *pwm_const)
-+{
-+	u32 shortest_symbol;
-+
-+	if (pwm_const->pwms_min > pwm_const->pwms_max ||
-+	    pwm_const->pwml_min > pwm_const->pwml_max ||
-+	    pwm_const->pwmo_min > pwm_const->pwmo_max)
-+		return false;
-+
-+	/* can_calc_pwm() divides by the shortest PWM symbol. */
-+	if (check_add_overflow(pwm_const->pwms_min, pwm_const->pwml_min,
-+			       &shortest_symbol) || !shortest_symbol)
-+		return false;
-+
- 	return true;
- }
- 
-@@ -632,8 +672,34 @@ int register_candev(struct net_device *dev)
- 	    (priv->bittiming_const || priv->fd.data_bittiming_const))
- 		return -EINVAL;
- 
--	if (!can_bittiming_const_valid(priv->bittiming_const) ||
--	    !can_bittiming_const_valid(priv->fd.data_bittiming_const))
-+	/* Validate CAN clock and CAN-CC bittiming */
-+	if (priv->bittiming_const &&
-+	    (!priv->clock.freq ||
-+	     !can_bittiming_const_valid(priv->bittiming_const)))
-+		return -EINVAL;
-+
-+	/* For CAN-FD:
-+	 * Ensure CAN-CC bittiming and validate CAN-FD bittiming
-+	 */
-+	if (priv->fd.data_bittiming_const &&
-+	    (!priv->bittiming_const ||
-+	     !can_bittiming_const_valid(priv->fd.data_bittiming_const)))
-+		return -EINVAL;
-+
-+	/* For CAN XL:
-+	 * Ensure CAN-FD bittiming and validate CAN XL bittiming
-+	 */
-+	if (priv->xl.data_bittiming_const &&
-+	    (!priv->fd.data_bittiming_const ||
-+	     !can_bittiming_const_valid(priv->xl.data_bittiming_const)))
-+		return -EINVAL;
-+
-+	/* For CAN XL PWM:
-+	 * Ensure CAN XL bittiming and validate CAN XL PWM constants
-+	 */
-+	if (priv->xl.pwm_const &&
-+	    (!priv->xl.data_bittiming_const ||
-+	     !can_pwm_const_valid(priv->xl.pwm_const)))
- 		return -EINVAL;
- 
- 	if (!priv->termination_const) {
-
--- 
-2.53.0
-
+Mimi
