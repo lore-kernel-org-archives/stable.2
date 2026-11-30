@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796014344;
-	b=IXrSBID8ahdF2rhI7Ql9vfecEtElPlB03a+crhhmiw6Iu6D/x2VMTpG0kGU7YI2J7Nb7
-	 heK0x1ZejvrfK2DEOdER4uDZmfSTTOulKG4BcNuyDMoCyT4fHp/vTeM85Icc0aB6xkpuK
-	 vs9oD1rEPZYEllkNo8HFN3qw+kUlWNHNf9FZlp6Z+mX5L7M51Zno9mRTXFeiis8DgJ1w5
-	 Yb5TLZQ+jbFIIxESuK9LBV/rY+qGgdtB7nmOdQNX+ZGhmnkgeJGUuz6L7gBAitVhIxBIR
-	 n4OyUpG3B1cht0GRuD0qdF8kQPN2FBhyfb5xqyKkY8y7JGhm7hGSolQ1rH4aBZ+thIA==
+	t=1796014343;
+	b=B9QJp+FXZgP76hgsU3nRAnu/Feh9rFGPeryRW7tY3XEQ05dpqzGg9uaFd0ybNlHRP2XH
+	 9aFQX/8yDaVirhCIkYKyFR0Br2dMgbdnZq0ghKSRau/ZOEEAjCFjC0JZXddrZr8rfiLTW
+	 Kg+Q3LiUVrF3c0E0dcPcXRfrDGysHgrfwW75eyWwAWBJ8rN/JRGU4ubu4FHbBB1W/ekTG
+	 AunRDm3wtT0OyO8z9AMClFJ2gsVDELJSqgJsAzz+mNfVaP3aGS5xZfRKn5bXxsWtFsNz6
+	 KHvKAseUvN8u//2ykXTpIwbzZ0EvmfVoDz3LfZbYxUmEozcoOdOaSR1nPSQNDSN4J/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014343;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Y/cdkWfmTCPgtZ8Gi4SOgsrQgupS6VI2MGD8vWMFhoQ=;
-	b=OagAYzft5eP73Limh9U73qJw/1ZLi54JTeD1qyByxHl/isaGlADEiqxV//g6tayLOnyC
-	 /eMSPiFaGtFL5yfmUXofAgLtxonD0THeYvElcNvM1bZ7n1nRwE6qpqkKkwEEhjARcX1vi
-	 vfrtYFHTXmCAsZalvbE7FQRG6aV3UWiOVcVvK00s5GEBxpqtYkpkUoiCaL8cYMjH11E6e
-	 BZNDg2Mp4fBORZrGsjWnbCUE20dz8KDYmg4bkSDOyIm0lj3CGOV4MKq+O+xTn2ftcR73p
-	 HrA3V7GOkb1173exJOUKahBvsffFs0FsmaS2WGyRSAxv8Hef8RWa/Dc+wvIeWamagmg==
+	bh=Xx3fGZm2WBcPM96AQVPwnARVkYzeY0SKSmvMYwfPxSY=;
+	b=zc1Pa1T9oKYECQUbwKwRI6tqDe3CgecwMI/PY/iFHlirNVmSh0m5fWpIbEgo0luvGUde
+	 fIOkFVKuvxIqrydV2X5dvSztaOjVU/GQAas6ju9Hhd/43w3gugSBue81+cJgX04JSvBDL
+	 zQD2MbyvmIMIEnMc/dP1sVMY7csWBLln3P6J9hMWXFCjgk1e9RKxnhSUAYioMfng76T5p
+	 POU04dQsv2W2u4ZeIRxuAmMCmVqyxqnba7T6Szcpavtu2a8CToEDZX55yfqrNE3ldL4kW
+	 XY1SS57qHj9FgQEWGNG3rrIXZhz/P/Iw7uwFr2xyO8aJiaJue0kTSExbTfb+YoeUz8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oe+9HGEW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXqz0Xu0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C42606A33A;
-	Mon, 30 Nov 2026 04:52:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oe+9HGEW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C2E11F00899;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30471606A31C;
 	Mon, 30 Nov 2026 04:52:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XXqz0Xu0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33CEA1F000C1;
+	Mon, 30 Nov 2026 04:52:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796014344;
-	bh=Y/cdkWfmTCPgtZ8Gi4SOgsrQgupS6VI2MGD8vWMFhoQ=;
+	s=k20260515; t=1796014343;
+	bh=Xx3fGZm2WBcPM96AQVPwnARVkYzeY0SKSmvMYwfPxSY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Oe+9HGEWcIP/xj3NWE5Ml0eOr7qghJmEXeNK663ZlQG2Q+KSyfTRcPgV9Lpfr9Zge
-	 JrFW55W+cAmFas8zYkCjuupcXkjeLMngSQWGRUYCuSeL0sMxDCNq/79R2SAxH8+Re1
-	 CKlBQ4nfEeHwRpU/esrS232/1DOyzzFbSIbI6ib6C7uxP2sqkyK+aaGsXINHYRYD2V
-	 XJSVpct/txwp+GEmo7PWBm9Q+8e9WiAExiVVNFEoouzr5AmJlvp4GEpWNjwwTkgIb2
-	 oaLhOAg+DHHdEvpMIvv7tRDfHE/SpGIYCa759z4qT/+So5/sEcGaOtLFmsIeEafJXD
-	 PvpKm6INXObAw==
-Subject: Re: [PATCH ipsec 3/3] xfrm: iptfs: keep outer packets within pkt_size
+	b=XXqz0Xu0SqEx+LxZiiHig+zlwxbEgX8f+QbtYEA31kePWlIlVYrKO/HDcEwKQ0fqr
+	 n8Q+jbWUTGLz3lxWYq1bHWnFlyqBZQrJb/Jnga5VRLgKp+2SFcO/k5ClLfk8U8mc5s
+	 99AO6uKCsUitkAqw0p8wPaAo2xLW1z9N0tuhYqLaoMVA7d599vHORdZb48y6ph1o4X
+	 CxVz2LMECuYJxmccYNH8GnsfJ16fEBJ9DwbE99OM1J3fB8qp6MpK7qFJziepI97ygM
+	 NA+Se7MyXmwXgULa9we08B4ucjWpgTfza7bDQwircjep0QJwC5/JdA3Na0l2T419XF
+	 +YzvoX1TSS+7A==
+Subject:
+ Re: [PATCH ipsec 1/3] xfrm: iptfs: don't let the inner MTU wrap around
 From: netdev-bot+sashiko@kernel.org
 To: opensource@andrii.net
 Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  horms@kernel.org, willemb@google.com, chopps@labn.net, netdev@vger.kernel.org,
  ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Mon, 30 Nov 2026 04:52:23 +0000
-Message-ID: <179601434315.3146.14435933528551398228@kernel.org>
-In-Reply-To: <d72476bc-56b1-4d0a-8e1b-e21107a51564@mid.andrii.net>
-References: <d72476bc-56b1-4d0a-8e1b-e21107a51564@mid.andrii.net>
-X-sashiko-severity: Medium
+Date: Mon, 30 Nov 2026 04:52:21 +0000
+Message-ID: <179601434170.3146.9884657168587090352@kernel.org>
+In-Reply-To: <10ceac4a-a93a-4ed9-9ea5-356c931664fe@mid.andrii.net>
+References: <10ceac4a-a93a-4ed9-9ea5-356c931664fe@mid.andrii.net>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -64,132 +65,132 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] This patch checks pkt_size only once, in iptfs_user_init(),
-  against the header_len the SA has when it is created.
+- [Low] This patch makes __iptfs_get_inner_mtu() return 0 when nothing
+  fits.
+- [Low] The kernel-doc of iptfs_get_inner_mtu()
+  (net/xfrm/xfrm_iptfs.c:2535) still says 'Return: Correct MTU taking in…
 
 --
 
-xfrm: iptfs: keep outer packets within pkt_size
+xfrm: iptfs: don't let the inner MTU wrap around
 
-This commit removes payload_mtu. iptfs_get_cur_pmtu() now converts
-XFRMA_IPTFS_PKT_SIZE into an inner data budget with
-__iptfs_get_inner_mtu() each time it is used, so ESP padding, trailer
-and ICV are counted, and header_len changes from SA migration are
-picked up. iptfs_user_init() also refuses a pkt_size that leaves no
-room for data.
+This patch makes __iptfs_get_inner_mtu() return 0 instead of wrapping
+around when the outer MTU is too small for the SA overhead. It also drops
+such packets in iptfs_output_queued(). The get_inner_mtu callback raises
+the 0 to 1, as xfrm_state_mtu() does.
 
 > diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-> index 9ecc2a39b6543..172da3940a32f 100644
+> index 76272b0a18296..ea88c6618ca73 100644
 > --- a/net/xfrm/xfrm_iptfs.c
 > +++ b/net/xfrm/xfrm_iptfs.c
 
 [ ... ]
 
-> @@ -1812,11 +1810,13 @@ static int iptfs_get_cur_pmtu(struct xfrm_state *x, struct xfrm_iptfs_data *xtfs
->  			      struct sk_buff *skb)
+> @@ -2505,17 +2506,25 @@ static int iptfs_prepare_output(struct xfrm_state *x, struct sk_buff *skb)
+>   * @x: xfrm state.
+>   * @outer_mtu: the outer mtu
+>   *
+> - * Return: Correct MTU taking in to account the encap overhead.
+> + * Return: Correct MTU taking in to account the encap overhead, or 0 if the
+> + * outer MTU leaves no room for data.
+>   */
+>  static u32 __iptfs_get_inner_mtu(struct xfrm_state *x, int outer_mtu)
 >  {
->  	struct xfrm_dst *xdst = (struct xfrm_dst *)skb_dst(skb);
-> -	u32 payload_mtu = xtfs->payload_mtu;
->  	u32 pmtu = __iptfs_get_inner_mtu(x, xdst->child_mtu_cached);
->
-> -	if (payload_mtu && payload_mtu < pmtu)
-> -		pmtu = payload_mtu;
-> +	/* Converted here rather than once, as migration can change
-> +	 * header_len.
-> +	 */
-> +	if (xtfs->cfg.pkt_size)
-> +		pmtu = min(pmtu, __iptfs_get_inner_mtu(x, xtfs->cfg.pkt_size));
->
->  	return pmtu;
+>  	struct crypto_aead *aead;
+> -	u32 blksize;
+> +	u32 blksize, overhead, payload;
+>  
+>  	aead = x->data;
+>  	blksize = ALIGN(crypto_aead_blocksize(aead), 4);
+> -	return ((outer_mtu - x->props.header_len - crypto_aead_authsize(aead)) &
+> -		~(blksize - 1)) - 2;
+> +	overhead = x->props.header_len + crypto_aead_authsize(aead);
+> +	if (outer_mtu <= overhead)
+> +		return 0;
+> +
+> +	payload = (outer_mtu - overhead) & ~(blksize - 1);
+> +	if (payload <= 2)
+> +		return 0;
+> +
+> +	return payload - 2;
 >  }
-> @@ -2589,13 +2589,12 @@ static int iptfs_user_init(struct net *net, struct xfrm_state *x,
->  	}
->  	if (attrs[XFRMA_IPTFS_PKT_SIZE]) {
->  		xc->pkt_size = nla_get_u32(attrs[XFRMA_IPTFS_PKT_SIZE]);
-> -		if (!xc->pkt_size) {
-> -			xtfs->payload_mtu = 0;
-> -		} else if (xc->pkt_size > x->props.header_len) {
-> -			xtfs->payload_mtu = xc->pkt_size - x->props.header_len;
-> -		} else {
-> +		/* pkt_size is the whole outer packet, ESP padding, trailer
-> +		 * and ICV included; iptfs_get_cur_pmtu() converts it.
-> +		 */
-> +		if (xc->pkt_size && !__iptfs_get_inner_mtu(x, xc->pkt_size)) {
 
-[Severity: Medium]
-This check only runs when the SA is created, against the header_len the
-SA has at that point. Is it also needed on the migration path, given that
-the new comment in iptfs_get_cur_pmtu() says migration can change
-header_len?
+[Severity: Low]
+Only iptfs_get_inner_mtu() raises the new 0 return value to 1.
+iptfs_get_cur_pmtu() is the other caller, and it passes the raw value
+through:
 
-On migration, xfrm_state_migrate_create() goes through
-xfrm_state_clone_and_setup()->iptfs_clone_state(). That function
-kmemdup()s orig->mode_data, so cfg.pkt_size is copied unchanged:
+net/xfrm/xfrm_iptfs.c:iptfs_get_cur_pmtu() {
+	...
+	u32 pmtu = __iptfs_get_inner_mtu(x, xdst->child_mtu_cached);
 
-net/xfrm/xfrm_iptfs.c:iptfs_clone_state() {
-    ...
-	xtfs = kmemdup(orig->mode_data, sizeof(*xtfs), GFP_KERNEL);
-    ...
+	if (payload_mtu && payload_mtu < pmtu)
+		pmtu = payload_mtu;
+
+	return pmtu;
 }
 
-xfrm_state_clone_and_setup() then sets x->props.family = m->new_family
-and may set a new encap. After that, xfrm_init_state() rebuilds
-header_len. iptfs_init_state() takes the clone branch, and
-iptfs_user_init() is not called again:
+Take a dont_frag SA whose outer MTU is at most the overhead, such as the
+IPv4 MTU 68 with AES-CBC-256/HMAC-SHA512-256 case from the commit
+message. In that case iptfs_output_collect() passes pmtu == 0 to
+iptfs_is_too_big(). That function treats every packet as too big and
+reports the 0:
 
-net/xfrm/xfrm_iptfs.c:iptfs_init_state() {
-	if (x->mode_data) {
-		/* We have arrived here from xfrm_state_clone() */
-		xtfs = x->mode_data;
-	} else {
-    ...
-	__iptfs_init_state(x, xtfs);
-    ...
+net/xfrm/xfrm_iptfs.c:iptfs_is_too_big() {
+	...
+	if (sk)
+		xfrm_local_error(skb, pmtu);
+	else if (ip_hdr(skb)->version == 4)
+		icmp_send(skb, ICMP_DEST_UNREACH, ICMP_FRAG_NEEDED, htonl(pmtu));
+	else
+		icmpv6_send(skb, ICMPV6_PKT_TOOBIG, 0, pmtu);
+	...
 }
 
-Take AES-GCM as an example. On IPv4 the overhead is 52 bytes with 4-byte
-alignment, so iptfs_user_init() accepts a pkt_size of 60 to 79. After
-migration to IPv6 the overhead becomes 72. __iptfs_get_inner_mtu(x,
-pkt_size) then returns 0, and iptfs_get_cur_pmtu() returns
-min(pmtu, 0) = 0. UDP encap adds 8 bytes and opens a similar window.
+Would this put an MTU of 0 in the ICMP FRAG_NEEDED and PKT_TOOBIG
+messages and in the socket error queue? For the same SA,
+xfrm_state_mtu() reports 1.
 
-With pmtu == 0, could every outbound packet on the migrated SA be
-dropped? Without dont_frag, iptfs_output_queued() drops each one here,
-and only LINUX_MIB_XFRMOUTERROR is incremented:
+Before this patch the value wrapped to about 4G, so this path never ran
+for this configuration. iptfs_output_queued() drops on !mtu without
+reporting any MTU, so this enqueue path is the only place that reports 0.
 
-	if (!mtu || (skb->len > mtu && xtfs->cfg.dont_frag)) {
+The later patches in the series leave iptfs_get_cur_pmtu() and
+iptfs_is_too_big() unchanged here. After "xfrm: iptfs: keep outer packets
+within pkt_size", iptfs_get_cur_pmtu() still returns 0 when
+child_mtu_cached leaves no room.
 
-With dont_frag set, iptfs_output_collect()->iptfs_is_too_big() would
-send ICMP_FRAG_NEEDED or ICMPV6_PKT_TOOBIG advertising an MTU of 0, or
-call xfrm_local_error(skb, 0), for every packet.
+The packets are dropped either way, so only the reported value differs.
+Should iptfs_get_cur_pmtu() or iptfs_is_too_big() use the same "?: 1"
+floor so both paths report the same MTU?
 
-Before this patch, the stale payload_mtu stayed non-zero, so traffic
-kept flowing after such a migration. iptfs_get_inner_mtu() keeps a
-"?: 1" floor so it never returns 0. iptfs_get_cur_pmtu() has no
-equivalent.
+>  
+>  /**
+> @@ -2532,7 +2541,8 @@ static u32 iptfs_get_inner_mtu(struct xfrm_state *x, int outer_mtu)
+>  	/* If not dont-frag we have no MTU */
+>  	if (!xtfs->cfg.dont_frag)
+>  		return x->outer_mode.family == AF_INET ? IP_MAX_MTU : IP6_MAX_MTU;
+> -	return __iptfs_get_inner_mtu(x, outer_mtu);
+> +	/* Like xfrm_state_mtu() for the other modes, never return 0 */
+> +	return __iptfs_get_inner_mtu(x, outer_mtu) ?: 1;
+>  }
 
-Could the pkt_size check be repeated in the clone path of
-iptfs_init_state() after __iptfs_init_state() recomputes header_len, so
-that such a migration fails instead of creating an SA that drops all
-traffic?
+[Severity: Low]
+This isn't a bug, but the kernel-doc above iptfs_get_inner_mtu() still
+says:
 
->  			NL_SET_ERR_MSG(extack,
-> -				       "Packet size must be 0 or greater than IPTFS/ESP header length");
-> +				       "Packet size must be 0 or greater than IPTFS/ESP overhead");
->  			return -EINVAL;
->  		}
->  	}
+ * Return: Correct MTU taking in to account the encap overhead.
+
+The function now also returns 1 when the outer MTU can't carry any data.
+The patch updated the Return: line of __iptfs_get_inner_mtu() for its 0
+case. Could this Return: line mention the 1 case too? The later patches
+in the series don't change this comment either.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/8cfaaaca-0668-485f-bc87-f9fde6c4b25d%40mid.andrii.net
