@@ -1,56 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050703;
-	b=y6PZCVBiB04XOK5WwxzkjaoYKo97js2K9YFQiv3jHKz19epIUnVxC9JXi8pCzvgrp98g
-	 nZ0zbIEB9R9j/LFCAi63RyUSUd/VUY7Er2YJkaeHNhI1EQBSgsZDatN0jJQoVcZQ3WPsh
-	 dKqOFofl7eX0om/a3jeoUWeCiJmh4raB7I9NMKXO07vJYLKplwSkCroIJb2g4rpivkwv4
-	 mzNGACUsp6Lq89ytlYWU4qBpzsOnkpaOkpGiCurw3U7fcLsZHFlVkFQJrEnlzyRAhY/Uh
-	 B/GL966Vl2dnH7dUFV9y/4Zm8MXGOtObbpbJPUIitlmpdGVa6MUlWzMb657fcr2WN+Q==
+	t=1796050706;
+	b=FUVu0lW9HXEfPrYKaee1+GLEmjK1coL/S7xj86VX9Wj0w9ZnkUksHoyg4wm0etuO+71G
+	 SKijsKGH8eRHWo/3rTZppJjBBh/nIdedCPIjiHW/Hp7Pe2imENOwjTYX5jEuIOaCsY4vP
+	 /mXK7Al1jo3U6Xm4OySFawJJalKAtzYw1NS/Sk5guUIlkMChgjCU+dh4EddAOugN4h1AV
+	 yw6F9vwIBEwLOCUInof8myivChCHNLkCOoxk2ExBgXkOMYPcNu9YeLu1RpKbtC4kEPCVa
+	 7fipBQEFf+8CYoJJPVrs16qXxP+RM0P8D/rws+FWUTxNEOSeR53OtHHs57U61BAMMig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050703;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q7wo853ldcRjtuE10cOilFu+8lA4kjNHA/mmh+uFsmI=;
-	b=JwbqGTVYax7uXOnit81dYlikio3Im8kSQZWJ1jSLmKF4sT2iCNuidG3ZJo8lI1M2h8Gi
-	 APUhwDtYoTL4oLlIJ+H6ZOnxVBP9MD4nTxG0PmXP98+C0UcmPzOmtokPjWK20QxKesZNn
-	 DfxxeAFeGEQdJt2POqdhd+jjdK2ePLA47Z5qOJ7F6fDY2lJTNQeMuA800aKPibJMcozTh
-	 WtswCIzMPN85qOUDgg5DeePfAItK5AnWkSYm4/lhXvYlIX1d7YFlsPv00lwLKtm23S/vY
-	 WFcuPbh8m/KzIGCpGD9PlCc6eG1xPTHItBlVBy+cf3Go0TCVlH6HIRGO1NGmo25VHjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050706;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=EnbL6AhQukIh2PkbFdLyaTe2J41pzAH27/9uWKDgJ00=;
+	b=WfTw+yZXNqjpj2qvMhQaL5qMpSLEr5jpvCET6jGzEE62vLSMqAt3/4s6oXt51f7oHdio
+	 6V8dLiWrdWc07F+dee5CIyaQ7aMk8gAcgTCEIfi+q6KohCrC9fptsnLz5BfDq0oeF9Rns
+	 Fm0GeqUTBqIU1aEpu5rMdPHHG0pk3uARriVBi24xx4A7d8nEomsfDHUsuP0CPq5CXXve0
+	 h6xjZUa9TKXMF11IhsFQ4t8oigjXaE+/goyidSlikohavnF3DaCyZqxzuqL2BwDIkFkv4
+	 z9aR/hpcXAaf5shVOarWhvxv4IMhC8TfC1HbNxe8f+/uv8+rYiMgM4g4R8BLkSGHzxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmLCKwtE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAgdNsD8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 763C0606A339;
-	Mon, 30 Nov 2026 14:58:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924FE606A31C;
+	Mon, 30 Nov 2026 14:58:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VmLCKwtE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73BF31F00897;
-	Mon, 30 Nov 2026 14:58:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EAgdNsD8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72A821F00897;
+	Mon, 30 Nov 2026 14:58:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796050702;
-	bh=q7wo853ldcRjtuE10cOilFu+8lA4kjNHA/mmh+uFsmI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VmLCKwtE3JMQevmwo20lknkKZRvbqh7rlQpLpnJKWvb24dZ5dLvRpCgA6ud42yAVz
-	 maHRzrJBgmaxXrLWg59doeSNrUOmMPOOQJxlsgYQRaVJs/fYWAuCJGjZGK2Euh30PP
-	 QM7T86vtcmQPuU5LvP+UUk1zJX3XGo2OD/ijjX9kcOFeir+ufYE41htjSBh5j+DvVC
-	 qFL1LMshn3ZEJTnV8HiW3Jj6nPgyFeL/C2xtTlTCPT5TmagsXsaAoB3xU5NYzQO/sm
-	 hrkwr5QduWpGyaBP+i1rLq780RIqmZ9nCHBXC4sgLZTRTnSb/ikzBfkocYEOP69MtF
-	 Sl6/yK3Wqdsww==
-Date: Mon, 30 Nov 2026 14:58:20 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 2/4] mm/slab: handle __GFP_NOFAIL better with prefilled
- sheaves
-Message-ID: <aw2HygPvtVAnjRZ3@thinkstation>
-References: <20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org>
- <20261127-slab-ai-fixes-v1-2-cf13b6be6692@kernel.org>
+	s=k20260515; t=1796050706;
+	bh=EnbL6AhQukIh2PkbFdLyaTe2J41pzAH27/9uWKDgJ00=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=EAgdNsD8PVIzdHxX5uHg+8OIukOm53Md86W22roAzwVjlpzGfzEGj/qcsYQddeamN
+	 Gv7sQz71L4CTMSqF73v/kDKMtnoR3l8fpCf2uciPU99xyTY1FGDZaUgcqLptNnqczD
+	 HELvj7KyVsYE6EQELEtGBIVanzBj2EjibZATuR/jzsf+ofleiTeIuYaBr6ZDztam3J
+	 nKLmyFBvXIBnUJ7fbf49OVC51u+Qk65FFOINvLVlEdtxqvrSLx2DGXr2IvMZUyEi8S
+	 U1731JWyQ2ScZEmiGijaR7YsGDg6wJ4o6zj0SllaL3CiZ8QdoSIlrHyG18BKzi11lQ
+	 rMQ6q6yWQXI8w==
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,94 +49,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-slab-ai-fixes-v1-2-cf13b6be6692@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] media: venus: hfi: check the write index against the
+ queue size
+From: bod@kernel.org
+To: Maoyi Xie <maoyixie.tju@gmail.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Stanimir Varbanov <stanimir.k.varbanov@gmail.com>, 
+ Praveen Kakkolangara <praveen.kakkolangara@aumovio.com>, 
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261119123552.1378131-1-maoyixie.tju@gmail.com>
+References: <20261119123552.1378131-1-maoyixie.tju@gmail.com>
+Date: Mon, 30 Nov 2026 14:58:21 +0000
+Message-Id: <179605070171.1329975.17834121289726128251.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1135; i=bod@kernel.org;
+ h=from:subject:message-id; bh=9pV2ptrUqMeaUgyC3Qk0x5iSSccGm2rCwEIgIni6xL4=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDY8N1BueksSa4L/QrU6SEIPs7JNuVQ6UZG41R
+ Hwltm6JpkWJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw2PDQAKCRAicTuzoY3I
+ Ogn9D/9DmAQ+Mz+lRw0kQW93vjtqUOkxTU1dWgi45A2GpFPQrTP9UyhtdfVfJEZua8juQRjVVBh
+ iGzwG6WW4MB8VVVKMgGmsPyppTuNuQ2cUb6OA6Ph5WWYslpSfutfk01yqx8mn/Z/3t9mkyycEPt
+ trn4rwnVZMlGL4Hk4v973Oj4lJJbWFedtQzGdsdmsiRK+3kHeP/EXusrGiKy7gSTFtHGa28rNJ2
+ vOmJnPZqTBjMCtLN9HgxnMVJNkslNjS3g+03OKibkT2/Gx8fhj9arUK4QLx/ptcT3mzZ9R8swLm
+ FnePTKcnIQgA9hecZEP0f6huRl8YzwUKja7nVsFxwjcDwuWLU9cGyHF5VfJ/F7pQaqI59Zj9v+2
+ MTEIQtmdr0oP196DgU5PWouHw/J0DMDH9HqKhL4P38ObXKEZYUCDQPMM9sg8+GePV6vCsrjcKTW
+ p7WlX4z6FZUopj/s1ybogJMbhHvi3qJMBL88YGcPWDWor53Gf7er+Baf25cI/4kkfZG8Uzc1m5W
+ uywXs7FXXftklJMLpAJwMeu7Vu0SMV97JHvAynI/8XkOwuol5yetyhP0pIkRMG/9u8RZE3ycH5k
+ a1lPM8pTIuSi/egDLEbencleXlDGdkybIjpqNKcxhumHi/zwwM8sdi6HQP95U4k0b88q1lbhFiA
+ LoMVr6gQrWhNASw==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-On Fri, Nov 27, 2026 at 09:12:31PM +0100, Vlastimil Babka (SUSE) wrote:
-> If a prefilled sheaf is requested with __GFP_NOFAIL in a
-> gfp_pfmemalloc_allowed() context, the following can happen in the
-> initial __GFP_NOMEMALOC attempt.
+On 2026-11-19 20:35 +0800, Maoyi Xie wrote:
+> venus_write_queue() takes read_idx, write_idx and q_size from the queue
+> header in memory that the firmware also writes. It checks q_size and the
+> write pointer against the queue memory size, but not write_idx against
+> q_size.
 > 
->     refill_objects()              __GFP_NOFAIL | __GFP_NOMEMALLOC
->       new_slab()
->         __alloc_pages_may_oom()
->           if (gfp_mask & __GFP_NOFAIL)
->             ALLOC_NO_WATERMARKS   the slab is pfmemalloc
->       alloc_from_new_slab()       its objects go into the sheaf
+> If q_size is below write_idx, len in the wrap branch underflows, so
+> memcpy() is asked to copy almost 4 GiB. It reads past the end of the
+> packet.
 > 
-> So the sheaf should be marked pfmemalloc, but isn't. Fix this by
-> removing __GFP_NOFAIL from the __GFP_NOMEMALLOC attempt.
-
-Hmm the underlying problem here is that slab can't tell if it might be
-allocated from memory reserves or not just by looking at the GFP
-flags?
-
-We should probably set sheaf->pfmemalloc to true in refill_objects()
-when it ended up allocating a pfmemalloc slab and refilled objects from
-it.
-
-> For consistency, also adjust kmem_cache_return_sheaf() in case somebody
-> would hypothetically call it with __GFP_NOFAIL. Just drop it
-> unconditionally and also add __GFP_NORETRY there to make returns
-> cheaper - in a low memory situation, keeping the sheaf from being
-> flushed isn't a priority.
+> Return -EINVAL when write_idx is not below q_size.
 > 
-> Reported-by: Chris Mason <mason@kernel.org>
-> Fixes: 1ce20c28eafd ("slab: handle pfmemalloc slabs properly with sheaves")
-> Cc: <stable@vger.kernel.orG>
-> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> ---
->  mm/slub.c | 12 ++++++++++--
->  1 file changed, 10 insertions(+), 2 deletions(-)
+> Found with a CodeQL-based static analysis tool that we are developing.
+> Reproduced in a userspace harness under AddressSanitizer, which reports
+> nothing with this patch. Not tested on hardware, only compile-tested
+> with W=1 on next-20261116.
 > 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 5fd148f11efd..20570e4f1795 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -5204,8 +5204,10 @@ static int __prefill_sheaf_pfmemalloc(struct kmem_cache *s,
->  		return 0;
->  
->  	gfp_nomemalloc = gfp | __GFP_NOMEMALLOC;
-> -	if (gfp_pfmemalloc_allowed(gfp))
-> +	if (gfp_pfmemalloc_allowed(gfp)) {
+> Fixes: d96d3f30c0f2 ("[media] media: venus: hfi: add Venus HFI files")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Praveen Kakkolangara <praveen.kakkolangara@aumovio.com>
+> Signed-off-by: Praveen Kakkolangara <praveen.kakkolangara@aumovio.com>
+> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 
-As pointed out by Sashiko gfp_pfmemalloc_allowed could still
-return false with __GFP_NOFAIL. __GFP_NOFAIL is not included in
-__gfp_pfmemalloc_flags() but it _may_ end up setting
-ALLOC_NO_WATERMARKS.
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+---
+bod
 
-> +		gfp_nomemalloc &= ~__GFP_NOFAIL;
->  		gfp_nomemalloc |= __GFP_NOWARN;
-> +	}
->  
->  	ret = refill_sheaf(s, sheaf, gfp_nomemalloc);
->  
-> @@ -5345,12 +5347,18 @@ void kmem_cache_return_sheaf(struct kmem_cache *s, gfp_t gfp,
->  
->  	stat(s, SHEAF_RETURN_SLOW);
->  
-> +	/*
-> +	 * If we end up refilling the sheaf, don't try too hard.
-> +	 */
-> +	gfp &= ~__GFP_NOFAIL;
-> +	gfp |= __GFP_NOMEMALLOC | __GFP_NORETRY | __GFP_NOWARN;
-> +
->  	/*
->  	 * If the barn has too many full sheaves or we fail to refill the sheaf,
->  	 * simply flush and free it.
->  	 */
->  	if (!barn || data_race(barn->nr_full) >= MAX_FULL_SHEAVES ||
-> -	    refill_sheaf(s, sheaf, gfp | __GFP_NOMEMALLOC | __GFP_NOWARN)) {
-> +	    refill_sheaf(s, sheaf, gfp)) {
->  		sheaf_flush_unused(s, sheaf);
->  		free_empty_sheaf(s, sheaf);
->  		return;
-> 
-> -- 
-> 2.56.1
-> 
-
--- 
-Cheers,
-Harry / Hyeonggon
