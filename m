@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796019752;
-	b=swTIrcBj1pesdNvNm24O4iB8DVahVXCW0H72bpsf6l6p/3lXml8FSNVB/8mYViHWf/k6
-	 8e6aj8ucEhtQvSvBr+BzsfBg7tQru2tgmEt43qaFnMXPqGSlJU4uaJwfGtz5Rvg1PZGY8
-	 L6PCeYED7jeGlwpW0gJHFpFkPTkW4nZWs/MJbnXtgZC30pPNueNDMHUjt4nkyU3MNwlQn
-	 F8gkRhQCIV9qY0GYyqdBaTJserWJTnIWSRmYbuINX83WKKaydXSZqAKrMfji3JIqVntXS
-	 wsNDbtU2irn66yUWDUdr7SvZH8vvjiMWGLi5V/O/7Py6XCoojqcjVw/Rwzx970f3ssA==
+	t=1796019757;
+	b=SHh5nUmuPektXLmNs9v3MCAMgircn5yt5lhSIS+z0ZdnBSjWlYvyAHpZkpxGlK4VCunC
+	 waa1pMsF3JiS4JT/OIIuBQlS2U/LMdc1H/9kDQRE+jMHPblKlZF926RhVoTEaowdJrfqh
+	 n92We6wNDEz/ACTb7Agj/8I1qgTj/6kVWnT4qXNvTz9/40n86GYpQM7eL0JaHX7koN1Vf
+	 037yAHDsS/aqhUxxmBCyU2YgIU5M00y/DJg5FTXI21Jx5wMX6gQQ/Bz98qAMowLQULSlL
+	 FilAWfEMCASup3n4myJjnBsyUv4EBxBwf/j5YzPxEgbJNg96AFltebRq+NL7UoNsHgw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019752;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=t2GzLkNFW0MNpuDNbUJi46uo+OxUcw3gY5+cehJ/Ad0=;
-	b=aNSku1Bl3yWwkzfcP1smpGsqhyrqpQOpNkVanRVX9GNr8iha+s2vB6uqHHTdJ6e+1/DD
-	 xARccjOpOwODQXQlZ+GJQEj7q8Uo9Xj1tHsQ+/AZlvbt03PXLQ97wFolQnm8zGp1tHNq0
-	 2GHyb82P6wBv+cvjQoWnOE+oiMmLAmjTz6iMkgpjHFd89xbUv9G+Yfe6QzdttGz98ZHy2
-	 UN6vGH4ykHhIHLKEgNskYxkCX7NUq04iXWaBG+IhM7aDZp0Ww6q9z+VcUWDqpylOTDRxs
-	 1fJ4wVzF8L+Cd+8rT//bH2cC6/UAnymLlEsVGcHWJAFdrsArP7FDTx5kA7nKVVwgdDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019757;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=1YURtAeDwumzhpJavUD1/JIRMojmWKnfUIGrNxBnnz8=;
+	b=iI+Bl6Ly3SbufTAxSvVyUieq4wbrzrg4ocmeGLXRKE4cGRri+p9oxOi2dnMWtoU8Y+V/
+	 qb0i1dKjIKEkEmhDlqEXwsjgR7xWDccto2vUqZdkOYXvGVaiQoNhMIZzSnJ7x/dhtgjsk
+	 zjQ/lYtQhrVO5gvEoPXKKvHRLF6APH2RiM3Xd+K7uReB+jVNcMUcM//+et1RoaD7qWaEc
+	 5yesMet7akCMUI9Yj8b6ZDUEAYC7UoXEcRa3682D9min/wjyNGrATO0rBr0UjLO1SfTFx
+	 Zl94sNHnjuxoPuU7J5bZxVviqg3kxuGxry+BiG023mY8WoiyFMmnVXxPmZcS+tWWO4g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jbnV5A+Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsPOvkmv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B982606A31C;
-	Mon, 30 Nov 2026 06:22:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C12D4606A33B;
+	Mon, 30 Nov 2026 06:22:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jbnV5A+Z
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IsPOvkmv
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796019751;
-	b=BTX1NKmz/UqgU1BZkSd3My+Yz0t1dJriXRohUvXpwAjI3b8LnE6kfKG44ujl+47P+oaw
-	 aeNTHh7g4obBFcPRZgER4H3U6zW2S09rkeJy4JZMFsLmETRILhIW5j3dE7Zg37FlA4K/Y
-	 v0ILyls3AysYL+rL5S6Pkk1H5OtTsJkQO5AKAHHqkdfTP898KXjBCx8ivzpvHMjJhC2QU
-	 1MW3/rPDEHioLWH638gTrgJ+O5bg8iPyWoJ5LPbayS6XV1RsitKalF6ihdRUEV9kgi15U
-	 cv7f6Kre/JVWEwPcm61Z7Coc06nk6dvc0V7rk3RiRdf5byNtkeskyxkPPAhWdCAQpHA==
+	t=1796019757;
+	b=TjryQNVv0Q+TcKcQoYahaTtfhzJi0dXMN/udcQsQSaHAAz4+FEllemwnTBbJ2d5A6GJ5
+	 QLyamlk9p/CVmZ/UAS/uHhbD1OOHH1D7gbYn9H0ra1cwCUQf9tFfFURcl4HBOPDrQUZNS
+	 xdb/sjtrd0IUw2PlG27/uRpegjd9BRdaRagurhPt8UnFvkQtuj8EikJJKvrR8323Q2fuJ
+	 YqgCU/Qz1TYWKf7/PSTUftg36rapbGZvaK+YtZPjjpCKpMBeppjWgArVdtbasHwklTQ4q
+	 kwQABDmNrQO4S+ykG+pmFUhnh2DWKUnIJbfBjcWGwEmWX30Ln2rRoWGPv5blaPZE72A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796019751;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=t2GzLkNFW0MNpuDNbUJi46uo+OxUcw3gY5+cehJ/Ad0=;
-	b=WdcdrWiEDRaRs2TA7CzaKy+MKVREj/TPW+KK5tTzQpoRWlgjCepTU6KWmdVC4KRq+1Gv
-	 FqY/+jalqrx0e8hwO2vggDWt60MU9kMbMtFKRs/OgE999a+tqpjh7UhiDhqfRc08TfJ/D
-	 GDaWeaNz2sVqlc5dWKnr+Wnku8P73UlHYrhWcGa4FOupXC4xewE8dXvSi8CUtSCs95mj1
-	 zrFxv09syQ5TPZlCpfJuqVXhhuCQDhyjsgLc8vu+7hjEnMKXsryDhRxUX57SQmkXD6pZY
-	 cWlgVCKkXdUbNoXlhvbJpCms2gXVD2rNPPG3Nat0d4QWgMLTakVmrc9l8d4Bs32/veA==
+	c=relaxed/relaxed; t=1796019757;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=1YURtAeDwumzhpJavUD1/JIRMojmWKnfUIGrNxBnnz8=;
+	b=jCx6OQRsJw8SC+V9JzkZKVOpBS2zyI69LH3ElZh1LotgQkSUWFd56M7r348669TMCiqT
+	 RYe32LC3cXY3AmKanZ4bUuzvoxDh/tHa8QwKN/yP1whzaQBo9BTQjQ5ASbNiKexYLx0+M
+	 h0dDdJxZ+XDLNufScFnYBVWwh+I3w+id6EOUoAt/7BLtGP1eWZKthynj1Fo8c+TaK+9M7
+	 otIb9nd/NwDYbxzE/WlfgERD0eGMDzdyqPmoqvnv/9gMLOBrYFgU2ZuHympTLjEtzy8LA
+	 cYwExppi7xjQBixGvq1UnEo/aYahz7RoMnvSc9S1n1vNyWHOx1v8ChdoUAD+SECkk7w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DC6201F00897;
+	by smtp.kernel.org (Postfix) with ESMTPS id DC7691F00898;
 	Mon, 30 Nov 2026 06:22:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796019751;
-	bh=t2GzLkNFW0MNpuDNbUJi46uo+OxUcw3gY5+cehJ/Ad0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jbnV5A+ZiqToPtukTHCtW6++KswKfVD8xK5hXED2gPMtNSB/q8w7h9IP1rJASje/g
-	 2iikumwpLN72j1DPfveYSWpodqxqdj41baQeKSN/5YB2MSVSTrD8ep1Z6e3h1dHsJ+
-	 ab0H3yyvtx1KVBcreoBbz5XDpSzqY6lamZh8WGlsGBRnM31oW4/6FKp7PBemxxTuMD
-	 nBcHy70PLFZnZcOV6az5LOso9TDU1bXqh17dbT9i12p9yLGo5EkdiZ/V3d08hpWQjm
-	 qP9y7ta+0OsH05aoe2+lthRhSniQEfvXshAYwkWQapBo/NfuJTLOWI+I7pL6bPwURi
-	 AzrUwkNMTSruw==
+	s=k20260515; t=1796019757;
+	bh=1YURtAeDwumzhpJavUD1/JIRMojmWKnfUIGrNxBnnz8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=IsPOvkmvZ4pmy5VaXsYS2mPMFC5Fz5yAtEejpV8Q8IlJPUemfpPjkwlFlSaTvrzca
+	 sn/o4R7Z0rN74MuwhIg3yU9i2dquGibVyzeeqdPGmr0ia1P7tZPL1DCgIkWw2wDFZ5
+	 DSRW82B3OeMlANcCgNLX54+ITy+2BoAZoaspn7nSVbm6EY8/d1ROPieCp95mpooRYP
+	 604t87nD7iB7eEYXlUedaBhMvcbnrQ1wSNu9cOf38DHkN+3/WD+MEf7rJRtWlNTQ6d
+	 HBPL0TXshWIykCJw3OpYmvy74ARSkIYsEimCtfH6FTcRncFe0p3ayi6Yk/FTvaGPuw
+	 iBny0OsOx23nQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6715C4E6DF;
+	by lkml.kernel.org (Postfix) with ESMTP id 3F6254E6D7;
 	Mon, 30 Nov 2026 06:22:24 +0000 (UTC)
 From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
-Date: Mon, 30 Nov 2026 07:22:24 +0100
-Subject: [PATCH v3 1/3] ARM: dts: qcom: msm8974: Fix WCNSS wifi interrupt
- trigger type
+Subject: [PATCH v3 0/3] msm8974/wcn36xx: recover Wi-Fi after a WCNSS crash
+Date: Mon, 30 Nov 2026 07:22:23 +0100
+Message-Id: <20261130-wcnss-series-v1-v3-0-d8fb64bd551c@atlr-engineering.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,9 +84,12 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-wcnss-series-v1-v3-1-d8fb64bd551c@atlr-engineering.com>
-References: <20261130-wcnss-series-v1-v3-0-d8fb64bd551c@atlr-engineering.com>
-In-Reply-To: <20261130-wcnss-series-v1-v3-0-d8fb64bd551c@atlr-engineering.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAB8WDWsC/3XNywrCMBAF0F8pWRvJpA+KK/9DXOQxaSOalqRGp
+ fTfTdqNIIXZXLj3zEwCeouBnIqZeIw22MGlUB4KonrhOqRWp0w44w0AtPSlXAh0W9EI1Jiq0ZL
+ VogRF0mr0aOx7FS/XLYenvKGaMpMbvQ3T4D/rywi5t6+nY1Q0lW45Qg3SnMV09xRdZx2mluuOa
+ niQ/CjyH4qzf4onqjSoa2g1KiN3qGVZvp76SyYWAQAA
+X-Change-ID: 20261118-wcnss-series-v1-ff46db05a31c
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -99,51 +102,66 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
  Alexandre Rapaille <arapaille@atlr-engineering.com>, stable@vger.kernel.org, 
  Luca Weiss <luca.weiss@fairphone.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796019743; l=1276;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796019743; l=2212;
  i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
- bh=d0WtMls8EeSPgNg60+WuSIGDIaj3IyLSd50oad8U2u8=;
- b=+FU33e3B4ubO59WygC6pVuNUk11+Z11nIpk5Np/kFZM8Ce4uhApRSfAjuKxvD+jSx7mRhb2FA
- ebwUeNEZMevApISVdpsRXDLLF7Aww1uEzOVZ4iqkHG3Xug20C8Yqu12
+ bh=QpLaJodyu/r4wWB6B7OlQT44jEuB4+XiUFZRQEnD1ss=;
+ b=tc97Cbl+HmOkp/DQxw7dmAaur4IExLov1ayvpDzLjQ4+PsXzAZzpkJCijBCq4aH6m/RHK1yGk
+ nXcaz4fZ5rZCX2HXR3dAdXKEB8cs/MVs4eQNO9fo/wuhCzerNJUhD+g
 X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
  pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
 X-Endpoint-Received: by B4 Relay for
  arapaille@atlr-engineering.com/20261118 with auth_id=1560
 X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
 Reply-To: arapaille@atlr-engineering.com
-Content-Transfer-Encoding: 7bit
 
-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+On msm8974 the wcn36xx re-probe after a WCNSS crash fails on an IRQ type
+mismatch (DT edge, driver level), so wlan0 stays gone until reboot; seen
+on deployed Fairphone 2 gateways.
 
-wcn36xx requests tx/rx as IRQF_TRIGGER_HIGH, overriding this edge type, so
-the re-probe after a WCNSS restart fails ("type mismatch, failed to map
-hwirq-177") and wlan0 never returns. Use level high like other WCNSS SoCs.
+Tested on a Fairphone 2 (6.12.113 plus this series): 10/10 forced WCNSS
+crashes recovered in ~20 s; unpatched, none did. Build-tested on
+next-20261117, dtbs_check unchanged.
 
-Fixes: c7c0edecfba8 ("ARM: dts: msm8974: Introduce the wcnss remoteproc node")
-Cc: stable@vger.kernel.org
-Reviewed-by: Luca Weiss <luca.weiss@fairphone.com>
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Patch 1 is for the qcom tree, 2-3 for ath. Patch 2 needs patch 1 on
+msm8974, or its WCNSS IRQs would turn edge-triggered.
+
 Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
 ---
- arch/arm/boot/dts/qcom/qcom-msm8974.dtsi | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes in v3:
+- Patch 1: kept. Tested Konrad's question on a Fairphone 2 (6.18 with
+  patches 2-3): with the DT left at IRQ_TYPE_EDGE_RISING, 2 of 5 forced
+  WCNSS crashes never recovered (wlan0 re-associated but no data, the
+  DXE interrupts were lost) and one lost 53% of pings; with
+  IRQ_TYPE_LEVEL_HIGH, 12/12 recovered in ~20 s with 0-3% loss.
+- Patch 2: no longer refers to patch 1 as the previous patch, since they
+  go through different trees (Konrad).
+- Link to v2: https://patch.msgid.link/20261120-wcnss-series-v1-v2-0-3fed518decfb@atlr-engineering.com
 
-diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-index f300de74c47d..b9666feb8bbb 100644
---- a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-+++ b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-@@ -814,8 +814,8 @@ bluetooth {
- 					wifi {
- 						compatible = "qcom,wcnss-wlan";
- 
--						interrupts = <GIC_SPI 145 IRQ_TYPE_EDGE_RISING>,
--							     <GIC_SPI 146 IRQ_TYPE_EDGE_RISING>;
-+						interrupts = <GIC_SPI 145 IRQ_TYPE_LEVEL_HIGH>,
-+							     <GIC_SPI 146 IRQ_TYPE_LEVEL_HIGH>;
- 						interrupt-names = "tx", "rx";
- 
- 						qcom,smem-states = <&apps_smsm 10>, <&apps_smsm 9>;
+Changes in v2:
+- Patch 1: Cc stable; picked up Luca's Reviewed-by
+- Patch 2: explain the failure in the message; drop Fixes: so only
+  patch 1 goes to stable (Loic)
+- Patch 3: say why removing alone is not enough (Loic)
+- Link to v1: https://patch.msgid.link/20261118-wcnss-series-v1-v1-0-a64d82e151bf@atlr-engineering.com
 
--- 
-2.43.0
+---
+Alexandre Rapaille (3):
+      ARM: dts: qcom: msm8974: Fix WCNSS wifi interrupt trigger type
+      wifi: wcn36xx: Do not enforce interrupt trigger type
+      wifi: wcn36xx: Stop waiting on a dead firmware during remove
+
+ arch/arm/boot/dts/qcom/qcom-msm8974.dtsi   | 4 ++--
+ drivers/net/wireless/ath/wcn36xx/dxe.c     | 6 +++---
+ drivers/net/wireless/ath/wcn36xx/main.c    | 1 +
+ drivers/net/wireless/ath/wcn36xx/smd.c     | 8 ++++++++
+ drivers/net/wireless/ath/wcn36xx/wcn36xx.h | 4 ++++
+ 5 files changed, 18 insertions(+), 5 deletions(-)
+---
+base-commit: 20eef29b7c8465ac98d7dd6d6f2ac07a8d8056ca
+change-id: 20261118-wcnss-series-v1-ff46db05a31c
+
+Best regards,
+--  
+Alexandre Rapaille <arapaille@atlr-engineering.com>
 
 
