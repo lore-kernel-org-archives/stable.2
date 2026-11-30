@@ -1,136 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796056288;
-	b=4zhZKL5BdSNWQuJCgkEz+izlvj73WhJHMPO7m28OPpvPMK2Gl04NMrxV6lIdjSQwgbZv
-	 VImXLoWzS7juNItnxOQgj0TSzn6zW4pY95pexTyo88BCa/RZqlvBxfkmR5ishakWWf412
-	 dyGNKiNZEF7GWGYsRJ4xSsiJsqyipp4UQkjq2vS6DRKEnd3QdW/sh7Z4ZtFa9F2RSrJv6
-	 YHV/FN+Gqg7883K3VsC1IGLZHaVcRmGjPHfV1o8gJ1xpEwqqr/rI5+B7YxjFoxeX1IgTn
-	 u9AjpLU2WxL5PSWwDRhkECypr80cd6O2+91Eyn1KgR8zkNUzgKJn3AUjylg2NCKoErA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056288;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=huqhmgTSIIqWMKfmckUijXhkFFo1lIFEC28a6W5JRfk=;
-	b=5aXMPDFzxObzd2txN2u2FGmur/YJq2G3bndDpMn6w3449HejR/EoBXnMce9lCx4kXYy5
-	 PCJHrmC20t6eNqIjS4oiwGoKW6b8spc7av4gbCmjBQv3zaSXZXzqV6BlC+hffy2G8RAsT
-	 U6P0ynjVtdtjnjdU6kXe3v3hTxoaY9ALmFjyt5qpMpzheVlqT8TJOCGH5af4b+JCXcjNk
-	 ky8YmBfeqvk6TAae1tDDBVPocDj2Tq9kOhlgiRQUxA+WEthSY/0pr5PWs09RaX1Xg/C4+
-	 9T9LyTI9o7TNWwYxA2J+8eLUYgDsVA1PMg6IpvR5N73t7O5bhdZsJKkzu3EIK3T1CnQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HpUb5yCP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.36
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010036.outbound.protection.outlook.com [52.101.56.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796056296;
+	b=H44o+eGQcMmdYMNzuRfN3PBZp4+9+5XFgYcq/jxmzQNlssAZ+0QCci4najHRl/2xfpHa
+	 y09atOYtoaUhDvRpqbzEM3z/a4KcdV64n1qtzdZa6XT98cPDnzO8qh8DTSw1P48D5gef9
+	 b9JHVGLChntErNhdrauUfniiXokkA0KzDZzV5lP2e2kQM0yQ04G2l75BS/u9oLYnsAUT6
+	 r86mj9CSyM2onPt3vzpDBaT8BBcB3zirMomPrfDrOs0LzLiRq//0uwdkmF+GvbXgLKrx1
+	 bD865fMTD0pE5Oj5mFL5ot5WlbrEgoxBU1GOhm9lSXqh3pX20rZKvXNKQlG2vY26XTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056296;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=Cfk8klWA5+QW5NC7WzDGdeHoGKZUJ2VQIk2TWhbg8aU=;
+	b=BIvgwtBzZ7/44MKm2yOOqrfML/RYicrDCFAkIxu5pyrG30WzPMj1Y6gNkKNkjLP4TXvW
+	 Mxdx/Hg7kWoWR35Jl///NVAt/ORkllQ8cmhXTUB1tORQ+oYEQdOL5+0B88sSwSG2hauMT
+	 X7JVJBwiEcbJwrE9+A4eWPhmn1oLpDelAa8uHegYl8ybQA1F6XObLAuMImWkzKTMwHrLJ
+	 r8F9bo3qDUAiFPZryMudRmWfZBJvhXkbJYdK7dv8B7NyL4SS8/zJmap0axGYfTlIuCkv8
+	 kvo75GSFhV1p/7jBMf55QT1UmlgzG+Fzxg4c5JwAhj5lgvhXhINNKLqm0NacVgHI8cQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=uWqtzpyt;
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D941F606A31C;
-	Mon, 30 Nov 2026 16:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D941F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2ABB606A332
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 16:31:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2ABB606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=HpUb5yCP
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pbT7p5D1+y3TATOn6IerDl/1kx2+DgXWu8V/jSxRKA7dV+ej1teYBotiz/WYCuTdB8h2wWljgha9NEx2wmOyrzsGOetvWCbv+yniaPtZsKtWFW1rVsVohACQGAID6Cc8zaG250njO3jiYBnIHtUDqt9pjmU4AII3pQJaOmgLhkhoySIw/8MM8g+N6kNFg9SNm7VNGQ5gGTbGus8sDZczqz2/ulL7M6+C1vy0wpK4XjQQ1YJYgDYXIBhO2GzMW907KIasIS/PPRpj++jb/8GbUX15TxQt57VgsUZXHbW2Wyud96nd9QKS2DWWCnzBGCvKPe7AowVe3oGTPTYH2aCJnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=huqhmgTSIIqWMKfmckUijXhkFFo1lIFEC28a6W5JRfk=;
- b=J+FfVRUord9IwI4RrLuKZsRif50iBMEyIFVARwcefX7OpQ7j91saTA4vQy6jD9/x6J9wAQW0X5jAR5xZFaC3duhxEXE52IccKsvOGRnVdVbDBdYGCcWWxaGC1KEk2rAJcaGdwurFWR6okNgXx6oHixCq1wC9VXpUKZ6g79oVV/o6s8g3haS91cOAycvGC6bjV8EWEqjwOdWl/50zkq5IeN2RyQ7xLJRquVKAGYQmWnmu7SoQ0l5Llgfif+dfGAQPaYOOr7vOf+HnGqcmDHDAjL3ZNz050IPHad+yaXUytYJS+Whg7ka/p1ghu/vce7HWhF2zo1miacpN/IXC4bii3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=huqhmgTSIIqWMKfmckUijXhkFFo1lIFEC28a6W5JRfk=;
- b=HpUb5yCPrR08QANgJjI864wdC4rHYRvh5c6jqX5upW3oXHxgG73+OO1+45WP/DB72pNR75oiKEz2CTwDRECXGapCjFgcrmmP65fL+B9Tsq7U3MRHxrRDWmUDU2BzwQrjLodhDea4BA6yvQQpTPKByLdMS4HJrwEChyYIXCz2jClShJz06HrN92CE12hdz9Wl0266Yag7c3uhqCqFr1WHU5peo5GoDA18pQlb6K1LO2DT5NPd8ExvTQY4leBFK2vcGRyOfHE613U3iMKnCCLBEab80AHMuV7mQdprGQ2hAuTW4rchxrZcUbSMEnji6p3hngikDyxg7wLlNab4oODFxQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
- by DSSPR12MB999214.namprd12.prod.outlook.com (2603:10b6:8:378::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 16:31:17 +0000
-Received: from IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
- ([fe80::d85f:4c87:ae84:3f16%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 16:31:17 +0000
-From: Zi Yan <ziy@nvidia.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
- Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Yang Shi <shy828301@gmail.com>, "Zach O'Keefe" <zokeefe@google.com>,
- Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson <alex@shazbot.org>,
- Suren Baghdasaryan <surenb@google.com>, Dave Jiang <dave.jiang@intel.com>,
- Matthew Wilcox <willy@infradead.org>, Miaohe Lin <linmiaohe@huawei.com>,
- David Rientjes <rientjes@google.com>, Shakeel Butt <shakeel.butt@linux.dev>,
- Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>,
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin <roman.gushchin@linux.dev>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>,
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
- tables when collapsing
-Date: Mon, 30 Nov 2026 11:31:13 -0500
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <94985707-4935-41DB-9E99-3C2728849513@nvidia.com>
-In-Reply-To: <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
-Content-Type: text/plain
-Content-Transfer-Encoding: quoted-printable
-X-MS-Reactions: disallow
-X-ClientProxiedBy: BN9PR03CA0912.namprd03.prod.outlook.com
- (2603:10b6:408:107::17) To IA0PR12MB8374.namprd12.prod.outlook.com
- (2603:10b6:208:40e::7)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=uWqtzpyt
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so13512376a12.2
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 08:31:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796056294; x=1796661094; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Cfk8klWA5+QW5NC7WzDGdeHoGKZUJ2VQIk2TWhbg8aU=;
+        b=uWqtzpytmhoXp18xAI5XqvBsgi/OyPjqoEnulDBSOWCEMyWfmoKAxMiv8uPw15/ue0
+         HpW0CTreKiyfjlnAjY8PZ+FP2PfaBCsk13EaQgczRxiPoR5fwdLQPsvoFcurCPD+dnsJ
+         vMci+LxSjQ/X995MiLTcav2Yss/xQVL6yg1HDnyh3Q8HUWuwUlpt+bNKHFZ5UAge9LaM
+         hjeq2C//GmH1u+tqjURSFFYX8Qi4N0uj1VL4lRyvQdmWx/q1EAAlNOO9OygEsLVTmMpo
+         nJ/x+5mlRYOKQ19tXdkUFamS1Ih/sgxQqXsSAz6h9LYOjH4cR2R5fjOScTHG1QYHnel4
+         2ryw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796056294; x=1796661094;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Cfk8klWA5+QW5NC7WzDGdeHoGKZUJ2VQIk2TWhbg8aU=;
+        b=S2A+bvySdEz5Mv5gPkU8YrSJ7UjFVPZsvr3EFX3DUEHAW9J+KSy0RlP57Gjy+epIwY
+         00WJ1zymd2fIgLNo64lQ6BLFV/My7ufrnPymnqnpBzHeC4nx30rvX/g0xd8i67IuIFTB
+         xHkVt8OYZmrfRjXlnsejGygIEXnUrEMsPTnpFac+LmDjxMe6XAsTOfSvKen7VzkR3XYS
+         NveVSiX2Ze+QYM+FwRlAdXJim/MhbiqD8+tz33bmeXTji2kBPz+DnNXN3zLMbidlxIVe
+         agK0ZRYdwmN4ZOsJalIZHeEBiCNq/OqgAHY10hxPjOemMmxaxK/bt5c4+MGMiPZoMoyd
+         kfrg==
+X-Forwarded-Encrypted: i=1; AL+hErFb3G0WHWMMbbVYSNAtCAP6wx7WrZ5nbHQsB+cIIVZ0eEP6QRA2Lpqjuxo57Y4MyZqaJbI1+co=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ZcxvP43D9u69tonmgBgKQBxReWPJBgVu704QCl5fRoq9/k00m
+	PMSEeIslGSanYHScr418u183XltML3XXU1fz7Z6U/No3p2yQs+cYFkA4K3CwaFuuVUY=
+X-Gm-Gg: AZFdTZcNSMgm/JnuOfqnHB6d5qA9g8Lrlxx954+kEZIDrKo9AiFlYp4hlJG075cPH0J
+	VmMZjsJ3g3tdWicZMTaz6dy1cB5xyoETinORYsRqst4Qvz4lpWHxgnFJ+t53Cz8Jl4lsPCrbqUR
+	06LjENxi5Rxci4h74XHZKBGPK7Tqz9yck4+UCx8i4WnqXYYjqmsfCScyjHs1oiBi6ZrDi0gSNoF
+	GAMhMLGONdg24oMsJ8eANS+zr5LCp7B8/npWlGgPMRRgI+pw2FV8o/XDTkB92qf8A8jqt1IYN5a
+	IFpOvNfB5bkv9V+da8HviHEgvURRznYuiU65syRmaJqu9S2qHiAnFHj7Mb8bSduTRMTi0KAnY9V
+	GlWYzTkm0uv+mryx9bkf7pPexKH9bpz0Pq67phnNhU0zSSKPae/cEufLZ3V8gHFDFRFz3z5OM41
+	2/XAqTXGMIHv3UFtxHynEBZy4P7+NArWbwGyEpZe1/CfUAoCz9YvQf8k4mLfWkWNa+MwkqfdupW
+	IpPusS3TBWhDQGFY0sMoWQ0sJUFi8psrxIoXwp1Ww68MZDKYozLXj/Xa9N5zM2SHBNvX5VUIszK
+	ZqWstV/4+LyG1yQdinaRuiW3uC6ShcE2M+l/Pv6xjT4ODdC3dK5YJmL4xc3GjBy3J9H2fKYKu0T
+	uJQF5EXzDJivE+ZQ3EQ==
+X-Received: by 2002:aa7:d842:0:b0:6b6:e808:9703 with SMTP id 4fb4d7f45d1cf-6ba37c774camr17617623a12.4.1796056293954;
+        Mon, 30 Nov 2026 08:31:33 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba36e355easm13875765a12.3.2026.11.30.08.31.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 08:31:33 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Date: Mon, 30 Nov 2026 16:31:31 +0000
+Subject: [PATCH v2] pinctrl: samsung: keep bus clock enabled
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -140,102 +91,617 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|DSSPR12MB999214:EE_
-X-MS-Office365-Filtering-Correlation-Id: a997a189-400f-4f02-7480-08df4eff5b8d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261102123227099003|261021121427099003|261021123027099003|18002099003|22082099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	4RiYixv6CkvBP/XQjRJrG8R9BWB8rzOz4MQcxVs8rvf8B+oRy8iXOzQ3Y2EuwDVrmJj42ebQ+WFvWBiByjuBN1X4grj1aAZvDMxKYqXjvq0pxVCLk+G9/qL8xe1PBho7VL72670sVsPCigNaZhTToX1x+xsKT34K3qFli1s3hbYQQu7nl6QGH1oYpqaZb3Y29oF8tM53RlAdNT4KAlj8kdnsBzpKvYKkSSrzxNnd7DBx+rkxzbJrm7zj9PqGNtI4Uk8ZUOKTuBaQlk0umFDZ9kdXQHmciJQZex5d9tigOr56qgxnTUWxtIJ3US/+IeDUKBXtFWDGS8dEZeNix56y2KTanehUaQaQTaptVsBIUIaPH6TmX88xoJ7uAKy5kASIvU7155839S5Ed7Whzn2CmHmiFrteeE7yG5sOtIFi137nqeS7AJKOBR4okreQnU7x1r0Tk4+6hIV+xcZIgY8mHJ3tAw+Y612dR7xIRykjwaNCppOg4vgITRXwdf4vX+OSrZF93zNzEAca0/3qkB3biL6gTE6+MBgPEVlhOvoM+XzM5lqASyVR2rJGX8Fs61QO8gexNMZX3K6ELaP7U1lC84azqMPAg/qnjJubL4ogxYHG1Y3J6DEPK4Vz8mxCeVnNhP2fJNTtMPKjxbHT77/Y1mA65/12J7mv5kRD2ndaA0Y=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261021123027099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?O6ipvYvzrE7C3ohi7C5B3fYTcgvrYoVIlR1XTP94Utbn5kA/T7dNZuLn4msZ?=
- =?us-ascii?Q?kyMxksCfINDA6AqSR3GfMKEmpCJVWI7fGHxqXln+cK8UTD4M8sRyZTslZuPx?=
- =?us-ascii?Q?m1WDYhenAbUVLgdB3LYp+uu/2hY0sixwpYrm4jFM2OVl7SBekBwTagiqy+l7?=
- =?us-ascii?Q?lW4LUlSodAInBSKxRfpSK8YDEvyZXZ0JZ15Se0WImKGa0ZxHx2RXBAwET9fL?=
- =?us-ascii?Q?bIOZrbI97uE07II7lupjbWF+M7znwBEsuqS5pRm4lUoWDIUIJRk0ofU6ztaH?=
- =?us-ascii?Q?fmbeaeDq8vBCIjmCZHunbypw3BqV/0bhU/FrwaF3o1n4FTVUv7iTijGvpkf2?=
- =?us-ascii?Q?dxp0iAkX1dSFHFhm5irKODBr8m8ZFl3epT768Lwx3ZYi48n6TEHqK0+c1dnu?=
- =?us-ascii?Q?d+uZR41W1qEpSdU1Cd5ToTfg589pnUcP8qYpgifKl4PL0IlrxjU9wJL1G1r9?=
- =?us-ascii?Q?wrzRFYOoqtMNIJULeShyiULCou5g1m9HzANFVbkR79b641JRLx9o28r3Drgy?=
- =?us-ascii?Q?oBSdVDFPy2ZyowDZ5Z/f41I4OVeR24KwGwbGXQSzIOGM49EajBr0X42RXBUA?=
- =?us-ascii?Q?7w2lPRbJmD8YFm1bWfIp+a3GAp9XGzJ3h42xVNBc67Z6Vrn/NdIv2X0DnokW?=
- =?us-ascii?Q?VGzAcF4a6Rq23wlGNjPpKqRM39sIBWXlls39tjJlFwfFskwCEurkSovy4w/N?=
- =?us-ascii?Q?7QVjhJCJfvHMG2kuwjxUYjIzuTaqdkNi8L314p4qcbZfku2Bm7/2v4N/VD8v?=
- =?us-ascii?Q?Cv5Wt6n3K4JCmVlnNzFCzbY9LCbIl53yMATYesNdJf92teNwE7++01vtWxVQ?=
- =?us-ascii?Q?7t/hq2ajhAqMrzATgDDYXKelSK42Ujn7CULMqtu0fRmo8+Fq0/tM83ed1tZf?=
- =?us-ascii?Q?JLMTe9L3GImgH6VKsxSGz5Fu6qEJeXkajMVYoamEffC4u1uhdpuMyDZZI+6f?=
- =?us-ascii?Q?/CYOGrn9AzrG5ADk6Du+KWnToACv/OBOleLy3NCnt0TQT4cImcgnkIFEC3Mv?=
- =?us-ascii?Q?2/dxj1uX3SCOkrfOCajZfE5ZU47R6I9h3y10OlbXCQAUzN8Tx9+rqgu31iCz?=
- =?us-ascii?Q?QF6sehW60C6XOl6xGKc+g5fITcsyUP1ysCzhKraiL/y4L3qpSC6CbMUmqYaB?=
- =?us-ascii?Q?uo40n9w63KO68XeFwURHVaBk2vCmxBK4LRZyq/psjESqIoQlorhfV95ZHpw9?=
- =?us-ascii?Q?vEH21U9t0RIdv+i5IrUsB7BfP79TqLTtybHG4XzNJnXy+W7+KPTqWRJ54zg6?=
- =?us-ascii?Q?csz53n99LMmQRP1BGnSWKK/usOBC0XBBXkMaCSHb7k17I+ryljkYj4qrB9kE?=
- =?us-ascii?Q?k1UuUiXEkbby3iqQxnZHeLAUzpSSPmw2On2kXHYBmH1oJaSi1fRv0A1IYpqx?=
- =?us-ascii?Q?6LgPvLb1vzgXW8YTzMblMlNJlcqOgla4VGTbbQ2YHyGcNr9FcjIEt4iVovCY?=
- =?us-ascii?Q?wihA4eD1wURCj2GfUMDKowWNQe3Wwr3frGIs/Vh+KgnS0NRD4iHXQapPf7pN?=
- =?us-ascii?Q?89bnLp/wmyA6bsKFQDGxL6+IFrAa9V9Dw17LrOOL8Fq0LyU4/z8hZn86B8DM?=
- =?us-ascii?Q?fSEn4n70Wv9tE6n7jvKlzDeePlCK6Y3uZMJ9BMFeyclklemCq4C4r2m8i8eV?=
- =?us-ascii?Q?e8+gM7crD7HVa4pjrTa1yAHPSiXv76DlN70Hw5OEZtobfDkxUcYoas+I52fN?=
- =?us-ascii?Q?3LbpcZ79ENf2z/uoCeWg7gLBQbkzdZG9mOL0LgOqNIQZS4aW?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a997a189-400f-4f02-7480-08df4eff5b8d
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:31:17.0577
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3VpX0qFWMlTAre/ABGwqwf/hBnTQmVWDu4fUurMr3HAmfBdI+XJrMBS2O9R8UQ1+
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSSPR12MB999214
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261130-samsung-pinctrl-busclk-v2-1-52e7897cd54e@linaro.org>
+X-B4-Tracking: v=1; b=H4sIAOKkDWsC/4WNQQ6CMBBFr0Jm7RhmUCCuvIdhUWsLE7ElLTQaw
+ t2tXMDle8l/f4VogpgIl2KFYJJE8S4DHwrQg3K9QXlkBi65JuIKo3rFxfU4idNzGPG+RD0+sWE
+ iy5pLe24hj6dgrLz38K3LPEicffjsP4l+9m8yERLWTcWaStXYU3sdxangjz700G3b9gXl5IlHv
+ QAAAA==
+X-Change-ID: 20261123-samsung-pinctrl-busclk-7211f2c20f58
+To: Krzysztof Kozlowski <krzk@kernel.org>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Linus Walleij <linusw@kernel.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-gpio@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+X-Mailer: b4 0.14.3
 
-On 29 Nov 2026, at 5:06, David Hildenbrand (Arm) wrote:
+With CONFIG_PROVE_RAW_LOCK_NESTING=y, lockdep reports:
 
-> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA=
+    [ BUG: Invalid wait context ]
+    irq/130-1-0025/196 is trying to lock:
+    (enable_lock){....}-{3:3}, at: clk_enable_lock+0x68/0x110
+    other info that might help us debug this:
+    context-{5:5}
+    locks held by irq/130-1-0025/196: 1, on CPU#0:
+     #0: (&irq_desc_lock_class){-.-.}-{2:2}, at: irq_finalize_oneshot
+    Call trace:
+     _raw_spin_lock_irqsave+0x60/0x98
+     clk_enable_lock+0x68/0x110
+     clk_disable+0x34/0x68
+     exynos_irq_unmask+0xd8/0x1c0
+     unmask_threaded_irq+0x58/0x80
+     irq_finalize_oneshot.part.0+0x98/0x108
+     irq_thread_fn+0x68/0xc0
+     irq_thread+0xd0/0x1e0
+     kthread+0x118/0x138
+     ret_from_fork+0x10/0x20
 
-> through find_pmd_or_thp_or_none() before verifying that the VMA is stil=
-l
-> as expected.
->
-> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
-> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry a=
-s
-> a pointer to a PMD table.
->
-> Consequently, we can end up interpreting the memory mapped by a PUD lea=
-f
-> as a PMD table.
->
-> Let's fix it by performing the thp_vma_allowable_order() check before
-> the page table walk.
->
-> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
-> by rejecting any pgd/p4d/pud leaves.
->
-> This has high urgency, as unprivileged users can trigger it, although
-> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon=
+The driver enables the optional bus clock ("pclk") around each register
+access using clk_enable() and clk_disable(). Both acquire the clock
+framework's enable_lock, which is a spinlock_t. On PREEMPT_RT,
+spinlock_t turns into a sleeping lock and must not be acquired in hard
+interrupt context or while holding a raw_spinlock_t. Most register
+accesses happen in such contexts:
 
-> in most setups.
->
-> Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed p=
-te-mapped THPs by pmds")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  mm/khugepaged.c | 10 +++++-----
->  mm/rmap.c       |  6 +++---
->  2 files changed, 8 insertions(+), 8 deletions(-)
->
+* The IRQ core invokes the irq_chip callbacks .irq_mask(),
+  .irq_unmask(), .irq_ack() and .irq_set_type() with the raw_spinlock_t
+  irq_desc::lock held.
+* exynos_irq_demux_eint16_31() is a chained interrupt handler and runs
+  in hard interrupt context.
+* The gpio_chip callbacks don't sleep, so GPIO consumers may call them
+  in hard interrupt context or with a raw_spinlock_t held.
 
-LGTM.
+Lockdep reports this only when enable_lock is contended, because
+clk_enable_lock() tries spin_trylock_irqsave() first and lockdep
+doesn't check the wait context of trylocks.
 
-Reviewed-by: Zi Yan <ziy@nvidia.com>
+Enable the bus clock once during probe instead, keep it enabled for as
+long as the driver is bound, and drop all per-access clk_enable() and
+clk_disable() calls. Also revert samsung_pinmux_setup() back to void
+and drop the now-unused pclk member of struct samsung_pinctrl_drv_data.
 
-Best Regards,
-Yan, Zi
+This reverts only the per-access clk_enable()/clk_disable() portion of
+commit f9c744747973 ("pinctrl: samsung: support a bus clock"). The
+driver still has to acquire and enable the bus clock: without a
+consumer, the clock framework turns off unused gate clocks on kernels
+or DTs without automatic clock gating, and gs101's alive GPIO clocks
+don't set CLK_IGNORE_UNUSED.
+
+The in-tree DTs provide this clock for Google Tensor gs101 only. Since
+commit 298fac4f4b96 ("clk: samsung: Implement automatic clock gating
+mode for CMUs"), the gs101 clock driver registers this clock as an
+automatically gated clock, for which the enable and disable operations
+are no-ops, so keeping the clock enabled doesn't stop the hardware from
+gating it. Without automatic clock gating (in older kernels, and with
+old DTs whose CMU register range size is not 0x10000), the clock stays
+enabled for as long as the driver is bound.
+
+The DT binding requires this clock for Exynos8890 as well, but the tree
+contains neither a DT nor a clock driver for Exynos8890.
+
+Fixes: f9c744747973 ("pinctrl: samsung: support a bus clock")
+Cc: stable@vger.kernel.org
+Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+---
+Changes in v2:
+- rebase onto pinctrl/samsung.git pinctrl-next (Krzysztof)
+- collect tags
+- Link to v1: https://lore.kernel.org/r/20261123-samsung-pinctrl-busclk-v1-1-6732c10a7f48@linaro.org
+---
+ drivers/pinctrl/samsung/pinctrl-exynos.c  |  80 ----------------------
+ drivers/pinctrl/samsung/pinctrl-samsung.c | 106 +++---------------------------
+ drivers/pinctrl/samsung/pinctrl-samsung.h |   2 -
+ 3 files changed, 9 insertions(+), 179 deletions(-)
+
+diff --git a/drivers/pinctrl/samsung/pinctrl-exynos.c b/drivers/pinctrl/samsung/pinctrl-exynos.c
+index 81fe0b08a9af..6b8ee7c3905d 100644
+--- a/drivers/pinctrl/samsung/pinctrl-exynos.c
++++ b/drivers/pinctrl/samsung/pinctrl-exynos.c
+@@ -13,7 +13,6 @@
+ // the Samsung pinctrl/gpiolib driver. It also includes the implementation of
+ // external gpio and wakeup interrupt support.
+ 
+-#include <linux/clk.h>
+ #include <linux/device.h>
+ #include <linux/interrupt.h>
+ #include <linux/irqdomain.h>
+@@ -69,12 +68,6 @@ static void exynos_irq_mask(struct irq_data *irqd)
+ 	else
+ 		reg_mask = our_chip->eint_mask + bank->eint_offset;
+ 
+-	if (clk_enable(bank->drvdata->pclk)) {
+-		dev_err(bank->gpio_chip.parent,
+-			"unable to enable clock for masking IRQ\n");
+-		return;
+-	}
+-
+ 	raw_spin_lock_irqsave(&bank->slock, flags);
+ 
+ 	mask = readl(bank->eint_base + reg_mask);
+@@ -82,8 +75,6 @@ static void exynos_irq_mask(struct irq_data *irqd)
+ 	writel(mask, bank->eint_base + reg_mask);
+ 
+ 	raw_spin_unlock_irqrestore(&bank->slock, flags);
+-
+-	clk_disable(bank->drvdata->pclk);
+ }
+ 
+ static void exynos_irq_ack(struct irq_data *irqd)
+@@ -98,15 +89,7 @@ static void exynos_irq_ack(struct irq_data *irqd)
+ 	else
+ 		reg_pend = our_chip->eint_pend + bank->eint_offset;
+ 
+-	if (clk_enable(bank->drvdata->pclk)) {
+-		dev_err(bank->gpio_chip.parent,
+-			"unable to enable clock to ack IRQ\n");
+-		return;
+-	}
+-
+ 	writel(1 << irqd->hwirq, bank->eint_base + reg_pend);
+-
+-	clk_disable(bank->drvdata->pclk);
+ }
+ 
+ static void exynos_irq_unmask(struct irq_data *irqd)
+@@ -134,12 +117,6 @@ static void exynos_irq_unmask(struct irq_data *irqd)
+ 	else
+ 		reg_mask = our_chip->eint_mask + bank->eint_offset;
+ 
+-	if (clk_enable(bank->drvdata->pclk)) {
+-		dev_err(bank->gpio_chip.parent,
+-			"unable to enable clock for unmasking IRQ\n");
+-		return;
+-	}
+-
+ 	raw_spin_lock_irqsave(&bank->slock, flags);
+ 
+ 	mask = readl(bank->eint_base + reg_mask);
+@@ -147,8 +124,6 @@ static void exynos_irq_unmask(struct irq_data *irqd)
+ 	writel(mask, bank->eint_base + reg_mask);
+ 
+ 	raw_spin_unlock_irqrestore(&bank->slock, flags);
+-
+-	clk_disable(bank->drvdata->pclk);
+ }
+ 
+ static int exynos_irq_set_type(struct irq_data *irqd, unsigned int type)
+@@ -159,7 +134,6 @@ static int exynos_irq_set_type(struct irq_data *irqd, unsigned int type)
+ 	unsigned int shift = EXYNOS_EINT_CON_LEN * irqd->hwirq;
+ 	unsigned int con, trig_type;
+ 	unsigned long reg_con;
+-	int ret;
+ 
+ 	switch (type) {
+ 	case IRQ_TYPE_EDGE_RISING:
+@@ -192,20 +166,11 @@ static int exynos_irq_set_type(struct irq_data *irqd, unsigned int type)
+ 	else
+ 		reg_con = our_chip->eint_con + bank->eint_offset;
+ 
+-	ret = clk_enable(bank->drvdata->pclk);
+-	if (ret) {
+-		dev_err(bank->gpio_chip.parent,
+-			"unable to enable clock for configuring IRQ type\n");
+-		return ret;
+-	}
+-
+ 	con = readl(bank->eint_base + reg_con);
+ 	con &= ~(EXYNOS_EINT_CON_MASK << shift);
+ 	con |= trig_type << shift;
+ 	writel(con, bank->eint_base + reg_con);
+ 
+-	clk_disable(bank->drvdata->pclk);
+-
+ 	return 0;
+ }
+ 
+@@ -242,14 +207,6 @@ static int exynos_irq_request_resources(struct irq_data *irqd)
+ 	shift = irqd->hwirq * bank_type->fld_width[PINCFG_TYPE_FUNC];
+ 	mask = (1 << bank_type->fld_width[PINCFG_TYPE_FUNC]) - 1;
+ 
+-	ret = clk_enable(bank->drvdata->pclk);
+-	if (ret) {
+-		dev_err(bank->gpio_chip.parent,
+-			"unable to enable clock for configuring pin %s-%lu\n",
+-			bank->name, irqd->hwirq);
+-		return ret;
+-	}
+-
+ 	raw_spin_lock_irqsave(&bank->slock, flags);
+ 
+ 	con = readl(bank->pctl_base + reg_con);
+@@ -259,8 +216,6 @@ static int exynos_irq_request_resources(struct irq_data *irqd)
+ 
+ 	raw_spin_unlock_irqrestore(&bank->slock, flags);
+ 
+-	clk_disable(bank->drvdata->pclk);
+-
+ 	return 0;
+ }
+ 
+@@ -275,13 +230,6 @@ static void exynos_irq_release_resources(struct irq_data *irqd)
+ 	shift = irqd->hwirq * bank_type->fld_width[PINCFG_TYPE_FUNC];
+ 	mask = (1 << bank_type->fld_width[PINCFG_TYPE_FUNC]) - 1;
+ 
+-	if (clk_enable(bank->drvdata->pclk)) {
+-		dev_err(bank->gpio_chip.parent,
+-			"unable to enable clock for deconfiguring pin %s-%lu\n",
+-			bank->name, irqd->hwirq);
+-		return;
+-	}
+-
+ 	raw_spin_lock_irqsave(&bank->slock, flags);
+ 
+ 	con = readl(bank->pctl_base + reg_con);
+@@ -291,8 +239,6 @@ static void exynos_irq_release_resources(struct irq_data *irqd)
+ 
+ 	raw_spin_unlock_irqrestore(&bank->slock, flags);
+ 
+-	clk_disable(bank->drvdata->pclk);
+-
+ 	gpiochip_unlock_as_irq(&bank->gpio_chip, irqd->hwirq);
+ }
+ 
+@@ -342,19 +288,11 @@ static irqreturn_t exynos_eint_gpio_irq(int irq, void *data)
+ 	unsigned int svc, group, pin;
+ 	int ret;
+ 
+-	if (clk_enable(bank->drvdata->pclk)) {
+-		dev_err(bank->gpio_chip.parent,
+-			"unable to enable clock for handling IRQ\n");
+-		return IRQ_NONE;
+-	}
+-
+ 	if (bank->eint_con_offset)
+ 		svc = readl(bank->eint_base + EXYNOSAUTO_SVC_OFFSET);
+ 	else
+ 		svc = readl(bank->eint_base + EXYNOS_SVC_OFFSET);
+ 
+-	clk_disable(bank->drvdata->pclk);
+-
+ 	group = EXYNOS_SVC_GROUP(svc);
+ 	pin = svc & EXYNOS_SVC_NUM_MASK;
+ 
+@@ -729,20 +667,6 @@ static void exynos_irq_demux_eint16_31(struct irq_desc *desc)
+ 
+ 	chained_irq_enter(chip, desc);
+ 
+-	/*
+-	 * just enable the clock once here, to avoid an enable/disable dance for
+-	 * each bank.
+-	 */
+-	if (eintd->nr_banks) {
+-		struct samsung_pin_bank *b = eintd->banks[0];
+-
+-		if (clk_enable(b->drvdata->pclk)) {
+-			dev_err(b->gpio_chip.parent,
+-				"unable to enable clock for pending IRQs\n");
+-			goto out;
+-		}
+-	}
+-
+ 	for (i = 0; i < eintd->nr_banks; ++i) {
+ 		struct samsung_pin_bank *b = eintd->banks[i];
+ 		pend = readl(b->eint_base + b->irq_chip->eint_pend
+@@ -752,10 +676,6 @@ static void exynos_irq_demux_eint16_31(struct irq_desc *desc)
+ 		exynos_irq_demux_eint(pend & ~mask, b->irq_domain);
+ 	}
+ 
+-	if (eintd->nr_banks)
+-		clk_disable(eintd->banks[0]->drvdata->pclk);
+-
+-out:
+ 	chained_irq_exit(chip, desc);
+ }
+ 
+diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.c b/drivers/pinctrl/samsung/pinctrl-samsung.c
+index 5bcc6ffbcfc2..0094b7350b98 100644
+--- a/drivers/pinctrl/samsung/pinctrl-samsung.c
++++ b/drivers/pinctrl/samsung/pinctrl-samsung.c
+@@ -370,8 +370,8 @@ static void pin_to_reg_bank(struct samsung_pinctrl_drv_data *drvdata,
+ }
+ 
+ /* enable or disable a pinmux function */
+-static int samsung_pinmux_setup(struct pinctrl_dev *pctldev, unsigned selector,
+-				unsigned group)
++static void samsung_pinmux_setup(struct pinctrl_dev *pctldev,
++				 unsigned int selector, unsigned int group)
+ {
+ 	struct samsung_pinctrl_drv_data *drvdata;
+ 	const struct samsung_pin_bank_type *type;
+@@ -381,7 +381,6 @@ static int samsung_pinmux_setup(struct pinctrl_dev *pctldev, unsigned selector,
+ 	unsigned long flags;
+ 	const struct samsung_pmx_func *func;
+ 	const struct samsung_pin_group *grp;
+-	int ret;
+ 
+ 	drvdata = pinctrl_dev_get_drvdata(pctldev);
+ 	func = &drvdata->pmx_functions[selector];
+@@ -397,12 +396,6 @@ static int samsung_pinmux_setup(struct pinctrl_dev *pctldev, unsigned selector,
+ 		reg += 4;
+ 	}
+ 
+-	ret = clk_enable(drvdata->pclk);
+-	if (ret) {
+-		dev_err(pctldev->dev, "failed to enable clock for setup\n");
+-		return ret;
+-	}
+-
+ 	raw_spin_lock_irqsave(&bank->slock, flags);
+ 
+ 	data = readl(reg + type->reg_offset[PINCFG_TYPE_FUNC]);
+@@ -411,10 +404,6 @@ static int samsung_pinmux_setup(struct pinctrl_dev *pctldev, unsigned selector,
+ 	writel(data, reg + type->reg_offset[PINCFG_TYPE_FUNC]);
+ 
+ 	raw_spin_unlock_irqrestore(&bank->slock, flags);
+-
+-	clk_disable(drvdata->pclk);
+-
+-	return 0;
+ }
+ 
+ /* enable a specified pinmux by writing to registers */
+@@ -422,7 +411,8 @@ static int samsung_pinmux_set_mux(struct pinctrl_dev *pctldev,
+ 				  unsigned selector,
+ 				  unsigned group)
+ {
+-	return samsung_pinmux_setup(pctldev, selector, group);
++	samsung_pinmux_setup(pctldev, selector, group);
++	return 0;
+ }
+ 
+ /* list of pinmux callbacks for the pinmux vertical in pinctrl core */
+@@ -445,7 +435,6 @@ static int samsung_pinconf_rw(struct pinctrl_dev *pctldev, unsigned int pin,
+ 	u32 data, width, pin_offset, mask, shift;
+ 	u32 cfg_value, cfg_reg;
+ 	unsigned long flags;
+-	int ret;
+ 
+ 	drvdata = pinctrl_dev_get_drvdata(pctldev);
+ 	pin_to_reg_bank(drvdata, pin, &reg_base, &pin_offset, &bank);
+@@ -457,12 +446,6 @@ static int samsung_pinconf_rw(struct pinctrl_dev *pctldev, unsigned int pin,
+ 	width = type->fld_width[cfg_type];
+ 	cfg_reg = type->reg_offset[cfg_type];
+ 
+-	ret = clk_enable(drvdata->pclk);
+-	if (ret) {
+-		dev_err(drvdata->dev, "failed to enable clock\n");
+-		return ret;
+-	}
+-
+ 	raw_spin_lock_irqsave(&bank->slock, flags);
+ 
+ 	mask = (1 << width) - 1;
+@@ -482,8 +465,6 @@ static int samsung_pinconf_rw(struct pinctrl_dev *pctldev, unsigned int pin,
+ 
+ 	raw_spin_unlock_irqrestore(&bank->slock, flags);
+ 
+-	clk_disable(drvdata->pclk);
+-
+ 	return 0;
+ }
+ 
+@@ -574,22 +555,12 @@ static int samsung_gpio_set(struct gpio_chip *gc, unsigned int offset,
+ 			    int value)
+ {
+ 	struct samsung_pin_bank *bank = gpiochip_get_data(gc);
+-	struct samsung_pinctrl_drv_data *drvdata = bank->drvdata;
+ 	unsigned long flags;
+-	int ret;
+-
+-	ret = clk_enable(drvdata->pclk);
+-	if (ret) {
+-		dev_err(drvdata->dev, "failed to enable clock\n");
+-		return ret;
+-	}
+ 
+ 	raw_spin_lock_irqsave(&bank->slock, flags);
+ 	samsung_gpio_set_value(gc, offset, value);
+ 	raw_spin_unlock_irqrestore(&bank->slock, flags);
+ 
+-	clk_disable(drvdata->pclk);
+-
+ 	return 0;
+ }
+ 
+@@ -600,23 +571,13 @@ static int samsung_gpio_get(struct gpio_chip *gc, unsigned offset)
+ 	u32 data;
+ 	struct samsung_pin_bank *bank = gpiochip_get_data(gc);
+ 	const struct samsung_pin_bank_type *type = bank->type;
+-	struct samsung_pinctrl_drv_data *drvdata = bank->drvdata;
+-	int ret;
+ 
+ 	reg = bank->pctl_base + bank->pctl_offset;
+ 
+-	ret = clk_enable(drvdata->pclk);
+-	if (ret) {
+-		dev_err(drvdata->dev, "failed to enable clock\n");
+-		return ret;
+-	}
+-
+ 	data = readl(reg + type->reg_offset[PINCFG_TYPE_DAT]);
+ 	data >>= offset;
+ 	data &= 1;
+ 
+-	clk_disable(drvdata->pclk);
+-
+ 	return data;
+ }
+ 
+@@ -661,22 +622,13 @@ static int samsung_gpio_set_direction(struct gpio_chip *gc,
+ static int samsung_gpio_direction_input(struct gpio_chip *gc, unsigned offset)
+ {
+ 	struct samsung_pin_bank *bank = gpiochip_get_data(gc);
+-	struct samsung_pinctrl_drv_data *drvdata = bank->drvdata;
+ 	unsigned long flags;
+ 	int ret;
+ 
+-	ret = clk_enable(drvdata->pclk);
+-	if (ret) {
+-		dev_err(drvdata->dev, "failed to enable clock\n");
+-		return ret;
+-	}
+-
+ 	raw_spin_lock_irqsave(&bank->slock, flags);
+ 	ret = samsung_gpio_set_direction(gc, offset, true);
+ 	raw_spin_unlock_irqrestore(&bank->slock, flags);
+ 
+-	clk_disable(drvdata->pclk);
+-
+ 	return ret;
+ }
+ 
+@@ -685,23 +637,14 @@ static int samsung_gpio_direction_output(struct gpio_chip *gc, unsigned offset,
+ 							int value)
+ {
+ 	struct samsung_pin_bank *bank = gpiochip_get_data(gc);
+-	struct samsung_pinctrl_drv_data *drvdata = bank->drvdata;
+ 	unsigned long flags;
+ 	int ret;
+ 
+-	ret = clk_enable(drvdata->pclk);
+-	if (ret) {
+-		dev_err(drvdata->dev, "failed to enable clock\n");
+-		return ret;
+-	}
+-
+ 	raw_spin_lock_irqsave(&bank->slock, flags);
+ 	samsung_gpio_set_value(gc, offset, value);
+ 	ret = samsung_gpio_set_direction(gc, offset, false);
+ 	raw_spin_unlock_irqrestore(&bank->slock, flags);
+ 
+-	clk_disable(drvdata->pclk);
+-
+ 	return ret;
+ }
+ 
+@@ -1032,7 +975,6 @@ static int samsung_gpio_set_config(struct gpio_chip *gc, unsigned int offset,
+ 	struct samsung_pin_bank *bank = gpiochip_get_data(gc);
+ 	struct samsung_pinctrl_drv_data *drvdata = bank->drvdata;
+ 	unsigned int value;
+-	int ret = 0;
+ 	unsigned long flags;
+ 
+ 	switch (pinconf_to_config_param(config)) {
+@@ -1049,19 +991,11 @@ static int samsung_gpio_set_config(struct gpio_chip *gc, unsigned int offset,
+ 		return -ENOTSUPP;
+ 	}
+ 
+-	ret = clk_enable(drvdata->pclk);
+-	if (ret) {
+-		dev_err(drvdata->dev, "failed to enable clock\n");
+-		return ret;
+-	}
+-
+ 	raw_spin_lock_irqsave(&bank->slock, flags);
+ 	samsung_gpio_set_pud(gc, offset, value);
+ 	raw_spin_unlock_irqrestore(&bank->slock, flags);
+ 
+-	clk_disable(drvdata->pclk);
+-
+-	return ret;
++	return 0;
+ }
+ 
+ static const struct gpio_chip samsung_gpiolib_chip = {
+@@ -1262,6 +1196,7 @@ static int samsung_pinctrl_probe(struct platform_device *pdev)
+ 	struct samsung_pinctrl_drv_data *drvdata;
+ 	const struct samsung_pin_ctrl *ctrl;
+ 	struct device *dev = &pdev->dev;
++	struct clk *pclk;
+ 	int ret;
+ 
+ 	drvdata = devm_kzalloc(dev, sizeof(*drvdata), GFP_KERNEL);
+@@ -1290,9 +1225,9 @@ static int samsung_pinctrl_probe(struct platform_device *pdev)
+ 		}
+ 	}
+ 
+-	drvdata->pclk = devm_clk_get_optional_prepared(dev, "pclk");
+-	if (IS_ERR(drvdata->pclk)) {
+-		ret = PTR_ERR(drvdata->pclk);
++	pclk = devm_clk_get_optional_enabled(dev, "pclk");
++	if (IS_ERR(pclk)) {
++		ret = PTR_ERR(pclk);
+ 		goto err_put_banks;
+ 	}
+ 
+@@ -1340,13 +1275,6 @@ static int __maybe_unused samsung_pinctrl_suspend(struct device *dev)
+ 	struct samsung_pin_bank *bank;
+ 	int i;
+ 
+-	i = clk_enable(drvdata->pclk);
+-	if (i) {
+-		dev_err(drvdata->dev,
+-			"failed to enable clock for saving state\n");
+-		return i;
+-	}
+-
+ 	for (i = 0; i < drvdata->nr_banks; i++) {
+ 		bank = &drvdata->pin_banks[i];
+ 		const void __iomem *reg = bank->pctl_base + bank->pctl_offset;
+@@ -1382,8 +1310,6 @@ static int __maybe_unused samsung_pinctrl_suspend(struct device *dev)
+ 			drvdata->suspend(bank);
+ 	}
+ 
+-	clk_disable(drvdata->pclk);
+-
+ 	if (drvdata->retention_ctrl && drvdata->retention_ctrl->enable)
+ 		drvdata->retention_ctrl->enable(drvdata);
+ 
+@@ -1402,20 +1328,8 @@ static int __maybe_unused samsung_pinctrl_resume(struct device *dev)
+ {
+ 	struct samsung_pinctrl_drv_data *drvdata = dev_get_drvdata(dev);
+ 	struct samsung_pin_bank *bank;
+-	int ret;
+ 	int i;
+ 
+-	/*
+-	 * enable clock before the callback, as we don't want to have to deal
+-	 * with callback cleanup on clock failures.
+-	 */
+-	ret = clk_enable(drvdata->pclk);
+-	if (ret) {
+-		dev_err(drvdata->dev,
+-			"failed to enable clock for restoring state\n");
+-		return ret;
+-	}
+-
+ 	for (i = 0; i < drvdata->nr_banks; i++) {
+ 		bank = &drvdata->pin_banks[i];
+ 		if (drvdata->resume)
+@@ -1453,8 +1367,6 @@ static int __maybe_unused samsung_pinctrl_resume(struct device *dev)
+ 				writel(bank->pm_save[type], reg + offs[type]);
+ 	}
+ 
+-	clk_disable(drvdata->pclk);
+-
+ 	if (drvdata->retention_ctrl && drvdata->retention_ctrl->disable)
+ 		drvdata->retention_ctrl->disable(drvdata);
+ 
+diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.h b/drivers/pinctrl/samsung/pinctrl-samsung.h
+index 7c60375d5924..5390c6d1d7a5 100644
+--- a/drivers/pinctrl/samsung/pinctrl-samsung.h
++++ b/drivers/pinctrl/samsung/pinctrl-samsung.h
+@@ -302,7 +302,6 @@ struct samsung_pin_ctrl {
+  *             through samsung_pinctrl_drv_data, not samsung_pin_bank).
+  * @dev: device instance representing the controller.
+  * @irq: interrpt number used by the controller to notify gpio interrupts.
+- * @pclk: optional bus clock if required for accessing registers
+  * @ctrl: pin controller instance managed by the driver.
+  * @pctl: pin controller descriptor registered with the pinctrl subsystem.
+  * @pctl_dev: cookie representing pinctrl device instance.
+@@ -322,7 +321,6 @@ struct samsung_pinctrl_drv_data {
+ 	void __iomem			*virt_base;
+ 	struct device			*dev;
+ 	int				irq;
+-	struct clk			*pclk;
+ 
+ 	struct pinctrl_desc		pctl;
+ 	struct pinctrl_dev		*pctl_dev;
+
+---
+base-commit: a47853cef90c0553457e690df693a6cc806a3849
+change-id: 20261123-samsung-pinctrl-busclk-7211f2c20f58
+
+Best regards,
+-- 
+André Draszik <andre.draszik@linaro.org>
+
