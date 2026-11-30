@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036250;
-	b=noOYZ7D0wrOSH0dY3pSdAxnPTDBXhaZRsc7MckBl3x/ueJvlN4e+C8/48/CzKwaMlk4N
-	 1U/522dm6kcenGrCyGDWX7YKwJKYScWy8OBLZYFz0XV+2p8JR4iQJq1bTHF3nxB4f/iGW
-	 p++b9ANNsZKjetYcHj8O92OQqtcCMS8WfWR2l491VsJVqOMJ37uGoKFC1Ss+CVWm5QFgl
-	 Xd5+oMk8kgQEn2bUdxS7isTOR4+h2Mlf1trwhQK3b456YY6NOURo9Ms12kD72I7Y573q0
-	 v5l5VY6zewfglddDHgmWlkgJxJiphLKq+7QP/sIo88xe2ckZFCyt4iw3B9UsswBLVQA==
+	t=1796036271;
+	b=G5wPC68C5G1SebWm9gaiDgaREoASTzEJsIS1OdBlPwytjmxGQzTOAccTTCzUwn3CCn9c
+	 QLAn2O0lpVsLLekUyWKm35TyY++ZFHfPKRyLbhBL1klR7dM+XyAskXMzL/1Jdupf0J2Zs
+	 DmP+4uWd/fK6WpEQmBhV6GQE/brlFv+P0wXQDXzfO6dRZKWLPfBXcZ18xxpocKsNw+jD+
+	 yI+7KI2IMea6wqB07C55AFKMTauVAiaUj13rmY/wwMN5pjprPcZE2cPcc5XnmnJgjEyAS
+	 hlGFG97l5Pv0Kq4XJh3U1tqsZGEUTHhuVPzGNNg1ODUm/pP4JMZKFNe38DgUnG9yKvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036271;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CrolHIm3goihapRCL6Gf8NBDDNl62H1e4tMEis0DDiM=;
-	b=g6KSfXWyQ4m3iPRTqwyRmjTMFfIUNELu2qcO87BENhXbJPNG2D2bh0CEIBUpaJYwdhAa
-	 qK99FHB6N0h95+HMAA1D/ybe9nJXgW2S+0/N1qWY/AMlXOmWzVK72PVaubesnAKgUEBeD
-	 kzwYNHcZYTo3+GECkClcDH+EpCjyq4gD7lDqBPnKZnOOjQ8PBtXlAC8iT0p7wapv8WO4M
-	 8mw9qn6u+HIpvtbeDv/KxdRZWYDbs+Dgie/NoFwz4Ze4yQBCCWizb39RXvx+j6FZcNVwU
-	 LSvpUy6ga13CwzgpLoqWE9F4aDjrB5yR9bJoXfpfzFmDojPogNmwaD5MtFnPN5p2wkA==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=J+yDxdJggCRqdSDA+lFZwTfYP+2dG0pFMAl0czhfTOw=;
+	b=U+X1QN6JgY21k5Eju6VD/S3u4eAhQR8KogAyD8N3cJ7/QpbBHjU7m0JyDcurVlvoVj9q
+	 qgOdFLGBsEaEJhlnKUVlFiW7j+1ZN5BEPdyqpgSGHq2oF9EqRGzRkHDx9oLqJpexpcGlp
+	 aoWddi5d5wiBdytoD/Yw2fElEb8v+M4xDjFArZ9bi8fDP+xnP/L70PPhk6d5dRs1DQ0of
+	 37tXh+HpU4sMYrQT5vUNxqIOZvQCuiMXT/nLiIxhtfAyTVxVcRRKsI4+0009Mthg5wDeg
+	 ZIVFmlk7M9OqyWBK6fxGiS3OsoDm7CUc6Ub1JtKOa1DF7EmQaTqhK9PJi625DioMuvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=xCz0rtSN;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4446B606A320;
-	Mon, 30 Nov 2026 10:57:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4446B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=xCz0rtSN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=CrolHIm3goihapRCL6Gf8NBDDNl62H1e4tMEis0DDiM=; b=xCz0rtSNcbCDQ1kVTQ6nYyxJeM
-	ZM94VJtO3pXxiBs4PA7aQavGbNKh5ABq3PZkfV3twq8DQpgrGg24LDu4+GmTzQLO2kjYrRChX4bVX
-	wnxI75IqAiOuqJXc+UNWZ52fux1PXdzLtkUoiDObPiY17OXlh/M12dogkqeK81C0dIkwLgMMcGeHZ
-	9iAmKGuaFFwq0HtCI2UZlbPMhNjtsl7T47aDuHavviWY/mHh1M5Urs96+pyqEOzFwqYb0S7JuT1iZ
-	Zz1rp0XyCTRbzy1fYWMUb9oyFuN7eOjsoydebd3BaUIT+J+91z8i1O6/Q2kADwFs/Q2DlD2vIsfB9
-	C6MDDPPXjZ/hq4q6IWDJaCy3T2yaBFweDotyP0k5CjhkxC9l2dp34kZptXonkUVxx2a8u+745p4aQ
-	axlx6AsOTrrdi6pe90aC9jn/by51GOSLHjqhvlbGHn2zS7LL40UA6xOJJcahMJe4c+/ElDKG/uAh0
-	nUQvoAmfxd/yBsWlhNGEnycP;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xXz4X-000000026Hu-35Wp;
-	Mon, 30 Nov 2026 10:57:26 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E4A0606A327;
+	Mon, 30 Nov 2026 10:57:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E4A0606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=J+yDxdJggC
+	RqdSDA+lFZwTfYP+2dG0pFMAl0czhfTOw=; b=DW3+ZaVOz33EwcJ1yZa+gND07q
+	8K4jeMV+GPYVdcevrXgfVjwb2xRFFGvxOuk+jVdpoNaFXIQ73mw9Vjzy87nZ+6yF
+	zxTprvbappJ2DdEtkq46pF8n8LgRMsFGd/qTAYj6JoRXyijh/lhX4UkhrlwUiSGZ
+	8ycfxB4SpkFj/TtCY=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkD2GwKgVg1rv9loAg--.4110S2;
+	Mon, 30 Nov 2026 18:57:36 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Tom Talpey <tom@talpey.com>,
-	syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com
-Subject: [PATCH v4 09/19] smb: smbdirect: don't warn about a status changed by a concurrent teardown
-Date: Mon, 30 Nov 2026 11:55:56 +0100
-Message-ID: <52d1c6e056d21a255dcf8681c4d491f0f2ffba10.1796036054.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796036054.git.metze@samba.org>
-References: <cover.1796036054.git.metze@samba.org>
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] USB: serial: kobil_sct: fix URB submitted while active
+Date: Mon, 30 Nov 2026 18:57:35 +0800
+Message-Id: <20261130105735.26286-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,142 +59,157 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkD2GwKgVg1rv9loAg--.4110S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxZF15CFWUCrW3WF17AF4DXFb_yoW7Jr1rpa
+	yY93y5tFWDXr4293ZxJr40vF1Yyw4kAF9rGFy8K3ySyr1aq34rKayIkwn0vFyFg3srJ34a
+	vFZ0vrWUGa1UC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8kb1UUUUUU==
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9qg6wACsN
 
-syzbot reported this warning:
+kobil_write() splits a command block into interrupt-out URBs of at most
+the endpoint packet size and submits the same port interrupt-out URB in
+a loop, sleeping 24 ms between submissions. The completion handler is
+empty, so nothing guarantees that the previous transfer has finished
+before the URB is reused.
 
-  expected[RESOLVE_ADDR_RUNNING] != DISCONNECTED first_error=-ERESTARTSYS local=127.0.0.1:51036 remote=127.0.0.1:445
-  WARNING: fs/smb/smbdirect/connect.c:307 at smbdirect_connect_rdma_event_handler+0x1e02/0x2820 fs/smb/smbdirect/connect.c:307, CPU#1: kworker/u8:7/198
-  Workqueue: rdma_cm cma_work_handler
-  Call Trace:
-   cma_cm_event_handler+0xac/0x2c0 drivers/infiniband/core/cma.c:2181
-   cma_work_handler+0x265/0x520 drivers/infiniband/core/cma.c:3040
+A device may delay or NAK a packet, in which case the URB stays active
+and the next usb_submit_urb() call triggers a "URB submitted while
+active" warning, after which the packet is silently dropped. The driver
+also rewrites the transfer buffer and length of an URB that may still be
+in flight.
 
-The waiter in smbdirect_connection_wait_for_connected() was interrupted
-by a signal, so it called smbdirect_socket_schedule_cleanup(), which
-sets first_error and changes the status, without the handler lock of
-the rdma cm id, while smbdirect_connect_rdma_event_handler() was
-running.
+Wait for the URB to complete before submitting the next chunk, stop
+sending the block when the transfer fails or times out, and do not
+restart the interrupt-in URB unless the block has been sent. Bail out
+if the port was disconnected while waiting, since the private data may
+already have been freed.
 
-SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() check first_error before
-the status, but there was nothing that made sure the first_error
-written before the status is also seen before it, the compiler could
-even reuse the value of the first_error check at the start of the
-event handler. So the handler saw first_error == 0 and the status
-changed by the teardown, which is not unexpected.
-
-Now __smbdirect_socket_schedule_cleanup() and, if it sets first_error
-itself, smbdirect_socket_cleanup_work() write first_error with
-WRITE_ONCE() and order it before the status changes with smp_wmb() and
-__SMBDIRECT_CHECK_STATUS_FAILED() reads both with READ_ONCE() and
-checks first_error again, after smp_rmb(), if the status is not the
-expected one, so such a status change is handled like an error
-without a warning.
-
-Fixes: 1adb2dab9727 ("smb: smbdirect: introduce SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()")
-Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Reported-by: syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a989758ffc6f93223eb6
-Reviewed-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
- fs/smb/smbdirect/socket.c | 21 ++++++++++++++++++---
- fs/smb/smbdirect/socket.h | 18 +++++++++++++++---
- 2 files changed, 33 insertions(+), 6 deletions(-)
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-diff --git a/fs/smb/smbdirect/socket.c b/fs/smb/smbdirect/socket.c
-index 3e6a87cc37a7..384cf152d40f 100644
---- a/fs/smb/smbdirect/socket.c
-+++ b/fs/smb/smbdirect/socket.c
-@@ -280,9 +280,9 @@ void __smbdirect_socket_schedule_cleanup(struct smbdirect_socket *sc,
- 	spin_lock_irqsave(&sc->cleanup_lock, flags);
- 	if (!sc->first_error) {
- 		if (error)
--			sc->first_error = error;
-+			WRITE_ONCE(sc->first_error, error);
- 		else
--			sc->first_error = -ECONNABORTED;
-+			WRITE_ONCE(sc->first_error, -ECONNABORTED);
- 		was_first = true;
+---
+v2:
+- Check urb->status and stop sending the block when the transfer fails
+  or the URB is killed (for example at close).
+- Only restart the interrupt-in URB once the block has been sent.
+- Bail out if the port was disconnected while waiting.
+
+Note that kobil_write() already sleeps between chunks (msleep), so the
+completion wait does not introduce a new requirement on the calling
+context.
+---
+ drivers/usb/serial/kobil_sct.c | 44 +++++++++++++++++++++++++++++++---
+ 1 file changed, 41 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sct.c
+index 4a622cf8e6ae..59fa951e34b8 100644
+--- a/drivers/usb/serial/kobil_sct.c
++++ b/drivers/usb/serial/kobil_sct.c
+@@ -105,6 +105,7 @@ struct kobil_private {
+ 	int filled;  /* index of the last char in buf */
+ 	int cur_pos; /* index of the next char to send in buf */
+ 	__u16 device_type;
++	struct completion write_done;
+ };
  
- 		/*
-@@ -298,6 +298,14 @@ void __smbdirect_socket_schedule_cleanup(struct smbdirect_socket *sc,
- 	}
- 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
+ static int kobil_ctrl_send(struct usb_serial_port *port, u8 req, u16 val)
+@@ -135,6 +136,7 @@ static int kobil_port_probe(struct usb_serial_port *port)
+ 	priv->filled = 0;
+ 	priv->cur_pos = 0;
+ 	priv->device_type = le16_to_cpu(serial->dev->descriptor.idProduct);
++	init_completion(&priv->write_done);
  
-+	/*
-+	 * Callers of SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()
-+	 * may run concurrently without our locks, they need
-+	 * to see first_error before the status changes below,
-+	 * see __SMBDIRECT_CHECK_STATUS_FAILED().
-+	 */
-+	smp_wmb();
+ 	switch (priv->device_type) {
+ 	case KOBIL_ADAPTER_B_PRODUCT_ID:
+@@ -264,6 +266,10 @@ static void kobil_read_int_callback(struct urb *urb)
+ 
+ static void kobil_write_int_callback(struct urb *urb)
+ {
++	struct usb_serial_port *port = urb->context;
++	struct kobil_private *priv = usb_get_serial_port_data(port);
 +
- 	if (was_first)
- 		___smbdirect_log_generic(sc, func, line,
- 			lvl,
-@@ -428,7 +436,7 @@ static void smbdirect_socket_cleanup_work(struct work_struct *work)
- 	 */
- 	spin_lock_irqsave(&sc->cleanup_lock, flags);
- 	if (!sc->first_error) {
--		sc->first_error = -ECONNABORTED;
-+		WRITE_ONCE(sc->first_error, -ECONNABORTED);
- 		was_first = true;
- 
- 		disable_work(&sc->connect.work);
-@@ -439,6 +447,13 @@ static void smbdirect_socket_cleanup_work(struct work_struct *work)
- 	}
- 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
- 
-+	/*
-+	 * Like in __smbdirect_socket_schedule_cleanup(),
-+	 * first_error needs to be seen before the status
-+	 * changes below.
-+	 */
-+	smp_wmb();
-+
- 	if (was_first)
- 		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
- 			"%s called with first_error==0\n",
-diff --git a/fs/smb/smbdirect/socket.h b/fs/smb/smbdirect/socket.h
-index 1520b6e48e7d..c669778fac4b 100644
---- a/fs/smb/smbdirect/socket.h
-+++ b/fs/smb/smbdirect/socket.h
-@@ -692,14 +692,26 @@ static __always_inline void smbdirect_socket_init(struct smbdirect_socket *sc)
- 	sc->logging.vaprintf = __smbdirect_log_vaprintf;
++	complete(&priv->write_done);
  }
  
-+/*
-+ * A concurrent __smbdirect_socket_schedule_cleanup() or
-+ * smbdirect_socket_cleanup_work() sets first_error before it changes
-+ * the status, so if the status is not the expected one, it may only
-+ * have changed because of that, which is not unexpected. That's why
-+ * first_error is checked again after smp_rmb().
-+ */
- #define __SMBDIRECT_CHECK_STATUS_FAILED(__sc, __expected_status, __error_cmd, __unexpected_cmd) ({ \
- 	bool __failed = false; \
--	if (unlikely((__sc)->first_error)) { \
-+	if (unlikely(READ_ONCE((__sc)->first_error))) { \
- 		__failed = true; \
- 		__error_cmd \
--	} else if (unlikely((__sc)->status != (__expected_status))) { \
-+	} else if (unlikely(READ_ONCE((__sc)->status) != (__expected_status))) { \
- 		__failed = true; \
--		__unexpected_cmd \
-+		smp_rmb(); /* pairs with smp_wmb() in the cleanup functions */ \
-+		if (READ_ONCE((__sc)->first_error)) { \
-+			__error_cmd \
-+		} else { \
-+			__unexpected_cmd \
-+		} \
- 	} \
- 	__failed; \
- })
+ 
+@@ -301,6 +307,7 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
+ 		}
+ 
+ 		todo = priv->filled - priv->cur_pos;
++		result = 0;
+ 
+ 		while (todo > 0) {
+ 			/* max 8 byte in one urb (endpoint size) */
+@@ -311,9 +318,39 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
+ 			port->interrupt_out_urb->transfer_buffer_length = length;
+ 
+ 			priv->cur_pos = priv->cur_pos + length;
++			reinit_completion(&priv->write_done);
+ 			result = usb_submit_urb(port->interrupt_out_urb,
+ 					GFP_ATOMIC);
+-			dev_dbg(&port->dev, "%s - Send write URB returns: %i\n", __func__, result);
++			if (result) {
++				dev_err(&port->dev,
++					"%s - failed to send write URB: %d\n",
++					__func__, result);
++				break;
++			}
++
++			/* Do not reuse the URB before the transfer has completed. */
++			if (!wait_for_completion_timeout(&priv->write_done,
++					msecs_to_jiffies(KOBIL_TIMEOUT))) {
++				usb_kill_urb(port->interrupt_out_urb);
++				result = -ETIMEDOUT;
++				break;
++			}
++
++			/*
++			 * The port may have been disconnected while waiting, in
++			 * which case the private data may already have been freed.
++			 */
++			if (port->serial->disconnected)
++				return count;
++
++			result = port->interrupt_out_urb->status;
++			if (result) {
++				dev_dbg(&port->dev,
++					"%s - write URB status: %d\n",
++					__func__, result);
++				break;
++			}
++
+ 			todo = priv->filled - priv->cur_pos;
+ 
+ 			if (todo > 0)
+@@ -324,8 +361,9 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
+ 		priv->cur_pos = 0;
+ 
+ 		/* start reading (except TWIN and KAAN SIM) */
+-		if (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
+-				priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID) {
++		if (result != -ENOENT &&
++		    (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
++		     priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID)) {
+ 			result = usb_submit_urb(port->interrupt_in_urb,
+ 					GFP_ATOMIC);
+ 			dev_dbg(&port->dev, "%s - Send read URB returns: %i\n", __func__, result);
 -- 
-2.43.0
+2.34.1
 
