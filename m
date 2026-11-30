@@ -1,55 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025693;
-	b=CVbyO/u5qbCX2592FlPj0+bt7NwrUZRf80DEgdUFNAOZciy8M8IWGspS/s33jCDVGuuW
-	 3UJYHTXCy4K4yjojYkF41C1jWZFUPm0k10o21CW/BZE2C9VEyXvUdOiXAegFLrTFpevse
-	 drskWx8CHc0WD6S6GzN81bEuDs1ZXe+Xf/pi64vjkDUoWnqzsZD+rwwndT10v9Aszl9Ed
-	 JKVatgrPCuWTkSg/rPS58wtbdlt7wOIcX+9SWi55XgYuewE0ascJwMDePvFy1816noEG+
-	 fanzGOmkS+I1x8tAXcmjlg3sz+4hnaD2JLdYGyiQYnYSvKsa3C0tNsiqqNw3ER1sCkQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025693;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nEXY8hx4kT3CD9c7TVgt8xbGXV7GmZJZOvpz2u1cGf4=;
-	b=q/eB5XYm0m2JCwXnRJGCM7qlD2Cw6hUHae42fWWaQVH+eyxTt1AFtsSLfg4bad22A+8y
-	 0u7cSTM+NOD0DZati4Bes912Sq7deT2irEry975wGWvNEA5lXgMlhNNHN8c7y9BfH60kA
-	 Z3zHp4au2IqSN9YpC+EVpzCvEJtpiIZmW0EvJNyYLAlPodYg3ZMa+C3chZW2jV5Yu1ie5
-	 aXxvOY7HXvcgQhyJnQ21P1Qf13LQhhtx98W2OMC5+1TVwB6G5594+EnB1Xcfa4k/DIV1Z
-	 S42+oSDNsMquraWSxCEb4ocefkHeJaqJONx/ZYaGsLDF9DR+npWdE30mRkLT89mIWHw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vkll3sy4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796025827;
+	b=I3CZaNcxN8GnsGI6D+pr9ZT3J9Ck2wMN4ql6c9FuiuWs66FfJeobpKXV5AG2TFFmiQgG
+	 JdKnItC2qg6CxbpvIhDidXAjviIygYYD4SizjaQrAvlCupBMjaXv6AbGfpzwyMLtMoYKf
+	 7iW1Jl9mll2Hbd/Q+jGoE8RFkYZd9p07suQt4WTQecHYwRuVlQukgZ92CcGWSHdRkQlAi
+	 fq4ScB21W1YboLUsusIVPyT4PL68LMoSXNrm39TLAX5h4MClSduVWqgiLXPBKUk41m1JV
+	 88GNn6YzkUwHYIBL7XwjrgodPhfH5krdE3x2XMOpO16UtOsIeRvsgYbHoVW1UFXgjkA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025827;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=pKLvpj9xNhwl1tXvO04S8j+JpRfTNZXZKeahWqg7guw=;
+	b=MDgAPLJKcbZAjWbSST2J0tPzv7wKqa1p8x6HSQQidM1JvkSqOiGMFZORA3CXfhDX01Sn
+	 X9q8FuMCAiYZ9XhVTFk62J43jT9PMj82Klrw1X8i3OaPt3a3Q3cAleh0ZGvBtB4aGQu/A
+	 KX2goMilrj73JpGC7X6aGjVFNM+1dyr+MdfGo8fVldY+qyFhwGFRZ1dmnOkJqtgi/v0jE
+	 qzC81/BoE/b+wN5HwYmQuU1xi/q9VrYw/WJ3EDgpcv7YxULSZW+mg7XUr+fbXwkk13M3+
+	 ZOYEHVbkRax2YAGS7GxdFHvPIsZY7B8F4BLrDmmvUe7zLKUTokotOgQiGFg9gXgZUjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=O+EJ78PM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD56C606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 08:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31211606A33A;
+	Mon, 30 Nov 2026 08:03:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31211606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vkll3sy4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CC51F000C1
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 08:01:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796025693;
-	bh=nEXY8hx4kT3CD9c7TVgt8xbGXV7GmZJZOvpz2u1cGf4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Vkll3sy4in2cElU+BQTKEDPxS9lK4yUwtjB3pEfB6ETAFrlkKfZn6EkGetc0xx945
-	 0v4O3YrGmhRei62mUuFGZfJu0cXb+SwLPwqanYV5VFpLYdjOgAJn61J1i64rfBMH+G
-	 moMqZCjQD0fL0waEy1nFMURuea/2qFNWjA6W6t4BYZwHPfT4VCjSNE2pO+9sTrQ2nx
-	 R+iEUPOnrIahejxzpqFOElfh0eAvMZ4wIh2Rads6KG7Dc8s5k1GLRYbr0OY4YZVR0e
-	 7JixmwyNtyvopIrlm0ZS/KwFO/GdMaNC/a8N99k57s08Q+u4UplR41rRGz6E6cI8uB
-	 XIeQkk/+1gUGw==
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5198302d38so924165566b.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 00:01:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE+pJptP8/M945Lx00FwKo0XtfKug7zzJkQeJMyMqVVvigXUbGDfRCmHnCzqH832hONiYPfd1w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/W/7NYUbnvhxyths99B8nw138Ubho9WE/aBva7ivlYzfF1eSYj
-	UEhiwGxftXjWfLM8N7RdOTawb0ixzJUzO1VVp1IeSaRb1FDjwsZVISdXAehHM1JH1lSOaQuhq0l
-	QOweFRyonl0zdoyDYUEN8o0uKId43uMs=
-X-Received: by 2002:a17:907:1c9d:b0:c37:8c7c:a840 with SMTP id
- a640c23a62f3a-c513a80fcb0mr2583524966b.18.1796025691921; Mon, 30 Nov 2026
- 00:01:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=O+EJ78PM
+Received: from hardanger.blackshift.org (p20030102af17cb000b6919cc16900304.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:b69:19cc:1690:304])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 75A97205A98;
+	Mon, 30 Nov 2026 09:03:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796025825;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pKLvpj9xNhwl1tXvO04S8j+JpRfTNZXZKeahWqg7guw=;
+	b=O+EJ78PMhWZXOz9ZcvrAnOqi7lTInrpAhIqOFZkv45ulHupx0P+urUlWyRcej32i/a+kRa
+	mHRdIhEAZAhL0lUShFyJ0RtFKWJCEp8dQSCrnO/jZuNlS6g9bEch95syHPJuPkN3IZZyxg
+	ruyufa0cUdLBL9iI63u7oK8637QF2X+zjshQxwKPws1TE2szSAOgp8thlpxdEvScHWo7fu
+	kyCwR02iwKF29vzYiP2C11aGakQ+H4isUE1cgkuHBBw6p9fTmj7eH0tHH1MIa7YiTn2t5O
+	RpZSxhdpG3WCbuwWUjNPgLJXkcFMgUuBIw7IAe96kmmNR8nGiDia1wh6sIwIHw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796025825;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pKLvpj9xNhwl1tXvO04S8j+JpRfTNZXZKeahWqg7guw=;
+	b=Aonqzqu6zQ5kg0HSs7/IMELYVXkFsmE7hTf0+95w8ccyZ+hAkLkEERIYGP9D0aEcLXcUzP
+	2wIYvQZcGkCVwrtAJM8AeoZ+N/WXuBmABjqZwCzny7zcf4fykiwvn4P6h+ghFujcYMLTPx
+	mUNzm8oq1GWXDj6pNZ9EY5gVghTyt1yGoY/ShpUVszeQc/TkZCbT7wo7yt/SYxWpuhLEk+
+	KiFsjtPKF188GyE52BD5SKOIIaKKdzOziNhtSJ/XqgB9QNteNXkw+/1WqGw6Z0htkGuLVx
+	yXQs9ba+NalK7XYNG7YBp8DyT+QXVagPJKBKEG3RlynKMQ7sHTZDWUB2BQi4Dg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796025825; a=rsa-sha256;
+	cv=none;
+	b=gDD772yibO9AIE5iT/KrlRBiA8U/JSLG9ENVXFVOpy4QdsPyiet0laJr/51Pj2g14a4/V9
+	lQq4MAjESzC7/rJkv1+Wn92uLBgUw1i80C7V7AaHMxhNvQ5gdjGzEEjegcV2KC02fEBWfl
+	iy+l126KMgAvOE2D5ksNhAFRx/JbPKDCt/XYoDfNcb6pNZ9dhz0T6gL1tm9W1/ljrGUk4H
+	7vFjI1SPVLKm5XWqYaD2bu6ACvdqvcCuaeQnLSHKLnatTWpOuqHnTV8ZFoqC5L/XkGP2NO
+	9//TqnHxSKWS1D95N/4VnWvldAHhsxFMKYmRbYca0OzW4rp99x7PvWJfu6H+nA==
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+Date: Mon, 30 Nov 2026 09:03:33 +0100
+Subject: [PATCH can-next v12 4/9] can: gs_usb:
+ gs_usb_receive_bulk_callback(): add missing call to
+ can_rx_offload_irq_finish
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,66 +85,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129024641.273645-1-zhenwenliang@google.com>
-In-Reply-To: <20261129024641.273645-1-zhenwenliang@google.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Mon, 30 Nov 2026 17:01:19 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd-aMfejhhuTTZbrsqr3uH1KWP2Y0UXmU-dWnp7g3c44kA@mail.gmail.com>
-X-Gm-Features: Aa3M54oBiM0sTkrJLGaKgIs2SE-F2nE_y38YQRNh_KfeG_UWq0aonrXn6O81GMg
-Message-ID: <CAKYAXd-aMfejhhuTTZbrsqr3uH1KWP2Y0UXmU-dWnp7g3c44kA@mail.gmail.com>
-Subject: Re: [PATCH] ksmbd: add a barrier between atomic_dec() and waitqueue_active()
-To: Zhenwen Liang <zhenwenliang@google.com>
-Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
-	ChenXiaoSong <chenxiaosong@chenxiaosong.com>, Marios Makassikis <mmakassikis@freebox.fr>, 
-	linux-cifs@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-gs_usb-fixes-v12-4-9ba1f84c179a@pengutronix.de>
+References: <20261130-gs_usb-fixes-v12-0-9ba1f84c179a@pengutronix.de>
+In-Reply-To: <20261130-gs_usb-fixes-v12-0-9ba1f84c179a@pengutronix.de>
+To: Vincent Mailhol <mailhol@kernel.org>, Peter Fink <pfink@christ-es.de>, 
+ Eric Evenchick <eric@evenchick.com>, 
+ Maximilian Schneider <max@schneidersoft.net>, 
+ Wolfgang Grandegger <wg@grandegger.com>
+Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
+ Marc Kleine-Budde <mkl@pengutronix.de>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1258; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=0z4VI/jGxQkbeHtFTqpX9VxjwWrSVYENCUagwBLhfg4=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYsjm1b3put5S9pGGbkvO/ToFtaQdijNUg7NOLP+Ut/434
+ 8oNMZmxHaUsDGJcDLJiiixLf5xQFAh0KO19mTAJZg4rE8gQBi5OAZjIRwlGhhed20/GuJxj9fkW
+ XvBsh1z/tUvsxZH7f2pyWN8LnP/pyH+GfxYbSg2//I0yCnq31P5SUJDL0RsK992r5rd/zpA/aJ+
+ RygwA
+X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
+ fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-On Sun, Nov 29, 2026 at 11:46=E2=80=AFAM Zhenwen Liang <zhenwenliang@google=
-.com> wrote:
->
-> ksmbd_conn_try_dequeue_request() decrements conn->req_running with
-> atomic_dec() and then calls waitqueue_active() without holding the wait
-> queue lock. atomic_dec() does not return a value and is unordered, so the
-> load in waitqueue_active() can be satisfied before the decrement is
-> visible to other CPUs. The waiter, ksmbd_conn_wait_idle(), adds itself to
-> req_running_q, sets its task state (a full barrier) and then checks
-> req_running. The waker can therefore see an empty wait queue while the
-> waiter still sees the old value of req_running, and the wakeup is lost.
->
-> Only requests that are not on the request list, such as SMB2_CANCEL, are
-> affected: for them the function returns right after the conditional
-> wake_up(). Requests on the list are woken again by the wake_up_all() at
-> the end of the function, which takes the wait queue lock.
->
-> When the wakeup is lost, the logoff waiter blocks until another request
-> on the same connection completes or the connection is aborted; if the
-> client is itself waiting for the logoff reply and sends nothing else, it
-> stays blocked.
->
-> Add smp_mb__after_atomic() between atomic_dec() and waitqueue_active().
-> The comment on waitqueue_active() in include/linux/wait.h requires a full
-> barrier here, and the comment on wake_up_var() in kernel/sched/wait_bit.c
-> names smp_mb__after_atomic() for a condition updated by atomic_dec(). It
-> pairs with the barrier in set_current_state() in the waiter. On x86 it
-> compiles to nothing, since atomic_dec() is already fully ordered there.
->
-> A litmus test abstracted from a machine-checked witness execution showed
-> the lost wakeup on arm64 in 145093 of 10^8 runs. The fix was checked
-> with herd7 on a litmus test derived from the patched code (LKMM and
-> AArch64 models: forbidden), and the outcome was not observed in 10^8
-> runs of the patched litmus test on the same machine.
->
-> The problem was found, and this patch prepared, with the help of a
-> formal analysis tool we are developing that uses AI assistance; I have
-> reviewed the analysis and the patch.
->
-> Compile-tested on arm64 (clang) and x86-64 (gcc) with W=3D1; not
-> runtime-tested beyond litmus7 runs of litmus tests on arm64 hardware.
->
-> Fixes: 43fb7bce8866 ("ksmbd: fix broken transfers when exceeding max simu=
-ltaneous operations")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
-Applied it to #ksmbd-for-next.
-Thanks!
+If the overflow flag is set for a host frame and the allocation of the
+error SKB fails, the URB should not be resubmitted immediately.
+
+Instead, call can_rx_offload_irq_finish(), since an SKB may have been added
+to rx-offload.
+
+Closes: https://sashiko.dev/#/bug/linux-441137e2-cd75-411f-9ff5-dc4d473c5ddb
+Fixes: 24bc41b45583 ("can: gs_usb: convert to NAPI/rx-offload to avoid OoO reception")
+Cc: stable@vger.kernel.org
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+---
+ drivers/net/can/usb/gs_usb.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
+index 6571ee0dd90f..890389a1fa31 100644
+--- a/drivers/net/can/usb/gs_usb.c
++++ b/drivers/net/can/usb/gs_usb.c
+@@ -742,7 +742,7 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
+ 
+ 		skb = alloc_can_err_skb(netdev, &cf);
+ 		if (!skb)
+-			goto resubmit_urb;
++			goto can_rx_offload_irq_finish;
+ 
+ 		cf->can_id |= CAN_ERR_CRTL;
+ 		cf->len = CAN_ERR_DLC;
+@@ -751,6 +751,7 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
+ 		gs_usb_rx_offload(dev, skb, hf);
+ 	}
+ 
++can_rx_offload_irq_finish:
+ 	can_rx_offload_irq_finish(&dev->offload);
+ 
+ resubmit_urb:
+
+-- 
+2.53.0
+
