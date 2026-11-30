@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796028523;
-	b=w6Wb9n456xRIS8lrmmmQIxehoj8lG4aPiBU/0TRJSfekFYJFJRgal1xxETWzXi5XOzGD
-	 X9kPKiv+4I+fZ4UnlOM0mbHTtnDbBlGjqlC1QsJmYFZIBFVM0CyRyNjRgj5asov6K9bk+
-	 7X4HYDvVKcZlNaa+DFvZgAyx+EUcD9XnL6WEdlC42ycTw+S+gX7yDA1z3eaOgzhvtgHNP
-	 20x99GkOhhrjnmblkGoXcmRY6ADPmOLzaQlEA6T60p245FTby5zkihJrmBhQELd2C78to
-	 Hnq7ypj0tWBtIGwrBcAqpgQMp+6L1kimk/dZq4L7eETNzcGlQky0kC8hBgP0oYl+iBg==
+	b=vvs76fTWtoUwMvD+0wUi2EaKlnlqs9QefjCPA8Tw5Dc9S3Z7nA3YECn/QXJzxNoQRGVC
+	 IJBnjVi4h3uGkfjwZ6Oq8akAqxiX2kx3bfDL5icDcYr11Sqfs8yJeQyyopVFbD5qMYmgw
+	 DkL8pAlwGerYco3ad9wv8j0GoRpNsQMJZ/8zEgwtn1Z4MVh6Jzhd8fl0/clsPb3V3m7Y0
+	 jDbVs9yq+TduuvSNi2Ha/An/7kyDvyJzf5/0B6sgioNXA36WyxwN+Ec5I+DSKPfRMNoGY
+	 qFLnZj2LJZvNOBF68eylA9wiNFlZQmR0bFI3AXM/tiNF0to8odmOg71isnXNHAinkfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796028523;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=9Uu7SJVciUVRBD54igsENm5KVha62oQwpgXU1M0a59Q=;
-	b=MEvjoWF0ggegLLBOPR6v3EGTyrhZDluDKYp2PybJAEpQSfmWTBR7E07FUDSo3N7Ag9Ht
-	 +z2HCqksih1ArN7R6QJUwAeTqHd6IcZE9FwaEMr+bdR+r1h2INXThBo4T3QPy3svo9Bal
-	 /pYYd5ab9Gp6zp78lCzPiRPJYVjT3TcA0KIoxRsSNWDfPyFoPr3ZF5pxFEiTB3kzo0hsM
-	 68ZhdGXDwBaBCeVPRpnvSex7ckU3Fu8rFKD5/dexEsIUFeKh3kwvEBmjnu6bqaXE1f/Kx
-	 GD6bjFpZJK8rDgcbu17ja3Hldfl+y4R4r7z/MoMAOrcioyDPyZoWYxFhKInO5aKnU8Q==
+	bh=nIHVmc6cVI6OaXbHsG/Nsd9cKZX4w3HTjqutkD5KvjU=;
+	b=xfp+SeYOiklK+qGL57qnOgu1XCvbsSkez7whRo5K2yRhO5lKisnEUv1cq1+GPIQuqRS9
+	 J9AwUHbb8KIzTm1m7rtntBT5NnsHtCknCMzmosgshIfyRfcmZ/yphdx3vHXrl/m8Kl2uB
+	 yuo8KtLC3lIFieF4zJ4q0wBVev4IDl74XyYaVzJUyR0vrJ7N1CHACzSIwxmiz3zZFqqXU
+	 xCnGH8MPsYlOEt0YoqKKGflX86UoUKXu9li2qhTEOCFJaanuqR0rNVDopZtqPH/XSd/YJ
+	 7diH0oLNge+2pUZlozBQVxiAnRWIAD7SS2Cy4xfWM6QiGS/xBJjDHpb3W2UdodsigoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pereq.eu;
 	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=BAkVKAyL;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=atnFxtez;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E725606A32C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 08:48:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E725606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C83DF606A69A
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 08:48:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C83DF606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=BAkVKAyL
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso97481235e9.3
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 00:48:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=atnFxtez
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so8567422f8f.0
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 00:48:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796028521; x=1796633321; darn=vger.kernel.org;
+        d=pereq.eu; s=google; t=1796028518; x=1796633318; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9Uu7SJVciUVRBD54igsENm5KVha62oQwpgXU1M0a59Q=;
-        b=BAkVKAyL1micY4z5jZII/Pk9VRIeZ3k7/gZNLi7P+VO2Z7fFdhts772Z0nLtihPKK6
-         zyya0xLZQwfv7C+Cetca2xIG1TAtFF5GTDyeYf47MsLbkehkklxGBLVFXBoLADzuWKa7
-         ARnah+Wg5n5BClWitaFAZftdpsvHSW1g7omotyxJKELGqWx6XlcFMwU1/A1mwfodolWv
-         YkkwYjmHRxOmhkUFTRq0XF+IxPUubep0e1h225BOcOlZZPrcDxlUCpqNZKlrLo8kuHH7
-         lwE7oXjyVH44J9/d2iDaPX565LPGyupnkcbPI12HxXQNurB/Y8IkO655yhlofAvGKyCP
-         PnFw==
+        bh=nIHVmc6cVI6OaXbHsG/Nsd9cKZX4w3HTjqutkD5KvjU=;
+        b=atnFxtezWmgHF5mEGEAcOlYF2FwDjqaGUG8KKy2aoME/pwgngKXZpVzCu7sokKlhRT
+         Sh8P5p081826CZbEmx4aD2v45C29PLpAr8FSbklo7BXWiOYh36uB5kT9+be/AlsOKOuV
+         NBOI0QcLvi2JwFfUFLiqn4q+FTBuOaBFbqtOEz37w2epFLV9/HMpRjt7TsE8UpQH/Lra
+         yNLFa1XnHk/PzVy8LoDYMTtUYhN2jt54+gx84+XS/HRid+BP9fIq6N45QaxWEt7+A6ZD
+         NPLiyewqXZggwUUfF8MXsPmTuNDsGSY5EzpheqZUqEWDuwlCgqsGKTw9isNGYpQl6i6f
+         qqcQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028521; x=1796633321;
+        d=1e100.net; s=20260707; t=1796028518; x=1796633318;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9Uu7SJVciUVRBD54igsENm5KVha62oQwpgXU1M0a59Q=;
-        b=lGIDzz+rxur7new7k8Du+z9TG6mz0elYuYAcj3FII/U1z64MS6aFEZ8FFPoNlcb+lY
-         yFKuREDfRD/KT6035pI6afvsHIWIqKbBsI2HzifR2Zr7+GrqNQEbQqN9+8U1XG8V19Es
-         IyQk5ubzsJQJYI6F5BbWdxRTJ2P6Vw4JRdaXMW673jwNjrSTZ1XtZ01gMP4PhCrYNARh
-         HIqHaqAuAxhPXlZH+MUCtlTuiY6Ao3bZR/pU/tipA3QNdbqc4VBR0JbjMoSECdDx915s
-         /PygXxSF1ulNPpCxfhTlhGI20WUMI3PC5c9lF5hxea0KWhzgm1+v8pudW0bATDUX2Eyh
-         d4Pw==
-X-Forwarded-Encrypted: i=1; AL+hErEB2ORI4OpWOLl4Lk28kxaxnaSPkuYCfNYHwfj0CLdci5HdpU5s56UfUQVwitVivdGkrBrEffE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+rRgI0RV3YWHt1OTOcX+KsmE0bhDBDG7nLlxz+UHt0se/0XhU2
-	PGSzPgN97JI6rcEb/ymY2ZQlONmqpA4buOs7pY73Lip+OsK480rTWrSfcR2mmGHVy8Y=
-X-Gm-Gg: AZFdTZcs14WUlLbv0hVSEr2+Av0fxZ2gcAeKrKfL8Wfwhj/EDRGS/crDW8aTkAX8TvM
-	DAs9qRhe+Dc42tK9nxmTuF1Y9e8dNRPqtHYPQV2vjZgdZkJm0Nln9qa5UL7mXUR7QCZ0li+/cgR
-	63Y1o/X9AiwoWVlSODV/wnv0Lm8+MQVg3Iq6FbST8WCxFzI/swTsYYJ8Fuo5W6QhCXsSDuR+bQL
-	rKK16U5oBoGW7Vv4R3OujLS6SXlGbH0BExCbc2BSckaa776M7HC19zgyMTDLN+hCr0Yr0Id0woB
-	VM/PgoEvGYAYjR9F3Tm4hw4zgkaRrIF3mN2d07yGS+IsW5lhZAAHJf3Eso17pLx1gDuxTGOO1qt
-	cu4zVBL4fh6i05qj20IFVQkkdfYt+tONDzqceY5Ss/FHgGCyC5ulkJlb5AxMoAU/U54k4/wSViS
-	pJdwuSCGmQVOgX4bjhK5Z+YAxs2NxcMssiVn6/BWnNueDikAKxavA1+meo97uay9rN9Nnw67Va+
-	uH7GUJ0biN5c2KBwHWvKTgbELWZ6X1hVduUvBdPHqZ3AA4dPhzzCXZ8UllDDBnFPjxYPFc3mLHb
-	/PXB11rZ/FELF0w2PeSLUvZ9gczd/02x2rVePxNo
-X-Received: by 2002:a05:600c:e558:10b0:4bb:c9f8:aeb with SMTP id 5b1f17b1804b1-4bbc9f80cb1mr3657735e9.1.1796028520907;
-        Mon, 30 Nov 2026 00:48:40 -0800 (PST)
+        bh=nIHVmc6cVI6OaXbHsG/Nsd9cKZX4w3HTjqutkD5KvjU=;
+        b=HJImayQgL0pOHNCR1mdIW2nXO5/nt4Av2DqW0b7lq5ZtNHSnBllHurqwNdagIYIqBB
+         BVXOVUhR2MylQqjEARTxXwEkBezXzDG11N1y8sC6VGrrhBka8wr2ZYpLfqXqx3byfopc
+         QLy6mrmyKzLVotFyh1OuVSupuqRY1l2yA+EQJ//2FzP/Np55QhHyA7XgGfuCgO7WOlks
+         79zPZoCBXGB57hPLVN3bci+mX2Bvb+d/eB98wnbwS3icEsJxJFlqlMCmoZ4GM94tLpbp
+         60NSSTW3zRJEZZTxeOt8aIG0e14zecaNxqAWQRkfJ1bMkG2HIb3jkzVtVmzx3ZXTLnbD
+         caKw==
+X-Forwarded-Encrypted: i=1; AL+hErHGvXe3oo/gWwYVsgbZejfBCcZQqVznORJSy8dXcBF52r8UKL0YH5McBGjtnPdf9Bn7sqMxwPg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z89Ai9+Mjx0ZC4om+BPZx7++a2a9I1txmRuIBxtO0YKhKLJyADQ
+	hw1D32Zmy5POJ++8YQhankaBoXdB1h5H/Av0HXVAGjDMyJrj+/LIpnVvSz/x/yeFRP0=
+X-Gm-Gg: AZFdTZeFFe3QvI6GPRwfXwryfBBLSglMayv3zW+b/LqZ2fgGnzd1MPsSdJvjn+X0DIH
+	Wmaav9aL33lkAA/nAaL03/ETLS70PJuCniff8ujjlVH/My3EvPCZ5sFiQY0FXO6UlRI3Qp0LsC+
+	LAnXm2PNRoIZDu7kPrASO+W0+rKWpEz8VXyTUealVS8z5n8cHUIo4T0SGvyu50fbAFPJBt7kiWH
+	QcrK9BgbbJuCPcjrD3/TfFAF9BH8MyVCA7fYx3S6skFaziXx7llTjIeGOSI461v4l2L60UkorAS
+	hinulUHcD4T33aWjuluOFlWTziZhbEFyWLY3vp9hv2T9zQHTAB6QOdnMlDlHaclnnfkI4/gf0qa
+	wlHzVUXlmC9f6HRmCvE7h2gZcMGqKlM8TFOW8cgVeVKSMZldhY13kWtonM1AiG7Hvku7bCQ2DYo
+	uikB71+t8tcFj4lKja2oSqlyr7NNtBJYGjY2rTvw1TYO5wiYp9Q6UGrkPTmvTYAYfaYlksUpau0
+	lm110d+e42/xdgHNyiwRrA4zh2eoz/1GrrHY56ACCY/fWWucGVUvUUIHFV5SZ4TsfmKWHRBlUeU
+	uCnZjiylJtIt8CNoMoE0
+X-Received: by 2002:a05:6000:2881:b0:491:ef0a:1f5d with SMTP id ffacd0b85a97d-4be2d386aefmr20426362f8f.39.1796028518034;
+        Mon, 30 Nov 2026 00:48:38 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm1019819865e9.3.2026.11.30.00.48.39
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe48sm57666215f8f.23.2026.11.30.00.48.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:48:40 -0800 (PST)
+        Mon, 30 Nov 2026 00:48:37 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Date: Mon, 30 Nov 2026 11:48:18 +0300
-Subject: [PATCH v3 6/9] KVM: arm64: nv: Replace a pending SError when
- injecting a new one
+Date: Mon, 30 Nov 2026 11:48:17 +0300
+Subject: [PATCH v3 5/9] KVM: arm64: nv: Discard nested SError in
+ kvm_reset_vcpu()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-double_exception_v3-v3-6-864856664b26@pereq.eu>
+Message-Id: <20261130-double_exception_v3-v3-5-864856664b26@pereq.eu>
 References: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
 In-Reply-To: <20261130-double_exception_v3-v3-0-864856664b26@pereq.eu>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
@@ -112,76 +112,35 @@ Cc: Dan Carpenter <dan@pereq.eu>, Karthik Bhargavan <karthik@pereq.eu>,
  =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
  linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
  linux-kernel@vger.kernel.org, kvm@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
- stable@vger.kernel.org
+ linux-kselftest@vger.kernel.org, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
 
-The kvm_inject_serror_esr() function injects SErrors as the name
-implies.  The bug is that it doesn't handle already pending errors
-correctly in nested virtualization.
+Vanilla KVM stores a pending SError in ->hcr_el2 but nested KVM stores
+it in the NESTED_SERROR_PENDING flag.  Clear the flag for nested
+SErrors when we reset the vcpu.
 
-In vanilla KVM the kvm_inject_serror_esr() function always sets
-the SError to pending.  However with nested KVM, it might set it
-to pending or it might deliver the SError directly.  We can only
-have one pending error at a time.  Imagine we enter the function
-with an SError pending already.  In the current code if we decide
-to pend the new error that's fine, everything works.  However if
-we decide to deliver it directly then the pend flags should be
-cleared but they are not.  So we deliver the SError directly and
-then deliver the SError that was pending on the next exit or entry.
-
-This bug can be triggered in the current code, however in a later patch
-in this series "KVM: arm64: nv: Re-inject a stored SError after the exit
-is handled" the bug will become much easier to trigger.
-
-In the current code this can only happen when userspace changes where
-the SError goes between two KVM_RUN calls.  For example, userspace
-injects an SError with the KVM_SET_VCPU_EVENTS ioctl while the vcpu is
-at vEL2 with SErrors masked, so KVM sets HCR_EL2.VSE.  Then userspace
-uses KVM_SET_ONE_REG to move the vcpu to L2 and injects a second SError.
-L1 takes SErrors from L2, so KVM delivers the second SError to L1
-straight away, but HCR_EL2.VSE is still set.  When L1 unmasks SErrors,
-it takes the first SError as well.
-
-After the "KVM: arm64: nv: Re-inject a stored SError after the exit
-is handled" commit then kvm_nested_sync_hwstate() only stores a pending
-SError when the guest exits.  Then kvm_nested_flush_hwstate() re-injects
-the SError before the next entry.  In between, KVM handles the exit and
-may return to userspace.  If userspace injects an SError during that
-time, for example on an MMIO exit, the stored SError is still pending,
-without any change to the routing or masking.  So this patch has to come
-first before the re-inject path.
-
-Clear the pend flags unconditionally at the start of the function.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-229065@kernel.org/
-Fixes: ce66109cec86 ("KVM: arm64: nv: Take "masked" aborts to EL2 when HCRX_EL2.TMEA is set")
 Fixes: 77ee70a07357 ("KVM: arm64: nv: Honor SError exception routing / masking")
 Cc: stable@vger.kernel.org
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
-v3: Add how the bug is triggered to the commit message
-v2: New patch
+v3: no change
+v2: New patch.  I split it up like this to make backporting easier.
 ---
- arch/arm64/kvm/inject_fault.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ arch/arm64/kvm/reset.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/kvm/inject_fault.c b/arch/arm64/kvm/inject_fault.c
-index aa2011cc0d5a..0f6a89b65074 100644
---- a/arch/arm64/kvm/inject_fault.c
-+++ b/arch/arm64/kvm/inject_fault.c
-@@ -361,6 +361,10 @@ int kvm_inject_serror_esr(struct kvm_vcpu *vcpu, u64 esr)
- {
- 	lockdep_assert_held(&vcpu->mutex);
+diff --git a/arch/arm64/kvm/reset.c b/arch/arm64/kvm/reset.c
+index 4b1917b48edc..1899d927164c 100644
+--- a/arch/arm64/kvm/reset.c
++++ b/arch/arm64/kvm/reset.c
+@@ -206,6 +206,7 @@ void kvm_reset_vcpu(struct kvm_vcpu *vcpu)
  
-+	/* A new SError replaces any that is already pending. */
+ 	/* Discard a pending SError */
+ 	vcpu->arch.hcr_el2 &= ~HCR_EL2_VSE;
 +	vcpu_clear_flag(vcpu, NESTED_SERROR_PENDING);
-+	*vcpu_hcr(vcpu) &= ~HCR_EL2_VSE;
-+
- 	if (is_nested_ctxt(vcpu) && kvm_serror_target_is_el2(vcpu))
- 		return kvm_inject_nested_serror(vcpu, esr);
  
+ 	/*
+ 	 * Additional reset state handling that PSCI may have imposed on us.
 
 -- 
 2.53.0
