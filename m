@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796035007;
-	b=Scr0Kd4viZEIaBy+pczwH5bhpI+sdKqJ17FevL+RUT+m+7r04yoIOtUN3X6Sji+MN40Q
-	 2Ayl307jjvyFjGNJxv7ecGROvhPm3HzOizjlJN1QnJT1RCHizkED/BNV+VKaiznKdcqZi
-	 c249StaqGuZCO2Uk7PjNg45KIzROK9XBM0PJLY8aY5mxYKp8B4PDeMFaoZbwGahsdBKgd
-	 KUkybzIoMlolxBQnx6n5y/wtfXIeaiC3jY4UIxaWbSE5MAF+VyEI0+3eabcvA6OxpcAii
-	 rKJbG+cA3fln1JrdKxlH2fQQfpfmddsOKy9w2peM9+ZpOwUYa2HnPXBe7ywsT+4Qkaw==
+	t=1796035205;
+	b=QXGcqjs6pTsaCrYXrVGJWybUbOBpmWI2rGv/2Zp0UjcgSxV3HI2GGYpNQGKsR6eHo9qr
+	 9T19grnewDvvsrphl+hJZ2jyGZawLf097DF+PWDPhJC0UoZrmUv7w6w7frUm39nIMLpmh
+	 XiIR2UKUdG5/v2ubYGVCiOPodJXDkbx67XicIwtxxShh/nEPgCJAQty6GFcWfLEZU0L1l
+	 QX7Frf2Zdlb5qtvSD3UwEtabFLUkbTXgHSjjRF3t7tQGvRdkMVw/V0Y2Q5TgXYHhHofQX
+	 OpeLWn2ffN7n6yzvx1NDmImROCurEtHHVU/l20YZK4c++L9BnNC8QUdcrC+3Sr8gdEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796035007;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=H+5YZaMqDZm69NErbtY60LeeI0bTfuEy9AeUv+lDJu0=;
-	b=gF4WC33Cx5juuzvCy5jyaZdu1mYukAC6h22yLm5o4nwFXfseXY8t3WfjrV+C2UtL4o7F
-	 AX5I4VZefQRsXi9VqhwVtU7dY9e6i/evPdM0fAZUIUmWyeZL7SlHQxY+ityGeybDK/aJG
-	 7uOd/pEAW1KjFK77l9tH9f3MbxegSd6+VTwMoLocqqiq+rA1NaBfJ8WPIzgrG4ZUz+xG4
-	 Ga9glMPyqfoF4NqGGKXUqanoxMmhFbBJeKZbgIyJhRfcKjHJEcFBjATS9ZB1h+wWBBhGQ
-	 TVVh7JMSMrMo8NWgv9IOlqT3IwDn9aLusF8nOfZNiTQMin7KyHduTJ5V9HCB2b205YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796035205;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=PPobk+KTQdBmb1Cacr/NbZjil7l9T9U/B3GK1a1+8GY=;
+	b=3IVv8M7jsfLPYYdFbU3TUOgSZWm4i+apU6Hc1qZvzIHVr+5EbrIZySP0Pt4pVSGTM+sI
+	 twYHp9zQjF+8Ib4wz0gbd938W1TPghhpagiMzxt2PrWXo3NDybpETGuCNOJnj3s4j4NMB
+	 IBCmqP8ynFrSsFZQ0GQRpgc9mg8Gm+OGHtF/Raqw8SlkTLeQWrccY+x5xJFUcO+CH8scK
+	 y+rphFEAcJTIo7HDWOOsfwKIdmcGNwCWqGRTAhN4uPRQKZsnMMu/V8wJ0nxIctN2BC5Zk
+	 HMijz53Z70Pj3Kl77/OjjqPApBlDbp3/hG/YzpJXZoZNzDy/s2DG9c2m4KirYGc/YRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X0q1LerU;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4EA606A327
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 10:36:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A4EA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X0q1LerU
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so6534446f8f.2
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 02:36:46 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94B15606A334;
+	Mon, 30 Nov 2026 10:40:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94B15606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796035005; x=1796639805; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H+5YZaMqDZm69NErbtY60LeeI0bTfuEy9AeUv+lDJu0=;
-        b=X0q1LerUStj5qbii2MVHr8KRa1tTPhLo3Uag6mHCM663TX/Sdy72HWbrbcKmOFbn9L
-         LTjbVykjhENcqyTQ0wFmJdRURvf86c/lNpZUN05n6Vauim792jRmdxuN52D6WZtUxDDL
-         ztRsMrgAqzibe6CmrkfZbLbGXGoQZYJb6463TfjiQMy+fKBetgXYw31Uj0Zh61nSdyJz
-         aMSd+UNrpQsS1PGfium91xP/pI7tFpEGPylJdP/Ikrv8hJNVINAd4u9i2rP8wJ1obUq2
-         kCQfiI3Otr+Yq2n+jVTEMMozemyCD6PshNStZZD7r/HWGC7o6UdgQAE6pdtMbqXPervj
-         TcNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796035005; x=1796639805;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H+5YZaMqDZm69NErbtY60LeeI0bTfuEy9AeUv+lDJu0=;
-        b=U1YsvsY5ZNeIDxpJznWH2ekKVElFuIElYA+G4TRc/vAZkxm6XW1Ynj+emjI5f2QWUB
-         /gWsb38YUD2Y4DUfkuGZutzklJ/UO3RCohncSoRz/ACO2TMSOdS2zRjmSQHk2jC1u+KG
-         sZsrWZ5KY3pdaa5FUYqxcjpksJ/np5wub6PDoaTTznuYXrgKbqsAsgckZ1uUV2fNm6nb
-         f0Dju86Wy5KKC+TXFxYdQLnelTJ6qDaG4+30u5WHSwZXUhGSBCQEvlfOGm/xuQPtCdqA
-         Smp9g+o7dLEX7nhNsLO5sLJGJ62zC3cYPWS8+NiCpWXtFrVhWbJZJ7t3R3TYNjmiM0gx
-         TsmQ==
-X-Forwarded-Encrypted: i=1; AL+hErHXTFDgL2U4iDqn/gJ2Nz6i9R8jHXKK4hpZxa9/nTy2e1F5G737nj3z07LVzGwHvcdfJcYZv+Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+F0GxcUmrh8CJAW9mJRmudpGFOJ72MpQFNy6UtAvYJzmj215Ju
-	RkzANUQ0cKFKl96jJbKzxO8/xeud3ELRcVWMiKXxuOjYeKoQ0ierYRyA5zXM+3R7
-X-Gm-Gg: AZFdTZd6ui4AZoNXnPpj+GHU8LYCRZwA9uNTsqtpSq4bCZhhSPHE49/5z+D3JwLyvSb
-	CNtGWJhyTyxR55i94xs8MytbSvaJYJW5ftlwkzivbdaOb5zgxMKV3QkNKzzWEDD3drXu5eSdLno
-	8nCV85dn0Is8x7zcSwXUkXj9Z213L9BEPfUwnY8Z56PKeiupbt6lytmdGeplv+C31+79RuMQP1r
-	Ftt07OPuODYZPjV/u+MQOWuVztaIZ8/qAmTTLa19tXoUzcpYkpaamabl7v0kG6yi9SU0DpyMjTi
-	aC00aQspysHW9gXzrdpsAHjejhZS6XBEg1ySVlnWZ8+I+KzIliwSaaByOyZrXyNJlSy/5DnCi1K
-	QRsiooYYyd7wYCtDMztaoR2FFLgsxIxSPpHDQ+1fkMHKdWEvWtdZCRuIQXFIyEBEnGFF5N4xdMB
-	tkOt63aNhlKX3pUG9d7WRPCFSwd0kScUMNGzSOh61xldu/T36sj8fBjZOFuPRF80SXsDcWTBZdW
-	Tc5GkJ8VcTj0pZrbrvtzTKRzLX+TyfmXKFQU5t1KIux9DZu6waUikLE2CuMz6LNJRxjAC0Sw9Ds
-	VAyznw9uG/r0QJadKLnKa2ENowKmTnUbtWqyOQ2DcQlcTFlETJNq9vJ/z0P8meqwzB9axaIoUu0
-	FRfqqzRYKY0+AhHYB6q2AgodW+zSpVPWKbEfOk8xcADeYvSaY
-X-Received: by 2002:a05:6000:4908:b0:4bc:38c7:aad6 with SMTP id ffacd0b85a97d-4be43dbd129mr20135225f8f.36.1796035004842;
-        Mon, 30 Nov 2026 02:36:44 -0800 (PST)
-Received: from fedora.pigeon-monitor.ts.net (host-79-29-251-162.business.telecomitalia.it. [79.29.251.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf630esm65461778f8f.16.2026.11.30.02.36.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 02:36:44 -0800 (PST)
-From: Lorenzo Ferrari <loreferro01@gmail.com>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>
-Cc: linux-bluetooth@vger.kernel.org,
-	Lorenzo Ferrari <loreferro01@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] Bluetooth: RFCOMM: Serialize tty unparenting with hci_conn_del_sysfs()
-Date: Mon, 30 Nov 2026 11:35:29 +0100
-Message-ID: <20261130103529.65147-1-loreferro01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261117185737.3758255-17-luiz.dentz@gmail.com>
-References: <20261117185737.3758255-17-luiz.dentz@gmail.com>
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=PPobk+KTQd
+	Bmb1Cacr/NbZjil7l9T9U/B3GK1a1+8GY=; b=5ErWSr1vECYAzwh/FBY8Wk20Gg
+	jarl1mcNA4Q9hNDNTAfjA6Gp+CGW8B02bbBjAGvPumPPkVFaCHS5PcpgyPZb/V3e
+	ZXKAa9033T01tIOzO/cVNFqofZ/qrlzToRdfqi5Ra8aDeR1r2QaY1azGBK/7soY9
+	Vot3WvxDm93LDRRD0=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkB2fP93Ug1r_itoAg--.45508S2;
+	Mon, 30 Nov 2026 18:39:53 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] USB: serial: f81534: fix write urb reuse while still in flight
+Date: Mon, 30 Nov 2026 18:39:50 +0800
+Message-Id: <20261130103950.22937-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,146 +59,150 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkB2fP93Ug1r_itoAg--.45508S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGrWxtF4xKF13Zry8ur48WFg_yoWruF47pF
+	WDKay3tFykJr4aqrsxJF42vF4Fkwn5Xr9rW347K39xZFy3Jry5Ka4FkryjyrWUJr97uFWS
+	kF4jyFWUC34UAw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvGb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
+	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
+	17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
+	C0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
+	6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa
+	73UjIFyTuYvjxUc038UUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9qg6wAAsP
 
-An RFCOMM tty device is reparented under the hci_conn device of its peer
-by rfcomm_reparent_device(), which calls device_move() with hdev->lock
-held. When the ACL link goes away, hci_conn_del_sysfs(), also under
-hdev->lock, moves the rfcomm tty children of the connection to no
-parent. Two other paths touch the tty's parent without that lock:
+The driver uses the device's TX_EMPTY notification as the only gate for
+reusing the single bulk-out urb.  That notification only tells that the
+device transmitter has drained; it does not guarantee that the host has
+retired the previous transfer, which is completed asynchronously.
 
- - rfcomm_dev_shutdown() moves the tty to no parent itself;
- - rfcomm_dev_destruct() unregisters the tty device. device_del() reads
-   dev->parent once on entry and later calls
-   klist_del(&dev->p->knode_parent) for that parent.
+When a TX_EMPTY block is received while the tty layer is submitting the
+next transfer, the block is parsed in the bulk-in completion handler and
+f81534_submit_writer() submits the same urb again:
 
-If hci_conn_del_sysfs() moves the tty while device_del() is between
-those two points, the node has already been removed from the parent's
-klist and its klist pointer cleared, and device_del() unlinks it again:
+  URB 00000000f03a9f3b submitted while active
+  WARNING: drivers/usb/core/urb.c:379 at usb_submit_urb
+  ...
+  f81534_submit_writer
+  f81534_process_read_urb
+  ...
+  f81534_submit_writer
+  f81534_write
 
-  RFCOMMRELEASEDEV                   HCI Disconnection Complete
-  device_del(tty)
-    parent = dev->parent (hci0:1)
-                                     hci_conn_del_sysfs()
-                                       device_move(tty, NULL)
-                                         klist_remove(knode_parent)
-    klist_del(&dev->p->knode_parent)
-      klist_put(): knode_klist() is NULL
+usb_submit_urb() rejects the urb with -EBUSY and the transfer buffer is
+rewritten while the controller may still be using it.
 
-  KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
-  RIP: 0010:klist_put+0x47/0x160
-  Call Trace:
-   device_del+0x1ee/0xc90
-   device_destroy+0x8a/0xd0
-   tty_unregister_device+0x79/0x1c0
-   rfcomm_dev_destruct+0x11a/0x280
-   rfcomm_dev_ioctl+0x1b7/0x1a70
+Take the write urb from port->write_urbs_free under port->lock before
+consuming the notification, and leave the notification pending when the
+urb is still in flight.  The completion handler releases the urb and
+submits the pending transfer.
 
-Commit 9b851b09b392 ("Bluetooth: hci_sysfs: Fix NULL pointer dereference
-in device_del()") removed the same race for BNEP network devices by
-limiting hci_conn_del_sysfs() to rfcomm ttys again; for the ttys it is
-still there.
-
-Detach the tty from its parent under hdev->lock, found with the same
-route lookup as rfcomm_reparent_device(), in rfcomm_dev_shutdown() and
-before tty_unregister_device() in rfcomm_dev_destruct(). Every move of
-the tty and its unregistration are then serialized with
-hci_conn_del_sysfs(): either it has already moved the tty, or the tty is
-no longer a child of the connection when it looks for it, and
-device_del() always runs with no parent.
-
-Reproduced on bluetooth.git (77bc0f253ff9) with a vhci controller: an
-L2CAP connect brings up an ACL link, RFCOMMCREATEDEV creates a tty that
-is reparented under hci0:1, and RFCOMMRELEASEDEV races an HCI
-Disconnection Complete event. The window is narrow, so it was widened
-with a 200 ms msleep() in device_del() for rfcomm devices; with it the
-first round crashes as above. With this patch, with and without the
-delay, 100 rounds of each ordering, 100 rounds that also open and close
-the tty (rfcomm_dev_shutdown()) and the syzbot BNEP reproducer ran with
-no KASAN or lockdep report.
-The race was analyzed with the help of an AI
-assistant (Claude); the reproducer and the tests above were run locally.
-
-Fixes: acea6852f32b ("[BLUETOOTH]: Move children of connection device to NULL before connection down.")
+Fixes: 0c9bd6004d25 ("USB: serial: add Fintek F81532/534 driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lorenzo Ferrari <loreferro01@gmail.com>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
-This overlaps with "[PATCH v1 16/16] Bluetooth: RFCOMM: Serialize tty
-device reparenting", which was not applied with the rest of the series.
-An RFCOMM-local mutex serializes shutdown with reparent, but the tty is
-also moved by hci_conn_del_sysfs() under hdev->lock and unregistered by
-rfcomm_dev_destruct() with no lock held. Taking hdev->lock, which
-reparent and hci_conn_del_sysfs() already hold, covers all of these
-paths, so this could replace 16/16. I can share the reproducer if useful.
+v2: Use the existing write_urbs_free bitmap instead of a driver-private
+    flag, and decide under port->lock whether to consume the TX_EMPTY
+    notification.
+---
+ drivers/usb/serial/f81534.c | 40 +++++++++++++++++++++++++++++--------
+ 1 file changed, 32 insertions(+), 8 deletions(-)
 
- net/bluetooth/rfcomm/tty.c | 39 ++++++++++++++++++++++++++++++++++----
- 1 file changed, 35 insertions(+), 4 deletions(-)
-
-diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
-index 745cf1e4bb..98ae59a7a4 100644
---- a/net/bluetooth/rfcomm/tty.c
-+++ b/net/bluetooth/rfcomm/tty.c
-@@ -74,6 +74,37 @@ static void rfcomm_dev_modem_status(struct rfcomm_dlc *dlc, u8 v24_sig);
+diff --git a/drivers/usb/serial/f81534.c b/drivers/usb/serial/f81534.c
+index 8fc60c4d6166..60ff4c9eff81 100644
+--- a/drivers/usb/serial/f81534.c
++++ b/drivers/usb/serial/f81534.c
+@@ -506,16 +506,25 @@ static int f81534_submit_writer(struct usb_serial_port *port, gfp_t mem_flags)
+ 	/* Check is any data in write_fifo */
+ 	spin_lock_irqsave(&port->lock, flags);
  
- /* ---- Device functions ---- */
+-	if (kfifo_is_empty(&port->write_fifo)) {
+-		spin_unlock_irqrestore(&port->lock, flags);
+-		return 0;
+-	}
++	if (kfifo_is_empty(&port->write_fifo))
++		goto unlock;
  
-+/* Detach the tty device from the hci_conn device it was reparented under.
-+ *
-+ * hci_conn_del_sysfs() moves the rfcomm tty children of a connection that
-+ * goes away to no parent, under hdev->lock, and rfcomm_reparent_device()
-+ * moves the tty under a connection with the same lock held. Any other move,
-+ * and the unregistration of the tty device, must be serialized with those:
-+ * device_del() reads dev->parent once and later unlinks the device from that
-+ * parent's klist, so a concurrent device_move() makes it unlink a node that
-+ * is no longer on any list.
-+ */
-+static void rfcomm_dev_unparent(struct rfcomm_dev *dev)
-+{
-+	struct device *tty_dev = READ_ONCE(dev->tty_dev);
-+	struct hci_dev *hdev;
+-	spin_unlock_irqrestore(&port->lock, flags);
++	/*
++	 * The TX_EMPTY notification only tells that the device drained its
++	 * transmitter; the write urb may still be owned by the HCD.  Keep the
++	 * notification pending in that case and let the completion handler
++	 * submit the transfer.
++	 */
++	if (!test_and_clear_bit(0, &port->write_urbs_free))
++		goto unlock;
+ 
+ 	/* Check H/W is TXEMPTY */
+-	if (!test_and_clear_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty))
+-		return 0;
++	if (!test_and_clear_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty)) {
++		set_bit(0, &port->write_urbs_free);
++		goto unlock;
++	}
 +
-+	if (!tty_dev)
++	spin_unlock_irqrestore(&port->lock, flags);
+ 
+ 	urb = port->write_urbs[0];
+ 	f81534_prepare_write_buffer(port, port->bulk_out_buffers[0]);
+@@ -523,7 +532,11 @@ static int f81534_submit_writer(struct usb_serial_port *port, gfp_t mem_flags)
+ 
+ 	result = usb_submit_urb(urb, mem_flags);
+ 	if (result) {
++		spin_lock_irqsave(&port->lock, flags);
++		set_bit(0, &port->write_urbs_free);
+ 		set_bit(F81534_TX_EMPTY_BIT, &port_priv->tx_empty);
++		spin_unlock_irqrestore(&port->lock, flags);
++
+ 		dev_err(&port->dev, "%s: submit failed: %d\n", __func__,
+ 				result);
+ 		return result;
+@@ -531,6 +544,10 @@ static int f81534_submit_writer(struct usb_serial_port *port, gfp_t mem_flags)
+ 
+ 	usb_serial_port_softint(port);
+ 	return 0;
++
++unlock:
++	spin_unlock_irqrestore(&port->lock, flags);
++	return 0;
+ }
+ 
+ static u32 f81534_calc_baud_divisor(u32 baudrate, u32 clockrate)
+@@ -1270,6 +1287,11 @@ static void f81534_process_read_urb(struct urb *urb)
+ static void f81534_write_usb_callback(struct urb *urb)
+ {
+ 	struct usb_serial_port *port = urb->context;
++	unsigned long flags;
++
++	spin_lock_irqsave(&port->lock, flags);
++	set_bit(0, &port->write_urbs_free);
++	spin_unlock_irqrestore(&port->lock, flags);
+ 
+ 	switch (urb->status) {
+ 	case 0:
+@@ -1287,8 +1309,10 @@ static void f81534_write_usb_callback(struct urb *urb)
+ 	default:
+ 		dev_dbg(&port->dev, "%s - nonzero urb status: %d\n",
+ 				__func__, urb->status);
+-		break;
 +		return;
+ 	}
 +
-+	hdev = hci_get_route(&dev->dst, &dev->src, BDADDR_BREDR);
-+	if (hdev)
-+		hci_dev_lock(hdev);
-+
-+	if (tty_dev->parent)
-+		device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
-+
-+	if (hdev) {
-+		hci_dev_unlock(hdev);
-+		hci_dev_put(hdev);
-+	}
-+}
-+
- static void rfcomm_dev_destruct(struct tty_port *port)
- {
- 	struct rfcomm_dev *dev = container_of(port, struct rfcomm_dev, port);
-@@ -89,8 +120,10 @@ static void rfcomm_dev_destruct(struct tty_port *port)
++	f81534_submit_writer(port, GFP_ATOMIC);
+ }
  
- 	rfcomm_dlc_put(dlc);
- 
--	if (dev->tty_dev)
-+	if (dev->tty_dev) {
-+		rfcomm_dev_unparent(dev);
- 		tty_unregister_device(rfcomm_tty_driver, dev->id);
-+	}
- 
- 	mutex_lock(&rfcomm_dev_lock);
- 	list_del(&dev->list);
-@@ -127,10 +160,8 @@ static bool rfcomm_dev_carrier_raised(struct tty_port *port)
- static void rfcomm_dev_shutdown(struct tty_port *port)
- {
- 	struct rfcomm_dev *dev = container_of(port, struct rfcomm_dev, port);
--	struct device *tty_dev = READ_ONCE(dev->tty_dev);
- 
--	if (tty_dev && tty_dev->parent)
--		device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
-+	rfcomm_dev_unparent(dev);
- 
- 	/* close the dlc */
- 	rfcomm_dlc_close(dev->dlc, 0);
+ static void f81534_lsr_worker(struct work_struct *work)
 -- 
-2.54.0
+2.34.1
 
