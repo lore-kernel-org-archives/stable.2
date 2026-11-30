@@ -1,118 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796061957;
-	b=Bwy+yAmGNR1kPmuU7tGy5VyfubZJ63bWrpIv9VvUA8UPm733utBoNd/BUYkqv4iMpw7O
-	 XQrocrtlb//I7ARb+JKi7/CKVL3Bc5bZQqOElMsTOfrH5M3oJA5cxjNzyK4Zb3+KaF8P+
-	 7kCdizfrzr/EtXzy7UApWCrOKnNcEu4sluPDufGw+2JVSAQvJ8ku/UlpixaW1vsnh9T/d
-	 oD29tptbmzk7GPRMQTicGdyBgNMrMnZYvuGCmiyhbkieZXyFa+RkVDRslCGjEZiAi4b8P
-	 WV087AabmQjOH8Xws0DF4efv7Yz2VdAbYxLIjb8ZPWnu2uqq1Z3BmEibGM0xs9qoEwg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061957;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=QGQPXpvr7aLid8+GH9G0xB+Uj/V/V3fXfl+H8jTP3/E=;
-	b=vmxia6gpAgZ5PfQ5X4fyP2P68ebWtNu3U8001anvh5F/dy6jTckiUFDx3huhELCU+TlE
-	 NyHQ75LVYB3djMRoGag4kOiun452BXTA1n2q65kpeGHJyPp/Oufj6cqcEyBnhAOTMnh5T
-	 YvQ/EHRRWDhPrG7y3Fs3jJ9joG+rJNZlLIVC+gIGyaG7Mgwgj9wg4WqlRMfs91nfUmOwG
-	 GS+OynIbvvbeND7Z4IkuNs6zqwHXm2zFHWvoXE1hCfo/rlRSnlfn5+NHCKYKFq0geXXe6
-	 ISTDY4cy3CYyRT/Sl4uYBfZHZtIwUHXBbR8KHxzJT1jqN+Nzb59fAC0c7RwP6j/QZcA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F+brs+B9;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=m63FF19E;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796061962;
+	b=kAqI1x1znA1QCsCrwoZ4gCURtsDr77e6Wv1i+e6R03GSranj3XiPWRA/Lqvs6Y67dQfd
+	 /PQszd/vVNlgO4vz/fDJ+k1oD5sOgqyBneB354wYJFNziY0NwUZR7w0BKNrDPPpwsXrEg
+	 O2ydcsaxPL2eHklpqTr9E5sWUy+wzwAOgEY4RotUcFfBg3ZCzUxuiz7RLN0u/wlSTGkbZ
+	 aQoiklQJPRUJ4Y8SvqouXSOtdXszOpziqmwZUTcFnU+efmSyCz7fsqq4t0qqqtQL4L0FR
+	 PgqVJtlLBUh+17S4MGGT3CRQsl65FzpP6bkB/viQuj5bUXyB9G1SA2qxCIm2GmamgWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061962;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=sKi6fvpWv87sjPgx/74ObjS0fRKwU9qy1L81lRgIYE8=;
+	b=oBTwsDQ6jlWi/Aro1ePY0+BCcRd6WBH9Ka+wCFXoAHj8qKnhTcSJMIdCVoJB4dpO8noE
+	 3FausxXMGdDLa17S5miIOTHR+TIb41PaVLmS7JPjwZt5OtyAlW3Wowlrc+y6+CgiThQO8
+	 ywNyFvWTzf7Rvx5wERVWAFwT3rNilXUH4VtCavbKrAH3QsXKnS3KK2ncxEajXtmnm+T5m
+	 jxAwP/SGE2lHkpDgEBCJhLRw8yGQ1nE5njYUxiDz8LER3yTYtwBMcL3O6vDhCorcUTLfe
+	 xeuEv7oEd4BLhgJvtD0bI1bT1aRuMaL7o1htWRdsHXzrV3SHJMTzWmDZbPhtp3cU3wg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=AA7S9uJ0;
+	arc=none smtp.remote-ip=209.85.160.169
+Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF88606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 18:05:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CF88606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37068606A32D
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 18:06:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37068606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=F+brs+B9;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=m63FF19E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796061956;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=QGQPXpvr7aLid8+GH9G0xB+Uj/V/V3fXfl+H8jTP3/E=;
-	b=F+brs+B9tSnpn88NA68qzPTEMUlkMM3Rz+SdFTQhpvz3MRCR92910o4L+ah+2XrVwBi59F
-	qexpn8QLVvBIzB6lbkxSFx+r2reaeOjrFoHxaH7P0ZIrZ/jKxTdIYQqjtWR64cWcEPmWBi
-	KB3Yb8M3cbbWnqeqYZLrHK2vMde87Qg=
-Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
- [209.85.128.199]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-692-M91Cgi10PouGw3vkam3efg-1; Mon, 30 Nov 2026 18:05:53 +0000
-X-MC-Unique: M91Cgi10PouGw3vkam3efg-1
-X-Mimecast-MFC-AGG-ID: M91Cgi10PouGw3vkam3efg_1796061953
-Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b4b2b422c5so98948927b3.1
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 10:05:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796061953; cv=none;
-        d=google.com; s=arc-20260327;
-        b=achOj3fQTc/gXmgjTLfrLiyQyoPOa8rqdJ92SOwzBqtFb+4GnMfahM+Yqe/7xi7osD
-         bnLiskg18R/sXZpsbAMljCUy/yUEW0wm6LQFS2DofcHvsZw+xJNkcb8YkMR7K2YfBmbk
-         DUth/Kwi/FUrBRJHwtSnANl6SNrdW+kErREtSYntW+yPd9KQkM4gCCIecbjwEXXW0JcQ
-         UNFvWrZ3umgqkD3sV3OZ8xjn6yBO+Xm6AmqWEsfdU78KI7ilV31++8r7RFk1U2ihz9bQ
-         Z9yU4U5q6ecNKC/ogyyWzptDlcbVNZDdnAHHJPgQFF7eQ7Wc0dQMHo/mJolzFD1+9P4d
-         Je/w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=QGQPXpvr7aLid8+GH9G0xB+Uj/V/V3fXfl+H8jTP3/E=;
-        fh=DqedukIMQedp1qXspM7whi9aJhvyNkL+m+aLhqnUIBk=;
-        b=APcBomM7+FLXb/CvEf/sD7SZnhAPG2lKWPL701Zq2NDk6Lz4f5HR9gZd7OmFSl+9UD
-         tPLq2oyr19Yqr/3Quynxbk8F1QZjsUYux+WnPubnKv1yKAl1Ep+Mq8NdiAzNfaZBIrcR
-         VCSWmG1q8+XP+9muI6IBvFiQBKGUpKBhEWmvMHADDFYVJEcorj82ZF0gH+KaKPfQANIS
-         ZPLidXosSmeBhVZgY68VyBNx0q5DZIihTZsmeijHzOH6i/+SDyT2hlQixvKvdDUq8paB
-         yo3+aXSmhZC7GBQ8nfOGrIsxywL8FgflazTbxDRKdc2m4UaQENUcoBbZlfHl3scb5nT2
-         IO1w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=AA7S9uJ0
+Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55d03bfd477so121040621cf.1
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 10:06:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796061953; x=1796666753; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QGQPXpvr7aLid8+GH9G0xB+Uj/V/V3fXfl+H8jTP3/E=;
-        b=m63FF19EgNBhDX2sAzX1u7V/+xbF0TvaQCQ64qmlyhdrhXpI9nS1P3SLchyLdvODGw
-         tVZfghIhzzj6V+DUNqsNb+kQ/qjrdr49ILPABID2WMkkj9Y39ovUAFo7J/ZqTdw7qem7
-         pR7FQbdCdN2UhHI2mVtMD/0ZG48dCLkjy/fpeEl0yjNbeYI3w3b9FLc9/J6aXQnWDjUR
-         CYVorF3x+mzV5EzstiTbJOgd/AdxKpQgArrT4PGzPzVMG1HIsfNTCsQYBedAky2kk+Fe
-         Tll7IZQygY/0v3MaZAEb9zcePCJQXbu1pE0U74Fb+oKgeWVswMun92XTyDguPX/s3bpC
-         KiBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796061953; x=1796666753;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+        d=gourry.net; s=google; t=1796061960; x=1796666760; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=QGQPXpvr7aLid8+GH9G0xB+Uj/V/V3fXfl+H8jTP3/E=;
-        b=UXJfSi+rmfKEevanpGiKIpXYvcRS18HZo2+N/k8pNDpg/V0H7ghvLenvHH4SU4LZ0v
-         I2Oi4A7LmgbEYgkgsnjx5aJ+C6m9uTGARWuu8Lq76Pe9bWgfNLzBF7hbynoyOp7SWfQ8
-         JOiJQf+HjZwLEVazbsH9+hYukWpgu2Gg46aQoFaF23FX5Mxl4NJQlL/nutLDZrjS9/Up
-         UNoe0cXjXRie7BeCLeGEsog5YgwtVSTHWV9UL3m/RtIDz3J5rGwZJIa4tqPfFVZ9gy0j
-         bqjfZWJb8hBJJZ1HSm2nvRQm93DFa8ioVjaO3QI1Sr5s6px7777HI6UkYw4UTSHrV47p
-         kLLA==
-X-Forwarded-Encrypted: i=1; AL+hErGwk7g0jNb+V1LYpcCTFW4ey7GmmW9jgEfDFFK+OugIsd1ju1SjGWaH/HCCF6AeEfgrotPKQIU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9YbPM06g7JhPmKWvHnbeTlpHnzRrPmTJ9RAohRsgQ7JUGqAflQ
-	aAV+/DHIllbBJEn1xgernYfVLcK8GV4kGbe86MmcImGTP1/EL38SK4dy1PgSMS8V00xRWbxMnJu
-	bCkf4C4PDtXVDPJ5Q2DmMRPaMaM2kspvqvn1y5UbQnZ4sjKlYIQFWqqrlMryNOFVOA0vOeSrWkA
-	7NMv5pRvBet6BFODWhExYaZIwrOh6zeQS5
-X-Gm-Gg: AZFdTZf/QSBpsZCxPlA2GD2gcAvFPH0uHU/6ckL9tKRD07QYOA9xiAiY2ToIOAHGI2R
-	jPQfczfUti4yLsWPd4/3PM/NFkflLFdWiu8B76xXZrjxTp9dkoadHdmuiFyV1Z2STfbIIllcHSx
-	EBqN4lxEzwjUNishPhmeRn2g4zJU+CPjN10fBdHO/Rumn0xlN9xk5V6gSQ6MOnEQZ+ZsC0rxDCr
-	B8bcKbJOdgGu4hYrOOVD/qb38OvgMaK6n0Yk7LfsPDWzA==
-X-Received: by 2002:a05:690c:4b8b:b0:8b5:6873:52d0 with SMTP id 00721157ae682-8b5687359bbmr80397007b3.78.1796061952972;
-        Mon, 30 Nov 2026 10:05:52 -0800 (PST)
-X-Received: by 2002:a05:690c:4b8b:b0:8b5:6873:52d0 with SMTP id
- 00721157ae682-8b5687359bbmr80396687b3.78.1796061952601; Mon, 30 Nov 2026
- 10:05:52 -0800 (PST)
+        bh=sKi6fvpWv87sjPgx/74ObjS0fRKwU9qy1L81lRgIYE8=;
+        b=AA7S9uJ0QXkv2+Pq2FYNTrMX5gZNTms4mZ7e+eR6drZgV85XCQ14UEg2a3l5//ZfN7
+         FfFjKYbiqGwE7TFxH05N7eX7hH7JTzh8b2GwIXz9tTTHpmoEAhM2X0esdDoK8pI7p0qv
+         aZewK/NNuKyiaSRxfCf3yYXyjWdrBGhHjcusazT7m535Mhc8jYmHbhDLFnPo/BO5aAjt
+         F0dvHcprkIGUwk9SyjjRB/9ifb4SW1C5broCawd6lLhBfCf8XXee895UULhquEFc1veI
+         yC9AA1JlnF4OsUJVHzioNV0PGiZasrXWKcwyH8B0MdHjK6DEclUUU63MCOJLSHVLt+34
+         6lHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796061960; x=1796666760;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sKi6fvpWv87sjPgx/74ObjS0fRKwU9qy1L81lRgIYE8=;
+        b=SgIxKRbQHoqRqZRf+HhHKdLp/MChxgmINY19Ylg7ZGgfQ5rO7MnAU0BzETiw9xz/c2
+         B8nY1MzNukYw3eDsHELOaNIYd4uoC+SHg+bBrJqvR7VtVzphfeVWDdLPc4VH9/+uVr1Z
+         whgIdtTR3Vmdfo19R/MCq+GTveN9rLtAu+oPW5DBIgIakesGXuItwD2ZTrPXlic0Bq3v
+         Ysvafy9+9/GIClWmk5YNGfp1V5OuzEkyfLXtIvCikXmw+xg69/ntbJ73oFiBlSFu3xOw
+         mYWEP/t7NyFJzrg5yvUelfiekuOfZfudt2Uhf21N0nrl84YCPphwb3QSVL2M/ey1ppnP
+         Fxdw==
+X-Forwarded-Encrypted: i=1; AL+hErGS2phrB+2DgCFrEODW/9PMbXfs12vhpOQdAfX2rIyOTHGyqemzSfvSC4a8OFQ8a9Q8Vi9mwo0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8hA7ydkBRINki3SlU+9LQxGD/q8mHN86aecAbodd3cxVinQ6/B
+	1pTkTWSVEu+BLH7jvdGVmTeETvO1zqouacpb9BQWxsKNWwlTx5mmHbNPkNMehkzg2tw=
+X-Gm-Gg: AZFdTZed3LxPaTOx1cLyWKnTdHN69IS1OVyz7z/HVXXOmPnVzL0L90+go7eSmXkBQpQ
+	VfTvKJkuI7eVnm/h9HP3KSAPrCI7ZWGwfNbhYc9YlRZYNHOTcW6/VOs4G0caGqkjpE4VhhG95jo
+	GsbBDkhZOoo17htbg1TLUZ4K41ibXgoQC8rW1dUH2rMaTB2tgDVZTzehPnwzK7j4j5bHTDM8itQ
+	ZwHjE6iGa99rzxHDLb9F0vBVna8ZFCQ+ljd3Bcq0vvTiKC5g3q9006d+LeuifyvpZbuOEaaLc8E
+	9lyU9NQ885YEOTk7mWI/8uPN8ZcdBNr4Zm6FfO608ZHK5i0ubekTjrkVUKsIXSzFzMwPWse/jTc
+	3uHoGLuqt+0If/fec6mCH1mYguuXa6GeI+2cPEXVFYPpq4KnywsVqlJQgUwRr8ptGPPPIOwMNo2
+	ntrlmci5IXxwhcX3dVCTozyQNYt+kgVcBToA0U2YgxdEGsUJ4LBPmx+j5zSS9yUI9Rk+NteqSPV
+	wgz0UJVlIn+XXS3D3ze28GMvOw2uU29xF/MFkWkvBzNhitHRl5FQWCddV5TEyKkYJqgCSbuES1V
+	ZRPlH8np81WhKLjSqXY3TcbWw33DhOQ3zfJyvJk03xMKGdnqmB4R36mxiOZNVHPNsJqIzu2ODIV
+	EsnimCz0=
+X-Received: by 2002:ac8:5f90:0:b0:536:65b5:744b with SMTP id d75a77b69052e-55d76ad1899mr701612961cf.63.1796061959965;
+        Mon, 30 Nov 2026 10:05:59 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55dbeae112bsm135845151cf.8.2026.11.30.10.05.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:05:59 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -122,67 +89,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130-work-xattr-at_fdcwd-misc-v1-0-ab8a1727f992@kernel.org>
-In-Reply-To: <20261130-work-xattr-at_fdcwd-misc-v1-0-ab8a1727f992@kernel.org>
-From: Andreas Gruenbacher <agruenba@redhat.com>
-Date: Mon, 30 Nov 2026 19:05:41 +0100
-X-Gm-Features: Aa3M54pD_ONIs742EzqzjnMyazCNAMqauYh3xnkIvZVjoiDK7Pv54Clt0bzAksg
-Message-ID: <CAHc6FU4Fyg5qaNg6W_Hw53mq0-UfbZVrNg4t+2YokTbvjrFOSw@mail.gmail.com>
-Subject: Re: [PATCH 0/4] xattr: fix AT_FDCWD handling
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, Jan Kara <jack@suse.cz>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, =?UTF-8?Q?Christian_G=C3=B6ttsche?= <cgzones@googlemail.com>, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 24/32] mm/mempolicy: reject an empty set of allowed
+ nodes
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-24-f66094116801@kernel.org>
+Date: Mon, 30 Nov 2026 13:05:56 -0500
+Message-Id: <179606195672.412063.17561164874502119.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Mon, 30 Nov 2026 at 16:52, Christian Brauner <brauner@kernel.org> wrote:
-> Two bugs in the AT_FDCWD handling of the xattr system calls while
-> reviewing Andreas' patch that lets *xattrat() accept O_PATH file
-> descriptors (cf. [1]) surfaced. Both predate that patch:
->
-> * fsetxattr() and fgetxattr() operate on the current working directory
->   when passed AT_FDCWD instead of failing with EBADF. They're
->   implemented on top of the *xattrat() helpers and since commit
->   f520bed25d17 ("fs/xattr: Fix handling of AT_FDCWD in setxattrat(2) and
->   getxattrat(2)") those resolve AT_FDCWD with an empty path to the
->   current working directory. That's a regression since v6.15.
->
-> * listxattrat() and removexattrat() fail with EBADF when called with
->   AT_FDCWD, an empty path and AT_EMPTY_PATH while setxattrat() and
->   getxattrat() operate on the current working directory. They never got
->   the same fix.
->
-> The f*xattr() system calls now resolve the file descriptor themselves
-> like fchmod() and fchown() do instead of going through the *xattrat()
-> helpers. That fixes the first bug and leaves the helpers to the path
-> based system calls. With this Andreas' patch doesn't need the
-> fd_maybe_raw class anymore as the helpers can simply use CLASS(fd_raw).
-> I've reworked it accordingly and it's the last patch in this series.
->
-> The new selftest covers both bugs.
+On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> Installing a mempolicy with MPOL_F_RELATIVE_NODES can trigger a division
+> by zero when racing with memory offlining. I managed to reproduce this
+> in a small VM with excessive set_mempolicy() calls while offlining
+> memory:
+> 
+>   Oops: divide error: 0000 [#1] SMP
+>   RIP: 0010:bitmap_fold+0x43/0x60
+>   Call Trace:
+>    ? mpol_relative_nodemask+0x26/0x40
+>    ? mpol_set_nodemask+0x43/0x90
+>    ? do_set_mempolicy+0x5e/0xe0
+>    ? __x64_sys_set_mempolicy+0x6c/0x80
+> 
+> mpol_set_nodemask() intersects current->mems_allowed with N_MEMORY, and
+> mpol_relative_nodemask() folds the user's nodemask modulo the weight of
+> the result.
+> 
+> If memory offlining just cleared the task's only allowed node in N_MEMORY,
+> but cpuset did not update mems_allowed yet, the intersection is empty and
+> nodes_fold() divides by zero.
+> 
+> do_mbind() and mpol_shared_policy_init() call mpol_set_nodemask() as
+> well.
+> 
+> Let's fix it by failing with -EINVAL early if there is no allowed node
+> with memory, just like ->create() would later fail for an empty nodemask.
+> 
+> The same division by zero was originally reported by syzkaller for
+> mpol_rebind_mm() [1]. The discussion of Yury's fix attempt [2] also
+> identified this path in mpol_set_nodemask() [3], but only the rebind
+> path got fixed, by commit b983c5642638 ("cgroup/cpuset: rebind mm mempolicy
+> to effective_mems, not mems_allowed").
+> 
+> This has low urgency, as it is extremely unlikely to hit in practice.
+> 
+> Fixes: 8fe23e057172 ("mm: clear node in N_HIGH_MEMORY and stop kswapd when all memory is offlined")
+> Cc: stable@vger.kernel.org
+> Reported-by: David Hildenbrand (Arm) <david@kernel.org>
+> Closes: https://lore.kernel.org/all/fe33c767-ea11-43e2-8732-f752c9c1205c@kernel.org/ [3]
+> Link: https://lore.kernel.org/all/CA+0ovCgxbZkXa+OU8w3s84R3KNPNxxRfmsNR-udh+afQBbGNmw@mail.gmail.com/ [1]
+> Link: https://lore.kernel.org/all/20260528190337.878027-1-ynorov@nvidia.com/ [2]
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: update description and comment; add reproduction details ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Thanks, this is all looking good.
+Acked-by: Gregory Price (Meta) <gourry@gourry.net>
 
-Andreas
+-- 
+~Gregory
 
-> [1]: https://lore.kernel.org/20260722151023.1308069-1-agruenba@redhat.com
->
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-> ---
-> Andreas Gruenbacher (1):
->       xattrat: accept empty O_PATH file descriptors
->
-> Christian Brauner (3):
->       xattr: don't route f*xattr() through the *xattrat() helpers
->       xattr: let listxattrat() and removexattrat() handle AT_FDCWD
->       selftests/xattr: add AT_FDCWD tests
->
->  fs/xattr.c                                         |  73 +++++-
->  .../testing/selftests/filesystems/xattr/.gitignore |   1 +
->  tools/testing/selftests/filesystems/xattr/Makefile |   3 +-
->  .../selftests/filesystems/xattr/xattr_fdcwd_test.c | 265 +++++++++++++++++++++
->  4 files changed, 330 insertions(+), 12 deletions(-)
-> ---
-> base-commit: 4a3b05a191ed84099d4ffaff7d29f73f08d27408
-> change-id: 20261130-work-xattr-at_fdcwd-misc-7b6ba7c0bc79
->
