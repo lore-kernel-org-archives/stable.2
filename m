@@ -1,55 +1,158 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001614;
-	b=w8egzP9+vl7W/H0usFHEjTxoH2vrDe9EaySy3zSQsHJU1m2lY4wIy/FcsCK+1cA+ZmXa
-	 jQYRJmHB2EvUICGMC3OrrJBRm/FMxMyl60sDBTA66rEu9scaY/oyjrKLMzelfua4mg3ev
-	 r1XtveE9Kcgf8qQYCbPBE31odZOpZHjchxrdxcBYJMrR7kbmsH/bcFiuQKyFjtSgSJq33
-	 V5uyL5EBL8i2gz1pCfSNoQJhOE/xN+HruLolWHACKNI57RzdGCRQapDOlbFtAypkaV3Xh
-	 OVqEmsZ+1z+3rzF3W6QNCNxCKgzowh/rOXCIW54MBunaI/p8YeI0b2TqRvdaD+PAtbA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001614;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=13KTkoIMHaLvC94OZIk41TNExl3JFY7suboZWUCVrSg=;
-	b=cZW0fde2uYZDDJMjZKiJTpXok2Q/8/W7+CubWnDsU6lCr3EDSsbDK6MuGQAkPuvYnB6n
-	 QQvz5tUODgMRrUY24CpElGmNH57Skq4OyjBdtCfZRqjYW/z8Hw1RbVb1wuiGWLFYWbKIj
-	 wrpkKPAJgDNR+NvJpIkuDD5Y9mOWGNfxKg2o9SSoKddzrd33X/uBNC7dqV4pEuzandDWi
-	 AWqOCytSr5AdUu2iNAMsNkxm0Y1knWl2PjEjLNi89Oiwr5xCwq+1JDjHeuyyZGCseVDhx
-	 +Uopqq97h+Yg9oUCiOQ908ceKhEB/U5B0NMOf3hKrWMtHZBmOdw6ehpNHrwAJ2JTLhw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CY6W7WOw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.43.111
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796002208;
+	b=ydctsvGaipyJnG5UDFhRsosSS/XVv5tD+mW3zctSUrFS/xOyulwTx7djph+qK007TuYd
+	 vUwgk6OsTQ8fvSlsxidhBH8CAP/LQ54n7yTCWGzEJl2BSXCSxDhiGZYcnzJrlkpHn0pKQ
+	 sLdKeZUCSWbhq8cm+baGmscCV8KsBkhG7/rx36W+vluHqOOXcnuHQvKuQexU1plXzO+zG
+	 by4jw8djksPPsIOvwf3dcII23CDuJwDU0SvefhwxRaSTc+vEfwQmnqPuNtoDI/pGcXBIB
+	 PSPkTni7JpgNRJGnmcImjVAurtCUlRe8pOh8gUtHBa9z4UzokKDf47nHjZJk0pWIAvw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796002208;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=lrg85YHcX84BwPGrYY2fbw9RJ9TDyonZHk3k57uOWsM=;
+	b=DOjh6fJkLjTaPC7tp5tGzkuAGt93abyxvzFDH4EInuDE0SjlkPJewx5gyNX6MuHLiBCI
+	 CIZgmE5/hFgVqesjPWzOyh6CoN5A05ZAvkvp8e4hGHn7yWdAWUjJJz2ORZU2x0nTVZwIG
+	 GMH+UmlhqVcvu6nkHJd6Y+78VZBBvtRQRihNOwogFSizM9CefYnNzJN8dxkDNHmbH7ax6
+	 JzrGP2xlSVX9eZOKX+xAOVI9jJSpsL/6ccqCiAA8myWODKphBET7QaZeXmmmJacqnwgwO
+	 11TME+0Sp/kmNtEDYwNbhwkkXJg/1fIWmEqU81aV/d7VPB8buy1tjBxM4h0ehtqMiJw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chipsnmedia.com;
+	spf=fail smtp.mailfrom=chipsnmedia.com;
+	dkim=pass header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=ZlncScBP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.43.111
+Received: from SEVP216CU002.outbound.protection.outlook.com (mail-koreacentralazon11022111.outbound.protection.outlook.com [40.107.43.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A9A606A31C;
-	Mon, 30 Nov 2026 01:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A6A9606A32C;
+	Mon, 30 Nov 2026 01:30:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A6A9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chipsnmedia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=chipsnmedia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=CY6W7WOw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 051D91F00898;
-	Mon, 30 Nov 2026 01:20:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796001613;
-	bh=13KTkoIMHaLvC94OZIk41TNExl3JFY7suboZWUCVrSg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CY6W7WOwEP97BQAZ2TcT3HaSULbWRLz4/KF7P2i7bvWtfVlIT2gEgjdPdORIK5utC
-	 n88yeGyCwPRL3W8Xc15vWCBXQ64q4iEqYdFOpllyYWH3NlvkSOE7zAii3foQEYLPRa
-	 HjNDv8PeK9kYjJ2pZNoouY/YrZgWHhMDjrXbTMiU=
-Date: Sun, 29 Nov 2026 17:20:12 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Fan Wu <fanwu01@zju.edu.cn>
-Cc: gregkh@linuxfoundation.org, tj@kernel.org, chenridong@huawei.com,
- driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, Christian
- Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org
-Subject: Re: [PATCH v3] kernfs: recheck of->released after acquiring the
- active reference
-Message-Id: <20261129172012.97bd9e0688ff4cc256c54c90@linux-foundation.org>
-In-Reply-To: <20260828040348.1809278-1-fanwu01@zju.edu.cn>
-References: <20260828040348.1809278-1-fanwu01@zju.edu.cn>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=chipsnmedia.com header.i=@chipsnmedia.com header.a=rsa-sha256 header.s=selector2 header.b=ZlncScBP
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aOMd9y+cfg6ufRdVpxujrYZn+fNPklyfzGC+P3ACRho3Ff+0LYQNjsebe3xGZc2BOZdzHG6ADg3410ANNlBWZnuKtoo9hEJe8oObtI4zHtvruHZTXo4i5iBczPSrx0PzjnFsvPw5hYTA4U19rXrJWH1/kjGcOhXUJwGvx3PntoBM8jz4iQR0EWm7qnBCm/kGMXfr5LTQl+ufEzH4vY7URv0otLEFaVO+/I0irTCzBg8TJhJIGJpArhDJ8HTtt1XOT0ZcPyB5MrRef17qLy4VAeOuBEwF7TSWiNms5MqCfrECG+vswLqLsfg+AdXYxtJyd7rLzBM3ayjMVy+6qFrFHA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lrg85YHcX84BwPGrYY2fbw9RJ9TDyonZHk3k57uOWsM=;
+ b=ICxgljkSJyg/QDE/Rol91Ss4PS0/DeW45/L8kN7NZ2LLYuYPXCt08teVa7v7DyLLbfyXKYno+vmoLiqI8p7NMJ1r+rl3up/wkBX/vKwTm5ZoR/hnTmwUBG28i1nfHg+udBIvXux+N3vUqLFVe+/p0JE2A9QDfsWe/jRZeP/jtK8nDOoFRP7szhclewHkK2GMowGnGKBkxmF0upMD/4FrLqC45DIx2aCR7qgi2IKDKBilRgWnEYa6T+ruPQmBFAetaYuGoJwrHuplDVV1+dwGkpEufyTMlSSd+Wz/tFclWWajuXoGXaSBQpno5QtsRUasWFqY3QRz7gLwCPEsrUOA4w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=chipsnmedia.com; dmarc=pass action=none
+ header.from=chipsnmedia.com; dkim=pass header.d=chipsnmedia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chipsnmedia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lrg85YHcX84BwPGrYY2fbw9RJ9TDyonZHk3k57uOWsM=;
+ b=ZlncScBPsAH4zWQ2siRNZJsrYbWNOyu0DM6MPfkG/74yM6z5CqcL+LrshMM5VZE40ViY8crZwOmnHR8ZYFU9THvOukHnUZIrw2vjIdyk/n8ntpLFHTpkBWE6hN+g1ekthwJP+8R/yUlIiVuY3euwcQpen/5vG/zvs9Y1P5hwmU33zwrIq7r20z9+Pefx2bZ0FALxiFFqrScYPnZx+0YKSdjU0rqMwnP8QtfQjY8KIKUOpbSYYuvTm2qs8yT0AiDkFevQNF8JzFYyOiFdAJK+mqeAiMdPb6uXvNVT/nosGMfCK7AD/gYWz/K3c3XICeDN+Y5dXVj5v3YEutT+QttX8Q==
+Received: from SLXP216MB1148.KORP216.PROD.OUTLOOK.COM (2603:1096:101:f::14) by
+ SEWP216MB988813.KORP216.PROD.OUTLOOK.COM (2603:1096:101:309::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 01:30:03 +0000
+Received: from SLXP216MB1148.KORP216.PROD.OUTLOOK.COM
+ ([fe80::8f6c:834c:6cef:7be]) by SLXP216MB1148.KORP216.PROD.OUTLOOK.COM
+ ([fe80::8f6c:834c:6cef:7be%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 01:30:03 +0000
+From: "jackson.lee" <jackson.lee@chipsnmedia.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, "mchehab@kernel.org"
+	<mchehab@kernel.org>, "hverkuil-cisco@xs4all.nl" <hverkuil-cisco@xs4all.nl>,
+	"bob.beckett@collabora.com" <bob.beckett@collabora.com>
+CC: "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "lafley.kim"
+	<lafley.kim@chipsnmedia.com>, "b-brnich@ti.com" <b-brnich@ti.com>,
+	"hverkuil@xs4all.nl" <hverkuil@xs4all.nl>, Nas Chung
+	<nas.chung@chipsnmedia.com>, "stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+Subject: RE: [PATCH v2 8/9] media: chips-media: wave5: restore the display
+ flags after a flush
+Thread-Topic: [PATCH v2 8/9] media: chips-media: wave5: restore the display
+ flags after a flush
+Thread-Index: AQHdcAs9rjB2xkUX30q8/VQJ8JlRYLdBPNcAgAS3lXA=
+Date: Mon, 30 Nov 2026 01:30:03 +0000
+Message-ID:
+ <SLXP216MB11485745D3154429AC1E4E95ED4E2@SLXP216MB1148.KORP216.PROD.OUTLOOK.COM>
+References: <20261109052853.110-1-jackson.lee@chipsnmedia.com>
+	 <20261109052853.110-9-jackson.lee@chipsnmedia.com>
+ <af92d9c302242d8470ee86ed5ede787b8a45f092.camel@collabora.com>
+In-Reply-To: <af92d9c302242d8470ee86ed5ede787b8a45f092.camel@collabora.com>
+Accept-Language: ko-KR, en-US
+Content-Language: ko-KR
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=chipsnmedia.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SLXP216MB1148:EE_|SEWP216MB988813:EE_
+x-ms-office365-filtering-correlation-id: 19546d6a-309e-4a01-845b-08df4e817529
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|4143699003|18002099003|22082099003|10067099003|56012099006|261026140227099003|261021135927099003|261022105027099003|261028144727099003|38070700021;
+x-microsoft-antispam-message-info:
+ lKtww5pMMPzwLDAGUSCQ+1fLoN2NOQcfBlV55Ar2JKr/dsvgjGmQb98PTbt+i+i39aIoxh0JIts/5LA0UjqK+6m55RR5d7wx0TD98dfr+fG5+fnG89NPIeiYCF/YAJOFjK3gMmC0kj9cHjJ8ZViOUpdOKcgJo2+5BFfoeZigNgzl3cdj1nee+oLgV8DUddzSXeViBtqYHodR2/KpI4w1hO0mI4etlL30mq9db2w3M55xbyGsK3IlCAJksylltGE47Hv5ckFqKmkj93r5CzN26bkuREW4gibVBAF/tk70rblNm0ej1hkK+VvS3+mG7gw23/9gAdUtKfebxYPIge4ROBU3uDNQSK8LJv4cP6Wsz5kDSpqvD992lDLwN0bPuVnoeZ3KZhZvRlP9rcthb4h/DdztTuArIf8dcIDq6xAacNDwDNGDdl1qivjWI9lV+ks9T6p755QT3+c85oDy5xAhQnI7R0RzUZ4lRNzGoKFtSFTGOjvoaoRO8dVlMeJr6BUIEkDGlYNdLQ3fhPgiPDtLLBWyVkvtHepGO8JGOHEmVLfiHsDKQihJpBS4tQj3UX7vOGpOThGa/cZyaEt9YQ7DLHCJZ9RxhAknOQpI8DBbWf8/oyfEqX+NPOLtz+aCDZ5fJnA/ftcxcDw/a5Uoqu2rBfINx/JagyDGmoOkhscLf9DfTOG+EsKfNiJCAQiOilQi/8bi8r00Z3Phuy8RMFPaOB2mzaUY0D5xk79XqjSXwvc=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:ko;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SLXP216MB1148.KORP216.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(4143699003)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261021135927099003)(261022105027099003)(261028144727099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?Rko2MDhoWXhHMnJ5cDNJN2ljTzhkZHZRSFgrc0FGMVZGZVAzOU5JcjdRazY1?=
+ =?utf-8?B?OVpKekpoWTAreDlkdk5zWExvd01yZTY5K3czdzd4MFNjaDhXOGsvbHp0TEtl?=
+ =?utf-8?B?RU9ncUpSa1FsYWZKcHM1NGNYRkpweGtWbExMZjg5K083aHVxa0R0UXc4OTZu?=
+ =?utf-8?B?WmNFQ2cvZlVRQThpVUdXZTNRYmhmc1hBSWFCT3diQ2NCa3dLVUprUW4vR1Bm?=
+ =?utf-8?B?bjZVVEFEUnRNV0NQT3FiT0pFV1A4Y091VUFKNkxONDd0dTBhakgwenlZZVZF?=
+ =?utf-8?B?Y05lQnAvaCtDbTBha1EzYU5rQ2VvMjNHc2Q0OFZ0MHRNeFI5d3R0RDF4V09B?=
+ =?utf-8?B?NlFPVkw5eVg3citPVmtYejFyOUd5N0lmaERFb0ZJV0pNaXZsNjNRZkxVbWVN?=
+ =?utf-8?B?MmJFNFQ4dm9NaHFkRTJQdUVzaDZQQmY2eS8zWmVNWmJRMm0ydUVYSDhjbnNh?=
+ =?utf-8?B?QTliblNlQ0xUYzNjNHVpWE5lVWI5aFl3emFXNVpBUnlkUkNxRDRjR291a1hl?=
+ =?utf-8?B?S1ZOSFBnRmdHenNObXo0R2JReExRMmlqRnE1S3pwNVhoMVFrTjhRQWxKNUor?=
+ =?utf-8?B?TkVGRFM0WEpwR3NVVHZBS0xGVktUQzVINzBOK0RWR2VnVVVmWk8wTDNJcFdt?=
+ =?utf-8?B?T05NQU1Yb3Bzd0h0RXVtbVlZYS9BWjcxQm43SWQ2aGtLZ0dpdmxuMjR1dnBH?=
+ =?utf-8?B?akl1dEF4QXpUWDJQT1BHNGJiQTRmVDBGM2p0TVRtL3dRVTVTNFI1c3ptUFp1?=
+ =?utf-8?B?akNQS1lNOTBuUlpsNE9MRUFmVEQ0bTh6SktydFZsRytkVk1BRGlFak9ZejNE?=
+ =?utf-8?B?WjE4SE9EdVpHQkcyTlBQb00wc1dxMzZtSkx6VVdQbzIyanJCUDRxYnVnbkhS?=
+ =?utf-8?B?Z3dVYWpCbXpQUlNFQU83L3lneVpxenpqWWFHVG1GOFFXSm42K1J0T3BKd0V3?=
+ =?utf-8?B?OTcvVldEeHFGQUtacnowZnd0Q2I0cEtTbFVsVGZRTlRjY1p4d3FwL2kwdXRU?=
+ =?utf-8?B?L3Byd2kxbVFQZzFTMUpURWdoYlh2ZWdOZm5VM0hGclJFWjBKcTZIaEpaUFpx?=
+ =?utf-8?B?L2xVSmpPTE1ZM24xUHhsRW9ZUEp2YUx3blo5NFI5RW1sZmV4bTFUWDNMSUp4?=
+ =?utf-8?B?UzVycHI3UzRhclhCOFZ3cHNKOFFPaVhYV0JaOXpHNllYOE4vSGk1OWQvQnFQ?=
+ =?utf-8?B?TGNsZ1B6aDV5ek9RcEZQaHgrVEVhamo5TW1EQm04RkpDWnV4OS9xTUVPaHBq?=
+ =?utf-8?B?OGNXTUNyOE4xaHdUVldMKzdua1VoMGFFM3NrdlRpQzB5VGNyckRWNVJTbVRB?=
+ =?utf-8?B?ZTZnaUhyR05FbTRaYmhmQUtaZmU4RGtFakFEL0ZTVmhCTGxORlVuTjViUkdl?=
+ =?utf-8?B?Sm1VcEZDYkdGaXFjaHFKcXVxczgyeVcrZC9ZeExoYnRyN1RrWFVQd2J1ZG5v?=
+ =?utf-8?B?bXpGVlU1YVE5RjNuejNkOVROTmUzbGF2LzFIajVLNURENmszWWRuNm5pSW05?=
+ =?utf-8?B?N1MzN3lZU0V4Rklwc0gvNENOL3U5NVkxanJrUmxtdGV3MnpQY3BqT01mUzdD?=
+ =?utf-8?B?bWN6NnBRKzNvSnFDaGIwMDc4cXZBRjN5QlZtdzlvdjlWeFlGdUMzNmQrUVlG?=
+ =?utf-8?B?Ni9BL3ZPUStNQURRMmprK1BaaXBUN1FQM0swZ0EvTERrQVA3Zm5xZ013VXF6?=
+ =?utf-8?B?djNFQm1XSm14amZJR2xNdXplNnBNSVFTQzR2aSthbWkwUmp2UHBkMnJzZmsw?=
+ =?utf-8?B?Y2hxSEJDck5YV09OWDBTZlMwUE56aStRMEpqNFl1TGJIT1JwSkZFeGFhTks4?=
+ =?utf-8?B?R2hjdEVPaEhJL281RGx0a00vMmFYSzBLenVoNC9IMUoxY3JnMkxGNlN4OG9X?=
+ =?utf-8?B?TDkrMklMcWdVK0tRNnZIYVZOcEhhMTlKRzI4UFlMMXl0KzNSZ2pQOUNoODVv?=
+ =?utf-8?B?YitKbDFocXZZUEJ2dzV0UHEza05oWS91RlorcmRpWjVDT1dyVVpsMTdYNEdj?=
+ =?utf-8?B?QjRMRG51VTRQNEV0dUxSL3N4RTF3NDJyQnM2OUZlZFYvMFM1ZjZzN3dTYm1Y?=
+ =?utf-8?B?VitydllVQnZ1Yk1UWFN6OEp6ODRjcUN0SHlJZGU2RWJKbEVOcmtyTzFYVDZH?=
+ =?utf-8?B?Y3VxOURIUzZVa2QrYjhDSHI5TDcxdEZYQW53Zll1WDUxaVQvV0w2TEFpMFh0?=
+ =?utf-8?B?bUU1eWpzT21VbUEydVZSNy9NQUhHalp2dTUxZVlwS0cxMEc2bUhRNE5qOVk4?=
+ =?utf-8?B?Y1NYL1BSbEU3VExBc0lNVWJlNG1vQ2hFcnkrWmpPVUJ0djN6dThUWXA1RCtC?=
+ =?utf-8?B?R2Z1MTNFRCtPY2ordCtkK3FUYUdBTHprT2Z4MnU2dnNyUnpSY0duZz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,171 +161,44 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+X-OriginatorOrg: chipsnmedia.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SLXP216MB1148.KORP216.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 19546d6a-309e-4a01-845b-08df4e817529
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 01:30:03.3116
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 4d70c8e9-142b-4389-b7f2-fa8a3c68c467
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: WEqrNBOdKKlFpaOouXisz4nzWZXjnC4ye763qpiutpRmJz1Tcfgxw12vEPyx4vob47T9STEOvepujjTqWxm5aFrrTHk6EZfTrI+XRntj75o=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEWP216MB988813
 
-On Fri, 28 Aug 2026 04:03:48 +0000 Fan Wu <fanwu01@zju.edu.cn> wrote:
-
-> kernfs_get_active_of(), added by commit 3c9ba2777d6c ("kernfs: Fix UAF
-> in polling when open file is released"), tests @of->released before
-> acquiring the active reference on @of->kn. A hide/drain/show cycle can
-> run between the two steps: the drain path releases the open file, and
-> the reactivation lets kernfs_get_active() succeed again, so a file
-> operation can run on an already released open file. On the cgroup
-> pressure files, the poll callback dereferences of->priv while forming
-> &ctx->psi.trigger and can hit either stale, freed memory or NULL.
-> 
-> Re-check @of->released after the successful acquisition and drop the
-> active reference again if it has been set. No lock is needed:
-> @of->released is only ever set to true, the drain which sets it
-> precedes the reactivation under kernfs_rwsem, and the fully-ordered
-> RMW on @kn->active in kernfs_get_active() then orders the read after
-> that reactivation.
-> 
-> To allow the lockless reads to use READ_ONCE(), drop the :1 storage
-> from @released and store it with WRITE_ONCE() to match.
-> 
-> This issue was found by an in-house static analysis tool.
-
-Thanks.  I hit this at runtime, stress-testing kernfs on 64-vCPU QEMU.
-
-I repackaged your patch as below and shall send it on to some folks.
-
-
-From: Fan Wu <fanwu01@zju.edu.cn>
-Subject: kernfs: recheck of->released after acquiring the active reference
-Date: Fri, 28 Aug 2026 04:03:48 +0000
-
-kernfs_get_active_of(), added by commit 3c9ba2777d6c ("kernfs: Fix UAF in
-polling when open file is released"), tests @of->released before acquiring
-the active reference on @of->kn.  A hide/drain/show cycle can run between
-the two steps: the drain path releases the open file, and the reactivation
-lets kernfs_get_active() succeed again, so a file operation can run on an
-already released open file.  On the cgroup pressure files, the poll
-callback dereferences of->priv while forming &ctx->psi.trigger and can hit
-either stale, freed memory or NULL.
-
-Re-check @of->released after the successful acquisition and drop the
-active reference again if it has been set.  No lock is needed:
-@of->released is only ever set to true, the drain which sets it precedes
-the reactivation under kernfs_rwsem, and the fully-ordered RMW on
-@kn->active in kernfs_get_active() then orders the read after that
-reactivation.
-
-To allow the lockless reads to use READ_ONCE(), drop the :1 storage
-from @released and store it with WRITE_ONCE() to match.
-
-This issue was found by an in-house static analysis tool.
-
-akpm:
-
-Reproduced and tested on 64 vCPU qemu.
-
-Eight processes polled cgroup.pressure while another repeatedly wrote 0
-and 1 to cgroup.pressure.
-
-Unfixed kernel hit an oops and hung during a 90-second run.  With the
-fix it completed 122,291 0/1 cycles and 6,275,416 polls in 180 seconds.
-
-[   23.550063] BUG: kernel NULL pointer dereference, address: 0000000000000008
-[   23.552369] #PF: supervisor read access in kernel mode
-[   23.554094] #PF: error_code(0x0000) - not-present page
-[   23.555794] PGD 207206067 P4D 207206067 PUD 20720e067 PMD 0 
-[   23.557712] Oops: Oops: 0000 [#1] SMP NOPTI
-[   23.559118] CPU: 3 UID: 0 PID: 349 Comm: ktpoll Not tainted 7.4.0-rc4-g53c2ad822f79 #1 PREEMPT(full) 
-[   23.562126] Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-[   23.565135] RIP: 0010:psi_trigger_poll+0x16/0x90
-[   23.566689] Code: f0 fd ff ff 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 40 d6 0f 1f 44 00 00 eb 0a b8 4f 01 00 00 e9 5b da 44 01 53 <48> 8b 1f 48 85 db 74 36 48 8b 7b 78 48 85 ff 74 38 48 89 d6 e8 a1
-[   23.572790] RSP: 0018:ffffc900020f3aa0 EFLAGS: 00010202
-[   23.574530] RAX: ffffffff814b7190 RBX: ffff8882067da000 RCX: 000000003732965b
-[   23.576787] RDX: ffffc900020f3c20 RSI: ffff88820731f240 RDI: 0000000000000008
-[   23.579038] RBP: ffff8882062b9878 R08: 0000000000000582 R09: 0000000000000000
-[   23.581299] R10: 0000000000000000 R11: 0000000000008000 R12: ffffc900020f3c20
-[   23.583588] R13: ffffc900020f3b2c R14: ffff88820731f240 R15: 0000000000000000
-[   23.585857] FS:  00007f6b6d9456c0(0000) GS:ffff8883f5973000(0000) knlGS:0000000000000000
-[   23.588446] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[   23.590218] CR2: 0000000000000008 CR3: 000000017d813000 CR4: 0000000000350ef0
-[   23.592172] Call Trace:
-[   23.592873]  <TASK>
-[   23.593490]  kernfs_fop_poll+0x65/0xe0
-[   23.594552]  do_sys_poll+0x247/0x540
-[   23.595583]  __x64_sys_poll+0xc2/0x150
-[   23.596651]  do_syscall_64+0x10b/0x650
-[   23.597707]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
-[   23.599085] RIP: 0033:0x7f6b6df6d72e
-[   23.600107] Code: 08 0f 85 d5 4b ff ff 49 89 fb 48 89 f0 48 89 d7 48 89 ce 4c 89 c2 4d 89 ca 4c 8b 44 24 08 4c 8b 4c 24 10 4c 89 5c 24 08 0f 05 <c3> 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 80 00 00 00 00 48 83 ec 08
-[   23.605142] RSP: 002b:00007f6b6d944b58 EFLAGS: 00000246 ORIG_RAX: 0000000000000007
-[   23.607203] RAX: ffffffffffffffda RBX: 00007f6b6d9456c0 RCX: 00007f6b6df6d72e
-[   23.609225] RDX: 0000000000000000 RSI: 0000000000000001 RDI: 00007f6b6ddf07a0
-[   23.611030] RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-[   23.612815] R10: 0000000000000000 R11: 0000000000000246 R12: 00007f6b6dba87c0
-[   23.614602] R13: 000000001295a100 R14: 00007f6b6dc237e0 R15: 00007f6b6d945640
-[   23.616335]  </TASK>
-[   23.616905] Modules linked in:
-[   23.617680] CR2: 0000000000000008
-[   23.618485] ---[ end trace 0000000000000000 ]---
-[   23.619642] RIP: 0010:psi_trigger_poll+0x16/0x90
-[   23.619653] Code: f0 fd ff ff 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 40 d6 0f 1f 44 00 00 eb 0a b8 4f 01 00 00 e9 5b da 44 01 53 <48> 8b 1f 48 85 db 74 36 48 8b 7b 78 48 85 ff 74 38 48 89 d6 e8 a1
-
-Link: https://patch.msgid.link/20260828040348.1809278-1-fanwu01@zju.edu.cn
-Fixes: 3c9ba2777d6c ("kernfs: Fix UAF in polling when open file is released")
-Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Tejun Heo <tj@kernel.org>
-Acked-by: Tejun Heo <tj@kernel.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Ridong Chen <ridong.chen@linux.dev>
-Cc: <stable@vger.kernel.org>
-
- fs/kernfs/file.c       |   10 ++++++++--
- include/linux/kernfs.h |    2 +-
- 2 files changed, 9 insertions(+), 3 deletions(-)
-
---- a/fs/kernfs/file.c~kernfs-recheck-of-released-after-acquiring-the-active-reference
-+++ a/fs/kernfs/file.c
-@@ -67,12 +67,18 @@ static struct kernfs_open_node *of_on(st
- static struct kernfs_open_file *kernfs_get_active_of(struct kernfs_open_file *of)
- {
- 	/* Skip if file was already released */
--	if (unlikely(of->released))
-+	if (unlikely(READ_ONCE(of->released)))
- 		return NULL;
- 
- 	if (!kernfs_get_active(of->kn))
- 		return NULL;
- 
-+	/* @of may have been drained in between: recheck. */
-+	if (unlikely(READ_ONCE(of->released))) {
-+		kernfs_put_active(of->kn);
-+		return NULL;
-+	}
-+
- 	return of;
- }
- 
-@@ -769,7 +775,7 @@ static void kernfs_release_file(struct k
- 		 * and being drained.  Don't use kernfs_ops().
- 		 */
- 		kn->attr.ops->release(of);
--		of->released = true;
-+		WRITE_ONCE(of->released, true);
- 		of_on(of)->nr_to_release--;
- 	}
- }
---- a/include/linux/kernfs.h~kernfs-recheck-of-released-after-acquiring-the-active-reference
-+++ a/include/linux/kernfs.h
-@@ -273,7 +273,7 @@ struct kernfs_open_file {
- 
- 	size_t			atomic_write_len;
- 	bool			mmapped:1;
--	bool			released:1;
-+	bool			released;
- 	const struct vm_operations_struct *vm_ops;
- };
- 
-_
-
+SGkgTmljb2xhcywNCg0KDQoNCj4gKwkJZHJpdmVyX293bnMgPSAhbWFya19hbGwgJiYNCj4gKwkJ
+CSAgICAgICh2Yi0+c3RhdGUgPT0gVkIyX0JVRl9TVEFURV9RVUVVRUQgfHwNCj4gKwkJCSAgICAg
+ICB2Yi0+c3RhdGUgPT0gVkIyX0JVRl9TVEFURV9BQ1RJVkUpOw0KPg0KPiBJdHMgdW5jbGVhciwg
+aW5zaWRlIHRoZSBmcmFtZXdvcmsgdGhlIGRyaXZlciBvbmx5IG93bnMgdGhlIEFDVElWRQ0KPiBi
+dWZmZXIsIGFyZSB5b3Ugc3VyZSB5b3Ugd2FudGVkIHRvIGNhbGwgdGhpcyBvd25lZD8NCg0KWW91
+IGFyZSByaWdodC4gQSBRVUVVRUQgYnVmZmVyIGlzIHN0aWxsIGhlbGQgYnkgdmIyIGFuZCBoYXMg
+bm90IGJlZW4NCnBhc3NlZCB0byBidWZfcXVldWUoKSB5ZXQsIHNvIGNhbGxpbmcgaXQgZHJpdmVy
+LW93bmVkIGlzIHdyb25nLg0KDQpJbiB0aGUgbmV4dCB2ZXJzaW9uIHRoZSBjaGVjayBpcyBvbiBW
+QjJfQlVGX1NUQVRFX0FDVElWRSBvbmx5LCBhbmQgdGhlDQp2YXJpYWJsZSBhbmQgdGhlIGNvbW1l
+bnRzIHNheSAicXVldWVkIGluIHRoZSBkcml2ZXIiIGluc3RlYWQgb2YNCiJvd25lZCIuDQoNCj4g
+KwkvKg0KPiArCSAqIFRoZSBmbHVzaCBjbGVhcnMgdGhlIGRpc3BsYXkgZmxhZ3MsIHNvIGV2ZXJ5
+IGZyYW1lIGJ1ZmZlciBub3cgbG9va3MNCj4gKwkgKiBmcmVlIC0tIGluY2x1ZGluZyB0aGUgb25l
+cyB1c2Vyc3BhY2UgaXMgc3RpbGwgaG9sZGluZy4gT25seSB0aGUNCj4gKwkgKiBidWZmZXJzIHRo
+YXQgaGFwcGVuZWQgdG8gYmUgcXVldWVkIHdoZW4gdGhlIGZsdXNoIHJhbiB3ZXJlIG1hcmtlZA0K
+PiArCSAqIGFnYWluLCBhbmQgdXNlcnNwYWNlIGNsZWFycyB0aG9zZSBhcyBpdCByZS1xdWV1ZXMg
+dGhlbSwgd2hpY2ggbGVhdmVzDQo+ICsJICogdGhlIG9uZXMgaXQga2VwdCB1bm1hcmtlZDogdGhl
+IG5leHQgcGljdHVyZXMgYXJlIGRlY29kZWQgc3RyYWlnaHQNCj4gKwkgKiBpbnRvIGJ1ZmZlcnMg
+dGhlIGFwcGxpY2F0aW9uIG93bnMgYW5kIGZpbmlzaF9kZWNvZGUoKSBjYW5ub3QgZmluZA0KPiAr
+CSAqIHRoZW0gaW4gdGhlIHF1ZXVlIGFueSBtb3JlLg0KPiArCSAqDQo+ICsJICogTWFyayBldmVy
+eXRoaW5nLCB0aGVuIGhhbmQgYmFjayBqdXN0IHdoYXQgaXMgcXVldWVkLCB0aGUgc2FtZSB3YXkN
+Cj4gKwkgKiB3YXZlNV9wcmVwYXJlX2ZiKCkgZXN0YWJsaXNoZXMgdGhlIGZsYWdzIGluIHRoZSBm
+aXJzdCBwbGFjZS4NCj4gKwkgKi8NCj4NCj4gVGhpcyBpcyB2ZXJ5IGxvbmcgYW5kIHVuc3VhbCwg
+Y2FuIHlvdSBmaW5kIGEgd2F5IHRvIHNpbXBseSBzYXkgd2hhdA0KPiB5b3Ugd2FudCB0byBhY2hp
+ZXZlPyBTb21lb25lIHdpbGwgcmFmYWN0b3IgdGhlIGNvZGUgc29tZWRheQ0KPiAoaG9wZWZ1bGx5
+KSBhbmQgdGhpcyB3aWxsIGV2ZW50dWFsbHkgYmUgb3V0ZGF0ZWQuDQoNCkFncmVlZCwgdGhlIGhp
+c3RvcnkgYmVsb25ncyBpbiB0aGUgY29tbWl0IG1lc3NhZ2UuIEluIHRoZSBuZXh0IHZlcnNpb24N
+Cml0IGlzIGp1c3Q6DQoNCgkvKiBUaGUgZmx1c2ggY2xlYXJzIHRoZSBkaXNwbGF5IGZsYWdzLCBz
+byBzZXQgdGhlbSBhZ2Fpbi4gKi8NCg0KVGhhbmtzLA0KSmFja3Nvbg0K
