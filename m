@@ -1,97 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796019212;
-	b=BXItmpdrusXfvRUtiHDKGVWQEBKjltIKIuo1wA/H2dsy/+J0Z+028tLSP+ynbLrlpm1u
-	 tzuY7+RpHj/Vzj7iO3o6C2jIbaA2ARKe1TPjlQSp3KJPKYfxuYqfpsnBXOQ35DYP2SCUf
-	 IEUR0qVXCsn/i6UGj2VQo98eT6uHvVYdVLI1xGtRw5e97gL1pg2lgmtTggjPyelwONNlt
-	 4QLKnri6C4PJEvr2z1YSZaiUE9sJwGWL/vz+RJLOCzAMNEzXWJT2tBjKTemuarQJWoQ/w
-	 xBTXPyBPrdRv0jIbhSCGHJULcZv8uT3RQicCi5LFqD7GvPML0gqXhA9rHybwMqMaEKA==
+	t=1796019237;
+	b=Hd/rtzAxcBMSF0iwCz2JJFtkAvO6+TfM8tnwrceFSG6z8dohOHVETbxGjpA5ywfQbiz1
+	 dqvPxGNpDZPH+uzyRNny26++YkE+5l4q+Rn/TsNAEoAkYtcOsO/5EyUdmzz203hCvRXfv
+	 ZSDMe06RoP2OEgIY2bRJvyOc3mgqrxiwlEauZttxvA2/FVxUaCZpPhBsIjd/9GVOIxx2k
+	 GEinBzS43Fb4Uxsga/9UyE+olrYMywY6srdp/SknYcbuN17P37hLZ15WO5jVIIzydGjrn
+	 QPlguWewVPMV01qZYOrXnqCxaZFGfQHpcsv/s6pA+mN2Ad4hjyqi8K2ra+/CzuRWAsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796019212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796019237;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UpJBm+DdLFF7yk/z/T98+1ohmfrE7XNFdv6ONm9EWjY=;
-	b=T2yWCgi72bsk2K03EYokC7lUTuR1saaGzSd4gQasIvJB1GR6KuGNQzXmt/BJOMLjhobf
-	 Q+IIYdq6wEHvuR4UfYB6HWK9s5E6/M0l5wjWRQwUdWcMBYecD6XQ7Vt71AWGzPAiUEEBG
-	 qpZzpEvmZPzHcGPAE2ITtZ/mn4tqkzvHz4WDk/l7dKSLgKMi78uPDmGlDDSpqG6rbUIiP
-	 d69vOjCGhQqLGBL3CTRNSnnJLZ2OKUldqYtVtMHrFD0DXUzPKjTYFVRz+/VTYOZPw+UHl
-	 B1HrcXc/uihBtJPjdhalAPQ3H2QmOk80UnhAGJyu/Szzqm5QGcC8uZTHS99pVJ6u/Yw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7YgqKVbSnb8rXMxMxr00co8JaTmUK+CqHZtRs3GNrRs=;
+	b=0aPr1KzCiBdU4+1slpb6/ZBhwmw73gXDuQD258f1V3DSPCfkzXHI2OcTFgrCufI0ZTXI
+	 Hxm5QuJW0qDeOTiHvR8OBipyE/gSyqXZYjziIuqEcstFPljyc0tmBcu3h0vtwBUwiaxYf
+	 c1lOmseefL43At5ws/fkL6efEfKwwvoxyj1S7Jfcgg9vmnFmxjJy8kF4869r/6+uMGfaB
+	 A8rWmNqhbWIVPWbdYsvHYm4Lgg/GcGm3gy6z1AyeHT9NA4ztACmVZzWdWYD38ouyYpWml
+	 KJKl+g2B4thj6Ln/MBXtHkV3w927vloCTkpduGA2sv+jtLgLPXahDgfzttwuqoBK3nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=trailofbits.com;
-	spf=pass smtp.mailfrom=trailofbits.com;
-	dkim=pass header.d=trailofbits.com header.i=@trailofbits.com header.a=rsa-sha256 header.s=google header.b=NMSUJtCV;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jC4R2t39;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93945606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 06:13:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93945606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=trailofbits.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=trailofbits.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E314D606A335
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 06:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E314D606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=trailofbits.com header.i=@trailofbits.com header.a=rsa-sha256 header.s=google header.b=NMSUJtCV
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38190551625so19100240eec.1
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 22:13:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jC4R2t39
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b3ada81853so10077242c88.0
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 22:13:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=trailofbits.com; s=google; t=1796019212; x=1796624012; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UpJBm+DdLFF7yk/z/T98+1ohmfrE7XNFdv6ONm9EWjY=;
-        b=NMSUJtCVyKd5036cEzW37BUABsvj/zAkDjITbPo5RxDm6+IOFuCT+/u4L4lpioDn/r
-         /U0tYwMSyhVvu9VjN5Wk/e08Wvd8DWhKo8JFB1GX8vJWvZwZciEx7lDzqVoqbkHoGqp7
-         AQG35SP/EsPF8nqejOWTXYJjIu7Ch5sGxumVhRrJA7KrDlSiuj3qBhFvPH9rPG3+0/bF
-         71crYa/vg4tpWJ5UkYRfKQIWd6KUEZw/KdUipEYz3LG1Ih1h+MeXb1TXfuRfe1jUr/Sr
-         yDYDLqS4Xz8lBDfmJQzomvnbSpZJiAV0oHjK6URu/iOLl6El8bdA7434uivc/NifLS3w
-         DO7A==
+        d=gmail.com; s=20260707; t=1796019236; x=1796624036; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7YgqKVbSnb8rXMxMxr00co8JaTmUK+CqHZtRs3GNrRs=;
+        b=jC4R2t39QI0qDgt6D/ZIHzEfOjXFug9NCmR5RHWDNNy/ar0y51EIS656vbNYzkZQA6
+         6lxzkqVrTA7PXoNkSD7et6shcocSACxvvMNKMoZHQvjjnzhR19hzxxfntc8yMCcAFGyx
+         siffxdy7t/y1kGUr7qv9TBPYfJPLD2rVPWaEYUYf5fd2DB4VZotKR+2nHZKllZ+jZ0qq
+         eZz2aNzz7qcLscf0Tc+6yJD8eUBCJZDBJb82Fnevv5wayMreJMkAbIhDWmmM89swvv/0
+         O3Lmqljhv5m0ibD5Nd7L44Bk1TWnG9lBGG1qOpg0BEhuJJXd9mV6aD/wF+YxdVFe7Bkp
+         QgCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796019212; x=1796624012;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UpJBm+DdLFF7yk/z/T98+1ohmfrE7XNFdv6ONm9EWjY=;
-        b=xHxQtPuB1vJrLYtzOb52qZtH0OajIQ4O7o+29LN6Ro6em3dH2fbxA19Guvy4Bg/9vb
-         QIQbKl2GvepmbM+ACbBLFGKTKNcCcUMt2AFWPrzMaYik2rvkuQbRByau7l+n34aWJWLk
-         soLcAWp5cks8q997FAnnbJ1KVPJTCZ6CZ1WAWrEgiAVOFIlIqmdOoQjWALcWifXyBax7
-         Sj0aQ46UhgoaFECbHMoqm5svVULawohPOhKa4knVO4lI/aLpEOEVJvX3YdnLf7qEkuqN
-         27MPD+/AijC5S2hoppDQr1Hccg4IwbL0ecEwSpX0e/grmFRyC/zkkvmWQrSk3juomg96
-         nL5g==
-X-Gm-Message-State: APuU4Z+Z4rNrkgLWRDoKPtJ09vcNjoJ9CKp2VwsPKB5QcmfjboR9/guD
-	Vbvutr3MzolRZcCDTR31KnfRPGbjjQo1nXti2BxRSnQac+8b5JXihUuwrgpx1rk/InguZi6A2co
-	5VSFY
-X-Gm-Gg: AZFdTZfw8VTTYIrrA5YtU/EI4U1cAZ8c/79oWVomUWMe743k95gepli67B7VdJTragO
-	bJQ5pcAugdpXcUlg4Kt0KJAk/kqM7QEMFkWnNo3qZkKr54ZwMPSaRszRFC8NjVd278iIgpTqlGL
-	jOzV7YktRuyS4x075TgHmE0zTxtzf1bHw8log0TD3kxoo6PXZ9eV2WE4Y5ltmdQ+sFGekAPAn+n
-	ZsG8+5cf0jmj3maEfeSlY/mOBine/b/VwMVCU8A1+U6chNdIT1+reuFTISHU5ZKDsctphkJ+9O6
-	Laymg3UzjEG3KnM9ZPuBxhAyrIfCgQmbetDl9SX7t9+Nb8B5vtuQ9q8xl6euxh0kfIW15nx4yB0
-	K8GZfs1W085vNu3IoduQKwq2ga5w24cMpPNrj0SvgZfdrbcUBa76wsuRUQNR8wJunSWR3gKJXmp
-	OdXKIqigPNRuIt4Y5rOIa8SudD6U90z89RCcXPGf6+EKRQyDgCT8O4zioMIKJjqKZBai8Jlt35U
-	FhQ0BHAHbi2CbsjycLGT5gdRN8ZcQtn974Ea8KmnrYd8zJX49U/0zi7QYBOWElIQ66IQs4C15IN
-	K1fBlhtuiN6BJN7fbzGZRVsjCl7bTng39bnOIqhY2lv6nYW/vE7nEf/MR7uy4uJnqU1ea6sf7x4
-	uRWDARc1urSz5bVy/0NdoygAAgZM=
-X-Received: by 2002:a05:693c:8850:b0:386:b351:d5eb with SMTP id 5a478bee46e88-386b351dcddmr20808166eec.7.1796019211453;
-        Sun, 29 Nov 2026 22:13:31 -0800 (PST)
-Received: from localhost.localdomain ([2603:8003:6d40:6669:69ad:25af:f892:8dbd])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm107546065eec.21.2026.11.29.22.13.30
+        d=1e100.net; s=20260707; t=1796019236; x=1796624036;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7YgqKVbSnb8rXMxMxr00co8JaTmUK+CqHZtRs3GNrRs=;
+        b=Gx8BQKG4NZBN9+Qs1Yswgmx6KWSTm/RAzarYU1N+e0Z8TzscQz436KrjKG7S79DSDE
+         LHsTPr5tVYT+Xlnk1xzKevpqyl7NOgLbN7V9tVxX/P7OoGlzlg4iHfLIafo/pbpHS1Uq
+         kD6UX2tSS0xt6jOd8COXVP7JBsAH8hvY+ij2VCEbUKD04ihLMDMnrECLtZiunOJY8EcJ
+         9snHHkzIkjEPK3IHZapgIjC/ipZoqn/bTN3p8X7Z9CVxmDxhONpjv0CxHOv/D7Lkbrq7
+         +z3Hz8DEpvkgc+Q4UfA3n9ErDcbj/Dn4iNOGroG8pG/N1ae6b1FS83Aq8jm765MzVvLs
+         M+fQ==
+X-Forwarded-Encrypted: i=1; AL+hErFB5VzevRS6Vjs6kEab/8qX+T38XGFtLhO1/JPeLbTZQXiv/HFzXloI/Rxd4RqeQ8bc48a7Bx0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/BtHbLGkLNHSREWXmfRBcgiqUdDgggragGBlaqZw2xpY4s9D8Y
+	qH5BcCAwRd2nZhnJOahDPkpVdqK3MBgmmzZuyxjhHUjwnHUB0fYMoSn6krqN3yVb
+X-Gm-Gg: AZFdTZdjTC/wqVDo3fDaCk0GEKlib0TIiR1+SeyjuLJB0XMwh+lgnx2NXoOp4OoOYeQ
+	iIluxTscq8dbbyJ1r+LXMj2kr0DoSUaJuAvQcgSvDh9mJz7Gv3NlZ0djPnyJHw2zmmpjqhqo6Jj
+	iSS0FwV75N8QiJI/mlPY4Kc2p0JXt1vtYDIS4HscBFNtVnYrH0x0DatRveA57THRb3Xt+b9Es4W
+	f8nFlAppYHNqF1VlCRaVPurU9+qpEGN8Q1V4zmhIjwd1mBvUHD4erXndsn/F0au6jI0kf0SFYnj
+	LpL8TKWsQRMLBWAKGC3sl7nOnTGD6Cz6/6StdbPxUArAApRP8AHz9PYIY0oOiJ1KgzO4CXztd7r
+	/3QoeINoftGLsq9YEW1ahqLtUcrsQYjUvuVKHnvfh9x+ZoSXWn0wiSmBGurE+3gsesQ/f3hVkHc
+	u4aRLbxm6jUH0AEOTBIevt58uJofduKAnwo9gA83wszhgWhaNVmzGLDYEUq0gDvB7t9GIPBJ2+5
+	tSnqUGy1SHOqu4SDeoU2BVaX38L6GN41NWE1gvJrB6+yXHTWkJ584lITD2SKklvjj8Vgj2FzFRq
+	wmONHXy0cWhLklVzzo9IPuA5oBLisFJOChy/aZYB2hpfsWfBsGbhvQ==
+X-Received: by 2002:a05:7022:e80a:b0:1b5:4b48:b9fb with SMTP id a92af1059eb24-1b5567c0ea6mr32853223c88.5.1796019235835;
+        Sun, 29 Nov 2026 22:13:55 -0800 (PST)
+Received: from localhost.localdomain ([112.158.7.247])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm75233438c88.12.2026.11.29.22.13.53
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 22:13:30 -0800 (PST)
-From: Artem Dinaburg <artem@trailofbits.com>
-To: stable@vger.kernel.org
-Cc: andrealmeid@igalia.com,
-	dave@stgolabs.net,
-	dvhart@infradead.org,
-	linux-kernel@vger.kernel.org,
-	mason@kernel.org,
-	mingo@redhat.com,
-	paulmck@kernel.org,
-	peterz@infradead.org,
-	tglx@kernel.org
-Subject: [PATCH 6.18.y] futex: Fix private hash use-after-free on resize
-Date: Mon, 30 Nov 2026 01:13:23 -0500
-Message-ID: <20261130061323.13637-1-artem@trailofbits.com>
+        Sun, 29 Nov 2026 22:13:55 -0800 (PST)
+From: Jiwoong Wi <dwdnlzj@gmail.com>
+To: Bernard Metzler <bernard.metzler@linux.dev>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	bobtobabz@gmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH] RDMA/siw: avoid exposing kernel addresses in Read requests
+Date: Mon, 30 Nov 2026 15:13:47 +0900
+Message-ID: <20261130061347.50309-1-dwdnlzj@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,96 +97,113 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
-Date: Thu, 1 Oct 2026 13:50:22 +0000
+siw_qp_prepare_tx() copies the local sink SGE address into the Tagged
+Offset of an outgoing RDMA Read Request. For kernel consumers using
+virtual DMA, this is a kernel virtual address. An unauthenticated peer
+can trigger this disclosure through an RPC-over-RDMA Read chunk before
+the server processes the RPC credentials.
 
-[ Upstream commit f35e3b5784221654f9cdbd6222275a7fa203f6c3 ]
+Use a zero-based sink Tagged Offset for Reads on kernel QPs and expect
+the same initial offset when receiving the response. The outstanding
+Read queue already retains the local SGE, and siw_proc_rresp() uses that
+SGE for the local access check and data placement. Keep that address
+unchanged and advance the wire offset as response segments arrive.
 
-poll_state_synchronize_rcu(mm->futex.phash.batches) is used by
-futex_ref_drop() to check that a grace period has passed since the
-current hash was published. This relies on batches referencing a grace
-period which started after the hash pointer was assigned.
+RFC 5040 Sections 4.4 and 5.2.2 allow a zero initial Tagged Offset and
+require the peer to return Read responses in request order. No peer-side
+change is needed. Preserve the existing offsets for userspace QPs and
+leave RDMA Write and Read Response transmission unchanged.
 
-__futex_pivot_hash() sets mmph->batches before it replaces mmph->hash:
+The patch applies cleanly to nfsd-testing at
+commit 36fd4049e3c2bb901118e11be63bf7a7922bea8c ("NFSD: Remove the
+dead session slot retirement code"). The affected SIW files match the
+RDMA for-rc patch base, e7732ec135b501e87ab060d992b3b5f2ec4396c9.
+Both x86-64 kernels used in the runtime tests below built with GCC
+12.2, W=1, CONFIG_WERROR=y, CONFIG_RDMA_SIW=y, and RPC-over-RDMA
+enabled.
 
-    scoped_guard(rcu) {
-            mmph->batches = get_state_synchronize_rcu();
-            rcu_assign_pointer(mmph->hash, new);
-    }
+In a two-VM Soft-iWARP test, a raw MPA peer running as uid/gid 65534 with
+no capabilities and NoNewPrivs set triggered eight NFSv4 NULL calls with
+a four-byte Read chunk. Before this change, all eight Read Requests
+exposed the same kernel virtual address as SinkTO. After this change, all
+eight carried a zero SinkTO. In both runs, every Read completed and
+received its matching RPC reply. No WARN, Oops, or panic occurred.
 
-The scoped_guard(rcu) doesn't stop new grace periods from starting, and
-if one starts between those two assignments, futex_ref_drop() can move
-forward while a reader still holds a pointer to the old hash.
+The patched kernel also completed four outstanding Reads, a segmented
+Read Response, and MPA CRC, exercising SIW_OP_READ_LOCAL_INV. A userspace
+QP control retained its original nonzero address on the wire. Repeating
+the kernel-QP tests with Generic KASAN and lockdep produced no diagnostic.
 
-Fix things by setting mmph->batches after assigning mmph->hash.  The
-scoped_guard(rcu) isn't needed, so let's drop that as well.
+The vulnerability research and validation were conducted by members of
+the Tobabz team as part of the Best of the Best 15th program.
 
-Fixes: 56180dd20c19 ("futex: Use RCU-based per-CPU reference counting instead of rcuref_t")
-Assisted-by: kres
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
-Link: https://patch.msgid.link/20261001135022.2220288-1-mason@kernel.org
-[ Backport to 6.18.y: 6.18 predates commit 1f7f4816b9b0 ("futex: Move
-  futex related mm_struct data into a struct"), so use mm->futex_phash
-  and mm->futex_batches instead of mmph->hash and mmph->batches. ]
-Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
+Fixes: b9be6f18cf9e ("rdma/siw: transmit path")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiwoong Wi <dwdnlzj@gmail.com>
 ---
-Hi,
+ drivers/infiniband/sw/siw/siw.h       | 5 +++++
+ drivers/infiniband/sw/siw/siw_qp_rx.c | 3 ++-
+ drivers/infiniband/sw/siw/siw_qp_tx.c | 6 ++++--
+ 3 files changed, 11 insertions(+), 3 deletions(-)
 
-Please apply this to 6.18.y. It fixes CVE-2026-98788.
-
-The upstream commit does not apply as-is because 6.18 still uses the
-old mm_struct futex field names. The backport only renames those
-fields; the code change is otherwise identical.
-
-The fix has been in mainline since 7.3-rc6 and was backported to 7.2.y
-in 7.2.10. Kernels 6.12.y and older do not contain 56180dd20c19 and
-are not affected.
-
-6.18.y already has the related futex fixes from 6.18.46 and 6.18.47:
-
-  futex: Fix race in futex_pivot_pending() during private hash resize
-  futex: Fix might_sleep() warning in futex_pivot_pending()
-  futex: Avoid private hash use-after-free on final put
-  futex: Fix race on the initial mm->futex.phash.ref allocation
-
-None of them changes the ordering in __futex_pivot_hash(), so 6.18.y
-still samples the RCU grace-period state before publishing the new
-hash.
-
-Compile-tested on 6.18.65 with CONFIG_FUTEX_PRIVATE_HASH=y.
-
-I used an LLM to help adapt the patch and draft this email, and
-reviewed the result myself.
-
-Thanks,
-Artem Dinaburg
-
- kernel/futex/core.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/kernel/futex/core.c b/kernel/futex/core.c
-index e6fbeb2ac19014e08e636623d6cf2ba3a67c85f5..cb8cfa81d71ac4dc1cd4697624871e8d3bbd50dd 100644
---- a/kernel/futex/core.c
-+++ b/kernel/futex/core.c
-@@ -214,10 +214,12 @@ static bool __futex_pivot_hash(struct mm_struct *mm,
- 		futex_rehash_private(fph, new);
+diff --git a/drivers/infiniband/sw/siw/siw.h b/drivers/infiniband/sw/siw/siw.h
+index 4ec9c2ac75e7b..692d0017807d7 100644
+--- a/drivers/infiniband/sw/siw/siw.h
++++ b/drivers/infiniband/sw/siw/siw.h
+@@ -478,6 +478,11 @@ struct siw_qp {
+ #define rx_type(wqe) ((wqe)->rqe.opcode)
+ #define tx_flags(wqe) ((wqe)->sqe.flags)
+ 
++static inline u64 siw_read_wire_offset(const struct siw_qp *qp, u64 laddr)
++{
++	return rdma_is_kernel_res(&qp->base_qp.res) ? 0 : laddr;
++}
++
+ struct iwarp_msg_info {
+ 	int hdr_len;
+ 	struct iwarp_ctrl ctrl;
+diff --git a/drivers/infiniband/sw/siw/siw_qp_rx.c b/drivers/infiniband/sw/siw/siw_qp_rx.c
+index e5b641c8d694a..608bb442d42b6 100644
+--- a/drivers/infiniband/sw/siw/siw_qp_rx.c
++++ b/drivers/infiniband/sw/siw/siw_qp_rx.c
+@@ -174,7 +174,8 @@ static int siw_rresp_check_ntoh(struct siw_rx_stream *srx,
+ 
+ 	if (frx->first_ddp_seg) {
+ 		srx->ddp_stag = wqe->sqe.sge[0].lkey;
+-		srx->ddp_to = wqe->sqe.sge[0].laddr;
++		srx->ddp_to = siw_read_wire_offset(rx_qp(srx),
++						   wqe->sqe.sge[0].laddr);
+ 		frx->pbl_idx = 0;
  	}
- 	new->state = FR_PERCPU;
--	scoped_guard(rcu) {
--		mm->futex_batches = get_state_synchronize_rcu();
--		rcu_assign_pointer(mm->futex_phash, new);
--	}
-+	rcu_assign_pointer(mm->futex_phash, new);
-+	/*
-+	 * mm->futex_batches must reference a grace period which started after
-+	 * mm->futex_phash was assigned. See futex_ref_drop().
-+	 */
-+	mm->futex_batches = get_state_synchronize_rcu();
- 	kvfree_rcu(fph, rcu);
- 	return true;
- }
+ 	/* Below checks extend beyond the semantics of DDP, and
+diff --git a/drivers/infiniband/sw/siw/siw_qp_tx.c b/drivers/infiniband/sw/siw/siw_qp_tx.c
+index 2675bc0b20195..7d1cf94f8382c 100644
+--- a/drivers/infiniband/sw/siw/siw_qp_tx.c
++++ b/drivers/infiniband/sw/siw/siw_qp_tx.c
+@@ -118,6 +118,7 @@ static int siw_qp_prepare_tx(struct siw_iwarp_tx *c_tx)
+ {
+ 	struct siw_wqe *wqe = &c_tx->wqe_active;
+ 	char *crc = NULL;
++	u64 sink_to;
+ 	int data = 0;
+ 
+ 	switch (tx_type(wqe)) {
+@@ -133,8 +134,9 @@ static int siw_qp_prepare_tx(struct siw_iwarp_tx *c_tx)
+ 			htonl(++c_tx->ddp_msn[RDMAP_UNTAGGED_QN_RDMA_READ]);
+ 		c_tx->pkt.rreq.ddp_mo = 0;
+ 		c_tx->pkt.rreq.sink_stag = htonl(wqe->sqe.sge[0].lkey);
+-		c_tx->pkt.rreq.sink_to =
+-			cpu_to_be64(wqe->sqe.sge[0].laddr);
++		sink_to = siw_read_wire_offset(tx_qp(c_tx),
++					       wqe->sqe.sge[0].laddr);
++		c_tx->pkt.rreq.sink_to = cpu_to_be64(sink_to);
+ 		c_tx->pkt.rreq.source_stag = htonl(wqe->sqe.rkey);
+ 		c_tx->pkt.rreq.source_to = cpu_to_be64(wqe->sqe.raddr);
+ 		c_tx->pkt.rreq.read_size = htonl(wqe->sqe.sge[0].length);
+
+base-commit: e7732ec135b501e87ab060d992b3b5f2ec4396c9
+-- 
+2.50.1 (Apple Git-155)
+
