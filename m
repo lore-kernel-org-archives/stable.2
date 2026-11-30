@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054665;
-	b=ZShoySaaCBiajXF2XHoLAHGn4gfC7MNl77SV7LDOJq/hs97BOQ/SJ0qaHVY2wUtQh7bm
-	 od85URQG06u7OPlZ4F8DrdPx22HZmglqhrj96CmX6DdCiwTfqFaUylNAP5ajFwipR/k9U
-	 xhVG5SuydYvQn+6M5N2GMb1rDqQ4NZA4blOz2pdQ9+/xkrrWRw4o3y/r2h0apAgq459MW
-	 xCIKfxeL90P9Ik49ZzJR2v8xPwW9KhvZAb5bNIk/qfn3+sO7uSKD01pMZn8M/TPAaa+XO
-	 BstTpYBk2Fx80Q3OrtPSpsJ8q6O5qNrk5QBeG3zKJ1PhHNt45xF8Uo/EXKbk1BYwHBQ==
+	t=1796054696;
+	b=x9nCs7zvLLgDD/V4e75/qNGvZxW2etKLOMf/GuqTqafJqyThMpARLNoDKVD/94e3GosF
+	 KAbZK8QpnVPcIL4jR82V+jOTV2eV1f0WHL+0IUnnndVob4Fs+y1mDXFP3qVBMQDDGgXeG
+	 CFhzgFGlmheGxh//diisAvRM9PzcCNP2PdYHjPM/4oBuVQ2I7vbwIGMwgscKxGvPe8LrG
+	 jN43u0ISAd3b9CH67UX2PU5dnJEcWqVLDVeQL1eps2vN5hbCjwZOhvklOU90iPG0hjeMc
+	 omEYB800TWDmo0U1UXl/3zqhcK/kHe3uzMH/JVN/IYxzOTFMYrbkcE1WVukf/6PC+DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054665;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=G42l5Ksq5CP7Q5kLGpGMuC8xGFPPLPfRksImx/u9His=;
-	b=3AtupMDKunxDgTguWPUcOLLfzzVlLeM5qvIa81AnNK+L8FsrZ0qNTaUPr+qvlNX49EO3
-	 nju8VX9Dbl5n4HqmdS9S6up/2435wm+KvmAwzA2Z8aIzuUjMCt/tmcDGW5XVFIkYX+FI6
-	 BqWN6W7+rsddOwAuijFPoyU7Jzi0nGNOcgztFlYLXQgBw6/8/kThQxH6Iuk6UWqFINDo0
-	 yDoqM4Qd0D5sK6jL/9x+yI819W9mxaCvqFLUAKrYyaIb7xpbczAl9QAm/uNb/1MbTdFxc
-	 uHvCT9WPrq17KfB20C8GShnfe/Ls7vFzVCKLo4dD50p7XloGFLlqd6KHj6BjzOX0T6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054696;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=BJ7PUSmobJKH9KcYonnDmqXmADLp7xdQJMfttYZrmKg=;
+	b=TLFlpjX3feFufdjNiPYR+Fr+EYnXCUBCTtspxjIEwrL2W/G1eb2dQl/4uRQttuCLowXg
+	 kL9pXyldFFTbglJocAGxy5IzWiyl9Y280vFLeKQF98AYUn7Re74YKn62k9/buxEkk1z2i
+	 oTwGGOqYGHFrpO5YV+up2xyuGN/UQCLGQ0cW/h17ldHHrwQGQhC1K9KULHy49lptTMqTt
+	 xLVkbuJBh0XHBRzDDobwa/cg0nTDAc94EBD7RJBeP6l5Q1UBxiyRG4RLut5eg90Gr5gb4
+	 7YJjL2MsgMOgReRI0OH5Aenzi5vtrOHfuX+9YJZqx+fU3Hi1xY98B8XH5Zqr1QFQBrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=a3t5qnCv;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjyxUrQZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7C20606A331
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 16:04:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7C20606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E0BF606A325;
+	Mon, 30 Nov 2026 16:04:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=a3t5qnCv
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5127c7abd5so1632435066b.3
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 08:04:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796054663; x=1796659463; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=G42l5Ksq5CP7Q5kLGpGMuC8xGFPPLPfRksImx/u9His=;
-        b=a3t5qnCvqNOfOjt8HN6M4PZibqdTJbZ22ePfW+adiEM7jx5xvh/CkHdNM9zPrDN391
-         9QOpQ5hL4zAbkdQPNa7KhqgXDry5o/ogJqrb1H/vmUdqFskqdSeFfEzFYqz9zaITbJif
-         u/Z8B78nkZNokn2WR+cbyf0KgX3qV1QkZIiuPKW3eFlmqA3XRDL9EEcwKkD1BqSO3KLz
-         u829d8bv8dbmIqhd2c6Fy4pHQ3Zj6zQ6NURfJcx4tRlV6MlHjCIR/wS4JUdi8h0FvtcA
-         P6jrvd9/LECWmhl86s2A+vWCk4zN8RphHqAV5lIQ4I2m0UYS1ldU/pVbOZifkzttxqyz
-         dmqw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054663; x=1796659463;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=G42l5Ksq5CP7Q5kLGpGMuC8xGFPPLPfRksImx/u9His=;
-        b=VkwgXI83ZLbumRI+9PsZNvFGtPpmaaQPGTsFKVbjaS+KJvJtpmkyGZuEPnPZkh867e
-         ZpWW6uqrb6OoeMU0cb0WCuD+3UTJsYPzSqbwrspaWpYdus5yth+cY1ksmUS6FL7IILmY
-         cllhUv/6PM0qcFZe1JmpPVUEFWTvP/KPmqMzY0N4ym2Cb5z0b85d7uVnlaDfyTz/p+oa
-         Vg/97DXiUHNjYIHqoEdMbszeOUnRAkD3PFTj2nbFPC7ov1qaPO0vM0lCCmmcV+7pMqur
-         RMf/dr/PT8iPrA72/atD46pYSSBfDkX3W4/AtIxIdUGFQ27Xr4X7iChZQLz5Qlp0qILN
-         Lbgw==
-X-Forwarded-Encrypted: i=1; AL+hErHgqj0nUMub+n1RLrU97EdRjk/6tVY5Pd08iqduQ8OQwYENWyx9thKsDkBC9pXSFVzetszrTtI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lstOaT87YbHYHFeQet7xD19+CGAw7Ucvo42bwUkgfiXZ+H23U
-	zPw5RHgR92s+b2tx47Uc6T3SKS775l4H3kuMb6qIbdl/THhQ1X3/qBj/ASgBhe39WSM=
-X-Gm-Gg: AZFdTZdBQUymGIHYfxku/hlfh/s6KF3dtBEzWrytAWsQIedZYy6BP5eBaIfrb8RBEZw
-	pbLQJl04xDcbLgxzob2bzKVC/Ye/LRfitndW3KWNczwjKY/1HlqRRVz6lts4REDzX9Do0cRLTYU
-	i1ANvnESTnqmi947SIyF/ukBPOaYrVENRZ64T39D7RnHvBvRdrZ/tYIdjdRLrDihptk7gxL2Huf
-	+umBArjKCpl3BGRoMVUOlADB9qTX14WHAdrgOW1Iywid1isdj/OmcUPl5UqRUv1KubE1bcUHc7u
-	hYd1eVG2vN2H7fYg7j5Gh16qIWHXZAVSdy044W30zjcldQJmVjdKcvEZPwS9uVKHbUcj7tYrqhX
-	m5bQmzTbGbW8Jnue/3sF773y3BmYMJP5gRAHEQcXoPHVDCO8suyW3S5bLudFZ47U1V9f3w2zRVF
-	zwb25NQVVz17UyPx+kc5txDCpHuF48XcIZWez2rR64f8NMufC6kIBav/WnluuboBBwHpGpWrNz1
-	j62uBdvNtSN8Zu1v46/PhyOCQFac5X/LW/K6njRKMVfy75igzChnwwyQnSCIFlS7ftntEjMzl3v
-	E5I4+VwWYTkd0BfxXftjfhzCmJqVuP8Bh2SXyBuQ/LjSpobSK7ycZea+ijz0BndeTu2RyyzEt4u
-	o7lnLN9cHiwsRrXKyOQ==
-X-Received: by 2002:a17:906:b195:b0:c4d:4be1:4197 with SMTP id a640c23a62f3a-c513aabb595mr2016621866b.41.1796054662675;
-        Mon, 30 Nov 2026 08:04:22 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1166455766b.11.2026.11.30.08.04.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:04:22 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Mon, 30 Nov 2026 16:04:02 +0000
-Subject: [PATCH v3 4/4] usb: typec: tcpm/tcpci_maxim: only complain about
- vbus when sourcing
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RjyxUrQZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1970B1F00897;
+	Mon, 30 Nov 2026 16:04:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796054695;
+	bh=BJ7PUSmobJKH9KcYonnDmqXmADLp7xdQJMfttYZrmKg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=RjyxUrQZfqr1s2BYAfy5bfNRyCCcyAu6qysqYwR/Xz+mjhFRqJ0tWYmjS3i5RCFVk
+	 3HM04F4hLAELha+E6+jzvmxfZO84j2uPg5C0YqEeTO0/QDlVoGV+IaaSe+25l4lsaP
+	 lrpS1Ao0SFFWcpDSOhRSZSA9H1ofht6jJwrn6hchZc6Et6YIBx5GMuaZFOV0fHy3TT
+	 KANLaNb0bAJRwDEqX93uG9h8aj9pt2/3KQAffxrj9z6H9TQuo/0B9LJPfKTjFiJXOg
+	 LMnD0xFPYhe38c0JTWXUYbBvcO8Nya4Tlqc9ROGXbCkf7oFs8bnX4fjTeKPo2wVPSs
+	 Db0r9VR6ctvGA==
+Message-ID: <7a7e8d26-6f3d-4b79-ade0-f68ab447fb17@kernel.org>
+Date: Mon, 30 Nov 2026 10:04:53 -0600
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,99 +51,162 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when HOST_BUSY
+ is stuck
+Content-Language: en-US
+To: Y.Vossen@beckhoff.com, Jean Delvare <jdelvare@suse.com>,
+ Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, stable@vger.kernel.org
+References: <20261130-piix4-fch-reset-v1-1-b19497ed5514@beckhoff.com>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <20261130-piix4-fch-reset-v1-1-b19497ed5514@beckhoff.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-max77759-wait-v3-4-1ee9034dd228@linaro.org>
-References: <20261130-max77759-wait-v3-0-1ee9034dd228@linaro.org>
-In-Reply-To: <20261130-max77759-wait-v3-0-1ee9034dd228@linaro.org>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Badhri Jagan Sridharan <badhri@google.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, Juan Yescas <jyescas@google.com>, 
- Amit Sunil Dhamne <amitsd@google.com>, kernel-team@android.com, 
- linux-usb@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.14.3
 
-get_vbus_regulator_handle() logs a spurious "Failed to get vbus
-regulator handle" error during probe and stores the ERR_PTR in
-chip->vbus_reg even when sourcing VBUS is not requested.
+On 11/30/26 08:07, Yannick Voßen via B4 Relay wrote:
+> From: Yannick Voßen <Y.Vossen@beckhoff.com>
+> 
+> On AMD KERNCZ FCH SMBus controllers, HOST_BUSY can remain set after a
+> transaction collided with another bus master. Clearing the status
+> register does not recover the controller, so all following
+> transactions fail with -EBUSY until the next reboot.
+> 
+> The FCH host control register provides a controller reset in bit 7.
+> Use it when a transaction failed and HOST_BUSY is still set, while the
+> SMBus semaphore is held and the port is still selected. Restrict this
+> to the KERNCZ main SMBus controller, since bit 7 is reserved on PIIX4
+> and has a different meaning on the ASF controller. The reset is only
+> issued in this error case and holds the semaphore for at most 10 ms.
+> 
+> Tested on a Beckhoff CX20x3 (AMD Ryzen Embedded V1202B, FCH SMBus
+> [1022:790b] rev 0x61) with a second SMBus master on the same bus that
+> sends a transaction every few milliseconds. Without this patch, the
+> first collision (presumably arbitration loss) leaves HOST_BUSY set and
+> the bus unusable until reboot. With this patch the controller is
+> reset and subsequent transactions succeed.
+> 
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yannick Voßen <Y.Vossen@beckhoff.com>
+> ---
+> On boards with an additional SMBus master on the same bus, the AMD FCH
+> host controller can end up with HOST_BUSY stuck after a collision. The
+> hang is sporadic: it may not show up for hours, or it may happen within
+> minutes. Once it does, the bus stays unusable until reboot, so Cc
+> stable for boards that already ship with such a setup.
+> 
 
-During tcpci_register_port(), tcpm_init_vbus() calls set_vbus(false,
-false) before the PMIC charger providing the vbus regulator has probed
-(the charger's power supply waits for the TCPM power supply), or on
-sink-only boards without a vbus regulator. Sink-only operation does not
-need the vbus regulator, and max_tcpci_set_vbus() already ignores
-regulator lookup failures when source is false.
+I'll pose what I hope is the obvious question - why are there two 
+masters on the same bus in this design?  And do you have full control of 
+the second master?
 
-Leave chip->vbus_reg untouched when regulator_get_exclusive() fails,
-return the error from get_vbus_regulator_handle() silently, and log an
-error in max_tcpci_set_vbus() only when sourcing is requested.
+Is that master following the arbitration rules mentioned in the SMBUS 
+spec (https://www.smbus.org/specs/smbus20.pdf section 4.3.2)?
 
-Fixes: 0c8935642cb0 ("usb: typec: tcpm/tcpci_maxim: deprecate WAR for setting charger mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
- drivers/usb/typec/tcpm/tcpci_maxim_core.c | 26 ++++++++++++++++----------
- 1 file changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/usb/typec/tcpm/tcpci_maxim_core.c b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
-index 2e6a8906fb32..736d01694745 100644
---- a/drivers/usb/typec/tcpm/tcpci_maxim_core.c
-+++ b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
-@@ -208,15 +208,16 @@ static void process_rx(struct max_tcpci_chip *chip, u16 status)
- 
- static int get_vbus_regulator_handle(struct max_tcpci_chip *chip)
- {
--	if (IS_ERR_OR_NULL(chip->vbus_reg)) {
--		chip->vbus_reg = regulator_get_exclusive(chip->dev, "vbus");
--		if (IS_ERR_OR_NULL(chip->vbus_reg)) {
--			dev_err(chip->dev,
--				"Failed to get vbus regulator handle\n");
--			return -ENODEV;
--		}
--	}
-+	struct regulator *reg;
-+
-+	if (chip->vbus_reg)
-+		return 0;
- 
-+	reg = regulator_get_exclusive(chip->dev, "vbus");
-+	if (IS_ERR(reg))
-+		return PTR_ERR(reg);
-+
-+	chip->vbus_reg = reg;
- 	return 0;
- }
- 
-@@ -224,7 +225,7 @@ static void max_tcpci_put_vbus_regulator(void *data)
- {
- 	struct max_tcpci_chip *chip = data;
- 
--	if (!IS_ERR_OR_NULL(chip->vbus_reg))
-+	if (chip->vbus_reg)
- 		regulator_put(chip->vbus_reg);
- }
- 
-@@ -244,7 +245,12 @@ static int max_tcpci_set_vbus(struct tcpci *tcpci, struct tcpci_data *tdata, boo
- 		 * Regulator is not necessary for sink only applications. Return
- 		 * success in cases where sink mode is being modified.
- 		 */
--		return source ? ret : 1;
-+		if (!source)
-+			return 1;
-+
-+		dev_err(chip->dev, "Failed to get vbus regulator: %pe\n",
-+			ERR_PTR(ret));
-+		return ret;
- 	}
- 
- 	if (source) {
-
--- 
-2.56.1.839.g22a8290db9-goog
+> There is no Fixes: tag, as the driver never had a recovery path for
+> this condition.
+> 
+> It would be great if someone at AMD could confirm that bit 7 is a
+> full controller reset on KERNCZ FCH and whether it affects any other
+> SMBus/ASF state.
+> ---
+>   drivers/i2c/busses/i2c-piix4.c | 47 ++++++++++++++++++++++++++++++++++++++++++
+>   1 file changed, 47 insertions(+)
+> 
+> diff --git a/drivers/i2c/busses/i2c-piix4.c b/drivers/i2c/busses/i2c-piix4.c
+> index 7b6a4e201be4..f32f5ba8df22 100644
+> --- a/drivers/i2c/busses/i2c-piix4.c
+> +++ b/drivers/i2c/busses/i2c-piix4.c
+> @@ -34,6 +34,7 @@
+>   #include <linux/dmi.h>
+>   #include <linux/acpi.h>
+>   #include <linux/io.h>
+> +#include <linux/iopoll.h>
+>   #include <linux/platform_data/x86/amd-fch.h>
+>   
+>   #include "i2c-piix4.h"
+> @@ -153,6 +154,7 @@ struct i2c_piix4_adapdata {
+>   	/* SB800 */
+>   	bool sb800_main;
+>   	bool notify_imc;
+> +	bool fch_reset;
+>   	u8 port;		/* Port number, shifted */
+>   	struct sb800_mmio_cfg mmio_cfg;
+>   };
+> @@ -769,6 +771,43 @@ int piix4_sb800_port_sel(u8 port, struct sb800_mmio_cfg *mmio_cfg)
+>   }
+>   EXPORT_SYMBOL_NS_GPL(piix4_sb800_port_sel, "PIIX4_SMBUS");
+>   
+> +/*
+> + * HOST_BUSY can get stuck on AMD FCH SMBus controllers, e.g. after a
+> + * collision with another bus master. Clearing the status register does
+> + * not recover from this, only a controller reset does.
+> + */
+> +static void piix4_fch_reset(struct i2c_adapter *adap,
+> +			    unsigned short piix4_smba)
+> +{
+> +	int ret;
+> +	u8 sts;
+> +
+> +	dev_warn_ratelimited(&adap->dev,
+> +			     "SMBus host stuck busy, resetting controller\n");
+> +
+> +	/*
+> +	 * Bit 7 resets the controller. This is only valid on the AMD FCH main
+> +	 * SMBus controller: the bit is reserved on PIIX4 and means DataEn on
+> +	 * the AMD ASF controller.
+> +	 */
+> +	outb_p(0x80, SMBHSTCNT);
+> +
+> +	/*
+> +	 * The reset does not generate bus traffic and is expected to complete
+> +	 * within microseconds, no value is documented. 10 ms is a generous
+> +	 * upper bound that keeps the time the SMBus semaphore is held short.
+> +	 */
+> +	ret = read_poll_timeout(inb_p, sts, !(sts & 0x01),
+> +				100, 10 * USEC_PER_MSEC, false, SMBHSTSTS);
+> +	outb_p(0, SMBHSTCNT);
+> +	outb_p(inb_p(SMBHSTSTS), SMBHSTSTS);
+> +
+> +	if (ret)
+> +		dev_err_ratelimited(&adap->dev,
+> +				    "SMBus controller reset failed (%02x)\n",
+> +				    inb_p(SMBHSTSTS));
+> +}
+> +
+>   /*
+>    * Handles access to multiple SMBus ports on the SB800.
+>    * The port is selected by bits 2:1 of the smb_en register (0x2c).
+> @@ -850,6 +889,11 @@ static s32 piix4_access_sb800(struct i2c_adapter *adap, u16 addr,
+>   	retval = piix4_access(adap, addr, flags, read_write,
+>   			      command, size, data);
+>   
+> +	/* Recover while we still own the semaphore and the port is selected */
+> +	if (retval && adapdata->fch_reset &&
+> +	    (inb_p(SMBHSTSTS) & 0x01))
+> +		piix4_fch_reset(adap, piix4_smba);
+> +
+>   	piix4_sb800_port_sel(prev_port, &adapdata->mmio_cfg);
+>   
+>   	/* Release the semaphore */
+> @@ -942,6 +986,9 @@ static int piix4_add_adapter(struct pci_dev *dev, unsigned short smba,
+>   	adapdata->sb800_main = sb800_main;
+>   	adapdata->port = port << piix4_port_shift_sb800;
+>   	adapdata->notify_imc = notify_imc;
+> +	adapdata->fch_reset = sb800_main &&
+> +			      dev->vendor == PCI_VENDOR_ID_AMD &&
+> +			      dev->device == PCI_DEVICE_ID_AMD_KERNCZ_SMBUS;
+>   
+>   	/* set up the sysfs linkage to our parent device */
+>   	adap->dev.parent = &dev->dev;
+> 
+> ---
+> base-commit: 04e9bf1648f846976b543e91c1838a712433772a
+> change-id: 20261130-piix4-fch-reset-6bc408e51c2a
+> 
+> Best regards,
+> --
+> Yannick Voßen <Y.Vossen@beckhoff.com>
 
