@@ -1,163 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054126;
-	b=XyktZhbe0JB0aDJOEx95/i1oAR+nSFUCZY+EVA3Uy4iWszuv+mRj4y/gdp4sRldTr7y4
-	 HvcNUxkXB2Ut+Ao8LBK1i21ykW+ncHCq+5cFj71Vqk29P8yUM7L79HiNyurk7Nd7rwvJg
-	 4JbijCXYAeZ7X5HdxymXi5psoxXTf92TU34wrcfWaY8xO00KhmSASLNBy3iu2jgKK7sjf
-	 EHldgpp+RZ/V4dgPNc7l9B1GStwq7c0C5PIAnsEVAo0CwlHWMR+fAlqhKGgoj+wPuJtlZ
-	 PPILGJcrRu6yIp61QS2aHBdRZmBPkTXKIv6eOX+3dL5dY/ZeHZsy2R2fO/KIKlswxXQ==
+	t=1796054138;
+	b=Zv+P7kSPJLvfw19dGijVRCmlBFQJrXlO5yZB4bqnDFT1eTy+GJukrhLGuvvyRjChIRj4
+	 U/cJJDYQk7yw5oLmVa0QHqjQKHuXCta5OKNB7Tu3HVoErqHprjlihwgcg1dLStUE0RrSl
+	 Z4F48yTj/qNM0ZnwAsM8skYqtiAy+Zgyvrl2CarPFkHJHVgR9r4k4mGdhzyh6JJVC0e4o
+	 ncu5mamtsiC4T0RpFP6VWYZeSU9mRugsXFzbs9LhPrjza+Xtx7HibgFnhkWLLeRrmgZ6z
+	 9/DyUsYPEjv1i7KZVkiqqdvCrV4sz46KbFQrOAnDPymGFxTjf/chxvLs9BxVdSdbNag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054126;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
-	b=ZYyQvbwLDBYmT4/doXyBwwZjzxxvyvF4N18gpfu9NXTRBmB40aKRDXuphToN8d3CLgdC
-	 ffEgXhH3hknNAjlkXnCva+pt4x8p1N/zzmh7SGH7r/90z6Lqs6u4YPdUvHNiT8is64WxN
-	 qfyHHAxq73ljfeZZw6LCuchWFSZynfMWw6+cD99vsx/ipC9hZgHaF31Z3rcRmjoYu1wke
-	 h8Vp87+CBQaK2uC5KFCrZT+7/Ezl3nAimlK2kCe7apz61g9xNUgB0XNUEum3HvAEsna6U
-	 U7uqJ7P/OT6IcjY+QiUuSeUJvhvUhHPZFJCYnmpR/6g+qPq/o9U82VJZx9O1VwlIvrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054138;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=v94VAuox5D8/MbXGkpQXEslkeh8HDEGn8XE/wKDB5ec=;
+	b=BIj/Rt8q6Fi2w79zKL+GmeJ5BGLVXgkfbMwT+j7pU0+D7kwK910C53+wMxbnPBvALSgU
+	 gl58TT6WBmgljALXJpH7m9NWeoY2NKb2Nyd1sjcy1snXzPs20cNTiDjK4SeQl/fJEBDNC
+	 keb6a3GDbuek+nxEGnAIutywhZvtyAYwA5ZhzFrFLptKHS5O6OPhgsVPaBI2MNiTFzY7x
+	 +wQjnCpM3sS7fF6japQCWDYWXB0gkILpPjFp15tuWHzq1b7523l1tmDgMkDKuALdX+AO+
+	 X4HiApYHWe7siJ/Fl68xJpG0ms4+/8fdhrNGl1gmr8Tc589/tfZtLWzWie7X40LR0Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Af1GyG/v";
-	arc=none smtp.remote-ip=209.85.161.54
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9HzELRe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9764D606A31C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 15:55:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9764D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 93DDD606A327;
+	Mon, 30 Nov 2026 15:55:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Af1GyG/v
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-71ad047710aso6668270eaf.3
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 07:55:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796054124; x=1796658924; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
-        b=Af1GyG/v1xn/UaIaGPx7yxAiVymkEMryb2quf/bO0AddcsUizyJJ5vTSwfE7PdbTMW
-         DJu4u53lQUrax32RkXkneRLosNlVrcz3d/Aw0CmEVmj2OAV8XHt2Xm8ozXiX2Ao6f+0p
-         fndCIAz0on9ji6SP4GEoZ+nixYXT6+VjUrqFEW8gbSYH2UQtZQMUvMVjt9eDai9XGsYm
-         Y2yV0KtXIsdxDih+mpmNiju2ExACscs3RmBG6I9t4Tz2EjP7BXaU/whyRYCSYSwKG2M8
-         7COq7EFekNMv4Eov1vsR0j0Dz2wqNW/NrXLFVsC+oYH7TiNKQJosr8GeU0c0fPzvbLXu
-         TqAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054124; x=1796658924;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=RFtCN3hBbgYmHbKXPMbh4xn9UudSR2VF5rq3RIzp7Y4=;
-        b=ulhda0V+kXmL5fvhHs5OAdwOIoke+5OEkEaH8wW+dhVILpz4xaOmNWBYy6AOR0dqyK
-         K1nHgxvXFM5V+s2vzIxUG3vjNTpavAJZFGkfVfjMKxesqfs3jYkLeRcTKWZ1iJc2NUTu
-         Awrjchwp7erfhUyAoGXH4cl+srffyehE1PL2/on9XIp4lBB64mJeQwNR7zoeJz1rJBEd
-         JD1q2arAQWwnYslowUMQjTRtY9flp1gBbpPj1bQjYvOngYkmlLZpms7oEFNnLDe0e1Fd
-         e2lmn0W8/tCFUH2Wop1KFx/9zbHacSAfHTq38xUjIS+rdKkECxelky3uwiC/xtNX7a0G
-         OY9g==
-X-Forwarded-Encrypted: i=1; AL+hErGYh63t5XjjaQazj030jo1OHlAErU6U+9CPhDtVpf3ALE6dD8cVFvozFDARXUI3OcvBw72urZs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Ydyvy/2ic/+WzdD3HgrC3TTRxYSeI6SfcS/UT5RGfCpZfEAJD
-	g8tj8c+h1zrDPlkXrCz5v08pdfFlHnftMUk+G7VJfScc5RcJZpraGCX8
-X-Gm-Gg: AZFdTZdhCesFhVSvUAeupGE+1fOz72Y2cdpLfUnvsEJySw73YjM5+VhDjLmfldPqcJi
-	AQ7Lej3ELdbfQr49NnsxMplS4mislmbEhkt7z4pnBt11X+p4WYLp9l0br05oIwxrJePGEftZhfJ
-	WlA9m0mH66FP6CJFNrzrq9Ftwjvu34w/T/Wpe91/cUVlKfoUO42WPv4hWNXtTkgHlzAoYm5bOrG
-	kl/5e4KyLrl8Rvrrd6lLJambMyG3UhA2kzpqJxk6rXpp1Qih1Ph+aOE22D3CxoDso8a/lm1coSI
-	VLILijEkNe3EaOH3lDA5483SF9C6ZlfVDBluBc1o6v8bB7EwaP4aIVmigaOlkXGWzp1PVbTCQdi
-	0eQ7lvUd4OPrYxViJK7aFirgVHKEd2qdvEI79zfKQNJtmvqa8QgtGj2Cb7YNFLyh7UxOuKnd8b7
-	QNiFWWeN1n+bUqPhsx7hEqMPIyEk0EeDdifYyVKreegihmSinfCM5N/UOV6ksEDZ/DIdg0udyQv
-	NGjVBMz7ATwQ34ERFStI4Py4FDF5eZiBHUWMvMzPI2MA6zRtfS/VI1qwVOqXDOGDy8w6v4Yg1BZ
-	hHdMn0kuNYNYFC8WpXzwggISwzyEFyISDPImc6vJeNUzfDUdkSHx4O1i7fHd
-X-Received: by 2002:a05:6820:441a:b0:6da:9dae:a2a with SMTP id 006d021491bc7-71b39571fdbmr26894275eaf.55.1796054124419;
-        Mon, 30 Nov 2026 07:55:24 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:44::])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380c6815sm22645860eaf.12.2026.11.30.07.55.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 07:55:24 -0800 (PST)
-Date: Mon, 30 Nov 2026 07:55:23 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-Message-ID: <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
-Mail-Followup-To: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
-	Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>, 
-	Manfred Spraul <manfred@colorfullife.com>, Davidlohr Bueso <dave@stgolabs.net>, 
-	Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
-	Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9HzELRe
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 742091F000C1;
+	Mon, 30 Nov 2026 15:55:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796054138;
+	bh=v94VAuox5D8/MbXGkpQXEslkeh8HDEGn8XE/wKDB5ec=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=J9HzELRe7f8kfby8iPqYzoXcfbiUGi8owzc4UeqMs2eM/8bmuTwCyzAam56RutMGh
+	 3Shhc5EhftCIDf0woF6kP6DjX0MMHwjUN9JQLZ4zhNfEzx0M9DOK8lo6MwnOe+mUqm
+	 L2/xEtbYSwDGDE9vEDjEL/mVYuyF8w5vOuezRZ3ZHuLAKgwKtZQ9RNbxVy8r98ip/J
+	 rIdYhc5bRUb2WfJ9Q/q/70IQ7dt+2IjWhwKDIolikZDXvHCIDKEvTsGjY5LpsXtGf6
+	 qntIgUq8cuSCAYOBhpYxsisvmqVkaRPv/hxhxjzKqZs/2ynLtksim543IYlZXJ64Gp
+	 YYlWqqGnKXMzg==
+Date: Mon, 30 Nov 2026 16:55:35 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: keguang.zhang@gmail.com
+Cc: Binbin Zhou <zhoubinbin@loongson.cn>, linux-pwm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4 1/3] pwm: loongson: Fix low pulse buffer register
+ handling
+Message-ID: <aw2YT9sewe4HBDhR@monoceros>
+References: <20260920-pwm-loongson-fix-v4-0-41b36b3c6497@gmail.com>
+ <20260920-pwm-loongson-fix-v4-1-41b36b3c6497@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -167,164 +58,116 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ueyivfbkv22bk7vb"
 Content-Disposition: inline
-In-Reply-To: <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+In-Reply-To: <20260920-pwm-loongson-fix-v4-1-41b36b3c6497@gmail.com>
 
-On Sun, Nov 29, 2026 at 11:06:56AM +0100, David Hildenbrand (Arm) wrote:
-> kmalloc_nolock() must not wait for locks, including seqlocks.
-> get_from_any_partial() therefore skips read_mems_allowed_begin() if
-> spinning is not allowed.
-> 
-> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
-> mempolicy_slab_node() calls interleave_nodes() or
-> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
-> since commit 274519ed414b ("mm/mempolicy: protect task interleave
-> functions with tsk->mems_allowed_seq"). The same applies to
-> apply_strict_numa_policy() with slab_strict_numa.
-> 
-> Consequently, a BPF program that allocates using kmalloc_nolock() within
-> the write section of that seqcount, for example in
-> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
-> the seqcount can then even sleep in atomic context.
-> 
-> Let's fix it by passing whether spinning is allowed to
-> mempolicy_slab_node(), simply using the local node for interleave
-> policies if disallowed.
-> 
-> While not perfect, it shouldn't matter in practice, is in line with
-> !in_task() handling, and slab interleaving is best-effort either way,
-> unless slab_strict_numa is set.
 
-In general this one looks good to me but I just want to note that below,
-we turn the strict slab_strict_numa into a best-effort case when
-spinning is not allowed. Maybe something that is worth documenting?
+--ueyivfbkv22bk7vb
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v4 1/3] pwm: loongson: Fix low pulse buffer register
+ handling
+MIME-Version: 1.0
 
-Otherwise, LGTM:
-Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
+Hello,
 
-> This has low urgency, as it requires a BPF program to allocate with
-> kmalloc_nolock() while the task's mems_allowed are being updated.
-> 
-> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+On Sun, Sep 20, 2026 at 08:02:06PM +0800, Keguang Zhang via B4 Relay wrote:
+> From: Keguang Zhang <keguang.zhang@gmail.com>
+>=20
+> The Loongson PWM register at offset 0x4 is documented as the Low
+> Pulse Buffer Register, which stores the low pulse width rather than
+> the duty cycle.
+>=20
+> However, this register was incorrectly defined and treated as a
+> duty-cycle register. As a result, the duty cycle and low pulse cycle
+> are swapped in the generated PWM waveform.
+>=20
+> Program the low pulse (period - duty) into the register and
+> adjust pwm_loongson_get_state() accordingly when reconstructing the
+> duty cycle.
+>=20
+> Fixes: 2b62c89448dd ("pwm: Add Loongson PWM controller support")
 > Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Signed-off-by: Keguang Zhang <keguang.zhang@gmail.com>
 > ---
->  include/linux/mempolicy.h |  2 +-
->  mm/mempolicy.c            |  8 +++++++-
->  mm/slub.c                 | 15 +++++++++------
->  3 files changed, 17 insertions(+), 8 deletions(-)
-> 
-> diff --git a/include/linux/mempolicy.h b/include/linux/mempolicy.h
-> index 828e7de6dee73..93ad83fe25a81 100644
-> --- a/include/linux/mempolicy.h
-> +++ b/include/linux/mempolicy.h
-> @@ -147,7 +147,7 @@ extern int huge_node(struct vm_area_struct *vma,
->  extern bool init_nodemask_of_mempolicy(nodemask_t *mask);
->  extern bool mempolicy_in_oom_domain(struct task_struct *tsk,
->  				const nodemask_t *mask);
-> -extern unsigned int mempolicy_slab_node(void);
-> +extern unsigned int mempolicy_slab_node(bool allow_spin);
->  
->  extern enum zone_type policy_zone;
->  
-> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index 746fd0a137515..c93a278d840b3 100644
-> --- a/mm/mempolicy.c
-> +++ b/mm/mempolicy.c
-> @@ -2236,7 +2236,7 @@ static unsigned int interleave_nodes(struct mempolicy *policy)
->   * Depending on the memory policy provide a node from which to allocate the
->   * next slab entry.
->   */
-> -unsigned int mempolicy_slab_node(void)
-> +unsigned int mempolicy_slab_node(bool allow_spin)
+>  drivers/pwm/pwm-loongson.c | 29 +++++++++++++++++------------
+>  1 file changed, 17 insertions(+), 12 deletions(-)
+>=20
+> diff --git a/drivers/pwm/pwm-loongson.c b/drivers/pwm/pwm-loongson.c
+> index 98c809bde2b3..7af5d4ce1060 100644
+> --- a/drivers/pwm/pwm-loongson.c
+> +++ b/drivers/pwm/pwm-loongson.c
+> @@ -33,7 +33,7 @@
+>  #include <linux/units.h>
+> =20
+>  /* Loongson PWM registers */
+> -#define LOONGSON_PWM_REG_DUTY		0x4 /* Low Pulse Buffer Register */
+> +#define LOONGSON_PWM_REG_LOW		0x4 /* Low Pulse Buffer Register */
+>  #define LOONGSON_PWM_REG_PERIOD		0x8 /* Pulse Period Buffer Register */
+>  #define LOONGSON_PWM_REG_CTRL		0xc /* Control Register */
+> =20
+> @@ -120,20 +120,20 @@ static int pwm_loongson_enable(struct pwm_chip *chi=
+p, struct pwm_device *pwm)
+>  static int pwm_loongson_config(struct pwm_chip *chip, struct pwm_device =
+*pwm,
+>  			       u64 duty_ns, u64 period_ns)
 >  {
->  	struct mempolicy *policy;
->  	int node = numa_mem_id();
-> @@ -2253,9 +2253,15 @@ unsigned int mempolicy_slab_node(void)
->  		return first_node(policy->nodes);
->  
->  	case MPOL_INTERLEAVE:
-> +		/* We'd have to spin on tsk->mems_allowed_seq. */
-> +		if (!allow_spin)
-> +			return node;
->  		return interleave_nodes(policy);
->  
->  	case MPOL_WEIGHTED_INTERLEAVE:
-> +		/* We'd have to spin on tsk->mems_allowed_seq. */
-> +		if (!allow_spin)
-> +			return node;
->  		return weighted_interleave_nodes(policy);
->  
->  	case MPOL_BIND:
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 5c33d12470601..f970f1e5a9e6a 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -4027,7 +4027,8 @@ static void *get_from_any_partial(struct kmem_cache *s, gfp_t gfp_flags,
->  		if (allow_spin)
->  			cpuset_mems_cookie = read_mems_allowed_begin();
->  
-> -		zonelist = node_zonelist(mempolicy_slab_node(), gfp_flags);
-> +		zonelist = node_zonelist(mempolicy_slab_node(allow_spin),
-> +					 gfp_flags);
->  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
->  			struct kmem_cache_node *n;
->  
-> @@ -4640,12 +4641,14 @@ static void *___slab_alloc(struct kmem_cache *s, gfp_t gfpflags, int node,
->  	return object;
->  }
->  
-> -static __always_inline int apply_strict_numa_policy(int node)
-> +static __always_inline int apply_strict_numa_policy(int node,
-> +		unsigned int alloc_flags)
->  {
->  #ifdef CONFIG_NUMA
->  	if (static_branch_unlikely(&strict_numa) &&
->  			node == NUMA_NO_NODE) {
->  
-> +		const bool allow_spin = alloc_flags_allow_spinning(alloc_flags);
->  		struct mempolicy *mpol = current->mempolicy;
->  
->  		if (mpol) {
-> @@ -4658,7 +4661,7 @@ static __always_inline int apply_strict_numa_policy(int node)
->  			 */
->  			if (mpol->mode != MPOL_BIND ||
->  					!node_isset(numa_mem_id(), mpol->nodes))
-> -				node = mempolicy_slab_node();
-> +				node = mempolicy_slab_node(allow_spin);
->  		}
->  	}
->  #endif
-> @@ -5016,7 +5019,7 @@ static __fastpath_inline void *slab_alloc_node(struct kmem_cache *s,
->  	if (unlikely(object))
->  		goto out;
->  
-> -	node = apply_strict_numa_policy(node);
-> +	node = apply_strict_numa_policy(node, ac->alloc_flags);
->  
->  	object = alloc_from_pcs(s, gfpflags, ac->alloc_flags, node);
->  
-> @@ -5577,7 +5580,7 @@ static void *__kmalloc_nolock_noprof(DECL_TOKEN_PARAMS(size, token), gfp_t gfp_f
->  	if (!can_spin_trylock())
->  		return NULL;
->  
-> -	node = apply_strict_numa_policy(node);
-> +	node = apply_strict_numa_policy(node, ac->alloc_flags);
->  
->  retry:
->  	if (unlikely(size > KMALLOC_MAX_CACHE_SIZE))
-> @@ -7481,7 +7484,7 @@ __refill_objects_any(struct kmem_cache *s, void **p, gfp_t gfp, unsigned int min
->  
->  	do {
->  		cpuset_mems_cookie = read_mems_allowed_begin();
-> -		zonelist = node_zonelist(mempolicy_slab_node(), gfp);
-> +		zonelist = node_zonelist(mempolicy_slab_node(/* allow_spin */ true), gfp);
->  		for_each_zone_zonelist(zone, z, zonelist, highest_zoneidx) {
->  			struct kmem_cache_node *n;
->  			unsigned int r;
-> 
-> -- 
-> 2.56.1
-> 
+> -	u64 duty, period;
+> +	u64 low, duty, period;
+>  	struct pwm_loongson_ddata *ddata =3D to_pwm_loongson_ddata(chip);
+> =20
+> -	/* duty =3D duty_ns * ddata->clk_rate / NSEC_PER_SEC */
+> -	duty =3D mul_u64_u64_div_u64(duty_ns, ddata->clk_rate, NSEC_PER_SEC);
+> -	if (duty > U32_MAX)
+> -		duty =3D U32_MAX;
+> -
+>  	/* period =3D period_ns * ddata->clk_rate / NSEC_PER_SEC */
+>  	period =3D mul_u64_u64_div_u64(period_ns, ddata->clk_rate, NSEC_PER_SEC=
+);
+>  	if (period > U32_MAX)
+>  		period =3D U32_MAX;
+> =20
+> -	pwm_loongson_writel(ddata, duty, LOONGSON_PWM_REG_DUTY);
+> +	/* duty =3D duty_ns * ddata->clk_rate / NSEC_PER_SEC */
+> +	duty =3D mul_u64_u64_div_u64_roundup(duty_ns, ddata->clk_rate, NSEC_PER=
+_SEC);
+> +	duty =3D min(duty, period);
+> +	low =3D period - duty;
+
+That semantic of the register at offset 4 made me wonder if the hardware
+emits an inverted signal by default. Looking at the reference manual
+linked at the top of the header describes the INVERT bit of the control
+register as:
+
+	1: .. period starts at high level
+	0: .. period starts at low level
+
+So for a pwm_state with polarity =3D=3D PWM_POLARITY_NORMAL the bit must
+be set. That's wrong in pwm_loongson_set_polarity() and probably
+deserves to be fixed in the same commit. Also the reference manual isn't
+very explicit, but if the low_buffer register (named
+LOONGSON_PWM_REG_LOW here now) describes the low pulse length for both
+settings of the INVERT bit, the fix must look different.
+
+Best regards
+Uwe
+
+--ueyivfbkv22bk7vb
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNnHUACgkQj4D7WH0S
+/k7I2Af+POLzPDRGN1wtV4f4ZgCw5Jrs1KM3eHbLUJ+IiNkN000XMJxYNnn2AneD
+dMvS+C12vE1J3Oq0dYXLyFYIz9btxBY5Ook/Vtxc79m18QxHD7OLEXEJCyW4GEDY
+pQQHb+atoqae/AxB43kcCkr+RykT0i0RsFIWMbEHIRtZcVg9rUFOL0E0beavlHlt
+gPw3kQjw1t1YhBYN8zYcyKeXPOb1AhjryZ3sWJEYfuXm1st3PxaOGy7vL+AOZIRW
+ti37TaNh5NBiLKLNcYcN2+I6iPEBqvC6VSJhP8QsSp5OxH6lWGmbEKssCWlJcXFU
+6IXHNxdOlOXc9wuo3LYD/xCeWMke1w==
+=3eEd
+-----END PGP SIGNATURE-----
+
+--ueyivfbkv22bk7vb--
