@@ -1,88 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796081766;
-	b=yBvKHYGBIKUA8lqG29pLlUenuRkIyEODA5fGvYuSzoOVhO87K8EX2UQ2QXvTJ9PeoC1g
-	 jFRicuctxVJ4Ong9T4KtDCcUrRKj5Nv3ZcxXs28HbG5fbYSPJjGW0t2ndcf1Y6+qMIhyy
-	 lEaum9wkvSGTtuPcGFknB/kYRi3eXHf+5c7Q9bydjBzjD7uslJrBzh60O3Dyf5AHulpN/
-	 +tMRlzAmSWBrY5o8AgBcmiKdkZT0zzZ1K8Xqq92FSezniA/qqbTSNy4+caGbj6mSfZd3C
-	 QGNFTQNU3XPLmmbscNi0SiLO0Q2KThw/gMc8M3CPOegYGVSH4Leb9A/uKdYzZgJChjg==
+	t=1796082520;
+	b=wJX2FoAFS/2wfrDqLcqYk1wrQMoCoVTXnQmhpwZKoBJV4napz04Vj+XhI4ub+H+1SEFg
+	 VRu740Oy/05vlGAbBbQJT0VeDJLtDiJuOcAjSZSrx6DP8DknQQI0t2928GYpnipNWRAAf
+	 eSyCiV2Cm1uUnh30zwNbyWrLk2eVA+0oSLwSbEaNjOukgw2raX8aKgx4v+PcVUveY3t0v
+	 DW0IDW5484oQGU1dAJNDTdiO/qJlbzCz3erUBEcu6LHamUZymFSoazoYeL3DgJobCrctJ
+	 ZJCU9MEg/O/SOuxLumbW6qwGI8rvlU6N4WJvEPRR1UoDDoDdCt3CAWSGjWCCJLLLCzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796081766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796082520;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0jgTPHsBMG80Ot90lisaFeCuXpOIQ09GOkrvE6vGvD0=;
-	b=pQ9g+mXT6MpDhd64K7PAouNZByJ/kuKZHW5FY2715Wml8+dLefF1BtRPRokj2pdQgd4x
-	 GQZH6J0vrjA+vhnIx4YLTfMD5XAFppoh10gSqCM57JdfjT14zTbQK1ddzsk8PYv253ipS
-	 KXXMOW2zK7Kc+YFDGvF76NLoJUDAgXatoNnHW3pp8GTkbuOLjtIjUkYlpB6dKH3/tJ3vM
-	 D5aZaouGPX58GB3Nh7VdWi90w38l6cOg5WdlwQVfwFrWoZzYPyTNZvjNXZw+qJC9MX8Su
-	 prbiu73KvKqSk2zhtMq+CUtd56qji63AI/y+vzD8WjoIFsFTkuo1dEF+1AFGhFH4wUg==
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zVie4D0w76bbb1b4CHqChsyktDrfHRFFYw2wn7suH8Y=;
+	b=UTcWtUqyNQCG8682iX1jeGELAxYieZekTn/Cb6bJAHUp3mK+I7LHrTuZw91lEErknI9n
+	 zLCx2ypEqoHUtV6UMAJ0ZDCE5F4LSO5DeOsdB0/ykMfabBtqINDOTi2OZQNdy/G1zCggx
+	 mTllEcOonhAymIf3I9Vgv5AZQYPNEw7AwveBomyuNvpdGTHANQcoo2rGZhPPDJKvM0Crf
+	 ggVf+AQusNaJJMVJ7y0xwC7rFl4zARNK8al6YpdIr6r8zaHQceioOliwQVTiTEqEwf+Zo
+	 X3h8/zgFZXg+PDz6qQHLz7eL+XyIJ2qX7o13hi4/8TzEa8xe4Je7ZoVTSfndqbG/tyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DzNeSJzY;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=XiqGzZI7;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DCA5606A325
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 23:36:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DCA5606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AD54606A31A
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 23:48:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AD54606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DzNeSJzY
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-92130d3ee15so99080106d6.3
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 15:36:06 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=XiqGzZI7
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5127c7abd5so1705554666b.3
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 15:48:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796081765; x=1796686565; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0jgTPHsBMG80Ot90lisaFeCuXpOIQ09GOkrvE6vGvD0=;
-        b=DzNeSJzYxdy5pJBrlWdnqkaYeueFT8FrhYTSHZPEb77xz3Jdq0w537YhZRwPKYs4U7
-         1KAD5mMgYtikSMLuxjPaHsWBBM+x0HagTHZ4RqQG+JXeikcXjFH7ha2OIP9taz18iy26
-         pWlu3WfLDD+ZWIpLka7qeDYjX0kFZp1P/QUJ9k7/1SedVXa3KO7TTnRHXo6b2cxTpuuN
-         aQyUhVtyu5PorHsWSOdHT4s+0PzwiI+yeJak1Qp4PdQjR7p04V52Oe/jAhKr9jqNod6A
-         q/ed9QzAWdKa7CeyNcCzWz+aaodO/vOxSWA+AmGFq7LEU9fAclzqwhnXmGv4zdxEfaMW
-         qzdw==
+        d=chromium.org; s=google; t=1796082518; x=1796687318; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zVie4D0w76bbb1b4CHqChsyktDrfHRFFYw2wn7suH8Y=;
+        b=XiqGzZI7EfBEwS+lb4x3ODIiZV+HxH54qY+U9PHVGCKyBvfeUymnrvlt6EA1H83hl8
+         CifsFu0gHEkEVjKPHqzTAUFEasuiR95WhNvz9u2xIRJaIiw+Iw1LZVaeBCrkb+XUIMCy
+         YmiEVmkfVbC8IRc4yxThmFxKZAhQdKKLOx22w=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796081765; x=1796686565;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0jgTPHsBMG80Ot90lisaFeCuXpOIQ09GOkrvE6vGvD0=;
-        b=wbfNq3LGtP9P9RSCXZtzBtMSwqrmgYakkOFUxlgdiEbOCau7UklfapfkdFNTaa4pyu
-         WDMiLmjNzLl3JfOtoDaevJdXwcVh/+O3G6KW/f9wqy643+u08txox/O9MxLiMASaaxPo
-         JfgpdgkafgWUogmkayow/ZSgsPlKv8aJXGVqJPR/7MVUdd9aSbjcJSNkZdCZb0lI2Syq
-         YCmNhaL5WjfFFE/VHS2pBbQKZlhNPrIzLUFiwT+/2qVNentzuoGtj3wmJ1uvDt6TJlPo
-         MapPJs4uSKIAC0QdjG/4xNqQCMIWU+kLpkokGfZrGVcbidkVTgBYOPEffs2xplHCzh4e
-         CEhQ==
-X-Forwarded-Encrypted: i=1; AL+hErHX038NoF9jfgzA+4wsV+VwksDog9ZztH8/6f3OqKspbVdELELxY5xtiDhuywWSw1ylkZfIYZM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oA73GEg8blTrVGAxBTEBmpzsL1uQwFehmFepoKhrKmXy/ipi4
-	9UIfYe6ol5SL2XxbTmbdGTtc0HqeRb/6cKr5MzJavgTO9NHCb8vJBFt4
-X-Gm-Gg: AZFdTZdSy09lnP3ra2IjwgV2oiCCdIl/kCmJNE1QraRIWrWOAmFGV9h/FlJiJkF/pwN
-	d6efDIX9ftiUJSUekBqRHpBEJU+otQ/dWtg1jwn0muWmWdf0IJruwoJJIr6M3Qq2M5+PXTLbfdw
-	7llnHaQBZ5zyCzCMPZ5qkx/TbSkXf9nBeyOf1CpyUo7SJjMYUuFXF6nAPa9x5qPNyOK2/nThj2F
-	5lyRkwY0vA73lwM8b8dkfSnI6s9QHSoNFxEUrhApLFZGJS8jBq86cDfJnCr8MvulVTr4wEYQH9X
-	neA0ea0yjXcudo4x17k6KLKrrmYpw7jIP7l0W63HRbyNti5REYgoZJT2j10VhHbNM64vSQWloRt
-	L6i7LpsiOsYnk1+pg3UEqo7tWXKPsE2rZVaUr+bX0TS1eM8ABMrUovCshlGuDOV8t1CRF/wh7lF
-	j9BKw/+qnWQA+9Dl2LOLI7GFZphm2wcv5xJw1RrqYEcV/W2JL5hqxa8h+Qqvopk7m3qHlliklwV
-	JsxnMg1ywNX0s4CNiul5ljOze39/NtpB7UGwKuzlmnYKBk2QlbNBEAJ8BCxWsOk+/cUiy7UQmL1
-	2UcYiijtai836W7r5pdt9xpAo47JBwKmxhcIJldz0a44GavgGLtvGzd7
-X-Received: by 2002:a05:6214:29c8:b0:91e:a629:ff92 with SMTP id 6a1803df08f44-92134b6cf95mr652309006d6.42.1796081765378;
-        Mon, 30 Nov 2026 15:36:05 -0800 (PST)
-Received: from [10.67.48.245] ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d2322sm312852496d6.19.2026.11.30.15.36.02
+        d=1e100.net; s=20260707; t=1796082518; x=1796687318;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zVie4D0w76bbb1b4CHqChsyktDrfHRFFYw2wn7suH8Y=;
+        b=wTHpOWKLNDIbWEFFKpcnX6tXMYbOJhjqnw2+Y67G6veDIK+47ukyZH5IAZGblkmjli
+         F6Pgk/HQerVvm4cEwq2MVaSWvljnzrJ2YVnf7DOzYE6X7AA0IPMNe/USCc8P/HUnKRbX
+         JbmehwDzCSuDw+EBJvFnZc1kP6/VnN0A7+lVc6bySOJLmHzCvGJeRzDdhpvfVQQjKXGI
+         JnFvG3iYqlZFf4Sh5Wu3qtHMI2JgEB3hhUtxlTRz0E/0z1gCnIijEymfYEWLjEa/5adE
+         kUlBEgkpbJ6YeiBef7CJnzurGnJt64V/deAjDPWdSApocJzs+U3m1nLPB2iTqjgIXl6p
+         Jrbw==
+X-Forwarded-Encrypted: i=1; AL+hErERb3msUojfHFpcwtROaC0bihBzLhbWwNLuNRSrZmnB40BiXRTYxCTNsMjQ7HYPv0wZZCmUUwM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VwRhmbVhDkNNB49Au8f9D9tQ6Vci9B5JxF13MWXPavjTnZSFY
+	25N0d/fnfHfA8i3hQU03MvMarxW2YzCzbGFQqZ3Bd/RtViocfY0KLIZqYdNWOBFStkliEU7dtFP
+	aRky6FwtB
+X-Gm-Gg: AZFdTZcM5xvtP3W2Txpa2pM0I6jiyDRr+Q5y5+GZiUh5cuRenjMEglDybZVzSclHnhg
+	665huhMhvl5gPEoiTPu1e96vlKx2dkVRZRu4QfPQfuZxx1Ro/KYxj8hDK+/AINIZXcOIPe2apIW
+	viO/1qDbqkF8JinLbfSR7YBJg8/27yG2tfgeb6HiotLRF5du3hoonL/NaPw/aChpdmrtmBG5d8A
+	dT7H3svKIaeb/1BP2sbJw/k3lnZQz56E7CVfTNI/3qaUEAn2Ng2JLZlF6ipEJkzybsreIuR1B8G
+	RgjdzQKEcv5UBZYAwb0bKDesHDUkATGdtI57WIEH6TWOVaQ5J3SPWAaC3W4zxt69O4McxFSJS8M
+	ZafMaVRH8PrVd9Xt31TNDjrdHTk5BAVTPzCNKV6W7tFaeyn+Uou41cJfC0QSr+EM8bu2/w9AJLY
+	Xz3BEz7vtX3E0INqC3i8pVfeX7+goeSNqAXqoUNzzxoKxGuHbmIjoxJR+mKlivXW3jWp8PgDD/1
+	9WwuZdKen3tSHVZG8UAMjZIYEBKOaplgZDWBSSQ7zF3khDCS0jVK+kSF0UL0/aABI0NgocGphuj
+	JbXHAJng7Mq1WX1L0Hed6eDNgDFSWOgxOWX5yVjPEDSW2EPqQJAbbq8WpqggHs0oPaOs2TY6oRv
+	nhcZMKJVPYWvpKw==
+X-Received: by 2002:a17:907:9111:b0:c4d:31c5:cda with SMTP id a640c23a62f3a-c513a8140bdmr2077810766b.21.1796082518457;
+        Mon, 30 Nov 2026 15:48:38 -0800 (PST)
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com. [209.85.221.45])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b001172sm1216188666b.79.2026.11.30.15.48.36
+        for <stable@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 15:36:04 -0800 (PST)
-Message-ID: <eece20e4-18a2-4baf-8baf-97d63d27f24d@gmail.com>
-Date: Mon, 30 Nov 2026 15:36:01 -0800
+        Mon, 30 Nov 2026 15:48:37 -0800 (PST)
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-48e3b22e971so5725045f8f.0
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 15:48:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE2s+iFEFc+1r9g7j3ScIFih0QcMXLrgG7iWHSCexdwYBLRAYkNO0TREffVnRifU8ysYT7D2xE=@vger.kernel.org
+X-Received: by 2002:a5d:59c4:0:b0:4c7:d25a:640f with SMTP id
+ ffacd0b85a97d-4c7d269a71bmr6384023f8f.17.1796082516081; Mon, 30 Nov 2026
+ 15:48:36 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,45 +95,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.12 000/815] 6.12.120-rc2 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
- hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
- sr@sladewatkins.com
-References: <20261126105709.009001842@linuxfoundation.org>
-Content-Language: en-US, fr-FR
-From: Florian Fainelli <f.fainelli@gmail.com>
-In-Reply-To: <20261126105709.009001842@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261127183624.3341010-1-lee@kernel.org> <20261127183624.3341010-2-lee@kernel.org>
+In-Reply-To: <20261127183624.3341010-2-lee@kernel.org>
+From: Doug Anderson <dianders@chromium.org>
+Date: Mon, 30 Nov 2026 15:48:24 -0800
+X-Gmail-Original-Message-ID: <CAD=FV=VH3ZDiPkWDEgXcwJzFha_PFs6Od_Q1LyfvggiTBcSntg@mail.gmail.com>
+X-Gm-Features: Aa3M54oCnzsrm-Q4yvvqj-uQhkMn_ditEhm2qX5QpLn4MNyLpW0TGBK1nh7pxik
+Message-ID: <CAD=FV=VH3ZDiPkWDEgXcwJzFha_PFs6Od_Q1LyfvggiTBcSntg@mail.gmail.com>
+Subject: Re: [PATCH 1/8] regulator: core: Defer supply cleanup and unregister
+ event forwarding on error
+To: Lee Jones <lee@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Oleksij Rempel <o.rempel@pengutronix.de>, =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/26/26 02:58, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.12.120 release.
-> There are 815 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sat, 28 Nov 2026 10:55:59 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.120-rc2.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+Hi,
 
-On ARCH_BRCMSTB using 32-bit and 64-bit ARM kernels build tested on 
-BMIPS_GENERIC:
+On Fri, Nov 27, 2026 at 10:36=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
+>
+> When enabling rdev->supply fails in set_machine_constraints(), the error
+> path calls _regulator_put(rdev->supply) without holding
+> regulator_list_mutex and clears rdev->supply to NULL.  Neither
+> regulator_register() nor regulator_resolve_supply() holds
+> regulator_list_mutex here, and when called from
+> regulator_resolve_supply() under regulator_lock_dependent(), clearing
+> rdev->supply prevents regulator_unlock_dependent() from unlocking the
+> supply chain and skips unregister_regulator_event_forwarding().
+>
+> In addition, the wash error label in regulator_register() releases
+> rdev->supply and drops the device reference without calling
+> unregister_regulator_event_forwarding(), leaving a dangling notifier on
+> the supply chain after rdev is freed.
 
-Tested-by: Florian Fainelli <florian.fainelli@broadcom.com>
--- 
-Florian
+Are these two fixes somehow related to each other? As far as I can
+tell, these are two independent fixes and really shouldn't be in the
+same patch.
+
+My AI seems to agree. It suggests:
+
+> Splitting into two commits (first fixing wash: with Fixes: 433e294c3c5b, =
+then fixing set_machine_constraints() with Fixes: 05f224ca6693 and Fixes: 8=
+d38423d9dea) would let each fix target its relevant stable branches cleanly=
+ without introducing an intermediate regression.
+
+I'll also note that as of 05f224ca6693, the code looked pretty
+different. I guess that commit still contained a bug, but the fix will
+look different from the fix on ToT.
+
+
+FWIW, my AI also noted a nit:
+
+After removing the call in set_machine_constraints(), regulator_put()
+(:2696) is the sole remaining caller of _regulator_put() (:2665), so
+static void _regulator_put(struct regulator *regulator); at :118 is
+now unused. Fine to leave as-is to keep a stable fix minimal, or drop
+if doing a cleanup.
+
+
+-Doug
