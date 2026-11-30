@@ -1,97 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796078186;
-	b=U118Ve7TKCnki3/SJ6s0yfuC2BwLOTJoHTiTDJbz7Z/tDJLz4UGIlreeAy4/O9pDsSNz
-	 rn5oVJzQJRV96EvXwJ5QLuPGbN6K8T4r79Oql5HFKlXRtD1fUE6xyTMRhAq8AR6367y5f
-	 8bnheXutTLsJIv/meOSKWLfpPUNgW5Ojb15StovLSg3i24PTIZMFJHfkCBrWnUvcCxK+B
-	 7Do3mTMXxlGxzVu9lCEEDGSp7JPIruPK95g1+tYKhnEz+CMeWF0CnymH0YBU6MmPhSxg0
-	 0Xw6YVrWqKiiKeC7ctLtCwHFqtAUG13LgMc1EDn/uC7qG9YSv19USf/q/7tEVrFS0/w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078186;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=QPbGiPWAynF0gzydQQuS/cX3OST+5aVF1Fdv19mrNsw=;
-	b=QofhmN44aoyothcPiyqeTex8PSE6riJfI/jxCfDiOvrrbRnkAXJ4UodjFuv4Zi+go3ZJ
-	 MDcYSx8bJhmjuTFlzs13dlEedjxSNdjDNgyIblxiEPAIDk35CZnveHH++7kSxdV+o33kZ
-	 st/7uiuQRz/LoKQi3jHQJqIcwEyiApqWrbeBBxzdmvp2oDKN2mQRikTlkT+egKfM+mOBd
-	 nuX6LOeNZNdUrCPqTIn+2/yb+NYFytVLgKQIMI2M4q8iUxX7ugCrCjpAlIxW63CkZCf0N
-	 0MJx1MnZX5RUSZdvzarr9885TUnR0zwtzMM/CKWLe9SZYBHZkw+oj6i5El41OM6erNA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=j6qxKWCh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.20
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010020.outbound.protection.outlook.com [52.101.201.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796078365;
+	b=cYalcnul45hP3nWca6Uyy8P+wfcVXnwmukt4vdd/lSG82TLLLigLl9S3tVVb3DUwD2+b
+	 Kxw6LeYqInU4qMzjgy6pIMMlwQSXEMPTvzncKYwmAC53T+H8B9YOFD7IazVeUev1U2fnx
+	 XIsrqlHPYQv9EKWZG/mmGvFnlQ087QNZWjoa6hx2Phb6QbP4atp6Js/8KhtuahjLZtm0h
+	 2c+tIsEUcZ+lfMsYpRjuGoAtn7toI59dCbp8j14y0kmPUWc2V/wbeO4H0RNrckaj59jmR
+	 KQ1p7vqUpeCPozdfzO5WeWNei5cjEgQIITNvYy4EAEjMk2uy0LK2ugE9vB4aBd5/36A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796078365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
+	b=dKjX8gHh5TrHKltIPkcGlZD/DllhuqB96YYqO2pDSC24yWhW5ueOTU4OHuzvV0rX5H9y
+	 MtWGxKiCSqa3Q2M+aNik+NOZsjIVmSDYb2wg7C1wnLrJHy88pZPvmytoF2M6DyJ3m9bi1
+	 X3znJHQvRvRNZtohBT4K9ijqPC37SDQ/oJM4X2MbEX2FR6ZzhMoVVEehlfLuAlFvozoWQ
+	 RhaiX62x6aOfJdk5i5fqHwM6wbr6s1aiNB3cGWRajcRYvzP2wm/qifSMmgnzCJjotMbEq
+	 i/mTLQFRpxUJwYmF09OXm559wPOT8qoYUJco7E7rmti7BHaciNEz+o6c01/VBX3QMjQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=YoLHdAQA;
+	arc=none smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6343606A31A;
-	Mon, 30 Nov 2026 22:36:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6343606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F23E606A32A
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 22:39:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F23E606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=j6qxKWCh
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ry9AfVdYLP65dXLksnkRm/k8OvTOf/wyB7TDXmP+m0AYkCEPH8787PtvzCS9kEGIureiMJtqEeUXHwxkGEwevGErsrMJ7KyHgzBbnP5X8LBEd8NapL/e6c+o/7GkP+vNCrdl3W+MfJZFg6i7I3ycPKCgrzFLhU47/cbPnYbvmgPyo0yR/3ErnZg8dEpZ/iQWvCGhezMFusPszr7K7n/fFXdFQJIupmMlIgR0LzoR4+FDGCkGpdoFjFT77aohlG+wI6fkwG/zWUUwuAhN9eGc16d9h4fW9juPWf9Oat5/iIXbCIvs9d26/FmQDt7byBkR2dUsv/pTLmUaBfXaw/ZldA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=QPbGiPWAynF0gzydQQuS/cX3OST+5aVF1Fdv19mrNsw=;
- b=Bt50cgnzqFK6x0knAAufDIu/+/7SaMWFU0Oc0OJ+4Rj7pjVx990Ux9TnHOADYGktK3sruXkYr5TTOjjAleOF6LrvXlcoeLUMODK0YEHpy9HwTjMbbI9EmhSof3webU0HYCcwkVkL22FBTpPLngU+DJBk3CR3ZeuJcTmMGI2HJn1orZ/HfdD91nJWvJqTxe20PjEF8Zfdbb6jBK9e8xvxJiGhomFhW+5ENe+o3sGQ6gjn8KnCdUhk/1K5FtfSsmsL/Il5i2lyciXmsoC587nvpzAVSN1u4ZRUpPTtEo5wWFy6CM6475ZuP36HPvnnOOZBfzXigHkmwy0cQZFn1ryMZg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=QPbGiPWAynF0gzydQQuS/cX3OST+5aVF1Fdv19mrNsw=;
- b=j6qxKWChw7eJfqBv9omBAi38WPUg6x+i0kNldLLpu4921jw85K+tCIwrqGvVte+NwJOfpqFN8r1ILEg9okdwJArD0IuuU6zaAgHRjXuN+HqcR1gIGWk6Vv+qeqQ6vLX4IJ58HCc7tw+rz3sv0Xc2HIkh60CnDUlXOXzc99d/e3E=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from MN2PR12MB3485.namprd12.prod.outlook.com (2603:10b6:208:c9::22)
- by SN7PR12MB6960.namprd12.prod.outlook.com (2603:10b6:806:260::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 22:36:20 +0000
-Received: from MN2PR12MB3485.namprd12.prod.outlook.com
- ([fe80::7ac:5acc:f8b7:65c9]) by MN2PR12MB3485.namprd12.prod.outlook.com
- ([fe80::7ac:5acc:f8b7:65c9%7]) with mapi id 15.21.0639.012; Mon, 30 Nov 2026
- 22:36:20 +0000
-Message-ID: <c04e0e7a-7ba9-41d5-bb5d-9b75b47f13e4@amd.com>
-Date: Mon, 30 Nov 2026 14:36:17 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2 2/2] ionic: limit TSO segments to the minimum Tx
- ring size
-To: netdev-bot+sashiko@kernel.org
-Cc: brett.creeley@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, leitao@debian.org,
- eric.joyner@amd.com, abhijit.gangurde@amd.com, stable@vger.kernel.org,
- nikhil.rao@amd.com
-References: <20261117-b4-ionic-tso-max-segs-v2-2-f9792566c5d5@amd.com>
- <179528952688.3135.14288832479047375578@kernel.org>
-Content-Language: en-US
-From: "Rao, Nikhil" <nikhirao@amd.com>
-In-Reply-To: <179528952688.3135.14288832479047375578@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR05CA0001.namprd05.prod.outlook.com
- (2603:10b6:a03:33b::6) To MN2PR12MB3485.namprd12.prod.outlook.com
- (2603:10b6:208:c9::22)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=YoLHdAQA
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-9213922de73so96473606d6.1
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:39:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796078363; x=1796683163; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
+        b=YoLHdAQAGxCUW8cXKrps9qBYavWh63CY7Q6Udyx1N0bbP86/AJsME078k9CTI2uOUp
+         XqnZ7nO9KFyO7BkHSIUAfDGnMQyanPA3MB/A2a6JaI+T7t6hNnDmXlNlWea5v0xGLkkk
+         K1/NkVArYvDPjOvE30fQZwumCyc9DV7N3Z4+eMCpioxpGJDssQKvKOLYUqrZQpvtXJg/
+         XmCEex2YkXcBPf/1LwbMrraoKx0HEh/pPqfypZ4SVrSr09halswcj5B59wWkSMZcNI4T
+         J77oqPMfiNLlx/jUAFPkpvnk0d3aN7Os3QciMuv7XX9QdKVUrg7U/y6wvw5GdHROd9K3
+         FXEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796078363; x=1796683163;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ynDgQ5WT6rrdNz6vxQlu31p8kOxZ+EwMip/fj/jRMWc=;
+        b=Ka2upuFih5+gyC1Q7UM1hN8F7D1HsDZdcaICUlENr/WGx9aK2lK6G+rvdXtkEAJfQX
+         rVtsYdPF4TrDlJudMq5CjKyqvYrCE0G5Lr2FxOVknyRIonEozcNphq+YHeCNEobDmk5V
+         66k+TLi3ByzyO80ss1lKPuYyluz3xxkIKccokvPyr6Cw2P/THR6dXq2D0pj7u+uluTSC
+         B8bV5tBb6E1GQrSJYeGwh8VKdaJtAR/mdSthnPK+0xyrIspmg0FFxcW90P7F0NZKImuL
+         7jQaVeDM7/eXrGmy6Ruuj3gtprb1uT6ceMDZ+uZr6wnY5y6QfBsY6VrhMUB4QKJ2sbMN
+         sokA==
+X-Forwarded-Encrypted: i=1; AL+hErHILtdGYpcujc2AWRjgDJi1HdzByQNnUeBsbXTFsAKRk+zCoLzX/3SzDxuenmrAdbFmJ8z7kFs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9FVDHNWCcPD1gZRC5WzcCK+OyChAl3jFhHAGSdhc2uDw0IClOd
+	RSGysf8MYg2WQhr6bbHbdlro0NX+cxkWwbCprwWhnqNmNu74BNZqz7lKyt70FqcFRFU=
+X-Gm-Gg: AZFdTZf0ZnqTx0R6LLeUfHE7HKIEa4GmTo8tBMrkqxxim1kTdLB1Vw2cfiuEsVKpKaO
+	IbgRrD0WHWVr+tDWtd1tPCu2LUEODaBEPJIfT+kDN1nXhEdlA4eb+f6LK7lWfbZnTmZede6kuTb
+	LENVO+zHrBJ32Cehw15pGP7QLwS0Yc7BOx699qWo31VAlN1zoQRmfmOcAgEEkm542hPxr+Z+99y
+	EOv/Sz+LNxtqVLheYoLJL5ZKEhMuXdMGkNnPC16/ya4Rvf2dBGW7A5msxj+lF56SEqDL9/YIZ4z
+	EsTom6rvsOOnBoMDoF3RIRKotHbdWfGTLzD7p65OoSvycwE3kgEdWAB9QZPWMnEkKJS/UgzO1Zk
+	teEcMbp3/QyPtRIGYYcJJpHRIkT+CZjaIZKTHEyuUilEe9B3x8DBEUmrQJ8alvbHC2mw9UNIOyd
+	mYiYWFWRgrZ/H82pk3eXR9oXGzQO7JnC2a/wcVo3ZaArRYqgLHLIg33QH+GLQYoa6vPGr0VohwX
+	d8nWamBB6A2GrZqmKZgEnVCMQot3ofb60ddRHRgD4B8h/eY7WsSLeo4Arp23ZzDamNO5fPEKROA
+	Lv50/bJxKew1DxbRwBmg+yIWMicuIpCxrobI3IvWRHavquxgXVZkaXgfkvCY5U6Gb63R/uW/Z8o
+	GQINjXENM4U4fkbEqgcG/Co/85P4i
+X-Received: by 2002:a05:6214:8616:b0:91c:7a04:e7d with SMTP id 6a1803df08f44-9213498ae90mr668582796d6.4.1796078362782;
+        Mon, 30 Nov 2026 14:39:22 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d14d1sm308309456d6.18.2026.11.30.14.39.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 14:39:22 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,103 +89,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN2PR12MB3485:EE_|SN7PR12MB6960:EE_
-X-MS-Office365-Filtering-Correlation-Id: 356b0570-266e-449c-93d4-08df4f325b05
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|11063799006|4143699003|18002099003|22082099003|3023799007|10067099003|56012099006|261102123227099003|261021121427099003|261021135927099003|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	aXGUAAF51CbGzzC6wSKsX8YVZGLxO7bAWk/nGtHM037pnQtKRgndtB9OzE2/LZo5orx0lPbNYCWQU/YH7yPpLH5wBW5kU34bdcNek6URIMkOQK4XSJ1AyABf55xu0BrSg7Rpy2+UAZrzUbg+iO95vAdIb05XeeSp/BlGCWA3Dov5ODjDflgQoOOzxaJYjtQk0DLFEhQ2d1w6Q5/5mfWbHlzGflAYAz1b460hjXpEO2v+g1/TFeUj0SG0r1SbDMiRISqNEOJrdEHxpSLcka+uIh7IO2w6Wz5hwf5B/LSqXBuYnOigb7qihTy6WYBcKDrAr9ckN3CnKgTp6Yoqc/l1wvmvkLbFVrZvGULo7Nif9TtB7t1mWw4GVKAwpOJQGNGOQ4WM7H/XY5lknX87+7z9F2dgyz5F3ETzMn0uCpoCN3GJ0d1+FUirYHjsnRVt5nxeYzXGpDDgHd01rWmuq4MXhz8fmPSIgpor9QdUMZOLd9O6cMDGNOO3J1Es0Bx0QKJKDSD7tzweKElgsh20t9PPzP/AU0+yKTezRph0+Q7OAaI775dAZP15TsxliKEVkl+AKGXlXzRWQBeNuntXKv7upHWGXkuiKvWewB816xHuZGZaM1Ns3LGWTt7lGsSwHxcF445qmw3tUXSniEwtxLIInsJVkibIrPVR0X+eeDYkF8o=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN2PR12MB3485.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261021135927099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eWx2KzVzd2t2Vm53L1E2MGZPbGhLSlJVNDZMY3diZ2MyMzAxMitONFlDbmFy?=
- =?utf-8?B?MUVqOWFaY0N3TWc2YmVyWFRBS0ErT2ZyaFI4bXduNWVtQ0tUSW12VDFWT2lS?=
- =?utf-8?B?QVFsSWZpbnB4NGNOZWlJb29JQjJnVGFVVmZMa3YxZjNzRkQwdFFudnFvbUtM?=
- =?utf-8?B?aTNHLzdUNzUvRm9DT0R4QTg5RTF6ZVFQbWRWaGFpMWhSeHZYcWRJWWtJOE41?=
- =?utf-8?B?UWEyV1ZVRXpKb29xbTk2NXhzUndRM0tyRDVxS1g5Nm1QME9Vd2w0WHhDRmht?=
- =?utf-8?B?TUtuQ1lFdURwQUoyVlFFYm1hZ2xCTkRoZytkTkRyWkFRREc5NENjQVpPM0pU?=
- =?utf-8?B?aFdvaklVNkJ3NUJTaURySHJra2FGUlh1N3djbXFSWm5KYUg3UktLcml5U2NI?=
- =?utf-8?B?bEJ4SnJYTGc3SmlUVXBZU080anBQaHcrK0N3TGxTc3lwTkZSTS9MdHpZQll0?=
- =?utf-8?B?ckRSc09vZHNpazAvbFBYdEhBTFYxN2ZqcStYdHQyODB6UWRCVmJMbkFTNEt1?=
- =?utf-8?B?MVYyZ0Ewa1NyeHVjKzhDN1R2WG53Mmx1cWhVNkZPY1NsaFdJYUNhYThkZUNs?=
- =?utf-8?B?RVRDZEhuelA5SERzNVJ6UUdLbXVvSUpxb2JXTlE1RmY3Nm9rWUE2Ris5akFJ?=
- =?utf-8?B?NG42cHhyWGNVMVd3MEVTRUtKVVVpSUdURWRPc0UvUGxPS1MvdXg5MHRuaE55?=
- =?utf-8?B?ejVKT0F0LzhXM1hsRS90alRNWFVjdUlVYmorVmJpeXhYZ0dZdmdlKzJCclpJ?=
- =?utf-8?B?RFhUT1U1VFZrY2ZnZlhmTVNEb3AzVEwraTVZU1RJMUdiejVxbURwK1RaVUNs?=
- =?utf-8?B?OUlscGhia2VCVUNHQlhZK1lPTFo4N2dUeEtTWTRnN0NkblhFZCtKT1Bhcmhi?=
- =?utf-8?B?azgwYjEzMmZFcTMxMVVXSzZIbWphM0U2M1NDaGwvaWhyM0hNSDRFQXNWTmx0?=
- =?utf-8?B?YndKM3JsYkpJTUlzZnpCV1ZXamFRSXBPWTlKTXBZWlJvKzJFdGlXWGFTSmg1?=
- =?utf-8?B?aDlaZHNQUGlDYmtoMTVNNFVRcE0xbkRYVlZOdlozTFJvMXQyWFdKbFFPV290?=
- =?utf-8?B?cHp0czBQUE02K0h6am41Q3NZRjg2WXlGSUdZcjRpWXFoM3YwYldtUFh0Tnl2?=
- =?utf-8?B?TS81Y0FWQW9aSTNFNXZvQm1uTFlkNWNLZVJIQ0drKysvWHZSa3NKM2lMWGVQ?=
- =?utf-8?B?YTA3TkRPaEk5b25VcW5sUFFZUlJHMEdFR2tCMkxKVXdLdFRjdkZIeDVjZ0VR?=
- =?utf-8?B?N055aTk1WFBGSGFzRmQ5V1l2WWpOQnV2V2gweUdaQTk5SWlZaVFla0J5Y1c2?=
- =?utf-8?B?SjZiblNQUWsrZGV0bEFUc0JHWC9CTjJhWE5YZkNZZTllSFRxQUlmUHpiQ1cv?=
- =?utf-8?B?cjFLaXgvUmsrVmlVTzFxVVpWeVNackJqejRGbFJuVEJOdXRvM1d5ZjA4c2kr?=
- =?utf-8?B?bzNyYzdIbzc2eUZabUw1QXVRL2kvdXZVZ3dVSk1YUE5LOG9pQXN0QjFWcjVw?=
- =?utf-8?B?NE45RFM1UGUvMzBnQTA0MnpCTUJjZldGalhiKzJXb3k5Wmh6MHVOTjA2Rmc1?=
- =?utf-8?B?K0s2cXdXcXBUNkxvcjdiTWkxcno4a090NUhFKzNVNHgrTGRZZFUycktJREtR?=
- =?utf-8?B?eHE0OWE5UkdldzlieDhiSEFzNmdUdnNkMzRSZU5HZnpxa0xBSy9maW1aL25o?=
- =?utf-8?B?ckwzUkUvZXZ0TlhsMWd0aXBxOFlUY0xZWGJRT1V2ejkzb3dNc21pUzVrN2s0?=
- =?utf-8?B?eTlwd2EzS2ZHZDVoOEYySCtjOFdNUEYvekY5d3BLRnZEL2tlRjVpdlVNb0E2?=
- =?utf-8?B?dElQWWZha0ZKMVdpc240YWxZMW5xNWd2ai9PME5oQVRPQmE2dFgvMFNPd0VC?=
- =?utf-8?B?MWdOOHV6MEZwcnlUVndCbWxaQ1pHQzdZUjhGcUVyTlEwek1OL1U2dTZIbElR?=
- =?utf-8?B?SXQ3TXVONUdnMy9RUzYwckhoMTNlcStiMG5kOEs5NTBXSU1PdlQ4RHFyWXRQ?=
- =?utf-8?B?eUhOUUpmalpuUUd6Z3NPWW0yZnlWZ2gwZWpmY29JK2ZadTdjZ2ZVU09xUDJJ?=
- =?utf-8?B?ZFEwTFlxdFhKUmtKZjc4cDJUVDhWb3dBWG0wV3JPbXF1ZmwyU2swd1owU0x4?=
- =?utf-8?B?VHFMNDdiTU9mUEo1UStIbTM3cFk0RlhkTnRLeExjT2I2bzdJQ09hZnJTTzZD?=
- =?utf-8?B?TVhMeUc3SS9Udkx6OGc2eEIybDRTR0NqZ3RmbXJ5eXJOVkYwNVpZdTArN2dp?=
- =?utf-8?B?UFBvclJVanAxZ0pML3l3UTViUU0rcnJxN0h1NnhuTXBDV0NpOEMzYXdyMUVj?=
- =?utf-8?B?c2pvd3FFN1ZmTm5lZXBTRi9wZThXZG12R0I1R3VPRWUyTkxpYmNQUT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 356b0570-266e-449c-93d4-08df4f325b05
-X-MS-Exchange-CrossTenant-AuthSource: MN2PR12MB3485.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 22:36:20.6234
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Mui4BZkhmzK3PAGh2iqkMTp9kU5/7y+diQz+q7IE92gZgspACWS+5vCbLbz4y2gQiRXTpIP7gfyIuTsQfM3SPg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6960
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 04/32] mm/shmem: fix commit limit bypass with very
+ large shmem sizes
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-4-f66094116801@kernel.org>
+Date: Mon, 30 Nov 2026 17:39:20 -0500
+Message-Id: <179607836008.412063.11366741692063526398.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
+On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> VM_ACCT() uses PAGE_ALIGN() on a loff_t, a signed type, which overflows
+> for sizes in the last page up to LLONG_MAX (MAX_LFS_FILESIZE on 64-bit).
+> 
+> With the default shmmax and shmall, userspace can trigger this through
+> shmget(IPC_PRIVATE, LLONG_MAX, IPC_CREAT).
+> 
+> Consequently, the resulting negative count makes __vm_enough_memory()
+> succeed and lowers vm_committed_as such that it will go negative. This
+> effectively disables the commit limit with vm.overcommit_memory = 2 for
+> as long as the shmem file exists.
+> 
+> Let's fix it by avoiding PAGE_ALIGN() and just using DIV_ROUND_UP_POW2(),
+> which cannot overflow. We now reject such problematic sizes with ENOMEM,
+> like any other size above the limit.
+> 
+> On 32-bit, VM_ACCT() can still return numbers that don't fit into
+> the long that __vm_enough_memory() consumes. However, only ftruncate()
+> to 8 TiB or more, through an fd obtained via /proc/$PID/map_files for a
+> shared anonymous mapping, can trigger that, which requires CAP_SYS_ADMIN
+> or CAP_CHECKPOINT_RESTORE. So we'll leave that alone for now.
+> 
+> This has low urgency, as it only affects systems with
+> vm.overcommit_memory = 2.
+> 
+> Fixes: 09cbfeaf1a5a ("mm, fs: get rid of PAGE_CACHE_* and page_cache_{get,release} macros")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-On 11/21/2026 11:32 AM, netdev-bot+sashiko@kernel.org wrote:
-[...]
-> Is this limit enforced on every path that reaches ionic_start_xmit()?
+reproduced with overcommit_memory=2 and some crafted shmget()'s
 
-No, and it is not ionic specific. I reproduced both paths on net/main
-with ionic:
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
-    - AF_PACKET with PACKET_QDISC_BYPASS and PACKET_VNET_HDR, sending a
-      60 KB TCP frame with a 39 byte gso_size
-    - a tcx egress program that IPIP-encapsulates the same frame with
-      bpf_skb_adjust_room()
+-- 
+~Gregory
 
-In both cases the skb reaches the driver with gso_segs still 0, gets
-past the gso_max_segs check, and causes a Tx timeout and queue reset.
-
-Counting the segments of such skbs in gso_within_dev_limits() fixes
-both in my test.
-
-Jakub, do you want this fixed in the core? The first path needs
-CAP_NET_RAW, the second a BPF program, and nobody has reported it, so
-I'd send it to net-next unless you prefer otherwise.
-
-
-> Would it make sense to ring the doorbell before returning
-> NETDEV_TX_BUSY?
-
-Yes. I reproduced it with a 128-entry ring by forcing xmit_more on a
-small frame ahead of a 127-segment TSO skb: the queue stops until the
-watchdog resets it. Ringing the doorbell before returning
-NETDEV_TX_BUSY fixes it. It needs a near-minimum ring and the
-doorbell to be deferred at that moment, so I'll send the fix to
-net-next.
-
-Thanks,
-Nikhil
