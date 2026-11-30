@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025228;
-	b=K7uzjX81PAxYScsWYDUjjQWiFCbJ3Ee4eW5SavEPALB224l9Og5iprOVm7kW8iOek7yy
-	 4UBa+Tn704Ga32R3+4ZkYu/JQSFreCW/TrKjvHxfdQ2ccPyK3KT6cIKayolHXhVpkBnEi
-	 A508PayBtHBklZuGJsrM/JouHUQqPbZU95gM06SruoI5WJl51e2a6TKaPdqGmsbnYKTK5
-	 bIotmbgANe1h9ZpisK/aXwYxwPDMIhh215iVsczRSFUYTBPGvYr3F+k7a4FEvJNJMR4Q3
-	 PvhnxIbAPYWjT6yRYPF/pibboXaU/b4EqXTqkmJOwHHVeaYwlKjVcQ9sAIYiKY8FuUQ==
+	t=1796025262;
+	b=vghhPujq/yl8+y/GpL5CgJk6QMMZ9M0hAVPH/rsLJ6TweqnViLwOC0RfzMWkw1xXseWH
+	 lQ39bHgRrOfETRdlFZdnWzwLnnABhLWgLKk9bFwC3mwVfvZBWdgNbC6e06lcdACa75YEK
+	 fWL0m35wPBAHWvwyX1CeAQXKfRMR9JUME/2T+Yhwp45RHxSFRttY3X6Aaby4OJCFAw9nr
+	 W1Xb2+p2IXIL/UXUqEcCpuJidnzEr+iuA4UtNwxpvR85N5nm0c8b14sAW4LHiAN0xPFUq
+	 mWxz3OWBQRtiL4Wi5cIDGRtbFh0IVjn3tYUVJe1X9IVGEYudIEHldHP06sXAz9D9ejw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025228;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XCWGvm0IK8QbqkKqs/rkthKN04BF5J/iSOW9P56DUfU=;
-	b=Q+8CsTg1SQ1FOA6uHUcxK9WqDTG34nUtihUr9RL45dppUwb6xDQCBhc22AoKKRTOIyOx
-	 Ro/yDRCvNuKioFFtipV15d01Gmgo+0PvPevu/JTC1Xb1jamqULQ+wv9cAJX58BDdw4ldE
-	 sK0f806uEKTY7sH+5QI/lXRnsPX8UN/4gqGuSUZ7Zbx3zRIDm8SqV5mvDcFRuT7EGXgH4
-	 aSkzkGEkU8Z/Q1Xq9JUVbVvhgpFam8gsfKIi6gDsDs2wY4kC6hWaO8/BHMoBMKAac5o2l
-	 q9f2OQu+sYWthD7Rw1MGrQCiFod4V9B/NHH7ZJ/yUrMeA/bmyb4UVrnNdI9V0MSHGZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025262;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=e63YedW3Xc2vJ88ByiC4wyuaXy5AzJAOdNLQfduCVNc=;
+	b=1UfRwQnrRdPb8IEvX38AHmmgme6MY5MAegYGql5tngKQecisbinQ4EkPrEllZPGRIuz3
+	 ejd6J7h6irHptjnKc3MaJ2VPnDO/FIR8MHb4qyyIqNDLVUJwQkKAjcEkuWM7KjnpfhA3F
+	 l2nSumbomyaLyVj1KL9qFXbUt3yyGlL0hIrW9jx0I0nHmv6wXiz1lvnr4k2Kg91pIYCeI
+	 QQrS0r2GiRg6Xw9OuPy07HP5EaZTospJehKkegCCj41ekU2iphOPR/9JMXD25eq2XFzMF
+	 5BE+cCL2PjBONWLNmHaRBPYn4TM8VoeRAMZvIvwGd9z9iPgXsHOJcuRFshpvX4/jOpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jplewd8t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WWR6C8Xj;
+	arc=none smtp.remote-ip=91.218.175.121
+Received: from mta0.migadu.com (out-121.mta0.migadu.com [91.218.175.121])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5F2606A32D
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 07:53:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96FC4606A320
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 07:54:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96FC4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jplewd8t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0227E1F0089F;
-	Mon, 30 Nov 2026 07:53:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796025227;
-	bh=XCWGvm0IK8QbqkKqs/rkthKN04BF5J/iSOW9P56DUfU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jplewd8t6RldI9gtOouIlfO8QLq8G9y4eUmwMqziWCvXqeIDx4lh66GRpcMnClhs1
-	 orP6To4bps7mKyIMPoNwT6xPLPyPhLLt3HuUy1ws8KqZKvlResm4jXEbk1KAe3M9aF
-	 zIz7R/N13dUrKZJh5O5M1nPZ/ncersKMDPdL59VlrDhYvwisbCdqzeab/r+JYQ/xpF
-	 YlM6Mgxaoce62VngZP5H6tGvf2YzFgl//zTSmMmpc9IUC2Esl0khUOOdEY5R2d3q3c
-	 VF0IEFNM8t0hXJ12zPVIgcalx/Ctbsf9Flk2sHEg0yD4McS5FXpkaktsHGqEF6kV1C
-	 yXgTEfkdviSmw==
-From: Mike Rapoport <rppt@kernel.org>
-To: stable@vger.kernel.org
-Cc: Josef Bacik <josef@toxicpanda.com>,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Muhammad Usama Anjum <usama.anjum@arm.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 6.6.y] mm/userfaultfd: wake all waiters on unregister
-Date: Mon, 30 Nov 2026 09:53:34 +0200
-Message-ID: <20261130075334.246765-4-rppt@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261109201332-failed-6.6-3afb19d68cc5@kernel.org>
-References: <20261109201332-failed-6.6-3afb19d68cc5@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WWR6C8Xj
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=9hi2CbqvKgxkE+j3BUdxg/0x/LeWpq4qZtd9qM0UHBk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796025259; v=1; x=1796630059;
+ b=WWR6C8XjqfHarqzilpATwSl3YBSbktEneQHzyhLEkuxUpukiwjqOYr59MdOsXAyExXRt6jpF
+ 34KHRnoB6cFAi1GyBsNTWXNS90XdfXlSQpJ71Oau4COXcbf4slEB+S/tBPbJ/Q9uHjMdgx14D2G
+ F9XgMngJzXKtySJ/YE3pWUQ4=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id b22b5d239a365b9a;
+	Mon, 30 Nov 2026 07:54:19 +0000
+X-Mizu-Trace-ID: b22b5d239a365b9a
+X-Migadu-Flow: FLOW_OUT
+From: John Garry <john.garry@linux.dev>
+To: James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org,
+	bvanassche@acm.org,
+	stable@vger.kernel.org,
+	John Garry <john.garry@linux.dev>
+Subject: [PATCH v4] scsi: core: Clear cmd->flags for terminal queuing error
+Date: Mon, 30 Nov 2026 07:54:02 +0000
+Message-ID: <20261130075402.113855-1-john.garry@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,76 +68,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Josef Bacik <josef@toxicpanda.com>
+If a request can't be queued in scsi_queue_rq(), then we error out with
+a blk_status_t code. Such a scenario may be the scsi_device has its
+transport offline.
 
-UFFDIO_UNREGISTER only wakes pending faults if VM_UFFD_MISSING is set.
-Threads waiting on write-protect, minor or RWP faults can therefore remain
-asleep after unregistering a range that does not track missing faults.
+For BLK_STS_RESOURCE or BLK_STS_DEV_RESOURCE, the request may be requeued
+in the block layer. For other errors, the block layer ends the request and
+so we won't see it again (until recycled).
 
-Wake pending faults regardless of the registration mode so they can retry
-without an explicit UFFDIO_WAKE or closing the userfaultfd. This matches
-the existing behavior for missing faults, including removing unread fault
-messages for the woken waiters.
+Normally when a request completes scmd->flags is cleared in
+scsi_end_request().
 
-Fix generated by an LLM and sent by Josef Bacik in private.
+However for the error scenario mentioned above, scsi_end_request() is
+not called and so scmd->flags is not cleared. As such, when the request
+is recycled we see the old value in scmd->flags.
 
-Fixes: 63b2d4174c4a ("userfaultfd: wp: add the writeprotect API to userfaultfd ioctl")
-Cc: stable@vger.kernel.org
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-[ david: rebase; simplify description ]
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
-Link: https://patch.msgid.link/20261031-fixes_core-v3-24-d6437171ecc3@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-(cherry picked from commit 3afb19d68cc5e7851fdb1069c8094af97bd80417)
-[rppt: applied to fs/userfaultfd.c and kept vma->vm_userfaultfd_ctx.ctx
- because a VMA can be unregistered through a different userfaultfd]
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Fix this issue by clearing scmd->flags in the error scenario mentioned by
+calling scsi_cleanup_rq().
+
+Fixes: 54bebe46871d ("scsi: core: Clear flags for scsi_cmnd that did not complete")
+Cc: stable@vger.kernel.org # v6.1+
+Signed-off-by: John Garry <john.garry@linux.dev>
 ---
- fs/userfaultfd.c | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+Differences to v3:
+- stable tag and fixes change
 
-diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
-index ba138f968526f..460eb3017b23c 100644
---- a/fs/userfaultfd.c
-+++ b/fs/userfaultfd.c
-@@ -1659,6 +1659,8 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
- 
- 	ret = 0;
- 	for_each_vma_range(vmi, vma, end) {
-+		struct userfaultfd_wake_range range;
+Differences to v2 (https://lore.kernel.org/linux-scsi/20261108204733.557995-2-john.garry@linux.dev/)
+- Adding same handling for BLK_STS_AGAIN
+- Add fixes tag
+
+v1 was sent in https://lore.kernel.org/linux-scsi/20260911075415.634921-1-john.garry@linux.dev/
+
+diff --git a/drivers/scsi/scsi_lib.c b/drivers/scsi/scsi_lib.c
+index ab39514cc0c6..3d9ef83d3d10 100644
+--- a/drivers/scsi/scsi_lib.c
++++ b/drivers/scsi/scsi_lib.c
+@@ -1976,8 +1976,7 @@ static blk_status_t scsi_queue_rq(struct blk_mq_hw_ctx *hctx,
+ 		break;
+ 	case BLK_STS_AGAIN:
+ 		cmd->result = DID_BUS_BUSY << 16;
+-		if (req->rq_flags & RQF_DONTPREP)
+-			scsi_mq_uninit_cmd(cmd);
++		scsi_cleanup_rq(req);
+ 		break;
+ 	default:
+ 		if (unlikely(!scsi_device_online(sdev)))
+@@ -1989,8 +1988,8 @@ static blk_status_t scsi_queue_rq(struct blk_mq_hw_ctx *hctx,
+ 		 * we hit an error, as we will never see this command
+ 		 * again.
+ 		 */
+-		if (req->rq_flags & RQF_DONTPREP)
+-			scsi_mq_uninit_cmd(cmd);
++		scsi_cleanup_rq(req);
 +
- 		cond_resched();
- 
- 		BUG_ON(!vma_can_userfault(vma, vma->vm_flags));
-@@ -1679,18 +1681,14 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
- 		/* Prevent new userfaults from being queued after the wakeup. */
- 		vma_start_write(vma);
- 
--		if (userfaultfd_missing(vma)) {
--			/*
--			 * Wake any concurrent pending userfault while
--			 * we unregister, so they will not hang
--			 * permanently and it avoids userland to call
--			 * UFFDIO_WAKE explicitly.
--			 */
--			struct userfaultfd_wake_range range;
--			range.start = start;
--			range.len = vma_end - start;
--			wake_userfault(vma->vm_userfaultfd_ctx.ctx, &range);
--		}
-+		/*
-+		 * Wake any concurrent pending userfault while we unregister,
-+		 * so they will not hang permanently and it avoids userland to
-+		 * call UFFDIO_WAKE explicitly.
-+		 */
-+		range.start = start;
-+		range.len = vma_end - start;
-+		wake_userfault(vma->vm_userfaultfd_ctx.ctx, &range);
- 
- 		/* Reset ptes for the whole vma range if wr-protected */
- 		if (userfaultfd_wp(vma))
+ 		scsi_run_queue_async(sdev);
+ 		break;
+ 	}
 -- 
-2.53.0
+2.43.0
 
