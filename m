@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795997871;
-	b=aX8O8uRxe4bv8eI1/iNklV88XSw4E152yxF8TC+WuHgwp0EMxwrBgMByaV0fa2dU2BGM
-	 pIYUA0S84CIooI+5Aclg/FcJn1bgpjYsuMSdpahP1Y8nCSsMjn3d9RHYe44a7pppiFZmR
-	 KP/dSV7BjAG/2svYs3wOvtMwTQcnki4tQsglT1sAtQP538DHyXbeTcOqeGqfFp/gLBfYr
-	 gidh6bfeucWZosma86qGFfbJZLsipbU3YuyOC3rfBijMNfjU3JOoJzS0rGWFhvw+Swm6D
-	 Dw+wMS3EBQNjDCzM0NizDCVdjXBaJMAxIdqKFj7pL4SZyvbpU/B9L1WkcyHENaqSswQ==
+	t=1795997872;
+	b=fbF1k70HqBJKNvyo62AU91SOGwI2Pl3wtStPrHe1PvI2grxFfIbfdSjtJgf3wEEemYdn
+	 yoteUZhxcg+ni5rnofTMJUjYWnzJln+ri0ilBmDPmW3q8mgIZF5kDo8EOMhOUInV+rKDV
+	 S7wwZtRZ79snjWHgOSaFMv6ts4V8bkPsjPWBz1C+QPCwbc1mivOeWxSIyLSZfp1faV8HD
+	 XVB1oMjXXNyWLJwpaHiZQfQFjWORLzvNqtHQd8mAfB+2p6nAy8qPU2aX5/2bgLyZhxA42
+	 0HM5VoQD9keUIFDFFHYACLBJN4qduEM/3ozc/+FN7QNijPTaB0ZQVdMZzmcxx1SjIIw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997871;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997872;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=tGQWpuwFSuSHV7po8Eu8xNDv+6pR9wdjIF+X1vJun4Y=;
-	b=M6G3ggLjc52urG2bMXIbLZwQtCBc4F2Lh114gwUrnhbgU3kFaM+L9RNqxmoTy0e7tstO
-	 v+my6dmke7ERZBS7UFR613NvWFUvpUpp63nk64YG79f/jp5Gqlgf2S/oaXwnPDhQ+Sw5n
-	 LXlaTFKFi8/tMqePVNfXbl8LyoLUZw3y9cnQKu8p9eyn318bNm0/jEfEc2Ld7VKZW+cw7
-	 RlEpC6o4ulX8ToVF8UhkMCOmyjUyrgwOlU6FfhWpNoJrCZU8LFxN1urjE70wohLe336H0
-	 LTIU3Pc0b6RDC6L56NUjtvWpWZEWmHdZXMb8gqxOd1xJxPAYZabh2RiY9jze+WrLeeQ==
+	bh=ubotYAECrPXAW5F7FqTZWNCQ5BbXmOzonr5PfcsmbAI=;
+	b=N2jmO4aoX5XQu3MhcIrahZOpquBDzOlwVPzBSUD0M9CKZF2snKuaXV49FHFwtZuvyqmQ
+	 fXLq54eOBvD4DSBO5F9jaaNNm0fAvjga2kU0Xxh2mhatd13M85QAb3Q47FmBxyijHyHCL
+	 vWWTO4rzGLe8sKN/GOZMyx8NMKllFomh/7NyZVGt1x2h4K25ku488boTpEAZGzKjlKwXj
+	 DWp5H8qgqlIsFr/QyH0rjTHw/3GedUiL3YJexTguH6UT96H3skOyNXYy7rvEzvLsHhjJA
+	 wRuwQw7V9pJP8ZGA3gQViXST7+BGDwHTWLkIzw/1CeuL0A/OLXXrk7dyhpiBYJPTKKA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X72nKLuQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFbNAVlf;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A87E5606A31C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 00:17:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD6BC606A32E
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 00:17:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X72nKLuQ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFbNAVlf
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795997871;
-	b=hH+3XVqj/rqYl9EPzkbYHhHwS12pcu86w6BnsJB5WCo1GFvOEYwJjmqVwSocrELdet14
-	 9r7gbjYEphf0dwTAfrLIPx2yoP7z8vCBRv890OObSY21ziZtG6tL3a4Rf0Px0o91oKh7y
-	 S8jBdQCC7dl3NErmlrAlxIqDWa0z3TXz7B/cKoN+LBUyJGBe/j6Wsg9wgxfST3ioUZsqX
-	 3V7sYinc6e9e/K+1GWxzNms96Q40+bE7gx4prypHCBK8VFWkObZnjMLzRtHQ6CI4zKVrY
-	 t98nNq2Hyu3TM2eDBvVHUexBPt+gmliv+2zNJryM1um1u7v7Ii+dhX0m2x/eBu+XMdA==
+	t=1795997872;
+	b=WkZ/HRW6MlByzwJsGLP0fu1K56WZDeSMhTyIt9BJCQPAw0hQo0I+bUo1uA0HZPio9roD
+	 ox2aLKjqJe4sdJTgWFZzo+E9lz4RlKv6ARiesg/aNG6K4UqiK2qTVRL68BGi2JPd4sVP5
+	 8h5PC2Hrm6k5Szn9WaQzP8fxypdzMwZqdNNW3wLxhd2asYsWXA66IdabYmov2mzv+yzKY
+	 lzWBqw3jT1rNNXsh3O/kzrz6ldd4hkzYETv66XA2OjjEftmLLY/JZP/BJ3e2qpUnErZch
+	 uzmmTwPMPz1noLPWkZy4mGPMgnCDr8Ns9I99hbKMzieE8Z12+UcS8cauawlCilQiCpQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795997871;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	c=relaxed/relaxed; t=1795997872;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=tGQWpuwFSuSHV7po8Eu8xNDv+6pR9wdjIF+X1vJun4Y=;
-	b=Ihji/cLt1UGpGZ86NoAjPInlO/1u7TLdXr/m4zasx4utM2vGVesXd9xnFZhFoHg0ldUG
-	 7bMlxsvzMUn9NPwNgaho5dGKs7VJxD7w+3MK+Jt9DPBdXDlnE07y0zt1gZ1TrA1TqErWT
-	 uzhxS73Ud7s8aWi7I2TUWbVUfpN8HpN5xFRMzGKot0qm1TWD2VlOgHlyA/aOBCqtmQ5gX
-	 YqxTUugN0q1e0lKzKtqtkBdkB4GooWBeMhbGDESlUDb2pEHQrRjwzjyrDHt+8gF+gGFVO
-	 lSocLDaN/HYyi3QyA6YJe8DTiZyWQHvKBxrbf+bJiZgWJyhjaIFbiNuUmgmURGowamA==
+	bh=ubotYAECrPXAW5F7FqTZWNCQ5BbXmOzonr5PfcsmbAI=;
+	b=sGkf+jt+Tl30m4+CANmUHMKhhP9emE7P7ulWL/PMA5eherYW+OrFK7wcsdcXX1nrsA+5
+	 rFUmE5WnY23O4eEmqov6Q9gpyoiD8JzA2vVbpiqLHX490PnzQH2NXiC5VtzU/akm25Vm0
+	 F7jAY2wSiL+4Md0c/hI/TeYcXsn1hXd//vt8H6NAzx4Q6sQvmSCcIpXuS2xyfbNJCnM0z
+	 M+emQSm82LGkxv/FPM/HIoGaHoQOnSQsSrQAMQSs1p4OmOqk9vbDe1jQOU2nwGz9GKuN1
+	 7bezGlK1HPPO6nfCu1G20r0ANCjHmcfEMBwUanSgMLZxZEzDD3b/zRjh2+33aosYlmA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 638DD1F0089B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 879FA1F0089F;
 	Mon, 30 Nov 2026 00:17:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997871;
-	bh=tGQWpuwFSuSHV7po8Eu8xNDv+6pR9wdjIF+X1vJun4Y=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=X72nKLuQzAFm3ICwwvHXmveQDAnNdSwUvc1FxVEWdcwIBU5GBhxcrGxc4QUxKsNu0
-	 ZT6+10B981VYcCIAmAndyjXD26r1ineT62uo72RRqtvn9C9oUHPCI9euK8y7yyUBie
-	 OKbdvPf8iGcusSQRW0wfVr4fspqTfIDVL3v7XbqyUjKdmyb5+9ERm29kzciuL8dHl7
-	 OuRqAKNDawWS/szJn2douaXxxxmnMz4d+xD7mY+WoSkr48JSZEHGim1+MCzjKcbH1i
-	 DY+ag1UW1QsOfpAHZWnDbsjVtx3V1dyO05b9lAdxp4lPqEt2e8FiANS4JznXUriu69
-	 bWIWWW3Noxrsg==
+	s=k20260515; t=1795997872;
+	bh=ubotYAECrPXAW5F7FqTZWNCQ5BbXmOzonr5PfcsmbAI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=jFbNAVlfjQ/pu9Mn5JOAXwT5FT9GqrQ+ttnA84Sengk5p1p8jGVIvrU9D2P/aP74q
+	 l+ymyRxtM9tykXKW8M+RZ3yg5MqyY/8Pu0qZVAmhqlaQMRX2TW7txNyxxMCgiFbUT3
+	 awqbXgAj9ynH7Mq0IzPttl4WfDB78YncP6QSVbVnpHdOYU1l6umIWyQKVn/nev/Oyc
+	 218DrdoRbY0Li6TNI6SW/b5J6Q5ng3oD90z1BmcQklnoMh4LCJ2AYu9FtI1qhBEqLf
+	 tOL3syDX2iKm+OUxwVOfKupf+xf60FOavAm/g4YZ0wcPb7WtTU4OvT9OH5FYdhqjIe
+	 LU3HqngiHw0Ew==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EC5864E5FD;
-	Mon, 30 Nov 2026 00:17:45 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1D7A84E611;
+	Mon, 30 Nov 2026 00:17:46 +0000 (UTC)
 From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Subject: [PATCH 6.1.y v2 0/2] nvme-tcp: sanitize request list handling
-Date: Mon, 30 Nov 2026 00:14:00 +0000
-Message-Id: <20261130-nvme-r2t-61v2-v2-0-bcb5d92ced96@certik.com>
+Date: Mon, 30 Nov 2026 00:14:01 +0000
+Subject: [PATCH 6.1.y v2 1/2] llist: add interface to check if a node is on
+ a list.
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,20 +85,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAMi/DGsC/1WNzQ7CIBCEX6XZs1u7WNH4KsYDP6vFKBhAomn67
- oKePM6XmW9mSBwdJzh0M0QuLrngaxCrDsyk/IXR2ZpBDEISbQb05c4YRUZJReBodqPaWiWI9lA
- 3j8hn9/r6jiB76t9w+uH01Fc2ublaUavEqKPyZmoosbc5hBs2vv77gGX5AD0B0R2mAAAA
-X-Change-ID: 20261130-nvme-r2t-61v2-4c74a5da2118
+Message-Id: <20261130-nvme-r2t-61v2-v2-1-bcb5d92ced96@certik.com>
+References: <20261130-nvme-r2t-61v2-v2-0-bcb5d92ced96@certik.com>
+In-Reply-To: <20261130-nvme-r2t-61v2-v2-0-bcb5d92ced96@certik.com>
 To: stable@vger.kernel.org
 Cc: Hannes Reinecke <hare@kernel.org>, Sagi Grimberg <sagi@grimberg.me>, 
  Christoph Hellwig <hch@lst.de>, Keith Busch <kbusch@kernel.org>, 
  Jens Axboe <axboe@fb.com>, linux-nvme@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795997640; l=1108;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795997640; l=3146;
  i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=HCJlug75gBOep6bH5yTTHWPHwLvqCnMVv1lWcHCmX3M=;
- b=ZOikphyCev+ryv4H8/hzdNRuqHTICQ1hSS0fnwmI6+Vi6vX0DkCK6MFdasDjzJeAyVCwBSryv
- VyK99lyo6cXDQnUS0z/C6XlmZEDbdJ3b7CNLB++2vfcarq3AWgPz4Qt
+ bh=x7luX9b2eedqZm4De1ueAD72DOiO0GlcftZzS+J8eV4=;
+ b=ST3hOs7PER9/4q6cNqxdalmnyNVscVjErpidJWf0wfZ5EM69to2yB26be5xbo54U8I29Qdi6n
+ xB0BV4JEX+HDjpeJ2+gOlboaMutvChEvSIrgWL+9SecwDDz0sSGJvIL
 X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
  pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
 X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
@@ -106,35 +105,102 @@ X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
 X-Original-From: Dickson Wu <dickson.wu@certik.com>
 Reply-To: dickson.wu@certik.com
 
-This 6.1.y series replaces v1 at
-<20261128-nvme-r2t-61-v1-1-2c1875964e5c@certik.com> per Sasha Levin.
-v1 open-coded the llist node helpers; this version backports the llist
-prerequisite first and then applies the NVMe/TCP fix in the same form
-6.6.y carries, so 6.1.y matches 6.6.y.
+From: NeilBrown <neilb@suse.de>
 
-Changes in v2:
- - Add the llist helper prerequisite as patch 1/2 ("llist: add
-   interface to check if a node is on a list.") instead of open-coding
-   init_llist_node() and llist_on_list().
- - Apply the NVMe/TCP fix with only the 6.1.y three-argument
-   nvme_tcp_queue_request() context difference, matching 6.6.y.
+commit d6b3358a2813bb14791259a2227d9af1e7019ca0 upstream.
 
+With list.h lists, it is easy to test if a node is on a list, providing
+it was initialised and that it is removed with list_del_init().
+
+This patch provides similar functionality for llist.h lists.
+
+ init_llist_node()
+marks a node as being not-on-any-list be setting the ->next pointer to
+the node itself.
+ llist_on_list()
+tests if the node is on any list.
+ llist_del_first_init()
+remove the first element from a llist, and marks it as being off-list.
+
+Signed-off-by: NeilBrown <neilb@suse.de>
+Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
-Hannes Reinecke (1):
-      nvme-tcp: sanitize request list handling
+Clean cherry-pick of the llist helper the next patch relies on.
+6.6.y carries it as 604cf76a6a7e.
 
-NeilBrown (1):
-      llist: add interface to check if a node is on a list.
+Tested on 6.1.193: W=1 build of lib/llist.o on base and patched,
+no warnings; the patched kernel boots under KVM.
 
- drivers/nvme/host/tcp.c | 15 ++++++++++++++-
- include/linux/llist.h   | 42 ++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 56 insertions(+), 1 deletion(-)
----
-base-commit: 1ca1436ccc68275d0b43b6a730b3940fcc46b7c2
-change-id: 20261130-nvme-r2t-61v2-4c74a5da2118
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
 
-Best regards,
---  
-Dickson Wu <dickson.wu@certik.com>
+ include/linux/llist.h | 42 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+
+diff --git a/include/linux/llist.h b/include/linux/llist.h
+index 85bda2d02d65..dcb91e3bac1c 100644
+--- a/include/linux/llist.h
++++ b/include/linux/llist.h
+@@ -73,6 +73,33 @@ static inline void init_llist_head(struct llist_head *list)
+ 	list->first = NULL;
+ }
+ 
++/**
++ * init_llist_node - initialize lock-less list node
++ * @node:	the node to be initialised
++ *
++ * In cases where there is a need to test if a node is on
++ * a list or not, this initialises the node to clearly
++ * not be on any list.
++ */
++static inline void init_llist_node(struct llist_node *node)
++{
++	node->next = node;
++}
++
++/**
++ * llist_on_list - test if a lock-list list node is on a list
++ * @node:	the node to test
++ *
++ * When a node is on a list the ->next pointer will be NULL or
++ * some other node.  It can never point to itself.  We use that
++ * in init_llist_node() to record that a node is not on any list,
++ * and here to test whether it is on any list.
++ */
++static inline bool llist_on_list(const struct llist_node *node)
++{
++	return node->next != node;
++}
++
+ /**
+  * llist_entry - get the struct of this entry
+  * @ptr:	the &struct llist_node pointer.
+@@ -249,6 +276,21 @@ static inline struct llist_node *__llist_del_all(struct llist_head *head)
+ 
+ extern struct llist_node *llist_del_first(struct llist_head *head);
+ 
++/**
++ * llist_del_first_init - delete first entry from lock-list and mark is as being off-list
++ * @head:	the head of lock-less list to delete from.
++ *
++ * This behave the same as llist_del_first() except that llist_init_node() is called
++ * on the returned node so that llist_on_list() will report false for the node.
++ */
++static inline struct llist_node *llist_del_first_init(struct llist_head *head)
++{
++	struct llist_node *n = llist_del_first(head);
++
++	if (n)
++		init_llist_node(n);
++	return n;
++}
+ struct llist_node *llist_reverse_order(struct llist_node *head);
+ 
+ #endif /* LLIST_H */
+
+-- 
+2.43.0
 
 
