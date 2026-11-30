@@ -1,79 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796037209;
-	b=YnlL1Gf62ugxrda7LCQWxt145WlA9cXzKUpmECNyFAAVFKXT7DlSX2zXIM0iZbEJEht7
-	 e85fsW7Iq7mRBr4xvZkrjElzacpD0azGi8WletQLmPcAmVCXUu5kDHJP/FwLt89hC7+5G
-	 VUFTgcanBlmqa7K+N+wJCicg5fncDslQZrRO92L8kc0v9q0VcMP5xNajQHAI0T9BHDmqq
-	 oZfW7/tjDq9qieqN/hI/3SykGJvZJrO5eZFaNZ6nSZBJCpscywr2LeFdZdFqAA2W4kFfm
-	 UrzgfGkbu46gREzzzkB19OURUSUE59hxqxP7rFEoVMebX1mjY8XK9JHJHyJBQlZcS0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796037209;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=9atd26s0JMKozo3vbSnf/1LAIqjrzOA7xHxU0zgW8Mg=;
-	b=5h/4Y+UFABpjGZYG2Fb1PZcgkugpcqSifKsOLCfWbpYRtbStQW/DR2PGGxURFGua/gXJ
-	 LG8PKN6jJ+ewLuHnF3daOt/dpCJ2LohnM7YK0UtEtRhxvdwy5Um3mTtK1Gz1wYFMHyadp
-	 oEkIG+FugtbGSdSbuupt5pA/TOL9DU/wMA6+waD8NBk2/6pdhmfRMC62VjwhVVB+Di/aW
-	 HudQ9HUW0awn/hBp7I7apUJ8v9352QqTrlNNsfqYG7t1A3swZ3IiB0XkyGSjm368Y0zv9
-	 CLcz6KJipDfQETZ8szgRss4i1EDgHLotDF85jdLUfJw9N6iNEAsBxeZ266k/wYib5bg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=c0pDT+T7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796037316;
+	b=IG9v/pYrt0oOASHTgyhahqxNJqMZqz2J+f/ISaKwA5Yow5AIVVNVY2rvESyuu4lXyLVS
+	 4+EKkqPtPF4sfIA1y84Hl6kNA11bmt/uSNIw5uNc9hSq7j79y8cdgrQIjjo9EvvqOsoDk
+	 tQ+XU7JxCoAh3oMZmhAyRNdLvSD0oJV2VxpV5LgQ6ywV1/R/Gp2exRB/2fDHiZ4wizc0V
+	 Iux5AysW37knpvBai2DUR6GrTNa/fyWZMBi1ikjWKLgq+2E9Axr3xAPTMwjqP+eV0/0wA
+	 DISyePhbeTwFzp9LDjU3lgTXO/hO3jQ9dPmwN7ZPOzaazA0ghKa90yUezDPZa79fKSQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037316;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=gAJ6nXJF7vZfbSGiNobzTZs96T6p1xk6ZWWKbfPaPCE=;
+	b=WEJ6757Uv2wANS+6pppm6/aKejzGCH5U/xcDJ2+x2jeAlp47Y7xB5N0Nhmfjhv4vJVtk
+	 Ijwd9oToCuKK1yAFY4y0/FLPgA0K9QNwRSQ7rm4bTHgXSVekWl7fXP/0p/a/6Ggjtgnrw
+	 jPwusQJIp50rGT4rjS2p78qjGLJQTzdNBJy4xrr3a016VVUCrFiMSqLC9esW0Z4M/CHe7
+	 ye+71U1dGKFHG5RSrfjK4N/vjt1YJSjEmuLqF/FRTDKuIDalRCp87RaQVjftEkcMQzWam
+	 HBu7HVzA4c6LlhmgOPWn9KvdLsEWriWGklAQTxLGJ09SLSLguVVl5UJLsi2emZERvpA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XIbqvYX4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WwqIqjcl;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE684606A327;
-	Mon, 30 Nov 2026 11:13:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE684606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2A0606A32C
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 11:15:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C2A0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=c0pDT+T7
-Received: from hardanger.blackshift.org (p20030102af17cb000b6919cc16900304.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:b69:19cc:1690:304])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 66902205AFA;
-	Mon, 30 Nov 2026 12:13:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796037205;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=9atd26s0JMKozo3vbSnf/1LAIqjrzOA7xHxU0zgW8Mg=;
-	b=c0pDT+T72GvR0UFMHFwDD3yKWxBIlLkApjZw8y/hZFqAdqAmfyZWSZZsfmJeRY1sBsF8sT
-	3qFEnrRyymGS+HPtrrgyXBPqycSTq/P1No2wsSKVP63k/Zn60096mBBfSwjaIvicYpaVdg
-	qgfyXz5cEM0i/V8CawUkt36lk7gZPgvvgqgBChXh/WLWuXNk3SUUlCFrZEq/Q4kSAK10WC
-	ghCLXgW/mXzFCVv0LwQvrA5cEgkyqb7FVul42d1M4YsnL1J1EUT70k+vTxBn4jp7s0uFqc
-	qTtr066Qwt9S1EDqUO3qCz5bvT8YKdnerT1g9M4eH5bjv+88Oif13BHSNp87YA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796037205;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=9atd26s0JMKozo3vbSnf/1LAIqjrzOA7xHxU0zgW8Mg=;
-	b=Dez4UxlnAx00wmlPpgOrnbDEXLx2xClxEvkYScVwW8KG+PDdW/zwc47FIsDGBVFCksbnk1
-	ywZyiL6RVLkZgPwRWBQ9O0kVAEzIqVV5TxVC5xpaa03up54Suz8zSbrBfsEublTR7p9Wlr
-	302NUpVEWDNMk1uUVyAQXq2UFncf8ANDZCWjxg47TJE3q979ZnbKKgKGrwqPFxSVqSQqpv
-	3OKvl0tEO9WfpT5wh9vIJsVfvhElFmr4IbsOd6J4gmaaA6+aJHnQRtyjXb9uivU9ctd/mL
-	yVEdAFvRizdRQxIV5zGzfugl0iKJGMacPfiuYBksOxA+afyIeAGfvI6AJO4ARA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796037205; a=rsa-sha256;
-	cv=none;
-	b=as7+dB+TEIs7SsXdTe4fiRzutg3/DJAseEFXyvvsxzvaHAQsO0HBV8xfuuvmUwXSENpm+O
-	4/R101GfvkT7WGpEvDRxcTdFnoQ7cxPAwUIyHDt9FELUQZRGDPdMJF6mLcjxrR5mg6nylP
-	Up3zN5a2oH0bvcfK2jR0ek5oY7aFPOTzDn+stZaWVUsNgVBV/lPjjUwzOv4W7iZqnPw0SP
-	fq2skuf//os/EUI5HAK7mfPEq+bSQuu46y4m14wRaWeMYwXlva55lUpal63e+sHjxw4QMK
-	NB2QKA8P0uY8V3VB1RtytsJc3ftqlnvFIsf/mx4wK7I7k9DT18Okd+rr0lCYfg==
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH can-next v2 0/4] can: bittiming: fix defects in the
- userspace bit rate conversion and reject invalid timing constants
-Date: Mon, 30 Nov 2026 12:13:13 +0100
-Message-Id: <20261130-bittiming-fix-conversion-v2-0-36e8a0275923@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XIbqvYX4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WwqIqjcl
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9XfNf3935104
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 11:15:15 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	gAJ6nXJF7vZfbSGiNobzTZs96T6p1xk6ZWWKbfPaPCE=; b=XIbqvYX4T9ygyMye
+	QKx/mrJoblTowJEgjIlU2DBauj/U70Q8K8hSvFUe1a5e+HEonCvqIPsO/exIz/tG
+	1BdKSRhoLHZkMxZXm8W+OT4SolfyUBWNWSbQ2MSunkp2SaAyYCsY1RiyfHG7lGo9
+	9dIBP7TuOV4U/9p6g85vtIfIIQQCMQostwSrE7iWC3eIRAIowupmtjvzuJVUJYfd
+	r5LueCliry94O4lGY2IO2Xe0G4HAXVGHeqaR4tW3jCMwY6ggqMLdlg1xkS4AECgo
+	WM8zYfxeoaTWPcAXKfVlLoeqhaBmBOTUmGWt0QclZbiFkPDo6bw4pQCqwNfYo0Bz
+	smcqxw==
+Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j8skyjh01-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 11:15:14 +0000 (GMT)
+Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7d2d1f86515so363437137.3
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 03:15:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796037314; x=1796642114; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gAJ6nXJF7vZfbSGiNobzTZs96T6p1xk6ZWWKbfPaPCE=;
+        b=WwqIqjcll7XGXZsk3U0YYoD3Au/3Y4PbqcMXHv6yNqnU0+iIwGyVkyiV2XPoIHN7wz
+         j5nDdmO+VjWRFdPvQMLH3kyaAxJhvg+V5+GFl0S9IcV35yLARPj801Ax/MJFEv/LlbOO
+         SLnOdpjfIa0HNPmGb52qwvNOy42dU48scF0F/A7VAOdk1KXG95TaNtGTmUj9xgP0nX7L
+         3ShyMAnrhF5Yt4VB7r2ZSNDsasKv5QkMS5tuTzpaXRs0fDEzxGLoPA3Ca6umgLPQvigS
+         p61KMv0+zsTdVMEWFB8JUS0fAVFQKlYJ97jCHBZKVRd+JxazD8ca3vjrvSAdoX9XS/jB
+         bDow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796037314; x=1796642114;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gAJ6nXJF7vZfbSGiNobzTZs96T6p1xk6ZWWKbfPaPCE=;
+        b=nBfX0613UcKCFGuGioPbCmK0RbKKmtDPD9Y3f747nc1Ehcqf0PUwE34sx3c4D4bAQu
+         jJ5xGyhX/E6DQ0HO1SUSJ2++UMuEHddkel9Rgb7UOKvtYa8iatcqQpneHu3XR3xcG0BN
+         ijU9Phd1+0LLmy9zd4lZIVnI37EywUFRp7rGRNAZlSZpWJEIqqhFLVbrQHOZuxoSEiN0
+         0jYgW1WeykGdecD49baqcKwZYqCJt76KTi8egQTurUNa0+vML3iiFbaMaRqgQrsUfn74
+         Yh3zGuAIaHwaZjaMxNImPhgUYhSKUzGtOd7JevPqeKEvqS7WdO6D0bIFmOZsezLaqEpw
+         AKug==
+X-Forwarded-Encrypted: i=1; AL+hErELahw5HkvDVGEE+ABnT4aTS4uwX7asSdIpB3711n8/ZttaCDee4PVUX0hpx6acl38IiPAlcqM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9SITbMTz3HqMSmku0wGfd6Xbb3ZvbfEMPBQ413jI6sQx/zTsG
+	OOOllRxdVsyofVlqifangNWAS0sRvb2Zo5+a6RCFfUviwGXeIH7Nxp8i4S4pUfxQEdnJwNMWszc
+	akNQPFrcnqQCeHt+5Rx22ienGzAKgNgHFAzMYf4u4jHb1wuFzo5WZAj2Lscg=
+X-Gm-Gg: AZFdTZcXDuAyPQQ+1SNIzi9/fg39dziaMlZeC3W57f7uBNW8dx7kvPNcNO/dGzhyunc
+	IDnHeqv/X2T2APHJI7sAaNPWmX3x28SDaOvdIMSAoOb3rjGXUJXzNj+JjV89K6zXhspGdpbAWGj
+	TkyEuFEnJ2RH0137QmIvjgEt9RZ0TAlVfK0q4sdajooauK7lB9xhd5CtN2Q+wQ02COTRS91S6f/
+	iCORN1mUaTywfOdRd2lbv2c99p+Rue3xIRB1ohiabD00XV8TsW7Y6nzT7hZH70o4EJhw73oYZTN
+	4KG4yWRcjfQ1Ns8BC1HMEVb0T64yt0Ld63h1htL8G1QYdulznVfWgZbPcIfWf8SEEIYDIBr1yce
+	tR0ggGr3Rn0euwwxRf3k12IszxjT1ZDBnEIPp3PI6zEepMnUma0gZdawlmHXkewv+BbUg1KM=
+X-Received: by 2002:a05:6122:c2c2:10b0:5ec:b706:37e0 with SMTP id 71dfb90a1353d-5ee8ae3e277mr21982454e0c.1.1796037314226;
+        Mon, 30 Nov 2026 03:15:14 -0800 (PST)
+X-Received: by 2002:a05:6122:c2c2:10b0:5ec:b706:37e0 with SMTP id 71dfb90a1353d-5ee8ae3e277mr21982439e0c.1.1796037313782;
+        Mon, 30 Nov 2026 03:15:13 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc42easm1139115566b.60.2026.11.30.03.15.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 03:15:13 -0800 (PST)
+Message-ID: <9b728dd9-d20d-47b2-bac8-491c90e1e8d7@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 12:15:10 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,82 +115,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] thermal: qcom: tsens: Fix potential repeated removal of
+ shared debugfs root
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
+        Amit Kucheria <amitk@kernel.org>,
+        Thara Gopinath <thara.gopinath@gmail.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Daniel Lezcano <daniel.lezcano@kernel.org>,
+        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261120173533.3924126-1-liguangshuo@mail.sdu.edu.cn>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261120173533.3924126-1-liguangshuo@mail.sdu.edu.cn>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2NzQ6CMBCEX4Xs2SVt+VE8+R7GQykLrLHFtIWQE
- N7doonHyXzfzAaBPFOAa7aBp4UDTy4FdcrAjNoNhNylDEqoWgolseUY2bIbsOcVzeQW8oeEqtS
- iKKjtZVVA0t+eEvGdvoPRDh2tER6/Jsztk0w8lg+295PFOHrS/zNxEYVoZKnqXDWiEigxhDmZo
- w3d+TZYza/cTBb2/QOIy+YsxQAAAA==
-X-Change-ID: 20261021-bittiming-fix-conversion-24a033ebf153
-To: Marc Kleine-Budde <mkl@pengutronix.de>, 
- Vincent Mailhol <mailhol@kernel.org>, 
- Oliver Hartkopp <socketcan@hartkopp.net>, 
- Wolfgang Grandegger <wg@grandegger.com>, 
- "David S. Miller" <davem@davemloft.net>
-Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
- Sureshkumar S <ssureshmsd7@gmail.com>, 
- YuanZhe Liu <25031212351@stu.xidian.edu.cn>, stable@vger.kernel.org, 
- Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
-X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2332; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=t1e5zbBLPMDXezbnReaROCGwWSvKlZP7MXbse7mSKMo=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYsjmjfL/l84bOXle12vFzNiOqb+Mz2y9Y1Klai00KeHC6
- xVy03okO0pZGMS4GGTFFFmW/jihKBDoUNr7MmESzBxWJpAhDFycAjCRDWsYGeZKL9su5nTev1l6
- ff1V15JJSsebjxxyjWWJk37Sry8o8YDhn56vZGjKHGY9/T9/ak75nc+eoMD50PnzdPEHytpn88y
- PcQEA
-X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
- fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0NCBTYWx0ZWRfX5AH76LjpvL+/
+ L5GW/P7cm60mUDbeqi77HUkiqKlMl8fH3WKZ+CyyePv/ZYir6/nq2fN56t+zI4WEA4fzAPO+Xwk
+ jRG4N9jVTFuOfPV/4l9d50PbibBV/Bcl0HH/q8Vk4YwztDof+liVz9VX21eadzQF3CwMk4daxtC
+ kgE8TpIp5PrIV437Uy50IgCZFh+rWvApkEa+RxiZ6KslUelsYq1lJVBvxcQ8kwzf2RuUwhEqJ2U
+ GdUHeYqq2nFSxPDDwFhY4n3dSZBjrvg5uUdbUImTACwU5TPuFVSByYaQ/OdX+x7D7vmK25bhXJE
+ z1lZl/2FngK06uOV0kb5AV3AeU+8UkM0tyDnk1scl/NNPR/thdAj2s42ZVtczDMbH/B8UtewM5V
+ GuermisexefZKLjXGlfOc8C0Il8kFvHePk0feARrIEMOUC9CvuLXBTdUgSWSZdgPP4CSv18HIaA
+ hzE4nAIsefDzt7kfF8g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0NCBTYWx0ZWRfX32FIZWkwbCiM
+ hHD7AJluTDPmgRWRmUwqTfvBGs3NjCN237U0i6SgdfCG4ifpuWxJi3f5tKMz4YVp3c3Fyv6ZVRc
+ Ud1xlEV8u5pI/RtbyaWwuzB1gqjhyek=
+X-Proofpoint-ORIG-GUID: Bg1wk9pm1GP_8tC79lFJcZVJsc88VW_Q
+X-Proofpoint-GUID: Bg1wk9pm1GP_8tC79lFJcZVJsc88VW_Q
+X-Authority-Analysis: v=2.4 cv=Ie4Symqa c=1 sm=1 tr=0 ts=6b0d5ac2 cx=c_pps
+ a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=AFDIIiyOeM0HI59_YTIA:9 a=QEXdDO2ut3YA:10
+ a=crWF4MFLhNY0qMRaF8an:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 bulkscore=0 malwarescore=0 adultscore=0
+ suspectscore=0 clxscore=1015 impostorscore=0 phishscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300044
 
-This series combines all bit timing relates fixes into one series.
-Patch #1 and #2 are by Sureshkumar S, they say:
+On 11/20/26 6:35 PM, Guangshuo Li wrote:
+> Each TSENS instance stores the same debugfs root and removes it during
+> teardown. Removing one instance therefore removes the files of its
+> peers, and subsequent removal operates on the same root again.
+> 
+> Own the root at driver initialization and exit. Each instance only
+> removes its own directory, leaving the shared root to the driver.
+> 
+> This issue was found by our static analysis tool under development.
+> 
+> Fixes: 7c938f4837ab ("drivers: thermal: tsens: Add debugfs support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> ---
 
-can_calc_bittiming() converts a userspace supplied bit rate into hardware
-timing parameters. Two defects in that conversion are fixed here, both
-reachable through IFLA_CAN_BITTIMING on any CAN device that provides a
-bittiming_const, and both caused by 32 bit arithmetic on a value that
-userspace fully controls.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Patch #1 fixes a divide-by-zero. The 32 bit tsegall * bt->bitrate product
-wraps to zero for bitrates carrying enough factors of two, and the
-following division faults. A bitrate of 16777216 is already enough, which
-is below the 20 Mbit/s CAN XL data bitrate ceiling.
-
-Patch #2 fixes the candidate rating, which applies abs() to an unsigned
-subtraction. A wrapped difference is read back as a small error, so a
-bitrate far outside what the controller can reach passes the 5% gate and is
-silently accepted instead of rejected.
-
-Both were found with a netlink fuzzer against dummy_can and verified under
-KASAN in QEMU. Testing covered the unpatched tree, patch #1 alone and the
-full series: bitrates from 125 kbit/s to 10 Mbit/s produce byte-identical
-bittiming at every step, patch #1 alone removes the oops, and patch #2 turns
-the silently accepted out-of-range bitrates into -EINVAL.
-
-In addition to Sureshkumar S's patches fix another abs() on an unsigned
-subtraction in patch #3,
-
-YuanZhe Liu's patch #4 rejects unusable bit timing constants.
-
----
-Marc Kleine-Budde (1):
-      can: bittiming: can_update_sample_point(): fix sample point error calculation on unsigned operands
-
-Sureshkumar S (2):
-      can: bittiming: fix divide-by-zero in can_calc_bittiming()
-      can: bittiming: fix bitrate error calculation on unsigned operands
-
-YuanZhe Liu (1):
-      can: dev: reject unusable bit-timing constants
-
- drivers/net/can/dev/calc_bittiming.c | 12 ++++--
- drivers/net/can/dev/dev.c            | 75 ++++++++++++++++++++++++++++++++++--
- 2 files changed, 79 insertions(+), 8 deletions(-)
----
-base-commit: 81159a672c331993566a12ad8e07532b38355cba
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-next.git master
-change-id: 20261021-bittiming-fix-conversion-24a033ebf153
-
-Best regards,
---  
-Marc Kleine-Budde <mkl@pengutronix.de>
-
+Konrad
