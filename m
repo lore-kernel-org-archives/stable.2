@@ -1,69 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056822;
-	b=f9lEwxhvrlcYfSfzB6kY+B8XeaNuEFBpx4y/UlXg218ZjikVN3Z/Dol4292RSIFleNIQ
-	 KjH0B9kreclYslK/5cjWArdUDDJxWEyWMPhW0h8hi12VvnEH0BIHGnkK+t3fxh0tO//lQ
-	 Oeqdm1GHZxGn0dXNS6UZZcXrLs8Xh9ZGLHvSCvTWFdVqUtTB3NKg6rMW+f5gCUaHnkhbn
-	 b40NfLKLonn/AQdZCHGE6urW0GhATJy1PR7RytojSu0955D2Zc3Nh/Fpo3ozkjhqBLC5Z
-	 MeHfUQdKlqo3IivLLK9RlnQnQ8OcTPIlv32K2UUjrUIPymoihAjegBg9Z+HIcw8z40Q==
+	t=1796057216;
+	b=MQ1Obd9VVz13pQ46ibyflXvUw7mifrq7FC9zCIXfQmCyZncqn1uCU5fm7dggnhK7cJnE
+	 HQN5wjF/zWUMqZC8M498HJAibkYSV/RVbPXktb0t0ewfU68fm2d1SYcMzsFiEvId1vGmO
+	 XfTo5m/iFgDZRdmvJdjtq8aPM/rFs67sLGEdz1rHaL/BGI7hJRhyp2ow6HQ448bkOUYqR
+	 tR0uvt40Q6m2ASAseCCQIREY7pwwI5uQ1IskgBIIWfoEVVVgCqFoef5VpeKubuCyIM0kj
+	 U5FreIhqahACOf5TNwoTjW1dUJHSh+aqEs8mnt2ImhMw/oc2B/RzvpUlz6X0gnhVsFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056822;
-	h=DMARC-Filter:DKIM-Signature:Date:Message-Id:X-Original-From:
-	 In-Reply-To:Cc:Subject:Content-Type:To:X-Mailer:
-	 Content-Transfer-Encoding:References:From:X-Lms-Return-Path:
-	 Mime-Version;
-	bh=rDy/yPUf7r/kTwfNZoSBHpXbiZ0KU31l01A/JAE9rV4=;
-	b=h9xEPrxRwXNyzMsoCw+g2LxWxOGWF44g9ZrErsykC/YMQulR8qBYDo5GreOYIW98uGos
-	 YamxwPIyEnO3p6hYTOvI7bGwWDWCeyo3wt4HXvz1f2r7CNo4LEfyFHdBOY7pwfzX3FWWP
-	 14J0vcoAfNKrO2Y+A1UP6WaTHsfFS++oL0EpD9kb1gWDh4lS1MgI8uuD8YdUM487TMBuf
-	 J+WeCKG3HBvfRnpDvaYhcTKsoXeAKiu0PNpJOCRzC7gFeJTJNjhs/z6bqt5+03V0kChFP
-	 SRDkYkW+0KFe60I3AX2wLBCWUwvtRygSqln4yik8fXBw95Mhz9tiWDZAi/J8bW4Yosw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057216;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=ryLUUdtZHP1470+amR1nsw4D2sarT8IjPzDaoXvE9kw=;
+	b=rg0cB8eh6gp3vRHAUpgVVFJsaeEScyeVhWYbeNPK1oCxCVo7x4uI+C85ppemAtRqqmSx
+	 Kh3GRd17NC/xrmleCyCL4MZ1fXJW40iAcvfAJp4079UDl2mpKFmTNlAYqzOctSxtt+Kui
+	 9V7FqhDWHvSM+pcFgo0TYOy+/5Wg0VNtfC06h1/+p2GhqDICuKgLz6MgwNRbgijHRYyQO
+	 AndwPoXP5o/d5B+ETik/1pVdUUpV7ji2nIEonrINb7irh+DZEfiZFhBCOiiXcfpm2rH1M
+	 bfrlTEwyf5uJLnJIVYKAZLuPOvakRKLOiT/Thv5pB2SBR3f5JBKeAfRDa3m/Cn7rOUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=EkCKBLaJ;
-	arc=none smtp.remote-ip=209.127.231.114
-Received: from va-2-114.ptr.blmpb.com (va-2-114.ptr.blmpb.com [209.127.231.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vKa8+K6t;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/y6Tsi5f";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vKa8+K6t;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/y6Tsi5f";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5AAD606A325
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 16:40:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5AAD606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31541606A320;
+	Mon, 30 Nov 2026 16:46:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31541606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=EkCKBLaJ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796056817; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=rDy/yPUf7r/kTwfNZoSBHpXbiZ0KU31l01A/JAE9rV4=;
- b=EkCKBLaJ7tc3s9aKaQ/yl7hi+e1vrEAggZ9HUk2NEIoWhykA7rRf5TUag7XoxahYY4GhW8
- HFOJJdQPq9vhhgs2Vfna2G0C679Ax9Yp56mBmnCn1FUHsGlA4cLPljTJ0XWxX5QVt0HaWR
- I2DcX8dh6TUHAzOF8/lbBBE9AOiNFURJedbE8O44pvClrbVTnl2Qqu51NBJXoOHOwAFuEi
- klrEZZ4i1xyObH1qjf9SRyP++By2JjDowwUaXf8gVmPuPqpuFrqNnn5KDGOYmBGzhKb8XC
- 22Aspq+vCH9kqCTKxfthdirzJAfWxm121vYUnZsvU42i5GoGWsKkBpnSMs1cSQ==
-Date: Tue,  1 Dec 2026 00:39:29 +0800
-Message-Id: <20261130163929.14058-3-maxing.lan@bytedance.com>
-X-Original-From: Xing Ma <maxing.lan@bytedance.com>
-In-Reply-To: <20261130163929.14058-1-maxing.lan@bytedance.com>
-Cc: "Theodore Ts'o" <tytso@mit.edu>, 
-	"Andreas Dilger" <adilger.kernel@dilger.ca>, "Jan Kara" <jack@suse.cz>, 
-	"Baokun Li" <libaokun@linux.alibaba.com>, 
-	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
-	"Ritesh Harjani" <ritesh.list@gmail.com>, 
-	"Zhang Yi" <yi.zhang@huawei.com>, 
-	"Harshad Shirwadkar" <harshadshirwadkar@gmail.com>, 
-	"Xing Ma" <maxing.lan@bytedance.com>, <stable@vger.kernel.org>
-Subject: [PATCH 2/2] ext4: track truncated block range in ext4_truncate() for fast commit
-Content-Type: text/plain; charset=UTF-8
-To: <linux-ext4@vger.kernel.org>
-X-Mailer: git-send-email 2.54.0
-Content-Transfer-Encoding: 7bit
-References: <20261130163929.14058-1-maxing.lan@bytedance.com>
-From: "Xing Ma" <maxing.lan@bytedance.com>
-X-Lms-Return-Path: <lba+26b0da6ef+bef418+vger.kernel.org+maxing.lan@bytedance.com>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vKa8+K6t;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/y6Tsi5f;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=vKa8+K6t;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/y6Tsi5f
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 0E18F2298B;
+	Mon, 30 Nov 2026 16:46:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796057214; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ryLUUdtZHP1470+amR1nsw4D2sarT8IjPzDaoXvE9kw=;
+	b=vKa8+K6tRaKkSqmIs+8z1p2P7uuNcoHe9YfLMuOrz4ato/hyN0XvRkBKaM9E9NTV8B0xSh
+	JN/TwK7ji+FFHb3dYwgZZdjHA34nD9NfTNtoMZU1n0lwfb+fQHpdu9L8JtEnRZ0T1RapdP
+	AVL7SgyuGJ4c9SdQWGTBj6pBxmBdIrM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796057214;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ryLUUdtZHP1470+amR1nsw4D2sarT8IjPzDaoXvE9kw=;
+	b=/y6Tsi5ftWB3JD3G2yvHvVTizHW0jymiwUD0FN2EDohp2Xd6TGUqt/wJu1MzSz7P3Z3bvK
+	/6r/KUd6Bl+1SrBA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=vKa8+K6t;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b="/y6Tsi5f"
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796057214; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ryLUUdtZHP1470+amR1nsw4D2sarT8IjPzDaoXvE9kw=;
+	b=vKa8+K6tRaKkSqmIs+8z1p2P7uuNcoHe9YfLMuOrz4ato/hyN0XvRkBKaM9E9NTV8B0xSh
+	JN/TwK7ji+FFHb3dYwgZZdjHA34nD9NfTNtoMZU1n0lwfb+fQHpdu9L8JtEnRZ0T1RapdP
+	AVL7SgyuGJ4c9SdQWGTBj6pBxmBdIrM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796057214;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ryLUUdtZHP1470+amR1nsw4D2sarT8IjPzDaoXvE9kw=;
+	b=/y6Tsi5ftWB3JD3G2yvHvVTizHW0jymiwUD0FN2EDohp2Xd6TGUqt/wJu1MzSz7P3Z3bvK
+	/6r/KUd6Bl+1SrBA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1944813326;
+	Mon, 30 Nov 2026 16:46:53 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id nAQ+LWuoDWsoIwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Mon, 30 Nov 2026 16:46:53 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 0D0FC513BE; Mon, 30 Nov 2026 17:31:00 +0100 (CET)
+Date: Mon, 30 Nov 2026 17:31:00 +0100
+From: Jan Kara <jack@suse.cz>
+To: Petr =?utf-8?B?VmFuxJtr?= <petr.vanek@e2b.dev>
+Cc: Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
+	linux-ext4@vger.kernel.org
+Subject: Re: [PATCH] ext4: retry inline data conversion on -EAGAIN
+Message-ID: <wyclcekhy4uoqsd4htwgg2xnoruedkqq6odmimazjufd223xxg@xcnqiojheqsu>
+References: <20261130094048.1869586-1-petr.vanek@e2b.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,61 +118,111 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261130094048.1869586-1-petr.vanek@e2b.dev>
+X-Rspamd-Queue-Id: 0E18F2298B
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_TLS_LAST(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:email,suse.cz:dkim,suse.cz:email];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,kernel.org,vger.kernel.org];
+	RCPT_COUNT_SEVEN(0.00)[11];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	MISSING_XM_UA(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:dkim,suse.cz:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.com:email]
+X-Spam-Score: -11.51
 
-Truncation range tracking (ext4_fc_track_range()) is currently only
-called in ext4_truncate_down(), which misses three cases where
-ext4_truncate() frees extents:
+On Mon 30-11-26 10:40:48, Petr Vaněk wrote:
+> Commit e2c4c49dee64 ("ext4: restart handle if credits are insufficient
+> during allocating blocks") made ext4_block_write_begin() return -EAGAIN
+> when it cannot extend the handle, and taught its callers in inode.c to
+> retry.  ext4_convert_inline_data_to_extent() was missed and passes the
+> error to write(2).  It always needs the extension, because its handle is
+> sized before the inode has an extent tree, so with nodelalloc a write
+> that converts inline data fails with EAGAIN when a commit starts.
+> 
+> Retry on -EAGAIN like the other callers.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Link: https://lore.kernel.org/linux-ext4/sashiko-outbox-236164@kernel.org/
+> Fixes: e2c4c49dee64 ("ext4: restart handle if credits are insufficient during allocating blocks")
+> Cc: stable@vger.kernel.org
 
-1. Same-size ftruncate(fd, oldsize) dropping FALLOC_FL_KEEP_SIZE
-   preallocated blocks beyond EOF jumps straight to ext4_truncate()
-   without calling ext4_fc_track_range().
-2. If a commit occurs between ext4_truncate_down() stopping its handle
-   and ext4_truncate() starting a new handle in transaction T+1,
-   ext4_fc_track_inode() resets i_fc_lblk_len to 0 and freed extents
-   are not tracked.
-3. If ext4_ext_remove_space() restarts the journal handle onto a new
-   transaction, earlier tracking belonged to the previous transaction.
+Thanks. The patch looks good. Feel free to add:
 
-In all three cases, a subsequent fast commit omits EXT4_FC_TAG_DEL_RANGE
-and resurrects freed extents after crash recovery.  Case 1 reproduces
-deterministically on -O fast_commit:
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-  xfs_io -f -c "pwrite -S 0xaa 0 4k" -c "falloc -k 4k 64k" mnt/foo
-  sync
-  xfs_io -c "truncate 4k" -c "fsync" mnt/foo
-  # crash (dm-flakey drop_writes) and remount:
-  # stat -c %b mnt/foo returns 136 instead of 8
+								Honza
 
-Call ext4_fc_track_range(handle, inode, start_lblk, EXT_MAX_BLOCKS - 1)
-in ext4_truncate() right after ext4_ext_truncate() releases i_data_sem
-while the active journal handle is still open.
-
-Fixes: aa75f4d3daae ("ext4: main fast-commit commit path")
-Cc: stable@vger.kernel.org
-Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
----
- fs/ext4/inode.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 07a62d8569d31..9edb29ca2e1b7 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -5605,6 +5605,14 @@ int ext4_truncate(struct inode *inode)
- 		ext4_ind_truncate(handle, inode);
- 
- 	up_write(&ei->i_data_sem);
-+	if (ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS)) {
-+		ext4_lblk_t start_lblk;
-+
-+		start_lblk = inode->i_size > 0 ?
-+			(inode->i_size - 1) >> inode->i_blkbits : 0;
-+		ext4_fc_track_range(handle, inode, start_lblk,
-+				    EXT_MAX_BLOCKS - 1);
-+	}
- 	if (err)
- 		goto out_stop;
- 
+> ---
+> Found while checking a review comment on "ext4: convert regular file
+> inline data through the page cache", which has the same gap.
+> 
+> Reproduced in QEMU (x86_64, 4 CPUs) on a 1k-block filesystem with a
+> 1 MiB journal, mounted with nodelalloc: 8 threads create a file, write
+> 42 bytes and then 300 bytes at offset 100, while another thread loops on
+> sync().  In each of three 20-second runs, write() failed with EAGAIN
+> about 300 times on e2c4c49dee64 and never on its parent.  With this
+> patch it never failed, and every file read back intact.  The ext4 KUnit
+> suite passes.
+> 
+> After a failed attempt the error path has already dropped the inline
+> data, so the retry continues from the data in folio 0, as the existing
+> ENOSPC retry does.
+> 
+> This patch was developed with the help of an AI coding assistant
+> (Claude Opus via OpenCode).  It analysed the bug, wrote the fix, the
+> changelog and the reproducer; I reviewed the change and the test
+> results.
+> 
+>  fs/ext4/inline.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+> index acdc65ce4796..274cc96daec7 100644
+> --- a/fs/ext4/inline.c
+> +++ b/fs/ext4/inline.c
+> @@ -682,7 +682,8 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
+>  			ext4_orphan_del(NULL, inode);
+>  	}
+>  
+> -	if (ret == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries))
+> +	if (ret == -EAGAIN ||
+> +	    (ret == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries)))
+>  		goto retry;
+>  
+>  	if (folio)
+> -- 
+> 2.56.1
+> 
 -- 
-2.39.5
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
