@@ -1,70 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055066;
-	b=xx6on9FSUQ2KHTiP32950GjE1KvjGV0FzoS8Di0wo1xo/EzTnDS0s3BKZQ2EXz8cCAHi
-	 Jb9omsxEcx87Y3K6d10tyd4MI5jx2fQw3WnroX3MQsqW12qHicUjDVQGF6n4a7XnRSWnp
-	 VOk1lphGWncmTX0F7fJSxg2/Jb9/Schktcjn4ZUsreG9oaMXzdzyovUerlTFFhpgDJrcM
-	 aPj9IsMiNzek/uwy9yYr5guLx9k+jqZh4HOR4c4OnzNYSwYVpPuihZZ57icPyeTwdEEXI
-	 UnW63/AAi5Sp7R+cfdmzNfiVHH8CvluBRjwZZuT01Oyi1G1Ol/4V5jA6u23B7XfyI1Q==
+	t=1796055141;
+	b=RirHIOwn5ANS6SIBdUe81dH6ye9SHBGwrzvDkcDrWQkOly5V1NNSKLt6nSnwpKBFBqjR
+	 IQ19khJZa3ocxZgM2GYvID8PbFaDewUfJq8vl4dvdtKMy1F6rbqCEEvgXQXo5bL82/V8c
+	 UJHvd+ETw6WJHQelkup3yX92doNNmvoWPMaBVG7ZXHe9mvapGY8JShR0dDxqDGg6wqVlt
+	 SK6kmsUHdraDDx8Rk9VkhUarYyf6fVea5rNbcsyaBoNuP2XdPZ9euA0LLX9E6Y4sjnaTr
+	 ndzwQnaULSNFPevLOltWq/qsSOZJAIVy3fl6DFSZqAjr3ZokRLQ58vqVGc27laB3UmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055066;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Last-TLS-Session-Version;
-	bh=jmMsAy0H4Qa3FJ9RoLsHf0NXZFT9xPxvX6qqA7PkVRk=;
-	b=G9rg1uAyMXEhm8Y/QulsR0EW+/R/V7vktI/aELtWXNqCcDh6MnlJSS+3nlzzqIyCRvLO
-	 nvRT5899rL6aAxPFpC0sp1xsjahzKTtyzyWInnO3khRNTZ7LRLQiPMJuwno/+SPpr+hOL
-	 E82C+vbv2aGTW5CZk0fHZS/LHPhcrpr3kBfDAbFfkLWn01HbEEYTwdMrEvxrQa+GRxSak
-	 hhIZewDfqf0nKBRqxqZDbvbaSOk/HDvt/Oa5n1uYb9B9kSM1SlIJFhqEDkh82kwIO/cK6
-	 BYpv9rRATu/u10+I7DkAl4busOfpCSSiHWegRi/JQb4Vc4hxqOT0oW27tBqEUVYtVFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055141;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=fZQ66PC0AOx7Tq9cDl5qsd/Duekz2r7TnxVxFw4o/zI=;
+	b=Ul9+nt1Iv77y7ErEOOi1d4kZQizlwvftF4a1IQBhQHQGmHDXDTL2J+NWw7GCA0KJwG9m
+	 MnxtSpcLcIZ4UhhwXlK2Rt2wCPXjKGQ9Sufn2Cx33kFUTATe7b8Pp8JIVjpdktNyhgQEs
+	 9Sw30J8ClrELWWGmO3kxJdx2fQYpvu9J0h8EYlT56/SD31ZdTGUz+6mbKTVRT39hYYB7p
+	 H0c4f2r5EV0varR2rsdIWEGs6tNUpkqJO1J21VwkYHl1vTrW4jxiQRsBOwatWOxnP9f05
+	 ucD5H75G/pYsOGb43FaJF3Kl3DS2b7dhcLr1WveoVPQdZmbeYydh4qfHuoV4EVql7Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yp62K5TC;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9CF9606A320;
-	Mon, 30 Nov 2026 16:11:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9CF9606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yp62K5TC
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id F38F1C2AC6E;
-	Mon, 30 Nov 2026 16:11:12 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CDD6B6007C;
-	Mon, 30 Nov 2026 16:11:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D3A6111EA018C;
-	Mon, 30 Nov 2026 17:10:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796055062; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=jmMsAy0H4Qa3FJ9RoLsHf0NXZFT9xPxvX6qqA7PkVRk=;
-	b=yp62K5TCRPDLRbt1ztFVecdY9uQfLIhEn5zykGqD79w3Ogb7+VXjJvOtl9FGMRvPf8f4gN
-	KBbzmzvLc/sJOIxr0KQpDe7RDMx6gvVkT8ZB5FjZB5BNERiZkvpAAKKYPcw8un8DMeWW0d
-	ymePxa9zGa6SJ00m0k51oIAjoAG0zHMGsrmtqnNrLxPCMISffV1lxvijHJcioHk/pL58/+
-	HHBI/qdWnYNMfV2CWklVHJdLTiTO7ibOagr3rK8grMbEMH5K7uoAp9h1FXEv1rKHW1rxbu
-	GTQQCFbA8sHtlXumo0W+KgTmPAVwa1jjkR8ZJkq028byXtHLv5Z3r1lX7GwuUg==
-Message-ID: <85496e523aa151992d17858ccd141d05f0aca0b6.camel@bootlin.com>
-Subject: Re: [PATCH] PCI: Fix root port reset lock ordering
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, Thomas
- Petazzoni <thomas.petazzoni@bootlin.com>, 	stable@vger.kernel.org
-Date: Mon, 30 Nov 2026 17:10:56 +0100
-In-Reply-To: <sashiko-outbox-241514@kernel.org>
-References: <20261130153218.189926-1-paul.cercueil@bootlin.com>
-	 <sashiko-outbox-241514@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 71317606A320;
+	Mon, 30 Nov 2026 16:12:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71317606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=fZQ66PC0AO
+	x7Tq9cDl5qsd/Duekz2r7TnxVxFw4o/zI=; b=ncGVL1qrxoXfN+GLuxFoFXY4Kb
+	eP4w8xgJQUKqK/giDFc1cbqHhyGMYdiUWN6Q4sSmp/S3NzxooLGfKtc6IH7sGBHF
+	5mHqCl7PoUTQlGehGNp7IPkBB1LXW36Dz9tkpLhHD26sQ8wAf6s/tE+/9HqOuLfx
+	gfp/sQJauMctmdflQ=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.11])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkCmygBUoA1r1JpqAg--.53298S2;
+	Tue, 01 Dec 2026 00:12:05 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: Peter Hurley <peter@hurleysoftware.com>,
+	Johan Hovold <johan@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH v2] tty: do not drop hangups during reopen
+Date: Tue,  1 Dec 2026 00:12:04 +0800
+Message-Id: <20261130161204.5003-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,115 +60,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkCmygBUoA1r1JpqAg--.53298S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7KFy5ArW3ZFWfWw1DtrWUurg_yoW8KF4xpa
+	y3GryjyFZ8Gr42kFsrAw4fuay5ua93ta43Cr1vk3srZFn8Aas29ryFqr9Igr1YkrWxAr15
+	Jr15AFWUuFy3Zw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU92b7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYx
+	BIdaVFxhVjvjDU0xZFpf9x07j373kUUUUU=
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUND2sNk8wJQQAAs0
 
-Hi Sashiko,
+TTY_HUPPED is only cleared after ->open() has returned.  A tty that is
+reopened while still being referenced by another process therefore
+remains marked as hung up for the duration of the new open, including
+while a blocking open sleeps in tty_port_block_til_ready().
 
-Le lundi 30 novembre 2026 =C3=A0 15:45 +0000, sashiko-bot@kernel.org a =C3=
-=A9crit=C2=A0:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] PCI: pciehp: ABBA deadlock with pci_slot_mutex in
-> =C2=A0 pciehp_lock_rescan_remove()
-> --
->=20
-> commit 70e71b321e54d0d7c6157b8dbdebfb52c2965df1
-> Author: Paul Cercueil <paul.cercueil@bootlin.com>
->=20
-> PCI: Fix root port reset lock ordering
->=20
-> This commit adds pciehp_lock_rescan_remove() to temporarily release
-> ctrl->reset_lock while acquiring pci_rescan_remove_lock in
-> pciehp_configure_device() and pciehp_unconfigure_device().
->=20
-> > diff --git a/drivers/pci/hotplug/pciehp_pci.c
-> > b/drivers/pci/hotplug/pciehp_pci.c
-> > index 65e50bee1a8c0..20549c83870e2 100644
-> > --- a/drivers/pci/hotplug/pciehp_pci.c
-> > +++ b/drivers/pci/hotplug/pciehp_pci.c
-> > @@ -21,11 +21,28 @@
-> > =C2=A0#include "../pci.h"
-> > =C2=A0#include "pciehp.h"
-> > =C2=A0
-> > +static inline void pciehp_lock_rescan_remove(struct controller *ctrl)
-> > +{
-> > +	/*
-> > +	 * pciehp_ist() calls us holding reset_lock, whereas the error-
-> > reset
-> > +	 * path takes pci_rescan_remove_lock before reset_lock.=C2=A0 Drop th=
-e
-> > +	 * reader to acquire the rescan lock as the outermost lock, then
-> > +	 * reacquire reset_lock below it so the order rescan lock ->
-> > +	 * reset_lock is preserved.
-> > +	 */
-> > +	lockdep_assert_held_read(&ctrl->reset_lock);
-> > +	up_read(&ctrl->reset_lock);
-> > +
-> > +	pci_lock_rescan_remove();
-> > +	down_read_nested(&ctrl->reset_lock, ctrl->depth);
-> > +}
->=20
-> [Severity: High]
-> Does re-acquiring ctrl->reset_lock here leave an ABBA deadlock with
-> pci_slot_mutex?
->=20
-> CPU0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 CPU1
-> ----=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ----
-> down_read(&ctrl->reset_lock)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 mutex_lock(&pci_slot_mutex)
-> mutex_lock(&pci_slot_mutex)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0 down_write(&ctrl->reset_lock)
->=20
-> =C2=A0*** DEADLOCK ***
->=20
-> CPU0: pciehp_ist() -> ... -> pciehp_configure_device() ->
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pciehp_lock_rescan_remove() -> pci_scan_sl=
-ot() -> ... ->
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_setup_device() -> pci_dev_assign_slot(=
-)
-> CPU1: aer_root_reset() -> pci_bus_error_reset() -> pci_reset_bridge() ->
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 pci_slot_reset() -> pci_reset_hotplug_slot=
-() -> pciehp_reset_slot()
->=20
-> In pciehp_configure_device(), pci_scan_slot() and pci_hp_add_bridge() run
-> while ctrl->reset_lock is held and take pci_slot_mutex via
-> pci_dev_assign_slot().=C2=A0 Meanwhile, pci_reset_bridge() takes pci_slot=
-_mutex
-> before calling into pciehp_reset_slot(), which takes ctrl->reset_lock for
-> writing.
+__tty_hangup() ignores hangup requests while TTY_HUPPED is set, so a
+hangup (e.g. from USB disconnect) that races with such an open is
+dropped: the line discipline and the new file reference are not hung up,
+and the port remains initialised while the driver tears down its port
+data.  The blocked open then calls into the driver with the port data
+already gone.
 
-Ok, that's a deadlock, but it's also a pre-existing one and unrelated to my=
- fix.
+Clear TTY_HUPPED when reopening the tty, while holding the tty lock, so
+that a hangup racing with the open is not ignored and the line
+discipline and file references are hung up in one go.
 
-This patch only fixes the rescan lock / reset_lock inversion introduced by =
-the
-link-down recovery path, so I'd like to keep it scoped to that.
+This was found while analysing a NULL-pointer dereference in
+pl2303_dtr_rts() on USB disconnect.  Only compile-tested on x86_64.
 
-> In pci_host_reset_root_port(), where pci_rescan_remove_lock is held aroun=
-d
-> pci_bus_error_reset(), the lock order is pci_rescan_remove_lock ->
-> pci_slot_mutex -> ctrl->reset_lock, which triggers a lockdep circular
-> locking splat against pciehp_configure_device() (pci_rescan_remove_lock -=
->
-> ctrl->reset_lock -> pci_slot_mutex).=C2=A0 Callers of pci_reset_bridge() =
-that do
-> not hold pci_rescan_remove_lock, such as aer_root_reset() and
-> reset_subordinate_store(), can deadlock at runtime with
-> pciehp_configure_device().
+Fixes: d4855e1fc03c ("tty: Reset hupped state on open")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+Changes in v2:
+- Clear TTY_HUPPED in tty_reopen() instead of forcing a port hangup from
+  tty_port_tty_vhangup().  The latter left the reopening file reference
+  and line discipline un-hung-up and could desynchronise port->count for
+  console ports.
+Link: https://lore.kernel.org/r/20261130141413.10581-1-25031212351@stu.xidian.edu.cn
 
-This is BS. How do you see a deadlock here, while also saying that both
-pci_host_reset_root_port() and pciehp_configure_device() start by grabbing =
-the
-rescan lock?
+ drivers/tty/tty_io.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
--Paul
+diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
+index 150052f6d9db..c5bd7f965532 100644
+--- a/drivers/tty/tty_io.c
++++ b/drivers/tty/tty_io.c
+@@ -1327,8 +1327,16 @@ static int tty_reopen(struct tty_struct *tty)
+ 		tty_ldisc_unlock(tty);
+ 	}
+ 
+-	if (retval == 0)
++	if (retval == 0) {
+ 		tty->count++;
++		/*
++		 * The tty is being reopened and TTY_HUPPED is only cleared
++		 * after the driver's open() has returned.  Clear it here so
++		 * that a hangup racing with a (blocking) open is not dropped
++		 * by __tty_hangup().
++		 */
++		clear_bit(TTY_HUPPED, &tty->flags);
++	}
+ 
+ 	return retval;
+ }
+-- 
+2.34.1
+
