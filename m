@@ -1,151 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.85
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796055438;
-	b=d0cZ1O/0jBjrM9Nq8Zk/vM80L2rQlu8cgGNSSu6ZYHkVGYIxbE9gfin1wBu/5W3d/sKu
-	 jcoMFjlrga6/eYYTcKEByZWUEdnl8sr7KcvooKua5U0nrZo1Y6jGzFhzkdHbn+I7kgtYs
-	 pSqy2WZU6HwBg2n5RSedVnah3AXOmDDQVNiGe8dACJQ1VY5aKh59HPUrcQ1BzlJaw0dSN
-	 lqNQYtyipW4ld041NclZlJqIWK/f8L8X4lNFjON48mHmeTLLnwheZKYw9+LODIPgM90t7
-	 rfHfpFdCZNcv4ZpwdezYTysAmFQTbM75wWe5EL3jDiFhEJOf1OvlqyRaNs7QSXiN+Bw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055438;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9R+cegIXcv0qHIxwEjkiTd1hhtUMM2qtRy0Ei95dxck=;
-	b=1m9SC9gzB/r5sguwZz/jWSaXacdY87Si/Ij77tf+GzLkuVNEZCr/LZRygUtUrur47CJv
-	 1a3MflOeJIn0+P0pmeUYAwvsTBkw80X1Uttf+5Gd+28cD/4xI03TlqDly+FW0ujvpo/v/
-	 8GJ9cVYEKZltOWn39Joa/lUKWRWxfqzZpjIsGt1UjJcewUYVOltPhTYe83/NOh+nBLIaq
-	 vtm8li152IuofqFh9rDGGrGlEHTRdDUy/LI6DZW1Wpdj2ZNrHseCB0e5gAVAT9l1PXTZZ
-	 iaOsqBPeLuSOG9ZHUikK6f6OqfPff4M2ga321vu2My1TWoscBzwBSBtwEVju/LeeDnw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Trr5a8lr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.85
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazolkn19013085.outbound.protection.outlook.com [52.103.14.85])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48700606A320;
-	Mon, 30 Nov 2026 16:17:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48700606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796055624;
+	b=GSngUDxyMFjZ4NWVNrScKFlRDv9ju91qHGdcP6ji+1TEfqTrUUuQW7syOtX9UfSIOs/d
+	 l6q5qECnlhTqqRzrMU1BwSH/DX0PTmL2PmoL/GHEN+i18hMCjT9sZnzmD6hz2oegYGeq3
+	 FnVcUOoenK8d22KvKXset6qayHQkN8KpLqbyS6cKMCwxaLe9jMT3YOzks4PlPF1vEkrbG
+	 6KyaPYtbPeUCJPWiDfBBuCGk+BphAJSCFRHxwLDOngVbHoXuR497KBFs1PKYrVd90+v2k
+	 d/4khgiGUBkE4QEffFfB+Q3xPZYHN5CEZFChiQvvNdk5lT/dDb50oR2eoabvB+hggBQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055624;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=GODn74mOgzXwZ7p8dq2b6UOp6yPVDveVHi55eVonb+8=;
+	b=yuOrWfkmoaPs0SR0ja5fGfKlhSOrFiDW19zumCehDUouaqyWryOZh16IJ64DBbJ6/8mm
+	 TrOT/mR6bmlZGx0sDtntKMn5OJEKPzY9uFoTnc52O+HOC6BPbOPrNZ0kqUliIpkppozIf
+	 vy9RqTlmkUR1HEVEpEXqJB/zTp79Yu4gi/4cphPLHUpo824Po6HBOZjYxykqS3fEq2E5y
+	 GcXM6ns5yPY5sVxeA/jQGciPviNtzfwaDCikmLFQizV7PsI2UKzEnktbnjw8O80DAztmG
+	 z1Ma2jlBPwFO5Gf6GpU5lBOPkQZmuzAY/C7nfNgovuoj7e5pC0h13hfM7qCHTp1Z4XQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=T9ZHfUFk;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44C38606A320;
+	Mon, 30 Nov 2026 16:20:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44C38606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Trr5a8lr
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=c8QcL/k7KjX9IFMtI/LWP12A1efji6LifqBffW0O+I3sALP4bSwXaNNSurJpsFLG4oNhTuqxe+sPDdMUKunv+kCLD43KsV+hoGoftiO+lV+r6NmTRC0Yb1AXfCgP58EZo//3rTr+FLomrZnifCltQZbcG/wkrAr0Wrdzwp4/POKj+RIiaCfo+modwHFUSmhN34WOoDwbXV07JSKYhG659NEVeQXLxoCPGYvtSTrFSq8Cf9G7y2r6sgtEXGAB32ydGD+rAlIxZKXGNQ+RcKTmqeGZZBB5uVZHEoroL5GnxrXkpg3TscmtriIPFZ9u+duaPNqYTIWsFhZVA98j665kLA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=9R+cegIXcv0qHIxwEjkiTd1hhtUMM2qtRy0Ei95dxck=;
- b=MZrubqlxVvkwJLkHnwRGjt9whUsz+UD1VYkGWD4/WZ7bJEQgg+htOwt4V/OrVvLBo1ND6ECb5hXQmuFdw0VQLA8e8eLztsBQILuZB0vJNRdeGbL9lFJwM8f473RI4MjQAjkzjEtWGeDZ4Wa7Y13DFgF9LoQMtnJRU5wJPxQev/lrcKYQxCaa6KRudNQua0uwbxMjUb21Hg6sZQ5WPoXs8/ZAaqIDdXEG1V7Ykz8R6XHBB713YcCqwEiYqAShrZTqJvsliX45CQfomVgeInFal8NKuiRl2mwJFtbslutcF/IYs1vFRwtuQqd6sHIttbQj2/rzF0s1LF6VvM1Y2umMGw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9R+cegIXcv0qHIxwEjkiTd1hhtUMM2qtRy0Ei95dxck=;
- b=Trr5a8lrSOtG0x7DwuVDZFQtP1JNNRubxknqhS5Vmpcv/VY4oSNCR2ayM35UUsWAHyEDVM5pjh/a8gTiIEyUQ2cFFf7CwReChU6bgxBum+VV+YNzXCAy4MjlsBdKGzhxpZCcgv86k/IfSVvywNcYd3Er4rR5bqTtcEeU0/ZK1ZBU3a/bW5IyNqDsm+8fQp09M+NBIFbXl/iQ6UN5D9M7UUry0JzqyuNDP1GzuvjxEL1MdRIP7EwtPW3V+cmEmtTugy8RrUz/KAe2IynZ56e0L2OcqdqcDSNe/QYkHwhkO+dX6QGdxhSG+iuN6klwGKfCxopKgMRyRPsSQp5vPgnewA==
-Received: from BN6PR05MB3281.namprd05.prod.outlook.com (2603:10b6:405:40::35)
- by PH0PR05MB8092.namprd05.prod.outlook.com (2603:10b6:510:97::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 16:17:15 +0000
-Received: from BN6PR05MB3281.namprd05.prod.outlook.com
- ([fe80::5b9b:67c7:5397:c42]) by BN6PR05MB3281.namprd05.prod.outlook.com
- ([fe80::5b9b:67c7:5397:c42%5]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 16:17:15 +0000
-From: Yingjie Wang <x-professor@outlook.com>
-To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>, Benjamin Marzinski
-	<bmarzins@redhat.com>
-CC: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Damien Le Moal
-	<dlemoal@kernel.org>, Hannes Reinecke <hare@suse.de>, Dan Carpenter
-	<error27@gmail.com>, Yingjie Wang <x-professor@outlook.com>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: [PATCH 3/3] dm zoned: fix the search for the secondary superblock
-Thread-Topic: [PATCH 3/3] dm zoned: fix the search for the secondary
- superblock
-Thread-Index: AQHdgOZDvE8k/Umh7ECbIAGYivpWWA==
-Date: Mon, 30 Nov 2026 16:17:15 +0000
-Message-ID: <20261130161714.3536812-1-x-professor@outlook.com>
-References: <20261130161425.3535695-1-x-professor@outlook.com>
-In-Reply-To: <20261130161425.3535695-1-x-professor@outlook.com>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: BN6PR05MB3281:EE_|PH0PR05MB8092:EE_
-x-ms-office365-filtering-correlation-id: 07ae16a5-aaa0-433e-3c48-08df4efd65cd
-x-microsoft-antispam:
- BCL:0;ARA:14566002|22091999003|31061999003|25010399006|24121999003|41001999006|4140399003|15080799012|12121999013|19110799012|8060799015|8062599012|38102599003|51005399006|24021099003|3412199025|440099028|102099032|12091999003|40105399003|26121999007|1710799026;
-x-microsoft-antispam-message-info:
- =?iso-8859-1?Q?e3wZff1IeqP3zJh3PIzyR/7pFUwgY+qOwIfhhVQtDzaYmc0E+Ilq2DOaLI?=
- =?iso-8859-1?Q?3ICKS1McexeuvBxNKeTn8BPjPf6At8TYG3sWh1Xy0E4n/NGkArUjdPE03k?=
- =?iso-8859-1?Q?heTDaSS2W/uMTQm8GCmB/LJUjTu1KjpH6Cmm0MY9MOtpGyVJbMkYF0I6A/?=
- =?iso-8859-1?Q?WIV76QCZcQAqeY+oSyG7wkhzqopQWJz7NR4vtvapZfPfL9RA8A5xIPkFJw?=
- =?iso-8859-1?Q?Rzum6e7FyyOTPG8rQ8CDbNT91Pjn21lejMEOSDLJIms+1IHc0EYWPTXzzj?=
- =?iso-8859-1?Q?qsQz8XaY8vWX0twH2Ipv4PNmt7DcRMt7zlEmMXhOHwAv1PeEyh1Va/RJHh?=
- =?iso-8859-1?Q?IxFjzvbJzQjtjWc8t+ruA54N6aj/WdwG+Pmp2IaB9lSE6m2eLRgcvU1mXN?=
- =?iso-8859-1?Q?DNz91D9lyHyw8T+wPNGRPjR3iVdSepZ2lbgfRHK38+TF4R67+0WIDyxtE0?=
- =?iso-8859-1?Q?1l5LDBBevMygJuoBES+5T8KnytBZE5Ew/9LYH4K7mLh1+U3K2N86O388jz?=
- =?iso-8859-1?Q?eLZKkziRMHTrQGzYjqQfyTA2zv/hLqRUR52zRHtCdp2h61vuStPGcRgKmm?=
- =?iso-8859-1?Q?HZVhQ+3Fe0/9SdlaT8BWPh+HPp+dPOzXF06qdi+OzVSLaiTDmd39Vp5V+9?=
- =?iso-8859-1?Q?S5OkitvlU6sKOZ40XsCBhCF0R+XBsr+YgUEORTjjIEb34FrvrFRj0uZBMK?=
- =?iso-8859-1?Q?JzaltOs4DiZjaonWmEII32+WlMkPk+fyqTOUjab1RZjZV6vrcZERZ/jVQ+?=
- =?iso-8859-1?Q?NIkwVZNKvBDMhhTSM+MShQTVw+zobrtcvrgUB1HU3VI3GegLy7JclrFIeC?=
- =?iso-8859-1?Q?n94oUoWM+8NOIpAevmmwAPCkdRYSOcOf51x6GDxVRKSiqk48ryFZPvFgz3?=
- =?iso-8859-1?Q?hWBdNJAH7VkO0Xti6F7z2iSf6ll7EimjuAtMC6GEfKSiQ11hPgD/jpAe8R?=
- =?iso-8859-1?Q?/Yo3NHqRGGw6w/TtZpEqz+djt/i58xVG5/z8FYOkE3K7owLW+70WyscFg6?=
- =?iso-8859-1?Q?EGJ8Yq8TH42yNH1IiwJKx+oEsrtd/HSTfZljTTiCHSSVSO/pSO4R45aW12?=
- =?iso-8859-1?Q?FuWb61B88Z/7hkOFMpJXg7ffewBmGs1d9O0vKESKVAvp2Kwj8EXYb+PAkT?=
- =?iso-8859-1?Q?OZ/0WfaZKEdKGIlv9jL2FHj5nBznFIxEP7ZybFONCLfFqwH/Wh+EwWMu5O?=
- =?iso-8859-1?Q?DsHnMfPgRfKnFHcWakteQhPZ8O8T4kv8ykH0f7zjx+nMbSdh7gmHO0l5?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?FcfWfwGV3bdWdp2p2RnAOOsgncgWNk/pjvaf3NEi/vXvjUZrBPVZOx0Jtw?=
- =?iso-8859-1?Q?LgaUtUv0igkDEJ0r0FeurDo3D6SFGD0uexTL2EVBP5MUUjl62hsMID3yEF?=
- =?iso-8859-1?Q?wQBzBlbBJgQ1pgyTFSoYihdLXfjdEa2GSJezZ123JWx6bSaO/CfykQhA98?=
- =?iso-8859-1?Q?W+UNwgvH/OOyHx+sQ6trT3G5c2FdTTnw21+siDOQGKrSqVFvMsjT5QpcVW?=
- =?iso-8859-1?Q?gF6lVk+JSj3jGJ0fBYIzEllueUleJ1gFTEQNDfkvFYWy2FaZF4f1uCkmBK?=
- =?iso-8859-1?Q?fa9+/gKUA27EmrzLFM/Pu6bYm8vYwHcoPvIOciPFEqI2pYHGATuuPrtawn?=
- =?iso-8859-1?Q?OanDPCOfyX0VgqXirdfGvr/PxmPLU0ZZiPEWy6kg3gbFPWm4CPBZoS0b0n?=
- =?iso-8859-1?Q?bO4O1bPZgNLo1rnjr3ofHD/V9O580banAcV2uz4udk0AnYp16DkpOjCuqr?=
- =?iso-8859-1?Q?pIC6a4Wv2h39iEUSIpZtbjQt17fOQJ9+SueR6M5x5cX36Ql/e4r+dC0i/u?=
- =?iso-8859-1?Q?WMpJwgL/73k5uWhVrsrLx6Is5ph4sF1JbBB+ON5sEs2j8ATQjm3hliedhZ?=
- =?iso-8859-1?Q?v7EcEjmNcVnzyWpVTBBtcba29NfBLEXLmthxGcMOvIWZcy1j/ZUGVwMMiT?=
- =?iso-8859-1?Q?jk4Dyf5L73oIjkBe6DQ8mWWkvJoH0N1/WU6matV9+e7bcLFVhAYQjvRQRZ?=
- =?iso-8859-1?Q?puHWdSJ5paTQnBW5geuAUaL3bNovMJGkmMN/uXd6tOah9jICYBhCo4qHaw?=
- =?iso-8859-1?Q?N5W9+KFdFLao16GYycALtfLKRF5UAm7BaKjHiG9KF4NDWF47bKG46BOoqc?=
- =?iso-8859-1?Q?wGqKOOOSRs3gjns0+beY89VhHPVLUZx0xqkaMa2n+p7UFCjI4eroFyIspc?=
- =?iso-8859-1?Q?pzFf1fnY8Utkb+rdLNuqzFnHKy5iCkfEB38lOgN+HJHzwEyNV6ols6v7Wr?=
- =?iso-8859-1?Q?yf9U2TKbsp3eoJrsoEs6caCK9QSVM6033rz1NbZ4/MWCkS4OjVRsoyV9NS?=
- =?iso-8859-1?Q?UpeoA7JHTmuZCGFxybwjILRo5dENBx4RTZzXe8NICM48Bk/XWOt4AVnD6+?=
- =?iso-8859-1?Q?EeKTdCQveYWfEAacgp4/KmHAVZCoqYWJzuthCo2EGQY0iUAbrJD8NmqiTm?=
- =?iso-8859-1?Q?6WusBy5Rd4EEXV07wFDdd7/rmaFIZ7ot6VtA8xp2nOJl+mUlrqBrcIu71W?=
- =?iso-8859-1?Q?KshftCnrXW951ejDLZ/4k96nF+JG0C8XdZ9Jndi4sL3eci99q9oxgMDiJl?=
- =?iso-8859-1?Q?6wBCKcP+BXyamGZd1nuxOrhL6jCHc4/sTf4bjIJTbCXBKq/2kInkPe9god?=
- =?iso-8859-1?Q?RMzmldi48l5LR2VO7rjCpmbyg/Nr0SBpCuGECMt14DACwqich4fwDqigxk?=
- =?iso-8859-1?Q?n0kcnmGIxNiJ/IbdzG37gN0UAyHnChFqFnQkrD3H5OwbYSdNENT3Li5Ewc?=
- =?iso-8859-1?Q?DJEeyvcUi9791p4S?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=T9ZHfUFk
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C05931477;
+	Mon, 30 Nov 2026 08:20:20 -0800 (PST)
+Received: from [10.57.63.145] (unknown [10.57.63.145])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 06C3E3F7D8;
+	Mon, 30 Nov 2026 08:20:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796055623; bh=js7Umqfu7KjtfCXd5FRZhC1Ikr/HgbgaNyIUirchyqc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=T9ZHfUFk362PkqrCQGatTnUSLvqP/eHcPwTres7TjVE74hfF45YGTLJ1OAUCouisR
+	 W0xZ6chxbjPeCLuQNjhXzrpM76BSUtQDpKxNYScGZ6K/69/MP85op1j/bC9aQqvKPS
+	 TpWvhHaLDCNcWaGKsCC27GUL6ewj6jq2vk1QkEX8=
+Message-ID: <0c4dedf8-0552-4b00-b209-04f0a8dd618e@arm.com>
+Date: Mon, 30 Nov 2026 16:20:17 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -155,89 +53,183 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: BN6PR05MB3281.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 07ae16a5-aaa0-433e-3c48-08df4efd65cd
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 16:17:15.0315
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR05MB8092
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] drm/panthor: Fix race when retrieving the new chunk in
+ panthor_heap_grow()
+To: Osama Abdelkader <osama.abdelkader@gmail.com>,
+ Boris Brezillon <boris.brezillon@collabora.com>,
+ Liviu Dudau <liviu.dudau@arm.com>, Akash Goel <akash.goel@arm.com>,
+ Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Heiko Stuebner <heiko@sntech.de>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+References: <20261113110217.6c1513be@fedora1.home>
+ <20261113204717.35195-1-osama.abdelkader@gmail.com>
+From: Steven Price <steven.price@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261113204717.35195-1-osama.abdelkader@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-If the primary superblock of a volume formatted with dmzadm is=0A=
-corrupted, dmz_lookup_secondary_sb() fails to find the valid secondary=0A=
-one in two cases:=0A=
-=0A=
- - After the first iteration, sb[1].block is advanced to the next zone,=0A=
-   but sb[1].zone is set to the zone that was just examined.  Unless=0A=
-   the superblock is in the first zone that is searched, dmz_check_sb()=0A=
-   then rejects it because it does not appear to be in the right zone.=0A=
-   With 256 MiB zones, this affects volumes larger than about 8.8 TB,=0A=
-   which need more than one zone per metadata set:=0A=
-=0A=
-     Invalid superblock position (is 131072 expected 65536)=0A=
-=0A=
- - The number of random zones is used as the limit.  With multiple=0A=
-   devices, the metadata is on the cache device instead, and nothing is=0A=
-   searched at all if the zoned devices have no random zones.  Commit=0A=
-   b38c0ad57f8e ("dm zoned: Fix metadata zone size check") fixed the=0A=
-   same problem in dmz_check_sb().=0A=
-=0A=
-Set the block and the zone together at the start of each iteration, and=0A=
-use the number of cache zones if there are multiple devices.=0A=
-=0A=
-This depends on the previous patch, which rejects superblocks that must=0A=
-not be used for recovery.=0A=
-=0A=
-Fixes: a92fbc446d1a ("dm zoned: convert to xarray")=0A=
-Fixes: 34f5affd04c4 ("dm zoned: separate random and cache zones")=0A=
-Cc: stable@vger.kernel.org=0A=
-Signed-off-by: Yingjie Wang <x-professor@outlook.com>=0A=
----=0A=
- drivers/md/dm-zoned-metadata.c | 13 ++++++-------=0A=
- 1 file changed, 6 insertions(+), 7 deletions(-)=0A=
-=0A=
-diff --git a/drivers/md/dm-zoned-metadata.c b/drivers/md/dm-zoned-metadata.=
-c=0A=
-index 91cc8d28e524..687573bbc091 100644=0A=
---- a/drivers/md/dm-zoned-metadata.c=0A=
-+++ b/drivers/md/dm-zoned-metadata.c=0A=
-@@ -1125,10 +1125,11 @@ static int dmz_read_sb(struct dmz_metadata *zmd, st=
-ruct dmz_sb *sb, int set)=0A=
-  */=0A=
- static int dmz_lookup_secondary_sb(struct dmz_metadata *zmd)=0A=
- {=0A=
--	unsigned int zone_nr_blocks =3D zmd->zone_nr_blocks;=0A=
-+	unsigned int nr_zones =3D zmd->nr_devs > 1 ? zmd->nr_cache_zones :=0A=
-+						   zmd->nr_rnd_zones;=0A=
- 	struct dmz_mblock *mblk;=0A=
- 	unsigned int zone_id =3D zmd->sb[0].zone->id;=0A=
--	int i;=0A=
-+	unsigned int i;=0A=
- =0A=
- 	/* Allocate a block */=0A=
- 	mblk =3D dmz_alloc_mblock(zmd, 0);=0A=
-@@ -1139,16 +1140,14 @@ static int dmz_lookup_secondary_sb(struct dmz_metad=
-ata *zmd)=0A=
- 	zmd->sb[1].sb =3D mblk->data;=0A=
- =0A=
- 	/* Bad first super block: search for the second one */=0A=
--	zmd->sb[1].block =3D zmd->sb[0].block + zone_nr_blocks;=0A=
--	zmd->sb[1].zone =3D dmz_get(zmd, zone_id + 1);=0A=
- 	zmd->sb[1].dev =3D zmd->sb[0].dev;=0A=
--	for (i =3D 1; i < zmd->nr_rnd_zones; i++) {=0A=
-+	for (i =3D 1; i < nr_zones; i++) {=0A=
-+		zmd->sb[1].block =3D zmd->sb[0].block + i * zmd->zone_nr_blocks;=0A=
-+		zmd->sb[1].zone =3D dmz_get(zmd, zone_id + i);=0A=
- 		if (dmz_read_sb(zmd, &zmd->sb[1], 1) !=3D 0)=0A=
- 			break;=0A=
- 		if (le32_to_cpu(zmd->sb[1].sb->magic) =3D=3D DMZ_MAGIC)=0A=
- 			return 0;=0A=
--		zmd->sb[1].block +=3D zone_nr_blocks;=0A=
--		zmd->sb[1].zone =3D dmz_get(zmd, zone_id + i);=0A=
- 	}=0A=
- =0A=
- 	dmz_free_mblock(zmd, mblk);=0A=
+On 13/11/2026 20:47, Osama Abdelkader wrote:
+> panthor_heap_grow() allocates a new chunk with panthor_alloc_heap_chunk(),
+> which adds the chunk at the head of heap->chunks under heap->lock, and
+> then drops the lock. panthor_heap_grow() then assumes the head of the
+> list is the chunk it just added, and reads its GPU VA through
+> list_first_entry() without holding heap->lock.
+> 
+> panthor_heap_grow() and panthor_heap_return_chunk() only take pool->lock
+> in read mode, and tiler OOM events of different groups are processed in
+> parallel on the unbound heap_alloc_wq. If two groups use the same heap
+> context, they can modify the chunk list concurrently:
+> 
+>   group A OOM work                     group B OOM work
+>   alloc C_A, list_add()
+>                                        alloc C_B, list_add()
+>   list_first_entry() -> C_B
+>                                        group scheduled out:
+>                                        panthor_heap_return_chunk(C_B)
+>                                          list_del(), destroy BO, kfree()
+>   C_B->bo                              <- use-after-free
+> 
+> Even without the free, both groups end up being handed the same chunk,
+> and the chunk allocated by group A is never linked to the heap context.
+> 
+> Fix this by having panthor_alloc_heap_chunk() return the GPU VA of the
+> chunk it allocated, retrieved before the chunk is published in the list,
+> instead of looking it up afterwards. Do the same for the initial chunks
+> allocated by panthor_heap_create(), so the first chunk GPU VA is
+> returned by panthor_alloc_heap_chunks() rather than retrieved from the
+> list.
+> 
+> Fixes: 9cca48fa4f89 ("drm/panthor: Add the heap logical block")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Claude:claude-opus-5.5
+> Signed-off-by: Osama Abdelkader <osama.abdelkader@gmail.com>
+
+Reviewed-by: Steven Price <steven.price@arm.com>
+
+I'll apply this to drm-misc-next.
+
+Thanks,
+Steve
+
+> ---
+> v2:
+> - Always write chunk_gpu_va in panthor_alloc_heap_chunk().
+> - Have panthor_alloc_heap_chunks() return the first chunk GPU VA, and drop
+>   the list_first_entry() lookup in panthor_heap_create().
+> 
+>  drivers/gpu/drm/panthor/panthor_heap.c | 39 +++++++++++++++-----------
+>  1 file changed, 23 insertions(+), 16 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/panthor/panthor_heap.c b/drivers/gpu/drm/panthor/panthor_heap.c
+> index 99311abdf1e9..febc18b43af8 100644
+> --- a/drivers/gpu/drm/panthor/panthor_heap.c
+> +++ b/drivers/gpu/drm/panthor/panthor_heap.c
+> @@ -139,7 +139,8 @@ static void panthor_free_heap_chunk(struct panthor_heap_pool *pool,
+>  
+>  static int panthor_alloc_heap_chunk(struct panthor_heap_pool *pool,
+>  				    struct panthor_heap *heap,
+> -				    bool initial_chunk)
+> +				    bool initial_chunk,
+> +				    u64 *chunk_gpu_va)
+>  {
+>  	struct panthor_heap_chunk *chunk;
+>  	struct panthor_heap_chunk_header *hdr;
+> @@ -181,6 +182,14 @@ static int panthor_alloc_heap_chunk(struct panthor_heap_pool *pool,
+>  
+>  	panthor_kernel_bo_vunmap(chunk->bo);
+>  
+> +	/*
+> +	 * Retrieve the GPU VA before the chunk becomes visible in the heap
+> +	 * chunk list: once heap->lock is released, a concurrent grow or
+> +	 * return_chunk on the same heap can modify the list, and the chunk
+> +	 * can be freed.
+> +	 */
+> +	*chunk_gpu_va = panthor_kernel_bo_gpuva(chunk->bo);
+> +
+>  	mutex_lock(&heap->lock);
+>  	list_add(&chunk->node, &heap->chunks);
+>  	heap->chunk_count++;
+> @@ -210,13 +219,19 @@ static void panthor_free_heap_chunks(struct panthor_heap_pool *pool,
+>  
+>  static int panthor_alloc_heap_chunks(struct panthor_heap_pool *pool,
+>  				     struct panthor_heap *heap,
+> -				     u32 chunk_count)
+> +				     u32 chunk_count,
+> +				     u64 *first_chunk_gpu_va)
+>  {
+>  	int ret;
+>  	u32 i;
+>  
+> +	/*
+> +	 * Chunks are inserted at the head of the list, so the last chunk
+> +	 * allocated is the first chunk of the heap.
+> +	 */
+>  	for (i = 0; i < chunk_count; i++) {
+> -		ret = panthor_alloc_heap_chunk(pool, heap, true);
+> +		ret = panthor_alloc_heap_chunk(pool, heap, true,
+> +					       first_chunk_gpu_va);
+>  		if (ret)
+>  			return ret;
+>  	}
+> @@ -280,7 +295,6 @@ int panthor_heap_create(struct panthor_heap_pool *pool,
+>  			u64 *first_chunk_gpu_va)
+>  {
+>  	struct panthor_heap *heap;
+> -	struct panthor_heap_chunk *first_chunk;
+>  	struct panthor_vm *vm;
+>  	int ret = 0;
+>  	u32 id;
+> @@ -315,15 +329,11 @@ int panthor_heap_create(struct panthor_heap_pool *pool,
+>  	heap->max_chunks = max_chunks;
+>  	heap->target_in_flight = target_in_flight;
+>  
+> -	ret = panthor_alloc_heap_chunks(pool, heap, initial_chunk_count);
+> +	ret = panthor_alloc_heap_chunks(pool, heap, initial_chunk_count,
+> +					first_chunk_gpu_va);
+>  	if (ret)
+>  		goto err_free_heap;
+>  
+> -	first_chunk = list_first_entry(&heap->chunks,
+> -				       struct panthor_heap_chunk,
+> -				       node);
+> -	*first_chunk_gpu_va = panthor_kernel_bo_gpuva(first_chunk->bo);
+> -
+>  	down_write(&pool->lock);
+>  	/* The pool has been destroyed, we can't create a new heap. */
+>  	if (!pool->vm) {
+> @@ -437,8 +447,8 @@ int panthor_heap_grow(struct panthor_heap_pool *pool,
+>  {
+>  	u64 offset = heap_gpu_va - panthor_kernel_bo_gpuva(pool->gpu_contexts);
+>  	u32 heap_id = (u32)offset / panthor_heap_ctx_stride(pool->ptdev);
+> -	struct panthor_heap_chunk *chunk;
+>  	struct panthor_heap *heap;
+> +	u64 chunk_gpu_va;
+>  	int ret;
+>  
+>  	if (offset > U32_MAX || heap_id >= MAX_HEAPS_PER_POOL)
+> @@ -473,14 +483,11 @@ int panthor_heap_grow(struct panthor_heap_pool *pool,
+>  	 * further jobs in this queue fail immediately instead of having to
+>  	 * wait for the job timeout.
+>  	 */
+> -	ret = panthor_alloc_heap_chunk(pool, heap, false);
+> +	ret = panthor_alloc_heap_chunk(pool, heap, false, &chunk_gpu_va);
+>  	if (ret)
+>  		goto out_unlock;
+>  
+> -	chunk = list_first_entry(&heap->chunks,
+> -				 struct panthor_heap_chunk,
+> -				 node);
+> -	*new_chunk_gpu_va = (panthor_kernel_bo_gpuva(chunk->bo) & GENMASK_ULL(63, 12)) |
+> +	*new_chunk_gpu_va = (chunk_gpu_va & GENMASK_ULL(63, 12)) |
+>  			    (heap->chunk_size >> 12);
+>  	ret = 0;
+>  
+
