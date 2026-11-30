@@ -1,74 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795996879;
-	b=mAZJs/yKPAj3bNUYUAcj8HBtFX6xruBy4GWUuLrAR63MLb1MMYnfIaz4nRdyWlTVeRow
-	 9qIiZCPqZBdMUw+w54KYz6qCYCKthvZWe2A36Axoi48vAwKLShnlBvH4snK2xe35IAvYT
-	 WWJbiYCVnWh5NXfndrKAXU1spLxQX05DzES7fENgjr5r2P2B1YPJzoJV0KYfe3vQfeXiM
-	 zIHno5JI9K1dxNqAzWEbqD8ZZNEiH1ryLkOITGBWyLkTq5XjEGs9NOpMcgI37/0ofcEWx
-	 2Vaes8fJORZRXW9MEigOouDJq9263HWnNtVtkYxb8vfuXvHcxys8RpNI4CCS225yg4g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795996879;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Cw08wRlhFLguJjQbKcW+1316jrndBYBra1dUYjls6H0=;
-	b=Y+LcWl76JDn4l010pWeIIBQtQCdkubi5N+9zvd/u6QSxd1P1QNTPwh7R5yRjLUG5vO/9
-	 1UoxslvyA5GM5uNNPneI9soXk2YPXMzK8h4wMwEkqRjbGSWotIvC0gDxeYmzG5MfyqRcU
-	 FL4TPwTl84J60OVCVVLIL300Ms+xwI11tQEOKlzvgIwFX6OTF2zxtR9yF+kN5UF4VdKZ5
-	 M+uvXm13d08RJvgBXdi9d70kvutPJtrxn/GKlUQCjpnKaXfxjDBix1S7vsO/x3vFaUrJE
-	 On+NSGaeoopcd6mm54W45Q1ZVD7s6udCig6sYSvcSpYBKHPpdzYXYsHcXztGdRdtEVQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9A8IdUz;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795997871;
+	b=aX8O8uRxe4bv8eI1/iNklV88XSw4E152yxF8TC+WuHgwp0EMxwrBgMByaV0fa2dU2BGM
+	 pIYUA0S84CIooI+5Aclg/FcJn1bgpjYsuMSdpahP1Y8nCSsMjn3d9RHYe44a7pppiFZmR
+	 KP/dSV7BjAG/2svYs3wOvtMwTQcnki4tQsglT1sAtQP538DHyXbeTcOqeGqfFp/gLBfYr
+	 gidh6bfeucWZosma86qGFfbJZLsipbU3YuyOC3rfBijMNfjU3JOoJzS0rGWFhvw+Swm6D
+	 Dw+wMS3EBQNjDCzM0NizDCVdjXBaJMAxIdqKFj7pL4SZyvbpU/B9L1WkcyHENaqSswQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795997871;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=tGQWpuwFSuSHV7po8Eu8xNDv+6pR9wdjIF+X1vJun4Y=;
+	b=M6G3ggLjc52urG2bMXIbLZwQtCBc4F2Lh114gwUrnhbgU3kFaM+L9RNqxmoTy0e7tstO
+	 v+my6dmke7ERZBS7UFR613NvWFUvpUpp63nk64YG79f/jp5Gqlgf2S/oaXwnPDhQ+Sw5n
+	 LXlaTFKFi8/tMqePVNfXbl8LyoLUZw3y9cnQKu8p9eyn318bNm0/jEfEc2Ld7VKZW+cw7
+	 RlEpC6o4ulX8ToVF8UhkMCOmyjUyrgwOlU6FfhWpNoJrCZU8LFxN1urjE70wohLe336H0
+	 LTIU3Pc0b6RDC6L56NUjtvWpWZEWmHdZXMb8gqxOd1xJxPAYZabh2RiY9jze+WrLeeQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X72nKLuQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A87E5606A31C
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 00:17:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X72nKLuQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795997871;
+	b=hH+3XVqj/rqYl9EPzkbYHhHwS12pcu86w6BnsJB5WCo1GFvOEYwJjmqVwSocrELdet14
+	 9r7gbjYEphf0dwTAfrLIPx2yoP7z8vCBRv890OObSY21ziZtG6tL3a4Rf0Px0o91oKh7y
+	 S8jBdQCC7dl3NErmlrAlxIqDWa0z3TXz7B/cKoN+LBUyJGBe/j6Wsg9wgxfST3ioUZsqX
+	 3V7sYinc6e9e/K+1GWxzNms96Q40+bE7gx4prypHCBK8VFWkObZnjMLzRtHQ6CI4zKVrY
+	 t98nNq2Hyu3TM2eDBvVHUexBPt+gmliv+2zNJryM1um1u7v7Ii+dhX0m2x/eBu+XMdA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795997871;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=tGQWpuwFSuSHV7po8Eu8xNDv+6pR9wdjIF+X1vJun4Y=;
+	b=Ihji/cLt1UGpGZ86NoAjPInlO/1u7TLdXr/m4zasx4utM2vGVesXd9xnFZhFoHg0ldUG
+	 7bMlxsvzMUn9NPwNgaho5dGKs7VJxD7w+3MK+Jt9DPBdXDlnE07y0zt1gZ1TrA1TqErWT
+	 uzhxS73Ud7s8aWi7I2TUWbVUfpN8HpN5xFRMzGKot0qm1TWD2VlOgHlyA/aOBCqtmQ5gX
+	 YqxTUugN0q1e0lKzKtqtkBdkB4GooWBeMhbGDESlUDb2pEHQrRjwzjyrDHt+8gF+gGFVO
+	 lSocLDaN/HYyi3QyA6YJe8DTiZyWQHvKBxrbf+bJiZgWJyhjaIFbiNuUmgmURGowamA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139A4606A327;
-	Mon, 30 Nov 2026 00:01:18 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9A8IdUz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE02F1F00897;
-	Mon, 30 Nov 2026 00:01:13 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 638DD1F0089B;
+	Mon, 30 Nov 2026 00:17:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795996878;
-	bh=Cw08wRlhFLguJjQbKcW+1316jrndBYBra1dUYjls6H0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=G9A8IdUzZePby9m6FqYLX9BuU5OHFCGSxwVDxPpiDpURmGfwEYhWoQIId/oBRRN/E
-	 JXk2m7gW8Fu+sPhwOVmv3IXy/WxfJrAtFTVhAnKRUgGZT4l6xQOnyvYyDqC52OmvrZ
-	 mEctMI4Uukz4K/9yw2AOmzg9F7+tzgvBfQ4LXg0tfGcBG/0wGOW6QFtKhzf66Crn9A
-	 J/aajR0zZeZwmqVUJHtmPOJfJVF8E/qWGZhGJMmOYZ8RPR5hPT5skk6Tb9YVs5tuz6
-	 NoeR2KFYzRb8BptlKU6SoV+z0zdm84y3f9I+F+48av4fMHjYJ5DWegwiEgzrT11BrF
-	 VrbGvw9fFAzsQ==
-Date: Mon, 30 Nov 2026 00:01:10 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jonathan Cameron <jic23@kernel.org>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Tomislav Denis <tomislav.denis@avl.com>, Matt
- Ranostay <mranostay@gmail.com>, Abhash Jha <abhashkumarjha123@gmail.com>,
- Petre Rodan <petre.rodan@subdimension.ro>, =?UTF-8?B?TcOlcnRlbg==?= Lindahl
- <martenli@axis.com>, Dan Murphy <dmurphy@ti.com>, Sean Nyekjaer
- <sean@geanix.com>, Tomas Melin <tomas.melin@vaisala.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, Lars-Peter Clausen <lars@metafoo.de>,
- Leonard Crestez <cdleonard@gmail.com>, Peter Meerwald-Stadler
- <pmeerw@pmeerw.net>, Neil Armstrong <neil.armstrong@linaro.org>, Dixit
- Parmar <dixitparmar19@gmail.com>, Matti Vaittinen
- <mazziesaccount@gmail.com>, Stepan Ionichev <sozdayvek@gmail.com>, Srinivas
- Pandruvada <srinivas.pandruvada@linux.intel.com>, Joachim Eastwood
- <manabian@gmail.com>, Tiberiu Breana <tiberiu.a.breana@intel.com>, Maxwell
- Doose <maxwell@maxwelld.cc>, Tomasz Duszynski <tduszyns@gmail.com>, Alison
- Schofield <amsfield22@gmail.com>, Christian Eggers <ceggers@arri.de>,
- Andreas Klinger <ak@it-klinger.de>, linux-iio@vger.kernel.org,
- linux@analog.com
-Cc: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
- stable@vger.kernel.org
-Subject: Re: [PATCH 02/25] iio: potentiostat: lmp91000: fix NULL deref
- setting immutable trigger
-Message-ID: <20261130000110.00d93fc0@jic23-hlaptop>
-In-Reply-To: <20261129-messing-fixes3323-v1-2-f01aa73aa628@oss.qualcomm.com>
-References: <20261129-messing-fixes3323-v1-0-f01aa73aa628@oss.qualcomm.com>
-	<20261129-messing-fixes3323-v1-2-f01aa73aa628@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1795997871;
+	bh=tGQWpuwFSuSHV7po8Eu8xNDv+6pR9wdjIF+X1vJun4Y=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=X72nKLuQzAFm3ICwwvHXmveQDAnNdSwUvc1FxVEWdcwIBU5GBhxcrGxc4QUxKsNu0
+	 ZT6+10B981VYcCIAmAndyjXD26r1ineT62uo72RRqtvn9C9oUHPCI9euK8y7yyUBie
+	 OKbdvPf8iGcusSQRW0wfVr4fspqTfIDVL3v7XbqyUjKdmyb5+9ERm29kzciuL8dHl7
+	 OuRqAKNDawWS/szJn2douaXxxxmnMz4d+xD7mY+WoSkr48JSZEHGim1+MCzjKcbH1i
+	 DY+ag1UW1QsOfpAHZWnDbsjVtx3V1dyO05b9lAdxp4lPqEt2e8FiANS4JznXUriu69
+	 bWIWWW3Noxrsg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EC5864E5FD;
+	Mon, 30 Nov 2026 00:17:45 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Subject: [PATCH 6.1.y v2 0/2] nvme-tcp: sanitize request list handling
+Date: Mon, 30 Nov 2026 00:14:00 +0000
+Message-Id: <20261130-nvme-r2t-61v2-v2-0-bcb5d92ced96@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,76 +83,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMi/DGsC/1WNzQ7CIBCEX6XZs1u7WNH4KsYDP6vFKBhAomn67
+ oKePM6XmW9mSBwdJzh0M0QuLrngaxCrDsyk/IXR2ZpBDEISbQb05c4YRUZJReBodqPaWiWI9lA
+ 3j8hn9/r6jiB76t9w+uH01Fc2ublaUavEqKPyZmoosbc5hBs2vv77gGX5AD0B0R2mAAAA
+X-Change-ID: 20261130-nvme-r2t-61v2-4c74a5da2118
+To: stable@vger.kernel.org
+Cc: Hannes Reinecke <hare@kernel.org>, Sagi Grimberg <sagi@grimberg.me>, 
+ Christoph Hellwig <hch@lst.de>, Keith Busch <kbusch@kernel.org>, 
+ Jens Axboe <axboe@fb.com>, linux-nvme@lists.infradead.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795997640; l=1108;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=HCJlug75gBOep6bH5yTTHWPHwLvqCnMVv1lWcHCmX3M=;
+ b=ZOikphyCev+ryv4H8/hzdNRuqHTICQ1hSS0fnwmI6+Vi6vX0DkCK6MFdasDjzJeAyVCwBSryv
+ VyK99lyo6cXDQnUS0z/C6XlmZEDbdJ3b7CNLB++2vfcarq3AWgPz4Qt
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-On Sun, 29 Nov 2026 21:06:13 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
+This 6.1.y series replaces v1 at
+<20261128-nvme-r2t-61-v1-1-2c1875964e5c@certik.com> per Sasha Levin.
+v1 open-coded the llist node helpers; this version backports the llist
+prerequisite first and then applies the NVMe/TCP fix in the same form
+6.6.y carries, so 6.1.y matches 6.6.y.
 
-> From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> 
-> lmp91000_probe() calls iio_channel_cb_get_iio_dev(data->cb_buffer) to
-> find the ADC device on which to set the immutable trigger, but
-> data->cb_buffer is only assigned later by iio_channel_get_all_cb(). At
-> that point it is still NULL, so iio_channel_cb_get_iio_dev() dereferences
-> a NULL pointer.
-> 
-> The call also took place before the trigger was registered, which
-> triggers the WARN_ONCE() in iio_trigger_get() for an unregistered
-> trigger.
-> 
-> Move the call to after the callback buffer has been obtained, when the
-> trigger is also registered, and unwind the callback buffer on failure.
-> 
-> Fixes: 67e17300dc1d ("iio: potentiostat: add LMP91000 support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> 
-FWIW the sashiko comment on this one about leaking the immutable trigger
-reference is entirely correct. It is addressed in the series that follows
-which focuses on immutable triggers in general.  For now, just leak it.
+Changes in v2:
+ - Add the llist helper prerequisite as patch 1/2 ("llist: add
+   interface to check if a node is on a list.") instead of open-coding
+   init_llist_node() and llist_on_list().
+ - Apply the NVMe/TCP fix with only the 6.1.y three-argument
+   nvme_tcp_queue_request() context difference, matching 6.6.y.
 
-> ---
-> 
-> LLM found this one whilst I was working on a broader cleanup.
-> Note despite this being a nasty bug I'll most likely take it for
-> the next merge window as I have a large series coming on top
-> of this.
-> ---
->  drivers/iio/potentiostat/lmp91000.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/iio/potentiostat/lmp91000.c b/drivers/iio/potentiostat/lmp91000.c
-> index 53f181cbc0b8..676e5e962a93 100644
-> --- a/drivers/iio/potentiostat/lmp91000.c
-> +++ b/drivers/iio/potentiostat/lmp91000.c
-> @@ -330,13 +330,6 @@ static int lmp91000_probe(struct i2c_client *client)
->  	if (ret)
->  		return ret;
->  
-> -	ret = iio_trigger_set_immutable(iio_channel_cb_get_iio_dev(data->cb_buffer),
-> -					data->trig);
-> -	if (ret) {
-> -		dev_err(dev, "cannot set immutable trigger.\n");
-> -		return ret;
-> -	}
-> -
->  	ret = iio_trigger_register(data->trig);
->  	if (ret) {
->  		dev_err(dev, "cannot register iio trigger.\n");
-> @@ -363,6 +356,13 @@ static int lmp91000_probe(struct i2c_client *client)
->  
->  	data->adc_chan = iio_channel_cb_get_channels(data->cb_buffer);
->  
-> +	ret = iio_trigger_set_immutable(iio_channel_cb_get_iio_dev(data->cb_buffer),
-> +					data->trig);
-> +	if (ret) {
-> +		dev_err(dev, "cannot set immutable trigger.\n");
-> +		goto error_unreg_cb_buffer;
-> +	}
-> +
->  	ret = iio_device_register(indio_dev);
->  	if (ret)
->  		goto error_unreg_cb_buffer;
-> 
+---
+Hannes Reinecke (1):
+      nvme-tcp: sanitize request list handling
+
+NeilBrown (1):
+      llist: add interface to check if a node is on a list.
+
+ drivers/nvme/host/tcp.c | 15 ++++++++++++++-
+ include/linux/llist.h   | 42 ++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 56 insertions(+), 1 deletion(-)
+---
+base-commit: 1ca1436ccc68275d0b43b6a730b3940fcc46b7c2
+change-id: 20261130-nvme-r2t-61v2-4c74a5da2118
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
 
