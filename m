@@ -1,52 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059178;
-	b=5Aclme0J+KyD9FukD16U70kgLrHdfglSTd2A7/ab9/o4YXiaN8bhRONH8tti53uwGyZu
-	 ewa1wBY1DpJsOE5EdVNBczJ8RkpRQjk72zmetIMSOxW7XqAUKXIvG48nm19JghKLbEA/z
-	 wGRUEa1nSQszlqe/D9YFkZa7Y9kl2tNHxELm/QVLdsENtU8GqF3jMpkX3dekNuXIT0CTZ
-	 88dLzD6J6axrTqrK6PD8MMPR7T6xxBepOjgaZDMA2IBHi2A1frSEANs+w5kh0mGkAvv/2
-	 r+3gm0g38QiAnWc+lVIve6EaAQWrIrdvRq4raXNiJTqemAkP4eQmI3ElhyJFZNk9SVw==
+	t=1796059280;
+	b=xO5XOWSllSECbh5qBJ8GVSETZy9cUHIIYNcgC+TNhpyS/UsxqQ7o8YBbHAHEiSJ1+Ih3
+	 za50ALjplAaXI9LqNDH6dPGh/KxTQgSo/XuxhJUSjqgA2kVUPK8P6swMrh2bGFgkbMvy4
+	 I/Yu+ScBKY3PTpHEsYEUWIFuqwx30FgHCKSnG9SwoH1NHDyFUv2F9ez0Nnezo0ixw9zAH
+	 vqnuA6p59DOJVxwyTFT5lb2FZbjMHhHO6xz/6tzJuCwlGvNKNb5tLNTzNiPNV/zMJraFD
+	 ysC+fDFU2p4wDamEVBCM0F23FozAHiCKayrPnqOAqy/Gnz1lBfsTPUxuX0QN5V8YK5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059178;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=PaFeIcY8jJTZJxwBJzZhsFjZVAt2jLUrBOdIwSqkawg=;
-	b=I9DPIeOZZ/N9C9abQSn3BpBuIk/PFMpS0xOWffxVpQIuKuG7X5dn6FXNwhfGpY+dVDx3
-	 vmxYMToW07LH6EKoU+ACXNozcAWfVfo8EoeW8F5BIbyJReLf9nzt+PkEe9iF7+S8mRDKi
-	 NF4YEnbbBr/qtxzGiIiVwp55zoi7ONib8I9a8MTJnaQHez9sKWPDb1RHhGY5sH9JeIQxP
-	 1D/hgBR7oYAr77mKGJN5qjoB+TFipMa0BfEsUvUCKuTog0Y9Dy5dV4QhTYYsHPNd6Xsfj
-	 3dm/dpVrxyKrQVXh0udRiTOXSZ6e70I55B2wTQNzNvtpe1+RBw5+H9mlx7kqPq6JfnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059280;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8h13TQbSTMwmpso3YxaI+211i96fKJdtNRS5IMg4k+k=;
+	b=qYg/JbzokvtzIOZnG/LI7HkTMOIloGfpWlO9mOcWJDl5dcsezpc9PWovwjWhzi/Gb2Xq
+	 v7U9k/z+iD7PsgC1+DHJ1bfg70iCJ9RINP5ZmmPeKOvkUOMQ3TdykHqVqGY7zgapHT3Mc
+	 j+pluzoolE3/h0bNvtPSPyxzw3mEHUFPN3D8pMTu8ovPgjquqez/DkIh3FJbnyyq5uin5
+	 JCo9ciuQfrCIETr3rNFOI0McxC7VaWg+6AGtCntJa5rrw8rsryHYJ7IafhkSyweXGiqWt
+	 vKuODxB1zB8EM2iWwdIzAR2UbgG6cJ7r+26C5cUuUzDnfKOtJI6eTOUTAUzEPI4b4qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IG47OP8r;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DAA7A606A33F;
-	Mon, 30 Nov 2026 17:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAA7A606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCYelAUx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6317F606A327;
+	Mon, 30 Nov 2026 17:21:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IG47OP8r
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6C29F1650;
-	Mon, 30 Nov 2026 09:19:33 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 122D83F86F;
-	Mon, 30 Nov 2026 09:19:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796059175; bh=quNX9zIoFfJw3bVRc20VYYhiQejsxvmjFN2Os/gJcwA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=IG47OP8rcxStYY2UHcWe39RqRZa9HrHwBcTGGes8VVqJz0jfRdPeKaCToCo6Y0L+y
-	 /TzC97sqLoScn9q5pWwXKfWPhUUkn4BnrQ+7jU2+6A+vGKKTpMkna0pEsebRSMM54h
-	 OXD3tDymzxFQqalM4FLdmnsBv0jjQXqBQ72hsIHE=
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Mon, 30 Nov 2026 17:18:34 +0000
-Subject: [PATCH v3 01/20] mm/pgtable: define
- (pgd|p4d|pud)_offset_lockless() for folded page tables
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCYelAUx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86D8F1F000C1;
+	Mon, 30 Nov 2026 17:21:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796059280;
+	bh=8h13TQbSTMwmpso3YxaI+211i96fKJdtNRS5IMg4k+k=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NCYelAUxFWnvFJPMHieXarKorEXeoFhik3c8aruBmn4OVdXUsF6UW036P9EYsKgAT
+	 UuL0GegeQTJyD/ZMtYXouHbu3NDaPcJ/gl1+fUyoPykTbGZm/F6XTQ/C4vtT2PR3oL
+	 t8hwDBvAYRpzT7NeYDs/YdL7KYAixdnecgCuAVVQHcVhetAhr6igRbhJ3nTg8D6Tfq
+	 bFT/uOdnsorrYz+QdtM+BbG7w6oDoda4wu4Uk+H9eOpHN3q9s3vPFA7rrLHBknjPoq
+	 8yha0pkMW4xPRr1y7KaKotZ7quNXbQYsAmZNmYIkLJcdVsVjnrxR+cCq0pYmSbsKzh
+	 tNgkHRuVAw52A==
+Subject: Re: [PATCH wireless v3] wifi: mac80211: mesh: avoid duplicating RSN
+ IE after vendor IEs
+From: netdev-bot+sashiko@kernel.org
+To: piyus@iiitd.ac.in
+Cc: johannes@sipsolutions.net, linux-wireless@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
+ stable@vger.kernel.org, kuba@kernel.org
+Date: Mon, 30 Nov 2026 17:21:19 +0000
+Message-ID: <179605927904.3146.1761227326662245564@kernel.org>
+In-Reply-To: <20261129171732.1877563-1-piyus@iiitd.ac.in>
+References: <20261129171732.1877563-1-piyus@iiitd.ac.in>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,177 +63,181 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-dummy_ptxp3-v3-1-456081a8ed0e@arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-To: Russell King <linux@armlinux.org.uk>, 
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>, 
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>, 
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
- David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@kernel.org>, 
- Lorenzo Stoakes <ljs@kernel.org>, Tianrui Zhao <zhaotianrui@loongson.cn>, 
- Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>, 
- Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Dave Hansen <dave.hansen@linux.intel.com>, 
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
- Borislav Petkov <bp@alien8.de>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Jonas Bonn <jonas@southpole.se>, 
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>, 
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4675; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=m11hv1qaiaXC7qE0WzoPRrJrh+dOgnPkeuL8YOQBUcY=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDa/1A+QKELcvJwtrFvsXG81fXNk6tg86jlsEO
- sVWAzWpYQKJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw2v9QAKCRBt1cPRWsUx
- M8d5DACFujWFIIIkyFZ0yIoZJdLDOBQG3vNpCOfnoy6rphrk224PVoWTfk6m87AWhwHtG5zC1ke
- qc/P9stHcIVlxBN7euSiZBP09gjIWcyaj1eGWrIhjlaR3ZxDUzWvunCQ9LY8SGcB5WE26HCLll6
- L2EGurLTd2rc3Wn3ZyGNd9p7kmUwohduBnuiE3RbzC3T3claQr7bs2w7XT2TSAZRDV7e0u/dm4A
- OFeGR+diS2jg0dKS48yp7erbXz6FOqpSNuaOd0FfpmvFrnnpr5Dq9AFotQoA5A+DBvLz1UIKr+7
- W3ebVN5jzzbL2qIygQccffWS52TIUr7iD0oYjUWSiBQ44XWdPVOo1OV4GiRdEBjAxZizkQY0qsT
- xAooVwlkw5WiXl6noxFt5XIG/W5yP20MYwr1lzhOPin18L1zHyV6vnNytpvI5jjPz5L1Lc34MTz
- zLgPeideWGTJ6lfVuZyqcsjNIh8sZiYW2aLO8FENKuiSHXJGC/GEnwuejqF8f1dI6twQw=
-X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
- fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-The default helpers fallback to pud_offset(), passing a pointer to the
-stack value.
+Critical: 0 · High: 1 · Medium: 0 (1) · Low: 1
 
-Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
-but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
-pointer to the stack value like the default handlers would.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-With this patch, Drop the arm64 custom variant that did that. As it documents:
+- [High] The fix is incomplete.
+- [Low] The Signed-off-by chain does not show what role Kapil Vaswani
+  played.
 
-	Note: reusing the original pointer means that it may be
-	dereferenced the same (live) page-table entry multiple times.
-	This is safe because it is still only loaded once in the
-	context of each level and the CPU guarantees same-address
-	read-after-read ordering.
+Pre-existing issues:
+- [Medium] The uAPI policy and the internal field width disagree.
 
-Do not document this, as the double read will be removed in the next patch.
+--
 
-Also, this patch fixes the pXd leaf recheck in fast GUP to read the live
-entry rather than a stack copy, ensuring that concurrent mapping changes
-are detected when the pXd level is folded.
+wifi: mac80211: mesh: avoid duplicating RSN IE after vendor IEs
 
-Fixes: Fixes: d3f7b1bb2049 ("mm/gup: fix gup_fast with dynamic page table folding")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- arch/arm64/include/asm/pgtable.h    | 23 -----------------------
- include/asm-generic/pgtable-nop4d.h |  7 +++++++
- include/asm-generic/pgtable-nopmd.h |  7 +++++++
- include/asm-generic/pgtable-nopud.h |  7 +++++++
- 4 files changed, 21 insertions(+), 23 deletions(-)
+This patch limits the RSN element search in mesh_add_rsn_ie() to the part
+of the mesh IE blob before the first vendor IE. The goal is that
+mesh_add_vendor_ies() and mesh_add_rsn_ie() no longer both emit the same
+RSN IE. The split offset is also clamped to ifmsh->ie_len, because a
+truncated u8 ie_len can end in the middle of an element.
 
-diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
-index a474c9fb485ad..4ed6c2cd91b30 100644
---- a/arch/arm64/include/asm/pgtable.h
-+++ b/arch/arm64/include/asm/pgtable.h
-@@ -1141,29 +1141,6 @@ static inline bool pgtable_l5_enabled(void) { return false; }
- #define p4d_clear_fixmap()
- 
- #define p4d_offset_kimg(dir,addr)	((p4d_t *)dir)
--
--static inline
--p4d_t *p4d_offset_lockless_folded(pgd_t *pgdp, pgd_t pgd, unsigned long addr)
--{
--	/*
--	 * With runtime folding of the pud, pud_offset_lockless() passes
--	 * the 'pgd_t *' we return here to p4d_to_folded_pud(), which
--	 * will offset the pointer assuming that it points into
--	 * a page-table page. However, the fast GUP path passes us a
--	 * pgd_t allocated on the stack and so we must use the original
--	 * pointer in 'pgdp' to construct the p4d pointer instead of
--	 * using the generic p4d_offset_lockless() implementation.
--	 *
--	 * Note: reusing the original pointer means that we may
--	 * dereference the same (live) page-table entry multiple times.
--	 * This is safe because it is still only loaded once in the
--	 * context of each level and the CPU guarantees same-address
--	 * read-after-read ordering.
--	 */
--	return p4d_offset(pgdp, addr);
--}
--#define p4d_offset_lockless p4d_offset_lockless_folded
--
- #endif  /* CONFIG_PGTABLE_LEVELS > 4 */
- 
- #define pgd_set_fixmap(addr)	((pgd_t *)set_fixmap_offset(FIX_PGD, addr))
-diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-index 1cf739ee38aa1..9a912545a7b92 100644
---- a/include/asm-generic/pgtable-nop4d.h
-+++ b/include/asm-generic/pgtable-nop4d.h
-@@ -36,6 +36,13 @@ static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
- 	return (p4d_t *)pgd;
- }
- 
-+static inline p4d_t *p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
-+		unsigned long address)
-+{
-+	return (p4d_t *)pgdp;
-+}
-+#define p4d_offset_lockless p4d_offset_lockless
-+
- #define p4d_val(x)				(pgd_val((x).pgd))
- #define __p4d(x)				((p4d_t) { __pgd(x) })
- 
-diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
-index ff4235cf84d77..be7f6599d24e0 100644
---- a/include/asm-generic/pgtable-nopmd.h
-+++ b/include/asm-generic/pgtable-nopmd.h
-@@ -48,6 +48,13 @@ static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
- }
- #define pmd_offset pmd_offset
- 
-+static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
-+		unsigned long address)
-+{
-+	return (pmd_t *)pudp;
-+}
-+#define pmd_offset_lockless pmd_offset_lockless
-+
- #define pmd_val(x)				(pud_val((x).pud))
- #define __pmd(x)				((pmd_t) { __pud(x) } )
- 
-diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
-index eedee8e3ad68f..68df1a06b570c 100644
---- a/include/asm-generic/pgtable-nopud.h
-+++ b/include/asm-generic/pgtable-nopud.h
-@@ -44,6 +44,13 @@ static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
- }
- #define pud_offset pud_offset
- 
-+static inline pud_t *pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
-+		unsigned long address)
-+{
-+	return (pud_t *)p4dp;
-+}
-+#define pud_offset_lockless pud_offset_lockless
-+
- #define pud_val(x)				(p4d_val((x).p4d))
- #define __pud(x)				((pud_t) { __p4d(x) })
- 
+Link: https://lore.kernel.org/all/20261125043805.883952-1-piyus@iiitd.ac.in/
+
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+
+[Severity: Low]
+This isn't a bug, but the From: author is Piyus Kedia, the first
+Signed-off-by is Kapil Vaswani's, and there is no Co-developed-by: tag.
+
+Documentation/process/submitting-patches.rst says co-authors get a
+Co-developed-by: tag, followed right away by their Signed-off-by:. It also
+says the SOB order should follow the patch's history.
+
+Is a Co-developed-by: tag missing here, or should the SOB order change?
+
+> diff --git a/net/mac80211/mesh.c b/net/mac80211/mesh.c
+> index 8f88141253758..3e1a3273801be 100644
+> --- a/net/mac80211/mesh.c
+> +++ b/net/mac80211/mesh.c
+> @@ -377,14 +377,27 @@ int mesh_add_vendor_ies(struct ieee80211_sub_if_data *sdata,
+>  int mesh_add_rsn_ie(struct ieee80211_sub_if_data *sdata, struct sk_buff *skb)
+>  {
+>  	struct ieee80211_if_mesh *ifmsh = &sdata->u.mesh;
+> +	size_t prefix;
+>  	u8 len = 0;
+>  	const u8 *data;
+>  
+>  	if (!ifmsh->ie || !ifmsh->ie_len)
+>  		return 0;
+>  
+> +	/*
+> +	 * Only search before the first vendor IE: mesh_add_vendor_ies()
+> +	 * copies everything from that point onward verbatim, so an RSN IE
+> +	 * after a vendor IE would otherwise be emitted twice and overrun
+> +	 * the beacon allocation.
+> +	 *
+> +	 * Clamp to ifmsh->ie_len because ieee80211_ie_split_vendor() can
+> +	 * overshoot if a truncated ifmsh->ie_len ends mid-element.
+> +	 */
+
+[Severity: Medium]
+This is a pre-existing issue, but the truncation this comment mentions
+seems to come from a mismatch between the uAPI policy and the field width.
+
+mesh_setup_params_policy in net/wireless/nl80211.c accepts up to
+IEEE80211_MAX_DATA_LEN (2304) bytes:
+
+	[NL80211_MESH_SETUP_IE] =
+		NLA_POLICY_VALIDATE_FN(NLA_BINARY, validate_ie_attr,
+				       IEEE80211_MAX_DATA_LEN),
+
+copy_mesh_setup() in net/mac80211/cfg.c kmemdup()s the whole buffer. It
+then stores the size_t length in the u8 ifmsh->ie_len without a range
+check:
+
+	ifmsh->ie_len = setup->ie_len;
+	ifmsh->ie = new_ie;
+
+So any IE blob of 256 bytes or more is cut down modulo 256 without any
+error, and the cut can land inside an element.
+
+Would beacons and peering frames then carry a partial or malformed
+element? When the length is an exact multiple of 256, would they carry no
+IEs at all?
+
+> +	prefix = ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0);
+> +	prefix = min_t(size_t, prefix, ifmsh->ie_len);
+> +
+>  	/* find RSN IE */
+> -	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, ifmsh->ie_len);
+> +	data = cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, prefix);
+
+[Severity: High]
+Is the clamp enough to keep the two helpers' ranges disjoint? The clamp
+exists only here. mesh_add_vendor_ies() still stores the same split result
+in a u8:
+
+net/mac80211/mesh.c:mesh_add_vendor_ies() {
+	u8 offset, len;
+	...
+	/* fast-forward to vendor IEs */
+	offset = ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, 0);
+
+	if (offset < ifmsh->ie_len) {
+		len = ifmsh->ie_len - offset;
+		data = ifmsh->ie + offset;
+	...
+}
+
+Suppose ieee80211_ie_split_vendor() overshoots to 256 or more. Here,
+prefix becomes ifmsh->ie_len. In mesh_add_vendor_ies(), offset wraps
+modulo 256 instead, so it can pass the offset < ifmsh->ie_len check.
+
+As an example, take a well-formed 511-byte NL80211_MESH_SETUP_IE with
+three elements:
+
+- an RSN element with 252 bytes of data at offset 0
+- an element with 0 bytes of data at offset 254
+- an element with 253 bytes of data at offset 256
+
+The call chain then goes like this:
+
+copy_mesh_setup()
+    ifmsh->ie_len = 511 & 0xff = 255 (full 511-byte buffer kept)
+
+ieee80211_ie_split_vendor(ie, 255, 0)
+    walks 0 -> 254 -> 256, returns 256
+
+mesh_add_rsn_ie()
+    prefix = min(256, 255) = 255
+    finds the 254-byte RSN at offset 0 and emits it
+
+mesh_add_vendor_ies()
+    offset = (u8)256 = 0
+    0 < 255, so all 255 bytes are copied again, RSN included
+
+That is 509 bytes of IEs. ieee80211_mesh_build_beacon() reserves only one
+ifmsh->ie_len in tail_len to cover both helpers.
+
+The skb_tailroom() checks look at the scratch skb, not at the beacon_data
+allocation. If unused optional IEs (HT/VHT/HE/EHT) leave slack there,
+those checks pass, and the final copy writes past beacon_data:
+
+ieee80211_mesh_build_beacon()
+	bcn->tail_len = skb->len;
+	memcpy(bcn->tail, skb->data, bcn->tail_len);
+
+Can this still overflow beacon_data the same way as the KASAN report in
+the commit message? mesh_plink_frame_tx() uses the same two helpers. Would
+it also still emit a duplicate RSN IE in peering frames?
+
+The commit message and the new comment both say the two helpers cover
+disjoint ranges:
+
+  Restrict mesh_add_rsn_ie() to the prefix before the first vendor IE so
+  the two helpers cover disjoint ranges
+
+That doesn't seem to hold for this input. Any of these might close the
+gap:
+
+- compute the offset in mesh_add_vendor_ies() the same way (size_t with
+  the same clamp, or a shared helper)
+- reject setup->ie_len above 255 in copy_mesh_setup()
+- widen ifmsh->ie_len
+
+Would one of them make sense?
 
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129171732.1877563-1-piyus%40iiitd.ac.in
