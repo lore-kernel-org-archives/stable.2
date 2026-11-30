@@ -1,112 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.31
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.166.238
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796068512;
-	b=QAwNuvi1pw5bvbs0dm21GFBQTTQT+vf5wRAHk0UMBszUTkXLkK87EB8fv26p5x6gLGdl
-	 1oeAaCgoyHAonDPI/sSdajLqZBF/Oa8CG99yFY/t1m8qTdXupgYs/gTbsc5C0tPs84rmK
-	 pRIksqeCH2rJYanVEpBF+MAHxR41DSY2e4/NfP+Cy4aED8OAX4YKgYs1WddlXawHQx4SK
-	 x+UGsnq97hTwY7FicSyyZr6yA6pevgSFaPjMP31EFFvKfDuXF6b8AWKGQIYBE8gIVMThL
-	 uzqOOaMAo39EOFeeb/yzi+LRANwYzTq40s70ANDiQyPfIOgv8c3UsizKpQMqVafM8Hw==
+	t=1796068678;
+	b=1H3p1heu9DWaplWWkFyTF1YOxRYZOlM4bxIkaFIuRZgaPE0q1jZOFh+o+cA+v20cNW0n
+	 vAJ3t4/yjqLutNUfFlG3PXnfGi5e5Jr3Iyq33LGw0YS/vziGz7oVvGiuQmMqQqoDn5TdJ
+	 AMm8wTCOg5uHxCmHunBXte3lJ62F7LkqV+Er0Y0i/90fD5OUi3Xda5WihEh8Lg7Z88ILm
+	 eNyPkWDkUgYLsHa/92mq2kki8FWTy5K/NdZU/SrLbMWA8so5rbSHn5mFNnXeCSZkKjnZM
+	 /b3/VRHhu826o6rqxD1l36ygGQd01SHA7R695ww+lV+Fo6/G92zWPADsyVZGqeWCmqw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068512;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068678;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
 	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3/HDPPrWQXrUs+paQ5wyzeD4R8gSZvaPg3mffRi8C48=;
-	b=sPFhFWguenyKdz3m0rvOFgIH0dB2nfD8O0Pw+oGW7jbtHHhrkKUwJ5bPf5acjxlL3IZS
-	 BovSYXtzwBV2jB9v5TtTDl3wZ9MeEDB2BEjBGR4nNYKnM+A4vQKG0d8IDD97K8uUkV1mB
-	 BlQ1AdGSm/aXYg95+SYh8RppBSMceYGvAecOBPgB13kT0ME3oEMgss/HCufpvoHJJAiw1
-	 Uz22g1uRr/nk07qkTG4rr8XE3XcBgHUBqFDCQkQnn4Ii27d6SF6O+fZsCn8k/XWJqFR7w
-	 jv0jf6Mu+3yhIwNO6PdnXIogUattrFrj1SX+f8ogr8NbWXGxJQVPO2sysiliP0LgdHw==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=ma2yL2JCL3srbHAR+XBjA3G2WhUHs6yQexmU5qpg/Yc=;
+	b=cDV9DUIRNdT4OByXwToOossIOdL8ngYZPPUTyZbl+qRPicqYQWLq/4f+bJeklzNDox8m
+	 tL21xcBBKgZ/cJu/4AEqLu/Jsd92OpXDsmA/kb3TUWmrgLw7BF+i7YkOWb5xOPtP45e71
+	 TSN0FsYZejXi6lKeF+6Si9jmeSE0yeVjAsB7XILAtHjBh7EwvbC4W/n6FiMlTlq6lzQ4y
+	 FbS3CZkSpqVABoVPhC0e5laEAnDxvToaZq/OUoIkq8Il8DKJ5NIJjn7UeKF47PkYG5fSs
+	 IEKYlx1Y50GtUU7FH0BhAiYtZ7mgyXkqnVJtmVMppmjwHb3DS4/84OPGQqn5EC8xyFQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AIH7kGmk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.31
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010031.outbound.protection.outlook.com [40.93.198.31])
+	dmarc=pass header.from=windriver.com;
+	spf=pass smtp.mailfrom=windriver.com;
+	dkim=pass header.d=windriver.com header.i=@windriver.com header.a=rsa-sha256 header.s=PPS06212021 header.b=DJl5lZrp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.166.238
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51FA606A325;
-	Mon, 30 Nov 2026 19:55:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C51FA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B4AD606A325
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 19:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B4AD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=windriver.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=windriver.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AIH7kGmk
+	dkim=pass (2048-bit key, unprotected) header.d=windriver.com header.i=@windriver.com header.a=rsa-sha256 header.s=PPS06212021 header.b=DJl5lZrp
+Received: from pps.filterd (m0250810.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUHm5Rs317933;
+	Mon, 30 Nov 2026 11:57:44 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	PPS06212021; bh=ma2yL2JCL3srbHAR+XBjA3G2WhUHs6yQexmU5qpg/Yc=; b=
+	DJl5lZrp5dXcIrneY7k8PFgtN64kehx/xOosQZdO3pDAY4Tey4GoEEUrap28i7NA
+	A8pjeX5mhGArbcZ9KR89YuMn3ZhAMKJPCne/SVgSQXDfquMzxVLdM5qwepXmzC8R
+	BPwZr5yOGSO4FIw6xrABSo90yX2fMpd249Tn663fWAmmDFvPykw3rGAt1MV8bR5F
+	i4FhJOYcXJc5feezOdLSMFGMQ+5vjQ4esBP2V5gRPH6ulowdE1p43fVAur2COm0j
+	xrB2CHMraJvAPS1R0LdwkwymHjo+SqCBrQVyvjqiZIVgCuiATE2PF3PEixTZ49ur
+	OTTs6kS4EDDMB3ECS8nwFA==
+Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11020077.outbound.protection.outlook.com [52.101.193.77])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7u45339d-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 30 Nov 2026 11:57:44 -0800 (PST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CHoD+4/nrd2NsVpvTOCzAWKMJbWgdw6xyMSgYv2DbsoKv9MATWMubfgN7bomtQHkuBUpIdU1ByrPDEcLwBip/Z7Le9Vwlgx2f7JMOkz7tRxBD5ITYkajkXs0joljJU3FmYkSnlZq2Jd+f0cwyEUhbxnblCikuJhEvuAiwYUBkD6fcIaGI3LVTSZ6XwH73w5k6bK4VGV4NOkd2e3K373DkuTpJ8NmLhS5QlT6p1JtvJnnoe2TyxcQ/aUcBEUm+J/ryNVl1e5YCWXm/2havOwT+wyN1LkVusqbzj4NsEf3qoolZOJRGtj86EWRRs590/QobBxgs11O0qFQb5PJt6qMNg==
+ b=D2Y8APLZr15ujL1LYix5B+NUjHfsyaxU7uEA1M81vELnl1qxaWTLQA9CU2U1aGQ++3IYu8XSWmzbaGhuV3Onqm+Q0hG9zs+dif7BzaPl0pjhvGMui03/9Lx9PNbKARRDWz2DpCq1TwYtW3cdS/2bF54SwWFDbKxTX62KXKKofm4uKEz4b4zCSDGYrhhShD8OBzWClV8uNSrw8fB7cLSdxY+SFnJiZGC71BxaXtzIQUc0XbZgh4iIgAkzvMiFnzDSR+zpOzzSpZzIJId1H1kRf7joI+GbMkQHtA2wIdeoCs8bzs6nNwEi7w343uft/03UrqPJ2vMZBAek+g9Kj6Y5xg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3/HDPPrWQXrUs+paQ5wyzeD4R8gSZvaPg3mffRi8C48=;
- b=pMlVd5wBUuEe5KfL/f+DC4kGYzJORtg1OlFPdI4Dh1XxsscK44jY34ynFeV1WhZZ5Uxg1rDJ/KBfAVSITeDyWVbTfW2Qg4zCcV8+++BbAkvWu6vAE67qnyUVyLFasZersZUQ0hmr9VoEUjjChTsqekzoZ2ibVonR/OyuS7HnMJAoIcaeh0NY4p5Nqi8Vco+knnziWD1TrY2avpDGnFTBu1ABQSgw3ajrdNeRSOYxgcY5DMVJfftDBdqQFi7hAgIrXx004H0qaPg8+ahxcyvVXJ0gsmg/nL+od6AzDppIBIn3eUmEJIEuW6ztK+jJkyxdMNB1MQCYmPf6dhpVoxe2HQ==
+ bh=ma2yL2JCL3srbHAR+XBjA3G2WhUHs6yQexmU5qpg/Yc=;
+ b=OUJI+Wrp2J+cAQiNa1V44ZCN8Wce0nhviXMACj9mmRZLwp1d57ylJjaOyoo3cNpE6bJ857ju4NCVWG02in9ayUuVqyWAcBvsRxzBUkR91ggobPbW6UUwpOAf0qAY8NUmTrdCW5R1eoTYOHPn/8XkqaAyZs+4WcaWVexYm8JJtJ9UmrrqnhfUSrzhCxFyMvBwxosHEa/RFPRleuElRUGN3HEIbTdkw5oE3Lxu8djRMosZCFA7xryfHsh+ESboiVimEipF0AHeUoWSBG+5VVV/zqK5OVY1gK0qCJ3FeJ6OjvolyJ2J+U1+2w78j6KIJ/bKBGaBtzYWzJMEaA+zSP66ew==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3/HDPPrWQXrUs+paQ5wyzeD4R8gSZvaPg3mffRi8C48=;
- b=AIH7kGmk4+tAco5oulz0jj9D8l85L0R3znShG9qz1QBsPVDfBqGlsjAR8XIOKgm+EBu2H1TzB0piSuq2eSWpdCSod9/SgQcNx74EMvyYZ5oYBHWbwdycmAmrRx1s1ONgcjMmnQXPlRH+JIjl8hkgdzfgLdWjeGIlOm6Ge98DtI8L7ZlsCfptzkEwuSnNsgS9nBLmcE2iULhzk9TnzWwnIVj02IxQsz6lJ8Srfw5elON0L3cgZobEPlnU3DSisQz/z2OQVX3W9lmsaJ/Cef+w5ZCf3GTYcOuCuxyrbfWChBtbe6f2rGHVQYmAOrP7AyS9S9AmOrH/6BoWwHULkt69Pw==
+ smtp.mailfrom=windriver.com; dmarc=pass action=none
+ header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by PH8PR12MB6820.namprd12.prod.outlook.com
- (2603:10b6:510:1cb::13) with Microsoft SMTP Server (version=TLS1_2,
+ header.d=none;dmarc=none action=none header.from=windriver.com;
+Received: from DSM1PF4FC338516.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::147) by DS4PR11MB292207.namprd11.prod.outlook.com
+ (2603:10b6:8:4bf::12) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
- 2026 19:54:58 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 19:54:58 +0000
-Date: Mon, 30 Nov 2026 15:54:57 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Bryan O'Donoghue <bod@kernel.org>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, iommu@lists.linux.dev,
-	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Robin Murphy <robin.murphy@arm.com>, Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Leon Romanovsky <leon@kernel.org>,
-	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
-	Honglei Huang <honghuan@amd.com>, prakash.gupta@oss.qualcomm.com,
-	Alex Williamson <alex@shazbot.org>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
- reserved IOVA size
-Message-ID: <20261130195457.GW114472@nvidia.com>
-References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
- <CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
- <20261127115849.2780625-2-m.szyprowski@samsung.com>
- <nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
- <20261127142912.GK114472@nvidia.com>
- <dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
- <20261127172626.GQ114472@nvidia.com>
- <jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
- <0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
- <21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
-X-ClientProxiedBy: YT4PR01CA0432.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:10b::27) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+ 2026 19:57:41 +0000
+Received: from DSM1PF4FC338516.namprd11.prod.outlook.com
+ ([fe80::8797:4dca:b2a:cffb]) by DSM1PF4FC338516.namprd11.prod.outlook.com
+ ([fe80::8797:4dca:b2a:cffb%4]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 19:57:41 +0000
+From: =?UTF-8?q?Juhandr=C3=A9=20Knoetze?= <juhandre.knoetze@windriver.com>
+To: dmitriy.korovkin@windriver.com
+Cc: lpd-eng-osc@windriver.com, juhandre.knoetze@windriver.com,
+        "Cen Zhang (Microsoft Security FORGE Labs)" <cenzhang@linux.microsoft.com>,
+        Xiang Mei <xmei5@asu.edu>, AutonomousCodeSecurity@microsoft.com,
+        stable@vger.kernel.org, Namjae Jeon <linkinjeon@kernel.org>,
+        Sasha Levin <sashal@kernel.org>
+Subject: [PATCH v5.15.y 1/1] ksmbd: fix tree connection use-after-free in smb2_tree_connect()
+Date: Mon, 30 Nov 2026 14:57:29 -0500
+Message-ID: <20261130195729.262623-2-juhandre.knoetze@windriver.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130195729.262623-1-juhandre.knoetze@windriver.com>
+References: <20261130195729.262623-1-juhandre.knoetze@windriver.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: YQBP288CA0016.CANP288.PROD.OUTLOOK.COM
+ (2603:10b6:c01:6a::15) To DSM1PF4FC338516.namprd11.prod.outlook.com
+ (2603:10b6:f:fc02::147)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -117,106 +116,306 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|PH8PR12MB6820:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6e0082a9-0fd1-49ba-f88a-08df4f1bcfce
+X-MS-TrafficTypeDiagnostic: DSM1PF4FC338516:EE_|DS4PR11MB292207:EE_
+X-MS-Office365-Filtering-Correlation-Id: ea156276-9631-453e-ff01-08df4f1c30fe
+X-LD-Processed: 8ddb2873-a1ad-4a18-ae4e-4644631433be,ExtAddr
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|7416014|1800799024|23010399003|4143699003|18002099003|22082099003|56012099006|11063799006|261022075727099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|261021121427099003|261102123227099003|10067099003;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|52116014|376014|38350700014|10067099003|56012099006|261026140227099003|261026121527099003|261028144727099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261102124527099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	pURiLmcdJL1EmAR5u6julE4pxT9R6NA9Z2akdASLUWacl3kaUjcCf1f5JuldHN5ahy8EDDuX8xklL0mq4SAn4qSSxXA82i15v54LVOpR0gPHAgiEp3mbZVEpJ0UFz21O9vO6oUW3jdEXuiAXLKWtxCGdDFvDk9hht7IMxdD5mKF+pNOo21K+tPayR3AYdeJuNO8b7DinVzFefqLgQS3sjRwYa/MMSke3Nd3CHHXEFQKJauKjGo8M0lvvyFD3c9nezo0Xejg6n33iL1lO3sbQpbBWUbSWeEy0tYh8m+IFB0q15k+cQkJ9n2E5zNRnRV5gUaOL5oeD1fI7yZWG9nqcy1fcfK1fhPc5hsiewZlLwd54VN3aE4a8i1VUW9JD4WX3vg4veTYvJdzKsBm4GCXTFyMOR0bMFMu7d12OEtJSD+zCroouF33uO8AZOlh7F4x9kIjaF8mKt4ZWw6L9qbODRkr6Ka48P98hvFhXHa711ncrEQMEr9TWaPVoGbWZMlRJgSSvEPGuFQ/519hfTkI1LBiuDjptDCyZuw1GOVinP4R8CsiALnQ02IaBGVJDHTwtVOIC5G59HZPRVRlGTB/ObDpRphpMmGEOlopfgVLUwy9ZimQT5myeQA/kiCHjv7+JhAdiouz9qnHtKoo3HIahTo4PseWdExDpmc3TR9mxSyA=
+	EgsKYejJrC0FPHF4Av7VchDIpAAHE3hHYetBEMCEjJrI1svfEwUgbDEzcfVFSQBDDTpywFNcBWE7mbAJvlD65SMCaWNuEaTBSr78n19yXPiVmCKM0mfxxd8ubJqbgg0bekskTY3MJTB7IjB9ohSutVGjWwxmn7GUUZTwazOzjpiBn1KAFrR5z4HlCPhZOALNGkJ5U0MrT8wQoQgIjBCEi2StVYb+R5LU9hlXqCT5/sYVrcFjLfxj1don9K+RUUqhw1Jka62ON3h4r5pf1QAH62N7JzGahxwbZKcmhjKgJU38DNnMUSagC6KVx2Al6l/MlzdSft/bs1VTLTWVPEiu6Kvu6ipa343XSQqLmfQBuOIhCjvJXCpFCkmnWbL8PTomh80L5plp8Ywq0p1Yeq/7h6EihYp1bGYIfx0JDnDoDIyA/e4YB7yJTy8PeQ6mNJNvKrDA/KNkzE7FA+cGsG8d1DBofsE7LIpn65Gc3DoHhTg+1EpJGPd3bqJilNWbtVv37+j+pAQyyUyrYNVMvUMSynmrPpfAVa5OBJ7hM8yKRfsXbIgGp2cgt5ulRggk9XE4g1+oC7jgC593azpZ5H9Fa4ofsuUMOAjEZNRQ/mAxcqvFEmxZgfthOTYULTRd4WMmMcVj/by/DHm2AcFOX3Gb2RXTiYRYwxwuxut/iD2E7l9Rhaf41fgkrH5TL7JtbpI0bW4SfHHJTgWBVlytHsAfYA==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(1800799024)(23010399003)(4143699003)(18002099003)(22082099003)(56012099006)(11063799006)(261022075727099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(261021121427099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DSM1PF4FC338516.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(52116014)(376014)(38350700014)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261028144727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102124527099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Mbqxj5vQIV6sF5BpJQzThziN9ekabxtNi/NjJlBSbn8W2DTuxHqtMzO84aiY?=
- =?us-ascii?Q?F3exY7OkeTJ9awb3grIF7XD0mJA/Qin8Ips4vnIKJaxUpd7r38ul6syYqExm?=
- =?us-ascii?Q?PX9YAScumHaqQaXTiv3ChBzUQytL4NK6/zWs5yWTnWJKfEMLxUn1OwaAZ/My?=
- =?us-ascii?Q?n9RhPwdUgSEwjZX8xx0fihzvOtRxwcvbrWFkZVSJV31ld31BFR07GHZCL4TH?=
- =?us-ascii?Q?8lGxCrnkMY6zTiJA4PoJbdtUFHV0NCU+lE5u7v0sipfuixtbeFXLg9/2OHDq?=
- =?us-ascii?Q?WrvJet0KDWolenXBtuv9b/zOB1LCkHmSBcspn/FgDw5gSZJpBVI8U5vPmBBH?=
- =?us-ascii?Q?gYx+X+2IqmwzfKl4jhfoPypKlidulFYOetT7TJx7PjdKJInR4Z7OKk1cHk8d?=
- =?us-ascii?Q?Xgw9RAapSmuTckbRBw/iAfVaQIvtT9/MZXGpLfHVx/2dD+EoIO1N6WID2RbY?=
- =?us-ascii?Q?3UMi6CTPpTF64qKw4nNjAUerHgo694bqUo2ZulpLXFBvQwbiNNSjFp2P8RHR?=
- =?us-ascii?Q?qAtvwmwUrbmAe3SUbhfWTD7dgJuII0sPNUoO8uAJXMcVy6SfySipFjKBIJ0U?=
- =?us-ascii?Q?W/CANsEi9AIxevUixpgLp2xBN5n5FTEglS3d6suOVBerAIo6Ind/CddMb3Ee?=
- =?us-ascii?Q?enGi5tnE79BNPUSE3Is/ARRjG8YFtw2RKJRtKPYSryjglCjzc0BMi69L16jP?=
- =?us-ascii?Q?Ky2Wh2sMUykN/tzm3X0OBfrDyMMbYNEXHKk2TT3IRBu5q1MJa8SFeRcM5Ma0?=
- =?us-ascii?Q?VR/p37e/LmtlHCK4XsoIn2M5sSiZJfwQaj6mAD0OMg2LURBzk1cFyZWrARk2?=
- =?us-ascii?Q?QPvgI9Ti2YQv4OLNlz+1exozTI9jzLz5QTelJX57X7M1fG6oMvAqD5LZJzN1?=
- =?us-ascii?Q?axxluqUFOU71klA6oj63krEYnQVZPMd9hSCmi33jvlcX5ut/uwrj0Gpk20Gt?=
- =?us-ascii?Q?B90D/ol8AKAU/Q0UK6Ps8qJHKNfVKISybsZ+Qu8jN3npMbc4JdHUKPC+BA1g?=
- =?us-ascii?Q?cSXwTYuhh6ciXcl2kfTfPeEMfjnnMj7ScPAPOgB4EA08ohpb3QLvfPqH0oxw?=
- =?us-ascii?Q?ItEEdHxgKB6EV9JfL7/7gqaWyhn67jzqELn67lnxWQa4LUo4Pf7Bh+f0Jly2?=
- =?us-ascii?Q?9rQUJVvPt3UkyuN0gG3Sul23wD4/UEh7s51e4umSU099CFD+yofvRhJRvnVJ?=
- =?us-ascii?Q?mZ94LX2qzPX8Kbwk34/81GLAQtg48Kkkp0IRNPBxh0x7dXxqODB7sG5rOAZh?=
- =?us-ascii?Q?Kwqgunge0F17Ov0cZ2bvAPXdPfFSVWWuXTC9l5G+wIX4m7Y6q7Uk8ZnRpmuH?=
- =?us-ascii?Q?fQB34sC11jPRaG0wttMdVOl727BvBodE0VGOSujxEPAoO0pLbGRT4ucrTAoo?=
- =?us-ascii?Q?eU63krjGfhuHq7huUvhE2QjI7HzieCEdxxK59Ej+ASqId4sYKiMaYWucjTiX?=
- =?us-ascii?Q?/cUXWDeRcH7YnIgtz4e02TOtVWn4MYVxGyB0qrdJW9uYnkktlBmxasI8faHH?=
- =?us-ascii?Q?7n42WZJS0YEbeqmxUAW8zmX39arEY/bibSrcv5nAYxBEs5Sqg7PHqYNWtG47?=
- =?us-ascii?Q?cTFFVGYOoUq1SrjS9eusIbAAVxDn8satdumCTfVnhn7fqoCBdcPbqS1xRz1/?=
- =?us-ascii?Q?lpmDaPodL5xpIqZCg/jZar6faeT5OHdoiXGdYO9tYQaw03tqvgelOl5gJmLq?=
- =?us-ascii?Q?otDFalFIitMO5wubFRzJnlCq8or8JgL34uSdnJUoWpLChf26?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6e0082a9-0fd1-49ba-f88a-08df4f1bcfce
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+	=?utf-8?B?WmxHZXBiUzl2Ri9FU3Bhb3UvcVgxNFBOdWgzVmloYnlET2dnaXVLWkI4SlZM?=
+ =?utf-8?B?OGxnSVVkSG9aY093ajdBTUt3RW04SFljckVmbUtuSUs1Y1c3MlVvQkR5K0Vu?=
+ =?utf-8?B?akRHYTExVTdUYUMvUkV3Z2ZXUksxUGc2cFdIVlU3SVYxcGlCNzhEQTRzSFhp?=
+ =?utf-8?B?MEc1RUMrREIzck9XRHowTVB5ckEwNkdZWnh2UEVSUWM1WWllWE5ZVFhsVWZR?=
+ =?utf-8?B?NkZSdjFiNVZnMUZoTkpSTDRSNDFmajIrQnB0eFp4NTZ4cXI0MkprdjgvL2ZE?=
+ =?utf-8?B?eU1OdS9yNHlJVmF1UWtmYmxTUGd5M3RUSk9XOHlqRjE3V2NqSzRUYjBIM0NM?=
+ =?utf-8?B?V3ZXaU5KajRCTDJxd1UzSnNNc2pWQ3pmNlVqWnJ2Z3RpUXpaOEVTSFRWeFJU?=
+ =?utf-8?B?NkxWUzh2UHd6UFdhQjNIRWM2aE4wMDRXeDZJWHIvUmlacEl5RkhRTTJRSUx1?=
+ =?utf-8?B?Ulgyd0pSQ3UyVWYwMnl0U2hRdUlmdElKbTl3ajNPSHhZU0RyRDdxbkdJUHdz?=
+ =?utf-8?B?bFhvR1VMREpROVJBd0RQbXd0SGJnZ2tKTlZHc2owbGhZYUNVcWY0VUQ4NHpV?=
+ =?utf-8?B?cTF2K3VhRnFWenJMWC94RWREWGozVE1XTnlJRkEwQWt2ZDIvV0pobEZqTDZP?=
+ =?utf-8?B?ZTgxb05SVDVxOEVKMDZXYURYZEkzcWovWHd5SXlWcVBCMVVBK2tSRVNvSmRI?=
+ =?utf-8?B?enhUemZqTmlFKzc3ZUYxZ0gzUXVaYmNwUWhUd2I1a1RYSVh0L3l5QUZud2JH?=
+ =?utf-8?B?MU5oeWFWRUxETC9Ra2t6TXcyeWo3N3dUektCY1RSaEQ0YW91Zy9yS3RCNkNC?=
+ =?utf-8?B?cHdnMXFFakpVMlBrS0tXWHdWOHVmWXUycHAvdnVDb1R4SXE2Zm55dUhZQk5C?=
+ =?utf-8?B?MEdkQ25DSEZvbDROYzltQnNmN0U0MC92c25lelNCNEk5cG5nSnIvQ3VYUVg1?=
+ =?utf-8?B?S1Eycy9oRnNGdHNiZ0NZV0VnNm05blRIYnFkYWJHUUt3cnYxMjJiaHUzVE9P?=
+ =?utf-8?B?WjFtdlVwWFYwRVR3NTdpaERHdTcvSHFIWTZUMlZXNjhEQi96TkhLT1ZIZ21i?=
+ =?utf-8?B?VmRSSnR2Z2JBVE9XRFRDMjBQa2RxWjdNN1gvbDQ0OEdPbjFvcXVNeG5iK0M1?=
+ =?utf-8?B?RXRiRzUrTURtb1NxWUtvTGxXeG5rM1Zob05ZeGJSYVNFMU8yQlZ1ZGFjZDcy?=
+ =?utf-8?B?YmM0dGRULzVIdzVycXJyMVorek9CcVhPUWh4MmREekN2YjA2ZVZWSDF1U1Yr?=
+ =?utf-8?B?enhJdkM5ZzRacEY2WDBnNHByMTVxNENFZWNtQmNNK1VVR3NHYm8xa2hlS2Jk?=
+ =?utf-8?B?TmtVeEx5b0lXY1VDSHN5WU1WeWMzdEhDem5NUWFkM0cyNUthTE84N1ExWGhy?=
+ =?utf-8?B?QkcrQ29aT0hxc3lLbXVuMWJDdGxLSjUvNVp3WEtvNnJhd3prR1VWNUFIRTR5?=
+ =?utf-8?B?VVJCMFJzOGg5amtEdXFxRmVuR2pZcFYxV25SMUhEenRHZkdvWDlkMnRjdUFy?=
+ =?utf-8?B?SnRsUitJSWxEQlJhTGlYODZxYml4WG93QzBMVk5NUGxvT2Y3R1o0YlJGODgw?=
+ =?utf-8?B?REJ3SXhRdnRQcmZOaHJoVE5scTlGTnViaWk5RnBDMWtTZnpVZnAzQTFUamZm?=
+ =?utf-8?B?WDhpTGRPL215aTdZMWN6T3hueml0MmJ2MXZNR0ovaGlnWE5UNFFxTStXQnBs?=
+ =?utf-8?B?VW54bmdLMmJOUUxUcit1aU90L1VIZ2R5dVh5MTVCRUVnc05ndTB5RWhtQmFU?=
+ =?utf-8?B?VGRrVzFzaTQyTkVMYnFSTlB4eFY0V2RmUlZZVWdITlRLclRWMm9QckdBMlRT?=
+ =?utf-8?B?eVRVZitIVk1LS0MwUkw4RHBNUkxndWpEVmNSSWVWSWo3Wm9lcU1tYmJnak91?=
+ =?utf-8?B?angwRVZkbjFwaGtKODQ4MjJ6VmgxeXZRQUs2eVJRMldFMk5FejVJU3hFcndE?=
+ =?utf-8?B?UlV5SlA2c2lMSThub3QwMTdQVjV6TENHMFliK0hYT1ZuU1doMVlFSUVnNE9v?=
+ =?utf-8?B?bHIvUUcxdWFvMjJmVVVXcEFIa2FSemt5Wmd0R282YlZRMCtSdFhqNnMxbG9O?=
+ =?utf-8?B?YTVoRWVNaWpsVWVFeTlJRzVQKzJMUTVCbmxUWDNrZmx4UDBTRnBUWW1lWFlx?=
+ =?utf-8?B?RGFXSkwxRE1KbE83RDVIRVJsR2YzUlk2NVc0NGtFblZCWTJLT2tUR1JTRWth?=
+ =?utf-8?B?ZVc0eDRXTk5pN09zaldZcnNPRzQzdFRKU0Q2d0pvejdRdEZYRm40Zm1QdExN?=
+ =?utf-8?B?R3M4VFRyWDYrTElUK0pTdmlSWGNyb1FVLzQwZFRscFpIUzVGRzN4UkFmQXFy?=
+ =?utf-8?B?NXVROXBWOEVqeXFCUEFpeWxaYlVzZy9BZWpDb3c2alM1TEhudkRSQis1dUIy?=
+ =?utf-8?Q?KNC0tYTqFoN9VHKo=3D?=
+X-Exchange-RoutingPolicyChecked:
+	btaxVK+L1Ws2ejqtyAY4XLVGo9wurPB7WFTYtFtK9GkJrmesO5KICQfBjA2HOycMjjm5HJEA3AZuZIUFBRK/PzM0tlXbxXwnYvEeO3xv/SEYN2BY9nB/xMpTCWnV+W5OevzpOrg1SvhhGVRCdCVw3+3gIwfC8Eu235DzvxnZVs/OG/yH+YX4j+8yOj9hNInMyD8LpRXzaUUNuss8gl6pfOJO+8hmTfcR2M91s5uMYUnH/JE1WikPHO9zSBSv4hZEPLqyDc0idk12i7MBAfmV6PbC6vowsyfxyLySpksRc6ISLHuatKDcrg8sduEUisug0Be6dzAvFI/C73aGrBBHbw==
+X-OriginatorOrg: windriver.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ea156276-9631-453e-ff01-08df4f1c30fe
+X-MS-Exchange-CrossTenant-AuthSource: DSM1PF4FC338516.namprd11.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 19:54:57.9938
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 19:57:41.0763
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 2CPM3UHrD0lH1BvzHJLR4W18TF0FXcDsWigrcK3BnFr132NuB+24HiOKHCJm/BUk
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6820
+X-MS-Exchange-CrossTenant-UserPrincipalName: YfmXRzbitWzu1/vn/1ciiuea5K1m8VBSZoSQdJybH5fMksUMAF2z6N+wNvwqBmoqTrKmtUMYTdZQ+zlWdQhQ5KQ2NWuTB9Wpa2JVr0gBZUY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR11MB292207
+X-Proofpoint-GUID: 2LJjWYqTgH25S_5C6cMZpz6-CARwm4L6
+X-Proofpoint-ORIG-GUID: 2LJjWYqTgH25S_5C6cMZpz6-CARwm4L6
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA3OSBTYWx0ZWRfX/Lskz6IcKaEe
+ uXua8U9RwLH8vXhlraKBIHFDD7KlXp3eS/3844e6jxjfKizAmmDDhlOVaEGEv+V+U9LGqjl6ni2
+ yTrzbJPoplyG9a0FD2GfhIzMiQMn1Kt+70WBvOCW2twDUAfz8FAW
+X-Authority-Analysis: v=2.4 cv=NqBE4MdJ c=1 sm=1 tr=0 ts=6b0dd538 cx=c_pps
+ a=0f5ZEuiVSdGWuY0eyBan/w==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=M51BFTxLslgA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=bi6dqmuHe4P4UrxVR6um:22 a=HK-ge7EqtdluswH-FwHe:22
+ a=yMhMjlubAAAA:8 a=VwQbUJbxAAAA:8 a=t7CeM3EgAAAA:8 a=SwuZNGzf_wbJJ37oRG8A:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=FdTzh2GWekK77mhwV6Dw:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA3OSBTYWx0ZWRfX1VKbW/a88lxj
+ VIwns0T1gYIG5LBAflzwHFnunK+hVb/L2s/ZDxbcKgFDMffpITXYhOS070LfjcSJ3G0rPY8wCBB
+ TTJos+ztVE9w7icgBnvo63WzloJurFCyOz1rusPrL6catSXf23LYYHxC54OLNBRj3QrIlw272zh
+ Bov215NowmfArSUwJNQP2cH+4PjONCfxmyK1imztm/IiCx2kMm8oeHNBPRVV8GWxuFKI2/b23NH
+ 44ePKzeAb6JQdLk+XMtHSOLJqasUNzFuie4ZgVtXINj4OJl12Mh5yFQ8cUkF5xZAgDNrkOLOdfO
+ 3PctTqC4Twp4mKrKNCp2CH+FoqtsoU/FIIo+i7rxEghBrL6+cxGdENEZyz8hTx3g21SXwnkpu6v
+ khrXNEnH7dv0IKtCMRViCNWyXcZh7LV15xhHJt0j7hJbCclNIeb7HjqWyzOfDhFzG7BStA9tG2F
+ ZeEnMlVkVw7B/QCKohA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_05,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 clxscore=1011 phishscore=0 lowpriorityscore=0 bulkscore=0
+ priorityscore=1501 impostorscore=0 adultscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300079
 
-On Mon, Nov 30, 2026 at 01:10:03AM +0000, Bryan O'Donoghue wrote:
+From: "Cen Zhang (Microsoft Security FORGE Labs)" <cenzhang@linux.microsoft.com>
 
-> The other direction is to have venus and iris register their own IOMMU
-> domain and then the address allocator they will provide places the floor at
-> 600MB for the SID.
-> 
-> Jason, do you think this is the right approach ?
+[ Upstream commit b5ec6c462aab1062cf5d1e667ba7c6442f737055 ]
 
-There is yet another thread about this too, and you shouldn't this
-because you loose the DMA API and all the cache flushing it gives.
+ksmbd_tree_conn_connect() publishes a new tree connection in
+sess->tree_conns with a single reference and returns its pointer to
+smb2_tree_connect(). The handler continues to initialize the object and
+build the response after publication. A concurrent session logoff can
+erase the connection and drop that reference, freeing the object while
+the handler still uses it.
 
-I suggested that people who want this should follow the old design of
-PASID to get a dummy struct device just for the DMA API to use with
-its own private iommu domain.
+BUG: KASAN: slab-use-after-free in smb2_tree_connect+0xe3d/0xf90
+  smb2_tree_connect (fs/smb/server/smb2pdu.c:2872)
+  handle_ksmbd_work
+  process_one_work
+  worker_thread
+  kthread
 
-However, that still leaves us with the issue here that the DMA API is
-not aware of the weird HW limitation.
+After xa_store() succeeds, take a second reference before releasing
+tree_conns_lock. The original reference belongs to the xarray entry and
+the second belongs to the creating smb2_tree_connect() handler.
 
-> drivers/media/platform/nvidia/tegra-vde/
-> 
->         vde->domain = iommu_paging_domain_alloc(dev);
->         if (IS_ERR(vde->domain)) {
->                 err = PTR_ERR(vde->domain);
->                 vde->domain = NULL;
->                 goto put_group;
->         }
-> 
->         err = iova_cache_get();
->         if (err)
->                 goto free_domain;
-> 
->         order = __ffs(vde->domain->pgsize_bitmap);
->         init_iova_domain(&vde->iova, 1UL << order, 0);
-> 
->         err = iommu_attach_group(vde->domain, vde->group);
->         if (err)
->                 goto put_iova;
-> 
->         /*
->          * We're using some static addresses that are not accessible by VDE
->          * to trap invalid memory accesses.
->          */
->         shift = iova_shift(&vde->iova);
->         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
->                             0x70000000 >> shift);
+Keep the references balanced in every path:
 
-Is this HW or software that is motivating this carve out? I was never
-clear on that..
+- On normal exit or an error after publication, smb2_tree_connect()
+  drops its creator reference. Error cleanup also calls
+  ksmbd_tree_conn_disconnect(), which drops the xarray reference only if
+  it removes the exact entry.
+- SMB2 TREE_DISCONNECT uses the same helper to remove the entry and drop
+  its xarray reference. The request's existing lookup reference remains
+  owned by the request and is released by the existing cleanup.
+- Session LOGOFF removes each entry and drops its xarray reference. If
+  it wins the race, later cleanup sees that the entry is gone and does
+  not drop that reference again.
 
-Jason
+To enforce this ownership, claim the disconnected state and erase the
+exact entry atomically under tree_conns_lock. This guarantees one drop
+for the xarray reference and one drop by each in-flight user, regardless
+of which teardown path wins. If logoff removes the entry before
+initialization completes, fail the connect instead of marking the
+detached object TREE_CONNECTED.
+
+Fixes: 33b235a6e6eb ("ksmbd: fix race condition between tree conn lookup and disconnect")
+Reported-by: Xiang Mei (Microsoft) <xmei5@asu.edu>
+Cc: AutonomousCodeSecurity@microsoft.com
+Cc: stable@vger.kernel.org
+Signed-off-by: Cen Zhang (Microsoft Security FORGE Labs) <cenzhang@linux.microsoft.com>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Juhandré Knoetze <juhandre.knoetze@windriver.com>
+---
+ fs/ksmbd/mgmt/tree_connect.c | 28 ++++++++++++----------------
+ fs/ksmbd/smb2pdu.c           | 34 +++++++++++++++++++---------------
+ 2 files changed, 31 insertions(+), 31 deletions(-)
+
+diff --git a/fs/ksmbd/mgmt/tree_connect.c b/fs/ksmbd/mgmt/tree_connect.c
+index 0b6847f04fcc..367f980c5d00 100644
+--- a/fs/ksmbd/mgmt/tree_connect.c
++++ b/fs/ksmbd/mgmt/tree_connect.c
+@@ -75,7 +75,7 @@ ksmbd_tree_conn_connect(struct ksmbd_conn *conn, struct ksmbd_session *sess,
+ 	tree_conn->share_conf = sc;
+ 	tree_conn->t_state = TREE_NEW;
+ 	status.tree_conn = tree_conn;
+-	atomic_set(&tree_conn->refcount, 1);
++	atomic_set(&tree_conn->refcount, 2);
+ 
+ 	ret = xa_err(xa_store(&sess->tree_conns, tree_conn->id, tree_conn,
+ 			      GFP_KERNEL));
+@@ -97,8 +97,10 @@ ksmbd_tree_conn_connect(struct ksmbd_conn *conn, struct ksmbd_session *sess,
+ 
+ void ksmbd_tree_connect_put(struct ksmbd_tree_connect *tcon)
+ {
+-	if (atomic_dec_and_test(&tcon->refcount))
++	if (atomic_dec_and_test(&tcon->refcount)) {
++		ksmbd_share_config_put(tcon->share_conf);
+ 		kfree(tcon);
++	}
+ }
+ 
+ int ksmbd_tree_conn_disconnect(struct ksmbd_session *sess,
+@@ -107,14 +109,18 @@ int ksmbd_tree_conn_disconnect(struct ksmbd_session *sess,
+ 	int ret;
+ 
+ 	write_lock(&sess->tree_conns_lock);
++	if (tree_conn->t_state == TREE_DISCONNECTED ||
++	    xa_load(&sess->tree_conns, tree_conn->id) != tree_conn) {
++		write_unlock(&sess->tree_conns_lock);
++		return -ENOENT;
++	}
++	tree_conn->t_state = TREE_DISCONNECTED;
+ 	xa_erase(&sess->tree_conns, tree_conn->id);
+ 	write_unlock(&sess->tree_conns_lock);
+ 
+ 	ret = ksmbd_ipc_tree_disconnect_request(sess->id, tree_conn->id);
+ 	ksmbd_release_tree_conn_id(sess, tree_conn->id);
+-	ksmbd_share_config_put(tree_conn->share_conf);
+-	if (atomic_dec_and_test(&tree_conn->refcount))
+-		kfree(tree_conn);
++	ksmbd_tree_connect_put(tree_conn);
+ 	return ret;
+ }
+ 
+@@ -145,18 +151,8 @@ int ksmbd_tree_conn_session_logoff(struct ksmbd_session *sess)
+ 	if (!sess)
+ 		return -EINVAL;
+ 
+-	xa_for_each(&sess->tree_conns, id, tc) {
+-		write_lock(&sess->tree_conns_lock);
+-		if (tc->t_state == TREE_DISCONNECTED) {
+-			write_unlock(&sess->tree_conns_lock);
+-			ret = -ENOENT;
+-			continue;
+-		}
+-		tc->t_state = TREE_DISCONNECTED;
+-		write_unlock(&sess->tree_conns_lock);
+-
++	xa_for_each(&sess->tree_conns, id, tc)
+ 		ret |= ksmbd_tree_conn_disconnect(sess, tc);
+-	}
+ 	xa_destroy(&sess->tree_conns);
+ 	return ret;
+ }
+diff --git a/fs/ksmbd/smb2pdu.c b/fs/ksmbd/smb2pdu.c
+index a3b4b09d2281..73c32856d4d1 100644
+--- a/fs/ksmbd/smb2pdu.c
++++ b/fs/ksmbd/smb2pdu.c
+@@ -2011,6 +2011,7 @@ int smb2_tree_connect(struct ksmbd_work *work)
+ 	struct ksmbd_session *sess = work->sess;
+ 	char *treename = NULL, *name = NULL;
+ 	struct ksmbd_tree_conn_status status;
++	struct ksmbd_tree_connect *tree_conn = NULL;
+ 	struct ksmbd_share_config *share;
+ 	int rc = -EINVAL;
+ 
+@@ -2035,9 +2036,10 @@ int smb2_tree_connect(struct ksmbd_work *work)
+ 		    name, treename);
+ 
+ 	status = ksmbd_tree_conn_connect(conn, sess, name);
+-	if (status.ret == KSMBD_TREE_CONN_STATUS_OK)
++	if (status.ret == KSMBD_TREE_CONN_STATUS_OK) {
++		tree_conn = status.tree_conn;
+ 		rsp->hdr.Id.SyncId.TreeId = cpu_to_le32(status.tree_conn->id);
+-	else
++	} else
+ 		goto out_err1;
+ 
+ 	share = status.tree_conn->share_conf;
+@@ -2069,8 +2071,13 @@ int smb2_tree_connect(struct ksmbd_work *work)
+ 		status.tree_conn->posix_extensions = true;
+ 
+ 	write_lock(&sess->tree_conns_lock);
+-	status.tree_conn->t_state = TREE_CONNECTED;
++	if (status.tree_conn->t_state == TREE_DISCONNECTED)
++		status.ret = KSMBD_TREE_CONN_STATUS_ERROR;
++	else
++		status.tree_conn->t_state = TREE_CONNECTED;
+ 	write_unlock(&sess->tree_conns_lock);
++	if (status.ret != KSMBD_TREE_CONN_STATUS_OK)
++		goto out_err1;
+ 	rsp->StructureSize = cpu_to_le16(16);
+ out_err1:
+ 	rsp->Capabilities = 0;
+@@ -2079,8 +2086,13 @@ int smb2_tree_connect(struct ksmbd_work *work)
+ 	rsp->ShareFlags = SMB2_SHAREFLAG_MANUAL_CACHING;
+ 
+ 	rc = ksmbd_iov_pin_rsp(work, rsp, sizeof(struct smb2_tree_connect_rsp));
+-	if (rc)
++	if (rc) {
++		if (status.ret == KSMBD_TREE_CONN_STATUS_OK) {
++			ksmbd_tree_conn_disconnect(sess, status.tree_conn);
++			status.tree_conn = NULL;
++		}
+ 		status.ret = KSMBD_TREE_CONN_STATUS_NOMEM;
++	}
+ 
+ 	if (!IS_ERR(treename))
+ 		kfree(treename);
+@@ -2116,6 +2128,9 @@ int smb2_tree_connect(struct ksmbd_work *work)
+ 	if (status.ret != KSMBD_TREE_CONN_STATUS_OK)
+ 		smb2_set_err_rsp(work);
+ 
++	if (tree_conn)
++		ksmbd_tree_connect_put(tree_conn);
++
+ 	return rc;
+ }
+ 
+@@ -2210,17 +2225,6 @@ int smb2_tree_disconnect(struct ksmbd_work *work)
+ 
+ 	ksmbd_close_tree_conn_fds(work);
+ 
+-	write_lock(&sess->tree_conns_lock);
+-	if (tcon->t_state == TREE_DISCONNECTED) {
+-		write_unlock(&sess->tree_conns_lock);
+-		rsp->hdr.Status = STATUS_NETWORK_NAME_DELETED;
+-		err = -ENOENT;
+-		goto err_out;
+-	}
+-
+-	tcon->t_state = TREE_DISCONNECTED;
+-	write_unlock(&sess->tree_conns_lock);
+-
+ 	err = ksmbd_tree_conn_disconnect(sess, tcon);
+ 	if (err) {
+ 		rsp->hdr.Status = STATUS_NETWORK_NAME_DELETED;
+-- 
+2.43.0
+
