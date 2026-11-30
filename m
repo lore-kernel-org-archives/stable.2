@@ -1,95 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047392;
-	b=pawzd7YGhhTqcbsMe5cOeC8fo1DdMDwqeGk1FzCVlPbNsLpH7Tr/WH9U+UL2Je2A/m71
-	 jfsEk77Hh4Y1NnA4p8VH9VHsE2OcUfpE4u82VRXImbN8xdCuucxHO5+x17DB4JyAPqQ/J
-	 i5aNhO6q6kVK3qG0NR8u8afnJRrVGJOSlIClhQTB0O2wVNcRlFd/TcX7NVhtiBgsLbGcy
-	 pwELnDVTJNmU2gfHdpTmulKmAiExHOb3Fua+0J0IhleTNfFeZgf55p2/NUJ211pp4uT7R
-	 Rll1TojoN+1CgUE5dy0kqo31g6pSvCUv+ZQUO6ygPneQCPhNXfyQjIJK5zKB/y4o04g==
+	t=1796047614;
+	b=ypHL69h0Mf+/hmdlFL74BCnR7+LXBInU9mPlbMfAOV+AEATsXOeBGx5XiWm3YUC2D6L3
+	 zIfZCPqSIY0XJ4NqqbKMSKEOQrJ5EWgpqncTJ0mjYCY/3Qeu5na9z+IIwn/3lCkrkIxYj
+	 YKvBVKYHlzIGTxMG/cwbKFKFGu77IjpMswP0eC8m4tI8VWpHXfge4TYcqCNweotS3DN0D
+	 7vjCffEFhNYNkmP2l93VjVyA/S0ttmuJDBDx+46Ha9lCXAzhYPCwURyEJQvFx09SI71Uv
+	 Ud+3+n0D6G8RplAoeCbQ6WADqTnoG+2aj+OsXQk2Ux6yz1bYizbuMb738poYjdOmAsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047392;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MHFMJdZFFVTIDbgrK0dzlVJkVPe9jEfXpI8/wbJkFzo=;
-	b=gEo5IsSm4auciVARZQOezla2BJxeIwUPTH6nPnwJfsHgrsdr46atn6GhZp1MaWD6y04a
-	 Vt+00yHxkwwQt9Y9EoeMdl5ftPj57x0imbrqqAq1YlX6dy1dmHTpEgoOuhk/bMeiPIFZN
-	 Nre1y22r4nPQ/KwiMt1J9hLozCI+no/ue+lgIMRBgMcTkfgyLWUpntE//fIH6/lU0lb/X
-	 Esl5+5OvUmMSbB85KM2mtEKqxEBA345IqwR3K1hdm5UCnYUaU+eODPsiKEXUbk5iyzvRB
-	 IWfVBWaIClhA9jNbh05il/hqIzUdq6M/VXZ+0dmoXj6nIQfauFY7VKV+S4fzswVUjew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047614;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cmOc63Dq9K1oIAfRALpGS6jt4F9etOHLEHX9CPCgBVg=;
+	b=S5lKtuwdgxWVt5O8IQuHifaTNXYZMGg9KcBbcs/+5h91UdccYG51A2w0kYuVi9WtDDFn
+	 Dw7wOvxIThLg04VFxTNIBlFn3pEbETDcIuqn2qJk7Q54llzcprbwtl7ZKIKBzZeN0lvDr
+	 ToUbGlLhT5QalvHKuzok36ytLKneeUvLkOwKEx1mHotmntJyFcsGrv0Q5Ecy04fSy7GIw
+	 bNXOiuj+WsHmyabMy3cjpoRj2jc68vKPd2yB1gkF/v7IkDn6GJvJpNvHqe0Qyz7gsqkpr
+	 KuwqX+ybvemr200jXmc2zWrt3rP4UjLPRp3komoM9hJGRLroGF3EU5bUn3ZHt+p9KNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cJr+x86x;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SsQkoJIf;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8C97606A327
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:03:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8C97606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3704C606A325;
+	Mon, 30 Nov 2026 14:06:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3704C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cJr+x86x
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso6432532a91.2
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 06:03:11 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SsQkoJIf
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796047391; x=1796652191; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MHFMJdZFFVTIDbgrK0dzlVJkVPe9jEfXpI8/wbJkFzo=;
-        b=cJr+x86x/wRK9y/V6wSdwSx6Imc4G/KKX8PEBA8m9nPK7vOQZ2tP09xpv0k+8Nw71M
-         s2kBc3COjzSr/q4JSC3JUdSDicuim3Hem+ezlw87boZMtztu8hWyQDNuSyuFUsXAFdut
-         NRXzbsJeRylXJC6bTmpAiz/pg+KDUCwP/5uB/Fgvy6GwVpc9u9XZAZP2f/1dquBPoQuJ
-         hUjq9bzQ7lmPFAfpWigB4G3oojbl+liI9Sgzo+nPoWaxPQwgFR+rEyUjdiw7Jc7N0VMA
-         u/onHFicC0YeUzto7dCsA96QfILB5BufmMNJONoROHgtBsBrEz7kHsvWUR4GqMsh00BM
-         aOLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796047391; x=1796652191;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MHFMJdZFFVTIDbgrK0dzlVJkVPe9jEfXpI8/wbJkFzo=;
-        b=iACB19zd0Hp0SJ/ZjzpJH4aOnYY87xejy+JuEQye7ucyjzOCpjtH3jD2sJxXH9GnEg
-         CW28CjOAu+0PA+AHQlJtURwUp4kaqHKbVn5Bts8pzEUPLzp/Toh750nvlhTrYhIAlEQo
-         hcYmAQZaZkDzpmv0PavFyM5j2c0Kyd4615STcL70Zgx3v7dYr8PjIQrbwfKlbrspwLIZ
-         DVxJ/mF3vxPuuqBuQIg2/x9YJSKEgZnqIxwWCvecmrWBu8yPeTeBJU6aBeZPXUv65qQr
-         mX8/OmB8UffCzMOziYY9zRDzF361GWCS0QqDDiwvBm9OJ/tzY+vRbmPZyYY5acX9Yjh4
-         ri1w==
-X-Forwarded-Encrypted: i=1; AL+hErEpNOhidQ/elsfUnjpnmTHLKq6q0AQKkWMDOY1nFC1KbziyEy1VIGA9nSlu3Z7Md9Lw4j8AfNM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/PmVu7o0ZdkngUbNkzMxS7l1gJGlx5yW3nJ7W/HwxRSjCgBm4s
-	SX1sww+qQzTV8IcM6zfgI702P8zVGIOxlfusGyrM/1glgYqo4FYkSN1f
-X-Gm-Gg: AZFdTZdBU+iFBTom1EohnXZV/6/vPXWTo4zt1K3QgeXUytsNzJAMXUBP8xpgAekPTIk
-	krrm3/N+mTIC8H83yzM9hm/YM6HAbbsgRLGGqtP13pL0dldMbnldk65DVkWL2q9CHuqCEZk3GnR
-	nE9uY3m7Tr+e+m49UI9U9u8AHG5cVt6NZzkiLDuVNHtiBIQ0zy7WhFhWUmCWOuya26n3skEBP2j
-	WmT9YmWyeVs+EOM04MuCxNqpSyCrq35PxEfbrbqQm+CIadUteq+RyY6+DwnHh+3MgbmUKA6VBt0
-	J0Eog5G159PfB/lDNKL/J1xWTNrBI0W3tMGuxvfq4eRQux2Vb7H4qDvImjvhuNfJ/koFT6QI5XC
-	8y4S0ZKXa/HFB37Xw9SyNFIMyhSJi5sTMq47wrpIcDOYGKAIL+hjWUmY287HS6zDQdnwVRkXLvL
-	UY4/GR03hBequtdM/PdRqSCRQVojaPRkQRrSBEJHGOLoilbW8ogOCicUMKRsqaNFl5FSVZOz0lP
-	CjhyFkbYRjIyFJcIXc3JT9wpX6t7mqow4qjEmchfe+YLhpCxstd8Jqi+pHC1UsC78hnJqR8E7Gr
-	zeGYy0nWOnNYU8AzlaCbn5idi0tqtv1crc64zjsDSs9Nz5p2gw==
-X-Received: by 2002:a17:90b:2c87:b0:3b0:9e42:b67c with SMTP id 98e67ed59e1d1-3b41c96ed40mr32697352a91.61.1796047390762;
-        Mon, 30 Nov 2026 06:03:10 -0800 (PST)
-Received: from localhost.localdomain ([112.170.44.210])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b7c6513sm26230278a91.4.2026.11.30.06.03.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:03:09 -0800 (PST)
-From: Junyoung Jang <graypanda.inzag@gmail.com>
-To: Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>
-Cc: Junyoung Jang <graypanda.inzag@gmail.com>,
-	Gwanhyun Lee <gwanhyunlee@gmail.com>,
-	linux-block@vger.kernel.org,
-	nbd@other.debian.org,
-	linux-kernel@vger.kernel.org,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796047613; x=1827583613;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=cmOc63Dq9K1oIAfRALpGS6jt4F9etOHLEHX9CPCgBVg=;
+  b=SsQkoJIf3WRbcllXxX3ETKAgKLQ3j8NS35v76F2t3LKYGFog049iUF2n
+   NtFtMV8rf8JXLpbP2bamO27QATB4ZupFAdLdBkOj9XkmqiG+6t1zGVjJO
+   vMtHG3mUY9NEUaLzCQgZ3Lh1RH26Uz5E196kEhjMGdZZz98HOB0+T+b+7
+   NMVScmaw1D0FTfUvSNiorIaeDByA5Fb4hBNPJ5ICyx9maozStoC6PzToD
+   XsAaUDN0xamfMQDQDGspU8tN3PVmLCf9mYUTKZFLCRDkPZK366kjJixd8
+   VgUxyI6rrSM/bvyhC1jQqF+wv57Wr3wT4535cUGTku02C34dLOGHbSLXx
+   g==;
+X-CSE-ConnectionGUID: SS1e7WzOSkKINLX3OApyVw==
+X-CSE-MsgGUID: 052lMRJDQMqVYukFHHQFOQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4844081"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4844081"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:06:52 -0800
+X-CSE-ConnectionGUID: QeIdj8enT0Wj8xOfUsA3EQ==
+X-CSE-MsgGUID: K0j9CWncSQW4O3Pyg10M+g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="13075400"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa005.fm.intel.com with ESMTP; 30 Nov 2026 06:06:50 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 6BCEC99; Mon, 30 Nov 2026 15:06:48 +0100 (CET)
+Date: Mon, 30 Nov 2026 15:06:48 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Guenter Roeck <linux@roeck-us.net>, Yueyao Zhu <yueyao@google.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] nbd: pin the socket used by each receive worker
-Date: Mon, 30 Nov 2026 23:03:02 +0900
-Message-ID: <20261130140304.3662756-1-graypanda.inzag@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Subject: Re: [PATCH v2 1/6] usb: typec: fusb302: Find the next message when
+ the RX FIFO is out of step
+Message-ID: <aw2C-H1tZrns4Chb@black.igk.intel.com>
+References: <20261127-fusb302-getsourcecap-v2-0-6770eb1e7945@flipper.net>
+ <20261127-fusb302-getsourcecap-v2-1-6770eb1e7945@flipper.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,181 +88,377 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127-fusb302-getsourcecap-v2-1-6770eb1e7945@flipper.net>
 
-nbd_genl_reconnect_sock_cb() replaces nsock->sock and drops the old
-socket's last file reference while recv_work() can be blocked in
-recvmsg() on that socket. On AF_UNIX, KASAN reports a slab
-use-after-free in unix_stream_read_generic() when the worker resumes.
+On Fri, Nov 27, 2026 at 02:40:46PM +0400, Alexey Charkov wrote:
+> The chip writes each byte into the RX FIFO as it comes off CC, so a
+> flush in the middle of a packet leaves the rest of that packet in the
+> FIFO with no token in front, and the driver reads that tail, padded with
+> zeros where the FIFO runs dry, as a message. TCPM acts on the junk
+> header. On a Flipper One attaching as a sink, the flush that turns PD RX
+> on raced the partner's first message in 2 of about 35 attaches: a
+> "message" with header 0 made TCPM see a data role mismatch and go to
+> ERROR_RECOVERY. With the FIFO flushed on purpose 27 times while the
+> partner sent a Ping every 20ms, 98 junk messages reached TCPM, and it
+> reset 17 times.
+> 
+> Flushing the FIFO again once the junk is spotted is no cure, as any
+> message behind the tail may have been acknowledged already, and the
+> partner never sends it again.
+> 
+> Keep the bytes read from the FIFO in a buffer instead, and scan for a full
+> valid message, including a CRC that checks out, to avoid interpreting junk
+> bytes as a start of a message.
+> 
+> In the same test, no junk reaches TCPM now, and only the Pings that the
+> forced flushes cut short go missing.
+> 
+> Fixes: c034a43e72dd ("staging: typec: Fairchild FUSB302 Type-c chip driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
 
-Pin the socket for the worker's lifetime and use it for both the reply
-header and payload. Save the socket generation at worker startup and
-reject replies for commands sent in another generation. This prevents
-a buffered old-generation reply from completing a new command if its
-index and wire handle happen to match.
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
-Claim NBD_CMD_INFLIGHT under cmd->lock in nbd_handle_reply(). Otherwise
-a timeout can requeue and resend the command between reply validation
-and recv_work() clearing the bit. At worker exit, mark the connection
-dead only if its generation still matches.
+> ---
+>  drivers/usb/typec/tcpm/Kconfig   |   1 +
+>  drivers/usb/typec/tcpm/fusb302.c | 222 +++++++++++++++++++++++++++++++++------
+>  2 files changed, 190 insertions(+), 33 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/tcpm/Kconfig b/drivers/usb/typec/tcpm/Kconfig
+> index 00baa7503d45..e551cb63a775 100644
+> --- a/drivers/usb/typec/tcpm/Kconfig
+> +++ b/drivers/usb/typec/tcpm/Kconfig
+> @@ -59,6 +59,7 @@ config TYPEC_FUSB302
+>  	depends on I2C
+>  	depends on EXTCON || !EXTCON
+>  	depends on DRM || DRM=n
+> +	select CRC32
+>  	select DRM_AUX_HPD_BRIDGE if DRM_BRIDGE && OF
+>  	help
+>  	  The Fairchild FUSB302 Type-C chip driver that works with
+> diff --git a/drivers/usb/typec/tcpm/fusb302.c b/drivers/usb/typec/tcpm/fusb302.c
+> index 1cbe272ad686..d2d0e8ffc308 100644
+> --- a/drivers/usb/typec/tcpm/fusb302.c
+> +++ b/drivers/usb/typec/tcpm/fusb302.c
+> @@ -6,6 +6,7 @@
+>   */
+>  
+>  #include <drm/bridge/aux-bridge.h>
+> +#include <linux/crc32.h>
+>  #include <linux/debugfs.h>
+>  #include <linux/delay.h>
+>  #include <linux/errno.h>
+> @@ -27,6 +28,7 @@
+>  #include <linux/string.h>
+>  #include <linux/string_choices.h>
+>  #include <linux/types.h>
+> +#include <linux/unaligned.h>
+>  #include <linux/usb.h>
+>  #include <linux/usb/typec.h>
+>  #include <linux/usb/tcpm.h>
+> @@ -72,6 +74,11 @@ static const u8 rd_mda_value[] = {
+>  #define LOG_BUFFER_ENTRIES	1024
+>  #define LOG_BUFFER_ENTRY_SIZE	128
+>  
+> +/* An SOP* token, the header, up to seven data objects and the CRC */
+> +#define FUSB302_RX_MSG_MAX	(1 + 2 + PD_MAX_PAYLOAD * 4 + 4)
+> +/* The size of the RX FIFO */
+> +#define FUSB302_RX_FIFO_LEN	80
+> +
+>  struct fusb302_chip {
+>  	struct device *dev;
+>  	struct i2c_client *i2c_client;
+> @@ -110,6 +117,17 @@ struct fusb302_chip {
+>  	bool vbus_on;
+>  	bool charge_on;
+>  	bool pd_rx_on;
+> +	/*
+> +	 * Bytes read from the RX FIFO but not handled yet: the start of a
+> +	 * message to read on, or bytes to find the next message in
+> +	 */
+> +	u8 rx_buf[FUSB302_RX_MSG_MAX];
+> +	u8 rx_len;
+> +	/*
+> +	 * The next message may not be at the start of the buffer.
+> +	 * Look for its start first before processing.
+> +	 */
+> +	bool rx_resync;
+>  	bool vbus_present;
+>  	enum typec_cc_polarity cc_polarity;
+>  	enum typec_cc_status cc1;
+> @@ -831,6 +849,17 @@ static int fusb302_pd_rx_flush(struct fusb302_chip *chip)
+>  				    FUSB_REG_CONTROL1_RX_FLUSH);
+>  }
+>  
+> +/*
+> + * Forget whatever was read from the RX FIFO but not handled yet. After a flush
+> + * or a reset, the FIFO may go on with the rest of a packet cut short, so look
+> + * for the next message then, rather than read on from the first byte.
+> + */
+> +static void fusb302_pd_rx_reset(struct fusb302_chip *chip, bool cut_short)
+> +{
+> +	chip->rx_len = 0;
+> +	chip->rx_resync = cut_short;
+> +}
+> +
+>  static int fusb302_pd_set_auto_goodcrc(struct fusb302_chip *chip, bool on)
+>  {
+>  	if (on)
+> @@ -885,6 +914,7 @@ static int tcpm_set_pd_rx(struct tcpc_dev *dev, bool on)
+>  		fusb302_log(chip, "cannot flush pd rx buffer, ret=%d", ret);
+>  		goto done;
+>  	}
+> +	fusb302_pd_rx_reset(chip, true);
+>  	ret = fusb302_pd_tx_flush(chip);
+>  	if (ret < 0) {
+>  		fusb302_log(chip, "cannot flush pd tx buffer, ret=%d", ret);
+> @@ -1477,43 +1507,168 @@ static int fusb302_handle_togdone(struct fusb302_chip *chip)
+>  
+>  static int fusb302_pd_reset(struct fusb302_chip *chip)
+>  {
+> +	/* What was read of a message before the reset is of no use after it */
+> +	fusb302_pd_rx_reset(chip, true);
+> +
+>  	return fusb302_i2c_set_bits(chip, FUSB_REG_RESET,
+>  				    FUSB_REG_RESET_PD_RESET);
+>  }
+>  
+> -static int fusb302_pd_read_message(struct fusb302_chip *chip,
+> -				   struct pd_message *msg)
+> +static void fusb302_pd_rx_drop(struct fusb302_chip *chip, int n)
+>  {
+> -	int ret = 0;
+> -	u8 token;
+> -	u8 crc[4];
+> -	int len;
+> +	chip->rx_len -= n;
+> +	memmove(chip->rx_buf, chip->rx_buf + n, chip->rx_len);
+> +}
+>  
+> -	/* first SOP token */
+> -	ret = fusb302_i2c_read(chip, FUSB_REG_FIFOS, &token);
+> -	if (ret < 0)
+> -		return ret;
+> -	ret = fusb302_i2c_block_read(chip, FUSB_REG_FIFOS, 2,
+> -				     (u8 *)&msg->header);
+> -	if (ret < 0)
+> -		return ret;
+> -	len = pd_header_cnt_le(msg->header) * 4;
+> -	/* add 4 to length to include the CRC */
+> -	if (len > PD_MAX_PAYLOAD * 4) {
+> -		fusb302_log(chip, "PD message too long %d", len);
+> -		return -EINVAL;
+> +static bool fusb302_pd_rx_is_token(u8 byte)
+> +{
+> +	byte &= FUSB302_RX_TKN_MASK;
+> +
+> +	return byte == FUSB302_RX_TKN_SOP || byte == FUSB302_RX_TKN_SOP1;
+> +}
+> +
+> +/* FIFO bytes taken by the message whose token is at rx_buf[off] */
+> +static int fusb302_pd_rx_msg_len(struct fusb302_chip *chip, int off)
+> +{
+> +	u16 header = get_unaligned_le16(chip->rx_buf + off + 1);
+> +
+> +	return 1 + 2 + pd_header_cnt(header) * 4 + 4;
+> +}
+> +
+> +/* The chip keeps the CRC it received after the header and data objects */
+> +static bool fusb302_pd_rx_crc_ok(struct fusb302_chip *chip, int off, int len)
+> +{
+> +	return ~crc32_le(~0U, chip->rx_buf + off + 1, len - 5) ==
+> +	       get_unaligned_le32(chip->rx_buf + off + len - 4);
+> +}
+> +
+> +/*
+> + * Return the offset of the first message past the start of rx_buf that it
+> + * holds in full, with its CRC checking out, or 0 if there is none
+> + */
+> +static int fusb302_pd_rx_find(struct fusb302_chip *chip)
+> +{
+> +	int off, len;
+> +
+> +	for (off = 1; off + 3 <= chip->rx_len; off++) {
+> +		if (!fusb302_pd_rx_is_token(chip->rx_buf[off]))
+> +			continue;
+> +		len = fusb302_pd_rx_msg_len(chip, off);
+> +		if (off + len <= chip->rx_len &&
+> +		    fusb302_pd_rx_crc_ok(chip, off, len))
+> +			return off;
+>  	}
+> -	if (len > 0) {
+> -		ret = fusb302_i2c_block_read(chip, FUSB_REG_FIFOS, len,
+> -					     (u8 *)msg->payload);
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Read up to n more bytes into rx_buf and return how many. When the FIFO is in
+> + * step, rx_buf starts with a message the chip has received in full, so read the
+> + * rest in one go. Otherwise read one byte at a time while the FIFO holds data,
+> + * as a dried out FIFO starts returning zeros instead of received data, and real
+> + * bytes will be returned to the next read instead once the device receives them
+> + */
+> +static int fusb302_pd_rx_read(struct fusb302_chip *chip, int n)
+> +{
+> +	u8 status1;
+> +	int ret;
+> +
+> +	if (chip->rx_resync) {
+> +		ret = fusb302_i2c_read(chip, FUSB_REG_STATUS1, &status1);
+>  		if (ret < 0)
+>  			return ret;
+> +		if (status1 & FUSB_REG_STATUS1_RX_EMPTY)
+> +			return 0;
+> +		n = 1;
+>  	}
+> -	/* another 4 bytes to read CRC out */
+> -	ret = fusb302_i2c_block_read(chip, FUSB_REG_FIFOS, 4, crc);
+> -	if (ret < 0)
+> +	ret = fusb302_i2c_block_read(chip, FUSB_REG_FIFOS, n,
+> +				     chip->rx_buf + chip->rx_len);
+> +	if (ret < 0) {
+> +		/* Some of it may have left the FIFO all the same */
+> +		chip->rx_resync = true;
+>  		return ret;
+> -	fusb302_log(chip, "PD message header: %x", msg->header);
+> +	}
+> +	chip->rx_len += n;
+> +
+> +	return n;
+> +}
+> +
+> +/*
+> + * Read in and handle the next message in the RX FIFO. Return 1 if there was
+> + * one, 0 if the FIFO ran out first, or a negative error code.
+> + */
+> +static int fusb302_pd_read_message(struct fusb302_chip *chip)
+> +{
+> +	struct pd_message msg = {};
+> +	int dropped = 0;
+> +	int len, off, ret;
+> +	u8 token;
+> +
+> +	for (;;) {
+> +		/*
+> +		 * Already discarded a full FIFO's worth of junk - leave
+> +		 * whatever remains to another pass
+> +		 */
+> +		if (dropped >= FUSB302_RX_FIFO_LEN) {
+> +			ret = 0;
+> +			goto out;
+> +		}
+> +		/*
+> +		 * The chip writes each byte into the FIFO as it comes off CC,
+> +		 * so a flush in the middle of a packet leaves the rest of it
+> +		 * there with no token in front. Following bytes may look like a
+> +		 * valid token without being one, so only trust them if the CRC
+> +		 * of the resulting message checks out, too. If not, look on
+> +		 * from the next byte: there may be a next message that the chip
+> +		 * has already acknowledged, and we must not miss it.
+> +		 */
+> +		while (chip->rx_len &&
+> +		       !fusb302_pd_rx_is_token(chip->rx_buf[0])) {
+> +			chip->rx_resync = true;
+> +			fusb302_pd_rx_drop(chip, 1);
+> +			dropped++;
+> +		}
+> +		if (chip->rx_len < 3)
+> +			len = 3;
+> +		else
+> +			len = fusb302_pd_rx_msg_len(chip, 0);
+> +		if (chip->rx_len < len) {
+> +			ret = fusb302_pd_rx_read(chip, len - chip->rx_len);
+> +			if (ret < 0)
+> +				goto out;
+> +			if (ret)
+> +				continue;
+> +			/*
+> +			 * The FIFO ran dry, which may be due to a bogus token
+> +			 * claiming more bytes than will ever come. See if the
+> +			 * following bytes contain a complete valid message.
+> +			 */
+> +			off = fusb302_pd_rx_find(chip);
+> +			if (!off)
+> +				goto out;
+> +			fusb302_pd_rx_drop(chip, off);
+> +			dropped += off;
+> +			continue;
+> +		}
+> +		if (fusb302_pd_rx_crc_ok(chip, 0, len))
+> +			break;
+> +		if (!chip->rx_resync)
+> +			fusb302_log(chip, "PD message failed CRC check, header: %x",
+> +				    get_unaligned_le16(chip->rx_buf + 1));
+> +		chip->rx_resync = true;
+> +		fusb302_pd_rx_drop(chip, 1);
+> +		dropped++;
+> +	}
+> +
+> +	chip->rx_resync = false;
+> +	token = chip->rx_buf[0];
+> +	memcpy(&msg, chip->rx_buf + 1, len - 5);
+> +	fusb302_pd_rx_drop(chip, len);
+> +	len -= 7;
+> +	ret = 1;
+> +
+> +	fusb302_log(chip, "PD message header: %x", msg.header);
+>  	fusb302_log(chip, "PD message len: %d", len);
+>  
+>  	/*
+> @@ -1526,13 +1681,15 @@ static int fusb302_pd_read_message(struct fusb302_chip *chip,
+>  	 * TX_SUCCESS and GCRCSENT events out of order on occasion, so we need
+>  	 * to check the message type to ensure correct reporting to TCPM.
+>  	 */
+> -	if ((!len) && (pd_header_type_le(msg->header) == PD_CTRL_GOOD_CRC))
+> +	if (!len && pd_header_type_le(msg.header) == PD_CTRL_GOOD_CRC)
+>  		tcpm_pd_transmit_complete(chip->tcpm_port, TCPC_TX_SUCCESS);
+>  	else if ((token & FUSB302_RX_TKN_MASK) == FUSB302_RX_TKN_SOP1)
+> -		tcpm_pd_receive(chip->tcpm_port, msg, TCPC_TX_SOP_PRIME);
+> +		tcpm_pd_receive(chip->tcpm_port, &msg, TCPC_TX_SOP_PRIME);
+>  	else
+> -		tcpm_pd_receive(chip->tcpm_port, msg, TCPC_TX_SOP);
+> -
+> +		tcpm_pd_receive(chip->tcpm_port, &msg, TCPC_TX_SOP);
+> +out:
+> +	if (dropped)
+> +		fusb302_log(chip, "dropped %d bytes from the RX FIFO", dropped);
+>  	return ret;
+>  }
+>  
+> @@ -1605,7 +1762,6 @@ static void fusb302_irq_work(struct work_struct *work)
+>  	bool intr_togdone;
+>  	bool intr_bc_lvl;
+>  	bool intr_comp_chng;
+> -	struct pd_message pd_msg;
+>  
+>  	mutex_lock(&chip->lock);
+>  	/* grab a snapshot of intr flags */
+> @@ -1693,7 +1849,7 @@ static void fusb302_irq_work(struct work_struct *work)
+>  
+>  	if (interrupta & FUSB_REG_INTERRUPTA_TX_SUCCESS) {
+>  		fusb302_log(chip, "IRQ: PD tx success");
+> -		ret = fusb302_pd_read_message(chip, &pd_msg);
+> +		ret = fusb302_pd_read_message(chip);
+>  		if (ret < 0) {
+>  			fusb302_log(chip,
+>  				    "cannot read in PD message, ret=%d", ret);
+> @@ -1713,7 +1869,7 @@ static void fusb302_irq_work(struct work_struct *work)
+>  
+>  	if (interruptb & FUSB_REG_INTERRUPTB_GCRCSENT) {
+>  		fusb302_log(chip, "IRQ: PD sent good CRC");
+> -		ret = fusb302_pd_read_message(chip, &pd_msg);
+> +		ret = fusb302_pd_read_message(chip);
+>  		if (ret < 0) {
+>  			fusb302_log(chip,
+>  				    "cannot read in PD message, ret=%d", ret);
+> 
+> -- 
+> 2.56.0
+> 
 
-Fixes: b7aa3d39385d ("nbd: add a reconfigure netlink command")
-Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
-Cc: stable@vger.kernel.org
----
-Disclosure: An in-house LLM-based analysis tool developed by the authors
-assisted in surfacing this bug candidate and drafting the initial notes.
-All root-cause analysis, patch code, and QEMU/KVM reproducer results
-were manually reviewed and independently verified by the authors.
-
-Tested with NBD and KASAN enabled on mainline 7.4-rc5 and 6.12.118.
-In a one-vCPU QEMU guest with a SCHED_FIFO reconnect caller, clean
-mainline reported this after replacing the AF_UNIX socket:
-
-  BUG: KASAN: slab-use-after-free in _raw_spin_lock
-  Workqueue: nbd0-recv recv_work
-  unix_stream_read_generic
-  unix_stream_recvmsg
-  __sock_xmit
-  recv_work
-
-With the patch applied, the reproducer no longer triggers KASAN or
-lockdep warnings on either 7.4-rc5 or 6.12.118, and subsequent reads
-over the reconnected socket complete normally.
-
- drivers/block/nbd.c | 44 +++++++++++++++++++++++++++++---------------
- 1 file changed, 29 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/block/nbd.c b/drivers/block/nbd.c
-index b2b27f90a7ed..49efee6907df 100644
---- a/drivers/block/nbd.c
-+++ b/drivers/block/nbd.c
-@@ -69,7 +69,9 @@ struct recv_thread_args {
- 	struct work_struct work;
- 	struct nbd_device *nbd;
- 	struct nbd_sock *nsock;
-+	struct socket *sock;
- 	int index;
-+	int cookie;
- };
- 
- struct link_dead_args {
-@@ -879,7 +881,8 @@ static int nbd_read_reply(struct nbd_device *nbd, struct socket *sock,
- 
- /* NULL returned = something went wrong, inform userspace */
- static struct nbd_cmd *nbd_handle_reply(struct nbd_device *nbd, int index,
--					struct nbd_reply *reply)
-+					int cookie, struct socket *sock,
-+					struct nbd_reply *reply, bool *complete)
- {
- 	int result;
- 	struct nbd_cmd *cmd;
-@@ -916,6 +919,13 @@ static struct nbd_cmd *nbd_handle_reply(struct nbd_device *nbd, int index,
- 		ret = -ENOENT;
- 		goto out;
- 	}
-+	if (cmd->cookie != cookie) {
-+		dev_err(disk_to_dev(nbd->disk),
-+			"Reply for req %p from socket generation %d (expected %d)\n",
-+			req, cookie, cmd->cookie);
-+		ret = -ENOENT;
-+		goto out;
-+	}
- 	if (cmd->cmd_cookie != nbd_handle_to_cookie(handle)) {
- 		dev_err(disk_to_dev(nbd->disk), "Double reply on req %p, cmd_cookie %u, handle cookie %u\n",
- 			req, cmd->cmd_cookie, nbd_handle_to_cookie(handle));
-@@ -949,7 +959,7 @@ static struct nbd_cmd *nbd_handle_reply(struct nbd_device *nbd, int index,
- 
- 		rq_for_each_segment(bvec, req, iter) {
- 			iov_iter_bvec(&to, ITER_DEST, &bvec, 1, bvec.bv_len);
--			result = sock_xmit(nbd, index, 0, &to, MSG_WAITALL, NULL);
-+			result = __sock_xmit(nbd, sock, 0, &to, MSG_WAITALL, NULL);
- 			if (result < 0) {
- 				dev_err(disk_to_dev(nbd->disk), "Receive data failed (result %d)\n",
- 					result);
-@@ -972,6 +982,8 @@ static struct nbd_cmd *nbd_handle_reply(struct nbd_device *nbd, int index,
- 	}
- out:
- 	trace_nbd_payload_received(req, handle);
-+	if (!ret && likely(!blk_should_fake_timeout(req->q)))
-+		*complete = __test_and_clear_bit(NBD_CMD_INFLIGHT, &cmd->flags);
- 	mutex_unlock(&cmd->lock);
- 	return ret ? ERR_PTR(ret) : cmd;
- }
-@@ -990,8 +1002,9 @@ static void recv_work(struct work_struct *work)
- 
- 	while (1) {
- 		struct nbd_reply reply;
-+		bool complete = false;
- 
--		if (nbd_read_reply(nbd, nsock->sock, &reply))
-+		if (nbd_read_reply(nbd, args->sock, &reply))
- 			break;
- 
- 		/*
-@@ -1006,30 +1019,25 @@ static void recv_work(struct work_struct *work)
- 			break;
- 		}
- 
--		cmd = nbd_handle_reply(nbd, args->index, &reply);
-+		cmd = nbd_handle_reply(nbd, args->index, args->cookie,
-+				       args->sock, &reply, &complete);
- 		if (IS_ERR(cmd)) {
- 			percpu_ref_put(&q->q_usage_counter);
- 			break;
- 		}
- 
- 		rq = blk_mq_rq_from_pdu(cmd);
--		if (likely(!blk_should_fake_timeout(rq->q))) {
--			bool complete;
--
--			mutex_lock(&cmd->lock);
--			complete = __test_and_clear_bit(NBD_CMD_INFLIGHT,
--							&cmd->flags);
--			mutex_unlock(&cmd->lock);
--			if (complete)
--				blk_mq_complete_request(rq);
--		}
-+		if (complete)
-+			blk_mq_complete_request(rq);
- 		percpu_ref_put(&q->q_usage_counter);
- 	}
- 
- 	mutex_lock(&nsock->tx_lock);
--	nbd_mark_nsock_dead(nbd, nsock, 1);
-+	if (nsock->cookie == args->cookie)
-+		nbd_mark_nsock_dead(nbd, nsock, 1);
- 	mutex_unlock(&nsock->tx_lock);
- 
-+	sockfd_put(args->sock);
- 	atomic_dec(&config->recv_threads);
- 	wake_up(&config->recv_wq);
- 	nbd_config_put(nbd);
-@@ -1389,6 +1397,9 @@ static int nbd_genl_reconnect_sock_cb(struct nbd_device *nbd, unsigned long arg)
- 		args->nbd = nbd;
- 		args->nsock = nsock;
- 		nsock->cookie++;
-+		args->sock = sock;
-+		get_file(sock->file);
-+		args->cookie = nsock->cookie;
- 		mutex_unlock(&nsock->tx_lock);
- 		sockfd_put(old);
- 
-@@ -1576,7 +1587,10 @@ retry:
- 		INIT_WORK(&args->work, recv_work);
- 		args->nbd = nbd;
- 		args->nsock = config->socks[i];
-+		args->sock = config->socks[i]->sock;
-+		get_file(args->sock->file);
- 		args->index = i;
-+		args->cookie = config->socks[i]->cookie;
- 		queue_work(nbd->recv_workq, &args->work);
- 	}
- 	return nbd_set_size(nbd, config->bytesize, nbd_blksize(config));
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.43.0
-
+heikki
