@@ -1,77 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063475;
-	b=gvbm0unlc5U12ZMljaVi40bluyPFgq6WgZ9iWOTEIMoA+SblK8aEHBHONm1Ybzq9aWrF
-	 9TkOGsIdLBJpFAfTS+OVTk7F8ET5QBs+zlqN5c3jiik1YI7IRXqd1Hl+HDZgi/w5JThzx
-	 KNpOUO2sL5OwOREjO9I3CplMqtAh2GWJENGj4i/HmYdps8d1GLex9sXGn/MBX+v40G6Nh
-	 JBkBF8rfnwQ3WmMZY77K0NNN2TRmy2bg6Rml48UBcJ60sLiIZ3vCxBU/BN3PebUe94wN+
-	 mNEEgBpgt5XvQtr3xOH2w5uNNhzu96MqZ/x/FW2SuVMJ7r3EljpPvv59nOGCRIfMTFQ==
+	t=1796063486;
+	b=OMH0BNZ4xfbA8590Wvrad5G9OffeUS7mtio86gZpo4mks0nRYZ9AOUaJyCbh5s8FOCSX
+	 xi1ucOwFtfZAoNLukWrg0ku2nKkvrvaiusuaVZdye0VM8DgzE5lmTz5LRnnA0LQFLiJA7
+	 VbV+RrNzH13TR8K0nayvIci9NaaCNitA/jcWX7p134b184ht5bU2E5etT1QSGBhN2LWpe
+	 uu2yQlSSEPmrLbLnOAqkk/8r7sQ5qB1VOZvWYF7Jj/2AWsHxoPQrxT8OEySP/dibZsQnf
+	 sTaDpt5DX9kK9s5Z8Ec2a3qMuAqAxEZOiJ1IYwgjefSuDSbFBGTMLxPToi8N7eNLSLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063486;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=illm+6vqjdsoofhCL6iI549PzBaeafsJTYue0ZXC0lo=;
-	b=4xC4V8aJBgW2JzV6SG8MqBlHAxreGes0nWZNlFrgUrRd95XpWTnqIMttxuA67mtxnJaS
-	 bCleePV0sTLD4CelFdIZvNrP2wUXWdglkCKK4iwFp+CNLNKy/SHOsAQx+G3DpKxL4Mg/g
-	 8/8qFe1Dl6JBDP95oUQPqWWmT11qw+80xBO0GBUXHAmGrsJs8uKidJl14+WGYTDSuf0qp
-	 JT4x85GQQ6NlxBWZ438yo2Gp7pjSr/wMCJ0nhadZ6eMFDct1pvqM9BhXnyQMJvXuIZsEZ
-	 IvVvNduNAvl7BGWM1u40RKvxr0tIS20Ehl93Gp9pb6/1tdKnSTTdfhJZgLpWJwVGypg==
+	bh=2Mq4C/Rsh0VFfIvc/WKLPgzk2Mf42pX4nTk8cQaccT4=;
+	b=291j5UDWQ352VdhqULP2ajF4mf2NqHqtfuQBUzskmOUPS2nVC8ICsIzstxaHcQJLi/n2
+	 Nc4iy1w/VZ/MHrl+P48ZfH2YEVRhoaEteHfs1m6KgqFQkSAiNu+69xAPsJHncGsJXXANG
+	 obg1uupUr1piT1ZyZWNnTFfFGM0/1PkUNkuh1oPLQtoM+uMFcUWPRmVsKygdtzfPPatrt
+	 VH6mR8jTFcJm+nfxvGzJeGmlSf7prOlVV0KSu4Zj0h5uU54dJzU2mTX64dHqfHH2NInQj
+	 EiW6C6d8yUCrhDQH1+2kb9qStVYOgCCp7SZZ1mQS0G2LZyAuQHw8zIHrV03rLoi38Eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=UL34Cs4D;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=U4+9n5gw;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06A9D60A5BDE;
-	Mon, 30 Nov 2026 18:31:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06A9D60A5BDE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AACC60A2617;
+	Mon, 30 Nov 2026 18:31:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AACC60A2617
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=UL34Cs4D
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=U4+9n5gw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063473;
-	bh=F2JJPADheEZQgglyoCrbBsrAEiD30P+7PeeRgmg37G8=;
+	s=mail; t=1796063484;
+	bh=qUifrTLVfAA2mRvdw5mGOyByldcQk7K7gz0Trf2hqzQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=UL34Cs4Dr5sR1DW4jVc3e9Z3eqYrbjsN9yeMEFUPkERCysZsaIKRG3BgMC1Q5FwDa
-	 zN2v9+bfXfMlLjhQeWLspFVZof+sbf6hBLdD1qoMNJpQvM0jTGcZWFQfZZmflJn9CJ
-	 vtFl4L9kF5IwR52ikJPLLQmiE4NparKWdmwXOhRiLL8mAV0WvsZD2vf3lowbgyjWd5
-	 ACKNXvxHk8ZGj9JlmT1pN6AmyFxb1bQdvvMGmQ/C1GUqFFcUgFRXMEvU7fLBTlYfT7
-	 /fe60TOrnQ5aRwULYqc1dirEIDZsu0ZKqQxW47Kjy9eb5IUDjuu2hobDfGO2KPJ9l5
-	 kdNQDSsza+7xA==
+	b=U4+9n5gw1G1JjN66auBgQ1kvWoBA2lBxekDpkFMOdWqfwFZ7M36F8Lpelp71EQqMe
+	 kFLPdDB4jqJzBllojwZ+jzvFB57eXNE29bqG4bQWa6ORjGwN8SDxR8qOZsWd4rxcsU
+	 RoJX2n4StHL91VDch19JjMWx1VBGHuf3Zc3GeOjZ21nemiTNlN0uGF/nWK0lWLZbTQ
+	 Lnmfg4LibGP0MzRpBt9xKF+ayHbAfSbt7tr6d9H0k+zlWNX6iJV1IOMpzsqy8kFxbp
+	 dJv6+fyhR5IyHPymR8v0fxqB9jF9vDiFkQvFdDcSsdyVuL0oMuN+uStI/Eau4OBOML
+	 xzEF0aqmd+Tow==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4918917E0048;
-	Mon, 30 Nov 2026 19:31:11 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 721AE17E0B36;
+	Mon, 30 Nov 2026 19:31:22 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 To: Tiffany Lin <tiffany.lin@mediatek.com>,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
 	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
 	Yunfei Dong <yunfei.dong@mediatek.com>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Nicolas Dufresne <nicolas@ndufresne.ca>,
+	Hans Verkuil <hverkuil@kernel.org>,
 	linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
-	stable@vger.kernel.org,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>
-Subject: Re: [PATCH v2] media: mediatek: vcodec: Initialize context lock before firmware setup
-Date: Mon, 30 Nov 2026 13:29:47 -0500
-Message-ID: <179606297697.348956.695998028656727162.b4-ty@collabora.com>
+	Jiale Yao <yaojiale02@163.com>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] media: mediatek: vcodec: NUL-terminate debugfs input
+Date: Mon, 30 Nov 2026 13:29:52 -0500
+Message-ID: <179606297698.348956.2317691960753731649.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261008121434.946927-1-runyu.xiao@seu.edu.cn>
-References: <20260830144827.2701887-1-runyu.xiao@seu.edu.cn> <20261008121434.946927-1-runyu.xiao@seu.edu.cn>
+In-Reply-To: <20261029053024.2526059-1-yaojiale02@163.com>
+References: <20261029053024.2526059-1-yaojiale02@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,22 +84,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Thu, 08 Oct 2026 20:14:34 +0800, Runyu Xiao wrote:
-> The normal encoder open path cannot take dev_ctx_lock before
-> video_register_device(), but there is another path during probe.
+On Thu, 29 Oct 2026 13:30:23 +0800, Jiale Yao wrote:
+> mtk_vdec_dbgfs_write() allows userspace to overwrite every byte in the
+> persistent debugfs buffer. The read handler later searches that buffer with
+> strstr(), which can read past its end when no NUL remains.
 > 
-> On VPU-backed devices, mtk_vcodec_probe() selects firmware before it
-> initializes dev_ctx_lock. VPU firmware setup registers the encoder watchdog
-> callback during this selection. A watchdog timeout on the shared VPU
-> queues reset work, which invokes the registered callbacks. If it runs
-> before spin_lock_init(), the encoder callback takes the uninitialized lock.
+> Reserve one byte and terminate the copied input at the updated file
+> position before releasing the debugfs lock.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: mediatek: vcodec: Initialize context lock before firmware setup
-      commit: 93370ecf52465e942df9199b06c5b283eed6b30f
+[1/1] media: mediatek: vcodec: NUL-terminate debugfs input
+      commit: 4e17155a121b7073e38dca501d0b6792bd6b90df
 
 Best regards,
 -- 
