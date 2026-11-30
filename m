@@ -1,83 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030544;
-	b=s5yKL1OPZuYaIJiEk0RmmpPuv0G4M7elklVPyNTuc8YEA14DBZtY1HarxPiMfYzbpw6H
-	 RrVQjF30TDQiSZOL0jFRHQqiZQylft7QBJUUY5Z6z9udzQKQQa13VhLRfdSHVvd2BEt3m
-	 hNrczCrr7Er+uM5A69wojN/rnhcEqgwhNJKXMaexY4AvoUZHF5gp1ySxZrtI7qtVi7W04
-	 if3dxB+gI2eihy+WRMkOJsQL5/q2q46bxt+ekVEIYTKwyTnOtZTrbHUAiXxkpf+zxjCrX
-	 izx89sFfpP7P5Fu17OkZPU5slvyauxvbfAVwywrj+eaxMbVWanRD6mW/maDkpx+7fUg==
+	t=1796030614;
+	b=Q+mcUxMl8TuYD++b4Z1EDEkUqBYs7L+dc+o20jpz0KCiKfYd+uL4WtJi6CDFCihAro6V
+	 2650jMSntbC/8MVowscMClgOCv8iYJ2Tw/dz/qiLevDo8wKHG+FdiHnlFdCH+W8KMqv+z
+	 mn/xX9EWRSHR6v+39TiiEHtuJU1nIPEzMuoiq9qKHVD8FZBXr29zn5mi5zSVgtXzDiseK
+	 Y9dsnBDcyPrloPzlLXwjNfZSLGRVaxOb1Gs6E7iu9tZGQ1WpP43l5tLPGC0fRh6cSvShh
+	 36k+yuSzgjm8DZWSe6qKwKRsviyan3uWIOPS5mXd8Xs38pnu0trLHoRih2WUgE0ufvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030544;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=H391r3QAfYaUXlg1Q3ZygRDvKiyiILKitTNTzEQrw3A=;
-	b=B+umnEaoRiuRVoDaL+QyBRIbk1WL9LIZBzIQrfbq4qqrFbxBxixCs6nw6tGA0gkLXPM1
-	 lH+Y8qqUT5oGyywefAtcJfnMHEO8HxEjn7W8G7Fu0bgfqxZxyTbDfIWLGRDyg69ENxCgC
-	 mFHwPNCxcrr0V/BDoqLhhohsj2jNzIEU9zgYJM9HqV3WVtOSqTSeWeppBbD0nYfv7amzj
-	 CXW8Ri4TW/WfIX53bHJk3Asbbh/dLhy1cnvup07Crz3feAn9qXqIedsxCtOwWb68HDOr0
-	 TaPX0OehzK1wk6re4lrMiP+IxKr3w/zYtoZu7JRsV3gJNJfzOuQ26pP9bKrZiY1sd/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030614;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=nE1GFsDqLxEtfh/hfAXkKVbQGkc/waEjQnmJivR2gjGntKAXBar/p1LeZBtPOIqasHEv
+	 3i9ecT4+9/mVLB4Sd8ucrLGauq+ZjVOSGPOLw0vpm+LkagpWjre0I1nAWC0NBhOB7IZrm
+	 m9QczRTS1Y9cCa6xW+H8FF4JwUznJf0FADxCuLb8mWNPV89vKCu8G0RIGMoeKzjjxke7G
+	 dunsj1VTAcH8EvRNBWIG7qzrdHL9p+EkxSA6R3SWu8VFFzGkO3/hlARRfuQo+EPZ6xZQe
+	 jKrUD5qEOUx5DotVOxry3hoaQkbAgn70Se8Y0xrYOkr9/03GuJWjHhhxoTwLaaefzVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VrMpr8sv;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEn4vtLn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3267C606A334;
-	Mon, 30 Nov 2026 09:22:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3267C606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE5D606A31C;
+	Mon, 30 Nov 2026 09:23:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VrMpr8sv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796030545; x=1827566545;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=H391r3QAfYaUXlg1Q3ZygRDvKiyiILKitTNTzEQrw3A=;
-  b=VrMpr8svDAim66or6qWGYz4iG5jnQ8DyaDIqJmvamfRHAiUQCQP6NXX8
-   3T2Yohc1r2X462H+GlHvmFTWfsHF63Zzvn0NetUbiOes5dUS4M/4PTij9
-   EnqzYE04sgSrHfkC4fKjBIBga24PSnYUPHPD9nG216FGOxWlZ3p/hulAQ
-   tvxw8C6dxAg6VPdd2XPCobkUhfHqJ91qk8D7s7O0H4MqboUednubBnXkk
-   i2TBKrv/s0vPGxBi7TFDelvpIdPzoWW40RZ+MrDK9vXjw38WXO6dvf0rU
-   1WQ2qH2Rr32Qws0EugFHnhIWHWMrSvl1P0EzYkSmdXd5wXaHTOtVjdST7
-   Q==;
-X-CSE-ConnectionGUID: 4aEgCJRmTgW2Y4bHnkfRGw==
-X-CSE-MsgGUID: BP1FDP5sRimg9syHCCVGbQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4914373"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4914373"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:22:24 -0800
-X-CSE-ConnectionGUID: BPujq/RIRUijP2DiWUG0TA==
-X-CSE-MsgGUID: 4Ap+qL0YRkuIHHNie5SkbA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12875455"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.62])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:22:22 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id B6E8E11FBCC;
-	Mon, 30 Nov 2026 11:22:29 +0200 (EET)
-Date: Mon, 30 Nov 2026 11:22:29 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Sun Xiaoyi <sunxiaoyinjust@163.com>
-Cc: linux-media@vger.kernel.org,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Gerald Loacker <gerald.loacker@wolfvision.net>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH] media: i2c: imx415: Report the supported frame size in
- set_fmt
-Message-ID: <aw1AVaZ2qfK6AnUe@kekkonen.localdomain>
-References: <20261128151301.e2e2826046a249b1-1-sunxiaoyinjust@163.com>
- <aw0yXtaPyib4Y3D9@kekkonen.localdomain>
- <20261130091706.6c07c5e5c66c4e70-sunxiaoyinjust@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VEn4vtLn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF47F1F00896;
+	Mon, 30 Nov 2026 09:23:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796030613;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VEn4vtLnx0P63Q5QPoULB9T9ZT6GsYy/Tg6+WTXnQzABeFC/aCBsdBMWh6KHD69uf
+	 DGd8G19XIaxi2xpRYv3smL70ZSDQsprSqd1k7YZviy+xCWa+kr76Z+G/wABGsdSIhO
+	 /hr5e4dsixAhCDpeVvPpgZbVPz+LmRvxHQzl+6/OTq03gZTgpEdsdJIMWAYRTydY5S
+	 OBVpWMpCgE65dFdAaVfXjUoV2rEI0vCpc4UvJfCgpCThK6pXt46fPEQcPQ5oY1jTQH
+	 JcyRc9WaernuSeC9paiqYhC4AC9vlY2KM5S01rwuqrGdDZpCPIKWHkuHDXBF+LVSyx
+	 NBNxwPg1kxHmw==
+From: netdev-bot+sinfo@kernel.org
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, kernel@pengutronix.de, stable@vger.kernel.org
+Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
+ completely before register_candev()
+Date: Mon, 30 Nov 2026 09:23:32 +0000
+Message-ID: <179603061245.3305.11118471376964921928@kernel.org>
+In-Reply-To: <20261130092003.1946901-2-mkl@pengutronix.de>
+References: <20261130092003.1946901-1-mkl@pengutronix.de>
+ <20261130092003.1946901-2-mkl@pengutronix.de>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,29 +63,22 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130091706.6c07c5e5c66c4e70-sunxiaoyinjust@163.com>
 
-Hi Sun,
+Hi!
 
-On Mon, Nov 30, 2026 at 05:17:06PM +0800, Sun Xiaoyi wrote:
-> Hi Sakari,
-> 
-> Thanks for the review. In 7cd8495c0f16, probe selects an entry from
-> supported_modes[] based on the lane rate. The entries don't specify
-> an output width or height, and the common init table selects all-pixel
-> readout. imx415_enum_frame_size() also advertises only 3864x2192.
-> 
-> I couldn't see where the selected mode changes the output dimensions
-> in this revision. Could you point me to the mode or register setting
-> you had in mind?
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Indeed, these modes have the same frame size and only affect the link
-frequency. So I'll take the patch, after cropping the commit message a
-little (most of this would generally go under the '---' line). Thanks!
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-Regards,
-
-Sakari Ailus
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
