@@ -1,91 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796073893;
-	b=sfltOnO5gQWK/WUVY80pzsgD3bqYB4i7M0HZEGpChJRFqOEQPHUjyUD6ed4W7bxONVrR
-	 vi3CUZcQbkGpmJbg17VP1+txh1PYfvpfL6x9x4Lf339MvNIuDFb8flMNrMjAF6NVaq0eB
-	 lsknib+IDFSwg9iKYWnkXNs50wn67uMZIGp8e42EbeTs/Wp0iDOgA3B4Tj8ow+xBGdz1c
-	 fq989DZOlH6ia8HxHGjys+sIJny0yT+DfDhMPKHiHqYL+AEy6lAULrlbWrhr/nkezd4Du
-	 ifQKg29BJY7jJ8lQuIwmVBvlPa5P0sAmgOxAfKHxoMUGleF+8iFmhqBOl92ZYkMGObw==
+	t=1796073906;
+	b=GYH6QkoxPwl+wZ9mGwpv0iN2+Kg55itnDil9bIxmRd6RCZ2Zv91d3ms5R2TJ8Wd79Dm4
+	 Ay4f+Cv/mBYqVs/ZVinBQTeyvM7g+5wZ0arRBmCWroCB3LOeQbVWSYTiV4JJvUhWAInvC
+	 v9/mUsr6uHW+Uq7/pAyTEITj3uCsHbHPxMbrPcsAbTHZQveOrrmnTNZHcQQ8UKhakftqL
+	 Ij7gCM1DQgS/pufBwxCVEHXba8reDOlZmPw6Oj2icXrtLD5CoQqHYM47qmX3z8Q1EFAk7
+	 U6Aqdueygc/RiNykkRoQYK8li1geUkZwrk1ojgDaJy/X/vo64ukqOaiTyjF0OVlUn4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796073893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796073906;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dpWvjpsTgiiDBHCniPsnwJWvnAw0y6b3YixCQH3a0zs=;
-	b=bDW5DD+p1TCuPXGRTu5YKBXOTsb0DXYNoeAglQk0Zjje4t9wqw9b6hkkltWjHkq0xUGu
-	 2MszoxFT/OEmsg0eBXn4rlGJl6MqGtRHyz5OYvvnDFCCPVit/H3x1egmau4LHaMF9fi5I
-	 7P8LPYcWhX7p87NWevqz9zjpA/HsT9OyXbvpzi3Hzdv/DjNOsfK9R90EVjZUwlVaE8rNX
-	 1xXn8RGxY1eZpuq2WoZ0Bh2QIdwBf3MFyxlCzozCRN9eMQeXvyVHPf0ZzWxx917Eaix1E
-	 3x6Zkv4sMWnCMto10RLRpIsIUrBVk0F3QqKhAUMzrqOdp+66RJ77qKucig3CVgOiECg==
+	bh=WB97+jj+ZAJTVlF7NDMPNJV2T2O80NTyC5tAOEjZLkY=;
+	b=1P0Jhi3zzl9kzKD3dBsX/lGvi5C5HtQfBz/JDl3pE7q/aIFWrBrjc+cKzA9/vIm5+jJr
+	 I3lJbxeDtxwGtRnhVho1UCu1pseUga4qsfsqWJg1ZQ7Wc7a1XccBveG3967KJmsNbMIgn
+	 S4tTrKAMJQ+xtRks0A4D/3pdSDicaHuJQHFcILgF3Qh7BKIjZpzsln/DjOTLAMFBAbf8p
+	 BFwZZGUaZNde4q57DQnkFad8DKRCC8dd4A718TzJCby15IaGlEJbhmi6c08Aq/j8JyJ1h
+	 BMfBKMejO1Dssw/Q+67PES7cbkG/YOrJMuV1o6YNzSmfcQIToag0t+QOiu3pAFq/NCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZSLsxOeT;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ssx+xxdO;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C521606A329
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 21:24:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C521606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 577AA606A31A
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 21:25:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 577AA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZSLsxOeT
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-15dd124bbe7so18408568c88.1
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:24:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ssx+xxdO
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33fb4680717so3254755eec.1
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:25:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796073893; x=1796678693; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796073905; x=1796678705; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dpWvjpsTgiiDBHCniPsnwJWvnAw0y6b3YixCQH3a0zs=;
-        b=ZSLsxOeTW7pua5iM8j8HI4DnAJ0IlcmYNhKtbelPizbxyVcle/edbzZe3hh/E7nlSY
-         XqCuSe5ZEOUKwAE+wRAcWNkS1/scm+S5O/ZjJcilWFfG9q8FEJ+UpOQ60Chh+8gETnCQ
-         5O5TmoEzCzyTAecBfv5AyVsaCqd3nCt9LLbV8Hl2WRcuA9q7+BaRonNXv5i1hxBQevGI
-         +fPx/DVOVhkiJjjvLxNqIANZB1sa4G5OBq7dIZfr5UQISogOfx+CZSTVzM+7MYfG22W3
-         ji0w5Ylm/vqu1mlD+WzNvpkR7NLy3PX/zfrcYCwg4NdvVkKZ7pGnY1Iy56rOP4EGvrMb
-         adCA==
+        bh=WB97+jj+ZAJTVlF7NDMPNJV2T2O80NTyC5tAOEjZLkY=;
+        b=Ssx+xxdOkP7jxylR17oP/TagYPixCYV5HnkjxA3lu+G5ap+wde4h0iRiioJve9cclV
+         u6Q9GHTDJD1xtClyvHmVZBAmURLfBvFwRuUl5WnZFWT+LoPdk5FkwVyn8y0EG8EeSfQa
+         C4vNKHgG7KOIx1Ho45uiqIWrp4M6vRjOsfMu7KsvcHmTYgLy063olGR1kJeAhcUnUfnl
+         xCfZjTeUkpOnR/SEVyw3FVGRh9KdLyfLm3pN0fsPvy8y5Ez5HEFN9wv6TyZi99T3bKBX
+         +MvVllB1SEFSs0X4vpY8sENeSnICgLrI7zy6Jewonk0tkxEpOc/n/rSchbAV4eC7uViA
+         ISHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796073893; x=1796678693;
+        d=1e100.net; s=20260707; t=1796073905; x=1796678705;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dpWvjpsTgiiDBHCniPsnwJWvnAw0y6b3YixCQH3a0zs=;
-        b=etnLcTCdDCuIPxt0kf67zWld00Fyi17bZwiLxxjt2JrvnJ4YMPZipEzX9KlHV6ih2s
-         icgpV65NytwODeXrP9n4tFSj3AIOwDFeN7GyKO/DJgVC5uu6syvKuLQmI3/S6QyFbuAr
-         0D4xCiABaH+wEJvVN3avU0Do1NqvIDNlN1CiLjWFqD7jswDhXDs4MbQJ2IouGpfXnHwr
-         jtaOf5jFYSNlzVG5gvLKFozxB2cV/KZXzDO6EPBuB+R+n+l6/0SK9lOxN4OyYvtUvVH3
-         /TRuN4Mnnw0J4n0dX9ARttqo/Q5sLbAodL9NRCTC2TkrCdFZf2u//AMMnhvkfZeLitVk
-         qE4g==
-X-Forwarded-Encrypted: i=1; AL+hErHVoBG7rQIOvnEyhFn11XZ3xaGOLZdtYyHjDI4yv90jFPzBv7wio8Ah0SEAecOyrNoZB0t8OnU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z84fTL+ynBx21QHrOEVGu+73OaIpDJLwAPdxALzDc/2wGX/F8xs
-	qiAO5miDFSynDzjHoTvJiOow7IEcXe1xIUfDBbqPc+KiGI94+SMl8Gge
-X-Gm-Gg: AZFdTZevedkY8xQpndhczf1afHsP9oluchZ9UfmyESApzXIPkyntvKXDV9pSCIOvRiP
-	cv22AmyCDavgz2xlg29kbMyP1jGw+aYtiGMaI3SXroLRQYlYU3pi8/3cl9L17/UfyIwt4yU1hCX
-	FFeASLPkD5SZqwteLxo8dxH9ThoMPjLrmaqCn5jNIDgQctaljz6NyM3znrgGqSBPXEM+/g/v3sN
-	BfLjNXuQmgsT0ZCf1yvnXJDFcV6Y9S4suaW3RueZuAsu4rNcFFNoO+yvFENl7JXsDpCCtMSs0G1
-	EaV9RDUvOzwPgM9I3ehWFzhzIOH9PmSMcJeEamKHxvaBaf9sJRG0aT0p1dSwrmkjQ9jzePr7c6B
-	rgyA0o2gj0guSrL04cmQZWwvLr42hElZwAF4rytPGeqwGjshUHKV/kubZ9+2PtKuqwwKX58O55v
-	WpdbS8O6zVESe0OOpxzz9GpAhLbJHsGu/CNc4yZRjsngoeov78cXLWWHMURg/NUV7VUyK7BYTwe
-	SjiekAEOnU52uBSP/DqMQIKFlja3ozvrlh2pmmjuPCUCTFfS5LCtwvYp3goCbWo1/nVtiIAJK9D
-	8775UZ+gHt8eA1dn5HYDE3XZA/GIk39qsV/Bmv4nO4kLUdR9
-X-Received: by 2002:a05:701a:8148:20b0:196:e2d0:129 with SMTP id a92af1059eb24-1b55682362fmr32781940c88.2.1796073892575;
-        Mon, 30 Nov 2026 13:24:52 -0800 (PST)
+        bh=WB97+jj+ZAJTVlF7NDMPNJV2T2O80NTyC5tAOEjZLkY=;
+        b=nCjK8MLbijK8WXSyqBzTC1Rpeeeyi8Dw63f5Htgi/cqqOyIlR1YZ4kb4dOhOt70vk7
+         86elqYs59r6OSdDInAcngL0EIpWVcG9/Imb8Bu9aPzhPP/ZCDv35RAmeZfAH+jgG+I7i
+         sPw1fxYq9VXEW6qQhoGv5AbP+DWH+d/flxWuxKnuUxnQ6b0IecQSNGInCwGUtVEqmawh
+         pRLyF6hgVebF2SCkUUAtVL035brSXfXiojGmBlXrtcQtsyIBpx04uPCdL4lnAelvMv8F
+         0G/8zxjbzfKGUbytWlCpiVsY3Yjs8aDE8qe5OnWHcmYxykQIiLcrvXg241IXcCBSPDdz
+         4q8g==
+X-Forwarded-Encrypted: i=1; AL+hErERUbZgy+Bo4MHeYQKc7Kfs1EB+5dAQ3QBhJ8Hlu60ZDVBMyP4xyXabZdhz2xLAPfBIbDVRrB8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+KO0HK5nvHRMh9bE4h+fGeewGF3z1vzMv517OxbFHa1T21mn4s
+	vjCbEW/3woDqZPdbrkA4asYDo9dwIUysswsZR4Jm5EoLH2EI64MSbyJk
+X-Gm-Gg: AZFdTZfjr3zzr4tCqYEL+APwNlcsdXFHpecQKJTNThkiuj57bUgKSumB3ZVb0J3gqNs
+	WpSEtRYl3Qx6Vb7qqi4Ybg9Zlrv/nCKqucPnGBuMAmu6z1T2VJd7SzHIl3+vR7WUxezwXL2RIb/
+	MhAYaFxxwuy+uCdUnRKGWZRo4iyYR2Dlue3lAB3n4DvmItJnjnNmwYIvy6XbxM4lSIzSyUvJ+dc
+	Jt2lnfD/XRsmpFrMonVPcMdBeKQsX0kZ1LmJx8a5S5Ra8ThpNMm3qBCEp2i8IbKgFK74Xb8JsOx
+	ueiYrNUOdKRWLLlKmcOhKBtLQ3+1XCRQnMrV7Yv78lhI8sMRQX19DfY39Nq8syPXEaK85uew/74
+	EBxW2NUY/2uphiu3lK5z3VhOaSdESPp1daFGlNpAVjTWUP41fv7CTw2bCUGI336WLLv0V7Uojq+
+	vUmDbwzZXlB2KywLOxo4bUNYiRMw926yZ2SK3mwrZyVO+0Tsk40qJgwi6pwN1P922fS/c3gvpXR
+	7QXlZgJ/cbQPZh52LI+tRaqaN0KoKQL4ZIBGh1cbQAtZHBpsJ+EsaPxWo7hQ5GOPVCQFnvtazDI
+	XGvjlokQUNpk+HARLar6fO2o2Eh+BKkqVxa/60KB/leQjsWp
+X-Received: by 2002:a05:693c:80ce:b0:36a:12c1:3adb with SMTP id 5a478bee46e88-3856f254a24mr35770326eec.20.1796073905247;
+        Mon, 30 Nov 2026 13:25:05 -0800 (PST)
 Received: from Mac.lan ([2409:40d2:2011:872e:149d:8a23:4a2a:c3f])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b562a82b3fsm98505452c88.5.2026.11.30.13.24.49
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386ffc4ab65sm17843315eec.22.2026.11.30.13.25.02
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 13:24:52 -0800 (PST)
+        Mon, 30 Nov 2026 13:25:04 -0800 (PST)
 From: Tanuj Sharma <ertanuj96@gmail.com>
-To: arend.vanspriel@broadcom.com
-Cc: kvalo@kernel.org,
-	linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
+To: gregkh@linuxfoundation.org
+Cc: linux-usb@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] wifi: brcmfmac: clamp SSID_len to IEEE80211_MAX_SSID_LEN in BSS comparison
-Date: Tue,  1 Dec 2026 02:54:46 +0530
-Message-ID: <20261130212446.85622-1-ertanuj96@gmail.com>
+Subject: [PATCH] usb: gadget: configfs: fix OOB read on ext_prop type toggle
+Date: Tue,  1 Dec 2026 02:54:59 +0530
+Message-ID: <20261130212459.85640-1-ertanuj96@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -98,37 +96,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In brcmf_compare_update_same_bss(), the firmware-provided SSID_len
-field (u8, range 0-255) is used as the length argument to memcmp on
-the 32-byte SSID buffer without validation. When SSID_len exceeds
-IEEE80211_MAX_SSID_LEN (32), memcmp reads up to 223 bytes past the
-SSID buffer from both the incoming BSS info and the cached BSS entry.
+In ext_prop_type_store(), toggling the property type from BINARY to
+UNICODE doubles data_len without reallocating the data buffer. When
+ext_prop_data_show() subsequently reads data_len bytes from the
+original buffer, it reads past the allocation into adjacent slab data,
+leaking kernel heap contents to userspace via the configfs attribute
+read interface.
 
-Add a check rejecting BSS entries where either SSID_len exceeds
-IEEE80211_MAX_SSID_LEN.
+Fix this by reallocating the data buffer with krealloc when the type
+change requires a larger buffer. Zero-fill the newly allocated space to
+prevent information leaks. The halving path (UNICODE to BINARY) is safe
+as it reads fewer bytes than allocated.
 
-Fixes: 89286dc94520 ("brcmfmac: Update connect setup/handling routines for multiple bss.")
+Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descriptors support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
 ---
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/usb/gadget/configfs.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 7573171..fd09c27 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -3619,6 +3619,10 @@ brcmf_compare_update_same_bss(struct brcmf_cfg80211_info *cfg,
- 	ch_bss_info_le.chspec = le16_to_cpu(bss_info_le->chanspec);
- 	cfg->d11inf.decchspec(&ch_bss_info_le);
- 
-+	if (bss_info_le->SSID_len > IEEE80211_MAX_SSID_LEN ||
-+	    bss->SSID_len > IEEE80211_MAX_SSID_LEN)
-+		return false;
+diff --git a/drivers/usb/gadget/configfs.c b/drivers/usb/gadget/configfs.c
+index 51df6d1..1fcc010 100644
+--- a/drivers/usb/gadget/configfs.c
++++ b/drivers/usb/gadget/configfs.c
+@@ -1311,9 +1311,24 @@ static ssize_t ext_prop_type_store(struct config_item *item,
+ 	    ext_prop->type == USB_EXT_PROP_BE32) &&
+ 	    (type == USB_EXT_PROP_UNICODE ||
+ 	    type == USB_EXT_PROP_UNICODE_ENV ||
+-	    type == USB_EXT_PROP_UNICODE_LINK))
++	    type == USB_EXT_PROP_UNICODE_LINK)) {
++		if (ext_prop->data) {
++			char *new_data;
++			size_t new_len = ext_prop->data_len << 1;
 +
- 	if (!memcmp(&bss_info_le->BSSID, &bss->BSSID, ETH_ALEN) &&
- 		ch_bss.band == ch_bss_info_le.band &&
- 		bss_info_le->SSID_len == bss->SSID_len &&
++			new_data = krealloc(ext_prop->data, new_len,
++					    GFP_KERNEL);
++			if (!new_data) {
++				if (desc->opts_mutex)
++					mutex_unlock(desc->opts_mutex);
++				return -ENOMEM;
++			}
++			memset(new_data + ext_prop->data_len, 0,
++			       ext_prop->data_len);
++			ext_prop->data = new_data;
++		}
+ 		ext_prop->data_len <<= 1;
+-	else if ((ext_prop->type == USB_EXT_PROP_UNICODE ||
++	} else if ((ext_prop->type == USB_EXT_PROP_UNICODE ||
+ 		   ext_prop->type == USB_EXT_PROP_UNICODE_ENV ||
+ 		   ext_prop->type == USB_EXT_PROP_UNICODE_LINK) &&
+ 		   (type == USB_EXT_PROP_BINARY ||
 -- 
 2.43.0
 
