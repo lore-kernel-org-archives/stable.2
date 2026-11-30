@@ -1,98 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031655;
-	b=3nL/EqllV3ljhwaO0vx5sk8CUl4Xq3sZLyEcw58qWY9vdqL66NRC6lmBm7UH24hrKypk
-	 JZiLIu9u5jCoy+JkqnT2if8JYRzXH0d3FczM8m6uovJ9//Qih32vWBIZZZ+VkrICYhOb/
-	 fTb3rrytUzeoIpkCcqbU6YxM9zD5EegtDK493wwpbrrxz9lNsoErWlJa7d6mMlx3VF9Zj
-	 wN+qGjajwSMr0IupomBr7obf++tyGrAYDYFMwZ/63+4ybT9ztm7BnV/n6jcuIS5XiuNug
-	 wx8722/Kq2OjYFFAeJj59CbzQmudyqC1AaBV9lqHLQl99M0wbSamBRCjh2bzd5QdWfQ==
+	t=1796031697;
+	b=P4TGFGxClMncGslIagdYBff+f8GB2On/5hLU/MpX+o2xrwYvvZKhLH20SuCa0Rmv46RZ
+	 kTullI+kHTHDN6KoUZp0cZWLXZwJNRbGWpNsI/Z2JvCOkVeqtMSCnG+6+buGRvVlr9sAf
+	 VGpAxejptg9ZRjzkT4m+1eqq/XZdMKZZDfWFlB1mmEjSVNPJ3Px5xi6h9PEgdz9GMHPw5
+	 vY6xpms52hjQRqch+fxUayFOnIB7cTyHRz8GtjUl6lJXl3xH6CHdCu8M3pDPwTaYjghee
+	 ZiMLTdEHj+3CPqGetdv5NA9AremB4FuB1OSOc2qXtehha1/O/fsoouh8mHzkeAzrvxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031655;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=QP2hfkHIeBmxe2HuIWbiNf2dF05+/oNX+Pm1nCIb5Fk=;
-	b=rGdt5LrC3A098krzsjOQFBZYqgOj0NlJt1ZyAo7jeNshRsZg6Ck/9KMYMZDKbx28bROU
-	 tKGRgW8pid6KsGrE2uY1O4nRuuKR1hq3V1aQCB6YxRkRAgu6v46mnOkG8z+CsVu8tqoGB
-	 /ampyhkpaaqaJc9GJGAcRa8LKXrQwUAfI2JEggkKOCeF36niZiQ3W1eENOcgN0Cr9jeEK
-	 rAtlSRr729tvfiK3SiE1aWbQW3yMeZJA8kRdoE9pq/bb6WU6i+3E/gXZldgmKBuX/TwsR
-	 V7YXRZQr0jkGKet4OY08AqgHy/HISK8YhUn20OX+REYI89J11pT1GL6Ynxf33/AqzAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031697;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=Dw1myTdpZytytBm/zbwdztqPi7V3A6tI4UHdblpamF8=;
+	b=1V6gm8fryYSTplbm3yi28l4YlmXGSA3w3YkwU546tox82r6/eVL/Cb61onsTwH9aO1Lr
+	 ox0zt2/9/LFs1cO7pbGSKKpBfNBoi0fNZprSgqhGZvxIE3xWB8ks6/tUjrk5vmWz4UvCr
+	 k6zc0ZV7MFgz1oZihBAjSPVsn9wXYrDjlBWaJ7JJu51PEfMFRGtrXtuFGe3p+Jzzlt/jj
+	 3FXQOX4ENZfwxnWhdy2mjpP2LLTOcC6V0aCVoykMPdF3fsQ3FPqTntpAWvBwkZqNk9LDb
+	 x23Ld9baTuoIEuAUZsQQclp4QohAniIePjO+mUvrlV9tTQVOXieVB4YjN1shGLiWK3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=e2b.dev;
-	spf=pass smtp.mailfrom=e2b.dev;
-	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=RGOAzLk3;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GP1ItNZj;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6B0E606A31C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 09:40:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6B0E606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=e2b.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e2b.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D2A606A31C;
+	Mon, 30 Nov 2026 09:41:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3D2A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=RGOAzLk3
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso102071685e9.1
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 01:40:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=e2b.dev; s=google; t=1796031653; x=1796636453; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QP2hfkHIeBmxe2HuIWbiNf2dF05+/oNX+Pm1nCIb5Fk=;
-        b=RGOAzLk37tiVU7GSNbjXVo7SgTjj9KSyYSQOD0HLLEiBMg1c6xKv5fpsnkzhMlBy+P
-         nPqJ9NT3y3OsuumcbT1kqPXyHecZ5pcud5xemzpGdGhSpnVQo6Cj1/0HfItJaWTp0qyr
-         Vzz9PsCDYAt4wr2gpqfBWErloe2/I/KV7ds2k8LxWd3Ni93Uo8h2NcRhUc21uS3vIgLC
-         bqdaoUzCSS+qTLwRGpFK9q+CVId+WUMcBx+IjYfoTibeL5Cw/nu0ulkRisk4XzoGDWyg
-         gYkXaOCp/e0ogwAhzQWNEcE7eW5prpRO2wB6TzXtF6WbfgMU24coqORcdF7upPOVvao0
-         XL3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796031653; x=1796636453;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QP2hfkHIeBmxe2HuIWbiNf2dF05+/oNX+Pm1nCIb5Fk=;
-        b=NCRtQ/sklgDUjpfK3pBWpW+H8yglR3DlMs3WJKrU9mqDw5+3g1iCL9R6RZ8SvPAMrX
-         Wb3Fe39hP3bt7rdpWmbqzk6or/Luszn1wowW59PJY6HocguEnxlAsY2TXjdbG0Au3hXg
-         VvTMHQOB3K/kjyBY0eR1i6dHe4GCfjsURB5Xn54QoStcKROljDY26ohZ8sAC2m4AcqJm
-         cWFZSQq/ZJaeDVGaSTCCuf9mcmINBb5PvYghniIAGfpF9V41Sb4vHE2a24ZiN+fTvXdQ
-         Ir/8LYYn3xBocZYuPOHRob515Wy8Hhfx2fG7SJzz7eo5EU/CqAxx3y3jTry0aMzYIIPm
-         /kCw==
-X-Forwarded-Encrypted: i=1; AL+hErFJ3NwRMFhxTgdoyTnJWC6w8ffLbu+tJ6dc9lQvSHL1Gt3LM2O46bG3WcdFiD2YQo6UbAd0ik8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z956Sre0hNA4bqtcRLnn/PbK2gvRhzDP+J1yqGPBeWk4j50hsXN
-	zJBzQ72/rFtV5xjXMCJ/YbqHlHr4x2GFQdJzM22/x0gt2FQYWVV8Tdfz/1CXU4CiPjM=
-X-Gm-Gg: AZFdTZcmOvxdLhjDTHXCXlL+UVovOaffoMmkvbBpcLOy7IgOEkjJGTU6cX2l0JkA9M1
-	JGlzOXXTp7mXjy1aXZ1dKVSqKfEHxS260hW9mfqcros6ZAiEjMYoGlgN5Y2ivpRwWRhGDssvxMX
-	yiBi/5XPNRIKvD9SO6cb04m6JIW8KnOACeFN4VI0nzVy8mR29/X6MFTujczI6LozDMuOCVMmi5v
-	FGg7d8Njrn8qx3am+3UELnM+1m/mNUdCN5t0iyaI8/SERxNhN6PPoDiekt4zE0w05SVFcBUlf3K
-	IZoutDXOxxMSzTual2n8xCOwPQnOTjhvdpzqav0EPIffxNQRERrtibND6gDkbukyDfsWuGAtvoU
-	7hxIMZ+y0c/9qMvIYPpk+jmcVcrFUk1AhT6wffFyXYrS5VQ65T66vWBxJjkXvCAEx8HqMpTBSDs
-	rhieU1vcz+aH3NcUrb5yoLQ9Q40sq7mcDqWUzfCDwqkkcImqDQxcNrPX5Y+R1yacz9rETMtQ5Kr
-	J5Be186No49jQ3ZwySMy21mZ4HWVMAoA+C4ouVU9HwXs5DUN36c04fsjJYNEOtm4Zx7TrAdoWku
-	3u/+uCIMNVOVyB2G7boSphG50ix7Y2o7fx9+v6Nxx/hofMzHKw==
-X-Received: by 2002:a05:600d:6504:10b0:4bb:b378:a003 with SMTP id 5b1f17b1804b1-4bbb378a00bmr152219025e9.2.1796031653162;
-        Mon, 30 Nov 2026 01:40:53 -0800 (PST)
-Received: from fedora.sphynx-tuna.ts.net ([2001:1ae9:6617:a200:4752:c78a:bea5:1bc3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b2c9sm65726477f8f.31.2026.11.30.01.40.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 01:40:52 -0800 (PST)
-From: =?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>
-To: "Theodore Ts'o" <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Jan Kara <jack@suse.cz>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Zhang Yi <yi.zhang@huawei.com>
-Cc: =?UTF-8?q?Petr=20Van=C4=9Bk?= <petr.vanek@e2b.dev>,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org,
-	linux-ext4@vger.kernel.org
-Subject: [PATCH] ext4: retry inline data conversion on -EAGAIN
-Date: Mon, 30 Nov 2026 10:40:48 +0100
-Message-ID: <20261130094048.1869586-1-petr.vanek@e2b.dev>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GP1ItNZj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=Dw1myTdpZytytBm/zbwdztqPi7V3A6tI4UHdblpamF8=;
+	b=GP1ItNZjqUmTGYyYxBAksp5kAX40aBEexnNfZWF+GIK+S1qyfp3mVCiZ5haRhX
+	vIofpIyVS/w2yijY2W6bqx3L3lOl3Z4Ax3DqJUL1pe27n43/dux2oEmnlWg58PIv
+	vIgdfcHqcCtp6gnil+/SnLlIDV8hAjabomtoVmP6Ky3aQ=
+Received: from [IPV6:2409:8900:6ae:3295:bdf5:7149:7d26:d2ca] (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgCnn6WqRA1rFPJAJA--.35626S2;
+	Mon, 30 Nov 2026 17:41:00 +0800 (CST)
+Message-ID: <a3abc675-fb6e-41c6-b1ee-da60d436751b@163.com>
+Date: Mon, 30 Nov 2026 17:40:58 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,60 +54,120 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: zero up to a page that a shared mapping makes
+ writable
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ernest.borowski.git@proton.me, ntfs@lists.linux.dev,
+ linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com, stable@vger.kernel.org
+References: <20261130030220.1100209-1-zhanxusheng1024@gmail.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261130030220.1100209-1-zhanxusheng1024@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgCnn6WqRA1rFPJAJA--.35626S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw1fKF17XryUZrykAF4UXFb_yoWrGrWxpr
+	9xtan8Cws0g3y2qwnxu3WkX3WF9a1rArWUCrW3Jw1xCwnYyrnYqFWUt3ykXF4kGrsYvF1j
+	yF4j93y7W3Z8Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jeYLkUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6g1aJWsNRK3cUwAA3Y
 
-Commit e2c4c49dee64 ("ext4: restart handle if credits are insufficient
-during allocating blocks") made ext4_block_write_begin() return -EAGAIN
-when it cannot extend the handle, and taught its callers in inode.c to
-retry.  ext4_convert_inline_data_to_extent() was missed and passes the
-error to write(2).  It always needs the extension, because its handle is
-sized before the inode has an extent tree, so with nodelalloc a write
-that converts inline data fails with EAGAIN when a commit starts.
 
-Retry on -EAGAIN like the other callers.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/linux-ext4/sashiko-outbox-236164@kernel.org/
-Fixes: e2c4c49dee64 ("ext4: restart handle if credits are insufficient during allocating blocks")
-Cc: stable@vger.kernel.org
----
-Found while checking a review comment on "ext4: convert regular file
-inline data through the page cache", which has the same gap.
+在 2026/11/30 11:02, Zhan Xusheng 写道:
+> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> 
+> A page fault that makes a page of a shared mapping writable moves the
+> initialized size to the end of that page.  If the page starts past the
+> initialized size, nothing zeroes the range in between, and the
+> allocated tail of the cluster holding the old initialized size becomes
+> readable with whatever the disk held before.  This needs clusters larger
+> than a page.
+> 
+> For example, with 64K clusters, write 4K to a new file, map it 4M
+> MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
+> through the mapping.  After msync() and a remount, [4K, 64K) reads back
+> the old contents of the cluster.
+> 
+> Zero the gap with ntfs_extend_initialized_size() before the fault takes
+> the invalidate lock, as a write past the initialized size does.
+> 
+> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+> Cc: stable@vger.kernel.org
+> ---
+> Tested in a VM on ntfs-next 8b42a85768e9, with all free space filled
+> with a known pattern first.  The example above, bytes of old data in
+> [0, 64K) after remount:
+> 
+>                     ntfs-next  patched
+>    4K clusters      0          0
+>    64K clusters     61440      0
+> 
+> The 4K written first and the bytes stored at 2M are kept in both.  A
+> pwrite() of one byte at 2M instead of the store gives 0 with and without
+> the patch.  Shared mappings made writable with mprotect(), the killed
+> and stalled writer cases, fsx (buffered and O_DIRECT), insert/collapse
+> range and the partial O_DIRECT cases give the same results with and
+> without the patch.  No lockdep or KASAN reports.
+> 
+> This only runs for a page past the initialized size.
+> ntfs_file_mmap_prepare() already moves it to the end of the mapping, so
+> that takes a file grown after mmap().
+> 
+>   fs/ntfs/file.c | 15 +++++++++++++++
+>   1 file changed, 15 insertions(+)
+> 
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 612498b45fbb..d0da022d0860 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -993,6 +993,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+>   	struct inode *inode = file_inode(vmf->vma->vm_file);
+>   	struct address_space *mapping = inode->i_mapping;
+>   	bool stream = ntfs_inode_is_named_stream(NTFS_I(inode));
+> +	loff_t pos;
+>   	int err;
+>   	vm_fault_t ret;
+>   
+> @@ -1011,6 +1012,20 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
+>   		file_update_time(vmf->vma->vm_file);
+>   	}
+>   
+> +	/*
+> +	 * Making the page writable moves the initialized size up to its end.
+> +	 * If the page starts past the initialized size, zero what lies between
+> +	 * first, as a write there would, or the tail of the last initialized
+> +	 * cluster becomes readable with whatever the disk held.
+> +	 */
+> +	pos = (loff_t)vmf->pgoff << PAGE_SHIFT;
+> +	if (NInoNonResident(NTFS_I(inode)) &&
+> +	    pos > NTFS_I(inode)->initialized_size) {
+> +		err = ntfs_extend_initialized_size(inode, pos, pos);
 
-Reproduced in QEMU (x86_64, 4 CPUs) on a 1k-block filesystem with a
-1 MiB journal, mounted with nodelalloc: 8 threads create a file, write
-42 bytes and then 300 bytes at offset 100, while another thread loops on
-sync().  In each of three 20-second runs, write() failed with EAGAIN
-about 300 times on e2c4c49dee64 and never on its parent.  With this
-patch it never failed, and every file read back intact.  The ext4 KUnit
-suite passes.
+Hi Xusheng,
+    There is a race with truncate here.
+    A fault at 2 MiB could reach page_mkwrite(), then another thread
+  could shrink the file to 64 KiB before ntfs_extend_initialized_size()
+  takes the invalidate lock.
+    The helper doesn't check the current EOF. Zeroing beyond the
+  allocation can be skipped as a hole, so it can still set
+  initialized_size to 2 MiB while data_size is only 64 KiB.
+iomap_page_mkwrite() checks for truncation later, but rejecting the
+folio at that point won't undo the initialized_size update.
+    Could we check the fault offset against the current EOF after taking
+the invalidate lock, and keep the lock held through the zeroing and
+initialized_size update?
 
-After a failed attempt the error path has already dropped the inline
-data, so the retry continues from the data in folio 0, as the existing
-ENOSPC retry does.
+Thanks,
+Baolin.
 
-This patch was developed with the help of an AI coding assistant
-(Claude Opus via OpenCode).  It analysed the bug, wrote the fix, the
-changelog and the reproducer; I reviewed the change and the test
-results.
-
- fs/ext4/inline.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
-index acdc65ce4796..274cc96daec7 100644
---- a/fs/ext4/inline.c
-+++ b/fs/ext4/inline.c
-@@ -682,7 +682,8 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
- 			ext4_orphan_del(NULL, inode);
- 	}
- 
--	if (ret == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries))
-+	if (ret == -EAGAIN ||
-+	    (ret == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries)))
- 		goto retry;
- 
- 	if (folio)
--- 
-2.56.1
+> +		if (err)
+> +			goto out_error;
+> +	}
+> +
+>   	/*
+>   	 * Serialize against truncate/fallocate which hold the lock
+>   	 * exclusively while invalidating pagecache and changing extents.
 
