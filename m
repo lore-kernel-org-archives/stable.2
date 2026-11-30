@@ -1,91 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796050787;
-	b=KpVpOCWzcvpVg1PTXu1HnH6gVjQebgGJoOGh1Z/EaRzkJmEdHpChf2FOd4V692fIpDcq
-	 y5vSYUloE0qwkhzn+WPPmaqCkai3w7PjaQ4loCnoWYK9JYs2LRPt/DETRWkb8GKu1JK1u
-	 dOH1Er2agarZPBRwAS4ok8JIg0zZsTHqMpY1K+ArPEZRRfJ61qCLBDo8gEhGZ23O1PeC8
-	 QUeSK47+WaVqZsSzP0WL8C63M+ARYFsvbkUL55yfxJWAfmCvCUwma8FbfwzLKNvBaAJ+C
-	 +8s6GTkBMZ4fHDS9RDk5iGQH8/20yULK00f7WRG1bMRKKci6uu9MP2VM6o/tJFbyjLw==
+	t=1796050900;
+	b=tp8g6KjFOibUNBFeiOtMWpNPLhl80KzsBOwMbAcx9c9NdHz+HumZyNkImIF4Zs9NBnBs
+	 v5HFFdyrY4bCHD/d3hcogSXOVo+rQvAvRRkdgTsylYM3oQfbynaO5PoU+Rqzq2ks/rJ3H
+	 lBqYpjiBAiIK1D2XY2Bkq1QgX5cT1KcBKIJwaSsv2GCkrAnhT35SV4Ixu7yQHDHidAPxh
+	 6TBYxMHM/Kdf1zPNm6cH63C/gX1FkCe2k9hV8jBLykScub3cy3oFHbJn9HrkE+csLii8N
+	 cHzkXyTnB5PBv/uB9gmLK/3Dhm8uTDmEAdArnoG9z6dAK0cCsbI6TOdu8iVlpBrnixA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796050787;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Xu8HgV1X+wnD0os1PkNq+ds3V43B78rAOOZoQdSo+F8=;
-	b=p0imS8UTvJVDfPAGRyLZVOxF4I0WF1VMhEd99v/WMzAFeEl2gsZzZ9PxtxNNazb+/7tU
-	 gYc/xvRhZXuC9av/eoAfpp44Z2x3DHsmB1hUjPmFyhRxrWMGCt38uGBEbvxWhwXtscBHP
-	 02TrOLV4FQcE1so3BVv/Efwa7jZqHW9I7sZnzKb6Oc8MyoAD2OAFDn0BtmmlVta2fzPa7
-	 VIVuUQCtFPLyMSCWd4Zbs6eBxZbYVvo8ZsCBvwLAseGaAlV7JcPN2H7s+G1YU4YH1elcH
-	 L0ye6rnET8pYS15jxBnL9f8FIN4hS4SjZB6r6MJkkJm3pDqJlK9kvxTlPrZVuizo+nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796050900;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=khF6m3T3BL/KBuCVaeWfkI1xSJI0F4tqGgRrw+LjnJI=;
+	b=CMTqtFj7pvFJLuFNl70xAydTS67B9q2vxRkCarGvs8hJcFOla9I1LbgbeDNWX04QYIdI
+	 ZU7Oc1wGfENkEs/d3bWXBDDd4Q9fU2t34JQpE0X09e83lQMvKoovJ+y5hOR7ZJBhmdjaB
+	 ZBmvrkHDpmO02cSqHDT3qvkL3YM4KcenXfXNJUGKpxF0+1tYFUHFaG2rA/v7kGpyJxcHy
+	 KjC9RKTgwud7TkbDy/STe/z6Otr7DTMvepl4NR2vyJe/7hb558OkBg8cQYeLVs3lRvUSF
+	 /nN9gdWw/ztR/KkuzHAsCiwpOPRfKDk7SemoIZl1/PPyIF1TFyBszt8WOJ1C31k3KtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0PB69ANE;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFE7A606A327
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:59:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFE7A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0PB69ANE
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386ab9ab619so15716821eec.1
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 06:59:46 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C5BDE606A31C;
+	Mon, 30 Nov 2026 15:01:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5BDE606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796050786; x=1796655586; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Xu8HgV1X+wnD0os1PkNq+ds3V43B78rAOOZoQdSo+F8=;
-        b=0PB69ANEvpqZ5MucQ9sDQ4/Q6H9YJqKy0cez+mVC1GQhR9OOCdOUyOFEIePk1jkruP
-         BVWuhCKeFCBWNkVSYefrYHAAGdiDfSxdMTWyULaLAI8bCvLjcQDaR/Bv6o3NDmQoxCAv
-         6/Y3EuZF4bqWEKgiE+vLzSNjHBh3Rl1NASU9bbaaFO59S2tV/EacIcmRbZiLAbA5/UES
-         oKTaFg+eRJU1BcpRcqG4rD6Y0jiZZBKCQU2c1Cjz9z49pt2iC3aaGWjZstkPdE0m4TGU
-         CHJqY99c3ei6S27OZvyxvXzGbJVtB2uMng5FKuthPfogwWA/mD70dN/LC3BVxewuSQiA
-         ub8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796050786; x=1796655586;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Xu8HgV1X+wnD0os1PkNq+ds3V43B78rAOOZoQdSo+F8=;
-        b=LYSNruwphUF9Yj/HN1K8PZM/keRVTqjhxq7gDPLyM0wl+bZxgYlQNZ5EwCaaoBG/yp
-         E303XkNnXNV0ILEvlgn1Q8x7xVE8N/9QvL3uuj+f1oAOPSiVi3HjfAVy9pilLVorQQ+U
-         KhgPOcVzpEqPU++uSMH9EMjwlsBh77Z9GUPNoRrpN4fwFe1YDJYhE6vAChBTlhFjkS/c
-         Fk90cE9z0nqkiE818sizBM2Vqw8EIRMd90C1JuUI8eIttwr1KuRdOC6pU66GvJEACI+u
-         rZ9l1pRBnr7rf4LVFyWuDVV/iK+TGSsteqXe356iZTyG8M1yazSw9VAzB99pHwl6ALVs
-         +vKA==
-X-Gm-Message-State: APuU4Z/5qrlihrM28WQNyomPZyoR22eIMbT6262qM91nVNAxMkTZkW4a
-	eJd0Yd8s60Ws6LEZ9pn0YIDru4MytrYEzAyRHSQiJWu2Y36iEi+1GhO4
-X-Gm-Gg: AZFdTZfgebELajpbO5a28hGZKEctKL+h1HZ+RnRk2cHrBHWLk6/jx+QbGnfJ0qU4fiT
-	F6tfUhng0/xby2xONNDRJK07sFemEQf9vJpOuJkB2vBYooMM8vXVGVvON4wYBnrYvErgxXGhgqI
-	HrYXy0M8T6WhUEqr1rH6uiBCkSNt9oO3+yZqw1QhNrYuQjKZuJJpR0APhghWwV6431kgT5Sr8Oc
-	kbV/lQYLYLmx5yzhgkWcp1ECoWkX/898dhMHaf9qt0L5GMw2PnbCK45L5Uw4h6ik4sDWlB7RmUG
-	PGjwUAbkZBgnoFQOuhCPfxX7agIjsE/B4NojJmIJtaicgUar7Gc/o5dy8C/D9VAsCBk7lQ+KhlQ
-	TxUJ5RMWqMio6xUP20FTHu9YtyLnqcqnhYERSCY4PMirZzB6SSQoGL1AD9UyVwPnBMVH4Yfbw43
-	tgi22o44d2Z0mNFdDjKLJ1x3rR2ng6BDwaoTlQiOwcbt9sZ0hVq1xECRvbNlwxnndzoE1lFv7As
-	asBrnmV6P7h/qgbMKQprQCq3ll6yjpFfDS18AXhSiB0XqDNZis/7un7NeFBqUA1mOZOqj4arRci
-	kLFsGeQfYbk8SbNV4AEJ2cSCgSpiANv0G2dZ/52J6PHSDOh9OomEvMoud+2nW35bDOF5l6IcOfg
-	9uLWFEehp0c3/QcT90fuPyw==
-X-Received: by 2002:a05:7301:700d:b0:383:600a:4577 with SMTP id 5a478bee46e88-385702565damr35825048eec.23.1796050785740;
-        Mon, 30 Nov 2026 06:59:45 -0800 (PST)
-Received: from acemagic-m1 ([2401:7400:c804:b668:201b:f838:b7fe:aaf7])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aa203267sm64832988eec.0.2026.11.30.06.59.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:59:45 -0800 (PST)
-From: Ho Jie Feng <hjf3108@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: stable@vger.kernel.org,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Sean Young <sean@mess.org>
-Subject: [PATCH v2] media: dvb-usb: do not clear the raw IR change_protocol
-Date: Mon, 30 Nov 2026 22:59:22 +0800
-Message-ID: <20261130145937.933260-1-hjf3108@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=khF6m3T3BL
+	/KBuCVaeWfkI1xSJI0F4tqGgRrw+LjnJI=; b=xKv5MqeMhWYTgFQGeqa+dcjolb
+	IGZD5vU3wXC2G+s0m55Lt/zC7IyPphlQ2Fa2uoFAgFGdBPkISiagJBCNXKP6t1Pg
+	YqUANgNx9LbzT7OjVAG6L78hwAE7noB/q+RIdzTJSK80SJnmxCbrStuoFSBhcx+i
+	meeFXfKWmI0NNmuGs=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkCmrgG+jw1r0n1pAg--.23397S2;
+	Mon, 30 Nov 2026 23:01:19 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH] USB: serial: ti_usb_3410_5052: fix read urb resubmission at open
+Date: Mon, 30 Nov 2026 23:01:17 +0800
+Message-Id: <20261130150117.7301-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,61 +59,71 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkCmrgG+jw1r0n1pAg--.23397S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ary7trWDWry5tw47GFykZrb_yoW8Zr43pF
+	Z8trWYkFZ8trsIyws8JrsrZa45Can7tF9xZFyxX39IvFnxXw4fKw12grZxtrnxtrWFkryj
+	qFsrtr4UCa90krJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVWxJr0_GcWlnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4lYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
+	rwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_XrWl42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxUsg4SUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9reqAAAsy
 
-Since commit ec7cb49871e5 ("media: rc: Fix race condition during
-rc_register_device()"), rc_allocate_device() prepares raw IR handling,
-which sets dev->change_protocol for RC_DRIVER_IR_RAW devices.
+A port that has been throttled keeps TI_READ_URB_STOPPED across close as
+the read urb state is never reset.
 
-dvb-usb and dvb-usb-v2 then overwrite dev->change_protocol with the
-callback from the device properties, which is NULL for raw IR devices
-such as rtl28xxu. Without it, rc-core enables no protocol decoder
-when the device is registered, so keys are no longer decoded.
+During the next open(), ti_set_termios() is called before the port has
+been started and would therefore restart the read urb, which is then
+submitted a second time at the end of open():
 
-Only set change_protocol when the device provides one.
+	URB 00000000b0fe02b4 submitted while active
+	WARNING: CPU: 0 PID: 1840 at drivers/usb/core/urb.c:379 usb_submit_urb+0x14c5/0x1790
+	ti_usb_3410_5052_2 ttyUSB0: ti_open - submit read urb failed, -16
 
-Tested with a rtl28xxu device.
+The failed submit also leaves the read urb running after open() returns
+and, as the port is never marked initialized, close() will not kill it.
 
-Fixes: ec7cb49871e5 ("media: rc: Fix race condition during rc_register_device()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+Fix this by resetting the read urb state before termios is applied so
+that the read urb is only submitted once, after the port has been
+started.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org	# 2.6.12
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 ---
-v2:
-- Correct the signed off by line.
+ drivers/usb/serial/ti_usb_3410_5052.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
- drivers/media/usb/dvb-usb-v2/dvb_usb_core.c | 3 ++-
- drivers/media/usb/dvb-usb/dvb-usb-remote.c  | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-index bd86d25043..218397cc68 100644
---- a/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-+++ b/drivers/media/usb/dvb-usb-v2/dvb_usb_core.c
-@@ -149,7 +149,8 @@ static int dvb_usbv2_remote_init(struct dvb_usb_device *d)
- 	dev->driver_name = d->props->driver_name;
- 	dev->map_name = d->rc.map_name;
- 	dev->allowed_protocols = d->rc.allowed_protos;
--	dev->change_protocol = d->rc.change_protocol;
-+	if (d->rc.change_protocol)
-+		dev->change_protocol = d->rc.change_protocol;
- 	dev->timeout = d->rc.timeout;
- 	dev->priv = d;
+diff --git a/drivers/usb/serial/ti_usb_3410_5052.c b/drivers/usb/serial/ti_usb_3410_5052.c
+index b3f00e315815..c71f1feac588 100644
+--- a/drivers/usb/serial/ti_usb_3410_5052.c
++++ b/drivers/usb/serial/ti_usb_3410_5052.c
+@@ -653,6 +653,12 @@ static int ti_open(struct tty_struct *tty, struct usb_serial_port *port)
+ 	if (mutex_lock_interruptible(&tdev->td_open_close_lock))
+ 		return -ERESTARTSYS;
  
-diff --git a/drivers/media/usb/dvb-usb/dvb-usb-remote.c b/drivers/media/usb/dvb-usb/dvb-usb-remote.c
-index 6dc11718df..f5f30d714e 100644
---- a/drivers/media/usb/dvb-usb/dvb-usb-remote.c
-+++ b/drivers/media/usb/dvb-usb/dvb-usb-remote.c
-@@ -277,7 +277,8 @@ static int rc_core_dvb_usb_remote_init(struct dvb_usb_device *d)
++	/*
++	 * The read urb is only submitted after the port has been started;
++	 * make sure termios processing below does not restart it.
++	 */
++	tport->tp_read_urb_state = TI_READ_URB_RUNNING;
++
+ 	tport->tp_msr = 0;
+ 	tport->tp_shadow_mcr |= (TI_MCR_RTS | TI_MCR_DTR);
  
- 	dev->driver_name = d->props.rc.core.module_name;
- 	dev->map_name = d->props.rc.core.rc_codes;
--	dev->change_protocol = d->props.rc.core.change_protocol;
-+	if (d->props.rc.core.change_protocol)
-+		dev->change_protocol = d->props.rc.core.change_protocol;
- 	dev->allowed_protocols = d->props.rc.core.allowed_protos;
- 	usb_to_input_id(d->udev, &dev->input_id);
- 	dev->device_name = d->desc->name;
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.53.0
+2.34.1
 
