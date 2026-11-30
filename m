@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.69
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796054303;
-	b=WEgWmThxAONtN58BzdjdN0dDatEQS1KEYgHCbvrbeTBOVMCy3di2TjZccQaWoS2o7BOq
-	 pamI/pRlKUYzcqnFpTpCW+46Z+TH7TTVuu+fBW2kSf9m7CLv/Pa2RBYkt2TJSidDGyt1o
-	 ffjvHWqgy2JzTC2mg3ffvmGWhqzsLW33jmfxfxYhPEpmnxsqUaENSIUezkmSbmGcTymEX
-	 7YU6F0Eq8nTmE/yUaeBzM7cVupV6g403dSh5bbxJirHnZFoZM48qzd1cgQ/ZAz7IhCY+p
-	 3ijjPQQleVG3Aa8CdiGwqQajwXSND2LJ0cMjlmBit0Mws7rjiiriRJOPCyhOPO+gxog==
+	t=1796054570;
+	b=htNvAgFn3Xx4gTDsarLORkH4cHAE0xkAbVenzED0wHZq7bORc8XO+0+vXcQh3gdakmZr
+	 3vCw4JCz2RiU4d1cYduhxoEiLwusYczp3gOrG6n1h59oTPYR9UxKgjDmPQjoiUpMzm4hv
+	 Lpw4AydbzFXc9KbbvBQV4xTcGI+OcKfs/v8ovk3QYEVjvyetOmWk98p/PUggcYPyGcw5t
+	 iw4EKDAzGuquuiChCpafW9TM4XKYbYlTf/zlahZKcZ34RKJ1gtEcVbmGuAZBGeYXI1rXv
+	 J3a1EO/6HGFRX97GpdaV0fliDlmYl9fCs6jd9CLn/+E8ZIwVHCix8+fLE7joL/Y98tg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054303;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4bP/FKysEuZJYxyrfTYNwpwVAgNmG/BzApNVHq8AQ1U=;
-	b=CxHUYvuoA2ATvhSl9kpNN29hzPqZeIPiBfte1Owva8/m+e/YcKdLxBmwWqIFb59IMPPS
-	 B0Zwa4piHTIzTuYmDaVySeAN5178bPb6s0nZ6CIgvCoYjN/eZnvDT+2RvAcSvzPj2uiZF
-	 Gpp+/JhQMmLrKbyfTH5Vfb6QiRjgSQxKkhUgPo2v1426Rvo7AY7X/OcmFOJqaHoeUB59t
-	 SR7uu8+HpVbUCOSZL6WCcCErC/6aIV3Oito0C6+HTV19bXq0wxJ/eTrjN2o2h6JF+wlMs
-	 H098uT9Fq7Fq7HXWIWKe0zdcNFPpo68ayDT/q9DDW6J+kkHoH3kFIPYvnxgXbn3UQYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054570;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=P1kNbJ5ndPmVR2x2BRSyzqnCMd3r3/8BRwUq2NOh7Aw=;
+	b=us5DO54NjZjEplG4Bv7E53OSjKeC1BrhGjlN6HAmnSLLuJd9rxAo1vJgtbNxoq2I1dzs
+	 p3LCPZ3TN/8LF1loUETjxGh9kY8R2LDu2x7xJbgtXRhXnHv95XmmiHqq7AThstzZ+SO2S
+	 8djFqmKePwfwDHRcrV8UwYp/MqqCLepEV1ndsS9kB+QzZl/DXB54iD20ad1ZiJZFYkg7O
+	 o0r21xFKxT9Yl1QnryAy/CtWLOaqHr2lwJcrOzrGvJYxTNf7WbejtJP4dlJp5uZjc6GWa
+	 6SE2V9DbsZciUhdLIxisiR34OjbeG2fUHkdiRWt5gXAQD786NduMOK+4WLbW4HZ/WTg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VO7Yqqxv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.69
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012069.outbound.protection.outlook.com [40.107.209.69])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1ymNvtz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.48
+Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89641606A325
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 15:58:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89641606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14388606A325
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 16:02:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14388606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VO7Yqqxv
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fs6DlL67+pOdiwf8NPWuJwLWXYMY3o+u3+ext1NOwNEI8kLhnGGaTK9285eaohNV7kXq6rLDqya9awNoVbWG3M07CVBGjO3BxN7faMeyaZE8weR6sFuZZm+xRxpJlk2u3BzBvwHpNu+WrwFEWGanWDqGLX3JrOE5Jk9Uh8MswtNLaGTDkoVq+LsAPpc1Uml6pfMBBHds9u5enClSlN+hKYVcB0cQ0hiN5F86H3rkAcJG7q9VdKbZaeun6eMaKCk2ig1C9cFNx2LfTLXyTW2tu6wr98+DgZ0i3jvqCYbBmuYKU+gVPnPhFzgcy1iw9YifJvynz27BfR3tzHGXetNmiw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4bP/FKysEuZJYxyrfTYNwpwVAgNmG/BzApNVHq8AQ1U=;
- b=YjFbMgmjL3u/vfbFuI9UDsJuqJPj+Rox7gnb5AdHWLS2yV1yLDN0T2CDgvzpvNu17cyFlBMH4tuu0QVh9mFYsIpe3zlxtk+NmkuI2cvoBXzYdZqs03i2vzU7d2OIiHtm62WLObEa7DGgUGNhBgBGJ+1pl/zobu5hM7IhPkJzDickRaPfvzcGbCYB0YxiFW8iw/wxmEoJU2Kv/qKJgKuCPUmdFdjhr0PgRoOnMmRWBJsSoyirJmRXejT+gUTI9upTOhA4z3eI1vk/FTGM4sElz+remlvAkmKMNR/BjZ+v8GQcD8e9mK7O7RrQINo4GilyuVjshA0I95U8RzuZN0NSUg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4bP/FKysEuZJYxyrfTYNwpwVAgNmG/BzApNVHq8AQ1U=;
- b=VO7YqqxvHH5MvfrUGS6AH2oWEJr3LnxeFqzokPhs3lVWFmJN6lHWpkyiXnGVunZ+V+dk/S+xbky/MuUKy+Z6K63pHAgx6zD/LnKEMlt4imHABeXTwXpEJI29wnUrRiRm8qS59kTmY/uxUkpDgdB1Is5ZQUKn0e4i6SKmzz3c7qo=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by PH0PR12MB7931.namprd12.prod.outlook.com (2603:10b6:510:289::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 15:58:16 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 15:58:16 +0000
-Message-ID: <072b714f-251a-4e04-8071-61202310e9a8@amd.com>
-Date: Mon, 30 Nov 2026 16:58:13 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] drm/amdgpu: Don't free VRAM as cleared if its wipe
- predates a GPU reset
-To: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>,
- amd-gfx@lists.freedesktop.org
-Cc: alexander.deucher@amd.com, stable@vger.kernel.org
-References: <20261130121049.26541-1-Arunpravin.PaneerSelvam@amd.com>
- <20261130121049.26541-3-Arunpravin.PaneerSelvam@amd.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261130121049.26541-3-Arunpravin.PaneerSelvam@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0027.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:c9::8) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1ymNvtz
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92123f02faeso113913676d6.1
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 08:02:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796054569; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fKTcFVojJEhHUDs7vB0VOsc+bw2hDdNWQbPs19yUa5/2Lm3s7gxWD5XDazAZFj15Fs
+         YM+CXdaaE68jIkbErLKvqVxHHb0QLz/IhO5tdKhhMWGTEcN2Sq1AsElO56Zk5O4FupEy
+         IOSUIBxB65OvJ0oaoVE+g2qoUecUeHE3Vl9npQcRZ+v8BmZf9GEpX7jpc8VMdwfCKazz
+         QmfycSr9M04ujIyilzFck0re3AyHvASAEPggyIrQGOlnhuOiw9zHALpSMnoG5eqDVOnU
+         TdNihmWB7Uxx0T6ZOAIE/szADZZDJBzGOQu3Kc9LeQ02Gf6iQBZvmStrtCmlxCMJEnhG
+         Ab9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=P1kNbJ5ndPmVR2x2BRSyzqnCMd3r3/8BRwUq2NOh7Aw=;
+        fh=B1WD3wEDZrl0uL0CAEPSfIHZbtfMKdRyJFdBT5O6RhA=;
+        b=cv1vLKtxjGgUUggGiDqKBRqXTSiXXTkbmPlmHsaIt0ogtVXsIzyiZOoJSrOyzvPsZl
+         IkinVsuV7tQGAYz65PI2QLZstHxWSjDmOd8SU+ztKoLjoq41ES+VIYdjFBn0m/Ihb2Al
+         qoi+LC7owrq/uplpMk6rWphkZjBuKnQxOlXON5v67EfZUZAOMIfdLW6RkVylyUzF3qRk
+         F7bIAG5niONjKUl8yanA4pFBvFhUrMxsmoVh3y1oMxM2J7FqnvC63PL3M/UiZLPeJHRv
+         Kq7wbmJkz/m21GSt5JM/LAfEnqFdJiUNemAwA/bPiphdmXuVvE1vMqQCxoWrcca6KZX2
+         PTwA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796054569; x=1796659369; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P1kNbJ5ndPmVR2x2BRSyzqnCMd3r3/8BRwUq2NOh7Aw=;
+        b=E1ymNvtzBhem4sTQABmJZxe5PcRUdUCfwLXUaVdd3/M4g9GV2P+H9btqqyItoivZ2w
+         fwEBj7Q/4XtLqgoBKV8EAnHX0dAG/gF22scrKgK1H6Y6n6ATdbbD8JaKZw/RRyDScOaO
+         tOjCIm0RDI7686qsfrGM+IWE7JN4pvPBPYmY5TEx3hBkw3sIr19LvY1wYTW6ecdTiEmy
+         uP1ndPLnuzlTAqNNBVQDPmkx8GE8HYHgkdxC9VWI0UuISU5Mrwwk1rDZ7j86NApvN6Cj
+         H7sC7oXGCog1r7doZJs30zwDgDaRZ1YSUT4PyWUljJNuVO9vmQ3ds3S+Hh/HD8z59vdA
+         gJLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796054569; x=1796659369;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=P1kNbJ5ndPmVR2x2BRSyzqnCMd3r3/8BRwUq2NOh7Aw=;
+        b=RqERikbtyyP+XB/sAfzZDhVq8XpCUfeOF/O+XhJnDUMZbQMh+vgxjTAqx1R45kpAGC
+         3KDzhIBX4+biaJLBel076XGFdsGt2bfxJKkbGoLjfuaHKqozkipqmPBShlUSrc+eM+jE
+         vuOQg61V1RrqGHahaUDLVRD/ceJ5Ya1qHoonbM3jphbjp/SoAWM6EZ9NE6RxRdcWFhHY
+         x2uAF1mJ78yZxswdWnnccItcwY6oyi7eoKFMFTGZCtYpS5lLWoSOox4Myhr31CIZMvTu
+         faMEUjRNUHY6tmP30SvQlM7OakGIGNIapRH06uOzcxPT/2Rz1zCHu87KBzHmSyGSKnPJ
+         dEbQ==
+X-Forwarded-Encrypted: i=1; AL+hErHHEuq8ooY+BuAySuu3tV4MW169UDxOaMU2/hm2XrHCa7362acz1FiOGlNhWfNZwnJW9K42oD8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/AU1zmaj5yKRiyxYqUtuuSWyr1BDdhq5rEcc1on+u2KWsiKf+x
+	eVq2mGNdxY3VMD7bkOWb2oifCTSgCZjPygSnQembkWf9C/T4OmabHNkIdr0Bp0PYVRso5nv3gG5
+	JoBHcxcjavECq71QMljy0htOd79znOA4=
+X-Gm-Gg: AZFdTZfRKbHP4LYpThLwqSQsO2MlEMg8V4YFgtXWMSzdsS8Nht/nkmoqCfJMOPxZhcK
+	4IB51PNYQTKxqxtKOkXnWC2AbKcvHRY2KOtFco6fYKJkS9TcbSz2f5ERthYWFUezn/NfE1ssp65
+	EZiPrqvE3fytBgqRrcRCFgzDwj9cX54ZCGr2CWlHIk3F+XRFNz4QtfC4mo6TwZVURwUTR9YdVza
+	TGb7zOgMZh8SrlbBbk+O93IVZaK2Ee9mv4nO2I4qlKsRzFIaGPHNEyn6DceaosBnrkRKvBwEBI8
+	eOJgQikaVoFswQKO2BasjrPXCoN64dV9dibl9f7nnY1ejgrbUecyOeDXdZZPIMbi6KDXDQEU3pR
+	k56EI0apDVF5LYUw4GYF5m2gjVcl3fVgRLS2Zb/9U5JN+qS/jzihR/Uc3rO97V1rgW11E+fIHBa
+	Eq5orO6DOYEiDwAQec8ywFWmKW8EUcb2uoxVQJgJ29dnJmL9/DVtCvmFCiMUNLOEwbrs6YarsiE
+	b5KZypViY2y3Y6RdQQUZcvPA92UUaSBsw==
+X-Received: by 2002:a05:6214:1d01:b0:91e:f8bb:bfff with SMTP id
+ 6a1803df08f44-92134a695bemr652232136d6.10.1796054568687; Mon, 30 Nov 2026
+ 08:02:48 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,192 +105,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|PH0PR12MB7931:EE_
-X-MS-Office365-Filtering-Correlation-Id: ef2909ec-6cc4-488d-a656-08df4efabed0
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|4143699003|261009223027099003|18002099003|22082099003|10067099003|260925022911599003|260925021911599003|56012099006|260925021311599003|11063799006|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	Dhg0RYw9IZxNLNqYIGtW/oEknbaETBFQPkJyFTIyuFFrA/qZBPES+9wtcVKldE8LdJygYl7VGjAgYxPGFF3RoWrK8kRihIZAMp9MAgSqtBqIeXQH3JaMz+Ta2md8Ib8yRVenC79hkqXDmCd1T9s5i3y+LEhpXCYxN3RRw99BB79uq6chlCMBl/qGKdiRXzAiegjF5WvujpfBJJjdJVAik4+P2r1zCrWFc+26yMldqHBcgvtvbSm9Rx3uGxg9siCNvgnISeFW1uDSvDeLAgqE09JE4QLcWbed+2XsjsMwsuET8t7DukhV9VEQsF+DvTfQ7yCudK0tCEFqOaviI6IPIhPCJLI0ksEpHYBZRCAMozOw5gUbP+r8T1F2JGfGKipVETK1SJfW5EvEBke/VySgErln4CHH+4opbjUDHa67zKBKhgjQ6ir15Mv6ncqZhf7jAuhy6r6GzoQIaU/qXrpMRNIW+efF0cxD+svtVjoiSTu/7TwCNN/c3McwzLvOeTeZrI+qNvycu8MpWvqG8IFzxtbHdWYXV2h7dw3/uZJYC9vXfSWGCLPLBR+8GsxIzc/GFLI6z5z36L+YsW3JLaJvfRX6PQstgVEF7RAEonbLDW+/6sPW9vUnu7fH4fax8kaIKoLgfpuswdGBWnCfqMXw6dDlkZIGNAR6J7vGwi5pAFw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(4143699003)(261009223027099003)(18002099003)(22082099003)(10067099003)(260925022911599003)(260925021911599003)(56012099006)(260925021311599003)(11063799006)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QUlZTWxzYkNia2dacUhCYWpTYTFjVERMK0dwQThkTkZWNW1XQkF1THNXTDBp?=
- =?utf-8?B?YzltcUVseTFOek1BTWhkZENGL0F4bmpUWFdOaStsU2VXWGZHWjkyTkJCUHdv?=
- =?utf-8?B?Ni9VQVE3OFBPdTJJRjkvOW5GUEpXR3Z1NENuOVREOTBEY0NNMkYxaDRRT3g3?=
- =?utf-8?B?TzB1cSt1OWcyL0VpaG5sUU5nNHJSY3lYbTFXczBFak8wcU40N1VsREJwd3hU?=
- =?utf-8?B?anloSENtWHRyVm1SYThyYnNSZG96Y2s3QU90M3UxS1hvNnhyUmZxRXJsNTR5?=
- =?utf-8?B?aUduUUZISWx3QUtoQllvem96VU1vdUlDZ2ZsNUYwbHd5bFF3TXFJbmdNblBp?=
- =?utf-8?B?MEZCTUtpSENMVW8zcGxocHdDUXlkaVlDMWttR1hxKzE4WkFyejBlNWFvTkRt?=
- =?utf-8?B?Vzh5bUJtSGxtcU8ybEdsWTF6bkpaU0EyN0dzVU1CSVdhZE9MUFF0SjZobE9Z?=
- =?utf-8?B?TmxsYVJUQmJ1L2kwMHN0eitlMmxZbnIzckJHTnpJTU51b2JwVEVRVkJHcTBZ?=
- =?utf-8?B?RDVvME96T2dRUStnVHdCNk0vVC9STGx3dk90aFc1M0lQczgwWHlESXdiMjQ5?=
- =?utf-8?B?eEtCQ3NlNFZyNTBxRkRaSEgwRE16NlM0djJxTW5GQmRHa2JUVnZidTRweWxL?=
- =?utf-8?B?RlVTbjltUE1OTHNGbVRzN0NFWXBRNktkWlorTGQ2YWU0U3FDdWlvdTRGWW1Y?=
- =?utf-8?B?RDhxWEpEMUFUbUlYMm9iR0ZPakZsNm5neHVnZ2xpN1dIVVZjVGh4N21hc1hU?=
- =?utf-8?B?ODR3enJvbTFzRG9NUWM5aE81US9ZQVplRnAxQWJPN0NrTE9WSEpCRVIwbU1l?=
- =?utf-8?B?M1FOQ3RPY3E1U2k4RUpLRnRqZUlGTFc2WWY3Z3pjUzhsYnpva3NQM0d2UGRG?=
- =?utf-8?B?bkx5T1kwOEo2czltV2FuRk9VVnVncFRVOWp0akNDVit4by9CbHRlWHVLTlRa?=
- =?utf-8?B?TkRpVGNMNnFTdHRDanZlR0JEUWQxWERtTDlsQXJQQXE1UUtGeDlMcEp2Ylk0?=
- =?utf-8?B?RjNNRVlZY0llQlliQWo3SFl0d09OTGVsaVJNclVITnhqRlM4RGw2eFNwdVlS?=
- =?utf-8?B?ZnQ4S1RsYVR6aXFnOCtzUE9xOW1LZnJGdVdsZEt1MzFpTzJCL1BuV0xITnRM?=
- =?utf-8?B?dlpmWk9lWUY3MWc1V2Z5Sm9la0VxM0Q1dnRwYXFrbktBZnlZZzVpei9kck9M?=
- =?utf-8?B?Z0M3L2hPODdDc3FXeUJMeVRqM0UxVitFK0IyTjF1THJ3YWlaaDdPTWpHVldG?=
- =?utf-8?B?NmNRdE9jNWg4dk1Fd0JMZUkzekRBK3FKbER2cmJmS2VVR1RuTlg4UzJDMjlJ?=
- =?utf-8?B?aG9LZElUYlVHVlF0QVpRN2JzN1VGb0JUOENCTVYrWFkxT040cU0wK08zWW9t?=
- =?utf-8?B?ZmtjaVh2elZTOWZidlVLMjZJWTJ0QVRobDdCd25Eb1ZSVUV0OFJXUk5neFN2?=
- =?utf-8?B?QTRrbU5sMDA2MTVab0prMUpVYkR4UmJLQ1BQMG9pWnJDT0Nrb21CcHpraXYz?=
- =?utf-8?B?QkZ1YWRONFF4MHYvQXkzUXFQTGhJQVlSL3U3UVoyaXJWM2EvVVNnNThNQ016?=
- =?utf-8?B?LzJsd3dMUytmOE0xZFdXQ0lmMEQ3dzJmZVFtUURvRVZBdkZHSUZDSmNVS3pM?=
- =?utf-8?B?L1E5RDBqQmNFUy9Wa2FTejlicm5ZeVFkKzAvbTcyL2ZwS2dqTHkvZzlJZENj?=
- =?utf-8?B?dEs5WEdZTjlCZHZPM3d5YXZwcXdkS29hM0xsemxMS1MvbllWSENFb1hPWUta?=
- =?utf-8?B?ZktNWDJtbloyTUJqNGNvMk4rWFdNWG1yQ09YekFUdXIvakFMM1pSNjFncDhi?=
- =?utf-8?B?UDUyU2t5VFprWCtrREhPcy9YbnFGN2oxNXA1WjlVMGFLc0RhSjdRUSt3WXNZ?=
- =?utf-8?B?RmYyM3lFVzVId0xjTDUvc0pGMTRrTld6UHhvd1R6NVJIckcxVVNRNTlrbkN3?=
- =?utf-8?B?ZGpWWGE4ZXdGUTk2YmIrSHdDNnVJSWV5SENsWFd1RmN5YmpFVWdoWWVIVk81?=
- =?utf-8?B?Ym1XazJYaU9hMVE5bDBBZEgwWkxYMWNxZFNzaXBadVg5Q0s5U3c4QndZQVNS?=
- =?utf-8?B?MXFtUEZZeTJTdjZpMTV5U0Y2WDl3K2FUeHBiLytQdWI1V2xDRjRMTS9rMkdx?=
- =?utf-8?B?amYvKzhOcGE0RmN0aVRsaEh4TnJEZmhzTzhBa09OM0cvTnZvdkRyT0NLNGU3?=
- =?utf-8?B?enMrM0hDVkFEK1Y1K24zTmUwODBLNDZ0NCtLaVlUZ290ekVZSWF5bTR5Szlv?=
- =?utf-8?B?cWhYQ0UwMW8vTEE5RTFUcndnSnhWT24wTHJBV2dxSUFDa2tlbElBUXQ2ZEJ6?=
- =?utf-8?Q?rTTmZAEVqKNZEraNPV?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ef2909ec-6cc4-488d-a656-08df4efabed0
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:58:16.2262
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xpd4Xeq6QltfeY22P7UjjsS+tJFZ/JZbOuDAhSKHzWYW/i42/FN0L8PxppYPlJTf
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB7931
+References: <20261127154157.3541-1-kaynak.oguzhan0@gmail.com> <aw1hCuLuy095Js8m@z790sl>
+In-Reply-To: <aw1hCuLuy095Js8m@z790sl>
+From: =?UTF-8?Q?O=C4=9Fuzhan_Kaynak?= <kaynak.oguzhan0@gmail.com>
+Date: Mon, 30 Nov 2026 19:02:37 +0300
+X-Gm-Features: Aa3M54oWbpDLGV3vUAHcABRWwH6rg_tViVGgpqPiFORa-nj37VFCC-tqVAlaE18
+Message-ID: <CAAKAQ7LG8hws9tFJpyvxqhC06VOWvfMES+Vp+mDPV=uBkLWEfA@mail.gmail.com>
+Subject: Re: [PATCH v2] ntb: ntb_tool: accept hexadecimal addresses in
+ peer_mw_trans again
+To: Koichiro Den <den@valinux.co.jp>
+Cc: Jon Mason <jdmason@kudzu.us>, Dave Jiang <dave.jiang@intel.com>, 
+	Allen Hubbe <allenbh@gmail.com>, ntb@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	regressions@lists.linux.dev, yangqixiao <yangqixiao@inspur.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 11/30/26 13:10, Arunpravin Paneer Selvam wrote:
-> Blocks whose wipe was queued before a GPU reset are freed as cleared, but
-> the wipe may have been cancelled by the reset. Record the GPU reset
-> counter when queueing the wipe and drop the cleared state on free if it
-> changed.
-> 
-> v2:
-> - Split into multiple patches (Christian)
-> - Use gpu_reset_counter, set before job cancel and on any reset (Christian)
-> 
-> Fixes: a68c7eaa7a8f ("drm/amdgpu: Enable clear page functionality")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+On Sun, Nov 30, 2026, Koichiro Den wrote:
+> With v2, "0x1000:0x1000" now just clears the MW and returns success.
+> Shouldn't that only happen when the whole size field really represents zero
+> (e.g. "0x1000:0")?
 
-Yeah Sashiko also pointed out that this approach has problems. I think we need to approach it the other way around.
+Yes, the size is still parsed with %zu there, which stops at the 'x'.
 
-Instead of adding the reset counter to struct amdgpu_vram_mgr_resource we should add it to struct amdgpu_vram_mgr.
+> My first thought was to use kstrtou64(.., 0, ..) for both fields. But should
+> "010" mean 8 or 10? Looking into it, it seems that "010:010" was (8, 8) before
+> 21fbdc4d0b1e, is (10, 10) on mainline, and would be (8, 10) with v2.. :(
+>
+> I think the choice of base is the maintainer's call, but AFAIC it would be nice
+> to document whichever rule we settle on.
 
-And then every time amdgpu_vram_mgr_new() is called and has locked &mgr->lock it checks if mgr->reset_counter still matches adev->gpu_reset_counter.
+Thanks, good catch. Unless Jon prefers otherwise, I'd use base 0 for both
+fields in v3 (kstrtou64() for the address, kstrtoul() for the size): that
+is what "%lli:%zi" did before 21fbdc4d0b1e, so "010:010" would be (8, 8)
+again, and it matches every other number ntb_tool parses (kstrto*() with
+base 0, or %lli). Trailing garbage would be rejected in both fields, so
+"0x1000:0x1000" maps 0x1000 bytes and only a real zero unmaps, and I'd
+document the rule next to the usage example at the top of ntb_tool.c.
 
-If it doesn't match we save the new value and reset the whole VRAM to uncleared so that all allocations will be cleared again.
+I'll send v3 in a couple of days if there are no objections.
 
-Regards,
-Christian.
-
-> ---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_object.c   | 5 +++--
->  drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c      | 4 +++-
->  drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c | 3 +++
->  drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h | 5 ++++-
->  4 files changed, 13 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
-> index d4651f2d437c..01d18e46aa1b 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
-> @@ -1366,7 +1366,7 @@ void amdgpu_bo_release_notify(struct ttm_buffer_object *bo)
->  	struct amdgpu_device *adev = amdgpu_ttm_adev(bo->bdev);
->  	struct dma_fence *fence = NULL;
->  	struct amdgpu_bo *abo;
-> -	int r;
-> +	int reset_counter, r;
->  
->  	if (!amdgpu_bo_is_amdgpu_bo(bo))
->  		return;
-> @@ -1398,13 +1398,14 @@ void amdgpu_bo_release_notify(struct ttm_buffer_object *bo)
->  	if (r)
->  		goto out;
->  
-> +	reset_counter = atomic_read(&adev->gpu_reset_counter);
->  	r = amdgpu_ttm_clear_buffer(amdgpu_ttm_next_clear_entity(adev),
->  				    abo, &bo->base._resv, &fence,
->  				    false, AMDGPU_KERNEL_JOB_ID_CLEAR_ON_RELEASE);
->  	if (WARN_ON(r))
->  		goto out;
->  
-> -	amdgpu_vram_mgr_set_cleared(bo->resource);
-> +	amdgpu_vram_mgr_set_cleared(bo->resource, reset_counter);
->  	dma_resv_add_fence(&bo->base._resv, fence, DMA_RESV_USAGE_KERNEL);
->  	dma_fence_put(fence);
->  
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-> index 346e7be57fd8..fa21e2db545a 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-> @@ -435,13 +435,15 @@ static int amdgpu_move_blit(struct ttm_buffer_object *bo,
->  	/* clear the space being freed */
->  	if (old_mem->mem_type == TTM_PL_VRAM &&
->  	    (abo->flags & AMDGPU_GEM_CREATE_VRAM_WIPE_ON_RELEASE)) {
-> +		int reset_counter = atomic_read(&adev->gpu_reset_counter);
->  		struct dma_fence *wipe_fence = NULL;
-> +
->  		r = amdgpu_ttm_clear_buffer(entity, abo, NULL, &wipe_fence,
->  					    false, AMDGPU_KERNEL_JOB_ID_MOVE_BLIT);
->  		if (r) {
->  			goto error;
->  		} else if (wipe_fence) {
-> -			amdgpu_vram_mgr_set_cleared(bo->resource);
-> +			amdgpu_vram_mgr_set_cleared(bo->resource, reset_counter);
->  			dma_fence_put(fence);
->  			fence = wipe_fence;
->  		}
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
-> index d947e048952d..0706224583ce 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
-> @@ -666,6 +666,9 @@ static void amdgpu_vram_mgr_del(struct ttm_resource_manager *man,
->  		vis_usage += amdgpu_vram_mgr_vis_size(adev, block);
->  
->  	amdgpu_vram_mgr_check_reset(adev, mgr);
-> +	if ((vres->flags & GPU_BUDDY_CLEARED) &&
-> +	    vres->clear_reset_counter != mgr->gpu_reset_counter)
-> +		vres->flags &= ~GPU_BUDDY_CLEARED;
->  
->  	gpu_buddy_free_list(mm, &vres->blocks, vres->flags);
->  	amdgpu_vram_mgr_do_reserve(man);
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
-> index da1efd0e26a1..abd7bc1811fc 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
-> @@ -59,6 +59,7 @@ struct amdgpu_vram_mgr_resource {
->  	unsigned long flags;
->  	struct list_head vres_node;
->  	struct amdgpu_vres_task task;
-> +	int clear_reset_counter;
->  };
->  
->  static inline u64 amdgpu_vram_mgr_block_start(struct gpu_buddy_block *block)
-> @@ -82,12 +83,14 @@ to_amdgpu_vram_mgr_resource(struct ttm_resource *res)
->  	return container_of(res, struct amdgpu_vram_mgr_resource, base);
->  }
->  
-> -static inline void amdgpu_vram_mgr_set_cleared(struct ttm_resource *res)
-> +static inline void amdgpu_vram_mgr_set_cleared(struct ttm_resource *res,
-> +					       int reset_counter)
->  {
->  	struct amdgpu_vram_mgr_resource *ares = to_amdgpu_vram_mgr_resource(res);
->  
->  	WARN_ON(ares->flags & GPU_BUDDY_CLEARED);
->  	ares->flags |= GPU_BUDDY_CLEARED;
-> +	ares->clear_reset_counter = reset_counter;
->  }
->  
->  int amdgpu_vram_mgr_query_address_block_info(struct amdgpu_vram_mgr *mgr,
-
+Best regards,
+Oguzhan
