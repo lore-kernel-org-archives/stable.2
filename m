@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796005559;
-	b=wYPSqZuF0WT5QFoAUmpH4h/QIgbYcs3uP9VUrids5wyZxPvVhBVyPIXgWzCrRe0BUSCp
-	 du2t/12FW4+47b+2Ka9bVGAgxEtFOs7B8EEPP09XZ3kaKEzOg8Pv++bZO05NMlJMhsPhM
-	 ZiQMkAQdTOdHvRFlh4NsL/DIz+nRLrZONFACw6HN7kniM2p3L3csa/GkPlscrKT6g1rEF
-	 Omib0fWDp3VspFyMPWrOtwVfSL5+fp5FJTgvYrfPg3FzUgHef2Mz7DJMmqqoEyfpnoNFr
-	 qbWVv3QZVNpmPmMtxE5i6DLt0raur6z4iYhl6udbOM9WM6m3MgSXepV5nY/bZ/9MHzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796005559;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=fqjICWxpAWmn9q5uebEl4XzsC7OdLQ5+LuBgAOMjjY8=;
-	b=j5XkxwEwrGjaKegQPG91EdjNz/k4S52/jiA8AbGnwgxv/GFleCFJiZ4Y7Bth9mL+2syE
-	 i2o61UKm9NjoqKeZnsVovi30ZZocBkMl8WiBXsgFUx4WrlQJYNf7rSnYfLttp82ZHxwSQ
-	 P1YlZ1E0dims7raegopqri0ywi9F+pqnldsYHSl0skKLnjyDS3yR0DF5D6NLwug8syJGW
-	 JP21pg4WTJL1c0O23odUkUAVSzr2a5NaXg9GniRZDzE5YVktUIt+SNlrPj2iAgvuVsKKY
-	 AKt3gY+ATJfjZ6yGo4U1rSbc4VLhK9271bn+jnnKeMa6QwFzpb5DegK7vM/sBeXQSDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mqahIGbz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796006191;
+	b=WLNOIXNFFd4w4+7ltpO1XM54ngz7/gcysVEht4IKVk1L4OUAPA5WC8wz1LRjptT/kqE7
+	 GCU/WS6SSSk41VHvr89GPRcn/C1f8WHtc0PbvUwtKCV8LpxMMcpH9bKYQmvDxD0eSGGY7
+	 rTm8gltITj9fWesgyU7zedIWmCeBq9y22UbXMaEgv+yA0zuj1Gq38GDSpc9fGKnChkGa/
+	 ve8QYe2gjnhf61K5QU+gTLRqhNm9jOb/eaWXHv+Rpcvqs6QUfO4u4okcYwBURZ54VNrsu
+	 yXNpBXrNSGaBrR7sNJCdCAXyKIxcj05VwgsGVYCHEnPGAYUN690EI7zeGGdiDzbb8jg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006191;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=trmYllSfPsOaI/+eP+TdeXnyZC04TES6U6jAdtpMLDM=;
+	b=xDdiTM0P7IVSc6M37iIJiykfXi890Z3OvCoG9/t5LVHm8kPv2WzsFey9rDXkHtkymBME
+	 7VQJq9YWCU0oMHDIRhPckUVXLF3drPbr9NaNbGSanbAZUdwPVEDUIFAAmnR2zc6iujHt/
+	 n4VMS3T+ijdZ3OAZAV2tYcFKgZ+gkm1kzRVywn7sfpIeKxG/VdT02jic9PghuWDNOLaMO
+	 3iX1HpJzhkJPDA5JaHFh1camQh7CCImUmKp4qcfqDAm9Z48oprBfw+K2uITuvxV7waLNR
+	 p6yz2WEDXuQ3VxVSt4ZtDdpRMH9puVCi3wtHylViyUHFzyhJKtdfZc0jtPyADrac69Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48564606A31D
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 02:25:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48564606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mqahIGbz
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso13959281a12.3
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 18:25:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796005556; cv=none;
-        d=google.com; s=arc-20260327;
-        b=a3856c3MEqG3DnRJgM1tC5Ez8tQukPZDR+UR7l72YcTweyFxdz/KtRWK5PFa+/FbMO
-         WG2SIMljlwmfUy3bNWsgqIPBEl/BEbeFvbCMYggSiaG7BCMeFsLG8KACLo4kXtqRO3qP
-         9gFyEPz3SPnbYFBWRrVqDrgKOMzDOB8vtUOBydwUVBFrhvELDO5zdVgG08eWfKoSE5E/
-         4HseLYBT28hipSnsKHilhJBkpS4ePaQFB8W+OSEwkmrKVnnqwKiCF71gXiWW1JxKQfzs
-         tYg90RtP1sN/lsvyzyirJx8zNryW2cQ/wrt0ef4DwY7Pq11ySvg0viUmwyJaYTEpb5Si
-         jn1A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=fqjICWxpAWmn9q5uebEl4XzsC7OdLQ5+LuBgAOMjjY8=;
-        fh=y2lz2O9b/jl1b+LbuO/fcaICfXg4aAFjCZs3tewRbUM=;
-        b=TpuawPKzUBJSFLynfzOnieEz4cbxq56Txoc2oxbgcpIr1UzDVkLaKwC/0RJ4W0HaRj
-         nnP3NA/5y4cIL9HrsFdA75fKnxPCfynbOqzoze+IP3zLdqr4ADmfqhP3o7ZWq6gshXOp
-         jjK3JedUS3RwV9Od1V0YLS00nbbPRSd3yt6UQXZCDYB7t0k2NdjEP4pp6LD8U0pKQDxq
-         mCF+bH0yQj0gyacDrZQp7skBi2wmUij8TPYdZi71SEaeNTnsaMzk+f3SeDOBQc12i+zc
-         N76J2RMYIndVn7zUFxOOPRUUOAP9wdqQhT8cnJykcg4CjaZLAsXyxBBYA6A1lyI6KItz
-         FfXA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1796005556; x=1796610356; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fqjICWxpAWmn9q5uebEl4XzsC7OdLQ5+LuBgAOMjjY8=;
-        b=mqahIGbzA/bSxoy1VCismpMHxELxWDsWcx4+LC4WBxXr+qAqq9iBgqYn53hUVxsV+E
-         i0pJyqyBnfHcxYiMpzOtOIXC5oryLnPXzs5cl1xdmTdfFkRq4Q17vwB/0K5zitPAe1ij
-         cksSZBoRmZ2ejs1FaCrhxj1/fXVPUF68ZZWVuV1dMv/kMf7WzdGYaxSjbrnUCa/+tDnC
-         C26r6M/HL7xLzLngzfWfHZLh3tNX8ZEz/hWBMMOvwB4GwXVuSEjchBPqHGG46g+Kmnbi
-         eWNZUrfkq3ulFsU3oiTC7DI1mdyT0pMeWnwuWzpp3XGrQr7S7N8FDn4wqAJ7RJhZWxeg
-         gjXA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC4D606A327
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 02:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FC4D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-86287b38a31so9541753a34.3
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 18:36:31 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005556; x=1796610356;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=fqjICWxpAWmn9q5uebEl4XzsC7OdLQ5+LuBgAOMjjY8=;
-        b=URfAESucg4g6DtdG8oDKTmeLbM5IcapubBqO2jxFDST48oxAZtsDJp/MVMnuMQMp5F
-         R6VJtGLl66ClqGLidLli3FMcAvEvuCq84fxvzuZnt+l6QXIIDjAiyH0uoqG4tWinRoTp
-         ryuvQIFN91ISfEJfeNtykPvm6QUhxpKKAXdfMbCXOgrL43arYT4zZqs3r0cvtpTd7xq5
-         7vm7vUBdqGhfnfbV7TY7BE33LPeX6bn83hblyFkN4gyerDmCe8ypVpl9AihwbBHSslB5
-         moWSkHAtjv7ZO7os9KJ5dzMLhmGVgmbslvcnZZhcMHtVzi6LM181UQ1rLnKCK6KV1lLs
-         Yy3w==
-X-Forwarded-Encrypted: i=1; AL+hErH63HiGyvUxLwYsKuJjnM11492XiA0BTLG+I34Gds2LrQ6La4xgwx49Gbg26CfQivpOe01+KKo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z978SkMEZDtos7QGuDhOgJYwE3rvC7O/GL5ssTQmsaNUKhi9YAk
-	UGiWtRpvxUnTIEW38hlVVtyZDafDxmo3k6QEc9qWorLRp3MkwL/osUwW7khnqv3HVcV/WWJ6Fiy
-	4rsPRzfhqFVM3+YEYkIwf1z6PzIaPQGZnb7SbI35VG6Vev+N2wFU0tb4UVg==
-X-Gm-Gg: AZFdTZdtubSMHGRcuRNVY+BkdrKOnSXpJFBwU2X0pWHMB+zfGL7Yo4DEfTo0+ufP+Yw
-	G5FpTX0qqLtC0WB4q3Jw7Qrrh+F+EFhzfudMxiw93TTXyr3pAV7xNTTZj3kG5jnKefjx0nuu+CP
-	boBQxEUrySb4u8GFyu1KqDs04hGmmP7A4aYdGwQ0flO59BLdt1idVxAZphHyLzi51xourC7SjiM
-	+8mYr6QwdQsRMbzKrsKQDI9A06ezwB2qqqE1r3K9rqzRZ+BY+pwA1Xp49kaLMofGzvAMM2JdL19
-	VfE+ghC7I0GHasAMbhCiz0/UESDINWMsST+wYrz22EtJeV4NYZdJFPyNXWrwi8lPh6alSahX48f
-	0NHf1UWzvofA49xll29xG2/xM0fOVl4qQjsNxSYNGy3oilkM5hFBiw1HLZi0wXxL1XNwgOvMCsm
-	TXD7x/go41s8kJq6TvFGMYWW+Vfbg=
-X-Received: by 2002:a05:6402:42d6:b0:6bb:3e3f:2cc5 with SMTP id
- 4fb4d7f45d1cf-6bb3e3f2f7dmr10946830a12.3.1796005556271; Sun, 29 Nov 2026
- 18:25:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796006190; x=1796610990;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=trmYllSfPsOaI/+eP+TdeXnyZC04TES6U6jAdtpMLDM=;
+        b=C3zrBzAh9songzuJawJGCJhuJTPC+lKqOx4l+zmu0ndaiWkT7ZGPjFEVfsCxeQrrx/
+         qjBtNiJUfYd5qRVoO01btNEw8vSdH530b+qtJKRQysNTNRYyLhP7TINSIvKnCMS3+VQm
+         nrziC0r4HKPBt2q0ct99nCN9Y69wyARZsixEDbKG5DnFRL0jL095f4XAbDr1q6vQuauc
+         IIDroIOZaeIVKpvrvoFE5tPQXX+e6OH1OwKNDLpoKTgVEB6onHq2gWV41wJdPSIIKYpi
+         GwL8dF1C6klANgmcoQ7B5Sk4hjDEtuexoeNtkuO/vcn5dlPjgcGdmcxu+6byQh60WgQO
+         HrgA==
+X-Forwarded-Encrypted: i=1; AL+hErG8VM61bqgG+uWV4AWi9trmYTEgZlh8GaR2XhdoyOAMvJ+/ufgsZF8jngG2wQVGBH1LtEaw8nk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HTnjSiEKWEfL+/zQ/mwdMSxcfLfmrSAj+v9RqElX4520miX9h
+	YUCUuFCUwP8lXs1JLNAJDHJzH8+iB+ogpxHFOvmIcJ+dGLHCK7sNEVzBbzNrZ47a3a5DvsesRSp
+	wkRJEsrtbOgW/vdg7SxdwqHX8eFvzDpyH7s4HAsbSqqxX0yhNw+p7O4b3bTk=
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,63 +58,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261116103502.20414-1-hdthky0@gmail.com>
-In-Reply-To: <20261116103502.20414-1-hdthky0@gmail.com>
-From: Xiubo Li <xiubo.li@clyso.com>
-Date: Mon, 30 Nov 2026 04:25:44 +0200
-X-Gm-Features: Aa3M54rNff4sG84v2XAhUZYf2J8_A_oIVcRcWwKYBiDfQltfXeLOdeXjPQlIk7g
-Message-ID: <CAOJNxRLf0xqppMtGhmnzp+SdZSAV5w7fsTq8EURuuk_H19rjkA@mail.gmail.com>
-Subject: Re: [PATCH] libceph: don't reuse a middle buffer that is too small
-To: Xingyuan Mo <hdthky0@gmail.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, 
-	"open list:CEPH COMMON CODE (LIBCEPH)" <ceph-devel@vger.kernel.org>, open list <linux-kernel@vger.kernel.org>, 
-	stable@vger.kernel.org
+X-Received: by 2002:a05:6808:e8c:b0:4f3:e98f:fa27 with SMTP id
+ 5614622812f47-57a09c1107cmr35050189b6e.16.1796006190520; Sun, 29 Nov 2026
+ 18:36:30 -0800 (PST)
+Date: Sun, 29 Nov 2026 18:36:30 -0800
+In-Reply-To: <69e2ca14.a00a0220.1bd0ca.0031.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0ce12e.8ccee5ca.1045fd.02b2.GAE@google.com>
+Subject: Re: [syzbot] [block?] general protection fault in lo_rw_aio
+From: syzbot <syzbot+cd8a9a308e879a4e2c28@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, axboe@kernel.dk, bigeasy@linutronix.de, 
+	brauner@kernel.org, bvanassche@acm.org, clrkwllms@kernel.org, 
+	cui.tao@linux.dev, eadavis@qq.com, hch@lst.de, hdanton@sina.com, 
+	jfs-discussion@lists.sourceforge.net, linux-block@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, penguin-kernel@i-love.sakura.ne.jp, 
+	rostedt@goodmis.org, shaggy@kernel.org, stable@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com, tom.leiming@gmail.com, 
+	viro@zeniv.linux.org.uk, zenghongling@kylinos.cn
 Content-Type: text/plain; charset="UTF-8"
 
-> diff --git a/net/ceph/messenger.c b/net/ceph/messenger.c
-> index cc7db8c61db37..754d051fe771b 100644
-> --- a/net/ceph/messenger.c
-> +++ b/net/ceph/messenger.c
-> @@ -2098,7 +2098,11 @@ int ceph_con_in_msg_alloc(struct ceph_connection *con,
->         }
->         memcpy(&con->in_msg->hdr, hdr, sizeof(*hdr));
->
-> -       if (middle_len && !con->in_msg->middle) {
-> +       if (middle_len &&
-> +           (!con->in_msg->middle || middle_len > con->in_msg->middle->alloc_len)) {
-> +               ceph_buffer_put(con->in_msg->middle);
-> +               con->in_msg->middle = NULL;
-> +
+syzbot has found a reproducer for the following issue on:
 
-Hi Xingyuan,
+HEAD commit:    4f069ab1ec24 Merge tag 'scsi-fixes' of git://git.kernel.or..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=106e707e580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=fc1834b4a2e3ba54
+dashboard link: https://syzkaller.appspot.com/bug?extid=cd8a9a308e879a4e2c28
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=11ac28e9580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16da0611580000
 
-Thanks for the report and the detailed analysis.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/66ff8e791620/disk-4f069ab1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/35a2aede79e4/vmlinux-4f069ab1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/408f236d215b/bzImage-4f069ab1.xz
+mounted in repro: https://storage.googleapis.com/syzbot-assets/f49a65f385d3/mount_0.gz
+  fsck result: OK (log: https://syzkaller.appspot.com/x/fsck.log?x=17ae707e580000)
 
-The same fix is already queued in the ceph-client testing branch:
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+cd8a9a308e879a4e2c28@syzkaller.appspotmail.com
 
-  5d2e1e3b4ae8 ("libceph: refresh middle buffers for incoming messages")
-
-It makes exactly the same change to ceph_con_in_msg_alloc() (the
-condition is only written as "alloc_len < middle_len"), with the same
-Fixes: tag and Cc: stable, so I think this one can be dropped.
-
-For the record, I tested both versions against a fake monitor on a
-KASAN kernel (7.4.0-rc2), with libceph built from testing with
-5d2e1e3b4ae8 reverted ("base"), base + your patch, and testing as is:
-
- - msgr1 (ms_mode=legacy), two AUTH_REPLY messages with middle 64 then
-   2048 and 8 then 256 bytes: base hits slab-out-of-bounds writes in
-   _copy_to_iter() (Write of size 2048 / 256), same as your report;
-   clean with either fix.
- - msgr2 (ms_mode=crc), MON_SUBSCRIBE_ACK messages (m_subscribe_ack
-   singleton) with middle 64,2048 / 8,256 / 2048,64,4096 / 4096,0,8192:
-   base triggers the WARN_ON() at messenger_v2.c:3089 in
-   __handle_control() and then the same out-of-bounds write (sizes
-   2048/256/4096/8192); with either fix there is no warning, no KASAN
-   report and no crc error, including the shrink-then-grow sequences.
-
-So your description of the v2 side is right too.
-
-Thanks,
-Xiubo
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000014: 0000 [#1] SMP KASAN PTI
+KASAN: null-ptr-deref in range [0x00000000000000a0-0x00000000000000a7]
+CPU: 0 UID: 0 PID: 1169 Comm: kworker/u8:10 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
+Workqueue: loop0 loop_workfn
+RIP: 0010:file_inode include/linux/fs.h:1351 [inline]
+RIP: 0010:kiocb_start_write include/linux/fs.h:2797 [inline]
+RIP: 0010:lo_rw_aio+0xc26/0x1100 drivers/block/loop.c:398
+Code: e8 6f 4c ff fb 85 db 0f 84 d8 00 00 00 48 8b 44 24 68 48 8d 98 a0 00 00 00 48 89 d8 48 c1 e8 03 48 b9 00 00 00 00 00 fc ff df <80> 3c 08 00 74 12 48 89 df e8 4c 47 73 fc 48 b9 00 00 00 00 00 fc
+RSP: 0018:ffffc90006a0f620 EFLAGS: 00010206
+RAX: 0000000000000014 RBX: 00000000000000a0 RCX: dffffc0000000000
+RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
+RBP: ffffc90006a0f790 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed1004ffcb95 R12: 0000000000000000
+R13: 0000000000001000 R14: 0000000000000000 R15: ffff888027fe5cb0
+FS:  0000000000000000(0000) GS:ffff8881246fa000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00005555593cba28 CR3: 000000003d258000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ do_req_filebacked drivers/block/loop.c:430 [inline]
+ loop_handle_cmd drivers/block/loop.c:1847 [inline]
+ loop_process_work+0x638/0x11d0 drivers/block/loop.c:1882
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
+ kthread+0x38b/0x470 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:file_inode include/linux/fs.h:1351 [inline]
+RIP: 0010:kiocb_start_write include/linux/fs.h:2797 [inline]
+RIP: 0010:lo_rw_aio+0xc26/0x1100 drivers/block/loop.c:398
+Code: e8 6f 4c ff fb 85 db 0f 84 d8 00 00 00 48 8b 44 24 68 48 8d 98 a0 00 00 00 48 89 d8 48 c1 e8 03 48 b9 00 00 00 00 00 fc ff df <80> 3c 08 00 74 12 48 89 df e8 4c 47 73 fc 48 b9 00 00 00 00 00 fc
+RSP: 0018:ffffc90006a0f620 EFLAGS: 00010206
+RAX: 0000000000000014 RBX: 00000000000000a0 RCX: dffffc0000000000
+RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
+RBP: ffffc90006a0f790 R08: 0000000000000000 R09: 0000000000000000
+R10: dffffc0000000000 R11: ffffed1004ffcb95 R12: 0000000000000000
+R13: 0000000000001000 R14: 0000000000000000 R15: ffff888027fe5cb0
+FS:  0000000000000000(0000) GS:ffff8881246fa000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fd50ca72708 CR3: 0000000039050000 CR4: 00000000003526f0
+----------------
+Code disassembly (best guess):
+   0:	e8 6f 4c ff fb       	call   0xfbff4c74
+   5:	85 db                	test   %ebx,%ebx
+   7:	0f 84 d8 00 00 00    	je     0xe5
+   d:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
+  12:	48 8d 98 a0 00 00 00 	lea    0xa0(%rax),%rbx
+  19:	48 89 d8             	mov    %rbx,%rax
+  1c:	48 c1 e8 03          	shr    $0x3,%rax
+  20:	48 b9 00 00 00 00 00 	movabs $0xdffffc0000000000,%rcx
+  27:	fc ff df
+* 2a:	80 3c 08 00          	cmpb   $0x0,(%rax,%rcx,1) <-- trapping instruction
+  2e:	74 12                	je     0x42
+  30:	48 89 df             	mov    %rbx,%rdi
+  33:	e8 4c 47 73 fc       	call   0xfc734784
+  38:	48                   	rex.W
+  39:	b9 00 00 00 00       	mov    $0x0,%ecx
+  3e:	00 fc                	add    %bh,%ah
