@@ -1,52 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044700;
-	b=1UUhVh/ss59oYxu092a8AeScElQ6MVrg9tADu/dRpXz+bUC8lnWgbKVhFkWdwzcyXoJi
-	 f3UobzVUn1ngAyjiRG+LPvLZPJIuPyjHIoYfv87nIFaBllpouxrcFw7QptPaR5YzK4t3r
-	 hLdQcswz6kdoQJTZ7zrtPyQ5UO+0tEYX7LsFIlikisaRSP6HiUCUysQL6BpYwdYRga4Qu
-	 Bzf9dU8uhsvX9g1MEJ0ZtpXIms5t3zrfVXjXJrmN3cH+PtifrhqM/mErgBDXOz+nNo8mX
-	 4uTxQh0G+EwdNjVSCX1jjwRDQSr4Q+lWPKm7O4/I800WEqBRLv91j9rq0nh3Owl4fRg==
+	t=1796045100;
+	b=BKCREzH0VI61cLq7qdysVOZlzDTRfc/EMN810N6uHLN2gSt/TJvrm+tXhyN3rIUsWJB6
+	 otgH/VuH0ciAXV3UBFyggpJEVKXRo+qiVuSNApyHcIkwKyAUOoK58WlHXlw2vCJQe5maN
+	 qVCyM2CWdmebIe7lh02ldJndIu1h+3HCDxS2BFVOpBYMS9iYMXk+UfFmkquem5mz3nrin
+	 kcr7yf2DshR8ly1Th+S9kyISxHOmKDssnarZ4wftGVZbf3W7nKYG9VTgh3Fw9Rw33z09l
+	 5Ts7JuijlZjpQ4kZy1k550ApWr9R6HeIGoqsTKtQQ51F4iz7B845Cf88Tr/cxCk4BWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044700;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=Fz+/vww1tj1KObrtAPx5iqBr6UWAHCynAGHD8U5hyXU=;
-	b=yk0mvNZOxHKOT51gdNjM4tql3K2WBb/sOJ7N699EUEFN73MXzjfOtMY49UCa9zbtn7ny
-	 oKYjr+XpYrzK7Rm+B/sqVvcy2QnbCqteJzogWWGVLpdWioH3Uxd22ZU90Wat+olQjTEWy
-	 bP4F0g/OO4QRe18NzT3wro61b3YnYMwOotlhziFuDyYXEV153p+zgfQOC0KOut+B+60Qk
-	 baW3QrBsQ5MsJDjrWbG225BDRD75B3aT+GMfo97gqyTtKa5EAX2CoJGCdY2lQttX50qXK
-	 3h0PgBrqNNmJkPyOu5xMCRRkvR32IGY3kUDNcIuwyPL5upOCAzfhUuVWnRN47P6pLGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045100;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
+	 X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=cTr8n3aqc5qMGWJqlTUr1RI70D6Tv+EDKjgIkr3zRwA=;
+	b=uOkbjY3QnO2/ldWmSo1bLsbtSIWCH4BccctwcQevLSOq7DxH2xYyAlbTNZlxHJRgCGJR
+	 osSWunkvnjWsN5FSatjf6V1B/vQObzmwz8+RRDXY8R5AddZlUkuEvhjM48EVY4ylE7n//
+	 GP9n90hdRL6hAfNVb6/gVDStdGYhSXbsi1GeL7zUGFA2YCM0o4srEtayNxdU8ve7BQO7d
+	 reTldp6H1z7VjZsa8N67sSBhA7X/jAUNOlJckcH04UPeI0BGWBYypXS7uQTOoD2Fk/52U
+	 rXfbarTesbgwbuWa0P/6SfxhzKwz6a5xGqyIjz0LAaLVKdVtDPSjkNfRuimvjDCwnBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QOvkLiyH;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="X//8Tc2J";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QOvkLiyH;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="X//8Tc2J";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 951EB606A325;
-	Mon, 30 Nov 2026 13:18:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 951EB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id 7F59D68AFE; Mon, 30 Nov 2026 14:18:15 +0100 (CET)
-Date: Mon, 30 Nov 2026 14:18:14 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Naman Jain <namjain@linux.microsoft.com>,
-	Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Oscar Salvador <osalvador@suse.de>,
-	Logan Gunthorpe <logang@deltatee.com>,
-	Leon Romanovsky <leon@kernel.org>, Keith Busch <kbusch@kernel.org>,
-	linux-block@vger.kernel.org, linux-mm@kvack.org,
-	linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device
- pgmaps
-Message-ID: <20261130131814.GD29203@lst.de>
-References: <20261126053433.88531-1-namjain@linux.microsoft.com> <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org> <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com> <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E785606A31C
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:24:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E785606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QOvkLiyH;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=X//8Tc2J;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=QOvkLiyH;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=X//8Tc2J
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 4792A1F786;
+	Mon, 30 Nov 2026 13:24:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796045098; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=cTr8n3aqc5qMGWJqlTUr1RI70D6Tv+EDKjgIkr3zRwA=;
+	b=QOvkLiyHZZg4yJzoj6aWirOQ6qyXtv05/hE58NTPzWBfFATbKt6+ULhFjNqXQz+UK+tgQe
+	vSiVuyFjgSiDXibLA/A6kx37PnFImihELfp0PA2nNQSie1X1fQi3iiGasCuhbdw/i0TFlh
+	SijtQ7evwdfRL7xqy5sCorjbs1j38fc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796045098;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=cTr8n3aqc5qMGWJqlTUr1RI70D6Tv+EDKjgIkr3zRwA=;
+	b=X//8Tc2JoVivvSzBz13E91q4ddjObOYuyy4eQjM3ShKAa8L9MO8jtLSTVwdf8QER23PsQl
+	7Ntll44bYQjN9KDQ==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796045098; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=cTr8n3aqc5qMGWJqlTUr1RI70D6Tv+EDKjgIkr3zRwA=;
+	b=QOvkLiyHZZg4yJzoj6aWirOQ6qyXtv05/hE58NTPzWBfFATbKt6+ULhFjNqXQz+UK+tgQe
+	vSiVuyFjgSiDXibLA/A6kx37PnFImihELfp0PA2nNQSie1X1fQi3iiGasCuhbdw/i0TFlh
+	SijtQ7evwdfRL7xqy5sCorjbs1j38fc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796045098;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=cTr8n3aqc5qMGWJqlTUr1RI70D6Tv+EDKjgIkr3zRwA=;
+	b=X//8Tc2JoVivvSzBz13E91q4ddjObOYuyy4eQjM3ShKAa8L9MO8jtLSTVwdf8QER23PsQl
+	7Ntll44bYQjN9KDQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D18A913408;
+	Mon, 30 Nov 2026 13:24:57 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id yNZ1Jyl5DWusTgAAD6G6ig
+	(envelope-from <pfalcato@suse.de>); Mon, 30 Nov 2026 13:24:57 +0000
+From: Pedro Falcato <pfalcato@suse.de>
+To: stable@vger.kernel.org
+Cc: david@kernel.org,
+	Pedro Falcato <pfalcato@suse.de>
+Subject: [PATCH 6.12.y 0/6] Backport of "mm: limit pagecache folio refcount"
+Date: Mon, 30 Nov 2026 13:24:50 +0000
+Message-ID: <20261130132456.391567-1-pfalcato@suse.de>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,20 +103,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-0.995];
+	MIME_GOOD(-0.10)[text/plain];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,kvack.org:email];
+	FROM_HAS_DN(0.00)[];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_SOME(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	RCPT_COUNT_THREE(0.00)[3];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Score: -11.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-On Sun, Nov 29, 2026 at 11:32:20AM +0100, David Hildenbrand (Arm) wrote:
-> Yeah, can we rename the function while moving it? in bio.h the "bio" context was
-> quite clear. In memremap.h it's a bit weird.
-> 
-> If this is all about bios, I'd squeeze that into the filename and make it
-> clearer for *what* they are compatible.
+Hi,
 
-This is not about bios at all.  And despite the extremely misleading
-subject it also has nothing to do with direct I/O at all.  Fundamentally
-is is about dma mapping, as each incompatible pgmap or pgmap vs non-pgmap
-pages can't be mapped in the same IOMMU transaction.
+here's the backport of the "mm: limit pagecache folio refcount" (or part of
+it) to v6.18. This wasn't particularly trivial, all patches Kind Of Apply,
+except where they don't.
+
+This includes two patches which are dependencies (not present in the v6.18
+series).
+
+Also note that this doesn't include the iommufd patch, as it blamed commit
+was only introduced in 6.13.
+
+These backports do not include the net fixes, which haven't hit
+mainline yet.
+
+I'm probably stopping here. I tried on our (downstream) 6.4 kernel and
+nothing applies. I fully expect it to not apply on 6.6 LTS, and other
+vintage kernels.
+
+Anyway, please consider for stable.
+
+To: stable@vger.kernel.org
+Cc: linux-mm@kvack.org
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>
+
+David Hildenbrand (Arm) (4):
+  mm: limit pagecache folio refcount when mapping pages
+  mm: limit pagecache folio refcount when splicing into pipes
+  mm/mmu_gather: flush pending references early before the folio limit
+  mm/gup: limit pagecache folio refcount when grabbing references
+
+Matthew Wilcox (Oracle) (1):
+  filemap: Add folio_next_pos()
+
+Max Kellermann (1):
+  mm: constify pagemap related test/getter functions
+
+ fs/fuse/dev.c             |  5 ++-
+ fs/ocfs2/alloc.c          |  2 +-
+ include/asm-generic/tlb.h |  6 +--
+ include/linux/mm.h        | 89 +++++++++++++++++++++++++++++++++------
+ include/linux/pagemap.h   | 66 +++++++++++++++++------------
+ mm/filemap.c              | 29 ++++++++-----
+ mm/gup.c                  | 32 +++++++++-----
+ mm/huge_memory.c          | 10 +++++
+ mm/internal.h             |  4 +-
+ mm/memory.c               | 39 ++++++++++++++---
+ mm/migrate.c              | 11 +++++
+ mm/mmu_gather.c           | 10 +++--
+ mm/shmem.c                |  7 ++-
+ mm/userfaultfd.c          |  4 ++
+ mm/util.c                 | 26 ++++++++++++
+ 15 files changed, 259 insertions(+), 81 deletions(-)
+
+-- 
+2.56.0
 
