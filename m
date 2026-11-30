@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.119.170.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057310;
-	b=DzX+q3N+pFriD+OkLKRaRLJ5HQD3tzMp6vFxjP/5RxF5HKLAXTbCU7Qxufdn0V6oTSsr
-	 wG9yj1iUCaFJwsOMcJA7LXlM2IaO/fCG8h/uN2Ht5Zpi7ZzMmLlWIJOFuBFm8ieS8wKZH
-	 M0BFMWG6sQiwBR4HxlcC2YoLdKm/Ot2G8YTlvskbIOD9uyx63YhhJcHzwGzaiU3eS8tjX
-	 ruU52WzIsI0tCDvs8tr3prT5qEgeCjr0oonJ+NgLfJtFhWqYeJV0PtH0fDnoj7q9768JK
-	 WIPJnjB+Xg8vM0XIdCbQX3jwKA9DhqAKzrNmQ10jjBJyQNa6sakcbSWwTzUudYFQgSA==
+	t=1796057389;
+	b=DI3wNdVTc0rGIXjXtwrzLOERCHoUhWmYRIr+Z42ykpLkV7V4kpPuPbqW9OuC4Ak+wXRY
+	 wkuPapHbdTWpQuTYrI4dIydf1z4FPTuAvMf/3khE9gfLA2KILf3SN1/PfmIrJp2qz7iiN
+	 RnhKGOagqawksyCZj89WpMuzO/AY3fSkkpiRLEbe01xy8xkTYFlY7OnRCRyI14vQulKTE
+	 O2njZCgIcHea548olVJijmsV5IpqRfSeWqjbhLIvZdZ+ZWjQIU3FOe9FRxC6vXiin6gJ4
+	 5K5Eb57ZOfrPR9SoEUo1i3JmiKTaPneNHdPWrDhxLGFiAEeeHCG8t8Pe3wa2tnnupDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057310;
-	h=DMARC-Filter:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=3TaZJGD631j3kcmxPwnH8+YeIeIWHVyHgeWjbRIiVb8=;
-	b=x6ZK8CuZDyXGQA5jwbs38Ir0TBkTjxyYM8ZWNsq2maIy37AlYjs9V7awVq7g8lWEYL6D
-	 sKm5ZLChgEEISHK85GDec80pOC6ZvyVktXMS6+PWLKhrBLYwEUpVHAGobSSQhe+1KUfiJ
-	 zED3Qp7eGlNmEJClD8MRJe4P+CMObBDqVLqoHe36JgWIF7JLNOKqbJZ00QLOaq/KZlz4r
-	 9gs0yVzyIZLxy13+aobbZ5Texei0je//Au387ClAmiS6y9T1m65oq6YSs8tsWqYla6gVs
-	 JOcamw3muzqJka0A0tWVjLkt03DpP+j/hzOUiRqXAbnXvPutO1eWP3yBuvGkgwKF4KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057389;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=pA4Rv+mVMigeSJbWw5o3ge6cpCzS7hNhnD86ljTKrpk=;
+	b=01KXrgEDTkBA9/iuUAFp5d9I37tXHJ3qPLovhj9yfhdkdBSWC+MztFeT7fdleo8QzngN
+	 MwtPTIjiAoVTg5gMsHRP/vcqzbrA6jjbntzgP0lt5XwYSj5kHyywUPUyHKyo/LldSYScC
+	 8WawKcFH0VEFOjmYQFMX8J+2CN1owe+5x8GTPnebh0+l3tGRpqqpaudVSuQwZPEjlRzsh
+	 Vvh4Bsp8/9UBzAXqESQb9khuk+8tOyq7liiFN1X8Mh/I1VRcck2djM0wy9LhX2HeTdSvj
+	 flDzzNAYrpYwJ38mtAjL6Aoqyf8NJDtIgVeGK2Hla+DHRw4ctScqIOhf2HJdu4GG7GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crapouillou.net;
-	spf=pass smtp.mailfrom=crapouillou.net;
-	arc=none smtp.remote-ip=185.119.170.32
-Received: from aposti.net (aposti.net [185.119.170.32])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Wn65deuT;
+	arc=none smtp.remote-ip=216.40.44.16
+Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2696606A320;
-	Mon, 30 Nov 2026 16:48:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2696606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=crapouillou.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crapouillou.net
-Message-ID: <9a3676280c8cd5f7226318298f9c6931a33d6cb1.camel@crapouillou.net>
-Subject: Re: [PATCH v3 3/8] MIPS: Ingenic: Do not force BUILTIN_DTB in
- Kconfig
-From: Paul Cercueil <paul@crapouillou.net>
-To: "H. Nikolaus Schaller" <hns@goldelico.com>, Thomas Bogendoerfer	
- <tsbogend@alpha.franken.de>, Paul Burton <paulburton@kernel.org>, 
- =?UTF-8?Q?=E5=91=A8=E7=90=B0=E6=9D=B0=2C?= Pengpeng Hou	
- <pengpeng@iscas.ac.cn>, Takashi Iwai <tiwai@suse.de>, Janusz Krzysztofik	
- <jmkrzyszt@gmail.com>, David Heidelberg <david@ixit.cz>, Paul Boddie	
- <paul@boddie.org.uk>, "Maciej W . Rozycki" <macro@orcam.me.uk>, Jiaxun Yang
-	 <jiaxun.yang@flygoat.com>, Danilo Krummrich <dakr@kernel.org>, Vinod Koul	
- <vkoul@kernel.org>
-Cc: linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	letux-kernel@openphoenux.org, stable@vger.kernel.org
-Date: Mon, 30 Nov 2026 17:48:25 +0100
-In-Reply-To: <0dc01e3a7a5de5f566be2ef6cbff1860af489913.1795886445.git.hns@goldelico.com>
-References: <cover.1795886445.git.hns@goldelico.com>
-	 <0dc01e3a7a5de5f566be2ef6cbff1860af489913.1795886445.git.hns@goldelico.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337DB606A325;
+	Mon, 30 Nov 2026 16:49:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 337DB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Wn65deuT
+Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay10.hostedemail.com (Postfix) with ESMTP id E8B6DC0B51;
+	Mon, 30 Nov 2026 16:49:40 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id EE1B98000E;
+	Mon, 30 Nov 2026 16:49:38 +0000 (UTC)
+Date: Mon, 30 Nov 2026 11:49:37 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Wenwu Hou <hwenwur@gmail.com>
+Cc: Frederic Weisbecker <frederic@kernel.org>, mhiramat@kernel.org,
+ mathieu.desnoyers@efficios.com, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] tracing/hwlat: Bind the sampler kthread instead of
+ setting its affinity
+Message-ID: <20261130114937.3e19c325@gandalf.local.home>
+In-Reply-To: <awzbcmIfEDN9843p@gmail.com>
+References: <20261125084600.2306377-1-hwenwur@gmail.com>
+	<awbklFE66PIMKFop@localhost.localdomain>
+	<20261125103822.2129a7ec@gandalf.local.home>
+	<awcLwio_qyE3d1bL@localhost.localdomain>
+	<awf4-hjPFkBxPUev@gmail.com>
+	<20261127110037.6ab35dae@gandalf.local.home>
+	<awzbcmIfEDN9843p@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,65 +67,39 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: tetmsu6fp8bkpi7bc99q13j6h3nmj51s
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: EE1B98000E
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+lPMonyAJenk1RPbEDk8d+217+OaUnqWI=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=pA4Rv+mVMigeSJbWw5o3ge6cpCzS7hNhnD86ljTKrpk=; b=Wn65deuTjnHI3/DUa3Q/spN/rE3D/fBpdg/Jk3bJc1R1gKaRdZ5jth/pIGZ/hFKs9Hai52jII2S3/iOMiYTxO30B1hhEvNaJX72g8R5+GPUel4cYTUkKlXyt7v6ZY57NL4JccoisbQQEMiJK4lBg083rwK7vw6JC3eqLBUMKjgI=
+X-HE-Tag: 1796057378-572896
+X-HE-Meta: U2FsdGVkX1+jmhicKPGaorgR1ik+A0+6rFwQj6cIWrhmIDu46EOo3BsKUENj0bAP2JlEEMbIhNbx5yY6cksI5fsFR4wdzOtDIZt5u0XMf7KEI/jb746Wa4AZmM1bilOvQAuVYevNb1r0kbTCEmgjX8OxVhHJjE2N9lT3N5TaUfG3zwU8f945a+QV3fUnjtxalHtvRCxXHYZ3vZXebclChVPTi6te343w/F4lsmc0rrwDu8SGJ2pGF58DlbVyNDQt/UJ1TZSi7MKHvwucqZoEMYZaFs8QR6USHO+w+4jQFUyqeHh/6EyX1KeKrhQ2nTlXMoyzkaGuKgqLpaXxVLtYsRynLKOFxTIo
 
-Le samedi 28 novembre 2026 =C3=A0 18:20 +0100, H. Nikolaus Schaller a =C3=
-=A9crit=C2=A0:
-> Remove the unconditional selection of BUILTIN_DTB for MACH_INGENIC
-> when MIPS_NO_APPENDED_DTB is enabled.
->=20
-> The current Kconfig logic selects BUILTIN_DTB when
-> MIPS_NO_APPENDED_DTB is set, although this configuration is intended
-> to prevent the kernel from appending a DTB to the kernel image.
->=20
-> While the kernel gives precedence to a DTB supplied by the boot loader,
-> selecting BUILTIN_DTB still triggers additional build steps and may
-> add unnecessary code to the resulting uImage.
->=20
-> Note that BUILTIN_DTB controls the build process, not necessarily
-> whether a DTB is actually embedded in the kernel image. For example,
-> CONFIG_BUILTIN_DTB=3Dy with CONFIG_BUILTIN_DTB_NAME=3D"" still triggers
-> the generation of .builtin-dtbs.S, but does not embed a DTB.
->=20
-> The goal is to allow a configuration in which no .builtin-dtbs.S
-> is generated and no DTB is appended to or built into the zImage/uImage
-> so that the boot loader can provide an individual DTB for a generic
-> kernel.
->=20
-> This change depends on the preceding patches making BUILTIN_DTB
-> user-selectable and enabling it explicitly in the existing Ingenic
-> board defconfigs. Backport those changes together with this fix.
->=20
-> Fixes: f0f4a753079c ("MIPS: generic: Add support for Ingenic SoCs")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
+On Mon, 30 Nov 2026 10:12:02 +0800
+Wenwu Hou <hwenwur@gmail.com> wrote:
 
-Reviewed-by: Paul Cercueil <paul@crapouillou.net>
+> On Fri, Nov 27, 2026 at 11:00:37AM -0500, Steven Rostedt wrote:
+> > On Thu, 26 Nov 2026 17:16:42 +0800
+> > Wenwu Hou <hwenwur@gmail.com> wrote:
+> >   
+> > > > 
+> > > > Right, the affinity should only be changed by the kernel if tracing_cpumask is
+> > > > written. Otherwise it doesn't seem to make sense to let the user play with the
+> > > > affinity.    
+> > > 
+> > > I agree. Perhaps v1 is better.  
+> > 
+> > A version of it. It needs to remove and prevent user space from modifying
+> > the tasks affinity.  
+> 
+> v1 already leaves PF_NO_SETAFFINITY set for hwlatd via
+> kthread_bind_mask(), which prevents userspace from changing the task's
+> affinity. Is there anything else you would like removed or changed?
+> 
 
-Cheers,
--Paul
+Yes, remove the code that Sashiko mentioned is useless with this change.
 
-> ---
->=20
-> Notes:
-> =C2=A0=C2=A0=C2=A0 Changes in v3:
-> =C2=A0=C2=A0=C2=A0 - fix Fixes: tags and add Cc:
-> =C2=A0=C2=A0=C2=A0=20
-> =C2=A0=C2=A0=C2=A0 Review: Paul Cercueil pointed out that the two Fixes: =
-trailers
-> =C2=A0=C2=A0=C2=A0 should be reduced to the verified introducing commit.
->=20
-> =C2=A0arch/mips/Kconfig | 1 -
-> =C2=A01 file changed, 1 deletion(-)
->=20
-> diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-> index 749d8cc7855aa..156cf9b9ffe98 100644
-> --- a/arch/mips/Kconfig
-> +++ b/arch/mips/Kconfig
-> @@ -127,7 +127,6 @@ config MACH_INGENIC
-> =C2=A0	select GPIOLIB
-> =C2=A0	select COMMON_CLK
-> =C2=A0	select GENERIC_IRQ_CHIP
-> -	select BUILTIN_DTB if MIPS_NO_APPENDED_DTB
-> =C2=A0	select USE_OF
-> =C2=A0	select CPU_SUPPORTS_CPUFREQ
-> =C2=A0	select MIPS_EXTERNAL_TIMER
+-- Steve
