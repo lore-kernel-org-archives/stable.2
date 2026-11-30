@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127803;
-	b=qAdhgdXydXPp3UnOqJM26WH1hmngOP6O8EqUQfVjqaO9YycCFQKeVqGRy724aqU5aRH6
-	 wrWgndwLbCpY83QAPmqo5SlfIX0KwARM0l6kjaKIxTXAph6xmeEMzlqnVciD8cN5yfBSS
-	 Z3LO/mresC7ebtFrFzFtoqkXW2KfarGSXOthRCY1QHPXIswHt5LEYEQyFvcIWq8xFP2/h
-	 wQtOAVZHhupH+X0NPnQuYikUY3Lfm3yngu/VllHPnh7mGB9y5r3MJMMNhU8SaeU1kGUvN
-	 gRoQ5VARqfm0+KOo4hWoCmRGjcFz/gVh35YvUxIxWxAsqkG25M/tm58TD6NCSR2DaNQ==
+	t=1796127907;
+	b=ti11YGDjTxPb2KdBC1qfOrbRpqDvk1wUundjRgEcNpjSz2Q5BIgUA8W/+VmaDt7K2p1X
+	 tQjiLbBXUxeROfEIP8nhz63kQZ10Nlh2U5j5A8bAizJXQithWRtgzUlNHCajgUB2yk2Sn
+	 cOC6CzklFMiZaanRBvrL4oNJjbI6VXoVOSW/1PyOY/smkBSeIYxEN9ZAEIGtGgEkCcQPq
+	 /sIsRjyZuMBWmXdssYQEbvX61in3HvEAfy0s0q0GjxLgZMby7Ea6GK0XNDApYsHrxrYEq
+	 8Ay610/GzsVjx0iLUPeLkb+IGvtp44ZJ7qkdyL5Z8IFaEJWy60e9o1GCQwD3/IfTWTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127803;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=z/LV6z6F0s70ns8LWezQjYn1o4Fp+fwkU8DUTLgYKFY=;
-	b=uO9T/84ADu59FzsxUPJWi+qQ6t9i9xnuhAKd6vCWIqyZZJl9p7Mg78JjnzH0bRqjbR8T
-	 ZQqqpYDwYZp5zRsieMxhwyU7alyhgv57ajnNsTOhLFbMjH8T/Si9I5gx1MFG097negEJl
-	 di2XDQMLruNU2xc3TdBZGSvxqKe0K5Kexm8BiaCZtS0zlMCe4g2x61riLjedb9dvOYDEb
-	 y3AaQZlksRj/eKuIVvZijb0gU8yutTcjHPi9wRGnbMTnWzyvC4fANaRRb4AxsySpLrHrW
-	 UecoSAV9ALm8Bt5MoMyJfxj1p49ZW/GJOhNMRIss6qC7yCRluPQb4VsR+hmf4Bc3BYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796127907;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Q4jPyX2dSm7thpFznmvx8yDSR//pEGE6ZBDwi6D/vzU=;
+	b=R1rZTiwDgXxE0xSq7W1o1AOvMbPY0rt1K14zCfs2r8FljoBZOamrIDmAx9+zfc6jevZg
+	 NgBV5TS84s6GFArDVYDhaTeyC4Ot0AvWN7zZoEpqTMIuZ45IjbXOnGIrPtNuH/DbMOkJo
+	 lYyyu8who4w7CgqPwBCjWGm6NhOqq1KikCayQWG7ZF8+OSGrN50QlLFo08PyAAcszEes0
+	 UEETvG8zvMduY0cygOkoec+AXVwO34tlG99mYkZ/8LljNxfYj5krFduHOG8SdrV0aKAJ+
+	 0KEReSg3pLpabvQHwIVYalhOnVyEImprBl6kcsb494qEBjKsjcn1vYWXVsxx+Tf8dHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=p68yaCKz;
-	arc=none smtp.remote-ip=115.124.28.52
-Received: from out28-52.mail.aliyun.com (out28-52.mail.aliyun.com [115.124.28.52])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ga52isgu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B64F606A32C;
-	Tue,  1 Dec 2026 12:23:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B64F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F0A606A32D;
+	Tue,  1 Dec 2026 12:25:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=p68yaCKz
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796127796; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=z/LV6z6F0s70ns8LWezQjYn1o4Fp+fwkU8DUTLgYKFY=;
-	b=p68yaCKzuiHRa1t9Gv3GNdxSgQAVldCAjIcrlYR/C19o/4iWYFUv5xT5Z2XfACIDHl8LVI34jgUc6Ngh10lHsORkashwS+1MTUwTXJDb8Wr6Lv3OTP5/QAOWcaDjQFgDPgSUp6MeNV8/O4ecksY3Gpv4BnnyTTUDF16N4ejsfiA=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1714008|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0418813-0.00138854-0.95673;FP=10177120959951605043|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kEBT74P_1796127795;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kEBT74P_1796127795 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 20:23:16 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: dmitry.torokhov@gmail.com
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	liuc63@xiaopeng.com,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/4] Input: adi - fix the packet length guard in adi_read_packet()
-Date: Tue,  1 Dec 2026 20:23:12 +0800
-Message-ID: <20261201122314.361354-3-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261201122314.361354-1-zhugl3@xiaopeng.com>
-References: <20261103084135.426629-3-zhugl3@xiaopeng.com>
- <20261201122314.361354-1-zhugl3@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ga52isgu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5C9B1F00931;
+	Tue,  1 Dec 2026 12:25:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796127906;
+	bh=Q4jPyX2dSm7thpFznmvx8yDSR//pEGE6ZBDwi6D/vzU=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ga52isguwUGVlUYJKrEFymWwzPRYYKTmn6G9aoLvNa+67OwCO9hLKVX5A7EGTLmYb
+	 sOR/JpVN+HHZWpgkZiQw3VZkhXbrtR3OMx3LWhzQ07f0/1UojEEAS4tKj04gHWEB16
+	 MqqXARAAY7A+XiiXjShbnkyrpi3AlRQZT8gxSAe+aJz3ShRiFYrV9R4twW6znwy6P5
+	 CJKptomfkGu4e4ss90MwKzGoyLDIdPAWcWKdJuEVEMDnNQ0p5tpvyDyv122Ex8w7cN
+	 9kS4KnuQ3v8MZISMUtS/kz/vgFyNSNZhKf1XD0ee0sSFmZlTN1YZzuAYhGT+VlVW2z
+	 obwLqLOm1zuYw==
+From: Mark Brown <broonie@kernel.org>
+To: Yuwei Chen <2522445001@qq.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, 
+ Thomas Petazzoni <thomas.petazzoni@free-electrons.com>, 
+ linux-sound@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <tencent_86B07AD72DAA64FF2CB4325A9765543C0506@qq.com>
+References: <tencent_86B07AD72DAA64FF2CB4325A9765543C0506@qq.com>
+Subject: Re: [PATCH] ASoC: kirkwood: armada-370-db: fix device node leak in
+ probe
+Message-Id: <179606557164.253439.8129475594723606841.b4-ty@b4>
+Date: Mon, 30 Nov 2026 19:06:11 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,52 +61,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1136; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=fGmoJtQ2O0pyLPYhIVRQXSfbUqO7y0hsSTmegTKJjLU=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL59szfsWRtoDb/P9kP7xQemW/pMbr6mydHOfNrg513w
+ gSuKBXZjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEzkQRbDX4lTRxTidx/19uxj
+ VN59lqXL0o7FnMvnw5an6w/L15Vs8WH4pzbrCeNhoRPH7yW9z5na12je9fHH0eXrhFr01/+OmVv
+ OwAEA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-The loop that samples the wire stores each bit with
+On Mon, 30 Nov 2026 14:28:24 +0800, Yuwei Chen wrote:
+> ASoC: kirkwood: armada-370-db: fix device node leak in probe
 
-        adi[i].data[++adi[i].ret] = w;
+Applied to
 
-so ret is incremented before the store, but the guard in front of it
-tests adi[i].ret < ADI_MAX_LENGTH.  A packet that fills the buffer
-therefore writes data[ADI_MAX_LENGTH], one byte past the array, before
-the guard stops it.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Test against ADI_MAX_LENGTH - 1.
+Thanks!
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
----
-Tested with the same replay loop driven from a table instead of the
-gameport.  On master a 257 byte packet stores data[256] and ASan
-reports a heap-buffer-overflow one byte past struct adi; with this
-patch the loop stops at ret = 255.
+[1/1] ASoC: kirkwood: armada-370-db: fix device node leak in probe
+      https://git.kernel.org/broonie/sound/c/edf7d974a5ce
 
- drivers/input/joystick/adi.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-diff --git a/drivers/input/joystick/adi.c b/drivers/input/joystick/adi.c
-index 026f7de..ad0845e 100644
---- a/drivers/input/joystick/adi.c
-+++ b/drivers/input/joystick/adi.c
-@@ -141,10 +141,14 @@ static void adi_read_packet(struct adi_port *port)
- 		for (i = 0; i < 2; i++, w >>= 2, x >>= 2) {
- 			t[i]--;
- 			if ((w & 0x30) && s[i]) {
--				if ((w & 0x30) < 0x30 && adi[i].ret < ADI_MAX_LENGTH && t[i] > 0) {
-+				if ((w & 0x30) < 0x30 &&
-+				    adi[i].ret < ADI_MAX_LENGTH - 1 &&
-+				    t[i] > 0) {
- 					adi[i].data[++adi[i].ret] = w;
- 					t[i] = gameport_time(gameport, ADI_MAX_STROBE);
--				} else t[i] = 0;
-+				} else {
-+					t[i] = 0;
-+				}
- 			} else if (!(x & 0x30)) s[i] = 1;
- 		}
- 	} while (t[0] > 0 || t[1] > 0);
--- 
-2.43.0
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
