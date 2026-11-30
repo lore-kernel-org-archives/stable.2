@@ -1,63 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063850;
-	b=zqFUjFavImQEDvIOcM0i+3PVWP83757O85/JHtfimaj4OQCVm5FLcPV+e2OadCxeGVJB
-	 AJTs54Tf4V1EKD8wHLwQAgQmq6cU8zh9i58hQ6mEUdBRp52M/2NHUs2Lr2RumWLgvqrjW
-	 6nbRrIeViW4/38oC0aVmqktncoUBKv8a+Sfw8laG5Jri4uDTCyo1p2J/jrZzINd2nMSZX
-	 BRuksm6ajo2VbK6owvTay84kXXhXCm46Qpj3ihmbNfIpuGmm18pdahrOWivdkMHkPzpNF
-	 opuQBETsm3cGV+QZAaGREc3nJgrr1k5jjGRnr4pIu7uLQQMcDoyn7iFSkPckFBkeXbg==
+	t=1796064006;
+	b=GwPD6OC57TpWigWoXyXKjnOnDc1nGf6+fOjCGBOP+3Ks+4WAnHaeO0mcittZlNvHUtTY
+	 DZ2wahREUqkM0NsLlsSdMB5Uuhqem42TwHaTvnd+CrbjW84fThJA6v2LSQQ14W18I+msN
+	 c1XW3bw+J5H2pWuD9Ql/SqSUBAjZX+b2k3Usn5sT7uG96EnjOel21se4wyVkS1jDDQWq6
+	 G/rHNIGLgdJTrnyF7SgOfzEEOsFWKwH+d6QafsSCkIWzcqV6a38luOiV438bscGmYK9ui
+	 COGMGNN2Epw1YVee3jwnzag7nGOGN+wbM96fudx3WueBpVVlOZecy0HCS4pi1X+U1Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063850;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dR7xcfDb5vfSOcLXl5zkn033LQLMUxGfSIyyZZKpsXw=;
-	b=c7hq6ogtWmXsD/nEl+oyoteZoXyl/Z6E9SDDLrB4afhsUcL454W4GW1aWm4VVIZ2/8K3
-	 iCPfJrYh3MQQk9jqX5zKfJ3d8GwoCe5pTqxAuyvDAMTedt9jpxX4yo+wz2Md7Og2cSvS5
-	 aIOWMaU4Gnl3+SgDy2EFvShBbC1G6AOabq7ultM0CayyRurgfd0UK5xe6TJ443cXcrN+D
-	 z8V0cTpiuCEVADDO5If5xAyiMi0lb3t06YVAYjBbJZvYbeA33tw3wFKq9MTuaQwlaxGCd
-	 4Odrk4z9ArW0I2eYfp5a76PSCVEDoaFWPbzcA5/iHXEHsVeuWCw/AqlrO6/vWIBXP/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064006;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=HpIvZxbGR1A9DEMaIkivyPF1xyMt7m5peHkitcwhkas=;
+	b=Nz5ual4auE0FOHzlSnjvX18JJnEA/FfiswwKzaWWmqAh602Z6bG8rthJAP++eUYu5Hh1
+	 gLKh6COXlZtYUMkBCwtboffiSgVGbaaQMLkxXAMcH7STJazGwR9NWtTQ28LZO9kg0s2CO
+	 IcjRS5pUV+H1Ju+NpRsJtqWFTsAfUofCotKGcBr60I2F/sl/cl7HEIIqRMzbe4ESIrLlo
+	 s9k/rva/9YS5X8NQOIWytXsWCBLIr29NQwEIBTU+/nE/C6XYogeV2J+h2PAucVOWMWfjp
+	 l9czi9wg8qbLCrpsB/H8EH6N+nmWJbtstWjb2yt78jmcinZlC33a01QzuyglVnEKtzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njs+c8WK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YXagAO/o";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A1B606A31C;
-	Mon, 30 Nov 2026 18:37:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C15606A320;
+	Mon, 30 Nov 2026 18:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njs+c8WK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFE731F000C1;
-	Mon, 30 Nov 2026 18:37:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXagAO/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C34A1F0089F;
+	Mon, 30 Nov 2026 18:40:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796063850;
-	bh=dR7xcfDb5vfSOcLXl5zkn033LQLMUxGfSIyyZZKpsXw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=njs+c8WKEn4Ia2dhRcLslrQF2cv2Hk5xh4XnWt3qmLVei+a4Usy1ozOMPYAMqJeIb
-	 FbuHWib1ivrbDnjIi2j1YBVUfDkSRyCmixeTVI9GeqA0OmfXzCwa99cLrx8PqNeuZu
-	 rqWoZPURfHbz7s2YzSChom2p6car+Ziac2E2T19vgUffIAdZgNKAxIuYR8Sdz+O8hy
-	 /i0V23osq/RDpg+76RHwU/nRi0Ael+D//gc5JYEnXhYIrFbHbX/8EnupPcZpEI3bfm
-	 kD50ig8Ikm1mTZjDxx3o80UfGxjq1CJH0lfcKKzJ39fHh5sCq3N+mFCfuOU16oxAhy
-	 66AMYveUPAtHA==
-Date: Mon, 30 Nov 2026 18:37:21 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Zach O'Keefe <zokeefe@google.com>, 
-	Hugh Dickins <hughd@google.com>, Kiryl Shutsemau <kas@kernel.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Dev Jain <dev.jain@arm.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	linux-mm@kvack.org, Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Rik van Riel <riel@surriel.com>, 
-	Song Liu <songliubraving@fb.com>, linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] mm/khugepaged: allocate page tables with NOFS in
- set_huge_pmd()
-Message-ID: <aw3Br395ETojchM-@gremlin>
-References: <20261127091344.113688-1-azpijr@gmail.com>
- <20261127091344.113688-3-azpijr@gmail.com>
+	s=k20260515; t=1796064005;
+	bh=HpIvZxbGR1A9DEMaIkivyPF1xyMt7m5peHkitcwhkas=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=YXagAO/oo/9lJzCzavGg6TmuJX1+Pv5g+T9yfV/4fUxIlcQQiEMsPCQpQfveiWJou
+	 a+zLx9YJO3mJmejWPXqyeMpflYk3c96SszUa2x/D0C9TS6U4qqBOah7VFvyjPLpShO
+	 ehlHwnoR5ukDTnRSyVQsCalA9wAOHY8liQbVAI9NWwS8WKf6emaZKKGVO7IVNDacuE
+	 3OdCzvYlxx/fDVTinqlcvgbClHIHQ+dPJRbq3vZL1m8McEYgghKSk+zDxVcxYZTIjt
+	 UjdnOK/sUJkI6rXP9zY89il1Pz9UwI5LdaoRtVCZqwGNf7a3Np9qf+TaHJMwpjUQl4
+	 JijmM9xlmg9dw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 716E039E8A68;
+	Mon, 30 Nov 2026 18:40:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,84 +53,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127091344.113688-3-azpijr@gmail.com>
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v3] net/sched: act_ife: return -EAGAIN after dropping
+ rtnl_lock in load_metaops_and_vet()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179606400425.3487460.764061895653820352.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 18:40:04 +0000
+References: 
+ <20261123-b4-02-act-ife-rtnl-uaf-v3-3e43796c4fc1-v3-1-93fa0f782cf4@pm.me>
+In-Reply-To: 
+ <20261123-b4-02-act-ife-rtnl-uaf-v3-3e43796c4fc1-v3-1-93fa0f782cf4@pm.me>
+To: YanXin Li <fadouse@pm.me>
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ stephen@networkplumber.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
-On Fri, Nov 27, 2026 at 10:12:15AM +0100, Jose A. Perez de Azpillaga wrote:
-> try_collapse_pte_mapped_thp() calls set_huge_pmd() with the folio
-> locked. When there is no PMD table, set_huge_pmd() allocates the
-> missing p4d/pud/pmd tables there.
->
-> Allocating with __GFP_FS while holding a folio lock can deadlock in
-> reclaim. For example, memcg reclaim on cgroup v1 waits for writeback
-> that may be waiting for the folio lock we hold.
->
-> Allocate these page tables in a NOFS scope.
->
-> Fixes: f8a01513f574 ("mm/khugepaged: do not fail collapse_pte_mapped_thp() on SCAN_PMD_NULL")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Hello:
 
-LGTM, with stuff below addressed:
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+On Mon, 23 Nov 2026 21:31:27 +0800 you wrote:
+> From: YanXin Li <fadouse@pm.me>
+> 
+> load_metaops_and_vet() unlocks rtnl_lock() to invoke request_module()
+> when an IFE metadata provider module (such as act_meta_mark) is not
+> yet loaded, re-acquires rtnl_lock(), validates the metadata attribute,
+> and returns 0.
+> 
+> [...]
 
-> ---
-> Changes in v2:
-> - allocate in a NOFS scope instead of before locking the folio (David)
-> - the deposit table is handled in do_set_pmd() now
-> - new subject, was "mm/khugepaged: allocate page tables before locking
->   the folio"
->
-> v1: https://lore.kernel.org/20261125100058.15200-2-azpijr@gmail.com
->
->  mm/khugepaged.c | 16 ++++++++++------
->  1 file changed, 10 insertions(+), 6 deletions(-)
->
-> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-> index 93d4a6f159e8..2ac8b5621db0 100644
-> --- a/mm/khugepaged.c
-> +++ b/mm/khugepaged.c
-> @@ -1839,14 +1839,18 @@ static enum scan_result set_huge_pmd(struct vm_area_struct *vma, unsigned long a
->  	mmap_assert_locked(vma->vm_mm);
->
->  	if (!pmdp) {
-> +		unsigned int nofs_flags;
+Here is the summary with links:
+  - [net,v3] net/sched: act_ife: return -EAGAIN after dropping rtnl_lock in load_metaops_and_vet()
+    https://git.kernel.org/netdev/net-next/c/d35a725a7c96
 
-'flags' please.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-> +
-> +		/*
-> +		 * The folio is locked, and reclaim or compaction with __GFP_FS
-> +		 * could deadlock on it.
-> +		 */
 
-Again let's tighten this up please:
-
-	/* Folio is locked, so avoid deadlock against concurrent reclaim */
-
-> +		nofs_flags = memalloc_nofs_save();
->  		pgdp = pgd_offset(mm, addr);
->  		p4dp = p4d_alloc(mm, pgdp, addr);
-> -		if (!p4dp)
-> -			return SCAN_FAIL;
-> -		pudp = pud_alloc(mm, p4dp, addr);
-> -		if (!pudp)
-> -			return SCAN_FAIL;
-> -		pmdp = pmd_alloc(mm, pudp, addr);
-> +		pudp = p4dp ? pud_alloc(mm, p4dp, addr) : NULL;
-> +		pmdp = pudp ? pmd_alloc(mm, pudp, addr) : NULL;
-
-This looks like a David-ism :)) [ that is a good thing lol ]
-
-> +		memalloc_nofs_restore(nofs_flags);
->  		if (!pmdp)
->  			return SCAN_FAIL;
->  	}
-> --
-> 2.56.1
->
-
---
-Cheers, Lorenzo
