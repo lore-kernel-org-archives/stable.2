@@ -1,101 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010701;
-	b=kzKQzSX7MJpMjDaHEsw/2nQsQNi7NEITfXovH7RYI3t9lcGEyTk1NjNK2TQEzYkCwDtX
-	 COP36ksKYe1BAw8JpU2IJoaAVNZJs9WdTHx8MO4lDtPJh6MyLMqtPj3jg3Dkku02Gf/D8
-	 H9gSI6mOVxPyS+lL1HQ8uufD93bc3xDJuUGRO3mQoAUz1+6axUExBXfA0MFEhETIA2OG+
-	 bX5hlRAsvWsxMUB1TgJ3XcQUxfBPkAYrIv0sRoEnLSX3jNAYXzbJHE2ZpFQlcaE5TQYtc
-	 vSdiE4LnPSPSEErIQOVu++5G3wmrwXk/co6OZkC8Lztz4/6EzytzmTWFyxiJwUEf4jw==
+	t=1796010795;
+	b=t4NEBex8P56wVCVmb+beC4y7hTwtNv3+CHGaGkrAZKB0PxtpUYqV+mySNIlxa/WLLhyf
+	 L6vOOzzwbGPV5hrHTVuICi011DKriNLdHr7WwA5irNXA8eJRIP09y/7nIrbEEUJDhmXj+
+	 zOTpVTC+EHcUxlB3zi1vBEu/7aU5vy9As6+XsJ6OGQe/jMcQD1RFZKEuE3VRgnk50HTt9
+	 i8CbSiKSJYU/3sm3BjteFRv+pnzTMTJ/HJy2EPwZpIRSYVAIZpQp4jJR+m7qJPZhKGOP9
+	 RKgIzOAjnxH2Y6Q9cFkmpJA4i+4WgWNSaV5plp5PhTl4LlxJt/J5FTMSB2gy8IdI2fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010701;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UaWVJx9kji66tRmbwmLIvZxHgbX83uOpE0cjbnsQUcw=;
-	b=MaLr0zOpEpbtUt6Zt0jA97Boobt35ekdv5IaIn7zk+xI6YcPqCZo9ovigVdINhJ9UJp0
-	 iMFHB1XjmeoI/nxlj3YisQPIQNeRcugMjBJ9s+VBaiqP+7cM7YXqtfTILhtbsmkPhQU1v
-	 oNIsQ0nkyivZuApH4jsSJzzuQvdrKRyaBPXNYWgiwgrExk4QwwbWHWbWJjW477dl+qanT
-	 ddS0Js/lZKdjZ7oPim6W/gU0b6gVnLDvUzYiKm84qkfPzm4SMs6qBRyOT08D1FZ/pSvrA
-	 0Kry8j55dzyLFpCCayYYmv5KqTIQkuaqUmhmNii3aG+96SBXK1sPC/mL/rknphcDGOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010795;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=s4nelhX2u1T/F25ppdhMaQ/Ejopit1XJVC5wLwRqXtk=;
+	b=aAvMKgOke2dw5yOoO1qQoc9jw6IcIG/0lxeAGjdXGNm18usoFI5lRH/OptpY0Av6FjVJ
+	 gQZr5jVOPTK/s19m1JeLPSP8zUblWvSU8TubJIvfZDveIFj0+7DevOUmQTo6Q0QCdyQ7C
+	 TxZRPypLjWuVWk6XWZPmGtCz6u8hn/MvRoRO/Ix4M/DETJ5IkiGaz0ep3iBfIh5+Oq8xf
+	 2WW0GoATd3FudkYmqHRNgb1Uqjh0rrtknK4///V2/gmUWu+ggyAIl/ALWEKuAwEo3zBln
+	 x0t2ijYv2IzEk8lqIfoZSKlZboBUy08GInIvHkkIOqmFqahXqBYJfIXXxPJbHqg0jxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=eBpqoxSl;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ekkH3Edg;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jDRNUO4M;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0FF1606A31C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 03:51:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0FF1606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F7E606A327
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 03:53:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37F7E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=eBpqoxSl
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8a070755c8cso4668848b3a.0
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 19:51:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ekkH3Edg;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jDRNUO4M
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU0kBHP1464542
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 03:53:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=s4nelhX2u1T/F25ppdhMaQ/Ejopit1XJVC5
+	wLwRqXtk=; b=ekkH3EdgV8jy4rd6VekMLKsq4Jt02Gu8nvRi9l6MUnrBcS8Ce+S
+	TswQ7O1b8OTW5rywxLZYZLLdgi6hDiXCgBYTXRSFMLBtQ1HTEoc8T7H4DeuKnmUV
+	CrwTPoySjiZLI3ZrRfNAAL5cZe3c8XKj5684U7WuWhcb8wH36S3Hryiqm4vDxE1k
+	Y3IxwuUPOXDs69cyuh+JS7qExsJKwezL9+wXs6sEr00hU2fB6Yk2gERC/ZoDYtZP
+	93JJyEUYm848hX/35NaXQsaCHrJTzWMmISnkGo6XZ0ThM3VGlC42ngrS1dXeYSVi
+	jP8yCeTP3wq72/6ndp0NJwDhvUcEvwwYHwQ==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7nwsvs29-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 03:53:14 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3adeba76cadso6698507a91.1
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 19:53:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796010699; x=1796615499; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UaWVJx9kji66tRmbwmLIvZxHgbX83uOpE0cjbnsQUcw=;
-        b=eBpqoxSliPXb6g83QeILSGo4l54UFbZlW6TYSFu8W/6/edzslJUEfF2vEwJqwOpxsl
-         TFEfYDgz3/KveOlCYpAIoJqnNL8ElM8Z9gochXoi89tvoDvqXkoiqRnZ5Ws8qdHgIJFO
-         gkxj34gpZG/GHGx0N2YTTkfJd/OK7HnuAmoZFXn6o1k4fV6O8CAHuCH6PL2HCUPiTog/
-         fs5NgcpwJ3yDwnBnw1PW4Fez/nusTW7Y6nB2lZxDgtZmjUDpjZp4fF3NfHuyd/l6yV3i
-         u3m4evHvNwgc90IY/vJqln3hAJWNfEMivTB4CJTMKJRiUGmgm8VKbl7QfUsYZW36OGEJ
-         H/fQ==
+        d=oss.qualcomm.com; s=google; t=1796010794; x=1796615594; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=s4nelhX2u1T/F25ppdhMaQ/Ejopit1XJVC5wLwRqXtk=;
+        b=jDRNUO4MJVlkuBuLHV2qBQY6dJ4pz1mPLt1rIoz5f+fOUKK466ld7Tf8nMsQmA7ZGV
+         qC5BAZ8aDybpvr7GCxwEbaJi8IP6Nin/UvqNHC8CYVq+54qoHOhFJIf3ZR2G1lBNWLdj
+         wQtd+8AhlmJqbM+VF1kktuf51GoHtgW93vwyzBDzWchFc/XaEIzbRgMuQj3EvEfKs0Vj
+         0qWxUR3fPyS1mE5d2e1OFg/u7ejZTpUaD+6EaQ6PyIFLNiUS5VhJyVXRSBgV3uwtv6DN
+         Ilm+JDFDhgm38bSXGbX5iXBiPpkYONUY4AmhsOpXQdfxXoxaMvtgQtEy/gG+B23MdQvd
+         89Jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796010699; x=1796615499;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UaWVJx9kji66tRmbwmLIvZxHgbX83uOpE0cjbnsQUcw=;
-        b=2bLc5L8hiNBv4wKwn5ducyLKITSPYlMvswgO9RjsnaQeoLoz/17von0OyLhwugkuVS
-         ibczFlf79hH/rBnit7uVA6uShZTc2h77dtYFfiAR2XOo8+IL+8FXMwalm95OhYTHDXJx
-         8uKZl8aTrwTY2KJVrjsUWp6jCemMDzpdmvHuJ73GQ51clwzAJSH+Vvj+ESmOst62BH7I
-         09+HVyCZv97lKHpMaAjTsxLgeSafGrcFC21EbvY8OMNzq9sAiIK2e15Lvuw3wGRvStsQ
-         FjlDodMTBOZp7Q2DcxoEUiPejFzC6C4FcIr/Wrknku9aRucN9B+WGStxSz7Uh2ws8FAx
-         pt2A==
-X-Gm-Message-State: APuU4Z8oyIin3X3QNitdfTrD3jEtS8MwBR5kgQ4LmdTSmpF+fYuDbWRL
-	lf14GbQfwH8ugqb40XmJxa/O0g+wZLnNfK41eDQqQvUlrS9hTgjRJd8ltq2NLg2pn97ALVUemxW
-	QPD/CIZw=
-X-Gm-Gg: AZFdTZcQZaMuew32CwrTijRJFmBlQyPJgqUxfCwIMRYo8kOfSjJM+Bb1cH/iUtmkk8h
-	3lqGeVshycVVFPIyvkfqRy5Q6nK/L/oKr8d1t0ESP61RVMrQUbllm3KBJxsX19c+jcAv7mlZJj6
-	43RDbT7DVqwAet4s5/HtJBIjGVj/Lkxb2Wcc3U1lDFc5Rf49zvbLCKjk67s70fj5y9zZUt4ObGN
-	tQx7Pexw9Qr/iSmcMf/x6ADMCGNYL7jtGZNVbsUSvM/T2yswsDdiXviRNtPifDZ4DglmUcHGbjP
-	Cl8JCcHhIyK9MuURmsKq36VIPvtI1yM61kp7XRfTTDuwtjWxZd1mfav954b2up8grPxqfPTAE/O
-	1GyjKwCKVTBq/uxy+6kJyS7ZqH73eHZOdJ0mNH7+N/x2FDosQRAKMy5tLt//Knkz0rYeHmI3Dat
-	cjfxogIEg7qEzJWA1hmGbKXBsz9DrALpLdEN57jc60YNGrGildiVg3kVDHtpOjKrl90JFFTMcP2
-	qx5zP3WvZrScxnW82STFSe2GLMmgkgNNhF4LOVnu5TBKnTc52+NA8/CnBg/jU07W/FpJXTqlnsr
-	WoxQRa4jnaiFlbmC5YFvkkXnbopck1i51uHqwUkVcyyjyzs3gQ==
-X-Received: by 2002:a05:6a21:a97:b0:3f8:87a0:9267 with SMTP id adf61e73a8af0-4014cf529f1mr34164048637.62.1796010699057;
-        Sun, 29 Nov 2026 19:51:39 -0800 (PST)
-Received: from n232-176-004.byted.org ([36.110.163.96])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde7f91c6f5sm14253910a12.27.2026.11.29.19.51.35
+        d=1e100.net; s=20260707; t=1796010794; x=1796615594;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=s4nelhX2u1T/F25ppdhMaQ/Ejopit1XJVC5wLwRqXtk=;
+        b=pWLD3286FG3tj+mGxI53ivra2rwfcrpD8iitjIV+9FXzw6k+E3AfDHNZTxp7DhLl98
+         gdfWXHYuT1eooeomEYXUZT0BtQt09DFXlZWhBygbfs5DmKvuhJSRbt1RZ+N5r9UiESOG
+         /a5zQVZTXY9VTEiZ3qFfJB1iDz3ivzfdw5InLnYzoLcISn1Brn5KM63CyRysQih0aJ6n
+         hDdNQDDJOOS+rPSwM5bDKhmBHtmpOhWCc/b10fLM4DuvpCCN4sqEJc23zED4O4NsMl8r
+         71BvLqbODD9bzdJ3pamWIj/P9O9Fdx8BLg/uRBP3D6mLqJbUAOMzgdoMIek2Qyr7B3A9
+         tSBg==
+X-Forwarded-Encrypted: i=1; AL+hErFlqAW6GOJlQkE0ttk8ehwV+8FOhkUwzdnKGeC5nbWIdQuXwpxAimZa9E40FkpZ+IRV+BlHs2w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/WiBFSaDTydRxfOh2OquTqZf34z2SiKPKGA8NQVGNQU8dfPFPe
+	09AJ1qGthqIkfdcGyVjPzmg4LJmqcKnWQbi538SIWnUA7XdaCuT/Q3NUuhFVE6a7+gkVVEjN9Rc
+	KgzHmur4e2SuRohWtMcyDMp9ZnLo9P1DVJfp5I5Ex1/BSA1EDUnSs9mIBNQQ=
+X-Gm-Gg: AZFdTZdC6sHwzd9Weeht3FLNSlO8Eb0xfSUVdFOyXdUmep9J7JauR1Vv5Q2x7agQ6ZQ
+	Vk/DY0lmHNkYYPUZtiZsqnNty2abYfIwYtMMtPYI7XqSK/AKFNnlgpl27Pj7c90um7xpLn5lj8v
+	GpzLygT5clFEl4834vTkfDWGWIBw3aCkxl20vCHjfy8zqKjTqFvCfjcyDRkR2J7iEB14H9CHfD2
+	IX+1GctHPWWXD6DkBLnFl+HnqT0uHDUAndFyRHKKfbmMXtC4vFoyESwEQ05D6dVvUW5jZSwB03Q
+	t6rJVa2m/ubBr16iACM5UdqbtY3r7yKr9LsqK4hoeJFSndXOTgNTjxHK7RCk6/z7c/GidaqaGNs
+	TijN5U71knPwMV20vyspS1rnbwUbGXq2ekaoAWJx/8AQ9GZXZft6yZSinnOqMKk1ykxMx4SeIW+
+	BJRLyGbC/Z2PG55iaMoi84zGDJUp2L0wO7ayo9
+X-Received: by 2002:a17:90b:2701:b0:3b4:1bf1:9873 with SMTP id 98e67ed59e1d1-3b41c8dd1b8mr30709120a91.19.1796010793564;
+        Sun, 29 Nov 2026 19:53:13 -0800 (PST)
+X-Received: by 2002:a17:90b:2701:b0:3b4:1bf1:9873 with SMTP id 98e67ed59e1d1-3b41c8dd1b8mr30709104a91.19.1796010793099;
+        Sun, 29 Nov 2026 19:53:13 -0800 (PST)
+Received: from ap-kernel-sh04-lnx.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b776a14sm23430972a91.2.2026.11.29.19.53.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 19:51:38 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: stable <stable@vger.kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	regressions@lists.linux.dev,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Muchun Song <songmuchun@bytedance.com>,
-	"Oscar Salvador (SUSE)" <osalvador@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Subject: [PATCH 6.12.y 6.18.y] mm/hugetlb_vmemmap: fix incorrect vmemmap restore in rollback
-Date: Mon, 30 Nov 2026 11:51:30 +0800
-Message-ID: <20261130035130.2441486-1-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <2026-11-28-1-daily-reply-0008@kernel.org>
-References: <2026-11-28-1-daily-reply-0008@kernel.org>
+        Sun, 29 Nov 2026 19:53:12 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Srinivas Kandagatla <srini@kernel.org>
+Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+        Arnd Bergmann <arnd@arndb.de>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>, stable@vger.kernel.org
+Subject: [PATCH] misc: fastrpc: fix self-deadlock in fastrpc_notify_users()
+Date: Mon, 30 Nov 2026 11:52:46 +0800
+Message-ID: <20261130035246.4119744-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,80 +123,116 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAxNSBTYWx0ZWRfX1dsjWJ/irClB
+ Hg77gP7hyHLARHZHUQT9emyn9rNjHP+RBhufSyB2Uibj1k8blRROwV6DBPO4+7mQYUyMArzL5e3
+ hspgXP0WB3K3M6910nIxUhiopZpohnkO87TXSwQyKkqdX+2RFDmFkJJwd1lA8HzIugL0gwKmfGE
+ 5/Toq+rpZctOyHqSCLDr0P1cauMx/A7IFGefRtgvsbvbgnCKtsofFXPALr2BrphBfhDCa97MSWc
+ OoMN3vGh14N6trx7u94GhLAn3F5sIGIXhzWxyWp6gvX2BCczhH7X7jdNA6sUTsqG6n3Ny4+5+sV
+ gLyJCU0clZ5g3PdDvIfzmueRtQfv3wDuDyeLhvVCJ3yzz1odl5rs3vDdNzqlSitcAmyAdUNFfLQ
+ mhp9KSl7kTH1yiyTrgXhQxFiH/fTscQkjU0ls9Z8yeJzRVMz/eI4DKzUcd47xMpTL1NRChPEZnm
+ E6ouj9omqD/WHiYaT3Q==
+X-Proofpoint-GUID: qvOxWeyAozGN5l_VBjSe2CrFOBXeZRzG
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAxNSBTYWx0ZWRfX8NRNhB+dD/SJ
+ Bwem/bMi/HAY1trbMLWVzLa8ulRof9a41YX+U95mvRWcLgyFcNtVGtFz6Kn3ywo9HwI6E2Pv/qS
+ g+Dw7m/04z0vsx50y5zjpreVIZpYkJA=
+X-Proofpoint-ORIG-GUID: qvOxWeyAozGN5l_VBjSe2CrFOBXeZRzG
+X-Authority-Analysis: v=2.4 cv=To1zFzXh c=1 sm=1 tr=0 ts=6b0cf32a cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+ a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=NKB5VaQWgBQ8oi6KwrwA:9 a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_01,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 malwarescore=0
+ impostorscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300015
 
-[ Upstream commit c7bde43f6daf70e05a64fbca7efdf6fa93e057dc ]
+fastrpc_notify_users() holds user->lock while it walks the pending and
+interrupted lists, and calls fastrpc_context_schedule_put_work() for
+each context. That helper takes ctx->fl->lock, which is the same lock,
+so the CPU spins on a lock it already holds. Since the caller,
+fastrpc_rpmsg_remove(), also holds cctx->lock with interrupts disabled,
+the CPU is stuck with IRQs off. Any invoker woken by the preceding
+complete() then spins on fl->lock as well.
 
-vmemmap_restore_pte() rebuilds restored vmemmap pages from a tail-page
-template derived from compound_head().  This is wrong when the current PTE
-already maps a page whose contents are not tail-page metadata.
+This is hit on every remoteproc stop of a DSP with an active fastrpc
+user, e.g. on Nord Ride:
 
-In the rollback path of vmemmap_remap_free(), the first restored PTE is
-backed by vmemmap_head and contains head-page metadata.  Reconstructing
-that page from a tail-page template overwrites the head-page state and
-corrupts the restored vmemmap page.
+  echo stop > /sys/class/remoteproc/remoteproc1/state
+  rcu: INFO: rcu_preempt detected stalls on CPUs/tasks:
+  ...
+  Call trace:
+   queued_spin_lock_slowpath+0x248/0x340 (P)
+   fastrpc_internal_invoke+0xa8c/0x13e0 [fastrpc]
+   fastrpc_device_ioctl+0x6e8/0x10c0 [fastrpc]
 
-Fix this by copying the full page from the page currently mapped by the
-PTE.  Also pass vmemmap_tail to the rollback walk so only PTEs backed by
-the shared tail page are restored, while the head PTE remains mapped to
-vmemmap_head.  Add VM_WARN_ON_ONCE() checks for unexpected cases.
+Add __fastrpc_context_schedule_put_work() for callers that already
+hold fl->lock, and use it in fastrpc_notify_users().
 
-[ backport to 6.12.y and 6.18.y: Neither tree has vmemmap_get_tail()
-  from commit 622026e87c40 ("mm/hugetlb: remove fake head pages"), so
-  vmemmap_tail and vmemmap_head are the same page in both.  Copying the
-  page currently mapped by each PTE would plant a fake head page at the
-  start of every restored tail page, and comparing against vmemmap_tail
-  would never skip the head PTE.  Instead pass vmemmap_head to the
-  rollback walk so vmemmap_restore_pte() skips its first PTE, and keep
-  the existing tail-page template for the rest.  The VM_WARN_ON_ONCE()
-  checks are dropped because boot-time gigantic pages run HVO before
-  their tail struct pages past the first vmemmap page are initialized,
-  so PageTail() is not set on them yet. ]
-
-Link: https://lore.kernel.org/20260525025213.2229628-1-songmuchun@bytedance.com
-Fixes: c0b495b91a47 ("mm/hugetlb: refactor code around vmemmap_walk")
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-Acked-by: Kiryl Shutsemau <kas@kernel.org>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Fixes: 3f645f6884b5 ("misc: fastrpc: fix context leak and hang on signal-interrupted invoke")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 ---
-Applies on top of the reverts of 4b7920465ee8 in 6.12.y and d73f79d1a2c2
-in 6.18.y.
+ drivers/misc/fastrpc.c | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
- mm/hugetlb_vmemmap.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/mm/hugetlb_vmemmap.c b/mm/hugetlb_vmemmap.c
-index 1394c13c1516..cc813ace1cf2 100644
---- a/mm/hugetlb_vmemmap.c
-+++ b/mm/hugetlb_vmemmap.c
-@@ -235,6 +235,14 @@ static void vmemmap_restore_pte(pte_t *pte, unsigned long addr,
- 	struct page *page;
- 	struct page *from, *to;
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index 5375847d8c9a..be183e55faa1 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -661,18 +661,24 @@ static void fastrpc_context_put_wq(struct work_struct *work)
+ 	fastrpc_context_put(ctx);
+ }
  
-+	/*
-+	 * On rollback, the first PTE maps the head page to @vmemmap_head, a
-+	 * copy of the original head page.  Keep that mapping and restore only
-+	 * the tail PTEs.
-+	 */
-+	if (walk->vmemmap_head && !walk->nr_walked)
++/* Caller must hold ctx->fl->lock. */
++static void __fastrpc_context_schedule_put_work(struct fastrpc_invoke_ctx *ctx)
++{
++	lockdep_assert_held(&ctx->fl->lock);
++
++	if (ctx->put_work_scheduled)
 +		return;
 +
- 	page = list_first_entry(walk->vmemmap_pages, struct page, lru);
- 	list_del(&page->lru);
++	ctx->put_work_scheduled = true;
++	schedule_work(&ctx->put_work);
++}
++
+ /* Schedules put_work at most once per ctx; racing callers may both try. */
+ static void fastrpc_context_schedule_put_work(struct fastrpc_invoke_ctx *ctx)
+ {
+-	bool do_schedule;
+-
+ 	spin_lock(&ctx->fl->lock);
+-	do_schedule = !ctx->put_work_scheduled;
+-	ctx->put_work_scheduled = true;
++	__fastrpc_context_schedule_put_work(ctx);
+ 	spin_unlock(&ctx->fl->lock);
+-
+-	if (do_schedule)
+-		schedule_work(&ctx->put_work);
+ }
  
-@@ -324,6 +332,7 @@ static int vmemmap_remap_free(unsigned long start, unsigned long end,
- 	 */
- 	walk = (struct vmemmap_remap_walk) {
- 		.remap_pte	= vmemmap_restore_pte,
-+		.vmemmap_head	= vmemmap_head,
- 		.vmemmap_pages	= vmemmap_pages,
- 		.flags		= 0,
- 	};
-
-base-commit: 1c4b910d87fa5fa5ec787909eda8601d72b367e5
+ /* References held by ctx are left intact; only list membership changes. */
+@@ -2808,7 +2814,7 @@ static void fastrpc_notify_users(struct fastrpc_user *user)
+ 	list_for_each_entry(ctx, &user->pending, node) {
+ 		ctx->retval = -EPIPE;
+ 		complete(&ctx->work);
+-		fastrpc_context_schedule_put_work(ctx);
++		__fastrpc_context_schedule_put_work(ctx);
+ 	}
+ 	/*
+ 	 * Invoker ref for a parked context is released by fastrpc_user_free()
+@@ -2817,7 +2823,7 @@ static void fastrpc_notify_users(struct fastrpc_user *user)
+ 	list_for_each_entry(ctx, &user->interrupted, node) {
+ 		ctx->retval = -EPIPE;
+ 		complete(&ctx->work);
+-		fastrpc_context_schedule_put_work(ctx);
++		__fastrpc_context_schedule_put_work(ctx);
+ 	}
+ 	spin_unlock(&user->lock);
+ }
 -- 
-2.54.0
+2.43.0
 
