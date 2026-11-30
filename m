@@ -1,62 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796022519;
-	b=GPrzXxMTXzYszBxHWAbnjnmao40sk2G8Zt4lh0P4+cwmWtDwqBof8Du7juJE3iN5UPC5
-	 DDVLGC5nVRJLG/1nWQfS88ty1Z5lBHc4AyBpuiCyPs2RZkPkJrw3QETGBj5oSc8o2ef8B
-	 4uF2umiXIXANzwbEXZmJwxdm8BqLOYx/52u1hCMqOHqxMWZ/4kiXGtbdVayQDeV72Qqc7
-	 ommAWP0QwgQjZ00akcGuWc84Yj7RRkPbFNhS2oD+hTXuniFbCI9ae6C37d/mMcLHvURMt
-	 hxpKEXY3JUOAU9uDBHNDGIfDxCuGD8t7MeZcktyLSiFGYiaZvZPeufhVdYJeqiIi1rQ==
+	t=1796022788;
+	b=u8rN5MtaCZ0EuRbUEKUydzh1X4w64DOC5XoCIUqyAImjePlqtkyasxI4U8nq6Z75MxlN
+	 VAS4PH+rTZR5qhNOpZ+5kFib0rCky/jVVFoDhW3sKv0P2Vu66zXT3d/h+RZYI6yHBp2kr
+	 94SRaMPbV2pe17BYx32Q6f8/UY8MbE45Oc5g2jttGloGlGQOgcqKS+zAbalF+9ew8XgIB
+	 uYX8dHU5HZB91W3OEmL6x5Hrbj4tDXc2esCmgEme2MC5qk7Q9JKyLmf1p307xhRhqjt4y
+	 Uhdx8np2HbiG9u0a5VOdHfxJfTZRUoexdLqW51nLVO0nKslwxv5Ru+YPt4FfayYY9hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796022519;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=hItllrAXQEE0X+jJE63Rz98v5ZZXQ69yj58rtm1RYIs=;
-	b=LgzuMnm+GhcGINrAIh3/l4Bhw7BvBIZoBaD5/tY7CR57YwqAerjjBSDfknYNj9nxRj0q
-	 pFwG6YBPjzM2WK3eyYnmVcfsBOp3RR7hKg2Y+H7X5bE9YIpt21NO0w0mbk3CjLvsSUCBm
-	 HcuSXCSxV8gMbEXKoZRIshe1L2Vj9psP+BcelckiHKR7O8gonMVBJLzfBGAJuKwKEqcD5
-	 U0vbzzjwuIjmrsviqienB9m+ZlMS+B/eZ6FoIuo0y+wr4eI9nZbVTYluuHs5ZXNwR8I/C
-	 4SvuuaFq9D6cxcN6pjs/PSRnAH1jsgklaa4QP4CXfAujJV2/0ua6OilCOhNRLzv19Ig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796022788;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=fb1+2VkzkIa3bKvwMx5qHJEUYCwLBSwodaI9I1Wgj1Q=;
+	b=k87ZTe1ZPgpNiksP3xjKj03T2cYL+RqmqhU3d+jgq7c3y4oR8bxHPJ8yKyxkR4I3a37L
+	 JzolRm7bn85S/FP3ESqIm640vs+AEVtbGdA+R/AIK0eXLtq+fCTLEpn26sX3IV784sByr
+	 FtciHsO+TXMiPABUpHw1yZe8tFFM5IW0mEsPfWZUb/GKC/wmXlf9Pz0Zp7L82KMAaJmR/
+	 H1xx1Y3aUG+W1tT6zexH2ObhMKjBHJ5aapKfSiMN/66fxJ0a0dpkCma63ciNOHPQ5vXb8
+	 gSSPpLx0lPnuS+JoceXKCcg9e8Shf2jKQiYiPNYhU2R58hvL7GGFdqK5UE8LlFcs/fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wV3y2Eqp;
-	arc=none smtp.remote-ip=95.215.58.73
-Received: from mta1.migadu.com (out-73.mta1.migadu.com [95.215.58.73])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ib4Xp8Hp;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD4A606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 07:08:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD4A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4AF606A683
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 07:13:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F4AF606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wV3y2Eqp
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xdKyZ9pYV782iiPfY71WYhGPcS5GVLkxhCWBAt6r3aI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796022516; v=1; x=1796627316;
- b=wV3y2EqpL3eP0tEOp7JG/Q0ayLuLxYsclqD9TD+V4i5zSHREQjfxkNZgh1ASLgbUya/uSoq4
- mkb+oI3AqKW1HhI2KqrJiUeWeeM0Bw2xrY6IpYLPODFg3We5jUClSOFgWnxt49eX111xu/8LNix
- aANXkXAGSae+LUbV41DZA05c=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ba005225658391d3;
-	Mon, 30 Nov 2026 07:08:35 +0000
-X-Mizu-Trace-ID: ba005225658391d3
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso7435e87.0
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 23:08:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHwRWThJbA18Ed4ZYQ/bH1yj3bLmjG15DucLjOMAYKVsKeECvSkbQ6MsGaImsHqmSghO/1Ah78=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/xTw0T8/KD3gIQBqDisgJmmj7FEJ93ZbozixQMrRwCNJGo1oR1
-	ymHxAesvdqci1E5oBzRCT817ur2S4aQEPSyAcZA9xH8vLmuyFipfKptoWac0oiVmt0TxohXrzcl
-	4NcCLP9O2vha7Rzc9WN7soR2G00rAvCbSsYYxIsDf
-X-Received: by 2002:a05:6512:1193:b0:5bf:c3e1:532b with SMTP id
- 2adb3069b0e04-5c21a1cf468mr954597e87.5.1796022512922; Sun, 29 Nov 2026
- 23:08:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ib4Xp8Hp
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so127973995e9.1
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 23:13:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796022787; x=1796627587; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fb1+2VkzkIa3bKvwMx5qHJEUYCwLBSwodaI9I1Wgj1Q=;
+        b=Ib4Xp8HpL9r4CDb6Zyz/IJP7q8u5/VcUcnZmAmxaRpC4xkP5Ug8LDBBfcNKBmHjjiz
+         Vw+Rc0NyCFF9RHSrDmah0sG1L1wu55Ic7QUOTb/iyBz9KCh1LmqUYn62eYiRxlyrC19e
+         jtFz6RIkE3MwxEOXL7Z+cytLyJtOZRIiJ3VIVjIgrT8fLePZ6Wg1AaNyBKzoyEISIywN
+         TlD1eBFCyO6vhhTeXPiJmUekXFcUxDvqlram0ISlVL+nuKX0Dlmk4Xu9nzezOTUEMyXk
+         fqIPXwi4Q2atSQ3hyd9BCgDEssclg/BXWCBvKug6h8N9gGIRNkv9CkkzUcXKFz5wnl+a
+         X7kg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796022787; x=1796627587;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fb1+2VkzkIa3bKvwMx5qHJEUYCwLBSwodaI9I1Wgj1Q=;
+        b=e9zmtmJ+tpvvcPJLYaqbrtFqPicd6Cj+jNhhxT7l3u+d7wpdsUzlQW/USJCNa47GWp
+         63UPT45rYX9WvbOuJ3HDErlZBHoYzYknpMgJb2ERkUTn7agExNHdH1rM7RwiLnWkpF0a
+         ejwTLv/3+OSEh8532EVVEXWG55B8MYRa4658TJjii2BaWmZQ8404ypn62GRj098tuXFM
+         KNA12eJhgG+YC0flw2r5kbE3vJRRzSkdzGING6emICkKHgxRkYZeFDzJpdOHJD8IqoIv
+         f7uR88AKDTUOPHvZ5pBK5W9iIZ0PM5h8vaEWIrRkGLab4IBSMrmvcg3fl3OyO8nz63Cg
+         GUmg==
+X-Forwarded-Encrypted: i=1; AL+hErFy5BKCXsq3e83mx/RAegqj9TWjel2DUir7/pEznaFvIfj3gfo5IggtlCWnGrlVxgc5dv+mLWk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+eLwIZ0KkCAbhnjVBuXh3qzIyekM0h9nRPx0h57PTXmluShnVW
+	B7/B2VNGaVtN1SfUivU0eyfg46DJ6EW8VlS1mmasHJ7lNXpbm4PUEa1b
+X-Gm-Gg: AZFdTZfHaX94HgHVboRjMNtKEPqfM+vPqZ02Of9Q+zqkGWVADJcOM8qFSVlK8RCpIqO
+	nupLleTigeyzphVCKIEv8ZOPUElRAdwGvT4h16GJM55yoldPf8reEWVfssFflHOC7wS3ZOvyzyj
+	8avyjyX9QskhoXzQ/kHVa8UcEutM024QQd9K/R64zYrfxx7L3iVwc5mAj9cUNVTTZRM6GKGwQNt
+	TAzGbxwOGM5w70539jfd4fM4NtuoRaOFeYClDw6Px8Qrn5aNqA3WvctCS/H7999RI+3zxIdJS4h
+	wRlxp2gghEZXZlDCi+MI2ztT5UqdQ65izic9M5qfdupi8AfGDuejVWj9II997vHsywdoQAPVetW
+	Ln5NTUn0oRg1+W0rtcs1J1CptLbXKZaMkokQJXgx8uFU2qlD2TIxeLXsZrw3v7CvIp5dwttaF2t
+	Wxqisw9uGSfLfK37G0mNt3l1knWI2cysB1hnDQStoZCuuG482bWJHWuFGSsfCc/JAVtkZUTON1p
+	IEWi8pKCsIplDB2VdmJsL88N8x635isF0klkCcyTmRTLNByXHIRAlN2qU77bmXvmjUUSntBpNTI
+	sAKh6zLhyGvvXnO0sZ363BkPNgM0nbJ2D7bzPRM=
+X-Received: by 2002:a05:600c:b8a:b0:4a0:20b4:ba93 with SMTP id 5b1f17b1804b1-4bb88818156mr647429245e9.16.1796022786541;
+        Sun, 29 Nov 2026 23:13:06 -0800 (PST)
+Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88f148aasm367861175e9.0.2026.11.29.23.13.05
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Sun, 29 Nov 2026 23:13:05 -0800 (PST)
+Date: Mon, 30 Nov 2026 08:13:03 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Mathias Nyman <mathias.nyman@linux.intel.com>
+Cc: <gregkh@linuxfoundation.org>, <linux-usb@vger.kernel.org>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH 09/10] xhci: fix use-after-free for errors mid TD on
+ empty halted rings
+Message-ID: <20261130081303.2d5235d1.michal.pecio@gmail.com>
+In-Reply-To: <20261127121755.281420-10-mathias.nyman@linux.intel.com>
+References: <20261127121755.281420-1-mathias.nyman@linux.intel.com>
+	<20261127121755.281420-10-mathias.nyman@linux.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,46 +99,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128-kvm-arm64-sctlr2-read-v1-1-a72a88a86215@kernel.org>
-In-Reply-To: <20261128-kvm-arm64-sctlr2-read-v1-1-a72a88a86215@kernel.org>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Mon, 30 Nov 2026 07:07:00 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTzx_3Mn3KFpfcQp+qW5D3JbO=wYBFEQYuVMs=m_Ycamvw@mail.gmail.com>
-X-Gm-Features: Aa3M54ryx91WOXquUeKLGvZKV0g9NYUQ3ImgT8IQK3MXcM8rhJyzxnO3_y6OtlE
-Message-ID: <CA+EHjTzx_3Mn3KFpfcQp+qW5D3JbO=wYBFEQYuVMs=m_Ycamvw@mail.gmail.com>
-Subject: Re: [PATCH] KVM: arm64: Handle trapped reads of SCTLR2_EL2
-To: Mark Brown <broonie@kernel.org>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Lorenzo Stoakes <ljs@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Sat, 28 Nov 2026 at 21:38, Mark Brown <broonie@kernel.org> wrote:
->
-> A read of SCTLR2_EL2 from virtual EL2 can trap to the hypervisor for
-> local emulation.  The descriptor for it uses access_vm_reg(), which
-> is intended to handle writes trapped by HCR_EL2.TVM and calls BUG_ON()
-> for a read.
->
-> Use access_rw() for SCTLR2_EL2, as is done for SCTLR_EL2, which provides
-> a straightforward read path.  For the write path this drops the use of
-> kvm_toggle_cache() which checks if cache flushes or disabling of
-> HCR_EL2.TVM are required.  The cache state is not managed in SCTLR2_EL2
-> so a write to it cannot trigger a flush.  If the caches were already on
-> we would delay disabling HCR_EL2.TVM.  Since SCTLR2_EL2 should only be
-> present on systems with FEAT_S2FWB this should not occur, but in any
-> case it would be a performance rather than correctness issue.
->
-> Fixes: 81fbef164766 ("KVM: arm64: Wire up SCTLR2_ELx sysreg descriptors")
-> Signed-off-by: Mark Brown <broonie@kernel.org>
-> Cc: stable@vger.kernel.org
+On Fri, 27 Nov 2026 14:17:54 +0200, Mathias Nyman wrote:
+> If a TD with an error mid TD is followed by an event that doesn't point
+> to that TD, handle_tx_event() gives back the TD with xhci_dequeue_td().
+> If this was the last TD of the URB, the URB is given back and the TD,
+> part of the freed urb_priv, is freed with it.
+> 
+> If the TD list is then empty
+
+... and we are getting more transfer events, then it's a HW bug.
+Or a driver bug which should be fixed.
+
+> and the endpoint is halted,
+
+Then it's another HW bug because isochronous endpoints don't halt.
+
+> handle_tx_event() jumps to check_endpoint_halted and passes the now
+> dangling td pointer to xhci_handle_halted_endpoint(), which adds it
+> to the endpoint's cancelled TD list. This causes a use-after-free and
+> corrupts the cancelled TD list.
+> 
+> Set td to NULL after giving it back. xhci_handle_halted_endpoint()
+> handles a NULL td, and td is reassigned if there are more TDs on the
+> ring.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-2b321b4d-f99f-4acd-9590-8dd98a82ebb5
+> Fixes: f42a36bae064 ("usb: xhci: Fix handling errors mid TD followed by other errors")
+> Cc: stable@vger.kernel.org # 6.12+
+> Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+
+I don't disagree with the diff even if I never cared about that while
+working on this code before, but commit message could be more honest:
+
+  Hardware is buggy enough that we would rather waste one or two bytes
+  of code than risk that bogus events corrupt memory by completing the
+  same TD twice if it's the last TD but we keep receiving more events
+  and they suggest that this isochronous endpoint has halted.
+
+I'm personally not sure if HW is buggy enough for *this* to happen, but
+we know that it is plenty buggy in general. Now that I think about it,
+ISTR a reported case of Stall Error on isoc in some Intel chipset.
 
 
-Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+And there is a simpler fix which decreases rather than increases driver
+code size: get rid of check_endpoint_halted altogether, because every
+case of transfer events on an empty endpoint or No-Op is a bug and much
+has been done to solve those bugs since 810a624bd1b64 10 years ago.
 
-Cheers,
-/fuad
+The author even understood the bug, but didn't seem to appreciate that
+cancelling URBs concurrently with their execution is not intended and
+never a good idea for a multitude of reasons:
+
+https://marc.info/?l=linux-usb&m=149612023718060&w=2
+
+  4. Every time a URB is killed, the endpoint ring is restarted and URBs
+  that are not killed yet are executed. If we are unlucky, the URB's TRB
+  is gets cancelled right after it has been executed but before
+  xhci_irq() gets to run, causing this condition.
+
+Regards,
+Michal
+
+> ---
+>  drivers/usb/host/xhci-ring.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
+> index fca23daf6add..7ccd89a4b995 100644
+> --- a/drivers/usb/host/xhci-ring.c
+> +++ b/drivers/usb/host/xhci-ring.c
+> @@ -2891,6 +2891,7 @@ static int handle_tx_event(struct xhci_hcd *xhci,
+>  	if (td && td->error_mid_td && !trb_in_td(td, ep_trb_dma)) {
+>  		xhci_dbg(xhci, "Missing TD completion event after mid TD error\n");
+>  		xhci_dequeue_td(xhci, td, ep_ring, td->status);
+> +		td = NULL;
+>  	}
+>  
+>  	if (list_empty(&ep_ring->td_list)) {
+> -- 
+> 2.43.0
+> 
