@@ -1,82 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796046608;
-	b=mmHcKUlcPrkmAlXhpSz9UAIF8RkZsKcqfPyeB9wRbZ3h56800Dq8wzSXilx318DEH4TQ
-	 0NgM30KMKahn8fenYFIMYxLjQKygiY3eiMiyNYD60uPUxN0y9LD6NkthcnXodjNMM8H3m
-	 /flwo4fymyZXNqol2HZUOjJPpnajHnkNQLxe5E5sW8+1mIHaDfAtRa/olAn8bInL/TvyP
-	 tARwDJnQOhqMozDwCPh3QvjWztd07j64TbpD2cMVuZJHoit4D57uM9spjr7Z4FSlfJDl7
-	 IwFa9o5aEtjJSdnQdGni+TTQ+GR3qZvKr43zhyot9exoe2uavlgESZ6nvB536mAtG3g==
+	t=1796046667;
+	b=bTx9uacsKh+YT+QAzvfCrKms8bzC6Vpyw/7u2OZGvSUcMKskhVlW2gj4eqzGxH0N8wRJ
+	 04lb9qZhQJ/MHn0qhZ+esv4pjG81vcz3GCZ+LbP7fYa/TwZY/7IHjbnO2aSMcdSPvsR9u
+	 Om/yNzDIO2l5SOsiHrV3y4rCI4PNglB+taY/RcIlSQC8IAdZPWVKROTgh3SHf6mq5a0pM
+	 rUEbgpSfg26rE0XQqy37YZSYvyjr4waymVKJ4/CzRYRHbWFyUKhlnJuvRuXuIuLZUVWNf
+	 DdZo5iA/gCCNWj6UyvxZB+rnCKBCaBWdHcIqdC0Wj19mGB3RdlGkidooa5W0Qf/ofWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046608;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=IrBXcgMtQZpwvGlGJA61YWwYw/GjYkP4DEyZJiXixRQ=;
-	b=NJht4n0t5W+ZPmiUhvbRBYVsyZTVo0yOk4+0Oh+PJ9bzhGCUF7Of+h+NPAut9h0A5fST
-	 m2MotHfLXH4ctRZ8AA2f9t3PMXVn5fBS1N9acrpVdQdtSZEYMAbKgL8BsisUk+FksxVXw
-	 QkMt7RUgXGunLJqxHyqvoi2NbJBBghYXMVYg4EGJhLOXS1NEEQWpyfUggmd8YbxMXd7mT
-	 rCZ2C+V0a8KfeKKTDppuHMImOkGFCwmUTOHY4fg5BUaC/APCEXd4P7u+YhZZn/I+Ahlhz
-	 fugfy64zIwSZHGrC6bAPPpMqOBLCtJvI8leL2lIkwIuQ0YUGrHWWvysX+IkzOB7nP0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796046667;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=vObciTTefEPLMGDQV/oWTFY/Eo+RbOAhx3/+J7dTzpo=;
+	b=hW1bLSGSerBxc0UZCCtbsBL6d//gHdXYqvmPrd3ogDjva+8O+Mjg27W7fazv491juknl
+	 +nF92xisiOalwFQ6gYpFJiEc2g//4OTmr62Jfuil4Q3ZLIHvuZ/dOV8rDkM41ZhDNWT4D
+	 uP4FjhGM0jJSdlTcCtM0hO4Yo1SkN3U7GnpGzTEtjkdV/g9t4PKliQjLkCHtBQgaUTy4c
+	 Sfgge7VEZo4UQuyYy+r1WENEqS0SdlM43vYBXovaLiDAXxmB49OPMk6eujKrHcgfhCiXa
+	 Y2nihT5X9XQHXJTfK9QBNSGr4frDnW3rnEDAK/a/0m6+Sazeg2swC7fTAwzNcUyrWZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SI7g2W9T;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=R+MPa00W;
+	arc=none smtp.remote-ip=188.68.61.103
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.103])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C81D606A320;
-	Mon, 30 Nov 2026 13:50:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C81D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C14EE606A320;
+	Mon, 30 Nov 2026 13:51:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C14EE606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SI7g2W9T
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796046609; x=1827582609;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=IrBXcgMtQZpwvGlGJA61YWwYw/GjYkP4DEyZJiXixRQ=;
-  b=SI7g2W9Tt5Y4BD0BC7amIoLTFVqvy1uUQQcoY92LQ4vW147qQSTL/wp3
-   2OlwAgOsuPOQcFSkHfTEq3FbfEWbToJIeBRdbnDwf9BSxyW0iOL72iDFI
-   CA11eig3yDpaxJv1EMKtkLeRbVuZJCZIO1yTz/qYvviCB+twS0xukUHKG
-   gKg/7/E7ACRocpO2pOjz91JXm+mvBKXZtG8BSriJAhRsZpgTE2IwOXDeM
-   huHg919Ebj1vY2KsNFmL0rfFKtcRpCEWPNP5a1dXgpImRaeij0HopgVDl
-   gQN+K6tJyJmQ/Diqdl9QpjeMuCSWpPoHxRwsYazfDhtfz9oM5u48svtXU
-   w==;
-X-CSE-ConnectionGUID: 9JX7a2UjRcajTaOgcUKCaQ==
-X-CSE-MsgGUID: z+eSU2wfToirrkMKotICyg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4865311"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4865311"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 05:50:08 -0800
-X-CSE-ConnectionGUID: vnDSKvkuT5eOl/hLgVJ4sg==
-X-CSE-MsgGUID: jbLTForzScGjgTeNDWvzmg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12793757"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa005.jf.intel.com with ESMTP; 30 Nov 2026 05:50:06 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id EB87D99; Mon, 30 Nov 2026 14:50:04 +0100 (CET)
-Date: Mon, 30 Nov 2026 14:50:04 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: aiyengar1990@gmail.com
-Cc: Badhri Jagan Sridharan <badhri@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Heiko Stuebner <heiko@sntech.de>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] usb: typec: fusb302: Toggle with the default Rp
- current
-Message-ID: <aw1_DMDVso5FPSdd@black.igk.intel.com>
-References: <20261126-tcpm-attach-reboot-v3-0-1c97dfa5024a@gmail.com>
- <20261126-tcpm-attach-reboot-v3-2-1c97dfa5024a@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=R+MPa00W
+Received: from mors-relay-8403.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jdQQJ0tMgz8PHd;
+	Mon, 30 Nov 2026 14:50:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796046632;
+	bh=F+2GTk4B8sjKO22LFxkPDUQqB8OGshkiAz+RvPrWGuU=;
+	h=Date:Subject:To:References:From:In-Reply-To:From;
+	b=R+MPa00WGi+AWdqT2IKOoKSzczdzauvAUbV6LxXq9NZ2KK+WXARbhd+TnY9zUqLv7
+	 DxAyn8z9sOhUicGIlGlHcSx7sqT8ycqrLQl+1maKszabU9giR6lMuIYz+e41KHyk69
+	 W03cTMCqOXjNnsbIlUO1XDZ+QM/9xksT1cfZ0nIe18VQPGw7rbke7W0l3xF16IItCL
+	 mTFXYr6URkpFW9wLh/lLFXtDlEpMSzt9B8BIFb+v98m2GEfH21xPcqWKPa1+PnKdwA
+	 XtpwKfUDQwcaIDgdh5elrKcEDLZtFxFW4S4cYmTplmawqxGdH3I6rwX0bpi2Amy9gs
+	 S3V1J+MCOtLzA==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8403.netcup.net (Postfix) with ESMTPS id 4jdQQJ06sdz8PHJ;
+	Mon, 30 Nov 2026 14:50:32 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jdQQB1vJ4z8v5R;
+	Mon, 30 Nov 2026 14:50:26 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id BCAA85F957;
+	Mon, 30 Nov 2026 14:50:18 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <13220e37-2d36-434b-8cc3-e2033b165f6f@leemhuis.info>
+Date: Mon, 30 Nov 2026 14:50:18 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,70 +79,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-tcpm-attach-reboot-v3-2-1c97dfa5024a@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] linux 7.3.6 adds +8.03s stall before start_kernel()
+ / first printk on MSI Modern 15 H AI C1MG (worked in 7.3.5)
+To: V SS KARTHIK <vsskartheek@gmail.com>, Greg KH
+ <gregkh@linuxfoundation.org>, stable@vger.kernel.org, x86@kernel.org,
+ linux-efi@vger.kernel.org, regressions@lists.linux.dev
+References: 
+ <CAGyO31tYkSetfYtH3pcziC3=jM6mxVYEsw1BieUxv9G_theY0g@mail.gmail.com>
+ <2026113026-doctrine-freefall-1d53@gregkh>
+ <CAGyO31vHaQWpg_LEg4u4u33RNnCz3DJxiMZy7WfykgoX1cuyDQ@mail.gmail.com>
+ <CAGyO31sFLM8eGXneNSmsV31AjBxu2HuDF7AhHx3R4bgrk0F+qA@mail.gmail.com>
+ <CAGyO31sRCoq3LXVAM2fMbQR5HUv5X0_g+NMW3poOEVqc2h9=4g@mail.gmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: 
+ <CAGyO31sRCoq3LXVAM2fMbQR5HUv5X0_g+NMW3poOEVqc2h9=4g@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179604661912.1128242.4194126844615956895@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: BCAA85F957
+X-NC-CID: aXbDO/0bBTvb4vNjjuiGyPzxcDyfLubgmUSeJIC1wgxVLWj0LLI=
 
-On Thu, Nov 26, 2026 at 09:19:22AM +0000, Arun Iyengar via B4 Relay wrote:
-> From: Arun Iyengar <aiyengar1990@gmail.com>
+On 11/30/26 13:07, V SS KARTHIK wrote:>
+> Reporting a boot-time regression in stable 7.3.6 (details also sent
+> to Greg earlier). git bisect between v7.3.5 and v7.3.6 points to:
 > 
-> The FUSB302 does not detect some sinks while toggling with Rp 3.0A.
-> Toggle with the default current and set the requested one on attach.
+>   d201427d0319 ("ACPI: scan: Stop calling acpi_bus_init_power() early")
+>   (upstream 2f4ddf2bd1ba)
 > 
-> Fixes: c034a43e72dd ("staging: typec: Fairchild FUSB302 Type-c chip driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+> Kernel time as reported by systemd-analyze is ~0.55s on the parent
+> and ~8.5s with this commit, reproducible across rebuilds.
+> 
+> Confirmed by reverting only this commit on top of v7.3.6: kernel
+> time drops back to 584ms.
+> 
+> First kernel message timestamp in the attached logs:
+>   7.3.5-arch1-1: 0.71s
+>   7.3.6-arch1-1: 8.74s
+> There is no large gap inside either log; the delay is before the
+> first printk.
+> 
+> Hardware: MSI Modern 15H AI C1MG-045IN, BIOS E15H5IMS.110
+> I have not tested mainline.
+> 
+> Attached: bisect.log, dmesg-7_3_5-good-redacted.log,
+> dmesg-7_3_6-bad-redacted.log (MAC addresses, hostname and
+> machine-id redacted). I can test patches or collect more data if
+> that helps.
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+A fix[1] for the culprit will be in the next 7.3.y release. Just a lucky
+guess, as this is not my area of expertise, but might be worth trying:
+https://lore.kernel.org/all/20261127142238.1260712-1-gyokhan@amazon.de/
 
-> ---
->  drivers/usb/typec/tcpm/fusb302.c | 12 ++++++++++--
->  1 file changed, 10 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/tcpm/fusb302.c b/drivers/usb/typec/tcpm/fusb302.c
-> index 83bd287dadc7..64d02cc0ecae 100644
-> --- a/drivers/usb/typec/tcpm/fusb302.c
-> +++ b/drivers/usb/typec/tcpm/fusb302.c
-> @@ -97,6 +97,7 @@ struct fusb302_chip {
->  	/* chip status */
->  	enum toggling_mode toggling_mode;
->  	enum src_current_status src_current_status;
-> +	enum src_current_status toggling_src_current;
->  	bool intr_togdone;
->  	bool intr_bc_lvl;
->  	bool intr_comp_chng;
-> @@ -942,10 +943,11 @@ static int tcpm_start_toggling(struct tcpc_dev *dev,
->  	}
->  
->  	mutex_lock(&chip->lock);
-> -	ret = fusb302_set_src_current(chip, cc_src_current[cc]);
-> +	chip->toggling_src_current = cc_src_current[cc];
-> +	ret = fusb302_set_src_current(chip, SRC_CURRENT_DEFAULT);
->  	if (ret < 0) {
->  		fusb302_log(chip, "unable to set src current %s, ret=%d",
-> -			    typec_cc_status_name[cc], ret);
-> +			    typec_cc_status_name[TYPEC_CC_RP_DEF], ret);
->  		goto done;
->  	}
->  	ret = fusb302_set_toggling(chip, mode);
-> @@ -1357,6 +1359,12 @@ static int fusb302_handle_togdone_src(struct fusb302_chip *chip,
->  			    typec_cc_status_name[cc2]);
->  		return fusb302_set_toggling(chip, toggling_mode);
->  	}
-> +	ret = fusb302_set_src_current(chip, chip->toggling_src_current);
-> +	if (ret < 0) {
-> +		fusb302_log(chip, "cannot set src current, ret=%d", ret);
-> +		return ret;
-> +	}
-> +	rd_mda = rd_mda_value[chip->src_current_status];
->  	/* set polarity and pull_up, pull_down */
->  	ret = fusb302_set_cc_polarity_and_pull(chip, cc_polarity, true, false);
->  	if (ret < 0) {
-> 
-> -- 
-> 2.55.0
-> 
-> 
+Ciao, Thorsten
 
--- 
-heikki
+[1] b91ad39f29ce ("ACPI: PM: Avoid initializing power management for
+absent devices")
+
+
+> On Mon, Nov 30, 2026 at 5:27 PM V SS KARTHIK <vsskartheek@gmail.com> wrote:
+>>
+>> Hi Greg,
+>>
+>> git bisect between v7.3.5 and v7.3.6 points to:
+>>
+>>   d201427d0319 ("ACPI: scan: Stop calling acpi_bus_init_power() early")
+>>   (upstream 2f4ddf2bd1ba)
+>>
+>> Kernel time as reported by systemd-analyze is ~0.55s on the parent
+>> and ~8.5s with this commit, reproducible across rebuilds.
+>>
+>> Confirmed by reverting only this commit on top of v7.3.6: kernel
+>> time drops back to 584ms.
+>>
+>> First kernel message timestamp in journalctl -b -k -o short-monotonic
+>> on the distro kernels:
+>>   7.3.5-arch1-1: 0.717s
+>>   7.3.6-arch1-1: 8.688s
+>> There is no large gap inside either log; the delay is before the
+>> first printk.
+>>
+>> Hardware: MSI Modern 15H AI C1MG-045IN, BIOS <version>.
+>> I have not tested mainline.
+>>
+>> Attached: bisect.log, dmesg-7.3.5-good.txt, dmesg-7.3.6-bad.txt.
+>> I can test patches or collect more data if that helps.
+>>
+>> Thanks,
+>> Karthik
+
