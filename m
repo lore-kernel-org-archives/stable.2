@@ -1,63 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057389;
-	b=DI3wNdVTc0rGIXjXtwrzLOERCHoUhWmYRIr+Z42ykpLkV7V4kpPuPbqW9OuC4Ak+wXRY
-	 wkuPapHbdTWpQuTYrI4dIydf1z4FPTuAvMf/3khE9gfLA2KILf3SN1/PfmIrJp2qz7iiN
-	 RnhKGOagqawksyCZj89WpMuzO/AY3fSkkpiRLEbe01xy8xkTYFlY7OnRCRyI14vQulKTE
-	 O2njZCgIcHea548olVJijmsV5IpqRfSeWqjbhLIvZdZ+ZWjQIU3FOe9FRxC6vXiin6gJ4
-	 5K5Eb57ZOfrPR9SoEUo1i3JmiKTaPneNHdPWrDhxLGFiAEeeHCG8t8Pe3wa2tnnupDA==
+	t=1796057543;
+	b=uMBldE2egLPirOFxMQS1zxNOXGKzcrw3q7bE88D/Nsqw+Yx+BAbTVpMjDJnr68vobFuB
+	 wvaGjhRzK1ZM/I2LlvX8Zmpt0qHmTt+gr86ch5L2kisl8xu5+fMJVihWFrU+3m1sjkQJE
+	 UhMHerRZ+RRzkpcnezPAa0qC8i05d/GImGc9B55NfUO0mM+5tnHHNf+VFSCssnx61idug
+	 SiMdZvKAETX8CgNI7zCjE6J2RAjYU5fFXkc2d201rpwhcxsDWY0wJeFu02d5xT1kaAgJT
+	 mOTsKBqXs06wMVL1snDSyrxPgkvB4YDIV9ihiYIO+wlrvTV7OguHVnYqZmxb/mb5lbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057389;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=pA4Rv+mVMigeSJbWw5o3ge6cpCzS7hNhnD86ljTKrpk=;
-	b=01KXrgEDTkBA9/iuUAFp5d9I37tXHJ3qPLovhj9yfhdkdBSWC+MztFeT7fdleo8QzngN
-	 MwtPTIjiAoVTg5gMsHRP/vcqzbrA6jjbntzgP0lt5XwYSj5kHyywUPUyHKyo/LldSYScC
-	 8WawKcFH0VEFOjmYQFMX8J+2CN1owe+5x8GTPnebh0+l3tGRpqqpaudVSuQwZPEjlRzsh
-	 Vvh4Bsp8/9UBzAXqESQb9khuk+8tOyq7liiFN1X8Mh/I1VRcck2djM0wy9LhX2HeTdSvj
-	 flDzzNAYrpYwJ38mtAjL6Aoqyf8NJDtIgVeGK2Hla+DHRw4ctScqIOhf2HJdu4GG7GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057543;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=QB8udzuFY2WUPywsnmZ0ymQFqoFSWuKsD7XWwNeITbg=;
+	b=bnZ62UGNuapImonrlNsrPKQjaLEUG3uE0YkDX1VyMW7WO/0PnKzTSahgmMdD0XM+hFvr
+	 SXi0+yeGVPOb3nPaeFDZPhRYd6K9DLSKQlMwYjVvksfAYi+M/NdzJnmk+otE073N2p7Xn
+	 4ZjxlCYgNi6173E5LALrwXeZod7IfaNo2Csg3rVwDhwsCTp5H4D1CVqRRM4iZy+KYKKSM
+	 7zsLc9S1qjUqXMrcVUWkNPe4chszUyXsgdcdHuVn64m0mPYtMVjZ1NeLLAMdtMXrC6B/y
+	 IzsdyWax1tF8jgM+k78UD3Dzh+r3Gu37vu8fI3WJ4YegV3SD5G5OLwvRRQ+LLnvaKlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Wn65deuT;
-	arc=none smtp.remote-ip=216.40.44.16
-Received: from relay.hostedemail.com (smtprelay0016.hostedemail.com [216.40.44.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj2iImJK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337DB606A325;
-	Mon, 30 Nov 2026 16:49:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 337DB606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C47606A325;
+	Mon, 30 Nov 2026 16:52:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=Wn65deuT
-Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay10.hostedemail.com (Postfix) with ESMTP id E8B6DC0B51;
-	Mon, 30 Nov 2026 16:49:40 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id EE1B98000E;
-	Mon, 30 Nov 2026 16:49:38 +0000 (UTC)
-Date: Mon, 30 Nov 2026 11:49:37 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Wenwu Hou <hwenwur@gmail.com>
-Cc: Frederic Weisbecker <frederic@kernel.org>, mhiramat@kernel.org,
- mathieu.desnoyers@efficios.com, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] tracing/hwlat: Bind the sampler kthread instead of
- setting its affinity
-Message-ID: <20261130114937.3e19c325@gandalf.local.home>
-In-Reply-To: <awzbcmIfEDN9843p@gmail.com>
-References: <20261125084600.2306377-1-hwenwur@gmail.com>
-	<awbklFE66PIMKFop@localhost.localdomain>
-	<20261125103822.2129a7ec@gandalf.local.home>
-	<awcLwio_qyE3d1bL@localhost.localdomain>
-	<awf4-hjPFkBxPUev@gmail.com>
-	<20261127110037.6ab35dae@gandalf.local.home>
-	<awzbcmIfEDN9843p@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj2iImJK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 588491F00896;
+	Mon, 30 Nov 2026 16:52:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796057543;
+	bh=QB8udzuFY2WUPywsnmZ0ymQFqoFSWuKsD7XWwNeITbg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gj2iImJKRx9LikBtv8fpii/FVN9HovytjSICD8YUBv1OxWsGXQaH61OTw49JKE5Y1
+	 m5YMOb0D0499G/fChignVaaezaMqu1ZihZF1bVbpb93DtRsVv63mRAFXqp/L0QU5/u
+	 chPhHnqvuKD6Ir2/sWS5hXNT3aWCxFIDv+GRPpxF/MgXH6aSwFZGSlSIO7sFs9BDe0
+	 UrMQLFlxycnHlI29nfTOH60xnK+RGKeRT8yduDPykHkOCQARJVjpnawCAKyotZ+Tvb
+	 k9DcORdHnk6f1Rl+FC2PVcvNlU75XFiLsVnCN2VJohQr+SBC+A2X5S6fltrcpxXE86
+	 tsGnuMleHCj/A==
+Date: Mon, 30 Nov 2026 16:52:14 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Leonardo Bras <leo.bras@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Christoffer Dall <christoffer.dall@linaro.org>, Jintack Lim <jintack.lim@linaro.org>, 
+	Wei-Lin Chang <weilin.chang@arm.com>, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Usama Arif <usama.arif@linux.dev>, stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: Top up the mmu memcache on user fault for NV
+Message-ID: <aw2plpf6T34llnBK@gremlin>
+References: <20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org>
+ <awlwTGHVjoO72YFw@LeoBrasDK>
+ <awl76RV-OOU7i0xm@gremlin>
+ <aw1mDe8J1w3C6EE2@LeoBrasDK>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,39 +65,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: tetmsu6fp8bkpi7bc99q13j6h3nmj51s
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: EE1B98000E
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+lPMonyAJenk1RPbEDk8d+217+OaUnqWI=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=pA4Rv+mVMigeSJbWw5o3ge6cpCzS7hNhnD86ljTKrpk=; b=Wn65deuTjnHI3/DUa3Q/spN/rE3D/fBpdg/Jk3bJc1R1gKaRdZ5jth/pIGZ/hFKs9Hai52jII2S3/iOMiYTxO30B1hhEvNaJX72g8R5+GPUel4cYTUkKlXyt7v6ZY57NL4JccoisbQQEMiJK4lBg083rwK7vw6JC3eqLBUMKjgI=
-X-HE-Tag: 1796057378-572896
-X-HE-Meta: U2FsdGVkX1+jmhicKPGaorgR1ik+A0+6rFwQj6cIWrhmIDu46EOo3BsKUENj0bAP2JlEEMbIhNbx5yY6cksI5fsFR4wdzOtDIZt5u0XMf7KEI/jb746Wa4AZmM1bilOvQAuVYevNb1r0kbTCEmgjX8OxVhHJjE2N9lT3N5TaUfG3zwU8f945a+QV3fUnjtxalHtvRCxXHYZ3vZXebclChVPTi6te343w/F4lsmc0rrwDu8SGJ2pGF58DlbVyNDQt/UJ1TZSi7MKHvwucqZoEMYZaFs8QR6USHO+w+4jQFUyqeHh/6EyX1KeKrhQ2nTlXMoyzkaGuKgqLpaXxVLtYsRynLKOFxTIo
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw1mDe8J1w3C6EE2@LeoBrasDK>
 
-On Mon, 30 Nov 2026 10:12:02 +0800
-Wenwu Hou <hwenwur@gmail.com> wrote:
+On Mon, Nov 30, 2026 at 12:03:25PM +0000, Leonardo Bras wrote:
+> On Fri, Nov 27, 2026 at 01:09:11PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > On Fri, Nov 27, 2026 at 11:58:04AM +0000, Leonardo Bras wrote:
+> > > On Thu, Nov 26, 2026 at 05:28:29PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > > > The S2 user fault path tops up the MMU memcache (used for page table
+> > > > pre-allocation as the point at which page tables are installed may not
+> > > > allocate) except when:
+> > > >
+> > > > * It's a permission fault AND
+> > > > * dirty page logging is disabled AND
+> > > > * pKVM is disabled
+> > > >
+> > > > At which point it is assumed no page table will be allocated.
+> > > >
+> > > > However nested virtualisation adds another edge case - the mapping size of
+> > > > a shadow S2 is clamped to that of the guest's own S2. If the guest
+> > > > hypervisor replaces a block mapping with a table, a permission fault on the
+> > > > shadow block has to be mapped at PAGE_SIZE, which requires a page table to
+> > > > collapse the block into.
+> > >
+> > > Can you please expand on how would that happen?
+> > >
+> > > IIUC when a guest hypervisor replaces a block mapping with a table, it
+> > > calls a tlbi in the range, and L0 will trap and remove the Shadow S2 entry,
+> > > then next access shouldn't be a permission but a translation fault.
+> > >
+> > > What am I missing?
+> >
+> > That's a great point, actually :)
+> >
+> > But nothing really enforces that L1 does that for sure, even a bug could produce
+> > that, and you really want to avoid the host getting in bother in that case.
+> >
+> > (The host kernel has to behave properly no matter what guests do).
+>
+> Oh right, there can be malfunctioning guests :)
+>
+> >
+> > I was able to (get claude to) repro this easily.
+> >
+> > But actually I think there's another case too, even assuming everything's
+> > well-behaved:
+> >
+> > * vCPU B: Writes to a read-only shadow block -> permission fault, exits
+> >   to the host.
+> >
+> > * vCPU A: Concurrently does its break/TLBI/make on the L1 S2, replacing
+> >   the block with writable pages. The TLBI clears the shadow block.
+> >
+> > * vCPU B: Now handles the fault. It's still a permission fault as far as
+> >   the ESR is concerned so we skip the top-up, but the L1 S2 now says
+> >   page rather than block, so we go to map a page and have to allocate
+> >   page table(s) for it.
+> >
+> > This needs the mapping size to have changed (otherwise we just try to relax
+> > permissions, which doesn't allocate) which can happen when splitting,
+> > replacing pages with a THP page, etc.
+> >
+> > In general I think just topping up regardless is the better route, but for
+> > a backport this is the least big change to fix this.
+> >
+>
+> Ok, fair enough.
+>
+> FWIW:
+> Reviewed-by: Leonardo Bras <leo.bras@arm.com>
 
-> On Fri, Nov 27, 2026 at 11:00:37AM -0500, Steven Rostedt wrote:
-> > On Thu, 26 Nov 2026 17:16:42 +0800
-> > Wenwu Hou <hwenwur@gmail.com> wrote:
-> >   
-> > > > 
-> > > > Right, the affinity should only be changed by the kernel if tracing_cpumask is
-> > > > written. Otherwise it doesn't seem to make sense to let the user play with the
-> > > > affinity.    
-> > > 
-> > > I agree. Perhaps v1 is better.  
-> > 
-> > A version of it. It needs to remove and prevent user space from modifying
-> > the tasks affinity.  
-> 
-> v1 already leaves PF_NO_SETAFFINITY set for hwlatd via
-> kthread_bind_mask(), which prevents userspace from changing the task's
-> affinity. Is there anything else you would like removed or changed?
-> 
+Thanks! I plan to send a v2 with unconditional topup as per the discussion with
+Usama, would you be OK with me propagating the tag to that?
 
-Yes, remove the code that Sashiko mentioned is useless with this change.
+>
+> Thanks!
+> Leo
 
--- Steve
+--
+Cheers, Lorenzo
