@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076602;
-	b=HMWIwDW8lgTzWagnrnXlrArJK8JUBjHB4TcTkYbQcIDqQHhL7Z7AD0swFoGOdQaJQHUp
-	 rB0SjX436VPYwo1yoDEPEo+7Y5p5B29jJQ5SQlA1p1gFjTbbqAFfGkcMLc/RqdPCQWI4W
-	 CFra4u2AIIqtrp16qHOPKsHAT+/lReV+y1lC0a85qxIHIx+K4OPa+A2mCX55WQNXsgtBD
-	 C+8tldC+MD9CoUeY3fBRgJ8IwkA1I1Dx975hmIjHgn3eb/MDaeVQ7CrtOS3VA4+iP8GBl
-	 PDxAWR8a/6ngywQv60vgBuKmu6jXGARgr2KxSTXtCK58LsDSMzYKbPz5O97zu6gujSg==
+	t=1796076969;
+	b=spZSBsmYA4/DMTctfm8Y0f2rmYekQ1derz4YQAhB/lhe7Gk2ivoq5D2OdGvKu6BJAfEY
+	 lDKA357EDMsxRr3DdJwQL4j9dklfpvRy9HqEcXXSwWiMrgF9bzK/vhpe8Ju1yZrLTWnHP
+	 BcuV44ZvlkejtFHPxpxKzJZNRDCEDD41IgO7DU3S/EfZmrqNh1pHqf8n1m1zhJNL03Y/q
+	 Zrjzi2mr/Z87CCvtiEZ3UpoNN6rcruMD3XyhEDU8Pgm3w1oWPYb/Gv89sB7r0h5jnEO5+
+	 f+sm3Taf/RejJukps3AI9c1waTzE2VZHnw8fy1WpVGIWN7ELOquty+zcRbVkYhdVBiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076969;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=7PSvx38RqCXgwjGVJ0ul+cT62c9PkR/JNeihk6syo9o=;
-	b=fhUi+Bae0/R7y/166nkni4kyKZf5afJu3f08RsDDc69qnJg0atWX135fQtLi9o9RJj1B
-	 HQfC2y247NN6g8SG8UB6LcnooYqpNHYbv06ytiLQoRDG/TOMqEiuDy7VHGktGCrh8rU9j
-	 L/6ufxu37BZj1z1MQlLuDe4xlat4cFdV+/T81dIJPCL8s0q0Ghrw69sMdPitD2UOfnFYF
-	 mUabkxJsaLW8hPSWg70Iuh0dA6UQTMXVS4kT1y48LhEyHOZ5PxTc49ucUXrjLdjeUqa1M
-	 93K7oOkm2jAeuj6Sijh3Lo9ISmiJUVUmy0gXu5QoOWWV6SMgZoAqW2UxTLmaRbwDOlg==
+	bh=zVkti88LXOvF/K1bvp0asd0Y1FkiPYUub1s78SUkABY=;
+	b=XsmvzJ4z2KtXV3JeRE8qWHq6vbkMfA/2CNZ4hFWo3GJnB1YgKmvdScod3XdT44Ke7Xbb
+	 dew6gLIBji4Xy54aaJQ+r34pkWQGbFqGCfvBw+6Or0bD0/E22kyU7UDgCQNsEHEtsWH8t
+	 EwuA4zcs/pcHNyzs7fWg4zu6ps+kqSHvQfOd3gSeoIuXMjQ3GpPRgnNdIdN3XE0VPpJRG
+	 Lgj9N9r5vRFbGHf8X+ntdTrwT9myjESzc0vKhrNHGX+ta1blSi28SvydHBFZHsRf4oJSs
+	 MoIT1qipecRzvc4Ir8oo2wU/Edux96MiVbnpJOT95+HKPR+Rkym92ZEs3SQXj2daenQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=InSUkn7D;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=asIAHYCS;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86692606A339
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 22:10:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86692606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE586606A327
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 22:16:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE586606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=InSUkn7D
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48dee593f18so10541283f8f.3
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:10:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=asIAHYCS
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1a2761c69fbso18311018c88.0
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:16:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1796076600; x=1796681400; darn=vger.kernel.org;
+        d=asu.edu; s=google; t=1796076968; x=1796681768; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7PSvx38RqCXgwjGVJ0ul+cT62c9PkR/JNeihk6syo9o=;
-        b=InSUkn7DkXQ/k948VdsH+gVlsDmdFSaQtZFqLy1HPY5m4GINb1z9VjBZm4VXjQBRzY
-         g3yJfWuPhv1tCBJ6BxVGZkYzQpWgk+ATybvPQBjoGXQ5NeMe/ozzNah3KW+Yjs1l4uHn
-         xBQnKO9O2Bl+wd56fknEDJ4jcuOh7D5gmFU1hAUmSE2kK7pLIROBNpiZ3yVduFcKTc21
-         3z4DMuY4e5qg1NkoPbUOQiw3q/jnPsnPHbIjFVQaQ0LJpxMZkk0dywYcjPqKGntBmg9Z
-         DguC8vlcr3nfDRTQltRTz4r3oVBOCES2sTKbKh8+WntcVMvWSntZ78Bqn5qkHO6xXXvI
-         +keg==
+        bh=zVkti88LXOvF/K1bvp0asd0Y1FkiPYUub1s78SUkABY=;
+        b=asIAHYCS6HJgwJSr0/cOdzjmr9CZ6TdAnMDl3RaCwN6MJI8pnJ8r9MkoB8/rmcFUEL
+         Pw7zTD8crLLVJTIsSuLJYIRBUkYnIWTz/807nPR0k/pd73x7yoM1BUzgZ4V3NpLnOv+8
+         kvq12t5yOnAWWUMCRvMFDxcsnpzXaHF/25JAJgqQDRbrvRZL9Xr6lvVP8PrSD9qlU6NQ
+         0dOrfyWNACA7PJdQZa2fMSEFGvyq0Fd4J4YSLlWUJtGzq3aktQLHUijyVoD3vy4GX13m
+         PjhrlHzNriSctAHUSHgPwd4svVf8wAWFmQ4y9vyHTKBfNt1kA1JbSXw9AyFG7NJ/1Ghc
+         KKvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796076600; x=1796681400;
+        d=1e100.net; s=20260707; t=1796076968; x=1796681768;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7PSvx38RqCXgwjGVJ0ul+cT62c9PkR/JNeihk6syo9o=;
-        b=BA8cYSzutcd6Wlx3JFpDuyx6k1xy8hSFPAoTQgb89clu0nlqGeGtA/lz6pn8dt0JWK
-         poj8sKrTjPwpsoCE73QlPuyrcRDG1U18dJDKaacW3qGeV6rsWyTWdYENpdglN5HCbJUv
-         5A9PGRr4DYnVHAqV2S3AIHbFbbxteieY687UcFlw78qKcQKwq0hGnLGGpM5ruRvLie+4
-         1GyOJLH0AenlXXgoB2Urp9IhZsZYql/679YebtLuOaE39OLCTBHQfk0cos80nik8icRg
-         YCPi91Ghu/XEf9PIVBZrcUU07WIZvJQk0McW+zT4EFrYfnf9oGU3wgHJ8byYkWYjzIAX
-         5hBA==
-X-Forwarded-Encrypted: i=1; AL+hErF5c9qEP9+oB+F/3rZsTf1sNtxPwgHA15KYTPKXbc3XUEfvTaJXDYPUXiv9DOkswQ30sYkNImg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9qEZkCApoysCWtqclMeqt/NkDaHaDoLXH5bFcE7iWZIoDuF/mw
-	VzURrO1M0MaCCuGlu8yUHbamK0VI2o88GgzRzsDB+NlwOKd6uj3oNFDE
-X-Gm-Gg: AZFdTZcYCqjjJD9GWwjWgtPH0jV1VUYWYm3yO+4TDOvw6LN+dzsYZmPDfMYFA/59PaU
-	GtqXxkSPAJ9a1aA5bMpv4/5T3yj+C3t57EA1pZXwRtMREjdA1VwzQPZnO3YG9mjPjMvoAaqn3n8
-	SAkgWtmXtSUT/iqwh1QRky4+qxiCm+rEqBt7NFFRiJQALX55LGLl2nf7siNVhcsSVlARgDxbeB4
-	NOxsasGaXpM0wzFeMzA125iKJZVEcIhwEmW/oFVoG2y23VJjHNTBTYE9bxno5rhlbYyrkWw46pI
-	SCu6Ow7Kea5IFJWxcxxI0KKsXDr24ZmIT3ApGJXlp2r4UyU26WikLjvH+KeXMOk7pEPOgJayx3l
-	XlZPIM5V3WpWCtf2OrpQffaxH/NIz5coPyQgGUpcfXx4J3R5pU8FZcjqExMTll7b+6YSXy8MJmx
-	Xt3SxjFZLT+XyySMeX6KnIRvaC75XKm16fYDFQscB41alhOcVWRaLNu4oAnHU2s1JNfjjVOg15k
-	5ki8Q8Mt4Oxn5ZAsL+tIE80bG0h5zNT+RWwafSGfoZb+75R+t/1CIT8VTA0k3nJTzuGaD/w4BWX
-	ToFNZB/qUZjyiRdf9+SJGIkqsZX/iKlzNODnqHpGhvEuRwDERTnWDRq/BpxAdhvyuNtPVafhK4l
-	c1bCw9B7E55rmRXVz28mWi2Dvwjt4KXA5B0OrXyzKyw==
-X-Received: by 2002:a05:600d:6512:10b0:4bb:685e:cc41 with SMTP id 5b1f17b1804b1-4bba3e35821mr281095105e9.8.1796076599697;
-        Mon, 30 Nov 2026 14:09:59 -0800 (PST)
-Received: from cffb-mbp-02.schwankner.de (ip-188-192-186-065.vkd88.pools.vodafone-ip.de. [188.192.186.65])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8533579csm817504355e9.2.2026.11.30.14.09.58
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 14:09:59 -0800 (PST)
-From: Alexander Schwankner <mrmoor4@googlemail.com>
-To: Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Kartik Rajput <kkartik@nvidia.com>,
-	linux-tegra@vger.kernel.org,
-	Alexander Schwankner <mrmoor4@googlemail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] soc/tegra: fuse: Read the platform from HIDREV on TF-A based SoCs
-Date: Mon, 30 Nov 2026 23:08:42 +0100
-Message-ID: <20261130220842.95038-1-mrmoor4@googlemail.com>
-X-Mailer: git-send-email 2.54.0
+        bh=zVkti88LXOvF/K1bvp0asd0Y1FkiPYUub1s78SUkABY=;
+        b=JJI+SPA80Jeov6QqZX8kMttQz+644kLiPl74szk7a1iKw0IJ0aGKVxQF24JIFf1wYG
+         3aCZr9RLByifmVgThZo3DjvX/I+/3cNdBIki+MrDJ+bdXsTtS6BH+L8aUhcsWKLWYT8M
+         qnJFpVo0WTN+hQl/izmoxmfLlhqasmmMm64s3YWCzat1ftUwrHHZVqBwV2iE/0JZdkBJ
+         QwAw8vNsv9G3XPYhxOTSdYUTWQ2VGoWYg+PJcvPOkWe2PA1hYmT9AnR+jUv9LsJ7INLa
+         fzXyPH8zyOlbT/c+Fgqs0xPxc1IkleU3oABKZtp9qyanesGo9bBVSXwWtT+SFI+sLJXP
+         hL9w==
+X-Forwarded-Encrypted: i=1; AL+hErHOaiQCfv4RKGXgwSauPhVLTu5/UxwbnnxvYTI67yfhRlbgwCoo5VTCDeKNvq7sJqJjdzs/Wps=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Z/k4XtEfuyaenRHzICw/Z2yzioPMQgER8fxulrR/sj8otylIF
+	Rt5A1wx+Fq4U+xE0ZlH/cAFfljGiBTUR9EsPlzBGOXYEshuiwA99qLh8Nj9OX0moSw==
+X-Gm-Gg: AZFdTZfHMD2cE9ZjvSSwnBCimMBFD7ZpG6a16FOKPLKq8SbhEFDZh/laskJvrRpVWxl
+	YdU3W/6MxKn6NAjG6tzqH4PJ+dahGsjnrzteAdij6k+zD4Il4HZykwBMI3BlicOadw0BJKQ5dxW
+	6EGHfoWGV8O8sP3cS2RNXMIK3SDHoygSGvTo0imaUx5gZak17+IqAVm6ScplGFkGEuz6Mxgq5wJ
+	x+G+lbz4xXEZfvmdkxbCJ1iwJVb191gyKIBZOSQktqPHkYVUH2xNu6QSoF0xeK+tV/6bAc53vhO
+	2fsa5lGzcyeNXnNg8lEdNwHcEuwfthkWlthpyQAXxUwSDJhAPxv7cly6SDLWPh8Oj8UnSGgQ8yk
+	b7ODcF9vvkVqOp4YMxV6mo5TdCrFpYM/dP8gpYfmKL7WhqxAke9fsSDItwkbXJ5L13ZWKcFkNsh
+	SuNw8s2/ahqOlkcd7h4rbzcy+5uwqaFSQ5HJruf4WvGv5eLC19L7+tHJGffivRWpHY6CF3neoz5
+	tKH0kir1ZkF29LoMq53EEFmy6r1Cs1VYyJaBElpBid05haIzp9MHiJ0Ub/djvuOZfxIi8mxbAjl
+	/2dJ18JxJlt42yzYxYCw6Hfk7NZ3HHXtjSbkzJ1oqddZuWWaB9ELNfGiRjmi+ttrQYSB
+X-Received: by 2002:a05:701a:c972:b0:195:c6c2:c6b with SMTP id a92af1059eb24-1b556916d9amr34271623c88.35.1796076967830;
+        Mon, 30 Nov 2026 14:16:07 -0800 (PST)
+Received: from p1.. (209-147-138-4.nat.asu.edu. [209.147.138.4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm118747879eec.5.2026.11.30.14.16.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 14:16:07 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	co+b1976ad70cba359d@bugs.sh,
+	stable@vger.kernel.org,
+	Xiang Mei <xmei5@asu.edu>
+Subject: [PATCH ipsec] xfrm: delete the offloaded state on the xfrm_state_construct() error path
+Date: Mon, 30 Nov 2026 15:16:05 -0700
+Message-ID: <20261130221605.663236-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,92 +107,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 8b8ee2e56f95 ("soc/tegra: Use ARM SMCCC to get chip ID,
-revision, and platform info"), tegra_get_platform() takes the platform
-from bits [15:8] of the SMCCC SoC revision. But the Tegra TF-A firmware
-puts the major revision there: plat_get_soc_revision() returns
-(major << 8) | minor. On Jetson Orin the SoC revision is 0x401, so the
-kernel reads platform 4 ("Asim QT"). /sys/devices/soc0/revision shows
-"Asim QT" instead of "Silicon" and the chip revision, and
-tegra_is_silicon() returns false. With NVIDIA's out-of-tree nvgpu
-driver, the GPU then runs about 7x slower.
+xfrm_state_construct() runs the mode's ->user_init() after
+xfrm_dev_state_add() has handed the driver a raw pointer to the state
+(netdevsim's ipsec->sa[i].xs, mlx5e's sadb entry). When ->user_init()
+fails, the error: label just drops the last reference and the gc worker
+frees the state via xfrm_dev_state_free(), which never calls
+xdo_dev_state_delete. The driver keeps a dangling pointer and the
+hardware SA is never retired. iptfs_user_init() returns -EINVAL for a
+non-zero XFRMA_IPTFS_PKT_SIZE no larger than header_len, so a single
+XFRM_MSG_NEWSA with XFRMA_OFFLOAD_DEV and XFRMA_IPTFS_PKT_SIZE=1 is
+enough; netdevsim's ipsec debugfs file then reads the freed state:
 
-Read the platform from HIDREV again on Tegra210, Tegra186, Tegra194 and
-Tegra234, which use this TF-A firmware. Keep the SMCCC platform for
-Tegra241 and later. Chip ID and revision still come from SMCCC.
+  BUG: KASAN: slab-use-after-free in nsim_dbg_netdev_ops_read (drivers/net/netdevsim/ipsec.c:42)
+  Read of size 2 at addr ffff888010e31b42 by task exploit/146
+  Call Trace:
+   nsim_dbg_netdev_ops_read (drivers/net/netdevsim/ipsec.c:42)
+   full_proxy_read (fs/debugfs/file.c:379)
+   vfs_read (fs/read_write.c:552)
+   ksys_read (fs/read_write.c:696)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:89)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
 
-I found the cause and wrote this patch with the help of an AI coding
-assistant (Claude Code). I reviewed the change and tested it on my
-Jetson Orin boards.
+  Allocated by task 146:
+   ...
+   xfrm_state_alloc (net/xfrm/xfrm_state.c:738)
+   xfrm_add_sa (net/xfrm/xfrm_user.c:933 net/xfrm/xfrm_user.c:1072)
+   xfrm_user_rcv_msg (net/xfrm/xfrm_user.c:3934)
+   netlink_rcv_skb (net/netlink/af_netlink.c:2585)
+   ...
 
-Fixes: 8b8ee2e56f95 ("soc/tegra: Use ARM SMCCC to get chip ID, revision, and platform info")
+  Freed by task 48:
+   ...
+   kmem_cache_free (mm/slub.c:6764)
+   xfrm_state_gc_task (net/xfrm/xfrm_state.c:621 net/xfrm/xfrm_state.c:638)
+   process_one_work (kernel/workqueue.c:3495)
+   ...
+
+Call xfrm_dev_state_delete() before dropping the reference, as the
+xfrm_add_sa() failure path already does. It is a no-op when no offload
+was installed, since xfrm_dev_state_add() clears xso->dev on failure.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Alexander Schwankner <mrmoor4@googlemail.com>
+Fixes: 7ac64f4598b4 ("xfrm: add mode_cbs module functionality")
+Reported-by: co+b1976ad70cba359d@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
 ---
+ net/xfrm/xfrm_user.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Notes:
-    Testing:
-    - Jetson AGX Orin 64 GB devkit with v7.4-rc5 (arm64 defconfig, booted
-      from USB, NVIDIA UEFI r36.5). The SMCCC SoC revision is 0x00000401.
-      Without this patch: /sys/devices/soc0/revision = "Asim QT",
-      platform = 4. With this patch: "Silicon B01", platform = 0.
-    - Jetson Orin NX 16 GB and Jetson AGX Orin 64 GB with Linux 7.3.1 (the
-      NX also with 7.3.0): /sys/devices/soc0/revision shows "Silicon A01"
-      again, and the GPU has the same speed as on 6.18.
-    - v7.4-rc5: drivers/soc/tegra/fuse/ builds without warnings with W=1
-      for arm64 (defconfig) and arm (multi_v7_defconfig).
-    - I could not test Tegra210, Tegra186 and Tegra194. For them I rely on
-      plat_get_soc_revision() in upstream TF-A
-      (plat/nvidia/tegra/common/tegra_platform.c).
-    
-    One question: since 98442683d858 ("soc/tegra: fuse: Support revision
-    B01") in 7.4, my AGX Orin shows "B01" instead of "A01", because its
-    major revision is 4. I am not sure if "B01" is right for Orin. Is this
-    expected?
-
- drivers/soc/tegra/fuse/tegra-apbmisc.c | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/soc/tegra/fuse/tegra-apbmisc.c b/drivers/soc/tegra/fuse/tegra-apbmisc.c
-index 3ad4629335..1aeb67b986 100644
---- a/drivers/soc/tegra/fuse/tegra-apbmisc.c
-+++ b/drivers/soc/tegra/fuse/tegra-apbmisc.c
-@@ -81,12 +81,32 @@ u8 tegra_get_minor_rev(void)
+diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
+index a5fbe38839c4..d680de14ee4a 100644
+--- a/net/xfrm/xfrm_user.c
++++ b/net/xfrm/xfrm_user.c
+@@ -1050,6 +1050,7 @@ static struct xfrm_state *xfrm_state_construct(struct net *net,
  
- }
- 
-+#if IS_ENABLED(CONFIG_HAVE_ARM_SMCCC_DISCOVERY)
-+/*
-+ * The TF-A firmware on these SoCs implements the SMCCC SoC ID call, but it
-+ * reports the major revision in bits [15:8] of the SoC revision rather than
-+ * the platform. Their platform has to be read from HIDREV instead.
-+ */
-+static bool tegra_smccc_has_platform(void)
-+{
-+	switch (tegra_get_chip_id()) {
-+	case TEGRA210:
-+	case TEGRA186:
-+	case TEGRA194:
-+	case TEGRA234:
-+		return false;
-+	}
-+
-+	return true;
-+}
-+#endif
-+
- u8 tegra_get_platform(void)
- {
- #if IS_ENABLED(CONFIG_HAVE_ARM_SMCCC_DISCOVERY)
- 	s32 revision = arm_smccc_get_soc_id_revision();
- 
--	if (revision >= 0)
-+	if (revision >= 0 && tegra_smccc_has_platform())
- 		return TEGRA_SMCCC_PLATFORM(revision);
- #endif
- 	return (tegra_read_chipid() >> 20) & 0xf;
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+ error:
+ 	x->km.state = XFRM_STATE_DEAD;
++	xfrm_dev_state_delete(x);
+ 	xfrm_state_put(x);
+ error_no_put:
+ 	*errp = err;
 -- 
-2.54.0 (Apple Git-157)
+2.43.0
 
