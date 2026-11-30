@@ -1,47 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053823;
-	b=HFMykPiO5d9x6UrZ/VdCDoFecOjV/Jb0nlDaXow41FyCh9EMDMx8yVoZoa5K7DRNhfdK
-	 UCj3WsmB4wUddeA8IzI/3RDoqS882I9tBh/6Hm5FJu9swSiHzieSBK7PNU0LZN3STf85q
-	 d1GwxqwMKN0rzNQohkQkSn+JXqz0+pJvd7VY4otCAY5IdexYq6F99WnaJ96Ns/EBZpJ02
-	 hJlhm0dqBR2mqGzEa/AEpJu9mA2kdMbHLDfULFpLX3qq1ay5IwRp1DH878pFHLq4vTy0m
-	 ciSPWZinihNhwRQBfsf3pKZggYQAZgIzwaLiKTcsdEeYj5LPqCMouCBNp8oMsQ6x/iA==
+	t=1796053924;
+	b=ulK9Wops4+vSq2dXIux/VPsMJZTlOjbVMns5oaNh9jzxxxw4XQuDry+3kh2JeeHtGWBe
+	 KRXRWbN724JGNxuEuRAyXylBM6WyQzLn+pFQXl8kUrC5k5sCpXFF0s52RLeiX2/YEADOc
+	 T/OlN6/2zWhhn1w+vjK8yjloqsUIQr7OptXEOHJnbJ/JDTKODRusXs3rmSBAb58CGP4sW
+	 j3742uGhfrQL3i70fWV9wS8tOCfAFymkMOgIRzFUoaomyijrtapK8ke1XozhfZpZUg0/O
+	 1zlDSaR2u4CyHw46LzxeOS+PB3sqBX8BQV8Z2prK6e7Z8dM3VcJBP/IgDJHDZ+FOXMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053823;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ufBTUYhCAhlsKrdMoPdoQTjSxd+PnV6pYVkT5MqNn3A=;
-	b=qgbLhUUl60BPBZjqJ3DQpSfiStClFCEx/zbjUMTvEAgMowXzfWbG7BehPpDmwUubwcgA
-	 kGa5KSwfDX9zwOOQLkBru8IGhpoEiEfz+9LjzR0GPFDA5cZz3oZg+WoAjyuoqmmVqASXX
-	 Ed3xt0nfaPsc1A5pMQLUBfbqifl+SAcvpbXN3QkK9PtaVlMKJ6yKs+T3CH1zqUwMQom7/
-	 6Md3EN/+qdMmeDuBLIkb5ZwFXdhBkthHtUddb3s7PDamNgtm6ENNnGR2efPySaaENjOF/
-	 CSNS9yEklv/EknOXmv4VkMq6dEF1iCo6ITKjcn5olqldrDCRfg1GZcyisSz4PkaFc9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053924;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=VxhC1RE+0yqSLF6Kc6OZ7SbKicG7eb/fx1jiUarR29w=;
+	b=r5uCHe4ZGKFG7RjniUk2NicW0RJ1SG+b1s7SVPbhinEpaw8lgtZZVJZBv4DBMSc1ay6Z
+	 LLV5IMsrBYT5uuvvGI/68uZy8okG1fW1q7Dv2VCjcv/GiLKxeBmLw+w79kiR7+j/OOh+A
+	 zF+nNZgkN0LT5FYUt9bZgcOV86nF8DnRjVOYcsShx5bROVDX9PHUrr5u6tcpTfwPSSIwk
+	 6dAJkL4Pin9378W8CeoDHs0sUI4+5ZFdewcJ4JpkGn0FIek7Dac9GhV9J1b/qkhO7IafL
+	 Rdrb5QdHSG7lwEj/tdIzeUo5Jc49oakst15nnpp7Sc0UUXFRP/oK/JUVLAhtwJz6Yjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MMl0VHPn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZX74IPSb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA6A6606A31C;
-	Mon, 30 Nov 2026 15:50:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE6DE606A320;
+	Mon, 30 Nov 2026 15:52:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MMl0VHPn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D2411F000C1;
-	Mon, 30 Nov 2026 15:50:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZX74IPSb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D1AA1F00896;
+	Mon, 30 Nov 2026 15:52:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053823;
-	bh=ufBTUYhCAhlsKrdMoPdoQTjSxd+PnV6pYVkT5MqNn3A=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MMl0VHPnvfjEjYAC+qvPHFS+coRY4XjiCeTreFHWqvlsmUdOyhABOTsfB0mmnweFa
-	 fQ22cSME4KD1Aqqi8GcdTUbVFjOxTgLho6Zb533vyrw1Y/5AOmEyo9qcB/eTH3hkmV
-	 ceQR8XJ7sbXfL1WJqkUnMOl+XLS4/QAYiBQY0vqH2lKvY8bx8W5ZCVgo1dytQesMZy
-	 v7pzArdicEfaJF2rPVt3fXoyQIDIFHsBBGx/635rHH+KXpOiWy9Vsn1Qr/Rnric8P5
-	 6vp32tbEmqcKL1QRHCLSeVYX0VLKqBKhrHOtJw+yian5RDrIY4TimCMs1bsYoFyG1H
-	 s7owCEWluDmoQ==
-Message-ID: <25bbacb7-86f3-46d4-a353-b03692102518@kernel.org>
-Date: Mon, 30 Nov 2026 16:50:20 +0100
+	s=k20260515; t=1796053924;
+	bh=VxhC1RE+0yqSLF6Kc6OZ7SbKicG7eb/fx1jiUarR29w=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=ZX74IPSbm7aBXlkfZjxfH5xvAusl2ikTc1OCMwVuQwJK7xxz2AvYyKB2pW73MKKe4
+	 skG5D62UtPPZfMN4yV3vnI2lppsbCQgEw+jQGra0lQmeigrNOe79FruFQWxQxHlUrT
+	 +vFUajTrYV+CJNj8p7MKIMruj7NEJY2vDx/xnOBPkiKUGIKgArs+i5BkYYcKd4DNhE
+	 tS7C8/oF39P/JEsdNeY05si5oBaMzcdVGa/CCJ7WSOXmhW2Lr9UeRrrtQ1s3Jr3zeh
+	 nuyiENQaJR8xFapmV7lbyw+E2ZvKFo/x0lEWuTPQJosbqQ3DIWxzTmJrx4w7HraWwp
+	 881P/FkjSqPWA==
+From: Christian Brauner <brauner@kernel.org>
+Date: Mon, 30 Nov 2026 16:51:37 +0100
+Subject: [PATCH 1/4] xattr: don't route f*xattr() through the *xattrat()
+ helpers
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,66 +53,140 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] media: uvcvideo: Do not read beyond the uvc_status
- urb
-To: Ricardo Ribalda <ribalda@chromium.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Guennadi Liakhovetski <guennadi.liakhovetski@intel.com>
-Cc: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>,
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261002-uvc-status-11-v2-0-a98a135df0eb@chromium.org>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261002-uvc-status-11-v2-0-a98a135df0eb@chromium.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-work-xattr-at_fdcwd-misc-v1-1-ab8a1727f992@kernel.org>
+References: <20261130-work-xattr-at_fdcwd-misc-v1-0-ab8a1727f992@kernel.org>
+In-Reply-To: <20261130-work-xattr-at_fdcwd-misc-v1-0-ab8a1727f992@kernel.org>
+To: linux-fsdevel@vger.kernel.org
+Cc: Andreas Gruenbacher <agruenba@redhat.com>, Jan Kara <jack@suse.cz>, 
+ Alexander Viro <viro@zeniv.linux.org.uk>, 
+ =?utf-8?q?Christian_G=C3=B6ttsche?= <cgzones@googlemail.com>, 
+ linux-kernel@vger.kernel.org, 
+ "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-04696
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3423; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=184H8Nq7EvGEOaoi/oHQ+zWTETM9mOKsaKzF4krhcvE=;
+ b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTzzp4xdeVEPYcCxrU5m0JFF39P2rTqSPiLO2vkGWIfp
+ M04uTnyd0cpC4MYF4OsmCKLQ7tJuNxynorNRpkaMHNYmUCGMHBxCsBEKncyMryZ67gmxkHRhK0x
+ 5GfJ8jpT1SOejzZyyrF8qLx+8s/inV8ZGb5PzHf4ckyvhsv/9c+rPk/iuiZb32lNY3fZ/eXDjAs
+ B+9kB
+X-Developer-Key: i=brauner@kernel.org; a=openpgp;
+ fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-Hi,
+Commit 6140be90ec70 ("fs/xattr: add *at family syscalls") turned the
+f*xattr() system calls into *xattrat() calls with a NULL path and
+AT_EMPTY_PATH. Commit f520bed25d17 ("fs/xattr: Fix handling of AT_FDCWD
+in setxattrat(2) and getxattrat(2)") then made the helpers resolve
+AT_FDCWD with an empty path to the current working directory. So
+fsetxattr(AT_FDCWD, ...) and fgetxattr(AT_FDCWD, ...) now operate on
+the current working directory instead of failing with EBADF.
 
-On 2-Oct-26 13:21, Ricardo Ribalda wrote:
-> When we receive an interrupt status with a control change, verify that
-> the urb has enough data before we read it.
-> 
-> While fixing it we figured out that one of the mappings was using an
-> invalid size. It was working fine because it used a custom map function,
-> but now we rely on that value.
-> 
-> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
+Do what fchmod() and fchown() do and let the f*xattr() system calls
+resolve the file descriptor themselves. They never need a path lookup
+and the *xattrat() helpers are left to the path based system calls.
 
-Thank you for your patch.
+Fixes: f520bed25d17 ("fs/xattr: Fix handling of AT_FDCWD in setxattrat(2) and getxattrat(2)")
+Cc: stable@vger.kernel.org # v6.15+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+---
+ fs/xattr.c | 61 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 56 insertions(+), 5 deletions(-)
 
-I have merged this into:
+diff --git a/fs/xattr.c b/fs/xattr.c
+index 0705801a62cc5..8e7cceeb0d23c 100644
+--- a/fs/xattr.c
++++ b/fs/xattr.c
+@@ -779,8 +779,27 @@ SYSCALL_DEFINE5(lsetxattr, const char __user *, pathname,
+ SYSCALL_DEFINE5(fsetxattr, int, fd, const char __user *, name,
+ 		const void __user *,value, size_t, size, int, flags)
+ {
+-	return path_setxattrat(fd, NULL, AT_EMPTY_PATH, name,
+-			       value, size, flags);
++	struct xattr_name kname;
++	struct kernel_xattr_ctx ctx = {
++		.cvalue	= value,
++		.kvalue	= NULL,
++		.size	= size,
++		.kname	= &kname,
++		.flags	= flags,
++	};
++	int error;
++
++	CLASS(fd, f)(fd);
++	if (fd_empty(f))
++		return -EBADF;
++
++	error = setxattr_copy(name, &ctx);
++	if (error)
++		return error;
++
++	error = file_setxattr(fd_file(f), &ctx);
++	kvfree(ctx.kvalue);
++	return error;
+ }
+ 
+ /*
+@@ -918,7 +937,24 @@ SYSCALL_DEFINE4(lgetxattr, const char __user *, pathname,
+ SYSCALL_DEFINE4(fgetxattr, int, fd, const char __user *, name,
+ 		void __user *, value, size_t, size)
+ {
+-	return path_getxattrat(fd, NULL, AT_EMPTY_PATH, name, value, size);
++	struct xattr_name kname;
++	struct kernel_xattr_ctx ctx = {
++		.value    = value,
++		.size     = size,
++		.kname    = &kname,
++		.flags    = 0,
++	};
++	ssize_t error;
++
++	CLASS(fd, f)(fd);
++	if (fd_empty(f))
++		return -EBADF;
++
++	error = import_xattr_name(&kname, name);
++	if (error)
++		return error;
++
++	return file_getxattr(fd_file(f), &ctx);
+ }
+ 
+ /*
+@@ -1022,7 +1058,11 @@ SYSCALL_DEFINE3(llistxattr, const char __user *, pathname, char __user *, list,
+ 
+ SYSCALL_DEFINE3(flistxattr, int, fd, char __user *, list, size_t, size)
+ {
+-	return path_listxattrat(fd, NULL, AT_EMPTY_PATH, list, size);
++	CLASS(fd, f)(fd);
++	if (fd_empty(f))
++		return -EBADF;
++
++	return file_listxattr(fd_file(f), list, size);
+ }
+ 
+ /*
+@@ -1117,7 +1157,18 @@ SYSCALL_DEFINE2(lremovexattr, const char __user *, pathname,
+ 
+ SYSCALL_DEFINE2(fremovexattr, int, fd, const char __user *, name)
+ {
+-	return path_removexattrat(fd, NULL, AT_EMPTY_PATH, name);
++	struct xattr_name kname;
++	int error;
++
++	CLASS(fd, f)(fd);
++	if (fd_empty(f))
++		return -EBADF;
++
++	error = import_xattr_name(&kname, name);
++	if (error)
++		return error;
++
++	return file_removexattr(fd_file(f), &kname);
+ }
+ 
+ int xattr_list_one(char **buffer, ssize_t *remaining_size, const char *name)
 
-https://gitlab.freedesktop.org/linux-media/users/uvc/-/commits/for-next/
-
-Regards,
-
-Hans
-
-
-
-> ---
-> Changes in v2:
-> - Use wMaxPacketSize for the  urb size (Thanks Laurent).
-> - New patch to set the proper size of V4L2_CID_ZOOM_CONTINUOUS.
-> - Link to v1: https://lore.kernel.org/r/20260813-uvc-status-11-v1-1-2cf43e9590b0@chromium.org
-> 
-> ---
-> Ricardo Ribalda (2):
->       media: uvcvideo: Introduce scattered field for uvc_control_mapping
->       media: uvcvideo: Do not read beyond the uvc_status_control memory
-> 
->  drivers/media/usb/uvc/uvc_ctrl.c   | 18 +++++++++++++-----
->  drivers/media/usb/uvc/uvc_driver.c |  2 +-
->  drivers/media/usb/uvc/uvc_status.c | 18 +++++++++++++-----
->  drivers/media/usb/uvc/uvcvideo.h   | 15 ++++++++++++---
->  4 files changed, 39 insertions(+), 14 deletions(-)
-> ---
-> base-commit: 7fa44c2c123c17c4a3856ffac5e384409267cced
-> change-id: 20260813-uvc-status-11-99b9e27a8ea9
-> 
-> Best regards,
+-- 
+2.53.0
 
