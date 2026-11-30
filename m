@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048052;
-	b=G3HyAdcJaUaTz2qW1TdXbbXdHFupEqQPLdPT1PVFF51ZgAtQqbTarKQvXTSIzvJK5gLu
-	 lZ4FRLoeFIfvA6kWRQwBTdHPYhnffm/cwDD2KVUs6q5Yl2EPmgkF9/dHhJZgC3dGygXFU
-	 JTT7WjuGUitSt/VIdQ7GyGHf6qz4Y1xihlCasFFPPHgc9sn2efGpdn+L4HIEMXUStvzR3
-	 KfkHzcBQDrTGpFBYMQhsSCshSST8ElO39Txh4ZH/4GvqSOVq+HXp4+LodiTnxVdmQbIMM
-	 gREUZU8aaStmTaKwXII/6pASeA9WxVcaa8ErDXnrq3VrEr8AKxMI1wIdRDq8bYCktPQ==
+	t=1796048067;
+	b=bV+ibL/Bi4gmXX22mqDzI6QGmYMmtANOUvN5XC1vp5LKTG+XdhrX+th1ma3lyIFbpED6
+	 UjfTP+109xfP1fzY5WbC2HudufbQuyO9NHkvbiMQg1JnKwp9pzsVhDDP1a+ahyCJJF588
+	 Lnt7L1m4JGIzW8eVMIlUUAcI4zuicLuA8pv/406/kw+aL1aSLlqHCUADiwl8MnmYqfx+C
+	 EyTpV4K0YFNGPQgCqMDT2KAmIZZhB2ZnbrFRYZTBwWQVhamlgYmc9GzDLQVrOSEs7zq0a
+	 tdPy50AFLsx9kCo5Un1QX5DdRTCeQFEPRIHeuXw3UhMooeCvsZYWSfAZmdLLyibF+qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048052;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SFJIIgkxlteKWAa3r2Vmnuxr4Pig6gFk3U6JAy6ckOI=;
-	b=hhgNC14Hv1WDYiuOfy4/SyUvs6VXcOZ0rr3aeLXoDB8ZT443/9xC/OYDpnexJq6+9ZRf
-	 NlZeyjVMHONCyTz3pBmsHV4d6hl54gS/VFpzYD0uG1UbC41ilYiSiz/88jiDJE2xXiF3Q
-	 qufCiZCdtC5R8Jjo8sRfU13BFLIIFtkdsAnS2ZjKeoyxD3sQH11J6cK+Zg851Z8o8qY69
-	 Q/RPdJtBtMGaoAhUQ2Kk4cJ92lojtdnGCRLkQhS4+R8TQtbmQzMMacUzpomte4+x/pyyn
-	 FI6SG38SlvMtwywb/PBJ4gvXLswChGYjDeqfLRD5UsaAf6I89dmla1nzIsnu56+PSvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048067;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=qNdLpmp2nr+qpBhB7SpvttU9c5RNZshIRyDGLNKNu7U=;
+	b=ba1uo23UaslcuXDkkkm/FS5Yvk+oZrXw8S6tnhQaimpp5D+9GXaDILqEMX7BAhIB07qE
+	 PCR5VPEH+PvS44pegGhkN5jG5mxB/SJWPRvx4ED0WUCm0bGlJ4/QaJGaY5KcO/KXNFYns
+	 NNVxgWXFSHWFwZO0nZ2oSvhtZtSnDEIieqNYCpxjZHOUTg8ZjyZ5OljyVkLC+xtuK3GRK
+	 CGgo3dFWlUMo1s9R7enXsj15H6J99iPhh0W51M8aF43vgHLmEwv3tSBZGz1VSW8kTeeIC
+	 0VtnyCrrFOgoQwAPj41NA6VcESudzHPBfZyhazZdFPF1H9HfeCQLFqd4Kjx/mhdu4bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcH6Scc1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC869606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:14:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XcH6Scc1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80DC71F00896;
-	Mon, 30 Nov 2026 14:14:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796048051;
-	bh=SFJIIgkxlteKWAa3r2Vmnuxr4Pig6gFk3U6JAy6ckOI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XcH6Scc1rPwbwl28CKlVkazEboWGgkGBr/ZOFUGxql8jhiBvNWi/BbrV3pYgo2/CW
-	 B5zQdW3EclhMCXPMGG6qaIDKGVNWH+XUeb18/26EJY2adV6HyBdpLg+WojhFEIpgpL
-	 Y9yQ9kZRzYY4fVxP2E8BJsQRCuMh9/jMIM+UpTMMrrzLj63f9kjtDey3fDMJO42P7/
-	 UZvLXLPZP0fln1ZnwfasUE9uA0hY9GNpBHPA/nE0Eb77Ws6+ZtpFcPanO3o2tKhl0+
-	 qnz6wWj+np80EPAr750CPYALNDSlUbr404whN0u6DyM3Zgdyj52yDwd1hfNVM5BLOB
-	 39eNLDu7emXlA==
-Date: Mon, 30 Nov 2026 19:33:41 +0530
-From: Naveen N Rao <naveen@kernel.org>
-To: Nikolay Borisov <nik.borisov@suse.com>
-Cc: x86@kernel.org, Dan Williams <dan.j.williams@intel.com>, 
-	Kees Cook <kees@kernel.org>, Ingo Molnar <mingo@kernel.org>, 
-	Vishal Annapurve <vannapurve@google.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v3] x86/devmem: Drop /dev/mem access for confidential
- guests
-Message-ID: <aw1_6-YAXNDRqNqC@blrnaveerao1>
-References: <20261130120003.136771-1-nik.borisov@suse.com>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99B4A606A31C;
+	Mon, 30 Nov 2026 14:14:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B4A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=qNdLpmp2nr
+	+qpBhB7SpvttU9c5RNZshIRyDGLNKNu7U=; b=401qPmHGC8bh/MORa22wS71XBf
+	izSl7VgHo429BS9nLjqrZ1A1X3wtWy8h90/nI9P51bD66AREMNSyY4SeTuOjEpRB
+	7oiieNjW+UbUK4g8aIYWXXABTGjnJVF/RaZ1TU0o/HkZXe6CjLPAekHRLzAmxx3W
+	e/PrG9JQhDEOWzzJg=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBGawG1hA1rNrFpAg--.52972S2;
+	Mon, 30 Nov 2026 22:14:14 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: Johan Hovold <johan@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH] tty: port: fix hangup of a reopened tty
+Date: Mon, 30 Nov 2026 22:14:13 +0800
+Message-Id: <20261130141413.10581-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,84 +59,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130120003.136771-1-nik.borisov@suse.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkBGawG1hA1rNrFpAg--.52972S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7CrW3uF1rZFyUGryrZw48Crg_yoW8trW5pa
+	98JrW5tFWkJFnrCa13Ja13uFW5C3Z2va4xGrZrA3yUArn8uwn0kr1F9r909r1rCrs2yFyF
+	yr45JFyUCFy3urJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVWxJr0_GcWlnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jr
+	ylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
+	rwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_Xryl42xK82IYc2Ij64vIr41l4I8I3I
+	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
+	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
+	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxU42NtUUUUU
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9rOpAAAsu
 
-On Mon, Nov 30, 2026 at 02:00:02PM +0200, Nikolay Borisov wrote:
-> From: Dan Williams <dan.j.williams@intel.com>
-> 
-> Nikolay reports that accessing BIOS data (first 1MB of the physical
-> address space) via /dev/mem results in a "crash" / terminated VM
-> (unhandled SEPT violation). See report [1] for details.
-> 
-> The cause is ioremap() (via xlate_dev_mem_ptr()) establishes an
-> unencrypted mapping where the kernel had established an encrypted
-> mapping previously. The CPU enforces mapping consistency with a fault
-> upon detecting a mismatch. A similar situation arises with devmem access
-> to "unaccepted" confidential memory. In summary, it is fraught to allow
-> uncoordinated userspace mapping of confidential memory.
-> 
-> While there is an existing mitigation to simulate and redirect access to
-> the BIOS data area with STRICT_DEVMEM=y, it is insufficient.
-> Specifically, STRICT_DEVMEM=y traps read(2) access to the BIOS data
-> area, and returns a zeroed buffer.  However, it turns out the kernel
-> fails to enforce the same via mmap(2), and a direct mapping is
-> established. This is a hole, and unfortunately userspace has learned to
-> exploit it [2].
-> 
-> This means the kernel either needs: a mechanism to ensure consistent
-> plus accepted "encrypted" mappings of this /dev/mem mmap() hole, close
-> the hole by mapping the zero page in the mmap(2) path, block only BIOS
-> data access and let typical STRICT_DEVMEM protect the rest, or disable
-> /dev/mem altogether.
-> 
-> The simplest option for now is to revoke memory access via /dev/mem for confidential guests.
-> Require confidential guest userspace to jettison legacy dependencies on
-> /dev/mem similar to how other legacy mechanisms are jettisoned for
-> confidential operation. Recall that modern methods for BIOS data
-> access are available like /sys/firmware/dmi/tables.
-> 
-> Now, this begs the question what to do with PCI sysfs which allows
-> userspace mappings of confidential MMIO with similar mapping consistency
-> and acceptance expectations? Here, the existing mitigation of
-> IO_STRICT_DEVMEM is likely sufficient. The kernel is expected to use
-> request_mem_region() when toggling the state of MMIO. With
-> IO_STRICT_DEVMEM that enforces kernel-exclusive access until
-> release_mem_region(), i.e. mapping conflicts are prevented. However,
-> this is left out for relevant series when secure MMIO support starts
-> landing.
-> 
-> Cc: x86@kernel.org
-> Cc: Kees Cook <kees@kernel.org>
-> Cc: Ingo Molnar <mingo@kernel.org>
-> Cc: Vishal Annapurve <vannapurve@google.com>
-> Cc: Arnd Bergmann <arnd@arndb.de>
-> Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> Cc: Michael Ellerman <mpe@ellerman.id.au>
-> Cc: Suzuki K Poulose <suzuki.poulose@arm.com>
-> Link: https://sources.debian.org/src/libdebian-installer/0.125/src/system/subarch-x86-linux.c/?hl=113#L93 [2]
-> Reported-by: Nikolay Borisov <nik.borisov@suse.com>
-> Closes: http://lore.kernel.org/20250318113604.297726-1-nik.borisov@suse.com [1]
-> Fixes: 9aa6ea69852c ("x86/tdx: Make pages shared in ioremap()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Dan Williams <dan.j.williams@intel.com>
-> Signed-off-by: Nikolay Borisov <nik.borisov@suse.com>
-> ---
+Drivers rely on tty_port_tty_vhangup() to synchronously hang up their
+port before releasing port resources at deregistration (e.g. on physical
+disconnect).
 
-Also:
-Fixes: 81256a50aa0f ("x86/mm: Make memremap(MEMREMAP_WB) map memory as encrypted by default")
+tty_vhangup() does nothing if the tty has already been hung up.  If the
+tty is reopened while still being referenced by another process, the new
+open may reactivate the port, but TTY_HUPPED is only cleared once the
+open has completed.  A hangup request during that window is therefore
+dropped and the port remains initialised while the driver tears down its
+port data.
 
-... since SEV-SNP guests now terminate on read() of a non-RAM page in 
-the first 1 MB area (e.g., video ROM at 0xc0000).
+A blocking open then ends up calling into the driver (e.g. dtr_rts() or
+carrier_raised()) with the port data already gone.
 
-Other than that, I have tested this patch and it prevents #VC due to 
-mmap()/read() issued on /dev/mem fd.
+Make sure the port is shut down after tty_vhangup() also when the tty has
+already been hung up.
 
-Acked-by: Naveen N Rao (AMD) <naveen@kernel.org>
-Tested-by: Naveen N Rao (AMD) <naveen@kernel.org>
+This was found while analysing a NULL-pointer dereference in
+pl2303_dtr_rts() on disconnect.
 
+Fixes: b48820de8c1a ("tty: port: fix tty_port_tty_vhangup() race")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+ drivers/tty/tty_port.c | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
-Thanks,
-Naveen
+diff --git a/drivers/tty/tty_port.c b/drivers/tty/tty_port.c
+index 4ca4796d1309..756a43e0b323 100644
+--- a/drivers/tty/tty_port.c
++++ b/drivers/tty/tty_port.c
+@@ -438,10 +438,23 @@ void tty_port_tty_vhangup(struct tty_port *port)
+ 	tty = tty_port_tty_get(port);
+ 	mutex_unlock(&port->mutex);
+ 
+-	if (tty) {
+-		tty_vhangup(tty);
+-		tty_kref_put(tty);
+-	}
++	if (!tty)
++		return;
++
++	tty_vhangup(tty);
++
++	/*
++	 * tty_vhangup() does nothing if the tty has already been hung up.
++	 * A concurrent reopen may however have reactivated the port while
++	 * TTY_HUPPED was still set (it is only cleared once the open has
++	 * completed), so make sure the port is shut down here as well.
++	 */
++	tty_lock(tty);
++	if (tty_port_initialized(port))
++		tty_port_hangup(port);
++	tty_unlock(tty);
++
++	tty_kref_put(tty);
+ }
+ EXPORT_SYMBOL_GPL(tty_port_tty_vhangup);
+ 
+-- 
+2.34.1
 
