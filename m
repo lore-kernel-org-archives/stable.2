@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.191
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796066725;
-	b=fROT0lRRqJbuq60Fkd4ZZ+Dq6absuC+NPWoVxd7dbPgvX0uxIEF50xyJo8ofruE64ahT
-	 SA1eUomaBvjgfcI+AcLXQDxAtmsX0RQTt8bmWax+35fJ+V8x9Soz0MUC6xmG7ywpff4fJ
-	 kV3FdfadKWP2cBdldPCL6vOAtluN58Q1/34+f4P9hP/IGfP6iGfyYDQvH+gIYG6wY9WCz
-	 BcSspsKGw79AzPdoH7RXVMevPrLMElCzuT8FTWAnZidW+ROGIRtuxNK1gYsS4plTIGuSS
-	 nhM0A2vdRWZ8jqk7q4aDBhBLVakC1O48WIuzl7up1inphvEWxhWkcStus+BTd24D67A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796066725;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:X-Change-ID:To:Cc:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:Message-Id;
-	bh=bSx/8nlbf6lfyOXaEPC61hG3LAn9yKEbHGuVGU82i2I=;
-	b=zXFfpSSvAwNTTpEIXyZI0UbgI+g0GeRV9ZQ89uoA7TEDKG5oMrxyPE9rlJcImPXm9ETJ
-	 VJtEn3CuWRgtITMama7Oq2SsZQP5982wxUOWtLni5uArDrQ2GVCwVCHPj+PYqib1Nr7UT
-	 GBbww+xPzp7JiCY5tJT+SRStyRDry8DrfU6h4i9RZXmhprZULFG0R5McHxCWX95ZfXuxn
-	 EzjPojpcFwh78an7MGXtf57sJVrtuBaXp+ePnRLetRmXzJxnKVABlK31VuZdspR2UmXki
-	 pQB9DJ9pq6Npo4UlEV9nEi7OaHEvE7n1rMvrxz4XMUCmTBi/e8Qi6eGMPkYEG5NWtjw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cressey.dev;
-	spf=pass smtp.mailfrom=cressey.dev;
-	dkim=pass header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=EN9QrxRt;
-	arc=none smtp.remote-ip=91.218.175.191
-Received: from mta0.migadu.com (out-191.mta0.migadu.com [91.218.175.191])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796067059;
+	b=0yeKTJoYlCzZP6qh3IM0Et/xhTz07Oopagal1T6JMsMZqTPh0efDsloXy9NNjhKRhxc2
+	 a+CIq0icmQUXEmL1uvoYKLBfpn5ix6w3WfMSudtmCnDBKqnMd3V5Uaa//eqxSMG/L7Fg3
+	 5OupRVsjYKMx4YbBk7qVKkgAhd+iu7CY4eNNf+JQFKm5JV8OpxdqFCv6wfsHghdu6L9lX
+	 orHv3sCM32Q5XsQQ8meJ2NmJZQuatFIlZ4kNZ+TVFHt8NpE/KoGNnjBjfWNYtQkl16ToT
+	 jw49whGxAJlq/Sd2HhRKZzegp1cC6P53MVyixAR9BXXSxUrlKP1auMa8zOTIG5h7UbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067059;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QZDYKgSuqbVcwIFMQzgIn5UzWHOPpD3NAbqxiByrwKE=;
+	b=G3OxvRLjt4eTGcTsP3nQjRWJb+b4Gu15E53u4GyGnC6abQ6GJ/JFeitHNiXsgs3rWH7A
+	 a/xkNfOyloH2zARliWopDPzzVSP+obVWdrkIs/CC7cCLZ2bPMsHGWnhdVInWipXi8wm41
+	 gzARpFQk0W6DHK3rcYVUhknC4etmClw4hOJ2KuUrny9dAUssVSi/2iuZpH7OMm/mxpFeG
+	 D6ImYbVsZiLUFboSnwXyJBKAcBcdKe69YAEdycEXdT99pjyil7cyNmNd2e7qXPiCGg+Rj
+	 HViyZxd18qjHxiHsfmRDjMY4BpQbyG6clyRjh1DGaC+SM7zOFh8UINtn/XCfCkeBZCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z9UzSA5/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678B2606A320;
+	Mon, 30 Nov 2026 19:30:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9UzSA5/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796067059;
+	b=Hx2GjuwAOPqGeXTi0RdM5hVtoMLLdnr7eTILuNHMGHCy0Jdwxk5t1aYAR56VFF9+ASur
+	 v72AG7SUqLB9ivKViQ46jRlM+88Rw82s1ywZ4QGjUrzY5qtLcv5GS6IuieDTCL2+LqVNx
+	 FlHF6uNGjNYa17Xr+kPOlC0id6NYtivHOVLMLEnVfDfmiEur25NuDNnz/d2wJKIliNgUY
+	 8QCiaeIBzV3rfVTQvm+XyTieQEoaoZbvZ5czwtLQljQrcjljAUAk3LjINTwOk0EOIoKmq
+	 lzoaDfJqUQ4JnTWbup0tWplTzdflBfx5WlbkmaiWN+O3t6dOsaCHX81VEg4os8lS+Cw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796067059;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QZDYKgSuqbVcwIFMQzgIn5UzWHOPpD3NAbqxiByrwKE=;
+	b=DWTn5boz1eqyCciXbE3Xy42h1iXcmLUbdKozNUVNaTlqtJPlvBq3XDug7d9W7L0maxRn
+	 XvK0pw3l5Jco10gdQ5FHNRcpWEhm/XkSZqeBRDjq1JnVM//zsD40sGsCIjktGOChSG92+
+	 HGBQ3o6MqCDcI/PRCzWS9nc3Ba2QygcGXVqVdXJct7yZDsuND8mTttt59vy1XzZB1C3Ct
+	 YEE5NWsxsLaidbldYMYy4ASYmTZjfy9/MWXZgURLhCxWYJshT6JeDg1uLkT08ULPnq5mN
+	 r1lxruYcXHfxH2GWPAhx4Toj1AKB348ZEd5mhKVphBNIkqoI+fFAZJk/fAE0/LvN7IA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A795F606A31C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 19:25:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A795F606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cressey.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cressey.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=EN9QrxRt
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=TG4ZKn6/uOu0XlxMM9PhS9IuRfAj2MIj/m3FMv4RUek=;
- c=simple/simple; d=cressey.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796066722; v=1; x=1796671522;
- b=EN9QrxRtDs4uqYV03uyXRxwKbh4BcYYTNcs9TLoz6sqHQ9kH8CeLMFLhbIdOw7Rq5CJqRySt
- NxCm9knqmrlpRnfItmiZq17dVVit/JdrSlYpPLN7LzjDkrTej94pNz/lsvRxYFP2q3MrOTzxCTt
- 0nCJuvCptsifWBHg5PiaagMw7mUAIBwVpUxeIPgOrELsQaD6ve6Rk+5aj0n72JBQhbx2wflYoLs
- oNwPdkvU+0LeHfo7fnz4fwQAhFWVdzfHroBEq6S9Sw8tO2V2Nn5MIR4mGPHBQIrIAvcZApHy5gk
- D9DMQ/4gf396qdIgsxp/wVVnQPOiMfckqBwzgx+pGLZHQ==
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 92e8945128196b7a;
-	Mon, 30 Nov 2026 19:25:21 +0000
-X-Mizu-Trace-ID: 92e8945128196b7a
-X-Migadu-Flow: FLOW_OUT
-From: Ben Cressey <ben@cressey.dev>
-Subject: [PATCH] dm-crypt: check the tcw key size before setting the key
-X-Change-ID: 20261112-dm-crypt-tcw-check-40c734a01331
-To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
- Mikulas Patocka <mpatocka@redhat.com>, 
- Benjamin Marzinski <bmarzins@redhat.com>, Milan Broz <gmazyland@gmail.com>, 
- Vashek Matyas <matyas@fi.muni.cz>, Ondrej Mosnacek <omosnacek@gmail.com>
-Cc: Mike Snitzer <snitzer@redhat.com>, dm-devel@lists.linux.dev, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
+	by smtp.kernel.org (Postfix) with ESMTPS id 9F4AE1F00896;
+	Mon, 30 Nov 2026 19:30:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796067059;
+	bh=QZDYKgSuqbVcwIFMQzgIn5UzWHOPpD3NAbqxiByrwKE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Z9UzSA5/JFQOIi+fYvFfDsRyMNGzpdsBTiXhUD3441RCUtv9Ig0diFGQuxJyQRrzU
+	 NYkKeXYHDYVOKSDgYS0ND0lxn9DBHCrlE2C8DspWcjl1EVcLdlm5chtDbqjYqi63kc
+	 KxiBmEEwk+8qOIBczhioaSC36mGPo045upml+aM+kPQ4JOOpYMaPivfG7uprv8CQUS
+	 G64OHixU3sbik9ovn61t/Iniqq43KHkf27laLOCOhowyKOE5uoR/qg3CWOR4F6Q84Y
+	 e4Vd5Je6ZbB1tTzPZTY4jxGtyj2XEdguo7h9dt6z3d4c55RXhSmc/Z2Xed6l0pEAS8
+	 DrKM6ehWzPJ4Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EFDE64E992;
+	Mon, 30 Nov 2026 19:30:57 +0000 (UTC)
+From: =?utf-8?q?Alexandru_Andrie=C8=99_via_B4_Relay?= <devnull+alex.andries.aa.gmail.com@kernel.org>
+Date: Mon, 30 Nov 2026 20:30:28 +0100
+Subject: [PATCH v2] drm/msm/dpu: use single DSC encoder when slice_count is
+ 1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,74 +84,104 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Date: Mon, 30 Nov 2026 11:25:04 -0800
-Message-Id: <20261130-dm-crypt-tcw-check-v1-1-8224a4d22d2b@cressey.dev>
+Message-Id: <20261130-upstream-drm-msm-dpu-dsc-single-slice-v1-v2-1-0df82a030ab8@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/52OUQqDMBBEr1Ly3S2NxKb2q/cofsTNVrcYlaxKi
+ 3j3RnuDwsDwYJiZRQlFJlG3w6IizSzcdwmy40Fh47qagH1ilZ2zi9a6gGmQMZIL4GOAIMmHCbw
+ gCHd1SyAtI8GsIc8torNYXA2qVDdEevJ7n3qUP5apehGOW/+WaFjGPn72L7Pecn/MJmkw1hjn8
+ 6qwxt7r4Lg9YR9Uua7rF6s106DyAAAA
+X-Change-ID: 20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-557cca7c984c
+To: Rob Clark <robin.clark@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+ Marijn Suijten <marijn.suijten@somainline.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ =?utf-8?q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796067057; l=2873;
+ i=alex.andries.aa@gmail.com; s=20261118; h=from:subject:message-id;
+ bh=JiHS4zMCsNN4LZxTBPAtvgLgcOe+TM8aQi5SK6QrawM=;
+ b=MkFGlrgaNQLM0rWjP6Hw+KldoPMubujQdVXk5dNFrzi8N7quVIShdQvUaFXv6gIzc0/kKqBgt
+ tvLyd8AmOHUBKSoSB/9VKia29zzQ2JtAUX32yHwKLs4YWXAdVu4UrJ3
+X-Developer-Key: i=alex.andries.aa@gmail.com; a=ed25519;
+ pk=kNAqgavfB7uUd1mA8o8TszhGxzyqBwY71PGO/oK4v84=
+X-Endpoint-Received: by B4 Relay for alex.andries.aa@gmail.com/20261118
+ with auth_id=1564
+X-Original-From: =?utf-8?q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
+Reply-To: alex.andries.aa@gmail.com
+Content-Transfer-Encoding: 8bit
 
-Loading a table that pairs an authenc() cipher with the tcw IV mode and
-a short key causes an oops. The tcw mode reserves key_extra_size bytes
-of the key, and crypt_subkey_size subtracts them from key_size. For a
-key shorter than key_extra_size, the unsigned subtraction wraps, and
-crypt_copy_authenckey tries to copy about 4 GiB into authenc_key.
-Triggering this requires CAP_SYS_ADMIN.
+From: Alexandru Andrieș <alex.andries.aa@gmail.com>
 
-The key size check in crypt_iv_tcw_ctr comes too late, because it runs
-after crypt_set_key. Move the check into crypt_ctr_ivmode, which runs
-before crypt_set_key.
+dpu_encoder_update_topology() currently selects 2 DSC encoders whenever
+catalog->dsc_count >= 2, even when the panel only uses a single DSC
+slice (dsc->slice_count == 1).
 
-Found by LLM-assisted review.
+A single slice cannot be split across two DSC encoders: merge mode
+halves the per-encoder input width below slice_width and, on DPU 7.0+,
+computes num_active_slice_per_enc = dsc->slice_count / 2 = 0 in
+dpu_hw_dsc_config_1_2(), dividing by zero in
+_dsc_calc_output_buf_max_addr().
 
-Fixes: ef43aa38063a ("dm crypt: add cryptographic data integrity protection (authenticated encryption)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ben Cressey <ben@cressey.dev>
+Require dsc->slice_count >= 2 before selecting 2 DSC encoders on a
+single interface so single-slice panels use 1 DSC encoder.
+
+Fixes: 7e9cc175b159 ("drm/msm/disp/dpu1: Add support for DSC in topology")
+Cc: stable@vger.kernel.org # 6.15+
+Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Signed-off-by: Alexandru Andrieș <alex.andries.aa@gmail.com>
 ---
-The patch applies to 6.18.y and 7.3.y. 6.12.y needs a context fix in
-crypt_iv_tcw_ctr, and older trees were not checked.
+Testing:
+- Tested on a Xiaomi MIX 4 (SM8350, DPU 7.0) with a 1080x2400@120Hz
+  single-DSI single-slice DSC panel; dual-DSI topologies were not
+  hardware-tested.
 
-Moving the check has a side effect. A key that the check refuses no
-longer reaches crypt_set_key, so its hex string in the ioctl buffer is
-wiped only if the caller sets DM_SECURE_DATA_FLAG. Other errors before
-crypt_set_key, such as an invalid IV mode, behave the same way.
-
-Tested under QEMU TCG on x86_64 with KASAN. A table with an authenc()
-cipher and a short tcw key is now refused with "Wrong key size for TCW".
-Tables with a valid tcw key size, with or without an AEAD cipher, still
-load and pass I/O. For arm64, dm-crypt.o was built but not run.
-
-Code and text developed with LLM assistance.
+AI disclosure:
+- Debugged and drafted with assistance from Gemini 4 Carbon
+  (Antigravity), and reviewed and tested on hardware by the submitter.
 ---
- drivers/md/dm-crypt.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Changes in v2:
+- Point Fixes: tag to 7e9cc175b159 ("drm/msm/disp/dpu1: Add support for
+  DSC in topology") instead of b6090ffb30f3, and constrain Cc: stable to
+  6.15+ (where b6090ffb30f3 added 1:1:1 support) (Marijn Suijten).
+- Pick up Dmitry Baryshkov's Reviewed-by tag.
+- Link to v1: https://patch.msgid.link/20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-v1-1-4744ad5b9747@gmail.com
+---
+ drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index a7655bba7ce3..da0f90bb906f 100644
---- a/drivers/md/dm-crypt.c
-+++ b/drivers/md/dm-crypt.c
-@@ -616,11 +616,6 @@ static int crypt_iv_tcw_ctr(struct crypt_config *cc, struct dm_target *ti,
- 		return -EINVAL;
- 	}
- 
--	if (cc->key_size <= (cc->iv_size + TCW_WHITENING_SIZE)) {
--		ti->error = "Wrong key size for TCW";
--		return -EINVAL;
--	}
--
- 	tcw->iv_seed = kzalloc(cc->iv_size, GFP_KERNEL);
- 	tcw->whitening = kzalloc(TCW_WHITENING_SIZE, GFP_KERNEL);
- 	if (!tcw->iv_seed || !tcw->whitening) {
-@@ -2825,6 +2820,10 @@ static int crypt_ctr_ivmode(struct dm_target *ti, const char *ivmode)
- 		cc->iv_gen_ops = &crypt_iv_tcw_ops;
- 		cc->key_parts += 2; /* IV + whitening */
- 		cc->key_extra_size = cc->iv_size + TCW_WHITENING_SIZE;
-+		if (cc->key_size <= cc->key_extra_size) {
-+			ti->error = "Wrong key size for TCW";
-+			return -EINVAL;
-+		}
- 	} else if (strcmp(ivmode, "random") == 0) {
- 		cc->iv_gen_ops = &crypt_iv_random_ops;
- 		/* Need storage space in integrity fields. */
+diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+index 0a6be69a3e83..ffccee6b41f1 100644
+--- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
++++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
+@@ -680,13 +680,14 @@ void dpu_encoder_update_topology(struct drm_encoder *drm_enc,
+ 		/*
+ 		 * Use 2 DSC encoders, 2 layer mixers and 1 or 2 interfaces
+ 		 * when Display Stream Compression (DSC) is enabled,
+-		 * and when enough DSC blocks are available.
++		 * and when enough DSC blocks and slices are available.
+ 		 * This is power-optimal and can drive up to (including) 4k
+ 		 * screens.
+ 		 */
+ 		WARN(topology->num_intf > 2,
+ 		     "DSC topology cannot support more than 2 interfaces\n");
+-		if (topology->num_intf >= 2 || dpu_kms->catalog->dsc_count >= 2)
++		if (topology->num_intf >= 2 ||
++		    (dpu_kms->catalog->dsc_count >= 2 && dsc->slice_count >= 2))
+ 			topology->num_dsc = 2;
+ 		else
+ 			topology->num_dsc = 1;
 
 ---
-base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-change-id: 20261112-dm-crypt-tcw-check-40c734a01331
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+change-id: 20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-557cca7c984c
+
+Best regards,
+--  
+Alexandru Andrieș <alex.andries.aa@gmail.com>
+
 
