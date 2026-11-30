@@ -1,45 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043117;
-	b=vWScLgIOjY79ygnrQpz9BN1lRnkyvA/hO2t2vOq/W4OvKo2qjO+lvYHKuSFPbq0iHzKV
-	 O/9x9b2P52z5RyZ9rjSY94vdexHjyfiNQiv9nvYTiQuSLeau9I3QM18bBW5riwHCxIw8x
-	 73TS1AXfniYzFYMAAjRHD1EgMyEhE1Ebcc0qnTdVpuE3oBHMJDhXxdJHZxfagy+gWjUr0
-	 7EWLUmN0Ks3xrhXtkRA8YG6obhzvgASQp5PpVGW4hNkTsCfJx2fXrCxOtrX9bwpe4V0Ft
-	 h78Ux1traU/UOehjyxJMqfaDdOuR0qfJO1wjJ3FnboPqHmVSKNnRLJ7NJyEiuX8HAfA==
+	t=1796043177;
+	b=ecX27aeF/7X41V1qAFBkXPELkbzsQ2L8LOqZ8eIMPYrXDBEU4xNeUi1pIvA/I2QDxWFg
+	 +45qP6Jx3FTvd6e5oKO/USySipvSMsn5aFfXhmkuSbmdHixzZQrK81Qkdoq6b/dlPO/4X
+	 YmwQs9/7RFMPm24w9VCYU0ut7YJ0ffHy9jTjeJB4rCigWzSqrj1nAkrGbfV16XipeXkeI
+	 NV+d7Eeo7FkbydyO7qPen8mzTUrbr2tIQy5Mh5AI+hrpukJTCeW33g4Tj1jpcBRZGaH6J
+	 T64KuJkVe1OFTVUZBFu0pPqjgIK8YwKcGBRxSLQGPA7BLxpi2/RGM150nnXSpfPeM1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043117;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=OzkCKS0Cqq+TKcDuiRSB6O1CWcf2A4uDrwFibbgQH14=;
-	b=H0snipsBnK4TAUXIH867mten6USQi9udxekTninLoO7vWR23ssOpwnARjkbwxtkwb381
-	 X3GNTCOFB0QIDdpZf9e1g3MvYAhlA1DnvazaVxw9Ca4VWoB+gXURBqm6bA4JKK+KFo3sr
-	 anXpn4JquUpaW1C2nr//CG9blZJji1keut6HKbN1fW2CnojScdhDLJzD8DYya1dlQXxYx
-	 inBQkBv+ZOVnbkwxs0WYxLbVctVQX125suUGxYFHN8kmX23Y6OU+lwZMTBMsAY708838M
-	 qtdxlFW67gNIwljquzIhZ7qdXrS6Nd6PnNy+HIDAyNCejpQoDPx5q/c3PqSfFrnRLFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043177;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DJg1YXG5o83fuW8MScqybaER47pOq/xXZ+y7UEOInEo=;
+	b=HJfTpDf6Hd7eSEnKi+sqZaOvkKMqSwrd6MJ1WBrgtIU8jBGqih91Pm4ED0fO/t2JjiBH
+	 MKqceITmpa4ErsZr9a5H5AFr/yq6L6+rOAVaf8wpHm3Ui/Ig8kHuQY4EDbTRJM7qF0s28
+	 Vc4k7K0x9U9dvf3A++oJdx7FNLph28aZp/XWwJl8i7S+WDA+0XLR0KNmyC7oNCfS5lEb9
+	 c+NbgktlO/HYE6j1oENhg8uLXQVmjCyKYKUgdsmmB+YYVNeDD8lFILQ82hbCx5t1CLXZF
+	 6AHi5G1gAJI0x9/QkkRafyUQNWXKKEQUnyFC4YDP72TS0cPnnWMEp5AKIX/IoZEgvmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1cnBMxE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hscaISPg;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05133606A33E;
-	Mon, 30 Nov 2026 12:51:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B3F2606A332;
+	Mon, 30 Nov 2026 12:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B3F2606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1cnBMxE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D9B91F00936;
-	Mon, 30 Nov 2026 12:51:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796043116;
-	bh=OzkCKS0Cqq+TKcDuiRSB6O1CWcf2A4uDrwFibbgQH14=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=g1cnBMxEkyIt2HS9rnfJKOmVYKxgPyJBf6akLNhZlXtM5+AENxJHIc4XvJsBdac6a
-	 snjlolhT751bK27YS8C2CsD7d6d9ZbTUT8MQNd0hrBPbpt+tkAyUuzLtBznnQjZTnH
-	 ch8aP36iumhgVVGOplCrOXuhNKbUeASOfJMVX9qXJwD+4kSRra32D6F+2q4TLbxJCm
-	 D6KDQJjJgp0uCm1csaji0lh5oagPY6dbBi/xhVc/KvQlRwxVWOTGcnHBq7oGTk1etz
-	 835JjJmFfRobsiLDG/0QPHn/cY2zwAx5z0+Y/WDvSJtVeI/YKvyhYHrC3AAm0TOX7U
-	 c3gj9WeVKRImw==
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hscaISPg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796043177; x=1827579177;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=DJg1YXG5o83fuW8MScqybaER47pOq/xXZ+y7UEOInEo=;
+  b=hscaISPgPz1yAO+uhDKC0ne68QzmNxzp8j/OYbKLKZHzDLRdqTlUOZ+y
+   DePoyDgvz9woY5i27JtIRplwLu73uLWYRMBSga+7kh3atfrIbiiFSYGGq
+   iqeH30tLorxZ/0b+La6/L1YtvLDstIK/69qr6c47QjwW4qpzSsvBLqgo5
+   wa1XUXybuZX8901LmUFWnMJxc3/UBzY4bCy0Q5RxFeskGr54j4BFv6kTc
+   ESFW3B77zZznhDyMhcuAZrSgavKyZqysusKbePIMBN7I0kRIYwfito/WU
+   M1GdngnIIvthCmw1mNEcxG3Mo/W90e84KyjBJYhs7hiesmQgxnmCs0N1q
+   g==;
+X-CSE-ConnectionGUID: iZhXST3ER0qEWWyhKCcD4g==
+X-CSE-MsgGUID: YqoEO48vSfa2z+9o0nYuGg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4778568"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4778568"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:52:57 -0800
+X-CSE-ConnectionGUID: wHqEpLBwTlm2hi479yHFgA==
+X-CSE-MsgGUID: hAQpGS9GTGqoJyceKX6dxw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12957182"
+Received: from os-delivery.igk.intel.com ([10.102.18.218])
+  by orviesa002.jf.intel.com with ESMTP; 30 Nov 2026 04:52:55 -0800
+From: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+To: netdev@vger.kernel.org
+Cc: anthony.l.nguyen@intel.com,
+	kuba@kernel.org,
+	jhs@mojatatu.com,
+	jiri@resnulli.us,
+	edumazet@google.com,
+	Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
+	stable@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH net v3 1/5] net/sched: cls_u32: fix linked hash table refcount leak
+Date: Mon, 30 Nov 2026 13:30:24 +0100
+Message-Id: <20261130123028.516696-2-jedrzej.jagielski@intel.com>
+X-Mailer: git-send-email 2.31.1
+In-Reply-To: <20261130123028.516696-1-jedrzej.jagielski@intel.com>
+References: <20261130123028.516696-1-jedrzej.jagielski@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -49,77 +86,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 2/4] media: iris: Disable the system error work on
- removal
-From: bod@kernel.org
-To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Stefan Schmidt <stefan.schmidt@linaro.org>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Hungyu Lin <dennylin0707@gmail.com>, linux-media@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, stable@vger.kernel.org
-In-Reply-To: <20261119-iris-handle-unbind-v3-2-52d467a13907@oss.qualcomm.com>
-References: <20261119-iris-handle-unbind-v3-0-52d467a13907@oss.qualcomm.com>
- <20261119-iris-handle-unbind-v3-2-52d467a13907@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 12:51:50 +0000
-Message-Id: <179604311084.1329975.2425990508110024419.b4-reply@b4>
-X-Mailer: b4 0.17-dev-cdd92
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1495; i=bod@kernel.org;
- h=from:subject:message-id; bh=P9kE9BDmRQiqiJkrWoKkX34w+zv7+iIIlZ0rcwkn2r4=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDXFnxDtfFnE2SyvWkOXhztLk+M+cOTGgiXk0q
- 4hT14lxIoWJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw1xZwAKCRAicTuzoY3I
- OoCyD/0Zm4jEeyXtnfLCbOBxD6XxXc8XeRV/z3B6sJJ6WDrbK5Jf1wJgLN/P1Ja3fBCvYxtNow5
- 6VAyyoey2k+LoCuOM/qeKPwJ5JBFSYFxQlxPIrXISCpd2C8Vh1LMCVr+gqyrADUF3RsyKmvCAzt
- Qh99WRCEM75iEQ6ClTOMTUhiCWA+g2YxRoJKyOCYQBo6X7KVCO2uY+4d6L6ngx2jwtg9TlstUE6
- o0fa6yypsJIT3imXBGR8zXIBSOkRgONGETlXFiZRx8wPCJv+tYFExtVhedqo8tq7QPP7ryo+PV2
- TLmy0JKVUd8JCUsYCHngLygMuHiqxp2P/tQNcLRQxwdq5/2X1MIt1aHzlx9aICVVdZ+41COzeTZ
- EtYMgjoCWLIzgyPrFNm4Um47B2v5iBbG2J1ZKVdjQhTZUM/FAi8luIfdnJFf5LGld6cpAHjkEZm
- I0ktBrcf4+OfN+5y1YjULdKus0yRJA1vKoXr3gj6kflqHUmeZgrqSFzVV5YTtTKF42Ard+RZijD
- 8uSj8RKl9V8UodPaXKOjYk6mUbmt7IpTNKU2W1qLwswmL7WAcyK8lDQ9Xg8hLFG4FidGkIAfPO/
- eFNA8Q4NxPiGP+EWnupCUNjXz5b/IkeRmGF6kbMtsCq9EFBkzMBZHMp9GYxKENf695JWtr8VfGj
- zYT0wzreuNdLn9g==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-19 17:15 +0530, Vishnu Reddy wrote:
-> iris_remove() calls cancel_delayed_work_sync() to stop the system error
-> work. This cancels a pending work and waits for a running one. It does
-> not stop the work from being queued again afterwards.
-> 
-> A system error interrupt can still arrive after that call. The
-> interrupt handler queues the work again. The work then runs after the
-> removal and uses resources that are already freed.
-> 
-> Use disable_delayed_work_sync() instead. Once it returns no new work
-> can be queued. The work cannot run again during or after the removal.
-> 
-> Fixes: 452480931648 ("media: iris: cancel sys error work on driver removal")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> ---
->  drivers/media/platform/qcom/iris/iris_probe.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
-> index 343e44c6b9c4..6f02bb629867 100644
-> --- a/drivers/media/platform/qcom/iris/iris_probe.c
-> +++ b/drivers/media/platform/qcom/iris/iris_probe.c
-> @@ -251,7 +251,7 @@ static void iris_remove(struct platform_device *pdev)
->  	if (!core)
->  		return;
-> 
+When a new filter is created with TCA_U32_LINK, u32_set_parms() resolves
+the linked hash table and increments its reference count, storing it in
+n->ht_down.
 
-Wouldn't it make sense to devm_free_irq() here before disabling the
-work-queue so the interrupt handler can't run for the rest of this routine
-?
+If u32_replace_hw_knode() subsequently fails, execution jumps to the
+errunbind label which frees the node with kfree(n) but never drops the
+reference on n->ht_down. This leaves the tc_u_hnode refcount permanently
+elevated, preventing it from being freed when the hash table is later
+deleted.
+
+Drop the ht_down reference at errunbind before freeing the node.
+
+This is a forward fix for currently dead code, which will be uncovered
+by the upcoming patch "net/sched: cls_u32: feed u32_replace_hw_knode()
+with correct set of flags".
+
+Fixes: d34e3e181395 ("net: cls_u32: Add support for skip-sw flag to tc u32 classifier.")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260807100356.1083774-1-jedrzej.jagielski%40intel.com
+Signed-off-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
 ---
-bod
+ net/sched/cls_u32.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
+index 91f4e6458785..c544c8e4e876 100644
+--- a/net/sched/cls_u32.c
++++ b/net/sched/cls_u32.c
+@@ -891,7 +891,7 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
+ 		      struct netlink_ext_ack *extack)
+ {
+ 	struct tc_u_common *tp_c = tp->data;
+-	struct tc_u_hnode *ht;
++	struct tc_u_hnode *ht, *ht_down;
+ 	struct tc_u_knode *n;
+ 	struct tc_u32_sel *s;
+ 	struct nlattr *opt = tca[TCA_OPTIONS];
+@@ -1221,6 +1221,9 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
+ 
+ errunbind:
+ 	u32_unbind_filter(tp, n, tb);
++	ht_down = rtnl_dereference(n->ht_down);
++	if (ht_down && refcount_dec_and_test(&ht_down->refcnt))
++		kfree(ht_down);
+ 
+ #ifdef CONFIG_CLS_U32_MARK
+ 	free_percpu(n->pcpu_success);
+-- 
+2.31.1
 
