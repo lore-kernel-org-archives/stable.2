@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796012362;
-	b=MlNdxRTgsRN6BYpvNLY4mWobbGjoLTulND584InXxAYI1lVn1UlT1LSlPbh1qXURV53A
-	 HlBlDUM/1gPLyLVz9wRU6/Qb0fKlgA9AsjRdN5lK/m7QyW9turCsFXGmhWv9pw/8vgJPZ
-	 DTnPsnzxZx0cPHDh1n442Jg3d1zoVvWx1tPWvLsrFYFPBxE/Vym6KIeJT/Rq92YELbG+1
-	 EEsHgvmCNjTPZHF5djvyDDvMsHqCqA9Ik7gzCfzodvxBwe6EV90Bdz3fliLle1ggB2duP
-	 ebndXRFkF+HydN7r/NEKRYclDGaHZZEJWLs67GfhKYEyXewjRT/fSlqC6wzMp0ylZtQ==
+	t=1796012367;
+	b=UVaRQHkZ0ybc7tmoAePaX8mPXJezUlU18DS9Vjf9UR1oe8laIrsQe7r+5sgWyp4ccxJ/
+	 XDTtj+Jqz1aQU9pwFYkTeabK3m4HmBj+BtMRvo85wljlBx1ViArmqduiSCaF6WfU/atjh
+	 FZnRxp7v7JwP27HQyKo5xpO3ticGJ8UleLcjNYG/GrV5Qfju7xTNC8n/ue9EWYOt9pVlQ
+	 j8O4+NsmOM78ZhZtrhXIhD3L19CPuADP6Hiznwrbu4O7dYIQjA1GeFVvaxv2F0oqgf9Sp
+	 x/9w7C5b3Vlx7cVvjCSGLxAvn00KAtEsKwEZ9+QGnnngHTT9/GnAzZgh2IOVxVMt1/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796012362;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796012367;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=sYXttp5IHiAYnW11ypM02EEaWDWeTG7LOMGX4FtIjME=;
-	b=R9t/UF6TKQ58faVrhqJZBe6BNuyxtKqwRcs769v994h2wV0fV+Qi5vuw9Fz/rhNqUtOP
-	 qa2GTF+tmIW7vQriTpMmDuy5RA5asBm8RCARQXOZMq2OmVN+E5qtZMBNtzpL38oOiR4cg
-	 jknowPg2S0gURIYdYK4vXxd/4NsLS8Po86KvD2R67S/3kq9VArCE/7wEAnFD9ebdLqmzo
-	 iZa1CL8SJFVEC6f1wKjffogCEVEdiLh6hrli2KmBm2m/Dr1qECYzVjT1Bl7lbARn1+zOP
-	 d5etsSkEiqb/CeJED1S3HoUPsEIkoXdORfm414rl9CNSeLI2lcGiXvpsrVH17Y4OY3w==
+	bh=5gXVJ2IuHgWmVLzKOMhNc4VulMN5SX3sr5INBYNra40=;
+	b=TPqBn5mavdKxhkUS3gBugEOioOHk+gbdLYT3JPNRlD15BTgvVznAmefo3KynCmq1XufK
+	 CB5RyLQk8RI7sPi7UoJyKiDBIlsLbaDO6JRoSsak9FAq3zODGk1ILVvi4P+W6GePMWHk8
+	 WctrZTnN/UrjjnbUcXitY3Ll6enaoLhlbZWHtvEmpuTTUEcWSPlyMA374ntjnfwDOl4QK
+	 7p2ldf8Qe4/LLOjNRXxMEKOgLbjVrJjw9UdiESfQBrBqYz6kEgmnBphes7V8MadYFWALI
+	 TqPL4S26URZAKYgJEJHIophDJGczLgAgf8riUJjaCwUnNQjoavBJDzonvbNmKi68pew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2cTSS56;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ou/hQBD4";
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC78606A31C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 04:19:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CC78606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E58F606A327
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 04:19:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E58F606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2cTSS56
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cdeaea71717so222016a12.1
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 20:19:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ou/hQBD4
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f0aa5aba4aso8595785ad.0
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 20:19:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796012362; x=1796617162; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796012366; x=1796617166; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sYXttp5IHiAYnW11ypM02EEaWDWeTG7LOMGX4FtIjME=;
-        b=Q2cTSS56q6Iy1EP0CMHGNVtGyWxAZTV1xxt3t44sFQp5iye33m9bEFx9lOZx0I5mHE
-         fNNGzDzQHVHG5rye/Ebgmu1e7/PfZg8GgUI+3cB0dXgeoFQpyEKus+MYT49ZTOnJeSB4
-         RMHkM6xaiRCG+ZytAeC11/j8fJgsySZaAmmtp1OVDKULhisEYtDZf/3xlgi/5pCMFrF1
-         hYyZDiy0Upd4Vju6kteo38Udry0eBhPjArFMuomBSSj4za7ZumUJbuEr7WHrpcJD/YiZ
-         h1Wu+j54GHlMVI2UJ7UsHUAwfWxuK18tBYiRhhqYcfinEyJSI0s9VYfdk1fWp7CIGLcl
-         QXqg==
+        bh=5gXVJ2IuHgWmVLzKOMhNc4VulMN5SX3sr5INBYNra40=;
+        b=Ou/hQBD4hnunsuYFrlEWZ/kf47F6jR7VB1DpOt+mDhjPVBVQUbzGHKafOsu7BcYks2
+         Mt4xuxLfijwiA2mbHN3Q1yvfT6IKxZB7LJoYwn7h8VAFZpYoYKQcLXqRig5m8gVty/o5
+         XpLSmarAwCdl34uvvkqWxY9MG73mzizlXAKQnX5OkeVdFgIHsRIvczlHV1fw8bWZNw7H
+         VwKxg1AxVlk2q42E+Cxk5DDD/8mgdSbZqM/mTx2dt7eisjGP2HkqJMPkcPdRF2TtGXD3
+         WJpwaz9HRiIDOUJQ7hJadxSlVsy6m6sUiYUVM+7SevJll7kHTe/fhkoI9Pe7B0EWtyDg
+         BmZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796012362; x=1796617162;
+        d=1e100.net; s=20260707; t=1796012366; x=1796617166;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sYXttp5IHiAYnW11ypM02EEaWDWeTG7LOMGX4FtIjME=;
-        b=J3s2Kf5gp/3v5hJCgPy3XgL554lnUtvL01eg3e/j5THccb4Ja2G0MMFtoX6Gu/IPFv
-         wBZ7fV5R91qNNrndbh2TN5K+JU3wl48XNBF/wZa/4al40MiKvqaliiYdLsONg5f5K9A7
-         9V/DHTBtVErBP5s2pZxzMHWbTSNdM1bwcJ58sdtMDHmIRFs6xPXeUAIo9omr9eK7OyG7
-         KDW9rRPianfIWBFowWw8bIgv45b7lQalB/yu+5kALdLii9UWObEn8qbyWJqhgTNpK3+o
-         OxxgSEeOiqcjmr1f7tcCdoq7uORAk9fTyP2Fdx675dZDHWzHHFDB94E9UiJs+Bs61Jho
-         7TlQ==
-X-Gm-Message-State: APuU4Z/A029f3YHRfPeSTMfb73TGB3YO6cEpQ/Jnm8mkbSRH2aeR66yH
-	b7Gli69f1lD2FsAYYn3tr9QNKFOTCVrhzSfH7Ni9HcSPBvwE21OatZ9YJtn2ffCQtp2x6A==
-X-Gm-Gg: AZFdTZdGQ6WPx5GrxoEIqdkTscb0j//m2OJsOpFk9OUm/trwyekeoaqQN8Y9Kc5brXc
-	BZ3G3NQDlV2gLdcQKzXYBXf10Y54yXUdMgY9SZe39HGDNDEr3UQIaeqPPR49CMfKPyrlSSMznR2
-	EhcHPVl4qdbPT2k0HI7lz3tWaAh0x/qU6XDzxaJ+hmkFVpQ+UREYFD3sskZJ8v2oCaSTab7lS0c
-	0QuDBRih07J/l30bhGXIe1VOAFeDBIcwZ/A7gHUyrVYG7qjRWbykE+N3M0WDTwx+oLX+QMTQq9G
-	wPhMIPq5CUB4jwr8pnF96hZflrAmrjirUW7EuVZaKOOkTvVoQ0oy//eKVNuuVnQMuxAGkYehu87
-	W+pjXq0P+jnQR/e3nIahhTt1vod/G4yQUnyFIygsv05j2zUcc9IaqvJEyOyn4P3h0g/61j3jQvl
-	T1zoBE40Hdu3L4oOyhFXto6HducvVwfwokDG9akdVwiwnUpNRffHy+GnjWfCsawGHnVTHhcUH3A
-	Y7GFB64FrLxYBui1KXcbaEKeiGNI+KZxwGw5bLUF1BD9GDcBfGKMaxfhljuX/eRFLyBaWvqOnVG
-	ZquYeSzFDyqvlMAgXGCx98N5DE1o+22lMKYpXOy8RJqm4OoABq4=
-X-Received: by 2002:a17:903:298c:b0:2ed:4b23:c41b with SMTP id d9443c01a7336-2f03f151d00mr511560125ad.3.1796012361709;
-        Sun, 29 Nov 2026 20:19:21 -0800 (PST)
+        bh=5gXVJ2IuHgWmVLzKOMhNc4VulMN5SX3sr5INBYNra40=;
+        b=1PzdR7ked7jah3sXQWaq93hBkOWpoWZR6M2n6IKUZTM2QkhK32sI1r6KPmrv8MJrga
+         lLLbafpp6VEHvrZuq/5hmSbiEONOiZtENOgru2QDv9cT722XCog7Kd4Mb9mrPgZK9cIG
+         Ld4QhuYCuQeF38hxGCw6CtlUqiShOA8n7S6mvVbJnGFMCF0eTAT/7xReOtlIUfbkwMWN
+         MVUMmbEuuzRwv2TeW8fVjW41mZSaOpVpqS9meokWDdrNc4LNUi7NJrbHBxiucssHjFmR
+         DNe0WOlowEhEqR4/U/OGw0AtifcVQYVLjSJzeKUX6oICdlDzCSnu/DCOAhow7eBeFdvi
+         0r7w==
+X-Gm-Message-State: APuU4Z+QOlkeEUZ4cBhQtgbWhlAILVBvSES9hzyotbsIkLxVLfUylzLW
+	yp6cEHH8QQjDSjDWfV09uAdQl+H6PiU4jel3oqL/yzGEDC0x5ffvgEv8eS7GCejajNKGsw==
+X-Gm-Gg: AZFdTZekOIFqsLKzMjl+/85QQgCue2dR3OoWxhGHy5Od7kSuOUjBnQbJVH1PB8/PNlS
+	UmIdAM6wgj6AFY3IzwNu9O/uMyzQkEhbf3scTkCm51G2qBVEEZRgau4HSxTgwBM/jko3v3PloJ/
+	OSceTp2PHWCgxq3VN7L+BpN5ND2UqFP0ml9B++k2PeFPIH52joW0eXEj2WKs65kjKNx1gIFJ/g1
+	8kN4HeZPHzwpWwfcStzG8CMff65Qp+5MZqInYUhQx/T5iW0y2UFn93RSFyuLSjC4fjifqUE+PE/
+	3f3KpCP/ZYng7E2pQQA7R9XF0UC4/o2itqrccOnXN56LsC1s52vLC6K0tCB7omXnd0tN2id5sNF
+	vLl75CqTwXcMD154SSpML0zvE20TRSMTJxcQvVVPmGCFwCC7V0rJStNQCQ/pOdjkUOpnovXRXSn
+	GIzuKWSekN00ACzVr/dCAOyHwK+LZ0DDRI4GQ3HKAfI1gybIGok4k47zQPYUakqKTHVwSzzXmE5
+	ZJI364tjGosEBkklB4yBTiblJ9NFA6fYdRTEICD5YjCaIcS/NrMGQSx0MNoedUEyuv5l88hOdCg
+	AuqI9zF22Bmk9hqvBV6BMKrGg3SRgN78x2KGFRHBqeb9aTnpow==
+X-Received: by 2002:a17:903:298c:b0:2d8:f4d4:7044 with SMTP id d9443c01a7336-2f03f21d05amr526191885ad.3.1796012365806;
+        Sun, 29 Nov 2026 20:19:25 -0800 (PST)
 Received: from security.datascience.hku.hk ([175.159.181.20])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f105b76sm159432355ad.50.2026.11.29.20.19.18
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f105b76sm159432355ad.50.2026.11.29.20.19.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 20:19:21 -0800 (PST)
+        Sun, 29 Nov 2026 20:19:24 -0800 (PST)
 From: Yu Junzhe <junzheyu1@gmail.com>
 To: stable@vger.kernel.org
 Cc: Yu Junzhe <junzheyu1@gmail.com>,
@@ -89,9 +89,9 @@ Cc: Yu Junzhe <junzheyu1@gmail.com>,
 	syzbot+d32d77220b92eddd89ad@syzkaller.appspotmail.com,
 	Pauli Virtanen <pav@iki.fi>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Subject: [PATCH 6.12.y v2] Bluetooth: hci_core: lookup hci_conn on RX path on protocol side
-Date: Mon, 30 Nov 2026 04:19:14 +0000
-Message-ID: <20261130041916.132-1-junzheyu1@gmail.com>
+Subject: [PATCH 6.6.y v3] Bluetooth: hci_core: lookup hci_conn on RX path on protocol side
+Date: Mon, 30 Nov 2026 04:19:15 +0000
+Message-ID: <20261130041916.132-2-junzheyu1@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <2026112622-galley-skipping-e8a2@gregkh>
 References: <20261118123533.25-1-junzheyu1@gmail.com> <20261119035758.45-1-junzheyu1@gmail.com> <2026-11-19-1-daily-reply-0012@kernel.org> <20261126075554.106-1-junzheyu1@gmail.com> <2026112622-galley-skipping-e8a2@gregkh>
@@ -146,25 +146,23 @@ Reported-by: syzbot+d32d77220b92eddd89ad@syzkaller.appspotmail.com
 Closes: https://syzkaller.appspot.com/bug?extid=d32d77220b92eddd89ad
 Signed-off-by: Pauli Virtanen <pav@iki.fi>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Cc: stable@vger.kernel.org # 6.12.y
+Cc: stable@vger.kernel.org # 6.6.y
 Signed-off-by: Yu Junzhe <junzheyu1@gmail.com>
 ---
-v2: standalone linux-6.12.y backport. Subject and changelog match
-79a2d4678ba9. This tree has l2cap_conn_hold_unless_zero() and
-iso_conn_hold_unless_zero(). sco_conn has no kref, so the SCO path
-is unchanged.
+v3: standalone linux-6.6.y backport. Subject and changelog match
+79a2d4678ba9. This tree has l2cap_conn_hold_unless_zero() only.
+sco_conn and iso_conn have no kref, so those paths are unchanged.
 
- include/net/bluetooth/hci_core.h | 11 +++++----
- net/bluetooth/hci_core.c         | 49 +++++++++++++---------------------------
- net/bluetooth/iso.c              | 30 ++++++++++++++++++++----
- net/bluetooth/l2cap_core.c       | 23 +++++++++++++++----
- 4 files changed, 66 insertions(+), 47 deletions(-)
+ include/net/bluetooth/hci_core.h |  3 ++-
+ net/bluetooth/hci_core.c         | 25 ++++++++-----------------
+ net/bluetooth/l2cap_core.c       | 23 ++++++++++++++++++-----
+ 3 files changed, 28 insertions(+), 23 deletions(-)
 
 diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index f846865db..22ac4870a 100644
+index 62804d98d..e0deaa54b 100644
 --- a/include/net/bluetooth/hci_core.h
 +++ b/include/net/bluetooth/hci_core.h
-@@ -843,7 +843,8 @@ extern struct mutex hci_cb_list_lock;
+@@ -837,7 +837,8 @@ extern struct mutex hci_cb_list_lock;
  /* ----- HCI interface to upper protocols ----- */
  int l2cap_connect_ind(struct hci_dev *hdev, bdaddr_t *bdaddr);
  int l2cap_disconn_ind(struct hci_conn *hcon);
@@ -174,33 +172,11 @@ index f846865db..22ac4870a 100644
  
  #if IS_ENABLED(CONFIG_BT_BREDR)
  int sco_connect_ind(struct hci_dev *hdev, bdaddr_t *bdaddr, __u8 *flags);
-@@ -862,16 +863,18 @@ static inline void sco_recv_scodata(struct hci_conn *hcon, struct sk_buff *skb)
- 
- #if IS_ENABLED(CONFIG_BT_LE)
- int iso_connect_ind(struct hci_dev *hdev, bdaddr_t *bdaddr, __u8 *flags);
--void iso_recv(struct hci_conn *hcon, struct sk_buff *skb, u16 flags);
-+int iso_recv(struct hci_dev *hdev, u16 handle, struct sk_buff *skb, u16 flags);
- #else
- static inline int iso_connect_ind(struct hci_dev *hdev, bdaddr_t *bdaddr,
- 				  __u8 *flags)
- {
- 	return 0;
- }
--static inline void iso_recv(struct hci_conn *hcon, struct sk_buff *skb,
--			    u16 flags)
-+static inline int iso_recv(struct hci_dev *hdev, u16 handle,
-+			   struct sk_buff *skb, u16 flags)
- {
-+	kfree_skb(skb);
-+	return -ENOENT;
- }
- #endif
- 
 diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 3a713084f..fe2900960 100644
+index 84d9a445e..a54d29bad 100644
 --- a/net/bluetooth/hci_core.c
 +++ b/net/bluetooth/hci_core.c
-@@ -3865,13 +3865,14 @@ static void hci_tx_work(struct work_struct *work)
+@@ -3798,13 +3798,14 @@ static void hci_tx_work(struct work_struct *work)
  static void hci_acldata_packet(struct hci_dev *hdev, struct sk_buff *skb)
  {
  	struct hci_acl_hdr *hdr;
@@ -217,7 +193,7 @@ index 3a713084f..fe2900960 100644
  	}
  
  	handle = __le16_to_cpu(hdr->handle);
-@@ -3883,23 +3884,13 @@ static void hci_acldata_packet(struct hci_dev *hdev, struct sk_buff *skb)
+@@ -3816,23 +3817,13 @@ static void hci_acldata_packet(struct hci_dev *hdev, struct sk_buff *skb)
  
  	hdev->stat.acl_rx++;
  
@@ -246,114 +222,11 @@ index 3a713084f..fe2900960 100644
  }
  
  /* SCO data packet */
-@@ -3940,13 +3931,14 @@ static void hci_scodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
- static void hci_isodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
- {
- 	struct hci_iso_hdr *hdr;
--	struct hci_conn *conn;
- 	__u16 handle, flags;
-+	int err;
- 
- 	hdr = skb_pull_data(skb, sizeof(*hdr));
- 	if (!hdr) {
- 		bt_dev_err(hdev, "ISO packet too small");
--		goto drop;
-+		kfree_skb(skb);
-+		return;
- 	}
- 
- 	handle = __le16_to_cpu(hdr->handle);
-@@ -3956,22 +3948,13 @@ static void hci_isodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
- 	bt_dev_dbg(hdev, "len %d handle 0x%4.4x flags 0x%4.4x", skb->len,
- 		   handle, flags);
- 
--	hci_dev_lock(hdev);
--	conn = hci_conn_hash_lookup_handle(hdev, handle);
--	hci_dev_unlock(hdev);
--
--	if (!conn) {
-+	err = iso_recv(hdev, handle, skb, flags);
-+	if (err == -ENOENT)
- 		bt_dev_err(hdev, "ISO packet for unknown connection handle %d",
- 			   handle);
--		goto drop;
--	}
--
--	/* Send to upper protocol */
--	iso_recv(conn, skb, flags);
--	return;
--
--drop:
--	kfree_skb(skb);
-+	else if (err)
-+		bt_dev_dbg(hdev, "ISO packet recv for handle %d failed: %d",
-+			   handle, err);
- }
- 
- static bool hci_req_is_complete(struct hci_dev *hdev)
-diff --git a/net/bluetooth/iso.c b/net/bluetooth/iso.c
-index 2733cc8b8..4e3584266 100644
---- a/net/bluetooth/iso.c
-+++ b/net/bluetooth/iso.c
-@@ -2424,13 +2424,30 @@ static void iso_disconn_cfm(struct hci_conn *hcon, __u8 reason)
- 	iso_conn_del(hcon, bt_to_errno(reason));
- }
- 
--void iso_recv(struct hci_conn *hcon, struct sk_buff *skb, u16 flags)
-+int iso_recv(struct hci_dev *hdev, u16 handle, struct sk_buff *skb, u16 flags)
- {
--	struct iso_conn *conn = hcon->iso_data;
-+	struct hci_conn *hcon;
-+	struct iso_conn *conn;
- 	__u16 pb, ts, len;
- 
--	if (!conn)
--		goto drop;
-+	hci_dev_lock(hdev);
-+
-+	hcon = hci_conn_hash_lookup_handle(hdev, handle);
-+	if (!hcon) {
-+		hci_dev_unlock(hdev);
-+		kfree_skb(skb);
-+		return -ENOENT;
-+	}
-+
-+	conn = iso_conn_hold_unless_zero(hcon->iso_data);
-+	hcon = NULL;
-+
-+	hci_dev_unlock(hdev);
-+
-+	if (!conn) {
-+		kfree_skb(skb);
-+		return -EINVAL;
-+	}
- 
- 	pb     = hci_iso_flags_pb(flags);
- 	ts     = hci_iso_flags_ts(flags);
-@@ -2480,7 +2497,7 @@ void iso_recv(struct hci_conn *hcon, struct sk_buff *skb, u16 flags)
- 			/* Complete frame received */
- 			hci_skb_pkt_status(skb) = flags & 0x03;
- 			iso_recv_frame(conn, skb);
--			return;
-+			goto done;
- 		}
- 
- 		if (pb == ISO_SINGLE) {
-@@ -2556,6 +2573,9 @@ void iso_recv(struct hci_conn *hcon, struct sk_buff *skb, u16 flags)
- 
- drop:
- 	kfree_skb(skb);
-+done:
-+	iso_conn_put(conn);
-+	return 0;
- }
- 
- static struct hci_cb iso_cb = {
 diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index bab8caf18..e7915e847 100644
+index 94fddc456..5b5a9e763 100644
 --- a/net/bluetooth/l2cap_core.c
 +++ b/net/bluetooth/l2cap_core.c
-@@ -7895,13 +7895,24 @@ struct l2cap_conn *l2cap_conn_hold_unless_zero(struct l2cap_conn *c)
+@@ -7752,13 +7752,24 @@ struct l2cap_conn *l2cap_conn_hold_unless_zero(struct l2cap_conn *c)
  }
  EXPORT_SYMBOL(l2cap_conn_hold_unless_zero);
  
@@ -381,7 +254,7 @@ index bab8caf18..e7915e847 100644
  
  	conn = hcon->l2cap_data;
  
-@@ -7909,12 +7920,13 @@ void l2cap_recv_acldata(struct hci_conn *hcon, struct sk_buff *skb, u16 flags)
+@@ -7766,12 +7777,13 @@ void l2cap_recv_acldata(struct hci_conn *hcon, struct sk_buff *skb, u16 flags)
  		conn = l2cap_conn_add(hcon);
  
  	conn = l2cap_conn_hold_unless_zero(conn);
@@ -397,7 +270,7 @@ index bab8caf18..e7915e847 100644
  	}
  
  	BT_DBG("conn %p len %u flags 0x%x", conn, skb->len, flags);
-@@ -8028,6 +8040,7 @@ void l2cap_recv_acldata(struct hci_conn *hcon, struct sk_buff *skb, u16 flags)
+@@ -7885,6 +7897,7 @@ void l2cap_recv_acldata(struct hci_conn *hcon, struct sk_buff *skb, u16 flags)
  unlock:
  	mutex_unlock(&conn->lock);
  	l2cap_conn_put(conn);
