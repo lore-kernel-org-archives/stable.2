@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053416;
-	b=oQzYninmTZN2+WKV7TV7UD4igtIgqYCUK3UPF0jXFQBoXd6CVoTLyehYoyIQylBH4Tqa
-	 RjTJE9WLzNMw6UY/AXDz+B9aypktsOJ+ZObiA6nFd7t0yw6pvsb02lecRWpzWJbvV06bd
-	 xg5g+r/UyXe/4SNjzUQE0raCP6b+/ZdzvbSyD+SgDkp3yqAgy3CsiMfkzBhz/iy4StnK8
-	 JpMbX2pG4juheV5FPYQXWRO4Y9NYdoprKkKAgr7KoCNEfZRvvWETtaJnAM7ChjvT9PJdt
-	 zixQB5Euf4AdS+ctBcHOilQlRLuY/cNZa5DZz1ktBDcUKKt7ETsozZ3Mnnhcn36ea1w==
+	t=1796053483;
+	b=Es/YhKlyx4nHXTNd1BgyltgjkcmU470Nhi1e3I0TGHgkTVfdvGQkt8wWVxzj7qsWTIEX
+	 8S0Twuofvh3u5jXW15w4Xy3BYs4GOR0BibqDdP880iHJ+ct7zuY69JUo9dFpHV2h7u0dv
+	 wCLJbaLiDsySbhx3BdqUa0LCctbXHycDFb7sFV/z+HbDqMBqj76jOkWfFY1mIHJ88ILkw
+	 D58qecCkZ4AzFF+LYDRkPztag2pMoyvEPirAC3Q5vepwEi8dQBkDlhnmnlirX8u7YkaRs
+	 v+X35IW9Tauj4MoS4cCVqRkH+rX6Tk4vyecUxNWQHHnkI2SB3Rx2IgEVmdm4dYMQZMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053483;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=sbuWVxbgqVFIKfETMSC6F/YkA6tSsQ6tkmQmez4EUkY=;
-	b=k68oLNveEAKuAn6F2DIlNdgChFTTcpGwS5DoaqTBRIYjKng3pvZ01HGMf6iuUImfxGvG
-	 oMiTao2x+6a2rhPTKHntMdJMVrnoj2jaQEp4TOx7zXcT0iYtgf0RgNcstaKpl24t3LfrM
-	 gaTh187HlB8OE4h9gW5YEVuyNVuPBwx3UXdUfkMPal+EZHUNgl+9/knHnQtE7M6wymsxx
-	 EltHdax/cBOVmweMxjsJrKw9ezhnfJ/EXi0Ex2B+z4CVzFeSYgZjx7AFS7UEcLK8D0GtL
-	 vDS1580iJPc73yGx7kuNEsjnOSlrOxb1ocI1K/JgI6ijDuDCvXkbCDJi45vWMma2NgA==
+	bh=kj3d9k50mYhV7kqwNR3pc49J4PXlUekGzUYYQU6Bt2c=;
+	b=0mVEsCdmk6I+k+lf+IVDN1jPvcAi+dhQa/fUrkqsUrKWSGa0kljRXbipgBKVIHTwsFOt
+	 fCKmUq7Y9b931LlEmqrn5QRTUWMfJ15aF40BjMDmrIO8dQ6V28tuW4TNJz4uzgcNLRi/u
+	 /mQChWPSZnuF5X896dzZEGQGZpO24NpwAqi2hu94DAxqB98A9Rpsc3dTMFU24HEnRJcee
+	 fxHyJoxqaYcOTXYH1uSIRMhvB0rm0ZJcL3rE+onZhY1REHuFPIajzC/zuFuYi8ZV+3PKz
+	 DZB7AjwHNfZSVXPXIWaIU80MFKCWoOf9wfGZ8OZtt36GutZTjdJNdOfltzmJQCg35Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7wnPZb8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBUY747E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45265606A31C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 15:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A23606A325;
+	Mon, 30 Nov 2026 15:44:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f7wnPZb8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1BB1F00926;
-	Mon, 30 Nov 2026 15:43:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBUY747E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006001F00896;
+	Mon, 30 Nov 2026 15:44:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053415;
-	bh=sbuWVxbgqVFIKfETMSC6F/YkA6tSsQ6tkmQmez4EUkY=;
+	s=k20260515; t=1796053483;
+	bh=kj3d9k50mYhV7kqwNR3pc49J4PXlUekGzUYYQU6Bt2c=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=f7wnPZb85MY5QOteW70qqa45+mNK+hkgCOmaBkLa004NOuyYUFr5J8PW/KKg2Eh/9
-	 2k2XHW4OIhJx8D4Vgb2l1B/laI6yA6S0u3YMk0Qm06NEOTBtaF0NY77T8PPgazkKEg
-	 +hImZqQIejJA+w5PCQtc878fNLkDpmPPgu4fNPVzssDgqWhKPDgTWZMtjaktlBKtJQ
-	 5xcgSJ1iUJULx7PwDg7HU2XXUt9poB/jLbsNnH2vVk4b0vLDUftZUjuGH6lGViOEVE
-	 I3GdEO3OESSQ6PcbLqxRaoX9bLw/PtH1E4qFrt5u2UXta49IBKx4DDE3CmyPSCK7Cz
-	 3N2erCgFY2mEg==
-Message-ID: <082acaf2-fbb3-4fd3-bb9a-4df6db745701@kernel.org>
-Date: Mon, 30 Nov 2026 16:43:31 +0100
+	b=lBUY747EvASobcjafxCYOEyQWdgu9qD+FHnsZCE4T5UFc+49X9gT6uCazD25pXA5v
+	 TfCZbA2Pp2zbpaotatGKy2UebdpqJ8T2ZX+rhYWnS4fpPwxJoRbnOYaN0jvmrgsihK
+	 wpVUBzXytpfu5Adbln9jpp/nInfz8RRxxYPKV8PfVMHP2VT7txnxcVzIy2l6/WMxua
+	 bdteiUHMmo71SurMncJWt2ExBhw+N8GWSWiT6wLqSQ8JQwXnfVDAPbOod7e4a7qNb5
+	 APBaKR/xekiakvYDVnaf8RFmvSwH4qpi/pAyT6i04MBHhqNZuOTwPzHYHK+Eo5ZAE3
+	 rCDLmXs+XFupw==
+Message-ID: <ef26ed45-5d23-42d6-a23a-dcec6216d68b@kernel.org>
+Date: Mon, 30 Nov 2026 16:44:40 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,72 +52,227 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.12.y 0/6] Backport of "mm: limit pagecache folio
- refcount"
-To: Pedro Falcato <pfalcato@suse.de>, stable@vger.kernel.org
-Cc: linux-mm@kvack.org
-References: <20261130132456.391567-1-pfalcato@suse.de>
- <aw170CVKtyqrh2Rz@pedro-suse.tail5790ac.ts.net>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <aw170CVKtyqrh2Rz@pedro-suse.tail5790ac.ts.net>
+Subject: Re: [PATCH v2 2/2] media: uvcvideo: Do not read beyond the
+ uvc_status_control memory
+To: Ricardo Ribalda <ribalda@chromium.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Guennadi Liakhovetski <guennadi.liakhovetski@intel.com>
+Cc: Mauro Carvalho Chehab <mchehab+samsung@kernel.org>,
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261002-uvc-status-11-v2-0-a98a135df0eb@chromium.org>
+ <20261002-uvc-status-11-v2-2-a98a135df0eb@chromium.org>
+From: Hans de Goede <hansg@kernel.org>
+Content-Language: en-US, nl
+In-Reply-To: <20261002-uvc-status-11-v2-2-a98a135df0eb@chromium.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 14:38, Pedro Falcato wrote:
-> +CC linux-mm
+Hi,
+
+On 2-Oct-26 13:21, Ricardo Ribalda wrote:
+> When we receive an event from the camera we only receive up to
+> wMaxPacketSize bytes. If a v4l2 control is mapped into a UVC control
+> beyond those bytes, right now the code is blindly reading them.
 > 
-> Of course I had to mess up when playing with send-email CC supression :)
-> Please see https://lore.kernel.org/stable/20261130132456.391567-1-pfalcato@suse.de/
-> for the full backports.
+> Add a check in the event handler to ignore controls that are outside the
+> data provided by the camera.
+> 
+> Note that this patch now dynamically allocates the size for the status
+> based on wMaxPacketSize instead of blindly use 16 bytes.
+> 
+> Cc: stable@vger.kernel.org
+> Closes: https://sashiko.dev/#/patchset/F0F008459FFA835D%2B20260813074632.2021311-1-raoxu%40uniontech.com
+> Fixes: e5225c820c05 ("media: uvcvideo: Send a control event when a Control Change interrupt arrives")
+> Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
 
-Thanks for taking care of these, highly appreciated!
+Thanks, patch looks good to me:
 
--- 
-Cheers,
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-David
+Regards,
+
+Hans
+
+
+
+> ---
+>  drivers/media/usb/uvc/uvc_ctrl.c   | 12 +++++++++---
+>  drivers/media/usb/uvc/uvc_driver.c |  2 +-
+>  drivers/media/usb/uvc/uvc_status.c | 18 +++++++++++++-----
+>  drivers/media/usb/uvc/uvcvideo.h   |  9 ++++++---
+>  4 files changed, 29 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/media/usb/uvc/uvc_ctrl.c b/drivers/media/usb/uvc/uvc_ctrl.c
+> index 6224ecf28ec6..e61235e83e80 100644
+> --- a/drivers/media/usb/uvc/uvc_ctrl.c
+> +++ b/drivers/media/usb/uvc/uvc_ctrl.c
+> @@ -2142,7 +2142,8 @@ static int uvc_ctrl_clear_handle(struct uvc_control *ctrl)
+>  }
+>  
+>  void uvc_ctrl_status_event(struct uvc_video_chain *chain,
+> -			   struct uvc_control *ctrl, const u8 *data)
+> +			   struct uvc_control *ctrl, const u8 *data,
+> +			   size_t size)
+>  {
+>  	struct uvc_control_mapping *mapping;
+>  	struct uvc_fh *handle;
+> @@ -2162,6 +2163,9 @@ void uvc_ctrl_status_event(struct uvc_video_chain *chain,
+>  
+>  		if (uvc_ctrl_mapping_is_compound(mapping))
+>  			value = 0;
+> +		else if (DIV_ROUND_UP(mapping->offset + mapping->size, 8) >
+> +			 size)
+> +			continue;
+>  		else
+>  			value = uvc_mapping_get_s32(mapping, UVC_GET_CUR, data);
+>  
+> @@ -2191,7 +2195,7 @@ static void uvc_ctrl_status_event_work(struct work_struct *work)
+>  	struct uvc_ctrl_work *w = &dev->async_ctrl;
+>  	int ret;
+>  
+> -	uvc_ctrl_status_event(w->chain, w->ctrl, w->data);
+> +	uvc_ctrl_status_event(w->chain, w->ctrl, w->data, w->size);
+>  
+>  	/* The barrier is needed to synchronize with uvc_status_stop(). */
+>  	if (smp_load_acquire(&dev->flush_status))
+> @@ -2206,7 +2210,8 @@ static void uvc_ctrl_status_event_work(struct work_struct *work)
+>  }
+>  
+>  bool uvc_ctrl_status_event_async(struct urb *urb, struct uvc_video_chain *chain,
+> -				 struct uvc_control *ctrl, const u8 *data)
+> +				 struct uvc_control *ctrl, const u8 *data,
+> +				 size_t size)
+>  {
+>  	struct uvc_device *dev = chain->dev;
+>  	struct uvc_ctrl_work *w = &dev->async_ctrl;
+> @@ -2218,6 +2223,7 @@ bool uvc_ctrl_status_event_async(struct urb *urb, struct uvc_video_chain *chain,
+>  	w->urb = urb;
+>  	w->chain = chain;
+>  	w->ctrl = ctrl;
+> +	w->size = size;
+>  
+>  	schedule_work(&w->work);
+>  
+> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
+> index 468d46dfb9e7..b57825fadea1 100644
+> --- a/drivers/media/usb/uvc/uvc_driver.c
+> +++ b/drivers/media/usb/uvc/uvc_driver.c
+> @@ -1305,7 +1305,7 @@ static void uvc_gpio_event(struct uvc_device *dev)
+>  
+>  	/* GPIO entities are always on the first chain. */
+>  	chain = list_first_entry(&dev->chains, struct uvc_video_chain, list);
+> -	uvc_ctrl_status_event(chain, unit->controls, &new_val);
+> +	uvc_ctrl_status_event(chain, unit->controls, &new_val, sizeof(new_val));
+>  }
+>  
+>  static int uvc_gpio_get_cur(struct uvc_device *dev, struct uvc_entity *entity,
+> diff --git a/drivers/media/usb/uvc/uvc_status.c b/drivers/media/usb/uvc/uvc_status.c
+> index 97c939206302..a88fa57513fb 100644
+> --- a/drivers/media/usb/uvc/uvc_status.c
+> +++ b/drivers/media/usb/uvc/uvc_status.c
+> @@ -169,6 +169,7 @@ static bool uvc_event_control(struct urb *urb,
+>  	struct uvc_device *dev = urb->context;
+>  	struct uvc_video_chain *chain;
+>  	struct uvc_control *ctrl;
+> +	size_t ctrl_len;
+>  
+>  	if (len < 6 || status->bEvent != 0 ||
+>  	    status->control.bAttribute >= ARRAY_SIZE(attrs)) {
+> @@ -187,8 +188,10 @@ static bool uvc_event_control(struct urb *urb,
+>  
+>  	switch (status->control.bAttribute) {
+>  	case UVC_CTRL_VALUE_CHANGE:
+> +		ctrl_len = len - offsetof(struct uvc_status, control.bValue);
+>  		return uvc_ctrl_status_event_async(urb, chain, ctrl,
+> -						   status->control.bValue);
+> +						   status->control.bValue,
+> +						   ctrl_len);
+>  
+>  	case UVC_CTRL_INFO_CHANGE:
+>  	case UVC_CTRL_FAILURE_CHANGE:
+> @@ -257,13 +260,18 @@ int uvc_status_init(struct uvc_device *dev)
+>  	struct usb_host_endpoint *ep = dev->int_ep;
+>  	unsigned int pipe;
+>  	int interval;
+> +	size_t size;
+>  
+>  	mutex_init(&dev->status_lock);
+>  
+>  	if (ep == NULL)
+>  		return 0;
+>  
+> -	dev->status = kzalloc_obj(*dev->status);
+> +	size = usb_endpoint_maxp(&ep->desc);
+> +	if (!size)
+> +		return -EINVAL;
+> +
+> +	dev->status = kzalloc(size, GFP_KERNEL);
+>  	if (!dev->status)
+>  		return -ENOMEM;
+>  
+> @@ -286,7 +294,7 @@ int uvc_status_init(struct uvc_device *dev)
+>  		interval = fls(interval) - 1;
+>  
+>  	usb_fill_int_urb(dev->int_urb, dev->udev, pipe,
+> -		dev->status, sizeof(*dev->status), uvc_status_complete,
+> +		dev->status, size, uvc_status_complete,
+>  		dev, interval);
+>  
+>  	uvc_input_init(dev);
+> @@ -360,7 +368,7 @@ static void uvc_status_stop(struct uvc_device *dev)
+>  	 * process it synchronously.
+>  	 */
+>  	if (cancel_work_sync(&w->work))
+> -		uvc_ctrl_status_event(w->chain, w->ctrl, w->data);
+> +		uvc_ctrl_status_event(w->chain, w->ctrl, w->data, w->size);
+>  
+>  	/* Kill the urb. */
+>  	usb_kill_urb(dev->int_urb);
+> @@ -372,7 +380,7 @@ static void uvc_status_stop(struct uvc_device *dev)
+>  	 * uvc_status_start() call.
+>  	 */
+>  	if (cancel_work_sync(&w->work))
+> -		uvc_ctrl_status_event(w->chain, w->ctrl, w->data);
+> +		uvc_ctrl_status_event(w->chain, w->ctrl, w->data, w->size);
+>  }
+>  
+>  int uvc_status_resume(struct uvc_device *dev)
+> diff --git a/drivers/media/usb/uvc/uvcvideo.h b/drivers/media/usb/uvc/uvcvideo.h
+> index 69ee3d0c971d..788cee0c409d 100644
+> --- a/drivers/media/usb/uvc/uvcvideo.h
+> +++ b/drivers/media/usb/uvc/uvcvideo.h
+> @@ -567,7 +567,7 @@ struct uvc_status_streaming {
+>  struct uvc_status_control {
+>  	u8	bSelector;
+>  	u8	bAttribute;
+> -	u8	bValue[11];
+> +	u8	bValue[];
+>  } __packed;
+>  
+>  struct uvc_status {
+> @@ -629,6 +629,7 @@ struct uvc_device {
+>  		struct uvc_video_chain *chain;
+>  		struct uvc_control *ctrl;
+>  		const void *data;
+> +		size_t size;
+>  	} async_ctrl;
+>  
+>  	struct uvc_entity *gpio_unit;
+> @@ -771,9 +772,11 @@ int uvc_ctrl_init_device(struct uvc_device *dev);
+>  void uvc_ctrl_cleanup_device(struct uvc_device *dev);
+>  int uvc_ctrl_restore_values(struct uvc_device *dev);
+>  bool uvc_ctrl_status_event_async(struct urb *urb, struct uvc_video_chain *chain,
+> -				 struct uvc_control *ctrl, const u8 *data);
+> +				 struct uvc_control *ctrl, const u8 *data,
+> +				 size_t size);
+>  void uvc_ctrl_status_event(struct uvc_video_chain *chain,
+> -			   struct uvc_control *ctrl, const u8 *data);
+> +			   struct uvc_control *ctrl, const u8 *data,
+> +			   size_t size);
+>  
+>  int uvc_ctrl_begin(struct uvc_video_chain *chain);
+>  int __uvc_ctrl_commit(struct uvc_fh *handle, int rollback,
+> 
+
