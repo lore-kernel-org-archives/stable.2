@@ -1,98 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043717;
-	b=XUT/9i1B8A6xwFovE5KCfSEYTqJTjc397Khe/Ua+XYBXj6pFp/matKtYGxDm/OG5ZhEU
-	 MJkyxG0t68aoR1weCaVnRBaGutk4IC4NpwwLdRjJQjgVrN4S33KIRVJppZ9GTBdFoQzgP
-	 meOqi6VywL8k4eopI99CgxSK8i/aOSAWzCXFNyufvEwlhWeIgDRkhvtbEfiEA39ATjn3I
-	 iwYaLU+0rX2kDe/wIKK6SR0izNczPRpfsc81rZL4Bo7IE2/qq2jsKjYigheMppj/GjQYl
-	 R1Rk3pJfdZGnqqySt8bKnoaw41bVNvEPtSe5agTl+s+T6WvVMFlHMoRzLPxqHWVwVdw==
+	t=1796043718;
+	b=3iCxK++EipH5ueLRdTBuVp0KgPiT4odnjHeFc+w2VGPAwJQGrBvEhmfoNLu4rGpvWlhI
+	 xiXcduK2dKP36uPagSzRlL8+86yauXZEtl72TCxNIqM+dGze9ZZy9iJWFYG/V++O81w0v
+	 rrAhlDGyzrLnzcoFiGhClxm3GujTpkSOAZcjeCBuScuPjwmeLBVTFTmpkaPkPQf40UB3n
+	 Qnnhd0jPf9gUzPHobOJcp0G60syekD5zFKMRT/konyqySflfkk+ydyv4pYFVbpGuTF9oU
+	 +NaSyoO35qUf/MC3f3E1EjL89Yq4v/1ynjMBUfmrb4dRvGhywNwf4n1nhxZXOzAoTyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043717;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam-Flag:
-	 X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=eRYD1/RDrjoGJIpxSak4pB3Zd5FjzW65PGmYFIw+HWc=;
-	b=BQEXtjP269Rf6+/YsjKXYRlLxHPv/kJHTsqbJdasnjpf8HkkLfhwsUiYZkxy6bjxsj+f
-	 5eRTd//dIMegIVHlchEKS7k6nchlF51cy47YbBcHls1FQoK+57vMbb0yTA63Dn424IWOv
-	 blSAEGAgMIPCA0ezQARTMNNgdAAcu5vJT9QnCRr4zN8DPRu49dScMXUz0Th8gIlUc4Tk8
-	 /eK0fGRqKVTQJ23RboaGB+DNA0SztGgCunIvSW9GNhxpsC+FdSwTmv+uFioHuV1SMdmSY
-	 GI4RT6dmmm1NG18nywqtm9tRvf9zfWEmTP6ycWrRowXEW6qntWqaFz/NAFKi+9KJoLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043718;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Pre-Result:X-Rspamd-Queue-Id:
+	 X-Rspamd-Pre-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Level:
+	 X-Spamd-Result:X-Spam-Flag:X-Spam-Score;
+	bh=S0FvRY1aAlUumVHR9aCsM5x47nmEibXh0Gm5Wr1Njx8=;
+	b=d3LaYdf4jF1icMUQmSzjHUN/vzelvAN3JbNefYIsYHG/X8gZ3XFitzi07wAUA10xcDwW
+	 qelhJM1yjLLACTaFa5VzI8879vvcwnwBuFOlUsqUF3xchrYa7ojfVSwN4KWVgzo0qrCnI
+	 z7oTFg1I5i9zCjznZUuu8PF0X85M1doeRrvleqCSi+jX6G2TSH+RAPsiP0WFEfYk4eiLj
+	 XcNiR8SUHiwn6YcLUM4ObV1t1WTmCD0vnodzBcUW6PyszpVp1c/qY4au8qP0SFOSPrhGO
+	 j0GTPI2c5c3wCco1Xpv7XBQFcgvi74Lfg4u8UQEK0K8UCsl5fQAxRhvPK+wIrdkI/bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="UnP/uHTE";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AGiqHCNr;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DegvV77B;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=z5IdvVGV;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADAEA606A31C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:01:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADAEA606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58372606A327
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:01:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58372606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=UnP/uHTE;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AGiqHCNr;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=DegvV77B;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=z5IdvVGV
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id EDCAE220BC;
-	Mon, 30 Nov 2026 13:01:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796043715; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=eRYD1/RDrjoGJIpxSak4pB3Zd5FjzW65PGmYFIw+HWc=;
-	b=UnP/uHTEg7zL0qIXjZcPcvRddmawdVDLeNI7x+CuVK8RN4pLRTwVboY0fVMZ4ZC49nbeSV
-	J6UV3zkE76LvIYmSiXrV/YeIb3fsMmxxUS3+0YtmJ9KnH4uIbSNqMJboUnpm6rSzJS0VtU
-	Yxi63898KmjIDUiPJsHV50Z2zST7fyg=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796043715;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=eRYD1/RDrjoGJIpxSak4pB3Zd5FjzW65PGmYFIw+HWc=;
-	b=AGiqHCNr/FDj+oX4xbG5n1Bn7Gzta5sELGx/jv8PXPyN/ePIhzswm7N7a9hpImPQmDYial
-	7tLo+9NPNIgh46CA==
-Authentication-Results: smtp-out1.suse.de;
+	by smtp-out2.suse.de (Postfix) with ESMTPS id ACD261F786;
+	Mon, 30 Nov 2026 13:01:56 +0000 (UTC)
+Authentication-Results: smtp-out2.suse.de;
 	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796043714; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=eRYD1/RDrjoGJIpxSak4pB3Zd5FjzW65PGmYFIw+HWc=;
-	b=DegvV77B6ePTpS5jodjdvCBH+5p8EtH7cBVN9/lz9GpfQDjYjVy9y314C6mAs/Xn5VKqAn
-	fxZpb1JQMw+PF0LuKaSxaEDasd75j6na0X1hgXB7OF/eNFR0NafLEuAnUFhilsw0T/0YJi
-	VJAgZFVFnVtdscNW9Xdys+qdpXMu3HA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796043714;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
-	bh=eRYD1/RDrjoGJIpxSak4pB3Zd5FjzW65PGmYFIw+HWc=;
-	b=z5IdvVGVfS8OX2U3ekgcoB7AGRcHvz5oleTgbdmWpv6FBEnNaw3/ts+0qIxPwYl7wdnh5k
-	+hYyD+t886GzoGBQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 943F213326;
-	Mon, 30 Nov 2026 13:01:54 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EF43F13505;
+	Mon, 30 Nov 2026 13:01:55 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ztBzGMJzDWu0NgAAD6G6ig
-	(envelope-from <pfalcato@suse.de>); Mon, 30 Nov 2026 13:01:54 +0000
+	id ztBzGMJzDWu0NgAAD6G6ig:T4
+	(envelope-from <pfalcato@suse.de>); Mon, 30 Nov 2026 13:01:55 +0000
 From: Pedro Falcato <pfalcato@suse.de>
 To: stable@vger.kernel.org
-Cc: Pedro Falcato <pfalcato@suse.de>
-Subject: [PATCH 7.3 0/5] Backport of "mm: limit pagecache folio refcount"
-Date: Mon, 30 Nov 2026 13:01:45 +0000
-Message-ID: <20261130130150.389514-1-pfalcato@suse.de>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>
+Subject: [PATCH 7.3 3/5] mm/mmu_gather: flush pending references early before the folio limit
+Date: Mon, 30 Nov 2026 13:01:48 +0000
+Message-ID: <20261130130150.389514-4-pfalcato@suse.de>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261130130150.389514-1-pfalcato@suse.de>
+References: <20261130130150.389514-1-pfalcato@suse.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,64 +73,128 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
+X-Rspamd-Pre-Result: action=no action;
+	module=replies;
+	Message is reply to one we originated
+X-Rspamd-Queue-Id: ACD261F786
+X-Rspamd-Pre-Result: action=no action;
+	module=replies;
+	Message is reply to one we originated
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
 X-Spam-Level: 
-X-Spamd-Result: default: False [-11.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-0.995];
-	MIME_GOOD(-0.10)[text/plain];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCPT_COUNT_TWO(0.00)[2];
-	RCVD_COUNT_TWO(0.00)[2];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_DN_SOME(0.00)[];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Score: -11.80
+X-Spamd-Result: default: False [-4.00 / 50.00];
+	REPLY(-4.00)[]
+X-Spam-Flag: NO
+X-Spam-Score: -4.00
 
-Hi,
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-here's the backport of the "mm: limit pagecache folio refcount" (or part of
-it) to v7.3. This was completely trivial, all patches Just Apply.
-Note that these backports, as well as the following ones for 6.18/6.12, do
-not include the net fixes, which haven't hit mainline yet.
+When a task zaps mappings (e.g., MADV_DONTNEED), it can drop the PT lock
+and defer dropping the folio references. In the meantime, page faults
+can refault pagecache folios, creating more references for the same
+folios. These deferred references can build up over multiple VMAs.
 
-Anyway, please consider for stable.
+Let's just request a flush after enqueueing folios whose refcount reached
+a certain threshold. Start flushing well before new references are refused,
+regardless of the caller's privileges.
 
-To: stable@vger.kernel.org
+When returning "true" from __tlb_remove_folio_pages_size(), PTE zapping
+will flush the TLB before dropping the PT lock, but drop the references
+afterwards. Refaults can still race with that, but flushing early reduces
+the risk of letting others hit the limit.
 
-David Hildenbrand (Arm) (5):
-  mm: limit pagecache folio refcount when mapping pages
-  mm: limit pagecache folio refcount when splicing into pipes
-  mm/mmu_gather: flush pending references early before the folio limit
-  iommufd: fix cleanup when adding memfd folio pins fails
-  mm/gup: limit pagecache folio refcount when grabbing references
+This is a temporary measure until we have something better.
 
- drivers/iommu/iommufd/pages.c | 15 ++++--
- fs/fuse/dev.c                 |  4 +-
- include/asm-generic/tlb.h     |  4 +-
- include/linux/mm.h            | 89 +++++++++++++++++++++++++++++------
- mm/filemap.c                  | 28 +++++++----
- mm/folio.c                    | 26 ++++++++++
- mm/gup.c                      | 32 ++++++++-----
- mm/huge_memory.c              | 32 ++++++++++++-
- mm/internal.h                 |  4 +-
- mm/memory.c                   | 41 +++++++++++++---
- mm/migrate.c                  | 11 +++++
- mm/mmu_gather.c               | 10 ++--
- mm/shmem.c                    |  7 ++-
- mm/userfaultfd.c              |  4 ++
- 14 files changed, 249 insertions(+), 58 deletions(-)
+Reported-by: Chris Mason <mason@kernel.org>
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-3-ad3deef0bd23@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+(cherry picked from commit 317bd7d28b248fd4d4e14614d7c30b17a36ef4d7)
+Signed-off-by: Pedro Falcato <pfalcato@suse.de>
+---
+ include/asm-generic/tlb.h |  4 ++--
+ include/linux/mm.h        |  1 +
+ mm/memory.c               |  4 ++--
+ mm/mmu_gather.c           | 10 ++++++----
+ 4 files changed, 11 insertions(+), 8 deletions(-)
 
+diff --git a/include/asm-generic/tlb.h b/include/asm-generic/tlb.h
+index 32ffffd9d7b9..8ca4c5a08435 100644
+--- a/include/asm-generic/tlb.h
++++ b/include/asm-generic/tlb.h
+@@ -78,8 +78,8 @@
+  *  - __tlb_remove_folio_pages_size()
+  *
+  *    __tlb_remove_folio_pages_size() is the basic primitive that queues pages
+- *    for freeing. It will return a boolean indicating if the queue is (now)
+- *    full and a call to tlb_flush_mmu() is required.
++ *    for freeing. It returns true when a call to tlb_flush_mmu() is required,
++ *    either because the queue is full or a folio is near its refcount limit.
+  *
+  *    tlb_remove_page() and tlb_remove_page_size() imply the call to
+  *    tlb_flush_mmu() when required and has no return value.
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index 209a92c6d832..17dd50731fff 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -2111,6 +2111,7 @@ vm_fault_t finish_fault(struct vm_fault *vmf);
+ /* Leave separate reserves for administrators and concurrent reference gains. */
+ #define FOLIO_REF_COUNT_LIMIT		(INT_MAX - (1U << 26))
+ #define FOLIO_REF_COUNT_ADMIN_LIMIT	(INT_MAX - (1U << 25))
++#define FOLIO_REF_COUNT_FLUSH_LIMIT	(INT_MAX - (1U << 27))
+ 
+ bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
+ 		unsigned int ref_count);
+diff --git a/mm/memory.c b/mm/memory.c
+index 8f1ed4cadd0f..cbe80b73eba0 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -2113,8 +2113,8 @@ static unsigned long zap_pte_range(struct mmu_gather *tlb,
+ 	pte_unmap_unlock(start_pte, ptl);
+ 
+ 	/*
+-	 * If we forced a TLB flush (either due to running out of
+-	 * batch buffers or because we needed to flush dirty TLB
++	 * If we forced a TLB flush (either to release batched
++	 * references or because we needed to flush dirty TLB
+ 	 * entries before releasing the ptl), free the batched
+ 	 * memory too. Come back again if we didn't do everything.
+ 	 */
+diff --git a/mm/mmu_gather.c b/mm/mmu_gather.c
+index 3985d856de7f..edc1a03c365c 100644
+--- a/mm/mmu_gather.c
++++ b/mm/mmu_gather.c
+@@ -179,10 +179,7 @@ static bool __tlb_remove_folio_pages_size(struct mmu_gather *tlb,
+ #endif
+ 
+ 	batch = tlb->active;
+-	/*
+-	 * Add the page and check if we are full. If so
+-	 * force a flush.
+-	 */
++	/* Add the pages before deciding whether we need to flush. */
+ 	if (likely(nr_pages == 1)) {
+ 		batch->encoded_pages[batch->nr++] = encode_page(page, flags);
+ 	} else {
+@@ -190,6 +187,11 @@ static bool __tlb_remove_folio_pages_size(struct mmu_gather *tlb,
+ 		batch->encoded_pages[batch->nr++] = encode_page(page, flags);
+ 		batch->encoded_pages[batch->nr++] = encode_nr_pages(nr_pages);
+ 	}
++	/* Flush pending references well before new references are refused. */
++	if (unlikely((unsigned int)folio_ref_count(page_folio(page)) >=
++		     FOLIO_REF_COUNT_FLUSH_LIMIT))
++		return true;
++
+ 	/*
+ 	 * Make sure that we can always add another "page" + "nr_pages",
+ 	 * requiring two entries instead of only a single one.
 -- 
 2.56.0
 
