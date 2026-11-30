@@ -1,47 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001010;
-	b=HtJYx8/TtYWy+oj+C0Hs77mKEDSL/ORK+pRCGF6rPILDFuqOJuFoq/lJ/Ezhh6JxLKpY
-	 hdfGFBp8lpSZDppmq49sXE7Na9BL3ofRrYCfX0fc3bKN5yJgiRlB4QIhDRNfiWGm3+Zqr
-	 lXqLn2/c67esJPpAh/dng7x2fIK4IID11wLAZ4OUa+NB654PYdoypzjEBwAFiCijXk7di
-	 8jk3IeCWq+UTEx78vAnQwKjcI5ZZqt90z/0Xd7itNmJj0tCtKCTpce2HqBccNJr2/jiKr
-	 8LMuwVB5OVxQSn2qAhPG1RE0cM8UBMeQt3diwYTFEKxBGBXFf2grrZMWCctZVQoUrTQ==
+	t=1796001399;
+	b=RhlOV7YX2E62POhJmJCEDA7mxaF2UGJCQ1Q1V0w9rMkqOc57oe6td6UMeNITlYbE228X
+	 6kSXriSP8m815dnK2A/SabYwFf/hxwCufpjdmSJZpDi7dC3Hc4qEvwjCp1qeVtCt1UfnX
+	 HJWFfPizOiHS44/yycAK8p4Srrrpa+UzUELtdLIV+by2KfgCXD1GOFe2VHe45Bi0NZVRg
+	 oT3lr8wRphAt1+pJ8bVdL9J7yTbzBbss/g4oId3ZBXglfpnw8oEBeZu0tB4q8uv2nUB72
+	 w32v9GFK5buBLOe4OuCyJSSCP2axK48znlI6C7aiUSsd1513PLS/l7exInzn8Jx/g4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001010;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=7tLgjNTW6TIdQGCui4RMuFRv3Ud8OmRz/izeX77eo4E=;
-	b=hJky1JRJi08V0JfxgDOqXi0pRuhcw0w8ZfiKjPxuXPg2Bn056xErHCKj5wKqGyeIFAa3
-	 ylD9PUwCwnde6/tjQeOH+qtj3V3UicMI7XPcfFRPeHpd51f+lYde4Wfg62KdhqB+tzPpb
-	 7l8ytZFc9KcSd9kMuDcgD2zn692CNiN+8Jrww3CWvQB1E845ZsN0qgg07usGqwEdXoMm5
-	 9mj/jPpHTggncMcxdIJyzcV6x6DoBB1gJL71OUI59py+r6aoT81w1gfRJq102h+UX8Fo9
-	 /zLj9rvV67LNhKN4CvbK+tyBoGcMe7QeXptBylUDb9VTmVZJYeiHH9RwSbMWowb+uZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001399;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zpMG3sw0wJNAVD4d6jL9dHKHZAw9BFTV6kg5p7NUItI=;
+	b=At4QRItHZvy3ZO7LfL9t3vTfnWUFEvT97REm+kgNELEcdTXf0HMc17yDZwpIGel/b+HM
+	 sEqFSKKAngYRA2eOzTCxgbGOt8VJuu8FQXEz1d9ox4usqEM318C6KgLiGfRsA6NA1sEhF
+	 dlixpxXOidquBAytYjDmDK6URp+swycVbHrvsFec1E5gJSP7JGsuyXf2kycz1LVCMOKqv
+	 K5Tbtr8UpuwLSjgbIAYdncAL2jLJ6obfnbH4bcO1ZLCpHg74rDb/exxV0yhcFBrxoQ0T8
+	 tINck0DASK4zLvUL1FTpWRSEnyb4TIWvjxnrQ2JGexrGemLAfKexyeUl45OSb00Ka2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lI1NOrp0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=LhUje1fQ;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE92606A325;
-	Mon, 30 Nov 2026 01:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90918606A32C;
+	Mon, 30 Nov 2026 01:16:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90918606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lI1NOrp0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163561F000C1;
-	Mon, 30 Nov 2026 01:10:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796001009;
-	bh=7tLgjNTW6TIdQGCui4RMuFRv3Ud8OmRz/izeX77eo4E=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=lI1NOrp0TCrsVgFWA+ocdYivG6HyHbTJgEq6fK/hRQoOP/6HAvkR9DR60zWsWO2FT
-	 dtS8OGiluZ/fcgsFwXrXajD0LGOBAPI/2dVdiQyG2Y+fyibcVLjNONP8WtqKK+gNgm
-	 UI8hLNYFZ2HECxDeXm8CgPOZAIICNfWSczbEkdsNvWM5WQTN+cX3XGkjwMEKwrF+ut
-	 vChP9Y8dNUOteVY69EeG34/04sMryrNavwUsNBpLWPflJVnfzni1s1J3GksDwV0HPb
-	 ibSHJ0/MNMrJ3DBE1UoRKgZJL3FF2xhoI7wbiIr0TE/RYsefl4OH0DuVgAkQjNNvaF
-	 Urwu/bNEaJrBQ==
-Message-ID: <21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
-Date: Mon, 30 Nov 2026 01:10:03 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=LhUje1fQ
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jd5hQ0kY3z1XM5kD;
+	Mon, 30 Nov 2026 01:16:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:mime-version:x-mailer:message-id:date
+	:date:subject:subject:from:from:received:received; s=mr01; t=
+	1796001394; x=1798593395; bh=zpMG3sw0wJNAVD4d6jL9dHKHZAw9BFTV6kg
+	5p7NUItI=; b=LhUje1fQN3hXYf+5RkJmh4A7JxWe11QyjaBCoJYLwqZSlBXvxTm
+	KhttyEjL4p5QAbRaR5GDMkRxGgT5Wp0gRWSeAZs81FCkxVtbRbnJsuhFmc5a2Dj4
+	t6MlVtEzlyMM4duPgnpIoja2V3UzrRu2k0wZpPa4NCQKfvy2XQ3xn/6sz2ZRCoGq
+	kyzS0bSQRkycQcZf9YBOZ7tGRJ4vncFRGkhWBre3JH8FUzOpHW/VwG+e+oFkosth
+	Hv9vmlG6K2zAsgoYb6Xxc2pEXjkHg3BdE0Tnb7jNz/tvBT6Ov3MEd0NJLOrdenDz
+	oXU5PUt5xEW5l/NQUKyI6fnZUkPWlf8J2Yw==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id 3vNGISb7ISHq; Mon, 30 Nov 2026 01:16:34 +0000 (UTC)
+Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jd5hL0kbmz1XM4Tn;
+	Mon, 30 Nov 2026 01:16:34 +0000 (UTC)
+From: Bart Van Assche <bvanassche@acm.org>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: linux-mmc@vger.kernel.org,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	=?UTF-8?q?Christian=20L=C3=B6hle?= <CLoehle@hyperstone.com>,
+	linux-kernel@vger.kernel.org,
+	Bart Van Assche <bvanassche@acm.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] mmc: block: Wait for idle before switching partitions
+Date: Sun, 29 Nov 2026 17:16:26 -0800
+Message-ID: <85c8400d176c270b7d1be7e94610436bf551c97e.1796001386.git.bvanassche@acm.org>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,180 +78,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
- reserved IOVA size
-To: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
- Jason Gunthorpe <jgg@nvidia.com>
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>, iommu@lists.linux.dev,
- linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
- Robin Murphy <robin.murphy@arm.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Leon Romanovsky <leon@kernel.org>,
- Sibi Sankar <sibi.sankar@oss.qualcomm.com>, Honglei Huang
- <honghuan@amd.com>, prakash.gupta@oss.qualcomm.com,
- Alex Williamson <alex@shazbot.org>,
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Hans Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
-References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
- <CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
- <20261127115849.2780625-2-m.szyprowski@samsung.com>
- <nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
- <20261127142912.GK114472@nvidia.com>
- <dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
- <20261127172626.GQ114472@nvidia.com>
- <jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
- <0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
-From: Bryan O'Donoghue <bod@kernel.org>
-Content-Language: en-GB
-Autocrypt: addr=bod@kernel.org; keydata=
- xsFNBGRJNSgBEADD7Vm2ZFa+v+JGJ2QYTJqQAkqis/uOHkhdFNXqpBarVBd47QU/DMNU5Rxg
- jedMQEmHoeDbJ6UOpjbrUQ63c5sgG1JbroHJJctwsEI75OOlekMuebEbjIJBLfgENGwPBMHv
- piv5TgCWr0VgYaXfp2eh2LINFywzqj823HiDPibQAXDrjzvF1ogksi/6cQZs8d4if8YQkLOr
- YISFouG+eR0nN1I7mUfIddXOWu6lJeTyqbWVurv58k2ekIXKaOC9ixLHFbcfYV0hOgRaTwQC
- B8CYF9nfqZla19iItfsN9QxN+ZdQjcRoYipp6HPCMfJlKH7GfaFcW93LKc4DKJ2lVL+pg/OQ
- lythZbjRPY492NG9kZ65aYstCs90uhMUEVVPuGUw7wBEku+6IEwZfrbMVKeWzLlPyM4Hv9hM
- 8ktxSmxWsPTPqpBC8eyeAQLalMELAyVcZlkaCtEcbj7w4l/JkYz+4l37obG8ZD+B34udBUUz
- MsAJ8foDFrBh2MOFA3hxD6G90D23mmWsri7pnKA2tZs92aQX7Ee+FbCyg6g5ln62Sq83ZDbf
- 53DdBs55EVpBadeInWmXhzCHPQx06H+CwTEjShTYIaMmBfrewvYUDKvFTC5iKQhAEUgt6i94
- JsbG7NoeqcxkUMcBOEUQ3uCQG1D70ugspgXc0wd3Rimiq6535wARAQABzSFCcnlhbiBPJ0Rv
- bm9naHVlIDxib2RAa2VybmVsLm9yZz7CwZEEEwEIADsWIQTmk/sqq6Nt4Rerb7QicTuzoY3I
- OgUCZ+R+mwIbAwULCQgHAgIiAgYVCgkICwIEFgIDAQIeBwIXgAAKCRAicTuzoY3IOimUD/94
- BwVEJX31JRe2sxbB/e1w2p8x1bxvTw5AeIzpV3ox7coJg1bSU2mnGuj1V4o0Yxf/3zmcJzCN
- VfVjwRF8Ii3GnC7uUXk2t+87piQfKTyJAYQABhZUKgoVJbjJq/S+C3XCKIyBA+EiezoUsgsA
- jTzwU+FzV7zVWIXFPJNtBERLwboE9w9U3KjAExOa1kSY8eLrsg6kOwlOHWy5UsQqYOjrS96M
- mzm2xuc1+RCjrndAyYhCnrOKvJ67HsPnBeJCjw7ImGD/U1GchwYbX8o3DO3JNHm3qfC86ZqX
- 2sCouENg4OzgPTtLKUrueM6xsu6KMM7gj17vxsiR3KQEoJnnMB8D1xtBofN3mFZE0wD9M24m
- 8yGunZbtntMCUHzIrlJgAPwKWKuGOYtA8UgMTFkccnUJtQrg9KotKtEF/FuftG9zLG9XEkt4
- 5ZdNgbSoLWgelu3T47mbOJ8LHhiLaCWP7yrovtVAvLUQ1BsiA42u8ECrFCFvQj9nrejE/ICv
- kP+uqcKtdDvP9HrIGycF1WZyfZLp0RvopKW92FLvI4I1QFWJ+wenk6+LGyJ5bzlrWzevjxmf
- nHcXE6sJBHrE7eijlbbImDAi3uLYN8Nd9Dm11IDAy4GAIQxSiQn0yblDhPiyGtchy80EVkCm
- g9k17Wol+2E2mC4DKgVdCkyUtTRSLgsJCs7BTQRkSTUoARAAuTnmWHBS6izRcEE93ajpzI7h
- dgQO4U3IRvOEsvIKR5NGcNEs0ngGebwsZ/lVULjN4vYU0LleqVhPBidNXUoZCN3A0F0Z2Ov8
- NZdef+2EhQPBVWxFO7JBzhe8Z3ALj+wFtlg8akJjBzU56azW/iJzAobqHVrudzKoO2b1/CMg
- VbiAQ+RXjgfN5kY/HqYDU7mw+hXuUV9PbtX1L8xqQQac95oM9rHzKHHpiVwxTeJnGQsa+THi
- Kze+YET3rCoGHMvOQEJhdrucTv5FpAakKdkOFNel9FFckLRKEuWgCzhpFsjQ7xbirQgFUxG9
- vlk1+q4hMRGNyEqoD6svYEeqbiUSd0oPUJeioiC3rNMRCNHLVrfZ2J6SCPkxfda08uzSdDQU
- 1/YPjOh8ZtQDMu7WctZ3XO288Z1gyBR49V7fbFs2w4sQxG+h/enlxqP7fdw1mjUlZjU5huCJ
- ielS0oEaIpmUpkugli7x4WhwLnhK2EbSoz7nLBC0y+ALUOdMlz/Y1l9xRt+bkDhpmf4O4IcI
- MxgZ0QMLq8rHDkGaEbsgZZHQPS58T0XE3IP30Q9SNxsruCMXtd2hYtBssf/wohc6JVsTtMg2
- VYTPDPIFNZFSXupEJB7jlqpDWJ8ooJfJRLBatbjT5+mVQaMYB7Hs/t+zWYWaJKHyc8O6WLEC
- NUV5Tdt5EkkAEQEAAcLBdgQYAQoAIBYhBOaT+yqro23hF6tvtCJxO7Ohjcg6BQJkSTUoAhsM
- AAoJECJxO7Ohjcg6LuIQALnXt36OUuK43wqw6UYt0cnN6EbUqJHApAF5eNFn0jCCB2XELjSz
- JKJwuNAweowBdabiBniJ+501WIW+ewEsz1uby5fUQjZuCEsIkuaIluyfUFPb73qrQyAGuusd
- 7teA4WT+/jUku9g7lX5sVoRCrKQPkd16f6Bzfztyqyjcn43/X5yQI+wlboQ6HuKe/3I3yiOx
- OgmCHzOawpC9PvhEcKj79RLM3Zz5Ts5AuHpRX70Jz8Be76LwVFLp5Msx3S24ZTU1lBo2uiJ3
- xSkay2lTpyVWRPx9vgcwzxGguOPJQJwsQeLb7wpoJMPpD3ERoaRii7Q7hvmxklpZjhKYWB3d
- t6nQ497Ek9loCrp3MIjRCSDN5xEGffiHks9yTeGMUQwO4tX8RE04uOJPkUY7uCFzFqN6/qey
- X3oFfPgkULMdiHofPAL1OskZSTzGPSfTYRE46NCJw8yoZBQ/oOyWeqaUQbK0wmW/g81wm8p7
- LKSGEglMpiX07M1AotgvylN5C8fjbouoK+/RAMsXkk8jba6rPfuuXPaDjCyyKn6zSVHETnHW
- 3AJbgVY50T8STpnxayBQvWbCvu+6NOEjXCbyaOJig+5l0zlGN9XHjdANXC5HnwmyaGRL9YDq
- Jh2nVXVJDincOdQRdKcJjYLqaOAoWrYWSDi1iZGspHBTDrnOvfMQzzHY
-In-Reply-To: <0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 
-On 29/11/2026 14:19, Vikash Garodia wrote:
-> 
-> On 11/27/2026 10:56 PM, Jason Gunthorpe wrote:
->> On Fri, Nov 27, 2026 at 05:21:35PM +0000, Bryan O'Donoghue wrote:
->>> On 27/11/2026 14:29, Jason Gunthorpe wrote:
->>>> On Fri, Nov 27, 2026 at 12:58:45PM +0100, Marek Szyprowski wrote:
->>>>> The IOVA reservation code compares dma_iova_state::__size directly with
->>>>> the requested chunk size. __size is internal to the DMA IOVA API and may
->>>>> carry flags in its upper bits, so use the dma_iova_size() accessor
->>>>> instead.
->>>>
->>>> WTF is this even doing?
->>>>
->>>>        Fix this by reserving the 0-600MB range, below the boundary the
->>>>        non-pixel stream cannot address, using dma_iova_try_alloc() so the
->>>>        IOMMU-DMA core never hands that range out to a real DMA mapping. This
->>>>        reserves only IOVA space, it does not allocate any physical memory.
->>>>
->>>> That isn't what this API is for, and it isn't how it even works! It is
->>>> pure luck that the first call to it happens to take out the lower
->>>> address space.
->>>>
->>>> We even had a long discussion about this driver and this need in
->>>> another thread and this is the hack job you guys merged?
->>>
->>> Have to say I wasn't aware of an objection from you, I don't think I was on
->>> that thread.
->>
->> Nobody ever shared this insane thing with us. Seriously, this isn't
->> even remotely using these APIs for what they are for. Nobody thought
->> "hey this seems like a creative use of APIs, lets ask someone" ?
->>
-> 
-> Sure, its a miss to add the maintainers of the file which defines the
-> api. Relying on b4 alone was not the right approach. Noted for any
-> future submissions.
-> 
->>> It would be possible to reserve this IOVA range in DT so given what you've
->>> highlighted I think this and the Iris commit should be reverted and the DT
->>> constraint implemented.
->>
->> That was the other thread, obviously using DT to describe a hardware
->> issue is the correct choice. But there was some problem where they
->> also wanted to split the SID space using DT and then the DT mechansim
->> doesn't work because the whole thing becomes too hacky :\
->>
-> 
-> We discussed this earlier here[1] and concluded DT as the right place to
-> address this.
-> The DT approach is waiting for the series [2] to land, which should take
-> care of the reservation in a definite way.
-> 
-> [1]
-> https://lore.kernel.org/all/c7b956a9-d3e8-4e18-b780-5d08f5cd2ca1@kernel.org/
-> 
-> [2]
-> https://lore.kernel.org/all/20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com/
-The other direction is to have venus and iris register their own IOMMU 
-domain and then the address allocator they will provide places the floor 
-at 600MB for the SID.
+mmc_blk_mq_issue_rq() calls mmc_blk_part_switch() before it waits for
+the previous request. That is safe as long as part_curr matches the
+partition of the request queue since no command is sent in that case.
 
-Jason, do you think this is the right approach ?
+Since commit 406e14808ee6 ("mmc: block: Remove error check of hw_reset
+on reset") mmc_blk_reset() sets part_curr to MMC_BLK_PART_INVALID if
+resetting the card failed. From then on every request submitted to the
+same queue sends CMD6 from mmc_blk_part_switch() while the previous
+request may still be in flight or while the mmc_complete work is still
+running error recovery for it. Two contexts then use the host at the
+same time, sdhci_send_command() overwrites host->cmd, the completion of
+the overwritten command is lost and its submitter sleeps forever in
+mmc_wait_for_req_done(). This has been observed with kernel v5.15.167:
 
-drivers/media/platform/nvidia/tegra-vde/
+  WARNING: drivers/mmc/host/sdhci.c:1612 sdhci_send_command+0x7b0/0xf0c
+  Workqueue: kblockd blk_mq_run_work_fn
+   sdhci_send_command
+   sdhci_send_command_retry
+   sdhci_request
+   mmc_start_request
+   mmc_wait_for_req
+   mmc_wait_for_cmd
+   __mmc_switch
+   mmc_switch
+   mmc_blk_mq_issue_rq
+   mmc_mq_queue_rq
+  [ ... ]
+  INFO: task kworker/0:2H:8115 blocked for more than 122 seconds.
+  Workqueue: mmc_complete mmc_blk_mq_complete_work
+   wait_for_completion
+   mmc_wait_for_req_done
+   mmc_wait_for_cmd
+   mmc_blk_fix_state
+   mmc_blk_mq_rw_recovery
+   mmc_blk_mq_poll_completion
+   mmc_blk_mq_complete_work
+  Kernel panic - not syncing: hung_task: blocked tasks
 
-         vde->domain = iommu_paging_domain_alloc(dev);
-         if (IS_ERR(vde->domain)) {
-                 err = PTR_ERR(vde->domain);
-                 vde->domain = NULL;
-                 goto put_group;
-         }
+mmc_blk_reset() also modifies part_curr if resetting the card succeeded:
+it sets part_curr to the main partition before switching back to the
+partition of the request queue. Hence the same race can happen briefly
+for request queues of other partitions, e.g. boot partitions. That
+variant has existed since commit 81196976ed94 ("mmc: block: Add blk-mq
+support").
 
-         err = iova_cache_get();
-         if (err)
-                 goto free_domain;
+Fix this by waiting until the previous request has been completed,
+including its error recovery, before switching partitions. Only do this
+if a partition switch is required such that the hot path is unaffected.
 
-         order = __ffs(vde->domain->pgsize_bitmap);
-         init_iova_domain(&vde->iova, 1UL << order, 0);
+Note: part_curr is read without holding a lock. If error recovery
+modifies part_curr after the new check and before mmc_blk_part_switch()
+reads it again, CMD6 is still sent while error recovery is in progress.
+Leave that narrow window open since closing it requires waiting
+unconditionally, which would slow down the hot path.
 
-         err = iommu_attach_group(vde->domain, vde->group);
-         if (err)
-                 goto put_iova;
-
-         /*
-          * We're using some static addresses that are not accessible by VDE
-          * to trap invalid memory accesses.
-          */
-         shift = iova_shift(&vde->iova);
-         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
-                             0x70000000 >> shift);
-         if (!iova) {
-                 err = -ENOMEM;
-                 goto detach_group;
-         }
-
-Vikash I can prototype this up it, reverting Vishnu's patch will bring 
-back the reset and the upstream code now relies on dodgy behaviours. If 
-iommu-ranges lands, we can go back to using the default IOMMU domain and 
-drop rolling our own allocations.
-
+Fixes: 406e14808ee6 ("mmc: block: Remove error check of hw_reset on reset=
+")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bart Van Assche <bvanassche@acm.org>
 ---
-bod
+ drivers/mmc/core/block.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/drivers/mmc/core/block.c b/drivers/mmc/core/block.c
+index a02bb2fee874..726815a7b527 100644
+--- a/drivers/mmc/core/block.c
++++ b/drivers/mmc/core/block.c
+@@ -2353,8 +2353,24 @@ enum mmc_issued mmc_blk_mq_issue_rq(struct mmc_que=
+ue *mq, struct request *req)
+ 	struct mmc_blk_data *md =3D mq->blkdata;
+ 	struct mmc_card *card =3D md->queue.card;
+ 	struct mmc_host *host =3D card->host;
++	struct mmc_blk_data *main_md =3D dev_get_drvdata(&card->dev);
+ 	int ret;
+=20
++	/*
++	 * mmc_blk_reset() sets part_curr to MMC_BLK_PART_INVALID if resetting
++	 * the card failed and to the main partition if resetting the card
++	 * succeeded. In both cases part_curr may differ from the partition of
++	 * this queue and the partition switch below sends CMD6 to the card.
++	 * Wait until the previous request has completed and its error recovery
++	 * has finished before doing so, since the host can only process one
++	 * request at a time.
++	 */
++	if (unlikely(main_md->part_curr !=3D md->part_type)) {
++		ret =3D mmc_blk_wait_for_idle(mq, host);
++		if (ret)
++			return MMC_REQ_BUSY;
++	}
++
+ 	ret =3D mmc_blk_part_switch(card, md->part_type);
+ 	if (ret)
+ 		return MMC_REQ_FAILED_TO_START;
