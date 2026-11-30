@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796073848;
-	b=R3ySA08Wav+QNLFLO2mJzMp40Af109qK/Eb1FG1CqLxwS3BW9JUJ5jdV2D9uIZw8vR2v
-	 zVAPuq1Z9iXpLWp/wCMtYI0+H9/X+vpEx8cyOLRYNfRbDXggBF7XVLXtakHjnTKF8ZDcC
-	 +kmPQAoGo4etCpiZYoJtI6I8VHLw8uFhGaJE4hy1J0FiFtvOQ6jUnRbo6XV5DkqQShsYx
-	 x6FD7MLQEaPOC4+bxxAVdA8Te+yKJmDPn+CYG5xeUhrGUCiYmHM0uR4A1I3D48flC3omk
-	 JwMPFGzjZJrhjBTUpEJGCp0lXmq/lsp4BTOZWTVOMMbY5DXA0BUgpAkLfjk7EYKiGew==
+	t=1796073862;
+	b=adxharR63pS9ryVqR/nf+rFrDf3dSWQzDD1J5DMx9f6OKOUNo2qVuE0d3C0DQ0/0zh8a
+	 p21l81pfABvfTx3mylYmKLGldED9jWTFThFHKcvrHoLjsHBartg3xW36Gz/IKxPUSd4v4
+	 k5h3THwqE/husiAp4h0pzRn3LcFPih7i766+F4aNQTn/hdhfpbJmotoE0xkM4I+G0RDOC
+	 AzINwMv+TgyzJeFf4zWXqez4QEzVL6h9q4FOWn+l31dctr1rfJdGArvwV+Z4tBDm+lb+I
+	 shdYXAYm2jGqHI1t7G5vIxv6nHPZCsC+xYnJ5+H6iMqbXTRx4it01h0l/U6k4G3klBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796073848;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796073862;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SCHFEf29y/b7nPWj4T95kX6HgA5MBaO0bi2RRXQS6kE=;
-	b=zBo5nXx+3CWSuEDleFhIre99bESXBZn4tFzQYMaoQNHOtgzlmVbMyWfCGK0KdDDmYrbT
-	 KgDt0sYhNNjuXrdq804pPkJJS+aiSjhnDmSwDOx4cGiHdO+qvcAhMSfE3miz5QH9xroyR
-	 Gt8xSp/ArgJmDwonEX5D7i9srorpQ4TigG2YERqTDKMuB78MIARi1po/6raoaAPn1NCG1
-	 5xDtvONRrs7gD2HZq1dgVslX+RW919mSOEiZm/twMQuQxXb2DG37v6QNPGC9ivjqJUFUb
-	 K5oUpMsg+r5bOYj9wFrrr7RFILDUxFoC5AnjdtMzmfYixluE4WSVMFTozAhPg3AHKNQ==
+	bh=Cm2gAS+DcJWj8LY6wvOhwNYtbOYymCMk/CWKHYw+1Ok=;
+	b=0ldrklDejrsspttseC7g4Ytukfoc2GTlGPO8z8HX7r7vDA1fnpIauIio80SL8IWYB0DU
+	 mTp7UL8JoyQwuj4thguwDlt9omEkH4jp+NU/AlnK7Veze+c1/g2tcAgdB0XNo++GG68+Z
+	 I2/CZIw9v5DdTdKgfKDDrUXcWVrbcmLYtvOUEfTeC+A76ga8ANd6eQrWWKMl63ws6GxYT
+	 /zgc68TDV7mhfb/X7U5Zz7ZvukaZpR4FA9bI//kExpr68vC4T0y/A2WnLTGzcYWIyzOje
+	 eA/dCDuQcQS7LYVEBQneG7A/dPjTVEQqLdOHR+LDMnURvL66Yiq5v147JpiGE6IsQKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uoi3pDtG;
-	arc=none smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvAVHiJ8;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3041606A32D
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 21:24:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3041606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0ABE606A320
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 21:24:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0ABE606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Uoi3pDtG
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-170135e43c7so3470978c88.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:24:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvAVHiJ8
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386ab9ab619so16441190eec.1
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:24:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796073847; x=1796678647; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796073861; x=1796678661; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SCHFEf29y/b7nPWj4T95kX6HgA5MBaO0bi2RRXQS6kE=;
-        b=Uoi3pDtGD1pT+xHPRoFju25MkUfl3YT0vc1GD4kxQn2pZsBUdzqVjTnnEcpFb9NvsA
-         VPCj3Cf2QwRfma6FaqgC88qc5bQYqbm2jPwCgfRMTv7dKxGVwVQwirGmG4e1RMJ1AaWs
-         FNTjbhEFP+Gi/N5dL3J6opJnJ8AeYk+dO3WUUr+GhB45fKv204/ARq+5wgzV6gBhpRv/
-         ioyfm1m9yTPbIXiMPmfVF9/GwCCU+IbBOl+z4UiE3MCmvR2M4Ijq/MDw7mYCVyrFvplM
-         g8ful424Nd6/k8HNRrAVW1UlEZ90NpAcxtOh9UFIAhPlIzJ+lZ4F+NpA7UfVb4z3+dXg
-         dOPQ==
+        bh=Cm2gAS+DcJWj8LY6wvOhwNYtbOYymCMk/CWKHYw+1Ok=;
+        b=gvAVHiJ83YGflPXX6h75XW+1ziOBrGSFCpY3qI+576EHR3JjoFhiOTNx+TpXJkFytB
+         CGprZmfwYg+ZISwUeiwvJI+Hxaldd2IMHn2ywJ2ZfOwySELqQCn2kBmyIjKf+m9sT1/w
+         1OabIR6mcJjnYtcb5dZW6mZRFW4BTuUYxHuSxM3XTHl0m0yhsbv/0Bwbk71dAwnROono
+         3yv2ucdAERtjBdtrAi5/+vlN1/lfD80dUtNXZXgMhZNMG3HZFLesIAo/m3BEYesGwkkk
+         GUrtIXAhhya1DD5fIe2MY4RnHwHMzN5j8J0WknuJOyITQJy0cpcdBbmuFY7p53xOy/rv
+         MlbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796073847; x=1796678647;
+        d=1e100.net; s=20260707; t=1796073861; x=1796678661;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SCHFEf29y/b7nPWj4T95kX6HgA5MBaO0bi2RRXQS6kE=;
-        b=GLTaHogwJ1aLr79UIKdNsBvMIrhTEPoBSzV5Odjr4hAVdLjw3CYhCBbxNuSyHUwvrp
-         kqLERLxE0If9H6q3O6oEnIoVENAd1e/CUlmm0aj4eB1gCpvHE7t6BHz6EMZIDh/8ZLUE
-         oa6Z3nlI+Myx8zX+Fv3Z4YwPEqS2w+tLjXx6MnbQ9D/wkDatKdk7JWWwYPK7UGnasyAI
-         xcr5SXp7RTOEbA0xkaIdoT+FoD6+WgHfCDrMTb8ZK+ptVFRjQNSYiBsTvAF6Zg9lhk9n
-         kU8DefxVsOkYh2FlMYujkXI+brbfribneRAJjtFvhz4fX6gL3XhMYP18vozKvYfkV8jR
-         ZWug==
-X-Forwarded-Encrypted: i=1; AL+hErF27C/MKND59EUiKdZc86xuYwgoNdOLKFSqHPAR1jhDs3p6CaMOFY/NqMF+76g8EFA1aRw1Anc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8m8g0rhf8027mv39KvgWfTBUrOR1DMaBiJOKhMxvDQbq5UqLam
-	YgIh0Fm9mIGx8tibGt0CN1wlrIy0L+kIGW3HmdxnHEpExzAgRAAYgdmo
-X-Gm-Gg: AZFdTZefQowY5IRKblVJuU+Un3gNZNfhfxt7bjieIulSd3vAVZDP3TMPWu0SoGe1Sas
-	19R82GuuT5ryZWsxZMco9bzn/b77e2U9UyxRc3TcBk3GEJikyprKMyn17L6Hy3ABf2uF4iwkacr
-	zNEvFvscN7USvwi3I8G1oQz3ZQySnlfUUeRBt4sd58+rII+6Jd1UzYYhCl9lO+0nnSEiryMbqzo
-	AXD8Tbl0iLbfL1tUXxLr+rjeCRJibKf4tDXgmh7WRURnd2G6jWwzdsPbutcLfa7L/54mZM0GCRn
-	gv+PBsdAvGbLr5KbRf9gypRHWX2/ss8rr0hWy6kCXXMjmoXVfWiIC7KSYvb2KqYNFvgN3nikVrJ
-	4dPvPQtKJ5+2UO5vG9KltOEoMcKhZe1rW5HLumj92zbnVtbks4h1urWzJVwlxTH+l4IDbVyw5HI
-	iQ2QBMkvya00PFJANhypUhUuz5Ca27jdsUSTxY759sN9v6njKu5Ms3G4KdNlUi9IWFYBAHg9Edn
-	1RvLoY4FUmb2+VRAv+s5xLKh2Xhy7OORoJvz/KQK6NrUHWma42mkUXMS0sOdmd9qcJ+Z4hqIJT0
-	BkmW6sl1ypTXvKBqMVc6KWgPD88D0Ytfld+uqtOOx/KStI+DHFEWzMZi14NOI2RJulQPLQ==
-X-Received: by 2002:a05:701b:2202:b0:1b5:b713:5863 with SMTP id a92af1059eb24-1b5b7135915mr1919911c88.20.1796073846880;
-        Mon, 30 Nov 2026 13:24:06 -0800 (PST)
+        bh=Cm2gAS+DcJWj8LY6wvOhwNYtbOYymCMk/CWKHYw+1Ok=;
+        b=sBkQw28ZyrXHSBrsU9VoCAKcrEa3fYz3R4LNXJWgCstDsm0vd8amrprcBKH0yT7GMz
+         e4Tl++CD0OW7oHVLC816NrBLrwX/l1Q5p+rF5i1uFtTsAwfZZtmghNClTedPPEjAZrkS
+         BMJ8duStJCvy3Fl4C6rnPlAV6EOnG5AAO7ShMGy2tQ+hBqppTvGu84fsuXOrllFy7I1l
+         bQu28tIyiXabL02cFXMGdtPXRZtKAWObddoStobV4tTH/W+S8Hpyza0m76N2UknR+I+u
+         jhaqqAdIYP43Qu/pyL5KhfDKhACJze11cCt8lLcIWlaRUGaweXeGcwyMWKBO68keGIGo
+         AOyA==
+X-Forwarded-Encrypted: i=1; AL+hErGcsxxPurxJFhU6uY1oxRrjU48Lol94F06tRanHIp5EHidUwv2gjr57NLP0EJKOjuXxUU+LdDE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/S4kXLc+LtDbexJUlH4RFNemrE5DYWINbjXmpgu5CoQzu+PBGI
+	k8oogPmtJ2kb/bc7M3h9b8QpJHPXYU+UpVDfteQBdEI4V0N4kYV1rIWd
+X-Gm-Gg: AZFdTZeSxcCXtZGv8y1yOI7WjUnKMnJuVPBVZlZ5r4qGtzQkpCMorOlclS77dKCsJ7R
+	cy5ieTuPeM57RNhvWSAsLOgxRq8QE1IvjjS9/rZf3X3Z0IBopAR22OcducMDUnWcAlOFHnqwuYv
+	PyOrMd/tEHgH5ADHghx6qu3ci25U0oXoAVhal8sixFvyaczzS5Ytk24RL/Q1nU0mWx/+bpSbkPC
+	yZeOA4jvox5qe1nO/T8dida+Nfxj2QJIrspbYnL/k7GFF/yfIF8M3JqwPNay74bC4hh9D/XE1bA
+	AyaU4swF8jhJuYlMgwiPoaFbcFhRWI0ccBAdtle+nj7dowMWpS5SykuyUBP9An1+AwnYuVUl9AI
+	Mw8wePKF/jn2rYOIbZqI+uS5HXiZSOPf4ubEjaFgjxVtt+8N8VQtkRC/kzBjqHCX7ptH956Nfzo
+	F9UkOWHg4DTbU8Mf3qduRqL/UwFtxG3Gy1iVs6VyNtdk8D/ErJEBGsZvijSJ1wxrMRISQadxk9Z
+	keK8pVznEl3sw+hyysY6SA4y6/pTKE5Un0TX70RdDtrwo2Un3hjO2OCcx30pVJ85mMDFpWNh7Q9
+	zFBKcrzJ4ZR1JwGrkyEqv5vL761eLktwpvuJ8D7VKca1iQ4q6w==
+X-Received: by 2002:a05:693c:60d4:b0:369:fe81:a575 with SMTP id 5a478bee46e88-3857111f203mr41775859eec.35.1796073860710;
+        Mon, 30 Nov 2026 13:24:20 -0800 (PST)
 Received: from Mac.lan ([2409:40d2:2011:872e:149d:8a23:4a2a:c3f])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm130562949c88.9.2026.11.30.13.24.03
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm102261205eec.23.2026.11.30.13.24.18
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 13:24:06 -0800 (PST)
+        Mon, 30 Nov 2026 13:24:20 -0800 (PST)
 From: Tanuj Sharma <ertanuj96@gmail.com>
-To: jjohnson@kernel.org
+To: toke@toke.dk
 Cc: kvalo@kernel.org,
 	linux-wireless@vger.kernel.org,
-	ath10k@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH] wifi: ath10k: validate skb length for WMI mgmt rx ext_info
-Date: Tue,  1 Dec 2026 02:54:00 +0530
-Message-ID: <20261130212400.85543-1-ertanuj96@gmail.com>
+Subject: [PATCH] wifi: ath9k: validate skb length in USB HIF rx reassembly
+Date: Tue,  1 Dec 2026 02:54:14 +0530
+Message-ID: <20261130212414.85571-1-ertanuj96@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -98,50 +97,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the WMI_RX_STATUS_EXT_INFO flag is set in a management frame rx
-event, ath10k reads sizeof(struct wmi_mgmt_rx_ext_info) (8 bytes)
-starting at ALIGN(msdu_len, 4) from the skb. However, the bounds check
-only validates that skb->len >= msdu_len, not that the skb is large
-enough for the aligned offset plus the ext_info struct.
+In ath9k_hif_usb_rx_stream(), when resuming a partial packet from a
+prior USB transfer, rx_remain_len bytes are copied from the current skb
+without checking that skb->len >= rx_remain_len. A short USB transfer
+following a large packet header causes memcpy to read past the skb data
+into adjacent slab memory.
 
-If msdu_len is close to skb->len (e.g., msdu_len=99, skb->len=99),
-ALIGN(99, 4)=100, and the 8-byte ext_info read accesses bytes
-[100..107], up to 9 bytes past the validated region.
+Add a bounds check before the reassembly memcpy to ensure the current
+skb has enough data. If not, discard the partial packet and return.
 
-Add a bounds check ensuring skb->len is large enough for the aligned
-buffer length plus the ext_info struct before accessing it. Both
-ath10k_wmi_op_pull_mgmt_rx_ev() and ath10k_wmi_10_4_op_pull_mgmt_rx_ev()
-are fixed.
-
-Fixes: 7d5efd088833 ("ath10k: parse Rx MAC timestamp in mgmt frame for FW 10.4")
+Fixes: fb9987d0f748 ("ath9k_htc: Support for AR9271 chipset.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
 ---
- drivers/net/wireless/ath/ath10k/wmi.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/wireless/ath/ath9k/hif_usb.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath10k/wmi.c b/drivers/net/wireless/ath/ath10k/wmi.c
-index e57588c..91142ab 100644
---- a/drivers/net/wireless/ath/ath10k/wmi.c
-+++ b/drivers/net/wireless/ath/ath10k/wmi.c
-@@ -2346,6 +2346,8 @@ static int ath10k_wmi_op_pull_mgmt_rx_ev(struct ath10k *ar, struct sk_buff *skb,
+diff --git a/drivers/net/wireless/ath/ath9k/hif_usb.c b/drivers/net/wireless/ath/ath9k/hif_usb.c
+index 7d2f292..79396ac 100644
+--- a/drivers/net/wireless/ath/ath9k/hif_usb.c
++++ b/drivers/net/wireless/ath/ath9k/hif_usb.c
+@@ -570,6 +570,14 @@ static void ath9k_hif_usb_rx_stream(struct hif_device_usb *hif_dev,
  
- 	if (le32_to_cpu(arg->status) & WMI_RX_STATUS_EXT_INFO) {
- 		len = ALIGN(le32_to_cpu(arg->buf_len), 4);
-+		if (skb->len < len + sizeof(struct wmi_mgmt_rx_ext_info))
-+			return -EPROTO;
- 		ext_info = (struct wmi_mgmt_rx_ext_info *)(skb->data + len);
- 		memcpy(&arg->ext_info, ext_info,
- 		       sizeof(struct wmi_mgmt_rx_ext_info));
-@@ -2390,6 +2392,8 @@ static int ath10k_wmi_10_4_op_pull_mgmt_rx_ev(struct ath10k *ar,
+ 			index = rx_remain_len;
+ 			rx_remain_len -= hif_dev->rx_pad_len;
++
++			if (skb->len < rx_remain_len) {
++				dev_kfree_skb_any(hif_dev->remain_skb);
++				hif_dev->remain_skb = NULL;
++				hif_dev->rx_remain_len = 0;
++				spin_unlock(&hif_dev->rx_lock);
++				return;
++			}
+ 			ptr += rx_pkt_len;
  
- 	if (le32_to_cpu(arg->status) & WMI_RX_STATUS_EXT_INFO) {
- 		len = ALIGN(le32_to_cpu(arg->buf_len), 4);
-+		if (skb->len < len + sizeof(struct wmi_mgmt_rx_ext_info))
-+			return -EPROTO;
- 		ext_info = (struct wmi_mgmt_rx_ext_info *)(skb->data + len);
- 		memcpy(&arg->ext_info, ext_info,
- 		       sizeof(struct wmi_mgmt_rx_ext_info));
+ 			memcpy(ptr, skb->data, rx_remain_len);
 -- 
 2.43.0
 
