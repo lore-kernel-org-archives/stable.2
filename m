@@ -1,65 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043718;
-	b=3iCxK++EipH5ueLRdTBuVp0KgPiT4odnjHeFc+w2VGPAwJQGrBvEhmfoNLu4rGpvWlhI
-	 xiXcduK2dKP36uPagSzRlL8+86yauXZEtl72TCxNIqM+dGze9ZZy9iJWFYG/V++O81w0v
-	 rrAhlDGyzrLnzcoFiGhClxm3GujTpkSOAZcjeCBuScuPjwmeLBVTFTmpkaPkPQf40UB3n
-	 Qnnhd0jPf9gUzPHobOJcp0G60syekD5zFKMRT/konyqySflfkk+ydyv4pYFVbpGuTF9oU
-	 +NaSyoO35qUf/MC3f3E1EjL89Yq4v/1ynjMBUfmrb4dRvGhywNwf4n1nhxZXOzAoTyg==
+	t=1796043719;
+	b=yt17v1tt6QNCAaqGcXZCG6fZuTfq9vKafk1wzrbx7G1dhy6nA1KGZttLYuQHYxN4WipD
+	 xp4QfH/FFUPgjsbRTggyV0oSX+t7GJkowiAi76tM+V+j/YQTKNMWq80hS11mhz7gzJ75p
+	 iav/k2wXuh3EbyWb/8OeonuzkRcilCDAUG/tuaPkx4CeG2cbuVEKNVO6v0//TT7SUMu2e
+	 ZBYKx5FvqfJ4iRiIWojhxRdXwHb5D7+OgnPhvUrVm/hvMHDLOPr1U0OkJ2ucE99wo6C64
+	 TqkMOoYP9S95vwVNrdMn5cxmRPbi9ia6FAdKE6v+wLMje6j8zkj0UEm8sitIiAVoBSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043718;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Pre-Result:X-Rspamd-Queue-Id:
-	 X-Rspamd-Pre-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Level:
-	 X-Spamd-Result:X-Spam-Flag:X-Spam-Score;
-	bh=S0FvRY1aAlUumVHR9aCsM5x47nmEibXh0Gm5Wr1Njx8=;
-	b=d3LaYdf4jF1icMUQmSzjHUN/vzelvAN3JbNefYIsYHG/X8gZ3XFitzi07wAUA10xcDwW
-	 qelhJM1yjLLACTaFa5VzI8879vvcwnwBuFOlUsqUF3xchrYa7ojfVSwN4KWVgzo0qrCnI
-	 z7oTFg1I5i9zCjznZUuu8PF0X85M1doeRrvleqCSi+jX6G2TSH+RAPsiP0WFEfYk4eiLj
-	 XcNiR8SUHiwn6YcLUM4ObV1t1WTmCD0vnodzBcUW6PyszpVp1c/qY4au8qP0SFOSPrhGO
-	 j0GTPI2c5c3wCco1Xpv7XBQFcgvi74Lfg4u8UQEK0K8UCsl5fQAxRhvPK+wIrdkI/bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043719;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=WrvptCHCACulBU7RnTpgu7o5Z/ILVrMUiTt9sL1efdA=;
+	b=YCL8wp+LBWqhfSMKgf3eJ3EsMvHIDR+SWxCkJ/tafVP2k+yZYS99OidpuRVeIosPWIcA
+	 26F6WitiPZU7u+oHfwMqaqPrFSuJbje6XyE+ldl7z0c6jDL3LgjbDfoNFL0JYsGeHWYXf
+	 FPqsa3mo7XaaVqStfnixSCmg+zMSpQO69SP1rhf7c8NV+LWOBNEGZrbuSf1Xzty68qdCL
+	 SICR8SNyKluyFoJWTozVqSuXSSjzFqSnpkkhXJFsVtqvIUUBeq3iVnOpd4VFHCgGsdmFD
+	 zr9ZSlPYu1z8lfpNse1gHIsFwAndapYpHw9OCJBvh9MRkCQr8rw9byk6jLR+qVoqs0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=soaPrtOC;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PsVHyPhE;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=soaPrtOC;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PsVHyPhE;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58372606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91ED4606A329
 	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:01:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58372606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91ED4606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=soaPrtOC;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PsVHyPhE;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=soaPrtOC;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=PsVHyPhE
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id ACD261F786;
-	Mon, 30 Nov 2026 13:01:56 +0000 (UTC)
-Authentication-Results: smtp-out2.suse.de;
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 08EB32266D;
+	Mon, 30 Nov 2026 13:01:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796043717; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WrvptCHCACulBU7RnTpgu7o5Z/ILVrMUiTt9sL1efdA=;
+	b=soaPrtOC0O8qM15cSaPb2dars68HNwH0OXavE99HG/2iDisyKAE2bBXW59E89FAPSPND3M
+	zrP3Zi8jUVRhBbOJK36hM9Thxn1w1P5bWt4nTGE12D4GhBUFXnoXY0kFnaFajLyajZh2ze
+	7qcXpIWGH9bF1W5KN1y5ABM7r5rU+IA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796043717;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WrvptCHCACulBU7RnTpgu7o5Z/ILVrMUiTt9sL1efdA=;
+	b=PsVHyPhEZFkPX7Li82cMQCr8NqoSObh3BPO5EVv/rZcHua3vjS3lrRTfzx89zvdhUAAtOb
+	CAw/5Ms5gks+NiAQ==
+Authentication-Results: smtp-out1.suse.de;
 	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796043717; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WrvptCHCACulBU7RnTpgu7o5Z/ILVrMUiTt9sL1efdA=;
+	b=soaPrtOC0O8qM15cSaPb2dars68HNwH0OXavE99HG/2iDisyKAE2bBXW59E89FAPSPND3M
+	zrP3Zi8jUVRhBbOJK36hM9Thxn1w1P5bWt4nTGE12D4GhBUFXnoXY0kFnaFajLyajZh2ze
+	7qcXpIWGH9bF1W5KN1y5ABM7r5rU+IA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796043717;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WrvptCHCACulBU7RnTpgu7o5Z/ILVrMUiTt9sL1efdA=;
+	b=PsVHyPhEZFkPX7Li82cMQCr8NqoSObh3BPO5EVv/rZcHua3vjS3lrRTfzx89zvdhUAAtOb
+	CAw/5Ms5gks+NiAQ==
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EF43F13505;
-	Mon, 30 Nov 2026 13:01:55 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7FD26136AF;
+	Mon, 30 Nov 2026 13:01:56 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id ztBzGMJzDWu0NgAAD6G6ig:T4
-	(envelope-from <pfalcato@suse.de>); Mon, 30 Nov 2026 13:01:55 +0000
+	id ztBzGMJzDWu0NgAAD6G6ig:T5
+	(envelope-from <pfalcato@suse.de>); Mon, 30 Nov 2026 13:01:56 +0000
 From: Pedro Falcato <pfalcato@suse.de>
 To: stable@vger.kernel.org
 Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
 	Lance Yang <lance.yang@linux.dev>,
+	Jason Gunthorpe <jgg@nvidia.com>,
 	Pedro Falcato <pfalcato@suse.de>
-Subject: [PATCH 7.3 3/5] mm/mmu_gather: flush pending references early before the folio limit
-Date: Mon, 30 Nov 2026 13:01:48 +0000
-Message-ID: <20261130130150.389514-4-pfalcato@suse.de>
+Subject: [PATCH 7.3 4/5] iommufd: fix cleanup when adding memfd folio pins fails
+Date: Mon, 30 Nov 2026 13:01:49 +0000
+Message-ID: <20261130130150.389514-5-pfalcato@suse.de>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261130130150.389514-1-pfalcato@suse.de>
 References: <20261130130150.389514-1-pfalcato@suse.de>
@@ -73,128 +117,133 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Queue-Id: ACD261F786
-X-Rspamd-Pre-Result: action=no action;
-	module=replies;
-	Message is reply to one we originated
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Level: 
-X-Spamd-Result: default: False [-4.00 / 50.00];
-	REPLY(-4.00)[]
 X-Spam-Flag: NO
-X-Spam-Score: -4.00
+X-Spam-Level: 
+X-Spamd-Result: default: False [-15.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	REPLY(-4.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-0.999];
+	MIME_GOOD(-0.10)[text/plain];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[msgid.link:url,imap1.dmz-prg2.suse.org:helo,suse.de:email,nvidia.com:email,linux.dev:email];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[5];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_ALL(0.00)[]
+X-Spam-Score: -15.80
 
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-When a task zaps mappings (e.g., MADV_DONTNEED), it can drop the PT lock
-and defer dropping the folio references. In the meantime, page faults
-can refault pagecache folios, creating more references for the same
-folios. These deferred references can build up over multiple VMAs.
+folio_add_pins() can fail after memfd_pin_folios() succeeded pinning a
+folio. Upcoming folio refcount limit checks will make this easier to
+trigger.
 
-Let's just request a flush after enqueueing folios whose refcount reached
-a certain threshold. Start flushing well before new references are refused,
-regardless of the caller's privileges.
+Let's fix three problems in the error handling:
 
-When returning "true" from __tlb_remove_folio_pages_size(), PTE zapping
-will flush the TLB before dropping the PT lock, but drop the references
-afterwards. Refaults can still race with that, but flushing early reduces
-the risk of letting others hit the limit.
+1. pfn_reader_release_pins() uses the allocated array size instead of the
+   number of folios returned by memfd_pin_folios(). With large folios,
+   cleanup can unpin uninitialized entries. Remember the number of returned
+   folios and use that during cleanup.
 
-This is a temporary measure until we have something better.
+2. pin_memfd_pages() returns on failure without releasing the pins acquired
+   by the current call. Release the per-page pins for folios already
+   expanded into the page array, and the single pins for the remaining
+   folios.
 
-Reported-by: Chris Mason <mason@kernel.org>
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+3. pfn_reader_next() returns on failure before updating batch_end_index,
+   even if the batch already contains successfully expanded folios. Update
+   it before propagating the error so cleanup releases those pins as well.
+
+Fixes: 92687c793644 ("iommufd: pfn_reader for file mappings")
 Cc: stable@vger.kernel.org
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-3-ad3deef0bd23@kernel.org
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-4-ad3deef0bd23@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-(cherry picked from commit 317bd7d28b248fd4d4e14614d7c30b17a36ef4d7)
+(cherry picked from commit b8ba6cc9943222676d46ac77d3d3de2685a55bf8)
 Signed-off-by: Pedro Falcato <pfalcato@suse.de>
 ---
- include/asm-generic/tlb.h |  4 ++--
- include/linux/mm.h        |  1 +
- mm/memory.c               |  4 ++--
- mm/mmu_gather.c           | 10 ++++++----
- 4 files changed, 11 insertions(+), 8 deletions(-)
+ drivers/iommu/iommufd/pages.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/include/asm-generic/tlb.h b/include/asm-generic/tlb.h
-index 32ffffd9d7b9..8ca4c5a08435 100644
---- a/include/asm-generic/tlb.h
-+++ b/include/asm-generic/tlb.h
-@@ -78,8 +78,8 @@
-  *  - __tlb_remove_folio_pages_size()
-  *
-  *    __tlb_remove_folio_pages_size() is the basic primitive that queues pages
-- *    for freeing. It will return a boolean indicating if the queue is (now)
-- *    full and a call to tlb_flush_mmu() is required.
-+ *    for freeing. It returns true when a call to tlb_flush_mmu() is required,
-+ *    either because the queue is full or a folio is near its refcount limit.
-  *
-  *    tlb_remove_page() and tlb_remove_page_size() imply the call to
-  *    tlb_flush_mmu() when required and has no return value.
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 209a92c6d832..17dd50731fff 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -2111,6 +2111,7 @@ vm_fault_t finish_fault(struct vm_fault *vmf);
- /* Leave separate reserves for administrators and concurrent reference gains. */
- #define FOLIO_REF_COUNT_LIMIT		(INT_MAX - (1U << 26))
- #define FOLIO_REF_COUNT_ADMIN_LIMIT	(INT_MAX - (1U << 25))
-+#define FOLIO_REF_COUNT_FLUSH_LIMIT	(INT_MAX - (1U << 27))
+diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
+index 2f6153108add..fcdbde007a9a 100644
+--- a/drivers/iommu/iommufd/pages.c
++++ b/drivers/iommu/iommufd/pages.c
+@@ -781,6 +781,7 @@ struct pfn_reader_user {
+ 	struct file *file;
+ 	struct folio **ufolios;
+ 	size_t ufolios_len;
++	unsigned long ufolios_count;
+ 	unsigned long ufolios_offset;
+ 	struct folio **ufolios_next;
+ };
+@@ -800,6 +801,7 @@ static void pfn_reader_user_init(struct pfn_reader_user *user,
+ 	user->file = (pages->type == IOPT_ADDRESS_FILE) ? pages->file : NULL;
+ 	user->ufolios = NULL;
+ 	user->ufolios_len = 0;
++	user->ufolios_count = 0;
+ 	user->ufolios_next = NULL;
+ 	user->ufolios_offset = 0;
+ }
+@@ -843,6 +845,7 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
  
- bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
- 		unsigned int ref_count);
-diff --git a/mm/memory.c b/mm/memory.c
-index 8f1ed4cadd0f..cbe80b73eba0 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -2113,8 +2113,8 @@ static unsigned long zap_pte_range(struct mmu_gather *tlb,
- 	pte_unmap_unlock(start_pte, ptl);
+ 	offset >>= PAGE_SHIFT;
+ 	user->ufolios_next = user->ufolios;
++	user->ufolios_count = nfolios;
+ 	user->ufolios_offset = offset;
  
- 	/*
--	 * If we forced a TLB flush (either due to running out of
--	 * batch buffers or because we needed to flush dirty TLB
-+	 * If we forced a TLB flush (either to release batched
-+	 * references or because we needed to flush dirty TLB
- 	 * entries before releasing the ptl), free the batched
- 	 * memory too. Come back again if we didn't do everything.
- 	 */
-diff --git a/mm/mmu_gather.c b/mm/mmu_gather.c
-index 3985d856de7f..edc1a03c365c 100644
---- a/mm/mmu_gather.c
-+++ b/mm/mmu_gather.c
-@@ -179,10 +179,7 @@ static bool __tlb_remove_folio_pages_size(struct mmu_gather *tlb,
- #endif
+ 	for (i = 0; i < nfolios; i++) {
+@@ -859,8 +862,12 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+ 			} else {
+ 				int rc = folio_add_pins(folio, npin - 1);
  
- 	batch = tlb->active;
--	/*
--	 * Add the page and check if we are full. If so
--	 * force a flush.
--	 */
-+	/* Add the pages before deciding whether we need to flush. */
- 	if (likely(nr_pages == 1)) {
- 		batch->encoded_pages[batch->nr++] = encode_page(page, flags);
- 	} else {
-@@ -190,6 +187,11 @@ static bool __tlb_remove_folio_pages_size(struct mmu_gather *tlb,
- 		batch->encoded_pages[batch->nr++] = encode_page(page, flags);
- 		batch->encoded_pages[batch->nr++] = encode_nr_pages(nr_pages);
- 	}
-+	/* Flush pending references well before new references are refused. */
-+	if (unlikely((unsigned int)folio_ref_count(page_folio(page)) >=
-+		     FOLIO_REF_COUNT_FLUSH_LIMIT))
-+		return true;
-+
- 	/*
- 	 * Make sure that we can always add another "page" + "nr_pages",
- 	 * requiring two entries instead of only a single one.
+-				if (rc)
++				if (rc) {
++					unpin_user_pages(user->upages,
++							 upages - user->upages);
++					unpin_folios(user->ufolios + i, nfolios - i);
+ 					return rc;
++				}
+ 
+ 				while (npin--)
+ 					*upages++ = folio_page(folio, offset++);
+@@ -1251,14 +1258,14 @@ static int pfn_reader_next(struct pfn_reader *pfns)
+ 			return -EINVAL;
+ 
+ 		rc = pfn_reader_fill_span(pfns);
++		pfns->batch_end_index = pfns->batch_start_index +
++					pfns->batch.total_pfns;
+ 		if (rc)
+ 			return rc;
+ 
+ 		if (WARN_ON(!pfns->batch.total_pfns))
+ 			return -EINVAL;
+ 
+-		pfns->batch_end_index =
+-			pfns->batch_start_index + pfns->batch.total_pfns;
+ 		if (pfns->batch_end_index == pfns->span.last_used + 1)
+ 			interval_tree_double_span_iter_next(&pfns->span);
+ 
+@@ -1320,7 +1327,7 @@ static void pfn_reader_release_pins(struct pfn_reader *pfns)
+ 		if (!user->file) {
+ 			unpin_user_pages(user->upages + start_index, npages);
+ 		} else {
+-			long n = user->ufolios_len / sizeof(*user->ufolios);
++			const unsigned long n = user->ufolios_count;
+ 
+ 			unpin_folios(user->ufolios_next,
+ 				     user->ufolios + n - user->ufolios_next);
 -- 
 2.56.0
 
