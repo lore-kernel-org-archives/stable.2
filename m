@@ -1,78 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795997874;
-	b=WNq1zKGyhxH9Dfk2oUg18aiaH3hAsvc3gzsWfcyUVTbZJjP/RrJJmRVMv7HVSDwEKOxf
-	 DPXND2Yi7d9aPtctGFDdDELbDZMgANAsmqgEApLYbmJSDT8oVmi7S8kZRSMD8pZQvpPo1
-	 RKvcgIUYU7SUyfys3rcJIgIXB715VHkLHDFt2JUiPqrV74aFWyoNaOIYEWxnQMwwQFxoj
-	 0Iqa2KiOqe3x49alh2vhP8QcFn/Wv9oMNdUd8XUvCQ7yUKm5I/x82AhvwJu01xnBIEEqj
-	 dyy8nYl4kodY+en8pgwL2DSbbLOax3+0JtGntrwkVMuAyDBfQnow6yzY4odtSfjoHPg==
+	t=1795998033;
+	b=D43muljplAjDdjdocAGmegz57Dh3paN6TJL9seARKGcJHQJlkwZASi8LVKEcjtf7MA7c
+	 RzUb27Y+l7y+hEMFxjAKH4dU0rDy8nKFN6TLvqj8pl7Z/fIKWTzhVYZRge/4CN3b/KD9+
+	 3S84uvNFkFiyEFy+vvKZFyDlXpX2RrKfBvxYWXCoVrKXqmcEPB6WCtrlY61fPYNi+w4Ua
+	 6UOPpzdsv2aD2KqxcPSjsgcnLn6DsWP49AA84fCtsJNV7aYGDx1O+hWhQKj7uu4hPxeYj
+	 xNnQHoootSgMsOBSfU4Y2gyCVhldsy+vntbAI8XvEvrIooRAyrdlS+bX9m/697ODvCQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997874;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=X75V3MmR8yQsKKTfzAJnfC4ZGVSsyjMLypAd6xQ/TxM=;
-	b=Jy3wAa1+jknUYX2t7S59aHBTM2YoK9/r4AuNXzSj/9pAFYfx0u3auCyWP0CzNBQIm7E7
-	 N4944DijZwVonMAwyjhJgmJl6lo2u74uBQOpSL9K80DoSYKX2+57Xz9pUFIDsC66XPc6Z
-	 889megSHXOdk+UJn7KFT8XtjdnjhZswlgpKKcCt0c6kedhkzZsIq3AEGG1lUrT3UYCSB6
-	 sj4FeuVxB9FSIe91uUe1o598kVH8RBzWKVZcvrbMv1Ae1ol8PJRNc6jDdt/0yNdbeyVLl
-	 y3+S68UgNJG0uOzq/wcC6U8WCAO2CL09wMJj68vQkaOAQu7frb+uP5ATQI8CUYNZfUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998033;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=+aivzp16wRhXp3Ycp5j6KAlHcqXF79zqRc6cVFQvgfg=;
+	b=Dhxajq/20vPleQU91+BMgHNwBiRelainKm7k+zl7IfyoEFSSou8cAEyxjk4zbBnV/WAl
+	 YCwOuWKfKEdpXauIHIjIHtq7qVF2JTbqAcWM0xGNGjzhl92k48XsYsWyJ7JFuyxmc/YtP
+	 NunnXJ13DVIlkPIm0C8xCFtXs/9v1I1Cww3ioEK/v/1c0Ulg9rcIMM82VIYC+8e7Vkif7
+	 IMkCX6XjEOUcWdCizowCSgzG9p1u8QtqFSKxvboBh2n9lhkqIAi4TqAY0u9Y3EVy150lD
+	 5hPfbvUnkdWdCRcMTp7MFjV+X0/e/rFa6aUqQSmNvz6SS900mmxgANkq4ncl2ApY0Zw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sw4+bVds;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4D0606A31C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 00:17:54 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sw4+bVds
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795997873;
-	b=24UT8xgpNbdQCBzl+tnCLM6LbVhjbln8YxpZRuHeVaffZxjw/1etJ/jEDjNTSoD3bXZJ
-	 mUvtPCocTG3lfRvKDrlRUSnDFpTcIWy+VKxnj6NlI7EJRYQHJSnDibXODPm4VGA3ew+CT
-	 BvjMXUkBfDpsEWKMjZhz3QKWBrWIU6Vzt6HhzTWJgdFWR+xk0+0g5TeyKQts5HzqMwRgG
-	 m7gOr4HfR2zTjGiP+iwbnFM/eNlfxckMk6K0/NtPnvkccYCsjmRE/kAkRgeLa+qZiaKfJ
-	 ZgJ7giM4teCb1f18jHPmHEP4B4/zld4ZJ+Ul03MBUB4kzWeJ3O7uqKzM7jesYRBOHCQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795997873;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=X75V3MmR8yQsKKTfzAJnfC4ZGVSsyjMLypAd6xQ/TxM=;
-	b=f5uqikaX5IOjD2X3EKLO0nDnhYFuLkiMNkqBKEoRPPo5ipEjafEiaWmDPaILOtVCgUzw
-	 UHxo50pwqYUaPHmTpnHRjPPNalyvNxUgbxyK9caYnUTrsN3KV0tZN2ot/pEt29zWoGBcy
-	 Kyyg2nBjgM6++uKoLk56sN9gC3LuVil9kGDv0GNpuY8r3tmcn3Eu4evVYsoWg0TuNpxea
-	 I+lf63MdIrG6QP9mIfgjWMPZpYGxzkBkzQ62n8EXL1F9FWhCFjq2/LpmBrH4O9GHq1vsb
-	 Tb4o8K5WDJeyyMknyhqHQqfYbJyl+PiWMmtJFJVgi8/17M5QWZfmtZwlZZYFoE3+QjQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=RQxeCEVr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ACD341F00919;
-	Mon, 30 Nov 2026 00:17:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997873;
-	bh=X75V3MmR8yQsKKTfzAJnfC4ZGVSsyjMLypAd6xQ/TxM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Sw4+bVdsXtyxi54dF6KfIxQphCjtgCf1YrAFEBEvXhQHx7SGvqrx7Vh1FxrB2mV7O
-	 synNpBzpV9MEGvo3146GQ8DWFsYnY5FjYznfe2bqvwepp/lLes1z41qeBDzLfi4klx
-	 AWql6Kyqu8O3Rc+rG+O28e5VgTDr427EjX/W2n2Job7hzgzm7E3+HSe7/3qLRwZ4iv
-	 vNhdF3T1I8V31VcRNvRa7L4W9q81bQmIpxtDPmmk7a8rfqsYWh2h6H2Cb9/RfgmXxE
-	 /4SDHueZyK8IF/+9K25aiUVnkUG/BRkrFi/A5RKmzA26EXiGC69t0IZ+/2wK1thjid
-	 4i696iNhjGbCQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4278A4E60D;
-	Mon, 30 Nov 2026 00:17:46 +0000 (UTC)
-From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Mon, 30 Nov 2026 00:14:02 +0000
-Subject: [PATCH 6.1.y v2 2/2] nvme-tcp: sanitize request list handling
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23528606A31C
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 00:20:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23528606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=RQxeCEVr
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-679a2b5fe87so8828291d50.3
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 16:20:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795998032; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AXM5Ujyf+TRep/hr/YZD8OoatJv5Rgc4RLaEmVKBU3dzpis+LSmRwkZI9h0r0F4e5d
+         qlqfjSchM2Tw06RH3AK6OoU17UP+BW5B2cPm+kGTlVYihWa9Gxzomw402helIcREmAJ5
+         nAkZUf4RLvIuttnfav6pJUD4O4sYQEea3z1kQMPxnPMLKcbJl45att67YLIxcNIlAsYz
+         5W/Xxdbrh1jTX5B2yOF04KyVQlrvvSa+i/ZPHqibmsxwRHHHXihwR6zulQ+2AzSeVYZZ
+         AwOQrKK44A2METBJ1VAOZ23AD0BktmSsXQmbQ6yqIwF7KMOHgCbYSdo40Th9Gzg1PSsK
+         91SA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=+aivzp16wRhXp3Ycp5j6KAlHcqXF79zqRc6cVFQvgfg=;
+        fh=0GQSzbd8y2YSkaA73Jq1MGflzu2STX7fxawba+wJ4aI=;
+        b=Dg8uV/VCLqNedM4TeUuLPwKwsbLrBFAOfiUSo0l0B6fM+69L8l+BeLObFhux8gWGYV
+         kMZvEoREF0+W+Z4go94fBpx5XNH88Q+4JGaYqO2sclRP8L8aT64jmevXGTCIbWJnAx8z
+         SNZH/k93ieaNyB+/KjTtCic5Xk41SIRGiBpW7EqNEmf7aSaY2W0dy3p9Pj5+p5GYp2Fe
+         vUZM3GGP41nbsUzpTeweI/YdouvyE9ck0YSmrSFbelRj3RKN9EogLap7mBhaoXIQFsBh
+         C9eXbKFrGXTeanu4ICslzQGHx0Nc7Sf+uR8JrJb4FgmHdXYGAz1lLTrYAmvQTPngbaYb
+         RfOw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1795998032; x=1796602832; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+aivzp16wRhXp3Ycp5j6KAlHcqXF79zqRc6cVFQvgfg=;
+        b=RQxeCEVrBIYpPIw2wepaaJu3zd4TsYo98lJ6rvWJUze62g1+LWuLiHakFD0LUyxzAg
+         udFOo0Ihb7z4cLyhdi9OAjVK+BJObETKFQqJBHr/niHYjcNsMVGDqHqw5IEgDVkDeHVi
+         p0RPuJKplZCW9QS5OKtoNkepac2i37uylsUvE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795998032; x=1796602832;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=+aivzp16wRhXp3Ycp5j6KAlHcqXF79zqRc6cVFQvgfg=;
+        b=WGuggexGrt+HHXJyZU+Huw6wVHGKnQLhc7RmFjCSiPctpfd2Ep6wXPFnHWtOQo1Rmb
+         gVLnbNWLF8TPmCrQCk6LxCwmJvXso0vGN9n+gMctjSMz4Gy47Kj6Trn/ebztRMXKMmDA
+         r8v1zh4EFfEtiOnZxbxCUxSSMTJm1+XXFgv9n21B2oNxo0tF+Q09e4V15K98ljHOfOyL
+         miTA1kdOgUCUM0SSuMCVxBTafHx7qMyjXjt2i7fptiCsQL5v+BFm3qtZ031C90YNb3Jt
+         OhVYb0PIYSvJ3cI10EyyeXHckllIp4xRlLxOAfiflya+W1A2h4mBn2y4pKotzl7JQTD1
+         PKCA==
+X-Gm-Message-State: APuU4Z/xL//ybSbWR/o5mPyKkdk6nPutsSei6eDZmMW5j95CQfwaK/du
+	5C4fu5o2l3BzDJWTh7JZ3JLKAoDHFcT1Lwy3VtGbbBSrH8Ee+Wzl2BY/yBOWOwyfZHpFis6qbpa
+	1t3tAlBYVehn3UwPqsl9qIfOviYeyIwKceLsSmdog8dOEOQS+A8sdmQ4=
+X-Gm-Gg: AZFdTZfHmql0kWu5iBUzEwQ0x0n4bxwnn/T4IQIbA+pLGcssOmeQ0EZMqvWDlSUuDfu
+	RxUKAKfXOVM/OMr8pzW4fOrXJxB/595sdkZ5MFyYDy+UPuweHQ7gH65a2igvltWGQnmeKrKXEyb
+	DFn9GGMa1xTMou2NKWg6MIB5FfGeYMk1vBu4xGTpO9GxY3/6SXZIgT13/FsXRv6tYaU0MTBoad4
+	6H+vVc6R5shPRocX1D3xuk9UAjipdav9Ox0TmOiXoitP7ecRTl8EkxhlEaShZcW2mI3YWG6vuXP
+	0voP0jltbXq0EfsV8cG7tSHIn2SAakPyiYq2Q8phz5WbbEgaL7ags5IlvqYIiMe4UbyVKywlSkD
+	tdoKVBp77siKcwT2eOLzsuPHqKYbnBIXN3gJYXmhexuzrWMQ3anq9PXMnKrlBdBAit7p/my+gfB
+	ZHwOCn7OgSko4zKasI4bqrs3PjNhImico5ztQ2nx9ckd7aP3nZxWX5u02/tCX/yaqdPHOTZsSvV
+	7CGvwp+uWquTCgfWdJqRmm9D2F8NEqbMhyk
+X-Received: by 2002:a53:d005:0:b0:67c:8ea:be19 with SMTP id
+ 956f58d0204a3-67df44c20c3mr8631602d50.104.1795998032086; Sun, 29 Nov 2026
+ 16:20:32 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 29 Nov 2026 18:20:31 -0600
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,106 +103,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-nvme-r2t-61v2-v2-2-bcb5d92ced96@certik.com>
-References: <20261130-nvme-r2t-61v2-v2-0-bcb5d92ced96@certik.com>
-In-Reply-To: <20261130-nvme-r2t-61v2-v2-0-bcb5d92ced96@certik.com>
+In-Reply-To: <2026-11-28-1-daily-reply-0023@kernel.org>
+References: <20261128-nvme-r2t-61-v1-1-2c1875964e5c@certik.com> <2026-11-28-1-daily-reply-0023@kernel.org>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Sun, 29 Nov 2026 18:20:31 -0600
+X-Gm-Features: Aa3M54pu-2NbRzWYSeY59HA6gWvjVRGZ5WKkrzVFSYsjvFYBtAmyNG-4z3ADvPk
+Message-ID: <CAFaZ9eq6=+xDDs36buZG76hc9fXaG157AOQjrqTR3ME735CjHw@mail.gmail.com>
+Subject: Re: [PATCH 6.1.y] nvme-tcp: sanitize request list handling
 To: stable@vger.kernel.org
-Cc: Hannes Reinecke <hare@kernel.org>, Sagi Grimberg <sagi@grimberg.me>, 
- Christoph Hellwig <hch@lst.de>, Keith Busch <kbusch@kernel.org>, 
- Jens Axboe <axboe@fb.com>, linux-nvme@lists.infradead.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795997640; l=2511;
- i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=B3Xv/awJWbeOaZBaXvQSD9RVZXeL74n+3KGNSyaKnFc=;
- b=LwU+pJ1gMMhpRfu5EstoPmErfyLlw3zU44VjD+rLmXDGcmiaj6c1nyXLp1p/JhjNsAKfGoLAp
- RkIHgNmk44OBpty3Wb77XE36zHJpe3726q4KJRYQgwAa/UXGLxHifzM
-X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
- pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
-X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
- auth_id=1647
-X-Original-From: Dickson Wu <dickson.wu@certik.com>
-Reply-To: dickson.wu@certik.com
+Cc: Sasha Levin <sashal@kernel.org>, Hannes Reinecke <hare@kernel.org>, Sagi Grimberg <sagi@grimberg.me>, 
+	Christoph Hellwig <hch@lst.de>, Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@fb.com>, 
+	linux-nvme@lists.infradead.org, 
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Hannes Reinecke <hare@kernel.org>
+On Sun, Nov 29, 2026 at 06:59:50 PM +0000, Sasha Levin wrote:
+> Could you send the 6.6-style backport instead: d6b3358a2813 ("llist:
+> add interface to check if a node is on a list.") as a prerequisite,
+> then 0bf04c874fcb ("nvme-tcp: sanitize request list handling")
+> unmodified, so that 6.1 matches 6.6?
 
-commit 0bf04c874fcb1ae46a863034296e4b33d8fbd66c upstream.
+Done, thanks! v2 is out as a two-patch 6.1.y series: d6b3358a2813
+first, then 0bf04c874fcb in the 6.6.y form, with only the 6.1.y
+three-arg nvme_tcp_queue_request() context differing.
+Message-ID <20261130-nvme-r2t-61v2-v2-0-bcb5d92ced96@certik.com>
 
-Validate the request in nvme_tcp_handle_r2t() to ensure it's not part of
-any list, otherwise a malicious R2T PDU might inject a loop in request
-list processing.
-
-Signed-off-by: Hannes Reinecke <hare@kernel.org>
-Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
-Signed-off-by: Christoph Hellwig <hch@lst.de>
-[ adapted to 6.1.y: async queue_request() has a third argument ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
----
-Same added and removed lines as upstream; the only context
-difference is 6.1.y's three-argument nvme_tcp_queue_request().
-6.6.y carries this as 8f27d152b2a5.
-
-Tested on 6.1.193: W=1 build of drivers/nvme/host/tcp.o on base
-and patched, no warnings; both kernels boot under KVM and complete
-an NVMe/TCP loopback connect, I/O and disconnect.
-
-The backport and the test runs were prepared with AI coding tools
-(OpenAI Codex agents, with review by Claude). I went over the result
-before signing off.
-
- drivers/nvme/host/tcp.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-index d434c24e035d..d9bd7b757d3a 100644
---- a/drivers/nvme/host/tcp.c
-+++ b/drivers/nvme/host/tcp.c
-@@ -386,7 +386,8 @@ nvme_tcp_fetch_request(struct nvme_tcp_queue *queue)
- 			return NULL;
- 	}
- 
--	list_del(&req->entry);
-+	list_del_init(&req->entry);
-+	init_llist_node(&req->lentry);
- 	return req;
- }
- 
-@@ -494,6 +495,8 @@ static int nvme_tcp_init_request(struct blk_mq_tag_set *set,
- 	req->queue = queue;
- 	nvme_req(rq)->ctrl = &ctrl->ctrl;
- 	nvme_req(rq)->cmd = &pdu->cmd;
-+	init_llist_node(&req->lentry);
-+	INIT_LIST_HEAD(&req->entry);
- 
- 	return 0;
- }
-@@ -740,6 +743,14 @@ static int nvme_tcp_handle_r2t(struct nvme_tcp_queue *queue,
- 		return -EPROTO;
- 	}
- 
-+	if (llist_on_list(&req->lentry) ||
-+	    !list_empty(&req->entry)) {
-+		dev_err(queue->ctrl->ctrl.device,
-+			"req %d unexpected r2t while processing request\n",
-+			rq->tag);
-+		return -EPROTO;
-+	}
-+
- 	req->pdu_len = 0;
- 	req->h2cdata_left = r2t_length;
- 	req->h2cdata_offset = r2t_offset;
-@@ -2376,6 +2387,8 @@ static void nvme_tcp_submit_async_event(struct nvme_ctrl *arg)
- 	ctrl->async_req.offset = 0;
- 	ctrl->async_req.curr_bio = NULL;
- 	ctrl->async_req.data_len = 0;
-+	init_llist_node(&ctrl->async_req.lentry);
-+	INIT_LIST_HEAD(&ctrl->async_req.entry);
- 
- 	nvme_tcp_queue_request(&ctrl->async_req, true, true);
- }
-
--- 
-2.43.0
+Thanks,
+Dickson
 
 
+On Sun, 29 Nov 2026 13:59:50 -0500, Sasha Levin <sashal@kernel.org> wrote:
+> > [ adapted to 6.1.y: open-code absent llist node helpers ]
+>
+> Could you send the 6.6-style backport instead: d6b3358a2813 ("llist: add
+> interface to check if a node is on a list.") as a prerequisite, then
+> 0bf04c874fcb ("nvme-tcp: sanitize request list handling") unmodified,
+> so that 6.1 matches 6.6? This one open-codes init_llist_node() and
+> llist_on_list().
+>
+> --
+> Thanks,
+> Sasha
