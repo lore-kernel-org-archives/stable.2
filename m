@@ -1,73 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796030669;
-	b=JKfb8wJTOVTjdA/GVJ+Gta2+QX9elJ73DFqBJNedYaTbEeStBZY/HuQK26cotjVgHz3h
-	 tZg6YLOMgRfNhyPYDFmZmyJj5OW2HkZESIdoDN3zoODgqOZwtFGq1f403HCtz0+Clarbp
-	 tLu2FJYYxS+j6VRs+YfJYAHPeuqaIHTg09tVuzSeUgi5+V6v7QjcxiVs73/Hln5s4A4yY
-	 IRScQSltaq4Hwi7h9juTGCbhlnO0jnJN+lsqMYMC+igYqcGSfUrnNsCwmOf5EWZRS9peP
-	 t6HUvNBr64foiuuhVcAh/Rdl41HPZl4x2zLB0iZi90gvnGz+uSdgiUHHy/Ikwpw3fHQ==
+	t=1796030779;
+	b=jXNTFMT5qUjsRgCEMZfdyQ/3J2msufFvDfRkZ3Siyc5KUQOdZ5J7L4evRvZb2SRScFuz
+	 3BpL4j0r/lNyqKjeooY7zAVwkPaQpor93Hg1vrwgB+PDkD+vHNlsm7hwGzuLHhFsgS19o
+	 DUMqj8Q4Sef484JL/EZ+lgfKxikDymBij+Vq7bj7T2ina9KMISqSduIlaqHzkkjn9yt7b
+	 0cyA4S+a9FrNKAGMy9fxfe8Ll+Eb5ElYNU7ZJZH20fUAavUx4kIO4V/e845u3mZw4pha8
+	 r/sySYy93vJDAeNAMukHCzfdvF2I85cix08GvxvpW9oWdf+EhubY0xG1IWAicESpEqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796030669;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CC6OG2JUGE9FfGT2ftbvkZwCgijXRvUsATlzGjAbHio=;
-	b=NS2wbBFFc2fwIvo2VtCgh4c5CWUIypTqRtjRE8DezxHjP1RvKgkU7QvEb7PCwtFTn7ZU
-	 ctRHZv3lwPICaSJuRnyjJurNPy9lEBfQQHDr6vW80zGA/T+r0osp6JKOfcJRcf11I0rGX
-	 pEa6SgPnSRhH5EERrIuKUugGePo3XbB2oWky3V89vhtZkxKuQz0EfIS5bkbBtJNdaKYZl
-	 BS9nAe/6Zgym44QniO2NzXfe26UKjhlbKkjzgspuxsSn4/F68t5KL4ayWdAK9g1COs2aV
-	 Md8mNEJnVje2vuX3vuS9Bz4YfOggSwfv8BiYRlgzemvldWKC3NrLOJwIZ33Qv7Nt/mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796030779;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=GhSYMSnbmwfdV8WtY8RK3XGxc6k3FObENPFH6Z5osSY=;
+	b=AejwChLcBiuRC3j7SkrJco4fkXLSK99ghFZJVSd/Vv7Up9alizWmWbHuNMI8uSDdeHC7
+	 QRYF2vbmoguR0l2Ls7jumujiIA86B/hqq6OS+q3f89OeenrNQ6ro+i9m42PBJsD+NGZYa
+	 4eeGWJbaUcYId8zTcn9bS5X4ju49WVxFylu9ubpneQVlPk2rbFtSIJnX88wnGMrqV7Z76
+	 wL4qBXv47OrROqR7N4Mwz5PnZ6Dvp2Whq72nO5GaiPz9hpkKzzGb0bB8CVlqpsRCrqQw8
+	 V+cpe5ZZpUMiBNnaBc7zFilhdIs4U1DTPnHh8ABc/Pj++wRnmO8vy91PfKziJTYLSDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gH26lpJh;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NLD3E+26;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947BB606A31C;
-	Mon, 30 Nov 2026 09:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 947BB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A9B606A331
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 09:26:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36A9B606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=gH26lpJh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796030666;
-	bh=QGiukGp7ThVyXf+A2yhpqHTSb37rpmp2nZ8+fv0q1wk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=gH26lpJh7Yb2c1md6yN0/vmXQy5tvlGAxS0lkbof59amI6GGkIRB02DVgByNx2Vut
-	 jDZ+oWD8KXGJ7O0oO1+ljt+cZyvAoblhZnA9TcMU4Ir01gjehRzLk3eVQhCEbMDKBU
-	 IwIU916u3qmVbHfqvDST2Yk8h6sowSYZ/CJ5kpJlev+i77b9S2gZcCGPmkxfipHfGK
-	 TQt6qaOQu477PH4m4DYVZwG+A1Y/GmFE3O0iBB+95vUX0WZ9/Rq+bkhOUbCryAHDvj
-	 CdJIj0KqPzbMxl4oXskMS+TITku1AqAP8tdk22Ks4yJuP+HTt1A6eGrHO/tN4JYS9P
-	 Wyg04jxxGLKUA==
-Received: from fedora1.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id D312F17E0883;
-	Mon, 30 Nov 2026 10:24:25 +0100 (CET)
-Date: Mon, 30 Nov 2026 10:24:18 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Cc: Matthew Brost <matthew.brost@intel.com>, Danilo Krummrich
- <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>, Christian
- =?UTF-8?B?S8O2bmln?= <ckoenig.leichtzumerken@gmail.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Luben Tuikov <luben.tuikov@amd.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- kernel@collabora.com, stable@vger.kernel.org
-Subject: Re: [PATCH] drm/sched: Sanitise wqueue_start/wqueue_stop/is_stopped
- interleavings
-Message-ID: <20261130102418.68ed62fd@fedora1.home>
-In-Reply-To: <20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com>
-References: <20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NLD3E+26
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so82909745e9.3
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 01:26:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796030777; x=1796635577; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GhSYMSnbmwfdV8WtY8RK3XGxc6k3FObENPFH6Z5osSY=;
+        b=NLD3E+266GSaebJCoX5CaIHfeRADlm6Dmznfsft/NUt3i1cF4t+RorTRHwlpULyNHZ
+         5oDeVLPq6WtI6IAFhJfKkKjxlHaQLe5sDRatVg3ZKlEyoK18F8i7f8aVvg0rnVwfS0Bc
+         S7JLsvylgGOoy9SCVTdz90Tv5zL2dv7nG7cv3gHqyHdZN6ocb0XJOPNVPi/zhNDV5ijQ
+         Pk94y4O1byq4ltQAYf6Gs+rPk2zTkt34Hx+ta3TuclwEuc35wY1qz/WzWpTPL97DsfsD
+         J+CeBQdnLMw6Uc4icn1RfQwkHwXKGrTcr8DSozt2ZP1TDUtEvzg31Can+G+F3t8iQmgg
+         hXhA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796030777; x=1796635577;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GhSYMSnbmwfdV8WtY8RK3XGxc6k3FObENPFH6Z5osSY=;
+        b=vBkjFFFypdcRBcc2yjAgPZFBaO81lZ/be/J7HR6M52NTAAvEDOq1InAHNyD7GQ6LCU
+         gkrM1JnJ/JgHOg7RvlLh26nEeONaLRvVRdCu/lr/AcwhAaIjVkzqi9zyHZLlcdxDdo5J
+         lN/AxjhrrwqwPcUBHGU83gocuuP/cuj/cRfpL9Bi9vWq/a7LDZKQD2afgZRVxnZ7Iobx
+         kaz6J6U2pA6u2Zf1u0f4bZxje1bPZR6bC87bnHL28TCpzOBea5Twt/O0HmxcnaiCpiLK
+         YNwvEFwZS+jLHMcokdJ5d3I2jI88UU6+RvfyZZ7eOOKk8Z/ZphQuXqvzq9PIPzfotiJo
+         ikWQ==
+X-Forwarded-Encrypted: i=1; AL+hErH05YNL6CKR2fdrqrJvktb7WnzNT2b0HVAgSQpijihRP5RzSUIbbE7ReEd/1D//ez6I8wuyO3c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vsvkySYoLoyNwKV6xTgDoK+LG6D8/T1nRdGhEmTmitU9gBbeB
+	9SOMaCdv5NmCKwtiQGyQ4YVoQf8kCMZ03smXXzVekkSmPPxQd2ws6OkUgwMYQ8/PRg==
+X-Gm-Gg: AZFdTZcEbK/jAaRtjpTue4BWfOF+y+9hpUZHR/s7NwPlQ16+zocytWuqjo3v6a/7imd
+	eaRBkOq7vCq/8C/ko7X6oq/rnN8RrFcjODzJ0j3W4gsUMk7tAc4V66cMHyLAgwUzxt4LD6AN8DE
+	B6bi57wJD5XxLHE79nWhfxDuCN+eoFRYti56UgCD/K6Lov5U0h1TflJlxyxyQB+YF27bhs97OCa
+	V5l5q0xmbsVmiMS83MajvlQJHbp9qgqYtIzjDNOwXRe72mUdjTrLliG+Ix/uKiPaoKhrSwobgw/
+	Ge9JYkL1WXSZ1Fgp8ayceKiyQMjGxT2iUI6ILoAGKPig069Kc1578oXpDR5rZw3C1ALabH/yqQY
+	bsRXTX8LrrlPCZfSsazFpDFpaFI7/1s24F3w8r4Fd84bSGd9PZ5GESq6Z5SJNKJwbB7lRXmNf0C
+	8rtG1x7SS3KJTjBjqjR3gC3X4Y/Ek6nKmLxFaLxxpB/gWuEGbeyrEYvcoEr8FuEqKXQUzJa+9jy
+	HGbV6KcYyNz6UE/P2Rk+oJ5tuzhz1HlbfAbPc8gArfa0oIgyjT+JeABXyb2MWCYjmoPr12ORjdr
+	86WnfFE/vvtoQzWhhr0W2wexRZ5hz6Mbf47snt/wFQYcv3XUxBFAkr/lCPDmWH/1NAGRIXUqXIw
+	9j87LWmopBI09f03oiqdMlg==
+X-Received: by 2002:a05:600c:530e:b0:4ba:eb:eb9b with SMTP id 5b1f17b1804b1-4bb8880aba2mr642776165e9.8.1796030776773;
+        Mon, 30 Nov 2026 01:26:16 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f1b2sm58955878f8f.25.2026.11.30.01.26.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 01:26:15 -0800 (PST)
+Date: Mon, 30 Nov 2026 09:26:12 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: oupton@kernel.org, kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, joey.gouly@arm.com,
+	seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
+	catalin.marinas@arm.com, will@kernel.org, kernel-team@android.com,
+	fuad.tabba@linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v1] KVM: arm64: Use CNTPCT_EL0 for hyp trace clock
+Message-ID: <aw1BNG-g5fAkN4l0@google.com>
+References: <20261127212743.1139739-1-vdonnefort@google.com>
+ <86se0lxpti.wl-maz@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,238 +101,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <86se0lxpti.wl-maz@kernel.org>
 
-Hi Nicolas,
-
-On Sat, 28 Nov 2026 09:27:07 +0100
-Nicolas Frattaroli <nicolas.frattaroli@collabora.com> wrote:
-
-> drm_sched_wqueue_stop() will WRITE_ONCE 1 to the sched's pause_submit
-> member. This member is checked (with READ_ONCE) in every
-> drm_sched_run_job_queue() and drm_sched_run_free_queue() invocation,
-> which is how the two work items drm_sched_wqueue_stop() cancels would
-> usually get re-armed.
+On Sat, Nov 28, 2026 at 09:34:01AM +0000, Marc Zyngier wrote:
+> On Fri, 27 Nov 2026 21:27:43 +0000,
+> Vincent Donnefort <vdonnefort@google.com> wrote:
+> > 
+> > trace_hyp_clock() reads the virtual counter (CNTVCT_EL0). Under nVHE
+> > (and pKVM without hVHE), loading a guest with a non-zero offset applies
+> > that offset to CNTVCT_EL0, corrupting the trace timestamps. Use
+> > CNTPCT_EL0 instead.
 > 
-> However, this is of little consequence on SMP systems, where the effect
-> of WRITE_ONCE is not guaranteed to be ordered with READ_ONCE calls on
-> other CPUs. As a consequence, during drm_sched_fini(), a work item may
-> become re-armed after its call to drm_sched_wqueue_stop(), and run into
-> a sched->sched_rq that is now NULL, dereferencing a NULL pointer.
+> pKVM mandates CNTVOFF_EL2 being 0. Has that changed?
 > 
-> To fix this, add a pause_lock mutex which prevents queue starts and
-> stops from interleaving. This lock also guarantees that the wqueue
-> remains stopped during the drm_sched_fini() teardown.
+> > 
+> > Cc: stable@vger.kernel.org
+> > Fixes: b22888917fa4 ("KVM: arm64: Sync boot clock with the nVHE/pKVM hyp")
+> > Reported-by: Fuad Tabba <fuad.tabba@linux.dev>
+> > Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+> > ---
+> >  arch/arm64/kvm/hyp/nvhe/clock.c | 2 +-
+> >  arch/arm64/kvm/hyp_trace.c      | 4 ++--
+> >  2 files changed, 3 insertions(+), 3 deletions(-)
+> > 
+> > diff --git a/arch/arm64/kvm/hyp/nvhe/clock.c b/arch/arm64/kvm/hyp/nvhe/clock.c
+> > index f3e2619db4e4..ea4412e6737c 100644
+> > --- a/arch/arm64/kvm/hyp/nvhe/clock.c
+> > +++ b/arch/arm64/kvm/hyp/nvhe/clock.c
+> > @@ -54,7 +54,7 @@ u64 trace_hyp_clock(void)
+> >  	u64 bank = smp_load_acquire(&clock->cur);
+> >  	u64 cyc, ns;
+> >  
+> > -	cyc = __arch_counter_get_cntvct() - clock->data[bank].epoch_cyc;
+> > +	cyc = __arch_counter_get_cntpct() - clock->data[bank].epoch_cyc;
+> >  
+> >  	if (likely(cyc < clock->data[bank].cyc_overflow64)) {
+> >  		ns = cyc * clock->data[bank].mult;
+> > diff --git a/arch/arm64/kvm/hyp_trace.c b/arch/arm64/kvm/hyp_trace.c
+> > index b9404496f977..06d6bd7aeac7 100644
+> > --- a/arch/arm64/kvm/hyp_trace.c
+> > +++ b/arch/arm64/kvm/hyp_trace.c
+> > @@ -510,8 +510,8 @@ int __init kvm_hyp_trace_init(void)
+> >  			per_cpu(timer_unstable_counter_workaround, cpu);
+> >  
+> >  		if (IS_ENABLED(CONFIG_ARM_ARCH_TIMER_OOL_WORKAROUND) &&
+> > -		    wa && wa->read_cntvct_el0) {
+> > -			pr_warn("hyp trace can't handle CNTVCT workaround '%s'\n", wa->desc);
+> > +		    wa && wa->read_cntpct_el0) {
+> > +			pr_warn("hyp trace can't handle CNTPCT workaround '%s'\n", wa->desc);
+> >  			return -EOPNOTSUPP;
+> >  		}
+> >  	}
+> > 
 > 
-> Additionally, use disable_work_sync during wqueue stopping to ensure
-> that no previously stopped work item can be re-queued during the process
-> of stopping the wqueue. work_tdr in drm_sched_fini() is also disabled
-> rather than cancelled, so that no stray work timeouts can trigger
-> anything of concern during teardown.
+> This is a bad idea. Virtualising the physical counter is extremely
+> expensive, while the virtual counter is basically free. On top of
+> that, nVHE is a dried up turd we shouldn't invest any effort into.
 > 
-> Finally, use the smp stores/loads to set and read the pause_submit
-> member, so that drm_sched_is_stopped() will observe the results of a
-> start or stop operation in a properly ordered fashion, so that drivers
-> which use this function don't need to worry about unexpected
-> interleavings.
+> I can see two options: disabling trace on nVHE altogether (my
+> favourite one, because let's face it, *nobody* is using pKVM on that),
+> or reset CNTVOFF_EL2 to 0 across the read of the counter when on nVHE.
 > 
-> The drm_sched_run_job_queue() and drm_sched_run_free_queue() functions
-> consequently no longer need the (racey) drm_sched_is_stopped() check, as
-> the work disabling achieves this in an atomic manner immune to TOCTOU
-> bugs.
+> 	M.
 > 
-> Fixes: a6149f039369 ("drm/sched: Convert drm scheduler to use a work queue rather than kthread")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> ---
-> We've been told of a NULL pointer deref stack trace in
-> drm_sched_run_job_work() on systems running panthor during teardown of a
-> GPU context. The affected customer reported that by disabling the work
-> items in drm_sched_fini(), rather than cancelling them through
-> drm_sched_wqueue_stop(), the crash would go away. The reason was that a
-> job could persist beyond the wqueue_stop, since they can be re-armed by
-> one of the other work items being processed on a different CPU.
-> 
-> Upon looking at the code I realised that drm_sched_wqueue_stop() was
-> actually broken in several subtle ways that go beyond just changing
-> which function of the workqueue APIs should be used.
-> 
-> While I was tempted to get rid of drm_sched_is_stopped(), several
-> drivers do use it. I think it's a potential TOCTOU footgun unless the
-> driver itself makes sure that no start/stop is issued between the check
-> and the code that is subsequently run to act on its result. But now it's
-> at least sequentially consistent as well.
-> ---
->  drivers/gpu/drm/scheduler/sched_main.c | 52 +++++++++++++++++++++++++++-------
->  include/drm/gpu_scheduler.h            |  1 +
->  2 files changed, 42 insertions(+), 11 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-> index 99252674e266..4662f024ad88 100644
-> --- a/drivers/gpu/drm/scheduler/sched_main.c
-> +++ b/drivers/gpu/drm/scheduler/sched_main.c
-> @@ -138,8 +138,7 @@ bool drm_sched_can_queue(struct drm_gpu_scheduler *sched,
->   */
->  static void drm_sched_run_job_queue(struct drm_gpu_scheduler *sched)
->  {
-> -	if (!drm_sched_is_stopped(sched))
-> -		queue_work(sched->submit_wq, &sched->work_run_job);
-> +	queue_work(sched->submit_wq, &sched->work_run_job);
->  }
->  
->  /**
-> @@ -148,8 +147,7 @@ static void drm_sched_run_job_queue(struct drm_gpu_scheduler *sched)
->   */
->  static void drm_sched_run_free_queue(struct drm_gpu_scheduler *sched)
->  {
-> -	if (!drm_sched_is_stopped(sched))
-> -		queue_work(sched->submit_wq, &sched->work_free_job);
-> +	queue_work(sched->submit_wq, &sched->work_free_job);
->  }
->  
->  /**
-> @@ -1153,6 +1151,7 @@ int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_
->  	init_waitqueue_head(&sched->job_scheduled);
->  	INIT_LIST_HEAD(&sched->pending_list);
->  	spin_lock_init(&sched->job_list_lock);
-> +	mutex_init(&sched->pause_lock);
->  	atomic_set(&sched->credit_count, 0);
->  	INIT_DELAYED_WORK(&sched->work_tdr, drm_sched_job_timedout);
->  	INIT_WORK(&sched->work_run_job, drm_sched_run_job_work);
-> @@ -1190,6 +1189,20 @@ static void drm_sched_cancel_remaining_jobs(struct drm_gpu_scheduler *sched)
->  	}
->  }
->  
-> +static void drm_sched_wqueue_stop_locked(struct drm_gpu_scheduler *sched)
-> +{
-> +	lockdep_assert_held(&sched->pause_lock);
-> +
+> -- 
+> Without deviation from the norm, progress is not possible.
 
-	/* Queue is already stopped, bail out so we don't mess up with
-	 * the disable_cnt on the work items.
-	 */
-	if (sched->pause_submit)
-		return;
+I am more than happy with nuking the nVHE support, getting rid of it should
+simplify a lot hyp_trace.c. 
 
-See below for more details as to why I think it'd be preferable to do
-that here.
-
-> +	disable_work_sync(&sched->work_run_job);
-> +	disable_work_sync(&sched->work_free_job);
-> +
-> +	/*
-> +	 * Anything that observes pause_submit will also want to see the effects
-> +	 * of any of the previous memory operations.
-> +	 */
-> +	smp_store_release(&sched->pause_submit, true);
-
-This feels clunky given the newly introduced lock is taken in the
-stop/start helpers. I get that drm_sched_is_stopped() is the reason you
-have to enforce ordering with smp_store_release(), but mixing a lock
-for write accesses and lockless mechanism for read accesses feels odd.
-
-> +}
-> +
->  /**
->   * drm_sched_fini - Destroy a gpu scheduler
->   *
-> @@ -1212,13 +1225,15 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
->  {
->  	int i;
->  
-> -	drm_sched_wqueue_stop(sched);
-> +	/* Guarantee queue is paused for the entirety of the teardown */
-> +	guard(mutex)(&sched->pause_lock);
-> +	drm_sched_wqueue_stop_locked(sched);
->  
->  	/* Wakeup everyone stuck in drm_sched_entity_flush for this scheduler */
->  	wake_up_all(&sched->job_scheduled);
->  
->  	/* Confirm no work left behind accessing device structures */
-> -	cancel_delayed_work_sync(&sched->work_tdr);
-> +	disable_delayed_work_sync(&sched->work_tdr);
->  
->  	/* Avoid memory leaks if supported by the driver. */
->  	if (sched->ops->cancel_job)
-> @@ -1303,9 +1318,9 @@ EXPORT_SYMBOL(drm_sched_wqueue_ready);
->   */
->  void drm_sched_wqueue_stop(struct drm_gpu_scheduler *sched)
->  {
-> -	WRITE_ONCE(sched->pause_submit, true);
-> -	cancel_work_sync(&sched->work_run_job);
-> -	cancel_work_sync(&sched->work_free_job);
-> +	guard(mutex)(&sched->pause_lock);
-> +
-> +	drm_sched_wqueue_stop_locked(sched);
->  }
->  EXPORT_SYMBOL(drm_sched_wqueue_stop);
->  
-> @@ -1320,9 +1335,19 @@ EXPORT_SYMBOL(drm_sched_wqueue_stop);
->   */
->  void drm_sched_wqueue_start(struct drm_gpu_scheduler *sched)
->  {
-> -	WRITE_ONCE(sched->pause_submit, false);
-> +	guard(mutex)(&sched->pause_lock);
-> +
-
-Similarly, I'd add:
-
-	if (!sched->pause_submit)
-		return;
-
-> +	enable_work(&sched->work_run_job);
-> +	enable_work(&sched->work_free_job);
-> +
->  	queue_work(sched->submit_wq, &sched->work_run_job);
->  	queue_work(sched->submit_wq, &sched->work_free_job);
-> +
-> +	/*
-> +	 * Anything that observes pause_submit will also want to see the effects
-> +	 * of any of the previous memory operations.
-> +	 */
-> +	smp_store_release(&sched->pause_submit, false);
->  }
->  EXPORT_SYMBOL(drm_sched_wqueue_start);
->  
-> @@ -1334,7 +1359,12 @@ EXPORT_SYMBOL(drm_sched_wqueue_start);
->   */
->  bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
->  {
-> -	return READ_ONCE(sched->pause_submit);
-> +	/*
-> +	 * Ensure drm_sched_wqueue_{stop,start}() && drm_sched_is_stopped()
-> +	 * gives a consistent view to any observer that ensures no concurrent
-> +	 * starting or stopping operation is ongoing.
-> +	 */
-> +	return smp_load_acquire(&sched->pause_submit);
-
-This is all super fragile IMHO, because it relies on the fact the state
-of the scheduler doesn't change between the moment this helper is called
-and the moment the caller decides to do something with the result.
-Acquiring the newly introduced pause_lock doesn't help unless we turn
-drm_sched_is_stopped() into drm_sched_is_stopped_locked() and force the
-caller to check the pause_submit state and do the associated action
-with the pause_lock held, but that's likely to cause nasty lock
-ordering issues because drivers probably have their own locking to
-enforce serialization of pause/unpause sequences of the component
-embedding the drm_gpu_scheduler being paused.
-
-My gut feeling is that we should find a way to kill
-drm_sched_is_stopped() altogether and try to find a replacement for all
-the current users. As things stand, all users in the core gpu scheduler
-code are gone. That leaves us with Xe and AMD. The
-drm_sched_is_stopped_locked() calls in AMD could go away if we move
-the is_stopped check in drm_sched_wqueue_{stop,start}_locked() and bail
-out when the queue is already stopped/started. Those in
-xe_gpu_scheduler.c can go away if we use the same disable_work_sync()
-mechanism for the work_process_msg work. This would leave the one in
-xe_guc_submit.c, which I'm sure how to addres. Christian, Marteen,
-what's your take on that?
-
->  }
->  EXPORT_SYMBOL(drm_sched_is_stopped);
-
-Regards,
-
-Boris
+-- 
+Vincent
