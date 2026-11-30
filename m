@@ -1,108 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059698;
-	b=qUItMR8rdY1cpK0+2V8KsdMrmAIrJ6zBdPXnzEWaOVQ2lfODR05OvUIc2K7qDHDMY9x2
-	 3lV9R6ZrosvP9v2gNYmgGL87tdoVj8f9QO5ryJUXjgtiJq0LAcmgNWkBBEnZHYn7gN+KQ
-	 g9kKQp5VWU9ukwNrDPemFpE/x0fb/5oCIs2v4MB3DXKTWVz1DCtlDksCfCUU2w3eCbEKM
-	 4QJpH00gS95wxBE7nFXhgEVK4k2FMOfYWDdhAYs0ndlisk1MDOtNjEaHaOcvzGIl2eUbz
-	 9abFFDDcInCvlj20WCQ4rSnGuOgXYX9XcGZ9pqSvkMEw7KJnUtcVCo9DPYDlzTrhu8Q==
+	t=1796059805;
+	b=J9ud7PsuOLAwRP44JMiPmZFBdOSmj1gz8XAHIibLs3da1Dm27bR63kTSl6IL2pKO5do6
+	 R1qxOy00JXal95Gzqb2W1djK2uStN6Td+eC7boD7vmhCgUQ/JQbsVfq5xWyaqr9nMK536
+	 b88LjAYvYEn75aU8pV4suyL+Gnb1DBrwZLCGzVIfSEC98xmQh4+kJUF9RWqmsrl+ly/L1
+	 JU3jzjJK7H2HxZfyeJ7JmBwSjznoMaBFFYbF/CDwFJTlqSUVX72Z9K6oU54PK6c4YzwPF
+	 7mAV6aoP+LARMiHtHbI3xcSUl00qJHQ1AqYEnvq+kHVMRnnkW1yYGKbik6dm/20STyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059698;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=sI8qAXE4BWJZx1o8RLDWEVK3LDW/FYI4D4Xrse3Cz2g=;
-	b=S7wNytQBrEwIH4S8LnYG1olHnUorqxLO3PtDG6BHheu6MSb1pi8279Fjs6HTJqlm4GKm
-	 TCFEMF7OZz6eeRiLWe5ICTYgit2PqTPyZS5C4RKyxvJww30w2d73Xx9ffreUHhfumfGoK
-	 Cgl0IzSivlmsAwD73dbOqJe7pc68YeEo46E5bzGCullOiDv7KDM8sJVpESkjZQ41rVOKB
-	 NzXhlPEb7afquTStijv/mtDIl2SuqMGzy7mgrkKbUx1Plzo6CkXCmdTQonUy48D8+lWXI
-	 F9VwEYvsdjQMWbnyZlcf+1rQxJgzscfz+HW+iIbzWXId5bTfOrZwr+wyt7KDfWUu+pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059805;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=yMojGCG3VbnlxP7y2e0Dc4a2QaVMxbTOEBv1SLt8sIY=;
+	b=n1H/rvo6wlLjcPHXlDGR40orb7eKjWnf8Ns6eu0e0rppm406JX4vmzI+h7m+JCxkQdlr
+	 eq9DO/fLW/MQVw22X7MG1t1Q9Ytg8/0vTrSO9ew9v7KkKFomH28HVHi7pmiR8M0okPRSO
+	 zPlJFkyURvP0jUy2ElEHEP+yh50ZrcNvXITj3hIv0iFBvyHk6rCnQ01q+9P5l3vvaDoPT
+	 eOqub4S6/mjTgCGNcEHLPthihvP4pG48P+ozjUnon6pAWTFjSUhBzWsFY2ODgiGrcMRWg
+	 sKCqV5RPInrgqi63OE+ELl7ABLo6xD7pxwD22/uJ3Nd8aSWBnTz+QKo8HC8kLfe6ctw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NjOGgWsy;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mtdotyf3;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bURoyp32;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC0F606A32E
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 17:28:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFC0F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5D3606A31C;
+	Mon, 30 Nov 2026 17:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NjOGgWsy;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=mtdotyf3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796059696;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sI8qAXE4BWJZx1o8RLDWEVK3LDW/FYI4D4Xrse3Cz2g=;
-	b=NjOGgWsy3FDLgVpxnu4mwB64yqXpQQi5GXZb8G66/KCndvPYC40W+FFcthcNZU9tF7J6rd
-	EDoFJCXjxm/3b1FsXL+wSQ+GLq/CQpk3Gk8/B6F8uGI+Fw2IOj3DdhV6bbMb927mOMKClg
-	gnivjPk2goT3FrseKfgSu+0HxvnBj5k=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-80-9EKWkwFmOv2fp2d3cwqo-w-1; Mon, 30 Nov 2026 17:28:14 +0000
-X-MC-Unique: 9EKWkwFmOv2fp2d3cwqo-w-1
-X-Mimecast-MFC-AGG-ID: 9EKWkwFmOv2fp2d3cwqo-w_1796059693
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bb69d84053so83491875e9.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 09:28:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796059693; x=1796664493; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sI8qAXE4BWJZx1o8RLDWEVK3LDW/FYI4D4Xrse3Cz2g=;
-        b=mtdotyf3Kyf/y3U3M+dBrSXozoMsyT2CjdS4iWz/jNMHTULvG096IvfxFjipYMckn2
-         9gtUtDd1JlTRVkIyegampkTc5mHYIofk9vYigA/ikkkdJEbzGBmgvPiiaqPcJ4yD/aTO
-         1zvTXoJjrcYRA08Xtggtx1nGn0MGxs8Nox1LKPuSnhzIKSQsQzbPFUl019nVoNhoXPt3
-         SfJjD9H4MXoVTp1Zgwcw8tOe7hfXQHLB8/9KDB7vFT79kovZ20WnkUm2fXYUPjyUbEHK
-         bCyqy634KMrxYrm4a0dSPp0p7redsFysSUPJHBCWHBhOsupyai22g6qbIHwyr/qUo/PL
-         VSKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796059693; x=1796664493;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sI8qAXE4BWJZx1o8RLDWEVK3LDW/FYI4D4Xrse3Cz2g=;
-        b=0ijv5rmhIDJpvrvMSGOWIfxgmHbBZ3gagQ9dQCRgHUiLObp8qd7e/uQfbhK8iPFFtb
-         pXpKFKuSFrZ/IUqZDxKwBI6apf2QPPHLQUB6wHMpiQo4XrKnJqSIiwrrKmPyRB+wiO41
-         AgethndtCXE85TKnOXaGGkIXAkbg7zWfimAi8q78idgcKO3Tb7x1mhRBQUgusfFPgd6e
-         8beXtOffyRMwY1m/O3Sdtw8MNtrbOs0AkXXfSwdYU5yeegLD3s4vZUkJ/K8oYUpKIqpj
-         8YvYAQDgC74+tJU9wC9jV10SUWQJkCMIQPoG0s2xItqtBg6JZ6hIQ9TEMrdwdiPDNCWT
-         w8AQ==
-X-Forwarded-Encrypted: i=1; AL+hErGOdDi6nmAvIWuc34uAAm/8eN8NzDnSl3DeIgoXACu8DBgXtvTZWVc28VGaNO/bvlbukHAKTjw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LVj+PkkMnAW337nuxuuTZeSwTA+755vzBctbIZIGGzW84Atgc
-	6yXizOyXsCp9JWCTdlwciUu/FNLdujL6sjaZSm7cqIWaizVYuhofp8PPdH9TqL5P296pcwEWju4
-	O/ywTSLu+Cu24AdKr+2vZjage6D2mdHilxpgmbyJVOUEFPO4POIGMOQ2lSg==
-X-Gm-Gg: AZFdTZc7U58zQNIC+FZlwMgOLrmQ23ERXFmnDclKk0lxz5JPZv+OU6APqt8y8GGRsKo
-	0j+O+Ury2rt48QIeQYtl5ARH/elsjhqkyr3U0eG179BQLsAMmxxPaPmay5mBnZkx3TmI8jL2Cgg
-	8IqoWEzWfW8EtOn3uZBGbrBPUN9bZrLxJ5drvZcBG0ItOm7pyBg6UIvN+9WC34/N0d74GMSoZAa
-	uAcaXgiJzIQD+AWa6iMHmHKJg065X2CLQaX/auc0Ivr7iZKVLhUb6jZnZgCkE1L+guuu0LutMvl
-	rpSMnm4m1FQd23FbJr1PzRth1jz8jQpGlRWlqjmhTgs0ORYVzq6d86ZRLn9m3dKrRQHhh6ff6op
-	nqUFMMpP1bu0GV2WGcTeqFVaMxHmAbPVahoHCAwUMhPLUd4oxPzQH9W1xEWL4YwMoragwcbLtOj
-	rmRtsLwgF6x03JcqB+pntbPiqiEogFpIkKLq6uFKyGyRaA
-X-Received: by 2002:a05:600c:1d09:b0:4bb:6b59:aac3 with SMTP id 5b1f17b1804b1-4bb88816050mr720575475e9.29.1796059693454;
-        Mon, 30 Nov 2026 09:28:13 -0800 (PST)
-X-Received: by 2002:a05:600c:1d09:b0:4bb:6b59:aac3 with SMTP id 5b1f17b1804b1-4bb88816050mr720574685e9.29.1796059692963;
-        Mon, 30 Nov 2026 09:28:12 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b2052c8sm66447421f8f.41.2026.11.30.09.28.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 09:28:12 -0800 (PST)
-Message-ID: <73a9742e-1f4f-4ede-a389-eb1601525927@redhat.com>
-Date: Mon, 30 Nov 2026 18:28:11 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bURoyp32
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2751F00896;
+	Mon, 30 Nov 2026 17:30:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796059805;
+	bh=yMojGCG3VbnlxP7y2e0Dc4a2QaVMxbTOEBv1SLt8sIY=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=bURoyp32gpDYZjxailRiPKkni1Z6AdJqgSeVtECKfS1OusOihCbyvx9RQkogVSL7m
+	 eqWeTUfpYeif7MlmhsIeZfi6nVw8rW8F3j3SX2+IHTGFn666QCd1pQJ60Krvj9nfSh
+	 gTzWZ0SznIODe8LGmJcjcq3O09RMEGRayWfJGKZwDWJcq+A9KJFeOP4a3GDKGEFnXI
+	 qv7ebgtFz3VcQIB0ohlhQJIdwJJbcjWvejQ1EQPI2fCGQrXq/m/mGfJv2Tim6wpPGz
+	 /j4RyaFPiqAirH9XtsO3kGcnmDjwNyh1J0D76WvPBEK9j44Ze6f71N823UrNKMBjIS
+	 Ir7IzrHdXl3HQ==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xY5CU-00000005B4T-4BIF;
+	Mon, 30 Nov 2026 17:30:03 +0000
+Date: Mon, 30 Nov 2026 17:30:02 +0000
+Message-ID: <86ik1exm5h.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: dickson.wu@certik.com
+Cc: stable@vger.kernel.org,
+	Qihang <q.h.hack.winter@gmail.com>,
+	Oliver Upton <oupton@kernel.org>,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 6.6.y] KVM: arm64: vgic-v3: take an LPI reference in vgic_v3_save_pending_tables
+In-Reply-To: <20261128-vgic-66-v1-1-42c9b298dd47@certik.com>
+References: <20261128-vgic-66-v1-1-42c9b298dd47@certik.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,37 +70,79 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net/smc: fix sock reference leak on abort_work cancel
-To: netdev-bot+sinfo@kernel.org, Mahanta Jambigi <mjambigi@linux.ibm.com>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, alibuda@linux.alibaba.com, dust.li@linux.alibaba.com,
- sidraya@linux.ibm.com, hidayath@linux.ibm.com, pasic@linux.ibm.com,
- horms@kernel.org, tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
- netdev@vger.kernel.org, linux-s390@vger.kernel.org,
- linux-rdma@vger.kernel.org, stable@vger.kernel.org
-References: <20261124073602.2341904-1-mjambigi@linux.ibm.com>
- <179550622759.3294.11500155506194750683@kernel.org>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <179550622759.3294.11500155506194750683@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: dickson.wu@certik.com, stable@vger.kernel.org, q.h.hack.winter@gmail.com, oupton@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On 11/24/26 08:43, netdev-bot+sinfo@kernel.org wrote:
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
+On Sat, 28 Nov 2026 18:28:30 +0000,
+Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org> wrote:
 > 
->   - How the issue was discovered, e.g. hit in production, hit during
->     development, syzbot report, manual code inspection, LLM or static
->     analysis tool scan.
+> From: Qihang <q.h.hack.winter@gmail.com>
 > 
->   - Whether the issue was actually triggered, or is only theoretical
->     (e.g. found by LLM and not proven at runtime). If it was triggered
->     please include the symptoms, like the stack trace or kernel messages.
-You need to answer here: this patch could be net-next material depending
-on your answer. Lacking that we will opt for the most conservative
-assumption (net-next).
+> commit f5b8f203bfc07a5a257dff859e66d2c500f9f509 upstream.
+> 
+> vgic_v3_save_pending_tables() iterates dist->lpi_xa using xa_for_each()
+> and dereferences the returned struct vgic_irq in the loop body without
+> holding a reference on the LPI.
+> 
+> The xarray iterator only provides temporary RCU coverage while looking up
+> the current entry. That is not sufficient for this loop body, which reads
+> fields from struct vgic_irq and performs guest memory accesses before the
+> iteration completes.
+> 
+> A concurrent path can trigger this race: the irqfd cached injection path
+> (vgic_its_inject_cached_translation) obtains a transient LPI reference
+> via vgic_its_check_cache() without holding kvm->lock, vcpu->mutex,
+> config_lock, or its_lock. If guest ITS DISCARD then drops the cache and
+> ITE references under its_lock, the transient inject reference may become
+> the final one. When vgic_put_irq() drops it, the LPI is erased from
+> lpi_xa and freed via kfree_rcu(). Meanwhile, vgic_v3_save_pending_tables()
+> may still hold a stale pointer obtained from the xarray iterator and
+> dereference it after the RCU grace period completes.
+> 
+> Fix this by re-fetching each iterated LPI via vgic_get_irq(), which takes
+> a stable reference, and dropping it with vgic_put_irq() on all paths.
+> This matches the pattern already used by other lpi_xa iterators in the
+> vgic ITS code.
+> 
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Qihang <q.h.hack.winter@gmail.com>
+> Reviewed-by: Marc Zyngier <maz@kernel.org>
+> Link: https://patch.msgid.link/20260807025534.34125-1-q.h.hack.winter@gmail.com
+> Signed-off-by: Oliver Upton <oupton@kernel.org>
+> [ adapted to 6.6.y: pin each LPI under the list lock before use ]
+> Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 
-/P
+You need to add a lot more about the way you have massaged the
+original patch and why it actually workds, because there isn't any of
+this commit message that holds anymore.
+
+> ---
+> This one never made it to 6.6.y. 6.12.y got it as 4000462866bc, but
+> 6.6 still keeps LPIs on lpi_list_head rather than the lpi_xa xarray,
+> so the upstream patch doesn't apply. The backport takes a reference on
+> each LPI under lpi_list_lock, drops the lock for the guest memory
+> accesses, then retakes it to step to the next entry and drop the
+> reference with __vgic_put_lpi_locked(). That's the same idea as
+> upstream's vgic_get_irq()/vgic_put_irq() pairing.
+> 
+> Tested on 6.6 (e2bb30811e06): arm64 W=1 build of vgic-v3.o, base vs
+> patched, no new warnings. Both kernels booted under QEMU TCG with KVM
+> initialized. The KVM vgic_init selftest fails the same way on both at
+> memslot deletion, so it doesn't cover this path, and I didn't hit the
+> race itself. Build and boot only.
+
+Then this code was never exercised. Unfortunately, merging untested
+code in this area is probably just as bad than leaving the bug
+unpatched. You really want to at the very least perform a live
+migration of a guest and verify that it works.
+
+Thanks,
+
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
