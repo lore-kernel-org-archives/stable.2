@@ -1,49 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796053922;
-	b=29M6avM8BFi7Pzpa5oosBfjP4/QDybqn9PUwhn02QTlIqZxh1kPCaLfOOx72xakLoplK
-	 mU6E5aE/+Zpt/r9jC0x2lRoGTUHmzXLSz0qTGVw7HVBAueqlmLLi0/33N/KlViTi38vvS
-	 g3jnGMzvwrPti8U7dTPWM36jXtusHfjUiHOdhVgskR3kD7VjiUKvzXsQ9WI10wviFWfIF
-	 8U39/yIdB6u5PL+Aokxqfw3fdmyKgx6meQTJMX5+dCNr1X9OGjFCbyLpIiJJ0gV2j1JOD
-	 v3c91J34TTWHmhGL9DzlYCql22nkJ/wYbvNnqrsKm9fXLF4WCemvgsYh2qzmQiGI2UQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796053922;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=cJRJCdfOqF6o2r+oUjLLNzPiJxqw4L+bzaTc3/BQxwk=;
-	b=sz+Paq/KWEYCXxRVYgY5j/i6ykNvAaQY4WgJmW1Lhr7gA6DLyngemXSRfOCsZnR8MAvp
-	 BKxwTDTbou0kwiUWS0mWF/sLOU7OhssSizK6/5DtWRkr7K4u5l1TeBFC8XRJFO25FNAIY
-	 gwxyhnLLSLDK88Ca1DS7JsZVFOFpwl9FcpkLTGlrqiWHxEu5LC9ekZZlywXrRqRoYigBp
-	 EPH5urGFJplR4h/49HGT8IikJVE+YrvGLL4o93rZGHnsFxKwfSKc93JlEioyaLjfvjLjB
-	 Sx0OfLqjIVKEAGubjbFLU9XRG5yB+DgmIENJ/Mu8AcnvMIsdjbQwrgKs3FYVG5A0I0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9MIVHFU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.69
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796053935;
+	b=Pq4XPI1tFQ05I4kK/uTRKmB81kiJEHEDzcHv/MyqRY5AiuKWwhUcQmEiLe7/Bv3h+bjw
+	 UNOwDLDpYx9kzEk5CmBPV6pgSuPreIziylVsmDIgkUexaJZNKemgYENExW4+Ub6PEnp7x
+	 RhckkuWPAsd4uNJJSx4OBkRiIaTIv95hzTcKPVZ7Vocf8tlM9+5RH6fA/hBybOMx0iuje
+	 toBPko7oJfwNjb6b329GYiQOm6R+AFfQN7/fAE5EJQOpNAvFnl5lXUdt9QK5uj7kd49pF
+	 IdrTbS+eBbsBWA4RkfBGKg2uYh0vYAY+O7mDN8BBjxLgOt6GVuvGdkWCaoWtYgPq3OQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053935;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=E3RgNvXGwBEEIVIceOk+Ehg9722WxHEmUzuDdTjCxPw=;
+	b=R5W5KXNiW4GwyzoFgFFdIwxd7Cj9z5wb75bBzuh8BWqC/k9v4G8w0I53uVg9kPDeaU0n
+	 WEeJEg9z0XvFGubI4shnxjRtjfSFxK21fjFd+y0XIx6VOMEsGnD6dpaBJs70iJM1yNFYv
+	 dHFB+Z25FsUqYuIW0hswKArObMNIRQ2vjLsMN6pPzruY1N/00YbGcJt9Sb2ZGzQBsuyA4
+	 1mPjD1NFB/hcm5enVSsvXFej5ZW8N2uLPWIh9QhbH5mU863qc8nmjTBpMxX1JFxP92Eex
+	 +dbeJsP7Fp1/rXfQlNmn/JzTyJD9snzC/xi11CvFMjucthzr8DaStuyG9lw1zyJOeBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eFzNhoYp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.69
+Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011069.outbound.protection.outlook.com [52.101.62.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B65606A31C;
-	Mon, 30 Nov 2026 15:52:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 502C1606A31C
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 15:52:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 502C1606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9MIVHFU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 912EF1F00898;
-	Mon, 30 Nov 2026 15:51:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796053921;
-	bh=cJRJCdfOqF6o2r+oUjLLNzPiJxqw4L+bzaTc3/BQxwk=;
-	h=From:Subject:Date:To:Cc;
-	b=a9MIVHFUVz5brh2Nu0X0oVsmzhyfFoBMu2kghgMZlMt34GoebMmqNqxeKVLsrdV3G
-	 EPe/eHRjYUEpNVHou/xQeGqDeYI2Zwg8FBl8BQBljbVxcLezBTrwUZ0fxp8Z6WnIcE
-	 ukNWcctmrp0x69l8j9yxvLVSmmurqFNRIOQTSipabvo4u/jyxjgZEo/VOo3i5SUrsa
-	 s1J0RB2nRUEgAWfdUAYLqwZOdHXkp/WeSOnggd/S8Qm2XkgLbjOxrw/5H7KJC0INMj
-	 DNZvH+Ut6U6FQhjmCdo9wkWrnrhY6L9RMUs7vzhmBa1nqafmPVIExoyRgWed0GdWkl
-	 /dIDLNMqZdP+w==
-From: Christian Brauner <brauner@kernel.org>
-Subject: [PATCH 0/4] xattr: fix AT_FDCWD handling
-Date: Mon, 30 Nov 2026 16:51:36 +0100
-Message-Id: <20261130-work-xattr-at_fdcwd-misc-v1-0-ab8a1727f992@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eFzNhoYp
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DOgRDCX4c1wEJK14LLaWSyIoh/A25kkS46hvGoRncw9iH8oVEkNybiB/4y56U5sJh+zk8AL2wL3MCPsvmdTxoDvCX/61DnvdqJsDnBvWv1tN5OzH65ZKGsgYNwqEvm01SCcrI0HeIt0NTVY/VuOkUxtroN76zn1Py8PqyY/tmxRRKDxg/A91ZQA25QAJ7FUhWkStPn7u/ZGn62PBx7NCJ+FueP7/1gilMGFNNQVfmgRoRM76GTA1LAEf7xxbRVGkgBNEUZzw50Ttv5b617s4hlfpWiap7szQmhXGT/D0kzf88dinC5PjaATbu0ZVsnSU75POlzE0m0VZtB2+JS/lhA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=E3RgNvXGwBEEIVIceOk+Ehg9722WxHEmUzuDdTjCxPw=;
+ b=US4n1tcC1Q3LzPZmXSaODV2xF80ZHnUX7Z4WGMdbPP5U17cgoW/rhWWL9VzFG42ribCxjA32RAzSe1WSa8oOWOcTyE7pOQdzlXrm3KmrQckdQqWpUhoXB7Gx39JCeJXQ+qVX1LrLWtRVgukTOmQA7ygTKncJhLN5ur7+V9i2DqlrdbBlJTlLp1BJIHbb8N/r5Cfsu72RdquIOLxc//sjVP6JDD/JgprcA1prtnJ9mSdsJzoK6qRIyGcOMi+fbIXmvhu8uweMLpGzd+5IRvaIIX5yikNpHF9KSIzIkl8LW6FsPklnHFJQ65hZegpy9iBX9tWC+6nZ3BRC9+KWQrF8Jg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=E3RgNvXGwBEEIVIceOk+Ehg9722WxHEmUzuDdTjCxPw=;
+ b=eFzNhoYpkTZaneGKDaVv6rVXanom7N9u+nnB3dZW0JzP70s10LVJoVvcnhibE7ahZvMKiiqyasHok87wvGvZMoyGYlKaHc+Y5gwz/K8AXpMjjAG4eJl+CzloPuhEXNM6uX78l+9FmmguKwGFVZEc4HvpMhOacrxDtXGybttEOgU=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by BN5PR12MB9537.namprd12.prod.outlook.com (2603:10b6:408:2a9::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.10; Mon, 30 Nov
+ 2026 15:51:45 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 15:51:44 +0000
+Message-ID: <4d5c0e61-ac5d-41ae-a282-cbd5918f2420@amd.com>
+Date: Mon, 30 Nov 2026 16:51:41 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] drm/amdgpu: Don't let clear jobs inherit entity
+ errors
+To: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>,
+ amd-gfx@lists.freedesktop.org
+Cc: alexander.deucher@amd.com, stable@vger.kernel.org
+References: <20261130121049.26541-1-Arunpravin.PaneerSelvam@amd.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261130121049.26541-1-Arunpravin.PaneerSelvam@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0027.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:c9::8) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,71 +97,140 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zXM0QrCMAyF4VcZuTalnbCiryIy2jRzVeykrW4w9
- u62Ey//cPKtkDh6TnBuVoj88clPoYQ6NECjCTdG70pDK9tOqaPEeYoPXEzOEU3uB0ezw6dPhNp
- 21miSlvQJyvsr8uCXnb5cf53e9s6Uq1cX1iRGG02gsZ6qLHZZ/GVRZVF3sG1fRLkxFqwAAAA=
-X-Change-ID: 20261130-work-xattr-at_fdcwd-misc-7b6ba7c0bc79
-To: linux-fsdevel@vger.kernel.org
-Cc: Andreas Gruenbacher <agruenba@redhat.com>, Jan Kara <jack@suse.cz>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, 
- =?utf-8?q?Christian_G=C3=B6ttsche?= <cgzones@googlemail.com>, 
- linux-kernel@vger.kernel.org, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev-04696
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2164; i=brauner@kernel.org;
- h=from:subject:message-id; bh=fqOWB2P6/whwtwPRzlHrMju105PdSx91eQsIA/0oKNM=;
- b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTzzp7+d1lNg+SqR8/n3vrHvVCEb8IBVumnnw/Hyexjy
- tGqCrYO7ShlYRDjYpAVU2RxaDcJl1vOU7HZKFMDZg4rE8gQBi5OAZjI02+MDGcOtm85ujh1WkDh
- l/er7i27YdM//8KHnRW/5Wepmh39WpjO8N8zfCMTZ73czWMHG3f784Vf5bT/VaQVktU/UUM79Mj
- jIH4A
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|BN5PR12MB9537:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8090f916-2366-4d71-9241-08df4ef9d580
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|56012099006|10067099003|11063799006|261021121427099003|261021123027099003|261026121527099003|261102123227099003|261009223027099003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	OnfC7/7ZsWwDmkwAqM+HKMyYpOqO66SFIj49eWiCEigMsKiFjQbCtqB5Dbt8Jo9WH1FwtcApv2SazYj15rXddXF6dEABiV7LbbdQt8Ka/UkaPefiYlmu5YGkKRL2DZ1NaLoBTv4tUx1yTvjSZO/lmLCr/HmyTHp+ZIyBhBGVctUg7FukSBvh9q1qJec+uVgE3DU6HUxp0Qj+Bo2jiQJi/lYgOT+jJD6ubp8hNuQikgbVtPzisPjVfBBrVSox+HK0S/JmlvmG/EnQv/J6tu9pt+blw3VXSJiErL8GFbBAZrBKm+G03xLxLiggrmBpkDGVzTEKtONiX+83EQLPjoY543b0JloUbIll3KYtmz9ChvuA737W7ZaHRNs6r3RXMYzEGP4NQVPFYVV69R1WvBwC3Y4I8veqskg3jUgCPMpJeEiXGImwL1xrogL55p0MmvWI4Nk3AAeTyGrd8f+KPLusm+0sJTtmNs4LxSZQnkIa0zJkeZKiPw8suQOKtGs7JzuKRYyDRUrW0MRv9T32SDI8vH9Zlpn0hbQNmxN05WP3YA3bFmmDPeEyFHAoI4MauPB5yEUFjSoFRubWltWT7buX9OTeTHlxmhEv3VUAIJbLkkdvmiFVsllw3lfyXahkqnV0
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(56012099006)(10067099003)(11063799006)(261021121427099003)(261021123027099003)(261026121527099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?YkhFbHRvNjcxK21TSGNGREtybi95aGwxZSszeFFJaTQ5eU1CZVQ5NHhrbXU3?=
+ =?utf-8?B?T1BhZ0pxMXo3NnR3UUJNa2hTNThpWFJ2VDF3anQ4Q1ZtaHFWeEx2SEdpZDNy?=
+ =?utf-8?B?TTM4QTJPNUFwOGFBZ3pWVEJ6MkZYZGNYdHBFZVUzU1E1c2tienNwSVVYbHk0?=
+ =?utf-8?B?ZnprdWdEcWMwYUpULzN5NjAzc015K3NXNEdRbkhwUW1UNncwcUJCTWZwYnpV?=
+ =?utf-8?B?MXZRRTB1NmJBdW5RYmpVVHRBaWQ3dnU5QlZqS0JXMEhhc3lNUUtKbnpXMlB3?=
+ =?utf-8?B?WHMvRms2b2Y2WmdVaXJ6RENIQ1lCa1hYL0k5UytYNHVVbUQ1bmYrNDllRFhv?=
+ =?utf-8?B?dlNRYU1VWDVDMFQ5OVZRM2NRMHAxZy9jaUlSTzlKV2xWclJOeUdUMys4Umx2?=
+ =?utf-8?B?Nkhqam1mdFJaU2UvYUVRbVd0aXhyQ1VjQklleGhHazVveUZKTGJxbmU0YkpV?=
+ =?utf-8?B?Q21hUWxiOEcxb1lWek9NWFlZRElObnc3SHZQTGlvRUhEQm41eTFrYXlZN3kr?=
+ =?utf-8?B?NTcvRHd5STV4K2dkdnBEUFU0RFUwQk1qWFZ4NS96UExCMld4bC9keWdmem9D?=
+ =?utf-8?B?ZEIzVWVGSVhEY1lKNDA1TmdiemNuWXQrUy9aMHdZZW5CVGJPZnhlZ1FLQjRw?=
+ =?utf-8?B?SHI5YUVZMnRGS3ZrRDdPdm42Q2ZSS3Yrb0FXOEkyWmZ5ZE93dlRPWnJmR3dM?=
+ =?utf-8?B?am5ydEFWTDltdTFuS2U2ZGtKN2ZvN2NzZFhRMEU3bmlXU2VEMTA4T1V0aWZL?=
+ =?utf-8?B?d0RONDBzano2aUhhNWhLY1NqbFVXMlVTa0ppWFBJNEtWWTRnWXFqdmpLbnNE?=
+ =?utf-8?B?Z1VIc2RJQktWRU0xdWlGaDdxZkVjRk8xNHEreVRiWjVLU2l0VjA4dUIvVVZ5?=
+ =?utf-8?B?OFlQZjhBbCtEdWN2a2hYZjJSK1MrY3RBdmlNVmNOVXVJK0U3SkYvWXdOMG9F?=
+ =?utf-8?B?OTVmbjV3TUlqem4vdjZIdTRINnQzQWFlOHNJSzFhcGhOYVpJQVVaUzFaWjVy?=
+ =?utf-8?B?aHR1TGdjRWlPV2FrRVcyQzlOb1hZQktVcXYyaFZFakxyMWJNZ214bXBpMW9w?=
+ =?utf-8?B?QlI0MHBDVzE2WXdDQUUyNE1EV2cvdW9rd3NZK21kOFRqQWtVUFZSYTA2TW5S?=
+ =?utf-8?B?M0xnY3MzMStsWm1YenZraXZON21qZW16SWpmTmNwYUlFanFsaG83c0JtYnhP?=
+ =?utf-8?B?N2dlNU9BQ3FYUVcxL3ZsNnlGVUlINE1KZlJjbi8vazAzcW11NVNFMWpzZTBL?=
+ =?utf-8?B?Qy9MOGN1L1dGMUY2djVPZmxHY3VkcFl4NVNucTdQbWdCR0ZXckFBK0xMTFh0?=
+ =?utf-8?B?aEhkMHpoc3d6T1Y5aHVOVXNxV3daU0VsN2Nla3pPNWZ2SEEzS0NzZEhmQ0VS?=
+ =?utf-8?B?ZjJoeE4rYlBkaWVSUFdzbGZuMklCK2JmWHRxZERtNHZQWWw0UDdzeTNEeVc2?=
+ =?utf-8?B?dmZrUHBIbHdaVE1WUXFvcE5FdmNrbG1PSkNKVytySEN6bmFWMitxR3E3Z1lC?=
+ =?utf-8?B?SVlmQ0t0MzBHOXBaU0JVbk9PTzFHazIrZkVFUFhBd1hETG5xeFFzNzhFWWpH?=
+ =?utf-8?B?bXRVV2MrbUkyVnRvRXpEZ3JZV01tTEJuSjY2Tnk2RUd0dC9peTF1Y24wMW9Q?=
+ =?utf-8?B?czdBd1dJakRiSXR3dC94NG1wL3J1b29ZWHJGRW5ueEdpRHBZWkIrdmtVekh2?=
+ =?utf-8?B?SHN1L2JYMm1iZzExUFYvbXFLNkxLWXBRQmMwVlVTVlV6bUs4M1M3Qy9ZSkNM?=
+ =?utf-8?B?amFnUGtkNmYwZGltdWhQazg1RW1veVEyVW5aODRPeFdhUUcrM3l0Z1J4Q3Jp?=
+ =?utf-8?B?NFdKckY3TXN4cEt1Wis1bndVU2huYjUxb1RjR0E1TlMyY3lsSnV4dUxUTHpz?=
+ =?utf-8?B?SEdYc0doZVgyalh1N1pLMkN4Y0piNXk0VWZWUzBtakkrcmcxS3BQYXU1SExZ?=
+ =?utf-8?B?bXFsYUVCczU1SHNEZ01QOUd3UWkydUxzWmN3cFVRL1cza3pDa3AwOG5URTQ2?=
+ =?utf-8?B?OHFseC9uZkZrSWFYT29qOHFRMzVNbkRRNkxOazl5L2pJTnBPN1RqbTVaMENN?=
+ =?utf-8?B?cFlQRkM3bVNxbHJMampTTGVlM0REbTZzQlB0Z1EyWCsrTlpySVRqTHQxK3Qw?=
+ =?utf-8?B?Syt3NmVqNUprbSt2MzdEa3M2Sm1YSVRWM0FFbmZOeDMyUjdLWkE0NXZrT2lB?=
+ =?utf-8?B?V2grb1MvNmUxVi8vbTY1eDJZZVd2UWhQQSsrSlc3dHNsNGJtWkFiVXdjdDU3?=
+ =?utf-8?B?dzUvL0NWMVlDNFBSeUJudE5iSDFuSThKMkI2Y3JwZTl3QjdvUm11WXQySjBx?=
+ =?utf-8?Q?lptWNCKfJNw6/XShQc?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8090f916-2366-4d71-9241-08df4ef9d580
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:51:44.7803
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: KmCqOpFDwyNZSUZZP8BtqNEOXIjavWUUx95u5aqCcslcRU4kViENqr98IFRl+UnY
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN5PR12MB9537
 
-Two bugs in the AT_FDCWD handling of the xattr system calls while
-reviewing Andreas' patch that lets *xattrat() accept O_PATH file
-descriptors (cf. [1]) surfaced. Both predate that patch:
+On 11/30/26 13:10, Arunpravin Paneer Selvam wrote:
+> After a GPU reset, a clear job cancelled by the reset leaves its error on
+> the entity and every following clear job inherits it and is skipped, so
+> freed VRAM is no longer cleared. Clear jobs don't depend on the previous
+> job, so let them ignore the entity error.
+> 
+> v2:
+> - Split into multiple patches (Christian)
+> 
+> Fixes: a68c7eaa7a8f ("drm/amdgpu: Enable clear page functionality")
+> Cc: stable@vger.kernel.org
+> Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6141
+> Signed-off-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+> ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_job.c | 8 +++++---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_job.h | 1 +
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c | 2 ++
+>  3 files changed, 8 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
+> index 8689a3c933b2..b186b5b73de2 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.c
+> @@ -391,9 +391,11 @@ amdgpu_job_prepare_job(struct drm_sched_job *sched_job,
+>  	struct dma_fence *fence;
+>  	int r;
+>  
+> -	r = drm_sched_entity_error(s_entity);
+> -	if (r)
+> -		goto error;
+> +	if (!job->ignore_entity_error) {
+> +		r = drm_sched_entity_error(s_entity);
+> +		if (r)
+> +			goto error;
+> +	}
+>  
+>  	if (job->gang_submit) {
+>  		fence = amdgpu_device_switch_gang(ring->adev, job->gang_submit);
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h
+> index 18e788f0e790..1947d650cd7f 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_job.h
+> @@ -75,6 +75,7 @@ struct amdgpu_job {
+>  	uint32_t                preemption_status;
+>  	bool                    vm_needs_flush;
+>  	bool			gds_switch_needed;
+> +	bool			ignore_entity_error;
 
-* fsetxattr() and fgetxattr() operate on the current working directory
-  when passed AT_FDCWD instead of failing with EBADF. They're
-  implemented on top of the *xattrat() helpers and since commit
-  f520bed25d17 ("fs/xattr: Fix handling of AT_FDCWD in setxattrat(2) and
-  getxattrat(2)") those resolve AT_FDCWD with an empty path to the
-  current working directory. That's a regression since v6.15.
+That needs a better name. Something like kernel_job maybe?
 
-* listxattrat() and removexattrat() fail with EBADF when called with
-  AT_FDCWD, an empty path and AT_EMPTY_PATH while setxattrat() and
-  getxattrat() operate on the current working directory. They never got
-  the same fix.
+>  	uint64_t		vm_pd_addr;
+>  	unsigned		vmid;
+>  	unsigned		pasid;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> index d5c1d044403e..346e7be57fd8 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> @@ -2647,6 +2647,8 @@ static int amdgpu_ttm_fill_mem(struct amdgpu_device *adev,
+>  	if (r)
+>  		return r;
+>  
+> +	job->ignore_entity_error = true;
 
-The f*xattr() system calls now resolve the file descriptor themselves
-like fchmod() and fchown() do instead of going through the *xattrat()
-helpers. That fixes the first bug and leaves the helpers to the path
-based system calls. With this Andreas' patch doesn't need the
-fd_maybe_raw class anymore as the helpers can simply use CLASS(fd_raw).
-I've reworked it accordingly and it's the last patch in this series.
+We should also do this for copies as well.
 
-The new selftest covers both bugs.
+Apart from that looks good to me,
+Christian.
 
-[1]: https://lore.kernel.org/20260722151023.1308069-1-agruenba@redhat.com
-
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
-Andreas Gruenbacher (1):
-      xattrat: accept empty O_PATH file descriptors
-
-Christian Brauner (3):
-      xattr: don't route f*xattr() through the *xattrat() helpers
-      xattr: let listxattrat() and removexattrat() handle AT_FDCWD
-      selftests/xattr: add AT_FDCWD tests
-
- fs/xattr.c                                         |  73 +++++-
- .../testing/selftests/filesystems/xattr/.gitignore |   1 +
- tools/testing/selftests/filesystems/xattr/Makefile |   3 +-
- .../selftests/filesystems/xattr/xattr_fdcwd_test.c | 265 +++++++++++++++++++++
- 4 files changed, 330 insertions(+), 12 deletions(-)
----
-base-commit: 4a3b05a191ed84099d4ffaff7d29f73f08d27408
-change-id: 20261130-work-xattr-at_fdcwd-misc-7b6ba7c0bc79
+> +
+>  	for (i = 0; i < num_loops; i++) {
+>  		uint32_t cur_size = min(byte_count, max_bytes);
+>  
 
