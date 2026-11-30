@@ -1,101 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796054570;
-	b=htNvAgFn3Xx4gTDsarLORkH4cHAE0xkAbVenzED0wHZq7bORc8XO+0+vXcQh3gdakmZr
-	 3vCw4JCz2RiU4d1cYduhxoEiLwusYczp3gOrG6n1h59oTPYR9UxKgjDmPQjoiUpMzm4hv
-	 Lpw4AydbzFXc9KbbvBQV4xTcGI+OcKfs/v8ovk3QYEVjvyetOmWk98p/PUggcYPyGcw5t
-	 iw4EKDAzGuquuiChCpafW9TM4XKYbYlTf/zlahZKcZ34RKJ1gtEcVbmGuAZBGeYXI1rXv
-	 J3a1EO/6HGFRX97GpdaV0fliDlmYl9fCs6jd9CLn/+E8ZIwVHCix8+fLE7joL/Y98tg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054570;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796054662;
+	b=slr9WVhexxjvwm5ZEhH0Q5ayIKlZCJc3A+NzGb/xjwBx0iMWUNNqNG+IrTeGvCUgUPlN
+	 kbN7NqJPPrae7toVk+IGse7yF8qfzoW3TZIJaHdpOexN5HLomkqHbXcewn+JeqT/NX3QI
+	 JYQleMyKuHShTJQTlc+ubZqBH0bL3+CxZbK94FYYYuj2WEX5hdfBEiGme1bCOvTDZ3HPl
+	 shC4gCA2bexg+a4jM80dBFwxZWsw0zzMWdSLM8IwuS5lvpjKTohv2QwgAwwtXJYU5SxUv
+	 wDZ7UNxCDtIXGYRnGlIKL7MT75nnBdkq5nDVpgWQ0Q2EULsMMG1ZcXz0qNwoZdsn3YQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054662;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=P1kNbJ5ndPmVR2x2BRSyzqnCMd3r3/8BRwUq2NOh7Aw=;
-	b=us5DO54NjZjEplG4Bv7E53OSjKeC1BrhGjlN6HAmnSLLuJd9rxAo1vJgtbNxoq2I1dzs
-	 p3LCPZ3TN/8LF1loUETjxGh9kY8R2LDu2x7xJbgtXRhXnHv95XmmiHqq7AThstzZ+SO2S
-	 8djFqmKePwfwDHRcrV8UwYp/MqqCLepEV1ndsS9kB+QzZl/DXB54iD20ad1ZiJZFYkg7O
-	 o0r21xFKxT9Yl1QnryAy/CtWLOaqHr2lwJcrOzrGvJYxTNf7WbejtJP4dlJp5uZjc6GWa
-	 6SE2V9DbsZciUhdLIxisiR34OjbeG2fUHkdiRWt5gXAQD786NduMOK+4WLbW4HZ/WTg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1ymNvtz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.48
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=Bb2pym3bBKQeRbVNzF+zsD/n5YguUpy2kpoK31bBF34=;
+	b=2IRzRDrwKj+9+AqZLnrP5HVvyaR9wZOIgbaHcVRLze9zH1zqKN4YGzbOT86lA1m5EA4C
+	 zfyyB+D15VdVPEHaTfa5lC9nBamN87l/KOQ36NGLfFuqM0IOqWI74O+AYv+B2w/tuWXar
+	 vPq9pcqPnpCr3UG29uvWYkGjcOHKLU12kSK78+73fq0NE0EMKL/fOHazUMAz+MNLaNI6l
+	 FwDUVh3OOuPVSz6lBYP+F2xHU9toRv8J5gwgIKArBFlNQmGE70Qi3M75visa5Cja7ogKt
+	 ssfoWcmUn8HuAx3oQIihq5Ywr33v2ZeS1JdN6tBQ3ZKIEXyEpHghwzfLCZsLwKdg3UA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qxnSdZQX;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14388606A325
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 16:02:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14388606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D82FC606A32E
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 16:04:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D82FC606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E1ymNvtz
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92123f02faeso113913676d6.1
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 08:02:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796054569; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fKTcFVojJEhHUDs7vB0VOsc+bw2hDdNWQbPs19yUa5/2Lm3s7gxWD5XDazAZFj15Fs
-         YM+CXdaaE68jIkbErLKvqVxHHb0QLz/IhO5tdKhhMWGTEcN2Sq1AsElO56Zk5O4FupEy
-         IOSUIBxB65OvJ0oaoVE+g2qoUecUeHE3Vl9npQcRZ+v8BmZf9GEpX7jpc8VMdwfCKazz
-         QmfycSr9M04ujIyilzFck0re3AyHvASAEPggyIrQGOlnhuOiw9zHALpSMnoG5eqDVOnU
-         TdNihmWB7Uxx0T6ZOAIE/szADZZDJBzGOQu3Kc9LeQ02Gf6iQBZvmStrtCmlxCMJEnhG
-         Ab9w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=P1kNbJ5ndPmVR2x2BRSyzqnCMd3r3/8BRwUq2NOh7Aw=;
-        fh=B1WD3wEDZrl0uL0CAEPSfIHZbtfMKdRyJFdBT5O6RhA=;
-        b=cv1vLKtxjGgUUggGiDqKBRqXTSiXXTkbmPlmHsaIt0ogtVXsIzyiZOoJSrOyzvPsZl
-         IkinVsuV7tQGAYz65PI2QLZstHxWSjDmOd8SU+ztKoLjoq41ES+VIYdjFBn0m/Ihb2Al
-         qoi+LC7owrq/uplpMk6rWphkZjBuKnQxOlXON5v67EfZUZAOMIfdLW6RkVylyUzF3qRk
-         F7bIAG5niONjKUl8yanA4pFBvFhUrMxsmoVh3y1oMxM2J7FqnvC63PL3M/UiZLPeJHRv
-         Kq7wbmJkz/m21GSt5JM/LAfEnqFdJiUNemAwA/bPiphdmXuVvE1vMqQCxoWrcca6KZX2
-         PTwA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qxnSdZQX
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c51373ae637so733210066b.3
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 08:04:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796054569; x=1796659369; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=P1kNbJ5ndPmVR2x2BRSyzqnCMd3r3/8BRwUq2NOh7Aw=;
-        b=E1ymNvtzBhem4sTQABmJZxe5PcRUdUCfwLXUaVdd3/M4g9GV2P+H9btqqyItoivZ2w
-         fwEBj7Q/4XtLqgoBKV8EAnHX0dAG/gF22scrKgK1H6Y6n6ATdbbD8JaKZw/RRyDScOaO
-         tOjCIm0RDI7686qsfrGM+IWE7JN4pvPBPYmY5TEx3hBkw3sIr19LvY1wYTW6ecdTiEmy
-         uP1ndPLnuzlTAqNNBVQDPmkx8GE8HYHgkdxC9VWI0UuISU5Mrwwk1rDZ7j86NApvN6Cj
-         H7sC7oXGCog1r7doZJs30zwDgDaRZ1YSUT4PyWUljJNuVO9vmQ3ds3S+Hh/HD8z59vdA
-         gJLQ==
+        d=linaro.org; s=google; t=1796054660; x=1796659460; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Bb2pym3bBKQeRbVNzF+zsD/n5YguUpy2kpoK31bBF34=;
+        b=qxnSdZQXP6eW8l3E30GRVkTpJ6MQj4b6qdfGoHfx7dTos+j+gNdnOr3Rxt+KhLdL/q
+         Yc0pdEWAvs/7rfxDzHYOrKbUzH6vZvUflmY23Xt+D2G9AapS1f/VL6xauwGsB/4bUwmu
+         kwKTAKvAFgyaGtx0CgFmJI/1yTzkWZZfoNmEWSVqmPMuOS8s8hl7ramsJ+nqwib6+GDB
+         RQgmOTNdHqF2sqzuy27/n/gZolpBULcwZKxoYIp+reSPwueHyQoShd6O049vdIYEWCHh
+         jx8rM9mL0s3Ir2aiuV8ZI1DUc8qOGHxWKr5VLj1SbsZtavz+NNnHpKyWEM7T4N9/wDJg
+         MAJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796054569; x=1796659369;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+        d=1e100.net; s=20260707; t=1796054660; x=1796659460;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=P1kNbJ5ndPmVR2x2BRSyzqnCMd3r3/8BRwUq2NOh7Aw=;
-        b=RqERikbtyyP+XB/sAfzZDhVq8XpCUfeOF/O+XhJnDUMZbQMh+vgxjTAqx1R45kpAGC
-         3KDzhIBX4+biaJLBel076XGFdsGt2bfxJKkbGoLjfuaHKqozkipqmPBShlUSrc+eM+jE
-         vuOQg61V1RrqGHahaUDLVRD/ceJ5Ya1qHoonbM3jphbjp/SoAWM6EZ9NE6RxRdcWFhHY
-         x2uAF1mJ78yZxswdWnnccItcwY6oyi7eoKFMFTGZCtYpS5lLWoSOox4Myhr31CIZMvTu
-         faMEUjRNUHY6tmP30SvQlM7OakGIGNIapRH06uOzcxPT/2Rz1zCHu87KBzHmSyGSKnPJ
-         dEbQ==
-X-Forwarded-Encrypted: i=1; AL+hErHHEuq8ooY+BuAySuu3tV4MW169UDxOaMU2/hm2XrHCa7362acz1FiOGlNhWfNZwnJW9K42oD8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/AU1zmaj5yKRiyxYqUtuuSWyr1BDdhq5rEcc1on+u2KWsiKf+x
-	eVq2mGNdxY3VMD7bkOWb2oifCTSgCZjPygSnQembkWf9C/T4OmabHNkIdr0Bp0PYVRso5nv3gG5
-	JoBHcxcjavECq71QMljy0htOd79znOA4=
-X-Gm-Gg: AZFdTZfRKbHP4LYpThLwqSQsO2MlEMg8V4YFgtXWMSzdsS8Nht/nkmoqCfJMOPxZhcK
-	4IB51PNYQTKxqxtKOkXnWC2AbKcvHRY2KOtFco6fYKJkS9TcbSz2f5ERthYWFUezn/NfE1ssp65
-	EZiPrqvE3fytBgqRrcRCFgzDwj9cX54ZCGr2CWlHIk3F+XRFNz4QtfC4mo6TwZVURwUTR9YdVza
-	TGb7zOgMZh8SrlbBbk+O93IVZaK2Ee9mv4nO2I4qlKsRzFIaGPHNEyn6DceaosBnrkRKvBwEBI8
-	eOJgQikaVoFswQKO2BasjrPXCoN64dV9dibl9f7nnY1ejgrbUecyOeDXdZZPIMbi6KDXDQEU3pR
-	k56EI0apDVF5LYUw4GYF5m2gjVcl3fVgRLS2Zb/9U5JN+qS/jzihR/Uc3rO97V1rgW11E+fIHBa
-	Eq5orO6DOYEiDwAQec8ywFWmKW8EUcb2uoxVQJgJ29dnJmL9/DVtCvmFCiMUNLOEwbrs6YarsiE
-	b5KZypViY2y3Y6RdQQUZcvPA92UUaSBsw==
-X-Received: by 2002:a05:6214:1d01:b0:91e:f8bb:bfff with SMTP id
- 6a1803df08f44-92134a695bemr652232136d6.10.1796054568687; Mon, 30 Nov 2026
- 08:02:48 -0800 (PST)
+        bh=Bb2pym3bBKQeRbVNzF+zsD/n5YguUpy2kpoK31bBF34=;
+        b=eRzGGu6Fe4aUpXhEu2SSdyHNDjlV/BhOSBBzHCI96BRzrf6l5OpdRwRUromqRFHRgJ
+         u9UGLPIkUR7CXTXC9524RIY1sWpeDl8iDdcN73umITGqsNqMR3j9KxZK5fNkeB4R3Y1A
+         sqSuIeC7EODE/ysXSXquX3iT3slygxsgGqBjQznZT3Id4CVss2t/uKHw2/sqBfwgop0S
+         1d6qDjNv7vdzg5SAZWYhUWJYJFzK+Ybg9RkLDLaGBt83su65vdUlpcpDf4RxuYkLuPIt
+         dSFBPQ+wiTnHhNnG8vK+l1EnVVuuQF32pRSuH2HLpvPEPubnOL9pFvjqDOfwoqZBCA1R
+         LRpA==
+X-Forwarded-Encrypted: i=1; AL+hErFh1t3UeSxJ54JJ9R4Ic6TN3sanb/p+QTsbF172d5PDJxI6uAiHRdclL1/43YWv96PHFwAoQA0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9E4tMYZtO0fEEjt0ciMH0o6KCvZb9mKs/S2Ncv7mI7MyM1U8QA
+	18uFy70emB01B1TWmeDNfPkqAM/pEmOihmbaCVQFqO1dIY8S7ku6UCACOaze0WiDa6M=
+X-Gm-Gg: AZFdTZeIDStL7lJ+JFDsbj/SPJZemeDdQLn2nqax4V0do3J2sIQHYyUZQdg0PNqNu1c
+	gXWGpSeAzV2vFYr6FsLtUFkVpCsZ4T/+VBGV3UbbONYqU/0bek+ZPa0ssZLy7x9lXqRYvo8Cvb+
+	8a87tVTnk/wv3ghEvZtAr1uqzapCvEg5LdvVhfRVI1kHKnoAxvcalP8xslPEiNjS5KlKwfe3fhL
+	kXW+8wYMMo1OQD806isQGdh2IYhgUsee69hPWEDtPoBzQdS2IvWdxiavtmN8a8WzEcbM8K8E+Ow
+	GHxk9q4ubXnlxz+DfYGe0NVghQDY5TLNAzYPHl/mt9VJE7yWbUI/4C2TBYvb/owKo3o0/Ys9r2x
+	BxCYbRcipiUakwnO5ljhzCwlaIeFY5LOCilzEwSGSC0Z70jfu8KI4Zh5YQGtdIHaFX2X95IzPRJ
+	I4VH7qW8ZMGsvw9c7WQjeiLpeVxIY8cQH6gsTFK71f7pFDxrAbOQMLispUeQFkEHk/crgCdF9UA
+	x+ykl+XQ9A/sOpPDlLashu6gTKg0zlB+Ji4OFma7QOx5lmuLCgKxo4XplheScAaXyjRADFFKico
+	H6FSPgMoNmVzERJanhSZLEScRgOJJ/+u3tO1JohXJXT37KXUTvgjyIyJQgeAHdqk+BdzPXmPT9N
+	AxRIRQLMPSA4GY4d3jA==
+X-Received: by 2002:a17:906:7b48:b0:c26:1648:a062 with SMTP id a640c23a62f3a-c513a9ae0d9mr2075495866b.29.1796054659715;
+        Mon, 30 Nov 2026 08:04:19 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1166455766b.11.2026.11.30.08.04.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 08:04:18 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Subject: [PATCH v3 0/4] usb: typec: tcpm/tcpci_maxim: lockdep, wakeup and
+ vbus regulator fixes
+Date: Mon, 30 Nov 2026 16:03:58 +0000
+Message-Id: <20261130-max77759-wait-v3-0-1ee9034dd228@linaro.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,43 +93,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127154157.3541-1-kaynak.oguzhan0@gmail.com> <aw1hCuLuy095Js8m@z790sl>
-In-Reply-To: <aw1hCuLuy095Js8m@z790sl>
-From: =?UTF-8?Q?O=C4=9Fuzhan_Kaynak?= <kaynak.oguzhan0@gmail.com>
-Date: Mon, 30 Nov 2026 19:02:37 +0300
-X-Gm-Features: Aa3M54oWbpDLGV3vUAHcABRWwH6rg_tViVGgpqPiFORa-nj37VFCC-tqVAlaE18
-Message-ID: <CAAKAQ7LG8hws9tFJpyvxqhC06VOWvfMES+Vp+mDPV=uBkLWEfA@mail.gmail.com>
-Subject: Re: [PATCH v2] ntb: ntb_tool: accept hexadecimal addresses in
- peer_mw_trans again
-To: Koichiro Den <den@valinux.co.jp>
-Cc: Jon Mason <jdmason@kudzu.us>, Dave Jiang <dave.jiang@intel.com>, 
-	Allen Hubbe <allenbh@gmail.com>, ntb@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	regressions@lists.linux.dev, yangqixiao <yangqixiao@inspur.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAG6eDWsC/3XM0Q6CIBiG4VtxHEfjR5DoqPtoHYCi/luJA0c25
+ 72HHlVbh9+3Pe9CogvoIjkXCwkuYUQ/5FEeClL3ZugcxSZvwhmvAHhJH2ZWSklNnwYnCkwr0Yq
+ 6BN6QbMbgWpz33vWWd49x8uG15xNs779SAspo1RopjJJgrbrccTDBH33oyJZK/JPLX84z1xqE1
+ SdZM2a/+Lqub99jvSfqAAAA
+X-Change-ID: 20261123-max77759-wait-10974f4c312d
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Badhri Jagan Sridharan <badhri@google.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Juan Yescas <jyescas@google.com>, 
+ Amit Sunil Dhamne <amitsd@google.com>, kernel-team@android.com, 
+ linux-usb@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.3
 
-On Sun, Nov 30, 2026, Koichiro Den wrote:
-> With v2, "0x1000:0x1000" now just clears the MW and returns success.
-> Shouldn't that only happen when the whole size field really represents zero
-> (e.g. "0x1000:0")?
+Hi,
 
-Yes, the size is still parsed with %zu there, which stops at the 'x'.
+These four patches fix a lockdep invalid wait context splat, a
+probe/unbind wakeup-event race, and two vbus regulator lifetime and
+logging bugs in the Maxim 77759 TCPCI driver:
 
-> My first thought was to use kstrtou64(.., 0, ..) for both fields. But should
-> "010" mean 8 or 10? Looking into it, it seems that "010:010" was (8, 8) before
-> 21fbdc4d0b1e, is (10, 10) on mainline, and would be (8, 10) with v2.. :(
->
-> I think the choice of base is the maintainer's call, but AFAIC it would be nice
-> to document whichever rule we settle on.
+- Call pm_wakeup_event() from the threaded IRQ handler instead of the
+  hard IRQ handler (the driver uses IRQF_ONESHOT, so the primary handler
+  runs in hard IRQ context even on PREEMPT_RT).
+- Initialise device wakeup before requesting the IRQ, so a pending alert
+  or an interrupt during unbind cannot miss recording a wakeup event.
+- Fix a vbus regulator use-after-free on driver unbind.
+- Drop an irrelevant error message when VBUS sourcing is not requested.
 
-Thanks, good catch. Unless Jon prefers otherwise, I'd use base 0 for both
-fields in v3 (kstrtou64() for the address, kstrtoul() for the size): that
-is what "%lli:%zi" did before 21fbdc4d0b1e, so "010:010" would be (8, 8)
-again, and it matches every other number ntb_tool parses (kstrto*() with
-base 0, or %lli). Trailing garbage would be rejected in both fields, so
-"0x1000:0x1000" maps 0x1000 bytes and only a real zero unmaps, and I'd
-document the rule next to the usage example at the top of ntb_tool.c.
+Tested on Pixel 6 (Oriole) with CONFIG_PROVE_RAW_LOCK_NESTING=y enabled,
+including tcpci_maxim module unload and reload cycles.
 
-I'll send v3 in a couple of days if there are no objections.
+Cheers
+Andre'
+
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+---
+Changes in v3:
+- collect Heikki's Acked-by on patch 3
+- also add Cc: stable@vger.kernel.org to patch 4/4
+- Link to v2: https://lore.kernel.org/r/20261125-max77759-wait-v2-0-9914b985c00b@linaro.org
+
+Changes in v2:
+- add patches for two more issues, a UAF and a spurious irrelevant
+  warning
+- collect Heikki's Acked-by on patches 1 and 2.
+- rebase onto next-20261123.
+- Link to v1: https://lore.kernel.org/r/20261123-max77759-wait-v1-0-6fa54a751bb7@linaro.org
+
+---
+André Draszik (4):
+      usb: typec: tcpm/tcpci_maxim: fix invalid wait context
+      usb: typec: tcpm/tcpci_maxim: init wakeup before irq
+      usb: typec: tcpm/tcpci_maxim: fix vbus regulator UAF on unbind
+      usb: typec: tcpm/tcpci_maxim: only complain about vbus when sourcing
+
+ drivers/usb/typec/tcpm/tcpci_maxim_core.c | 62 +++++++++++++++++--------------
+ 1 file changed, 35 insertions(+), 27 deletions(-)
+---
+base-commit: 3191063649dbf7c0d0b768e1f3655e4c5fc6edb5
+change-id: 20261123-max77759-wait-10974f4c312d
 
 Best regards,
-Oguzhan
+-- 
+André Draszik <andre.draszik@linaro.org>
+
