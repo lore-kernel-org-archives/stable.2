@@ -1,73 +1,153 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055370;
-	b=BWvmtrs5k161Q2qcJLZw+zwPXtGMoiL+n9+X21cDUBxK9d8KQ6CIaeqDZahio9IaU3s2
-	 cnuKAZ/X3FYmp5wkwI2CgQ7M5kZoJjw28xmvLkMVXHlAeS+1S4xaquAWI0RC3zgQ70Sjo
-	 qNQKGtArY+zXFkspGh9lOx9qwN8qprWD4bAvREE6Am+vDDNf3rHi4F5ZMixrth0rmrBMg
-	 qQnNzFpzTvLk6hWC8pvoWUydvhoL+AQ/IkfUiNxH1o80nVMDrpfhNRwL5YKckTkjfCNB2
-	 GeyY3kyIStGGM6IFbegXGSF9V/x30AZmDUla3HA6DRxVOVnO8tsoJMldfMFS2bBP4ng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055370;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=c4xa6OR3Bksdub4oXiGl0BcVqKfPqQlulVk0UEVIgEk=;
-	b=Hm0KOrjVAaJDOiUZPfLtoG1xs/h6Ja+Rr1EaCojuRIFj2ULgZnTAJ+wQqMpGjev72QZK
-	 VfYmQ0U4P2JCuG1OePh0XCt8B2GaT22oHi1jyjLiXdr7RdYupzJt20pG93Erbko3Gqwfw
-	 gBV+Ds6JS/AsCI3pYbE9PgR5yIfXo6btXHZVklqoOIMbc3O849pwCbS3/OxMrAJwnzngk
-	 vWOpMW0MhD/xN34PW7M2zOT20Dq/8IR23sD8q14/cu6YbnMU+LgYDhOrbEafYvpG7quce
-	 2aJAd44xnOvaj/yOAR2n4bxbDORAA7vlsbRQYDZ6wmIWv7DkvKO0KM5/JkRdou676gQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EN4eUIlG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.12.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796055426;
+	b=wsep/4aejYzfLIpZAUkf9kGnqzoRt88ijnXbgHAw65wd92hQmOuEYs80L4G+oiXk7Z6M
+	 T2tqg+Mhwk5neTEZZ4mTWzlQhasNyGGBi3hX/i7nhMNa3qjlbYeGPHxRBShK5VzVCstxm
+	 pc/EXWHk9wmGmhYpEEAh99J7lqHlZwdclrhyNxDmmfiMOL1cPzp7jMR7dxxFEWHdPZcDE
+	 eq1wh4sd4v8DYwmSNhL+w6kVHSY60Ce0D1QtbYjUiCG9oo7dUQiMACsTYB32VzEa4QR23
+	 UIttE1ETiETdttA826hLNIrk9rVZE4REYlP0K0C7qcfFLio4bdJN1AXuFC4Yr2Wi37g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796055426;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mk8A5JuZYFd95m4/AzoD5/6jJT+8X59FmBfxdF4OKx8=;
+	b=pM24lB6DrJyyAPJ8HFT08XuwWurPo5cm5wKRWis6yukMoqyS/rPUTszYgpr15EwEZnrI
+	 uh9X47zDVSp8mWptdlsvqgk6/M55rHRQpOQ4fnPd/2+3i4KI1DsYoRKCz+nj/bqJJpzS4
+	 tdS8mQTw7Bq+Jme7DTSd+11SZBklN3GeqNbt3W0oZtAnQ0e/OSvuSsqpWGpSYb4hhwBeA
+	 u3wGoS49UD1hRLXEOWLQUMMZgu3LELrqdiRoxd35TQ8x0JjLUrOMg3GmY4/muRXWiANwn
+	 UbpM+oaLyE63Q3gbH21/QIrjMLqz7HiM1QlvAzmqXZPpbsu3lqhNLSQE0hnCoNLpIBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=IhkVfT11;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.12.32
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azolkn19011032.outbound.protection.outlook.com [52.103.12.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A704E606A325
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 16:16:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C10AE606A327;
+	Mon, 30 Nov 2026 16:17:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C10AE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EN4eUIlG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53401F008A0;
-	Mon, 30 Nov 2026 16:16:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055370;
-	bh=c4xa6OR3Bksdub4oXiGl0BcVqKfPqQlulVk0UEVIgEk=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=EN4eUIlGtbHbubZqUClzb5jTJRpz8IhUScTO4u/Wr4M4mllPfMHlyorTRuubXGOEJ
-	 GU96AzlFYHegKSOD5QwILMrvNxhyRICT/eNIiRy5y7rYq1CLs7qAPWTuBqcwzwApGF
-	 1VgzQPeiiEOXzmJ21YwTwJlYKKL5A327/1BvLc0pywVL/3q0j4GpnIMwO0lo6Y9hzN
-	 0nx/EIyhoy9oN/zL4PcQnQEBfaQwjBE0sjNCBXi2rCXYt6OzBErsHYf/W5o/4LUzle
-	 IaDz40oC1gQMKNRXVUiD2MPnE03gPFuB9dHuWJ7wJ7qF4YsncciA/FTX/riMaZeTHs
-	 6KUwwmJd0PHLQ==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 141BDF40066;
-	Mon, 30 Nov 2026 11:16:09 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Mon, 30 Nov 2026 11:16:09 -0500
-X-ME-Sender: <xms:SaENa2K_wH5vZfRXVMKWjCFo1QtxazjA4FXHqCATh1Z7Ha2WMCgaAg>
-    <xme:SaENa49c6ml0dR6qSiQv6Z1KJNCUzfNsx1t-IdracOo1Cft0N-vGF_GBklFOboAqv
-    Uz6WXEDx4MdHsoMA7pdgVzsCUqcA7spa-Zu9_i7y4xU6Z8EMJRg-dA>
-X-ME-Proxy-Cause: dmFkZTEtUlrAHO8/3BGzdQxnShPSJYratqAIPIe4BWmFRpfNDzTnB2KkXG0y0T2ba+3HqV
-    q77+gG1YFcWzt7zNbpcpDpXe+1963KrfLOLpyW9+/Xp8iKSsUc66O7wDKteG0eWg8d3Fui
-    9DSZ4L0KWUCdqDmBXamE57X1XAvcizxio9/SSK3kBJlQWTDLFVWgdGIARUw9fPjqPeCHtc
-    Di659COdDR+ZEggjvRThJvlcD2QJb0MBsizbGCue+O4bXqEF8rvdIAwHItkamN3cFRR+3a
-    B2IMvei2OGnI2vBBjVPOQGOaNmcKqPgRHnkdMmAPlmwIxMb8ujcEFWXfYaaC9BeGhgKWLd
-    /WR17cifmJmRNmUhTtAYtRJY6XcbWzBs4tMCI2lnLLw5p7Y66WUGxBfK1vbMocRA6+Xd46
-    RuxcgwIHvUIoG4UYaskGGC7+loFYH3Vrh6dGnHpuCijICj0a4CQe0vOryyOfQMocIt4FlF
-    ObGpKeorh05Lkh4Yy6jF621RU63ZgFBPLy9ft1OHvlum7eqd4KLM8Le9Dv8kapdMq8sNPX
-    Qk2skn6vw6AaAWnb6wB2a6feu70BkQPIuVpAqiHY7E0zaaSa02eeYra5p7243yJ7a+a1Hn
-    0zNQrVBfebyucMWGFPdaAYcNLyP15IC0ao4p4hyaNrh199zRqlaDDe6767YQ
-X-ME-Proxy: <xmx:SaENa1bmoeR0TTDQpkIv2zklnQw5zI5cUQTrd79uMCzGySiQfJumDw>
-    <xmx:SaENa80MysqEJslsPMsf0a3ARu0YYCg6dolTqQvvEToyJWKz1F9Igg>
-    <xmx:SaENa4qdijtg4wDSnTVqpqZky6_QB988vo_9-PxWzkpoqcmGzjotPw>
-    <xmx:SaENa7P2kkJ4e14VV8ZyWhXgOmHSjBraArPh8KgurOzw_kZq2ZSx0w>
-    <xmx:SaENaxoV4nzfv0tCUFGQfWXpSl-PZzVDj9M_coS9AsINlz5pnxiT72tr>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id E1DE0780070; Mon, 30 Nov 2026 11:16:08 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=IhkVfT11
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lMff7nvMXyDW2aVSImu6ciypiW0Y8WJpiN+MVE55EmcxPHAAlWahgZ3bQQA2Vs63shtRcouSIjW9PQPv6dEtv4KCL1DJXAZpQ6WkFDq318DEt46Le1b6i8EQ1SKQ16hTK89B2b6DjJ0uRrLoQMzfqLgxbXP+RUIj75cEGpgmgAsY7NSSmqbUEhqydO38i0eszfmiVV5Wq7zeMZGBj5i8atwSZXHCjIxd4mD/J6WalGGh80VElSG2AZF+YmY77Ekw4YgS0bwwp886yoX3Rkh87SWxmEkSSk8s6htDD8wh+3eg2GiUFwQT9MY4FvBeuVFM/PMd2vbhGFylL5Qm7S74Ow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
+ bh=mk8A5JuZYFd95m4/AzoD5/6jJT+8X59FmBfxdF4OKx8=;
+ b=ER/UivHNoxytjvkIrOfyIlJ0khO6GxGfa8dGVTazmlzvhBXaub0gDbGkR5GbgnnpBf30Bu/osxvCGf6d0zZuNlyxfyBKfUyQCRv2u29BKz5lmQXm09ZsOd20S3fQttOIHPavFOhcd+f/dcMuf4MOvTn9ggMdWofzfPFmY9BiSKFkIT9SwPZzbtAjyo6vmIEeaSd2BlADICmR59FIghQylb0vckxbMUdAOeCdoaAJ/Fst8lHo+geNfaLR9g7klFu/fl2vpdQfeFDpblqCmWXmgEXncBTUwIe1GNaZ2i5XrKeqDG6DNgNpCmZ8r0R3Noxs69BWyL9vjPfKVfrVSMUKIg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mk8A5JuZYFd95m4/AzoD5/6jJT+8X59FmBfxdF4OKx8=;
+ b=IhkVfT11Bn052hMQl1OmGahuBs7Dieqh5hrlQWAI+klG7Fc8RD+KPnwAnHzyQ6pfa5cFyMaPfsvK3Q3Oehu0w0yfdXkOauMOKdGiG4WtRnvM5pGfa9FD88v13bu9n9NMct7vnKPt6K3VpfCifwh49uM0GXEUrzn2ROPUdgt4c6vsoaRoOH3a6xPeCMLhIucFq0JvH8Fl+cFEPD405zIT0QJz2LdMCdmy01CwTmAWfaHA2/Xq3yDpjZH+Oo1mVsFKE4UAwOjgeWaXBgHwWILoRmc4jf4r3u+BB4LTXbaBaC2PCMCB6riKjfQHMdF8ZXhzrpoxtVi01+VXH4++cdQx7Q==
+Received: from BN6PR05MB3281.namprd05.prod.outlook.com (2603:10b6:405:40::35)
+ by PH0PR05MB8092.namprd05.prod.outlook.com (2603:10b6:510:97::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 16:17:02 +0000
+Received: from BN6PR05MB3281.namprd05.prod.outlook.com
+ ([fe80::5b9b:67c7:5397:c42]) by BN6PR05MB3281.namprd05.prod.outlook.com
+ ([fe80::5b9b:67c7:5397:c42%5]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 16:17:01 +0000
+From: Yingjie Wang <x-professor@outlook.com>
+To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>, Benjamin Marzinski
+	<bmarzins@redhat.com>
+CC: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Damien Le Moal
+	<dlemoal@kernel.org>, Hannes Reinecke <hare@suse.de>, Dan Carpenter
+	<error27@gmail.com>, Yingjie Wang <x-professor@outlook.com>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: [PATCH 1/3] dm zoned: fix invalid free when reading a tertiary
+ superblock fails
+Thread-Topic: [PATCH 1/3] dm zoned: fix invalid free when reading a tertiary
+ superblock fails
+Thread-Index: AQHdgOY6an0pycSoRU+O2xC/xfG6dA==
+Date: Mon, 30 Nov 2026 16:17:00 +0000
+Message-ID: <20261130161700.3536656-1-x-professor@outlook.com>
+References: <20261130161425.3535695-1-x-professor@outlook.com>
+In-Reply-To: <20261130161425.3535695-1-x-professor@outlook.com>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: BN6PR05MB3281:EE_|PH0PR05MB8092:EE_
+x-ms-office365-filtering-correlation-id: 1224cb38-8d27-433d-aa8b-08df4efd5d5f
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|22091999003|31061999003|25010399006|24121999003|4140399003|15080799012|12121999013|19110799012|8060799015|8062599012|38102599003|51005399006|24021099003|4302099013|3412199025|440099028|102099032|1602099012|11031999003|12091999003|10035399007|40105399003|26121999007|1710799026;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?m4hxkv6YYBYTnYa9Vrqiq/G4niNlvuFJBFCrYpOIio02sX28un5NHR7nAW?=
+ =?iso-8859-1?Q?qmfkf6z3r/7XSwOPs4a67PkVIFI6oaICIYHNmwLPue1l5/ur5QtUnKJBIZ?=
+ =?iso-8859-1?Q?CPCD4ty9iNCCMnsXwdr+bjlKmcaOPBKsxlaDHL+AdreOGnmwhZLXImf8x6?=
+ =?iso-8859-1?Q?gfpbYFrHUwpgK/bKSU29KJDOBWmvpt4gaDFtp+lck9Gn8NtiRgELF5edLy?=
+ =?iso-8859-1?Q?RsHsRY513yfkwARg55jzh+MURh4SHF5pNjXNnBS/AktZWzdFedA3NOnLDf?=
+ =?iso-8859-1?Q?wfmTD+bLz2xHwNMZIyvVwxzLLT3QXGipwAdWdqt3Ndei/R+7TPinq7Q17c?=
+ =?iso-8859-1?Q?SVBcho4t9fzyQQqFl1mfmn9rZsiRDmVAt1EIGq+Icz1VafpJdns+ZIFsoJ?=
+ =?iso-8859-1?Q?QIPuJTX9RtWTpFM7w0dRsEXrOXfiuH9YlorVA2FivaV6S7/5MtIaC7Cl7M?=
+ =?iso-8859-1?Q?n2zEA0SZQJEfURhZGDKM3POV6I8gAg0vHfkxZKLHnZRqBR6VXXvsrU5h34?=
+ =?iso-8859-1?Q?1Mu4OBIjfL9hQKteWvXtRp1CHKRfT/QKaIdJet2MaNtHCXHv7XCh3ZAPe0?=
+ =?iso-8859-1?Q?I3t6QQqX2N2NBQQMiYKfD5+UE+g9IjOnzEJZU+G13C1hs6qptRvbeHHV8+?=
+ =?iso-8859-1?Q?REVnlKtUsnTHuyiMXkhuLF1G2qdNkC0BvNTQPepwEFg4ybR2i2kqCqORQ2?=
+ =?iso-8859-1?Q?VYriv1/9IpUqbeUO6E6oNaVA9jZke5A+1PJg2VagiLvTPoQ21dPbRE84fx?=
+ =?iso-8859-1?Q?OIUo9fKi3CsOpoxb3ORPaJSvw0WWJj3QGeZwDeDwipPADZPO2Ctuow9Fmu?=
+ =?iso-8859-1?Q?L04ANSYV81HYzagkCK8xpJOmoXgzHR0BMG7kY1RBHYePDBjSMf6nUL0yz0?=
+ =?iso-8859-1?Q?PiszTslAhf2mH0dQmFqi+R1ioM0mj4ut+ZX5E8VneR844tHZr9MKupqdFD?=
+ =?iso-8859-1?Q?V8aPSyw4PSEN8rRNqiT5OcuoAXHsMU+Y1kubvJKJol9G4P5Cj5Im9kMabj?=
+ =?iso-8859-1?Q?FeuGuB7yzvnZiVPM77mMhXWvOou5MV95e5DLTP/sV+lAZZdCBkOR9rFPaD?=
+ =?iso-8859-1?Q?KdQhwU7XSkgjyFvTzV/4y+E55pacOcpDS+FWjOGnP1Rae299jgFRDtch+Q?=
+ =?iso-8859-1?Q?PyMoAPPE/1+ibur8wLE8VdHWuK9GouHzbTgTN6XKIP3AyTvCj1bgoQfA07?=
+ =?iso-8859-1?Q?w6gh+2ZMpcLvBFuZ4C7f+xW+rNEIknVF+Kb165ImaedeqcVThyvZ53SsBm?=
+ =?iso-8859-1?Q?9qCSM9KcUCInreRIiR00TmUehxOaQXJYzfB/uS1uY=3D?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?URgoYJCtv56uoWXULSaTcmiVVrUe8jZ2spuVyc1vdaHlFe+Wz1kTkhFo4E?=
+ =?iso-8859-1?Q?viLoiX7+3PAri7aTzqRJSe4Xd+ISvkqrcISl9PIiq/c+5QFhyikZZ7MPQc?=
+ =?iso-8859-1?Q?OSjyy2akjt+QG+Obt+9U5Gwqq5ObhirbVEiYzd+DYZ1AV6u/5YR90y4t2a?=
+ =?iso-8859-1?Q?DWklwSlmGN5/o1+VPQ+ID5ElnWGkeSs114taA3iRakTv5RSnTWaUjzX4tV?=
+ =?iso-8859-1?Q?8ZYoYLBX02qpGZ9aX7SJiONDG5yBv9qWfQau12kQxb0KeZ/nv6VLj0EMEI?=
+ =?iso-8859-1?Q?gAicPz3IGPStSx0Tgtfd4Rp8/K41aFCJFR8n6lNchHHouejeNPrWIh6+PQ?=
+ =?iso-8859-1?Q?apOpeA+ErTIg2OvnzquohffPcVnPlmm3j2jRuwNIUrxxl0ZJrLipzoxAGx?=
+ =?iso-8859-1?Q?ME3V/KD9Ey2/3AT987lCQb9KJWqI+RJRriYapNP45wjS/YxZn8ZIM/Q+Le?=
+ =?iso-8859-1?Q?CTJ1Zl4YRwJgeQmxzyv/NQOT167rh7/57I38JgylWjI0wRB1rQXdMTz+C1?=
+ =?iso-8859-1?Q?XFexk+jZuew6gmKEWifyc/KajK0UEzGG3Iz4QlEZ7etvZyHVPuDll8KBHS?=
+ =?iso-8859-1?Q?8Rj4OuGw3HimwrF060Wknss1neAWd08gXnBZ59hrRVy0wpGFu+IQ/VV5Rg?=
+ =?iso-8859-1?Q?vwScZAyXnO3IFtgrqmt0GT4o+HpMHiJ0ycUHxHtWESPrf2/ySTZV1qg6WP?=
+ =?iso-8859-1?Q?GJzO5ubks/AJgu4VhoJLNE03QqUFlxyM1RD4o+jfztZ0XZMP+X39ZMgaUI?=
+ =?iso-8859-1?Q?Clt6LoVKRQReZU3IAOD0p1VO/QLkzA9UPGfBISztucuphWuVso8bx2ejc0?=
+ =?iso-8859-1?Q?0pxxQ5Om//whxlhmYZMF+MQXfxX9EHixqp1kgQDZh90o1sWhEzD+O0BSTY?=
+ =?iso-8859-1?Q?kDrJV6Xrjb7uCYrhR/rxpu2iKwCzYxuG57f0rPKFl4Auk7kN/z1EEGzc6y?=
+ =?iso-8859-1?Q?rCsR4aHrynelfiSCLXWbS8f4gKMuA+xJoDdi3PKznQeoN4x0Nch7iYOymR?=
+ =?iso-8859-1?Q?iCT2kavG/SKAwt+jlv2q1YF7nnunLXYuClRvXn2AXjJ1fToEH26LKxD0KV?=
+ =?iso-8859-1?Q?rsNb0qnJYrqoTu7JusHx+O2rwB2/26IfCj+CikUzCQOMKEjVFXleI0A6LV?=
+ =?iso-8859-1?Q?93p7OJchas5nG3gyFBoe7tRt6hF+7W/Ut8tTDu8NwoZl8O0xQF/bHp6a36?=
+ =?iso-8859-1?Q?kdPvI9cNneroFoQ0jaooaUjEU+D0xmhjzJfKvBxGvxGFFXCE9x0rbXdu8j?=
+ =?iso-8859-1?Q?VykiQOIvJHkX2BShtgnMeCWat4xQlUt/sMMXbAmw5Y1f+mghOshbEapei3?=
+ =?iso-8859-1?Q?L1c6EhIP7Z8Kgaex9dZQc47wiEQ11dD3HQm7A8+ehQ3cHDvuw3FVre4/mP?=
+ =?iso-8859-1?Q?7Df/WxTVDqsfYIEbBYkXO54qxSDSVaEhVOB6wDfcJ9kJoU5EKJDa56TLG/?=
+ =?iso-8859-1?Q?Y3Sebkf9JT9bfkGq?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,69 +157,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: APaguQoqCIz3
-Date: Mon, 30 Nov 2026 11:15:48 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Jiwoong Wi" <dwdnlzj@gmail.com>
-Cc: "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
- "Tom Talpey" <tom@talpey.com>, linux-nfs@vger.kernel.org,
- bobtobabz@gmail.com, stable@vger.kernel.org
-Message-Id: <dded948f-dfdb-4919-aae1-bf84147bcd72@slotpi15m67>
-In-Reply-To: <20261130070511.65684-1-dwdnlzj@gmail.com>
-References: <20261130070511.65684-1-dwdnlzj@gmail.com>
-Subject: Re: [PATCH] nfsd: reject LAYOUTGET on non-regular files
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: BN6PR05MB3281.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1224cb38-8d27-433d-aa8b-08df4efd5d5f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Nov 2026 16:17:00.9195
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR05MB8092
 
-On 11/30/26 2:05 AM, Jiwoong Wi wrote:
-> LAYOUTGET expects the current filehandle to identify a file, but
-> nfsd4_layoutget() passes a zero type to fh_verify(). An authenticated
-> NFSv4.1 client can therefore request an RW block layout for a directory.
-
-Before the d_is_reg() check is reached,
-nfsd4_preprocess_layout_stateid() requires a stateid whose file
-matches the current filehandle. OPEN cannot produce such a stateid
-for a directory: an OPEN by name fails nfsd_check_obj_isreg(), and an
-OPEN by filehandle fails in nfsd_file_acquire_opened(), which
-verifies with S_IFREG. As far as I can tell, the only stateid that
-names a directory is a directory delegation from GET_DIR_DELEGATION.
-The commit message should state that prerequisite.
-
-
-> Fixes: 9cf514ccfacb ("nfsd: implement pNFS operations")
-
-On kernels without GET_DIR_DELEGATION, LAYOUTGET on a directory
-already fails with NFS4ERR_BAD_STATEID at the fh_match() check. The
-commit that made this reachable is:
-
-Fixes: 8b99f6a8c116 ("nfsd: wire up GET_DIR_DELEGATION handling")
-
-While reviewing this patch I found that LAYOUTCOMMIT has the same
-gap, which does not depend on directory delegations.
-nfsd4_layoutcommit() also calls fh_verify() with a zero type. When
-loca_reclaim is set during the grace period, it skips
-nfsd4_preprocess_layout_stateid() entirely and calls
-->proc_layoutcommit() without any stateid.
-
-On XFS with the block or SCSI layout, a reclaim LAYOUTCOMMIT with
-an empty extent list and loca_last_write_offset inside a leaf
-directory's leaf block passes xfs_pnfs_validate_isize(), because
-that block is mapped and written. xfs_fs_commit_blocks() then logs a
-directory i_disk_size of about 32 GiB. xfs_dir2_format() keys on the
-last extent, so the directory still reads correctly. The inflated
-size stops xfs_dir2_shrink_inode() from trimming i_disk_size and
-weakens the bestcount check in xfs_dir2_leaf_to_node(). xfs_scrub
-will flag the inode. I haven't uncovered a memory safety consequence.
-This path dates back to 9cf514ccfacb.
-
-The fix would be the same d_is_reg() check after fh_verify() in
-nfsd4_layoutcommit().
-
-Please send a v2 that has this patch with the updated Fixes: tag and
-commit message fixup I mentioned above, and a second patch that
-addresses this issue in LAYOUTCOMMIT.
-
-
--- 
-Chuck Lever
+dmz_get_sb() does not leave a block to free when it fails.  If the read=0A=
+fails, it frees the block and sets sb->mblk to NULL.  If the allocation=0A=
+fails, it does not touch sb->mblk, which is either NULL or, after the=0A=
+first iteration of the loop, points to the block that was freed by the=0A=
+previous one.=0A=
+=0A=
+dmz_load_sb() nevertheless calls dmz_free_mblock() in this case.  A=0A=
+read error on the first block of a zoned device therefore results in a=0A=
+NULL pointer dereference:=0A=
+=0A=
+  (zoned1): Read tertiary super block failed=0A=
+  KASAN: null-ptr-deref in range [0x0000000000000040-0x0000000000000047]=0A=
+=0A=
+An allocation failure can result in a double free, as reported by=0A=
+Smatch.=0A=
+=0A=
+Remove the bogus dmz_free_mblock() call.=0A=
+=0A=
+Fixes: 5d2c74f3ddc0 ("dm zoned: allocate temporary superblock for tertiary =
+devices")=0A=
+Reported-by: Dan Carpenter <error27@gmail.com>=0A=
+Closes: https://lore.kernel.org/dm-devel/ahrruAVoUpDmh6Cf@stanley.mountain/=
+=0A=
+Suggested-by: Dan Carpenter <error27@gmail.com>=0A=
+Cc: stable@vger.kernel.org=0A=
+Signed-off-by: Yingjie Wang <x-professor@outlook.com>=0A=
+---=0A=
+ drivers/md/dm-zoned-metadata.c | 1 -=0A=
+ 1 file changed, 1 deletion(-)=0A=
+=0A=
+diff --git a/drivers/md/dm-zoned-metadata.c b/drivers/md/dm-zoned-metadata.=
+c=0A=
+index f7aa04954d2f..1168537bb70d 100644=0A=
+--- a/drivers/md/dm-zoned-metadata.c=0A=
++++ b/drivers/md/dm-zoned-metadata.c=0A=
+@@ -1327,7 +1327,6 @@ static int dmz_load_sb(struct dmz_metadata *zmd)=0A=
+ 			if (ret) {=0A=
+ 				dmz_dev_err(sb->dev,=0A=
+ 					    "Read tertiary super block failed");=0A=
+-				dmz_free_mblock(zmd, sb->mblk);=0A=
+ 				goto out_kfree;=0A=
+ 			}=0A=
+ 			ret =3D dmz_check_sb(zmd, sb, true);=0A=
