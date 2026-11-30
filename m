@@ -1,54 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796075177;
-	b=pY1++mWm2JYqfRRyQsVRx9hvUZT8t0tSc600KY9Q0K9dfzrhsmC68avH2SEWuY8N2gQX
-	 Rz3LxS2u2FqqxyYtkYDQCV8JYqsib0TbKfqvK5SRzIPvmbLXMJY+h1b791oU/SQ17UUBs
-	 ftQ64CAKf8W7z8yzXzkksHv61bUG9yjyd/jyCtZNhFsVXHk2felDlyegkfPEx29XyeWnT
-	 yyHRVRApfoVMgDBE0nICAqtBNZtlDFNgkk78vAXS0DOCUILgZc1gIEp7mBHjoGl0EiFhk
-	 I34Y54PUonEfUQoeRyrhfUYndOR0wf2Pb/tPXI6aLhEXEMsQHt6Wmkt18+E3e5iGEvw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075177;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=/RurHDUIkR3hwkKlRP5LdYmT6SLZkemze7gQVMUc05g=;
-	b=c9oNobMOovKb2Dr8h7sdlKijlNylv3kYCgU/mIFRHoqjOVHEYKUCgKBp6bg7BGgkHW3e
-	 euPcsW4TcP9OdEIKZQKbo1MWLtVoEVrz0oa26Gizqxw72eSHLeVjkSu4tMRE9zpN6t0u4
-	 GW9O8eV9YQx8br6H5FLeqUMY4wqVj7WU+Mb+aoT7gySMs3nTwKlVU71BSpOq4J35KopCM
-	 tBBv8bLtq7LztTo+/zAYv7Id6Asvna5SseT+ToDFg65P+c5FtH/6hjzT77pCcY7l9ucb+
-	 ga3I/BsMZyuA0u/MhIk8/pQuDZ97xP74NDRjnMlEvlHsTTL4s6nLMegFjykBNGrnexA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dD9h7Qsn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796075393;
+	b=T87kwYS/B5R2QCoJk2GhJ4AzttP7sBQ8HKHKh9mze5mg/NkLcxlAXRNovza20jc+aCc6
+	 Cd64tOFQddhB/pX+qfP1t1UAPve96OHNZyfEAOZvr5cWT5yypmvqFgSPP2I+1KKKcw+SJ
+	 daECv8W5BMb/PAG4gfSL/flU6XbgQ31bmgWSKuvi550VPbJnWMiTbFoKIM/gMUuMEaM4Q
+	 1h0r1LcdwuavEgpfAB26mdY1Z3hFP4u8OWqTI9eKwNHY0rDAs+Vnu9fU/S1Kal6nspKJx
+	 2qXpV/mnGVbX8FYJfWeYdRA5z6Fy3ECtMDfPWgMEKfLmi2vG4pAyUQQBDMWwfoq3/fQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075393;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pg1osQ1RPVWXTIYL5ndaDRegII/Qi3uok3GKh2+zXgo=;
+	b=E74xLYgb/I8Vu/08p6YD/7X4oBjs/iW8cdL3Nk4GER8u968JxFV+ZuZ7W94CCex40/l4
+	 QhyPtV9WSHID2ZRCPlNG6S9w3eNrOUg1ZBDoQdmrPQzjufQEIl5pZcpQV1Hc9JkubNukq
+	 IgaIKhJ2CDouT57hs2LdVvLBtG+fyUgpkkJUTkaLcKqJh2VkvmX97PKPkSbVgVeSK5d5Z
+	 kZ5EAsj7y86WHT+slh/fAQSEfecDMOwoW1zmCziAKsRcnnFzbu7kdDuFgUNqOo9Fla5su
+	 E7Kamf1RHIYKnjUPP6Uph5JbqlhlDv0znvqVvuQF83U2fO1Svmf12FPdMO9mjKlFN7Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EicqLrKE;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A3EB606A31A;
-	Mon, 30 Nov 2026 21:46:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A3EB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F0F606A320
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 21:49:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37F0F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dD9h7Qsn
-ARC-Seal: i=1; a=rsa-sha256; t=1796075143; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=I2iI2MvAPjPq7ECi9QLtQYGRwcWVONGUshZBRS/YI8rCU5XFKuznluU1TcDdW9Ugc0axMxxuxDmNd15k9iPVMXZHGd/6B4ib1nd0FuJ6YXFoQ6cCs1z6o7haJidLnO1wFEjlSk64Rd6+Fk0NsnlhiVm4MUIv1kZzBh8nPH+xJus=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796075143; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=/RurHDUIkR3hwkKlRP5LdYmT6SLZkemze7gQVMUc05g=; 
-	b=Y9R5/UxbrAlhp+JSP3UpX4djrmKCFPSvVK22+jgRE355MAv4A5jEfO70v1bwy0Cf7nxMSFMwfeiAa/rAOVhkzhjDgU+Tlq/Eag79z1K1PIzwWcywUtk/m28wkkWHCS0D9mjSK4+o4Be/VKZz2Jir7KppTR97djiX4Lr90icbezQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=dmitry.osipenko@collabora.com;
-	dmarc=pass header.from=<dmitry.osipenko@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=dD9h7QsnrLvrHU5SE7fQXULbJ11mpuPXmUVqubHVSQfN+MSo+wtdpwavuT3sI6FoaxOgGc0WdBrjJHni0VDNsZ9/IcByYcKoBomuUMIo8Y7Wb9BBx1Yo58K1MxYvfFVddnzXec+EtnctaBokaxOjt2IQTRBpqve/HaQ570/ppGY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=/RurHDUIkR3hwkKlRP5LdYmT6SLZkemze7gQVMUc05g=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796075140293898.9524497885377;
-	Mon, 30 Nov 2026 13:45:40 -0800 (PST)
-Message-ID: <a620e44b-a6a8-4cff-92e9-3595d0a870ec@collabora.com>
-Date: Tue, 1 Dec 2026 00:45:36 +0300
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EicqLrKE
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-93f2f2edb19so911785285a.0
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:49:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796075392; x=1796680192; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pg1osQ1RPVWXTIYL5ndaDRegII/Qi3uok3GKh2+zXgo=;
+        b=EicqLrKEaLv0WmKjSgzepiEWGTsAebS0Uk/ZuNiim9AeQXj7Afj2Oh8LJubsoP+Cdg
+         jF+zZQkD6TbGDvRS//9VhTS7KSTyJ2GvSZv2iY5uE3bOFGHgVgd/bHa339u3cotkhxLq
+         /GZfj8qorMnw0NlQshfum6km3E0C0TX2aJJmvjwCusJQaE8wfL/nfif9u3uIUzPQvDo2
+         GtR7gkeJSwo1PIRjJ0dlbX1XshLg7g6/LMWjkRXLG+BQfQoifm2yMic6vJpkcfPzE9Bh
+         cOrkYAtvzOAPbIKH748i62xfbCxaXQb3fdHaU6vnsmkCJlEynbRpfXBEuRa62Av8jV//
+         eltw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796075392; x=1796680192;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pg1osQ1RPVWXTIYL5ndaDRegII/Qi3uok3GKh2+zXgo=;
+        b=Xwk4uV7Dzcw/nrYeZAQ3jviK612iOuWBoaG7iHB7VIawWd1qg+x2VKtxm5tntTkTp9
+         3mID6nX4ZIC6kY3Ej+tbMR6X8MjBVyPt8L3mX06kiKhsLPkfh5fPFpbGy72uQ+3o/7Ia
+         anbCQMPxFGmpw3SjxIa+0BC4U/rhEaTubCQT3MqXzG4UHQYJa+brbOoS3iJUhX6Tp9kz
+         M7wmJHUsKYRYz1KjBvCYWvlj1NdmME9DyUr+ZAJqMaZyLqyz58d9XIQam54P8bFWC+Mi
+         HLZSxgHY1xzzIFMP3+G9Y7OdLEWGA3W+KhCOFgSE4c0dyT1zzk47xkjDcjL/Qk5+hNVL
+         NKoA==
+X-Forwarded-Encrypted: i=1; AL+hErHQT9FR/LTtFFxHo98JNEe+uTPhf80Yg6Cz8yvK0UzRGkVHwdzb9eTY01Ab3X0LT729nJ+mnpE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8oG0FjpjRiYs2H5KX1npV6QX6lVxsGYApsQLPYlcE1v4GufsUa
+	OomlQTufWzss3WgKOA4o4qAK5mB0ClyyuTCvRBXJrR80INEEvIuSGIUH
+X-Gm-Gg: AZFdTZd+yjBo3n5/s/OcYoj7c/ot6r4Oijq+/JkMQKrG/8SZWBEVaufjNXHPCDjPEHh
+	vXuVk9GqXo0pwXK6bx4fbQjvJ5u11b/C72hrhmzIrJ8MxJeIlVhJtODopWlvrkUnKywXyKl5PoP
+	2mKe8DzbI0F1ePc5uzhok7PgHgXuaPKye9oZNfQR+G2g8qKNDHJmlqf12qcS1D4LJ0osI6y/zyT
+	WH1tbUg2TCoFkrmywETsPAGexOxYL1GasaA8akV+oUukT771Hig7kQqq81WkKauIb1U6dsT4xxI
+	5wT0t7DyEa12j2kqF4tLM7s+h55B2+KOKd/4PFe8D9FAYL+20GchSreDmV4SOpz0icZ1+XYxocC
+	jKA5YX8kr/3rqJkTXHE0AS4FPgP4axT0bRzC2wTf4k6CsnWAoDDdeXs3doZvwLMY2VDU/BTHRT+
+	7e2G1pBWLRlakc4RYYz2daigbSwBS+V4PAyN2LaneBI929900o/rIunGNSNkgCsDgpd6Z0rljo3
+	19K5CvZn+y5vMRL0RW1TQ/bM1PqtpttFyVGNnGIsBZzoalR9Vm6IavHpF5reG4e/hBAOCQEBb5X
+	bEM+oFrIrnqJLT0y9EJCWx3dzcbsqcFBfGmmbw053dYMJIXOmn4yLqD+
+X-Received: by 2002:a05:620a:4625:b0:93e:c12c:43fa with SMTP id af79cd13be357-949bab78b0bmr6277510085a.71.1796075391168;
+        Mon, 30 Nov 2026 13:49:51 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb40efc4sm2650032185a.36.2026.11.30.13.49.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 13:49:50 -0800 (PST)
+Message-ID: <cfce362a-174d-4b5f-81e8-2106dd4fa97a@gmail.com>
+Date: Mon, 30 Nov 2026 13:49:47 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,97 +93,44 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: synopsys: hdmirx: move the reset bulk data out of
- the driver data
-To: Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>,
- Hans Verkuil <hverkuil+cisco@kernel.org>, linux-media@vger.kernel.org,
- kernel@collabora.com, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261116-hdmirx-resets-uaf-v1-1-1903146a3118@pengutronix.de>
- <b79882a0-d438-4798-9a28-5019ae3be4c0@collabora.com>
- <4c7ef880-0de6-4cc3-96fd-e1d4fd5fde6d@pengutronix.de>
-Content-Language: en-US
-From: Dmitry Osipenko <dmitry.osipenko@collabora.com>
-In-Reply-To: <4c7ef880-0de6-4cc3-96fd-e1d4fd5fde6d@pengutronix.de>
+Subject: Re: [PATCH 5.10 000/264] 5.10.276-rc2 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+ hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+ sr@sladewatkins.com
+References: <20261127052100.671985356@linuxfoundation.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <f.fainelli@gmail.com>
+In-Reply-To: <20261127052100.671985356@linuxfoundation.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
 
-On 11/30/26 13:58, Sascha Hauer wrote:
-> Hi Dmitry,
+On 11/26/26 21:25, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 5.10.276 release.
+> There are 264 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 > 
-> On 2026-11-26 19:18, Dmitry Osipenko wrote:
->> On 11/16/26 18:06, Sascha Hauer wrote:
->>> devm_reset_control_bulk_get_exclusive() keeps a pointer to the bulk data
->>> it is handed and releases the controls through it when devres is torn
->>> down. Since the driver data is freed from the v4l2_device release
->>> callback, remove() and the probe error paths may free it before that
->>> happens: on every unbind without an open file descriptor, and on every
->>> probe that fails after hdmirx_parse_dt(), in practice a deferral.
->>> devm_reset_control_bulk_release() then reads the controls from freed
->>> memory. KASAN reports the use-after-free, the controls stay claimed, and
->>> the deferred probe fails for good with -EBUSY on the exclusive get.
->>>
->>> Give the array an allocation of its own with devm_kcalloc(), so it lives
->>> exactly as long as devres needs it.
->>>
->>> Fixes: 03ec4aa9817b ("media: synopsys: hdmirx: free the driver data when the last user is gone")
->>> Cc: stable@vger.kernel.org
->>> Signed-off-by: Sascha Hauer <s.hauer@pengutronix.de>
->>> ---
->>> Hans, this fixes the patch you applied from v3 of the hdmirx bridge
->>> series. Sashiko pointed out the use-after-free on v3, and the fix was
->>> meant to go into v4 of that patch. If you can still replace 03ec4aa9817b
->>> in your tree, please squash this into it; otherwise it applies on top.
->>>
->>> The remaining patches of the series will follow as v4, rebased onto this
->>> and with the v4l2-compliance output you asked for.
->>>
->>> The fix was developed with the help of an AI coding assistant (Claude),
->>> which also drafted this message.
->>> ---
->>>    drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c | 9 ++++++++-
->>>    1 file changed, 8 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c b/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
->>> index a241761b1bcd9..8a5304603c00d 100644
->>> --- a/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
->>> +++ b/drivers/media/platform/synopsys/hdmirx/snps_hdmirx.c
->>> @@ -144,7 +144,8 @@ struct snps_hdmirx_dev {
->>>    	struct mutex phy_rw_lock; /* to protect phy r/w configuration */
->>>    	struct mutex stream_lock; /* to lock video stream capture */
->>>    	struct mutex work_lock; /* to lock the critical section of hotplug event */
->>> -	struct reset_control_bulk_data resets[HDMIRX_NUM_RST];
->>> +	/* devres may release these after the driver data is freed */
->>> +	struct reset_control_bulk_data *resets;
->>>    	struct clk_bulk_data *clks;
->>>    	struct regmap *grf;
->>>    	struct regmap *vo1_grf;
->>> @@ -2296,6 +2297,12 @@ static int hdmirx_parse_dt(struct snps_hdmirx_dev *hdmirx_dev)
->>>    		}
->>>    	}
->>>    
->>> +	hdmirx_dev->resets = devm_kcalloc(dev, HDMIRX_NUM_RST,
->>> +					  sizeof(*hdmirx_dev->resets),
->>> +					  GFP_KERNEL);
->>> +	if (!hdmirx_dev->resets)
->>> +		return -ENOMEM;
->>
->> hdmirx_dev->resets array is a part of hdmirx_dev struct, the hdmirx_dev
->> is used by hdmirx_v4l2_release(). This looks like a slop, what am I missing?
+> Responses should be made by Sun, 29 Nov 2026 05:20:35 +0000.
+> Anything received after that time might be too late.
 > 
-> hdmirx_v4l2_release() frees hdmirx_dev and the reset array with it. The
-> last thing hdmirx_remove() does is to call v4l2_device_put(). With no
-> open filedescriptor hdmirx_v4l2_release() will be called immediately as
-> a result, freeing the resets array. After hdmirx_remove() then the devres
-> machinery runs and devm_reset_control_bulk_release() accesses the freed
-> array. This patch avoids this by making the reset array a separate devm
-> managed allocation.
-Thanks, see now
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v5.x/stable-review/patch-5.10.276-rc2.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-5.10.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-Reviewed-by: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+On ARCH_BRCMSTB using 32-bit and 64-bit ARM kernels build tested on 
+BMIPS_GENERIC:
 
+Tested-by: Florian Fainelli <florian.fainelli@broadcom.com>
 -- 
-Best regards,
-Dmitry
+Florian
