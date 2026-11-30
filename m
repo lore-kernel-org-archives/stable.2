@@ -1,49 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010612;
-	b=Ej8BVi8H2RNHKfwYixzYxaFb7fWXK9EGf1BiuXajQ2YIPhBUgXBTaq0W0uUh+/dJcnbf
-	 Mraz4kSPzIU2BK+V+bVAEEs6AE9IWh6b1d2QxVAcey/4ShUC2iiG6m7wlsPeU11r5pwmE
-	 a1u3dcdksVhydN2G0iVVusc2CTQpK07pk3+eDzEgBpwytTfyHyoT6i8b0vrtDTiDJPzO6
-	 D6HAhVfYaHqvuMu8htNU+cUOPaijGKdL/FmIwDSeJWYFqymEpA8uMgggg4JwHGO+sJsm2
-	 XTb784lWx5QLF0x3ctCWeovqlL/wlbT7YqnuDu9GqKk2qavXjLmPRmwung6YY4y2WGQ==
+	t=1796010619;
+	b=LdYBKdl7PsYykm5QYGcpwcPPNkv0TOr2JfpMSQgZ1Ctnj/3MNx7v7SRzdcjQrP/Wp990
+	 edbv/DMfUs0G25aiz/sYpFpCphYy6bRDAIzIstBq5HecR/xTMwqmAx00k2AWuWSFFS0jH
+	 kp+i2LCjvvcTHN0JsFwoUeICi1w+VG2RV7LL5j1llxPzPl7Ie0qDHbHkFEzX8kF4ni03G
+	 EWYBPZ0Ot+zntbXYMeCgbojo8JSU7AibgdsqiGE8mZVw2U99xHrQ/3FPlIPBnJVw9cNDN
+	 X4ZZvKGG3t3OVkV8rfciiu7iuifAdZgQ1ONOXIrnvYDcBA8/AFfVW66msgtejAGtxIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010612;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=EO860eHS9fkOBqbxTe8VvM/eGCO40bnB1PC4XJSFLdU=;
-	b=YdwyRKKanweNTH3C7zG3r0TzioXwy1Ik0peh2o2ZxhNjskOW9XwRcRMc2kTcgqKj/gru
-	 +5/MXWyypUrCRV4cEiJMljKY88POkEQyYqVS9+8Fe4tHSTIatl5GQLAIOI3zuzZAWtk8/
-	 E4sZ/mtg3AKl+jkn/oCQA+gnQ9vxG34oLgkjt4koBgHi0QhfJZjLyL3Ri+HvsTc5bI8l/
-	 5cmC6YTFMYpdli6SsjPXntkq8iLEGu00mmko5lMyHqg5GVwYvmoCpulz95WXkDhb5NBjn
-	 AHubeojtGChCSiyBrtOnXEqn77tTia8v6aCG01hf6hbCFVkulswVJPLM0ZkVBVCFPeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796010619;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=l+n+ndjelkRSQVw3vRkTKykIee8NZ+PU4K3HPysa7yI=;
+	b=f9r8IGzucA8QOoXLBliR+LJFJNhFSSYTVrv1XGIOdEl0KBy/843WfUG3aJVofeVeQPMM
+	 h2hHOoNSM/OmWbbOyKOYiYY3Awvw4QDmTMzeDPuTv3OQXW6W50Qvs3YEmmUNuy+Q7y3GA
+	 AgLJtew2h8ZmmD5yphho1eik6bfZo6VskPmdQj/56IWh3gCTjQDwOfD+D5f6ink4vnoeF
+	 7MW5YRvvrwZ1k2jYOVmsAXXAWEKu3pDC7pDZ6HtR1eEZh1dCwLGQ7tEbdriGunsF0kwWQ
+	 G7BQqW9EDUMTwKJuIGtjUYFx77+n8MY/g6mTEz4z7yLVWzSpuiwhWosaVyd1+Vrfokg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQc6axd9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="mmS/foWb";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3343606A334;
-	Mon, 30 Nov 2026 03:50:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4156E606A325;
+	Mon, 30 Nov 2026 03:50:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4156E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JQc6axd9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2AF1F00926;
-	Mon, 30 Nov 2026 03:50:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010612;
-	bh=EO860eHS9fkOBqbxTe8VvM/eGCO40bnB1PC4XJSFLdU=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=JQc6axd94uCkwDdtvZpxcdsTKa469eodRVTAnMOTzJm9C2ZrxrAB3PK7umvgN9nYl
-	 f+I4dSzfBuOk4IM7v+lrs98fNx3RG2sqEhVFFkI4YtDxtx/TXTtSY3p/acoTrP6n7J
-	 riAdr/RIwNr4HVk+PSIF3pi1wCvmt2jGyW1sONPjs8V8Dx3riSOXXdDOMhN3uwzHGi
-	 P4NLFtgAo9MXgPr+6fHnu1Rk3ZLBA43xryoE0p19LMjbEUvSUviNrHHQYWosW3GQNw
-	 Au/6s0ZxAGpYFSyfgV1abMtRWYX28WrXhRx7uMq4QF9St/AnCWTNCxPufg1kIJ7nRO
-	 MVP5Rd6GOhz2g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 347D9392EA7F;
-	Mon, 30 Nov 2026 03:50:12 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mmS/foWb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=l+n+ndjelkRSQVw3vRkTKykIee8NZ+PU4K3HPysa7yI=;
+	b=mmS/foWbIDBiVnKXeL84hBqU+auAVHEtg8csO2KpAb5tVhZYXO2HPAVVXJx9N7
+	fv32Qur1dPn9/Z0Yn8vJZzaAFqkSgVrd5QOwCwgjQ78S0g13yb3mERAZRZPoy0qa
+	j88i1BsTr8UZWBv24LQiLQXqnV03Zvc95itKF1z4ZsKX0=
+Received: from [IPV6:2409:8900:6ae:3295:bdf5:7149:7d26:d2ca] (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wCnj6Rq8gxrqunVKw--.17147S2;
+	Mon, 30 Nov 2026 11:50:02 +0800 (CST)
+Message-ID: <88cb4d00-243d-4c6a-be99-e7153cee6d6f@163.com>
+Date: Mon, 30 Nov 2026 11:50:02 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,53 +54,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 6/6] ntfs: read initialized_size under size_lock in the
+ mmap prepare path
+To: Hongling Zeng <zenghongling@kylinos.cn>, linkinjeon@kernel.org,
+ hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
+References: <20261130030708.59798-1-zenghongling@kylinos.cn>
+ <20261130030708.59798-7-zenghongling@kylinos.cn>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261130030708.59798-7-zenghongling@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3] net: zero the tail of ha->addr when allocating
- address
- list entries
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179601061074.3033121.15523033785789678776.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 03:50:10 +0000
-References: <20261123121325.3137049-1-bsdhenrymartin@gmail.com>
-In-Reply-To: <20261123121325.3137049-1-bsdhenrymartin@gmail.com>
-To: henry martin <bsdhenrymartin@gmail.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, sdf.kernel@gmail.com, nicolas.dichtel@6wind.com,
- sigefriedhyy@gmail.com, horms@kernel.org, netdev@vger.kernel.org,
- stable@vger.kernel.org, daniel.machon@microchip.com
+X-CM-TRANSID:_____wCnj6Rq8gxrqunVKw--.17147S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KryfZFW8uFWfZw1kXr1UZFb_yoW8CF4kpr
+	Zxu3W5C3ykZryjkwn3Kw45XFWFgw1xGw4UWw1a9w47ZrZ5GFnYgF1YyrWrWa18trsaya10
+	vF1DAw1xu3WDAFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jrGYLUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gu0f2sM8mv38AAA3T
 
-Hello:
 
-This patch was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 23 Nov 2026 20:13:25 +0800 you wrote:
-> __hw_addr_create() allocates entries with kmalloc() and initializes only
-> addr_len bytes of ha->addr, but the dump paths emit each entry using the
-> current dev->addr_len, so an entry created with a smaller addr_len is
-> dumped with an uninitialized tail.
+在 2026/11/30 11:07, Hongling Zeng 写道:
+> ntfs_file_mmap_prepare() reads ni->initialized_size without the
+> size lock when deciding whether a shared writable mapping needs
+> its initialized size extended before the faults start. The field
+> is published under size_lock, so the read is a data race on the
+> protocol the other readers follow: a stale low value causes a
+> redundant call that __ntfs_extend_initialized_size() re-checks
+> under the lock, and a stale high value skips the extension and
+> leaves it to the write faults.
 > 
-> dev->addr_len can grow at runtime and nothing flushes the lists.  While
-> addr_len is 0 every addition collapses into one node, because
-> __hw_addr_add_ex() compares zero bytes, so the test adds one zero-length
-> multicast entry to each of 64 tun devices and switches them to
-> ARPHRD_IP6GRE (addr_len 16).  RTM_GETMULTICAST then returned 64 entries
-> of 16 bytes, 37 with non-zero bytes and 21 starting with a kernel heap
-> pointer (e.g. 0xffff8188_04857ee0).  tun has to flush dev->uc and
-> dev->mc in TUNSETLINK as well, which is a separate patch; qmi_wwan raw
-> IP mode and the HDLC attach/detach paths change addr_len in the same
-> way, so tun is not the only case.
+> Take the snapshot under size_lock like the other readers.
 > 
-> [...]
+> Fixes: 9c87959601e8 ("ntfs: update file operations")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+> Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+> ---
+>   fs/ntfs/file.c | 8 +++++++-
+>   1 file changed, 7 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
+> index 956aad92cc72..d6b2fd186b92 100644
+> --- a/fs/ntfs/file.c
+> +++ b/fs/ntfs/file.c
+> @@ -1048,14 +1048,20 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
+>   
+>   	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
+>   		struct inode *inode = file_inode(file);
+> +		struct ntfs_inode *ni = NTFS_I(inode);
+>   		loff_t from, to;
+> +		loff_t initialized_size;
+> +		unsigned long flags;
+>   		int err;
+>   
+>   		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
+>   		to = min_t(loff_t, i_size_read(inode),
+>   			   from + desc->end - desc->start);
+>   
+> -		if (NTFS_I(inode)->initialized_size < to) {
+> +		read_lock_irqsave(&ni->size_lock, flags);
+> +		initialized_size = ni->initialized_size;
+> +		read_unlock_irqrestore(&ni->size_lock, flags);
+> +		if (initialized_size < to) {
+>   			err = ntfs_extend_initialized_size(inode, to, to);
+>   			if (err)
+>   				return err;
 
-Here is the summary with links:
-  - [net,v3] net: zero the tail of ha->addr when allocating address list entries
-    https://git.kernel.org/netdev/net/c/0c79efef1680
+Looks good to me.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 
