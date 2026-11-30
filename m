@@ -1,107 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796077009;
-	b=X3LmSR/Gj2GMs15gelWHUQZls1UNJzE8h5EgzYewjNM6G4trQ/CF2G63ewRCC7uWqb4+
-	 MXMlqcy03xD2j96HgzeSxhei5XXQdl5qR7MDi4+vFykevfhktiCF2N/dTChKLIvUcQrMS
-	 x1Fc6ZOgI/a5GqzWqQnZYLDQbJKhUC7fSXoMdZwNpT+UWaLXim36LXHs1eIBmroHqbGLS
-	 NSwP1bRqEt4gPomX5l/Hg6ziz7kcG0433XiPvhpPWfNWxhfQ2Bu9o3tuch7Vuye+VTQa9
-	 uwhN1fO9jeg4eSSoLMInt45+eDLXMceOGzcT7vTh4seuvbRdrvXe6UQW4GxJNL6nwEg==
+	t=1796077129;
+	b=qHL8kSMVDdBJ+LKSX6wXI2SpgCzzslrAbujXXIMxzjvVwl6sEciGxAkDJ3XRy8i/+CIy
+	 xhx0WnQ50CMpSVHwrJI6c/RJ6azUokA7WB1FB05Br8+uD+JnaEKiurkXRHAGsMkUU/AYP
+	 mHZaJLrSdPBrVM4c6tNwWAp8SoT9lpsmf0bp/UcT2yPIo+DbMrufG/zTiwgpYtTK28jHw
+	 tlkR08YYpEv599kvn8X7Kjh851pNo3bF0PaBvSJYXKXx0kH/Wk/mTmzYbY1BNY4Ea1Uty
+	 CnYKura/7HXKJ3+rriD5K2rcGeEnu0cQsZLGkHhxr7L4Nnc1AbFhWS2ngFeqf8GhGeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077009;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077129;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/qMJn7f4GNKXxy9p7DkUy6uRMfy150kv3I57ycUgeeU=;
-	b=yrxl5shZVVL4h0pTwuVyAvfyBIyvGNibeSZOBXG8ekTVL4mmhNmkiSHpaKHgN4FU/qKH
-	 s4mMaUITssWCM7m342enKFqSx333QsOtbkhhHU6D4doOVymqCck23vRoznHucwYbeWZcF
-	 +7q0sCxXtOQG0GUpEaKF7V4prXE4mJo7FPsyH5QBHeBgnwVR+XGNUxTdNFYcImI/V2Bf9
-	 4zFYCnd2q4XeDusjex+YxPs7WpeKSYtqP+dqcR9aMehIeQvTr5QVNRCwdady1zPE7zQBG
-	 fN3W4k4bgbHzLwtW6Sx/CNRWI38Ac5LbYVKXA8YdTh8uUReBa9e9NecK2DhTMNEQTog==
+	bh=ow4k6sa5D9RT1E6s9H/0NrHc6JRvdIYdYbrr11CsiZs=;
+	b=NW1Z2PLD4sipDYobeXzgMlgoM1Bzq7XMme8erUVFpBpUTJbIxhFzhGXF0PMXQ1CUxLOx
+	 ZjZe4STLJ6DY8IejR63b8sI4Vz7kwae5ulDOv+iHzGVJF9ZYLhM/AZaILQ0eoi398ClQO
+	 1CPwYRPkH50uirfzc2/2a2kW8zaaoHqPOP8YhQOhMeXF6yVHAp6tBZSYIaSEhbf4Pi2m9
+	 LCnKdpPYvkfs1SZiVQtLrjpoeKPBuq5yxB3hWTX3AkQLLw9VKFfg1MtVwOdjU/amnGA0X
+	 /AkA+TNCPrseYOixnUidv9PWwAudR4oJAJdDd+OYIN3LjwTiuJzN1LfoZeo8bLcs78w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=aashishsharma.net;
-	spf=pass smtp.mailfrom=aashishsharma.net;
-	dkim=pass header.d=aashishsharma.net header.i=@aashishsharma.net header.a=rsa-sha256 header.s=google header.b=AVUHiERW;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K1rdV6u4;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB16606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 22:16:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CB16606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=aashishsharma.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aashishsharma.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2557606A320
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 22:18:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2557606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aashishsharma.net header.i=@aashishsharma.net header.a=rsa-sha256 header.s=google header.b=AVUHiERW
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386c4d2e2ccso10527829eec.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:16:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K1rdV6u4
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5adf7eacdso2948056c88.1
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:18:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=aashishsharma.net; s=google; t=1796077008; x=1796681808; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/qMJn7f4GNKXxy9p7DkUy6uRMfy150kv3I57ycUgeeU=;
-        b=AVUHiERWL6eS3BGZqDQB93OnDnfypViE6x8CBdkKjmt4nAvTaoORlVVhJ/AEL2OoD9
-         cvLakqP13LAPQqgrtr3EoEIE4NffA9gpqqRXahW0YJpTuT8ADcM8AjcI0rtGqTwSqs7h
-         fsDzzM0L8S4bzn3NbZMtnGBeIqOzc7AYN2N6pZvRxBRIxuNUO2fyN8Yucz336CYbgC1U
-         p66ZBjg6vGX+zIWzakWeSnk5N5bJ25FcCp5BdK/SkY8eYntCCYhRMReclUZwS9kqQw9a
-         0rXxkbfnfWrxPfxj/ZCqJ2Ilx9xpdxdCTcXqyNyMQAggPUyl/m/89P3xkyAwT3uZDFvR
-         ywuw==
+        d=gmail.com; s=20260707; t=1796077128; x=1796681928; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ow4k6sa5D9RT1E6s9H/0NrHc6JRvdIYdYbrr11CsiZs=;
+        b=K1rdV6u4DYC30DcwughckNbfKR3WM2ugY/s5/BkW8s6+ViocqIYOIU7+kq7uyAaDZI
+         3kZyv96yT5kIUV2MLTUGqjbOUQB1wz3VMHoUmuTkqPq1BjGzpt1DWYAps+bLcI7SuLdd
+         Rj/OfP6LcG5NVeCJoUGvawgzrOKf/kE5qYsGV9uw4hHmWmRB3UbAlql0R8DP8xixs7Fn
+         tSsMBEMUFNwIEw3iaUaj5Iwj+0JVucmKan1w9TCwqM0ialVENu170xyuNegR/q3gnxHb
+         R0po8zLYt7B0WJ3yqEV5nazUN0SJxEVQ6HhDQ6MoxNXxEJnAPIL2FKoSkE8+V8PZ2cCY
+         L+3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796077008; x=1796681808;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796077128; x=1796681928;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/qMJn7f4GNKXxy9p7DkUy6uRMfy150kv3I57ycUgeeU=;
-        b=eqMEDEDmw7rKPGsdK25nufC2rm07wQHjleUTo5iwOF954SmNpmsbqv9JTIe5Thkmrb
-         tUdZ8YQUZIoOz/axhEyoCFUk1oPdpcLqMD1YoPXpQ0U1rCc9yOJfNmbfR0zn0mFzBoPf
-         HefnzCerFMoMTj0MGFkQ2kFX6IE9izkaOnjqGYYDKWSIFrMb9hxsIYIl2kiyU5t+BS/t
-         ek+Xb9p3Ml6//SPSqSIerjK9b8LUXsZaxJUt2Ficm/JXzzxmh4v1EoLLI1xQFBRT3Lr+
-         1ElYJu1TYpjFeeHdBXeQQDMxEEQ1ldqfEJa+4lrxAVrsvh6lBKvlXToChRqpV2PUzXnw
-         aSOA==
-X-Forwarded-Encrypted: i=1; AL+hErGFzmnBOzYuY1CM97EdfXmPMgcZ5gRrAPqmkJ9NsaZADndeOd+3mwr5Y18DvBAwuCDG7mhnosw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+NFssOZqvmn2xmWpsPPsoerRSJTYHqvsL1UQv/21OGdSmxsY3D
-	3teJh5b5Yw1E7ODvFvhn/7UbVNdEam8AIJZm4R7IS7ya2EsWcP3dWTYyV2SE+p6Sid4=
-X-Gm-Gg: AZFdTZcvyeggm1+lWu9QDEuCHeIX9OVRgD0DGFGhGe1NJEBwGWHiNhYjD1/aZe7DcOK
-	iKMP2ZvDI7UcRrhwMofAHb/oM8/lOd4slhass9Lw/8DNVGk+3ByGd0OkYXgpVtXjGjv5QJvMAM/
-	/kJUOaJoLrwJB0kZDgIYiu34GLc2Z9MUpf6zZdKSqZXiNFMUoNQNQFhqdNPoXqxL+C4v2kA40Rm
-	aGIjL/H0IbL3/RYfh0oWflLz6I3FfajpfvzpkUJbXfV4TVesFjftYPFVu2SFNShKDcsq2jYxnS7
-	AqJVx1AM1uHRwhA7wPJsOT65yEl6TrCNaG2qJGrhpg6egbeLLywxjzAzL1vJsuuVz9j1OBg6uWe
-	JKsRsnTPVelKMhiN19Ssn12JyuChY5rSNvGG+IR6P8yu5IL2tIuBON+rnJQTiz7oruC/rgva265
-	ICAic/+7aT55V9EncIICzQrdDWD3SA7Mad+nmXNZyrYZafT1Qmci/aAkNJ8I9r6DbrufiodXsVR
-	7LXErV7MFHYaWmr41R44UOA3mFa8iYLyVmYjT4qbCg4v5mhMPFXvPA+tE7EEI+8oGgrg1HP66HQ
-	Hj51WSOkiYz5zH2rIqo9/Cf217CQ58BW6yH6/qZ6hWuU8hwv3Hr97NlLgn20lkJcW/LBJNdg9ww
-	77Q9oGHAsaS75Z5OkpA==
-X-Received: by 2002:a05:7301:c089:b0:372:14fb:2573 with SMTP id 5a478bee46e88-3856fd5bf76mr33988410eec.20.1796077008177;
-        Mon, 30 Nov 2026 14:16:48 -0800 (PST)
-Received: from shraash.sjc.corp.google.com ([2a00:79e0:2ebe:8:f95b:a166:96e2:f1d2])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm115404203eec.24.2026.11.30.14.16.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:16:47 -0800 (PST)
-From: Aashish Sharma <aashish@aashishsharma.net>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: Wei-Lin Chang <weilin.chang@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Ricardo Koller <ricarkol@google.com>,
-	Shaoqin Huang <shahuang@redhat.com>,
-	Gavin Shan <gshan@redhat.com>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Aashish Sharma <aashish@aashishsharma.net>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] KVM: arm64: Do not free split_page_cache in kvm_arch_flush_shadow_all()
-Date: Mon, 30 Nov 2026 14:16:38 -0800
-Message-ID: <20261130221638.3810805-1-aashish@aashishsharma.net>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+        bh=ow4k6sa5D9RT1E6s9H/0NrHc6JRvdIYdYbrr11CsiZs=;
+        b=TeTpYYR1uwSBpu5u0gFp4YbWu72QgyfAwrtNi6rW3KAbxNLejUGJhqMzJ87RHoLy7u
+         6BpdO6u2PI1CPavScBF645pbfWxvLWl1ziz2Zw+Gdxw7oaHMaPWMKE/anoZEoV3aDVv+
+         NUr1KjOkxN7xWjOigY6f0plkv+7jgmgZKoFC+T3ztsh4QZy0cvZ0z903WNH5EnGFWbsA
+         Em0kqM9IFOM3VmLToyo4jmXPQtSn3Vwn+HDEa/nD+cTLzAJ++E/c3tAxVcbpATuHvgWk
+         qdXR1wDj44owm0hOz6AVFF9Z0i8ToZ1XBGoRG1tzS4zmAxNceYI7tu+m4QjDfLOOk6A+
+         3bDw==
+X-Forwarded-Encrypted: i=1; AL+hErG63fN4loegNtyxp0UNKxp7DevAa7G8i8J30m0gjiP04Aqyc44Ji/AYyN5ityjIB21VHM8lCdk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ESEOET+8tVvwbxvILyemGHg3VKBB5cxcksvjAGaUzCM6lWKII
+	ASVDbXKlI+6Jjey3VQkglKzdC/8LqDmPFArACmaoIRAGvdmY8pmvHm4F+VHsZw==
+X-Gm-Gg: AZFdTZegwuUSQ+m+L1Kqyj/DJO2oiM8RszBeAwpgzW3RZPlfZrsatcvRMHv4gH2zssG
+	ttOvSD9geCNnkif80ExJwvIERLvXHM8cKhFyOGnFuSha5OcoWGA6YHDIC8uRhGyS4GitugZ2GXv
+	Mt1Jca1bxTcbPi29WXS1KxTnKx4UlFDjBZjXN5/I83Nzbj6P64HdLtRtPDXD03B4XQcrz59rl7M
+	lVzoK0+aAILBuYcoqmsOWpKOL8/255cCVsmJE1Xhm8Br6m/LVOdfSgfgUyrC+C7cmch5JjNQfb9
+	ebow7MEd3maVIqUOVPYCwUOofjZsgIq9s19w1PzOdfNexahaUTiVzfE04D4AJyMkV5XItnCmIlp
+	ws5SsxD3u9XgjIkkx6wopQ8NNTBi8LIyiRsBNdyCMltNUIiIer4VmfYvW1bjbqIRGbCeSx9lIJL
+	9QfRQp+4uICli5uzJYBb9Se9X7DqlGyrounAx9ZFy+pICKdFVV3/HwF7c+xlJdlfuqd6iPLOt1N
+	JmnOeq6SREaHyHARbeQi3PEIKHSiiDqzgCLbQF17F3Msc/SlwAfuq/cPOmG5ygf1bKtC9vJpgFE
+	12wfFzP01Fcge3BEk2qASwYt5c5H7PlKYtImGO3gFUMCr1ivbvlqoAfj
+X-Received: by 2002:a05:701b:260e:b0:1a9:c52f:655c with SMTP id a92af1059eb24-1b556900476mr38828233c88.36.1796077127132;
+        Mon, 30 Nov 2026 14:18:47 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5568592adsm77948737c88.15.2026.11.30.14.18.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 14:18:46 -0800 (PST)
+Message-ID: <c3054aad-7410-4439-8475-a5280a23a693@gmail.com>
+Date: Mon, 30 Nov 2026 14:18:45 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,110 +92,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5.15 000/318] 5.15.227-rc2 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+ hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+ sr@sladewatkins.com
+References: <20261127052515.841545444@linuxfoundation.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <f.fainelli@gmail.com>
+In-Reply-To: <20261127052515.841545444@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-kvm_arch_flush_shadow_all() is called from the MMU notifier ->release()
-callback, which can run concurrently from __mmu_notifier_release() and
-mmu_notifier_unregister() when the last mm and KVM fd references are
-dropped at the same time. Calling kvm_uninit_stage2_mmu() there invokes
-kvm_mmu_free_memory_cache() without locking, which is not thread-safe
-and can double-free split_page_cache.
+On 11/26/26 21:25, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 5.15.227 release.
+> There are 318 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Sun, 29 Nov 2026 05:24:50 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v5.x/stable-review/patch-5.15.227-rc2.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-5.15.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-Remove kvm_uninit_stage2_mmu() and call kvm_free_stage2_pgd() directly
-in kvm_arch_flush_shadow_all() and on the kvm_arch_init_vm() error path
-(where split_page_cache is still empty). Keep freeing both the stage-2
-PGD and split_page_cache in kvm_arch_destroy_vm(), which runs once after
-mmu_notifier_unregister() completes and all VM references are gone (see
-commit a3ca3bfd01b7 ("KVM: arm64: Destroy stage-2 page-table in
-kvm_arch_destroy_vm()")).
+On ARCH_BRCMSTB using 32-bit and 64-bit ARM kernels build tested on 
+BMIPS_GENERIC:
 
-Fixes: e7bf7a490c68 ("KVM: arm64: Split huge pages when dirty logging is enabled")
-Cc: <stable@vger.kernel.org> # 6.6.x: a3ca3bfd01b7: KVM: arm64: Destroy stage-2 page-table in kvm_arch_destroy_vm()
-Cc: <stable@vger.kernel.org> # 6.6.x
-Suggested-by: Wei-Lin Chang <weilin.chang@arm.com>
-Signed-off-by: Aashish Sharma <aashish@aashishsharma.net>
----
-Changes in v2:
-- Remove kvm_uninit_stage2_mmu() completely (including its prototype in
-  kvm_mmu.h) and inline its remaining callers, as suggested by Wei-Lin
-  Chang.
-- Drop the inaccurate claim in the commit message that VM ioctls can
-  race with ->release() (pointed out by Wei-Lin Chang).
-- Link to v1: https://lore.kernel.org/all/20261124224959.685002-1-aashish@aashishsharma.net/
-
- arch/arm64/include/asm/kvm_mmu.h | 1 -
- arch/arm64/kvm/arm.c             | 5 +++--
- arch/arm64/kvm/mmu.c             | 6 ------
- arch/arm64/kvm/nested.c          | 2 +-
- 4 files changed, 4 insertions(+), 10 deletions(-)
-
-diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-index 32392abf2e21..69de28228c7f 100644
---- a/arch/arm64/include/asm/kvm_mmu.h
-+++ b/arch/arm64/include/asm/kvm_mmu.h
-@@ -189,7 +189,6 @@ void kvm_stage2_wp_range(struct kvm_s2_mmu *mmu, phys_addr_t addr, phys_addr_t e
- 
- void stage2_unmap_vm(struct kvm *kvm);
- int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long type);
--void kvm_uninit_stage2_mmu(struct kvm *kvm);
- void kvm_free_stage2_pgd(struct kvm_s2_mmu *mmu);
- int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
- 			  phys_addr_t pa, unsigned long size, bool writable);
-diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index 157bf4b81202..9dfa1a81e5c2 100644
---- a/arch/arm64/kvm/arm.c
-+++ b/arch/arm64/kvm/arm.c
-@@ -303,7 +303,7 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
- 	return 0;
- 
- err_uninit_mmu:
--	kvm_uninit_stage2_mmu(kvm);
-+	kvm_free_stage2_pgd(&kvm->arch.mmu);
- 	kvm_destroy_nested(kvm);
- err_free_cpumask:
- 	free_cpumask_var(kvm->arch.supported_cpus);
-@@ -354,7 +354,8 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
- 	if (is_protected_kvm_enabled())
- 		pkvm_destroy_hyp_vm(kvm);
- 
--	kvm_uninit_stage2_mmu(kvm);
-+	kvm_free_stage2_pgd(&kvm->arch.mmu);
-+	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
- 	kvm_destroy_mpidr_data(kvm);
- 
- 	kfree(kvm->arch.sysreg_masks);
-diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-index 1db10d8d6db7..8610c9d091c1 100644
---- a/arch/arm64/kvm/mmu.c
-+++ b/arch/arm64/kvm/mmu.c
-@@ -1117,12 +1117,6 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
- 	return err;
- }
- 
--void kvm_uninit_stage2_mmu(struct kvm *kvm)
--{
--	kvm_free_stage2_pgd(&kvm->arch.mmu);
--	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
--}
--
- static void stage2_unmap_memslot(struct kvm *kvm,
- 				 struct kvm_memory_slot *memslot)
- {
-diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-index 4d83281a7a28..2440ad9fed87 100644
---- a/arch/arm64/kvm/nested.c
-+++ b/arch/arm64/kvm/nested.c
-@@ -1472,7 +1472,7 @@ void kvm_arch_flush_shadow_all(struct kvm *kvm)
- 		if (!WARN_ON(atomic_read(&mmu->refcnt)))
- 			kvm_free_stage2_pgd(mmu);
- 	}
--	kvm_uninit_stage2_mmu(kvm);
-+	kvm_free_stage2_pgd(&kvm->arch.mmu);
- }
- 
- /*
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+Tested-by: Florian Fainelli <florian.fainelli@broadcom.com>
 -- 
-2.56.1.911.g883d8bcb20-goog
-
+Florian
