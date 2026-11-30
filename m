@@ -1,83 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068422;
-	b=UL3SRaajePAeie8fzoEqpMJ+pNB7uqJqT705NvcR2ZRskVXog4GAeUsKZ8NAIBJFg/sH
-	 RdrAK1mJLB9Hzy0YLwT64sFu7VNtIvVou7/Ort7nEfJSzBVTWQZbZ1a+ashNydYCpahMl
-	 yuSgCpVW9myZEbfz7cv5XugOBLYJvbkXLiR6Nxw8WjkupFv9CxnHd5Z6ftJxAgK3+lfvQ
-	 hJaS+fOZ/t+SrXPJiypo8qqygza3zDmhY1CgxfNPC4+Ws9Y0MjbJRg55coVo0Ht5VU5OP
-	 1lgswNhFit58eaoM5u4+U0NnGQrDfH+CcUsDWxVDyBGgKCSM7NqlKoZTjCDgSAnCPAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068422;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oxGmvr9eYN5CrBlU4lgD3LfLMjyx6+qecreX4xwFr44=;
-	b=fCEKMovPNmfiPsPQML7DPuaTYZK4BwstSX6ZX2ln2iPDdR3bVqTXNQI4Vbk5hOJPQhCO
-	 2H80sNnZusi+X9BHKm2qj7TbJtIL3j3X7QlUs0IF18gom1YppM9GytO5zXvFgmwZHs1ab
-	 XLnvd62MG9gZCzoxw3j7rFHACIa8jmOaui4LDr34oomHkXFhUJMOUkneAlG/upAVAO7Dx
-	 wMbFngNw3nbyLthde+ejQSNl85Gbdno7WPCEP7wQGGWCyBovbsU0i+hERz1PJ+OSGuVzs
-	 TUeU0EMvcDdUgWxRbwiJJyWgxE1i/edrUfFDzwjN8ryjzgg2GKsMttW7nx/3TI1pvHw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U2D2LcXc;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.31
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796068512;
+	b=QAwNuvi1pw5bvbs0dm21GFBQTTQT+vf5wRAHk0UMBszUTkXLkK87EB8fv26p5x6gLGdl
+	 1oeAaCgoyHAonDPI/sSdajLqZBF/Oa8CG99yFY/t1m8qTdXupgYs/gTbsc5C0tPs84rmK
+	 pRIksqeCH2rJYanVEpBF+MAHxR41DSY2e4/NfP+Cy4aED8OAX4YKgYs1WddlXawHQx4SK
+	 x+UGsnq97hTwY7FicSyyZr6yA6pevgSFaPjMP31EFFvKfDuXF6b8AWKGQIYBE8gIVMThL
+	 uzqOOaMAo39EOFeeb/yzi+LRANwYzTq40s70ANDiQyPfIOgv8c3UsizKpQMqVafM8Hw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068512;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=3/HDPPrWQXrUs+paQ5wyzeD4R8gSZvaPg3mffRi8C48=;
+	b=sPFhFWguenyKdz3m0rvOFgIH0dB2nfD8O0Pw+oGW7jbtHHhrkKUwJ5bPf5acjxlL3IZS
+	 BovSYXtzwBV2jB9v5TtTDl3wZ9MeEDB2BEjBGR4nNYKnM+A4vQKG0d8IDD97K8uUkV1mB
+	 BlQ1AdGSm/aXYg95+SYh8RppBSMceYGvAecOBPgB13kT0ME3oEMgss/HCufpvoHJJAiw1
+	 Uz22g1uRr/nk07qkTG4rr8XE3XcBgHUBqFDCQkQnn4Ii27d6SF6O+fZsCn8k/XWJqFR7w
+	 jv0jf6Mu+3yhIwNO6PdnXIogUattrFrj1SX+f8ogr8NbWXGxJQVPO2sysiliP0LgdHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AIH7kGmk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.31
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010031.outbound.protection.outlook.com [40.93.198.31])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991E9606A320;
-	Mon, 30 Nov 2026 19:53:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 991E9606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51FA606A325;
+	Mon, 30 Nov 2026 19:55:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C51FA606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U2D2LcXc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796068421; x=1827604421;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=oxGmvr9eYN5CrBlU4lgD3LfLMjyx6+qecreX4xwFr44=;
-  b=U2D2LcXcI6K3ss5Sq3He20848zHt5YxiVNx74iBVF5bkg2qH/Xbdurw5
-   tKeHuM5QkU6h4j82amqIokbhLw9nVeGx1bFQZc0urq5rSvCe1Bswqp9jf
-   K7Q0+yUbA8OuNHJGjoXZw0Co/fdr8vJx4gMm7jGYW8Au5fHKEfFcoZ9Hw
-   obTgOhZvyiuJiHlQI74Y5WndpUtB3GphHJ/Btn4DMFAgeHeSA5Q9EFVtT
-   Nwp3vqxwdW5VU83YSMd75McHBOHh2APC0qC/Q+Ssr+jzNTojeGVHP3ApR
-   e3ESNm0so5ZwEZO0hl0cwTWJteY5z/mTaLE/GdVX4CG0VR5gnwaZDW8cB
-   Q==;
-X-CSE-ConnectionGUID: IzYvUJGbT72k8NH3h8S7+g==
-X-CSE-MsgGUID: wXx9YfPKSr6CKzp6QBVYRQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4805758"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4805758"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 11:53:40 -0800
-X-CSE-ConnectionGUID: Cttp+15fRgKa6ZTdIdVPDQ==
-X-CSE-MsgGUID: t3gRRHPsTXekrgtmUcwf7Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13036614"
-Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by orviesa002.jf.intel.com with ESMTP; 30 Nov 2026 11:53:40 -0800
-From: Daniel Byrne <daniel1.byrne@intel.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	dmaengine@vger.kernel.org
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Fenghua Yu <fenghuay@nvidia.com>,
-	Dan Williams <djbw@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Daniel Byrne <daniel1.byrne@intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 02/10] dmaengine: idxd: detach the user fault workqueue under the event log lock
-Date: Mon, 30 Nov 2026 11:47:13 -0800
-Message-ID: <20261130194721.1900266-3-daniel1.byrne@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130194721.1900266-1-daniel1.byrne@intel.com>
-References: <20261130194721.1900266-1-daniel1.byrne@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AIH7kGmk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CHoD+4/nrd2NsVpvTOCzAWKMJbWgdw6xyMSgYv2DbsoKv9MATWMubfgN7bomtQHkuBUpIdU1ByrPDEcLwBip/Z7Le9Vwlgx2f7JMOkz7tRxBD5ITYkajkXs0joljJU3FmYkSnlZq2Jd+f0cwyEUhbxnblCikuJhEvuAiwYUBkD6fcIaGI3LVTSZ6XwH73w5k6bK4VGV4NOkd2e3K373DkuTpJ8NmLhS5QlT6p1JtvJnnoe2TyxcQ/aUcBEUm+J/ryNVl1e5YCWXm/2havOwT+wyN1LkVusqbzj4NsEf3qoolZOJRGtj86EWRRs590/QobBxgs11O0qFQb5PJt6qMNg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=3/HDPPrWQXrUs+paQ5wyzeD4R8gSZvaPg3mffRi8C48=;
+ b=pMlVd5wBUuEe5KfL/f+DC4kGYzJORtg1OlFPdI4Dh1XxsscK44jY34ynFeV1WhZZ5Uxg1rDJ/KBfAVSITeDyWVbTfW2Qg4zCcV8+++BbAkvWu6vAE67qnyUVyLFasZersZUQ0hmr9VoEUjjChTsqekzoZ2ibVonR/OyuS7HnMJAoIcaeh0NY4p5Nqi8Vco+knnziWD1TrY2avpDGnFTBu1ABQSgw3ajrdNeRSOYxgcY5DMVJfftDBdqQFi7hAgIrXx004H0qaPg8+ahxcyvVXJ0gsmg/nL+od6AzDppIBIn3eUmEJIEuW6ztK+jJkyxdMNB1MQCYmPf6dhpVoxe2HQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3/HDPPrWQXrUs+paQ5wyzeD4R8gSZvaPg3mffRi8C48=;
+ b=AIH7kGmk4+tAco5oulz0jj9D8l85L0R3znShG9qz1QBsPVDfBqGlsjAR8XIOKgm+EBu2H1TzB0piSuq2eSWpdCSod9/SgQcNx74EMvyYZ5oYBHWbwdycmAmrRx1s1ONgcjMmnQXPlRH+JIjl8hkgdzfgLdWjeGIlOm6Ge98DtI8L7ZlsCfptzkEwuSnNsgS9nBLmcE2iULhzk9TnzWwnIVj02IxQsz6lJ8Srfw5elON0L3cgZobEPlnU3DSisQz/z2OQVX3W9lmsaJ/Cef+w5ZCf3GTYcOuCuxyrbfWChBtbe6f2rGHVQYmAOrP7AyS9S9AmOrH/6BoWwHULkt69Pw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by PH8PR12MB6820.namprd12.prod.outlook.com
+ (2603:10b6:510:1cb::13) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Mon, 30 Nov
+ 2026 19:54:58 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 19:54:58 +0000
+Date: Mon, 30 Nov 2026 15:54:57 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Bryan O'Donoghue <bod@kernel.org>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>, iommu@lists.linux.dev,
+	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Robin Murphy <robin.murphy@arm.com>, Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+	Honglei Huang <honghuan@amd.com>, prakash.gupta@oss.qualcomm.com,
+	Alex Williamson <alex@shazbot.org>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
+ reserved IOVA size
+Message-ID: <20261130195457.GW114472@nvidia.com>
+References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
+ <CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
+ <20261127115849.2780625-2-m.szyprowski@samsung.com>
+ <nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
+ <20261127142912.GK114472@nvidia.com>
+ <dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
+ <20261127172626.GQ114472@nvidia.com>
+ <jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
+ <0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
+ <21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
+X-ClientProxiedBy: YT4PR01CA0432.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:10b::27) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,141 +116,107 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|PH8PR12MB6820:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6e0082a9-0fd1-49ba-f88a-08df4f1bcfce
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|376014|7416014|1800799024|23010399003|4143699003|18002099003|22082099003|56012099006|11063799006|261022075727099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|261021121427099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	pURiLmcdJL1EmAR5u6julE4pxT9R6NA9Z2akdASLUWacl3kaUjcCf1f5JuldHN5ahy8EDDuX8xklL0mq4SAn4qSSxXA82i15v54LVOpR0gPHAgiEp3mbZVEpJ0UFz21O9vO6oUW3jdEXuiAXLKWtxCGdDFvDk9hht7IMxdD5mKF+pNOo21K+tPayR3AYdeJuNO8b7DinVzFefqLgQS3sjRwYa/MMSke3Nd3CHHXEFQKJauKjGo8M0lvvyFD3c9nezo0Xejg6n33iL1lO3sbQpbBWUbSWeEy0tYh8m+IFB0q15k+cQkJ9n2E5zNRnRV5gUaOL5oeD1fI7yZWG9nqcy1fcfK1fhPc5hsiewZlLwd54VN3aE4a8i1VUW9JD4WX3vg4veTYvJdzKsBm4GCXTFyMOR0bMFMu7d12OEtJSD+zCroouF33uO8AZOlh7F4x9kIjaF8mKt4ZWw6L9qbODRkr6Ka48P98hvFhXHa711ncrEQMEr9TWaPVoGbWZMlRJgSSvEPGuFQ/519hfTkI1LBiuDjptDCyZuw1GOVinP4R8CsiALnQ02IaBGVJDHTwtVOIC5G59HZPRVRlGTB/ObDpRphpMmGEOlopfgVLUwy9ZimQT5myeQA/kiCHjv7+JhAdiouz9qnHtKoo3HIahTo4PseWdExDpmc3TR9mxSyA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(1800799024)(23010399003)(4143699003)(18002099003)(22082099003)(56012099006)(11063799006)(261022075727099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(261021121427099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Mbqxj5vQIV6sF5BpJQzThziN9ekabxtNi/NjJlBSbn8W2DTuxHqtMzO84aiY?=
+ =?us-ascii?Q?F3exY7OkeTJ9awb3grIF7XD0mJA/Qin8Ips4vnIKJaxUpd7r38ul6syYqExm?=
+ =?us-ascii?Q?PX9YAScumHaqQaXTiv3ChBzUQytL4NK6/zWs5yWTnWJKfEMLxUn1OwaAZ/My?=
+ =?us-ascii?Q?n9RhPwdUgSEwjZX8xx0fihzvOtRxwcvbrWFkZVSJV31ld31BFR07GHZCL4TH?=
+ =?us-ascii?Q?8lGxCrnkMY6zTiJA4PoJbdtUFHV0NCU+lE5u7v0sipfuixtbeFXLg9/2OHDq?=
+ =?us-ascii?Q?WrvJet0KDWolenXBtuv9b/zOB1LCkHmSBcspn/FgDw5gSZJpBVI8U5vPmBBH?=
+ =?us-ascii?Q?gYx+X+2IqmwzfKl4jhfoPypKlidulFYOetT7TJx7PjdKJInR4Z7OKk1cHk8d?=
+ =?us-ascii?Q?Xgw9RAapSmuTckbRBw/iAfVaQIvtT9/MZXGpLfHVx/2dD+EoIO1N6WID2RbY?=
+ =?us-ascii?Q?3UMi6CTPpTF64qKw4nNjAUerHgo694bqUo2ZulpLXFBvQwbiNNSjFp2P8RHR?=
+ =?us-ascii?Q?qAtvwmwUrbmAe3SUbhfWTD7dgJuII0sPNUoO8uAJXMcVy6SfySipFjKBIJ0U?=
+ =?us-ascii?Q?W/CANsEi9AIxevUixpgLp2xBN5n5FTEglS3d6suOVBerAIo6Ind/CddMb3Ee?=
+ =?us-ascii?Q?enGi5tnE79BNPUSE3Is/ARRjG8YFtw2RKJRtKPYSryjglCjzc0BMi69L16jP?=
+ =?us-ascii?Q?Ky2Wh2sMUykN/tzm3X0OBfrDyMMbYNEXHKk2TT3IRBu5q1MJa8SFeRcM5Ma0?=
+ =?us-ascii?Q?VR/p37e/LmtlHCK4XsoIn2M5sSiZJfwQaj6mAD0OMg2LURBzk1cFyZWrARk2?=
+ =?us-ascii?Q?QPvgI9Ti2YQv4OLNlz+1exozTI9jzLz5QTelJX57X7M1fG6oMvAqD5LZJzN1?=
+ =?us-ascii?Q?axxluqUFOU71klA6oj63krEYnQVZPMd9hSCmi33jvlcX5ut/uwrj0Gpk20Gt?=
+ =?us-ascii?Q?B90D/ol8AKAU/Q0UK6Ps8qJHKNfVKISybsZ+Qu8jN3npMbc4JdHUKPC+BA1g?=
+ =?us-ascii?Q?cSXwTYuhh6ciXcl2kfTfPeEMfjnnMj7ScPAPOgB4EA08ohpb3QLvfPqH0oxw?=
+ =?us-ascii?Q?ItEEdHxgKB6EV9JfL7/7gqaWyhn67jzqELn67lnxWQa4LUo4Pf7Bh+f0Jly2?=
+ =?us-ascii?Q?9rQUJVvPt3UkyuN0gG3Sul23wD4/UEh7s51e4umSU099CFD+yofvRhJRvnVJ?=
+ =?us-ascii?Q?mZ94LX2qzPX8Kbwk34/81GLAQtg48Kkkp0IRNPBxh0x7dXxqODB7sG5rOAZh?=
+ =?us-ascii?Q?Kwqgunge0F17Ov0cZ2bvAPXdPfFSVWWuXTC9l5G+wIX4m7Y6q7Uk8ZnRpmuH?=
+ =?us-ascii?Q?fQB34sC11jPRaG0wttMdVOl727BvBodE0VGOSujxEPAoO0pLbGRT4ucrTAoo?=
+ =?us-ascii?Q?eU63krjGfhuHq7huUvhE2QjI7HzieCEdxxK59Ej+ASqId4sYKiMaYWucjTiX?=
+ =?us-ascii?Q?/cUXWDeRcH7YnIgtz4e02TOtVWn4MYVxGyB0qrdJW9uYnkktlBmxasI8faHH?=
+ =?us-ascii?Q?7n42WZJS0YEbeqmxUAW8zmX39arEY/bibSrcv5nAYxBEs5Sqg7PHqYNWtG47?=
+ =?us-ascii?Q?cTFFVGYOoUq1SrjS9eusIbAAVxDn8satdumCTfVnhn7fqoCBdcPbqS1xRz1/?=
+ =?us-ascii?Q?lpmDaPodL5xpIqZCg/jZar6faeT5OHdoiXGdYO9tYQaw03tqvgelOl5gJmLq?=
+ =?us-ascii?Q?otDFalFIitMO5wubFRzJnlCq8or8JgL34uSdnJUoWpLChf26?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6e0082a9-0fd1-49ba-f88a-08df4f1bcfce
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 19:54:57.9938
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2CPM3UHrD0lH1BvzHJLR4W18TF0FXcDsWigrcK3BnFr132NuB+24HiOKHCJm/BUk
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6820
 
-The event log walk tests wq->wq and queues fault work on it, and the
-drain of a closing context's PASID tests it and drains it, both under
-evl->lock. The user driver's remove destroyed the workqueue without that
-lock, so a walk could queue on a workqueue being destroyed. The probe's
-error path destroyed it without clearing the pointer, so a later drain
-found a dangling one. That happens when a context's file stays open
-across an unbind, a rebind's probe fails after it created the workqueue,
-and the file then closes.
+On Mon, Nov 30, 2026 at 01:10:03AM +0000, Bryan O'Donoghue wrote:
 
-Detach and destroy the workqueue under evl->lock, in one helper that the
-remove and the probe error path share, and clear the pointer in both. A
-walk or a drain that finds it gone knows that the fault work it would
-have waited for has run.
+> The other direction is to have venus and iris register their own IOMMU
+> domain and then the address allocator they will provide places the floor at
+> 600MB for the SID.
+> 
+> Jason, do you think this is the right approach ?
 
-The probe attaches the workqueue and sets the type under the same lock,
-so that a walk sees them together.
+There is yet another thread about this too, and you shouldn't this
+because you loose the DMA API and all the cache flushing it gives.
 
-Fixes: c40bd7d9737b ("dmaengine: idxd: process user page faults for completion record")
-Cc: stable@vger.kernel.org # 6.4+
-Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
----
-v2: idxd_user_drv_probe() creates the workqueue into a local and stores
-wq->wq and the IDXD_WQT_USER type together under evl->lock, the lock
-they are detached under, so that a walk sees the two together; the
-message gives the sequence that leaves a drain with the dangling pointer
-(a file kept open across an unbind, a rebind whose probe fails after it
-created the workqueue, then the close) and no longer says that a walk
-finds it; Fixes and Cc: stable tags added.
+I suggested that people who want this should follow the old design of
+PASID to get a dummy struct device just for the DMA API to use with
+its own private iommu domain.
 
- drivers/dma/idxd/cdev.c | 42 ++++++++++++++++++++++++++++++++++-------
- drivers/dma/idxd/irq.c  |  5 ++++-
- 2 files changed, 39 insertions(+), 8 deletions(-)
+However, that still leaves us with the issue here that the DMA API is
+not aware of the weird HW limitation.
 
-diff --git a/drivers/dma/idxd/cdev.c b/drivers/dma/idxd/cdev.c
-index 82b07cf942ef..50cd2e3f342d 100644
---- a/drivers/dma/idxd/cdev.c
-+++ b/drivers/dma/idxd/cdev.c
-@@ -592,11 +592,33 @@ void idxd_wq_del_cdev(struct idxd_wq *wq)
- 	put_device(cdev_dev(idxd_cdev));
- }
- 
-+/*
-+ * The event log walk tests the fault workqueue and queues on it, and the
-+ * drain of a closing context's PASID tests it and drains it, both under
-+ * the log's lock, which neither the probe nor the remove otherwise takes.
-+ * The workqueue is therefore detached and destroyed under that lock. A
-+ * walk or a drain that finds it gone knows that its work has run.
-+ */
-+static void idxd_user_wq_destroy_fault_wq(struct idxd_wq *wq)
-+{
-+	struct idxd_evl *evl = wq->idxd->evl;
-+
-+	if (evl)
-+		mutex_lock(&evl->lock);
-+	wq->type = IDXD_WQT_NONE;
-+	destroy_workqueue(wq->wq);
-+	wq->wq = NULL;
-+	if (evl)
-+		mutex_unlock(&evl->lock);
-+}
-+
- static int idxd_user_drv_probe(struct idxd_dev *idxd_dev)
- {
- 	struct device *dev = &idxd_dev->conf_dev;
- 	struct idxd_wq *wq = idxd_dev_to_wq(idxd_dev);
- 	struct idxd_device *idxd = wq->idxd;
-+	struct idxd_evl *evl = idxd->evl;
-+	struct workqueue_struct *fwq;
- 	int rc;
- 
- 	if (idxd->state != IDXD_DEV_ENABLED)
-@@ -629,13 +651,22 @@ static int idxd_user_drv_probe(struct idxd_dev *idxd_dev)
- 		goto wq_err;
- 	}
- 
--	wq->wq = create_workqueue(dev_name(wq_confdev(wq)));
--	if (!wq->wq) {
-+	fwq = create_workqueue(dev_name(wq_confdev(wq)));
-+	if (!fwq) {
- 		rc = -ENOMEM;
- 		goto wq_err;
- 	}
- 
-+	/*
-+	 * Attached under the lock it is detached under, so that a walk sees
-+	 * the workqueue and the type together.
-+	 */
-+	if (evl)
-+		mutex_lock(&evl->lock);
-+	wq->wq = fwq;
- 	wq->type = IDXD_WQT_USER;
-+	if (evl)
-+		mutex_unlock(&evl->lock);
- 	rc = idxd_drv_enable_wq(wq);
- 	if (rc < 0)
- 		goto err;
-@@ -653,8 +684,7 @@ static int idxd_user_drv_probe(struct idxd_dev *idxd_dev)
- err_cdev:
- 	idxd_drv_disable_wq(wq);
- err:
--	destroy_workqueue(wq->wq);
--	wq->type = IDXD_WQT_NONE;
-+	idxd_user_wq_destroy_fault_wq(wq);
- wq_err:
- 	mutex_unlock(&wq->wq_lock);
- 	return rc;
-@@ -667,9 +697,7 @@ static void idxd_user_drv_remove(struct idxd_dev *idxd_dev)
- 	mutex_lock(&wq->wq_lock);
- 	idxd_wq_del_cdev(wq);
- 	idxd_drv_disable_wq(wq);
--	wq->type = IDXD_WQT_NONE;
--	destroy_workqueue(wq->wq);
--	wq->wq = NULL;
-+	idxd_user_wq_destroy_fault_wq(wq);
- 	mutex_unlock(&wq->wq_lock);
- }
- 
-diff --git a/drivers/dma/idxd/irq.c b/drivers/dma/idxd/irq.c
-index 7ae73bb39548..65f3e389113c 100644
---- a/drivers/dma/idxd/irq.c
-+++ b/drivers/dma/idxd/irq.c
-@@ -339,7 +339,10 @@ static void process_evl_entry(struct idxd_device *idxd,
- 			 * alone. A kernel WQ, or a user WQ whose cdev driver
- 			 * is not bound, has no cdev workqueue and no user
- 			 * contexts, so queueing could only warn and drop the
--			 * record. Note it and move on.
-+			 * record. Note it and move on. The user driver
-+			 * detaches the workqueue under evl->lock, which this
-+			 * walk holds, so the one tested here is the one
-+			 * queued on.
- 			 */
- 			if (!is_idxd_wq_user(wq) || !wq->wq) {
- 				dev_warn_ratelimited(dev,
--- 
-2.43.0
+> drivers/media/platform/nvidia/tegra-vde/
+> 
+>         vde->domain = iommu_paging_domain_alloc(dev);
+>         if (IS_ERR(vde->domain)) {
+>                 err = PTR_ERR(vde->domain);
+>                 vde->domain = NULL;
+>                 goto put_group;
+>         }
+> 
+>         err = iova_cache_get();
+>         if (err)
+>                 goto free_domain;
+> 
+>         order = __ffs(vde->domain->pgsize_bitmap);
+>         init_iova_domain(&vde->iova, 1UL << order, 0);
+> 
+>         err = iommu_attach_group(vde->domain, vde->group);
+>         if (err)
+>                 goto put_iova;
+> 
+>         /*
+>          * We're using some static addresses that are not accessible by VDE
+>          * to trap invalid memory accesses.
+>          */
+>         shift = iova_shift(&vde->iova);
+>         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
+>                             0x70000000 >> shift);
 
+Is this HW or software that is motivating this carve out? I was never
+clear on that..
+
+Jason
