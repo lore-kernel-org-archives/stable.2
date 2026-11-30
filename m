@@ -1,85 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796070900;
-	b=2z+mcxojkr34LHRajvkYvSX38x4J3Bx/fnWqs8dGgN8QhsD7iEEQ1OBzhbmtCMO92K0n
-	 8E6iXWq3iaTRGF90ryCzIWJha5B8/zXEf2Szr0kjxUukebf9CPunBSGv4EO4sfcKfRfbK
-	 9sNLmXZ3J2HYD9mkzRcto8jSxQQ7JkyvBiAWRoP7NalGDNwjWgvJoyFkE80wqSDpPGaZX
-	 ylmz4wKd1MAEDLHoCv0XF6pS4d1yot1qNmNSOfN1JvpV+rIqftG0O6yRPU3t7ZwSccomu
-	 WGTCcRNJevFFkNa0+gT4mfmUySudcoLJaIIDYCBDXG+L9En5d3vTEn8e1fkLxLwuQnA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070900;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=xy+PEKqQSWRp1DiQmVNdI9UBiF7hAKM2trwKUwt9jJA=;
-	b=I7T0Kz4nCcrCSA3TMA5zQKZqud5xQYq3GJHxS5cEaeucGSdi8//xMOSvF2DupeXjFvau
-	 KlakHH22yqAA2IklU+/M7n9pSML/kWHc1QwEQvF9jbp17rmwujr3a7/A8Z+uWxE8Wahae
-	 uGx8/PWxRwRW5YrMhhvfqG3JNhIg831c0EgB867C8oP+fC4kKhHYfkx/Lywnyrg+TFTrK
-	 8TC6SEtCmEDEyGZ4I7r4A68sg6io+PMArn6O5yV/4DDjMx8hcUejz3HZpQvil/jojUCJl
-	 BRbNfpCmAtTaINUmhPfn30s23l8s/aSiT/6OfI8GYewvn6C2JZF6MZRnhSt0FcnX+vA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=SaJ4GTlN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796071460;
+	b=ZifQoSD2RF+R5gb4Uhy+oIwAHW756pIb3pUokKvRet95OvJkoLQGlTMF0vrl2IGJ7+wM
+	 VEhRgBgW/TJ6q2FMUd6EgXj2/iWhFvU+TYRZU8jUPzUnyhigo3xwLzC7PLq7l+E+HKJfT
+	 VPvtpexxOPbD5GR27lwhno8pu9MiZ+bBICKuDYEtUBpGOGG7+R//UzQiIBJnN4u+K0SOi
+	 tZ4cbYteNqOajVKNt1cOkM/ZxlykDZTj3pQPsTw57gG9ZnSz6HZxu7Th7/jtKZuWlcMDe
+	 FBSu9wtYGUwvbhNDzr36zugIfcu3a1pZwh80to7zS0LLdwq5En16O/fBpOY9yyiUv7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796071460;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UGs/QIj4gB6+uihVtcbZRTEG7ljrA5X+4csPHQoC8Sw=;
+	b=48Tfhq2/6znvJ5aMIhOf0A1jQFQDNm72HszPzctqXcMr3MbT8smNbJEZzqnXc6IZ+5hS
+	 BAzQnCbdGBOWBlXyGJE+ie3aiFaMOMK2HtVAb3ZqsoplYe83PaL6XbsdwBjHp1zMnKl8y
+	 IAbFlQoVN737T6nb5kM0fEpscpEx9TZng+4u5a18xlQ1A5KeV1j4QEoql5SxlufAi+Lo/
+	 S3xtOlyVssn20Qdc9aW8nOSuYfL8DN8ZZa0VI8Au26xQqCeng0jyqN2lVjGqXe7HyLqln
+	 UjlJjDM3F6fB7fVyRXfPF0wYTlKIPg7HjdVjjm36QEm+Xa/RWTiaDtD/7Xl01GA3skw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=nM5IslV4;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE44606A325;
-	Mon, 30 Nov 2026 20:34:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAE44606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A79606A320
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 20:44:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1A79606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=SaJ4GTlN
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 5313A2020B9;
-	Mon, 30 Nov 2026 21:34:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796070887;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xy+PEKqQSWRp1DiQmVNdI9UBiF7hAKM2trwKUwt9jJA=;
-	b=SaJ4GTlNw6c6dE+v7TlHIsw6/dOWXdj9elV51VXIzHUQ7P53mMQczJl36pv5Ts7KXOw3w+
-	07vahghhLABEaYtiWfJ4VrpucBflNlULvjwXCS18YYH1bMzQCaA0IM/CSVO7CyoHm7EbW9
-	Tkb7/ZhTOQ5DX3Rofz7FpMKxn7+FXqLUNeorWxprlWkmqPb8aabm6LMLjnsfpa3wvSr+2G
-	TYBwuBZCJkrX+QJcuFHne3hhP9qCnFbkDbl1TsouoHlCAhx8Fl+ArlATAu/ddq6RnIAG7h
-	01e3cjyxq6VTNbUL4PJCp3vxubuKIRpAorDk3WWpzugBUzhxW6svHr0XXOH2Tw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796070887;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xy+PEKqQSWRp1DiQmVNdI9UBiF7hAKM2trwKUwt9jJA=;
-	b=UEwW+kof0VLkhrfuAR7pQ/+fc+HJxT9tiWVzmGmMD/wmxm+elQlvoSaFwAgxCg6ukrk3yq
-	f5zLuwaMjSDPuD4uuXOndf83fUhMVoY1yUV3Pq0Pnah62fPXmyBfRG8R0pw9XoX6y4iQh5
-	nn007d9bY/xEPqHrlIi+ootWdbJpCxTdFvtKW2gng/wFmBYuaQOQEuovdgfhaZ7AbyVnEG
-	BuLlwXI4nmQ7LpfqA9W8q74j34nXQySpRo8LfJBbp7rubXd8oygit6SaWYTrnxRlJcmRrD
-	OM6PhWEJSRdpNGxpJncOpSw/oJDTaE69rKD8nSXN+op2YUfAL+4mx9/HJBa5GA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796070887; a=rsa-sha256;
-	cv=none;
-	b=bkV3kO1j2k++YI9ePRGl5p0ECTEMHldc+o7tG2jjU1+zvC3DyeXYnwkl4fyAK3PY/P9VGI
-	+Mx4mdM5gp2niLErOhU0fqlzZdF85Vu1Do/hOk5KntJusnJCR1E7gLPQfvWDE1yg1DrJoz
-	FKVq4a3ZflhOanEd2dUhbwvS+o2v7e4hsNDYrQVcxmPKc4ajrLQd1sA721cji4aioTaAVT
-	EJNij5v5Xmf9XxeD60qNksoVKj4ZisPyIyWfBb0bi50iYo4uGAreYpqTQLVD8862aa90xo
-	eCJBr1g8njzAX9pbnuoZCv92k3isXlJGwLBAnruUa0U9/l0tE9oTXHVWTf3lMw==
-Date: Mon, 30 Nov 2026 21:34:47 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev-bot+sinfo@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	linux-can@vger.kernel.org, kernel@pengutronix.de, stable@vger.kernel.org
-Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
- completely before register_candev()
-Message-ID: <20261130-controversial-beaver-of-business-c8dc99-mkl@pengutronix.de>
-References: <20261130092003.1946901-1-mkl@pengutronix.de>
- <20261130092003.1946901-2-mkl@pengutronix.de>
- <179603061245.3305.11118471376964921928@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=nM5IslV4
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-170135e43c7so3406560c88.0
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 12:44:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=asu.edu; s=google; t=1796071459; x=1796676259; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UGs/QIj4gB6+uihVtcbZRTEG7ljrA5X+4csPHQoC8Sw=;
+        b=nM5IslV45aTdr3g6ahajoVkzBvpxg4LYnp6o31wV4Ofc/B6Oo16xvL8MqeDYiwSsov
+         j4UitGu/UBY1ISuwUGfhxFwJRrL+bqPMuosTEkmR8CLQw7tH9nRUN0mK5eG1EJHi3Y3j
+         kpLeLObCzobyG+va7H48QE3ryLRKpuA4LhksCg4Z+zVixN5QNMSyNCTJUCSHC2/JmL6m
+         sFd+bE0weoUzM1TaRSC/D42W+w5fOAgyFXbOOwCvsWA7gBPwPwb0RbEpG/T5DULWm+0/
+         5PCVwhTFwYh3e4d4dL7Ql9/dH4V7JS2l8Mb5W2GvmGTBp2wF+c6zDtVTWwD3dsV3Twx6
+         G6UA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796071459; x=1796676259;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UGs/QIj4gB6+uihVtcbZRTEG7ljrA5X+4csPHQoC8Sw=;
+        b=2svnM5FYEKBk23YFUEpit+kVZ9Obu/QQ4y06DyswgqNpD+Gv3NdwC4vM+s5u9+Cs4u
+         +HLvv0Jmc16cb/QMN3bP0iWHYytRjUn3592tzGlBskHGEtDsT+py3eyvpps7LNPa8ilw
+         xTe7bMDH1ylL9+iN2kzCP+gvOPgOodupkmRlPe2CQQeu55waZdVz7wocL1AVjiZ9YgO1
+         lifvQA3xK8nquxsrLpiNsOsUnvUouxW8r6pn5Th5ZhdtbDlJ1Ty+2/ApkuViCAJpj3fP
+         /0p99XYjcWd2XFXfrBW+CSZXgVHjPClQBS6Cgm7t0crwb7x+cr+ReOT5fCWQzoJ1V+sJ
+         wvhg==
+X-Forwarded-Encrypted: i=1; AL+hErFzccp8WY687ua9SENlxRuR8/vBmxuDVkHqiKHP1EiZTEYwB3sad19oIauqOXpkU54UmypJz4Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/D05IMYLF8QcrK6HDCFCtqZHnlOqCJmAEwnWrrgyFekYmjYm1A
+	NRa0IRPmIfQb4jGxZWy0r/LLGCyYuI4O5jOJ8Jpqjw/Xxih7tHEqDWeBmStSPzjHzA==
+X-Gm-Gg: AZFdTZcUTbnZtQNwKFt2JoBCeHaZpfDEt6gMXSIG5jUN0PeLes7ht8Dl0v46JEJrswe
+	X4ndFbN3KwEPscSvlFgHtsrCvm0Qx5TfuQgPGYWwoknwtnzt6a43Ods6O3H1iXBtcxyeBsQ8mtM
+	mBkW46A94e3dD9L3v//vcAt5j9tytqA/UoHOuJzaen5pJVsHBQSsfrz9skEow8IEVeeD4qPRBln
+	/XSvfA2dtTU/nQ/tazL2jRuGq5L1Y4DsrGlxOmYkHxfwAqa4JnhhuB0WB4NyxW0KGb+9eQtV/qE
+	feIgS7/hjJ5skOGNJ0u1AY9bVXRszUFv4CuUJElk9uPKgNsRkKD6j9ZdLaqS7IuYJe7hJV6q9ps
+	UhorajqAvrFINHClrejrmvLaD9dcK+/C8SmXng0az6J+nhYz8TV93IWm3IMDhcnktHvFs4zYWz8
+	7Vv0Ip9vVcL+4EeSoc2iDoFZPkoiIlVkehfI9l6MFA2DEP8+e9Ee9BsWBDtmYbYU0AFj1uGbHJS
+	ZD59I5bqtLWfuxCsB8j6EmJIJL6OftU2NXWqGX7n65U2Uqp6Ljdeexgeo3xbc0/dCcYurbBSbEF
+	czBLj7+otF+nL5uEBHvmyGDMqWlJR2p+pr2mwLzdyJDgcuwDn9eYKL1dKmBKYJAAwb5OwKRHBNx
+	TaoNbpSPNmTRAeA==
+X-Received: by 2002:a05:701b:2918:b0:192:e5a8:6bae with SMTP id a92af1059eb24-1b570d52afcmr23968205c88.40.1796071458893;
+        Mon, 30 Nov 2026 12:44:18 -0800 (PST)
+Received: from p1.. (209-147-138-4.nat.asu.edu. [209.147.138.4])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5569bffd2sm74814111c88.0.2026.11.30.12.44.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 12:44:18 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: David Ahern <dsahern@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	co+bfd69dd4e073f1e9@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>
+Subject: [PATCH net v2] vrf: pull the full IPv4 header on xmit
+Date: Mon, 30 Nov 2026 13:44:12 -0700
+Message-ID: <20261130204412.632027-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,59 +103,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="hvod266ydbn63wq2"
-Content-Disposition: inline
-In-Reply-To: <179603061245.3305.11118471376964921928@kernel.org>
+Content-Transfer-Encoding: 8bit
 
+A frame sent on a VRF device with AF_PACKET carries an IPv4 header
+written by the user.  vrf_process_v4_outbound() makes sure the first 20
+bytes are there, but never checks that the packet is as long as the
+header says it is (ihl * 4).
 
---hvod266ydbn63wq2
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
- completely before register_candev()
-MIME-Version: 1.0
+With a transport-mode ESP SA, xfrm4_transport_output() strips ihl * 4
+bytes from the front of the packet.  If the packet is shorter than that,
+skb->len wraps around to ~4G and ESP walks off the end of the
+scatterlist.  An unprivileged user can do this inside a user + net
+namespace:
 
-On 30.11.2026 09:23:32, netdev-bot+sinfo@kernel.org wrote:
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+  Oops: general protection fault, probably for non-canonical address ...
+  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
+  RIP: 0010:scatterwalk_ffwd (crypto/scatterwalk.c:191)
+  Call Trace:
+   crypto_authenc_encrypt (crypto/authenc.c:201)
+   crypto_aead_encrypt (crypto/aead.c:91)
+   esp_output_tail (net/ipv4/esp4.c:600)
+   esp_output (net/ipv4/esp4.c:675)
+   xfrm_output_resume (net/xfrm/xfrm_output.c:562 net/xfrm/xfrm_output.c:597)
+   xfrm_output (net/xfrm/xfrm_output.c:656 net/xfrm/xfrm_output.c:837)
+   __xfrm4_output (net/ipv4/xfrm4_output.c:28)
+   xfrm4_output (./include/linux/netfilter.h:314 net/ipv4/xfrm4_output.c:33)
+   vrf_ip_local_out (./include/net/dst.h:471 drivers/net/vrf.c:485)
+   vrf_xmit (drivers/net/vrf.c:537 ... drivers/net/vrf.c:568)
+   dev_hard_start_xmit (net/core/dev.c:4084)
+   __dev_queue_xmit (net/core/dev.c:5101)
+   packet_xmit (net/packet/af_packet.c:274)
+   packet_sendmsg (net/packet/af_packet.c:3209)
+   __sock_sendmsg (net/socket.c:818)
+   __sys_sendto (net/socket.c:2283)
+   __x64_sys_sendto (net/socket.c:2286)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:89)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-As stated in the cover letter all these issues have been found by LLM
-(sashiko/clashiko), they have not been reported by users.
+Drop the frame if ihl < 5 or not all ihl * 4 header bytes are present,
+the same checks ip_rcv_core() does for received packets.
 
-Patch #1 closes a race condition.
-Patch #2...#3 improve the control flow in OOM situations
-Patch #5 fixes an issue with different timestamp configurations per
-channel (none of the known gs_usb-compatible firmware versions exhibit
-this problem)
-Patch #6 switches on context analysis.
-Patch #7 improves error handling (a function may fail in upcoming patches)
-Patch #8 improve error messages
-Patch #9 consider wrong channel as firmware glitch (none of the known
-gs_usb-compatible firmware versions exhibit this problem)
+Cc: stable@vger.kernel.org
+Fixes: 193125dbd8eb ("net: Introduce VRF device driver")
+Reported-by: co+bfd69dd4e073f1e9@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+---
+ drivers/net/vrf.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Marc
+diff --git a/drivers/net/vrf.c b/drivers/net/vrf.c
+index 79d433f49f80..d90b7e8fb158 100644
+--- a/drivers/net/vrf.c
++++ b/drivers/net/vrf.c
+@@ -499,6 +499,10 @@ static netdev_tx_t vrf_process_v4_outbound(struct sk_buff *skb,
+ 	if (!pskb_may_pull(skb, ETH_HLEN + sizeof(struct iphdr)))
+ 		goto err;
+ 
++	if (ip_hdr(skb)->ihl < 5 ||
++	    !pskb_may_pull(skb, ETH_HLEN + ip_hdr(skb)->ihl * 4))
++		goto err;
++
+ 	ip4h = ip_hdr(skb);
+ 
+ 	memset(&fl4, 0, sizeof(fl4));
+-- 
+2.43.0
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---hvod266ydbn63wq2
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw3d5AAKCRDMOmT6rpmt
-0ofUAP43XO9qq6HOLqzEtmmIlebKmaBkDMGxejtFv7TvF9awAgEArvYrB39+3E9y
-rH0olFNUX4Lj+wQJLSx+cLiLoOsNZAo=
-=kT/6
------END PGP SIGNATURE-----
-
---hvod266ydbn63wq2--
