@@ -1,47 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041994;
-	b=OKhZfWgKATOT/Ssxp9cG5t7RRPPuXKA9gB5p6vATxabr+MTfjCQBVt59m0L2FK/lRPw5
-	 uGb7N9gIJwZlqYhUgFk26XIYgPPuy/cPhkP5RKhpr+JFYDTo+4a/K06fIpgiirD0pqT3V
-	 XQjJ+a4YvfX+eLfA4RrmB6cV2VTHkmP/qdGAg9gHrDK7MreSyi/C+E4Mb7A7vzRXjX1So
-	 3ZYLu6W4KTQlhweBFSg1NYDDFnYk3j55FxXN7N+zDDIzrty5qjPuCrdJkWgtMg8uGZgOZ
-	 gP3xUgFrflj6LNSmbHiDlrjESwiRlEi8VNglq5cVuewk83aQ7kKkzCLn9LQMOvOegdA==
+	t=1796042019;
+	b=xg3gkM784+sOli5LVbIFIdL9Ii1RqdwujNiDlfjJSd72MWwvAgWeq0CwVPjn4h1vprHw
+	 wD0TyeuUGD53KPlUGy7JMBlhJnCpHQQArhJ3NwjDS1yjEsrRTD+biFDQ9wJScfUfFIT36
+	 3sLFldifeA+gBIw6X3BU60MmKuvdJJb/Zbkm9sfl7YUG1QK073oPrcWWC3OpFxMqmhPdc
+	 77HnOt3BFyk2URjKk9ikOpZj7G4Wpw/QxeqQPLlYbAC4e2p11VfJTI2wyZJUkcLV2rJ5w
+	 yuhkTpUpo11XmuXBpD5RH8Ut493wcf5hx+aETj8vgcy2rrX3JXrTO2KUsBmDAxX+YIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041994;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:To:Cc:
-	 References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=wpcNWUOmyOSrH71dW6p4x17B9V8nrsLbfnkoS1kC5Y8=;
-	b=J+Y1sM5+cza/rTQCSMUiP4CCsY4vt68W7vHl83eykPX89Wbu3LYfmCKGjKpWC8oV4jHh
-	 AjFu5YnFO/DSR7sbY27IsYkng34Lrmsbqd1h09Pwswsq6wf+1WH9AUUz+MEonTanlHjG+
-	 6ahSIVkz1mFleuDXtzekVJ26PQD/taSggbwguHyGJbxEeAyrOyXoTuiacjzAlHYip1TrH
-	 P6KyokXnqSt0KcDEnVpOfo07GP3w8xQFZ7iZJasUSogmDZAZwHbVW1aohH+NLZgg6r9Ks
-	 nGQCx3z4zZpHFV8B7LIZQ9mU/DctuWIQVdrnJdDVonYO7GBgNrmkF5Z4ppNGGyK+kDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042019;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=DedeKt8BxWhOI/kwg8Fu5E1ZH4NFZC5HAJeOlzFKEik=;
+	b=x4OhDic5V0VqDSbK+AG9T6px+QJpjaew202Oi3Nr2Ufa4O+lKLyy0LcBKeuCth2r4bsD
+	 ViE4ZhmtqE4lB+RIr6PZBrMrU5ttW9A4cUtqoVh8VtMUU3thOJTMWVn8dmkRjQfL4Yizm
+	 Q9pU2HvGv6ssL6fT/il9FPSaBWV4GrHxEhtszQeC1J9ncGMZoH4soN6vWd8fjhIf9Dewv
+	 KdVu9HWPJ53iPxZdDvs48KIrz3dxNblWWkoxn3HpMs/JD6vOhf+N8Ol0YHGL5JWU4PC9H
+	 VcO5CMG/SJ2skTBQfWRX3Si2WlWd06PKwF7zb4bPolQksBIZHjKk0+jglB0nfTSavSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmboXxl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SIqBEej6;
+	arc=none smtp.remote-ip=91.218.175.38
+Received: from mta0.migadu.com (out-38.mta0.migadu.com [91.218.175.38])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB72606A330;
-	Mon, 30 Nov 2026 12:33:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E6D606A31C
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 12:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1E6D606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmboXxl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 914261F008A0;
-	Mon, 30 Nov 2026 12:33:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041993;
-	bh=wpcNWUOmyOSrH71dW6p4x17B9V8nrsLbfnkoS1kC5Y8=;
-	h=Date:To:Cc:References:Subject:From:In-Reply-To;
-	b=LTmboXxlLJ/eTcNt7OHcQv6DBXPgHpnXA6Gye/GqFzPvzVjSw1xqwc01KobjiQ6Rk
-	 xGfTehag3nl1kjn9jEpTyYURoKLSKlTpvy50j8pukEaeim0DQ+T0ZiRHgWNDhhsSvh
-	 8ZuCRGAVTtaQUbkBxBeWoq0BNBld3NGQUFCYq0qGcYB0uhadq9nDVVtmI4Z7aiM0yQ
-	 wvBm0g7DFA58HLcFPBv19vrczpWKAtUsRsZy7AdizHUL0bKbQ69/GkjRJi6fGp3eFn
-	 Aq7J4SgALXHYvvQdgvfMroSNYzbh4Rhc3rjSFjxNX/iL4K/5/DwUkCXQr6FFcEc2v8
-	 TfMtkKoqnp6nQ==
-Message-ID: <f9b77868-64ed-4dc9-a0ac-17dae43d4041@kernel.org>
-Date: Mon, 30 Nov 2026 13:33:08 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SIqBEej6
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=LbtLlU0moLw+ma2hXZX2UxE9DkqQOYW35hJ24Nt0xMA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796042017; v=1; x=1796646817;
+ b=SIqBEej6aQ9hbjhdKIT2X+yjAMJtsa3SGARXzauHw0K0j2/RjC97TYmRRYpm8oRvgJ+FucgQ
+ VgoDiic6LAGi6/JnC2jwPLCntJJfBdPH9srDrLT4YpEoG2ZWEkLcTeUppr/RWdMdYzGePE2aAvb
+ 1zmJ59g0ITq4P7hxs0XnNjJs=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bda32b5d19a697a5;
+	Mon, 30 Nov 2026 12:33:36 +0000
+X-Mizu-Trace-ID: bda32b5d19a697a5
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <8c67417f-0d76-46db-80c4-ad7a18617de3@linux.dev>
+Date: Mon, 30 Nov 2026 20:33:25 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,55 +58,62 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-To: ukleinek@kernel.org
-Cc: ed.blake@sondrel.com, lgs201920130244@gmail.com,
- linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org, rafael@kernel.org,
- stable@vger.kernel.org, thierry.reding@gmail.com
-References: <aw1glnQQMZoul459@monoceros>
-Subject: Re: [PATCH] pwm: img: stop using autosuspend on remove
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5.15.y v2] khugepaged: fix readahead lock inversion in
+ collapse_file()
+To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+Cc: syzbot+16bf7cd0ebeb1de93aa5@syzkaller.appspotmail.com,
+ Pedro Falcato <pfalcato@suse.de>, "David Hildenbrand (Arm)"
+ <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>
+References: <20261127081618.31491-1-lance.yang@linux.dev>
+ <2026-11-28-1-daily-reply-0027@kernel.org>
 Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <aw1glnQQMZoul459@monoceros>
-Content-Type: text/plain; charset=UTF-8
+From: Lance Yang <lance.yang@linux.dev>
+In-Reply-To: <2026-11-28-1-daily-reply-0027@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Fri, Sep 18, 2026 at 11:30:17AM +0800, Guangshuo Li wrote:
-> img_pwm_probe() enables runtime PM autosuspend with
-> pm_runtime_use_autosuspend(). The probe failure path disables
-> autosuspend again, but the remove path only disables runtime PM.
-> 
-> As a result, the runtime PM autosuspend setting is left enabled after
-> the driver is unbound.
-> 
-> Call pm_runtime_dont_use_autosuspend() from img_pwm_remove() to undo
-> the setting established during probe, matching the probe error path
-> and the runtime PM API requirements.
-> 
-> This issue was found by manual code inspection.
-> 
-> Fixes: e690ae526216 ("pwm: img: Add runtime PM")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
-> ---
->  drivers/pwm/pwm-img.c | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/drivers/pwm/pwm-img.c b/drivers/pwm/pwm-img.c
-> index 91e0b19f0c08..c0747f5e0020 100644
-> --- a/drivers/pwm/pwm-img.c
-> +++ b/drivers/pwm/pwm-img.c
-> @@ -339,6 +339,7 @@ static void img_pwm_remove(struct platform_device *pdev)
->  	struct pwm_chip *chip = platform_get_drvdata(pdev);
->  
->  	pm_runtime_disable(&pdev->dev);
-> +	pm_runtime_dont_use_autosuspend(&pdev->dev);
 
-No need to add this as I added a change [1] that causes dont_use_autosuspend() to
-be called on driver exit.
 
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=d1706f9da9f40dffe8621cc0ee03b847f41f1d6d
+On 2026/11/30 02:59, Sasha Levin wrote:
+>> We need to release those folio locks before starting readahead. On a page
+>> cache miss, roll back first, populate the collapse range, and retry once.
+> 
+> Both the 6.1 and the 5.15 backport retry with the same huge page
+> ("goto retry") after collapse_file() has already inserted it into the
+> page cache. These trees lack a2e17cc2efc7 ("mm/khugepaged: maintain
+> page cache uptodate flag"), which keeps the new page out of the page
+> cache until the collapse succeeds. So a racing lookup can hold a
+> reference to the locked, not-uptodate page and wait on its lock; the
+> rollback unlock_page() can hand it the lock, and the retry then
+> re-locks the page with __SetPageLocked() and sets ->mapping again. Two
+> tasks then hold PG_locked, or a waiter treats the not-uptodate THP as a
+> normal page cache page. This is from reading the code, not reproduced.
 
--- 
-Kind regards,
-Joshua Crofts
+Ouch ... I missed that some upstream fixes hadn't made it into
+6.1.y or 5.15.y.
+
+On 5.15, v2 also skipped an existing page_count() check on retry :(
+
+> Could you respin: either free the huge page and allocate a fresh one
+> before retrying, or do the readahead after the rollback and return
+> SCAN_FAIL without a retry? (5.15 already stopped reusing the
+
+Sure. In v3, we drop our reference to that huge page and retry
+with a fresh one.
+
+6.1.y:
+https://lore.kernel.org/all/20261130123040.40795-1-lance.yang@linux.dev/
+
+5.15.y:
+https://lore.kernel.org/all/20261130123237.41399-1-lance.yang@linux.dev/
+
+I've tested both backports. Thanks for catching this!
+
+Cheers, Lance
+
+> huge page when page_count > 1 in 033b5d775511 ("mm/khugepaged: fix
+> filemap page_to_pgoff(page) != offset").)
+> 
 
