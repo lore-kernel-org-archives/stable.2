@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129813;
-	b=naLHBiOiE3eBgF9HR2cvvKXIYzTbHyJBWfMv2TUltmi8Kc85UyJjC2odvh3VZFfuOzS4
-	 dy7KhnDawcCu7btGcVL+NfUuh2ujNXYnRrWCJkFWbN3OS3MGonAyT/kO8S9+LKVy+6xH3
-	 HzmjAddmwA53ZEV9m6hrRAe67JCVtWjW/TAF33RAD7anJQ1+q9GHt1qnxGr+Fac0cygH7
-	 CJwyqAUaY09LI0RQ4sbj9GEns+KYWPCCGQhXGVAadGTVJ8QIHCGqhMwkvMBCnP0YGySPH
-	 3ZZB/nXc+1qllyfSIFLcve4wJd2wN13alRFDD//clELfhfx6Q0FBzVh3Ijzo8o08Lrg==
+	t=1796129944;
+	b=cxGZEf1I0bFgX9pUyqMEKKdmnLSVzM8vGRKFvlms6OUwIUVth9UH+ycGGnf0dGWa6ScZ
+	 Q7ij/Sn6MoONBJ3IrS7rVv2JmZfDeDQkVBig9dNToS71ICZPt01qYAkqc3244v8kEiO54
+	 3Hna1p3F9OHsOMpYe4SNs8aBZC3pR3IIlapCI4xf5c5PRdHkcTKx5k+OF2UwKLV1qSz4Y
+	 aFM+WCR74kQOhHXMwue8tc/hMmoEhuYHSMAEKDYFZ5NuLYfa54GYpSLAYawUpAoVVMuQk
+	 egyFDgCmkOtgbLXhZhbJwOJvFfx68u52xqbg4dKsKC4xk+kMpZEGhb0WESErOzx7lhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129944;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=kZMbBrccnLlFq91S5h0HQQAXUkXfARqbz9yPaJ9w0OE=;
-	b=Ni1xvKX/NXHcGjK8sA55wPUZy4wZfnPc4ERZCEhXBKRMSgkBVsHKP4ifgMaHjc5UKM+v
-	 Hs10d+Z4ncpJ9+X4pioMAP0EpMlRUY+R2DG4MQmzDnr049ieHKYs6XlfQekmOR0SLKxI+
-	 /vFGyoQpIJTc17r8BTAjL6dVfMG47rtFb12W7qL34BDk01n+tOHytJ9Axd2Uoaj8xUooE
-	 e2qY0E1e3Yj6Iz2BuPFgsIfXsAYbSTVI2N1+gtxTCh48qAn+gWMhCBsK72UhyA19diLg6
-	 lWM5T1bpfVt0Kq3rqjRVvvT2s8rL0LCcVQyBPSpWGMwChaSHDEwkqyZGOTvEuA8wEPw==
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=M9FOHo9RytHuFFMfpXTYnEcaIzwrlrrs/VAfq/TPIA0=;
+	b=d8VPeIKiSRueZML8UFu6S1YbxvgQ3Agx6La+56A14d0ywTs5PhsiPHMgjpI+4r9zUZRc
+	 I27OG2ulyijQ4sD4HPYT3wi01KRQGOZ7BewMb3uTu1qxu/OqHfekCx/uMmRoo3va7csWp
+	 PDn+VMP/kMa3vWb2rND9AyTa8pmentI3ZyZg497A42vSoY/lEsmjpfE6SGF6MUyUpixXG
+	 fgtyLSAuTLfersPf6B2avro6989NjGO8sGusw+y/FrzfX6iygladiNsa387zmA5DhxPNN
+	 kkC942ZBpsHpji0qpbWyyrMi1ZMzQQkqsy8RmF/QOd1motkgFxWT5LNBicwU/Hu5yTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6MuluAE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVylwzzM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A022606A31A;
-	Tue,  1 Dec 2026 12:56:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19359606A31A;
+	Tue,  1 Dec 2026 12:59:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6MuluAE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 869431F00897;
-	Tue,  1 Dec 2026 12:56:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVylwzzM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA7611F00897;
+	Tue,  1 Dec 2026 12:59:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796129812;
-	bh=kZMbBrccnLlFq91S5h0HQQAXUkXfARqbz9yPaJ9w0OE=;
+	s=k20260515; t=1796129943;
+	bh=M9FOHo9RytHuFFMfpXTYnEcaIzwrlrrs/VAfq/TPIA0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=S6MuluAEhCqa1dHGG/BsJ5P3/CNIRknPp+Qi71uTvzZcDV+EwJcUEGtR4r5QA+CKq
-	 2gzC7olIhfCnxqxkMXUNAG+HxwV5ACu1o3t9e3gRpJCaofHcDauab06EJgM1s/KqGm
-	 fqydYCZLK4WwJ1dax2FwKx9lSTsTTph46MUCLEnrr7WvDCAylj/cGLGXjgbcKywjQh
-	 wWk6NSU+rdL2FjtYsBdG1l3u6TlvvIK5aKpAPjHZuEpNQ9Sh8+UIiRQ6f2BCYlam1B
-	 1yCsb8CRgrFMlWtHeAXuwFFuHH82HCx/oYDZeHXrf022fX5CnX46TXYOZgegtVGXTP
-	 XrBfxoibub3nA==
-From: Christian Brauner <brauner@kernel.org>
-To: Oleg Nesterov <oleg@redhat.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Henry Martin <bsdhenrymartin@gmail.com>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261123091329.3658965-1-bsdhenrymartin@gmail.com>
-References: <20261123091329.3658965-1-bsdhenrymartin@gmail.com>
-Subject: Re: [PATCH] signal: initialize k_sigaction in sys_signal()
-Message-Id: <20261201-stadt-beehrt-tarnt-fa3990bfee74@brauner>
-Date: Tue, 01 Dec 2026 13:56:49 +0100
+	b=aVylwzzMzrzC1jfEqc8anXzaQcRPTEK5iitxxg9rpDn7jeFgYGTNVOGO/7VQHKOt9
+	 B1HObRrWGOkZlusdzwn3N87KccK7QdjN1NYhVZ+Y4IOxuh5GifxwrQRuCMuDYAgeL3
+	 PsG6anFnotG1ckJMo/XQPpJ3oS9Rf1jSXvhX5LWff4+MfDl/qRv23RW+fgSNqcTZV4
+	 lA3uxU2oGA49I3M1DJzHdaCdPsAUqVUtf/fk3Qhfeut1GUxDb/1LjscJVBG7Cjg/JF
+	 L79aYpRLd+RN/4kp5vuT66ox4FghavlibNGdtcTiVzDKThMZV5am5FVYWB6RhNMsTL
+	 I0HRDbhO44vMg==
+From: Mark Brown <broonie@kernel.org>
+To: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Cc: Thangaraj Samynathan <thangaraj.s@microchip.com>, 
+ linux-spi@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261129-kbug-l032-v1-1-1d8c3bde584e@gmail.com>
+References: <20261129-kbug-l032-v1-1-1d8c3bde584e@gmail.com>
+Subject: Re: [PATCH] spi: spi-pci1xxxx: Fix out-of-bounds spi_int[] access
+ in PIO ISR
+Message-Id: <179606569870.253439.7106441807684641221.b4-ty@b4>
+Date: Mon, 30 Nov 2026 19:08:18 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,37 +61,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-04696
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1146; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=fLtAd5M+qwTdnzWRm8dsYvnW2ngmJcswsfzFLMdpImQ=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5jky9Y7WCfd/yHtW+00HiF+W59JRq9Lpkbe4n+x1jP
+ 9S0MUu8o5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABMRjGH4H9k2wUGk7Wv4h3UF
+ i3qCK4718UXtnnelUzd41c/Zjx9frWJk2JHMo3gtxXJRp5PPI20exqTFi+8UpzvZn300mS09rvE
+ lAwA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Mon, 23 Nov 2026 17:13:29 +0800, Henry Martin wrote:
-> sys_signal() builds a struct k_sigaction on the stack and only sets
-> sa_handler, sa_flags and sa_mask.  sa_restorer (and, on sparc,
-> ka_restorer) keep whatever the previous syscall left at the same stack
-> slot, and do_sigaction() stores the whole struct into
-> sighand->action[sig - 1].
-> 
-> A 32-bit process can read sa_restorer back through compat
-> rt_sigaction(oact), which always copies it to userspace.  The leaked low
-> 32 bits are stale kernel stack content, in practice a kernel text return
-> address, so the two syscalls reveal the KASLR slide.
-> 
-> [...]
+On Sun, 29 Nov 2026 22:04:59 -0600, Anh Nguyen Hoang wrote:
+> spi: spi-pci1xxxx: Fix out-of-bounds spi_int[] access in PIO ISR
 
-Applied to the master branch of the vfs/vfs.git tree.
-Patches in the master branch should appear in linux-next soon.
+Applied to
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+Thanks!
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
+[1/1] spi: spi-pci1xxxx: Fix out-of-bounds spi_int[] access in PIO ISR
+      https://git.kernel.org/broonie/spi/c/90604af82e4c
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: master
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-[1/1] signal: initialize k_sigaction in sys_signal()
-      https://git.kernel.org/vfs/vfs/c/792614349ea5
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
