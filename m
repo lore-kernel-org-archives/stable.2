@@ -1,54 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036271;
-	b=G5wPC68C5G1SebWm9gaiDgaREoASTzEJsIS1OdBlPwytjmxGQzTOAccTTCzUwn3CCn9c
-	 QLAn2O0lpVsLLekUyWKm35TyY++ZFHfPKRyLbhBL1klR7dM+XyAskXMzL/1Jdupf0J2Zs
-	 DmP+4uWd/fK6WpEQmBhV6GQE/brlFv+P0wXQDXzfO6dRZKWLPfBXcZ18xxpocKsNw+jD+
-	 yI+7KI2IMea6wqB07C55AFKMTauVAiaUj13rmY/wwMN5pjprPcZE2cPcc5XnmnJgjEyAS
-	 hlGFG97l5Pv0Kq4XJh3U1tqsZGEUTHhuVPzGNNg1ODUm/pP4JMZKFNe38DgUnG9yKvw==
+	t=1796036278;
+	b=JN9UedDPG8B2pnTBw1nfuO/2XoeL3AoZMcJLZ6FXvt/grfig5SiGMim0qR0KOtXK3TOU
+	 iR6Ac+HK9lQk2ennet9A46bV9WhW+wKKXos4LATTPUST1fl8JgiTclneWGal2cSZmtxkt
+	 myjZgvmYBPZo059MLhceZeiTp5NWfIuDQM1hxGDAdrtl74J9eXdh6uTJrQ/zrrsP3mWaH
+	 jiVjw9fFh2VKt/Kvvyiax6WthYmK4glDKjoauNR+r7HRQWS4gyKMp+N1Y089Gfj1IQSiE
+	 2RukAnScHW9dKyxiiFXIPm4+tXrnHa0lodlnLFpNxXwXqukshpzfKh5mBQhqoC4VTLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036271;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036278;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=J+yDxdJggCRqdSDA+lFZwTfYP+2dG0pFMAl0czhfTOw=;
-	b=U+X1QN6JgY21k5Eju6VD/S3u4eAhQR8KogAyD8N3cJ7/QpbBHjU7m0JyDcurVlvoVj9q
-	 qgOdFLGBsEaEJhlnKUVlFiW7j+1ZN5BEPdyqpgSGHq2oF9EqRGzRkHDx9oLqJpexpcGlp
-	 aoWddi5d5wiBdytoD/Yw2fElEb8v+M4xDjFArZ9bi8fDP+xnP/L70PPhk6d5dRs1DQ0of
-	 37tXh+HpU4sMYrQT5vUNxqIOZvQCuiMXT/nLiIxhtfAyTVxVcRRKsI4+0009Mthg5wDeg
-	 ZIVFmlk7M9OqyWBK6fxGiS3OsoDm7CUc6Ub1JtKOa1DF7EmQaTqhK9PJi625DioMuvw==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fEbu/Cv3oVwaL1Ueh1ZaPQDQPSBWPaUKW/WSJv8IBCU=;
+	b=RZt2pKh04l9rAGLq1biQp/3s/1KDOoADpvSDYnd6RRnrfzOC1tYOMGe67EpuF6tPtG6q
+	 RTv7+45Rc0jqhzsORqb0sMy40JPuG7oKPshh/jcKsAC/DN9hC1jOh8oPPz3rC2EwiH3ME
+	 kgL/V7wDdXbPglow5kguWcmJukaSwuuqwJJZ3ciLanpLDrrXvLyIYVEHzpmijoX9lMKkC
+	 b+8F38t5VMOCqjMys/i+Kg4NOrnRUc8MW6YFs2mv2j5yclfw1NktlCZfy9R08K5g1A+Su
+	 0XwqVoig0cWXshxZtWVlHmWWsZYRHoE6/DfY7mLyr7q521UO/nI8Bf5VHCI/9V/FY/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E4A0606A327;
-	Mon, 30 Nov 2026 10:57:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E4A0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=J+yDxdJggC
-	RqdSDA+lFZwTfYP+2dG0pFMAl0czhfTOw=; b=DW3+ZaVOz33EwcJ1yZa+gND07q
-	8K4jeMV+GPYVdcevrXgfVjwb2xRFFGvxOuk+jVdpoNaFXIQ73mw9Vjzy87nZ+6yF
-	zxTprvbappJ2DdEtkq46pF8n8LgRMsFGd/qTAYj6JoRXyijh/lhX4UkhrlwUiSGZ
-	8ycfxB4SpkFj/TtCY=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkD2GwKgVg1rv9loAg--.4110S2;
-	Mon, 30 Nov 2026 18:57:36 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=dODER+u5;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9C3606A31C;
+	Mon, 30 Nov 2026 10:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD9C3606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=dODER+u5
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=fEbu/Cv3oVwaL1Ueh1ZaPQDQPSBWPaUKW/WSJv8IBCU=; b=dODER+u5UbgfkrFvpsMWkVwadZ
+	k/8oblnmmG+oRi0TwkCbEdhtsQ6zQFB/Uuv/0SmO8ne+XFDGNq73Qnl61RzB5y05PzDchxwVqVTQj
+	6MgpH4mykoCs9wQFipkwx3BAGq+AreeWQvPnsQW8ruUnBbXu2kuFBP8clMcG8JbDqV33Jz07ADhYx
+	q8QFg4xd/9HLWL/uXikzeYaSM6gt05PLDOXQvLTfbyPaVJrkNQ09hcYQaqOqqv2SD9XMNGw0rKglm
+	QHKoMKy3o4ikylOt8vRE86TfWKCbljeNyWNA+V2XicUoQSY7dKL37581fSVjsoN1p3mj4LOdrqo17
+	nxiZ8ejROq5+HpE0wzpywjA02UfyTH7Z9vsGWmsmnIgTJ5nKlInTbeisLGJIlVnPIn4X6GENCiF6n
+	FCFLQcXBxXEza0PHxlY3CaDpJNwhN/ijZV25yyJWW7jOpS60c3ERKSdzY1WeU33t8GqYzziNvAHKt
+	nBfW8Haqor0Q98GapEOhlkrT;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xXz4i-000000026Ja-26qZ;
+	Mon, 30 Nov 2026 10:57:38 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
 	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH v2] USB: serial: kobil_sct: fix URB submitted while active
-Date: Mon, 30 Nov 2026 18:57:35 +0800
-Message-Id: <20261130105735.26286-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	linux-rdma@vger.kernel.org
+Subject: [PATCH v4 10/19] smb: smbdirect: don't expose DMA addresses as iova of our MRs
+Date: Mon, 30 Nov 2026 11:55:57 +0100
+Message-ID: <52ca16e1073f17d5f40451d00c115b7fa66893df.1796036054.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796036054.git.metze@samba.org>
+References: <cover.1796036054.git.metze@samba.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,157 +75,99 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkD2GwKgVg1rv9loAg--.4110S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxZF15CFWUCrW3WF17AF4DXFb_yoW7Jr1rpa
-	yY93y5tFWDXr4293ZxJr40vF1Yyw4kAF9rGFy8K3ySyr1aq34rKayIkwn0vFyFg3srJ34a
-	vFZ0vrWUGa1UC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8kb1UUUUUU==
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9qg6wACsN
 
-kobil_write() splits a command block into interrupt-out URBs of at most
-the endpoint packet size and submits the same port interrupt-out URB in
-a loop, sleeping 24 ms between submissions. The completion handler is
-empty, so nothing guarantees that the previous transfer has finished
-before the URB is reused.
+ib_map_mr_sg() uses the DMA address of the first page as iova of the
+MR and smbdirect sends that iova to the peer as offset of the buffer
+descriptor, so the peer learns our DMA addresses, without an IOMMU
+these are the physical addresses of the buffers.
 
-A device may delay or NAK a packet, in which case the URB stays active
-and the next usb_submit_urb() call triggers a "URB submitted while
-active" warning, after which the packet is silently dropped. The driver
-also rewrites the transfer buffer and length of an URB that may still be
-in flight.
+The peer just uses the offset as base address of its RDMA READs and
+WRITEs, so the value is up to us, the hardware only needs the offset
+within the first page in the low bits of the iova. So keep these bits,
+leave the rest of the low 24 bits zero (more for a page size above
+16 MiB), so that the addresses the peer uses show the position within
+the MR in traces, and put random bits above them up to bit 55, which
+also makes it harder to reuse an old offset with a token whose key
+wrapped around.
 
-Wait for the URB to complete before submitting the next chunk, stop
-sending the block when the transfer fails or times out, and do not
-restart the interrupt-in URB unless the block has been sent. Bail out
-if the port was disconnected while waiting, since the private data may
-already have been freed.
+The top byte is always 0, so iova + length stays far below 2^64 even
+for a length of U32_MAX. This also avoids a problem with irdma: with
+an IOMMU that allocates IOVAs top-down, the first 64-bit IOVA range of
+a device ends exactly at 2^64. If that is the buffer of an MR,
+iova + length is 0 and irdma rejects the RDMA READ of the peer with
+IRDMA_AE_AMP_TO_WRAP (ae_id 0x10a), even if the last byte of the MR is
+at 2^64 - 1, so the connection is torn down.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: c7398583340a ("CIFS: SMBD: Implement RDMA memory registration")
 Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>
+Cc: Jacob Moroni <jmoroni@google.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-rdma@vger.kernel.org
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
-v2:
-- Check urb->status and stop sending the block when the transfer fails
-  or the URB is killed (for example at close).
-- Only restart the interrupt-in URB once the block has been sent.
-- Bail out if the port was disconnected while waiting.
+ fs/smb/smbdirect/mr.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-Note that kobil_write() already sleeps between chunks (msleep), so the
-completion wait does not introduce a new requirement on the calling
-context.
----
- drivers/usb/serial/kobil_sct.c | 44 +++++++++++++++++++++++++++++++---
- 1 file changed, 41 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sct.c
-index 4a622cf8e6ae..59fa951e34b8 100644
---- a/drivers/usb/serial/kobil_sct.c
-+++ b/drivers/usb/serial/kobil_sct.c
-@@ -105,6 +105,7 @@ struct kobil_private {
- 	int filled;  /* index of the last char in buf */
- 	int cur_pos; /* index of the next char to send in buf */
- 	__u16 device_type;
-+	struct completion write_done;
- };
+diff --git a/fs/smb/smbdirect/mr.c b/fs/smb/smbdirect/mr.c
+index 6c37206474bb..dd64ec50bec1 100644
+--- a/fs/smb/smbdirect/mr.c
++++ b/fs/smb/smbdirect/mr.c
+@@ -5,6 +5,7 @@
+  */
  
- static int kobil_ctrl_send(struct usb_serial_port *port, u8 req, u16 val)
-@@ -135,6 +136,7 @@ static int kobil_port_probe(struct usb_serial_port *port)
- 	priv->filled = 0;
- 	priv->cur_pos = 0;
- 	priv->device_type = le16_to_cpu(serial->dev->descriptor.idProduct);
-+	init_completion(&priv->write_done);
+ #include "internal.h"
++#include <linux/random.h>
  
- 	switch (priv->device_type) {
- 	case KOBIL_ADAPTER_B_PRODUCT_ID:
-@@ -264,6 +266,10 @@ static void kobil_read_int_callback(struct urb *urb)
+ /*
+  * Allocate MRs used for RDMA read/write
+@@ -314,6 +315,8 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
+ 	struct smbdirect_mr_io *mr;
+ 	int ret, num_pages, num_mapped;
+ 	struct ib_reg_wr *reg_wr;
++	u64 random_bits, page_offset;
++	unsigned int shift;
+ 	unsigned long flags;
  
- static void kobil_write_int_callback(struct urb *urb)
- {
-+	struct usb_serial_port *port = urb->context;
-+	struct kobil_private *priv = usb_get_serial_port_data(port);
+ 	num_pages = iov_iter_npages(iter, sp->max_frmr_depth + 1);
+@@ -393,6 +396,32 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
+ 		goto map_mr_error;
+ 	}
+ 
++	/*
++	 * ib_map_mr_sg() uses the DMA address of the first page as
++	 * iova, which goes to the peer as offset of the buffer
++	 * descriptor. Don't expose DMA addresses (without an IOMMU
++	 * physical addresses) to the peer, the hardware only needs
++	 * the offset within the first page in the low bits, all
++	 * other bits are up to us.
++	 *
++	 * The low 24 bits (or more for a page size above 16 MiB) are
++	 * only that page offset, so in traces they show the position
++	 * within the MR plus that offset (an SMB3 READ/WRITE is at
++	 * most 16 MiB). The bits above up to bit 55 are random, which
++	 * makes it harder to reuse an old offset with a token whose
++	 * key wrapped around.
++	 *
++	 * The top byte is always 0, so iova + length stays far below
++	 * 2^64 even for a length of U32_MAX. irdma rejects the access
++	 * to an MR ending exactly at 2^64 with IRDMA_AE_AMP_TO_WRAP,
++	 * which happened with an IOMMU that allocates the first
++	 * 64-bit IOVA range at the very top.
++	 */
++	shift = max_t(unsigned int, 24, ilog2(mr->mr->page_size));
++	random_bits = ((u64)get_random_u32() << shift) & GENMASK_ULL(55, 24);
++	page_offset = mr->mr->iova & (mr->mr->page_size - 1);
++	mr->mr->iova = random_bits | page_offset;
 +
-+	complete(&priv->write_done);
- }
- 
- 
-@@ -301,6 +307,7 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
- 		}
- 
- 		todo = priv->filled - priv->cur_pos;
-+		result = 0;
- 
- 		while (todo > 0) {
- 			/* max 8 byte in one urb (endpoint size) */
-@@ -311,9 +318,39 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
- 			port->interrupt_out_urb->transfer_buffer_length = length;
- 
- 			priv->cur_pos = priv->cur_pos + length;
-+			reinit_completion(&priv->write_done);
- 			result = usb_submit_urb(port->interrupt_out_urb,
- 					GFP_ATOMIC);
--			dev_dbg(&port->dev, "%s - Send write URB returns: %i\n", __func__, result);
-+			if (result) {
-+				dev_err(&port->dev,
-+					"%s - failed to send write URB: %d\n",
-+					__func__, result);
-+				break;
-+			}
-+
-+			/* Do not reuse the URB before the transfer has completed. */
-+			if (!wait_for_completion_timeout(&priv->write_done,
-+					msecs_to_jiffies(KOBIL_TIMEOUT))) {
-+				usb_kill_urb(port->interrupt_out_urb);
-+				result = -ETIMEDOUT;
-+				break;
-+			}
-+
-+			/*
-+			 * The port may have been disconnected while waiting, in
-+			 * which case the private data may already have been freed.
-+			 */
-+			if (port->serial->disconnected)
-+				return count;
-+
-+			result = port->interrupt_out_urb->status;
-+			if (result) {
-+				dev_dbg(&port->dev,
-+					"%s - write URB status: %d\n",
-+					__func__, result);
-+				break;
-+			}
-+
- 			todo = priv->filled - priv->cur_pos;
- 
- 			if (todo > 0)
-@@ -324,8 +361,9 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
- 		priv->cur_pos = 0;
- 
- 		/* start reading (except TWIN and KAAN SIM) */
--		if (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
--				priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID) {
-+		if (result != -ENOENT &&
-+		    (priv->device_type == KOBIL_ADAPTER_B_PRODUCT_ID ||
-+		     priv->device_type == KOBIL_ADAPTER_K_PRODUCT_ID)) {
- 			result = usb_submit_urb(port->interrupt_in_urb,
- 					GFP_ATOMIC);
- 			dev_dbg(&port->dev, "%s - Send read URB returns: %i\n", __func__, result);
+ 	ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
+ 	if (mr->mr->rkey == mr->base_tag)
+ 		ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
 -- 
-2.34.1
+2.43.0
 
