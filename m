@@ -1,54 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796006191;
-	b=WLNOIXNFFd4w4+7ltpO1XM54ngz7/gcysVEht4IKVk1L4OUAPA5WC8wz1LRjptT/kqE7
-	 GCU/WS6SSSk41VHvr89GPRcn/C1f8WHtc0PbvUwtKCV8LpxMMcpH9bKYQmvDxD0eSGGY7
-	 rTm8gltITj9fWesgyU7zedIWmCeBq9y22UbXMaEgv+yA0zuj1Gq38GDSpc9fGKnChkGa/
-	 ve8QYe2gjnhf61K5QU+gTLRqhNm9jOb/eaWXHv+Rpcvqs6QUfO4u4okcYwBURZ54VNrsu
-	 yXNpBXrNSGaBrR7sNJCdCAXyKIxcj05VwgsGVYCHEnPGAYUN690EI7zeGGdiDzbb8jg==
+	t=1796006393;
+	b=mhftFf96ze2BVgWP9zTubPSu4z5A/ixOGpo/N/ShoPQEB3vQrm56DFJLZWkJpb41IUyG
+	 ebhfhEShhFGs50A3faEpTaX32jDexM4G4+BeQNE+l6ezZfADXha5MbEPhgdONPnFSdU1g
+	 nIQHB+RwTAWu2x4EJtdlK/ARYDqF7ETiwUU8Wbwg8ETFP9QYLp6ZWJXrIZA3m0vjporLV
+	 nzrPE6kDCACr5DryGlCOL34pj/d1tkzuR7tHCLn81fz/ZFThWoZjx5pNAORXpf/1Ex/5M
+	 cHfmFxicwTNXaVit709Y+C3aSP19WWOC1mUaLxyPhz5Azyf4KFZn9OJItIp9o/ea7Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796006191;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=trmYllSfPsOaI/+eP+TdeXnyZC04TES6U6jAdtpMLDM=;
-	b=xDdiTM0P7IVSc6M37iIJiykfXi890Z3OvCoG9/t5LVHm8kPv2WzsFey9rDXkHtkymBME
-	 7VQJq9YWCU0oMHDIRhPckUVXLF3drPbr9NaNbGSanbAZUdwPVEDUIFAAmnR2zc6iujHt/
-	 n4VMS3T+ijdZ3OAZAV2tYcFKgZ+gkm1kzRVywn7sfpIeKxG/VdT02jic9PghuWDNOLaMO
-	 3iX1HpJzhkJPDA5JaHFh1camQh7CCImUmKp4qcfqDAm9Z48oprBfw+K2uITuvxV7waLNR
-	 p6yz2WEDXuQ3VxVSt4ZtDdpRMH9puVCi3wtHylViyUHFzyhJKtdfZc0jtPyADrac69Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796006393;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FNPcls7hx3APRre2iO7yGHX5VKNaVG/i/796bnfhJYU=;
+	b=w3NqPYHEsu01hyk8zyJdWRxoWGo7c01ZTJwgZgivt/KkdCDclLEGLJ4fNe+KbSyZaDeW
+	 B4yvaeRG1BrXEpW8AsmIAkvE3JFS12TeUJLHpj1Hr80JYmdiAyOqdFddWzoa1BDhgtRUX
+	 gXvaUKqUi87QPIg62+3ZIe6t010tA1abQxlThzYdM1qsAgtfzn5lFgaQ1pJiFLDUdXEv7
+	 BiCDPK/C3Z/rH1ZpfD/bGVS2aeaQRnghQa2qjDdWjrbxFJc8ii10s0uM8m39qclmUV26j
+	 6uiZZeB0fj5S5AmkwK9ghzEodO0BDUJxZivflCvj2dXbemT4Jox+BSWGZwUoO5eVa6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KCMY6YVH;
+	arc=none smtp.remote-ip=209.85.161.50
+Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC4D606A327
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 02:36:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FC4D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-86287b38a31so9541753a34.3
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 18:36:31 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61A11606A31D
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 02:39:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61A11606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KCMY6YVH
+Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-703be215729so4329316eaf.1
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 18:39:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796006391; x=1796611191; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FNPcls7hx3APRre2iO7yGHX5VKNaVG/i/796bnfhJYU=;
+        b=KCMY6YVHhPhsy1WmWKIjummERpmp7/cDAajLLZ/btQXCPgO7XC1m5a+VD0eF5QGB91
+         cF07EL36fyC3b2h31BjwHYuDJyc/FxY+ynumSYOHU1n27UCrCEbfC/mCM6Z2QfG/eUZW
+         mcgOyNoEB+qBh9hst+PpvAw9ajAsZzpRNbZSgqgHlQguomK0vz5F/A1OAVro09Ipi1i3
+         Yj9vdLb29GphX9a7pU/EcQ52C3ZRYVT5aBEyxSsW4MXiQ+uReP9ZLQlkjd1KU/oopc7h
+         Tcsfk00cXgZu6Rh5kMXW+NYSd26avSrvAAPpAR9WlrO+7kn+IWUJhe40Bn+lXRmFt6xg
+         sJGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796006190; x=1796610990;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=trmYllSfPsOaI/+eP+TdeXnyZC04TES6U6jAdtpMLDM=;
-        b=C3zrBzAh9songzuJawJGCJhuJTPC+lKqOx4l+zmu0ndaiWkT7ZGPjFEVfsCxeQrrx/
-         qjBtNiJUfYd5qRVoO01btNEw8vSdH530b+qtJKRQysNTNRYyLhP7TINSIvKnCMS3+VQm
-         nrziC0r4HKPBt2q0ct99nCN9Y69wyARZsixEDbKG5DnFRL0jL095f4XAbDr1q6vQuauc
-         IIDroIOZaeIVKpvrvoFE5tPQXX+e6OH1OwKNDLpoKTgVEB6onHq2gWV41wJdPSIIKYpi
-         GwL8dF1C6klANgmcoQ7B5Sk4hjDEtuexoeNtkuO/vcn5dlPjgcGdmcxu+6byQh60WgQO
-         HrgA==
-X-Forwarded-Encrypted: i=1; AL+hErG8VM61bqgG+uWV4AWi9trmYTEgZlh8GaR2XhdoyOAMvJ+/ufgsZF8jngG2wQVGBH1LtEaw8nk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8HTnjSiEKWEfL+/zQ/mwdMSxcfLfmrSAj+v9RqElX4520miX9h
-	YUCUuFCUwP8lXs1JLNAJDHJzH8+iB+ogpxHFOvmIcJ+dGLHCK7sNEVzBbzNrZ47a3a5DvsesRSp
-	wkRJEsrtbOgW/vdg7SxdwqHX8eFvzDpyH7s4HAsbSqqxX0yhNw+p7O4b3bTk=
+        d=1e100.net; s=20260707; t=1796006391; x=1796611191;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FNPcls7hx3APRre2iO7yGHX5VKNaVG/i/796bnfhJYU=;
+        b=f6cIlhMQpiVGi5Qn1eqXtYJ71wWptSR3qNbWuJLarRmFtxu0f+fbCU+QTcZTSCSViq
+         cfHlSQ9SY4I+TNfp/Qm1y+QnZhSQHcCd2uGMe9Uatjc93N8TqDZyMSBPIKUGqVvW1m9s
+         JCXBvp3xp6aTCMPEX9bcn1FMbm61fPIzUl+ZcBOEieiL/oi+ox+d7CDYrR11BA8fxlB5
+         kLSDiS/vSINIVSm3kYgw4VZVWgXHx6d/YfNMCJRvx+mn90putbBG76pAl3ZCH8RvMcMa
+         yKDtCrpjyvPbHfQ3h5k/qPlpwu8km+wjVc9voGMoMFbZtxEOJCAvtSB3LS+/JFyQu9q/
+         IgVw==
+X-Forwarded-Encrypted: i=1; AL+hErHhdG10If4pLVhFUh6sSobA/fWo/IQYkPbocNyR/NSIqun8WkTs5RwPlS3a6zer4uofobvK+IU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/jpLYAk3MpuHanZDmv+dXb0hL4Z1NE2pXLoGWWjSad8cDcVD1p
+	yCip8ZLgFNnVf+RSPWuIj0nHBc24D4TfZ370Qgsq6zMvA5mq/upeETNf
+X-Gm-Gg: AZFdTZcjGPv24cBJ/LT+WXR9D0FM/awaAm3YukRAXsqyqBYLi0yvEvZQgn9aIEM9blS
+	v1xYKme7EIaQSHD6o0iqHW/f9+8PIzDUHPsLNWWeYrL9DIpA9dUEgH/f59EXTnxm7IhwYHMC7Oy
+	0lfmtcPWvAmMRI+11Jkq7aCXx8xHl0eFtZh6mrUacGc1rAg1AzaRRWbp3G6ZA83g9s/6cqawFBz
+	NubA1q7xPdRMJ5QvjtNHT9E3GumZUHxFmuHmYLI+SnC26ASzRzsicxidNGJdQRCGlYJFd2sdxm7
+	8X4qfFZFRxSpGrbLd+eo4Z/F08IbSaIN6uXeV9G8i1lZWABMdUEBqwJ+p0fc9L8dQqlZ50SVTKu
+	23qc81Jl0noqIio+7N//XZlsEWBsHCXzg1ucVHAp9RdUyivc8dGy+DBlUv6zwn0zmUx3fgVHwXH
+	6S3ygoZrp7vyN3a2ZLibq2Jf7Kpe6HZZWkOTR1n5WJbDvGbIUrqtPtWHWc3KzAi7HCjFYGJN4N9
+	knycB+7gmdel8iV32o5t0nLJettDBTcoA0vzNjoQ6HI1WWv3ZWejmh7ZWA7Jl9a+/4dv2y3bRSm
+	VuPTa8ccqlTQgjJCynPGC2q/8oICJ42vu6OhdytmKl6OknsNTcqYMBzLOFURDZJH0MAJPvPsBMC
+	kJ0MoDbFzzJ80hvEOy9rYovAP1RH3frAeOp1/wz3A4cbFEGIspsOExBE5fw==
+X-Received: by 2002:a05:6820:c5cb:20b0:716:d3ac:695b with SMTP id 006d021491bc7-71b3920f5a6mr17738739eaf.13.1796006391046;
+        Sun, 29 Nov 2026 18:39:51 -0800 (PST)
+Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86322db2d1asm21254554a34.4.2026.11.29.18.39.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 18:39:50 -0800 (PST)
+From: Ming Lei <tom.leiming@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	linux-block@vger.kernel.org
+Cc: Ming Lei <tom.leiming@gmail.com>,
+	Caleb Sander Mateos <csander@purestorage.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/5] ublk: fail READ/WRITE if the result from the server is invalid
+Date: Sun, 29 Nov 2026 20:39:26 -0600
+Message-ID: <20261130023937.606428-2-tom.leiming@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130023937.606428-1-tom.leiming@gmail.com>
+References: <20261130023937.606428-1-tom.leiming@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,108 +102,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:e8c:b0:4f3:e98f:fa27 with SMTP id
- 5614622812f47-57a09c1107cmr35050189b6e.16.1796006190520; Sun, 29 Nov 2026
- 18:36:30 -0800 (PST)
-Date: Sun, 29 Nov 2026 18:36:30 -0800
-In-Reply-To: <69e2ca14.a00a0220.1bd0ca.0031.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0ce12e.8ccee5ca.1045fd.02b2.GAE@google.com>
-Subject: Re: [syzbot] [block?] general protection fault in lo_rw_aio
-From: syzbot <syzbot+cd8a9a308e879a4e2c28@syzkaller.appspotmail.com>
-To: akpm@linux-foundation.org, axboe@kernel.dk, bigeasy@linutronix.de, 
-	brauner@kernel.org, bvanassche@acm.org, clrkwllms@kernel.org, 
-	cui.tao@linux.dev, eadavis@qq.com, hch@lst.de, hdanton@sina.com, 
-	jfs-discussion@lists.sourceforge.net, linux-block@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, penguin-kernel@i-love.sakura.ne.jp, 
-	rostedt@goodmis.org, shaggy@kernel.org, stable@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com, tom.leiming@gmail.com, 
-	viro@zeniv.linux.org.uk, zenghongling@kylinos.cn
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-syzbot has found a reproducer for the following issue on:
+__ublk_complete_rq() passes io->res from the server straight to
+blk_update_request(). If it isn't a multiple of the logical block size,
+the data moves by io->res bytes but the start sector by io->res >> 9,
+so the requeued rest is read or written at the wrong place.
 
-HEAD commit:    4f069ab1ec24 Merge tag 'scsi-fixes' of git://git.kernel.or..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=106e707e580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=fc1834b4a2e3ba54
-dashboard link: https://syzkaller.appspot.com/bug?extid=cd8a9a308e879a4e2c28
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=11ac28e9580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16da0611580000
+Fail a READ or WRITE with -EIO if io->res isn't a multiple of the
+logical block size or is larger than the request, as is already done
+for a READ that returns 0. Fail a WRITE that returns 0 too, so that it
+can't be requeued forever once a short WRITE is completed by io->res
+again.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/66ff8e791620/disk-4f069ab1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/35a2aede79e4/vmlinux-4f069ab1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/408f236d215b/bzImage-4f069ab1.xz
-mounted in repro: https://storage.googleapis.com/syzbot-assets/f49a65f385d3/mount_0.gz
-  fsck result: OK (log: https://syzkaller.appspot.com/x/fsck.log?x=17ae707e580000)
+The byte count of a READ's data that is copied only in part from the
+server's buffer has the same problem. Fail the READ if that count isn't
+a multiple of the logical block size.
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+cd8a9a308e879a4e2c28@syzkaller.appspotmail.com
+Fixes: 71f28f3136af ("ublk_drv: add io_uring based userspace block driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+---
+ drivers/block/ublk_drv.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000014: 0000 [#1] SMP KASAN PTI
-KASAN: null-ptr-deref in range [0x00000000000000a0-0x00000000000000a7]
-CPU: 0 UID: 0 PID: 1169 Comm: kworker/u8:10 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/06/2026
-Workqueue: loop0 loop_workfn
-RIP: 0010:file_inode include/linux/fs.h:1351 [inline]
-RIP: 0010:kiocb_start_write include/linux/fs.h:2797 [inline]
-RIP: 0010:lo_rw_aio+0xc26/0x1100 drivers/block/loop.c:398
-Code: e8 6f 4c ff fb 85 db 0f 84 d8 00 00 00 48 8b 44 24 68 48 8d 98 a0 00 00 00 48 89 d8 48 c1 e8 03 48 b9 00 00 00 00 00 fc ff df <80> 3c 08 00 74 12 48 89 df e8 4c 47 73 fc 48 b9 00 00 00 00 00 fc
-RSP: 0018:ffffc90006a0f620 EFLAGS: 00010206
-RAX: 0000000000000014 RBX: 00000000000000a0 RCX: dffffc0000000000
-RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
-RBP: ffffc90006a0f790 R08: 0000000000000000 R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed1004ffcb95 R12: 0000000000000000
-R13: 0000000000001000 R14: 0000000000000000 R15: ffff888027fe5cb0
-FS:  0000000000000000(0000) GS:ffff8881246fa000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00005555593cba28 CR3: 000000003d258000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- do_req_filebacked drivers/block/loop.c:430 [inline]
- loop_handle_cmd drivers/block/loop.c:1847 [inline]
- loop_process_work+0x638/0x11d0 drivers/block/loop.c:1882
- process_one_work kernel/workqueue.c:3497 [inline]
- process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3580
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3661
- kthread+0x38b/0x470 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:file_inode include/linux/fs.h:1351 [inline]
-RIP: 0010:kiocb_start_write include/linux/fs.h:2797 [inline]
-RIP: 0010:lo_rw_aio+0xc26/0x1100 drivers/block/loop.c:398
-Code: e8 6f 4c ff fb 85 db 0f 84 d8 00 00 00 48 8b 44 24 68 48 8d 98 a0 00 00 00 48 89 d8 48 c1 e8 03 48 b9 00 00 00 00 00 fc ff df <80> 3c 08 00 74 12 48 89 df e8 4c 47 73 fc 48 b9 00 00 00 00 00 fc
-RSP: 0018:ffffc90006a0f620 EFLAGS: 00010206
-RAX: 0000000000000014 RBX: 00000000000000a0 RCX: dffffc0000000000
-RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
-RBP: ffffc90006a0f790 R08: 0000000000000000 R09: 0000000000000000
-R10: dffffc0000000000 R11: ffffed1004ffcb95 R12: 0000000000000000
-R13: 0000000000001000 R14: 0000000000000000 R15: ffff888027fe5cb0
-FS:  0000000000000000(0000) GS:ffff8881246fa000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fd50ca72708 CR3: 0000000039050000 CR4: 00000000003526f0
-----------------
-Code disassembly (best guess):
-   0:	e8 6f 4c ff fb       	call   0xfbff4c74
-   5:	85 db                	test   %ebx,%ebx
-   7:	0f 84 d8 00 00 00    	je     0xe5
-   d:	48 8b 44 24 68       	mov    0x68(%rsp),%rax
-  12:	48 8d 98 a0 00 00 00 	lea    0xa0(%rax),%rbx
-  19:	48 89 d8             	mov    %rbx,%rax
-  1c:	48 c1 e8 03          	shr    $0x3,%rax
-  20:	48 b9 00 00 00 00 00 	movabs $0xdffffc0000000000,%rcx
-  27:	fc ff df
-* 2a:	80 3c 08 00          	cmpb   $0x0,(%rax,%rcx,1) <-- trapping instruction
-  2e:	74 12                	je     0x42
-  30:	48 89 df             	mov    %rbx,%rdi
-  33:	e8 4c 47 73 fc       	call   0xfc734784
-  38:	48                   	rex.W
-  39:	b9 00 00 00 00       	mov    $0x0,%ecx
-  3e:	00 fc                	add    %bh,%ah
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 0699f22714fd..db1b049b7ac0 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -1577,8 +1577,16 @@ static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
+ 	blk_status_t res = BLK_STS_OK;
+ 	bool requeue;
+ 
+-	/* failed read IO if nothing is read */
+-	if (!io->res && req_op(req) == REQ_OP_READ)
++	/*
++	 * The result of READ and WRITE is the number of bytes done. A short
++	 * one has to be whole logical blocks, so that a requeued rest starts
++	 * at the right sector. Fail anything else: more than the request, not
++	 * aligned, or nothing done.
++	 */
++	if ((req_op(req) == REQ_OP_READ || req_op(req) == REQ_OP_WRITE) &&
++	    io->res >= 0 && unlikely(io->res != blk_rq_bytes(req)) &&
++	    (!io->res || (unsigned int)io->res > blk_rq_bytes(req) ||
++	     !IS_ALIGNED(io->res, queue_logical_block_size(req->q))))
+ 		io->res = -EIO;
+ 
+ 	if (io->res < 0) {
+@@ -1600,7 +1608,9 @@ static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
+ 	 * Re-read simply for this unlikely case.
+ 	 */
+ 	if (unlikely(unmapped_bytes < io->res)) {
+-		if (unlikely(!unmapped_bytes)) {
++		if (unlikely(!unmapped_bytes ||
++			     !IS_ALIGNED(unmapped_bytes,
++					 queue_logical_block_size(req->q)))) {
+ 			res = BLK_STS_IOERR;
+ 			goto exit;
+ 		}
+-- 
+2.56.1
+
