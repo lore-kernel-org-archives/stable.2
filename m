@@ -1,75 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796020269;
-	b=0w9op+kCuy9iPQ8WUDnR5t9pd+OvsPZBH8lnKnfIVS4e1WfMLrlFKjzQIlQGm0o7X77Z
-	 A4hMkr+XDGJtZ/8GEmLLex0RadpXg9jv2iGq/eco6iJQgC1AOEAXMvBJ+1udOp1/C5osN
-	 hqKHo0lMe/BV0PJjKmYcQbk3soMJbFLnShQ246MmWNlLtqOuEa8bLn8MMy3H8i6eY7HJd
-	 kJmvwVdaQqLL1rmI+VfCQCIoeRCbQ/1b3M075nWAByXZDKPwmWaM87B4fobE5xDhjx+4h
-	 Pnbc0OgDS4i7A/luv5doh6qDUOxdJ/bzw44MCipTDg9ZRGi/MkqE4d41ZtOoaUiZ9gQ==
+	t=1796020975;
+	b=XBFifotpke85iumGE1BxhcGAyBwg6/1h0/uLhqC2P/0S5GbRJX0aKmFBeJ5ppaACSCfy
+	 O9mdMfrIhRm0QfjKCi/CCKUTHeGe03IRI4in8j/oJiIIFWjiP8yc6JYKQHd47Kw9n30tW
+	 grZm0PUDPg5squRBIOd+RWdYXvBzlSyLRvfaLNaSzczIbLlZNsFCtBTDDc9y73V/YmXcU
+	 eBncvnbwjfiI3xeZVMsdt0uA2ESnkZBpPCUJ0qYrfw8z8FwOJhrHgC+vPV8sw84mGkuM7
+	 Aq/NXMI1YyTJ1cDUo004uugqky0X5dCLEqQ+OoOaDOz8A7Sh1QIVfMeGvrKzkfPVQ3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796020269;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=guBnP2ZnkvBY0ZEutsX9AHATH2imQR21XRV70iY3n2I=;
-	b=DWbJGMjMJLAUTPvA1/PvWC0L2awwouMkHk+j1VfbTrt0SKDFEkLVZTRsiCtBR1ST/ore
-	 bHszo7y5I4WBVWHvFVbjkzzZSA7+ib6EP7T7gC5vN3pjfhB1qD6RuDR2lnCOegabwpn+R
-	 GT+SB7VmcFIswxWfAP1Tbdx+N1ya0tQc5GF2Ku2dS5gXGrY/4nftl4zmkv4TIAzaAABIF
-	 74umqg5YGKLblvfaFeG9rNC/nNp7BgoKKXD0lmrqmgg0fohYT2ZCKxnNjDEXPAMPtLwUM
-	 9lf7ERTH2LC4yRzK7eywk/hCQ7R0hJ8swbStb49pe5Nze4P9x2QFObwElVBDxGEecpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796020975;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=spIrOdSFFSJ2xiFi/jgWwahho3ogceOIFVCC+XpnZic=;
+	b=TX3OaDd5X33PbzmEbVKy8RIhDRFZkIfppLa0IdTpB3edZWPKIo38wcG/54X1epO2wYtm
+	 HrZKAjb2sawpZrezZtmarVOwSN3fg2K4+PUyBVMvoS2H865I872iK4pDZRati/aCqAg5z
+	 x38+XNe67g2U85rlnbv2u8AxbPmBMULqjuwEX2Vm51+8j5U8CH5kq6BCRSfxggHbNa1kI
+	 yjbmHTI8yVtoHDPboruP59k88fcyJUVBldmby7D2XUbTO3YUv0dXJ2JIH/Xp9hsOb1/4b
+	 oD4Rq55q6wcSpvyKaJL2PU0rWB/iR9EglWqcPgf9C9Iych6RQNfMiuF6MMqkbvJ5//w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--atifashhar.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aakv+2+k;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WRU4PxOS;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A24606A332
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 06:31:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53A24606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--atifashhar.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B56F606A33E;
+	Mon, 30 Nov 2026 06:42:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B56F606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aakv+2+k
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f05c68629cso71345195ad.1
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 22:31:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WRU4PxOS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796020269; x=1796625069; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=guBnP2ZnkvBY0ZEutsX9AHATH2imQR21XRV70iY3n2I=;
-        b=aakv+2+kHLr+HWdqHZZ6Z+e/okI8BOPlMdBjWky62vIlf5nGYsTe820GJBdH/qZO/C
-         qzmg76H7wTFcY9SWF91NJ/VNwpAB2tHYCI4V95pZXL6sBYHQHHn+okLZ8P0eSM6i11ph
-         vnu/JT0+HconweNwlv3+bPsU0BMxqinjrw9hH4i3Lj2fBnV9ZOxcsbgxwZQ59FgOA9tn
-         NOzHB0EvYcEuA9EiV1VxB6EgE8YKytuKaSseBm1HqF7skBOIciMVLvAnkY25wniUErfi
-         2hWOtUaqWaSBTIaJGe0N0X4B4ihBWop0vxvslDCxLImn/UJtR98z34JZLoEZK+tuAXxR
-         mkKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796020269; x=1796625069;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=guBnP2ZnkvBY0ZEutsX9AHATH2imQR21XRV70iY3n2I=;
-        b=HRLt7ANDkD0I/8IxJNvP/N8QcIhb5l24iQJoueIUQYHCPwR7w+h8Z6GGC1qcFe9hbv
-         Lno1VT403bRPDzVOmbKjcksDRB9KwJ1P3aa5lNs1lnT4wgiAsMhewvCLla1Ox+Ta93iI
-         x1UQ2IGGd+REkK0EFNSGwa66P5R0gde0UFtNe1kXXxXdPQPLsXwBRg/2G6756zDb/Jad
-         hkLg8tkLqCOdLABni9bhKkeKSRObKFfUvYKiHcytUUtJIrNnPMLBV7u3am8vYSltLVyr
-         +od7hIisqiXALz9ey392wwnpINVk3t5NA4pHRXv9RaJfln9UjeekJXEUvfQWFeGU5bOp
-         mdIg==
-X-Forwarded-Encrypted: i=1; AL+hErH+xrmluyUbjSln31ErjhWxapZ/N/rnLBPJTxi4Lp3dXK20Qms5HFfkxIG4715SsUaN5TZVeYw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z915cIwzPnWDv6iXPLU3uczTPXwhMHA6/uJ8Jx0adMs+Objm40t
-	lN60MjWD07x+4Xk72DESWnAe0BbLRWSDI204NEkEqm5n+Fp/ij6R98+Fmcv2ebYUIpDYUpb7+Eo
-	b+a3FMGHxtCBdp3oHqhXitw==
-X-Received: from plog24.prod.google.com ([2002:a17:902:8698:b0:2f0:2741:753a])
- (user=atifashhar job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:d542:b0:2e9:6790:212c with SMTP id d9443c01a7336-2f03f190776mr338342515ad.30.1796020268333;
- Sun, 29 Nov 2026 22:31:08 -0800 (PST)
-Date: Mon, 30 Nov 2026 06:31:07 +0000
-In-Reply-To: <20261120125631.GJ229695@black.igk.intel.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796020974; x=1827556974;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=spIrOdSFFSJ2xiFi/jgWwahho3ogceOIFVCC+XpnZic=;
+  b=WRU4PxOS9DglkMaw30uCs3IWJEyVgSaMd7S1lqPKKxYW2mUEw70KGmMA
+   r+jmU4fvLIjKO8WS25RW7xWkzMozLQwNlauJ1XKg5jwHQQhh2O4fCCVxB
+   XDXTjPUFH/s6DTDLgSSzxE0m5cRaumIIcQnbrgnPr8dzestTe53Yt70U8
+   cp5oYkI650xYnuXGTWOCldQuxG+8MrFkCb5H93WJEekFSIZX5CM1VKim7
+   qahIBMp4nf7IiozW5qr3+se36adza3M/frRL3gwtNhGfIA6WC9c0OIEPS
+   3PB8tXhosOorirJrO9Bxxc73FaCyS5nC70LxyA3Tt5Iac4IBhzravWyQG
+   g==;
+X-CSE-ConnectionGUID: UME455wATtqUaX+FoAPwPw==
+X-CSE-MsgGUID: nrlDOz9uQd+iWxpAzL7dUg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4681868"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4681868"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 22:42:52 -0800
+X-CSE-ConnectionGUID: 9MOSQl63SDqPuXkmthkPKw==
+X-CSE-MsgGUID: IbN7GM7LR0aOH20z8BJ45g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12887470"
+Received: from mkosciow-mobl1.ger.corp.intel.com (HELO [10.245.244.50]) ([10.245.244.50])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Nov 2026 22:42:51 -0800
+Message-ID: <4342d36d-a223-46be-85cf-73e2be5a1064@linux.intel.com>
+Date: Mon, 30 Nov 2026 08:43:35 +0200
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,42 +71,50 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261104133745.1432212-1-atifashhar@google.com>
- <20261112145238.3736264-1-atifashhar@google.com> <awBCclrtdWSNHl67@black.igk.intel.com>
- <20261120125631.GJ229695@black.igk.intel.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130063107.3947458-1-atifashhar@google.com>
-Subject: Re: [PATCH v2] i2c: designware: Release slave SCL hold in __i2c_dw_disable()
-From: Atif Ashhar <atifashhar@google.com>
-To: Andi Shyti <andi.shyti@kernel.org>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Mika Westerberg <mika.westerberg@linux.intel.com>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Jarkko Nikula <jarkko.nikula@linux.intel.com>, Wolfram Sang <wsa@kernel.org>, 
-	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Atif Ashhar <atifashhar@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH stable 6.18.y backport] ASoC: SOF: Intel: lnl: Enable
+ offload for UAOL link
+To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, kai.vehmanen@linux.intel.com,
+ yung-chuan.liao@linux.intel.com, broonie@kernel.org
+References: <20261125152602.22513-1-peter.ujfalusi@linux.intel.com>
+ <2026-11-26-1-daily-reply-0021@kernel.org>
+Content-Language: en-US
+From: =?UTF-8?Q?P=C3=A9ter_Ujfalusi?= <peter.ujfalusi@linux.intel.com>
+In-Reply-To: <2026-11-26-1-daily-reply-0021@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Andi,
 
-Gentle ping on this v2 fix now that both Heikki and Mika have signed off:
 
-On Fri, Nov 20, 2026 at 01:56:31PM +0100, Mika Westerberg wrote:
-> On Fri, Nov 20, 2026 at 01:52:02PM +0100, Heikki Krogerus wrote:
-> > I don't have time to test this unfortunately :( But it LGTM. FWIW, if
-> > it's okay by Mika:
-> >
-> > Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
->
-> Yes it's okay, thanks Heikki!
->
-> Acked-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+On 27/11/2026 19:01, Sasha Levin wrote:
+>> -	return 0;
+>> +	return hdac_bus_eml_enable_offload(bus, true,
+>> +					   AZX_REG_ML_LEPTR_ID_INTEL_UAOL, enable);
+> 
+> On 6.18 and 6.12 hdac_bus_eml_enable_offload() returns -ENODEV when no UAOL
+> link is found, and this passes it up, so lnl_hda_dsp_probe(), resume and
+> runtime_resume fail on a part that doesn't enumerate one. Upstream doesn't hit
+> that because 978152b2cab5 ("ASoC: SOF: Intel: hda-mlink/lnl: Convert offload
+> enable functions to void") goes in first and skips absent links.
+> 
+> Is a UAOL link always enumerated on LNL, PTL and WCL with these trees? If not,
+> could you send a v2 for both trees that ignores -ENODEV from the UAOL call
 
-Please let me know if anything else is needed on my side, or if this
-looks good to pick up for i2c/i2c-fixes.
+I'm not aware of any variant which does not have UAOL link, but you are
+right, it is better to be protective.
+Note: the UAOL can be disabled on a platform but the UAOL link itself
+will still remain and still visible.
 
-Link: https://lore.kernel.org/linux-i2c/20261112145238.3736264-1-atifashhar@google.com/
+, or one that brings 978152b2cab5 along?
 
-Thanks,
-Atif
+Initially I had the two patch backport (it is much cleaner), but after
+re-reading the stable rules, the 978152b2cab5 did not pass the checks of
+only strict small (max 100 lines) bugfixes.
+
+I'll send both backports with ignoring the return value.
+
+-- 
+Péter
+
