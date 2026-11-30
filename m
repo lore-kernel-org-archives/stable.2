@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036846;
-	b=Wz+CzM8p7nuzkyXnsY1f0mMVmDjYu+FTjwQVcbAmIbNCl7+GQTJWvEgkqHZp6VW4qTjB
-	 Ts5xoBQkZaC30n1HD71iWU8/X7ydUwKCogywgTRVtCQmxCzofMgA1NqIjNIJ0MiWwRfTA
-	 kxJm9++W0o5v9XtfKeClpG7Oqcr0RXxvcaAO0vHeLDrCzZnIzdMThUC4LupBonqb3leLT
-	 6AwwuoMyCEDC42s57k/sdtHv1YEfZiVrrh/hav17eLPcqkj7gp7e56Rrz+iQmaWNu1kzW
-	 dTQFbzmq/1Omn7rWVVqnNDTQ/SkvwP0Ocb8rZUInU5IDzBPd7iiMTrbjdiKeyn8+QQA==
+	t=1796037155;
+	b=p2QvXw/e2dEj+bfcB2vQ70hWwiqyYuvGI1G0Ro518BEH+/NJKxrXUNQhwVs1DlBflSI2
+	 f5IsQHVr6BHRD2Ke1X9/0cIpUN+0ZOZ53T2nflKJg4Nqu3ADkMbssbZOAiL0ieCSfMVZF
+	 58tM/0+v/vMWXLCKmbEv3MZOxY7tzAtx1/vdilYyG3GilM+hKQQ42HaWKKOH6YLun10J7
+	 Xs/TqlIn6TzAK+Gca6hzT9sJqSgVgb2keIMx/7GyIoON5MrNZ/2KSX3i6S4QzqOX36+1s
+	 NVdbvlrOdM3UCoo+fseA9/0PbJfmp/gdorw91aAb1b+Mq/3f/C9Ur1JpHnmZ0YWOYaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036846;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6VDzksuugGTPHVNdMjU+6c9yb9iGD9M8VOrsawN+JQg=;
-	b=Tt5akI67YSpgihkFq7ehA7cvfI3r56hx1wkI1gmhxUZRd21KYsITwtMQ+Eh6F/kyE7pA
-	 XjbxyF2hzYjX5obQKo3vQnt23NqRvn4Dj6zf5J1GZFmsoBVZgrZXFNHYOlCKomVG1q3tr
-	 sp7DgAtyYenR8zgHGliERHVWIW7UlDVKTbUFbFlEp13KYmJdp/3ImeXGSINjCB+Suf0NM
-	 V71406yL6CC+UgI9Kz22KjnYk64+K0CyM3cvVqkP/uH196UW7+COH7jCCRXFHlxNacwe9
-	 6B1ALtTCtH51758jkH5VCIbIrNPzGoVl10p6io7c1x1HC1fOiQiKFa4LUZosefgFZ3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796037155;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=VCm3s459m6x3Dl6cfPl5XFF9gdWcW3YA7u2ii5nU7eo=;
+	b=pepOsq4McZErU70eOADBOYL0UI3qjG/KpceTI3bt8mS12crRx/CZ87fDgVVCKTVSCXqF
+	 hQnqGQWjFs/dtQDFQNPvOrxHbP9ugmNhDmn3RP4nYhdXjFrnpxHuW1vD9J3fE1fnsUk7g
+	 Jb4yzOW5DlwtGTqrT9TKdbS09U8YaN+BncQHjVeIGxek0oY1uKutqTCVGhGj1ykFyL5/s
+	 b5f9X/C06tnqmyEzAr9Ci6Ba3bedTJlYMbJRR2Pg+N5wEy9TpB+r6u45LHAH20+cVz7MO
+	 GFWRU1p8GKeUYdV15PTSDXfWY+qLzPAQ5ZJ2tXZrXErbk75DY2Mg9XkXXV9joaBfK0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGGQgmer;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpH+Lfwc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C9051606A31C;
-	Mon, 30 Nov 2026 11:07:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BAF2606A320;
+	Mon, 30 Nov 2026 11:12:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGGQgmer
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 913911F00896;
-	Mon, 30 Nov 2026 11:07:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EpH+Lfwc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B14631F00898;
+	Mon, 30 Nov 2026 11:12:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036846;
-	bh=6VDzksuugGTPHVNdMjU+6c9yb9iGD9M8VOrsawN+JQg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XGGQgmerlNpBrZdVc5GjIKTA0G+gzDavSj9wnJUwRl6o2ge+IqVaxE01uO3X6DSC+
-	 IbtrSQO6VSvYhxUKm+IV+sfVRi8/jBRE7pTPdEB4+Fw0wRFqfNJYQBpg3A7UC4Xveh
-	 K7U4D/kW89K3avLuzou221oVl/YAyNLXxLhtMB0pldXyZmm3ZJGnwTaieGJdZqDJ4g
-	 rOGfENt+LmJppXfRdS+nIObv9rYJA2bsefYMWUaHHjrAtaUYu+ozVwTelzSsiudYKN
-	 a9SadsZbyDUFvge3EfMPoGe4A/BkEZC2jra9WsiCo5D+WTWpO+N8IsJu6u7Cwku/+X
-	 3jfvM/w9d2NIg==
-Date: Mon, 30 Nov 2026 12:07:23 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Myeonghun Pak <mhun512@gmail.com>
-Cc: Thierry Reding <thierry.reding@kernel.org>, 
-	Jonathan Hunter <jonathanh@nvidia.com>, Mikko Perttunen <mperttunen@nvidia.com>, 
-	Dmitry Osipenko <digetx@gmail.com>, Ulf Hansson <ulf.hansson@linaro.org>, linux-pwm@vger.kernel.org, 
-	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Ijae Kim <ae878000@gmail.com>
-Subject: Re: [PATCH v2] pwm: tegra: Use managed runtime PM cleanup
-Message-ID: <aw1XrvAzt39SZNW3@monoceros>
-References: <20260914223512.31049-1-mhun512@gmail.com>
+	s=k20260515; t=1796037154;
+	bh=VCm3s459m6x3Dl6cfPl5XFF9gdWcW3YA7u2ii5nU7eo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=EpH+LfwcOKBMy2jMmV3wa04UVudq69/GNNJRHUzb0JYhQCUBeEQ6rXDG52rnpPIvM
+	 0dPWULXmG/GIgpd/WkwDMCQrlQILgeR0GxYeRfywKi3fM7hvZF6WG7qZLLuL5MDhTZ
+	 R+VlPPYccTjYDVPMTpv7NxeKV7giFUcUux+5ws1WtP/KW2yb9lqHqy2HtK6GKZ/3D5
+	 t3TzG5qjOXjr7NtenO89PrxpeC982G1+BTNt1pE6WWF7Fq4KRmyB98cv2WByP9sZ2B
+	 7H/ePwtovtDIBpU9RaS5/0CXfS7Z1Pc+dRuYgGD2iMuW0ZM/jNHHcTzlDwLsdK1QmJ
+	 xp1+KyF6gEKtw==
+Subject:
+ Re: [PATCH net v3 2/2] xsk: fill in header offsets for TX checksum offload
+From: netdev-bot+sashiko@kernel.org
+To: kerneljasonxing@gmail.com
+Cc: willemb@google.com, magnus.karlsson@intel.com,
+ maciej.fijalkowski@intel.com, sdf@fomichev.me, bjorn@kernel.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, bpf@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Mon, 30 Nov 2026 11:12:33 +0000
+Message-ID: <179603715316.3146.17515519924922655886@kernel.org>
+In-Reply-To: <20261129111056.11124-3-kerneljasonxing@gmail.com>
+References: <20261129111056.11124-3-kerneljasonxing@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,137 +65,170 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="r74bmhbzpupejghy"
-Content-Disposition: inline
-In-Reply-To: <20260914223512.31049-1-mhun512@gmail.com>
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
---r74bmhbzpupejghy
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2] pwm: tegra: Use managed runtime PM cleanup
-MIME-Version: 1.0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Hello,
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-On Mon, Sep 14, 2026 at 06:35:12PM -0400, Myeonghun Pak wrote:
-> Runtime PM remains enabled if the initial resume fails or force-suspend
-> fails during probe unwind or removal.
->=20
-> Use devm_pm_runtime_enable() and replace the force-suspend calls with a
-> managed hardware cleanup action. Order cleanup so runtime PM is disabled
-> before turning off the clock and selecting sleep pinctrl for an active
-> device. Preserve the probe error and usage-count handling.
->=20
-> This issue was identified during our ongoing static-analysis research whi=
-le
-> reviewing kernel code.
->=20
-> Fixes: 3da9b0feaa16 ("pwm: tegra: Add runtime PM and OPP support")
-> Cc: stable@vger.kernel.org
-> Assisted-by: OpenAI:GPT-5.6
-> Co-developed-by: Ijae Kim <ae878000@gmail.com>
-> Signed-off-by: Ijae Kim <ae878000@gmail.com>
-> Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-> ---
-> Changes in v2:
-> - Use devm_pm_runtime_enable(), as suggested by Mikko Perttunen.
-> - Replace probe/remove force-suspend calls with ordered managed cleanup.
-> - Retain clock cleanup for devices that remain active at teardown.
->=20
->  drivers/pwm/pwm-tegra.c | 26 ++++++++++++++++++++++----
->  1 file changed, 22 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/pwm/pwm-tegra.c b/drivers/pwm/pwm-tegra.c
-> index 5cdbe12..b68b690 100644
-> --- a/drivers/pwm/pwm-tegra.c
-> +++ b/drivers/pwm/pwm-tegra.c
-> @@ -314,6 +314,19 @@ static const struct pwm_ops tegra_pwm_ops =3D {
->  	.apply =3D tegra_pwm_apply,
->  };
-> =20
-> +static void tegra_pwm_cleanup(void *data)
-> +{
-> +	struct device *dev =3D data;
-> +	struct pwm_chip *chip =3D dev_get_drvdata(dev);
-> +	struct tegra_pwm_chip *pc =3D to_tegra_pwm_chip(chip);
+- [Medium] xsk_skb_csum() (net/xdp/xsk.c:1071-1076) assumes that the
+  user-supplied csum_start is the L4 header right after the outermost L3…
+- [Low] The commit message of "xsk: fill in header offsets for TX
+  checksum offload" relies on its companion commit "net: reset the mac…
+
+--
+
+xsk: fill in header offsets for TX checksum offload
+
+This commit changes xsk_skb_sw_csum() into xsk_skb_csum(). For
+CHECKSUM_PARTIAL skbs built from AF_XDP TX metadata, the new function
+parses the Ethernet header and any VLAN tags. It then sets skb->protocol,
+the network header and the transport header, so that the checksum
+request can be offloaded to hardware.
+
+> skb->protocol is set to the outer ethertype, as the rest of the stack does
+> for in-band VLAN tags, so skb_vlan_tagged() and vlan_features_check()
+> keep seeing the tags. can_checksum_protocol() and the drivers get the L3
+> type through vlan_get_protocol(). The mac header is anchored by
+> __dev_direct_xmit() in the previous patch.
+
+[Severity: Low]
+This has no runtime effect in this tree, but could the dependency be
+named explicitly? "the previous patch" seems to mean "net: reset the mac
+header in __dev_direct_xmit()". That commit has a different Fixes tag
+(35fcde7f8deb) and is also Cc stable.
+
+Before this patch, skb->protocol stayed 0 for xsk skbs, so
+skb_vlan_tagged_multi() returned early:
+
+include/linux/if_vlan.h:skb_vlan_tagged_multi() {
+    ...
+		if (likely(!eth_type_vlan(protocol)))
+			return false;
+		...
+		veh = skb_vlan_eth_hdr(skb);
+    ...
+}
+
+skb->protocol is now set to ETH_P_8021Q/ETH_P_8021AD for in-band VLAN
+frames, so this dereferences skb_mac_header(). That is only valid
+because the companion patch calls skb_reset_mac_header() in
+__dev_direct_xmit() before validate_xmit_skb_list().
+
+Suppose this patch is backported to stable without the companion. Would
+a VLAN-tagged copy-mode frame that requests XDP_TXMD_FLAGS_CHECKSUM then
+read through an unset mac header?
+
+Could the companion commit be referenced by subject, or could a stable
+dependency annotation be added?
+
+> diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+> index 18cbd50047d80..ea94ba07db813 100644
+> --- a/net/xdp/xsk.c
+> +++ b/net/xdp/xsk.c
+
+[ ... ]
+
+> @@ -1026,12 +1030,51 @@ static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
+
+[ ... ]
+
+> +	switch (proto) {
+> +	case htons(ETH_P_IP):
+> +		l3_min = sizeof(struct iphdr);
+> +		break;
+> +	case htons(ETH_P_IPV6):
+> +		l3_min = sizeof(struct ipv6hdr);
+> +		break;
+> +	default:
+> +		return 0;
+> +	}
 > +
-> +	if (!IS_ENABLED(CONFIG_PM) || pm_runtime_status_suspended(dev))
-> +		return;
+> +	if (unlikely(skb_checksum_start_offset(skb) < nhoff + l3_min))
+> +		return 0;
 > +
-> +	clk_disable_unprepare(pc->clk);
-> +	pinctrl_pm_select_sleep_state(dev);
-> +}
-> +
->  static int tegra_pwm_probe(struct platform_device *pdev)
->  {
->  	struct pwm_chip *chip;
-> @@ -344,7 +357,15 @@ static int tegra_pwm_probe(struct platform_device *p=
-dev)
->  	if (ret)
->  		return ret;
-> =20
-> -	pm_runtime_enable(&pdev->dev);
-> +	/* Disable runtime PM before cleaning up the hardware. */
-> +	ret =3D devm_add_action_or_reset(&pdev->dev, tegra_pwm_cleanup, &pdev->=
-dev);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D devm_pm_runtime_enable(&pdev->dev);
-> +	if (ret)
-> +		return ret;
-> +
->  	ret =3D pm_runtime_resume_and_get(&pdev->dev);
->  	if (ret)
->  		return ret;
-> @@ -395,7 +416,6 @@ static int tegra_pwm_probe(struct platform_device *pd=
-ev)
->  	return 0;
->  put_pm:
->  	pm_runtime_put_sync_suspend(&pdev->dev);
-> -	pm_runtime_force_suspend(&pdev->dev);
->  	return ret;
->  }
-> =20
-> @@ -407,8 +427,6 @@ static void tegra_pwm_remove(struct platform_device *=
-pdev)
->  	pwmchip_remove(chip);
-> =20
->  	reset_control_assert(pc->rst);
-> -
-> -	pm_runtime_force_suspend(&pdev->dev);
->  }
-> =20
->  static int __maybe_unused tegra_pwm_runtime_suspend(struct device *dev)
+> +	skb->protocol = eth->h_proto;
+> +	skb_set_network_header(skb, nhoff);
+> +	skb_set_transport_header(skb, skb_checksum_start_offset(skb));
 
-I admit that runtime PM is a blind spot for me but I wonder if the PWM
-core could be extended (e.g. by doing runtime PM on the chip's device)
-which could then simplify (and unify) power management for the
-individual drivers.
+[Severity: Medium]
+Is a lower bound on csum_start enough here? The commit message says
+"request.csum_start is already the offset of the L4 header from the
+start of the frame, so the transport header is known exactly". However,
+nothing ties csum_start to the real L3 header length or to the L4
+protocol in the IP header.
 
-This is on my todo list to evaluate, and I intend to postpone this patch
-until after that. But feel free to convince me that this fix is relevant
-enough in practise to not wait that long.
+Before this patch skb->protocol was 0. On IP_CSUM/IPV6_CSUM-only devices
+the sequence was:
 
-Best regards
-Uwe
+  can_checksum_protocol() fails
+  harmonize_features() strips the checksum features
+  skb_checksum_help() writes the checksum at csum_start + csum_offset
 
---r74bmhbzpupejghy
-Content-Type: application/pgp-signature; name="signature.asc"
+Now an IPv4 frame keeps NETIF_F_IP_CSUM. In this case
+skb_csum_hwoffload_help() only looks at csum_offset:
 
------BEGIN PGP SIGNATURE-----
+net/core/dev.c:skb_csum_hwoffload_help() {
+    ...
+	if (features & (NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM)) {
+		if (skb_has_ipv6_extension_hdr(skb))
+			goto sw_checksum;
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNWOkACgkQj4D7WH0S
-/k7+8gf/Tzqnqo2ONzkrUtFBeeckaA0vMMI0kGYeN2THf0kJKyrI8SitcFVCqFoS
-hy0ceh67WrWS7PXOf/dBjA1nkmCUWEoI9kdRBcOoIPLPBSuXHW/DAULIP1cHfqB0
-/oJplIcirLdMrgdI/1aLtRwVMd/l/SHG4mTIhgm8uDscsYc4y9kcyrNzz7Hu3xfD
-Vqj0zTsUBbsA76gUwEZE1TcEL0mjsO41ShHG3hiHMHu4zR06/eBpWIPJI+QGFzka
-EMPicv/zA+dbV6ac8EhQubxSkT2JccnDfAOF6Pb+8V2OGFdENBUrTtrHyVZrnNul
-xWjF7ck6RwG4mLr8cmdbua+8FCcFjQ==
-=WSDQ
------END PGP SIGNATURE-----
+		switch (skb->csum_offset) {
+		case offsetof(struct tcphdr, check):
+		case offsetof(struct udphdr, check):
+			return 0;
+    ...
+}
 
---r74bmhbzpupejghy--
+The catch for tunnels without skb->encapsulation only exists for IPv6.
+
+Drivers whose checksum engines pick the L4 type from the IP header then
+ignore csum_offset. For example, ice_tx_csum() on E810 (no ICE_F_GCS)
+and i40e_tx_enable_csum() both do:
+
+	l4_proto = ip.v4->protocol;
+
+and ice programs IPLEN as (l3_len / 4).
+
+Take Eth/IPv4(proto=UDP)/UDP/IPv4/TCP, where user space asks for the
+inner TCP checksum with csum_start=62 and csum_offset=16. The check
+above passes (62 >= 14 + 20), and ice programs L4T=UDP with IPLEN=48/4.
+
+The NIC would then write a UDP checksum at 62 + 6 = 68, which is inside
+the inner TCP sequence number. The real checksum field at 78 keeps the
+pseudo-header seed.
+
+There is a separate case. ice_features_check() only rejects odd network
+header lengths:
+
+	len = skb_network_header_len(skb);
+	if (len > ICE_TXD_IPLEN_MAX || len & 0x1)
+		goto out_rm_features;
+
+A length like 70 (VXLAN inner TCP, 84 - 14) is truncated to 68 in the
+dword-granular IPLEN field. The hardware L4 start then no longer matches
+csum_start.
+
+Could UDP-encapsulated IPv4 frames that used to get a correct software
+checksum now leave the NIC with a corrupted checksum?
+
+Would it be safer to leave the skb untouched unless both of these hold?
+
+  csum_start - nhoff equals the real L3 header length (IHL * 4 for IPv4,
+  40 for IPv6)
+  the L3 next protocol (TCP/UDP) matches csum_offset
+
+Another option might be to set up the headers only for devices with
+NETIF_F_HW_CSUM.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261129111056.11124-1-kerneljasonxing%40gmail.com
