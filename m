@@ -1,47 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036695;
-	b=M2qBt1WtIsqq8asSbYGnEEsSURc44U3tfvwiOklMh0dMjG7WsTlBDAu/xigjNmx3qZQf
-	 9rfp3mEXAjP8FSLq6jnFfbwRR7ehLhU0TD20Ny04DorKRr0bB5vyvj7xMPXTUE6I50hB3
-	 WlCaotikRrMnSWpfkdaKGCg7De7h8jJlN2pdB6Zxys3+qHuDQmfmPBdOt2rsh+ZzMmPma
-	 UrvUpUcKokKfH1KHBWsFLHK1fzLWJueXvuL+WE9NoxGnnDCLfNRBduE27yevPkBZYjFjQ
-	 1kViPH6+wT7++9l8I4AY2RPuyVgPIKkhOZdsegtOxPZ+3BkT7wv2z4YgvYy8MXhkP7Q==
+	t=1796036846;
+	b=Wz+CzM8p7nuzkyXnsY1f0mMVmDjYu+FTjwQVcbAmIbNCl7+GQTJWvEgkqHZp6VW4qTjB
+	 Ts5xoBQkZaC30n1HD71iWU8/X7ydUwKCogywgTRVtCQmxCzofMgA1NqIjNIJ0MiWwRfTA
+	 kxJm9++W0o5v9XtfKeClpG7Oqcr0RXxvcaAO0vHeLDrCzZnIzdMThUC4LupBonqb3leLT
+	 6AwwuoMyCEDC42s57k/sdtHv1YEfZiVrrh/hav17eLPcqkj7gp7e56Rrz+iQmaWNu1kzW
+	 dTQFbzmq/1Omn7rWVVqnNDTQ/SkvwP0Ocb8rZUInU5IDzBPd7iiMTrbjdiKeyn8+QQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036695;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=NhKrQau7iMfEyTphI7b2bspA6nwlbp5Cg5Xb+Z53DAc=;
-	b=Od/MAlw0wees01GdL65jVEZuYUIJJz+8Bvg+vBYkBA46p0bE2wvaQiYrKageHaT6WIiK
-	 fBdQOKhSeQt/hs4WHe6Z0N37Yz6/vztiSheJOZEHC3vY35j39sWaTbZ+6FVpkpVmZeC0/
-	 VNxFYoGpTP8MJ5c7m0LPL+vYjE+cJM5LmMw3V8QgPEYHgX5r24nJEm6/t3+E2+ZyCYUVl
-	 Vg4uBLRi2I8gbSeB5UDwR1WzP0tqc2DRCWqVzrUzwSqphgw/QgtWLjYfL6ZaRxBe0LZpe
-	 mp2X/kmc+8zzOqePihbzvKIKw32wl+9NItSJbEUv1SplEJt+5e3fIwpzCiqLeKkA8YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036846;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6VDzksuugGTPHVNdMjU+6c9yb9iGD9M8VOrsawN+JQg=;
+	b=Tt5akI67YSpgihkFq7ehA7cvfI3r56hx1wkI1gmhxUZRd21KYsITwtMQ+Eh6F/kyE7pA
+	 XjbxyF2hzYjX5obQKo3vQnt23NqRvn4Dj6zf5J1GZFmsoBVZgrZXFNHYOlCKomVG1q3tr
+	 sp7DgAtyYenR8zgHGliERHVWIW7UlDVKTbUFbFlEp13KYmJdp/3ImeXGSINjCB+Suf0NM
+	 V71406yL6CC+UgI9Kz22KjnYk64+K0CyM3cvVqkP/uH196UW7+COH7jCCRXFHlxNacwe9
+	 6B1ALtTCtH51758jkH5VCIbIrNPzGoVl10p6io7c1x1HC1fOiQiKFa4LUZosefgFZ3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsAxvsL9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGGQgmer;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6652606A31C;
-	Mon, 30 Nov 2026 11:04:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C9051606A31C;
+	Mon, 30 Nov 2026 11:07:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KsAxvsL9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C25D31F00896;
-	Mon, 30 Nov 2026 11:04:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGGQgmer
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 913911F00896;
+	Mon, 30 Nov 2026 11:07:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796036695;
-	bh=NhKrQau7iMfEyTphI7b2bspA6nwlbp5Cg5Xb+Z53DAc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=KsAxvsL9DlUO8LZDRcmwxaYv3OuhyKgcOI9mTsULQyflBnN8jnchyUsjRE6h5jpbJ
-	 AnxoKW45/bGbwxof/EqKi2yaOLSyC38nubbOGvITVZ8OATWaXCCO2dLSUtg2RGr3Nh
-	 csFee31sz4IuFHe+i+BIiJa0smarNV7AcLIvRL0e7BWxJwV5PDDsqJAAkLFoW9DNC9
-	 uni3mQTAxPq0BnAK6gfESCXWWXpDdk9t8YOW5b332VLuOiIxz5S4/jNWF9a+I4Q+iL
-	 Sw4B0PdkxasSoshmZrLKpBTLwU5Mnu3x2BgPFLdqrbkVTFS5iHn374SqExPfKpfuzI
-	 jGjYzYb1lcKVQ==
-Message-ID: <957202f6-f0f1-4855-8a7f-7e554abacccc@kernel.org>
-Date: Mon, 30 Nov 2026 12:04:35 +0100
+	s=k20260515; t=1796036846;
+	bh=6VDzksuugGTPHVNdMjU+6c9yb9iGD9M8VOrsawN+JQg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XGGQgmerlNpBrZdVc5GjIKTA0G+gzDavSj9wnJUwRl6o2ge+IqVaxE01uO3X6DSC+
+	 IbtrSQO6VSvYhxUKm+IV+sfVRi8/jBRE7pTPdEB4+Fw0wRFqfNJYQBpg3A7UC4Xveh
+	 K7U4D/kW89K3avLuzou221oVl/YAyNLXxLhtMB0pldXyZmm3ZJGnwTaieGJdZqDJ4g
+	 rOGfENt+LmJppXfRdS+nIObv9rYJA2bsefYMWUaHHjrAtaUYu+ozVwTelzSsiudYKN
+	 a9SadsZbyDUFvge3EfMPoGe4A/BkEZC2jra9WsiCo5D+WTWpO+N8IsJu6u7Cwku/+X
+	 3jfvM/w9d2NIg==
+Date: Mon, 30 Nov 2026 12:07:23 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Myeonghun Pak <mhun512@gmail.com>
+Cc: Thierry Reding <thierry.reding@kernel.org>, 
+	Jonathan Hunter <jonathanh@nvidia.com>, Mikko Perttunen <mperttunen@nvidia.com>, 
+	Dmitry Osipenko <digetx@gmail.com>, Ulf Hansson <ulf.hansson@linaro.org>, linux-pwm@vger.kernel.org, 
+	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Ijae Kim <ae878000@gmail.com>
+Subject: Re: [PATCH v2] pwm: tegra: Use managed runtime PM cleanup
+Message-ID: <aw1XrvAzt39SZNW3@monoceros>
+References: <20260914223512.31049-1-mhun512@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,143 +59,137 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/21] mm/hugetlb: various fixes (2)
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>,
- Andrea Arcangeli <aarcange@redhat.com>,
- Mike Kravetz <mike.kravetz@oracle.com>,
- Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie
- <airlied@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Gerd Hoffmann <kraxel@redhat.com>, Mike Rapoport <rppt@kernel.org>,
- Mel Gorman <mel@csn.ul.ie>, Dave McCracken <dave.mccracken@oracle.com>,
- Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Lance Yang <lance.yang@linux.dev>, James Houghton <jthoughton@google.com>,
- Yang Shi <shy828301@gmail.com>, Suren Baghdasaryan <surenb@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>,
- Alistair Popple <apopple@nvidia.com>, Wanpeng Li
- <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>,
- Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>,
- Michal Hocko <mhocko@suse.com>, David Rientjes <rientjes@google.com>,
- Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Michal Hocko <mhocko@suse.cz>,
- "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
- KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
- "Kirill A. Shutemov" <kirill@shutemov.name>,
- Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin
- <guillaume@morinfr.org>, Wanpeng Li <liwp.linux@gmail.com>,
- linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- Andrew Morton <akpm@osdl.org>, linux-doc@vger.kernel.org,
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
- <20261129185204.20f65fa57874e1243cddff42@linux-foundation.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261129185204.20f65fa57874e1243cddff42@linux-foundation.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="r74bmhbzpupejghy"
+Content-Disposition: inline
+In-Reply-To: <20260914223512.31049-1-mhun512@gmail.com>
 
-On 11/30/26 03:52, Andrew Morton wrote:
-> On Wed, 25 Nov 2026 23:32:58 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
-> 
->> Hi,
->>
->> some more hugetlb fixes,
-> 
-> What's a "fix"?
 
-Fixes only come in bulk nowadays ;)
+--r74bmhbzpupejghy
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2] pwm: tegra: Use managed runtime PM cleanup
+MIME-Version: 1.0
 
-> 
->> this time not as horrible and confusing stuff as
->> last time:
->>
->>  - Patch #1: a hotfix for v7.4
->>  - Patch #2 - #18: a bunch of non-urgent fixes
->>  - Patch #19 - #20: two related improvements
->>  - Patch #21: an RFC for a hugetlb cgroup fix
-> 
-> I queued #1 as a 7.4-rcX hotfix and presented the rest as a 20 patch
-> next-merge-window thing.
+Hello,
 
-Ack, that's what I had in mind.
+On Mon, Sep 14, 2026 at 06:35:12PM -0400, Myeonghun Pak wrote:
+> Runtime PM remains enabled if the initial resume fails or force-suspend
+> fails during probe unwind or removal.
+>=20
+> Use devm_pm_runtime_enable() and replace the force-suspend calls with a
+> managed hardware cleanup action. Order cleanup so runtime PM is disabled
+> before turning off the clock and selecting sleep pinctrl for an active
+> device. Preserve the probe error and usage-count handling.
+>=20
+> This issue was identified during our ongoing static-analysis research whi=
+le
+> reviewing kernel code.
+>=20
+> Fixes: 3da9b0feaa16 ("pwm: tegra: Add runtime PM and OPP support")
+> Cc: stable@vger.kernel.org
+> Assisted-by: OpenAI:GPT-5.6
+> Co-developed-by: Ijae Kim <ae878000@gmail.com>
+> Signed-off-by: Ijae Kim <ae878000@gmail.com>
+> Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+> ---
+> Changes in v2:
+> - Use devm_pm_runtime_enable(), as suggested by Mikko Perttunen.
+> - Replace probe/remove force-suspend calls with ordered managed cleanup.
+> - Retain clock cleanup for devices that remain active at teardown.
+>=20
+>  drivers/pwm/pwm-tegra.c | 26 ++++++++++++++++++++++----
+>  1 file changed, 22 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/pwm/pwm-tegra.c b/drivers/pwm/pwm-tegra.c
+> index 5cdbe12..b68b690 100644
+> --- a/drivers/pwm/pwm-tegra.c
+> +++ b/drivers/pwm/pwm-tegra.c
+> @@ -314,6 +314,19 @@ static const struct pwm_ops tegra_pwm_ops =3D {
+>  	.apply =3D tegra_pwm_apply,
+>  };
+> =20
+> +static void tegra_pwm_cleanup(void *data)
+> +{
+> +	struct device *dev =3D data;
+> +	struct pwm_chip *chip =3D dev_get_drvdata(dev);
+> +	struct tegra_pwm_chip *pc =3D to_tegra_pwm_chip(chip);
+> +
+> +	if (!IS_ENABLED(CONFIG_PM) || pm_runtime_status_suspended(dev))
+> +		return;
+> +
+> +	clk_disable_unprepare(pc->clk);
+> +	pinctrl_pm_select_sleep_state(dev);
+> +}
+> +
+>  static int tegra_pwm_probe(struct platform_device *pdev)
+>  {
+>  	struct pwm_chip *chip;
+> @@ -344,7 +357,15 @@ static int tegra_pwm_probe(struct platform_device *p=
+dev)
+>  	if (ret)
+>  		return ret;
+> =20
+> -	pm_runtime_enable(&pdev->dev);
+> +	/* Disable runtime PM before cleaning up the hardware. */
+> +	ret =3D devm_add_action_or_reset(&pdev->dev, tegra_pwm_cleanup, &pdev->=
+dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_pm_runtime_enable(&pdev->dev);
+> +	if (ret)
+> +		return ret;
+> +
+>  	ret =3D pm_runtime_resume_and_get(&pdev->dev);
+>  	if (ret)
+>  		return ret;
+> @@ -395,7 +416,6 @@ static int tegra_pwm_probe(struct platform_device *pd=
+ev)
+>  	return 0;
+>  put_pm:
+>  	pm_runtime_put_sync_suspend(&pdev->dev);
+> -	pm_runtime_force_suspend(&pdev->dev);
+>  	return ret;
+>  }
+> =20
+> @@ -407,8 +427,6 @@ static void tegra_pwm_remove(struct platform_device *=
+pdev)
+>  	pwmchip_remove(chip);
+> =20
+>  	reset_control_assert(pc->rst);
+> -
+> -	pm_runtime_force_suspend(&pdev->dev);
+>  }
+> =20
+>  static int __maybe_unused tegra_pwm_runtime_suspend(struct device *dev)
 
-> 
->> I think patch #21 is the right thing to do, but I am not really a cgroup
->> expert.
-> 
-> I added a note-to-self to ping cgroup peeps.
+I admit that runtime PM is a blind spot for me but I wonder if the PWM
+core could be extended (e.g. by doing runtime PM on the chip's device)
+which could then simplify (and unify) power management for the
+individual drivers.
 
-Pinged off-list just now as well.
+This is on my todo list to evaluate, and I intend to postpone this patch
+until after that. But feel free to convince me that this fix is relevant
+enough in practise to not wait that long.
 
-We should drop the RFC label in the unlikely scenario that this doesn't need a
-resend.
+Best regards
+Uwe
 
-> 
->> Patch #19 deserves a closer look from our VMA locking experts :)
-> 
-> you know who you are.  Added a note for this also.
+--r74bmhbzpupejghy
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Also pinged some off-list.
+-----BEGIN PGP SIGNATURE-----
 
-Thanks!
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNWOkACgkQj4D7WH0S
+/k7+8gf/Tzqnqo2ONzkrUtFBeeckaA0vMMI0kGYeN2THf0kJKyrI8SitcFVCqFoS
+hy0ceh67WrWS7PXOf/dBjA1nkmCUWEoI9kdRBcOoIPLPBSuXHW/DAULIP1cHfqB0
+/oJplIcirLdMrgdI/1aLtRwVMd/l/SHG4mTIhgm8uDscsYc4y9kcyrNzz7Hu3xfD
+Vqj0zTsUBbsA76gUwEZE1TcEL0mjsO41ShHG3hiHMHu4zR06/eBpWIPJI+QGFzka
+EMPicv/zA+dbV6ac8EhQubxSkT2JccnDfAOF6Pb+8V2OGFdENBUrTtrHyVZrnNul
+xWjF7ck6RwG4mLr8cmdbua+8FCcFjQ==
+=WSDQ
+-----END PGP SIGNATURE-----
 
--- 
-Cheers,
-
-David
+--r74bmhbzpupejghy--
