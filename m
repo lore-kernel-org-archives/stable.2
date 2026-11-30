@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796025220;
-	b=R6s61oEm1HElfc0d9hvjJbeyTPoLaIoFr7nlywNgN+8s8/7Z8rKUdQ+o2F1HdvFe3Xp0
-	 DOEhXDTT7wiRY5luJB6Tbor7PVR0LdC2ObWHtVd4Nohdqwlz/+apBbjv68n2vozbJ5QLs
-	 Y6GLt4ynaqPvLG8Whl3AelUXZ3BbkH6E9NI2HzXBYah4uB67tVEXSp8nMFAZn0RyvzIPI
-	 DSUOw5Vw5cSB5R4eTfUlXXTFjndA/uUhEYnHubwYWda2H3AW/SoRpJcbTl6/F3kzWfB2p
-	 1NEyQ3/L1H1DS+Jr1RklrJiNT6HYN1Hu9HIqmBHm+DOOUr/MfMbbZJnlJTz/I2ie8pQ==
+	t=1796025223;
+	b=GmvEhFuPmYfruQsGkEMMrddqUxt2MX+l6RsgFipKhK1ZpwEXvwfOFTvvtc2H27WuSdwy
+	 022vEPsmQF7b2OywsxMBWBNwBhr0GMAvHQo/h9AIeph9yKHvAhTWCHdGtU53gc4278mZM
+	 X8SgTqeWEk71qRAIkV2zy1vwpoyaAMYgJ+44dxjckcE0Xfh3umySPS+rwinjrDOFiVAF6
+	 uZTDOP89lLq3kKR66+8lyJjvv8TiJEmwgI6EsP/oC31FB1s4XuHuI5pZE2QODZGBDSC/D
+	 vil2oHEzh4kwdsWrLL22S24IP3CSGD4yClNChiFA3qYNEobtZFcYz2hfBlmjxAkCH4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025223;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SNrxt38w6ZpGCKs6EaVxUCdecB4iUe09rhECz9moOMs=;
-	b=GK5EFPZIlnacRu2sy24stmFAJY/sNCo0ngrN9CViDkOkg04RNAssyk3GJYIGxLsOBgVF
-	 V24nhoZxW5eZuG1bxuK4M9PkUaOHyOJ25sBRo46nYWUK7jNBQa0rNHSp0lKyTMuz/rBCd
-	 TJW96VU97tZbY+F5cZuCILC4BhEb2xy0YpgM390+8rcnuLmhGWvs9un46ImJUqg8pzuDH
-	 ZW8O8YvePQfAjLWDxvyJCVZesLqCpayOLwrqxYgmA1hsZy1vnsHgyM6hJUP4l4xZRODrQ
-	 dMsTH9e7B0HGAxk+nBe7SC8NzleHBzT0VGQRky67FJmy7m9kbxOR/BQay2jVGSsjzpQ==
+	bh=U59gDkSDA1bqr1eeHZxc2YyU9Pfj2MNtK/Vfmi7bdrs=;
+	b=kyedkBfPePxjDxoAFSQ3rY+NZ/dXv6Zj0bPLqfjLvXYT2t5dhuETsFWWsbJZ/0U0g3fk
+	 4n7ATfdstyPAuHGPVUSHfys+6QKfhnMorZ11ZGxyjXd7R0E1Yve3hvqRDG22Jjl1JremX
+	 3zSAPs4rib1hP7hzE9yZdRB51d+QfuKzSqPrCP2xbkn+oSUP0U0ArScD+0eybkUTUHKaI
+	 ip+EuOwZozJUpakgNIx8jIgFe97H4LKAsfRf/0E6ZdqaW/Tow+5NfxnDTPNqfFV0zRko6
+	 uS1d96tzmIpHyfCB4K864STZnXIuarEWOdQGX4xRl8iLRbVcpCJqlfPRHeoK4sZXs3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPZuT8mD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqXIANek;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3EEF606A325
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 07:53:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A2A606A31C
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 07:53:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPZuT8mD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29B1B1F0089B;
-	Mon, 30 Nov 2026 07:53:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqXIANek
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C379C1F00925;
+	Mon, 30 Nov 2026 07:53:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796025219;
-	bh=SNrxt38w6ZpGCKs6EaVxUCdecB4iUe09rhECz9moOMs=;
+	s=k20260515; t=1796025222;
+	bh=U59gDkSDA1bqr1eeHZxc2YyU9Pfj2MNtK/Vfmi7bdrs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gPZuT8mDTn7JcU1/0kOdOO6gQZMDTLhbs9tBV20rBuUb1gARk54LCHmNjEE4p0Ylv
-	 nin+NghtEvht9miOG2o9OI253QjpzDr+R7rEG8LSkz66q5+2bcYm0eAEzWYXISLQh6
-	 rkR9sBu8F09gFwYlh6uXKUymnjrEvHLkdAOOwr7WocFlgz4ULFq1ryWTEGMq6BFmVF
-	 UXpyjgg+9m0KvHgJDib5K2sznIUoq6TcPdsrO512LzPJHebsgpv/ru5kCjL5S1t9YY
-	 /tsA2EENhH9DBZcD25+U6FUCZ8kWZpRajctpAuxABHlxR6s9kXviR4LZAsClw/GpxF
-	 C5i0ygu/29Wmw==
+	b=NqXIANek8VHkYmMfCVlIsXnA39VyVd2v0DmZzbOL5fyzivILOgCBEilDd03jYALZG
+	 86YN4dL485v/tf9jH4JdG4CCq5HYTmfeL4PzQz3dr1H748FVIbL/e2wHFY2yVtK/m2
+	 VReMAaKMH8Cgi/nzfDzO4HWTFtoe0GsK5C16ruJXb1b7rtiuA+x16LTFKZB5JZVdHp
+	 SZ/ledFyaoQ2iTfToGVt4qMw7e5IULKLylbqxyjSwhLCoPvVJX9gBkUh+pGkuWC/dC
+	 g8JPU8o4aMsyn0CJi86EZ38Uyg7zYLRxOahQ1x5hojQIvchm4gH/1+oj/pqrFYSqBx
+	 j6UnwW2NqI8Rw==
 From: Mike Rapoport <rppt@kernel.org>
 To: stable@vger.kernel.org
 Cc: Josef Bacik <josef@toxicpanda.com>,
@@ -46,12 +46,12 @@ Cc: Josef Bacik <josef@toxicpanda.com>,
 	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
 	Muhammad Usama Anjum <usama.anjum@arm.com>,
 	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 5.10.y] mm/userfaultfd: wake all waiters on unregister
-Date: Mon, 30 Nov 2026 09:53:31 +0200
-Message-ID: <20261130075334.246765-1-rppt@kernel.org>
+Subject: [PATCH 5.15.y] mm/userfaultfd: wake all waiters on unregister
+Date: Mon, 30 Nov 2026 09:53:32 +0200
+Message-ID: <20261130075334.246765-2-rppt@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261109202801-failed-5.10-3afb19d68cc5@kernel.org>
-References: <20261109202801-failed-5.10-3afb19d68cc5@kernel.org>
+In-Reply-To: <20261109202325-failed-5.15-3afb19d68cc5@kernel.org>
+References: <20261109202325-failed-5.15-3afb19d68cc5@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,10 +94,10 @@ Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
  1 file changed, 10 insertions(+), 12 deletions(-)
 
 diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
-index 23230321c7756..cce63e4f67e76 100644
+index 1c4b0cb54d878..e2f7068645949 100644
 --- a/fs/userfaultfd.c
 +++ b/fs/userfaultfd.c
-@@ -1568,6 +1568,8 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
+@@ -1599,6 +1599,8 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
  
  	ret = 0;
  	do {
@@ -106,7 +106,7 @@ index 23230321c7756..cce63e4f67e76 100644
  		cond_resched();
  
  		BUG_ON(!vma_can_userfault(vma, vma->vm_flags));
-@@ -1585,18 +1587,14 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
+@@ -1616,18 +1618,14 @@ static int userfaultfd_unregister(struct userfaultfd_ctx *ctx,
  			start = vma->vm_start;
  		vma_end = min(end, vma->vm_end);
  
@@ -131,7 +131,7 @@ index 23230321c7756..cce63e4f67e76 100644
 +		range.len = vma_end - start;
 +		wake_userfault(vma->vm_userfaultfd_ctx.ctx, &range);
  
- 		new_flags = vma->vm_flags & ~(VM_UFFD_MISSING | VM_UFFD_WP);
+ 		new_flags = vma->vm_flags & ~__VM_UFFD_FLAGS;
  		prev = vma_merge(mm, prev, start, vma_end, new_flags,
 -- 
 2.53.0
