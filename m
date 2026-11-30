@@ -1,55 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048067;
-	b=bV+ibL/Bi4gmXX22mqDzI6QGmYMmtANOUvN5XC1vp5LKTG+XdhrX+th1ma3lyIFbpED6
-	 UjfTP+109xfP1fzY5WbC2HudufbQuyO9NHkvbiMQg1JnKwp9pzsVhDDP1a+ahyCJJF588
-	 Lnt7L1m4JGIzW8eVMIlUUAcI4zuicLuA8pv/406/kw+aL1aSLlqHCUADiwl8MnmYqfx+C
-	 EyTpV4K0YFNGPQgCqMDT2KAmIZZhB2ZnbrFRYZTBwWQVhamlgYmc9GzDLQVrOSEs7zq0a
-	 tdPy50AFLsx9kCo5Un1QX5DdRTCeQFEPRIHeuXw3UhMooeCvsZYWSfAZmdLLyibF+qg==
+	t=1796048435;
+	b=raP4GNPKcCgGxIai4vsAdzJs34axzcK/fK/l9Q9TeOVOvc5W110U/SGPjDO36fVZ5Xvv
+	 YWIA3zhbRkQzvPpn9nQyu/cAuaF76xT1Pw3iHw6sjTtMJEsb/EQfXrWWe798onq2NkChl
+	 Ky0iS3pLy81r5+mjlKjBQWcpgR0rxIzCX8guKj1x5gSo5ndlNjbFfgDkEgNX8ZerLDgCo
+	 hu8dS22y2Giz7xnbFkVjiseIsGJm0F98GsLHcdXJj+MdLjtg8B0Clm19xUppQNfOpFHRj
+	 fsaywNU5EgRKk5N2GWTJoCK1klxzbZv9PbIn/yKxdBieJ2mNQpZP9yFGh8VGb3vz9wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048067;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qNdLpmp2nr+qpBhB7SpvttU9c5RNZshIRyDGLNKNu7U=;
-	b=ba1uo23UaslcuXDkkkm/FS5Yvk+oZrXw8S6tnhQaimpp5D+9GXaDILqEMX7BAhIB07qE
-	 PCR5VPEH+PvS44pegGhkN5jG5mxB/SJWPRvx4ED0WUCm0bGlJ4/QaJGaY5KcO/KXNFYns
-	 NNVxgWXFSHWFwZO0nZ2oSvhtZtSnDEIieqNYCpxjZHOUTg8ZjyZ5OljyVkLC+xtuK3GRK
-	 CGgo3dFWlUMo1s9R7enXsj15H6J99iPhh0W51M8aF43vgHLmEwv3tSBZGz1VSW8kTeeIC
-	 0VtnyCrrFOgoQwAPj41NA6VcESudzHPBfZyhazZdFPF1H9HfeCQLFqd4Kjx/mhdu4bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048435;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9TarlZ99nQ5Hy5pYw8hwe/JGpK7QURPk7bm55qLC3eY=;
+	b=4lLZBpv7yyy4Qj9ygDvIwVQ1aw9OqhRt+VHBA+vkJMi3jttjY90o5W7+B2mWXoAsqB4Y
+	 Ra06x1YwJvALIEHnNREljXbr0gvq3sxjJ2HSM7bILzn0RSnEZ3vEHEF8cNN5IgG5HAN6u
+	 49UDKuvju3UZaaUAXy5hYNUgEsszUYaavp/4J0pB6FWTshntPeguOHR3lyy7IsiTOxU5b
+	 T9zTx86IyKMa+V/9oYZDqBdTR/XJlojICOFsIYJYCGpGI9Odl8HdAR3PdnzQzX6/VQHla
+	 7Nr35tgLVWcSY3MpI3aeX/kQXJ+5tcNLMhu9zjkCq+K5m0MvweEguag52NNQXG5fSjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 99B4A606A31C;
-	Mon, 30 Nov 2026 14:14:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99B4A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=qNdLpmp2nr
-	+qpBhB7SpvttU9c5RNZshIRyDGLNKNu7U=; b=401qPmHGC8bh/MORa22wS71XBf
-	izSl7VgHo429BS9nLjqrZ1A1X3wtWy8h90/nI9P51bD66AREMNSyY4SeTuOjEpRB
-	7oiieNjW+UbUK4g8aIYWXXABTGjnJVF/RaZ1TU0o/HkZXe6CjLPAekHRLzAmxx3W
-	e/PrG9JQhDEOWzzJg=
-Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBGawG1hA1rNrFpAg--.52972S2;
-	Mon, 30 Nov 2026 22:14:14 +0800 (CST)
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: Johan Hovold <johan@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>
-Subject: [PATCH] tty: port: fix hangup of a reopened tty
-Date: Mon, 30 Nov 2026 22:14:13 +0800
-Message-Id: <20261130141413.10581-1-25031212351@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvczYcgA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4997606A320;
+	Mon, 30 Nov 2026 14:20:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UvczYcgA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C88821F0092A;
+	Mon, 30 Nov 2026 14:20:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796048434;
+	bh=9TarlZ99nQ5Hy5pYw8hwe/JGpK7QURPk7bm55qLC3eY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=UvczYcgAwuMhr2jCVfAUgdaXaeCl3I9QWl2ovKokNd4YWrsJO9HeXpeMPY+ZepJNm
+	 zj8ZsdHQx2uZm8/KrqXAlgVPlNG+4oGhyWZ8Gz32Mv0CULnl9P/p3olh7AOChuNIyl
+	 0Tr4Z2Glf3SGzysmT3GrN+K9AUSrUN8bvdOngkFxk5OvO7OeZ9fuYwN6xqy2OupkFE
+	 fdVaA0nYzUztoxSkzqTZmWGJ5LigOrUYVyaVCElTf2HCW4sYzbTda1+C0P35fhdLau
+	 8rjPyCB14f4l8fBM6p73aKGR8HzwzgaJ4+pRArRIfswenH5uKFuIhntnOjq4WJ1DMW
+	 qTlUdnhds3APQ==
+Date: Mon, 30 Nov 2026 14:20:23 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
+	David Rheinsberg <david@readahead.eu>, Hugh Dickins <hughd@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, Alex Shi <alexs@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Pedro Falcato <pfalcato@suse.de>, 
+	David Rientjes <rientjes@google.com>, Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Arnd Bergmann <arnd@arndb.de>, 
+	Stephen Rothwell <sfr@canb.auug.org.au>, Muhammad Usama Anjum <usama.anjum@arm.com>, 
+	codalist@coda.cs.cmu.edu, linux-mm@kvack.org, Andrei Vagin <avagin@gmail.com>, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] coda: never point a file's f_mapping at a
+ container's mapping
+Message-ID: <aw2EjGyP_g-VGVGf@gremlin>
+References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
+ <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
+ <20261127124428.f1f66c6244d3e5c2811f56de@linux-foundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,89 +70,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkBGawG1hA1rNrFpAg--.52972S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7CrW3uF1rZFyUGryrZw48Crg_yoW8trW5pa
-	98JrW5tFWkJFnrCa13Ja13uFW5C3Z2va4xGrZrA3yUArn8uwn0kr1F9r909r1rCrs2yFyF
-	yr45JFyUCFy3urJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVWxJr0_GcWlnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jr
-	ylYx0Ex4A2jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
-	rwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_Xryl42xK82IYc2Ij64vIr41l4I8I3I
-	0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWU
-	GVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI
-	0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0
-	rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJbIYCTnIWIevJa73UjIFyTuYvjxU42NtUUUUU
-X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUND2sMP9rOpAAAsu
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127124428.f1f66c6244d3e5c2811f56de@linux-foundation.org>
 
-Drivers rely on tty_port_tty_vhangup() to synchronously hang up their
-port before releasing port resources at deregistration (e.g. on physical
-disconnect).
+On Fri, Nov 27, 2026 at 12:44:28PM -0800, Andrew Morton wrote:
+> On Fri, 27 Nov 2026 19:45:40 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+>
+> > Coda file systems stack differently from other stacked file systems.
+> >
+> > On mmap(), coda_file_mmap() switches both the Coda inode's i_mapping and
+> > the Coda file's f_mapping for the mapping of the container file. This
+> > causes two problems.
+> >
+> > Firstly, the container file may not remain pinned, at which point this may
+> > result in a dangling reference in coda_file->f_mapping, and so a
+> > use-after-free in mmap() or lseek().
+> >
+> > This can happen when you open the same inode across two files, mmap()'ing
+> > in one, which assigns the i_mapping, and open()'ing another, which assigns
+> > that i_mapping to the file's f_mapping, if the cache manager gave the two
+> > files different containers. Each file pins only its own container.
+>
+> Yeah, I hit this while getting
+> tools/testing/selftests/mm/memory-failure.c to work on all Linux
+> filesystems.
+>
+> > --- a/fs/coda/file.c
+> > +++ b/fs/coda/file.c
+> > @@ -182,7 +182,6 @@ coda_file_mmap(struct file *coda_file, struct vm_area_struct *vma)
+> >
+> >  	cii = ITOC(coda_inode);
+> >  	spin_lock(&cii->c_lock);
+> > -	coda_file->f_mapping = host_file->f_mapping;
+> >  	if (coda_inode->i_mapping == &coda_inode->i_data)
+> >  		coda_inode->i_mapping = host_inode->i_mapping;
+> >
+>
+> I had this change.
+>
+> > @@ -248,6 +247,19 @@ int coda_open(struct inode *coda_inode, struct file *coda_file)
+> >
+> >  	host_file->f_flags |= coda_file->f_flags & (O_APPEND | O_SYNC);
+> >
+> > +	/*
+> > +	 * On mmap coda_inode->i_mapping is updated to point at the mapping of
+> > +	 * the mmap()'d file's container, and do_dentry_open() propagates that
+> > +	 * to coda_file->f_mapping.
+> > +	 *
+> > +	 * However coda_file's container may differ, in which case the lifetime
+> > +	 * of that mapping may not match that of coda_file.
+> > +	 *
+> > +	 * To avoid a dangling pointer, reassign the mapping to the canonical
+> > +	 * one.
+> > +	 */
+> > +	coda_file->f_mapping = &coda_inode->i_data;
+> > +
+> >  	cfi->cfi_magic = CODA_MAGIC;
+> >  	cfi->cfi_mapcount = 0;
+> >  	cfi->cfi_container = host_file;
+>
+> But not this one.
+>
+> Is it truly needed, or is it a future-safe defensive thing?
 
-tty_vhangup() does nothing if the tty has already been hung up.  If the
-tty is reopened while still being referenced by another process, the new
-open may reactivate the port, but TTY_HUPPED is only cleared once the
-open has completed.  A hangup request during that window is therefore
-dropped and the port remains initialised while the driver tears down its
-port data.
+It's absolutely needed, yes. mmap does:
 
-A blocking open then ends up calling into the driver (e.g. dtr_rts() or
-carrier_raised()) with the port data already gone.
+  	if (coda_inode->i_mapping == &coda_inode->i_data)
+  		coda_inode->i_mapping = host_inode->i_mapping;
 
-Make sure the port is shut down after tty_vhangup() also when the tty has
-already been hung up.
+And do_dentry_open() does:
 
-This was found while analysing a NULL-pointer dereference in
-pl2303_dtr_rts() on disconnect.
+	f->f_mapping = inode->i_mapping;
 
-Fixes: b48820de8c1a ("tty: port: fix tty_port_tty_vhangup() race")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
----
- drivers/tty/tty_port.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+So removing the coda_file->f_mapping assignment there doesn't save you. It only
+addresses things at the point of mmap not open().
 
-diff --git a/drivers/tty/tty_port.c b/drivers/tty/tty_port.c
-index 4ca4796d1309..756a43e0b323 100644
---- a/drivers/tty/tty_port.c
-+++ b/drivers/tty/tty_port.c
-@@ -438,10 +438,23 @@ void tty_port_tty_vhangup(struct tty_port *port)
- 	tty = tty_port_tty_get(port);
- 	mutex_unlock(&port->mutex);
- 
--	if (tty) {
--		tty_vhangup(tty);
--		tty_kref_put(tty);
--	}
-+	if (!tty)
-+		return;
-+
-+	tty_vhangup(tty);
-+
-+	/*
-+	 * tty_vhangup() does nothing if the tty has already been hung up.
-+	 * A concurrent reopen may however have reactivated the port while
-+	 * TTY_HUPPED was still set (it is only cleared once the open has
-+	 * completed), so make sure the port is shut down here as well.
-+	 */
-+	tty_lock(tty);
-+	if (tty_port_initialized(port))
-+		tty_port_hangup(port);
-+	tty_unlock(tty);
-+
-+	tty_kref_put(tty);
- }
- EXPORT_SYMBOL_GPL(tty_port_tty_vhangup);
- 
--- 
-2.34.1
+So you can still end up with a dangling pointer.
 
+The fundamental issue here is that state with 1 lifetime (container
+mapping) is being tied to an inode with a separate lifetime.
+
+And there's nothing holding a reference or expressing the dependency, meaning
+you get a dangling pointer if the container manager does something insane.
+
+(BTW I actually merged 2 AI patches into one for this fix, the original
+solutions were kinda horrible, this makes it into one cohesive change).
+
+>
+> If the latter, Tested-by-me:.  If the former, Mostly-tested-by:me.
+> Either way, Acked-by:me.
+
+Thanks!
+
+To make David's life easier (I assume he's taking?):
+
+Acked-by: Andrew Morton <akpm@linux-foundation.org>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+
+>
+>
+> It's always seemed a big wart that file->f_mapping even exists.  We
+> should get that via file->f_inode->i_mapping!  But you-know-what tells
+> me that "/dev/mem sets the opened file's f_mapping to the shared
+> I/O-memory mapping; /proc/bus/pci does the same.  Their f_inode still
+> identifies the device or proc entry" so sigh.
+>
+
+Yeah anything that is changing state like that like this is very sketchy. And we
+definitely shouldn't have allowed it.
+
+Or an mmap hook with a pointer to key kernel state...
+
+--
+Cheers, Lorenzo
