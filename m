@@ -1,83 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796027184;
-	b=uUmZ/swd1Yqp41D7skidU+Z6fiZtFlOn8+qWkJEU1HQISX61VF27EApj8GWq98smW02X
-	 ZqCWLhUI2VSb8Gx++9mp99tF0SKWoakwcm0f8V0sHWLSWSF7o8s2w30/q+tp971HXFh2P
-	 1bW3wzr8qTG1xCdSMYHPFfoGd/U3mj878BeTC7Fvg8bcbU+5nJTHcYvU4d6Q0srCbxVSE
-	 PjHvboqW+nekjiUtX8X5906cGVbDRSd+/wA2xRuKNNy6DdXZllIDc0ENztisu8wIE+QGB
-	 P/wQA5+NhHL42WQ+2p9riTfYRY5vrHQ54MFAy2R/8Z1bPIMkhgEV7/yidaM0vk6+SUw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796027184;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=zCRoFKKzvA/H3toNkFBjhzfDUkTeW8WIpVMx1T+XruE=;
-	b=joZ6FK+Y2XJ0xIcvEY9VrVa2qTG3Cl4WlVpP/Li69xupvQ18zk5+t4p71SLBDDKjdB5x
-	 jErGHLl8ew4aCCmIHj1NM4OoCI+EBiAO5GX8Pm3NsysAGruYT5EHsQ7H18IcKAmQ9m2i4
-	 65bE4q1X7t01pK5y/n8cAZgDRrdmOzrjsroHuNvjxiNKiU7LM33GVTC3YQ5BScnvfMq0t
-	 t5LEpbjuvZXzKwHhBv2zVIr1YRXhSeDakVRo0biPYp21bdthzwLonckPN8kdPz20Moqe+
-	 4T0XLH6m8iPJuWLlJosyFr3a3GvzeKJbmZ4FosYbS/Efva8vE4wQfF8s88aRrnYihFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P2KcpbMt;
-	arc=none smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796027381;
+	b=3W5/+B4p/GyGRhdEJEIh21pvNewnlXAq8aRX4O1dU9OKvt15qfCS4JJWz6ZJPlLtUd6u
+	 hJ4A/Rgefg7Ix2HTgrTroNdCYoD2kEwDAWAvN/Zn3oJM00DCc7aOpMWDcE12e2XpOiV25
+	 Myv29V+/071DLXUTVFwqqMVeF+dKgNc2wLk+TiPkBXWrsRKYSl3U0ykhja59yddy/mqCM
+	 K4zpRoRCcOsQeoJfp7OoJGhOjlENyRkvqcWbFRiBnCNYpHvKt/PZjBU8ifaqoISJsdH5R
+	 V4qTN8ZL/zQNP8mjeGvwScT5mYk+n2/isFG7OtghS8DwdmJeyhK1rXfWjFZxcXF3rUw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027381;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=7mL7HJUcyYrTbjTjb4XPGfTSwsvHrvMck805i4ddgkc=;
+	b=C8yMyYk7FwczWbGueOb/GpVUmJJjLfsfATUAci8g8Fpg1Pbgip3FB/P7uLUaQxh6Wmte
+	 6J09E/Do/NIGkw4Vpgol+KQjiySepIaIr7KZFEo8XJUzCq+UiMjhBl8xHcPZ2kA0rfBB9
+	 R16V4IeTMk+uHK5lvN1MKrnh+I5VkjJXgI5cNlDKNJr03yHHbbN/bnxpqGWVkAUKccUn5
+	 13VfbH40u2OvJUmwyMKh/E5fCef3ZZOgdZ6bKxWtYWN4jMmgDXODF+IxaO81FPRKxAtPz
+	 cSEtPZJw7KthG4jHFTJyU+4fMmy8J/85W/DrBRQSTWDsVS6ubtZlhmFAQ40jCXzq5ng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Cb7IdGeW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
+Received: from sender5-op-o12.zoho.com (sender5-op-o12.zoho.com [165.173.182.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEED6606A31C;
-	Mon, 30 Nov 2026 08:26:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEED6606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6788C606A32F;
+	Mon, 30 Nov 2026 08:29:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6788C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P2KcpbMt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796027183; x=1827563183;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=zCRoFKKzvA/H3toNkFBjhzfDUkTeW8WIpVMx1T+XruE=;
-  b=P2KcpbMt2iROC8Jm5fQ95n6Da+XK2rRU3xz6XBdanrCbdO2wrv8nooVa
-   +YdpZsj41qNpVmTycE7CAuR14nX+2BHU47tVy3HrojGSWgm4FcqpncR3h
-   ggd8Wd/VfWwusKT+oT0mnsh59BfbJuLbSvFdyP8HTa0GAfw5iZm2m6Goe
-   QvPon4o3MweHqUK+I6i6r/jKfCCWu1LSAsCX8EhUofEy6yc6EaVTZNT/F
-   e2mUW/KxwztWSDF6fbyppAwnP7Pp+BeuK2cB36icdvn1zCtItgHBvAmAk
-   QDvXQ1G10jpfNv+ofeejJQGDFtYGsGc6cG3+PliHLeIJGLKMuYaORhUqd
-   Q==;
-X-CSE-ConnectionGUID: 9d/zARfsSHup8Ie7gJR3vg==
-X-CSE-MsgGUID: bjoHci9ZS+KDiO0vA0dgsA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4867960"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4867960"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:26:23 -0800
-X-CSE-ConnectionGUID: 4TlGqQGtS8CAiI4jiGiV1Q==
-X-CSE-MsgGUID: NL7yHEfxT5eqIUsakuGh2A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12864159"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.62])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 00:26:21 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with ESMTP id BD86B11FBCC;
-	Mon, 30 Nov 2026 10:26:28 +0200 (EET)
-Date: Mon, 30 Nov 2026 10:26:28 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: petrkr@petrkr.net
-Cc: Michael Riesch <michael.riesch@collabora.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: i2c: imx415: Use the new VBLANK value for SHR0
-Message-ID: <aw0zNIIy-QmFuM6O@kekkonen.localdomain>
-References: <20261128-imx415-vblank-fix-v1-1-0878e9928fd6@petrkr.net>
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Cb7IdGeW
+ARC-Seal: i=1; a=rsa-sha256; t=1796027369; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=fqI7iRNGPNtnstHtkJdQVYKw1H6UGGcS7hPljpnucA95/WsJ8D71hTHnoPF1ohSy1gkNUe82SjhTJMQajc6fPlAHZaNU541kc9k/qkTQO4avUhCGa6AQlhP9C/g6aFE8+oiMYPD7+y72yeGU+oU3Z+RwYMLUM8jTfldFeIv6KoI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796027369; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=7mL7HJUcyYrTbjTjb4XPGfTSwsvHrvMck805i4ddgkc=; 
+	b=OT8WTUk20w3gBN5vE2YgnN8tcO6JTjBGhfoL2QYmWM0TU24evv0U4uJjwznTTKUWgF3HmElDP8o4edmqYwn/zIwG9ktzUfsZoSFtTBpG57gXDc4grsPftODb6BVW3H0OLCLNxn/9Jb3LngEWwMSUZEGZJ7XO4QGP/EIDkBVY+xA=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
+	dmarc=pass header.from=<michael.riesch@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=Cb7IdGeWdK3QhY7hWKWufSSLybZMKNqLA6XFQOIDZGW3G5X3GoXR0qHkxFuYjLzx8AuIiAYMwPxQT4XjHxCkxhXqeVMe1AT8HSzRmGHb1tcMS2iI9egWDOIWa6F8BaqfKc/fE1gFutjAA5npQHm3+ax6DTmtLrq1ABhZOtg4CyE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=7mL7HJUcyYrTbjTjb4XPGfTSwsvHrvMck805i4ddgkc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796027367107810.7393581120604;
+	Mon, 30 Nov 2026 00:29:27 -0800 (PST)
+Message-ID: <5edd0889-401f-4ce8-935e-582f269e9d3a@collabora.com>
+Date: Mon, 30 Nov 2026 09:29:23 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,15 +58,26 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: i2c: imx415: Use the new VBLANK value for SHR0
+To: petrkr@petrkr.net, Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil@kernel.org>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261128-imx415-vblank-fix-v1-1-0878e9928fd6@petrkr.net>
+Content-Language: en-US
+From: Michael Riesch <michael.riesch@collabora.com>
 In-Reply-To: <20261128-imx415-vblank-fix-v1-1-0878e9928fd6@petrkr.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
 Hi Petr,
 
-On Sat, Nov 28, 2026 at 01:31:53AM +0100, Petr KracÌk via B4 Relay wrote:
-> From: Petr KracÌk <petrkr@petrkr.net>
+On 11/28/26 01:31, Petr Krac√≠k via B4 Relay wrote:
+> From: Petr Krac√≠k <petrkr@petrkr.net>
 > 
 > When V4L2_CID_VBLANK is set, imx415_s_ctrl() writes the new VMAX and then
 > falls through to the exposure case to program SHR0 = VMAX - exposure.
@@ -107,11 +89,19 @@ On Sat, Nov 28, 2026 at 01:31:53AM +0100, Petr KracÌk via B4 Relay wrote:
 > requested one (for example when the frame rate is changed).
 > 
 > Take the VBLANK value from the control being set instead.
+
+This patch:
+https://lore.kernel.org/linux-media/20261018-fix-imx415-vblank-exposure-sync-20261018-v1-1-920383f39185@gmail.com/
+was submitted a while ago, can you check whether this fixes your issue?
+
+Best regards,
+Michael
+
 > 
 > Fixes: 3bcae55ab96a ("media: i2c: imx415: Add read/write control of VBLANK")
 > Cc: stable@vger.kernel.org
 > Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Petr KracÌk <petrkr@petrkr.net>
+> Signed-off-by: Petr Krac√≠k <petrkr@petrkr.net>
 > ---
 >  drivers/media/i2c/imx415.c | 9 +++++++--
 >  1 file changed, 7 insertions(+), 2 deletions(-)
@@ -150,15 +140,17 @@ On Sat, Nov 28, 2026 at 01:31:53AM +0100, Petr KracÌk via B4 Relay wrote:
 >  		/* clamp the exposure value to VMAX. */
 > -		vmax = format->height + sensor->vblank->cur.val;
 > +		vmax = format->height + vblank;
-
-How about sensor->vblank->val here?
-
 >  		ctrl->val = min_t(int, ctrl->val, vmax);
 >  		ret = cci_write(sensor->regmap, IMX415_SHR0,
 >  				vmax - ctrl->val, NULL);
 > 
+> ---
+> base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+> change-id: 20261128-imx415-vblank-fix-32d83a43da46
+> 
+> Best regards,
+> --  
+> Petr Krac√≠k <petrkr@petrkr.net>
+> 
+> 
 
--- 
-Regards,
-
-Sakari Ailus
