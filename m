@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796042019;
-	b=xg3gkM784+sOli5LVbIFIdL9Ii1RqdwujNiDlfjJSd72MWwvAgWeq0CwVPjn4h1vprHw
-	 wD0TyeuUGD53KPlUGy7JMBlhJnCpHQQArhJ3NwjDS1yjEsrRTD+biFDQ9wJScfUfFIT36
-	 3sLFldifeA+gBIw6X3BU60MmKuvdJJb/Zbkm9sfl7YUG1QK073oPrcWWC3OpFxMqmhPdc
-	 77HnOt3BFyk2URjKk9ikOpZj7G4Wpw/QxeqQPLlYbAC4e2p11VfJTI2wyZJUkcLV2rJ5w
-	 yuhkTpUpo11XmuXBpD5RH8Ut493wcf5hx+aETj8vgcy2rrX3JXrTO2KUsBmDAxX+YIQ==
+	t=1796042115;
+	b=oIjszGOn9Q7CKte+5jzGmS0mt9QN6l3RWtDskVERbomfHWmgLEhSmo+d0wKVBEXIzkeW
+	 fdSTzNJ5Wn6wZcrODOQZutQKH2quoBdkONl6+2s6j50wvjq6uk7DRfA9yoqdue6D+mPh1
+	 yJN6TAgGWjkemwC71UElcl8bs4ugpXd9SZfEzCTsb9qxC1Bn7qA1jlWGD9orZjkuHdOqd
+	 TJPGT8PI/GTfYdeBkA6+CUQmXzstTzMaQL9D1+rF0PIT2svg3ziC7s89aY2zS3u6W2lQX
+	 XgtLAJIXIRgPPNIqe3nbEo8/Hw0V3U4RtvvKULcX7jJemjFlplX0iltFuug6R6jr8oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796042019;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DedeKt8BxWhOI/kwg8Fu5E1ZH4NFZC5HAJeOlzFKEik=;
-	b=x4OhDic5V0VqDSbK+AG9T6px+QJpjaew202Oi3Nr2Ufa4O+lKLyy0LcBKeuCth2r4bsD
-	 ViE4ZhmtqE4lB+RIr6PZBrMrU5ttW9A4cUtqoVh8VtMUU3thOJTMWVn8dmkRjQfL4Yizm
-	 Q9pU2HvGv6ssL6fT/il9FPSaBWV4GrHxEhtszQeC1J9ncGMZoH4soN6vWd8fjhIf9Dewv
-	 KdVu9HWPJ53iPxZdDvs48KIrz3dxNblWWkoxn3HpMs/JD6vOhf+N8Ol0YHGL5JWU4PC9H
-	 VcO5CMG/SJ2skTBQfWRX3Si2WlWd06PKwF7zb4bPolQksBIZHjKk0+jglB0nfTSavSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796042115;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=+KXHZeba7pXIVz42evidt8b5S1UaVwwuZYyNZNpxoMU=;
+	b=r/o6OSTades0rRyUgoLdt9pPFBHbFAC7GC3/C+vnB9r3VNJtzfGp0p2/fLiyba3S/ORh
+	 uxkujShosFXElWrcj2uof40FIBcMJfSA0MU2tc1Q0Oxs5A+kyatUHdguldXRWaAscE0ap
+	 xlypeAX91mTKRTM7nKexaO2X15JaajoMMO0n5lRWCcmPIuS9PjsOapnJ4Vbd8heVr3c06
+	 ndcC4dL9a5NisnKE9teS1yCr5MTWK8mnPZULL4YIYneUuYMYgd5qBPbz38nt4C1lh0AE0
+	 XeUt6OloXOe9dOwakc9aHKFdnZ3VIc+7EkuAK0qPdj2OGvRaLXUu+4BE9oiA87ILR1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SIqBEej6;
-	arc=none smtp.remote-ip=91.218.175.38
-Received: from mta0.migadu.com (out-38.mta0.migadu.com [91.218.175.38])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OhYkkHYT;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E6D606A31C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 12:33:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1E6D606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85190606A320;
+	Mon, 30 Nov 2026 12:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85190606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SIqBEej6
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=LbtLlU0moLw+ma2hXZX2UxE9DkqQOYW35hJ24Nt0xMA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796042017; v=1; x=1796646817;
- b=SIqBEej6aQ9hbjhdKIT2X+yjAMJtsa3SGARXzauHw0K0j2/RjC97TYmRRYpm8oRvgJ+FucgQ
- VgoDiic6LAGi6/JnC2jwPLCntJJfBdPH9srDrLT4YpEoG2ZWEkLcTeUppr/RWdMdYzGePE2aAvb
- 1zmJ59g0ITq4P7hxs0XnNjJs=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bda32b5d19a697a5;
-	Mon, 30 Nov 2026 12:33:36 +0000
-X-Mizu-Trace-ID: bda32b5d19a697a5
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8c67417f-0d76-46db-80c4-ad7a18617de3@linux.dev>
-Date: Mon, 30 Nov 2026 20:33:25 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OhYkkHYT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796042115; x=1827578115;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=+KXHZeba7pXIVz42evidt8b5S1UaVwwuZYyNZNpxoMU=;
+  b=OhYkkHYTl/vVOsXTwMQweretxVhquPwQbuo6y3Xsebmp4ut1qP2ViOME
+   /bBKEiAHk9ku9IOqj7qyvB1Lma8dqzRLQ/Xi7xzRmy0ioUvVq3A3Qv7xh
+   lGX6vVHLk2bwrXuhTdPJdOxUNVTOFREfY6YhWHH6D0HgOz2g2c8bl1d20
+   dIZkSba3iI1QCR7vyg7VS3yNcDr6aq9vcxGljhF+HlfyMp9qasNT2BIDg
+   1P/nORW0Tty4ojhW3DVDpERkC2hjxahmCgt/3RHi/7sqoYAZd+weujB89
+   61XZ+OR6fX+waO41SEtGx+aP7FEoP7B+chwR4ZytvfbZZDalvpoBGBWqs
+   w==;
+X-CSE-ConnectionGUID: uiD3a7o/SNaBmySZNzu80w==
+X-CSE-MsgGUID: 11VGVuNQSXKIBKgX2lThzA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4776878"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4776878"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:35:14 -0800
+X-CSE-ConnectionGUID: xdUQ34MfR0ypITAVmtQewQ==
+X-CSE-MsgGUID: URQ28Wm6QAej40SbHgPZJA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="12920358"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by orviesa007.jf.intel.com with ESMTP; 30 Nov 2026 04:35:10 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id B0A6799; Mon, 30 Nov 2026 13:35:09 +0100 (CET)
+Date: Mon, 30 Nov 2026 13:35:09 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Juan Yescas <jyescas@google.com>,
+	Amit Sunil Dhamne <amitsd@google.com>, kernel-team@android.com,
+	linux-usb@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 3/4] usb: typec: tcpm/tcpci_maxim: fix vbus regulator
+ UAF on unbind
+Message-ID: <aw1tfTRkPcXYxZOL@black.igk.intel.com>
+References: <20261125-max77759-wait-v2-0-9914b985c00b@linaro.org>
+ <20261125-max77759-wait-v2-3-9914b985c00b@linaro.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,62 +91,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5.15.y v2] khugepaged: fix readahead lock inversion in
- collapse_file()
-To: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org
-Cc: syzbot+16bf7cd0ebeb1de93aa5@syzkaller.appspotmail.com,
- Pedro Falcato <pfalcato@suse.de>, "David Hildenbrand (Arm)"
- <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>
-References: <20261127081618.31491-1-lance.yang@linux.dev>
- <2026-11-28-1-daily-reply-0027@kernel.org>
-Content-Language: en-US
-From: Lance Yang <lance.yang@linux.dev>
-In-Reply-To: <2026-11-28-1-daily-reply-0027@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261125-max77759-wait-v2-3-9914b985c00b@linaro.org>
 
-
-
-On 2026/11/30 02:59, Sasha Levin wrote:
->> We need to release those folio locks before starting readahead. On a page
->> cache miss, roll back first, populate the collapse range, and retry once.
+On Wed, Nov 25, 2026 at 12:16:57PM +0000, André Draszik wrote:
+> Unbinding the tcpci_maxim driver triggers a use-after-free in
+> regulator_disable() if the driver has acquired the vbus regulator:
 > 
-> Both the 6.1 and the 5.15 backport retry with the same huge page
-> ("goto retry") after collapse_file() has already inserted it into the
-> page cache. These trees lack a2e17cc2efc7 ("mm/khugepaged: maintain
-> page cache uptodate flag"), which keeps the new page out of the page
-> cache until the collapse succeeds. So a racing lookup can hold a
-> reference to the locked, not-uptodate page and wait on its lock; the
-> rollback unlock_page() can hand it the lock, and the retry then
-> re-locks the page with __SetPageLocked() and sets ->mapping again. Two
-> tasks then hold PG_locked, or a waiter treats the not-uptodate THP as a
-> normal page cache page. This is from reading the code, not reproduced.
+>     Unable to handle kernel paging request at virtual address
+>     006b6b6b6b6b6bb7
+>     pc : regulator_lock_recursive+0x20/0x218
+>     lr : regulator_lock_dependent+0x198/0x2c0
+>     Call trace:
+>      regulator_lock_recursive+0x20/0x218 (P)
+>      regulator_lock_dependent+0x198/0x2c0
+>      regulator_disable+0x4c/0x100
+>      max_tcpci_set_vbus+0x70/0x108 [tcpci_maxim]
+>      tcpci_set_vbus+0x44/0x100 [tcpci]
+>      tcpm_reset_port+0x13c/0x288 [tcpm]
+>      tcpm_unregister_port+0x70/0x120 [tcpm]
+>      tcpci_unregister_port+0x24/0x68 [tcpci]
+>      max_tcpci_unregister_tcpci_port+0x18/0x30 [tcpci_maxim]
+>      devm_action_release+0x1c/0x30
+> 
+> max_tcpci_set_vbus() obtains chip->vbus_reg lazily via
+> devm_regulator_get_exclusive(). When the regulator is acquired after
+> max_tcpci_probe() has queued max_tcpci_unregister_tcpci_port() with
+> devm_add_action_or_reset(), devres releases resources in reverse order
+> and frees the regulator handle before max_tcpci_unregister_tcpci_port()
+> unregisters the port and max_tcpci_set_vbus() accesses chip->vbus_reg.
+> 
+> Switch to regulator_get_exclusive() and register a devres cleanup action
+> for regulator_put() before tcpci_register_port(), so the port is
+> unregistered and tcpm_reset_port() disables VBUS before the regulator
+> handle is released.
+> 
+> Fixes: 0c8935642cb0 ("usb: typec: tcpm/tcpci_maxim: deprecate WAR for setting charger mode")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: André Draszik <andre.draszik@linaro.org>
 
-Ouch ... I missed that some upstream fixes hadn't made it into
-6.1.y or 5.15.y.
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
-On 5.15, v2 also skipped an existing page_count() check on retry :(
-
-> Could you respin: either free the huge page and allocate a fresh one
-> before retrying, or do the readahead after the rollback and return
-> SCAN_FAIL without a retry? (5.15 already stopped reusing the
-
-Sure. In v3, we drop our reference to that huge page and retry
-with a fresh one.
-
-6.1.y:
-https://lore.kernel.org/all/20261130123040.40795-1-lance.yang@linux.dev/
-
-5.15.y:
-https://lore.kernel.org/all/20261130123237.41399-1-lance.yang@linux.dev/
-
-I've tested both backports. Thanks for catching this!
-
-Cheers, Lance
-
-> huge page when page_count > 1 in 033b5d775511 ("mm/khugepaged: fix
-> filemap page_to_pgoff(page) != offset").)
+> ---
+>  drivers/usb/typec/tcpm/tcpci_maxim_core.c | 16 ++++++++++++++--
+>  1 file changed, 14 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/tcpm/tcpci_maxim_core.c b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
+> index 2bb306b6b1f9..2e6a8906fb32 100644
+> --- a/drivers/usb/typec/tcpm/tcpci_maxim_core.c
+> +++ b/drivers/usb/typec/tcpm/tcpci_maxim_core.c
+> @@ -209,8 +209,7 @@ static void process_rx(struct max_tcpci_chip *chip, u16 status)
+>  static int get_vbus_regulator_handle(struct max_tcpci_chip *chip)
+>  {
+>  	if (IS_ERR_OR_NULL(chip->vbus_reg)) {
+> -		chip->vbus_reg = devm_regulator_get_exclusive(chip->dev,
+> -							      "vbus");
+> +		chip->vbus_reg = regulator_get_exclusive(chip->dev, "vbus");
+>  		if (IS_ERR_OR_NULL(chip->vbus_reg)) {
+>  			dev_err(chip->dev,
+>  				"Failed to get vbus regulator handle\n");
+> @@ -221,6 +220,14 @@ static int get_vbus_regulator_handle(struct max_tcpci_chip *chip)
+>  	return 0;
+>  }
+>  
+> +static void max_tcpci_put_vbus_regulator(void *data)
+> +{
+> +	struct max_tcpci_chip *chip = data;
+> +
+> +	if (!IS_ERR_OR_NULL(chip->vbus_reg))
+> +		regulator_put(chip->vbus_reg);
+> +}
+> +
+>  static int max_tcpci_set_vbus(struct tcpci *tcpci, struct tcpci_data *tdata, bool source, bool sink)
+>  {
+>  	struct max_tcpci_chip *chip = tdata_to_max_tcpci(tdata);
+> @@ -514,6 +521,11 @@ static int max_tcpci_probe(struct i2c_client *client)
+>  	chip->data.cable_comm_capable = true;
+>  	chip->data.attempt_vconn_swap_discovery = max_tcpci_attempt_vconn_swap_discovery;
+>  
+> +	ret = devm_add_action_or_reset(&client->dev,
+> +				       max_tcpci_put_vbus_regulator, chip);
+> +	if (ret)
+> +		return ret;
+> +
+>  	max_tcpci_init_regs(chip);
+>  	chip->tcpci = tcpci_register_port(chip->dev, &chip->data);
+>  	if (IS_ERR(chip->tcpci))
+> 
+> -- 
+> 2.56.1.831.g720f3f5937-goog
 > 
 
+-- 
+heikki
