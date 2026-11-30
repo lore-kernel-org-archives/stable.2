@@ -1,76 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060114;
-	b=Bd+GXqQb5/8f9mroj/uboBQr+sfGyGS84/ACm/9KsaPuN3XK6hg52yjkXQP2bVyYx83y
-	 sPr9q9TQUlVKIj5t3J+/Q9I4BKbLUXGFNb72mbtLh+leBfowsb1OSlFOix348i6aDJkmL
-	 VZl4wKk1IyCpg7E7iVuSAS1nwrEU5V2Q3UUpIaJkpa+igEWBVURTTqLv4NgLVLUtwvtxu
-	 W/BzhepdDtYK1kwdbnSiNevyLjZK6TN58mAidijMs9nuXhSl62P+ClP58QDm1OSiHpQHa
-	 n1YrXj9gUkKR6CoQhwDkxEAUXax73ARh5RH1ynNTx9Rkz8fIGCDtTfi94G99IP24UiQ==
+	t=1796060201;
+	b=aMV2H/v351EZFcuiPbbK1fm512EuCfqfYvQdnG3LSNaEmVC6XlRAFXNH8uQNwue6cwaq
+	 +BXpmbx5UfJ8VScLJNJusJg8E6fLVBLRuORU/s/HWQC08jHUW9IYaIbxf6MclYZHxaLeX
+	 eUQ68afe2Fd7+btSKgaqihVBCHsNLNCw0823rNEdaUXxW5/jyCCpoAdLu3nmkLjOVwxkO
+	 DMIX293NjbtRiBQq31fGrlTSXaKWR6wWrxL7GnMY1l6eYwdDjUWX8lZzfvT+hX3aZcbZT
+	 ui/nKzsTOfK/tPA2+hzXo/YMC3dhSyVgEwkJXEl+K6FFGKJ53fXzOlsuFNZtuT2U6Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060114;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060201;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=82XkjXwNQd/v52rND+7jwhyCxoaOHdRbd9J3MEkxXo0=;
-	b=Vho0fxwVzY0LzZdN87QnO+XbdHcEjNkUXmf9SQ+fioeCQ9rUJdtX0DcHrVBHOG5msbKw
-	 zlwxY/17CC5ow6FabiyQM8j2vIJk0uLSfXdBVXgRZSatslVxDwlSR7kiK+bZuqSA8k9NB
-	 LhE8g3YFgSvC+XMTQLmz5h3v3iBuToqajEIzc/dxfnytIqXrAFCADqzlbClMz/AvaT8hZ
-	 npI/hCUlrjtVchwpHx44qMzmfX59gBO7ZxggqudmCcZbRz93vyDI2OF+tJ3upQpSWGZLV
-	 uJ8P9LQ16lPV0kNPiJmQoYJtN0O8y88BvBuPow9WOZLBLtCUPcY30XUY4MZ5H5K8xOQ==
+	bh=6DvxgUnRO4eu2Sf/kU8CQMzSD9VJqjLmnFDONSJwIAU=;
+	b=LTyK2ss+73LVYuTsDuYBrF7X1h6EIkm7AlbpGJ9g3r0c82cIbU/JYEcyzOytLsXdH4gF
+	 kKHCcj6I+wqwo/3sLvW+ahfcYtOn1BOrt7T/iqSDBX/o1uWU01X/8mBIpomOgNMzIJNuA
+	 YFnsBC6xP2Nmxje4Ulj9qh44ARYZiRdDL05BjwxzQJgBG4cfmQagTr8ZXrPfImqWB2IEt
+	 YNw3rynKFgutCSISD3VuUEq9d8NLBhxXBczlPtDzH4CaTEgZZIERjSWoYw8ezITJhDKpo
+	 NnKXMjopnNkZTSRQR3HMUJTFIhwx5wS/e4FCNHbgBtwd2FAEEKGoOUP42+CDK4k/28A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BwDXry5R;
-	arc=none smtp.remote-ip=91.218.175.20
-Received: from mta0.migadu.com (out-20.mta0.migadu.com [91.218.175.20])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V8HfNp0n;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4A0606A335
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 17:35:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E4A0606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17202606A325
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 17:36:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17202606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BwDXry5R
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hGbp1/bCLuGOaZWmHRht02IlWIvPYmFl4DPbgSqxcpA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796060111; v=1; x=1796664911;
- b=BwDXry5RBPWowBPWMdcreN7ZmHyTtgHSMtkpaOjPP/TbXdC0wATCwK3M8O/ULg87g8lvMaCl
- uV8t75pjHDPQbno7SB9RM9W1A+kh2K7H0TM8K6IxbSEsfaNLxx0EdBg+1sPGqXQrGW4Dfe3t3Ij
- rDgLuMRIPQl0YaExtPNq4Ewk=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3404a2271a4bc3ea;
-	Mon, 30 Nov 2026 17:35:09 +0000
-X-Mizu-Trace-ID: 3404a2271a4bc3ea
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Tejun Heo <tj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Koutny <mkoutny@suse.com>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Christian Brauner <brauner@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Suren Baghdasaryan <surenb@google.com>,
-	"T . J . Mercier" <tjmercier@google.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Meta kernel team <kernel-team@meta.com>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V8HfNp0n
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a358881793so5732145f8f.0
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 09:36:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796060199; x=1796664999; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6DvxgUnRO4eu2Sf/kU8CQMzSD9VJqjLmnFDONSJwIAU=;
+        b=V8HfNp0ntQFMe/Xv49RV5pe3e+7r4Ax/TMiIutWZalIntx6e/XpsPUcHO1jxHHoiV1
+         TqAiSJyR4Iff3ZuEW+i0moEGCzRucXcAJd7kVYbEN2pcNjp+YJtgIzbJ0sg6kux+z5Lr
+         PmeIxhkYqsifttIgUMLcR35i9AXvdH5aoR34GgaJTrzzj6g8CT0pJc82j9LjVXtUyUp/
+         zEhDrFrEdncUcqmSU+FMEb1ZbrLfSNnk6jajDCj5zeo7QpRc6gm3YiWjbeizW+oVT87l
+         CdAzpiyjCzWa6WicbE7s925f2VcniIoYzW7iiSkZ4GS/W8kkmGlF/lIrf6/qCOd4Yvbk
+         npfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796060199; x=1796664999;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6DvxgUnRO4eu2Sf/kU8CQMzSD9VJqjLmnFDONSJwIAU=;
+        b=DgS+5sg1IwCzEi34M+P9OknVx/WgDsSWcnw6OBjl0J2rOBtUQpFqpWnsQXht3XmPEU
+         /HncaLHopY8uwqS9AVXlf7zIelg4S+Xr9p6rvzh08IYF7AXbb+K6Z9R0I7r/Mhf+Hit1
+         xlAWGZU+YD+cAlVTiIa1w0mr4FpgShH9tOtYWyYMCzNfpCZvIGo5ib4LRS/+XJ6cCqYg
+         S8Oiajk338+4mJBd5+rB6xg+uHRhm+qrt/o4edcoAAeTg+N1xh3duYM1YcHISzuWDkK6
+         cZWkp3oSfOirbV/ULcPrL3LA7V52MgpMAH34w2cAmFmDptbyWVW2NCBhbiek17ln3d6Y
+         etUg==
+X-Forwarded-Encrypted: i=1; AL+hErFS8HaiHXYnD7ti9YyymdjE58zVbevqOUFTQj8cwuKVg/CZaCoOpzIK7x5CyOn6VbKqfCIp4LM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Hgeadgqr5hsri5raHKXBMUzuaAe2snpxev4zUWsUB7ojtYPjQ
+	3MSWg7+tAF/+d/9jBfupes0hfGbBmH6eA63LJ5qyoUgd8WCW7Q9zGUE8
+X-Gm-Gg: AZFdTZd2VjDsanJTRZzVbSrGnuMu4oMqtc39ucUfWyHUOPa+ouKZ1YyngHAp7o2oJ76
+	5tixuKmNq4byOBeqh+yEexweQIh65m/HqjRBFpWoMjEBb3ep5wIH05ITcXjAWhG8HKG2LwRGbBe
+	fGzjqAXmit3WumvDiOAjX3lCP5pmFklUW/OLNPgDfjoPOzq/fHDosgxZUarKPoi4/49RxwRgJ7E
+	0YPiHyZ3mE8rQ92gY4gy4EmwUb1HBJteN6YRE0Ps36rVb3QMCxwK/+Y+f/OnsSacbScVonHq7Ru
+	2fkdtfLNxcNPoEhA0NXTikmWFW2SyMbGOZ2nV4i9coxEl/AX01OzczwxM/WXo23705n/4cWcgL8
+	xERJNtLWDMiYeLqdVgnQa8klOC1ZYc1NW0BQGS0JalG20yYIe190WJTYfu5wwseP3777r8Zfmpa
+	KRHvaLGqLBA/Ro/gauURYTlJ7AaxGws7kfei+2e1ZD2lbjVj8Pm/yy4zxBYMUw0yIeFCa/jc8vN
+	n+TVHygnv/uTagwNR1haodQkH5oNgh22OnoKyOUASHnqcZ4/iOjgsxflXH/yyGbty93Nxj2tAea
+	YfbTvBs6+FUKYJAzeDe/A91JevTZTAdNcH2YtJfFQuBRHs4e77UNh9dvsIi751uXccRH+8uF0eu
+	W7sfioLNYNKALHA6u7yw7/voSXY0=
+X-Received: by 2002:a05:600c:5309:b0:4bb:62d5:4ab1 with SMTP id 5b1f17b1804b1-4bb88924a5bmr672847495e9.33.1796060199088;
+        Mon, 30 Nov 2026 09:36:39 -0800 (PST)
+Received: from fedora.pigeon-monitor.ts.net (host-79-29-251-162.business.telecomitalia.it. [79.29.251.162])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865b1sm966167025e9.5.2026.11.30.09.36.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 09:36:38 -0800 (PST)
+From: Lorenzo Ferrari <loreferro01@gmail.com>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>
+Cc: linux-bluetooth@vger.kernel.org,
+	Lorenzo Ferrari <loreferro01@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 04/11] cgroup/freezer: don't update the frozen state of removed cgroups
-Date: Mon, 30 Nov 2026 09:34:18 -0800
-Message-ID: <20261130173425.4117363-5-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261130173425.4117363-1-shakeel.butt@linux.dev>
-References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
+Subject: [PATCH v2] Bluetooth: RFCOMM: Serialize tty unparenting with hci_conn_del_sysfs()
+Date: Mon, 30 Nov 2026 18:35:08 +0100
+Message-ID: <20261130173508.78016-1-loreferro01@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,134 +99,155 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 93618edf7538 ("cgroup: Defer css percpu_ref kill on rmdir
-until cgroup is depopulated"), rmdir can remove a cgroup while an exiting
-task is still linked to it. The task is unlinked later, in
-cgroup_task_dead(). This breaks the freezer counts:
+An RFCOMM tty device is reparented under the hci_conn device of its peer
+by rfcomm_reparent_device(), which calls device_move() with hdev->lock
+held. When the ACL link goes away, hci_conn_del_sysfs(), also under
+hdev->lock, moves the rfcomm tty children of the connection to no
+parent. Two other paths touch the tty's parent without that lock:
 
- - rmdir takes the cgroup out of the ancestors' nr_frozen_descendants only
-   if it is frozen, and a cgroup with an exiting task is not. When the task
-   is unlinked, cgroup_update_frozen() marks the dead cgroup frozen and
-   counts it again in every ancestor. The count stays one too high, so a
-   freezing ancestor reports frozen=1 too early or never.
+ - rfcomm_dev_shutdown() moves the tty to no parent itself;
+ - rfcomm_dev_destruct() unregisters the tty device. device_del() reads
+   dev->parent once on entry and later calls
+   klist_del(&dev->p->knode_parent) for that parent.
 
- - If the removed cgroup was the parent's last unfrozen descendant, the
-   parent is not checked again and stays at frozen=0.
+If hci_conn_del_sysfs() moves the tty while device_del() is between
+those two points, the node has already been removed from the parent's
+klist and its klist pointer cleared, and device_del() unlinks it again:
 
-Clear CSS_ONLINE, fix the ancestors' counts and check the parent again in
-one css_set_lock section, and make cgroup_update_frozen() skip dead
-cgroups. cgroup_is_dead() can now run with only css_set_lock held, while
-other bits of the same flags word change under cgroup_mutex, so use
-READ_ONCE() and WRITE_ONCE() for CSS_ONLINE.
+  RFCOMMRELEASEDEV                   HCI Disconnection Complete
+  device_del(tty)
+    parent = dev->parent (hci0:1)
+                                     hci_conn_del_sysfs()
+                                       device_move(tty, NULL)
+                                         klist_remove(knode_parent)
+    klist_del(&dev->p->knode_parent)
+      klist_put(): knode_klist() is NULL
 
-The parent's check needs the frozen state to cover descendants, so a
-backport needs "cgroup/freezer: check own tasks and descendants for the
-frozen state" first.
+  KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
+  RIP: 0010:klist_put+0x47/0x160
+  Call Trace:
+   device_del+0x1ee/0xc90
+   device_destroy+0x8a/0xd0
+   tty_unregister_device+0x79/0x1c0
+   rfcomm_dev_destruct+0x11a/0x280
+   rfcomm_dev_ioctl+0x1b7/0x1a70
 
-Reproduced in a VM: freeze G/P, kill the only task in G/P/C while its exit
-is held on an fsfreeze'd filesystem, remove G/P/C, and let the task finish.
-G/P, empty and freezing, reports frozen=0, and a later freeze of G never
-completes. This patch fixes both.
+Commit 9b851b09b392 ("Bluetooth: hci_sysfs: Fix NULL pointer dereference
+in device_del()") removed the same race for BNEP network devices by
+limiting hci_conn_del_sysfs() to rfcomm ttys again; for the ttys it is
+still there.
 
-Fixes: 93618edf7538 ("cgroup: Defer css percpu_ref kill on rmdir until cgroup is depopulated")
-Cc: stable@vger.kernel.org # v7.0+, needs "cgroup/freezer: check own tasks and descendants for the frozen state"
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Detach the tty from its parent under hdev->lock, found with the same
+route lookup as rfcomm_reparent_device(), in rfcomm_dev_shutdown() and
+before tty_unregister_device() in rfcomm_dev_destruct(). Every move of
+the tty and its unregistration are then serialized with
+hci_conn_del_sysfs(): either it has already moved the tty, or the tty is
+no longer a child of the connection when it looks for it, and
+device_del() always runs with no parent.
+
+Reproduced on bluetooth.git (77bc0f253ff9) with a vhci controller: an
+L2CAP connect brings up an ACL link, RFCOMMCREATEDEV creates a tty that
+is reparented under hci0:1, and RFCOMMRELEASEDEV races an HCI
+Disconnection Complete event. The window is narrow, so it was widened
+with a 200 ms msleep() in device_del() for rfcomm devices; with it the
+first round crashes as above. With this patch, with and without the
+delay, 100 rounds of each ordering, 100 rounds that also open and close
+the tty (rfcomm_dev_shutdown()) and the syzbot BNEP reproducer ran with
+no KASAN or lockdep report.
+The race was analyzed with the help of an AI
+assistant (Claude); the reproducer and the tests above were run locally.
+
+Fixes: acea6852f32b ("[BLUETOOTH]: Move children of connection device to NULL before connection down.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lorenzo Ferrari <loreferro01@gmail.com>
 ---
- include/linux/cgroup.h  |  2 +-
- kernel/cgroup/cgroup.c  | 33 +++++++++++++++++++--------------
- kernel/cgroup/freezer.c |  8 ++++++++
- 3 files changed, 28 insertions(+), 15 deletions(-)
+Changes v1 -> v2:
+ - Take and release hdev->lock in the same branch of
+   rfcomm_dev_unparent(). v1 took and released it conditionally, which
+   the clang context analysis build rejects (reported by bluez.test.bot).
+   No functional change.
 
-diff --git a/include/linux/cgroup.h b/include/linux/cgroup.h
-index f3c65991acac..7279613d6804 100644
---- a/include/linux/cgroup.h
-+++ b/include/linux/cgroup.h
-@@ -462,7 +462,7 @@ static inline bool css_is_self(struct cgroup_subsys_state *css)
+v1: https://lore.kernel.org/linux-bluetooth/20261130103529.65147-1-loreferro01@gmail.com/
+
+This overlaps with "[PATCH v1 16/16] Bluetooth: RFCOMM: Serialize tty
+device reparenting", which was not applied with the rest of the series.
+An RFCOMM-local mutex serializes shutdown with reparent, but the tty is
+also moved by hci_conn_del_sysfs() under hdev->lock and unregistered by
+rfcomm_dev_destruct() with no lock held. Taking hdev->lock, which
+reparent and hci_conn_del_sysfs() already hold, covers all of these
+paths, so this could replace 16/16. I can share the reproducer if useful.
+
+ net/bluetooth/rfcomm/tty.c | 41 ++++++++++++++++++++++++++++++++++----
+ 1 file changed, 37 insertions(+), 4 deletions(-)
+
+diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
+index 745cf1e4bb..407ef72364 100644
+--- a/net/bluetooth/rfcomm/tty.c
++++ b/net/bluetooth/rfcomm/tty.c
+@@ -74,6 +74,39 @@ static void rfcomm_dev_modem_status(struct rfcomm_dlc *dlc, u8 v24_sig);
  
- static inline bool cgroup_is_dead(const struct cgroup *cgrp)
- {
--	return !(cgrp->self.flags & CSS_ONLINE);
-+	return !(READ_ONCE(cgrp->self.flags) & CSS_ONLINE);
- }
+ /* ---- Device functions ---- */
  
- static inline void cgroup_get(struct cgroup *cgrp)
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index 0fcd2c1b0da9..3972cf413797 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -6426,25 +6426,17 @@ static int cgroup_destroy_locked(struct cgroup *cgrp)
- 	 * further task migration and child creation by disabling
- 	 * cgroup_kn_lock_live().  The latter makes the csets ignored by
- 	 * the migration path.
-+	 *
-+	 * Exiting tasks can stay linked to @cgrp until cgroup_task_dead().
-+	 * Take @cgrp out of its ancestors' descendant counts in the same
-+	 * css_set_lock section, so that cgroup_update_frozen() for those
-+	 * tasks sees @cgrp dead and leaves the counts alone.
- 	 */
--	cgrp->self.flags &= ~CSS_ONLINE;
--
- 	spin_lock_irq(&css_set_lock);
-+	WRITE_ONCE(cgrp->self.flags, cgrp->self.flags & ~CSS_ONLINE);
- 	list_for_each_entry(link, &cgrp->cset_links, cset_link)
- 		link->cset->dead = true;
--	spin_unlock_irq(&css_set_lock);
--
--	for_each_css(css, ssid, cgrp)
--		kill_css_sync(css);
--
--	/* clear and remove @cgrp dir, @cgrp has an extra ref on its kn */
--	css_clear_dir(&cgrp->self);
--	kernfs_remove(cgrp->kn);
--
--	if (cgroup_is_threaded(cgrp))
--		parent->nr_threaded_children--;
- 
--	spin_lock_irq(&css_set_lock);
- 	for (tcgrp = parent; tcgrp; tcgrp = cgroup_parent(tcgrp)) {
- 		tcgrp->nr_descendants--;
- 		tcgrp->nr_dying_descendants++;
-@@ -6455,8 +6447,21 @@ static int cgroup_destroy_locked(struct cgroup *cgrp)
- 		if (test_bit(CGRP_FROZEN, &cgrp->flags))
- 			tcgrp->freezer.nr_frozen_descendants--;
- 	}
++/* Detach the tty device from the hci_conn device it was reparented under.
++ *
++ * hci_conn_del_sysfs() moves the rfcomm tty children of a connection that
++ * goes away to no parent, under hdev->lock, and rfcomm_reparent_device()
++ * moves the tty under a connection with the same lock held. Any other move,
++ * and the unregistration of the tty device, must be serialized with those:
++ * device_del() reads dev->parent once and later unlinks the device from that
++ * parent's klist, so a concurrent device_move() makes it unlink a node that
++ * is no longer on any list.
++ */
++static void rfcomm_dev_unparent(struct rfcomm_dev *dev)
++{
++	struct device *tty_dev = READ_ONCE(dev->tty_dev);
++	struct hci_dev *hdev;
 +
-+	/* @cgrp may have been the last unfrozen descendant of a freezing parent */
-+	cgroup_update_frozen(parent);
- 	spin_unlock_irq(&css_set_lock);
- 
-+	for_each_css(css, ssid, cgrp)
-+		kill_css_sync(css);
-+
-+	/* clear and remove @cgrp dir, @cgrp has an extra ref on its kn */
-+	css_clear_dir(&cgrp->self);
-+	kernfs_remove(cgrp->kn);
-+
-+	if (cgroup_is_threaded(cgrp))
-+		parent->nr_threaded_children--;
-+
- 	cgroup1_check_for_release(parent);
- 
- 	ret = blocking_notifier_call_chain(&cgroup_lifetime_notifier,
-diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-index 6ecb42084ecc..a85f8897ffa2 100644
---- a/kernel/cgroup/freezer.c
-+++ b/kernel/cgroup/freezer.c
-@@ -53,6 +53,14 @@ void cgroup_update_frozen(struct cgroup *cgrp)
- 
- 	lockdep_assert_held(&css_set_lock);
- 
-+	/*
-+	 * An exiting task can stay linked to a cgroup after rmdir.
-+	 * cgroup_destroy_locked() took the cgroup out of its ancestors' counts
-+	 * when it cleared CSS_ONLINE.  Leave its state alone from then on.
-+	 */
-+	if (cgroup_is_dead(cgrp))
++	if (!tty_dev)
 +		return;
 +
- 	do {
- 		bool frozen;
++	hdev = hci_get_route(&dev->dst, &dev->src, BDADDR_BREDR);
++	if (hdev) {
++		hci_dev_lock(hdev);
++		if (tty_dev->parent)
++			device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
++		hci_dev_unlock(hdev);
++		hci_dev_put(hdev);
++	} else if (tty_dev->parent) {
++		/* The adapter the tty was reparented through is down, so its
++		 * connections are gone and nothing else moves the tty.
++		 */
++		device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
++	}
++}
++
+ static void rfcomm_dev_destruct(struct tty_port *port)
+ {
+ 	struct rfcomm_dev *dev = container_of(port, struct rfcomm_dev, port);
+@@ -89,8 +122,10 @@ static void rfcomm_dev_destruct(struct tty_port *port)
  
+ 	rfcomm_dlc_put(dlc);
+ 
+-	if (dev->tty_dev)
++	if (dev->tty_dev) {
++		rfcomm_dev_unparent(dev);
+ 		tty_unregister_device(rfcomm_tty_driver, dev->id);
++	}
+ 
+ 	mutex_lock(&rfcomm_dev_lock);
+ 	list_del(&dev->list);
+@@ -127,10 +162,8 @@ static bool rfcomm_dev_carrier_raised(struct tty_port *port)
+ static void rfcomm_dev_shutdown(struct tty_port *port)
+ {
+ 	struct rfcomm_dev *dev = container_of(port, struct rfcomm_dev, port);
+-	struct device *tty_dev = READ_ONCE(dev->tty_dev);
+ 
+-	if (tty_dev && tty_dev->parent)
+-		device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
++	rfcomm_dev_unparent(dev);
+ 
+ 	/* close the dlc */
+ 	rfcomm_dlc_close(dev->dlc, 0);
 -- 
-2.53.1-Meta
+2.56.1
 
