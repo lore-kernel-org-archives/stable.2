@@ -1,134 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079317;
-	b=qxOqhk2gdLAiHMQh4/IJNcqofcyhFU1aPmbaLGz1AOH04r1qQG66FzZV6k+aC+O6yUnc
-	 roDYdMXhH2wrjNBowNOJD0DhvwwgWF1J69IGA4Kw303aiCsBJ9565MIyRXdO2fUJoLZk4
-	 iD1KwGGgSejOT03Qq//HiMbMI99d1nrI2WE0L57Hxb3Adj8MhH2kF0InPiIlrHq/lXCYk
-	 vRebaMpdZdtz1i0mn/XXIfvElXbyVsxk+8H8CbTKMr2qQXyis+YPEUc0hKd1ck/1cfSS+
-	 jDGkuvihogaB4oHTPBUOKr/q+Q74Ht9fw8QrxBMGObwlTkO2Lb6Ef0wllpaQfZwoTIQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079317;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=rMMT1ePC3sk9hR1OsERQfkWSI0LyYoAsjJozSw5gRv8=;
-	b=q557yd4pWHyTn/LeI6wgmaxZyovXO9Gec1w/Fmnelc6W72tE7xOA4iMZcHnhRUHfzSxD
-	 eUZ8XjnnTi/emTieAh2lbZAysnkfxLlM3azUTLi2Ez+pzdTATgqgO6VCHhN5U6q83ODOF
-	 rGb4Q/ib99Pqtoup+2pnaFp5QoOZbhD3oYyTDbBhNpL95frTU9ozifXVqLKXkYUyPqQwB
-	 DQ34mTyD5/H45OUy9E6Th4krXIJsa2ZBmIMcReCUtSx+h7SDkKxe/9lPLHcAWwQusezwg
-	 DOG+PtfF1mXp9peKKCgZvuiK5ngHDyb05l8nk/s1FtFRauRvbwPx/MYY0wZZQvfGtUg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kbDQNBIR;
-	arc=none smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796079384;
+	b=o03YUIsMyr0BRHmtH7INT9lanxf1yBJPp5sM79Kc7iqWP/CSIJVZdvMpnyiHPQU6t50c
+	 TyNK4+Wv5lNFtaZNy3kNNU1M+YhMbyBtAlfOi77hgjcE5LoLnsh8jyL7m/dlCDze18ZEo
+	 +qqXeRXPTrfuEu7OdvZpxn/xwkFKLV0d/iP1IVJ0FiOmmwE6hllrNEBmizbAGcgHUV3m1
+	 ESqpo/DJuXogkmlsQkyFJ/tf4tDOyK7QILZfpy2KjhzknEOiw44lurb3JgRQeAP9WTO0n
+	 ohKk6bhr7w8geKguD2+LK7zDPkXFsAr2aAFIsjP6d/w/ZUEsWRtJRphpaMj1gLIVbGg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079384;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dVf4x5H1ZZUICrgxBjmsIYnuN5oS5OK9dKciGRPtbmI=;
+	b=L9PpY5l4yh4Y+hqynXhFE5IxKNTKK9kdiExqtI0tKiBAIxIoGfsys/P30jNLyl6pOJZ7
+	 6t38xUC2JaH1KNx/OGOkyPnv2veTVfJt4gFEc4syp4lwQQ36NedzB19pSBqI6m+zUAuCm
+	 wToekmsPJ302feFGO9WIl03bAkjVLNafrBaNBtvq1t+UXZ5QvsmWwSSP+kbRLqjaFlMVs
+	 AyOo1JyPMlAXjnFAtqZc5It9p/J1c90Psc7KYwXlHiOqIBp93mxyfV6FHJd/idJTJ7WXm
+	 mn1cFKH+k21WMiIzTZX7IiK+zdkzJLqslsCSVbYkb91XrJrqgVKhCF3aNgneksGqNSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQre0uNH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3389606A31A
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 22:56:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQre0uNH
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796079383;
+	b=kmcv2+52Kj5e3AMm1dfjYMjFYu0yH51B4POR2oZd6Ai1I5Qr2TnRG0YNxVFCyKt1cRtT
+	 FqAJVr9m2lO7o6ylPuxMzdLN3YfyGuogk9HIbfoV7XHMrtwVZLjshBMLDJTtYErF06gAQ
+	 ct+DN767T34exurqq+XRUY+LizCODZSHJhzp6x5zqEj7940JDgMTGiYYh3v4xD1lzqMkv
+	 Pwu6C03aWJVsd1wyd0osjvVQSC5kAYREYPkGZckr8rtbKmjZ7pTiEFg8/eKDg8Cgl0wE4
+	 4XsHg1zMGldQMNarm6YfoGsZ0fdafMuLn4W5rA8xaUgDKE3m/m2xK9kxVVwPLpx1WLQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796079383;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dVf4x5H1ZZUICrgxBjmsIYnuN5oS5OK9dKciGRPtbmI=;
+	b=FuBH9G/7cM16KqMZ1eqIrrsUQcgKrnKi8CAlbZQi90L/DTQFggzgHXIzz5vrfdy6Toq0
+	 wUoRhz7UZwUtYxDz7TQ8jsxz3k3GGj8LPoNf+Ks0FMRnBJX7BgCzRQO+UjRq6aSzeT2fR
+	 XHGQFhBvObWPZe5qMyPne+7Ba7ZLlVeqy7esY2HBWDF0rCDJL6UF7tDYiaqauYUEQ/k6X
+	 nZM4xdQymn2XLH/4JMSeC2nVkysSOJ2NSnpjcuebVjtyyhCAaNMAgPif7yqFf5i0dLedE
+	 HAMZZPzkOdcDl+Va2k3ySyE3eUc6d2Ry9fTN4boa7No3/wuXNPsh4piV0RhNCOF0Izg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58BBA606A31A
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 22:55:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58BBA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kbDQNBIR
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67c24619b19so661854d50.2
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:55:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796079316; x=1796684116; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rMMT1ePC3sk9hR1OsERQfkWSI0LyYoAsjJozSw5gRv8=;
-        b=kbDQNBIRM+j3CVotxxQ8Ww2b3czphlhpfz1fIEkOXxnhCryBZhtY7kaXSq7BrAf2Fn
-         73CXNxMaRo5oT/QD1bCy6/DpVpOkVKl2vmCuG6LjZISwFm0BAy6LuNFnrUZyOXpOwhFA
-         2Y088jUaZVj87AsN4FArGcimHQ62P4AVYsRgIiuyZLNFFzu77GK/B+SLnnQwqw1J2m68
-         4epNnqgwfnu4FAzEOOxcF50RWH/b0Y7VrSwj9qdOv0eLvdZfz8IfXW6k3Om5JLDdjU/j
-         zxkjeHAEdGU3JhOTxIdLh4fL2p2Wpf1BIDPfXB4069lcEyhlanLpdEyq8nNz0u8rPQ3r
-         9LAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079316; x=1796684116;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=rMMT1ePC3sk9hR1OsERQfkWSI0LyYoAsjJozSw5gRv8=;
-        b=PVnHVtBeJPadwvfZlUE2RlAdd9aneYmXK4B/eAPfgrfiVtmjWETdT9e4XAtUAlEpH0
-         /Ugrhm2TbdqyZIJlAHDswk98KfFkMagmgTv7uOh09FTeyXzIbtqjnGbVopzTZp9RKm3j
-         3ciSjV99pPJY4BR7HZdM5R5Ad4COJ30xGyy4xGx28KkUxRktCaVuIi65j7WmlMMi18Bb
-         AWHtFIV2elLKj76XaPQo39ekDmlSn2mv75xRca8TPA3d7ZBIEpLWTsOzAfyvasMQ38xr
-         Ujk/7VYjVroxLnTRQJe3nSRsGqtNtB7NuWY8Oqr7ePL+lYTOV2HEEZDL/gTpmv/tesfV
-         PpJg==
-X-Forwarded-Encrypted: i=1; AL+hErG9m3E1JN5DNnoOwC765uM7K70jE8lWPi6MDPFNgknMYzOvPBnTUauRE/eBH7Qgc7OM6lC06zQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z84Q1Tc7Mi1ysF/tBSoX9qcLbe1XcRu7kLmnTdQnNywb1x+ljSa
-	FqQLzQZBKDGtnF1aInQuFOoNSFKZjxwelt8ZJhyqIJD1y2/xlkWS/wzfRl7yPkze8NA=
-X-Gm-Gg: AZFdTZdpkW1Orc3c5DDfv+nifwnmlsgTIVr1qhO4Nut/snR+CNgcOuF13be8aMeLK3Q
-	3hA/SvNgbvuTZGT4fqLqVL/B2pAJLrSlWLP+0qGpNofup0YIhBo/6IkiKOR+Iu/Gl9X5L9nAH8d
-	9Z7It7gJTaUndIEjvvyScpBy+YAiPbo3/i5fZ/jF4qgJ7fAeml/ChSxuyc03cHd2leqQN2D8zpB
-	WdzmOnmSHyTBKQ08YIp9fWk8od32ikKMMCZyGJmdZYG24jl/E9+Rlu9MHMxJqYJXLcYIWCskh3u
-	u8NZqtzBqbG6Y/XMfhLnAKQmrYveZmQU2ABwJiqHzUOPl/70t6R8RkgTJ8oHO181bLv8LL/P5fs
-	PqhRaCWFR22oH2+7BOaIfVc7xQLewz9QjO0OMH6KYwgmcihBP+Jt6PHqZq6k9CAyj+bhsKXWrb1
-	A4ZOf/RoqOt7mDvrZsstbfM/eZoztzOfB1H9W/3esWTaSn/ym+jgJ/mXri8DrCRjEJogyY3Kcg9
-	OaxauWqckWTSKu+7QR5sIRiww+YkUfxDTXbIDnUtkvVp4KpONl0iy14Tu333Mvn0KndYvL6HkUU
-	HgRrERHGaXJyPgZXes7nlQ6JUg3s6umS8CdNMAhhT8M9yMitU3uA/ewuvu4spQ+TZbENREpUes3
-	tup2MJQNXwMtPlz1OVXULoHkPkVrn2E9YS1X36PJ3G1w9JNCBnlSHVJCQ3iY+DYPy8yv3
-X-Received: by 2002:a05:690c:2a87:b0:8b4:f46c:cc71 with SMTP id 00721157ae682-8b5204a0cfdmr158371647b3.33.1796079316516;
-        Mon, 30 Nov 2026 14:55:16 -0800 (PST)
-Received: from system76-laptop.attlocal.net ([2600:1700:6476:1430:6296:81e6:c:6227])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5201b8cdbsm133085207b3.1.2026.11.30.14.55.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:55:16 -0800 (PST)
-Message-ID: <efb7dbae0ff4483fcdb5ac029dcb92e4183dc301.camel@dubeyko.com>
-Subject: Re: [PATCH v4 2/3] hfs: pass the key buffer size to
- hfs_bnode_read_key()
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Ozgun Kultekin <ozgunkultekin@gmail.com>, glaubitz@physik.fu-berlin.de, 
-	frank.li@vivo.com
-Cc: linux-fsdevel@vger.kernel.org, yangguikun19@qq.com,
- stable@vger.kernel.org
-Date: Mon, 30 Nov 2026 14:55:14 -0800
-In-Reply-To: <20261127045416.1160-3-ozgunkultekin@gmail.com>
-References: <20261119005943.37851-1-ozgunkultekin@gmail.com>
-	 <20261127045416.1160-1-ozgunkultekin@gmail.com>
-	 <20261127045416.1160-3-ozgunkultekin@gmail.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	by smtp.kernel.org (Postfix) with ESMTPS id 923641F0092A;
+	Mon, 30 Nov 2026 22:56:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796079383;
+	bh=dVf4x5H1ZZUICrgxBjmsIYnuN5oS5OK9dKciGRPtbmI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=fQre0uNH5C2i78qV185/z0PplciqK7s2ulk41tVCaahImIlL05n4yuI+FI5GHzkE4
+	 GBJ8ntvxzCnSCGZviQ42D9UyUvUnsjoi/gY5b9PHzSEYdBm7PmaEOI3Vmmy0ERPKVj
+	 BI0gDrdD1JlcjNtuXDVFNRCujH5nn7YB5DqI1+lQJ5Q2AufMqsbQrVB+hSwKA8r3Eq
+	 qjaDEsZbL6EJmTZfrf85cnwObicII2W/RXyeRQ3Y6BlovixjS54WFuZ0FD88+0jH0f
+	 QeauFPCIJC+eVkMsuCVxV9X6sEttmPCECwycyD4fiE5ZKBrzepNHoS5LElCGRIYub/
+	 CHhiOXmdUuwKw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1EE844EAAB;
+	Mon, 30 Nov 2026 22:56:17 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 02:56:08 +0400
+Subject: [PATCH] drm/loongson: Do not add a devres action on every resume
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -138,231 +82,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-d60-v1-1-d88cf22132ab@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDUxjSiuIha0g7FAOoikcXfF8
+ kv+9wIIeSaBOgng6WThdYnANAE7dctIil006EwXiLpSojflikyVxlDucKiMI4j15mng63tq2t9
+ y9DPZ/Z3DfT/em3G/awAAAA==
+X-Change-ID: 20261129-s2p-d60-877e4d1f97de
+To: Jianmin Lv <lvjianmin@loongson.cn>, Qianhai Wu <wuqianhai@loongson.cn>, 
+ Huacai Chen <chenhuacai@kernel.org>, Mingcong Bai <jeffbai@aosc.io>, 
+ Xi Ruoyao <xry111@xry111.site>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Philipp Stanner <pstanner@redhat.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, stable@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796079376; l=1940;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=N6fdFH5MtviZ1jpKnWWJc/9BP926UOEfDEYhxOUPtXo=;
+ b=vkC+kK0Y6gEIid1tnbzc75zYbXVjgcpbpLpfOruIUNBX6EpMvVkKahSr2c7TPg70f5gVX6Jes
+ WirxetRszoZCv+P+Ox5isjx6VIJ29I+0D1LvtXUILjQvRojcnhGqvTc
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-On Thu, 2026-11-26 at 20:54 -0800, Ozgun Kultekin wrote:
-> hfs_bnode_read_key() reads the key length of leaf records (and of all
-> records of variable-key trees) from disk and only checks it against
-> sizeof(hfs_btree_key). The destination is always one of the two key
-> buffers hfs_find_init() allocates, each tree->max_key_len + 2 bytes
-> long: max_key_len in the b-tree header record does not count the key
-> length field, as hfs_btree_open() checks (HFS_MAX_EXT_KEYLEN is
-> sizeof(struct hfs_ext_key) - sizeof(u8)). For the extents tree
-> max_key_len is 7, so the whole allocation is 18 bytes and a crafted
-> leaf
-> key writes up to 256 bytes from the image past it. The error path
-> clears sizeof(hfs_btree_key) bytes of the same buffer.
->=20
-> hfs_brec_insert() and hfs_brec_update_parent() reach this with keys
-> that were never validated, the same way as in hfsplus.
->=20
-> Store the capacity of each key buffer in struct hfs_find_data as
-> key_capacity in hfs_find_init(), allocate the two buffers from it,
-> and
-> pass it to every hfs_bnode_read_key() call. Keys longer than the
-> buffer
-> are rejected as before, and the error path clears only the buffer.
->=20
-> The allocation size does not change: max_key_len * 2 + 4 is now
-> written
-> as HFS_FIND_KEY_BUFS * (max_key_len + HFS_KEY_LEN_MAX_SIZE), where
-> HFS_KEY_LEN_MAX_SIZE is the 16-bit key length of HFS_TREE_BIGKEYS
-> trees. key_capacity goes after bnode, where it pairs with record, so
-> struct hfs_find_data stays 56 bytes on 64-bit.
->=20
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Fixes: bb5e07cb9277 ("hfs/hfsplus: fix slab-out-of-bounds in
-> hfs_bnode_read_key")
-> Reported-by: Guikun Yang <yangguikun19@qq.com>
-> Closes:
-> https://lore.kernel.org/all/tencent_F85118A9AFDF9B230D4E8FA672510A3E2F08@=
-qq.com/
-> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ozgun Kultekin <ozgunkultekin@gmail.com>
-> ---
-> v4: now 2/3 so it applies to stable trees without the cleanup; uses
-> =C2=A0=C2=A0=C2=A0 the literal 14 that 3/3 replaces. key_buf_size renamed=
- to
-> =C2=A0=C2=A0=C2=A0 key_capacity and placed after bnode (no hole, 56 bytes=
-), no
-> =C2=A0=C2=A0=C2=A0 comments inside the struct, extern kept on the prototy=
-pe like its
-> =C2=A0=C2=A0=C2=A0 neighbours, as suggested by Viacheslav.
-> v3:
-> https://lore.kernel.org/all/20261119005943.37851-1-ozgunkultekin@gmail.co=
-m/
-> v2:
-> https://lore.kernel.org/all/20261118013337.67813-1-ozgunkultekin@gmail.co=
-m/
-> v1:
-> https://lore.kernel.org/all/20261114043522.48764-1-ozgunkultekin@gmail.co=
-m/
-> ---
-> =C2=A0fs/hfs/bfind.c |=C2=A0 5 +++--
-> =C2=A0fs/hfs/bnode.c |=C2=A0 7 ++++---
-> =C2=A0fs/hfs/brec.c=C2=A0 | 12 ++++++++----
-> =C2=A0fs/hfs/btree.h | 15 ++++++++++++++-
-> =C2=A04 files changed, 29 insertions(+), 10 deletions(-)
->=20
-> diff --git a/fs/hfs/bfind.c b/fs/hfs/bfind.c
-> index d56e47bdc..b37448e7b 100644
-> --- a/fs/hfs/bfind.c
-> +++ b/fs/hfs/bfind.c
-> @@ -21,11 +21,12 @@ int hfs_find_init(struct hfs_btree *tree, struct
-> hfs_find_data *fd)
-> =C2=A0
-> =C2=A0	fd->tree =3D tree;
-> =C2=A0	fd->bnode =3D NULL;
-> -	ptr =3D kzalloc(tree->max_key_len * 2 + 4, GFP_KERNEL);
-> +	fd->key_capacity =3D tree->max_key_len + HFS_KEY_LEN_MAX_SIZE;
-> +	ptr =3D kzalloc(HFS_FIND_KEY_BUFS * fd->key_capacity,
-> GFP_KERNEL);
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Ditto. Please, see my comment for HFS+ patch.
+lsdc_pm_suspend() disables the PCI device with pci_disable_device() and
+lsdc_pm_resume() enables it again with pcim_enable_device(). Since
+commit f748a07a0b64 ("PCI: Remove legacy pcim_release()") the managed
+variant registers a new pcim_disable_device() devres action on each
+call, so every suspend and resume cycle leaves one more action on the
+device. When the driver is unbound, all of them run: the first one
+drops the enable count to zero, the next one triggers the "disabling
+already-disabled device" warning, and each further one makes the count
+more negative.
 
-> =C2=A0	if (!ptr)
-> =C2=A0		return -ENOMEM;
-> =C2=A0	fd->search_key =3D ptr;
-> -	fd->key =3D ptr + tree->max_key_len + 2;
-> +	fd->key =3D ptr + fd->key_capacity;
-> =C2=A0	hfs_dbg("cnid %d, caller %ps\n",
-> =C2=A0		tree->cnid, __builtin_return_address(0));
-> =C2=A0	switch (tree->cnid) {
-> diff --git a/fs/hfs/bnode.c b/fs/hfs/bnode.c
-> index fcb5b9cd1..23ad1a565 100644
-> --- a/fs/hfs/bnode.c
-> +++ b/fs/hfs/bnode.c
-> @@ -71,7 +71,8 @@ u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32
-> off)
-> =C2=A0	return data;
-> =C2=A0}
-> =C2=A0
-> -void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off)
-> +void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
-> +			u32 key_capacity)
-> =C2=A0{
-> =C2=A0	struct hfs_btree *tree;
-> =C2=A0	u32 key_len;
-> @@ -83,8 +84,8 @@ void hfs_bnode_read_key(struct hfs_bnode *node,
-> void *key, u32 off)
-> =C2=A0	else
-> =C2=A0		key_len =3D tree->max_key_len + 1;
-> =C2=A0
-> -	if (key_len > sizeof(hfs_btree_key) || key_len < 1) {
-> -		memset(key, 0, sizeof(hfs_btree_key));
-> +	if (key_len > key_capacity || key_len < 1) {
+The device is already managed from lsdc_pci_probe(). Use the plain
+pci_enable_device() in the resume path so that it only balances the
+pci_disable_device() done at suspend. lsdc_pm_resume() is also the
+.restore callback, and .poweroff does not disable the device, so only
+enable it when it is disabled.
 
-Ditto. Please, see my comment for HFS+ patch.
+Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+ drivers/gpu/drm/loongson/lsdc_drv.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> +		memset(key, 0, key_capacity);
-> =C2=A0		pr_err("hfs: Invalid key length: %u\n", key_len);
-> =C2=A0		return;
-> =C2=A0	}
-> diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
-> index 5a2f740dd..84da30f65 100644
-> --- a/fs/hfs/brec.c
-> +++ b/fs/hfs/brec.c
-> @@ -138,7 +138,8 @@ int hfs_brec_insert(struct hfs_find_data *fd,
-> void *entry, u32 entry_len)
-> =C2=A0	 * at the start of the node and it is not the new node
-> =C2=A0	 */
-> =C2=A0	if (!rec && new_node !=3D node) {
-> -		hfs_bnode_read_key(node, fd->search_key, data_off +
-> size);
-> +		hfs_bnode_read_key(node, fd->search_key, data_off +
-> size,
-> +				=C2=A0=C2=A0 fd->key_capacity);
-> =C2=A0		hfs_brec_update_parent(fd);
-> =C2=A0	}
-> =C2=A0
-> @@ -156,7 +157,8 @@ int hfs_brec_insert(struct hfs_find_data *fd,
-> void *entry, u32 entry_len)
-> =C2=A0		entry_len =3D sizeof(cnid);
-> =C2=A0
-> =C2=A0		/* get index key */
-> -		hfs_bnode_read_key(new_node, fd->search_key, 14);
-> +		hfs_bnode_read_key(new_node, fd->search_key, 14,
-> +				=C2=A0=C2=A0 fd->key_capacity);
-> =C2=A0		__hfs_brec_find(fd->bnode, fd);
-> =C2=A0
-> =C2=A0		hfs_bnode_put(new_node);
-> @@ -450,7 +452,8 @@ static int hfs_brec_update_parent(struct
-> hfs_find_data *fd)
-> =C2=A0		}
-> =C2=A0		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
-> =C2=A0		/* create index key and entry */
-> -		hfs_bnode_read_key(new_node, fd->search_key, 14);
-> +		hfs_bnode_read_key(new_node, fd->search_key, 14,
-> +				=C2=A0=C2=A0 fd->key_capacity);
-> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
-> =C2=A0
-> =C2=A0		__hfs_brec_find(fd->bnode, fd);
-> @@ -462,7 +465,8 @@ static int hfs_brec_update_parent(struct
-> hfs_find_data *fd)
-> =C2=A0			if (new_node =3D=3D node)
-> =C2=A0				goto out;
-> =C2=A0			/* restore search_key */
-> -			hfs_bnode_read_key(node, fd->search_key,
-> 14);
-> +			hfs_bnode_read_key(node, fd->search_key, 14,
-> +					=C2=A0=C2=A0 fd->key_capacity);
-> =C2=A0		}
-> =C2=A0		new_node =3D NULL;
-> =C2=A0	}
-> diff --git a/fs/hfs/btree.h b/fs/hfs/btree.h
-> index 1f703f2c5..404e526f9 100644
-> --- a/fs/hfs/btree.h
-> +++ b/fs/hfs/btree.h
-> @@ -74,11 +74,23 @@ struct hfs_bnode {
-> =C2=A0#define HFS_BNODE_NEW		1
-> =C2=A0#define HFS_BNODE_DELETED	2
-> =C2=A0
-> +/* hfs_find_init() allocates search_key and key as one buffer */
-> +#define HFS_FIND_KEY_BUFS	2
+diff --git a/drivers/gpu/drm/loongson/lsdc_drv.c b/drivers/gpu/drm/loongson/lsdc_drv.c
+index 5a13df31eb90..e5b7b34d739e 100644
+--- a/drivers/gpu/drm/loongson/lsdc_drv.c
++++ b/drivers/gpu/drm/loongson/lsdc_drv.c
+@@ -428,7 +428,7 @@ static int lsdc_pm_resume(struct device *dev)
+ 
+ 	pci_restore_state(pdev);
+ 
+-	if (pcim_enable_device(pdev))
++	if (!pci_is_enabled(pdev) && pci_enable_device(pdev))
+ 		return -EIO;
+ 
+ 	return lsdc_pm_thaw(dev);
 
-Ditto. Please, see my comment for HFS+ patch.
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-d60-877e4d1f97de
 
-> +
-> +/*
-> + * Room for the key length field at the start of every key. The
-> + * max_key_len of the b-tree header record does not count it (see
-> + * hfs_btree_open()). The field is a u8, or a u16 in
-> HFS_TREE_BIGKEYS
-> + * trees (see hfs_brec_keylen()); the buffers have room for the
-> larger.
-> + */
-> +#define HFS_KEY_LEN_MAX_SIZE	sizeof(__be16)
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Ditto. Please, see my comment for HFS+ patch.
 
-Thanks,
-Slava.
-
-> +
-> =C2=A0struct hfs_find_data {
-> =C2=A0	btree_key *key;
-> =C2=A0	btree_key *search_key;
-> =C2=A0	struct hfs_btree *tree;
-> =C2=A0	struct hfs_bnode *bnode;
-> +	u32 key_capacity;
-> =C2=A0	int record;
-> =C2=A0	int keyoffset, keylength;
-> =C2=A0	int entryoffset, entrylength;
-> @@ -117,7 +129,8 @@ extern void hfs_bmap_free(struct hfs_bnode
-> *node);
-> =C2=A0extern void hfs_bnode_read(struct hfs_bnode *node, void *buf, u32
-> off, u32 len);
-> =C2=A0extern u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32 off);
-> =C2=A0extern u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off);
-> -extern void hfs_bnode_read_key(struct hfs_bnode *node, void *key,
-> u32 off);
-> +extern void hfs_bnode_read_key(struct hfs_bnode *node, void *key,
-> u32 off,
-> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 u32 key_capacity);
-> =C2=A0extern void hfs_bnode_write(struct hfs_bnode *node, void *buf, u32
-> off, u32 len);
-> =C2=A0extern void hfs_bnode_write_u16(struct hfs_bnode *node, u32 off, u1=
-6
-> data);
-> =C2=A0extern void hfs_bnode_write_u8(struct hfs_bnode *node, u32 off, u8
-> data);
