@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068425;
-	b=yl8NwtohUr53jkoTnctcunTHCTC8mtTsHWrPnvOjqpc9zJt9vkeo901C+Q5KMvhuoXcK
-	 Q36IgUHd4l9Dnpb/uixY98X4qjRjjaOjAsDCCNSEQjjMCqwflK3FXnv36HnrMJAPIgfWc
-	 t98dfN6roske1HYGgd/a9gt/x2fhUu9Z0QDz/Za1hlmYC4wj682TIiTQaTF2n1FV1EPLe
-	 tbCMAwGxcURQMdLCW711TdiuM7rOahpCcnTndAsPIfFiRDlKtHBIBoAJlsBM1Mo6j+Vdn
-	 tbHnSiwILA2qcxMz5ROuczBk8dm73IrKfkOc4OBvjLRwum2Ke5UQzm9b2rb7S5IS0wg==
+	t=1796068422;
+	b=UL3SRaajePAeie8fzoEqpMJ+pNB7uqJqT705NvcR2ZRskVXog4GAeUsKZ8NAIBJFg/sH
+	 RdrAK1mJLB9Hzy0YLwT64sFu7VNtIvVou7/Ort7nEfJSzBVTWQZbZ1a+ashNydYCpahMl
+	 yuSgCpVW9myZEbfz7cv5XugOBLYJvbkXLiR6Nxw8WjkupFv9CxnHd5Z6ftJxAgK3+lfvQ
+	 hJaS+fOZ/t+SrXPJiypo8qqygza3zDmhY1CgxfNPC4+Ws9Y0MjbJRg55coVo0Ht5VU5OP
+	 1lgswNhFit58eaoM5u4+U0NnGQrDfH+CcUsDWxVDyBGgKCSM7NqlKoZTjCDgSAnCPAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068422;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=1vI6jruJbl1MqWej+enM+/W9HgzbIFw1VMUZRyMuzCo=;
-	b=bQD/2WC4p5acgoHM4T2E5ou90EZetre+jeRTZPXwTH8BIhU93Thy+zDcFlZTjKzD0ReU
-	 j2+11NeJBmI3yar9plM7OEVFmTTOevmy8yhGWJ/hLbJkoKkpKWBr23auiY54EsGkaNVrb
-	 qHuZJls0mGJzHSZJnVLQ3V3uW9GBsvvTMU7cJrhPs9/cvgu7ZHkZk1WeRf2nFU/bqak1r
-	 x+Ls3PqLgEGXOGhEjMdixncet+3f8P81L6qc/2ZBO/2sxhDfB2AYv2dtq9MOEO1SGGzVt
-	 WSFPVL+aAVpTnzKywe8ySnhgMx0t1gkROjWZTiM06b1+BDIgEZ/TSOS7uYm/K+LcRyg==
+	bh=oxGmvr9eYN5CrBlU4lgD3LfLMjyx6+qecreX4xwFr44=;
+	b=fCEKMovPNmfiPsPQML7DPuaTYZK4BwstSX6ZX2ln2iPDdR3bVqTXNQI4Vbk5hOJPQhCO
+	 2H80sNnZusi+X9BHKm2qj7TbJtIL3j3X7QlUs0IF18gom1YppM9GytO5zXvFgmwZHs1ab
+	 XLnvd62MG9gZCzoxw3j7rFHACIa8jmOaui4LDr34oomHkXFhUJMOUkneAlG/upAVAO7Dx
+	 wMbFngNw3nbyLthde+ejQSNl85Gbdno7WPCEP7wQGGWCyBovbsU0i+hERz1PJ+OSGuVzs
+	 TUeU0EMvcDdUgWxRbwiJJyWgxE1i/edrUfFDzwjN8ryjzgg2GKsMttW7nx/3TI1pvHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YcMXyKp4;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U2D2LcXc;
 	arc=none smtp.remote-ip=198.175.65.11
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9D1606A6B4;
-	Mon, 30 Nov 2026 19:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9D1606A6B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991E9606A320;
+	Mon, 30 Nov 2026 19:53:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 991E9606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YcMXyKp4
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U2D2LcXc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796068425; x=1827604425;
+  t=1796068421; x=1827604421;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=1vI6jruJbl1MqWej+enM+/W9HgzbIFw1VMUZRyMuzCo=;
-  b=YcMXyKp4fbDeFiRQa0v/Tc2Cv7HlHwblmwru0FAF/Ty656jLTsL/wR1f
-   3+YfZ0V7Z1g85iKxlEoQ/o1SkdRzAXyievY9DVW2b9SP+hDu6jSvYAo5f
-   7emV/LU74CN0IO2OIAiFVbEBtZ2mOqLp6HGR+pQcEcAxm9bhulFBTiQ81
-   0AreWlLk6FjHqb7Awz0Wbt+hZi4hldrD2bceX8nQ0wtvv+juD3uOsWr9W
-   Ja49+Cl4GuOMih+ndtfMuYHh9ILtEZ7NNgfepPm/hGqJ+GwnIC3GqG4Xs
-   xGeLpa//LBkLy6ozr0U0pKDX2VocFqWvoXHj7qWoIIUwp74YIHGPwyW+h
+  bh=oxGmvr9eYN5CrBlU4lgD3LfLMjyx6+qecreX4xwFr44=;
+  b=U2D2LcXcI6K3ss5Sq3He20848zHt5YxiVNx74iBVF5bkg2qH/Xbdurw5
+   tKeHuM5QkU6h4j82amqIokbhLw9nVeGx1bFQZc0urq5rSvCe1Bswqp9jf
+   K7Q0+yUbA8OuNHJGjoXZw0Co/fdr8vJx4gMm7jGYW8Au5fHKEfFcoZ9Hw
+   obTgOhZvyiuJiHlQI74Y5WndpUtB3GphHJ/Btn4DMFAgeHeSA5Q9EFVtT
+   Nwp3vqxwdW5VU83YSMd75McHBOHh2APC0qC/Q+Ssr+jzNTojeGVHP3ApR
+   e3ESNm0so5ZwEZO0hl0cwTWJteY5z/mTaLE/GdVX4CG0VR5gnwaZDW8cB
    Q==;
-X-CSE-ConnectionGUID: x8n8cQJXQRK/i4r3GgxaYg==
-X-CSE-MsgGUID: otOfQVftSC+hu1j8Hb7PEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4805782"
+X-CSE-ConnectionGUID: IzYvUJGbT72k8NH3h8S7+g==
+X-CSE-MsgGUID: wXx9YfPKSr6CKzp6QBVYRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4805758"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4805782"
+   d="scan'208";a="4805758"
 Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 11:53:41 -0800
-X-CSE-ConnectionGUID: 25TPAFFUSnWaQRvXe2y9Vg==
-X-CSE-MsgGUID: ykGEarn1QUe1wn+TCVTeqg==
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 11:53:40 -0800
+X-CSE-ConnectionGUID: Cttp+15fRgKa6ZTdIdVPDQ==
+X-CSE-MsgGUID: t3gRRHPsTXekrgtmUcwf7Q==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13036638"
+   d="scan'208";a="13036614"
 Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
   by orviesa002.jf.intel.com with ESMTP; 30 Nov 2026 11:53:40 -0800
 From: Daniel Byrne <daniel1.byrne@intel.com>
@@ -72,9 +72,9 @@ Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
 	linux-kernel@vger.kernel.org,
 	Daniel Byrne <daniel1.byrne@intel.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 10/10] dmaengine: idxd: test a queue under its lock before quiescing it
-Date: Mon, 30 Nov 2026 11:47:21 -0800
-Message-ID: <20261130194721.1900266-11-daniel1.byrne@intel.com>
+Subject: [PATCH v2 02/10] dmaengine: idxd: detach the user fault workqueue under the event log lock
+Date: Mon, 30 Nov 2026 11:47:13 -0800
+Message-ID: <20261130194721.1900266-3-daniel1.byrne@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130194721.1900266-1-daniel1.byrne@intel.com>
 References: <20261130194721.1900266-1-daniel1.byrne@intel.com>
@@ -89,72 +89,139 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-idxd_wqs_quiesce() tests a queue's state and type without wq_lock and
-takes the lock only for the quiesce itself. The enable and the disable
-of a queue run under that lock from end to end, so the test can pass
-while one of them is under way, and the quiesce then runs once it is
-through. An enable that failed after it had stored the queue enabled
-never initialized wq_active, and a disable has released it by then.
-Either way percpu_ref_kill() works on a reference that has no data and
-dereferences NULL.
+The event log walk tests wq->wq and queues fault work on it, and the
+drain of a closing context's PASID tests it and drains it, both under
+evl->lock. The user driver's remove destroyed the workqueue without that
+lock, so a walk could queue on a workqueue being destroyed. The probe's
+error path destroyed it without clearing the pointer, so a later drain
+found a dangling one. That happens when a context's file stays open
+across an unbind, a rebind's probe fails after it created the workqueue,
+and the file then closes.
 
-The halt handler calls this for a halt that a system reset recovers
-from, and the interrupt thread calls it when it cannot allocate the
-work item for a revoked interrupt handle.
+Detach and destroy the workqueue under evl->lock, in one helper that the
+remove and the probe error path share, and clear the pointer in both. A
+walk or a drain that finds it gone knows that the fault work it would
+have waited for has run.
 
-Test the queue again once the lock is held. A queue that reads enabled
-there has its reference. The test without the lock stays, as a filter
-that keeps the thread off a lock it must not wait for. Both callers run
-in the interrupt thread that also completes the device commands, and a
-queue's lock is held across such commands. The enable of a kernel queue
-and a cdev open issue theirs under the lock of a queue that does not
-read as an enabled kernel queue yet, so the filter skips that queue and
-the thread never waits for its lock. Taking every queue's lock here
-would let the thread and such a waiter wait for each other. An unbind
-issues its commands under the lock of a queue that does read as one, and
-the thread waits behind it, as it did before.
+The probe attaches the workqueue and sets the type under the same lock,
+so that a walk sees them together.
 
-Fixes: 5b0c68c473a1 ("dmaengine: idxd: support reporting of halt interrupt")
-Cc: stable@vger.kernel.org # 5.13+
+Fixes: c40bd7d9737b ("dmaengine: idxd: process user page faults for completion record")
+Cc: stable@vger.kernel.org # 6.4+
 Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
 ---
-New in v2.
+v2: idxd_user_drv_probe() creates the workqueue into a local and stores
+wq->wq and the IDXD_WQT_USER type together under evl->lock, the lock
+they are detached under, so that a walk sees the two together; the
+message gives the sequence that leaves a drain with the dangling pointer
+(a file kept open across an unbind, a rebind whose probe fails after it
+created the workqueue, then the close) and no longer says that a walk
+finds it; Fixes and Cc: stable tags added.
 
- drivers/dma/idxd/init.c | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+ drivers/dma/idxd/cdev.c | 42 ++++++++++++++++++++++++++++++++++-------
+ drivers/dma/idxd/irq.c  |  5 ++++-
+ 2 files changed, 39 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
-index 4b827a329756..4f3693fb7975 100644
---- a/drivers/dma/idxd/init.c
-+++ b/drivers/dma/idxd/init.c
-@@ -1242,8 +1242,26 @@ void idxd_wqs_quiesce(struct idxd_device *idxd)
- 
- 	for (i = 0; i < idxd->max_wqs; i++) {
- 		wq = idxd->wqs[i];
-+		/*
-+		 * Skip a queue that does not read as an enabled kernel
-+		 * queue without taking its lock. This runs in the thread
-+		 * that completes the device commands, and the enable of a
-+		 * kernel queue and a cdev open hold the lock of such a
-+		 * queue while they wait for a command. An unbind holds the
-+		 * lock of an enabled kernel queue across its commands, and
-+		 * this waits behind it.
-+		 */
-+		if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
-+			continue;
-+		/*
-+		 * Test again under the lock. The enable and the disable of
-+		 * a queue hold it from end to end, so a queue that reads
-+		 * enabled here has its reference.
-+		 */
-+		mutex_lock(&wq->wq_lock);
- 		if (wq->state == IDXD_WQ_ENABLED && wq->type == IDXD_WQT_KERNEL)
--			idxd_wq_quiesce(wq);
-+			__idxd_wq_quiesce(wq);
-+		mutex_unlock(&wq->wq_lock);
- 	}
+diff --git a/drivers/dma/idxd/cdev.c b/drivers/dma/idxd/cdev.c
+index 82b07cf942ef..50cd2e3f342d 100644
+--- a/drivers/dma/idxd/cdev.c
++++ b/drivers/dma/idxd/cdev.c
+@@ -592,11 +592,33 @@ void idxd_wq_del_cdev(struct idxd_wq *wq)
+ 	put_device(cdev_dev(idxd_cdev));
  }
  
++/*
++ * The event log walk tests the fault workqueue and queues on it, and the
++ * drain of a closing context's PASID tests it and drains it, both under
++ * the log's lock, which neither the probe nor the remove otherwise takes.
++ * The workqueue is therefore detached and destroyed under that lock. A
++ * walk or a drain that finds it gone knows that its work has run.
++ */
++static void idxd_user_wq_destroy_fault_wq(struct idxd_wq *wq)
++{
++	struct idxd_evl *evl = wq->idxd->evl;
++
++	if (evl)
++		mutex_lock(&evl->lock);
++	wq->type = IDXD_WQT_NONE;
++	destroy_workqueue(wq->wq);
++	wq->wq = NULL;
++	if (evl)
++		mutex_unlock(&evl->lock);
++}
++
+ static int idxd_user_drv_probe(struct idxd_dev *idxd_dev)
+ {
+ 	struct device *dev = &idxd_dev->conf_dev;
+ 	struct idxd_wq *wq = idxd_dev_to_wq(idxd_dev);
+ 	struct idxd_device *idxd = wq->idxd;
++	struct idxd_evl *evl = idxd->evl;
++	struct workqueue_struct *fwq;
+ 	int rc;
+ 
+ 	if (idxd->state != IDXD_DEV_ENABLED)
+@@ -629,13 +651,22 @@ static int idxd_user_drv_probe(struct idxd_dev *idxd_dev)
+ 		goto wq_err;
+ 	}
+ 
+-	wq->wq = create_workqueue(dev_name(wq_confdev(wq)));
+-	if (!wq->wq) {
++	fwq = create_workqueue(dev_name(wq_confdev(wq)));
++	if (!fwq) {
+ 		rc = -ENOMEM;
+ 		goto wq_err;
+ 	}
+ 
++	/*
++	 * Attached under the lock it is detached under, so that a walk sees
++	 * the workqueue and the type together.
++	 */
++	if (evl)
++		mutex_lock(&evl->lock);
++	wq->wq = fwq;
+ 	wq->type = IDXD_WQT_USER;
++	if (evl)
++		mutex_unlock(&evl->lock);
+ 	rc = idxd_drv_enable_wq(wq);
+ 	if (rc < 0)
+ 		goto err;
+@@ -653,8 +684,7 @@ static int idxd_user_drv_probe(struct idxd_dev *idxd_dev)
+ err_cdev:
+ 	idxd_drv_disable_wq(wq);
+ err:
+-	destroy_workqueue(wq->wq);
+-	wq->type = IDXD_WQT_NONE;
++	idxd_user_wq_destroy_fault_wq(wq);
+ wq_err:
+ 	mutex_unlock(&wq->wq_lock);
+ 	return rc;
+@@ -667,9 +697,7 @@ static void idxd_user_drv_remove(struct idxd_dev *idxd_dev)
+ 	mutex_lock(&wq->wq_lock);
+ 	idxd_wq_del_cdev(wq);
+ 	idxd_drv_disable_wq(wq);
+-	wq->type = IDXD_WQT_NONE;
+-	destroy_workqueue(wq->wq);
+-	wq->wq = NULL;
++	idxd_user_wq_destroy_fault_wq(wq);
+ 	mutex_unlock(&wq->wq_lock);
+ }
+ 
+diff --git a/drivers/dma/idxd/irq.c b/drivers/dma/idxd/irq.c
+index 7ae73bb39548..65f3e389113c 100644
+--- a/drivers/dma/idxd/irq.c
++++ b/drivers/dma/idxd/irq.c
+@@ -339,7 +339,10 @@ static void process_evl_entry(struct idxd_device *idxd,
+ 			 * alone. A kernel WQ, or a user WQ whose cdev driver
+ 			 * is not bound, has no cdev workqueue and no user
+ 			 * contexts, so queueing could only warn and drop the
+-			 * record. Note it and move on.
++			 * record. Note it and move on. The user driver
++			 * detaches the workqueue under evl->lock, which this
++			 * walk holds, so the one tested here is the one
++			 * queued on.
+ 			 */
+ 			if (!is_idxd_wq_user(wq) || !wq->wq) {
+ 				dev_warn_ratelimited(dev,
 -- 
 2.43.0
 
