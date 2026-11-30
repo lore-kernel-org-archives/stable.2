@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796024866;
-	b=E7dnc4Vu0q6xFQkYzAF7ieMusu6lN9BzH9rYTnIymuvfDsF2EnqF1ZKiE4cQ1+I+wbck
-	 3yv188ouSdf4eS4/9Z/3DhOUjL/2vAdilu2SCXjt02Gi2RiqzD9sxS83TcMJJZaidGK6k
-	 xpvsHYVKoXbiHCpLcukJ9izrf2RAr5vJC7rdrMIjEOjiy6i6swCVtSKd6Dk0X68xKFr7v
-	 bJj9R72gqEeo14jQp3i9f0V3Zmrl9Wqcy43HfReAmRwWHBRJmDQt8OtZ/LGD4+gBrJS0G
-	 a/25rzQba5m/HHAXAyQ/Lsn1fWjPA9Bl7YeN9Sm9rM3hx2gFkJt6fASbtEC29bv8fWg==
+	t=1796024865;
+	b=TYvCLSrVyq3bG2crGH+Es53PZCN9dN/eYc2fGJ+JPRxxJ9TbC+w5qqpqcJ8husryKVrX
+	 TUMihH6DjAPjaJ6dW+rQc6Lg8nLIDOd/a10LbE0emtH+sW4knbtthsVe+NdvQM/q+ySpv
+	 hrNV1iBtkwW6TaTOnwxGOOJ15JRkQ5G23FsxGop3mH+h5YTICxzgQmMw/Dxoiox7Hzg+R
+	 6YEzH2qkfLG1s6R6SBaaSMyIM1/rvT7VLqvq1Mehsjp1hmGhkMEbF7QYz6M8cf0dq1I0T
+	 41j8hjUsmKoDcPQS4TBeuna2gI13yYVRhpbVoQs3WYrK3Qfe6wddevVpyre6pxIJbjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796024866;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024865;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=mGBMy6FYYMYTfZkpNG0BrDQ+KAM5FjwnLuR3nua3ocM=;
-	b=uBx2Yk+kjx5mWZw37OxknP/kMyw08vDkN3GZgmqsnmUhj0zROdhKC9iyc27tZ3Cf1j0+
-	 m2OQazY3NB4AyRKt/KXvVlSgwBWiJTUvBZ7CQGGD0vvv0XKaxJWAuXhRalxvrJg6DmAAd
-	 nBxHGSiOHwnk5Ka1pL6RAcJu3SWgsi3mmUYZCPhL9dmZW4zTSoejIpyrKC2tiq0AwSbrX
-	 ilKGOWIADvOZqlzHvMkTQaSbdF/fKDnqpddz/Fqnba94bNjFKO64LZoZ+XB6q4CveK9Tm
-	 c0F1Is0lXvEBeqn8dz3SEpVPVy56zORrrz/2cO2VEjKUu7/05bBvCOIyDhZC+9NS6Qw==
+	bh=sf/md8bvtm448mpFbyId9jbWIjg9Hk3iICDBHBuUOiQ=;
+	b=GjS/EwOOjS12LR+6JKlOq/JOS5R5P0f4y4l43rIlOJneqx9or04o3hJIFU6JARnKxsDH
+	 EOy7X60EaQeuAk0v1dH+CdpndtIy2CK+FfZbMcKaFx9nHEsKfn/r7M+LIkwTOilTiRgDb
+	 XBVHarwEEVqPzd29LTtDPwIuyTfGV0HcalEBz7HbXEHsqkTrEaoEBD7F6PDCKe3GMnqgT
+	 UlfA1vPc3Xb5fIsiybH/wKIB7sTtHHTgFIh7i7NADJnw7Cx7eZ/ALTF6nPrIRKDyTp47d
+	 LktN2M9/5q7nwF9WO+pReby+k8NiixkMzTPR0LWHK5tRwkzi3pvnZydv8un89LdPEtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=KPFAlAxP;
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PYxAxU7z;
+	arc=none smtp.remote-ip=113.46.200.220
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D50606A327;
-	Mon, 30 Nov 2026 07:47:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14D50606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8859B606A325;
+	Mon, 30 Nov 2026 07:47:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8859B606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=KPFAlAxP
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PYxAxU7z
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=mGBMy6FYYMYTfZkpNG0BrDQ+KAM5FjwnLuR3nua3ocM=;
-	b=KPFAlAxPY4Lyw4YE4v9yffb+k1GXandsjrc059OBssvraIlVQ8Tk/ZpdDWcieJKt/J0+j8eIz
-	CItpsBqM+s84TGJUVRz926bFEdoXwr9LOpeI3QM5KOfgGIFm2yByUQiG6tYpQxO6D3fqBkB1BwJ
-	CjM0yz2scW3hkKManPP5qnY=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jdGLC5N55zcZxt;
-	Mon, 30 Nov 2026 15:46:27 +0800 (CST)
+	bh=sf/md8bvtm448mpFbyId9jbWIjg9Hk3iICDBHBuUOiQ=;
+	b=PYxAxU7zA2Hdjh1LcCoTIgfpifY4IpdI+gOCW3MUG1QTYvjdBJCOV/N2/yAMPeazXrHKmMc7u
+	BpgdLj9LM+tUFVPI0JW3lnqY4dkkFOIQBHcWL5nldVQpEWos4eRsozHhpW2IcADlB7wCks2/YuK
+	P7WSVhXwC/QsmRRqkTuSZXM=
+Received: from mail.maildlp.com (unknown [172.19.163.0])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jdGLk4b4Rz12LCg;
+	Mon, 30 Nov 2026 15:46:54 +0800 (CST)
 Received: from whupemo500017.china.huawei.com (unknown [7.152.184.243])
-	by mail.maildlp.com (Postfix) with ESMTPS id 470DA40575;
-	Mon, 30 Nov 2026 15:47:42 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id E353240561;
+	Mon, 30 Nov 2026 15:47:39 +0800 (CST)
 Received: from huawei.com (10.67.174.49) by whupemo500017.china.huawei.com
  (7.152.184.243) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.46; Mon, 30 Nov
- 2026 15:47:40 +0800
+ 2026 15:47:38 +0800
 From: Ye Weihua <yeweihua4@huawei.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Peter Ujfalusi
 	<peter.ujfalusi@linux.intel.com>, Bard Liao
@@ -61,9 +61,9 @@ To: Liam Girdwood <lgirdwood@gmail.com>, Peter Ujfalusi
 	<perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
 CC: <sound-open-firmware@alsa-project.org>, <linux-sound@vger.kernel.org>,
 	<stable@vger.kernel.org>, Ye Weihua <yeweihua4@huawei.com>
-Subject: [PATCH v3 3/3] ASoC: SOF: ipc4-control: Rebuild replay message after restoring data
-Date: Mon, 30 Nov 2026 07:17:53 +0000
-Message-ID: <20261130071753.1029557-4-yeweihua4@huawei.com>
+Subject: [PATCH v3 1/3] ASoC: SOF: ipc4-control: Fix out-of-bounds backup restore in bytes ext put
+Date: Mon, 30 Nov 2026 07:17:51 +0000
+Message-ID: <20261130071753.1029557-2-yeweihua4@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130071753.1029557-1-yeweihua4@huawei.com>
 References: <20261130071753.1029557-1-yeweihua4@huawei.com>
@@ -81,152 +81,123 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
  whupemo500017.china.huawei.com (7.152.184.243)
 
-When a set-data request is rejected, sof_ipc4_set_get_kcontrol_data()
-restores the last known good data but replays the message built from the
-rejected data. For regular bytes controls the extension may come from the
-rejected data; for SOF_IPC4_BYTES_CONTROL_PARAM_ID controls the payload
-lives in a separate buffer that still holds the rejected data. The
-firmware therefore does not receive the restored configuration.
+sof_ipc4_bytes_ext_put() backs up ipc_control_data with
+kmemdup(..., scontrol->size), but scontrol->size is the current payload
+size, not the allocation size. Since the backup is kept after a
+successful update, scontrol->size can grow beyond it. When a later update
+is rejected, sof_ipc4_set_get_kcontrol_data() restores with
+memcpy(..., scontrol->size), reading past the end of the backup.
 
-Let the caller rebuild the message from the restored data and replay it.
-The type dispatch and the empty-payload check are re-evaluated for the
-restored data, so no zero-length update is sent and the message format
-matches the restored type.
+Back up and restore the whole allocation (sizeof(*cdata) + max_size),
+like IPC3. This also restores the ABI header and payload for controls
+loaded without initial data. Recompute scontrol->size from the restored
+payload on every restore, including the copy_from_user() failure path,
+and only update it after the firmware accepts the new data.
 
-Fixes: db38d86d0c54 ("ASoC: sof: Improve sof_ipc4_bytes_ext_put function")
+Fixes: ebcfdbe4add9 ("ASoC: SOF: ipc4-control: Keep the payload size up to date")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ye Weihua <yeweihua4@huawei.com>
 ---
- sound/soc/sof/ipc4-control.c | 60 +++++++++++++++++++++++-------------
- 1 file changed, 39 insertions(+), 21 deletions(-)
+ sound/soc/sof/ipc4-control.c | 42 +++++++++++++++++++++++++++---------
+ 1 file changed, 32 insertions(+), 10 deletions(-)
 
 diff --git a/sound/soc/sof/ipc4-control.c b/sound/soc/sof/ipc4-control.c
-index ace3bf2f719d..665afea29d28 100644
+index e29c8d89284a..ace3bf2f719d 100644
 --- a/sound/soc/sof/ipc4-control.c
 +++ b/sound/soc/sof/ipc4-control.c
-@@ -73,14 +73,14 @@ static int sof_ipc4_set_get_kcontrol_data(struct snd_sof_control *scontrol,
- 		/* Keep the size consistent with the restored control data */
- 		scontrol->size = sizeof(*cdata) + sizeof(*cdata->data) +
- 				 cdata->data->size;
+@@ -56,18 +56,25 @@ static int sof_ipc4_set_get_kcontrol_data(struct snd_sof_control *scontrol,
+ 	if (!set)
+ 		goto unlock;
+ 
+ 	/* It is a set-data operation, and we have a valid backup that we can restore */
+ 	if (ret < 0) {
++		struct sof_ipc4_control_data *cdata = scontrol->ipc_control_data;
++
+ 		if (!scontrol->old_ipc_control_data)
+ 			goto unlock;
+ 		/*
+-		 * Current ipc_control_data is not valid, we use the last known good
+-		 * configuration
++		 * Current ipc_control_data is not valid, we use the last known
++		 * good configuration. The backup covers the whole allocated
++		 * control data, so the ABI header and payload are restored even
++		 * when the control was loaded without initial data.
+ 		 */
+ 		memcpy(scontrol->ipc_control_data, scontrol->old_ipc_control_data,
+-		       scontrol->size);
++		       sizeof(*cdata) + scontrol->max_size);
++		/* Keep the size consistent with the restored control data */
++		scontrol->size = sizeof(*cdata) + sizeof(*cdata->data) +
++				 cdata->data->size;
  		kfree(scontrol->old_ipc_control_data);
  		scontrol->old_ipc_control_data = NULL;
--		/* Send the last known good configuration to firmware */
--		ret = iops->set_get_data(sdev, msg, msg->data_size, set);
--		if (ret < 0)
--			goto unlock;
-+		/*
-+		 * The caller is responsible for rebuilding the message from
-+		 * the restored control data and replaying it.
-+		 */
- 	}
- 
- unlock:
- 	if (lock)
- 		mutex_unlock(&swidget->setup_mutex);
-@@ -287,14 +287,13 @@ static void sof_ipc4_refresh_generic_control(struct snd_sof_control *scontrol)
- 
- 	kfree(data);
- }
- 
- static int
--sof_ipc4_set_bytes_control_data(struct snd_sof_control *scontrol, bool lock)
-+sof_ipc4_send_bytes_control_data(struct snd_sof_control *scontrol, bool lock)
- {
- 	struct sof_ipc4_control_data *cdata = scontrol->ipc_control_data;
--	struct snd_soc_component *scomp = scontrol->scomp;
- 	struct sof_ipc4_control_msg_payload *msg_data;
+ 		/* Send the last known good configuration to firmware */
+ 		ret = iops->set_get_data(sdev, msg, msg->data_size, set);
+ 		if (ret < 0)
+@@ -628,10 +635,11 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_control *scontrol,
+ 	struct snd_soc_component *scomp = scontrol->scomp;
+ 	struct snd_sof_dev *sdev = snd_soc_component_get_drvdata(scomp);
  	struct sof_abi_hdr *data = cdata->data;
- 	struct sof_ipc4_msg msg;
- 	size_t data_size;
- 	int ret;
-@@ -313,13 +312,10 @@ sof_ipc4_set_bytes_control_data(struct snd_sof_control *scontrol, bool lock)
- 
- 	msg.data_ptr = msg_data;
- 	msg.data_size = data_size;
- 
- 	ret = sof_ipc4_set_get_kcontrol_data(scontrol, &msg, true, lock);
--	if (ret < 0)
--		dev_err(scomp->dev, "%s: Failed to set control update for %s\n",
--			__func__, scontrol->name);
- 
- 	kfree(msg_data);
- 
- 	return ret;
- }
-@@ -508,11 +504,13 @@ static int sof_ipc4_set_get_bytes_data(struct snd_sof_dev *sdev,
- 				       bool set, bool lock)
- {
- 	struct sof_ipc4_control_data *cdata = scontrol->ipc_control_data;
- 	struct sof_abi_hdr *data = cdata->data;
- 	struct sof_ipc4_msg msg;
--	int ret = 0;
-+	void *old_ipc_control_data;
-+	bool restored = false;
+ 	struct sof_abi_hdr abi_hdr;
+ 	struct snd_ctl_tlv header;
 +	int ret;
  
- 	/* Send the new data to the firmware only if it is powered up */
- 	if (set) {
- 		if (!pm_runtime_active(sdev->dev))
- 			return 0;
-@@ -522,27 +520,47 @@ static int sof_ipc4_set_get_bytes_data(struct snd_sof_dev *sdev,
- 				scontrol->name);
- 			return 0;
- 		}
+ 	/*
+ 	 * The beginning of bytes data contains a header from where
+ 	 * the length (as bytes) is needed to know the correct copy
+ 	 * length of data from tlvd->tlv.
+@@ -679,30 +687,44 @@ static int sof_ipc4_bytes_ext_put(struct snd_sof_control *scontrol,
+ 				    abi_hdr.size, scontrol->max_size - sizeof(abi_hdr));
+ 		return -EINVAL;
  	}
  
-+	old_ipc_control_data = scontrol->old_ipc_control_data;
-+
-+replay:
- 	if (data->type == SOF_IPC4_BYTES_CONTROL_PARAM_ID) {
-+		if (!set)
-+			return sof_ipc4_refresh_bytes_control(scontrol, lock);
-+		ret = sof_ipc4_send_bytes_control_data(scontrol, lock);
-+	} else {
-+		memcpy(&msg, &cdata->msg, sizeof(msg));
-+		msg.extension = SOF_IPC4_MOD_EXT_MSG_PARAM_ID(data->type);
-+
-+		msg.data_ptr = data->data;
- 		if (set)
--			return sof_ipc4_set_bytes_control_data(scontrol, lock);
-+			msg.data_size = data->size;
- 		else
--			return sof_ipc4_refresh_bytes_control(scontrol, lock);
--	}
-+			msg.data_size = scontrol->max_size - sizeof(*data);
+ 	if (!scontrol->old_ipc_control_data) {
+-		/* Create a backup of the current, valid bytes control */
+-		scontrol->old_ipc_control_data = kmemdup(scontrol->ipc_control_data,
+-							 scontrol->size, GFP_KERNEL);
++		/*
++		 * Create a backup of the current, valid bytes control. Cover
++		 * the whole allocated control data, including the ABI header
++		 * and payload, so that the last known good configuration can
++		 * always be restored, even when the control has no initial
++		 * data (priv_size == 0).
++		 */
++		scontrol->old_ipc_control_data =
++			kmemdup(scontrol->ipc_control_data,
++				sizeof(*cdata) + scontrol->max_size, GFP_KERNEL);
+ 		if (!scontrol->old_ipc_control_data)
+ 			return -ENOMEM;
+ 	}
  
--	memcpy(&msg, &cdata->msg, sizeof(msg));
--	msg.extension = SOF_IPC4_MOD_EXT_MSG_PARAM_ID(data->type);
-+		ret = sof_ipc4_set_get_kcontrol_data(scontrol, &msg, set, lock);
-+	}
+ 	/* Copy the whole binary data which includes the ABI header and the payload */
+ 	if (copy_from_user(data, tlvd->tlv, header.length)) {
+ 		memcpy(scontrol->ipc_control_data, scontrol->old_ipc_control_data,
+-		       scontrol->size);
++		       sizeof(*cdata) + scontrol->max_size);
++		scontrol->size = sizeof(*cdata) + sizeof(*data) + data->size;
+ 		kfree(scontrol->old_ipc_control_data);
+ 		scontrol->old_ipc_control_data = NULL;
+ 		return -EFAULT;
+ 	}
  
--	msg.data_ptr = data->data;
--	if (set)
--		msg.data_size = data->size;
--	else
--		msg.data_size = scontrol->max_size - sizeof(*data);
-+	/*
-+	 * The new data was rejected and sof_ipc4_set_get_kcontrol_data()
-+	 * restored the last known good configuration. Revalidate the restored
-+	 * data and replay the message rebuilt from it, so an empty payload is
-+	 * not sent and the format matches the restored type.
-+	 */
-+	if (ret < 0 && set && !restored && old_ipc_control_data &&
-+	    !scontrol->old_ipc_control_data) {
-+		if (!data->size) {
-+			dev_dbg(sdev->dev, "%s: No data to be sent.\n",
-+				scontrol->name);
-+			return 0;
-+		}
-+		restored = true;
-+		goto replay;
-+	}
+-	/* Update the cdata size */
+-	scontrol->size = sizeof(*cdata) + header.length;
++	ret = sof_ipc4_set_get_bytes_data(sdev, scontrol, true, true);
++	if (!ret)
++		/*
++		 * Update the cdata size. Use the payload size from the control
++		 * data so that a restore of the last known good configuration
++		 * does not get overwritten with the size of rejected data.
++		 */
++		scontrol->size = sizeof(*cdata) + sizeof(*data) + data->size;
  
--	ret = sof_ipc4_set_get_kcontrol_data(scontrol, &msg, set, lock);
- 	if (ret < 0) {
- 		dev_err(sdev->dev, "Failed to %s for %s\n",
- 			set ? "set bytes update" : "get bytes",
- 			scontrol->name);
- 	} else if (!set) {
+-	return sof_ipc4_set_get_bytes_data(sdev, scontrol, true, true);
++	return ret;
+ }
+ 
+ static int _sof_ipc4_bytes_ext_get(struct snd_sof_control *scontrol,
+ 				   const unsigned int __user *binary_data,
+ 				   unsigned int size, bool from_dsp)
 -- 
 2.34.1
 
