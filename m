@@ -1,102 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796058551;
-	b=f3DihzMYQ5CvsrDtS+0wdQ+CInPN5yQijpk5SS5htauTuXO+yjvTfVFS0MMqWH1zKXwe
-	 9mNhNXzy6Cs14jLuciVA5qiM6VBitnWDsUI9Ah19hdFdmNQDTYcrpS/RvdVKMcMH/An94
-	 n2iYcVWTDv2/gUrJTseAe/ROSR4sSsfmVRz0IQG4glP9iIqnw97nt/ONlT07xvAqOf0Qd
-	 kokCJ30VFXtKY6/NZtZeKrb4YJTWLBgfwG70GvgIJrSJqZQ7b13QamMpEywXUwLrMBvaK
-	 MAUD0bHaFijGiKlHlruYSUNdgjLnGHOxgKU2LGLYeIGtXwk2AnUkdGT6I/IyVgpASPQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058551;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=eesOgrKpgobmM4Ol3UEy7mrUnX5KMP2rtSmBdVV8D6Q=;
-	b=ivzauv4EAKWPtJMwr0W7+c4ZwmBg7obATKzoE8ke3z6U8I0hf2TG1w6Xutr9OKKYMRkZ
-	 jNZpVpLx6YIry5JRa9sMK+5ZrQdIJyPJu2JFjmMGtld/d9l424aLHOzEBRXEWyINGPJ5w
-	 IL96qWPISvEU2OjkwYSXHA3oITm8gu2Fdo3Xg8J0cxxW4imwtDxPCLD98r2L7P497Uj9b
-	 dxaLGHH5KvPCY+jAgFaf9LftOc2yxhEyEM2m1GI9B9DByAJ6nT+niDNaL2nH6ReDrOcWw
-	 wkOUrzaIyIrnljhsmw0jlkwt7GrXCyPZKoEO38lNcDfBSHgD3qbW3D70/7Ru/G485Kw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=petrkr.net;
-	spf=pass smtp.mailfrom=petrkr.net;
-	dkim=pass header.d=petrkr-net.20260707.gappssmtp.com header.i=@petrkr-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tJB9vcIB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.233
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796058742;
+	b=ycVFXy4IMZMmQ5YVgXVOjiZRgXtB1aYVq2fzsv2WeQFsGcJVoiWuUvUoN/MI0wFQ+pGy
+	 SDNHcwf1j4fQjJ+RCncsc8p+bagtS9Z5vE6xzIo4vV9hJrydJvYzdnAJaLsgv00Fp5arq
+	 Tp+WxFuz4cziCJeh1a3dHaMqshacZZRILZRSKxDOce2hwL8I6H/n2vJsR/5o/0u3H6ncj
+	 87OybEuMW8dGOfSdVLgg2A/BRWkRBf9UtnvwqfPVy+y5lle+IyEig6gJXlwidXdXrxNfE
+	 yVo0lAyXG9clEJyRU2Wkqq4LHJGRgyEFjphxyaXbiRSSH2Lek6bmpBWxGaNJwDPR1oA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058742;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=fwIV50CKZAqIlGxuRbGyk1tVL6B/OomxNclO4iuGbhs=;
+	b=krZLa7WSboVFXi/N34va9ahtN3awA0ZCqlech1EtaSCwfu63XmBJ92WMUlQQAyccJaV+
+	 G4T/Y2JD9ULlYYREiz6Hmc4CWh96ceCqxWZmeC/b+8uswB81NEQO/IbvrnJm+H2pLQB5B
+	 77SSpsSMhmlSVdG9Dp4rGU+AskQF7Re8OyGwqOVzV3Lyyx2T8E5tFykpQk6hFk0ddwotA
+	 qvrcm6OarNBxrJmXOqR9mK3IeWb/suZXa9GlNhgWsmbYUamR02RrIM/RUsMudN1DaGtbi
+	 0EXf06Jo4A66jO15Cc2Eadu8w+1vGzNMXID7PsFGiml12/PWqAcYxE1Yl/+efhIJ2OQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gHPrPtML;
+	arc=none smtp.remote-ip=203.205.221.233
+Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com [203.205.221.233])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7DD606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 17:09:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B7DD606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=petrkr.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=petrkr.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCE9606A31C;
+	Mon, 30 Nov 2026 17:12:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBCE9606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=petrkr-net.20260707.gappssmtp.com header.i=@petrkr-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=tJB9vcIB
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3ae7d1ce1bfso89746661fa.1
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 09:09:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796058548; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ne9eK9gGO/0nDZtkEYbVTS3mz+S9tz2n05RgWfyvwGAuVIfx3+kTdEwR25ePlwqG98
-         EYLF3dLl/UGbroltaA6eYbxjVt3mkw6OU1AT/OFnWSETJB8QCjiW95ncICNBzg1ivJ+j
-         WLYxQuI/87kxoiisqI1FX/FV9w+7dv3BFRaQZnpU+U0exhQxanAy8vTiz32Q3hDJua0r
-         MfN9sIbUJyHSNLdo6fc/dcm5gMZa+D2ELtK1e6UltvJC3WknwjzHiUMWT9BDhnd/RjHF
-         nva+NXD0e2kRCfV9NaQT82FLNOistzrscEv+HSo95TOGCBMTtvkxvGt+6DSASftOzo4f
-         U4hg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=eesOgrKpgobmM4Ol3UEy7mrUnX5KMP2rtSmBdVV8D6Q=;
-        fh=pt/NvUxNG5xg+gHTcvyfK/v9msNyMdL7axYCnVfRn3s=;
-        b=p5HBi2lO+DirECLSwn0vbLyq1BogtqIe1gU084xlUW3xOF7f3swdB6o0hoUpse394s
-         VUHrkRFzeo3NF91KSwPmo4OwGsZzP5PfexDyZPzE5uiYGsrDP2qdrhqm/X6rml01sB4f
-         ieDKzAP8AQPgOAkdRc9aCdeezbWi3zF4aFLhTD50LVaFf/rPUY0SsvpHJGSVcMDk3jnL
-         zxDUKTyTlkZdjQnwbxvpmx9Zs7KpjfsGIaQHLZqQIumody0U4GYhCkVORScztnyxx56L
-         0rp+mIAKA1qm6aOZv994ZOPjW2nmjGKnFlFiZUyJhBOj0WogoJz+IiSgpzPqTYl6dkNe
-         Dv2Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=petrkr-net.20260707.gappssmtp.com; s=20260707; t=1796058548; x=1796663348; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=eesOgrKpgobmM4Ol3UEy7mrUnX5KMP2rtSmBdVV8D6Q=;
-        b=tJB9vcIBhkmMoJNiW3grKqNhWdabZMHw8auPQVqmHuFadagxrdTeKvGJuoZjXBhdwh
-         2hSS+MPJBcRLOi7SGlOaJl3JsW7LSPV2rzQQw2qTeJXtlSFJik0KWAY3WC4wZjVJTU52
-         E/jX7Adf4bno1vKJjIHHqe59zmPdtnl4n7Xc5m5tTxoi4SBouA6ke9s9WmIV+WCDH+na
-         dc0FEc3PjxSfGGuVXqxjIX6RJh9uFCAwaob+2ka2UEeaf0QVskLuGZLNml2QTOt6hYrY
-         4VqXN6bxGGFw/0pCPajQFAwGc/r8p+7qF6+d7EVcFKG/SyOt7/vJEinnau1X6RTapa7x
-         0PSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796058548; x=1796663348;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eesOgrKpgobmM4Ol3UEy7mrUnX5KMP2rtSmBdVV8D6Q=;
-        b=JliJjc2BJgLaYg0tKrWflccXh5a5uw4c9ajh9CzpuzWEMNRSEWXJR3Wsuj1AoefDJ2
-         71PUUeYyfJDCUMRtVuAS2t3GfR5hvsmQmvpWc6y4z1rtyf6/4Vz4/nUa6slOOXfPNE3s
-         o6drWkA9uxLj6ElDqZYDuZm+lgorah5g+S2Ptg7130+JkeeTiXrCUSMlROIPgs169wTu
-         cx67ir6330lMPfQ8RgPZBxfN4aIgLyG+AXENlAa0SLQM8OzFuQSOD97KWbhApEk3Yppr
-         nxu9tAALBQTIivsRUXZE97rIhAgnJnyAJf9QvvcVQblUizf1MkN2e8QsvWY0AxnJI8/F
-         PrDA==
-X-Forwarded-Encrypted: i=1; AL+hErEnlgGBByLimSemiCxkHE05sNNl7xlFB5iHMW+jJS2XGyoZKctDPwlnSSRu/e8agSfQE+Jm194=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kk9ifC0YgkgcUkpQHCVoyt0Vq6575ql2916HysFF/IMNsa0e3
-	Gu0lokLyHwp8BMOXUP1tJ5aHopiijheeHYLyuI7/WB8VCwkjWkvNXeVADWfmC5dAqcUgX8xq38B
-	ZoSufvv6wKdruYLa5+0P6eFlKjCmn8ZmiC7GJc6ytnQ==
-X-Gm-Gg: AZFdTZcvWfyv1Z2BXYpJxZSTC72tIulSEctes6VigYoKq++3Rnpi0XslxtPVPmyWich
-	htubMp0KY+Gvz6MEUkHQiNNqcrNxRqWBL61Xywg08XVUc/EF4Wi3+fbiCcoGs+gD9SsrmjAIw0O
-	rvwfV0B9To/al2zopKSxn4doUgsnxB7JuOSzfVT+PyokfP4Dfrykfh3nQvsCcP7rtPhd8rvQhvJ
-	pmHJjNaDd0mQl+fSlF89Dw69wPs289S1VpcwIaiqjZerMTYXyzVw3Xm5ZWwIu5nuB4sZrP5mPYT
-	oSLYYE1QUIUJBzDIcOxBjOgIKZpsS6DM6h9wlDHDWxfZdkMyM3GSg2gSLp39YZLctJ0H6dKDT67
-	45nKYxlkNLA1hIbEpeGMY+PZJSLUZ1k3CjoQDrFmnyP6MgXg9HJZwqJGIyzOYMnhbRy7HHvoKqS
-	lsDaIz0Ng40ubqTsrQEFRYI6o0axYE1wdXAhmHTshqJmnYxzGZ7AbdkQ+HyfGd7FjNSs2bDeoae
-	73XLgfYvNPuPfU=
-X-Received: by 2002:a2e:bcc3:0:b0:3ac:f164:4449 with SMTP id
- 38308e7fff4ca-3ae7fa96e1emr113008371fa.29.1796058548211; Mon, 30 Nov 2026
- 09:09:08 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gHPrPtML
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796058732; bh=fwIV50CKZAqIlGxuRbGyk1tVL6B/OomxNclO4iuGbhs=;
+	h=From:To:Cc:Subject:Date;
+	b=gHPrPtMLQyAk6wZ1p2kjrb/v/32MGHHO8COumQqDYIszlm+XTIDexSenPQtoPStVo
+	 GALAyea/7W2lE9fDZX0XrAHyV3xZmIKitsnKbQFM8XooZUqj9DND8+vh8AGw+3FEF/
+	 KgFSabbkXn5c3tpPrP9mA2LnGUe4deRdH8xJaWbs=
+Received: from LAPTOP-A8STVENV ([117.147.100.214])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 30984655; Tue, 01 Dec 2026 01:12:09 +0800
+X-QQ-mid: xmsmtpt1796058729tpeevlkea
+Message-ID: <tencent_D3981478EA93B70D92D9B37ACACD5DB75108@qq.com>
+X-QQ-XMAILINFO: N/WmRbclY25GpeN3nK4Tmd4im0xrsOggxjhl8iZD1SM6Hgjh+LNdPqappEoXdE
+	 yfkQQgmWXqNVPRdryIdLN/eIdMIjkmkkdMU8PLvYD1f06OOdIEBmmtEAEsjuyDQAiq+RlxqAo6rm
+	 B+MNCkToW1z3RhT4Gw/EQ/hASgUuLFGUaT3TfhUDEDJYiSuu7BRX1GvkGtXwbeeng/6pEqEnPHBf
+	 EaTYu6tA2iI8TgXiiPGAV+1nKkc7ZP1/Au3NAES6LCbJo0qQ7kPGSXbV1Ld5KvnKj0qhd2AP3QC1
+	 mFriWf6MQpkeKCXyelLMA8QSCB1CcCcvrI5xsxk/QD3kZImlF0cCW8wp80s9emcdgc/86CZs5SBo
+	 tcM/luET2dDIHbWwRDYhiYqdXLvMvax+Jns3mcKnQN/xFPfEjxG2dfXmpZb7KQf+Kc0emh4FRclA
+	 m/fwvOXookvNo+MWMO+D/n3A76NvNQXikJtwn0erAsRwNZhfAkxM4Co+a0CweBa97Eetp1Um10Ql
+	 oORL/7ZNpOwDXjKi7gPyQSQoptsfjuMZlhe1p7adnWKAdHOeGGMaTACuL8bekx0Wnj3TlwfxJE+q
+	 ciHqmC6WjCjX3lKJg+XeECGIugJROVRUXFE+Mz4Zn/+FtfgYElWs3sF9zk2uKVXBK/K2sDhqV4EJ
+	 hWoNMQBRcLgMLixMkdxVucJulNlBhwT/uRzZGxMa47/BCWhsdnNchKjBZPUuyHAqZFHv8EuqOcyb
+	 sWG5KcJp+qzdk9M6/jho2RqoEKKGCcw2cCAyksTTcdmJrMOfJcG36p5j55wCFzRuaB4udx/CPIgP
+	 gJzUxj1WBImaJL/RqjTADxD694cs9Nzn1x681OEHH1NM0qX8gy1DNl8T9KFe0izKZnqC3hwJxA2r
+	 hb3R8xvwcEji0BsecSMQhpsEFOA/Ppmo3QrtkwIYG1a24XosIJqlByzyoTjMZZrPj3HWQFg572Jg
+	 +gG2pXyujZnvkCBlc9VQkxW1GInJ/ksrmS1XtCQBTgdClQn/m4H/coYoAgOoSkkCtifphpgsBej1
+	 C9kJIwkhBdcxSouRRr
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Yuwei Chen <2522445001@qq.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Padmavathi Venna <padma.v@samsung.com>,
+	linux-sound@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ASoC: samsung: smdk_wm8994: fix device node leak in probe
+Date: Tue,  1 Dec 2026 01:12:09 +0800
+X-OQ-MSGID: <20261130171209.1034-1-2522445001@qq.com>
+X-Mailer: git-send-email 2.53.0.windows.2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,119 +81,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128-imx415-vblank-fix-v1-1-0878e9928fd6@petrkr.net> <5edd0889-401f-4ce8-935e-582f269e9d3a@collabora.com>
-In-Reply-To: <5edd0889-401f-4ce8-935e-582f269e9d3a@collabora.com>
-From: Petr Kracik <petrkr@petrkr.net>
-Date: Mon, 30 Nov 2026 18:08:57 +0100
-X-Gm-Features: Aa3M54oEGb8-e1zXfoeh7yxUCxndLR07KJVELtsKJtr8QYiSnBvUvcJhhV8NnFE
-Message-ID: <CAC+H8Q4Dm8dnxCS3zkVK1pyPBm-oJPQ_M8AuvvSAR=wx5oVetg@mail.gmail.com>
-Subject: Re: [PATCH] media: i2c: imx415: Use the new VBLANK value for SHR0
-To: Michael Riesch <michael.riesch@collabora.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
-	Dave Stevenson <dave.stevenson@raspberrypi.com>, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Michael and Sakari
+On device tree, smdk_audio_probe() takes one of_parse_phandle()
+reference for "samsung,i2s-controller" and stores that same pointer in
+both the CPU and platform components. A failed card registration only
+printed the error. The non-DT path does not parse a phandle and is
+unchanged.
 
-Yes, it seems that patch fixes the same issue in the same way.
-Please take it and drop mine.
+Release that one reference on probe failure and on unbind.
 
-Sorry for the duplicate, I missed it.
+Fixes: 28a480583361 ("ASoC: SMDK: WM8994: Add device tree support for machine file")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuwei Chen <2522445001@qq.com>
+---
+ sound/soc/samsung/smdk_wm8994.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-You can add
-Tested-By: Petr Krac=C3=ADk <petrkr@petrkr.net>
+diff --git a/sound/soc/samsung/smdk_wm8994.c b/sound/soc/samsung/smdk_wm8994.c
+index 911f56b12f0a..a8cf07313d24 100644
+--- a/sound/soc/samsung/smdk_wm8994.c
++++ b/sound/soc/samsung/smdk_wm8994.c
+@@ -132,6 +132,11 @@ static const struct of_device_id samsung_wm8994_of_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, samsung_wm8994_of_match);
+ 
++static void smdk_of_node_put(void *np)
++{
++	of_node_put(np);
++}
++
+ static int smdk_audio_probe(struct platform_device *pdev)
+ {
+ 	int ret;
+@@ -141,18 +146,25 @@ static int smdk_audio_probe(struct platform_device *pdev)
+ 	card->dev = &pdev->dev;
+ 
+ 	if (np) {
++		struct device_node *cpu_np;
++
+ 		smdk_dai[0].cpus->dai_name = NULL;
+-		smdk_dai[0].cpus->of_node = of_parse_phandle(np,
+-				"samsung,i2s-controller", 0);
+-		if (!smdk_dai[0].cpus->of_node) {
++		cpu_np = of_parse_phandle(np, "samsung,i2s-controller", 0);
++		if (!cpu_np) {
+ 			dev_err(&pdev->dev,
+ 			   "Property 'samsung,i2s-controller' missing or invalid\n");
+-			ret = -EINVAL;
+-			return ret;
++			return -EINVAL;
+ 		}
+ 
++		/* cpu and platform share this one reference. */
++		ret = devm_add_action_or_reset(&pdev->dev, smdk_of_node_put,
++					       cpu_np);
++		if (ret)
++			return ret;
++
++		smdk_dai[0].cpus->of_node = cpu_np;
+ 		smdk_dai[0].platforms->name = NULL;
+-		smdk_dai[0].platforms->of_node = smdk_dai[0].cpus->of_node;
++		smdk_dai[0].platforms->of_node = cpu_np;
+ 	}
+ 
+ 	ret = devm_snd_soc_register_card(&pdev->dev, card);
 
-Tested on a SigmaStar SSC338Q board (IMX415, 4 lanes, 891 Mbps)
+base-commit: 3dbdc13bd4b313b3d94c0f719378a4641a39db46
+-- 
+2.53.0.windows.2
 
-Regards.
-
-po 30. 11. 2026 v 9:29 odes=C3=ADlatel Michael Riesch
-<michael.riesch@collabora.com> napsal:
->
-> Hi Petr,
->
-> On 11/28/26 01:31, Petr Krac=C3=ADk via B4 Relay wrote:
-> > From: Petr Krac=C3=ADk <petrkr@petrkr.net>
-> >
-> > When V4L2_CID_VBLANK is set, imx415_s_ctrl() writes the new VMAX and th=
-en
-> > falls through to the exposure case to program SHR0 =3D VMAX - exposure.
-> > The exposure case computes VMAX from sensor->vblank->cur.val, which sti=
-ll
-> > holds the old value at this point, because the control core updates
-> > cur.val only after s_ctrl() has returned. SHR0 is therefore calculated
-> > for the previous frame length. If the exposure control is not written
-> > afterwards, SHR0 stays wrong and the actual exposure differs from the
-> > requested one (for example when the frame rate is changed).
-> >
-> > Take the VBLANK value from the control being set instead.
->
-> This patch:
-> https://lore.kernel.org/linux-media/20261018-fix-imx415-vblank-exposure-s=
-ync-20261018-v1-1-920383f39185@gmail.com/
-> was submitted a while ago, can you check whether this fixes your issue?
->
-> Best regards,
-> Michael
->
-> >
-> > Fixes: 3bcae55ab96a ("media: i2c: imx415: Add read/write control of VBL=
-ANK")
-> > Cc: stable@vger.kernel.org
-> > Assisted-by: Claude:claude-opus-5-5
-> > Signed-off-by: Petr Krac=C3=ADk <petrkr@petrkr.net>
-> > ---
-> >  drivers/media/i2c/imx415.c | 9 +++++++--
-> >  1 file changed, 7 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/drivers/media/i2c/imx415.c b/drivers/media/i2c/imx415.c
-> > index 7bb27bdf1446..282dc0c3e021 100644
-> > --- a/drivers/media/i2c/imx415.c
-> > +++ b/drivers/media/i2c/imx415.c
-> > @@ -697,6 +697,7 @@ static int imx415_s_ctrl(struct v4l2_ctrl *ctrl)
-> >       struct v4l2_subdev_state *state;
-> >       u32 exposure_max;
-> >       unsigned int vmax;
-> > +     unsigned int vblank;
-> >       unsigned int flip;
-> >       int ret;
-> >
-> > @@ -715,10 +716,14 @@ static int imx415_s_ctrl(struct v4l2_ctrl *ctrl)
-> >       if (!pm_runtime_get_if_in_use(sensor->dev))
-> >               return 0;
-> >
-> > +     vblank =3D sensor->vblank->cur.val;
-> > +
-> >       switch (ctrl->id) {
-> >       case V4L2_CID_VBLANK:
-> > +             /* cur.val is updated only after s_ctrl returns */
-> > +             vblank =3D ctrl->val;
-> >               ret =3D cci_write(sensor->regmap, IMX415_VMAX,
-> > -                             format->height + ctrl->val, NULL);
-> > +                             format->height + vblank, NULL);
-> >               if (ret)
-> >                       break;
-> >               /*
-> > @@ -729,7 +734,7 @@ static int imx415_s_ctrl(struct v4l2_ctrl *ctrl)
-> >               fallthrough;
-> >       case V4L2_CID_EXPOSURE:
-> >               /* clamp the exposure value to VMAX. */
-> > -             vmax =3D format->height + sensor->vblank->cur.val;
-> > +             vmax =3D format->height + vblank;
-> >               ctrl->val =3D min_t(int, ctrl->val, vmax);
-> >               ret =3D cci_write(sensor->regmap, IMX415_SHR0,
-> >                               vmax - ctrl->val, NULL);
-> >
-> > ---
-> > base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
-> > change-id: 20261128-imx415-vblank-fix-32d83a43da46
-> >
-> > Best regards,
-> > --
-> > Petr Krac=C3=ADk <petrkr@petrkr.net>
-> >
-> >
->
