@@ -1,55 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047827;
-	b=fR3/ZTUEN7ywowcQCWwa4VbKqCeMyYv9tfg/JK98jKkgqr2ODPt4LTiQKgCgWjw4P1xj
-	 rPKLayTMkxS3BjoBIKG/NOgBK8X4zUb4p+U8/HaIKVzNevZ2lEEIVg0gC9+CCxMADrFyH
-	 QzV4+E3tJhRBQAUE+ga4EwKOGkOsMz4m7Vlmrc5Q4jR7kAdW1Ozswrkn+4wnwl3A8oZOR
-	 ffXATMgbHtFtr1BTE5oCvMVIQSyLHJkTv6HIrZJEO3dBM7FPM7DGPpFcedJ/D19p5p4OI
-	 iM8CEA5XmbfeAx4mNSes9L3/PaQFk2LH2u5iuDHBMqXBEi/+0snL0EyKiqqHlWYgV9w==
+	t=1796047871;
+	b=o12VjtdNfl9McfC9DKEq2iJi4xCahegN6z7jbsPKAoQgMZElJjQkIfNA/PXzJlle9jYG
+	 8ojAc//0meKTLYMwozwjbBDrIFR+FNj6JjGC3Q+R3EZ6nTEUNlwjmqyJC21wWkUaWqVS7
+	 o7NRuJahGzXI8+DK7uF3Vr2MQkzLZAerYUOqxyaSSgZBb7hIo4ApvGuonVR2Sgywvt7kY
+	 saUnmKFpKQU5fosDvasgXj8k47jfIKHHxN3fwam94rqN95ZATxA4bCIvdGG+neS7FOHQR
+	 leUxMSXZMSBTzrQjkjZ3hdXBnvsGBaPkQoZ4kJZrZ2W2G/Y02KSxyxW/SYVjUO6+cLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047827;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ooIHQe27KOQHTv42nIfdf3Uddrz0K2hyIV56OM2+Mpc=;
-	b=JrFhHIaKcJu5BAzdBh3M1XmaDuDcyUYS2DtK1B4AvWhtYd2z/ibL4vVw7up5yuorV70P
-	 a2ERFHjlZu4RTtrXXbzw7XuSywVee4gBWfh1dIlyMTnvTcfxAHjASQ0gZRaDPOTnRzb97
-	 9FuVzNAOC/pWl9X/FZbxciIEA8Byg4ZKQPSGIx7pH+pBgvn6e9mYcaTUn8mL+qHIS7CAp
-	 k/GTW410C6v3uQcO9TKT6wPz8bYmEUwSMRcXkbr/raxy1vk16u/NCxGCMrKGiwxiGJU04
-	 Dh/gCrn07O2VZcTWOtZRDmtVKYh+nj6wdgGh+zqN03dt/YTuzD/Cy674yj79BFqv5fw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047871;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=GAq7SQQsNo6G6KQWkWISwaI0eDA7msAou1Sd2KcA5Q0=;
+	b=BC6ws4imNuONcBrJyTLT+blXVgCujLzexSLGLgiY2LOV7MAKlErD1AGQyaXYDI+FrkSp
+	 xTHBghLsIG1Pa8s5X0S/+N29iaCAAPbQ902KNytMP6F/xIRD4Hu11FOp8gbNgTqF0UIUQ
+	 21yJprMj2xlph27AvIi7XkkQKiwlx90L6l6mmFu2ONTf8R+hADjmf66ZZ/OvfTO9svqu0
+	 1/kENRBX/I5gXL9pcE4/D6aDL/pXL5hM6h8sP5Xx7tKdOd4849PnUWnzQI5a1i4DzuTqW
+	 aZNxIR3pAktnAK5v5jHk5OirwQUqEW1ZLrjA/hs7ULKE0iIwyOII6U5eBc2J19UAQZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FAvU8/my";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=t7rmAaQy;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="FJOL/STh";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C15C606A327;
-	Mon, 30 Nov 2026 14:10:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A91606A31C;
+	Mon, 30 Nov 2026 14:11:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A91606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAvU8/my
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0231F008A0;
-	Mon, 30 Nov 2026 14:10:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047826;
-	bh=ooIHQe27KOQHTv42nIfdf3Uddrz0K2hyIV56OM2+Mpc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FAvU8/myAkz9yN6t+U9o4LqqJhsBJ3WwplD57ZOEkD0NxPiTzSXXC9TKv+ycTO772
-	 /bEDZqBLAV0sgrRSB51rbhbzvmqTfdS5zUCLdn2IkBFgzK+JESZYRbdAuhaWyQlJDz
-	 YEoj5ZsVCJHA4DszkYTNPexqxvUUzJ1ZhwqLYLpWou85IgDlxawxQ9hBF2MzdGPjjF
-	 3n0A+XVdQ4Mu4AiB5gfZDlFwsN5FVFmjeEjqnqNcuyXTKZVZ2UednsI2Pu+p5HuRLH
-	 dXaZQyK9p64cRaK2cxktAFqLyEKaIIFMHfyneLj6CZUJLAxb5J/rCkQEAW9Vy4M+Kl
-	 fNIESz2ByR4Pg==
-Date: Mon, 30 Nov 2026 14:10:24 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] mm/slab: drop __GFP_NOFAIL when refilling sheaves
-Message-ID: <aw2Ah-_g0LGyRXpo@thinkstation>
-References: <20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org>
- <20261127-slab-ai-fixes-v1-1-cf13b6be6692@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=t7rmAaQy;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=FJOL/STh
+Date: Mon, 30 Nov 2026 14:11:01 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796047863;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GAq7SQQsNo6G6KQWkWISwaI0eDA7msAou1Sd2KcA5Q0=;
+	b=t7rmAaQyhjBICgHRFsST/FP6amyIMldesr5RzTdCgtn+r4xD6W5UwiqG8yJNqNuwn77F3p
+	kxrkWtjbbwPe5DcqlMcJyEyvfC06WZ2XBdPjN8R9jElcoAFKQbjSQJvB+Y3uyX5qq2Cejk
+	mQR5aclAb7o9YcaTozT5FSfwtSXahnG045pncvKbMRPjToOYR7MNo+HGDRYlNbvuljO07y
+	kZc8EtGw58WFqvLiFUp8tVQ52k341T9E8Wb9zxOFXmB1DF22zGH4rwYN5nJ+jJK3PnH4hy
+	L4qEFAqPTzXxwJmeS4BRFOOTF8hZCeiqaxrxZUp6+nhDhft1ISUAJCo2pwFi1Q==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796047863;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GAq7SQQsNo6G6KQWkWISwaI0eDA7msAou1Sd2KcA5Q0=;
+	b=FJOL/SThRN9RHymXl9jBp5Po05Acb/31TXjTdWmMTkWGuJi4p4fSF8Gsl6rpFnqIHiSb0c
+	9LT+x7aAIDIoelDg==
+From: "tip-bot2 for Jiwoo Kim" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: locking/urgent] futex: Don't check lock_ptr of an unqueued
+ requeue-PI waiter
+Cc: Jiwoo Kim <arpe1618@gmail.com>, Thomas Gleixner <tglx@kernel.org>,
+ stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261117152428.1477-1-arpe1618@gmail.com>
+References: <20261117152428.1477-1-arpe1618@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,99 +78,104 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-slab-ai-fixes-v1-1-cf13b6be6692@kernel.org>
+Message-ID: <179604786129.1190409.2821351370808451003.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 09:12:30PM +0100, Vlastimil Babka (SUSE) wrote:
-> A __GFP_NOFAIL slab allocation in a low memory situation may end up
-> refilling a whole sheaf from slabs (possibly newly allocated), passing
-> the __GFP_NOFAIL to all underlying allocations. This can make the low
-> memory condition worse and it's unnecessary, given there's a fallback.
-> 
-> Given how we use __GFP_MEMALLOC for the refill, there are also some
+The following commit has been merged into the locking/urgent branch of tip:
 
-s/__GFP_MEMALLOC/__GFP_NOMEMALLOC/
+Commit-ID:     8c85b034ff02a8fa6ec0111c68a049e992ca29ef
+Gitweb:        https://git.kernel.org/tip/8c85b034ff02a8fa6ec0111c68a049e992c=
+a29ef
+Author:        Jiwoo Kim <arpe1618@gmail.com>
+AuthorDate:    Wed, 18 Nov 2026 00:24:28 +09:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Mon, 30 Nov 2026 15:07:33 +01:00
 
-> undesirable corner cases, as reported by Chris Mason. If the allocation
-> happens in a PF_MEMALLOC task (which it should not in the first place,
-> but there's no guarantee), the following can occur:
-> 
->     refill_sheaf(gfp | __GFP_NOMEMALLOC)
->       __alloc_pages_slowpath()
-> 	WARN_ON_ONCE(nofail && PF_MEMALLOC)
->         retry:
->         reserve_flags = 0           /* __GFP_NOMEMALLOC */
->         goto nopage                 /* PF_MEMALLOC */
->         goto retry                  /* __GFP_NOFAIL */
-> 
-> The allocation will loop without reclaim and no access to memory
-> reserves.
-> 
-> Additionally the slab page may be marked pfmemalloc, which the sheaf
-> refill does not expect and handle:
-> 
->     refill_objects()              __GFP_NOFAIL | __GFP_NOMEMALLOC
->       new_slab()
->         __alloc_pages_may_oom()
->           if (gfp_mask & __GFP_NOFAIL)
->             ALLOC_NO_WATERMARKS   the slab is then pfmemalloc
->       alloc_from_new_slab()       its objects go into the sheaf
-> 
-> Improve or prevent all of the above by dropping __GFP_NOFAIL for the
-> sheaf refill. Also perform all adjustments before potentially calling
-> alloc_empty_sheaf(). While that one already clears __GFP_NOFAIL, it
-> should also get the __GFP_NOMEMALLOC | __GFP_NOWARN flags, since a
-> fallback exists.
-> 
-> One consequence is that the WARN_ON_ONCE(nofail && PF_MEMALLOC) in the
-> page allocator will now only be reachable from the fallback and thus in
-> case such a caller is introduced, might lurk undetected for a while. If
-> people think it's an issue, we can duplicate the warning here as well.
-> 
-> Reported-by: Chris Mason <mason@kernel.org>
-> Fixes: 1ce20c28eafd ("slab: handle pfmemalloc slabs properly with sheaves")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-> ---
+futex: Don't check lock_ptr of an unqueued requeue-PI waiter
 
-Looks good to me,
-Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Since commit bc7304f3ae20 ("futex: Prevent lockup in requeue-PI during
+signal/ timeout wakeup"), futex_proxy_trylock_atomic() unqueues a top
+waiter in Q_REQUEUE_PI_IGNORE state from hb1 itself, and
+handle_early_requeue_pi_wakeup() only unqueues the futex_q when it is still
+queued.
 
->  mm/slub.c | 9 ++++++++-
->  1 file changed, 8 insertions(+), 1 deletion(-)
-> 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 145a32c334cb..5fd148f11efd 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -4807,13 +4807,20 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
->  	if (!allow_spin)
->  		return NULL;
->  
-> +	/*
-> +	 * We don't want refills to rely on __GFP_NOFAIL or memalloc reserves to
-> +	 * succeed, nor to warn on failure. Leave that to the fallback.
-> +	 */
-> +	gfp &= ~__GFP_NOFAIL;
-> +	gfp |= __GFP_NOMEMALLOC | __GFP_NOWARN;
-> +
->  	if (!empty) {
->  		empty = alloc_empty_sheaf(s, gfp, alloc_flags);
->  		if (!empty)
->  			return NULL;
->  	}
->  
-> -	if (refill_sheaf(s, empty, gfp | __GFP_NOMEMALLOC | __GFP_NOWARN)) {
-> +	if (refill_sheaf(s, empty, gfp)) {
->  		/*
->  		 * we must be very low on memory so don't bother
->  		 * with the barn
-> 
-> -- 
-> 2.56.1
-> 
+A futex_q unqueued this way keeps q->lock_ptr pointing to the lock of
+its hash bucket. futex_rehash_private() only moves futex_qs which are
+on a hash bucket chain, so a resize of the private hash before the
+waiter gets to handle_early_requeue_pi_wakeup() leaves q->lock_ptr
+pointing into the old hash:
 
--- 
-Cheers,
-Harry / Hyeonggon
+  Task A (waiter)                 Task B (requeue), Task C (resize)
+  futex_wait_requeue_pi()
+    times out, requeue_state
+    =3D Q_REQUEUE_PI_IGNORE
+                                  B: futex_proxy_trylock_atomic()
+                                       unqueues A from hb1
+                                  C: futex_rehash_private()
+                                       does not move A
+    locks its hash bucket in
+    the new hash
+    handle_early_requeue_pi_wakeup()
+      WARN_ON_ONCE(&hb->lock !=3D q->lock_ptr)
+
+The warning triggers, although the futex_q is not queued anymore and
+q->lock_ptr is not used. Besides PR_FUTEX_HASH_SET_SLOTS, the private
+hash is also resized when threads are created, see
+futex_hash_allocate_default().
+
+This was observed as an unprivileged user in a QEMU guest, with threads
+of one process doing FUTEX_WAIT_REQUEUE_PI with short timeouts,
+FUTEX_CMP_REQUEUE_PI and PR_FUTEX_HASH_SET_SLOTS at the same time:
+
+  WARNING: kernel/futex/requeue.c:734 at futex_wait_requeue_pi+0x67a/0x6f0
+
+It did not trigger with the requeue or the resize left out.
+
+Only check q->lock_ptr while the futex_q is queued.
+
+This was found with an AI coding assistant, which also drafted this
+patch and its changelog. The problem was reproduced in a QEMU guest,
+and the fix was tested there.
+
+Fixes: bc7304f3ae20 ("futex: Prevent lockup in requeue-PI during signal/ time=
+out wakeup")
+Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261117152428.1477-1-arpe1618@gmail.com
+---
+ kernel/futex/requeue.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/kernel/futex/requeue.c b/kernel/futex/requeue.c
+index 842d852..150517b 100644
+--- a/kernel/futex/requeue.c
++++ b/kernel/futex/requeue.c
+@@ -730,14 +730,17 @@ int handle_early_requeue_pi_wakeup(struct futex_hash_bu=
+cket *hb,
+ 	 * wakeup code can't change q.key from uaddr to uaddr2 if we hold hb.
+ 	 * It can't be requeued from uaddr2 to something else since we don't
+ 	 * support a PI aware source futex for requeue.
+-	 */
+-	WARN_ON_ONCE(&hb->lock !=3D q->lock_ptr);
+-
+-	/*
++	 *
+ 	 * We were woken prior to requeue by a timeout or a signal.
+ 	 * Conditionally unqueue the futex_q and determine which it was.
++	 *
++	 * If futex_proxy_trylock_atomic() unqueued the futex_q already, a
++	 * resize of the private hash since then did not move it, so
++	 * q->lock_ptr can still point into the old hash, which may have
++	 * been freed.
+ 	 */
+ 	if (!plist_node_empty(&q->list)) {
++		WARN_ON_ONCE(&hb->lock !=3D q->lock_ptr);
+ 		plist_del(&q->list, &hb->chain);
+ 		futex_hb_waiters_dec(hb);
+ 	}
