@@ -1,80 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796025830;
-	b=ZMjCClAequOX7oyBEqZlUVzBsvl39JToLy36KV1OdKu+i4BXbLq5YziWt/1fMlmff3Jt
-	 08VJ34aoU9V0sqmhSPVYXjODYypILH5sV0+e4eMv/0L3vHvnHNx5gFl3QZwHyUbEHSSnG
-	 xwtRpHQz4+wTcPmMdQeqOUEYDGV8nNwaOOW6KCyjplOK0hgoSv+ow6vGvMV7GFA5NcQZq
-	 3ZbSykDttM4zFxHKQ2A5VSD+LnhxeBAMFywNqq1CYYFT5oAK0ROPMcErtIB+Nq9xu3dkA
-	 JO/XltU+qkHJ5L4Wsgaa4evUsPNpkczUrluGuGmgowzUS/FJvpcc0jRNNH+Elw6W80g==
+	t=1796025827;
+	b=0H8QJI9Lkkka9Bk2EBfGd3sLGpbE1cCCpzdp/O0N7Q2/8OZmXIPZJyQmUPbJsOjlvKNf
+	 /IFZldERwVGrs4gyrQ/TmXmplb3HSB6fKr7buWzqJ9YvMb0UwmHLHMo1NVnlwWsfvtv4y
+	 MPEb8A3FeUkdpLmc8+uKWjw0bKA1DHGQ2qr5LKDqpsiY2Y1QlT/ZslgDsFjpFP2XXksZ3
+	 6sdff0O6vlmrwOqk5d/PLhUl/5/8cndbubdnrIAzP2KfLpml9ZwnsjDDeOhOPBojnWtV6
+	 GC/s7D4TMhXYa4p5lSc2G9OoPrKsGfkaLcb6/zmPUNI7GYrZgdxphgibfYLWGmgxY3A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796025830;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=i72fDw3lQrWUNO+OTgZQ01BuZeQyj15lzq7dCMnxRZk=;
-	b=MS5DNrhev93e2qepIR/lAODsR7LJkQJ5M7h697LxRhKLkIhJGzlXI9LAlFJssq+uKzBc
-	 B3W1IxxUpwwnuCkgiBzdjo1aH5LmY3i4+wuqG51f9rXrMwkteTWf9SQ52Nj6HIPQ7uB69
-	 AyoRUHOfjjg5FVuD3uMKYO9HWX9ZL/i2GiDbcNl00mgZ3qrCh/Sz6p7KmwZtKBfycxuQw
-	 lT/GNRPDB6U6WerNyp4IrWjxo9SfCNvHDrluzI59Ep4aRblGra8fB6rr0/xQpYSZ/Al5K
-	 +o7W6ICRjcV/NSDJpnEj1wvA3aI8KRH9wKntNZ2Rw/n+Lk3oUJM8B5xzIiTV1xjUuYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796025827;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=BlBoTMdEhDXxb3XVVfN19J6IHaGzBOFB/lCDR6im7Tg=;
+	b=rHvyosKLYqtW+rs+M9Zzp9Ak3IGOx5Wuc5ajWBvD4WXKuXRLn9w8CuTgu4Vpa97ssP5G
+	 flFjItse0d2Ax9NaDFukFmamm988ANZlPU1+wH1qk3RVGlCrXlLVvwpU5HXhxjS5R8C7Y
+	 Zxiqv70T7SeA5fEhZSWWjpXnXU0C48rpMbjlY8F4JW5QvHVsgEo3n8X5F1A9xvRYHCdSw
+	 EFZhV/2tSV1oDPzyXJfm+JBgaee0G1tIuohJy+o6uKKJvlsErYaU1u2cxNn0CRQf/6PZp
+	 nmzGQJrD+kv0geuNcSyrsSqc7Dvf470C435kHVT/WnDLldNPdODdgT5lYHia/KrQD0w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=e5bJ2TYK;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IszWrRdA;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99FB1606A338;
-	Mon, 30 Nov 2026 08:03:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99FB1606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFFEB606A33D;
+	Mon, 30 Nov 2026 08:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFFEB606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=e5bJ2TYK
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IszWrRdA
 Received: from hardanger.blackshift.org (p20030102af17cb000b6919cc16900304.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:b69:19cc:1690:304])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A55F4205AB0;
-	Mon, 30 Nov 2026 09:03:45 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9C17C200509;
+	Mon, 30 Nov 2026 09:03:44 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796025825;
+	s=20260414; t=1796025824;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=i72fDw3lQrWUNO+OTgZQ01BuZeQyj15lzq7dCMnxRZk=;
-	b=e5bJ2TYKoDRcI3aehAXPgFBWbLlHPROuYUk0DChQzghRrMvFHUjHmuayb6q+m/juhe6/O7
-	BN8GWFKZ2NP+aelS2EEl7rfKJk/DZKbh+64oYQ1ZZdN1roQ3WoHaDjHB6nN0etoe67ru+Z
-	3yHcrsGK8dMiyzspgHfDFqFyKgNknoUuu3eXtWVA6JJX4LEcwCiPSsb/Y5E2626PPQRfU+
-	yfn62ggMwv95goteNVrv6lDEgckOSSTAGALkclTlVkDW4weIXLknrCeNkGbNbBqXjHSqDk
-	7wCVuAjieYPKKSmtlXK15WIvcNDAFvDO6du1Yptl//87qDGk+elLHOIs1KRqmA==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=BlBoTMdEhDXxb3XVVfN19J6IHaGzBOFB/lCDR6im7Tg=;
+	b=IszWrRdAw12hP33FkzWvJlUAWT2pcbAeBy4zANUzHt2vn2faqr3gu9XIR0c/9hsYTGTlzN
+	Yz1N1xt9ggRlfv1RxwB45X8NIxkip6qUm93Xovm2UFIIawPRcE3O5Ty7rQAyVbhnw9LLRh
+	nU0BtSq7F4fie5vrb4bOWS6dMF3X5ly5jKi4RoRPTxgOLhZ3vzBR+ck8DuxDSNNoOQNjxO
+	1CHSDKOtXOzaZg34x9Y65+zVtRbFecADQMvT8d1vB5oiAoE/53tg2VJSAz+wazkxKWJ1WO
+	QXFrO1k7XvzQEBYnbmsnKmWLv1AkGNDvVj7NklReamOekC8Lvjf3gg1Cbgqs7w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796025825;
+	s=20260414; t=1796025824;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=i72fDw3lQrWUNO+OTgZQ01BuZeQyj15lzq7dCMnxRZk=;
-	b=QfqhIEyU1Z6/boNKlakiz9c7a6I2YqhAZTUoxtzPgzQ8wZj5xu3+3imzM5//8z7fIZhjbR
-	J3LU9MDGo3uiNYrnVq5BZDJgc/4f1wizfsKK3YS/E0v2Gkp5c40fS+2uISwn0+7w6TOPmN
-	0BTALKdmryurxBTk6340NScbNr7xiGtFWeXDmmAHQMJn/HoHK8X2q9IQb6LUjJ421V303w
-	+MussOpadxSSJw/UkNiFT/IWC3fBNQGhgNpjehFQlyB48GRHcuZOV3Cqvup5Djfb/aMKd0
-	oI2T9wPLIEK89WgPqtOK5RxVzbOVx5rPma4Fk+opGLAqM24rXTxhwlinboFB9w==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=BlBoTMdEhDXxb3XVVfN19J6IHaGzBOFB/lCDR6im7Tg=;
+	b=HS+0/B/M+4UGfrlSv14VeDTzeIc/8l79bmVWvPCiwGTevm/lfwcki9uAZFMXzdaMKpuqbN
+	g20hM7u0HVAmvKI1EihTGFnDt+qa/OvWRrCerWSu0VhydQbd/2/lchcjBpzoQ6MgJg7BXl
+	JIJoEfoeVkd4etdm5g7Ts/9iyIq4ZyjFWfi2NEXJLC+3YSSUuZLHtjAXjERNy8LSZejx2L
+	pNQXDn3nZ+qqN7z3j4UmrFVaI9bsHFyLeWSDDyTdGEwOfjjeWXUIrCpsXDnDtnEQFHFYjq
+	gUhL0mm66MQghG/EyEMrIxVRfCkeSB09wbfTc5eYeYLM4SIEWX7MPLLyrKJWPw==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796025825; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796025824; a=rsa-sha256;
 	cv=none;
-	b=X9TAhCxcW3bJItQnjbabSwa+hTasxPuNny+rgfEH26/WMN/Wuuh+faw4E/KpQtWXvf6Cpl
-	BvLL4TLRPUoja3M1+qOHHB3iFYhSrob/JsdZD+hgrSM2rpAIHqs8bEjGU+YjGcoX7MrXkt
-	mVr7ACwUTOO8mVOQLgP9tTiX20UQVneiSDXP5vMyh7SNJK01LhX5CzGLXYr560yAw9Obrz
-	Wbm1zX4jKYKIFb7UVopgiljq/l+WZjBG2bEXiY9Ug095xtTSp5jfXglfbj/5EqGKHQDCR7
-	6ux4m68E0V/9xxJb8rfqn/6z/MOiBuy8Jcj2DxPxhFJSOErvl/wct+CzsSxm0g==
+	b=OlmzhvvuZyEGnk1r/Uy0A7Yn/JiUN1oqMfzcc29Q/fxEgLaMoLDKUTAAgrD3xGz3xrnVvn
+	g0p0XJ01MdPeloc4/h+R7E6krM3nJR2GYaoIrvzm3RIll1UlI+GMgUAf/K7W/nKnwR8jlZ
+	9ai/9cttIKAhKM7YEYju+RtC+4wOnrJx004UiUbOgtrr8PbN1Gb7P5PjZu+hwNx979gUtR
+	q708pvzMFT2TC4EGL9iRKrpQ24tivYGDXKSznPrkFhXf4vFMhkph1e+nLI+fUPTxWWmV+b
+	4xpzUZSPyB//F5CVI9Q9gJ2Oc86Z9cSXnVSlBm8giwqmM9CN5tovGEDY6WKEOw==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
-Date: Mon, 30 Nov 2026 09:03:34 +0100
-Subject: [PATCH can-next v12 5/9] can: gs_usb: fix hardware timestamp state
- for mixed channels
+Subject: [PATCH can-next v12 0/9] gs_usb: fixes - part 1
+Date: Mon, 30 Nov 2026 09:03:29 +0100
+Message-Id: <20261130-gs_usb-fixes-v12-0-9ba1f84c179a@pengutronix.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,293 +84,151 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-gs_usb-fixes-v12-5-9ba1f84c179a@pengutronix.de>
-References: <20261130-gs_usb-fixes-v12-0-9ba1f84c179a@pengutronix.de>
-In-Reply-To: <20261130-gs_usb-fixes-v12-0-9ba1f84c179a@pengutronix.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33TyU7DMBAA0F+pcsYw4y1OT/wHQijeWiPVKXESF
+ VX9d5wUiShYPXqZZ3s8c62S64NL1X53rXo3hRS6mAdIn3aVObbx4EiweaKiQCUCFeSQPsakiQ8
+ XlwgV4JlSjCHUVQ45925ZyBFvlWkjie4yVO/3lTTqT2eGWZv3HkMauv57OXrCJaJ8yIQEiK+50
+ 9py2zL5enbxMA59F8Pl2brFn+gjgWZBMGG5gKb2NS0KbC3IjcCywFqpPHpJFbKiwB8JfL5D45i
+ WTAKIsiD+BAS1EUQWrKDW8oaD5eU8yJWAbCPILIAB1jjU3ta8KNRrgW+Een6Fym/gqNGAKgrqk
+ aDm35QoBFCd86CLQrMSKG6EZs6DzvOWK9VwURQQ1gTdllTOA6kNSmFyWQBvy8aqLJHB1pjrknk
+ QVGtJ84f8M273wu/d15g7a/jtC90mR0x3OoVhv4tuWJrk5dSGmCNuP2gVS22TAwAA
+X-Change-ID: 20261025-gs_usb-fixes-250f38833107
 To: Vincent Mailhol <mailhol@kernel.org>, Peter Fink <pfink@christ-es.de>, 
  Eric Evenchick <eric@evenchick.com>, 
  Maximilian Schneider <max@schneidersoft.net>, 
  Wolfgang Grandegger <wg@grandegger.com>
 Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
- Marc Kleine-Budde <mkl@pengutronix.de>, 
- Shuangpeng Bai <shuangpeng.kernel@gmail.com>, stable@vger.kernel.org, 
- Vadim Fedorenko <vadim.fedorenko@linux.dev>
+ Marc Kleine-Budde <mkl@pengutronix.de>, stable@vger.kernel.org, 
+ Shuangpeng Bai <shuangpeng.kernel@gmail.com>, 
+ Vadim Fedorenko <vadim.fedorenko@linux.dev>, 
+ Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>, 
+ Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9383; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=wLfm5589uBazAAdslfHM49W/2qnw/0Gjae8ls1Twkro=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYsjm1b0tIPO7Ywmr3qeD9wzffOHknnU5wS5b9euk9KDg4
- 9OeL84q6yhlYRDjYpAVU2RZ+uOEokCgQ2nvy4RJMHNYmUCGMHBxCsBE5pYw/GQ011p14ryXzaag
- 0CsXWjexOn3crOiu5351MaP8NIWs2npGhhUqZ/7sYoko1869+2FGlPh5Tnf2jv7IKY+ntNkZrJ/
- VzQQA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5137; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=LL73rA0f0ZXWMwO8DP445WlritrrM6yc7LKTBgo6rVc=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYsjm1b2iNUX9xaEXanV/mUK/XzDe+NisuWmOreyBPcXhP
+ Zf1unz2dZSyMIhxMciKKbIs/XFCUSDQobT3ZcIkmDmsTCBDGLg4BWAi8lMY/tfs1lC4rMTy6Uv9
+ j5cv7gm1qXHa3X7pZzYx7r3vd91C02uMDFd5P4sfY30dYr2XTfew5DfBhLiP5TpcT9UOT9CRunD
+ NmQ8A
 X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
  fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-From: Shuangpeng Bai <shuangpeng.kernel@gmail.com>
+Hello,
 
-For hardware timestamping, the driver manages the infrastructure
-(cyclecounter/timecounter) for the entire USB interface, for now assuming
-that all channels share a common time base, even though each channel
-individually indicates support for hardware timestamping via the
-GS_CAN_FEATURE_HW_TIMESTAMP flag.
+this series contains fixes for issues found by sashiko. Also picked up the
+patches by Ciprian Marian Costea and Shuangpeng Bai and integrated them
+into the series.
 
-Currently both the initialization and shutdown of the HW timestamping
-infrastructure are tied to the flags of the first channel opened
-respectively last channel closed.
+regards,
+Marc
 
-If the first channel opened doesn't have the timestamping feature, but the
-second does, gs_usb_timestamp_init() never runs. This leads to a NULL
-pointer dereference in timecounter_cyc2time() in URB completion for the
-second channel.
-
-If the first channel opens has the timestamping feature, but the last one
-closing doesn't, gs_usb_timestamp_stop() is not called, but parent is
-freed. This leads to a use-after-free in the still scheduled worker.
-
-This patch also reworks the locking around timecounter/cyclecounter. There
-are competing requirements:
-
-- the struct cyclecounter::read callback uses a sleeping USB control
-  transfer
-- the updates during timecounter_read() must be atomic
-- timecounter_cyc2time() is used from URB completion callback, which
-  run in BH or even IRQ context
-
-To fix this issue, let timecounter_cyc2time() works on a snapshot of struct
-cyclecounter/struct timecounter. Serialize the update of the snapshot with
-a sequence counter. Update the snapshot after the timecounter_init() and in
-the worker after timecounter_read().
-
-Keep the initialization of the HW timestamping infrastructure in
-gs_usb_timestamp_init(), and move initial time init and the initial
-scheduling of the delayed worker into gs_usb_timestamp_start().
-
-Initialize the HW timestamping infrastructure in gs_usb_probe() using
-gs_usb_timestamp_init() if at least one channel has the
-GS_CAN_FEATURE_HW_TIMESTAMP flag set.
-
-Start and sync the timestamping infrastructure when opening the first
-channel of a device that supports HW timestamps and stop it if the last
-channel closes.
-
-Reported-by: Shuangpeng Bai <shuangpeng.kernel@gmail.com>
-Closes: https://sashiko.dev/#/bug/linux-b39360f9-6cd8-4f47-83bb-f0f78331f308
-Closes: https://sashiko.dev/#/bug/linux-5f8ecd4e-344e-4ceb-9b46-886f4942a5f6
-Fixes: 5886e4d5ecec ("can: gs_usb: fix time stamp counter initialization")
-Cc: stable@vger.kernel.org
-Cc: Shuangpeng Bai <shuangpeng.kernel@gmail.com>
-Cc: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-Signed-off-by: Shuangpeng Bai <shuangpeng.kernel@gmail.com>
-Co-developed-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/usb/gs_usb.c | 87 +++++++++++++++++++++++++++++++-------------
- 1 file changed, 61 insertions(+), 26 deletions(-)
+Changes in v12:
+- patch #2: add missing check of length of received data (sashiko)
+- patch #6: update commit message (sashiko)
+- Link to v11: https://patch.msgid.link/20261130-gs_usb-fixes-v11-0-3f052bb620d4@pengutronix.de
 
-diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index 890389a1fa31..ccdcb264c7f5 100644
---- a/drivers/net/can/usb/gs_usb.c
-+++ b/drivers/net/can/usb/gs_usb.c
-@@ -324,19 +324,29 @@ struct gs_can {
- 	atomic_t active_tx_urbs;
- };
- 
-+enum gs_usb_parent_flags {
-+	GS_USB_PARENT_FLAGS_HW_TIMESTAMP = BIT(0),
-+};
-+
-+struct gs_usb_timer {
-+	struct cyclecounter cc;
-+	struct timecounter tc;
-+};
-+
- /* usb interface struct */
- struct gs_usb {
- 	struct usb_anchor rx_submitted;
- 	struct usb_device *udev;
- 
- 	/* time counter for hardware timestamps */
--	struct cyclecounter cc;
--	struct timecounter tc;
--	spinlock_t tc_lock; /* spinlock to guard access tc->cycle_last */
-+	struct gs_usb_timer tc_active;
-+	struct gs_usb_timer tc_snapshot;
-+	seqlock_t tc_lock; /* seqlock to guard access tc_snapshot */
- 	struct delayed_work timestamp;
- 
- 	unsigned int hf_size_rx;
- 	u8 active_channels;
-+	u8 flags;
- 	u8 channel_cnt;
- 
- 	unsigned int pipe_in;
-@@ -423,18 +433,13 @@ static inline int gs_usb_get_timestamp(const struct gs_usb *parent,
- 	return 0;
- }
- 
--static u64 gs_usb_timestamp_read(struct cyclecounter *cc) __must_hold(&dev->tc_lock)
-+static u64 gs_usb_timestamp_read(struct cyclecounter *cc)
- {
--	struct gs_usb *parent = container_of(cc, struct gs_usb, cc);
-+	struct gs_usb *parent = container_of(cc, struct gs_usb, tc_active.cc);
- 	u32 timestamp = 0;
- 	int err;
- 
--	lockdep_assert_held(&parent->tc_lock);
--
--	/* drop lock for synchronous USB transfer */
--	spin_unlock_bh(&parent->tc_lock);
- 	err = gs_usb_get_timestamp(parent, &timestamp);
--	spin_lock_bh(&parent->tc_lock);
- 	if (err)
- 		dev_err(&parent->udev->dev,
- 			"Error %d while reading timestamp. HW timestamps may be inaccurate.",
-@@ -443,15 +448,24 @@ static u64 gs_usb_timestamp_read(struct cyclecounter *cc) __must_hold(&dev->tc_l
- 	return timestamp;
- }
- 
-+static void gs_usb_timestamp_do_snapshot(struct gs_usb *parent)
-+{
-+	unsigned long flags;
-+
-+	write_seqlock_irqsave(&parent->tc_lock, flags);
-+	parent->tc_snapshot = parent->tc_active;
-+	parent->tc_snapshot.tc.cc = &parent->tc_snapshot.cc;
-+	write_sequnlock_irqrestore(&parent->tc_lock, flags);
-+}
-+
- static void gs_usb_timestamp_work(struct work_struct *work)
- {
- 	struct delayed_work *delayed_work = to_delayed_work(work);
- 	struct gs_usb *parent;
- 
- 	parent = container_of(delayed_work, struct gs_usb, timestamp);
--	spin_lock_bh(&parent->tc_lock);
--	timecounter_read(&parent->tc);
--	spin_unlock_bh(&parent->tc_lock);
-+	timecounter_read(&parent->tc_active.tc);
-+	gs_usb_timestamp_do_snapshot(parent);
- 
- 	schedule_delayed_work(&parent->timestamp,
- 			      GS_USB_TIMESTAMP_WORK_DELAY_SEC * HZ);
-@@ -461,31 +475,39 @@ static void gs_usb_skb_set_timestamp(struct gs_can *dev,
- 				     struct sk_buff *skb, u32 timestamp)
- {
- 	struct skb_shared_hwtstamps *hwtstamps = skb_hwtstamps(skb);
--	struct gs_usb *parent = dev->parent;
-+	const struct gs_usb *parent = dev->parent;
-+	unsigned int seq;
- 	u64 ns;
- 
--	spin_lock_bh(&parent->tc_lock);
--	ns = timecounter_cyc2time(&parent->tc, timestamp);
--	spin_unlock_bh(&parent->tc_lock);
-+	do {
-+		seq = read_seqbegin(&parent->tc_lock);
-+		ns = timecounter_cyc2time(&parent->tc_snapshot.tc, timestamp);
-+	} while (read_seqretry(&parent->tc_lock, seq));
- 
- 	hwtstamps->hwtstamp = ns_to_ktime(ns);
- }
- 
- static void gs_usb_timestamp_init(struct gs_usb *parent)
- {
--	struct cyclecounter *cc = &parent->cc;
-+	struct cyclecounter *cc = &parent->tc_active.cc;
- 
- 	cc->read = gs_usb_timestamp_read;
- 	cc->mask = CYCLECOUNTER_MASK(32);
- 	cc->shift = 32 - bits_per(NSEC_PER_SEC / GS_USB_TIMESTAMP_TIMER_HZ);
- 	cc->mult = clocksource_hz2mult(GS_USB_TIMESTAMP_TIMER_HZ, cc->shift);
- 
--	spin_lock_init(&parent->tc_lock);
--	spin_lock_bh(&parent->tc_lock);
--	timecounter_init(&parent->tc, &parent->cc, ktime_get_real_ns());
--	spin_unlock_bh(&parent->tc_lock);
-+	seqlock_init(&parent->tc_lock);
- 
- 	INIT_DELAYED_WORK(&parent->timestamp, gs_usb_timestamp_work);
-+
-+	parent->flags |= GS_USB_PARENT_FLAGS_HW_TIMESTAMP;
-+}
-+
-+static void gs_usb_timestamp_start(struct gs_usb *parent)
-+{
-+	timecounter_init(&parent->tc_active.tc, &parent->tc_active.cc, ktime_get_real_ns());
-+	gs_usb_timestamp_do_snapshot(parent);
-+
- 	schedule_delayed_work(&parent->timestamp,
- 			      GS_USB_TIMESTAMP_WORK_DELAY_SEC * HZ);
- }
-@@ -989,9 +1011,12 @@ static int gs_can_open(struct net_device *netdev)
- 
- 	can_rx_offload_enable(&dev->offload);
- 
-+	/* rely on RTNL to serialize concurrent ifup/ifdown */
-+	ASSERT_RTNL();
-+
- 	if (!parent->active_channels) {
--		if (dev->feature & GS_CAN_FEATURE_HW_TIMESTAMP)
--			gs_usb_timestamp_init(parent);
-+		if (parent->flags & GS_USB_PARENT_FLAGS_HW_TIMESTAMP)
-+			gs_usb_timestamp_start(parent);
- 
- 		for (i = 0; i < GS_MAX_RX_URBS; i++) {
- 			u8 *buf;
-@@ -1106,7 +1131,7 @@ static int gs_can_open(struct net_device *netdev)
- 	if (!parent->active_channels) {
- 		usb_kill_anchored_urbs(&parent->rx_submitted);
- 
--		if (dev->feature & GS_CAN_FEATURE_HW_TIMESTAMP)
-+		if (parent->flags & GS_USB_PARENT_FLAGS_HW_TIMESTAMP)
- 			gs_usb_timestamp_stop(parent);
- 	}
- 
-@@ -1159,12 +1184,15 @@ static int gs_can_close(struct net_device *netdev)
- 
- 	netif_stop_queue(netdev);
- 
-+	/* rely on RTNL to serialize concurrent ifup/ifdown */
-+	ASSERT_RTNL();
-+
- 	/* Stop polling */
- 	parent->active_channels--;
- 	if (!parent->active_channels) {
- 		usb_kill_anchored_urbs(&parent->rx_submitted);
- 
--		if (dev->feature & GS_CAN_FEATURE_HW_TIMESTAMP)
-+		if (parent->flags & GS_USB_PARENT_FLAGS_HW_TIMESTAMP)
- 			gs_usb_timestamp_stop(parent);
- 	}
- 
-@@ -1523,6 +1551,7 @@ static int gs_usb_probe(struct usb_interface *intf,
- 		.byte_order = cpu_to_le32(0x0000beef),
- 	};
- 	struct gs_device_config dconf;
-+	bool hw_ts_supported = false;
- 	unsigned int icount, i;
- 	int rc;
- 
-@@ -1597,6 +1626,9 @@ static int gs_usb_probe(struct usb_interface *intf,
- 		parent->canch[i] = dev;
- 		parent->canch[i]->parent = parent;
- 
-+		if (parent->canch[i]->feature & GS_CAN_FEATURE_HW_TIMESTAMP)
-+			hw_ts_supported = true;
-+
- 		/* set RX packet size based on FD and if hardware
- 		 * timestamps are supported.
- 		 */
-@@ -1614,6 +1646,9 @@ static int gs_usb_probe(struct usb_interface *intf,
- 		parent->hf_size_rx = max(parent->hf_size_rx, hf_size_rx);
- 	}
- 
-+	if (hw_ts_supported)
-+		gs_usb_timestamp_init(parent);
-+
- 	for (i = 0; i < icount; i++) {
- 		struct gs_can *dev = parent->canch[i];
- 
+Changes in v11:
+- patch #1: use %u to print channel number in error message
+- patch #2: new
+- patch #5: use seqlock_t and snapshot of ts/cc instead of spinlock and
+  dropping lock
+- patch #8: update patch description (sashiko)
 
--- 
-2.53.0
+- Link to v10: https://patch.msgid.link/20261122-gs_usb-fixes-v10-0-7c165c35d04a@pengutronix.de
+
+Changes in v10:
+- patch #5/#6: fix single opening curly braces problem (sashiko)
+- patch #8: remove net_ratelimit() (sashiko)
+- patch #12: new - mask invalid parts of CAN-ID in TX-path
+- patch #13/#14: apply host_frame checks only to RX'ed CAN frames, not echo
+  frames (sashiko)
+- Link to v9: https://patch.msgid.link/20261121-gs_usb-fixes-v9-0-db121d488945@pengutronix.de
+
+Changes in v9:
+- reordered patches, so that patches to stable come first
+- patch #4: new (sashiko)
+- patch #5: update commit message (sashiko)
+- patch #5: init struct gs_usb::cc under lock (sashiko)
+- patch #5: if gs_usb_timestamp_start() fails with -ENODEV, detach devices
+  (sashiko)
+- patch #6: gs_usb_get_timestamp() fix annotation
+  (sahiko)
+- old patch #7: removed
+- patch #8...#13: new
+- Link to v8: https://patch.msgid.link/20261114-gs_usb-fixes-v8-0-f615502b005b@pengutronix.de
+
+Changes in v8:
+- patch #6: move function context annotation to patch #7
+- patch #7: new: add context analysis support
+- Link to v7: https://patch.msgid.link/20261114-gs_usb-fixes-v7-0-58b6341b1c08@pengutronix.de
+
+Changes in v7:
+- patch #1: update patch description (sashiko)
+- patch #2: moved to linux-can
+- patch #5: update function's locking annotation
+- patch #5: drop active_timestamp_channels, use active_channels again
+- patch #5: remove testing against IFF_UP (sashiko)
+- patch #5: annotate that driver relied on RTNL for synchronization
+  (sashiko)
+- patch #6: new: move use of new {enable,disable}_delayed_work() API here
+- Link to v6: https://patch.msgid.link/20261113-gs_usb-fixes-v6-0-0c039e1bfd74@pengutronix.de
+
+Changes in v6:
+- patch #5: add missing initialization hw_ts_supported in
+  gs_usb_probe() (sashiko)
+- patch #5: work around race window in gs_usb_timestamp_start() (sashiko)
+- patch #5: start time stamping worker if the device supports HW time
+  stamping, if least one interface is brought up
+- Link to v5: https://patch.msgid.link/20261108-gs_usb-fixes-v5-0-d52dd4940d46@pengutronix.de
+
+Changes in v5:
+- patch #1: add new patch
+- patch #3: gs_usb_disconnect(): first unregister_candev() all CAN
+  interfaces, then call gs_destroy_candev()
+- patch #4: update Fixes tag (sashiko)
+- patch #4: use stats pointer directly (sashiko)
+- patch #5: add new patch
+- Link to v4: https://patch.msgid.link/20261026-gs_usb-fixes-v4-0-59e3b6360053@pengutronix.de
+
+Changes in v4:
+- patch #2: fix cleanup if register_candev() fails (sashiko)
+- Link to v3: https://patch.msgid.link/20261026-gs_usb-fixes-v3-0-3a68f1f62813@pengutronix.de
+
+Changes in v3:
+- patch #2: fix cleanup if register_candev() fails (sashiko)
+- Link to v2: https://patch.msgid.link/20261025-gs_usb-fixes-v2-0-535d45097f72@pengutronix.de
+
+Changes in v2:
+- patch #2: add missing cleanup if register_candev() fails (sashiko)
+- patch #3: do not increase rx_errors during OOM (sashiko)
+- Link to v1: https://patch.msgid.link/20261025-gs_usb-fixes-v1-0-f74ebbd4da36@pengutronix.de
+
+---
+Ciprian Marian Costea (1):
+      can: gs_usb: gs_make_candev(): check can_rx_offload_add_manual() return value
+
+Marc Kleine-Budde (7):
+      can: gs_usb: gs_usb_probe(): init netdev completely before register_candev()
+      can: gs_usb: gs_usb_receive_bulk_callback(): update state even if SKB allocations fails
+      can: gs_usb: gs_usb_receive_bulk_callback(): check for overflow flag if SKB allocation fails
+      can: gs_usb: gs_usb_receive_bulk_callback(): add missing call to can_rx_offload_irq_finish
+      can: gs_usb: add support for context analysis
+      can: gs_usb: gs_usb_receive_bulk_callback(): use dev_info_ratelimited() to print re-submit info messages
+      can: gs_usb: gs_usb_receive_bulk_callback(): emit error message on invalid channel instead of disconnecting interfaces
+
+Shuangpeng Bai (1):
+      can: gs_usb: fix hardware timestamp state for mixed channels
+
+ drivers/net/can/usb/Makefile |   2 +
+ drivers/net/can/usb/gs_usb.c | 218 ++++++++++++++++++++++++++++---------------
+ 2 files changed, 145 insertions(+), 75 deletions(-)
+---
+base-commit: 81159a672c331993566a12ad8e07532b38355cba
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git main
+change-id: 20261025-gs_usb-fixes-250f38833107
+
+Best regards,
+--  
+Marc Kleine-Budde <mkl@pengutronix.de>
 
