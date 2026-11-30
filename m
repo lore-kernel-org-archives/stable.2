@@ -1,99 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.16.66.168
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049203;
-	b=iI5qg6lpR3bXivwJ4wuCTyonuymD9ByXEtD7gBG+LsV7lJGONk4mEZacyeCjOnvQS/LA
-	 9RFTtNFuvI0Lsj1QssvH+h1odrsw8rk81EHpfAb2gorTxXzLCn/klVXjn56JXm3QhewSZ
-	 J/ur0wm1qwUCb4iZNPB3j8xSenKWfeEfcMJ+5+B/x5cDJDRZpfp4E2X0kvIQ3CJ1H8qAM
-	 5CQLaHa+CxfiwSslOxiZP6PmiqKw8od2z/f803V5Fx7wCX+54OAh6j+gmvjLIYgA9Pdza
-	 U/IKUcdr+Fcd2v3gxJunbADrSyFRp+oKDMx+ls0mu0h5xi3SN29DBB0pP2Y8pe08a5w==
+	t=1796049388;
+	b=VQEK0X4Aat91JtxlWpHMeDdTmU/l3fdwCVMHhuitsNPl6WZLgos+fCPWmaTxv8ufl/MN
+	 6pUTjHHH/GUEB892XmXanM8m90G9o0ukUs1Tq1NaCASoiqEU9bS7LTTqG2FLEJBi5XNSX
+	 i9yazWKyuIVd5F3dvh7GZcmzHGfXmLzl9bJlTcoan4TbzEjzQ44zG/h/CYPzo1xCaUDGE
+	 1GWtNCKEJ6wdT0SlPEKTF6SpNQuDqsLL9hViyK1yQ+wCHEOMAyBjy4de7MVIF1QE2TLz/
+	 lpbC0PTg0HWfmzqUzshQahVOHRV2s1nIUfVWeaDjJpcwqbtuRoQV5WwLQ8bDYL5SSUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049203;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=jUuCNL0rvgtk5zxma4xiUNNjSGY3EWLqxsr5+RjpZks=;
-	b=EACCcfcTYKffdQ0Ovd9B1ZYwhmTJkVZKa6CX4o2JWflBBMYER72ULfsUGzeSgHBwWzTu
-	 hhWQetZtkEx1Yqjd3AsTqqgowD/Lwo8Damd9xdpvPbvXZsBZ2NHr6wzG+qgtclhlDmNit
-	 djGV9zvaxWkz7ciIBuwxP+F8wOMLU+oBg+zdhajFFVIyu4UqHwlsngfHnk1fYp+IjpnRw
-	 1nGMiyBkUgrHTqgqzvMgqA62oRZQGmgfelPkLilUk/tCARSuWeT78Tyw+2qU3uL3rUWef
-	 PcS4wLV+t44tW2+6i4HYA71Alnim5uTFe8umKdrW946gkH8nJa8p+r9reSxqdcfgirA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049388;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Infomaniak-Routing;
+	bh=OtCbBr2RVc9z3gSuXNMdTm1J1JQ3dDnBiVIHcprotSE=;
+	b=Vymf7MyMPwOX1rdAsbeOSmG/kKykWDTJsCb3FmfsXB70Duypp5M0J6E9eOHcuBtEM0G3
+	 24PnNbve8bAYy5J49hBiTXa/0ml+1r4Jf+5uqmNOAvJjVubgj8jFf9tfpMxv6UT68LCgD
+	 w51J+WavSeum4JL98vuahRnQGXoifjgfpp+dgZ54IO+mzRRV6ExjNIJWAyAKQcn6VM3oe
+	 /x3oAqQf+gurijq2Pq4aOQZlTxMzTExUefqVJo4Y/eLXjRBVIi4/xfCBrake/q9dbye0z
+	 v3cBFEOYZnpCYBnPiKVEnvJ3Sza7uZKeusImIaq56oQKHHRVYq0xueYpMcGcyzZdF/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FccOwppe;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b="H8JIM/ZM";
+	arc=none smtp.remote-ip=84.16.66.168
+Received: from smtp-42a8.mail.infomaniak.ch (smtp-42a8.mail.infomaniak.ch [84.16.66.168])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD714606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:33:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD714606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BCB606A69D
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:36:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0BCB606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FccOwppe
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so111681575e9.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 06:33:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796049201; x=1796654001; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jUuCNL0rvgtk5zxma4xiUNNjSGY3EWLqxsr5+RjpZks=;
-        b=FccOwppeLTp2iA+5MUYGjckNg6hXEUAKW70edR9gvJnCrC9gi+j23d71XkOBp9En3r
-         8vBf+k3aWGoQydx2zVz6n48D3NhaQLRpwQh5ChWW9TabkR+6ZVmgj/1gUETr+Vt9Ntqq
-         0ltPAxMRxZuy00REWBBFL0NN4a73QDnH4kmGwPfAldc6pPyIXlWGf7DKxZsqF07k2rSL
-         WADq9wkztg6NQAwDII7AP6By4SENPS6TpMXMaMqp3TN5FjJhaFUBHshrHQlZHOH9gP3H
-         hQ9vvfidfX+BPWHPr4Fvl7ES/XPFNxbUId2jyWcVgTS2epFlkYaUqG0Tzxstrp/T46+v
-         i46A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796049201; x=1796654001;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jUuCNL0rvgtk5zxma4xiUNNjSGY3EWLqxsr5+RjpZks=;
-        b=ZlocvzTk0TiZGpDFHmsCdivgLe4VzQgqam5+EqRZ5colmPpRzNq686tQGMclbBC7DL
-         yzS7vNDzWdamflwNSHZ9eYe85kZjBUZRrH99rWKwknwrBrPaHZQM3nEEFn+py1hruP6j
-         Hs0x6gytMMVojStiqo303S6NFDZtZQ/5ZMMPTRdgU7QkIGBuGhoqbq91xXhoCQ6LJnIe
-         kRH4Std45LhVq1sSkcX5k6nd0uGd4aLifFjGWVhiGU0XpO7x+kMFaZ/FRic5Qhc/JjmD
-         KFl2anJWsAZ5lBadqOHYniwTJiJDlGA9EU6zaeXODPJQQwIV65zR8bsvEiY1SlmUtGh3
-         h0Zg==
-X-Forwarded-Encrypted: i=1; AL+hErGPYV+xgSsY4ydxQnJ7QYEa0RWnj3Jp9+LL1NySuNt7DXZ4HBr/jQf/JRrK6joXw6LomWl8AXs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9MGvP3EwoeevaJZ8mAnsobhzx/TjdwDHco/FISEZ6n/FiLs0c9
-	GGuqM1yydxVEITZR5bkpFjCh6PfO7PZbdP8Y+xsvQQNUEif1v6y4G/CVttj14adhig==
-X-Gm-Gg: AZFdTZcDgLufZBqmZSMbuzbUf06ClMzlhkWp1SvNFw2LB5Whn9cInGioTs2My34Wm2Z
-	JJDBHpLkYcjyiVhIGZRr1Pem6Sw1cJKuqhrU5ko8AyLX3QHCXh0fYN+FTPes/0xY72qbrtfkId1
-	m7k0QTIEiQyoRXIVZVNF9+f2enqPSBjQ63SuC4oHQlQmij/psoLV1hPvHEbm/deNtSS2MeRkYCS
-	N3VYFAGMVgvEySl5CdNjHQt6k726xHz1Ft3kr4I9+SSUgBS4HLPLW33mhbp8MyKHATh/dIzpbHm
-	AKfvf4nbJkD06qnQrgzsQfv0DHyND43TtBvOGrb4WLdyse8nR4X2g3EFP58YIq7F9T5TyT8BNUf
-	P/ZKe57qr3gcIZdk+n/gki+mjkSTDdC65qeDTclKmPknSWjV6+4EV8JQgswLhi9/pzoK2lGHEKN
-	7INNx4gED95WL6KDUhPB8r/HjNLG4VcUc51AvhfRbxcocDPv4FqSb+jVGfEupE4ytsg7Dj0wxwU
-	JpOtd405c82ydFHzCNyFyaE7JQeTpRdWD5UYg8zg4r2DCifuZ5A/JIiMTGa5jJ/FK5FMzHB71BV
-	VPfYWcfWO5tnlUPqqO5V7xBiMBUm+5PW6IwXo1NPUb1hEbmkduV6kdgfSj0AevKyM4CEzfjBnHd
-	SjLiM21sElc/xGeU35/cOSQ==
-X-Received: by 2002:a05:600c:37c6:b0:4bb:7033:c938 with SMTP id 5b1f17b1804b1-4bb888147b7mr677384115e9.14.1796049200581;
-        Mon, 30 Nov 2026 06:33:20 -0800 (PST)
-Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm868100595e9.12.2026.11.30.06.33.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:33:19 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:33:16 +0000
-From: Vincent Donnefort <vdonnefort@google.com>
-To: Marc Zyngier <maz@kernel.org>
-Cc: oupton@kernel.org, kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, joey.gouly@arm.com,
-	seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
-	catalin.marinas@arm.com, will@kernel.org, kernel-team@android.com,
-	fuad.tabba@linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH v1] KVM: arm64: Use CNTPCT_EL0 for hyp trace clock
-Message-ID: <aw2JLMdh447j4sB4@google.com>
-References: <20261127212743.1139739-1-vdonnefort@google.com>
- <86se0lxpti.wl-maz@kernel.org>
- <aw1BNG-g5fAkN4l0@google.com>
- <86jyluy3i2.wl-maz@kernel.org>
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=H8JIM/ZM
+Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
+	by smtp-3-3000 (Postfix) with ESMTPS id 4jdRR54smDzWG2;
+	Mon, 30 Nov 2026 15:36:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1796049377;
+	bh=OtCbBr2RVc9z3gSuXNMdTm1J1JQ3dDnBiVIHcprotSE=;
+	h=From:To:Cc:Subject:Date:From;
+	b=H8JIM/ZMxk2r3SbCLZPD3/jhRhdTF5k2wpLX0jsd6qLx4dVoC4ea2ARfd1sjswOKr
+	 RHfxSxUEVG+4t0p6L2dvxfR+RBL8ISz8cCv0gokAtFp4QIgWUABY9SRA4PwKJHHjTG
+	 Rn7XsQKQQLDqOAaa1j17PHUvKDE99L8oFTDA8iYw=
+Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jdRR31SV0z74Z;
+	Mon, 30 Nov 2026 15:36:15 +0100 (CET)
+From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+To: Christian Brauner <brauner@kernel.org>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Tejun Heo <tj@kernel.org>
+Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Cen Zhang <blbllhy@gmail.com>,
+	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
+	James Morris <jmorris@namei.org>,
+	Jann Horn <jannh@google.com>,
+	kernel test robot <lkp@intel.com>,
+	Lee Seong Hyeon <ihopenre@gmail.com>,
+	Marco Elver <elver@google.com>,
+	NeilBrown <neil@brown.name>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	Paul Moore <paul@paul-moore.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	"Serge E . Hallyn" <serge@hallyn.com>,
+	Yihan Ding <dingyihan@uniontech.com>,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] landlock: Do not hold exec_update_lock across the TSYNC wait
+Date: Mon, 30 Nov 2026 15:36:02 +0100
+Message-ID: <20261130143603.512171-1-mic@digikod.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,93 +80,272 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <86jyluy3i2.wl-maz@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Infomaniak-Routing: alpha
 
-On Mon, Nov 30, 2026 at 11:15:17AM +0000, Marc Zyngier wrote:
-> On Mon, 30 Nov 2026 09:26:12 +0000,
-> Vincent Donnefort <vdonnefort@google.com> wrote:
-> > 
-> > On Sat, Nov 28, 2026 at 09:34:01AM +0000, Marc Zyngier wrote:
-> > > On Fri, 27 Nov 2026 21:27:43 +0000,
-> > > Vincent Donnefort <vdonnefort@google.com> wrote:
-> > > > 
-> > > > trace_hyp_clock() reads the virtual counter (CNTVCT_EL0). Under nVHE
-> > > > (and pKVM without hVHE), loading a guest with a non-zero offset applies
-> > > > that offset to CNTVCT_EL0, corrupting the trace timestamps. Use
-> > > > CNTPCT_EL0 instead.
-> > > 
-> > > pKVM mandates CNTVOFF_EL2 being 0. Has that changed?
-> > > 
-> > > > 
-> > > > Cc: stable@vger.kernel.org
-> > > > Fixes: b22888917fa4 ("KVM: arm64: Sync boot clock with the nVHE/pKVM hyp")
-> > > > Reported-by: Fuad Tabba <fuad.tabba@linux.dev>
-> > > > Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
-> > > > ---
-> > > >  arch/arm64/kvm/hyp/nvhe/clock.c | 2 +-
-> > > >  arch/arm64/kvm/hyp_trace.c      | 4 ++--
-> > > >  2 files changed, 3 insertions(+), 3 deletions(-)
-> > > > 
-> > > > diff --git a/arch/arm64/kvm/hyp/nvhe/clock.c b/arch/arm64/kvm/hyp/nvhe/clock.c
-> > > > index f3e2619db4e4..ea4412e6737c 100644
-> > > > --- a/arch/arm64/kvm/hyp/nvhe/clock.c
-> > > > +++ b/arch/arm64/kvm/hyp/nvhe/clock.c
-> > > > @@ -54,7 +54,7 @@ u64 trace_hyp_clock(void)
-> > > >  	u64 bank = smp_load_acquire(&clock->cur);
-> > > >  	u64 cyc, ns;
-> > > >  
-> > > > -	cyc = __arch_counter_get_cntvct() - clock->data[bank].epoch_cyc;
-> > > > +	cyc = __arch_counter_get_cntpct() - clock->data[bank].epoch_cyc;
-> > > >  
-> > > >  	if (likely(cyc < clock->data[bank].cyc_overflow64)) {
-> > > >  		ns = cyc * clock->data[bank].mult;
-> > > > diff --git a/arch/arm64/kvm/hyp_trace.c b/arch/arm64/kvm/hyp_trace.c
-> > > > index b9404496f977..06d6bd7aeac7 100644
-> > > > --- a/arch/arm64/kvm/hyp_trace.c
-> > > > +++ b/arch/arm64/kvm/hyp_trace.c
-> > > > @@ -510,8 +510,8 @@ int __init kvm_hyp_trace_init(void)
-> > > >  			per_cpu(timer_unstable_counter_workaround, cpu);
-> > > >  
-> > > >  		if (IS_ENABLED(CONFIG_ARM_ARCH_TIMER_OOL_WORKAROUND) &&
-> > > > -		    wa && wa->read_cntvct_el0) {
-> > > > -			pr_warn("hyp trace can't handle CNTVCT workaround '%s'\n", wa->desc);
-> > > > +		    wa && wa->read_cntpct_el0) {
-> > > > +			pr_warn("hyp trace can't handle CNTPCT workaround '%s'\n", wa->desc);
-> > > >  			return -EOPNOTSUPP;
-> > > >  		}
-> > > >  	}
-> > > > 
-> > > 
-> > > This is a bad idea. Virtualising the physical counter is extremely
-> > > expensive, while the virtual counter is basically free. On top of
-> > > that, nVHE is a dried up turd we shouldn't invest any effort into.
-> > > 
-> > > I can see two options: disabling trace on nVHE altogether (my
-> > > favourite one, because let's face it, *nobody* is using pKVM on that),
-> > > or reset CNTVOFF_EL2 to 0 across the read of the counter when on nVHE.
-> > > 
-> > > 	M.
-> > > 
-> > > -- 
-> > > Without deviation from the norm, progress is not possible.
-> > 
-> > I am more than happy with nuking the nVHE support, getting rid of it should
-> > simplify a lot hyp_trace.c. 
-> 
-> Can we nuke nVHE support from pKVM entirely? ARMv8.1 was released in
-> 2014, and it is high time we start moving forward. ARMv8.0 HW can
-> still use KVM as initially intended (without paying the cost of S2 on
-> the host).
-> 
-> 	M.
-> 
-> -- 
-> Without deviation from the norm, progress is not possible.
+landlock_restrict_sibling_threads() write-locks
+current->signal->exec_update_lock to serialize TSYNC callers, and holds
+it until every sibling thread has run its task_work.  This wait is
+unbounded: TWA_SIGNAL does not wake a TASK_KILLABLE sleeper, so a
+sibling blocked as a vfork() parent runs it only once its child execs or
+exits.
 
-We need a bit of time to verify we wouldn't break any existing pKVM user, if we
-can't find any issue, we'll send a broader series.
+Meanwhile, readers of this lock block, mostly in D state:
+/proc/<pid>/stat, mm_access(), pidfd_getfd(), kcmp(), perf_event_open(),
+etc.  An unprivileged process can thus stall tools run by other users,
+including root, such as ps and top.
 
+Only a per-process "TSYNC in progress" marker is needed.  Use an unused
+signal_struct.flags bit, protected by sighand->siglock, which is held
+only to set or clear the marker.  A second caller still restarts the
+syscall, and a cleanup class releases the marker on every return.
+
+Like de_thread(), treat a group exit or an ongoing exec as a held
+marker: a group exit may overwrite the flags, and both kill the other
+threads, which the restart lets the caller handle.
+
+Add KUnit tests for taking a free marker and for rejecting a held one.
+A concurrent TSYNC caller cannot be started deterministically from user
+space, but a KUnit thread has no sibling and can hold the marker itself.
+
+Cc: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Yihan Ding <dingyihan@uniontech.com>
+Cc: stable@vger.kernel.org
+Reported-by: Lee Seong Hyeon <ihopenre@gmail.com>
+Suggested-by: Lee Seong Hyeon <ihopenre@gmail.com>
+Acked-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Acked-by: Günther Noack <gnoack@google.com>
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Fixes: ff88df67dbf7 ("landlock: Serialize TSYNC thread restriction")
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
+---
+
+Changes since v1:
+https://patch.msgid.link/20261120151554.2651743-1-mic@digikod.net
+- Resolve current->sighand in current_siglock() before passing the lock
+  to the guards, including the KUnit guard. This fixes the Sparse
+  address-space warnings reported by the kernel test robot:
+  https://lore.kernel.org/oe-kbuild-all/20261123155122.GQ2URc4f-lkp@intel.com/
+- Carry forward the Acked-by and Reviewed-by tags from v1.
+
+Changes since the initial report from Lee Seong Hyeon:
+- Rewrite the fix, storing the marker in an unused signal_struct.flags
+  bit protected by sighand->siglock instead of adding a signal_struct
+  field.
+- Treat group exit and ongoing exec as a held marker, because group exit
+  may overwrite the flags.
+- Release the marker with a cleanup class.
+- Clarify that not all readers wait in D state: perf_event_open() waits
+  interruptibly.
+- Add KUnit tests.
+- Credit Lee Seong Hyeon with Reported-by and Suggested-by instead of
+  authorship, because the implementation was rewritten.
+---
+ include/linux/sched/signal.h |   1 +
+ security/landlock/tsync.c    | 140 +++++++++++++++++++++++++++++++----
+ 2 files changed, 128 insertions(+), 13 deletions(-)
+
+diff --git a/include/linux/sched/signal.h b/include/linux/sched/signal.h
+index 0adb51ab1542..f68bbaa3527a 100644
+--- a/include/linux/sched/signal.h
++++ b/include/linux/sched/signal.h
+@@ -262,6 +262,7 @@ struct signal_struct {
+ #define SIGNAL_STOP_STOPPED	0x00000001 /* job control stop in effect */
+ #define SIGNAL_STOP_CONTINUED	0x00000002 /* SIGCONT since WCONTINUED reap */
+ #define SIGNAL_GROUP_EXIT	0x00000004 /* group exit in progress */
++#define SIGNAL_LANDLOCK_TSYNC	0x00000008 /* Landlock TSYNC in progress */
+ /*
+  * Pending notifications to parent.
+  */
+diff --git a/security/landlock/tsync.c b/security/landlock/tsync.c
+index cfa73a2a67ca..6c6e28946c79 100644
+--- a/security/landlock/tsync.c
++++ b/security/landlock/tsync.c
+@@ -5,6 +5,7 @@
+  * Copyright © 2025 Google LLC
+  */
+ 
++#include <kunit/test.h>
+ #include <linux/atomic.h>
+ #include <linux/cleanup.h>
+ #include <linux/completion.h>
+@@ -479,6 +480,52 @@ static void cancel_tsync_works(const struct tsync_works *works,
+ 	}
+ }
+ 
++static spinlock_t *current_siglock(void)
++{
++	/* Only the current task can replace its own sighand. */
++	return &rcu_dereference_protected(current->sighand, true)->siglock;
++}
++
++/*
++ * try_set_current_tsync_marker - mark the current thread group as under TSYNC
++ *
++ * Returns false if another TSYNC operation, group exit, or exec is in progress.
++ */
++static bool try_set_current_tsync_marker(void)
++{
++	struct signal_struct *const signal = current->signal;
++
++	guard(spinlock_irq)(current_siglock());
++
++	/*
++	 * Group-exit paths may replace all signal flags, including an active
++	 * marker.  Treat SIGNAL_GROUP_EXIT as a held marker to prevent another
++	 * TSYNC operation from starting during group teardown.
++	 *
++	 * Like de_thread(), also treat an ongoing exec as a group action in
++	 * progress.  de_thread() sets group_exec_task in the same siglock
++	 * critical section that sends SIGKILL to all other threads, including
++	 * current.  Instead of queuing task_work for exiting threads,
++	 * restart_syscall() lets current handle its pending SIGKILL.
++	 */
++	if ((signal->flags & (SIGNAL_GROUP_EXIT | SIGNAL_LANDLOCK_TSYNC)) ||
++	    signal->group_exec_task)
++		return false;
++
++	signal->flags |= SIGNAL_LANDLOCK_TSYNC;
++	return true;
++}
++
++static void clear_current_tsync_marker(void)
++{
++	guard(spinlock_irq)(current_siglock());
++
++	current->signal->flags &= ~SIGNAL_LANDLOCK_TSYNC;
++}
++
++DEFINE_CLASS(current_tsync_marker, bool, if (_T) clear_current_tsync_marker(),
++	     try_set_current_tsync_marker(), void)
++
+ /*
+  * restrict_sibling_threads - enables a Landlock policy for all sibling threads
+  */
+@@ -492,6 +539,19 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 	size_t newly_discovered_threads;
+ 	bool found_more_threads;
+ 
++	/*
++	 * Serialize concurrent TSYNC operations to prevent deadlocks when
++	 * multiple threads call landlock_restrict_self() simultaneously.  If
++	 * another operation got there first, gracefully yield by restarting the
++	 * syscall.  This allows the current thread to process pending
++	 * task_works before retrying.
++	 *
++	 * sighand->siglock protects only the marker, not the wait below.
++	 */
++	CLASS(current_tsync_marker, marker)();
++	if (!marker)
++		return restart_syscall();
++
+ 	atomic_set(&shared_ctx.preparation_error, 0);
+ 	init_completion(&shared_ctx.all_prepared);
+ 	init_completion(&shared_ctx.ready_to_commit);
+@@ -503,16 +563,6 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 		(restrict_flags & LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS) ||
+ 		task_no_new_privs(current);
+ 
+-	/*
+-	 * Serialize concurrent TSYNC operations to prevent deadlocks when
+-	 * multiple threads call landlock_restrict_self() simultaneously.
+-	 * If the lock is already held, we gracefully yield by restarting the
+-	 * syscall. This allows the current thread to process pending
+-	 * task_works before retrying.
+-	 */
+-	if (!down_write_trylock(&current->signal->exec_update_lock))
+-		return restart_syscall();
+-
+ 	/*
+ 	 * We schedule a pseudo-signal task_work for each of the calling task's
+ 	 * sibling threads.  In the task work, each thread:
+@@ -536,8 +586,9 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 	 * 5) signals that it's done altogether (barrier synchronization
+ 	 *    "all_finished")
+ 	 *
+-	 * Unlike seccomp, which modifies sibling tasks directly, we do not
+-	 * need to acquire the cred_guard_mutex and sighand->siglock:
++	 * Unlike seccomp, which modifies sibling tasks directly, we do not need
++	 * to hold the cred_guard_mutex or sighand->siglock around the thread
++	 * walk:
+ 	 *
+ 	 * - As in our case, all threads are themselves exchanging their own
+ 	 *   struct cred through the credentials API, no locks are needed for
+@@ -634,6 +685,69 @@ int landlock_restrict_sibling_threads(const struct cred *old_cred,
+ 		wait_for_completion(&shared_ctx.all_finished);
+ 
+ 	tsync_works_release(&works);
+-	up_write(&current->signal->exec_update_lock);
+ 	return atomic_read(&shared_ctx.preparation_error);
+ }
++
++#ifdef CONFIG_SECURITY_LANDLOCK_KUNIT_TEST
++
++static bool is_current_tsync_marker_set(void)
++{
++	return current->signal->flags & SIGNAL_LANDLOCK_TSYNC;
++}
++
++static void test_tsync_marker_free(struct kunit *const test)
++{
++	const struct cred *const cred = current_cred();
++
++	KUNIT_ASSERT_TRUE(test, thread_group_empty(current));
++	KUNIT_ASSERT_FALSE(test, is_current_tsync_marker_set());
++
++	KUNIT_EXPECT_TRUE(test, try_set_current_tsync_marker());
++	KUNIT_EXPECT_TRUE(test, is_current_tsync_marker_set());
++	clear_current_tsync_marker();
++	KUNIT_EXPECT_FALSE(test, is_current_tsync_marker_set());
++
++	/* Takes and releases the marker. */
++	KUNIT_EXPECT_EQ(test, 0,
++			landlock_restrict_sibling_threads(cred, cred, 0));
++	KUNIT_EXPECT_FALSE(test, is_current_tsync_marker_set());
++}
++
++static void test_tsync_marker_held(struct kunit *const test)
++{
++	const struct cred *const cred = current_cred();
++
++	KUNIT_ASSERT_TRUE(test, thread_group_empty(current));
++	KUNIT_ASSERT_TRUE(test, try_set_current_tsync_marker());
++
++	KUNIT_EXPECT_FALSE(test, try_set_current_tsync_marker());
++	KUNIT_EXPECT_TRUE(test, is_current_tsync_marker_set());
++
++	/* Restarts without releasing the marker held by another caller. */
++	KUNIT_EXPECT_EQ(test, -ERESTARTNOINTR,
++			landlock_restrict_sibling_threads(cred, cred, 0));
++	KUNIT_EXPECT_TRUE(test, is_current_tsync_marker_set());
++
++	/* Clears TIF_SIGPENDING set by restart_syscall(). */
++	scoped_guard(spinlock_irq, current_siglock())
++		recalc_sigpending();
++
++	clear_current_tsync_marker();
++}
++
++static struct kunit_case test_cases[] = {
++	/* clang-format off */
++	KUNIT_CASE(test_tsync_marker_free),
++	KUNIT_CASE(test_tsync_marker_held),
++	{}
++	/* clang-format on */
++};
++
++static struct kunit_suite test_suite = {
++	.name = "landlock_tsync",
++	.test_cases = test_cases,
++};
++
++kunit_test_suite(test_suite);
++
++#endif /* CONFIG_SECURITY_LANDLOCK_KUNIT_TEST */
+
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 -- 
-Vincent
+2.56.1
+
