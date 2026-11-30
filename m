@@ -1,96 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796017350;
-	b=vaY7+xZNJxDUaF0Ia0l5IhSSUA0wOl8SPn2eevxPWx+m5q+XgmAet44hLwkRzR7Jz4NG
-	 xoq0N4TenqzGF+gnRbRRzkDVlMN03ar7jtI483OiQvNs3+7WJlmgMV8RWYR0dFqaCMrXL
-	 Z5CiR2mwilSCyR3PNi/8hTuL48mEzmjGosTz/WkDCgqRcVYT0ETPchny2V5UYYW8KpIwA
-	 gqvopdstyzykdWuTAbCCkXbfcykl7xAnZa9g2/1QZkxMZpC1ADsgmgt8newHBjlZBYbQS
-	 gUKelFGttxu5Eljvnmo5aDZJCXe7ArmyRDX9IJkNuLHgOeJwHYLZtnhyewtPZpDjK8A==
+	t=1796018018;
+	b=O/Z+Gjj1/UvkAC543j2Z9VYkIoS309LBxcVk6qTZhTmI6JAM4r8ZY98azIBFXt+odYcj
+	 bp+DOYWJ7iWv6yhUeR1X08GCzM+o9K7eiOAB77SftPzKjDPXv9+R07gUGf/6NaOdgZFmM
+	 jAsrN5DeiuIqtVJebntiD23ghkMIyYa7M0vbmWqHfVc+8cuezgmdeRi7ZClCB/vYj7mE/
+	 eIf1K+sUtQyH6iFUKXF1TozuLzn/rF8w7Nb+0GqCwWVD/AGppaUTlnmzwOA92VhTPzpEI
+	 wuJy8pL/kwW9Aa+O5PotyE+wYpqKVuCWXNzZo/MRJuX3e+hhta40nMYmr9JLNXWlU1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796017350;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=pLQ6qXoF1253La/nJQ8AF4SLvLLCKBgjJsfaZKm9KQw=;
-	b=Idp3+l6Mrok/mNQI5yqom9KKD7XwuVdq8XBaf1uHQ4YQk6iUSzrrcEj/Iqsx9s6NcRKw
-	 05uOe2EzOmAMIcCkIUJ1YDNbAx5oFYpAMu3q4aZ62z1y9IhJs9lAdgNxKrS+6Ega2zl9S
-	 VSf+Gp5KmCRlJbe9t9rUCqlLCkFJHRGqaICRa9r5Lrllj1hccx6jAlHoQn4ZBr39YzcLw
-	 M1jCaG4qGnTsB6iqM3IeIrI05sPdvb2yP9l5JDoBfPUYgiVs1oWF2rCWmt29L1D8knhTN
-	 VTxT+u4IVQ65bhASduV3qG/NLNSwa91t/8GhuNpMf6rilgvKS09+9mKv1tSaiFoTXEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796018018;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NacrDqIlfcMMQj/TyO7LuXcjTh491aSeHruh7GKMg5E=;
+	b=3VoCPL44ZOJ1LWdjh5wECv++QYM2wmTkK18k5I7w6oDxPhLu35/RL8/O12bE5GimxgcV
+	 47vmAnN+3OEy1Q459WDeu786sWB1yweviEsGNIoTmjWdYCp1pcVV/itvpo0XkAFSnxBYl
+	 tA8MXRXhFiGAnwY8ghIuRyCba6IXlHsnEKc+lYlfjLLOZESzQddkk0TCUYVnKoBscS8RZ
+	 j/M7FNXTxEX6qvLGxrzmCeHTyT14KdzJ2Wb0MkpJSSf93Uj1DcMsiokK1tBg469KmxJqS
+	 RwcVhl4eUQGa4/+K4yTjNCPxhQJ25NldLI5qOJeecFVZTiX2rEpScvQarR0UClFGdKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UosD442j;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMre7Lm9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C940606A331
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 05:42:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C940606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96E9606A31C;
+	Mon, 30 Nov 2026 05:53:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UosD442j
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-380c28f9e35so10996367eec.1
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 21:42:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796017349; x=1796622149; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pLQ6qXoF1253La/nJQ8AF4SLvLLCKBgjJsfaZKm9KQw=;
-        b=UosD442j/Pu3z2wPczfAc5eUAF+yy5hJLSgcpqSjNguKQNcXhCudBPP3oqtnqw1xnb
-         UUosQ1Doy1qk25inxAWUwVZUVW33oVoGoIlGmlDmd6iQ/orwju0cLTyWeX04Jin8a6SY
-         sptO2SZvtrw8IlHZNECkfHDGktfIYavfwqdn7JArpwV7XERBY/TBIqahfTmyXhBTeO5j
-         3JE2T0bZpHqugkUpCAf+qbXPYmhw2gAKRqLb7Golfko9nzzpcSW58EwZaI4LSC/Y+Wa/
-         j0HB3RyQwQ4RVyCK6WQlU6+tJu5NWOMFHnNMYmW1yZpXn6MvRZ+GOP73j370qpd/jnJo
-         fr7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796017349; x=1796622149;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=pLQ6qXoF1253La/nJQ8AF4SLvLLCKBgjJsfaZKm9KQw=;
-        b=oLN1gF2mWAzGl08RedPSo7BDXfCEMhxr4YrixcYDvc/5Qryeq7NBYhQ1iW+dBEmsxS
-         43nfkZpsTK0m62U0gMLBdz3/phJQCRtRoTMf3es0cJ3Qq/LUAvZQcPxmctYDiMbMqoZQ
-         va10HKR7Wfyundd6J3QR1jip3txQoxJpLGdKwC078TEGT1S0sDsbHPtvUTa/IYrAjm2u
-         TcN1JTCpvaOBPOKs2hJ+ROf6fdYbx8CIuvlbSXyvRQZqciwS9mVBf5w+b697+AplsJTx
-         ozdU1gTyloJWXt6/4eEg4aWH1agjsg0WBHUO4YNgMdji9YUxSTqvMZ+tRaN2F1XYglSP
-         mstw==
-X-Forwarded-Encrypted: i=1; AL+hErGlEpt1UJFgaYYAIThkHsO75Xi+X88TSYY8sye0rPMEkAc1ymmC9LTLeK0Pekb+EzlPpZDwYQg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+s9bEryeygl84stQigvJTzF2vje0kn07mp2MutoInW/Qc0K7Li
-	eXpsNgTmlk9uJ/u/o/Ht5FAs1JDMrkwwo4MV83u6dkksq59Zp3zTgIt/
-X-Gm-Gg: AZFdTZewG2j45YF0N4q+KdxeplRpFSABNqb5gSWl2ncRwo4UIvvxaeLaBI9N1qrAXfE
-	Q2omvlENwqjERIXD1pWLMK8UUy1PDEtalTbVYJkheUkRVDGwP/s/Lp6A0jkrhUasVk+l+f944pO
-	siunRfn9k+WEpg6FpFvKXjCCk2W5WS+ugNG2S36LwQrXt98dinySZ87GFPorDKd99y4Canfpmnw
-	IvHZoSMCw3H3k+JEp0m1g7mrDiVnnRGpDnRLls6wOfJlaVwFSdfj8yVPmU+TU+/Kt2vd6qIkjJ2
-	gQhqWLYBZGTZNmFwVjZ44B2PnNfPLWs3UEGKpEoeE4XHCOxYW01Ce+irMr3oQ6k6kL6OGSOloGe
-	DVoCqNRA48E6H+pyH/C0dUCCQ6QbZ/4W+PjvKIzJR0VdtXuTNli+RgMqGdM+VohyKse7hghXWnE
-	b0ikcX226jgJ2GCAt1JzOskQKuMvrnEJ6vklkqeD3znfppXUB7APuVKoXMdXr97YqGtbSXAJANI
-	hDPmkHgXytkjHrPpHaZBoaQBbUjxuoDx8/NX7zqQPKkNqJInS9WYMr7niKIFAXZ+WRO2q/0oqx9
-	SpC1UCF2FM8HcOerwFERCgV+zclfXCVaHEPKxWNkE1WQlnDXcrXqZ6U6J0Nq8QXSwhcf
-X-Received: by 2002:a05:693c:408b:b0:377:82e:2d79 with SMTP id 5a478bee46e88-384b39896edmr34970611eec.9.1796017349331;
-        Sun, 29 Nov 2026 21:42:29 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:ba7e:5b43:81b2:edf])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f6651e2asm22146127eec.27.2026.11.29.21.42.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 21:42:28 -0800 (PST)
-Date: Sun, 29 Nov 2026 21:42:27 -0800
-Message-ID: <a4061da4429f1b5a11db790fe993ea1d@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Vojtech Pavlik <vojtech@ucw.cz>,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 02/10] Input: adi - validate axis and button counts in adi_id_decode()
-In-Reply-To: <20261127201050.3532488-3-lee@kernel.org>
-References: <20261127201050.3532488-1-lee@kernel.org> <20261127201050.3532488-3-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMre7Lm9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0931F000C1;
+	Mon, 30 Nov 2026 05:53:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796018017;
+	bh=NacrDqIlfcMMQj/TyO7LuXcjTh491aSeHruh7GKMg5E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TMre7Lm9dmKg9RgcOGhTmZ59XWLHrtMZCi/aPZctWP+BMtNx1IJps9nZ181HWmRfy
+	 N4nOGsyowy6CQms0+cvv8JFupoBCmqlxuWP4rshJzvahCmdsaylR8XeT390tJ0n6YA
+	 2V1R+SDq2A+HY+Y6umJ4RcEbAeen6On6kCdJRwtnaeMJm7QBevXPy2odMN4FOoc0R7
+	 MjuS4LWwXneGJIw+Cny8cmJSWtphbdXsDvliMIyLJ1MLHjgek1q87xuVuGlkTyS1z6
+	 Q3Q/1wd+Eel/vjvtBNgDdnXErGFR2+nxE72IgxcM8FAvc/UNgT6rlYcFUhNoxS6y1w
+	 pbmSTq1daXt1A==
+Date: Sun, 29 Nov 2026 21:53:36 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: Brian Masney <masneyb@kernel.org>
+Cc: Lee Jones <lee@kernel.org>, Joel Stanley <jms@oss.tenstorrent.com>,
+	Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-riscv@lists.infradead.org, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] clk: tenstorrent: Use prepare/unprepare ops for
+ Atlantis PLL
+Message-ID: <aw0PYCXD26HbX8MI@x1gen8>
+References: <20261127132958.2714501-1-lee@kernel.org>
+ <awu9rfdD9BpYDGVX@thelio>
+ <awycmXTyaNYNlVPJ@x1g10>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,31 +65,47 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
+In-Reply-To: <awycmXTyaNYNlVPJ@x1g10>
 
-On Fri, Nov 27, 2026 at 08:09:56PM +0000, Lee Jones wrote:
-> Reject packets that would underflow axes10 or buttons, and verify that
-> the decoded axis and button counts fit within the corresponding
-> adi_abs and adi_key table sizes.
->
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Closes: https://sashiko.dev/#/bug/linux-92046c21-e0a8-4274-a502-20ca723131b1
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+On Sun, Nov 29, 2026 at 04:43:53PM -0500, Brian Masney wrote:
+> Hey Drew,
+> 
+> On Sat, Nov 28, 2026 at 09:52:45PM -0800, Drew Fustini wrote:
+> > On Fri, Nov 27, 2026 at 01:29:36PM +0000, Lee Jones wrote:
+> > > The Common Clock Framework invokes .enable callbacks in atomic context
+> > > with interrupts disabled and enable_lock held.  In atlantis_clk_pll_ops,
+> > > atlantis_clk_pll_enable() is registered as the .enable callback yet
+> > > waits for PLL lock using regmap_read_poll_timeout() with a 500 us sleep
+> > > interval, triggering a sleep-in-atomic bug via usleep_range().
+> > > 
+> > > Convert atlantis_clk_pll_ops to use .prepare, .unprepare, and
+> > > .is_prepared instead of .enable, .disable, and .is_enabled so that the
+> > > PLL lock wait executes under the sleeping prepare_lock rather than
+> > > atomic enable_lock.
+> > > 
+> > > Fixes: 23c8ebc95284 ("clk: tenstorrent: Add Atlantis clock controller driver")
+> > > Closes: https://sashiko.dev/#/bug/linux-980395a6-f282-478a-bf18-b5695a725735
+> > > Cc: stable@vger.kernel.org
+> > > Signed-off-by: Lee Jones <lee@kernel.org>
+> > > ---
+> > > v1 => v2:
+> > >  - Switch from .enable/.disable/.is_enabled to .prepare/.unprepare/.is_prepared so PLL lock polling runs under the sleeping prepare_lock instead of enable_lock, per Brian Masney's review.
+> > >  - Keep regmap_read_poll_timeout() rather than switching to the atomic variant.
+> > >  - Drop Anirudh Srinivasan's v1 Reviewed-by tag due to the implementation change.
+> > >  - Drop the other patches from v1 that were already applied or superseded.
+> > 
+> > Reviewed-by: Drew Fustini <fustini@kernel.org>
+> > 
+> > Brian - should I take this through tenstorrent-clk-for-next, or are you
+> > planning to apply it?
+> 
+> I'm fine either way. Let me know what you prefer.
+> 
+> Brian
 
-Adding two more parallel arrays to track table lengths next to the
-existing three is pretty awkward, and the "adi->buttons < 4" check is
-also slightly loose since it still leaves adi->pad unreachable in
-adi_decode() when buttons is 4..8 on TPD or 4 on WGP.
-
-As mentioned on patch 1, I already have a larger adi rework that replaces
-the parallel arrays with a single descriptor table (along with other
-fixes and cleanups), and I do not think this needs a stable tag either
-given how few systems still have gameport adapters. I will post my series
-shortly and CC you on it.
-
-Thanks.
-
--- 
-Dmitry
+I would appreciate it if you could take it as I don't have anything
+queue this cycle for the tenstorrent clk branch.
+  
+Thanks,
+Drew
