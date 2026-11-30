@@ -1,108 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062556;
-	b=oAnnvTwxoMF9H8E0aDF74H4Ap5Vb4lMl3s+E2omA1B2s65EIpuJNCl1+NelyaTZDzx95
-	 MAEC0ScBPzooo9f5VDN0XGaLu8sO/qT1/1gDupjyjRBEjJobgZkjDk+eAZ5dskkgZw7pG
-	 j5S/hoviIyl/1HOecqWUsUMjHXckykfNg8992UhZ7xAVvjh5uIC8hg9qzBo7ZYnrDQphU
-	 AVh6199yjChdKpUvI+Xx4KrTVEv5Ak9dzXM9BK5SgiiMf3ovXcwc+0wE8ModDOS5qxqbQ
-	 m69fSzyIdo5ijO9pqbneZTQm3CFmUtOuYDahcvQpLS7fxa4QBLNJCRFFZYqdw+y9S8A==
+	t=1796062607;
+	b=e4mBNwBR0flNYNvi5hvn7kH20z+TnZMm0Z7v4fvO5TrEnEzOtD2Vyf7L13NgsYzCRRiO
+	 Jem0AyCM4V0jMmtyyLCo/0j4yIqVA58DIcXkfbhFxnFpl357fGvCb0HksB+twVJZQMFFS
+	 ZSC1+dOk25YdrtxMBwo7cECjpmc0IqArMCLYiXdQeERuBSeA/ujKS/79bvL6KRZ1Kxdr+
+	 Ntdj1XUS8KbDJnHaya4BF7WVkS0+LbV1SFDMXnHp52heNgOYfcj9geX09spfUZr5TMMGP
+	 K/t5M2tlURHB7OOdyQRqUyf6q+JMAlIonQ048ZiF4bAqHc4KoUjEPPgRoZtLzGZGTqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062556;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CQKx0x/qXhd7VwsVo0jCUGBlN5nhHbilVDrUqxr/mwU=;
-	b=flBpm/6w4NT58eYTDp9FvOXxIS9Me2oWohckmqatxdnDvU/5XnNAHiQXH1eJvXOT+Brt
-	 XeGl6dV/ZWjTTRDRsdsb4DtmDg0rOaDNdF8dB7ucLInHTfIlJXYgypXe08HS3UzVOK5f2
-	 Ia3H0xAR1WTvcvls8pTCmdMSa85YdTLnPnwlOLA5pEyFl4x3VWcttTLKrb4bkbWqpBJbZ
-	 CYNQzkpxSVI+K9cjAEp6O2VE1Boi7H0MrTffY37kLfl5VW94qPPtjWtpZtUS0t59yNOkM
-	 vb+LCwZDUUpimIVUjK13RzAf6OWZ/4GxDarQXogAWG2sVZTcDgHoxM8Z0wWp1S/BEiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062607;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=50YdDMIUbLDq2T74wVTm0cCLnyGoKtEPRQ9K/cADVcc=;
+	b=TuhhCvnvpn8TTIhy8B0T2VmGZODL8Vf3HpKCMNGELNewXjxiQ0G4YbvP9l2zrwOG9POf
+	 5HhcovWSSzO46+xBgUwqgxNBXlxwU1YTm5h25jk1Tuu1G4eF0z6AeQsjtmcV+9+ltMtfZ
+	 AVc+kYHWQBpKKxonEC6TI2NtlGcPfahcrN/f07xHtcosPhJ7AnriRLfct8UjHTL+qtGoh
+	 +gr8AU3jPvpYSOsEbLVWED87Z8JWELTwmutbKP8BN4VP2oA6vdbHfaj+dQQjHMD8mxdyu
+	 6lKwgswcdZEgaKaT09gQGg+BurLlzKmcyLcajid8x1KdRJ1Hi8P99QAWrXy92ZAccfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VWq3fqyq;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JWSBEPuX;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ymD5KePG;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2980606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 18:15:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2980606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8848A606A32A
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 18:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8848A606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=VWq3fqyq;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JWSBEPuX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796062554;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=CQKx0x/qXhd7VwsVo0jCUGBlN5nhHbilVDrUqxr/mwU=;
-	b=VWq3fqyqz0MhXe0YHAm5Giczino+m67yz8Mdih6MQTh++luX6o3JftPpkUiEq6mAKbEckw
-	L+lTMzs9Pekrxo/RWCc2r+tUyddF7utzPFxE4nbFkJY9DC7HBGp2tRzHTaHwnsFVP7YjEs
-	XbjThKnNBEWmtwpO1OSIfMGo/YtHt84=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-113-FC1wjix7Mumy_AXRx7k-ow-1; Mon, 30 Nov 2026 18:15:52 +0000
-X-MC-Unique: FC1wjix7Mumy_AXRx7k-ow-1
-X-Mimecast-MFC-AGG-ID: FC1wjix7Mumy_AXRx7k-ow_1796062551
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a009f82bedso76362515e9.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 10:15:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ymD5KePG
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so97875265e9.2
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 10:16:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796062551; x=1796667351; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CQKx0x/qXhd7VwsVo0jCUGBlN5nhHbilVDrUqxr/mwU=;
-        b=JWSBEPuX7C2iLdCzPwiv7zGSy94SbXIbGx6XLm5dgBTnQOYEY9ISIq8GcOZ2kIf7Qw
-         bCn977RmBXJIOaHEQXaVipPcs4cniP1p9xIF7A8+3FO3izUWzy7+DBjH5O0hMsqVu9X3
-         UN3c6Frn+VkbPhXZZJi/wII2ZLvUuvAFe0V3OJXsNKTLhKZIHOxKQcqmVSlMD50sD3aj
-         Ap8AgPhjhzHL/6n8dbBAzLP+VbDJ19c57ogJctSQAzmajQGUHR+eGgk0M+34VPTuP1WW
-         GvgAktgH7SjOcUpqRvbj8QVMcIu6OBEHSa6hrMQvKCCLNVxCsTOkUvikFT6Ecu9QV03K
-         lM+A==
+        d=gmail.com; s=20260707; t=1796062606; x=1796667406; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=50YdDMIUbLDq2T74wVTm0cCLnyGoKtEPRQ9K/cADVcc=;
+        b=ymD5KePGlAUZw+zNhSmfjrThGvqYl5Z1+jmYyNCGbXsh5KwyWZ4ACeJtXqHjqE02l4
+         ACEu1S38x7ZdMiuxEhLfVoW5f4Cz360kqhM2E40PwuVebJrESCEV4QDGxS0muERW3CwJ
+         oJC+K4sSlvTpzStPs7X9tt9AIzInU3HXr72IbBYcA2xgiumZOj+EpCZw6lz4WgYn2KQu
+         gA4e5gZYqUYHuUegUsxd65VMLK+CMjPwHYQKv7nuEjgu3PcBUD6fYRrqvwsVoZJ5LdJL
+         8EsM01BznnOOjxG8xkBFNtItGqqQsZeg3QoAfbMAqgt51TSl9/SNHPZKNDctGwDpxZje
+         P2hQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062551; x=1796667351;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CQKx0x/qXhd7VwsVo0jCUGBlN5nhHbilVDrUqxr/mwU=;
-        b=AQaRBuZfTbBuOjJ27wL5k+pIapiZ4xr8MZfS+2UL6G2edhD1iLwLVk9wJhAjAemIRo
-         lYdmDoIBp2vL5ocuPwQF2fgDmfco8GU8XqwATiAX/7TCzrA3swOGd2Yg9TeXIEiT/jOS
-         tAIvnB1tihQTUZNYaZZTaOzmNp4W8ZLu1S810io3dwtq3huNciYtbVZ1g/Qqs4PeJ61z
-         4zMnBf75tTIba9uTLU/o0HwQM4T1rzlXHq40ujlThJKqaCMsaiFV7UBRp1C4MCGFaop1
-         YeFmcDkGRb0uXdi1G6DxuZ9v69oXQtymorGpQXOH8gludkZG5An0C1WK08p/nWtkQYU3
-         VzAQ==
-X-Forwarded-Encrypted: i=1; AL+hErEfr+pLQDvPnKWFjYkCl1DgxHw0TUt+/pVNE3GfTm815hVf0kob/6sdmfLD5b1+TA8WB7/9ZOc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/flDup5Toy//Ah6XRnhlh0PFmCFGQNR6cBbJcooRb0uY2J9PJY
-	eopHqHh1rs8ZdrGhd6y4vCsZRkgbTX4K+bJwTFZGH8CItL9Y5jPVkxHHQnYTl8PGutZ9TGbypex
-	fefMQH4aCvDx/D22HQqrnBdTeKy9crxOibV8iPVF1UJdd8O/HBkXReGGcmw==
-X-Gm-Gg: AZFdTZfj9eYMmh7cLHZ4urabOO/zGrnbTv5t5eC1jGC74cPhuXcEiWJTNzb8MitFzvn
-	AzJs3tj9pF0vB4+0DJ6dLnoflbulu97KZDhkRUBKhXZtOd+tYEFO+6X6yxbvn6bPHvHNYpjhUgk
-	Slm0CnF/TiYZZiurSidRJH3eBLgEu46TtumfBPXjF+1TrgQPTyLm5q7Fq7RcKtKm93665bQEBFE
-	f8oASaOKnxbRxHWT14gn1MfHI4n4kXAf5v1gLLjKIUown9TIsuD4jESOXdKGfZqg/DT2cr99JO0
-	RMHv69uexR2Xek7E2CIFSV3Wx8QPO4HeXl8yq+H8QPeEW/xNmrexOtyi5EwqVE0PmjRfBvPXcTI
-	kURg67jCsd+NmGAG+6WLxrZarX9LTdxcrtOF5ezreba/T2+QlpeI4DSWVVGSgCuy1LTnxNu97Q4
-	kXZrD0nJPw7h7lWnSpWiAF73JYkQburk+E6oA2xnqFcRT5
-X-Received: by 2002:a05:600c:3b0e:b0:4a1:efba:511 with SMTP id 5b1f17b1804b1-4bb8882508emr728899985e9.35.1796062551427;
-        Mon, 30 Nov 2026 10:15:51 -0800 (PST)
-X-Received: by 2002:a05:600c:3b0e:b0:4a1:efba:511 with SMTP id 5b1f17b1804b1-4bb8882508emr728899505e9.35.1796062551006;
-        Mon, 30 Nov 2026 10:15:51 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1488606775e9.14.2026.11.30.10.15.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 10:15:50 -0800 (PST)
-Message-ID: <e0925dd9-6c13-41e4-a2dd-9c7aa7dc25cc@redhat.com>
-Date: Mon, 30 Nov 2026 19:15:49 +0100
+        d=1e100.net; s=20260707; t=1796062606; x=1796667406;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=50YdDMIUbLDq2T74wVTm0cCLnyGoKtEPRQ9K/cADVcc=;
+        b=HU2dZgucGT039xx0HWxkY7MeYojlCHYlIx6UCGvQbeiEesKMjAGzhOaSurXwUcZ/Fb
+         yM9BZaedjEBQ6aVfOiaihywd+w7ixTKrDExE31d1/RAVSAwZ0kBRQI+Rs8QVS//G/jEu
+         w864Y4hGT/vVLviZenSDe/kYAaHVJtTpPtFerXybTq4a5A+uyzy+Bm5q/cwzKSJliBdV
+         xUWIcfAEVgPQkYxYkrVonOhZpdNn7fxv9b6RZDsz4J0ymHqyfsBF4uXWF/J0MaR/mj0j
+         3DdzYWnNo22jZPvypBU2kZ40NgValyKe8dR5sBEsTl9y4B5VvnXVVddTNl5MdT8e0MLR
+         bMag==
+X-Forwarded-Encrypted: i=1; AL+hErE23I16oAiJ2ojKTsHaY821ugo1yM/UUUVvc8DxcCkYnb8OOTI2NkClWIZGXFOkY3KiVDRgNmc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+OPvHw5uqTplrne5XdFSX6kRtN5M2aMEPvl4dbOXRvxa5fqD2X
+	xUGJi0l005a4QMokQ28/PylitTkflI+oEWG/kcgnuIBBS1wdypSAo639
+X-Gm-Gg: AZFdTZe6X4KPbwtlwk+5Ur1vPVuY5ddSVJz9Qu4CSbEjN6D+sTBEU8hn2IRQqEjwieg
+	WJDQe/RA3xBGLiyWlJPr6ImQe3/1pdVtcisycRsV9An6xYEPrQ9XHdMiuumDDwgvdC5ew+nlo4R
+	mAe4i9lKn58vjWIxYDPFkFr8o0E9ZtbBnyrKIscjT7OWBImxctoro3vzfCN12BTVgDLdXMJbQR8
+	+Ze8bjHSWVz9jd/iwmrq74ewedC8r/jsBQkZCm1opGQPGLznJc4wl/liZFfmbHmNyDEfn5mCvq5
+	6GKS1qOcTmxZPLM181M+jo62m31ir3HpfgJLDQyHyz4ckLzlhmwwvbYm8o8JZK6/w2ESpcpjjRI
+	e/dz/SV26BrVn6gJfCDLSQqOfzjeaEbFwynt07Yt+kAw4gAUeO/evxgnINFgQMRPeAn/V8bvpaf
+	gCU8OyCI8k9RfRnh2iQtMBhe8HNfNLEmni1YLpEcZo36CC6YcPEHJP5ebFJR5styJObDDGxcDTV
+	HzU6dTOkD8Dn6FXGcNoDyQCZWnEy9n2QcDOKDg/19ko6ZfrJw2Ijj1bhQLIq1Fw8tvdhHXdG+4R
+	pWMtMbCgYONegjr6+zOd9/Gf1XNSAw86t711CXEeftzKrvj3P1yIezNSrFDx13kIUg==
+X-Received: by 2002:a05:600c:1c08:b0:4bb:7757:fe6d with SMTP id 5b1f17b1804b1-4bb88804c5fmr859245005e9.11.1796062605660;
+        Mon, 30 Nov 2026 10:16:45 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88f148aasm383984005e9.0.2026.11.30.10.16.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:16:45 -0800 (PST)
+Date: Mon, 30 Nov 2026 18:16:42 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
+ vincent.guittot@linaro.org, tglx@kernel.org, will@kernel.org,
+ boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+ tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org,
+ longman@redhat.com, ridong.chen@linux.dev, tj@kernel.org,
+ hannes@cmpxchg.org, mkoutny@suse.com, shuah@kernel.org,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, parri.andrea@gmail.com,
+ m.szyprowski@samsung.com, kayracizmeci@gmail.com, weihengqiuu@gmail.com,
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth
+ to 32 bits in __dl_add/sub()
+Message-ID: <20261130181642.23d46e0a@pumpkin>
+In-Reply-To: <777f6ac1-d7e2-43cf-b9c0-19cd5bebf8a6@efficios.com>
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
+	<3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
+	<20261130141225.1e78e5f2@pumpkin>
+	<777f6ac1-d7e2-43cf-b9c0-19cd5bebf8a6@efficios.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -112,68 +113,99 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 01/10] tcp: drain the queues of a listen() that fails
-To: Kuniyuki Iwashima <kuniyu@google.com>,
- Neal Cardwell <ncardwell@google.com>
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev,
- Davide Caratti <dcaratti@redhat.com>, Chris Mason <mason@kernel.org>,
- stable@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
- Willem de Bruijn <willemb@google.com>, Christoph Paasch
- <cpaasch@openai.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
- Mat Martineau <martineau@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
- Geliang Tang <geliang@kernel.org>, Florian Westphal <fw@strlen.de>
-References: <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-0-278042217e8d@kernel.org>
- <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-1-278042217e8d@kernel.org>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-1-278042217e8d@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-On 11/23/26 14:24, Matthieu Baerts (NGI0) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> If listen() fails on a TCP socket that has listened before, the sockets
-> of connections from the earlier listen() can leak, together with their
-> network namespace.
-> 
-> inet_csk_listen_start() sets TCP_LISTEN before it calls get_port() and
-> hash(), and its error path sets TCP_CLOSE again, then purges the Fast
-> Open RST queue since commit 342e62fd34c2 ("tcp: purge Fast Open RST
-> queue when listen() fails"), but not the accept queue. Pending request
-> socks outlive an earlier listen() and still point to the socket, so in
-> TCP_LISTEN, inet_csk_reqsk_queue_add() adds them to the accept queue,
-> with their new child. These entries, and the sockets that they hold,
-> are never freed, since close() drains this queue only in TCP_LISTEN and
-> the next listen() stores NULL in rskq_accept_head.
-> 
-> The fix used here is to call inet_csk_listen_stop() after the error path
-> sets TCP_CLOSE, which also purges the RST queue, except for an MPTCP
-> subflow, which needs mptcp_subflow_queue_clean() first: only its RST
-> queue is purged here, and mptcp_listen() has to drain its accept queue,
-> which is done in the next patch, "mptcp: drain the queues of a listen()
-> that fails".
-> 
-> This issue has been found with the help of an LLM, and reproduced in a
-> VM, with the reproducer shared with the original version of this patch,
-> run as an unprivileged user: listen() failing with EADDRINUSE in a loop,
-> while the connections of an earlier listen() complete. Without this
-> patch, sockets were leaked, and network namespaces too when each round
-> was in its own one, without any message from the kernel:
-> 
->    result: request socks: 10000 made, 2535 left. Sockets: 33373 made, 5070 left
->    [...]
->    result: namespaces: 1000 made, 694 taken down, 306 left
-> 
-> Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ Shorter comments. Commit message: how the issue was found, and its
->    symptoms. On top of commit 342e62fd34c2, with a Fixes tag for the
->    accept queue. ]
-> Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-@Kuniyuki, @Neal: an explicit ack would be appreciated here.
+On Mon, 30 Nov 2026 10:26:19 -0500
+Mathieu Desnoyers <mathieu.desnoyers@efficios.com> wrote:
 
-/P
+> On 2026-11-30 09:12, David Laight wrote:
+> > It looks like the casts were added to avoid an expensive 64bit divide.
+> > So I'm not at all sure it is sensible to remove them. =20
+>=20
+> The divide runs rarely, so I do not think its cost matters here.
+> __dl_add() and __dl_sub() run only when deadline bandwidth is
+> admitted, released, or moved to another root domain:
+> - sched_setattr() and sched_setaffinity();
+> - a cpuset attach, CPU hotplug and a rebuild of the root domains;
+> - a write to the parameters of a deadline server in debugfs;
+> - the load or the unload of a sched_ext scheduler;
+> - a task that leaves the deadline class or exits;
+> - a task that wakes up or migrates into a root domain that does not
+>   count its bandwidth. Patch 14 of this series adds this case.
+>=20
+> Each caller first counts the active CPUs of the root domain, with
+> dl_bw_cpus().
+
+=46rom the above it seems like that is 'almost constant' so doesn't
+need recalculating all the time.
+
+> __dl_update() then writes the extra_bw of each of them.
+> Next to these two loops, one divide costs little. div_u64() is one
+> divide instruction on 64-bit, and one or two divl on 32-bit x86.
+>=20
+> > Changing to (u32) is enough to stop the sign being flipped and requires
+> > 4096 CPU before there is any overflow. =20
+>=20
+> Two problems with (u32):
+> - In __dl_add(), -((u32)tsk_bw / cpus) is an unsigned int. The s64
+>   argument of __dl_update() then gets a large positive value.
+
+Nope, the unsigned int is converted to u64 before being converted to s64.
+The existing code is doing a signed divide so can generate 'very large
+positive values'; just changing 'int cpus' to 'unsigned int cpus'
+would also have the same effect.
+
+> So
+>   extra_bw would grow instead of shrinking.
+> - x86 with MAXSMP allows 8192 CPUs. A sum of bandwidths can then still
+>   pass U32_MAX.
+
+That probably means that a lot of the '<< 20' should be '<< 19'.
+
+>=20
+> > If this code runs every time a deadline process suspends it could
+> > get very expensive even without the divide. =20
+>=20
+> No. A deadline task that blocks or wakes up changes only running_bw
+> and this_bw of its runqueue. At a wakeup, only the last case of the
+> list above calls __dl_sub() and __dl_add(). It does so once, when the
+> task changes root domain.
+>=20
+> > The code seems to have loops across all the cpu - so I'm not sure how
+> > well it actually scales for large systems. =20
+>=20
+> Those loops are already in v7.4-rc2, and this patch does not change
+> them. They run only on the paths listed above.
+
+Indeed - that doesn't mean it is a good idea...
+There is nothing in the commit I read that added this code that mentioned
+anything about performance.
+
+> > I'm also not sure of the locking for the 'rq->dl_extra_bw +=3D bw' in
+> > __dl_update(). =20
+>=20
+> Good point. __dl_update() writes extra_bw under the dl_bw lock of the
+> root domain.
+
+Are you saying that either there is only one rd->span, or that they are
+all disjoint.
+Otherwise there can be two updates of the field under different locks.
+
+David
+
+> grub_reclaim() reads it under the lock of its own
+> runqueue only, and reads it twice. A write between the two reads could
+> make u_act wrap around. A 32-bit kernel could also read a torn value.
+> init_dl_rq_bw_ratio() also writes extra_bw without the dl_bw lock, from
+> the handler of the sched_rt_runtime_us and sched_rt_period_us sysctls.
+> It sets extra_bw back to max_bw, which forgets the bandwidth already
+> admitted. All of this is already in v7.4-rc2. I have only checked it by
+> reading. I would rather fix it in a separate patch.
+>=20
+> Thanks,
+>=20
+> Mathieu
+>=20
+>=20
+
