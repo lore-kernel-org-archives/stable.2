@@ -1,47 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054291;
-	b=zHZj3V09C2GA74EEPwBc6CDmR9YZRHDxJKggS9vtmEpZL3UGhloKqGZ0wh7sgKLz8QTj
-	 PD4tPrE7hQ6ldabs3AjSudOSzeJgBJMyXvcr+hxqP0HFuextVrTQihOhL0KDaz4X2nj25
-	 PWmMQSgzo4gOFGkDu9hxxi5QwYaN4jcUjlhox4foc5pxP6uPdK4eL4Xont8rb5SC5HEpA
-	 DhdaKSBbPoZpqBQYrlj+q/C6/bwTdnO/klnfAFMkfKewp9fIuGQUasOVd1/Kd1CGb2k5L
-	 ru2byd0F1Uxm7kb148AcJW135kxnXmO/Z7vEskVEX8cQZHts3WKXdk8xYSX3xBxKL5A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054291;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=zV10GVNVWj7+WVGKzDvQWJ0DLmfwelyXj5ruLX3x/4w=;
-	b=knD9E9hO2QAiCb+CKQMRWSdCN1vZM8OhL84q0898jamag71AGLS66mqOu5pBkhgXMTXE
-	 AH2IyWRS5yd8FcISqV9UBLHfyxdqOE32woBSqnlcbnW+CeRrec259Il1+WS6RwLzmx4VD
-	 DGSy1lTsDEHv/WSpO/o8pnE319jg+WYdXaL/qHIG4k2zITt5ufCGDQbvgWnUCd9DaB7wT
-	 oAxLdDJrbPDoQ1RS5eAnI6hh6tm1bmHRMVv7db40zg0paleMnsVtbepYG2n1ZbzTbBHCW
-	 97zaPIGhYOIJn2O/2QisFMv9VOSMqzgz7OacdBZDDypHl+teKCFyI+8zB7md6O+qa5A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lUpxEx/+";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.69
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796054303;
+	b=WEgWmThxAONtN58BzdjdN0dDatEQS1KEYgHCbvrbeTBOVMCy3di2TjZccQaWoS2o7BOq
+	 pamI/pRlKUYzcqnFpTpCW+46Z+TH7TTVuu+fBW2kSf9m7CLv/Pa2RBYkt2TJSidDGyt1o
+	 ffjvHWqgy2JzTC2mg3ffvmGWhqzsLW33jmfxfxYhPEpmnxsqUaENSIUezkmSbmGcTymEX
+	 7YU6F0Eq8nTmE/yUaeBzM7cVupV6g403dSh5bbxJirHnZFoZM48qzd1cgQ/ZAz7IhCY+p
+	 3ijjPQQleVG3Aa8CdiGwqQajwXSND2LJ0cMjlmBit0Mws7rjiiriRJOPCyhOPO+gxog==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054303;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4bP/FKysEuZJYxyrfTYNwpwVAgNmG/BzApNVHq8AQ1U=;
+	b=CxHUYvuoA2ATvhSl9kpNN29hzPqZeIPiBfte1Owva8/m+e/YcKdLxBmwWqIFb59IMPPS
+	 B0Zwa4piHTIzTuYmDaVySeAN5178bPb6s0nZ6CIgvCoYjN/eZnvDT+2RvAcSvzPj2uiZF
+	 Gpp+/JhQMmLrKbyfTH5Vfb6QiRjgSQxKkhUgPo2v1426Rvo7AY7X/OcmFOJqaHoeUB59t
+	 SR7uu8+HpVbUCOSZL6WCcCErC/6aIV3Oito0C6+HTV19bXq0wxJ/eTrjN2o2h6JF+wlMs
+	 H098uT9Fq7Fq7HXWIWKe0zdcNFPpo68ayDT/q9DDW6J+kkHoH3kFIPYvnxgXbn3UQYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VO7Yqqxv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.69
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012069.outbound.protection.outlook.com [40.107.209.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 823F4606A320;
-	Mon, 30 Nov 2026 15:58:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89641606A325
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 15:58:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89641606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lUpxEx/+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E19431F00A21;
-	Mon, 30 Nov 2026 15:58:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054291;
-	bh=zV10GVNVWj7+WVGKzDvQWJ0DLmfwelyXj5ruLX3x/4w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=lUpxEx/+t0ltzEjunSi6VAHFwxVTwxk9UdwTkZOnqHG4unNfqA3lGPkejhresEuh0
-	 A9rnAatM1xkUrGaGPekOmHTyUuxFI9/O1Ilw+ekteQ/aLPMVIqNRvXiIlV3n8HiDKh
-	 aZd4vpt8+PhpE4Q2RLj082AumZMMQdUX6Ic3kE24A+nUF72qQZczZktpOxrjFiwM89
-	 VtFQxVWr+n//hmTgo52JfjEJvh+YA+YRi9veg6LxkLRsU8/LPlxjwD1MOa/hD08x7q
-	 qOPkehFkkNnEwA3rsEf4uzA1oe/+LLz+59ttiFYWahuzlEOMDDI7TaaRig3UsNW9yM
-	 fWCEinAiG+J7g==
-Message-ID: <951e57b9-b114-4413-a59e-8010f56b6354@kernel.org>
-Date: Mon, 30 Nov 2026 16:58:08 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VO7Yqqxv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fs6DlL67+pOdiwf8NPWuJwLWXYMY3o+u3+ext1NOwNEI8kLhnGGaTK9285eaohNV7kXq6rLDqya9awNoVbWG3M07CVBGjO3BxN7faMeyaZE8weR6sFuZZm+xRxpJlk2u3BzBvwHpNu+WrwFEWGanWDqGLX3JrOE5Jk9Uh8MswtNLaGTDkoVq+LsAPpc1Uml6pfMBBHds9u5enClSlN+hKYVcB0cQ0hiN5F86H3rkAcJG7q9VdKbZaeun6eMaKCk2ig1C9cFNx2LfTLXyTW2tu6wr98+DgZ0i3jvqCYbBmuYKU+gVPnPhFzgcy1iw9YifJvynz27BfR3tzHGXetNmiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4bP/FKysEuZJYxyrfTYNwpwVAgNmG/BzApNVHq8AQ1U=;
+ b=YjFbMgmjL3u/vfbFuI9UDsJuqJPj+Rox7gnb5AdHWLS2yV1yLDN0T2CDgvzpvNu17cyFlBMH4tuu0QVh9mFYsIpe3zlxtk+NmkuI2cvoBXzYdZqs03i2vzU7d2OIiHtm62WLObEa7DGgUGNhBgBGJ+1pl/zobu5hM7IhPkJzDickRaPfvzcGbCYB0YxiFW8iw/wxmEoJU2Kv/qKJgKuCPUmdFdjhr0PgRoOnMmRWBJsSoyirJmRXejT+gUTI9upTOhA4z3eI1vk/FTGM4sElz+remlvAkmKMNR/BjZ+v8GQcD8e9mK7O7RrQINo4GilyuVjshA0I95U8RzuZN0NSUg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4bP/FKysEuZJYxyrfTYNwpwVAgNmG/BzApNVHq8AQ1U=;
+ b=VO7YqqxvHH5MvfrUGS6AH2oWEJr3LnxeFqzokPhs3lVWFmJN6lHWpkyiXnGVunZ+V+dk/S+xbky/MuUKy+Z6K63pHAgx6zD/LnKEMlt4imHABeXTwXpEJI29wnUrRiRm8qS59kTmY/uxUkpDgdB1Is5ZQUKn0e4i6SKmzz3c7qo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by PH0PR12MB7931.namprd12.prod.outlook.com (2603:10b6:510:289::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 15:58:16 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
+ 15:58:16 +0000
+Message-ID: <072b714f-251a-4e04-8071-61202310e9a8@amd.com>
+Date: Mon, 30 Nov 2026 16:58:13 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] drm/amdgpu: Don't free VRAM as cleared if its wipe
+ predates a GPU reset
+To: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>,
+ amd-gfx@lists.freedesktop.org
+Cc: alexander.deucher@amd.com, stable@vger.kernel.org
+References: <20261130121049.26541-1-Arunpravin.PaneerSelvam@amd.com>
+ <20261130121049.26541-3-Arunpravin.PaneerSelvam@amd.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261130121049.26541-3-Arunpravin.PaneerSelvam@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0027.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:c9::8) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,216 +98,192 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] media: uvcvideo: Release streaming interfaces at
- disconnect, not last close
-To: johannes.schrimpf@blueye.no, laurent.pinchart@ideasonboard.com
-Cc: ribalda@chromium.org, hverkuil@kernel.org, linux-kernel@vger.kernel.org,
- mchehab@kernel.org, linux-media@vger.kernel.org, stable@vger.kernel.org
-References: <20261022-uvc-release-intfs-v2-1-901bc1c47cfb@blueye.no>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <20261022-uvc-release-intfs-v2-1-901bc1c47cfb@blueye.no>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|PH0PR12MB7931:EE_
+X-MS-Office365-Filtering-Correlation-Id: ef2909ec-6cc4-488d-a656-08df4efabed0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|23010399003|366016|4143699003|261009223027099003|18002099003|22082099003|10067099003|260925022911599003|260925021911599003|56012099006|260925021311599003|11063799006|261102123227099003|261026121527099003|261026140227099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	Dhg0RYw9IZxNLNqYIGtW/oEknbaETBFQPkJyFTIyuFFrA/qZBPES+9wtcVKldE8LdJygYl7VGjAgYxPGFF3RoWrK8kRihIZAMp9MAgSqtBqIeXQH3JaMz+Ta2md8Ib8yRVenC79hkqXDmCd1T9s5i3y+LEhpXCYxN3RRw99BB79uq6chlCMBl/qGKdiRXzAiegjF5WvujpfBJJjdJVAik4+P2r1zCrWFc+26yMldqHBcgvtvbSm9Rx3uGxg9siCNvgnISeFW1uDSvDeLAgqE09JE4QLcWbed+2XsjsMwsuET8t7DukhV9VEQsF+DvTfQ7yCudK0tCEFqOaviI6IPIhPCJLI0ksEpHYBZRCAMozOw5gUbP+r8T1F2JGfGKipVETK1SJfW5EvEBke/VySgErln4CHH+4opbjUDHa67zKBKhgjQ6ir15Mv6ncqZhf7jAuhy6r6GzoQIaU/qXrpMRNIW+efF0cxD+svtVjoiSTu/7TwCNN/c3McwzLvOeTeZrI+qNvycu8MpWvqG8IFzxtbHdWYXV2h7dw3/uZJYC9vXfSWGCLPLBR+8GsxIzc/GFLI6z5z36L+YsW3JLaJvfRX6PQstgVEF7RAEonbLDW+/6sPW9vUnu7fH4fax8kaIKoLgfpuswdGBWnCfqMXw6dDlkZIGNAR6J7vGwi5pAFw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(4143699003)(261009223027099003)(18002099003)(22082099003)(10067099003)(260925022911599003)(260925021911599003)(56012099006)(260925021311599003)(11063799006)(261102123227099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?QUlZTWxzYkNia2dacUhCYWpTYTFjVERMK0dwQThkTkZWNW1XQkF1THNXTDBp?=
+ =?utf-8?B?YzltcUVseTFOek1BTWhkZENGL0F4bmpUWFdOaStsU2VXWGZHWjkyTkJCUHdv?=
+ =?utf-8?B?Ni9VQVE3OFBPdTJJRjkvOW5GUEpXR3Z1NENuOVREOTBEY0NNMkYxaDRRT3g3?=
+ =?utf-8?B?TzB1cSt1OWcyL0VpaG5sUU5nNHJSY3lYbTFXczBFak8wcU40N1VsREJwd3hU?=
+ =?utf-8?B?anloSENtWHRyVm1SYThyYnNSZG96Y2s3QU90M3UxS1hvNnhyUmZxRXJsNTR5?=
+ =?utf-8?B?aUduUUZISWx3QUtoQllvem96VU1vdUlDZ2ZsNUYwbHd5bFF3TXFJbmdNblBp?=
+ =?utf-8?B?MEZCTUtpSENMVW8zcGxocHdDUXlkaVlDMWttR1hxKzE4WkFyejBlNWFvTkRt?=
+ =?utf-8?B?Vzh5bUJtSGxtcU8ybEdsWTF6bkpaU0EyN0dzVU1CSVdhZE9MUFF0SjZobE9Z?=
+ =?utf-8?B?TmxsYVJUQmJ1L2kwMHN0eitlMmxZbnIzckJHTnpJTU51b2JwVEVRVkJHcTBZ?=
+ =?utf-8?B?RDVvME96T2dRUStnVHdCNk0vVC9STGx3dk90aFc1M0lQczgwWHlESXdiMjQ5?=
+ =?utf-8?B?eEtCQ3NlNFZyNTBxRkRaSEgwRE16NlM0djJxTW5GQmRHa2JUVnZidTRweWxL?=
+ =?utf-8?B?RlVTbjltUE1OTHNGbVRzN0NFWXBRNktkWlorTGQ2YWU0U3FDdWlvdTRGWW1Y?=
+ =?utf-8?B?RDhxWEpEMUFUbUlYMm9iR0ZPakZsNm5neHVnZ2xpN1dIVVZjVGh4N21hc1hU?=
+ =?utf-8?B?ODR3enJvbTFzRG9NUWM5aE81US9ZQVplRnAxQWJPN0NrTE9WSEpCRVIwbU1l?=
+ =?utf-8?B?M1FOQ3RPY3E1U2k4RUpLRnRqZUlGTFc2WWY3Z3pjUzhsYnpva3NQM0d2UGRG?=
+ =?utf-8?B?bkx5T1kwOEo2czltV2FuRk9VVnVncFRVOWp0akNDVit4by9CbHRlWHVLTlRa?=
+ =?utf-8?B?TkRpVGNMNnFTdHRDanZlR0JEUWQxWERtTDlsQXJQQXE1UUtGeDlMcEp2Ylk0?=
+ =?utf-8?B?RjNNRVlZY0llQlliQWo3SFl0d09OTGVsaVJNclVITnhqRlM4RGw2eFNwdVlS?=
+ =?utf-8?B?ZnQ4S1RsYVR6aXFnOCtzUE9xOW1LZnJGdVdsZEt1MzFpTzJCL1BuV0xITnRM?=
+ =?utf-8?B?dlpmWk9lWUY3MWc1V2Z5Sm9la0VxM0Q1dnRwYXFrbktBZnlZZzVpei9kck9M?=
+ =?utf-8?B?Z0M3L2hPODdDc3FXeUJMeVRqM0UxVitFK0IyTjF1THJ3YWlaaDdPTWpHVldG?=
+ =?utf-8?B?NmNRdE9jNWg4dk1Fd0JMZUkzekRBK3FKbER2cmJmS2VVR1RuTlg4UzJDMjlJ?=
+ =?utf-8?B?aG9LZElUYlVHVlF0QVpRN2JzN1VGb0JUOENCTVYrWFkxT040cU0wK08zWW9t?=
+ =?utf-8?B?ZmtjaVh2elZTOWZidlVLMjZJWTJ0QVRobDdCd25Eb1ZSVUV0OFJXUk5neFN2?=
+ =?utf-8?B?QTRrbU5sMDA2MTVab0prMUpVYkR4UmJLQ1BQMG9pWnJDT0Nrb21CcHpraXYz?=
+ =?utf-8?B?QkZ1YWRONFF4MHYvQXkzUXFQTGhJQVlSL3U3UVoyaXJWM2EvVVNnNThNQ016?=
+ =?utf-8?B?LzJsd3dMUytmOE0xZFdXQ0lmMEQ3dzJmZVFtUURvRVZBdkZHSUZDSmNVS3pM?=
+ =?utf-8?B?L1E5RDBqQmNFUy9Wa2FTejlicm5ZeVFkKzAvbTcyL2ZwS2dqTHkvZzlJZENj?=
+ =?utf-8?B?dEs5WEdZTjlCZHZPM3d5YXZwcXdkS29hM0xsemxMS1MvbllWSENFb1hPWUta?=
+ =?utf-8?B?ZktNWDJtbloyTUJqNGNvMk4rWFdNWG1yQ09YekFUdXIvakFMM1pSNjFncDhi?=
+ =?utf-8?B?UDUyU2t5VFprWCtrREhPcy9YbnFGN2oxNXA1WjlVMGFLc0RhSjdRUSt3WXNZ?=
+ =?utf-8?B?RmYyM3lFVzVId0xjTDUvc0pGMTRrTld6UHhvd1R6NVJIckcxVVNRNTlrbkN3?=
+ =?utf-8?B?ZGpWWGE4ZXdGUTk2YmIrSHdDNnVJSWV5SENsWFd1RmN5YmpFVWdoWWVIVk81?=
+ =?utf-8?B?Ym1XazJYaU9hMVE5bDBBZEgwWkxYMWNxZFNzaXBadVg5Q0s5U3c4QndZQVNS?=
+ =?utf-8?B?MXFtUEZZeTJTdjZpMTV5U0Y2WDl3K2FUeHBiLytQdWI1V2xDRjRMTS9rMkdx?=
+ =?utf-8?B?amYvKzhOcGE0RmN0aVRsaEh4TnJEZmhzTzhBa09OM0cvTnZvdkRyT0NLNGU3?=
+ =?utf-8?B?enMrM0hDVkFEK1Y1K24zTmUwODBLNDZ0NCtLaVlUZ290ekVZSWF5bTR5Szlv?=
+ =?utf-8?B?cWhYQ0UwMW8vTEE5RTFUcndnSnhWT24wTHJBV2dxSUFDa2tlbElBUXQ2ZEJ6?=
+ =?utf-8?Q?rTTmZAEVqKNZEraNPV?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ef2909ec-6cc4-488d-a656-08df4efabed0
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:58:16.2262
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: xpd4Xeq6QltfeY22P7UjjsS+tJFZ/JZbOuDAhSKHzWYW/i42/FN0L8PxppYPlJTf
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB7931
 
-Hi,
+On 11/30/26 13:10, Arunpravin Paneer Selvam wrote:
+> Blocks whose wipe was queued before a GPU reset are freed as cleared, but
+> the wipe may have been cancelled by the reset. Record the GPU reset
+> counter when queueing the wipe and drop the cleared state on free if it
+> changed.
+> 
+> v2:
+> - Split into multiple patches (Christian)
+> - Use gpu_reset_counter, set before job cancel and on any reset (Christian)
+> 
+> Fixes: a68c7eaa7a8f ("drm/amdgpu: Enable clear page functionality")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
 
-On 22-Oct-26 12:16, Johannes Schrimpf via B4 Relay wrote:
-> From: Johannes Schrimpf <johannes.schrimpf@blueye.no>
-> 
-> If a UVC camera goes through a USB reset while an application holds it
-> open, the camera is unusable after the reset.
-> 
-> The old uvc_device releases its streaming interfaces only when its last
-> open file handle is closed, which unbinds them from the new uvc_device
-> that has claimed them in the meantime.
-> 
-> Release them on disconnect and on the probe error path instead, as the
-> last step of uvc_unregister_video(), which is renamed to
-> uvc_unregister_device().
-> 
-> This also ensures that usb_driver_release_interface() is only called
-> with the USB device lock held.
-> 
-> Fixes: c0efd232929c ("V4L/DVB (8145a): USB Video Class driver")
-> Cc: stable@vger.kernel.org # needs adjustments for <= 6.14: &uvc_driver.driver
-> Assisted-by: LLM
-> Reviewed-by: Ricardo Ribalda <ribalda@chromium.org>
-> Signed-off-by: Johannes Schrimpf <johannes.schrimpf@blueye.no>
+Yeah Sashiko also pointed out that this approach has problems. I think we need to approach it the other way around.
 
-Thank you for your patch.
+Instead of adding the reset counter to struct amdgpu_vram_mgr_resource we should add it to struct amdgpu_vram_mgr.
 
-I have merged this into:
+And then every time amdgpu_vram_mgr_new() is called and has locked &mgr->lock it checks if mgr->reset_counter still matches adev->gpu_reset_counter.
 
-https://gitlab.freedesktop.org/linux-media/users/uvc/-/commits/for-next/
+If it doesn't match we save the new value and reset the whole VRAM to uncleared so that all allocations will be cleared again.
 
 Regards,
-
-Hans
-
-
+Christian.
 
 > ---
-> Changes in v2:
-> - Shorten the commit message; the details are now below (Ricardo).
-> - Move the release into uvc_unregister_video() as its last step and
->   rename that function to uvc_unregister_device() (Ricardo). The
->   release still runs after the video nodes are unregistered and before
->   kref_put(), in uvc_disconnect() and on the probe error path.
-> - Add Ricardo's Reviewed-by.
-> - Link to v1: https://patch.msgid.link/20261014-uvc-release-intfs-v1-1-18d6e8dfaad8@blueye.no
-> ---
-> Details from the v1 commit message:
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_object.c   | 5 +++--
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c      | 4 +++-
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c | 3 +++
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h | 5 ++++-
+>  4 files changed, 13 insertions(+), 4 deletions(-)
 > 
-> Mechanism: uvcvideo has no pre_reset() and post_reset() handlers, so
-> usb_reset_device() unbinds it and probes it again on the same struct
-> usb_interface objects. A file handle from before the reset keeps the
-> old uvc_device alive. usb_driver_release_interface() only checks that
-> the interface is bound to uvcvideo, not to which uvc_device, so the
-> old uvc_delete() unbinds the interfaces from the new device. The URBs
-> of a running stream then complete with -ESHUTDOWN,
-> uvc_video_complete() sets UVC_QUEUE_DISCONNECTED, and every following
-> VIDIOC_QBUF fails with -ENODEV. Nothing is logged, and the stream stays
-> dead until the next reset or replug.
-> 
-> Reproduction, with a Sonix camera (0c45:6366) on an i.MX6Q board,
-> Linux 6.18.24 (linux-fslc-imx):
-> 
->   1. open() a video node of the camera and keep the file handle
->   2. reset the camera with USBDEVFS_RESET
->   3. stream from a video node of the re-probed device
->   4. close() the file handle from step 1
-> 
-> The stream fails within a few milliseconds of the close() in 4 of 4
-> runs, with one KOBJ_UNBIND uevent per VideoStreaming interface; the
-> VideoControl interface stays bound. A handle on either streaming
-> interface has the same effect. Without step 1 the stream survives.
-> 
-> usb-serial splits it the same way: usb_serial_disconnect() releases the
-> sibling interface, and its kref release, destroy_serial(), releases
-> none. With no file handle open, uvc_disconnect() drops the last
-> reference itself, so on that path the interfaces are still released
-> from within uvc_disconnect(), as before.
-> 
-> Tested with v1 on the same board and kernel: the reproduction with the
-> handle on either streaming interface or closed before the stream
-> starts, a USB reset without a held handle, sysfs unbind/bind of the
-> VideoControl interface with and without a held handle, and a second
-> UVC camera (MJPEG and H.264 at 1080p). The stream survives all four
-> streaming runs, none of the five stale-handle closes unbinds an
-> interface, and the close() takes 0.13-0.23 ms instead of 38-42 ms.
-> USB-reset recovery and the second camera work, and sysfs unbind/bind
-> releases and reclaims the streaming interfaces.
-> 
-> Tested with v2 on the same board, built into the kernel image: the
-> reproduction with the handle on either streaming interface, closed
-> before the stream starts, and with no handle held. The stream survives
-> all four runs and no interface is unbound; in the two runs that close
-> the stale handle while streaming, 149 frames arrive in the 5 s after
-> the close.
-> 
-> Ricardo's "media: uvcvideo: Remove refcounted cleanup" (Nov 2024) would
-> have moved all device cleanup into uvc_disconnect(), and was NACKed
-> because it fixed no concrete bug. This patch keeps the refcounted
-> cleanup and moves only the release of the streaming interfaces.
-> 
-> Tool use: this was developed with an LLM coding assistant, Claude Code
-> running Claude Opus 5.5; v1 was also reviewed by GPT-6 Astra. Starting
-> from stream failures in our bench logs, the assistant traced the code
-> path, wrote the reproduction scripts, ran them and the tests above on
-> the device, surveyed the upstream history and other drivers, built and
-> checked the patch on media-committers next, and drafted the patch, the
-> changelog and these notes.
-> 
-> Test kernel: linux-fslc-imx 6.18.24 with three local uvcvideo patches
-> (keep MJPEG frames recovered by MJPEG_NO_EOF, nodrop=0 by default, and a
-> coherent_urbs parameter). None of them touches probe, uvc_disconnect(),
-> uvc_delete(), the interface claim/release or uvc_video_complete().
-> 
-> Not tested:
-> - an unmodified uvcvideo, or any kernel other than linux-fslc-imx
->   6.18.24; on media-committers next, the patch is build-tested only
->   (v1: gcc and clang, arm, arm64 and x86_64, W=1, sparse, smatch; v2:
->   gcc, arm, W=1)
-> - a debug kernel: the test kernel is the board's production config
->   (SMP, PREEMPT; no lockdep, DEBUG_ATOMIC_SLEEP, DEBUG_MUTEXES,
->   SLUB_DEBUG, DEBUG_PAGEALLOC or KASAN)
-> - unplug and replug, sysfs unbind of a VideoStreaming interface, and
->   the probe error path
-> - frame delivery after a sysfs rebind: the Sonix camera delivers no
->   frames after any re-probe that does not follow a USB reset, with and
->   without this patch, so those runs check only the binding; the
->   second camera was not rebound
-> - v4l2-compliance
-> - any camera other than the two on this board
-> ---
->  drivers/media/usb/uvc/uvc_driver.c | 17 ++++++++++++-----
->  1 file changed, 12 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
-> index cbc1456..bb8f0e3 100644
-> --- a/drivers/media/usb/uvc/uvc_driver.c
-> +++ b/drivers/media/usb/uvc/uvc_driver.c
-> @@ -1976,7 +1976,6 @@ static void uvc_delete(struct kref *kref)
->  		struct uvc_streaming *streaming;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+> index d4651f2d437c..01d18e46aa1b 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
+> @@ -1366,7 +1366,7 @@ void amdgpu_bo_release_notify(struct ttm_buffer_object *bo)
+>  	struct amdgpu_device *adev = amdgpu_ttm_adev(bo->bdev);
+>  	struct dma_fence *fence = NULL;
+>  	struct amdgpu_bo *abo;
+> -	int r;
+> +	int reset_counter, r;
 >  
->  		streaming = list_entry(p, struct uvc_streaming, list);
-> -		usb_driver_release_interface(&uvc_driver, streaming->intf);
->  		uvc_stream_delete(streaming);
->  	}
->  
-> @@ -1992,9 +1991,9 @@ static void uvc_release(struct video_device *vdev)
->  }
->  
->  /*
-> - * Unregister the video devices.
-> + * Unregister the device and release the streaming interfaces.
->   */
-> -static void uvc_unregister_video(struct uvc_device *dev)
-> +static void uvc_unregister_device(struct uvc_device *dev)
->  {
->  	struct uvc_streaming *stream;
->  
-> @@ -2024,6 +2023,14 @@ static void uvc_unregister_video(struct uvc_device *dev)
->  	if (media_devnode_is_registered(dev->mdev.devnode))
->  		media_device_unregister(&dev->mdev);
->  #endif
-> +
-> +	/*
-> +	 * Release the streaming interfaces here, not in uvc_delete(): after a
-> +	 * USB reset, a new uvc_device may already have claimed the same
-> +	 * interfaces.
-> +	 */
-> +	list_for_each_entry(stream, &dev->streams, list)
-> +		usb_driver_release_interface(&uvc_driver, stream->intf);
->  }
->  
->  int uvc_register_video_device(struct uvc_device *dev,
-> @@ -2355,7 +2362,7 @@ static int uvc_probe(struct usb_interface *intf,
->  	return 0;
->  
->  error:
-> -	uvc_unregister_video(dev);
-> +	uvc_unregister_device(dev);
->  	kref_put(&dev->ref, uvc_delete);
->  	return ret;
->  }
-> @@ -2374,7 +2381,7 @@ static void uvc_disconnect(struct usb_interface *intf)
->  	    UVC_SC_VIDEOSTREAMING)
+>  	if (!amdgpu_bo_is_amdgpu_bo(bo))
 >  		return;
+> @@ -1398,13 +1398,14 @@ void amdgpu_bo_release_notify(struct ttm_buffer_object *bo)
+>  	if (r)
+>  		goto out;
 >  
-> -	uvc_unregister_video(dev);
-> +	uvc_unregister_device(dev);
->  	kref_put(&dev->ref, uvc_delete);
+> +	reset_counter = atomic_read(&adev->gpu_reset_counter);
+>  	r = amdgpu_ttm_clear_buffer(amdgpu_ttm_next_clear_entity(adev),
+>  				    abo, &bo->base._resv, &fence,
+>  				    false, AMDGPU_KERNEL_JOB_ID_CLEAR_ON_RELEASE);
+>  	if (WARN_ON(r))
+>  		goto out;
+>  
+> -	amdgpu_vram_mgr_set_cleared(bo->resource);
+> +	amdgpu_vram_mgr_set_cleared(bo->resource, reset_counter);
+>  	dma_resv_add_fence(&bo->base._resv, fence, DMA_RESV_USAGE_KERNEL);
+>  	dma_fence_put(fence);
+>  
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> index 346e7be57fd8..fa21e2db545a 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+> @@ -435,13 +435,15 @@ static int amdgpu_move_blit(struct ttm_buffer_object *bo,
+>  	/* clear the space being freed */
+>  	if (old_mem->mem_type == TTM_PL_VRAM &&
+>  	    (abo->flags & AMDGPU_GEM_CREATE_VRAM_WIPE_ON_RELEASE)) {
+> +		int reset_counter = atomic_read(&adev->gpu_reset_counter);
+>  		struct dma_fence *wipe_fence = NULL;
+> +
+>  		r = amdgpu_ttm_clear_buffer(entity, abo, NULL, &wipe_fence,
+>  					    false, AMDGPU_KERNEL_JOB_ID_MOVE_BLIT);
+>  		if (r) {
+>  			goto error;
+>  		} else if (wipe_fence) {
+> -			amdgpu_vram_mgr_set_cleared(bo->resource);
+> +			amdgpu_vram_mgr_set_cleared(bo->resource, reset_counter);
+>  			dma_fence_put(fence);
+>  			fence = wipe_fence;
+>  		}
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
+> index d947e048952d..0706224583ce 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
+> @@ -666,6 +666,9 @@ static void amdgpu_vram_mgr_del(struct ttm_resource_manager *man,
+>  		vis_usage += amdgpu_vram_mgr_vis_size(adev, block);
+>  
+>  	amdgpu_vram_mgr_check_reset(adev, mgr);
+> +	if ((vres->flags & GPU_BUDDY_CLEARED) &&
+> +	    vres->clear_reset_counter != mgr->gpu_reset_counter)
+> +		vres->flags &= ~GPU_BUDDY_CLEARED;
+>  
+>  	gpu_buddy_free_list(mm, &vres->blocks, vres->flags);
+>  	amdgpu_vram_mgr_do_reserve(man);
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
+> index da1efd0e26a1..abd7bc1811fc 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
+> @@ -59,6 +59,7 @@ struct amdgpu_vram_mgr_resource {
+>  	unsigned long flags;
+>  	struct list_head vres_node;
+>  	struct amdgpu_vres_task task;
+> +	int clear_reset_counter;
+>  };
+>  
+>  static inline u64 amdgpu_vram_mgr_block_start(struct gpu_buddy_block *block)
+> @@ -82,12 +83,14 @@ to_amdgpu_vram_mgr_resource(struct ttm_resource *res)
+>  	return container_of(res, struct amdgpu_vram_mgr_resource, base);
 >  }
 >  
-> 
-> ---
-> base-commit: d7e7bca7169873b46e857c025c10f3336c1258d8
-> change-id: 20261014-uvc-release-intfs-ff95e3766b15
-> 
-> Best regards,
-> --  
-> Johannes Schrimpf <johannes.schrimpf@blueye.no>
+> -static inline void amdgpu_vram_mgr_set_cleared(struct ttm_resource *res)
+> +static inline void amdgpu_vram_mgr_set_cleared(struct ttm_resource *res,
+> +					       int reset_counter)
+>  {
+>  	struct amdgpu_vram_mgr_resource *ares = to_amdgpu_vram_mgr_resource(res);
+>  
+>  	WARN_ON(ares->flags & GPU_BUDDY_CLEARED);
+>  	ares->flags |= GPU_BUDDY_CLEARED;
+> +	ares->clear_reset_counter = reset_counter;
+>  }
+>  
+>  int amdgpu_vram_mgr_query_address_block_info(struct amdgpu_vram_mgr *mgr,
 
