@@ -1,81 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041153;
-	b=hTp5aUYRT12qZGcuAPs12GU3SOqAbIN3bKI5NsUeOdPdSW8ZvhvuRIBTFK3faG6m9h9M
-	 Tkj+Xudbwq+zHNq2kxGClU/sCKTag0FHWDKsEbBPtTvpykE4qTpv/F4SDTl4y25umNHdy
-	 4NiqiX28ZpnpryjsTOyW1STqPdv/5oy47yDPBKAo5DBOgL9/CUk/9etSHecFa1XvCcpzP
-	 BMdtuDHu6mdgN5rGkGPNgg02MRdierIOtzwVqhHDGTYFhxFoL8MMBAdt3Xh0UEICxzCEE
-	 HpiSdXBdVA/mfw9mvsrSWdqwi8ohPDC4O0hDG8QVvn/abpgL+nc0ZDo2thfebBsVWcw==
+	t=1796041256;
+	b=k8UkL/bj5s3u7gKJqtRq8kiWZSPIRevyttAszFSdH3bCxxbA1EerhNscQbo+i8q3f8d9
+	 QQ9gUdKxXxbZ2VRYKae41Nw/KJ5/YWzKxCct1ROx2dr7dnSSPehesTjkKDiO4u/zy9XOc
+	 2YJyCFLqP9CnsjET0/mCsD7gSZpIXIYrLy+kTQEUxloAaO/nvEVZh94FidYc8Jv/aYfPQ
+	 8a5BNO8c9+JIMw0xJB896efBl9AMR9CzJOB70zcKNKlBbO3UiSV1VPCrcjWiL/vFHqiZY
+	 jgO1pi9n8IPCQHpVhFojlNCJ4yuQn1CDbZ5LQxhHzEaw1nz+0nQS+hgv67VtpHdi8iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041153;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=aun3qAWGfRMv1/g1sXVW+d6BATCPseY1cVLweWCMfyY=;
-	b=RT3s5ra5GPXrb+0WxEnxcsnpFSWFR8/SUlWFm5lZYBbL8U5v+E1u3iQW7CwO+5mRkF+z
-	 HSXxKPtjna5ULhazhR6qEavrdke/w2rLgUyi8PP92hCPdkpQBCHWxo+C/Hbfi+jnzRNVN
-	 Xtj7XjOS0ewp1NBOpdAaxiPte+Ewk7jxaKrMB6eJhxPMbJHBkmh5gV4YnLfD748B1sr69
-	 AN1N6LoaWoj2AFfxep6jrZbPf2G4VUB4/02Ug0uZCzVnOODVMyEStQpUxXM3k6OIM4aQn
-	 uUY+3RJUE+ZF2ij4Ym3D5GDexA7ezyLZ2ulT+OfNRvRwQn1OD+8WlsRkJR/qJjXy/cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041256;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sJalg/XjnrPqkp3Psa5wUXGDvNXfihEepYjiWDdJVLk=;
+	b=G+4V/6IFD86sSOU7w/AFv+LPExkm2lJWqJlLo33rCWcS/9SrNL118gsWBciMymxUlvHp
+	 /fBr4+5UK/ZLxBFGU71S8FOw8Foy97SVesDIFMAyxadTAs1m1Ho6VtXTgYCc0NVAaA9uW
+	 W/y8vu2OwtGQV9spFt66oUp1wZbmJjU7Q+gujq+Cqk84U6TTCinA9B8YvvSJIqdw9y9c8
+	 PlYTrD6lr1ZsHmHADPCUfHUPV+mRORc1FozGsYL7mOjyLmHmpW44igJaR7tdkLvpgsLAe
+	 Y5gWWT8SWaL/gHUlRsatDkqSGVi7wJp2q/tdjx3fuyn3IxExf+ATNU4FSPNkxbzqeUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="b7jBj/Zd";
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=QWXhFWcl;
+	arc=none smtp.remote-ip=115.124.28.121
+Received: from out28-121.mail.aliyun.com (out28-121.mail.aliyun.com [115.124.28.121])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE5DB606A31C;
-	Mon, 30 Nov 2026 12:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE5DB606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C9FD606A31C;
+	Mon, 30 Nov 2026 12:20:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C9FD606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b7jBj/Zd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796041153; x=1827577153;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=aun3qAWGfRMv1/g1sXVW+d6BATCPseY1cVLweWCMfyY=;
-  b=b7jBj/ZdfJ1dpgQclS7m4wUOrwpgrfbMf2jRnvimJ/72gq+ZtaHlCD7x
-   6q5P7VN7Qkyp4rHDLOmRkU70Cm2fA2wjBwhx5e4Hhl+4eKGMLBMVSDtjz
-   FopFqC6cxajQg69TAg5N/Ss3fdbuLtNEzg2c589pV5y5X843X3hLeR4eq
-   7V4FYYEUhYKS/dJe8L3peLdUOGRgG6+/Lij0+8dJ7oyHGDaqRpmwQDywg
-   ix4PJTr6SQ1k4nRFtwNBVpAE7Q3CGUS/wpn2IT15Y7cLUU77r4RluYAIA
-   nXjDEEJP14grZQj4awc8cfnX+SBXDbdNYf3C3uxDFSEOGsUyHFjHn1bYG
-   A==;
-X-CSE-ConnectionGUID: wh5azN3bSJ+4AybIl7rD8Q==
-X-CSE-MsgGUID: GJa9suyhSY27L7MiD+IuYQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4872535"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4872535"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 04:19:13 -0800
-X-CSE-ConnectionGUID: LmvjCgKPRLWJuc2dxXA3+g==
-X-CSE-MsgGUID: UdCVjd8qSKa0AKjPK5pENw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13296040"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa009.jf.intel.com with ESMTP; 30 Nov 2026 04:19:11 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id E5FA598; Mon, 30 Nov 2026 13:19:09 +0100 (CET)
-Date: Mon, 30 Nov 2026 13:19:09 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Badhri Jagan Sridharan <badhri@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Igor Paunovic <royalnet026@gmail.com>, linux-usb@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] usb: typec: tcpm: unregister stale partner sink
- capabilities
-Message-ID: <aw1pvZJnzDf48qIU@black.igk.intel.com>
-References: <20261125-topic-tcpm-core-fixes-v2-0-aede2a3471f4@linaro.org>
- <20261125-topic-tcpm-core-fixes-v2-2-aede2a3471f4@linaro.org>
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=QWXhFWcl
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796041243; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=sJalg/XjnrPqkp3Psa5wUXGDvNXfihEepYjiWDdJVLk=;
+	b=QWXhFWclxP3/Sk3lXAwxU5smjf4izKh8asGJtqW/UQuU1sPqtYFb7WVInaZsZXfK2bOgnHACMgMfkRHcCmoenjcN2ASoi/eXwQU9zZx5+easLXEC6bRW79q+vIU6BwUMgZah4Yd3XPgizTF8n91SGFn241IPBsW9UhmQ9lvLUfs=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.08013224|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00382008-0.000230627-0.995949;FP=10318982175037932762|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kDNmOy7_1796041241;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kDNmOy7_1796041241 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 30 Nov 2026 20:20:42 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Qunqin Zhao <zhaoqunqin@loongson.cn>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	linux-crypto@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Lin Qiaojie <linqj@xiaopeng.com>
+Subject: [PATCH] tpm: loongson: bound the response by the shared buffer size
+Date: Mon, 30 Nov 2026 20:20:41 +0800
+Message-ID: <20261130122041.59360-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,54 +65,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-topic-tcpm-core-fixes-v2-2-aede2a3471f4@linaro.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Nov 25, 2026 at 11:40:18AM +0100, Neil Armstrong wrote:
-> tcpm_register_sink_caps() registers a new "sink-capabilities" device
-> under the partner USB PD object every time a Sink_Capabilities message
-> is received, but the previously registered one is only removed on
-> detach.
-> 
-> sink_cap_done is cleared on Hard Reset, so the sink capabilities are
-> queried and registered again on the same partner: registering a second
-> device with the same name under the same parent fails, and the stale
-> capabilities stay exposed in sysfs.
-> 
-> Unregister the previous capabilities before registering the new ones.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 8203d26905ee ("usb: typec: tcpm: Register USB Power Delivery Capabilities")
-> Assisted-by: LLM
-> Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+tpm_loongson_recv() reads the response length from the SE engine's
+command_ret->data_len and copies that many bytes out of the engine's
+shared data buffer into the caller's buffer.  The length is checked
+against the caller-supplied count but not against
+tpm_engine->buffer_size, which is the size of the source window the
+copy reads from.  A faulty or compromised engine can report a length
+larger than its own window.
 
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+A reported data_len above buffer_size makes memcpy() read past the
+end of the TPM engine's DMA window into subsequent portions of the
+shared SE DMA region.  The over-read bytes are copied into the
+caller's response buffer, and the returned length makes the TPM
+core treat them as response payload.  Large values can also run off
+the end of the entire DMA region.
 
-> ---
->  drivers/usb/typec/tcpm/tcpm.c | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
-> diff --git a/drivers/usb/typec/tcpm/tcpm.c b/drivers/usb/typec/tcpm/tcpm.c
-> index 20e18bca649e..d0abe8100742 100644
-> --- a/drivers/usb/typec/tcpm/tcpm.c
-> +++ b/drivers/usb/typec/tcpm/tcpm.c
-> @@ -3559,6 +3559,11 @@ static int tcpm_register_sink_caps(struct tcpm_port *port)
->  	struct usb_power_delivery_capabilities_desc caps = { };
->  	struct usb_power_delivery_capabilities *cap;
->  
-> +	if (port->partner_sink_caps) {
-> +		usb_power_delivery_unregister_capabilities(port->partner_sink_caps);
-> +		port->partner_sink_caps = NULL;
-> +	}
-> +
->  	if (!port->partner_pd)
->  		port->partner_pd = usb_power_delivery_register(NULL, &desc);
->  	if (IS_ERR(port->partner_pd))
-> 
-> -- 
-> 2.34.1
-> 
+Bound data_len against tpm_engine->buffer_size on the receive path,
+matching the check the send path already applies against the same
+buffer.
 
+Fixes: 5c83b07df9c5 ("tpm: Add a driver for Loongson TPM device")
+Cc: stable@vger.kernel.org
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+
+Base: d998a300b881 (mainline).
+
+The receive path is unchanged from the code introduced by
+5c83b07df9c5.
+
+Boundary analysis: with the fix, data_len <= buffer_size and
+data_len <= count both hold before memcpy() runs, so the copy reads
+[0, data_len) inside the TPM engine's own DMA window and writes
+[0, data_len) inside the caller's buffer.
+
+Testing: the over-read source (tpm_engine->data_buffer) is
+dmam_alloc_coherent() memory rather than a KASAN-tracked slab, so a
+KASAN harness would only fire by mocking the buffer with kmalloc(),
+which would be weaker evidence than the real allocation path.  No
+QEMU device model of the Loongson Security Engine exists.  Verified
+by the static bound analysis above; the driver builds cleanly for
+ARCH=loongarch (CC=clang LLVM=1, loongson64 defconfig) with the fix
+applied.
+ drivers/char/tpm/tpm_loongson.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/char/tpm/tpm_loongson.c b/drivers/char/tpm/tpm_loongson.c
+index 9e50250763d1..c58cf04115d9 100644
+--- a/drivers/char/tpm/tpm_loongson.c
++++ b/drivers/char/tpm/tpm_loongson.c
+@@ -23,6 +23,9 @@ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+ 	if (cmd_ret->data_len > count)
+ 		return -EIO;
+ 
++	if (cmd_ret->data_len > tpm_engine->buffer_size)
++		return -EIO;
++
+ 	memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
+ 
+ 	return cmd_ret->data_len;
 -- 
-heikki
+2.50.1
+
