@@ -1,84 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047614;
-	b=ypHL69h0Mf+/hmdlFL74BCnR7+LXBInU9mPlbMfAOV+AEATsXOeBGx5XiWm3YUC2D6L3
-	 zIfZCPqSIY0XJ4NqqbKMSKEOQrJ5EWgpqncTJ0mjYCY/3Qeu5na9z+IIwn/3lCkrkIxYj
-	 YKvBVKYHlzIGTxMG/cwbKFKFGu77IjpMswP0eC8m4tI8VWpHXfge4TYcqCNweotS3DN0D
-	 7vjCffEFhNYNkmP2l93VjVyA/S0ttmuJDBDx+46Ha9lCXAzhYPCwURyEJQvFx09SI71Uv
-	 Ud+3+n0D6G8RplAoeCbQ6WADqTnoG+2aj+OsXQk2Ux6yz1bYizbuMb738poYjdOmAsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047614;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cmOc63Dq9K1oIAfRALpGS6jt4F9etOHLEHX9CPCgBVg=;
-	b=S5lKtuwdgxWVt5O8IQuHifaTNXYZMGg9KcBbcs/+5h91UdccYG51A2w0kYuVi9WtDDFn
-	 Dw7wOvxIThLg04VFxTNIBlFn3pEbETDcIuqn2qJk7Q54llzcprbwtl7ZKIKBzZeN0lvDr
-	 ToUbGlLhT5QalvHKuzok36ytLKneeUvLkOwKEx1mHotmntJyFcsGrv0Q5Ecy04fSy7GIw
-	 bNXOiuj+WsHmyabMy3cjpoRj2jc68vKPd2yB1gkF/v7IkDn6GJvJpNvHqe0Qyz7gsqkpr
-	 KuwqX+ybvemr200jXmc2zWrt3rP4UjLPRp3komoM9hJGRLroGF3EU5bUn3ZHt+p9KNg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SsQkoJIf;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796047682;
+	b=v7oFtu91PWUypMpjT6WSUTB85uwgIkYmGlwpFQUqQZjOYM4Iy2qfHvdJSMlxcdATVcfV
+	 O78i6WOxDdgAwINpvxsc2EakXe95zgjZZ4ekg64xhAgVxIYuyUI9MJnZaXMEciA8mI1LT
+	 T/iiOEFpgzhWr1Nk5zxVXErIqTEMV2cc047IycBSWxR9kO3o0ZYHn9YJNTgMJSYJoulCc
+	 IioNAT04g68dcdMYZv574bBys70RNTQAs/pe/m/bbZVT2Cnpk1zjeDVSRP8tNtNQGNJEt
+	 en9zQoqh+jLzzzXsVrC9X1AupWjTkVajL2VTqghSYF8fj2tplWjbhm1tqL6M+ov0C1A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047682;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LQxAO6dSbk5jbPVGhCMOFHXXW3BZa0ws87aNXXcQGRY=;
+	b=v63w/seEmXGRK5BtzoIN4KQdn56vDVf3/bX/u/HiSOXLcgp4RRx27O0DlvOlv0rWxy53
+	 WJzemhsFiQjnn3Vz9oyXILb9Ux3crCOXYvFrDRs0tUt7WHpxt92bQWrjij8tHZhbJNPS9
+	 XwEfRU91f9irwW4JnOXvQ5kX4BZduMpQ9fsrq5T/JF7l/DrQmbfqsLiNv8kBs5/J3q8+S
+	 DD3Ij2Tii04HNvVRQosuCWAUwE5KHJhgvOyXxWgzb+A1n3/25hL2+nUjWKGQzJrutQlIt
+	 qr4kYNLCW3PYMRp1rc+PYvW4MckSYiGsH9jmav6QwqL/591VWcUoAszaKYOVg3Vz+wA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJA7fopR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3704C606A325;
-	Mon, 30 Nov 2026 14:06:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3704C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDCFE606A325;
+	Mon, 30 Nov 2026 14:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SsQkoJIf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796047613; x=1827583613;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=cmOc63Dq9K1oIAfRALpGS6jt4F9etOHLEHX9CPCgBVg=;
-  b=SsQkoJIf3WRbcllXxX3ETKAgKLQ3j8NS35v76F2t3LKYGFog049iUF2n
-   NtFtMV8rf8JXLpbP2bamO27QATB4ZupFAdLdBkOj9XkmqiG+6t1zGVjJO
-   vMtHG3mUY9NEUaLzCQgZ3Lh1RH26Uz5E196kEhjMGdZZz98HOB0+T+b+7
-   NMVScmaw1D0FTfUvSNiorIaeDByA5Fb4hBNPJ5ICyx9maozStoC6PzToD
-   XsAaUDN0xamfMQDQDGspU8tN3PVmLCf9mYUTKZFLCRDkPZK366kjJixd8
-   VgUxyI6rrSM/bvyhC1jQqF+wv57Wr3wT4535cUGTku02C34dLOGHbSLXx
-   g==;
-X-CSE-ConnectionGUID: SS1e7WzOSkKINLX3OApyVw==
-X-CSE-MsgGUID: 052lMRJDQMqVYukFHHQFOQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4844081"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4844081"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:06:52 -0800
-X-CSE-ConnectionGUID: QeIdj8enT0Wj8xOfUsA3EQ==
-X-CSE-MsgGUID: K0j9CWncSQW4O3Pyg10M+g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13075400"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa005.fm.intel.com with ESMTP; 30 Nov 2026 06:06:50 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 6BCEC99; Mon, 30 Nov 2026 15:06:48 +0100 (CET)
-Date: Mon, 30 Nov 2026 15:06:48 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Guenter Roeck <linux@roeck-us.net>, Yueyao Zhu <yueyao@google.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/6] usb: typec: fusb302: Find the next message when
- the RX FIFO is out of step
-Message-ID: <aw2C-H1tZrns4Chb@black.igk.intel.com>
-References: <20261127-fusb302-getsourcecap-v2-0-6770eb1e7945@flipper.net>
- <20261127-fusb302-getsourcecap-v2-1-6770eb1e7945@flipper.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lJA7fopR
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796047682;
+	b=Ek66jh+8UjXakc9fVC0Fm5h4jLwuJUQTEAEWWeRmLwmRzxOnBUWCu7lGcJ1IJa2fgdxZ
+	 pBwOxlBuHutWr/0YtOTpuENNqSXAhjksAGB9QuLqjc5xplyJ2o9i2Tezl8UNeWGhMBZKh
+	 STJZeY1Mztp6vMxPExnHthjY0m/kZe4dONWZdUg0u8Z4HktRYGhBwXUoK80P6DATeU15b
+	 Rkus9Ka13YMYg1zGJdYLjBZrghWXCP/2Gk9kQ04PnTGoMNgaSc9ANDARLV3BMqdGvKs/q
+	 I33tspkDXLazG+5hRpATRkwgz+yikv/gXwxeygRiphqctHJ2PSLkNcpkrD9OpT3PbYQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796047682;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=LQxAO6dSbk5jbPVGhCMOFHXXW3BZa0ws87aNXXcQGRY=;
+	b=mMXKSQkWQse2zhO1c0NfqugDTgAXO/8UdjnGlPf4NxzUCCTeLwLJ/acRKuFaCf2ZhtDC
+	 RQQZhW2XAB4WT7Avp7tYfRxe43iVL1T/AFI0I5A+G++ql+nhEeScJa5zgfgSr1G4Wb5R8
+	 h4FNjF1l3Q3ITcyu38S0l+1R98mAFMYRqbz9Sllgvavv0UU4OV5QsiPIi+ytpyodf1MBO
+	 nHtM0ELwMg1V9x4sxJTftozEo7pCC0YXgu5S8jt+HnfUlc1gRtJ7Q9BRXIgC0OxxSSkX2
+	 RDHlSbIDSLfIU1tOXRAC9KG+IKnjdZbC7z3QNxiMBe8TVIAi/xaq3doUrzEgD887G4w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B97331F000C1;
+	Mon, 30 Nov 2026 14:07:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796047682;
+	bh=LQxAO6dSbk5jbPVGhCMOFHXXW3BZa0ws87aNXXcQGRY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=lJA7fopRIU81wXJDInyBGodblSyHGMqodEE4/E1nrhEKUj7HAYQ2s0TmWdnoQG/aJ
+	 CeGMnnaFss7NABGz8+bwOI0x4yb+1jCt8OG1O4YQIOV2M7qQPy4cm222EVLSMqEyS4
+	 IiNHEtUUb8DO43awPnVKerRZaIXC59IL8h1xXgASrPOudPZaOJvfusczt+pJfBPXC1
+	 1ZKO8rJu08aqNqV8vbIolUs8d7c1GDkYOmf/I24q8E4KClG1KF+WWCFm+HqWnpTbB7
+	 mfil8R9EX+Zdb+pr8i6OQwq5d8JpQ1cBFj7eaeJ0WucZP5iIOSvesGLYBqsPEHyg0n
+	 T5aYSTLtXNVsQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1AB694E8BC;
+	Mon, 30 Nov 2026 14:07:58 +0000 (UTC)
+From: =?utf-8?q?Yannick_Vo=C3=9Fen_via_B4_Relay?= <devnull+Y.Vossen.beckhoff.com@kernel.org>
+Date: Mon, 30 Nov 2026 15:07:48 +0100
+Subject: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when HOST_BUSY
+ is stuck
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -88,377 +83,164 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-fusb302-getsourcecap-v2-1-6770eb1e7945@flipper.net>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261130-piix4-fch-reset-v1-1-b19497ed5514@beckhoff.com>
+X-B4-Tracking: v=1; b=H4sIADODDWsC/yXMMQqDQBBG4avI1BnY3ahIrhJS6PgbJ4XKjgZBv
+ Lurll/x3kaGqDB6ZRtF/NV0HBL8IyPp6+EL1jaZggul90/Hk+qacyc9RxhmLhvJXYXCS6gpVVN
+ Ep+t1fH9u29L8IPO5oX0/ALqPSRRzAAAA
+X-Change-ID: 20261130-piix4-fch-reset-6bc408e51c2a
+To: Jean Delvare <jdelvare@suse.com>, Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, 
+ Mario Limonciello <superm1@kernel.org>, stable@vger.kernel.org, 
+ =?utf-8?q?Yannick_Vo=C3=9Fen?= <Y.Vossen@beckhoff.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796047677; l=5038;
+ i=Y.Vossen@beckhoff.com; s=20261130; h=from:subject:message-id;
+ bh=cgskQWKouhMx+4mGTx3HqW6AVgIKP52r3Ycb86JeewQ=;
+ b=smbT4+hY9p4J6iK5TeE40w0MI6AGP2Lo7hBF5BqWezR6LHKZBdF13XjHsg2DZgWoeNjfF24+N
+ f4O6Yn/QoK5AXBBwgatvhc74yLMwlUA1K1t/mf9u7WDJFtP/vc+ONZF
+X-Developer-Key: i=Y.Vossen@beckhoff.com; a=ed25519;
+ pk=qE5YaSoYGWOdoC4hSfo47yB8LFdvfHi58cFb99t/i6s=
+X-Endpoint-Received: by B4 Relay for Y.Vossen@beckhoff.com/20261130 with
+ auth_id=1693
+X-Original-From: =?utf-8?q?Yannick_Vo=C3=9Fen?= <Y.Vossen@beckhoff.com>
+Reply-To: Y.Vossen@beckhoff.com
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 27, 2026 at 02:40:46PM +0400, Alexey Charkov wrote:
-> The chip writes each byte into the RX FIFO as it comes off CC, so a
-> flush in the middle of a packet leaves the rest of that packet in the
-> FIFO with no token in front, and the driver reads that tail, padded with
-> zeros where the FIFO runs dry, as a message. TCPM acts on the junk
-> header. On a Flipper One attaching as a sink, the flush that turns PD RX
-> on raced the partner's first message in 2 of about 35 attaches: a
-> "message" with header 0 made TCPM see a data role mismatch and go to
-> ERROR_RECOVERY. With the FIFO flushed on purpose 27 times while the
-> partner sent a Ping every 20ms, 98 junk messages reached TCPM, and it
-> reset 17 times.
-> 
-> Flushing the FIFO again once the junk is spotted is no cure, as any
-> message behind the tail may have been acknowledged already, and the
-> partner never sends it again.
-> 
-> Keep the bytes read from the FIFO in a buffer instead, and scan for a full
-> valid message, including a CRC that checks out, to avoid interpreting junk
-> bytes as a start of a message.
-> 
-> In the same test, no junk reaches TCPM now, and only the Pings that the
-> forced flushes cut short go missing.
-> 
-> Fixes: c034a43e72dd ("staging: typec: Fairchild FUSB302 Type-c chip driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+From: Yannick Voßen <Y.Vossen@beckhoff.com>
 
-Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+On AMD KERNCZ FCH SMBus controllers, HOST_BUSY can remain set after a
+transaction collided with another bus master. Clearing the status
+register does not recover the controller, so all following
+transactions fail with -EBUSY until the next reboot.
 
-> ---
->  drivers/usb/typec/tcpm/Kconfig   |   1 +
->  drivers/usb/typec/tcpm/fusb302.c | 222 +++++++++++++++++++++++++++++++++------
->  2 files changed, 190 insertions(+), 33 deletions(-)
-> 
-> diff --git a/drivers/usb/typec/tcpm/Kconfig b/drivers/usb/typec/tcpm/Kconfig
-> index 00baa7503d45..e551cb63a775 100644
-> --- a/drivers/usb/typec/tcpm/Kconfig
-> +++ b/drivers/usb/typec/tcpm/Kconfig
-> @@ -59,6 +59,7 @@ config TYPEC_FUSB302
->  	depends on I2C
->  	depends on EXTCON || !EXTCON
->  	depends on DRM || DRM=n
-> +	select CRC32
->  	select DRM_AUX_HPD_BRIDGE if DRM_BRIDGE && OF
->  	help
->  	  The Fairchild FUSB302 Type-C chip driver that works with
-> diff --git a/drivers/usb/typec/tcpm/fusb302.c b/drivers/usb/typec/tcpm/fusb302.c
-> index 1cbe272ad686..d2d0e8ffc308 100644
-> --- a/drivers/usb/typec/tcpm/fusb302.c
-> +++ b/drivers/usb/typec/tcpm/fusb302.c
-> @@ -6,6 +6,7 @@
->   */
->  
->  #include <drm/bridge/aux-bridge.h>
-> +#include <linux/crc32.h>
->  #include <linux/debugfs.h>
->  #include <linux/delay.h>
->  #include <linux/errno.h>
-> @@ -27,6 +28,7 @@
->  #include <linux/string.h>
->  #include <linux/string_choices.h>
->  #include <linux/types.h>
-> +#include <linux/unaligned.h>
->  #include <linux/usb.h>
->  #include <linux/usb/typec.h>
->  #include <linux/usb/tcpm.h>
-> @@ -72,6 +74,11 @@ static const u8 rd_mda_value[] = {
->  #define LOG_BUFFER_ENTRIES	1024
->  #define LOG_BUFFER_ENTRY_SIZE	128
->  
-> +/* An SOP* token, the header, up to seven data objects and the CRC */
-> +#define FUSB302_RX_MSG_MAX	(1 + 2 + PD_MAX_PAYLOAD * 4 + 4)
-> +/* The size of the RX FIFO */
-> +#define FUSB302_RX_FIFO_LEN	80
-> +
->  struct fusb302_chip {
->  	struct device *dev;
->  	struct i2c_client *i2c_client;
-> @@ -110,6 +117,17 @@ struct fusb302_chip {
->  	bool vbus_on;
->  	bool charge_on;
->  	bool pd_rx_on;
-> +	/*
-> +	 * Bytes read from the RX FIFO but not handled yet: the start of a
-> +	 * message to read on, or bytes to find the next message in
-> +	 */
-> +	u8 rx_buf[FUSB302_RX_MSG_MAX];
-> +	u8 rx_len;
-> +	/*
-> +	 * The next message may not be at the start of the buffer.
-> +	 * Look for its start first before processing.
-> +	 */
-> +	bool rx_resync;
->  	bool vbus_present;
->  	enum typec_cc_polarity cc_polarity;
->  	enum typec_cc_status cc1;
-> @@ -831,6 +849,17 @@ static int fusb302_pd_rx_flush(struct fusb302_chip *chip)
->  				    FUSB_REG_CONTROL1_RX_FLUSH);
->  }
->  
-> +/*
-> + * Forget whatever was read from the RX FIFO but not handled yet. After a flush
-> + * or a reset, the FIFO may go on with the rest of a packet cut short, so look
-> + * for the next message then, rather than read on from the first byte.
-> + */
-> +static void fusb302_pd_rx_reset(struct fusb302_chip *chip, bool cut_short)
-> +{
-> +	chip->rx_len = 0;
-> +	chip->rx_resync = cut_short;
-> +}
-> +
->  static int fusb302_pd_set_auto_goodcrc(struct fusb302_chip *chip, bool on)
->  {
->  	if (on)
-> @@ -885,6 +914,7 @@ static int tcpm_set_pd_rx(struct tcpc_dev *dev, bool on)
->  		fusb302_log(chip, "cannot flush pd rx buffer, ret=%d", ret);
->  		goto done;
->  	}
-> +	fusb302_pd_rx_reset(chip, true);
->  	ret = fusb302_pd_tx_flush(chip);
->  	if (ret < 0) {
->  		fusb302_log(chip, "cannot flush pd tx buffer, ret=%d", ret);
-> @@ -1477,43 +1507,168 @@ static int fusb302_handle_togdone(struct fusb302_chip *chip)
->  
->  static int fusb302_pd_reset(struct fusb302_chip *chip)
->  {
-> +	/* What was read of a message before the reset is of no use after it */
-> +	fusb302_pd_rx_reset(chip, true);
-> +
->  	return fusb302_i2c_set_bits(chip, FUSB_REG_RESET,
->  				    FUSB_REG_RESET_PD_RESET);
->  }
->  
-> -static int fusb302_pd_read_message(struct fusb302_chip *chip,
-> -				   struct pd_message *msg)
-> +static void fusb302_pd_rx_drop(struct fusb302_chip *chip, int n)
->  {
-> -	int ret = 0;
-> -	u8 token;
-> -	u8 crc[4];
-> -	int len;
-> +	chip->rx_len -= n;
-> +	memmove(chip->rx_buf, chip->rx_buf + n, chip->rx_len);
-> +}
->  
-> -	/* first SOP token */
-> -	ret = fusb302_i2c_read(chip, FUSB_REG_FIFOS, &token);
-> -	if (ret < 0)
-> -		return ret;
-> -	ret = fusb302_i2c_block_read(chip, FUSB_REG_FIFOS, 2,
-> -				     (u8 *)&msg->header);
-> -	if (ret < 0)
-> -		return ret;
-> -	len = pd_header_cnt_le(msg->header) * 4;
-> -	/* add 4 to length to include the CRC */
-> -	if (len > PD_MAX_PAYLOAD * 4) {
-> -		fusb302_log(chip, "PD message too long %d", len);
-> -		return -EINVAL;
-> +static bool fusb302_pd_rx_is_token(u8 byte)
-> +{
-> +	byte &= FUSB302_RX_TKN_MASK;
-> +
-> +	return byte == FUSB302_RX_TKN_SOP || byte == FUSB302_RX_TKN_SOP1;
-> +}
-> +
-> +/* FIFO bytes taken by the message whose token is at rx_buf[off] */
-> +static int fusb302_pd_rx_msg_len(struct fusb302_chip *chip, int off)
-> +{
-> +	u16 header = get_unaligned_le16(chip->rx_buf + off + 1);
-> +
-> +	return 1 + 2 + pd_header_cnt(header) * 4 + 4;
-> +}
-> +
-> +/* The chip keeps the CRC it received after the header and data objects */
-> +static bool fusb302_pd_rx_crc_ok(struct fusb302_chip *chip, int off, int len)
-> +{
-> +	return ~crc32_le(~0U, chip->rx_buf + off + 1, len - 5) ==
-> +	       get_unaligned_le32(chip->rx_buf + off + len - 4);
-> +}
-> +
-> +/*
-> + * Return the offset of the first message past the start of rx_buf that it
-> + * holds in full, with its CRC checking out, or 0 if there is none
-> + */
-> +static int fusb302_pd_rx_find(struct fusb302_chip *chip)
-> +{
-> +	int off, len;
-> +
-> +	for (off = 1; off + 3 <= chip->rx_len; off++) {
-> +		if (!fusb302_pd_rx_is_token(chip->rx_buf[off]))
-> +			continue;
-> +		len = fusb302_pd_rx_msg_len(chip, off);
-> +		if (off + len <= chip->rx_len &&
-> +		    fusb302_pd_rx_crc_ok(chip, off, len))
-> +			return off;
->  	}
-> -	if (len > 0) {
-> -		ret = fusb302_i2c_block_read(chip, FUSB_REG_FIFOS, len,
-> -					     (u8 *)msg->payload);
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * Read up to n more bytes into rx_buf and return how many. When the FIFO is in
-> + * step, rx_buf starts with a message the chip has received in full, so read the
-> + * rest in one go. Otherwise read one byte at a time while the FIFO holds data,
-> + * as a dried out FIFO starts returning zeros instead of received data, and real
-> + * bytes will be returned to the next read instead once the device receives them
-> + */
-> +static int fusb302_pd_rx_read(struct fusb302_chip *chip, int n)
-> +{
-> +	u8 status1;
-> +	int ret;
-> +
-> +	if (chip->rx_resync) {
-> +		ret = fusb302_i2c_read(chip, FUSB_REG_STATUS1, &status1);
->  		if (ret < 0)
->  			return ret;
-> +		if (status1 & FUSB_REG_STATUS1_RX_EMPTY)
-> +			return 0;
-> +		n = 1;
->  	}
-> -	/* another 4 bytes to read CRC out */
-> -	ret = fusb302_i2c_block_read(chip, FUSB_REG_FIFOS, 4, crc);
-> -	if (ret < 0)
-> +	ret = fusb302_i2c_block_read(chip, FUSB_REG_FIFOS, n,
-> +				     chip->rx_buf + chip->rx_len);
-> +	if (ret < 0) {
-> +		/* Some of it may have left the FIFO all the same */
-> +		chip->rx_resync = true;
->  		return ret;
-> -	fusb302_log(chip, "PD message header: %x", msg->header);
-> +	}
-> +	chip->rx_len += n;
-> +
-> +	return n;
-> +}
-> +
-> +/*
-> + * Read in and handle the next message in the RX FIFO. Return 1 if there was
-> + * one, 0 if the FIFO ran out first, or a negative error code.
-> + */
-> +static int fusb302_pd_read_message(struct fusb302_chip *chip)
-> +{
-> +	struct pd_message msg = {};
-> +	int dropped = 0;
-> +	int len, off, ret;
-> +	u8 token;
-> +
-> +	for (;;) {
-> +		/*
-> +		 * Already discarded a full FIFO's worth of junk - leave
-> +		 * whatever remains to another pass
-> +		 */
-> +		if (dropped >= FUSB302_RX_FIFO_LEN) {
-> +			ret = 0;
-> +			goto out;
-> +		}
-> +		/*
-> +		 * The chip writes each byte into the FIFO as it comes off CC,
-> +		 * so a flush in the middle of a packet leaves the rest of it
-> +		 * there with no token in front. Following bytes may look like a
-> +		 * valid token without being one, so only trust them if the CRC
-> +		 * of the resulting message checks out, too. If not, look on
-> +		 * from the next byte: there may be a next message that the chip
-> +		 * has already acknowledged, and we must not miss it.
-> +		 */
-> +		while (chip->rx_len &&
-> +		       !fusb302_pd_rx_is_token(chip->rx_buf[0])) {
-> +			chip->rx_resync = true;
-> +			fusb302_pd_rx_drop(chip, 1);
-> +			dropped++;
-> +		}
-> +		if (chip->rx_len < 3)
-> +			len = 3;
-> +		else
-> +			len = fusb302_pd_rx_msg_len(chip, 0);
-> +		if (chip->rx_len < len) {
-> +			ret = fusb302_pd_rx_read(chip, len - chip->rx_len);
-> +			if (ret < 0)
-> +				goto out;
-> +			if (ret)
-> +				continue;
-> +			/*
-> +			 * The FIFO ran dry, which may be due to a bogus token
-> +			 * claiming more bytes than will ever come. See if the
-> +			 * following bytes contain a complete valid message.
-> +			 */
-> +			off = fusb302_pd_rx_find(chip);
-> +			if (!off)
-> +				goto out;
-> +			fusb302_pd_rx_drop(chip, off);
-> +			dropped += off;
-> +			continue;
-> +		}
-> +		if (fusb302_pd_rx_crc_ok(chip, 0, len))
-> +			break;
-> +		if (!chip->rx_resync)
-> +			fusb302_log(chip, "PD message failed CRC check, header: %x",
-> +				    get_unaligned_le16(chip->rx_buf + 1));
-> +		chip->rx_resync = true;
-> +		fusb302_pd_rx_drop(chip, 1);
-> +		dropped++;
-> +	}
-> +
-> +	chip->rx_resync = false;
-> +	token = chip->rx_buf[0];
-> +	memcpy(&msg, chip->rx_buf + 1, len - 5);
-> +	fusb302_pd_rx_drop(chip, len);
-> +	len -= 7;
-> +	ret = 1;
-> +
-> +	fusb302_log(chip, "PD message header: %x", msg.header);
->  	fusb302_log(chip, "PD message len: %d", len);
->  
->  	/*
-> @@ -1526,13 +1681,15 @@ static int fusb302_pd_read_message(struct fusb302_chip *chip,
->  	 * TX_SUCCESS and GCRCSENT events out of order on occasion, so we need
->  	 * to check the message type to ensure correct reporting to TCPM.
->  	 */
-> -	if ((!len) && (pd_header_type_le(msg->header) == PD_CTRL_GOOD_CRC))
-> +	if (!len && pd_header_type_le(msg.header) == PD_CTRL_GOOD_CRC)
->  		tcpm_pd_transmit_complete(chip->tcpm_port, TCPC_TX_SUCCESS);
->  	else if ((token & FUSB302_RX_TKN_MASK) == FUSB302_RX_TKN_SOP1)
-> -		tcpm_pd_receive(chip->tcpm_port, msg, TCPC_TX_SOP_PRIME);
-> +		tcpm_pd_receive(chip->tcpm_port, &msg, TCPC_TX_SOP_PRIME);
->  	else
-> -		tcpm_pd_receive(chip->tcpm_port, msg, TCPC_TX_SOP);
-> -
-> +		tcpm_pd_receive(chip->tcpm_port, &msg, TCPC_TX_SOP);
-> +out:
-> +	if (dropped)
-> +		fusb302_log(chip, "dropped %d bytes from the RX FIFO", dropped);
->  	return ret;
->  }
->  
-> @@ -1605,7 +1762,6 @@ static void fusb302_irq_work(struct work_struct *work)
->  	bool intr_togdone;
->  	bool intr_bc_lvl;
->  	bool intr_comp_chng;
-> -	struct pd_message pd_msg;
->  
->  	mutex_lock(&chip->lock);
->  	/* grab a snapshot of intr flags */
-> @@ -1693,7 +1849,7 @@ static void fusb302_irq_work(struct work_struct *work)
->  
->  	if (interrupta & FUSB_REG_INTERRUPTA_TX_SUCCESS) {
->  		fusb302_log(chip, "IRQ: PD tx success");
-> -		ret = fusb302_pd_read_message(chip, &pd_msg);
-> +		ret = fusb302_pd_read_message(chip);
->  		if (ret < 0) {
->  			fusb302_log(chip,
->  				    "cannot read in PD message, ret=%d", ret);
-> @@ -1713,7 +1869,7 @@ static void fusb302_irq_work(struct work_struct *work)
->  
->  	if (interruptb & FUSB_REG_INTERRUPTB_GCRCSENT) {
->  		fusb302_log(chip, "IRQ: PD sent good CRC");
-> -		ret = fusb302_pd_read_message(chip, &pd_msg);
-> +		ret = fusb302_pd_read_message(chip);
->  		if (ret < 0) {
->  			fusb302_log(chip,
->  				    "cannot read in PD message, ret=%d", ret);
-> 
-> -- 
-> 2.56.0
-> 
+The FCH host control register provides a controller reset in bit 7.
+Use it when a transaction failed and HOST_BUSY is still set, while the
+SMBus semaphore is held and the port is still selected. Restrict this
+to the KERNCZ main SMBus controller, since bit 7 is reserved on PIIX4
+and has a different meaning on the ASF controller. The reset is only
+issued in this error case and holds the semaphore for at most 10 ms.
 
--- 
-heikki
+Tested on a Beckhoff CX20x3 (AMD Ryzen Embedded V1202B, FCH SMBus
+[1022:790b] rev 0x61) with a second SMBus master on the same bus that
+sends a transaction every few milliseconds. Without this patch, the
+first collision (presumably arbitration loss) leaves HOST_BUSY set and
+the bus unusable until reboot. With this patch the controller is
+reset and subsequent transactions succeed.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Yannick Voßen <Y.Vossen@beckhoff.com>
+---
+On boards with an additional SMBus master on the same bus, the AMD FCH
+host controller can end up with HOST_BUSY stuck after a collision. The
+hang is sporadic: it may not show up for hours, or it may happen within
+minutes. Once it does, the bus stays unusable until reboot, so Cc
+stable for boards that already ship with such a setup.
+
+There is no Fixes: tag, as the driver never had a recovery path for
+this condition.
+
+It would be great if someone at AMD could confirm that bit 7 is a
+full controller reset on KERNCZ FCH and whether it affects any other
+SMBus/ASF state.
+---
+ drivers/i2c/busses/i2c-piix4.c | 47 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+
+diff --git a/drivers/i2c/busses/i2c-piix4.c b/drivers/i2c/busses/i2c-piix4.c
+index 7b6a4e201be4..f32f5ba8df22 100644
+--- a/drivers/i2c/busses/i2c-piix4.c
++++ b/drivers/i2c/busses/i2c-piix4.c
+@@ -34,6 +34,7 @@
+ #include <linux/dmi.h>
+ #include <linux/acpi.h>
+ #include <linux/io.h>
++#include <linux/iopoll.h>
+ #include <linux/platform_data/x86/amd-fch.h>
+ 
+ #include "i2c-piix4.h"
+@@ -153,6 +154,7 @@ struct i2c_piix4_adapdata {
+ 	/* SB800 */
+ 	bool sb800_main;
+ 	bool notify_imc;
++	bool fch_reset;
+ 	u8 port;		/* Port number, shifted */
+ 	struct sb800_mmio_cfg mmio_cfg;
+ };
+@@ -769,6 +771,43 @@ int piix4_sb800_port_sel(u8 port, struct sb800_mmio_cfg *mmio_cfg)
+ }
+ EXPORT_SYMBOL_NS_GPL(piix4_sb800_port_sel, "PIIX4_SMBUS");
+ 
++/*
++ * HOST_BUSY can get stuck on AMD FCH SMBus controllers, e.g. after a
++ * collision with another bus master. Clearing the status register does
++ * not recover from this, only a controller reset does.
++ */
++static void piix4_fch_reset(struct i2c_adapter *adap,
++			    unsigned short piix4_smba)
++{
++	int ret;
++	u8 sts;
++
++	dev_warn_ratelimited(&adap->dev,
++			     "SMBus host stuck busy, resetting controller\n");
++
++	/*
++	 * Bit 7 resets the controller. This is only valid on the AMD FCH main
++	 * SMBus controller: the bit is reserved on PIIX4 and means DataEn on
++	 * the AMD ASF controller.
++	 */
++	outb_p(0x80, SMBHSTCNT);
++
++	/*
++	 * The reset does not generate bus traffic and is expected to complete
++	 * within microseconds, no value is documented. 10 ms is a generous
++	 * upper bound that keeps the time the SMBus semaphore is held short.
++	 */
++	ret = read_poll_timeout(inb_p, sts, !(sts & 0x01),
++				100, 10 * USEC_PER_MSEC, false, SMBHSTSTS);
++	outb_p(0, SMBHSTCNT);
++	outb_p(inb_p(SMBHSTSTS), SMBHSTSTS);
++
++	if (ret)
++		dev_err_ratelimited(&adap->dev,
++				    "SMBus controller reset failed (%02x)\n",
++				    inb_p(SMBHSTSTS));
++}
++
+ /*
+  * Handles access to multiple SMBus ports on the SB800.
+  * The port is selected by bits 2:1 of the smb_en register (0x2c).
+@@ -850,6 +889,11 @@ static s32 piix4_access_sb800(struct i2c_adapter *adap, u16 addr,
+ 	retval = piix4_access(adap, addr, flags, read_write,
+ 			      command, size, data);
+ 
++	/* Recover while we still own the semaphore and the port is selected */
++	if (retval && adapdata->fch_reset &&
++	    (inb_p(SMBHSTSTS) & 0x01))
++		piix4_fch_reset(adap, piix4_smba);
++
+ 	piix4_sb800_port_sel(prev_port, &adapdata->mmio_cfg);
+ 
+ 	/* Release the semaphore */
+@@ -942,6 +986,9 @@ static int piix4_add_adapter(struct pci_dev *dev, unsigned short smba,
+ 	adapdata->sb800_main = sb800_main;
+ 	adapdata->port = port << piix4_port_shift_sb800;
+ 	adapdata->notify_imc = notify_imc;
++	adapdata->fch_reset = sb800_main &&
++			      dev->vendor == PCI_VENDOR_ID_AMD &&
++			      dev->device == PCI_DEVICE_ID_AMD_KERNCZ_SMBUS;
+ 
+ 	/* set up the sysfs linkage to our parent device */
+ 	adap->dev.parent = &dev->dev;
+
+---
+base-commit: 04e9bf1648f846976b543e91c1838a712433772a
+change-id: 20261130-piix4-fch-reset-6bc408e51c2a
+
+Best regards,
+--  
+Yannick Voßen <Y.Vossen@beckhoff.com>
+
+
