@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054138;
-	b=Zv+P7kSPJLvfw19dGijVRCmlBFQJrXlO5yZB4bqnDFT1eTy+GJukrhLGuvvyRjChIRj4
-	 U/cJJDYQk7yw5oLmVa0QHqjQKHuXCta5OKNB7Tu3HVoErqHprjlihwgcg1dLStUE0RrSl
-	 Z4F48yTj/qNM0ZnwAsM8skYqtiAy+Zgyvrl2CarPFkHJHVgR9r4k4mGdhzyh6JJVC0e4o
-	 ncu5mamtsiC4T0RpFP6VWYZeSU9mRugsXFzbs9LhPrjza+Xtx7HibgFnhkWLLeRrmgZ6z
-	 9/DyUsYPEjv1i7KZVkiqqdvCrV4sz46KbFQrOAnDPymGFxTjf/chxvLs9BxVdSdbNag==
+	t=1796054232;
+	b=QR7/RWSngj/ANhwehVfv9QgIKgdpfCG3NTPUYZogBFTv8NBdDnwxVYjEFRUiK0b94ANg
+	 6dnlEy5qbjJ7lI2CNeJSO0NGvy9uYtJpgKXauyMKFBVJbtUn/FxDLA0iDI6b47PUmKvN6
+	 vjjZ77KhKs15LkCbskeVlBVUadahN4ryIekx+QVEIahzdNpDx3hld76lrtwrBiZfi2FV4
+	 LCR++SwEX+BoziDB4HTUPbaijTBR0TGZwgJAW5C59Yf6euaDuoK4BYVX6eJxxnGSOwgTN
+	 ndHAaxGllI4OZjVNgRSwL9A4h8e3X8M8+FVsLAo86xhX8o5ivbtbLaL+kWuXK0siXYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054138;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=v94VAuox5D8/MbXGkpQXEslkeh8HDEGn8XE/wKDB5ec=;
-	b=BIj/Rt8q6Fi2w79zKL+GmeJ5BGLVXgkfbMwT+j7pU0+D7kwK910C53+wMxbnPBvALSgU
-	 gl58TT6WBmgljALXJpH7m9NWeoY2NKb2Nyd1sjcy1snXzPs20cNTiDjK4SeQl/fJEBDNC
-	 keb6a3GDbuek+nxEGnAIutywhZvtyAYwA5ZhzFrFLptKHS5O6OPhgsVPaBI2MNiTFzY7x
-	 +wQjnCpM3sS7fF6japQCWDYWXB0gkILpPjFp15tuWHzq1b7523l1tmDgMkDKuALdX+AO+
-	 X4HiApYHWe7siJ/Fl68xJpG0ms4+/8fdhrNGl1gmr8Tc589/tfZtLWzWie7X40LR0Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054232;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:
+	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-FB-Internal:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version;
+	bh=lun+dOU401l6PEH6Ada2/63dacdWV2wI0RLflBWrTiM=;
+	b=1qBuNBZz7n1xI5lr3x33bx39mM5E6RADecAWwMdgAKUqa7NQm4XA1ECGruJpOAsUzUH+
+	 uOWioV3MSyEuuULwV+bnyBeeAbGilD1W6Be4cQne8Blx9HjCRobVHmIjs+acqDGWpaRg5
+	 j8tw+GsevaIAxcimYMEgES7lqImwx7YFXLnluJHz6kM3BgKrYi3ZCe3ne1Yo9rQ9cKwjO
+	 7hCof0G6ONTQSD7ykhE4SKsBtiMHQ7orhBNvdPdSetHPxcDQ5ImDLI0lg+1Q9kLAQVkbg
+	 aVAFiuOmsZqqI+Cpf7DLelKuUu1jHTotTx46v5QQJvnAIfj42JxnvzUpaJqLC02rG4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9HzELRe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=fail header.from=kernel.org;
+	spf=pass smtp.mailfrom=meta.com;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 93DDD606A327;
-	Mon, 30 Nov 2026 15:55:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J9HzELRe
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 742091F000C1;
-	Mon, 30 Nov 2026 15:55:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054138;
-	bh=v94VAuox5D8/MbXGkpQXEslkeh8HDEGn8XE/wKDB5ec=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=J9HzELRe7f8kfby8iPqYzoXcfbiUGi8owzc4UeqMs2eM/8bmuTwCyzAam56RutMGh
-	 3Shhc5EhftCIDf0woF6kP6DjX0MMHwjUN9JQLZ4zhNfEzx0M9DOK8lo6MwnOe+mUqm
-	 L2/xEtbYSwDGDE9vEDjEL/mVYuyF8w5vOuezRZ3ZHuLAKgwKtZQ9RNbxVy8r98ip/J
-	 rIdYhc5bRUb2WfJ9Q/q/70IQ7dt+2IjWhwKDIolikZDXvHCIDKEvTsGjY5LpsXtGf6
-	 qntIgUq8cuSCAYOBhpYxsisvmqVkaRPv/hxhxjzKqZs/2ynLtksim543IYlZXJ64Gp
-	 YYlWqqGnKXMzg==
-Date: Mon, 30 Nov 2026 16:55:35 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: keguang.zhang@gmail.com
-Cc: Binbin Zhou <zhoubinbin@loongson.cn>, linux-pwm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4 1/3] pwm: loongson: Fix low pulse buffer register
- handling
-Message-ID: <aw2YT9sewe4HBDhR@monoceros>
-References: <20260920-pwm-loongson-fix-v4-0-41b36b3c6497@gmail.com>
- <20260920-pwm-loongson-fix-v4-1-41b36b3c6497@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A53606A320
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 15:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98A53606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUFjUcp2528988
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 07:57:12 -0800
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j7wh498ey-9
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 07:57:11 -0800 (PST)
+Received: from twshared83988.15.frc2.facebook.com (2620:10d:c0a8:1b::30) by
+ mail.thefacebook.com (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.56; Mon, 30 Nov 2026 15:57:06 +0000
+Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
+	by devbig197.nha3.facebook.com (Postfix) with ESMTP id B5B8E2FCE29D0;
+	Mon, 30 Nov 2026 07:56:52 -0800 (PST)
+From: Keith Busch <kbusch@kernel.org>
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+        Chaitanya Kulkarni <kch@nvidia.com>, Weiming Shi <bestswngs@gmail.com>
+CC: <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+        Xiang
+ Mei <xmei5@asu.edu>, <co+018500376d4b835e@bugs.sh>,
+        <stable@vger.kernel.org>
+In-Reply-To: <20261125160418.1518007-3-bestswngs@gmail.com>
+References: <20261125160418.1518007-3-bestswngs@gmail.com>
+Subject: Re: [PATCH] nvmet-tcp: reserve connect header digest and align
+ PDUs
+Message-ID: <179605421274.2842583.3103974109744726177.b4-ty@kernel.org>
+Date: Mon, 30 Nov 2026 07:56:52 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,116 +69,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ueyivfbkv22bk7vb"
-Content-Disposition: inline
-In-Reply-To: <20260920-pwm-loongson-fix-v4-1-41b36b3c6497@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.13.0
+X-FB-Internal: Safe
+X-Authority-Analysis: v=2.4 cv=L9iI0OT8 c=1 sm=1 tr=0 ts=6b0d9cd7 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22
+ a=VwQbUJbxAAAA:8 a=tMflFmxbIHpO58c918IA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: LzL4wswyXgHLqRpjJ-laxSkiQGVfQ9IM
+X-Proofpoint-ORIG-GUID: LzL4wswyXgHLqRpjJ-laxSkiQGVfQ9IM
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2MyBTYWx0ZWRfXx4gf1N0Y1DrA
+ J726yhhp6Q4IsMoD7x1J4fcFfs1+yedvP8+P/Usx9kcYqD+ukWYGCbfVq+b2fCX8uNTN5yP7r8W
+ heSpiflTxQzsvtQdXphQF77fwe+2v3SaCLE7kTDlJvYdAAEzafZclLNJmZWVZVkSVAH/NL8Wx9F
+ ivf+j9hW5R+y3IY1tIVmgIrrpUtdA4jWXpNi8UMl8oTx+/C/IA6DDg1hvIoJc0UcFBqnHIfpB8D
+ 2LBFeV7uSjrQKMkhjEyUnrM7EA5/t4Fw/EWwCSvngqNapWMlZE4IKvaH8FiULwH17XxqouIqKSh
+ qjiSUm2SHleGaYzQ+yftWUtU7MwhfyZGvxsbdfhKOJfGHcaFsKkODnRaHFcqdZKEckG7BHzfO4f
+ 7hQiaE1EKIzxFiyX92rCVyCO7zB7A3XH5QwrlY5Yiv4WDvD/VMStVUnqX5xAO0kva/yJ/Hnj+qC
+ PgsZiUbAH44M4jpJ6Vw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2MyBTYWx0ZWRfXxTR2evcZFyCT
+ Ksl+9vmQjMRe3BaHT9Kl+lmfLu6CALs2jdSa9Yoa5MTWX+Lk4Bq9Cxw/Q3ZQY4y6JZXohymXypT
+ uhpCf8csQkwGVxS/nz1UyoX1ZVT7hos=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
 
+On Wed, 25 Nov 2026 08:04:20 -0800, Weiming Shi wrote:
+> With CONFIG_NVME_TARGET and CONFIG_NVME_TARGET_TCP enabled and a listening
+> TCP target port configured by an administrator via configfs,
+> nvmet_tcp_alloc_queue() calls nvmet_tcp_alloc_cmd(queue, &queue->connect)
+> on accept before any socket read. At that point queue->hdr_digest is
+> false and nvmet_tcp_hdgst_len() returns 0, so the response, data, and
+> R2T PDU buffers on queue->connect are allocated at 24 bytes each.
+> 
+> [...]
 
---ueyivfbkv22bk7vb
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 1/3] pwm: loongson: Fix low pulse buffer register
- handling
-MIME-Version: 1.0
+Thanks, applied to nvme-7.4.
 
-Hello,
+[1/1] nvmet-tcp: reserve connect header digest and align PDUs
+      commit: 04dcdfc5a636ae63f5674dc03703c2bf7b8b027d
+--
+Keith Busch <kbusch@kernel.org>
 
-On Sun, Sep 20, 2026 at 08:02:06PM +0800, Keguang Zhang via B4 Relay wrote:
-> From: Keguang Zhang <keguang.zhang@gmail.com>
->=20
-> The Loongson PWM register at offset 0x4 is documented as the Low
-> Pulse Buffer Register, which stores the low pulse width rather than
-> the duty cycle.
->=20
-> However, this register was incorrectly defined and treated as a
-> duty-cycle register. As a result, the duty cycle and low pulse cycle
-> are swapped in the generated PWM waveform.
->=20
-> Program the low pulse (period - duty) into the register and
-> adjust pwm_loongson_get_state() accordingly when reconstructing the
-> duty cycle.
->=20
-> Fixes: 2b62c89448dd ("pwm: Add Loongson PWM controller support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Keguang Zhang <keguang.zhang@gmail.com>
-> ---
->  drivers/pwm/pwm-loongson.c | 29 +++++++++++++++++------------
->  1 file changed, 17 insertions(+), 12 deletions(-)
->=20
-> diff --git a/drivers/pwm/pwm-loongson.c b/drivers/pwm/pwm-loongson.c
-> index 98c809bde2b3..7af5d4ce1060 100644
-> --- a/drivers/pwm/pwm-loongson.c
-> +++ b/drivers/pwm/pwm-loongson.c
-> @@ -33,7 +33,7 @@
->  #include <linux/units.h>
-> =20
->  /* Loongson PWM registers */
-> -#define LOONGSON_PWM_REG_DUTY		0x4 /* Low Pulse Buffer Register */
-> +#define LOONGSON_PWM_REG_LOW		0x4 /* Low Pulse Buffer Register */
->  #define LOONGSON_PWM_REG_PERIOD		0x8 /* Pulse Period Buffer Register */
->  #define LOONGSON_PWM_REG_CTRL		0xc /* Control Register */
-> =20
-> @@ -120,20 +120,20 @@ static int pwm_loongson_enable(struct pwm_chip *chi=
-p, struct pwm_device *pwm)
->  static int pwm_loongson_config(struct pwm_chip *chip, struct pwm_device =
-*pwm,
->  			       u64 duty_ns, u64 period_ns)
->  {
-> -	u64 duty, period;
-> +	u64 low, duty, period;
->  	struct pwm_loongson_ddata *ddata =3D to_pwm_loongson_ddata(chip);
-> =20
-> -	/* duty =3D duty_ns * ddata->clk_rate / NSEC_PER_SEC */
-> -	duty =3D mul_u64_u64_div_u64(duty_ns, ddata->clk_rate, NSEC_PER_SEC);
-> -	if (duty > U32_MAX)
-> -		duty =3D U32_MAX;
-> -
->  	/* period =3D period_ns * ddata->clk_rate / NSEC_PER_SEC */
->  	period =3D mul_u64_u64_div_u64(period_ns, ddata->clk_rate, NSEC_PER_SEC=
-);
->  	if (period > U32_MAX)
->  		period =3D U32_MAX;
-> =20
-> -	pwm_loongson_writel(ddata, duty, LOONGSON_PWM_REG_DUTY);
-> +	/* duty =3D duty_ns * ddata->clk_rate / NSEC_PER_SEC */
-> +	duty =3D mul_u64_u64_div_u64_roundup(duty_ns, ddata->clk_rate, NSEC_PER=
-_SEC);
-> +	duty =3D min(duty, period);
-> +	low =3D period - duty;
-
-That semantic of the register at offset 4 made me wonder if the hardware
-emits an inverted signal by default. Looking at the reference manual
-linked at the top of the header describes the INVERT bit of the control
-register as:
-
-	1: .. period starts at high level
-	0: .. period starts at low level
-
-So for a pwm_state with polarity =3D=3D PWM_POLARITY_NORMAL the bit must
-be set. That's wrong in pwm_loongson_set_polarity() and probably
-deserves to be fixed in the same commit. Also the reference manual isn't
-very explicit, but if the low_buffer register (named
-LOONGSON_PWM_REG_LOW here now) describes the low pulse length for both
-settings of the INVERT bit, the fix must look different.
-
-Best regards
-Uwe
-
---ueyivfbkv22bk7vb
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNnHUACgkQj4D7WH0S
-/k7I2Af+POLzPDRGN1wtV4f4ZgCw5Jrs1KM3eHbLUJ+IiNkN000XMJxYNnn2AneD
-dMvS+C12vE1J3Oq0dYXLyFYIz9btxBY5Ook/Vtxc79m18QxHD7OLEXEJCyW4GEDY
-pQQHb+atoqae/AxB43kcCkr+RykT0i0RsFIWMbEHIRtZcVg9rUFOL0E0beavlHlt
-gPw3kQjw1t1YhBYN8zYcyKeXPOb1AhjryZ3sWJEYfuXm1st3PxaOGy7vL+AOZIRW
-ti37TaNh5NBiLKLNcYcN2+I6iPEBqvC6VSJhP8QsSp5OxH6lWGmbEKssCWlJcXFU
-6IXHNxdOlOXc9wuo3LYD/xCeWMke1w==
-=3eEd
------END PGP SIGNATURE-----
-
---ueyivfbkv22bk7vb--
