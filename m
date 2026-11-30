@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074681;
-	b=sEGxAyRn6ZyVfTsbxgJeT7ZoCVuOjPU+umBstXz/Gki5pwMhIv05pgnH/mQ7/S6z/92W
-	 p7LzymwMuj0dASkgCUEBc/1di0J22bHIpFYtDIQd52A6CuEakO76nGFl5WlfeOYlJuBxJ
-	 rN1jEuzvK7F30gHQ7zPmsoxRb0667OjkC1AvwK/FHDhFQJzfCGZrJWOw9b3laU7MO2bdG
-	 C9w7kZV7U4d/UKkV7fdDOmHIp2AoySyK43vDyi9NZWntnhU0jipWMm2gVG8C1MDHKyTYa
-	 0oMlWdimp7uXxaXmiEHu6JNWX0eC96C9z9BIYNeQ3TIPRYfmLKni9gCfJwtcBgYmmlw==
+	t=1796074684;
+	b=vryPkYHH5rLT1c+vDC8wzH11VMwZ9ZCjj3eJ6N6r0umA2DVeeUY+Ro4HE7ul5TPxRwzl
+	 ZFI2VHP988kM7z9cKXe1D9Ti6HLVtPlhgRvs4eCouJbGrwRsiYwXIcuynf7PwTAoGkq0E
+	 jqHxv2Hsh6dp76m0gakhsunsQs2Wk2Mk7tgvJd4zFckOBvza4HTkKTDF4ZR6lWNJmgWTe
+	 J/X7jri09nXRrN49rFV8YV6NXQziswPZZ6DQMH8gh967iZjzj+7N6rz4TxAfVmaDCcP3q
+	 Ud7ViyZAHZHP2tiwIsWNsfXu24Vp/beNpbp3n+uEKV7DCgGpMrSb741sB45SvfK/FJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074684;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=7Rn7vka02jNZQnd+S7hgxazXKMuQDeL6X4IqZBDye1s=;
-	b=KSUqcgI7vdtAZ+PX0KqQyVCDSnrXnZIGqJUllcJTsB+IN43Xup/+FD558nZyu19m/uEP
-	 uqt2znULCcvpGXBULh66rvpXZMVJ5NJVzucXjDAZrs1EmqJJ8AW+NPWofTDKxrxSL4Vl0
-	 vTSljIyK5rK1HKvAtUc2dENwW9Gado6XjuIkc6AI02NiqGaUwiljEJ0sUKjrpBdpZ2lCY
-	 MpxmbAYyJqmUNgy9Xik+At23rqG1pyoTJOSOtqyytwN/ZlaZ2obXyfTWjjJf+QJvt0T4W
-	 K0gy68e8Un5uWcY1csGvQFV7Wdi0Bx9ym9JQZd+uZGrfebi9k3G/RoRLTMKCzV1jekA==
+	bh=KucF5ZJesoexbrITKCJ8H1GPhn03LwESX7ufK1gNbug=;
+	b=T+SGO0KNEuvYcKwsjkoypYYQ2D4AAonGS7kbWdBsTgMhOFjHrNHZ/Z6LPeMwTxciirz6
+	 ujbtMwJPySihOZwWMMA/pwOAt6hVyR4dzu0Scm76Dk44NDn1jrIAWvyQMNlrP/VvPwRSm
+	 8ujCFH8aFbFo0iyX8CpeoxggmShRqlEPahVjHbmfhD0QohxP8ifJVaIKU1xh+6zl/blrR
+	 d+4UYuP8UG7nucKhgDL/n/VNwv4LGxj2NzhilfGyfCVS+Nu01XIgOBoDevVuswhn/xEZw
+	 j5TR2NC1vpJsd04lpwcloArs67gSHCgPykJJJPppmBnSsE9NDYQIWXyi41ZI9Dfencg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=MRPXAima;
-	arc=none smtp.remote-ip=195.10.208.40
-Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=pE03yqnK;
+	arc=none smtp.remote-ip=195.10.208.50
+Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7990606A688;
-	Mon, 30 Nov 2026 21:38:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7990606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B2960A2609;
+	Mon, 30 Nov 2026 21:38:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B2960A2609
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=MRPXAima
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=pE03yqnK
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jdcnf1zqXzFqs2;
-	Mon, 30 Nov 2026 22:37:58 +0100 (CET)
+	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jdcnh1PmFz9t2s;
+	Mon, 30 Nov 2026 22:38:00 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796074678;
+	s=MBO0001; t=1796074680;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=7Rn7vka02jNZQnd+S7hgxazXKMuQDeL6X4IqZBDye1s=;
-	b=MRPXAimaWdovUuRKCpxdCSCx7eHQbQFi3BkoaY2XKaI0nZbjtEGzLaDm6iOoJA9uei+lO6
-	f8YA28gbNq44A5U9eGgDhitny0g6TCWQg+REE0Moia7z6ZCAiUN+6K5wc24QNtlvNbikdW
-	j0DbT6dxz65ubwqRdt2XORmhb+f2vi4jyzppwhHi6I3nENAzLwPsF/0UgopTjNAUFUEFII
-	zlkGMxftvqUTAzahRK5nLWVhpZE3s1JyhuC6ojUp1OZbfBxProAhqcXQUtF13++UzM34T1
-	U6GByxmeZU1SdGPcyic75dXb31BegENPr2pXtTLv/U2kDhDF8HXnu9e+/Y53yg==
+	bh=KucF5ZJesoexbrITKCJ8H1GPhn03LwESX7ufK1gNbug=;
+	b=pE03yqnKabkv1UkhGgqWRs0TwhxIhOn1qDTvgN8LCWI8m7mrXfuLkFCe4ySzf8lnHNnY5y
+	Kc33bhviZixiiiAw5jwYpnZVvkkgGYpqMIzsWhGywArLZK1wU2MK/CGFHBor6FVIKsICSM
+	joNbCckb3bE3aSs0H/vywoqrjV4H4QGYMbkVDXkEMDJaG087W8KPYcD5feq3It7+oilgpW
+	6HiK43YZdMEYLGVLgIv8CPoUU3jQs6ThUBQu0qSSvcjEEoE1BGA/0zdBw1eRKmgUr8ImaJ
+	7S20PunS1S7OFR9n7pDo1QH9tLctga2LZyzSbyUkqMOBZ36Ss4MtLvUSIi1edw==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -82,9 +82,9 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net v6 6/7] igb: resume the device before changing XDP or XSK settings
-Date: Mon, 30 Nov 2026 22:37:36 +0100
-Message-ID: <20261130213740.3323814-7-antonio@mandelbit.com>
+Subject: [PATCH net v6 7/7] igb: only allow runtime PM if the device can wake up
+Date: Mon, 30 Nov 2026 22:37:37 +0100
+Message-ID: <20261130213740.3323814-8-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130213740.3323814-1-antonio@mandelbit.com>
 References: <20261130213740.3323814-1-antonio@mandelbit.com>
@@ -98,125 +98,78 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jdcnf1zqXzFqs2
+X-Rspamd-Queue-Id: 4jdcnh1PmFz9t2s
 
-igb_xdp() can run while the device is runtime suspended or resuming,
-and __igb_resume() rebuilds the queue counts and the rings without
-RTNL. igb_xdp_setup() and igb_xsk_pool_setup() can then see a queue
-count whose rings don't exist yet (NULL dereference), or a NAPI that
-isn't enabled yet (napi_disable() never returns). Changing the XDP
-program of a runtime suspended device also opened it twice.
+igb lets the device be runtime suspended even if it can't signal a
+wake-up from D3. Such a device doesn't notice the link coming back, so
+the port stays down until it is resumed from user space.
 
-Resume the device for the duration of igb_xdp(), as ethtool does. If
-resuming fails, the rings don't exist, or have no resources and their
-NAPIs were never enabled: don't touch them when disabling an XSK pool,
-refuse to enable one or to add an XDP program, and only update the
-software state when removing or replacing one, as failing that would
-leak the program.
+Only schedule a runtime suspend if pci_dev_run_wake() is true. Devices
+that can't wake up no longer runtime suspend, even with power/control
+set to auto. Checking it when scheduling the suspend, rather than at
+probe and remove as e1000e and r8169 do, keeps the runtime PM usage
+count balanced if the result changes while the driver is bound.
 
-Tested with the 82576 emulated by QEMU by closing a zero-copy AF_XDP
-socket and attaching an XDP program while the device is runtime
-suspended; the latter no longer warns in __netif_napi_del_locked()
-because of the double open. The races themselves weren't reproduced.
+Tested with the 82576 emulated by QEMU.
 
-Fixes: 9cbc948b5a20 ("igb: add XDP support")
-Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
+Fixes: 749ab2cd1270 ("igb: add basic runtime PM support")
 Cc: stable@vger.kernel.org
+Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
 Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 ---
-v6: handle a failed resume: skip rings without resources, refuse to
-enable a pool or add an XDP program, and only update the software state
-when removing or replacing one (Sashiko); dropped Janis's Reviewed-by
-v5: new patch (Sashiko)
+v6: no changes
+v5: check pci_dev_run_wake() when scheduling the suspend rather than
+at probe and remove, which keeps the usage count balanced (Sashiko)
+v4: no changes
+v3: no changes
+v2: no code changes; mention the tested hardware
 
- drivers/net/ethernet/intel/igb/igb_main.c | 31 ++++++++++++++++++++---
- drivers/net/ethernet/intel/igb/igb_xsk.c  |  8 ++++--
- 2 files changed, 33 insertions(+), 6 deletions(-)
+Note: igc has the same issue: igc_probe() also allows runtime PM
+regardless of pci_dev_run_wake().
+
+ drivers/net/ethernet/intel/igb/igb_main.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index 55352df..e5a2870 100644
+index e5a2870..d8f8df8 100644
 --- a/drivers/net/ethernet/intel/igb/igb_main.c
 +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -2909,6 +2909,16 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
- 		}
- 	}
- 
-+	/* After a failed resume the device is detached and its rings have no
-+	 * resources: only update the software state, and don't add a program
-+	 */
-+	if (running && !netif_device_present(dev) &&
-+	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc)) {
-+		if (prog && !adapter->xdp_prog)
-+			return -ENODEV;
-+		running = false;
-+	}
-+
- 	old_prog = xchg(&adapter->xdp_prog, prog);
- 	need_reset = (!!prog != !!old_prog);
- 
-@@ -2943,16 +2953,29 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
- static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
- {
- 	struct igb_adapter *adapter = netdev_priv(dev);
-+	int err;
-+
-+	/* The rings only exist while the device is resumed, and resuming
-+	 * rebuilds them without RTNL. If resuming fails, igb_xdp_setup() and
-+	 * igb_xsk_pool_setup() find the device down.
-+	 */
-+	pm_runtime_get_sync(&adapter->pdev->dev);
- 
- 	switch (xdp->command) {
- 	case XDP_SETUP_PROG:
--		return igb_xdp_setup(dev, xdp);
-+		err = igb_xdp_setup(dev, xdp);
-+		break;
- 	case XDP_SETUP_XSK_POOL:
--		return igb_xsk_pool_setup(adapter, xdp->xsk.pool,
--					  xdp->xsk.queue_id);
-+		err = igb_xsk_pool_setup(adapter, xdp->xsk.pool,
-+					 xdp->xsk.queue_id);
-+		break;
- 	default:
--		return -EINVAL;
-+		err = -EINVAL;
- 	}
-+
-+	pm_runtime_put(&adapter->pdev->dev);
-+
-+	return err;
+@@ -5643,6 +5643,15 @@ static void igb_watchdog(struct timer_list *t)
+ 	schedule_work(&adapter->watchdog_task);
  }
  
- int igb_xdp_xmit_back(struct igb_adapter *adapter, struct xdp_buff *xdp)
-diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-index b6234e3..e70f818 100644
---- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-+++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-@@ -120,6 +120,10 @@ static int igb_xsk_pool_enable(struct igb_adapter *adapter,
- 	    qid >= netdev->real_num_tx_queues)
- 		return -EINVAL;
- 
-+	/* After a failed resume the rings have no resources */
-+	if (netif_running(netdev) && !adapter->rx_ring[qid]->desc)
-+		return -ENODEV;
++/* A device that can't wake up wouldn't notice the link coming back while
++ * runtime suspended
++ */
++static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
++{
++	if (pci_dev_run_wake(adapter->pdev))
++		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
++}
 +
- 	err = xsk_pool_dma_map(pool, &adapter->pdev->dev, IGB_RX_DMA_ATTR);
- 	if (err)
- 		return err;
-@@ -160,11 +164,11 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
- 	rx_ring = adapter->rx_ring[qid];
- 	/* The stack can know more queues than the device has, e.g. while
- 	 * runtime suspended, which frees the rings: skip the rings it
--	 * doesn't have.
-+	 * doesn't have, or that have no resources after a failed resume.
- 	 */
- 	if_running = netif_running(adapter->netdev) &&
- 		     igb_xdp_is_enabled(adapter) &&
--		     qid < adapter->num_rx_queues;
-+		     qid < adapter->num_rx_queues && rx_ring->desc;
- 	if (if_running)
- 		igb_txrx_ring_disable(adapter, qid);
+ static void igb_watchdog_task(struct work_struct *work)
+ {
+ 	struct igb_adapter *adapter = container_of(work,
+@@ -5795,8 +5804,7 @@ no_wait:
+ 					return;
+ 				}
+ 			}
+-			pm_schedule_suspend(netdev->dev.parent,
+-					    MSEC_PER_SEC * 5);
++			igb_schedule_runtime_suspend(adapter);
  
+ 		/* also check for alternate media here */
+ 		} else if (!netif_carrier_ok(netdev) &&
+@@ -9765,7 +9773,7 @@ static int igb_runtime_idle(struct device *dev)
+ 	struct igb_adapter *adapter = netdev_priv(netdev);
+ 
+ 	if (!igb_has_link(adapter))
+-		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
++		igb_schedule_runtime_suspend(adapter);
+ 
+ 	return -EBUSY;
+ }
 -- 
 2.56.1
 
