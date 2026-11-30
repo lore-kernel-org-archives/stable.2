@@ -1,49 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060327;
-	b=luVTh6dd43xDF3dWw1Weex7FMyT7+cyIqI/soG7/JQj+u83BIs4ehifTZBCbzo+OKH7B
-	 9pGWfZt2yFUuOGJB1QmV28FXfA3yJ8FqFo9LhvYVzglUX6ZFIZSDJI1+W3MqozqwQEJLU
-	 PaIFBipMF3UKLgqHqUZfg7mUZ7/udMMzhC1rtDrWshoXvHPEDnrozKZPleFQ8hQHOd6Fy
-	 aufMz79S3Hw4jxLjMxDO0gQHMNOjvaVq3likH7o5mfi+ByFbsZAI64zaVbSWeP6NG3U3G
-	 orRRO7fefxKpxC35xCOGOt9SrDQnI5fEQQgQrnHT3Zc4l6jo/byIJ7FkeB51UFtNFaw==
+	t=1796060341;
+	b=DiatUG1+GMwETABHjb4WudcxQXA+ZL3zswVANUlKwkzrDRQWrLBzUhhw5dcyajeQRquL
+	 ROT41PQOgbpx6bB3vB7SdIGcXLtJd1ii3cq13qoo6ttuAV3EJ1HPpgQUs1ldbKm8wRs91
+	 6ifARL8qctVZA79iQCA5D8OWkLpaBLKt2bIqogjPUAulRfsgiUl++Kk5z1PMYVVp5gyH4
+	 avMEfyBCGfPn2keOPvQQluwuu1CqN2LZobXDZxMYqm8+f/n1uJArk6NeB/cwBv6Qsobmk
+	 CRZTRAvrA/zMcZUNyy0xUJPNePsGyDA97FArxFzVkkGwWhpaL2CYVnLoWbAtRqukKxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060327;
-	h=DMARC-Filter:DKIM-Signature:To:Mime-Version:X-Lms-Return-Path:
-	 Content-Transfer-Encoding:X-Original-From:Message-Id:In-Reply-To:Cc:
-	 From:References:Content-Type:Subject:Date;
-	bh=ti9WJ84QEhviB9Y6jVUc1q4t+dj5HiAtqHDlHhe6opk=;
-	b=K7fxqvNfCIA7mijOhiVJMYhtf3gllE/oZtsl5Ks2bnddd4h5yQjcDbsnGEs7wYSgxNtl
-	 fEqxSn/b5F0JgAvARNBCr18N0GgIUfeufIKaEVxwePk7Ktu8koVyG/kQjywEgapDrkUl5
-	 bw44U0Yi0lLV8egdU8V4gKNoLj4mS7f9OtadHGUUAvx7/7EhkEXYNeiaz4Suz8MMuo8PP
-	 /4mfLtp5qensNAFqCFlOsj1WHg+JClbLgRpaBuPhiWhyUM8Y6TMWz8gUIlN/l07g/kMEQ
-	 xf8KzmaewB1fy17IcE0C+ddf4KfckNXC5U4TjEB8/Ek+ODHdI+olF5CoFFN1Ts3uugA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060341;
+	h=DMARC-Filter:DKIM-Signature:Content-Type:X-Original-From:To:
+	 Message-Id:Mime-Version:From:References:Cc:Date:X-Lms-Return-Path:
+	 Subject:In-Reply-To:Content-Transfer-Encoding;
+	bh=5bbB+tNr0Goe8S5TSVmxBxj9Jem4x1v2P63GqwE7Gyg=;
+	b=dseBY+ARf621PnvqNQlAklA3NZievs0VzixlWfZxINmjBOiIlauLWJyGTqEnJAc+Pxw7
+	 60fe1/peWe/Wzpvvvs7otgviab7xSAUIC66TgWqjF7n2fAzWfvsOnAljj85M+ZPIrQBmX
+	 nO7ZxFB/W55QRT6B9qlf0uJfPkErwgEa/icrR4zhzkMh/vaVKO14LtPXSGzG7qY3J5uNN
+	 yeYPFdHxztxtpZNRBhT6GlICwnjU/K0Dko0YqNkWYAXgEW4WwZny30Yb+lBh8tsrjPcJ5
+	 ct76VQb8G5OfHely8uRZCA7v/Ilz9EQtN2HrYieL6Rv5Eb7OGPxz1QMFJ9D0RgxcROg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="C/A3aY3C";
-	arc=none smtp.remote-ip=209.127.231.111
-Received: from va-2-111.ptr.blmpb.com (va-2-111.ptr.blmpb.com [209.127.231.111])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=qMocIDC0;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11DB606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 17:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E11DB606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 648DA606A31C
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 17:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 648DA606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=C/A3aY3C
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=qMocIDC0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796060322; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1796060336; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=ti9WJ84QEhviB9Y6jVUc1q4t+dj5HiAtqHDlHhe6opk=;
- b=C/A3aY3CuLyL4ystfd9H/5gmQPMvZLAQP/EuV5CUMsxe8qR4gZe+FpekYpQRc0Urq24m0D
- W814KfKtfEUSCPV3uZS20lAvuy19VnkuDMH1F4XXQPAiIA4VlBejiTqgeVkRMaT2uj1tDQ
- iICA2pKiXOstDteDCGqh4x7txfKOEcyaYDnRdVp8ANTVVFCKtzte7ZhFnzLPYaWa/OWz+J
- BGeyEXF8i3UfmtkpnLcyRl0uI/cWA+XeLvoO2tpB+pZvzkp+snLwI42oN6cN14q1ChcuWu
- fuzmSL7RD7xqwlkXVjLe6RxkseQQ5ffLY0R8gMej9OhqNU/gxGSadVOgG3As4w==
+ bh=5bbB+tNr0Goe8S5TSVmxBxj9Jem4x1v2P63GqwE7Gyg=;
+ b=qMocIDC0kMz+N2b8KDX2i/Ge4vulR8ZREL8fRmIsvfypIp/RHe+DDUUvWkuvS6zomZE6W6
+ qOEzaI9YnlU5wQ2JjYI9RHJmKETE48ZvmS2rFkDhhnswwQnFTVRIyATmf03RMa0aPnfzI8
+ dc3jguGre/5r7EylYYFc4tsidqAJ06oIOGC67KusHkFs8tyFKLxtEUeKbAaZ+Kjr5ivRWQ
+ 0CS6U1pITZVv52bp9d7Xlj1IutucFONH0u1ks+N6sMPr+mnG4dy2B0o2JXFTmGdSSD0un/
+ sq9xKbSs53wrooVhdURu1RHIXuMGa+oPrtPx341zgkKTKxzU9E5o3j0HQW+3wg==
+Content-Type: text/plain; charset=UTF-8
+X-Original-From: Xing Ma <maxing.lan@bytedance.com>
 To: <linux-ext4@vger.kernel.org>
+Message-Id: <20261201013742.1562967-4-maxing.lan@bytedance.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,11 +56,8 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-Lms-Return-Path: <lba+26b0db4a0+8e170a+vger.kernel.org+maxing.lan@bytedance.com>
-Content-Transfer-Encoding: 7bit
-X-Original-From: Xing Ma <maxing.lan@bytedance.com>
-Message-Id: <20261201013742.1562967-3-maxing.lan@bytedance.com>
-In-Reply-To: <20261201013742.1562967-1-maxing.lan@bytedance.com>
+From: "Xing Ma" <maxing.lan@bytedance.com>
+References: <20261201013742.1562967-1-maxing.lan@bytedance.com>
 Cc: "Theodore Ts'o" <tytso@mit.edu>, 
 	"Andreas Dilger" <adilger.kernel@dilger.ca>, "Jan Kara" <jack@suse.cz>, 
 	"Baokun Li" <libaokun@linux.alibaba.com>, 
@@ -66,127 +66,188 @@ Cc: "Theodore Ts'o" <tytso@mit.edu>,
 	"Zhang Yi" <yi.zhang@huawei.com>, 
 	"Harshad Shirwadkar" <harshadshirwadkar@gmail.com>, 
 	"Xin Yin" <yinxin.x@bytedance.com>, <stable@vger.kernel.org>
-From: "Xing Ma" <maxing.lan@bytedance.com>
-References: <20261201013742.1562967-1-maxing.lan@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Subject: [PATCH v2 2/3] ext4: do not skip fast commit for updates queued during ongoing commit
-Date: Tue, 01 Dec 2026 01:37:44 +0800
+Date: Tue, 01 Dec 2026 01:37:45 +0800
+X-Lms-Return-Path: <lba+26b0db4ae+17a2bc+vger.kernel.org+maxing.lan@bytedance.com>
+Subject: [PATCH v2 3/3] ext4: keep tracking newer transactions while older tid is fc-ineligible
+In-Reply-To: <20261201013742.1562967-1-maxing.lan@bytedance.com>
+Content-Transfer-Encoding: 7bit
 
-When ext4_fc_commit() waits on an already-ongoing fast commit (T1) and
-jbd2_fc_begin_commit() returns -EALREADY, it currently skips restarting
-whenever sbi->s_fc_subtid has incremented past the value read at entry.
+While an ineligible transaction T (with s_fc_ineligible_tid == T) is
+performing a full JBD2 commit, EXT4_MF_FC_INELIGIBLE remains set until
+ext4_fc_cleanup(journal, full=1, T) runs at the end of that commit.
+Meanwhile, JBD2 already allows new handles to run in transaction T + 1.
 
-However, once T1 sets JBD2_FAST_COMMIT_ONGOING, any concurrent update
-made by another thread (T2) is placed on FC_Q_STAGING or marked
-EXT4_STATE_FC_REQUEUE and will NOT be written by T1.  When T2 then
-calls fsync() while T1 is still running:
+Because ext4_fc_track_{inode,range,create,link,unlink}() and
+ext4_rename() check only EXT4_MF_FC_INELIGIBLE without comparing
+handle->h_transaction->t_tid against s_fc_ineligible_tid, updates in
+T + 1 silently skip fast commit tracking.  Once T's full commit finishes
+and clears EXT4_MF_FC_INELIGIBLE, a subsequent fsync() in T + 1 proceeds
+with a fast commit that omits some or all of T + 1's updates:
 
-  1. T2 reads s_fc_subtid == N and waits in jbd2_fc_begin_commit().
-  2. T1 finishes committing its own earlier snapshot, increments
-     s_fc_subtid to N + 1, moves T2's updates from FC_Q_STAGING to
-     FC_Q_MAIN in ext4_fc_cleanup(), and wakes T2.
-  3. T2 sees s_fc_subtid (N + 1) > subtid (N), skips committing
-     (EXT4_FC_STATUS_SKIPPED), and returns 0 from fsync().
+  - If both range and inode tracking were skipped, fsync() writes an
+    empty fast commit and silently loses operations such as truncate.
+  - If range tracking was skipped before cleanup cleared the flag and
+    inode tracking ran afterward, fast commit replays the shrunk inode
+    without DEL_RANGE, leaving stale extents beyond EOF ("end of extent
+    exceeds allowed value" in e2fsck).
 
-T2's fsync() thus returns success even though its updates are still
-uncommitted in memory, causing silent data loss or stale file size
-after a crash.  This is readily reproduced by concurrent fsx writers
-in xfstests generic/455 with -O fast_commit.
+In addition, ext4_fc_cleanup() cleared EXT4_MF_FC_INELIGIBLE even when
+full == 0, which allows jbd2_fc_end_commit_fallback() to clear the flag
+before the fallback full commit has even started.
 
-Sample s_fc_subtid and JBD2_FAST_COMMIT_ONGOING under j_state_lock at
-entry to ext4_fc_commit().  If a fast commit is already ongoing,
-require target_subtid = s_fc_subtid + 2 (a subsequent fast commit
-started after the ongoing one finishes) or a full commit of commit_tid
-before skipping.  Increment s_fc_subtid in ext4_fc_cleanup() under the
-same write_lock(&journal->j_state_lock) that clears
-JBD2_FAST_COMMIT_ONGOING so readers never observe the incremented
-subtid while the old ongoing flag is still set.
+Introduce ext4_fc_handle_eligible() and use it in all fast commit
+tracking entry points (including ext4_rename()).  On the slow path when
+EXT4_MF_FC_INELIGIBLE is set, re-check under s_fc_lock (serializing
+with ext4_fc_mark_ineligible() and ext4_fc_cleanup() so a cleared
+s_fc_ineligible_tid == 0 is never passed to tid_gt()) and continue
+tracking handles whose TID is newer than s_fc_ineligible_tid.  Also
+inline ext4_fc_eligible() into ext4_fc_eligible_test() to avoid an
+unused-function warning when CONFIG_EXT4_KUNIT_TESTS=n, and only clear
+EXT4_MF_FC_INELIGIBLE in ext4_fc_cleanup() when full is set.
 
-Fixes: aa75f4d3daae ("ext4: main fast-commit commit path")
+Fixes: e85c81ba8859 ("ext4: fast commit may not fallback for ineligible commit")
 Cc: stable@vger.kernel.org
 Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
 ---
  fs/ext4/ext4.h        |  1 +
- fs/ext4/fast_commit.c | 28 +++++++++++++++++++++++-----
- 2 files changed, 24 insertions(+), 5 deletions(-)
+ fs/ext4/fast_commit.c | 47 ++++++++++++++++++++++++++++++++++---------
+ fs/ext4/namei.c       |  4 +---
+ 3 files changed, 39 insertions(+), 13 deletions(-)
 
 diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index dc2c181337a16..fb595277f2c1c 100644
+index fb595277f2c1c..f7ecd7925e8e3 100644
 --- a/fs/ext4/ext4.h
 +++ b/fs/ext4/ext4.h
-@@ -1860,6 +1860,7 @@ struct ext4_sb_info {
- 
- 	/* Ext4 fast commit sub transaction ID */
- 	atomic_t s_fc_subtid;
-+	bool s_fc_commit_succeeded;
- 
- 	/*
- 	 * After commit starts, the main queue gets locked, and the further
+@@ -3144,6 +3144,7 @@ void ext4_fc_init(struct super_block *sb, journal_t *journal);
+ void ext4_fc_init_inode(struct inode *inode);
+ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t start,
+ 			 ext4_lblk_t end);
++bool ext4_fc_handle_eligible(struct super_block *sb, handle_t *handle);
+ void __ext4_fc_track_unlink(handle_t *handle, struct inode *inode,
+ 	struct dentry *dentry);
+ void __ext4_fc_track_link(handle_t *handle, struct inode *inode,
 diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-index ecc5fee9f6b54..f02dca2c9a3a1 100644
+index f02dca2c9a3a1..6af6c1d37e4b4 100644
 --- a/fs/ext4/fast_commit.c
 +++ b/fs/ext4/fast_commit.c
-@@ -1597,7 +1597,7 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
- 	struct super_block *sb = journal->j_private;
- 	struct ext4_sb_info *sbi = EXT4_SB(sb);
- 	int nblks = 0, ret, bsize = journal->j_blocksize;
--	int subtid = atomic_read(&sbi->s_fc_subtid);
-+	int target_subtid;
- 	int status = EXT4_FC_STATUS_OK, fc_bufs_before = 0;
- 	ktime_t start_time, commit_time;
- 	int old_ioprio, journal_ioprio;
-@@ -1610,11 +1610,24 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
- 	start_time = ktime_get();
- 	old_ioprio = get_current_ioprio();
+@@ -229,10 +229,36 @@ static bool ext4_fc_disabled(struct super_block *sb)
+ 		(EXT4_SB(sb)->s_mount_state & EXT4_FC_REPLAY));
+ }
  
-+	/*
-+	 * If a fast commit is already ongoing when we enter ext4_fc_commit(),
-+	 * updates made by this caller may have been queued on FC_Q_STAGING or
-+	 * marked EXT4_STATE_FC_REQUEUE and will not be included in that
-+	 * ongoing fast commit. Require a subsequent fast commit (or a full
-+	 * commit of commit_tid) before skipping.
-+	 */
-+	read_lock(&journal->j_state_lock);
-+	target_subtid = atomic_read(&sbi->s_fc_subtid) + 1;
-+	if (journal->j_flags & JBD2_FAST_COMMIT_ONGOING)
-+		target_subtid++;
-+	read_unlock(&journal->j_state_lock);
+-static bool ext4_fc_eligible(struct super_block *sb)
++bool ext4_fc_handle_eligible(struct super_block *sb, handle_t *handle)
+ {
+-	return !ext4_fc_disabled(sb) &&
+-		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
++	struct ext4_sb_info *sbi = EXT4_SB(sb);
++	bool eligible;
++	int alloc_ctx;
 +
- restart_fc:
- 	ret = jbd2_fc_begin_commit(journal, commit_tid);
- 	if (ret == -EALREADY) {
- 		/* There was an ongoing commit, check if we need to restart */
--		if (atomic_read(&sbi->s_fc_subtid) <= subtid &&
-+		if ((int)(atomic_read(&sbi->s_fc_subtid) - target_subtid) < 0 &&
- 		    tid_gt(commit_tid, journal->j_commit_sequence))
- 			goto restart_fc;
- 		ext4_fc_update_stats(sb, EXT4_FC_STATUS_SKIPPED, 0, 0,
-@@ -1663,7 +1676,7 @@ int ext4_fc_commit(journal_t *journal, tid_t commit_tid)
- 		status = EXT4_FC_STATUS_FAILED;
- 		goto fallback;
- 	}
--	atomic_inc(&sbi->s_fc_subtid);
-+	sbi->s_fc_commit_succeeded = true;
- 	ret = jbd2_fc_end_commit(journal);
- 	set_task_ioprio(current, old_ioprio);
- 	/*
-@@ -1786,10 +1799,15 @@ static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid)
- 	 * FC_Q_STAGING after the splice above has already drained it.
- 	 */
- 	write_lock(&journal->j_state_lock);
--	if (full)
-+	if (full) {
- 		journal->j_flags &= ~JBD2_FULL_COMMIT_ONGOING;
--	else
-+	} else {
-+		if (sbi->s_fc_commit_succeeded) {
-+			sbi->s_fc_commit_succeeded = false;
-+			atomic_inc(&sbi->s_fc_subtid);
-+		}
- 		journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
-+	}
- 	write_unlock(&journal->j_state_lock);
++	if (ext4_fc_disabled(sb))
++		return false;
++	if (!ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))
++		return true;
++	if (!handle || !handle->h_transaction)
++		return false;
++
++	/*
++	 * EXT4_MF_FC_INELIGIBLE may still be set for an older committing
++	 * transaction while new handles are already modifying the next running
++	 * transaction. Re-check under s_fc_lock (which serializes both
++	 * ext4_fc_mark_ineligible() and ext4_fc_cleanup()) so we never compare
++	 * against a cleared s_fc_ineligible_tid == 0, and continue tracking
++	 * handles whose TID is newer than s_fc_ineligible_tid.
++	 */
++	alloc_ctx = ext4_fc_lock(sb);
++	if (!ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))
++		eligible = true;
++	else
++		eligible = tid_gt(handle->h_transaction->t_tid,
++				  sbi->s_fc_ineligible_tid);
++	ext4_fc_unlock(sb, alloc_ctx);
++
++	return eligible;
+ }
  
- 	ext4_fc_unlock(sb, alloc_ctx);
+ /*
+@@ -522,7 +548,7 @@ void ext4_fc_track_unlink(handle_t *handle, struct dentry *dentry)
+ {
+ 	struct inode *inode = d_inode(dentry);
+ 
+-	if (ext4_fc_eligible(inode->i_sb))
++	if (ext4_fc_handle_eligible(inode->i_sb, handle))
+ 		__ext4_fc_track_unlink(handle, inode, dentry);
+ }
+ 
+@@ -543,7 +569,7 @@ void __ext4_fc_track_link(handle_t *handle,
+ void ext4_fc_track_link(handle_t *handle, struct inode *inode,
+ 			struct dentry *dentry)
+ {
+-	if (ext4_fc_eligible(inode->i_sb))
++	if (ext4_fc_handle_eligible(inode->i_sb, handle))
+ 		__ext4_fc_track_link(handle, inode, dentry);
+ }
+ 
+@@ -565,7 +591,7 @@ void ext4_fc_track_create(handle_t *handle, struct dentry *dentry)
+ {
+ 	struct inode *inode = d_inode(dentry);
+ 
+-	if (ext4_fc_eligible(inode->i_sb))
++	if (ext4_fc_handle_eligible(inode->i_sb, handle))
+ 		__ext4_fc_track_create(handle, inode, dentry);
+ }
+ 
+@@ -594,7 +620,7 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)
+ 		return;
+ 	}
+ 
+-	if (!ext4_fc_eligible(inode->i_sb))
++	if (!ext4_fc_handle_eligible(inode->i_sb, handle))
+ 		return;
+ 
+ 	/*
+@@ -654,7 +680,7 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
+ 	if (S_ISDIR(inode->i_mode))
+ 		return;
+ 
+-	if (!ext4_fc_eligible(inode->i_sb))
++	if (!ext4_fc_handle_eligible(inode->i_sb, handle))
+ 		return;
+ 
+ 	if (ext4_has_inline_data(inode)) {
+@@ -1785,7 +1811,7 @@ static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid)
+ 	list_splice_init(&sbi->s_fc_q[FC_Q_STAGING],
+ 				&sbi->s_fc_q[FC_Q_MAIN]);
+ 
+-	if (tid_geq(tid, sbi->s_fc_ineligible_tid)) {
++	if (full && tid_geq(tid, sbi->s_fc_ineligible_tid)) {
+ 		sbi->s_fc_ineligible_tid = 0;
+ 		ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
+ 	}
+@@ -2860,7 +2886,8 @@ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_disabled_test);
+ 
+ bool ext4_fc_eligible_test(struct super_block *sb)
+ {
+-	return ext4_fc_eligible(sb);
++	return !ext4_fc_disabled(sb) &&
++		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
+ }
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_eligible_test);
+ 
+diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
+index b2753daad49f4..85942dde3421a 100644
+--- a/fs/ext4/namei.c
++++ b/fs/ext4/namei.c
+@@ -3865,9 +3865,7 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 
+ 		if (new.inode)
+ 			ext4_fc_track_unlink(handle, new.dentry);
+-		if (test_opt2(sb, JOURNAL_FAST_COMMIT) &&
+-		    !(EXT4_SB(sb)->s_mount_state & EXT4_FC_REPLAY) &&
+-		    !(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))) {
++		if (ext4_fc_handle_eligible(sb, handle)) {
+ 			__ext4_fc_track_link(handle, old.inode, new.dentry);
+ 			__ext4_fc_track_unlink(handle, old.inode, old.dentry);
+ 			if (whiteout)
 -- 
 2.39.5
