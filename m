@@ -1,79 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796046978;
-	b=heKLxgNraC7xZrS077DZHIqT2yUJxchKrzcV3qsPPdAnYeuz52o0Tcsfzl4sNEBZ9PSy
-	 GJ5PkMWxCTtGYuSqcCKxj87wTN5vHOcqiHvhODuDlAHKxJOVXrFdxFAGiGh4mss0Hp5W2
-	 8X/r5zlCd6hVXIgn+t5mquFAVTkqv4UY6r8Rt4lsmgXwEEeeVLeS55ekRX5lUs7pSav1W
-	 B62PIyJ42649D2Jcgy98Qs55QQfIklewvTWF+ezj2VptbRZ8TowYjVRKnV9ESbZjYz3Gp
-	 XwMa5LGWWB0onIMJ7a+sxTSAtCkLA+2LDWbtvc66PxO7pOX4kEldfuO7+xfHgNB5nyQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046978;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=t2GzLkNFW0MNpuDNbUJi46uo+OxUcw3gY5+cehJ/Ad0=;
-	b=vx3EXClFZn/e9dRc53Ug6BD9IZjIk9tau8lZLfH6TNRPH2/lWC7bQR5MA92KcBo/YNVB
-	 2om3M7VkkIx1DQDLOCX/w0qCSVc16XlVc3D67Q1pOFCqwXrFpcb8hpwZhj4iirVjlo8Fw
-	 +aipzbqNXe437+f8L+2DJuRo2/jzegJDyo8cII1JEQpvDiZMP/vH5qpeWgqgVFG9ZK2aa
-	 Xe2IaLuDLI7W3DkW8zl4bz+ye9tM2LotIMcYpERuWH4yBmxP5K2cTlBJVXnhQ6cCWdHXU
-	 Q7Btzs+ewUSYx2bIwbq+SQobyDdou3RSD+R8+QGVUpnZEWIyF++v1PILRqYphHpLdKQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQpE14yq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC7E606A329;
-	Mon, 30 Nov 2026 13:56:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UQpE14yq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796046977;
-	b=w9xy+mZVzXB2EAOi54KA+pAS9UYdxkO8yQvc99rjqeha0JariyG2TLwIPK5aOkwaF3xc
-	 YxQjrqSqTVvKKtu0VE//bmvIQpV+4vm0kIrD+MIZIWswTlYjgyRrko1qhKdLNdkPsnGfp
-	 1695L0OUJkPt1m4XZKm3IR6YyUGDfX7GHyKreAvKndNqpYB83DNS2qZHKFKwr3GouJwLf
-	 RJ0Hj7u3TWXpK7egpOe6qBUElD8sM9CLFa0QHf7Lw4MxQFuvJ5dwSQ7M+GrsNnn/5ZZHn
-	 wXldAUPreG4VSFTN0B7xXFdnkHDX+uaN61N/7gB7E4sBufzUehhXXtdrcQJdEkBwWBA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796046977;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=t2GzLkNFW0MNpuDNbUJi46uo+OxUcw3gY5+cehJ/Ad0=;
-	b=OJHLZyIUril35DCqTbgWMAC+KSWTlSv3A4u221VH3lvC0A6JCHv8wkjG4mL9Z3+lhw5P
-	 SbsWPANx2lsly2WQK8SWQhBci9fdAi5YZFFoJuUYVjlcxlIlbkLxtJDKQHhBe/L5mDNDN
-	 RVxw4poWrXuPIHNvXKoRc02y7C/c/Q7uFce2dQObcWjjSdv/IRFhhbOxXK7QGzJjPwOYa
-	 Njkwx62UhafRdhDVGESfhvOHi3MPrMcIioaTah/wfeBt23cu1fME50Ztxa2fBMGHD2TVE
-	 gL8+FapsoL4jTH0TcOwY86Xfmlr6b/doedcHNgQrr60/8Ec5z+T5Hlp9K8a4UqBnJJA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796047026;
+	b=RkAlbSGlIjSD0a8WBDnXZqbuF0OopIKlGjEVjNQWHvo/UflMzBeZkWljY3nGhTDjEHlM
+	 CBto+rT2cQcsWlyPspc7kdXGrzSgtdi9QgYabc4NDj7Ce3DjsWmeapyQN82N/xFZzR3ab
+	 oReOUEaf0f55TBde3/ApAhnuSMdBMP9mcLAQo6CQ9gPyBD/Vvgbb290ZVV/0HI/DoGC0w
+	 011ewe2dyJL7Vl7dsLPjlMzOVsx8JVzzq4Im+zKtwZOj8IJbVLBktYzAf0LyvC+AcJnAT
+	 Ilng80x/987t9qifLFoT/yJaVT3vy9Ncu4Ld7cnSsbovG7ee9ND6Yf+0ebgipT2S99Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047026;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:cc:Subject:
+	 In-Reply-To:Message-ID:References:MIME-Version:Content-Type:
+	 X-Scanned-By;
+	bh=zIj32VwThA4G+wPutZ5Md2QYJbyDQ8nJTB07NHSdtWk=;
+	b=TTRrUREDaaRcgpQ75BPByidF2cwag3Aj6gv4oFz7L+mDY+WwzBWbOryAud1KPNyteO9z
+	 ygxQzYPahg10sm8ejCAWUBmc/hagtxEivjXfkausZP4zPH6RU+qKq2mY5aSQsHnlMUH72
+	 8LR761Q2rH0WAFFTAI+7y+jtXqKa9UJG7XYnaR4QOF/w/TC/Mbn5g0vX2T1Aw1kX91E6g
+	 mdxRGStJjcCi2mVmBx49up7tccDnHw01w30OHaJ6FuzOpsI7N42f+lqiu6TeDTiHYDAfF
+	 9Fo/egH2ofE+90u6fWmktu+n63ik9dcZZWtOX5v2fltL0pAjW4z4XUKSpJzZEHIAMTA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bmHfOk5T;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B21811F00925;
-	Mon, 30 Nov 2026 13:56:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796046977;
-	bh=t2GzLkNFW0MNpuDNbUJi46uo+OxUcw3gY5+cehJ/Ad0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=UQpE14yqGxZivXkbtluSZ+bsv6KYi6ZiMUroBHL7lGHObbQgTMxLL5BG4/LUMZwxa
-	 iR3pwUotajZOORbggQFz8ADF6NFS3j3OXKF5XH8yfVr7NbmxDU4+gNkr9SpCB7cfh7
-	 5pBlNm403gVlSZBTnHSphLTt9nsKOu1+VMjnistAtM+89AiyrdyUfACv+weYIDttHS
-	 FCsiTiwdeINGdczbxqV/nULmwkawUG9mkhK6rK8RMSUr0otDPGokW+6Rx8Zo+4sTmu
-	 4xOhPGUvhJuSjvJehmR9rg9AjqC89LrYIP3V+JtNpJBof05N+JsrZjtLtYcX++kSRH
-	 +XjA3k5AX/H6Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3A16F4E89F;
-	Mon, 30 Nov 2026 13:56:10 +0000 (UTC)
-From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
-Date: Mon, 30 Nov 2026 14:56:09 +0100
-Subject: [PATCH v4 1/3] ARM: dts: qcom: msm8974: Fix WCNSS wifi interrupt
- trigger type
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB605606A331
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:57:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB605606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=bmHfOk5T
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796047024;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zIj32VwThA4G+wPutZ5Md2QYJbyDQ8nJTB07NHSdtWk=;
+	b=bmHfOk5T9v7cP3a6UpuniploRXIEy/HRGBG9FqdRKr8jGUPilPjUolLckWwsDOgK/0InZI
+	oJTAv3SyMuBXuo8jIMZyd3fjnDR+fHjTssu8M1b6nAvsuGarhB2mz9J1fifdySVs++xJvm
+	9cNGsMNaqzV95SfybHqGOWt9rfbADVo=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-106-msISpUeiNR2CTfpR2ZnXdQ-1; Mon,
+ 30 Nov 2026 13:56:59 +0000
+X-MC-Unique: msISpUeiNR2CTfpR2ZnXdQ-1
+X-Mimecast-MFC-AGG-ID: msISpUeiNR2CTfpR2ZnXdQ_1796047018
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 16E7F1800C34;
+	Mon, 30 Nov 2026 13:56:58 +0000 (UTC)
+Received: from mpatocka-thinkpadx1carbongen12.rmtcz.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 33C4D1800543;
+	Mon, 30 Nov 2026 13:56:55 +0000 (UTC)
+Date: Mon, 30 Nov 2026 14:56:53 +0100 (CET)
+From: Mikulas Patocka <mpatocka@redhat.com>
+To: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
+cc: Dongsheng Yang <dongsheng.yang@linux.dev>, Zheng Gu <cengku@gmail.com>, 
+    dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+    stable@vger.kernel.org
+Subject: Re: [PATCH] dm-pcache: fix use-after-free of cache segments on
+ teardown
+In-Reply-To: <20261127032934.484-1-tongzhiwei@cmss.chinamobile.com>
+Message-ID: <267d1742-767a-fa5c-f6db-d27b8547d486@redhat.com>
+References: <20261127032934.484-1-tongzhiwei@cmss.chinamobile.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,67 +79,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-wcnss-series-v1-v4-1-83143e2bcd88@atlr-engineering.com>
-References: <20261130-wcnss-series-v1-v4-0-83143e2bcd88@atlr-engineering.com>
-In-Reply-To: <20261130-wcnss-series-v1-v4-0-83143e2bcd88@atlr-engineering.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Luca Weiss <luca@lucaweiss.eu>, Eugene Krasnikov <k.eugene.e@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, wcn36xx@lists.infradead.org, 
- linux-wireless@vger.kernel.org, 
- Alexandre Rapaille <arapaille@atlr-engineering.com>, stable@vger.kernel.org, 
- Luca Weiss <luca.weiss@fairphone.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046969; l=1276;
- i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
- bh=d0WtMls8EeSPgNg60+WuSIGDIaj3IyLSd50oad8U2u8=;
- b=EsC+fIcHLf1UmtX8mo+JpHBxBfhcCoozagraUIHEFjfh1rph9n1n74MuWxSBkxsjy1js+3R5q
- 5KgznibR9s7DJ/NJxs+x4MhTTjFIEMSK7s61CQCFSJi/LcXHpLW9xHv
-X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
- pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
-X-Endpoint-Received: by B4 Relay for
- arapaille@atlr-engineering.com/20261118 with auth_id=1560
-X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
-Reply-To: arapaille@atlr-engineering.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=US-ASCII
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+Hi
 
-wcn36xx requests tx/rx as IRQF_TRIGGER_HIGH, overriding this edge type, so
-the re-probe after a WCNSS restart fails ("type mismatch, failed to map
-hwirq-177") and wlan0 never returns. Use level high like other WCNSS SoCs.
+I accepted the patch, but it is quite a bad practice to have two static 
+functions cache_exit that do the same thing. So, I made the function 
+cache_exit non-static and deleted the second definition.
 
-Fixes: c7c0edecfba8 ("ARM: dts: msm8974: Introduce the wcnss remoteproc node")
-Cc: stable@vger.kernel.org
-Reviewed-by: Luca Weiss <luca.weiss@fairphone.com>
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
----
- arch/arm/boot/dts/qcom/qcom-msm8974.dtsi | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Mikulas
 
-diff --git a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-index f300de74c47d..b9666feb8bbb 100644
---- a/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-+++ b/arch/arm/boot/dts/qcom/qcom-msm8974.dtsi
-@@ -814,8 +814,8 @@ bluetooth {
- 					wifi {
- 						compatible = "qcom,wcnss-wlan";
- 
--						interrupts = <GIC_SPI 145 IRQ_TYPE_EDGE_RISING>,
--							     <GIC_SPI 146 IRQ_TYPE_EDGE_RISING>;
-+						interrupts = <GIC_SPI 145 IRQ_TYPE_LEVEL_HIGH>,
-+							     <GIC_SPI 146 IRQ_TYPE_LEVEL_HIGH>;
- 						interrupt-names = "tx", "rx";
- 
- 						qcom,smem-states = <&apps_smsm 10>, <&apps_smsm 9>;
 
--- 
-2.43.0
 
+On Fri, 27 Nov 2026, tongzhiwei wrote:
+
+> NOTE: this fix is found by LLM but reviewed by human.
+> 
+> pcache_cache_stop() (called from dm_pcache_dtr() BEFORE
+> backing_dev_stop()) freed cache->segments via cache_exit().  An
+> inflight KMEM writeback completion can still be in flight then: its
+> late callback path
+> 
+>   req_complete_fn -> backing_dev_req_end -> writeback_end_req ->
+>   writeback_ctx_end -> cache_pos_advance
+> 
+> dereferences dirty_tail.cache_seg (== &cache->segments[id]), already
+> freed -> use-after-free.  backing_dev_stop() is the authoritative
+> drain (wait_event(inflight_reqs == 0) + flush_work(req_complete_work))
+> but ran after the free.
+> 
+> Drop the cache_exit() call from pcache_cache_stop() and free
+> segments/seg_map from dm_pcache_dtr() instead, after backing_dev_stop().
+> The free is a local static cache_exit() in dm_pcache.c (not exported);
+> cache.c's static cache_exit() is left untouched for the start-failure
+> error path (pcache_cache_start's cache_exit: label, reached only when
+> cache_init() succeeded).
+> 
+> The other resources the late completion touches (cache_dev mapping,
+> req/bvec pools, task_wq, backing dm_dev) are already released after
+> the drain, so relocating segments/seg_map closes the only UAF window.
+> 
+> Fixes: 1d57628ff95b ("dm-pcache: add persistent cache target in device-mapper")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
+> ---
+>  drivers/md/dm-pcache/cache.c     | 2 +-
+>  drivers/md/dm-pcache/dm_pcache.c | 7 +++++++
+>  2 files changed, 8 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/md/dm-pcache/cache.c b/drivers/md/dm-pcache/cache.c
+> index b0b3e21677de..c41f7b7d1d04 100644
+> --- a/drivers/md/dm-pcache/cache.c
+> +++ b/drivers/md/dm-pcache/cache.c
+> @@ -453,7 +453,7 @@ void pcache_cache_stop(struct dm_pcache *pcache)
+>  	if (cache->req_key_tree.n_subtrees)
+>  		cache_destroy_req_keys(cache);
+>  
+> -	cache_exit(cache);
+> +	/* cache_exit() is called from dm_pcache_dtr() after backing_dev_stop(). */
+>  }
+>  
+>  struct workqueue_struct *cache_get_wq(struct pcache_cache *cache)
+> diff --git a/drivers/md/dm-pcache/dm_pcache.c b/drivers/md/dm-pcache/dm_pcache.c
+> index 645fc27d82ba..b7abe585098e 100644
+> --- a/drivers/md/dm-pcache/dm_pcache.c
+> +++ b/drivers/md/dm-pcache/dm_pcache.c
+> @@ -351,6 +351,12 @@ static void defer_req_stop(struct dm_pcache *pcache)
+>  	}
+>  }
+>  
+> +static void cache_exit(struct pcache_cache *cache)
+> +{
+> +	kvfree(cache->seg_map);
+> +	kvfree(cache->segments);
+> +}
+> +
+>  static void dm_pcache_dtr(struct dm_target *ti)
+>  {
+>  	struct dm_pcache *pcache;
+> @@ -364,6 +370,7 @@ static void dm_pcache_dtr(struct dm_target *ti)
+>  
+>  	pcache_cache_stop(pcache);
+>  	backing_dev_stop(pcache);
+> +	cache_exit(&pcache->cache);
+>  	cache_dev_stop(pcache);
+>  
+>  	pcache_destroy_args(pcache);
+> -- 
+> 2.43.0
+> 
+> 
+> 
 
