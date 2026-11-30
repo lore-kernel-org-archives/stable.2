@@ -1,79 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796043536;
-	b=UBAeZ2qS1kZQWVqX66wEBzbuObgUD71f+xxlzJNznc5dUilv5Cx0ZPmDNUGeatSENLu8
-	 8u9eqqZ5iNW9wayrJP2WXk4xF0BYXHCxFvr4kxvweSjPRCiEQ7yqecK44LoRhPh9hMdTG
-	 5zJS8V2nrX7ddVpADHiEXvI62xiFTEm8gGPUX9++Lyb7fxo36vmT29LgQ3rZtc+Xw6vo6
-	 chdxPttL9f6V7QPJVNMKf+1dKjtci2gjpsSW0n0+9hxH5T9gF4vK3lNJZlyZ0QKc1Mp06
-	 6CBiDzJdBGurZJ77flTwCm/pUgwXCV9Vow4movWRMOSseCYbWbPoSZrfrc9lRK3obdw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043536;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RI4kRWxl4XYAMairOnQShzPIXYese8AvwwdfRR+uYTw=;
-	b=WSRiqgcJrMXHgmjXtWHtY63bO6rBzCiOprXgYLqcTueR8lFOss4q0Ow+/CI1z9pkNvwc
-	 4ZEDvYjT/n4dRtDjUyPsd7fviR/jpE3KdNY2YOZI+6zWz7SfrGbKhs83h/ES3HuqjCXMQ
-	 Wrls3m3Hvn3BiHBmYuixbAMOct2BzK1JOgXHjtA+7maT6JvLkY9Ruypq6e5czK3iT9KHW
-	 yyOMxn001nfAeRUGihxpXqbdr63aeI29Po+lLGErTGxTz04ln6smd62LaKf7Wlmk7Wv7Z
-	 ARGZoc1dmN4qEPsgdeHsNthVk0d+FkBKmco4cWf+ZG+pIX5JXm956jM3CMdXKMXAXDA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cw2h1Dfe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94C1606A698;
-	Mon, 30 Nov 2026 12:58:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cw2h1Dfe
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796043535;
-	b=GbWrVsat0ecRgu4zl81QXfdsj2y3RMyEp6zNECVef1yorRpdAMe+N69DcV0wMLVkVALX
-	 RfYQi5wesHVJ6lNf+UpTKON8EkD/c9fVPN3vlkJ4KZCn4mVVkGcYt60cLPGgSSkoUrPbs
-	 2bHaysQRiOzk556gpMr///eb3GOgHDArTaPXBEGape2WbJGoW6f/nmRNBtKzSyaFjmNui
-	 wZLjxIi5pTF5FmgVO5WHARoxxP7/isuQIejQ6fZYUsWds5dWxEirwpUjsR4b5i4vXMH6N
-	 qyz8AoRWxZs5xEDYS/euQHk+BGEMpA//JLgQdNfSw+Fq9f66/4K4wY0lDeEEoSHPJtQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796043535;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RI4kRWxl4XYAMairOnQShzPIXYese8AvwwdfRR+uYTw=;
-	b=CZpkMW9Q+3B/yEftoDc2S8zDc6eJF72VHWI7WQpwDTqfuPnhEYRxSaxfBI28n5GU6Tm3
-	 RjQRefMOCEofrA+agv9+viw9rVwLwS3WIZuEy6AwcI5Wor11/kWx0efKdsb3d5J85Z5hg
-	 mOJoKqa/+/Ws4d+SD8mSLXNlX00omlItQuVMnvAQCPAS5NHtGEOPzO+D2NLLaBfNHZ91T
-	 wpvZOlo+oWGUYXOAgdQrok96MHYfwXgZDGtJyPJ1X51XXOVCU3s0UHa9E+daIlnMCbl3+
-	 aw17BoCJA9xXTwDTxazn6V5oKcQlnhuUGwWBIr5IOWxL+yoOIspuGG1JuPNPw8qL45w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796043649;
+	b=mCFgixR/RP6L2Jo7j7HpKBwP7i+Y3mKkj5+ip9E1TxydRKmtx58GZe4uoWeWoq5F/m6U
+	 n6/lH23bV6wtyFsDTkA+E9piMoY0IqJ9jq9tFApEtZM7p8iRVQJfR5PAfcOp1ZTGOTH1y
+	 aRuZ+guxP5TSZgFnHGMxya9q140FEGP0drMq/cVB85aQ/M7mp28CTaVioh8DKtWBWH/V6
+	 BYH8I+Ysp/i7GT+GSW5Chj1TGF4QPdGFOqPV4+Rm+qEMPu1VWubX+JnYFQYSEPkJuh4U+
+	 L/4JbRTiu9GkEHl07L544L25tDWT5EP0TbxJXal4YMnzDcQp9I4SZmmh41d3Ic/C/Kw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796043649;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version;
+	bh=s7V+j7bNJs5ySvqqWRXzDeJmbOO59apX7neOt2StHOM=;
+	b=SkzBHjTryj1DOZ4JRBBOzdTuWSBw6VDGV1mTpInbdmR7l38S8xIWWdD8GAiycdgqJ8hM
+	 FBbWMV9BgfyBCT4bOWB010xISL6ufKEixucYGviPm93Ot7DvWNqRKSIkes94DcPrM3n9z
+	 w38TSRnILfq/zMXcMlxt0OTjT/uDycx/nP3sSVHpKiox+kOC7lSIZlDkxszUYXOl3RQTA
+	 vbD1m2hjCEksVQE+T/fy3hPKGEWD2FLrOL6qUE3/N8KK0uS8CGuD6zf3pKod4cgG5dBAv
+	 38tqivg9Sk/jzfYyrCNgmncTCkhAYHt+x1/V6zHwIY973pIcMTww5v4C3zhOvevyYqw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HyWERdMf;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Dqek5eLe;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7626A1F00898;
-	Mon, 30 Nov 2026 12:58:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796043535;
-	bh=RI4kRWxl4XYAMairOnQShzPIXYese8AvwwdfRR+uYTw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cw2h1DfeQhCHCYfdB5gLJ91rLyaEqtu82PFMt3AzxfLrTKy1qOe/lcRSSjQNFwT/g
-	 7r06CTEvU//bOsxKkNvM9EzLl4PgAeyEAcTP4qH08kSkM2oXKA1H8FqKudyBNu+LVU
-	 Uig2p3Os1QTfhwcjwXQaZTswj/Rga1dcL04oGL/IdGPbCBp6KwTjm5ClS8UQFBRqBc
-	 xKTuAldXso2o2w8lyAhoazSalwfVYWzuFwwOHp7LhX/diSuyTF88aj2qsZDi6RUEPt
-	 qQcS18mqsUgBD2q6YqNfs6cNNKMFkBqAB7gnbY701mpwWrRu9wsKNCpgWQg3etnkMz
-	 zYe7elA2fJlEw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9AB6B4E870;
-	Mon, 30 Nov 2026 12:58:27 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Mon, 30 Nov 2026 13:58:30 +0100
-Subject: [PATCH v3 07/11] ntfs: do not shift the cluster number of a
- delalloc run on split
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E99606A31C
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:00:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29E99606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HyWERdMf;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Dqek5eLe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796043648;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=s7V+j7bNJs5ySvqqWRXzDeJmbOO59apX7neOt2StHOM=;
+	b=HyWERdMfT5qxCVXKD5ZeKMzJq9SMGTCODaeWr8P4YvRzmihD/+toazpGfIJFdHPjZnrXGA
+	ER2damY6URxoD8ZvsRp39TaxT3PwDdXd1dOjJTMSJK2BvMl+b5U6zVv4WWYq9XIkF64Dfc
+	MP67Oi0EWvI+IjhpPRFhkkh+bAiFgG8=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-635-EXVM27v-O_2f0ujHdrrLRg-1; Mon, 30 Nov 2026 13:00:45 +0000
+X-MC-Unique: EXVM27v-O_2f0ujHdrrLRg-1
+X-Mimecast-MFC-AGG-ID: EXVM27v-O_2f0ujHdrrLRg_1796043644
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-490c1867460so5662648f8f.2
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 05:00:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796043644; x=1796648444; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=s7V+j7bNJs5ySvqqWRXzDeJmbOO59apX7neOt2StHOM=;
+        b=Dqek5eLevFODs3okKZ7b7GMZ0PHXJbxORxs9vLFSoPGtzREJtovIBeT0S0yISugYnM
+         H8UPNAhQ9ygaycUBPPInY8fQ8Zyarx23IQ5rgb9RjTdkDf73OE8HaA2QN3JiNMe/8Qvt
+         i/FvcpChVFPamfKgAa/29CYcphxRFW3cSAZm1ECpcToJJhuZPompg65520iBiflv92CO
+         e/+6Vbp6tZMWDYvbDnBSSoBGs2Kaha91tLRoyfOE+2dsZPZSNg1c3MOWKwjqp7chy6hd
+         gIrF05S/r+xSFs3PzmJp2CiJoW1K3o+vQTWkpplcP0mwlIuIINU0Dcoicb6Cz1ocHmtk
+         d6QA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796043644; x=1796648444;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s7V+j7bNJs5ySvqqWRXzDeJmbOO59apX7neOt2StHOM=;
+        b=jCFlRa/rEEHcPAK4jOV3BGPcSsYe6iEScDZZurfq2g0l/GpZhenuyYsC/hJJS1qZNB
+         mrMOlwayS0F9LQxGZCAdQVCmN0ra4cQ/inAV02AKvFt9rWPXMIAfFNHD82pUbdmcEEmf
+         C2mM1NkHcpDDOnaZ0lQ5Jlak6hl/Q2MTWx2IDBlhahggfzq4hV/Dymu4j3C/7MLT6sGC
+         Dy1Htm9bGkJwi3wSVrJ1AZlmEqKTZiHNOZuyCoSIELIS44CENGy14ettigmnUB+4EDz7
+         mY1Vurv/iszISU63mZ8CuiorVybDDwYANivcBJVpW+Tx+3iXZ0yQknGMZuSN7jx43J9C
+         dGNw==
+X-Forwarded-Encrypted: i=1; AL+hErFIg7nEV9jGrXSPdzhfNhWoS4eOURNpLjr2kVfnLnSr6KsJr1H1zY8bWl4TSXHAUTwv8Al8w4k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+ELzrm8FtmVLiOdt8MjeTXPrer2pRlOfwkbBZuHjdaXOizQx/l
+	ixK+hMP+DmlUablIfh8utBySUXZXdTpjpknebzlMQ2g0ak19e6LclqJPOiN8h9c5VR/4zv29Bs9
+	DCrz2Gahvh4eAC2N5t+gY7mbJZ9nDWiWEJzTFfvrHIqx77nI5GtZ56wvvrQ==
+X-Gm-Gg: AZFdTZeD1/MmCr99J2QLaGyF8QtxXSOSMxSqsHSeDdAJv0fNPA07K1sTJhR2I2daFwP
+	Wm2kVVwB0+yGfGIhjXCwBQhXd2GTVaraYSQRfbBWRZ0xQgBE3exS7Ws29VVIDs0uIGzsJoa4FVi
+	yozbQErvPcHgXhgbGbfHMsmhgkTyKzFT7d7ZlGcpQjzL3WlfA+NO4zSIbSP6XJOYDMfCDMlCwT6
+	szxa30ch2eF5N3uiUs6QKkwuuwl/G4ou4HsP9iBcr8UMl6m9lafcfwKsy7nLPPxVFSfA1JcsSMs
+	6wHVrfw1xf/z7rAZ7fPDuvB49JxCUCWtObRtqrKStsWs+J4payUJ/U0O0oaZ/A6YszwR96OgTsx
+	P3p+4iR0H3Qmt5Hsa5tHHWSinowyK1EXC+LljWy7AQTaH/6dFT621geUOfr11yMPUyAfkFSyAYE
+	LJ
+X-Received: by 2002:a05:6000:4541:b0:4aa:d196:f329 with SMTP id ffacd0b85a97d-4abb4c7afc6mr44741651f8f.27.1796043644427;
+        Mon, 30 Nov 2026 05:00:44 -0800 (PST)
+X-Received: by 2002:a05:6000:4541:b0:4aa:d196:f329 with SMTP id ffacd0b85a97d-4abb4c7afc6mr44741577f8f.27.1796043643889;
+        Mon, 30 Nov 2026 05:00:43 -0800 (PST)
+Received: from [10.200.69.177] (nat-pool-muc-u.redhat.com. [149.14.88.27])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c340df4sm73726048f8f.55.2026.11.30.05.00.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 05:00:43 -0800 (PST)
+Message-ID: <022e98e0c153e1e306fd06bf9198c25f32645389.camel@redhat.com>
+Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on
+ PCI resume
+From: "pstanner@redhat.com" <pstanner@redhat.com>
+To: weidongw@illinois.edu, Damien Le Moal <dlemoal@kernel.org>, Niklas
+ Cassel	 <cassel@kernel.org>
+Cc: linux-ide@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>, 
+ Krzysztof =?UTF-8?Q?Wilczy=C5=84ski?=	 <kwilczynski@kernel.org>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 30 Nov 2026 14:00:42 +0100
+In-Reply-To: <20261128-kbug-l080-v1-1-90f7309990ea@illinois.edu>
+References: <20261128-kbug-l080-v1-1-90f7309990ea@illinois.edu>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,123 +124,114 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-b4-ntfs-delalloc-fixes-v3-7-874d34a6f1fe@proton.me>
-References: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me>
-In-Reply-To: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me>
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3638;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=QYrY3PPRwc1pxE1XgYFpRxvEIryQYj/9Bk2ICaRmWlw=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmzeog8XSifrh5yrKbRvsJLVSyqa6c5yfyffgedB9zibb
- ocYuP3vKGVhEONikBVTZOn4fyPEJ+Tbp2VxWn0wc1iZQIYwcHEKwERWZzAynJKI5Jro3LQiWnJ2
- YZ1VY4K1S32+drZe+XEuzTxbrndVDP9LpVsMStUSZ7NoNHEEn7Ccvq3ii0vm8cYdieFFM6YHvWQ
- CAA==
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Hi, thx for the patch.
 
-ntfs_rl_punch_hole() and ntfs_rl_collapse_range() advance the lcn of a
-run they split with "if (lcn > LCN_HOLE) lcn += n".  LCN_DELALLOC (-1)
-is greater than LCN_HOLE (-2), so splitting a delalloc run turns its
-tail into a run of real clusters starting at n - 1.
-ntfs_rl_insert_range() advances it unconditionally; its callers insert
-holes, so only a hole split for a non-hole source and a split delalloc
-run are affected.  ntfs_rle_lcn_contiguous() has the same problem and
-can merge a delalloc run with a following real run.
+On Sat, 2026-11-28 at 21:11 -0600, Weidong Wang via B4 Relay wrote:
+> From: Weidong Wang <weidongw@illinois.edu>
+>=20
 
-The punched-out part then goes to ntfs_cluster_free_from_rl(), which
-frees clusters that belong to other files or to metadata, and the part
-left in the runlist maps the file onto them.  Delalloc runs normally do
-not survive the writeback that fallocate() does first, but a buffered
-write that fails after ->iomap_begin() leaves one without dirty folios
-(fixed by the next patch); FALLOC_FL_PUNCH_HOLE or COLLAPSE_RANGE
-through it then corrupts the volume (ntfsck: "Found 1 inconsistent
-bitmap block(s)").
+[=E2=80=A6]
 
-Only shift the lcn of runs that have real clusters.
+>=20
+> The fix and this changelog were drafted with AI assistance (Claude Code,
+> with a second review by OpenAI Codex), then reviewed by the submitter.
 
-Fixes: 11ccc9107dc4 ("ntfs: update runlist handling and cluster allocator")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
----
- fs/ntfs/runlist.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+That's evident from the *very* verbose commit message, which I think
+should be slimmed down a bit  :)
 
-diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
-index 76ba6ab72b..1e87db35ce 100644
---- a/fs/ntfs/runlist.c
-+++ b/fs/ntfs/runlist.c
-@@ -1770,7 +1770,7 @@ s64 ntfs_rl_get_compressed_size(struct ntfs_volume *vol, struct runlist_element
- static inline bool ntfs_rle_lcn_contiguous(struct runlist_element *left_rle,
- 					   struct runlist_element *right_rle)
- {
--	if (left_rle->lcn > LCN_HOLE &&
-+	if (left_rle->lcn >= 0 &&
- 	    left_rle->lcn + left_rle->length == right_rle->lcn)
- 		return true;
- 	else if (left_rle->lcn == LCN_HOLE && right_rle->lcn == LCN_HOLE)
-@@ -1832,7 +1832,8 @@ struct runlist_element *ntfs_rl_insert_range(struct runlist_element *dst_rl, int
- 
- 		i_rl[0].vcn = start_vcn;
- 		i_rl[0].length -= dst_rl_split.length;
--		i_rl[0].lcn += dst_rl_split.length;
-+		if (i_rl[0].lcn >= 0)
-+			i_rl[0].lcn += dst_rl_split.length;
- 	} else {
- 		struct runlist_element *dst_rle, *src_rle;
- merge_src_rle:
-@@ -1988,7 +1989,7 @@ struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int d
- 
- 		(*punch_rl)[0].vcn = start_vcn;
- 		(*punch_rl)[0].length -= first_cnt;
--		if ((*punch_rl)[0].lcn > LCN_HOLE)
-+		if ((*punch_rl)[0].lcn >= 0)
- 			(*punch_rl)[0].lcn += first_cnt;
- 	}
- 
-@@ -2008,7 +2009,7 @@ struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int d
- 
- 		new_rl[new_1st_cnt + 1].vcn = end_vcn + 1;
- 		new_rl[new_1st_cnt + 1].length -= first_cnt;
--		if (new_rl[new_1st_cnt + 1].lcn > LCN_HOLE)
-+		if (new_rl[new_1st_cnt + 1].lcn >= 0)
- 			new_rl[new_1st_cnt + 1].lcn += first_cnt;
- 
- 		if (one_split_3)
-@@ -2136,7 +2137,7 @@ struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, i
- 
- 		(*punch_rl)[0].vcn = start_vcn;
- 		(*punch_rl)[0].length -= first_cnt;
--		if ((*punch_rl)[0].lcn > LCN_HOLE)
-+		if ((*punch_rl)[0].lcn >= 0)
- 			(*punch_rl)[0].lcn += first_cnt;
- 	}
- 
-@@ -2150,7 +2151,7 @@ struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, i
- 
- 		new_rl[new_1st_cnt].vcn = end_vcn + 1;
- 		new_rl[new_1st_cnt].length -= first_cnt;
--		if (new_rl[new_1st_cnt].lcn > LCN_HOLE)
-+		if (new_rl[new_1st_cnt].lcn >= 0)
- 			new_rl[new_1st_cnt].lcn += first_cnt;
- 
- 		if (one_split_3)
+>=20
+> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+> ---
+> The case of a detach while the device is still disabled (failed resume)
+> is left out, see the commit message: it would need a pci_is_enabled()
+> check in pcim_disable_device(). I can send that as a separate patch if
+> the PCI side agrees.
 
--- 
-2.56.1
+That's not a good idea. This intertwining makes the API inconsistent.
+
+Instead, pcim_disable_device() should not exist / should be deprecated.
+See below.
+
+>=20
+> pata_mpiix never enables the device at probe but uses these helpers;
+> that older imbalance is not touched here.
+>=20
+> Testing:
+> - Compile-tested on x86_64 (allmodconfig, W=3D1):
+> =C2=A0 drivers/ata/libata-core.o drivers/ata/pata_cs5520.o; no new warnin=
+gs.
+> - checkpatch.pl --strict: no errors or warnings.
+> ---
+> =C2=A0drivers/ata/libata-core.c |=C2=A0 8 +++++++-
+> =C2=A0drivers/ata/pata_cs5520.c | 12 ++++++++----
+> =C2=A02 files changed, 15 insertions(+), 5 deletions(-)
+>=20
+> diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
+> index f41ab71fc9e2..587a393d2753 100644
+> --- a/drivers/ata/libata-core.c
+> +++ b/drivers/ata/libata-core.c
+> @@ -6622,7 +6622,13 @@ int ata_pci_device_do_resume(struct pci_dev *pdev)
+> =C2=A0	pci_set_power_state(pdev, PCI_D0);
+> =C2=A0	pci_restore_state(pdev);
+> =C2=A0
+> -	rc =3D pcim_enable_device(pdev);
+> +	/*
+> +	 * Balance the pci_disable_device() done on suspend. The devres action
+> +	 * registered by pcim_enable_device() at probe time is still in place,
+> +	 * so do not use pcim_enable_device() here or one more disable action
+> +	 * would be added on every resume.
+> +	 */
+> +	rc =3D pci_enable_device(pdev);
+
+So will pcim_enable_device() still be called somewhere else?
+
+I have thought about the pcim_ API a while ago, and my opinion by now
+is that drivers must either fully use pcim_, never undoing the actions,
+or should *only* use the pci_ functions.
+
+IOW, who wants unmanaged behavior should not use the managed functions.
+
+Especially, functions like pcim_disable_device() should not exist IMO.
+If you want to disable the device at any other point in time than
+driver unbind, then use pci_enable_device() + pci_disable_device().
+
+> =C2=A0	if (rc) {
+> =C2=A0		dev_err(&pdev->dev,
+> =C2=A0			"failed to enable device after resume (%d)\n", rc);
+> diff --git a/drivers/ata/pata_cs5520.c b/drivers/ata/pata_cs5520.c
+> index 3163c8d9cef5..4337db7f9359 100644
+> --- a/drivers/ata/pata_cs5520.c
+> +++ b/drivers/ata/pata_cs5520.c
 
 
+ata_pci_device_do_resume() is used in 28 files. Will the parties other
+than cs5520 be affected by this change? That seems quite likely.
+
+> @@ -225,11 +225,15 @@ static int cs5520_reinit_one(struct pci_dev *pdev)
+> =C2=A0{
+> =C2=A0	struct ata_host *host =3D pci_get_drvdata(pdev);
+> =C2=A0	u8 pcicfg;
+> -	int rc;
+> =C2=A0
+> -	rc =3D ata_pci_device_do_resume(pdev);
+> -	if (rc)
+> -		return rc;
+> +	/*
+> +	 * The device was not disabled on suspend, so do not enable it again
+> +	 * as ata_pci_device_do_resume() would: that would leave the enable
+> +	 * count unbalanced.
+> +	 */
+> +	pci_set_power_state(pdev, PCI_D0);
+> +	pci_restore_state(pdev);
+> +	pci_set_master(pdev);
+
+That change looks suspicious. I would expect it to be unnecessary if
+all that were changed in ATA were replacing the pcim_ functions with
+the pci_ ones.
+
+
+Regards
+P.
