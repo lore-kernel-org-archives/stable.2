@@ -1,124 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057233;
-	b=A5iQe32JCgXVJTeF9XQivVcfYhbW2PfvDwD6kR0RWBiJZQGUiLBTODPfubnFLuisdQ5M
-	 VgfN9s8Fmmeqd7epqyLro5djCf7X82QrCNcuSrShnCl4rvxMLkgjEKCw1SHLkFecJOxLn
-	 HTp3DkbE8P3PZdpij88r2iCbVy4I6JGcZSYN0/mAgJXwYagWwUX9P4EsvlmplE3Fy4uVi
-	 ritpeFZUUWIkq+yrqQrmtbGcY3vlj9psWn21doWwmYB4GVzayxX0JZBinNcINGykjqTIv
-	 8LcCXbiAGYuEMapmAKmsSqPEhnR9grdKLnoH7ySQnyQnqpZS822EMOCJRNDG54p7xxg==
+	t=1796057291;
+	b=LPLUzrJv66UdSHsweg/uPdlTLrOdeHjl+op5spJB06wCzIxbSKxMVGBnj1TJE/aaqxvF
+	 w4P+js5hIv/fimW7OF8hfCrxMP9pBZXBPTeCtvBhpngdMY01jQY/At5NieuJD4UFeGP/4
+	 sWLgtmD6bFk9VLIfy1rZtQT/qnoA9zog2ax5CSa700P2ERxvD4nGi9xGGlFWCsGAfacSe
+	 MXU6DlGYqIIDGu0YvuX9ZLDUjH90KezNZl7m75769oQvPPc0hGkkgTtVU+ma6Ss27wIOe
+	 iGvPjPhD1WktKZk8xt7JfTbUEuxJhjQG6KGPUs74WECofduG96AIkDF0KlC32BrwZRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057233;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=R9N9YnOZFX984/dyxCOxd80P6hbJbsbMPxRdBzLvUdk=;
-	b=WLZO7hABDz/+tJPcgrh6pZUf3TTqpGNNOjAWI16EWEHhSIpZHxGUwMzzkiAhUDrs4mmG
-	 Nn7jQW18SAgX31qmSR4xb1s0uFDpzxdJ1RJCXl8XPI151cblmg5fNeHw8VxO17pX6NrBk
-	 1e4V5r07FmxjGxHXCKWtWwQeoBxfGwEwr3tTrV5DxJMt94Zl31RPp3zdO9p/XSNqeExjR
-	 i8mdLW2UN8YkvGU7K8M/D3jOnGvLfH0aXprcE92WST24Bv0GiuaP4QNcxnykEF1RRKBAk
-	 U4sWd03fvjl9YgJFw0aQmN/zr0X31JDm+WI5sUGrsJ6EBQ7vTKyxXgwZ4vJNqiVfI8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057291;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=VT/yqZgQa+xqyP2Za/X+PSosvR0EKi0aDfPOyQqD/zQ=;
+	b=M7wWIT/O+nGj6SKK2YiYLdiAza+mnrt/zaEoKsa6zV/VV2pfyhSy9wHbtUzVK88sMDYB
+	 HTLUjiPbRuj1rRs0YQ4598W8kg2fmaa8Qje4IbluTU0WTTtnIl2bI3uJt7Ws/b3ItuLNo
+	 APFM59GGhGj/NFX6V/Nd9rdPIUf89X6RIapwXWW+qf684Sa8Ga13deGhUsCGQeUvXrY0H
+	 JcXpwRtuUPYByQuKHdYk4rPLhpEDj/1j/LKxMKrVXNME6b+dG0k/hBJutxYaAeExrZqBW
+	 HoyBcF74zH1sFRLUCTVtBRUW3vM5CZf05T3Vm41qK8pc3MccNwWlo4yDHoAseiss0kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mbcx7ZAI;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Oo4syQQj;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tWo5jrxl;
+	arc=none smtp.remote-ip=203.205.221.242
+Received: from out203-205-221-242.mail.qq.com (out203-205-221-242.mail.qq.com [203.205.221.242])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A647D606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 16:47:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A647D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47299606A31C;
+	Mon, 30 Nov 2026 16:48:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47299606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Mbcx7ZAI;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Oo4syQQj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796057231;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=R9N9YnOZFX984/dyxCOxd80P6hbJbsbMPxRdBzLvUdk=;
-	b=Mbcx7ZAI5UMxqhFRxyMkRVaa8UtYZjfR8HWMhgQ1xS/aEEbZyFCh+ZbOepxqyJ9BNBcOI2
-	jIgvrDR2t2HTvFEKsJKwtJW3MWW2ou/qAQp96idx8L8DKChgHFeXj4dF+3jzu5B/vpClZd
-	mkG6wie1PMTKLgSkrae2w2NG08kTenI=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-473-gJTg8bNwPguXusaLS08KWg-1; Mon, 30 Nov 2026 16:47:10 +0000
-X-MC-Unique: gJTg8bNwPguXusaLS08KWg-1
-X-Mimecast-MFC-AGG-ID: gJTg8bNwPguXusaLS08KWg_1796057229
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb6517ed8bso15794415e9.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 08:47:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796057229; x=1796662029; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=R9N9YnOZFX984/dyxCOxd80P6hbJbsbMPxRdBzLvUdk=;
-        b=Oo4syQQjpXz0qYSgsiA3RljGPCZiTjjJTtGYkqzSssr3d/M3hsXrxL9SsghBY7wkS3
-         M8xX/VoS2nJtWTfWpFE65A21SLYAEMMEno/FJjmoH5aNjpsnorfZdZ5a/zTJlQEf8VcA
-         397JSzfMxCRmdfVCW97wPQB6s2f8mnYm03iJyUrqb5eUnFmnI4Yt4SsIRWPQ1wmvx1ma
-         vR9Sh3zb7McauXDaZdlshAE15z0QbM3AtF9rNp5C1tzFOso5XkAkSlGxdS4p0ufj33ji
-         QUXIvT2tjN7RzskG5zj3RAFBwDTRn0FyUgmc3YkjUSOa9BuEy2col6HIVLI37oz4v0f/
-         9kCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057229; x=1796662029;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R9N9YnOZFX984/dyxCOxd80P6hbJbsbMPxRdBzLvUdk=;
-        b=zv7qKzdBEWs1dnLbMTh1cj/CPnyXW+zZpsj8Z+cHtzMRd824WODgOyrdJZ3vYw1DTW
-         wRFqyMXyJzXUR9QZo3K7zMqeWSodnrNQqkG81jkH26pMQ56rxM4YyvWt7TktiXgtoLxv
-         YhF1OMbvTxhQMeCV9Krs7h2mcKAbuuxd6FNmZts0T38MOtqjE2lweYK3TJBAfM2gtzCt
-         jJstoE9cvgRyXYE7NAy6oHWddyKfkbxQVnOdFCAJgeOegL3C0I3UZxniWBHtFNDsMEDg
-         Tu6OOmUr4ZXDLEWY8ZOG+mRhH2xkgKshETV1azFwWnveoZbByIBoDPpPpXvT8xUQonVR
-         j2dw==
-X-Forwarded-Encrypted: i=1; AL+hErH8yChj31g582ao9dQ+6Q82Az+wLNn+peUP3bFLO7KGX1OXdkuX0J8XMmEdQlBsM579Iw/U9ow=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/xN76Yx4NYd6zvH1YHN9yufP0poxg4A3viqTotlbNHcQEfx4pq
-	AigBRdYl3IUQ5rtNG9jM2IEiVzANSCm4qc56y8+29m6DFnktHdW/eIkFLym5J5LdEPVW2221KaS
-	i7WW1PjYv/oUlJy9e3SzZqMvE6vm3eca5EalzzhexeKEmDd0WiG+F/gRo1g==
-X-Gm-Gg: AZFdTZcYs0S1ZsO3y8myDk1XYzdti9g9mXJo4dlA7/fKfdyX8sJAmWVcrkxq7YFeNu7
-	4hgKmiNRm7ynU28WHsdb137zaAKMTnk43CbKSABm5eZs6g3W69HXLgKLuf1E+EJ1CwrfGIrT0I/
-	spu33MH1v//Dso9ty7vUKGXxYi6tXBNZtZtenB8RftFaXXft6/0etanVCr+kVY5SZjczQWaf/eT
-	bsB0j7c5+cy47A7C6KUAKfa2zEscS8RdSwJ82GIh/WyztOYa6dMkX8GBmiM5TxIAOQCm+7slzNY
-	Jc+SjPzvYRV5q6WWVYyeNI+phMD1IPFNN0+L98Rnms2/Kg7Koqoh8dZSbwD4o2valM1KgckLMxl
-	wWw2lCm5HrFT0RUOGKgT22EfWdYK+E6Cc0NkvqfTi3eH4udgIoVAwPVdmcDHA0iGTFMPJk+vC0k
-	BDtAs5
-X-Received: by 2002:a05:600c:870b:b0:4bb:c3b3:13c3 with SMTP id 5b1f17b1804b1-4bbc3b31449mr84436375e9.32.1796057228831;
-        Mon, 30 Nov 2026 08:47:08 -0800 (PST)
-X-Received: by 2002:a05:600c:870b:b0:4bb:c3b3:13c3 with SMTP id 5b1f17b1804b1-4bbc3b31449mr84435985e9.32.1796057228439;
-        Mon, 30 Nov 2026 08:47:08 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8533579csm802328665e9.2.2026.11.30.08.47.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:47:07 -0800 (PST)
-Date: Mon, 30 Nov 2026 17:47:05 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH v12 25/43] sched/deadline: Count the 0-lag time from the
- next period
-Message-ID: <aw2oiW0VDlbUiq7N@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
- <6d4923bb2cc2d45c2b06e81a9246a77bb9c60cab.1795771148.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=tWo5jrxl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796057281; bh=VT/yqZgQa+xqyP2Za/X+PSosvR0EKi0aDfPOyQqD/zQ=;
+	h=From:To:Cc:Subject:Date;
+	b=tWo5jrxlaZ8zOdHBHYQSJwszOTf3yHVWkB3M9at2tEE46OW/39T9mVP5ZlHgAKEFE
+	 sPJqoAgj8ZqxqqboorQus7p3oOqWG+fZUcG/bHAFswXpx2aW7Xm9kDzHqF3Eiisqed
+	 ttcLyqrB278nFU6yDeIUuPxbXIPms0F3JTg8aTyo=
+Received: from AllGood.lan ([125.70.184.188])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id BFA0E07A; Tue, 01 Dec 2026 00:47:58 +0800
+X-QQ-mid: xmsmtpt1796057278ta5e98g26
+Message-ID: <tencent_7048A33B7DDBFA09F2FCD59C861F8E211305@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznmJf3/Bo/b6xZVEx+PVadAxFRgZel11xVX2Dbqn3nVa79hudDXC
+	 8aVj+vqBiw5u8Iyq6YI4nYnCS91yHDnNm+cFXcAxUGAVTQFFzYmgQtZt04WGDhU77aBiBI2qP6GC
+	 CYwWTt1AfDXZKZS7TMGcGgt9VPLwWjIUMbXAZ8BwK8vKdjkgibGwF/6AOp23ibbumWQwhcXC9XkQ
+	 amzmATplGcHC6UCD+lmZc+VxrYy1cVPuZmb++u2CTETxUFzCCm6teGBIcuBKhI+GXVNbgHJn0ult
+	 S9h9bITN/vrlJT5eArjTd3Tj/gC3t/muJBmby/xjUXHdz5WgSJdLJlGcvPDWBtNQsXYfB7YUIw0m
+	 Bei0gt7ubUwdKJHh+XXjINpMxsz0GfHRQdoHvOWs9U/Etb3CDedJUJLQnWxJx1aQH7EvniND6FEG
+	 4YC7Gs3HBT+OavYXbT1QVbbR6n2L7qP49CY4iD4JpYYQr602XKL0H7iNnf2c0+pTjL8dWGeZ3K9i
+	 +jepm2+cadC1KY2Z7pIXGNBZMGpEA/XC5eqXPOX8MDaku6H4hV0i29FuV/FfGiPp51VqJvfzR75L
+	 MoT2/RfuUHwhi7+a5c2RIG76qNwpaAX7sp/2LJ2w6STFPgdeHLltMuUAgCoNshqRbyTJCDgi2bVb
+	 J0N4/wLkk7/zXHVUQPDgF+RELpYQMm0MQJv/hVNBAm22Td2XI2baEX/z8Wy2K9iwKlVKg3hZYVNL
+	 vbRSed+WKzWeOKT/6ByYaXNPUfua2MFVKWaG5auJkxXmvRK/jIu0p8KAebgzYgNMge7Hggtessc0
+	 nXVp0VN+6FaU7KqPvIuQ40U+vkgq5cleem7u+Vnpo0ejyGxr/1rcusthEq/8V+5jUrsjxoYJ1OVn
+	 YjlKoXJYzIWW938ncl3suKWX7NDtWiYi6GnYoLmvQksBbwSvUbD9gItqyeifwGjAy6fYHjFfIPbj
+	 tvM88YtpbILTZ/LTimOF8pvlGSY4oH1WaC4tEBXvdXbyVr4GmdtOf/5P2+OvIALoM3wld8JIPDgi
+	 FflOk1DBA2oeSRiS7vrLaz6wtB8CQWeGZ74n/fTCeVIrUbIRGsfccimf3PlUM=
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Lin Huiyi <xinghui79@qq.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: linux-pwm@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	Clark Wang <xiaoning.wang@nxp.com>,
+	Lin Huiyi <xinghui79@qq.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] pwm: adp5585: Fix uninitialized variable in .get_state()
+Date: Tue,  1 Dec 2026 00:47:54 +0800
+X-OQ-MSGID: <20261130164754.703055-1-xinghui79@qq.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -128,51 +80,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <6d4923bb2cc2d45c2b06e81a9246a77bb9c60cab.1795771148.git.mathieu.desnoyers@efficios.com>
+Content-Transfer-Encoding: 8bit
 
-Hello,
+pwm_adp5585_get_state() reads the PWM configuration register to find out
+whether the output is enabled:
 
-On 27/11/26 09:35, Mathieu Desnoyers wrote:
+	regmap_read(regmap, info->pwm_cfg, &val);
+	state->enabled = !!(val & ADP5585_PWM_EN);
 
-...
+The return value of regmap_read() is ignored.  When the register access
+fails, regmap_read() returns early without writing to *val, so the
+uninitialized stack variable is used to derive .enabled.  As the function
+still returns 0, pwm_request() caches the bogus state in pwm->state, so a
+failed read is silently reported as a valid state instead of an error.
+The two preceding regmap_bulk_read() calls do propagate their errors,
+which makes this one an oversight.
 
-> Fix this by counting the 0-lag time from the next period, with
-> dl_next_period(). Update the formula in
-> Documentation/scheduler/sched-deadline.rst too.
+Return the error from regmap_read() instead.  pwm_apply_state() and
+pwm_get_state_hw() both handle a failing .get_state(), so propagating the
+error is what the PWM core expects.
 
-...
+Fixes: e9b503879fd2 ("pwm: adp5585: Add Analog Devices ADP5585 support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lin Huiyi <xinghui79@qq.com>
+---
+ drivers/pwm/pwm-adp5585.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-> @@ -1756,7 +1764,7 @@ static inline void dl_check_constrained_dl(struct sched_dl_entity *dl_se)
->  {
->  	struct rq *rq = rq_of_dl_se(dl_se);
->  
-> -	if (dl_time_before(dl_se->deadline, rq_clock(rq)) &&
-> +	if (dl_se->deadline && dl_time_before(dl_se->deadline, rq_clock(rq)) &&
->  	    dl_time_before(rq_clock(rq), dl_next_period(dl_se))) {
->  		if (unlikely(is_dl_boosted(dl_se) || !start_dl_timer(dl_se)))
->  			return;
+diff --git a/drivers/pwm/pwm-adp5585.c b/drivers/pwm/pwm-adp5585.c
+index 9a1dbba75b..5d6187255d 100644
+--- a/drivers/pwm/pwm-adp5585.c
++++ b/drivers/pwm/pwm-adp5585.c
+@@ -143,7 +143,9 @@ static int pwm_adp5585_get_state(struct pwm_chip *chip,
+ 
+ 	state->polarity = PWM_POLARITY_NORMAL;
+ 
+-	regmap_read(regmap, info->pwm_cfg, &val);
++	ret = regmap_read(regmap, info->pwm_cfg, &val);
++	if (ret)
++		return ret;
+ 	state->enabled = !!(val & ADP5585_PWM_EN);
+ 
+ 	return 0;
+-- 
+2.56.1
 
-Nit: the patch also makes dl_check_constrained_dl() skip a task with no
-period yet (deadline of 0), which could otherwise be taken for one in
-its constrained gap right after boot. That isn't obvious from the code,
-so maybe a comment before the check, something like
-
-	/*
-	 * A deadline of 0 means the task has no period yet: this enqueue
-	 * starts one. Skip it, or the check below would see a deadline in
-	 * the past and, while rq_clock is still below dl_period (right
-	 * after boot), throttle the task until a next period computed
-	 * from that 0.
-	 */
-
-and a sentence in the changelog?
-
-Apart from that, this fix maybe should go at the top of the series so
-that it can be picked up more easily?
-
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-
-Thanks,
-Juri
