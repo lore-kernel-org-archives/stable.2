@@ -1,77 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058742;
-	b=ycVFXy4IMZMmQ5YVgXVOjiZRgXtB1aYVq2fzsv2WeQFsGcJVoiWuUvUoN/MI0wFQ+pGy
-	 SDNHcwf1j4fQjJ+RCncsc8p+bagtS9Z5vE6xzIo4vV9hJrydJvYzdnAJaLsgv00Fp5arq
-	 Tp+WxFuz4cziCJeh1a3dHaMqshacZZRILZRSKxDOce2hwL8I6H/n2vJsR/5o/0u3H6ncj
-	 87OybEuMW8dGOfSdVLgg2A/BRWkRBf9UtnvwqfPVy+y5lle+IyEig6gJXlwidXdXrxNfE
-	 yVo0lAyXG9clEJyRU2Wkqq4LHJGRgyEFjphxyaXbiRSSH2Lek6bmpBWxGaNJwDPR1oA==
+	t=1796058783;
+	b=GBIW7I7PIEaKUkg28echyW4rz12XJUjXAeJHfmUzLf1VD8EQeZtN7v/V4VNRTzIlB6on
+	 0X6M1SyHotjd/aW11MRtY8GzNL9tFNP2KvViq1d3oLCLBw/sGF96VraIpgjZwE0+qwLzQ
+	 s3fGNaxdsti5yuXZFAzT9xndd/EHtNEU9ybEf6ZooxJ5dd4m9HjAk0L60FcHXUb1HFr3K
+	 adkPGHKgN+U00DrK7GzckLH90AQ4x0GU5m6PvzBT264GZEW3OU+Cr5uiT6kuXspsF/2Ig
+	 SS93bVoCIFDOPfuhaPfw/tbNHdB3Y5mesvuvHndj9TbuznaAWqDtojs9HaAtcHFtBSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058742;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fwIV50CKZAqIlGxuRbGyk1tVL6B/OomxNclO4iuGbhs=;
-	b=krZLa7WSboVFXi/N34va9ahtN3awA0ZCqlech1EtaSCwfu63XmBJ92WMUlQQAyccJaV+
-	 G4T/Y2JD9ULlYYREiz6Hmc4CWh96ceCqxWZmeC/b+8uswB81NEQO/IbvrnJm+H2pLQB5B
-	 77SSpsSMhmlSVdG9Dp4rGU+AskQF7Re8OyGwqOVzV3Lyyx2T8E5tFykpQk6hFk0ddwotA
-	 qvrcm6OarNBxrJmXOqR9mK3IeWb/suZXa9GlNhgWsmbYUamR02RrIM/RUsMudN1DaGtbi
-	 0EXf06Jo4A66jO15Cc2Eadu8w+1vGzNMXID7PsFGiml12/PWqAcYxE1Yl/+efhIJ2OQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058783;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=LIZiLzghnMX05X7ybNG/eEgWjIa6oec3kNW+5rmb7nk=;
+	b=iZL8VwRkJw9Svrpd3fwmoIgwp2LTxkgoJwjszn77RifxKar+e+4Y+iJQDE0oHj8y96GG
+	 V3JEbGECDN0wvZJxok1P/kSFjRPbhGY62sPk+1dH3u0yls7JzkCf3p2nnhSFQreyjtWu0
+	 xF5T2MwIl7PM4mmRC67D3+Y1KMRVxM/hLJy2qKYdmlBysz6CbgGhUe/FzUbnxQs1NzQ1S
+	 Yi/1oKkszfrcetkZ7K324klAXZI1IH0d/kAQ2qyeFbOrASInMOsQ12HQFdpBoXaYeEZ2M
+	 rF0ZnKPnBumCKMalfyjt4XnwTv/nPMMEH8RV5j6oDv3gbeWYDomyFc5gHNCzBUPrmNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gHPrPtML;
-	arc=none smtp.remote-ip=203.205.221.233
-Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com [203.205.221.233])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQKvG8Ef;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCE9606A31C;
-	Mon, 30 Nov 2026 17:12:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBCE9606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3536B606A320;
+	Mon, 30 Nov 2026 17:13:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gHPrPtML
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796058732; bh=fwIV50CKZAqIlGxuRbGyk1tVL6B/OomxNclO4iuGbhs=;
-	h=From:To:Cc:Subject:Date;
-	b=gHPrPtMLQyAk6wZ1p2kjrb/v/32MGHHO8COumQqDYIszlm+XTIDexSenPQtoPStVo
-	 GALAyea/7W2lE9fDZX0XrAHyV3xZmIKitsnKbQFM8XooZUqj9DND8+vh8AGw+3FEF/
-	 KgFSabbkXn5c3tpPrP9mA2LnGUe4deRdH8xJaWbs=
-Received: from LAPTOP-A8STVENV ([117.147.100.214])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id 30984655; Tue, 01 Dec 2026 01:12:09 +0800
-X-QQ-mid: xmsmtpt1796058729tpeevlkea
-Message-ID: <tencent_D3981478EA93B70D92D9B37ACACD5DB75108@qq.com>
-X-QQ-XMAILINFO: N/WmRbclY25GpeN3nK4Tmd4im0xrsOggxjhl8iZD1SM6Hgjh+LNdPqappEoXdE
-	 yfkQQgmWXqNVPRdryIdLN/eIdMIjkmkkdMU8PLvYD1f06OOdIEBmmtEAEsjuyDQAiq+RlxqAo6rm
-	 B+MNCkToW1z3RhT4Gw/EQ/hASgUuLFGUaT3TfhUDEDJYiSuu7BRX1GvkGtXwbeeng/6pEqEnPHBf
-	 EaTYu6tA2iI8TgXiiPGAV+1nKkc7ZP1/Au3NAES6LCbJo0qQ7kPGSXbV1Ld5KvnKj0qhd2AP3QC1
-	 mFriWf6MQpkeKCXyelLMA8QSCB1CcCcvrI5xsxk/QD3kZImlF0cCW8wp80s9emcdgc/86CZs5SBo
-	 tcM/luET2dDIHbWwRDYhiYqdXLvMvax+Jns3mcKnQN/xFPfEjxG2dfXmpZb7KQf+Kc0emh4FRclA
-	 m/fwvOXookvNo+MWMO+D/n3A76NvNQXikJtwn0erAsRwNZhfAkxM4Co+a0CweBa97Eetp1Um10Ql
-	 oORL/7ZNpOwDXjKi7gPyQSQoptsfjuMZlhe1p7adnWKAdHOeGGMaTACuL8bekx0Wnj3TlwfxJE+q
-	 ciHqmC6WjCjX3lKJg+XeECGIugJROVRUXFE+Mz4Zn/+FtfgYElWs3sF9zk2uKVXBK/K2sDhqV4EJ
-	 hWoNMQBRcLgMLixMkdxVucJulNlBhwT/uRzZGxMa47/BCWhsdnNchKjBZPUuyHAqZFHv8EuqOcyb
-	 sWG5KcJp+qzdk9M6/jho2RqoEKKGCcw2cCAyksTTcdmJrMOfJcG36p5j55wCFzRuaB4udx/CPIgP
-	 gJzUxj1WBImaJL/RqjTADxD694cs9Nzn1x681OEHH1NM0qX8gy1DNl8T9KFe0izKZnqC3hwJxA2r
-	 hb3R8xvwcEji0BsecSMQhpsEFOA/Ppmo3QrtkwIYG1a24XosIJqlByzyoTjMZZrPj3HWQFg572Jg
-	 +gG2pXyujZnvkCBlc9VQkxW1GInJ/ksrmS1XtCQBTgdClQn/m4H/coYoAgOoSkkCtifphpgsBej1
-	 C9kJIwkhBdcxSouRRr
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Yuwei Chen <2522445001@qq.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Padmavathi Venna <padma.v@samsung.com>,
-	linux-sound@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ASoC: samsung: smdk_wm8994: fix device node leak in probe
-Date: Tue,  1 Dec 2026 01:12:09 +0800
-X-OQ-MSGID: <20261130171209.1034-1-2522445001@qq.com>
-X-Mailer: git-send-email 2.53.0.windows.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gQKvG8Ef
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3DF41F00896;
+	Mon, 30 Nov 2026 17:13:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796058783;
+	bh=LIZiLzghnMX05X7ybNG/eEgWjIa6oec3kNW+5rmb7nk=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=gQKvG8EfOBSpZfNn4AJSkBm5sVr5xbcFUlokOZnkfeR8snN4RdR08phKzVaC9tnQk
+	 F4mLOgp81cL6vWdu1NWK2WnMoLaRRLuVbrNZSfKDOiTaCp0AbygYr/kvqeBBPqEh86
+	 TZ2RAILGxIzZaejv8GRMBwQ6jJRY57REV0tQcmA+7QGDGW7C8SCnNq4np4mjbgVHCS
+	 6atjUIxM98wEFwUE2zIGnkNpuG/xf1oRKBGUjt0zFTOxE97jEhtV/ursZ30PtH5p8C
+	 ueuHq0/IFMb0uU6Wk2q0v9Pc8vSTAMNO1ckgPUKm6VOYAAhB8+K3Go5gmYLoPh//NG
+	 PK/ugCYASPrfA==
+From: Brian Masney <masneyb@kernel.org>
+To: Drew Fustini <fustini@kernel.org>, 
+ Joel Stanley <jms@oss.tenstorrent.com>, 
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, linux-riscv@lists.infradead.org, 
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Lee Jones <lee@kernel.org>
+Cc: stable@vger.kernel.org, Brian Masney <masneyb@kernel.org>
+In-Reply-To: <20261127132958.2714501-1-lee@kernel.org>
+References: <20261127132958.2714501-1-lee@kernel.org>
+Subject: Re: [PATCH v2] clk: tenstorrent: Use prepare/unprepare ops for
+ Atlantis PLL
+Message-Id: <179605877490.299249.13471450427265030237.b4-ty@b4>
+Date: Mon, 30 Nov 2026 12:12:54 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -81,73 +64,29 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
+X-Developer-Signature: v=1; a=openpgp-sha256; l=320; i=masneyb@kernel.org;
+ s=20250903; h=from:subject:message-id;
+ bh=Bm9+HITgJ2znaIoHPOrBggWUHFh5C7UxzM7vht7NKg8=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLJ51838cFpQ69znn+Y5cx80Ki7q1tAL+3cgLX6S5Mync
+ bZPXD//6ihlYRDjYpAVU2RZkmtUEJG6yvbeHU0WmDmsTCBDGLg4BWAiX+8xMszb31o4k/HLjC/6
+ letk3e9uOr36wtIPtaxC55I0ZC8ydMUwMlw+YX1hWeffhZ9Xad6Zln5C9Tj/3Kn9RU8FEs/v3rk
+ 635cLAA==
+X-Developer-Key: i=masneyb@kernel.org; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-On device tree, smdk_audio_probe() takes one of_parse_phandle()
-reference for "samsung,i2s-controller" and stores that same pointer in
-both the CPU and platform components. A failed card registration only
-printed the error. The non-DT path does not parse a phandle and is
-unchanged.
 
-Release that one reference on probe failure and on unbind.
+On Fri, 27 Nov 2026 13:29:36 +0000, Lee Jones wrote:
+> clk: tenstorrent: Use prepare/unprepare ops for Atlantis PLL
 
-Fixes: 28a480583361 ("ASoC: SMDK: WM8994: Add device tree support for machine file")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuwei Chen <2522445001@qq.com>
----
- sound/soc/samsung/smdk_wm8994.c | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+Applied, thanks!
 
-diff --git a/sound/soc/samsung/smdk_wm8994.c b/sound/soc/samsung/smdk_wm8994.c
-index 911f56b12f0a..a8cf07313d24 100644
---- a/sound/soc/samsung/smdk_wm8994.c
-+++ b/sound/soc/samsung/smdk_wm8994.c
-@@ -132,6 +132,11 @@ static const struct of_device_id samsung_wm8994_of_match[] = {
- };
- MODULE_DEVICE_TABLE(of, samsung_wm8994_of_match);
- 
-+static void smdk_of_node_put(void *np)
-+{
-+	of_node_put(np);
-+}
-+
- static int smdk_audio_probe(struct platform_device *pdev)
- {
- 	int ret;
-@@ -141,18 +146,25 @@ static int smdk_audio_probe(struct platform_device *pdev)
- 	card->dev = &pdev->dev;
- 
- 	if (np) {
-+		struct device_node *cpu_np;
-+
- 		smdk_dai[0].cpus->dai_name = NULL;
--		smdk_dai[0].cpus->of_node = of_parse_phandle(np,
--				"samsung,i2s-controller", 0);
--		if (!smdk_dai[0].cpus->of_node) {
-+		cpu_np = of_parse_phandle(np, "samsung,i2s-controller", 0);
-+		if (!cpu_np) {
- 			dev_err(&pdev->dev,
- 			   "Property 'samsung,i2s-controller' missing or invalid\n");
--			ret = -EINVAL;
--			return ret;
-+			return -EINVAL;
- 		}
- 
-+		/* cpu and platform share this one reference. */
-+		ret = devm_add_action_or_reset(&pdev->dev, smdk_of_node_put,
-+					       cpu_np);
-+		if (ret)
-+			return ret;
-+
-+		smdk_dai[0].cpus->of_node = cpu_np;
- 		smdk_dai[0].platforms->name = NULL;
--		smdk_dai[0].platforms->of_node = smdk_dai[0].cpus->of_node;
-+		smdk_dai[0].platforms->of_node = cpu_np;
- 	}
- 
- 	ret = devm_snd_soc_register_card(&pdev->dev, card);
+[1/1] clk: tenstorrent: Use prepare/unprepare ops for Atlantis PLL
+      https://git.kernel.org/clk/linux/c/beab724407a8
 
-base-commit: 3dbdc13bd4b313b3d94c0f719378a4641a39db46
+Best regards,
 -- 
-2.53.0.windows.2
+Brian Masney <masneyb@kernel.org>
 
