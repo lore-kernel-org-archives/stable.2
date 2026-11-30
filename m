@@ -1,111 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032787;
-	b=m08NyMqIkmvLnyshGtOG2eVufR2uL72xw7uXvft0mKKs9Fkli+0vzbNthaWMP3MX7T8y
-	 gzFdu86KELbeo8E5nKXCno17L5+cs1CFJK8/iG5X/nK1iE+asBQDjoNw5VT6qTWkhGtuV
-	 aofVbiyQualOz5Nn3UcWlMi/Y2nDaDLvqL3iDtJi8bymEWbqZl2QNh8L92C/FLv5078lh
-	 wRY5sxa1LIXPwlaRobKImwkKFTfHEFjhSbBfyhL4GMR9jf8tAkQ3qHOqu9f1u70Z7RtPZ
-	 XTrs6SAfG0v+mYVlBHZyYJOJWKibirrrrSA7xRj1aWIwIctnx+jZf17PuMn9rDmEfhA==
+	t=1796032805;
+	b=YBp+ceUKMx78/W5PaD7o2lFRUTBlWo3lecgwO/c41FUvNTMUC/mUNXSQIyICjh23+qS3
+	 WQbsmNznAYkdgUcunT1wAbWmRnngbKuZKp+t+AH0cSFaPMWRwGHpEglDU/pSeB5DBXz94
+	 pWTbEDzEzPMZm88/sf0qwMBP4UKLo8KI3LJT3bznNAZAQFCOI4XYXCSyJ4sf1q9AZJOnQ
+	 qR4JJb3Oas7+C9OfKbvUd5QC54VbSW4nMf6rfxqlkCqfAnEamomoHAoHE+FolQ1EBVjn9
+	 Yy5tisFm6gJojJT+L3XzhkOj26yAR4jq1G/8+nVkuq1lOAG5UulHSHV4Ofik7v8E4pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032787;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=NxkO1EuZVIPPLP/hCNMi5HJGlHM7jvqkk7veYz6tLEc=;
-	b=Ks1alG3UFSUSM12XMOBCYKFQZ6TDFHTcIXT23VK+XI8jq+92kMA31qeZqOEVP4skFPUs
-	 KePkXTNqEZPUM3hrtEL4ZZXNpP2Yiqz1CLNFbpVPbqBXso3HH1zNMBSGJqNIYleN8cVEL
-	 HhfvV4LNlvUa7jbVvBbKesWvm2D2ozvHH5r/gIj9I42O2jcKItG1AiR7i1whJLLQygwbX
-	 +KQ8ChJF5KfBf4BxRDA+lZI+uCNF6ExygZxhUMSwFQDqsfhYzWD1V8eNN02lbHJyuxW+m
-	 efJEDnU6a0EmoE+WRtG4d0dOXAl1DmYDxr8DJNlS4V6j8/ZG0gsMQlWIqoC504498AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032805;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=r9VBV8AzkqW7Jlaxy1z8nMMr8UJc7xT2TY2Fg2KarU0=;
+	b=ye8DhO8xsfjsLwLETWpq4qhqoNKCGkhjHVMRao/bk1pTNNZp6gv8nuxg3iyJiv0n7isi
+	 yqeyyvmn4VL0Od1XPQA4fIG2HHM3b6eI4RZTi41D2dD2FfsAquxS39M+bblHBI12JP6Wa
+	 ifjaa8xBFy9fv+hFdqzF7U1APgrEwoi1Tu1AYDnud99yx4AkIhAHi/O/fwIs5eV4BmLy/
+	 VvO0T5BniSx+u53C8rnw0udwVP6K5e7Gy67S0sM3R8cFnE+X6ptChQk8bX3BXE/OKxK9p
+	 lA5p3xeilNNTFoSSE6Kd4o7zeVvMOkA+wKmd1akitGL1+ohEugSCsgUB7dP9D9pg5oA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=glider.be;
-	spf=pass smtp.mailfrom=glider.be;
-	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=GyMtcf6p;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=RJKsSQzu;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4E60606A336
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 09:59:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4E60606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=GyMtcf6p;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=RJKsSQzu
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id 1FA321303372
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 04:59:46 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 04:59:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1796032776;
-	 x=1796036376; bh=NxkO1EuZVIPPLP/hCNMi5HJGlHM7jvqkk7veYz6tLEc=; b=
-	GyMtcf6pHfzcwGKaecvQvbxhnjtL//oBsXrP6I1M01PpHBVD2m2/YzQZYHP73zGk
-	nEEteCPM2fWsdr2JiVX6MFpm870fligGXPEG5X6ulTmRgTP2PUs/6Y5KIr3Ftv3z
-	Ozj2a/BMAL3+tgjBPRbq9KlUGSUpm9nY0JweJqKZd53ZLQ2oU5zMDS+n/5EU7jfM
-	w92VN2ZgfsuPnuwe6ix8d8qXqdiSLYoi43bUfYiTSDbc8we/24K/cunEN8INFLhg
-	kdqmRzr+Q0HRIC1tUwavdNZuDpXe51afUWi/Am4ed45KhO6fOGZ8UmIusgYXx7j1
-	eoYG/jMcEdqx0f0HwCLJLg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796032776; x=
-	1796036376; bh=NxkO1EuZVIPPLP/hCNMi5HJGlHM7jvqkk7veYz6tLEc=; b=R
-	JKsSQzuC+r6tLv6TjMcxVl13Ip+lPwcZIq5hmb3nkEDWORqZOCu18/emo+fHOV6r
-	x2xEqdjdxioG4A3Ee2P+ggYXHwDFQIg+ln+StU+7FpYKPTUArtzI2dm6H29tSjPi
-	GK8T4wjeZ7ojPNXbaMjRuoUv8k5QHJH1/MeVwAhqAaREOtqPz1u59Axrjdsu+GVV
-	7o0hqITZTm98pUKY/CSgV1YXpezDbhwC3uaM2WG5C9BW/4eZ8YUCEsWCah7uS9MH
-	UyWiimGA6xjBaLQXz+v7ckVc4RmIiy3RWKtc5fwZsycIzKSNxPaUf0MxAJlsijgV
-	AHIAPKzPUhwx519G/BUqw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=glider.be a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796032776; d=glider.be;
-	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:ln/2x1I72jAwquqg13cWwDnQGPwUOdtnYdeaqX2EUcuqJUe
-	HBz876CcTtoeul2ujwGUn73GUfsPVuWvGwvHi8gr3mWd51uwp56yaWUbxzb+D7tF
-	IEPCvMsjcJswRPCKzUwJI/8EQrpRCjjTWV2qiLDTRx5TvqPek5aFO8tqviM6Elmn
-	KaXRHXcnAnCmi5UIGVY67Eijdoo6JAqNPFCAf1eWm3oW5rk8GhE1ZbY0sepVOEmg
-	HEAfILuBDKLHZf7ikgoNmx7FyvSshUaouX+rHOw73ljG8Gkap78dfn2y9pS4rG40
-	gNQx9eupWbOMnX/ogGC3+L3Ew/hSrKUjQAzbf/A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:A9h9qRSqwL2oj7DZc1RXXAlyAIyaRnhwST69XIIpGrM=:XG+ZNwwVONmI7vDxfYGwFNGWuB8zsW94Xmgc0O2CGr4=;
-X-ME-Sender: <xms:A0kNa9Yf_a0IwDev6s-pErd33rGffFELY5030n8I0ofUIZfICp-xhQ>
-    <xme:A0kNa_OlN0iIJX_FlXP21r0jnd6DpU06neWNR3HjFEyeuvOceO2MYlotMF8CVFie-
-    wyTrCeM16KrwRjxaytZ1nPrrDQK5L6uFu--kGVRei-cTJPvTdSDpEc>
-X-ME-Proxy-Cause: dmFkZTF+xlKuuAsalQmiVruvvMLHOBHUC7g8U18QNXONU0rPx2dqNG0xsfiWwOAeZQRcGM
-    Vf/vPtSO/MMWf89bYh2aSncke/toO3PfTv3K0zZ2ihh0OlQLcO4/mUdPvrBwzritpOwY99
-    HwyPjLgMLAUYocwaYCsq+Wlfxec1QvbfzVLn1oeB5hECRFeOY4cnODQq8dAa6X5Fei57mF
-    Fv4UoaMKpanqn7K/lvsKHKJ3Ge5WfyA90ebycidTBlqgaBpq3v1Cv21Eukh7+RbWI4EMa5
-    /zjAQ3MRWjeZVzudcEnosm5L1KlQyGLknmWAZfO4HqyAVHf4JO/o2YqtNNsogA3T8nRwKs
-    v3+I0+80ZICC/pjtR2JqwMbCC4AyI/kjzTRop4f3QBjTXCnMJ40b5igbW7Mzo2N+SP9wJu
-    28kbJwLKwIavRlbYfNuWpHNMfqb+NfwCBVcym5JAIKkR3Vx712dgUB9AdxEFYs10TpFfcq
-    CDYiZNrWvlKpOiKaph24B918xY5hRHzhNuHpMWk5O7mIfozicLd29E3j2cge8E6sx386Ao
-    wuVChaqyHw/rITkFShI6049xAFUVdprgYCaqumjQ/FZko0ZttIHiaHDh1ScKf9BfLYsKQG
-    4RG/7aAKcN+NRUBjPKA7lKzMzbLTUJXc0kO2S31EnYO0sdp6D9KrMGIZH7Ew
-X-ME-Proxy: <xmx:BkkNa3GlhIiIt_q1CBplgZUCesqk9llKmiRQUIAePGk8A51p6lBetw>
-    <xmx:BkkNay010K6eFh4JVTlKNDc9jvaLMaErzdEO2lT54D6-SGCrQTH4AA>
-    <xmx:BkkNa_8t5f8JSINYuvoJXNBXjDlhMfe-EwpBtXo5i0dpI-WaNuW8Jw>
-    <xmx:BkkNa1H7YTaTxw5UCISTGjxi8A_QyZ3L2uhbjGElOLQztYhrceCulA>
-    <xmx:CEkNa1Jg4Hv4fYIRnFFR9nWLmZRaP_NW_NLQRgpcxqeSwDccULh5yQxZ>
-Feedback-ID: ia0f84a9e:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 793D3F8009E; Mon, 30 Nov 2026 04:59:31 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0F89B606A31C;
+	Mon, 30 Nov 2026 10:00:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F89B606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=r9VBV8Azkq
+	W7Jlaxy1z8nMMr8UJc7xT2TY2Fg2KarU0=; b=0fNct6Bjc4nt0n6M1rdxK3h9BS
+	YdSjv+003+kIzY34XfIcnseTxbbubbBOLqEmomtQ2aK/TPxWroxKuXCjbg/e7oUr
+	CUctxfM0EBtaql246OqHD3DFEGQKJrBt/5DbKa3weYO4U450VydTil4Ibk6p7oZJ
+	VqffYEavRfCArhqXQ=
+Received: from user-virtual-machine.localdomain (unknown [113.200.174.31])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkAmTgQYSQ1r96ZoAg--.51002S2;
+	Mon, 30 Nov 2026 17:59:53 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: [PATCH] USB: serial: kobil_sct: fix URB submitted while active
+Date: Mon, 30 Nov 2026 17:59:51 +0800
+Message-Id: <20261130095951.7095-1-25031212351@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,81 +58,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AXa3aoVbMWWF
-Date: Mon, 30 Nov 2026 10:59:11 +0100
-From: "Geert Uytterhoeven" <geert+renesas@glider.be>
-To: "Manivannan Sadhasivam" <mani@kernel.org>,
- "Claudiu Beznea" <claudiu.beznea@kernel.org>
-Cc: "Lorenzo Pieralisi" <lpieralisi@kernel.org>,
- =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
- "Rob Herring" <robh@kernel.org>, "Bjorn Helgaas" <bhelgaas@google.com>,
- "Philipp Zabel" <p.zabel@pengutronix.de>,
- "Magnus Damm" <magnus.damm@gmail.com>, claudiu.beznea@tuxon.dev,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org,
- "Claudiu Beznea" <claudiu.beznea.uj@bp.renesas.com>, stable@vger.kernel.org,
- "Lad Prabhakar" <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Message-Id: <30b8a78e-6c0a-4c82-9992-82db173fda1b@app.fastmail.com>
-In-Reply-To: <aw0ilS-KC-QhAx9T@debian>
-References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
- <20261019065025.2146539-3-claudiu.beznea@kernel.org>
- <179562477303.5580.355686478965853081.b4-reply@b4>
- <f4805e08-06ac-4668-a081-668b180422f2@kernel.org> <aw0ilS-KC-QhAx9T@debian>
-Subject: Re: [PATCH v7 02/14] PCI: rzg3s-host: Fix runtime PM handling in the NOIRQ
- suspend/resume phase
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkAmTgQYSQ1r96ZoAg--.51002S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxZF15CFWUCrW3WF17AF4DXFb_yoW5Cw18pF
+	WYg3y5tFWDXrsFgFnxJr4jvF1Yvw4kAFy7GFy7K3y3Zr43t3WSka4Skw1avry5K3srJryS
+	vFWqyFW5G3yUC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0njj3UUUUU==
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAgUND2sMQkyYmgAAsu
 
-Hi Mani,
+kobil_write() splits a command block into interrupt-out URBs of at most
+the endpoint packet size and submits the same port interrupt-out URB in
+a loop, sleeping 24 ms between submissions. The completion handler is
+empty, so nothing guarantees that the previous transfer has finished
+before the URB is reused.
 
-On Mon, Nov 30, 2026, at 08:18, Manivannan Sadhasivam wrote:
-> On Thu, Nov 26, 2026 at 07:04:28PM +0200, Claudiu Beznea wrote:
->> Genpd should also enable the power domain before this driver's probe().
->> Genpd calls genpd_power_on() through platform_probe() but the clock power
->> domains implemented for the devices that uses this driver [1], [2], don't
->> implement genpd .power_on()/.power_off().
->> 
->> On platform drivers probe:
->> 
->> platform_probe() ->
->>   dev_pm_domain_attach() ->
->>     genpd_dev_pm_attach() ->
->>       __genpd_dev_pm_attach(dev, dev, 0, 1, true) ->
->>         if (power_on) {
->>           genpd_lock(pd);
->>           ret = genpd_power_on(pd, dev, 0);
->>           genpd_unlock(pd);
->>         }
->> 
->> 
->> pm_runtime_resume_and_get() calls genpd_start_dev(), which is, for [1] and [2]:
->> 
->> genpd->dev_ops.start = pm_clk_resume;
->> 
->> This enable the clocks for us and is what genpd calls on its own though resume.
->
-> Ah, this looks like a broken design. A genpd power domain must power on all
-> resources required for the consumers to work in its power_on callback.
+A device may delay or NAK a packet, in which case the URB stays active
+and the next usb_submit_urb() call triggers a "URB submitted while
+active" warning, after which the packet is silently dropped. The driver
+also rewrites the transfer buffer and length of an URB that may still be
+in flight.
 
-You are talking about powering the domain, through the
+Wait for the URB to complete before submitting the next chunk and stop
+sending the block if submission fails or the transfer times out.
 
-    generic_pm_domain.power_o{ff,n})(struct generic_pm_domain *domain)
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+---
+ drivers/usb/serial/kobil_sct.c | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-callbacks.
+diff --git a/drivers/usb/serial/kobil_sct.c b/drivers/usb/serial/kobil_sct.c
+index 4a622cf8e6ae..a614a5cc0230 100644
+--- a/drivers/usb/serial/kobil_sct.c
++++ b/drivers/usb/serial/kobil_sct.c
+@@ -105,6 +105,7 @@ struct kobil_private {
+ 	int filled;  /* index of the last char in buf */
+ 	int cur_pos; /* index of the next char to send in buf */
+ 	__u16 device_type;
++	struct completion write_done;
+ };
+ 
+ static int kobil_ctrl_send(struct usb_serial_port *port, u8 req, u16 val)
+@@ -135,6 +136,7 @@ static int kobil_port_probe(struct usb_serial_port *port)
+ 	priv->filled = 0;
+ 	priv->cur_pos = 0;
+ 	priv->device_type = le16_to_cpu(serial->dev->descriptor.idProduct);
++	init_completion(&priv->write_done);
+ 
+ 	switch (priv->device_type) {
+ 	case KOBIL_ADAPTER_B_PRODUCT_ID:
+@@ -264,6 +266,10 @@ static void kobil_read_int_callback(struct urb *urb)
+ 
+ static void kobil_write_int_callback(struct urb *urb)
+ {
++	struct usb_serial_port *port = urb->context;
++	struct kobil_private *priv = usb_get_serial_port_data(port);
++
++	complete(&priv->write_done);
+ }
+ 
+ 
+@@ -311,9 +317,23 @@ static int kobil_write(struct tty_struct *tty, struct usb_serial_port *port,
+ 			port->interrupt_out_urb->transfer_buffer_length = length;
+ 
+ 			priv->cur_pos = priv->cur_pos + length;
++			reinit_completion(&priv->write_done);
+ 			result = usb_submit_urb(port->interrupt_out_urb,
+ 					GFP_ATOMIC);
+-			dev_dbg(&port->dev, "%s - Send write URB returns: %i\n", __func__, result);
++			if (result) {
++				dev_err(&port->dev,
++					"%s - failed to send write URB: %d\n",
++					__func__, result);
++				break;
++			}
++
++			/* Do not reuse the URB before the transfer has completed. */
++			if (!wait_for_completion_timeout(&priv->write_done,
++					msecs_to_jiffies(KOBIL_TIMEOUT))) {
++				usb_kill_urb(port->interrupt_out_urb);
++				break;
++			}
++
+ 			todo = priv->filled - priv->cur_pos;
+ 
+ 			if (todo > 0)
+-- 
+2.34.1
 
-Claudiu is talking about starting the device, through the
-
-    generic_pm_domain.gpd_dev_ops.st{art,op}(struct device *dev)
-
-callbacks, which are called from Runtime PM.
-
-Gr{oetje,eeting}s,
-
-                                                Geert
-
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
