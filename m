@@ -1,67 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047797;
-	b=pcG+C/iQ3p1wzg49QePzwiZVIqeKPa1cgxj7vPadIhwLd1B8kL32Y4OHih0pBLCXfVIA
-	 TXNCI5SfKQlwIxYclL5f8df+BmE/+Rmy1xRV+UAbonJ/aDCx7UW5mYAGOFbdTUk64h6On
-	 YvR2n2hQLo6o51gtBLkJ57TMpDVqWP47jFrAgHiqantndzNawjKNoA/SP3BuAqZmnEh/2
-	 rokTGg1GU1o/gKYbnn/eA9a8IN9QibtoCipKnXNRbHalR4kWpq94v7/HfeLrjRrH5Fgxv
-	 fDOad+iaH1RJLEJ8tQZRGo6XcXD60hPeI82k6AyzJsBCfdwRMsH6K6TsYKCsCVh/rjA==
+	t=1796047827;
+	b=fR3/ZTUEN7ywowcQCWwa4VbKqCeMyYv9tfg/JK98jKkgqr2ODPt4LTiQKgCgWjw4P1xj
+	 rPKLayTMkxS3BjoBIKG/NOgBK8X4zUb4p+U8/HaIKVzNevZ2lEEIVg0gC9+CCxMADrFyH
+	 QzV4+E3tJhRBQAUE+ga4EwKOGkOsMz4m7Vlmrc5Q4jR7kAdW1Ozswrkn+4wnwl3A8oZOR
+	 ffXATMgbHtFtr1BTE5oCvMVIQSyLHJkTv6HIrZJEO3dBM7FPM7DGPpFcedJ/D19p5p4OI
+	 iM8CEA5XmbfeAx4mNSes9L3/PaQFk2LH2u5iuDHBMqXBEi/+0snL0EyKiqqHlWYgV9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047797;
-	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RLFSJBOduv3ilwZvmdbEJZCX88+K2nag+XMkIoaoSyQ=;
-	b=NlCdm+u38s2EXMY/5vrdR04pIih3wgsJEKlcY524lmAsMjQQxQn1YAtnOjtftsItP5IC
-	 VGayXTOpgKgniY9hosZ9lsqzKSCKX9k491E7B40kT9JhdeQPS6v5q+WKl1TkzsurYB3UW
-	 9FRqykECTI522UxE2OWCy74OxlWKVCdUukvjIErkWbUaON7vZopMPv0cFOIbj8TdLvyMr
-	 sMD6aM9PnAWAr8JMEB/a6AN9kAgVVWkxBu7Crxf618y6h8HufCwl2ryvFPiV2epX7Qbz6
-	 G2nIGZYdbhbOnZGhOIwDunj1g3k4jR/BwU1b9858rwQyiluOt7BCscOednMebV9aOEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047827;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ooIHQe27KOQHTv42nIfdf3Uddrz0K2hyIV56OM2+Mpc=;
+	b=JrFhHIaKcJu5BAzdBh3M1XmaDuDcyUYS2DtK1B4AvWhtYd2z/ibL4vVw7up5yuorV70P
+	 a2ERFHjlZu4RTtrXXbzw7XuSywVee4gBWfh1dIlyMTnvTcfxAHjASQ0gZRaDPOTnRzb97
+	 9FuVzNAOC/pWl9X/FZbxciIEA8Byg4ZKQPSGIx7pH+pBgvn6e9mYcaTUn8mL+qHIS7CAp
+	 k/GTW410C6v3uQcO9TKT6wPz8bYmEUwSMRcXkbr/raxy1vk16u/NCxGCMrKGiwxiGJU04
+	 Dh/gCrn07O2VZcTWOtZRDmtVKYh+nj6wdgGh+zqN03dt/YTuzD/Cy674yj79BFqv5fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UzuoDG4G;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FAvU8/my";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B172606A31C;
-	Mon, 30 Nov 2026 14:09:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C15C606A327;
+	Mon, 30 Nov 2026 14:10:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UzuoDG4G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B9321F00897;
-	Mon, 30 Nov 2026 14:09:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAvU8/my
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0231F008A0;
+	Mon, 30 Nov 2026 14:10:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796047797;
-	bh=RLFSJBOduv3ilwZvmdbEJZCX88+K2nag+XMkIoaoSyQ=;
-	h=Date:From:To:Subject:References:In-Reply-To;
-	b=UzuoDG4GXjuRe7A2tKFtsc5g1KVFf1qWos9hpwxaCDeBz3HbKyW+ulmr5dsU3P3GL
-	 yqh77dlKTKIT2j4ZFusrIBUuTM3dRZByf9iAcYl26+JotaVCCZvninjSbF1LYMhsiZ
-	 RD1sTNu+ePe1n0XlxONwkXu6AQcG+BBMS5qBE2pKKgsE+zVNryVexL17ba+PAT6zLq
-	 t/P9cdgp1jV7hgzui4L6efo91Q0mALpBi5TEoGoUXaZNiJ9U7NgYPU9b2/xptz+SAS
-	 NYe8PnnWHbF37dKrmdBCyy5iITH9ILM40IdBciLSll2iY7lsDAzccqDXuhyECTlBr6
-	 nNrESJPeGN/Xw==
-Date: Mon, 30 Nov 2026 14:09:47 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>, 
-	David Rheinsberg <david@readahead.eu>, Hugh Dickins <hughd@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	David Hildenbrand <david@kernel.org>, Jann Horn <jannh@google.com>, Alex Shi <alexs@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Pedro Falcato <pfalcato@suse.de>, 
-	David Rientjes <rientjes@google.com>, Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Arnd Bergmann <arnd@arndb.de>, 
-	Stephen Rothwell <sfr@canb.auug.org.au>, Muhammad Usama Anjum <usama.anjum@arm.com>, linux-mm@kvack.org, 
-	Andrei Vagin <avagin@gmail.com>, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] coda: never point a file's f_mapping at a
- container's mapping
-Message-ID: <aw2C8WBSm1gD9u5z@gremlin>
-References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
- <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
- <20261127124428.f1f66c6244d3e5c2811f56de@linux-foundation.org>
- <20261128010821.irhzl7qcqahz6onx@cs.cmu.edu>
- <20261127222308.a372076fef9e470ea264cbb5@linux-foundation.org>
- <20261128194020.lc5sblsbe6pvv5mm@cs.cmu.edu>
+	s=k20260515; t=1796047826;
+	bh=ooIHQe27KOQHTv42nIfdf3Uddrz0K2hyIV56OM2+Mpc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FAvU8/myAkz9yN6t+U9o4LqqJhsBJ3WwplD57ZOEkD0NxPiTzSXXC9TKv+ycTO772
+	 /bEDZqBLAV0sgrRSB51rbhbzvmqTfdS5zUCLdn2IkBFgzK+JESZYRbdAuhaWyQlJDz
+	 YEoj5ZsVCJHA4DszkYTNPexqxvUUzJ1ZhwqLYLpWou85IgDlxawxQ9hBF2MzdGPjjF
+	 3n0A+XVdQ4Mu4AiB5gfZDlFwsN5FVFmjeEjqnqNcuyXTKZVZ2UednsI2Pu+p5HuRLH
+	 dXaZQyK9p64cRaK2cxktAFqLyEKaIIFMHfyneLj6CZUJLAxb5J/rCkQEAW9Vy4M+Kl
+	 fNIESz2ByR4Pg==
+Date: Mon, 30 Nov 2026 14:10:24 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	David Rientjes <rientjes@google.com>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	"David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] mm/slab: drop __GFP_NOFAIL when refilling sheaves
+Message-ID: <aw2Ah-_g0LGyRXpo@thinkstation>
+References: <20261127-slab-ai-fixes-v1-0-cf13b6be6692@kernel.org>
+ <20261127-slab-ai-fixes-v1-1-cf13b6be6692@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,26 +61,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261128194020.lc5sblsbe6pvv5mm@cs.cmu.edu>
+In-Reply-To: <20261127-slab-ai-fixes-v1-1-cf13b6be6692@kernel.org>
 
-On Sat, Nov 28, 2026 at 02:40:20PM -0500, Jan Harkes wrote:
-> Now I am really confused as to what the use of file->f_mapping actually
-> is. I thought I understood how this mmap stuff worked, but clearly I do not.
+On Fri, Nov 27, 2026 at 09:12:30PM +0100, Vlastimil Babka (SUSE) wrote:
+> A __GFP_NOFAIL slab allocation in a low memory situation may end up
+> refilling a whole sheaf from slabs (possibly newly allocated), passing
+> the __GFP_NOFAIL to all underlying allocations. This can make the low
+> memory condition worse and it's unnecessary, given there's a fallback.
+> 
+> Given how we use __GFP_MEMALLOC for the refill, there are also some
 
-In general, you shouldn't touch this at all :)) This class of bug is really
-'mmap() is getting pointers to stuff it shouldn't get, and mmap hook changing
-internal state that should not be changed'.
+s/__GFP_MEMALLOC/__GFP_NOMEMALLOC/
 
-The other stacked file systems use a fundamentally different approach, but it's
-all very forgivable because coda did it first, and before any of that machinery
-was in place.
+> undesirable corner cases, as reported by Chris Mason. If the allocation
+> happens in a PF_MEMALLOC task (which it should not in the first place,
+> but there's no guarantee), the following can occur:
+> 
+>     refill_sheaf(gfp | __GFP_NOMEMALLOC)
+>       __alloc_pages_slowpath()
+> 	WARN_ON_ONCE(nofail && PF_MEMALLOC)
+>         retry:
+>         reserve_flags = 0           /* __GFP_NOMEMALLOC */
+>         goto nopage                 /* PF_MEMALLOC */
+>         goto retry                  /* __GFP_NOFAIL */
+> 
+> The allocation will loop without reclaim and no access to memory
+> reserves.
+> 
+> Additionally the slab page may be marked pfmemalloc, which the sheaf
+> refill does not expect and handle:
+> 
+>     refill_objects()              __GFP_NOFAIL | __GFP_NOMEMALLOC
+>       new_slab()
+>         __alloc_pages_may_oom()
+>           if (gfp_mask & __GFP_NOFAIL)
+>             ALLOC_NO_WATERMARKS   the slab is then pfmemalloc
+>       alloc_from_new_slab()       its objects go into the sheaf
+> 
+> Improve or prevent all of the above by dropping __GFP_NOFAIL for the
+> sheaf refill. Also perform all adjustments before potentially calling
+> alloc_empty_sheaf(). While that one already clears __GFP_NOFAIL, it
+> should also get the __GFP_NOMEMALLOC | __GFP_NOWARN flags, since a
+> fallback exists.
+> 
+> One consequence is that the WARN_ON_ONCE(nofail && PF_MEMALLOC) in the
+> page allocator will now only be reachable from the fallback and thus in
+> case such a caller is introduced, might lurk undetected for a while. If
+> people think it's an issue, we can duplicate the warning here as well.
+> 
+> Reported-by: Chris Mason <mason@kernel.org>
+> Fixes: 1ce20c28eafd ("slab: handle pfmemalloc slabs properly with sheaves")
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+> ---
 
-I am gradually modernising mmap() into mmap_prepare(), and as part of that I'll
-have to fix up all the machinery. I guess I'll make suggestions then as to how
-to bring coda into the fold, though it may need a carve-out for backwards
-compatibility.
+Looks good to me,
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
 
-One for the future though! :)
+>  mm/slub.c | 9 ++++++++-
+>  1 file changed, 8 insertions(+), 1 deletion(-)
+> 
+> diff --git a/mm/slub.c b/mm/slub.c
+> index 145a32c334cb..5fd148f11efd 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -4807,13 +4807,20 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
+>  	if (!allow_spin)
+>  		return NULL;
+>  
+> +	/*
+> +	 * We don't want refills to rely on __GFP_NOFAIL or memalloc reserves to
+> +	 * succeed, nor to warn on failure. Leave that to the fallback.
+> +	 */
+> +	gfp &= ~__GFP_NOFAIL;
+> +	gfp |= __GFP_NOMEMALLOC | __GFP_NOWARN;
+> +
+>  	if (!empty) {
+>  		empty = alloc_empty_sheaf(s, gfp, alloc_flags);
+>  		if (!empty)
+>  			return NULL;
+>  	}
+>  
+> -	if (refill_sheaf(s, empty, gfp | __GFP_NOMEMALLOC | __GFP_NOWARN)) {
+> +	if (refill_sheaf(s, empty, gfp)) {
+>  		/*
+>  		 * we must be very low on memory so don't bother
+>  		 * with the barn
+> 
+> -- 
+> 2.56.1
+> 
 
---
-Cheers, Lorenzo
+-- 
+Cheers,
+Harry / Hyeonggon
