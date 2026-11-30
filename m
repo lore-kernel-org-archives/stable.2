@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796068812;
-	b=2/3r/xA+HQSMTptmxPqKXLx7qFYjmRRwpsBYdZ1pPn/VCVNeVePaXn/cG1N08MLK7gdF
-	 5TLhwPvhSmw3+Aw5iNFm+QIiTFGpdFr7f+iQHAuNyBXLEcbnqslRrwZGE6c6LSlg6I2h0
-	 QA7xFdXiu33W0PlQJmLipddS0YeiHCJUGYURzqEDniI38kIOvkWGBNUwjnnxGERwSHe57
-	 vdAhccudKsJYtQCNw4+b+gYoqBdJH0xGVgrAv6/OmTKoVZfQZXraaBpSa4wXKuH0IsZ+G
-	 ILGdg/tMDwqkm6SpADDznBGndCB2dsqtWCaavPoVhYQ2za2CqIoYzxuIgCoPD1yk+Vg==
+	t=1796068813;
+	b=0kvdL6oB1IE7B+ssfkmvL+BaLU/mUifoEbxuW/cHLcSpvM3qliGwwtiVLZJE8ldQ0mwL
+	 IpJZ0DJazmNl8pmXLH4bcp6tweZMLB/+venc5L1FIUxiOJorj9RpuBrR0/bbvEI09VtDH
+	 tW/BFRhvyjVRETU1YUfb1nEo3E2+2LO9uz7VTGF6Z0nxo3JtYtAeVnekSsPiwn95Z8IPb
+	 1K8uBipumwXDyqdJPKVKFqHXykYX91ky7YGUrfO30Ter9Jv+gaE35L7MgWXYh/K490ztP
+	 jiZGjKH6QzkuzV/1WEdu5saaNxlSLLltNbcWZPhNIrSOoyq9YjhjpeCukoVVHr9DDuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796068812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068813;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=SORHGaurKzlZmewFAx1/0MzEAmkpVPfk4zeOb67eR4w=;
-	b=yXes/Bkkh6IJDFtdxMhUvpipUyud4I++5VLAg1OlO2Wo2iMarmjeLi3kYrSEQ/n2aqTC
-	 FcwIxgiGZ6hG5+Wac/5Ju4573OSYIGJCJS2UiibUmKIMeHZ5BqVVCsqrdKoV5odJ12SYI
-	 aly174QGtTOUpC+bM99iZ7ZUJ9g42KJEG2jHJE8GZSiPmvL1PxNeELTQ6F9d8VQQd3qPU
-	 kKDb7lDHqXIdvAxqLMVa0Qd5IoJjDtknqoRDTy7rYA5a5t4yJYuGmGuHuMS8zQ/UwXXLb
-	 WRPC+lDZQujxJO310o+OQvLoJgzOlTGTUWvOtjL4hgSxuVdGYZ7pA/q2dyqhqg6lx6g==
+	bh=7hUmy4hRsqHvCmIcoFPZ5CQA55At2fsUVJDaCDKV7VQ=;
+	b=zPOGDzQSD4h/59X6vy45c2slRfKJQGy4FPUh/6FgRFztZAI79uTsKYsvFxZp2X49LaYY
+	 g5gEckkrzX5rnMMu59SL5tDYpP6utKqtWsQeeGA1yPsPWA3FL0mp0+B+a19lH+/3Mf+2r
+	 gMpaoFUvb2qz2tBHM9oJCbr/ZyOJMKpl/7Vdd9cLX1bVuz3I6nGHp6KtYokRDy+XjGbOz
+	 zlV6NKtPA0YVUd+U5Be7hZJUC/4XLUUvPkVBbfKj0joqV+8r7l9jQewixGLYymBKuI0Ag
+	 HIuPhGcYGPU2vMitQAY+TMOFqXmn5fOsPHY8tQK4A/VntCybbYiOFL8xARWFPhU8Ldw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HW78Wu/J";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfC7ukfK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B42B3606A33C;
-	Mon, 30 Nov 2026 20:00:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1F8606A6A6;
+	Mon, 30 Nov 2026 20:00:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HW78Wu/J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F36CB1F00897;
-	Mon, 30 Nov 2026 20:00:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfC7ukfK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ACEB1F00A15;
+	Mon, 30 Nov 2026 20:00:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796068812;
-	bh=SORHGaurKzlZmewFAx1/0MzEAmkpVPfk4zeOb67eR4w=;
+	s=k20260515; t=1796068813;
+	bh=7hUmy4hRsqHvCmIcoFPZ5CQA55At2fsUVJDaCDKV7VQ=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=HW78Wu/JbL6j6PQuLBU7nWqm+1eK11+M0rjLH0klAtM0Ww4Q7YlIpfBaam3DqD/Bx
-	 wK2kYzWHfX6ZHHYvuwmgg+kZX0+uDYgKTbS7vpRFONyCuS6uePWpITejkdbyGgYnOV
-	 nd12hwI1Hx5O+bcSwLsIi10+xGCACj4VxmSufsxbP/hS/F4D+NsJ840Ce5yNAfaXzx
-	 N30cl9EoNhlTOu5bdyMrOVQ3UF4GEvhcGwOWVxVNrkMMVi5f+okEVxa/fU3JCoRjNR
-	 ZwhrclaJtXzJV9FCvM56SPE4nM0e7iesHjx9SLoBEbyElNS7qPtI2W3nEEeteO34l7
-	 hbUhT4VDod5pg==
+	b=hfC7ukfKpGfA7XGV1EgT8SBqXAyvygwy3ESQOkLk9q8kTSEw6rgAgMnakuOYNZJxC
+	 V8FfgrH7EPNtKM0qygrcXDk66ZglMMD2Ly+Ajgs+Hl3CoovejI7IDxODBPR/rhpNSF
+	 Rk1i6moh29r1n9Q83LcALHtiKwxmqZbUQB/wYuSFUB71Y4dVaOMWaEeYDBZlp7jZGI
+	 C/QNeOXyHAX/Q7IBOc4k/3X7kQE2NN9N9V/1UfwdGTJaMWB3u5Vr9sZYQqECcd6wBP
+	 qIzuwVOlhHOIOyNsEgR9lYMje02/y48JzCqwNTJntNJFM9Ieehei4QjpYXS5myMb0F
+	 mAlFu9d0VGa8A==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB95D39E8A71;
-	Mon, 30 Nov 2026 20:00:11 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7181839E8A71;
+	Mon, 30 Nov 2026 20:00:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -54,43 +54,37 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v4] Bluetooth: hci_serdev: Unregister HCI before freeing
- the
- TX buffer
+Subject: Re: [PATCH v2] Bluetooth: btusb: Add QCA Rome support for Surface
+ Laptop
+ 3 AMD (0cf3:e303)
 From: patchwork-bot+bluetooth@kernel.org
 Message-Id: 
- <179606881049.3991376.12957225047269891763.git-patchwork-notify@kernel.org>
-Date: Mon, 30 Nov 2026 20:00:10 +0000
-References: 
- <179571958163.81221.18219121256319863408.hci-serdev-unregister-v4@michaelmcallister.org>
-In-Reply-To: 
- <179571958163.81221.18219121256319863408.hci-serdev-unregister-v4@michaelmcallister.org>
-To: Michael McAllister <me@michaelmcallister.org>
-Cc: marcel@holtmann.org, luiz.dentz@gmail.com,
- linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
- phone-devel@vger.kernel.org, brgl@kernel.org, zhaojinming@uniontech.com,
- stable@vger.kernel.org
+ <179606881199.3991376.8523639166368215539.git-patchwork-notify@kernel.org>
+Date: Mon, 30 Nov 2026 20:00:11 +0000
+References: <20261126194049.123171-1-daan@daanbouwman.nl>
+In-Reply-To: <20261126194049.123171-1-daan@daanbouwman.nl>
+To: Daan Bouwman <daan@daanbouwman.nl>
+Cc: linux-bluetooth@vger.kernel.org, marcel@holtmann.org,
+ luiz.dentz@gmail.com, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
 Hello:
 
 This patch was applied to bluetooth/bluetooth-next.git (master)
 by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-On Thu, 26 Nov 2026 18:59:41 +0000 you wrote:
-> Unregister frees hu->tx_skb before hci_unregister_dev() waits for an
-> in-flight HCI close or reset. That path can still flush the same frame,
-> causing a use-after-free or double free.
-> 
-> Unregister HCI first, before clearing protocol readiness and cancelling
-> write_work. Skip the HCI flush and close callbacks during unregister;
-> the transport teardown frees the frame and closes the protocol and port
-> once setup and HCI close have finished.
+On Thu, 26 Nov 2026 20:40:49 +0100 you wrote:
+> The Microsoft Surface Laptop 3 (AMD edition) uses a Qualcomm Atheros
+> QCA6174 Bluetooth USB controller with USB ID 0cf3:e303. Without the
+> BTUSB_QCA_ROME quirk, btusb binds to it as a generic controller and
+> never loads the QCA rampatch and NVM firmware, leaving the controller in
+> unpatched ROM mode where BLE connections fail with "unexpected event for
+> opcode 0x2005" errors.
 > 
 > [...]
 
 Here is the summary with links:
-  - [v4] Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
-    https://git.kernel.org/bluetooth/bluetooth-next/c/0b70f26a31f3
+  - [v2] Bluetooth: btusb: Add QCA Rome support for Surface Laptop 3 AMD (0cf3:e303)
+    https://git.kernel.org/bluetooth/bluetooth-next/c/592206277bd3
 
 You are awesome, thank you!
 -- 
