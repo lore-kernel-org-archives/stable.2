@@ -1,74 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063429;
-	b=rr0AXEUGe3/VMq+aodInsEjMkkMMBDBBKyMqA0ajiNV06nUc3neDZyrF7RbrLNqmHdMH
-	 4einsUfJN95AiBzqWc4osmbkUn+O7mD0ay2W+yHWzWy2B3MuOaCVM1x1aGBwwSd//wrb/
-	 XT5O3s8aMwtT/+GZVl9beiyDCSl7tZNVnC7omBukoY7AeEbw0XuvGfJsdmVKH8+yCsxo3
-	 xfW8fWA1v9lI39VjiP6LQrvfgH+0sGng6/jqYtxJNkc4fp6kYqLHdCzre74ZjwNFX3Jtx
-	 je3NZcolVZwExn5mnBaCuQkPIvY+BNv4/P0QRZyPfkU14FpQ0Tk4BhRzIBeBGYP847Q==
+	t=1796063451;
+	b=pWEsjhDLf2X2sZz6DFg8xkOd6GKxEnsSgOob+nC0KcEL2OCEUFnSDUL5uU1ebbDS3U79
+	 W77Mm4V+1p7d1+npkfTZr561OSBqBa90ebPpDkPfKBz3Z6gCvgGDIav3fSer4Cr3OpjAl
+	 IgU518JTlw2/5mxDZnC5RcXQmLwXFQDm8B/yzxieu2795EMJK+XWu6tKPq1lGygZ5TSft
+	 iTzzl/4BC6KIEA2rlK9hWsg29lrfe6f3ooGL0JiyPQG8OWP7r/kZPeKPSgBQ7fATcbypb
+	 R4eCFIXA5BAlFxo36y5EGodzUaVw5yXjTGEw+ou/KXbM1uDrtA6F93DpZ/xWdkVwy3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063451;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=pr7jBE97Ia0ZDEf015RpWg1d1nYTvHzCbOWpsVlGlL8=;
-	b=uAnunxbiGfpc22K9fLCiy0HHDwt73oaiTEIjFqpOx/pfuCORxW0qGIavZbxMF4h3065+
-	 S0/46rKSfzT2uv21LpVKQIQKfE5HAqAj7FNmlrbJP7i/CxGKNwzgjJWNT2b0zzXqRcH3I
-	 fvIMe6vf7GdaZSfa2/h1LQbIg8i8EjATNqpU/sLpoqJUoS7QrjcLde795mxkTx1R4zmMe
-	 jkhiaQjfF61xf//MWTo6xMhU3JoJzDuPOw/6YUQLtdws+vUAi9hr0jP7RGITJNwtOfC3S
-	 yPuy4cSIdqJWZCvnCY2wfhHb/v0OXqrhhMF27hqoj4VTGxISQ9pllQRtNpl6z2mfx9g==
+	bh=0pD/PF7w2aczt0K4X5vQx8RWa38p3rtKkSLkCwjHXlM=;
+	b=O+PEvbRr+Vl14vB2LRqXV/9jNCoW8XH8Rkvw63StdXGQ9k/VBRUi7x2edKLcMdn9SGNw
+	 Y5q7H+V+ntWpFYlR1nvveczDAuMbzYB561147aD5MwGJjT/jsG4+2zs6BAgDRAnV4rkEK
+	 nBuR4ftUVEm7q5FJvPqKIq0k/h6EzroGgeZJ/4JkUvnq0ao7zvgy4+6GOx5K2Uj4FIk0R
+	 OWYEZcM27fd1ly+1vbjkOMbn66Ht/qWOaDbJAuM5v+EtJ057NGYnoHlWMu3sagbNpIw+d
+	 moxw6Z+sZ+eabaMKNcoTMVH4xi/1KYN00okPKlws+3NF5FZY5sLAAHyiNMU5b0V8HIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lAcX7nMs;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=diL0wXvA;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B31606A330;
-	Mon, 30 Nov 2026 18:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16B31606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF66760A2609;
+	Mon, 30 Nov 2026 18:30:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF66760A2609
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=lAcX7nMs
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=diL0wXvA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063426;
-	bh=I2ZvzbNQ1AUbxhUolKoCgsj7D+pwPmnaxm6GcdlIncw=;
+	s=mail; t=1796063449;
+	bh=OrORXCAESSNybHGqkc0JvK40bHsTrwpOl88CDJg2wN8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=lAcX7nMsVe5qwk3zvFErDIV/rfSLz5pJHARmbH/SIxkS62MA+F8CJYOO/2YPeTuJn
-	 SVKUBFQGz9yZMZskIitWvmjyYM49drrkiIIE0eWBA84PrDEkff9Fc+XxjUNzY275A3
-	 Aeo4NqNqwb9iAOw6Difc31DmOHiWHgV/1CCA2lxmSVM9QqC4s/ANY6GyPH8XIqORR/
-	 7SWjccLWNDmWBwfsQhWWgwetyPF+Hb5Tcwbnc+kK3B9La2/OzR1bpSmqyLHyZOQaWN
-	 0LCRYGjcFjsLvhEnf1VtrBpHoF7xWmlgUzfNVp1alFhvnISEi0Rv3/5J2rvh3yBbcl
-	 HgIcdZ1g5ahug==
+	b=diL0wXvAxYnpxTDaO+YVPecnfEd+T2RQZxEO0lywr2BvBaDpf//4Q7E88gBfZfm2m
+	 jEBoZ+WiW2n2GS19YLK2zL8MLDWYYypRCOOmObkgb2QKRkXfK9X1AEHqDH6Q5hWeCF
+	 yJRzYlSzwDd4I0lX1D4Hjt6eBd2sg8WNpBp0wLBiphQ61wV5qLxhEXgFTJBVlO5Wzu
+	 1FhAk3juePHJehXrb6iaBu8SX2UU0DippAj6+OtP94XuVbKB4CDf3d5+pVbXJxpthH
+	 J5y7MWB2qmt1fLvR68VjcErcXBb+ikr/LlykLD/636b9m7Qpfp0JTWEy9OG74Pt+X6
+	 O/cTxrC8wokCg==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id EFA4117E0B36;
-	Mon, 30 Nov 2026 19:30:24 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 062E317E12EB;
+	Mon, 30 Nov 2026 19:30:46 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: nas.chung@chipsnmedia.com,
-	jackson.lee@chipsnmedia.com,
-	mchehab@kernel.org,
-	hverkuil@kernel.org,
-	heiko@sntech.de,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Brandon Brnich <b-brnich@ti.com>
+To: Detlev Casanova <detlev.casanova@collabora.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Igor Velkov <iav@iav.lv>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	devarsht@ti.com,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Diederik de Haas <diederik@cknow-tech.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] media: chips-media: wave5: Account for sizeimage 0 case
-Date: Mon, 30 Nov 2026 13:29:27 -0500
-Message-ID: <179606297695.348956.3807904301438209645.b4-ty@collabora.com>
+Subject: Re: [PATCH v2] media: rkvdec: Do not keep the clocks enabled from probe
+Date: Mon, 30 Nov 2026 13:29:38 -0500
+Message-ID: <179606297701.348956.13811482124364500509.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261019160003.2375198-1-b-brnich@ti.com>
-References: <20261019160003.2375198-1-b-brnich@ti.com>
+In-Reply-To: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv>
+References: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,20 +85,26 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 19 Oct 2026 11:00:03 -0500, Brandon Brnich wrote:
-> V4L2 uAPI states that sizeimage can be set to 0 in struct
-> v4l2_pix_format_mplane if client wants the driver to configure a proper
-> sizeimage. If client leaves this field unset and configures an encode with
-> high bitrate, low QP, or any other parameters resulting in high quality
-> encode, then the driver-calculated bitstream buffer size (MIN_BS_SIZE) will
-> be too small resulting in undetermined behavior.
+On Fri, 30 Oct 2026 18:02:04 +0000, Igor Velkov wrote:
+> Since commit 6a846f7d72c7 ("media: rkvdec: Enable all clocks without
+> naming them") the clocks are fetched with devm_clk_bulk_get_all_enabled(),
+> which keeps them enabled from probe until unbind. rkvdec_runtime_suspend()
+> disables them on top of that, so their enable count never drops to zero
+> and the clock gates stay open while the decoder is idle.
+> 
+> On RK3399 this also breaks restore from hibernation when the boot kernel
+> has not enabled these clocks, for example with rkvdec built as a module:
+> the gates are closed when the restored kernel takes over, while it still
+> counts the clocks as enabled. Powering on the vdu power domain then finds
+> the count at 1 and leaves the gates closed, and the first QoS register
+> write of the domain never returns.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] media: chips-media: wave5: Account for sizeimage 0 case
-      commit: d82b6e16ded96fed680eb0bf511891e3aee3bed5
+[1/1] media: rkvdec: Do not keep the clocks enabled from probe
+      commit: 3c51e909f29f03ef409e2a914f75da87938062ab
 
 Best regards,
 -- 
