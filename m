@@ -1,47 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796035801;
-	b=0qqDI0FhCb30MnpC9WURSorY+ctXDQrxIujAwMNgKEhvCNVKJKXeSVJ3ZviWzNhoO5xu
-	 NiBDin37ukuPJNa4E/DkMhFgOnJkXYJJ4Lqcbwb4Crb6r3whi5uwRckEc47UyjdcMcn3x
-	 QamR0iKIBHGn1VZNhwpM6QLWFKMDpVldytB1HJmfVLqjik5aY/hcsat7EMb+gRl8ULcLM
-	 0FyXBknyu/krQjA+EWy9Kz+rO/FMjQneAvB9BTsT47HdmtIYu6NJ93CuFI4T1X0lfigKH
-	 JzJi9KIrAuN0XSGAxDdMb+WafTIYc+r8PN02MqkTm3aELmcaadQPoMnukNlNactBkTQ==
+	b=roZvc+F8JT2NzuWhASsycG4bgicDccEvuXT/FW4iBF2x59AhSJq6SS5l9RGaCQ3J8QHJ
+	 uZG7j9yUYBERudpLAy/7AD0PT1nvnKxygynULafd8mtMBDjJrvW+2z6qG2mcowexLlJ7X
+	 LNFlhzGLSKcteCvwL2hjpZseI6KcurM95kd6g6AebdAmv6vvfudVPMtwl3FLLRtvfMZj5
+	 5tMa7EdVmX+jNBKnt97UXBNT0t9ZEeScMsFLAD7c2HI1++HIzi/R4d+I8GjZXjlitmmjO
+	 vHEiDB4wqIwNxHCRNQCtWhIThKwJXXMKKTNZ8ztV+IlzsNbTOmz0bN1D8NBHbjWtt2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796035801;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fGfMxlJ9v7yurlHH/b93RRS8h6Eu87KMzvmXqr6fPuo=;
-	b=bRkzT4Z38IkQB77CXjGI3RPnRtG9CcAIb45DPu904T/b7Iz3CyoHkC4cdp11lyK8WLEk
-	 oWcPM+jjnHisilhQuVF5dytoRPOAR6EXZEAQJr4O+sMsYfMiKRrA2/XiZas2vqKVgfzue
-	 QQem0k8MvcQ8TO0joytPp/NxECSk+kxnvPeD3oqelXJcD21aQLoJA9OiYsFcG8WQ6LPEZ
-	 WeS4liIZvN1hyOx92PghfZJBAIcPiVkMYNpJ3/O1vusr3F3MFMsZNw0L8H9WgJiGp6CxJ
-	 J36pMhcTraweRN/s6ADe/+/BbbaXN1Ov1RzTg9PYAe6+H1DlcuumcHPValZ1oLNPc4Q==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sDQJ5vtEMNyTQHGNGruXwofMNC0h1VK3JicPx2lFaNs=;
+	b=uXqFTMczWcV3wxva3pJPaO9/mJrb4P9etNFgfzeNWqmGfYiBvrncJDaIeoXcrFF3kJlP
+	 x4FqXTONNg9Ogpe1xboYj81VhrHTpzQ2eVKp8UcPZ/sAtOdTsTRIPBJ4CTocpgBpzLPXY
+	 /wc3a6KShbMdGBBk1DdnkHGBZbtJemLSyVlPA1LKtQoxKmE6hrZs2CjovZXtWQC7odlz5
+	 iYO1moIhICYA/7L6jhwfKlgYlyMW+LJBU5O+CkAJUAeotKs8BmP4GzKj0NmJ/qqvz0Ek5
+	 edxM+HcAqijCIligRHz1TIzu4yu45j96ztZlr8H9gdATKHfRFc5w55iU2xqPjU9nRqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0MSdSX8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vvw4jvUf;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842ED606A339;
-	Mon, 30 Nov 2026 10:50:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925FA606A33C
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 10:50:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 925FA606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O0MSdSX8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 078451F00898;
-	Mon, 30 Nov 2026 10:49:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796035801;
-	bh=fGfMxlJ9v7yurlHH/b93RRS8h6Eu87KMzvmXqr6fPuo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=O0MSdSX8RJbSsCYF4hE1Sw82veTeHBUcxn6fdgM+7pEAJEQOvWaGo20nMppMGt/KF
-	 is1upUk6bd0ou+oBP1cfvHigRu6gRM5AmJQe91eAGr5ekmDJ2UEt/riwUua6umvd2M
-	 I9jFjQxlya/O4T5L14r4DFrNLK4EqiizXks/8SiUfw9bfVCrv5KLtp+5Fstn/QA8Mc
-	 kN8WcNVZdltdqeQ4nK+okbVYS/yd7/pvBmvdQ97+VUJnaeLl55D92HSq3MJKqHBYjY
-	 +rqF5wAHexYx2DsVRRS4BKxxSlk2Q6oHnY6uxd8Qk7RDRhRspUpv1mUXhU7+5R8g43
-	 fcfkeiAzjkf9g==
-Message-ID: <57509747-f762-4ca9-84ee-1ec96b43243a@kernel.org>
-Date: Mon, 30 Nov 2026 11:49:49 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vvw4jvUf
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cdb684859cbso5973734a12.1
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 02:50:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796035801; x=1796640601; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sDQJ5vtEMNyTQHGNGruXwofMNC0h1VK3JicPx2lFaNs=;
+        b=Vvw4jvUfAmq0VF/+cm7CfqN6AObwI45qJgL54CBO7/5ljZR0JnBJtp/IYzzEgEkdTW
+         YARYUjwZONRu4MQaTavqfjO2wMeWwlLLHx/lrzsbDkA9A4zaKerYms12Jd5qJF2lH/DG
+         6QV3H8C66II1ice54xEO0qy3QRNEBURW6v3rAmchIwLfXDBojzy7ovMvHTA3HCn/NmhN
+         im0t65f8eQz9gM24L8XiQoaLYw9idLIhxR78oUptjnFNGsLkXBq+ig0bGmoQ+uBMbOMz
+         Is0Enn9wSJzrvXTS0IKUcdbcy+s1hjAORU0+ZzMjOfdeIH15rhEZOBtVhl55FtScSalP
+         UBwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796035801; x=1796640601;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sDQJ5vtEMNyTQHGNGruXwofMNC0h1VK3JicPx2lFaNs=;
+        b=YKOzjnISPGfQZYT02VxenoG0IBySUUBDOyykhsEVMTif8IoFEN0zFuEnhcSUJA3I9Y
+         /wpZivMczh6yhkFubyle081HUWNXFwx7dsXIdhzevc8D3ozzyAYfG7HP9eTg6Z8DwyMA
+         78w4f3h3hOfQqhlwMYKipZ9dwSacsb/fFBdEQhxu7o6n47G2YG3n3AtqGEH461W2mU8u
+         sQZ75Ajz6r7ew+s+k+NIQq65zAhu3EGv8MAT1FXD9K6O8+ADSziuwZYt9R9PL6KG8RZx
+         a1VT/4+5NSvVMnShMECbZyhIac5uf8YUgusNDyPd/uzBrgmzPTdCPzzzYm+UWctmi0Sd
+         uQ0g==
+X-Forwarded-Encrypted: i=1; AL+hErFZPItbZq3x4zWLFyvoWQgNh7UZSVSzDFezueYdrHSSik7Y8nic2KvDiHfYvjynOiTucyaSq6c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+es+mltywTJPDm9vrlssioMDK/KSX1uZc16OJyEyFNVfJxGT5t
+	Jy4KukpGJ7hjCwX13QN/ayCSpEGnq4LCpvVrCto8YP4k6BZ7tNyXNdop
+X-Gm-Gg: AZFdTZcr+IXm/MxDIO4pzFSMYbxEC0C1hr8HXgzs0nwBSeGj+5etZJeSn85Ww8dsHA6
+	GQNztkg+TGpSHSDeVrpS9AbJrbvzlJiO/urGDEs1G+Gv08vJsz+w915LuRojKzLZb8f8CJaUazD
+	wJILsUIG3lSHfKFM0w+U3VlnS1NLEw5BObULLmaQ1tsrQ83874OVDsyLPli83P2ujfQ6TC2Z13o
+	LO+I6k3eN7Q74zXZjp+3cXRQtFaHn0F28h4ZIeERYRUy0gzrMtsy4Rl56Y2bRalM4Gz8GupToN4
+	tD+5im9o2IZKDqAMCMvQ1jxfBOyvLjnw1SankpvKOlCUNZ6rzzxnuxYTP5/H2AIugwf/NnDxtmB
+	CNNrX3JOqtCk0m1+BAjnTiJD+3+qm/JXR7qWUfDTkhzVVucUygb0zNTmNubaFMqJ/i3iOb2Edcv
+	OmL8oAXdykeANZ3F8ZELxt2/LQkIGScT1M3uAhHll8B/Cvq+MIUcgRYprF5/Jyoze62TZ5+SM5O
+	pqHV6Yrcp0yfhjmVhFkcGNLvdOqOuATygUAoyIuXYMNLUNkVJo4v6HgWomb4PewJY6+GI1ZBFpt
+	raFpixTkQJgywoiRo4rlgsAPC2AOVVDWXXh5Sg6Has+6Shym3bzJ4Q==
+X-Received: by 2002:a17:90a:e70c:b0:3ac:aa8d:19ee with SMTP id 98e67ed59e1d1-3b41cafd533mr32532388a91.38.1796035800944;
+        Mon, 30 Nov 2026 02:50:00 -0800 (PST)
+Received: from csl-conti-dell7858.ntu.edu.sg ([155.69.195.57])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad46ef5sm52391623a91.8.2026.11.30.02.49.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 02:50:00 -0800 (PST)
+From: Maoyi Xie <maoyixie.tju@gmail.com>
+To: Clemens Ladisch <clemens@ladisch.de>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/3] ALSA: bebob: bound the stream format entries to the response length
+Date: Mon, 30 Nov 2026 18:49:48 +0800
+Message-Id: <20261130104949.2216908-3-maoyixie.tju@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261130104949.2216908-1-maoyixie.tju@gmail.com>
+References: <20261130104949.2216908-1-maoyixie.tju@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,101 +100,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] mm/memory: allocate the deposit page table with
- NOFS in do_set_pmd()
-To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>, Zach O'Keefe
- <zokeefe@google.com>, Hugh Dickins <hughd@google.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>, Dev Jain <dev.jain@arm.com>
-Cc: "Liam R. Howlett" <liam@infradead.org>, Nico Pache
- <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- linux-mm@kvack.org, Matthew Wilcox <willy@infradead.org>,
- Jan Kara <jack@suse.cz>, Johannes Weiner <hannes@cmpxchg.org>,
- Rik van Riel <riel@surriel.com>, Song Liu <songliubraving@fb.com>,
- linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
-References: <20261127091344.113688-1-azpijr@gmail.com>
- <20261127091344.113688-2-azpijr@gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261127091344.113688-2-azpijr@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/27/26 10:12, Jose A. Perez de Azpillaga wrote:
-> On ppc64 with the hash MMU, do_set_pmd() allocates the page table to
-> deposit when the caller did not preallocate one. Both callers that let
-> it allocate hold the folio lock: set_huge_pmd() in khugepaged never
-> preallocates, and finish_fault() has no preallocated table when the
-> page table was removed after __do_fault() checked the PMD.
-> 
-> Allocating with __GFP_FS while holding a folio lock can deadlock in
-> reclaim, for example the memcg reclaim deadlock on cgroup v1 described
-> in commit 63f3655f9501 ("mm, memcg: fix reclaim deadlock with
-> writeback").
-> 
-> pte_alloc_one() takes no gfp flags, so allocate the table in a NOFS
-> scope.
-> 
-> Fixes: 34488399fa08 ("mm/madvise: add file and shmem support to MADV_COLLAPSE")
-> Fixes: 1d65b771bc08 ("mm/khugepaged: retract_page_tables() without mmap or vma lock")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-> ---
+parse_stream_formation() takes the number of two-byte entries of a
+stream format from buf[4]. It ignores its len argument. A count of 62
+or more can read past the 128-byte buffer. A smaller count can still
+read bytes that are not part of the response.
 
+Return -EIO when the entries do not fit into the response.
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Found with a CodeQL-based static analysis tool. Reproduced in a
+userspace harness under AddressSanitizer. Not tested on hardware.
 
+Fixes: eb7b3a056cd8 ("ALSA: bebob: Add commands and connections/streams management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+---
+I used an LLM to help write the harness and this patch.
 
+v2: No change.
+
+ sound/firewire/bebob/bebob_stream.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/sound/firewire/bebob/bebob_stream.c b/sound/firewire/bebob/bebob_stream.c
+index 5850357cb3da..8eceafc70a44 100644
+--- a/sound/firewire/bebob/bebob_stream.c
++++ b/sound/firewire/bebob/bebob_stream.c
+@@ -730,6 +730,10 @@ parse_stream_formation(u8 *buf, unsigned int len,
+ 	if (i == ARRAY_SIZE(bridgeco_freq_table))
+ 		return -ENOSYS;
+ 
++	/* The entries should be within the response. */
++	if (len < 5 || len < 5 + buf[4] * 2)
++		return -EIO;
++
+ 	/* Avoid double count by different entries for the same rate. */
+ 	memset(&formation[i], 0, sizeof(struct snd_bebob_stream_formation));
+ 
 -- 
-Cheers,
+2.34.1
 
-David
