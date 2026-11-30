@@ -1,68 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058927;
-	b=f7IPEHIEAwbuA+9ufSr5yHy74jTdeMGHccbCB4ap6LcxR/Wb5gTqebnJub+Ox+Aum+ky
-	 IpybvrGMJhKtw8x+PEOT/H4scyKmNOGpe4048o9IPVpFBUFHZpKjMnPhpZn+XEBQthGzl
-	 OAHCpkPdyCnNBbuZZE9JIZLcgCZX0rQUKwB+YEPN+dlsSNxIwS+WY2cQZnADEnstI1WvP
-	 OgFVa3N847NkSDQCrCj3Khv3Z+lV1VhQRiS1408kOr42UX7mg913EoGsG2/XiTPLfXnzn
-	 ibdvnkt2l1XojuR+Bd44Wepas9gxiEiI3xGLnUulyGLR2yMIIFQ3WQGp5zxLpmhUM8Q==
+	t=1796058966;
+	b=TXrJz9FoZImJqbFb7MeiM45XiKFVm7UyjVFJRfTOazhUSvkGnoUonCeVIdDR1y/B5UQg
+	 C5+Xr3nggyYLVr3hKq+cXh4ks/RqMNUDn0h/Ze4Q+N027e+/XeLjysVW9vYVjW6ljnT7Z
+	 3QDqwEVkWSaxxP2x3k1qKM7uU/200vDIPcGbQTgYmV2kCvvRnCki2W1xSa5DMxuiOZbie
+	 CI9UDFb56GlIHgNA7CklhceiKD3/YMxK+fSFv6lDSV6H1wcZqr8PNMoQtf6CmHXcE21cP
+	 QBDpDnc4sONueiPgI/mXj+NDX5DP1jHec0GVyXeexEAmqalbYK6+sTmLHAEdgk1AX1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058927;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Z59uJdiWSp3o68sTvrY8/lJwNS165fVBmjuUFRtq1F0=;
-	b=Mkq/2LvECPJL6/40gZvA4sHnK8yNQIFZlGJfl9L67VUC37tr1AE+pNyyhRdUUkK/VrdF
-	 dhZBKu1zIQmrfl2qUr4aqxLLE8mWVnKtjx0tf2Khgzm+oQ2LImRXej6+PgXnUtBS73fkr
-	 7pA26IrfMZk4v4VBqjL3Rxh2L2BwKzoWLg3w7PfaPy6kclnYGDXLOUM5eXiUPoEFRZ2h8
-	 EVtq7zQOLwRqp7oje71a84QhsOl/yEpt1u1dXmyIyRvAUDQBfBXgR0KmKaBGS/1Fjied9
-	 pH2IASfVhktdhXZ71CspE010JQEy0R2xDbZ4vu6OJHqhSajQ+7JwIu89GjZEPqXU5Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058966;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=otdGi1MSEkDamn92rtvRLy6zykb1jkaGEAPrHzgIhzk=;
+	b=cF976ndwmC3POS3lDacuafLi3MLQ/8szZ2BttKqflbvGjtVg6yIx5lzev9kZaBI8Zj/7
+	 bT4Xg56cdRtyoluw0wSNeHUsSTmwcy3jW5MifvOZcrwWpGuMY1CY66lmrz+quF4FiAwIh
+	 b8LXpzy5i382SGn88eqKQfqaouT0NTnBtclB+2hYQpXhZDFL+FIAGV8oPwjjxQ4O5FPNQ
+	 AFF8+iYhkrALKUVYsmLg5UOk3LN8LVtAV1GoLywtlRRsqeGp4us9+tgEqocN6CkBe5h5y
+	 ypuaWSogqHJYMkZSwh2VTg8j0NCQf8LU9U7mGZQATXauVAJF/a4sEGnYnJ+aps/3aPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AR6F5WAx;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=144.76.133.104
+Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C4E606A325;
-	Mon, 30 Nov 2026 17:15:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C4E606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AR6F5WAx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796058928; x=1827594928;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=Z59uJdiWSp3o68sTvrY8/lJwNS165fVBmjuUFRtq1F0=;
-  b=AR6F5WAxuGzcpPCoGLXku4xL9AInrYUJFEG8YwABQQV42m+XMQFuIb9H
-   2Ygl3f1XZmCLDyH7ELNZzP2aKPlUtorpyxliVUR5FQWzk3KnlzkF4HwOG
-   Qdr8ZnAqzz0Mh0LH/f5Iqg7gh+yXc2H//XLqXdrnTSusLCgU5weD0CoEl
-   zy/wwGm49HDoj+mymEdY35REwwjhRtlMVdUcRWnbZEbZRaSyeVAFtSATf
-   79bW3ofraaPOBJMIlDucBIoxkmjO2ZSibxoX6QsOANskvMnIvqS7C9hz5
-   0A7mt4k+Kc+Myj60x8Nr+lImmQcMtJg9T13AL7Z5RUrxqwTp1r766JQbm
-   w==;
-X-CSE-ConnectionGUID: /MzgDGxRTUi00qvhoKY6dA==
-X-CSE-MsgGUID: +Xt2hu/kRm+xN/gVIU5CcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4783270"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4783270"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:15:27 -0800
-X-CSE-ConnectionGUID: +rUYBEdPQr+MlKM1WuShNg==
-X-CSE-MsgGUID: kt+Co71nSX+cXtf6Ljeaow==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="12791168"
-Received: from cooperst-gp92.amr.corp.intel.com (HELO [10.125.110.218]) ([10.125.110.218])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:15:26 -0800
-Message-ID: <371ae506-2744-408a-bd5e-796b14f11772@intel.com>
-Date: Mon, 30 Nov 2026 10:15:23 -0700
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20379606A320;
+	Mon, 30 Nov 2026 17:16:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20379606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
+	by mailout3.hostsharing.net (Postfix) with ESMTPS id 244A2C98;
+	Mon, 30 Nov 2026 18:16:04 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id E52BE602790B; Mon, 30 Nov 2026 18:16:03 +0100 (CET)
+Date: Mon, 30 Nov 2026 18:16:03 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Paul Cercueil <paul.cercueil@bootlin.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	linux-pci@vger.kernel.org, stable@vger.kernel.org,
+	Qiang Yu <qiang.yu@oss.qualcomm.com>
+Subject: Re: [PATCH] PCI: Fix root port reset lock ordering
+Message-ID: <aw2vU-x6k2jNCtrs@wunner.de>
+References: <20261130153218.189926-1-paul.cercueil@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,104 +58,33 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 7/8] dmaengine: idxd: Do not release interrupt handles
- on terminate_all()
-To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
- Fenghua Yu <fenghuay@nvidia.com>, Shuai Xue <xueshuai@linux.alibaba.com>
-Cc: dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Zhenzhong Duan <zhenzhong.duan@intel.com>
-References: <20261125-wt-idxd-fixes-v2-0-25a4691dfb9e@intel.com>
- <20261125-wt-idxd-fixes-v2-7-25a4691dfb9e@intel.com>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <20261125-wt-idxd-fixes-v2-7-25a4691dfb9e@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130153218.189926-1-paul.cercueil@bootlin.com>
 
+[cc += Qiang]
 
-
-On 11/25/26 4:49 PM, Vinicius Costa Gomes wrote:
-> idxd_dma_terminate_all() calls idxd_wq_flush_descs(), which also
-> releases the WQ's interrupt handle. The WQ stays enabled, but the
-> handle is never requested again, so the device fails every later
-> descriptor with "Device error 0x19" (invalid interrupt handle).
-> dmatest shows it on its second run on a channel.
+On Mon, Nov 30, 2026 at 04:32:18PM +0100, Paul Cercueil wrote:
+> Currently, pci_host_reset_root_port() calls pci_lock_rescan_remove(),
+> to protect pci_bus_error_reset().
 > 
-> Move the release to idxd_wq_release_int_handle(), called only from the
-> FLR path, which needs both. Skip a handle that is already invalid, as a
-> failed refresh after a revoke leaves it.
+> The reset function then calls pci_reset_bridge(), then pci_slot_reset(),
+> pci_reset_hotplug_slot(), which will call the .reset_slot callback.
+> For a pciehp root port, this calls the pciehp_reset_slot() function,
+> which will grab the 'reset_lock'.
 > 
-> Fixes: 2a93f5747d0e ("dmaengine: idxd: Flush all pending descriptors")
-> Cc: stable@vger.kernel.org # 7.0.x
-> Reported-by: Zhenzhong Duan <zhenzhong.duan@intel.com>
-> Signed-off-by: Vinicius Costa Gomes <vinicius.gomes@intel.com>
-
-Reviewed-by: Dave Jiang <dave.jiang@intel.com>
-
-> ---
->  drivers/dma/idxd/device.c | 15 ++++++++++++++-
->  drivers/dma/idxd/idxd.h   |  1 +
->  drivers/dma/idxd/irq.c    |  1 +
->  3 files changed, 16 insertions(+), 1 deletion(-)
+> On the other hand, the pciehp IRQ handler pciehp_ist() gets the
+> 'reset_lock' first, then calls pciehp_handle_presence_or_link_change(),
+> which will call pciehp_enable_slot(), __pciehp_enable_slot(),
+> board_added(), then finally pciehp_configure_device(), which will call
+> pci_lock_rescan_remove().
 > 
-> diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
-> index 131138483b87..21a0c32325ea 100644
-> --- a/drivers/dma/idxd/device.c
-> +++ b/drivers/dma/idxd/device.c
-> @@ -1349,6 +1349,16 @@ void idxd_wq_free_irq(struct idxd_wq *wq)
->  }
->  
->  void idxd_wq_flush_descs(struct idxd_wq *wq)
-> +{
-> +	guard(mutex)(&wq->wq_lock);
-> +
-> +	if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
-> +		return;
-> +
-> +	idxd_flush_pending_descs(&wq->ie);
-> +}
-> +
-> +void idxd_wq_release_int_handle(struct idxd_wq *wq)
->  {
->  	struct idxd_irq_entry *ie = &wq->ie;
->  	struct idxd_device *idxd = wq->idxd;
-> @@ -1358,7 +1368,10 @@ void idxd_wq_flush_descs(struct idxd_wq *wq)
->  	if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
->  		return;
->  
-> -	idxd_flush_pending_descs(ie);
-> +	/* Revoked and not re-acquired, or released by an earlier FLR */
-> +	if (ie->int_handle == INVALID_INT_HANDLE)
-> +		return;
-> +
->  	if (idxd->request_int_handles)
->  		idxd_device_release_int_handle(idxd, ie->int_handle, IDXD_IRQ_MSIX);
->  	idxd_device_clear_perm_entry(idxd, ie);
-> diff --git a/drivers/dma/idxd/idxd.h b/drivers/dma/idxd/idxd.h
-> index ce78b9a7c641..f4aed90560e0 100644
-> --- a/drivers/dma/idxd/idxd.h
-> +++ b/drivers/dma/idxd/idxd.h
-> @@ -804,6 +804,7 @@ int idxd_wq_init_percpu_ref(struct idxd_wq *wq);
->  void idxd_wq_free_irq(struct idxd_wq *wq);
->  int idxd_wq_request_irq(struct idxd_wq *wq);
->  void idxd_wq_flush_descs(struct idxd_wq *wq);
-> +void idxd_wq_release_int_handle(struct idxd_wq *wq);
->  
->  /* submission */
->  int idxd_submit_desc(struct idxd_wq *wq, struct idxd_desc *desc);
-> diff --git a/drivers/dma/idxd/irq.c b/drivers/dma/idxd/irq.c
-> index 6a25e1fd0e62..26d75d744797 100644
-> --- a/drivers/dma/idxd/irq.c
-> +++ b/drivers/dma/idxd/irq.c
-> @@ -405,6 +405,7 @@ static void idxd_wqs_flush_descs(struct idxd_device *idxd)
->  		struct idxd_wq *wq = idxd->wqs[i];
->  
->  		idxd_wq_flush_descs(wq);
-> +		idxd_wq_release_int_handle(wq);
->  	}
->  }
->  
-> 
+> Address this ABBA locking issue by temporarily releasing the
+> 'reset_lock' in pciehp_{un}configure_device, just to grab the rescan
+> lock before locking the 'reset_lock' once again.
 
+Duplicate of:
+
+https://lore.kernel.org/r/20261126-fix_deadlock_1126-v2-1-c0ed50bc7b04@oss.qualcomm.com/
+
+Please see the discussion there.
