@@ -1,93 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060201;
-	b=aMV2H/v351EZFcuiPbbK1fm512EuCfqfYvQdnG3LSNaEmVC6XlRAFXNH8uQNwue6cwaq
-	 +BXpmbx5UfJ8VScLJNJusJg8E6fLVBLRuORU/s/HWQC08jHUW9IYaIbxf6MclYZHxaLeX
-	 eUQ68afe2Fd7+btSKgaqihVBCHsNLNCw0823rNEdaUXxW5/jyCCpoAdLu3nmkLjOVwxkO
-	 DMIX293NjbtRiBQq31fGrlTSXaKWR6wWrxL7GnMY1l6eYwdDjUWX8lZzfvT+hX3aZcbZT
-	 ui/nKzsTOfK/tPA2+hzXo/YMC3dhSyVgEwkJXEl+K6FFGKJ53fXzOlsuFNZtuT2U6Jw==
+	t=1796060316;
+	b=N5UbkA7B+WpBLGm3nK2UFQQfjFzFMD+eItcvHGzK/taskcsB+lRRPSB+UQwHG/vNFprW
+	 E2RqikSJm92dGDvmo6jjDg/16TwjImxkGCcAlCudecnKMm+S5GaxhXm7N1mmDifmi5VRh
+	 RKblmfrSfqKtBrnrFrml9ABLpiB3H23q0SstGfEOM4veA6h0caCZIRPH2EoM4H4YTdHOA
+	 0A5LhlN/Z8N+dmiEY9AbGddemxTRohhv5jfqr3/a9uUt5BCrLZqUrc+oKBHwGI6Mcs7Z7
+	 ShQhjM2QXoORgemOldDMUKpjXmWHc+k8D/SQzzbyC2Tm8O2WWlpsgxAAModUXwO2Jww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060201;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6DvxgUnRO4eu2Sf/kU8CQMzSD9VJqjLmnFDONSJwIAU=;
-	b=LTyK2ss+73LVYuTsDuYBrF7X1h6EIkm7AlbpGJ9g3r0c82cIbU/JYEcyzOytLsXdH4gF
-	 kKHCcj6I+wqwo/3sLvW+ahfcYtOn1BOrt7T/iqSDBX/o1uWU01X/8mBIpomOgNMzIJNuA
-	 YFnsBC6xP2Nmxje4Ulj9qh44ARYZiRdDL05BjwxzQJgBG4cfmQagTr8ZXrPfImqWB2IEt
-	 YNw3rynKFgutCSISD3VuUEq9d8NLBhxXBczlPtDzH4CaTEgZZIERjSWoYw8ezITJhDKpo
-	 NnKXMjopnNkZTSRQR3HMUJTFIhwx5wS/e4FCNHbgBtwd2FAEEKGoOUP42+CDK4k/28A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060316;
+	h=DMARC-Filter:DKIM-Signature:Mime-Version:In-Reply-To:
+	 X-Lms-Return-Path:Content-Type:X-Original-From:To:Cc:Date:From:
+	 References:Subject:Message-Id:Content-Transfer-Encoding;
+	bh=xDwrhlxRQDI6SgBjsb1XorLVUE2M7O7QxJD/C4bNjuA=;
+	b=5fjxHjOpvspzCE6MAjQx7X4QhNd4KZtf8SpqsYtf5dp1NFyGMU6coi3IaWLdtCbWugAw
+	 PIgrhMCaQ5ib5wnfTamWbcrqB76haYgoxC8fHVo3EJGS1vn4x0j9RMmJ+zLlININiI6S/
+	 xEfQdt6AwlLqZHoU2lgVdfgKvd35VcPY2vz+i8517vDSLJkAWuq1zIZo0WKHNLUAF4/JT
+	 9qXUsFKW/7naw9QSftMdU4KDVsBhw39KyP3EOyKhAvJzOIrMYsmwiMNflOnTS/1bibcVg
+	 8VaI7SwMaejHkI9sHuiMHcuJyqfxra1jXCahl6KwssjaTGbcz+AfUYGlNg3pNV89t+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V8HfNp0n;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=NWgtK1yF;
+	arc=none smtp.remote-ip=209.127.231.113
+Received: from va-2-113.ptr.blmpb.com (va-2-113.ptr.blmpb.com [209.127.231.113])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17202606A325
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 17:36:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17202606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63112606A6B2
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 17:38:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63112606A6B2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V8HfNp0n
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a358881793so5732145f8f.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 09:36:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796060199; x=1796664999; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6DvxgUnRO4eu2Sf/kU8CQMzSD9VJqjLmnFDONSJwIAU=;
-        b=V8HfNp0ntQFMe/Xv49RV5pe3e+7r4Ax/TMiIutWZalIntx6e/XpsPUcHO1jxHHoiV1
-         TqAiSJyR4Iff3ZuEW+i0moEGCzRucXcAJd7kVYbEN2pcNjp+YJtgIzbJ0sg6kux+z5Lr
-         PmeIxhkYqsifttIgUMLcR35i9AXvdH5aoR34GgaJTrzzj6g8CT0pJc82j9LjVXtUyUp/
-         zEhDrFrEdncUcqmSU+FMEb1ZbrLfSNnk6jajDCj5zeo7QpRc6gm3YiWjbeizW+oVT87l
-         CdAzpiyjCzWa6WicbE7s925f2VcniIoYzW7iiSkZ4GS/W8kkmGlF/lIrf6/qCOd4Yvbk
-         npfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060199; x=1796664999;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6DvxgUnRO4eu2Sf/kU8CQMzSD9VJqjLmnFDONSJwIAU=;
-        b=DgS+5sg1IwCzEi34M+P9OknVx/WgDsSWcnw6OBjl0J2rOBtUQpFqpWnsQXht3XmPEU
-         /HncaLHopY8uwqS9AVXlf7zIelg4S+Xr9p6rvzh08IYF7AXbb+K6Z9R0I7r/Mhf+Hit1
-         xlAWGZU+YD+cAlVTiIa1w0mr4FpgShH9tOtYWyYMCzNfpCZvIGo5ib4LRS/+XJ6cCqYg
-         S8Oiajk338+4mJBd5+rB6xg+uHRhm+qrt/o4edcoAAeTg+N1xh3duYM1YcHISzuWDkK6
-         cZWkp3oSfOirbV/ULcPrL3LA7V52MgpMAH34w2cAmFmDptbyWVW2NCBhbiek17ln3d6Y
-         etUg==
-X-Forwarded-Encrypted: i=1; AL+hErFS8HaiHXYnD7ti9YyymdjE58zVbevqOUFTQj8cwuKVg/CZaCoOpzIK7x5CyOn6VbKqfCIp4LM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Hgeadgqr5hsri5raHKXBMUzuaAe2snpxev4zUWsUB7ojtYPjQ
-	3MSWg7+tAF/+d/9jBfupes0hfGbBmH6eA63LJ5qyoUgd8WCW7Q9zGUE8
-X-Gm-Gg: AZFdTZd2VjDsanJTRZzVbSrGnuMu4oMqtc39ucUfWyHUOPa+ouKZ1YyngHAp7o2oJ76
-	5tixuKmNq4byOBeqh+yEexweQIh65m/HqjRBFpWoMjEBb3ep5wIH05ITcXjAWhG8HKG2LwRGbBe
-	fGzjqAXmit3WumvDiOAjX3lCP5pmFklUW/OLNPgDfjoPOzq/fHDosgxZUarKPoi4/49RxwRgJ7E
-	0YPiHyZ3mE8rQ92gY4gy4EmwUb1HBJteN6YRE0Ps36rVb3QMCxwK/+Y+f/OnsSacbScVonHq7Ru
-	2fkdtfLNxcNPoEhA0NXTikmWFW2SyMbGOZ2nV4i9coxEl/AX01OzczwxM/WXo23705n/4cWcgL8
-	xERJNtLWDMiYeLqdVgnQa8klOC1ZYc1NW0BQGS0JalG20yYIe190WJTYfu5wwseP3777r8Zfmpa
-	KRHvaLGqLBA/Ro/gauURYTlJ7AaxGws7kfei+2e1ZD2lbjVj8Pm/yy4zxBYMUw0yIeFCa/jc8vN
-	n+TVHygnv/uTagwNR1haodQkH5oNgh22OnoKyOUASHnqcZ4/iOjgsxflXH/yyGbty93Nxj2tAea
-	YfbTvBs6+FUKYJAzeDe/A91JevTZTAdNcH2YtJfFQuBRHs4e77UNh9dvsIi751uXccRH+8uF0eu
-	W7sfioLNYNKALHA6u7yw7/voSXY0=
-X-Received: by 2002:a05:600c:5309:b0:4bb:62d5:4ab1 with SMTP id 5b1f17b1804b1-4bb88924a5bmr672847495e9.33.1796060199088;
-        Mon, 30 Nov 2026 09:36:39 -0800 (PST)
-Received: from fedora.pigeon-monitor.ts.net (host-79-29-251-162.business.telecomitalia.it. [79.29.251.162])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865b1sm966167025e9.5.2026.11.30.09.36.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:36:38 -0800 (PST)
-From: Lorenzo Ferrari <loreferro01@gmail.com>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Marcel Holtmann <marcel@holtmann.org>
-Cc: linux-bluetooth@vger.kernel.org,
-	Lorenzo Ferrari <loreferro01@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] Bluetooth: RFCOMM: Serialize tty unparenting with hci_conn_del_sysfs()
-Date: Mon, 30 Nov 2026 18:35:08 +0100
-Message-ID: <20261130173508.78016-1-loreferro01@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=NWgtK1yF
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796060309; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=xDwrhlxRQDI6SgBjsb1XorLVUE2M7O7QxJD/C4bNjuA=;
+ b=NWgtK1yFs8qCjw1SduswuO2lU+u2A80k3exve/SaI7e/t65BG47S848Vwk0u0Ac6vSAKxG
+ G380KNF3XHs6JgoycCrjHhxBzMGcc8Zbp0K4Yr3CBzz5JnM/qYZ4Lvzg5hpcqHl+oz5CaT
+ 72xeeoGtGiVD3hCl+jI8A+oAFhxjNQ5e930k1n8ZRFOpFFVYlzkpXFJa3GEuogVASdeWYK
+ BQUsXI924I5k5wl+CjG4nSH/cpgETfjOJKju51NOJZhDdMblgtbFK0KgsEhPuDp3h9XPzZ
+ jJWhnXDNMcyDkYYrpCpwiQg6tGaRm522mJMYo3Q3cdJjvuYWneaw+cnD/7JcsA==
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,158 +51,218 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+In-Reply-To: <20261201013742.1562967-1-maxing.lan@bytedance.com>
+X-Lms-Return-Path: <lba+26b0db493+dcd253+vger.kernel.org+maxing.lan@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+X-Original-From: Xing Ma <maxing.lan@bytedance.com>
+To: <linux-ext4@vger.kernel.org>
+Cc: "Theodore Ts'o" <tytso@mit.edu>, 
+	"Andreas Dilger" <adilger.kernel@dilger.ca>, "Jan Kara" <jack@suse.cz>, 
+	"Baokun Li" <libaokun@linux.alibaba.com>, 
+	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	"Zhang Yi" <yi.zhang@huawei.com>, 
+	"Harshad Shirwadkar" <harshadshirwadkar@gmail.com>, 
+	"Xin Yin" <yinxin.x@bytedance.com>, <stable@vger.kernel.org>
+Date: Tue, 01 Dec 2026 01:37:43 +0800
+From: "Xing Ma" <maxing.lan@bytedance.com>
+References: <20261201013742.1562967-1-maxing.lan@bytedance.com>
+Subject: [PATCH v2 1/3] jbd2, ext4: clear commit ongoing flags under s_fc_lock in ext4_fc_cleanup()
+Message-Id: <20261201013742.1562967-2-maxing.lan@bytedance.com>
+Content-Transfer-Encoding: 7bit
 
-An RFCOMM tty device is reparented under the hci_conn device of its peer
-by rfcomm_reparent_device(), which calls device_move() with hdev->lock
-held. When the ACL link goes away, hci_conn_del_sysfs(), also under
-hdev->lock, moves the rfcomm tty children of the connection to no
-parent. Two other paths touch the tty's parent without that lock:
+In both __jbd2_fc_end_commit() and jbd2_journal_commit_transaction(),
+j_fc_cleanup_callback (ext4_fc_cleanup()) splices FC_Q_STAGING into
+FC_Q_MAIN and releases s_fc_lock BEFORE JBD2_FAST_COMMIT_ONGOING /
+JBD2_FULL_COMMIT_ONGOING is cleared under j_state_lock.
 
- - rfcomm_dev_shutdown() moves the tty to no parent itself;
- - rfcomm_dev_destruct() unregisters the tty device. device_del() reads
-   dev->parent once on entry and later calls
-   klist_del(&dev->p->knode_parent) for that parent.
+If a concurrent writer calls ext4_fc_track_template() or
+__track_dentry_update() in that window, it still observes the ONGOING
+flag set and inserts its inode or dentry update onto FC_Q_STAGING after
+ext4_fc_cleanup() has already drained it.  That update then stays
+stranded on FC_Q_STAGING across the next fast commit, silently losing
+fsync()'d changes after a crash.
 
-If hci_conn_del_sysfs() moves the tty while device_del() is between
-those two points, the node has already been removed from the parent's
-klist and its klist pointer cleared, and device_del() unlinks it again:
+Clear JBD2_FULL_COMMIT_ONGOING / JBD2_FAST_COMMIT_ONGOING under
+journal->j_state_lock inside ext4_fc_cleanup() while still holding
+s_fc_lock (the lock order s_fc_lock -> j_state_lock is safe because
+s_fc_lock is a mutex and j_state_lock is an rwlock).  In
+__jbd2_fc_end_commit(), set JBD2_FULL_COMMIT_ONGOING before invoking
+j_fc_cleanup_callback() on fallback so writers keep routing to
+FC_Q_STAGING without a gap.  In jbd2_journal_commit_transaction(),
+finish dropping commit_transaction before calling
+j_fc_cleanup_callback() and leave flag clearing to the callback when
+registered.  Also read j_flags under j_state_lock in
+ext4_fc_track_template() and __track_dentry_update() so queue selection
+synchronizes with the flag update.
 
-  RFCOMMRELEASEDEV                   HCI Disconnection Complete
-  device_del(tty)
-    parent = dev->parent (hci0:1)
-                                     hci_conn_del_sysfs()
-                                       device_move(tty, NULL)
-                                         klist_remove(knode_parent)
-    klist_del(&dev->p->knode_parent)
-      klist_put(): knode_klist() is NULL
-
-  KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
-  RIP: 0010:klist_put+0x47/0x160
-  Call Trace:
-   device_del+0x1ee/0xc90
-   device_destroy+0x8a/0xd0
-   tty_unregister_device+0x79/0x1c0
-   rfcomm_dev_destruct+0x11a/0x280
-   rfcomm_dev_ioctl+0x1b7/0x1a70
-
-Commit 9b851b09b392 ("Bluetooth: hci_sysfs: Fix NULL pointer dereference
-in device_del()") removed the same race for BNEP network devices by
-limiting hci_conn_del_sysfs() to rfcomm ttys again; for the ttys it is
-still there.
-
-Detach the tty from its parent under hdev->lock, found with the same
-route lookup as rfcomm_reparent_device(), in rfcomm_dev_shutdown() and
-before tty_unregister_device() in rfcomm_dev_destruct(). Every move of
-the tty and its unregistration are then serialized with
-hci_conn_del_sysfs(): either it has already moved the tty, or the tty is
-no longer a child of the connection when it looks for it, and
-device_del() always runs with no parent.
-
-Reproduced on bluetooth.git (77bc0f253ff9) with a vhci controller: an
-L2CAP connect brings up an ACL link, RFCOMMCREATEDEV creates a tty that
-is reparented under hci0:1, and RFCOMMRELEASEDEV races an HCI
-Disconnection Complete event. The window is narrow, so it was widened
-with a 200 ms msleep() in device_del() for rfcomm devices; with it the
-first round crashes as above. With this patch, with and without the
-delay, 100 rounds of each ordering, 100 rounds that also open and close
-the tty (rfcomm_dev_shutdown()) and the syzbot BNEP reproducer ran with
-no KASAN or lockdep report.
-The race was analyzed with the help of an AI
-assistant (Claude); the reproducer and the tests above were run locally.
-
-Fixes: acea6852f32b ("[BLUETOOTH]: Move children of connection device to NULL before connection down.")
+Fixes: bdc8a53a6f2f ("ext4: fast commit may miss file actions")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lorenzo Ferrari <loreferro01@gmail.com>
+Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
 ---
-Changes v1 -> v2:
- - Take and release hdev->lock in the same branch of
-   rfcomm_dev_unparent(). v1 took and released it conditionally, which
-   the clang context analysis build rejects (reported by bluez.test.bot).
-   No functional change.
+ fs/ext4/fast_commit.c | 34 ++++++++++++++++++++++++++++------
+ fs/jbd2/commit.c      | 15 ++++++++++-----
+ fs/jbd2/journal.c     | 17 +++++++++++------
+ include/linux/jbd2.h  |  5 ++++-
+ 4 files changed, 53 insertions(+), 18 deletions(-)
 
-v1: https://lore.kernel.org/linux-bluetooth/20261130103529.65147-1-loreferro01@gmail.com/
-
-This overlaps with "[PATCH v1 16/16] Bluetooth: RFCOMM: Serialize tty
-device reparenting", which was not applied with the rest of the series.
-An RFCOMM-local mutex serializes shutdown with reparent, but the tty is
-also moved by hci_conn_del_sysfs() under hdev->lock and unregistered by
-rfcomm_dev_destruct() with no lock held. Taking hdev->lock, which
-reparent and hci_conn_del_sysfs() already hold, covers all of these
-paths, so this could replace 16/16. I can share the reproducer if useful.
-
- net/bluetooth/rfcomm/tty.c | 41 ++++++++++++++++++++++++++++++++++----
- 1 file changed, 37 insertions(+), 4 deletions(-)
-
-diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
-index 745cf1e4bb..407ef72364 100644
---- a/net/bluetooth/rfcomm/tty.c
-+++ b/net/bluetooth/rfcomm/tty.c
-@@ -74,6 +74,39 @@ static void rfcomm_dev_modem_status(struct rfcomm_dlc *dlc, u8 v24_sig);
- 
- /* ---- Device functions ---- */
- 
-+/* Detach the tty device from the hci_conn device it was reparented under.
-+ *
-+ * hci_conn_del_sysfs() moves the rfcomm tty children of a connection that
-+ * goes away to no parent, under hdev->lock, and rfcomm_reparent_device()
-+ * moves the tty under a connection with the same lock held. Any other move,
-+ * and the unregistration of the tty device, must be serialized with those:
-+ * device_del() reads dev->parent once and later unlinks the device from that
-+ * parent's klist, so a concurrent device_move() makes it unlink a node that
-+ * is no longer on any list.
-+ */
-+static void rfcomm_dev_unparent(struct rfcomm_dev *dev)
+diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+index 9beb423b208f8..ecc5fee9f6b54 100644
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -388,6 +388,17 @@ void ext4_fc_mark_ineligible(struct super_block *sb, int reason, handle_t *handl
+  *
+  * If enqueue is set, this function enqueues the inode in fast commit list.
+  */
++static bool ext4_fc_commit_ongoing(journal_t *journal)
 +{
-+	struct device *tty_dev = READ_ONCE(dev->tty_dev);
-+	struct hci_dev *hdev;
++	bool ongoing;
 +
-+	if (!tty_dev)
-+		return;
-+
-+	hdev = hci_get_route(&dev->dst, &dev->src, BDADDR_BREDR);
-+	if (hdev) {
-+		hci_dev_lock(hdev);
-+		if (tty_dev->parent)
-+			device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
-+		hci_dev_unlock(hdev);
-+		hci_dev_put(hdev);
-+	} else if (tty_dev->parent) {
-+		/* The adapter the tty was reparented through is down, so its
-+		 * connections are gone and nothing else moves the tty.
-+		 */
-+		device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
-+	}
++	read_lock(&journal->j_state_lock);
++	ongoing = journal->j_flags &
++		(JBD2_FULL_COMMIT_ONGOING | JBD2_FAST_COMMIT_ONGOING);
++	read_unlock(&journal->j_state_lock);
++	return ongoing;
 +}
 +
- static void rfcomm_dev_destruct(struct tty_port *port)
- {
- 	struct rfcomm_dev *dev = container_of(port, struct rfcomm_dev, port);
-@@ -89,8 +122,10 @@ static void rfcomm_dev_destruct(struct tty_port *port)
+ static int ext4_fc_track_template(
+ 	handle_t *handle, struct inode *inode,
+ 	int (*__fc_track_fn)(handle_t *handle, struct inode *, void *, bool),
+@@ -418,10 +429,9 @@ static int ext4_fc_track_template(
+ 	alloc_ctx = ext4_fc_lock(inode->i_sb);
+ 	if (list_empty(&EXT4_I(inode)->i_fc_list))
+ 		list_add_tail(&EXT4_I(inode)->i_fc_list,
+-				(sbi->s_journal->j_flags & JBD2_FULL_COMMIT_ONGOING ||
+-				 sbi->s_journal->j_flags & JBD2_FAST_COMMIT_ONGOING) ?
+-				&sbi->s_fc_q[FC_Q_STAGING] :
+-				&sbi->s_fc_q[FC_Q_MAIN]);
++			      ext4_fc_commit_ongoing(sbi->s_journal) ?
++			      &sbi->s_fc_q[FC_Q_STAGING] :
++			      &sbi->s_fc_q[FC_Q_MAIN]);
+ 	ext4_fc_unlock(inode->i_sb, alloc_ctx);
  
- 	rfcomm_dlc_put(dlc);
+ 	return ret;
+@@ -469,8 +479,7 @@ static int __track_dentry_update(handle_t *handle, struct inode *inode,
+ 	INIT_LIST_HEAD(&node->fcd_dilist);
+ 	INIT_LIST_HEAD(&node->fcd_list);
+ 	alloc_ctx = ext4_fc_lock(sb);
+-	if (sbi->s_journal->j_flags & JBD2_FULL_COMMIT_ONGOING ||
+-		sbi->s_journal->j_flags & JBD2_FAST_COMMIT_ONGOING)
++	if (ext4_fc_commit_ongoing(sbi->s_journal))
+ 		list_add_tail(&node->fcd_list,
+ 				&sbi->s_fc_dentry_q[FC_Q_STAGING]);
+ 	else
+@@ -1770,6 +1779,19 @@ static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid)
  
--	if (dev->tty_dev)
-+	if (dev->tty_dev) {
-+		rfcomm_dev_unparent(dev);
- 		tty_unregister_device(rfcomm_tty_driver, dev->id);
+ 	if (full)
+ 		sbi->s_fc_bytes = 0;
++
++	/*
++	 * Clear the ongoing commit flag while still holding s_fc_lock so no
++	 * concurrent tracking call can observe the flag set and land on
++	 * FC_Q_STAGING after the splice above has already drained it.
++	 */
++	write_lock(&journal->j_state_lock);
++	if (full)
++		journal->j_flags &= ~JBD2_FULL_COMMIT_ONGOING;
++	else
++		journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
++	write_unlock(&journal->j_state_lock);
++
+ 	ext4_fc_unlock(sb, alloc_ctx);
+ 	trace_ext4_fc_stats(sb);
+ }
+diff --git a/fs/jbd2/commit.c b/fs/jbd2/commit.c
+index 00a5a6b369ed5..e2e67164e52e7 100644
+--- a/fs/jbd2/commit.c
++++ b/fs/jbd2/commit.c
+@@ -398,7 +398,7 @@ void jbd2_journal_commit_transaction(journal_t *journal)
+ 	struct blk_plug plug;
+ 	/* Tail of the journal */
+ 	unsigned long first_block;
+-	tid_t first_tid;
++	tid_t first_tid, commit_tid;
+ 	int update_tail;
+ 	int csum_size = 0;
+ 	LIST_HEAD(io_bufs);
+@@ -1152,16 +1152,17 @@ void jbd2_journal_commit_transaction(journal_t *journal)
+ 
+ 	if (journal->j_commit_callback)
+ 		journal->j_commit_callback(journal, commit_transaction);
+-	if (journal->j_fc_cleanup_callback)
+-		journal->j_fc_cleanup_callback(journal, 1, commit_transaction->t_tid);
+ 
+ 	trace_jbd2_end_commit(journal, commit_transaction);
+ 	jbd2_debug(1, "JBD2: commit %d complete, head %d\n",
+ 		  journal->j_commit_sequence, journal->j_tail_sequence);
+ 
++	commit_tid = commit_transaction->t_tid;
+ 	write_lock(&journal->j_state_lock);
+-	journal->j_flags &= ~JBD2_FULL_COMMIT_ONGOING;
+-	journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
++	if (!journal->j_fc_cleanup_callback) {
++		journal->j_flags &= ~JBD2_FULL_COMMIT_ONGOING;
++		journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
 +	}
+ 	spin_lock(&journal->j_list_lock);
+ 	commit_transaction->t_state = T_FINISHED;
+ 	/* Check if the transaction can be dropped now that we are finished */
+@@ -1171,6 +1172,10 @@ void jbd2_journal_commit_transaction(journal_t *journal)
+ 	}
+ 	spin_unlock(&journal->j_list_lock);
+ 	write_unlock(&journal->j_state_lock);
++
++	if (journal->j_fc_cleanup_callback)
++		journal->j_fc_cleanup_callback(journal, 1, commit_tid);
++
+ 	wake_up(&journal->j_wait_done_commit);
+ 	wake_up(&journal->j_fc_wait);
  
- 	mutex_lock(&rfcomm_dev_lock);
- 	list_del(&dev->list);
-@@ -127,10 +162,8 @@ static bool rfcomm_dev_carrier_raised(struct tty_port *port)
- static void rfcomm_dev_shutdown(struct tty_port *port)
+diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+index eb8e944f1f9e6..c9f99a55839b7 100644
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -754,13 +754,18 @@ EXPORT_SYMBOL(jbd2_fc_begin_commit);
+  */
+ static int __jbd2_fc_end_commit(journal_t *journal, tid_t tid, bool fallback)
  {
- 	struct rfcomm_dev *dev = container_of(port, struct rfcomm_dev, port);
--	struct device *tty_dev = READ_ONCE(dev->tty_dev);
+-	if (journal->j_fc_cleanup_callback)
+-		journal->j_fc_cleanup_callback(journal, 0, tid);
+-	write_lock(&journal->j_state_lock);
+-	journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
+-	if (fallback)
++	if (fallback) {
++		write_lock(&journal->j_state_lock);
+ 		journal->j_flags |= JBD2_FULL_COMMIT_ONGOING;
+-	write_unlock(&journal->j_state_lock);
++		write_unlock(&journal->j_state_lock);
++	}
++	if (journal->j_fc_cleanup_callback) {
++		journal->j_fc_cleanup_callback(journal, 0, tid);
++	} else {
++		write_lock(&journal->j_state_lock);
++		journal->j_flags &= ~JBD2_FAST_COMMIT_ONGOING;
++		write_unlock(&journal->j_state_lock);
++	}
+ 	wake_up(&journal->j_fc_wait);
+ 	if (fallback)
+ 		return jbd2_complete_transaction(journal, tid);
+diff --git a/include/linux/jbd2.h b/include/linux/jbd2.h
+index 69f12366a09a8..3fe1ade505dad 100644
+--- a/include/linux/jbd2.h
++++ b/include/linux/jbd2.h
+@@ -1287,7 +1287,10 @@ struct journal_s
+ 	 * @j_fc_cleanup_callback:
+ 	 *
+ 	 * Clean-up after fast commit or full commit. JBD2 calls this function
+-	 * after every commit operation.
++	 * after every commit operation. When set, the callback is responsible
++	 * for clearing JBD2_FULL_COMMIT_ONGOING (if @full is non-zero) or
++	 * JBD2_FAST_COMMIT_ONGOING (if @full is zero) under @j_state_lock once
++	 * queue cleanup and staging-queue splicing have completed.
+ 	 */
+ 	void (*j_fc_cleanup_callback)(struct journal_s *journal, int full, tid_t tid);
  
--	if (tty_dev && tty_dev->parent)
--		device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
-+	rfcomm_dev_unparent(dev);
- 
- 	/* close the dlc */
- 	rfcomm_dlc_close(dev->dlc, 0);
 -- 
-2.56.1
-
+2.39.5
