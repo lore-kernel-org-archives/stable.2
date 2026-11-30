@@ -1,67 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056767;
-	b=O4sG4Wv837UVHnsPKccKfL+cKNTFX8r9d29gzQKhgNCZi+Pl3ewpO0OmA38AuoRFoiZx
-	 83F8Mdp5XDmJqlbSO0bsNgMhEkL+eWlHur1jGOB+QJsJzSTc6AWpTyg99rWa8Y+1s4J6u
-	 PErQKKF70KrN31mJEPLzSNJcumQCPT5FlCKxSs9Q7tpSNrQgdPcqEIhWoaK7ueagHP+tp
-	 KWLt63zhYt2c50i+r2otmMK2v0DJ44u5mCwQuWKnk9YpJS1zZotLR7oB8ny31IpEhtDU/
-	 50OrbnnETCiWAOEtNhL4B9LTVPXJjm6jDi1ZOM6ohzZf2yc9yTnho+ekgeId6SBljTA==
+	t=1796056809;
+	b=Rp2hikDQLbElbEfBxgM5N3O/nPw9iWgWPhIcw7t7ZneMtEPowmzjWikqQ97fU7M0SXW8
+	 DZaDS/YuYhR/df1ALada8bXz6Jq0K5jnlb6do29M6LYD8kQnFwH0poHi5MgvwCMpOifwX
+	 oFoni3e4hm/gQ87lX1moaHFeOzDq6cKFmJFjTYUDhgkgmJ6MuahAPYwfLA9ywEZC1YLyA
+	 lfX55kkkGbjkHQ9D/eKoRgbDjkOfRIuAcRwdLTx63MbajRhJrACHcHax6tvNgowI5mgL8
+	 z6nwpgXn3KoYNgCKho2O7Fqgvb6gtikgDxLdPE8QK0OArthbu+iHQlM7LfzMmg9esIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056767;
-	h=DMARC-Filter:DKIM-Signature:To:Content-Transfer-Encoding:Cc:X-Mailer:
-	 X-Lms-Return-Path:Subject:Date:References:In-Reply-To:From:Message-Id:
-	 Mime-Version:X-Original-From:Content-Type;
-	bh=ziTafYq2tkVCXUrlsKGoGDtuypgYef05tSoDvKra4E0=;
-	b=Z2y0Yb/tzvK0EJg8hNskfsBbPqCpIL9NqStD0u9BsFiti9XNJQq9SVKHskywrH6uZMvO
-	 4I0SypJPuX8Jj59cBv73SW6JdQR4OMLsnhVBHmDwZsKyLL1+1qc2sBDZ7WIPZMoPwUqYz
-	 +lCMfzKY9K/02+1cMI6KIASNIbfezwjK3jzKIt7pTITtDL6M8MAC0FdeBnB3A8D+Zc9K+
-	 lKaG/KHPOk2qmiakFhPGBhkwmgpmdzijFTUuuJ8pBLnAbDLv6DlrVmtwndrv+GyY5lqvX
-	 4fsaUoHIf9Qc2obLZuAITjT5sCVRY3V5bpg3vHqbdgBEKIvsSDJqM4Vy0MAuBXsulbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056809;
+	h=DMARC-Filter:DKIM-Signature:Date:Content-Transfer-Encoding:
+	 Mime-Version:Content-Type:Subject:Message-Id:X-Mailer:
+	 X-Lms-Return-Path:To:Cc:From:In-Reply-To:References:X-Original-From;
+	bh=kFE6sWTMTI7CdSE7DSQ/UFZiM1Nws/Iu6G+2b1QZdag=;
+	b=qdDRWy3eXLyYbEpqkaYmzVjHODlKNXdQZ6OgZRdbpOasYnCEz51mB4lINNCyXu2E42eY
+	 y12obWe3OfTelQtb2gxCIM+irdvFih9jQ/LVtqUPWlG7euAM4ZWSr0xsP0thW0V/emh+/
+	 bNP7vy+KzV3MLaB/h5DWToiscqo4sY8BFoju8G4E8NuWQQL6X6a2xOdxgtoaYiEInALZy
+	 bKoHQhqVNjt5cuPsLO0SR+yDx3pB/sITjGsZ8GsemuehbSaMe0V+pL9k2LSshkL67rTk/
+	 adOi/loGvnTF76bvuXBuGjgc6hnTAzHrs3BK453LdHz1GiHM/Io3ETJhBtjG9As1wtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=aVKnco1F;
-	arc=none smtp.remote-ip=209.127.231.113
-Received: from va-2-113.ptr.blmpb.com (va-2-113.ptr.blmpb.com [209.127.231.113])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=oJ3pO25b;
+	arc=none smtp.remote-ip=209.127.231.112
+Received: from va-2-112.ptr.blmpb.com (va-2-112.ptr.blmpb.com [209.127.231.112])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5A3606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 16:39:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F5A3606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F00A5606A329
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 16:40:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F00A5606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=aVKnco1F
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=oJ3pO25b
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1796056762; h=from:subject:
+ s=2212171451; d=bytedance.com; t=1796056804; h=from:subject:
  mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
  mime-version:in-reply-to:message-id;
- bh=ziTafYq2tkVCXUrlsKGoGDtuypgYef05tSoDvKra4E0=;
- b=aVKnco1F21CzrP5ygQmnaygHHMJ8GxakxrR/iatMZKGaWt6GVCboqK9EOZEPDqR+E7hs+5
- oUUbS/pM1uXTnQb8+ImDffgRL305sQAC33IgT0QdYRdM4RCuhHDE2JI77L1ntiBCTXS/LC
- yP7KNPTKa8FzXF08ULeE4xp7+mdNpA4q6IcukRInSfL4zUNmKY89v4bQjJhpnExk+gOQ7Q
- Pz4pCwX2MPwTq7xFxorov9OoRPfqfqvi9RNtKhdWtjlO1YP8loBAt9iFMTEMYah9VlbdIh
- CXWEmMOsVm50bTi6aggxDHatq3OpDljCzHd1nVpZDUxonk06FEH0yyb7PZ9B6w==
-To: <linux-ext4@vger.kernel.org>
+ bh=kFE6sWTMTI7CdSE7DSQ/UFZiM1Nws/Iu6G+2b1QZdag=;
+ b=oJ3pO25bDGKVoM9wUbuWiGGEqd0t6O9PCWGcUtoTze2yooor07mkK5bfvi8K1dJ9ZkbbG8
+ OzdQsL7TFCSnaoItgZkLnrOmHO7IlWfHg1gVb3dcf7P3OlacOeaz6OSCGtkNyVNaKDMR5U
+ HYULCXilP69NrlHKUFClmKvgG+IVAkIi1NN0RK2VMRsurZUSbwjgu9xZYDuN9yF30yRKtL
+ DHpgMghL7M24RLc8VxpQqaeh5khsxNpMrdTb5S85CafYRZr9cBBq8Ev4k4bF91BL+Ml7VV
+ t3thEpe067d0eJSzrWkAyKNj2/dnnpccVfah6ssDx37KWEVMlv1zKDN9M0x2WA==
+Date: Tue,  1 Dec 2026 00:39:28 +0800
 Content-Transfer-Encoding: 7bit
-Cc: "Theodore Ts'o" <tytso@mit.edu>, 
-	"Andreas Dilger" <adilger.kernel@dilger.ca>, "Jan Kara" <jack@suse.cz>, 
-	"Baokun Li" <libaokun@linux.alibaba.com>, 
-	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
-	"Ritesh Harjani" <ritesh.list@gmail.com>, 
-	"Zhang Yi" <yi.zhang@huawei.com>, 
-	"Harshad Shirwadkar" <harshadshirwadkar@gmail.com>, 
-	"Xin Yin" <yinxin.x@bytedance.com>, "Xing Ma" <maxing.lan@bytedance.com>, 
-	<stable@vger.kernel.org>
-X-Mailer: git-send-email 2.54.0
-X-Lms-Return-Path: <lba+26b0da6b8+6a58f6+vger.kernel.org+maxing.lan@bytedance.com>
-Subject: [PATCH 3/3] ext4: keep tracking newer transactions while older tid is fc-ineligible
-Date: Tue,  1 Dec 2026 00:38:19 +0800
-References: <20261130163819.13819-1-maxing.lan@bytedance.com>
-In-Reply-To: <20261130163819.13819-1-maxing.lan@bytedance.com>
-From: "Xing Ma" <maxing.lan@bytedance.com>
-Message-Id: <20261130163819.13819-4-maxing.lan@bytedance.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,148 +54,124 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-Original-From: Xing Ma <maxing.lan@bytedance.com>
 Content-Type: text/plain; charset=UTF-8
+Subject: [PATCH 1/2] ext4: fall back to full commit for unlinked or orphan inodes in fast commit
+Message-Id: <20261130163929.14058-2-maxing.lan@bytedance.com>
+X-Mailer: git-send-email 2.54.0
+X-Lms-Return-Path: <lba+26b0da6e2+f88415+vger.kernel.org+maxing.lan@bytedance.com>
+To: <linux-ext4@vger.kernel.org>
+Cc: "Theodore Ts'o" <tytso@mit.edu>, 
+	"Andreas Dilger" <adilger.kernel@dilger.ca>, "Jan Kara" <jack@suse.cz>, 
+	"Baokun Li" <libaokun@linux.alibaba.com>, 
+	"Ojaswin Mujoo" <ojaswin@linux.ibm.com>, 
+	"Ritesh Harjani" <ritesh.list@gmail.com>, 
+	"Zhang Yi" <yi.zhang@huawei.com>, 
+	"Harshad Shirwadkar" <harshadshirwadkar@gmail.com>, 
+	"Xing Ma" <maxing.lan@bytedance.com>, <stable@vger.kernel.org>
+From: "Xing Ma" <maxing.lan@bytedance.com>
+In-Reply-To: <20261130163929.14058-1-maxing.lan@bytedance.com>
+References: <20261130163929.14058-1-maxing.lan@bytedance.com>
+X-Original-From: Xing Ma <maxing.lan@bytedance.com>
 
-While an ineligible transaction T (with s_fc_ineligible_tid == T) is
-performing a full JBD2 commit, EXT4_MF_FC_INELIGIBLE remains set until
-ext4_fc_cleanup(journal, full=1, T) runs at the end of that commit.
-Meanwhile, JBD2 already allows new handles to run in transaction T + 1.
+Fast commit does not log orphan list updates (s_last_orphan or orphan
+file).  When a fast commit snapshots a tracked inode that is unlinked
+or on the orphan list, crash recovery fails in two ways:
 
-Because ext4_fc_track_{inode,range,create,link,unlink}() check only
-EXT4_MF_FC_INELIGIBLE without comparing handle->h_transaction->t_tid
-against s_fc_ineligible_tid, updates in T + 1 silently skip fast commit
-tracking.  Once T's full commit finishes and clears
-EXT4_MF_FC_INELIGIBLE, a subsequent fsync() in T + 1 proceeds with a
-fast commit that omits some or all of T + 1's updates:
+1. Unlinked open inode (open+unlink, overwrite rename over an open
+   file, or O_TMPFILE): the inode has i_nlink == 0 and stays on s_fc_q
+   until closed.  Emitting EXT4_FC_TAG_INODE with i_links_count == 0
+   causes ext4_fc_replay_inode() to reload it via ext4_iget() without
+   EXT4_ORPHAN_FS, turning -ESTALE into -EFSCORRUPTED and aborting
+   journal recovery ("JBD2: journal recovery failed").  This is
+   deterministically reproduced by xfstests generic/764 with
+   -O fast_commit.
 
-  - If both range and inode tracking were skipped, fsync() writes an
-    empty fast commit and silently loses operations such as truncate.
-  - If range tracking was skipped before cleanup cleared the flag and
-    inode tracking ran afterward, fast commit replays the shrunk inode
-    without DEL_RANGE, leaving stale extents beyond EOF ("end of extent
-    exceeds allowed value" in e2fsck).
+2. Mid-truncate orphan inode: ext4_truncate_down() adds the inode to
+   the orphan list, shrinks i_size/i_disksize, and stops its handle
+   before ext4_truncate() frees blocks.  Snapshotting the inode in
+   this window logs the shrunk i_size with unfreed extents and no
+   orphan entry, causing e2fsck to report "end of extent exceeds
+   allowed value".
 
-In addition, ext4_fc_cleanup() cleared EXT4_MF_FC_INELIGIBLE even when
-full == 0, which allows jbd2_fc_end_commit_fallback() to clear the flag
-before the fallback full commit has even started.
+Return -ECANCELED from ext4_fc_snapshot_inode() when i_nlink == 0,
+ext4_inode_orphan_tracked(inode) is true, or raw i_links_count == 0 so
+ext4_fc_commit() falls back to a full JBD2 commit.  Normal unlinks of
+closed files and completed truncates remain fast-commit eligible.
 
-Introduce ext4_fc_handle_eligible() so tracking continues for any
-handle whose transaction TID is newer than s_fc_ineligible_tid, and
-only clear EXT4_MF_FC_INELIGIBLE in ext4_fc_cleanup() when full is set.
+Also add KUnit coverage in test_fc_snapshot_inode_and_ranges() for
+i_nlink == 0 and EXT4_STATE_ORPHAN_FILE fallback.
 
-Fixes: e85c81ba8859 ("ext4: fast commit may not fallback for ineligible commit")
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
 Cc: stable@vger.kernel.org
 Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
 ---
- fs/ext4/fast_commit.c | 45 +++++++++++++++++++++++++++++++++++--------
- 1 file changed, 37 insertions(+), 8 deletions(-)
+ fs/ext4/fast_commit-test.c | 18 ++++++++++++++++++
+ fs/ext4/fast_commit.c      | 17 +++++++++++++++++
+ 2 files changed, 35 insertions(+)
 
+diff --git a/fs/ext4/fast_commit-test.c b/fs/ext4/fast_commit-test.c
+index 07cb9c043cd2c..2d342cabb4cf7 100644
+--- a/fs/ext4/fast_commit-test.c
++++ b/fs/ext4/fast_commit-test.c
+@@ -1752,6 +1752,24 @@ static void test_fc_snapshot_inode_and_ranges(struct kunit *test)
+ 			  ext4_test_inode_state(file2, EXT4_STATE_FC_COMMITTING));
+ 	KUNIT_EXPECT_NOT_NULL(test, EXT4_I(file2)->i_fc_snap);
+ 	kvfree(inodes);
++
++	/*
++	 * 8) Unlinked (i_nlink == 0) or orphan-tracked inodes force fallback
++	 *    via -ECANCELED.
++	 */
++	clear_nlink(file1);
++	KUNIT_EXPECT_EQ(test,
++			ext4_fc_snapshot_inode_test(file1, 0, &nr_ranges,
++						    &snap_err),
++			-ECANCELED);
++	set_nlink(file1, 1);
++
++	ext4_set_inode_state(file1, EXT4_STATE_ORPHAN_FILE);
++	KUNIT_EXPECT_EQ(test,
++			ext4_fc_snapshot_inode_test(file1, 0, &nr_ranges,
++						    &snap_err),
++			-ECANCELED);
++	ext4_clear_inode_state(file1, EXT4_STATE_ORPHAN_FILE);
+ }
+ 
+ /* =========================================================================
 diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-index e03a829e2a10a..27e54ffa4ae5e 100644
+index 9beb423b208f8..fd98f7b54fc0f 100644
 --- a/fs/ext4/fast_commit.c
 +++ b/fs/ext4/fast_commit.c
-@@ -235,6 +235,31 @@ static bool ext4_fc_eligible(struct super_block *sb)
- 		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
- }
+@@ -1119,6 +1119,18 @@ static int ext4_fc_snapshot_inode(struct inode *inode,
+ 	int ret;
+ 	int alloc_ctx;
  
-+static bool ext4_fc_handle_eligible(struct super_block *sb, handle_t *handle)
-+{
-+	struct ext4_sb_info *sbi = EXT4_SB(sb);
-+
-+	if (ext4_fc_disabled(sb))
-+		return false;
-+	if (!ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))
-+		return true;
-+	if (!handle || !handle->h_transaction)
-+		return false;
 +	/*
-+	 * EXT4_MF_FC_INELIGIBLE may still be set for an older committing
-+	 * transaction while new handles are already modifying the next running
-+	 * transaction. Continue tracking handles whose TID is newer than
-+	 * s_fc_ineligible_tid so the next transaction is completely tracked
-+	 * once the older full commit clears EXT4_MF_FC_INELIGIBLE.
-+	 *
-+	 * Pairs with smp_wmb() in ext4_fc_mark_ineligible() and
-+	 * ext4_fc_cleanup().
++	 * Fast commit does not log orphan list updates, and
++	 * ext4_fc_replay_inode() reloads replayed inodes with
++	 * EXT4_IGET_NORMAL, which rejects i_nlink == 0 inodes with
++	 * -ESTALE (causing journal recovery to abort with -EFSCORRUPTED).
++	 * Fall back to a full commit whenever a tracked inode is
++	 * currently unlinked or on the orphan list (e.g., open-unlinked,
++	 * rename-overwritten while open, O_TMPFILE, or mid-truncate).
 +	 */
-+	smp_rmb();
-+	return tid_gt(handle->h_transaction->t_tid,
-+		      READ_ONCE(sbi->s_fc_ineligible_tid));
-+}
++	if (inode->i_nlink == 0 || ext4_inode_orphan_tracked(inode))
++		return -ECANCELED;
 +
- /*
-  * Wait for an inode fast-commit state bit to clear while dropping the
-  * fast-commit lock around schedule().
-@@ -371,7 +396,9 @@ void ext4_fc_mark_ineligible(struct super_block *sb, int reason, handle_t *handl
- 	alloc_ctx = ext4_fc_lock(sb);
- 	is_ineligible = ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
- 	if (has_transaction && (!is_ineligible || tid_gt(tid, sbi->s_fc_ineligible_tid)))
--		sbi->s_fc_ineligible_tid = tid;
-+		WRITE_ONCE(sbi->s_fc_ineligible_tid, tid);
-+	/* Pairs with smp_rmb() in ext4_fc_handle_eligible(). */
-+	smp_wmb();
- 	ext4_set_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
- 	ext4_fc_unlock(sb, alloc_ctx);
- 	WARN_ON(reason >= EXT4_FC_REASON_MAX);
-@@ -513,7 +540,7 @@ void ext4_fc_track_unlink(handle_t *handle, struct dentry *dentry)
- {
- 	struct inode *inode = d_inode(dentry);
- 
--	if (ext4_fc_eligible(inode->i_sb))
-+	if (ext4_fc_handle_eligible(inode->i_sb, handle))
- 		__ext4_fc_track_unlink(handle, inode, dentry);
- }
- 
-@@ -534,7 +561,7 @@ void __ext4_fc_track_link(handle_t *handle,
- void ext4_fc_track_link(handle_t *handle, struct inode *inode,
- 			struct dentry *dentry)
- {
--	if (ext4_fc_eligible(inode->i_sb))
-+	if (ext4_fc_handle_eligible(inode->i_sb, handle))
- 		__ext4_fc_track_link(handle, inode, dentry);
- }
- 
-@@ -556,7 +583,7 @@ void ext4_fc_track_create(handle_t *handle, struct dentry *dentry)
- {
- 	struct inode *inode = d_inode(dentry);
- 
--	if (ext4_fc_eligible(inode->i_sb))
-+	if (ext4_fc_handle_eligible(inode->i_sb, handle))
- 		__ext4_fc_track_create(handle, inode, dentry);
- }
- 
-@@ -585,7 +612,7 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)
- 		return;
+ 	ret = ext4_get_inode_loc_noio(inode, &iloc);
+ 	if (ret) {
+ 		atomic64_inc(&stats->snap_fail_inode_loc);
+@@ -1126,6 +1138,11 @@ static int ext4_fc_snapshot_inode(struct inode *inode,
+ 		return ret;
  	}
  
--	if (!ext4_fc_eligible(inode->i_sb))
-+	if (!ext4_fc_handle_eligible(inode->i_sb, handle))
- 		return;
- 
- 	/*
-@@ -645,7 +672,7 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
- 	if (S_ISDIR(inode->i_mode))
- 		return;
- 
--	if (!ext4_fc_eligible(inode->i_sb))
-+	if (!ext4_fc_handle_eligible(inode->i_sb, handle))
- 		return;
- 
- 	if (ext4_has_inline_data(inode)) {
-@@ -1782,9 +1809,11 @@ static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid)
- 	list_splice_init(&sbi->s_fc_q[FC_Q_STAGING],
- 				&sbi->s_fc_q[FC_Q_MAIN]);
- 
--	if (tid_geq(tid, sbi->s_fc_ineligible_tid)) {
--		sbi->s_fc_ineligible_tid = 0;
-+	if (full && tid_geq(tid, sbi->s_fc_ineligible_tid)) {
- 		ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
-+		/* Pairs with smp_rmb() in ext4_fc_handle_eligible(). */
-+		smp_wmb();
-+		WRITE_ONCE(sbi->s_fc_ineligible_tid, 0);
- 	}
- 
- 	if (full)
++	if (le16_to_cpu(ext4_raw_inode(&iloc)->i_links_count) == 0) {
++		brelse(iloc.bh);
++		return -ECANCELED;
++	}
++
+ 	if (ext4_test_inode_flag(inode, EXT4_INODE_INLINE_DATA))
+ 		inode_len = EXT4_INODE_SIZE(inode->i_sb);
+ 	else if (EXT4_INODE_SIZE(inode->i_sb) > EXT4_GOOD_OLD_INODE_SIZE)
 -- 
 2.39.5
