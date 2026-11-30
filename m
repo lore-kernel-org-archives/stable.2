@@ -1,69 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032176;
-	b=RKbncZwxs+uVKq81cIwGDiLs+Bdigl63lPwUR5ZJM+zq9ViCieupeE92Pl1BMDimXqPd
-	 VBiZH6SZJJJ7YFEz3W3eRnMJ6kEk/OGB7YTTuC1uB7Wvnf+96Wa8YhD7n9CaZn20hreWy
-	 VoraLOk0qCe6aXGUv8JK+ggFDB+5PR7KUCm21i8MoJlaebtHjniQGyA2gt3Sus5Wbk6Yq
-	 Kc6cOLIurrMOZAaNPVKTwV+KknfoP6u4Hb093bF8o6jDQB/WLjTosw7FPlK42DvSRxOyQ
-	 TSr2Rmi2nNCSDZ6AD+WTUjAWszUiLsr0vm+6Ns6R0Uexa5AJh7nnERHw3X4yXDsPZ/A==
+	t=1796032185;
+	b=L/rILJsVEHUFXI46UPIm7um2JOPNl6xKhdRSLnjnPbSumSwmhNGV57QeVKHXhkbq79eZ
+	 Yc72ALqy1ByjVd0NLtb1DVSU/Bny4zgcUOlLYmZkYwABT7K6fQFwmT5AZxkWLlvKzOCnD
+	 2XurkFaQjgmFP7/toeiMZbVrxZiAwlNW7A7o0X6DTOIRp8rUV34vrLTCOIPG8Q+twHv97
+	 835Gd1uShI3VYwsaUnwwH1OpHHcc5txSyXyRJqb1Gddqk92rvqODJbZ7ct7iatUTkwMRY
+	 l0Lo5OT7Lmyz8zHl8t9SGdPfRk4ZOFpSWT2SPGkgd78EfPhJMPcHnJcujTGNSAE6y4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032176;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=ho1uN8vp3lM8jNBMEgmqd6hM9P7jPXM2CyTGKriEmuU=;
-	b=IrcSTbTatMgXuzU+sOUbC1yJKA4DeZn1GI2LkVE9+i1A1LNo2KRSSKwlbEucGGA2BmI0
-	 nHD0yUVKkcmKxeBjRLTjO8yqe9L7KqOaO/qElQQBz3WOwcDSJep5MB/eM17jtil2Vd87J
-	 j/CYGZl3eHygC6HOyGHgXM+7F0hq53annsHKs+rbDB/ZCN6fCc/rCuJ6c2egH5Yq86bT9
-	 xdMOV3UQU5jFMPxGQ6xpvLzABdjQKKCJz9hhuE6yhsikVrLYwHJW8xDpbyvgNdSBL859e
-	 WV80ci666JGTGSr7wHD3R7N+oNnjtpSa3Wo5Q+KQ3ADWK2m7/lfH3K0dd1fwhb51aBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032185;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=gUZKm0UUYT68rh5NzSe6hvpKZ6rwg3KOgfN57Mpqpvc=;
+	b=NnFsEmJ0Dkx5ItFLqnIG1kqoZwiiXRmDktOtjRkuolgMf8a21PqLmro9J8FF2E2nYKQh
+	 DCvdbpplVdT90MazXKug6DxY5oznsBoeMLPCMTStk2RwIOD0ffmseElPmORkarfZWBkc1
+	 REUKhmxAKRi8D3IQrRRdkoB1UdzkIfiwLsGLx5I0g/FfKBAui5NmJH8jSeBQzIOzoopyL
+	 0BBXGJYv4jP3Xyr3gswLnMneTK4ZA2yAZz/QMSWQ92JOJe1UecpIxRRl0/joYDu8v4i1r
+	 ryjMSZC0T+hkVAa1HM08+LlRoR8vGFCd9KUHGKsLmXRJ+5xhxHwhQdCahlDHFFg2zlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=uwB2xHAd;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=qnBINZPv;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=e2b.dev;
+	spf=pass smtp.mailfrom=e2b.dev;
+	dkim=pass header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=GAoByAnv;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5728D606A687
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 09:49:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5728D606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F40F2606A325
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 09:49:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F40F2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=e2b.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=e2b.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=uwB2xHAd;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=qnBINZPv
-From: Thomas Gleixner <tglx@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796032174;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ho1uN8vp3lM8jNBMEgmqd6hM9P7jPXM2CyTGKriEmuU=;
-	b=uwB2xHAduA7h6S9HQ+mKnhYce1Kav4CkY1rE2Xde9HhWq62QsgXa71tzvAyg7/3SOU6/JZ
-	zEkY1ohUx+5L/y9ul8V07OOWXZtmylgJ/ohQHQD4lYhu1odRK/R3hddEDmP0CTzr+iBSJ5
-	OkFLtUJ6abrEmbR3WaapEFCjI+QqTzCCLMzgObCNnbnZoj+iiQB+UUUzGNB76vUWjLwA+b
-	GaF6czCpUXyPnTncE7obzTvXXDo4q0dnZuQL2UAqOwQYINVaFf8fy6WzX6HBgpkNuTo2II
-	MspIaL4fNejdgfULDULxc3sWGqcYymjZu0ITIpGbObKq1Rbloh9SJ737pkHTfw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796032174;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ho1uN8vp3lM8jNBMEgmqd6hM9P7jPXM2CyTGKriEmuU=;
-	b=qnBINZPvo0sKaaeTU3c4P6oAkvy+WaRmWf044eeOKbDM71NzU7dajrtOZ1lzPkqG6tPc3m
-	uMItmUcoMySb0jAQ==
-To: Chaoyong Zhou <zhoucyfx@foxmail.com>, maz@kernel.org,
- linux-arm-kernel@lists.infradead.org
-Cc: stable@vger.kernel.org
-Subject: Re: [PATCH RESEND v2] irqdomain: Restore block-wise Multi-MSI free
- semantics
-In-Reply-To: <tencent_03CC42627A9033070327CB3A00684CCBB008@qq.com>
-References: <8cb676da416dc4dd3cdf4c6ee1a87db887e70886.adc02e38.fb00.4c86.a424.c9153ba82907@feishu.cn>
- <tencent_03CC42627A9033070327CB3A00684CCBB008@qq.com>
-Date: Mon, 30 Nov 2026 10:49:33 +0100
-Message-ID: <87mrqqr6mq.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=e2b.dev header.i=@e2b.dev header.a=rsa-sha256 header.s=google header.b=GAoByAnv
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so84925335e9.1
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 01:49:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=e2b.dev; s=google; t=1796032183; x=1796636983; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gUZKm0UUYT68rh5NzSe6hvpKZ6rwg3KOgfN57Mpqpvc=;
+        b=GAoByAnv4u28/XbH4AazMojptyBNdBrpJAm+wrrHY78Ywc/U2nrphf6+PXOYafunGn
+         7OH5TxmU7QAqwdBBoNfN/t2GQX6kghgPl998N1el+DiDp1buhWaEwmCEp/jqxwo5VBY2
+         9EqKcykF+kiBADbbTYl49OIRx4oEBGBsW1Q4gK6KxFe2e8MHKpJY9ZsCKY8hVsOoMXSN
+         K4jU4YcQDwOuyIQccb30SDGCbdoybwsKjyLLltCH8jhdvV78uiRmA1KKIVvbQNXhtAkj
+         cl3rU02P0PJo2umqFCbAuqUQZmhe7dgm48n3+4SlRm3L6CBXShjsQQUDVXzGhn2QWGDN
+         DjOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796032183; x=1796636983;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=gUZKm0UUYT68rh5NzSe6hvpKZ6rwg3KOgfN57Mpqpvc=;
+        b=hodgTOpI98Pw+yWu1e62PIAuG2u0gm+mk5ByvaYMAXsL1y2r71MqYkUMDIZQvJz8VC
+         AjBAGgfnvlY68nhQEbmkmUr+IRgt57rEUbUiPrdwxU2IQ+BWs0+407kmfyr4YuFWJYn5
+         PeSriXtO/cR78IMLa0DRn3+E4yEhGcSTgn8IryFWVE1robFxYHc+gbAcTN1RourIQhA3
+         cnQZL8JakNE9LuTJdfEamEyT27Pi3+GbgtJMedzjbB4PkabRLQyyhrRnaetVowha7aO9
+         kSlujdzs/ZLqx0v09Xzn1b9k+b8EzRVTadnQ1rVbA/DFWYviy6cMyYFzEOpYyCgjNxpx
+         fuFA==
+X-Forwarded-Encrypted: i=1; AL+hErHZ0hs4KLkfnWssyad/uijZch0PwglGGPFKRSKhHwuseGH958l+qohH50Xb9sp8/I5/aichGME=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8a505XrEjxRh91lsfdrwYWi6GRbV6cJcGyXG9TsElRKbK28Qx3
+	XjZh8u1NMf2tx3bf80ra/Nx3grsbIoJr31k0Bluk7/QRv8D1LEPjlxdK8HuE/pZntqA=
+X-Gm-Gg: AZFdTZfTaiWDzAU2v6dMnnm7v2m0FP6VxI+s0vLfGdy7puJ3nmPTWjUfqZWwJuNmF2z
+	WvRPioUaALKNe3ctjLqKH7prXdlzU1GzxuWx8cYM664KapMtkfycY/fW2vVwC3+Yho/XOK08TSk
+	ZA6z250AjmJetep0ShRi6hok4uTg9qLGsyXbGGtgi5CxLhG5jnx1aVqGKo3JHgVtaWfTVwk9USL
+	ZSunnAKlw25LDl9Igr36gXYVKcXGQelGZCQAFhf5AhipT+Yj7WR8lN/d4A3D/hD+g5ib4tvv/jw
+	hfzb2lRrJfd/5uCVDAhOEJfcGiaotEy8V5cw4/jNZjFsNXof+qdxV+rTo3qQ79zA2I52qKQDPKy
+	WrXuIi/PEgKc2gopoXTopdwbVGhOM+uQnkYdLupPl2r/pTnoVdaEt0nQmunEw6CG5kZKH148Ahg
+	YDSuUUcRl7YwsWmHBiM0jn8VAlVUdMfZPB2ez+GECqs+FF+kb14PntCAUEGFVRDp9gAuNk3wiKB
+	mhyc05a3Kp+OdxEwYA4f+bFQwDJshj+oUBemucumam3PTHtq/aTy+Dx7LPmGPYyi4MC9nu0+kUd
+	CF7aoHNdVNWdsgsCcg9cZk02l7rLrWoxkzWru/asp8mTq0A=
+X-Received: by 2002:a05:600c:3e1a:b0:4bb:6814:7391 with SMTP id 5b1f17b1804b1-4bb8881921cmr649627135e9.25.1796032183102;
+        Mon, 30 Nov 2026 01:49:43 -0800 (PST)
+Received: from fedora ([2001:1ae9:6617:a200:4752:c78a:bea5:1bc3])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb85399d52sm864184305e9.6.2026.11.30.01.49.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 01:49:42 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:49:40 +0100
+From: Petr =?utf-8?B?VmFuxJtr?= <petr.vanek@e2b.dev>
+To: Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>
+Cc: Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
+	linux-ext4@vger.kernel.org
+Subject: Re: [PATCH] ext4: retry inline data conversion on -EAGAIN
+Message-ID: <202611309478-aw1GHNeQ47dlEybq-petr.vanek@e2b.dev>
+References: <20261130094048.1869586-1-petr.vanek@e2b.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,63 +100,27 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261130094048.1869586-1-petr.vanek@e2b.dev>
 
-On Fri, Nov 27 2026 at 15:59, Chaoyong Zhou wrote:
-> From: Chaoyong Zhou <zhouchaoyong@ruijie.com.cn>
->
-> Please note: this is a resend from my personal mailbox
-> (zhoucyfx@foxmail.com). The initial copy on 2026-11-25 was sent from my
-> work address (zhouchaoyong@ruijie.com.cn) and reached you both, but our
-> corporate mail gateway mangles outgoing mail into multipart/alternative
-> (HTML), which the infradead list rejects with "550 Mailing lists do not
-> accept HTML mail", so the list copies bounced twice. Sending via git
-> send-email over this mailbox keeps the mail text/plain only.
+On Mon, Nov 30, 2026 at 10:40:48AM +0100, Petr Vaněk wrote:
+> Commit e2c4c49dee64 ("ext4: restart handle if credits are insufficient
+> during allocating blocks") made ext4_block_write_begin() return -EAGAIN
+> when it cannot extend the handle, and taught its callers in inode.c to
+> retry.  ext4_convert_inline_data_to_extent() was missed and passes the
+> error to write(2).  It always needs the extension, because its handle is
+> sized before the inode has an extent tree, so with nodelalloc a write
+> that converts inline data fails with EAGAIN when a commit starts.
+> 
+> Retry on -EAGAIN like the other callers.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Link: https://lore.kernel.org/linux-ext4/sashiko-outbox-236164@kernel.org/
+> Fixes: e2c4c49dee64 ("ext4: restart handle if credits are insufficient during allocating blocks")
+> Cc: stable@vger.kernel.org
 
-How is that relevant for the change log? Put such information under the
-"---" cutoff if at all. Nobody cares how about your email problems.
+I forgot to append my
 
-> Restore the pre-existing block-wise free semantics: when the whole
-> range is consistently mapped, hand it down to the domains as a single
-> block, exactly mirroring the allocation. Keep the per-interrupt
-> fallback for inconsistent ranges, preserving the protection introduced
-> by commit 4615fbc3788d ("genirq/irqdomain: Don't try to free an interrupt
-> that has no mapping") for unwinding partially allocated ranges.
->
-> Fixes: 4615fbc3788d ("genirq/irqdomain: Don't try to free an interrupt that has no mapping")
-
-> The interrupts of a Multi-MSI descriptor are allocated from the MSI
-> controllers as a single aligned block: the ITS (GICv3 and GICv5) and
-> the Armada 370/XP drivers, amongst others, round the vector count up
-> to a power of two and carve the region out of their per-device event
-> bitmap with bitmap_find_free_region().
->
-> Commit 4615fbc3788d ("genirq/irqdomain: Don't try to free an
-> interrupt that has no mapping") changed irq_domain_free_irqs_hierarchy()
-> to free the interrupts of a range one at a time, to protect against
-> error paths trying to free interrupts that were never allocated.
->
-> That changed the contract with the underlying domains: a Multi-MSI
-> block is now released one interrupt at a time with nr_irqs == 1,
-> which cannot unwind the aligned region the allocation created. The
-> unused tail of the block is never released, leaving stale bits in the
-> event bitmap. As a result the MSI device is never fully reclaimed
-> (its_irq_domain_free() only mops up the device once its bitmap is
-> empty), and re-probing the device fails to allocate the same number
-> of vectors, silently degrading to a single MSI.
->
-> This has been reported for GICv3 ITS:
->
-> https://lore.kernel.org/all/20240708153933.GC5745@thinkpad/
->
-
-Can you try:
-
-    https://lore.kernel.org/87fqxbwla2.ffs@fw13
-
-That should solve your problem along with some others which have been
-reported.
-
-Thanks,
-
-        tglx
+Signed-off-by: Petr Vaněk <petr.vanek@e2b.dev>
