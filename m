@@ -1,99 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063232;
-	b=DMdb3t1X1UGd9k5/RRr8JKbdlrSkpoufH1Dg3ZuoxTd8y+ICn3CL1I+gtMVSgzkdznNb
-	 wdO8gXVteWFN90m/Ym7kKNk9L/ikNlPmPLF6wb05dfUFnzvlb+fDYpfbGOf+7y6iqR7sE
-	 GdWSQ+suoMUeA0s/fX/XAh63zNEibRDxf19VZ9pg/7jOhMlDKjM6QQqf+FeLxYkDaRK1t
-	 CZIx1J7odt15teJ12cnhUzZPX3WoOzKcgC09wLbl0YtQTEiZx34voD9YtuEBE2S0onOxt
-	 DDhuDtkTIGldz/SO4rf6Ieg3pVRwM6s5t/eVaYxHh28gNxWdc/DwOtT24OOMZlJeTTg==
+	t=1796063422;
+	b=pce9b65D4Q7/GMmnLDqvd4IPouk8q5X+MAgdXWA7baJNVmqXcxm7YwPLyigr+nQy49Hv
+	 mIlpO0AxF32DN29aeaI5eLClBJv7sVh1SzpmBA+FUpBNINOGg5IkAoHHCZj7P8Sl9+EVk
+	 btrS9cajhi8h/URxtZ5PUIE2Dn6iVmux5uZLuAICwRlVvYDYDsVEAof0Gt3yJIKZbex3l
+	 lU1wc2rSrsYVlSucGy/HDFShk5zRSOLcmsG5grtY0WvHmlGmrS6o/+A9ZJ99QMRnKbOtN
+	 Thz2dzXmMxxvXMckYet8U3jXXVkhWAaUoTaMQ2JqhedFU5fDqtlYQtw/A095EbM9Ibw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063232;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nKW0ygY+ZRbJKMAuc0hDt6Xe++SkVaN6uVm3JumCZoM=;
-	b=uwbuJBwsUs3IZP4/elG9E445zOSAO9EjUraVHc8zyD7P6PlenSCz4HAkYzY98E5IUtOV
-	 EfEl9jmQhSFtQdky1srAbR9HdJmo7iW7cWiKjxwCaOKUN8x6nnxq2PEx5E56UY7m5GCFA
-	 0d59zBGEAskeINLerYVr8h4kOEiJn+8cEcymIdl4xy0I6VTLEZ+ymudPT0zMao8Q8T2bp
-	 ZCXugdl2lgPdN652yFB3T7fZqSUoR2VkjqJeWZ9jBBmr7KB5gJCwPG1bE7XIKKJYzSnNb
-	 n0skafzJjmOQsw7tQvc1b5gCoioMD+lJP/GQgwu7/iDF8PrMyt3Fqz0cmQIl8AwhVMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063422;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4IxgUQ465QvRMc7wTtDBFeWoYo0JMrwOy1AqK4CsQy0=;
+	b=Bi+D94tASfBMKk02KH+uDTbhcC9mFH6+BjS8IeXfQmszy6KaOieT2uLoViEOXEQZiIm6
+	 n5qXr+9+Wa1KgGXEWcpyBlO264EbMI5JCivSVMqnjnhpfAWAodAUEfOV9du2QpeRXRQ5G
+	 ZXnIEmDGku9SU9Ej75r2KCeQMwbZJRiyrZ7wb5nCHlFGNDK2nnDHudVgtyxMcw9TThF++
+	 HaWvquI/SWggEmnkL9+3IxbWOQRo+heyUtbTcQV43AyYdERl60CAmtLiVXtDCo6nsCF+c
+	 c4pyQ3l2cqHjQCZtdKT0KQ1HtV55onBjw8drt6N2gBbwtB34GWBtZ/qSIPnSMJ7zagA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=openvz.org;
-	spf=pass smtp.mailfrom=openvz.org;
-	dkim=pass header.d=openvz.org header.i=@openvz.org header.a=rsa-sha256 header.s=google header.b=LQT9FT78;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kuch6DSc;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98D96606A6A0
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 18:27:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98D96606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=openvz.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openvz.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369F2606A31C;
+	Mon, 30 Nov 2026 18:30:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 369F2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=openvz.org header.i=@openvz.org header.a=rsa-sha256 header.s=google header.b=LQT9FT78
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so90357785e9.1
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 10:27:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=openvz.org; s=google; t=1796063230; x=1796668030; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nKW0ygY+ZRbJKMAuc0hDt6Xe++SkVaN6uVm3JumCZoM=;
-        b=LQT9FT78/ICHVDD1LC5+JzjwXw8VW483kuRiW7egBeDwmoaGUX3sH7FUwhjO6pY9Y1
-         eqtRSiiMZv9SVlA/Fx2pHfixWiZZsdy+Om4eK2R+HGsnTcrsNAqiu5lFyNZlIBMpRBKd
-         7q5uAZ2j46pzFQndXtIffn0dqogFqUsSsZgnZEXsPERqP85BL/vX35H0VxPOx6O+MzgR
-         eswaQM+DwC95sQg1N6Yzs2+GCLyYb33Oc3wKlOXwlwuyCRxA5noAOLTJPaqPzm8ptJcg
-         soZO+OWB6YRYOKZsIquODFLmIrn+g4o0W3CCTkNGZTFLCLq/e/RuOjNKinFQncq9oG8X
-         UZNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796063230; x=1796668030;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nKW0ygY+ZRbJKMAuc0hDt6Xe++SkVaN6uVm3JumCZoM=;
-        b=qSciXTJ9UhyVzS4N68nvs/1cJnc5CoX3sxm8DTTI2noV1wQqqkG5ZHKslKm2i6uBvW
-         g05x1MUZxABrdX0qt9DIkZYY/E2eXVOxHSgldOQV3vgwMM7sUUwMVxHrsiZO9/n4CpuY
-         a6uz7PG8z3ZyMCMo6bwc7EN7/3If8LFa3ywu6KOPtjZf/tROzVfFe6qETb79koPVKPnd
-         v7yKF/MyshHbp5TiApQxltGLOU4BR0+tR/yvPWit320aAoXpAdkcunAnED22ArK+39/+
-         VqKAkTV9jpl9M24CvNlJ9IJbdBjdx6tstNm0WDnxJw5fm46tMxC49DkdtbPKS4/Sk4qi
-         fwJw==
-X-Forwarded-Encrypted: i=1; AL+hErEOX2mtsTy0BEKRKIl9D75Bj7pKLjwoBB/ll/mjT1Efru0V9SUciMZ97AY3MsfkEQb//Cpw4tY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8b+onjyocLykzVwGSxMVm+1BPdGOvP3stF81ez3hehhPnkZKl1
-	SWJ8wl1wUJSxnlqqZSMSxu482OSEvNGPFMWfEU8UeiMsaXLjPR+1tICGcyaMVdP/b60=
-X-Gm-Gg: AZFdTZdLGWMo2N9OLBVifwK+HWdQ6dU6OhgJviQuTdihNePmhJM+S6o1VR9ShVkfysn
-	elMZVTpcT0pBGzcORUI6bzNzknTJoqNOXsbLY2IZ+rFcG4kATiRHgRXx+MbECydLBRU2Q2/HsLy
-	ZxQl4MhR12H77gkOXG4FmMqK8eahYW0zole4gTeV4YZ6tIY1L2Byhc+L1ZgGv5rrqMW2OIhZUwo
-	Mz6/I7IFSEx3CSRGjqa+0Sfqwer7smWBz9zV36eLRkZWeWwOQj+v9k0uibqpNXRN2yDjuFFxkhW
-	lFlM5+BT/2StJ/n4N0PNIkGwFLLf32cc2BsqleAs419EPFknFQpf2cUvoJwfTgIdk19HZs7KUsh
-	rpZ/QzTegaZ/dKTSAjhdICPNwT7Yd2pZ6dRyyn0fpO2loRix+PKQkhNCPIASzBTEZEg9PGuIk2y
-	N9EWx6nfG7bBUsWn1db/XQtgWWIyoluq/9EXBiUBY5wKCsj8llOdyNxvHgW2UK4pVT1CFzItjgG
-	VnzWLgdYEhWEXmieZ5QYilGwqJRRQCC9cl3RMtsk3a+nHvuCBGTZYaHo+c/J+CqjLysXBYNylA9
-	TIcxzhvO8zsW4eg2MxQ3a/tBZVRxz8WdY/ZpgWcfmzSxutPp
-X-Received: by 2002:a05:600c:19d0:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bb88824b18mr692948395e9.33.1796063229743;
-        Mon, 30 Nov 2026 10:27:09 -0800 (PST)
-Received: from artemis.sw.ru ([2a06:5b06:b600:300:5748:a9a4:9c41:84f3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb41f4sm63908482f8f.7.2026.11.30.10.27.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:27:09 -0800 (PST)
-From: "Denis V. Lunev" <den@openvz.org>
-To: agk@redhat.com,
-	snitzer@kernel.org,
-	mpatocka@redhat.com,
-	dm-devel@lists.linux.dev
-Cc: bmarzins@redhat.com,
-	thornber@redhat.com,
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=kuch6DSc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796063420;
+	bh=dlkwUqgBi458ermBi0GrZ+WcVQRpmXxk/I1hGIPKUYU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=kuch6DScsDKggBcXfhKgT++3OLztiOFgStYD98lpJMfVcuvWDcOYhNN2lWZ3MXmaa
+	 EsEkqJ3jpgd2JhzSx28SsF4gdztu5KQpxglW1dqWekcnnEgoSvtZbM3B837ShExul5
+	 JxcTU0ZY6XNMQA0GEpsY+aV9Ly/umVii3Oy7fLFYBse2GaQFQ0uVwDtjeEcE8K6F2Z
+	 XcPofLnL/JPp5iEPxkiyLKPu3jSk7lrnNyF4RNIEc+qHYyNtnQVY4DgQt0wukjgRP3
+	 kz1cTStlEZBVOd1gbb35EgqQSLB1N2TbJG5prtP8RWqobwp2EpHkaNKZiw/zFzl48V
+	 trj72lvLlC42g==
+Received: from nicolas-x1.lan (unknown [100.64.0.214])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: nicolas)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id EC57217E07C5;
+	Mon, 30 Nov 2026 19:30:17 +0100 (CET)
+From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: Benjamin Gaignard <benjamin.gaignard@collabora.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sebastian Fricke <sebastian.fricke@collabora.com>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Jeffy Chen <jeffy.chen@rock-chips.com>,
+	Tomasz Figa <tfiga@chromium.org>,
+	Arun Iyengar <aiyengar1990@gmail.com>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	den@openvz.org
-Subject: [PATCH v3 3/3] dm era: construct the target suspended
-Date: Mon, 30 Nov 2026 19:27:03 +0100
-Message-ID: <20261130182704.2728591-4-den@openvz.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261130182704.2728591-1-den@openvz.org>
-References: <20261130182704.2728591-1-den@openvz.org>
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/6] media: verisilicon: Fix MPEG-2 field pictures, 4K VP8 and the AV1 tile buffers
+Date: Mon, 30 Nov 2026 13:29:24 -0500
+Message-ID: <179606297704.348956.9345023149117291116.b4-ty@collabora.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261112-hantro-codec-fixes-v2-0-f44424df585b@gmail.com>
+References: <20261112-hantro-codec-fixes-v2-0-f44424df585b@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,55 +84,39 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-From: Denis V. Lunev <den@openvz.org>
 
-era_preresume() resizes the era array and commits the metadata in the
-thread that resumes the device, and starts the worker only once that is
-done. That is safe only while the worker cannot run, and nothing makes
-it so: struct era is zeroed, so era->suspended reads as running from
-the moment the target is constructed, and an rpc arriving before the
-resume wakes the worker alongside the resize. Both allocate from the
-same space map and take the same metadata block, which corrupts it:
+On Thu, 12 Nov 2026 08:54:54 +0000, Arun Iyengar wrote:
+> Fixes for the Hantro decoders on Rockchip SoCs, found while running
+> conformance streams and v4l2-compliance on the RK3588.
+> 
+> Patches 1 and 2 make field-coded MPEG-2 decode on the G1 and VPU2: the
+> driver refused V4L2_BUF_FLAG_M2M_HOLD_CAPTURE_BUF for MPEG-2, so the
+> second field of a frame could not land in the same CAPTURE buffer as the
+> first one, and once it can, the second field was identified with
+> top_field_first, which is always 0 in field pictures, so it predicted
+> from the wrong field. None of the field-picture streams of the ISO/IEC
+> 13818-4 main-profile suite decoded before; they decode now.
+> 
+> [...]
 
- device-mapper: block manager: validator mismatch (old=array vs new=index)
- device-mapper: space map common: unable to decrement block
- device-mapper: era: metadata_commit: pre commit failed
+Applied, thanks!
 
-Every commit after that fails the same way, the target reports "era
-Error", and the writes it tracks fail, which takes the workload's
-filesystem read-only.
+[1/6] media: verisilicon: Support holding the CAPTURE buffer for MPEG-2
+      commit: 19fb51bd28ef03d5d5b6b454ea31a1acd7198798
+[2/6] media: verisilicon: Find the second MPEG-2 field without top_field_first
+      commit: f52079d7fc874b2f3196e2782ded1d317af441da
+[3/6] media: verisilicon: Don't offer VP8 above 1080p on the Rockchip VDPU2
+      commit: fb493e19437862fa4785b3d608043ee33ead0acb
+[4/6] media: verisilicon: Check every VPU981 AV1 tile column buffer before reusing them
+      commit: 5bc5e79edcc44e41fc5789ce16693adeaaad8071
+[5/6] media: verisilicon: Reject AV1 frames without tiles
+      commit: ac8208eaddf3e8adb27149e84d2385c811a49079
+[6/6] media: verisilicon: Reject AV1 frames larger than the CAPTURE format
+      commit: 7930c2bd7f1365272d978e854a927afb43e9a47d
 
-Userspace gets there without trying. multipathd asks every
-device-mapper target appearing on the node for its status, over its own
-uevent socket, to learn whether the target is a multipath map, so a
-target is asked exactly while it resumes.
-
-Mark the target suspended when it is constructed, which is the state
-start_worker() already assumes it is leaving. The resize and the commit
-then run with the worker held back, as they must, and a status query in
-that window is reported busy rather than served beside them.
-
-Fixes: cca2c6aebe86 ("dm era: only resize metadata in preresume")
-Cc: stable@vger.kernel.org # v5.12+
-Signed-off-by: Denis V. Lunev <den@openvz.org>
----
- drivers/md/dm-era-target.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/md/dm-era-target.c b/drivers/md/dm-era-target.c
-index 29b0602e7849..d40a98169b04 100644
---- a/drivers/md/dm-era-target.c
-+++ b/drivers/md/dm-era-target.c
-@@ -1557,6 +1557,7 @@ static int era_ctr(struct dm_target *ti, unsigned int argc, char **argv)
- 
- 	spin_lock_init(&era->rpc_lock);
- 	INIT_LIST_HEAD(&era->rpc_calls);
-+	atomic_set(&era->suspended, 1);
- 
- 	ti->private = era;
- 	ti->num_flush_bios = 1;
+Best regards,
 -- 
-2.55.0
-
+Nicolas Dufresne <nicolas.dufresne@collabora.com>
