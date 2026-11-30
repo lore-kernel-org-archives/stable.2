@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.165
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049739;
-	b=WY8EAzQFjSIxxjYi5ysEk7zKdAHfIrAoJ2wMOWmkEKNEZPlA1XMniNZtnqTadxEvI+l4
-	 aQgECbzUhlKZXyBIT3aB3I3EpJNHZTEs9vFT1GrTg2Yd60jIkbtzdRD2Szf+qBBwUZ7W9
-	 QDChpRkecmJVVW/M/TVJGjFNUea3boGkjBW9MMLK8BrLNrEHXC6VeItK3bHYRzL8YeOcm
-	 wNhvVH2ytmgY0xR2n+MbNYn4D4nCoguC14hCpWIZ60Enb6J7bqXh4rhydjGJir3f4SAIx
-	 YQaf0B/d6NSg1qX9z48RiFPY6zlfd6IW3qpWTM96oDyWPVAkqb5sHQ90T4AybzVLA5Q==
+	t=1796049887;
+	b=kk9CpASQvfgsWTj2sIruxAl5Tx9lmI1jAHCqo4x38Hc85xo4l/NhyN+5/UQmfb9blGR4
+	 OJDZeCo1/BQUaV6Me4hdjLW7nKHk4Vjp3UC5ysF/3paYibR5ws4KC7mE/VOP5Ote7baCs
+	 gt3L5kFKXU+03d2x3t0xNFW8+iI2lt0ayHzsiVpcTpKTAPUkQX5RTryyE7lvRMmpFlAKK
+	 vwsoKWkbKzQ5eNj0NVar0h7uMrphSIqIvcZz2giPRbqP+waniRzNjsgrEI0l2shH48RQq
+	 SkRjEnxlzG01XpsdoyTaRLI9HZCU1lo4ptC3ISLCRZNg5WKwLrBzCcWuxDRR42gogVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049739;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=sM9uwE1EY5xsC6+GzgDv0VLEyjY1QzeLhojVMKZYwpc=;
-	b=oI9XMc6BSFnyh1vChrH3wAPzwiFqDlIjpMWXQcruKEOcsjlF+x41JBGT62mb3w/O92ei
-	 a972Q44DTzgkpkXyh7gSMFVqvrGj8zZM63Deiw5qvTamq9IOAvNM/kDFEz5Rxk32G86cl
-	 v2nVMw90CgGSptVqBDwggV1Ch3hYJZalhiMXw5axCKWTzGnjV96GZR0EzR+sn++jIIPSe
-	 2nD5RPm60Nr1QK2enIKLmKT96iuaUK7cSDsrotspG7esE/dcGoncbnyf18gS53r14sRvO
-	 3QUwnjvH15b1Gh3BI7dWebnQ3JQfZ3TQZO2kDHi/43K6u6wVXphUQ12dKR+y6EDz/TQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049887;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=N34TyMVQ4+NFG+asyH1r2e4trilIwAwYJKVF6T6ciPQ=;
+	b=brtEUofOIz0Lqq/rT5fGhw7jNEuHv23cxSCvlxdqvGcCXgELNAZ23GBv13Ea/EpS8heh
+	 ZmQ4n7V14F0b1TmLRWdg9qHZJEfteoCu6W6KCbNNmnC+TEjjx0PQQeakJDjR2A2e9y4rT
+	 2RblfKFU8rxoRXiKHNlXVam5YU40RwMl8Jl4rQg4QQ2xaH1IL2pIl7h/ldJ90VMcgQmy2
+	 EHU3fZ5ovGVEufGYsaPY6RMmiFydGBKKsXOVKKOX81xReFqmqXGMlp0Nr6CuhOVC5MPlk
+	 enYmm7WvXkEtkkjh3snrnMKvFgj3GQJFWukfH39UdfOrOR3izLmZw37pzadgVQUZtNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="K/dESkz8";
-	arc=none smtp.remote-ip=209.85.219.69
-Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="o/hPJ7M2";
+	arc=none smtp.remote-ip=91.218.175.165
+Received: from mta0.migadu.com (out-165.mta0.migadu.com [91.218.175.165])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56ABD606A325
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:42:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56ABD606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FAA9606A32C
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:44:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FAA9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=K/dESkz8
-Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-92106c98714so198773036d6.3
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 06:42:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796049737; x=1796654537; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sM9uwE1EY5xsC6+GzgDv0VLEyjY1QzeLhojVMKZYwpc=;
-        b=K/dESkz8m/4rUysFKeVY6Moohh1JKdkdKVAcwgUBnqUi5zvPwdKLHgGB+5OeoKQCA/
-         bzJqLqEtdITEkPF9dVPd+BOTmx178Pq1Y6zFKgu00ycj7exjUcmqqR717x/FFMf/m9Cy
-         q8R+oYRh/tpqSQOFHtb9n6fN2pCcNVAO63YynLOuFm3MX6fbzXb5OfyewnTF07MUwLXK
-         kTZslWh7KkqNaJw1Y4GLj+/YrzH+8roTlI9or6O2oHZ6Z7LxfA+IhzcsQz3RuhqGCNAS
-         9WlkL8FXUy2OxXe3YRKtzV6fDuo8+afzQ1NFxzpgZVx9SnYZ5ZxkcE9BifVdYwBXqf1E
-         CCNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796049737; x=1796654537;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sM9uwE1EY5xsC6+GzgDv0VLEyjY1QzeLhojVMKZYwpc=;
-        b=hxVGUxcjYQJgkuRywWK+mxkKyU2J4Xx51f/I5ea69ZxHubQTDH88T8+nByNSy7OROA
-         eaZP/NwFodneaL4/WGlJngbb24jjHKYd0AiefpLtPpKF7+a1/YY/1DR/uADrBU0fU2mD
-         D3YNW9WpT4mQveB4jP4u1+2n9yrMxn+rVvuygjVzzlxbRYgSsqq0d+lXo1QR3BVRXok7
-         EXZNnuochklTP0Dvusbw53lrzabBXTZk+PUXjWDYsnhqCt/fi82QdF308IFzKfMq5oSJ
-         a3AlA5dYws8j99rlTMUzfhjyY/OxrcL5QBmJfdPj2gdzlaD8AqQWUOAoOTM4kmVMDNEE
-         ysQg==
-X-Forwarded-Encrypted: i=1; AL+hErE3KUwjcHYBOoriULKFtX1DtPzqOkjgtSBNiIIzpu6wJx6tCsSI0DqkYCJq3BYXi4jzTqEpQKY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Jz1/eHRoQPgkMOm0dLu8ZpxMwxRHpBCQc1YzP/n+6Lv8BEPWk
-	eeQThQ0E52aimrxJwsJEXt0kBElKstuWhC9jloHLhYsN/9tOyrpQ/GFCBHFv8HCO6VlhRgDZkud
-	wTJlo0UsU/Q==
-X-Received: from qkcbk10-n1.prod.google.com ([2002:a05:620a:72ca:10b0:945:fedd:e5df])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:4443:b0:949:7c8c:54c7
- with SMTP id af79cd13be357-949bab7e84dmr6299979085a.72.1796049735977; Mon, 30
- Nov 2026 06:42:15 -0800 (PST)
-Date: Mon, 30 Nov 2026 09:42:15 -0500
-In-Reply-To: <20261126-skb_refcount_overflow-v2-0-a6f600a5634a@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o/hPJ7M2
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=SEuT4jzaw2dUWdPTmH9JlJ1U++evdLaqpiXyct8gxXM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796049884; v=1; x=1796654684;
+ b=o/hPJ7M2/+D/NoB9hxEg2U5jWI6sK7oeIYBCVF/t5/ELf2ATYP7koutdbvy1WGTj1qCFsATO
+ Z+Y4ZXhKRIlIsb4KAmFbMSOmogEjTZkWmM+NVMJixaqkpvPKi2iJkpI+UBZfpLPtT1SFxh6jqnk
+ /GvK+xm0JXJTL2SGAT1xtdgk=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 53241e14f4c36f8e;
+	Mon, 30 Nov 2026 14:44:44 +0000
+X-Mizu-Trace-ID: 53241e14f4c36f8e
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>
+Cc: Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Fuad Tabba <tabba@google.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/3] KVM: arm64: Don't call kvm_setup_vcpu() again once a vCPU has run
+Date: Mon, 30 Nov 2026 14:44:36 +0000
+Message-ID: <20261130144438.3176276-2-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261130144438.3176276-1-fuad.tabba@linux.dev>
+References: <20261130144438.3176276-1-fuad.tabba@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,149 +77,67 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261126-skb_refcount_overflow-v2-0-a6f600a5634a@kernel.org>
-Message-ID: <willemb.135c84bda1f65@google.com>
-Subject: Re: [PATCH net v2 0/4] net: skbuff: limit pagecache folio refcount
-From: willemb@google.com
-To: "David Hildenbrand (Arm)" <david@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Stanislav Fomichev <sdf.kernel@gmail.com>, Willem de Bruijn <willemb@google.com>, 
-	Simon Horman <horms@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Kiryl Shutsemau <kas@kernel.org>, Song Liu <songliubraving@fb.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Rik van Riel <riel@surriel.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Neal Cardwell <ncardwell@google.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Pedro Falcato <pfalcato@suse.de>, Chuck Lever <cel@kernel.org>, 
-	Jeff Layton <jlayton@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	"David Hildenbrand (Arm)" <david@kernel.org>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-David Hildenbrand (Arm) wrote:
-> Hi,
+KVM clears VCPU_INITIALIZED on a vCPU whose guest enters a disallowed
+AArch32 mode, and the VMM can initialize it again. However, with the
+flag clear, KVM_ARM_VCPU_INIT sets the vCPU up a second time with
+kvm_setup_vcpu(), as if it never ran.
 
-> This is v2 of the remaining folio refcount overflow fixes that should go
-> through the net tree, ideally soon. They address the known cases where
-> networking can still overflow the folio refcount by taking unbounded
-> references.
+For a nested vCPU, if growing the nested MMU array fails in the second
+setup, the error path frees the VNCR page. The virtual timer's offset,
+CNTVOFF_EL2, is in that page, and the timer reads it from the freed
+page the next time the vCPU is loaded:
 
-> The series is based on Linus' tree, which includes the MM prerequisite
-> c6c9a4c1c9a16 ("mm: limit pagecache folio refcount when splicing into
-> pipes") that adds the refcount limit checks to try_get_page().
+  BUG: KASAN: use-after-free in timer_restore_state (arch/arm64/kvm/arch_timer.c:642)
+  [...]
+  Call trace:
+   timer_restore_state (arch/arm64/kvm/arch_timer.c:642)
+   kvm_timer_vcpu_load (arch/arm64/kvm/arch_timer.c:910)
+   vhe_vcpu_load (arch/arm64/kvm/arm.c:764)
+   kvm_arch_vcpu_load (arch/arm64/kvm/arm.c:814)
+   vcpu_load (arch/arm64/kvm/../../../virt/kvm/kvm_main.c:179)
+   kvm_arch_vcpu_ioctl_run (arch/arm64/kvm/arm.c:1426)
+   kvm_vcpu_ioctl (arch/arm64/kvm/../../../virt/kvm/kvm_main.c:4575)
 
-> More details in [1], but in essence:
+When the second setup succeeds, the vCPU is reset with the flag still
+clear, and that reset overwrites what the VMM wrote to MPIDR_EL1 and
+CLIDR_EL1, which KVM must reset only once.
 
-> There are ways to overflow the folio refcount and cause trouble either
-> by letting it go negative or letting it go all the way back to 0.
+Only set up an uninitialized vCPU that hasn't run. Reset one that has,
+as for an initialized vCPU, and set VCPU_INITIALIZED before the reset
+so that the two registers are kept.
 
-> This is particularly easy with large pagecache folios, where page table
-> mappings can "easily" create many references. The MM changes limit
-> references from page tables, GUP and pipes, and leave some headroom for
-> races, other bounded refcount users etc.
+Fixes: 469c4713d4802 ("KVM: arm64: nv: Allocate VNCR page when required")
+Fixes: e016333745c70 ("KVM: arm64: Only reset vCPU-scoped feature ID regs once")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+---
+ arch/arm64/kvm/arm.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-> However, skbs can easily multiply folio references, so any such skb path
-> that can take unbounded folio references must also obey the new limits: we
-> must use try_get_page() to obtain an additional folio reference and handle
-> failures accordingly.
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 157bf4b812020..cfaaadd97233f 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -1883,12 +1883,15 @@ static int kvm_vcpu_set_target(struct kvm_vcpu *vcpu,
+ 	if (ret)
+ 		return ret;
+ 
+-	if (!kvm_vcpu_initialized(vcpu))
++	/* A vCPU that has run is only reset even if it is no longer initialized. */
++	if (!kvm_vcpu_initialized(vcpu) && !vcpu_has_run_once(vcpu))
+ 		return __kvm_vcpu_set_target(vcpu, init);
+ 
+ 	if (kvm_vcpu_init_changed(vcpu, init))
+ 		return -EINVAL;
+ 
++	/* The reset keeps the vCPU-scoped ID registers only with the flag set. */
++	vcpu_set_flag(vcpu, VCPU_INITIALIZED);
+ 	kvm_reset_vcpu(vcpu);
+ 	return 0;
+ }
+-- 
+2.47.3
 
-> Patch #1 introduces skb_frag_try_ref() and skb_frags_try_ref() and uses
-> them when copying skb frag references. Patch #2 covers rearranging
-> frags. Patches #3 and #4 cover splicing pages into skbs and splicing data
-> from sockets into pipes.
-
-> We use existing failure paths where possible. Socket splicing returns
-> the bytes already spliced, or -EFAULT if no data could be spliced because
-> try_get_page() failed.
-
-> Net paths that take folio references that I don't touch because the
-> references are either bounded or the paths are not relevant in practice:
-
->   - skb_split(): each reference needs a new socket-charged skb.
->   - IP-TFS reassembly: each reference needs a new inner skb.
->   - io_uring zerocopy send: each piece is charged >= 4 KiB of TCP memory.
->   - kTLS software splicing: only transfers references from the pipe.
->   - kTLS device offload: pushing the record fails in skb_append_pagefrags()
->     (patch #3), so a socket can exceed the limit by about one record.
->   - AF_XDP zerocopy TX, nfsd splice reads, sockmap / sk_msg, espintcp:
->     bounded, or require privileges / special setups.
->   - Other driver-specific paths: not looked into for now, as I can neither
->     test them nor see if they actually trigger unbounded references.
->   - page_pool and net_iov frags: not pagecache pages.
-
-> The original refcount overflow problem was reported by Anthropic; we
-> knew that it was possible in theory, but didn't expect to have easy ways
-> to trigger it. After fixing the splice issue, I used AI to identify
-> other unbounded folio refcount users, and it flagged various skb-related
-> paths. I made it actually reproduce unbounded references. These patches
-> address the paths that were actually reproduced.
-
-> I ran tests before and after applying the changes, using a kernel with
-> reduced folio refcount limits. These tests focused on exercising the new
-> error paths and checking that the refcount limits were respected.
-
-> These tests covered AF_PACKET, nft dup, NFQUEUE, software GSO
-> segmentation, TCP receive coalescing with dropped ACKs, and socket
-> splicing.
-
-> I also ran the following networking selftests successfully:
-
->   - net:tls
->   - net:udp_splice_checksum
->   - net:udpgso.sh
->   - net:msg_zerocopy.sh
-
-> If there are any further tests I can run, please let me know; help with
-> testing would be appreciated as well, as I only have access to limited
-> hardware and have limited net experience in general.
-
-> [1]  
-> https://lore.kernel.org/linux-mm/20261112-refcount_overflow_stable-v4-0-ad3deef0bd23@kernel.org/
-
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
-> Changes in v2:
-> - "net: skbuff: limit folio refcount when copying skb frag references"
->    - Fix skb_zerocopy() kernel-doc indentation
-> - "net: skbuff: limit folio refcount when splicing pages into skbs"
->    - Mention nfsd connection teardown in the description
-> - "net: skbuff: limit folio refcount when splicing from sockets"
->    - Propagate the error through an "err" pointer
->    - Document the skb_splice_bits() return value
->    - Update the description accordingly
->    - Drop Pedro's Ack
-> - Extend the cover letter
-> - The GVE issue sashiko reported has already been fixed in commit
->    3946899dbeac ("gve: fix RX page refcount overflow from INT_MAX
->    pagecnt_bias").
-> - Link to v1:  
-> https://patch.msgid.link/20261118-skb_refcount_overflow-v1-0-5551b4954c3f@kernel.org
-
-> ---
-> David Hildenbrand (Arm) (4):
->        net: skbuff: limit folio refcount when copying skb frag references
->        net: skbuff: limit folio refcount when rearranging skb frags
->        net: skbuff: limit folio refcount when splicing pages into skbs
->        net: skbuff: limit folio refcount when splicing from sockets
-
->   include/linux/skbuff_ref.h |  53 ++++++++++++++++++++
->   net/core/skbuff.c          | 117  
-> +++++++++++++++++++++++++++++----------------
->   net/ipv4/tcp_output.c      |   8 ++--
->   3 files changed, 134 insertions(+), 44 deletions(-)
-> ---
-> base-commit: 63fdb511c27afcebce797e3db580b3534ddfa639
-> change-id: 20261117-skb_refcount_overflow-75a0034e469e
-
-> Best regards,
-> --
-> David Hildenbrand (Arm) <david@kernel.org>
-
-For the series:
-
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-
-Thanks, David. Btw, definitely no expectation that all sashiko low
-severity comments get a response, let alone are addressed.
-
-The series has a merge conflict. Just figuring out how to best
-handle that, but an LGTM in the meantime.
