@@ -1,24 +1,24 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045101;
-	b=yq4Ymd+/j5u1XEmPLkIFaKd51XPYMeqDWjq+N/LeBWeXHl79AkCqqUZssQwPJnLef82Q
-	 3Y1O1PCZ+Awcx3OUXQ5+C1bzPhwjjStS8ukUAmP8Yq+Ebk3Hfn4GEOWI2bJw3roIHXsOe
-	 BIzjhm+WPwpdvOHyK6qUpnjt4l2FVdYpwpGYv/bV7cNuaBtBK+OiDCdmP7GMKqr1TclWe
-	 FCGCwhH3iqfPIaqWLGvgDMDe20i5k0NVI6M88cFZ9efhnvVRD9N3rI99j26/elXocgeJq
-	 XHMSGK4fEQgouNIHo6g1qJCP1QsTxvoWItUJsp4EA+ubbiE09DRuVz4O3KqiNTZYsHw==
+	t=1796045102;
+	b=dfHEg8GG5lTkH7yybefRMxPUeeS8e/8ymRal0gU4QaDqHp1yKJZjCTujG10Uv1asB9tb
+	 2OnIdSL/yWOS9xGYcAhycmO6f//VWrTi1ttYtSJpyVQmB3McgLo7jMPXVQ3mXf/9hzfL1
+	 0vDJMl39w2f5IkXYDAlDOngaV3bgDLHt2heavc8+cWUK5GYVCZ5bJ7O3YfQHvWMWmmIeD
+	 4SdQRtUTB4sa82w6WlXw49C2CckgUoKrxK4UgI1XxSFu4/AkseksswFwcA3G9fLZzImUR
+	 M644908fj7ED118DCYFwaalJcpCzfuzAA+ZnRtukCGI48V98stC+CpvBVOKWsD0pK/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045102;
 	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Pre-Result:X-Rspamd-Server:
-	 X-Spamd-Result:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id:X-Rspamd-Pre-Result:X-Rspamd-Action;
-	bh=G6uYJ2C07Y8bvnGEsKTIUYSA49HIYN/BJGl1OR/v+/c=;
-	b=vFBhs0Li4wwXlFaUsYkNMqfPIn2IHuvRAAPhKGYkMNUB2u4T9VPkxlhrETfbfJ/8DTVe
-	 u3JrqXXp7U+HzuzdX758EizhRfZ0/6kF6XWvWbQw3x+pSTT6aT4Wcf0ynvpAsQlFj2XGP
-	 OAWmokmavG7WHzXtoJ7bPOK0sVNFMYBUcQgWCdUrtDisn8ZibjXMMuAl1WDiLjhbCM9zs
-	 dRHA7dNYpg3lIEfZQ6pXyZ1lqKQXiOJY5r597ldqnk28bocjxgtwNpJfpsH68iyWXbBja
-	 nXOeZ91lyTJqEtL26Tt5BGiY81tCs1SUy1E6nNckYWL6JzOom9J+DXUYnXVmllGKNBg==
+	 Content-Transfer-Encoding:X-Rspamd-Pre-Result:X-Rspamd-Queue-Id:
+	 X-Rspamd-Pre-Result:X-Rspamd-Action:X-Rspamd-Server:X-Spam-Level:
+	 X-Spamd-Result:X-Spam-Flag:X-Spam-Score;
+	bh=FKTz29ub3TeuJH8cF89qmUpoXE8Yg2KESGRqwMTls2I=;
+	b=L7AD8YeKEEUwT9fhSmHWLB9BYjLfWvnJhfvuoSdxI797MZ4Q+dZ/flSjKdORPFWUQ3My
+	 SS7+ksMwOyPVbSdjUJs9CdYAFDjGUzPV8rgbLXAk6hH2jUcTNKbvQxVEBZRh0PXGIT+a6
+	 TwYJK4M6T+asuAf1/ELj27qPZVzadGP7QuRvlvKI0jFGXfcCtFeQl2XPpC8r28XhNaO0y
+	 i8WZnpZJ6/JqfIH/ikgjDtyTcK4VlRhBDq03WEpu2ZmkiiPOmeBnp5gw1jO9Yp7vGdxTH
+	 s51u0iz6qyF5yVUJY3wiTUypde2289FHE2G/fq5s1GtB9GVEEyFNCBBkQQmPY6BBLFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.de;
 	spf=pass smtp.mailfrom=suse.de;
@@ -27,40 +27,37 @@ Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB04606A31C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:25:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AB04606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 420DA606A325
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:25:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 420DA606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id A18A81F797;
-	Mon, 30 Nov 2026 13:24:59 +0000 (UTC)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id A862E1F7A2;
+	Mon, 30 Nov 2026 13:25:00 +0000 (UTC)
 Authentication-Results: smtp-out2.suse.de;
 	none
 Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 113AF13408;
-	Mon, 30 Nov 2026 13:24:59 +0000 (UTC)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3563013505;
+	Mon, 30 Nov 2026 13:25:00 +0000 (UTC)
 Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
 	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id yNZ1Jyl5DWusTgAAD6G6ig:T3
-	(envelope-from <pfalcato@suse.de>); Mon, 30 Nov 2026 13:24:59 +0000
+	id yNZ1Jyl5DWusTgAAD6G6ig:T5
+	(envelope-from <pfalcato@suse.de>); Mon, 30 Nov 2026 13:25:00 +0000
 From: Pedro Falcato <pfalcato@suse.de>
 To: stable@vger.kernel.org
 Cc: david@kernel.org,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Christian Brauner <brauner@kernel.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
 	Pedro Falcato <pfalcato@suse.de>
-Subject: [PATCH 6.12.y 2/6] filemap: Add folio_next_pos()
-Date: Mon, 30 Nov 2026 13:24:52 +0000
-Message-ID: <20261130132456.391567-3-pfalcato@suse.de>
+Subject: [PATCH 6.12.y 4/6] mm: limit pagecache folio refcount when splicing into pipes
+Date: Mon, 30 Nov 2026 13:24:54 +0000
+Message-ID: <20261130132456.391567-5-pfalcato@suse.de>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261130132456.391567-1-pfalcato@suse.de>
 References: <20261130132456.391567-1-pfalcato@suse.de>
@@ -77,78 +74,301 @@ Content-Transfer-Encoding: 8bit
 X-Rspamd-Pre-Result: action=no action;
 	module=replies;
 	Message is reply to one we originated
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-4.00 / 50.00];
-	REPLY(-4.00)[]
-X-Spam-Flag: NO
-X-Spam-Score: -4.00
-X-Spam-Level: 
-X-Rspamd-Queue-Id: A18A81F797
+X-Rspamd-Queue-Id: A862E1F7A2
 X-Rspamd-Pre-Result: action=no action;
 	module=replies;
 	Message is reply to one we originated
 X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Level: 
+X-Spamd-Result: default: False [-4.00 / 50.00];
+	REPLY(-4.00)[]
+X-Spam-Flag: NO
+X-Spam-Score: -4.00
 
-From: "Matthew Wilcox (Oracle)" <willy@infradead.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-commit 4511fd86db6f8f94f8aff01044f5c69aa38f81f4 upstream.
+commit c6c9a4c1c9a1669693330205cb9d86fafd3cf235 upstream.
 
-Replace the open-coded implementation in ocfs2 (which loses the top
-32 bits on 32-bit architectures) with a helper in pagemap.h.
+Similar to mapping pagecache folios into page tables, let's reject
+additional references when splicing folios into a pipe if the refcount
+is at its limit.
 
-Fixes: 35edec1d52c0 (ocfs2: update truncate handling of partial clusters)
-Signed-off-by: Matthew Wilcox (Oracle) <willy@infradead.org>
-Link: https://patch.msgid.link/20251024170822.1427218-2-willy@infradead.org
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: ocfs2-devel@lists.linux.dev
-Signed-off-by: Christian Brauner <brauner@kernel.org>
-[pfalcato: ocfs2 is page-based in 6.12, use page_offset() there]
-Stable-dep-of: c6c9a4c1c9a1 ("mm: limit pagecache folio refcount when splicing into pipes")
+This will prevent more cases of possible folio refcount overflows with
+large pagecache folios.
+
+Introduce folio_get_checked() for checked reference acquisition when
+the caller already holds a reference. It warns and fails on a non-positive
+refcount and rejects additional references at the limit.
+
+Add __folio_ref_count_over_limit() so folio_get_checked() can reuse the
+refcount instead of having to read it a second time.
+
+Use folio_get_checked() in splice_folio_into_pipe() and
+fuse_ref_folio(), returning -EFAULT on failure, like we already do for
+pipe-buffer duplication. Similarly, make try_get_page() use it instead.
+
+Likely try_get_page() should be renamed (or removed) later, as it doesn't
+match the folio_try_get() semantics and is confusing.
+
+If we hit the limit after splicing some data, return the number of bytes
+already spliced. Teach the callers to handle errors, and stop
+filemap_splice_read() if we only spliced part of a folio, so we don't
+skip ahead to the next folio: note that we wouldn't run into this
+scenario before as we always spliced the requested range.
+
+The check in try_get_page() also covers pipe-buffer duplication by tee()
+and partial pipe-to-pipe splicing.
+
+Note that we deliberately will not fall back to the slow path of copying
+the folio, particularly as the folio might have an invalid refcount. If
+it is ever really required, we can revisit.
+
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-2-ad3deef0bd23@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[pfalcato: fixup fuse_ref_page changes for folios, filemap_splice_read pipe_full check]
 Signed-off-by: Pedro Falcato <pfalcato@suse.de>
 ---
- fs/ocfs2/alloc.c        |  2 +-
- include/linux/pagemap.h | 11 +++++++++++
- 2 files changed, 12 insertions(+), 1 deletion(-)
+ fs/fuse/dev.c      |  5 ++++-
+ include/linux/mm.h | 49 ++++++++++++++++++++++++++++++++++++++--------
+ mm/filemap.c       | 27 +++++++++++++++----------
+ mm/internal.h      |  4 ++--
+ mm/shmem.c         |  7 +++++--
+ 5 files changed, 69 insertions(+), 23 deletions(-)
 
-diff --git a/fs/ocfs2/alloc.c b/fs/ocfs2/alloc.c
-index f33aa48a3bc5..cb86ba1ecc80 100644
---- a/fs/ocfs2/alloc.c
-+++ b/fs/ocfs2/alloc.c
-@@ -6885,7 +6885,7 @@ static void ocfs2_zero_cluster_pages(struct inode *inode, loff_t start,
- 		ocfs2_map_and_dirty_page(inode, handle, from, to, page, 1,
- 					 &phys);
+diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
+index 27ce1f1bcfe1..d0374e2bcb23 100644
+--- a/fs/fuse/dev.c
++++ b/fs/fuse/dev.c
+@@ -938,13 +938,16 @@ static int fuse_try_move_page(struct fuse_copy_state *cs, struct page **pagep)
+ static int fuse_ref_page(struct fuse_copy_state *cs, struct page *page,
+ 			 unsigned offset, unsigned count)
+ {
++	struct folio *folio = page_folio(page);
+ 	struct pipe_buffer *buf;
+ 	int err;
  
--		start = (page->index + 1) << PAGE_SHIFT;
-+		start = page_offset(page) + PAGE_SIZE;
- 	}
- out:
- 	if (pages)
-diff --git a/include/linux/pagemap.h b/include/linux/pagemap.h
-index 97e9690394db..aabf0de22729 100644
---- a/include/linux/pagemap.h
-+++ b/include/linux/pagemap.h
-@@ -938,6 +938,17 @@ static inline pgoff_t folio_next_index(const struct folio *folio)
- 	return folio->index + folio_nr_pages(folio);
+ 	if (cs->nr_segs >= cs->pipe->max_usage)
+ 		return -EIO;
+ 
+-	get_page(page);
++	if (!folio_get_checked(folio))
++		return -EFAULT;
++
+ 	err = unlock_request(cs->req);
+ 	if (err) {
+ 		put_page(page);
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index a600d6c4c311..6341c9433dfb 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -1465,8 +1465,9 @@ bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
+ 		unsigned int ref_count);
+ 
+ /**
+- * folio_ref_count_over_limit - Check whether to refuse more folio references.
++ * __folio_ref_count_over_limit - Check whether to refuse more folio references.
+  * @folio: The folio.
++ * @ref_count: The sampled folio reference count.
+  *
+  * Check before adding page table mappings or other significant refcount users
+  * to pagecache folios (!hugetlb), either before acquiring references or
+@@ -1480,15 +1481,27 @@ bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
+  *
+  * Return: True if the caller should refuse the operation, false otherwise.
+  */
+-static inline bool folio_ref_count_over_limit(const struct folio *folio)
++static inline bool __folio_ref_count_over_limit(const struct folio *folio,
++		unsigned int ref_count)
+ {
+-	const unsigned int ref_count = folio_ref_count(folio);
+-
+ 	if (likely(ref_count < FOLIO_REF_COUNT_LIMIT))
+ 		return false;
+ 	return folio_ref_count_over_limit_slowpath(folio, ref_count);
  }
  
 +/**
-+ * folio_next_pos - Get the file position of the next folio.
-+ * @folio: The current folio.
++ * folio_ref_count_over_limit - Check whether to refuse more folio references.
++ * @folio: The folio.
 + *
-+ * Return: The position of the folio which follows this folio in the file.
++ * See __folio_ref_count_over_limit().
++ *
++ * Return: True if the caller should refuse the operation, false otherwise.
 + */
-+static inline loff_t folio_next_pos(const struct folio *folio)
++static inline bool folio_ref_count_over_limit(const struct folio *folio)
 +{
-+	return (loff_t)folio_next_index(folio) << PAGE_SHIFT;
++	return __folio_ref_count_over_limit(folio, folio_ref_count(folio));
 +}
 +
  /**
-  * folio_file_page - The page for a particular index.
-  * @folio: The folio which contains this index.
+  * folio_get - Increment the reference count on a folio.
+  * @folio: The folio.
+@@ -1508,15 +1521,35 @@ static inline void get_page(struct page *page)
+ 	folio_get(page_folio(page));
+ }
+ 
+-static inline __must_check bool try_get_page(struct page *page)
++/**
++ * folio_get_checked - Try to acquire a reference to a live folio.
++ * @folio: The folio.
++ *
++ * The caller must already hold a reference to @folio. Warn and fail on a
++ * non-positive refcount, and refuse additional references at the limit.
++ *
++ * Use folio_try_get() for speculative reference acquisition where the
++ * refcount can legitimately be zero.
++ *
++ * Return: True if the refcount was incremented, false otherwise.
++ */
++static inline __must_check bool folio_get_checked(struct folio *folio)
+ {
+-	page = compound_head(page);
+-	if (WARN_ON_ONCE(page_ref_count(page) <= 0))
++	const int ref_count = folio_ref_count(folio);
++
++	if (WARN_ON_ONCE(ref_count <= 0))
++		return false;
++	if (unlikely(__folio_ref_count_over_limit(folio, ref_count)))
+ 		return false;
+-	page_ref_inc(page);
++	folio_ref_inc(folio);
+ 	return true;
+ }
+ 
++static inline __must_check bool try_get_page(struct page *page)
++{
++	return folio_get_checked(page_folio(page));
++}
++
+ /**
+  * folio_put - Decrement the reference count on a folio.
+  * @folio: The folio.
+diff --git a/mm/filemap.c b/mm/filemap.c
+index dc3267690654..17148fffc124 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -2848,10 +2848,11 @@ generic_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+ EXPORT_SYMBOL(generic_file_read_iter);
+ 
+ /*
+- * Splice subpages from a folio into a pipe.
++ * Splice subpages from a folio into a pipe. Return the number of bytes spliced,
++ * or -EFAULT if we cannot splice from the folio.
+  */
+-size_t splice_folio_into_pipe(struct pipe_inode_info *pipe,
+-			      struct folio *folio, loff_t fpos, size_t size)
++ssize_t splice_folio_into_pipe(struct pipe_inode_info *pipe,
++			       struct folio *folio, loff_t fpos, size_t size)
+ {
+ 	struct page *page;
+ 	size_t spliced = 0, offset = offset_in_folio(folio, fpos);
+@@ -2865,13 +2866,15 @@ size_t splice_folio_into_pipe(struct pipe_inode_info *pipe,
+ 		struct pipe_buffer *buf = pipe_head_buf(pipe);
+ 		size_t part = min_t(size_t, PAGE_SIZE - offset, size - spliced);
+ 
++		if (!folio_get_checked(folio))
++			return spliced ? spliced : -EFAULT;
++
+ 		*buf = (struct pipe_buffer) {
+ 			.ops	= &page_cache_pipe_buf_ops,
+ 			.page	= page,
+ 			.offset	= offset,
+ 			.len	= part,
+ 		};
+-		folio_get(folio);
+ 		pipe->head++;
+ 		page++;
+ 		spliced += part;
+@@ -2896,9 +2899,10 @@ size_t splice_folio_into_pipe(struct pipe_inode_info *pipe,
+  * Return: On success, the number of bytes read will be returned and *@ppos
+  * will be updated if appropriate; 0 will be returned if there is no more data
+  * to be read; -EAGAIN will be returned if the pipe had no space, and some
+- * other negative error code will be returned on error.  A short read may occur
+- * if the pipe has insufficient space, we reach the end of the data or we hit a
+- * hole.
++ * other negative error code will be returned on error; -EFAULT will be returned
++ * if acquiring a folio reference fails and no data has been spliced.
++ * A short read may occur if the pipe has insufficient space, we reach the
++ * end of the data, hit a hole or hit a folio refcount limit.
+  */
+ ssize_t filemap_splice_read(struct file *in, loff_t *ppos,
+ 			    struct pipe_inode_info *pipe,
+@@ -2956,7 +2960,7 @@ ssize_t filemap_splice_read(struct file *in, loff_t *ppos,
+ 
+ 		for (i = 0; i < folio_batch_count(&fbatch); i++) {
+ 			struct folio *folio = fbatch.folios[i];
+-			size_t n;
++			ssize_t n;
+ 
+ 			if (folio_pos(folio) >= end_offset)
+ 				goto out;
+@@ -2972,13 +2976,16 @@ ssize_t filemap_splice_read(struct file *in, loff_t *ppos,
+ 
+ 			n = min_t(loff_t, len, isize - *ppos);
+ 			n = splice_folio_into_pipe(pipe, folio, *ppos, n);
+-			if (!n)
++			if (n <= 0) {
++				error = n;
+ 				goto out;
++			}
+ 			len -= n;
+ 			total_spliced += n;
+ 			*ppos += n;
+ 			in->f_ra.prev_pos = *ppos;
+-			if (pipe_full(pipe->head, pipe->tail, pipe->max_usage))
++			if (pipe_full(pipe->head, pipe->tail, pipe->max_usage) ||
++			    *ppos < folio_next_pos(folio))
+ 				goto out;
+ 		}
+ 
+diff --git a/mm/internal.h b/mm/internal.h
+index ba332da196e4..b259d3afe1f4 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -1279,8 +1279,8 @@ struct migration_target_control {
+ /*
+  * mm/filemap.c
+  */
+-size_t splice_folio_into_pipe(struct pipe_inode_info *pipe,
+-			      struct folio *folio, loff_t fpos, size_t size);
++ssize_t splice_folio_into_pipe(struct pipe_inode_info *pipe,
++			       struct folio *folio, loff_t fpos, size_t size);
+ 
+ /*
+  * mm/vmalloc.c
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 1693aa906227..b40595fda88b 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -3373,7 +3373,8 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
+ 	struct inode *inode = file_inode(in);
+ 	struct address_space *mapping = inode->i_mapping;
+ 	struct folio *folio = NULL;
+-	size_t total_spliced = 0, used, npages, n, part;
++	size_t total_spliced = 0, used, npages, part;
++	ssize_t n;
+ 	loff_t isize;
+ 	int error = 0;
+ 
+@@ -3437,8 +3438,10 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
+ 			n = splice_zeropage_into_pipe(pipe, *ppos, part);
+ 		}
+ 
+-		if (!n)
++		if (n <= 0) {
++			error = n;
+ 			break;
++		}
+ 		len -= n;
+ 		total_spliced += n;
+ 		*ppos += n;
 -- 
 2.56.0
 
