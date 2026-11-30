@@ -1,96 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796072279;
-	b=oplZsSHjwQ9xctTBb5mOKmhjO+4gYpvf5fWD21EGqhaIUYM2fiuoyOI2cJvQRPv/obsn
-	 UCqBtiZH67TUHCoFp22tDt9MFMxSJstBHNbFB++5uGXmwXv+GFQmI3Z5PNtZxFPBgqx3v
-	 4xFrZ5v/EJ86+N7EibQNV3r9OB1Cq4CwlkRWrTE/d0JG/bRirEWvmF6Trd57PzLqOTRTc
-	 tJ9tnNsMQYI3nceNvW33k8vsZaREengAZxk798sLxzDn9pVN04XuKea+H5I88URJRF3xi
-	 thNLBSXqdLP23DDz5gyOxTYEDAKzW/UjsyDYkjmbpQhkNLMBmwTqXQ62TfygUicLoQw==
+	t=1796073176;
+	b=l7+nOs0m9yGhJj8y3D2MgbHk0RB6xpfUYuOFmtt87Imw9YXzxzRMZR4WcJxxUKw9vuZw
+	 ZVOo97AuipbaAkTjQBtQbc73qo2VlOGUYAzrI24Q6PLKNJhWpj4X4xCfmktCP1vmpKJXX
+	 ReAz2slG27iplAzfYi6SXYSm2wmxWxhABNXpOw7yMvNM9JYw0BGkBMK59BQk4uKl1cT3H
+	 3vOG+tfMswbVUzH2W7jvxlzR9l9a+A8xkQIZRxMQvLIR4TqR15Pm2bWQS54/v7rE0PiGK
+	 fPxLZLPad80uC6Sw7OAi2HSh8ZXm6BInOoMPDjSmHjVqc1s/BDeU8oigYe+uuyXPqYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796072279;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1abNSk7U0dc2IIY9uL653rAdcoCOzWy3ta84DvWoJDE=;
-	b=2rjGgkDghntW7eik+Vs2DVSd6+aYCDGGrslkG0lt1rPKT2EbG++sFPxae7zauCk2tPyJ
-	 95TsACtn2BGi7zkgvhLl0FoDzqdr+LV7ZBglrBfrEmyfo0d92TiKRE3aD3Bh4jFqywrAW
-	 ACsg6B5imA/BNmRPoa0j3pPKHt3YY+tUS8XqlhFeytUFXqgfrqWV2xzU+5oqOwSvz26Tz
-	 fxsGug7mKBksmoZsx1hv0J6rVOlPeHwduz7WeBAz/eldu5VIQLmy7HAKnsx96m/G4unwa
-	 bxhYwkHTauQNtUCvU0wUUry0zHL5ZnasamubLW8CKMQ2VAlKDiU5MZnau2V6iExT0jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796073176;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=aqSHtNdu9XijgKkPQJFeEFPu0fbvUzdFG2t+cwMktWo=;
+	b=q+5tSFIYt9/IJoD0odQ06yt8oaa2qJDOuxLZEgO4s+moXMPCzMLSRfEmpxhFswt8wqmS
+	 y2Z6YkPHuP4GJgjEwHI+iMrE83hzJh5LlA5uGUqoQLBpapjwbqPxMVNw3DcjYXfc+WBjH
+	 rlVIctA0L70CkBdrKI6yrKyBsostBB8y38oFsqpZ3SXUY80mwibnPFrmEZOS6oXTL+I7I
+	 V8ObQjFNT0uBOiEgjM2N5hHTh/njRs+5cldXTQWIS+KmsuxBPOOI5t1wSxIzfTurtIu3T
+	 pjEiiPVcAkFS48x87uZa48TSHUCdYGvBBrjGhyq+mn7KTZEJoxtTk1B3heONqTA1BYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jJk3i+7k;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xbPKbclD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Q+wyZ4YR;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D113606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 20:57:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D113606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE0D606A320;
+	Mon, 30 Nov 2026 21:12:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE0D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jJk3i+7k
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3866a784546so15471586eec.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 12:57:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796072278; x=1796677078; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1abNSk7U0dc2IIY9uL653rAdcoCOzWy3ta84DvWoJDE=;
-        b=jJk3i+7kqEbQJc/w3FFkjdRuRBsErFNC5rWFXW+TqC0AZ6Om1XecyCQe+7Mh+hxid1
-         5bYZ2HtFm+Huo9OTEJursloLAYFEeHhvsp7VhhGjt7zvvbg6PadcVYflO75HuyEa0886
-         U8Ge4WjCzX7JyDt/ATYeBUBRkkEJRkL0H6TkVdbspgqnvFFTjl1yVCGTL/JL0j5YpmMY
-         6g9DYTyn1omfoXCOjC5QG1EeH+kaZD8yqrA5Kh312VVD03RRd7fgeoZ2/0Wv/cbnm5g+
-         6a5EXFWyexYRzyhz8ZOG/rg20fcyQH/FkZhW0ELs/neN2Wg2nnzxBWFB9V7qObHftnLp
-         bC3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796072278; x=1796677078;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1abNSk7U0dc2IIY9uL653rAdcoCOzWy3ta84DvWoJDE=;
-        b=NnIEMqxwIp4kOisOK6E0o2mkIrt4vJD3RvwEL43GR7IMWr99QlET25ESp3knQU8i3C
-         e6604nR9E637EiKCdCwavC5HopQl9zDE8JcZp/dBoFIdX2T8VIcdSazLmlrOjbBLJYzd
-         uWkrwRjJXsspIw7G9bdX/u3yyFziighwDrL8E38OpF2W2jtcHwkx6DJm8j4tdAxmE3nh
-         lb7j58zkxy/Gi5/kxC+lUTWqFvaSZE/q4R2NG0G0dfxwRx5sLemS52o7o7wlPApM97dZ
-         aqU4H+Gz5K/6MMjq4J0QygPaLtt6ryLpnP2HzjqT7lzHllJnzBREkc/BqTxFq75ZOrcG
-         HBJQ==
-X-Forwarded-Encrypted: i=1; AL+hErGuoQrAd3eh/Gr1GTkRxuHRdAzKrxKNmJ8Y7t0Zb430bnaCBZa7D0KJjUK/HhwIvTqBeuKrsJg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8RTWQH9b6pQeMwUtQkUayHMKjxkiHsTkkxLjSf/RvQVdY4R0eW
-	4UgSZHoujJ7exi7Ys3QS4B5wK65x6amW4uXzzsAvPXCFtE6K1suA/X6x
-X-Gm-Gg: AZFdTZdNRnM9uiFgGU+AuzL/gT5Og8V2jDGGdAUHHywrrpgKLmw6Ua530mQk+lu4xFG
-	eDNVBQRnDZyheXFgx1vjLwC45gJxO03eCENka+4WAUfk97F0meF76OBRICZZPrbfs4a4cfUKsbS
-	LW9Vkw+lXDZQmU3OpsktyBp7v/D0qJL1WL5W29bJxduFjcu0XNCZBjN/opfAsP2Ju6ehSrsw7HQ
-	/2ZKmb+SN1RR1YqH9Ds0Z91QQgor3Tn0rCJ6tac7NhC3Z1rYxbh+xOb7HHt8KDrKdLjHAARWhTw
-	T/cJysBWTPcH778foIW191eVemEAoSbeRNGMs9BsdN5CkThF68Q+P/Q5fEM4cLYxS06O6uqkKt0
-	+ofmlTjtrkkjSKl5gJkyqXQbx9Dn2AZJgdsyzgos0PtlvNcL71JMyblFLFiTy9ifhAA6Xm8949h
-	rlp7B0ay3zFAHrBFQws0PEzR1M0jpulGcG+Yq6FHHGdCBxR1FTef9pVW1ZtW0o2sNEo67faeTli
-	kUrMcBuxu9fJk8K8wsrSwAYnLqL2zQLeus5ZC30BDKX0wj19Auq+da3m58DZjaVSYoad5JGR0Si
-	3wui5cI3lTmAt/Cxa+1OGlbIaXCD1YWjWVhRgWh0Ds/bjFDw
-X-Received: by 2002:a05:7301:78d:b0:385:bc4e:dbbf with SMTP id 5a478bee46e88-385bc4ee6c2mr31737270eec.37.1796072278158;
-        Mon, 30 Nov 2026 12:57:58 -0800 (PST)
-Received: from Mac.lan ([2409:40d2:2011:872e:149d:8a23:4a2a:c3f])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm128491893eec.11.2026.11.30.12.57.54
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 12:57:57 -0800 (PST)
-From: Tanuj Sharma <ertanuj96@gmail.com>
-To: pkshih@realtek.com,
-	rtl8821cerfe2@gmail.com
-Cc: security@kernel.org,
-	kvalo@kernel.org,
-	linux-wireless@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] wifi: rtlwifi: fix P2P NoA bounds check using truncated length
-Date: Tue,  1 Dec 2026 02:27:50 +0530
-Message-ID: <20261130205750.64080-1-ertanuj96@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <d2a222a066a1419a89d1c8b2c119066a@realtek.com>
-References: <d2a222a066a1419a89d1c8b2c119066a@realtek.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=xbPKbclD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Q+wyZ4YR
+Date: Mon, 30 Nov 2026 21:12:51 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796073173;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=aqSHtNdu9XijgKkPQJFeEFPu0fbvUzdFG2t+cwMktWo=;
+	b=xbPKbclDiblp6FK2YXxqdgB7tmg0PjQJZRNexoBg6VON42GUPUwM8y7YtCF0P4Yqe0G1ZS
+	a2sRJxXWteT3dOUZDSFKAvQX6omYH/vizwIgxDutex3GMO0juz8ltYsDwgdIon2J3ovKfL
+	bS1Ea5c/JMI3NKfQMg6Tmi2+izvXGB6HpHAzVX0GWqwfsDsno+pYE8LyqvJB1xN8agCPye
+	Y4MsehBPjJMHBhMOO5z8m0E3IXga7A+I4+TGtWA9JXuUmGwUmkleykSMdKNKJ/ZrfjYv9t
+	CVd8OT0s0vmr0/9vC9cuGYSwZ5K/Ejo1Ojp5WpPy5Pwbm3BgYWwgSm7Ba1qAGg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796073173;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=aqSHtNdu9XijgKkPQJFeEFPu0fbvUzdFG2t+cwMktWo=;
+	b=Q+wyZ4YRW/ofKr11/sY+8IqCLc9Uc7uKVtk9pbsYN0WUI+GBTZJnF0v+XlWRuDqoEJ95nb
+	6UU9ti6INYphJkBA==
+From: "tip-bot2 for Andrea Parri" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: timers/core] timekeeping: Mark auxiliary clock active under
+ tk_core.lock
+Cc: Andrea Parri <parri.andrea@gmail.com>, Thomas Gleixner <tglx@kernel.org>,
+ stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261130100733.13227-1-parri.andrea@gmail.com>
+References: <20261130100733.13227-1-parri.andrea@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,67 +78,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <179607317165.1190409.2055510316742172466.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Both rtl_p2p_noa_ie() and rtl_p2p_action_ie() parse P2P sub-elements
-whose length field is 16 bits (little-endian at bytes 1-2 of each
-sub-element header). The code reads the full 16-bit value into noa_len:
+The following commit has been merged into the timers/core branch of tip:
 
-    noa_len = le16_to_cpu(*((__le16 *)&ie[1]));
+Commit-ID:     b4c794ff2b232e081d8ad3f0575eba2c49442949
+Gitweb:        https://git.kernel.org/tip/b4c794ff2b232e081d8ad3f0575eba2c494=
+42949
+Author:        Andrea Parri <parri.andrea@gmail.com>
+AuthorDate:    Mon, 30 Nov 2026 11:07:32 +01:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Mon, 30 Nov 2026 22:06:25 +01:00
 
-but the bounds check only uses the low byte:
+timekeeping: Mark auxiliary clock active under tk_core.lock
 
-    if (ie + 3 + ie[1] > end)
+Enabling an auxiliary clock can race with a clocksource change, leaving
+its timekeeper on the old clocksource until the next change.  On x86-64,
+a timekeeper left on hpet after tsc is selected runs fast by the
+TSC/HPET frequency ratio, 31 with a 3.1 GHz TSC and QEMU's 100 MHz HPET.
 
-When the high byte (ie[2]) is non-zero, the bounds check passes with a
-smaller value than the actual length, allowing the inner NOA descriptor
-loop to read up to 26 bytes past the validated region. Use noa_len in the
-bounds check to match the actual length used for parsing.
+aux_clock_enable() binds the auxiliary timekeeper to the current
+clocksource under tk_core.lock, but aux_clock_enable_store() sets its
+bit in aux_timekeepers only after the lock is dropped.  On a preemptible
+kernel the stopper thread can run in between, and
+tk_aux_update_clocksource() rebinds only timekeepers whose bit is set:
 
-Additionally, the while loop condition 'ie + 1 < end' only guarantees
-ie[0] and ie[1] are readable, but the le16_to_cpu read accesses both
-ie[1] and ie[2]. Change the condition to 'ie + 2 < end' to ensure the
-full 3-byte sub-element header (attribute ID + 16-bit length) is
-accessible before reading.
+  CPU 0                          CPU 1
+  aux_clock_enable()
+    lock tk_core.lock
+    bind aux timekeeper to old
+    unlock tk_core.lock
+  <preempted by stopper>         stop_machine(change_clocksource, new)
+                                   switch core timekeeper to new
+                                   tk_aux_update_clocksource()
+                                     bit clear, timekeeper skipped
+                                   old->disable(old)
+                                   module_put(old->owner)
+  set_bit(id, &aux_timekeepers)
 
+The auxiliary timekeeper then keeps the old clocksource pointer along
+with its mult, shift, mask and cycle_last.  Since commit 2e27beeb66e4
+("timekeeping: Allow inlining clocksource::read()"), tk_clock_read() on
+x86-64 reads the TSC directly once tsc is selected, so a timekeeper left
+on hpet converts TSC cycles with the HPET mult and shift.
+
+Without the inline read, tk_clock_read() calls the old clocksource's
+read() callback instead.  Either way, timekeeping_cycles_to_ns() and
+__timekeeping_advance() read ->max_cycles and ->max_raw_delta from the
+old clocksource, which is a use-after-free if it was unregistered and
+freed.  That case was not tested.
+
+Set the bit in aux_clock_enable() before tk_core.lock is released.
+stop_machine() cannot run change_clocksource() while this CPU holds
+tk_core.lock with interrupts disabled, so the change either runs before
+the timekeeper is set up, which then uses the new clocksource, or after
+the bit is set and rebinds it.
+
+The disable path needs no change.  aux_clock_disable() clears
+clock_valid before the bit is cleared, and tk_aux_update_clocksource()
+skips timekeepers with clock_valid false.
+
+Tested in a 4-vCPU x86-64 KVM guest with PREEMPT_LAZY.  One thread
+alternates the clocksource between tsc and hpet.  Another toggles aux
+clock 0, checks current_clocksource after each enable and samples the
+CLOCK_AUX rate after every transition to tsc.  Unpatched, 3 out of 3
+runs hit the race within 3 transitions to tsc.  Patched, none of
+919075 transitions to tsc did.
+
+The bug was found with the help of an LLM, which was also used to write
+the fix, the changelog and the tests.
+
+Fixes: 7b95663a3d96 ("timekeeping: Provide interface to control auxiliary clo=
+cks")
+Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
 Cc: stable@vger.kernel.org
-Fixes: 8c55dedb795b ("rtlwifi: Fix potential overflow on P2P code")
-Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
+Link: https://patch.msgid.link/20261130100733.13227-1-parri.andrea@gmail.com
 ---
-Changes in v2:
-  - Use 'ie + 2 < end' instead of 'ie + 3 <= end' for the while loop
-    condition to match the existing coding style (Ping-Ke Shih)
+ kernel/time/timekeeping.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
- drivers/net/wireless/realtek/rtlwifi/ps.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/wireless/realtek/rtlwifi/ps.c b/drivers/net/wireless/realtek/rtlwifi/ps.c
-index 6241e4fed4f64..807d88fc5c6bc 100644
---- a/drivers/net/wireless/realtek/rtlwifi/ps.c
-+++ b/drivers/net/wireless/realtek/rtlwifi/ps.c
-@@ -720,9 +720,9 @@ static void rtl_p2p_noa_ie(struct ieee80211_hw *hw, void *data,
- 		return;
- 	find_p2p_ie = true;
- 	/*to find noa ie*/
--	while (ie + 1 < end) {
-+	while (ie + 2 < end) {
- 		noa_len = le16_to_cpu(*((__le16 *)&ie[1]));
--		if (ie + 3 + ie[1] > end)
-+		if (ie + 3 + noa_len > end)
- 			return;
-
- 		if (ie[0] == 12) {
-@@ -815,9 +815,9 @@ static void rtl_p2p_action_ie(struct ieee80211_hw *hw, void *data,
-
- 	rtl_dbg(rtlpriv, COMP_FW, DBG_LOUD, "action frame find P2P IE.\n");
- 	/*to find noa ie*/
--	while (ie + 1 < end) {
-+	while (ie + 2 < end) {
- 		noa_len = le16_to_cpu(*(__le16 *)&ie[1]);
--		if (ie + 3 + ie[1] > end)
-+		if (ie + 3 + noa_len > end)
- 			return;
-
- 		if (ie[0] == 12) {
---
-2.43.0
+diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
+index 3668bd2..4f11708 100644
+--- a/kernel/time/timekeeping.c
++++ b/kernel/time/timekeeping.c
+@@ -3323,6 +3323,12 @@ static void aux_clock_enable(clockid_t id)
+ 	/* Mark it valid and set it live */
+ 	aux_tks->clock_valid =3D true;
+ 	timekeeping_update_from_shadow(aux_tkd, TK_UPDATE_ALL);
++
++	/*
++	 * Mark it active before tk_core.lock is dropped, so that any later
++	 * clocksource change rebinds it in tk_aux_update_clocksource().
++	 */
++	set_bit(id - CLOCK_AUX, &aux_timekeepers);
+ }
+=20
+ static void aux_clock_disable(clockid_t id)
+@@ -3355,7 +3361,6 @@ static ssize_t aux_clock_enable_store(struct kobject *k=
+obj, struct kobj_attribut
+=20
+ 	if (enable) {
+ 		aux_clock_enable(CLOCK_AUX + id);
+-		set_bit(id, &aux_timekeepers);
+ 	} else {
+ 		aux_clock_disable(CLOCK_AUX + id);
+ 		clear_bit(id, &aux_timekeepers);
