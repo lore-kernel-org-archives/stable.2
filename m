@@ -1,74 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796047871;
-	b=o12VjtdNfl9McfC9DKEq2iJi4xCahegN6z7jbsPKAoQgMZElJjQkIfNA/PXzJlle9jYG
-	 8ojAc//0meKTLYMwozwjbBDrIFR+FNj6JjGC3Q+R3EZ6nTEUNlwjmqyJC21wWkUaWqVS7
-	 o7NRuJahGzXI8+DK7uF3Vr2MQkzLZAerYUOqxyaSSgZBb7hIo4ApvGuonVR2Sgywvt7kY
-	 saUnmKFpKQU5fosDvasgXj8k47jfIKHHxN3fwam94rqN95ZATxA4bCIvdGG+neS7FOHQR
-	 leUxMSXZMSBTzrQjkjZ3hdXBnvsGBaPkQoZ4kJZrZ2W2G/Y02KSxyxW/SYVjUO6+cLg==
+	t=1796047919;
+	b=MopnuY1MUmRF2IOcBV61pbbJvQdr/6PnQMTEdEoPgPES1RPQ1a3VW/Bs+0VOyl2ubrbR
+	 IxWMYOI1kSGzbcnVAZIhbB6q+z7nw/NRNTtrK9P6tKpTi6DO9woyLWsuvZt52BAf6q1kT
+	 8TF1AEIihj3mQU8gOThH/UCTDdPhl3y97b4RlNouO/mqk2mMdxQQhI6eyagZ2o3GZq8Pd
+	 FUVfuRwf73NQ9kPvxGEgWZgY7Sf4D7S/KhABVnzTrg91VSH+RbuAYSAe0X9VJb8Q6qXUF
+	 fLAH1aderS7IbF0KWoC2NsmyS6Aky0eYPd5qMYI+87pldb98ihCIXppoYJEeyCzfPbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047871;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=GAq7SQQsNo6G6KQWkWISwaI0eDA7msAou1Sd2KcA5Q0=;
-	b=BC6ws4imNuONcBrJyTLT+blXVgCujLzexSLGLgiY2LOV7MAKlErD1AGQyaXYDI+FrkSp
-	 xTHBghLsIG1Pa8s5X0S/+N29iaCAAPbQ902KNytMP6F/xIRD4Hu11FOp8gbNgTqF0UIUQ
-	 21yJprMj2xlph27AvIi7XkkQKiwlx90L6l6mmFu2ONTf8R+hADjmf66ZZ/OvfTO9svqu0
-	 1/kENRBX/I5gXL9pcE4/D6aDL/pXL5hM6h8sP5Xx7tKdOd4849PnUWnzQI5a1i4DzuTqW
-	 aZNxIR3pAktnAK5v5jHk5OirwQUqEW1ZLrjA/hs7ULKE0iIwyOII6U5eBc2J19UAQZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047919;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gd/oqILBjQTuElbBpaDTu11XwSihCXWgqdZ39P7ZvVY=;
+	b=TQdFJrqNQ0f+1mto2Ng55geySIOF9dES1R9WKrdYI30WI2cjFklFs01qkxiHdHZs8dih
+	 Nf8MEq140V2e9M4d3czgjz3DzD+rHwrlziYDlDuNvPDlJMW2/pAuGyi9JNYw4SXzhDCw2
+	 phLfJPCrQQ6akl4PUNvadtGlHFSiN9cPtKyylhHwCUGjbRgem6gxezNG9ugY/B+/l8Kvf
+	 PAXuAPjw8obk9BA+AoE8ODyVlYjgGzxFIpBEcrvhPJ7umsgHquAaeBYBh0SVxMOJcwJQ1
+	 Ryi/Moz/NiAPD0En/oo6H5YlTTF00Us927f0wYYXQ76SYzqzQ9zijMlG99fUo6LxsxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=t7rmAaQy;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="FJOL/STh";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wk8jS5jk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A91606A31C;
-	Mon, 30 Nov 2026 14:11:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A91606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9AA606A32E;
+	Mon, 30 Nov 2026 14:11:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=t7rmAaQy;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=FJOL/STh
-Date: Mon, 30 Nov 2026 14:11:01 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796047863;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GAq7SQQsNo6G6KQWkWISwaI0eDA7msAou1Sd2KcA5Q0=;
-	b=t7rmAaQyhjBICgHRFsST/FP6amyIMldesr5RzTdCgtn+r4xD6W5UwiqG8yJNqNuwn77F3p
-	kxrkWtjbbwPe5DcqlMcJyEyvfC06WZ2XBdPjN8R9jElcoAFKQbjSQJvB+Y3uyX5qq2Cejk
-	mQR5aclAb7o9YcaTozT5FSfwtSXahnG045pncvKbMRPjToOYR7MNo+HGDRYlNbvuljO07y
-	kZc8EtGw58WFqvLiFUp8tVQ52k341T9E8Wb9zxOFXmB1DF22zGH4rwYN5nJ+jJK3PnH4hy
-	L4qEFAqPTzXxwJmeS4BRFOOTF8hZCeiqaxrxZUp6+nhDhft1ISUAJCo2pwFi1Q==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796047863;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GAq7SQQsNo6G6KQWkWISwaI0eDA7msAou1Sd2KcA5Q0=;
-	b=FJOL/SThRN9RHymXl9jBp5Po05Acb/31TXjTdWmMTkWGuJi4p4fSF8Gsl6rpFnqIHiSb0c
-	9LT+x7aAIDIoelDg==
-From: "tip-bot2 for Jiwoo Kim" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: locking/urgent] futex: Don't check lock_ptr of an unqueued
- requeue-PI waiter
-Cc: Jiwoo Kim <arpe1618@gmail.com>, Thomas Gleixner <tglx@kernel.org>,
- stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261117152428.1477-1-arpe1618@gmail.com>
-References: <20261117152428.1477-1-arpe1618@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wk8jS5jk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2991F00925;
+	Mon, 30 Nov 2026 14:11:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796047918;
+	bh=gd/oqILBjQTuElbBpaDTu11XwSihCXWgqdZ39P7ZvVY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Wk8jS5jk6VeuUyi67pinIASSRkzMKHCfgz75dgmuD9ZvPXEXXc6lKoUEirmsyRb/Y
+	 18GtSP23AlXYJTniwEcqO4eKv/wXHH5DwC14cROx4hgp1huYTcjP4W6RJxsZhSE9qL
+	 3l7n2bKKbPbwlXBo0zK6oIgibk9YuuqaFsNB/lhgCBq7V+aBr4bE3iW7M8810r1B5U
+	 sQYzAVXWSYqub9FgG54IQXqHbMOwKfFbmfrfndxb/4/t8Y5wYLB4JBCyqoj0bX0sNf
+	 41uhBykKjoeCUY4yNQE5rFT6h2suaM8NKydH+srgJ1FkIK/q9u8Hv7uUZ0F9NAXNzQ
+	 Q7FvDqe8ZXn8g==
+Date: Mon, 30 Nov 2026 14:11:48 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Pedro Falcato <pfalcato@suse.de>
+Cc: Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
+	Andrew Morton <akpm@linux-foundation.org>, David Rheinsberg <david@readahead.eu>, 
+	Hugh Dickins <hughd@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, David Hildenbrand <david@kernel.org>, 
+	Jann Horn <jannh@google.com>, Alex Shi <alexs@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, David Rientjes <rientjes@google.com>, 
+	Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Arnd Bergmann <arnd@arndb.de>, 
+	Stephen Rothwell <sfr@canb.auug.org.au>, Muhammad Usama Anjum <usama.anjum@arm.com>, 
+	codalist@coda.cs.cmu.edu, linux-mm@kvack.org, Andrei Vagin <avagin@gmail.com>, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] coda: never point a file's f_mapping at a
+ container's mapping
+Message-ID: <aw2EBtiCDYL1G5d1@gremlin>
+References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
+ <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
+ <awn9Qfo5LfDb5aN7@pedro-suse.tail5790ac.ts.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,104 +71,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179604786129.1190409.2821351370808451003.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awn9Qfo5LfDb5aN7@pedro-suse.tail5790ac.ts.net>
 
-The following commit has been merged into the locking/urgent branch of tip:
+On Fri, Nov 27, 2026 at 10:01:32PM +0000, Pedro Falcato wrote:
+> On Fri, Nov 27, 2026 at 07:45:40PM +0000, Lorenzo Stoakes (ARM) wrote:
+> > Coda file systems stack differently from other stacked file systems.
+> >
+> > On mmap(), coda_file_mmap() switches both the Coda inode's i_mapping and
+> > the Coda file's f_mapping for the mapping of the container file. This
+> > causes two problems.
+> >
+> > Firstly, the container file may not remain pinned, at which point this may
+> > result in a dangling reference in coda_file->f_mapping, and so a
+> > use-after-free in mmap() or lseek().
+> >
+> > This can happen when you open the same inode across two files, mmap()'ing
+> > in one, which assigns the i_mapping, and open()'ing another, which assigns
+> > that i_mapping to the file's f_mapping, if the cache manager gave the two
+> > files different containers. Each file pins only its own container.
+> >
+> > Consider (A, B = separate open files of the same inode):
+> >
+> >     A, with container C1            B, with container C2
+> >     ====================            ====================
+> >     mmap()
+> >       coda_file_mmap()
+> >         i_mapping = C1's mapping
+> >                                     open()
+> >                                       do_dentry_open()
+> >                                         f_mapping = i_mapping
+> >                                         coda_open()
+> >                                           cfi_container = C2
+> >     munmap()
+> >     close()
+> >       coda_release()
+> >         i_mapping = &i_data
+> >         fput(C1), the last one
+> >                                     mmap()
+> >                                       mmap_region()
+> >                                         mapping_map_writable(f_mapping)
+> >
+> > Secondly, mmap_region() takes a temporary i_mmap_writable count on
+> > file->f_mapping ahead of the mmap hook, and drops it on file->f_mapping
+> > afterwards. As the hook changes f_mapping in between, the count is dropped
+> > on the container's mapping rather than on the mapping it was taken on:
+> >
+> >     i_mmap_writable of                          Coda  container
+> >     mmap_region()
+> >       mapping_map_writable(file->f_mapping)       1       0
+> >       __mmap_region()
+> >         coda_file_mmap()
+> >           coda_file->f_mapping = host_file->f_mapping
+> >           vma->vm_file = get_file(host_file)
+> >         vma_link_file()
+> >           mapping_allow_writable()                1       1
+> >       mapping_unmap_writable(file->f_mapping)     1       0
+> >     munmap()
+> >       mapping_unmap_writable()                    1      -1
+> >
+> > The container's count is negative after munmap(), so the next shared
+> > mapping of that Coda file, if it is open for writing, fails with -EPERM.
+> >
+> > Fix both issues by no longer updating coda_file->f_mapping in
+> > coda_file_mmap(), and by having coda_open() always assign the canonical
+> > mapping of the inode, as do_dentry_open() may have propagated an i_mapping
+> > which coda_file_mmap() redirected.
+>
+> This might be the most confusing thing I've read this year?
 
-Commit-ID:     8c85b034ff02a8fa6ec0111c68a049e992ca29ef
-Gitweb:        https://git.kernel.org/tip/8c85b034ff02a8fa6ec0111c68a049e992c=
-a29ef
-Author:        Jiwoo Kim <arpe1618@gmail.com>
-AuthorDate:    Wed, 18 Nov 2026 00:24:28 +09:00
-Committer:     Thomas Gleixner <tglx@kernel.org>
-CommitterDate: Mon, 30 Nov 2026 15:07:33 +01:00
+I completely rewrote it, you should have seen what it originally said :)
 
-futex: Don't check lock_ptr of an unqueued requeue-PI waiter
+Unfortunately it is _just_ confusing this.
 
-Since commit bc7304f3ae20 ("futex: Prevent lockup in requeue-PI during
-signal/ timeout wakeup"), futex_proxy_trylock_atomic() unqueues a top
-waiter in Q_REQUEUE_PI_IGNORE state from hb1 itself, and
-handle_early_requeue_pi_wakeup() only unqueues the futex_q when it is still
-queued.
+>
+> Anyway, in the sense that filesystems definitely shouldn't be poking f_mapping
+> after open:
+>
+> Acked-by: Pedro Falcato <pfalcato@suse.de>
 
-A futex_q unqueued this way keeps q->lock_ptr pointing to the lock of
-its hash bucket. futex_rehash_private() only moves futex_qs which are
-on a hash bucket chain, so a resize of the private hash before the
-waiter gets to handle_early_requeue_pi_wakeup() leaves q->lock_ptr
-pointing into the old hash:
+Thanks!
 
-  Task A (waiter)                 Task B (requeue), Task C (resize)
-  futex_wait_requeue_pi()
-    times out, requeue_state
-    =3D Q_REQUEUE_PI_IGNORE
-                                  B: futex_proxy_trylock_atomic()
-                                       unqueues A from hb1
-                                  C: futex_rehash_private()
-                                       does not move A
-    locks its hash bucket in
-    the new hash
-    handle_early_requeue_pi_wakeup()
-      WARN_ON_ONCE(&hb->lock !=3D q->lock_ptr)
+>
+>
+> --
+> Pedro
 
-The warning triggers, although the futex_q is not queued anymore and
-q->lock_ptr is not used. Besides PR_FUTEX_HASH_SET_SLOTS, the private
-hash is also resized when threads are created, see
-futex_hash_allocate_default().
-
-This was observed as an unprivileged user in a QEMU guest, with threads
-of one process doing FUTEX_WAIT_REQUEUE_PI with short timeouts,
-FUTEX_CMP_REQUEUE_PI and PR_FUTEX_HASH_SET_SLOTS at the same time:
-
-  WARNING: kernel/futex/requeue.c:734 at futex_wait_requeue_pi+0x67a/0x6f0
-
-It did not trigger with the requeue or the resize left out.
-
-Only check q->lock_ptr while the futex_q is queued.
-
-This was found with an AI coding assistant, which also drafted this
-patch and its changelog. The problem was reproduced in a QEMU guest,
-and the fix was tested there.
-
-Fixes: bc7304f3ae20 ("futex: Prevent lockup in requeue-PI during signal/ time=
-out wakeup")
-Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261117152428.1477-1-arpe1618@gmail.com
----
- kernel/futex/requeue.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
-
-diff --git a/kernel/futex/requeue.c b/kernel/futex/requeue.c
-index 842d852..150517b 100644
---- a/kernel/futex/requeue.c
-+++ b/kernel/futex/requeue.c
-@@ -730,14 +730,17 @@ int handle_early_requeue_pi_wakeup(struct futex_hash_bu=
-cket *hb,
- 	 * wakeup code can't change q.key from uaddr to uaddr2 if we hold hb.
- 	 * It can't be requeued from uaddr2 to something else since we don't
- 	 * support a PI aware source futex for requeue.
--	 */
--	WARN_ON_ONCE(&hb->lock !=3D q->lock_ptr);
--
--	/*
-+	 *
- 	 * We were woken prior to requeue by a timeout or a signal.
- 	 * Conditionally unqueue the futex_q and determine which it was.
-+	 *
-+	 * If futex_proxy_trylock_atomic() unqueued the futex_q already, a
-+	 * resize of the private hash since then did not move it, so
-+	 * q->lock_ptr can still point into the old hash, which may have
-+	 * been freed.
- 	 */
- 	if (!plist_node_empty(&q->list)) {
-+		WARN_ON_ONCE(&hb->lock !=3D q->lock_ptr);
- 		plist_del(&q->list, &hb->chain);
- 		futex_hb_waiters_dec(hb);
- 	}
+--
+Cheers, Lorenzo
