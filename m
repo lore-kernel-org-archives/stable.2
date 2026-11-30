@@ -1,91 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041603;
-	b=QKNBLi0gkviA5AAdwEkFF3+dSg5xy97IayYwUBXAgYvYoI1xkvX4+MITP3WCmAIDoekS
-	 eSecERdDCdls9ta16/OIECUySGl3aMbJQyW2RodoewWnj//izJUVidHPnR0tmexRoh7gx
-	 SgHBqSodnocZjyuCPh9js9/N7HUcCcrDDth4LgbXhF0JiHXlWjJi3dvSzTIRQ224/oH62
-	 nB8D6dYJrTsE6MTLxfoB9k7I4fE2H/IPXqyNzUtrjcVY9bqEOw9waBkhgKV/OENbD/Sph
-	 em5HIjF7xMnSU+8WUuRJbooUnJUxpp8d9zinKQ0WS8YGsRrYTDW5oW04tHJ47dVVg5w==
+	t=1796041632;
+	b=16b9McAgJiEyhgxGF50RFH9zmHPL8Zt8MeySxpLqF53vjUz7r/gGzsfvruMgEVJ/yyr3
+	 54gWY/7C2ymiqfzrf9KxGcauKqzI50Eqbcd/fOLkuLKJuA51QmBnLjawmrbbg86d08sqU
+	 TYmrVzUzxsryzom4MkbIc6pwV5pMpObhLwt7OKFQMSR8GBxGVuJ8L+p/Iy556KOhlo7zj
+	 4OAqKIPiypj9+s3cmvCAHUfDZoJXN920tdDXIfJlWpQGCrc7BxDpaXcIZh+eb73sG/eVu
+	 76XBWVlO2JXRyfFvMlGxFMvWXVgT0IEKgeYZyUTqhLzjCN5OcA1/GtoKAFSlwaC3umQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041632;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=3Bs5u5MBajMvcQ486Tgfd4uQq1pfMlxhRgq2mHCqh0s=;
-	b=a9xaBse1aEsFNHeg4VnEfMkE2JzHw26ZjZXdi9Nl3JFBU1oCOdaTIQJkHXOgE9KDF7Y4
-	 dMl1tx4F0+cQOL93XuV70jjytG13JhjBoq4/FwF3JN6vZy8QYRx5MWJ/yR/bGyMBPGPrH
-	 a1IjZOKoDjkTxHi0NzTe1yT44vNqPwwnfBVyApFRY/mUYoXPnrNaTxFLAUgKTYEfAA9bR
-	 x5mXM1zZn9ZCsUr+kWqnxJzHx0r9IP0Oe6Ga6ES8DOKOLUAx08cmVgV/68WU4hqaj5XYO
-	 c+OPjipizzlCRtMfU4VtOZzLuc44ZSfTZXkIk9j0TDsrh69oAuazXyHtEYgysdKJrXQ==
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=2DPSOYBLVrrKiPaEqg8VglAXMDovxaoV5sfQ0vTI4EQ=;
+	b=BQCaxmMuntDPUiR5ao5w9+ibe/0n9xc+zO/1tNT9+ZYE2kQiAmubv3ayessfqYXibtm1
+	 E5SzlHetEKT0RcFuTufTaJHWzvu147quvmdwWFDZGm3YovgejGRN44YaSh+9O7bzMvTVW
+	 5484fXALRiTuP7EjolnxVP1UuTHXO8cR0nf+WdZUVhssMo9fc0auQRweRHhDHlSiK8mGN
+	 IoQr9hM/Wk+JCNcc06uuH2QmCDY6b9E/HjY/AAliyh8PABOodVShAVZruXIP7P8LRSBq4
+	 GdcZPCV209uhAtzo66aTu0uSshNZcEn07dX4tMqgULjA4KGlOf1mdSwx50XWKzSpNJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=SZE5a2Lf;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BSflz85u;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B09EA606A31C;
-	Mon, 30 Nov 2026 12:26:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B09EA606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C79C606A31C;
+	Mon, 30 Nov 2026 12:27:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C79C606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=SZE5a2Lf
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YpNk2755986;
-	Mon, 30 Nov 2026 12:26:31 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BSflz85u
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9Ycnk2931917;
+	Mon, 30 Nov 2026 12:26:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=3Bs5u5
-	MBajMvcQ486Tgfd4uQq1pfMlxhRgq2mHCqh0s=; b=SZE5a2LfG7HqSyaon7Kddr
-	aEama/QY8BRAse17w7fws0hJlKPssWRLaeCbgOr3/FMX2wKzfcY6D+YFtfyJaMBD
-	t1l1Jqgp4WZM3HR76qYa1HOPLDNuMpEmeSUJnBpaehOE8SaMcZFMTBqVHY6mkr/i
-	3fww/ONwxsas+yjvdg37WCw+OXlavzM2S/CuDrtnmp4+hpFuLd7kELicqeTErn2L
-	lklK7zalL9KknBi5zWCsaZSWg5J4W8ZjFffMCHTe0qDlUXdQedngcX1FyK2R7Si4
-	tG1xNqT5EcYqN0DiVi2Sl5J5WlZnEbFTdIWGx2++BHGCx/5HrWRTFjuwOakyRZ4Q
+	:message-id:mime-version:references:subject:to; s=pp1; bh=2DPSOY
+	BLVrrKiPaEqg8VglAXMDovxaoV5sfQ0vTI4EQ=; b=BSflz85ujxJ04YBKmaOm4p
+	FwFyKkHwN3RY1/o4BqvpONIVh2W1RRjiKpYHW0aRt6h4SkmvmFBb9WWeZVVby77Z
+	RkPgRO+JZ/MwBuU3NlCYFM4XdYTX8YuuMDA0sV5tzQVvuOiyHXNzYguPQOz7/pTY
+	KKRQy1rVyJdHsMNNIAueYg050J6wNn+z+ZHAfXo0mpGaEwSlmemapWWK8NYWLJ7b
+	xfuCyvblB8tei6rDCpghaim9lTtNBD7/JnETWagKgCF05Br70VYiB7kQNFjn59uW
+	GucVal6yC+Cjg1nOV2ux5kvrW5v/rhDl9eWVeTAw5xAsaWRxOd2CxsghRFSopCjw
 	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mck7mk3-1
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf3qr1v-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 12:26:31 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YP9N3289232;
-	Mon, 30 Nov 2026 12:26:30 GMT
+	Mon, 30 Nov 2026 12:26:45 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU9YR4q2857296;
+	Mon, 30 Nov 2026 12:26:45 GMT
 Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j89nvcxmw-1
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8bggcnmy-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Mon, 30 Nov 2026 12:26:30 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (smtpav05.fra02v.mail.ibm.com [10.20.54.104])
-	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUCQSGl44302658
+	Mon, 30 Nov 2026 12:26:45 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (smtpav04.fra02v.mail.ibm.com [10.20.54.103])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6AUCQfqD39715264
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 30 Nov 2026 12:26:28 GMT
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B439A20040;
-	Mon, 30 Nov 2026 12:26:28 +0000 (GMT)
-Received: from smtpav05.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 79F2B20043;
-	Mon, 30 Nov 2026 12:26:26 +0000 (GMT)
+	Mon, 30 Nov 2026 12:26:41 GMT
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 67FB820043;
+	Mon, 30 Nov 2026 12:26:41 +0000 (GMT)
+Received: from smtpav04.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 362A420040;
+	Mon, 30 Nov 2026 12:26:37 +0000 (GMT)
 Received: from Linuxdev.ibmuc.com (unknown [9.43.87.11])
-	by smtpav05.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Mon, 30 Nov 2026 12:26:26 +0000 (GMT)
+	by smtpav04.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 30 Nov 2026 12:26:36 +0000 (GMT)
 From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: Hyunjung Ko <hj351016@gmail.com>
+To: linuxppc-dev@lists.ozlabs.org, Michal Suchanek <msuchanek@suse.de>
 Cc: Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
-        Ritesh Harjani <ritesh.list@gmail.com>, linuxppc-dev@lists.ozlabs.org,
+        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>, Kees Cook <kees@kernel.org>,
+        Andy Lutomirski <luto@amacapital.net>, Will Drewry <wad@chromium.org>,
+        "Mukesh Kumar Chaurasiya (IBM)" <mkchauras@gmail.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Mukesh Kumar Chaurasiya <mchauras@linux.ibm.com>,
+        "Bernhard M. Wiedemann" <bwiedemann@suse.de>,
         linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] powerpc/papr_scm: initialise metadata_size before reading it
-Date: Mon, 30 Nov 2026 17:56:25 +0530
-Message-ID: <179604151698.510846.3688813035745786379.b4-ty@linux.ibm.com>
+Subject: Re: [PATCH v2 1/2] powerpc: Restore all registers after a traced syscall again
+Date: Mon, 30 Nov 2026 17:56:36 +0530
+Message-ID: <179604151701.510846.3596282611295794561.b4-ty@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261119034745.1460361-1-hj351016@gmail.com>
-References: <20261119034745.1460361-1-hj351016@gmail.com>
+In-Reply-To: <961c058f3f3e03045552186c083a68a0fde3f43f.1791975972.git.msuchanek@suse.de>
+References: <961c058f3f3e03045552186c083a68a0fde3f43f.1791975972.git.msuchanek@suse.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,48 +105,54 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX2Z2+FoKWYp7r
- nyeDRYUCDShjgugBQcBT7V/g0VwDYfJkD7gu5Igbq3lUJBMtxwCjP4UWx9CuQpqed8x/q+wzBma
- lZWV2sBffOUBReaB9/imkaLlAlKo0CY=
-X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b0d6b77 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX8fgZBJCj6aIE
+ hBTFbTZn7DdU2ruvrQ4ZZ0mNsEBV7uc9HgFaYQ8POocxVg9LlnjS5o/eKeFUr9jzt3CqmtHKdYv
+ f5U8VMuRhc1CKH3P+ZRMjXEA6/Tj3AU=
+X-Proofpoint-ORIG-GUID: cyE2mX_yuPdNjUnup2oF-mM1W7_THdXO
+X-Proofpoint-GUID: ioVvb5XFy0jG7KlAf4L6rGW6BoKAclXe
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0d6b86 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=lT6L5O7AfHne93-ccrEA:9 a=QEXdDO2ut3YA:10 a=zgiPjhLxNE0A:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfX13w380bRig8m
- C0pToeMVvaQxCR5DnlDlFeyv5jToh0gKlMJ+8XudD0HO9M0jadLLjSSrCoEndZaFfyHzuUq7+QR
- XhzNuHKba+mPc3pDBHPJunOHEYcCcnx7yEtiPcu6to3sX3Wqj8065Eznd7/RvRuWMMHVHcGLZRV
- Nodm2GRbMyZU1E8W593ltBLrLNUt7gQACd2gnmXWNuewRkDkD425MW8p/6b/AU2Gvhpub4DtHm6
- 7kRrwU2p4R/nEphZRCR1KjQI4nvWag6LraZVtNZrHluRWol+zQvllwJSy9wCo4rcXc09+OzEbhm
- 4KI7c9JamtM9eIYOuma8U+OKp6smZaN0MdXxngMNmDKO35YtRBTRD11p4f8sgKAzTxijKu11z3+
- Hl4OS0wt4Mlolm4/pfKo/cEzKHYhNMAV+o1/GheI2gqgQBHpyOqwHv6zccW0Ygmc2dtd0BOlNrM
- 4VIgO9uWHaQiGo+2Gfw==
-X-Proofpoint-GUID: OR-c-kHsbaWaAr6pCXyvbQAQaY5oeKhw
-X-Proofpoint-ORIG-GUID: dxA2wCrbUYkKJlmoPkzFHCM7wDsPNP5q
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=c-BUV6-UA9RXfy5hkpwA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0OCBTYWx0ZWRfXxsZhKRZRDjjF
+ /hrgQHnLKbpWSmHy2qUeXs6Gi3jlZ3jdwMY4S/P93tO8rvnnBkRSWLUbrsNvS2ADMxeuVZXdsyx
+ ytN3HquScrrLRnms7E/4T8UDNi2CzF/OxkDlMp8SZ1rHBVxqNamsxkrPIwB0D3hEZ4G3Q+t0jm9
+ 2ilc1xKHwPj6abLMlQH085YrJXy8hUX3T9yPlw/vhyW4BCHIQJCxWuHUMQHVypV20f8xOWR7yap
+ jLK3ejKNR1eQKEi6yKAltE/Ouiyj311tgARaBMnJ3OUTn53b7BI3VlJkC23Rrq25Oo0qzFmlYKy
+ TOpanlW+9qmCeZ0Kr7vYKEF0j7cZHVHl1asWozmNwmwgZqnkba1cNGU389x+6ZawhrGenRykEEU
+ FninDO5hqADqSAlUauRItnVjOljRrMhA0OW9d7vZrcg2qamToevydoI5f2n2QZCwpj+NC7AjDDN
+ BFfWur+60w8RolD9DoQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
- clxscore=1015 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300048
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1011 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300048
 
-On Thu, 19 Nov 2026 12:47:45 +0900, Hyunjung Ko wrote:
-> papr_scm_probe() reads "ibm,metadata-size" into metadata_size without
-> checking the return value, and the property is optional, as the comment
-> right above the call says.  of_property_read_u32() only writes the output
-> when it can decode a value, so for a device tree without that property
-> p->metadata_size is set from an uninitialised stack value.
+On Wed, 14 Oct 2026 13:06:51 +0200, Michal Suchanek wrote:
+> syscall_exit_prepare() asks the exit assembly to reload all GPRs, CTR
+> and XER from pt_regs only if the thread flags contain any of the flags
+> in _TIF_SYSCALL_DOTRACE. With the new entry code based GENERIC_ENTRY the
+> flags are no longer set.
 > 
-> p->metadata_size is the bound for the metadata get/set commands:
+> This breaks tracers that modify a stopped syscall, for example ones that
+> re-execute the syscall instruction by moving the NIP back by 4 at the
+> syscall-exit stop with the syscall number put back into r0: the sc then
+> runs with r0 = 0, which is __NR_restart_syscall. dettrace fails like
+> this with "No filter rule for system call: restart_syscall". A tracer
+> that writes r4 at the syscall-exit stop of an sc sees the tracee
+> continue with r4 = 0 instead; with a 7.1 kernel both work.
 > 
 > [...]
 
 Applied to powerpc/next.
 
-[1/1] powerpc/papr_scm: initialise metadata_size before reading it
-      https://git.kernel.org/powerpc/c/cf5c56b7b11bec941befd913fbb0732d1d227db3
+[1/2] powerpc: Restore all registers after a traced syscall again
+      https://git.kernel.org/powerpc/c/ddb295763e25062636b81caf4dcad61f924e5618
+[2/2] powerpc: Remove unused thread info flags
+      https://git.kernel.org/powerpc/c/378d5f96ab4d0a9ffc1a1db1dd5727bf46b55f70
 
 cheers
