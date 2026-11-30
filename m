@@ -1,113 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043996;
-	b=OaaAZo7VnQSYc/00tTGx8D7Cs7DraqyQ8LuoqBmdHxZQAXTe/Hj0BZvUMR+fA214Mr5h
-	 gshN54ZJSTcy3ClcFc/YDrFFWo6ersE2pNIG3LwF7ZYJtGJNTVtS5AFJpr0Z/XPEl1ae7
-	 VNs7SEwmGlw6aO1sghXDqyAi4x/yXpvm/JgxPP33LKGsvog8ttJ9GzQF7PuvpMxOw2nB+
-	 3JSFy8vmxD1gAULFKCRWje63g6Eo/n/uHL5VHXewcgAPg+UmfO8OJwpIn3hGWhSt+pqGa
-	 fXBlZGlkjsEO/Zwe797Wey16GvUGMWcOi50o5mJpT/QeiA2eXWRm8TZej7zk3FoomOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043996;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:
-	 X-Spam-Score;
-	bh=ce/+iTYJXBHhHgjYtJUQAjljFm59luaiZ/uK+zTXqZU=;
-	b=sEC7XxncQL6QQLMNh+8vPzVKgFNVjR4JnVswl6esSA9PyeG8dwq23KTvnWBrqmvviGDb
-	 VVpb863+mDa4dGMkK7kRW6VD2fMTbpuQ0sUwMSXISU+dDUKmf4PwU+xvWhuP0p4lJLdN1
-	 D1alQO3QOahl8PNuwIsq/iE/WOunnrSEzko93/cIARETv4oqJsmRpurFMaytZKnsPgGDC
-	 jJbeCrWRc/fREBcowe7AgXBxzpavXwT+i1KalSdtznBd5v1xOJ6Ie+LoFMuViDLh5OkBE
-	 SR6zs4RiFqFZKoTZ+Ik+am/dLkqG3PZGjEsWeXoNCEiV/iTWdqwdcQWTtt+MeFxY6rA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=VaosmsV8;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="gOGyc7+/";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=B1tQ0aEd;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DmB08WfY;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796044025;
+	b=wpjVkRdzyqZ8OXIYHd3YI39ICCS7wm1Rl1pxYQ6KG1Fv0AjhsyYWraO9pRSREvMkp2v5
+	 +LE6xeo18NQ+gyeg3Fwmz5UbzAdNp9A5LZ/a82cpynNjmKABS1L2wdjZoeJyHexQJs1Ji
+	 EgNSZ6h7vhpfhpeqNyTJerjLQSF9/BFotna64/ffczta2ZI2tIfWH/7g2f4tC8qqOWVS8
+	 IHW4MPx/jdyscEaB3EHNazkmM2rwtQp0YViZWxRUz9ycYHAi2b2vyjUyn6hGGj9uJCfDF
+	 L7qA8VMM9TrFiOdQOwv1HRcie5D8Dq7/pwh9VXrf+idS0W6VJHbCTov7vcjqdsDPmaw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044025;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=t/EGf/vMBGw6+1kyhHFZOHLHnZ2IOo5wePenzVgvfEU=;
+	b=OyJ+GjF5zT/eUGng3iCk8o1kQMD2CRdBxlH57arwtj8doh25lcQSekekE3XJFaDGDXnT
+	 tPB7L63wSF4yynwURr3nGRjJgU3F3h1IoBOZwGWcBJQhTkxuApW6pp71wL1GmDhH2RGYD
+	 NDv3Io/QPi911QT7kAbNuUlQ5kBR5rFqE5WQ4zpbnlwoYs40rWMUv8ntyzm0YfwdR9HVL
+	 7exxpM5dPyazIBQFhFhfDPd2uZP+1VV6njYAcjj3Beb/BXynVh12qR5eGqpFd0A5K1B2p
+	 axCPZ5ebM7SIUpV2mSsD7k7KNB757NcDrkQPeC8Nef2QvqGEE70FHiWi14sFSgr66Iw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Hl0utc7W;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEDBC606A329
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:06:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEDBC606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E313606A32A;
+	Mon, 30 Nov 2026 13:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E313606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=VaosmsV8;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=gOGyc7+/;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=B1tQ0aEd;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=DmB08WfY
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 07C791F7EE;
-	Mon, 30 Nov 2026 13:06:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796043994; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Hl0utc7W
+Received: from hardanger.blackshift.org (p20030102af17cb000b6919cc16900304.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:b69:19cc:1690:304])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 4F374205BA3;
+	Mon, 30 Nov 2026 14:07:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796044021;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ce/+iTYJXBHhHgjYtJUQAjljFm59luaiZ/uK+zTXqZU=;
-	b=VaosmsV89ZTxys6E2HUh/yu+AdF0wxUy0inDIJzTRxCUsXKLGUMCzerUzsQY1ro2zSbno8
-	JPgMcWX24plcvoDlU6Ai8gzDbiGxEcmkerW+SAxvp0twwFEYxrr9116CManDKkP3qDT0dK
-	Uzn5jErwJulsaymFiOX6HA46gpu08h0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796043994;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
+	bh=t/EGf/vMBGw6+1kyhHFZOHLHnZ2IOo5wePenzVgvfEU=;
+	b=Hl0utc7WgiK8TA0riXazeYg2cQ/XTTV05KP3YhI7dZQmlzEMbHC2rikiSe+OzcDjyvKn2F
+	LVJLonH1OnE/Xz95J2SpIt6IQr93IflMR3/iUH+CTvOI+R098XH7uQmrUJluXRnXD+Wc5D
+	RT2OCyxteWs1RPw8z5yZjUMj5v9IBcMHDZKNZjCE9SS8L8B90DFeSwO4lJGQHBbI38l+eE
+	voNwaXYclVcSmJFGtvY1KBG3QlRIlRGp1CN6WLywNDenVzO2I66zw/Cl/pHdt1gU0ails4
+	ijyvwutmgdp/bmugW6z+X8MisyIfnG3zcfW7iQPr86nA7b60cU5/wVbvXb+Ohw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796044021;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ce/+iTYJXBHhHgjYtJUQAjljFm59luaiZ/uK+zTXqZU=;
-	b=gOGyc7+/H8OAnNMyxX1kGB97spdbDvOliwBH4uOB3QUALZaqLKJbSpWE69C8hG+TiunG3u
-	exPQTRSXuZQq9iAA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796043993; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ce/+iTYJXBHhHgjYtJUQAjljFm59luaiZ/uK+zTXqZU=;
-	b=B1tQ0aEd2XIHk01KS+FCYTG7rcjTytRTATLyvVVulehDs74qBodVFZKqGHhc96tWMlgmUy
-	AhQDtJq/T0zP4lq0kCFbV2te7GVGTtUPH7+4TpjdelubUXGaMwOga/If0Qp3ilKqaBydg9
-	3ixqS8YZ0aXkU4oBMz6akBqyboXP7e0=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796043993;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ce/+iTYJXBHhHgjYtJUQAjljFm59luaiZ/uK+zTXqZU=;
-	b=DmB08WfYYrENs5PEGJZEcVWfCG0ZAwADK2rzdee6DB9uuPhihgDNCfmH205/cTVCbCffgi
-	nu2kQSQzFGkh28AQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7039513326;
-	Mon, 30 Nov 2026 13:06:32 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id lXDhCNZ0DWvROgAAD6G6ig:T5
-	(envelope-from <pfalcato@suse.de>); Mon, 30 Nov 2026 13:06:32 +0000
-From: Pedro Falcato <pfalcato@suse.de>
-To: stable@vger.kernel.org
-Cc: Pedro Falcato <pfalcato@suse.de>,
-	linux-mm@kvack.org,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Subject: [PATCH 6.18.y 4/5] iommufd: fix cleanup when adding memfd folio pins fails
-Date: Mon, 30 Nov 2026 13:06:27 +0000
-Message-ID: <20261130130628.389952-5-pfalcato@suse.de>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261130130628.389952-1-pfalcato@suse.de>
-References: <20261130130628.389952-1-pfalcato@suse.de>
+	bh=t/EGf/vMBGw6+1kyhHFZOHLHnZ2IOo5wePenzVgvfEU=;
+	b=KU60gzaV79crHIDTne0ehzKmG8TX6XRI3TkuLMMlAAq3fmQLQsGyuVOl12ulx/Pf7sFoez
+	LRK1Gk+ouwfmFe9wSOTX95YD2dK5+GFLi1+y25Oc9poDbkp3vHgSRWiLmeRUh9esvc61ih
+	R/y24mo4qNew1faOVe4J3YWNRTAPWZu9jXy0ecAKhVbRUoQ+ZFRHShVsJaNBgCukkaRXG7
+	eTycZEiXaHG4GYnHnqR/lrYx4CdafA9F01Al6sGVbuq25k3J5vGc8BTv1Q3JYEymABWJqD
+	Y54m/aGkMUaLP3pXlw+iNK2UO9wqKk2ovI1UoWGKTijTcN1gmeB/6wXOpuXuEA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796044021; a=rsa-sha256;
+	cv=none;
+	b=J6QSz0Ku9QRwUNZ8nbyabK3bz30WxQutqSTr0jq0BtsAtUlGnBSZ+b6Tic6+lcamS6rMfe
+	UBWrCyCBL+FuBeSUsNsddx/JSyo3AohwWnmDf9H6+9iURhtKVsH5qaGy1IMopl43U9NrT7
+	5pBPiIF7nwSAoStl1pZT74wgMbGFQtfQOR4b2iarmuU7A6PPF2E2Smfj1qJxkl1nOkJZfT
+	8ODBvE+MkvviY5xkkUgCGtE79SpBrK5GYxdqARm+NNgo3zdcjeJ+V6CWO9veX6FoNW7uL7
+	2xEAAeHRyuDU0AuM0VOkBGBFmDel1gp9fcGF+Pb1GLOQTHj7dhOns4YTIHKNUg==
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+Date: Mon, 30 Nov 2026 14:06:48 +0100
+Subject: [PATCH can-next v3 1/6] can: bittiming: can_calc_bittiming(): fix
+ potential divide-by-zero
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -117,134 +84,111 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-15.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	REPLY(-4.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-0.999];
-	MIME_GOOD(-0.10)[text/plain];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_HAS_DN(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email,msgid.link:url,linux.dev:email,nvidia.com:email];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[6];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_ALL(0.00)[]
-X-Spam-Score: -15.80
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-bittiming-fix-conversion-v3-1-e61f92dc76d0@pengutronix.de>
+References: <20261130-bittiming-fix-conversion-v3-0-e61f92dc76d0@pengutronix.de>
+In-Reply-To: <20261130-bittiming-fix-conversion-v3-0-e61f92dc76d0@pengutronix.de>
+To: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Vincent Mailhol <mailhol@kernel.org>, 
+ Oliver Hartkopp <socketcan@hartkopp.net>, 
+ Wolfgang Grandegger <wg@grandegger.com>, 
+ "David S. Miller" <davem@davemloft.net>
+Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
+ Sureshkumar S <ssureshmsd7@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3368; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=ko25bzIQjWz8wzJlStr4i+/S6D6FnudNhnn8bZzfOA4=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYsjmLXlb8YSpt+yz9GqGo1+LJlQIGqScln3G2i1sqLGTZ
+ XGD8JesjlIWBjEuBlkxRZalP04oCgQ6lPa+TJgEM4eVCWQIAxenAExkqyUjw2emqhP8PbE+gnMu
+ 9lQ9mFahl8Bbf3l3mL6e7LkJy9J/nWZkmCM94WyQZ7Bn4surt/sDjdi6dDacNlmcmPTD0eTFJbd
+ zbAA=
+X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
+ fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+From: Sureshkumar S <ssureshmsd7@gmail.com>
 
-folio_add_pins() can fail after memfd_pin_folios() succeeded pinning a
-folio. Upcoming folio refcount limit checks will make this easier to
-trigger.
+can_calc_bittiming() scans the possible time segment combinations and
+computes the prescaler for each of them as:
 
-Let's fix three problems in the error handling:
+	brp = priv->clock.freq / (tsegall * bt->bitrate)
 
-1. pfn_reader_release_pins() uses the allocated array size instead of the
-   number of folios returned by memfd_pin_folios(). With large folios,
-   cleanup can unpin uninitialized entries. Remember the number of returned
-   folios and use that during cleanup.
+bt->bitrate is supplied by userspace via IFLA_CAN_BITTIMING and
+tsegall * bt->bitrate is a 32 bit multiplication, so the product wraps
+to zero as soon as bt->bitrate carries enough factors of two for the
+tsegall values walked by the loop. The division then faults:
 
-2. pin_memfd_pages() returns on failure without releasing the pins acquired
-   by the current call. Release the per-page pins for folios already
-   expanded into the page array, and the single pins for the remaining
-   folios.
+  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:can_calc_bittiming+0x32e/0xcc0
+  Call Trace:
+   can_changelink+0x8ba/0x2060
+   __rtnl_newlink+0x1013/0x18a0
+   rtnl_newlink+0x6b/0xa0
+   rtnetlink_rcv_msg+0x6f9/0xb70
+   netlink_rcv_skb+0x11f/0x350
+   netlink_unicast+0x5f5/0x860
+   netlink_sendmsg+0x70a/0xba0
 
-3. pfn_reader_next() returns on failure before updating batch_end_index,
-   even if the batch already contains successfully expanded folios. Update
-   it before propagating the error so cleanup releases those pins as well.
+This does not require an absurd bitrate. With the segment limits of a
+typical controller tsegall reaches 256, so a bitrate of 16777216 is
+already enough to wrap the product, and that value is below the
+20 Mbit/s CAN XL data bitrate ceiling. Any CAN driver providing a
+bittiming_const is affected; reproduced on dummy_can. Triggering it
+needs CAP_NET_ADMIN in the netns owning the device.
 
-Fixes: 92687c793644 ("iommufd: pfn_reader for file mappings")
+priv->bitrate_max cannot guard against this: it is populated from the
+optional "max-bitrate" device tree property, so it is zero for most
+drivers, and can_changelink() only consults it after can_get_bittiming()
+has already returned.
+
+One way to fix this problem would be to use a 64-bit multiplication for
+`tsegall * bt->bitrate`. However, since the dividend `priv->clock.freq` is
+32 bits wide, a divisor that exceeds 32 bits would result in a quotient of
+0, which is not a valid value for brp.
+
+Check whether `tsegall * bt->bitrate` exceeds the value of an unsigned int,
+and abort the calculation for this value if this is the case.
+
+Fixes: 39549eef3587 ("can: CAN Network device driver and Netlink interface")
+Signed-off-by: Sureshkumar S <ssureshmsd7@gmail.com>
 Cc: stable@vger.kernel.org
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-4-ad3deef0bd23@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-(cherry picked from commit b8ba6cc9943222676d46ac77d3d3de2685a55bf8)
-Signed-off-by: Pedro Falcato <pfalcato@suse.de>
+Closes: https://sashiko.dev/#/bug/linux-880c95de-8fd9-4e53-8531-985d9b140f44
+Co-developed-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/iommu/iommufd/pages.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/net/can/dev/calc_bittiming.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
-index c3433b845561..e639e0690e8f 100644
---- a/drivers/iommu/iommufd/pages.c
-+++ b/drivers/iommu/iommufd/pages.c
-@@ -758,6 +758,7 @@ struct pfn_reader_user {
- 	struct file *file;
- 	struct folio **ufolios;
- 	size_t ufolios_len;
-+	unsigned long ufolios_count;
- 	unsigned long ufolios_offset;
- 	struct folio **ufolios_next;
- };
-@@ -777,6 +778,7 @@ static void pfn_reader_user_init(struct pfn_reader_user *user,
- 	user->file = (pages->type == IOPT_ADDRESS_FILE) ? pages->file : NULL;
- 	user->ufolios = NULL;
- 	user->ufolios_len = 0;
-+	user->ufolios_count = 0;
- 	user->ufolios_next = NULL;
- 	user->ufolios_offset = 0;
- }
-@@ -820,6 +822,7 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+diff --git a/drivers/net/can/dev/calc_bittiming.c b/drivers/net/can/dev/calc_bittiming.c
+index 42498e9d3f38..8889d55fea65 100644
+--- a/drivers/net/can/dev/calc_bittiming.c
++++ b/drivers/net/can/dev/calc_bittiming.c
+@@ -6,6 +6,7 @@
+  */
  
- 	offset >>= PAGE_SHIFT;
- 	user->ufolios_next = user->ufolios;
-+	user->ufolios_count = nfolios;
- 	user->ufolios_offset = offset;
+ #include <linux/units.h>
++#include <linux/overflow.h>
+ #include <linux/can/dev.h>
  
- 	for (i = 0; i < nfolios; i++) {
-@@ -836,8 +839,12 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
- 			} else {
- 				int rc = folio_add_pins(folio, npin - 1);
+ #define CAN_CALC_MAX_ERROR 500 /* max error 5% */
+@@ -117,10 +118,15 @@ int can_calc_bittiming(const struct net_device *dev, struct can_bittiming *bt,
+ 	/* tseg even = round down, odd = round up */
+ 	for (tseg = (btc->tseg1_max + btc->tseg2_max) * 2 + 1;
+ 	     tseg >= (btc->tseg1_min + btc->tseg2_min) * 2; tseg--) {
++		unsigned int div;
++
+ 		tsegall = CAN_SYNC_SEG + tseg / 2;
  
--				if (rc)
-+				if (rc) {
-+					unpin_user_pages(user->upages,
-+							 upages - user->upages);
-+					unpin_folios(user->ufolios + i, nfolios - i);
- 					return rc;
-+				}
++		if (check_mul_overflow(tsegall, bt->bitrate, &div))
++			continue;
++
+ 		/* Compute all possible tseg choices (tseg=tseg1+tseg2) */
+-		brp = priv->clock.freq / (tsegall * bt->bitrate) + tseg % 2;
++		brp = priv->clock.freq / div + tseg % 2;
  
- 				while (npin--)
- 					*upages++ = folio_page(folio, offset++);
-@@ -1180,14 +1187,14 @@ static int pfn_reader_next(struct pfn_reader *pfns)
- 			return -EINVAL;
- 
- 		rc = pfn_reader_fill_span(pfns);
-+		pfns->batch_end_index = pfns->batch_start_index +
-+					pfns->batch.total_pfns;
- 		if (rc)
- 			return rc;
- 
- 		if (WARN_ON(!pfns->batch.total_pfns))
- 			return -EINVAL;
- 
--		pfns->batch_end_index =
--			pfns->batch_start_index + pfns->batch.total_pfns;
- 		if (pfns->batch_end_index == pfns->span.last_used + 1)
- 			interval_tree_double_span_iter_next(&pfns->span);
- 
-@@ -1242,7 +1249,7 @@ static void pfn_reader_release_pins(struct pfn_reader *pfns)
- 		if (!user->file) {
- 			unpin_user_pages(user->upages + start_index, npages);
- 		} else {
--			long n = user->ufolios_len / sizeof(*user->ufolios);
-+			const unsigned long n = user->ufolios_count;
- 
- 			unpin_folios(user->ufolios_next,
- 				     user->ufolios + n - user->ufolios_next);
+ 		/* choose brp step which is possible in system */
+ 		brp = (brp / btc->brp_inc) * btc->brp_inc;
+
 -- 
-2.56.0
+2.53.0
 
