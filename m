@@ -1,55 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796061120;
-	b=DgkY+B1QyoUkraSBJHMK91sK5h3DrqyqURqdcmBP+mck9pNr2X2T3kEbmHcsF934i9Lz
-	 6GJ6gWXWCe5vwEJO4ew7lKzNDlXr8JGOjUvMf6YMI9kxoKrF77iXjjkEO8sG2sCxb41lm
-	 azHagm7pNs8sNvMRjjKsRcxLBYD/EaODitg5q0ePe080sym0OTZptXEHMUxNCcby1zrTU
-	 O4JBLg6FpX7SbtszDdnDW9F6pe5pJYryAtlvDR07SQxP+WmJUn6UhQSkEz2EP9fjIUcCu
-	 EPsN7AB7HjoAOWN6S1ewb9dmAXE1fwahbgdM7fIJfv/n/5mfG16I8dGrikr0pxdy0EA==
+	t=1796061353;
+	b=YwECkuJs311tVkRQg/OXFrNQRvc/8xoReqet2kVGeHGMhjhLmMwmG1d7vi/gxSXGIZsK
+	 sLUMaqo1n++xHfp1ls92vXdIdaM9chE2bWlOhmjResEeX5sBRjF18AcGOqIHjey91G6bl
+	 wz1D54E77gRVW/UmySdB1WjoJP4NJpA/GWlIfclhcC9lio/rYYgWfWNGxtAnvUm7Ymwzo
+	 fsRpaM7WYkklHXVTmaYtQ/rqfJ9hlEbFL9LsDCPoEWEsdTs2iXVYyuTVWCeipFMObNzMu
+	 kpj4ka/kRSOgQJTOoUpenrwfXtfcRhc6udgjNNE+F+Wu9XZbQkeVxqQ2orONFlpWtNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061120;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=Ph/vQNIyUX0KHlO3BV5AWBaKlsu5hT4dTipC6XGnsKo=;
-	b=Ys1JuYgPtnubl3JHN3ubfNulBK8XjLZG6nBGt4Pa0j7KPh5AYr8wM/WczAFzG+VahuB2
-	 u/O/3GdrjZFda3yQe18AEkOAWW/j1swRKoHSnawRmPEADFjYkoHrYpmhN3SGpr5pH1bXy
-	 FC+XNxJMixK4sRpIxIEs42vE/9U8Eln+BHSJW1gbrrlzPduGBD3dQ0hqZTTrp/4YMQQyI
-	 KX8GOYMU29MTxGGbSB0Rx+rjOL38oRT20/NpR3aLGhgretLtn7RuzOxQYuSRBPVJAhZFC
-	 tYElAAiX2ANZe85GhaY8sn9118ofgS2EgoN6wiWuPR/vM6Cijh4rkTSV4IcpiyZazsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796061353;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rMVh3ydnRZxFp+3ys5ih+6bJU2Lc6vbvH2chYld4P98=;
+	b=pEuL3xAdib4SrotRyaIlp4SzJnDNu48Mo/6YUxCzOmzIn6l4zXIZs/Cg7byMhZ4JJwrV
+	 6eteSVC42dcfjy78i4rOPoNLoFkvyWQhOyvnGIBp1KWkS9VieKArUe1iRo/hRuHd5/FIe
+	 ZPZP1wi356D5DWEmAc33iwGA2kyX5iIrZBKCGilvwIjcwVyJw4SrwvVhyebrvIQ87bNrA
+	 VKhxMzEyIrEX8Z0YJbNNzUDlpWKUefrFIKuWgFQltybx22tJfPB0B/cWwGswIpLvbckvY
+	 AQBVMmqr2bi+cxM/eEeIO1mcJeWCJ6jL4luhuiBWliflYYTtNNnnueuiICs6ycr8PoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OL0bm+QV;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dpq43pFV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 592F5606A320
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 17:52:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 592F5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 610BD606A31C;
+	Mon, 30 Nov 2026 17:55:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OL0bm+QV
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 71428C2AC67;
-	Mon, 30 Nov 2026 17:52:08 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1C8186007C;
-	Mon, 30 Nov 2026 17:51:58 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9441511EA0560;
-	Mon, 30 Nov 2026 18:51:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796061113; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Ph/vQNIyUX0KHlO3BV5AWBaKlsu5hT4dTipC6XGnsKo=;
-	b=OL0bm+QV79RjrjCfYVO83S36gBTCfc8L4+nqwUQ3wQUn1m/gvVlC4OEyynKcuWR1g6bV9v
-	tRpzE8S+roVyN9FdPMlJmAm3lTbqRpQSXGnLLIi1Qs1KrwxPtD2XVis/2ChuKy7bRUOXCc
-	Pw6KdTXTPPejSiJwUlxTEqIUN7FZUufbESkVkQEMUKseS4KcER6bDvcgNY12I4S5Z3a1Ut
-	SRIDfhb2wi0z50jB9ReVc068pVElFQhA/fAkyvhteCAtLPvPQAmHaDDFgpWUQ+CzjCGg5x
-	WGQUdGbdZdc166kWo9R7A6jhj07KRDEXcShJ1utKSqitst4O5oWDEaX4BBY+gA==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dpq43pFV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 87B491F000C1;
+	Mon, 30 Nov 2026 17:55:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796061353;
+	bh=rMVh3ydnRZxFp+3ys5ih+6bJU2Lc6vbvH2chYld4P98=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Dpq43pFV3kN/xMC2fcDT/cc7dPMC5lUdxrs3NqnhfAPhSXuc0W4jn89z2WsUVoLDu
+	 ++yxmqV0ixXtBcGvNajym0prS+I/uRnrpSRJBj1QcqWxj3sM2Fnl8WF8z692rbn2Bs
+	 DqYGLQANDg5p0W9XCS4SPX5EvVWw0jqzHIMOHnCM6zMJB1hrTePj4maGdB4syooiZv
+	 CaWipFJn131gDHecRt1Ce2ctX2IZJOu0dcSsk9SX7cP71ePwTj0z2h5t/t2fJOgjv3
+	 Ne6GRLLeUY5p5m1EQ649PoZZaKMFafalAS6p7hRguCqLB5gZOm8xnkJNERVXTjW0u/
+	 51dqAe+P6lgbQ==
+Date: Mon, 30 Nov 2026 18:55:50 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Lin Huiyi <xinghui79@qq.com>
+Cc: linux-pwm@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] pwm: crc: Avoid division by zero for a disabled PWM
+Message-ID: <aw22oHhvjbMeXfW0@monoceros>
+References: <tencent_D503EB3A48A6D7621A04B8C6CC398DBC7407@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,40 +55,116 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 4/5] pinctrl: upboard: fix I2C pinmux-select set
- CPLD GPIO OUT not function mode
-From: Thomas Richard <thomas.richard@bootlin.com>
-To: Gary Wang <is0124@gmail.com>
-Cc: Andy Shevchenko <andy@kernel.org>, Linus Walleij <linusw@kernel.org>, 
- Thomas Richard <thomas.richard@bootlin.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Daniele Cleri <danielecleri@aaeon.eu>, JunYingLai <junyinglai@aaeon.com.tw>, 
- Louis Chen <louischen@aaeon.com.tw>, BillyChou <BillyChou@aaeon.com.tw>, 
- linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-4-2ca1440b4e5c@gmail.com>
-References: <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-0-2ca1440b4e5c@gmail.com>
- <20261130-upboard-pinctrl-add-intc1057-intc105e-support-v5-4-2ca1440b4e5c@gmail.com>
-Date: Mon, 30 Nov 2026 18:51:36 +0100
-Message-Id: <179606109674.3952238.833783133634181034.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="emzlllj2yitzofqs"
+Content-Disposition: inline
+In-Reply-To: <tencent_D503EB3A48A6D7621A04B8C6CC398DBC7407@qq.com>
 
-On Mon, 30 Nov 2026 19:25:37 +0800, Gary Wang <is0124@gmail.com> wrote:
-> The CPLD I2C pin mode setting through pinmux-select is not correct.
-> Should be set UPBOARD_PIN_MODE_FUNCTION on AANT0F04 devices.
-> 
-> Change UPBOARD_PIN_MODE_GPIO_OUT to UPBOARD_PIN_MODE_FUNCTION for both
-> i2c0_grp and i2c1_grp. Additionally, replace the check variable `mode`
-> with `modes` to prevent the value of `mode` from being 0.
-> 
-> [...]
 
-Reviewed-by: Thomas Richard <thomas.richard@bootlin.com>
+--emzlllj2yitzofqs
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] pwm: crc: Avoid division by zero for a disabled PWM
+MIME-Version: 1.0
 
--- 
-Best Regards,
-Thomas Richard
+Hello,
 
+On Tue, Dec 01, 2026 at 12:58:55AM +0800, Lin Huiyi wrote:
+> crc_pwm_apply() computes the duty cycle register value by dividing by the
+> requested period:
+>=20
+> 	u64 level =3D state->duty_cycle * PWM_MAX_LEVEL;
+>=20
+> 	do_div(level, state->period);
+>=20
+> The PWM core accepts a period of zero for a disabled PWM:
+> pwm_state_valid() returns true early in that case, and period_store()
+> writes the user supplied value to state.period without further
+> validation.  Writing 0 to the period attribute of a disabled PWM
+> therefore reaches this code with a zero divisor and crashes the kernel:
+>=20
+> 	$ echo 0 > /sys/class/pwm/pwmchip0/pwm0/period
+> 	divide error: 0000 [#1] SMP
+>=20
+> Return early for disabled PWMs once the backlight has been switched off.
+> The duty cycle and clock divider are irrelevant while the output is off
+> and are programmed again when the PWM gets enabled.
+>=20
+> Fixes: a3f37a104bc4 ("pwm: crc: Add Crystalcove (CRC) PWM driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lin Huiyi <xinghui79@qq.com>
+> ---
+>  drivers/pwm/pwm-crc.c | 3 +++
+>  1 file changed, 3 insertions(+)
+>=20
+> diff --git a/drivers/pwm/pwm-crc.c b/drivers/pwm/pwm-crc.c
+> index 98ee5cdbd0..05f6517443 100644
+> --- a/drivers/pwm/pwm-crc.c
+> +++ b/drivers/pwm/pwm-crc.c
+> @@ -72,6 +72,9 @@ static int crc_pwm_apply(struct pwm_chip *chip, struct =
+pwm_device *pwm,
+>  		}
+>  	}
+> =20
+> +	if (!state->enabled)
+> +		return 0;
+> +
+>  	if (pwm_get_duty_cycle(pwm) !=3D state->duty_cycle ||
+>  	    pwm_get_period(pwm) !=3D state->period) {
+>  		u64 level =3D state->duty_cycle * PWM_MAX_LEVEL;
+
+The find is valid, but I'd consider it more natural to do the following
+instead:
+
+diff --git a/drivers/pwm/pwm-crc.c b/drivers/pwm/pwm-crc.c
+index 98ee5cdbd0ba..19f6cc9e0b81 100644
+--- a/drivers/pwm/pwm-crc.c
++++ b/drivers/pwm/pwm-crc.c
+@@ -64,12 +64,16 @@ static int crc_pwm_apply(struct pwm_chip *chip, struct =
+pwm_device *pwm,
+ 	if (state->polarity !=3D PWM_POLARITY_NORMAL)
+ 		return -EINVAL;
+=20
+-	if (pwm_is_enabled(pwm) && !state->enabled) {
+-		err =3D regmap_write(crc_pwm->regmap, BACKLIGHT_EN, 0);
+-		if (err) {
+-			dev_err(dev, "Error writing BACKLIGHT_EN %d\n", err);
+-			return err;
++	if (!state->enabled) {
++		if (pwm_is_enabled(pwm)) {
++			err =3D regmap_write(crc_pwm->regmap, BACKLIGHT_EN, 0);
++			if (err) {
++				dev_err(dev, "Error writing BACKLIGHT_EN %d\n", err);
++				return err;
++			}
+ 		}
++
++		return 0;
+ 	}
+=20
+ 	if (pwm_get_duty_cycle(pwm) !=3D state->duty_cycle ||
+
+Given that then state->enabled is always true further down in
+crc_pwm_apply(), some simplifications can be done there (with both, your
+patch and my alternative).
+
+Best regards
+Uwe
+
+--emzlllj2yitzofqs
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNuKQACgkQj4D7WH0S
+/k78YwgAkOF+xPjsPmAr68CQIcKBY65K/klBnCnq16o0V7QvmS4no2emde/MbiWE
+ujqzqbEiLJbWb3D9RHK6gpGLoaqPXZf58SDuqL9qmsmcFVYwYvXbd8psxizZVO7V
+kL22GV5KQOVCB2C3ziotB6RgZNShqi9NZD1BYTPrNH/B/RXFQo/6Veia8d29Kraq
+SI7ZHrz1NTc5xoSWqOqJovptT4ZqS/T9p6VzF07INckFHqe+QWoiSTvZpZoUfh/m
+Czpxlfi5HEaT+Gjy73MNALDONM+Hzcs6y/uyYn+2qA29c183GroIVnfCrqXhehcs
+mMl0fVYa8fpWICckpJwzesietiI06A==
+=3L8j
+-----END PGP SIGNATURE-----
+
+--emzlllj2yitzofqs--
