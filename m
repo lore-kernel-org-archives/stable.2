@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796067059;
-	b=0yeKTJoYlCzZP6qh3IM0Et/xhTz07Oopagal1T6JMsMZqTPh0efDsloXy9NNjhKRhxc2
-	 a+CIq0icmQUXEmL1uvoYKLBfpn5ix6w3WfMSudtmCnDBKqnMd3V5Uaa//eqxSMG/L7Fg3
-	 5OupRVsjYKMx4YbBk7qVKkgAhd+iu7CY4eNNf+JQFKm5JV8OpxdqFCv6wfsHghdu6L9lX
-	 orHv3sCM32Q5XsQQ8meJ2NmJZQuatFIlZ4kNZ+TVFHt8NpE/KoGNnjBjfWNYtQkl16ToT
-	 jw49whGxAJlq/Sd2HhRKZzegp1cC6P53MVyixAR9BXXSxUrlKP1auMa8zOTIG5h7UbA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796067059;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QZDYKgSuqbVcwIFMQzgIn5UzWHOPpD3NAbqxiByrwKE=;
-	b=G3OxvRLjt4eTGcTsP3nQjRWJb+b4Gu15E53u4GyGnC6abQ6GJ/JFeitHNiXsgs3rWH7A
-	 a/xkNfOyloH2zARliWopDPzzVSP+obVWdrkIs/CC7cCLZ2bPMsHGWnhdVInWipXi8wm41
-	 gzARpFQk0W6DHK3rcYVUhknC4etmClw4hOJ2KuUrny9dAUssVSi/2iuZpH7OMm/mxpFeG
-	 D6ImYbVsZiLUFboSnwXyJBKAcBcdKe69YAEdycEXdT99pjyil7cyNmNd2e7qXPiCGg+Rj
-	 HViyZxd18qjHxiHsfmRDjMY4BpQbyG6clyRjh1DGaC+SM7zOFh8UINtn/XCfCkeBZCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z9UzSA5/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678B2606A320;
-	Mon, 30 Nov 2026 19:30:59 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9UzSA5/
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796067059;
-	b=Hx2GjuwAOPqGeXTi0RdM5hVtoMLLdnr7eTILuNHMGHCy0Jdwxk5t1aYAR56VFF9+ASur
-	 v72AG7SUqLB9ivKViQ46jRlM+88Rw82s1ywZ4QGjUrzY5qtLcv5GS6IuieDTCL2+LqVNx
-	 FlHF6uNGjNYa17Xr+kPOlC0id6NYtivHOVLMLEnVfDfmiEur25NuDNnz/d2wJKIliNgUY
-	 8QCiaeIBzV3rfVTQvm+XyTieQEoaoZbvZ5czwtLQljQrcjljAUAk3LjINTwOk0EOIoKmq
-	 lzoaDfJqUQ4JnTWbup0tWplTzdflBfx5WlbkmaiWN+O3t6dOsaCHX81VEg4os8lS+Cw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796067059;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QZDYKgSuqbVcwIFMQzgIn5UzWHOPpD3NAbqxiByrwKE=;
-	b=DWTn5boz1eqyCciXbE3Xy42h1iXcmLUbdKozNUVNaTlqtJPlvBq3XDug7d9W7L0maxRn
-	 XvK0pw3l5Jco10gdQ5FHNRcpWEhm/XkSZqeBRDjq1JnVM//zsD40sGsCIjktGOChSG92+
-	 HGBQ3o6MqCDcI/PRCzWS9nc3Ba2QygcGXVqVdXJct7yZDsuND8mTttt59vy1XzZB1C3Ct
-	 YEE5NWsxsLaidbldYMYy4ASYmTZjfy9/MWXZgURLhCxWYJshT6JeDg1uLkT08ULPnq5mN
-	 r1lxruYcXHfxH2GWPAhx4Toj1AKB348ZEd5mhKVphBNIkqoI+fFAZJk/fAE0/LvN7IA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796067165;
+	b=aBJqKWNJPVSfv5ZwGfSGphwT8nbBP4/cMzsHQokNvEqgbozT6q2VWhcmKyZx57dx77Dt
+	 iTCCZEoBv6+Wo2sy2x31zu44hgzimSdlhzdacU3+zKWnGS8j/HGu87VPdaZ0YIQJyCj6O
+	 owblowlWYQt8JLZwUiSXUnW/JONzsxBNd2sh8ypmRIiWKUV1fTfs9iUI2IKLZnq+g/sI2
+	 RewZVJs39739qVPEeYFnGwFEgIt3Rlqhpp9uw02//jG3vWYD3QiAqo+CcH2hTvaPwji81
+	 MCBrvkqh/v4wkVUk9m0DDV7FS/kAPj5OiioYp4FOZwbOmd7gBbo9gBJn3PryJcD2I4w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067165;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1fd/3udI3ZaSV+jAPZ2bWGr07l2UzlTHbH4KU0AfYrE=;
+	b=yfQkrCnN3JMl7CjTghXAyWFQob5ILQuvSZzGcot/U9swRkLSJSNteiyqSCilTMN+v43H
+	 noiiqtLNTs4qcQsGFImhv6UVztEQ+QjSXMxS+VEaT4YJMqej72CIio8YY1ZOLt62KiL4A
+	 CebqFXVOXzD2LKGQr+9ZQoNwWlc5PBTews23GlQf7axrkR2YjHIE7fH8XiDAmJR7T0xDR
+	 QvmHEOlFJumdNT4qXKNc3wTVdhzS9VXNBgjqVXi97CYWpZEHqgt2tvEWcl6Y9jU/R5X/0
+	 bY+Q478rFknlAUu2lDz2e+OOiL1ysc2UIGma/ztQo595KwNfdA1CrZzP7Bh+5veILbg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=janestreet.com;
+	spf=pass smtp.mailfrom=janestreet.com;
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=EdDimryh;
+	arc=none smtp.remote-ip=64.215.233.18
+Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9F4AE1F00896;
-	Mon, 30 Nov 2026 19:30:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796067059;
-	bh=QZDYKgSuqbVcwIFMQzgIn5UzWHOPpD3NAbqxiByrwKE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Z9UzSA5/JFQOIi+fYvFfDsRyMNGzpdsBTiXhUD3441RCUtv9Ig0diFGQuxJyQRrzU
-	 NYkKeXYHDYVOKSDgYS0ND0lxn9DBHCrlE2C8DspWcjl1EVcLdlm5chtDbqjYqi63kc
-	 KxiBmEEwk+8qOIBczhioaSC36mGPo045upml+aM+kPQ4JOOpYMaPivfG7uprv8CQUS
-	 G64OHixU3sbik9ovn61t/Iniqq43KHkf27laLOCOhowyKOE5uoR/qg3CWOR4F6Q84Y
-	 e4Vd5Je6ZbB1tTzPZTY4jxGtyj2XEdguo7h9dt6z3d4c55RXhSmc/Z2Xed6l0pEAS8
-	 DrKM6ehWzPJ4Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EFDE64E992;
-	Mon, 30 Nov 2026 19:30:57 +0000 (UTC)
-From: =?utf-8?q?Alexandru_Andrie=C8=99_via_B4_Relay?= <devnull+alex.andries.aa.gmail.com@kernel.org>
-Date: Mon, 30 Nov 2026 20:30:28 +0100
-Subject: [PATCH v2] drm/msm/dpu: use single DSC encoder when slice_count is
- 1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B02606A325
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 19:32:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7B02606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=EdDimryh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
+  s=waixah; t=1796067158;
+  bh=1fd/3udI3ZaSV+jAPZ2bWGr07l2UzlTHbH4KU0AfYrE=;
+  h=From:To:Cc:Subject:Date;
+  b=EdDimryhiqCxsBkqEyljpr020ZLktLxNBym1FlDOFISimSjR5G+hcUB7ThtxVgpek
+  sllZh0nYS2Pj3YbXuQRRLHtZAe4sTE0tFl/OzL41mkt37UB0YR7xCTQAGkmS1zbTFN
+  VLLZ3pOjKNyoxIQjxa3vVtrDCbFGCiJJD3otYkDteByl4hXC7He12xJoUNePx/3F0Q
+  F0LwQfeBKfhT3Nkq0TVB/M3nQLQ6rFftlOc2CQtSH2VxkjLiOKwZT9M55PPAXVbnLd
+  zCTLY5ijJQD9L7OFFmHu7d0IMMV+3dRvAKLJZH8pGB/gmx68qB2NHDp2wskw1uo7Rr
+  qcr9bPEmnaXLg==
+From: Eric Hagberg <ehagberg@janestreet.com>
+To: linux-raid@vger.kernel.org,
+ 	Song Liu <song@kernel.org>,
+ 	Yu Kuai <yukuai@fygo.io>
+Cc: Li Nan <magiclinan@didiglobal.com>,
+ 	Xiao Ni <xiao@kernel.org>,
+ 	stable@vger.kernel.org,
+ 	regressions@lists.linux.dev
+Subject: [REGRESSION] md/raid10: far-layout member left with stale data after bitmap re-add (6.11+, 6.12.y, 6.18.y)
+Date: Mon, 30 Nov 2026 14:31:23 -0500
+Message-ID: <20261130193139.1401044-1-ehagberg@janestreet.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,105 +63,104 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-upstream-drm-msm-dpu-dsc-single-slice-v1-v2-1-0df82a030ab8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/52OUQqDMBBEr1Ly3S2NxKb2q/cofsTNVrcYlaxKi
- 3j3RnuDwsDwYJiZRQlFJlG3w6IizSzcdwmy40Fh47qagH1ilZ2zi9a6gGmQMZIL4GOAIMmHCbw
- gCHd1SyAtI8GsIc8torNYXA2qVDdEevJ7n3qUP5apehGOW/+WaFjGPn72L7Pecn/MJmkw1hjn8
- 6qwxt7r4Lg9YR9Uua7rF6s106DyAAAA
-X-Change-ID: 20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-557cca7c984c
-To: Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
- Marijn Suijten <marijn.suijten@somainline.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- =?utf-8?q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796067057; l=2873;
- i=alex.andries.aa@gmail.com; s=20261118; h=from:subject:message-id;
- bh=JiHS4zMCsNN4LZxTBPAtvgLgcOe+TM8aQi5SK6QrawM=;
- b=MkFGlrgaNQLM0rWjP6Hw+KldoPMubujQdVXk5dNFrzi8N7quVIShdQvUaFXv6gIzc0/kKqBgt
- tvLyd8AmOHUBKSoSB/9VKia29zzQ2JtAUX32yHwKLs4YWXAdVu4UrJ3
-X-Developer-Key: i=alex.andries.aa@gmail.com; a=ed25519;
- pk=kNAqgavfB7uUd1mA8o8TszhGxzyqBwY71PGO/oK4v84=
-X-Endpoint-Received: by B4 Relay for alex.andries.aa@gmail.com/20261118
- with auth_id=1564
-X-Original-From: =?utf-8?q?Alexandru_Andrie=C8=99?= <alex.andries.aa@gmail.com>
-Reply-To: alex.andries.aa@gmail.com
 Content-Transfer-Encoding: 8bit
 
-From: Alexandru Andrieș <alex.andries.aa@gmail.com>
+Hi,
 
-dpu_encoder_update_topology() currently selects 2 DSC encoders whenever
-catalog->dsc_count >= 2, even when the panel only uses a single DSC
-slice (dsc->slice_count == 1).
+On 6.12.y and 6.18.y, re-adding a member to a RAID10 array with the far
+layout and an internal bitmap can complete "successfully" ([UU]) while
+the re-added member still holds stale data for regions written while it
+was absent. 6.1.y is not affected. This was seen on 2-disk
+far=2 arrays (NVMe, internal bitmap, 64 MiB bitmap chunk) after a member
+dropped out and came back; filesystems on the arrays were corrupted and
+"check" reported non-zero mismatch_cnt.
 
-A single slice cannot be split across two DSC encoders: merge mode
-halves the per-encoder input width below slice_width and, on DPU 7.0+,
-computes num_active_slice_per_enc = dsc->slice_count / 2 = 0 in
-dpu_hw_dsc_config_1_2(), dividing by zero in
-_dsc_calc_output_buf_max_addr().
+#regzbot introduced: bc49694a9e8f
 
-Require dsc->slice_count >= 2 before selecting 2 DSC encoders on a
-single interface so single-slice panels use 1 DSC encoder.
+Reproducer (loop devices, 2 x 16 GiB zero-filled sparse files):
 
-Fixes: 7e9cc175b159 ("drm/msm/disp/dpu1: Add support for DSC in topology")
-Cc: stable@vger.kernel.org # 6.15+
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Signed-off-by: Alexandru Andrieș <alex.andries.aa@gmail.com>
----
-Testing:
-- Tested on a Xiaomi MIX 4 (SM8350, DPU 7.0) with a 1080x2400@120Hz
-  single-DSI single-slice DSC panel; dual-DSI topologies were not
-  hardware-tested.
+  mdadm --create /dev/md/r10 --run --assume-clean --metadata=1.2 \
+        --level=10 --raid-devices=2 --layout=f2 --chunk=512 \
+        --bitmap=internal --bitmap-chunk=65536 /dev/loopA /dev/loopB
+  mdadm /dev/md/r10 --fail /dev/loopB --remove /dev/loopB
+  # write a 64 MiB random payload with O_DIRECT to every third
+  # 64 MiB bitmap chunk (85 regions)
+  mdadm /dev/md/r10 --re-add /dev/loopB      # bitmap-based recovery
+  mdadm --wait /dev/md/r10                   # until [UU]
+  echo check > /sys/block/mdX/md/sync_action; mdadm --wait /dev/md/r10
+  cat /sys/block/mdX/md/mismatch_cnt
+  mdadm /dev/md/r10 --fail /dev/loopA --remove /dev/loopA
+  # read the 85 regions back (now served only by loopB) and compare
 
-AI disclosure:
-- Debugged and drafted with assistance from Gemini 4 Carbon
-  (Antigravity), and reviewed and tested on hardware by the submitter.
----
-Changes in v2:
-- Point Fixes: tag to 7e9cc175b159 ("drm/msm/disp/dpu1: Add support for
-  DSC in topology") instead of b6090ffb30f3, and constrain Cc: stable to
-  6.15+ (where b6090ffb30f3 added 1:1:1 support) (Marijn Suijten).
-- Pick up Dmitry Baryshkov's Reviewed-by tag.
-- Link to v1: https://patch.msgid.link/20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-v1-1-4744ad5b9747@gmail.com
----
- drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Results ("OK" = mismatch_cnt 0 and every region read back correctly from
+the re-added member):
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-index 0a6be69a3e83..ffccee6b41f1 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder.c
-@@ -680,13 +680,14 @@ void dpu_encoder_update_topology(struct drm_encoder *drm_enc,
- 		/*
- 		 * Use 2 DSC encoders, 2 layer mixers and 1 or 2 interfaces
- 		 * when Display Stream Compression (DSC) is enabled,
--		 * and when enough DSC blocks are available.
-+		 * and when enough DSC blocks and slices are available.
- 		 * This is power-optimal and can drive up to (including) 4k
- 		 * screens.
- 		 */
- 		WARN(topology->num_intf > 2,
- 		     "DSC topology cannot support more than 2 interfaces\n");
--		if (topology->num_intf >= 2 || dpu_kms->catalog->dsc_count >= 2)
-+		if (topology->num_intf >= 2 ||
-+		    (dpu_kms->catalog->dsc_count >= 2 && dsc->slice_count >= 2))
- 			topology->num_dsc = 2;
- 		else
- 			topology->num_dsc = 1;
+  kernel        far=2        near=2
+  6.1           OK           OK
+  6.12          CORRUPTION   OK
+  6.18          CORRUPTION   OK
 
----
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
-change-id: 20261119-upstream-drm-msm-dpu-dsc-single-slice-v1-557cca7c984c
+We have not yet tested 7.x. A full script is available on request.
 
-Best regards,
---  
-Alexandru Andrieș <alex.andries.aa@gmail.com>
+Our analysis, which we would appreciate having checked:
 
+Commit bc49694a9e8f ("md: pass in max_sectors for pers->sync_request()"),
+merged in v6.11, removed the recomputation of max_sector at the
+'skipped:' label in raid10_sync_request(). The giveup path still shrinks
+max_sector to sector_nr + max_sync, advances sector_nr to it and jumps
+back to the label, where "sector_nr >= max_sector" is now true. The
+function then takes the end-of-sync branch and calls the bitmap's
+close_sync(), which clears RESYNC on every bitmap chunk whose sync has
+started, as if it had completed.
 
+During a bitmap-based recovery, every region that is clean in the bitmap
+takes the giveup path. With the far layout, the data covered by one
+bitmap chunk is split between the first and second halves of the
+recovering member. Once a clean region is skipped, chunks whose first
+half has been recovered are treated as done, their second half is
+skipped, and the member is marked In_sync with stale data. Near layouts
+recover each bitmap chunk contiguously, which matches what we see.
+
+In mainline, 7435b73f05fb ("md/raid10: cleanup skip handling in
+raid10_sync_request"), in v7.0, removed the skip loop and carries
+"Fixes: bc49694a9e8f", but has no Cc: stable and is not in 6.12.y or
+6.18.y. It is patch 11 of a 12-patch series and appears to depend on
+earlier patches in it (it stops checking rdev_set_badblocks() return
+values, which relies on "md: mark rdev Faulty when badblocks setting
+fails").
+
+Questions:
+
+1. Does this analysis look right to you?
+2. What is the preferred fix for 6.12.y and 6.18.y: backporting
+   7435b73f05fb together with the patches it depends on, or a smaller
+   targeted fix?
+
+As a starting point for discussion only (not a formal submission), the
+minimal change we tried restores the pre-6.11 recomputation by resetting
+max_sector to the caller's value at the label. With it, the reproducer
+passes for both layouts on 6.12 and 6.18. We have since had
+concerns raised about it internally and would value your view on
+whether it is safe:
+
+--- a/drivers/md/raid10.c
++++ b/drivers/md/raid10.c
+@@ -3191,6 +3191,7 @@ static sector_t raid10_sync_request(stru
+ 	sector_t chunk_mask = conf->geo.chunk_mask;
+ 	int page_idx = 0;
+ 	int error_disk = -1;
++	sector_t orig_max_sector = max_sector;
+ 
+ 	/*
+ 	 * Allow skipping a full rebuild for incremental assembly
+@@ -3212,6 +3213,7 @@ static sector_t raid10_sync_request(stru
+ 			return 0;
+ 
+  skipped:
++	max_sector = orig_max_sector;
+ 	if (sector_nr >= max_sector) {
+ 		conf->cluster_sync_low = 0;
+ 		conf->cluster_sync_high = 0;
+
+Thanks,
+Eric Hagberg
