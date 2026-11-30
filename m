@@ -1,61 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057543;
-	b=uMBldE2egLPirOFxMQS1zxNOXGKzcrw3q7bE88D/Nsqw+Yx+BAbTVpMjDJnr68vobFuB
-	 wvaGjhRzK1ZM/I2LlvX8Zmpt0qHmTt+gr86ch5L2kisl8xu5+fMJVihWFrU+3m1sjkQJE
-	 UhMHerRZ+RRzkpcnezPAa0qC8i05d/GImGc9B55NfUO0mM+5tnHHNf+VFSCssnx61idug
-	 SiMdZvKAETX8CgNI7zCjE6J2RAjYU5fFXkc2d201rpwhcxsDWY0wJeFu02d5xT1kaAgJT
-	 mOTsKBqXs06wMVL1snDSyrxPgkvB4YDIV9ihiYIO+wlrvTV7OguHVnYqZmxb/mb5lbg==
+	t=1796057700;
+	b=OZspkmiNT/56Hc99TeuWofMTOkgaehJWGgk/6Ys1D09y9OP3nZbdCLGuIQvWWeX6Y9wg
+	 IgjX+2Ha34PBLUk6zQ6zDUMOjHp5zs9SKo5ImtbU3JenbtQyn2KIlBU1GGeM5Mx1jiRj+
+	 gCgT1BFiCLUqnNfWtbp7+AscivFH/tD1QT746F0ARZERs3xr5+S/whVQbKVIMzN5Yevm3
+	 lbWBrQFnCvCP/PPm+aelRpvRyEAewl1xSKpjIcjh4JL6HKFVm51MwvsrQC44iiX/VymC4
+	 TblJpDQLUcmnEoDznoDs1asdudB1anOXwBw84rM7Jp987EYssey5rW3K+5acQbPtb1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057543;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=QB8udzuFY2WUPywsnmZ0ymQFqoFSWuKsD7XWwNeITbg=;
-	b=bnZ62UGNuapImonrlNsrPKQjaLEUG3uE0YkDX1VyMW7WO/0PnKzTSahgmMdD0XM+hFvr
-	 SXi0+yeGVPOb3nPaeFDZPhRYd6K9DLSKQlMwYjVvksfAYi+M/NdzJnmk+otE073N2p7Xn
-	 4ZjxlCYgNi6173E5LALrwXeZod7IfaNo2Csg3rVwDhwsCTp5H4D1CVqRRM4iZy+KYKKSM
-	 7zsLc9S1qjUqXMrcVUWkNPe4chszUyXsgdcdHuVn64m0mPYtMVjZ1NeLLAMdtMXrC6B/y
-	 IzsdyWax1tF8jgM+k78UD3Dzh+r3Gu37vu8fI3WJ4YegV3SD5G5OLwvRRQ+LLnvaKlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057700;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uwxjCfXAvqHW2MA4RDiXNFkO6W5fXg68t9vh6IV+ZYs=;
+	b=IRhMCvJgp8DMQDIY2u8D+R7NJ3Q2/Q2dpMDr3TLU4Ssf75QiO6VxbRpg+63MKNNLxRkk
+	 imaykbBtwSn9F/E1eTx0kfGcpbKZZTfkBggyLZZcCKVY1J8E0/flnpmO3SsmA60TwrEQB
+	 GTBmJoHG1m3tU9uGBrOSJ7JskG2SUES8Sc4/BvIKnC8yq660U74+MNx4WsFc65TEhj7+9
+	 0zcQgHYfSyAWRxn91wNmKfdD8boEC00SMaqlpP00Blkue94DF+O48SKph6h8urFllWZjX
+	 g5PkVW+scRkF+OK0LcKH9734Yz+zzlkiJ5p9tZJHie1V0UWMmva4gRNW3EoGUH7aS3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj2iImJK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r3PYRzqS;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C47606A325;
-	Mon, 30 Nov 2026 16:52:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AE8606A327
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 16:55:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66AE8606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj2iImJK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 588491F00896;
-	Mon, 30 Nov 2026 16:52:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796057543;
-	bh=QB8udzuFY2WUPywsnmZ0ymQFqoFSWuKsD7XWwNeITbg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gj2iImJKRx9LikBtv8fpii/FVN9HovytjSICD8YUBv1OxWsGXQaH61OTw49JKE5Y1
-	 m5YMOb0D0499G/fChignVaaezaMqu1ZihZF1bVbpb93DtRsVv63mRAFXqp/L0QU5/u
-	 chPhHnqvuKD6Ir2/sWS5hXNT3aWCxFIDv+GRPpxF/MgXH6aSwFZGSlSIO7sFs9BDe0
-	 UrMQLFlxycnHlI29nfTOH60xnK+RGKeRT8yduDPykHkOCQARJVjpnawCAKyotZ+Tvb
-	 k9DcORdHnk6f1Rl+FC2PVcvNlU75XFiLsVnCN2VJohQr+SBC+A2X5S6fltrcpxXE86
-	 tsGnuMleHCj/A==
-Date: Mon, 30 Nov 2026 16:52:14 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Leonardo Bras <leo.bras@arm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Christoffer Dall <christoffer.dall@linaro.org>, Jintack Lim <jintack.lim@linaro.org>, 
-	Wei-Lin Chang <weilin.chang@arm.com>, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Usama Arif <usama.arif@linux.dev>, stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: Top up the mmu memcache on user fault for NV
-Message-ID: <aw2plpf6T34llnBK@gremlin>
-References: <20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org>
- <awlwTGHVjoO72YFw@LeoBrasDK>
- <awl76RV-OOU7i0xm@gremlin>
- <aw1mDe8J1w3C6EE2@LeoBrasDK>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r3PYRzqS
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so6845078f8f.2
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 08:55:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796057699; x=1796662499; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uwxjCfXAvqHW2MA4RDiXNFkO6W5fXg68t9vh6IV+ZYs=;
+        b=r3PYRzqS2MsX3e6Q4vm/qX3qeRmVKg1e4MP1QjhJE05MHIZ3ZE+MKW6CZ0I2rY2vHi
+         sSgpdyiShbOIP1gKctLFaKMdpBKdcuNTLXM2sdj5x1mTpEqLOgdmW57tEoBNR7aLTvII
+         KiWobS59tEohPi0tG0QzN6p24cRTioyUYYcCytn2RrhR7KFPbryNuBmhsh+2kmrokZCQ
+         mH1Qnjeyl4FfPbfizjaT2JyfkA5jrISiEuLPLqQCSjmYluGhLUZj7OrbiL/oYromtezL
+         5D7qNfCr5pGYkMOT6wVSGF8Re/MqpIRupvJdX18M0b+R3C2FIxMXrboAFc0NZwvDIuOQ
+         5bDQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796057699; x=1796662499;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uwxjCfXAvqHW2MA4RDiXNFkO6W5fXg68t9vh6IV+ZYs=;
+        b=v3dY5QCOL0tJ3P0adB243aVbSPGgzFmcmFKm7FWwx5D+3qztiuP5+UF0E1uDQs2FEn
+         R6LxJ55Y6tbEs3x3ewobLVYA/XDZyhWwtNmPs+nb5FEIv657ovnKsg6H++fBVzZBleOT
+         Bs7ZU0LVIy9kefKILHrVbRXXovnJPV2jRyX9EbjGEhqYAU2PuWYINwmm4ZF7rpMFrdRc
+         KCxTFmr4jzjzF9FVxfib7+xp9/49je9g4yckTxJ6y3ww1kQSG4Zp2ISXohLB3NyxpfMs
+         fPE33sd4JB/5NeaFsCP8GzDWkOplEZ/z89DeCdmwk9U3ozsRzN7RNUsqDDrkqO/y6NZl
+         Ml7g==
+X-Forwarded-Encrypted: i=1; AL+hErERUvoOM3u8L3mLQp455hCtk3HCa3RN5YJ8Hj2gunKrS/EOW6QVQu/bQHTftFG4Mb8U+Uia8dA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9BPTBrZ+p/I8zl38OPFSW0QdCu4OvhwSfZzJFP2f5RbHS1SLVg
+	neXmLAvbQFFyyTPvnwasUUlCu/cvZTBn/SuA7vs9eIXmGUzUDd7zuLcT
+X-Gm-Gg: AZFdTZcMRluH6+wUX/kCq9vsCQDE5lzwO5pWKQnOVOvJbQ9MBdKf1b2VLvCZG0fPeEj
+	sEh9Vc+9u6O8mRNy5qIwrQLj0NSB7XjrekDxRLMb2LV6K0qIaIWhSoS8rbuVeaMGX3De6RyfGaP
+	dH7fQ5K4CrAT4gBoKHVotlE60KShvwb+vjuG0yK70EkaCZ+pWVRvfy0iuzJqOYiz8xsNPdVNWq6
+	kVOckmdQL9NmF1PhTlryKbYohXs3UsXIFeY4tAtgGg8hkP1LA4FnlHtiMgV/KSJQ7WhnhOnUKBd
+	KSch4h+frIVwjGmcvGhPD7wCFnuA8Hyd9n9TvQZEQYHdVbs1nQdPO3/b4TBST9qnn1ndjjV3NJO
+	MM7RmQo65MjT+kvviYZ3axZLqV27or7xPlqY7rjtGudxR/fsX7akSxAOvkVgfNMtIvpCQZ6Aoxz
+	BTUuqrN+SPIAHU0H2wEttYLif6ltlkUiTSQfJE0Zj5BbcAyWm1u0MDZRKdrn5NPRc2DDaoGaK+V
+	M5PLw6DJbNCfQ//QWXauTlXyCBsEph5HEu6f/uvN9a7G6LRVQVJjQkiD5o/Ksrm9YchpDuD8itr
+	pjQaeQyQAO7oJiEL24uEPG9HiWDszr4aHF1s5MLos1I=
+X-Received: by 2002:a05:6000:47d4:b0:493:8c32:94 with SMTP id ffacd0b85a97d-4abb400ae31mr43472459f8f.38.1796057698409;
+        Mon, 30 Nov 2026 08:54:58 -0800 (PST)
+Received: from fedora ([5.131.7.59])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b9add26sm66190095f8f.44.2026.11.30.08.54.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 08:54:57 -0800 (PST)
+From: Petr Vaganov <petrvaganoff@gmail.com>
+To: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	selinux@vger.kernel.org
+Cc: Petr Vaganov <petrvaganoff@gmail.com>,
+	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	James Morris <jmorris@namei.org>,
+	linux-kernel@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	stable@vger.kernel.org
+Subject: [PATCH] selinux: fix uninit-value in selinux_socket_connect_helper()
+Date: Mon, 30 Nov 2026 23:54:22 +0700
+Message-ID: <20261130165425.79011-1-petrvaganoff@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,83 +100,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw1mDe8J1w3C6EE2@LeoBrasDK>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 12:03:25PM +0000, Leonardo Bras wrote:
-> On Fri, Nov 27, 2026 at 01:09:11PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > On Fri, Nov 27, 2026 at 11:58:04AM +0000, Leonardo Bras wrote:
-> > > On Thu, Nov 26, 2026 at 05:28:29PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > > > The S2 user fault path tops up the MMU memcache (used for page table
-> > > > pre-allocation as the point at which page tables are installed may not
-> > > > allocate) except when:
-> > > >
-> > > > * It's a permission fault AND
-> > > > * dirty page logging is disabled AND
-> > > > * pKVM is disabled
-> > > >
-> > > > At which point it is assumed no page table will be allocated.
-> > > >
-> > > > However nested virtualisation adds another edge case - the mapping size of
-> > > > a shadow S2 is clamped to that of the guest's own S2. If the guest
-> > > > hypervisor replaces a block mapping with a table, a permission fault on the
-> > > > shadow block has to be mapped at PAGE_SIZE, which requires a page table to
-> > > > collapse the block into.
-> > >
-> > > Can you please expand on how would that happen?
-> > >
-> > > IIUC when a guest hypervisor replaces a block mapping with a table, it
-> > > calls a tlbi in the range, and L0 will trap and remove the Shadow S2 entry,
-> > > then next access shouldn't be a permission but a translation fault.
-> > >
-> > > What am I missing?
-> >
-> > That's a great point, actually :)
-> >
-> > But nothing really enforces that L1 does that for sure, even a bug could produce
-> > that, and you really want to avoid the host getting in bother in that case.
-> >
-> > (The host kernel has to behave properly no matter what guests do).
->
-> Oh right, there can be malfunctioning guests :)
->
-> >
-> > I was able to (get claude to) repro this easily.
-> >
-> > But actually I think there's another case too, even assuming everything's
-> > well-behaved:
-> >
-> > * vCPU B: Writes to a read-only shadow block -> permission fault, exits
-> >   to the host.
-> >
-> > * vCPU A: Concurrently does its break/TLBI/make on the L1 S2, replacing
-> >   the block with writable pages. The TLBI clears the shadow block.
-> >
-> > * vCPU B: Now handles the fault. It's still a permission fault as far as
-> >   the ESR is concerned so we skip the top-up, but the L1 S2 now says
-> >   page rather than block, so we go to map a page and have to allocate
-> >   page table(s) for it.
-> >
-> > This needs the mapping size to have changed (otherwise we just try to relax
-> > permissions, which doesn't allocate) which can happen when splitting,
-> > replacing pages with a THP page, etc.
-> >
-> > In general I think just topping up regardless is the better route, but for
-> > a backport this is the least big change to fix this.
-> >
->
-> Ok, fair enough.
->
-> FWIW:
-> Reviewed-by: Leonardo Bras <leo.bras@arm.com>
+During fuzz testing, the following issue was discovered:
 
-Thanks! I plan to send a v2 with unconditional topup as per the discussion with
-Usama, would you be OK with me propagating the tag to that?
+BUG: KMSAN: uninit-value in netlbl_conn_setattr+0x3cc/0x5d0
+ net/netlabel/netlabel_kapi.c:1144
+ netlbl_conn_setattr+0x3cc/0x5d0 net/netlabel/netlabel_kapi.c:1144
+ selinux_netlbl_socket_connect_helper security/selinux/netlabel.c:569 [inline]
+ selinux_netlbl_socket_connect_locked security/selinux/netlabel.c:597 [inline]
+ selinux_netlbl_socket_connect+0x23b/0x320 security/selinux/netlabel.c:615
+ selinux_socket_connect+0xe8/0x140 security/selinux/hooks.c:5052
+ security_socket_connect+0x83/0x130 security/security.c:4708
+ __sys_connect_file net/socket.c:2049 [inline]
+ __sys_connect+0x19f/0x270 net/socket.c:2066
+ __x64_sys_connect+0x3e/0x50 net/socket.c:2072
 
->
-> Thanks!
-> Leo
+Local variable address created at:
+ __sys_connect+0x94/0x270 net/socket.c:2061
 
---
-Cheers, Lorenzo
+selinux_socket_connect_helper() does not validate addrlen against
+sizeof(struct sockaddr_in) for UDP and RAW sockets, unlike TCP/SCTP.
+A short connect(2) with addrlen=2 causes netlbl_conn_setattr() to read
+uninitialized sin_addr from the kernel stack.
+
+Add an addrlen validation switch before the TCP/SCTP block to ensure
+sin_addr and sin6_addr are reachable before netlbl accesses them.
+
+Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
+
+Fixes: 014ab19a69c3 ("selinux: Set socket NetLabel based on connection endpoint")
+Cc: stable@vger.kernel.org
+Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
+---
+ security/selinux/hooks.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 6c4c64d6e904..f8854bfa62ce 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -5290,6 +5290,17 @@ static int selinux_socket_connect_helper(struct sock *sk,
+ 	if (address->sa_family == AF_UNSPEC)
+ 		return 0;
+ 
++	switch (address->sa_family) {
++	case AF_INET:
++		if (addrlen < sizeof(struct sockaddr_in))
++			return -EINVAL;
++		break;
++	case AF_INET6:
++		if (addrlen < SIN6_LEN_RFC2133)
++			return -EINVAL;
++		break;
++	}
++
+ 	/*
+ 	 * If a TCP or SCTP socket, check name_connect permission
+ 	 * for the port.
+-- 
+2.56.1
