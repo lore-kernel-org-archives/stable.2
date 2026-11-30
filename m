@@ -1,102 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796040660;
-	b=SzuIWlLVyMfeuAECHygx8NfV5HGRXdpSya1hSaO4CmhMtebyOKeKQz05LVPy934m4008
-	 1jJ45Zh03PPJqUdZ+gmRJF+EmX2FqCiRWHix1OqOBUAVnOIDmV+M+2GQCcEAZZAU20VFS
-	 ZzD4fBoOnayOwRFxBGKK1Rpqu6ZQ/xWFjSO5Ihpxf3XuslvYER5d3swvyrPz9ZIRm35uY
-	 3hilfPw1AJ5c2yASTNntoWPKMZTpi/yoMRJIXTaWlpYWUikxHPxXACYYLptSNKNnfYey0
-	 3rkOLx2Q1DnW4tw0mn3qCpj4BueEzK6Noa+W6IhBKScTXVB7npi0A5VOEU2DE4WpEYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796040660;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=UTh73njFETuT6UVFJtaFVQlYRIVzciGRI7UVfxwuATw=;
-	b=YX6NcPhXwDHDYSfPvQMIigMOsH0zhOmjYzXqkDLB1ikXV5iLr4dN2rOukUNA9te5zeHE
-	 wp/ybsu8MDlGi1kG9wQLJZNuH8ZImNQLvqCRmhunlGVCWTn7olAMWLX+piSMzqIjlX0nf
-	 I140fQQWA49Zy3De7Jmp63p7cG+AJ9FFaUSjcwrsaMdlRRO38kn+th2UxQuFEgtqynhUT
-	 PD4da0cmsGr0fnW7a8vBx/uZgkiXwZygRcUZaqunl9lWwaaykXdasbvAanXG1wxhIJVIS
-	 Uvb0HF74u2P9svhM8MNJwhN8WanRHzTu2K8gTvXIUdTDcNncTjXe/zDSY+B95a4WZaA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="IMg2tQO/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.43
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013043.outbound.protection.outlook.com [40.93.196.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796040984;
+	b=w9uwAMvNU+RR5Vpik80N2eISFT7oIDjjn2B44p/5PkrVKULybqzEcOHCI+6YTAou/0Xq
+	 D6/QNkdi+3GevQ3yzaLHWWqU4O1S6yUlCUtY5t2nedryiz1xXEpytR6UKL5uCsnLxVoVh
+	 iLaFSWAqElsbh+fYGMCUNjGPKGKn+wKqWiNh2mIA/euUBGSnyNvV9P0I3xaWSE/O3pGlL
+	 Z3mdVrN80EjN5Kpk66kFHu7F2aObAMYi5VOVRPvu89ldfHoktmlaitgsPfY+987HfctX2
+	 mfcRlfyDHr9CTK+f7lzGhA78k27CSBgijbUO7K1kzxt75M+akhUiTZHfN9rgS/jkB2A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796040984;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FzgmLTIDCdQgR5qNtgslCf7prHtVTfi+PO51hiX84Ag=;
+	b=bLVjBepFE1AkOZMber6EsDphr121BcM1Jn57oW30LnJApXpG6t6LW96Zp3+1t07Csxur
+	 yjXrsQSuwR72LWxQgTfL6Ox8vHHZzyy2tnoODXZ+WsTYMuB78jzszlEFPxSr65n+dxxag
+	 rO+H9iAweI2G40WOMDL9PJJ5xokwzjbPROXuXAH3IdG44l+3ckZ02iY6aMpe9Yh4LEB8L
+	 asyAj9Fo+oqM4We+0W9F1SuEkzGSxTjjA/tOEpdXTOXpfLWW3GF40XGekm54DF2KGcVgx
+	 hx92vAIZQKBIVGMSk3V7U6/3O45wcnZ1bw3B4BWII3CwIdvystHAWyvWtSxicIlhwuw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iOTrRRXx;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A915606A31C
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 12:10:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A915606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B36606A320
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 12:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96B36606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=IMg2tQO/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LZnBrBcsi39kIRVwAqQt7nuO0lPZIQ1OZMPc5hJLrPp6j0G2p9BGXbknClFQCZPwBgEmcUA1T1zNf7rRLYvzA+uG2N3mnPA6oES31vE97Q7v2ZE5AFlxjfvz77g5S92oUbTkg1kLpmZaCxevwRgiVTZey3gImqmoZpWKfYFTxTDcRxHq6j/gss7uhqRUjSTuO4cqzRByi9lSBN3O+jsgROByibLM0Qn0oo1mxOxz3h86k9aGJQwFs0yv2aqQpmMrPVQGfPD81MrL5xV2B9bfbfSaCEochhRoxDMFKsJa2uE45cNRkC76KmPyp7Ka1WJKdQaH3laSTmQYqND8MBvk3Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UTh73njFETuT6UVFJtaFVQlYRIVzciGRI7UVfxwuATw=;
- b=NYPNbI6o47gKOeSwtBY8UtmlnYqUZ1RaEcnjgowgfvq6dCxsBdRPQ1IK+ekYY1OJHYBPrhTgpLgOY9fNxJV7BlC2iuw6Lj5ZcrngLtF8vsi+j6PGhcxpTaqZwIDDVPrnG8Fj8V6PFUikj/xDzmxj/Vi5+IbUx/ijDRDMPiU3C2h4H+Ib0jdYIRM/mFg9/QJjFX7HeY3G8kVdi1w6SBaaBqA5PBjlvsB5C7zUfmaflcY8Cef8C9BTSYHxmnM61gKL0WV69kSI4HhFDCiAN4QXTEv+5aX+ioyKz9C27uhtDkYB36h2rK6qg+qRSgz7C57U+PyE/JdrqBz/lBiQXWO0Mw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=lists.freedesktop.org smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UTh73njFETuT6UVFJtaFVQlYRIVzciGRI7UVfxwuATw=;
- b=IMg2tQO/Ehv5zEEQ/jtT33b8CGLW2jkSQl+CBcFE1ZLqrYuReiZOkuWzEAp9HlnHohdp0wjbVl7Ntq9f6y2FeFTMwara20Vw8oUrxOLX/QjJPIJW+IShZ/f03l1m4wdr2KzWDw6cwwR4uUt8zcUFad2w9N95nCUfI/pewP62xqI=
-Received: from BN9PR03CA0480.namprd03.prod.outlook.com (2603:10b6:408:139::35)
- by IA3PR12MB447718.namprd12.prod.outlook.com (2603:10b6:208:711::13) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 12:10:55 +0000
-Received: from LV8PEPF0000005A.namprd02.prod.outlook.com
- (2603:10b6:408:139:cafe::ae) by BN9PR03CA0480.outlook.office365.com
- (2603:10b6:408:139::35) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Mon,
- 30 Nov 2026 12:10:55 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- LV8PEPF0000005A.mail.protection.outlook.com (10.167.245.135) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Mon, 30 Nov 2026 12:10:55 +0000
-Received: from arun-X570-AORUS-ELITE-WIFI.amd.com (10.180.168.240) by
- satlexmb07.amd.com (10.181.42.216) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Mon, 30 Nov 2026 06:10:53 -0600
-From: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
-To: <christian.koenig@amd.com>, <amd-gfx@lists.freedesktop.org>
-CC: <alexander.deucher@amd.com>, Arunpravin Paneer Selvam
-	<Arunpravin.PaneerSelvam@amd.com>, <stable@vger.kernel.org>
-Subject: [PATCH v2 3/3] drm/amdgpu: Don't free VRAM as cleared if its wipe predates a GPU reset
-Date: Mon, 30 Nov 2026 17:40:48 +0530
-Message-ID: <20261130121049.26541-3-Arunpravin.PaneerSelvam@amd.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130121049.26541-1-Arunpravin.PaneerSelvam@amd.com>
-References: <20261130121049.26541-1-Arunpravin.PaneerSelvam@amd.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iOTrRRXx
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so132291805e9.1
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 04:16:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796040983; x=1796645783; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FzgmLTIDCdQgR5qNtgslCf7prHtVTfi+PO51hiX84Ag=;
+        b=iOTrRRXxtdHRIVE8F3AXwEuTQxeFLNjI0CwzTN+Ri7j7Y1XxQ47y8yM+0D006iV1Bh
+         kYXdUwaPbIuFkuO+cQ8hZdix1b8iHmgu03WGt8DO9FKURKhuKnYbLCNzjtv61qpbGEf9
+         5aTI32rBj8ZHmlIzsFYKiWdWZi1TcqBRfvjHHUSb13ZeuOgJ0G47M9sff9MQnWIaVIsx
+         5v8QWGfaZmSYBVtSLGKcJb3PYuGDvl4Dayqtf51v5D8E9ydFxbzy8O7ICFb7weU77Gza
+         YvPpPx/4lqeLijt6s0GImig97e3tuLX+FgtSslZO+9SfJf5H2RdLUHc+KPS0x3KN9O0r
+         OilQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796040983; x=1796645783;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FzgmLTIDCdQgR5qNtgslCf7prHtVTfi+PO51hiX84Ag=;
+        b=OX3DIFHA92wMpv/dlXRDGvvRbqgnALX9LvnOxuKTqByxuLsRYRZqI23/0YU90LzS8i
+         Az6Q0Zew8EmQP/WMtLFnTlhP8mxPYb29E9AUn/KYdWOqj7odHhSRnyvUvEP2NGlJOglP
+         krZhG2pDtCt10xpxcR4wXhFsq65YhM6d+yxOqH48gx+407NTB22wGIVBeLdVimg8Ps1N
+         4ohePB67spr7VjGoqpnVt+Nhc/lrJoyo8rsjagj4AUJ80WUUQNC9dJm1mfGttQdkOwEu
+         YOD+o78h6rvTJKHLYXVFzIQXhjWM8hvTf7d3BAVpvzc65JWlZQZ6UeWlUhNi6qMO1eVA
+         xB5g==
+X-Forwarded-Encrypted: i=1; AL+hErEsZK4UHCCNzU8JrKfXKwXTw4dJkvJMDxmEut9UhuFY80CbBZKDTMMNAztdET5d1OwpIrNaGKg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/IhGfEKdKK35pOqo4LgqR28jz95lF/iFnrpRZksoJZBSQ1GhTD
+	K/nf3Z5rmXYPFmLTdlez+tMD5HGQuEFJ8ntHM2QA/jOqDDsEgTwBjmof
+X-Gm-Gg: AZFdTZe3xTy7lEUl9sMat+tHNLZwV9E/TJ1VdX/3FpO4FTq8qXbIqvNspcnv6CrpF2E
+	7Oz5oZGeAizrNiYX4Xtyq3Ltca0VJRhJOLoKsbMs323BAlZelsLS+21ud1WuC59W2EHEJfHzmo/
+	LU0HClpCLNaJW86i2cuUpZk1fFkPuzVDDUopIcPDv+PYL6CpNz8v+Dju/gHTfysPlobikWlQTZx
+	UwSOpk+f6O9G2HyIKa9k+kBmt3ILYk6V23uEbrcvyNQVLC1YHN+juBBNF+9xRJZNO9tglfh+Jpj
+	hbFjs3Xw/8PvLhGiPXC7nArpuc9YB6NXAnCXquNTR3t/DhhJUs2gLQHclaIrvX1pGZDGtDg3vWO
+	jHkDOQAw/sdrnz0EkcnuSSDNteUe6EHufbC4v/7yjZ2WciAQ9lP0LkZSEyjZ6b5UsUiZZLVAqMz
+	RJV1NMblEVmYA7U9dIZ7D2bbiEr7mHY+7cgQA4jgPRBgnnu1U7ltsYbZYWCfeGDPvFL5Ft+Ysa3
+	ojhqN0E49Cj5bmZmlkghLf5wrqI5jgst8yY1sJTWCekbp1U5Aa338afQojaphqlmjq7MFicMIL+
+	anohfq+BDORhl8MukqVZPNbITKvv39t2f5YW1EyMMdroFm/f3ugn+rWFucyKU7e4z9SN5MKraU4
+	Xu7OZaEP7gseAZvn1eG2cHchPH0mA++AV7Iull8boH8sOlat+tRShTOf3EWHjeIFZgshKJjoWGV
+	gLrxpoO+S2a0YzUzDnUNg7dEVxwr7iK+kV2cAY6ZgOd1z2a0QPwYm4
+X-Received: by 2002:a05:600c:c086:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bbab2c6d69mr216317565e9.8.1796040982693;
+        Mon, 30 Nov 2026 04:16:22 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-1080-8fd8-c252-0ba8.ipv6.o2.cz. [2a00:1028:8388:a84e:1080:8fd8:c252:ba8])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbab390cf5sm493588985e9.7.2026.11.30.04.16.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 04:16:22 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH ath-next] wifi: ath6kl: set the permanent MAC address of the wiphy
+Date: Mon, 30 Nov 2026 13:16:20 +0100
+Message-ID: <20261130121620.27137-1-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,147 +97,41 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PEPF0000005A:EE_|IA3PR12MB447718:EE_
-X-MS-Office365-Filtering-Correlation-Id: 507abbfb-e44b-4bb0-f2e4-08df4edafc75
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|11063799006|261009223027099003|18002099003|22082099003|260925021311599003|260925021911599003|260925022911599003|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261022105027099003|261021121427099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info:
-	s3nJBJ092OlEvgqbl0c3jgzVVhEDqBsZ//6okoOd59shXenbMf1IIjvDuwIkO4ZjDT19H2RyeoecF6rTJPldrXpoaf0QKwF5vIdudeCDxrKaRSztnzIHkXp8GVK0Fq0WWmpkLL3oZvzQ5jf1uOGo8TwVnLvUfms/x7Ucuny0zV0bRg+qpSgV8+gChJJ+O9GdH61TKWYdLas3cn36N88sRd6IGu28jO2VSl8a0XStQ7s5as9fq8opmHmoJyxieyc7ws409Ad1/acwpcGggioHXH/fjflMBzUhCSt0RQ22GXtcK9ikYw2DKgghD4JTS9rWJWxzMyZY7L5p/PXPY1w61/M7EfKclMBPezIDcdx+H5DmFw0+rJWUOqfDdklcBDL+OCDWwd/wQm5z8buqZomNDgXHTGB0Bn3Z/Da7EpHOYxLyVl6mmQKE3bKdYYrpTEbdo+7lQ81Izn4a0QK0iqLUGfLheP2ugoWfKJ0RvkaTuc+lNmOgWKVjNsxPptX+OnrWm3P29FsvLiPit/5R1FtMrQkKuByuVutHfiOZbj0/eTM1X38SUoVR3xIl11LJTM7GwQeGXNfhbgE6MkrRapsPwHrnp8xc6ziUicDbdYL33zwTR5fmCvJgxQlmDW20hmBE1EKX+EqtMzGlSs3K0a2fwq+5yn+KDpf8uGEBryqTX8P4jJxuKcIZJjYr74Qy8MBToFKhINvrIF3KYCVhdzdsXg==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(18002099003)(22082099003)(260925021311599003)(260925021911599003)(260925022911599003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261022105027099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	/pRsTF4IvpHDeKQ8I59dL5PVpdLfSHNSw4K3xqKR2OoJgAxWq168zgAL2vV6d8+O+8F1n5MNspujB5AxDNMeDHemy2lu5b7ueRCmNiuERkVcEAzsu+RmcvqyLPEJc02MF3XKLMWAokScQ5eJXHWq99At6/OEFg7UGqK/Jkfqcz+Drwu5wNjIhveeHcqBl1wVborTQgi1xjwOx80IoasVnWdiUOMpjQbZXvTAkaFWFbg+vhjdaUDRJO73luMX7RApDgnblN2oA/GNMaJxdDS8hPmNTupcBANTBNd1lz10C7SxfGFITobEVPPvIwbBVRGE+OCx13Ug8wgOZx+Pi/2AGFIm7hxRyCLzkjx1THkMVE9roCM5apSg8muFekFT+oQYXtsMMYIZPOYyb6Yp6VEbFiL9YV8oUJzNikqcN7MHPoh5IYuU2jTxMRvxzW/VNbeI
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 12:10:55.4612
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 507abbfb-e44b-4bb0-f2e4-08df4edafc75
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	LV8PEPF0000005A.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB447718
 
-Blocks whose wipe was queued before a GPU reset are freed as cleared, but
-the wipe may have been cancelled by the reset. Record the GPU reset
-counter when queueing the wipe and drop the cleared state on free if it
-changed.
+ath6kl never sets wiphy->perm_addr. /sys/class/ieee80211/phyN/macaddress
+then reads 00:00:00:00:00:00, while the netdev has the address the
+firmware reported. User space that takes interface addresses from the
+phy gets the zero address. OpenWrt does this for its access points,
+and ath6kl cannot change the address of its netdev afterwards.
 
-v2:
-- Split into multiple patches (Christian)
-- Use gpu_reset_counter, set before job cancel and on any reset (Christian)
+Copy the address from the ready event into wiphy->perm_addr before the
+wiphy is registered. ath6kl_init_hw_start() waits for that event, so
+the address is known by then.
 
-Fixes: a68c7eaa7a8f ("drm/amdgpu: Enable clear page functionality")
+Fixes: bdcd81707973 ("Add ath6kl cleaned up driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Arunpravin Paneer Selvam <Arunpravin.PaneerSelvam@amd.com>
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_object.c   | 5 +++--
- drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c      | 4 +++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c | 3 +++
- drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h | 5 ++++-
- 4 files changed, 13 insertions(+), 4 deletions(-)
+On a Xiaomi AIoT AC2350 (AR6006 hw1.1 on USB, with the pending AR6006
+series), /sys/class/ieee80211/phyN/macaddress read 00:00:00:00:00:00
+before this patch and the address of the netdev after it.
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
-index d4651f2d437c..01d18e46aa1b 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_object.c
-@@ -1366,7 +1366,7 @@ void amdgpu_bo_release_notify(struct ttm_buffer_object *bo)
- 	struct amdgpu_device *adev = amdgpu_ttm_adev(bo->bdev);
- 	struct dma_fence *fence = NULL;
- 	struct amdgpu_bo *abo;
--	int r;
-+	int reset_counter, r;
+ drivers/net/wireless/ath/ath6kl/cfg80211.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/ath6kl/cfg80211.c b/drivers/net/wireless/ath/ath6kl/cfg80211.c
+index c91560d55..6dea62238 100644
+--- a/drivers/net/wireless/ath/ath6kl/cfg80211.c
++++ b/drivers/net/wireless/ath/ath6kl/cfg80211.c
+@@ -3999,6 +3999,8 @@ int ath6kl_cfg80211_init(struct ath6kl *ar)
+ 		NL80211_PROBE_RESP_OFFLOAD_SUPPORT_WPS2 |
+ 		NL80211_PROBE_RESP_OFFLOAD_SUPPORT_P2P;
  
- 	if (!amdgpu_bo_is_amdgpu_bo(bo))
- 		return;
-@@ -1398,13 +1398,14 @@ void amdgpu_bo_release_notify(struct ttm_buffer_object *bo)
- 	if (r)
- 		goto out;
- 
-+	reset_counter = atomic_read(&adev->gpu_reset_counter);
- 	r = amdgpu_ttm_clear_buffer(amdgpu_ttm_next_clear_entity(adev),
- 				    abo, &bo->base._resv, &fence,
- 				    false, AMDGPU_KERNEL_JOB_ID_CLEAR_ON_RELEASE);
- 	if (WARN_ON(r))
- 		goto out;
- 
--	amdgpu_vram_mgr_set_cleared(bo->resource);
-+	amdgpu_vram_mgr_set_cleared(bo->resource, reset_counter);
- 	dma_resv_add_fence(&bo->base._resv, fence, DMA_RESV_USAGE_KERNEL);
- 	dma_fence_put(fence);
- 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-index 346e7be57fd8..fa21e2db545a 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
-@@ -435,13 +435,15 @@ static int amdgpu_move_blit(struct ttm_buffer_object *bo,
- 	/* clear the space being freed */
- 	if (old_mem->mem_type == TTM_PL_VRAM &&
- 	    (abo->flags & AMDGPU_GEM_CREATE_VRAM_WIPE_ON_RELEASE)) {
-+		int reset_counter = atomic_read(&adev->gpu_reset_counter);
- 		struct dma_fence *wipe_fence = NULL;
++	memcpy(wiphy->perm_addr, ar->mac_addr, ETH_ALEN);
 +
- 		r = amdgpu_ttm_clear_buffer(entity, abo, NULL, &wipe_fence,
- 					    false, AMDGPU_KERNEL_JOB_ID_MOVE_BLIT);
- 		if (r) {
- 			goto error;
- 		} else if (wipe_fence) {
--			amdgpu_vram_mgr_set_cleared(bo->resource);
-+			amdgpu_vram_mgr_set_cleared(bo->resource, reset_counter);
- 			dma_fence_put(fence);
- 			fence = wipe_fence;
- 		}
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
-index d947e048952d..0706224583ce 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.c
-@@ -666,6 +666,9 @@ static void amdgpu_vram_mgr_del(struct ttm_resource_manager *man,
- 		vis_usage += amdgpu_vram_mgr_vis_size(adev, block);
- 
- 	amdgpu_vram_mgr_check_reset(adev, mgr);
-+	if ((vres->flags & GPU_BUDDY_CLEARED) &&
-+	    vres->clear_reset_counter != mgr->gpu_reset_counter)
-+		vres->flags &= ~GPU_BUDDY_CLEARED;
- 
- 	gpu_buddy_free_list(mm, &vres->blocks, vres->flags);
- 	amdgpu_vram_mgr_do_reserve(man);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
-index da1efd0e26a1..abd7bc1811fc 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vram_mgr.h
-@@ -59,6 +59,7 @@ struct amdgpu_vram_mgr_resource {
- 	unsigned long flags;
- 	struct list_head vres_node;
- 	struct amdgpu_vres_task task;
-+	int clear_reset_counter;
- };
- 
- static inline u64 amdgpu_vram_mgr_block_start(struct gpu_buddy_block *block)
-@@ -82,12 +83,14 @@ to_amdgpu_vram_mgr_resource(struct ttm_resource *res)
- 	return container_of(res, struct amdgpu_vram_mgr_resource, base);
- }
- 
--static inline void amdgpu_vram_mgr_set_cleared(struct ttm_resource *res)
-+static inline void amdgpu_vram_mgr_set_cleared(struct ttm_resource *res,
-+					       int reset_counter)
- {
- 	struct amdgpu_vram_mgr_resource *ares = to_amdgpu_vram_mgr_resource(res);
- 
- 	WARN_ON(ares->flags & GPU_BUDDY_CLEARED);
- 	ares->flags |= GPU_BUDDY_CLEARED;
-+	ares->clear_reset_counter = reset_counter;
- }
- 
- int amdgpu_vram_mgr_query_address_block_info(struct amdgpu_vram_mgr *mgr,
+ 	ret = wiphy_register(wiphy);
+ 	if (ret < 0) {
+ 		ath6kl_err("couldn't register wiphy device\n");
 -- 
-2.53.0
+2.54.0 (Apple Git-157)
 
