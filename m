@@ -1,83 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796029534;
-	b=J6ajmbls18vepQa4DRPHftZLD1ujvnULgohXMGZypPJ8DthQwQ0wxFV/WbrAU814QSVP
-	 uOUatjAqtYwdVhOFAqzSiAvSKax5pS2Xol5P5XAZ6FuN82QYHn+yxyaIv2qgBCnQlMk2d
-	 MnrSZ44Y5MmPUiavzzivlde4TiPI/2DBZl0snQkJVsHLLH+UztLlpkQh++S0gUDHazNWc
-	 4bHmrhzneazbzMiqAAz96RXEPa0qIUcBJoH3amP9q0y7KG42VGL2Zj9dSxTjjFIhq9+tC
-	 jT5qsNkiBiYbaRZCvgwSsmVNvKuPgdHuYf48B4SGodS/iHWheul1O5mJLG1pnijMJRw==
+	t=1796029782;
+	b=vRRs8iffPrqEYVoivKCSBzZTwWmhOaxqT8mNaWpJ2IEH93IwUvfsGe2jIX/CUoe2Maf6
+	 l+Tvweov0BH7YR9Ck3pT32Ri6Tqzr+OZZvsL0jgJGA5oYjTt5WCc4h2K10Gd6vwK5ghlN
+	 q5F0r8dQBb8H746GiDvCU9j8vgW6tyBc/qS1QLRs1OqdiF7LxRFPDNo5XIrEE2m24Vmkm
+	 5ha2nTDRBIZnqmHpQP4Viyg3B8gViI3eeCUE5yKdstZlnjs8rfftA/91XTmvWHiDlU6JG
+	 +k7c1/HxTImAVLKLFbO/IbJf/Tvj/DMS9tYj0GshlG4RlsyAwteLWI/IaydOOTI8caw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796029534;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
-	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=2N1sipJimnzVeza8FcogLrRCc7tG0csAbWB1aORNF4s=;
-	b=LcLyCjWcIqFkOVKIU5dhZDWAds6lOUghw568TlG2sqrMCaDh0jJfNJKGfF2COTdVTRFR
-	 790kPQ9kpfEpXV2Ir30xflAZHlPu2L9+FBjeYEeGA1MTOqk9D3cXiEZ8rKzxAXsjKusaR
-	 itOCBS3csOb5Ey8reS0On7YBniadn6lM052NB5jODC+ZA+iZWwh8VqqDWCyjt0/o9MsMO
-	 EcoRdsEi/JrCZIaY/USdas6Zq7uE6tfYBbWMUG+SvSHhbABDWc6HuFil9ZEZYL9uOAB4S
-	 7TMAjOxzrDTxnCYAh6aAnRwZf2+MXodPSWji5EO5Wtzj+OwhfMtwA5rRcuGXpql5Jmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796029782;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=GS8PZ0u09KP6fPUGDhDdiuoUuc83vucohXlJkIlBmYY=;
+	b=taVKFy2+sA6kkRC3zlNaKeJX0JQY2Zs/XYXAD9AEgxINafH8U6BDRxuhv4PBg9VFbgeR
+	 /PHCI6jKRV0PACyxxNmIh3k6L2/MFhVmSSuD++MOKOECIOU5YxieDGQKJp5qOBleXOrGQ
+	 GS2VnocjMH/shHlR65h/c5tW9OGPb6BBp7ltWd9HK9lPx5A9hJxY+yTNGM1FIfuag8q8q
+	 +TUlPzKngg5QatK4pcbrwvCcN74cA1xgKQyKYCLKjpbCRQpv4mT++FeTBW7886JtcuFs4
+	 oG1k6qGfu17V2LDjWPuqwXEEYmEYrbsAQrzywz4dUCK0Gil4KJvE8u6TAXrJgdiKS1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D65MgCRl;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rM9a6VYH;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 767B3606A31C;
-	Mon, 30 Nov 2026 09:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 767B3606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2514C606A32A
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 09:09:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2514C606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D65MgCRl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796029534; x=1827565534;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=2N1sipJimnzVeza8FcogLrRCc7tG0csAbWB1aORNF4s=;
-  b=D65MgCRlJKrVlkWafXaXQdxvaBEnfNzWgc16Q63lzjoq3hNBMYIh2llk
-   ac4nxCgYvhm9ktM0ihxfnvDbACdWKdstG4Icbm/YcLBoJsJGWYyf9QKTF
-   ISjwz1tUxU7RY/91lkpHBZ27Ph4e3Ti0ABTvoXtja29EQ+1KEV9INttyu
-   FA43yvIhTDehy7RaZosdNP3DiuPssISarcD2j1YIX2HUtU5tQLjZsmVDY
-   KRXHueP5no0Alc02pgVjF0NtBvuO3nyfRjoSF3QYwVjw4j7ArlMLKfgOm
-   Di2TMSazsS4AKT6RRYazHFYJqNib5l8Z5vcCWHujv3MsS9+N+yldUgex+
-   Q==;
-X-CSE-ConnectionGUID: TukKxLTJQA2kdtDpVZpvUQ==
-X-CSE-MsgGUID: qddk7G3/RzS37GvhiOkG+Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4839492"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4839492"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:05:33 -0800
-X-CSE-ConnectionGUID: 3RG7P5OlTraiFQ8OSgn16w==
-X-CSE-MsgGUID: 2q33vE3nSjGK5XBXNb8IPw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="13205778"
-Received: from mkosciow-mobl1.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.62])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 01:05:31 -0800
-Received: from kekkonen.localdomain (localhost [IPv6:::1])
-	by kekkonen.fi.intel.com (Postfix) with SMTP id 7952111FBCC;
-	Mon, 30 Nov 2026 11:05:38 +0200 (EET)
-Date: Mon, 30 Nov 2026 11:05:38 +0200
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
-From: Sakari Ailus <sakari.ailus@linux.intel.com>
-To: Elkin Cruz <elkin@google.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Antti Laakso <antti.laakso@linux.intel.com>,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev, irogers@google.com, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] usb: misc: usbio: validate endpoint maxpacket sizes
- in usbio_probe()
-Message-ID: <aw08Yowm9UFW7jNf@kekkonen.localdomain>
-References: <20261125222828.1452483-1-elkin@google.com>
- <20261125222828.1452483-3-elkin@google.com>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=rM9a6VYH
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261130090932euoutp0209ca333fa184bace4c1c5fde890ddc97~sx4-uU7kw1487214872euoutp02X
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 09:09:32 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261130090932euoutp0209ca333fa184bace4c1c5fde890ddc97~sx4-uU7kw1487214872euoutp02X
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796029772;
+	bh=GS8PZ0u09KP6fPUGDhDdiuoUuc83vucohXlJkIlBmYY=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=rM9a6VYHDPTLMNA2nXNg/8iuFDNp8mfuENQmYu7uD7d8bbuSNklC8Sf6x8Fei2+le
+	 8ydBi8M8BRezxyCiAg5wlRx8subu9JGxgouyRvilELW9rWPBG0AwvqtFLL0EqncT+W
+	 Bnf6Rx+3SkBuPwOrE7d+Bpc0bkajzOGrfvMiXFxE=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261130090932eucas1p1b7cd69615f943ff521ad086e8f0909f8~sx4-XLeT82413624136eucas1p1U;
+	Mon, 30 Nov 2026 09:09:32 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261130090930eusmtip2deabc7060a7ebc747e6f2dcd9c02927c~sx49v2ASi0835808358eusmtip2X;
+	Mon, 30 Nov 2026 09:09:30 +0000 (GMT)
+Message-ID: <874f643c-7958-4685-9b27-f185e976bc13@samsung.com>
+Date: Mon, 30 Nov 2026 10:09:29 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,68 +64,150 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125222828.1452483-3-elkin@google.com>
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
+ reserved IOVA size
+To: Bryan O'Donoghue <bod@kernel.org>, Vikash Garodia
+	<vikash.garodia@oss.qualcomm.com>, Jason Gunthorpe <jgg@nvidia.com>
+Cc: iommu@lists.linux.dev, linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>, Joerg
+	Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, Leon Romanovsky
+	<leon@kernel.org>, Sibi Sankar <sibi.sankar@oss.qualcomm.com>, Honglei Huang
+	<honghuan@amd.com>, prakash.gupta@oss.qualcomm.com, Alex Williamson
+	<alex@shazbot.org>, Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>, Mauro Carvalho Chehab
+	<mchehab@kernel.org>, Hans Verkuil <hverkuil+cisco@kernel.org>,
+	stable@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261130090932eucas1p1b7cd69615f943ff521ad086e8f0909f8
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
+X-EPHeader: CA
+X-CMS-RootMailID: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
+References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
+	<CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
+	<20261127115849.2780625-2-m.szyprowski@samsung.com>
+	<nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
+	<20261127142912.GK114472@nvidia.com>
+	<dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
+	<20261127172626.GQ114472@nvidia.com>
+	<jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
+	<0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
+	<21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
 
-Hi Elkin,
+On 30.11.2026 02:10, Bryan O'Donoghue wrote:
+> On 29/11/2026 14:19, Vikash Garodia wrote:
+>>
+>> On 11/27/2026 10:56 PM, Jason Gunthorpe wrote:
+>>> On Fri, Nov 27, 2026 at 05:21:35PM +0000, Bryan O'Donoghue wrote:
+>>>> On 27/11/2026 14:29, Jason Gunthorpe wrote:
+>>>>> On Fri, Nov 27, 2026 at 12:58:45PM +0100, Marek Szyprowski wrote:
+>>>>>> The IOVA reservation code compares dma_iova_state::__size directly with
+>>>>>> the requested chunk size. __size is internal to the DMA IOVA API and may
+>>>>>> carry flags in its upper bits, so use the dma_iova_size() accessor
+>>>>>> instead.
+>>>>>
+>>>>> WTF is this even doing?
+>>>>>
+>>>>>        Fix this by reserving the 0-600MB range, below the boundary the
+>>>>>        non-pixel stream cannot address, using dma_iova_try_alloc() so the
+>>>>>        IOMMU-DMA core never hands that range out to a real DMA mapping. This
+>>>>>        reserves only IOVA space, it does not allocate any physical memory.
+>>>>>
+>>>>> That isn't what this API is for, and it isn't how it even works! It is
+>>>>> pure luck that the first call to it happens to take out the lower
+>>>>> address space.
+>>>>>
+>>>>> We even had a long discussion about this driver and this need in
+>>>>> another thread and this is the hack job you guys merged?
+>>>>
+>>>> Have to say I wasn't aware of an objection from you, I don't think I was on
+>>>> that thread.
+>>>
+>>> Nobody ever shared this insane thing with us. Seriously, this isn't
+>>> even remotely using these APIs for what they are for. Nobody thought
+>>> "hey this seems like a creative use of APIs, lets ask someone" ?
+>>>
+>>
+>> Sure, its a miss to add the maintainers of the file which defines the
+>> api. Relying on b4 alone was not the right approach. Noted for any
+>> future submissions.
+>>
+>>>> It would be possible to reserve this IOVA range in DT so given what you've
+>>>> highlighted I think this and the Iris commit should be reverted and the DT
+>>>> constraint implemented.
+>>>
+>>> That was the other thread, obviously using DT to describe a hardware
+>>> issue is the correct choice. But there was some problem where they
+>>> also wanted to split the SID space using DT and then the DT mechansim
+>>> doesn't work because the whole thing becomes too hacky :\
+>>>
+>>
+>> We discussed this earlier here[1] and concluded DT as the right place to
+>> address this.
+>> The DT approach is waiting for the series [2] to land, which should take
+>> care of the reservation in a definite way.
+>>
+>> [1]
+>> https://lore.kernel.org/all/c7b956a9-d3e8-4e18-b780-5d08f5cd2ca1@kernel.org/
+>>
+>> [2]
+>> https://lore.kernel.org/all/20261120-add_iommu_ranges-v8-0-d90486973b73@oss.qualcomm.com/
+> The other direction is to have venus and iris register their own IOMMU domain and then the address allocator they will provide places the floor at 600MB for the SID.
+>
+> Jason, do you think this is the right approach ?
+>
+> drivers/media/platform/nvidia/tegra-vde/
+>
+>         vde->domain = iommu_paging_domain_alloc(dev);
+>         if (IS_ERR(vde->domain)) {
+>                 err = PTR_ERR(vde->domain);
+>                 vde->domain = NULL;
+>                 goto put_group;
+>         }
+>
+>         err = iova_cache_get();
+>         if (err)
+>                 goto free_domain;
+>
+>         order = __ffs(vde->domain->pgsize_bitmap);
+>         init_iova_domain(&vde->iova, 1UL << order, 0);
+>
+>         err = iommu_attach_group(vde->domain, vde->group);
+>         if (err)
+>                 goto put_iova;
+>
+>         /*
+>          * We're using some static addresses that are not accessible by VDE
+>          * to trap invalid memory accesses.
+>          */
+>         shift = iova_shift(&vde->iova);
+>         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
+>                             0x70000000 >> shift);
+>         if (!iova) {
+>                 err = -ENOMEM;
+>                 goto detach_group;
+>         }
+>
+> Vikash I can prototype this up it, reverting Vishnu's patch will bring back the reset and the upstream code now relies on dodgy behaviours. If iommu-ranges lands, we can go back to using the default IOMMU domain and drop rolling our own allocations.
 
-On Wed, Nov 25, 2026 at 10:28:28PM +0000, Elkin Cruz wrote:
-> usbio_probe() allocates ctrlbuf, txbuf, and rxbuf directly from the
-> USB descriptor maxpacket sizes without verifying that each buffer can
-> hold its packet header. A malformed USB descriptor with a smaller
-> maxpacket size causes unsigned underflow in length checks and buffer
-> overflows in usbio_ctrl_msg() and usbio_bulk_msg().
-> 
-> Reject devices whose control or bulk endpoint maxpacket sizes are
-> smaller than sizeof(struct usbio_ctrl_packet) or
-> sizeof(struct usbio_bulk_packet), respectively.
 
-I'd use another error code to signal this, e.g. -EIO or -ENXIO. -ENODEV
-really says there's no device, and in this case the device is there (but
-happens to be behaving somehow badly).
+Well, the iris/venus driver case clearly shows that there are devices which
+does some 'weird' assumptions about the IOVA values. I encountered the similar
+issue long time ago when I tried to port legacy Exynos multimedia drivers to
+the proposed ARM 32bit migration to generic IOMMU-DMA layer. IMHO all what
+those drivers need to fully use the IOMMU-DMA glue and generic DMA-mapping
+API is to let them to mark some parts of the IOVA address space as reserved.
+I'm not sure if this has to be exposed in device-tree though.
 
-> 
-> Fixes: 121a0f839dbb ("usb: misc: Add Intel USBIO bridge driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
->  drivers/usb/misc/usbio.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/usb/misc/usbio.c b/drivers/usb/misc/usbio.c
-> index 6142a32c18a9..c9f22b600333 100644
-> --- a/drivers/usb/misc/usbio.c
-> +++ b/drivers/usb/misc/usbio.c
-> @@ -591,6 +591,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
->  
->  	usbio->ctrl_pipe = usb_endpoint_num(&udev->ep0.desc);
->  	usbio->ctrlbuf_len = usb_maxpacket(udev, usbio->ctrl_pipe);
-> +	if (usbio->ctrlbuf_len < sizeof(struct usbio_ctrl_packet))
-> +		return -ENODEV;
->  	usbio->ctrlbuf = devm_kzalloc(dev, usbio->ctrlbuf_len, GFP_KERNEL);
->  	if (!usbio->ctrlbuf)
->  		return -ENOMEM;
-> @@ -609,6 +611,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
->  		usbio->txbuf_len = 63;
->  	else
->  		usbio->txbuf_len = usb_endpoint_maxp(ep_out);
-> +	if (usbio->txbuf_len < sizeof(struct usbio_bulk_packet))
-> +		return -ENODEV;
->  
->  	usbio->txbuf = devm_kzalloc(dev, usbio->txbuf_len, GFP_KERNEL);
->  	if (!usbio->txbuf)
-> @@ -620,6 +624,8 @@ static int usbio_probe(struct usb_interface *intf, const struct usb_device_id *i
->  		usbio->rxbuf_len = 63;
->  	else
->  		usbio->rxbuf_len = usb_endpoint_maxp(ep_in);
-> +	if (usbio->rxbuf_len < sizeof(struct usbio_bulk_packet))
-> +		return -ENODEV;
->  
->  	usbio->rxbuf = devm_kzalloc(dev, usbio->rxbuf_len, GFP_KERNEL);
->  	if (!usbio->rxbuf)
 
+Best regards
 -- 
-Regards,
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
-Sakari Ailus
