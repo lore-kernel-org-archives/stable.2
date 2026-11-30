@@ -1,67 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796059805;
-	b=J9ud7PsuOLAwRP44JMiPmZFBdOSmj1gz8XAHIibLs3da1Dm27bR63kTSl6IL2pKO5do6
-	 R1qxOy00JXal95Gzqb2W1djK2uStN6Td+eC7boD7vmhCgUQ/JQbsVfq5xWyaqr9nMK536
-	 b88LjAYvYEn75aU8pV4suyL+Gnb1DBrwZLCGzVIfSEC98xmQh4+kJUF9RWqmsrl+ly/L1
-	 JU3jzjJK7H2HxZfyeJ7JmBwSjznoMaBFFYbF/CDwFJTlqSUVX72Z9K6oU54PK6c4YzwPF
-	 7mAV6aoP+LARMiHtHbI3xcSUl00qJHQ1AqYEnvq+kHVMRnnkW1yYGKbik6dm/20STyQ==
+	t=1796060102;
+	b=S61DyqXg98wtf4fQmPJwP8HYNF7STDlXN1vXh4NY+QcbIrRpirkv/i3zf0krtej0EscZ
+	 psfdp7S4nmhLroNK/TC82HoUqjOI3ZdbgqGSGo5A4iL9p2STv6i3GG3lZZikmRUrugepu
+	 ++ie0RQu6K4yQupbK5hhXAEcFXau2TqDf6xFtV2j/e9DH4lFcGgDhAlGvOyA/qn8J+AHY
+	 ASu1zHUkwRzA9zkARgXz0RTZsQ6fWgDUssGn+xoQxl3zvSGFPx+lBGaJfm3FqK6CHUs0V
+	 OdCEhvCCHugrl58X3LIixixIpaU6wd+oGi9GOBB0pvGNVbTTc2US7gIu7TyljvXiJgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796059805;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=yMojGCG3VbnlxP7y2e0Dc4a2QaVMxbTOEBv1SLt8sIY=;
-	b=n1H/rvo6wlLjcPHXlDGR40orb7eKjWnf8Ns6eu0e0rppm406JX4vmzI+h7m+JCxkQdlr
-	 eq9DO/fLW/MQVw22X7MG1t1Q9Ytg8/0vTrSO9ew9v7KkKFomH28HVHi7pmiR8M0okPRSO
-	 zPlJFkyURvP0jUy2ElEHEP+yh50ZrcNvXITj3hIv0iFBvyHk6rCnQ01q+9P5l3vvaDoPT
-	 eOqub4S6/mjTgCGNcEHLPthihvP4pG48P+ozjUnon6pAWTFjSUhBzWsFY2ODgiGrcMRWg
-	 sKCqV5RPInrgqi63OE+ELl7ABLo6xD7pxwD22/uJ3Nd8aSWBnTz+QKo8HC8kLfe6ctw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060102;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=q6xsCXh3Edo3yHP608x4QQK5aJkHu1gEW/cnYWfUH0Y=;
+	b=1luCShaMgp+NUUBPdXNEUQv+1lPWkmRefIiUtw3X2mN46JSl7p3SygCO8YSxMv70/C7f
+	 qwwhFlT8fYAxDHFdFSMbyh7rW1xzo+6+FXRjnfF6iHnN+widkEKB6dc8+Ivay5a2A4PxV
+	 562elquSBJYsfPIS/FJ3s5b2cwYydOwFHCpxKovYgbMYmRwCxlkSGob1UFk3xVxVSIS8A
+	 nu2UyP3YevkdO4Qv+7m2oMVRA37r9FU8+NrDC4nH9ySmvDoLCn6Jl5g7mrzSU3j84Ujfv
+	 lDdEiXVbKjY4EVO+/FYcudGG15A/qsRcOtRuUtnyzMBESBhH6xM18F+kKPGOIS3CoCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bURoyp32;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AwD2eHFy;
+	arc=none smtp.remote-ip=91.218.175.1
+Received: from mta0.migadu.com (out-1.mta0.migadu.com [91.218.175.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5D3606A31C;
-	Mon, 30 Nov 2026 17:30:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B04606A680
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 17:35:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B04606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bURoyp32
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2751F00896;
-	Mon, 30 Nov 2026 17:30:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796059805;
-	bh=yMojGCG3VbnlxP7y2e0Dc4a2QaVMxbTOEBv1SLt8sIY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=bURoyp32gpDYZjxailRiPKkni1Z6AdJqgSeVtECKfS1OusOihCbyvx9RQkogVSL7m
-	 eqWeTUfpYeif7MlmhsIeZfi6nVw8rW8F3j3SX2+IHTGFn666QCd1pQJ60Krvj9nfSh
-	 gTzWZ0SznIODe8LGmJcjcq3O09RMEGRayWfJGKZwDWJcq+A9KJFeOP4a3GDKGEFnXI
-	 qv7ebgtFz3VcQIB0ohlhQJIdwJJbcjWvejQ1EQPI2fCGQrXq/m/mGfJv2Tim6wpPGz
-	 /j4RyaFPiqAirH9XtsO3kGcnmDjwNyh1J0D76WvPBEK9j44Ze6f71N823UrNKMBjIS
-	 Ir7IzrHdXl3HQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xY5CU-00000005B4T-4BIF;
-	Mon, 30 Nov 2026 17:30:03 +0000
-Date: Mon, 30 Nov 2026 17:30:02 +0000
-Message-ID: <86ik1exm5h.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: dickson.wu@certik.com
-Cc: stable@vger.kernel.org,
-	Qihang <q.h.hack.winter@gmail.com>,
-	Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 6.6.y] KVM: arm64: vgic-v3: take an LPI reference in vgic_v3_save_pending_tables
-In-Reply-To: <20261128-vgic-66-v1-1-42c9b298dd47@certik.com>
-References: <20261128-vgic-66-v1-1-42c9b298dd47@certik.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AwD2eHFy
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Xf6FwqTBTwzDWq80cX8utrMecRH7Qvzoi6uT3XIvuKQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796060100; v=1; x=1796664900;
+ b=AwD2eHFycuVFTfDMDiyd46jBvIh+YTUOnXroXcvsXPznnQKtfp7tqZmZRAlWmSD+WLqGs+Jq
+ R7o6cZm1ZmI6yPRiQqtOv99SkEz2KEjgxoFyOLUXQeT21QtPBtU5QveVsYAMFVsW6ppsSRRMCkJ
+ kW6XODZ39GDnE544Iq/hKuHA=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5b1c4136f0b55a03;
+	Mon, 30 Nov 2026 17:34:59 +0000
+X-Mizu-Trace-ID: 5b1c4136f0b55a03
+X-Migadu-Flow: FLOW_OUT
+From: Shakeel Butt <shakeel.butt@linux.dev>
+To: Tejun Heo <tj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Koutny <mkoutny@suse.com>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Christian Brauner <brauner@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Suren Baghdasaryan <surenb@google.com>,
+	"T . J . Mercier" <tjmercier@google.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Meta kernel team <kernel-team@meta.com>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Qingye Zhao <zhaoqingye@honor.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 01/11] cgroup: don't lose a task in css_task_iter when a migration fails
+Date: Mon, 30 Nov 2026 09:34:15 -0800
+Message-ID: <20261130173425.4117363-2-shakeel.butt@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261130173425.4117363-1-shakeel.butt@linux.dev>
+References: <20261130173425.4117363-1-shakeel.butt@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,79 +80,94 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: dickson.wu@certik.com, stable@vger.kernel.org, q.h.hack.winter@gmail.com, oupton@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sat, 28 Nov 2026 18:28:30 +0000,
-Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org> wrote:
-> 
-> From: Qihang <q.h.hack.winter@gmail.com>
-> 
-> commit f5b8f203bfc07a5a257dff859e66d2c500f9f509 upstream.
-> 
-> vgic_v3_save_pending_tables() iterates dist->lpi_xa using xa_for_each()
-> and dereferences the returned struct vgic_irq in the loop body without
-> holding a reference on the LPI.
-> 
-> The xarray iterator only provides temporary RCU coverage while looking up
-> the current entry. That is not sufficient for this loop body, which reads
-> fields from struct vgic_irq and performs guest memory accesses before the
-> iteration completes.
-> 
-> A concurrent path can trigger this race: the irqfd cached injection path
-> (vgic_its_inject_cached_translation) obtains a transient LPI reference
-> via vgic_its_check_cache() without holding kvm->lock, vcpu->mutex,
-> config_lock, or its_lock. If guest ITS DISCARD then drops the cache and
-> ITE references under its_lock, the transient inject reference may become
-> the final one. When vgic_put_irq() drops it, the LPI is erased from
-> lpi_xa and freed via kfree_rcu(). Meanwhile, vgic_v3_save_pending_tables()
-> may still hold a stale pointer obtained from the xarray iterator and
-> dereference it after the RCU grace period completes.
-> 
-> Fix this by re-fetching each iterated LPI via vgic_get_irq(), which takes
-> a stable reference, and dropping it with vgic_put_irq() on all paths.
-> This matches the pattern already used by other lpi_xa iterators in the
-> vgic ITS code.
-> 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Qihang <q.h.hack.winter@gmail.com>
-> Reviewed-by: Marc Zyngier <maz@kernel.org>
-> Link: https://patch.msgid.link/20260807025534.34125-1-q.h.hack.winter@gmail.com
-> Signed-off-by: Oliver Upton <oupton@kernel.org>
-> [ adapted to 6.6.y: pin each LPI under the list lock before use ]
-> Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+A cgroup.procs reader can miss a process that never left the cgroup.
+With processes 148, 150 and 151 in src:
 
-You need to add a lot more about the way you have massaged the
-original patch and why it actually workds, because there isn't any of
-this commit message that holds anymore.
+  read one byte of src/cgroup.procs
+  echo 151 > empty/cgroup.procs        fails with ENOSPC
+  read the rest                        "148 150", 151 is missing
 
-> ---
-> This one never made it to 6.6.y. 6.12.y got it as 4000462866bc, but
-> 6.6 still keeps LPIs on lpi_list_head rather than the lpi_xa xarray,
-> so the upstream patch doesn't apply. The backport takes a reference on
-> each LPI under lpi_list_lock, drops the lock for the guest memory
-> accesses, then retakes it to step to the next entry and drop the
-> reference with __vgic_put_lpi_locked(). That's the same idea as
-> upstream's vgic_get_irq()/vgic_put_irq() pairing.
-> 
-> Tested on 6.6 (e2bb30811e06): arm64 W=1 build of vgic-v3.o, base vs
-> patched, no new warnings. Both kernels booted under QEMU TCG with KVM
-> initialized. The KVM vgic_init selftest fails the same way on both at
-> memslot deletion, so it doesn't cover this path, and I didn't hit the
-> race itself. Build and boot only.
+Since commit 5ee01f1a7343 ("cgroup: fix race between task migration and
+iteration"), cgroup_migrate_add_task() skips an iterator past a task
+before it moves the task to mg_tasks. If the task was the last one on
+->tasks, the iterator stops at the head of ->tasks and goes to mg_tasks
+next. If the migration then fails, out_release_tset splices mg_tasks
+back onto the tail of ->tasks. The iterator finds mg_tasks empty and
+moves on to the next css_set, so it never returns the task.
 
-Then this code was never exercised. Unfortunately, merging untested
-code in this area is probably just as bad than leaving the bug
-unpatched. You really want to at the very least perform a live
-migration of a guest and verify that it works.
+Any task walk that doesn't hold cgroup_mutex can miss a task this way.
+cgroup.procs reads are the easiest case, because they keep the iterator
+between reads. A ->can_attach() callback can fail the migration, for
+example cpuset's for a cgroup without CPUs.
 
-Thanks,
+Point such an iterator at the first task that is moved back. The
+iterator can then return a task twice, which a migration to a css_set
+it hasn't walked yet can already cause.
 
-	M.
+The selftest added later in this series fails without this patch.
 
+Fixes: 5ee01f1a7343 ("cgroup: fix race between task migration and iteration")
+Reported-by: Tejun Heo <tj@kernel.org>
+Closes: https://lore.kernel.org/r/a6553d7921f3f47b7b890bfd232de644@kernel.org
+Cc: Qingye Zhao <zhaoqingye@honor.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+---
+ kernel/cgroup/cgroup.c | 31 ++++++++++++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index f6df19241772..a5a7395dc5b8 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -865,6 +865,35 @@ static void css_set_skip_task_iters(struct css_set *cset,
+ 		css_task_iter_skip(it, task);
+ }
+ 
++/**
++ * css_set_splice_mg_tasks - move the tasks on a css_set's mg_tasks to its tasks
++ * @cset: css_set of interest
++ *
++ * The tasks go to the tail of @cset->tasks.  An iterator that is done with
++ * @cset->tasks and is about to move on to @cset->mg_tasks would miss them.
++ * This happens when cgroup_migrate_add_task() skipped the iterator past the
++ * last task on @cset->tasks and the migration then failed.  Point such an
++ * iterator at the first task that is moved.  It may return tasks that it
++ * returned before, as it may when a task migrates to a css_set it hasn't
++ * walked yet.
++ */
++static void css_set_splice_mg_tasks(struct css_set *cset)
++{
++	struct css_task_iter *it;
++
++	lockdep_assert_held(&css_set_lock);
++
++	if (list_empty(&cset->mg_tasks))
++		return;
++
++	/* only a skipped iterator stops at the head, see css_task_iter_skip() */
++	list_for_each_entry(it, &cset->task_iters, iters_node)
++		if (it->task_pos == &cset->tasks)
++			it->task_pos = cset->mg_tasks.next;
++
++	list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
++}
++
+ /**
+  * css_set_move_task - move a task from one css_set to another
+  * @task: task being moved
+@@ -2851,7 +2880,7 @@ static int cgroup_migrate_execute(struct cgroup_mgctx *mgctx)
+ 	spin_lock_irq(&css_set_lock);
+ 	list_splice_init(&tset->dst_csets, &tset->src_csets);
+ 	list_for_each_entry_safe(cset, tmp_cset, &tset->src_csets, mg_node) {
+-		list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
++		css_set_splice_mg_tasks(cset);
+ 		list_del_init(&cset->mg_node);
+ 	}
+ 	spin_unlock_irq(&css_set_lock);
 -- 
-Without deviation from the norm, progress is not possible.
+2.53.1-Meta
+
