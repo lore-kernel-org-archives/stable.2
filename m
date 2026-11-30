@@ -1,110 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796051294;
-	b=0yCTA3KytYghtojK0kkdWYcjaUBGcetnie+uDGiJ50r0wDY3TI4/dz3JPCrqCiQBF2vg
-	 MHVjBVyUR/ToT91FWm54ingrLLRyfEfXQBvYaxB9kCkPqGpSc+VyuMZtUoRDPFTuh7Tb8
-	 B1Ir9bJQLCICiz3XCFg74mMP1TKAglxUEc0iLhJB3JU2XhD43NhFRWhS7RABVP/4muzhc
-	 ADJhx7JeCfwEBJosmMe8SeUM2ItD9C2R8vwjki++gYlST6hWlRH6KbL+A828D5dxTnobs
-	 QK80GEDlBPEDavsJqiZQ65IS8q3kSNCVJcNXmeddUWhDQ/aC6jasY0bILGGLvSmzqpw==
+	t=1796051310;
+	b=BuIS+9AxC3eUN0jh3PycGb2PrpYv2xl7+80d+qlh6qiA+ZBBXTbzmQ7VjVrUOokHd360
+	 rEu/iMlidm13eyJPDqkNSuxIUMDPBOl/oOtIDqb+TQksu6pTOurJGDkH80Ka8s3lRw0ig
+	 KF0O3Nz7DSQXjeCK5AlwHBjKhDNpGG295CAroj4b3GEpdn5KLxPZDTk6v0ulZ7h+7Cx7y
+	 OKFLwAuu4+Z0yIs11VVsxhyQVUB9FMXra32gfepOMBU99qtRmlylrTaoB2fbXhhcQ8rVA
+	 fs3VoBRk4n77QkoqO0xntn3UkCnzKrQ9j2ZmU/5rnDYKN38d9Wzqa+qVR5BGuwO0sPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796051294;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
-	 References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=oSVNwmpSa+8sCn1P1Z8uxeOxLghptb2ul0QqZhL0gjA=;
-	b=BHcGBm47VmUc9kmKvWqcWNBfDaSRgzgJgmkazFWjrEMvegRo86m5QSCIRv9QQj6X7U8R
-	 yD9cgp6Dw94YLMyUfj4kve53/aX3x1FGBszonTjYyh8L+kNpJpGF2/mixTnk4b/Cvk0nG
-	 BzMRgC/rw0ttWo+TShkjV+2KDz3BPlIqR6A/LUu/8qHBTjYr1SFke5DKwtG/OHvGmSylx
-	 au37mzxnaHCahQDkZsP2HL7jHMa802rBuxWJm3sm1Y5HBwaNDy1PjtLgbjODixcwCqSTf
-	 04kaVQarOhPefkHDOG992si7ZBb9ELjPsrMWMnLr9RK8jQW9njJ0RoTFSm2VHJFGRSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796051310;
+	h=DMARC-Filter:DKIM-Signature:Subject:Mime-Version:X-Original-From:
+	 In-Reply-To:X-Lms-Return-Path:To:Message-Id:Received:
+	 Content-Disposition:Content-Type:Cc:From:Date:References:
+	 Content-Transfer-Encoding;
+	bh=cBzT46kfXjMhUAOs1JeGSkYsa5T/uxFq4zaoAlcVCBM=;
+	b=b3pbwnKX+LvJ8e9XwmNrbeDzM9YIxtxVtkyU5uzaFW8sG0lUKYuWORBMo0B3hLLg0IKE
+	 yA4loi23Fhg8iBKTpxlKylZ+gB/D7PBhAEesW1NWcKDRUI1PevWWkZSclNDyCB03sEcGg
+	 vpPrc0L1EuFkma2ThF8ZpkK2/mm22FEOp0Rb//mQg01SqPno7YosR3VMZicbnieVJazxB
+	 rxCYnfWBerv0DtW1TP8ikBCgsolMwhrIqJqIE1l54u+Kar60j+cdiszP8pPLbxaFhkoJ7
+	 1w2NmxsK5VC2ZZesDB8K/bA33820P57Y8wSlkOMVVmelq/r1CjQuNROjfVDfomicPww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ay2Zu38j;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=frUqyJWa;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fygo.io;
+	spf=pass smtp.mailfrom=fygo.io;
+	dkim=pass header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=RMtlZ5FX;
+	arc=none smtp.remote-ip=209.127.231.46
+Received: from va-2-46.ptr.blmpb.com (va-2-46.ptr.blmpb.com [209.127.231.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C69606A325
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 15:08:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76C69606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB6CB606A327
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 15:08:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB6CB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fygo.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fygo.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ay2Zu38j;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=frUqyJWa
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUD8Feg3703689
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 15:08:13 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	oSVNwmpSa+8sCn1P1Z8uxeOxLghptb2ul0QqZhL0gjA=; b=ay2Zu38jIajfB7/R
-	PBGzH/BHs8DMpagjT0KVLsIe0WuZ/f88GyhOFG9CkXueY2QdD16RIPZHFFgH6jby
-	AipCQQ7vmrmzWdI2mjTE5ujrM4CAzo9UqNTX6HrlNPvuXNONdYXnLPm2XrLOpnWc
-	9g9KO9LtGixKh5IUZk03Vdm2kyHzYWZMI6djas87c3lLtRMnPEC2r+cY4FTUx7zB
-	sHiQ3javxcUIvVWLQnLSfeghCVRuPF5YechlGbxQMNBictSO6yd4Ha0cfy9fiBxl
-	agh8ooNfIIi9cdnZxy7dSQUX7SxIwgwk92MImT4E8kQowPcJmYkzQVsjgKyR0wJ0
-	ZrXjKw==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j97xygxdf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 15:08:13 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3869865a304so10943790eec.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 07:08:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796051293; x=1796656093; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oSVNwmpSa+8sCn1P1Z8uxeOxLghptb2ul0QqZhL0gjA=;
-        b=frUqyJWaElKQRSIdkpwMss0ssWPInDApRXt06PO1q9K8oz7Ao/kT3+LR0FACDtePNZ
-         9rmgiIs4mXLBOOX1bGsEr0yaaf7Ju9Jii0nc6GiRcGSboV43Snuv3VKB2AtCpQQ6y2VB
-         3wJGfcHzqzRnY/4XWLHYn4/DfShlh6e9bZ1t76DnvlztwdekdBtzkdHcMPOTHVZPm/Ya
-         9CFKZBmPO7qfKMUc/3x9YvaFwOr/TeMt0Tcl5sLni5uXxN879aQ9o1umVyu/FjcbJTwR
-         i5u/GMbbm2CAnQ/7FuSbO/Ot9JV/j8HlYUiXM733TeJEQjYgyMhmMxARWzuFXl0YH6Ql
-         nN7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796051293; x=1796656093;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oSVNwmpSa+8sCn1P1Z8uxeOxLghptb2ul0QqZhL0gjA=;
-        b=lWdE0RO1d3GgREK9Z28yrZA4RvbQvQUUW/tZVXTDHp97mG/W5kScE2JI9ZmED2rAcp
-         VetY94A5UjItQ9sr1KE6ZPvby6XzO+EOPHfz6rVcHnraqCrQJOA0fc6fzO6tYjmrnpkb
-         enG265P6NoIjfSkzbRM3JhA3EABvkrWUQHRnQhDZM75cvhAz9mmdeYGAA6ZK+7PmZBwl
-         H8CMUf7WURYxbK3IDTFu3p7RsSP+K9CPuj33EF/gJxLRtUJbxcFNlmPLWUm/VHYlUxJc
-         o5QXKNYTadidbBTws8KqBpJdEIbkqFowRWDBHo3FqnFv+54W099fOZb/jiNGKDOxXF7c
-         5t/g==
-X-Forwarded-Encrypted: i=1; AL+hErGHCDU5aSiKJxOct3JDB4Y20cbSOHEChwZ7TLd4I81eROMkJeF5m1krFo/9xQwwtPUeE75D/VA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9AKtCyvxH3ilUGAf9fmptskOgnd/6BFEbpG63/I6ACpQk1t7Co
-	PBi4De3wCpdErJJpT+eIFQVpFN3nh0EvAPvB0WN1viRUAKra1lbcgPhAacSFxt/ha2v/+MXVVzG
-	S5DWdCw7nOLBsTeyS0Ag4t/Ac8y01mbrEgvu9r/+xEy5ItX+Mnnr6N1jeubg=
-X-Gm-Gg: AZFdTZde91c4V/ANpEvcrSeDVm1Ywa4QRD/NLRYgMNR+DEUb+PmiQ/oJDeRsV/UkaWn
-	eY6X/nTFr8v1PfIPeVJ/pEXDexBakUiF7N2+zqciAlv3bavdQrxfBua9/hn2woPam12vllxIfMr
-	xwnokJkzlN3ZfL/6HF6yzq4m3aYEhM+lz77W9dficJ64+Js61LgyVIFaJkmnIvt7RcsoJe4bxen
-	1QW7gqwOPKaOHnNC7XPpyE9m/BOIbQ2n+8Yxy6GYVcZR+cvULtkXSuTD91vuprw5rC17tOPA6vX
-	OzyvGHwGzmEjIcZ5pMVGP9RQDQ9472H4DfSOMEjsPXleFNbrL3QeYlqFwviutp3G1mLJ183GTC5
-	KbQAGTbhTGMyG0PEORrf6shFd4DL+64vJyOdfChJkUTFQlz6pJzdlLbn5ErBF3KQi4c8dpIqqBq
-	nTNg+bcwQXj3ky6J6dVe/8RfCz19tr3//4Sw==
-X-Received: by 2002:a05:693c:8083:b0:376:6530:248f with SMTP id 5a478bee46e88-38570a3717dmr39097350eec.24.1796051292591;
-        Mon, 30 Nov 2026 07:08:12 -0800 (PST)
-X-Received: by 2002:a05:693c:8083:b0:376:6530:248f with SMTP id 5a478bee46e88-38570a3717dmr39097312eec.24.1796051291987;
-        Mon, 30 Nov 2026 07:08:11 -0800 (PST)
-Received: from [10.227.105.111] (i-global254.qualcomm.com. [199.106.103.254])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672c6f31sm98874045eec.15.2026.11.30.07.08.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 30 Nov 2026 07:08:11 -0800 (PST)
-Message-ID: <37932d2b-086b-446d-b54f-c6abc959a1c6@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 07:08:10 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=fygo-io.20200929.dkim.larksuite.com header.i=@fygo-io.20200929.dkim.larksuite.com header.a=rsa-sha256 header.s=s1 header.b=RMtlZ5FX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=s1; d=fygo-io.20200929.dkim.larksuite.com; t=1796051303;
+  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
+ reply-to:content-type:mime-version:in-reply-to:message-id;
+ bh=cBzT46kfXjMhUAOs1JeGSkYsa5T/uxFq4zaoAlcVCBM=;
+ b=RMtlZ5FX1vj1vUTXcqLynN555enoyrQa5jVHJ0NZKG6fwSDiiryy8Ah05aMsULiae+UsHH
+ LPRsPBorBiuOZce/qacsilKK9XmYCe4S6n6fKZYh1VwIJOPLnVEmHa82nKRVGI6mjcgjGq
+ YCWpAw/bdYUoyz6z2WAUX5heRcKaZ2IV4O6jcmysxF38sc3IAxlTfDsEjAOJHoXI8Ui6ik
+ 7m3WMXqWDi4i06Vg0a0gtnPm04r282oKEc5Prm8wfjMeFmu36dbOqW+T4+7osR3u8aM5M8
+ XMkXh2V5fATR8t/oe1RHk/8gzM4ZES3KcCxTZPHr/3irhYxaXvVpWPCgFZB4oA==
+Subject: Re: [PATCH 4/4] bcache: Release the cache kobject when cache_alloc() fails
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -113,51 +53,185 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.12 064/816] wifi: ath10k: Stop unanswered temperature
- reads
-Content-Language: en-US
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, Filippo Falezza <effeffe99@gmail.com>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Sasha Levin <sashal@kernel.org>
-References: <20261125143849.205329330@linuxfoundation.org>
- <20261125143850.702242532@linuxfoundation.org>
-From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-In-Reply-To: <20261125143850.702242532@linuxfoundation.org>
+Mime-Version: 1.0
+X-Original-From: Coly Li <colyli@fygo.io>
+In-Reply-To: <20261103094627.1289665-1-vulab@iscas.ac.cn>
+X-Lms-Return-Path: <lba+26b0d9167+ca4cfd+vger.kernel.org+colyli@fygo.io>
+To: "Wentao Liang" <vulab@iscas.ac.cn>
+Message-Id: <aw1tfczkIurBvyEr@studio.local>
+Received: from studio.local ([120.245.64.92]) by smtp.larksuite.com with ESMTPS; Mon, 30 Nov 2026 15:08:22 +0000
+Content-Disposition: inline
 Content-Type: text/plain; charset=UTF-8
+Cc: "Kent Overstreet" <kent.overstreet@linux.dev>, 
+	<linux-bcache@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>
+From: "Coly Li" <colyli@fygo.io>
+Date: Mon, 30 Nov 2026 23:08:20 +0800
+References: <20261103094627.1289665-1-vulab@iscas.ac.cn>
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2MCBTYWx0ZWRfX2KgFsyC2oKEg
- 24oSafZmR+pgFDflGzO8gSQrEb0PT+n81CkF4MCBDThRBBYM9nnzERTv9tsg/UoB3Ww5nuPmJMz
- nj6k1qg/O9P7KGS51jghVHSBexRkGQ+2bQ7hdNysbFUo/Vh09e7i7DqIEUcGI7+KEAcx9WqT7YS
- tT60fRcizCMlMzPordkyDySalioWPSCDFomH7O37vBh5WEppyuqTTYUWCuDi8xZwBRgxuFzQifk
- nVbXxPkeTBeb4ht+owdxpFyvPtFvbNRyN4vhiQjlp3DMRBHZXzuHqXZO+94rwW1+7tzG/89BtfX
- MqVM7b9i90q9wmUq1ld94yBj1G8dknHCLykV5uNBBNVCYZxl6u1BWPYKKyczDuiHFkQfBR81HmA
- vO9FocRRY3/qu2SP5tHQMmx4RLgkU+ccR0Ga1tPeH+GiG0krTg2c1eOZfU5vgIFo/NKxLP5neus
- ODeM/+cBekAGyyN0tcg==
-X-Proofpoint-ORIG-GUID: 4o-xkOj_9TsBMHZhJe6IZWzbInrFLZIH
-X-Authority-Analysis: v=2.4 cv=PscG/AM3 c=1 sm=1 tr=0 ts=6b0d915d cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=JYp8KDb2vCoCEuGobkYCKw==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=AFs2okUD_9vnxiqJAYcA:9 a=QEXdDO2ut3YA:10 a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2MCBTYWx0ZWRfX85fhqYIQwL5w
- unF0X6vX4SX82uXNKKU9f+14vqKI6pgQz67g4G/8S7gTJ08akyaTxCXaVVQDTVAg8pD4mWAy5vu
- KwQDda6p1m/R4LIAbzNj1hxjUzPUmpI=
-X-Proofpoint-GUID: 4o-xkOj_9TsBMHZhJe6IZWzbInrFLZIH
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_04,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 impostorscore=0 adultscore=0
- clxscore=1015 spamscore=0 suspectscore=0 phishscore=0 bulkscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300060
 
-On 11/25/2026 6:26 AM, Greg Kroah-Hartman wrote:
-> 6.12-stable review patch.  If anyone has any objections, please let me know.
+Hi Wentao,
 
-this was reverted in Linus' tree, please do not backport
+Thanks for the fix. IMHO the fix is valid, but still add some comments
+inline.
 
+On Tue, Nov 03, 2026 at 09:46:27AM +0800, Wentao Liang wrote:
+> cache_alloc() initializes ca->kobj with kobject_init(), which takes the
+
+Which function does the above 'which' mean? cache_alloc() or
+kobject_init()? If it is cache_alloc(), correct; if it is kboject_init()
+mistake. I suggest you the make it more explict and clear.
+
+> initial reference on the kobject, and takes a reference on the bcache
+> module.  The object is released later by bch_cache_release(), which also
+> drops the block device, puts the super block folio, frees ca and drops
+> the module reference.
+
+I suggest you to list the exact object name explicitly. 
+
+
+> When one of the allocations in cache_alloc() fails, the function frees
+> only the buffers it managed to allocate and returns an error.
+
+I also suggest you to list the exact names of the 'buffers' explicitly.
+
+
+> register_cache() then only calls fput() on the block device and returns,
+> so the reference taken by kobject_init() is never dropped: ca is leaked
+
+Again, you should explicitly point out the reference of ca->kobj.
+
+
+> together with the super block folio and the module reference.  The
+> comment on that path still claims that ca->kobj is not initialized, but
+> kobject_init() is the first thing cache_alloc() does.
+
+Also should explain why "ca is leaked together with the super block folio
+and the module reference".
+
+Because when ca->kobj reference counter reaches 0 by the last
+kobject_put(&ca->kobj), then its .release callback bch_cache_release()
+is called.
+
+If kobject_put(&ca->kobj) is skipped, then bch_cache_release() will
+never be called, then "ca is leaked together with the super block folio
+and the module reference".
+
+BTW, if I remember correctly you are not the first one tried to fix this
+but you are the firstly correctly understand how bch_cache_release()
+works as a callback, and make me understand how to fix it.
+
+> 
+> Put ca->kobj on that path so that bch_cache_release() runs and releases
+> everything.  bch_cache_release() frees ca->buckets and ca->prio_buckets
+> as well, so clear those pointers in cache_alloc() after freeing them, and
+> drop the module_put() from the error path because the module reference is
+> now released by bch_cache_release().  Skip the bucket page free in
+> bch_cache_release() when cache_alloc() failed before allocating them.
+> 
+
+Again, I expect explict description how you fix the issue, not the
+general words like "Put ca->kobj on that path". Normally the implicit
+and general descriptions are LLM styles and should not be welcomed in
+kernel bug fix commit log.
+
+
+> Fixes: cafe56359144 ("bcache: A block layer cache")
+> Cc: stable@vger.kernel.org
+> Assisted-by: DeepSeek-V4.1-Flash and OpenAI Codex
+> Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+> ---
+>  drivers/md/bcache/super.c | 22 ++++++++++++++--------
+>  1 file changed, 14 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
+> index 97d9adb0bf96..5d4975873c2e 100644
+> --- a/drivers/md/bcache/super.c
+> +++ b/drivers/md/bcache/super.c
+> @@ -2221,7 +2221,9 @@ void bch_cache_release(struct kobject *kobj)
+>  		ca->set->cache = NULL;
+>  	}
+>  
+> -	free_pages((unsigned long) ca->disk_buckets, ilog2(meta_bucket_pages(&ca->sb)));
+> +	if (ca->disk_buckets)
+> +		free_pages((unsigned long) ca->disk_buckets,
+> +			   ilog2(meta_bucket_pages(&ca->sb)));
+>  	kfree(ca->prio_buckets);
+>  	vfree(ca->buckets);
+
+For the above 2 lines, also kfree() and vfree() checks NULL inside,
+normally I would suggest to check the following checks,
+	if (ca->prio_buckets)
+		kfree(ca->prio_buckets);
+	if (ca->buckets)
+		vfree(ca->buckets);
+Then the extra function jumps to kfree() and vfree() can be avoided.
+
+>  
+> @@ -2364,8 +2366,10 @@ static int cache_alloc(struct cache *ca)
+>  
+>  err_disk_buckets_alloc:
+>  	kfree(ca->prio_buckets);
+> +	ca->prio_buckets = NULL;
+>  err_prio_buckets_alloc:
+>  	vfree(ca->buckets);
+> +	ca->buckets = NULL;
+>  err_buckets_alloc:
+>  	free_heap(&ca->heap);
+>  err_heap_alloc:
+> @@ -2380,7 +2384,10 @@ static int cache_alloc(struct cache *ca)
+>  	free_fifo(&ca->free[RESERVE_BTREE]);
+>  err_btree_alloc:
+>  err_free:
+> -	module_put(THIS_MODULE);
+> +	/*
+> +	 * The module reference taken above is dropped by
+> +	 * bch_cache_release() when the caller puts ca->kobj.
+> +	 */
+
+The above code comments can be removed.
+
+
+>  	if (err)
+>  		pr_notice("error %pg: %s\n", ca->bdev, err);
+>  	return ret;
+> @@ -2408,13 +2415,12 @@ static int register_cache(struct cache_sb *sb, struct cache_sb_disk *sb_disk,
+>  			err = "cache_alloc(): unknown error";
+>  		pr_notice("error %pg: %s\n", file_bdev(bdev_file), err);
+>  		/*
+> -		 * If we failed here, it means ca->kobj is not initialized yet,
+> -		 * kobject_put() won't be called and there is no chance to
+> -		 * call fput() to bdev in bch_cache_release(). So
+> -		 * we explicitly call fput() on the block device here.
+> +		 * cache_alloc() has already released the buffers it
+> +		 * allocated, so go through out: to drop the reference
+> +		 * taken by kobject_init(); bch_cache_release() then frees
+> +		 * ca and drops the block device and the super block folio.
+>  		 */
+
+I feel the above code comments is mistaken and misleading. Maybe you
+may consider something like this,
+
+		/*
+		 * ca->kobj was initialized by kobject_init() in cache_alloc(),
+		 * so the initial reference o ca->kobj must be dropped when
+		 * cache_alloc() fails. goto out will drop the initial reference
+		 * by call kobject_put(&ca->kobj) and invoke ca->kobj release
+		 * callback fucntion bch_cache_release(). This callback will
+		 * free ca, release ca->bdev_file and ca->sb_disk.
+		 */
+
+For your reference.
+
+> -		fput(bdev_file);
+> -		return ret;
+> +		goto out;
+>  	}
+>  
+>  	if (kobject_add(&ca->kobj, bdev_kobj(file_bdev(bdev_file)), "bcache")) {
+
+The patch does fix thing, just I want a few commit log, code and comments to be improved.
+
+Thanks.
+
+Coly Li
