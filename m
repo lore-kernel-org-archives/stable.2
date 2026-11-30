@@ -1,68 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036233;
-	b=GTBlAJv0zz6KYuUbg+ZhTAQ439Q/jVaLCEqUBTd5+xoDifPSblNoJRUYZTfHO9DuiXWV
-	 cmC1RL5ov1CHP6MkMZ5Z7TJxFrekUV//7Ml4E6LO2Unnyeg5wyfdEHZn1trU4p0VD9bAh
-	 2kEpJw01ff5Jo8RK7o5J1Boa2nHXqnNuJyUkb/p+/WyhvqL1MpjQk422NQ1Tds4YH4x5i
-	 0t5/ZVsJBzHI+A7ZxsPTTthwipoyO1syIAMxGHkKRxozbDAl4EOltm51VocY2ltZUt9lA
-	 uYASGMXTLcRBSRU07Qq2zG0TU93ixJc4em2dAX+s9iFT9KvwNxVrgTPeKw1bEnuwk0w==
+	t=1796036236;
+	b=LI/+XoJ7ZlnWs2oj5FEZNjK/lM2QdTlEQYxFCHyqRO0SraUPYd1X1ZwhpCM1a2vysVFd
+	 Ge3KocNqx51keJ5kYHdcdP3/W6eMV2dDyKtxLrZH+HyRTAdBwHAJcw3dO3QCsJCzBu83y
+	 A7x3x0yey+0V+y7w6+dsufGM5IcndWESpBOaDTypIKiTx9OWxnD6S+bVmi0VHrIqlrkDD
+	 v53N4x07/N0xj2vPdBjPh0ebCWjPFVsStBtDcujI6sdHbCjTUrPemxFRNevSyxI9Ss+LJ
+	 npLDBmKxxeZ9Kz7fU669jh58wfQ5aPhSMoXuTsQGSuDvs1KNA3rt8QeLTDRog8o2KcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036233;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3ExCygcNUxdQ8nb08Sth9LUPfbF+uJWaDW0FxTaA3T0=;
-	b=nZzUx4iKy6o/BammcYz3UIzwsT40Yf6ZJAry3o9KomwIFfrIg3JGDIpn4UNka1ucGIEk
-	 n3DUm2b455KPRUXzoTmsHtrygMhu9VAiQKaJmh8pn1y2Nj/Hb5wJwPWfD4Cj1Hu4l+ahO
-	 4bGAyANBvK1bft16PQBllNXEhrIx9/XUa4kC3GVmu0nBm0Y9xirsAr7RnE7G+/iRumVof
-	 f4WRiCP2CNj+iCJTCszgg2O9oIfsbZ3fR7iwLmJ3rbLV+gy/Rsh+iub6dbpWH04b3l0nU
-	 eqGsxNpqgu8/TNp8AJqqnKQ6BCZ9GPbiy71kaTSBy717bKVpzOPiADisSY2h0lsIT/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036236;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=GNEdx8Hh/4jTJiSYxBN5oyPbOlpD33GJW+usAUyt3Jg=;
+	b=qrALrc4XXzGUkh+xP5V0zRNY1OWj0Dc7pvYIj6Cgf1GSapr0SOpblayo8M5MqSzKSAqC
+	 b/nHkoLV80K606VPrOZT/qJ9IyqrfALrT5/LMx/c1whUbpIq8lT4MlZjHcylY38O72Nyq
+	 vqY8eCl8zCdPdF0Jo5FUSJ7SSNKFKd8DkPVwUgnSWHoNdvSV+xVQAL012+vgyyLZ9l7W6
+	 tgghiSz6f9rm5/CpPmgT0xEPURk6IH5ru4McwwXNZBaBHrxf1XRB86kabwj0yb5BmtKKx
+	 L2IiZYkhh6nAeMvvGmMX5VU16W3M0gI8OeicjG6tanFdQhpT3iwN8ijxNVmBSv/4U5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=U4eC7L5E;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLyBmKL7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12BDC606A325;
-	Mon, 30 Nov 2026 10:57:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12BDC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11257606A32C;
+	Mon, 30 Nov 2026 10:57:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=U4eC7L5E
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=3ExCygcNUxdQ8nb08Sth9LUPfbF+uJWaDW0FxTaA3T0=; b=U4eC7L5EsdhSKqHYxBGegGhhmm
-	eYu6Op1y3MzVWo7l6O4nlL7mzktQc/bz8hm1eq4YvbycfHNbrZU5U2/yNv1yP85eh9N0U+aVWDUKr
-	Pk1KPUDZy0QpKfyQWtuqy5PQSDGAn6Tc5dKmtPNrhSwEFquSnxpH7HVJ3SGDOuSv8sYvAdHA//BDb
-	+5GAKImVMxazu7U6K04F9CagMt1av+F9ls9bWLJdQA0bu9QV55sowfKxJCGDvOg3bWyLrd7Cg8iFR
-	QVmWeKBaKNU+uvOjIEXD2ZzIMOTrXyIW7vy4yaPD0wrF/lTAzUA+FQAhs2Ukq7ZAWMLZGhoIERh9D
-	Kvs7qYF9Kv58/i3AMcK39gitSy1J8v7Eu5kBsMP5DEQccDDGUgGRZImMW7vychMHxsqgltpMvBPgX
-	EzrOsT8pVhPANNNIa/w77fTZefH9LGVW1iU6qeYQFP9o8yHqPCIOMVov91UWkFdjwTX+y4Ka9w5zA
-	1GwWi55e5AyO1AtudMZl1a6b;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xXz4F-000000026FB-25dr;
-	Mon, 30 Nov 2026 10:57:08 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Tom Talpey <tom@talpey.com>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Subject: [PATCH v4 07/19] smb: smbdirect: use separate cqes for MR registration and invalidation
-Date: Mon, 30 Nov 2026 11:55:54 +0100
-Message-ID: <5677668ffeacc291a6172af5b513942d927c0e0a.1796036054.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796036054.git.metze@samba.org>
-References: <cover.1796036054.git.metze@samba.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HLyBmKL7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BA8B1F00939;
+	Mon, 30 Nov 2026 10:57:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796036235;
+	bh=GNEdx8Hh/4jTJiSYxBN5oyPbOlpD33GJW+usAUyt3Jg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=HLyBmKL7ahk6JRUDptFuhIxphlMBDcIBee/+DqA6wgHNE1BkxG4mKc7DkmjOZCAuM
+	 PeMZlx2uKoHCV/JUAvt2y2kMIT3w4h1i8dHAIXjsB7R27r7kO1RaXnm2iQNeDEwV0u
+	 k7DyarbFM6OVaJQKFLkg5TcAnTJT1ZPekpXEEIyF200wvsXDaWTzXjpfHISjxVuRBT
+	 cuDbPAWVwE+NFcLwsug5nqVSDZUcAYrQ+roALZIeWnU1VjY88rQl0HQhBp2DYrnaG6
+	 4z69wc/EjCdh0s1/50kQT6/ygRoayVZdxuHoRI7BucKwntdUTP7FJWRENG/gXQsJOv
+	 Cw9Lh70URZKAQ==
+Message-ID: <69909d41-2221-41ef-9f49-915cd69f654b@kernel.org>
+Date: Mon, 30 Nov 2026 11:57:07 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,105 +51,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iov_iter: Fix direct I/O across compatible device pgmaps
+To: Naman Jain <namjain@linux.microsoft.com>, Christoph Hellwig <hch@lst.de>,
+ Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>
+Cc: Oscar Salvador <osalvador@suse.de>, Logan Gunthorpe
+ <logang@deltatee.com>, Leon Romanovsky <leon@kernel.org>,
+ Keith Busch <kbusch@kernel.org>, linux-block@vger.kernel.org,
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+References: <20261126053433.88531-1-namjain@linux.microsoft.com>
+ <5cc60faa-002c-4c96-97e3-46d3002718c9@kernel.org>
+ <74edd490-26bd-41a4-81ee-cd18b9f28154@linux.microsoft.com>
+ <06ea7db8-51d1-49e0-8592-300d084ea5fd@kernel.org>
+ <20488a10-37a1-44a6-986d-e92dca87dd01@linux.microsoft.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
+ dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
+ QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
+ XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
+ Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
+ PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
+ WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
+ UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
+ jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
+ B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
+ ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
+ AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
+ 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
+ g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
+ ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
+ 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
+ /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
+ jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
+ DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
+ HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
+ 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
+ LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
+ 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
+ VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
+ /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
+ iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
+ 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
+ zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
+ azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
+ FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
+ sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
+ 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
+ EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
+ IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
+ 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
+ Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
+ sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
+ yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
+ 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
+ r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
+ 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
+ CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
+ qIws/H2t
+In-Reply-To: <20488a10-37a1-44a6-986d-e92dca87dd01@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-smbdirect_connection_register_mr_io() posts a signaled IB_WR_REG_MR
-with mr->cqe.done = smbdirect_connection_mr_io_register_done, and
-smbdirect_connection_deregister_mr_io() reused the same mr->cqe for
-IB_WR_LOCAL_INV, overwriting cqe.done with
-smbdirect_connection_mr_io_local_inv_done.
+On 11/30/26 05:44, Naman Jain wrote:
+> 
+> 
+> On 11/29/2026 4:02 PM, David Hildenbrand (Arm) wrote:
+>> On 11/27/26 05:05, Naman Jain wrote:
+>>>
+>>>
+>>>
+>>> IIUC, you want me to change this comment to kernel doc, something like this.
+>>>
+>>> /**
+>>>    * zone_device_pages_compatible() - Check if pages can share a bio
+>>>    * @a: First page
+>>>    * @b: Second page
+>>>    *
+>>>    * Check if two pages from potentially different zone device pgmaps can
+>>>    * coexist as separate bvec entries in the same bio.
+>>>    *
+>>>    * The block DMA iterator (blk_dma_map_iter_start()) caches the P2PDMA
+>>>    * mapping state from the first segment and applies it to all subsequent
+>>>    * segments, so P2PDMA pages from different pgmaps must not be mixed in
+>>>    * the same bio.
+>>>    *
+>>>    * Other zone device types (FS_DAX, GENERIC) use the same dma_map_phys()
+>>>    * path as normal RAM.  PRIVATE and COHERENT pages never appear in bios.
+>>>    *
+>>>    * Return: %true if the pages can coexist as separate bvec entries in the
+>>>    * same bio, otherwise %false.
+>>>    */
+>>>
+>>> I can do that in next version. Thanks.
+>>
+>>
+>> Yeah, can we rename the function while moving it? in bio.h the "bio" context was
+>> quite clear. In memremap.h it's a bit weird.
+>>
+>> If this is all about bios, I'd squeeze that into the filename and make it
+>> clearer for *what* they are compatible.
+>>
+> 
+> zone_device_pages_bio_compatible() is an alternative. Please let me know
+> if this looks good.
 
-If the deregistration happens before the REG_MR completion was
-polled, that completion already ran local_inv_done(): it set the mr
-to SMBDIRECT_MR_INVALIDATED and completed invalidate_done too early,
-so the mr went back to SMBDIRECT_MR_READY (and ready.count++) while
-the LOCAL_INV was still outstanding. Its real completion later set the
-already reused mr to SMBDIRECT_MR_INVALIDATED again, leaving
-ready.count counting mrs that are no longer READY, which can make
-smbdirect_connection_get_mr_io() spin forever.
+Yeah, something like that is clearer.
 
-Rename mr->cqe to mr->reg_cqe and add a separate mr->inv_cqe for the
-LOCAL_INV.
-
-Fixes: c7398583340a ("CIFS: SMBD: Implement RDMA memory registration")
-Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Reviewed-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
- fs/smb/smbdirect/mr.c     | 12 ++++++------
- fs/smb/smbdirect/socket.h |  9 ++++++++-
- 2 files changed, 14 insertions(+), 7 deletions(-)
-
-diff --git a/fs/smb/smbdirect/mr.c b/fs/smb/smbdirect/mr.c
-index 775c47c98da7..6c37206474bb 100644
---- a/fs/smb/smbdirect/mr.c
-+++ b/fs/smb/smbdirect/mr.c
-@@ -242,7 +242,7 @@ smbdirect_connection_get_mr_io(struct smbdirect_socket *sc)
- static void smbdirect_connection_mr_io_register_done(struct ib_cq *cq, struct ib_wc *wc)
- {
- 	struct smbdirect_mr_io *mr =
--		container_of(wc->wr_cqe, struct smbdirect_mr_io, cqe);
-+		container_of(wc->wr_cqe, struct smbdirect_mr_io, reg_cqe);
- 	struct smbdirect_socket *sc = mr->socket;
- 
- 	if (wc->status != IB_WC_SUCCESS) {
-@@ -256,7 +256,7 @@ static void smbdirect_connection_mr_io_register_done(struct ib_cq *cq, struct ib
- static void smbdirect_connection_mr_io_local_inv_done(struct ib_cq *cq, struct ib_wc *wc)
- {
- 	struct smbdirect_mr_io *mr =
--		container_of(wc->wr_cqe, struct smbdirect_mr_io, cqe);
-+		container_of(wc->wr_cqe, struct smbdirect_mr_io, inv_cqe);
- 	struct smbdirect_socket *sc = mr->socket;
- 
- 	mr->state = SMBDIRECT_MR_INVALIDATED;
-@@ -398,8 +398,8 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
- 		ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
- 	reg_wr = &mr->wr;
- 	reg_wr->wr.opcode = IB_WR_REG_MR;
--	mr->cqe.done = smbdirect_connection_mr_io_register_done;
--	reg_wr->wr.wr_cqe = &mr->cqe;
-+	mr->reg_cqe.done = smbdirect_connection_mr_io_register_done;
-+	reg_wr->wr.wr_cqe = &mr->reg_cqe;
- 	reg_wr->wr.num_sge = 0;
- 	reg_wr->wr.send_flags = IB_SEND_SIGNALED;
- 	reg_wr->mr = mr->mr;
-@@ -520,8 +520,8 @@ void smbdirect_connection_deregister_mr_io(struct smbdirect_mr_io *mr)
- 
- 		/* Need to finish local invalidation before returning */
- 		wr->opcode = IB_WR_LOCAL_INV;
--		mr->cqe.done = smbdirect_connection_mr_io_local_inv_done;
--		wr->wr_cqe = &mr->cqe;
-+		mr->inv_cqe.done = smbdirect_connection_mr_io_local_inv_done;
-+		wr->wr_cqe = &mr->inv_cqe;
- 		wr->num_sge = 0;
- 		wr->ex.invalidate_rkey = mr->mr->rkey;
- 		wr->send_flags = IB_SEND_SIGNALED;
-diff --git a/fs/smb/smbdirect/socket.h b/fs/smb/smbdirect/socket.h
-index 4dcbd9c86aaf..1fc4aebcdda5 100644
---- a/fs/smb/smbdirect/socket.h
-+++ b/fs/smb/smbdirect/socket.h
-@@ -826,7 +826,14 @@ enum smbdirect_mr_state {
- 
- struct smbdirect_mr_io {
- 	struct smbdirect_socket *socket;
--	struct ib_cqe cqe;
-+	/*
-+	 * Separate completion entries for IB_WR_REG_MR and IB_WR_LOCAL_INV:
-+	 * smbdirect_connection_deregister_mr_io() can post the LOCAL_INV
-+	 * before the REG_MR completion was polled, and with a shared entry
-+	 * that completion would then already run the LOCAL_INV handler.
-+	 */
-+	struct ib_cqe reg_cqe;
-+	struct ib_cqe inv_cqe;
- 
- 	/*
- 	 * We can have up to two references:
 -- 
-2.43.0
+Cheers,
 
+David
