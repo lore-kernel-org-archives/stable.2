@@ -1,93 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.97
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796041974;
-	b=Z8hpBqLUFjeMCuLjiGl6FUzTvhebbFwHQoUDlagU44avmIEJlxcQHj3LGL6zc+N9IVP9
-	 b0hSHut/GyKUF1n/V6qKSpnYX3doj+FyIrk++LR8cZ6CHIEUnhQQ5WrL6wUYAAIX4SD+H
-	 /Js8DHbs885ZR13Jr+wYYuKBKd/ahgb6FnNBUBXz7iJVRYtlllfCWuhcv5gyLnRwlQ2Kf
-	 jf2Dhp2o84yA0vhkJ2ILqmB/BVhNOJCiQt6Kc3GASSeYyUESBuU2ciUExXcHFuN+WOfYY
-	 q0+3vjNvj3Ftfa6CBo2/DBEI1HagnCGaYhbYYdce04QkcFuMG7dVnLextds7rQOB83Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041974;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=SogUIAYvwXKV350MBLF1JdTHY2J9lJFwn1RJsdMiphQ=;
-	b=EFh4HFIOlTGBd0fCHgIKRpALhaTfg7/9xdb8Yg/8fimQ5Nbc5NzTYEBgkSgeFHDyJZod
-	 0fjRfnSnk4zG7A1sDi6Nkwt07/47sP0rLSNr+iscfcMznzaFznzqpdOZkCDFpzk5J2tAT
-	 QAKtBZhyzvr8uIeq+FoGBF7OkHvX3ANF1p0CZYwUYjDYjGIaf0z1Lb91fsCKnTc8L9qqJ
-	 A9tj29h4J6d27CCJP44cIjTXJxrrCDRC98sSNoTnIkU9ak+OOeTlx9/r2MoeDIMAgei46
-	 ISCDxuMx6zEgNsN42wRglgr7kv4qVB+rNOwI3ZNjWg8N6Wq8VO/XaHBKnkqEs2pCnkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=valinux.co.jp;
-	spf=pass smtp.mailfrom=valinux.co.jp;
-	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=Fblu8DQR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.97
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11020097.outbound.protection.outlook.com [52.101.228.97])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796041994;
+	b=OKhZfWgKATOT/Ssxp9cG5t7RRPPuXKA9gB5p6vATxabr+MTfjCQBVt59m0L2FK/lRPw5
+	 uGb7N9gIJwZlqYhUgFk26XIYgPPuy/cPhkP5RKhpr+JFYDTo+4a/K06fIpgiirD0pqT3V
+	 XQjJ+a4YvfX+eLfA4RrmB6cV2VTHkmP/qdGAg9gHrDK7MreSyi/C+E4Mb7A7vzRXjX1So
+	 3ZYLu6W4KTQlhweBFSg1NYDDFnYk3j55FxXN7N+zDDIzrty5qjPuCrdJkWgtMg8uGZgOZ
+	 gP3xUgFrflj6LNSmbHiDlrjESwiRlEi8VNglq5cVuewk83aQ7kKkzCLn9LQMOvOegdA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041994;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:To:Cc:
+	 References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=wpcNWUOmyOSrH71dW6p4x17B9V8nrsLbfnkoS1kC5Y8=;
+	b=J+Y1sM5+cza/rTQCSMUiP4CCsY4vt68W7vHl83eykPX89Wbu3LYfmCKGjKpWC8oV4jHh
+	 AjFu5YnFO/DSR7sbY27IsYkng34Lrmsbqd1h09Pwswsq6wf+1WH9AUUz+MEonTanlHjG+
+	 6ahSIVkz1mFleuDXtzekVJ26PQD/taSggbwguHyGJbxEeAyrOyXoTuiacjzAlHYip1TrH
+	 P6KyokXnqSt0KcDEnVpOfo07GP3w8xQFZ7iZJasUSogmDZAZwHbVW1aohH+NLZgg6r9Ks
+	 nGQCx3z4zZpHFV8B7LIZQ9mU/DctuWIQVdrnJdDVonYO7GBgNrmkF5Z4ppNGGyK+kDw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmboXxl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658BA606A331;
-	Mon, 30 Nov 2026 12:32:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 658BA606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB72606A330;
+	Mon, 30 Nov 2026 12:33:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=Fblu8DQR
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HIGhjoNeFrdAC7A66MI09KcZvXm9G5lVpH+Lv1xW/e65u9qdLmbp1kHm8Ci30b0Dy7SViY8TAxQKv5IFffLM3By+slcxqFf/8eWKFwzCLWRs2YJVWVV5pMmtOvaPJTqq4+ZssH7Un89oRm59NsIHxGzIHJ4SR4J16S203KaMNo+hRiZ+T8/wRTxLW+i08s4hZUQ8EDYSiNrCt7BSeo298Nsg9D+kNKJ/9bmP2wn6XDR7SW+QwzIoDtXV5g338nOeboohPEe085ttpy5CiA1/RV+Pt7i3azxE0tMu9oiwjZvvu6JPCwKWNjZ0XXSStuM/cRapuvF0zRJwlsKUFBPKYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SogUIAYvwXKV350MBLF1JdTHY2J9lJFwn1RJsdMiphQ=;
- b=KsI4f+m7GVsmPOHdGcrox/dh/hM5nDVHBTJnI2fizsKALka2VRpSa6AyYOnzO4gEapl5RtmHXd6d/Xx5rq7zrUKuf7o5wyzEY3oR6jpf5xQJaLXLOF6bFOuoYuHDoxvsXyZ62q605rzd/2hw4LiulwAtsG5WXmdgvw9IYIEOXrfjiG2YExatp0b7RoS5G5nwo2Gsyw9mf3VoPy49Zbwr45NyTziGqj5yJ4wM5LPxmnTXiuD1M5O+DFiUSItdlu5fVl444S4MhWU2Y1RJHqLW0BjyV7rGhCUB6pcVBZsDbr5IXKD6ZiGm9L6frBwqeZGYyGXPKlkGnWVtou38FudNkQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
- header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SogUIAYvwXKV350MBLF1JdTHY2J9lJFwn1RJsdMiphQ=;
- b=Fblu8DQROnjPD477v+GgBWgzgYKSCjJ7K+UJd8kFip+jalKWInB28PQy86hGsYFE+o2s/JA2DscWEyzoauPQrS2QwGf2Mk0xkEpz5UxpBw5vkmR8oO3tNajIMPd8ecpBLDLdUyQtbdjNBbpOmIJy2OoQuRnG18iAkqrDR2n2y4U=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=valinux.co.jp;
-Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
- by TY4P286MB5409.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:264::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 12:32:49 +0000
-Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- ([fe80::cce5:2aa8:53f9:dba9%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 12:32:49 +0000
-Date: Mon, 30 Nov 2026 21:32:47 +0900
-From: Koichiro Den <den@valinux.co.jp>
-To: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
-Cc: Jon Mason <jdmason@kudzu.us>, Dave Jiang <dave.jiang@intel.com>, 
-	Allen Hubbe <allenbh@gmail.com>, ntb@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	regressions@lists.linux.dev, yangqixiao <yangqixiao@inspur.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v2] ntb: ntb_tool: accept hexadecimal addresses in
- peer_mw_trans again
-Message-ID: <aw1hCuLuy095Js8m@z790sl>
-References: <20261127154157.3541-1-kaynak.oguzhan0@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127154157.3541-1-kaynak.oguzhan0@gmail.com>
-X-ClientProxiedBy: TYWPR01CA0047.jpnprd01.prod.outlook.com
- (2603:1096:400:17f::12) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:325::11)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTmboXxl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 914261F008A0;
+	Mon, 30 Nov 2026 12:33:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796041993;
+	bh=wpcNWUOmyOSrH71dW6p4x17B9V8nrsLbfnkoS1kC5Y8=;
+	h=Date:To:Cc:References:Subject:From:In-Reply-To;
+	b=LTmboXxlLJ/eTcNt7OHcQv6DBXPgHpnXA6Gye/GqFzPvzVjSw1xqwc01KobjiQ6Rk
+	 xGfTehag3nl1kjn9jEpTyYURoKLSKlTpvy50j8pukEaeim0DQ+T0ZiRHgWNDhhsSvh
+	 8ZuCRGAVTtaQUbkBxBeWoq0BNBld3NGQUFCYq0qGcYB0uhadq9nDVVtmI4Z7aiM0yQ
+	 wvBm0g7DFA58HLcFPBv19vrczpWKAtUsRsZy7AdizHUL0bKbQ69/GkjRJi6fGp3eFn
+	 Aq7J4SgALXHYvvQdgvfMroSNYzbh4Rhc3rjSFjxNX/iL4K/5/DwUkCXQr6FFcEc2v8
+	 TfMtkKoqnp6nQ==
+Message-ID: <f9b77868-64ed-4dc9-a0ac-17dae43d4041@kernel.org>
+Date: Mon, 30 Nov 2026 13:33:08 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,154 +51,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|TY4P286MB5409:EE_
-X-MS-Office365-Filtering-Correlation-Id: a69a4b35-315e-46d5-979c-08df4ede0b68
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|376014|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261021121427099003|261021123027099003|261021135927099003|261022105027099003|261009223027099003|18002099003|22082099003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	GwgtjHcGuj4n6IwIymnVgfN7gZgM5ccX+LC78qcYwwwRdXkNsQKDYnpz5uzhvQGDgzxmDiJm8MAAOAH4VH1tLqIm1dUnEAZga/7vH0yxWDTyZclrevnfmUNZbc+tcY0SIlb1YJkFy45xC0WbSpAT16923Eimao9u+sHDmjVs/GodeYOQ8UWaK+c4QA+x6dTsoW4T6nS54un+KgRTnqcP4FKyZRwRS3j5kshl7HxNjIp8/8s9A01LPEPk4yiPTEXAm0xNrKmMqYqJ04CVZlZqT6SE5cJSRwCFNhW9X1HoY3Vso23SWojJRVGSnIJhqojeq1TLdF1QDzW4ox0CZrBHWTeLpNq+DJmgGUuhaB2cUVYUwfyBHNIpZuJqUa7l1btY5DvtskclW+SZDpE/YhTm0EcDCMWDrDkmoyLJYoy6+fN/8yd9Moyruxoitela7ojtCUJuDUGBDrM8h6ycK3YJtCu9I7wK1Q4jmKq5maL9EaRnkUCsSaaabMELxNGmAf7kSOAUTHVsGEY0Kn5w3mXw5Mt+O1VrgKiPu4aEr9NcZ+PJ2qDPsqwYFqe2Ck3SZOe+3zOkaCvcpY6Zb+vNeXxcAMmB/FQIyZa/r6yLT5pHR+KJjUguDZUjEI/IIYhCEUO2
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021121427099003)(261021123027099003)(261021135927099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(6133799003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?dyr3qf4CebHjgVLg2l4epchpoPt1OKLHR+Ft/Q7wW4zVk2TaLBO1NxLhj46F?=
- =?us-ascii?Q?nL0GURyLkWJjbWsyx5EpFZGnKRTtjLpbosJMOZ5JtD/+uXyYFWop+CYSxTPF?=
- =?us-ascii?Q?Mqsqd0Fhe08ffz7yFhmaRV314GtsxPGTQaTC9QQQS6Ezm5eRZ1kknGiLkeRM?=
- =?us-ascii?Q?rtLEA/AbBjPvIA8m9aDTTKtT4LtotDtx72lsZ6ZsUDCAGWGZmb+dIh1IrtbL?=
- =?us-ascii?Q?RNBjU2RVXUuYuQrC6ESX1SaKX0AsdqBgCqQdlaRNwGk92o96h9CpsqWCWOi2?=
- =?us-ascii?Q?E3rsXdm3FbuMWwaJn0xVVS+PGvlH7ON9MF+HGUo1wtO9/UqwMoNuKgGuEB8m?=
- =?us-ascii?Q?6FxCwcQJy3u9rtwzy/UkiQPBLAOGPbFV+XeWft6bnaXTzP4xs8woZ93kNnGY?=
- =?us-ascii?Q?WwbBnIBmYp8MXVxon/vq+FVaLHza4JewLUOPs2YMUlbX/pMT7JvRdzd67HRB?=
- =?us-ascii?Q?+vvuc/1F2Tm1AkkIP3LFyFzVdNpVagK6vgDymCm9PdREEV2yirYmGIph/XXo?=
- =?us-ascii?Q?1X8mZ3IUBUMKibSUAMRSDRQKkzBbejevidL/RWKzysNksG/zT/roeBg4QHGz?=
- =?us-ascii?Q?bgFjczSjKWAKEucAmZ6bOchDc5bMuZ6WU+fKoDKfBnY4I31uXkygvgGJjjep?=
- =?us-ascii?Q?tSQBH98kiFo2wnYxrSqWHESVS7IhC+S+Kz13FjxsS4phdif+9HYIA81GxkDY?=
- =?us-ascii?Q?BExQepI8tpEceoBSObhwwNCWqR7dgaiz5reX1bgh9eNvSeB7d8a/CbZp38ul?=
- =?us-ascii?Q?hiRjlJCPz2YlQFsHnanSzoik6WliRLt6gmPl6v/GFDuarl4l0OmMQfKMmnhN?=
- =?us-ascii?Q?LB2eN6Wdu1lLLo4k2Hi101A+NU4oDr/2I6cT2JyPYO6SyyIchLOM1oB1LP+S?=
- =?us-ascii?Q?33GClJ02+CeZc6zwB+J56a/lTXSVXuAuvcAE+FgMiOoivjR9bn2+7qmsS3TZ?=
- =?us-ascii?Q?SUVxpMF3NOXTzGA2r4332HRWGJrfj4Wm7AO5gdWcFyUmTxhLjpqxbe3wSz59?=
- =?us-ascii?Q?rEbF5KNs1zIl/doHqbYBTeTZH9U/i+Te6zYanpwPjyUCL8/lThoUO4rFhXnS?=
- =?us-ascii?Q?/sc0gMGaFM5Rpf9PlMp1CUdS1KeR4dGTgiNZAmXGZVwJHjq/Ku8R9vYxFyKM?=
- =?us-ascii?Q?syodS7E6or9wzKlgPoJOBUIpfH4LgcIMxdgcvqTKI11CBj6m3lLrJq+MT+jn?=
- =?us-ascii?Q?0Be9SFLeBEScTwFc8iBO1cA6drHbOdA7tabMN6TjxqH0WmtYFcUKnPj0zNmd?=
- =?us-ascii?Q?dvOKkVYoY7v/RDTeIr7aKmdlmaoAmWjJ4DR+7H1anfTYYW9p9894Cub0r84b?=
- =?us-ascii?Q?QJ1udcnXlZjkvSbIkqiVShdZUC/TCFZKfvKobr2CCZbtZ50LMqbDFFh/iGhS?=
- =?us-ascii?Q?v51y8Xd5ppm0lVPm0E0VpdJ44geGbXbVO+3i7bfgZOwevjJqOIKA0S1WI/DC?=
- =?us-ascii?Q?KMs3ufaInyCNFYG0HDiogEm7SXmfVfwMnPKGFJFiUpKlvR1F+w74dkjAwvDA?=
- =?us-ascii?Q?RDi3n9wD3oC7pT4i0uWJ1fLSkvQBBPuRu8BPn41eCf7gbepAfva6zLPUBzOo?=
- =?us-ascii?Q?9ecgflmI/vZAIQ9PC8dq7D5ahRSjFc8PS/emoh/5O97eBPA0hn3yi0bD++A4?=
- =?us-ascii?Q?oNJ48VwgWlj15wTItemMAMcwXMcGclHP87jjr+AlXiHBgJkgwsSRXxsOJqv3?=
- =?us-ascii?Q?5uPUDxzjwXEAd01cEuyrzKuE9dOZbBUj3UYA1Fyu1FLjV4C3uBI9k7KmEegN?=
- =?us-ascii?Q?Ub1w1luc+VxNuF/uIKhaGGLM/xuniVsNuogwms7k/C8A94Q7W7F5?=
-X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: a69a4b35-315e-46d5-979c-08df4ede0b68
-X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 12:32:49.3824
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ImauVPyF7vFpI9Zc1UJq9IpXgO1L2jzsYw/PlzLVYe00N14lQSh1it+LIrglrWzutW5G21425WAuieCjqQSZJw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY4P286MB5409
+To: ukleinek@kernel.org
+Cc: ed.blake@sondrel.com, lgs201920130244@gmail.com,
+ linux-kernel@vger.kernel.org, linux-pwm@vger.kernel.org, rafael@kernel.org,
+ stable@vger.kernel.org, thierry.reding@gmail.com
+References: <aw1glnQQMZoul459@monoceros>
+Subject: Re: [PATCH] pwm: img: stop using autosuspend on remove
+Content-Language: en-US
+From: Joshua Crofts <crofts@kernel.org>
+In-Reply-To: <aw1glnQQMZoul459@monoceros>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 06:41:57PM +0300, Oguzhan KAYNAK wrote:
-> Commit 21fbdc4d0b1e ("ntb/ntb_tool: correct sscanf format for u64 and
-> size_t in tool_peer_mw_trans_write") changed the format of the
-> peer_mw_trans parser from "%lli:%zi" to "%llu:%zu". Unlike %lli, the
-> kernel's vsscanf() parses %llu in base 10 only, so an address written in
-> hexadecimal is read as 0, the ':' in the format no longer matches, and
-> the write fails with -EINVAL.
+On Fri, Sep 18, 2026 at 11:30:17AM +0800, Guangshuo Li wrote:
+> img_pwm_probe() enables runtime PM autosuspend with
+> pm_runtime_use_autosuspend(). The probe failure path disables
+> autosuspend again, but the remove path only disables runtime PM.
 > 
-> This breaks the usage documented at the top of ntb_tool.c
-> ("echo 0xADD0BA5E:16384 > $DBG_DIR/peer0/peer_mw_trans0") and the NTB
-> selftest. tools/testing/selftests/ntb/ntb_test.sh writes back the "DMA
-> Address" that mw_trans<N> prints with %pad, i.e. in hexadecimal. As the
-> address format comes from ntb_tool itself, the first memory window test
-> fails this way independent of the NTB hardware driver:
+> As a result, the runtime PM autosuspend setting is left enabled after
+> the driver is unbound.
 > 
->   Running mw0 tests on: 0000:00:04.0 /  0000:00:05.0
->   ntb_test.sh: line 117: echo: write error: Invalid argument
+> Call pm_runtime_dont_use_autosuspend() from img_pwm_remove() to undo
+> the setting established during probe, matching the probe error path
+> and the runtime PM API requirements.
 > 
-> Split the input at the ':' and parse the address with kstrtou64() in
-> base 0, which accepts decimal and hexadecimal. A negative address stays
-> rejected, as it is since that commit. The size is parsed with %zu as
-> before.
+> This issue was found by manual code inspection.
 > 
-> Found by running the NTB selftest against a virtual NTB device in
-> QEMU; the fix was tested the same way (the unmodified selftest passes,
-> hexadecimal writes to peer_mw_trans0 succeed, and malformed input
-> including a negative address is rejected).
-> 
-> Fixes: 21fbdc4d0b1e ("ntb/ntb_tool: correct sscanf format for u64 and size_t in tool_peer_mw_trans_write")
+> Fixes: e690ae526216 ("pwm: img: Add runtime PM")
 > Cc: stable@vger.kernel.org
-> Cc: regressions@lists.linux.dev
-> Cc: yangqixiao <yangqixiao@inspur.com>
-> Suggested-by: Koichiro Den <den@valinux.co.jp>
-> Assisted-by: LLM
-> Signed-off-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
+> Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
 > ---
-> v2:
-> - Keep rejecting a negative address: split at ':' with strsep() and
->   parse the address with kstrtou64(base 0) instead of going back to
->   %lli (Koichiro Den).
-> - Koichiro's Reviewed-by on v1 is not carried over, as the code changed.
+>  drivers/pwm/pwm-img.c | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> v1: https://lore.kernel.org/all/20261126031506.165973-1-kaynak.oguzhan0@gmail.com/
-> 
->  drivers/ntb/test/ntb_tool.c | 15 ++++++++++++---
->  1 file changed, 12 insertions(+), 3 deletions(-)
-> 
-> --- a/drivers/ntb/test/ntb_tool.c
-> +++ b/drivers/ntb/test/ntb_tool.c
-> @@ -927,7 +927,8 @@ static ssize_t tool_peer_mw_trans_write(
->  	struct tool_mw *outmw = outmw_wrap->mw;
->  	size_t buf_size, wsize;
->  	char buf[TOOL_BUF_LEN];
-> -	int ret, n;
-> +	char *addr_str, *size_str;
-> +	int ret;
->  	u64 addr;
+> diff --git a/drivers/pwm/pwm-img.c b/drivers/pwm/pwm-img.c
+> index 91e0b19f0c08..c0747f5e0020 100644
+> --- a/drivers/pwm/pwm-img.c
+> +++ b/drivers/pwm/pwm-img.c
+> @@ -339,6 +339,7 @@ static void img_pwm_remove(struct platform_device *pdev)
+>  	struct pwm_chip *chip = platform_get_drvdata(pdev);
 >  
->  	buf_size = min(size, (sizeof(buf) - 1));
-> @@ -936,8 +937,16 @@ static ssize_t tool_peer_mw_trans_write(
->  
->  	buf[buf_size] = '\0';
->  
-> -	n = sscanf(buf, "%llu:%zu", &addr, &wsize);
-> -	if (n != 2)
-> +	size_str = buf;
-> +	addr_str = strsep(&size_str, ":");
-> +	if (!size_str)
-> +		return -EINVAL;
-> +
-> +	ret = kstrtou64(addr_str, 0, &addr);
-> +	if (ret)
-> +		return ret;
-> +
-> +	if (sscanf(size_str, "%zu", &wsize) != 1)
+>  	pm_runtime_disable(&pdev->dev);
+> +	pm_runtime_dont_use_autosuspend(&pdev->dev);
 
-With v2, "0x1000:0x1000" now just clears the MW and returns success.
-Shouldn't that only happen when the whole size field really represents zero
-(e.g. "0x1000:0")?
+No need to add this as I added a change [1] that causes dont_use_autosuspend() to
+be called on driver exit.
 
-My first thought was to use kstrtou64(.., 0, ..) for both fields. But should
-"010" mean 8 or 10? Looking into it, it seems that "010:010" was (8, 8) before
-21fbdc4d0b1e, is (10, 10) on mainline, and would be (8, 10) with v2.. :(
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=d1706f9da9f40dffe8621cc0ee03b847f41f1d6d
 
-I think the choice of base is the maintainer's call, but AFAIC it would be nice
-to document whichever rule we settle on.
+-- 
+Kind regards,
+Joshua Crofts
 
-Best regards,
-Koichiro Den
-
->  		return -EINVAL;
->  
->  	tool_free_peer_mw(outmw->tc, outmw->widx);
-> -- 
-> 2.34.1
-> 
