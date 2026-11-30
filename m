@@ -1,83 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796073559;
-	b=AcAD42KD7/AqYh9qllo9PCiJyEbLdFDDLMMdypgGsnfnKLAGfBzekfFGpE7G8L95OD/q
-	 Jn81XMUZlyVdNSeE9f5zFREJAcoGXOobOeETBIyx9O743kLLOLq4SG2WaKZuHUzutKz8s
-	 DNqHgsCFCWA+F3k0R4hhJEdxBp14rHyKa5RRopsmYhOvwdtUg5zBsIS/mYvzDeXyenrWM
-	 N304AhSqhWfPKP9ekQCDiC2sgjkL9axpFUjFZWwihJTq2xKtGg1RG91y88JFK6evNzWJO
-	 lcRzUim9kqkXSGY9dW5fvNDCOKN5HEAB3hmIK4dzdg9Wc4VP1qCdUvH30Jx0k+J6ogg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796073559;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KbpsupxyxdWQw/MX1cw0Xp1yDd+4i5f2il9YLg243A0=;
-	b=UgHChAStzkdD2a7zh3aCN6RV07GKb0iezlcto5+QLYFXgNWXpu/Yt7xhCZLKs1MYDEEf
-	 Opcvh57Su/evs2yPRoqPSLV4BiBe48FRi2og6337yem52cw6S9YolxjU2LDynlW+Hx5K1
-	 eNGS3fx8EIGRjiSSHogK9/TXEC2ITyC1ak7mhtUFBQxtP+ksuleLOlc2IU8KOdzLGF4cw
-	 lclQmyEjkIobUBHgm93bBri+aIXlqCbh3b6+piVREFBm1wp68tu58qSYxNmTh2bzwJtjI
-	 /VGs/pO9jwZjqz9IK7HcHmVR0RkNLgwwSoSfZSHKOo/UuPuLwqKlffKk63dIsaq4TLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kv6lnnRl;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796073706;
+	b=zD1/qxT7K7eyagvieST+BtcsAkk8SH88O7L/lf6o4y7K4wJtBH+7gW8vpdXcQNtShITW
+	 xVGVtsxzWC80T1FLhKYsjW70eLgZ14fDHgL1lqejbepgF0siFqC6KoudvTc2F90rwY8gS
+	 ximO8dl4Lid1Vqm5IExCUd2worFITKJlu34ZONOIViGG8TdS3Yw4wgY4MypphJL4pfdg+
+	 TlofZI45iYVztFo+nIDmy6PpljwZkx5FR29UNLOkqf40RKzDMQz2qpKZliWMJOzhY6XlE
+	 27ezo/c51fgPTbLmrMP2lQcPGt+qitxBg+CRSeI+pDh2NaMP6FvvYtjqPMAZR2WtQsg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796073706;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yFjM1dQcwQ53NyauMoKMf1mlblsYvxGhhiem9XBAiLc=;
+	b=XypcGZDy1/hREXiIGW5topzrcVMoVDY/n03zwz0TUcJu/O9cwgeJZUPMuYPuhrQPs49W
+	 Tj/By9cI6ixXOSsOue2mpcHfbeIlLn7lwsDzTubmSSbwW2JAEpbptUWtCnT8u2l8d78vd
+	 SwPcdlFqi/RQgXH1ekRNw/h0LHbr3oKNS9g5U6xZZJc6fOtzmeNXJt7ItTTJ2w9zb3BSR
+	 qJqANvbCTsfEC7bh0Ilj9hf1N6PqSQqfpojgJFT+Kdz2RUo168/saBKPN81J+YlMny3az
+	 W+a1zAtvpK0p7Bw+0qXhRJiiwHRlTNLzgnn36o0CK6KmPhH1AdHPH/Lb4QJE58h6MzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpULZsIu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BC8D606A33A;
-	Mon, 30 Nov 2026 21:19:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BC8D606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EFC606A31A;
+	Mon, 30 Nov 2026 21:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kv6lnnRl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796073559; x=1827609559;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=KbpsupxyxdWQw/MX1cw0Xp1yDd+4i5f2il9YLg243A0=;
-  b=kv6lnnRl4d4cU/gUUWc/t/zyg4J1arHNorUTNQJsnvf37ZL3wrHM2e3s
-   c1JBEN7ISH7vVCH6vV/8x5yTv5TaDu3MbZP+SxFO4JfnzhYSROulx0gQ8
-   tUByr5b34Ll4fVcFzgxE9zwjEHZgRXhR6tYV8OfmfAkJAOrlK+3l9/BbQ
-   Go79P0+D+Z1WnY6Zibxj8iCl6WF+SeKTC/cNQ1NGcub0Tg9kvo8iHnzeb
-   6PkebQkQjZwB9TW35W8mZMF4x+AAVZWMxWX5wCVEYmnvg9CqRDaL3RnzA
-   T2XZh/CNFcsWOl5E51/syYUYtfeL0GhBOqDq4FITQy8xtDwMoqIi7FGe2
-   A==;
-X-CSE-ConnectionGUID: 3t+lSTMDQn2t/6YyYWFR8Q==
-X-CSE-MsgGUID: iytl+DpDQZqvcML8HRGKyA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4989778"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4989778"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 13:19:19 -0800
-X-CSE-ConnectionGUID: /zX/Y026QdO6YHkrXVl+cQ==
-X-CSE-MsgGUID: kfxVHpKpQpe3ZQXr2LZd2A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13166776"
-Received: from chang-linux-3.sc.intel.com (HELO chang-linux-3) ([172.25.66.174])
-  by fmviesa005.fm.intel.com with ESMTP; 30 Nov 2026 13:19:18 -0800
-From: "Chang S. Bae" <chang.seok.bae@intel.com>
-To: linux-kernel@vger.kernel.org
-Cc: x86@kernel.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	weiguixiong@bytedance.com,
-	omermetekaya0@gmail.com,
-	chang.seok.bae@intel.com,
-	stable@vger.kernel.org
-Subject: [PATCH 5/6] x86/fpu: Fix memory leak with dynamic fpstate and exec()
-Date: Mon, 30 Nov 2026 20:51:41 +0000
-Message-ID: <20261130205143.1258369-6-chang.seok.bae@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130205143.1258369-1-chang.seok.bae@intel.com>
-References: <20261130205143.1258369-1-chang.seok.bae@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpULZsIu
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796073705;
+	b=vhhMI/Ci4JIJp2xVeIsJPcX3Dmo2gB8aknbYt1g3TWrDdOftyT9BvdflBZ5mCoAIg2WE
+	 HG54isAx+XA5W8IZEqLJyH3MIl2HWKp+495jpw9eHlMlUzIShvbPxu9aSk+51PIyWfT2v
+	 R+bhUHbwy2kqDGRNGII/uAcuZggQeTgHISTDAg34eKJYuuF4QvvA0Pbv1OlES7kAFHf1O
+	 1GBzGcW6LepKuwTYZbHqoPznmEGxFy32MQwXTbkEK0wi3zz/lcwNS97W7/aqZWoQIbA0H
+	 vx0179MK9EBL3ciCN1HNB+HDlXCyMTnkwb4rb0GNcEq0/EcCz0Hi6rVCnLLoZ7qUbZA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796073705;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yFjM1dQcwQ53NyauMoKMf1mlblsYvxGhhiem9XBAiLc=;
+	b=WVkb7G8+qae36LOiw0UI0SYI2k8WGwy+6ab/kQr/Zt0DtN48VRFvgyw53Aloq+KqPp5G
+	 r8ychCP19r/MBtXn0feOG4HpGTXerQF5k8i7TLJztiI1m97/kcHNtFZGv8P0NbLqde1+4
+	 XKMgfX2il1GZGSY1ctJy2hQZ8H8Uxv5tDXZbY75mdH8wifExXTeZd4kq8fcEAySxRG/hr
+	 xZPwyGSxrohpazRDLqnZpXhwklVpIoSbG2hZPFAzIOHx18jGjhiAurT/lM+mvCmCdA6py
+	 jpfq1lgey1Bykxl+yhM5bvVQYHIHTcAbXPj5/+T+MaXS/CK6LM/+F9N1Wu3J4n3667A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1C3DF1F00897;
+	Mon, 30 Nov 2026 21:21:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796073705;
+	bh=yFjM1dQcwQ53NyauMoKMf1mlblsYvxGhhiem9XBAiLc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=lpULZsIuHNfenQ6Z1XhzymemlchbHP0rx8ugCmhzH/el52qKAMg/5Kw/Pn+aZRex3
+	 DzcOmT5VEn14wogNltc82SyhuL0CauNP23ULgXtNzbg9gCMw2Mpv+Iwk85Rwo+nOQk
+	 L5eOPwYEYxn3vt5jR/4ilD31P4inMrM5NLnuxShIDMgSU+0nTtr3+Fh7BAccBJgj7+
+	 1yl71tDipDmp1PeX/afHeCn30Twott/nqkTZz0FiJfEeuIWq4uZHnzZfD95fKYjuVA
+	 VU7yvKVpZZ4Gn4+Lo9SOamcZWZqBHvNi90UTe1zSeqRjctuFmlMfARokr2lTZ08KOX
+	 5ZI8EUIMgAgrg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 753DC4E9F6;
+	Mon, 30 Nov 2026 21:21:42 +0000 (UTC)
+From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
+Date: Tue, 01 Dec 2026 05:21:35 +0800
+Subject: [PATCH] riscv: dts: sophgo: sophgo-srd3-10: Increase PHY reset
+ deassert delay
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,72 +83,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-srd3-10-phy-reset-v1-1-8ed7d97ee80c@iscas.ac.cn>
+X-B4-Tracking: v=1; b=H4sIAN7oDWsC/x3MPQqAMAxA4atIZgNtxd+riENto2ZRSUQU8e4Wx
+ 2947wElYVLosgeETlbe1gSbZxAWv86EHJPBGVdZZyyqxAKtwX25UUjpwNKPIdSNa2NbQup2oYm
+ v/9kP7/sBvXpb/GMAAAA=
+X-Change-ID: 20261201-srd3-10-phy-reset-5abcc7829d95
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Chen Wang <chen.wang@linux.dev>, 
+ Inochi Amaoto <inochiama@gmail.com>
+Cc: Han Gao <rabenda.cn@gmail.com>, Chen Wang <unicorn_wang@outlook.com>, 
+ devicetree@vger.kernel.org, sophgo@lists.linux.dev, 
+ linux-riscv@lists.infradead.org, stable@vger.kernel.org, 
+ Han Gao <gaohan@iscas.ac.cn>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796073701; l=1560;
+ i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
+ bh=oLAnNr34IbrsmxU9nLjtzb5K5wYzXYPa8xqKvf/nxvw=;
+ b=9HyVrg667FnUZouGTPjfklml7FEPF5SxmkEkhr3nFCyHZ5uPwT3KqKnEEJ24eUCtFD0+x6HQs
+ qq92BtwjiFIDuDIrKTNwt8EHWIiq1I5DWgxmLrRbASXxlonCfRKn1rd
+X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
+ pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
+X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
+ auth_id=1262
+X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Reply-To: gaohan@iscas.ac.cn
+Content-Transfer-Encoding: 7bit
 
-Using an XFD-controlled xfeature can allocate a larger fpstate. On
-exec(), fpstate_reset() replaces fpu->fpstate with the embedded buffer
-without freeing the dynamic allocation. Once the pointer is overwritten,
-the allocation cannot be freed on task exit.
+From: Han Gao <gaohan@iscas.ac.cn>
 
-Free vmalloc'ed area from fpu_reset_fpstate().
+The YT8531 PHY on SRD3-10 is not always ready 10 ms after its reset is
+released. When phylib configures the RGMII delays at that point, MDIO
+reads can still return 0xffff and the RX delay stays at its reset
+value. After the interface is reopened, the link comes up at 1 Gbit/s
+but received traffic is broken.
 
-Fixes: 500afbf645a0 ("x86/fpu/xstate: Add fpstate_realloc()/free()")
-Closes: https://lore.kernel.org/20260929151013.81562-2-weiguixiong@bytedance.com
-Reported-by: Guixiong Wei <weiguixiong@bytedance.com>
-Originally-by: Guixiong Wei <weiguixiong@bytedance.com>
-Signed-off-by: Chang S. Bae <chang.seok.bae@intel.com>
+Increase reset-deassert-us to 50 ms so that the PHY is ready before its
+registers are accessed.
+
+Fixes: 2c7ef3dc129f ("riscv: dts: sophgo: sg2044: Add ethernet control device")
 Cc: stable@vger.kernel.org
+Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- arch/x86/kernel/fpu/core.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+Give the YT8531 PHY on SRD3-10 50 ms after reset deassertion so that
+phylib can reliably program its RGMII delays.
+---
+ arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
-index de746eedfe397..f088b1f8518ea 100644
---- a/arch/x86/kernel/fpu/core.c
-+++ b/arch/x86/kernel/fpu/core.c
-@@ -680,16 +680,28 @@ static int update_fpu_shstk(struct task_struct *dst, unsigned long ssp)
-  * Reset fpstate metadata and register storage to the init values from:
-  *  - fpu_clone() for new task's FPU state
-  *  - fpu_flush_thread() for current
-+ *
-+ * Also, free up the expanded storage.
-  */
- static void fpu_reset_fpstate(struct task_struct *tsk, struct fpu *fpu, bool reset_regs)
- {
-+	struct fpstate *oldfps = NULL;
-+
- 	/* Current must get its register storage reset. */
- 	WARN_ON_ONCE(tsk == current && !reset_regs);
- 
--	if (tsk == current)
-+	/* New tasks must have a null pointer from arch_dup_task_struct() */
-+	WARN_ON_ONCE(tsk != current && fpu->fpstate != NULL);
-+
-+	if (tsk == current) {
-+		oldfps = fpu->fpstate;
- 		fpregs_lock();
-+	}
- 
--	/* Reset the fpstate metadata: */
-+	/*
-+	 * Reset the fpstate metadata, including fpu->fpstate being
-+	 * reset to __fpstate.
-+	 */
- 	fpstate_reset(fpu);
- 
- 	/*
-@@ -719,8 +731,10 @@ static void fpu_reset_fpstate(struct task_struct *tsk, struct fpu *fpu, bool res
- 	 */
- 	set_tsk_thread_flag(tsk, TIF_NEED_FPU_LOAD);
- 
--	if (tsk == current)
-+	if (tsk == current) {
- 		fpregs_unlock();
-+		fpstate_free(oldfps);
-+	}
- }
- 
- /* Clone current's FPU state on fork */
+diff --git a/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts b/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts
+index 88ddc8e793f62b4119b2df92ba6357c8e6e75c46..f80e703356e4df13aa1e755f6fc4dcf3984bd832 100644
+--- a/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts
++++ b/arch/riscv/boot/dts/sophgo/sg2044-sophgo-srd3-10.dts
+@@ -47,7 +47,7 @@ phy0: phy@0 {
+ 			reg = <0>;
+ 			reset-gpios = <&porta 28 GPIO_ACTIVE_LOW>;
+ 			reset-assert-us = <10000>;
+-			reset-deassert-us = <10000>;
++			reset-deassert-us = <50000>;
+ 			rx-internal-delay-ps = <2050>;
+ 		};
+ 	};
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261201-srd3-10-phy-reset-5abcc7829d95
+
+Best regards,
 -- 
-2.53.0
+Han Gao <gaohan@iscas.ac.cn>
+
 
