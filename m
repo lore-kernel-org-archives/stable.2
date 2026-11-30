@@ -1,85 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796044127;
-	b=miH5Y7DHIrbuKqIvZcRR8OP509q1owbL+7ZOCX1s5wsVLic46VWl7cit875d+QyYrhu6
-	 UkQlEVvdLJRq9+EkAAGA6oOcFBQWV7N0EbGNGD1oV3I+tz/2kknHgYecJugyCx+Ajh5BD
-	 6j1hY+TrzTYndUM20rYpeNi717Ze6T+Rm/Ew2bQmXk92aUHvyCyhpr4hKERcBftHwgWxo
-	 f4A8N8geRHChZu+8i/HoL1txZz3DXy3kj1Hk4LugkoAbCvYavmQxPVsPTuzUuP5vgjh/+
-	 Ah2P0fFYahQotVplJia631qQg1f2xLpQlls/gJ8lFXmxgH3Iae8kP3p/AMjgfU9akfQ==
+	t=1796044285;
+	b=IHmsTR6m6tw4JExjwkckaNCXjIRTOpsdQFGqUQEblGU0Qk8G8OCUl3j7lTXwVNTTM4X3
+	 m3/NaCTSQmpvxmAVwlpO259SvhG2xbD7O5I+8OP8Yx1wCeD/tdSyCAUodQHuW5qTIcZYS
+	 WduOJUBuV783s2GAZR0WaLcR2T2xo5IuwcUdlXV4QhXBn+3ka9bO1Wx3Sti0UQqUcVhOU
+	 l5ejUwj7lKPb9R4/U84zNuqFwBtTBlzRYUr4q3n7VbnRbsBnI5LqT3ZF7Oj4IgH+BBjPO
+	 AdydYChXCNF8w3NJ4K0c8bkMPxqzyXN9b1mI/mxg72Qq9Zl4/vcV6EstgTBCZJ16D4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044127;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=/kBP91leavo4pmW0rYFEDL8QfwUlIL07ws7igPylXOs=;
-	b=yNI0gwHRktVTschfNk9LUEgCU6Vt+m2LCNGv5PoplfptGMTR+Fcmli45XdDtKrq3eJVr
-	 HJzdmG9VPy+eY9eE6IHv/+r8RrxbBxe3dVse5XRKiOPYXjMlcMylX275nkejMTKkQ1F7p
-	 4H0wgK7q3U2R4PUQ5/Lb2nZIIV53kR0GikYDHYN2KpnanphINz2JISGC43d3h6j0aOpSC
-	 nmfGe++kUCLkBEOk14dbAgebPeZSixdC94jJM6KaxapZO+hLth3HTuyi400TnsTjTAMgM
-	 J/Af62Ot7LUsrHfpHzRC5/Y2LPxXqTTtRPgcP7YUsKH+MhKayD4BcyOEYeIOH220ZLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044285;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=2d1hL77JYEvD0xO3v8A469JpnOodhTW+MZhU/WlcxIM=;
+	b=w9QiIDGH0d4sM6LQKQcZwsTXEnmyHVI0Bmg1xRzfl25/xYYjkJbxwzCmtl4CjRRbXGWK
+	 DogkfWRQsaj8j0tF4Xi4Hg3JDgCcYiCY8QSQWZdfeK5buAygmnDuNpEkZ+fFH58tWhyK7
+	 QuDwgl4C7Ygl+by5+N36X9yjSE3BAqQ3BwktHEKOkHim6vpVdWfTbLsLm9O4axIGUY592
+	 3Gz6oEqCjXpapbb42MMBqr5Fe2KYqUhnW2K/D4KbRV6GCwtKeKZKNkhpgX0TF8kD+FVL5
+	 Nnp7I1llUyJxedug/rs8DYPUHr3AnBHLARh/mwR6Afj9cn/XeQmB9btLBo9H0TgHRuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mxIGvrWX;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEinVqq4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94399606A680
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 13:08:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94399606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D43D606A31C;
+	Mon, 30 Nov 2026 13:11:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mxIGvrWX
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f04fab527eso78333775ad.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 05:08:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796044127; x=1796648927; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=/kBP91leavo4pmW0rYFEDL8QfwUlIL07ws7igPylXOs=;
-        b=mxIGvrWXYXkWIG1lYc3kOdPhrcANb2OmuEr/qv8rjC8PmJGYY2z5C5aqqcOitXCc+h
-         McXAj+Jbf29cWY3Sq5D7V9005sgvDBq8Gu8Uiwvusk65EV2dV2sp6DfS0BtiiRGhuV9O
-         qCtWd7K5K6y3XewjzZid2FrfAj6yyAIDopjLIGJxhQSxhNpUk7Ud0b2nj/e3tsFidrrv
-         zhBdSbX3OdYLS/JN/Ol6yKdbkANmF0RH6K8Im5aUYErIf6epWpYqLGXcN2lj3OhK11vv
-         S/HhWAKryuqtm+nLv6ImjM5s3J5Q7bp/5TZWCxQ9leLNBAKHbJeMfDAE4Kf72wD9W0oE
-         Y6fQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796044127; x=1796648927;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/kBP91leavo4pmW0rYFEDL8QfwUlIL07ws7igPylXOs=;
-        b=Kd48c5ua3JYBgiIQ55oxAtUieFwSOaYp4F32XdAGEqT1xXUCP8d+npugeanakZJbZM
-         ZfKqyFo1C35W0Amq6Oksql7Wur8oIPOXrj5pTm5paZUZ4EJB/i6WzpuxHuvgxh/JQLIW
-         bBwsIdUAPCcSjSenvr/ilJLXovf0jBYwdLvJF8B53vEwqyHb6LnG+uaU7i2+wAhV40v3
-         7g4CxWd3XvbJqxO65BP4oTG1hj7PWTW71OMU8R46Wao4PDfnc4rELph0Poepp7u+NQHP
-         VvS4ks9BPx7vdo2jY72GiqkAAUnBZMwbdKtgrnIWo69U9j0VPIycDpiuLD17RvbdbS6L
-         HnSw==
-X-Forwarded-Encrypted: i=1; AL+hErGsK3MaoFQ3cILcvd2YHgq60mKh40ei1lI5pMnEU3Ct0PFEanpDKzS9BktWjY5uFsReRfGz5TA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Pj9yrpvYCujUTqEu2uAJm3/izcUrv1coatbkA01iGb4feuaG0
-	RTxpEtd4FLP1Wn44gTLFYR+w+z3SJnhuMexW0CSZ/DzLuQefH7zSk2Yy
-X-Gm-Gg: AZFdTZcztDcuEAulfVDXWmHSHsLxyguKYvQv/z95CdA83S2PcULTHGwX+o9fSdE9SyV
-	kM2Bp0+dLM39ZHRzBgPLs8ZsvR2+/5XHu4uGlnoYoCr1xis8n6CWmva6geq0qVz7mxcU4PbVJuV
-	RXsh3P7UOaDis0yzQX1/PqbEU0fZFvGPRTN79MZBwQh4R+02EkP0hOCdVqchf/l6jkoInjVk/FP
-	6CKcCvVxZEMbDIux5+qH1jqajGhc8+Ug2NghINemyTeWf95I3cZKysRA3zRkZFs7efQ5x3CIUZS
-	xD4b0mXrjpFHlBr1ap29oMnZ9LqdH6OfmRV5oc70/Yycz2ykNPcV0YrcIBA4mA1+SYmdsCkp6Hm
-	wLg888lUafrmj0kZuZXL6+uUlQDXwtZp5doX1wohn6xgaoZ78GEVxCilMp1N9QoRjIdLRAN6I8u
-	0EWTAuNXO/IyGIjJTzFP67mOEskSRadAU95Fe9ZAuDBeFwSX736q3knahuJ3IPzTKO/s10Henbm
-	12JWxhoNSgqGo9JJJNUHiDrAXwujYw30QcNGclaV3l6hcH+nBTB/bRppKsAsnuyK3AlSzd9PkFQ
-	KJIy7EleFvMfHCHPTe7eyeVLai4SHTtcRBzWSTWZc1pUW5nawEtwMTywkbAnY7j0
-X-Received: by 2002:a17:902:ea01:b0:2e5:98d7:8202 with SMTP id d9443c01a7336-2f03f1cf4f1mr351370515ad.13.1796044126555;
-        Mon, 30 Nov 2026 05:08:46 -0800 (PST)
-Received: from [192.168.1.102] (59-127-145-64.hinet-ip.hinet.net. [59.127.145.64])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c1f2csm166861755ad.22.2026.11.30.05.08.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:08:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEinVqq4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B2D1F00896;
+	Mon, 30 Nov 2026 13:11:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796044284;
+	bh=2d1hL77JYEvD0xO3v8A469JpnOodhTW+MZhU/WlcxIM=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=nEinVqq4lBfwIXa58WCe8rdfQOWcJ3XwSmmZ9h0xeku9SekvRgDnVZId0jy5doGTT
+	 zzsKe++HBwt0xzm/8ZqW/lOGeYe2xEzm0dTza2zDtVz3+WsTY0Cmq4izqK14bNKqAw
+	 Hfi/iojOuh4ivIL4PcOSpWAreGtREF9cLbS5xbZqyEdUhNPDIj4X731FsVNMZAtKF0
+	 ptQPxe7mAIEcJaklBsK0n6wLRpcRMEgiJebUy6EO5eFhGRAjF3zsFic4TMCnXxuNKi
+	 kaZvsV453VCDa5ZMHOFpqRca7Y+pl9BBgQiH+ydj0uML8cyeo+XlnHSaBgS7Z4qOBG
+	 xJiKhNgb4mcYQ==
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,184 +50,134 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net: ethernet: mtk_wed: fix double free in
- mtk_wed_rx_reset
-From: Zhi-Jun You <hujy652@gmail.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: hujy652@gmail.com, nbd@nbd.name, lorenzo@kernel.org, 
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org, 
- kuba@kernel.org, pabeni@redhat.com, matthias.bgg@gmail.com, 
- angelogioacchino.delregno@collabora.com, sujuan.chen@mediatek.com, 
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- sashiko-bot@kernel.org, stable@vger.kernel.org
-In-Reply-To: <179586936991.3135.11080392761968621173@kernel.org>
-References: <20261127-doublefree-v2-1-c0c6d3da3b52@gmail.com>
- <179586936991.3135.11080392761968621173@kernel.org>
-Date: Mon, 30 Nov 2026 21:08:28 +0800
-Message-Id: <179604410831.6583.1651714186941522401.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796044129; l=5595;
- i=hujy652@gmail.com; s=20261123; h=from:subject:message-id;
- bh=kRKv2nWqxY1EwVGsy0m5Jb25KLbbWfDQRrb7PoT5OMQ=;
- b=8UUO1T1nF6O4NwXIi6ivqYXoODlUA7psbva6Kdm3mdGIUObMSwlqLMxuHl0+1YAfLJ9Y4VQrL
- c9zfF5QAoiAAfIkSRJdRvp3ETruQqmNfdJbGmYF4HEjDi/zD+LZcs7N
-X-Developer-Key: i=hujy652@gmail.com; a=ed25519;
- pk=MXiVj6rTyQLjK+RN0A0WiriSkqHj/WJPKnbDVaSWdgU=
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 3/4] media: iris: Fix use-after-free on unbind with
+ open sessions
+From: bod@kernel.org
+To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Stefan Schmidt <stefan.schmidt@linaro.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Hungyu Lin <dennylin0707@gmail.com>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ sashiko-bot <sashiko-bot@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261119-iris-handle-unbind-v3-3-52d467a13907@oss.qualcomm.com>
+References: <20261119-iris-handle-unbind-v3-0-52d467a13907@oss.qualcomm.com>
+ <20261119-iris-handle-unbind-v3-3-52d467a13907@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 13:11:18 +0000
+Message-Id: <179604427888.1329975.5206765366800243564.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4353; i=bod@kernel.org;
+ h=from:subject:message-id; bh=hDUgbESjyjJP6NLv4YeP1LpP1DpX5Y+4/bHBph4LUKo=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDXX3Uc+UE7kTmPqJFfH7X5AUDE+kPq5AAHo4g
+ ZjkYvXN6GKJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw119wAKCRAicTuzoY3I
+ OiRWEACGMKakMBamAtcD8CIiejpxVNd91bHuiVNibj/ERIeTa7nRdgcmeHKFaVDURVwrfzAwyrC
+ HdVQqyn2kau8KlsbjcJIWvv73lyTADEUnq4mlRHq9CTsVLjak5e/K5LiLAcyxfgn1SZVgdytCI9
+ oIgABtQ0bj3ntQ0ZFr8IfAnC3YsJ5ZTaXRDpsFIjf+FzSrR50ff1cloReYCom9i29xxWPyvEfRP
+ XhaymFleyu0GGrAi7FKplYrNsvWnv6+1U7T7L8nGTEHg7sD0OXQTVbcwHQzEj09hfEmH+HWlUni
+ B67UiRmB+uRzoPkhwwaTVwqwPJ5FoLTzJrll/7E9UqiDW0AGmOBmX2uS+49lc6yDq/zQfmb+u5g
+ 9E6YF/WcNNyzny/Lffx2a214Rsi3JzSPkM3X3sv1mtyyFKW0lLpU1HE6DlQZWoHcUyTKDJRu5hT
+ C+h7HPbptWTfF1ydperzIkRYAacDOQKviPlh576jm4WFB3qGoq1yBTtHMtwlxHRetkaYUEIgYjY
+ G3xlnczsIshKDlLTpUNuVagS0MyrzGDAvKOzsSWmUiV7s66ctq9ozPoOFX/EmL06dx1QZSOhpNa
+ XZsrqxXqidR+ZXtu2wzlHEHv/OV7rmUxOb03E0vcMUKJIaczkWXyziO0AM+VRqfyYnsAhgZ6Xbv
+ OW721FWsPQF1bqg==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-On 2026-11-28 12:36 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
+On 2026-11-19 17:15 +0530, Vishnu Reddy wrote:
+> The driver can be unbound through sysfs while a client has a video
+> session open. The core is devm allocated and freed when remove()
+> returns, so the open sessions then use freed memory.
 > 
-> Critical: 0 · High: 0 · Medium: 1 (1) · Low: 0
+> Only the core structure needs to outlive remove(), because it is the
+> only thing the file operations of an open session still use. Allocate
+> it with kzalloc and tie it to the reference count of its v4l2_device,
+> which every registered video device holds. It is freed when the last
+> file descriptor is closed. The other devm resources (register mapping,
+> response packet, clocks, power domains, interconnects) are only used by
+> the power on/off sequence, the clock and bandwidth votes and the
+> interrupt handler. All of them are released with the unbind, after the
+> core is shut down.
 > 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
+> To make sure nothing uses them afterwards, set a removing flag at the
+> start of iris_remove(). It makes core init, new sessions, command
+> writes and the clock and interconnect votes fail with -ENODEV, so a
+> client still holding a file descriptor cannot power the hardware on or
+> vote for resources that are gone. A client waiting for the firmware
+> only times out and returns an error without touching them. Runtime PM
+> is also disabled explicitly in iris_remove() instead of with devm,
+> because its callbacks use the core.
 > 
-> - [Medium] The commit message describes a different bug from the one the
->   new `dev->rx_buf_ring.desc = NULL` line fixes, and the only Fixes: tag…
+> Callers that hold a runtime PM reference, such as iris_open(),
+> iris_hfi_queue_cmd_write() and iris_scale_power(), can still be running
+> when remove() starts, as video_unregister_device() does not wait for
+> them. Take an rw_semaphore for read around the reference and wait for
+> it in iris_remove(), so that the references are dropped before runtime
+> PM is disabled and the unbind releases the resources of the device.
 > 
-> Pre-existing issues:
-> - [Medium] mtk_wed_rx_reset() frees the RX buffer-manager resources only
->   on full success.
-> 
-> --
-> 
-> net: ethernet: mtk_wed: fix double free in mtk_wed_rx_reset
-> 
-> mtk_wed_free_rx_buffer() already calls mtk_wed_hwrro_free_buffer(), so
-> this patch removes the second mtk_wed_hwrro_free_buffer() call in
-> mtk_wed_rx_reset(). It also sets dev->rx_buf_ring.desc, dev->hw_rro.desc
-> and dev->hw_rro.pages to NULL after they are freed, so the existing NULL
-> checks work.
-> 
-> Link: https://sashiko.dev/#/map/216156
-> 
-> > diff --git a/drivers/net/ethernet/mediatek/mtk_wed.c b/drivers/net/ethernet/mediatek/mtk_wed.c
-> > index 0bae252477987..0f215dd3d2d44 100644
-> > --- a/drivers/net/ethernet/mediatek/mtk_wed.c
-> > +++ b/drivers/net/ethernet/mediatek/mtk_wed.c
-> 
-> [ ... ]
-> 
-> > @@ -896,6 +898,7 @@ mtk_wed_free_rx_buffer(struct mtk_wed_device *dev)
-> >  	dev->wlan.release_rx_buf(dev);
-> >  	dma_free_coherent(dev->hw->dev, dev->rx_buf_ring.size * sizeof(*desc),
-> >  			  desc, dev->rx_buf_ring.desc_phys);
-> > +	dev->rx_buf_ring.desc = NULL;
-> 
-> [Severity: Medium]
-> Does this line fix an older bug than the one the Fixes: tag names?
-> 
-> The commit message describes the duplicated mtk_wed_hwrro_free_buffer()
-> call. Removing that call is enough to fix that bug. The only tag is:
-> 
->     Fixes: 1543b8ff02f0 ("net: ethernet: mtk_wed: add wed 3.0 reset support")
-> 
-> The stale rx_buf_ring.desc pointer goes back further, to b08134c6e109
-> ("net: ethernet: mtk_wed: add mtk_wed_rx_reset routine"). That commit added
-> the mtk_wed_free_rx_buffer() call at the end of mtk_wed_rx_reset() and
-> moved mtk_wed_rx_buffer_alloc() into mtk_wed_start(). It also affects WED
-> v2 (MT7986/MT7915).
-> 
-> Before this patch, rx_buf_ring.desc stays dangling after a reset until the
-> next successful mtk_wed_start(). There are two ways the restart can be
-> skipped.
-> 
-> The first is mt7915_dma_start() with wed_reset=true returning early:
-> 
-> drivers/net/wireless/mediatek/mt76/mt7915/dma.c:mt7915_dma_start() {
->     ...
-> 		ret = mt7915_mcu_wed_enable_rx_stats(dev);
-> 		if (ret)
-> 			return ret;
-> 
-> 		mtk_wed_device_start(&dev->mt76.mmio.wed, wed_irq_mask);
->     ...
-> }
-> 
-> The second is mtk_wed_start() bailing out when dma_alloc_coherent() fails
-> in mtk_wed_rx_buffer_alloc().
-> 
-> In either case, a later detach runs the free path again on the stale
-> pointer:
-> 
-> __mtk_wed_detach()
->   mtk_wed_free_rx_rings()
->     mtk_wed_free_rx_buffer()
->       dev->wlan.release_rx_buf(dev);
->       dma_free_coherent(..., desc, ...);
-> 
-> With only 1543b8ff02f0 tagged, would stable trees that have b08134c6e109
-> but not the hwrro code (such as 6.6.y) miss this part of the fix?
-> 
-> Would it make sense to add a Fixes: tag for b08134c6e109 and describe the
-> reset->detach double free in the commit message?
-> 
-> Also, the commit message says dev->hw_rro.page, but the field is
-> dev->hw_rro.pages.
-ACK, I will update the commit message and fix tag.
+> Fixes: 38506cb7e8d2 ("media: iris: add platform driver for iris video device")
+> Reported-by: sashiko-bot <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/20260926064921.976721F000FF@smtp.kernel.org
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
 
-Best regard,
-Zhi-Jun
+A patch this size reworking object lifetimes ~ 102 insertions can't really
+be presented to stable. This is a rearch.
 
-pw-bot: cr
+>  drivers/media/platform/qcom/iris/iris_core.c      |  5 +++
+>  drivers/media/platform/qcom/iris/iris_core.h      |  4 ++
+>  drivers/media/platform/qcom/iris/iris_hfi_queue.c | 18 ++++++++-
+>  drivers/media/platform/qcom/iris/iris_power.c     | 24 +++++++++++-
+>  drivers/media/platform/qcom/iris/iris_probe.c     | 48 ++++++++++++++++++-----
+>  drivers/media/platform/qcom/iris/iris_vidc.c      | 15 ++++++-
+>  6 files changed, 102 insertions(+), 12 deletions(-)
 > 
-> >  
-> >  	mtk_wed_hwrro_free_buffer(dev);
-> >  }
-> > @@ -1722,7 +1725,6 @@ mtk_wed_rx_reset(struct mtk_wed_device *dev)
-> >  				   false);
-> >  	}
-> >  	mtk_wed_free_rx_buffer(dev);
-> > -	mtk_wed_hwrro_free_buffer(dev);
-> >  
-> >  	return 0;
-> >  }
-> 
-> [Severity: Medium]
-> This is a pre-existing issue and was not introduced by this patch.
-> mtk_wed_rx_reset() only reaches mtk_wed_free_rx_buffer() if every step
-> succeeds. Both mtk_wed_mcu_send_msg() state change calls return early on
-> error:
-> 
-> 	ret = mtk_wed_mcu_send_msg(wo, MTK_WED_MODULE_ID_WO,
-> 				   MTK_WED_WO_CMD_CHANGE_STATE, &val,
-> 				   sizeof(val), true);
-> 	if (ret)
-> 		return ret;
-> 
-> mtk_wed_reset_dma() then ignores the return value:
-> 
-> 	if (mtk_wed_get_rx_capa(dev))
-> 		mtk_wed_rx_reset(dev);
-> 
-> After that, the WLAN reset flow calls mtk_wed_device_start() again. On
-> mt7915 this goes through
-> mt7915_dma_reset()->mt7915_dma_enable()->mt7915_dma_start().
-> 
-> mtk_wed_start() always calls mtk_wed_rx_buffer_alloc(). That function
-> overwrites the live pointers without releasing them first:
-> 
-> 	dev->rx_buf_ring.desc = desc;
-> 	dev->rx_buf_ring.desc_phys = desc_phys;
-> 	dev->wlan.init_rx_buf(dev, dev->wlan.rx_npkt);
-> 
-> mtk_wed_hwrro_buffer_alloc() overwrites dev->hw_rro.pages and
-> dev->hw_rro.desc in the same way.
-> 
-> If a firmware message fails during SER recovery, can this leak the old
-> rx_buf_ring coherent ring? The same question applies to the hw_rro mapped
-> pages, page_list and coherent ring, and to the RX buffers taken by the
-> first init_rx_buf() call.
-> 
-> -- 
-> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261127-doublefree-v2-1-c0c6d3da3b52%40gmail.com
-> 
-> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_core.c b/drivers/media/platform/qcom/iris/iris_core.c
+> index d558475986ff0..9c0a9a2e4be07 100644
+> --- a/drivers/media/platform/qcom/iris/iris_core.c
+> +++ b/drivers/media/platform/qcom/iris/iris_core.c
+> @@ -56,6 +56,11 @@ int iris_core_init(struct iris_core *core)
+>  	int ret;
+>  
+>  	mutex_lock(&core->lock);
+> +	if (core->removing) {
+> +		ret = -ENODEV;
+> +		goto exit;
+> +	}
+> +
 
+This flag stuff in the code - another flag on top of an existing state
+screams hack.
+
+If there is an interdependence between allocations we roll by hand and
+allocations we let devm take care of then having to flag that to the driver
+ane expecting to maintain that flag long term is asking for bugs.
+
+To be honest, I'm already dubious about core->state so I just don't get why
+we need another meta state on top of our existing state.
+
+I think this needs to be looked at again. Are we manually allocating or
+devm'ing.
+
+Commit to one and the code will flow naturally from the design. Having two
+methods is more complexity to think about; having one method reduces the
+bugsurface.
+
+Is the thing to do here to drop the devm allocations and frees so you can
+fully control what you are taking partial control of with the hand
+allocations ?
+
+The LLM is babbling at me about specific things that go wrong in this code,
+rather than post that verbatim here, I think the overall conclusion is -
+don't mix and match - commit to one strategy.
+
+If devm can't support unbind, then either drop user-space initiated unbind
+or drop devm.
+---
+bod
 
