@@ -1,74 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796065371;
-	b=MJvtQH6hz1UjvbxJr2MgqcegvzlN1C+DN8OaVEsxoonxWuDYRp2KyUinjrOYj6ccBlvE
-	 kyXwEl+umejNy220PFob8OyfZUn6ghBwdxpJSfoT3fEPNRCRUW8vmRV7rbodij/WT9OAF
-	 e77wKO7poPrIeQJHRx+0Qvz9ryzUyZBpLUnNeFQ2Q370WXqjIQ3Ta1eIugsQWVmB/0y33
-	 9HYuGcLxyiQpAVFuUhLgogMSfVE0ntb1MPu9V7QHuYSoOrThiPICUjiPYhl9+ESoGEMp4
-	 BtMFgnAQy7US6knLEJgAvWv2fpbQ9tz96GOXrtgzJOfqtSFP0eiRvFcZI070fceMTzA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796065371;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vR3hwIYcYkurpG1I1E1YPmc2Ds8rt3y+t+eo+Ye5szc=;
-	b=iUhUoPQh+hs4uPZJHGeuRXNsLmO+v1TEK4LMOOlEeqUMzv99Hlq+QrbRxSk3pDrRwGm7
-	 TErEhvsuxVIJgi3od3fZDN1DVt0GLjbqQIhKVqfwNv/0fDTMB1m2sXSLePo3uyiaeNUNZ
-	 JuZdsfGMjVsGhc4QcEBHVRkZGIFMRN1B2ROiswSqS1GEBX+uxHPEesRrkb2zHQNzMH7K0
-	 Pvn99yEU00PnG7Zz9m1digzbvgsvQWSxiFTtIh4PLFpQR3yYUIpATg6YdQT/37RjM6AiW
-	 GQbWCq4nMLxahxQytWW8duom6mPeZedOfLmw8LvtK56RtDb+HkstMX2j00tfre1PL+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=WhfJQFdV;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796065639;
+	b=sQw0VyudhL+k/ZJooMynot6PeeuhGzE8kNuTDpGhglgD+Ew/ED66f5rJtFaymVPFbUBu
+	 NTdI4icbdqzEQ67y05wEvsItB+HagKo1JiXquPxF+LoEG8jw8PgLv6x8YtCx7PAAmcH/B
+	 PLrTDy75i2LPKCnUA08UT4ogTG8I2Q4SnVzx6KENUWKwc/+6Q7Y6ltwAR12WE0dpzYo4m
+	 SC+m51OyyVSUM8tIe7JcVTd5O157uyP/9D6q2GP/tf5qjJC3eND2+wxCbZQFbACLMCWzQ
+	 vRHASE/bbLcqcA/Ev8NLkqKiCsyncKRc0foizPy8Ys0uXgUjZREfBGllb87TzTiHiNw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796065639;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+POZLQT+SZF3oX6SU8kJ6GdynszoPZCiL8P9yZg8+I8=;
+	b=qfWfPdKPjADo5tFcCcat6KKLwEdLWLxS88CeJiNU6tD/8y/ZTdaDjcLqtEy9Qp0U62ah
+	 VWYaxTuvgEQ2S527ZypvOXaN7iYTjwtVdpeyJworepXqdgJQQb4W2+OB6mChrameHqyQs
+	 wjAWGZnsqXWGcPxvWFuH1UNUbJ84NaaYGJyLtC8J1s63ueYnIoFoKXQJFP97eUc20JPxX
+	 ZMMozJDpeodqdlXPjKGGyXmuLlu2vvxM6yKYgKNcru3hOKleGMakuMRr+HJn5ycOIhxES
+	 j0zFdsjQnSfVHN5ELNt10Rj5x8uysG1BgOxNEjypczXx4EM6BWCfArOpYU1x86Bm2VQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ZQmZc2Ol;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BBFF606A31C;
-	Mon, 30 Nov 2026 19:02:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BBFF606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA77B606A320
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 19:07:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA77B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=WhfJQFdV
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jdYLf3PqgzlfvqR;
-	Mon, 30 Nov 2026 19:02:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:mime-version:x-mailer:message-id:date
-	:date:subject:subject:from:from:received:received; s=mr01; t=
-	1796065365; x=1798657366; bh=vR3hwIYcYkurpG1I1E1YPmc2Ds8rt3y+t+e
-	o+Ye5szc=; b=WhfJQFdV9gdyrcPE9IDNgKpJUfZ2PmcYxRMkOOBcJt2lV8HlyBj
-	FdaXyLCoMeI87tQmasuMKJauIuSkhLSYsrPrS4V3sIdsHXdrNL2hCBBRcNCXmAmj
-	kuOW/uSHpXSD5VLBKAvPw+26/rMQ7zkIkKhdDz9u3w4ojI6sKyDZngTrYwYRDqOR
-	9JfRQS9a6uuG6ivLHnJJmPWE7jBMMD7TQ/kxltFRDLghJCK18mzm7wR/MoOsR57v
-	6UNRKLyejw0GmqdTRThr2J9ZjHwIyxdO2mimv+ofaxx/XLfA7uAiH/RI1i9xcrB2
-	9o9GwD5oY9HaT+v1/2VZmVvnrEuABPKjM0A==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id uBfHFA-PP0Lz; Mon, 30 Nov 2026 19:02:45 +0000 (UTC)
-Received: from bvanassche.c.googlers.com.com (57.237.82.34.bc.googleusercontent.com [34.82.237.57])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jdYLY3Ys4zlfvqJ;
-	Mon, 30 Nov 2026 19:02:45 +0000 (UTC)
-From: Bart Van Assche <bvanassche@acm.org>
-To: Ulf Hansson <ulfh@kernel.org>
-Cc: linux-mmc@vger.kernel.org,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	=?UTF-8?q?Christian=20L=C3=B6hle?= <CLoehle@hyperstone.com>,
-	linux-kernel@vger.kernel.org,
-	Bart Van Assche <bvanassche@acm.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] mmc: block: Wait for idle before switching partitions
-Date: Mon, 30 Nov 2026 11:02:38 -0800
-Message-ID: <fab32f0412c96a10668e9c116abc19abc86710fc.1796065294.git.bvanassche@acm.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=ZQmZc2Ol
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso5666407b3a.1
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 11:07:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796065638; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jmD7D9tqRmebv5ZZtPeVcStwnbx+G1x9PdoCXRMlsST9bW8uPOLObJi3HJt/FLFi1t
+         KYSPWIV1qmOQjxSPJo1ZTgjpNcuN2FjxFfIJ7jRnN7y89Gxpk3IiWh9nL8048SJtldEo
+         htV2zfOV5ZRR9ae5+BaCUyrk1zEbm7/M0Sh7X2fZFkcpPTg7e2lgD8WZuWF6qCLfco+d
+         MXVd1tKjOE7siF9A9Gr6pGQQsxxBMtV82ruD6gxAGyhXjFx9KSRfCxV2woSGTsaI4/ot
+         MfY0dfRerVOwl9hynerpIBBOsAd+nD21xBhSCzuDu19e8Qu1yrPdH//EPhxh5470fLcj
+         yRtw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+POZLQT+SZF3oX6SU8kJ6GdynszoPZCiL8P9yZg8+I8=;
+        fh=idWT2xO0oEDyAoyde6lx07nRbcOfXRmDamsIw02raEE=;
+        b=PUQeiwT371WptE6NUnKIzhMxVER/wwfCCrVyP1lOOphj4ReP6/+uxGS62Ftc6e9zlu
+         1WRi45ulztVnzZg578dXCy4RoUzJAdog/cjqyinE7WYiD+m6WLDJ+mgBPfewRitDnrBD
+         w+5/Y6ScaGErBr8y18mMJcSjj/K2fQR1H0Ho+/loMM8uHeVlAdGKKHA2KJYiDX2qYbUA
+         uuOYdd1uGRwrpediyjQoet4Ag8ePXcF6g1Hhl+el/HOom1PdEcPlJvl63kx0Q8WJBnhv
+         s6QkPtxxAiewNyjQJzHKL6Os4011a3lyJ40XmuwSP7vzRQGuIhRADC/5Qll2gQaDLug+
+         aU9w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1796065638; x=1796670438; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+POZLQT+SZF3oX6SU8kJ6GdynszoPZCiL8P9yZg8+I8=;
+        b=ZQmZc2OlIvr25TDnQTfgr+RY2gfAnhPyMGXpDJd1QEq98g/UiyXEA1N31Whl12Vfdm
+         WxJFbqfoMrKRLTtvJZgcUNvSSmBY6PLbVdjKADAqP7IQ7pg7/oih/E24Ni/U6CZ2suu8
+         ULG9vhSS6OROaqigzMq4S0ceSHvSCnzCmEs1E=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796065638; x=1796670438;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+POZLQT+SZF3oX6SU8kJ6GdynszoPZCiL8P9yZg8+I8=;
+        b=W2I4rvAd294xKgj9sd/wa7GSyFoMIDZT/3xhHm2jlJ5+Ib4RO6VornYDdc7WsGP0O0
+         4++IWAt7MJyNR6i9QrNLGX1bigCAMCnxxrSRZT4u1AIoV1SLAKk9Xi5dBAbwe9p+jW+b
+         bJmGgocIjbXk30a/zOYfOPg9Du5wXb6vdq3gacYMTn8S7ooyLnGAGtwn11HMP8U8xfpJ
+         tWk4U3KF1WoYRQ1Tr9pitvTBYTA67+TZhk5FMf0RtJVqGOUSE2OC6cfiQV3mmBCKTyK8
+         muB/FMadyNQ2QIpPH3cm7VEkqIfY3TA0BpBp9cBlqC+d3L3++mlVznvAT2wU3IA8Igmu
+         F5kQ==
+X-Forwarded-Encrypted: i=1; AL+hErHO9Hc29G5d4SJKpsi4xOEqvSrh8M/LgaQuQ8s6hKzEQVXEwxY6nYO/eiK/H7ckF0jzh9a5FkQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/pBwvqNx8tCHIKlK53Fp4pPUyMFa0Pqhmp2xbLaj3hcRRPW0bU
+	v480olVMKEeWtDNIgDJaLGutKcf1JOETppkOV0AKZk1eiMZ2MOVVQjeCjYpKOR+Q60zjlJUWXy5
+	sJN9mNxH77twcW2Bc4gQ8bJ/iYAFS2EPBTkght3vI
+X-Gm-Gg: AZFdTZdfMr+FP/m+ALBeA4VCcFO340cDsZ6yFdOAfmqnk6AjxE2w6VUeZzZCn3gYZz4
+	uOBEa6CeJEooIVeoqQIUx+NOOnJ9E0K+ipsRN/234+/xcqg5P4WiMQ7EJwhaiY1xPSo3Rv/7cFH
+	XSsdQdbOE4ZdmWUNO4Ag6qOLoSLlqs2LyXKjt5zfhjMHkPQYvHL6MrgvFfHSrXI7hDhgQPjnips
+	w0CD4TBO47VlR7mLYa7pFK8JBQKxMu646g22xOrtBN00V9Y/gUxUBcOHYSifAgQBAjwy44xjTos
+	5FJ39uIYKJKxsR/99V9DY32uMrK9YT3YM+WCG8Z9/uzWazvV+uf0yo4z2zPGQ6NH9SX/Gk2MzBc
+	m6nH8mWncawQv/FZvl/fDeK8Gn1yhAPL6QXvcPUrxCmvA9Y9fPhWeU3ufPam/R8prKcFJfMazUl
+	o8B1vRpnX9U+JhxXdV+9FUiN0I1OgrfL8eX+nfe+lOyChIkOA9jCvRwq6X5UysvtDuQDAQ+yELd
+	REXehQJBg==
+X-Received: by 2002:a05:6a21:4c0c:b0:3e1:4e53:4e7f with SMTP id
+ adf61e73a8af0-4014dd5d533mr25474393637.27.1796065638122; Mon, 30 Nov 2026
+ 11:07:18 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,166 +103,81 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261130123028.516696-1-jedrzej.jagielski@intel.com> <20261130123028.516696-2-jedrzej.jagielski@intel.com>
+In-Reply-To: <20261130123028.516696-2-jedrzej.jagielski@intel.com>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Mon, 30 Nov 2026 14:07:05 -0500
+X-Gm-Features: Aa3M54rie3wamKf8ddRvxgNUtMtMJVhqqI-e-P1BrEBEWEiK6HEQwOo8Ce2R4Zo
+Message-ID: <CAM0EoM=9R23KtjWKPjZ8Ynbo2q02ESwrseHGO82uWXgmCkuSFw@mail.gmail.com>
+Subject: Re: [PATCH net v3 1/5] net/sched: cls_u32: fix linked hash table
+ refcount leak
+To: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com, kuba@kernel.org, 
+	jiri@resnulli.us, edumazet@google.com, stable@vger.kernel.org, 
+	Sashiko <sashiko-bot@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-mmc_blk_mq_issue_rq() calls mmc_blk_part_switch() before it waits for
-the previous request. That is safe as long as part_curr matches the
-partition of the request queue since no command is sent in that case.
+On Mon, Nov 30, 2026 at 7:52=E2=80=AFAM Jedrzej Jagielski
+<jedrzej.jagielski@intel.com> wrote:
+>
+> When a new filter is created with TCA_U32_LINK, u32_set_parms() resolves
+> the linked hash table and increments its reference count, storing it in
+> n->ht_down.
+>
+> If u32_replace_hw_knode() subsequently fails, execution jumps to the
+> errunbind label which frees the node with kfree(n) but never drops the
+> reference on n->ht_down. This leaves the tc_u_hnode refcount permanently
+> elevated, preventing it from being freed when the hash table is later
+> deleted.
+>
+> Drop the ht_down reference at errunbind before freeing the node.
+>
+> This is a forward fix for currently dead code, which will be uncovered
+> by the upcoming patch "net/sched: cls_u32: feed u32_replace_hw_knode()
+> with correct set of flags".
+>
+> Fixes: d34e3e181395 ("net: cls_u32: Add support for skip-sw flag to tc u3=
+2 classifier.")
+> Cc: stable@vger.kernel.org
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/patchset/20260807100356.1083774-1-jedrzej.j=
+agielski%40intel.com
+> Signed-off-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
 
-Since commit 406e14808ee6 ("mmc: block: Remove error check of hw_reset
-on reset") mmc_blk_reset() sets part_curr to MMC_BLK_PART_INVALID if
-resetting the card failed. From then on every request submitted to the
-same queue sends CMD6 from mmc_blk_part_switch() while the previous
-request may still be in flight or while the mmc_complete work is still
-running error recovery for it. Two contexts then use the host at the
-same time, sdhci_send_command() overwrites host->cmd, the completion of
-the overwritten command is lost and its submitter sleeps forever in
-mmc_wait_for_req_done(). This has been observed with kernel v5.15.167:
+Reviewed-by: Jamal Hadi Salim <jhs@mojatatu.com>
 
-  WARNING: drivers/mmc/host/sdhci.c:1612 sdhci_send_command+0x7b0/0xf0c
-  Workqueue: kblockd blk_mq_run_work_fn
-   sdhci_send_command
-   sdhci_send_command_retry
-   sdhci_request
-   mmc_start_request
-   mmc_wait_for_req
-   mmc_wait_for_cmd
-   __mmc_switch
-   mmc_switch
-   mmc_blk_mq_issue_rq
-   mmc_mq_queue_rq
-  [ ... ]
-  INFO: task kworker/0:2H:8115 blocked for more than 122 seconds.
-  Workqueue: mmc_complete mmc_blk_mq_complete_work
-   wait_for_completion
-   mmc_wait_for_req_done
-   mmc_wait_for_cmd
-   mmc_blk_fix_state
-   mmc_blk_mq_rw_recovery
-   mmc_blk_mq_poll_completion
-   mmc_blk_mq_complete_work
-  Kernel panic - not syncing: hung_task: blocked tasks
-
-mmc_blk_reset() also modifies part_curr if resetting the card succeeded:
-it sets part_curr to the main partition before switching back to the
-partition of the request queue. Hence the same race can happen briefly
-for request queues of other partitions, e.g. boot partitions. That
-variant has existed since commit 81196976ed94 ("mmc: block: Add blk-mq
-support").
-
-In addition, if a pipelined or synchronous request passes the initial
-part_curr check while the previous request is still in flight and that
-previous request's error recovery subsequently calls mmc_blk_reset()
-and fails during the wait, mmc_blk_rw_wait() still returns 0 and the
-waiting request is issued without switching back to the requested
-partition.
-
-Fix both issues by:
-- Waiting for idle before calling mmc_blk_part_switch() inside the
-  part_curr !=3D part_type check in mmc_blk_mq_issue_rq(), so CMD6 is
-  never sent concurrently with an in-flight request or error recovery
-  and the hot path is unaffected.
-- Calling mmc_blk_part_switch() again after mmc_blk_wait_for_idle() in
-  the MMC_ISSUE_SYNC path and after mmc_blk_rw_wait() in
-  mmc_blk_mq_issue_rw_rq(), so a partition change from the previous
-  request's error recovery is handled before issuing the new request.
-- Annotating concurrent accesses to part_curr with READ_ONCE() and
-  WRITE_ONCE().
-
-Fixes: 406e14808ee6 ("mmc: block: Remove error check of hw_reset on reset=
-")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bart Van Assche <bvanassche@acm.org>
----
-
-Changes compared to v1: fixed Sashiko findings.
-
- drivers/mmc/core/block.c | 42 +++++++++++++++++++++++++++++++++++-----
- 1 file changed, 37 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/mmc/core/block.c b/drivers/mmc/core/block.c
-index a02bb2fee874..e9d355819961 100644
---- a/drivers/mmc/core/block.c
-+++ b/drivers/mmc/core/block.c
-@@ -947,7 +947,7 @@ static inline int mmc_blk_part_switch(struct mmc_card=
- *card,
- 		ret =3D mmc_blk_part_switch_post(card, main_md->part_curr);
- 	}
-=20
--	main_md->part_curr =3D part_type;
-+	WRITE_ONCE(main_md->part_curr, part_type);
- 	return ret;
- }
-=20
-@@ -1062,7 +1062,8 @@ static int mmc_blk_reset(struct mmc_blk_data *md, s=
-truct mmc_host *host,
- 	 * upon failure it might not be, so set it to MMC_BLK_PART_INVALID
- 	 * in that case.
- 	 */
--	main_md->part_curr =3D err ? MMC_BLK_PART_INVALID : main_md->part_type;
-+	WRITE_ONCE(main_md->part_curr,
-+		   err ? MMC_BLK_PART_INVALID : main_md->part_type);
- 	if (err)
- 		return err;
- 	/* Ensure we switch back to the correct partition */
-@@ -2319,6 +2320,19 @@ static int mmc_blk_mq_issue_rw_rq(struct mmc_queue=
- *mq,
- 	if (err)
- 		goto out_post_req;
-=20
-+	/*
-+	 * Recovery of the previous request may have reset the card and
-+	 * changed part_curr while we were waiting.
-+	 */
-+	err =3D mmc_blk_part_switch(mq->card, mq->blkdata->part_type);
-+	if (err) {
-+		if (prev_req)
-+			mmc_blk_mq_post_req(mq, prev_req, true);
-+		if (err =3D=3D -EBUSY)
-+			err =3D -EIO;
-+		goto out_post_req;
-+	}
-+
- 	mq->rw_wait =3D true;
-=20
- 	err =3D mmc_start_request(host, &mqrq->brq.mrq);
-@@ -2353,17 +2367,35 @@ enum mmc_issued mmc_blk_mq_issue_rq(struct mmc_qu=
-eue *mq, struct request *req)
- 	struct mmc_blk_data *md =3D mq->blkdata;
- 	struct mmc_card *card =3D md->queue.card;
- 	struct mmc_host *host =3D card->host;
-+	struct mmc_blk_data *main_md =3D dev_get_drvdata(&card->dev);
- 	int ret;
-=20
--	ret =3D mmc_blk_part_switch(card, md->part_type);
--	if (ret)
--		return MMC_REQ_FAILED_TO_START;
-+	/*
-+	 * mmc_blk_reset() sets part_curr to MMC_BLK_PART_INVALID if resetting
-+	 * the card failed and to the main partition if resetting the card
-+	 * succeeded. In both cases part_curr may differ from the partition of
-+	 * this queue and the partition switch below sends CMD6 to the card.
-+	 * Wait until the previous request has completed and its error recovery
-+	 * has finished before doing so, since the host can only process one
-+	 * request at a time.
-+	 */
-+	if (unlikely(READ_ONCE(main_md->part_curr) !=3D md->part_type)) {
-+		ret =3D mmc_blk_wait_for_idle(mq, host);
-+		if (ret)
-+			return MMC_REQ_BUSY;
-+		ret =3D mmc_blk_part_switch(card, md->part_type);
-+		if (ret)
-+			return MMC_REQ_FAILED_TO_START;
-+	}
-=20
- 	switch (mmc_issue_type(mq, req)) {
- 	case MMC_ISSUE_SYNC:
- 		ret =3D mmc_blk_wait_for_idle(mq, host);
- 		if (ret)
- 			return MMC_REQ_BUSY;
-+		ret =3D mmc_blk_part_switch(card, md->part_type);
-+		if (ret)
-+			return MMC_REQ_FAILED_TO_START;
- 		switch (req_op(req)) {
- 		case REQ_OP_DRV_IN:
- 		case REQ_OP_DRV_OUT:
+cheers,
+jamal
+> ---
+>  net/sched/cls_u32.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+>
+> diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
+> index 91f4e6458785..c544c8e4e876 100644
+> --- a/net/sched/cls_u32.c
+> +++ b/net/sched/cls_u32.c
+> @@ -891,7 +891,7 @@ static int u32_change(struct net *net, struct sk_buff=
+ *in_skb,
+>                       struct netlink_ext_ack *extack)
+>  {
+>         struct tc_u_common *tp_c =3D tp->data;
+> -       struct tc_u_hnode *ht;
+> +       struct tc_u_hnode *ht, *ht_down;
+>         struct tc_u_knode *n;
+>         struct tc_u32_sel *s;
+>         struct nlattr *opt =3D tca[TCA_OPTIONS];
+> @@ -1221,6 +1221,9 @@ static int u32_change(struct net *net, struct sk_bu=
+ff *in_skb,
+>
+>  errunbind:
+>         u32_unbind_filter(tp, n, tb);
+> +       ht_down =3D rtnl_dereference(n->ht_down);
+> +       if (ht_down && refcount_dec_and_test(&ht_down->refcnt))
+> +               kfree(ht_down);
+>
+>  #ifdef CONFIG_CLS_U32_MARK
+>         free_percpu(n->pcpu_success);
+> --
+> 2.31.1
+>
