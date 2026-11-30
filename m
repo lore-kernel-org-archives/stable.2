@@ -1,80 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796049100;
-	b=LIY0IugM/VaX2dvYBhfIFgGFcSR5J82P+2EokIVckjRTuiVtzaK8sGdln39rTGcbxBMo
-	 UkHepdpkPvajU2msCPeZTFfw9G64Rqe2JR9+7ZvcLNEPo5immzIjd9nYcffIYIEkxfCyz
-	 uEAvZv5wrdOeeZASq5+c8joPfONzQxa2IV7kMzAYNzG+ueZSnL6p3N+3gbaRcbx+oFw+/
-	 szUJZWn9J6WXXIktdCaY8Pp5IHn1TW/AS70Fw+vlpJauDVeq0V1YpAE0WBc4286FXNvsp
-	 961+v2VOxgOjAPYXnb59hdGl043R+E6fR9JWWWZjZguRv+98xF0JmAdf1qw9w6iZXXQ==
+	t=1796049203;
+	b=iI5qg6lpR3bXivwJ4wuCTyonuymD9ByXEtD7gBG+LsV7lJGONk4mEZacyeCjOnvQS/LA
+	 9RFTtNFuvI0Lsj1QssvH+h1odrsw8rk81EHpfAb2gorTxXzLCn/klVXjn56JXm3QhewSZ
+	 J/ur0wm1qwUCb4iZNPB3j8xSenKWfeEfcMJ+5+B/x5cDJDRZpfp4E2X0kvIQ3CJ1H8qAM
+	 5CQLaHa+CxfiwSslOxiZP6PmiqKw8od2z/f803V5Fx7wCX+54OAh6j+gmvjLIYgA9Pdza
+	 U/IKUcdr+Fcd2v3gxJunbADrSyFRp+oKDMx+ls0mu0h5xi3SN29DBB0pP2Y8pe08a5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796049100;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=rejmHCNiKas/EMRxC6mGxTTQb5mQ1+Db8bvw8eyHuxI=;
-	b=3iYRrRJJ8ZX0Hwe71IeExUgLMgTH9b2dj1SXd27sfD3oXToQv085w2RIXDqwtyg0Ywxl
-	 AgQqiXrDHftQArdqRGu4HWMebEPmB0K3NRyrQUOFFt3hxEy4he926L8+PzkCB5r0mzhHB
-	 Cj0/mPuGqkqe016qJSImOhN1yn6tGlKKaL1Xhl9pg3K6MbGq4h3jEI09fK5SeaZKnFcRL
-	 xItZzm/gqvIwFs7A2eiGnT0XVry/7SKUheLErqJy+NqqTfrazJVoXZ4oJd+pimfPnpu29
-	 NAoWQTLdAgF9wWRl4Buv6JQwrNkIFdGD4Lm3axswHZt90+rjkxb+BcrsQ1+7GvV6wLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796049203;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=jUuCNL0rvgtk5zxma4xiUNNjSGY3EWLqxsr5+RjpZks=;
+	b=EACCcfcTYKffdQ0Ovd9B1ZYwhmTJkVZKa6CX4o2JWflBBMYER72ULfsUGzeSgHBwWzTu
+	 hhWQetZtkEx1Yqjd3AsTqqgowD/Lwo8Damd9xdpvPbvXZsBZ2NHr6wzG+qgtclhlDmNit
+	 djGV9zvaxWkz7ciIBuwxP+F8wOMLU+oBg+zdhajFFVIyu4UqHwlsngfHnk1fYp+IjpnRw
+	 1nGMiyBkUgrHTqgqzvMgqA62oRZQGmgfelPkLilUk/tCARSuWeT78Tyw+2qU3uL3rUWef
+	 PcS4wLV+t44tW2+6i4HYA71Alnim5uTFe8umKdrW946gkH8nJa8p+r9reSxqdcfgirA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jdJ+ioYN;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FccOwppe;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4BFD606A31C;
-	Mon, 30 Nov 2026 14:31:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4BFD606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD714606A320
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 14:33:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD714606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jdJ+ioYN
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FccOwppe
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so111681575e9.0
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 06:33:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796049100; x=1827585100;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=rejmHCNiKas/EMRxC6mGxTTQb5mQ1+Db8bvw8eyHuxI=;
-  b=jdJ+ioYNFxMtrBKAh6ohC1DdGWGUPEo9gYokQKrwv7lM1Tm7eFneCAUx
-   /PAZCPhFLW/RgaZSskYWXu+nm5jwbF0/6NPATugiF1lLslYd23rwz/EPs
-   t7QTSaun5/jJUku5cbwvlG6r/4kfnmGk3Ze92wzHg2yvxA+Q+KC1bWROR
-   0cQQBlGV+ewGVVyMiB5r0iCgCQYDkbgxKxbhGcgkK82dieKTI5cLqZl/K
-   9tmAA4vAoPTcL4i3JqNOHp28CrX2VUHVtHJtXGIYbFtVQbR+JEFk7mjwJ
-   bAmgvR//JCZhc0eAWXsWwtxSodJiNozuCuCsTXXQmif3FMWwoznxHggIU
-   w==;
-X-CSE-ConnectionGUID: 3nbRh6B2RhOdLOv5xF8M1g==
-X-CSE-MsgGUID: AkAiu9w6QpuSA1NnhzHE8g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4883423"
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="4883423"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 06:31:39 -0800
-X-CSE-ConnectionGUID: 7H5ohB1aQdihalvGI6h9MQ==
-X-CSE-MsgGUID: +xZlvIP6SQSwvhthxwZf2A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
-   d="scan'208";a="12977770"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa002.jf.intel.com with ESMTP; 30 Nov 2026 06:31:37 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 62CC998; Mon, 30 Nov 2026 15:31:36 +0100 (CET)
-Date: Mon, 30 Nov 2026 15:31:36 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: memoriaru@foxmail.com
-Cc: linux-usb@vger.kernel.org, badhri@google.com,
-	gregkh@linuxfoundation.org, stable@vger.kernel.org
-Subject: Re: [PATCH usb v4] usb: typec: tcpm: exempt Soft Reset from the SOP'
- MessageID duplicate check
-Message-ID: <aw2IyJVORX2mavpJ@black.igk.intel.com>
-References: <tencent_443620EAE95525A375BB2D8A653406630A07@qq.com>
- <awBIRnc9lBkdVhEK@black.igk.intel.com>
- <1795204201.patch.tcpm-v4@foxmail.com>
- <tencent_39EF7AC456CEB2270310851AD0ECB4891206@qq.com>
+        d=google.com; s=20260707; t=1796049201; x=1796654001; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jUuCNL0rvgtk5zxma4xiUNNjSGY3EWLqxsr5+RjpZks=;
+        b=FccOwppeLTp2iA+5MUYGjckNg6hXEUAKW70edR9gvJnCrC9gi+j23d71XkOBp9En3r
+         8vBf+k3aWGoQydx2zVz6n48D3NhaQLRpwQh5ChWW9TabkR+6ZVmgj/1gUETr+Vt9Ntqq
+         0ltPAxMRxZuy00REWBBFL0NN4a73QDnH4kmGwPfAldc6pPyIXlWGf7DKxZsqF07k2rSL
+         WADq9wkztg6NQAwDII7AP6By4SENPS6TpMXMaMqp3TN5FjJhaFUBHshrHQlZHOH9gP3H
+         hQ9vvfidfX+BPWHPr4Fvl7ES/XPFNxbUId2jyWcVgTS2epFlkYaUqG0Tzxstrp/T46+v
+         i46A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796049201; x=1796654001;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jUuCNL0rvgtk5zxma4xiUNNjSGY3EWLqxsr5+RjpZks=;
+        b=ZlocvzTk0TiZGpDFHmsCdivgLe4VzQgqam5+EqRZ5colmPpRzNq686tQGMclbBC7DL
+         yzS7vNDzWdamflwNSHZ9eYe85kZjBUZRrH99rWKwknwrBrPaHZQM3nEEFn+py1hruP6j
+         Hs0x6gytMMVojStiqo303S6NFDZtZQ/5ZMMPTRdgU7QkIGBuGhoqbq91xXhoCQ6LJnIe
+         kRH4Std45LhVq1sSkcX5k6nd0uGd4aLifFjGWVhiGU0XpO7x+kMFaZ/FRic5Qhc/JjmD
+         KFl2anJWsAZ5lBadqOHYniwTJiJDlGA9EU6zaeXODPJQQwIV65zR8bsvEiY1SlmUtGh3
+         h0Zg==
+X-Forwarded-Encrypted: i=1; AL+hErGPYV+xgSsY4ydxQnJ7QYEa0RWnj3Jp9+LL1NySuNt7DXZ4HBr/jQf/JRrK6joXw6LomWl8AXs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9MGvP3EwoeevaJZ8mAnsobhzx/TjdwDHco/FISEZ6n/FiLs0c9
+	GGuqM1yydxVEITZR5bkpFjCh6PfO7PZbdP8Y+xsvQQNUEif1v6y4G/CVttj14adhig==
+X-Gm-Gg: AZFdTZcDgLufZBqmZSMbuzbUf06ClMzlhkWp1SvNFw2LB5Whn9cInGioTs2My34Wm2Z
+	JJDBHpLkYcjyiVhIGZRr1Pem6Sw1cJKuqhrU5ko8AyLX3QHCXh0fYN+FTPes/0xY72qbrtfkId1
+	m7k0QTIEiQyoRXIVZVNF9+f2enqPSBjQ63SuC4oHQlQmij/psoLV1hPvHEbm/deNtSS2MeRkYCS
+	N3VYFAGMVgvEySl5CdNjHQt6k726xHz1Ft3kr4I9+SSUgBS4HLPLW33mhbp8MyKHATh/dIzpbHm
+	AKfvf4nbJkD06qnQrgzsQfv0DHyND43TtBvOGrb4WLdyse8nR4X2g3EFP58YIq7F9T5TyT8BNUf
+	P/ZKe57qr3gcIZdk+n/gki+mjkSTDdC65qeDTclKmPknSWjV6+4EV8JQgswLhi9/pzoK2lGHEKN
+	7INNx4gED95WL6KDUhPB8r/HjNLG4VcUc51AvhfRbxcocDPv4FqSb+jVGfEupE4ytsg7Dj0wxwU
+	JpOtd405c82ydFHzCNyFyaE7JQeTpRdWD5UYg8zg4r2DCifuZ5A/JIiMTGa5jJ/FK5FMzHB71BV
+	VPfYWcfWO5tnlUPqqO5V7xBiMBUm+5PW6IwXo1NPUb1hEbmkduV6kdgfSj0AevKyM4CEzfjBnHd
+	SjLiM21sElc/xGeU35/cOSQ==
+X-Received: by 2002:a05:600c:37c6:b0:4bb:7033:c938 with SMTP id 5b1f17b1804b1-4bb888147b7mr677384115e9.14.1796049200581;
+        Mon, 30 Nov 2026 06:33:20 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm868100595e9.12.2026.11.30.06.33.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 06:33:19 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:33:16 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Marc Zyngier <maz@kernel.org>
+Cc: oupton@kernel.org, kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, joey.gouly@arm.com,
+	seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com,
+	catalin.marinas@arm.com, will@kernel.org, kernel-team@android.com,
+	fuad.tabba@linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v1] KVM: arm64: Use CNTPCT_EL0 for hyp trace clock
+Message-ID: <aw2JLMdh447j4sB4@google.com>
+References: <20261127212743.1139739-1-vdonnefort@google.com>
+ <86se0lxpti.wl-maz@kernel.org>
+ <aw1BNG-g5fAkN4l0@google.com>
+ <86jyluy3i2.wl-maz@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,32 +105,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <tencent_39EF7AC456CEB2270310851AD0ECB4891206@qq.com>
+In-Reply-To: <86jyluy3i2.wl-maz@kernel.org>
 
-On Sat, Nov 28, 2026 at 03:17:00PM +0800, memoriaru@foxmail.com wrote:
-> From: Zhang Hewei <memoriaru@foxmail.com>
+On Mon, Nov 30, 2026 at 11:15:17AM +0000, Marc Zyngier wrote:
+> On Mon, 30 Nov 2026 09:26:12 +0000,
+> Vincent Donnefort <vdonnefort@google.com> wrote:
+> > 
+> > On Sat, Nov 28, 2026 at 09:34:01AM +0000, Marc Zyngier wrote:
+> > > On Fri, 27 Nov 2026 21:27:43 +0000,
+> > > Vincent Donnefort <vdonnefort@google.com> wrote:
+> > > > 
+> > > > trace_hyp_clock() reads the virtual counter (CNTVCT_EL0). Under nVHE
+> > > > (and pKVM without hVHE), loading a guest with a non-zero offset applies
+> > > > that offset to CNTVCT_EL0, corrupting the trace timestamps. Use
+> > > > CNTPCT_EL0 instead.
+> > > 
+> > > pKVM mandates CNTVOFF_EL2 being 0. Has that changed?
+> > > 
+> > > > 
+> > > > Cc: stable@vger.kernel.org
+> > > > Fixes: b22888917fa4 ("KVM: arm64: Sync boot clock with the nVHE/pKVM hyp")
+> > > > Reported-by: Fuad Tabba <fuad.tabba@linux.dev>
+> > > > Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+> > > > ---
+> > > >  arch/arm64/kvm/hyp/nvhe/clock.c | 2 +-
+> > > >  arch/arm64/kvm/hyp_trace.c      | 4 ++--
+> > > >  2 files changed, 3 insertions(+), 3 deletions(-)
+> > > > 
+> > > > diff --git a/arch/arm64/kvm/hyp/nvhe/clock.c b/arch/arm64/kvm/hyp/nvhe/clock.c
+> > > > index f3e2619db4e4..ea4412e6737c 100644
+> > > > --- a/arch/arm64/kvm/hyp/nvhe/clock.c
+> > > > +++ b/arch/arm64/kvm/hyp/nvhe/clock.c
+> > > > @@ -54,7 +54,7 @@ u64 trace_hyp_clock(void)
+> > > >  	u64 bank = smp_load_acquire(&clock->cur);
+> > > >  	u64 cyc, ns;
+> > > >  
+> > > > -	cyc = __arch_counter_get_cntvct() - clock->data[bank].epoch_cyc;
+> > > > +	cyc = __arch_counter_get_cntpct() - clock->data[bank].epoch_cyc;
+> > > >  
+> > > >  	if (likely(cyc < clock->data[bank].cyc_overflow64)) {
+> > > >  		ns = cyc * clock->data[bank].mult;
+> > > > diff --git a/arch/arm64/kvm/hyp_trace.c b/arch/arm64/kvm/hyp_trace.c
+> > > > index b9404496f977..06d6bd7aeac7 100644
+> > > > --- a/arch/arm64/kvm/hyp_trace.c
+> > > > +++ b/arch/arm64/kvm/hyp_trace.c
+> > > > @@ -510,8 +510,8 @@ int __init kvm_hyp_trace_init(void)
+> > > >  			per_cpu(timer_unstable_counter_workaround, cpu);
+> > > >  
+> > > >  		if (IS_ENABLED(CONFIG_ARM_ARCH_TIMER_OOL_WORKAROUND) &&
+> > > > -		    wa && wa->read_cntvct_el0) {
+> > > > -			pr_warn("hyp trace can't handle CNTVCT workaround '%s'\n", wa->desc);
+> > > > +		    wa && wa->read_cntpct_el0) {
+> > > > +			pr_warn("hyp trace can't handle CNTPCT workaround '%s'\n", wa->desc);
+> > > >  			return -EOPNOTSUPP;
+> > > >  		}
+> > > >  	}
+> > > > 
+> > > 
+> > > This is a bad idea. Virtualising the physical counter is extremely
+> > > expensive, while the virtual counter is basically free. On top of
+> > > that, nVHE is a dried up turd we shouldn't invest any effort into.
+> > > 
+> > > I can see two options: disabling trace on nVHE altogether (my
+> > > favourite one, because let's face it, *nobody* is using pKVM on that),
+> > > or reset CNTVOFF_EL2 to 0 across the read of the counter when on nVHE.
+> > > 
+> > > 	M.
+> > > 
+> > > -- 
+> > > Without deviation from the norm, progress is not possible.
+> > 
+> > I am more than happy with nuking the nVHE support, getting rid of it should
+> > simplify a lot hyp_trace.c. 
 > 
-> Hi Heikki,
+> Can we nuke nVHE support from pKVM entirely? ARMv8.1 was released in
+> 2014, and it is high time we start moving forward. ARMv8.0 HW can
+> still use KVM as initially intended (without paying the cost of S2 on
+> the host).
 > 
-> Gentle ping on this one -- I understand things are busy.
+> 	M.
 > 
-> Two small follow-ups from my side:
-> 
-> 1. Greg's patch bot pointed out that the v4 patch mail lacked a version
->    changelog below the "---" line; that feedback is valid and I'll
->    include one in the next revision.
-> 
-> 2. On scope: the responder-side SOP' Soft Reset handling still cannot
->    tell which channel the reset arrived on (tcpm_pd_handle_msg() has no
->    SOP* type parameter), so a complete fix is a slightly larger series
->    than the current one-liner. Happy to prepare that, or a rebased
->    minimal v5 with the changelog added -- whichever you prefer. If you
->    would rather pick this up internally, that works for me too.
+> -- 
+> Without deviation from the norm, progress is not possible.
 
-It sounds like this patch needs more work. Please take your time,
-and prepare a complete solution.
-
-Thanks,
+We need a bit of time to verify we wouldn't break any existing pKVM user, if we
+can't find any issue, we'll send a broader series.
 
 -- 
-heikki
+Vincent
