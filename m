@@ -1,73 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048810;
-	b=f7tXziAm7Fyu86hqZLmZhkRYJgQ7Y6DafaJN71URWirIoEJ/ZhKYutf0aqKTNHMGEuuG
-	 Q7crpgZ7VqIlksN7ztcMqDbTvTDAkIg55psx11SWjYNKH+X90iWpQsBmKgtb2ez5DdwpO
-	 GBkYvwZmi52RTDry0YtSZj2cPpjivekNvLEHIFIPIOvHSfwywpIcX4RNH/o1bZNtJgGkA
-	 1K3otdPl2o5oDIWxAQmpPvcV/OyCYbg7mEBDVWVI1uzhCq0aOB3eCKRoA0SgUCG1tLX91
-	 aXw+Z8zLJT669ukNncrvfM8R4qn9sPSScZWfIcfVedJNeph9bneBVJx8+5rKcjy2fng==
+	t=1796048852;
+	b=p/sK/GZ+RnIGClCRZBYqQqhU9EeeMq7R7IvZWot/aodXAXuhRdF6aq9czTegTzG9LJsD
+	 qQUkWbxucjAa5cvS/qVwjnbL5YL8b6vTp8uKPWOOhRYXDooCQ+J6Vx1/aLkw8QRbTjfYG
+	 LMFFKTWuFKWXxNYs4emFtv1FgBtOgYUK6ch6gfKFHYuN17EMXVA5CSElDiuO1S94QFg+R
+	 HCFm/3bhUokBaLnCkSceqtwdL0cx8UWxV5DGFN5IVoOE/Zit//QZ6+IeedB1twqJvLlK2
+	 p864bm8QuB8yPnwwx1rdksVI9Y1OMipew+Ms1+RiOAlqPZzO9LgOLbicpzlIC0yr6lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048810;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=MSOkVIxpqN+IRkCZhGevdavnMHym/8d9fEE4PpZBa64=;
-	b=Ix/AhQPCTd/xHy2wQrkD1zHjm9qmx2fsMJfLMne776fzfBX1vxXfOGIDbSACo6Jjl3g9
-	 yH/6oGG92KQ2TbQ/uv166LLYTIwrN5qc0SOyqKgAK4NNgBxuLzfHQmPJMqlNmL2jqbQ+/
-	 bDtfMd3leHvZxL6EFhao39N3n2ftd9n2i+VBGsm4aHWDXEJKOx+bzKitLyerb70DYPbzv
-	 7cLxXyKVL57kWZPhubHls8HhIQihpEe3fieHGLrKWnxve0uqIfUxkJzh5sHBGtKgXKYIn
-	 db7Qoo9bvOqUsYEqnrUFObQXJSqgXYrDLY4E/TCNcFvySFkGShtqbRtHSOH0120vL2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048852;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=NyeIgSJs/fzIGYSr0sczwCnF4Zag3Rdr5n/Bd1JsXsA=;
+	b=KPFIYH0ZTxqnHOA0vgGZcIP/2x9pUAFWL/Ooi+HJ4T/K6jkrl05AdwgI5c0H43n1KLMT
+	 qJr2ccbceRfxQ3RVRFgUtWrz/Gksx8PqjG5BSLKdxb9jJfhwCGYf53/svewCFx9LkzzQI
+	 v/bWMgj9mXbR42/kMRaMPx1OnjbamBAsxzyNSVHd6ZkHZWltnQ1dMD8myAiMenTdqrKCT
+	 /s0uJ35ZCPpirrlWOeKmQCqNeo3aPxfs/DxR0QmX7gcV63SJEnzgH00IVmlb78iz+0xpi
+	 If9FztLZdIk1sCYeU+wP5RTXmzd+fTeyv4ktJc2jtFYVe0g8KNUY74oMUzeZvUyPH+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Suyn8M4x;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMQd3ARQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D166606A33B;
-	Mon, 30 Nov 2026 14:26:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF4AB606A329;
+	Mon, 30 Nov 2026 14:27:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Suyn8M4x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74A611F00935;
-	Mon, 30 Nov 2026 14:26:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMQd3ARQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 423E01F00897;
+	Mon, 30 Nov 2026 14:27:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796048809;
-	bh=MSOkVIxpqN+IRkCZhGevdavnMHym/8d9fEE4PpZBa64=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=Suyn8M4x8mlxWuVijo8W5VCkQLlFSjQ7NHsdrMLRlhCQUkwiHuQVTvQvqbJigte6F
-	 kZvFJ2jXL83T5bv6Stot0hZ3tRc2dmGepJvpcLtyNj9scF+Co46LICZoUcURrGro/0
-	 goWAG3A/uJxYyjkV+olmRNVxka4G35mor0dKHWmJmy0FMZHO/g5H8DeqWvBDItPW62
-	 DD3dYMUMUVMr9Um+u79w+hIPQzShLrO9NP1NmDJgw67n2jmti1e/Q5lsSyP8Th5n7Y
-	 7bRpfb90U96YgUaaYWBx+byJhf1BccxUOKADXKNuXpYYfBQkME3FxNmLiqWkhx/teF
-	 VjDWaRub6wEdg==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 97E66F4006A;
-	Mon, 30 Nov 2026 09:26:48 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Mon, 30 Nov 2026 09:26:48 -0500
-X-ME-Sender: <xms:qIcNa39l3hMFNwXC8Dg8CPiFKMtfM1B4XDW4miMbL2wpbfARkC786g>
-    <xme:qIcNa-gkhNNrU3-9AMG_pr9Ic7cO1lfO-IsoDmJzmH0ewmuJLugMKGHMCptFGqRf-
-    jrDl-lizgU0BeF01YhhSt6ut0PoC6HXVo2a4qSFczZDcO6Jb2Lk-TQ>
-X-ME-Proxy-Cause: dmFkZTGxT7kkqYthLkLkqCOlN8nGgseUKUVIRunAzneeDtHavffvYvcpHfX+Af9HOjfA0G
-    BC9u9UJxfIesG14fholFCQ2tN2aqu8wfIRqPspXkJTCbaydDM0uRNknm+GeUMhqzZ7K5C7
-    +oSRkEHJ/B7aR+LmE8NYIZU2H2PMGi+HrhKh9M9Ll2zUMKPcsBYC4sL6yAqiUMXRf+ybBc
-    A8DwPXDU/w3yhXKL8OL8xEDM8bdI5io84LEr01KgaBHDyOrnK239NQH4lcPy45qiiG2C0m
-    drqc/vY/LH1mx8/MnyG0RWCN0vltuzIb28svo5deqmZny9muARAPFzDpk93apcnmPJ27dh
-    ywdrIIyCO+BfRMKyr2H+ceOn85jr0MEdrM7qL4G5PXpV/oWfDs3TeaOM9eTOlcezaArFB+
-    TKPVwprCP6QUZUkbLfgS9JwtXzFEmnusKR5PNBv9AOuxgHXBVfob4f8MWE4ljaqCNZkWgY
-    LJpHSalK98lak0hCWihZ+HJi8Rwghrdjr/hVYIvPC+RQ32nrUFvez5dwhAkvq0lg2T23Wj
-    c5kwL+cXDuLFJLPUdv7OEXkUdjmeI3Gv1ZK4YOYXoOhvIr2KxL8wjgdZk4Alflug+027XB
-    nmmFm5e7eaOMTETMGxzTTZaHC9XlHB6y1A2qOp5PzUQyzrA9hkDy4HFa+pvg
-X-ME-Proxy: <xmx:qIcNa5fgW1HimZOk_gbkVOmV_pqyULzE0jV-47MS7BPtZzp80NKbwA>
-    <xmx:qIcNazNI0g1-L8NIYZuMd_ERgGfuzN5XpDwDqCMBq7Q5WdiLJvDCQw>
-    <xmx:qIcNa0vgLRtmSxirTENIgT6DY66t7CNGY7ii9IjMTi0TdY2XvM6zUA>
-    <xmx:qIcNa0DC48szFU5eCiSC7oTl90gABWnFbC31eBus-8ZHomzog2n9Sg>
-    <xmx:qIcNazYKnYoYtkXK1UzL8FxNA9pQp0Z6ofPc8DmtMZt1mzIbj2PJgQlA>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 6E220780070; Mon, 30 Nov 2026 09:26:48 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796048851;
+	bh=NyeIgSJs/fzIGYSr0sczwCnF4Zag3Rdr5n/Bd1JsXsA=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=cMQd3ARQRP3bZAp0vQV695M55i2CSx+8OFfhYVJblNJ3vwLoc3JLojILeOz9M076S
+	 2/oIL81dna6ITuOZXg8Hv7DevLaS2CNKFuXM1P47lMT/cn/I0lyCD3N+GBoorfCdRC
+	 TeL0BxAQiEkG2MF39+7UpxTHrEmIAZcpatpgbK9y4MCwBMqr1Ye17KgdnrL70lk3x7
+	 W8Xv736ERYhCfR2DGgEYh2VGNdHuWRbLTw8eOwJtQo6NNx2462RKz8MCk8PJDDtFEf
+	 RkwkKK7+c9mipJ1YsIKAFnme0snops5It8tey/S+UuMIKJ9I3ll1FIfozFgJ1ge1Eo
+	 IScgfKrQ6QdPQ==
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,66 +49,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AfM44J6VQxTB
-Date: Mon, 30 Nov 2026 09:26:27 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Tim Menninger" <tmenninger@everpuredata.com>,
- "Anna Schumaker" <anna@kernel.org>, "Trond Myklebust" <trondmy@kernel.org>
-Cc: ebadger@everpuredata.com, jcurley@everpuredata.com,
- linux-nfs@vger.kernel.org, slingappa@everpuredata.com, stable@vger.kernel.org
-Message-Id: <9e2b9534-cac0-4d3e-9e86-fb1be03d2ce8@app.fastmail.com>
-In-Reply-To: <20261123190823.1680365-1-tmenninger@everpuredata.com>
-References: <20261123190823.1680365-1-tmenninger@everpuredata.com>
-Subject: Re: [PATCH v2] xprtrdma: Retire the connection generation when a connect
- attempt fails
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 4/4] media: iris: Wake up blocked clients when the
+ driver is removed
+From: bod@kernel.org
+To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Stefan Schmidt <stefan.schmidt@linaro.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Hungyu Lin <dennylin0707@gmail.com>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, stable@vger.kernel.org
+In-Reply-To: <20261119-iris-handle-unbind-v3-4-52d467a13907@oss.qualcomm.com>
+References: <20261119-iris-handle-unbind-v3-0-52d467a13907@oss.qualcomm.com>
+ <20261119-iris-handle-unbind-v3-4-52d467a13907@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 14:27:25 +0000
+Message-Id: <179604884531.1329975.8372974849481692297.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1872; i=bod@kernel.org;
+ h=from:subject:message-id; bh=JujaUXnsHlo0PaUg11SOR5HfJ2p4JHg2lNJPb3ogb8U=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDYfNvn5nBTDS2salRvRD+POWmJZEOL5CM+OFP
+ cYNbY9LzwGJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw2HzQAKCRAicTuzoY3I
+ Ol1eEACEfdcpSe0pqXzYbon73EQAHzepdv6/VtZzTHu6mmg1I6tWnOO0XjU5D5/xSU7Wm5hxVHr
+ OvopERMd2QBZF9BesnINKET/LW3H82V/JjYeWQt+N0D8veUgzEmk1Hnh16U6gO9jirvaGrYlBJf
+ KYZb2p83usgnNLIp4ro9c5t3jzaBQoi0I53SPJp5wl8hqxo+cgtlOXf5Mi9uTwPIanfhLYdwZTY
+ x3+raXvEDbh+rQ4o8D7wSHH+3YQH7j5LwGnZ8IFcrzNZhrJjYBKjTGX8qvwIbutKurRB7MYPw6v
+ Y6l2mOlkWSD2WskUJqA7BHNG4BI/Pr4xZpqTnw5NZtSgoY3AZw62Mbh4d+OiTNNNjqgRMNn5ls5
+ zqmmXaysxoPLvKnhFJ8MvropPytl8dyYUPpRoAsdukkSqWQV4QNLc2xMz1mQLbCe50clJleWRqB
+ ihX0vU+orLWN/3f9h6fZjeXSS0/LwfBWnw4Y9aSaXq+XHQ29i+GzlN1Q27kPG5ZhNFGjczTgi5A
+ n7LTq4PKncjy8cLj5J9gUwsXLldsp+qW+8Hp3/akqWIHDbmq/9ts134iYQglNIOrz7papozCO4E
+ 6f9TfNg6Ixa/DdRN6xIXifB/QCGjxfPnDBcP4xHkNrzTlQnXROqIz88LOhZ9HtgPERelDl6duh3
+ Y+ghnAdyWGeHApw==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-
-
-On Mon, Nov 23, 2026, at 2:08 PM, Tim Menninger wrote:
-> When a connect attempt fails, xprt_rdma_connect_worker() wakes the tasks
-> waiting on the transport with the connect error. For errors such as
-> -ECONNREFUSED, call_connect_status() can then call
-> xprt_conditional_disconnect() with the task's rq_connect_cookie, which
-> was copied from xprt->connect_cookie when the task started waiting for
-> the connection.
->
-> The failure path tears down the endpoint through
-> rpcrdma_xprt_disconnect() without advancing connect_cookie, so that
-> cookie still matches and the conditional disconnect requests an
-> autoclose. If another task has already started the next connect attempt,
-> that attempt holds XPRT_LOCKED and the close request sets XPRT_CLOSE_WAIT.
-> When the attempt succeeds and releases the lock, the pending autoclose
-> tears down the newly established connection.
->
-> This was observed on 7.4-rc3 after restarting the NFS service on a pNFS
-> data server reached over RDMA. Connect attempts made while the server
-> was not yet listening were rejected, and the first connections that then
-> succeeded were closed within a millisecond of being established.
->
-> Advance connect_cookie once per connect attempt, whether it succeeds or
-> fails, before waking its waiters, so that their conditional disconnects
-> no longer match.
->
-> Also wake pending tasks before releasing the connect lock. Otherwise, a
-> task can capture the updated cookie and join the pending queue for the
-> next attempt before the previous attempt's error is delivered.
->
-> Fixes: f99fa50880f5 ("SUNRPC/xprtrdma: Fix reconnection locking")
+On 2026-11-19 17:15 +0530, Vishnu Reddy wrote:
+> iris_remove() does not wake up a client that is blocked in
+> VIDIOC_DQBUF or poll() on an open session. The client stays blocked and
+> keeps its file descriptor open.
+> 
+> Flag the vb2 queues of all open instances as errored after the core is
+> shut down. This wakes up the blocked clients, which fail with an error
+> and can close the file descriptor. Skip the instances that are already
+> closing, as iris_close() releases their queues.
+> 
+> Fixes: 38506cb7e8d2 ("media: iris: add platform driver for iris video device")
 > Cc: stable@vger.kernel.org
-> Reviewed-by: Chuck Lever <cel@kernel.org>
-> Signed-off-by: Tim Menninger <tmenninger@everpuredata.com>
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
 > ---
-> Changes in v2:
-> - Advance connect_cookie in one place, just after
->   xprt_clear_connecting(), for every connect attempt (Chuck)
-> - Add a comment explaining why pending tasks are woken before the
->   connect lock is released (Chuck)
-> - Update the commit message to match
+>  drivers/media/platform/qcom/iris/iris_instance.h |  2 ++
+>  drivers/media/platform/qcom/iris/iris_probe.c    | 16 ++++++++++++++++
+>  drivers/media/platform/qcom/iris/iris_vidc.c     |  5 +++++
+>  3 files changed, 23 insertions(+)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_instance.h b/drivers/media/platform/qcom/iris/iris_instance.h
+> index 771269e705d9..cb84753e4f91 100644
+> --- a/drivers/media/platform/qcom/iris/iris_instance.h
+> +++ b/drivers/media/platform/qcom/iris/iris_instance.h
+> @@ -50,6 +50,7 @@ struct iris_hfi_session_ops;
+>   * @icc_data: structure of interconnect data
+>   * @m2m_dev:	a reference to m2m device structure
+>   * @m2m_ctx:	a reference to m2m context structure
+> + * @closing: set on close, skips the queue error during removal
+>   * @sequence_cap: a sequence counter for capture queue
+>   * @sequence_out: a sequence counter for output queue
+>   * @tss: timestamp metadata
+> @@ -98,6 +99,7 @@ struct iris_inst {
+>  	struct icc_vote_data		icc_data;
+>  	struct v4l2_m2m_dev		*m2m_dev;
+>  	struct v4l2_m2m_ctx		*m2m_ctx;
+> +	bool				closing;
 
-Reviewed-by: Chuck Lever <cel@kernel.org>
+There's already a state variable, why do we need another flag ?
+---
+bod
 
-
--- 
-Chuck Lever
