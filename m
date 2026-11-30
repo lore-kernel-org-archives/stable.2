@@ -1,99 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795998153;
-	b=4V1G3af41edXGJHDs1/sbd/zUq/LkHuo+QENuQnCdceDEMPpx1yfRfCpWv7471g57JbR
-	 67Z+VIpsCUlQWdE9g+3KIQl/Hczbl9I6Whfp7F+iuX52XRF7aeTzaFGQgxN10jukb8UJy
-	 B0EAcMF7IvlXJ+ymidd5hIgmu1dAQ2oB+BLTuc6mH/MZ+BfGwBYMaiWlEjqOlt3HhLw4k
-	 4kv1RhGcqxLM1MVDF6nKT/oko2HDMQNUbQpPVbymH/jnpEr4xcmFy4BLctcK06Ily4P1y
-	 /aftpzLlNbWN95kmHg4mfY9T1r95pf7/bBhTRP3Fs1Ayk/opwmQpU7OgiYNVlpBe/kg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998153;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795998334;
+	b=TNtjxzgzhzvhAOG6/xNqisQJULK9C52Wy+T+eInZSdY1OuYFJGqrqM/NgXaFUgnk+fxr
+	 QYRfADPKRqlhHn2xZmZ6/1r6fTpOBTe/j+rhAF4SZ3DqtFNKYSizIWzeZRcWOeZ1wlww+
+	 p9LhVmWkJ/zPDrLyr1TPDlTuUez8S6rIzXGeJj//A18uujDRU4xJYCgB7g+M951rfCPHm
+	 /FyPWwnZ79pR6PCAC8UZUTPmiXG0hcyV007w3p3Zk97lMxUaJ512DL6RKV0SUaZgjbwY2
+	 N16wpcL4aM9n1uVGTCpMNJ61ELQAx2ftPIpaVBneIBS+BB6azX6rfYUK4XoSjoWcQwA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998334;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
-	 In-Reply-To:References:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type;
-	bh=Mgb/G32A99kw7XmH8wMJ7pucwyB3c+3Z9Q1QsqGZh7s=;
-	b=ByOsd/jo0AKEs1+RsgrOym5/q0gV+gHnFMVoj4D+0CbZvCmCaIU/OmXzmn0Z0+yKGkEa
-	 6uQgz99C8mQ4nOHCZZEQrUhnMv0upVeM2BHROxq1HWcmrKSYreBHEY9bxHBoSo5JOKF0a
-	 P4XkAB713q2Q3N8A++PfsbF1CTy1v5d6qF1YHNZJ859LqXHW7FrLgN0pEzipi4ZlYPT4q
-	 8wB6ka+0VK2OD1LbJ8BbVuNV4Py0PcaWQcrrQlMHHEsrtYgr+ATs6hqkwT7BfQs45AwDn
-	 r0CPJg89nNH1yQInd6iiOGtJXr+jedLz3mRTRP3VGRHGjpRcOVOoWqHxyQOgLt9Rtkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=certik.com;
-	spf=pass smtp.mailfrom=certik.com;
-	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=RLlpDYiz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2aA35lbYSiTLrtlMmAZ4musEl/fx/3vavrfcrdCa0AA=;
+	b=RDpSGHM+nAYCC/op+/xo/7DYkqicT/msCvbWDQwDZ7bkjsXdd5bIir3QLsLIhX+adhc+
+	 5aVsw4zuwoMWrZMcOan51pPVXOnuEf45c781RiDd3niCZUcr0f77csblP23BOsqIwFBSY
+	 5FQKCbdtsuFsnb7MdfymImN+dsgG1wtzxbkpy9DCrmbpbRoC1cE1Vm/PxHl8+ep4uNRUL
+	 ogn85u1DpsHUJDeRafVFlAOnngfn5+/wiVgNJkH9xaulU8rZ6nG+bu8k5sppvTkz5ak+f
+	 NKs+RTtUy/DvqDxYjIS2lHM8n3cMylFuAesxNkUmBHe6YS5TXyFk/AxZNmLitnU7QsQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=CXsYXXE5;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A82AC606A329
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 00:22:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A82AC606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 763A9606A325
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 00:25:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 763A9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=RLlpDYiz
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b5981c4834so18779987b3.2
-        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 16:22:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795998151; cv=none;
-        d=google.com; s=arc-20260327;
-        b=D/zJIk1SnzI+vqVyTtHEKbvM4uQtkHbpk8/oBQMvCgzk09MqGz9c2Fec7mSWSaA2ns
-         64WKVn5sj2+FkNDtrR1qwYuuMghwOeZ0MX9sRjaJTZa8P71CU8TVOuT8wO71jBnwypvj
-         1n6ap8Cbnesf8YEgrHe9k0SLKyOWUhORJ/Gh85TSBwO9HhffGNXqxVjR1Oor8ZDnCO04
-         0dIGsHyE4ioXQspsuCM4jt1MULn71SfElSmtw69dungB5uas1cvlLrQDm18XsOUmIaTv
-         0VE/kaUjgF51A7fh+50snUIWm/jIDl41KFoXJoGVNentMGoabaod4QAhA7JrFez0SPQq
-         KP7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=Mgb/G32A99kw7XmH8wMJ7pucwyB3c+3Z9Q1QsqGZh7s=;
-        fh=BtNqSprugLanJQgvEVsg7N3URHSyaOnZSlD5SVNLZlc=;
-        b=i7tixKMiXYho7pOje4jKRrne6GiwdQB1dToFOdoCK5JABiQ6lHuDf9LW8wN6Ry89bF
-         qdR049OvtNK7pfNUsLvKhyMLgk1GADJpKER5QgcgfwcMjw4iU+WgjLtItV8SDRsD8oox
-         VHv0l3pYrJTSrwqd8yHr9ibtBc4xTG+EPk3vkzoqAGqTb+OzOIXuxBgjeg647wewb/NV
-         VjtYP9IsV8es931iiHzaNS3oupvr8cueTMbNbPgjbuR91KBWIK3jdaDkjEuRUByk0Ygp
-         jxBTz8q3bpQcIaEOZ+nKjSSLp+3mba3bBLQsBD28iF6+mvJwqBf6Xmm2OrWvSE0yZmxW
-         lDTQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=CXsYXXE5
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386ab9ab619so14493411eec.1
+        for <stable@vger.kernel.org>; Sun, 29 Nov 2026 16:25:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=certik.com; s=google; t=1795998151; x=1796602951; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Mgb/G32A99kw7XmH8wMJ7pucwyB3c+3Z9Q1QsqGZh7s=;
-        b=RLlpDYiz0Cs/n80HJ3/yc/bOtUoHxhj6C245Q9T8muDmb/9pphPxdUPHXl2Ct6ugyj
-         8GvKZBho2vD67Up0NNuHrmEKE6yegJjuZd/b5bUzp7z+0ZuXolOdC5JaTQRp4NRT+ph6
-         snceJuqTvbwWrTrEO5SMblGjs7jenJd3ei73g=
+        d=asu.edu; s=google; t=1795998333; x=1796603133; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2aA35lbYSiTLrtlMmAZ4musEl/fx/3vavrfcrdCa0AA=;
+        b=CXsYXXE5mjoJNGNbHgBAJREVC9njmuFmlE8gdyYdlq2iuCQYrNJ5S8qIihSIidiYwi
+         FtL8BKOIr7pESclwFaGeTJ9ZOy4XuJz3dRVFRjN1XSu6CHof7r7+LdYHMRUn8nQCgoW/
+         CivSR5yiaMAtArBgxZpkktHqMtgtdfKEydLLH99DeGKXHs5ijtLVRF8s2T70RDhPMyck
+         0IKdmU2hP/WTR/U9Gqiu+a3ipcBHMpCWHMOeH/u/NLAbTcSIq510TziiRq3pXmJvDo0D
+         XZH4KZPtXJbpRk9XE6ConkqStz5ch8mc0EcDSn1vc3DfU5I39dtiPXu58W6QJKL2eokk
+         FTQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795998151; x=1796602951;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Mgb/G32A99kw7XmH8wMJ7pucwyB3c+3Z9Q1QsqGZh7s=;
-        b=yPf2LKozU5mwtM5NTQF7SIsYIUbDjejbNjZzPV7vwfXD/EFkal5xuIznba5UDJk/9F
-         LWbN84OvqjDAAF92bO7T85TwUC8rlTRpzGtDMG64jJ2fPMhyMDbZJCaxS7/s7HhVr4ra
-         00/V3nQXNpfIg8QA7SWcSnZTl8Qd1+kaoCXTTo6SYac4yJwTSzcKMgmngynQCxfGP3t+
-         c+8ucooFyMiCvxYE77mrOtu0V6Q1HZPxZQjFDl68uNjZE4G+fuY3ecFoLTf4fdZt7NlN
-         +7LdmzKAr7sQ92BuR5/EFPFmtjltyl7N5O83KftJCthgJyZqnxn9wX5k4RERBlrhQdQj
-         HPNQ==
-X-Gm-Message-State: APuU4Z/0IjaFvap095+C18ftZEHKJKJVO83kjPjANkpNZNz/5yMaqLqf
-	jDM1OBIiZ6OtTRw7ls9sK64npE5FV/EPC1RwuUezK4+S/xQQaPu7iuIjN4yCIyHVu/9jb2XUOCs
-	bPiLaFM1f1CIvHcVk/UyTZWngTNJb6riY8QjvlrCj9g==
-X-Gm-Gg: AZFdTZfE4Qvwcz3/J0+CQ80rtRLYrp1HZxqSDrYfWvYmZ+5llPcOvrstc89jiMRDk0d
-	PU7Z1aC7H3BqC2ST+qhYyXMdwbBV77H2gIo9JSSPIRlvMniTjZ/169rVEc+D/dPqakgtq9FMibh
-	2olZKr123zml9R+rgOKbfCECuHYpBHm8o0awUneZZaotG75jRroWk+1mO8zCyeYw5v5VdsgZLUO
-	ro2rZ9fGfQ8kTv3lao5o3Mc4sgcjCmo8mWnB69ye4yF2ta20aqcOYTF7ZD6DYn5HGmg6HWQwnv8
-	zxN+Wft3BAUGLegfyNP0f8ouPXIJ/gmtVuW2RmMm5GAmGsremu9Azs1y41jd1AR605fJbuGyrLm
-	ci6DgyULN+HYJjyzg0IHfassBmQ863/ygKwkl43AZbL3K1Mqsx/+ffQNtmR/cJ2N28KDmqchUYc
-	CqsXW4S4jZBc6gsrEBBrzceMs78PHd+o91riqnBXxU7cjqI6U3hjy16suUtQWmohsJkTF9t0Z4B
-	AFsJXPDscINxazhvAX8cHXBIM9KCa5+sS2t
-X-Received: by 2002:a05:690c:63c6:b0:8b4:cc9d:967d with SMTP id
- 00721157ae682-8b520513e7fmr132472387b3.59.1795998151540; Sun, 29 Nov 2026
- 16:22:31 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 29 Nov 2026 16:22:30 -0800
+        d=1e100.net; s=20260707; t=1795998333; x=1796603133;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2aA35lbYSiTLrtlMmAZ4musEl/fx/3vavrfcrdCa0AA=;
+        b=lc8B6y4y7x/19/2N6XGPxXbqpYOkt/f0kH/ZVEQste3j7KgbdMiwpgexo2TQw9gMD9
+         znNkuhCbDDPCMuhODCJlW7OUlr+0Md6d3QyvmNIlm8XZnMmB8hkg2MKypCRBDcsLyEu7
+         yvJkpQ1URVK10gsJBDlsAPsiKv8RIig45otXLzI7pdb6X1Z3ibnwCPqg/ozmrL5MKLCv
+         lPfOg8DuV71HMrDeWyTfAeQhIH54MiLHbCfviWncqLPEvHo/+OlkbMc8txVMWeVzWUJ7
+         c41rVqLOYlMyIxzxrhPHlb7dhaF1KH6UBy0jLZbeRkaEU9Hn0vZ0T1G9mGxYsY7XbMWX
+         yjXA==
+X-Forwarded-Encrypted: i=1; AL+hErFu22RiAvEvErg0UtgCk6C0kO9hxKvbhmzfPt3x5AQXzUE8n00S/IJxgqpy5cVnRTfrrHoQRZk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9LeuQ8msCtjsgD60RileNhepReBL60a5cRlrzKAOS6T6xlTGtH
+	35b68Cpae96L1T67JscCC0e0mh1VakFARU7VlT7QQQCyNgP2AhPTubZY0TP5p/TIvA==
+X-Gm-Gg: AZFdTZf2AR3euBGPAkCf0vU3H7QoCMlIy+LDBtgD+G85xUpVanHhrbAINJbze6wPSy0
+	Bk6f5hoFwdMtnCs1FySVC4i51BH/8RP6LU1AGYMZ64Lv2RxCQonqz4DkJpherbVzD3/KQb+P4Fb
+	wg6boAMLIKkgsVB51fNpGCPOjowpDmzzzN9YlvyTSPbPz+v/4A6YHzuddmsnTZs2dwciwAZTRe9
+	MvSiQKfo2iSfgpGqBaNYpXLtLn6w/5noVCm/HJjo3nK2l4DJ8ewBoJ04se/HE/q94ZPnnHHRTIZ
+	nUUAwGzEA2Qb1T1/V/vwqUa0KfOpRvSsWpDLFxnRc5VmDybQ5nLv8yK3Cwyi77M1lLqVbakUnfd
+	AEPbgxO+ebcDrJO/7BX8cslJJy2jOzqHaM98w9T2uVH3jeE9e25TCufKrmVIW1PVICb9ZuIYO27
+	U6G8DQJRZ6ID0pAjgJH7kYcrA1NfF+LHrQkkA8wSbbszYwA/qAuofbuj3RpKPlGIzDNKL7xy2YB
+	52d0jlAhlkXMyra/alabR2KBr5YEPRCXDsJmQNhM2aqEMiFM8lv+WVUSOkatbm3YpHrN1LCz6x1
+	SiiMuNvIZORC26GZbYMCovqH3d/5QX3yY0ImAlaVteL23nTq6oo8gVm0SWJaGW5i5P/TU1DHfDp
+	W9wCPvKFj3vQIiA==
+X-Received: by 2002:a05:7301:7e07:b0:36f:9d8:4a33 with SMTP id 5a478bee46e88-38570e21c39mr32986612eec.31.1795998332505;
+        Sun, 29 Nov 2026 16:25:32 -0800 (PST)
+Received: from p1.. (209-147-138-4.nat.asu.edu. [209.147.138.4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385c6830815sm85746689eec.20.2026.11.29.16.25.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 16:25:32 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: Jan Kara <jack@suse.cz>
+Cc: linux-kernel@vger.kernel.org,
+	co+1911453fabc95dcf@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	stable@vger.kernel.org
+Subject: [PATCH] udf: clear s_partitions when freeing the partition maps
+Date: Sun, 29 Nov 2026 17:25:30 -0700
+Message-ID: <20261130002530.444258-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,55 +97,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261129223818.GA2118@sol>
-References: <20261128-nx-612-v1-1-7610a67512f3@certik.com> <2026-11-28-1-daily-reply-0015@kernel.org>
- <CAFaZ9epBAggphEZeRKXcFxPdtFaDP720czVTi3+R_=33XQ2QBA@mail.gmail.com> <20261129223818.GA2118@sol>
-From: Dickson Wu <dickson.wu@certik.com>
-Date: Sun, 29 Nov 2026 16:22:30 -0800
-X-Gm-Features: Aa3M54rCU8dAN974gBxF6rdEMZrUfaCbDcNgkX7P5nNixF7vHxYo-E6M_EoPRao
-Message-ID: <CAFaZ9eqHrMKeiN4tFe5vxduJtHZ-_gAwC6VO30ONVSD-TNzqbw@mail.gmail.com>
-Subject: Re: [PATCH 6.12.y] crypto: nx - fix nx_crypto_ctx_exit argument
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: stable@vger.kernel.org, Sasha Levin <sashal@kernel.org>, Sam James <sam@gentoo.org>, 
-	Herbert Xu <herbert@gondor.apana.org.au>, leitao@debian.org, 
-	Nayna Jain <nayna@linux.ibm.com>, Paulo Flabiano Smorigo <pfsmorigo@gmail.com>, linux-crypto@vger.kernel.org, 
-	linuxppc-dev@lists.ozlabs.org, 
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 10:38:18 PM +0000, Eric Biggers wrote:
-> Acked-by: Eric Biggers <ebiggers@kernel.org>
+udf_sb_free_partitions() frees and NULLs sbi->s_partmaps but leaves
+sbi->s_partitions at its old count. udf_fill_super() retries
+udf_load_vrs() at several block sizes without resetting the partition
+state, so a crafted image can allocate the maps in one pass and fail,
+then in a later pass make udf_load_sequence() free them before parsing
+a reserve sequence that carries no Logical Volume Descriptor. The mount
+then continues with s_partmaps == NULL and a non-zero s_partitions, the
+"No partition found (2)" check passes, and the next statement
+dereferences the NULL array (udf_load_partdesc() walks the same pair):
 
-Thanks Eric, really appreciate the quick ack! Sasha, I think that's
-everything you needed to queue the 6.12.y backport.
+  Oops: general protection fault, probably for non-canonical address ...
+  KASAN: null-ptr-deref in range [0x0000000000000050-0x0000000000000057]
+  RIP: 0010:udf_fill_super (fs/udf/super.c:2383)
+  Call Trace:
+   get_tree_bdev_flags (fs/super.c:1821)
+   vfs_get_tree (fs/super.c:1881)
+   fc_mount (fs/namespace.c:1282)
+   path_mount (fs/namespace.c:3910 fs/namespace.c:3986 fs/namespace.c:4337)
+   __x64_sys_mount (fs/namespace.c:4350 fs/namespace.c:4563 ...)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:61 ...)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+  Kernel panic - not syncing: Fatal exception
 
-Thanks,
-Dickson
+Reset s_partitions together with s_partmaps so the array and its count
+are always released as a pair.
 
+Cc: stable@vger.kernel.org
+Fixes: bff943af6fe3 ("udf: Fix memory leak when mounting")
+Reported-by: co+1911453fabc95dcf@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+---
+ fs/udf/super.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-On Sun, 29 Nov 2026 14:38:18 -0800, Eric Biggers <ebiggers@kernel.org> wrote:
-> On Sun, Nov 29, 2026 at 08:03:36PM +0000, Dickson Wu wrote:
-> > On Sun, Nov 29, 2026 at 06:59:42PM +0000, Sasha Levin wrote:
-> > > This is an adapted backport of 4e67f504ee9d ("crypto: nx - fix
-> > > nx_crypto_ctx_exit argument") rather than the upstream diff: only
-> > > nx_crypto_ctx_skcipher_exit() changes. Could you get an ack from the
-> > > crypto/nx folks (Herbert, Eric or Breno) on the adapted version first?
-> >
-> > Sure, thanks Sasha.
-> >
-> > Herbert, Eric, Breno: could one of you take a look at the 6.12.y
-> > version above? 6.12 predates 9420e628e7d8, so the shash exit path that
-> > the upstream fix changes isn't there and only the skcipher half
-> > applies. It's a one-line change: nx_crypto_ctx_skcipher_exit() passes
-> > crypto_skcipher_tfm(tfm) instead of crypto_skcipher_ctx(tfm), so
-> > nx_crypto_ctx_exit() gets the crypto_tfm it expects. It's build-tested
-> > only, since I don't have NX hardware.
-> >
-> > An Acked-by from one of you would let Sasha queue it.
-> >
-> > Thanks,
-> > Dickson
->
-> Acked-by: Eric Biggers <ebiggers@kernel.org>
->
-> - Eric
+diff --git a/fs/udf/super.c b/fs/udf/super.c
+index a81a8509524a..670b665880d6 100644
+--- a/fs/udf/super.c
++++ b/fs/udf/super.c
+@@ -380,6 +380,7 @@ static void udf_sb_free_partitions(struct super_block *sb)
+ 		udf_free_partition(&sbi->s_partmaps[i]);
+ 	kfree(sbi->s_partmaps);
+ 	sbi->s_partmaps = NULL;
++	sbi->s_partitions = 0;
+ }
+ 
+ static int udf_show_options(struct seq_file *seq, struct dentry *root)
+-- 
+2.43.0
+
