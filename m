@@ -1,79 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796120486;
-	b=Vf8c0nD5/YAtZODVn+nG7bg/WOjwCHrR1kVb0ielHER82hcrgPzGZz9IE+I0paO7Fkux
-	 iRgCMQ3AW3jG50Nu8+ecXaBPslpTzYMV7bRrLV4O3k+ulF86FEdLWLQ3XIxxaTEIRTudz
-	 YfbdkAbO8M8LDGOiuax+fzq2CKPKWpZUoOnOym2XJyV23J7UVX7BbUTKvAcXC2H3x5ohr
-	 +PjTiFBCUucTKWeJ0Zt3iPJMJsBvMPvHTGxgdkl5pIkQ1bKDxlUQ2TlW9GKNBFZgFIqUS
-	 YCZ0Se6AvcL9j6V9IlTpPEO4f2BexCCsykRrsNGYwX5Y9uGm1nAYpyIYrwwdf2sDm0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120486;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ew0F3BARGbwIJmbDpmWXQky4LwWJiKKdnm6NkLE9uPQ=;
-	b=FeJwPxzfFwKtyW+poGbQzvpnLCz+BuUdq3S2Xb11W2Mc999AIw9UkmrLB9HRfDdyw6bV
-	 3tM1cI4+5F5kr8Ea8q3nx3p4cJWsjnyoCP3er3EMMJ9sIx/sWn7an55YEd1M8pwJT7kpA
-	 v1MMhObn5yBcyx8Sj5VttBN+CjwZ8+O+/B3NsokWcENX2t9A7k8n/a8PPgtNrJk3zR36j
-	 Va9tY1P0Y4wOmtDl0Q/XyLLSYJ+hHmIRO9mmtGgAeK9pAz//oQdBNoWb1rCixGach7xha
-	 +QXGkyWo6qem/EBhGQCmaqV5eGw0XWirqBw0j0lcI8tNtCAxUzQDRDZ9JLUUC7c4GAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+hJLbNQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796120502;
+	b=Bq+XF/3/H2dHC898fSsGzR3FVorlGi8o7iLnBug8L0bVmUX4bWdb7TywAiOs8VAB7TlK
+	 nUoWU6v9JWkLU+1IpyrvrV13ipf2a/YD6uKGm7t5SHmP8NLsVBcUmXtZhxyaySAm8DNAm
+	 W+CZ4aD86gAxn3TLr0mje6utIp0t19nvZ79fHslJXiRyIde9KvRaWkY0mKqeMilPNfpsN
+	 SdQporRclAAnMh2SxYvMRqbFsC7Yma34MwzyCd3986IWUwwN5CMGQheb0pVqAACkCW7yL
+	 znxDe/uhbJEkuVY4HsmatKstDRgkT4bfSLtMyS4mCHR3C+AYsES91eTkax5IDUGxv8A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120502;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=vno6Hfboyo72WeeFkMTfNw3brD3JZ/uzmy+ZEBWieHc=;
+	b=BWgpZyG/EfwxviCM3XKinTCo/74HhmpH89sQpxAtXXO+kfINWhfYZWpaBPwJgW3Saf4H
+	 NNeeifx+kva6xfqawOoFJppAU613Mf9oSeIz9DDuemzeD/V5rTjvTwvAgn0tN/9XtQ0+s
+	 +W92JKMe03zD4RlgmtJFqR+1GNI7HEHiuPR+qFx3C+9QajY9X/khi0OYrqu9T8s60d1qr
+	 X+QX/8NIq5QwcvFeGQ5FdPkrJGUl0U+GLPnxfBWPsp/R5yOIE1260qqBZlD4bluQlMGFN
+	 LfNI/M5L7IKauYVPpb80fsEADB58CSdhJ3LMgZcpHmGAofVuFfjIzbUblOy3+OkXH6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2Rv1LIu;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9871B606A31A;
-	Tue,  1 Dec 2026 10:21:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93791606A32E;
+	Tue,  1 Dec 2026 10:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+hJLbNQ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796120486;
-	b=hKJUiDUO4yiOtashhU1kfPeTndHfz6ts/LpoN+dRzROOk9+i1XFqnVvu6MI2s41Dn0HC
-	 km8xdpZecZojAUc9nP6G17Ck1a91UeZw2cxVjnDPFH5GPmZW62KzA/B8Fv32nhHdDn2Nv
-	 Vd3LqLq7JLVWmbDWHoln7oIIrigYPpEM1htUHvIfL6lEejq+xnWnvb5bm1zin1O8BHsy5
-	 HCbQNcMHU7pJ78I4hwhWEcWjsNhnnQe51n8TavZy6F8LBoi2dWPivA99APMHipOT4g7ZW
-	 TJcieVBOoroirtXzUncMAbIKnpw2p9UceDAE75Lvvsbn1vlVQrjAk9ewnfWgAHLU0tQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796120486;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ew0F3BARGbwIJmbDpmWXQky4LwWJiKKdnm6NkLE9uPQ=;
-	b=eMPDm4W34uTMgpqJrrPEhqjH9EL2KSoM5OD7PdZPbpFvAgfciGEMfUpxXEurFpYI3dBC
-	 cBNSiHWl37DxYdpwsmAiQO/OJOtl3hTwRyRf0ztIWzOvodzPYitYOuS22sTuMbkOzvPy2
-	 hjz5eeULW3F7Hwr3GW1oLkJTeukP3zUZq9KVRH4BqC+g4+giUvtpD1EGy3vvnSfKNBkSL
-	 XbRFlKPtDRIvVBlTLoZYg+5M0WZRRg1SAyFZji0hpJSHk+esM6TDD5o+Ycxnw+vr5KvfP
-	 dOoxqNi6cxPpVuPHSt6TNKda6Pfo+7N1S+VpAC9AWTB+JQ6Q3Rw2Vn77GYIte0y5z5A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ECF5D1F00924;
-	Tue,  1 Dec 2026 10:21:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2Rv1LIu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1B91F0089A;
+	Tue,  1 Dec 2026 10:21:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120486;
-	bh=Ew0F3BARGbwIJmbDpmWXQky4LwWJiKKdnm6NkLE9uPQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=g+hJLbNQvQCaajPELhGvEbOfvfqP3ybwLRmvAzLUNWpG3eSoUAQA77MFrbDakNOwD
-	 CCs0iEbHa6u8uDBzkeNG1dT79+aF4eYGbKwDIa2y1Wd85fdkmokBkLUrMlrlDq0rpr
-	 j0H44EMBsgNjdSj4V4o1U4yOBEYWg44NgAG4zw7rqAno8QUI0r4auSibB6Uc8ElUZH
-	 3SOa9WUDR4mJI6f3cKFF/bsjCMpzZmBs17QcLJZ261OmFiQ1YyPZSpMNNyXE+TJ60P
-	 lhla5LkuifxW7Km5nVQHJOGah9qvckXkTojo23DszW3hqUhYad1YeMTRrLwDDlN8MY
-	 1F9XS3nKiZQ1Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7CEA94ECEE;
-	Tue,  1 Dec 2026 10:21:22 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 10:21:22 +0000
-Subject: [PATCH v2] media: verisilicon: Only accept formats of the queue's
- kind in TRY_FMT
+	s=k20260515; t=1796120502;
+	bh=vno6Hfboyo72WeeFkMTfNw3brD3JZ/uzmy+ZEBWieHc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=a2Rv1LIu/JlJB6zPJTHwwZCh+23I0e7aIltbNqfUzlDgvfvy8jOwM+dTVtBq2LkeV
+	 ZU+LFxPvuk4533IkX/cgo4ps6jsUmDHq9JJvIlVWRViJ8M7y2KBqKV8xZ4gVzz/Vys
+	 uX5lQ4Ojm72mmwvnKThINVhvo5ufatSlBIvGrHB1UiRYcf/1+YjPhr6ZhIOzgxVwwt
+	 ioY/Lsd6Sh+SnJKtutEiapUXvbFLWE2Rd6hz1W37VHY96yhthvai9OPCsb/cQHpCSP
+	 TXehqz9n23gct1btq/LsxdUcF+wzGEXCBD5dZ7PhgdA51MBsaPAiaU1Kn2wY1IexcQ
+	 uz6FeA78bObXA==
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,85 +50,90 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-hantro-fmt-role-v2-1-58da5029311a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ6CMBBEf4Xs2TW2YgVO/ofhAGULa4CatjYaw
- r9b8OzxTWbeLODJMXmosgUcRfZs5wTykIEemrkn5C4xyJNUQgiJKQzOopkCOjsSXvNz18i2LLR
- uIa2ejgy/d+O9/rF/tQ/SYdNsjYF9sO6zX0ax9f7bo0CBdClVp0xeyMLc+qnh8ajtBPW6rl8P0
- cNIwAAAAA==
-X-Change-ID: 20261112-hantro-fmt-role-743da2b98ccb
-To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796120482; l=2238;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=6p1bUOCNg76TSkeJYV4Vwte60DXAbVLia6SQlVHZl5Y=;
- b=qXl6x6O7TdKNthO/Y5Vf2qyb+pPfipRBgkhqWGgRmg5Y7hUcksrXsotMbV3spsH2vpx2KPtSW
- XC0BKjtiFsJBMGPZDt2somhOfb4caavwLDIj31UVPFRVFeCcWQJEVBA
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 3/3] media: qcom: iris: Skip register access in IRQ
+ handler after power-off
+From: bod@kernel.org
+To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Hungyu Lin <dennylin0707@gmail.com>, 
+ Stefan Schmidt <stefan.schmidt@linaro.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261120-fix-disable-irq-safely-v3-3-82f9561394cb@oss.qualcomm.com>
+References: <20261120-fix-disable-irq-safely-v3-0-82f9561394cb@oss.qualcomm.com>
+ <20261120-fix-disable-irq-safely-v3-3-82f9561394cb@oss.qualcomm.com>
+Date: Tue, 01 Dec 2026 10:21:36 +0000
+Message-Id: <179612049621.1465785.10396053242614247680.b4-reply@b4>
+X-Mailer: b4 0.17-dev-cdd92
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2318; i=bod@kernel.org;
+ h=from:subject:message-id; bh=RQsyPEDSHkPqu2yksehnCwGFEfC30pqBCA6CbvT1BZw=;
+ b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDp+wm6Br0ewyj+qST4qJLifCblEu5djwIT1WL
+ Gaavw+ZWWqJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw6fsAAKCRAicTuzoY3I
+ OlKHEACAIkYJTJx07mnX68kW7oH4RP1jetIuGZj+RDrK+8djiZ5pDYh7DejvNHDmjHVmqizsPXa
+ ODtSr2hc/3ajcNPYdbGhuZM16xiNCfNXrDHrBZ6b9PohzG6EvMzDRPmRUZqSDVibM2Ri3OxTRlk
+ XIf+T8UrphcyUkmdPuUz/vYofzhntB9rvee2y8n5FIwn2qZCX3f576c/Biv2LgKpqj95z01OezI
+ vuHHyMsEbU/qfujO4W3+CSpDxb9fxEO9xGNivHjlN9yKUe6BMFh9n2AXzpmI/54xhdgMHB+u4vC
+ 4WMe/uVsZrNB9AuxFO8AsMJxJCMZX1C5TSUnNSbmc0exJ0UUO97ds/MOx18S3RMhU7+pvqUSb96
+ AcbCPDUHs11YyC9OPXgClw+1kikmhY2URK2ilf4ajnIrAqk6sst01opXTuukbGq8Vx+lkU14CYK
+ XaCQCDui0fKdMJxUWAvJ+jioG6Hnt0B6lSXKtTYu8G9m3l8VCXgAwnYgzLORr3xo2ayj7YBBnvf
+ nVXXtP7VWufF3Rj4rZ9TrEc3FOzCJY/3KdFfoUFbLKZ+WuoHv4iJ3smeytFJgfwCnZ7gYj5nKzf
+ rvN6yMPxuymkD3bOnH7MnuTXVcG1DY7DHs7n7K6KjYGdBSN8csdHMOOx/Os8VoDHSEFppqnTjFh
+ /GddBU28SiUF0sw==
+X-Developer-Key: i=bod@kernel.org; a=openpgp;
+ fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On 2026-11-20 13:12 +0530, Vishnu Reddy wrote:
+> The threaded IRQ handler reads and clears the interrupt registers
+> under core->lock. Power-off disables the IRQ without waiting for a
+> queued handler. If the handler is woken and queued around the same
+> time power-off is entered, it runs after the VPU is powered down and
+> accesses the registers of powered-off hardware.
+> 
+> disable_irq() cannot be used to wait for the handler. The caller of
+> power-off holds core->lock and blocks in disable_irq() waiting for the
+> handler, while the handler blocks waiting for core->lock.
+> 
+> Track the power state in core->powered, which power-on and power-off
+> change under core->lock. The handler checks it after taking the lock
+> and returns without touching the hardware when the VPU is off.
+> 
+> Fixes: bb8a95aa038e ("media: iris: implement power management")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> ---
+>  drivers/media/platform/qcom/iris/iris_core.h       | 2 ++
+>  drivers/media/platform/qcom/iris/iris_hfi_common.c | 6 ++++++
+>  drivers/media/platform/qcom/iris/iris_vpu_common.c | 2 ++
+>  3 files changed, 10 insertions(+)
+> 
+> diff --git a/drivers/media/platform/qcom/iris/iris_core.h b/drivers/media/platform/qcom/iris/iris_core.h
+> index 468ccb551ec3..ca1a55bec334 100644
+> --- a/drivers/media/platform/qcom/iris/iris_core.h
+> +++ b/drivers/media/platform/qcom/iris/iris_core.h
+> @@ -70,6 +70,7 @@ struct qcom_ubwc_cfg_data;
+>   * @message_queue: shared interface queue to receive responses from firmware
+>   * @debug_queue: shared interface queue to receive debug info from firmware
+>   * @lock: a lock for this strucure
+> + * @powered: VPU is powered on, protected by @lock
+>   * @wdt_irq_disabled: IRQ was disabled by the handler on a watchdog interrupt
+>   * @response_packet: a pointer to response packet from fw to driver
+>   * @header_id: id of packet header
+> @@ -117,6 +118,7 @@ struct iris_core {
+>  	struct iris_iface_q_info		message_queue;
+>  	struct iris_iface_q_info		debug_queue;
+>  	struct mutex				lock; /* lock for core related operations */
+> +	bool					powered;
 
-S_FMT accepts a raw format on the coded queue. sizeimage then stays zero
-and REQBUFS hits WARN_ON(!plane_sizes[i]). Use the default format instead.
-
-Fixes: 775fec69008d ("media: add Rockchip VPU JPEG encoder driver")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20261110-hantro-jpeg-enc-fixes-v1-0-fc4dc7e985d2@gmail.com?part=1
-Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Instead of adding flags the thing to do is rework the watchdog
+disable/enable/mask logic so the flags aren't necessary.
 ---
-Sashiko listed this as a pre-existing problem in its review of the JPEG
-encoder series (Closes link); this patch does not depend on that series.
-
-Orange Pi 5 (RK3588S), 7.3-based kernel, unprivileged user in the video
-group. Before: S_FMT takes a raw format on the coded queue of the VEPU121
-JPEG encoder and the VPU981 AV1 decoder, and REQBUFS logs the warning.
-After: both return their default coded format and the log is clean. The
-coded format on the raw queue was not exercised. media next: build only.
-
-Developed with Claude (Anthropic), which wrote the code and the commit
-message; I reviewed and tested it.
----
-Changes in v2:
-- Shorter commit message, code comment dropped. No functional change.
-- Link to v1: https://lore.kernel.org/r/20261112-hantro-fmt-role-v1-1-e596d6f4828f@gmail.com
----
- drivers/media/platform/verisilicon/hantro_v4l2.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
-index 8d9545423c65..65eae7293f2b 100644
---- a/drivers/media/platform/verisilicon/hantro_v4l2.c
-+++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
-@@ -337,6 +337,8 @@ static int hantro_try_fmt(const struct hantro_ctx *ctx,
- 	vpu_debug(4, "trying format %p4cc\n", &pix_mp->pixelformat);
- 
- 	fmt = hantro_find_format(ctx, pix_mp->pixelformat);
-+	if (fmt && coded != (fmt->codec_mode != HANTRO_MODE_NONE))
-+		fmt = NULL;
- 	if (!fmt) {
- 		fmt = hantro_get_default_fmt(ctx, coded, HANTRO_DEFAULT_BIT_DEPTH, HANTRO_AUTO_POSTPROC);
- 		pix_mp->pixelformat = fmt->fourcc;
-
----
-base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
-change-id: 20261112-hantro-fmt-role-743da2b98ccb
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
-
+bod
 
