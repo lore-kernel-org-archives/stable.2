@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122649;
-	b=fQwpmAnhH7fIfyqGE8RfBudf8K7t6xyxnrBG90+mbBAqWym6P4lOAwhyhoO3VlmvJpFM
-	 otpmG8cJZx2OzaZ9ju3E5gzW5J3e+izHyZliJuJnKUM051rMEisp0HMsJrGIFkzQVCAWN
-	 Y45yQqi7gYiQuF/xZCBJxu/Pc54lhGVrrq/e9/Ka0FnR0mjHgEeDDAQAuatJdpGmOcZK2
-	 HHzNQgUIpAQsDYCNiigHj4IIxiZtpfpYvVQX/frBAiiN9aD9aqY8n5D24gxstTbRyUReO
-	 YCp22/Bx53RAtHAhkssxAcizxbDFFzYtGIkqbTGX6mi7aldH65DTa8MkqzpYrA0ar4A==
+	t=1796122852;
+	b=loz7NqCcQBjAugOqiU7w28uDvNXLuYVqI8wIl62mZmLQne32cdoeTiZDqFsWtxcM2Saw
+	 WRC07BNP8Pyxs9WlQNFIpnogZY+hYTnTbXb2b/rWBRrcQY+vt+0lHVklNDxMsv59EJmGO
+	 33BQ+1dg8xpHB0xp20pTu++OSQORpioldBzNflvJa4HKJTVYU6F+ICYFhyqw23AX7HTJv
+	 vSOpHLv87JOt1rTQ0HjYUm7WYpCvK8zCxVIl2qlOY9AiyrNaxlSxwxA1JUDyejtese/6K
+	 RlR4p8NH0vj6D9m1pU2huqcMqU3Yu3ghg6HIUz7EHMUs5PPWdL7V0oRzHIpA09Ai9Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122649;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=mkvWh19CVFdTOrC4Z0qNqPw1uRirP0iV9ZNaoeqiTeM=;
-	b=WLSnQ7mEbJ9/8BsYBjTbKk0yopK/nkNM9Q9Rqj2/8esiPkVVqrbptpEO0TEs+TDDYqiz
-	 GKn02E4rNtYyt3qLXGuzLRcCSIlZzncXxy2EarsPmDIXvcBA4qphHBfX2CEvaGByajTzr
-	 UB73vvScua1wjwuOCAw5/Fm+S1l/bEQWlDcarq3TDEtiFPydwlPy/p9DF7DApcJe4LxNN
-	 gQiafrFFRrvlCpaAhbZV6rKg2Sgaq8e4mSd8/6czMzBzwleAWngOl7jXng8GDoWAjoPAT
-	 AG6ljacjEqC2DTFe2RZiAjNRO47aLWICXdKPoCs+juwMH5Pa+Ozd34h/omGOGj1YcaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122852;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=WxlHYDTr/cptM3q4UUSOU4rGgehcydNB8GEkKdQdTco=;
+	b=WV+qNfScCy1JG3fu1SGVYisif+zRouUEHVO+dLYNbO5mKiBdbGDE3pgUaVVd+FisNXkb
+	 mxWT6u9hrihPgFNxLGBQFIAT62GiRv8PtylYzE+NT9OH+6xp+IPgx/A7bzACdQRIJVWXe
+	 ZcbUFJPEWxR0RjbeSFN0ulSIPfXf2rlA+35SNABQPYhfTv3ggop8mCrLtefFgC69gIUj4
+	 bIdlPIjnbSe5TcY+2WrVZcxj2taTrBJSmC3AJkUhN6F4gkUrNUshAOg3se3fbVaow5wS8
+	 CgJNZ08MRvjrYOMHeo21yj483n3j10Rd3iX0Q6jH7j4oV3ebKRZJZPUgJo+bNICQ5uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ejUkxk+u;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=P1HRUNjv;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE28606A31A;
-	Tue,  1 Dec 2026 10:57:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE28606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57BAC606A31A
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 11:00:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57BAC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=ejUkxk+u
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:From:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:From:Reply-To;
-	bh=mkvWh19CVFdTOrC4Z0qNqPw1uRirP0iV9ZNaoeqiTeM=; t=1796122648; x=2111482648; 
-	b=ejUkxk+un0KlwPA6Zd+08hJWeseiXb1fUerj7tVR+OmMyBLIrwuK7zYlBuT9EdYI1Qbt8+By171
-	AgOwd+fGnar6JxXjyut+XuddeK5Z6rvJQ2kuq9huVkBJKwrUHMlWB1PvxDGnH2BXgJBXd67KX7xSU
-	Ag/O4ks7M5RO9jA7b6s5Vnm9+muYxqZoFibXnK/q7hWsTRQgMkgjvehZg02FOXAHr/24Go3ujKZS6
-	6PWD8h3JhzBECcO8DZhjRM6pVfvLoIBQPt3vKjdPvQ2hb3khhjoMnEGsbADH8vJxlLDibxgan62OR
-	kafMESfmdLcS+zi1YZt00q5ZM481bQfHkR6A==;
-Received: from [81.79.79.1] (helo=[192.168.0.116])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim)
-	id 1xYLXu-00000000bjQ-3LWg;
-	Tue, 01 Dec 2026 11:57:14 +0100
-Message-ID: <b1fbbeee-4521-4ccf-8f2b-d399cf1f6bdb@igalia.com>
-Date: Tue, 1 Dec 2026 10:57:13 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=P1HRUNjv
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796122847; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=WxlHYDTr/cptM3q4UUSOU4rGgehcydNB8GEkKdQdTco=;
+	b=P1HRUNjvnwheAdqW4QVB9rpxH9+NJ2HakmQ9EF4G5EadT+4SwjFpF3J+YIvs7h02P9zcn0TcqxuxtHYGWPeMs1z4eAsUtaUlAr9mv44UI3B7zmodBTs2EUkVg60MjpudfyWOKfTr/2C25+Q96MubfddlfeLdibOTlgWic25rFzE=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XG-1JSh_1796122846;
+Received: from 30.180.33.101(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XG-1JSh_1796122846 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 19:00:47 +0800
+Message-ID: <83f68a61-0a2b-4a38-9ac0-52c7f1a97f9a@linux.alibaba.com>
+Date: Tue, 1 Dec 2026 19:00:46 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,102 +54,56 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] dma-buf: dma-fence: Fix timestamp misordering
-To: Philipp Stanner <phasta@kernel.org>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Alex Deucher <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
- Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
- Shahyan Soltani <shahyan.soltani@amd.com>,
- Ruslan Vagner <rusya92266@gmail.com>,
- "Mario Limonciello (AMD)" <superm1@kernel.org>,
- Gustavo Padovan <gustavo.padovan@collabora.com>,
- Chris Wilson <chris@chris-wilson.co.uk>
-Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org,
+Subject: Re: [PATCH] ocfs2: don't free a NULL chunk in
+ ocfs2_local_quota_add_chunk()
+To: Jan Kara <jack@suse.cz>, zzjas98@gmail.com,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
+ Heming Zhao <heming.zhao@suse.com>, ocfs2-devel@lists.linux.dev,
  stable@vger.kernel.org
-References: <20261201091712.716354-2-phasta@kernel.org>
- <20261201091712.716354-3-phasta@kernel.org>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-In-Reply-To: <20261201091712.716354-3-phasta@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+References: <20261130-kbug-l1059-ocfs2-quota-v1-1-ea88bd28639b@gmail.com>
+ <nzcjdniso3fiiv65y6rc3nmib2cw37suvqihqkjfp6qzrzwg5u@pz7r4tzwn7ix>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+In-Reply-To: <nzcjdniso3fiiv65y6rc3nmib2cw37suvqihqkjfp6qzrzwg5u@pz7r4tzwn7ix>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
-On 01/12/2026 09:17, Philipp Stanner wrote:
-> fence timestamps can be written and read without any memory ordering
-> since, presumably, forever. This can cause real bugs for parties whose
-> algorithms depend on valid timestamp values.
-> 
-> The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
-> to be read as true before the union containing the timestamp actually
-> gets the timestamp set. Thus, a reader could interpret the list-head in
-> the union as a timestamp value by accident.
-> 
-> So currently, both direct users of dma_fence_timestamp() and parties
-> that check the flag DMA_FENCE_FLAG_TIMESTAMP_BIT manually rely on UB,
-> which is especially likely to produce bugs on weakly ordered
-> architectures.
-> 
-> Fix the problem for now by adding appropriate memory barriers to ensure
-> ordering.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 76250f2b743b ("dma-buf/fence: Avoid use of uninitialised timestamp")
-> Signed-off-by: Philipp Stanner <phasta@kernel.org>
-> ---
->   drivers/dma-buf/dma-fence.c | 9 +++++++++
->   include/linux/dma-fence.h   | 6 +++++-
->   2 files changed, 14 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/dma-buf/dma-fence.c b/drivers/dma-buf/dma-fence.c
-> index bd58688b81a7..ccb8258690f7 100644
-> --- a/drivers/dma-buf/dma-fence.c
-> +++ b/drivers/dma-buf/dma-fence.c
-> @@ -378,6 +378,15 @@ void dma_fence_signal_timestamp_locked(struct dma_fence *fence,
->   	list_replace(&fence->cb_list, &cb_list);
->   
->   	fence->timestamp = timestamp;
-> +	/*
-> +	 * TODO:
-> +	 * This is a (temporary?) fix to prevent misordering until we can
-> +	 * completely remove the TIMESTAMP bit.
-> +	 *
-> +	 * The counterpart of this barrier is the test_bit_acquire() in
-> +	 * dma_fence_timestamp().
-> +	 */
-> +	smp_mb__before_atomic();
->   	set_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags);
->   
->   	list_for_each_entry_safe(cur, tmp, &cb_list, node) {
-> diff --git a/include/linux/dma-fence.h b/include/linux/dma-fence.h
-> index 64330bf52561..fcfdf302f1d9 100644
-> --- a/include/linux/dma-fence.h
-> +++ b/include/linux/dma-fence.h
-> @@ -718,7 +718,11 @@ static inline ktime_t dma_fence_timestamp(struct dma_fence *fence)
->   	if (WARN_ON(!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)))
->   		return ktime_get();
->   
-> -	while (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
-> +	/*
-> +	 * The test_bit_acquire() calls order against the
-> +	 * smp_mb__before_atomic() in dma_fence_signal_timestamp_locked().
-> +	 */
-> +	while (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
->   		cpu_relax();
->   
->   	return fence->timestamp;
 
-LGTM.
+On 12/1/26 6:36 PM, Jan Kara wrote:
+> On Mon 30-11-26 17:56:19, Zijie Zhao via B4 Relay wrote:
+>> From: Zijie Zhao <zzjas98@gmail.com>
+>>
+>> ocfs2_local_quota_add_chunk() allocates the in-memory chunk only after
+>> the local quota file has been extended. If ocfs2_extend_no_holes() or
+>> ocfs2_simple_size_update() fails, for example with -ENOSPC on a full
+>> filesystem, or if kmem_cache_alloc() fails, the function jumps to the
+>> out label with chunk still NULL. The out label then calls
+>> kmem_cache_free(ocfs2_qf_chunk_cachep, NULL).
+>>
+>> Unlike kfree(), kmem_cache_free() does not accept NULL. It calls
+>> virt_to_slab() on the pointer and reads the struct page derived from
+>> address 0. This can oops, or warn about freeing an object that is not
+>> from a slab page.
+>>
+>> Allocate the chunk before the file is extended and return right away if
+>> the allocation fails. Every jump to the out label then has a valid
+>> chunk to free. A failed allocation also no longer leaves the local
+>> quota file grown by two unused blocks.
+>>
+>> Found by a static analysis tool.
+>>
+>> The fix and this changelog were drafted with AI assistance (Claude Code,
+>> with a second review by OpenAI Codex), then reviewed by the submitter.
+>>
+>> Fixes: 9e33d69f553a ("ocfs2: Implementation of local and global quota file handling")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+> 
+> Looks good. Feel free to add:
+> 
+> Reviewed-by: Jan Kara <jack@suse.cz>
+> 
 
-Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-
-Regards,
-
-Tvrtko
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
 
