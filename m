@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796147082;
-	b=SF4hvGsVBF4ntJdVKK3+Rz+PqX2/lf2PY1zAuoG3HI9okGH+V0+BKN+4MawUjifNE5ds
-	 +tzHuQckdZqLHi1OFcnkrqpoYliY1UQXVCROT/wboag6+iCQMepfLpDB6tXElzfuwfKGI
-	 mka4D9SMHURr8R14jmzMgTypB4kB9C71vxE9svhoTdyHM9lLo5DL+zQiiEPYnp/vj0QWh
-	 KgbgqTB3kqlj5TtOKcD+Hx6hpzA6uPqgmvvxBwBgrxW4BGQlJdf+RXwm9La+Ien5VVlQl
-	 /viigcjAgqEVEzAzjMdmVFRA9b1G9mYP1MXXxieqdYpiNH/Pcw4RoQ5n8YfqyXH0V3w==
+	b=lW0mNiMsJFsTzqDTUxHi4nPCQmiCaJY+Pa30dG56XTZQaAL0lLiqiWqu2Piae2QYdV3K
+	 D89n11Z8hziBSaZYWm/jol//n4q3Uc2SGoG7OsUEOwXE6koEZL0UVdJk9ksXHHdRxapl/
+	 3nULRJFhShg1QpQKBhUb1wlWpEKnWBvUXR9LqiQjL3rqNrFQCywfhADMpGv2cvuEYnRmd
+	 B8AaWJ82cKCmQEA+mZJGFaqEKvzJRtHam/h+BM6ltrdVykwpANFe8au6V0Q+nm8fEelRb
+	 8ktDO+m2hO6Sp1QZuGxbJbHsFBp91+E67ZvefiFVj3EOdQTk3M/3T7GX3wbAd5jHGJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796147082;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DgvAKcnCuoskQhv0PqvppwjGTWCFJjwRodMvC1OFs/g=;
-	b=YiHr4Z109pOjscDGEDxShEOLipaz+0hswciYTyTKlStjGv0ET5WQ2etZvwSef6i+LA8M
-	 mJgniA+EBvikq8jQKnf6QZQvwe73QZmiHE8rosLHFkdUIXRjSn9l1bAZ3N7ycmafEXpVV
-	 yXUxBVitRsNNjU0nvD4Hg5wib5+vj2OgfW60tKMqRm70KVVpn9/bsTzvH7c+qWgbwucdB
-	 YmIysb0WM+EJNN5o7Ksj9eS3p8JecZtw1LoKzLJvDiInAgZn+wbbYwsQgtikzHj2gWegu
-	 INSrCGHRBbvjinz5kUeeFQaQrFcAWXeP8emRYJ7Xct3cF/3YZne8QBDnatey2Gr3JZA==
+	bh=hMk94wml3BoCapNPm1UGhA3o/Qo+qRZNPZ3hzuD6MgQ=;
+	b=oqQy3MxbT2sHjX9yWXBpLz9i5LEMXpWlOusM6A5a5b2hAwp/uEf4Fq++w7qQNGqSZ2dz
+	 L5ULXzcA6A5Q7Gz9dYvyux9+rY/vF483BvWBiDIneeDs5z2mAtZfpWJdZtiY6pUDYy6mk
+	 PbpH2rFOKRbYlE3rr11HMXw1DuzDc0SS4n7MIgAkfCalfWxh0OCC61Gch7Ypac3SZrjc0
+	 7ah7RA0xyj81qyougkkNtDLcYXvsn5sVnObdPHD8r+8YfaGOMuXw8q3/Tbo+szGqlaB0w
+	 llOCYxu/zgs757eCuqw40fFmyNYlO5ede4oqR4cLf2jXHoiq88e1pV8n+sAHy/7dtjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="V8N5/rBh";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gwW9J0i6;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51074606A6AE;
-	Tue,  1 Dec 2026 17:44:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51074606A6AE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6096D606A6B9;
+	Tue,  1 Dec 2026 17:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6096D606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=V8N5/rBh
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gwW9J0i6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796147077;
-	bh=DgvAKcnCuoskQhv0PqvppwjGTWCFJjwRodMvC1OFs/g=;
+	s=smtpout1; t=1796147078;
+	bh=hMk94wml3BoCapNPm1UGhA3o/Qo+qRZNPZ3hzuD6MgQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=V8N5/rBhXmpq7Fs8cChdMFkYAl49S3l0DOYztBEFT1OGArnoAFxa5w2ksdvRrwnuH
-	 JGRjymxMUUHNHAyDDnRhs1miBbWgC1CYkifA5K5HjjrtZhpuP3E9WgZSWszHnzZpzo
-	 sJ5llwmVNGewpY9zn/GjVLTdFdvrEc0KG6p8IWAkaXLnwdLY2Zo25aJeVmqkcAEozl
-	 YW+5+ogqYfvaX60YrKqnWt2CvLGmRq995LkoioWKu5i5CEOAkxGLIWBCxTZl3YkSnA
-	 6q3hIM9XAf5Z2OlXxeRKf/zCOMRkNcuNIVqp8sqCU2G77t0NWYhtN/Do3oGK5b8BIn
-	 b0/whxO2rhkKg==
+	b=gwW9J0i6AUABxYs9m88DwzHEXyffFw0cGRXcVyP/aV5QvGwoIn7fAoEWggI6NDceA
+	 uBVVus6LXfugfgizr3DBqOPnCRirqEP/PbrpgKCj+8/euFYBkWxN7S2ROJ7RTNdEhg
+	 ifrOgrsSijELKQjhTNGx4JpeIIUR3j7pKNSFtfmVc1sBXX7kHqhvE9zbuaFOIrorfD
+	 Q28MqMJ+PBxyYUgS8Xiy7jN7xLSKEwhk0JgHfbVWcEZGFZ/PPu2zEXeJc6i5Aei3LN
+	 pwOUbwB/xGbVuO0KzU8lXL9HzFzOEUcfFN6hRkohwUo3b+0+QB/XflmhIdNj0C3/6a
+	 5yA2DSzD/ZyQw==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yx4NN1zYXC;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Yx6txdzYwB;
 	Tue, 01 Dec 2026 12:44:37 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: juri.lelli@redhat.com,
@@ -83,9 +83,9 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	oleg@redhat.com,
 	brauner@kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v13 24/36] sched/deadline: Count only active CPUs when spreading extra_bw
-Date: Tue,  1 Dec 2026 12:44:18 -0500
-Message-ID: <70c801e1103821df8de9023837290ee0f460a5fa.1796146461.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v13 26/36] sched/deadline: Cap the runtime left of a constrained task at dl_runtime
+Date: Tue,  1 Dec 2026 12:44:20 -0500
+Message-ID: <1a7a6efdcf1abbf31ed7f8a3fed2072a4a42719b.1796146461.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
@@ -100,63 +100,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__dl_add() and __dl_sub() change the total_bw of a root domain. They
-also spread the change over the extra_bw of its CPUs, which GRUB uses
-for SCHED_FLAG_RECLAIM tasks. __dl_update() changes only the active
-CPUs, so the cpus argument must count those. Most callers pass
-dl_bw_cpus(), which does.
+After sched_setattr() shortens the dl_deadline of a constrained
+SCHED_DEADLINE task, its next wakeup can leave it more runtime than its
+new dl_runtime.
 
-dl_task_offline_migration() and dl_add_task_root_domain() pass
-cpumask_weight(rd->span) instead. That also counts the inactive CPUs of
-the span. A span holds one while that CPU goes offline, which is when
-dl_task_offline_migration() runs. Each active CPU then gets a smaller
-share of the change than it should. A later change made with
-dl_bw_cpus() does not undo it exactly. extra_bw stays off until the
-next rebuild of the root domains resets it. SCHED_FLAG_RECLAIM tasks
-would reclaim a little more or less than their share meanwhile. This
-was found by reading.
+sched_setattr() keeps the runtime and the absolute deadline of the
+task: the new parameters take effect at the next period. At the next
+wakeup, update_dl_entity() checks the runtime left against the new
+parameters. For a constrained task, that check uses the density,
+dl_runtime / dl_deadline:
+- Commit 2317d5f1c349 ("sched/deadline: Use deadline instead of period
+  when calculating overflow") made dl_entity_overflow() compare with
+  it: "We care about if the runtime can make its deadline, not its
+  period."
+- Commit 3effcb4247e7 ("sched/deadline: Use the revised wakeup rule for
+  suspending constrained dl tasks") cut the runtime of a constrained
+  task that overflows to density * laxity.
 
-Fix this by passing dl_bw_cpus() of the CPU whose root domain changes.
+Both bound the runtime by dl_runtime only while the deadline is at
+most dl_deadline ahead. After a change to a shorter dl_deadline, the
+old deadline can be farther ahead. The check then keeps more runtime
+than the new dl_runtime, or computes more.
 
-Fixes: 59d06cea1198 ("sched/deadline: Fix bandwidth accounting at all levels after offline migration")
-Fixes: f9a25f776d78 ("cpusets: Rebuild root domain deadline accounting information")
+For example, take a task of 50ms every 100ms, with 49ms left and its
+deadline 99ms ahead. Changed to 8ms in 20ms every 100ms, it would wake
+with 0.4 * 99ms = 39.6ms. Admission control already counts the new,
+smaller bandwidth. So other deadline tasks could miss their deadlines.
+
+An implicit task is not affected. Its check compares with its
+bandwidth, which bounds the runtime for any deadline.
+
+Fix this by keeping no more than dl_runtime before the check, for a
+constrained task. A boosted task runs on the parameters of its donor,
+and is left alone. The runtime is signed and can be negative there, so
+compare it as signed.
+
+The cases change_constrained_new_params and wake_constrained_new_params,
+added to deadline_bw_test later in this series, test this. The first
+changes a running task, the second a sleeping one.
+wake_constrained_new_params fails without this patch, and passes with
+it. change_constrained_new_params also needs "sched/deadline: Keep the
+debt of a task across a change of parameters".
+
+The Sashiko AI review of this series found this.
+
+Fixes: 2317d5f1c349 ("sched/deadline: Use deadline instead of period when calculating overflow")
+Fixes: 3effcb4247e7 ("sched/deadline: Use the revised wakeup rule for suspending constrained dl tasks")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- kernel/sched/deadline.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ kernel/sched/deadline.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index ba1f623bf1b8..6ca78be82b27 100644
+index 2a2e6e321fec..b65e5bfec2f4 100644
 --- a/kernel/sched/deadline.c
 +++ b/kernel/sched/deadline.c
-@@ -1134,7 +1134,7 @@ static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p
- 			dl_b = &src_rq->rd->dl_bw;
- 			raw_spin_lock(&dl_b->lock);
- 			__dl_sub(dl_b, p->dl.dl_bw,
--				 cpumask_weight(src_rq->rd->span));
-+				 dl_bw_cpus(cpu_of(src_rq)));
- 			raw_spin_unlock(&dl_b->lock);
- 		}
- 		/*
-@@ -1146,7 +1146,7 @@ static struct rq *dl_task_offline_migration(struct rq *rq, struct task_struct *p
- 		dl_b = &later_rq->rd->dl_bw;
- 		raw_spin_lock(&dl_b->lock);
- 		__dl_add(dl_b, p->dl.dl_bw,
--			 cpumask_weight(later_rq->rd->span));
-+			 dl_bw_cpus(cpu_of(later_rq)));
- 		raw_spin_unlock(&dl_b->lock);
- 		dl_record_bw_cpu(&p->dl, later_rq->cpu);
- 		p->dl.dl_bw_gen = dl_bw_gen;
-@@ -4469,7 +4469,7 @@ void dl_add_task_root_domain(struct task_struct *p)
- 	dl_b = &rq->rd->dl_bw;
+@@ -1488,6 +1488,19 @@ static void update_dl_entity(struct sched_dl_entity *dl_se)
+ {
+ 	struct rq *rq = rq_of_dl_se(dl_se);
  
- 	raw_spin_lock(&dl_b->lock);
--	__dl_add(dl_b, p->dl.dl_bw, cpumask_weight(rq->rd->span));
-+	__dl_add(dl_b, p->dl.dl_bw, dl_bw_cpus(cpu));
- 	raw_spin_unlock(&dl_b->lock);
- 	dl_record_bw_cpu(&p->dl, cpu);
- 	p->dl.dl_bw_gen = dl_bw_gen;
++	/*
++	 * The checks below let a constrained task keep up to its density
++	 * times the time left to its deadline. After a change to a shorter
++	 * dl_deadline, the deadline can be more than dl_deadline ahead, and
++	 * that allows more than dl_runtime. So cap the runtime at dl_runtime
++	 * first. An implicit task is checked against its bandwidth, which
++	 * keeps it within its reservation for any deadline. A boosted task
++	 * runs on the parameters of its donor.
++	 */
++	if (!dl_is_implicit(dl_se) && !is_dl_boosted(dl_se) &&
++	    dl_se->runtime > (s64)dl_se->dl_runtime)
++		dl_se->runtime = dl_se->dl_runtime;
++
+ 	if (dl_time_before(dl_se->deadline, rq_clock(rq)) ||
+ 	    dl_entity_overflow(dl_se, rq_clock(rq))) {
+ 
 -- 
 2.47.3
 
