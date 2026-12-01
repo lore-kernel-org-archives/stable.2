@@ -1,47 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796097682;
-	b=g88HSAqjoWigYpEJhLJ+DUAq5gkm2wzHx5Px/wvvwdmkTJ6JRHw36yLItup9HehNvGOZ
-	 /5vxpZghwM28ucdxUHjOC01uasECUh/VsgAEWFu7sMF8N8E3hQy1SIGFpknUsucDVMvZR
-	 nrmi3NaWs6lDoHtQ/zQq+BWHUgzXjCKB8OElVxtydY48CkY+FYJnxxAdPE9v2RN4J0jk2
-	 9Dke7BCgY23UvCsc05s/qjAJuDzt9PVCpXAqdWBun5gU5GcwGkRBv8wJCJhcPECwLPu5M
-	 fkxzBfskLHztn/+bO+f6zDewj9icAY1BLDMldY/bPQoNCj7Bz+3OR34P+3+slF1T6aw==
+	t=1796098243;
+	b=oYzL45BYwlt9pJsLjVt8fUBTB5iPHdoRxLy4diZXZvJrTyNlpbBqCiVzjlltPJOf9Qt6
+	 W5bC5XAsA26/kaDeWvwS6HVuSMtIF7SeNNN3S6ocVb43N9Hkcqc0KVXvgKFkE4cWBWTtO
+	 ED0me37y4mECHCBrO2s3BepnHJpLs9wPYHck4hgF+Udn5vZ5psBLDMtYFeA2eZOR3yiov
+	 prqL8WME2t578GWSJNcLhA+x6IS9Eps60+IAUx+rBdBzripSDM/jRz7tfPwIkSqwl88L1
+	 7O1Q0QBwPca4MavR1/YpDziYuvSW6jwpt88ycRStdTsDNaOGK6ArtPWAjevENEiXBEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796097682;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=V3t1mcVWvP9t6a7rpALg2xfy00NR1FlzQv/x7fvcTJc=;
-	b=O10OkgvcVCEP6N3aTyyf1o9k3jvpy5DEadCbtxPteuUG/9CYO5ww5XAjzDhmk3ZYVEbu
-	 PUEpcQleoT/JvRzA8YEC5hZf/fIJ4fdUgvQZpgLqX/LNNXOmDVYmrBMfh8FFY7HcVyXhu
-	 AXmudTrpicHkqch0BwPIPgs7oEeTlJnDltUuPUW0jqj5sXtSh+1DwAj85D3n61zVVLSPw
-	 8u2HcFw1TG/5MeU7nhI5MYGKMl77XGP8R25fougFZCJbyi166PXf78ec9A/kiZx6LD4UE
-	 /mQwvqoBRNPYqVQSAJrOefe4gVUd8ngZMGiBRCVDta3GGrnM/JSvPuzKLb2z2yx/69w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796098243;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xqjhfa5Evzvr8L3u8CUQRYC1LLWhYs3juX4/RkFT6wI=;
+	b=VZYozgeFo7ZHP4v3A/7+DyYThHYIL4sojI11BUf4z9T8Fu0S6e/1odKWf0CfToVJsXPl
+	 c+UJn45MeDzFNvu811kR0r+BKWXdtwxgbFTOD7D/GAr0PdkbPIhNfzIkmkTten8ScKKlW
+	 xnPGEAsdgJsBGbyyt1TtV0RzAk8LGD8E5cfKfiKIhkmaZoyh+u+v+ATScPVpcPFrEJd9e
+	 d9QCdMA54UCxsSpBU2o3f4AFLcf5JYz09DfCknWnoDq9SKcSw+Z0OUMbPSeNNnQHYshqn
+	 D4oAz64h+50jc8FgYTWIFhiyC0WWgon5iiw0MfYivYx7PQEGZiAeBBGztKJooXEtDMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsYnhzqR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=d5SZir3H;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=swzBnofG;
+	arc=none smtp.remote-ip=103.168.172.157
+Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61323606A31A;
-	Tue,  1 Dec 2026 04:01:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A0E5606A320
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 04:10:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A0E5606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WsYnhzqR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 075621F000C1;
-	Tue,  1 Dec 2026 04:01:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796097682;
-	bh=V3t1mcVWvP9t6a7rpALg2xfy00NR1FlzQv/x7fvcTJc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=WsYnhzqRlocGjjSMP4zXrn3ylFGKZ6fxEhJMRe1TQTIXkxcQa8cvuczG6zYHbRoVe
-	 fi41/7vNIKM0fUOVDV8x6sVn8T9Bn4gdcc0u+moSzEWUcloFggurQwWWuBF9Fxn3rK
-	 qBFxVl9EtDRJSdnKap3tIAJHJrzoDx9I4yQWOyM5lE2p8Sr9YDlYYgia6FIqwEYMx/
-	 0t8DGrktVwcW3vL+eecqbcSpkVdO12Ht2u9wCddNaCmYo54bBQ/UfZkZdAiUP4BZRf
-	 X2HB5QSeVxdknifJsbhqkuQlSErflrLySSZ5i+z22p49LN4cgk3JGGdhrxsxVaNogz
-	 fCUM4X202JZ1Q==
-Message-ID: <1f98e379-0e71-47a7-8ed9-e67c32adadb0@kernel.org>
-Date: Tue, 1 Dec 2026 05:01:14 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=d5SZir3H;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=swzBnofG
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 356F41400917
+	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 23:10:42 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Mon, 30 Nov 2026 23:10:42 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm3; t=1796098242; x=1796184642; bh=xqjhfa5Evzvr8L3u8CUQR
+	YC1LLWhYs3juX4/RkFT6wI=; b=d5SZir3HdRxHBeQZSXtZaz74Hun4n3uBjRntr
+	vAHisrG4a//oxcHDEQYydXGHLB5giJvY41ALIw+oRZ6y+0Ok9jSDeuLJq7aEuFYQ
+	sw+MAY7NQgKdRbvP56rV8SmA4Xxr8CpSvsJCKjuYedP9L7PULE2nxkRA7d5Tfwbm
+	6RRFGLXCN8//odB8iwB6HyQuWICMTxQKEjm6oOhpG4+SGj5VOR5+oNbNFrhDXQy7
+	xqqBV7ENP9eDvOEgA/MxTDMt6fh43+Y22a2gZfWo0CWsFhi1K6SMfmVSx/AxdZSK
+	/iakQ3D1Pcpely2dAAQ2lqE+T8sKYCFWQIdW7eUaEJ556KPtA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796098242; x=1796184642; bh=xqjhfa5Evzvr8L3u8CUQRYC1LLWhYs3juX4
+	/RkFT6wI=; b=swzBnofGz41fVPIPBAn6p3rxCQumgXtBUM8oQqWlWHBMyZrNYMg
+	eEnmIb6ypAlE9lM9gGdq+wHMxX/yewLKQZt8Esg4uv4NkFdtrCpagSXvzRUqCoY+
+	t1ZfZmONAb5hbU3wFdd/u9PW0TpBNiKMSpGL03AH2rC7mYDi1Qv7Bc+YsItC0NIF
+	v4XvP2Afw9I2kUwBLDMGBAOLBkzR+7LLRyBeFJjImm0FoMk6tV1HlobezlbEN7Qn
+	KDrqWjn4EyZMJHqJw8y9tOfYe22is7jBG4kFhQErnJCz2YRdROt0321bASTbJsfG
+	yC31NdmkR2BibC/2ekUbJ/lvayvKn/SNqUQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796098242; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Em57o1116ps849kGsx1Zvvw+QcOvFwZF+KQYRMpKuapBVr4
+	TLdLwEslnsTY6h6+NgbIn2vEXenQAYi3I2W3AqLHsMmTadsNMk/XdhB1Xy7Y798Y
+	m06H28DlM46aloNaUfuI3AYpW/gGP+cgavXFVIKZpTRk4W0pXDWoqfK/N4ePQucC
+	EvdizbVyVopNWoR4fwzVDwDjjmZBRG56hY1JwPUgiy72n2o7aMgWp7fCW078Y2iB
+	SQmuxgg4nBcjxDw6CqzKuLPZ5JwqHPD/7rA49lnFPlQjfqEI8jCQx3KpXRgjpQUO
+	Q8yi8otYajY28hKI+IwRaiYNULYjVY58jwhxAKg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:OKvC4eB4IKEa3FiZxiJZAFmOsskz+oM2v1BXRslB2gs=:nQKKlRjX8a6Vei44krmQHdOaml2vTHCb+n3OiDL2vXY=;
+X-ME-Sender: <xms:wUgOaz4VX_stuBhHk4LrCPgoh30kJEXW4oT5FBtth1ehL424bgkb6w>
+    <xme:wUgOa5V1W982MDV9hUKzc3De7DKNs7YwRp9kgMBZjbhHQ1fMrNcD43K1Ph7C8SK1j
+    2n9tfYLrTjO9Vx3Y57KCN33WEyIaNmtVR9_E6ximANoiglef43AKW1n>
+X-ME-Received: <xmr:wUgOa7Lq96nYgujqbamxqiHAreEqnlBpHkMUFwCA_t7CaqxY8yDY1xc8k8pKJ9_9>
+X-ME-Proxy-Cause: dmFkZTGbBgigbhNT0onm82nocu7gz+HE+VtNkvHi94NAL1fhW6LQakJulW1fuoyl0YZlX0
+    PFRw6F/dpcPJbkwZQuEj1yYULR3+u6DJ1vu6RfPkHbNEd5bg7Niy546iH6Gf4CBqyZa9yB
+    r2LXGoub+utqgVqsiB9VKtbkPyTj+fG4eon1My9CuLPHIw6fpn1jrqdZVhJ/5eBC/QdwLC
+    JCFPOLPApMUPT2UyIMf93AeLoDGgSKQ2KLnq0WaIfRGIKqtrN1wkxD4vOmauuQc7Wee6Z7
+    BEBwsdHHNXLoz4pRryH17iWUHlUoBKSg5TdAqnA+sQldROw7XUcXNCsgJMPv6HIQiJnTs/
+    JV8+ImCy1yiK5SKzMG25SiEXqb34G9vY1ziTlTj7Tgzs4jjdPaW5ltpuG+mxMI+gVVylvB
+    /JimU+NYAoF9aTOoIGxJlhTNZNvxVKzjUdlHoryW3l+Ktv0Si0U1u3KshN1ldwC6kKnA4Z
+    wUy4gs5QuCaItRY5J5Fv+2VurP5cEL5qUl0ki2lG9TwyJRdtuWzRggGlwHHMk4rrFGM/Rl
+    W8q+lhXZc3suk5WB4PUZEYk1LLsUEAF9BfpQBjJsrBf3ntgisQ41EPoSpgFf0HLTvcquwl
+    SQ+m9VoWW16yAyXOHc0zTl/LXSkp0xIcwimeWncYmAWPDoRQRYwKW0YT3STA
+X-ME-Proxy: <xmx:wUgOa7vATku2R5zBJUzsMjPozpEOFH9TeLPJB-d6u8DB1o7tz9IAQQ>
+    <xmx:wUgOa4JKuhuWjMog85Gj0cROQ7nQiX9aHMbxUCaTq0yGVAuBDxbsKw>
+    <xmx:wUgOa7OGj8kJXXVJc7DfvzOaH5o-iH0GlNG0p2QV65MLDDOCSJEitA>
+    <xmx:wUgOazUEQ4ihXmL-D8T5kObz8GmlFe24PXqSQlzh-f5p-TeuhaC44Q>
+    <xmx:wkgOaxlXlqr54YV6YfGcUn6j704jYVj0Bz0s69u1sXYP4HpQkLrfBBOb>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 30 Nov 2026 23:10:40 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: linkinjeon@kernel.org
+Cc: senozhatsky@chromium.org,
+	tom@talpey.com,
+	chenxiaosong@chenxiaosong.com,
+	gael.blivet@gmail.com,
+	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] ksmbd: delete only the stream whose handle has delete-on-close
+Date: Mon, 30 Nov 2026 22:10:29 -0600
+Message-ID: <20261201041029.2181504-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,91 +127,140 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/3] dt-bindings: media: i2c: dw9800: Redocument
- DW9800K
-To: Griffin Kroah-Hartman <griffin.kroah@fairphone.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, =?UTF-8?Q?Andr=C3=A9_Apitzsch?=
- <git@apitzsch.eu>, Luca Weiss <luca.weiss@fairphone.com>,
- Daniel Scally <dan.scally@ideasonboard.com>,
- Sakari Ailus <sakari.ailus@linux.intel.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>,
- Hans Verkuil <hverkuil+cisco@kernel.org>, linux-media@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, stable@vger.kernel.org
-References: <20261119-b4-dw9800k_cleanup-v4-0-df26c431595e@fairphone.com>
- <20261119-b4-dw9800k_cleanup-v4-1-df26c431595e@fairphone.com>
- <20261121-judicious-vengeful-ant-f9bcb1@quoll>
- <0cbd841d-dbc0-4937-b9fe-9f6316cc48d3@fairphone.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <0cbd841d-dbc0-4937-b9fe-9f6316cc48d3@fairphone.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 30/11/2026 16:37, Griffin Kroah-Hartman wrote:
-> Hi Krzysztof,
->>> +  dongwoon,timing-control:
->>> +    description:
->>> +      In LSC mode (252 + value * 4) * divider value in microseconds
->>> +      In SAC mode (6.3 + value * 0.1) * divider value in milliseconds
->>
->> This should use property units, so microseconds.
->>
->> Best regards,
->> Krzysztof
-> 
-> I dont have time to finish the next revision yet, but is this updated
-> bindings more in line with your perspective?
-> 
+A delete-on-close open of a named stream sets a flag on the inode
+instead of on the handle. The next stream handle of the file to close
+takes the flag and deletes its own stream. So when another stream
+handle of the file closes first, that other stream is deleted, and the
+stream that was opened with delete-on-close is kept.
 
-Yes
+The stream is removed with the credentials of the closing handle. A
+user who cannot write the file can open one stream with delete-on-close
+and make another user's handle delete a different stream on close.
 
-Best regards,
-Krzysztof
+Record delete-on-close on the stream handle, as
+FileDispositionInformation on a stream handle already does. Deleting a
+stream never removes the file, so delete-on-close of a stream no longer
+makes a new delete-on-close open close the disconnected durable handles
+of the file.
+
+Fixes: f44158485826 ("cifsd: add file operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Bridges <icb@fastmail.org>
+---
+Tested on ksmbd-for-next 87ff512becd4, on x86_64 with KASAN. A script
+opened named streams of one file with and without delete-on-close, as
+the owner and as a user who cannot write the file, and closed the
+handles in different orders. On the base, the first stream handle to
+close deleted its own stream. With the patch, only the streams opened
+with delete-on-close were deleted, and FileDispositionInformation on a
+stream behaved as on the base. smbtorture gives the same results as on
+the base, and KASAN reported nothing.
+
+This patch was developed with LLM assistance.
+
+ fs/smb/server/vfs_cache.c | 41 ++++++++++++++++++---------------------
+ fs/smb/server/vfs_cache.h |  1 +
+ 2 files changed, 20 insertions(+), 22 deletions(-)
+
+diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
+index 7db0a52dd4ae..a71a5de17653 100644
+--- a/fs/smb/server/vfs_cache.c
++++ b/fs/smb/server/vfs_cache.c
+@@ -29,7 +29,6 @@
+ 
+ #define S_DEL_PENDING			1
+ #define S_DEL_ON_CLS			2
+-#define S_DEL_ON_CLS_STREAM		8
+ 
+ static unsigned int inode_hash_mask __read_mostly;
+ static unsigned int inode_hash_shift __read_mostly;
+@@ -463,11 +462,18 @@ void ksmbd_fd_set_delete_on_close(struct ksmbd_file *fp,
+ {
+ 	struct ksmbd_inode *ci = fp->f_ci;
+ 
++	if (ksmbd_stream_fd(fp)) {
++		/*
++		 * Set only by the initial CREATE and read only at final close.
++		 * The opener holds a reference, so the read cannot race with
++		 * this write.
++		 */
++		fp->stream_del_on_close = true;
++		return;
++	}
++
+ 	down_write(&ci->m_lock);
+-	if (ksmbd_stream_fd(fp))
+-		ci->m_flags |= S_DEL_ON_CLS_STREAM;
+-	else
+-		ci->m_flags |= S_DEL_ON_CLS;
++	ci->m_flags |= S_DEL_ON_CLS;
+ 	up_write(&ci->m_lock);
+ }
+ 
+@@ -478,10 +484,9 @@ void ksmbd_fd_set_delete_on_close(struct ksmbd_file *fp,
+  * the entire file's data along with it.
+  *
+  * This is tracked on fp itself (stream_del_pending), not the shared
+- * ksmbd_inode: the inode-wide S_DEL_ON_CLS_STREAM flag used by
+- * ksmbd_fd_set_delete_on_close() can't record *which* stream should be
+- * deleted, so if a different stream handle on the same file closed
+- * first, it would delete the wrong stream.
++ * ksmbd_inode, so that closing fp deletes only the stream that fp has
++ * open. Delete-on-close of a stream is tracked the same way
++ * (stream_del_on_close).
+  */
+ void ksmbd_fd_set_delete_pending(struct ksmbd_file *fp)
+ {
+@@ -616,20 +621,12 @@ static void __ksmbd_inode_close(struct ksmbd_file *fp)
+ 	filp = fp->filp;
+ 
+ 	if (ksmbd_stream_fd(fp)) {
+-		bool remove_stream_xattr = false;
+-
+-		down_write(&ci->m_lock);
+-		if (ci->m_flags & S_DEL_ON_CLS_STREAM) {
+-			ci->m_flags &= ~S_DEL_ON_CLS_STREAM;
+-			remove_stream_xattr = true;
+-		}
+-		up_write(&ci->m_lock);
++		bool remove_stream_xattr = fp->stream_del_on_close;
+ 
+ 		/*
+-		 * Per-handle delete-pending from ksmbd_fd_set_delete_pending()
+-		 * (FileDispositionInformation on this stream) -- separate from
+-		 * the inode-wide flag above, which only ever meant "some
+-		 * stream on this file" with no way to say which one.
++		 * Delete the stream of this handle if the handle was opened
++		 * with delete-on-close or marked delete-pending through
++		 * FileDispositionInformation.
+ 		 */
+ 		spin_lock(&fp->f_lock);
+ 		if (fp->stream_del_pending) {
+@@ -997,7 +994,7 @@ bool ksmbd_close_disconnected_durable_delete_on_close(struct dentry *dentry)
+ 		return false;
+ 
+ 	down_write(&ci->m_lock);
+-	if (ci->m_flags & (S_DEL_ON_CLS | S_DEL_ON_CLS_STREAM | S_DEL_PENDING)) {
++	if (ci->m_flags & (S_DEL_ON_CLS | S_DEL_PENDING)) {
+ 		list_for_each_entry_safe(fp, tmp, &ci->m_fp_list, node) {
+ 			if (fp->conn || !fp->is_durable ||
+ 			    fp->f_state != FP_INITED)
+diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
+index bc1955b87855..7253b1296a67 100644
+--- a/fs/smb/server/vfs_cache.h
++++ b/fs/smb/server/vfs_cache.h
+@@ -150,6 +150,7 @@ struct ksmbd_file {
+ 	 * was actually marked for deletion. See ksmbd_fd_set_delete_pending().
+ 	 */
+ 	bool				stream_del_pending;
++	bool				stream_del_on_close;
+ 
+ 	unsigned int			durable_timeout;
+ 	unsigned int			durable_scavenger_timeout;
+
+base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
+-- 
+2.47.3
+
