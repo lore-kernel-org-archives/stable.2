@@ -1,73 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120385;
-	b=KF+EtDsUS5FTQF6zd9PaedIIef9Bn+fr251ZcCFwGLkZwqeThUzisSYzQKviBmwY4VEj
-	 NmRcxbMQxiV4962hDlMij27SIlowsVu2JqzSxJmR+xQtnHogm/oYl4Yp0/sMUX61JiHL5
-	 yuySehLTSDhAdM45Uu3fRSDKIWn1brYNYqaR6emSPhQDf9woDYrFcrpzcVN54R+c2ZBKC
-	 gYdREPkaEx1jMMe97gVKG71fK2w4ybs06NR8Q+UubScLkdHxZgrR0/G33wOaqQNI/XYaK
-	 XlWE1U3e8op5S/vGLDCYA0cD9sUZNNgGMY06SNF4oyuP0VAGcJQb4nqZib95ePH5GIQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120385;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-B4-Tracking:X-Change-Id:X-Developer-Key:X-Developer-Signature:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=2LoEHZi4+2tq/aemTmGSrEYkDR+4FznBr4ZjBC6mgcA=;
-	b=mg9nApgaVEpPRzMiBRwYeXd1bt29LfT96+6BDI4CXLT0d3cslJ/ZHku6aQ310rsRBMVr
-	 72UeYfuT8ZQJTvKCNBK9o3zrl74eWdbhwNubihSPPBNxhXX9yz2Jr1qgXEmpTgnmwgI46
-	 oIVyvPJY91nr/JfSVrMOEhcJ/DWdLF7HIAwz5wmbt/LTr49+36rCEkUWHxqh57z89wkDI
-	 J5jLvH70sx8iIZXwIcXFUJobqK5mmPm96aIphv6rl4fTtQPDKX6LNwlFjuSEOVQZq48Id
-	 IzMi9DlRa7+J8uytr4/O72Qr4G88HWkOxzF2Qun9nw47Cu7T5E+gWqLntiBYU9qnk3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WziI2KpD;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796120486;
+	b=Vf8c0nD5/YAtZODVn+nG7bg/WOjwCHrR1kVb0ielHER82hcrgPzGZz9IE+I0paO7Fkux
+	 iRgCMQ3AW3jG50Nu8+ecXaBPslpTzYMV7bRrLV4O3k+ulF86FEdLWLQ3XIxxaTEIRTudz
+	 YfbdkAbO8M8LDGOiuax+fzq2CKPKWpZUoOnOym2XJyV23J7UVX7BbUTKvAcXC2H3x5ohr
+	 +PjTiFBCUucTKWeJ0Zt3iPJMJsBvMPvHTGxgdkl5pIkQ1bKDxlUQ2TlW9GKNBFZgFIqUS
+	 YCZ0Se6AvcL9j6V9IlTpPEO4f2BexCCsykRrsNGYwX5Y9uGm1nAYpyIYrwwdf2sDm0g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120486;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ew0F3BARGbwIJmbDpmWXQky4LwWJiKKdnm6NkLE9uPQ=;
+	b=FeJwPxzfFwKtyW+poGbQzvpnLCz+BuUdq3S2Xb11W2Mc999AIw9UkmrLB9HRfDdyw6bV
+	 3tM1cI4+5F5kr8Ea8q3nx3p4cJWsjnyoCP3er3EMMJ9sIx/sWn7an55YEd1M8pwJT7kpA
+	 v1MMhObn5yBcyx8Sj5VttBN+CjwZ8+O+/B3NsokWcENX2t9A7k8n/a8PPgtNrJk3zR36j
+	 Va9tY1P0Y4wOmtDl0Q/XyLLSYJ+hHmIRO9mmtGgAeK9pAz//oQdBNoWb1rCixGach7xha
+	 +QXGkyWo6qem/EBhGQCmaqV5eGw0XWirqBw0j0lcI8tNtCAxUzQDRDZ9JLUUC7c4GAA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+hJLbNQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9871B606A31A;
+	Tue,  1 Dec 2026 10:21:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+hJLbNQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796120486;
+	b=hKJUiDUO4yiOtashhU1kfPeTndHfz6ts/LpoN+dRzROOk9+i1XFqnVvu6MI2s41Dn0HC
+	 km8xdpZecZojAUc9nP6G17Ck1a91UeZw2cxVjnDPFH5GPmZW62KzA/B8Fv32nhHdDn2Nv
+	 Vd3LqLq7JLVWmbDWHoln7oIIrigYPpEM1htUHvIfL6lEejq+xnWnvb5bm1zin1O8BHsy5
+	 HCbQNcMHU7pJ78I4hwhWEcWjsNhnnQe51n8TavZy6F8LBoi2dWPivA99APMHipOT4g7ZW
+	 TJcieVBOoroirtXzUncMAbIKnpw2p9UceDAE75Lvvsbn1vlVQrjAk9ewnfWgAHLU0tQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796120486;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ew0F3BARGbwIJmbDpmWXQky4LwWJiKKdnm6NkLE9uPQ=;
+	b=eMPDm4W34uTMgpqJrrPEhqjH9EL2KSoM5OD7PdZPbpFvAgfciGEMfUpxXEurFpYI3dBC
+	 cBNSiHWl37DxYdpwsmAiQO/OJOtl3hTwRyRf0ztIWzOvodzPYitYOuS22sTuMbkOzvPy2
+	 hjz5eeULW3F7Hwr3GW1oLkJTeukP3zUZq9KVRH4BqC+g4+giUvtpD1EGy3vvnSfKNBkSL
+	 XbRFlKPtDRIvVBlTLoZYg+5M0WZRRg1SAyFZji0hpJSHk+esM6TDD5o+Ycxnw+vr5KvfP
+	 dOoxqNi6cxPpVuPHSt6TNKda6Pfo+7N1S+VpAC9AWTB+JQ6Q3Rw2Vn77GYIte0y5z5A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7CF606A31A
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 10:19:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB7CF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WziI2KpD
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a359c7f47bso95008405e9.2
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 02:19:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796120383; x=1796725183; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2LoEHZi4+2tq/aemTmGSrEYkDR+4FznBr4ZjBC6mgcA=;
-        b=WziI2KpDixrrfhB+E0p2Ux00/7Vl06GYq1hNLn3+q9U+z0+laTSBgppVd7CExFv2Bv
-         3IIQKyo3g/BpUg9dn9siFSQI09Ad6+BbrvRHFZv6njmOPA9yLmnxJxfssC0XZOwstIUC
-         Ua8fJOC1ExXX/AHhFhCBW3mylsQ/A6rWarnDsYLMR3paroH6pOXUoUbZbJfsPEG+nNUg
-         0htRE5Kzux2pabG1rkcvUUy/b0yrXjAFzS5XR4Wh0AUvDqo5WnFj4KG8pZYDkv6ZsRr9
-         mweWdBymBCseUjYJb5LnKeFcupBX3Wygy9+5VZ0/+MHxz6yR7vpBQpW4tEe/bG7jHti1
-         bAFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796120383; x=1796725183;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2LoEHZi4+2tq/aemTmGSrEYkDR+4FznBr4ZjBC6mgcA=;
-        b=Qet52kIoPxQItxixQpqVxXO/v43/wuAWtKJDSa8CqMRbZonGbVgkCAk5fVzDxXq236
-         57e7GYUssml0yqCH9DTsBLpoLSDWPC2zutcWSmhGwYVqobpb/rWPaKt0vF/5exwr9+Ry
-         Eac0PkqNj6zOZljrz9Gc5y3zP5uzQZ9rF2Sph+lMfi4T0MokUG/zcs640PM9OiHO852g
-         x1WBNZOsaeErStEW4w3ngQEGjlVM4YgMQcChWir0zA8bMcIW5qYUnaagsqAe+cC05VP0
-         8IPY35dRu0CvFvYZOrKoR9l1Cr4v/miMGYo0sa5rdegh12W1NquV3rajMr7oLO1TJkm1
-         AjGg==
-X-Forwarded-Encrypted: i=1; AL+hErGbALZ2W7vZdTZcaksbk2HpdeqleXi5KzqsS0yFFAOz46+wOWeqBy7N3Jr/L1fS5tCmW1m84Qw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8JGfRmO2JubMaY18FJcxUT3V0e5V5znUl/Xb+/f+NrAXShRK8C
-	/dlZ2m3gQJ/hzpUirMeQq4qqJeT2Vs3sWjTka/nL3SIoQ6c92PUmtkdqP5Wyjw6BzJEduTMnhg6
-	yYvf8GHOV90zYQ7UB9w==
-X-Received: from wmgp9.prod.google.com ([2002:a05:600c:2049:b0:4bb:5ea0:79c])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:e40b:b0:4bb:9a6c:8712 with SMTP id 5b1f17b1804b1-4bb9a6c8724mr448774785e9.12.1796120382585;
- Tue, 01 Dec 2026 02:19:42 -0800 (PST)
-Date: Tue, 01 Dec 2026 10:19:27 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id ECF5D1F00924;
+	Tue,  1 Dec 2026 10:21:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796120486;
+	bh=Ew0F3BARGbwIJmbDpmWXQky4LwWJiKKdnm6NkLE9uPQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=g+hJLbNQvQCaajPELhGvEbOfvfqP3ybwLRmvAzLUNWpG3eSoUAQA77MFrbDakNOwD
+	 CCs0iEbHa6u8uDBzkeNG1dT79+aF4eYGbKwDIa2y1Wd85fdkmokBkLUrMlrlDq0rpr
+	 j0H44EMBsgNjdSj4V4o1U4yOBEYWg44NgAG4zw7rqAno8QUI0r4auSibB6Uc8ElUZH
+	 3SOa9WUDR4mJI6f3cKFF/bsjCMpzZmBs17QcLJZ261OmFiQ1YyPZSpMNNyXE+TJ60P
+	 lhla5LkuifxW7Km5nVQHJOGah9qvckXkTojo23DszW3hqUhYad1YeMTRrLwDDlN8MY
+	 1F9XS3nKiZQ1Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7CEA94ECEE;
+	Tue,  1 Dec 2026 10:21:22 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Tue, 01 Dec 2026 10:21:22 +0000
+Subject: [PATCH v2] media: verisilicon: Only accept formats of the queue's
+ kind in TRY_FMT
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,85 +82,87 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAC+fDmsC/x3MMQqAMAxA0atIZgNtBEGvIg5qoga1lRZFKN7d4
- viG/xNECSoR2iJBkFujepdhywKmdXCLoHI2kKHakrE4qmMJeB8D7t5v14mTNEwkY8VcQ+7OILM +/7Pr3/cDwg1tDWMAAAA=
-X-Change-Id: 20261201-binder-vma-lookup-ce9d22eb3dd6
-X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2072; i=aliceryhl@google.com;
- h=from:subject:message-id; bh=mSgaEjrpP65jdqONUb+e32O78Um+hLQbAQUexq5wkXo=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrDp83mGd65tU3DgO/u5HQC+xWo5e8C8WhFO29U
- SyKK3JvmIqJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCaw6fNwAKCRAEWL7uWMY5
- RgZyD/9keyLL5y+l8qfZtV6NPlNt5rJdktXDkC+lcROwnIZyxikyw7IW2nGz1obnWMsuwe2ZpE2
- 3M+R0bAmAkukbLxY+xekgA5vQIaP0mU4UTqirLG/O2Z5c3VVIQxb0No/mpItdU0o1S6XYJcUWg4
- J/ic6yArUYtpAKaZ9H3xSMMvD8mt61FKh8/XSxNv/P9c3Wk2U3ySGn3mqGPNFLlcd11+mkCedhi
- DqDm3ZjsM1PtwXnJxVPfaJNWRYUtKaP7QRfT1bamxgo0DJ3zldJDumTkzyCWLamG+0wqDZ46T9w
- j4iGIorDa6FE/enDi1t9tTVSn4n++ezU4wE0T+dQYTjLo25QP7JKSEbHnwrzGWKQRk15ffIFOu2
- jeCF+3ETT8S9UM77htpSurjLa1kHMRz5deTZGZYMrxw3mzQs18VAtNqFseviwff7NawVMjp6r4Q
- GV+n+2vSGvPkh50TZEj3AoVDSfqH1ZwB2GrUx9Jq31SeFZPmqRgeOIuVxJptdwUgj1XHrMh7WuA
- WL0pMyEoyAx/ZJW6gMYO3t9OcFt67lJgBumpjNfzYYXb1H7yQH6C570al/oRndo6Ozkeb/z07b4
- scMLEPqz7mSsGOzMQl4shBB7au5e366cnD9HAdyNl0mZtMKgxmjNbS1Qsm79CYpZl0+9tTV+sT6 +ggUp1Aw1Il7X8A==
-X-Mailer: b4 0.14.3
-Message-ID: <20261201-binder-vma-lookup-v1-1-5e8b1150975b@google.com>
-Subject: [PATCH] rust_binder: check VMA bounds before calling zap_vma_range()
-From: Alice Ryhl <aliceryhl@google.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>, 
-	FUJITA Tomonori <tomo@flapping.org>, Ivan Tverdokhleb <mbkchelofficialdev@gmail.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-hantro-fmt-role-v2-1-58da5029311a@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ6CMBBEf4Xs2TW2YgVO/ofhAGULa4CatjYaw
+ r9b8OzxTWbeLODJMXmosgUcRfZs5wTykIEemrkn5C4xyJNUQgiJKQzOopkCOjsSXvNz18i2LLR
+ uIa2ejgy/d+O9/rF/tQ/SYdNsjYF9sO6zX0ax9f7bo0CBdClVp0xeyMLc+qnh8ajtBPW6rl8P0
+ cNIwAAAAA==
+X-Change-ID: 20261112-hantro-fmt-role-743da2b98ccb
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+ Benjamin Gaignard <benjamin.gaignard@collabora.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>
+Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796120482; l=2238;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=6p1bUOCNg76TSkeJYV4Vwte60DXAbVLia6SQlVHZl5Y=;
+ b=qXl6x6O7TdKNthO/Y5Vf2qyb+pPfipRBgkhqWGgRmg5Y7hUcksrXsotMbV3spsH2vpx2KPtSW
+ XC0BKjtiFsJBMGPZDt2somhOfb4caavwLDIj31UVPFRVFeCcWQJEVBA
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-If userspace partially unmaps the tail of a binder VMA, the shrinker
-still finds the shortened VMA at `vma_addr` and passes an out-of-bounds
-`user_page_addr` to zap_vma_range().
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-Currently this out-of-bounds operation leads to zap_vma_range() printing
-a warning and doing nothing. However, this warning has a TODO to replace
-it with a WARN_ONCE(), which must not be reachable from userspace.
-Another patch series has been posted [1] to fix this TODO, thus, check
-that the page falls within the vma before calling zap_vma_range().
+S_FMT accepts a raw format on the coded queue. sizeimage then stays zero
+and REQBUFS hits WARN_ON(!plane_sizes[i]). Use the default format instead.
 
-Note that Binder doesn't really support remapping or punching holes in
-its VMA, so we accept that pages in the VMA aren't reachable for removal
-by the shrinker when this occurs. But we must still ensure that it
-cannot be used to trigger a WARN_ON() or other bad behavior.
-
-Reported-by: FUJITA Tomonori <tomo@flapping.org>
-Closes: https://lore.kernel.org/r/20261201.110643.1613182710699989646.tomo@flapping.org
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+Fixes: 775fec69008d ("media: add Rockchip VPU JPEG encoder driver")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261110-hantro-jpeg-enc-fixes-v1-0-fc4dc7e985d2@gmail.com?part=1
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/rust-for-linux/20261130230914.739923-1-tomo@flapping.org/ [1]
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/android/binder/page_range.rs | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Sashiko listed this as a pre-existing problem in its review of the JPEG
+encoder series (Closes link); this patch does not depend on that series.
 
-diff --git a/drivers/android/binder/page_range.rs b/drivers/android/binder/page_range.rs
-index b0c797523bc2..422ceff7e887 100644
---- a/drivers/android/binder/page_range.rs
-+++ b/drivers/android/binder/page_range.rs
-@@ -750,7 +750,9 @@ fn drop(self: Pin<&mut Self>) {
+Orange Pi 5 (RK3588S), 7.3-based kernel, unprivileged user in the video
+group. Before: S_FMT takes a raw format on the coded queue of the VEPU121
+JPEG encoder and the VPU981 AV1 decoder, and REQBUFS logs the warning.
+After: both return their default coded format and the log is clean. The
+coded format on the raw queue was not exercised. media next: build only.
+
+Developed with Claude (Anthropic), which wrote the code and the commit
+message; I reviewed and tested it.
+---
+Changes in v2:
+- Shorter commit message, code comment dropped. No functional change.
+- Link to v1: https://lore.kernel.org/r/20261112-hantro-fmt-role-v1-1-e596d6f4828f@gmail.com
+---
+ drivers/media/platform/verisilicon/hantro_v4l2.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/media/platform/verisilicon/hantro_v4l2.c b/drivers/media/platform/verisilicon/hantro_v4l2.c
+index 8d9545423c65..65eae7293f2b 100644
+--- a/drivers/media/platform/verisilicon/hantro_v4l2.c
++++ b/drivers/media/platform/verisilicon/hantro_v4l2.c
+@@ -337,6 +337,8 @@ static int hantro_try_fmt(const struct hantro_ctx *ctx,
+ 	vpu_debug(4, "trying format %p4cc\n", &pix_mp->pixelformat);
  
-     if let Some(vma) = check_vma(&vma_read, range_ptr) {
-         let user_page_addr = vma_addr + (page_index << PAGE_SHIFT);
--        vma.zap_vma_range(user_page_addr, PAGE_SIZE);
-+        if user_page_addr < vma.end() {
-+            vma.zap_vma_range(user_page_addr, PAGE_SIZE);
-+        }
-     }
- 
-     drop(vma_read);
+ 	fmt = hantro_find_format(ctx, pix_mp->pixelformat);
++	if (fmt && coded != (fmt->codec_mode != HANTRO_MODE_NONE))
++		fmt = NULL;
+ 	if (!fmt) {
+ 		fmt = hantro_get_default_fmt(ctx, coded, HANTRO_DEFAULT_BIT_DEPTH, HANTRO_AUTO_POSTPROC);
+ 		pix_mp->pixelformat = fmt->fourcc;
 
 ---
-base-commit: 89f33682b2c34b12b3a7a549ba94a808f0c7c98d
-change-id: 20261201-binder-vma-lookup-ce9d22eb3dd6
+base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
+change-id: 20261112-hantro-fmt-role-743da2b98ccb
 
 Best regards,
--- 
-Alice Ryhl <aliceryhl@google.com>
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
 
