@@ -1,87 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135244;
-	b=jHhVcTlxtXj932D4b7cuNQx/vpNmPdfHUOHw5MFu/lZ4ju9Dtp8d2ZBn6r0l3GlHstvt
-	 Z4bXmKvL8InnoyczjHUKjrNQ0xncsfPCViv0H/9dIAWMvk3uN/56wYFkfzMsGUBPpViym
-	 S9OZg7EHBrPceV8MSOE+9KNEGtB/fRS145HMQXHlz+Id0Ni3BCM+Lho3s0EW1VjdjSzqu
-	 b5euaP3G4t4uOWCecrK7RDaO3xMmWW9D3sS9jjAU648kSeyENv/x3nECLlfN4zm+g0vJI
-	 keAgkHG3NkOUGA15wZHH4QWjakiIapONRAnUVTLhWbbnCV5V2dGS6kFl2LNlm+Cgqqw==
+	t=1796135370;
+	b=RoBDq+N1ih2Sync1PLYo11KBa8wyZJDjD/Cf6KG9Q8Z4McrNYwNiQgKjLXODgZ0r1Ghk
+	 QsT5/k3aPe0k/f4CL+ydZGBlHIpi15/3jatHorbX+8l+xye9M23ZymhWB4LMlXJCK7JV8
+	 O1Gpr/Zm+VWSZ/0/SRtl2Ne0FJaawNvV/ueSpTm+bc2IkwhqN+c3QL2+vu068dAOmYM8A
+	 hCHMMemf7OhldK0qb7mwaXZBR5vN8UYVBJoyXSnB3j8wnAucLyBCYyDLQNDe7SPPi4zjv
+	 tmYZQbPv0QHHj5xMeodc2tF31kxFpJoBU2qzawHNsz9j/NLwYTLqyzu5bJ2KGihEFHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135244;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=De9bjO4vyCO0Y1kCqiqaePMj7Hqo5xbjQosSio22zuI=;
-	b=XTslnCrA6DoNgmPmEs5DJzzM4+t43PuSrfVZwcfhx7vLiqEXhekHOnVoNJvx3cw6Ux35
-	 LHpyXxYQJGaAVcBKMmIXIviayA8nOJu4YdvuGhkdhftDE+5R6/ntPpLF4l/hgNfUv3dDM
-	 O3d4QZAMszzH9pZ9SeANhNXNEsz9cgNhfHQQaxkldsRzgWREc7p60yhUF6wJS1SsMMfoE
-	 3l+tLUL6eRaTs69vc7I7tOQOK6OQVJ724Qiz140ci0QUNEjgNzQFXGoys5f6P7ZZaa0xW
-	 8aI6jiuNfz4Z3DvATVSaI707d3FMm3h/VNyn5hgoeFO8oqRLJ1N/72EU7S3L38nEqSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135370;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=u87m/0gePO+FcaMvLJ2Zsf15/vJPrcHmMrAGSDQTNVQ=;
+	b=GRh/kVq3Ymy0NsumphiWcdSjDIErohoxQAAbjKeBINDexmpLfNAR7cc0KP/I9dukdDUO
+	 57RQqFdn4HBiR7BXFSmTg6xmSoTXXWr0Svktx9IyA1vOjJppYaninqH6FBlYNAIeS+lzu
+	 buxEAt4/uU5YgVsijMnlF0lEzq3BBWB3rOdj0FRdGfLbLFqFcY2a/O4Lg/QOkfv9IDo8P
+	 pKjH/sZNR3jblsSo64asGzPO1w8kHrI57drGwyqh+aG9Q+cNBERy3xq6LjThiM1Vbg4fL
+	 SI/O0pYmznTIMQJqYS3dDD3ZJGPdy14dVah9tK9pUEqQY9PVd9ZA3V1Hmj9lWjwUuDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hAOh1ADF;
-	arc=none smtp.remote-ip=209.85.167.46
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ltufl/Jq";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7EE2606A695
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 14:27:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7EE2606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B327606A33F;
+	Tue,  1 Dec 2026 14:29:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hAOh1ADF
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c00c727a26so1019479e87.2
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 06:27:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796135242; x=1796740042; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=De9bjO4vyCO0Y1kCqiqaePMj7Hqo5xbjQosSio22zuI=;
-        b=hAOh1ADFo3gSnycvt91m4FkxCQl79t3DT1BibgG+eRV4LqCpRWN9kk9i3DO6cRG5+E
-         dXuHkO1ie4zmlCM+/4fr8aVEaJVwqlTxjZUGJa/lFVcI/qbM1phRxsZK+FNrsbhiJ1hh
-         W0e8ZtqDiKQopO1bqvQMA0FoIVuoshvMyP+mB7c0WGodIL+rT98HMwaNE/p+5mDirLMH
-         I/bEnxLelEHxYZk2beyVitZ7tGMljfok56NpZhj2rskPJfA3H+PIFfxZNvVG8+rOhS9Q
-         iVf0GR1IRuthNGx1iSush0zh+z/moAd6iZuTmYxO/mgYlopHHPRGYnVU/nmI3LtVDqrt
-         T/vA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796135242; x=1796740042;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=De9bjO4vyCO0Y1kCqiqaePMj7Hqo5xbjQosSio22zuI=;
-        b=FMi523BGTHkfZUFv4TrsX1fc7+koe6joMhOITBcZ4b6KqPN0ApqO5e2S/zr8ox+/+W
-         pHSWheQcy7V8wz+n217Rjc2GEErtBkvd8iVQUNHRt8PPgBLaiYVa5EYKTi506W3AzR3W
-         6KRGouTfvGHR29OAxTmsKYfO16EvHEprjvyaM0vWy3vQIUtwLGPOQOGH0i9lMyJR8sMd
-         3xNF1my7kWpBzjYfPzB0xrkY3a1XLNXvF21g5vaWA5BibPpLhXJQrXKENwXhsXpzFyuW
-         UFpjGx2AXevOhIQkq01VGlievNMka7rfmSu9FGLwmF0rl1DLgw4pEK3nWc/bIoV9ELa9
-         sYfw==
-X-Forwarded-Encrypted: i=1; AL+hErG+lF4ZdU6lK81jdGRj2BtMyUYMHDq+/5P32I7PRFRRo5iYMQ2CQBWagMET4Z32p50zLXFaos4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hYkgYpAbNkdzfPOnXOqCoMNkIMVeqtOB5wX4C6wF1WC6wcsYo
-	qOZcoXQjTKdTdd/UchoUG6eaHQJtP/3ZhpH+eb9CjlmMm2DKbPtR8QXbO0QtkjaVH1Q=
-X-Gm-Gg: AZFdTZdnVNO2c6eSFUy5newCHqxfuf1Ao6q+cSBb2FtkdOXcX4lWCog2xpGAxLav5fY
-	DdZ/YfoaP4Mo3xhKtGsUR0T2zVju8GtmXyGi+IZ2Fsfp9wCM9vStSVxhO/pIUG50wnprc6GgZx4
-	zF6hb7gA2U+Y2T3Zy6uF5aTdgNgFtKt+dzPBaE9D+awF0QCeHCEaXVA1ZbAV82iicQgI14/QqZb
-	9+pnHwDa+g0XZfwzAyGUj781mPssTSlO2UMVtrPrim90uBwQLRW2Ui9N149LNOadyYmamseUPak
-	CHAOOgTnbgWobTAoFCtak0QtnAhx4+O9tb8Rz1c1F/WfmB8wNvEeZCJVnk5YxQyos/q6RkZQcWQ
-	hccVLc1C4Noe2QOcv+syd6R0tTpL1eH7OUH6JchFmlT1NbsnNP2rMijYxDXs+vg/qdUAfvAuDEx
-	yJzNi2G/yuQGEVzq/l7QMWR7Zh74MA4VIZJc1Bw932Buzp46TIEUJTx4SJnEf7car/i1l6Bwbt6
-	4yDNLRQBqTMZKJ69ldqbtA7Eq0I/DkRK0pBfCPP/QCQeblb0+/oNErgPer+j9TQAuEjTIL3i4HS
-	Mxp4tdiTdxV+I79DvUq1P1cv1LANvAoGKYESScCh+DShZIEKRHLWPRkv8SYOK95G645UIecvX6u
-	rVeJEuA==
-X-Received: by 2002:a05:6512:6719:b0:5bf:ba43:fa67 with SMTP id 2adb3069b0e04-5c1bc935c91mr11036684e87.6.1796135242151;
-        Tue, 01 Dec 2026 06:27:22 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd018b3asm9010037e87.32.2026.12.01.06.27.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 06:27:21 -0800 (PST)
-Message-ID: <02cca4bd-b57c-4a3a-aaee-8f50e85cdd57@linaro.org>
-Date: Tue, 1 Dec 2026 16:27:20 +0200
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltufl/Jq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09BB81F00925;
+	Tue,  1 Dec 2026 14:29:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796135370;
+	bh=u87m/0gePO+FcaMvLJ2Zsf15/vJPrcHmMrAGSDQTNVQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ltufl/JquFzYHPcuVHdt85w5Zz6XSEjVD9U3KnVkSDTnmyhpLnirMCkZvDkCL7tOQ
+	 hGgfeEKSSFverF2Q5z1flZw7DjfnDDanVV2hVJBh+tz1tyzSofTqWRsAWEUwaxAirz
+	 wua/NKY4MskflJ3SmedFvFXZyQpDFJrMwGtY7SorZLFF6izYgyNkf4ypcmXSF9kvMw
+	 FBKOlkFE4AkjxGSYd/O3nFRz9iJRHzSogPGqyYjXTysyfkWh0OK4LJYiICZEkl1yeH
+	 BPiCAobzvXyYmAFl6LxtEqikQhtVq+PDgzpb+C81m9TxwPj5yuQGlfr1T0nOniVOso
+	 1W3Atr7PgP4Lg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Tom Zanussi <tom.zanussi@linux.intel.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH 1/2] tracing/histograms: Reject non-string fields for synthetic string fields
+Date: Tue,  1 Dec 2026 14:29:06 +0000
+Message-ID: <20261201142918.1849179-2-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+In-Reply-To: <20261201142918.1849179-1-lee@kernel.org>
+References: <20261201142918.1849179-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,39 +63,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] clk: qcom: camcc-x1e80100: Use clk_rcg2_shared_ops for
- PLL sourced RCGs
-To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Rajendra Nayak <quic_rjendra@quicinc.com>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261201-hamoa-clk-fix-v1-1-5d38c3cdfa16@oss.qualcomm.com>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261201-hamoa-clk-fix-v1-1-5d38c3cdfa16@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/1/26 11:24, Wenmeng Liu wrote:
-> The camera RCGs fed by the camera PLLs use clk_rcg2_ops, so they stay
-> parented to their PLL after being disabled. Once that PLL is off and the
-> clock controller has runtime suspended, they are not restored on the
-> next use.
-> 
-> Use clk_rcg2_shared_ops for them, so they are parked on XO while
-> disabled, matching the other PLL sourced RCGs in this driver and the
-> same clocks in the X1P42100 camcc driver.
-> 
-> Fixes: 76126a5129b5 ("clk: qcom: Add camcc clock driver for x1e80100")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+In check_synth_field(), when a synthetic event field is a string
+(field->is_string) and the histogram field does not match the "char["
+dynamic string shortcut, validation falls through to the generic size
+comparison (which also skips signedness checks for string fields).
 
-Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+Because a dynamic string synthetic field ("__data_loc char[]") has a
+size of sizeof(u64), any 8-byte scalar histogram field, constant, or
+pointer field (including FILTER_PTR_STRING fields that
+create_hist_field() intentionally excludes from HIST_FIELD_FL_STRING)
+passes the fallback check.  Its scalar value is then dereferenced as a
+string pointer in get_field_size() and trace_string().  Likewise, an
+8-byte scalar can match a char[8] static string synthetic field, or a
+char[8] static string field can match an 8-byte scalar synthetic field
+and leak a kernel pointer address.
 
+Propagate HIST_FIELD_FL_STRING to variable references and field
+variables (matching HIST_FIELD_FL_STACKTRACE, with variable aliases
+already excluded from per-element string capture), and reject any
+mismatch between HIST_FIELD_FL_STRING and field->is_string in
+check_synth_field().
+
+Fixes: b05e89ae7cf3 ("tracing: Accept different type for synthetic event fields")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ kernel/trace/trace_events_hist.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+index d4702ad4e003..7f5ec9ff19e5 100644
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -2138,7 +2138,7 @@ static int init_var_ref(struct hist_field *ref_field,
+ 	ref_field->is_signed = var_field->is_signed;
+ 	ref_field->flags |= var_field->flags &
+ 		(HIST_FIELD_FL_TIMESTAMP | HIST_FIELD_FL_TIMESTAMP_USECS |
+-		 HIST_FIELD_FL_STACKTRACE);
++		 HIST_FIELD_FL_STRING | HIST_FIELD_FL_STACKTRACE);
+ 
+ 	if (system) {
+ 		ref_field->system = kstrdup(system, GFP_KERNEL);
+@@ -3331,7 +3331,8 @@ static struct field_var *create_field_var(struct hist_trigger_data *hist_data,
+ 		ret = PTR_ERR(var);
+ 		goto err;
+ 	}
+-	var->flags |= val->flags & HIST_FIELD_FL_STACKTRACE;
++	var->flags |= val->flags &
++		(HIST_FIELD_FL_STRING | HIST_FIELD_FL_STACKTRACE);
+ 
+ 	field_var = kzalloc_obj(struct field_var);
+ 	if (!field_var) {
+@@ -3951,13 +3952,15 @@ static int check_synth_field(struct synth_event *event,
+ 
+ 	field = event->fields[field_pos];
+ 
++	if (!!(hist_field->flags & HIST_FIELD_FL_STRING) != field->is_string)
++		return -EINVAL;
++
+ 	/*
+ 	 * A dynamic string synth field can accept static or
+ 	 * dynamic. A static string synth field can only accept a
+ 	 * same-sized static string, which is checked for later.
+ 	 */
+-	if (strstr(hist_field->type, "char[") && field->is_string
+-	    && field->is_dynamic)
++	if (field->is_string && field->is_dynamic)
+ 		return 0;
+ 
+ 	if (!!(hist_field->flags & HIST_FIELD_FL_STACKTRACE) != field->is_stack)
 -- 
-Best wishes,
-Vladimir
+2.56.1.839.g22a8290db9-goog
+
