@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114953;
-	b=JdzA44n1/VoMgB5nd/ukOMNnab37eoHGODIEdue1reGV6DqY01Cy4eQ4U1Xr46wy9YMK
-	 bmD1kGfhgC0op8CxfuGIqoDy7izIePPVdNg1S5Lj9HU2KLH2oGmuKG5Kj0PBqUsWrnhG1
-	 9pQjHzNNOpizOW7bC1b0MbWMkmzoamO8IDWTCfdL+Scc/iUl9fQxg5MHIgVcTaVw0iypr
-	 xw/ikIU5K0p2K2ibkIWl3tKdQYywyV2J+wY1JYtcU6Rb9pvBA64ewrgM9JsdupdEWTmDS
-	 zwx8uUJPTmccv74NKqH9ZC/83Y+POdQyyIZHvndN6+wveSXp7y1ruF764U18Go1cIRQ==
+	t=1796114954;
+	b=OmSYGCXSFEVTabm0IwvkLk5r86v7+jWexYmTX7/mkhA9uvpjGOdUW+Z4LhfFQ1p3I2E/
+	 bUhz4uj0LpgPXgpxroHnomqdBVNV5kZY6qMRpPho/u0QmQVmkfY32wRH3uDnQk5Oppkba
+	 JwYWrXLn5isVYyOv64zJYK2vquwtS3nxkhl4ltqRoDyZSaM0JF8LP8/QkglJP6/X7C5qU
+	 JFvP5qjfDFmgYCoAC0XkbIx774OMZ3Cj8L9FQP8+pieliQhsdLIPpDlQk6IAC/BxOCSX9
+	 11H/rUrOaJ/Y/4CLD9Kob65P6ANID1ZWnJN0ifa9Cf4YroUTxqFbEXdznLmFuXjKc3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114953;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114954;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=YJXYsKXcNyucVfqgmoGSx3RoMOr/QO5RuJfluAhK0IM=;
-	b=xdIEugUgrLlXdi//Rk9W8yvhnu1j9If92calelzqXZTPkuUg0c/kheBox37PVo/G6nV9
-	 bDXKVzLUFaG4n47X9Rzz/2g3R/zRCbeFTaEb5lH0HXACQdsi+buXCe90+pxqBz0sFDlFk
-	 LZDhjisy7xjYftxLC1+rjI3CAOMVtJPeA7LECuavQ4UgatZzRUx6mvXAQMHE4l0utKY3d
-	 jAXrWR9uxPWtAgyjqD/VKa3jGqgP9ZQAGOm7ztuUP4Xmt0KCdQYezRGEXTa/Druf1Pmmj
-	 oNFvkOBXlyRj+35+HwqClkuCqT1ISljVYs3InbMEfh7uXrjuui/MIm4RkQnrjJiJTRw==
+	bh=XoLsn9mr51zmApEqIUdh+GIG3EfXWYPcTTFmile6aLk=;
+	b=fv4mHz9yXjZf1k0hZPjlRnA3z/nnGb7M0DjfFfaeG+rYtKsZSA5tT6CMXhlwcxNS19oy
+	 DxRTifijYTTRbPX55hiCp/sANMWStH+z+QV2jqnQugCWyRIV7HhyKX83DIbAAtbMV1CJu
+	 Nb1sAygajK+TDZ/U+q1J3yBbiJTOBPey55usK5nBadHR+6UtweUWQURBXI3GCiM6FyxH0
+	 HCXNr+xgsAUe/pgl3A04NZ76+gTAUrenB5pbYT+FsNY2iormJtPR24xS9JZhtzJ5sszYM
+	 h6RUztFm6+JqwUfNa2JhJjovomIHVny1uSyGgZtwfAP7Lefx/LRrVbvlvrUka0x5DTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZ4gbEvx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gVX/GYWS";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C56606A32E;
-	Tue,  1 Dec 2026 08:49:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC73606A330;
+	Tue,  1 Dec 2026 08:49:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZ4gbEvx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E3E1F00893;
-	Tue,  1 Dec 2026 08:49:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVX/GYWS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAE411F00893;
+	Tue,  1 Dec 2026 08:49:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796114952;
-	bh=YJXYsKXcNyucVfqgmoGSx3RoMOr/QO5RuJfluAhK0IM=;
+	s=k20260515; t=1796114954;
+	bh=XoLsn9mr51zmApEqIUdh+GIG3EfXWYPcTTFmile6aLk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YZ4gbEvxOxJVjHKRc9H+8uGzgAsCNmLSdRzeX0b3XhFnn5lc2cx1Tu1d8UO2UKxzp
-	 XY0ZpR8f8vL3jBYswLgS4EBUDTYpJIiVW4eWFyS+xEtpO5JugWltxesw0CrE2vXIaJ
-	 XycrnyJJS7x6lUxcYepu9wRbqqsrl/0oxlCqC2reM/yz96nwWEuxyqZqc8JsN2KVls
-	 6YYSN4yjk7QFnwsfX71iZ3kZ1ApZ2ec8dzc4TJQnAeeypLl5JVHJtgBuQXQyroXLxL
-	 rSta/co6mfOGhBcMeP+29JSq+BDBSbAvGm0pqIJCqNM4ONV+x3aU2aW9gNxdTPPw2Q
-	 MPSVDBlnM7Hww==
-Subject: Re: [PATCH net v9 1/2] nfc: annotate firmware download state accesses
+	b=gVX/GYWSSdWfWOnRC7OgAv8e+4bL++yr9LsJD4pnMcXR4noDYUNiw3/VGtVDeXrJ5
+	 L3w3LYS16ngLhoXBC2Cf+EE8ge23p2eAP+b1wLPem/eKDx5MWB18uN3AncKcvwURzA
+	 wqhsFVhzllbjIFy2gemlpA8btyl+g6AX2gTWJnSc4D+JBA/iCtJWX5bMRU7vNdiEdp
+	 gCY2vXupt4PuzE/rIOz4djv5mZxt8uaoDxd2/wj81xYIBWf6VHuzrTbqA0aUE6CTyz
+	 L8+ZqPX7bcllWBem1bUmXOYNQk2+9z+UBwD42qqetsQP8XpKRiAHIsosqMfecVBdRa
+	 tnj0Aa59UrWgQ==
+Subject: Re: [PATCH net v9 2/2] nfc: reject overlapping firmware downloads
 From: netdev-bot+sashiko@kernel.org
 To: shubham@octane.security
 Cc: netdev@vger.kernel.org, horms@kernel.org, gio@octane.security,
  david@ixit.cz, oe-linux-nfc@lists.linux.dev, stable@vger.kernel.org,
  kuba@kernel.org
-Date: Tue, 01 Dec 2026 08:49:11 +0000
-Message-ID: <179611495176.3146.1188806879982477881@kernel.org>
-In-Reply-To: <20261130080645.60464-2-shubham@octane.security>
-References: <20261130080645.60464-2-shubham@octane.security>
-X-sashiko-severity: High
+Date: Tue, 01 Dec 2026 08:49:13 +0000
+Message-ID: <179611495350.3146.8701287594086522@kernel.org>
+In-Reply-To: <20261130080645.60464-3-shubham@octane.security>
+References: <20261130080645.60464-3-shubham@octane.security>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -63,10 +63,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 (2) · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 3 (1) · Low: 2 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,199 +74,278 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The commit message says the patch marks "every lockless access"
-  to fw_download_in_progress with READ_ONCE()/WRITE_ONCE(), and that…
+- [Medium] The new -EBUSY check in nfc_fw_download()
+  (net/nfc/core.c:51-54) removes the only userspace way to recover a…
+- [Medium] The new check only serializes writers that go through
+  nfc_fw_download() under device_lock.
+- [Medium] The series' earlier commit 'nfc: annotate firmware download
+  state accesses' says it marks 'every lockless access with READ_ONCE()…
+- [Low] The commit message understates what this patch prevents.
+- [Low] The patch turns fw_download_in_progress into a lockless handoff
+  of the driver's firmware-download state, from the completion context…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  nfcmrvl_nci_unregister_dev() (drivers/nfc/nfcmrvl/main.c:179-191) has…
-- [High] This problem wasn't introduced by this patch, but in nfcmrvl the
-  fw_download_in_progress flag is used as the only gate that sends rx…
+- [Medium] The kernel-doc of nfc_fw_download_done() (net/nfc/core.c:76)
+  says @result is 'The positive value of a standard errno value'.
+- [Low] For the same 'firmware download not supported' condition,
+  nfc_fw_download() returns -EOPNOTSUPP when dev->ops->fw_download is…
 
 --
 
-nfc: annotate firmware download state accesses
+nfc: reject overlapping firmware downloads
 
-This commit wraps accesses to nfc_dev->fw_download_in_progress in
-READ_ONCE()/WRITE_ONCE(). The changed sites are in net/nfc/core.c and in
-the nfcmrvl receive and UART transmit callbacks. The commit describes
-itself as preparation for rejecting overlapping firmware downloads, with no
-change to the state machine.
+With this commit, nfc_fw_download() returns -EBUSY when
+fw_download_in_progress is already set. A second NFC_CMD_FW_DOWNLOAD can
+then no longer clear the flag of a running download. The check is done
+under the NFC device lock, and the completion path stays lockless.
 
-> diff --git a/drivers/nfc/nfcmrvl/main.c b/drivers/nfc/nfcmrvl/main.c
-> index 6efa832191172..b9b66127f9e62 100644
-> --- a/drivers/nfc/nfcmrvl/main.c
-> +++ b/drivers/nfc/nfcmrvl/main.c
-> @@ -205,7 +205,7 @@ int nfcmrvl_nci_recv_frame(struct nfcmrvl_private *priv, struct sk_buff *skb)
->  		}
->  	}
->  
-> -	if (priv->ndev->nfc_dev->fw_download_in_progress) {
-> +	if (READ_ONCE(priv->ndev->nfc_dev->fw_download_in_progress)) {
->  		nfcmrvl_fw_dnld_recv_frame(priv, skb);
->  		return 0;
->  	}
-
-[Severity: High]
-The commit message says the patch will "Mark every lockless access with
-READ_ONCE() or WRITE_ONCE()". It also says it was "Validated by inspecting
-every access to fw_download_in_progress".
-
-Was one reader in this same file missed?
-
-drivers/nfc/nfcmrvl/main.c:nfcmrvl_nci_unregister_dev() {
-	...
-	nci_unregister_device(ndev);
-	if (priv->ndev->nfc_dev->fw_download_in_progress)
-		nfcmrvl_fw_dnld_abort(priv);
-	...
-}
-
-This function runs from the driver remove paths: USB disconnect, i2c/spi
-remove, and nfcmrvl_nci_uart_close(). Nothing serializes it against the
-asynchronous completion:
-
-fw_dnld_timeout() or fw_dnld_rx_work()
-  fw_dnld_over()
-    nfc_fw_download_done()
-      WRITE_ONCE(dev->fw_download_in_progress, false);
-
-Won't KCSAN still report the plain load in nfcmrvl_nci_unregister_dev()
-racing with that WRITE_ONCE()?
-
-The later patch "nfc: reject overlapping firmware downloads" does not seem
-to touch this site either. So it is still a plain load at the end of the
-series.
-
-The st-nci accesses in vendor_cmds.c look fine. Their callers are all genl
-doit handlers, which run serialized under genl_mutex.
-
-This patch carries Fixes: and Cc: stable. Should this site be handled too?
-It may need real synchronization here rather than another READ_ONCE(): shut
-down fw_dnld.timer and cancel fw_dnld.rx_work before testing the flag.
+> If the driver rejects the second request, the core clears
+> fw_download_in_progress and makes the first operation appear complete.
 
 [ ... ]
 
-> diff --git a/net/nfc/core.c b/net/nfc/core.c
-> index f521669293f05..91b3274dad41a 100644
-> --- a/net/nfc/core.c
-> +++ b/net/nfc/core.c
-> @@ -53,10 +53,10 @@ int nfc_fw_download(struct nfc_dev *dev, const char *firmware_name)
->  		goto error;
->  	}
->  
-> -	dev->fw_download_in_progress = true;
-> +	WRITE_ONCE(dev->fw_download_in_progress, true);
->  	rc = dev->ops->fw_download(dev, firmware_name);
+> No production incident or pre-fix kernel warning was observed.
 
-[Severity: High]
-This is a pre-existing issue, but in nfcmrvl this flag is the only thing
-that routes rx frames into the fw_dnld state machine.
+[Severity: Low]
+Is this description complete? In some drivers the overlap looks like a
+memory-safety problem rather than a flag-accounting problem.
 
-Neither the flag nor the fields it guards (fw_dnld.fw, header,
-binary_config and state) are updated under a lock or with any ordering.
+In nfcmrvl_fw_dnld_start() in drivers/nfc/nfcmrvl/fw_dnld.c, a second
+request calls request_firmware(&fw_dnld->fw, ...). That overwrites, and
+leaks, the firmware of the running download. If the new image has a bad
+magic, the error path frees it but leaves the pointer set:
 
-Can queued frames be processed against a NULL binary_config?
+	release_firmware(fw_dnld->fw);
+	fw_dnld->header = NULL;
+	return -EINVAL;
 
-On the completion side, a successful boot response in STATE_BOOT does
-this:
-
-drivers/nfc/nfcmrvl/fw_dnld.c:process_state_boot() {
-	...
-	priv->if_ops->nci_update_config(priv,
-					&priv->fw_dnld.binary_config->config);
-	...
-	} else {
-		nfc_info(priv->dev, "FW loading: firmware loaded");
-		fw_dnld_over(priv, 0);
-	}
-	return 0;
-}
-
-fw_dnld_over() sets fw, header and binary_config to NULL and clears the
-flag. However, state stays at STATE_BOOT and the return value is 0, so the
-loop in fw_dnld_rx_work() keeps dequeuing:
-
-	while ((skb = skb_dequeue(&fw_dnld->rx_q))) {
-		...
-		case STATE_BOOT:
-			ret = process_state_boot(priv, skb);
-
-Suppose nfcmrvl_nci_recv_frame() had already queued a second boot response
-while the flag was true. Then process_state_boot() runs again with
-binary_config == NULL. Both nfcmrvl_uart_nci_update_config() and
-nfcmrvl_spi_nci_update_config() dereference that pointer.
-
-This needs no CPU race. With a pty-backed UART controller, the device side
-controls the input.
-
-On the start side, the flag is set here before ops->fw_download().
-nfcmrvl_fw_dnld_start() then sleeps in request_firmware(), and only sets
-header, binary_config and state = STATE_RESET after that.
-
-Frames that arrive in that window are dispatched on the state left by the
-previous download. After a successful download that is STATE_BOOT, and the
-pointers are still NULL.
-
-The error break in fw_dnld_rx_work() also leaves skbs in rx_q. Those are
-later processed against the next download's state.
-
-READ_ONCE()/WRITE_ONCE() do not order accesses to these fields.
-
-> @@ -73,7 +73,7 @@ int nfc_fw_download(struct nfc_dev *dev, const char *firmware_name)
->  int nfc_fw_download_done(struct nfc_dev *dev, const char *firmware_name,
->  			 u32 result)
->  {
-> -	dev->fw_download_in_progress = false;
-> +	WRITE_ONCE(dev->fw_download_in_progress, false);
->  
->  	return nfc_genl_fw_download_done(dev, firmware_name, result);
->  }
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can
-nfcmrvl_nci_unregister_dev() race with this completion and free priv while
-it is still in use?
-
-nfcmrvl_nci_unregister_dev()
-  if (fw_download_in_progress)
-    nfcmrvl_fw_dnld_abort()
-      fw_dnld_over()
-  nfcmrvl_fw_dnld_deinit()
-  nci_free_device()
-  kfree(priv)
-
-Nothing stops fw_dnld_timeout() or fw_dnld_rx_work() from running
-fw_dnld_over() at the same time. fw_dnld_over() checks and releases the
-firmware without a lock:
+When the first download ends through fw_dnld_timeout() or rx_work,
+fw_dnld_over() frees the same pointer again:
 
 	if (priv->fw_dnld.fw) {
 		release_firmware(priv->fw_dnld.fw);
-		priv->fw_dnld.fw = NULL;
 
-So both callers could call release_firmware() on the same firmware, and
-nfc_fw_download_done() would run twice.
+Queued rx work can also read header->ref_clock (now NULL), or
+priv->fw_dnld.fw->data (freed) in process_state_fw_dnld().
 
-While fw_dnld_timeout() is running, timer_pending(&priv->fw_dnld.timer)
-returns false. The unregister path therefore skips timer_delete_sync():
+If the second image is valid, timer_setup() and mod_timer() run on
+fw_dnld.timer while it is still queued from the first download.
 
-	if (timer_pending(&priv->fw_dnld.timer))
-		timer_delete_sync(&priv->fw_dnld.timer);
+In drivers/nfc/nxp-nci/firmware.c, nxp_nci_fw_download() overwrites
+fw_info->fw, fw_info->data and fw_info->size while fw_info->work may
+still be using them. It also leaks the first firmware.
 
-It then frees priv and the nfc_dev. Meanwhile the timer callback still uses
-priv->ndev, priv->fw_dnld.name and dev->idx in
-nfc_genl_fw_download_done().
+The new check in nfc_fw_download() blocks all of these on the core path.
+Could the commit message describe them?
 
-The callback may also have cleared the flag but not yet returned. In that
-case the abort is skipped entirely and priv is freed underneath it.
+> diff --git a/net/nfc/core.c b/net/nfc/core.c
+> index 91b3274dad41a..b03b34b40e1c9 100644
+> --- a/net/nfc/core.c
+> +++ b/net/nfc/core.c
+> @@ -48,6 +48,11 @@ int nfc_fw_download(struct nfc_dev *dev, const char *firmware_name)
+>  		goto error;
+>  	}
+>  
+> +	if (READ_ONCE(dev->fw_download_in_progress)) {
+> +		rc = -EBUSY;
+> +		goto error;
+> +	}
 
-fw_dnld.rx_work is not cancelled or flushed before the abort either, and
-destroy_workqueue() runs only afterwards. process_state_fw_dnld() could
-therefore still be reading priv->fw_dnld.fw->data after the firmware was
-released.
+[Severity: Medium]
+Can this lock out a pn544 i2c device for good if its firmware download
+never completes?
 
-Would this need timer_shutdown_sync() on fw_dnld.timer and
-cancel_work_sync() on fw_dnld.rx_work before the flag check?
+pn544_hci_i2c_fw_download() always accepts the request, so the core
+leaves fw_download_in_progress set:
+
+	phy->fw_work_state = FW_WORK_STATE_START;
+
+	schedule_work(&phy->fw_work);
+
+	return 0;
+
+pn544_hci_i2c_fw_work() then waits in one of these states:
+
+	FW_WORK_STATE_WAIT_WRITE_ANSWER
+	FW_WORK_STATE_WAIT_CHECK_ANSWER
+	FW_WORK_STATE_WAIT_SECURE_WRITE_ANSWER
+
+Only pn544_hci_i2c_irq_thread_fn() moves it forward, and
+drivers/nfc/pn544/ has no timer or timeout. If the controller never
+raises the answer IRQ (wedged bootloader, lost interrupt, I2C fault),
+pn544_hci_i2c_fw_work_complete() and nfc_fw_download_done() never run.
+
+Before this patch, a retried NFC_CMD_FW_DOWNLOAD reached
+pn544_hci_i2c_fw_download(). That reset the state to FW_WORK_STATE_START
+and restarted the download. The retry was racy and leaked phy->fw, but
+the device recovered.
+
+With this check every retry gets -EBUSY. nfc_dev_up() also returns
+-EBUSY:
+
+	if (READ_ONCE(dev->fw_download_in_progress)) {
+		rc = -EBUSY;
+		goto error;
+	}
+
+The only remaining way to clear the flag seems to be unbinding the
+driver, through pn544_hci_i2c_remove():
+
+	if (phy->fw_work_state != FW_WORK_STATE_IDLE)
+		pn544_hci_i2c_fw_work_complete(phy, -ENODEV);
+
+st-nci can set the same flag through vendor FWUPD_START, but vendor
+DM_LOAD can still clear it there. So the lockout applies to pn544.
+
+The missing pn544 timeout predates this patch, but the new check turns a
+hang that could be retried into a lockout. Should the commit message
+mention this change? It should also state the new rule that an accepted
+->fw_download() must always end in nfc_fw_download_done().
+
+[Severity: Medium]
+Does this check cover every writer of fw_download_in_progress? st-nci also
+writes the flag from the NFC_CMD_VENDOR path, and nfc_genl_vendor_cmd()
+calls cmd->doit() without device_lock:
+
+	dev->cur_cmd_info = info;
+	err = cmd->doit(dev, data, data_len);
+
+st_nci_hci_dm_fwupd_start() in drivers/nfc/st-nci/vendor_cmds.c uses the
+same set-then-clear-on-error pattern that this patch removes from the
+core:
+
+	dev->fw_download_in_progress = true;
+	r = nci_hci_send_cmd(ndev, ST_NCI_DEVICE_MGNT_GATE,
+			ST_NCI_HCI_DM_FWUPD_START, data, data_len, NULL);
+	if (r)
+		dev->fw_download_in_progress = false;
+
+st_nci_hci_dm_direct_load() also checks and clears the flag without a
+lock.
+
+With two overlapping vendor FWUPD_START requests, the second can still
+clear the flag while the first update is running.
+
+Also, st_nci_ops has no fw_download, so nci_fw_download() returns
+-ENOTSUPP after the core has already set the flag. Consider:
+
+CPU0 (NFC_CMD_FW_DOWNLOAD)           CPU1 (vendor FWUPD_START, no lock)
+nfc_fw_download()
+  READ_ONCE() sees false
+                                     st_nci_hci_dm_fwupd_start()
+                                       fw_download_in_progress = true
+  WRITE_ONCE(..., true)
+  nci_fw_download() returns -ENOTSUPP
+  WRITE_ONCE(..., false)
+
+The vendor update then looks finished and DM_LOAD returns -EPROTO.
+nfc_dev_up() can also bring the controller up in the middle of a
+firmware update.
+
+Should these writers be covered too, or at least mentioned in the commit
+message?
+
+[Severity: Medium]
+This check relies on the marked accesses from the earlier commit "nfc:
+annotate firmware download state accesses". That commit says it marks
+"every lockless access with READ_ONCE() or WRITE_ONCE()". Are some
+accesses still unmarked?
+
+At this commit these plain accesses remain:
+
+drivers/nfc/st-nci/vendor_cmds.c:st_nci_hci_dm_fwupd_start()
+	dev->fw_download_in_progress = true;
+	...
+		dev->fw_download_in_progress = false;
+
+drivers/nfc/st-nci/vendor_cmds.c:st_nci_hci_dm_direct_load()
+	if (dev->fw_download_in_progress) {
+		dev->fw_download_in_progress = false;
+
+drivers/nfc/nfcmrvl/main.c:nfcmrvl_nci_unregister_dev()
+	if (priv->ndev->nfc_dev->fw_download_in_progress)
+		nfcmrvl_fw_dnld_abort(priv);
+
+The st-nci accesses run unlocked from nfc_genl_vendor_cmd(). The nfcmrvl
+read can race with nfc_fw_download_done(), called from the fw_dnld timer
+or from rx_work. The same nfcmrvl file already converted the read in
+nfcmrvl_nci_recv_frame().
+
+Won't KCSAN flag these against the READ_ONCE() and WRITE_ONCE() calls in
+nfc_fw_download(), nfc_dev_up() and nfc_fw_download_done()? The KCSAN run
+mentioned in the series used a pty-backed controller, which doesn't
+exercise st-nci or nfcmrvl unregister.
+
+[Severity: Low]
+Is READ_ONCE() strong enough here? The flag now hands the download state
+from the completion context, which takes no device_lock, to the next
+nfc_fw_download() caller. Neither WRITE_ONCE() in nfc_fw_download_done()
+nor READ_ONCE() here provides release or acquire ordering.
+
+In pn544_hci_i2c_fw_work_complete(), nothing orders the teardown stores
+before the flag store:
+
+	phy->fw_work_state = FW_WORK_STATE_IDLE;
+
+	if (phy->fw) {
+		release_firmware(phy->fw);
+		phy->fw = NULL;
+	}
+
+	nfc_fw_download_done(phy->hdev->ndev, phy->firmware_name, (u32) -result);
+
+Under the LKMM, the starter can see the flag as false and write
+fw_work_state = FW_WORK_STATE_START, and the stale IDLE store can still
+land after it. The re-run fw_work would then see IDLE and do nothing,
+and the flag would stay set.
+
+The window is very small in practice. Would smp_store_release() in
+nfc_fw_download_done(), paired with smp_load_acquire() here, be the right
+primitives for this handoff?
+
+> +
+>  	if (!dev->ops->fw_download) {
+>  		rc = -EOPNOTSUPP;
+>  		goto error;
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but the same "firmware
+download not supported" condition gives different errnos. The core
+returns -EOPNOTSUPP here, while nci_fw_download() and hci_fw_download()
+return the kernel-internal -ENOTSUPP:
+
+net/nfc/nci/core.c:nci_fw_download()
+	if (!ndev->ops->fw_download)
+		return -ENOTSUPP;
+
+net/nfc/hci/core.c:hci_fw_download()
+	if (!hdev->ops->fw_download)
+		return -ENOTSUPP;
+
+nci_nfc_ops and hci_nfc_ops always set .fw_download, so the check above
+never fires for NCI and HCI devices. nfc_genl_fw_download() then passes
+errno 524 to userspace.
+
+Should these return -EOPNOTSUPP as well?
+
+[Severity: Medium]
+This is a pre-existing issue, but the status nfcmrvl reports through
+nfc_fw_download_done() doesn't match the kernel-doc:
+
+ * @result: The positive value of a standard errno value
+
+nxp-nci and pn544 pass (u32)-result. nfcmrvl's fw_dnld_over() passes its
+error argument through unchanged, and its callers pass negative errnos:
+
+	fw_dnld_over(priv, -ETIMEDOUT);
+
+nfcmrvl_fw_dnld_abort() (-EHOSTDOWN) and fw_dnld_rx_work() do the same.
+
+nfc_genl_fw_download_done() writes this value to
+NFC_ATTR_FIRMWARE_DOWNLOAD_STATUS with nla_put_u32(). On a timeout,
+userspace sees 4294967186 instead of 110.
+
+Should fw_dnld_over() negate the value before reporting it?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130080645.60464-1-shubham%40octane.security
