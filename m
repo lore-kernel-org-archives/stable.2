@@ -1,123 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796098243;
-	b=oYzL45BYwlt9pJsLjVt8fUBTB5iPHdoRxLy4diZXZvJrTyNlpbBqCiVzjlltPJOf9Qt6
-	 W5bC5XAsA26/kaDeWvwS6HVuSMtIF7SeNNN3S6ocVb43N9Hkcqc0KVXvgKFkE4cWBWTtO
-	 ED0me37y4mECHCBrO2s3BepnHJpLs9wPYHck4hgF+Udn5vZ5psBLDMtYFeA2eZOR3yiov
-	 prqL8WME2t578GWSJNcLhA+x6IS9Eps60+IAUx+rBdBzripSDM/jRz7tfPwIkSqwl88L1
-	 7O1Q0QBwPca4MavR1/YpDziYuvSW6jwpt88ycRStdTsDNaOGK6ArtPWAjevENEiXBEA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796098243;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xqjhfa5Evzvr8L3u8CUQRYC1LLWhYs3juX4/RkFT6wI=;
-	b=VZYozgeFo7ZHP4v3A/7+DyYThHYIL4sojI11BUf4z9T8Fu0S6e/1odKWf0CfToVJsXPl
-	 c+UJn45MeDzFNvu811kR0r+BKWXdtwxgbFTOD7D/GAr0PdkbPIhNfzIkmkTten8ScKKlW
-	 xnPGEAsdgJsBGbyyt1TtV0RzAk8LGD8E5cfKfiKIhkmaZoyh+u+v+ATScPVpcPFrEJd9e
-	 d9QCdMA54UCxsSpBU2o3f4AFLcf5JYz09DfCknWnoDq9SKcSw+Z0OUMbPSeNNnQHYshqn
-	 D4oAz64h+50jc8FgYTWIFhiyC0WWgon5iiw0MfYivYx7PQEGZiAeBBGztKJooXEtDMQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=d5SZir3H;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=swzBnofG;
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796098277;
+	b=CZKhKBNlTNLr2BadkHdKP6CfYrKaM7VMLoAaVrP05x/9cY3VgWOmbH7QJdvYDc4z4WbG
+	 g4Go3iu/raGczPwzQ/Am2k+A1etsu9RUQh2Iw28P7+PJMt6dW6pWwxVjqRGY/mI6qSQgz
+	 PcX8bzXsPOrODY3UDXA+i6TpA5ZVFigrKPhZFdO0gw7hhJNOs/g+VXzuan85kEc8iq2Jm
+	 xJ/Y2uc7LS7QEZvh2B9LJaBrKElA31nU7NoUkHLTkm+Q/FfHCDZVgqm5Tp8MnKx2rYOhn
+	 af7/17yneZUYBdQLj5GQoMY9P3jy0SzdFauiBDcKQ5AE7YC6qtyCKqJKtU/hh+yk8ng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796098277;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=tH8UgPND6/MoQMYHsaT7RYYDioDl18NwPV5qSGdnk7I=;
+	b=WZHFugevw5LyyTW2Am2mXIoOky5X6ZI6RpDkvoc8PW6RBIQjYNut9v9ZO5tSVe1R2K8t
+	 pi9phqyLlp1COxCsDIC1YPNxrtY642NZa85IxuGU6raxCc2YIHvDxBH/xp1BeA92gQ26L
+	 F2WGuNpPEl00nzE52tXRqE79Z0vGFBQ3km5bbFuQKehf8FJyc815vv1uw7f9gBPuBz7EH
+	 dCeLhVzAvNbT6gojthDI5PmhtXWYxNdbXRwHqkIrKu8cNub1jAV2gQ3vz4yn4v3sL4oVF
+	 jJRSUjFZbGYaWK5jN9pDFUoz7y9VwK7Vo64vDnggFqw+R00X7enl9rvxTRzb8jL40bQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nokia.com;
+	spf=fail smtp.mailfrom=nokia.com;
+	dkim=pass header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=G5ewFLMF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.2
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013002.outbound.protection.outlook.com [40.93.201.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A0E5606A320
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 04:10:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A0E5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE97C606A31A;
+	Tue,  1 Dec 2026 04:11:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE97C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=d5SZir3H;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=swzBnofG
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 356F41400917
-	for <stable@vger.kernel.org>; Mon, 30 Nov 2026 23:10:42 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Mon, 30 Nov 2026 23:10:42 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm3; t=1796098242; x=1796184642; bh=xqjhfa5Evzvr8L3u8CUQR
-	YC1LLWhYs3juX4/RkFT6wI=; b=d5SZir3HdRxHBeQZSXtZaz74Hun4n3uBjRntr
-	vAHisrG4a//oxcHDEQYydXGHLB5giJvY41ALIw+oRZ6y+0Ok9jSDeuLJq7aEuFYQ
-	sw+MAY7NQgKdRbvP56rV8SmA4Xxr8CpSvsJCKjuYedP9L7PULE2nxkRA7d5Tfwbm
-	6RRFGLXCN8//odB8iwB6HyQuWICMTxQKEjm6oOhpG4+SGj5VOR5+oNbNFrhDXQy7
-	xqqBV7ENP9eDvOEgA/MxTDMt6fh43+Y22a2gZfWo0CWsFhi1K6SMfmVSx/AxdZSK
-	/iakQ3D1Pcpely2dAAQ2lqE+T8sKYCFWQIdW7eUaEJ556KPtA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796098242; x=1796184642; bh=xqjhfa5Evzvr8L3u8CUQRYC1LLWhYs3juX4
-	/RkFT6wI=; b=swzBnofGz41fVPIPBAn6p3rxCQumgXtBUM8oQqWlWHBMyZrNYMg
-	eEnmIb6ypAlE9lM9gGdq+wHMxX/yewLKQZt8Esg4uv4NkFdtrCpagSXvzRUqCoY+
-	t1ZfZmONAb5hbU3wFdd/u9PW0TpBNiKMSpGL03AH2rC7mYDi1Qv7Bc+YsItC0NIF
-	v4XvP2Afw9I2kUwBLDMGBAOLBkzR+7LLRyBeFJjImm0FoMk6tV1HlobezlbEN7Qn
-	KDrqWjn4EyZMJHqJw8y9tOfYe22is7jBG4kFhQErnJCz2YRdROt0321bASTbJsfG
-	yC31NdmkR2BibC/2ekUbJ/lvayvKn/SNqUQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796098242; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Em57o1116ps849kGsx1Zvvw+QcOvFwZF+KQYRMpKuapBVr4
-	TLdLwEslnsTY6h6+NgbIn2vEXenQAYi3I2W3AqLHsMmTadsNMk/XdhB1Xy7Y798Y
-	m06H28DlM46aloNaUfuI3AYpW/gGP+cgavXFVIKZpTRk4W0pXDWoqfK/N4ePQucC
-	EvdizbVyVopNWoR4fwzVDwDjjmZBRG56hY1JwPUgiy72n2o7aMgWp7fCW078Y2iB
-	SQmuxgg4nBcjxDw6CqzKuLPZ5JwqHPD/7rA49lnFPlQjfqEI8jCQx3KpXRgjpQUO
-	Q8yi8otYajY28hKI+IwRaiYNULYjVY58jwhxAKg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:OKvC4eB4IKEa3FiZxiJZAFmOsskz+oM2v1BXRslB2gs=:nQKKlRjX8a6Vei44krmQHdOaml2vTHCb+n3OiDL2vXY=;
-X-ME-Sender: <xms:wUgOaz4VX_stuBhHk4LrCPgoh30kJEXW4oT5FBtth1ehL424bgkb6w>
-    <xme:wUgOa5V1W982MDV9hUKzc3De7DKNs7YwRp9kgMBZjbhHQ1fMrNcD43K1Ph7C8SK1j
-    2n9tfYLrTjO9Vx3Y57KCN33WEyIaNmtVR9_E6ximANoiglef43AKW1n>
-X-ME-Received: <xmr:wUgOa7Lq96nYgujqbamxqiHAreEqnlBpHkMUFwCA_t7CaqxY8yDY1xc8k8pKJ9_9>
-X-ME-Proxy-Cause: dmFkZTGbBgigbhNT0onm82nocu7gz+HE+VtNkvHi94NAL1fhW6LQakJulW1fuoyl0YZlX0
-    PFRw6F/dpcPJbkwZQuEj1yYULR3+u6DJ1vu6RfPkHbNEd5bg7Niy546iH6Gf4CBqyZa9yB
-    r2LXGoub+utqgVqsiB9VKtbkPyTj+fG4eon1My9CuLPHIw6fpn1jrqdZVhJ/5eBC/QdwLC
-    JCFPOLPApMUPT2UyIMf93AeLoDGgSKQ2KLnq0WaIfRGIKqtrN1wkxD4vOmauuQc7Wee6Z7
-    BEBwsdHHNXLoz4pRryH17iWUHlUoBKSg5TdAqnA+sQldROw7XUcXNCsgJMPv6HIQiJnTs/
-    JV8+ImCy1yiK5SKzMG25SiEXqb34G9vY1ziTlTj7Tgzs4jjdPaW5ltpuG+mxMI+gVVylvB
-    /JimU+NYAoF9aTOoIGxJlhTNZNvxVKzjUdlHoryW3l+Ktv0Si0U1u3KshN1ldwC6kKnA4Z
-    wUy4gs5QuCaItRY5J5Fv+2VurP5cEL5qUl0ki2lG9TwyJRdtuWzRggGlwHHMk4rrFGM/Rl
-    W8q+lhXZc3suk5WB4PUZEYk1LLsUEAF9BfpQBjJsrBf3ntgisQ41EPoSpgFf0HLTvcquwl
-    SQ+m9VoWW16yAyXOHc0zTl/LXSkp0xIcwimeWncYmAWPDoRQRYwKW0YT3STA
-X-ME-Proxy: <xmx:wUgOa7vATku2R5zBJUzsMjPozpEOFH9TeLPJB-d6u8DB1o7tz9IAQQ>
-    <xmx:wUgOa4JKuhuWjMog85Gj0cROQ7nQiX9aHMbxUCaTq0yGVAuBDxbsKw>
-    <xmx:wUgOa7OGj8kJXXVJc7DfvzOaH5o-iH0GlNG0p2QV65MLDDOCSJEitA>
-    <xmx:wUgOazUEQ4ihXmL-D8T5kObz8GmlFe24PXqSQlzh-f5p-TeuhaC44Q>
-    <xmx:wkgOaxlXlqr54YV6YfGcUn6j704jYVj0Bz0s69u1sXYP4HpQkLrfBBOb>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 30 Nov 2026 23:10:40 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	gael.blivet@gmail.com,
-	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=G5ewFLMF
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Iu2q06gCDTyUbUJR7J2sq/l2R5zKiXqL3UFccxFQzqg6hgo0kwdOJv7r2Crq3iHrBBsl3m6OKiHzjywk8p7aIWjtWMB2XuiJQv4XSw2R5nKPOug+B5CtWqMfufO3C8WDNFtpNb1fFGPcorisA+lp6p5TqG8tiWMPpSLM8f+d9uvkcOcj5FEWdaRys0OptbT6ummEMv0Mjguoqp1CdEFv7xHOrVDJfRRIoMe3UyrRFKyWYkNWMrM6+g9WYvmZJnWqMuyTk/axUkO9KePuLJuYi2PEcRxyNxVdGmHxgwzy9ZKy6lbu91GUPN8Fyszr8Lmb7E26dQE9WnGwGHioqVZPLQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=tH8UgPND6/MoQMYHsaT7RYYDioDl18NwPV5qSGdnk7I=;
+ b=dm9vC6FSIkTiTJjyd2/+aukET5Q4YvBCjfiaeQwdxHAG+SAnSbQcgrjfAZT3aoE0JkzxVVAI96zsd7nr4YIr0LPjZ9hlhdRF7cmf3v3V9psq8yKhCn7Ydh99vYxb5R5I4ctGH2wDJzTABit0zS1qUEXkfksEn+vAFzNCyi9rq3rhBaS2dHxHHpAncCCztUN7OdW5LKZonwE6pfWKaeedm33/ZAT3VD2jj9+xGZs7V7aYTn5GTSFbRGPvfH9hXygjzl+BPl0oIil97wdaeOEok27CZbeeCdYpg0qo7u3A3dmOHMC0uPFMZFE5iPZmFkipPCXUt4MuP2yabqcXbXCaaQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=tH8UgPND6/MoQMYHsaT7RYYDioDl18NwPV5qSGdnk7I=;
+ b=G5ewFLMFgTh9E/bmu2cG6G8vvsjHlgg3Z1Z7BU4qHVAU2oLbjgQcioF/Nc5/GgqMN5SaVM5ZyHkJBB+E+++vZElyvnGhGPtpIvc/H7CmWHq8UZXLHcuigkHaYlzSqdbvFRPb0ZR92Y7HvwIRRdTjT95QJLp6F13PTxgOK/f3s9BD76fAoSHHUH4QGxV1tTbkJCexxPMdlgSGxiwlsRgG/IyI9nS8qM3Qb+OmmVn5cWUdmrsPzwbJzOlaKnrB6qoNCyMaTKp35+5MceWXj2jyKxuUd2QB012EoikUPGpMC1Inb/0Sfirz/GbuUYSM02NABAFEPh7P540PC/VghJx1FQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia.com;
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
+ by DSM1PF5E0EC3B9E.namprd08.prod.outlook.com (2603:10b6:f:fc02::40f) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.11; Tue, 1 Dec
+ 2026 04:11:12 +0000
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 04:11:12 +0000
+From: Anthony Pighin <anthony.pighin@nokia.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	linux-pci@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] ksmbd: delete only the stream whose handle has delete-on-close
-Date: Mon, 30 Nov 2026 22:10:29 -0600
-Message-ID: <20261201041029.2181504-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
+Subject: [PATCH] PCI: Work around AMD erratum #1146 on Family 17h root ports
+Date: Mon, 30 Nov 2026 23:11:09 -0500
+Message-ID: <20261201041109.2656367-1-anthony.pighin@nokia.com>
+X-Mailer: git-send-email 2.43.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH2PR16CA0016.namprd16.prod.outlook.com
+ (2603:10b6:610:50::26) To BN0PR08MB6951.namprd08.prod.outlook.com
+ (2603:10b6:408:128::14)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -127,140 +97,123 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|DSM1PF5E0EC3B9E:EE_
+X-MS-Office365-Filtering-Correlation-Id: fbb8ceb2-fb41-49f0-344e-08df4f612273
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|6133799003|18002099003|10067099003|56012099006|11063799006|260925021911599003|260925022911599003|260925021311599003|261022075727099003|261022113327099003|261026121527099003|261021121427099003|261009223027099003|261102124527099003|261102123227099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info:
+	B9g6CAFM8RaTU1FuviQ6LaD8JW6FHIVQDFweXMTWtSlzh0mg2YFFXCxrF3vbFG63jwFc5r49kt3pTkX//H5x1XyvC7nZ2M43hXNZFVHJDwvm5yNp00blhkNgcm7IeduHlWeh6UlWxixcZlrocu2cgi9P3RGRaCledjEJAZczIQgVhZ4VKVIAnxQ5GCj+8V0Q/vfOn3xo09yTFEyGxvH/oy/VTqIglabt06jKTIxBDHSlguoHOjz8BfTVJzXv2PcB07Q8eKO92iuJVjHfE8M680hTtNKctMO6WdQId6znjFU89L0hs5lxWPSnsyGQNTvncQHLfO/UmrmsBuHAzXaie32MkPvf+bQovQYc/EU3p27p/pJh1ltDyfVDACOBfmJm42mqsdF3jZ7yuW8+MWkEUzC8ZuOb67pxMf9G2HLcPogo8gzzlfZpeUhrlbblbCQ6K6DWrHSPdZ8V9k7BAMTZaYEq9Si8rOtGVWhiKx58G5GN7GZY8Otb9k3CaswUpKsLdQSVHitALeat47t6hFnvXPLIYE05adfuNnSLmyxCQb93PzVJXDsCHgxF+D23/9lRQYxtCIySy1jRlQ72vo6eX4tFN0iBx917a6nfmf60ovhBou9qjfq8ulP+RMdFTXA5
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(6133799003)(18002099003)(10067099003)(56012099006)(11063799006)(260925021911599003)(260925022911599003)(260925021311599003)(261022075727099003)(261022113327099003)(261026121527099003)(261021121427099003)(261009223027099003)(261102124527099003)(261102123227099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?CISWKWuDXzAcvQjg1eBwvt7BH3HWawzAZuVSGUeCjrcski0RTr1XZoUp6V3s?=
+ =?us-ascii?Q?W42GaPRQ80aCVM5LbhNzi7o3Wrda8b+IHVkFuvREpdTGvVPiIIdGQiYTeiDg?=
+ =?us-ascii?Q?9s3XtrEWIaHaHTvZPzK2WOizcSqKPQIOcTJdYksz4u8lFiOYVCJKi5c4eD6j?=
+ =?us-ascii?Q?oaSGNMs79KDGvpujr+cxIHX8tBI60k5wgvwtUgIexH2JMg7gYo80uQZ50k4g?=
+ =?us-ascii?Q?Cj02NrybUQ8YtAWexEYz2D4oAz0DRCrSFjMR1rwJ1gZllQh2NBrUH/edpoGF?=
+ =?us-ascii?Q?6MCQqqJJoviSscwAg1s/qx1y308Oqew5IQw5kHt1uMQE5xzz79B+KlOpKoML?=
+ =?us-ascii?Q?9JjwaL91tnfTZELHslhu+ROMSQbsxE/J87oar1K9EdkCRP+5+Qb+Yn2ZU3lN?=
+ =?us-ascii?Q?LGhx1PHZ4YniM/Nax4bbSnllzXFfoTxaN/hLMcImeA8aDLd1EOcEccwbL6d8?=
+ =?us-ascii?Q?fceFICPPV+aWj2ioCamIhsi0SLSiX5a0MwbdR+e1T9BLuP9zVji2wSg0Ikd1?=
+ =?us-ascii?Q?9J7cv8cL6q0jzn2QzswrulIP3CgIMYzTW85NOmz8quycjWVCT88bABJlhkxO?=
+ =?us-ascii?Q?VdpodlHLlQkS3XtBJyK2xi/rlWRPlur3by3V0i4Xr7EuuHFnf4XddB96gxYW?=
+ =?us-ascii?Q?+P09lskNW6xQ9eMqmE8q0rbu+7UT3H5JEEdpP+loL+CjQywM7GSGl8Wf8os9?=
+ =?us-ascii?Q?+y7g8lbpSoUgCI8AhJbC4rEYv0JWXPCniAYw0w/CHMoyk84IE4fSGF8ZL40p?=
+ =?us-ascii?Q?jwKkqrkf69qfO8502//V/vcjeSGIttwFMAwrdd8xkAdT+Vf4TFWlsEdqv7Sz?=
+ =?us-ascii?Q?U+pLJ1iSKiSEJGp1sYI6hj/PgwAfOi+b74K4byssmeyht6e1Nzdeq/fMiak9?=
+ =?us-ascii?Q?Hdd/EraTta78FFO+AAPqlC+xFGjMwjy856UNhj+/p8HgzPdVEY3+kLIC0xiu?=
+ =?us-ascii?Q?F3wsnXrCyAtReY9SgH6I/4deGq/frEPUmy5ay6fLQVBGQ3XRvklUQfN/80fX?=
+ =?us-ascii?Q?VWWZxC/Q2aMeoKHj5y9QtYifFbAWleh0WD+1ZxxPYC4MfYSqJl/79QiWxX8s?=
+ =?us-ascii?Q?MDU3KfEKI+171k/wgoBFs64TiwKdiN1tBo7I/6HHGnR/VBAwgrnCxXIq1kp5?=
+ =?us-ascii?Q?vAnpVM32kzsq3JOvkUfwVVdvJnpU/lbsg/jxfhUwLt12DG1thRMgi/7pbsKQ?=
+ =?us-ascii?Q?vA2ol7LJWjG1ESf6tkNn5l2CSB/12FJEgJiggTewFMfQMwvozL9IAeX+AuO0?=
+ =?us-ascii?Q?VjdhVhAH1rg2Cu/uVxhuOG7rYw076gBosis2/JqkWkqdJ/PYx3TMhQPqN4a/?=
+ =?us-ascii?Q?2ER/u6CMBXm8WkPZgFyRijHAkejfLEX+v/Ax1+lBKh1CgH1u567YXCqYBlL4?=
+ =?us-ascii?Q?t62tzmSrX2LVjjwTM4as+g0ATJtfZUNI3f0HlGJG0uPE8Im3OIIn43YjRcuP?=
+ =?us-ascii?Q?sNkHAulmOME6UCrDuv2RBonCcpa7QGKJhBOvWjxob7zBhl7vVhBdW2LeE3cU?=
+ =?us-ascii?Q?dlzAXaYCy9itEV85BerO/rYzynT0HLblwVyMJ5YsGiOwfJg0AquhQ1phijSU?=
+ =?us-ascii?Q?ZO2581oXvuULSA1+ZtpzRUSrlyuGFtrJTYhZ8+pnfU8KjxsU7euHYOoAYBJD?=
+ =?us-ascii?Q?dW0pAU/J50s46zM2laRSdHYsUXuc77neTZpkxQTYssFeLtsi3EcpytRTrT+W?=
+ =?us-ascii?Q?0FWr/PNPDmrFa2nmVuPncYKxa19HjfP+69f6cck4N1bywGtdBp3P4mR4oKnq?=
+ =?us-ascii?Q?O1QuqwQb6w=3D=3D?=
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fbb8ceb2-fb41-49f0-344e-08df4f612273
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 04:11:12.0785
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: bcLxpj8o7EX/x2PhZcmWbu+TrFRHEWyH396vKiwTRyKyE+0k6rhMKYkv9oxrOKMuxcyh8rx7nHD0pi/dVNp2NZ9LdSgoQWGmcJGysdQEBCc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSM1PF5E0EC3B9E
 
-A delete-on-close open of a named stream sets a flag on the inode
-instead of on the handle. The next stream handle of the file to close
-takes the flag and deletes its own stream. So when another stream
-handle of the file closes first, that other stream is deleted, and the
-stream that was opened with delete-on-close is kept.
+AMD Family 17h Models 00h-0Fh processors are affected by erratum #1146,
+"PCIe DPC RP PIO Error Reporting May Not Function Correctly". The RP PIO
+SysError register in the DPC Extended Capability has inverted enable
+bits, so its zero reset value enables System Error reporting of RP PIO
+errors on every root port, and the processor may mishandle such a System
+Error. No fix is planned. The documented workaround is to program bits
+[18:0] of the register to 0x7_0707.
 
-The stream is removed with the credentials of the closing handle. A
-user who cannot write the file can open one stream with delete-on-close
-and make another user's handle delete a different stream on close.
+With the register at zero, a config read to a root port whose link is
+down (e.g. after Link Disable or during an endpoint reset) completes
+with an RP PIO error that is escalated even when all RP PIO errors are
+masked. When that coincides with MMIO to an endpoint behind another root
+port of the same PCIe controller, the system takes a data fabric sync
+flood and resets. With the workaround, the same reads return all-ones
+and are logged by AER as Advisory Non-Fatal errors.
 
-Record delete-on-close on the stream handle, as
-FileDispositionInformation on a stream handle already does. Deleting a
-stream never removes the file, so delete-on-close of a stream no longer
-makes a new delete-on-close open close the disconnected durable handles
-of the file.
+Apply the workaround to root ports that implement the DPC RP Extensions,
+at enumeration and on resume, since the DPC state saved across suspend
+does not include this register.
 
-Fixes: f44158485826 ("cifsd: add file operations")
+Link: https://docs.amd.com/v/u/en-US/55449-PUB-1.21
 Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
+Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
 ---
-Tested on ksmbd-for-next 87ff512becd4, on x86_64 with KASAN. A script
-opened named streams of one file with and without delete-on-close, as
-the owner and as a user who cannot write the file, and closed the
-handles in different orders. On the base, the first stream handle to
-close deleted its own stream. With the patch, only the streams opened
-with delete-on-close were deleted, and FileDispositionInformation on a
-stream behaved as on the base. smbtorture gives the same results as on
-the base, and KASAN reported nothing.
+ drivers/pci/quirks.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-This patch was developed with LLM assistance.
-
- fs/smb/server/vfs_cache.c | 41 ++++++++++++++++++---------------------
- fs/smb/server/vfs_cache.h |  1 +
- 2 files changed, 20 insertions(+), 22 deletions(-)
-
-diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
-index 7db0a52dd4ae..a71a5de17653 100644
---- a/fs/smb/server/vfs_cache.c
-+++ b/fs/smb/server/vfs_cache.c
-@@ -29,7 +29,6 @@
+diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+index 7f1f47ea2ee4..9b7512776870 100644
+--- a/drivers/pci/quirks.c
++++ b/drivers/pci/quirks.c
+@@ -6550,6 +6550,30 @@ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0xa73f, dpc_log_size);
+ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0xa76e, dpc_log_size);
+ #endif
  
- #define S_DEL_PENDING			1
- #define S_DEL_ON_CLS			2
--#define S_DEL_ON_CLS_STREAM		8
- 
- static unsigned int inode_hash_mask __read_mostly;
- static unsigned int inode_hash_shift __read_mostly;
-@@ -463,11 +462,18 @@ void ksmbd_fd_set_delete_on_close(struct ksmbd_file *fp,
- {
- 	struct ksmbd_inode *ci = fp->f_ci;
- 
-+	if (ksmbd_stream_fd(fp)) {
-+		/*
-+		 * Set only by the initial CREATE and read only at final close.
-+		 * The opener holds a reference, so the read cannot race with
-+		 * this write.
-+		 */
-+		fp->stream_del_on_close = true;
-+		return;
-+	}
++/*
++ * AMD erratum #1146 (Family 17h Models 00h-0Fh Revision Guide 55449). The
++ * DPC RP PIO SysError register has inverted enable bits, so its zero reset
++ * value escalates Root Port PIO errors to a System Error that the processor
++ * may mishandle. Write the documented value to disable the escalation.
++ */
++static void quirk_amd_dpc_rp_pio_syserror(struct pci_dev *dev)
++{
++	u16 dpc, val;
 +
- 	down_write(&ci->m_lock);
--	if (ksmbd_stream_fd(fp))
--		ci->m_flags |= S_DEL_ON_CLS_STREAM;
--	else
--		ci->m_flags |= S_DEL_ON_CLS;
-+	ci->m_flags |= S_DEL_ON_CLS;
- 	up_write(&ci->m_lock);
- }
- 
-@@ -478,10 +484,9 @@ void ksmbd_fd_set_delete_on_close(struct ksmbd_file *fp,
-  * the entire file's data along with it.
-  *
-  * This is tracked on fp itself (stream_del_pending), not the shared
-- * ksmbd_inode: the inode-wide S_DEL_ON_CLS_STREAM flag used by
-- * ksmbd_fd_set_delete_on_close() can't record *which* stream should be
-- * deleted, so if a different stream handle on the same file closed
-- * first, it would delete the wrong stream.
-+ * ksmbd_inode, so that closing fp deletes only the stream that fp has
-+ * open. Delete-on-close of a stream is tracked the same way
-+ * (stream_del_on_close).
-  */
- void ksmbd_fd_set_delete_pending(struct ksmbd_file *fp)
- {
-@@ -616,20 +621,12 @@ static void __ksmbd_inode_close(struct ksmbd_file *fp)
- 	filp = fp->filp;
- 
- 	if (ksmbd_stream_fd(fp)) {
--		bool remove_stream_xattr = false;
--
--		down_write(&ci->m_lock);
--		if (ci->m_flags & S_DEL_ON_CLS_STREAM) {
--			ci->m_flags &= ~S_DEL_ON_CLS_STREAM;
--			remove_stream_xattr = true;
--		}
--		up_write(&ci->m_lock);
-+		bool remove_stream_xattr = fp->stream_del_on_close;
- 
- 		/*
--		 * Per-handle delete-pending from ksmbd_fd_set_delete_pending()
--		 * (FileDispositionInformation on this stream) -- separate from
--		 * the inode-wide flag above, which only ever meant "some
--		 * stream on this file" with no way to say which one.
-+		 * Delete the stream of this handle if the handle was opened
-+		 * with delete-on-close or marked delete-pending through
-+		 * FileDispositionInformation.
- 		 */
- 		spin_lock(&fp->f_lock);
- 		if (fp->stream_del_pending) {
-@@ -997,7 +994,7 @@ bool ksmbd_close_disconnected_durable_delete_on_close(struct dentry *dentry)
- 		return false;
- 
- 	down_write(&ci->m_lock);
--	if (ci->m_flags & (S_DEL_ON_CLS | S_DEL_ON_CLS_STREAM | S_DEL_PENDING)) {
-+	if (ci->m_flags & (S_DEL_ON_CLS | S_DEL_PENDING)) {
- 		list_for_each_entry_safe(fp, tmp, &ci->m_fp_list, node) {
- 			if (fp->conn || !fp->is_durable ||
- 			    fp->f_state != FP_INITED)
-diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
-index bc1955b87855..7253b1296a67 100644
---- a/fs/smb/server/vfs_cache.h
-+++ b/fs/smb/server/vfs_cache.h
-@@ -150,6 +150,7 @@ struct ksmbd_file {
- 	 * was actually marked for deletion. See ksmbd_fd_set_delete_pending().
- 	 */
- 	bool				stream_del_pending;
-+	bool				stream_del_on_close;
- 
- 	unsigned int			durable_timeout;
- 	unsigned int			durable_scavenger_timeout;
-
-base-commit: 87ff512becd45a08c44fd47a9f03e607af9ef6bd
++	dpc = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC);
++	if (!dpc)
++		return;
++
++	pci_read_config_word(dev, dpc + PCI_EXP_DPC_CAP, &val);
++	if (!(val & PCI_EXP_DPC_CAP_RP_EXT))
++		return;
++
++	pci_write_config_dword(dev, dpc + PCI_EXP_DPC_RP_PIO_SYSERROR, 0x00070707);
++	pci_info(dev, "AMD erratum #1146: disable DPC RP PIO System Error escalation\n");
++}
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);
++DECLARE_PCI_FIXUP_RESUME_EARLY(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);
++
+ /*
+  * For a PCI device with multiple downstream devices, its driver may use
+  * a flattened device tree to describe the downstream devices.
 -- 
-2.47.3
+2.43.0
 
