@@ -1,80 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796110090;
-	b=Q7APnRLhuu70JXVxGLMeuzTvQWqFqE/k5wTbA3hZpVVCV1fKc+d9/EhFhXxYMyKNPpBP
-	 +BFXWzQInXkfu+kFV586PnDL26ls/HWgf3o2N0nhSX9hERRzuNjS9gG3+57zjDfON38P9
-	 eczvHI45iRcNsiEWNdEOolab//ioiTk116PYA+r9Ai8zxMkUHcNwxwuvnFNUlKLmcAu7F
-	 L7JwBh/NEImwn0oF6Z+PYCw9iAipoAYqzb40v+8PQ5cnNv6MPFCQaxnQMLZbWeqvMK3ZC
-	 vI/vpfIvUrJJpCSV6PZg8RUE0XWdvFQiD1mkvcGrKEvJMb0BjGT2K9OUdTqp3iZoCSw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110090;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=hDCAw1klQU8BucSo2F+q1EVaJATwQyxpCyjN5nCb4h8=;
-	b=C+bvP5f9RHUf0xRrxbJuf3julZNFzNmnNsAr+VvTlgIP+gyd2fW3bzgAfG7OAy2vjkTY
-	 ActPkqXMvQ/TLwB69OGr3+QmlULjelsXMeYfZzQc7PJKq6JwAt+85hCZm8bii6tePgr6e
-	 IPOSY5QONPu3bD+61arHu00VsOJA5dlJJhKQkrbKqj25W86d+sMesR+U4ET1PmvVMmhsY
-	 d6bP+Mg2PES3DLY/Wq87+QvvuJPv1N4MUtV1wpfb4HG3YijA2+eq/zd52GRgBIyqOmbko
-	 N5DFGB0ljzEUc1A9zdGeRX/XcqFo6jSU7dC/LiRNOXmaElx27rVx84PFVJ1LFLPmH8w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnMF3Wrh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C6F606A33C;
-	Tue,  1 Dec 2026 07:28:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BnMF3Wrh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796110089;
-	b=Reti6tHnW0XIbkyr2L2/FMut6hLB7zpFv4oIY/SJFUJk1KQ9mlkpDZgETh7gOAjdMmgj
-	 NwWjMXzEXzw4UI0HkR1fqiULeERgCWCO3lTCZfR2Qw2xK39XRk1VznCPjySrKCDjQH11R
-	 aOVQCLKwf8/kSVLCOUljOTowT/kwfSExOrw3Ij4kpJnNEa96tJfw/qe/GVhNqGiLYNy4L
-	 S5K27I1mnCcV5Rzj7rZehWYrxxnDXf3EkGQaX2m3ay3yjxNlKU3m1dolY/PsrI/pozadT
-	 iUL+12HeIs6XbqCg9ODvZcXHKmdZ80/c+QEN2sPBq2rN18UabuMuKeZWEwI/9XJCeXw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796110089;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=hDCAw1klQU8BucSo2F+q1EVaJATwQyxpCyjN5nCb4h8=;
-	b=KkWfDaOSktXArOv7TBfqRusMeCu1H1TKJLjTDM76qvqZaYiN29YKcHi+I4E14lY0dMHA
-	 abrfGBLieCDvuv/exzC0KzH0yXe4Jmq1RdhtmihtiYbtMsWrjFSsONvMF/0lYFSVnLZZ1
-	 A4jn/IDY3S0mk96mgaabULftyiNa3y7f4bJPlvt5TDGh1JIqy2ljumUh22uOkzLiK4pkH
-	 z6hAym0il14NEso7F+DNfLu+wola8fHN7/izEv8y91/Gcmq7cNufLB+UPG2EyUCDKpto/
-	 NYdwWh9hoysp+elc4gbNiDslWIGGVY3G6CdS0b/gIDjFvG7OnP+sRbhJ7sgkmJf1ioA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796110309;
+	b=K07L+6jncluJxqeRXX/q0eJOKG9KQkYMpru3Bx9qijtG4310jfQnlDCogW1RVqDJubP1
+	 T2ApFzYiMueym0sd+AM2Jx8viCei5mvvDasCEv8qzGrSrwx6aUWtZrv1J5aZI2pF0Bvs5
+	 J2nsMo2W3GtEbT8wmuRclow3irXieCX56ozKamJtSGsX7frCcduPgX1oZiUv5z92QWnCT
+	 yq/pZj6UtdyB9f0HuperFdTWyBQFQEoMkNRHx4z5U+OD3ZVNDtzQVPu+cwkdk7+4yhc1J
+	 E71Bm2DCKMa0fuWQ5VYOCxypI23vcFA5Gn+DgwV+t5jtWargFtYRjais6HAER8NIEOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110309;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Ycu0aNX/TRiNgNWpBEMWh1FxhAUM7SO9MfCbfbcGLzk=;
+	b=ipjMq068CUrtQMddsyyj/ktMXBYmsj3xMqeAA3euUpfzGNylvPhA4MGyh5yxHAhss/WL
+	 BBI6zAT1Pom0U6aT8Q6QTAaDkOx7MdXDOLHCRC9yUVY6iHUr9q701fs/gyxUJLo+MtQHK
+	 eTMPkGKSFpep7MZOFmjZwBz4lJaRED6jJfPt693/XpwlVvlUEi81OdAFzynZRgBE8yQkE
+	 I9Mj9NWlHEHScmI/en4K/4idRvATCJAIe76Nen1ml2Zq44NCjzjrOvMSe3zg002OLJWpb
+	 wqvrzjl2e9TB4p5UwIu2hW3/HMOoMrtAREOy0ZxmldK9jUx9nZpWJpkBbpVuKd4sTJw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ttz8Hqdp;
+	arc=none smtp.remote-ip=115.124.30.97
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C11BC1F00897;
-	Tue,  1 Dec 2026 07:28:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796110089;
-	bh=hDCAw1klQU8BucSo2F+q1EVaJATwQyxpCyjN5nCb4h8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=BnMF3WrhlTz7oS6OI5gX1wgCtU1SjP4oeHxk41w1/FjcLd8jA3i8qspMqUh93ZVPc
-	 R7Xad5CX4pIKdTJrmiRfkSvx0Ln6+YaXKEV87cqE24XhC5sBDkPVjLZa5qr9sS6UZP
-	 TujTrGjBYafeJAVqVrF2POsJXArSRV7PZBME5B7u73+U+DvIswjQlDladQa/a/09pr
-	 dapd4UHKlSXpELd5NWyvZav412+rVhfRayK7Fm1fKnltX22xCjfpRc1CY0/pKn82qu
-	 7aWKI5LKqI9fyESipLfwRBCbTAlEX//Ss2Nu+394IS53M+SjF74F00QLCeK53NoA8a
-	 b3VE19J2DDmiA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3BF544EC3D;
-	Tue,  1 Dec 2026 07:28:08 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH 0/2] accel/rocket: Fix file close and reset with a job on
- the NPU
-Date: Tue, 01 Dec 2026 07:28:07 +0000
-Message-Id: <20261201-rocket-fixes-v1-0-986c3e5ceb44@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B7B7606A690
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 07:31:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B7B7606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ttz8Hqdp
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796110303; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=Ycu0aNX/TRiNgNWpBEMWh1FxhAUM7SO9MfCbfbcGLzk=;
+	b=ttz8HqdpNaITowYzJAxB7CY0Iq7c04nZruBuee/lJ+lErixCWvDKnagjVbcSE/4snCvGOUcNCywuXT7kUQn1S66UbaZF0o3TuVqkZZagSyEltn/MLvNikLqZxXHjW08fWx/XCMwERqWQKG4JQvjrd78EpnkWcPt69rbrpMZLGxE=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XFwRHs3_1796110301;
+Received: from 30.74.144.135(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XFwRHs3_1796110301 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 01 Dec 2026 15:31:42 +0800
+Message-ID: <908d52b3-07d0-4977-91c3-cf63ec073489@linux.alibaba.com>
+Date: Tue, 1 Dec 2026 15:31:40 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,61 +53,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm: vmscan: fix inverted free page check in
+ allow_direct_reclaim()
+To: Zelin Deng <zelin.deng@linux.alibaba.com>, linux-mm@kvack.org,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "hannes@cmpxchg.org >> Johannes Weiner" <hannes@cmpxchg.org>,
+ Kairui Song <kasong@tencent.com>
+Cc: stable@vger.kernel.org, Qi Zheng <qi.zheng@linux.dev>,
+ Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>
+References: <20261130064652.184634-1-zelin.deng@linux.alibaba.com>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261130064652.184634-1-zelin.deng@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QpAQBSE4VfRubZldyV5FblgDQ6F9iAl725x+
- TX9c5HAM4SK6CKPg4WXOUDHEbmhnnsoboPJJCbT2ibKL27Cpjo+IQo6tbmrjW0ACsnq8Q2hKKv
- fsjcj3PZ+0H0/8SgZT3AAAAA=
-X-Change-ID: 20261130-rocket-fixes-e1438ca23bee
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Midgy BALON <midgy971@gmail.com>, 
- Jiaxing Hu <gahing@gahingwoo.com>, dri-devel@lists.freedesktop.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796110087; l=1043;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=kuGe1XJNYkf5gDcpzyypltnw9shopA6+bAoSOmJTovU=;
- b=8MT+ybocA8p9MZuiT+MCJAldZEnjjWTAEDDhjKfSwxyXz5L1Vk9+RCaQoCkoXSo2ccByxpM94
- IpCrRBh+TSDDMvwkeiwUsjcGLBHdfi9T2NZVvKLkQQNLaDX9oqF24Sx
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
 
-Patch 2 is the same change as Midgy Balon's RK3568 RFC; see the patch.
+CC more relevant people
 
-Tested on an Orange Pi 5 (RK3588), 7.3 with both patches, KASAN: 70
-SIGKILLs during inference, no job timeout (before: 12 in 10 kills); 10
-faulting jobs, no IOMMU stall timeout or warning (before: 75 and 10),
-also with the next-20261127 rockchip-iommu.c.
+On 11/30/26 2:46 PM, Zelin Deng wrote:
+> Commit 4bd22a7ae574 ("mm: fix duplicate accounting of free pages in
+> should_reclaim_retry()") removed the free-page fallback from
+> zone_reclaimable_pages() and added an explicit check in
+> allow_direct_reclaim().
+> 
+> Before that change, allow_direct_reclaim() skipped a zone only when it had
+> neither reclaimable nor free pages. The new check was inverted: it skips a
+> zone when it has no reclaimable pages but does have free pages. It also
+> keeps a zone that has neither, adding its watermark without adding any free
+> pages.
+> 
+> As a result, allow_direct_reclaim() can keep returning false and leave
+> direct reclaimers throttled even though free pages are available.
+> 
+> Negate the free-page test to restore the previous behavior while keeping
+> free pages out of zone_reclaimable_pages().
+> 
+> Fixes: 4bd22a7ae574 ("mm: fix duplicate accounting of free pages in should_reclaim_retry()")
+> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zelin Deng <zelin.deng@linux.alibaba.com>
+> ---
 
-Developed with Claude (Anthropic) as a coding assistant; I reviewed and
-tested it.
-
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-Arun Iyengar (2):
-      accel/rocket: Wait for in-flight jobs before releasing the file's BOs
-      accel/rocket: Reset the core before detaching its IOMMU
-
- drivers/accel/rocket/rocket_drv.c | 28 ++++++++++++++++++++++++++--
- drivers/accel/rocket/rocket_drv.h |  2 ++
- drivers/accel/rocket/rocket_job.c | 24 ++++++++++++++++++------
- 3 files changed, 46 insertions(+), 8 deletions(-)
----
-base-commit: 9f333c38eac95cef6e1d54681b010c6531a7dcb2
-change-id: 20261130-rocket-fixes-e1438ca23bee
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
-
-
+The fix looks good to me.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
