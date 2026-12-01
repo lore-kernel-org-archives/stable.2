@@ -1,56 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106218;
-	b=GuY2yO56Rvlm/MCqQKYsvWCVGIypFXMOWDWw7t68FhfKjk5Om/sTxc0LTt317SvCjdaX
-	 TB3OAuoH+evb2ojNFmj5HBmuTj+cbbMR/GYgyOhY0f/5wJhvdIya8jsOJfociJYC6X5Ob
-	 EOZX+yjGQdtD/lxQULBXCu/SDJsJnAGkxPE5QEVJk1PQ++JSA9+Gj20ruTvaNNZ++h1Bc
-	 VP2/5dn3pb/1LFemqZkMByFks0wGNbWm3cMlAwkUxj3BeXKeSwZ12J0iFbE/xN7Q813k0
-	 QbLrOaM8RNjXjyVQ5d4HYIw0LMv8UyzwrERNTgDtws+h/CLEc6rgE9Hr5/zy/Ay54Qg==
+	t=1796106349;
+	b=P1yH3ZLjtrrZfjmW7mGQ9K+LFJPk9AqnOZR0iAD59OmhRjQhZ7/e+3/IfGEpr2oe0eBC
+	 n86KH06Qi1Fh1ZtMijly8wz16iZc3eVgS2vhl4f57dts3kqM2451e0qF/jtFJwVnMO7bI
+	 ODKQ7xpfDfHuX35Emt0QoIibUB8ShnjbMX7ic3LGyrpx/zOCaDITax4bxU3QMaLm+qQzg
+	 9DxvNZIuM9Li1lnaKpUmOf2vbSy8oPIua3bl++PLBpg6lRhmTjFB+w+NQiVLIbfeE0nJj
+	 XC45oJmp09Ce0BCjK4hlb9utgVzcH8nySFP/HD0ofvxrsS8e0dpc//yM/yKPxOWdqWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106218;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vkSPwDn/U59X6dGET0GIj96fHXnhyTeWQdxvYX0t7rQ=;
-	b=gYraAX2pFzVWHM6B5T33SmT3HrQDY8w+FkSnV8yadJfx9yuaIs4P/oFG3Lc15ffjnP1/
-	 sZ64AlbAX92Sv7Tn+cvcHft8NWUm8xF9ji+6Mio1Qhe98IMov7/WFTOUXwPaEAZJ1mjxf
-	 6irZPRLGlN/f6DZgDkiRZPBdeTk/TmT8/b89k6zWEHam050RTZAvYSwPdJQuDNHsblACf
-	 XHwPyC3rEC6flHEoCogSDHbtRzbYbCAXJB3jgN7LvBOaxDULG6gRZSctp69M5jblFlnLx
-	 WN+8sVoQR6LYBdPAwhMvLI7g7Zjy+wi9KNLN1cAV1yz+nxlgkAqA7dTkcHZF0OXt/Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106349;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tIr9RYUt5520QZ097ezDQDJwJZ2dnGI7w26gZ95pPx4=;
+	b=OhaiW6S/qmPgUUiAgBfNlM4mUmK3KnyPWseKDu3lA45oqZGnEOXe2bSnKItCqepwS/eT
+	 qzWFoEsuXdMwO5kr8/G7Jc27MdAF9Im+96CCjCHTHL/3L+QRBekzfznpuOiJnOICMFq1R
+	 uwIrWG/2UJ/TKCQn/xsN3vH6N7uiL74WcbSqVWT63QQUu3Djp2y8vQu7OHmplqcc3ZuLY
+	 Ja4wuK4k53I2jg/0Gm550mXo+QD+ydNBIzuRr3STS8QFaUtFW9+6HhLZJSGekh0l73IdH
+	 G74xknl1PssTCQbELyZ/HcLGQcZYFJI8nvWTIRoNrM0SyJH0AQsim6kfH5yxMkiiwQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chenxiaosong.com;
-	spf=pass smtp.mailfrom=chenxiaosong.com;
-	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=R4qdpdXa;
-	arc=none smtp.remote-ip=91.218.175.187
-Received: from mta0.migadu.com (out-187.mta0.migadu.com [91.218.175.187])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D06B2606A320
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 06:23:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D06B2606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=R4qdpdXa
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Lq/60B21XIlhg1KrhziHpWffgl3L7dVmSUmA5wt1tZw=;
- c=simple/simple; d=chenxiaosong.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796106213; v=1; x=1796711013;
- b=R4qdpdXaH0UHVz6n/vS5cvfD2xjm3wi87EAwjbWDDmm8FWWFPznKhBEqc545WpSfyTcs3lfZ
- 4DlEym8CE023rfyjpXKw0n9N2GCmYHUHDuTkMMpEyDBp9DaMzbtp2e7WW+YTLNsm3OtO6wEpQ8o
- xVUR0ABXClLD8nZvE7rJNlMJOf0jxcsMo2iBrmK8++nMQZoanOjFjN5vy+Ij0QeIJAa6HA/rm2U
- aXvKlCd3pFf9vjOrHIJw3m+VJCOjLXd+6NLDrQloSyXhDuT78pMvTvhSnbAVJK0EQt0P8yFoSfC
- LwfE+kN9o9ZjXW91sXU+6f9Upcd4tn1gfZvc1mj0h9rpg==
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bd66160c610d59ee;
-	Tue, 01 Dec 2026 06:23:32 +0000
-X-Mizu-Trace-ID: bd66160c610d59ee
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <786d0399-5091-461b-b8bc-eed6fd9f2d50@chenxiaosong.com>
-Date: Tue, 1 Dec 2026 14:23:21 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7094606A31A
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 06:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7094606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 05420302ed5011f19a56ed5b684f684d-20261201
+X-CTIC-Tags:
+	HR_CC_CHARSET, HR_CC_CHARSET_NUM, HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME
+	HR_CC_NO_NAME, HR_CHARSET, HR_CHARSET_NUM, HR_CTE_8B, HR_CTT_MISS
+	HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME, HR_SJ_LANG
+	HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE, HR_SJ_PHRASE_LEN
+	HR_SJ_WS, HR_TO_ADR_NAME, HR_TO_COUNT, HR_TO_NO_NAME, IP_TRUSTED
+	SRC_TRUSTED, SA_EXISTED, SN_UNTRUSTED, SN_LOWREP, SN_EXISTED
+	SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:90127d53-efa2-4b8e-a5d0-747dbf5ce437,IP:10,
+	URL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:35
+X-CID-INFO: VERSION:1.3.19,REQID:90127d53-efa2-4b8e-a5d0-747dbf5ce437,IP:10,UR
+	L:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:35
+X-CID-META: VersionHash:7db8b62,CLOUDID:1f9ac8f1c37c2b24efe9586e748c137c,BulkI
+	D:261201142541ZG5HZRK4,BulkQuantity:0,SF:10|40|66|78|102|127|153|865|898,T
+	C:nil,Content:0|15|50|99,EDM:5,IP:-2|1,URL:0,File:nil,RT:nil,Bulk:nil,QS:n
+	il,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC
+	:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_IBB
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 05420302ed5011f19a56ed5b684f684d-20261201
+X-User: leixiang@kylinos.cn
+Received: from ninol [(116.128.244.169)] by mailgw.kylinos.cn
+	(envelope-from <leixiang@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1651229805; Tue, 01 Dec 2026 14:25:36 +0800
+From: Xiang Lei <leixiang@kylinos.cn>
+To: 
+Cc: Xiang Lei <leixiang@kylinos.cn>,
+	stable@vger.kernel.org,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Xie Yongji <xieyongji@bytedance.com>,
+	"chenglong.ma" <longpareto@gmail.com>,
+	Linfeng Sun <linfeng.sun.dev@gmail.com>,
+	John Garry <john.garry@linux.dev>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Joerg Roedel <jroedel@suse.de>,
+	virtualization@lists.linux.dev
+Subject: [PATCH] vduse: allocate anon inode file after domain initialization
+Date: Tue,  1 Dec 2026 14:25:02 +0800
+Message-ID: <20261201062510.75707-1-leixiang@kylinos.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,60 +90,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ksmbd: delete only the stream whose handle has
- delete-on-close
-To: Ian Bridges <icb@fastmail.org>, linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org, tom@talpey.com, gael.blivet@gmail.com,
- linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261201041029.2181504-1-icb@fastmail.org>
-Content-Language: en-US
-From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-In-Reply-To: <20261201041029.2181504-1-icb@fastmail.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Reviewed-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
+vduse_domain_create() creates the anon-inode file before initializing
+stream_iovad and consistent_iovad. If rcache initialization fails, the
+error path calls fput(file) and frees domain synchronously, while the
+deferred __fput() later runs vduse_domain_release() on the freed domain,
+causing a use-after-free and double-free.
 
-On 12/1/26 12:10, Ian Bridges wrote:
-> A delete-on-close open of a named stream sets a flag on the inode
-> instead of on the handle. The next stream handle of the file to close
-> takes the flag and deletes its own stream. So when another stream
-> handle of the file closes first, that other stream is deleted, and the
-> stream that was opened with delete-on-close is kept.
-> 
-> The stream is removed with the credentials of the closing handle. A
-> user who cannot write the file can open one stream with delete-on-close
-> and make another user's handle delete a different stream on close.
-> 
-> Record delete-on-close on the stream handle, as
-> FileDispositionInformation on a stream handle already does. Deleting a
-> stream never removes the file, so delete-on-close of a stream no longer
-> makes a new delete-on-close open close the disconnected durable handles
-> of the file.
-> 
-> Fixes: f44158485826 ("cifsd: add file operations")
-> Cc:stable@vger.kernel.org
-> Signed-off-by: Ian Bridges<icb@fastmail.org>
-> ---
-> Tested on ksmbd-for-next 87ff512becd4, on x86_64 with KASAN. A script
-> opened named streams of one file with and without delete-on-close, as
-> the owner and as a user who cannot write the file, and closed the
-> handles in different orders. On the base, the first stream handle to
-> close deleted its own stream. With the patch, only the streams opened
-> with delete-on-close were deleted, and FileDispositionInformation on a
-> stream behaved as on the base. smbtorture gives the same results as on
-> the base, and KASAN reported nothing.
-> 
-> This patch was developed with LLM assistance.
-> 
->   fs/smb/server/vfs_cache.c | 41 ++++++++++++++++++---------------------
->   fs/smb/server/vfs_cache.h |  1 +
->   2 files changed, 20 insertions(+), 22 deletions(-)
+Move anon_inode_getfile() after both IOVA domains are initialized so
+failures clean up synchronously without calling fput().
 
+Fixes: 32e92d9f6f87 ("iommu/iova: Separate out rcache init")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiang Lei <leixiang@kylinos.cn>
+---
+ drivers/vdpa/vdpa_user/iova_domain.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/vdpa/vdpa_user/iova_domain.c b/drivers/vdpa/vdpa_user/iova_domain.c
+index 28a977248a0d..f3f12a0b875f 100644
+--- a/drivers/vdpa/vdpa_user/iova_domain.c
++++ b/drivers/vdpa/vdpa_user/iova_domain.c
+@@ -659,12 +659,6 @@ vduse_domain_create(unsigned long iova_limit, size_t bounce_size)
+ 		map = &domain->bounce_maps[pfn];
+ 		map->orig_phys = INVALID_PHYS_ADDR;
+ 	}
+-	file = anon_inode_getfile("[vduse-domain]", &vduse_domain_fops,
+-				domain, O_RDWR);
+-	if (IS_ERR(file))
+-		goto err_file;
+-
+-	domain->file = file;
+ 	rwlock_init(&domain->bounce_lock);
+ 	spin_lock_init(&domain->iotlb_lock);
+ 	init_iova_domain(&domain->stream_iovad,
+@@ -678,12 +672,19 @@ vduse_domain_create(unsigned long iova_limit, size_t bounce_size)
+ 	if (ret)
+ 		goto err_iovad_consistent;
+ 
++	file = anon_inode_getfile("[vduse-domain]", &vduse_domain_fops,
++				  domain, O_RDWR);
++	if (IS_ERR(file))
++		goto err_file;
++
++	domain->file = file;
++
+ 	return domain;
++err_file:
++	put_iova_domain(&domain->consistent_iovad);
+ err_iovad_consistent:
+ 	put_iova_domain(&domain->stream_iovad);
+ err_iovad_stream:
+-	fput(file);
+-err_file:
+ 	vfree(domain->bounce_maps);
+ err_map:
+ 	vhost_iotlb_free(domain->iotlb);
 -- 
-ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-Chinese Homepage: https://chenxiaosong.com
-English Homepage: https://chenxiaosong.com/en
+2.53.0
 
