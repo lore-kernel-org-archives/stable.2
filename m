@@ -1,85 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133362;
-	b=JYnz2CbzQmf8+pEQdPx5LNOKfoiv1OM6mpZxhFprp0vn2XgT3kkCScVRsigh13Ni/KMK
-	 mg8ez8/9ATuo3uVCSwM0+qC57BTWhbBbafyotbJjYLsp9aEGrMHn74foREl0w4fwnFnqA
-	 7IXXRyAIpNXX3DNiMVnEIgnoezgkicudS965hSacYKalFZKM8He7/gC5imhlhjrC04+wJ
-	 +WBNFpW4LfKkkcG87l5hgxYy7XNdu551e4e5P7rIXu0S9SU9Y+bCZeKbYXttykBQiIARG
-	 rLDTyX0G0PHpJB984MzKosy340HN4nlnNRHSvI6V24OADcnz18nOfeuRgBVPRj2m9Lg==
+	t=1796133555;
+	b=LsCuXg4A1Epjc/4cyY/HIcqMOdy7rgwc8QUDmlpEAtjA52vFx0dPZE7ZSKAJcPwHk2tP
+	 1OAxp31Z/yrgCjWxFcpC/M5Cd9wds/SGy0Rp3R6q5AxAlrgXLmNQTrE8k+ElssNkP+nSn
+	 RyS1WoCNy9fod4t/KUhsYjx51Psh4fuh9FfCiJy3Tv3WJk2CIDNmko+Sf2SqycJvgm7jI
+	 N9T08mOG0E+/LkIjKIvtlZ5TCpK2UZ83agTyOTaw09+dqIQxWtkaUK/eATdtTQ4z24VQ8
+	 7x0YY/H55ewvuzAm3N4hqgmZ8NVpkcNY9kPUu25VfcPCwe/ue/j3/HgOawehjfbqQEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133362;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133555;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=eXBWzu0e6z8OG7uOvte6aDqb2e3Vuh7OKyGiPCFsrQY=;
-	b=lP+7c2NdNuKhpUCzKS2ti8cStq6q98FBibD3vz5muC34MT9EVBVKEnQXBV2KdbXIRJVR
-	 Pv66dOrNP8JQaFro1kvPxQo/NGO+ZNQIanJz3dsODir0uM+v/ea+5l00zbCxQThXoOt2z
-	 USXMlFamVxzuBQmLxbvCgGTyGz1ecmk686S0sX0wqOZeo74k/34Cqz8VaFMua/LcscP/D
-	 WVli/4HBimv6/0ebsRPHl/BdMSEsug4x0L6+4yJuOCLxEZhr4UQb2ZxUVgFdXXdNzw/WR
-	 UOk6ezvDAS9IRtysnTH8gTxyuYialFfWqzEdgQkfnsBNph1yd0Q838v06LpOgcqn0XQ==
+	bh=DgEYreYxtvlLxVB52sliEZ9SQLmDHsQxrEOjeI96fuk=;
+	b=ZmOkbFHRxOo6pWPMGFLwp5sL61aY9F5NTtsXdOtLdMgczizBTaiYp5o3rvs7i/IIRCSG
+	 DsdykRGUUq8TqtFQDdpMWQA87rK6TboE97bjrsx/E1RhX+n85lW4eazrbVyfjT3LFu+Q4
+	 X28u49nU62fZTFuxbgJ/LXbwqhKSKBfmTZrWmzItAKo/G4vURyMc6oFCgnaVKSMH4s0XD
+	 sL/BmNAy6utkNdjNIkDnIvZltv6fFhSOoWlNrgj0BZT28kSDprTG2x54Xp79qqfeErUmX
+	 cORd5YAxL+OvPLuvnHuwZ0IJF/kP47Ucsik9aSLn5/NsMu9sBCPRxjAyn48JL7hL1tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=rBSIJFmu;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=VCi+R+2s;
 	arc=none smtp.remote-ip=209.85.219.48
 Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA893606A327
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 13:56:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA893606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0339F606A325
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 13:59:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0339F606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=rBSIJFmu
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92130d3ee15so104837126d6.3
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 05:56:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=VCi+R+2s
+Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-92130d3ee15so104875096d6.3
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 05:59:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796133361; x=1796738161; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1796133554; x=1796738354; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=eXBWzu0e6z8OG7uOvte6aDqb2e3Vuh7OKyGiPCFsrQY=;
-        b=rBSIJFmunSd5SuWoPX0MhiKxndYMCbHADvkwMqeWsXGeiaivBUDKDez75WqHPhE2C/
-         PmruRkn2NC+8Qngqm/WcqwvjXtvZgDw4KnK47epduLooVauIs64devqQCSUBTjMgfDcK
-         LvpyXKMJU8P8+M7yMGcgjQKLONC1E+NbTTXaYV5VfO6OAcND3nfZccDnMAhGtTofK5FU
-         VFn/vghw5e2vH+WQPMkSVegWJtSPRO9hcfZXqLSaZmt84eUzD0GLPb2ghxz2fwK48lu6
-         vYf4nNI9YoXhKkAIK+qRiHyb8szVuBfxIb/bOaHTDJL5pUlV2QBfr2yIbeXDoCupEwuA
-         6d5g==
+        bh=DgEYreYxtvlLxVB52sliEZ9SQLmDHsQxrEOjeI96fuk=;
+        b=VCi+R+2si52O3+Pr0ZUMMfjWyovl/G2KG5+0TguZwz1gGaVQzpCsLmShXYB2Cbe22d
+         I7sxYhAe8gBKNWwrNrO/o7o2cjTtnbujIViFXf7VcaAKqW2QyaYnx50Gb1V5SobluWY4
+         FWP1YGJvX22H6pj77fWKCTmOkzZSSZBKKsJi/9G0HjEjMcvUduzGh6CeOI4XVmu+qAEU
+         sVzv2DoCwrsw+nFsFVYwOHZXR+Si2HRvYL2Jozz9QwL4ocBDAwywvD12LMSlAXH8z319
+         2WzbZPctxoM0KMKPKmi6Y+s/p3sS4uHAWu//GHbi8fq62gMBDb42dWvyoNXvZ5pVhIrQ
+         3xNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796133361; x=1796738161;
+        d=1e100.net; s=20260707; t=1796133554; x=1796738354;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=eXBWzu0e6z8OG7uOvte6aDqb2e3Vuh7OKyGiPCFsrQY=;
-        b=UU1dvNEA2mIDfFec/4S74Kw9IV/hZWtXz+LO8+4+cu+dNiaWJoeqrq4dGs4ZtfOa3H
-         6Ee2jylG7XMahy1xuC6IpPRBXZGdYkPApies9bAJpwoF1LD+RNr30bk7x0zk4CpepC72
-         5mQNZ6oJAl+8yY6juH0rk6eZkcXJSGJPrBTtoCjRCz4XYiL+AFUWwmPsruiubLnqAFAW
-         C+JEnJbcKH6ZKVBpSNQlaRkmx4nz2/c1mO6QIGOTY8K3tl+FLO6857j7KsZCFWq0744W
-         WHi7XkOXcUxX+DeDJxbAsyXETd3uUBZpQWR5t2uYH7/znPWChnume9GCFFiT70ur93KR
-         TWcg==
-X-Forwarded-Encrypted: i=1; AL+hErGEzGkt69u5ujlcAfHw7S5AwMVTttbCaIRkyVEE1Utd9asmjxCFuAGw2oyPlAXUHVvxBTZHFzQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+HzorT+/aa7k5BrumOngSqChxkO2kRc6z8j4dqIxAx0TA+2mfc
-	YDeYY7hRPUZwvsPy3Gf3fmzdlrfa7qYWWkmFEK2luMf8idlSWhjvyALXWzsS92MS6dM=
-X-Gm-Gg: AZFdTZfwijo5+ArfkO/pwA15ZPbfTsipaKjj7RqrunrMyie1ADRhygLHObahNaTS0Zb
-	p+LY+KGAShp7ucbnKp89f3Od994wK5jYsTPuCiF27Qulgh+5qVVAyQp/67533saGqBkY8xuOmit
-	wcyw3j/2KxO3Qtb6R2hrODPyZ6HhxeNGtPJ4UGKQYY2RUazCUaEtg+C6GrGlyBZWZv6kj9uS08Y
-	iYnjHRXBrmcZ9eKxI3phcOQFRRM8JZLacQBjUMu/Rx/ODd8yCOohICn8NDg/oukuPW7at6Gyfsd
-	VRJAEItQeIXs6I/fClQB0WlG2jhzhYai2SeFo3GdCASuidqpGV16FT+vAK8+L+4aiJYEKj/L4qX
-	kOwetP+Kg8+Un/Lay8WuWugtbIM6nwOlKjGpkDTdKFqBaJ9A9C/hgLeTtv2Pnx1SXxXE+m5Syqm
-	1ZU0SEzQxI6jgEMT/tNi9aOCofyTy7kzKlHojA4k75i0beruDgWWNMGAc+nBFP7ahLD3ttObkul
-	RbItYMwulBPE79Vo0d6lahNhH/baIjGoJTmYD+RGC6ahONqsA0kiJz0BCXkZ+r+UULLQCWRJIk3
-	ABzxArgmroc4Ootd6YPC9AtGkk2rpcjiU3+VPbApYneCnRHq9LjV7T8eMmaMwLJcEfGXcyG1rd6
-	QifsMtns=
-X-Received: by 2002:a05:6214:1c0c:b0:921:21c4:1d53 with SMTP id 6a1803df08f44-92134b9cd13mr711625106d6.50.1796133360461;
-        Tue, 01 Dec 2026 05:56:00 -0800 (PST)
+        bh=DgEYreYxtvlLxVB52sliEZ9SQLmDHsQxrEOjeI96fuk=;
+        b=SPG0A32/mnzLI4a5CelwDfST1T9zruiqUd7YAmDwHeJJpil10Hl7QGbsBpy0N4Pg5F
+         jj2v2sGs0xZkyYPnXNzN3ZYXizvGWwJFPkG4MMU9LscYGmD999o4cSVcgzDbKrmMXY00
+         0xMyh4OP0jXV+01oEis3hYAZCgoUiwl7xS9IgXByl/+MPFt+wARm9H+bcpMKcQcoP8WF
+         Kp8/t1EEACp9VdeYSRXOLBfWGBQqMX2yCIUEu5ADaCPtfg8s+ge+QPPSATXfG8JqEfa3
+         6KKduDTisAT/tFr3YFr1xyvftlQR8jm5U8931Y0pa/gZFp+sD5iyNDFn5JEVKpEGPzst
+         q8Jw==
+X-Forwarded-Encrypted: i=1; AL+hErFnpiNlfWbNDdGgcw7KqDXmVmzAGkVORzVVULeS1Sg4zZLKbgJh6+tWxNJ7j3Qcv1Zi0IE6uZ0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z96k7HPHXK9N76kUsMGo5UrVtiBfDpqFNWUaK2IQG/iZTKXVOjL
+	exFtV6OOqVKQs/LKPbQhTqt6IN1p/F8Di1gFoJEYAgdB9yPylvf7Hcdnh9Az8k2Dp9w=
+X-Gm-Gg: AZFdTZcoO2c4Kjn9HHFtauCKdKjFF8kcJRvj3XsKuDDc1XYHecLXMA7koFyfpqrTDH2
+	MXwrIAVtzpsi3khza+i9tvc+lTYs1d2H/d4swNw2KBDF/JK/Uum9fhpSRyM5JqlzwL7n3ciM9Hv
+	ml9EFSohZd3HQp7TNOgCRq4M4hAn05A3WNsp+6Vp50tiE7oSxhBH56mV1kjqWxvvd2djJKlkemZ
+	L9k5H9fmmKRs2jPk7ZDw55Qe4yjCbyWPPTKtnO/zudUNGJxLT5NJ0zsm7XhvOgvOXSKm/8YA8XS
+	97eVxIOy4w6UP5NWUo1yGwknEYd8YCQkkyKP20RJ4AHXl5+YfVWIQX0oJ4BxEHDxW9L4B+5wfg9
+	A52g0Kj23nU8O5xAGVnxqkcblgp9QmF1cmwDGIzIT+A9JypYGaMSIgvuZI3l/LWThap5FMDdtnr
+	Qh5Z6g9gHBpVfEm1+XYdSOpeZM0CpxvgJgx8T7xngtpkWY97dbyMOCLCEdi0XXrDkPKIq/3yc2U
+	JU6ggcrqZXS7DPRM30EwmJ0Ta76xt1pbtP7RG+aXMUIk892RmWWDsx+wB4ora9w9xiPTDHwgUlZ
+	GA7jrhpwg8tCWTSNlBgque530LRydwyWKT7e91KxOcXKOLuQioStlOloaslI6z26BT2ubC/7GA1
+	gSj/jR1sz8DXnUR28oxLyu9SaBohX
+X-Received: by 2002:ad4:5d48:0:b0:921:6668:9f4b with SMTP id 6a1803df08f44-9216668ad70mr485119286d6.43.1796133553841;
+        Tue, 01 Dec 2026 05:59:13 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a08552sm321574406d6.34.2026.12.01.05.55.54
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a2806dsm319533876d6.45.2026.12.01.05.59.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:56:00 -0800 (PST)
+        Tue, 01 Dec 2026 05:59:13 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,11 +91,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 21/32] mm/migrate_device: mark folios leaving device
- memory dirty
+Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
 From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
+To: Harry Yoo <harry@kernel.org>
+Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>, 
+ "Gregory Price (Meta)" <gourry@gourry.net>, Hugh Dickins <hughd@google.com>, 
  Baolin Wang <baolin.wang@linux.alibaba.com>, 
  Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
  Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
@@ -106,7 +108,6 @@ Cc: Hugh Dickins <hughd@google.com>,
  Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
  Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
  Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
  Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
  Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
  David Stevens <stevensd@chromium.org>, 
@@ -120,10 +121,9 @@ Cc: Hugh Dickins <hughd@google.com>,
  Vivek Kasireddy <vivek.kasireddy@intel.com>, 
  Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
  Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
  Ying Huang <ying.huang@linux.alibaba.com>, 
  Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ James Bottomley <James.Bottomley@hansenpartnership.com>, 
  Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
  Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
  Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
@@ -141,58 +141,73 @@ Cc: Hugh Dickins <hughd@google.com>,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
  stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
+In-Reply-To: <aw7BfOwVJ0ghUIHT@minisforum>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
-Date: Tue, 01 Dec 2026 08:55:53 -0500
-Message-Id: <179613335337.412063.6101109255640231969.b4-reply@b4>
+ <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+ <179606232333.412063.9827468608746549903.b4-reply@b4>
+ <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
+ <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+ <aw7BfOwVJ0ghUIHT@minisforum>
+Date: Tue, 01 Dec 2026 08:59:11 -0500
+Message-Id: <179613355111.412063.15718514507935111070.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> Device-private page table entries are weird: they are non-present page
-> table entries, and the device can write to the memory without the CPU
-> noticing or the CPU page tables reflecting it.
+On 2026-12-01 13:13 +0000, Harry Yoo wrote:
+> On Tue, Dec 01, 2026 at 12:44:35PM +0100, Vlastimil Babka (SUSE) wrote:
+> > On 12/1/26 10:39 AM, David Hildenbrand (Arm) wrote:> On 11/30/26 19:12,
+> > Gregory Price (Meta) wrote:
+> > >> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> > >>> kmalloc_nolock() must not wait for locks, including seqlocks.
+> > >>> get_from_any_partial() therefore skips read_mems_allowed_begin() if
+> > >>> spinning is not allowed.
+> > >>>
+> > >>> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
+> > >>> mempolicy_slab_node() calls interleave_nodes() or
+> > >>> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
+> > >>> since commit 274519ed414b ("mm/mempolicy: protect task interleave
+> > >>> functions with tsk->mems_allowed_seq"). The same applies to
+> > >>> apply_strict_numa_policy() with slab_strict_numa.
+> > >>>
+> > >>> Consequently, a BPF program that allocates using kmalloc_nolock() within
+> > >>> the write section of that seqcount, for example in
+> > >>> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
+> > >>> the seqcount can then even sleep in atomic context.
+> > >>>
+> > >>> Let's fix it by passing whether spinning is allowed to
+> > >>> mempolicy_slab_node(), simply using the local node for interleave
+> > >>> policies if disallowed.
+> > >>>
+> > >>> While not perfect, it shouldn't matter in practice, is in line with
+> > >>> !in_task() handling, and slab interleaving is best-effort either way,
+> > >>> unless slab_strict_numa is set.
+> > >>>
+> > >>
+> > >> Should we just blanket ignore mempolicy when spinning is not allowed?
+> > >> If another mempolicy gets added later we have moles to whack.
+> > > 
+> > > Yes, that's what we get for merging half-baked things like kmalloc_nolock().
+> > >>
+> > >> I think then this just becomes a slub.c-only change where we ignore
+> > >> mempolicy is spinning isn't allowed and always prefer local.
+> > >>
+> > >> That also makes the behavior consistent - no-spin = no policy.
+> > > 
+> > > I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
+> > > this?
+> > 
+> > I think it's fine. kmalloc_nolock() are usually bpf allocations from
+> > tracepoints/probes that do their own thing not related to the main code
+> > and its policies.
 > 
-> So there is no dirty bit on the PTE we could sync to the folio. And
-> usually, nobody cares about the dirty bit for these folios, as these
-> folios are not on the LRU. Device-coherent memory has the same problem:
-> it is mapped through present PTEs, but the device writes through its own
-> page tables and does not set the PTE dirty bit.
-> 
-> There is one problem, though: when we migrate such a clean folio back
-> to system RAM, the new folio will be clean, and will be mapped through
-> clean PTEs.
-> 
-> Consequently, reclaim can discard the data if the folio is lazyfree:
-> 
->  (1) MADV_FREE on an ordinary anonymous folio makes the folio lazyfree
->      and clean.
->  (2) We migrate the folio to device memory. The new (device) folio is
->      lazyfree and clean.
->  (3) The device writes to the folio.
->  (4) We migrate the folio back to system RAM. The new folio is still
->      lazyfree, and clean just like the PTE that now maps it.
->  (5) Reclaim discards the folio, and the data the device wrote is lost.
-> 
-> Similarly, after fork(), a child that shares such a clean folio can call
-> MADV_FREE, which does not check a clean folio for other mappings.
-> 
-> So let's fix it by simply marking folios dirty when migrating them out
-> of device memory.
-> 
-> This has low urgency, as it requires MADV_FREE on memory that is
-> migrated to device memory and written by the device.
-> 
-> Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
-> Fixes: 8315ada7f095 ("mm/migrate: allow migrate_vma() to alloc new page on empty entry")
-> Fixes: f25cbb7a95a2 ("mm: add zone device coherent type memory support")
-> Fixes: a30b48bf1b24 ("mm/migrate_device: implement THP migration of zone device pages")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> I don't have a good answer to "should BPF programs follow the task's
+> mempolicy or have their own memplicy".
+>
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+If you want my real opinion - I think we should kill task mempolicies
+and instead convert set_mempolicy() to change a task's VMA policies.
+
+I don't think allowing a task-wide mempolicy to drive kernel allocations
+is any definition of sane for a variety of reasons.
 
 -- 
 ~Gregory
