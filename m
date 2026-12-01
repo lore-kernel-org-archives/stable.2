@@ -1,47 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139301;
-	b=N+WZwJM93GDuLVFr+RO+UHalrR71o604yt4zpwTwYsvbLF401V2/S8xIoZvL/Cm0QZAb
-	 yWis7CrbjZQ49MwU+ixzuh2pqkJdcL2T+KeCJnMdF4Hun3Dgs50c8kogAvwBWYsI+XbIw
-	 SNNHprnDt7nBWSVBDn3ORzitU4byq2HRclHP4jMXTXdPzI3EfEcz0PecaVYZNjP228/UQ
-	 VGE4GNKTysNUfv8zX4JVREpOF4o3Ko7Jd0lfHtIavNjURDoEVSV55klzo5vL76gy0Ny8/
-	 iisUye/vXq6TvlG6y70vvrZLibO0G+2N4Tufeja0gCCMHeXdm7UVHbT1jfN4K4Is2FQ==
+	t=1796139720;
+	b=fK4dqIk+beW5RHVDKnSJEUXurxL2bqzypmLtG1iHUUQ9+Z5x+h4wIMvZnrZxa8M2KcHs
+	 GEt2VsIAm067xh34Z9Pxfg/6K9rxlbnOnOBiUI52NFkF/j1yY+9NfRJxUGBhnqB5TTDtY
+	 CJLcnteWoT0gyjIoEWgfJ7XCFpS2JNLfRAbxJ2bdDjh0JJn6rfHj1DjheJXmuvk6Uc53g
+	 5CwXy9I0Mr4/1IUS0r64DxEjjjqYVem+ulXFgeQw+YTpBRWYYKNZIi4Bxy9gFON5YOTwJ
+	 kPYr/T3zPHbdJkxCMLQp3qTCgWN3xJwm/RkhJLWuYR+sHJLewqaB7nIpdkAvFmHXgaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139301;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=US1aS9cwGKv4JodbxlKwObIxtmMsDRz5WHFdZLeY9QQ=;
-	b=4OcwC13qksU65l/8zLFUf5TUwddQJp2O4NQlxis6s7bm/KCq5DwpIcSlflipCwY8y6rm
-	 xTOGeLJU3nLJFB58s63VxzfgaRwFjr47uGM951NexsTts6tqNBlJ963PXfDFuKJPwau0j
-	 c/taCwccu0yYn+0AGwcv/UBr13hmotoso93SmUKVAOds2UPAeKsbAcCul4eM22wssgwI+
-	 ZF6+uSwg6FbmSxEULqg5XWj/WAJ6tUARfiumjm480J/Mr3rzFWt3u5g59W7snXIXmqKft
-	 ifz6lvk7KybwoVkMepWymK7RskJ9RsjIdbhKK+/OLWW8os0wzqFZjl34pLI9YZPZ3ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139720;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=XvqYXIn86/jS2H6yoLH8z25d2mKS0HtPF3r1qMl7e5A=;
+	b=e0K0KFvD6x1rNnDTwqjpX+Nsuzy23t0Dykile4l51g6gmnvwXcG7KgwjZzjvXbxwJVRC
+	 jAf6W7AvISb5z4YDvIEdOkAtT7f34fpqqeGZSeHDQRG3h45I78qOZqqP/aGYIHOWEnVvk
+	 CuIOBZrRgErjkeXAkPmQHd83VzOqujuxGTvXdrmQWaxCjey4ExFy41GKRRsH9KZb6u2jr
+	 ifcpYeyP8dsf8O1H51JY5OtWAYFoESFx6mheZY3mBWrSXc7Eon/G0b+Xq4AeZDPZtwZya
+	 EyTHAI7qA3nCTGc2WPGTred3294MGDz/+9e2vVOosR4e+7auAeIUcIKNm2xNoLMQ/Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPVYaDZL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Iu8npcWo;
+	arc=none smtp.remote-ip=209.85.219.71
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EDE606A320;
-	Tue,  1 Dec 2026 15:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA61606A325
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 15:41:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BA61606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPVYaDZL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B71A1F00923;
-	Tue,  1 Dec 2026 15:34:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796139301;
-	bh=US1aS9cwGKv4JodbxlKwObIxtmMsDRz5WHFdZLeY9QQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oPVYaDZL1QwDJKajERqgzD1DBgvVLtTlF9HUNaCvwn2EzhnsRfnGOURXAugqKnIdJ
-	 HGpVv36vOR1oI4qkM82YYJm0COR6WHkJF2Qe8zykQRNnSrU+McHHgwUJXCYDCkKAgs
-	 uUTq3Gpulh5SWc3K7fyt9J6sjAj1l0GZjJWITZZ5FO886dJMHO6goIoMhlkuxy4TfC
-	 BOMbEdsvzYjtJSe+U9Q4obBtfV5LyA+X4fkYRbMNpA5C0YNGEiF3WVX0vZnpymjhku
-	 fj/QbIBxLBsW4y1hV4ITbHAkY7AEK3aowQAs2Tl1QvgzaZGeYqZtQoqMunz1+kb1gU
-	 ENQ3oeCNppysQ==
-Message-ID: <c788e991-861c-478f-8558-1b7d6b6f1f2c@kernel.org>
-Date: Tue, 1 Dec 2026 16:34:46 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Iu8npcWo
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9210357af78so177550146d6.1
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 07:41:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796139719; x=1796744519; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XvqYXIn86/jS2H6yoLH8z25d2mKS0HtPF3r1qMl7e5A=;
+        b=Iu8npcWoWKeaAiOLVEJ9V3SKA5nFReoIOYHOhmLdGZhqzFNO8ZwSkpS+CAE4Q4g+RP
+         EKIVZLaOC/kRazN/WWp8TYRGrcMVwPSukY3qszGanLvjpFGlYkilOxPKqVPqzDk10/YH
+         Fc6kDf50xdUyySSQ7am9No41V3PmEmMiKHJgZI4l+bZ8+hYruxQWDTKUex2R7WnI/Z/I
+         ebXMMyTI/folop9W1f/ItsWZT+6wtPHT5CsDmcedrSSmHRvN7mVpAFD9y2Q11hicHfys
+         qMQrxxi3HK+ItJv2+5eI22ao7SX8ijKdzHlJTDYgOEhvc8YzdfTkhtZDhrKWtGKeYOAY
+         T2jQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796139719; x=1796744519;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XvqYXIn86/jS2H6yoLH8z25d2mKS0HtPF3r1qMl7e5A=;
+        b=ao+Dk9SVmEd8hGPYlgbwtTpq8AJUrLAX2giFY30Cbt59iiVy/IOJWcqmdR6kk32pzE
+         jKYR4Xc3c7hU9jqsGS9ULUfk6BvkWoEQJlcBr8o7X9PjuyRShl6nQZyTFVloh8iqgWOH
+         ehNjVEqaNgo4EiRqFpWGdB8CvK+xUJcajm65q8sXPDWU2JK4EEyfxmcjsdOIDIghQgnK
+         mI3KRw1yMaES0/diMAv7KmXpBSxpcDquq/dpPFuHf0EOpZjJFJCyM2nGj9hdDviXelU7
+         BAN1lS0BGBuGa9A3Cat9eNLf6uHXNs2LJ/x3OwIvfqrkBxKiu4uA2WOfNNPXwVp8XbUF
+         RSRw==
+X-Forwarded-Encrypted: i=1; AL+hErHlGnseXo/VMlkzplNZ7wg0iwEPioVCn8WNvtC9haTzJoJCNV0/RwkGQzvYry4MEE+JVE0NEa4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/BztFwkwGKtpvf1dsJqTLR7QZDxEO6RXy66WkfkMAS0m1tKVmh
+	kUMEaxAB4UPTz4g3ZUtplB9fXCJ07+iTNTg0/5sBLEkLVB033MhyxrCem/X7XixyEQdQwTdLtNG
+	Jh5kgFFpkgQ==
+X-Received: from qvoa16.prod.google.com ([2002:a0c:e910:0:b0:921:b816:cc0b])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:c63:b0:921:4321:f5d6
+ with SMTP id 6a1803df08f44-9214321fbadmr588919456d6.34.1796139718522; Tue, 01
+ Dec 2026 07:41:58 -0800 (PST)
+Date: Tue, 01 Dec 2026 10:41:57 -0500
+In-Reply-To: <a9387bf6-f09f-424c-a567-1a969393c7a4@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -50,217 +77,105 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] RFC: mm/vmscan: unlock unmapped folios only after the
- deferred TLB flush
-To: Kairui Song <ryncsn@gmail.com>
-Cc: Zhang Peng <zippermonkey@icloud.com>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- "Borislav Petkov (AMD)" <bp@alien8.de>,
- =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
- Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Chris Li <chrisl@kernel.org>, Kemeng Shi <shikemeng@huaweicloud.com>,
- Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>,
- Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>,
- Mel Gorman <mgorman@suse.de>, Sasha Levin <sasha.levin@oracle.com>,
- Rik van Riel <riel@redhat.com>, Ingo Molnar <mingo@kernel.org>,
- Peter Xu <peterx@redhat.com>, Hugh Dickins <hughd@google.com>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrea Arcangeli <aarcange@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261118-file_folio_flush-v1-0-e9e739ed14e0@kernel.org>
- <20261118-file_folio_flush-v1-4-e9e739ed14e0@kernel.org>
- <CAMgjq7DWWCF_iB+GmTciuXr=m=uk7mMmidvY=8yg6MH98X4oPg@mail.gmail.com>
- <a4e42a3c-de26-40f1-8899-ae3f551ee3de@kernel.org>
- <CAMgjq7BKmLDCAspgLhk=hsXV-qO07NXZRYAXXQ2dGVefgy19yg@mail.gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <CAMgjq7BKmLDCAspgLhk=hsXV-qO07NXZRYAXXQ2dGVefgy19yg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261201015652.38202-1-willemb@google.com> <a9387bf6-f09f-424c-a567-1a969393c7a4@kernel.org>
+Message-ID: <willemb.3112a7f849f97@google.com>
+Subject: Re: [PATCH net] ipv6: do not wait for a running gc in ip6_dst_gc()
+From: willemb@google.com
+To: David Ahern <dsahern@kernel.org>, Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org
+Cc: Ido Schimmel <idosch@nvidia.com>, "David S . Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Simon Horman <horms@kernel.org>, Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-On 11/29/26 12:41, Kairui Song wrote:
-> On Sun, Nov 29, 2026 at 7:30 PM David Hildenbrand (Arm)
-> <david@kernel.org> wrote:
->> On 11/29/26 12:20, Kairui Song wrote:
->>> On Wed, Nov 18, 2026 at 5:22 PM David Hildenbrand (Arm)
->>> <david@kernel.org> wrote:
->>>
->>> Thanks for taking care of this!
->>
->> Thanks for the review, I'm planning on sending #3 and #4 out soon.
->>
->>>
->>>
->>> I'm not sure locking that many folios at once is safe under pressure.
->>> Our first TLB batch flush series internally kept every folio locked,
->>> but we found that unlock them improved performance further for
->>> some workloads so we switched to the posted version from Peng.
->>
->> Yeah, I don't see a way around not destorying performance:
->>
->> I have further below.
->>
->> "Note that khugepaged and batched (async) folio migration already keep up
->> to HPAGE_PMD_NR (e.g., 512 with 4 KiB pages) small folios locked after
->> unmapping them with a deferred TLB flush; migration even allocates new
->> folios, possibly entering direct reclaim, before flushing the TLB and
->> unlocking them. Both also call MMU notifiers while keeping other folios
->> locked, just like we do now."
->>
->>> But to fix the flush issue we do have to keep them locked though.
->>
->> Yes, unfortunately.
->>
->>>
->>> There is no deadlock, but seems fragile. e.g. shmem_get_folio_gfp()
->>> takes a plain folio_lock(), so a thread faulting a parked folio waits for
->>> the whole batch while holding mmap_lock, and the batch can be
->>> blocked by any non-trylock part of rmap/splitting. The per-folio hold
->>> time is much longer too. Maybe we can optimize other parts later
->>> instead if there is any actual regression.
->>
->> Yes!
->>
->>>
->>>
->>> I'm trying to make the swap table allocation sleepless, so we no longer
->>> need to worry about that :-D Lian and Chris are pushing on the swap
->>> queue series and it should come after that.
->>
->> That would be nice" :)
->>
->>>
->>>
->>> Hopefully the swap side can get rid of this too. The discard attempt is a
->>> historical thing to avoid OOM on super slow discarding devices, reclaim
->>> throttling (which is being unified for MGLRU) can handle that instead.
->>
->> Ack!
->>
->>>
->>>
->>> Using a list is usually bad for performance IMO, Peng used a folio_batch,
->>> which I'm also a bit concerned about stack usage-wise.. The overhead
->>> could be trivial though, I tested this series and it's working
->>
->> Yeah, if a batch is a better fit (and we can tolerate stack usage) we should
->> ideally optimize it on top of this here.
->>
->>>
->>> Ultimately I think we want just one or two unified batches for the whole
->>> reclaim loop: from the very begiing of the call stack,
->>> SWAP_CLUSTER_MAX is 32 which is the typical starting budget
->>> under pressure, close to the folio_batch limit 31 already, and
->>> we have a few of them already too.
->>
->> Ack.
->>
->>>
->>>
->>> folio_list can get repopulated from shmem (pageout() passes it to
->>> shmem_writeout()), so the loop can leave N already-flushed folios behind and
->>> get NULL from it. Should be fine, but it blurs the two stages.
->>
->> Yes, I didn't find a simple way to improve that without reshuffling the code
->> massively.
->>
->>>
->>> ...
->>>
->>> This looks... really weird; it will be much cleaner with Peng's cleanup I
->>> guess.
->>
->> Yes, please do cleanups on top once we have it fixed. This all needs to be
->> separately cleanly into stages.
->>
->>>
->>>
->>> The writeback part may better at least have a folio_set_reclaim() so they
->>> don't miss a rotation? Better if we can reuse the pre-stage checks by
->>> splitting that part out properly.
->>
->> Is that something you want me to change in this patch?
->>
->>>
->>> I tested this on x86 under pressure (40 GiB in one process with
->>> swap, 4 processes concurrently, and 4 memcg-limited cgroups reclaiming
->>> concurrently): TLB shootdown IPIs dropped by 90%, wall time by 30%.
->>> Clean page cache seems unchanged, and on arm64 nothing changes
->>> either. Really nice result!
->>
->> Thanks for the test! That's what I was expecting in the common case. It took a
->> while for me to figure out how to have the patch minimal and yet not harm
->> performance ... and while it even improve performance for the dirty case.
->>
->>>
->>> So it looks good to me, just a few nits and a lot of cleanup to be done.
->>
->> Thanks! Yes, I hope you guys can figure out cleanups on top of this.
->>
->> Is there anything specific you want me to tackle in this patch before I resend?
-> 
-> I just noticed the folio_list issue was also pointed out by Zi, with
-> that fixed I think it's good enough.
-> 
-> The folio_set_reclaim part is kind of trivial
-Yes, let me just include that.
+David Ahern wrote:
+> On 11/30/26 6:55 PM, Willem de Bruijn wrote:
+> > From: Chris Mason <mason@kernel.org>
+> >
+> > With more than net.ipv6.route.gc_thresh cached routes, CPUs that
+> > allocate an IPv6 route while the route garbage collector runs can stall
+> > for as many gc runs as there are CPUs waiting, with bottom halves
+> > disabled.
+> >
+> > While more than net.ipv6.route.gc_thresh cached routes exist,
+> > dst_alloc() calls ip6_dst_gc(), which starts a gc run, fib6_run_gc(),
+> > unless the last one ended less than gc_min_interval ago. A gc run holds
+> > fib6_gc_lock with bottom halves disabled, and sets ip6_rt_last_gc, the
+> > time at which the last gc run ended, only at its end. But ip6_dst_gc()
+> > tests ip6_rt_last_gc before it takes the lock, so each CPU that passes
+> > the test during a gc run spins for the lock and then starts a gc run of
+> > its own.
+> >
+> > Commit 2ac3ac8f86f2 ("ipv6: prevent fib6_run_gc() contention") in v3.11
+> > fixed this contention, which it reported as soft lockups on a
+> > high-traffic router with many processors, by having ip6_dst_gc() only
+> > try the lock unless the number of entries exceeded max_size. Commit
+> > 14956643550f ("ipv6: slight optimization in ip6_dst_gc") in v3.16 made
+> > ip6_dst_gc() wait for the lock again in all cases, on the premise that
+> > the number of entries always exceeds max_size at that point. That does
+> > not hold once gc_min_interval has passed since the last gc run.
+> >
+> > The fix used here is to give ip6_dst_gc() a variant of fib6_run_gc(),
+> > fib6_try_run_gc(), which returns at once if another CPU holds
+> > fib6_gc_lock, and repeats the test of ip6_rt_last_gc under the lock.
+> >
+> > Found and fixed with an LLM; reproduced on an unmodified kernel with an
+> > LLM-generated reproducer in a 16-CPU KVM guest. Verified with the
+> > reproducer and IPv6 route selftests (fib_tests.sh, fib_nexthops.sh).
+> >
+> > Fixes: 14956643550f ("ipv6: slight optimization in ip6_dst_gc")
+> > Cc: <stable@vger.kernel.org> # 6.18.x: 12eddc685744: ipv6: annotate  
+> data-races around sysctl.ip6_rt_gc_interval
+> > Cc: <stable@vger.kernel.org> # 6.18.x
+> > Signed-off-by: Chris Mason <mason@kernel.org>
+> > [willemb: add lockdep_assert_held() and WRITE_ONCE() on ip6_rt_last_gc,
+> >  expand commit message]
+> > Signed-off-by: Willem de Bruijn <willemb@google.com>
+> > ---
+> >  include/net/ip6_fib.h |  1 +
+> >  net/ipv6/ip6_fib.c    | 44 +++++++++++++++++++++++++++++++++++--------
+> >  net/ipv6/route.c      |  4 +++-
+> >  3 files changed, 40 insertions(+), 9 deletions(-)
+> >
 
--- 
-Cheers,
+> ipv4 has gc_thresh set to ~0 in its dst_ops. At this point seems like
+> ipv6 should be able to move in that direction.
 
-David
+Are you suggesting that for stable?
+
+I would suggest that for net-next to indeed make the two stacks more
+alike.
+
+But for stable to avoid the behavioral change. Also, allegedly quite
+a few tunings set net.ipv6.route.gc_thresh explicitly, so those would
+still not be mitigated.
+
+> Double checking my thinking with claude (sonnet-5.5):
+
+> IPv6 already bounds its dst cache the way IPv4 does, so the only code
+> change is setting the gc_thresh default to ~0 (like IPv4 does).
+
+> How IPv4 limits growth (net/ipv4/route.c)
+> - There is no .gc callback and ipv4_dst_ops.gc_thresh = ~0, so nothing
+> is enforced by dst count.
+> - Cached exceptions (fnhe) sit in hash buckets. On insert,
+> fnhe_remove_oldest() evicts entries once a bucket's depth passes a
+> randomized FNHE_RECLAIM_DEPTH.
+> - Everything else is bounded by the number of nexthops.
+
+> IPv6 already does the same
+> - __rt6_insert_exception() caps each bucket at a randomized
+> FIB6_MAX_DEPTH and evicts with rt6_exception_remove_oldest().
+> - Per-cpu routes are allocated DST_NOCOUNT and are bounded by nexthops.
+> - max_size is already INT_MAX.
+
+> The exception count per FIB entry is bounded by bucket depth times
+> FIB6_GC_BUCKET_SIZE, which I didn't check. The bound could still be
+> large with many nexthops, and the same is true for IPv4.
+
+> ###
+
+> IPv6 has a timer that calls fib6_run_gc every gc_interval seconds to
+> control for example the RAs.
+
+
