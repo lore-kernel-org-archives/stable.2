@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123335;
-	b=vrO6EV5TiXMWA1YEk++5DsJGVck41eyov/J9bqOl8li9tHnv3iqz1bl+PBYoScCoyKwJ
-	 I7kCPYn7YsJM1TOnp1xC5B+g3caxEvvfH0695JxSyvb89vXMcKGOaTlMiLvUxSB5OmCAp
-	 PAzuENK0hYd886mxvQwFcphze+ri72TVqJqVSDwtYnC0i/ZgisFhm4WwcFp12/cBuoZ6f
-	 GLWIsn3gtiXKsiQA1/ev/afTrGx+M2H7yohSPJI4E9xyu5d5xKwEhPwyovpdDdSpH/Ha7
-	 C6PUQztWUhn7N6hobiqo+mXAMsuYQSicJ0D7tARvxQJFUtDqaAirgy3sZbv5mo4J9Og==
+	t=1796123336;
+	b=CvEa/6yZdX68tfxopddk8aETLMBVbDUxmZbAjY6GcvyYZEZjpdXCiRzJbw82UG4j+fAb
+	 eXdQovUNBwfBmsj7FQp4/0SgAH3mJnzpBw22M1BCAV9TU3nT1r7/DNz3pHNmWscWyf3Fo
+	 wu0g4fSn+LdwVAAHtzsNOEG/tQXIgetX5PSmvbyOoH7KvzTWV5c2/7yK22DHCqVcUkMEN
+	 K03Fgqs5KclrPGFuay8IrWN26CELQaK5zEC7dCQp62KfHy1Q+qGgWDBuSAyTmmFH7s60k
+	 GtWxD+gaZA8NtZMlFrYE7lQjscIq3+V/XSZxZdPqQ7nWf8WCn1qUUsBll/RLn1Q9Kkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123336;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=TLBrFh9Z6gb4mx9C6gKYjUEGCBWLv8io12Gj7RHCZ3c=;
-	b=AxSZpBIgMLvX+2WrO5k7kIsF0V/8yrP1Kt/9yNJ7yWp+SfJF5ra22JiLJBAn7M5weWiD
-	 A+JXvhJGZj/lQ6tauiTPiY8s7KHiLfM8Duu//ljpAlupXpmAzKN4ymzg+as32kGEML6HY
-	 UDq9oynGqzuIB4BEZcVZuKzAL/upMnWKIvo9ascHfHhiy161WcGNtLhnsCFikgRuj/B2B
-	 Ow1VRcHZOo4YTKatGPQtZcCxl9MqS8UA18Wm6s3xIr5ZUcy9hgCkyvnT03WK/yVwKzoLa
-	 ij2IOZ/DP0yyhaoQfPxXkqOl7vwX9tn8n7c1rMTPGJ2rYXkO247hoEMtkzAfHQVee8Q==
+	bh=p9h3JZWpFOjH1n1WM3ajTQs/gVvR8y+D9wzd97wq6zw=;
+	b=hzB7p4Ou+ZQ9gWy8/+mTRFkuHzEqotPCJzFC3CV2uX56L/M+tL8ni80XWqmzew7E8Oh+
+	 xN8dYL3pavpj6PAv0ZywqqShWaBFeg++ncpz4wYSemgXDhkAqRl8crpkBDlsPAivNYQeC
+	 YLdSFRpwtt0q5l76Ts9ii+CFpgAO5qzpg5cS220AX8+ssQEXvPSoY0qdtFCuHIWBLXaom
+	 BWoHXPrV7/b6T5HyDvJhru5AWEd85TvkzdVyhPlLMV91BXVmGzRzku6nbIUZA9jq4VhYj
+	 KCxmmVpP0cM/oDmiSsZDU3Iip08QXdIaH7n774CuK2mpj7VB/eHhdkYUhIMhL4aD4Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzjNpboA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+5abK7Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1529B606A320;
-	Tue,  1 Dec 2026 11:08:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C8A606A33A;
+	Tue,  1 Dec 2026 11:08:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzjNpboA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0CF21F00893;
-	Tue,  1 Dec 2026 11:08:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+5abK7Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0278D1F00898;
+	Tue,  1 Dec 2026 11:08:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796123334;
-	bh=TLBrFh9Z6gb4mx9C6gKYjUEGCBWLv8io12Gj7RHCZ3c=;
+	s=k20260515; t=1796123336;
+	bh=p9h3JZWpFOjH1n1WM3ajTQs/gVvR8y+D9wzd97wq6zw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RzjNpboAMVmWRvf5s7z0PYEX9dM3rG7VhoED5UQFl+za2BvZLJp5Plfw39uM4vnid
-	 ASsrk3eM6e0MZq94M0vHOSffIqZaIWHVFMavACLyEm9wqFwmZTUEn44SmwwBR/vcAz
-	 ndLnp5N433Wro0H2NrZohfsggxcoPJt3NVjb7lmkFVIalcn1tG88e0C6mCE8MvE4lT
-	 nHg4HUUFuTtEu1i8mNflXe+1o88SvL7rms+0urTE2mPV4wWld8WaOOmdTgapHSmwe/
-	 wQrXmwKiXlWTHdgYkKs8x6xmRaeRGisDv9F3DUoeumF4w3HsBsVpYEZim7wYMpsf2N
-	 pPWCem0kYazcg==
+	b=G+5abK7ZchxoX5eroo6K9yHeAC79nBCMo7MGDDq762QHAJdr+vi78hccav2upoV7p
+	 c4+DF+PgSOTb6Sqqg0IEA9Dlg4NM7FQb1ghhlL9nEN6tbBIsvy5niHM82YKXe06hrP
+	 y2hI9DNScFc+VQr39RwV2dyQPxCzuRmVJzAit5QfRnGu2KcVzxKdQEMLzZHCcWAH4g
+	 LfhOjc6bQHz7oHlt974mOzF4Hhvk8qbbJcsZjAwJ1EqR6Eghm3YpAym+uJyzwGNLTP
+	 HwAKuvBPC31mef71OvnQzTV3jM7jvLLYjP7WIqga+IX1VtXNu9Rd9OKg7ffvVLGCCF
+	 bNQcVTLkqrgXQ==
 From: Chao Yu <chao@kernel.org>
 To: jaegeuk@kernel.org
 Cc: linux-f2fs-devel@lists.sourceforge.net,
@@ -46,9 +46,9 @@ Cc: linux-f2fs-devel@lists.sourceforge.net,
 	Chao Yu <chao@kernel.org>,
 	stable@vger.kernel.org,
 	Daeho Jeong <daehojeong@google.com>
-Subject: [PATCH 4/6] f2fs: atomic: fix to keep committed data of atomic file in f2fs_write_failed()
-Date: Tue,  1 Dec 2026 11:08:46 +0000
-Message-ID: <20261201110842.1825797-10-chao@kernel.org>
+Subject: [PATCH 5/6] f2fs: atomic: fix to avoid preallocating blocks in original inode for atomic file
+Date: Tue,  1 Dec 2026 11:08:47 +0000
+Message-ID: <20261201110842.1825797-11-chao@kernel.org>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 In-Reply-To: <20261201110842.1825797-7-chao@kernel.org>
 References: <20261201110842.1825797-7-chao@kernel.org>
@@ -65,80 +65,71 @@ Content-Transfer-Encoding: 8bit
 
 From: Chao Yu <chao@kernel.org>
 
-With F2FS_IOC_START_ATOMIC_REPLACE, i_size of the original inode is set
-to zero, and the old i_size is saved in fi->original_i_size. If a later
-write past i_size fails in f2fs_write_begin(), f2fs_write_failed() will
-truncate blocks of the original inode beyond i_size, i.e. committed data:
+f2fs_file_write_iter() preallocates blocks in the original inode via
+f2fs_preallocate_blocks(), and calls f2fs_truncate() to free blocks beyond
+i_size if the write fails or is short. However, blocks of an atomic write
+are reserved in the COW inode in ->write_begin(), so preallocating blocks
+in the original inode is useless, and causes two bugs:
 
-f2fs_ioc_start_atomic_write(truncate=true)
- original_i_size = 512KB, i_size = 0
-pwrite(0, 100000)
- i_size = 100000, blocks are reserved in COW inode
-pwrite(300000, 4096)
- f2fs_write_begin
-  f2fs_filemap_get_folio                -ENOMEM
-  f2fs_write_failed(inode, 304096)
-   f2fs_truncate_blocks(inode, 100000)  frees committed blocks 25..127
-f2fs_ioc_abort_atomic_write
- i_size = original_i_size (512KB)
+1. In atomic replace mode, i_size of the original inode is reset to zero,
+   so f2fs_truncate() after a failed write frees committed data, even w/
+   commit "f2fs: atomic: fix to keep committed data of atomic file in
+   f2fs_write_failed()", e.g. w/ 4KB blocks:
 
-Then, aborting the atomic write, or a crash before commit, leaves holes
-in the original file, or loses the whole file if the failing write comes
-first, while fsck.f2fs reports nothing.
+   write 512KB, fsync                     committed blocks 0..127
+   f2fs_ioc_start_atomic_write(truncate=true)
+    original_i_size = 512KB, i_size = 0
+   pwrite(0, 100000)                      written to COW inode
+   pwrite(600000, 8192)
+    f2fs_file_write_iter
+     f2fs_preallocate_blocks              preallocated > 0
+     f2fs_buffered_write_iter
+      f2fs_write_begin                    -ENOMEM (FAULT_PAGE_GET)
+       f2fs_write_failed                  keeps committed data
+     f2fs_truncate(inode)
+      f2fs_truncate_blocks(inode, 100000) frees committed blocks 25..127
+   f2fs_ioc_abort_atomic_write
+    i_size = original_i_size (512KB)
 
-Reproducer (4KB blocks):
-  write 512KB to a file, fsync
-  ioctl(fd, F2FS_IOC_START_ATOMIC_REPLACE)
-  pwrite(fd, buf, 100000, 0)
-  pwrite(fd, buf, 4096, 300000)  -> -ENOMEM w/ FAULT_PAGE_GET injected
-  ioctl(fd, F2FS_IOC_ABORT_ATOMIC_WRITE)
+   After the abort, 103 of 128 blocks of the original file are zeroes.
 
-Before: 103 of 128 blocks are zeroed, and freed on disk
-After:  original data is intact
+2. In non-replace mode, blocks preallocated by a write beyond EOF are left
+   in the original inode after the atomic write is aborted:
 
-Fix it by never truncating an atomic file below original_i_size in
-f2fs_write_failed(), so that only blocks preallocated w/
-FALLOC_FL_KEEP_SIZE beyond it are freed, as for a regular file.
+   write 64KB, fsync
+   ioctl(F2FS_IOC_START_ATOMIC_WRITE)
+   pwrite(65536, 32768)
+   ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
 
-Also round it up to the block size, otherwise truncate_partial_data_block()
-zeroes and dirties the partial block via the original inode, while the
-folio may hold uncommitted data and have lost its atomic flag after it
-was written back to the COW inode, then the uncommitted data would be
-written to the original inode.
+   st_blocks of the file grows from 128 to 192, w/ 4KB or 16KB blocks.
 
-For non-replace atomic write, i_size never goes below original_i_size,
-so only the round up applies. Regular files are not affected.
+Fix it by skipping f2fs_preallocate_blocks() for atomic files, then the
+original data is intact in 1., and st_blocks stays 128 in 2.
 
+Fixes: 3db1de0e582c ("f2fs: change the current atomic write way")
 Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
 Cc: stable@vger.kernel.org
 Cc: Daeho Jeong <daehojeong@google.com>
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
- fs/f2fs/data.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ fs/f2fs/file.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index aecedd3a4298..5f6ad38c0de1 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -5168,6 +5168,17 @@ void f2fs_write_failed(struct inode *inode, loff_t to)
- 		filemap_invalidate_lock(inode->i_mapping);
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index 10c198117f57..5ad772a41f9b 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -5747,6 +5747,10 @@ static int f2fs_preallocate_blocks(struct kiocb *iocb, struct iov_iter *iter,
+ 	int flag;
+ 	int ret;
  
- 		truncate_pagecache(inode, i_size);
-+		/*
-+		 * The original inode of an atomic file holds committed data
-+		 * below original_i_size, don't truncate it, as i_size can be
-+		 * smaller in atomic replace mode. Round it up as well, so the
-+		 * partial block, which may hold uncommitted data, won't be
-+		 * dirtied via the original inode.
-+		 */
-+		if (f2fs_is_atomic_file(inode))
-+			i_size = round_up(max_t(loff_t, i_size,
-+					F2FS_I(inode)->original_i_size),
-+					F2FS_BLKSIZE(F2FS_I_SB(inode)));
- 		f2fs_truncate_blocks(inode, i_size, true);
- 
- 		filemap_invalidate_unlock(inode->i_mapping);
++	/* atomic write reserves blocks in COW inode in ->write_begin() */
++	if (f2fs_is_atomic_file(inode))
++		return 0;
++
+ 	/* If it will be an out-of-place direct write, don't bother. */
+ 	if (dio && f2fs_lfs_mode(sbi))
+ 		return 0;
 -- 
 2.49.0
 
