@@ -1,105 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111871;
-	b=MvNOTb1/ntCewLhJ8m8gDaXB/nLo5PBCzcctjG3ZbA4wCVUFb8RAwsZwvCbmp0VCTbBq
-	 f5Omv+TX94YOM8g98B73KEcslUhe//ZCRKyM0B2nkwE3WbKhbl4XidOHuHmrl5SScMzJt
-	 LokFDagB1RfmKabjEBrWvrftq9Wh2sLr5Ck21D8hj8j1ozBSazqdngXKclALnCdrH14yG
-	 tGK6tqv8XwALuD2glRVw8YFrARYRjgvWIidaOUrYpcHFXnlDQPT7cj6tb662ikVkBZHlU
-	 isK5JsGeqLgYX/dsuyCsBRMEqMRgFejWX5Lybp7VBYlyK2EbQHec/hI8jrHOO6R1ItA==
+	t=1796111917;
+	b=rS4zidUliuN1/chbvDQV0y+d0Q14paJh5ViCakFMHO7eK8OnH+Rmrmt9pByat+Dok+H/
+	 Pob6iOD2Wfs75MMM1pADftSyUkAQ6JII7LKXJftVr++iooGf3cCSM4gBe5sMKgmUuv4B6
+	 tvtC8rTZba1b/8gQWXmllDnUFv82SpQBgbOYOzAEA4jnvZWZm74VbRNNzjZYJXzASqG42
+	 qf/n9SMJkR86qxvQs7tQw7uJdCPuVgyPH6H+l+zLn1wlk2WZRq5zJKveUQn/NgGsc+w65
+	 pB3u6hrb9Fc27In0urLvKJP9zGkJf5Kul9b4HkHJHFwXcziYiPOq+KgS3t6FtmNmsiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111871;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=F0q34GV9sHhzsI6E0/kbhK2TNBd1c6tP6TioH6xbS5M=;
-	b=wi3Ydkf/tTwECXZ5EAySlwXJixH5y5KukET6yoec0oEUi7HCiReF7Ozs4GFmuV3lccIZ
-	 UOGGxKw1ZrDm1sgAY3Bm0UoiPieCXKCnOK4J/n5Q1Blq3r9chZhd1zeqXRN0q2ynm0TZf
-	 Z6FADamxPmpBFDfKdFhaXp50Wikuet8/SSgmcszZtrjFYV42EHo7Rm7vsXQQ6PFEKhBtj
-	 soHrtLvTvQygG4SsPjfKAQ7w6GEweM72KopD691eVX34881Wsq4RAIMfTltQpaMoioGJx
-	 vZCkNnFHGStTWqCi/yXOW7orv0EyHqp8dAF+pTHcxU4/Hrhd9D+OJOq+ZMNp9RxDZFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111917;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bDfbO0yFrt/gKeCMNSSDHLEi9GhZXGRaS+QGPjolMT0=;
+	b=SyJ0+vUliGb53IBF8ZgSC5M+USYOlBFvlSBknEg4cMov1MLZ4WPxpaYhVtOhBCyigp5C
+	 XdbeRuRamT2rK5fZkRO4SWpwVsDDHeNQHM+qEHDj5ueSFgwB1DtM0ptKXRSn1FAnlg9XF
+	 I2yLXxHWIq7DXRmC8E8lQqN32a2HpBKSjH8FSQIgsoHDkHmiYTEFoZlR6muxiLJHhV5Di
+	 uEh9HBzFr4NC0CPDaiH5B9AeFyR8t7zI2Taw81irxncqvDwdydxfVxKBs+PnHfbLL5WkV
+	 XNGZs4Erpn9mRBG9J2lwkxXyZJmfz/bQBreMWiklmlA2GQYnbv0yg6P5XJxhzr5boQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mlkBMcGh;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0rQ0529;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5C8606A327
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 07:57:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA5C8606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE267606A33A;
+	Tue,  1 Dec 2026 07:58:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mlkBMcGh
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386ab9ab619so17167874eec.1
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 23:57:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796111870; x=1796716670; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F0q34GV9sHhzsI6E0/kbhK2TNBd1c6tP6TioH6xbS5M=;
-        b=mlkBMcGhQqSZScYnxIPsg0BIUYtttnEzdlnI2v4+vKuZsrDDT7KBUkKplm/rNfq5+h
-         qytulbG+IwqcxQ/nfops2RXENQcrXkCulecYd7k6czZ1RuePRzHFQcAIu2JpdKYgwjQ7
-         AWQ+U5STvEM0vWSC6A3OuKT+o6fUuyfoDx8sWn7eV2aAorHfj5Mz3IdUgZWcBXBETXMk
-         tG5huxASFa9OlEehGlV24ZsoqNJyF1zVIp4UMGpmX8DVdatc6jVemBkRz8iUXX8hgUf+
-         9NSLjFXM+O6G3u76s4/cQ3/YfE9YaR5mRV874sRiQ/2yjOJeoCJd2KjR+p3l4cx+BX7G
-         jd1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796111870; x=1796716670;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=F0q34GV9sHhzsI6E0/kbhK2TNBd1c6tP6TioH6xbS5M=;
-        b=jKoysm5WrwIMhG18s0L1pJelw5d9vI/La0nGads01P2NulejQYZhbFo9NyKgcoTYK0
-         u9OL8YBT8sBHiPP9I3kNUd1jSb7b8BeO4Jb20/0k3o7209JvThgzVJMkS2CGJsI0mhdg
-         8JGlm8t6PYNgMgrvS4YJBLoFe7Q6XWek/nqI8TOQH78ke/054oSZ6LYefHow+gukSeEi
-         xMrF7lC0vR1i6PGDpCHAbxCGJflw+Nm8giwS8vXCOB8TEiTZjMZ5jFHCWknsJ5I361AQ
-         gtb/pUX4aUU45hZsDPsAMtKE2xXPAK2IPwDdLtvoKY98gFqmgE624KyZ4TALP2jZXlK6
-         iBug==
-X-Forwarded-Encrypted: i=1; AL+hErEWtITNZJxKr1KXjuwu14KBu+/I+3BcEyzPfzeyTui2TD9mDz+QLJ6+bW9+nKKilAvAst5bQrE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/+YD7+jnghJR4S/nO4TZ6uDuK3r8RYsGz7udBKxsTZ/k7KqWb/
-	OCg0bdKDvqDf3JSnpSgAVW/FXgQ+OyeGwjOOTtuvcV3gCIN+HbTnxKg5
-X-Gm-Gg: AZFdTZffenWJBFS8Z//4nkEs2H2IBossqQ3rFiquBFPXIQ0bnIMN3Jm2tgyRkB+frj0
-	WXGQ+I1aE5UUegiiydEa/KM8HvpFXc/Dn2uhlkh3ja19Yuc9ivZB91yMwcUB4GcFfe1IZw1eea7
-	/Jq6ZYEWC9TlhvoKvOd4UfUmxgv2Xi4SO/Zf3FrEiSi9hk9iDHRaqLairHtr6M+kUZA0cRa01we
-	lLuy6BPYwPlLV8UKNxXHOPiXVsfEcWvH8Wq6kw0vpV3R1XVvOSGciqpOMJlrAdUkxCxAqcYGhX8
-	ZoEhT6MgwZvK58EM79oDgaFwwsAZiwOXHJYkpy0VYkyRCE0LjtovPKSZkitFdsAtFJTsJXnC4BP
-	RSyRIfbeyDHXE1gE+xid0+kkzsP/nlE7Nlyeq59Fpo7XIQLfnd+CoedqwRBDMOFytOdmcR39KiY
-	W8ooVxeA1beKzaH5AWmsSDxkwNKbWoRLAFFcrnWYV3nZZ6ia015gaBg6m6RbnbgNkASdq5m3pZ6
-	Rg40uHLr9N/F5fLltSMv/751nq+KRRVv/6RZe4h3CEKLlwH6kWbbLIY/ugNBDLLQw2Pg3zkYYyg
-	9iuac/3MKMG2I2iuDitciUKsXot4CcPWe5rnl4rrhSYI1CXiQGFEG3CxMX90Zy8QaQ9e8sYrLE1
-	siepI2+r1JpEY5vobJp1fsU5L+vL+zGYofon0hbpoZeDCmgAORSkVm7SJgI6Aj9FBmqLeZ8m/
-X-Received: by 2002:a05:7301:4d11:b0:386:c666:ec45 with SMTP id 5a478bee46e88-386c666eeb2mr19177290eec.12.1796111870048;
-        Mon, 30 Nov 2026 23:57:50 -0800 (PST)
-Received: from localhost.localdomain ([38.114.108.154])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm112046693eec.6.2026.11.30.23.57.46
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 23:57:49 -0800 (PST)
-From: Jason Xing <kerneljasonxing@gmail.com>
-To: willemb@google.com,
-	magnus.karlsson@intel.com,
-	maciej.fijalkowski@intel.com,
-	sdf@fomichev.me,
-	bjorn@kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org
-Cc: netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v4 2/2] xsk: fill in header offsets for TX checksum offload
-Date: Tue,  1 Dec 2026 15:57:31 +0800
-Message-ID: <20261201075731.36746-3-kerneljasonxing@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261201075731.36746-1-kerneljasonxing@gmail.com>
-References: <20261201075731.36746-1-kerneljasonxing@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0rQ0529
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B1771F00929;
+	Tue,  1 Dec 2026 07:58:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796111917;
+	bh=bDfbO0yFrt/gKeCMNSSDHLEi9GhZXGRaS+QGPjolMT0=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=M0rQ0529nHXInmgUMX9k8dddgvRETGkLLVK1+V09hPuNxDq071ZTG32Sdo+XeXN3a
+	 v/GwM0XAMJU5lfJS73bjToUcjyClER8jGIXfB5VRuxjguJvWygapMWTNAAAh81/jkd
+	 KMkKbjLkj96rL25e5zWP6ROfKuETBEgqhApjnQfItIRu+b5WD9+5ZGvV0yl/SeqbfU
+	 vXL6dwd2PPTzMc1vbDD+fV+Mt9jwxdPae6uHDf2WPKOCOPICEBvuFPpYzgtMqdmTVK
+	 tv7qaT8bPBfJ2h7hYRSvO0vzhdF/C0ppY4I7Mvv4xZ4rD/quFYolqCx537ZZbSecvA
+	 gmb0e1KH86Ong==
+Message-ID: <cbd46b3b-267b-49df-bd50-22bb52fe9204@kernel.org>
+Date: Tue, 1 Dec 2026 15:58:34 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,163 +51,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, Daeho Jeong <daehojeong@google.com>,
+ stable@vger.kernel.org
+Subject: Re: [f2fs-dev] [PATCH] f2fs: write a checkpoint in fsync after the
+ warm node log is moved
+To: Daeho Jeong <daeho43@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, kernel-team@android.com
+References: <20261115213540.2100311-1-daeho43@gmail.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <20261115213540.2100311-1-daeho43@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-An XDP_TXMD_FLAGS_CHECKSUM request is turned into an skb carrying
-CHECKSUM_PARTIAL by xsk_skb_metadata() where csum_start/csum_offset/
-ip_summed are set.
+On 11/16/26 05:35, Daeho Jeong wrote:
+> From: Daeho Jeong <daehojeong@google.com>
+> 
+> Roll-forward recovery finds fsynced node blocks by following the chain in
+> the warm node log. It starts from the next free block of the log recorded
+> in the last checkpoint, and each node block has the address of the next
+> one in its footer. f2fs_allocate_data_block() fills the footer after it
+> moves the log to a new segment, so the chain is kept when a segment is
+> full.
+> 
+> f2fs_allocate_segment_for_resize() moves the log out of the range to be
+> removed in the middle of a segment. No node block is allocated there, so
+> the last node block in the old segment still points to the next block of
+> the old segment, and nothing points to the new one. The node blocks
+> written after that cannot be found by recovery until the next checkpoint.
+> 
+> For example, with F2FS_IOC_RESIZE_FS:
+> 
+>   - fsync(A) writes a node block to segment X, which is in the range.
+>   - resize moves the warm node log from segment X to segment Y.
+>   - fsync(B) writes a node block to segment Y and returns 0.
+>   - after a sudden power-off, recovery follows the chain in segment X,
+>     recovers A and stops there. B is lost.
+> 
+> Checkpoint is blocked during the first GC pass of resize, so this lasts
+> until the pass is done. f2fs_ioc_reserve_dev_alias() moves the logs in
+> the same way.
+> 
+> Set SBI_NEED_CP when the warm node log is moved, so that fsync writes a
+> checkpoint instead of relying on the chain. The next checkpoint clears
+> the flag and starts a new chain from the new segment. Such an fsync waits
+> for the first GC pass of resize, since checkpoint is blocked until then.
+> 
+> An fsync which has already passed need_do_checkpoint() can still write
+> its node blocks after the log is moved. So check the flag again after
+> the node blocks are written, and write a checkpoint in that case, too.
+> 
+> Test: four tasks create and fsync files while F2FS_IOC_RESIZE_FS shrinks
+> the filesystem, and the machine is rebooted by sysrq-b 1.5 seconds after
+> the log is moved. Without this patch, all the files whose fsync returned
+> after the move were lost (454 and 437 files in two runs). With this
+> patch, no fsync returned in that window and no file with a returned
+> fsync was lost. The second check was tested with a debug patch which
+> delays an fsync between need_do_checkpoint() and its node writes.
+> 
+> Fixes: b4b10061ef98 ("f2fs: refactor resize_fs to avoid meta updates in progress")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Daeho Jeong <daehojeong@google.com>
+Reviewed-by: Chao Yu <chao@kernel.org>
 
-However skb->protocol stays 0, the offload never actually reaches
-the hardware and checksum ends up being computed in software:
-1. harmonize_features() strips the checksum features on devices.
-2. ice_features_check() rejects the frame on NETIF_F_HW_CSUM capable ice.
-
-The frame layout comes from user space, and request.csum_start is
-already the offset of the L4 header from the start of the frame. It is
-checked against the L3 header length found in the frame, and the L4
-protocol has to be TCP or UDP with a matching csum_offset, so the
-transport header is known exactly.
-
-Only the L2 length has to be found, by parsing the Ethernet header and,
-when present, the VLAN tag stack. skb_header_pointer() is used for that,
-so it works for frames whose data is not in the linear part of the skb.
-
-skb->protocol is set to the outer ethertype, as the rest of the stack does
-for in-band VLAN tags, so skb_vlan_tagged() and vlan_features_check()
-keep seeing the tags. can_checksum_protocol() and the drivers get the L3
-type through vlan_get_protocol(). The mac header is anchored by the
-previous commit ("net: reset the mac header in __dev_direct_xmit()").
-
-A frame whose L2 header cannot be parsed, whose L3 type is not IPv4 or
-IPv6, whose csum_start does not match the L3 header length, or whose L4
-protocol and csum_offset disagree is left untouched, so
-validate_xmit_skb() keeps deciding between hardware offload and software
-checksum as before.
-
-The patch is based on Maciej suggestion: 1) do not rely on mac header that
-probe in AF_PACKET uses, 2) use skb_header_pointer and walk vlan tags to
-inspect the accurate location of each field that existing drivers
-possibly use.
-
-[1]: https://lore.kernel.org/all/arKm5gCaERk6MaGA@boxer/
-
-Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload support")
-Cc: stable@vger.kernel.org # depends on "net: reset the mac header in __dev_direct_xmit()"
-Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
----
- net/xdp/xsk.c | 79 ++++++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 75 insertions(+), 4 deletions(-)
-
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 52d538160e0a..608b76cc0dd5 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -11,8 +11,14 @@
- 
- #define pr_fmt(fmt) "AF_XDP: %s: " fmt, __func__
- 
-+#include <linux/if_arp.h>
-+#include <linux/if_vlan.h>
- #include <linux/if_xdp.h>
- #include <linux/init.h>
-+#include <linux/ip.h>
-+#include <linux/ipv6.h>
-+#include <linux/tcp.h>
-+#include <linux/udp.h>
- #include <linux/sched/mm.h>
- #include <linux/sched/signal.h>
- #include <linux/sched/task.h>
-@@ -1025,12 +1031,77 @@ static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
- 	return 0;
- }
- 
--static int xsk_skb_sw_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
-+static int xsk_skb_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
- {
--	if (unlikely(pool->tx_sw_csum &&
--		     skb->ip_summed == CHECKSUM_PARTIAL))
-+	struct ethhdr eth_buf, *eth;
-+	int csum_start, l4_proto;
-+	int nhoff = ETH_HLEN;
-+	__be16 proto;
-+
-+	if (unlikely(skb->ip_summed != CHECKSUM_PARTIAL))
-+		return 0;
-+
-+	if (unlikely(pool->tx_sw_csum))
- 		return skb_checksum_help(skb);
- 
-+	if (unlikely(skb->dev->type != ARPHRD_ETHER))
-+		return 0;
-+
-+	eth = skb_header_pointer(skb, 0, sizeof(*eth), &eth_buf);
-+	if (unlikely(!eth))
-+		return 0;
-+
-+	proto = eth->h_proto;
-+	if (eth_type_vlan(proto)) {
-+		proto = __vlan_get_protocol(skb, proto, &nhoff);
-+		if (unlikely(!proto))
-+			return 0;
-+	}
-+
-+	csum_start = skb_checksum_start_offset(skb);
-+
-+	switch (proto) {
-+	case htons(ETH_P_IP): {
-+		struct iphdr ip_buf, *iph;
-+
-+		iph = skb_header_pointer(skb, nhoff, sizeof(*iph), &ip_buf);
-+		if (!iph || iph->version != 4 || iph->ihl < 5 ||
-+		    csum_start != nhoff + iph->ihl * 4)
-+			return 0;
-+		l4_proto = iph->protocol;
-+		break;
-+	}
-+	case htons(ETH_P_IPV6): {
-+		struct ipv6hdr ip6_buf, *ip6h;
-+
-+		ip6h = skb_header_pointer(skb, nhoff, sizeof(*ip6h), &ip6_buf);
-+		if (!ip6h || ip6h->version != 6 ||
-+		    csum_start != nhoff + (int)sizeof(*ip6h))
-+			return 0;
-+		l4_proto = ip6h->nexthdr;
-+		break;
-+	}
-+	default:
-+		return 0;
-+	}
-+
-+	switch (l4_proto) {
-+	case IPPROTO_TCP:
-+		if (skb->csum_offset != offsetof(struct tcphdr, check))
-+			return 0;
-+		break;
-+	case IPPROTO_UDP:
-+		if (skb->csum_offset != offsetof(struct udphdr, check))
-+			return 0;
-+		break;
-+	default:
-+		return 0;
-+	}
-+
-+	skb->protocol = eth->h_proto;
-+	skb_set_network_header(skb, nhoff);
-+	skb_set_transport_header(skb, csum_start);
-+
- 	return 0;
- }
- 
-@@ -1281,7 +1352,7 @@ static int __xsk_generic_xmit(struct sock *sk)
- 			continue;
- 		}
- 
--		err = xsk_skb_sw_csum(skb, xs->pool);
-+		err = xsk_skb_csum(skb, xs->pool);
- 		if (unlikely(err)) {
- 			xsk_drop_skb(skb);
- 			goto out;
--- 
-2.43.7
-
+Thanks,
