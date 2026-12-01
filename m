@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796110444;
-	b=p73ZHkVvyjW4gs1U9wSqQeRtAoEEwbb4OudJeOUb7wBeqABzBwAxK7uhZOdcjGNr3C0y
-	 l7r/MKCXjy+TKnVaZRa5l3S0Pac70w6mDM7JdgVs0FMzHzJ9lhlNplYGSMbZKiYLib7il
-	 vE/CRH6UIrwKDBFntJtxH0TBeo9xwrIlqJlU0QeipiGVdqIP0faSYxA0iYxI0oiwCqcap
-	 EocgsWfhJqs25G7DESTSZuMxXrRx9yrqAeCPMlAHxYCgsGvuu/M5LWjR1oR6JvS9WzCvK
-	 hQhyKZe4JCkMRk2xJg5Sf8fYTMyGPmL7eCgJWwVdTv4yCX7iVdo05OKXO4kexE9imeQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110444;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DJ+Ys76y5h6I8yIdhZq5p8BnJFObqHG2mKKZ2oa1AoE=;
-	b=BfdvBSQaxFCrakrDAZK0vo5HSXFfHNGKZziRJ+DukqOJdiSqQbx6Mj6Js+3dkAW+MzR3
-	 C8brgebRAoBdnM1uU6IZnQE1WGj1GhOQUS3gDeZUvJgchHvNZozu4D59vwr9DO4piX8mo
-	 B0j+4zrHRMHOSW1ilOe8R6yqZMnMjQmJxdk9PzyKgpqRaU0ro2g1Z7I04IpwWxAJYD/hG
-	 kxhzayytkDZ7nbND/fF/68eIfpwCFSj0IUiZIXDPHwv4UH0InkBgN6iodgS9/zoJQKjoE
-	 PVTJ71UVsth4MTpC0VsKsbsxGz50bKoszgfTrKzdYuR7/EgiqY3728xX74gcnl+NY7A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H86YrGM3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5ED606A33A;
-	Tue,  1 Dec 2026 07:34:04 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H86YrGM3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796110444;
-	b=wjUvg6gcJSrta+0Bs0SsvlmH/+vLjGiUNUuF6G7Z8YaL6joF5tZPjcu/xWPcsMM6Hdsa
-	 YH+OVeII5Ca8BIQBYc8NzLanLxxpkQOTqm/PprQGrvzWjCKo5WELXn5usJ1DWOc4PsfaQ
-	 nnmms29nSokwzjSmsnDfTZjnaklR4IlGv5LvOfMPyYrqMoRnIEmRK0JzKJOowCFGvUioK
-	 xpXfns8S+5woc1pHnTfFlqSXCI1Yfqsd5amlZyvQgPQ27mg29GN8VKztAYY4lxQ5Xobs/
-	 AWXE7QPD/PQ4kwD2nnaD8j+D/+mvlMXBHLBQmxyd3MnqKsRqqhA7Ix65ZfE6YNn2/ig==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796110444;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DJ+Ys76y5h6I8yIdhZq5p8BnJFObqHG2mKKZ2oa1AoE=;
-	b=FgRnl0l/R0B/R9dOXbyHFsnEzeuLppuUlXuTbIbwEOniehIzbVdv5s+1vH1VhcNGRIfJ
-	 SZdmZqTWpweKtO9MaQdBjbDeea6DsFCQbbLpwMnQAOBXItIBoJuI6eP9UrJo8bCGfNE3T
-	 ReOY5Fjp1hvRtMhCXnWb5fedeYxunwzLWCdtpDJlqGAJ4StKFhG+Hw9UaXjskbNWdDTRs
-	 2LUBt5gQ1BQv/vsQ8SMc/09xyDAEpWE7cctrrXrD9ziCTIMG8RAMRTLGWzM4uR0M8poAl
-	 ucA/I2VefjJdDBznkY4RvQqTVswpIuI6tMmgBNPBghlGetx2iA6DT9J3adUg7o2tS9A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796110462;
+	b=GKllFs1vMBmciWimT0la4tGfK6pt6sKV6Jl1RbOmwpoVxa/5FaS2OQh2+wB3U9jdcd6W
+	 pCapziHkZBBslK/b2BnXS8Nfm8AGXemrTWkUSWHsaBm3LKqHPCCEpBVKlYSsDnWWFnHwq
+	 rd43osklo8hcnMrNk915J9o+9f6uUxUT9VhiG0nXYnDdGidKtC5WT/SQV3hkYtW8kgWK/
+	 5OGcORqc6YlkH14z1Drb4SLk1TLGUOh4RHHUB3RQtCV2l+5R0MDsLe3G4HlPHxp3ie/WZ
+	 H597ozYRujcWT3ZWgatNvjNWXmctxruoxbChVGTmEEOkWNK2yn6/wgFjsLaNYnhPLdg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110462;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bEtYVBPnetlu+mkT/eB9yST4JrqgOiDIGUxKuUjNecw=;
+	b=Gypn1jBMNQUzk80EXy6Y9Q63tKfsla7nyu8A+7qxDEMICT3OtUYtlRXpilo52O0iszyX
+	 9G8/zMN4q+6UWgqPPSdstuH2ZlBHwCW54C5o101NAX3DEt58m88XPKFbsUrfsuUmi6HkC
+	 gk9NCMx3I/ZZYRkyoOt6uhTtdiQobo3tQto2H3Ta+CDaMrvu/ITwwikGVsMskyuib94dW
+	 Jic0ej84EBdb4vgLVfCTu7xceEC5nPINVYRZB/XRWLoJa9z9WPFA4QEKceW2Dcsny1MO+
+	 jCrPUBxe2fEV/9/JaKnLNWpggNx6KMf87Eebhoj/1aaIGixpFNzZw2QRI20T4WJs8vw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I3EdOUWi;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C9C581F000C1;
-	Tue,  1 Dec 2026 07:34:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796110444;
-	bh=DJ+Ys76y5h6I8yIdhZq5p8BnJFObqHG2mKKZ2oa1AoE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=H86YrGM32ZtQR7ZqKHQvBSSnG/RKRkajjMm9mdLCAc/p1aSaE60pPyZWS6M1dYUjh
-	 e11/ExQqam7imYOeROmkhRi44Eifq/+uvb16oIRqKHy6aM22QYw8yFk2sdMVhyi5G8
-	 4ntobHwT/Ud8/dSwfDqKmoaqb3+zyrAYMwf4oLzmQi7c/vNcawHTSNFsOoU9qzqXLg
-	 UE1LevgXET1Vl+hu7qGumk8HAmfpHeBX7VAEwaeuuPg6P+l1Xnv+yaPK0Z7uyRW6LN
-	 D1F2eXUASGg9unpnhQdbiDJ82vEor7i8WShIRyGiD7xx8X6eiMjN+43TW1pbes5Wis
-	 7NRGIgrSmdmew==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2CE7F4EC3C;
-	Tue,  1 Dec 2026 07:34:02 +0000 (UTC)
-From: Athira Palliprath via B4 Relay <devnull+palliprath.chromium.org@kernel.org>
-Date: Tue, 01 Dec 2026 07:33:58 +0000
-Subject: [PATCH v2] mmc: sdhci-pci-gli: GL9763E: Fix LPM ordering and
- restore hw settings on resume
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A68606A33B
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 07:34:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29A68606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I3EdOUWi
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a2761c69fbso19153308c88.0
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 23:34:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796110460; x=1796715260; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bEtYVBPnetlu+mkT/eB9yST4JrqgOiDIGUxKuUjNecw=;
+        b=I3EdOUWibzDRRt1q7fwF19TREFvllCd0PQiRUK5uMZyWkUpb4mvCARDpF8JVfus5b8
+         +Frzi8eOcuFMO+5E/O1ZVHHZ5tdP9iU2o6VcMD69gpOScpFApCrd4hICMPqPgqvQltpV
+         J04WgYDr67l+Cl1NQziQkOl2VatD79nJ+tyjE/BDyYAM0EU9Ts6w4negW3Pyrtzc2pTq
+         8LlB6r2r0Bpd60KoEOgP/pzZlknF6P5AXVM5RQ3jyyGaKqrTJ01yjppPTS8V1OBh07X+
+         UOifHznzj3kQ7K3khNY81K7SuTH01t8LNJnfz3ybjMYdnJ18j2owh27M6d1QggYkjonW
+         /bFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796110460; x=1796715260;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bEtYVBPnetlu+mkT/eB9yST4JrqgOiDIGUxKuUjNecw=;
+        b=UK+dg5wIFSjO2fbYfBoCMmnAZ5c8IlV5eOqzE+akWZnjhJxKVHbHDdpp+jBIDgJfgE
+         zElJ3NNErx5oxzTAuNTWxc/1DN0vLlOPo9YriVvI2DaDICLcDVDONWndYv9XAaCc/y8D
+         1GvZ1EpPON+VcD4Ha600erIzMxaSoNZDfzCxksU4c76vmZKH71F4QBQIPeKMfYN0qqwX
+         8l1OnZTP53XsTdyqAPYCFQmgPa21BoNGTkrWgiw8ccn8L7/+gMaZAtA1i4hAhMOsWoQY
+         RokT0ndiXrRc0khga04qEYCYds0h+4rkdYcKT9/9vI9irpcHth5/ibcRIx3nY82oUYnz
+         Me3A==
+X-Forwarded-Encrypted: i=1; AL+hErGodHbd47IRIwRhGzGV0nkqjjJrYxHa9K96F25LuC2DTStBZ9o3LZzrLW8h/FMAAWY8qk/8bUE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9PO2igSfCazr6cE++OxV8ZRXJ68WE9aE9wBBvC9ZL/8NQiIh32
+	t4pj+yYp1nM42ZdyX4E0cFgKTFhJ4Rhf2J/wbHqjMbmpBo746LCF66OZ
+X-Gm-Gg: AZFdTZdMBZxBrUfL5JD3i795X2YxLXVf8ppW6Z0W2SRhoIWfM0Meu8OPiqenArPwvZD
+	Unw9nJrZMibosfjWdKjS3HhA8zACyvZ3lJIiBL5M8tyKOOSuk27uEoHSONHO1RZdlTsa4AHgSpH
+	Es8mTnA9ZqF8jJXL8A4rA4k3fvZvjFS+MkmH25QJSqlx+hnxvzziN4FDujbGlinKMLZObzSZoTU
+	VCg1ekZPvNq2zVz06j6jKRnuPlYJmBGtVi9yHOyF12VfwCDCRrWtGLBOZQhM7iUQNa2LvVV5OZ/
+	VubHB45f0AdyrL+Ho6YPqyA6WgwRn5jVvVhKDN4QRcdG95BZG2MhVkVdmMzwY6UAHeilxOhYJ1a
+	rB5G8HpW8kdacXusyrhGQmQdE/eKAwAjuip8IAgYKAOTdwGHfLPrbMbmf1WrU+KfW2QFWwwjHqN
+	YK+JWUOYg/8oH/++tbYpBBmHlgw4jkIaL50dwXFkRdRbs+neQGiAQwExFWzlWGYrbvHvz+PqgGo
+	DT0YYaXsiZ6IY0mk4qNX1o+u1SF+M6IVd2tNdqyaQtaRCj5eH8ioWe/qNgv12e8Ru6k0r1OzS4v
+	6RRQZUrYnjguGjEmhXnegn5CBGBjELgxjcGE+epSNsLyuLvisg==
+X-Received: by 2002:a05:7022:ea45:b0:1b5:31db:cc3e with SMTP id a92af1059eb24-1b5568b2b4bmr31493319c88.11.1796110460055;
+        Mon, 30 Nov 2026 23:34:20 -0800 (PST)
+Received: from Mac.lan ([2409:40d2:2011:872e:f431:a5dd:a675:986c])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672ce402sm100438879eec.16.2026.11.30.23.34.16
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 23:34:19 -0800 (PST)
+From: Tanuj Sharma <ertanuj96@gmail.com>
+To: pkshih@realtek.com
+Cc: security@kernel.org,
+	kvalo@kernel.org,
+	linux-wireless@vger.kernel.org,
+	stable@vger.kernel.org,
+	gregkh@linuxfoundation.org,
+	Tanuj Sharma <ertanuj96@gmail.com>
+Subject: [PATCH v3] wifi: rtlwifi: fix P2P NoA bounds check using truncated length
+Date: Tue,  1 Dec 2026 13:04:12 +0530
+Message-ID: <20261201073412.83583-1-ertanuj96@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <4999a75ee6e24db18c019bb6e5fcda6a@realtek.com>
+References: <4999a75ee6e24db18c019bb6e5fcda6a@realtek.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,192 +101,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-gl9763e-lpm-ordering-v2-1-85e6bfac7f62@chromium.org>
-X-B4-Tracking: v=1; b=H4sIAGZ4DmsC/4WNTQ6CMBBGr0JmbY1T5aeuvIdhIe1QJgFKpko0p
- He3cgGX70ve+zaIJEwRrsUGQitHDnMGfSjADo/Zk2KXGfRJV4i6Un40dXUmNS6TCuKyPXtlXVk
- aNH1jrYasLkI9v/fsvc08cHwG+ewvK/7WP8EVFaoaLWF3Idc15mYHCRO/pmMQD21K6QuFVdt3u
- wAAAA==
-X-Change-ID: 20261126-gl9763e-lpm-ordering-cd55919f8cc2
-To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-mmc@vger.kernel.org, 
- Victor Shih <victor.shih@genesyslogic.com.tw>, 
- Ben Chuang <ben.chuang@genesyslogic.com.tw>, 
- Sven van Ashbrook <svenva@chromium.org>, Tomasz Figa <tfiga@chromium.org>, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Athira Palliprath <palliprath@chromium.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796110441; l=5639;
- i=palliprath@chromium.org; h=from:subject:message-id;
- bh=gMIYpQDU6ivmc0g1/TexZyA30GTV8PG/yXa/urssUQs=;
- b=XDgqGDpiO04/762b45I/5mo/y2yygU+4gx/fc7PWHkyLqWR4+1y0tgT4oOjvZjR1r75qcrjro
- rr7rXGWRZihA2E4H4CYP0zWjnuZInicmY9VK3st//Qgq6euyvYV/prf
-X-Developer-Key: i=palliprath@chromium.org; a=ed25519;
- pk=tumKET4w5oWCmHTf0TugEzwRThbeZ+jP/wMfBOM/w9U=
-X-Endpoint-Received: by B4 Relay for palliprath@chromium.org/default with
- auth_id=1651
-X-Original-From: Athira Palliprath <palliprath@chromium.org>
-Reply-To: palliprath@chromium.org
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Athira Palliprath <palliprath@chromium.org>
+Both rtl_p2p_noa_ie() and rtl_p2p_action_ie() parse P2P sub-elements
+whose length field is 16 bits (little-endian at bytes 1-2 of each
+sub-element header). The code reads the full 16-bit value into noa_len:
 
-In gl9763e_runtime_suspend() and gl9763e_suspend(), LPM negotiation is
-currently enabled before SDHCI/CQHCI MMIO register accesses finish, and
-in gl9763e_runtime_resume() and gl9763e_resume(), SDHCI/CQHCI MMIO
-registers are accessed before LPM negotiation is disabled. Because the
-GL9763E has known hardware ASPM/L1 exit and replay-timer issues when
-accessed while L1 negotiation is enabled, this ordering allows the
-controller to enter L1 mid-transition and become inaccessible (0xffffffff
-MMIO reads).
+    noa_len = le16_to_cpu(*((__le16 *)&ie[1]));
 
-In addition, gl9763e_hw_setting() (which programs AXI_REQ, L1DLY,
-HS400_RXDLY, and masks the AER replay timer timeout) is only executed
-during probe and is not restored after D3cold or a controller reset.
+but the bounds check only uses the low byte:
 
-Fix the ordering so LPM negotiation is disabled (and gl9763e_hw_setting()
-is re-applied) before touching SDHCI/CQHCI MMIO on resume, and LPM
-negotiation is re-enabled only after MMIO accesses complete on suspend.
+    if (ie + 3 + ie[1] > end)
 
-Fixes: f9e5b33934ce ("mmc: host: Improve I/O read/write performance for GL9763E")
-Fixes: 1202d617e3d0 ("mmc: sdhci-pci-gli: fix LPM negotiation so x86/S0ix SoCs can suspend")
-Fixes: 340be332e420 ("mmc: sdhci-pci-gli: GL9763e: Mask the replay timer timeout of AER")
+When the high byte (ie[2]) is non-zero, the bounds check passes with a
+smaller value than the actual length, allowing the inner NOA descriptor
+loop to read up to 26 bytes past the validated region. Use noa_len in the
+bounds check to match the actual length used for parsing.
+
+Additionally, the while loop condition 'ie + 1 < end' only guarantees
+ie[0] and ie[1] are readable, but the le16_to_cpu read accesses both
+ie[1] and ie[2]. Change the condition to 'ie + 2 < end' to ensure the
+full 3-byte sub-element header (attribute ID + 16-bit length) is
+accessible before reading.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Athira Palliprath <palliprath@chromium.org>
+Fixes: 26634c4b1868 ("rtlwifi Modify existing bits to match vendor version 2013.02.07")
+Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 ---
+Changes in v3:
+  - Fix the Fixes tag to point to the commit that introduced the
+    vulnerable code (Ping-Ke Shih)
+
 Changes in v2:
-- Disable LPM negotiation before calling gl9763e_hw_setting() in both
-  gl9763e_runtime_resume() and gl9763e_resume() so vendor config registers
-  (such as L1DLY) are not modified while LPM negotiation is enabled.
-- Read back SDHCI_CLOCK_CONTROL in gl9763e_runtime_suspend() to flush the
-  posted MMIO write before enabling LPM negotiation.
-- Link to v1: https://lore.kernel.org/r/20261126-gl9763e-lpm-ordering-v1-1-71ce1b4edb89@chromium.org
----
- drivers/mmc/host/sdhci-pci-gli.c | 58 +++++++++++++++++++++-------------------
- 1 file changed, 30 insertions(+), 28 deletions(-)
+  - Use 'ie + 2 < end' instead of 'ie + 3 <= end' for the while loop
+    condition to match the existing coding style (Ping-Ke Shih)
 
-diff --git a/drivers/mmc/host/sdhci-pci-gli.c b/drivers/mmc/host/sdhci-pci-gli.c
-index 66452ed8c..5e62d3762 100644
---- a/drivers/mmc/host/sdhci-pci-gli.c
-+++ b/drivers/mmc/host/sdhci-pci-gli.c
-@@ -1880,12 +1880,14 @@ static int gl9763e_runtime_suspend(struct sdhci_pci_chip *chip)
- 	struct sdhci_host *host = slot->host;
- 	u16 clock;
- 
--	/* Enable LPM negotiation to allow entering L1 state */
--	gl9763e_set_low_power_negotiation(slot, true);
--
- 	clock = sdhci_readw(host, SDHCI_CLOCK_CONTROL);
- 	clock &= ~(SDHCI_CLOCK_PLL_EN | SDHCI_CLOCK_CARD_EN);
- 	sdhci_writew(host, clock, SDHCI_CLOCK_CONTROL);
-+	/* Flush the posted MMIO write before enabling LPM negotiation. */
-+	sdhci_readw(host, SDHCI_CLOCK_CONTROL);
-+
-+	/* Enable LPM negotiation only after SDHCI MMIO accesses complete. */
-+	gl9763e_set_low_power_negotiation(slot, true);
- 
- 	return 0;
- }
-@@ -1896,6 +1898,13 @@ static int gl9763e_runtime_resume(struct sdhci_pci_chip *chip)
- 	struct sdhci_host *host = slot->host;
- 	u16 clock;
- 
-+	/*
-+	 * Disable LPM negotiation and restore vendor PCI settings (lost across
-+	 * D3cold/reset) before touching SDHCI MMIO registers.
-+	 */
-+	gl9763e_set_low_power_negotiation(slot, false);
-+	gl9763e_hw_setting(slot);
-+
- 	if (host->mmc->ios.power_mode != MMC_POWER_ON)
- 		return 0;
- 
-@@ -1916,9 +1925,6 @@ static int gl9763e_runtime_resume(struct sdhci_pci_chip *chip)
- 	clock |= SDHCI_CLOCK_CARD_EN;
- 	sdhci_writew(host, clock, SDHCI_CLOCK_CONTROL);
- 
--	/* Disable LPM negotiation to avoid entering L1 state. */
--	gl9763e_set_low_power_negotiation(slot, false);
--
- 	return 0;
- }
- #endif
-@@ -1939,21 +1945,19 @@ static int gl9763e_resume(struct sdhci_pci_chip *chip)
- 	struct sdhci_pci_slot *slot = chip->slots[0];
- 	int ret;
- 
--	ret = sdhci_pci_gli_resume(chip);
--	if (ret)
--		return ret;
--
--	ret = cqhci_resume(slot->host->mmc);
--	if (ret)
--		return ret;
--
- 	/*
--	 * Disable LPM negotiation to bring device back in sync
--	 * with its runtime_pm state.
-+	 * Disable LPM negotiation and restore vendor PCI config settings
-+	 * (AXI_REQ, L1DLY, HS400_RXDLY, AER replay-timer-timeout mask) lost
-+	 * across D3cold/reset before touching SDHCI/CQHCI MMIO registers.
- 	 */
- 	gl9763e_set_low_power_negotiation(slot, false);
-+	gl9763e_hw_setting(slot);
- 
--	return 0;
-+	ret = sdhci_pci_gli_resume(chip);
-+	if (ret)
-+		return ret;
-+
-+	return cqhci_resume(slot->host->mmc);
- }
- 
- static int gl9763e_suspend(struct sdhci_pci_chip *chip)
-@@ -1961,28 +1965,26 @@ static int gl9763e_suspend(struct sdhci_pci_chip *chip)
- 	struct sdhci_pci_slot *slot = chip->slots[0];
- 	int ret;
- 
--	/*
--	 * Certain SoCs can suspend only with the bus in low-
--	 * power state, notably x86 SoCs when using S0ix.
--	 * Re-enable LPM negotiation to allow entering L1 state
--	 * and entering system suspend.
--	 */
--	gl9763e_set_low_power_negotiation(slot, true);
--
- 	ret = cqhci_suspend(slot->host->mmc);
- 	if (ret)
--		goto err_suspend;
-+		return ret;
- 
- 	ret = sdhci_suspend_host(slot->host);
- 	if (ret)
- 		goto err_suspend_host;
- 
-+	/*
-+	 * Certain SoCs can suspend only with the bus in low-
-+	 * power state, notably x86 SoCs when using S0ix.
-+	 * Re-enable LPM negotiation to allow entering L1 state
-+	 * only after CQHCI/SDHCI MMIO suspend accesses finish.
-+	 */
-+	gl9763e_set_low_power_negotiation(slot, true);
-+
- 	return 0;
- 
- err_suspend_host:
- 	cqhci_resume(slot->host->mmc);
--err_suspend:
--	gl9763e_set_low_power_negotiation(slot, false);
- 	return ret;
- }
- #endif
+ drivers/net/wireless/realtek/rtlwifi/ps.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-base-commit: d2616724e01132376c78872b8324f38659af9f28
-change-id: 20261126-gl9763e-lpm-ordering-cd55919f8cc2
+diff --git a/drivers/net/wireless/realtek/rtlwifi/ps.c b/drivers/net/wireless/realtek/rtlwifi/ps.c
+index 6241e4fed4f64..807d88fc5c6bc 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/ps.c
++++ b/drivers/net/wireless/realtek/rtlwifi/ps.c
+@@ -720,9 +720,9 @@ static void rtl_p2p_noa_ie(struct ieee80211_hw *hw, void *data,
+ 		return;
+ 	find_p2p_ie = true;
+ 	/*to find noa ie*/
+-	while (ie + 1 < end) {
++	while (ie + 2 < end) {
+ 		noa_len = le16_to_cpu(*((__le16 *)&ie[1]));
+-		if (ie + 3 + ie[1] > end)
++		if (ie + 3 + noa_len > end)
+ 			return;
 
-Best regards,
--- 
-Athira Palliprath <palliprath@chromium.org>
+ 		if (ie[0] == 12) {
+@@ -815,9 +815,9 @@ static void rtl_p2p_action_ie(struct ieee80211_hw *hw, void *data,
 
+ 	rtl_dbg(rtlpriv, COMP_FW, DBG_LOUD, "action frame find P2P IE.\n");
+ 	/*to find noa ie*/
+-	while (ie + 1 < end) {
++	while (ie + 2 < end) {
+ 		noa_len = le16_to_cpu(*(__le16 *)&ie[1]);
+-		if (ie + 3 + ie[1] > end)
++		if (ie + 3 + noa_len > end)
+ 			return;
 
+ 		if (ie[0] == 12) {
+--
+2.43.0
