@@ -1,92 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143843;
-	b=rGCmXmLT4/9GwIs4D2Tfs1lABD9lP9LVfYg5KfoGzTE2s+zU/I3E634Fd/WthcRg7rjc
-	 QL8rbWP339K4qflMLGCCfzb8COgR0xaVR08trBv/oq2AwdQRPvIV3njaFCs/ebq6MA+1B
-	 WQbcAazOyiSIId18MuT9xrfJFsF3pp9kF2McN/WlDr9z8vVpaJKm8CeOJIggAVSh4Xb8Q
-	 nroKZ2njC8si/HJMOqPZ4iEX5b54qGiZgKhZBX+e6W5CXiZUjtkAnupRchTETMMPQCwUL
-	 s79I0L+tflvLLP643R31MWfjJ3xHAnkV6WtTWBCiPVp35VBrqifrwmjLiXIgzqLxAgw==
+	t=1796143860;
+	b=gYP3CoMjiP6LpljLwCxBPNUhltxLh8fCH+lt93tdbXc5cwR5HdiroDbSGjBQ7koP+IRr
+	 Nxtah6fU6TvgU5aDlOs9eqSf+zl2DdUFFmTHJIdkzy8MYgC18e2EAT9ikqvVijo1rire4
+	 VBr907PZ2vKVbrfNE1xQtM3R2urI+zs05/Fe1HqnfS1SJ7jWPJYIiyHBo2ZZCokLxlKkn
+	 v7hmtzQC2MvkpeBQE3Y/4OykBZgRCcdS04+8hHj0lCXCG+IdtikDizRG4wVnHjdQJlAAz
+	 /LWoboC4sGxCkd7UbIlRQ/3X+1THXoiZWC0PS8E3FtxMRXqvoSP1wp9y2IImrv8eclQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143843;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hQzLwVtmoSI1Gc6HmP9B0snbvyGsWwLRnJQjO5lxEwI=;
-	b=oJosSqa93CebuZ8OCYIm83uSWWkbnjK4kS4K9wTmmg7s4wbYfY+p07e5e6IKFfH5ri5z
-	 Or/19yxB8bkdGqLbk+OEnSi5ymUyWp+lj2/jNZl5gL6zVGAPhyMhPSP9WzUCH9kEa/6ps
-	 strYoqEAoOZX0Q4bEgf8BV7XJNNzhu/S6ydZfvAoIrZjU7FA081Ivcf9mEQpMZCIFP8i7
-	 EyNN1dxqiVPU2GNNrx8LmzASo+uAN2hejA8uxs5KBH+lUHy2SzhJZvGlH9naT/F3pxfgE
-	 MO3u2mz7yDoX/3y5SLKscbDq6AYI6vn6/fVgz60I+EfYG9sY2nD3K52CIXHhkMxn4hA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143860;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ubLqR1HXTEyNkXhzLtgzai/Ot5he8Y8AW/ql6ZIUv8E=;
+	b=GYCXDGGqqzar8aLrt2sbXui8bevN3NP4x/LjiD47tV7fjVV4lb0eEvjb9ARgQHOJPBUp
+	 8eIxg80gFBf/JkXLPs1OdjzqdAWiZ9IUjazorY83d9pOoJwY3MyOFEGIyr/14gpzZNRdf
+	 F/7QoIWV/1YVQWigaKonqn82nK/eeOM2frvJpas97cUKMs9nWH2eMRnUwrMOYYPSWzkrn
+	 55/7tc/cPBvona+JcfKD59HTYab7vfS/qILM8TO5o/qq+z+W/+hz8MypAE9MP0jg1ehvR
+	 X5McnEVFzmLH3cfSxbyPkvEX2cQ7sfOGz5zkweqxrgucIVWUpGHezPq146le0+ccAMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zYJ/En/O";
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=P+jSzzga;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E313E606A330
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 16:50:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E313E606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAA05606A31A;
+	Tue,  1 Dec 2026 16:50:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAA05606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zYJ/En/O
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38190551625so22485217eec.1
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 08:50:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796143842; x=1796748642; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hQzLwVtmoSI1Gc6HmP9B0snbvyGsWwLRnJQjO5lxEwI=;
-        b=zYJ/En/OxKC/yNvME5DjnQYMgHUEIA8XqtialbfcIwLRAwB90wZiha+Uf4nPMeroV4
-         Ig++S5Fh5n/DFbEY4EJVgB7z0oRuXoYlEsrrOOUyjPsNbGa+Vogg+tvsaVsM2bffcR6L
-         0BlrCCO7XQvcs/7IHrn5diD1Jx/0hG3kUGhLmMWVSWl9y0WhpJnAQwoV15FipN5A2/tw
-         ZV1FTbmaHjzdq0HLa7O/n1LY8l53APG+4qx0gExLjEn6jplAcHmuKYR5NHVp5icchaJL
-         Vh+vLrPd13/CRk13jGerV90viCZ8ymRw5hfFm5TpClCpW7c3wEWPeTOW3WFFRj22Ls5X
-         w2uQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796143842; x=1796748642;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hQzLwVtmoSI1Gc6HmP9B0snbvyGsWwLRnJQjO5lxEwI=;
-        b=zfzlnyuVhnRVqOeaCiiJYbGdiL60GymNCfFBRVVLDkj7gcRNbq54ICVezrbtrCDSif
-         YO7OMOMGOdxaEXJXfsl6CNF/dxRrl+BHeNoA4CIpa1eOOwD4o82jICUJQzDFbdxDEXcV
-         d8mqk39jB5jEbWMpvx+9opnVffpHfP9Q2lmjpgNST1DeHhhjXb6aEjMREBOgVYJJlWxp
-         OWq6VszZnT8a8YR+uT7r0Ej7rWTEwLCnobH1agziAKMK5h56NvRy9InnqflnUGrjO1vT
-         6NGINpT2XbKTCbsbZAKTCvM28ed42LwdBqAfmtIfqD+KcjC7UP2BEccPv0Kll9c7LcYM
-         3skQ==
-X-Forwarded-Encrypted: i=1; AL+hErFsBeYLiYLcbgyYiAdjKHoZ18XaNAH89PadWBulD1FVTwtvTLqxbIqObDiEQmhZNWe6RfNwmM4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/sPX3eiis5Pucv4ZHl3lDtAY7hQt3mXfElQohLKfRqWOV7nrqX
-	l+6uIm1nzDFqAUmsWzp/5Fnp3CuOnFoRpeKRNTlg71L6imYDCx6ksC6Ie4X5
-X-Gm-Gg: AZFdTZeNoj5153CxRbYWHiTIRf2+buwKh5OLKildTuIxoMzZxAZDq4lwfCOGZaa+XJf
-	YBeiY5Z0nXZ1zbJQKe6kineLSyCrglXVjI4tPJc0hAqdizTdc+RdVWCIB1Ee1TNyPLJV6tIdcxV
-	gqsg1o+iuFg1Pz7ATcC1dZS9AbizfM4F4XRkuOUOmGKZE+UR8xHwyjirOA1sZe5tJJfiCMRwkju
-	+ObK1fNGUmAVZIfjGkZuVnJT7JklgnTRDw8/zac4krhQ+I+NW90WmVxrcqNpHI2tt8lDS7SgV9O
-	ug70GLXP3ABaP7z/V7oDy+aFTlsGo4s6v23tccpzO8zU/f9WWhQpLJafjlx1Mfprs/azEmYFf/v
-	5B24KvBKDW2G71X6fn2j1nY4eSbnyISNXinQ8ka9stu5P7VcagSSI/CJKfSuHcHdS8b+BPRYqZY
-	D08b4YwXJpL4OTX+O/tdw6jIrt1yhp+9xtJfHKEOTNwfH/alWdOQw0NRnhUCGS/wdQsbNLPYvct
-	UAyLLp0jrmhJVymeABQ/c5kJILH3mdamc45MozDzsrgf+JFx1yyi1V/nJw2qWfbJcOw4fOJm9If
-	LVuCIK7B5IMIw38W9/C1RF0NKeekNhwm0pTto2sc6Ob/n0g0XE80sNQnI04r6tTGfwqqtg==
-X-Received: by 2002:a05:693c:8956:20b0:36f:551:2bd5 with SMTP id 5a478bee46e88-38570846826mr34852356eec.32.1796143841883;
-        Tue, 01 Dec 2026 08:50:41 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:cdc7:5dd9:6daf:e8c9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385c6830815sm100352936eec.20.2026.12.01.08.50.39
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 08:50:41 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Mike Isely <isely@pobox.com>,
-	linux-media@vger.kernel.org
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=P+jSzzga
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=ubLqR1HXTEyNkXhzLtgzai/Ot5he8Y8AW/ql6ZIUv8E=; b=P+jSzzgadeVoKpamn1rnrkj3jW
+	1XsQ3QexhpGm2W0xnfuHk04elLdRM/N4qW7ZSlKKcXfQLJF4iYP3S/Qj7UUV7fdpcgJePyYoO5PXS
+	sY7Te78LUq6fCZbGq4HukZkEVzzkbN6+XIPN6R7xvOXo0Oexr6Wg4E2b5XwLypSMasE2AagUtI8cT
+	hf+lTxj3JnjXUwgZO3pJBpK/aFGYLjUloicN2mNfmy9tbL+pVyyA+LyVknl+oXtQUi9ZAVhlVUhQF
+	OPWMQE4RKjDJoGQc70Pc5HEy9YVe4hPF/+lorosrh6GdScfz625uZP4f0bHuBOuQpSrNBeR7Y5AOD
+	wUpLM+uZeMdAL8D7pNXrNuaDc2BslQqZ5Wj+rixdk5N04IH9dpD7jNXqmSBYCGXp8HCy/kM6oY4OQ
+	kQoeDnc/axJLDomQh3TdpiBQyZZChE+gscE2M8W9WaxBUwNAhOgl9s2ta0Ny9rdR3WXWBdOmX4Rmi
+	T6ub7wNe4BqG3aPPJZsJKqX5;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xYR4A-00000000Mcx-3zAc;
+	Tue, 01 Dec 2026 16:50:55 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: Paulo Alcantara <pc@manguebit.org>
+Cc: metze@samba.org,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] media: pvrusb2: Save the class device after registration
-Date: Wed,  2 Dec 2026 00:50:35 +0800
-Message-ID: <20261201192850.b56218ce3236.pvrusb2@gmail.com>
-X-Mailer: git-send-email 2.50.1
+Subject: [PATCH 0/5] smb: client: don't sleep through reconnects and umount
+Date: Tue,  1 Dec 2026 17:50:41 +0100
+Message-ID: <cover.1796142565.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,42 +74,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-class_dev_create() saves the new device in sfp->class_dev before
-calling device_register(). On registration failure it drops the device
-reference, but the saved pointer remains available to class_dev_destroy().
+Hi Paulo,
 
-Assign sfp->class_dev after successful registration so that teardown
-only acts on a registered device. Keep the existing puts on the error
-path, including the one for the USB parent.
+these remove fixed sleeps from the client's reconnect and shutdown
+paths, which delayed e.g. an umount after the server or the local
+address went away:
 
-Fixes: 3117beec7e43 ("V4L/DVB (4316): Check __must_check warnings")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested on arm64 with GCC 14.2 and W=1 against v7.4-rc5.
-No hardware or runtime test was performed for this revision.
-Earlier parent-reference fix: 02421d7278e4 (already in mainline).
+  - The reconnect loops slept 3 seconds between attempts, also when
+    the server was already exiting; wait on server->response_q
+    instead.
 
- drivers/media/usb/pvrusb2/pvrusb2-sysfs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  - clean_demultiplex_info() slept 46 seconds if mids were still
+    pending; wait until they are gone instead (with the same maximum).
 
-diff --git a/drivers/media/usb/pvrusb2/pvrusb2-sysfs.c b/drivers/media/usb/pvrusb2/pvrusb2-sysfs.c
-index 678e069b4c92..76f6aef16161 100644
---- a/drivers/media/usb/pvrusb2/pvrusb2-sysfs.c
-+++ b/drivers/media/usb/pvrusb2/pvrusb2-sysfs.c
-@@ -627,7 +627,6 @@ static void class_dev_create(struct pvr2_sysfs *sfp)
- 
- 	class_dev->parent = get_device(&usb_dev->dev);
- 
--	sfp->class_dev = class_dev;
- 	dev_set_drvdata(class_dev, sfp);
- 	ret = device_register(class_dev);
- 	if (ret) {
-@@ -638,6 +637,7 @@ static void class_dev_create(struct pvr2_sysfs *sfp)
- 		return;
- 	}
- 
-+	sfp->class_dev = class_dev;
- 	sysfs_attr_init(&sfp->attr_v4l_minor_number.attr);
- 	sfp->attr_v4l_minor_number.attr.name = "v4l_minor_number";
- 	sfp->attr_v4l_minor_number.attr.mode = S_IRUGO;
+  - Add cifs_server_wait_exiting() and use it for the other sleeps in
+    the demultiplex thread and for the replay back-off.
+
+  - Soft mounts give up waiting for the reconnect once the next
+    reconnect attempt failed with a local error (e.g. the address was
+    removed: -EADDRNOTAVAIL, -ENETUNREACH, -ENETDOWN, -ENODEV) instead
+    of 10 seconds per target; short outages like a server restart
+    still keep waiting.
+
+The fixed sleeps are gone for all transports. Giving up early on
+local errors works for TCP now; for SMB over RDMA it needs smbdirect
+to report such errors, which comes with separate changes for
+smbdirect.
+
+These patches were developed with the help of Claude (Anthropic),
+which was used for code analysis, writing parts of the code and the
+commit messages. I reviewed all changes and take full responsibility
+for them.
+
+Base: paulo-linux/cifs-next (f5ed6b20ad03).
+
+Stefan Metzmacher (5):
+  smb: client: stop waiting between reconnect attempts once the server
+    exits
+  smb: client: wait for pending mids instead of sleeping 46 seconds
+  smb: client: add cifs_server_wait_exiting()
+  smb: client: use cifs_server_wait_exiting() for the replay back-off
+  smb: client: soft mounts only wait until a reconnect attempt failed
+    locally
+
+ fs/smb/client/cached_dir.c |  2 +-
+ fs/smb/client/cifsglob.h   |  5 ++++
+ fs/smb/client/cifsproto.h  |  2 ++
+ fs/smb/client/connect.c    | 61 ++++++++++++++++++++++++++++++++++----
+ fs/smb/client/file.c       |  7 +++--
+ fs/smb/client/link.c       |  2 +-
+ fs/smb/client/misc.c       | 46 +++++++++++++++++++++++-----
+ fs/smb/client/smb2inode.c  |  6 ++--
+ fs/smb/client/smb2ops.c    |  8 ++---
+ fs/smb/client/smb2pdu.c    | 28 ++++++++---------
+ fs/smb/client/transport.c  | 16 ++++++++++
+ 11 files changed, 144 insertions(+), 39 deletions(-)
+
+-- 
+2.43.0
+
