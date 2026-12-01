@@ -1,102 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147038;
-	b=1naoEQHn4rrVr6OMWsB0e2wFQFDgxubdXj65xn2h1WwRlLgDzEdO9wE8au67tU+XB8Er
-	 PuydGkxTFZHI7L2CqxRnIfGw52cJa6DkQkndXkYWP7lunUZ9xMLH9Qj9n4ciK0qin3B/l
-	 trOU4ENX2RLvvCixEkoVAzUFJLPqNdpZrsXjkyjJLtu0CCh/RiKO2POPELqnPiQ6Xgbu6
-	 2Cb3uRuF2HP+2oHSsr2r5sSPJQ/05JfNnJvraTlHCi9AOI0d4K6eAJNqmEa3PYmk661vY
-	 9WKyPlmgZHdipPWu+wUtTTXxcnYO0WR1T/i/JSrhfD05flATruih2SAaQTzC+IswFew==
+	t=1796147075;
+	b=FZDsm6AJkS4mvjVyvZYK4rrGge+ummN4V12qggBxP/zAYA8NI+FspHig+8xD5IS2H+IH
+	 TXxNUpwQ/qab8/luHK6xOWbq9xwgxSZVdQ9uH5xAOt7wXLnqnoArVGxofk6GcK0hHaXQT
+	 M3m9BTuKTJYK1Q66Qkvn+eYIM7IxUYM7lejS1xpDq6GyBseVGJcfetn7NmKNs3tSZsn6Y
+	 HpjdOBwMzyYx/kpmir9wfcrjZt0ngTQdAy+qscjl1iPjQ2laB/FeMmuKABrh+1xTPoiOe
+	 AEqNbP6GH1aI2VAZwYUK5WoePfvFTGn2dwk65XzuZh5DAtWkKuNLHvWJ8lDs3C3LxfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147038;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=q/2pQoeSXIThvDPDH+yH5+zdtb7GUfIhyna4xnXmd6Y=;
-	b=4WMKR9+SbISwAGBcu1dXm6kwIeSR9Kehpcpc570ywF1HFRelklTym6i1zw/LkAi1KnPc
-	 rlSbVrUGPlpPIZTGpWVyZm2xvI5PSCE7YxXWUZKLwLAf70QwkAxB1gN3ipq/G2/aDKNoP
-	 ro/aN4w8BkUlc5t+d3eM3PQ1bE7DfsrmPtzj5JxZcfJJFvjT7ijOnH/ZEzhm3+VPyA8sb
-	 +9ndlTfz1xWQgQPdZ2TE1tj6O/MXx26N1fr56izTEJhPFR2NREdxuMvBWJ48KVe4ktD01
-	 ZUnqtda61dfyZdsG/KEjl1WHAGIvZdbyy+h4Dji3gAattbzmpAY2xJ05FOG3mCykDug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147075;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BlItISFMpM6oCLe/GgDd1su9442V6QpJvPEzZQnTX9o=;
+	b=cqYhX7Tuw19x5tfxO0WBCsLy9ALNIAUK1DRNt9iiKdqF3RWpmJjsLpLXPlpsL4r7nf6L
+	 sQt6jSUgEUVcwuaSCTD57MhArs2IKrDH7Zm25VsLR+I77Av/+xR48bloL1F4ew5eIb1IP
+	 pWagaq0l6y70Gj0uXxPbnOwGAepndlwHDbSICHiA9FtKr70umNJgUABeMtJQyMoHQQGWZ
+	 IjvzhjqFE1bGwlfjhhmQEOrM4Z5WGTJziZntJI5CWe1ijUg9Rm420zus+csJB+iHcU12S
+	 osb7P0z3GwljB+raHmN+o4EwyD0lXHWYqXIFYkSdns61LBbtQzG9DTOH6yH2pVZvzaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=modal.com;
-	spf=pass smtp.mailfrom=modal.com;
-	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=HIAmZRba;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=bfls9svq;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6D2606A687
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 17:43:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D6D2606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=modal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=modal.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70AED606A32A;
+	Tue,  1 Dec 2026 17:44:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70AED606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=HIAmZRba
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-949589c1495so1087495685a.3
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 09:43:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=modal.com; s=google; t=1796147037; x=1796751837; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q/2pQoeSXIThvDPDH+yH5+zdtb7GUfIhyna4xnXmd6Y=;
-        b=HIAmZRbavCsRX7/bAiD+SGpgHK7tuCsbNEDkdBJKKwiB34/ftl1EfaC1z9Cb/zGmeb
-         XcmvFUC2fGV9vEJ7WGhVFp9yM447gfqJBnT/pPJnKeMC1hgAMzuAyZf6d8h62wymjz3m
-         HThe5YDNdOW7Ms+ntKu6U+Zp8cBrlS9LuqJJkwZg9RM5p+H94l+U44a+UlvlD5KKpEwa
-         bArU5Rx3I6hIrLoG91kUItnlunjPAHG50kBzJkmsOb/bkbTik+oZYDFkhpKMVhbG9oj2
-         SABKQD5tmX21XjwaCPW1yS5FhWp9jvCI1S+mudfEuqCWwLRJ/FUlH6eWkzXc+o1WNhS2
-         EHTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796147037; x=1796751837;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q/2pQoeSXIThvDPDH+yH5+zdtb7GUfIhyna4xnXmd6Y=;
-        b=SIoBU1qihTmXrrqtv3V+DwJKDAxBs6f+7TuWm3Gad46ouNfTMwxVBajYPvGbKr+3MH
-         5/23K66m12Aq2VWYHUhoewb/HvshiC2XrTPKx26fmZ0pxy5rBsjYhRO0L7YQHGRXKgbs
-         9zEYmgd2ZFADDQIkq0FqO5j7rBofc7vkNqVdcoIBOBdje2xe48xvbE89MCFOkVXG6MZE
-         FscVqt+mUSoM93mUdJTOeshtkwytwkfaH2ZvdbixlVrSVj83GJ3Fnkj+eyaCGO303Y3Z
-         EWD0GUiGLpF5Ul7gj/yR8dZxR7NgXQ/vC4ExyB7MR8DDBTLjIbDPzT5omVCozWFQC92s
-         v3Kg==
-X-Forwarded-Encrypted: i=1; AL+hErFeUscMy44YaBDWqq5e+tQ9rt57MmBzF2il84d02O8/9eiaBC8VtJSL3yUCwjGxu7KsGa4mmS4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8PYuJ+qawkj67UgCZZt2DQM1bEvCdLj5zZ2pV8ZXOTENnTB0sX
-	lUG6kNi3Qv1iMGe0wf8CTxSidmk6hG0kmdimAIabvhd8W4hFw7I8dhQEYvUtyoJvdro=
-X-Gm-Gg: AZFdTZc4J3vzlKjdBX4kaHGVXU684vKWnPq9kJXLfrkbGaRK/u/QsC2ScYM44c5XCzr
-	KeoI483AKnfnx1bru6741Fs519itrSvxFZRv4IylLfW6DDfwtY7y5n3EqDfK1Zce8ESayCk/PTU
-	VVmXUqiU6ai35lAK1IS617ogF++xpq5LraD9z8EA/ZvMRWuFQTKWd9oj3vKp05bxIyXcPEAJFVF
-	uPzy0HNkyS09qXCR+fSLYT6UHSDdRo6dHvx3jAYun7pZRXWtRcEsd8LAqWkNjHfe+fhMvVs3G9f
-	8GpaKc+rYwB2NzZ34zhIuAvBm3Bzno2SymI2FtQG390yajY7jyhUQrS/Oa/zGL7MxQMbr3iMDN8
-	miJVrOnM2fKEIo5FGh2fxHVI4EmnI42Zlyo4mFyq9+vZ12lFOOivhMvIyxLlXjYpFKK5+7z/zy1
-	JIJj5Wa/zUKt7yToC9Z95KBZmn3qOUbt2eNHmgzaRDSHRPN1acu26T0VtdRz1kr4XtKhCTlfPiP
-	nT/yXtYLGeZSAXZz+neuQtq2sPp6gyG5Zd932YD/TKzXsX4mL4FNJJAw8hdIG+apM0RnygoEi9P
-	q5XAtPhnvDQljeF35GBZu55rlyquuUzHIyvECmzDqXQVx8Zci0iHFaAHaiV6xLX0giBLHHcdr/Q
-	iA14fQCeueWu2EaXoXA==
-X-Received: by 2002:a05:620a:460d:b0:93f:4d4e:ff6b with SMTP id af79cd13be357-949ba81a543mr6791660585a.12.1796147036948;
-        Tue, 01 Dec 2026 09:43:56 -0800 (PST)
-Received: from devbox-amit-63ec.ec2.internal (ec2-44-214-141-241.compute-1.amazonaws.com. [44.214.141.241])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a017cfb46sm1840863585a.28.2026.12.01.09.43.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 09:43:56 -0800 (PST)
-From: Amit Prasad <amit@modal.com>
-To: djbw@kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=bfls9svq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1796147073;
+	bh=BlItISFMpM6oCLe/GgDd1su9442V6QpJvPEzZQnTX9o=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=bfls9svqpt/2HAIcq+wrLoa7Gps3+KLo+xjcePUTHpvkQPrmcxVlBIg4C/yKPf91m
+	 FVuwE5CO4tsLuqyHmjIh4yjH4EOh1sC1Z9SEDwcS6vqcVOsIzpWZU5C+jxEtTh/IH7
+	 6pj+tah2W/k/z6DbNcQIe9hqqBd/cREVmIk6QZGRISNz5141qIcfKPBaDIPXioulf1
+	 V+qlIIIOuVeyfGrC85uj2LFi5P/J0nLdv/D6idFXbFjBaB5AhduYx15mQ84yE+/Ep9
+	 g0BwNv6/pBM8g9oNB/ezsqEGuavLftXga4TM+lJX5B7NEdkwX97IEb3Jak0wmOlr93
+	 sU6JcW86/Tdcg==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jf7Ys4CXKzYX9;
+	Tue, 01 Dec 2026 12:44:33 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: juri.lelli@redhat.com,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	vincent.guittot@linaro.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	tglx@kernel.org,
+	will@kernel.org,
+	boqun@kernel.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it,
+	tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org,
+	longman@redhat.com,
+	ridong.chen@linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	shuah@kernel.org,
+	bigeasy@linutronix.de,
+	clrkwllms@kernel.org,
+	parri.andrea@gmail.com,
+	m.szyprowski@samsung.com,
+	kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com,
+	linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	oleg@redhat.com,
 	brauner@kernel.org,
-	viro@zeniv.linux.org.uk
-Cc: jack@suse.cz,
-	willy@infradead.org,
-	djwong@kernel.org,
-	alison.schofield@intel.com,
-	nvdimm@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	Amit Prasad <amit@modal.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] fsdax: check the mapped length for all dax_iomap_direct_access() callers
-Date: Tue,  1 Dec 2026 17:43:23 +0000
-Message-ID: <20261201174324.5991-2-amit@modal.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261201174324.5991-1-amit@modal.com>
-References: <20261201174324.5991-1-amit@modal.com>
+Subject: [PATCH v13 02/36] sched/deadline: Replenish a throttled task boosted while asleep
+Date: Tue,  1 Dec 2026 12:43:56 -0500
+Message-ID: <6185d19dee4c142ebaf1294cb1718ee5e6bd6bc6.1796146461.git.mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
+References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,78 +100,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-dax_direct_access() may map fewer pages than asked for, e.g. when a
-device-mapper target ends the range early. dax_iomap_direct_access()
-checks the length only for callers that also ask for a pfn, so the
-dax_iomap_copy_around(), dax_unshare_iter(), and
-dax_range_compare_iter() methods may use memory outside the device's
-returned range. Additionally, dax_iomap_iter() passes
-dax_iomap_copy_around() the remaining length of the write instead of the
-length the device mapped.
+A deadline task can be throttled as it blocks, with an rt_mutex held.
+Its replenishment timer is then armed. A deadline waiter can boost the
+task while it sleeps.
 
-Thus, unshare, dedupe, and copy-on-write writes which cross these
-boundaries can read/write to out-of-range data and corrupt it.
+Commit feff2e65efd8 ("sched/deadline: Unthrottle PI boosted threads
+while enqueuing") lets a boost override the throttle. enqueue_task_dl()
+lifts the throttle of a boosted task, and dl_task_timer() ignores a
+boosted task. This covers a task that is enqueued while boosted. But a
+boost of a sleeping task does not enqueue it.
 
-Check the length in dax_iomap_direct_access() for every caller, and
-limit the length that dax_iomap_iter() passes to dax_iomap_copy_around()
-to the mapped range, so that these out-of-range operations fail with an
-error instead.
+T is a SCHED_DEADLINE task that holds the rt_mutex L. W is a
+SCHED_DEADLINE task with an earlier deadline:
 
-Authored with the use of an AI coding assistant (Claude Opus 5.5).
+  T                                  W                              T's timer
 
-Fixes: e28cd3e50f30 ("fsdax: output address in dax_iomap_pfn() and rename it")
-Fixes: ff17b8df224b ("fsdax: introduce dax_iomap_cow_copy()")
+  uses up its runtime, sleeps
+    dl_throttled = 1
+    start_dl_timer()
+                                     pthread_mutex_timedlock(L)
+                                       rt_mutex_setprio(T, W)
+                                       T sleeps: no enqueue
+                                                                    dl_task_timer()
+                                                                      T is boosted: returns
+                                     times out
+                                       rt_mutex_setprio(T, NULL)
+  wakes up
+    enqueue_dl_entity()
+      dl_throttled: waits for the timer
+
+The timer has already fired. T would never run again, not even to die
+of SIGKILL. Every later waiter on L would hang too. This was found by
+reading.
+
+Fix this by returning early in dl_task_timer() only for a boosted task
+that is queued. A boosted task that sleeps then takes the existing path
+for a throttled task that is not queued: it is replenished.
+
+The timer refills the task from the parameters of its donor. After the
+deboost, the task keeps the runtime and the deadline of that refill.
+Its wakeup then checks them against its own parameters, as any wakeup
+does. On v7.4-rc2, a queued boosted task also keeps the values of its
+donor after the deboost. The priority inheritance series gives the
+task its own values back.
+
+The refill relies on two earlier patches:
+- "sched/deadline: Hold a reference on the deadline donor of a boosted
+  task" is earlier in this series. It keeps the donor from being freed
+  while the task points to it. A chain walk that has not reached the
+  task yet leaves it on an old donor. The refill then uses the
+  parameters of that old donor, as for a queued boosted task.
+- "sched/deadline: Do not replenish a boost from cleared parameters" is
+  in the first series. It keeps the refill from looping on the
+  parameters of a donor that left the class.
+
+The Sashiko AI review of this series found this.
+
+Fixes: feff2e65efd8 ("sched/deadline: Unthrottle PI boosted threads while enqueuing")
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Amit Prasad <amit@modal.com>
 ---
- fs/dax.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ kernel/sched/deadline.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/fs/dax.c b/fs/dax.c
-index 9d161d7ef3ef..0bb029e6a1eb 100644
---- a/fs/dax.c
-+++ b/fs/dax.c
-@@ -1281,11 +1281,13 @@ static int dax_iomap_direct_access(const struct iomap *iomap, loff_t pos,
- 		rc = length;
- 		goto out;
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index ac96885796bd..e137eb7efa1f 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -1364,10 +1364,13 @@ static enum hrtimer_restart dl_task_timer(struct hrtimer *timer)
  	}
--	if (!pfnp)
--		goto out_check_addr;
- 	rc = -EINVAL;
- 	if (PFN_PHYS(length) < size)
- 		goto out;
-+	if (!pfnp) {
-+		rc = 0;
-+		goto out_check_addr;
-+	}
- 	if (*pfnp & (PHYS_PFN(size)-1))
- 		goto out;
  
-@@ -1688,18 +1690,19 @@ static int dax_iomap_iter(struct iomap_iter *iomi, struct iov_iter *iter)
- 			break;
- 		}
+ 	/*
+-	 * The task might have been boosted by someone else and might be in the
+-	 * boosting/deboosting path, its not throttled.
++	 * A boost overrides the throttle. enqueue_task_dl() lifts it when the
++	 * boost enqueues the task, or when the task wakes up boosted. So a
++	 * queued task needs nothing here. A boost of a sleeping task does not
++	 * enqueue it, and it can end before the wakeup. Nothing would lift the
++	 * throttle then. So let a sleeping task reach the !queued case below.
+ 	 */
+-	if (is_dl_boosted(dl_se))
++	if (is_dl_boosted(dl_se) && task_on_rq_queued(p))
+ 		goto unlock;
  
-+		map_len = PFN_PHYS(map_len);
-+		map_len -= offset;
-+		if (map_len > end - pos)
-+			map_len = end - pos;
-+
- 		if (cow) {
--			ret = dax_iomap_copy_around(pos, length, PAGE_SIZE,
-+			ret = dax_iomap_copy_around(pos, map_len, PAGE_SIZE,
- 						    srcmap, kaddr);
- 			if (ret)
- 				break;
- 		}
- 
--		map_len = PFN_PHYS(map_len);
- 		kaddr += offset;
--		map_len -= offset;
--		if (map_len > end - pos)
--			map_len = end - pos;
- 
- 		if (recovery)
- 			xfer = dax_recovery_write(dax_dev, pgoff, kaddr,
+ 	/*
 -- 
-2.54.0
+2.47.3
 
