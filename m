@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796139268;
-	b=f1CsWg+N6j4LFdIMOhh2cxHsmbSUGYXRs68J2iEhKYE9a/E+IhUoEiLLf7/ZiISoXuRV
-	 23dDiliXyvDaGzqmJio4kBBgjjyk34Fl+OYprg3VuPwkqB5I1AM+34exahie7ZJpnvPAX
-	 qGotXHBYG4i2rgYFcXBf8GN651ic6FHgEFdKtuJeRv+EanxuZefrNRH1EroiI7QJhVi76
-	 KalvzVGTvAZzfYt4VM9uv1PX2KL/tpJveOgyQ8RY3baoCIxSDUgSyId1jukvxc92gJERN
-	 xabprqF8naB7ZnF2JmyiDHYSC6Pmmn+NK9HXU59mxnUTJnLbPL9Y89xz75+yXYibrIA==
+	t=1796139301;
+	b=N+WZwJM93GDuLVFr+RO+UHalrR71o604yt4zpwTwYsvbLF401V2/S8xIoZvL/Cm0QZAb
+	 yWis7CrbjZQ49MwU+ixzuh2pqkJdcL2T+KeCJnMdF4Hun3Dgs50c8kogAvwBWYsI+XbIw
+	 SNNHprnDt7nBWSVBDn3ORzitU4byq2HRclHP4jMXTXdPzI3EfEcz0PecaVYZNjP228/UQ
+	 VGE4GNKTysNUfv8zX4JVREpOF4o3Ko7Jd0lfHtIavNjURDoEVSV55klzo5vL76gy0Ny8/
+	 iisUye/vXq6TvlG6y70vvrZLibO0G+2N4Tufeja0gCCMHeXdm7UVHbT1jfN4K4Is2FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796139268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796139301;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=BPkxWiqYQscFRdxyjhieJY0b2AeXiJgieCNUPhFLhmE=;
-	b=3q2UIKWhcF4FWo1lQu+kDEqEBDtva0LDvybBtGHsgqm0NZZU+HoU5VuHl5Kf1twWsIjg
-	 BQATvA4ZrBQciNnF5dcMfvO+r9VvSOusYQHNl9+k6rHDsTlAPn6dRQkOZSn7Qent+m6z9
-	 ZQP5HL8hMzts8YoAa28DhLLBTvZ0pdDbRXzGO4ZgYUHwc5OwaPbdk0yqmSyrOt0iwCl6l
-	 QIpuSPYVRk6xThEdY1jcJk6Mz/u5Gh/ITPEkNqDPu4rQYHApP04hylnB/WTyTj+xm9N9j
-	 FRmgZX+dlBJJ42KbKAwzUildK/4B5plBCjCvaK6p1dYYb7gzm/wgtJoa/kkBTrxLKkA==
+	bh=US1aS9cwGKv4JodbxlKwObIxtmMsDRz5WHFdZLeY9QQ=;
+	b=4OcwC13qksU65l/8zLFUf5TUwddQJp2O4NQlxis6s7bm/KCq5DwpIcSlflipCwY8y6rm
+	 xTOGeLJU3nLJFB58s63VxzfgaRwFjr47uGM951NexsTts6tqNBlJ963PXfDFuKJPwau0j
+	 c/taCwccu0yYn+0AGwcv/UBr13hmotoso93SmUKVAOds2UPAeKsbAcCul4eM22wssgwI+
+	 ZF6+uSwg6FbmSxEULqg5XWj/WAJ6tUARfiumjm480J/Mr3rzFWt3u5g59W7snXIXmqKft
+	 ifz6lvk7KybwoVkMepWymK7RskJ9RsjIdbhKK+/OLWW8os0wzqFZjl34pLI9YZPZ3ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cR+YYcq9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPVYaDZL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F0D1606A320;
-	Tue,  1 Dec 2026 15:34:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EDE606A320;
+	Tue,  1 Dec 2026 15:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cR+YYcq9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 152201F00A2E;
-	Tue,  1 Dec 2026 15:34:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPVYaDZL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B71A1F00923;
+	Tue,  1 Dec 2026 15:34:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796139267;
-	bh=BPkxWiqYQscFRdxyjhieJY0b2AeXiJgieCNUPhFLhmE=;
+	s=k20260515; t=1796139301;
+	bh=US1aS9cwGKv4JodbxlKwObIxtmMsDRz5WHFdZLeY9QQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cR+YYcq9wYgTXj3va8E73eRUaMZxK+TjAdsvXbpFtVT1vXufv5eL2PndO+pQ0y93+
-	 T7BtIHKvipeoDTILiTX9rW1uDzbXBMmVjxvbR8VtaX2sESXCJwmMQ5mnOnv5LGXiBa
-	 V491Jq1ETsc/W/hSZPmt5oimCta6Nuw34aoMMaoDwiqIvH39ebC/fNJ3aXZHcAvWD8
-	 Jms+6WPn4psZidZp87A2IMhgRI29MIpGcQOVvxQIusq43S4xhKrSgVZJR06DyHiqFN
-	 JzI7b8tc7iwBNfJbAkftPc90/ABU2mlvVYKpmlhq8IOMtBb3X7MCPeXQXcLGY0OWcd
-	 LRwWKzGFo5V9Q==
-Message-ID: <b5ad4e22-a526-4013-a0f9-0e3c77725986@kernel.org>
-Date: Tue, 1 Dec 2026 16:34:11 +0100
+	b=oPVYaDZL1QwDJKajERqgzD1DBgvVLtTlF9HUNaCvwn2EzhnsRfnGOURXAugqKnIdJ
+	 HGpVv36vOR1oI4qkM82YYJm0COR6WHkJF2Qe8zykQRNnSrU+McHHgwUJXCYDCkKAgs
+	 uUTq3Gpulh5SWc3K7fyt9J6sjAj1l0GZjJWITZZ5FO886dJMHO6goIoMhlkuxy4TfC
+	 BOMbEdsvzYjtJSe+U9Q4obBtfV5LyA+X4fkYRbMNpA5C0YNGEiF3WVX0vZnpymjhku
+	 fj/QbIBxLBsW4y1hV4ITbHAkY7AEK3aowQAs2Tl1QvgzaZGeYqZtQoqMunz1+kb1gU
+	 ENQ3oeCNppysQ==
+Message-ID: <c788e991-861c-478f-8558-1b7d6b6f1f2c@kernel.org>
+Date: Tue, 1 Dec 2026 16:34:46 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,8 +54,8 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH 4/4] RFC: mm/vmscan: unlock unmapped folios only after the
  deferred TLB flush
-To: Zhang Peng <zippermonkey@icloud.com>
-Cc: Kairui Song <ryncsn@gmail.com>, Lorenzo Stoakes <ljs@kernel.org>,
+To: Kairui Song <ryncsn@gmail.com>
+Cc: Zhang Peng <zippermonkey@icloud.com>, Lorenzo Stoakes <ljs@kernel.org>,
  "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
  "Borislav Petkov (AMD)" <bp@alien8.de>,
  =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
@@ -82,7 +82,7 @@ References: <20261118-file_folio_flush-v1-0-e9e739ed14e0@kernel.org>
  <20261118-file_folio_flush-v1-4-e9e739ed14e0@kernel.org>
  <CAMgjq7DWWCF_iB+GmTciuXr=m=uk7mMmidvY=8yg6MH98X4oPg@mail.gmail.com>
  <a4e42a3c-de26-40f1-8899-ae3f551ee3de@kernel.org>
- <awwcTWEJ1-XHj4mP@lima-kernel-dev>
+ <CAMgjq7BKmLDCAspgLhk=hsXV-qO07NXZRYAXXQ2dGVefgy19yg@mail.gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -129,29 +129,136 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <awwcTWEJ1-XHj4mP@lima-kernel-dev>
+In-Reply-To: <CAMgjq7BKmLDCAspgLhk=hsXV-qO07NXZRYAXXQ2dGVefgy19yg@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/29/26 13:44, Zhang Peng wrote:
-> On Sun, Nov 29, 2026 at 12:30:19PM +0100, David Hildenbrand (Arm) wrote:
+On 11/29/26 12:41, Kairui Song wrote:
+> On Sun, Nov 29, 2026 at 7:30 PM David Hildenbrand (Arm)
+> <david@kernel.org> wrote:
+>> On 11/29/26 12:20, Kairui Song wrote:
+>>> On Wed, Nov 18, 2026 at 5:22 PM David Hildenbrand (Arm)
+>>> <david@kernel.org> wrote:
+>>>
+>>> Thanks for taking care of this!
+>>
+>> Thanks for the review, I'm planning on sending #3 and #4 out soon.
+>>
+>>>
+>>>
+>>> I'm not sure locking that many folios at once is safe under pressure.
+>>> Our first TLB batch flush series internally kept every folio locked,
+>>> but we found that unlock them improved performance further for
+>>> some workloads so we switched to the posted version from Peng.
+>>
+>> Yeah, I don't see a way around not destorying performance:
+>>
+>> I have further below.
+>>
+>> "Note that khugepaged and batched (async) folio migration already keep up
+>> to HPAGE_PMD_NR (e.g., 512 with 4 KiB pages) small folios locked after
+>> unmapping them with a deferred TLB flush; migration even allocates new
+>> folios, possibly entering direct reclaim, before flushing the TLB and
+>> unlocking them. Both also call MMU notifiers while keeping other folios
+>> locked, just like we do now."
+>>
+>>> But to fix the flush issue we do have to keep them locked though.
+>>
+>> Yes, unfortunately.
+>>
+>>>
+>>> There is no deadlock, but seems fragile. e.g. shmem_get_folio_gfp()
+>>> takes a plain folio_lock(), so a thread faulting a parked folio waits for
+>>> the whole batch while holding mmap_lock, and the batch can be
+>>> blocked by any non-trylock part of rmap/splitting. The per-folio hold
+>>> time is much longer too. Maybe we can optimize other parts later
+>>> instead if there is any actual regression.
+>>
+>> Yes!
+>>
+>>>
+>>>
+>>> I'm trying to make the swap table allocation sleepless, so we no longer
+>>> need to worry about that :-D Lian and Chris are pushing on the swap
+>>> queue series and it should come after that.
+>>
+>> That would be nice" :)
+>>
+>>>
+>>>
+>>> Hopefully the swap side can get rid of this too. The discard attempt is a
+>>> historical thing to avoid OOM on super slow discarding devices, reclaim
+>>> throttling (which is being unified for MGLRU) can handle that instead.
+>>
+>> Ack!
+>>
+>>>
+>>>
+>>> Using a list is usually bad for performance IMO, Peng used a folio_batch,
+>>> which I'm also a bit concerned about stack usage-wise.. The overhead
+>>> could be trivial though, I tested this series and it's working
+>>
+>> Yeah, if a batch is a better fit (and we can tolerate stack usage) we should
+>> ideally optimize it on top of this here.
+>>
+>>>
+>>> Ultimately I think we want just one or two unified batches for the whole
+>>> reclaim loop: from the very begiing of the call stack,
+>>> SWAP_CLUSTER_MAX is 32 which is the typical starting budget
+>>> under pressure, close to the folio_batch limit 31 already, and
+>>> we have a few of them already too.
+>>
+>> Ack.
+>>
+>>>
+>>>
+>>> folio_list can get repopulated from shmem (pageout() passes it to
+>>> shmem_writeout()), so the loop can leave N already-flushed folios behind and
+>>> get NULL from it. Should be fine, but it blurs the two stages.
+>>
+>> Yes, I didn't find a simple way to improve that without reshuffling the code
+>> massively.
+>>
+>>>
+>>> ...
+>>>
+>>> This looks... really weird; it will be much cleaner with Peng's cleanup I
+>>> guess.
+>>
 >> Yes, please do cleanups on top once we have it fixed. This all needs to be
 >> separately cleanly into stages.
+>>
+>>>
+>>>
+>>> The writeback part may better at least have a folio_set_reclaim() so they
+>>> don't miss a rotation? Better if we can reuse the pre-stage checks by
+>>> splitting that part out properly.
+>>
+>> Is that something you want me to change in this patch?
+>>
+>>>
+>>> I tested this on x86 under pressure (40 GiB in one process with
+>>> swap, 4 processes concurrently, and 4 memcg-limited cgroups reclaiming
+>>> concurrently): TLB shootdown IPIs dropped by 90%, wall time by 30%.
+>>> Clean page cache seems unchanged, and on arm64 nothing changes
+>>> either. Really nice result!
+>>
+>> Thanks for the test! That's what I was expecting in the common case. It took a
+>> while for me to figure out how to have the patch minimal and yet not harm
+>> performance ... and while it even improve performance for the dirty case.
+>>
+>>>
+>>> So it looks good to me, just a few nits and a lot of cleanup to be done.
+>>
+>> Thanks! Yes, I hope you guys can figure out cleanups on top of this.
+>>
+>> Is there anything specific you want me to tackle in this patch before I resend?
 > 
-> Thanks for working on this, David! I agree with getting the correctness issues
-> fixed first.
+> I just noticed the folio_list issue was also pointed out by Zi, with
+> that fixed I think it's good enough.
 > 
-> I'll rebase my previous cleanup patches on top of your series to separate the
-> reclaim stages more cleanly and reuse the folio checks where possible.
-> 
-> I'll also look into avoiding unnecessary folio unlock/relock operations and
-> evaluate the performance impact of keeping folios locked across the batch.
-> 
-> Hopefully, this will also make it easier to unify batching in the reclaim path
-> later.
-
-Appreciated! I'll send out a new version soon. Thanks for cleaning up my mess
-afterwards :D
+> The folio_set_reclaim part is kind of trivial
+Yes, let me just include that.
 
 -- 
 Cheers,
