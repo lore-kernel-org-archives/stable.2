@@ -1,45 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146448;
-	b=42J370D3WJ1AvOrZ7Uqs5v69qfE6NZ3gPxrf+EET4wSCy48tALr7T2YUBj3oGJaT2kTy
-	 uwat4qMUv0PSqgMddxEBCaFgIsAsrw+taa6L5InBU05G5uVc5rngDgglF5eCwqXByDEyA
-	 6HnwFN81tBq15sku/pgSH6kTwut/qARimWaH3PqBJ26njwNM6KiFr8FO9KUbBA4JPYYub
-	 mNCdpk+6RSx7ibJeCfJq8o6HtGhdRS0J75skVvYQUqDLV42OUutkW+rESXqmhOPFWzjrH
-	 +uqwbpU9SE/ctTC9THH5XQrcmmojEZqKbX9mO/7EFZgE/eCHsyZTpBTDjpiPQ1rGxVw==
+	t=1796146529;
+	b=Dk77BC8JzogGKzLBctAzn+UoJ2yyuBekSMO/dXnz+FJ7n1pcUGn86/nEEvFGcUn2eNl/
+	 K6Boo2mOiPzqSZaBfWMYZxImIlbYU15K1DEcI0DLd7aE1P4OizpgBEM1kYiQFPXMEOJdu
+	 26z5WGqTWphVQ5S52Lt5vIhoLd86EwbTgBcvKvwtIXm6Ly3CEHBDI1NMe/UcLOqJ0Dg3s
+	 OlDCayMmpqYMQwVeFU/sHgt2JCJxMUq6kt/lmxE6fK6FwKpcV6nE7wRrm9o5VJj2lwz0/
+	 hG0OcFqdSRhFahxorMSEkgjQ8LiCDPotPT4JANHC8bCLPXplGIle2DWro7HyzpqUNKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146448;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=eZlFcTNq7+c5sZAjqYvHwj07394LVnhOmPOehluecgA=;
-	b=yqMTugCy4ix6KRm+iQUuTdTHGYfcg9yK/3XCX/9znpxvyUEpHQ3YzT4D/tXBGoF3Pf9v
-	 7onGjys5cliP+qrOZYRzIZTUnYuMrDfV34QfLg90dMSomQz5M0no9e/kGHQpU4uWVTIlv
-	 SzhG/QTOonhgXcBz4iYBp/WEINRhwGQNO1iVK06jZsdst3q9qLJ5hizM1xfwQstK+Fyky
-	 pQ7xn8Ou23Bze7p58MCE4GtZAWq3saZ9+5xebMd8MjZDKEghByv4kbnakVKd/jmiYRqHl
-	 ErdxQvhhq2sZ6uQmUR/2FX+Fbl1pi1a+cEyTigzl1F7H7jv2AThSLbmYo7Zs4KtZJaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146529;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=vkbdSmu+dQraZUo0QnE+FtMSYXYndybzNJM37bWuN9I=;
+	b=Q8Y3NTKf7FWhc34XFX+TSdciBeVdvamg5k0QE4rshASqu26bBpmUunixze2oUYfsaumC
+	 EALf208iknvlxEBCBxn/6Y7vn6p4eqJtEQ600QhTFsf3Q7ua4SdYEMsbIWugI/K4t1C1Z
+	 Ehgc0jNViUrR/Y/TTAABa6jiFsePselTtQzooKkQwjiLt9QuzWK5vVPXvqItVMZfGRd3w
+	 a/fRDdpp6YegfxvMpQ0uVtEXyyQKs/1YNbet7NDeRsT2AOjJ9wxksgVcW8iWMriMglWpT
+	 7GZ2ppN78nX2JMAdGwfC5syz+amCJx5ecljMWIKT9dWTzwTBY+DAGTs/aAEchdTAv6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl7HVzo7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=6wind.com;
+	spf=pass smtp.mailfrom=6wind.com;
+	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=Ha9sa+aA;
+	arc=none smtp.remote-ip=209.85.128.99
+Received: from mail-wm1-f99.google.com (mail-wm1-f99.google.com [209.85.128.99])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22ECB606A31A;
-	Tue,  1 Dec 2026 17:34:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9561606A320
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 17:35:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9561606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hl7HVzo7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F10FA1F00897;
-	Tue,  1 Dec 2026 17:34:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796146447;
-	bh=eZlFcTNq7+c5sZAjqYvHwj07394LVnhOmPOehluecgA=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=hl7HVzo7VqNZ4RcUv7gDTqXQYwo4V2SAeIQzg0gO9fheGpBnQqleuvJ2Uy1OK+ZUa
-	 moaJoUHA2a2h8VFZRn3ay9984z63+sH0/G+62tX72z3JOtzlhV5E4hcqKQ0w8951m8
-	 MQo1zD/4DPJJpGdk3ypENxtsU798Z9PFNVE7uaUe7RBinntv6QF+LHQ2j6kDiVspBs
-	 e+enu3FssfMMSOXoM4smQAAYFAXX353AAuzGzxmGJkbxmKG7wm7OIaDVFBAiLNfvAv
-	 FTWzE7GMySaXY+wQhRGKXtpgHIC/LQgppNEIjFSpkrvMWMzCu9Ife4OVEy6TDcaWBW
-	 kDMKLrT+cQmuA==
+	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=Ha9sa+aA
+Received: by mail-wm1-f99.google.com with SMTP id 5b1f17b1804b1-4a68f888a41so11334705e9.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 09:35:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=6wind.com; s=google; t=1796146527; x=1796751327; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vkbdSmu+dQraZUo0QnE+FtMSYXYndybzNJM37bWuN9I=;
+        b=Ha9sa+aARyWG4RwXUkLXZUngBDf98k+gY703un7UcnudoyJS6k/Bu+9HipUAHRced5
+         gnozNqyRhVGBOhRFzqGD9502k/FuqFHak3deijrcbehadgIa+pXFoZz0uUgrkZZCS5Uq
+         8c4alZRW+MLmVsWV5BVMcGjWDv/RzYiwW6ox7IbqWOlQlbkmxyr0ZZykH8H4/ST4d7VW
+         0snJUwPRVbPH5R49pz1qakNLJkGBcp6dXHDdXzuyrgku/utTE+UK2bRg+wEN4p7OkY4G
+         0YHIFvRpQ5CHSlm/1C9mVL21nFcWpk7pnNhC/3OvxLGjeyk3/xnqg9T9W/A6ir2Um8Et
+         1Otg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796146527; x=1796751327;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vkbdSmu+dQraZUo0QnE+FtMSYXYndybzNJM37bWuN9I=;
+        b=Ep75Z6bHEQl9AWf+BMDnbrAfv1+3Vv6mYrdoWsAIzg3YNVUi/6mqheCSkGBgyfWujF
+         HtZZNm3iF+iG/TNuZM9mw1ZiG05WqkEXvz2Zc4DF90x0KCJ/38vLgdgCARPmy+YAboSY
+         o9m+iUgfKIiVciuCU5TEZA3cmz7Q66k+9fsXKjn8wqRzGQzYJVVHQtRiXWstDDeLTh7M
+         mFe6Z0TJhxGP21GUO1pzWHzcnVNSP00tMs5Co1aK/51lGO9bQdRBJ44vY2y1zNuD/ZkU
+         r88qgWiK3U8klWgv7kXTGJLxzGX4j14N42KNndD1MYToXlCB0EH69csSfe7wS9VEbLAM
+         9euA==
+X-Forwarded-Encrypted: i=1; AL+hErGiHRkuDBHNNzkIXXq2Gfjh8PN9CawVvYjp/kNsjpITt7GL2cqUKYfXC+bxddplrwM980ea5DQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Jk/xiDqfKf0EjPpObX//AUUp+RyMUry7pERPIyHTBnhhXmlDi
+	wGKhSanztkJomtW0g5sh8hxyxME0li7n6nZajBjQHzWQt8cJv+Gy5UK2mOQQ1O2YQ2hMZuW75eF
+	8dYEJbqic/8XHBuvIU+I0Wg10GJGUzMKGW5TU
+X-Gm-Gg: AZFdTZf37rHOaBdq5TAZGc26r6Ucfh7r/+H8J2fUg7+WXCVcIde5Vfs6CPSY5UAWB9G
+	ZiabUcugukI0exjWO1x+R3uT+gkqSNn0yomTnos6fZMDwumaWkvU1kW9LqWi0emSa3a3M2GJvHp
+	XBPSw6bw2fE7oRtX2HND6sgH0P96Ta+R7bx78Ia0xWc+a1zDNjUU/Yo1kFzLJVYdtUwg7k4tPKK
+	ElgNj3K6AcRjeJvFeN/PApLrTb9qFLLb6JUI9gWPT0aBO6/1DNXnbm8y/ZAuMpsCO75D/RHTgQ6
+	rIF6k8bPSrqOdPxOZDiC18EQL3u3N/kJaYjxd6zZneYg9RHwoSi0KAP+1YQxhCanNSSIkJ0TAXz
+	whflcC9yoo2wPtzLIzvkTlqZkfg==
+X-Received: by 2002:a05:600c:8210:b0:4bb:7ad8:99f2 with SMTP id 5b1f17b1804b1-4bb88785da4mr695596895e9.0.1796146527161;
+        Tue, 01 Dec 2026 09:35:27 -0800 (PST)
+Received: from smtpservice.6wind.com ([185.13.181.2])
+        by smtp-relay.gmail.com with UTF8SMTP id 5b1f17b1804b1-4bb8843da6esm134310045e9.2.2026.12.01.09.35.27;
+        Tue, 01 Dec 2026 09:35:27 -0800 (PST)
+X-Relaying-Domain: 6wind.com
+Received: from localhost (bretzel.dev.6wind.com [10.17.1.57])
+	by smtpservice.6wind.com (Postfix) with UTF8SMTP id 0622610D14;
+	Tue,  1 Dec 2026 18:35:27 +0100 (CET)
+From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+To: "David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	James Chapman <jchapman@katalix.com>,
+	Simon Horman <horms@kernel.org>,
+	Qingfang Deng <qingfang.deng@linux.dev>
+Cc: netdev@vger.kernel.org,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v3] pppox: drop queued packets on channel handoff
+Date: Tue,  1 Dec 2026 18:34:40 +0100
+Message-ID: <20261201173520.3359805-1-nicolas.dichtel@6wind.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -49,114 +104,166 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] bus: mhi: host: Only expose controller sysfs
- attributes on the controller device
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
-Cc: Slark Xiao <slark_xiao@163.com>, mani@kernel.org, mhi@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <ca6de262-80e3-4c38-8f3c-122712d3f54d@oss.qualcomm.com>
-References: <20261111115659.11943-1-slark_xiao@163.com>
- <826c1746-137b-4a5a-968e-8e0449a25e78@oss.qualcomm.com>
- <3cb75687.54e4.1a1ed794488.Coremail.slark_xiao@163.com>
- <ca6de262-80e3-4c38-8f3c-122712d3f54d@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 23:04:01 +0530
-Message-Id: <179614644105.121678.8972170254912502442.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3810;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=RvI9Blk4Ym9EOdh+RzZC5J9nWddG5yTx3NxASOUidL4=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrDwULWaEZ9281CnGX6giSY+FhxUC8Ixy0jBBsT
- Q3w/Ufh3XqJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw8FCwAKCRBVnxHm/pHO
- 9dmFB/sHfDAbISqyAWteVkC/tEAX1Muh69FZXG60u650Kqb2HYQovBg93aDZXSCLKgbZicEFjr/
- FSaLYkF+j7yVgpDZoMcBcN5l81T5iY+xpfOoOC4DFdry/qAz8803frFUWuIO57VRJl6+tbeqtII
- N6196JbncyCz3EWVoJCZcq3hq0taB6vG04EX8w4gdFQg6xZsWC95qr5c9W6nLTJltOIQbXUZZ93
- G/xgWvrLlZTrvONeYXZwOiSqvcAI+vPeT905P4XygjHO4mdbmIaLZiocE2x6c0+hnfr5blbbVVM
- 9JVm0wxjTBVifW52ElTrOcq+Qse/dwjzYWkORV4Ge61/dsIp
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-20 09:45 -0700, Jeff Hugo wrote:
-> On 11/18/2026 12:05 AM, Slark Xiao wrote:
-> > 
-> > At 2026-11-14 02:42:46, "Jeff Hugo" <jeff.hugo@oss.qualcomm.com> wrote:
-> >> On 11/11/2026 4:56 AM, Slark Xiao wrote:
-> >>> The serial_number, oem_pk_hash and soc_reset attributes are registered
-> >>> through mhi_bus_type.dev_groups, so the driver core creates them for
-> >>> every device on the MHI bus.  MHI client devices (the per-channel
-> >>> devices such as mhi0_DUN or mhi0_MBIM) are also MHI bus devices, so
-> >>> each of them ends up with its own copies of these files even though
-> >>> they all operate on the same mhi_controller:
-> >>>
-> >>>     $ ls /sys/bus/mhi/devices/mhi0_DUN/
-> >>>     driver  oem_pk_hash  power  serial_number  soc_reset  subsystem  uevent
-> >>>
-> >>> This is wrong for several reasons:
-> >>>
-> >>>     - The attributes describe the controller, not the channel.  Their
-> >>>       callbacks all dereference mhi_dev->mhi_cntrl and read BHI registers
-> >>>       or issue a controller-wide SoC reset, so writing soc_reset through
-> >>>       mhi0_DUN resets the whole device while looking like a per-channel
-> >>>       operation.
-> >>>     - oem_pk_hash reports failures with dev_err(dev, ...), so a single
-> >>>       failing controller produces one log line per registered channel
-> >>>       device instead of one.
-> >>>     - Userspace has no way to tell which copy is authoritative.
-> >>>
-> >>> Move the attributes off the bus and attach them to the controller
-> >>> device only.  mhi_register_controller() now installs the group via
-> >>> mhi_dev->dev.groups before device_add(), while the channel devices
-> >>> created by mhi_create_devices() are left untouched.  No functional
-> >>> change for the controller device; the files stay at the paths listed
-> >>> in Documentation/ABI/stable/sysfs-bus-mhi.
-> >>>
-> >>> Note that trigger_edl was already handled this way, through an explicit
-> >>> sysfs_create_file() on the controller kobject, which is why it never
-> >>> appeared on the channel devices.
-> >> I agree with the rationale, but this does appear to change uAPI. Are you
-> >> sure no one is using these on the channel devices?
-> >>
-> >> -Jeff
-> > Hi Jeff,
-> > For oem_pk_hash and serial_number, all interface returns same value.
-> > I think there is no need to keep these interfaces under the channel
-> > devices.
-> > 
-> > For soc_reset, it write the register directly and it works for the entire
-> > device rather than a single channel.
-> > 
-> > So I think there is no problem to remove them.
-> 
-> These are uAPI. The golden rule of the kernel is that we do not break 
-> userspace. It does not matter that their existence is a "bug", if there 
-> is userspace using them, then we must keep them.
-> 
+Commit 92c1bf630abf ("pppox: drain queued packets on channel handoff")
+added a synchronize_net() call to PPPIOCGCHAN, so that the receive paths
+that observed the old state finish queueing their packets before the queue
+is drained.
 
-That's certainly true.
+PPPIOCGCHAN is issued once per session by PPP daemons, so each session
+setup now waits for a full RCU grace period. With accel-ppp, the PPPoE
+session setup rate drops from ~1100 to ~250 sessions per second, and the
+latency of pppox_ioctl() goes from a few microseconds to 4-8 ms. L2TP is
+affected as well: the setup rate of an LNS is more than halved.
 
-> I could agree with you assessment that having these items on the channel 
-> device is a mistake (and I do), but that does not change the rule.
-> 
-> So far you have not provided any data to say that userspace is in fact 
-> not using these, and therefore removing them would have no impact.
-> 
-> Without that analysis, I am sorry to say I am uncomfortable proceeding 
-> with this change.  Mani is free to ignore my concerns and apply this 
-> patch at his own risk.
-> 
+The regression was triggered in CI testing by a PPPoE performance test
+(accel-ppp server in a VM using ConnectX-6 VFs, bngblaster client) on an
+unmodified kernel. It was validated by reverting 92c1bf630abf, which
+restores the v7.2 setup rate, and by measuring the latency of pppox_ioctl()
+while PPPoE sessions are being set up:
 
-No. I didn't suggest dropping the sysfs attributes from the channel devices
-altogether. Since these channel attributes are ABIs, they need to be documented
-in 'obsolete' directory in the ABI documentation first with a proposed removal
-version and then the existing entries in 'stable' needs to be tweaked to be
-controller specific. And then we can remove the channel specific attributes
-only after the proposed kernel version.
+  bpftrace -e 'kprobe:pppox_ioctl { @s[tid] = nsecs }
+    kretprobe:pppox_ioctl /@s[tid]/ {
+      @us = hist((nsecs - @s[tid]) / 1000); delete(@s[tid]); }'
 
-But now I'm really thinking if it is worth doing or not.
+Waiting for a grace period only for the lockless receive paths is not an
+option, as PPPoE is going to receive packets without serialization as well,
+once its __sk_receive_skb() call is removed.
 
-- Mani
+Purging the queue right away is not enough either: a receive path that
+observed the old state can still queue packets after the purge. Instead,
+defer the work to an RCU callback, so that PPPIOCGCHAN does not block: on
+the PPPOX_BOUND transition, take a reference on the socket and queue an RCU
+callback. Once the receive paths that observed the old state are done,
+the callback purges the receive queue and releases the socket.
 
+The queued packets are dropped rather than delivered to generic PPP, as
+the callback runs in softirq context and cannot serialize with the
+unregistration of the channel. These packets are early PPP control frames,
+which the peer retransmits. Before the faulty commit, they were not
+delivered either: they stayed in the queue until the socket was destroyed.
+
+The rcu_head cannot be reused while a callback is pending. This can happen
+if a PPPoE socket is reconnected and bound again within a grace period: in
+that rare case, wait for the grace period and purge the queue
+synchronously. Nothing is done when PPPIOCGCHAN is issued on an already
+bound socket. pppox_exit() waits for the pending callbacks.
+
+This fix was tested against the reproducer: the PPPoE setup rate goes
+from ~250 to ~1020 sessions per second, and the L2TP (LNS) setup rate
+from ~270 to ~650 sessions per second. The pppoe.sh and pppol2tp.sh
+selftests also pass.
+
+Fixes: 92c1bf630abf ("pppox: drain queued packets on channel handoff")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+---
+
+v3:
+  - defer the purge to an RCU callback (Qingfang)
+  - do nothing when PPPIOCGCHAN is issued on an already bound socket
+  - if the purge of a previous binding is still pending, wait for a grace
+    period and purge the queue synchronously
+  - wait for the pending callbacks in pppox_exit()
+  - add the L2TP setup rates to the commit log
+
+v2: https://lore.kernel.org/netdev/20261130101628.1560335-1-nicolas.dichtel@6wind.com/
+  - drop the queued packets instead of waiting for a grace period
+    only for lockless receive paths (Qingfang)
+  - new subject, was "pppox: only wait for a grace period for lockless
+
+v1: https://lore.kernel.org/netdev/20261127152822.2098330-1-nicolas.dichtel@6wind.com/
+
+ drivers/net/ppp/pppox.c  | 37 +++++++++++++++++++++++++++----------
+ include/linux/if_pppox.h |  3 +++
+ 2 files changed, 30 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/net/ppp/pppox.c b/drivers/net/ppp/pppox.c
+index a6f72c813bef..605054013a34 100644
+--- a/drivers/net/ppp/pppox.c
++++ b/drivers/net/ppp/pppox.c
+@@ -64,6 +64,17 @@ EXPORT_SYMBOL(register_pppox_proto);
+ EXPORT_SYMBOL(unregister_pppox_proto);
+ EXPORT_SYMBOL(pppox_unbind_sock);
+ 
++static void pppox_purge_rcv_queue(struct rcu_head *head)
++{
++	struct pppox_sock *po = container_of(head, struct pppox_sock,
++					     purge_rcu);
++	struct sock *sk = &po->sk;
++
++	skb_queue_purge(&sk->sk_receive_queue);
++	WRITE_ONCE(po->purge_pending, false);
++	sock_put(sk);
++}
++
+ int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
+ {
+ 	struct sock *sk = sock->sk;
+@@ -74,7 +85,6 @@ int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
+ 
+ 	switch (cmd) {
+ 	case PPPIOCGCHAN: {
+-		struct sk_buff *skb;
+ 		int index;
+ 
+ 		rc = -ENOTCONN;
+@@ -91,17 +101,22 @@ int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
+ 		 * generic PPP; pppd then attaches the returned channel to
+ 		 * /dev/ppp.
+ 		 */
++		if (sk->sk_state & PPPOX_BOUND)
++			break;
+ 		sk->sk_state |= PPPOX_BOUND;
+-		/* Let lockless receive paths finish queueing against the old
+-		 * state.
++		/* A bound socket is no longer readable: drop the packets
++		 * queued before the handoff, once the receive paths that
++		 * observed the old state are done. Do not wait for them here:
++		 * this ioctl is issued for each session setup.
+ 		 */
+-		synchronize_net();
+-		/* Drain packets queued before the handoff because a bound
+-		 * socket is no longer readable.
+-		 */
+-		while ((skb = skb_dequeue(&sk->sk_receive_queue))) {
+-			skb_orphan(skb);
+-			ppp_input(&po->chan, skb);
++		if (READ_ONCE(po->purge_pending)) {
++			/* The purge of a previous binding is still pending. */
++			synchronize_net();
++			skb_queue_purge(&sk->sk_receive_queue);
++		} else {
++			WRITE_ONCE(po->purge_pending, true);
++			sock_hold(sk);
++			call_rcu(&po->purge_rcu, pppox_purge_rcv_queue);
+ 		}
+ 		break;
+ 	}
+@@ -161,6 +176,8 @@ static int __init pppox_init(void)
+ static void __exit pppox_exit(void)
+ {
+ 	sock_unregister(PF_PPPOX);
++	/* Wait for pending pppox_purge_rcv_queue() calls. */
++	rcu_barrier();
+ }
+ 
+ module_init(pppox_init);
+diff --git a/include/linux/if_pppox.h b/include/linux/if_pppox.h
+index 594d6dc3f4c9..f9e6c261b002 100644
+--- a/include/linux/if_pppox.h
++++ b/include/linux/if_pppox.h
+@@ -47,6 +47,9 @@ struct pppox_sock {
+ 		struct pptp_opt  pptp;
+ 	} proto;
+ 	__be16			num;
++	/* Purge of the receive queue after the PPPOX_BOUND transition */
++	struct rcu_head		purge_rcu;
++	bool			purge_pending;
+ };
+ #define pppoe_dev	proto.pppoe.dev
+ #define pppoe_ifindex	proto.pppoe.ifindex
+-- 
+2.47.3
 
