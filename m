@@ -1,45 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145789;
-	b=0opyI95fmg3pbhIjbrfaniwUQozcAoKsXtR7rsaG7cp0MTH60WKue6swY76I2NbdO2jo
-	 oKIk1kH2OamAvC9Q2NHkHwAJPzOj8UL0HCW2DJ9bTAsZzYDzfS/UM60R4ew/7omV3Mb7s
-	 vFeySYMJ3ciN1uUMQj0YxN3+h2CzZBlidptsw7YuiVVZ8PGcIM+B6HySlFiH/ngPGuR2Q
-	 oJJU7O1aCZiq1UPB9YQlweju+Plpc2hpxQVrwdapdN+p/+Dc4aWw2IETQbpcj5wEbh8bU
-	 mNOE+zSBW4eGRHg/1Hwv959f8Ifbu1sZ/zgVgZksTAkGIFjcQ8uS1llmvtTkIoMnsoQ==
+	t=1796145824;
+	b=NkMh6nsqe4EvIB7Bu+0KMlU9MsDT3ZBKFpP6r6zh16RT+EFFV7bQnZp2KrFIbshPsA9v
+	 Iy1qFxCkwlN1RY0vyOzh/t8oUezIs6YlK4ugumG/HBMyfRPa4yPnHLkiab+ydKoS4ycoV
+	 JwdS+8DJu56v4Y7aKcs/8cXyA3L+UPLlkhid/RYQZBhx6QZrT/OX8zAoLIHZT5RWZomxN
+	 ohz2Hw+bZLXnUBldLkxb62zfTFUkYZoP179kVdjZ/8zv9RWzJ18nX/BlucMX3XVCIYt/J
+	 WdksMGySp3GA+y7qQbOCpboViqDke0aqjZhwDyBSPCTWCPFG1ADtb8vmvU3EOH/lPTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145789;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=D0jEiXB602u94QTWSlyoeY/JP8pC4VfI64BaIlj6zvM=;
-	b=4v5rOT0zil9AbTbC4BhkVm+0MAimklEEh7BCaokvadRzY+dsz7+A3/mNeWfUcSOFknFZ
-	 aNGpR035/nbEAOKbUPtsQkIECJsB2upMjYRONyAr8N7wDyyWKF7QnbNLU7hNcSlBAz10f
-	 BZaFw/a94ZhXbInd5838EDx1uq97jbGYLE0XN5V4KmNEuc2Zm0K6VJK+WUllcfzp3V+b7
-	 fnE3SOWhTFInzjXcdfZBs8rsUswubH/6B5cAhdLEaohApvn+4z2N5WhejsymrvHx05ORH
-	 +X6drZQPUocVp1vdPio+QieWPFQCFe5rqbewzj6sgLwpog6xAi3ZdDvdRPrJYvutZAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796145824;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=AyUG9gu+hmnFVbMMWfb+vwn/Mn7sdWo5x2neojrw8NI=;
+	b=CFzCaA08U28UvBiD1Nobi7coNY6XDnBg9Xd3269I3zoTAaN9R43spPrz1CVqvnyMOs5n
+	 LSXvlxP8WbKGoVi6XjyompkyeHyNwQD3tUiYg7n6PknbsImggvvo2sFxIClKwZT4/qTrR
+	 j/bjRN8c117qPnQAEaV/gzr68g938Yv17RNF9R+4YErDKQm7Xju9d+ouqI8RAEcItWcrm
+	 vpceqn7QlU20Ph/nhjkB2IyVyIHuUEERE67vQbfzRMbO5Pi6o16YpO9Hu0UEukIY18CeU
+	 thTYlZ0bzzoO2KbY4czJqd4VMkGYaL2Zmdtc1xyi+M17A+L/OGsUBozomCEmHElhZ2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqRYf+uI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQNVav2j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8190606A327;
-	Tue,  1 Dec 2026 17:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0285606A325;
+	Tue,  1 Dec 2026 17:23:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hqRYf+uI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4281D1F008A0;
-	Tue,  1 Dec 2026 17:23:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQNVav2j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24DAA1F008A0;
+	Tue,  1 Dec 2026 17:23:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796145789;
-	bh=D0jEiXB602u94QTWSlyoeY/JP8pC4VfI64BaIlj6zvM=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=hqRYf+uIGWaMXW0EMpQjhguXVFa1JW1TaHx+yNDSyQLtm+TiC2+ZmZUcdVv6D8wKh
-	 9rwIgcAd0b+Yf4AZorR2PtsLTolLoc43V6Xy+8aOS1hnR+3/4nJHAkC/uer4dhfGrr
-	 AXRyr37jGorKqKyg6SGwrxJgBRYwIT09MU5Wkc7Tw47y2D0nnVUAieQ14H6HK+EIe4
-	 5qHgtVtaZhDcmrUMe+Km2xYDgCcOsEisHLgfZaUf/YYnQMFLfG41XZkGPaGRQfuEnW
-	 VuBaDwpvam851sn9yXdF+44g0Q63BE5WTI3Q0+1T0Huj/XZH3FGFIYFVFZ6oiyvMUa
-	 6/M5Dqr+CHtfw==
+	s=k20260515; t=1796145824;
+	bh=AyUG9gu+hmnFVbMMWfb+vwn/Mn7sdWo5x2neojrw8NI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oQNVav2jkSJ8oHPqnRoIV3cnP7vyDQxYydLW2QbJaBRQDgmmhHSMmyPBNknI7I0QW
+	 XsdDcKI6GZTfOqy0P2zy2GGwziyp3oBQZVOPXaieJspwaaTKfSVLF39Zkdjtd0I/hH
+	 JboWsQ3O9sBc65gJS8QonRxBfWzhrjUruHQMd7LICqgdi5o4BhuOpwkjcU6BeW2LAh
+	 mIfnMaKRjWs8PmnAqx2YvesCw7kSle6gdy3S9CivhEjV2SWX0IbtrPpnt7YuETO+6g
+	 RGwpgpiJKmvD0aDfhpwSybwRvHKDuM5QUNdHQeI5/AlkdN8GKH4cjQnhFy0p1mHLbt
+	 UeO8qD02jzvuw==
+Date: Tue, 1 Dec 2026 17:23:42 +0000
+From: Yosry Ahmed <yosry@kernel.org>
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 2/3] KVM: x86/pmu: Always defer PMU reprogramming on SVM
+ nested transitions
+Message-ID: <aw8B4sRhtLpqM9mF@google.com>
+References: <20261125182703.1694998-1-yosry@kernel.org>
+ <20261125182703.1694998-3-yosry@kernel.org>
+ <aw8AaM0HwfvUINaL@seanjc-mac.roam.internal>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -49,68 +59,130 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3] media: iris: Retain firmware confirmed video_format
- across GOP restarts
-From: bod@kernel.org
-To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, stable@vger.kernel.org, 
- Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-In-Reply-To: <20261130-read_video_format_from_firmware-v3-1-338b8067b54d@oss.qualcomm.com>
-References: <20261130-read_video_format_from_firmware-v3-1-338b8067b54d@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 17:23:04 +0000
-Message-Id: <179614578481.1465785.7696065635492758291.b4-reply@b4>
-X-Mailer: b4 0.17-dev-cdd92
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1670; i=bod@kernel.org;
- h=from:subject:message-id; bh=17n6wozNN8wx/r3H3Rba2bRHDifSuXOea5gh2g6ILkY=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDwJ5gOPtJPZKZoz0R7ccN4Sl/SXdrMfk2k6tc
- P69BzKfHfOJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw8CeQAKCRAicTuzoY3I
- Oq9OEACSjO5Apv+E7v250MtcNm3MDRImWJD1NIds19wbF1gRzg5xEHi5/bTXQIY1f4W7eHb73fT
- q/OPz/EjdN8tMNunBzoCtkrejj87GwO5yEz6juCqBNaZq+D+yyFOcTF0SNEfN6cE1AyywMAa9+Z
- K7klYPTymO24Is8sr7GC9n6ZN1LT8ss4lzXCuPCvpuo2XwjqYGHfpn/1gtbN9HJZjb6ZMPOHmZa
- nmeKWicQO+X6IeVhUCMve45M0jUiqD+yV1Od+WvAHhflt3TUTjN17sK57VHMW/tHEXqtpUGQ4by
- vIQpQmMeTzOQG27vl94iPkIHuFVFO0Q+eac8q7ZKqEm+Q2A+HbnKOLF3mupo9IQRIX/h7kIS9SK
- eG4ruGQh8ut/FFg+/blJqgeHsGgjfFculN+2DIJKtl7/3e8fpA3EwbUAUZYz83hCPcQa+szJWWa
- hRCSc2et7G09ywpqRaqPTde6jZPB+UVAvPDYAOZ5Jy3GvX75SSd4dd4MdbXV4Gs75FI/qYcQJrK
- YzZR+AW7ZPc+Eck0pObHYT4kjeMnShrh2qkA9RUbX6o7igOQPUtmZHu02uBUE/VtLN9SP1wrnM2
- FAw+FLm/0Hk9f7FXhrnM3qcTIpsKKpFEurHmxzsoy3ixd/nXSGvPEl+UEp9gntGCyHJtGP+N2+A
- EgERNIzjfiKLNFA==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw8AaM0HwfvUINaL@seanjc-mac.roam.internal>
 
-On 2026-11-30 16:15 +0530, Vishnu Reddy wrote:
-> During speed-based rewind, the client restarts the decoder queues once per
-> group of pictures (GOP). This is because playing a GOP-based stream in
-> reverse requires decoding each group forward first and then showing its
-> frames in reverse order. Each restart makes the driver resend the colour
-> info property on the bitstream port, which firmware always treats as a
-> sign that the stream's properties may have changed. The driver never
-> stored the video_format value that firmware had last confirmed, so it
-> resent colour info with a fixed unspecified value instead of the real one,
-> and the value firmware received kept differing from what it already had.
+On Tue, Dec 01, 2026 at 09:14:16AM -0800, Sean Christopherson wrote:
+> On Wed, Nov 25, 2026, Yosry Ahmed wrote:
+> > Always defer PMU counter reprogramming via KVM_REQ_PMU on SVM nested
+> > transitions and EFER.SVME toggles instead of invoking
+> > kvm_pmu_handle_event() synchronously. The motivation for synchronous
+> > handling was to ensure to-be-emulated PMCs are updated before
+> > instruction emulation completes, such that instructions count in the
+> > mode they retire in (as per the hardware behavior).
+> > 
+> > However, since kvm_pmu_request_counters_reprogram() now recalculates
+> > to-be-emulated PMCs synchronously, and kvm_pmu_recalc_pmc_emulation() ->
+> > pmc_is_locally_enabled() already accounts for Host-Only and Guest-Only
+> > bits on AMD, VMRUN or WRMSR(MSR_EFER) would correctly be counted in the
+> > mode they retire in.
+> > 
+> > In addition to being a nice cleanup, this fixes an unprotected SRCU
+> > access (and potential UAF) when userspace updates EFER.SVME via
+> > KVM_SET_SREGS[2], as svm_set_efer() ends up calling
+> > kvm_mediated_pmu_refresh_event_filter() -> pmc_is_event_allowed(), which
+> > dereferences kvm->arch.pmu_event_filter via srcu_dereference(). This
+> > results in the following splat (with CONFIG_PROVE_RCU):
+> > 
+> >   WARNING: suspicious RCU usage
+> >   arch/x86/kvm/pmu.c:539 suspicious rcu_dereference_check() usage!
+> >   ...
+> >   pmc_is_event_allowed+0x27c/0x2b0 [kvm]
+> >   kvm_pmu_handle_event+0x365/0x880 [kvm]
+> >   svm_set_efer+0x16b/0x1a0 [kvm_amd]
+> >   __set_sregs_common+0x2fd/0x6a0 [kvm]
+> >   __set_sregs+0x37/0xd0 [kvm]
+> >   kvm_arch_vcpu_ioctl_set_sregs+0x3e/0x50 [kvm]
+> >   kvm_vcpu_ioctl+0x53a/0x6b0 [kvm]
+> > 
+> > Fixes: a02a25a65246 ("KVM: x86/pmu: Reprogram Host/Guest-Only counters on nested transitions")
 > 
-> On every restart during rewind, this looked to firmware like a real change
-> on the bitstream port, so firmware sent a settings-change notification,
-> and the driver treated it as a dynamic resolution change and paused the
-> port. The client then removed its buffers and built new ones for a
-> resolution that had not actually changed, stalling playback once per GOP.
-> 
-> Store and send back the same video_format value firmware already confirmed
-> so both sides stay in agreement across every restart, avoiding the false
-> settings-change notification.
-> 
-> Fixes: 84e17adae3e3 ("media: iris: add support for dynamic resolution change")
-> Cc: stable@vger.kernel.org
-> Tested-by: Gourav Kumar <gourav.kumar@oss.qualcomm.com>
-> Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+> I strongly prefer we fix the immediate SRCU issue and then do the more agressive
+> cleanup.  I don't want to get into a game of whack-a-mole with stable@ backports,
+> e.g. if it turns out there's a flaw with always deferring updates.
 
-Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
----
-bod
+Yeah I figured you might prefer this (and called it out in the cover
+letter).
 
+> 
+> IIUC, it would be this?
+
+Actually what I had was more localized, in kvm_pmu_handle_event(). It's
+consistent with kvm_pmu_trigger_event(), and avoids hiding other bugs. I
+think we generally don't want to hold the SRCU read lock more than
+needed?
+
+I can add this as patch #1 in the series for a stable fix, not sure if
+you'd prefer that we keep it anyway or revert it later in the series:
+
+diff --git a/arch/x86/kvm/pmu.c b/arch/x86/kvm/pmu.c
+index ae781bce7d322..e740da2f2a92e 100644
+--- a/arch/x86/kvm/pmu.c
++++ b/arch/x86/kvm/pmu.c
+@@ -662,7 +662,7 @@ void kvm_pmu_handle_event(struct kvm_vcpu *vcpu)
+        DECLARE_BITMAP(bitmap, X86_PMC_IDX_MAX);
+        struct kvm_pmu *pmu = vcpu_to_pmu(vcpu);
+        struct kvm_pmc *pmc;
+-       int bit, r;
++       int bit, r, idx;
+
+        bitmap_copy(bitmap, pmu->reprogram_pmi, X86_PMC_IDX_MAX);
+
+@@ -674,6 +674,7 @@ void kvm_pmu_handle_event(struct kvm_vcpu *vcpu)
+        BUILD_BUG_ON(sizeof(bitmap) != sizeof(atomic64_t));
+        atomic64_andnot(*(s64 *)bitmap, &pmu->__reprogram_pmi);
+
++       idx = srcu_read_lock(&vcpu->kvm->srcu);
+        kvm_for_each_pmc(pmu, pmc, bit, bitmap) {
+                /*
+                 * If reprogramming fails on a transient condition, e.g. due to
+@@ -686,6 +687,7 @@ void kvm_pmu_handle_event(struct kvm_vcpu *vcpu)
+                if (r == -EBUSY || r == -ENOMEM)
+                        set_bit(pmc->idx, pmu->reprogram_pmi);
+        }
++       srcu_read_unlock(&vcpu->kvm->srcu, idx);
+
+        /*
+         * Release unused perf_events if the corresponding guest MSRs weren't
+
+> 
+> diff --git a/arch/x86/kvm/regs.c b/arch/x86/kvm/regs.c
+> index 3621f1a47d37..36e518df017b 100644
+> --- a/arch/x86/kvm/regs.c
+> +++ b/arch/x86/kvm/regs.c
+> @@ -577,7 +577,6 @@ static bool kvm_is_valid_sregs(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs)
+>  static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
+>  			      int *mmu_reset_needed, bool update_pdptrs)
+>  {
+> -	int idx;
+>  	struct desc_ptr dt;
+> 
+>  	if (!kvm_is_valid_sregs(vcpu, sregs))
+> @@ -589,6 +588,8 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
+>  	if (vcpu->arch.guest_state_protected)
+>  		return 0;
+> 
+> +	guard(srcu)(&vcpu->kvm->srcu);
+> +
+>  	dt.size = sregs->idt.limit;
+>  	dt.address = sregs->idt.base;
+>  	kvm_x86_call(set_idt)(vcpu, &dt);
+> @@ -611,13 +612,9 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
+>  	*mmu_reset_needed |= kvm_read_cr4(vcpu) != sregs->cr4;
+>  	kvm_x86_call(set_cr4)(vcpu, sregs->cr4);
+> 
+> -	if (update_pdptrs) {
+> -		idx = srcu_read_lock(&vcpu->kvm->srcu);
+> -		if (is_pae_paging(vcpu)) {
+> -			load_pdptrs(vcpu, kvm_read_cr3(vcpu));
+> -			*mmu_reset_needed = 1;
+> -		}
+> -		srcu_read_unlock(&vcpu->kvm->srcu, idx);
+> +	if (update_pdptrs && is_pae_paging(vcpu)) {
+> +		load_pdptrs(vcpu, kvm_read_cr3(vcpu));
+> +		*mmu_reset_needed = 1;
+>  	}
+> 
+>  	kvm_set_segment(vcpu, &sregs->cs, VCPU_SREG_CS);
+> 
