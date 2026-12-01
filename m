@@ -1,102 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115737;
-	b=seEnGwiD8PoUSTx275HaFtovyc7VZXzYNwVsqitK5UJoH6ZjxbYY3uYvgf7xqtB/60OU
-	 IPGptRW3wzl2yIPFRWXfaSQepqrE0MDXTpLy+kKvG30RnDeH5S1HtdeHZJc/KHEv3JtAm
-	 eJ0mCS+xvHk/jksiQaoDAclkJcFgpcwnmBqk9Fp9GKaZ/Z9XhDupGa2oRFx/KpODeDQ/l
-	 WEVbLweHWi2r36Kafttr+NTo9Qm17aWoW9VI1JzWbSD7HFv5fr2f9uUm9qaIMN+59jjXG
-	 suFH3Q8idwhMPXywg70M+kDpaSfmimpD4NhwLc97jypFja+BYPH8/0F4MubGQ2HdBgA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115737;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4pbVA/hK3NhfNS9use2Ika9av4s0r0A/OeHu1uiUIO4=;
-	b=31lWGj/V7xpAlgekY2MFAEE6KotwB0T6I7XCIm4D9wRwuH8C2qj5riqlg/Xd/cdMWMWm
-	 yEoQItqbU5/63SLlY37YSv5cp0LSXB/lpZqIA4xcz2S9glBGGjTjgNYw2rfNLZThyYyiG
-	 bT7j8xrepX+yh1XkYItAJ0oo10vcSWlb6/aRtT/6lo9u0eOWasenhZBzWdIAGjfA+N28q
-	 wNwmg6Hgf+rHFwAyLuJNTRkCSfrcpPAHURdvRIuC2z0lsAy4epVRmscJfATzhEzW2EDf2
-	 SWhW7GdN6D5lHVqJithTO4R/JkLkRl6aypvhOSGTVurzK2mpNHvpScaDkcOsFhVMimQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAmNBPmp;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.98
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796115956;
+	b=TUrSl5BAX28FACRa6Q8NQ5lctpGj4iEWVsAsUxgW2sT+lDg9DNFQp7Rj0xn6kq9STSpr
+	 uEt73lwUwRqg9IAIRScxUNPfqAxAdOGP8fHBpU/lKP8CfwpzSp1eHYRli9naOhNkueyKn
+	 i3i1w+Bv7kWo6CddB69FAhoAanG3OQAX4B/ILlY4n3owMfa8kMh0JZ+AamBdSu+PPTc4M
+	 ieksiSzGv5Htxc3+D593KA0pI6aJ4TpwEJAz6hAE6Ox3P975U2hMLBnIvQPWCs42kTa2A
+	 DLeWRI+A4DCvBPz6w/LojjVV0m8OhPs6PmblMC6ng5HFeQlT6Pr2uXUTYwynfxytS3A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115956;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZDvaknHp5sCPxA3DBLIcBfr3IadFPzaIL+KkekHVbl4=;
+	b=tCxw8IYkT54RKB3HoSfvJbfYQ6FecyZ/i1AeuSWFuvFbrWieECtKTSu+Erlv80RuUGlY
+	 SLMT1OJThSRGAc5oJVhgeCGivfucg3MknGWiGi9Ear6dmHq//ZrQvcOkT+FYrh9J+xG7M
+	 /Qod6xe2mXWiGjBPebS8QakzALHWWRrcT5NeU1Jdtdell6cEpYD6ka5wDfY6Cx4GGkyG6
+	 fnajEWXjQErPU1zszXQJX9pEsvPplrDRXOanneAIjzYeKWuk5KpZJ4IMYQiZW9ykK3+Be
+	 Y2P7DyjBvqnptb+jY6XLFEQ2H45h4+ncfxD+0dzsZj+dIef9JDAe1ItPsCXGVOf6iRA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kontron.de;
+	spf=pass smtp.mailfrom=kontron.de;
+	dkim=pass header.d=kontron.de header.i=@kontron.de header.a=rsa-sha256 header.s=selector1 header.b="J/ZUyaH+";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.98
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11023098.outbound.protection.outlook.com [52.101.83.98])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F34E606A31A
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 09:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F34E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F801606A320;
+	Tue,  1 Dec 2026 09:05:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F801606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kontron.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kontron.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lAmNBPmp
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b2382bf051so6018646b3a.3
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 01:02:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796115736; x=1796720536; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4pbVA/hK3NhfNS9use2Ika9av4s0r0A/OeHu1uiUIO4=;
-        b=lAmNBPmp3xxnEmzb7STjnZFa/hif/Q4m/9EGhT5nTACwvDvD8jGOwbr82GQTMm17FO
-         v+mmuWFuCE3oY0NXYHuDlm1uqst1Iugx7wIUHrKbg8nlayKvzaq1p1hIH64su5JbszQp
-         TUrBMYpgISkdD0wWEL95MXDk3vSGoCQ/XpOjaheIidSNqYVylR7t7Y5z2UW3K+omix42
-         l5nKIzqBftEw/ZCtuJtz/ELbQLFgW0jp96JURKF/y7AZvAoe5oE8sFUkLIkW99B2zoSO
-         PQ6OSMlt14jdayXgZ8s3mDuZ0OR5LxdgC1Vg9Cdu8pJBdK0Ivpjv28af6KaleIsallYM
-         BxuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796115736; x=1796720536;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4pbVA/hK3NhfNS9use2Ika9av4s0r0A/OeHu1uiUIO4=;
-        b=vxvS4uv/qzOX4FMJ3l7IJ3/AI/nQf6GuosZoMtTMwhguKBQZJ+NtmXdIQKNNbjZcqA
-         qcSn1LTjw6Tsbzy29VTWyzRSf8XtxxbMGln15t5FEsoSYhcyoTyDNxSDSl90HwicWjLH
-         5T+6rm/bBE+U44+UMWxHGBKdcOzkhAo3Rimtkd6jyNvWTwIrl8zTroRoYHNEI4wUOvGG
-         vIrkNV7bOrAlqcBXpGsjwO7/ZxZAbPkxhMlWYnqzaCgCfC1h6f50Jza+xEh9f0ZYRPKz
-         WdB6QsRceGhCprO1qUzhIV8P09iEN7cIuYCl7GGHdB7R5/OF8NCkAYLEgDB2qyqC3b5l
-         S+/A==
-X-Forwarded-Encrypted: i=1; AL+hErFaOU8zNjo2UXc6oH8RqnYjc39Zj1TUeRY+B2Ij7nWZeTNeSvSF6ok9xRde7I8sfQqNVt45Yps=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/KtG5KnJsHo2rliwtbeS7Es39o/oqtLNVi2+YEAo5WfvwvDrX/
-	tECQ9qyx7dcn68XWGOIkXPn1Xt39g7iM0CXY9CDlrCaapCag32QEWnUx
-X-Gm-Gg: AZFdTZdn8TKdU5P3NIyeNxJKKkNpdOHAAIV62Eypli4WWT2yO7mMHVrO+85LqSLE4k+
-	CBqbIBr6R1AhJFIVCFZU3tKi+8a2/I6X71voFxxD2adTGqUDHZ/GD8MU/jzzlmIb4FenIfKlCzU
-	fLS1SCQy1FDQQnAbxFbJ+/ltdqihK0jIlbzUxcEd8EEP5qFc0ZT1WCpz7GpuaVgHa6xnv/AHwy+
-	eNV8TFO3hcQThH/sOa/CsZhgkJ3Lcicn9hoLOXlfThmqiIsPBOU3qIxDvaYmWK2VTKQQkJu3GYc
-	qSkB82jFTu+9BXp6vVsb03+2/cWn9dYiW7dwT3bT/SYEOBBU59Z/DKTcsUp3mLR5ZAddarYgSu+
-	/b5P2q41ycjLbUBqYk+hhWclFBBPODVjpyQCzNVqRiQ5KGQWSw5r3CqvAK2IqehKxpNB3Sm3s9T
-	N+l+PX1rdnVOkiWN0qogIJ5Nrwof59y7EPU5ULEHtRNHPIYi/h3enrhVFm+s5byBT7yjJF63WQt
-	b7meEtwl7q8dwQkIbdR3nMywES+6wWIqh1cE+m03ZtYQSEUL+yTVefbxa2+74HypxtZIQFVNttU
-	w8OmFHwnVfxvDWNNADeQqRcs9Z/BX1tILoLfnj+EIssXk4+LoXW+3M1JTWpnfvcu6URPG+NW
-X-Received: by 2002:a05:6a00:2196:b0:878:3538:8f77 with SMTP id d2e1a72fcca58-8c87c6701c8mr35881739b3a.37.1796115736048;
-        Tue, 01 Dec 2026 01:02:16 -0800 (PST)
-Received: from lenovo.localdomain (211-23-53-87.hinet-ip.hinet.net. [211.23.53.87])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873442863sm19690892b3a.43.2026.12.01.01.02.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:02:15 -0800 (PST)
-From: Yu-Hsiang Tseng <asas1asas200@gmail.com>
-To: amd-gfx@lists.freedesktop.org
-Cc: Alex Deucher <alexander.deucher@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Caden Chien <chih-wei.chien@amd.com>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Lin Cao <lincao12@amd.com>,
-	Alan Liu <haoping.liu@amd.com>,
-	Shahyan Soltani <shahyan.soltani@amd.com>,
-	Lang Yu <lang.yu@amd.com>,
-	Peyton Lee <peytolee@amd.com>,
-	dri-devel@lists.freedesktop.org,
-	Frank Min <Frank.Min@amd.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/amdgpu/vpe: don't let the idle work gate VPE during suspend
-Date: Tue,  1 Dec 2026 17:01:46 +0800
-Message-ID: <20261201090146.24296-1-asas1asas200@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key, unprotected) header.d=kontron.de header.i=@kontron.de header.a=rsa-sha256 header.s=selector1 header.b=J/ZUyaH+
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pxkNhoAoErBj2CLp0gqEdplFTH+k26dl9O6hnPhTgPDmhtDLWKCGeMje1J1BWAYzxGDf20xSZZxR6gZhf9VP6APOLDQxP5W71Ev5hEHujrndI5mwU0JqxQAUr92FUo6zUzmqx2F0SdzMgcySulGbC5d2DdB96nmWvzTxSd9Zvc2ljr/vVq7QQMI9QulvPaCTwLYA6gf4G5pK5gTinJg8HXb+VaPhrYxCcpLB29ZHpsfot6E14E9HHH/3h9NWzR0wNW8G/OU+MGBBmRQgGBCOR9+fLaEdCWxRVEMR4Czq29RP/qn34IhbF9bT3p6kpxh2IdGnt6uQni3SPQiF/FJu+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZDvaknHp5sCPxA3DBLIcBfr3IadFPzaIL+KkekHVbl4=;
+ b=jlpzHxjWJiVKcMgqczsVmhQpwk/+o1wb7b36M/92KIIqJUwQxdpdAezfsmRjmbvENrQ/HiFYKGXYpbTGhLSwspv1lM0WXSWcDXf9cZw0RQdvV+uVpG9Ma3LMAyv0Npo5UbXGK5EDuozfPRWwWmmgEshiM6Hv+614tXSKjvSX27dpPX4nJQLW7IDNuayZuezNAYdma6BuGiNA91OyFp/SlDsiPPJRM3bAkipmpUtzAvbozmYpbLPmUReLxVKS9eLQC+0DYQuLKJjGcCU5HqGpU2qvAVRC9le3rnO5IukwsmbGYl0SpPOKUdTWQAmqqsYQboHL4nnxLOsvXV2JAgDTZw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=kontron.de; dmarc=pass action=none header.from=kontron.de;
+ dkim=pass header.d=kontron.de; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kontron.de;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZDvaknHp5sCPxA3DBLIcBfr3IadFPzaIL+KkekHVbl4=;
+ b=J/ZUyaH+cTDa6MrFYZ7LBFmOgIvg+S5n4cXuVksMdCDYGMBjv24hQkfCuBMa0FxTl95O4F7ivBw8kpPEsKaxA+KWi8o//jrR6nBURisb/QeQV05AM4rVq6qsOOILI0U6McbyljCnq7Ytpv7ON7gY6u62KQzzpOjbvARfW3FK2jCCEAKHl+epDQRb+Gdoe+7z0KwF8itA9JypyxNb3cDeNu6rIx4u5A+owy9eVANIizyc94thS3HwVZ5J6lauGWTIGJUUtO0tFGvnC8MqWs5j0FW9q5U7qbFven65pytunJKULe+YTe/XmDu+PbC3uxNo1tCAA/aQf4DS57isbAIcnA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=kontron.de;
+Received: from AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:1fb::23)
+ by DB9PR10MB7313.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:45c::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 09:05:46 +0000
+Received: from AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::a276:4ad7:962:da22]) by AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::a276:4ad7:962:da22%3]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 09:05:46 +0000
+Message-ID: <a502c118-5ba4-4f27-9c23-c0ffe0cb3f0e@kontron.de>
+Date: Tue, 1 Dec 2026 10:05:45 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 08/10] spi: fsl-qspi: Propagate clock errors from
+ fsl_qspi_select_mem()
+To: Lee Jones <lee@kernel.org>, Han Xu <han.xu@nxp.com>,
+ Mark Brown <broonie@kernel.org>, Boris Brezillon <bbrezillon@kernel.org>,
+ Yogesh Gaur <yogeshnarayan.gaur@nxp.com>, Suresh Gupta
+ <suresh.gupta@nxp.com>, linux-spi@vger.kernel.org, imx@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+References: <20261127153158.2969573-1-lee@kernel.org>
+ <20261127153158.2969573-9-lee@kernel.org>
+Content-Language: en-US, de-DE
+From: Frieder Schrempf <frieder.schrempf@kontron.de>
+In-Reply-To: <20261127153158.2969573-9-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0219.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:e4::9) To AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:1fb::23)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,173 +102,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AM9PR10MB4277:EE_|DB9PR10MB7313:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0d9b8b3c-49fa-4132-de62-08df4f8a493e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|376014|7416014|23010399003|1800799024|261026140227099003|10067099003|11063799006|56012099006|261028144727099003|261009223027099003|261022105027099003|261026121527099003|18002099003|22082099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	yTt2xjIp0ty3iSFJtjMw30mAG5kOrxk0n6EIUFeNotsrUk/nyBQq/yWVb+OTMWXBXtG7VOf1FB93mJ0um/AUBdI6KlQQKrmPeaWUjLQWs+8pCKh/lax0Zx+JD1q1LFcse6E3nZDZjjUyMj54xGVX9mY5TQfDWxpz6PEKscxewN7xe7v8oqCz8nMPaxsvcpsiMDhYhM1ZE8j5cbV4P1WeQ6qP0astPrpectJNgpx/QOiFlZwOfopGsKIK6Hl97CvvQ1Bh4+Xau7SIM1Pd4WEpTnycJUcHYz5gLn9R6xBp8xPlZS7ZE5Ra1985SY3YQfFHQm0dXBxejgH11fpzQBcK+255Qpl1grtbwlTVp4QDBKUgCl2+D8D9wG6vuod8DAo0h1Mad6mBWBExH7NSXi+T3yhqU9YXUfuq3WN/VfbrDE69w2Ov7LOQIUW6k2q5ye4syxHpsXZI9o0GWPBe62PQ6yUUrs4YtFBIRxPKjdApoNZibdknaGNsw1TvX4Cs9ntyWell5U4xMIGeUgETuXGaz4IUuI77v4NC2/bhSv8z0pDNjxdHWRTEVT4RCM2dxKPQ1DLDBb3/8pzeTRsXY5IRaXO+mZVkdob/r284ov1AHYo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(7416014)(23010399003)(1800799024)(261026140227099003)(10067099003)(11063799006)(56012099006)(261028144727099003)(261009223027099003)(261022105027099003)(261026121527099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?eExTc3dNMG1TTVVUM0hCTEdsOVMrVVZWeldhcFQvb0ZsSWZPVTFSQXFWcXEx?=
+ =?utf-8?B?eXhzRk91eW54d2xGMEc4N2N0dTVWN0h6M2ljS2V5dnFMZU8ycnA5MlpjanJ6?=
+ =?utf-8?B?QTI4d2RUNWZDOWFzY1YrUjFGNjJlZnNqYyszWk43VjFqcE5zVy9GNlVFTXdM?=
+ =?utf-8?B?KzVQQU55RHdoVWR5L1pVczRVem5Hb2JxWnBKTUR6ZHJyeHJQYy9tMHJFQWd3?=
+ =?utf-8?B?WUVhSzlVdW1mTTloYU9zTndaRG5taExKdzFQRU8wdHluUXF1VWhiZ1hIWjEr?=
+ =?utf-8?B?MEN5Sm91VmtFTmQ0MEMxT2hxc3NJbFFHUW1VNmdqZW9hWmt1dVdlRVVVeGZN?=
+ =?utf-8?B?YnVZZXlzeEY0YzZJUnlZQU5FVlVDWW9GR3AzYkpTaldJdkVrTHhDdHhsVUdy?=
+ =?utf-8?B?NHh1SUVtQm0vbXdKL3dsLzRCZDdBblhNZFZILzRLUVM5ajBPNGFST252bm9P?=
+ =?utf-8?B?RmE2b01wYU8xbUxncXZUSVdkaXVKTVFLbGJGcmxvU2cvRXV3NUl0UHpvZzhi?=
+ =?utf-8?B?N3ZwenpaM0tMcDBUb04yV1FnY0w2SWFoZnQ0djRxV1ZERUVZczNRMGRJMWRs?=
+ =?utf-8?B?VmtCOEdBd0ZDZ0krUFlTSXI3VVRGV29mSk4yYWIwOEpuWFFqbUw4c0prZ0h5?=
+ =?utf-8?B?enpmcmVMRGU4NmMrTXo2dXNabjFycDU0aWdMTjgrMnpidk54T21idlVNdFhn?=
+ =?utf-8?B?cnhqQlhYdXZ3WDIybFZBMzhSRkpGRWNRbEMxNHZmaFJmanpvM28vRm4yVmlz?=
+ =?utf-8?B?cC9pclE1V29RV2E1NytDNFRpMGtBSnNlTUcvRmJHa3dyZ3hFdUZlYkZwQU1C?=
+ =?utf-8?B?Z3J0dU8wWkwzRGlkUTFwRG4wVE5sVGVuZ3dTSFk0Z2tmaHdwc09iYVc3WUph?=
+ =?utf-8?B?M0dJNldHOHo5NkFlVjBPVlpsRnBoWTNYdW4vV01BdGE3YzJzb1d6SkZvSnFG?=
+ =?utf-8?B?T2lqTUVibHREeEhmeXEzYWJWVGZUYzRmRFpWVUJJak9TQXZ5VVIwcUx2R3gz?=
+ =?utf-8?B?U1RjeXo4ZFo2SXRabVMwZi8vSk5yVVBWNTNJcG9RM3grOURHdkE2bmFwdkhy?=
+ =?utf-8?B?TmFZYmg3dUpVbkJaYmp5RjdnRjZVR0tSeFlKS0VWYW9MVkt1dlJMc0hIam92?=
+ =?utf-8?B?WElnVkhXU3cvVDRDK0czY0ZyZGhwVHFJbTdBZmpkVHQ5SStYU1pIRXJIRVN0?=
+ =?utf-8?B?Z2VMZ2M5cFp0Z1ZIQmg4Nis2VkF3LzFXNUFiaHdTQVRHODI2MnNjV1VGYktx?=
+ =?utf-8?B?cjZYUnV5SnJmd3hBZkJaTjE5elVxSkpLWC9NUE1uTWdIaTRDK25kTFczRmh5?=
+ =?utf-8?B?a1NmZnpUYjB6bG5IWndMbFZsR3QxVWpkMDlNWFFYZmh5c2xydi9iN3A3Rm5F?=
+ =?utf-8?B?Z1FhelF1SE5uTDlibXRjai9yNFhVQjhhcmwxSzJaVU84eERvTHdrZ3daZFVY?=
+ =?utf-8?B?ZXZLenFmRVFseXh1SWF5dGFZZm5taE92UGhWSVViNDg4dUprTm9DN3I2bEo1?=
+ =?utf-8?B?aU1rUU1oQVIvMTJES0t3UWVjRUM3MEV1ei82V1pRb1FGU1pkd1FrRmtUNHUw?=
+ =?utf-8?B?WDQrbUx0NmJSbUJqTWdvcm16ZENkSnJBSnpEMlFnYnZUd3ZBK05OcVkyMWl3?=
+ =?utf-8?B?S2pObWdpcm9PTjJ5V0I0WkowaExQRnJ2T0ZCVk5TNy9NaVFpc1hkUE9tQXZ6?=
+ =?utf-8?B?ZmxjQzUwektmZkJlQmRXVVl0YTJzcTh0L0RtemVxdkdwaXRMM01XSVQ1dXEy?=
+ =?utf-8?B?UW40T2VVQUNuZHZRTFVhWjJyd1pFa0pGM1I1dFBFSGIxR2F6cVpOVWl0emth?=
+ =?utf-8?B?a0tGYitvcndIMm10eXZ1azl6aXpuUXhvZWJiWDRvdkFYM1FDWC9BTnRiWk56?=
+ =?utf-8?B?VTJjNDY2M0p3Q3IrZTMyL1RTTE1BTFgzMDJQSXBRVThpaTM3YjJUeUJaQWtS?=
+ =?utf-8?B?WGRkbGxMdWpEZGRxYndZTGU3Z3BPWXRRUVdBVEtURGtVSzVzRWdLZnU1b3V1?=
+ =?utf-8?B?R0R5KzhyZUxMZTNpUnZ2R0d5KzNXd1NNSzc5a2pGUXl5Z1VIdXJ6SzMzZHNx?=
+ =?utf-8?B?cFdTUGhicUtMMmVIcFVvcDh0dkRMM3JRWlZWRWxoQW8xSnRBSjNkejQ2WHk0?=
+ =?utf-8?B?RXU3QkZudHJsVFkzcG5GWEFXci9ROEtyNEREdnFza1Fsemt5SUFyQkNkMkdW?=
+ =?utf-8?B?S3JkNXJUcU1yR3hIZ1ZTT3ZaU0gxb2dYVnFhc2NncDZsTy8vYUVFWXhpK2l6?=
+ =?utf-8?B?Y29KcDY3THVVNDJJZ0RJblYxTjliM2FBZXRnTUN0Sm8wMEM5OFdmdldSVWpy?=
+ =?utf-8?B?YWxDMlpQUmxWSkxCS21DQnZnQlVSQXNPQnFFbVpVRWFWT1BGRlZIckNyd1hW?=
+ =?utf-8?Q?74N/nHlxlsHkSj8E=3D?=
+X-OriginatorOrg: kontron.de
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0d9b8b3c-49fa-4132-de62-08df4f8a493e
+X-MS-Exchange-CrossTenant-AuthSource: AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:05:46.4636
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 8c9d3c97-3fd9-41c8-a2b1-646f3942daf1
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: UWPYJFcWq1/8ZD6YphIGwCPfaFCdEGyEdnFbTtAQe/FNxKOnVLE3nWoZe2wvaRDaiJc6sUzYpu4WHmmhQcI2/TpPUMwViBHAmSoYR912VQE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR10MB7313
 
-amdgpu_device_ip_suspend_phase1() ungates the IP blocks so that their
-suspend callbacks can access them in phase 2, but the VPE idle work is
-only cancelled in vpe_hw_fini(). If the idle work runs in between, it
-gates VPE through the SMU, and the queue reset in vpe_ring_stop() then
-times out on the gated block:
-
-  amdgpu 0000:04:00.0: Register(0) [regVPEC_QUEUE_RESET_REQ] failed to reach value 0x00000000 != 0x00000001n
-  amdgpu 0000:04:00.0: VPE queue reset failed
-
-The idle work runs VPE_IDLE_TIMEOUT (1 s) after the last VPE job, and
-phase 1 goes on to suspend the displays after the ungate, so this is hit
-when VPE was in use about a second before the suspend, for example for
-VA-API color conversion. A kprobe trace of such an s2idle suspend on a
-Ryzen AI 7 H 350 (VPE 6.1.0) with 7.2.15 shows the order (time in
-seconds):
-
-  907.649 amdgpu_device_ip_suspend_phase1()
-            vpe_set_powergating_state(UNGATE): already ungated, no SMU msg
-  907.783 vpe_idle_work_handler()
-            vpe_set_powergating_state(GATE): PowerDownVpe
-  908.150 amdgpu_device_ip_suspend_phase2() -> vpe_suspend()
-            vpe_v_6_1_ring_stop() = -ETIMEDOUT
-            vpe_set_powergating_state(GATE): already gated, no SMU msg
-
-This is the failure that commit 3925683515e9 ("Revert "drm/amd: Skip
-power ungate during suspend for VPE"") describes, reached through the
-idle work instead.
-
-On this machine, one suspend on 7.0.12 that logged the queue reset
-failure did not reach the deepest state, and after resume the SMU no
-longer responded ("SMU: No response", "Failed to power gate VPE!"), so
-the system had to be power cycled.
-
-Keep VPE powered up from phase 1 until vpe_hw_fini() has stopped the
-ring:
-
-- Cancel the idle work when VPE is ungated. In phase 1 this drops the
-  pending work and waits for one that is already running; if that one
-  gated VPE, it is powered up again right after.
-- Do not gate VPE from the idle work while the device is suspending, in
-  case a job finishes after phase 1 and queues the work again. The work
-  is rescheduled rather than dropped because in_suspend is still set
-  during resume, where the ring tests queue it.
-
-The idle work only ever gates VPE, and vpe_ring_begin_use() already
-cancels it before ungating, so the additional cancel cannot deadlock.
-
-The race was found and analyzed with an AI coding assistant, which also
-drafted the fix and this changelog.
-
-Fixes: 5f82a0c90cca ("drm/amdgpu/vpe: enable vpe dpm")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yu-Hsiang Tseng <asas1asas200@gmail.com>
----
-Notes (not for the changelog):
-
-Reproducer, on a Ryzen AI 7 H 350 laptop (Krackan, VPE 6.1.0, SMU 14.0.0,
-PMFW 101.17.0, mesa 26.2.6): run a short VA-API job that radeonsi
-offloads to VPE (NV12 -> BGRA), then suspend up to about 0.25 s after it
-finishes, so that the idle work expires while the displays are suspended:
-
-  ffmpeg -vaapi_device /dev/dri/renderD128 -re -f lavfi \
-    -i testsrc2=size=1920x1080:rate=30 -t 2 \
-    -vf 'format=nv12,hwupload,scale_vaapi=format=bgra' -f null -
-  sleep 0.2; rtcwake -m no -s 12; systemctl suspend
-
-The timing below is from kprobes on the VPE, SMU and suspend functions.
-Phase 1 to vpe_suspend() takes 0.5-0.6 s on this machine.
-
-Without the fix, on linux-zen 7.2.15, the idle work powered VPE down in
-that window in all three cycles that were run with the job ending just
-before the suspend, 0.13 s, 0.25 s and 0.34 s after phase 1. The first is
-the trace in the changelog. The other two ran with the earlier attempt
-described below, which does not change that part.
-
-With the fix, on v7.4-rc5 with CONFIG_PROVE_LOCKING and
-CONFIG_DEBUG_ATOMIC_SLEEP: 27 cycles without a queue reset failure, an
-SMU error or a lockdep report. 15 used /sys/power/pm_test = devices and
-12 s2idle with a 12 s RTC alarm, which all reached S0i3. Each set has one
-idle cycle, one with the job still running and the rest with the job
-ending 0-0.45 s before the suspend. In the 11 cycles where the idle work
-was still pending at phase 1, it was cancelled there, VPE stayed powered
-up, the ring stop returned 0 and vpe_hw_fini() sent the only
-PowerDownVpe. With a longer delay the idle work had already gated VPE
-before phase 1, and phase 1 powered it up again, as it does without the
-fix. The same 27 cycles on linux-zen 7.2.15 with only amdgpu rebuilt gave
-the same result, and that module has since been through two suspends in
-normal use, of 17 minutes and 18 hours.
-
-Two cases needed debug code on top of the patch to be hit:
-
-- The idle work already running when phase 1 ungates VPE. With a sleep
-  added to the idle work right before it gates, on v7.4-rc5 in 6 cycles
-  with pm_test and 4 with s2idle, the cancel waited 0.34-0.58 s for the
-  work, the work then sent PowerDownVpe, phase 1 sent PowerUpVpe 0.5-2.3
-  ms later, and the ring stop 0.54-0.59 s after that returned 0.
-  cancel_delayed_work_sync() tells lockdep about the wait only when it
-  happens, so this build also acquired the lockdep map of the idle work
-  on every ungate (in suspend, resume and job submission): no report.
-
-- The in_suspend check, which needs a job that finishes after phase 1,
-  for example one flushed by the pending "drm/amdgpu: drain queued
-  scheduler jobs before suspend". With a hook that queued the idle work
-  100 ms after the phase 1 ungate, on 7.2.15 in 5 cycles with pm_test and
-  2 with s2idle, the work ran 0.10-0.14 s after phase 1, did not gate VPE
-  and rescheduled itself, and the ring stop returned 0.
-
-amdgpu_vpe.c builds without warnings with W=1 on v7.4-rc5 and is the same
-in drm-amdgpu-next and drm-amdgpu-fixes as of 2026-12-01.
-
-An earlier, unposted attempt left the idle work alone and powered VPE up
-again in vpe_hw_fini() before the ring stop. The error went away, but the
-third suspend with it hung the machine with nothing in the log. In the
-two that worked, PowerUpVpe, the queue reset and PowerDownVpe were all
-sent within 0.25 ms. I did not find out whether that is what hung it.
-
-Not tested:
-- v7.4 without the fix. The one time a v7.4-rc2 build was booted on this
-  machine to run the reproducer (with the earlier attempt compiled in but
-  switched off), it hung in the first cycle before anything was saved. I
-  did not look into that.
-- Other VPE versions, S3 and hibernation.
-- GPU reset, vpe_ring_reset() and driver unload, which also ungate VPE
-  and so run the new cancel.
-
-On this machine the failure never showed up in about 360 suspends on
-6.19.11 and appeared with 7.0, although the VPE code and the amdgpu
-suspend sequence look the same in both. I did not look into what changed.
-
-The same message shows up in
-https://gitlab.freedesktop.org/drm/amd/-/issues/5556 (s2idle on Strix
-Halo). I have not checked whether that is this race.
-
-The AI coding assistant mentioned in the changelog is Claude Code (Claude
-Opus 5.5 and Claude Fable 5.2). It also wrote the test scripts and drafted
-these notes. I ran the tests.
-
- drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
-index f6adbc1906..235ceb62d5 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vpe.c
-@@ -362,6 +362,10 @@ static void vpe_idle_work_handler(struct work_struct *work)
- 	if (fences)
- 		goto reschedule;
- 
-+	/* Suspend needs VPE to stay ungated until vpe_hw_fini() */
-+	if (adev->in_suspend)
-+		goto reschedule;
-+
- 	if (vpe_need_dpm0_at_power_down(adev) && vpe_get_dpm_level(adev) != 0)
- 		goto reschedule;
- 
-@@ -710,6 +714,7 @@ static int vpe_set_powergating_state(struct amdgpu_ip_block *ip_block,
- 		amdgpu_dpm_enable_vpe(adev, false);
- 		vpe->context_started = false;
- 	} else {
-+		cancel_delayed_work_sync(&adev->vpe.idle_work);
- 		amdgpu_dpm_enable_vpe(adev, true);
- 	}
- 
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.56.0
-
+On 27.11.26 16:31, Lee Jones wrote:
+> fsl_qspi_select_mem() returns void and silently gives up if either
+> clk_set_rate() or fsl_qspi_clk_prep_enable() fails.  fsl_qspi_exec_op()
+> then carries on with the operation regardless.
+> 
+> When switching between devices, a failed rate change leaves q->selected
+> pointing at the previously selected chip, so the operation is issued
+> through the previous device's SFAR and AHB window.  If the failure
+> happens on the first operation, q->selected is still -1 from probe, so
+> those offsets are derived from a negative chip select.  On controllers
+> which need the clocks disabled while the rate is changed, a
+> clk_set_rate() failure also leaves the clocks off while registers
+> continue to be accessed.
+> 
+> Re-enable the clocks even when setting the rate failed, return any error
+> to the caller, and have fsl_qspi_exec_op() abort the operation when
+> selecting the device fails.
+> 
+> Fixes: 84d043185dbe ("spi: Add a driver for the Freescale/NXP QuadSPI controller")
+> Closes: https://sashiko.dev/#/bug/linux-719261ef-312e-4a94-9a84-fd42a411bee0
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+Reviewed-by: Frieder Schrempf <frieder.schrempf@kontron.de>
