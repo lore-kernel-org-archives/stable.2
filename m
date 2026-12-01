@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796112905;
-	b=dqzp+XHeSQiVXR3eVAWgmBSDpEPCcEV5mEyvw3mLpDUqt2Mwqk7RsWW/vlJG9NJIYGN7
-	 4Gok9scmB4ne/Wm4hWWo7XytlVYQmSWJTxSj6siG5gw9r+G2Purc347DFur+/wDdINiO2
-	 1bbaYr2BxQWoH32DMzpMwc2qUNtEqMF+eHcpKx8Ogl6X8c/Z7vD8cWqb9XgF57s6QFqQA
-	 NFnf1dUhD37rWAqhgFNX+46f2nH/hlhJmMkzKRkwpSTL60WrgsDGwIXrtterMmrq0QndR
-	 818FfvICOjrJ0R3dqviViYYb8P6N61WvQyoQruhx0VzvEKPK9A3Bwq1Hxjs42UPKaiQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112905;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=K3MJDkrfpJVG4TLJ+i5YsRJkNbYgSnm6CMfrxts6xLY=;
-	b=yb5PiCQMAsnVGPsQqQL/I04HTtEfoHcX/1m/bI0/JnH0Ome9lZVKTWwJ70g/YgB1E7+U
-	 T5OFOrTjkG/DA+yzYtunhOxzEMG6soCKublGzKh0vnCj7mSPku7rL9E3fh1U5dPEah//A
-	 I10ATFDAeh1/yWHTDXDlScSLbvia07goDRdUuiB1HLRB2qlM3Jlacx+V5xij5yuo+aVwP
-	 sEiTfPylQvqkbWqihUzJaRpw8uJ7DYaYdwkdApuDT9rRrAOELB/JrPY5z7JjiE1925I8W
-	 SA9dlPDKsiTFGjKJZwzNJ/OVHURTd13YWUWjpebNSykfSjBMgZVT1IL/DVSQhdk3L5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz1DjiRu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796113144;
+	b=ObHo0eCocefXsBWPn20lOtjDf4m4ZcodOnv62fUSgINmfMBkxUWe0Gplam6eJK2C01bj
+	 NvqLshuU0YEpYnUr/6qeT2Fy4ooPeZwMoKS1FHn0iHUFZXwik1BgpbJreNraT1mMMD7kJ
+	 LUtw+dWqgaSv/MVwP+qb4451V2LSjEGcLLTG9RNS6owl/TU6WSbrZNK4du1kYVjiZ1gT+
+	 4ujxEp8DGxDlEMhvjiTlQCecQ/Q7DuYdWwFHqyIk711jmOmc5Tx41xKf7CwSyXhVFxq3C
+	 XuNae0/9aZ5q5P2RE6mPdU5u+bS9b93/mE37gqmUI5vCaSUNXVTA5MM3HJUxRTCqvqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113144;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=s1v+JzS0hSGlRXFOg849JjGbpK32q/Md62xMpKksvoc=;
+	b=NoCqRSquaHs+xfQkYjxyFZ2BsBGSNxqUIXTJ7Q2WFrVI7R4Gg+IAh1lSzViw6VXXIFQl
+	 A22tIS7VGPreV88fhdrwq0CJwx9BCzSO8TwH3l0UF8QJg3z0cfMPzPsxA7YQ1wDKvj4Lo
+	 C73llX/V11pWjYOWxqFRpEUHws9fDTxrpSo5BeM25+Hl0w4fA2biElB3Irs58+Ho6rh0Z
+	 5VxRKOAxSy3o7PQZ/KpjzIkq6HurcAIE3wF+8IgwY5KdDW6ZnBlGgQWqj9q6UL9qJ0HNu
+	 rW5k1REtZ8OwFCLFoBiNZAXM2UvgMklCUS5yVFyF/y8S/7LSZHHDCUmSFFyY/0sdIMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=DsB6KlGI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF368606A320;
-	Tue,  1 Dec 2026 08:15:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B1A606A334;
+	Tue,  1 Dec 2026 08:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05B1A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz1DjiRu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 210541F00893;
-	Tue,  1 Dec 2026 08:15:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796112904;
-	bh=K3MJDkrfpJVG4TLJ+i5YsRJkNbYgSnm6CMfrxts6xLY=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=Yz1DjiRu/RmtONoNlUmU6Ow9xC3F6/h/g7REJDtngNIH3u1JgkBKgtSb3trxlmXrx
-	 87vXVM32qYpQTjuY+mQ6j3adS8fMeKP5cdYmSOmBBlDRi48Juz6srvfp7m4FH0OAZn
-	 ODnQudhPSZ33NChPTJaPx6Mz+tCNEbk2JCzLXoGdoJR2MxCR7D4ivTPvo312MG2iNN
-	 eHqAHrbRa3eU7qNwO9VisSLtfxImbB14H9oOWMa1vDXdTTpG5v3HMgizVAsuWHAoPf
-	 a2icxf3OOTafjWLMoVKqQoe8YK8Z8urnqSChZa6Tlt3q1Ago8PxcNeUfs8JpGwOIIH
-	 Ffqy5aFCs1P6Q==
-Message-ID: <11c9935a-044a-4ac4-85ee-592d6aca3c81@kernel.org>
-Date: Tue, 1 Dec 2026 16:15:01 +0800
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=DsB6KlGI
+Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
+	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9E3922020FE;
+	Tue, 01 Dec 2026 09:18:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796113139;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=s1v+JzS0hSGlRXFOg849JjGbpK32q/Md62xMpKksvoc=;
+	b=DsB6KlGIxfp7Fi1Olik75FLi47fk/GZLvsKW2yBQdrYjYu/fbmTz5Ze+a9fisM92yt8Nzy
+	MW4G/wDTALQYZSZ/yvd/uxmg5wxOiCOcCEOgaMtBDgspGDVleA3/AMr0KGUI4XSzWAAm6e
+	RxSmQg9XIs2iUAwbe0Pos6a1PyzC2ntnq6yn72OcpEDcTzZGhcizjRepPV/rMtj5YLDQJO
+	iCa+7tPX4Y/48lwd/FwRm0JT251vlh9TbPxA9f/eUoxjTD9otQ85avfnqXSYZqCj0JKY6n
+	0yUf+VQVZOW0G7ksj08AFlcUojqAFn0fVjeRpov0l1o1r54JIXcGzMiRzPVWWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796113139;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=s1v+JzS0hSGlRXFOg849JjGbpK32q/Md62xMpKksvoc=;
+	b=aXf/zD4WpnU/pzV4yA5NFh4QB/3mnDlDM6mi8x75D/HfyRA6ydhPdcobohyU/ueLZEB80J
+	x+XhL83ov22DUrIjcBkdoz5DwgAsbiO11HqqpPFPUmtZQ33GLUwG96irncvJbtD90CYrGU
+	7IQ2t+4n7Xpd1e+U0tkAuay2tXZH5tZw8jWpVv3G6I1o/TBxIY3wOGvpwnceI7UwsqDX3/
+	PxGcJa6wKkrR4FhQR39dcwPQv5clsnJQmVx9evma+DJMqWqpOVzEmSjTtzKCmQEcFzzJVc
+	0Jnf4MRpbEWWaK+sESHhflWGJL0cFNzC7mgZWp0NYkDJYOWHhnC3Ms+InfNX0Q==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796113139; a=rsa-sha256;
+	cv=none;
+	b=LnaPJo1Q485nFdWgi7Ba5VmW4z0zc+ftwP7yzcXqln0b5S7ofGxiYFxjkAM4RNhOjA21Fr
+	DUx5XFHcdsLg1SbDD5LtIvYStzGp0w/hOEAIyArLjgxp3Uw/afCnRQxGxlyWEB/Ly/PIfE
+	MViypzmapQ/JUD57dY0evoX7YwP3VW4cfRGxIoEBgCeBCA8aJ4h4nhJeLeNRNIpb4ZGfM1
+	PO2etgGx9wkKvpd24DwGgS+sTB0N2me7XEwLHc64RtSULOTs8AdqOZikxRVdpSzOHGkpiH
+	t5Z3vecINMZPNJfbuMfhAL+eCp7Xe7mO3d0vTtPUmj1ZmR+Do8c1qfBgrYnUzQ==
+Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
+	id 921B23803AE; Tue, 01 Dec 2026 09:18:59 +0100 (CET)
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+Subject: [PATCH can 0/2] can: j1939: fixes for net
+Date: Tue, 01 Dec 2026 09:18:57 +0100
+Message-Id: <20261201-ore-j1939-fixes-2026-11-30-v1-0-a40cb7bf9569@pengutronix.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,71 +84,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, Taerang Kim <kth5965@gmail.com>,
- linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH] f2fs: fix to reject inline_data inode which has blocks
-To: Hengyu Liang <hengyul@cs.unc.edu>, Jaegeuk Kim <jaegeuk@kernel.org>
-References: <20261122153636.2731348-1-hengyul@cs.unc.edu>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261122153636.2731348-1-hengyul@cs.unc.edu>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAPGCDmsC/x2MwQrCMBBEf6Xs2YFsgqXxV8RDmq42HraSFRFK/
+ 93E47yZeTuZ1CJGl2GnKp9iZdMW+DRQXpM+BGVpmbzzI3vH2KrgyTFE3MtXDL0AM4JD8Cku45S
+ nwGdqgleV/6b9r5ST0q3BOZlgrknz2r0qb3REx/EDnqRU4owAAAA=
+X-Change-ID: 20261201-ore-j1939-fixes-2026-11-30-32a9d68c8315
+To: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Oliver Hartkopp <socketcan@hartkopp.net>, 
+ Robin van der Gracht <robin@protonic.nl>
+Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Piyus Kedia <piyus@iiitd.ac.in>, 
+ Oleksij Rempel <o.rempel@pengutronix.de>, stable@vger.kernel.org, 
+ Kapil Vaswani <kapil@presceralabs.ai>, Hui Peng <benquike@gmail.com>
+X-Mailer: b4 0.14.2
 
-On 11/22/26 23:36, Hengyu Liang wrote:
-> Commit c240c87bcd44 ("f2fs: fix to do sanity check on blocks for
-> inline_data inode") made f2fs_sanity_check_inline_data() return false,
-> i.e. "sane", as soon as an inline_data inode has blocks or node ids.
-> 
-> However, the function returns true for a corrupted inode, and that
-> commit meant to detect exactly this state. The early return also skips
-> the older checks that reject inline_data on a directory and on a
-> compressed, encrypted or verity file. As of now, such an inode on a
-> corrupted image is loaded, and setting this one bit in i_inline of an
-> inode is enough for the following:
-> 
-> - unlink() of a small compressed file that owns one data block hits
->   BUG_ON() in clear_inode(). With panic_on_oops=1 the machine panics.
->   Otherwise the task is killed, and the file system can no longer be
->   unmounted (EBUSY).
-> - unlink() of a larger compressed file succeeds, but the orphan inode
->   cannot be evicted, and the next mount fails with EIO until fsck.f2fs
->   repairs the image.
-> - A directory lists only 70 of its 300 entries, yet rmdir removes it
->   once those 70 are deleted, and fsck.f2fs then finds the other 230
->   inodes unreachable.
-> 
-> The issue can be reproduced with:
-> 
->     mkfs.f2fs -q -f -O extra_attr,compression /dev/vda
->     mount -t f2fs -o compress_algorithm=lz4 /dev/vda /mnt
->     touch /mnt/f; chattr +c /mnt/f; echo hello > /mnt/f; sync
->     ino=$(ls -i /mnt/f | awk '{print $1}'); umount /mnt
->     blk=$(dump.f2fs -d 1 -i $ino /dev/vda |
->           sed -n 's/.*nat_entry.block_addr *\[0x\(.*\)\]/\1/p')
->     # i_inline 0x21 -> 0x23 (F2FS_INLINE_DATA)
->     printf '\043' | dd of=/dev/vda bs=1 seek=$((0x$blk * 4096 + 3)) \
->         conv=notrunc
->     mount -t f2fs /dev/vda /mnt; rm /mnt/f
-> 
-> Before that commit, the result is:
-> 
->     rm: can't stat '/mnt/f': Structure needs cleaning
-> 
-> After it, the result is:
-> 
->     kernel BUG at fs/inode.c:776!
-> 
-> With this patch, the result is the same as before that commit.
-> 
-> This patch will make the check return true for an inline_data inode
-> which has blocks, as the message of that commit describes.
-> 
-> Fixes: c240c87bcd44 ("f2fs: fix to do sanity check on blocks for inline_data inode")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-Reviewed-by: Chao Yu <chao@kernel.org>
+Hi Marc,
 
-Thanks,
+please take these j1939 fixes for net. I reviewed both on linux-can.
+
+---
+Hui Peng (1):
+      can: j1939: return 0 instead of user value in j1939_sk_setsockopt_flag()
+
+Piyus Kedia (1):
+      can: j1939: do not pass a NULL skb to the socket layer
+
+ net/can/j1939/socket.c    |  2 +-
+ net/can/j1939/transport.c | 14 +++++++++++---
+ 2 files changed, 12 insertions(+), 4 deletions(-)
+---
+base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
+change-id: 20261201-ore-j1939-fixes-2026-11-30-32a9d68c8315
+
+Best regards,
+-- 
+Oleksij Rempel <o.rempel@pengutronix.de>
+
