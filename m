@@ -1,96 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114521;
-	b=wiXFXQB7KwZ9YlPo81nB6rKC4PrXEBsSCidKB/m04+4A80pQ5LoSh8OTj4r7N7W5AHnG
-	 jsMj1bDe6ldoEXKoYBX0tu4NrrQBKFTTf6fSqU9hqzLjibkPFah6JmqkYS1xS7802u4w2
-	 YWWZvxZ94hfrVNp6b2LT06JFkpe0i0yaqDp+ied2k2wgjZAjsM0pmBtuBQ3dFtkgTWE9O
-	 qvdDoI/THXDq7o9EMk6+76KgJD6xD+mP5PD8u/j3wAHCVmoxHvPNNGg0U9c8mkX8sM9XQ
-	 qSqeWFwkkDMpjXcFZiY1YkAaWJAmRqef6QLOLKEvjlpdC/fe3ilFhresQ85TuwRXcpA==
+	t=1796114695;
+	b=K4TOVlcYDMkNLcLBIp084O/EfNyVWPe0DWQkc4qodz3re79LKpcY8M+oVvplbfQDETRb
+	 0qgIjZk8s2dgcePg7wYuSluCJE4eGeNMz0qciKz4Fn3eVwyap+0gBOG6wxCdggUF2ehll
+	 7YU4JtZxQmHGYXI9aoh6PmoHQuyOpbuVQb7xX1MOyXgkVThWRqubmsmSilyD3v4eyJnX1
+	 dLhYxQgTut0erBvcakJnItVmT3xif4fIEmndonGwXrcUU4GAd5is6rpqYBeY6jHalSFjQ
+	 jN3dgbt1McdfVQezGDorZJoD5zjBw54stIs0Y+LUvsYmjfRZ4Pj/DGKlOBMQCtSsYUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114521;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dmr7LXtUH6IcDLr8ne3xxpOmftKO50mrJUwN890aO6s=;
-	b=rtGq/ARBdmAbsx2b4Zk84bzzTbYvTptSUUBS3AVjwmfVkdWz2tQ2yGGc41Z+z1DcLm9p
-	 +/RMKcOLS826PE55JutbHT3Q2zYbWVANYZNO9Ok6OYt9ptBOxNCWscUGxC5Ny6tjlUaZM
-	 wwC+e84D28DSbzIHnN04uShbdl53bOnnSNoAHZYBb5mFyKi9f27m0GnSWceHuzBPkMJIU
-	 C3gMkJW7xOokDrWZTpVgza4mwuUA3JbgqNDToN9sancAcBbpvOZuARWqbswCVA9WvYwk4
-	 RiMp2NzbaB4mZJ0RMEJKMRZC6k3ejuox8MMqNgSlqQZCHjvnwq6GXnZcTNc8X/j2KVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114695;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=z/x/zGBcsQjPWo1HBFw3IJqb2ghDzEwDleZDPMuCydA=;
+	b=lCQDjg7WCjbZz5EFEM6de1nSZZJIo2mCI0fm43Ya2EX0VnpU4/4J0yjNfcK5Q9rMJit1
+	 DXFMpg4J6zU+CvHyMEXS3/rU2WLtjy/OINm0B4aHszgHcwHEzxezVENf2itHgiLh1Rnb7
+	 IFnFBAU1KGQzTFkr7Z3UJjAoTSTpkHQqB0d5sZQhmi1hdpeCpbwMDCOJQpbD6oBu1y6gz
+	 0VX49rDy5oTSZ3m1Y0AkyxsVQKvSo4m76VmG9qX94PIJz95mDetA6BL8whnyKpe36mRbf
+	 g9pmPBOA8Sd+7uYfNvK4c+MMy30j+WlUV0WyxRTgcckLzddB6t8/JrQaTqNdIiw85ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yj3MPB+e;
-	arc=none smtp.remote-ip=74.125.227.136
-Received: from mail-pj2-f8.google.com (mail-pj2-f8.google.com [74.125.227.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xq94Iz7g;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B074606A31A
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 08:42:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B074606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A13B1606A325
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 08:44:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yj3MPB+e
-Received: by mail-pj2-f8.google.com with SMTP id 98e67ed59e1d1-3ae93a86008so5735103a91.0
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 00:42:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796114519; x=1796719319; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dmr7LXtUH6IcDLr8ne3xxpOmftKO50mrJUwN890aO6s=;
-        b=yj3MPB+eFoMhr+G8ysLFN12rmSePrb8cHbS9ipc951zsd8HpQp2emgMmpsQJQLvWhl
-         X6KgIPeTmf8JqeUybQSl4g3WItVZ53W5ODooTIdbgX7yuoAaRIKDboEK9DmeFT7QgYH0
-         LY1RJY4PMmGc8zbe8mfFEgSGsXQG14VWbV51cvlOvP+x7TVG28vUjECrVnwF8pfui4dT
-         ioHFgzggPd7C/OmrWCD7qTZrp/atUxqlcfFBXc3BGytRpiieRzSObnyOIvGpjBZu1q4E
-         Lbo19mjOGsQErj9qfXciBrTsuqHmY+WR4XcRU0CeQXp/maC7gSWzWDtH2oE5ewvO55Ic
-         raug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796114519; x=1796719319;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dmr7LXtUH6IcDLr8ne3xxpOmftKO50mrJUwN890aO6s=;
-        b=A8ypkAkLdtRExH7OOJ761xlb345s6FY/RZvrDxGCeOw94z8JX6fZnyK4cjaMhFcfEt
-         bV4Pjs8YL7yJX4LwnNumkXYL9Ls5V10ND97Y+MAuePsnQAm9sLRJvjqoYEkV9GKeC9BR
-         w0BjxaS1e1Y3Vl+h1FuuRYDWTbDgZFv/op5RH27/pEE8oEVsxlsJQZoJhSxxIqXYqn+Z
-         TaIl4GQSTwfuK4WS4RAbruPWfyeihp2fou9yoCQNslki+4rY5V3myi9fyIlK3Xo6Crmb
-         JJr2MDJ1yJ56SDyRQaUEKJ5z+0Xsmh6kmrWW/LwOXNsDpEDqvG9+O67nQ871v4gh4ADk
-         ZG7A==
-X-Forwarded-Encrypted: i=1; AL+hErH0Bns3KSw9hzHWjoYddgVliLzJOSLvxyg8evhTZeZcO1HTCJLHwMKZxsAuMU6H0TyUuoJhY+c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9eE5XLHV+flrYXBZfhhd6IlcbDZFmTCBD/kX2tvaevBvpPhbp6
-	2kmMamoosR6VP3ooK+V5thWL3267bnf5LqPTkqLITJS3gA/wVYWZNWwi
-X-Gm-Gg: AZFdTZcB2LpZYmFZuoAcW0i07e06rxyYBzFoqUQ4/74jY5uO0VH7x6umTq304UbHtL6
-	+SNKdnGwINHDZb7C5Qut3RfQQpS7nC8rnOpXbUZhKvyUtRthzR7rRo/3Dap8ocWtapAEO66/GBm
-	n0Ca3h61wCeeTgsffXUTMDG+KGYUUb+3B6t1v37/ho4/Y+hWYRcvpHUT5WVcfoNp0j+uJLvfnZ7
-	xzOCzaBM1Ow09z7Va2KC8B89WpHlmZ5mRei6TNmKLpWNmIldEvoXOnbkNsrgWZ78EQczwu2uebO
-	7P3oLAKfwNmTeRtXtWMYD4DN4nzOY5d/c54Li95Yafc5tm9Qnku2tDhHm7vij6HSqhvQANLH4UM
-	tWmIIN7DKEnkNKScIs23VGUXRHPXPV0f+bkRcL2rL42rT3bqAIqJmugE7FzwC6ns6vyZVTzF9OA
-	O29lGlEjOCYabF4rxIlVGBmxO0CkcFI6o3yjs5fXp7q1lASCeqQGduMxoWTKmQgtTSV8RXpX1+A
-	njYlW7TK6BhgBhEsRoPoZD5WS6VJLU31F3hneNivKuhue5uJBy4zSmhgQX4TF2b1SBg6XS37bv/
-	55iAhoG+nIcRZWslqdzhmELgDKyTGSovHKKC+MnCb37N/Q==
-X-Received: by 2002:a17:90a:d2cf:b0:3b0:9781:ee8b with SMTP id 98e67ed59e1d1-3b41c9e46b9mr37296131a91.26.1796114519342;
-        Tue, 01 Dec 2026 00:41:59 -0800 (PST)
-Received: from ThanhNguyxn ([2001:ee0:4101:4a8f:294a:adcf:603c:1c4d])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405ffa98esm59369428a91.17.2026.12.01.00.41.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 00:41:58 -0800 (PST)
-From: Thanh Nguyen <thanhnguyxntester@gmail.com>
-To: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>
-Cc: Li Nan <magiclinan@didiglobal.com>,
-	Xiao Ni <xiao@kernel.org>,
-	linux-raid@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Thanh Nguyen <thanhnguyxntester@gmail.com>,
-	syzbot+58beac388fb46ea52592@syzkaller.appspotmail.com
-Subject: [PATCH] md: flush running sync_work in stop_sync_thread()
-Date: Tue,  1 Dec 2026 03:41:49 -0500
-Message-ID: <20261201084150.1120-1-thanhnguyxntester@gmail.com>
-X-Mailer: git-send-email 2.54.0.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xq94Iz7g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 402261F0089F
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 08:44:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796114695;
+	bh=z/x/zGBcsQjPWo1HBFw3IJqb2ghDzEwDleZDPMuCydA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Xq94Iz7gEMoUKUT0Jh/XjqT9gEbGWkarfPSCog/YenarX+9PhDmpdS00Z6Uizaz8M
+	 WJZSQs6H8Wf2A/o20Qhd1bWdkln1wNP+uG89JEgQwoBmqFerZJAB1DQQJoE/xRhKok
+	 08nDXmGl5mtqOiW/TUezkHBtqJJxuSkcdA4WztKnCMLvCfO0bCunw9TTQPj81v9hqe
+	 lZJCkKIZAhaFT/QCgPavnHR7oonhHdRbgKZQB0gR5oYNeUa2qy15woHq7HhFaLog8c
+	 yU5JTiPVWCiFiHzyoq8QzIt4hMpLz1JXbpJ78URe8Z8i/kwpsYMVpzec413OjBgpmm
+	 ZF+Eq5WH88wrA==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c17ef1e18cso7476871e87.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 00:44:55 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG2cpxtmhI1tI8j2q3Ow6inCZmg3Hjnm+JWgiLZU5a4m7RmDcrj7TzsPoki7J0d87huxC1PHP8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DZMqgojLfhLc8rPeQZ/pAEeErWM7p4WJ46/XrQNaKSXy1sb+r
+	5o+EvP9aC5IvknVdLL+kPbSYP8mMhLFdSKZWonP67l1xbYWsh+Nm1bq+gfsTrTs82IVBuvenV/0
+	Liyrkop1A/hNj57uNl9KLZxsHcrNFStU=
+X-Received: by 2002:a05:6512:1090:b0:5c0:d102:8363 with SMTP id
+ 2adb3069b0e04-5c1bc842c7amr9439733e87.38.1796114694001; Tue, 01 Dec 2026
+ 00:44:54 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,70 +59,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261123-upboard-pinctrl-add-intc1057-intc105e-support-v1-0-f2322a91686d@gmail.com>
+ <20261123-upboard-pinctrl-add-intc1057-intc105e-support-v1-4-f2322a91686d@gmail.com>
+ <awSbkAjWErc0ac_n@ashevche-desk.local> <CANYHO6qir4Zb9TBG+JP36=tCpQdf+uUiOwv5XurP7XGRz5GnSg@mail.gmail.com>
+In-Reply-To: <CANYHO6qir4Zb9TBG+JP36=tCpQdf+uUiOwv5XurP7XGRz5GnSg@mail.gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 09:44:41 +0100
+X-Gmail-Original-Message-ID: <CAD++jLk3Y0ht4tjVOcfd+T9PMciR3DWgbshmhy7urz+EjYFP2A@mail.gmail.com>
+X-Gm-Features: Aa3M54oI7bu09aQzGDtNnk6YPy0FhdREG6bWUujb6pUNm6O7aQe5kULHTmx2T0Q
+Message-ID: <CAD++jLk3Y0ht4tjVOcfd+T9PMciR3DWgbshmhy7urz+EjYFP2A@mail.gmail.com>
+Subject: Re: [PATCH 4/5] pinctrl: upboard: fix I2C pinmux-select set CPLD GPIO
+ OUT not function mode
+To: GaryWang <is0124@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Mika Westerberg <mika.westerberg@linux.intel.com>, Andy Shevchenko <andy@kernel.org>, 
+	Thomas Richard <thomas.richard@bootlin.com>, Daniele Cleri <danielecleri@aaeon.eu>, 
+	JunYingLai <junyinglai@aaeon.com.tw>, Louis Chen <louischen@aaeon.com.tw>, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	BillyChou <BillyChou@aaeon.com.tw>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In md_start_sync() on the not_running path, MD_RECOVERY_RUNNING is
-cleared before calling mddev_unlock(mddev). After mddev_unlock()
-releases reconfig_mutex, both mddev_unlock() and the remainder of
-md_start_sync() continue dereferencing mddev (e.g., mddev->thread,
-mddev->sb_wait, __mddev_resume(), and mddev->sysfs_action).
+On Mon, Nov 23, 2026 at 9:39=E2=80=AFPM GaryWang <is0124@gmail.com> wrote:
+> On Tue, Nov 24, 2026 at 4:01=E2=80=AFAM Andy Shevchenko
+> <andriy.shevchenko@linux.intel.com> wrote:
+> > On Mon, Nov 23, 2026 at 11:16:17PM +0800, Gary Wang wrote:
 
-Meanwhile, stop_sync_thread() fails to wait for a running
-mddev->sync_work in two ways:
-1. If MD_RECOVERY_RUNNING is already cleared, stop_sync_thread() returns
-   immediately without flushing mddev->sync_work.
-2. Even when MD_RECOVERY_RUNNING is still set, it checks
-   work_pending(&mddev->sync_work), which returns false once a worker
-   has dequeued and started executing md_start_sync().
+> > > Fixes: dca2f73cf19f ("pinctrl: Add pin controller driver for AAEON UP=
+ boards")
+> >
+> > You need to read the AI slops, test them and add your formal SoB.
+> Tested, but I'll check AI slops than add SoB.
 
-As a result, do_md_stop() can finish stopping and cleaning the array and
-allow mddev_put() -> mddev_delayed_delete() -> mddev_free() to kfree()
-mddev while md_start_sync() is still executing inside mddev_unlock(),
-causing a slab-use-after-free.
+It doesn't, because AGENTS.md in the kernel tree tells your agent
+*explicitly* not to add a SoB, you're supposes to do that *manually*.
 
-Use work_busy(&mddev->sync_work) instead of work_pending(), and also
-flush mddev->sync_work when MD_RECOVERY_RUNNING is already cleared so
-stop_sync_thread() does not return while md_start_sync() is still
-running.
+This is one of the ways we check that people actually read the code
+they conjure.
 
-Fixes: db5e653d7c9f ("md: delay choosing sync action to md_start_sync()")
-Reported-by: syzbot+58beac388fb46ea52592@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=58beac388fb46ea52592
-Cc: stable@vger.kernel.org
-Signed-off-by: Thanh Nguyen <thanhnguyxntester@gmail.com>
----
- drivers/md/md.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 03e35386a..81c6318d1 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -5200,8 +5200,14 @@ static void stop_sync_thread(struct mddev *mddev, bool locked)
- 	int sync_seq = atomic_read(&mddev->sync_seq);
- 
- 	if (!test_bit(MD_RECOVERY_RUNNING, &mddev->recovery)) {
--		if (!locked)
-+		if (work_busy(&mddev->sync_work)) {
- 			mddev_unlock(mddev);
-+			flush_work(&mddev->sync_work);
-+			if (locked)
-+				mddev_lock_nointr(mddev);
-+		} else if (!locked) {
-+			mddev_unlock(mddev);
-+		}
- 		return;
- 	}
- 
-@@ -5213,7 +5219,7 @@ static void stop_sync_thread(struct mddev *mddev, bool locked)
- 	 * never happen
- 	 */
- 	md_wakeup_thread_directly(&mddev->sync_thread);
--	if (work_pending(&mddev->sync_work))
-+	if (work_busy(&mddev->sync_work))
- 		flush_work(&mddev->sync_work);
- 
- 	wait_event(resync_wait,
--- 
-2.56.1
-
+Yours,
+Linus Walleij
