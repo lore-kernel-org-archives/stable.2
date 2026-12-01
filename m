@@ -1,114 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134656;
-	b=zFs4KiUnJjkMegCVdlUUz04ET7X8L8VaoSzO945RpbITx+IDysvCjymo96OcK2y80vwC
-	 rfaZYsMbOLL278c1ZwJuFahiHpZ/juJw+KDjHOyPWmEwV4dcz3rNtj+PHO7VAKRhJncBG
-	 IYDg09BWZoR7sDujsPK0mhL5W0edB6I8AhF1Jr+ZmIsfCKfQm5G30K9IFf29N+j9c/P2X
-	 o6M/gYegxVTuR+tQA6QgMEEV1i3Y5cJdECA5xqt8gEPvCrLTBbwX/ZEKpmwcaUiIbG0Ec
-	 CNGejtxF2xi87hgCIUblDf5hpow0V+aw5M16HDxvH/tmLK1jgRI3t117zv8Xv0DBigQ==
+	t=1796134735;
+	b=naLEY1vVn/EqzxJlK4XGqnzs0d8kT4bnc5FbdLVYbGTjixtiS9Zh8vmZF6kmMq/VZ5ks
+	 IhxRbAdpKS1HUXq5Glv3Ki0XIZUxfO/xSb9/B+IVXjHHxMdu0vGcsn9AvVNQv7HNG7BSP
+	 zbXrsL6MzcUG6EOoGAxope92zaMACdzhmSzdJSNZhQf7fAthRWYHK9PXWRFSxQPWmpKr4
+	 CC7PdT0m+HrkchMCJMGCK+PVSaRUS/JvOihTV3GHUmm8LvfmvURKMWlC5ApJlLjJEQnds
+	 yhFxTOCj3u5JdxF55um/YVHMlad9rM+FhSbOG3fuoefasxL+Rqeq10GBmLPQTQENzaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134656;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=e8Kg895bApFiFQmA41XtAGlc5OiyJThd0k/CKp8C9X4=;
-	b=LGpqW8sIa7bT7jbtQKbaSjhZqikjYMJhHIouCn9lKpvCDXzWP7YyusEnkEsELl2sv6kq
-	 sAbIIEAQlXyaIJoiVmhzhuinj2CIo4LWYcVymSWcPZ8+1kDZkqTBdE9uicqFclFtWE8SY
-	 48DEHdV93A5MJvia0VVj2RWvbfOwDbMbD1lUO2/l9ZGt4M06aoGKr90LJ5/gIyH09+xrR
-	 vvtrzJ5pCPG3liPVgHHNEs+M8ceaQAYMFpCJXUbtGlIo9BHXGfSP/xfk7Kz5qvZ4jPR7T
-	 t44HGEESLPgqqXmElR7ZDHlz00hcdEHV26gkkjXmcrITL4dwbKlvl+D1pn9DQYaBzzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134735;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=7I518IbW5jzue5J2wz1dd9sqflVUj+8YvD0aH3sbcNk=;
+	b=0ct37noyao+uQ+GIBuFm6T1y+caTp8oTbNV5EhF7tYe2rr1ly59wjND6sfKw27AITU6B
+	 fKWXVpD9PoIKWnkKJqXO58s6fPE+zop2Z7TYI0Slq/wCydITMM/82OmCoaHZ8tppN5S0Q
+	 aszyLuuvEMnJ7RtjFcu/toko6Ir8ekah52OtgYQ5PQ5kl+lkoakDfayK47ZziDZ/4R0ns
+	 kctMdu28xfkVACreuaHwuiXSBKEod5S39Lt11Lwk794q5/q+REJqwadOEY/5ILMxWxBRq
+	 VFOflq+U4SM1fVVompfCqA7YuEPoriiDZTC9Ja7JMZv/Vsbz1vsemlzm8iKXvvcW4Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=matheusmbar.com;
-	spf=pass smtp.mailfrom=matheusmbar.com;
-	dkim=pass header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b="C/vCyOPV";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=HHBRidgc;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gnwbGl1Q;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF74606A31A
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 14:17:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FF74606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=matheusmbar.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=matheusmbar.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A16A606A338
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 14:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A16A606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=matheusmbar.com header.i=@matheusmbar.com header.a=rsa-sha256 header.s=fm3 header.b=C/vCyOPV;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=HHBRidgc
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.stl.internal (Postfix) with ESMTP id D21071D0059F
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 09:17:34 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Tue, 01 Dec 2026 09:17:34 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=matheusmbar.com;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:message-id:mime-version
-	:reply-to:subject:subject:to:to; s=fm3; t=1796134654; x=
-	1796221054; bh=e8Kg895bApFiFQmA41XtAGlc5OiyJThd0k/CKp8C9X4=; b=C
-	/vCyOPVOlJie2lat+5U1+wHbEGqtCaipw8aQzT310Vsxok03lrCgNB99+fY40K65
-	FI2IUmhEMq438fYneRX3k3ZJvl+pC+Wpk5P5f9QFO6uFS8NmTTNzSi+zpza9aMdo
-	clVtMKx4KlMuqxXB5N8lsIITq2+FPlspR2fwsAtoj+XDhDP7atjYMC5+aDp1Uma/
-	00qHeBf5HgAIDIwJg464SKRD1ZCTvd5TU4DPAH42rQJuSmZ0yZ2iE4wx3FRJrZ4f
-	Q9Cr15uVOybm3opWYX4QUmAxDNqOl0wZXVksHMMVQNnGPEU5tAEry66fcoOxiF48
-	j2M8OgkVS3lSzshhYpZZQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm3; t=1796134654; x=1796221054; bh=e8Kg895bApFiFQmA41XtAGlc5Oiy
-	JThd0k/CKp8C9X4=; b=HHBRidgcRP7OyW70NeCEmRG/13i4wKH3AB0tZagw4G8T
-	81iHnt4mf47f6BZcw3r5+Ie4mz+RXp9RHW6C5ZBHzs/vbghxmrGUsDweZMD6puTu
-	qcD5DDCKXXUVMlTs7zCuyE+rdUtvp6yPenBcvSgC7Oup9E1gNTSbuHNzXHiK13b/
-	sUxLCjCu9BsTRMHcf3RVhqOKfBNtDrHn0X9wODXkSRIBJiIPi1Qbiev0kfF09Bpk
-	zPFFs/JDNcZhVyzGvzsglmwMRxqX3jg83wmH77hSSd1xC0P4cmYEp3oR+ghb+Haf
-	LQNRsRrCTPHo6yYWNmHlAmnNuJS+nIOjOFDBUJlnvA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=matheusmbar.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796134654; d=matheusmbar.com;
-	mf=PGNvZGVAbWF0aGV1c21iYXIuY29tPg==;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Uuts4VWhDW9Bd6XhvH36a6tOpROJ3KwGEMCXLl/nUt6Romz
-	h9qdjEIlZuV6o7hI7mrxpzyMlRoGOijRwTMRrCUZ9u9mk4XMJ+mz3Ow1ryKNDpbx
-	JnzjrexP4uwbYydL+pKEIbZHbSAewpozd1y+9kqgxva7hWEqpnpbeQpDk5H80EmO
-	wcsBM+32g2Q0dNU4vWbMRoYRS7WfZxV3yskWwypunFNiqs4vXa4Hd8V1dHqOb8Ac
-	UV6LNb69STx6krrvUiBOAvv2O0XDofq5JyKtH8Pm0SRQQut/tdpgCIeVKL6FxcvU
-	aFq+oggzY0cK951IqlVL0S7hhq6LtMLBiQjU+MA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:TKk5aXwH7dKzWC13scQ3ybs+eY9LA+tDXyWYqvrjSg8=:V7S2DwmXNy2WXQucnvyS9CIjLv/lNTAJJ/NnQEapqJg=;
-X-ME-Sender: <xms:_dYOa6JKw88YTiZNBdnmpPIqmlWlqQ41UBXcTDW-Fa-pDWU2IaqhjA>
-    <xme:_dYOa-JQRBWjgBvMsQF--lVAFZRLA26XFqE6hyts8g6PqQTgDdeph0qInRa14pbuP
-    BVkZxNHPicOzwZO9EMGnsnuBlu2_BHLevPocQOU54bHEbZUh8EkyBDtFQ>
-X-ME-Received: <xmr:_dYOa87M3H2-Wyb2kiXMWWX5cSzPaKPAsxEXkSUmCYOoISVQpr6C6u2gj-_-Fj6RnFAsWXEuzmYT3q-PAUyGM0QwL3vFOFY->
-X-ME-Proxy-Cause: dmFkZTF2EFDSGHLgaOncFG/5aZSLCLcFO+218F9pSf+QxWqnj3RmIhXfyJSxjnAzfhcK1C
-    gzofQ2bi7E6k1zLTYWuszy15TtObJSBBkxA3wh/sKzwYq/ouSjSjzSSAy3c5WqoElRs4lh
-    SqeHHR/qO9tCxgDgLRFtNgTpnMkhfAoLM5nozgBBpKG5ilbLtl5X/gQxpAZ66RUWnqU9Lk
-    8ox6dNvuKdPmzSI0sopuzGIkVwxk5FPgjWthIE2i98lO02N97Jn8d6i+GqtJ9qBxgbTTtj
-    MZNfpg+M/uE35ZdPcmoIKho6A7h6HoaiBSxU00tJVSCy0sSL5GHpwjDTXI2QU4tV8pOYVO
-    s3j5kF+zqNBkpcAyLzKv/TD0rTIMDz3kA8qjFvu8LumamhS3Um/DNU+U3BS/6cA8+XvWOq
-    fBHGLy7G/9Rgbzx1BbVk4G+kpRTcMwAQN1C/6YIxusWvBDfj7FCmDTpekb67F+yh/+kHDs
-    Za3a3q+MJC8A54mw9Nk6oaAHdGx7oSlOIkcNgjbNIy37XbfDd9yXh+FDO3GycTnPZLQPmg
-    v3aR6MXwhu7W34HAZwGsqAgOktSjekMMqc+kDaLt9NUrHCDkEoelb8IBvOwFVrMKsK8eR4
-    RHJmvsCS02JYLBhOP373/XTu/6naOnVoII5dYnu9c/NnvRdTOfoXcjucB29g
-X-ME-Proxy: <xmx:_dYOawcooJskoOHddAmefvh2nlMm_dvHR01n1GiwsuwfkwUBVDjFTA>
-    <xmx:_dYOa_EpuaYZC8IB4uCQPYGTBaohIyFdsQkhZP1caFmlJ16tStwA-A>
-    <xmx:_dYOaxQXPg4QoG4QtcVgbvaGQJBbx7sXpNpkxWRCHebh1L82iyIWcw>
-    <xmx:_dYOa1b7G_mNOQQyh9Ifa-JE3BLP3qLnuYTbIevv5jvhsL2x90hFiA>
-    <xmx:_tYOa7YSVmyH2IMqiBsaUGzz6K4q6TTR8LtCVDds15siSUtxEpHREb1g>
-Feedback-ID: i91de4862:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 09:17:31 -0500 (EST)
-From: Matheus Barbosa <code@matheusmbar.com>
-Date: Tue, 01 Dec 2026 11:17:19 -0300
-Subject: [PATCH] ASoC: nau8822: reprogram PLL after it has been disabled
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gnwbGl1Q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID; bh=7I518IbW5jzue5J
+	2wz1dd9sqflVUj+8YvD0aH3sbcNk=; b=gnwbGl1QihQd89mU2J09RYNx1eZpZwq
+	ic3ALHHKoUuXL711qc690I32Nn5k/5rFDkfkYUZ4bQ0d5rm72M8Fjnt7+Bf5ClJ6
+	O++K4GL1PvqOATx8DU7pEKPGO69w8MlkMkqlf73jaF8OVj5HLkuYhvQ3aACD4SZ2
+	x9MNkAtndiuQ=
+From: Shawn Shao <shawnq1@163.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH v2] ntfs: avoid re-locking the parent for stream timestamps
+In-Reply-To:
+ <CAKYAXd_Ts=bj5SqxhfjMLLYVGgUGpoHRTDdbgWLaH6CjV-z65w@mail.gmail.com>
+References: <20261128082823.3074924-1-shawnq1@163.com>
+	<CAKYAXd_Ts=bj5SqxhfjMLLYVGgUGpoHRTDdbgWLaH6CjV-z65w@mail.gmail.com>
+Date: Tue, 01 Dec 2026 14:18:15 -0000
+Message-ID:
+ <179613469562.187341.9234216183637184037.1796134695.10-1-shawnq1@163.com>
+X-CM-TRANSID:PigvCgB3nS4n1w5rXnmRJQ--.9687S11
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtr43tF48uw48tFWDAw4ktFb_yoW3urWrpr
+	ZFk3yfKwnrtF1Igwn3tws09ryF9F1kCw42gry7Xa1xAws0qw1rtF40kr1kCFWftrZ5Wr45
+	ZF4Ygw13ur1UXrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j7gArUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8Q5fbWsO1y6jmwAA3p
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -117,72 +65,213 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-nau8822-sequential-play-v1-1-7d79b093f0ac@toradex.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQ5AMBBA4avIrE3S1k9wFbFoGUwiRatCxN01l
- t/ivQc8OSYPTfKAo5M9rzZCpgn0s7YTIQ/RoIQqpcwEWh2qSin0tAeyB+sFt0XfWBe5qXNhqBQ
- GYr05Gvn6z233vh8aXNPbaQAAAA==
-X-Change-ID: 20261130-nau8822-sequential-play-954b940be60b
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Matheus Barbosa <matheus.barbosa@toradex.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796134651; l=1775;
- i=matheus.barbosa@toradex.com; s=20261126; h=from:subject:message-id;
- bh=561Oef++MDdGkl+oMAVM3Muz0BLYAsvcXLmLr7r/2Zw=;
- b=qgp2nL1/dgkeLUv3QGO4p99KwQrlugGy2NkpEgMWsvY1vBPpH8FD0pttZ2xH06cEJRnHeMilT
- Mp+XV9W1aXvD4cnHTpDz+sixy9SixEH6UphK6JFcnnRoWmeHsRaKcL6
-X-Developer-Key: i=matheus.barbosa@toradex.com; a=ed25519;
- pk=nbRbrhyVEeV4PdOEJwdbmmXZlxYfdmLcWcWWHCJsIbQ=
 
-From: Matheus Barbosa <matheus.barbosa@toradex.com>
+Hello Namjae,
 
-A playback started within the DAPM power-down delay fails with
-"aplay: pcm_write:2191: write error: Input/output error" when the codec
-is clock provider and its clock comes from the PLL.
+Thanks for the reminder. This version corrects the From and
+Signed-off-by names; the code is unchanged.
 
-Setting the sysclk to 0 on stream shutdown disables the PLL but keeps
-the cached PLL frequencies, so on the next stream nau8822_set_pll()
-returns early and never enables the PLL again. Within the delay, DAPM
-still considers the "PLL" supply widget powered and does not set PLL_EN
-either.
+Hello,
 
-A playback started after the delay (5 seconds by default) works because
-DAPM has powered down the "PLL" supply widget, and powering it up again
-for the next stream sets PLL_EN. The PLL registers still hold valid
-values, so the early return is harmless in that case.
+The VFS holds a directory's i_rwsem while calling ->create() and
+->unlink(). A legacy NTFS named-stream path can use that same directory
+as the stream's base inode. Creating or removing the stream then calls
+ntfs_stream_update_base_time(), which attempts to acquire the already
+held i_rwsem and leaves the caller blocked in down_write_nested().
 
-Clear the cached frequencies when disabling the PLL.
+Pass the VFS-locked parent to the timestamp update path. When the base
+inode is that parent, update its timestamps under the lock already
+held. Other callers retain the existing lock and update behavior.
 
-Fixes: 3ae190edc5f6 ("ASoC: nau8822: Don't reconfigure PLL to the same values")
+A crafted NTFS directory entry reproduces both create and unlink
+deadlocks as uid 65534. The same operations complete with this change.
+The unlink harness also emits a lockdep circular-dependency warning
+during stream setup on both the vulnerable and fixed kernels. That
+warning is separate from the reproduced self-deadlock and is not
+claimed to be fixed here.
+
+HEAD commit:    8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+Git tree:       fe970b05333fb8e41da21e9e289f652abcc7cba7
+Source version: Linux 7.4.0-rc4
+Compiler:       gcc 11.4.0, GNU ld 2.38
+Test runtime:   QEMU 6.2.0, x86-64 TCG
+
+The evidence, create and unlink PoCs, and image/initramfs helpers are
+in this unlisted Gist:
+
+https://gist.github.com/shaos26/eb846131f7945b8541b2f1b99fd5c34e
+
+Console output:
+https://gist.githubusercontent.com/shaos26/eb846131f7945b8541b2f1b99fd5c34e/raw/c9b6fcec4363c6b1ea2f168f12a2b4918dd29af3/console-output.txt
+Kernel config:
+https://gist.githubusercontent.com/shaos26/eb846131f7945b8541b2f1b99fd5c34e/raw/c9b6fcec4363c6b1ea2f168f12a2b4918dd29af3/kernel-config.txt
+Create PoC:
+https://gist.githubusercontent.com/shaos26/eb846131f7945b8541b2f1b99fd5c34e/raw/c9b6fcec4363c6b1ea2f168f12a2b4918dd29af3/poc.c
+Unlink PoC:
+https://gist.githubusercontent.com/shaos26/eb846131f7945b8541b2f1b99fd5c34e/raw/c9b6fcec4363c6b1ea2f168f12a2b4918dd29af3/unlink-poc.c
+
+The reproduction script needs QEMU and the ntfs-3g tools mkntfs,
+ntfscp, and ntfsinfo. It builds the test kernel and initramfs, creates
+fresh crafted images, and runs create, unlink, and normal-image control
+cases:
+
+    git clone https://gist.github.com/eb846131f7945b8541b2f1b99fd5c34e.git repro
+    git -C repro checkout c9b6fcec4363c6b1ea2f168f12a2b4918dd29af3
+    chmod +x repro/*.sh
+    ./repro/reproduce.sh
+
+The vulnerable create runs reached D state in down_write_nested() with
+ntfs_stream_update_base_time() on the stack. On the patched kernel,
+create returned instead of hanging; unlink completed with rc=0. The
+normal-image control also completed. The unlink logs retain the
+independent lockdep warning described above.
+
+Fixes: 3f11c48d4f94 ("ntfs: add pathname access for named streams")
 Cc: stable@vger.kernel.org
-Signed-off-by: Matheus Barbosa <matheus.barbosa@toradex.com>
----
- sound/soc/codecs/nau8822.c | 2 ++
- 1 file changed, 2 insertions(+)
+Changes in v2:
+- Use my full name in From and Signed-off-by.
 
-diff --git a/sound/soc/codecs/nau8822.c b/sound/soc/codecs/nau8822.c
-index 17b8ee0ab22c..9814d3b88724 100644
---- a/sound/soc/codecs/nau8822.c
-+++ b/sound/soc/codecs/nau8822.c
-@@ -727,6 +727,8 @@ static int nau8822_set_pll(struct snd_soc_dai *dai, int pll_id, int source,
- 		dev_dbg(component->dev, "PLL disabled\n");
- 		snd_soc_component_update_bits(component,
- 			NAU8822_REG_POWER_MANAGEMENT_1, NAU8822_PLL_EN_MASK, NAU8822_PLL_OFF);
-+		pll_param->freq_in = 0;
-+		pll_param->freq_out = 0;
- 		return 0;
- 	}
+Thanks,
+Shawn Shao
+
+Signed-off-by: Shawn Shao <shawnq1@163.com>
+
+---
+ fs/ntfs/named_stream.c | 47 +++++++++++++++++++++++++++++++++++-------
+ fs/ntfs/stream.h       |  3 ++-
+ 2 files changed, 41 insertions(+), 9 deletions(-)
+
+diff --git a/fs/ntfs/named_stream.c b/fs/ntfs/named_stream.c
+index 70c5892077133..8bae9a9f53047 100644
+--- a/fs/ntfs/named_stream.c
++++ b/fs/ntfs/named_stream.c
+@@ -82,6 +82,13 @@ void ntfs_stream_inode_refresh(struct inode *vi)
+ 	vi->i_generation = base_vi->i_generation;
+ }
  
-
----
-base-commit: 8cb402ec2c746f32b17e1aab14e900e7e45cb025
-change-id: 20261130-nau8822-sequential-play-954b940be60b
-
-Best regards,
++/* Caller must hold the base inode's i_rwsem. */
++static void ntfs_stream_set_base_time(struct inode *base_vi)
++{
++	inode_set_mtime_to_ts(base_vi, inode_set_ctime_current(base_vi));
++	mark_inode_dirty(base_vi);
++}
++
+ /*
+  * ntfs_stream_update_base_time() - Update base timestamps after a stream change
+  * @base_ni: base inode containing the stream attribute
+@@ -94,11 +101,32 @@ void ntfs_stream_update_base_time(struct ntfs_inode *base_ni)
+ 	struct inode *base_vi = VFS_I(base_ni);
+ 
+ 	inode_lock_nested(base_vi, I_MUTEX_PARENT);
+-	inode_set_mtime_to_ts(base_vi, inode_set_ctime_current(base_vi));
+-	mark_inode_dirty(base_vi);
++	ntfs_stream_set_base_time(base_vi);
+ 	inode_unlock(base_vi);
+ }
+ 
++/*
++ * ntfs_update_base_time_for_dir() - Update base timestamps from
++ * a directory operation
++ * @base_ni: base inode containing the stream attribute
++ * @locked_dir: parent directory locked by the VFS, or NULL
++ *
++ * The VFS already holds @locked_dir's i_rwsem for create and unlink. Avoid
++ * recursively acquiring it when the base inode is that directory itself.
++ */
++static void ntfs_update_base_time_for_dir(struct ntfs_inode *base_ni,
++					  struct inode *locked_dir)
++{
++	struct inode *base_vi = VFS_I(base_ni);
++
++	if (base_vi != locked_dir) {
++		ntfs_stream_update_base_time(base_ni);
++		return;
++	}
++
++	ntfs_stream_set_base_time(base_vi);
++}
++
+ /*
+  * ntfs_stream_inode_validate() - Validate a named-stream inode
+  * @vi: stream inode to validate
+@@ -653,7 +681,7 @@ struct inode *ntfs_create_named_stream(const struct mnt_idmap *idmap,
+ 		}
+ 		mutex_unlock(&base_ni->mrec_lock);
+ 		if (stream_created)
+-			ntfs_stream_update_base_time(base_ni);
++			ntfs_update_base_time_for_dir(base_ni, dir);
+ 		if (!IS_ERR(stream_vi))
+ 			iput(stream_vi);
+ 		if (rollback_vi)
+@@ -663,7 +691,7 @@ struct inode *ntfs_create_named_stream(const struct mnt_idmap *idmap,
+ 	}
+ 	mutex_unlock(&base_ni->mrec_lock);
+ 	if (stream_created)
+-		ntfs_stream_update_base_time(base_ni);
++		ntfs_update_base_time_for_dir(base_ni, dir);
+ 	iput(base_vi);
+ 	return stream_vi;
+ 
+@@ -720,7 +748,7 @@ int ntfs_unlink_named_stream(struct inode *dir, struct dentry *dentry)
+ 	 * file write access. The shared helper enforces NTFS delete restrictions.
+ 	 */
+ 	err = ntfs_remove_named_stream(NTFS_I(base_vi), stream_name,
+-			stream_len, dentry->d_inode);
++			stream_len, dentry->d_inode, dir);
+ 
+ out_iput:
+ 	iput(base_vi);
+@@ -1076,6 +1104,7 @@ int ntfs_stream_put(struct inode *vi)
+  * @uname: UTF-16LE stream name
+  * @uname_len: length of @uname in UTF-16 code units
+  * @expected_vi: expected cached stream inode, or NULL
++ * @locked_dir: parent directory locked by the VFS, or NULL
+  *
+  * Refuse removal while the stream is open. If @expected_vi is non-NULL, it
+  * must be the inode currently associated with the named attribute.
+@@ -1084,7 +1113,8 @@ int ntfs_stream_put(struct inode *vi)
+  * errno.
+  */
+ int ntfs_remove_named_stream(struct ntfs_inode *ni, __le16 *uname,
+-		u32 uname_len, struct inode *expected_vi)
++		u32 uname_len, struct inode *expected_vi,
++		struct inode *locked_dir)
+ {
+ 	struct inode *attr_vi;
+ 	struct ntfs_inode *attr_ni;
+@@ -1137,7 +1167,7 @@ int ntfs_remove_named_stream(struct ntfs_inode *ni, __le16 *uname,
+ 
+ 	err = ntfs_stream_finish_remove(attr_vi);
+ 	if (!err)
+-		ntfs_stream_update_base_time(ni);
++		ntfs_update_base_time_for_dir(ni, locked_dir);
+ 	iput(attr_vi);
+ 	return err;
+ 
+@@ -1444,7 +1474,8 @@ static long ntfs_ioctl_stream(struct file *filp, unsigned long arg,
+ 		err = mnt_want_write_file(filp);
+ 		if (err)
+ 			goto out_free;
+-		err = ntfs_remove_named_stream(base_ni, sname, sname_len, NULL);
++		err = ntfs_remove_named_stream(base_ni, sname,
++					       sname_len, NULL, NULL);
+ 		mnt_drop_write_file(filp);
+ 		goto out_free;
+ 	}
+diff --git a/fs/ntfs/stream.h b/fs/ntfs/stream.h
+index 76b6c9cca5cc0..18b20e7d7ff48 100644
+--- a/fs/ntfs/stream.h
++++ b/fs/ntfs/stream.h
+@@ -46,7 +46,8 @@ bool ntfs_stream_unlinked(struct ntfs_inode *base_ni,
+ 		const __le16 *name, u32 name_len);
+ int ntfs_stream_put(struct inode *inode);
+ int ntfs_remove_named_stream(struct ntfs_inode *ni, __le16 *name,
+-		u32 name_len, struct inode *expected_inode);
++		u32 name_len, struct inode *expected_inode,
++		struct inode *locked_dir);
+ 
+ int ntfs_stream_validate_for_mutation(struct inode *inode, bool nowait);
+ long ntfs_ioctl_stream_read(struct file *file, unsigned long arg);
 -- 
-Matheus Barbosa <matheus.barbosa@toradex.com>
+2.34.1
 
