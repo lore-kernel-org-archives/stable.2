@@ -1,74 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796156141;
-	b=Az4/dN0G6uGirfKt5rvc6+fdMMUUhK0qIVBwafx391lzZqIMyi9Ke7k3Y39UcpfFHipE
-	 jfARaGX1MZA0MUWQpl3NpiDGqEeiTxjG+i2XqIimxTEdpE+tjBpDjaY/HE/S8bU39nX8J
-	 /0D6MmP9nF8E67qE7xzohNau3mZBdi52OBMyElIEOUTVIxahEMy3FZXmGnWnmF6n+xbEw
-	 UM2bv62W0n6LlrDl00hrcCgqh1GHY9NbBgZLQCxrwrK/KRfL8S1CixsJ/t5XAgn3Ry/Om
-	 VolgCleoyT6tAoKNVhk4yCdUdAKxcdu97uHnzF5TUPZZK23C9736MmK3GkVMCRRfl3w==
+	t=1796156143;
+	b=RNHdyGB9okAjoJuS1C5indu8/wotl4uQ60RuW/SKJFQNw4iWLeG/qApEOjpdnE5Shm38
+	 abNO50yoSSIRXY5UfLilxe/5kTF9/WlcJi8WqU+YiJ7MRyZOVDmf4za5Mo2PFLvM1B783
+	 JI+Vd7mhwb0uVctuCoNQvWa9nWOmfB9xAxX1qvfJMhWUXOUfVfoRYQEVIfszO0PBhxh8a
+	 xw1vQPMpPUOcoJjVtRNUtpXhlAPcgB34/GsAdPz0bO4XrTciY7eNZUAlLfQ7R1YyLNeHW
+	 fBzjMD26wdBoz6m7sxXnVitTfY7G1E9JyzziqLaWP3/C/20XLm8/TqGW9ASB2c/TiOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156143;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=cWzOS/5hFrKJCOyYK6+jQih59PPHVFhKRPuWnPUtndQ=;
-	b=jKAl0RP/u9kBz18QcPNtL+jIfFSn1smuLsV6vz/uYTvOxndxy7xSkIob5Oudh8gS5WIb
-	 M3fbXaTwY79pFbvfZGmf/Jf7C/NrlGQxmP0rFyFatt2lESnXZqGeYe8Jp52f54nc9T7VB
-	 NzzhXS8/Zg3EDSxm3vEBjj6y2JxJy+zE+VAUK3Xsz0pEu6iShpPtDpU+JhP27ccq84F0a
-	 m6UmdVPltr7aqrQja4DiIklx8YPcFL/q3ioTcaKpjq8OTRcLrKRxVo72kchoNTx+OX7V8
-	 r+ZmoExjmRdPEuTDMMWiD2XKbhGfC9JCYiNbEruPU+D2K2rgHUt4jXfbln3nzfmdzhg==
+	bh=oAW6FWXLeN0lQcasVyvuIOaeRUq3DaGWhKPRN9WG5XY=;
+	b=uXtx6VuaZeNcISbjhBbnnQwNQFJaKlg3SYDTxnoVMZ6ZSUSLeZHxuPyHcUopp4SnfjVx
+	 j+yd6wTEOIYD0jH+8mC62f+00atc7Q0+rBK6qW8VntfckPVKDw46yVLh6AyT5RHB0Ot/N
+	 SAXqTZbnyCkRGVz2PzhNW4scMNqElnsG2XzOQYW9bNzxJKcfROcMeK9xXqWecelsD9Q4X
+	 pgqtX+oeixpalXZt/v7lE6YcZIfRue6NcUOFfQw88+7IBs8visKpsaBfY2R4n8H2qcvIN
+	 J6/6ElgQpxepYXbkZJl/IMxVeN8ndMmSN6l5CLefyLCgTvB68Fd7SerbqP4ILuUWiJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NOIDsK4Y;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xg5U6rND;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NX2tO78Q;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7hhPWlTf;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A35606A681;
-	Tue,  1 Dec 2026 20:15:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A35606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD55606A68A;
+	Tue,  1 Dec 2026 20:15:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FD55606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NOIDsK4Y;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=xg5U6rND
-Date: Tue, 01 Dec 2026 20:15:37 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NX2tO78Q;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=7hhPWlTf
+Date: Tue, 01 Dec 2026 20:15:39 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796156139;
+	s=2020; t=1796156141;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=cWzOS/5hFrKJCOyYK6+jQih59PPHVFhKRPuWnPUtndQ=;
-	b=NOIDsK4Ytgdj0HKAy3yQfKiPHAPZshBhorlQcY7sp6tLiv2dqGR9mZpw/L80RwX+321z+a
-	On8+rzutYcrbjhJvZJ2TRheCV/FZPhT0zILIeBAPHUliqmF9hhWrDv8ofVyAoV4q8defay
-	U+5mHEy4zUHQ1PE5XzND1pRWnLwHGQLjBlztMgOn3Ci73qKaPcKqQvySadECI9QoFAAMbx
-	7xlBb+mdj5NtwUlzLBsi7R5WSGjw8dcPfth/bvH4uiy+NcL6qkYigVujrjhzHG1VIFEMzY
-	/UBM/1PI0dIPcZBPrBwosbf3cXneFjTUp2j6RWWwZ12EfakcW4LyJ8rU0Oh6FQ==
+	bh=oAW6FWXLeN0lQcasVyvuIOaeRUq3DaGWhKPRN9WG5XY=;
+	b=NX2tO78QG9yuZIirPMhH6jnb1QHEkCXyfv+8jXDXmGATGq3c5vvHDsNzKS5gEgAuhpmQRD
+	YbxfE5Zyel+Pwy2INJ3uuJmCm/p3/HbepRCKlcSGcCzkkSuu2564bQ0eFub5Lm/J09xYLJ
+	U7PInHJu4ceXyzRg02j6qZc52fnIdZPpT4RSBy8V/BMgCa/SNbR4y4HiKjiJOtTzvhaExZ
+	uUsSfGAjTRHFVOFFHDirwszqBgnTi4rAj/7jMXBy597Ed2J9T6OJ5xpUObo7PPf+SS2bHx
+	pqSNz7difJZEZzI5UdT6zNoFGzL/QvFVlD++FY2iRUJwsbOMTJmOr/vQim3uhA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796156139;
+	s=2020e; t=1796156141;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=cWzOS/5hFrKJCOyYK6+jQih59PPHVFhKRPuWnPUtndQ=;
-	b=xg5U6rNDCHPoph9w4S1uTak9V2ShiLNRh5e9142REKtXaahib1orPy2Hi1sfdcKf3mvOAa
-	S4WYyCCjCOAmP7BA==
-From: "tip-bot2 for Joshua Covington" <tip-bot2@linutronix.de>
+	bh=oAW6FWXLeN0lQcasVyvuIOaeRUq3DaGWhKPRN9WG5XY=;
+	b=7hhPWlTfhSdvdY/7VJaRFpMpG9Iv9NqwMOjpXKLqTGdvCRKn1/xdSCtbeopR6wqU6uaWbk
+	MJ0fB0c+/eb8TpAQ==
+From: "tip-bot2 for Nicolai Buchwitz" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject: [tip: irq/drivers] irqchip/bcm2712-mip: Drop MSI_CHIP_FLAG_SET_ACK
-Cc: Joshua Covington <joshuacov@gmail.com>, Thomas Gleixner <tglx@kernel.org>,
- Andrea della Porta <andrea.porta@suse.com>, stable@vger.kernel.org,
+Subject: [tip: irq/drivers] irqchip/bcm2712-mip: Fix multi-MSI allocation for
+ non-power-of-two counts
+Cc: Nicolai Buchwitz <nb@tipi-net.de>, Thomas Gleixner <tglx@kernel.org>,
+ Florian Fainelli <florian.fainelli@broadcom.com>, stable@vger.kernel.org,
  x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261121163809.86620-1-joshuacov@gmail.com>
-References: <20261121163809.86620-1-joshuacov@gmail.com>
+In-Reply-To: <20261112-bcm2712-mip-msi-align-v1-1-68090868c979@tipi-net.de>
+References: <20261112-bcm2712-mip-msi-align-v1-1-68090868c979@tipi-net.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,7 +79,7 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179615613766.1190409.5666785601889177573.tip-bot2@tip-bot2>
+Message-ID: <179615613935.1190409.12175280826487538840.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -88,61 +89,67 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the irq/drivers branch of tip:
 
-Commit-ID:     d62655b0b33259243a187eebdda14a5f01cad4c6
-Gitweb:        https://git.kernel.org/tip/d62655b0b33259243a187eebdda14a5f01c=
-ad4c6
-Author:        Joshua Covington <joshuacov@gmail.com>
-AuthorDate:    Sat, 21 Nov 2026 16:38:09=20
+Commit-ID:     e5cd48011ba4b5e52e7b873485eaac199f4a46cb
+Gitweb:        https://git.kernel.org/tip/e5cd48011ba4b5e52e7b873485eaac199f4=
+a46cb
+Author:        Nicolai Buchwitz <nb@tipi-net.de>
+AuthorDate:    Thu, 12 Nov 2026 12:58:11 +01:00
 Committer:     Thomas Gleixner <tglx@kernel.org>
 CommitterDate: Tue, 01 Dec 2026 21:12:22 +01:00
 
-irqchip/bcm2712-mip: Drop MSI_CHIP_FLAG_SET_ACK
+irqchip/bcm2712-mip: Fix multi-MSI allocation for non-power-of-two counts
 
-Commit f35508b93a2f ("irqchip/irq-bcm2712-mip: Set EOI/ACK flags in
-msi_parent_ops") made the PCI MSI device chips ack through
-irq_chip_ack_parent(). Neither the MIP middle chip nor the GIC below it
-implements irq_ack, so any ack is a NULL pointer call.
+ilog2() rounds down, so a request for three vectors reserves only two
+slots and the third can overlap another allocation. The alignment is
+also applied to the bitmap index and ignores the msi_offset that is
+added to the message data.
 
-The MIP vectors are handled by handle_fasteoi_irq(), which never acks,
-so this only shows when mask_ack_irq() runs, e.g. when a chained
-handler is removed. The RP1 driver does that on every teardown since
-commit 82aa033fef52 ("misc: rp1: clear chained IRQ handlers on
-teardown"), and the kernel panics:
+Reserve exactly the requested number of slots and align the start of
+the message data block to the vector count rounded up to a power of
+two.
 
-  pc : 0x0
-  lr : irq_chip_ack_parent+0x1c/0x28
-  Call trace:
-   __irq_do_set_handler+0x248/0x24c
-   irq_set_chained_handler_and_data+0x6c/0x94
-   rp1_unregister_interrupts+0x3c/0xa8
-
-The MIP hierarchy has no use for an ack, like the drivers fixed by
-commit fb0ea6e4878a ("irqchip: Drop MSI_CHIP_FLAG_SET_ACK from
-unsuspecting MSI drivers").
-
-Fixes: f35508b93a2f ("irqchip/irq-bcm2712-mip: Set EOI/ACK flags in msi_paren=
-t_ops")
-Signed-off-by: Joshua Covington <joshuacov@gmail.com>
+Fixes: 32c6c054661a ("irqchip: Add Broadcom BCM2712 MSI-X interrupt controlle=
+r")
+Signed-off-by: Nicolai Buchwitz <nb@tipi-net.de>
 Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Reviewed-by: Andrea della Porta <andrea.porta@suse.com>
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261121163809.86620-1-joshuacov@gmail.com
+Link: https://patch.msgid.link/20261112-bcm2712-mip-msi-align-v1-1-68090868c9=
+79@tipi-net.de
 ---
- drivers/irqchip/irq-bcm2712-mip.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/irqchip/irq-bcm2712-mip.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/irqchip/irq-bcm2712-mip.c b/drivers/irqchip/irq-bcm2712-=
 mip.c
-index a0f45df..5a13bb4 100644
+index 06a6ab6..a0f45df 100644
 --- a/drivers/irqchip/irq-bcm2712-mip.c
 +++ b/drivers/irqchip/irq-bcm2712-mip.c
-@@ -172,7 +172,7 @@ static const struct irq_domain_ops mip_middle_domain_ops =
-=3D {
- static const struct msi_parent_ops mip_msi_parent_ops =3D {
- 	.supported_flags	=3D MIP_MSI_FLAGS_SUPPORTED,
- 	.required_flags		=3D MIP_MSI_FLAGS_REQUIRED,
--	.chip_flags		=3D MSI_CHIP_FLAG_SET_EOI | MSI_CHIP_FLAG_SET_ACK,
-+	.chip_flags		=3D MSI_CHIP_FLAG_SET_EOI,
- 	.bus_select_token       =3D DOMAIN_BUS_GENERIC_MSI,
- 	.bus_select_mask	=3D MATCH_PCI_MSI,
- 	.prefix			=3D "MIP-MSI-",
+@@ -71,15 +71,24 @@ static struct irq_chip mip_middle_irq_chip =3D {
+=20
+ static int mip_alloc_hwirq(struct mip_priv *mip, unsigned int nr_irqs)
+ {
++	unsigned long hwirq;
++
+ 	guard(spinlock)(&mip->lock);
+-	return bitmap_find_free_region(mip->bitmap, mip->num_msis, ilog2(nr_irqs));
++	hwirq =3D bitmap_find_next_zero_area_off(mip->bitmap, mip->num_msis, 0,
++					       nr_irqs, roundup_pow_of_two(nr_irqs) - 1,
++					       mip->msi_offset);
++	if (hwirq >=3D mip->num_msis)
++		return -ENOSPC;
++
++	bitmap_set(mip->bitmap, hwirq, nr_irqs);
++	return hwirq;
+ }
+=20
+ static void mip_free_hwirq(struct mip_priv *mip, unsigned int hwirq,
+ 			   unsigned int nr_irqs)
+ {
+ 	guard(spinlock)(&mip->lock);
+-	bitmap_release_region(mip->bitmap, hwirq, ilog2(nr_irqs));
++	bitmap_clear(mip->bitmap, hwirq, nr_irqs);
+ }
+=20
+ static int mip_middle_domain_alloc(struct irq_domain *domain, unsigned int v=
+irq,
