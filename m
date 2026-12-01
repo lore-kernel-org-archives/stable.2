@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129688;
-	b=e2/Xiz/SeeYNJ9jo8/Wo93vHvhEkgwDPCtE0+i+xic5fkoQ4MV2m8bay/Cq+AMIHi/no
-	 eqqb+Yznuxv4Ei+y57ilir4Xtu8xRF3OOcQGqOO64rZ67fbtNH8CZLep5wNzlzyxuPPH5
-	 CVvx1HZYZXioQAmEQxJkvhVSdUbB6Ghkvh3a62Jkn5gmmNomEnXDbRMmHP/qE/g37uszv
-	 +jkU5H5AN3WMJKJlNJbOKiLdttImGICfY0fUYEI+bmvOCAnmj8S7nFM4CCGPqZ7mOoOnU
-	 Y3ttnCcHylQnKBNSYkrKrJgEJmUKrC/+PfFyFZxRWrlsYQzc/DateX7D1GPiCOoGIaQ==
+	t=1796129687;
+	b=EUp2WnxNCB/u/N3fd+h99YUaL1mze6huhrYBNvpajihSoHriSLSLSfzHZnS8sYmHu6tK
+	 bhX+dOpXJlyb6cEL9YaOVvB1SsDfUyNAp0xFUlkLmu3D8wfZX5a2vt8fRC2827UarTGcd
+	 LNWrmg2oM/gGYWaAgOqz0jO4gobfCMn0JZFOhNOwqYKhxwNIgQDM6x+MvhYzuNbAZguqw
+	 21s0FaQ5l2a6Iyif2wELx3lxkqO9IP+08a2wG1JlDNMp04mZxna3GxFVg9sL81+JSimdT
+	 VrAKmn/WYQIRtY4CJbuHvgv5W4yLxgjW+aqktGAqfh+Y55ynaa+2ByFl0gpA0YSpliA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129687;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=sfw5YYiS/QmcZ4dfmIEl8J+iGgI86wpEkWkivmzNQxI=;
-	b=bRbEB0lAuCQReKruY6aIramqd02eWzgcGtwcUkle8nm3tVmzuiNQBzDMJ4/qFKQCTE9i
-	 L1aI6mYrzyjPObZggbiW8y9j4N+RNc3cEqC6nwmpF8fkJpe5B8FUELYCrpynkpe/n9vRa
-	 l0ZevRDQG6AU/GIRPoTxgjP/QtCSHUOJQ/BrEWSiYlvoZ4Ophm/skODdrR7NsToRn7qRF
-	 /gLa75kvI3e1YL1FoA6k4HrNEjSLrYUzFBH6Q2WYS+LCiE+vipX/NHHNocXWp3diqA+EM
-	 56EZXryeM/GssTH1A+8dCYH2yLFS2ZYa8307kiFokDfywu9uLoQi/2HQwsHO6qOFMiQ==
+	bh=IdRotYTQj4b4sEyd/qvmk0KwjMLzg9vj+UPhIRPAAP0=;
+	b=fz2kXM7MnVKqkzgnVR8SitMiQS4nCU+MBq4IyqPfjz2aw55lJyE/HtevHcJAhPkq+Ooi
+	 51xhhWnNRm9KmY+pfHwlOc0i2mX82ga/b3Pl5PR1vINyOiADp/J0MQr9fMT+sS6kbrb/M
+	 r3p+Gz7UQyoUXg4OxZ+Q4Kkl2JoTTMC/H45aYdaomQva0ytXQX2Vr4NtBqWnnzSVfSt16
+	 BELrKPjZjya76qnylPC10pm43xEI6iQCoxzkg0mLx/J4S1MdelU/2ThCpF2zki0Xj8Q7O
+	 oah1XfbUDfPho796FMIAIjSUk0vFL7otyn7z961r1fiqJITti5CcvelQs6Tn7rvzlnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMQmNSrW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqUGi5ut;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AC1606A330;
-	Tue,  1 Dec 2026 12:54:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMQmNSrW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EACE01F000C1;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F4F606A31A;
 	Tue,  1 Dec 2026 12:54:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqUGi5ut
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E566E1F00893;
+	Tue,  1 Dec 2026 12:54:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796129688;
-	bh=sfw5YYiS/QmcZ4dfmIEl8J+iGgI86wpEkWkivmzNQxI=;
+	s=k20260515; t=1796129687;
+	bh=IdRotYTQj4b4sEyd/qvmk0KwjMLzg9vj+UPhIRPAAP0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZMQmNSrWvsbJicgNE9+tqkaA54Rqy4a8lHEs6Seto+Rifq0QhtELQG5l1XF3t4PoP
-	 JLmmdvgXP5QivNVQCfvWLvXH18IbnATYx0uKCclthlCrxQoYAmEbLHkik1iQNVVvLm
-	 dsYhxTuKGyCJzOewTeQ5rUkHRgdxTTrIHuTRlio269bLzQK2jcpJChTGiJ4hoInkzE
-	 oL/lF/SQ/tKNdV8CoPipMgiyeyDe/NoFSd6tcxYJVVlyya3HmIFsey9lYVLVM+hVJB
-	 nnkbRblyMjT9fEvMg0mWOUmYnoywVP3xVsGwx6TME63UAjFfmnYSurThfVPFDXNk03
-	 SsL1PyCQ6d34g==
-Subject: Re: [PATCH net v3 4/5] net/sched: cls_u32: feed
- u32_replace_hw_knode() with correct set of flags
+	b=VqUGi5utNrZopracZUwWbL/rHpyfIVHGCkAFsVK/S6gXlAV/kskVr6Cx2xCyRpkJt
+	 JMedk1XA1jitxqBzydtlbfz2SipI973jLtf6/sdSZtNTOpQBY+OMtdssxNMLuo7sAy
+	 37wHC0cFKaDwDfJQi7aTF7ijo3w2Zw+/yulBRbzGdLgZcmizuzhwnFlJKT3g5UP6Sd
+	 rSSTaUF1nUrpK6rqpqaTZYMD3FHdwPitD4norzs0m9mCdpxS3cqnRIBKprCBv3i5dr
+	 tGfaNhYBAEhEyjeOf+zsjmuWVUePDSWZroIgHBw2Oxs8Bn6y6poK5N688wgtuPOTTV
+	 LmyoJxEeNil9Q==
+Subject: Re: [PATCH net v3 1/5] net/sched: cls_u32: fix linked hash table
+ refcount leak
 From: netdev-bot+sashiko@kernel.org
 To: jedrzej.jagielski@intel.com
 Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com, kuba@kernel.org,
  jhs@mojatatu.com, jiri@resnulli.us, edumazet@google.com,
  stable@vger.kernel.org, sashiko-bot@kernel.org
-Date: Tue, 01 Dec 2026 12:54:47 +0000
-Message-ID: <179612968754.3146.9944840736432058737@kernel.org>
-In-Reply-To: <20261130123028.516696-5-jedrzej.jagielski@intel.com>
-References: <20261130123028.516696-5-jedrzej.jagielski@intel.com>
-X-sashiko-severity: Medium
+Date: Tue, 01 Dec 2026 12:54:46 +0000
+Message-ID: <179612968645.3146.10471010351182445151@kernel.org>
+In-Reply-To: <20261130123028.516696-2-jedrzej.jagielski@intel.com>
+References: <20261130123028.516696-2-jedrzej.jagielski@intel.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -64,126 +64,70 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] This patch passes `userflags` into u32_replace_hw_knode(), so
-  a `skip_sw` knode now reaches tc_setup_cb_add() with err_stop=true.
+- [Low] The commit message calls the fixed path "currently dead code"
+  that only becomes live once "net/sched: cls_u32: feed…
 
 --
 
-net/sched: cls_u32: feed u32_replace_hw_knode() with correct set of flags
+net/sched: cls_u32: fix linked hash table refcount leak
 
-This commit passes the parsed TCA_U32_FLAGS value (userflags) to
-u32_replace_hw_knode() instead of the TCA_ACT_FLAGS_* flags argument of
-u32_change(). With this change, tc_skip_sw() sees skip_sw and the offload
-path honours it.
+This patch drops the reference on n->ht_down at the errunbind label in
+u32_change(). With it, a failed u32_replace_hw_knode() call no longer
+leaks the refcount on the linked tc_u_hnode. The commit message calls this
+a forward fix for an error path that can't be reached yet.
 
-> diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
-> index bf4dc4244b84a..48c581d6830c9 100644
-> --- a/net/sched/cls_u32.c
-> +++ b/net/sched/cls_u32.c
-
-[ ... ]
-
-> @@ -1194,7 +1194,7 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
->  		struct tc_u_knode __rcu **ins;
->  		struct tc_u_knode *pins;
->  
-> -		err = u32_replace_hw_knode(tp, n, flags, true, extack);
-> +		err = u32_replace_hw_knode(tp, n, userflags, true, extack);
-
-[Severity: Medium]
-With skip_sw now reaching tc_setup_cb_add() as err_stop=true, the error
-branch in u32_replace_hw_knode() can run for the first time since
-695176bfe5de. Can that rollback remove an unrelated filter from hardware?
-
-net/sched/cls_u32.c:u32_replace_hw_knode() {
-    ...
-	err = tc_setup_cb_add(block, tp, TC_SETUP_CLSU32, &cls_u32, skip_sw,
-			      &n->flags, &n->in_hw_count, true);
-	if (err) {
-		if (new_handle)
-			u32_remove_hw_knode(tp, n, NULL);
-    ...
-}
-
-u32_remove_hw_knode() sends TC_CLSU32_DELETE_KNODE through
-tc_setup_cb_destroy() to every block callback. That includes the driver
-that has just rejected the add and never programmed the knode.
-
-In ixgbe, the driver named in the commit message, root table knodes
-(uhtid 0x800) are deleted by slot alone. The child_loc_map ownership check
-is skipped:
-
-drivers/net/ethernet/intel/ixgbe/ixgbe_main.c:ixgbe_delete_clsu32() {
-    ...
-	u32 loc = cls->knode.handle & 0xfffff;
-    ...
-	if (uhtid != 0x800) {
-		...
-		if (!test_bit(loc - 1, jump->child_loc_map))
-			return -EINVAL;
-    ...
-	spin_lock(&adapter->fdir_perfect_lock);
-	err = ixgbe_update_ethtool_fdir_entry(adapter, NULL, loc);
-	spin_unlock(&adapter->fdir_perfect_lock);
-    ...
-}
-
-ixgbe_update_ethtool_fdir_entry() then erases the FDIR perfect filter at
-sw_idx == loc, whatever it is, and frees its fdir_filter_list entry.
-Ethtool ntuple rules and u32 knodes in child hash tables use the same
-sw_idx space.
-
-As an example, an admin could first add an existing rule in slot 5 with
-"ethtool -N ethX ... loc 5" or a u32 filter 1:0:5 in a linked table. Then
-they could run something like:
-
-  tc filter add dev ethX ingress protocol ipv6 u32 handle 800::5 ... skip_sw
-
-The call chain would be:
-
-u32_change()
-  u32_replace_hw_knode(tp, n, userflags, true, ...)
-    tc_setup_cb_add(..., err_stop = true, ...)
-      ixgbe_configure_clsu32() returns -EINVAL (protocol != ETH_P_IP)
-    u32_remove_hw_knode(tp, n, NULL)
-      tc_setup_cb_destroy()
-        ixgbe_delete_clsu32()
-          ixgbe_update_ethtool_fdir_entry(adapter, NULL, 5)
-
-A mask that differs from adapter->fdir_mask, or an action rejected by
-parse_tc_actions(), would hit the same path. In each case
-ixgbe_configure_clsu32() fails before it touches the hardware.
-
-The tc command fails, as the commit message expects. However, the filter
-that was already live in slot 5 also seems to be gone from the device.
-
-If slot 5 belonged to another u32 knode, the software side would still
-report it as offloaded (TCA_CLS_FLAGS_IN_HW, in_hw_count, child_loc_map
-bit). If that knode is also skip_sw, its traffic would no longer match in
-either software or hardware.
-
-Before this patch, err_stop was always false. tc_setup_cb_add() returned
-0 and this rollback never ran. Since the patch is Cc: stable, would stable
-trees pick up this behaviour as well?
-
-Should the rollback only notify callbacks that accepted the add? Or should
-ixgbe_delete_clsu32() check ownership for uhtid 0x800 before it erases
-the slot?
-
->  		if (err)
->  			goto errunbind;
+> This is a forward fix for currently dead code, which will be uncovered
+> by the upcoming patch "net/sched: cls_u32: feed u32_replace_hw_knode()
+> with correct set of flags".
 >
+> Fixes: d34e3e181395 ("net: cls_u32: Add support for skip-sw flag to tc u32 classifier.")
+> Cc: stable@vger.kernel.org
+
+[Severity: Low]
+Is "currently dead code" accurate for every tree the Cc: stable tag will
+reach?
+
+In mainline the path does look unreachable. u32_change() passes the
+kernel request flags (TCA_ACT_FLAGS_*) instead of userflags:
+
+	err = u32_replace_hw_knode(tp, n, flags, extack);
+
+So tc_skip_sw(flags) in u32_replace_hw_knode() is always false. That
+means tc_setup_cb_add() runs with err_stop=false and returns 0.
+
+Before 695176bfe5de ("net_sched: refactor TC action init API") in v5.15,
+u32_change() passed the user flags directly:
+
+	flags = nla_get_u32(tb[TCA_U32_FLAGS]);
+	...
+	err = u32_replace_hw_knode(tp, n, flags, extack);
+
+In a tree like 5.10, take a skip_sw filter with TCA_U32_LINK on a block
+that cannot offload. tc_setup_cb_add() then returns -EOPNOTSUPP. The errhw
+path frees n with kfree(n) but never drops the refcount on n->ht_down.
+
+After that, refcount_dec_if_one() fails in u32_delete(), so deleting the
+linked hash table returns -EBUSY. In those trees, anyone with
+CAP_NET_ADMIN in a network namespace can trigger the leak today.
+
+This patch also won't apply there as written. v5.10 has no errunbind
+label and no u32_unbind_filter() call, so it would need a manual
+backport.
+
+The enabling patch named here would carry Fixes: 695176bfe5de, so it
+won't reach pre-5.15 trees either. For v5.15 and later, the dependency on
+that companion patch is already stated clearly.
+
+Could the commit message mention that the leak is live in stable trees
+older than v5.15? Otherwise, someone handling a failed-to-apply stable
+report could drop this fix for 5.10, the one tree where it fixes a bug
+that can actually be reached.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130123028.516696-1-jedrzej.jagielski%40intel.com
