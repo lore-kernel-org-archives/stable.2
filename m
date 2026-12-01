@@ -1,96 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796163060;
-	b=4bVtAr3E9mF09dspL6GmXYwOjM9oMNNUgW3Pk2gNCJWrgIJ+4JIjqD32ITaU6BqXYMw3
-	 cVpeMGFNpBYsX+0qHcDNC4WyaCUEjNFdVOtBlqij5TiDD09KOhpEmXoCo6N+BjUOTeBgy
-	 6DB6WV4wOVq0lv347FPYFTo8cUMUzHX5J25+DTAqoU14hA3BNMgSOj9Na3tMAFTqHwv6J
-	 pwuTXMYckfcHJa+nv5OYoP2sftCHARlDeFMnndjsc+P1T9tVzNBxME+k4sS1WMsGUaGwu
-	 43YffdggiHmz3jozs6lqaMdutfdH9aScQDn8euFaH1vqVbGVvYDPNl7PiBy+X/AH/Kg==
+	t=1796163524;
+	b=bGwMjJiSP1CvtjWZj32/xOyXs5eyCA/NNAWpIF01b5Cuqny7Z1Y4dTuECzjo05fdfioO
+	 um5J6o5FiiV+U4MBJ6QQ1xMx9lvL15HA0+9zbPSmbN+F1KCPpRiRNS6OiNhQjOv0ld3hF
+	 obBAJSfruaF5+gFplUIKScHb73inNxb0KvoTsIOoBff5tZctaM7ItgvKwqBqyc9B4RrBe
+	 7OdSBSv9EL9XzxJugnlTg3d7dk+VF7chiplq0J+vMhouj07flQyzD1YqN0K7gyeB/CAkk
+	 pPxA4gaj9nP8f2IinZp90k4sUyqF0yHzJMX6bTmC9MbS/8AT8Kv+mqp905wZ5k1ORMg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163060;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=huS9g92QA70MBh+BDljxxq1wcDFvTB6j38NOL2z2oVA=;
-	b=RioGJG9Mhqr4TjherMU2DHdiJNh+DvXh2tQScZwSn/HfM+k2foPfdEC9qJR+098cW+j1
-	 Dm0vZbFTQTN2sLnTmfXmt1nmr2x8YYgp1n/KKveMlOrPYQ7f3Y1H3e+cX34uoVKx7Apu8
-	 AEliFIH4pgWlJIQE/19d7u7AjrzG60yayF8vhNL4nS2eQFwAwb1r4YM6ev5JGuA44O937
-	 D/KyFQ2tsMbn5RvHoasxNUalxdhK3XKreBxnxceobmnwUTG2u3Ymn2jeech0mTKMSmvBq
-	 /fFJ5tuG7fMlE6Civ3jFwgx1No5Qikdk2R7QoTDpcPuejl5/awUI9SjNn8Ardcges1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796163524;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=pE7YX1jm9OiJzm9MhbJs7reTTlzAhEtgQ60Batou284=;
+	b=Q9YnFCjAvZ7xa+nFjiMtcVS7mENcr2b/hmw0qcx7zjNCtjlM3jBnMyG6afkfeJkJN8Pw
+	 vTyZoryNY2FY93XO9ZLG4DhkDauR/ZBcNMLK27do1dOQ3TbKo2Ttx283WxD0i+ajPlQa4
+	 NYCHN0x1Izq1SWxJJgs6h1vFSM+99RFIO1/VIEObR2ojxnd1s8gI6HY0qBff7w6LxfpS7
+	 IGBReHuNgdDhd65HKk0SR9bNAWXbkBKwgtyoZTCcKiIPhSQT6VyyKNtFpqpMpIG3lqZGa
+	 NeqWodbGHVbgh+N4T08mwsGwokAchLG9R1jKQI8L7iBFwzh2Mrtq4hEA1qOF8gP13Jg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=0x0f.com;
-	spf=pass smtp.mailfrom=0x0f.com;
-	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=Wn7equpU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8nUEebI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074DF606A322;
+	Tue,  1 Dec 2026 22:18:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T8nUEebI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796163523;
+	b=PJ5zngtPggNd/AzF11kPu4Wir+vv37lTeSQZjTVSkwLGJEDMTdKJ3oBvv3fIeBnqh7Nm
+	 aZMZ6JDe9VPbsBB7OzsI0c9C3WJGpUgrqO3bF1wRqInhxtlsXydw/DehZ4EjICqud46eW
+	 bVPPhCE8ui80uY++Ucy4MvSNnfCqHD/4tykwiEF7GJOqZa5/C+OrQ6sweO5XwjpFHhMmj
+	 sQzJ5p3LdVSnyx8IalzvuQU4SsGAp/QwUm7IPewS8jEbqtc6Ub3XmE6TIfPe3prbXoQbB
+	 8JWwWXPWJ8nt5lk7MohD/lNGuNe2pTG5t0LffgWdgyV/X25fYAgqGcNls2KapqZYcyw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796163523;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=pE7YX1jm9OiJzm9MhbJs7reTTlzAhEtgQ60Batou284=;
+	b=SLVx9JM+YE35Rwt9/FskSglv6wPrxgQhsjkmX7Pqejxcl2UKcTopUChzLbawlknfCNi5
+	 GFMH6UmCZHzVWp5lUVUeDKDZFdB1Cw8q/qmvhPQJ1xB+8CbgvTS0ye6JotS1CnlYRYExM
+	 HoDrFv4q+siK9/jgNPI+BT2U+AOg9TPvCZuZPjRp9MuqQsZuLVmjPdFWHwa4OR0Rzqcge
+	 kViF5SAJfKLuWJZ95Ks5qxTx9rEKRXKbFqofb1mtBxNdVyW9jo9LG5Mo6MEf5ad8Pqx4Z
+	 aEHFwt208xvpVis1eE9YRKc+wtrwtyxW5bt6jV4dDzbjp8WLdSke27lpoiOGH+Od47A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B542606A322
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 22:10:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B542606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=Wn7equpU
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a3c08d6928so18929954c88.0
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 14:10:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796163058; cv=none;
-        d=google.com; s=arc-20260327;
-        b=e64RZretazNPzwvA5HU2TQ41X8dFoLSlwFfXeFENMCAoQYY+yZ4Kot1IZmu2qONSS0
-         kMOEZafA2AcG2WdI41DgiriXwg1yXU7NQAw5WGpx3d2KapyUjfkIS/nzqrduzyUh5yVN
-         v19ALpeagRVRVwkNJHeHYEvtB0RLeok7CetPemjMfnQIsICFke1rOUosijWbKFTiF5xK
-         8uidqIuRXMbh2uRPqRxrNxG64rp2/fw82ACyoc8EmwDV8D2CF+NPkoiDPbIEJOJJ4/Nx
-         WE3RahlkAPlvo/G2xbrSv+RmeXS4vukL3Ia/Qi58tj7Al/a6EgA5PtAzWpPKKvO+AMVF
-         vu5g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=huS9g92QA70MBh+BDljxxq1wcDFvTB6j38NOL2z2oVA=;
-        fh=VbKG0xgOA2Uk0tb38UCrI+zdI3Q2jt7WIcID/R3mywI=;
-        b=QoSBNppbvfcMO+02GJ0vS/icPg1I8vCJjSzf42Q6ndlQ2GxKkHZGcYFPet41TrwvlN
-         ENH0Crkugl+74KcHk8m8EGlpFcXUOpOqDiacvDSXStBJhmetF73NpS95Uk+yg0Dq4X1N
-         B4CMC+gQPizlc7YGcJpl7gyhDvRKCMN8TbqTicLxNNKGxudrN7O33noQ8IKKwyHQJdGb
-         AyJYRWaomYyreGN5UM+0XHjZ/BOoZ9piwzMv4U/2WTsMDfEUOSU9K28x8M6XVKjd7oS4
-         f1FpLKzVztGNjY/LCbGn9FSh7PNo5S2cR78OEPpT3HKm5442nFg0SCoXKiK3hdBVetv2
-         v3Ag==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=0x0f.com; s=google; t=1796163058; x=1796767858; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=huS9g92QA70MBh+BDljxxq1wcDFvTB6j38NOL2z2oVA=;
-        b=Wn7equpUW6JWNpjUZlhsqiijLVg5JI7enKImMTBbUlKSlTu5+ZNo8gA9t0yZ188vVp
-         MERtP9Nlw9Qox37P035zfqYWQKjm9YHhPpcXFKQok9LZIwdbkTZDiZ99SFqHORGQQ0wU
-         b4EDhD3KHIvTQ3dLAXuf09hxMkLoFAoLXmhXk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796163058; x=1796767858;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=huS9g92QA70MBh+BDljxxq1wcDFvTB6j38NOL2z2oVA=;
-        b=I7MpSyZoDsa+32M9cVWDEP70SktC3pihZJyA9SbRaX5KzloXct+dhmgKvwaMMGtoyj
-         PmgtZ931vBjRPGkAKAJn/onsXWYkvQd6kz25R39YzUEsg9rXkdYpagZ/DgSilqdHVdSk
-         tQKSln35KOn6DmfaQon5GBles746y69anDAy1pzPoKW0Yj7hz+jKd3jbw4zmxhUcOtRj
-         9gTrlE1S5yKZkPMG97cQgHIhOpHfQaoJqFYRdoh77kPw5CjE6rswIeDJm5Pe8tpGBmS9
-         RhiRMwJ3rygMJ90299KhC6BjI2fgpmw7YFYnVD7KR5YIdlo1RiIFEIs73y06TQWQnJPM
-         0OTQ==
-X-Forwarded-Encrypted: i=1; AL+hErGKBzwZMJpU2WA+G2178pSlLQynJS7J3v//ibErgN+n4aX6j0im4TKBgkUD5FlMnCHpycIRZ+A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9bPcflUStvJJ7Hg/04ydg0I+fLAdrzYHWhHKIE4F5FfGtZ11Dy
-	fRLkmuKHRHq9rc1+6+LaD+TQMaCwAW8ZDk3rKfTej1UO6STKSYCgmaHgpUBkItDeVtWV7jkQo3N
-	PtGaCIdt6Hd4r2ibHN//UNSHUs3QqalbzLNw9GJuVXA==
-X-Gm-Gg: AZFdTZf+EkwVMa7AJl97EW1XqRaCw1DZ49x72jqQ3eZcadmLNleCDdCv+ULmgUqTv5Q
-	LF1YVvE0uav4dPbEC+yMFCWodYXmK/UU2JtZJTB6xaSKEPjUpOhEEgX5Gs4jZZN2F+1acVxTyRQ
-	w4Z2F0XK3+SNYcJo7YYpPX7I2O2kHy2ADxnGxH71if2UhQ1kNbqrSHvFlCo+zBduF+Krfzmmozh
-	c0PkMYZHQN6znmYN79yTECZ6ZSiahjXMWszkGhHkggVHFqpHGOzXfURrE74ok2oKGWQEL2RdJNf
-	RhiZHW8OdG4xULxxyectin60k5vAFBh4UT5Er3cQO6Ah38OCTdjer1eOT5lfjt+aV/+Ac++cBSE
-	V0MGcFkOzIhJrOwvzFNs0LS8sLneShfFmNrNO7ynd
-X-Received: by 2002:a05:7022:ea8d:b0:1ae:59d6:91d7 with SMTP id
- a92af1059eb24-1b5568eebafmr33825097c88.40.1796163058024; Tue, 01 Dec 2026
- 14:10:58 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1A6D31F000C1;
+	Tue,  1 Dec 2026 22:18:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796163523;
+	bh=pE7YX1jm9OiJzm9MhbJs7reTTlzAhEtgQ60Batou284=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=T8nUEebIUFFTZQYDbQ4c7SuXKS+DUpU3lGQlAEqMYFRVFJJAfXa2Z5tK3Q0a+EP/r
+	 AY0uHNSpaSIr7oarbJV1vQjX80T4uA6lNv9ZPUWU/V1J6FND8xpX/1aUIiRgn2+Eqh
+	 nAasZJYprAlP4r2113geVSKk1aP/4gez0LIMOftw49DyUnVhRChqp0NhBiRTa+YUVu
+	 L6KYTp8MtHqHD+aMLS5d6SSFvXNxETNzi/ZBqkIVLUFkIXLEF4yW+Y33GfAV+v087/
+	 FaPezKMvpiY+tOjTG0Q2MNzpBYRjszoCMsPLNIXFjJ57KP/6Msus2/edlYeLYocXq8
+	 Ctif6PbxSLOPg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9FEF84F10E;
+	Tue,  1 Dec 2026 22:18:42 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Subject: [PATCH 0/2] rtc: interface: keep alarmtimer from sleeping through
+ a minute alarm
+Date: Tue, 01 Dec 2026 22:18:39 +0000
+Message-Id: <20261201-b4-rtc-timer-round-down-v1-0-4ac60b362a54@iav.lv>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,32 +84,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201164021.1170152-1-linux-dev@morknet.de>
-In-Reply-To: <20261201164021.1170152-1-linux-dev@morknet.de>
-From: Daniel Palmer <daniel@0x0f.com>
-Date: Wed, 2 Dec 2026 07:10:46 +0900
-X-Gm-Features: Aa3M54r9puh2RZnGbrk9pWr_UYeybop54jPV4RC1s0r9MZcToC01ooS1eCp-fOg
-Message-ID: <CAFr9PXkFaigV91hEAigLa+pgVV_52SyvxHPLCFM=DLY-Ht4r+Q@mail.gmail.com>
-Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
-To: "Steffen A. Mork" <linux-dev@morknet.de>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAL9HD2sC/x3MPQ6DMAxA4asgz1jChqLSqyAGmrjUA0nl8FMJc
+ Xcixm9474AkppLgVRxgsmnSGDKoLMB9xzAJqs8GrrglrgjfDdricNFZDC2uwaOPe0Cm5kFPlnp
+ 0HeT6Z/LR/33uh/O8AIN4SxZpAAAA
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
+ linux-rtc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1776; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=KDjeuqau/b7CBU//e5WJY+cWqSzuPbYJkmcKMocXdW8=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNn87gcqZoXo/L14/kXxd1ujeVO5WJnu2W4xX8Z9a0pk+
+ dRJsxlOd5SyMIhxMciKKbJMOKRxK2PJ1b/+HuYPYOawMoEMYeDiFICJZFxlZDi67dC0G/seRC/r
+ sYra+u3pThMlj8D5Svlv3Qpi+69XXhFgZOh6fDyncP5Ss+WlyT9nJnw4b9Onzqc1aeu86noho/5
+ iOWYA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
 
-Hi Steffen,
+On an RTC with minute alarm resolution, the alarm wakes the system up to
+59 seconds before the timer is due. Suspending again for the rest of the
+interval, as autosleep does, then loses the timer: alarmtimer_suspend()
+programs the same minute, the alarm registers keep their value, and the
+RTC raises no new alarm.
 
-On Wed, 2 Dec 2026 at 01:40, Steffen A. Mork <linux-dev@morknet.de> wrote:
->
-> Previously the amikbd.c driver passed raw Amiga keyboard scancodes via
-> input_report_key(). As a result incorrect key codes were transmitted to
-> libinput and the input event framework, while a remapping was
-> simultaneously being performed for the VT console via
-> amikbd_init_console_keymaps().
+Patch 1 lets rtc_timer_start() return -ETIME for an expiry that has
+already passed, so that alarmtimer_suspend() rejects the suspend as it
+means to. Patch 2 rounds the expiry down to the minute, as rtc_set_alarm()
+does, so that an expiry in the current minute counts as passed.
 
-I had he same-ish patch in my tree. For me the keyboard mostly worked
-but pressing ESC sent F10 or something instead which made it
-impossible to get into the menu for Quake and play the game :).
-I pulled your patch and tested Quake still works so:
+This follows Alexandre's reply to Arun's patch for the rtc_set_alarm()
+path [1]: never round up, and let the caller handle the error.
+alarmtimer_suspend() already handles it, but never got it.
 
-Tested-by: Daniel Palmer <daniel@thingy.jp> # Amiga 4000
+Tested on an ODROID-HC4 with a PCF8563, s2idle, v7.4-rc5, with meson-vrtc
+left out so that alarmtimer uses the PCF8563:
+- minute alarm wakes early, system goes back to sleep at once: before,
+  no wakeup and the timer 105 s late; after, the second suspend is
+  rejected and the timer fires on time
+- timer in the current minute: suspend rejected, timer on time
+- timer in a later minute: wakes at the start of that minute, as before
+
+[1] https://lore.kernel.org/r/20261110-rtc-minute-alarm-v1-1-be9d7c5227a1@gmail.com
+
+---
+Igor Velkov (2):
+      rtc: interface: let rtc_timer_start() fail for an expired timer
+      rtc: interface: round timer alarms down to the minute
+
+ drivers/rtc/interface.c | 38 +++++++++++++++++++++++++++++++++-----
+ 1 file changed, 33 insertions(+), 5 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261201-b4-rtc-timer-round-down-2145182e3ac9
+
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
+
+
