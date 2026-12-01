@@ -1,162 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.73
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796086674;
-	b=Yc8IQo89cE8ZWwKXgNcjzvlQ5Odypn9i4p+gop2vFBcTVRKoKhvHM2+30uXZnBQaOlUo
-	 8k3//BLj0rimoOz/4qpcWqCvCy5ZY7Rw6fWTzEkkpvON0LwDBgMMcGO04Kkirg4fZueNM
-	 DW7s5nO6c04uZj8fPqhBgf60ETPIQdAL5UCjEM/wN/qljkTQcniewwecRVInRn3xuS5bn
-	 Bx7S/e35NbBcNgC6mlr//6ti32JhAWXsX2aTF+SNXXuXfXJ6nClNcjOxG4PABQ851fbx1
-	 3Z1s/3I8DPX7RageRmBFb8G5gOmRvb59P1nnEY1F0ntAcWJghowY0BnWPpci7vqPrZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796086674;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=NCVDvz0TmEjv97UcThugs/Diwex9cVvUr8JBg2jpds4=;
-	b=1rewJbq/wm0mOaajmKGSVbYJn5bjxeqzk28mrPa/PQCLyCJ4h7VRpM2asKlLCducG1pA
-	 cSRrwhMasICAgKJwjjsKEUno0+zICLEXcdRv5EM8lVCImP3JYmW6hB2/anziQyYW6tMWN
-	 4INlDPlbOoQFgqkaDQE2TwSxiRSlNOm5DMZb37VCXJ6F4lbJfciu4UMbzjPlLavXbcdt4
-	 dsllAr2AhXbHxKTjiAn1cSCm+KaWd2a+8l6ycHd8RplE+bSGghGnScROl3mcoDa6jc0dQ
-	 NySbM9HrkQhzgQW4g0l/rVW3kZk+Q8czNH5/TTotbx8wxQJw168t3uEOX3JIyXGCVMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=genesyslogic.com.tw;
-	spf=pass smtp.mailfrom=genesyslogic.com.tw;
-	dkim=pass header.d=genesyslogic.com.tw header.i=@genesyslogic.com.tw header.a=rsa-sha256 header.s=selector2 header.b=QgsxsS3M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.75.73
-Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazon11022073.outbound.protection.outlook.com [40.107.75.73])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796088791;
+	b=gOf6SSqu+IUD8sf0GKNiisKyrPjmuosblcwH2JDeMOuaL0YhEKT9XkvU50odCQKHyYyX
+	 BdwIFjYLYPowQ3DoBM9RgVACNn6t9mGnM5OgnnzKq+03Ij4InPjrkgmmL5Gfm+GVctW4A
+	 FBaX4qjWKj4nFhyaZoIsGKtI2GYv9sxwrLC9c6VUYNNy52+vWgftKQhUmscyek4wm1T9N
+	 ReqZdL3HxYe7VAuX7Du0pDOXBMBj9zzUHq+Zk+DFOt4+8PwRNan6hH8n5Z892S8UJASI1
+	 rQY3LI4oPRXYvc5q3pQwKGS6T4gBekUpGBNjKEzLOAjGTuWFjlJZhau7jhoNNx/lYTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796088791;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zG2w2n4aSMWY4rBmxAk6uBEbcrWCDBwTXDkp7BgTjdo=;
+	b=D2GE8pzUWQQjEF6BjiXlVKB2nzBmvf3WttwLV/tu7ccOcjwTiS4wlnitaUhsEV6KMUfz
+	 qKpYheityHDNdQadSDz0MBDEbghhkyQTbVLPFgIEubzWb7HkHKhkjLTh2PvinGio2p5ob
+	 gOtM1LulSJ9vi6Sc3Go2ZsBfy9PuDP5EQard/NadcU0SoSi3sJxpUOplRdsuNarA5s5js
+	 VBEdtHe90XjE+wpnBv4hzD60ZWNW5st6FuDmONzReidyArNYCh3Nq4Ob9fhsjGfd/DoRt
+	 zXe19DyY5FnmZofTwmoH0g34pVyN0vFR0C1Ve8b4FDWNE0jafGvD6o2vNnCLZ4vHgZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A16A606A31A;
-	Tue,  1 Dec 2026 00:57:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A16A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=genesyslogic.com.tw
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=genesyslogic.com.tw
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=genesyslogic.com.tw header.i=@genesyslogic.com.tw header.a=rsa-sha256 header.s=selector2 header.b=QgsxsS3M
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Zihiy/2Rp1YWFK75S+YqpyEJFRQdgSrIODZ4xbK0f6J35Oi8XDB+v9SPcvEjKNKFnZLDtxY/o9aoYUyW39j5bsbr2z2tf035RCjdyHMDC8AEBhIv5wiM8l3dq8OaiW1ux8VYuIBXO7UyGJjulGkorSm3UQXw3HBbI0EncILiUrmweonOEbBsfoMKhoUwkSMzszBTIkbC9ExnjMVnrn+r9gfqAw/vbU762cJN//pZu0+opCbOiOSCzea9exQRCtIlNBq/644PE4CDdtL84cJWsJq5U1FwRqfTyQK25BOtfMk6QtSF7JzTK/DJZ+W2Ovh13LtX6UHaxBuTDCqDw3GDuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NCVDvz0TmEjv97UcThugs/Diwex9cVvUr8JBg2jpds4=;
- b=sbyjqTnjpdg65GA6T4h23kaU0jIlWKJ1OEKKMD5t9bqDJw4DWfZFGUfeAqzefOsAS0ZCoKkRsqZUaIbWX4h4+QUCJ1W9lm1kZcHDJ5p2zNuDvE+q0YnZcpL43UHG8POqxBC5opfOz5Kv3aWeq/q2xI/UZncx9HFfvP12+xAUanyHHFP1joOSQnig3rfZpZjKzwLSKmWY2YiW62jtwY3NWK4TZuBRt4sLCqrR6iC1LaK4Fjm3xa+UuU1dKntSJIgA+hJwEgntgfC+Dr1u1omdd8tbYPSlYxjnEzgXe3v3aPKndBViILb3daH1qb7ogJIh4tYL6KZ31jWfhIv5SfwLDA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=genesyslogic.com.tw; dmarc=pass action=none
- header.from=genesyslogic.com.tw; dkim=pass header.d=genesyslogic.com.tw;
- arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=genesyslogic.com.tw;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NCVDvz0TmEjv97UcThugs/Diwex9cVvUr8JBg2jpds4=;
- b=QgsxsS3MUaIBp0LsZd7bb3xI980oikCivgZ0eJangmeoLKKBVkSJ3vqW28SyLDlk2ZFvK+szf1jfNWIHqDO5iJOCJy+6R6zwbLrYZlZ0Oc/S+11y4w+QvG0cdtq3OR189Ls1AGfAZzUFfw+WtNwimuYJ323Lh4C9s0Ng8CxKa2Djd1M6i7xQKw57r+v3gvUwTUVhecYuD1kaqqpK9JiK9ac6GRECnO8vYnrYsq3srxOK5HayvGtK1lcDxgz1wwjMxVVwp280TUEUEj1RjChR6gvQh+9+Voph//+ZyGHtAU7+0kJ7TcL5BQLOxZjxTGXzZpVFrIVeL2LFx9pYzGKGlw==
-Received: from TYZPR01MB4260.apcprd01.prod.exchangelabs.com
- (2603:1096:400:1c0::6) by SI2PR01MB4369.apcprd01.prod.exchangelabs.com with
- HTTP via P2P; Tue, 1 Dec 2026 00:57:49 +0000
-Received: from TYZPR01MB4260.apcprd01.prod.exchangelabs.com
- ([fe80::7c4:a145:8415:c272]) by TYZPR01MB4260.apcprd01.prod.exchangelabs.com
- ([fe80::7c4:a145:8415:c272%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 00:57:48 +0000
-From: =?utf-8?B?QmVuQ2h1YW5nW+iOiuaZuumHj10=?=
-	<Ben.Chuang@genesyslogic.com.tw>
-To: Adrian Hunter <adrian.hunter@intel.com>, "palliprath@chromium.org"
-	<palliprath@chromium.org>
-CC: "linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>, Sven van Ashbrook
-	<svenva@chromium.org>, Tomasz Figa <tfiga@chromium.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>, Seth Coulter
-	<seth.coulter5@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
-	=?utf-8?B?U2VhbkhZQ2hlblvpmbPlrqPku7Bd?= <SeanHY.Chen@genesyslogic.com.tw>
-Subject: RE: [PATCH] mmc: sdhci-pci-gli: GL9763E: Fix LPM ordering and restore
- hw settings on resume
-Thread-Topic: [PATCH] mmc: sdhci-pci-gli: GL9763E: Fix LPM ordering and
- restore hw settings on resume
-Thread-Index: AQHdfYUrzf5gaqGUFUSzcWD1WLOjd7dFRF6AgACrhBCAAHASgIAA/Tkw
-Date: Tue, 1 Dec 2026 00:57:48 +0000
-Message-ID:
- <TYZPR01MB4260DF684C1ABC872E34EA0CD74D2@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
-References: <20261126-gl9763e-lpm-ordering-v1-1-71ce1b4edb89@chromium.org>
- <e48e5228-2aac-43a9-ae55-a53d0d7f2807@intel.com>
- <TYZPR01MB42603774188A7659735525F1D74E2@TYZPR01MB4260.apcprd01.prod.exchangelabs.com>
- <659248ef-d0b5-414e-9f77-4f9eff3e4622@intel.com>
-In-Reply-To: <659248ef-d0b5-414e-9f77-4f9eff3e4622@intel.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=genesyslogic.com.tw;
-x-ms-traffictypediagnostic: TYZPR01MB4260:EE_|SI2PR01MB4369:EE_
-x-ms-publictraffictype: Email
-client-request-id: 8358c1a6-5b0e-4d26-b7cd-6daafc3369b2
-request-id: 57ef3f50-cd03-4b48-89f1-08df4f461e88
-x-ms-office365-filtering-correlation-id: 57ef3f50-cd03-4b48-89f1-08df4f461e88
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|38070700021|10067099003|56012099006|261028144727099003|261021123027099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|18002099003|22082099003|4143699003;
-x-microsoft-antispam-message-info:
- oykXtPaahPSlBemxt1JHzytmIDfYxOtBIKv+vJRu3pox4iqhGmbIm3tBylzKTdlGmYQOyssawAtfo/u+1zU98/bn3kqccPseRkP8+hUI1fYfzvlO70TVUHNOTmr+HvfgxbWIiE0CBN4uLFbJQAp6aeEuKX+RM8ipvjRbdHy1p9B234Hyjcg6A2V6L4njfC8sl8qHolmqubKsmS1/GI2Lccp/knwWfNmiYhKB8nApJPNxBSOUnIu/dIHesynb47C3uavIDhOvCf6R/p/d/4RsHWEolzufB8QldAm1ANqTjo5JwPSvnSer7WPhoMICOvQkkzn3ieg+rTEFPcWnKdhfULun+OwTutSicyWnKkecIjv/HeyavbQFdQNCejD0dPQxpQEzbFzvtblw3uA2nxd+kan9LhQjhLpm6UTTq0v/Lo8D+gLkmTD0Y5beYpqfrIYhsieKoPCyZicaMv5cd3PgWhjF2nbVdr7c9XqFFOA7dr/SMqYwRjGm8xcp0IRj+nDV5Uv7+50cG3NN82sFIpYpO6fTCiKUeeopGm3hDNdvCrq4Q2o1ZMJOdP8MSg5SjPdN1fREjycapWzYsTb5ZIcua0x9/pekATqpNy7obo5h5hQr+jrCOHHuH4VXbvh5TP30YV12ocwG2ZUZ/+ZPkG5C66Qpanrmeexw7ZJ5GhKU4LpPQ9N0mB05y492JOBr6tZUG1FsA46Ee9uEcnXxKlhhAxVmiRoH5Gl8CID8L8dS8kk=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(38070700021)(10067099003)(56012099006)(261028144727099003)(261021123027099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?c3ZVaXpYbnhtenhjNlJxVFVYTFVLZXR5SitzUENYOGxPRGRIYTFmWnRTK0Z6?=
- =?utf-8?B?VDBTUHVERmVaY2F2U1EwMGU4Z0k3ZGI3aThCVnJxMEIvbXRDTlBxbGdpa1Bz?=
- =?utf-8?B?WE9qbXpwWnA0UDJwZlB5T3Z6SkVWRTNFc1UwdVlmaTh6ell4a242cVJXYk1G?=
- =?utf-8?B?WlJNMjZDU0hrbHZBdEIybUF1U2R6SWU3QTlWeHVLOXNrcm4yaXRic3lKYUVw?=
- =?utf-8?B?VmdXeUJEdklaZ0Jzek11SUdhd2NvZ3BlbzN5U3hUUlJGRWJVb3ZTNW1kQS9n?=
- =?utf-8?B?UGtLTmtxTU5GWTZVZU9tT3JKYk44azdoNkkxbGJxejBZaWl2YXhQek4wcVhC?=
- =?utf-8?B?VTIyNFdNOGNWSHp1ZnMwbTlZU21YUHlaZWRXL0YvcVY2THkxSjVsRG9NUGNC?=
- =?utf-8?B?dTgyN3FTTEpnaG16VVJ1WEVERndJSnlDaTFkM1hLbERnVk4xTkRlSWJSSkFP?=
- =?utf-8?B?UWZkZW5FYWhxb1lzNTAxVFRSRTNXQ2pncU0xai9sSUJSTmI1SWpDcVpCT05Y?=
- =?utf-8?B?NXUwbkpra3BoU1dlcnZiRk9lNTkxcmtkSmRCV1F3aDFISDdjcEhmYnNDdnJ0?=
- =?utf-8?B?Y3NiVzNEM25NNGUzdGxrbmV0Umg4bndqZnZXUHQyT2h2akU4WVZVNGtwT3g1?=
- =?utf-8?B?UCtmYnVGWEhEL3hnRUlvaElzSkZTUi9aWDQrMUlnUlpJYmhZSXU5NzBIZUJk?=
- =?utf-8?B?S2phQWRmNGNHc1EzWU1kamppRjB4em1mWkIweHRLUk15NzZUbTFGaGxRNnE5?=
- =?utf-8?B?RllQSXBZekdlVWQ1dVZSNHRFQkxnUDRUcGhjVjMvc3B0SWhhZDc5Q1R4bTVw?=
- =?utf-8?B?SFFEbjJ5RmJ4TGhDcWVoNlIrUmk0VE1UeGlLNW1keHhmWTFvWVc5ZWIrczk0?=
- =?utf-8?B?NDc4bnUxb2pNMStObGN3cy9ONUtrM0ZzOHV5aGV2eXFYL1lTSHViMUxmbCtz?=
- =?utf-8?B?c0hUcWU5L0xTMWJ5ZkQxUlJGbEQ3NDlaWUl5OW9oQ1J4bWh4aHlrd1VCY29R?=
- =?utf-8?B?dURFNjNhN01HSVkydkRsbG13dlZIQkRkaURjTU9kbzRCTG9SUXlhRVpQaVZG?=
- =?utf-8?B?TjdMWnN0czZRd2F0NHVyRWk0bytlTkF6SEJpblRvZjBBdVVqQS96UWZrR2o1?=
- =?utf-8?B?SlNVdXdmY0NXeTRyakNZZHlrOGQwbVB2Wml0MEttOXA0S3dZRXZkbmxZWE1q?=
- =?utf-8?B?WWsxMWRRbFovNzlkV1UzQXI5L3lqZXZqZmRxMGYxS25DWkljRjJSdHYyN2RE?=
- =?utf-8?B?Um1BUjRKYjBmOHpxRGJLSVJiSHFUenIzbDJ5cnRPTHFWVWJJc2JrOENnNjFQ?=
- =?utf-8?B?RWk3SzNJR2FFT21KM2lSaSsrOS9nY0c5WnFxQitHS24yL2VuL1NpN1E1Zmwv?=
- =?utf-8?B?SGlhM1FPZXVxcGREL01Fck43K05sMm94N2tEQnI2ZFgwZzNWUjZabzg2TnVy?=
- =?utf-8?B?K0Q0OG0rcDU5TFZaL0pJUGRYRmlBUzRWb2c2eXFjK1A1MkZDUXArbHRjRlhZ?=
- =?utf-8?B?eEFlYW9tejZCQW5EQlR5SnA2WnZCNmJEWmlEOCtNWnVTb04vRktsVmtwZnl4?=
- =?utf-8?B?a3EyRWpORDNLQ3dEdTB2NklOQk0wMTJOT1c2VlZHZlZlNnpEWkQ1dHJlL3J4?=
- =?utf-8?B?VUtYVHlmbkl5V0hnUU1KSmI4QUJDWTRqTkNkSHNnUnFSeHA3dUlzOWFSWkg4?=
- =?utf-8?B?VTQyTkhZVWpKcXQ4S1Y1Snc3VVk0UktJbzA4RFl2b1lBaUZyVlB0SkF6RnUr?=
- =?utf-8?B?ZEpYVVBuNUxKM1VwYkdNRG5CdTRBZVU0ZUVpbUt4QnJibW1nWnlkcGZ1b2ZJ?=
- =?utf-8?B?QzMzMS9NY2dkbU1xWGEydWt3aWExZjg1Ny9QK2swTUttM3dqRHR6WitsaUQ5?=
- =?utf-8?B?RkFJLytOM1AvRWUwZFlwOXAvN2FCNWVxVURqSG1JWENFdE9NSmtMTk12eGdv?=
- =?utf-8?B?OVF4QkR5R254eWFWTkhPbDhQNmVkVG44M0ZMaHY2YzJxK0IwcjVxVnh6TFFr?=
- =?utf-8?B?N3dPUlVYUU41dzAvd1FGY0RDeFJCL2dnM0RmK3NwZVpiSnB5bDcrc2lJdk8r?=
- =?utf-8?B?VXNScUllL3BjdnZnZE5WbC9reWEzdFhIRHZ5L29rRHVsbTV2L25QSFVVSWVL?=
- =?utf-8?B?VUVvenAvdU9BM2YvU2NjampKV1pWMGJmalNBL0VVT3RDTUFqcjgrN0RvNXh4?=
- =?utf-8?B?RGptczRRTzNtZ0ZqdGRJNUV4UnYvc0lZZGx4R3BxaUZLOHFRaTUrZDdDeVJV?=
- =?utf-8?B?Tk9SdUhDWjZSc3pxazFiUEJ4bmFPV0o0TkpSdFlLdklsVFUyeVRWNnFLV2pt?=
- =?utf-8?B?SGpiNW9RWTBQZ0JhZ2ZyUFFlWGJhY2xnSnpCL3VmZG5WZFJoZEdtSVZRaEVK?=
- =?utf-8?Q?RDsjxdCdfKeBHUok=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC6D606A32A;
+	Tue,  1 Dec 2026 01:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AC6D606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 232a2242ed2711f19a56ed5b684f684d-20261201
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:273232d5-e793-410a-809f-0b7dcc180201,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:00b2e70dee2600076fe3d3ec19cedc3c,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
+	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
+	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 232a2242ed2711f19a56ed5b684f684d-20261201
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1150096948; Tue, 01 Dec 2026 09:32:57 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com,
+	liubaolin12138@163.com
+Cc: ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Hongling Zeng <zenghongling@kylinos.cn>,
+	stable@vger.kernel.org,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: [PATCH v4 2/6] ntfs: roll back the size update when the attribute lookup fails
+Date: Tue,  1 Dec 2026 09:32:46 +0800
+Message-Id: <20261201013250.503820-3-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261201013250.503820-1-zenghongling@kylinos.cn>
+References: <20261201013250.503820-1-zenghongling@kylinos.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -166,65 +74,239 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: genesyslogic.com.tw
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR01MB4260.apcprd01.prod.exchangelabs.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 57ef3f50-cd03-4b48-89f1-08df4f461e88
-X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 00:57:48.8050
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 4e753840-bf6b-40a1-9645-185818deeb52
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: UTd+9OSIFU6UEWoq378k4iyyGfM3j2+SFO9Z9aoA2LkiR4q4D0u8RbyZOcWYCg5GE88aYvyzdJZDnNsKkYL9OK3sLfXF91SdGaLnvCzyGF4=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI2PR01MB4369
+Content-Transfer-Encoding: 8bit
 
-DQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4gRnJvbTogQWRyaWFuIEh1bnRlciA8
-YWRyaWFuLmh1bnRlckBpbnRlbC5jb20+DQo+IFNlbnQ6IE1vbmRheSwgTm92ZW1iZXIgMzAsIDIw
-MjYgNTozMSBQTQ0KPiBUbzogQmVuQ2h1YW5nW+iOiuaZuumHj10gPEJlbi5DaHVhbmdAZ2VuZXN5
-c2xvZ2ljLmNvbS50dz47IHBhbGxpcHJhdGhAY2hyb21pdW0ub3JnDQo+IENjOiBsaW51eC1tbWNA
-dmdlci5rZXJuZWwub3JnOyBTdmVuIHZhbiBBc2hicm9vayA8c3ZlbnZhQGNocm9taXVtLm9yZz47
-IFRvbWFzeiBGaWdhIDx0ZmlnYUBjaHJvbWl1bS5vcmc+Ow0KPiBsaW51eC1rZXJuZWxAdmdlci5r
-ZXJuZWwub3JnOyBzdGFibGVAdmdlci5rZXJuZWwub3JnOyBTZXRoIENvdWx0ZXIgPHNldGguY291
-bHRlcjVAZ21haWwuY29tPjsgVWxmIEhhbnNzb24NCj4gPHVsZmhAa2VybmVsLm9yZz47IFNlYW5I
-WUNoZW5b6Zmz5a6j5LuwXSA8U2VhbkhZLkNoZW5AZ2VuZXN5c2xvZ2ljLmNvbS50dz4NCj4gU3Vi
-amVjdDogUmU6IFtQQVRDSF0gbW1jOiBzZGhjaS1wY2ktZ2xpOiBHTDk3NjNFOiBGaXggTFBNIG9y
-ZGVyaW5nIGFuZCByZXN0b3JlIGh3IHNldHRpbmdzIG9uIHJlc3VtZQ0KPg0KPiBPbiAzMC8xMS8y
-MDI2IDA1OjEwLCBCZW5DaHVhbmdb6I6K5pm66YePXSB3cm90ZToNCj4gPg0KPiA+PiAtLS0tLU9y
-aWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiA+PiBGcm9tOiBBZHJpYW4gSHVudGVyIDxhZHJpYW4uaHVu
-dGVyQGludGVsLmNvbT4NCj4gPj4gU2VudDogTW9uZGF5LCBOb3ZlbWJlciAzMCwgMjAyNiAxMjoz
-NiBBTQ0KPiA+PiBUbzogQmVuQ2h1YW5nW+iOiuaZuumHj10gPEJlbi5DaHVhbmdAZ2VuZXN5c2xv
-Z2ljLmNvbS50dz47IFZpY3RvciBTaGloIDx2aWN0b3Iuc2hpaEBnZW5lc3lzbG9naWMuY29tLnR3
-Pg0KPiA+PiBDYzogbGludXgtbW1jQHZnZXIua2VybmVsLm9yZzsgU3ZlbiB2YW4gQXNoYnJvb2sg
-PHN2ZW52YUBjaHJvbWl1bS5vcmc+OyBUb21hc3ogRmlnYSA8dGZpZ2FAY2hyb21pdW0ub3JnPjsN
-Cj4gPj4gbGludXgta2VybmVsQHZnZXIua2VybmVsLm9yZzsgc3RhYmxlQHZnZXIua2VybmVsLm9y
-ZzsgU2V0aCBDb3VsdGVyIDxzZXRoLmNvdWx0ZXI1QGdtYWlsLmNvbT47DQo+IHBhbGxpcHJhdGhA
-Y2hyb21pdW0ub3JnOw0KPiA+PiBVbGYgSGFuc3NvbiA8dWxmaEBrZXJuZWwub3JnPg0KPiA+PiBT
-dWJqZWN0OiBSZTogW1BBVENIXSBtbWM6IHNkaGNpLXBjaS1nbGk6IEdMOTc2M0U6IEZpeCBMUE0g
-b3JkZXJpbmcgYW5kIHJlc3RvcmUgaHcgc2V0dGluZ3Mgb24gcmVzdW1lDQo+ID4+DQo+ID4+IEhp
-IEJlbiwNCj4gPj4NCj4gPj4gQW55IGNvbW1lbnRzIG9uIHRoaXM/DQo+ID4+DQo+ID4NCj4gPiBI
-aSBBZHJpYW4gYW5kIEF0aGlyYSwNCj4gPg0KPiA+IEdMOTc2M0UgaGFzIGJlZW4gaW4gRU9MIHN0
-YXR1cyBmb3IgcXVpdGUgc29tZSB0aW1lLg0KPg0KPiBNYW51ZmFjdHVyZXIgRU9MIGRvZXMgbm90
-IG1lYW4gYW55dGhpbmcgdG8gdGhlIGtlcm5lbC4NCj4NCj4gPiBGcm9tIGEgY29kZSBsb2dpYyBw
-ZXJzcGVjdGl2ZSwgdGhpcyBzZWVtcyBhY2NlcHRhYmxlLA0KPg0KPiBOby4NCj4NCj4gPiBhbHRo
-b3VnaCB0aGF0IGRvZXMgbm90IGFkZHJlc3MgYW55IHBvdGVudGlhbCBwb3dlciBjb25zdW1wdGlv
-biBpbXBsaWNhdGlvbnMuDQo+DQo+IFBsZWFzZSBjb25zaWRlciByZXZpZXdpbmcgdGhlIHBhdGNo
-Lg0KDQpIaSBBZHJpYW4sDQoNCkknbGwgbmVlZCBzb21lIHRpbWUgdG8gcmVmcmVzaCBteSB1bmRl
-cnN0YW5kaW5nIG9mIHRoZSBvcmlnaW5hbA0Kd29ya2Fyb3VuZCBhbmQgcmVsYXRlZCBjb2RlLg0K
-DQpMZXQgbWUgdGFrZSBhIGxvb2ssIGFuZCBJJ2xsIGZvbGxvdyB1cCB3aXRoIGFueSBjb21tZW50
-cyBJIG1heSBoYXZlLg0KDQpCZXN0IHJlZ2FyZHMsDQpCZW4gQ2h1YW5nDQpfX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fXw0KDQpHZW5lc3lzIExvZ2ljIEVtYWlsIENvbmZpZGVudGlhbGl0
-eSBOb3RpY2U6DQpUaGlzIG1haWwgYW5kIGFueSBhdHRhY2htZW50cyBtYXkgY29udGFpbiBpbmZv
-cm1hdGlvbiB0aGF0IGlzIGNvbmZpZGVudGlhbCwgcHJvcHJpZXRhcnksIHByaXZpbGVnZWQgb3Ig
-b3RoZXJ3aXNlIHByb3RlY3RlZCBieSBsYXcuIFRoZSBtYWlsIGlzIGludGVuZGVkIHNvbGVseSBm
-b3IgdGhlIG5hbWVkIGFkZHJlc3NlZSAob3IgYSBwZXJzb24gcmVzcG9uc2libGUgZm9yIGRlbGl2
-ZXJpbmcgaXQgdG8gdGhlIGFkZHJlc3NlZSkuIElmIHlvdSBhcmUgbm90IHRoZSBpbnRlbmRlZCBy
-ZWNpcGllbnQgb2YgdGhpcyBtYWlsLCB5b3UgYXJlIG5vdCBhdXRob3JpemVkIHRvIHJlYWQsIHBy
-aW50LCBjb3B5IG9yIGRpc3NlbWluYXRlIHRoaXMgbWFpbC4NCg0KSWYgeW91IGhhdmUgcmVjZWl2
-ZWQgdGhpcyBlbWFpbCBpbiBlcnJvciwgcGxlYXNlIG5vdGlmeSB1cyBpbW1lZGlhdGVseSBieSBy
-ZXBseSBlbWFpbCBhbmQgaW1tZWRpYXRlbHkgZGVsZXRlIHRoaXMgbWVzc2FnZSBhbmQgYW55IGF0
-dGFjaG1lbnRzIGZyb20geW91ciBzeXN0ZW0uIFBsZWFzZSBiZSBub3RlZCB0aGF0IGFueSB1bmF1
-dGhvcml6ZWQgdXNlLCBkaXNzZW1pbmF0aW9uLCBkaXN0cmlidXRpb24gb3IgY29weWluZyBvZiB0
-aGlzIGVtYWlsIGlzIHN0cmljdGx5IHByb2hpYml0ZWQuDQpfX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fXw0KDQpHZW5lc3lzIExvZ2ljIHdpbGwgcGFydGljaXBhdGUgaW4gQ0VTIDIwMjcg
-KEphbnVhcnkgNi05LCAyMDI3KS4gVmlzaXQgb3VyIGJvb3RoIGF0IDM2MTIzIGluIHRoZSBTb3V0
-aCBIYWxsIDIsIExhcyBWZWdhcy4NCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fDQo=
+ntfs_enlarge_attribute() truncates the attribute to the end of the
+write before looking it up again, because the truncation can move the
+attribute to a different mft record. If the lookup fails, the write
+fails but the attribute stays extended.
+
+Undo the truncation before returning the error. A resident resize
+shrinks the value in place without sleeping on a folio, so it is
+safe under mrec_lock. A non-resident shrink has to drop the folios
+beyond the old EOF, which cannot happen under mrec_lock: writeback
+locks a folio and waits for mrec_lock in
+ntfs_write_iomap_begin_non_resident(). Defer it to
+ntfs_inode_attr_pwrite(), which releases mrec_lock and follows
+ntfs_setattr_size(): truncate_setsize() outside the lock, then
+__ntfs_attr_truncate_vfs() under it, after re-checking that no
+concurrent write took over the extension. If the rollback fails,
+mark the volume and sync i_size with data_size.
+
+Only the named streams can drop the folios in the deferred rollback:
+the stream ioctl holds the mapping invalidate lock across the write.
+The internal attributes reach it under the base mrec_lock their
+callers hold, and the folio locks would invert against it, since the
+writeback and the resident readers take mrec_lock with the folio
+locked. Their readers and writers serialize on the base mrec_lock,
+their mappings stay kernel only, and the failed write dirtied no
+folio, so the folios beyond the old EOF are left in place and i_size
+is synced by hand.
+
+Recompute the modified flag after the deferred rollback, so a failed
+write the rollback restored completely does not update the base file
+times of a named stream.
+
+Fixes: af0db57d4293 ("ntfs: update inode operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+---
+ fs/ntfs/inode.c | 132 ++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 128 insertions(+), 4 deletions(-)
+
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 3aac1d7d310f..f317a4ec8eb6 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -3849,12 +3849,24 @@ s64 ntfs_inode_attr_pread(struct inode *vi, s64 pos, s64 count, u8 *buf)
+ }
+ 
+ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+-					 struct ntfs_attr_search_ctx *ctx)
++					 struct ntfs_attr_search_ctx *ctx,
++					 bool *deferred_rollback)
+ {
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+ 	struct super_block *sb = vi->i_sb;
++	unsigned long flags;
++	s64 old_data_size;
+ 	int ret;
+ 
++	/*
++	 * Snapshot the old data_size under size_lock: it is the rollback
++	 * target, the other sizes are updated by ntfs_attr_truncate()
++	 * itself
++	 */
++	read_lock_irqsave(&ni->size_lock, flags);
++	old_data_size = ni->data_size;
++	read_unlock_irqrestore(&ni->size_lock, flags);
++
+ 	if (pos + count <= ni->initialized_size)
+ 		return 0;
+ 
+@@ -3864,7 +3876,7 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+ 	if (NInoCompressed(ni))
+ 		return -EOPNOTSUPP;
+ 
+-	if (pos + count > ni->data_size) {
++	if (pos + count > old_data_size) {
+ 		ret = ntfs_attr_truncate(ni, pos + count);
+ 		if (ret) {
+ 			ntfs_debug("Failed to truncate attribute");
+@@ -3876,7 +3888,52 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+ 				       CASE_SENSITIVE,
+ 				       0, NULL, 0, ctx);
+ 		if (ret) {
+-			ntfs_error(sb, "Failed to look up attr %#x", ni->type);
++			int rollback_err;
++
++			/*
++			 * Undo the truncation: a resident resize never
++			 * sleeps on a folio under mrec_lock, even the
++			 * conversion to non-resident uses FGP_NOWAIT.
++			 */
++			if (NInoNonResident(ni)) {
++				/*
++				 * A non-resident shrink has to drop the
++				 * folios beyond the old EOF, which cannot
++				 * happen under mrec_lock: writeback locks
++				 * a folio and waits for mrec_lock. Let the
++				 * caller roll back with the lock released.
++				 */
++				*deferred_rollback = true;
++				ntfs_error(sb, "Failed to look up attr %#x",
++					 ni->type);
++				return ret;
++			}
++			rollback_err = ntfs_attr_truncate(ni, old_data_size);
++			if (rollback_err) {
++				s64 current_data_size;
++
++				/*
++				 * The sizes may be inconsistent now.
++				 * Mark the volume and sync i_size with
++				 * data_size.
++				 */
++				read_lock_irqsave(&ni->size_lock, flags);
++				current_data_size = ni->data_size;
++				read_unlock_irqrestore(&ni->size_lock, flags);
++
++				i_size_write(vi, current_data_size);
++				NVolSetErrors(ni->vol);
++				ntfs_error(sb,
++					"Failed to look up attr %#x and roll back: %d",
++					ni->type, rollback_err);
++			} else {
++				/*
++				 * Rollback succeeded, the sizes were updated
++				 * by ntfs_attr_truncate() itself
++				 */
++				ntfs_error(sb, "Failed to look up attr %#x",
++					ni->type);
++			}
+ 			return ret;
+ 		}
+ 	}
+@@ -4096,6 +4153,61 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(struct inode *vi,
+ 	return ret ? ret : written;
+ }
+ 
++/*
++ * ntfs_inode_rollback_enlarge - undo the size update that
++ * ntfs_enlarge_attribute() deferred
++ *
++ * truncate_setsize() drops the folios beyond the old EOF, then
++ * __ntfs_attr_truncate_vfs() shrinks the attribute under mrec_lock.
++ * Only the stream ioctl holds the invalidate lock this needs: the
++ * internal attributes run under the base mrec_lock their callers
++ * hold, which the folio locks would invert against, so they keep
++ * their folios and sync i_size by hand - their readers and writers
++ * serialize on the base mrec_lock.
++ */
++static void ntfs_inode_rollback_enlarge(struct inode *vi,
++		struct ntfs_inode *mrec_ni, s64 new_data_size,
++		s64 old_data_size)
++{
++	struct ntfs_inode *ni = NTFS_I(vi);
++	bool stream = ntfs_inode_is_named_stream(ni);
++	unsigned long flags;
++	s64 current_data_size;
++	int rollback_err = 0;
++
++	if (stream)
++		truncate_setsize(vi, old_data_size);
++
++	mutex_lock(&mrec_ni->mrec_lock);
++	read_lock_irqsave(&ni->size_lock, flags);
++	current_data_size = ni->data_size;
++	read_unlock_irqrestore(&ni->size_lock, flags);
++	if (current_data_size == new_data_size)
++		rollback_err = __ntfs_attr_truncate_vfs(ni, old_data_size,
++				old_data_size);
++	mutex_unlock(&mrec_ni->mrec_lock);
++	if (rollback_err) {
++		/*
++		 * The sizes may be inconsistent now.
++		 * Mark the volume and sync i_size with
++		 * data_size.
++		 */
++		read_lock_irqsave(&ni->size_lock, flags);
++		current_data_size = ni->data_size;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		i_size_write(vi, current_data_size);
++		NVolSetErrors(ni->vol);
++		ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
++				rollback_err);
++	} else if (current_data_size != new_data_size) {
++		/* A concurrent write took over the extension. */
++		i_size_write(vi, current_data_size);
++	} else if (!stream) {
++		/* No folio was dropped. */
++		i_size_write(vi, old_data_size);
++	}
++}
++
+ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool sync)
+ {
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+@@ -4104,8 +4216,10 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 			base_ni : ni;
+ 	struct ntfs_attr_search_ctx *ctx;
+ 	loff_t old_data_size, old_init_size;
++	unsigned long flags;
+ 	s64 ret;
+ 	bool modified = false;
++	bool deferred_rollback = false;
+ 
+ 	WARN_ON(!NInoAttr(ni));
+ 
+@@ -4152,7 +4266,8 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 
+ 	old_data_size = ni->data_size;
+ 	old_init_size = ni->initialized_size;
+-	ret = ntfs_enlarge_attribute(vi, pos, count, ctx);
++	ret = ntfs_enlarge_attribute(vi, pos, count, ctx,
++				      &deferred_rollback);
+ 	modified = ni->data_size != old_data_size ||
+ 		   ni->initialized_size != old_init_size;
+ 	if (ret)
+@@ -4195,6 +4310,15 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 	ntfs_attr_put_search_ctx(ctx);
+ out_unlock:
+ 	mutex_unlock(&mrec_ni->mrec_lock);
++	if (deferred_rollback) {
++		ntfs_inode_rollback_enlarge(vi, mrec_ni, pos + count,
++					    old_data_size);
++		/* The rollback may have restored the sizes. */
++		read_lock_irqsave(&ni->size_lock, flags);
++		modified = ni->data_size != old_data_size ||
++			   ni->initialized_size != old_init_size;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++	}
+ 	if (modified && ntfs_inode_is_named_stream(ni))
+ 		ntfs_stream_update_base_time(base_ni);
+ 	return ret;
+-- 
+2.25.1
+
