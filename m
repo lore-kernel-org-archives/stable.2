@@ -1,82 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.149.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148634;
-	b=wZMrEIg0azixWR0yL57y923M3T2CmwxWJg7xFrCftdzHjCj8bx7z/ZDzvFT4EdX38hPV
-	 +Uemu2PT3kLBNr2HnHePR3fXbB9gmUlvthgEPF5/PcYaoAKIMuUCt1JJ5M5IPhAkkDKFe
-	 BA2Fd8KXi8wBG8hP49prMehD/tpZ1EQSV6gn/Z8soerpUf2WiCNWQxASi9W5HOdiC7u3z
-	 FgDWXcXhPkD/QoeNUaLGidGfdkU/7T4MLFJda/ifo9+gUyjKVbFVcR0969fdT0jDN61QH
-	 kWbnV2xzVjgEMnWRS89e7jIS0qfWUE2hbsZdNgeq2x/lEq68IDaJSYdFxTj1w0mZ0+w==
+	t=1796148956;
+	b=E6pIhXlq1ioba/4M4T/rm8hUvyxsvCpmwJ8aiY0qjnJrTTy4Iy9f0sgSo25lTbp7jkTF
+	 /ggJ07Q1J8Te/AapkKAGlnbaifL/5WzAV1IP9UchuySIrplCf7lPgeRiMPbOXbTJ9tKhR
+	 o5MMb60i9Ca8fNFyVrACeFBtB/Pk6rD53D4sJqu+6cTiWMX4tlMD3teS8jnEL6gUISj5H
+	 W9YardKYm6tubKgrKWxG61YPn4CRVgvfDOyaVKZYIXF1gw8m6Tm+kIEkhyld9drMYQBFz
+	 uTJYUr7Aq2CDM6yryn2oJfH9yZuEJ/GCYX5nolHdAJJBX0raJhoUGfYmW5TkWVRYDwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148634;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=H4+GZuuI8mEJHFQLW/l2cO6CetiZgWa4S3Yy8Ut85pA=;
-	b=4/opvHhR6HDsLCx6VorKQjc/BOwWgr9n3QpMmHZoxoI9PrehgcQLpXwubAodsl0iUAqi
-	 R+EexQ2A2UXUljrLpCVXudSdRST2UaPVmJsS1vyvPJKxqrbWMboTP8+yQzwmUhI4oq+UQ
-	 iDkVwe1iGToGPRJCH8Oko5QA2cb9I7bhEN+gJ4pyj0SRyiWRBQbBfg/oCvMVOD1wiHQJF
-	 PIkn3+QgGep1jD51RUyCU3zTU9rIi8NRqHoSsaQkfOxKxAgZ/EtiRLNgvwsUcxlI6FREV
-	 Zn+EOC0YVYIWXK0Nbheun0D1ASlArP869ovTIIYZa9jr9TvXsDTORhcPITNNtF9coVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148956;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=D2fT+FSrP6ngpQDpzozR34Q1eDsq/VyCQsvT3Bxe7fk=;
+	b=tF5rPmgYVuyVddS5AbtGcatklp9OfmBgHBoM4RWd0kNPe9LumhY5rMMMJHmTnnQ5+etL
+	 YNNWDo1sIoM/miFhZLeVrQRdHcMdaJy7zx711xwl0gkjsObwvv4NEbsYeWH0aAgVmJI6m
+	 kLV2j8M/smTYRkJLajs0a+VVScS6LAta8/7TK54SIMFkGJ8mpyitmz6eG4HT6qraD0s5G
+	 LRdpdWyLcYNVxkWBO75kpHbZfQ/bcroVsMYLS4Cp7kjf5h0zGo8zas99zkY74+j2O6zDO
+	 tH1ORexrEHlKQmMSB2z5G9QQojIN+bUaTPatePrlQsSJ+mlVXpV7MEXbFVBp8JWCIsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=akamai.com;
-	spf=pass smtp.mailfrom=akamai.com;
-	dkim=pass header.d=akamai.com header.i=@akamai.com header.a=rsa-sha256 header.s=apr2026.eng header.b=gnRvwSDP;
-	arc=none smtp.remote-ip=67.231.149.131
-Received: from mx0a-00190b01.pphosted.com (mx0a-00190b01.pphosted.com [67.231.149.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fv8qNDc6;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8FA5606A322
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 18:10:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8FA5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=akamai.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=akamai.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A787606A322
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 18:15:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A787606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=akamai.com header.i=@akamai.com header.a=rsa-sha256 header.s=apr2026.eng header.b=gnRvwSDP
-Received: from pps.filterd (m0409409.ppops.net [127.0.0.1])
-	by m0409409.ppops.net-00190b01. (8.18.1.11/8.18.1.11) with ESMTP id 6B1BjmCX015381;
-	Tue, 1 Dec 2026 18:09:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=akamai.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=apr2026.eng; bh=H4+GZuuI8mEJHFQLW/l2cO6CetiZgWa4S
-	3Yy8Ut85pA=; b=gnRvwSDPIbL6Ctrh+uK4oXrJIKt8H69EktbQfnFMI2fQX6rOL
-	Rcu3ijzVl5rToKirZAY/hIh1Ruq5zhJXuvzrv+A8ErjyolC/8UE/uAQaPmBb7x8U
-	Y9SptR1iodumAP7aUy5EHiZ4w3S/SPxQ5Wx+zlG/X6iPSTauvv6EPXhqg/78f2VC
-	HCZhBoeh4xjEfimhevF7fPvvJ2C64KFhKpC0MO3nh+aHiGSdQQWCpVdlpPwsT+hz
-	T2B/jmidwVimeLzRjB4VAFfZorD7tILEdRam0pDOeGxaHd4OdabLqJ4XixNG4z1G
-	E04Lj5FS3kG7XhE02VsW1IgMoEdTlfwM3C/Cg==
-Received: from prod-mail-ppoint5 (prod-mail-ppoint5.akamai.com [184.51.33.60])
-	by m0409409.ppops.net-00190b01. (PPS) with ESMTPS id 4j9wm649du-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 01 Dec 2026 18:09:53 +0000 (GMT)
-Received: from pps.filterd (prod-mail-ppoint5.akamai.com [127.0.0.1])
-	by prod-mail-ppoint5.akamai.com (8.18.1.7/8.18.1.7) with ESMTP id 6B1I7f8u031385;
-	Tue, 1 Dec 2026 10:09:51 -0800
-Received: from prod-mail-relay02.akamai.com ([172.27.118.35])
-	by prod-mail-ppoint5.akamai.com (PPS) with ESMTP id 4j7wtbnv5h-1;
-	Tue, 01 Dec 2026 10:09:51 -0800 (PST)
-Received: from bos-lhv9ol.bos01.corp.akamai.com (bos-lhv9ol.bos01.corp.akamai.com [172.28.40.198])
-	by prod-mail-relay02.akamai.com (Postfix) with ESMTP id 779A283;
-	Tue,  1 Dec 2026 18:09:51 +0000 (UTC)
-From: Jason Baron <jbaron@akamai.com>
-To: stable@vger.kernel.org
-Cc: regressions@lists.linux.dev,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
-        Muchun Song <muchun.song@linux.dev>,
-        Muchun Song <songmuchun@bytedance.com>,
-        Oscar Salvador <osalvador@suse.de>,
-        David Hildenbrand <david@kernel.org>,
-        Andrew Morton <akpm@linux-foundation.org>, jbaron@akamai.com,
-        linux-mm@kvack.org
-Subject: [REGRESSION] 6.18.y: HugeTLB vmemmap restore leaves stale struct pages since v6.18.51
-Date: Tue,  1 Dec 2026 13:09:05 -0500
-Message-Id: <20261201180905.2170289-1-jbaron@akamai.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fv8qNDc6
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f052ae3c86so66465075ad.1
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 10:15:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796148955; x=1796753755; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D2fT+FSrP6ngpQDpzozR34Q1eDsq/VyCQsvT3Bxe7fk=;
+        b=fv8qNDc6z29tdMCefnL2HX03/bAqIHq9mZzxEMp3gKUWrZHtPYTwK0lVVvy7SFaKwI
+         +pYHDC0mLJgXjBB2RE1RtJdqHhzo0erV/RevBRnqDigArkgQzY0QUhS3aJf+Ph8h/ALn
+         UYd89v3cSEtSf0kBRCmv1AbK9m4eBJ+eWJ5XvVRqyiAFb72cxzSYp0jgnFZJPeJPd8bL
+         2k23IDWZYSiSdk0Rowx5xC5n/rSNNJKXaIYTW5s4gNjhO6j6VtQfrmzV+5dlbsIZDFK2
+         8ISQFlE4gfmVYx0tt+5Y5jSXWS0wSzLKW1q5AwmXZoiNLE1cSZgayq832mwZqGE9FC78
+         DBiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796148955; x=1796753755;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=D2fT+FSrP6ngpQDpzozR34Q1eDsq/VyCQsvT3Bxe7fk=;
+        b=ye0AJgqwdLK82BWGg9oHWJdYwNsArVVdvxzIsBBbA9lbUf4JE0pLVrq1Dj8npB17es
+         lPmRVWT9FiR6HOEiXD9cE9guhhuePMacznW6xYsm/qjYbXvVHfllfuqd+RqdsgWpl8RW
+         CSRYtcT17qdM7ciGqBuUZzDOa+I7W49+KGlib8upURLhYJ5kljzxRjCCVIHtNWnqxnSY
+         ATpHf42T5HDH2fDBqj/0vmHyMjTqOzFxx8P0Kd88PaDdophJrEhqmTAaVyIE4kqY/Jyn
+         zle5BsS7HB2teabI7GMwmPJucgGbW63uqBgowrnl47g/4U3dkwlGZBgWXtybqZRwBQ/+
+         o3aQ==
+X-Forwarded-Encrypted: i=1; AL+hErFbUZVMdSKUxxUWwxAPwFwROmJz6ncna1W80Fp7elqcq/xEXX33MKQ8x9QH7pschZetyElFtyI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+lzWqSD79QEmr01kOpJqba7+tpDgtWVObe/9bVIqjdfhk7bD72
+	nxlOzvhQ+/57TF6zetusNFaMTJ8QoV0eMS2GE08URWx+mVrOfswA8zaY
+X-Gm-Gg: AZFdTZef5RUDpeZw0iDaj3eEZSYbUgWddlCG9sx0dJ1g2Uo1E3CnTtM0O0grRHvNLtJ
+	9Tm+OllMVpBkWek0pTJYK4OKT7T50u6vKyFpG+54PdPbX0kG34fxEEOefyrpnApN7XpcnC5bm2p
+	5dzQmuucSRiX9dhh4FQR8+TvfLnV3j9uFw63D/BvZGp0EoAJF6ta+mCSkiAUSvFln7UhZlxJf6b
+	r4j1J9n9WW5aQveBYcqvaypDXmOUM2Z/0cQO/U7znbzU2UVt965zSDz3ZUWybUZW9kjPdt/IDKe
+	I7a/EbQ8Avpwezpr9QgATHSE3H5GOfLCFHrNSFVaRiu8MD3nK1LC3BEkj8Uid5OuMdY8L+I20io
+	1DuD++mLD/XZPhPUGoYvsW+HJTN96PUdZn94dCYBCr32Rsg2Irl8W4hYGruji/VGuSzJmalubA8
+	maBkBxavcK7zt0YwV/HhpR390mYIeeAXb8rIGSjTERRAWTacEKBW0FvN2Sn/JqK0y+a3H+T1Enp
+	VneppuXpEuNnSdUH8OBEsBlGx0Ficx2QY5KZzrGtm0eNJdu0RNx/dtcL1tzFXvXnFwPWd6fodn9
+	n6/jaccxu9Z73qI2k6ywPmGLAaNFWSPDpEahD1HxizQYJuxI8MMFcBRdT1jOkIvRfInHnF+cbYp
+	h
+X-Received: by 2002:a17:902:c40c:b0:2e9:a782:bb82 with SMTP id d9443c01a7336-2f03f1ec257mr421857325ad.54.1796148955147;
+        Tue, 01 Dec 2026 10:15:55 -0800 (PST)
+Received: from li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com ([122.161.48.149])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c6e50sm188026335ad.13.2026.12.01.10.15.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 10:15:54 -0800 (PST)
+Date: Tue, 1 Dec 2026 23:45:47 +0530
+From: Mukesh Kumar Chaurasiya <mkchauras@gmail.com>
+To: Renzo Davoli <renzo@cs.unibo.it>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	Christophe Leroy <chleroy@kernel.org>, Ritesh Harjani <ritesh.list@gmail.com>, 
+	Michal =?utf-8?B?U3VjaMOhbmVr?= <msuchanek@suse.de>, Shrikanth Hegde <sshegde@linux.ibm.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	"Dmitry V . Levin" <ldv@strace.io>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	Andrew Morton <akpm@linux-foundation.org>, linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] powerpc/syscall: Remove TIF_SYSCALL_RET
+Message-ID: <aw8Oo7pyPGECQFNl@li-1a3e774c-28e4-11b2-a85c-acc9f2883e29.ibm.com>
+References: <20261030084926.1068384-1-renzo@cs.unibo.it>
+ <20261030084926.1068384-2-renzo@cs.unibo.it>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,292 +105,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=11983
- signatures=596817
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
- bulkscore=0 malwarescore=0 suspectscore=0 spamscore=0 lowpriorityscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.19.0-2611040000
- definitions=main-2612010072
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA3MiBTYWx0ZWRfX47hmeHMkp+S9
- h+vd7Kufc3U/uaujKI9szw3Iqbww7kRdC3cvpivT9v9TuXl40pumbJZQX1CbkAEKqxWbZ+LGdtH
- jl975CIcu/VUH+DSl+tltMuFiD5R40iif1UO1zOKAIiWxXaAlpe9syqpU6ax3CuqAVzSKoJCV8p
- EaT9QmzP4a1heUo2yDhY8ZyxuOarpEbHAUltYT2NReZGY0+ikQGzu+vv9ekF1KZBIuVxmmb3XrB
- tuOnhVeB5WWYRH5LVNgn2MafiGY2mitqupQTTt/aK6JdcK64lzXzV8BoHNMSZzZcEHFRX2hJkyZ
- zyDFTMRwRwudWP92kHI311u/nQ6woUsLF8xqHM29KZ2cUM4Wd4haF+qnnaRsil44jr5RTmtJZYb
- sZIxYNomG6XFf808U1/0Ds+ZIhHnqQVwdyvMPkAyVa8q7zpiOS+te6swFgeOOURsEgceCZNwLPz
- fDjWOTMOwnkbGbhkS8g==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA3MiBTYWx0ZWRfX9bSmf9L/4ODx
- YUU6tP+RBdRE27znA4Rp11QpY8M4oDkHNZMjMSq+sZrNk1pF1XtQ6TrKVVJ9Q1QkFHpUOuvsuxz
- DcvgtrdfEFB6I8AUEj+vJafZP0XrHQ4=
-X-Proofpoint-GUID: W5rcHGsiE7KbvRz3jhUdpPzNzUYhCm1r
-X-Proofpoint-ORIG-GUID: W5rcHGsiE7KbvRz3jhUdpPzNzUYhCm1r
-X-Authority-Analysis: v=2.4 cv=GqHXaU1C c=1 sm=1 tr=0 ts=6b0f0d71 cx=c_pps
- a=NpDlK6FjLPvvy7XAFEyJFw==:117 a=NpDlK6FjLPvvy7XAFEyJFw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Ifg-1AOnLHOf1gn6spyb:22
- a=TTBIr9FR-UdC54aaq7Eb:22 a=jNTL15NxWSZeYn7YbpcA:9
-X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=11983
- signatures=596817
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
- lowpriorityscore=0 spamscore=0 malwarescore=0 clxscore=1011
- priorityscore=1501 impostorscore=0 bulkscore=0 suspectscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611200000 definitions=main-2612010072
+In-Reply-To: <20261030084926.1068384-2-renzo@cs.unibo.it>
 
-Hi,
+On Fri, Oct 30, 2026 at 09:49:24AM +0100, Renzo Davoli wrote:
+> Commit 69cb2be898be ("powerpc/syscall: Fix syscall skip handling for
+> seccomp and ptrace") added TIF_SYSCALL_RET, set by
+> syscall_set_return_value(), so that system_call_exception() skips a
+> system call whose return value has already been set.
+> 
+> The flag is set with set_thread_flag(), i.e. on current rather than on
+> the task passed to syscall_set_return_value().  When the caller is a
+> tracer, as with PTRACE_SET_SYSCALL_INFO and op ==
+> PTRACE_SYSCALL_INFO_EXIT, the flag ends up on the tracer, and the next
+> system call of the tracer is silently not executed.  Setting it on the
+> right task would not be enough either: at a syscall-exit stop the flag
+> would then skip the next system call of the tracee.
+> 
+> The flag is not needed anymore.  Commit 05c033db7e9a ("entry, treewide:
+> Make syscall_enter_from_user_mode[_work]() indicate syscall execution")
+> made syscall_enter_from_user_mode_randomize_stack() return false when
+> ptrace or seccomp skip the system call, and every in-kernel caller of
+> syscall_set_return_value() on the syscall entry path (SECCOMP_RET_ERRNO,
+> SECCOMP_RET_TRACE without a tracer, SECCOMP_RET_USER_NOTIF) also makes
+> it return false.  A system call with an invalid number, including
+> syscall(-1), still gets -ENOSYS.
+> 
+> Remove the flag.
+> 
+Yeah it's not needed anymore.
 
-Freeing a hugetlb page that had its vmemmap optimized (HVO) corrupts
-struct pages on stable 6.18.y starting with v6.18.51.  The stale data is
-later read as a bogus memcg pointer and the kernel oopses.  v6.18.50 is
-fine.  I can reproduce this on a vanilla v6.18.66 build in a VM with the
-short program at the end of this mail.
-
-#regzbot introduced: v6.18.50..v6.18.51
-
-Affected
---------
- - 6.18.y from v6.18.51 through v6.18.66 (reproduced on v6.18.66; also
-   seen on a 6.18.60-based kernel).  v6.18.50 and earlier still have
-   reset_struct_pages() and are not affected.
- - x86-64 with CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP=y and HVO enabled
-   (CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON=y or
-   hugetlb_free_vmemmap=on).  hugetlb_free_vmemmap=off avoids the problem.
- - Trigger: any free of an HVO-optimized hugetlb page to the buddy
-   allocator, e.g. shrinking /proc/sys/vm/nr_hugepages, or surplus
-   hugetlb pages being released when their users exit.
-
-What goes wrong
----------------
-vmemmap_restore_pte() in mm/hugetlb_vmemmap.c restores the vmemmap pages
-that HVO had remapped to one shared read-only page.  In 6.18.y that
-shared page is a copy of the head's vmemmap page
-(vmemmap_tail = vmemmap_head in hugetlb_vmemmap_optimize_folio()), so
-entries 0-3 of it hold the head page and the folio's metadata pages.
-Entry 1 contains _nr_pages (512 for a 2 MB folio) at offset 0x38, which
-overlays memcg_data of an ordinary page.
-
-Up to v6.18.50 the restore did copy_page() followed by
-reset_struct_pages(), which turns entries 0-3 of every restored page into
-ordinary tail pages. 
-
-That is correct upstream because 622026e87c40 ("mm/hugetlb: remove fake
-head pages") makes the shared tail page a properly initialised tail
-template.  That commit, and the rest of that series, is not in 6.18.y,
-so the shared page here is still the head copy.  Every restored vmemmap
-page therefore starts with head metadata: PG_head and a hugetlb
-page_type at entry 0, and _nr_pages at +0x38 of entry 1.
-
-Those struct pages go back to the buddy allocator stale.  With page
-sanity checks enabled the problem is reported when the hugepage is freed
-(splat below).  Without the checks, the next user of a page whose pfn
-satisfies pfn % 64 == 1 sees memcg_data == 0x200, i.e. a page charged to
-a memcg at address 0x200, and oopses in the memcg code.
-
-Reproducer
-----------
-The program at the end of this mail enables HVO, grows the hugepage pool
-and shrinks it back to 0.  Run it as root on a kernel with page checks on
-(boot with init_on_free=1, or CONFIG_DEBUG_VM=y).  On v6.18.66 it logs
-"Bad page state" reports on the first run; it exits 1 when it sees them.
-
-Splat on vanilla v6.18.66 (QEMU VM, init_on_free=1, not tainted):
-
-[   51.936217] BUG: Bad page state in process hvo-restore-rep  pfn:381040
-[   51.938599] page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x381040
-[   51.938602] head: order:9 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-[   51.938603] flags: 0x17fffe000000040(head|node=0|zone=2|lastcpupid=0x3ffff)
-[   51.938607] page_type: f4(hugetlb)
-[   51.938609] raw: 017fffe000000040 ffffcdd380bebc98 ffffcdd380bebc98 0000000000000000
-[   51.938611] raw: 0000000000000000 0000000000000010 00000000f4000000 0000000000000000
-[   51.938612] head: 017fffe000000040 ffffcdd380bebc98 ffffcdd380bebc98 0000000000000000
-[   51.938613] head: 0000000000000000 0000000000000010 00000000f4000000 0000000000000000
-[   51.938614] head: 017fffe000000009 fffff7664e040001 00000000ffffffff 00000000ffffffff
-[   51.938615] head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000200
-[   51.938616] page dumped because: corrupted mapping in tail page
-[   51.938652] CPU: 21 UID: 0 PID: 3199 Comm: hvo-restore-rep Not tainted 6.18.66 #1 PREEMPT(none)
-[   51.938656] Call Trace:
-[   51.938669]  <TASK>
-[   51.938669]  dump_stack_lvl+0x51/0x70
-[   51.938674]  bad_page+0x6c/0x100
-[   51.938678]  free_tail_page_prepare+0x65/0x240
-[   51.938679]  __free_frozen_pages+0x543/0x6e0
-[   51.938682]  update_and_free_pages_bulk+0x1c8/0x240
-[   51.938686]  set_max_huge_pages+0x2e3/0x3d0
-[   51.938688]  hugetlb_sysctl_handler_common+0xc4/0xf0
-[   51.938692]  proc_sys_call_handler+0x183/0x280
-[   51.938696]  vfs_write+0x2e1/0x3f0
-[   51.938700]  ksys_write+0x52/0xd0
-[   51.938702]  do_syscall_64+0x6c/0x1230
-[   51.938725] RIP: 0033:0x7fb0d7b14a87
-
-(Module list and remaining frames trimmed.)  The pfn:0x381040 page is
-entry 0 of the second vmemmap page of the hugepage and carries the head's
-flags and page_type; the 0x200 in the last word of the last "head:" line
-is _nr_pages in page 1.
-
-This can lead to an oops later when the pages are allocated. In every
-oops the faulting folio was the second struct page (index 1) of
-a 64-entry vmemmap page.
-
-Reverting these two commits on v6.18.66 fixes it:
-
-   git revert --no-commit d73f79d1a2c2 daeffb841bb9
-
-  daeffb841bb9 mm/hugetlb: refactor code around vmemmap_walk
-               (upstream c0b495b91a47) dropped reset_struct_pages(), and
-  d73f79d1a2c2 mm/hugetlb_vmemmap: fix incorrect vmemmap restore in
-               rollback (upstream c7bde43f6daf) then made
-               vmemmap_restore_pte() copy_page() whatever page the PTE
-               currently maps.
-
-Happy to test patches.
-
-Thanks,
-
--Jason
-
-
-------------------------------------------------------------------------
-hvo-restore-repro.c
-------------------------------------------------------------------------
-// SPDX-License-Identifier: GPL-2.0
-/*
- * hvo-restore-repro.c - HugeTLB vmemmap optimization (HVO) restore leaves
- * stale struct pages behind when hugepages are freed.
- *
- * Affected: stable 6.18.y from v6.18.51 (HVO refactor c0b495b91a47 and its
- * "rollback" fix c7bde43f6daf are present without 622026e87c40, "mm/hugetlb:
- * remove fake head pages").  There the shared vmemmap tail page is a copy of
- * the head's vmemmap page, and vmemmap_restore_pte() copies it into every
- * restored vmemmap page without fixing up its first four struct pages.
- * Entry 1 of each restored page keeps _nr_pages (512 for 2 MB), which
- * overlays memcg_data, so the page returns to the buddy allocator looking
- * charged to a memcg at address 0x200.
- *
- * What this does: enable HVO, grow the hugepage pool, then shrink it to 0 so
- * the optimized hugepages are freed through the vmemmap restore path.
- *
- * How to see it: boot with init_on_free=1 (or CONFIG_DEBUG_VM=y) so page
- * sanity checks are enabled.  The shrink then logs
- *   BUG: Bad page state ... corrupted mapping in tail page
- *   page does not match folio ... memcg:200
- * from free_tail_page_prepare().  Without those checks the stale value is not
- * reported; a later user of such a page (pfn % 64 == 1) oopses in
- * __lruvec_stat_mod_folio() or uncharge_folio() with memcg == 0x200.
- *
- * Build: gcc -O2 -Wall -o hvo-restore-repro hvo-restore-repro.c
- * Run (root):  ./hvo-restore-repro [nr_hugepages, default 512]
- * Exit: 0 no splat seen, 1 bug reproduced, 2 setup error.
- */
-#define _GNU_SOURCE
-#include <errno.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/klog.h>
-#include <unistd.h>
-
-#define NR_HUGEPAGES	"/proc/sys/vm/nr_hugepages"
-#define HVO_SYSCTL	"/proc/sys/vm/hugetlb_optimize_vmemmap"
-
-static long read_long(const char *path)
-{
-	FILE *f = fopen(path, "r");
-	long v = -1;
-
-	if (!f)
-		return -1;
-	if (fscanf(f, "%ld", &v) != 1)
-		v = -1;
-	fclose(f);
-	return v;
-}
-
-static int write_long(const char *path, long v)
-{
-	FILE *f = fopen(path, "w");
-
-	if (!f)
-		return -1;
-	fprintf(f, "%ld\n", v);
-	return fclose(f);	/* reports write errors, e.g. EINVAL */
-}
-
-/* Count occurrences of @needle in the kernel log ring buffer. */
-static long count_klog(const char *needle)
-{
-	int size = klogctl(10 /* SYSLOG_ACTION_SIZE_BUFFER */, NULL, 0);
-	char *buf, *p;
-	long n = 0;
-
-	if (size <= 0)
-		return -1;
-	buf = calloc(1, size + 1);
-	if (!buf)
-		return -1;
-	if (klogctl(3 /* SYSLOG_ACTION_READ_ALL */, buf, size) < 0) {
-		free(buf);
-		return -1;
-	}
-	for (p = buf; (p = strstr(p, needle)); p += strlen(needle))
-		n++;
-	free(buf);
-	return n;
-}
-
-int main(int argc, char **argv)
-{
-	long want = argc > 1 ? atol(argv[1]) : 512;
-	long hvo, got, before, after;
-
-	if (geteuid()) {
-		fprintf(stderr, "run as root\n");
-		return 2;
-	}
-
-	hvo = read_long(HVO_SYSCTL);
-	if (hvo < 0) {
-		fprintf(stderr, "%s missing: kernel has no HVO\n", HVO_SYSCTL);
-		return 2;
-	}
-	if (hvo != 1 && write_long(HVO_SYSCTL, 1)) {
-		perror("enable " HVO_SYSCTL);
-		return 2;
-	}
-
-	before = count_klog("Bad page state");
-	if (before < 0) {
-		perror("klogctl");
-		return 2;
-	}
-
-	/* New pool pages are HVO-optimized as they are added to the pool. */
-	if (write_long(NR_HUGEPAGES, want)) {
-		perror("grow " NR_HUGEPAGES);
-		return 2;
-	}
-	got = read_long(NR_HUGEPAGES);
-	printf("hugepage pool grown to %ld (requested %ld)\n", got, want);
-	if (got < 1) {
-		fprintf(stderr, "could not allocate any hugepages\n");
-		return 2;
-	}
-
-	/* Freeing optimized hugepages restores their vmemmap: the buggy path. */
-	if (write_long(NR_HUGEPAGES, 0)) {
-		perror("shrink " NR_HUGEPAGES);
-		return 2;
-	}
-	sleep(2);		/* let any deferred frees run */
-
-	after = count_klog("Bad page state");
-	if (after > before) {
-		printf("BUG REPRODUCED: %ld new \"Bad page state\" report(s)\n",
-		       after - before);
-		return 1;
-	}
-	printf("no bad-page report. Either the kernel is fixed, or page checks\n"
-	       "are off (boot with init_on_free=1 or CONFIG_DEBUG_VM=y).\n");
-	return 0;
-}
+Reviewed-by: Mukesh Kumar Chaurasiya (IBM) <mkchauras@gmail.com>
+> Fixes: 69cb2be898be ("powerpc/syscall: Fix syscall skip handling for seccomp and ptrace")
+> Cc: stable@vger.kernel.org # v7.3
+> Suggested-by: Michal Suchánek <msuchanek@suse.de>
+> Assisted-by: claude-opus-5-5
+> Signed-off-by: Renzo Davoli <renzo@cs.unibo.it>
+> ---
+>  arch/powerpc/include/asm/syscall.h     | 6 ------
+>  arch/powerpc/include/asm/thread_info.h | 1 -
+>  arch/powerpc/kernel/syscall.c          | 4 +---
+>  3 files changed, 1 insertion(+), 10 deletions(-)
+> 
+> diff --git a/arch/powerpc/include/asm/syscall.h b/arch/powerpc/include/asm/syscall.h
+> index 32be22b995cc..4b3c52ed6e9d 100644
+> --- a/arch/powerpc/include/asm/syscall.h
+> +++ b/arch/powerpc/include/asm/syscall.h
+> @@ -98,12 +98,6 @@ static inline void syscall_set_return_value(struct task_struct *task,
+>  			regs->gpr[3] = val;
+>  		}
+>  	}
+> -	/*
+> -	 * Mark that a return value has been explicitly set by seccomp or
+> -	 * ptrace so that system_call_exception() can skip the syscall
+> -	 * unconditionally, even when the user requested syscall(-1).
+> -	 */
+> -	set_thread_flag(TIF_SYSCALL_RET);
+>  }
+>  
+>  static inline void syscall_get_arguments(struct task_struct *task,
+> diff --git a/arch/powerpc/include/asm/thread_info.h b/arch/powerpc/include/asm/thread_info.h
+> index 1e069a2e7ce8..0487e94d3416 100644
+> --- a/arch/powerpc/include/asm/thread_info.h
+> +++ b/arch/powerpc/include/asm/thread_info.h
+> @@ -120,7 +120,6 @@ void arch_setup_new_exec(void);
+>  #endif
+>  #define TIF_POLLING_NRFLAG	19	/* true if poll_idle() is polling TIF_NEED_RESCHED */
+>  #define TIF_32BIT		20	/* 32 bit binary */
+> -#define TIF_SYSCALL_RET		21	/* syscall error value set */
+>  
+>  /* as above, but as bit values */
+>  #define _TIF_SYSCALL_TRACE	(1<<TIF_SYSCALL_TRACE)
+> diff --git a/arch/powerpc/kernel/syscall.c b/arch/powerpc/kernel/syscall.c
+> index 8529827d697f..f7412556a9e8 100644
+> --- a/arch/powerpc/kernel/syscall.c
+> +++ b/arch/powerpc/kernel/syscall.c
+> @@ -18,9 +18,7 @@ notrace long system_call_exception(struct pt_regs *regs, unsigned long r0)
+>  	long ret;
+>  	syscall_fn f;
+>  
+> -	if (unlikely(!syscall_enter_from_user_mode_randomize_stack(regs, &r0) ||
+> -			test_thread_flag(TIF_SYSCALL_RET))) {
+> -		clear_thread_flag(TIF_SYSCALL_RET);
+> +	if (unlikely(!syscall_enter_from_user_mode_randomize_stack(regs, &r0))) {
+>  		return syscall_get_error(current, regs);
+>  	}
+>  
+> -- 
+> 2.55.0
+> 
