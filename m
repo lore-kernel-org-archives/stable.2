@@ -1,58 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122934;
-	b=HsbvOXDpYtJoy+qLbv0iW+Z/fHY4Ob46GYEquvcje/sWi6eixKFVYaTOFZNSflqgPPG4
-	 BIFh0mOrhlKe9Io0Z/Z/P8+IF2+3Qmmhwd+5JkLKDVLt2zNnq5LrPneKUYJa4req0+w0r
-	 FFGsLBARpvUJEGIov1PxE/FyEmJGESIwphgqr3zFLFC21j3WLN8sltk6195immvmmmn7B
-	 2OlcA8qASpfWa4fdAOZ7c/+uFs9v0zcIbtGZtluWQAF7bR01xDZbAx17pTRAu2XWIOVMi
-	 2nJ/8lyjnj8gTy87hYnKmkP6Lmn2Z0R/8Ia+wwjP/dBvp+KHN9krgsjnRkz+jfjorbA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122934;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=PPRHCjxGoQB2yb8y4nv2QNZpsdXXKSfaEG481fE7BmI=;
-	b=NToK9fFlSdsVUsoZHXv9eoJm5/tROglYzxemm04XRV6LjVe8d06BeYVn4pc/vqQ3BstS
-	 l7zvTxFNAVzycPnuT9Ogm88hbtUVMADU2t0qJteybnUPfqOizbop+RMOetnsTWo5Z2G+c
-	 SmGTPl+5cyunL0vG/gFv0h39x5C8DjsBrL+IuAcxUZVlVkWoVN98/NJZm0ikKR9YdLerE
-	 SndaXHUQ7i2r+bY7qa+gGA5m/sz4oimqmIznVQmSjXwhUvgzxAh2WlAXMeAH1Am/D/U75
-	 tQ2LGvxa0zZG9gSDuE9iP5UabeQA7MhmlhYj6BXPWjSs1mzbNePxwbTpVUFe9rt5D5g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpbBc4i0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796123154;
+	b=EUAUTzh1ziNsd61JEiU71NX9+mYLsEm6Gwl/Vm9iR4RYTHXR6oyBuuw7UlDpvViSdoLs
+	 V9n5OvFRjb2HgSzoxk/BLHzmB6895ninOMlZzzJUkadP+GVCmbCnwb9NUNHrrQaTrdTrR
+	 caJwidoOTBEcFKi06VMfogYWxCjpeuq8BDbT+H2UzXmK7inMOBOnyLNnSFy3FSAx4fUtN
+	 yYXKS61LdrS27RK9TNYO7J2J0tvKmqoeg4VPGi5eB4lKTxHelv+DbxiBilSdtRI2PpI6C
+	 vhLYZkuAktjJiCpm2YHTW7l87WK7GjR/Ntkikk/0FKpPSPkGGjaR9p753Gn0eE7MPUQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123154;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=WUlx9r3GmKKMMHq9TfjqJfqdtkQUW/aiWvPYlXUV+ow=;
+	b=UAIhSl1LJ1R9xuuAQKlu7Rm9re/AFidrkiNZgr8M7Q4jYCasurBIPW3mu3bEb1v5N218
+	 E2O7Z7hTR6Iio9NGNPPRWUTJR1uJBTahdcTkZzEN06niTgGE7DBPam7SaZbg5oLwH0s9s
+	 kbP3kV5H/uiaRJPQ0PXKP/YGy4nID8c/VkfwYVKrjiu6uXIYkpEhlIKxnkYU1PCDQu3H7
+	 Nc7XhBtvCsQuSQPpzcc53CKu+PpxK36OOW3Z9esHc+elSBZELwGOToIlhzDcrhrkOdLbF
+	 maHzHptUvMKuC8yX2Y63IXMmr8kjadKyXG++dht//c/C0gtd2UjxV1vNvXT0nqa8XHA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UXW6M+aY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DF4606A31A;
-	Tue,  1 Dec 2026 11:02:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F23EC606A31A;
+	Tue,  1 Dec 2026 11:05:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F23EC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpbBc4i0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 099A71F00893;
-	Tue,  1 Dec 2026 11:02:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122933;
-	bh=PPRHCjxGoQB2yb8y4nv2QNZpsdXXKSfaEG481fE7BmI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RpbBc4i0Crq201IHJs/9LH0xiOwgKaf0ada2j2X0BDvrOB7P6xsUJZoLGgWgUP0fC
-	 uFqGXzYWQsQQRnZx6pM6KknyNBP0LmPz7QyiKWQ63WtnGQPeq6bpjUk5Yz1g3cbN9w
-	 MfLvYuO6uz0WaDBlVtSE5Pvk5uep/M9Xdd3Ty4OfTyBGBHV9j9UM0WMZUZAp1cntIT
-	 dlP3NhjGXitQ04E9VW5LvBIzq4G9yl//Am8zD01PWyAwVtdbnxDsvLKO3mBVm3OgkP
-	 qs1c6g6JQC4SOK14OThJ589bftWK/nU2vUuhtnKU10IArDQA38LbbbTOkPHQ5/hUHD
-	 pSTzXcHG2EwSA==
-Date: Tue, 1 Dec 2026 11:02:09 +0000
-From: Lee Jones <lee@kernel.org>
-To: Doug Anderson <dianders@chromium.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/8] regulator: core: Defer supply cleanup and unregister
- event forwarding on error
-Message-ID: <20261201110209.GI90630@joneslee-mac.roam.internal>
-References: <20261127183624.3341010-1-lee@kernel.org>
- <20261127183624.3341010-2-lee@kernel.org>
- <CAD=FV=VH3ZDiPkWDEgXcwJzFha_PFs6Od_Q1LyfvggiTBcSntg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UXW6M+aY
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 79B18200EA6;
+	Tue, 01 Dec 2026 12:05:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796123150;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WUlx9r3GmKKMMHq9TfjqJfqdtkQUW/aiWvPYlXUV+ow=;
+	b=UXW6M+aYaWVcP4GuK4cz4DVMkByydDElb6M/4KT2thWkFqA6lVm0IpxDgJir1hfe3eMI6w
+	4cP4UUIgw2TdCc4mWTPnW4fvimIGH+dIl9orkO09DDNd+nZcPgwIDR9Hbof5B22Wh+jeFy
+	wyNt0+IpOcbcIuRnoHingtcOEEgLL7uCsF4MBb4XHquOQojWQ/nzlMcQBGwS3UxJstCCzt
+	/rbLQruo5OdljOp4sDRr73MLaTWvBfcbuKoE0nVqEKTDjQiie83TQ2+MlNGvG7IBnGPSld
+	9QikP9f1f3Q6na61THxQMtig8bb4TF4Owf0ZV3lG1HAkiyiJcwB3jVB+wEpwpQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796123150;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=WUlx9r3GmKKMMHq9TfjqJfqdtkQUW/aiWvPYlXUV+ow=;
+	b=DAMPwD31e9J4zAPlt64S15plUfw6xuFwQVNdXHBT3qEpbN3HDJBza6VwhFuGuHMtWek4j/
+	2AOzueb9NzZu9LDqPcI17I9HpF8TbhEkr+us5+fEQNr2fVf9cw8ruyUFayCHTzvo/LM1Bv
+	gLaKxbHG9ksCg4oUWoAu6Efa/D6QYA11ZHM12TLlTsWyqvG7sxwV31j7m1F9JA4Frvvj9J
+	C52REu06SnxCQliMMa1fUff/owXvLV0V8uBOu+m9pszUnp2q55Xuv6ZqkWQCYW/5fAp83I
+	Dm04i2CMmukdkyPNnFJmB9rVRZI6m9rDYrhnixuQJu0CT+FuNAiz6QEbmgDmkg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796123150; a=rsa-sha256;
+	cv=none;
+	b=GBGzv6kpqstfGf3cNSBeCn6890RJSnP9y4xpY6ti/JrJhXNzet+hPKceiho2MbvYISSzY5
+	b2heOFqN2+B79EgpTxRjQ1oKirvdTr1DpwOxRXBpSif1b0/x6/IkGFtbzcIOca6vmke8LJ
+	YGEirNggOHtS98gbG2mcQ7mp1oMwHUsk/q/nD2vB/GHBed2uO5mVc2HbyGJrCpkFQ93wP7
+	y7urWatu44Xh73tf9Y77fMmGl1yzc3g6AzJly+HfOzIzG5JKT5QrUPvzt8zHSLn5ARFlXx
+	WM2gBbKRsCPkYn50Qk+sZTkEhGrx7vFDxw2UNWokT7eMOHkBONdL0r5fNF/UFw==
+Date: Tue, 1 Dec 2026 12:05:50 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	linux-can@vger.kernel.org, kernel@pengutronix.de, shuangpeng.kernel@gmail.com, 
+	stable@vger.kernel.org, vadim.fedorenko@linux.dev
+Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
+ completely before register_candev()
+Message-ID: <20261201-elite-uakari-of-promise-38a90c-mkl@pengutronix.de>
+References: <20261130092003.1946901-2-mkl@pengutronix.de>
+ <179611808903.3146.10926780520247936704@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,53 +89,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="xrzjsoxmovxuurru"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD=FV=VH3ZDiPkWDEgXcwJzFha_PFs6Od_Q1LyfvggiTBcSntg@mail.gmail.com>
+In-Reply-To: <179611808903.3146.10926780520247936704@kernel.org>
 
-On Mon, 30 Nov 2026, Doug Anderson wrote:
 
-> Hi,
-> 
-> On Fri, Nov 27, 2026 at 10:36 AM Lee Jones <lee@kernel.org> wrote:
-> >
-> > When enabling rdev->supply fails in set_machine_constraints(), the error
-> > path calls _regulator_put(rdev->supply) without holding
-> > regulator_list_mutex and clears rdev->supply to NULL.  Neither
-> > regulator_register() nor regulator_resolve_supply() holds
-> > regulator_list_mutex here, and when called from
-> > regulator_resolve_supply() under regulator_lock_dependent(), clearing
-> > rdev->supply prevents regulator_unlock_dependent() from unlocking the
-> > supply chain and skips unregister_regulator_event_forwarding().
-> >
-> > In addition, the wash error label in regulator_register() releases
-> > rdev->supply and drops the device reference without calling
-> > unregister_regulator_event_forwarding(), leaving a dangling notifier on
-> > the supply chain after rdev is freed.
-> 
-> Are these two fixes somehow related to each other? As far as I can
-> tell, these are two independent fixes and really shouldn't be in the
-> same patch.
-> 
-> My AI seems to agree. It suggests:
-> 
-> > Splitting into two commits (first fixing wash: with Fixes: 433e294c3c5b, then fixing set_machine_constraints() with Fixes: 05f224ca6693 and Fixes: 8d38423d9dea) would let each fix target its relevant stable branches cleanly without introducing an intermediate regression.
-> 
-> I'll also note that as of 05f224ca6693, the code looked pretty
-> different. I guess that commit still contained a bug, but the fix will
-> look different from the fix on ToT.
-> 
-> 
-> FWIW, my AI also noted a nit:
-> 
-> After removing the call in set_machine_constraints(), regulator_put()
-> (:2696) is the sole remaining caller of _regulator_put() (:2665), so
-> static void _regulator_put(struct regulator *regulator); at :118 is
-> now unused. Fine to leave as-is to keep a stable fix minimal, or drop
-> if doing a cleanup.
+--xrzjsoxmovxuurru
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
+ completely before register_candev()
+MIME-Version: 1.0
 
-Thanks Doug (and Doug's AI) - will fix.
+On 01.12.2026 09:41:29, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [Medium] This patch moves register_candev() out of gs_make_candev()
+>   into a second loop in gs_usb_probe().
 
--- 
-Lee Jones
+Will fix.
+
+pw-bot: cr
+
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--xrzjsoxmovxuurru
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw6qCwAKCRDMOmT6rpmt
+0nB7AP4+gZfdIQa36IE0Nkc8N0jvMvMvYoog/F9Ua5tm0z5pzQD/XPABTrf5X/cn
+k8cAO913+8E0d8e9UX/FxUpt9BVBGQM=
+=4PjV
+-----END PGP SIGNATURE-----
+
+--xrzjsoxmovxuurru--
