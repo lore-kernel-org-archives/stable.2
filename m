@@ -1,79 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796146992;
-	b=lNcCY5ULueWXV4kI9TZvya0KC5jgPwpC89RWK0kEU8Md8n/0wUliEJy4z183Nw7gijzv
-	 oxEHxB+gajQLY4X7aF5zTwR2o48N5/0/iKzrQm04gM0a1wycggZSG6/xQXdtglF5BRXsV
-	 sWlGUrHHdODaVOk5VIfAjEDTeF/ChXiYBb0M44IojlkYGWGnaD5e0v/K/tJyZWahzVRLh
-	 DEFgKaQM+R7CNKC5xZH1L7tf/k1riyCUl7ngHtmho3ofMJO8bYhrNE4OI9re8OU1wdYGq
-	 bE3Wie2Gz9WXCsx4PzJ0EvEdD0bvFE1L/XhSYBQuAUAhEbQnxwTi2rzs7Yek52Mho/Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146992;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RI4kRWxl4XYAMairOnQShzPIXYese8AvwwdfRR+uYTw=;
-	b=3Tu+NBtlWoh1W7BJdfi1rKdWTCqYlxY43QOtWPoLgijgTQkBD8PnxxAkJwhOWJ6RuhAK
-	 qX9d0VPp/Mvvq52VczmT6t53j9Qe+LCPvgI2jFqCtuQD1fQrXSh1bTSHgKhBwgzu/TBCc
-	 9HkoGVFMdv9J/QMp7atTammASY4HozcRsjHiEfwHY58rwcibncyl/UDBQVs9zByBD8ijw
-	 QT4G+HvSDE2ln9FJxcyL933YyyYBmDhclZ+qU+5tKPE5HFqfIlPaIKZbz/xl9njlEJ5e2
-	 xeYx2zZNoCnTXsH1e6iOMqaaiTpXjWVwnwJC/R0HY/6SgHRkgPDZTXTiRuCHQySHohg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDKWmUs8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 556E860A2611;
-	Tue,  1 Dec 2026 17:43:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDKWmUs8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796146991;
-	b=hBzpNwYnS+1i5diXU80YgZeeyBrDCUVKHRw1u71u8UAn7wd/rmUO3XTy2kjGJCy/CVeX
-	 aLHHV2I/vVZ/LCob0ZucUAohQURHYzLHm5wf/kL/u6GI43qHWizQidpbfNg8v7q4Iy5O8
-	 Xg+Z5yY9LavvAaOcQa7dVCKMeMOc4W5CAsBcT/63LGyEXV+DBbZI96LUZpnQeM9hoaFkk
-	 zhIV8JvpJJXqsa+lreZocKbL5faXRpFLXaYX3hZkYc0qN2BwVajJTcpy3jhgAf+mARkwJ
-	 GlPlSRVs66VJ/oi+7CyLbmMNrd9ziX0hywM+DMiYbdmBrcUHOxp6HxOVr+x/AhNYQ2g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796146991;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RI4kRWxl4XYAMairOnQShzPIXYese8AvwwdfRR+uYTw=;
-	b=r5LWxXosiQ4DHuGMcNTPyGEEpRxsB+x84rt3ORNJnJnmpCzeSjRFzMolqJ0LgcHJfkQk
-	 N0Z5wwujLrI8Fw0j40vGE5EN5URm/6Sv+BKejLWICZZr8yvm5aIUnJ4thvnevXsVwreBK
-	 x7aQFigUAFm85r4zmehXtDq/r3H1MUa2Nx9YnuDnsADcPJB1MkTMdEtVDmNtIu3ezW4T4
-	 sd/jj7zSIn4a9TtZ7wr9qB19MYvbq8pFgMbYnD1xwEYUDE24RK75OMubQU9HPcCvRjkX/
-	 3GIb12YTrXnOvNpaTpDFusxDA+tdxnFgxkdS5L1wXZBIsG/2JlRQ+ODYpTfedIyfnAQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796147038;
+	b=1naoEQHn4rrVr6OMWsB0e2wFQFDgxubdXj65xn2h1WwRlLgDzEdO9wE8au67tU+XB8Er
+	 PuydGkxTFZHI7L2CqxRnIfGw52cJa6DkQkndXkYWP7lunUZ9xMLH9Qj9n4ciK0qin3B/l
+	 trOU4ENX2RLvvCixEkoVAzUFJLPqNdpZrsXjkyjJLtu0CCh/RiKO2POPELqnPiQ6Xgbu6
+	 2Cb3uRuF2HP+2oHSsr2r5sSPJQ/05JfNnJvraTlHCi9AOI0d4K6eAJNqmEa3PYmk661vY
+	 9WKyPlmgZHdipPWu+wUtTTXxcnYO0WR1T/i/JSrhfD05flATruih2SAaQTzC+IswFew==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147038;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=q/2pQoeSXIThvDPDH+yH5+zdtb7GUfIhyna4xnXmd6Y=;
+	b=4WMKR9+SbISwAGBcu1dXm6kwIeSR9Kehpcpc570ywF1HFRelklTym6i1zw/LkAi1KnPc
+	 rlSbVrUGPlpPIZTGpWVyZm2xvI5PSCE7YxXWUZKLwLAf70QwkAxB1gN3ipq/G2/aDKNoP
+	 ro/aN4w8BkUlc5t+d3eM3PQ1bE7DfsrmPtzj5JxZcfJJFvjT7ijOnH/ZEzhm3+VPyA8sb
+	 +9ndlTfz1xWQgQPdZ2TE1tj6O/MXx26N1fr56izTEJhPFR2NREdxuMvBWJ48KVe4ktD01
+	 ZUnqtda61dfyZdsG/KEjl1WHAGIvZdbyy+h4Dji3gAattbzmpAY2xJ05FOG3mCykDug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=modal.com;
+	spf=pass smtp.mailfrom=modal.com;
+	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=HIAmZRba;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E0C1E1F00A1F;
-	Tue,  1 Dec 2026 17:42:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796146991;
-	bh=RI4kRWxl4XYAMairOnQShzPIXYese8AvwwdfRR+uYTw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SDKWmUs8xtGr7WuCKmQKpyLN2XI4zh8zNwOLFjwbgAe9KsEyS0GxyAWYZW/MehUY/
-	 KCrBy3xfYnz4ufl+j9v9RSuvgYGNA07zxyUdBYkh83s8SsBWhKcSNQt8E+wMzTCN1N
-	 NLshPIQRzSXL0FU+fOBcz0JR59mAP59gcqY+0PdCeTl60/HXBpcW5uuIVYwf2IuSSE
-	 eYRDrosDCHquCYyR+kqGDBfqm8cmVxlI8FZIl4aZbAmHjrWdVwLzjPhk0XcyCNPp+1
-	 j8Gg5K4npvYXCXPyzbxR/gJKkb4Bo/qXUMhYk45RerM4Hq+I2vBLvZ2v0IllTfjKsq
-	 TQjnQDDq7f3Xg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 48DAD4EF27;
-	Tue,  1 Dec 2026 17:42:39 +0000 (UTC)
-From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
-Date: Tue, 01 Dec 2026 18:42:42 +0100
-Subject: [PATCH v4 07/11] ntfs: do not shift the cluster number of a
- delalloc run on split
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D6D2606A687
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 17:43:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D6D2606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=modal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=modal.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=HIAmZRba
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-949589c1495so1087495685a.3
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 09:43:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=modal.com; s=google; t=1796147037; x=1796751837; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=q/2pQoeSXIThvDPDH+yH5+zdtb7GUfIhyna4xnXmd6Y=;
+        b=HIAmZRbavCsRX7/bAiD+SGpgHK7tuCsbNEDkdBJKKwiB34/ftl1EfaC1z9Cb/zGmeb
+         XcmvFUC2fGV9vEJ7WGhVFp9yM447gfqJBnT/pPJnKeMC1hgAMzuAyZf6d8h62wymjz3m
+         HThe5YDNdOW7Ms+ntKu6U+Zp8cBrlS9LuqJJkwZg9RM5p+H94l+U44a+UlvlD5KKpEwa
+         bArU5Rx3I6hIrLoG91kUItnlunjPAHG50kBzJkmsOb/bkbTik+oZYDFkhpKMVhbG9oj2
+         SABKQD5tmX21XjwaCPW1yS5FhWp9jvCI1S+mudfEuqCWwLRJ/FUlH6eWkzXc+o1WNhS2
+         EHTQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796147037; x=1796751837;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=q/2pQoeSXIThvDPDH+yH5+zdtb7GUfIhyna4xnXmd6Y=;
+        b=SIoBU1qihTmXrrqtv3V+DwJKDAxBs6f+7TuWm3Gad46ouNfTMwxVBajYPvGbKr+3MH
+         5/23K66m12Aq2VWYHUhoewb/HvshiC2XrTPKx26fmZ0pxy5rBsjYhRO0L7YQHGRXKgbs
+         9zEYmgd2ZFADDQIkq0FqO5j7rBofc7vkNqVdcoIBOBdje2xe48xvbE89MCFOkVXG6MZE
+         FscVqt+mUSoM93mUdJTOeshtkwytwkfaH2ZvdbixlVrSVj83GJ3Fnkj+eyaCGO303Y3Z
+         EWD0GUiGLpF5Ul7gj/yR8dZxR7NgXQ/vC4ExyB7MR8DDBTLjIbDPzT5omVCozWFQC92s
+         v3Kg==
+X-Forwarded-Encrypted: i=1; AL+hErFeUscMy44YaBDWqq5e+tQ9rt57MmBzF2il84d02O8/9eiaBC8VtJSL3yUCwjGxu7KsGa4mmS4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8PYuJ+qawkj67UgCZZt2DQM1bEvCdLj5zZ2pV8ZXOTENnTB0sX
+	lUG6kNi3Qv1iMGe0wf8CTxSidmk6hG0kmdimAIabvhd8W4hFw7I8dhQEYvUtyoJvdro=
+X-Gm-Gg: AZFdTZc4J3vzlKjdBX4kaHGVXU684vKWnPq9kJXLfrkbGaRK/u/QsC2ScYM44c5XCzr
+	KeoI483AKnfnx1bru6741Fs519itrSvxFZRv4IylLfW6DDfwtY7y5n3EqDfK1Zce8ESayCk/PTU
+	VVmXUqiU6ai35lAK1IS617ogF++xpq5LraD9z8EA/ZvMRWuFQTKWd9oj3vKp05bxIyXcPEAJFVF
+	uPzy0HNkyS09qXCR+fSLYT6UHSDdRo6dHvx3jAYun7pZRXWtRcEsd8LAqWkNjHfe+fhMvVs3G9f
+	8GpaKc+rYwB2NzZ34zhIuAvBm3Bzno2SymI2FtQG390yajY7jyhUQrS/Oa/zGL7MxQMbr3iMDN8
+	miJVrOnM2fKEIo5FGh2fxHVI4EmnI42Zlyo4mFyq9+vZ12lFOOivhMvIyxLlXjYpFKK5+7z/zy1
+	JIJj5Wa/zUKt7yToC9Z95KBZmn3qOUbt2eNHmgzaRDSHRPN1acu26T0VtdRz1kr4XtKhCTlfPiP
+	nT/yXtYLGeZSAXZz+neuQtq2sPp6gyG5Zd932YD/TKzXsX4mL4FNJJAw8hdIG+apM0RnygoEi9P
+	q5XAtPhnvDQljeF35GBZu55rlyquuUzHIyvECmzDqXQVx8Zci0iHFaAHaiV6xLX0giBLHHcdr/Q
+	iA14fQCeueWu2EaXoXA==
+X-Received: by 2002:a05:620a:460d:b0:93f:4d4e:ff6b with SMTP id af79cd13be357-949ba81a543mr6791660585a.12.1796147036948;
+        Tue, 01 Dec 2026 09:43:56 -0800 (PST)
+Received: from devbox-amit-63ec.ec2.internal (ec2-44-214-141-241.compute-1.amazonaws.com. [44.214.141.241])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a017cfb46sm1840863585a.28.2026.12.01.09.43.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 09:43:56 -0800 (PST)
+From: Amit Prasad <amit@modal.com>
+To: djbw@kernel.org,
+	brauner@kernel.org,
+	viro@zeniv.linux.org.uk
+Cc: jack@suse.cz,
+	willy@infradead.org,
+	djwong@kernel.org,
+	alison.schofield@intel.com,
+	nvdimm@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	Amit Prasad <amit@modal.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] fsdax: check the mapped length for all dax_iomap_direct_access() callers
+Date: Tue,  1 Dec 2026 17:43:23 +0000
+Message-ID: <20261201174324.5991-2-amit@modal.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261201174324.5991-1-amit@modal.com>
+References: <20261201174324.5991-1-amit@modal.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,123 +106,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-b4-ntfs-delalloc-fixes-v4-7-e5dd6f77016a@proton.me>
-References: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me>
-In-Reply-To: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me>
-To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
- Baolin Liu <liubaolin12138@163.com>
-Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
- "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
- stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3638;
- i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
- bh=QYrY3PPRwc1pxE1XgYFpRxvEIryQYj/9Bk2ICaRmWlw=;
- b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmx+dh7z/D8KBxe9nj0zIbCnV7ru8E/Vd1bfXrNKTZn1u
- OREueHEjlIWBjEuBlkxRZaO/zdCfEK+fVoWp9UHM4eVCWQIAxenAEykR5eR4byFtuMzhy2fWfQ9
- VPw4p64/GvHt0jEbxYkxB75+inhXu43hn9rSlXNnCu/nKXSKnWiX+MRbouMS/6QvbJMVTko6miw
- +xQ4A
-X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
- fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
-X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
- with auth_id=1589
-X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Reply-To: ernest.borowski.git@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Ernest Borowski <ernest.borowski.git@proton.me>
+dax_direct_access() may map fewer pages than asked for, e.g. when a
+device-mapper target ends the range early. dax_iomap_direct_access()
+checks the length only for callers that also ask for a pfn, so the
+dax_iomap_copy_around(), dax_unshare_iter(), and
+dax_range_compare_iter() methods may use memory outside the device's
+returned range. Additionally, dax_iomap_iter() passes
+dax_iomap_copy_around() the remaining length of the write instead of the
+length the device mapped.
 
-ntfs_rl_punch_hole() and ntfs_rl_collapse_range() advance the lcn of a
-run they split with "if (lcn > LCN_HOLE) lcn += n".  LCN_DELALLOC (-1)
-is greater than LCN_HOLE (-2), so splitting a delalloc run turns its
-tail into a run of real clusters starting at n - 1.
-ntfs_rl_insert_range() advances it unconditionally; its callers insert
-holes, so only a hole split for a non-hole source and a split delalloc
-run are affected.  ntfs_rle_lcn_contiguous() has the same problem and
-can merge a delalloc run with a following real run.
+Thus, unshare, dedupe, and copy-on-write writes which cross these
+boundaries can read/write to out-of-range data and corrupt it.
 
-The punched-out part then goes to ntfs_cluster_free_from_rl(), which
-frees clusters that belong to other files or to metadata, and the part
-left in the runlist maps the file onto them.  Delalloc runs normally do
-not survive the writeback that fallocate() does first, but a buffered
-write that fails after ->iomap_begin() leaves one without dirty folios
-(fixed by the next patch); FALLOC_FL_PUNCH_HOLE or COLLAPSE_RANGE
-through it then corrupts the volume (ntfsck: "Found 1 inconsistent
-bitmap block(s)").
+Check the length in dax_iomap_direct_access() for every caller, and
+limit the length that dax_iomap_iter() passes to dax_iomap_copy_around()
+to the mapped range, so that these out-of-range operations fail with an
+error instead.
 
-Only shift the lcn of runs that have real clusters.
+Authored with the use of an AI coding assistant (Claude Opus 5.5).
 
-Fixes: 11ccc9107dc4 ("ntfs: update runlist handling and cluster allocator")
+Fixes: e28cd3e50f30 ("fsdax: output address in dax_iomap_pfn() and rename it")
+Fixes: ff17b8df224b ("fsdax: introduce dax_iomap_cow_copy()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+Signed-off-by: Amit Prasad <amit@modal.com>
 ---
- fs/ntfs/runlist.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ fs/dax.c | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/fs/ntfs/runlist.c b/fs/ntfs/runlist.c
-index 76ba6ab72b..1e87db35ce 100644
---- a/fs/ntfs/runlist.c
-+++ b/fs/ntfs/runlist.c
-@@ -1770,7 +1770,7 @@ s64 ntfs_rl_get_compressed_size(struct ntfs_volume *vol, struct runlist_element
- static inline bool ntfs_rle_lcn_contiguous(struct runlist_element *left_rle,
- 					   struct runlist_element *right_rle)
- {
--	if (left_rle->lcn > LCN_HOLE &&
-+	if (left_rle->lcn >= 0 &&
- 	    left_rle->lcn + left_rle->length == right_rle->lcn)
- 		return true;
- 	else if (left_rle->lcn == LCN_HOLE && right_rle->lcn == LCN_HOLE)
-@@ -1832,7 +1832,8 @@ struct runlist_element *ntfs_rl_insert_range(struct runlist_element *dst_rl, int
- 
- 		i_rl[0].vcn = start_vcn;
- 		i_rl[0].length -= dst_rl_split.length;
--		i_rl[0].lcn += dst_rl_split.length;
-+		if (i_rl[0].lcn >= 0)
-+			i_rl[0].lcn += dst_rl_split.length;
- 	} else {
- 		struct runlist_element *dst_rle, *src_rle;
- merge_src_rle:
-@@ -1988,7 +1989,7 @@ struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int d
- 
- 		(*punch_rl)[0].vcn = start_vcn;
- 		(*punch_rl)[0].length -= first_cnt;
--		if ((*punch_rl)[0].lcn > LCN_HOLE)
-+		if ((*punch_rl)[0].lcn >= 0)
- 			(*punch_rl)[0].lcn += first_cnt;
+diff --git a/fs/dax.c b/fs/dax.c
+index 9d161d7ef3ef..0bb029e6a1eb 100644
+--- a/fs/dax.c
++++ b/fs/dax.c
+@@ -1281,11 +1281,13 @@ static int dax_iomap_direct_access(const struct iomap *iomap, loff_t pos,
+ 		rc = length;
+ 		goto out;
  	}
+-	if (!pfnp)
+-		goto out_check_addr;
+ 	rc = -EINVAL;
+ 	if (PFN_PHYS(length) < size)
+ 		goto out;
++	if (!pfnp) {
++		rc = 0;
++		goto out_check_addr;
++	}
+ 	if (*pfnp & (PHYS_PFN(size)-1))
+ 		goto out;
  
-@@ -2008,7 +2009,7 @@ struct runlist_element *ntfs_rl_punch_hole(struct runlist_element *dst_rl, int d
+@@ -1688,18 +1690,19 @@ static int dax_iomap_iter(struct iomap_iter *iomi, struct iov_iter *iter)
+ 			break;
+ 		}
  
- 		new_rl[new_1st_cnt + 1].vcn = end_vcn + 1;
- 		new_rl[new_1st_cnt + 1].length -= first_cnt;
--		if (new_rl[new_1st_cnt + 1].lcn > LCN_HOLE)
-+		if (new_rl[new_1st_cnt + 1].lcn >= 0)
- 			new_rl[new_1st_cnt + 1].lcn += first_cnt;
++		map_len = PFN_PHYS(map_len);
++		map_len -= offset;
++		if (map_len > end - pos)
++			map_len = end - pos;
++
+ 		if (cow) {
+-			ret = dax_iomap_copy_around(pos, length, PAGE_SIZE,
++			ret = dax_iomap_copy_around(pos, map_len, PAGE_SIZE,
+ 						    srcmap, kaddr);
+ 			if (ret)
+ 				break;
+ 		}
  
- 		if (one_split_3)
-@@ -2136,7 +2137,7 @@ struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, i
+-		map_len = PFN_PHYS(map_len);
+ 		kaddr += offset;
+-		map_len -= offset;
+-		if (map_len > end - pos)
+-			map_len = end - pos;
  
- 		(*punch_rl)[0].vcn = start_vcn;
- 		(*punch_rl)[0].length -= first_cnt;
--		if ((*punch_rl)[0].lcn > LCN_HOLE)
-+		if ((*punch_rl)[0].lcn >= 0)
- 			(*punch_rl)[0].lcn += first_cnt;
- 	}
- 
-@@ -2150,7 +2151,7 @@ struct runlist_element *ntfs_rl_collapse_range(struct runlist_element *dst_rl, i
- 
- 		new_rl[new_1st_cnt].vcn = end_vcn + 1;
- 		new_rl[new_1st_cnt].length -= first_cnt;
--		if (new_rl[new_1st_cnt].lcn > LCN_HOLE)
-+		if (new_rl[new_1st_cnt].lcn >= 0)
- 			new_rl[new_1st_cnt].lcn += first_cnt;
- 
- 		if (one_split_3)
-
+ 		if (recovery)
+ 			xfer = dax_recovery_write(dax_dev, pgoff, kaddr,
 -- 
-2.56.1
-
+2.54.0
 
