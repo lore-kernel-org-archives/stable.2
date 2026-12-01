@@ -1,73 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122913;
-	b=C7debUW5h3FJ+P4zS6DH8pPSrTFPfWdIVFfnTxcC/4HgfUySAebAihUM8HN5XMWk47mZ
-	 xiJIMhE0PD0rx2fKMfEOUcCYp6qmXMEwxCOaRhyWH0/iQ0mB7hmnl2NOVvG7H7fDJZl+I
-	 fu/Cb85Y65XlKeODlgc7GrVGixAPdHXa1fnN3UFLTfjkBu6/Nc2BtkTaFk9oeBVwK2dry
-	 24XM8gKYWHaxadqfN+aq13gfUf25Orv4NAoy8SFtEK+bNynp5qxElneRkRNNqEbYqfiq1
-	 s4Kg8j/iRg8cGpUFQ+wZYMlaoA9Hl7NNei1SomEjLtoGwP3lyn4Aq7k7jzMHznx4G0g==
+	t=1796122934;
+	b=HsbvOXDpYtJoy+qLbv0iW+Z/fHY4Ob46GYEquvcje/sWi6eixKFVYaTOFZNSflqgPPG4
+	 BIFh0mOrhlKe9Io0Z/Z/P8+IF2+3Qmmhwd+5JkLKDVLt2zNnq5LrPneKUYJa4req0+w0r
+	 FFGsLBARpvUJEGIov1PxE/FyEmJGESIwphgqr3zFLFC21j3WLN8sltk6195immvmmmn7B
+	 2OlcA8qASpfWa4fdAOZ7c/+uFs9v0zcIbtGZtluWQAF7bR01xDZbAx17pTRAu2XWIOVMi
+	 2nJ/8lyjnj8gTy87hYnKmkP6Lmn2Z0R/8Ia+wwjP/dBvp+KHN9krgsjnRkz+jfjorbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122913;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=k500jxZ/IJBI++3s9q/TxRrVUhvlb1c8y50G9KoBv4Y=;
-	b=GVYcfQtKqPG1s9rvo+hQq5k8Qlfq4oqdeRNREvSfMFmZkXTehrajTbrscmQObiH5rNiF
-	 moXYfmKBLtQFl/p0MX0MWRphsvHfnGBikRzwb6lEINrBGQH4JKwh2gO4CyTUcYZQht+F8
-	 LvaMVOf46WAHMtHyMRARg/xC5akbDxkzouQ3IY+Q7uX47WiPrxQe5v3aH5Z9oRj4KRh4f
-	 1LIhR1OZzjIV+RXFFEpGyngYwRgnugu9ObnLlp06NDIIj3S2uDXzl3qbifXiTGL3HtD66
-	 s+KW3LN2FaIrIkTj6am3/dNCCf9RxVhiywPRWqcB8zOt7J9/0pMHuh9nQJB8PsGMk6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122934;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=PPRHCjxGoQB2yb8y4nv2QNZpsdXXKSfaEG481fE7BmI=;
+	b=NToK9fFlSdsVUsoZHXv9eoJm5/tROglYzxemm04XRV6LjVe8d06BeYVn4pc/vqQ3BstS
+	 l7zvTxFNAVzycPnuT9Ogm88hbtUVMADU2t0qJteybnUPfqOizbop+RMOetnsTWo5Z2G+c
+	 SmGTPl+5cyunL0vG/gFv0h39x5C8DjsBrL+IuAcxUZVlVkWoVN98/NJZm0ikKR9YdLerE
+	 SndaXHUQ7i2r+bY7qa+gGA5m/sz4oimqmIznVQmSjXwhUvgzxAh2WlAXMeAH1Am/D/U75
+	 tQ2LGvxa0zZG9gSDuE9iP5UabeQA7MhmlhYj6BXPWjSs1mzbNePxwbTpVUFe9rt5D5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D18me52e;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpbBc4i0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B40606A31A
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 11:01:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B40606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DF4606A31A;
+	Tue,  1 Dec 2026 11:02:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D18me52e
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 5B6741A188F;
-	Tue,  1 Dec 2026 11:01:50 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 25D44603CB;
-	Tue,  1 Dec 2026 11:01:50 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B5E1111EA11F6;
-	Tue, 01 Dec 2026 12:01:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796122909; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=k500jxZ/IJBI++3s9q/TxRrVUhvlb1c8y50G9KoBv4Y=;
-	b=D18me52eOU2qhXjzKCW86dOrdNxCQ0Fq3/BiEKQjGSVvcPfAvA8wNpoZR5NKbbvvk+2y5X
-	ify2PY7h/hTlashCtViQyxN3BKhBYW4IKkB6QTkL3zwgWcF3rZxIDWAKwMPIlg7xBJU+Fq
-	OgBxqSZ4wstQlETRLf1hGRUtiNb2LYKRicefVk4c4U4y1PhAVyBi6asSCQKJ+q07Omc22P
-	CjB2IlSpgukKXXZisD7G6iJ+5A07H3NDkbneuMKUR2oR6quAtooymNR4PObqX05DJxOgBW
-	QD2vckUS/PjVOei5i61ie6iykNzNBNQPSIbdWBXeWG+bTerScBy/pGE2y2ZiVQ==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: Will Deacon <will@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Rob Herring <robh@kernel.org>,
-	Lukas Wunner <lukas@wunner.de>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Qiang Yu <qiang.yu@oss.qualcomm.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	linux-pci@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Paul Cercueil <paul.cercueil@bootlin.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] PCI: Fix root port reset lock ordering issue
-Date: Tue,  1 Dec 2026 12:01:30 +0100
-Message-ID: <20261201110130.87336-1-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RpbBc4i0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 099A71F00893;
+	Tue,  1 Dec 2026 11:02:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796122933;
+	bh=PPRHCjxGoQB2yb8y4nv2QNZpsdXXKSfaEG481fE7BmI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RpbBc4i0Crq201IHJs/9LH0xiOwgKaf0ada2j2X0BDvrOB7P6xsUJZoLGgWgUP0fC
+	 uFqGXzYWQsQQRnZx6pM6KknyNBP0LmPz7QyiKWQ63WtnGQPeq6bpjUk5Yz1g3cbN9w
+	 MfLvYuO6uz0WaDBlVtSE5Pvk5uep/M9Xdd3Ty4OfTyBGBHV9j9UM0WMZUZAp1cntIT
+	 dlP3NhjGXitQ04E9VW5LvBIzq4G9yl//Am8zD01PWyAwVtdbnxDsvLKO3mBVm3OgkP
+	 qs1c6g6JQC4SOK14OThJ589bftWK/nU2vUuhtnKU10IArDQA38LbbbTOkPHQ5/hUHD
+	 pSTzXcHG2EwSA==
+Date: Tue, 1 Dec 2026 11:02:09 +0000
+From: Lee Jones <lee@kernel.org>
+To: Doug Anderson <dianders@chromium.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/8] regulator: core: Defer supply cleanup and unregister
+ event forwarding on error
+Message-ID: <20261201110209.GI90630@joneslee-mac.roam.internal>
+References: <20261127183624.3341010-1-lee@kernel.org>
+ <20261127183624.3341010-2-lee@kernel.org>
+ <CAD=FV=VH3ZDiPkWDEgXcwJzFha_PFs6Od_Q1LyfvggiTBcSntg@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,61 +62,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+In-Reply-To: <CAD=FV=VH3ZDiPkWDEgXcwJzFha_PFs6Od_Q1LyfvggiTBcSntg@mail.gmail.com>
 
-Currently, pci_host_reset_root_port() calls pci_lock_rescan_remove(),
-to protect pci_bus_error_reset() racing against
-pciehp_unconfigure_device().
+On Mon, 30 Nov 2026, Doug Anderson wrote:
 
-The reset function then calls pci_reset_bridge(), then pci_slot_reset(),
-pci_reset_hotplug_slot(), which will call the .reset_slot callback.
-For a pciehp root port, this calls the pciehp_reset_slot() function,
-which will grab the 'reset_lock'.
+> Hi,
+> 
+> On Fri, Nov 27, 2026 at 10:36 AM Lee Jones <lee@kernel.org> wrote:
+> >
+> > When enabling rdev->supply fails in set_machine_constraints(), the error
+> > path calls _regulator_put(rdev->supply) without holding
+> > regulator_list_mutex and clears rdev->supply to NULL.  Neither
+> > regulator_register() nor regulator_resolve_supply() holds
+> > regulator_list_mutex here, and when called from
+> > regulator_resolve_supply() under regulator_lock_dependent(), clearing
+> > rdev->supply prevents regulator_unlock_dependent() from unlocking the
+> > supply chain and skips unregister_regulator_event_forwarding().
+> >
+> > In addition, the wash error label in regulator_register() releases
+> > rdev->supply and drops the device reference without calling
+> > unregister_regulator_event_forwarding(), leaving a dangling notifier on
+> > the supply chain after rdev is freed.
+> 
+> Are these two fixes somehow related to each other? As far as I can
+> tell, these are two independent fixes and really shouldn't be in the
+> same patch.
+> 
+> My AI seems to agree. It suggests:
+> 
+> > Splitting into two commits (first fixing wash: with Fixes: 433e294c3c5b, then fixing set_machine_constraints() with Fixes: 05f224ca6693 and Fixes: 8d38423d9dea) would let each fix target its relevant stable branches cleanly without introducing an intermediate regression.
+> 
+> I'll also note that as of 05f224ca6693, the code looked pretty
+> different. I guess that commit still contained a bug, but the fix will
+> look different from the fix on ToT.
+> 
+> 
+> FWIW, my AI also noted a nit:
+> 
+> After removing the call in set_machine_constraints(), regulator_put()
+> (:2696) is the sole remaining caller of _regulator_put() (:2665), so
+> static void _regulator_put(struct regulator *regulator); at :118 is
+> now unused. Fine to leave as-is to keep a stable fix minimal, or drop
+> if doing a cleanup.
 
-On the other hand, the pciehp IRQ handler pciehp_ist() gets the
-'reset_lock' first, then calls pciehp_handle_presence_or_link_change(),
-which will call pciehp_enable_slot(), __pciehp_enable_slot(),
-board_added(), then finally pciehp_configure_device(), which will call
-pci_lock_rescan_remove().
+Thanks Doug (and Doug's AI) - will fix.
 
-This is a typical ABBA locking issue. However, the rescan lock is used
-in pci_host_reset_root_port() only to protect against the PCI device
-disappearing. We can keep this protection while fixing this locking
-issue by getting a reference to the PCI device instead.
-
-Fixes: 4c99bace4f4e ("PCI: host-common: Add link down handling for Root Ports")
-Cc: stable@vger.kernel.org
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
-
-Changelog:
-
-v2:
-- Grab a reference to the PCI device in pci_host_reset_root_port()
-  instead of grabbing the rescan lock. This makes the ABBA locking issue
-  disappear.
----
- drivers/pci/controller/pci-host-common.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/drivers/pci/controller/pci-host-common.c b/drivers/pci/controller/pci-host-common.c
-index 35ee51cf9d06..157328f393f4 100644
---- a/drivers/pci/controller/pci-host-common.c
-+++ b/drivers/pci/controller/pci-host-common.c
-@@ -327,11 +327,10 @@ EXPORT_SYMBOL_GPL(pci_host_common_d3cold_possible);
- 
- static pci_ers_result_t pci_host_reset_root_port(struct pci_dev *dev)
- {
-+	struct pci_dev *pdev __free(pci_dev_put) = pci_dev_get(dev);
- 	int ret;
- 
--	pci_lock_rescan_remove();
- 	ret = pci_bus_error_reset(dev);
--	pci_unlock_rescan_remove();
- 	if (ret) {
- 		pci_err(dev, "Failed to reset Root Port: %d\n", ret);
- 		return PCI_ERS_RESULT_DISCONNECT;
 -- 
-2.47.3
-
+Lee Jones
