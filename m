@@ -1,59 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.187.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164771;
-	b=sTDYhkBolvSSVly+FcjV8Mal53yHjeTkpKjO+zSytresBAMpzgcRqFi4nKD7s5u4buZ9
-	 FPx6natr1fztc3tm4YOMvDuB2CM0LhjYuOM9RkMPDhU+2DrbPY80wkw5EJjNLsAff6VAz
-	 5w8Kf6wkp2u8D5dHIZBG/DSaoDzsLn9Zp/VJ+AP7FfDxItVZbVk6RUlVa3TnkLWIO+5Rr
-	 NZCMgrit3bXKkgbpBz0Tjy4tARSA5ANTXAutG6AMK0aEJ/xVj3uA5lUOoBsTV5wT8KMl/
-	 ngaY4CriYCQRtLSiuSo9OoiKVJmBsO69TsBvh9l57TxdBaFmByW8FUgqR9pUiHUzkWQ==
+	t=1796164939;
+	b=H7sIJRKHSW+JKrrgtlk0jEiR7S+iagVXz/t+Y3UF7/Sep+ak8t0rHbeN4TrUCN5NzxzV
+	 FPxxB9kkYBbWzrhHNE9KLsCJTED8Bck2H3OSOC+CsmG8vAp8dVxxPME+JbSnz/m2LBNMk
+	 tWnV9qQjZ//DD9y3AZoS2Svw0Vau1Fz5YsT8TYw5fRApd9h6DWG5gsTariV5SCsIzADni
+	 bgzekx7ZOeETFzyV9a/p3gzE1EO77DYbEB2bpyYAbrjWAR3PsrVadU5ULsTI9DJybP7lg
+	 0kWPrM2oVWGykUi5Cb6IK6Uz7S+L2rdjJCJBvrPGZy+XA38MR9kTXM6UvfUS6ptAlDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164771;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=ZP+PfsE+7t5MPR45kLNlTIkgr3WTpMs9RHBC13kJALc=;
-	b=WCSuKIr8juZLsWr86kr9qrbz65KAwDLRDDT7jS0rdzRYoLarsYX6CRsN8bRG3KwB96v5
-	 5yFGl4SFPiQXCuPjTgYQc3SUUqOvj9we3cS82PB6sZAD8uBfV1RGI9QygrkqPYN+adI9m
-	 QmIy//XX5QIoc9/Jk+l3rqsg0hRgvoagErOlZj7pO622DXmWgaUqiBNM6VArF8Z8PEB7s
-	 4IBzOJK29pHscVgdBQUEL2mtaJE9wY/NavHryJL8da9ndAFzcOwaSrc+vSOukM8nLTasJ
-	 Nk+KdFi7k+G0SOTUnu/8Yrjatw80mhePvzebaxUHAaXeeTAy76gOLFZ8Ewj0/jmhAyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164939;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=2zMyuNIk2ErGOTFUqy6/297QCnHFPWyuuWSmSLBsMMQ=;
+	b=2dU3jkk+GbpBKLnZsyMsdr4bboGysdEVmFjKbZJYIe30A4ENClpyueKruWyTfICAvO1A
+	 m6bnsKTZ3qOawSXEIqffqpnNRuCavxfbv8IAt8njQ9AVUd90dlSeJ8Dt4Jx9JRtgKQX/3
+	 QfwF2Bkg54GwRF/n1YzrG1kM51t5bV4uZ0OYkITQGn/pA33l6gHzRQNsyPHvp44/vLqPR
+	 3gJYugG7DdqTUqdsNHCpbM4Q4UALfKx05N4nEE5ds83wSZkmOMT2aRTCTpoHcHaLqL2R/
+	 i2m/0SnWtOW3QWIaWTfhieJ9BKgVl7kz0NeeHeYAR+rqfFIoEwv17YSvvJneQpbPUKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hTQLybm3;
-	arc=none smtp.remote-ip=216.40.44.13
-Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=schaufler-ca.com;
+	spf=pass smtp.mailfrom=schaufler-ca.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=dWaDsBaC;
+	arc=none smtp.remote-ip=66.163.187.38
+Received: from sonic308-15.consmr.mail.ne1.yahoo.com (sonic308-15.consmr.mail.ne1.yahoo.com [66.163.187.38])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B361606A31A;
-	Tue,  1 Dec 2026 22:39:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B361606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC756606A327
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 22:42:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC756606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schaufler-ca.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schaufler-ca.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hTQLybm3
-Received: from omf10.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay05.hostedemail.com (Postfix) with ESMTP id C0A684109A;
-	Tue,  1 Dec 2026 22:39:28 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf10.hostedemail.com (Postfix) with ESMTPA id D741B3D;
-	Tue,  1 Dec 2026 22:39:26 +0000 (UTC)
-Date: Tue, 1 Dec 2026 17:39:25 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Tom Zanussi
- <tom.zanussi@linux.intel.com>, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/2] tracing/synthetic: Bound dynamic string copy to
- reserved length
-Message-ID: <20261201173925.1bda8445@gandalf.local.home>
-In-Reply-To: <20261201142918.1849179-3-lee@kernel.org>
-References: <20261201142918.1849179-1-lee@kernel.org>
-	<20261201142918.1849179-3-lee@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=dWaDsBaC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796164938; bh=2zMyuNIk2ErGOTFUqy6/297QCnHFPWyuuWSmSLBsMMQ=; h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type; b=dWaDsBaCMyKcaK7CoFI+4oGl5el19XZw0lKRWKAjoIcRr5zBPG4QNBGa4bfyNr18hfD4s6T3qfkZ1CQjkOyngrenXgCPSFugE/U6j58yOQaziDQABqWSgNKC0sOlFJaZh+fyJEozu7GlV/yU5d828rWHDp0ozwbqpqFj0W6VyjtCZ7Hh/fVArv5QP3o2/+NwkR9f5i5nrYhCROGUuyhpKAHdp95MqtUcO1SQJXxgUv6dLB/4t0nVC+hIcMkULuKLzELGZCAipKivPzxOiukKDb/at7NXp9X/f+swp15Cdy9JydeqJ8fRVp2RucSxjjA/JhsQNcZfv2w7OLCg3LMbCg==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796164938; bh=87rWGXT2kWQWsY7yvwe48JBkTvUl38iBcOIX2+vKd1V=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=Ew1ag6oJMDd6nRmLuitOpJvhncW7GKcPAyvzJAABVqBWIR+4+KPUWRHsobb3wgQ40U4iBUtm9+uk4p4P3nP5EQxihLqTgcgWLuVaOV1btj+KfgsozfKbFrYBOWzNUgeDGYJenIwT8iLMsJrgC/pEmZWn15K3RRKCcon0Tl3Dzk0h7JbhDSfLQsNhCr3Cw4KUo0SfqnNmyPhb9pDyCjkOqLtx5sbZlahniUAMEfPX8iZV2ebn30IGabUZHIucCoPX3EQ/mxD0ABTJ5N9b0ML4nuxa7FMOqYi2sGsI0AoD19rDrdTajI4gpI9z+aRmTWGNwVwgauL/j12YV2Zvh0JgLA==
+X-YMail-OSG: ypdslZEVM1kUE71fBlJpH6sDpDEBdHQi._b8B9vYPu8twmWbMk_TC_MmzAalp2C
+ pQ2Lv5TLaaYSa9c6SYUisIuPB8y_uVfb0S6cZRO12yG2vuP2CbvnEPZBLBJwTxOKRa7D2hGldSg_
+ gDbBQBwFDXFWFPcQ72skFBkgTMYijV9yQ9XQ9VEsUMZpK50zd3NnUGHptWMEOsAUfrTu.cb7AgH.
+ X_Xu8GavbdhCOWLk_ssb_4rJXMASwWt3.eR38ZiRIhyhfOaxBfI.FVhwG.8FqsjpNcuneWkiivTU
+ a3yCfKDGq.3OoCDuBXGuEyQmyMSQdltnHVY26zYHzuexetEIJNRYF10lJtZlnQep1fYW1ew6EO.L
+ UzKjAcA4nugNld2PVWtVw.lpRmAalD_Pz8ScJhsH2RFsXExW199OtNlb84VB852ID.2W47I99WTb
+ f.5z79Hf54upUYuou15Jl077I5_NIL0z4lC0Vb2FT6GI89hyx6vHSEzZDMyZOEx3Rldmh7iTt1Kv
+ S4PhcLS7sENzErZa9jqBaPYcsF0hPzYMNh2DAPEcAUO3FSCxC8wxt7bf8q_HRDU0ZTYWe98_yjn6
+ vQ0SuD59J8y4KFMbDPkss7No4.TkZiW0Ii4lulAGe35WMEyjkFPXxa3nu9Osqlhd7L5ngS6nCJAK
+ .4DjTff9WVyv2X1HX_C9EipgBG3QoSK4aPCdwvYgwgiqErvwhyF0dIkvhMpvunJXsuTDOec5LxC4
+ V0vKAC8m0gHSGKRmbSDsZfYwfJaX1lSnSDlNQDyYgSCK3fcuE3p1vM7I0oxIB9Clg6miGxS2AiM3
+ xyv3X0Gb6GpR_STMNZLSO1f2WOJXnQ4MIfuiRJNTVSb7qDjJeoje5uYftDaYMWG85a5gpc2yRiuA
+ hFHLHfazLpPqcyoV9MFWW8kifZ9J7b9oQLHnzfNlrVFnXBX8Lpc67tYg1BH0Tmfg9CNxUBpPv6vj
+ YpN63ByK4QUjBJ64HJLE_sqEVu4PlWwACpN6GzMsnul0zxgIvvutJyhg0Qa4CsAXcPywhDj2nczZ
+ i98KeO2nvx0kVryE0rT8qWcZEmWhxrrayehL0nEf670TlJkwuNjTvHuoq_.RsBDsYL2jlooarli0
+ I1_MqsY2._uHqZhmIBe._EWnkv33uqBIx10jIWbtDd0CvQqXu8mM7VWO6S3frcR3qYzJ6XmUtNG7
+ mDjUFSsKKDjP_KQHQI9HLh1R3hej5pixbIyCTHreSivJfiUjBb1M31qk4Cj3ZODnhGBBuQv6KYbN
+ BC4GDiilZDYzFp3uFJQ7r5NiroGxHbMwnbyn0zR.QEgtRxlV4PyAt5tA1dyxylMlQiRJUrBe4Mzi
+ 5oUlLDXWYOr.LffrbLWWZD6TeUwSMj13VH9fo0Vd9b6Xhs3hmDzhDQflk26grhJzfQPhjTzd25uh
+ JfgwCCKaGEKJEzpoiZLvOQWSEKFBakabiTiPFgei61QmJwoztKyYGfYQoonrfYwQCJvB_b2ke5JP
+ 8p8b9kXKnJdLpJYChtD4yBRnjzJZqlACQEcEk7Hdm_81ZvvDFTiXrSIb4JFslZhDr_gF3t0SyvtM
+ T8cNluPnFZSxawhgS9Z_wDxeftx1c5mct_LS6tlMYUwp8nrVB3vy0_B5J6fHY4nDCCdJST_3liqV
+ VpLwQnrckxotsq74k3MTtr_feIw77D7u8FdeIdo6iL5E2IWj6syd9ynpz5a3Y7zt3rpN46sR.oPw
+ 2r1Ly9l1bqpPWqQNrU7t0LTmliEEqHUFi0jmdTPirEQAtJRAW2YqOMySr98pTVXFO2DDkU3QSlU7
+ F5eGhN2Nx0JbpAQQtj1XmQ7v7Ya8yzq2b0Gco3X_gvfBkUCCN1E_CCXXlEjjFYJFYiLsZSW6WPJ7
+ PFc0.dktjcLvJ0xyN48jrcFdhKLTdth2CELxvbDMeWRDM4tTjbO0uGnHLtuALu_drDlu_Yfc6sfy
+ GyZaWa0vUTObuLF.b75mket38utR1fu1AwjS2oWuonkU31P2eFn0FrxfzAYHMQPTKJwlHUow8BKw
+ i2w2BKeXVLT0yvA6pw49hn24wa8MjRB_LmPHrkKVr_CqsacKSq16z0ERjTFEJVuhJ_sWXwOFy_ZK
+ mGokxIDihMiUAivGjvdp0Fbn442roGWSwp_x9ao5MkZhZVbGJTVW_nwQJBrwBuI_pwzBlRoygjYx
+ NkF5k9JnqojH4fs7ZbonrNqIjGSmgmtrTW5gakMkriok6DwUo3MNB32nywFgmCiTFDq9GQhx8LVM
+ D7aEku1VOCYYs_3d.Gt0RI2oeWVTdR6dEreTue0IFXy7vaxPE3.Hr3RdpxF.gUykfLAjkMMXI5Ti
+ OoZqsQxeQrghR6_SLjwNp3w--
+X-Sonic-MF: <casey@schaufler-ca.com>
+X-Sonic-ID: 9855f79e-7172-406c-a60d-3dcead3fb672
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic308.consmr.mail.ne1.yahoo.com with HTTP; Tue, 1 Dec 2026 22:42:18 +0000
+Received: by hermes--production-gq1-7c58b65db6-hw9r9 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 6a9dd2a40f012f4387dd5acfb3e86299;
+          Tue, 01 Dec 2026 22:42:14 +0000 (UTC)
+Message-ID: <8122a6f4-237b-4324-af55-980d76a93efb@schaufler-ca.com>
+Date: Tue, 1 Dec 2026 14:42:12 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,234 +84,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] smack: reject relabel-self writes from io_uring workers
+To: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+ "Serge E . Hallyn" <serge@hallyn.com>, Rafal Krypa <r.krypa@samsung.com>,
+ Zbigniew Jasinski <z.jasinski@samsung.com>,
+ linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
+ syzbot+fa63184795283ac3f842@syzkaller.appspotmail.com, stable@vger.kernel.org
+References: <20260919035351.88453-1-ngocthang2710.1999@gmail.com>
+Content-Language: en-US
+From: Casey Schaufler <casey@schaufler-ca.com>
+In-Reply-To: <20260919035351.88453-1-ngocthang2710.1999@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: D741B3D
-X-Stat-Signature: f1xc1ey3pgcngdxfenmnaqzbpiak1c7p
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+SI0ku0G3t16pe6Ns4K1MWo9iEMIs+6YM=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=ZP+PfsE+7t5MPR45kLNlTIkgr3WTpMs9RHBC13kJALc=; b=hTQLybm3uVF9iHXRSdcQHngte9EKkcYNc+lasXcOK0NdJCI5sW/2tZmvJgDrFR99yo4aSxKBkaaIMUFoZilE2QyoCVndN9yruX1spMtB250zJNKCOsd0AurLkCuJSrPK7lO/+mqBXAyregtIlfvsjto16pvczRPtnwvV650lKUw=
-X-HE-Tag: 1796164766-910030
-X-HE-Meta: U2FsdGVkX18DSeuBm6kg5tjq6JyCEk4iakCpg5sMZGIsiej4XRAkOU2u44N08T3jHypMb9qr+qFCKqCtB8oTEwjVNN9SsPX3ug/L2BrB3y2aelLfWpiyj5x2pXC3OUcZnF9Xqsu+BC3KUigsA27H2pASAdXT0F/98Q6mHb73WTxizPPeuIqSKXpWYAF3ZT/7qshQvIlRLZNJL34nIBiTEnf5RPz8FaIc0tbzhz1HtCWaIUq0bzHXTjxTKkf/BnciXCzgzWKy9ZizP/FMwGEPlZAJntBMt+faKrpuSTsVFBCB+wlcC/gYoK+SKIKOx2tuXk0LV7SxkfSxz9QTKmd6TrlnMI5H2rtR
+X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-On Tue,  1 Dec 2026 14:29:07 +0000
-Lee Jones <lee@kernel.org> wrote:
+On 9/18/2026 8:53 PM, Nguyen Ngoc Thang wrote:
+> smk_write_relabel_self() calls commit_creds() on current. When the write
+> is issued through io_uring it runs on an io-wq worker, and io_uring
+> override_creds()es the submitter's creds when they differ from the
+> worker's. commit_creds() then trips BUG_ON(task->cred != task->real_cred):
+>
+>   kernel BUG at kernel/cred.c:376!
+>   commit_creds
+>   smk_write_relabel_self
+>   loop_rw_iter
+>   io_write
+>   io_wq_submit_work
+>   io_worker_handle_work
+>   io_wq_worker
+>
+> Even without the override, committing creds on a worker would relabel
+> the worker rather than the submitting task. Refuse the write from
+> PF_IO_WORKER context.
+>
+> Fixes: 38416e53936e ("Smack: limited capability for changing process label")
+> Reported-by: syzbot+fa63184795283ac3f842@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=fa63184795283ac3f842
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
->  static unsigned int trace_string(struct synth_trace_event *entry,
->  				 struct synth_event *event,
->  				 char *str_val,
->  				 bool is_dynamic,
->  				 unsigned int data_size,
-> +				 u16 max_len,
->  				 unsigned int *n_u64)
->  {
->  	unsigned int len = 0;
-> @@ -442,14 +453,13 @@ static unsigned int trace_string(struct synth_trace_event *entry,
->  
->  		data->as_dynamic.offset = struct_size(entry, fields, event->n_u64) + data_size;
->  
-> -		ret = fetch_store_strlen((unsigned long)str_val);
-> -		if (ret <= 0) {
-> +		if (!max_len) {
+Applied to smack-next. Thank you.
 
-Why not just make this into:
-
-		if (!is_dynamic || !max_len) {
-
->  			data->as_dynamic.len = 0;
->  			(*n_u64)++;
->  			return 0;
->  		}
+> ---
+> Reproduced under QEMU (x86, v7.3-rc3 + 00834fcb20d0) with a small io_uring
+> program: async IORING_OP_WRITE to /sys/fs/smackfs/relabel-self to spawn
+> the worker, a direct write() to change the submitter's creds, then a
+> second async write. Before: BUG at kernel/cred.c:376. After: the write
+> fails with -EOPNOTSUPP and the program completes.
+>
+>  security/smack/smackfs.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+>
+> diff --git a/security/smack/smackfs.c b/security/smack/smackfs.c
+> index a72bc7fabea9..0061220e2d00 100644
+> --- a/security/smack/smackfs.c
+> +++ b/security/smack/smackfs.c
+> @@ -2678,6 +2678,10 @@ static ssize_t smk_write_relabel_self(struct file *file, const char __user *buf,
+>  	if (!smack_privileged(CAP_MAC_ADMIN))
+>  		return -EPERM;
 >  
-> -		data->as_dynamic.len = ret;
-> +		data->as_dynamic.len = max_len;
->  
->  		ret = fetch_store_string((unsigned long)str_val, &entry->fields[*n_u64], entry);
->  		if (ret > 0)
-> @@ -512,7 +522,8 @@ static unsigned int trace_stack(struct synth_trace_event *entry,
->  
->  static __always_inline int get_field_size(struct synth_event *event,
->  					  u64 *var_ref_vals,
-> -					  unsigned int *var_ref_idx)
-> +					  unsigned int *var_ref_idx,
-> +					  u16 *dyn_lens)
->  {
->  	int fields_size;
->  
-> @@ -532,9 +543,8 @@ static __always_inline int get_field_size(struct synth_event *event,
->  			len = *((unsigned long *)str_val) + 1;
->  			len *= sizeof(unsigned long);
->  		} else {
-> -			len = fetch_store_strlen((unsigned long)str_val);
-> -			if (len <= 0)
-> -				continue;
-> +			len = synth_str_len(str_val);
-> +			dyn_lens[field_pos] = len;
->  		}
->  
->  		fields_size += len;
-> @@ -545,7 +555,8 @@ static __always_inline int get_field_size(struct synth_event *event,
->  static __always_inline void write_synth_entry(struct synth_event *event,
->  					      struct synth_trace_event *entry,
->  					      u64 *var_ref_vals,
-> -					      unsigned int *var_ref_idx)
-> +					      unsigned int *var_ref_idx,
-> +					      const u16 *dyn_lens)
->  {
->  	int data_size = 0;
->  	int i, n_u64;
-> @@ -556,10 +567,12 @@ static __always_inline void write_synth_entry(struct synth_event *event,
->  		val_idx = var_ref_idx[i];
->  		if (event->fields[i]->is_string) {
->  			char *str_val = (char *)(long)var_ref_vals[val_idx];
-> +			bool is_dynamic = event->fields[i]->is_dynamic;
->  
->  			len = trace_string(entry, event, str_val,
-> -					   event->fields[i]->is_dynamic,
-> -					   data_size, &n_u64);
-> +					   is_dynamic, data_size,
-> +					   is_dynamic ? dyn_lens[i] : 0,
-
-As you duplicate the above for each instance of trace_string, it would be
-better to eliminate the conditional operator and simply have:
-
-			len = trace_string(entry, event, str_val,
-					   is_dynamic, data_size, dyn_lens[i],
-
-> +					   &n_u64);
->  			data_size += len; /* only dynamic string increments */
->  		} else if (event->fields[i]->is_stack) {
->  			long *stack = (long *)(long)var_ref_vals[val_idx];
-> @@ -600,6 +613,7 @@ static void trace_event_raw_event_synth(void *__data,
->  	struct trace_event_file *trace_file = __data;
->  	struct synth_trace_event *entry;
->  	struct trace_event_buffer fbuffer;
-> +	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
->  	struct trace_buffer *buffer;
->  	struct synth_event *event;
->  	int fields_size;
-> @@ -609,7 +623,7 @@ static void trace_event_raw_event_synth(void *__data,
->  	if (trace_trigger_soft_disabled(trace_file))
->  		return;
->  
-> -	fields_size = get_field_size(event, var_ref_vals, var_ref_idx);
-> +	fields_size = get_field_size(event, var_ref_vals, var_ref_idx, dyn_lens);
->  
+> +	/* commit_creds() must act on the caller, not an io_uring worker. */
+> +	if (current->flags & PF_IO_WORKER)
+> +		return -EOPNOTSUPP;
+> +
 >  	/*
->  	 * Avoid ring buffer recursion detection, as this event
-> @@ -623,7 +637,7 @@ static void trace_event_raw_event_synth(void *__data,
->  	if (!entry)
->  		return;
->  
-> -	write_synth_entry(event, entry, var_ref_vals, var_ref_idx);
-> +	write_synth_entry(event, entry, var_ref_vals, var_ref_idx, dyn_lens);
->  
->  	trace_event_buffer_commit(&fbuffer);
->  }
-> @@ -635,6 +649,7 @@ static void perf_event_raw_event_synth(void *__data,
->  {
->  	struct trace_event_call *call = __data;
->  	struct synth_trace_event *entry;
-> +	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
->  	struct hlist_head *perf_head;
->  	struct synth_event *event;
->  	struct pt_regs *regs;
-> @@ -649,7 +664,7 @@ static void perf_event_raw_event_synth(void *__data,
->  	if (!perf_head || hlist_empty(perf_head))
->  		return;
->  
-> -	fields_size = get_field_size(event, var_ref_vals, var_ref_idx);
-> +	fields_size = get_field_size(event, var_ref_vals, var_ref_idx, dyn_lens);
->  
->  	size = ALIGN(sizeof(*entry) + fields_size, 8);
->  
-> @@ -658,7 +673,7 @@ static void perf_event_raw_event_synth(void *__data,
->  	if (unlikely(!entry))
->  		return;
->  
-> -	write_synth_entry(event, entry, var_ref_vals, var_ref_idx);
-> +	write_synth_entry(event, entry, var_ref_vals, var_ref_idx, dyn_lens);
->  
->  	perf_fetch_caller_regs(regs);
->  
-> @@ -1834,6 +1849,7 @@ __synth_event_trace_end(struct synth_event_trace_state *trace_state)
->  int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
->  {
->  	unsigned int i, n_u64, len, data_size = 0;
-> +	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
->  	struct synth_event_trace_state state;
->  	va_list args;
->  	int ret;
-> @@ -1855,7 +1871,9 @@ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
->  			    state.event->fields[i]->is_dynamic) {
->  				char *str_val = (char *)(long)val;
->  
-> -				data_size += strlen(str_val) + 1;
-> +				len = synth_str_len(str_val);
-> +				dyn_lens[i] = len;
-> +				data_size += len;
->  			}
->  		}
->  
-> @@ -1881,10 +1899,12 @@ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
->  
->  		if (state.event->fields[i]->is_string) {
->  			char *str_val = (char *)(long)val;
-> +			bool is_dynamic = state.event->fields[i]->is_dynamic;
->  
->  			len = trace_string(state.entry, state.event, str_val,
-> -					   state.event->fields[i]->is_dynamic,
-> -					   data_size, &n_u64);
-> +					   is_dynamic, data_size,
-> +					   is_dynamic ? dyn_lens[i] : 0,
-
-Because this...
-
-> +					   &n_u64);
->  			data_size += len; /* only dynamic string increments */
->  		} else {
->  			struct synth_field *field = state.event->fields[i];
-> @@ -1939,6 +1959,7 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
->  			    unsigned int n_vals)
->  {
->  	unsigned int i, n_u64, field_pos, len, data_size = 0;
-> +	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
->  	struct synth_event_trace_state state;
->  	char *str_val;
->  	int ret;
-> @@ -1952,9 +1973,12 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
->  
->  	if (state.event->n_dynamic_fields) {
->  		for (i = 0; i < state.event->n_dynamic_fields; i++) {
-> +			if (!state.event->dynamic_fields[i]->is_string)
-> +				continue;
->  			field_pos = state.event->dynamic_fields[i]->field_pos;
->  			str_val = (char *)(long)vals[field_pos];
-> -			len = strlen(str_val) + 1;
-> +			len = synth_str_len(str_val);
-> +			dyn_lens[field_pos] = len;
->  			data_size += len;
->  		}
->  	}
-> @@ -1973,10 +1997,12 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
->  	for (i = 0, n_u64 = 0; i < state.event->n_fields; i++) {
->  		if (state.event->fields[i]->is_string) {
->  			char *str_val = (char *)(long)vals[i];
-> +			bool is_dynamic = state.event->fields[i]->is_dynamic;
->  
->  			len = trace_string(state.entry, state.event, str_val,
-> -					   state.event->fields[i]->is_dynamic,
-> -					   data_size, &n_u64);
-> +					   is_dynamic, data_size,
-> +					   is_dynamic ? dyn_lens[i] : 0,
-
-and this, surely are error prone.
-
--- Steve
-
-> +					   &n_u64);
->  			data_size += len; /* only dynamic string increments */
->  		} else {
->  			struct synth_field *field = state.event->fields[i];
-
+>  	 * No partial write.
+>  	 * Enough data must be present.
