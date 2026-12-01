@@ -1,65 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122249;
-	b=aKyJs0Y2klvBVN7G5/4lCAnuYGyT9vdXBSPZo9fBqux8DC4iw324uExSiOmgTGtIKW9G
-	 k1ObxJIMBJm1xjNZ7CEGJuWFD5YZ11q4z+PnG6qiN/6u5/rIH6UhTvSEaIwt+f+3amuQw
-	 v/i7S/aKEn4H0Y1HYGoHjxE8e6yMFwC3jQo/Ly56TN9ute1+n682jvdENaBn/p6w+NTNF
-	 cBTpvp+gUp/ZNIBtxHB28Ab7Irw6z9edBktmcfjBG4Tz4aG4uNhOKaYehFUc9IESh7+Nt
-	 J9d38vEHeJU/2OSEL/vX16FtYl3L8d79/c3E+vgmSbJ7KDgVvcIEYIamCygcON2HWXg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122249;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wPYbguI3jZPjAO4HQJ3wvdwsflQVCrxLK6IUq2RyYq8=;
-	b=b1K0TPDRNIPNhIKTN+M58lPzx9aNf7+fFnp73RKlOau2MtdkWEykUyEFRwqg89YIy2g8
-	 hzQfUQFEHm3KU+YHAkPCuRLA9hjnqjbDJVw6lfCZesFgpzQn2VAPrHWtOXQ0u8nBRMNcP
-	 dRSABEr7atMZranhSjIH4E7a1haHOs/YwX35eSjlspNiIlutcokF9kVRGA7BgBgWTMR59
-	 wtP9edDxAfK1fkfBrZnIZ5wLYWnh2bHbZ5RXEY3vUtVvGC2GQ+P/8nw5u+5CvnVEXOqNi
-	 +oBheOZjBqgsot79NaD1sNPXm6XRehl/Yi9v0/JuavRxll4f1hohAlRWBpPJs+KgVLA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADap3rgZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796122320;
+	b=K826eYXGLLSCmZAnUrMnxXoQRjGAyB0QLE1jDcJ03bTTmc8ysRVfyvyGh/xRlWkmFNRT
+	 GGFpVEnzyFQ2x5ORORn54EN5xCdY+JMxISx99dskFmm6TErsPGpeMK/Koy34zL3pfrGFi
+	 8H73vLDyP0/QGir8BkhQz9nJ0lyb7wtxs6nuUj3OxulR0XQdJ0M3fedS3jV/KfcqTp8s5
+	 YOKWyTjddAcOMf03e9UZsEsF4I9HD/la9L0HPiMppJaYMXEKsdwdgMhd9UG8PwtEr/6ZT
+	 CEjuKXE6V9VOnKP6TUoGjGmw+R5HSn+fthxn6bUO6NW8Q4yPNDrSfsqB5uwBT8MHMqw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796122320;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=0RNpK/6MJHV3fQy7m7N2piYc0tFE+eGAMO+bOTs6Wow=;
+	b=X5h22mbx09vX124VJb8GQ/PwevpzAU2KzpypiE9yrT7FJsfFPXbQnLMJxOzM8EWnj3QO
+	 cRreUPwbmOHPsIocz8hjwlpvZeVeMIAiacBiE+7SQvfkfDs/eocqlBNzKKNqrfTB1fBE1
+	 iVJgsQai804ClUFaSoopgm6itU3Yz+R2yv33L2pP2muh9CC8R/Z4k2FsC98cWPz9MrMm3
+	 v+QnVYlJKYKFjAGfjn/JgROmpxvCtESQ83XCWc3K3qgvA/NKLLsF+xA/ExzdVpplDgoaO
+	 jKC7m0EfCjXfHGCXJEvigFZUT4hzszMjs0eiVoj9WUfDTRkRDgoFHWbiK9cvo0zpONw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RXLFszeO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
+Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10898606A32F;
-	Tue,  1 Dec 2026 10:50:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9736606A320
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 10:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9736606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADap3rgZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BB561F00898;
-	Tue,  1 Dec 2026 10:50:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796122248;
-	bh=wPYbguI3jZPjAO4HQJ3wvdwsflQVCrxLK6IUq2RyYq8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ADap3rgZaHN1KH+EB/nSW/MMLPUGwWyP0RqAvmEMGjOmnmBCFExjZBXu7PDbhqhJE
-	 T7vnABVyVf8pvt5loeAbgxdE4QZ0Wrdz+2QkDKE4JjUXuhvjr6kMrNV3vdc0H4yrFu
-	 yjpy4oSQuF56XwjK5am5ZO1HVywwp4qvMt9rwpdOqw0fPiaesmyfj52r0cVNsXpXgz
-	 k8vliDXO2rkksbLa5yKapio3IGyvmYZRh7+VED3AW4B1dVV9dAjdZhUOK8lxNbOoki
-	 vTblVjT0bRV28x+ED4FHr2B2KkVc0SIg0VkEyaYkAaQccGs7kpDKuA3826VH/+EOtx
-	 upHAwH2ehWjrQ==
-Date: Tue, 1 Dec 2026 10:50:37 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Jan Harkes <jaharkes@cs.cmu.edu>, coda@cs.cmu.edu, 
-	Andrew Morton <akpm@linux-foundation.org>, David Rheinsberg <david@readahead.eu>, 
-	Hugh Dickins <hughd@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, David Hildenbrand <david@kernel.org>, 
-	Jann Horn <jannh@google.com>, Alex Shi <alexs@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Pedro Falcato <pfalcato@suse.de>, 
-	David Rientjes <rientjes@google.com>, Rik van Riel <riel@redhat.com>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	=?utf-8?B?TWljaGHFgiBNaXJvc8WCYXc=?= <mirq-linux@rere.qmqm.pl>, Arnd Bergmann <arnd@arndb.de>, 
-	Stephen Rothwell <sfr@canb.auug.org.au>, Muhammad Usama Anjum <usama.anjum@arm.com>
-Cc: codalist@coda.cs.cmu.edu, linux-mm@kvack.org, 
-	Andrei Vagin <avagin@gmail.com>, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-Subject: Re: [PATCH 1/4] coda: never point a file's f_mapping at a
- container's mapping
-Message-ID: <aw6mQyI1XWAuPHG_@gremlin>
-References: <20261127-mlock-madvise-mprotect-ai-fixes-v1-0-e46b2b1eb435@kernel.org>
- <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RXLFszeO
+Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-57e49de1d8bso3876461b6e.2
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 02:51:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796122319; cv=none;
+        d=google.com; s=arc-20260327;
+        b=T+PqFsPyxnzc0SKo8y3yqxa1BFmfemX7mhG4fi3Ke05hNAjrQMN8x4H73K0gWbbnn9
+         Aytl9ytweb1TfQ7ZWUxLLFYZBrJ5992rZvIZk5bMXnZWsbD5ojQR6tTiEiG5W7tWGOJW
+         tf6EXIgMJu8K8MKRh5h0VbZ+23b/G7DGYwCUR8vNghtDxlDRmHGNOnCOuMVQ1Q1mmMIb
+         CADRnUO01Sy6rbixW9mgfn90eynWTcq5SSU90eXyAz/M6Bot4U0cIQBVZKGQo9f5LPUD
+         O3Oo6Bwj+zBSC6+gW6U2EBvH0YKvApoxyHzYsR2hZK5ZY9eGeXEAAJIUXLsG3ik0k/MW
+         EdrA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=0RNpK/6MJHV3fQy7m7N2piYc0tFE+eGAMO+bOTs6Wow=;
+        fh=eTX+mxzRR7qTHioRGTU5KSRc2C27KPJDQEnj8sNJaS8=;
+        b=mjBtNFb0Ze1HHMuoFwjYUblvLIEKsbF6BdPpDlsNcjZZMIYSth8KNdtUwQOjt7yqPS
+         ql3XQ5FMOPn+QdEhJ4Fzit71Thf04eJy9mKftgTjwYIYK71YOWIyEMmwbEyB2HmXZp2M
+         Mmf2mS5ISsa/DeQxIMTDWI3DKHpDmAIYjAvAQGkmkKR3c1I+kbD0soX63FwOtzM4WXTg
+         bmGWGX/Nzl9VSHn3atk23fY3fAfz1ETfltoU+/7qqRMdHT1pMFx+IMAapLYx6wLzxrju
+         Yx5MM0PeLF/72CsxlZyVm06BnNBOKybzrDJsCO+gsKywc16LnhDmV4/6dlr9AwtOi0wv
+         0w/g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796122319; x=1796727119; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0RNpK/6MJHV3fQy7m7N2piYc0tFE+eGAMO+bOTs6Wow=;
+        b=RXLFszeOJFN7ws8RqTRZC9ocsdjOoTRu2bFevEohamiXNRRsbdfN29tMdvyQpnKizH
+         lbwTuSyhxPt6kSF0WgOcw06XXj/1bGyZ0PV5erLsz8wKuKkVxvOPNyj8OrIofCDvUNbe
+         TJHScfAZtdnfWwKZsNcbH1L5UZ0kF/e8gNFuhErKlh3ziPTf77KUX5hwCrmNP/McKpU4
+         prs0vgcJ92rH28nqpCbB6qOI52Zgzqv94cSKmvK4F05fFpCXEfu2nHDFXG4ky+wLpIan
+         RPvPDmw42ZYq01FJ9s9hayHb2AbjcFiyD06jA/h+fqoBQxSsy33OX5Bo9Tm7JgjJN8o5
+         Lujg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796122319; x=1796727119;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=0RNpK/6MJHV3fQy7m7N2piYc0tFE+eGAMO+bOTs6Wow=;
+        b=QG0wUCt7LGQYTcPm+K9+3vDTV6JZ3gZIO3hAXOygGMVHsWDK7GfV/KfLUClqzC6ybg
+         6XNOlBrPZep7upR1wd6Hc+TFz7MyR7ueI+5cEWdxPQwVk0Irv+D/0vlNzI2sfAwzMdag
+         ABdUlEnGeyIY61j6dkyhwMd3YQg2qtcRocXdvxsIczYPCLhBBGVjk5lS2anxx07yEvJt
+         3YTBXAxWPQqwDS3gag/3CAs2+bcV5WHUHnAjh8Ft8NL0dXJhhINuCdXtsNatKcBOoFDj
+         NVxjT0qNmQ97YwEdMbes2fgTTW5eFOZ+ZpyV1Ejij30SjmgZZA08Cz9f1pRLLqL9xVpm
+         FFrA==
+X-Forwarded-Encrypted: i=1; AL+hErFyaGLVKieX4GB7JoxAGzOH9EshpiegcjNvc4LDeavWy4sgP+AeDGXlY9RIGIFtQFKBgsueJoQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/DeKNzzcV8QVQCWkhQYXys26mOHW52JXS32T8Bpg5xSQBdfdGJ
+	aBWitVLDw1sSTKu9pCHP0j6EX8X7osOhE2enM9K67P9troQCXiTv19k8oD1AtiluUjRlyWQCDWk
+	vo1mZFWvIabsHb6Mt16rNUmopK2L7Hv8=
+X-Gm-Gg: AZFdTZeQa7ZJ5HFgM2Fq4ooP1LE8U12z0upqZ7T1v6S+PnHY1PVossf+z44VCRt3Zqb
+	E96XlzNl2M5mSZ3WxKUUHFgDf9uJfACiHB70xBKu/9BBKVHSOuDY2PDvLfP4YWb7z70USjwFMDV
+	PWUfEuQb02J1KUl9Ynz87kB4HeJTRs7FLZKTssBkE3Q1S4Cp1ji3kQ8KvNR2yj3g9ZRfLC3EM/5
+	IVUtrcntKnF8P3yWfwPXKpptIzRbm8rMBc174nCLD1DLlmanr2nlSC7vWsD6f+7OREP+hOuZgth
+	E2d5hGU1UjyZ9L98tdV1+5+wuiMPGXry6uui68thZuLSxzDf/RXkYcTY+ieFVkfI48I0KFxowe8
+	83FSvnMwlGPLfndhJIIT6yZ46K9tNGx2j3xQlvkUsmXqQjPgF0kZSALNisO6QiYnBHA==
+X-Received: by 2002:a05:6808:3193:b0:4cb:f21c:a794 with SMTP id
+ 5614622812f47-57a0ac257d3mr39795770b6e.28.1796122318680; Tue, 01 Dec 2026
+ 02:51:58 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 1 Dec 2026 05:51:56 -0500
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 1 Dec 2026 02:51:44 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,16 +105,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127-mlock-madvise-mprotect-ai-fixes-v1-1-e46b2b1eb435@kernel.org>
+From: Lee Youngjoon <getfeus@gmail.com>
+Date: Tue, 1 Dec 2026 05:51:56 -0500
+X-Gm-Features: Aa3M54pivJnHO7ePPmprNgaqqP3t_iOPvscedcgBJjkIt5ez7U0HqvnY6aG6R98
+Message-ID: <CA+m4KrCh1XOQ7GzVYtUYaZ43TzXbQBf7tzhypxwVi4Mr24qYmA@mail.gmail.com>
+Subject: [PATCH v3 0/2] usb: typec: ucsi: gaokun: Validate and defer port updates
+To: Pengyu Luo <mitltlatltl@gmail.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, platform-driver-x86@vger.kernel.org, 
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Jan - can I leave this patch with you to figure out and either take through your
-tree or if you feel an alternative solution is better to handle yourself?
+Hi,
 
-We can take the remaining 3/4 in mm.
+The Huawei MateBook E Go EC reports connector changes (0x21) and USB
+port updates (0x22) on the same threaded IRQ. A failed port-register
+read can cause an empty acknowledgment. Waiting for a USB event inside
+the connector callback also blocks the IRQ thread that delivers it.
 
-Thanks!
+Pengyu pointed out that the proposed EC acknowledgment fix used a fixed
+port count while the UCSI driver read the count from the EC. In v3 the
+UCSI driver validates the initial D3 count against the register layout
+and uses it to select the port. The parent writes the resulting mask
+to D2. This uses the existing D3 read and preserves the zero-mask
+acknowledgment for a genuine empty USB update.
 
---
-Cheers, Lorenzo
+Patch 1 replaces the PAN ACK patch in the platform series [1] as well
+as patch 1 of the previous USB series [2]. Please drop the earlier
+PAN ACK patch if taking this version. The separate short-I2C-transfer
+fix [3] is still needed and applies independently. Both in-tree users
+and the EC helper change together in patch 1. Patch 2 retains the
+two-second deferred recheck for each connector.
+
+Changes since v2:
+- Derive the active port count from D3. Use a single byte stride to
+  bound that count and index the port data.
+- Construct the ACK mask in the UCSI driver and pass it to the EC
+  writer. The EC driver no longer needs a connector index or sentinel.
+- Rebase onto usb-next. Keep both patches marked for stable.
+
+I cross-built the arm64 Image and modules at each commit. To exercise
+the firmware interface without reconnecting a cable, the host test
+supplies D3 replies at the I2C boundary and records the actual D2
+frames. For a one-port reply, mask 0x02 produces no D2 write. For a
+two-port reply, mask 0x02 acknowledges the second port. A real event
+with mask zero writes zero, while a timed-out recheck with no matching
+update sends nothing. The tests also cover changing port counts and
+pending timeout work. The short-transfer case was tested separately
+with [3] applied. I have not run this revision on hardware.
+
+OpenAI Codex assisted with source inspection, implementation, the mock
+tests and drafting this series.
+
+[1] https://lore.kernel.org/r/CA+m4KrC4-oEkg2_+_B=kn5ObqAd1ZB+f+hpe53Cmqx47LHnGDQ@mail.gmail.com/
+[2] https://lore.kernel.org/r/CA+m4KrDEqZ9zRUsTTEfPNbLu2jF5XUF=u30tKE4_Z98C594nPw@mail.gmail.com/
+[3] https://lore.kernel.org/r/CA+m4KrCviR01-RnsX2RkaCUr_iXHbQjObtdiUmRfZm8ooOGWYg@mail.gmail.com/
+
+Thanks,
+Lee Youngjoon
+
+Lee Youngjoon (2):
+  usb: typec: ucsi: gaokun: Distinguish empty updates from EC errors
+  usb: typec: ucsi: gaokun: Defer missing USB events per connector
+
+ drivers/platform/arm64/huawei-gaokun-ec.c     |  16 +-
+ drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c   | 147 +++++++++++-------
+ .../linux/platform_data/huawei-gaokun-ec.h    |   4 +-
+ 3 files changed, 97 insertions(+), 70 deletions(-)
+
+
+base-commit: 9357829ac604c28510b71b154cb6630af81226ff
