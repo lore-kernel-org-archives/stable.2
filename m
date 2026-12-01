@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151165;
-	b=RQ3s2id7l7E9A3HJQS3jyJeU1RuyQRQuttxACxcifv5pJs/r4dyudIa6kBxeqwx1G0vT
-	 RfJF1yfI2sEeaM6+38DHkkTB7Q6SLeAddeSaWVlJUK+lSWqsH5MAn0Zpl6ewF9QyA24Be
-	 LWPkvtx5QZmQMVT/Qr8KicDXUPaRxiuB9+y/Lcx2p8m7ZD627QLKlPBQllkazC0jc6Wq6
-	 0IKUL1bGYnY3cE2vxx4mp81XyGitc8uputCvN6IHZcpzICFRvCZzymwAW2q/uGf301EMi
-	 RBEaobQzpm8YJ+BG7C8qoCaBsKPHltR5mIdyw99zfJZsbAFrSF5g/m42ZVgx97yyIXg==
+	t=1796151829;
+	b=lD3vAdJiCvUAuaDAZ9H+Q+lIPMKrjsN5g0nmWKsYwWE0jy//TmCtTIYpxlWr5JizOhmk
+	 ipprsMxZkdjO4uZI9GkJYgS1ZIAAt65MYePacTtfLiPx63EXWSrBuuaKdeWB+5/lCLIjG
+	 S4aax5/FEtab1G2FEDHiqmahQPXjP55PyV01xoKaAZ3e7l+y95Cl2o8sHHZaNTUGCp/PR
+	 XQeALMNthBRn/DAmiwxDKrmNe+gOPv067T0FIcEprbM+9f8XlhwWlnmsb17lYEi7wWFfi
+	 z16ymOGKb89SMT2bkrWg2oT1pH0mvupY0CoC/NcxeeuMuX+EblDRuM1F7ctf7KCa9OQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151165;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DA+6lpOoOhf9H2kRDBueKajy3DXLRUOTAYiqeyVumQU=;
-	b=OFMR2GNyup0BQvVSNjhbt8jL7KXZ9ozcjEp+uZsiDZzxXFOZLllfKEZUk6Yq42vUACBG
-	 32gj2Tyuh972hsktdj81/rLJQERHUK7NPLS9xiAXx0Z4lsUZx1bHm4l2mqd6IBkk1cIIL
-	 m/yoFAAilHmgU2I5G+PzL4HdKUiIzQismc7oCtVbFg3oE0IYMfhkUlZr9pXWfnaTDusc0
-	 8WCw36lGMaadVdoiBOGgMvCrILp4+5lC5t5axIK0eFf6L7U8gYlLbTImEH3v7+uI6WP3m
-	 zSrQSzkP5G9J3TtkpWxlc1dRKY6uR3QVLPbE/PUFcY0dIbq1An4PSJ3u71RqB6nFmbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151829;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=2rkCn6DhjIcOrp0gaZZlo3B5DjGNWx6rfFuXPd63cno=;
+	b=nuYngVSJpNUYDSJzrHYupJmVQo/ncuZtjlQRzmHerNCVchGixm39JPfFsh5lJ/39Leak
+	 mubN5ZHYN9tPX8pl8FfwaXoXdzcvLkaJS9CvrbSORcmd+SG80F6qH9JOEQD8CIcswLzUA
+	 Q0767ViOEc+zgWYrihTnWQFnFqOXD9/Jh5tzO7HyKhK4UrvJNZQLhRARwFx3xRUUxsktJ
+	 v8Taq+Av1bND4bujuqTjQdoTrtxeI0VSYzwQiqtDjqK55oMnCVxwYMHWy/XL7YSM9Um4o
+	 71HX52ZMs1KSOr/8CWPGnf3tb13BS7881NA6wylHIs8rpsBS7uC52A63WFqIAENIfYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFahmMHF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSvP4cSO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5B7606A31A;
-	Tue,  1 Dec 2026 18:52:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 537A9606A320;
+	Tue,  1 Dec 2026 19:03:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LFahmMHF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA6241F00893;
-	Tue,  1 Dec 2026 18:52:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSvP4cSO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D9391F00898;
+	Tue,  1 Dec 2026 19:03:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796151165;
-	bh=DA+6lpOoOhf9H2kRDBueKajy3DXLRUOTAYiqeyVumQU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LFahmMHFbx8De5tXbw20NkYCOzRgk6pkxzTAN6cntgzpWDukjvermfKc4FzKzLaxG
-	 Su/Zg6NRS2/0kLHQEN4cn/3hjEA9Op8K04j4pHsdca9zcSnqXY+Ww+eYzQj/YEPIQJ
-	 IfTABsZkSZclpXuS/yfvhhOwyJfkXmMYmSmTroIVftfW1BELoOouO+R/9uRPH0UEYj
-	 AMZB0/9GxHeNwxZrPSjXzlNbTAbJr06u0UK302G551vOukDQ4hgfOqw+18JUhvrDQz
-	 PHiI3nTrix5M9/nbaTLRe2Dw2OOsdb0ihYxQWWH77z5Mnru2HYE3ckj9EDV9DQaofQ
-	 B2c5KEYEqrHmw==
-Date: Tue, 1 Dec 2026 19:52:40 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: "Serge E. Hallyn" <serge@hallyn.com>
-Cc: linux-fsdevel@vger.kernel.org, Jann Horn <jannh@google.com>, 
-	Josef Bacik <josef@toxicpanda.com>, Serge Hallyn <sergeh@kernel.org>, linux-kernel@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, stable@vger.kernel.org, 
-	Ozan =?utf-8?Q?A=C4=9Fdepe_=28NullSecurityX=29?= <agdepeozan@gmail.com>, Forest Huang <foresthuang3@gmail.com>
-Subject: Re: [PATCH 0/4] namespaces: close two ways out of a chroot
-Message-ID: <20261201-rauszuholen-weben-rehabilitieren-d5fd5b11fad7@brauner>
-References: <20261201-work-mount-empty_mntns_chroot-v1-0-070c96c234bc@kernel.org>
- <aw7mr86BeyAbq64P@hallyn.com>
+	s=k20260515; t=1796151829;
+	bh=2rkCn6DhjIcOrp0gaZZlo3B5DjGNWx6rfFuXPd63cno=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=eSvP4cSOsSHLgn1eK3qNHxQWREMfYsVUSC5/o3PWJFDwhOJYkjPb71ctkYWUXFw7G
+	 9tCHkW3DsX8jVtUrTKT8z3uYsCnve4/J0L/rhHdlG3CHI186CtXNCAuFSZv5IXhhKk
+	 IqRdE44BDvhYjma+LxRcx8Wa8mw6gYgDM63pwt1rfGsOlZaHvG8yY6Ng3XHe8npjOz
+	 v1ah6OTKIND9Nh/GVnV8cFbXEqVt/LcKXj+YZPbP1Lf4TcazPNoVgxPwbXlTlTnMhF
+	 F67A4vTgI5mpP1HomQMmMjSTggpSCLtMm4Y7TJK7IbcGzhg7ESRCgGkd69qdltUfYr
+	 ra9PrO00zowQQ==
+From: Leon Romanovsky <leon@kernel.org>
+To: bernard.metzler@linux.dev, jgg@ziepe.ca, 
+ Cygnus Qiu <eritque-arcus@ikuyo.dev>
+Cc: cel@kernel.org, linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261127005304.366336-1-eritque-arcus@ikuyo.dev>
+References: <20261127005304.366336-1-eritque-arcus@ikuyo.dev>
+Subject: Re: [PATCH v2] RDMA/siw: don't complete a fenced READ twice on
+ flush
+Message-Id: <179615182438.440683.3345569447219906363.b4-ty@b4>
+Date: Tue, 01 Dec 2026 21:03:44 +0200
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,16 +60,27 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <aw7mr86BeyAbq64P@hallyn.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-d2b70
 
-On Tue, Dec 01, 2026 at 09:24:31AM -0600, Serge E. Hallyn wrote:
-> Only thing I noticed is it might be nice if enter_jail() didn't need to be
-> duplicated in both tools/testing/selftests/namespaces/userns_chroot_test.c
-> and tools/testing/selftests/filesystems/empty_mntns/empty_mntns.h .
 
-Yeah, that's a good idea. I've folded enter_jail() into
-tools/testing/selftests/filesystems/utils.c.
+On Thu, 26 Nov 2026 19:53:04 -0500, Cygnus Qiu wrote:
+> siw_sq_flush() completes a QUEUED READ in the TX slot, assuming the READ
+> is not in the ORQ yet. That holds only while a full ORQ fences it.
+> siw_check_tx_fence() copies a fenced READ into the ORQ when a Read
+> Response frees a slot, and siw_activate_tx_from_sq() copies a READ into
+> a free slot. In both cases the READ stays QUEUED until the TX path sends
+> it, and a flush in that window completes it twice.
+> 
+> [...]
 
-Thanks for the review!
+Applied, thanks!
+
+[1/1] RDMA/siw: don't complete a fenced READ twice on flush
+      https://git.kernel.org/rdma/rdma/c/1710f2bc990a31
+
+Best regards,
+-- 
+Leon Romanovsky <leon@kernel.org>
+
