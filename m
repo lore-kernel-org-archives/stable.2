@@ -1,62 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796115453;
-	b=NKd5eQsaBvOf4NL5ox3Lqp9qI9iN9+sPQCtynlra7qW4PRxsIgV3V6dwbQcEP9h7TAX8
-	 6ArOAY/+lDAguwRANLMmA1uBcLtPvm8kX3PQYwGfkKdsgC6Jj+7ROEYAM86Ibl3mTSN3P
-	 Oyx8pDPmPE8NgpYP2zKeFC28MRas7vjlg8YtwxTCri9WYy2DA7eFPMtIOnJg7PPnPzgqr
-	 1QherSnal4188RV3Fbmp4HarUa+OrVxk5/Ev5n7qFrUgNJXgmL/nge5aPwVq/cCZUtRKg
-	 GEx+QD/c/wErhFUo6529bmanpWfGvvxQicmxXFjy6weGk+Udqds8C4XpUVR+5n3hi7Q==
+	t=1796115524;
+	b=RhYBGBiXPBA3C+zSQCBepEGb68MrE02Y0/lW6Dbjd4HYuBVHFlDWh88lCcV+ZWIekTIv
+	 B6LjEN+dGcGb9FQBmT//yMnqB9hAkc1v4wEqNwTkEWd1NR9C3Rq1CEesElp1KQQhajmdc
+	 Qk8W330vBOfIpE0+7mvStDD7Wx71KhhSxJB2oQbizKzxU9/kh/fcdjj1If5pwWjvUgJX9
+	 DJ3qrCzWt1rKak+WG6uZtV+25q3jLjCSCylcsyQLpLNeomx53AardMY78h1txdeZrcY6m
+	 xrZwAX38zsmQ0nqa6W4VVDvwQEne3WidZG5XXTFv55EvAGPhaxXwN+pSUdcxlbWMnCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796115453;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796115524;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=QFs758BNDbkXW8Y2BGcc9fOM9tMxuQMIFTMbTl/MQFQ=;
-	b=CPV8r2/tGrc6eVTHAzdgvJlZKGvFdLoiz/HPfcwh3JPDVdtWu4l3mox/KejQhlcpodHd
-	 9h0auTkeFyewEFPzd209qb5x+dCiTUWCAFCxVxT3pGqo25LMShFQh+P8Q2QiS3gDlgIdN
-	 xsYsdFT6+WSGiFYbL+mvIwJB3NLoDIpdojKwZWnckPUDTr+hR3ESX1F/dZAjGLOA3gyYM
-	 M891llvFJcbO8/Yebx3namovTShx7BORXX5JSEJ2UDSyCuHGKSQpPiCZoZZJSIFZVUTbT
-	 bNKpD1GXWcaBP2fiQuOQYRkbLXHg9gX5mwQtFaDQJjM3UtzJoFbFFhgxqs3eILhS49g==
+	bh=CPGHux2IJrOQfc7qjQFqiCR6vXVwOtmP9UkQmGolmBE=;
+	b=FDlDSWXsRmPwtIeQJ6R/F40p973lzePbPfpMuHxA65q+aV/et6nxMK07TFfaT44moOnW
+	 X3CAf4HALueHc3jZM2oPppI7s9F1ckBNgFx8FeMGqIrz+w+O03fmRVM9kIBYoOAkwDhWx
+	 uIYoogvN2PcXWs2NuienAqXGLHIApDqC9nI6DBiKupFwe2rkLUUhXqO/x/urNg9RKgJJm
+	 quZ53/1C7aYc3sicZ2nSJkhxBlA7LDTi6oIrD9/2XVRdH+XSBVSzVkPtsmQUKLF9uNnqv
+	 pCPt2+eCjHUQc6lOjudWU28qnhwmxbpSMlcrus1paXKaeyDavMjxZje99OdDCCjFPsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kMHY9UbH;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9E42F606A320;
-	Tue,  1 Dec 2026 08:57:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E42F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=luvPdapW;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8511F606A329;
+	Tue,  1 Dec 2026 08:58:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8511F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kMHY9UbH
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2D86814BF;
-	Tue,  1 Dec 2026 00:57:29 -0800 (PST)
-Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id B555C3F86F;
-	Tue,  1 Dec 2026 00:57:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796115452; bh=pdeJjGsPJU4PpyPhhVrQdE/NVkTdbfiyMigrjicyak0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=kMHY9UbHVLFmaWzP3fEBdEtJi5QETTyKezg9rpVlQOmDrrXBVeVaUL8EuO+HEfDdq
-	 2Yq2R048jaUbTBcdkSOjT82pESMQAgeBwWV85Oxy7nzqx6Al15IZChgWQnRMKrYnXh
-	 l0fo6grbaEi29sm9k3EAJAF/HwhCOOW0QUgEtSu4=
-Date: Tue, 1 Dec 2026 08:57:16 +0000
-From: Wei-Lin Chang <weilin.chang@arm.com>
-To: Aashish Sharma <aashish@aashishsharma.net>, 
-	Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
-	Steffen Eiden <seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Ricardo Koller <ricarkol@google.com>, Shaoqin Huang <shahuang@redhat.com>, 
-	Gavin Shan <gshan@redhat.com>, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] KVM: arm64: Do not free split_page_cache in
- kvm_arch_flush_shadow_all()
-Message-ID: <c2tvglbejn3qtwzipopfqiysy3io3mszzfzhb3xnlgmelfp4bi@hxjig5x6jm7s>
-References: <20261130221638.3810805-1-aashish@aashishsharma.net>
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=luvPdapW
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=CPGHux2IJrOQfc7qjQFqiCR6vXVwOtmP9UkQmGolmBE=; 
+	b=luvPdapWHJ8JMd33XFsVK7y62CxUuT3wAzbwzy3uXsC0+KqDNz8rS3pLkttbOwu35lN695+bnam
+	SzeU/hSF2E1DMTjcnAtQhvNzrdMvTYq19HVKvXMNOtDY7S0rd4wEqQ+HZjhP/vfT+dNLUu2PXskdS
+	Rc2Gxqfvqauzl/oNu0zZfNy/XjtNimpFGDXqw8Fssw0DoFCMeu84ppqQe3ASc8yY5vRZ4xAS/bkh6
+	O/Xg280Fi38jN8OFygq5YeltZOFtvlAcd7nOqGvlXSE3mtL/ty7ljW5vi+G8gpTIVJyU4NfGRUW7O
+	cc/yu9CwcKiU2SjwBOS/+ywnqzNnrV1/zK2Q==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xYJgz-00000003t4W-2KR6;
+	Tue, 01 Dec 2026 16:58:30 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Tue, 01 Dec 2026 16:58:29 +0800
+Date: Tue, 1 Dec 2026 16:58:29 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: netdev-bot+sinfo@kernel.org
+Cc: Uladzislau Rezki <urezki@gmail.com>, netdev@vger.kernel.org,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>, Michal Hocko <mhocko@suse.com>,
+	Baoquan He <bhe@redhat.com>,
+	Alexander Potapenko <glider@google.com>,
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+	Marco Elver <elver@google.com>, Michal Hocko <mhocko@kernel.org>,
+	Linux Crypto Mailing List <linux-crypto@vger.kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Thomas Graf <tgraf@suug.ch>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org, maple-tree@lists.infradead.org,
+	Lorenzo Stoakes <ljs@kernel.org>, Chris Mason <mason@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Andrew Ballance <andrewjballance@gmail.com>, stable@vger.kernel.org,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Jordan Rife <jordan@jrife.io>,
+	Martin KaFai Lau <martin.lau@kernel.org>
+Subject: Re: [PATCH net] bpf: udp: Do not call kvmalloc while holding BH spin
+ lock
+Message-ID: <aw6MNUL7T91HLKZF@gondor.apana.org.au>
+References: <auqtTjXhD8is-y9f@gondor.apana.org.au>
+ <CAHk-=wiE0KG+jkhmJWifXuAVivtB63WCWtdEpGAex7-T0SHd2g@mail.gmail.com>
+ <aurAxRpCwzeyXeVj@gondor.apana.org.au>
+ <CAHk-=wgPvbYRcKpQ8WTH-EYZRgMG0KSH+cZxY5-Hyf+X7JjWsw@mail.gmail.com>
+ <aurJZ81qnbiHH_P1@gondor.apana.org.au>
+ <ausS3LQNkdc6lBy3@milan>
+ <auxDm_YO4oACA_d2@gondor.apana.org.au>
+ <auzOjphJ8DWpXwUy@milan>
+ <aw6KwbtmeFFSf_MS@gondor.apana.org.au>
+ <179611528924.3305.7865859927988530147@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,125 +93,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130221638.3810805-1-aashish@aashishsharma.net>
+In-Reply-To: <179611528924.3305.7865859927988530147@kernel.org>
 
-On Mon, Nov 30, 2026 at 02:16:38PM -0800, Aashish Sharma wrote:
-> kvm_arch_flush_shadow_all() is called from the MMU notifier ->release()
-> callback, which can run concurrently from __mmu_notifier_release() and
-> mmu_notifier_unregister() when the last mm and KVM fd references are
-> dropped at the same time. Calling kvm_uninit_stage2_mmu() there invokes
-> kvm_mmu_free_memory_cache() without locking, which is not thread-safe
-> and can double-free split_page_cache.
+On Tue, Dec 01, 2026 at 08:54:49AM +0000, netdev-bot+sinfo@kernel.org wrote:
 > 
-> Remove kvm_uninit_stage2_mmu() and call kvm_free_stage2_pgd() directly
-> in kvm_arch_flush_shadow_all() and on the kvm_arch_init_vm() error path
-> (where split_page_cache is still empty). Keep freeing both the stage-2
-> PGD and split_page_cache in kvm_arch_destroy_vm(), which runs once after
-> mmu_notifier_unregister() completes and all VM references are gone (see
-> commit a3ca3bfd01b7 ("KVM: arm64: Destroy stage-2 page-table in
-> kvm_arch_destroy_vm()")).
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
 > 
-> Fixes: e7bf7a490c68 ("KVM: arm64: Split huge pages when dirty logging is enabled")
-> Cc: <stable@vger.kernel.org> # 6.6.x: a3ca3bfd01b7: KVM: arm64: Destroy stage-2 page-table in kvm_arch_destroy_vm()
-> Cc: <stable@vger.kernel.org> # 6.6.x
-> Suggested-by: Wei-Lin Chang <weilin.chang@arm.com>
-> Signed-off-by: Aashish Sharma <aashish@aashishsharma.net>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
 
-*Facepalm*
-Sorry, I forgot to think about the backport and made this complex.
-However v1 won't apply to 6.6.x either because of nested.
+The same issue was triggered on rhashtable.  The UDP bpf path has
+exactly the same setup so it is vulnerable to the same issue.
 
-With this maybe we can take the v2 first, then provide the fix for
-earlier versions later.
-
-For the patch:
-Reviewed-by: Wei-Lin Chang <weilin.chang@arm.com>
-
-Thanks,
-Wei-Lin Chang
-
-> ---
-> Changes in v2:
-> - Remove kvm_uninit_stage2_mmu() completely (including its prototype in
->   kvm_mmu.h) and inline its remaining callers, as suggested by Wei-Lin
->   Chang.
-> - Drop the inaccurate claim in the commit message that VM ioctls can
->   race with ->release() (pointed out by Wei-Lin Chang).
-> - Link to v1: https://lore.kernel.org/all/20261124224959.685002-1-aashish@aashishsharma.net/
-> 
->  arch/arm64/include/asm/kvm_mmu.h | 1 -
->  arch/arm64/kvm/arm.c             | 5 +++--
->  arch/arm64/kvm/mmu.c             | 6 ------
->  arch/arm64/kvm/nested.c          | 2 +-
->  4 files changed, 4 insertions(+), 10 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-> index 32392abf2e21..69de28228c7f 100644
-> --- a/arch/arm64/include/asm/kvm_mmu.h
-> +++ b/arch/arm64/include/asm/kvm_mmu.h
-> @@ -189,7 +189,6 @@ void kvm_stage2_wp_range(struct kvm_s2_mmu *mmu, phys_addr_t addr, phys_addr_t e
->  
->  void stage2_unmap_vm(struct kvm *kvm);
->  int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long type);
-> -void kvm_uninit_stage2_mmu(struct kvm *kvm);
->  void kvm_free_stage2_pgd(struct kvm_s2_mmu *mmu);
->  int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
->  			  phys_addr_t pa, unsigned long size, bool writable);
-> diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-> index 157bf4b81202..9dfa1a81e5c2 100644
-> --- a/arch/arm64/kvm/arm.c
-> +++ b/arch/arm64/kvm/arm.c
-> @@ -303,7 +303,7 @@ int kvm_arch_init_vm(struct kvm *kvm, unsigned long type)
->  	return 0;
->  
->  err_uninit_mmu:
-> -	kvm_uninit_stage2_mmu(kvm);
-> +	kvm_free_stage2_pgd(&kvm->arch.mmu);
->  	kvm_destroy_nested(kvm);
->  err_free_cpumask:
->  	free_cpumask_var(kvm->arch.supported_cpus);
-> @@ -354,7 +354,8 @@ void kvm_arch_destroy_vm(struct kvm *kvm)
->  	if (is_protected_kvm_enabled())
->  		pkvm_destroy_hyp_vm(kvm);
->  
-> -	kvm_uninit_stage2_mmu(kvm);
-> +	kvm_free_stage2_pgd(&kvm->arch.mmu);
-> +	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
->  	kvm_destroy_mpidr_data(kvm);
->  
->  	kfree(kvm->arch.sysreg_masks);
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 1db10d8d6db7..8610c9d091c1 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -1117,12 +1117,6 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
->  	return err;
->  }
->  
-> -void kvm_uninit_stage2_mmu(struct kvm *kvm)
-> -{
-> -	kvm_free_stage2_pgd(&kvm->arch.mmu);
-> -	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
-> -}
-> -
->  static void stage2_unmap_memslot(struct kvm *kvm,
->  				 struct kvm_memory_slot *memslot)
->  {
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 4d83281a7a28..2440ad9fed87 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -1472,7 +1472,7 @@ void kvm_arch_flush_shadow_all(struct kvm *kvm)
->  		if (!WARN_ON(atomic_read(&mmu->refcnt)))
->  			kvm_free_stage2_pgd(mmu);
->  	}
-> -	kvm_uninit_stage2_mmu(kvm);
-> +	kvm_free_stage2_pgd(&kvm->arch.mmu);
->  }
->  
->  /*
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-> -- 
-> 2.56.1.911.g883d8bcb20-goog
-> 
+Cheers,
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
