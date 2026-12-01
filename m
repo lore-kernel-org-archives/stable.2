@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796147469;
-	b=p0t6g75bLm9qOdgt8dL3WYQgZQM3iBejQ6ZCYkLYvpJD9Cu83Ou/mLE/ys+eR5Dwb3w+
-	 /jS394VVUde2IWCjSANwlXsTWwLgPvyuuGXYcPwngTMVNyJdoNelioIGA+HYPQtZ+sbU0
-	 REcDJ9hQSiUdZ7L6yN0YX1XsTLXMDJmP/kEXMP8e+RwrH6T2ZvOWFL4TJqfhVZp3YeNnW
-	 VuvLSa7T5TpbJ4A1ng0tyKdJ2fgdMcKMXTowxcOVahjbtAXnzEhhPrQvnmd65sT5omWfD
-	 vz5TT2q3Csgj1cc9qdN0xO4aLYKq7nHxedKd18+X44wnBb7MPUCkUoQ0DD0GEKmPL/g==
+	t=1796148204;
+	b=zWjVVKTFip43NZsEAnh4sQT0ynGbU2JaUVRtE5AFjSePhK4VEok/4GPyja9SwR3b4vH8
+	 50DGQxtgcWsPCD0yrg5VCDtUmpKa5r0mK60/lgVj1fDKo4A01QcXvdNS8bFLmAPNAA5/R
+	 uvwrpiozlddoeSAkHtsaFHCVO4Wm8mZknLBf1KGsH5HvyXw2v9LhsOODywzIkKrLstJlg
+	 RS5NcDzYEUKUEpqH5J5Gs2wnIIlkU81wj4YpCKpqIH5cS9rIjt6aFqqGi7sUFtRhVc+7B
+	 r2Z9BiiGkyBhx89J4hqQVlp+uXBL75Pz3v5z+H2LBpXEkETEil5wuTX2zFZJOX5FS6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796147469;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796148204;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=oi+bY4NyHAldz9PJMXDokkCtVzcAvrGk5bXJmTvLkzQ=;
-	b=ahFW+JzgSmXzwQ/9m17M4Y2KlvvluO8NSdFs7w2ONj3WqlTZrddtKpQZVHeCuHAEueAq
-	 4SbrBJAyUCcbUhSzR8utNypSeRD9GzsBSVRnFWA/hxTcERZR/Rsqp8UEHR+ajURBVZxKa
-	 JfyRcHkhhW34P0L8s1EXX98NqZN2bA4mwPd0iRL26pM8YanSD7pBPu2K1Gh+cdqsInH3q
-	 y0VNT0gAgDQO31MkyJQLeOQVEUf3NuZArbs0UF2D0ow3MFnVVuWAgE2zkhWZE3N40XFyu
-	 glBa8eLC4jS3EHo3mSqoy0e6dQKlrL6vTiyw0gYSNMUaUE4w/MiWnYVTRMk+lBz+yVg==
+	bh=3rH4ESPTLoDZ1GPR1NPuPwgaIpi5lqd1P7HuxUasPbM=;
+	b=bK8jP8yjREmX1MRE5fv9u3bBX2OAfiACawaAuWYacI93PsJuhc9nWj36ntidYqjxyP0p
+	 RrwV0syoDXmyDd4OdVQdqIW9jQMP/tDoqKAReSsm6PUGTp9LJt55NdEJd7GJ1p/XFK1bF
+	 yc4UzfojIsrimTwIyWhpsTNJIm8qxx9v7oXumx28qLQzZmD33frLimQ1snJMr0TisGt1v
+	 oLDGsWFr61LNIH2JDM8v8JzvkN+M+c4HJnmiMesvMMoZdvesIeKdAqk+59CkJ4kpxXMdm
+	 805GPHNRbvcUQiVxmzEiNL1unnUrG5xNxAn7Amo6TLTOMl3FZ9NfieqRSjo/uV6Qv4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSidkZAZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbN4g6lS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E34606A31A;
-	Tue,  1 Dec 2026 17:51:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 035C5606A31A;
+	Tue,  1 Dec 2026 18:03:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZSidkZAZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 412641F000C1;
-	Tue,  1 Dec 2026 17:50:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbN4g6lS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60C341F00897;
+	Tue,  1 Dec 2026 18:03:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796147468;
-	bh=oi+bY4NyHAldz9PJMXDokkCtVzcAvrGk5bXJmTvLkzQ=;
+	s=k20260515; t=1796148203;
+	bh=3rH4ESPTLoDZ1GPR1NPuPwgaIpi5lqd1P7HuxUasPbM=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZSidkZAZrw7ugj0flvxo9xTivQTTJI4V8v5HgQ37ZDw54kJXZYcuJlfSKNOLCoBam
-	 XOEzz4FAzI5CwhW5H8bk5vGX3DrDPFkM4COxgLkTabuLvLS73IlcyOB7bGVi271ACw
-	 +4l+RQ7+xMvq4aDbPMsN7JCKuL6vwdiKTrgRk3krJj2dllcMxPMeG1g9bnNZfRolQx
-	 NsowC295UJN66IThyhpJQgsZbhzffUpQG330G5aBMkfD6qJnp6/4g6h1JxrrYjrYjJ
-	 wzMa1dJmh2+uieXoFBGpczbMbuR8Bw8OW0htj8A/G31Rb4DrQaBspqrXwqcuGsN3qQ
-	 Wil15qgn+ulAg==
-Message-ID: <2e59f6bf-d24c-481f-bf06-3065c4cb51d8@kernel.org>
-Date: Tue, 1 Dec 2026 18:50:49 +0100
+	b=kbN4g6lSretIq8PXfdasGW3bmz5fatoR1tIEV2ZK65JqKzHWI+AhuPOAs6G+Ax6Rc
+	 extFpPvSHu7+nJwVCotQaUjyTZ2C6qXic/2FFmHPpbcFjqr6FGWoL89zAoW65yJPJ7
+	 D8Jkb2Nn0BC27OxsaZn7m0A265KO0r74s11fskgQ4+XWobyZkkaJVWlFN5lUm1d8dX
+	 qtMXB1NiWEhGA0VuMP+VUfZRh/T1pQH4ftR7qCr9yKY1jIJ0MHX+wanRIeBneLpown
+	 pW2t0t4w1hhT4bjB8HtRVzFJgzA6mqcYytYxAtY7AzOFm0KOGZp8kF+BHW2mwX8tKo
+	 sYc/HBgSDBwcw==
+Message-ID: <f53ea242-be39-4031-b860-f7c4f7b1c11c@kernel.org>
+Date: Tue, 1 Dec 2026 19:03:13 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,40 +52,23 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/20] mm: change behavior of pXdp_get()/pXd_page() in
- compile-time folded pgtable
-To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
- Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
- Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
- Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
- Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Jonas Bonn <jonas@southpole.se>,
- Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
- Stafford Horne <shorne@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
- kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
- Muhammad Usama Anjum <usama.anjum@arm.com>,
- Sohil Mehta <sohil.mehta@intel.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+Subject: Re: [PATCH 1/2] mm/huge_memory: set memcg_data before a split page
+ leaves the folio
+To: daejun7.park@samsung.com, Andrew Morton <akpm@linux-foundation.org>
+Cc: Tao Yi <escape@deepseek.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
+ Zi Yan <ziy@nvidia.com>, Matthew Wilcox <willy@infradead.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, linux-mm@kvack.org,
+ cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261104-kpagecgroup-split-v1-0-f70e947fec85@samsung.com>
+ <20261104-kpagecgroup-split-v1-1-f70e947fec85@samsung.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -132,23 +115,147 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+In-Reply-To: <20261104-kpagecgroup-split-v1-1-f70e947fec85@samsung.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/1/26 18:07, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expand to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
+On 11/4/26 10:59, Daejun Park via B4 Relay wrote:
+> From: Daejun Park <daejun7.park@samsung.com>
 > 
-> This issue was recently reported by Christophe Leroy [1] for ppc32
-> preventing further code conversion to ptep_get()/pmdp_get()/... helper
-> and the same behavior can also be observed on arm64 when built with
-> 2- or 3-level page tables
+> __split_folio_to_order() copies memcg_data to a new folio after
+> clear_compound_head(). Until then, memcg_data of the first tail page
+> holds the folio's _nr_pages. page_cgroup_ino() can see that page as a
+> folio in the window and take _nr_pages for an objcg pointer. Reading
+> /proc/kpagecgroup as root then oopses while folios are split to
+> order 0.
+> 
+> Copy memcg_data before the smp_wmb(), as before commit fa23a338de93
+> ("mm: separate folio_split_memcg_refs() from split_page_memcg()"). Add
+> the paired smp_rmb() to page_cgroup_ino().
+> 
+> Fixes: fa23a338de93 ("mm: separate folio_split_memcg_refs() from split_page_memcg()")
+> Reported-by: Tao Yi <escape@deepseek.com>
+> Closes: https://lore.kernel.org/all/20260907124001.1544655-1-escape@deepseek.com/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+> ---
+> Tested on x86_64 with KASAN (7.3-rc7 and mm-hotfixes-unstable) in an
+> 8-vCPU QEMU guest: six threads read /proc/kpagecgroup for page 1 of 64
+> THPs that debugfs split_huge_pages splits to order 0. Base oopsed in 6
+> of 6 runs, 4 of them within 1.5 s. With patch 1, 8 runs of 300 s had
+> no oops.
+> 
+> Before 7.4, page_cgroup_ino() and folio_memcg_check() take non-const
+> pointers, so a stable backport needs "struct folio *folio" there. The
+> hunk applies to those trees without a conflict, and the build then
+> fails with CONFIG_WERROR=y (-Wdiscarded-qualifiers).
+> ---
+>  mm/huge_memory.c | 17 +++++++++++++----
+>  mm/memcontrol.c  |  9 ++++++++-
+>  2 files changed, 21 insertions(+), 5 deletions(-)
+> 
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 14599d0fff..adc5a47ee7 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -3768,7 +3768,19 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+>  		if (folio_test_swapcache(folio))
+>  			new_folio->swap.val = folio->swap.val + i;
+>  
+> -		/* Page flags must be visible before we make the page non-compound. */
+> +#ifdef CONFIG_MEMCG
+> +		/*
+> +		 * In the first tail page, memcg_data still holds
+> +		 * folio->_nr_pages. Lockless PFN walkers (page_cgroup_ino(),
+> +		 * page_owner) read memcg_data once the page is not a tail.
+> +		 */
+> +		new_folio->memcg_data = folio->memcg_data;
+> +#endif
+> +
+> +		/*
+> +		 * Page flags and memcg_data must be visible before we make the
+> +		 * page non-compound.
+> +		 */
+>  		smp_wmb();
+>  
+>  		/*
+> @@ -3803,9 +3815,6 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+>  			folio_set_young(new_folio);
+>  		if (folio_test_idle(folio))
+>  			folio_set_idle(new_folio);
+> -#ifdef CONFIG_MEMCG
+> -		new_folio->memcg_data = folio->memcg_data;
+> -#endif
+>  
+>  		folio_xchg_last_cpupid(new_folio, folio_last_cpupid(folio));
+>  	}
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index 84f4a8fd4d..c244d56446 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -375,12 +375,19 @@ struct cgroup_subsys_state *get_mem_cgroup_css_from_folio(const struct folio *fo
+>   */
+>  ino_t page_cgroup_ino(const struct page *page)
+>  {
+> +	const struct folio *folio;
+>  	struct mem_cgroup *memcg;
+>  	unsigned long ino = 0;
+>  
+>  	rcu_read_lock();
+>  	/* page_folio() is racy here, but the entire function is racy anyway */
+> -	memcg = folio_memcg_check(page_folio(page));
+> +	folio = page_folio(page);
+> +	/*
+> +	 * Order the memcg_data load after the compound_info load in
+> +	 * page_folio(). Pairs with smp_wmb() in __split_folio_to_order().
+> +	 */
+> +	smp_rmb();
+> +	memcg = folio_memcg_check(folio);
+>  
+>  	while (memcg && !css_is_online(&memcg->css))
+>  		memcg = parent_mem_cgroup(memcg);
+> 
 
-I just sent out Sashiko stuff. You sent out v4 just before the embargo ended,
-should have checked there.
+
+Looking at sashiko reports, we have something related (although less relevant
+because  /proc/kpagecgroup I assume):
+
+In page_cgroup_ino() in mm/memcontrol.c, locklessly inspecting a struct
+page via /proc/kpagecgroup races with concurrent compound page preparation
+of order >= 3, causing folio_memcg_check() to misinterpret the compound
+page count as an obj_cgroup pointer:
+CPU 0 (/proc/kpagecgroup read)      CPU 1 (compound page allocation)
+------------------------------      --------------------------------
+kpagecgroup_read()
+  page_cgroup_ino(page) // page = head + 1
+    folio = page_folio(page);
+    // sees non-tail page, returns (struct folio *)page
+                                    prep_compound_page(head, order)
+                                      prep_compound_tail(head + 1, ...)
+                                      prep_compound_head(head, order)
+                                        folio_set_order(head_folio, order)
+                                          head_folio->_nr_pages = 1U << order;
+    folio_memcg_check(folio)
+      memcg_data = READ_ONCE(folio->memcg_data);
+      // reads 1U << order from overlaid _nr_pages
+      objcg = (void *)(memcg_data & ~OBJEXTS_FLAGS_MASK);
+      obj_cgroup_memcg(objcg)
+        return objcg->memcg; // invalid pointer dereference
+When page_cgroup_ino() inspects an unreferenced page at PFN head + 1
+before prep_compound_tail() marks it as a tail page (or when prep_compound_tail()
+and folio_set_order() are reordered), page_folio() returns the page itself
+as a folio. If that page is concurrently initialized as the first tail
+page of a compound folio via folio_set_order(), writing head_folio->_nr_pages
+(1U << order) overwrites the memory overlaying folio->memcg_data in the
+first tail page. Because page_cgroup_ino() does not revalidate that the
+page is not a tail page after reading folio->memcg_data, and the low 3
+flag bits (OBJEXTS_FLAGS_MASK) of 1U << order are zero for orders >= 3,
+folio_memcg_check() casts the page count to a struct obj_cgroup pointer
+and passes it to obj_cgroup_memcg(), resulting in a kernel oops when
+dereferencing objcg->memcg.
+
+
+Daejun,can you take care of this as well?
 
 -- 
 Cheers,
