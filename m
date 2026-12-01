@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111729;
-	b=kWn14D19LL/AEV5305wDb1JiUnlwodyoacqVSElmt4Ezaa3sUEjRjxciKXvcVT9YIFLl
-	 swQWzZe/uwi5ivY1F5z0aTgP9iYPxoxCUBcbB6aIr0JpdZOB5nYfhZITch7V6pn6HRY6O
-	 pEP6Qh0yfgYVapyjSVDW8zaNJLPqlgo7FF6JOcT537MkVrQn1XOIw8bE8gRXp50urONZK
-	 1lbu9r4ODjow6fttYUVmv29+FSVrgD7VkFxtCCRnRcRKQkCSK0nEr76eQqBFS2g9COKK9
-	 MQMYoRm1gG1F8vvLHY/84ApCwlNmTRW/0g2yPL1jSELIpbqyWWrKTOd3qACbOBlBW1w==
+	t=1796111757;
+	b=1/bOyTdQSrn0Y9mYVMgR1EmCS1VtTFIAKEW1eTw1oEkhkV+BljFhxW8f1f9MF5pH0zGD
+	 +GsIOsSQyYcrE2wyOxbzM35Pn0ecJ729Zjl36is3ok2x0x/9c8c3MmWngU055PGcAjxw1
+	 dFBNGCSjyog5IW06YJ0K00F/xK5/SxtAZ1et/zV4HDWhWwkj2dujl8pQQwNNdTacLwjN8
+	 1CdZATu2BChU3wZzWtjq1McnC40yI5/p+BWcr9XI3mQLFnajeObTvkYM3Fdc50XQnquU8
+	 yvFjf56dEAqD9ztuuD1Um9ZtSd1uVXv/zZNzRY4M29xDBnz8NtU/oZUgOyLYucSlatQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111757;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JW4E+WL2Z2aO33NqfBFQXiqcZbpB26k9Z3PGhTGWYKQ=;
-	b=EvjNlhi9OcUOxRk0wWcLY6210sjFIBevPgMxCsw48WWV434pDpKv+FUJbVjz2QGIWeq+
-	 NF4OevJ+9HeUIlXxJG+V2GaFSFA9Piw1gAiP4hFLKGStxVeqGVF4I9C49SgsFRCDgltMa
-	 fJjqdh3l1HahD1t8dofHOXrfpb/EltgHocX69RMOyQZqy3m10gOToFq7aPNx/IVJxxZ7o
-	 g3a1MfepUKYOx4lwGK76cRIh9MsxTJIKq9FUY3xTcWLabtb++zZFn7/0rxTcDqN5qqldr
-	 uMxoWOLabzHCXzUaCLoYx0LFeUO/bpinS/9hiHVJXwFPm474WOYRxPPBsEGAlZWU3wg==
+	bh=YmGGf8n+gnNM8Ew5ZnBcjBj/e7IDiwJ5EdfpqwKK60o=;
+	b=asOtCRfMrnZe+2sFImMyJbAPidKVZAXuqS14V6xsh9+ke+Aan3y/VNJhNcq6S/Aj4hjo
+	 KPcIeii8Q4HxCj1LdQgho8YkKKiTz4aQmOU7rb9SPeyVOEabCQ2o1pMyz00LUiUpwwf7G
+	 /FbeaOsa9IDqFjb+zrTp6Y5QxH7My8fhTKM2tIR01Du4WG6CZC8cx5RTcnElHhEh5uStS
+	 /2dP9nAALpmzXhYzcYdEvgLIW1HjILtp+fxycdylRHjCZzUDsA+qZk6pIycf0Qt6Gu3JA
+	 Sv+2wgyX7qsuYlzpJseBk1+nuQ2AEfqH8Uvksi7SyPN9GSvp5hl8BrB3ewC9ac9/hFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="eoyaT/vy";
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=alKp2rCF;
 	arc=none smtp.remote-ip=209.85.214.176
 Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC3A606A320
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 07:55:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CC3A606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EC7606A325
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 07:55:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43EC7606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eoyaT/vy
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0481b35c9so66548035ad.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 23:55:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=alKp2rCF
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f052ae3c86so62432335ad.1
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 23:55:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796111728; x=1796716528; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796111756; x=1796716556; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JW4E+WL2Z2aO33NqfBFQXiqcZbpB26k9Z3PGhTGWYKQ=;
-        b=eoyaT/vyrxhcUDpPwG4QHNwVrJkk1aDlOxgmZXUbRur1m0sId5+Aosn20CSOnBDFuU
-         pQffOPwx3SWRl8rrZ0/ugAfHHcG0vK+OkEHktusEuwihvGGyHC2Iq6sZ9kMN1CYVv6rG
-         CFvOymsf108N/sjNRzd2sLQy7nYt8JRnlS02xfo3og2NjR36jlaZcNMg2JiYcWuJa5hK
-         bi4WMPmf8UdhfFVSi+rxhmXjM8sZRKYGj3G2TDUCZHW+Y0Focfm9jP5OzlImSymHEA1S
-         kkER0UPF/pGJ0MNv6cNqdi8ydoqtlPLPr3wbH8bFzZamLNbojv4lFoQqisDqyQUcCD14
-         rzzQ==
+        bh=YmGGf8n+gnNM8Ew5ZnBcjBj/e7IDiwJ5EdfpqwKK60o=;
+        b=alKp2rCFC7hdDXKcZYb7WoTYC9ONly6mODLd3hjqunvH+dadFdQ716f0E5SneteOQU
+         qeP/8n+ZOWCJOn3v6pIVyIaente6xwTOX4jSY/rrfBbkvvGHr6y03/VQw1HhbAuKmB0Z
+         /lSFY6ZloesYmNJ+5gGBKtapy2WgQMekQZJ+r7A6vJHoRcgUnDjMk1f1urEM4ale7BuV
+         ui1PdiNqFHiMTJYLKMxyIT3eOzdoLgMkgHC2mnOuweyYI1OostTsXXv+b98T4JbDl1gV
+         Q9AhluqEmmwkd0RFLBwBUB8n9/2DNQg0ot9wXUm7bNY4tOADFaRzbcXAheDs9/pyJPZ7
+         AOwA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796111728; x=1796716528;
+        d=1e100.net; s=20260707; t=1796111756; x=1796716556;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JW4E+WL2Z2aO33NqfBFQXiqcZbpB26k9Z3PGhTGWYKQ=;
-        b=mtW08g1wsDomGBPxRckwzXf5kJKGlcjRvReh3Q1BOnvEsKVsjJfzMDr/9RXH9ZZp8l
-         dTFDtqvJFiDKklBasxZSSg6L4+DFxl4NXeOT0Pd0LuvjBEOCpq78QyuDwc0EonPdkD97
-         bvtQzcFSSiQRaBT9EzlF/aqejHMRUPF+vOrMfxwss+hrVm8HFybJ2g58xiHs+AZ1yq6k
-         EQdknsMU9BSK3y1tKO9G2s9Uc7IChzPg4EpteqqtTnyioszAh0J8iov7F8O0CtmJHaSC
-         DyvzVbBnvIREqJhSeUwwOnOLr4oA52TYoDEhoPzCSvzSP7vshQljJK/BdQnYiy701+hs
-         EMzA==
-X-Forwarded-Encrypted: i=1; AL+hErE+W8cfL+3KMPHfCSZ8/UPYBWxSrhxqroPzbhb2Skj1Ykea73WtcbZCZ86HezGzR4eHuKai3K4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/AwMfTKiWMONlWvt2zbQn1EYC1m9btzQqd7PdykdtiLzUQBIx+
-	jyN44z49qFVznTEwK54goL8e57LOQLFf3x/NuxSkI/xovzQqMPDYzveG
-X-Gm-Gg: AZFdTZe498TRYe5sS1hMLv+tXhNnD9bsc5P2BB3bT7JdXZ0g7cmLjHOTyyfsAe3iO+W
-	5wkSrJsSYUezQ6hTiHha4BKsdi5ifik+z86vccgWZqKm8v995qwFpLPqyPIs7TB+JZ/PhPY5TYT
-	lQCBM7WifQBoqOlJ7gj/7/PrTz//3At/N6ycb3jJfJ+CrplAoJcQZU8ZpAxRCzHZDCR7BWdTS/H
-	cyNqkAQjDrBrkHGbHLaDYDisOptw5KGs+hyiZTiGPiJ8PmwJVoWMF800UMntykDHyttwXELEm0j
-	MRjZbvn8HRwndY9qF4H/DqXC3Cy/FpQWTcMkJxGZP21gsXfTjnGOk40z9vmev7qnCw1wbEPu/7Z
-	3mcGNslznGm3pxI9Js8WopuTrUpL0QedU8CAiV3ShuA6jBQ8S7pqxjY6X7DhspJLozZR8Pr3Tsw
-	KhmoSbEZTzOn3FZsvFTAbSMT9vYyUmVL76lrHvT3Wwg6wciFK5uFgdG2Alx1uEoMFL8rHtbIZmS
-	TmLpwQdQrzb6RR7u9Px/L2niKoQrnmmUYyURelxiAKWpdsNypktbhsHXytpkV/rTuj92bJPr0cl
-	5vzsLq3Icp2Y6Cbs2mBl0dItVzFg
-X-Received: by 2002:a17:902:e847:b0:2ed:294c:2b9c with SMTP id d9443c01a7336-2f03f242559mr314149845ad.51.1796111727801;
-        Mon, 30 Nov 2026 23:55:27 -0800 (PST)
+        bh=YmGGf8n+gnNM8Ew5ZnBcjBj/e7IDiwJ5EdfpqwKK60o=;
+        b=npewxh+r78WPSm9zvVlujFvoWDzeqRHXbrBEnV3RnjkmFuSstZ1/vkrmMT3Np0afzT
+         mV+VuIOXhBe2tkL8zMU1Q45EMnGEydh0hMxGj9OCwGZ5fkkhwgwOw3RSHTBHMqiLD7hj
+         0XvSC1qG6rq16SM16/QEm8D2yyPchbyvVprl8bcge46X0/zEwaGU6caHeFXo7ENIdDzm
+         iZY2dzTCHvZWAeby10G0yZNYIuPmFFGmmpI0XiOVdEkWSLTAo1KU02NPYjzv0VuSiSae
+         Ofb8eyBwbG0TiKm0Fme7lGj9Dpwh85Ie+rL9FzwVuj+n/R0HLw2I6rbgGUqVH5cKmp7v
+         1Eig==
+X-Forwarded-Encrypted: i=1; AL+hErETEhbJxOEcSYmqWBv/6vKWazR4mc22Y0yO4u0HnRQ9mN1lzwiuqOnm4fskwmcC+Z3YJMzh0ww=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/pr5qTjA2PsPU45a+lfhRdtgvl9Bw9gBitgdL/We54s++lqRg0
+	VPW17b7nk5us/9ltExl7XAb4fcY+PGs0Dq22kCLTZwfQUyzjOaBf4MK4
+X-Gm-Gg: AZFdTZcq5L6QMAhL6nQNiKxG/MCuyCZ+0QSqznqd9qmmPXjDjuoVOxLL+K8xoj9T3gU
+	HGJlUItqvUPk7cheFO0N5yIHf9WFG28FpzXQoPANwTGObVkyB/TQynTGbNZq2nb2H8adIynR7rZ
+	MYEjP5bl12/iDTMZx2stmsL4C0lC53n2pY+RzZhElfK1embBECTAkP1ccmwQR/PgG5qyJwnbyxI
+	xP2aCyYOs/BWbBtQUOFFdprSZ6iArTDu5uQc4xYp0IVfNf82IiknKQzK1XOtQmxkJ823vq0CdC+
+	Be8xbDvCI4GbhviVYpMfsktuSI37Cebd+gJ/h+NB1SFdtiGdX87AIc6R75V4gwVAYPDlzkeLmx5
+	25E+61anEdtxGrU4MkZWO5EbwSgj2ssQuEAi4zU+tB0azQ+HErUvllHNSh1bTMTBCNvkvPPXk26
+	h4T3TWMS63zNS0gbKyPVivRpXrYo4Xt1gG8nYENMhkKazaDDSVMldydmxTjZi9eEaeHTINurmbj
+	TZ/sFlGh676+YQmKsGKrErQMDjb6oe8plaIq5ZxQ+ldp2VKalF9ow4BBD8wH4taeutQTXNKPpse
+	bJ3EMgl9ouzSwF4FUBqy41u10m5b
+X-Received: by 2002:a17:902:f609:b0:2e9:cd03:b432 with SMTP id d9443c01a7336-2f03f1feec7mr340537095ad.60.1796111756472;
+        Mon, 30 Nov 2026 23:55:56 -0800 (PST)
 Received: from Mac ([123.215.20.10])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm142228235ad.69.2026.11.30.23.55.25
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm142228235ad.69.2026.11.30.23.55.54
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 23:55:27 -0800 (PST)
+        Mon, 30 Nov 2026 23:55:56 -0800 (PST)
 From: Jiwoong Wi <dwdnlzj@gmail.com>
 To: Chuck Lever <cel@kernel.org>,
 	Jeff Layton <jlayton@kernel.org>,
@@ -89,12 +89,13 @@ Cc: linux-nfs@vger.kernel.org,
 	stable@vger.kernel.org,
 	bobtobabz@gmail.com,
 	Jiwoong Wi <dwdnlzj@gmail.com>
-Subject: [PATCH v2 1/2] nfsd: reject LAYOUTGET on non-regular files
-Date: Tue,  1 Dec 2026 16:55:01 +0900
-Message-ID: <20261201075502.22214-1-dwdnlzj@gmail.com>
+Subject: [PATCH v2 2/2] nfsd: reject LAYOUTCOMMIT on non-regular files
+Date: Tue,  1 Dec 2026 16:55:02 +0900
+Message-ID: <20261201075502.22214-2-dwdnlzj@gmail.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261130070511.65684-1-dwdnlzj@gmail.com>
+In-Reply-To: <20261201075502.22214-1-dwdnlzj@gmail.com>
 References: <20261130070511.65684-1-dwdnlzj@gmail.com>
+ <20261201075502.22214-1-dwdnlzj@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,65 +107,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-LAYOUTGET expects the current filehandle to identify a regular file, but
-nfsd4_layoutget() passes a zero type to fh_verify(). A client can obtain
-a directory delegation via GET_DIR_DELEGATION and use its stateid with
-the matching directory filehandle. This passes the filehandle match in
-nfsd4_preprocess_layout_stateid(), allowing an RW block layout for the
-directory.
+nfsd4_layoutcommit() passes type 0 to fh_verify(). An NFSv4.1 client
+with a session and a writable directory filehandle on a pNFS-enabled
+export can send a reclaim LAYOUTCOMMIT during the server's grace period.
+The reclaim path skips layout stateid preprocessing, so a fabricated
+stateid and no prior layout or directory delegation still reach the
+layout provider. This is not a valid protocol reclaim.
 
-With a nonzero minimum length, the block layout provider asks the
-filesystem to allocate the requested range. On XFS this can create
-noncontiguous directory data blocks. A later CREATE can then index beyond
-the leaf directory bests table and cause a two-byte heap out-of-bounds
-write.
+For XFS block and SCSI layouts, an empty extent list and a last-write
+offset in a mapped directory metadata block can inflate i_disk_size
+beyond the 32 GiB directory data section. A leaf directory can reach
+about 32 GiB, and a node directory can reach about 64 GiB. The bad size
+survives remount; later growth of a leaf directory can trigger XFS
+corruption detection and filesystem shutdown.
 
-Check the dentry type after fh_verify() so its security and access checks
-retain their existing order. Return NFS4ERR_WRONG_TYPE for non-regular
-files before any layout provider or filesystem callback is invoked.
+Check d_is_reg() after fh_verify() and before invoking the layout
+provider. Return NFS4ERR_INVAL for non-regular files, an error permitted
+for LAYOUTCOMMIT.
 
-Validation used an arm64 kernel with 64 KiB pages, Generic KASAN, and
-lockdep. The full kernel built with GCC 13.3 and CONFIG_WERROR=y; the
-changed object also built with W=1.
-The unpatched three-block directory layout trigger reproduced the
-out-of-bounds write twice. With this change, directory and symlink
-LAYOUTGET requests returned NFS4ERR_WRONG_TYPE, while a regular-file
-LAYOUTGET succeeded. The CREATE following the directory request and
-NFSv4.1 mount, write/readback, and unmount tests completed without a
-KASAN, Oops, or panic report.
+An arm64 QEMU server with Generic KASAN reproduced the directory size
+change from 4096 to 34359742464 bytes. A clean remount retained the bad
+size, and xfs_repair -n marked the root directory inode's size bad. A
+subsequent CREATE workload triggered XFS shutdown. A node directory's
+size also changed from 139264 to 68719480832 bytes. No KASAN report was
+observed in these runs.
 
-Fixes: 8b99f6a8c116 ("nfsd: wire up GET_DIR_DELEGATION handling")
+With this change on nfsd-testing 3c6328ce3297, the same LAYOUTCOMMIT
+returned NFS4ERR_INVAL, the directory size stayed at 4096 bytes, and
+48 subsequent CREATE/REMOVE pairs completed without a KASAN or Oops
+report.
+
+Fixes: 9cf514ccfacb ("nfsd: implement pNFS operations")
+Fixes: e0963ce53b00 ("NFSD: Allow layoutcommit during grace period")
 Link: https://lore.kernel.org/r/dded948f-dfdb-4919-aae1-bf84147bcd72@slotpi15m67/
 Cc: stable@vger.kernel.org
 Signed-off-by: Jiwoong Wi <dwdnlzj@gmail.com>
 ---
-Changes since v1:
-- Explain the GET_DIR_DELEGATION prerequisite.
-- Correct the Fixes tag.
-- Add a separate LAYOUTCOMMIT fix as patch 2/2.
-
-v1: https://lore.kernel.org/r/20261130070511.65684-1-dwdnlzj@gmail.com/
-
  fs/nfsd/nfs4proc.c | 4 ++++
  1 file changed, 4 insertions(+)
 
 diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
-index bb149a3e9a..92a92b3e6d 100644
+index 92a92b3e6d..6c5656e148 100644
 --- a/fs/nfsd/nfs4proc.c
 +++ b/fs/nfsd/nfs4proc.c
-@@ -3082,6 +3082,10 @@ nfsd4_layoutget(struct svc_rqst *rqstp,
- 	nfserr = fh_verify(rqstp, current_fh, 0, accmode);
+@@ -3161,6 +3161,10 @@ nfsd4_layoutcommit(struct svc_rqst *rqstp,
+ 			   NFSD_MAY_WRITE | NFSD_MAY_OWNER_OVERRIDE);
  	if (nfserr)
  		goto out;
 +	if (!d_is_reg(current_fh->fh_dentry)) {
-+		nfserr = nfserr_wrong_type;
++		nfserr = nfserr_inval;
 +		goto out;
 +	}
  
  	nfserr = nfserr_layoutunavailable;
- 	ops = nfsd4_layout_verify(current_fh->fh_export, lgp->lg_layout_type);
-
-base-commit: 3c6328ce32970f15f882ff3c6ab1b1648723b000
+ 	ops = nfsd4_layout_verify(current_fh->fh_export, lcp->lc_layout_type);
 -- 
 2.50.1 (Apple Git-155)
 
