@@ -1,54 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796125800;
-	b=w7fSjwvF8jB5pDRMHkmI60GvHLnj0GlWVDj8Y3veZb3QSjUVrsBa603RoEfc3/c1Qm5j
-	 gkkud9mSJ/GKtSfd20KRxYRkp+8iIBvPy2Zbt77tEDHWdcXCT4vXG7m4z16J/FKe7w748
-	 Olgq/ukBkJVNRB7M4UJ09uq2xeNDA7r8YMwsmZt6YxvqnWsofgDjZFLVRVTxMtuyQAQxS
-	 XtQBHuzMaX3//s2AXi2l0tDEbbgnDsDCJX4AZva3uEpU1inhFAoYhvy57bMbhhwYoncfM
-	 yn5UesE38u8mNx7lRuvDb4DIAevqyMY8wUCoaPrVQzzEecx0cueTUiwVNyZxilDi1ew==
+	t=1796125845;
+	b=Q2yW+zjpPftFBZmaza7iCsLM0ADDWcRXRIvEVUua+S1wSIxXeXo+2QCrNSxJEKLBiyzg
+	 3TqaOYz2TUsdBmAMPIIbXfr6t5aFMyxGgVW8rzDEorQwK/OO2rMyCrirDGlorAnuk7qm8
+	 DHCbYsRRW8e60+pvECV6+7QJM2PJQCWhLcDvRA9CAfTVLyMGBphdx97NQtwTfVmQRnMqZ
+	 acH/vQSUkBdwmGcTeLN1U2dj3JaT3/airwRTKyRwQNzGqH+PAhe741Igxd+gLFMOsTBFn
+	 8DIJqRZFc2k8VCajqByU1yXhz6XaP9uE2t2aqAnGcHdcjdcSxlho5v52j7qiP1hIuDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796125800;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=2MRJd6rEYK6BVgR+4anjEAKollKbo9cv71naWDv9p5E=;
-	b=yDFqRer1SUPXYeWY+0hNs9Zci6Mz+Rwrh/z2SCJd7nLE5LjyweOgmrw3ue+1Vn0D9ASw
-	 I3JGe0W/uB5rf3wnxrwjiasNMc9d6eIL2GIHJZK6WPtt5lRnQxPq1PRZjMEW/r4MZ0eq9
-	 TXtRCznR5HxSwBL+noq83G5B1GvyYe8EGlDgNZCWmA4YobcpkbzNUpQv+tTbZkXUY6e04
-	 t/nz8jc1utqyJDv6n5lm9fCEAq7H3+XFF6SpPtIJDyS5Iy+jDGCId9J0uTeynqyHuK+BP
-	 v1d/pYfWehRZAvqBwJhKghxshOdWmuIRtKVbuqGUYaRH4K1bhDfttk0INyKsIbUtfGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796125845;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WzBqMHl5hTPg9hOVp/hUJOFyx0nxTvShUBVLfnZ5HYA=;
+	b=1R8B4zjxGnTR97bP7It8wi/N0+tepzbgD2I93wrrKdXf7Md3sjOj+XdJuTxH6cw0h32o
+	 U8T7yh/J1D9XQcAOkNvxzgudCPeNzvpzXd4ulhFtjwypP8p5SlBiqPkn3KkbcxXu/J4pB
+	 XgKflCChRCIP8C6oNGIJlg2AICF3GhbUW/cLioIBh3trrdWTGmVOq98S4wfoVLaYvUy+T
+	 q0o3t0MdnsgGsYDV7T9TTotvTaUaMbE4vAAWKb+8E8B4WL6BirFjS6uDqXBuU1lKRUXbB
+	 UVyOD/Tut1gYsy+5IGs8GNP5jt4a364iMCld2OF4/TgZwJima08KdRr8CqM8DeZWeDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KqG/ReK7";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V9Wch6xA;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48491606A320;
-	Tue,  1 Dec 2026 11:49:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81C61606A31A;
+	Tue,  1 Dec 2026 11:50:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81C61606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KqG/ReK7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0C951F00893;
-	Tue,  1 Dec 2026 11:49:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796125799;
-	bh=2MRJd6rEYK6BVgR+4anjEAKollKbo9cv71naWDv9p5E=;
-	h=Date:From:To:cc:Subject:In-Reply-To:References;
-	b=KqG/ReK7keEqSVh37hPy1BE9orcbfW6fhMPf0lJ1BgQ0A3OKPPgDJYCpg1QpXJTcs
-	 HJZG+ALfWhGQ3f5kzBs3mqZr9SCTk+J/ivJ8UE9fGgD3zVQxC2bKzuSMCqJMgkmcuU
-	 B0fSdXvqegbDHjFBavPgi7fpkQdaoWsFKZ/4ZY3bh5Ahd1QSnnGqDihY3eVzHe3Ou2
-	 oSQELy4xKyqNMh81ylL/k15niyXmwWqp9e8Cfk5wPg8ptPgFq9Xzgcx6xAfCPdVvuT
-	 vYa/FgYCxL+lVUB8VuSUEYO+diO2gcRFTnlCRI/NhyH2Q+hDGRbYgY40Ha7Q+LDB4d
-	 eoN+exZrGcCrQ==
-Date: Tue, 1 Dec 2026 12:49:56 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: Tristan Madani <tristmd@gmail.com>
-cc: Benjamin Tissoires <bentiss@kernel.org>, linux-input@vger.kernel.org, 
-    bpf@vger.kernel.org, stable@vger.kernel.org, 
-    Tristan Madani <tristan@talencesecurity.com>
-Subject: Re: [PATCH v2] HID: core: fix device cleanup on allocation failure
-In-Reply-To: <20261007162808.373024-1-tristmd@gmail.com>
-Message-ID: <q38q8orp-sp32-r5nr-4686-9n8r878s5rp4@xreary.bet>
-References: <20260904080524.3872926-1-tristmd@gmail.com> <20261007162808.373024-1-tristmd@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V9Wch6xA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796125844; x=1827661844;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=WzBqMHl5hTPg9hOVp/hUJOFyx0nxTvShUBVLfnZ5HYA=;
+  b=V9Wch6xABgexUazseyhYFSx/UcNcfqsB0bzLrvQqhEjM6RW9S5U+7++G
+   5z5t+rgbEUbq5PkqqH0bD/Lr19Q51/I59WEaJwLcBxfH1mWACehjvOM9T
+   a0SU0yj49z0teuYbdi4q42XQ/s+CXKDvlPbpXrxh9RKCUFVu0hjv3d4aT
+   oqoMYAwyEYVsX0T3PGsfwUdLnbwRHOwAHQcqOrme/mkAOdI9I4iv5jyO4
+   s+cBsX3QzeYEEgAcyiQbyo0+LFszP5kyAQYXBRjw+yBvd4je6hlQP/goh
+   E/hoIm/PqOCcuodPfuC3afdFyXnFHuZMlPXzur6Yeknid0S2oKt1B12gH
+   w==;
+X-CSE-ConnectionGUID: 3rY9NcnwSiqLKkMTbSMA4Q==
+X-CSE-MsgGUID: hQZ+ELsvRIGHQpAFct7A3A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5095532"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="5095532"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 03:50:44 -0800
+X-CSE-ConnectionGUID: EipBq9kaTN67cyFQCi9rKg==
+X-CSE-MsgGUID: y9USrbv1ScuMEXMpT1r1bw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13165830"
+Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
+  by fmviesa004.fm.intel.com with ESMTP; 01 Dec 2026 03:50:43 -0800
+From: Daniel Byrne <daniel1.byrne@intel.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Daniel Byrne <daniel1.byrne@intel.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	dmaengine@vger.kernel.org,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Dan Williams <djbw@kernel.org>,
+	Ruoyu Wang <ruoyuw560@gmail.com>,
+	Zhejun Huang <zhejun_huang@linux.alibaba.com>,
+	Changyul Lee <lcy8047@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/4] dmaengine: idxd: list a new channel only once it is complete
+Date: Tue,  1 Dec 2026 03:44:22 -0800
+Message-ID: <20261201114422.2065206-1-daniel1.byrne@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <aw3q5MfjV60Y6WHg@SMW015318>
+References: <20261130195203.1901143-1-daniel1.byrne@intel.com> <20261130195203.1901143-3-daniel1.byrne@intel.com> <aw3q5MfjV60Y6WHg@SMW015318>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,39 +90,21 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Wed, 7 Oct 2026, Tristan Madani wrote:
+On Mon, 30 Nov 2026 21:30:12 +0000, Frank Li wrote:
+> Use sperate patch to add APIs
 
-> From: Tristan Madani <tristan@talencesecurity.com>
-> 
-> hid_allocate_device() calls hid_destroy_device() in its error path when
-> hid_bpf_device_init() fails.  hid_destroy_device() invokes
-> hid_bpf_destroy_device(), which calls synchronize_srcu() and
-> cleanup_srcu_struct() on the SRCU structure.  However,
-> hid_bpf_device_init() returns the result of init_srcu_struct(), so
-> when it fails, init_srcu_struct() was called but did not succeed and
-> its failure path rolled the SRCU internal pointers back to NULL.
-> Dereferencing them causes a general protection fault.
-> 
-> Use put_device() directly in the error path to release the device
-> without invoking SRCU cleanup on the failed state.
-> 
-> Fixes: 6cd735f0e57a ("HID: bpf: protect HID-BPF prog_list access by a SRCU")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
-> ---
-> 
-> Changes since v1:
->   - Updated commit message to clarify that init_srcu_struct() was called
->     but failed (rolled pointers back to NULL), not that it was never called.
->   - Updated code comment to match.
->   Per bpf-ci bot review feedback.
->  drivers/hid/hid-core.c | 6 +++++-
+> New API should use prefix dmaengine_
 
-Applied, thanks.
+Hi Frank,
 
--- 
-Jiri Kosina
-SUSE Labs
+I can do both in v3. One preparation patch adds the two helpers, as you
+asked on patch 3, and the two idxd patches only convert the driver.
 
+The preparation patch will carry the stable line of the two fixes, since
+they need it.
+
+Thanks for the review, and for the tags on patches 1 and 4.
+
+Daniel
