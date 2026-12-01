@@ -1,69 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142464;
-	b=O3UIUU+YW9olpxTKr7O+iozMATXw3ivCjePhAP0gTtls/IoWyjjk92PkitLfw4GxeZIp
-	 2450oiZkF2Hrq22ylhc/02TReJwh0QNWy+pyq5gU6CEOBg8Ck7qA+heYs9hKjFkG8QMw6
-	 qYo8nYk0PV1t6GEpL4N4OcB0vu5ds2MI1Yl/3A0QoNX9lXkGpRSr598A+e1/8P3wpXsb3
-	 h5ZTBBIgsVDuPpOhxkwlkke8Yrywk7HYo0asEPynNHGqk1I4u3I0ylq0KWaBLR6tQVz5+
-	 jm7k/NRN+C7X2izpRNQzwo8zFwnUxzgoTMdWT2KL6LHyo4QXziHpiWAFb3PJ3LUf66Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142464;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=g69rfnw7fbzjxRdUZozjjnpN3eU6AegZTBkos5KkbVo=;
-	b=OHeOAKW9fSJLvg8ubXwZvBFG6sA6kCJrx5Nhc0kfsmfQdAstlg0IDoYvSTMkrNWu7SbI
-	 w31xSny5hlP2HEI1cuQnfdB/FBWn1pEM1YRpMxyeG36c8uEiV7G8qT8r/1EAs/xBbEHmE
-	 qlQSKRyQ2Or1q4F/UkfyPKnRsuNbsquwWSh+xn/z9czHcthHQyB95tAJokvi9KstrfdwS
-	 0u8ogzDUEDofBm0lgjgkdeNAbLGq593h4hiATmoQMiRcHYAnGVLXSL7OBIjKwCzjFtQCc
-	 td4cXbEE2XVzm02l+7yyf+RYKXbmvIzzEwii8T26lYedBhujLB6D2VpOlB9Fyt2owDA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=dEXpFETl;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.108
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796142482;
+	b=LxPJ1CE9rQB9ehe3obQhcUwPWPmlKtDUKxVyxXhKuGSdEwTQQlWrD6qmGv/e3nQdxOCV
+	 zbEFIqB58vJp23H89NG7cebpiqOPlTSbl1cWIY10g4LfxstOYv6kF3F5oAE7ycxapnCUm
+	 G9Or0MyANpWNIPqPBkw4ZXpbQ94Zn9gR1FP+otAU3l1Nj/0EDBU73fXojRZ8nAmCtIBra
+	 2REneLZAM3UeMpXsEPxqFhQheCRyt2ort+JZi/f5kKpRwaxRz4FFiSo/R61vejy1wBQn+
+	 J4pycKIq1aOk05JMSnPVOz7HhbMxtfUSK2HQhTDlrbmeao1m0G3NyTb67H0PBDGjstQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142482;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=USUXfhjYD06wiheiIKCxH+NP/4wuI6aDXDnM0MsKrzQ=;
+	b=fYSXrujf9MfyPTiVLVh2s2Id6CYeSJQOCOkN09QeYUn1YClwGU74PB8K+VI3vDAdwt8m
+	 TOhPUWTkGrXHGRxYD+4gxkHCWSyrdVtsEX9N91iSgLdf1c1YrumxfjCkubpmz2FuUyM5W
+	 xvSCDvpJdcqFwDIn+0BgglLtL/gY5+yvY80odF6Pcv2RwKb0at4kVI8JSnDfLr1xk8L30
+	 MuaqtaD3zuOKOfMq9YfaXjcMauGHQAlYyzegtZOsXDwLzKDdzRguhyYcMdT1YW5FGifBs
+	 L+/GkownhhOEYJkmuWw1FVLVG0lRsXdT/7QgEdMNWl/eT4YsskK5F1HyMnmYr7L+bRQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=guqVSFtu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.191.108
+Received: from YQZPR01CU011.outbound.protection.outlook.com (mail-canadaeastazon11020108.outbound.protection.outlook.com [52.101.191.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E2F6606A33B;
-	Tue,  1 Dec 2026 16:27:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E2F6606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 112D1606A33C;
+	Tue,  1 Dec 2026 16:28:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 112D1606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=dEXpFETl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=g69rfnw7fbzjxRdUZozjjnpN3eU6AegZTBkos5KkbVo=; b=dEXpFETlbV5H60ho4FDozLtFg5
-	VXYfwu571CN0irVw46K9c8415TNspiUIgecC65Q/bHjStfvEteowiL5FtO5MgPK+CyadrTyUyw5rH
-	XE47n/dAhCea2RuUkhPeSvGYG1/lV+iyl/hD4x41rzTwWhP5LKx1+vYK9tjHhRGV/PEOgpTHqm+Zp
-	5PFPnM/c/U0CIQsQqW3mu13BB2u5yb52pSQOQZkXx9R1HP8y50dyQvK95gPLXEDboywcWGbNG6ZCs
-	NvFzGD3DYxkZOOPUniYcWRwTOPhtySqglUHw6T8twAhCsfDSjIMl+/DuB1BUkzpmQK6JHx8tDl/H4
-	reQEfCWCurcO09eZpUDzUbhCz0OJ7RXjV4u+XIfYr7ii4tYZw86H8HpLp5haH5dVEoSLULeSbCWJs
-	2/MHKkLObTPi7fAF2gXJBoKZ95VpaWjq8WxcCSM9TomSxH14zIxme/yDyb1JHnzWGsgcj2o1TXNB4
-	UmmPzEyxP4FEhr8zN02s+qwF;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xYQhQ-00000000LrI-3ggD;
-	Tue, 01 Dec 2026 16:27:25 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] RDMA/cma: introduce rdma_set_iwpm()
-Date: Tue,  1 Dec 2026 17:27:11 +0100
-Message-ID: <9d31c3e2c2d367582b0b2af7a0988a77cb2a3962.1796142211.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1796142211.git.metze@samba.org>
-References: <cover.1796142211.git.metze@samba.org>
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=selector1 header.b=guqVSFtu
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TycOgAAhNXRkJ0WTn2xIaSyDUk+Zk5jfFJ0RTYnI9r+lZd0OC6J8rNryEMfUHhFZSEq48yqcijl6GgH06Ma2VZ7SZi6MbU0mEoDlhvZueOi9areYwXbiNkJ+GuzaR21Bj4/MchVy8mop60KXDXh8zEUnEAXM/NbQpg5Dhu094cA1tE5N6oCXXy3orlBXXqduU/KMln990r9X7Aa0LV74r7GOlV3FEPhdE3kMsheVSQdTDu7FQinINIh9imPm2+LsnZbmOInLQDCr5xOYTBnH4PULlamCJ7XsE8zHLcgkZ0bzUEqiO2eALy7gWIa8dPp3mz3sxULTV+XAg2vwqcUeGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=USUXfhjYD06wiheiIKCxH+NP/4wuI6aDXDnM0MsKrzQ=;
+ b=iNtHo0tcnJYhPh/X2NicnAulx9Jly69l36t6YMH9nTuH5dMPMWvV/ae9ggwhg6tDENNdtpwbl86BRSso6TuBDpSQzAMEU/91sHmyP0Jih6sq8/W9xImaZaCGIJd/LYIM/BtCkOrpgAYh6/nnWdv42wZ6auEwSqSxcW8V5Wx/tW0E2QeGgw8F03RcxDB5LsShtfy4moEIZ9Dqob8fQO8IsaGr8R77RNUiQHni70U5FOpanVKkQEh9HrMviP4h649xx7ZsVRdYUlgT8aa+RZ6REQQPZX0GNWTmLhIgzXha7shzbW8FIiaSZut26PDepcGE9kHyejgMkzbvlQiwtw8djw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=efficios.com; dmarc=pass action=none header.from=efficios.com;
+ dkim=pass header.d=efficios.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=USUXfhjYD06wiheiIKCxH+NP/4wuI6aDXDnM0MsKrzQ=;
+ b=guqVSFtu7OQ6u7KcDMYxmxdw+BePGSs1aIrx4wVQihdI0b6ghIOlgTNWYC5YzML7Au+23UCfUFS5inPA4lWNZMU6Kbb00SqppSDbPWPDf9hO2a43tCbLKSFXusWq0c9vGG4q2GnpeyEWG9P3DaGqtuumJcUdJ2D+weNQCwBe8ihtdn0kZ7fnRu3pmpHvSYKezJCxNy3aCfOP0eUmRjMo8FxF70c6VxIAS0pTMr0QoGTfoywIF7YExq6uk+NOJ1pIwk5Y8GdPebCG2u8wH5jcfQQ0PeendpxjONuNmb44h/cW+KBC1T8wKjrKevysdIrHENPGs8DwqTIAOqrMdp6rVg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=efficios.com;
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10) by QB1PPF8A95578C7.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c08::25e) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 16:27:56 +0000
+Received: from YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc]) by YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::6b9e:a901:67c5:7ddc%6]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 16:27:56 +0000
+Message-ID: <3afce978-6ba3-4583-8a6c-181c0a8edf70@efficios.com>
+Date: Tue, 1 Dec 2026 11:27:55 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 20/43] sched/deadline: Do not truncate a bandwidth to
+ 32 bits in __dl_add/sub()
+To: David Laight <david.laight.linux@gmail.com>
+Cc: juri.lelli@redhat.com, peterz@infradead.org, mingo@redhat.com,
+ vincent.guittot@linaro.org, tglx@kernel.org, will@kernel.org,
+ boqun@kernel.org, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, luca.abeni@santannapisa.it,
+ tommaso.cucinotta@gmail.com, mathieu.poirier@linaro.org, longman@redhat.com,
+ ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com,
+ shuah@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ parri.andrea@gmail.com, m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+ weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+ cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, stable@vger.kernel.org
+References: <cover.1795771147.git.mathieu.desnoyers@efficios.com>
+ <3300daac81b2483e451bca006dfaa2da5b21fced.1795771148.git.mathieu.desnoyers@efficios.com>
+ <20261130141225.1e78e5f2@pumpkin>
+ <777f6ac1-d7e2-43cf-b9c0-19cd5bebf8a6@efficios.com>
+ <20261130181642.23d46e0a@pumpkin>
+ <f05cca75-04e1-4b54-973d-fa4eb5e9dbaa@efficios.com>
+ <20261201161454.61083505@pumpkin>
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Content-Language: en-US
+In-Reply-To: <20261201161454.61083505@pumpkin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: YT4PR01CA0362.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:fd::17) To YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:1d0::10)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,175 +114,113 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: YT6PR01MB491026:EE_|QB1PPF8A95578C7:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7a7a5c6a-f8ba-4a0b-0b7c-08df4fc80e33
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|6133799003|4143699003|18002099003|22082099003|56012099006|10067099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	AhC2xOdJe7ythxQibZRWyORcyjvd4WmB4NFRzp4SWhUMNMB1OezHIY12abwDop+sCLM+go7inLhH2LSBwqh60UAYa089Hdz4ZIsEdnO1ZFXQ1gFzzzImLFNMxTv4OqB/PesVG22x2nx0L1Zy07dMXcyQ4KOjemKBk6MWW9U9a4DW+Xw2bEIr9Gljw9e0wZ1sFt+IITF5exGiLERtIsfDeTwvuEqEgNWTfTrZJdeaYHsq7poDOwQdNqLUKlJ7AkHmFwylgxxO4Yic1m4MWGw5hnBF4skJ/Y6bvu13D2iKzj6cC71Ctfd3+50vgWgSgUNtcs8sPcmBnlul3CaOMlFBvaNlExMOEIF9w5fv4MPoMUS3Pvl6QvwJLD7cqlAiT6Y/M9EnZS+/lAbYJFyG7gFyUrBGCDNbF5/rKZ49zhjlMZsSSkMlz1qe7wKEetTk8dF9BABcWGB7a2/9Xjc1hle4gXyYq8kSWzHTk4+Ffpw/viO6laKR63ANYhRa8PGVrJrYFRvSJk8bhoXyeM/B3k1vspX/HkKU0IiW5rBEhTKwrm/wTU75BE0aKwopSd7Z1LKWwto7ub+hza4XCjnJV34ocpXbvKEgarDYVrQlydzC70I=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(6133799003)(4143699003)(18002099003)(22082099003)(56012099006)(10067099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?V1J1NVVGejM1ZVRQdXFEaWYwcGRZYng0aE9zTVpUa1Q0WXo4ZnVvOGRXVjRP?=
+ =?utf-8?B?cEFzVnhRK05qM1VBakNtS0JvK05nOW1tU0Z6KysySmpjblBBSEorMmVIWlcx?=
+ =?utf-8?B?MnNnREE3M1RPRTZkZktLaFBRdDY4SjdWV2FKcTFOODdSOGlMcGdqTjh3Tk1G?=
+ =?utf-8?B?a21MTWNHV1lCQmRtTHZPU3pab2dmZUhtWlhpYjVRRFEyMmxXbU9WZTc5aWZz?=
+ =?utf-8?B?SmFEUERTUzRYMGpQclplTDBKMDN6RnpTWElqc1c0M2oycExObENlbExzbzl0?=
+ =?utf-8?B?S0RPNlpIdXBzRkgrU2hBU042ZUlKbHplMGZMYzdxYkJxSXBXVElaUkdQOGRU?=
+ =?utf-8?B?emFZVlhKN0RmTTA1cUxIODYvNTB1YndOUXhBSFRCV05yY3ltOFVBY3hWWExV?=
+ =?utf-8?B?cm5EOHZvWlhYUjE1bmpVSzU2QUZaMkJ5UTh4bVlKM2tBMGc5eUNNcE92QXpq?=
+ =?utf-8?B?cWpPZ3M5ZTRwYXZyNkp2TGRJZ25RMHZKVHNTNTZaVHhOVmUxUjg2UWtZdGZV?=
+ =?utf-8?B?LzNFVXB2RjdsOU5lQ2RkUVpmM2Q0TlpMTlpqTDdUZFFDSkdxbUNiVGgzalFk?=
+ =?utf-8?B?RDFmQUNEM1dEL1ZWVUJEZXZJWWRFb250TC9sOXJWT3VOMHdDQlBnRVBZN0gy?=
+ =?utf-8?B?UjAzb1A4ZVJkd3Y4dm5rekprK09FSGdmUGxnUHhFMEpUdXFmck95d3J3S2Zq?=
+ =?utf-8?B?RFYvTHE3MzQzc3lTa3JRNDV2cUZTQ3lSaGduM0Y2M2xzR2VOVTRyYXNIWEMr?=
+ =?utf-8?B?WURmTzYzSTlvNnR0c3hKcXNYRGJuZ3NMaitneVMyRkNWbVBuYXo1NkpIUlJU?=
+ =?utf-8?B?NnRzeS9nWnpSdHdpNXBSYU81RWREa3Rqd1g1cUkrUzBmcVV5M1JKWG9rN1A1?=
+ =?utf-8?B?Rk9tcE54L0U5Z1BPemdMdjdTM09DNk01MkhuWXNBVlhjT3VhQ0F2UTdJaG0y?=
+ =?utf-8?B?d0ZCUTkrWmZjdVJYc1p1UExXSXp2WVluQUJBZVpoVHZsWkhhYVVXYlhCQ0NM?=
+ =?utf-8?B?NG9TVm1pOTlTVDhjSGw2S3M3V0N0dHFIazFjbUJrTWhTalhUM0FERHd1U3Nh?=
+ =?utf-8?B?cE96cGloMG90NlJ4K3F2ZHBTUldGTktQbFhVQ0RiS0hjUUVtUy9Va3pDdjBW?=
+ =?utf-8?B?amsrL0lON1ZFUHo2TENOMXNUSUZUcHFKYWFvR1Y4dkhCa1M5ZUxMUHBmTXhE?=
+ =?utf-8?B?VVJ1YTNycmZ1MEg1UytxVnh1RzQzNEh5WlFoVGFrOWdDQ05pVzFqcGt1V3FD?=
+ =?utf-8?B?NWpLZ0NGL0pUTVN2TG9hNi9xWGplSk1DS3ZjSE5TWlMzRFI3d2k0aVVNcUNt?=
+ =?utf-8?B?SXExM1dEUjFVYnFZSlpQY3IwSkc0S3V5dzRyV0Vtam9MRTFVZFJUaHUxQk9P?=
+ =?utf-8?B?MTBrOWFoZ2JhbjF2c0hHc2tNRVE0T0FWeFNLcDNKcWZBSXJNWXlpbkx3ekhP?=
+ =?utf-8?B?MlRLSVd2Y0ZJMTc4YUg2empWclZ3eFpNYzVUaEFmL0FvNE9TRDhISG83QlE4?=
+ =?utf-8?B?VEQ2aVFKN1VSVnNUZUljekJsT0xtaFZHck91by9iNE9FZFRpMG1pU3FLUDBl?=
+ =?utf-8?B?dTRWYnc3U1liaFdLTTl4TVBJbUVoeWo5V09zZHNKZVYraFFNVFZLNzhvWnhG?=
+ =?utf-8?B?RjFiM0RuanY5a0s4TGlIbUI5WlF6VjJCNTNjRlB2VXZLUWtRcU5FYlJINFlv?=
+ =?utf-8?B?N3ZzUENmT0pFVDZqWklFSHV5Ri9lS2gxeDJCVWJUZ09qWFg3RTkzRFk0Y1ZP?=
+ =?utf-8?B?Vlc3cWVZTVlJc3pOZitiS0FJTHNPVFZnNFI0eXZLZEZnSXU4OFExMHZGLzNs?=
+ =?utf-8?B?MzBzNzg2T2lQUWc3VTZLcWZwMS91WXJJYThPd2pCMU9LdU1mN0pVK0EreWRp?=
+ =?utf-8?B?R25KRkRGSEkyc1JjY0tlWnVCQ3lGSVdlNGh6OEkwaDR4Mmw3MHp3Y2FpVUsv?=
+ =?utf-8?B?ckxHYmdvRFFwVjQ0ai9LS0hvS1BPV08wZUhLM3JDeml0cEFlTXYzVG9zaU1J?=
+ =?utf-8?B?aXdTNE9BUmppeFpiaWR2ajR1VUlaSHJRa0VUVUVMUmlzcmgzUmNoLzVxL0hx?=
+ =?utf-8?B?ZU5lZlQrazd1cENDQVdTTzRndS9veHVuMlV5b25LTjBxRENrY0grVTdNRWkr?=
+ =?utf-8?B?a1MvZXpBZDZCVGt6b3RXV1llQi9uc3FLd0lZaktXZWhUd1NVMWFUSThDbFd3?=
+ =?utf-8?B?WElJUldRdXUvVVRsU29DK3ZiaFdTUzhQcW9xaHZyMDNNMjlUaGd6Szk2UGlV?=
+ =?utf-8?B?bTBTSktYZzh3Ym51M21jVzM4bVhDRkg1M2ZtNThJeFA3RUlOUit0bkNoZWs2?=
+ =?utf-8?B?aGJqNGFGaHE5Z3BHQ2hFYmNvMFlzbWc5RVllMjFsU1Y1MEU2Tm5ZYkxPVmE1?=
+ =?utf-8?Q?uP+Y0FZFMyiyzczo=3D?=
+X-OriginatorOrg: efficios.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7a7a5c6a-f8ba-4a0b-0b7c-08df4fc80e33
+X-MS-Exchange-CrossTenant-AuthSource: YT6PR01MB491026.CANPRD01.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 16:27:56.1456
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 4f278736-4ab6-415c-957e-1f55336bd31e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: YDF2VmLfMHiRwPkNI9O7eLKPRBz8LDSRKUftFfCfIhj/pK6vuII9sF/pOM6eecY/X89mUJOhUPssb5vDFqa4zIUj+PFL7/OIDtt1yiCufMg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: QB1PPF8A95578C7
 
-If iwpmd is running, iw_cm_map() maps the local port of every
-listening and connecting iw_cm_id and, for a connect, asks the
-remote iwpmd for the mapped port of the remote listener.
+On 2026-12-01 11:14, David Laight wrote:
+> You need to get the casts in the right order.
+> The quotient needs zero extending to 64bits before being negated.
+> eg -(s64)((u32)task_by / cpus)
+> or 0LL - (u32)task_bw / cpus.
+>
+> Although that is still only right for 4096 cpu.
 
-For kernel users with a well known port, e.g. smbdirect using port
-5445, this can be more harmful than helpful: if the state of the
-iwpmd on both sides doesn't match the actual listeners, e.g. because
-the listener was created before iwpmd was started, the connection
-goes to a mapped port nobody listens on, while it works fine without
-iwpmd.
+Right, with that order the negation is correct. The patch already
+negates in that order, after a 64-bit divide:
 
-Add iw_cm_id->skip_iwpm, which makes iw_cm_map() behave as if iwpmd
-is not running for this iw_cm_id, and rdma_set_iwpm(), which lets
-the upper layer decide whether iwpmd is used for an rdma_cm_id, by
-setting iw_cm_id->skip_iwpm for the iw_cm_id used for rdma_listen()
-and rdma_connect(). The setting is copied to the per device
-listeners created by cma_listen_on_dev().
+        -(s64)div_u64(tsk_bw, cpus)
 
-Like rdma_set_afonly() it needs to be called before rdma_listen() or
-rdma_resolve_addr().
+It divides on 64 bits because of the limit of 4096 CPUs. A cpuset
+attach reserves the sum of the bandwidths of the tasks it moves. That
+sum can pass U32_MAX on a machine with more than 4096 CPUs. v13 will
+keep this code as it is.
 
-Without iwpmd the port of such an iw_cm_id is not reserved in the port
-space of the host, so on iWarp devices sharing the IP addresses of the
-host a TCP socket on the same port competes with it, like without
-iwpmd running at all. For the well known port of a kernel service
-that's what the administrator controls anyway.
+> There is also the RCU_LOCKDEP check.
+> rcu is usually used lists (or similar) that are followed often but
+> relatively rarely modified.
+> I've not even tried to see what that is about.
 
-Fixes: dce268ffcddc ("smb: smbdirect: introduce smbdirect_socket_init_{new,accepting}() and helpers")
-Cc: stable@vger.kernel.org
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: linux-rdma@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
----
- drivers/infiniband/core/cma.c      | 22 ++++++++++++++++++++++
- drivers/infiniband/core/cma_priv.h |  1 +
- drivers/infiniband/core/iwcm.c     |  7 +++++++
- include/rdma/iw_cm.h               |  1 +
- include/rdma/rdma_cm.h             | 17 +++++++++++++++++
- 5 files changed, 48 insertions(+)
+The check asserts that the caller is in an RCU-sched read section. That
+keeps the root domain alive while __dl_update() walks its span. It does
+not stop two CPUs from writing the same extra_bw at once.
 
-diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
-index 337a49d1acf7..719b91eca088 100644
---- a/drivers/infiniband/core/cma.c
-+++ b/drivers/infiniband/core/cma.c
-@@ -2686,6 +2686,7 @@ static int cma_iw_listen(struct rdma_id_private *id_priv, int backlog)
- 	id->tos_set = id_priv->tos_set;
- 	mutex_unlock(&id_priv->qp_mutex);
- 	id->afonly = id_priv->afonly;
-+	id->skip_iwpm = id_priv->skip_iwpm;
- 	id_priv->cm_id.iw = id;
- 
- 	memcpy(&id_priv->cm_id.iw->local_addr, cma_src_addr(id_priv),
-@@ -2740,6 +2741,7 @@ static int cma_listen_on_dev(struct rdma_id_private *id_priv,
- 		return PTR_ERR(dev_id_priv);
- 
- 	dev_id_priv->restricted_node_type = id_priv->restricted_node_type;
-+	dev_id_priv->skip_iwpm = id_priv->skip_iwpm;
- 	dev_id_priv->state = RDMA_CM_ADDR_BOUND;
- 	memcpy(cma_src_addr(dev_id_priv), cma_src_addr(id_priv),
- 	       rdma_addr_size(cma_src_addr(id_priv)));
-@@ -3648,6 +3650,25 @@ int rdma_set_afonly(struct rdma_cm_id *id, int afonly)
- }
- EXPORT_SYMBOL(rdma_set_afonly);
- 
-+int rdma_set_iwpm(struct rdma_cm_id *id, bool use_iwpm)
-+{
-+	struct rdma_id_private *id_priv;
-+	unsigned long flags;
-+	int ret;
-+
-+	id_priv = container_of(id, struct rdma_id_private, id);
-+	spin_lock_irqsave(&id_priv->lock, flags);
-+	if (id_priv->state == RDMA_CM_IDLE || id_priv->state == RDMA_CM_ADDR_BOUND) {
-+		id_priv->skip_iwpm = !use_iwpm;
-+		ret = 0;
-+	} else {
-+		ret = -EINVAL;
-+	}
-+	spin_unlock_irqrestore(&id_priv->lock, flags);
-+	return ret;
-+}
-+EXPORT_SYMBOL(rdma_set_iwpm);
-+
- static void cma_bind_port(struct rdma_bind_list *bind_list,
- 			  struct rdma_id_private *id_priv)
- {
-@@ -4465,6 +4486,7 @@ static int cma_connect_iw(struct rdma_id_private *id_priv,
- 	cm_id->tos = id_priv->tos;
- 	cm_id->tos_set = id_priv->tos_set;
- 	mutex_unlock(&id_priv->qp_mutex);
-+	cm_id->skip_iwpm = id_priv->skip_iwpm;
- 
- 	id_priv->cm_id.iw = cm_id;
- 
-diff --git a/drivers/infiniband/core/cma_priv.h b/drivers/infiniband/core/cma_priv.h
-index 04332eb82668..246d7340009a 100644
---- a/drivers/infiniband/core/cma_priv.h
-+++ b/drivers/infiniband/core/cma_priv.h
-@@ -73,6 +73,7 @@ struct rdma_id_private {
- 	int			internal_id;
- 	enum rdma_cm_state	state;
- 	u8			restricted_node_type;
-+	bool			skip_iwpm;
- 	spinlock_t		lock;
- 	struct mutex		qp_mutex;
- 
-diff --git a/drivers/infiniband/core/iwcm.c b/drivers/infiniband/core/iwcm.c
-index 4b05867dad89..d60878b79637 100644
---- a/drivers/infiniband/core/iwcm.c
-+++ b/drivers/infiniband/core/iwcm.c
-@@ -518,6 +518,13 @@ static int iw_cm_map(struct iw_cm_id *cm_id, bool active)
- 	cm_id->m_local_addr = cm_id->local_addr;
- 	cm_id->m_remote_addr = cm_id->remote_addr;
- 
-+	/*
-+	 * The upper layer doesn't want to use the port mapper,
-+	 * act as if iwpmd is not running.
-+	 */
-+	if (cm_id->skip_iwpm)
-+		return 0;
-+
- 	strscpy(pm_reg_msg.dev_name, devname);
- 	strscpy(pm_reg_msg.if_name, ifname);
- 
-diff --git a/include/rdma/iw_cm.h b/include/rdma/iw_cm.h
-index 57b33edd9ce7..fc6db7c8a795 100644
---- a/include/rdma/iw_cm.h
-+++ b/include/rdma/iw_cm.h
-@@ -71,6 +71,7 @@ struct iw_cm_id {
- 	bool tos_set:1;
- 	bool mapped:1;
- 	bool afonly:1;
-+	bool skip_iwpm:1;	/* don't use the iWarp port mapper */
- };
- 
- struct iw_cm_conn_param {
-diff --git a/include/rdma/rdma_cm.h b/include/rdma/rdma_cm.h
-index d639ff889e64..3ed197624cf3 100644
---- a/include/rdma/rdma_cm.h
-+++ b/include/rdma/rdma_cm.h
-@@ -377,6 +377,23 @@ int rdma_set_reuseaddr(struct rdma_cm_id *id, int reuse);
-  */
- int rdma_set_afonly(struct rdma_cm_id *id, int afonly);
- 
-+/**
-+ * rdma_set_iwpm - Specify if the iWarp port mapper (iwpmd) is used
-+ * @id: Communication identifier to configure.
-+ * @use_iwpm: true (default) to use iwpmd if it is running,
-+ *   false to never use it, as if iwpmd is not running.
-+ *
-+ * Without iwpmd the iWarp device listens on and connects to the
-+ * requested ports directly, which is what users of well known
-+ * ports might want.
-+ *
-+ * Like rdma_set_afonly() it needs to be called before rdma_listen()
-+ * or rdma_resolve_addr().
-+ *
-+ * Return: 0 on success, -EINVAL if called too late.
-+ */
-+int rdma_set_iwpm(struct rdma_cm_id *id, bool use_iwpm);
-+
- int rdma_set_ack_timeout(struct rdma_cm_id *id, u8 timeout);
- 
- int rdma_set_min_rnr_timer(struct rdma_cm_id *id, u8 min_rnr_timer);
+> If this code is only executed when cpu 'move' then I'd have thought
+> there would be minimal contention from a single global lock.
+> This code would then hold the lock.
+
+__dl_update() runs at each change of total_bw, not only at a CPU move.
+It runs from __dl_add() and __dl_sub(), on the paths listed in my
+first reply. Two calls of __dl_update() can only meet on a CPU that
+moves to another root domain. v13 will not fix this race.
+
+Thanks,
+
+Mathieu
+
+
 -- 
-2.43.0
-
+Mathieu Desnoyers
+EfficiOS Inc.
+https://www.efficios.com
