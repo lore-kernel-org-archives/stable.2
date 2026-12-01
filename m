@@ -1,98 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121529;
-	b=h5soMHM5nZp4bye6bLmcVkrViLg46ZbTi8ddOVvhGPk+37bGqJlVNfClTCXTuoc6fKFY
-	 hyufWZqttxRVySRyQ6DHDr4ai/ODT+ybIFiIRVc4dkHLuHJdX+iwwvX28NTbJyjEAVpgL
-	 MomwLjH/7j2bfZfn4BvtpQuqM3UVz5UfLz7PzpxpBuquB6isPURZwkzy5OwyzSkwy0PWq
-	 SSdiCe4ghhYgZb9EvlxzIRONzNqpDiOZolD2WygMfF/3X+Q9PsC/IsTlsmy5APJ+G6dzO
-	 cJq91xeG8utUrsTzMTnZ6mZGJd3cZG4CjkTXCvjI9bORK1nuoNwcu/qbo81uOLTGJPA==
+	t=1796121578;
+	b=B+BRpYBNWkBUIM/JaVIVs+mhCV0w4XJvq2j1QB+eWN0ixH/1fePKpXX9IAfn1Xy5M0gW
+	 Ph8pqa4qR0WRGRRtEmgu3HBTlnOY96tIlsN9J6eB7w5uK+F8XtLHzxvvHL1g7bPE9vPi9
+	 X93YFhY6P/VzQiT1LTu2Lk/Sj4JEdQhoGIsnnf518ko4mFXRAKiNFmwbMLTm3DV0m6AUK
+	 8jkl+5UijL6mOfDL6l5q6scuO4/oO69/QgHWYbv/WMKp0DXLycot7U3M89aZ8Iz7y/65m
+	 xiLOBYi3ZtJwdwWngBCUisSoUU46SzWav80Wl7f0i+Mihx7M6CBkea6TFSiNfhpO2QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121529;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=5E9yACFQVN2ttGakmThqBEqwTi30xpuc9ejMUAYEoJk=;
-	b=j6QnuC+HQWub+PHyjmFm9x/wxGdarC5mz386K4Klr3D3m0JAvZwFQcn+FOqi9ZrCm22k
-	 rGI9iM8i2/TAbXkBzOghOQPj4Wsb2Jk/xpYv0FdViUPj/dNl+w9xbcJ2r6JCRCqEIx9ma
-	 +JwHRBSSWg1kgBsxqDbmPIMJzIcnhHxCLenS/zfm/eqNcIvc3YrsIv6l0M2lGZwQvN+1y
-	 WEJaXqR8vEP8O8g/abA8yOO1YqI/JUbdBcrpG6J90Ec4RWSfs/AMvi/N//heRBUch9eVS
-	 TuhsprTcglro88FjyyO2LVSCKzrtsA1CkYVV0ojUkY3FzmUFU12KzmwKAfujKwUbl3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121578;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=HpmhdNvYn9SANptd8hd+jmIH73kSGcqw4GJEgF9wUyQ=;
+	b=wy3JIKc5tqHAT0fxzhuhfkhkafABt1nxNae+avLiDmZehl5Ygy6oIZMq6hZOYzAEqgul
+	 JQ1+7brWngo5Sq0VYt3sMwyZT2HjRLvbvKHlGI+qFzTLTZR4T9LqaaQONxV4lBnGBWH/P
+	 vJUbx/+0b5Ld/PXPComgYYyGVw2ekuhWiVGs4TZX0XCi10sMHyF+JkSUd4Be7l/Ubmry4
+	 lxzUMujeQQXIQzYtlqKEowM68ELCI6Zwtj5CUx1WEab7QaxTIb/r3FnEol0eWlE6FuS0B
+	 RW0cJbqBMt93kRIXZ7q0hH/wVDkAdzuTF2g6sfOhuQQ7G2AJnHN7lDz4zE6dKyO8/hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="SgB/zLHk";
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C89606A320
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 10:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08C89606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ojWYQ0lR;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C2D0606A32E;
+	Tue,  1 Dec 2026 10:39:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C2D0606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=SgB/zLHk
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so70265525e9.0
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 02:38:48 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ojWYQ0lR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796121527; x=1796726327; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5E9yACFQVN2ttGakmThqBEqwTi30xpuc9ejMUAYEoJk=;
-        b=SgB/zLHkCkZaj2ARkLcfryT228xue2mMoyfoomKe4s0stLTMVt/xiKTdcfh1tiaftl
-         mrLTrz4nTn77X0QLZ2hGukjINvFDMmAS1FiVF6qbcEiQpvsP7EUoiz2kgQ6QAYGAR+Fj
-         ulzMx2yPbF+F2BuPDDUPYRLNB29pItX+APw4cXen9PibFisyq+RsFiuWL1W3cxa8/90E
-         5Oywtr4e2MNUdtSgQo6IxMJduzosADKKsv4AIjSdWQg2Qsdn8DxWax/H9T6Aqr6wDWld
-         FWW21VJeJ6tB4h0rBKm/Rpq8S8X/DsHsI0wrlusbYIXcmAHvH7phyiJnRLE0KvCBwdX3
-         lEoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796121527; x=1796726327;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5E9yACFQVN2ttGakmThqBEqwTi30xpuc9ejMUAYEoJk=;
-        b=eNeK9wqo/LDg6Cl1vHZ3X8NdYOjzA1n+0dm3H2hU76WxTgdgbRH1r/8CjxEbrzpGrB
-         +L8YE5UE8cUhMQ6H7LzhFFgYw21xSnef6NN+DyrES9Tz8YfVZE2mY+PAnwoDDVKxljJ0
-         yzaRYIcWfsGz+94U8RGnLzySKnzx+0GnYFRklQCcGYBtyUybVPcsWoSJrrtCP+pllUCY
-         c4hOUTaNN7pm7xKbT0jojw0mt0HQqqTY5SMNL9OVBp+ecdqEnA2Fn1CG+9WLKb2PGoml
-         wHX6/RlmHW1Bj1ukVdgbg5v8LCVLvJsUPUj6hi8uJp5bjZHQCmY4Vk6PRqwbqbKuWzcL
-         hqig==
-X-Forwarded-Encrypted: i=1; AL+hErHnzQDMD36r1wQ9Ch0M/wYhTPg69dPZbK74uOBiFPiCjyPz6pheCkS7KNU6DgrlRo4laY96ds8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8IfFomtdKrTgqjM8BkVSPXNTD1p9O+ZqlR+k7SSzb/+iFTJ8wd
-	Xq6i2GPSRF1yOQJztRJnrhaGhrhRGyxonwumHLE6im+yt+XbfMyBB0K+IpcBF8VrwrY=
-X-Gm-Gg: AZFdTZeukilrF6I0q2bPZZzwaiEpfS0s4Zcl43dZm/eQTasqA7mz3icvfnmveB8xt3S
-	COVCB5GjrJySC6e+baxRc0lAdWk6asA54A9h2m2ojK/9JzrhMr71+ZT6jOuOabdw6h516uBkrk0
-	OkWBfIwUu9denTebMUgjvQtNbZghM8rQ2HyEr/+ys3H4UTvQ2jEfKb6gsjA17eBKSm46fjbgm8v
-	14BPamb4Wd1WjsEoUEWl7EKCNLU5aRMVAqM00kZkWTbgm5Tbn26DMNop/Zw/wWdPW0McMspwBk8
-	qQAgR+Fdp1DumiZdluuq86WFEHn8xpHzxjRZHM7xvVzaL5tykvNMFb8cKRJp0Ua2Sn3eJpYjF3+
-	i7cgJsp1GEHfEMrNYq7AmxmJOOSYhCgOU4ikVvaiUvSwQeOTTdM3l/hvJdXYMm6MsTV3yS9KoMR
-	yAUoTsaJwA2jA5U8r6Zgo0Pr45qk871aOlgJBz96HfV+fAn6LjjMlRU5m6qD7JxZWesx96QV0fY
-	O9rjw5Rq1dUOWgWzeDfXo3tn4gT/xTRfztBv2sShjZV4L4xc0VN4a833abLiV62EFj7KPUBSS/y
-	fabTADBWAk4XO2P9n6eVCsVaERWb6OPfANm2kd8=
-X-Received: by 2002:a05:600c:154c:b0:4bb:6a78:7c42 with SMTP id 5b1f17b1804b1-4bb887c3428mr727320425e9.1.1796121527363;
-        Tue, 01 Dec 2026 02:38:47 -0800 (PST)
-Received: from localhost (109-81-21-11.rct.o2.cz. [109.81.21.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a1e8bsm817193485e9.9.2026.12.01.02.38.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:38:47 -0800 (PST)
-Date: Tue, 1 Dec 2026 11:38:46 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>, muchun.song@linux.dev, osalvador@suse.de,
-	akpm@linux-foundation.org, azpijr@gmail.com, lance.yang@linux.dev,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	Qi Zheng <zhengqi.arch@bytedance.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/4] mm: gup: allow long-term pins of CMA-allocated
- HugeTLB folios
-Message-ID: <aw6jtnFk2fZi99-H@tiehlicka>
-References: <cover.1793850539.git.zhengqi.arch@bytedance.com>
- <818fb0b4bbb234e4a2bd0552d61634f1a8431616.1793850539.git.zhengqi.arch@bytedance.com>
- <aw6PjVj1Z78xpqnF@tiehlicka>
- <a62c7f39-3638-4e2f-90ae-a8907c7938ea@kernel.org>
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=HpmhdNvYn9SANptd8hd+jmIH73kSGcqw4G
+	JEgF9wUyQ=; b=ojWYQ0lR3IJbRXrz2teqN2hKkmhxAzvfmerZ2CyFieFq2Fl4KX
+	GsrUtzw9b3Tw2Vph/Ki/LioXZEn4gPKdEqz0EMk+uH4N3PLwlz4a/oQ7cD9PvIqY
+	dsdyNlukXPJcEmEnSFlrzLOQaZD3ed8v8fN/NOKwn+ojoS0TAKE5W3ymY=
+Received: from xuqianhui.ustc.edu.cn (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCXDjPTow5rscMWAQ--.1143S4;
+	Tue, 01 Dec 2026 18:39:20 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/4] drm/panel: novatek-nt36536: finish setup before attaching DSI devices
+Date: Tue,  1 Dec 2026 18:39:13 +0800
+Message-ID: <20261201103915.3503057-3-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261201103915.3503057-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261201103915.3503057-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,38 +67,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a62c7f39-3638-4e2f-90ae-a8907c7938ea@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgCXDjPTow5rscMWAQ--.1143S4
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZrWrZF43tryxuFykAw15XFb_yoW8KFWUpF
+	48ZFyayryrXr1xta9Iy3Z7WF1fZw4IqFyfKFWDG3Z7uFnrZr4j9ryUJ3yaya13Kry8ur13
+	ZFsrAFyrAa4fZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPGb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIE
+	c7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I
+	8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCF
+	s4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x
+	0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC2
+	0s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI
+	0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv2
+	0xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2js
+	IE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIF
+	yTuYvjxUI8sqDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2sOByIAjwAxsu
 
-On Tue 01-12-26 10:26:03, David Hildenbrand wrote:
-> On 12/1/26 10:12, Michal Hocko wrote:
-> > On Thu 05-11-26 12:07:44, Qi Zheng wrote:
-> >> From: Qi Zheng <zhengqi.arch@bytedance.com>
-> >>
-> >> Long-term pinning treats explicitly CMA-allocated HugeTLB folios as
-> >> unpinnable, causing unnecessary migration or pinning failures.
-> >>
-> >> These folios already own their CMA bitmap ranges, and memory blocks
-> >> overlapping CMA areas cannot be offlined. Allow HugeTLB folios with
-> >> HPG_cma to be pinned directly, including in ZONE_MOVABLE.
-> > 
-> > Sorry to chime in this late but I just learned about this change
-> > recently. I have to say I am quite surprised that long term pins
-> > failed on their own cmas. Is there any actual usecase to require those
-> > to work out there?
-> > 
-> > I have no objections to the patch but I want to learn about why nobody
-> > cared until just now.
-> 
-> I previously had reports from people using hugetlb_cma for backing VMs and just
-> wanting to use vfio for device-passthrough.
+Attaching a DSI device can bind the DRM bridge and immediately prepare
+the panel. Two things must be ready by then: the backlight device, which
+prepare() enables, and the MIPI DSI format/mode flags of every DSI
+device of a dual-DSI panel. Resolve the backlight before
+drm_panel_add()/attach, and configure all DSI devices in a separate loop
+before attaching any of them.
 
-OK, so there is an explicit request behind that. So probably good to
-have that mentioned in the changelog so that we have that for future
-reference.
+Fixes: 75a5dbd1f4f7 ("drm/panel: Add Novatek NT36536 panel driver")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ drivers/gpu/drm/panel/panel-novatek-nt36536.c | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-Thanks!
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+index 4d661033791b7..fb77ae437bbc8 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+@@ -439,6 +439,18 @@ static int novatek_probe(struct mipi_dsi_device *dsi)
+ 	ctx->dsi[0] = dsi;
+ 	mipi_dsi_set_drvdata(dsi, ctx);
+ 
++	/* Resolve suppliers before attachment can bind DRM and prepare the panel. */
++	if (desc->has_dcs_backlight) {
++		ctx->backlight = novatek_create_backlight(ctx);
++		if (IS_ERR(ctx->backlight))
++			return dev_err_probe(dev, PTR_ERR(ctx->backlight),
++					     "Failed to create backlight\n");
++	} else {
++		ret = drm_panel_of_backlight(&ctx->panel);
++		if (ret)
++			return dev_err_probe(dev, ret, "Failed to get backlight\n");
++	}
++
+ 	ctx->panel.prepare_prev_first = true;
+ 
+ 	ret = devm_drm_panel_add(dev, &ctx->panel);
+@@ -450,23 +462,15 @@ static int novatek_probe(struct mipi_dsi_device *dsi)
+ 		ctx->dsi[i]->format = desc->format;
+ 		ctx->dsi[i]->mode_flags = desc->mode_flags;
+ 		ctx->dsi[i]->dsc = &ctx->dsc;
++	}
++
++	for (i = 0; i < num_dsi; i++) {
+ 		ret = devm_mipi_dsi_attach(dev, ctx->dsi[i]);
+ 		if (ret < 0)
+ 			return dev_err_probe(dev, ret,
+ 					     "Failed to attach to DSI host\n");
+ 	}
+ 
+-	if (desc->has_dcs_backlight) {
+-		ctx->backlight = novatek_create_backlight(ctx);
+-		if (IS_ERR(ctx->backlight))
+-			return dev_err_probe(dev, PTR_ERR(ctx->backlight),
+-					     "Failed to create backlight\n");
+-	} else {
+-		ret = drm_panel_of_backlight(&ctx->panel);
+-		if (ret)
+-			return dev_err_probe(dev, ret, "Failed to get backlight\n");
+-	}
+-
+ 	return 0;
+ }
+ 
 -- 
-Michal Hocko
-SUSE Labs
+2.53.0
+
