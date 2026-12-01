@@ -1,86 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796126760;
-	b=Udyp2i1bRaUijf/eXo3JglOLuexEJrHP4ksR//j/VA71aXlVRTz6OgtHysb82simgrKe
-	 Q1O2Ukjp2BLlDC8tY/wDQhQiZX/8d5EMnoUiSNphs67d0+0/Rb3UFc5zh8M15KyOlOqmK
-	 NNmLJJ9Z4aOsQAyFlpW8Mn0ZUbBzPZ50PO3DwR0v19TrEk3xehD7vPPrPAx/Z9gws6Wyr
-	 bgs0X59zpeCBhCh0qpID8XogDL41iOWS1O6l91E1U9uC4mg8aLyZPFt+/KfZ6TRwQ4UXO
-	 DZVyNYaW8ltqocO3hA1LPxaeAYWVoKp8ov5aFaxmxHQUrFSFETPjHVoatzpHUIhZQOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126760;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=wDxsuBQFLNdTiORxcyl0u9sAM4QkCJv/9f9TH+3cb/k=;
-	b=Z/Nlqm2/BgTznvdzVylzjivvTO3hzj/hgnOpv3CZvfrVieda+GTS0+lUMFp4xtlfC9gD
-	 MMDG/VdI/M7qvSP4dc8jxFZpz793JhgiRNLNObX/eI2qpTeTfsFVT0w5Gt/sDFTPhA03l
-	 5/VrYBIEvYmlujnhGQQDAk00L/ufpqhTLUk8Wn6iqoEobotb8WQriGDIfOWjfvHzrfadM
-	 IKYD0atA42bsXOTIZbeP6+VwMYBs5m7hJGoKhgOuW+O04AJBTKV9ikfH2UumDm4x4KMWe
-	 yzdRGjq6Nzy5iiOg7ZrcQc5JhXu9lZM6BQQYfZ6cRnL8b9hpEhlRRLG0lPPN6vEbQIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KvrMM9g2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.198.224.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796126829;
+	b=nDAefpl6QevZzdkghhjyRg7tyL695dgLvDfVoROjzConLHMVMGc3cTjQ20uZJnpVGHE6
+	 LslbOBsGsQ3i7CaPp3NIeSbnfSq/HZkRP9gLxgi/OTI3JKLq8cT+tKG/UcZeHhkPn3oih
+	 bb9N/ULjyA9iMtorAeOwIltFfzuyliXVL8GgMF40HVsU9M4Q11jLypJuLab82mn54+awv
+	 TUsWuYh3juMlS8uDRNnlqhGLJFjofrmRwfovRkSNIYgRc+DuzPPL7rHj/oQ3fVYTnC/Ht
+	 x0S3+yjKE6DwXbaemZfhjhvcXp/qNcCd/KciwEGdKFZzzwIDiMDk6zkxZTIHM+jUYrQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126829;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
+	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:
+	 X-purgate-type:X-purgate-ID:X-purgate;
+	bh=OfnzcNbou//GBbNRxNC6vIzJFauonIkkLbtPnzlIdkE=;
+	b=WED+hb0zN0LidZ2rAm2Mk1N/Uh+SZHSq3sl/2LEv2gH1ClMjTGkF3t9KyS4S+w/0tiEd
+	 AKZ8vuGu3Y7Yl/FMryEBvn2Wugv/VagkbOxtJ2V4p+K3fKxMGtP3xszhVNtt2p/yNUJq8
+	 v+nMMftX2T2ze4Nb4NDyH0Yo27+3DhZoDPJfZ0tG7/gRtERE0NFM73Z87Ntcpveqh3aSA
+	 QkBYtzulYdT+uRNSnkMhzSZ9sKr6TKjhsrYJ/ODH/AgU05rrrB4Kq/xmPkMB5z4/iGGlh
+	 7zggopM9s/CpcTzBm6Y3Qd3b+pBTZtRxCytPos87f+O99sHD+2ofqiqv25aYZkuwsHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=ggYBA1cq;
+	arc=none smtp.remote-ip=91.198.224.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [91.198.224.70])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C243C606A320;
-	Tue,  1 Dec 2026 12:05:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C243C606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE36F606A31A
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 12:07:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE36F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KvrMM9g2
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 286F4205AD1;
-	Tue, 01 Dec 2026 13:05:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796126752;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wDxsuBQFLNdTiORxcyl0u9sAM4QkCJv/9f9TH+3cb/k=;
-	b=KvrMM9g2gVnb3TYRHmzu77I+rBgDR4Lka5Rkwp0azqIs2cPV/3itkiXIVdrX923/yc1nLJ
-	mqbeyxP6ar+TaaEV6wjxa8fidgzDVYNiEZLUmrkPhFT4PwdglmshKKEt906eOderyOo8sY
-	N9/Q9f6YvgPcUZLxvjkydhCKZzvUVQJBJEQzie5RJlEBieg8217mCrmW/MMUFBjrfcT641
-	ZpWLfkvaYRgT04bzd/xtZRfudhsq8C5TztnFBT19Wh3InkefOgwhxfWsrCdYT6ZROr17wc
-	bLzCRI5OiuJpsxcORC2XqPfqyAj8jrWmcmgPYULiXLWIgmLD+qjw9OayCCpjaQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796126752;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=wDxsuBQFLNdTiORxcyl0u9sAM4QkCJv/9f9TH+3cb/k=;
-	b=LTKuDYg2mktentub0y9pRR13HBVCMYtWUppaFHBnKfXjX2ix9mVImIY9wCK7CiDQOLBg+u
-	beo7vb2qgnFoP+OsufV1rxJYSgmc3Ajgi3yS2aGpMVxDF024P+w56Coxj8mVqTzPJ+kF98
-	Z7yQSGHHT5N1PlpF7Q2S4zek8j6/W8MBfkE5JNo0/6y8jxtVlIn77VpJ8Bcq/fhkkSN5ZI
-	842TH3ppL04mieJKJuyn0JiYuixOO9AFKxinPCpOcDQXyNhMpCWmWiDDKSsHVlD5faB+v4
-	1hs2BUQ2vIO//aBvImJwB1unez99VN7rNVd0L2pnfvSyBruD2EFgob8X54mm+g==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796126752; a=rsa-sha256;
-	cv=none;
-	b=T1kGqNp2V70uJxU8yUL9NYm5L3hnjAHYpKEK1H25/Me6BJg9to3XbFeQom6/IfFQYYqXEh
-	UWbx78OevABkEbtL7sirO76PyMvbYeXJEJQ49eZY5/VZfth68Fzgm2l2vzlrj3EMV4F6Ts
-	P9Cn6C2Bvl3ULVYPitdMmwv3AnX3ri1Xo4j3VbfMw2fVfa06cAGBlW3tpljgvK5GjToPsf
-	ygW61CkS6fl8zyArIgGCJhlrm6MpJoH5W4A6PPYQjKo9RlE7+ijnmcF4Q1LViuHJi0nkp8
-	NsCvwevYD3qWzS7yeCf4RLH0zr3jPhq92FneaEiDtQmEIyxQ94nf9FmRdlI7SQ==
-Date: Tue, 1 Dec 2026 13:05:51 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: mailhol@kernel.org, pfink@christ-es.de, eric@evenchick.com, 
-	max@schneidersoft.net, wg@grandegger.com, kernel@pengutronix.de, 
-	linux-can@vger.kernel.org, stable@vger.kernel.org, kuba@kernel.org
-Subject: Re: [PATCH can-next v10 02/14] can: gs_usb:
- gs_usb_receive_bulk_callback(): check for overflow flag if SKB allocation
- fails
-Message-ID: <20261201-adamant-nickel-snail-f5120a-mkl@pengutronix.de>
-References: <20261122-gs_usb-fixes-v10-2-7c165c35d04a@pengutronix.de>
- <179551265385.3131.15670583860360674202@kernel.org>
+	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=ggYBA1cq
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.92)
+	(envelope-from <prvs=6809d4f748=ms@dev.tdt.de>)
+	id 1xYMdW-002HFG-OD
+	for stable@vger.kernel.org; Tue, 01 Dec 2026 13:07:06 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.92)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xYMdW-0041Xg-D2
+	for stable@vger.kernel.org; Tue, 01 Dec 2026 13:07:06 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1796126825;
+	bh=OfnzcNbou//GBbNRxNC6vIzJFauonIkkLbtPnzlIdkE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=ggYBA1cqIW4IwkjXWTUqPca1FHmdRXV3KfFnKJEpJpzYTMneuCcjb5xlLxe+qtCiA
+	 UrcJU+j8pvceWIgsCKyjY6b9mUQfbNKAJF3WqHPnYKB42jTlKGaR3GrJN4YIy5npFk
+	 7OnPDlcqrrrWeuZUSS3otstXy6yzxpdsvTyHeBr0I1iaeCWOseUc2Hps7/4WznIOLU
+	 3AAEP4+AxQVQEHnatA/6Np2/0uDXFNi4+WixRPogAmnfv8rD3GBdggTm2TRxZoeLTe
+	 6bs8wgfpTvCY/PGnMf8hdeezI7gcPW+f1QL24EcgoJxmMHznAmPDZ7vgygxLEgKBuX
+	 t4GYag+ZQfK6A==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id D2517240041
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 13:07:05 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id C097A240036;
+	Tue,  1 Dec 2026 13:07:05 +0100 (CET)
+Received: from mail.dev.tdt.de (localhost [IPv6:::1])
+	by mail.dev.tdt.de (Postfix) with ESMTP id 8946C2B315;
+	Tue,  1 Dec 2026 13:07:05 +0100 (CET)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,58 +73,39 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="4kc22lyigy7z7iku"
-Content-Disposition: inline
-In-Reply-To: <179551265385.3131.15670583860360674202@kernel.org>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Date: Tue, 1 Dec 2026 13:07:05 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+To: netdev-bot+sinfo@kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>, Hui Peng <benquike@gmail.com>,
+	linux-x25@vger.kernel.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v3] net: wan: lapbether: validate the frame length
+ in lapbeth_rcv()
+Organization: TDT AG
+In-Reply-To: <179612538976.3305.1172327481071345665@kernel.org>
+References: <20261201-lapbether-length-v3-1-97ab596a6714@dev.tdt.de>
+ <179612538976.3305.1172327481071345665@kernel.org>
+Message-ID: <7b32a8fc710616b780af9f38127faa13@dev.tdt.de>
+X-Sender: ms@dev.tdt.de
+User-Agent: Roundcube Webmail/1.3.17
+X-purgate-type: clean
+X-purgate-ID: 151534::1796126826-62C14D96-8AA0A982/0/0
+X-purgate: clean
 
+On Tue, 01 Dec 2026 12:43:09 +0100, netdev-bot wrote:
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
 
---4kc22lyigy7z7iku
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH can-next v10 02/14] can: gs_usb:
- gs_usb_receive_bulk_callback(): check for overflow flag if SKB allocation
- fails
-MIME-Version: 1.0
+Hui Peng found the issue and posted v1 [1]. v1 does not say how he
+found it; it carried an "Assisted-by: LLM" line, so an LLM was involved
+at least in preparing the patch. I took the patch over and confirmed
+the issue at runtime with the reproducer described in the commit
+message, without kernel changes.
 
-On 24.11.2026 09:30:53, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] In gs_usb_receive_bulk_callback()
->   (drivers/net/can/usb/gs_usb.c), the CAN-CC RX branch now handles an=E2=
-=80=A6
-
-Will fix!
-
-pw-bot: cr
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---4kc22lyigy7z7iku
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw64HQAKCRDMOmT6rpmt
-0vorAQC/Y0Qa9g1yMn5bRXH4EaF3oUHfJzdPQ/FF/avEHO5vkQEAzGFhuXgwHqmV
-Y3iuX9BIL9ux/kvqYkJyH/jLUFs75w0=
-=Z0kr
------END PGP SIGNATURE-----
-
---4kc22lyigy7z7iku--
+[1] https://lore.kernel.org/all/20260919223433.3882618-1-benquike@gmail.com/
