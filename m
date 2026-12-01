@@ -1,86 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796126866;
-	b=ro5/SnWwBwKiE2lJgddwpVQZ+6zW1sH0nElhBjnIUQJbybMMnFzqzoHhsifLUsb6VFc2
-	 ZVhARm68Z58Irza7oPV35C4Py7GjczPQG5msglLQ/za2DOvvfv+v0juwGoZ0zk5Mi3HQV
-	 Cu8xrcg+mQQMUbhw2JTuzCrabEi4k8c6fUYmosibilitz6gxikwmEfd60BcW3ii6zf0Bo
-	 IVgO5wdPLPOCsiMTE73o95vVKyY6v/FgF0r7tuC46xRfRo2u88m2Bouqgyph0MX8zUJUg
-	 baboOjX+ULVT7FYgUo3zZQM9rR4aLk6L9/atl4dE5RavJYj+3/meMr1PM9WYGE9m4NQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126866;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=9N1CWasZGkiRrl4HGEKinMg+JxiGWYXRXUv/xDdFCI4=;
-	b=0/jM9bC0smtcvDzqTt3U8wxVgnHpFPRYNsNO9WYIWjQAo98Y2KupOBQIoLIGI6658HlJ
-	 Ho/U2KVCpN5gWcj8ih1D7crq0jYMVEr7rl2yVJKhrQyyZrIh9UzMVBh4IQhibZOoarp3Q
-	 R0LH3xsJc0i8iR1nGrXBrs2x/ZMVrwU53GkbPyVGwl4GY5Wtvp+JMcomdAPgYFgvIkA1f
-	 mbxN/AuUvSbULBpUhfOub6lPhH151/7odrPMO4J3ZoHUKzO0aq/Vfzxp2AyybzlfR/ym8
-	 bi5CuyeE7vkX3lqt9ANkSnNLn5uZ25CpUxf+NDiYJIA6/i41e6g+l9w/Eo1DfygBwjg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ci3wtW58;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.183
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796126904;
+	b=MaZ4M18DZH9JfLfVPOIQVl1ry0vxY4KsXauSASPgKNmrYxXdm9j/pJIpjE8XdbpUV7T/
+	 WB7UsMriCsdXy52ZWp9s+ILdKg7lLN8wDfoyuNq/XKjQmdlVybwLf3OREURskGnsBCUwP
+	 VvZ/jqLDXuIV2ftp6sWhjphQ0WeFHNefTWskta+C1tSiba7kE1o7p8+N5Zj2+M0VCx5Mc
+	 pl4iveocqoT4hwwVeXIFTIoeKkL1mR2UlP/mORUQtlu/HbIMD0IlfE+nWu2D3FJUGqABz
+	 Yw5v9jpV1dk8OhoJSjcEfCxyZBdhoyNi7b0TeaMb5KwRJv2J24A9d62JBp4vEofBEcw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126904;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=zy+4PjrXvRTqWIqMEZPOsz7oh/L2kVsxrKmhHT+L2FA=;
+	b=JCZJIp7CYVU0/LaOkUR+a4d/iQArsHIYreqNBQoo/GWr6c4jkxXmiOQrl1tE7Www5jdr
+	 2DoYKg0LztjrSVxjxVwO0WCPbubniWMFV9HbYCauKuDjlLsyGmYqBt9uff5wlx3dhc7FW
+	 sSDWCKv/TCEyOOgLFJWV6jIh47l709tlN8C9LSpWPtto4rNRIAooF+UG5z3srzd05dTtA
+	 mtBaJHfiajRett2DgaJFMJdLOOh9YK2yqGrymDSi0TtS9Put7EspuXQ0v3iQmW2cldnYU
+	 VQhtfmZH2AwD1RSuoxaifjmzZPl/jlb+xInfo9ugF+iqV5hCNjrSzd5wEpwBwGhZBrw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tpv5ZSfT;
+	arc=none smtp.remote-ip=95.215.58.183
+Received: from mta1.migadu.com (out-183.mta1.migadu.com [95.215.58.183])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A80606A31A;
-	Tue,  1 Dec 2026 12:07:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6A80606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548AC606A327
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 12:08:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 548AC606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ci3wtW58
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id AAC56200EA6;
-	Tue, 01 Dec 2026 13:07:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796126859;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9N1CWasZGkiRrl4HGEKinMg+JxiGWYXRXUv/xDdFCI4=;
-	b=ci3wtW58+/K1czlSHQSddjk2hzP6lkXQ5UkvAsMZ2XJxoLHliJHi0bdLmM9lTnwwHt5Jdg
-	f6zLwsIT7Co0GVyVFEWpdTErN3NC1at9gezxJf9mvt/zvpUl+KcNqeoEZSyiOaKfm+Nodr
-	9XE+Q/HvJOaj9W6/QajxTkEZRLbgReZXcNiXBNv6xB4cXRZvRsPKQsk0+mcnR+exq9paNC
-	hMA6wVK0ilDH/TVgQ2CaxUSuG3geAUUkG1UFrtF4gBMF7nKTMSLKbtI5RcvdB2aZS6753Z
-	HOVMojQ1jQW1ZEMZebFJTaQ5tH6/xDmy8WoTcHIHBOZ01xBcjGieeDxEXrKgDQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796126859;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=9N1CWasZGkiRrl4HGEKinMg+JxiGWYXRXUv/xDdFCI4=;
-	b=TQh2HYs/K7KNADajGcbxvKLJzN65kZjx+9iH/S6K4tRMDedRWxyyQ6Vw0+CmvabEaFRQwa
-	zK2JEnNkHRTqqWaYW5gOh57R8qVtxukyAfvA2GxwrvA1jNkjTSd4uiaoWR817GGbctDV+B
-	jbhFcoqTUWSPIvOu9aS5+1+XULHDZGJtJHqCeOrU7ZD0NN+UGKhMjjOYVb1spukbEmnXl+
-	QdD2OCJxy5/Dze9RjNDq4UG0pvxN1nrJ9WP2aCf9wI9yXhzPojrJRA0RbhHgo7YqOLKgkW
-	KTqQwpQUyLPzT0EuTnXZWDaibFRBXhs+rlQqc91SJySqCL2bH3K7d4TNcNQkLg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796126859; a=rsa-sha256;
-	cv=none;
-	b=C68/B9JUWx1PkSWYNKUpFurDAm7MzRKE4dsf3iiZmhxjZ1fi8yj4Yc8WgRkaLi3OPerkSW
-	ZQwQ5PORFHVD1ujcRhV+eGUhXWjo+0OwwVkVDMeKETPULjUbCSdX9YdbFk4SBR6tBpDNxI
-	GDySl64eAkcaJuKJnkpiNKp5yOkZBe3QXCU24V/Okt0s9FmcqDcn53sMX/80q3XVVTRI1W
-	B2Aw1oZtQeUr4axSR8CNsxuOQT81i9114qNK4jqzf2EHScCyFZNohBET/7551lzso9EehV
-	sMeEDoZL7BxzJxdyCHB1IsMKN/oX0prdZAze6amamYHJplYDPQLMYwRaN5vUbw==
-Date: Tue, 1 Dec 2026 13:07:39 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Vincent Mailhol <mailhol@kernel.org>, Peter Fink <pfink@christ-es.de>, 
-	Eric Evenchick <eric@evenchick.com>, Maximilian Schneider <max@schneidersoft.net>, 
-	Wolfgang Grandegger <wg@grandegger.com>
-Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH can-next v12 1/9] can: gs_usb: gs_usb_probe(): init
- netdev completely before register_candev()
-Message-ID: <20261201-bronze-cobra-of-politeness-7c00bf-mkl@pengutronix.de>
-References: <20261130-gs_usb-fixes-v12-0-9ba1f84c179a@pengutronix.de>
- <20261130-gs_usb-fixes-v12-1-9ba1f84c179a@pengutronix.de>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Tpv5ZSfT
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=zy+4PjrXvRTqWIqMEZPOsz7oh/L2kVsxrKmhHT+L2FA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796126901; v=1; x=1796731701;
+ b=Tpv5ZSfTQYfVgumL4fropECrh1I8TvKIPvG83eytKXHvuYrpgccq9Pnjr4+TMFBjQxN2Sn4P
+ TRFoMBRoPOgPLc1zfT71wbUeiVpY2JpFYwhZarTrixAV68pTRgt8yeLTBsot3J4POSMcbokXaPV
+ 1yzpb/2aPy44S8EGtqPR3vNo=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4524d661c07dba2b;
+	Tue, 01 Dec 2026 12:08:20 +0000
+X-Mizu-Trace-ID: 4524d661c07dba2b
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,69 +57,119 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="2duurlzgp7tlg3qp"
-Content-Disposition: inline
-In-Reply-To: <20261130-gs_usb-fixes-v12-1-9ba1f84c179a@pengutronix.de>
-
-
---2duurlzgp7tlg3qp
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH 07/21] hugetlbfs: don't zero poisoned pages in a hole
+ punch
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-7-db27fd2f71a8@kernel.org>
+Date: Tue, 1 Dec 2026 20:07:46 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Oscar Salvador <osalvador@suse.de>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Jinmeng Zhou <jinmengzhou22@gmail.com>,
+ Hongfu Li <lihongfu@kylinos.cn>,
+ Andrea Arcangeli <aarcange@redhat.com>,
+ Mike Kravetz <mike.kravetz@oracle.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Dave Airlie <airlied@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Mike Rapoport <rppt@kernel.org>,
+ Mel Gorman <mel@csn.ul.ie>,
+ Dave McCracken <dave.mccracken@oracle.com>,
+ Andy Whitcroft <apw@shadowen.org>,
+ Adam Litke <agl@us.ibm.com>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Rik van Riel <riel@surriel.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>,
+ Lance Yang <lance.yang@linux.dev>,
+ James Houghton <jthoughton@google.com>,
+ Yang Shi <shy828301@gmail.com>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Gregory Price <gourry@gourry.net>,
+ Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>,
+ Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Byungchul Park <byungchul@sk.com>,
+ Alistair Popple <apopple@nvidia.com>,
+ Wanpeng Li <liwanp@linux.vnet.ibm.com>,
+ Andi Kleen <ak@linux.intel.com>,
+ Kenneth W Chen <kenneth.w.chen@intel.com>,
+ Hugh Dickins <hugh@veritas.com>,
+ Michal Hocko <mhocko@suse.com>,
+ David Rientjes <rientjes@google.com>,
+ Joern Engel <joern@logfs.org>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Michal Hocko <mhocko@suse.cz>,
+ "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>,
+ KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>,
+ "Kirill A. Shutemov" <kirill@shutemov.name>,
+ Sasha Levin <sasha.levin@oracle.com>,
+ Guillaume Morin <guillaume@morinfr.org>,
+ Wanpeng Li <liwp.linux@gmail.com>,
+ linux-mm@kvack.org,
+ Jason Gunthorpe <jgg@ziepe.ca>,
+ linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org,
+ Andrew Morton <akpm@osdl.org>,
+ linux-doc@vger.kernel.org,
+ stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH can-next v12 1/9] can: gs_usb: gs_usb_probe(): init
- netdev completely before register_candev()
-MIME-Version: 1.0
+Message-Id: <97F45CC1-8AAC-44F6-8EB2-33BA4822FF20@linux.dev>
+References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
+ <20261125-hugetlb_fixes_2-v1-7-db27fd2f71a8@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-On 30.11.2026 09:03:30, Marc Kleine-Budde wrote:
-> In gs_usb_probe(), gs_make_candev() is called to allocate and set up the
-> CAN channel, as well as to call register_candev(). However, gs_usb_probe()
-> defers the assignment of dev->parent and parent->hf_size_rx until after
-> gs_make_candev() returns. This opens a race window for the user space to
-> bring up the CAN interface, while it's not completely setup.
->
-> To close the race window, initialize all CAN interfaces in a first loop a=
-nd
-> then register them in a second loop: Don't call register_candev() from
-> gs_make_candev() but explicitly from gs_usb_probe(). Adjust
-> gs_destroy_candev() likewise, move unregister_candev() to
-> gs_usb_disconnect() and the error paths in gs_usb_probe(), to keep it
-> inverse to symmetric to gs_make_candev().
->
-> While moving the error message, use "%u" instead of "%d" to print the
-> channel number, which is an unsigned int.
->
-> Closes: https://sashiko.dev/#/bug/linux-be54de7d-0b75-408c-b3ee-dd90c9756=
-857
-> Closes: https://sashiko.dev/#/bug/linux-71076d59-0843-4749-a5ab-fdd98a085=
-82f
-> Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devic=
-es")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 
-During the net-next PR, clashiko found some issues.
 
-pw-bot: cr
+> On Nov 26, 2026, at 06:33, David Hildenbrand (Arm) <david@kernel.org> =
+wrote:
+>=20
+> Since commit 8625147cafaa ("hugetlbfs: don't delete error page from
+> pagecache"), a poisoned hugetlb folio stays in the page cache, and we
+> must not access its poisoned pages.
+>=20
+> However, hugetlbfs_zero_partial_page() zeroes the partial folio of an
+> unaligned hole punch without checking for poison, which can cause
+> issues like machine-checks.
+>=20
+> Let's fix it by simply not zeroing poisoned folios. We don't really =
+care
+> about their content: the folio can no longer be mapped, and read() =
+only
+> returns data up to the first poisoned page.
+>=20
+> Only zeroing the pages that are not poisoned would need more thought, =
+as
+> we cannot reliably identify the poisoned pages; that is future work.
+>=20
+> Note that a folio that gets poisoned concurrently, after we checked =
+it,
+> can still be zeroed, and sync'ing with memory failure handling is also
+> left as future work.
+>=20
+> This has low urgency, as it requires a hole punch on a poisoned folio.
+>=20
+> Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from =
+pagecache")
+> Cc: <stable@vger.kernel.org>
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Marc
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+Thanks.
 
---2duurlzgp7tlg3qp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw64iQAKCRDMOmT6rpmt
-0s8UAQDvUsKCK8hpbJCDIaiiqGYix00hqVEXDGOpnJ+dW5zpPwEAyDzXEYVyeYt6
-lUhVxBON9goF+M9OH0k1fSwg5TyqlAo=
-=/arc
------END PGP SIGNATURE-----
-
---2duurlzgp7tlg3qp--
