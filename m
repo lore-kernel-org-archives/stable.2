@@ -1,102 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796143428;
-	b=TmldTyYVgAlSR2mobBsKmZihP343SNkslZuLitwQnyHr2T+ApIRlbD+wFuUjN9IIdddY
-	 DOhUUwOWt0CFCLhb6qN9mMfXDKgyCTKaJj32zAFOHUBgG3wexiyMTM5KZWZZ6y+8irMd7
-	 4M7S245WiTr/MlTXUbfbe/JmNNem5PRKJYPO7pnxNjOX6hIb4bPhuAyn7jaZq1//HfA4a
-	 Yb6feo6gN9tTfKxoXMG8XH5LsU5Yqtu+ULv1byKL+NZapSPSHUEJcboa8s5l0CcUO0sTg
-	 1tS08NOfH9ocNtJTfW9jvAXzz6sHYqrmbBM/FKbPH9o7iKQjpZwNVr589reinc+NTIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143428;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hyRGjo61IQ1tKfu/JIqx+MEKXNNMBLnE8jWHot03MuY=;
-	b=LZyQTUJssoEJdzIQV1y9n9jO6xxQ2Gv6tRaaPrj022THqM5Z0FZb7P6DsuM0NjY06AYA
-	 bMsP+jOwGqOQZgWRpNXvniaEfEkYZO8ujGooX1WJwlIf89QaKCRSA8xRmtQviudgKgXQP
-	 MSK8EHt7jtSD7V9RdsX/+t4feo79sXwNGcf0gujd6RdGWflt6ZGqvYliQp+iE0gPFIRbZ
-	 3ND8din3yj7yhNloH+kACeQixYYcpnANS9xd0zzC4Gz5+a5UWWFmlsM4h4aM6cmyhX/3r
-	 xiG8CA8VcYdrrpMsZjp5ifFKH3H32LBhujD/wG30EtEktP/YQ8IFrKeBHvckgfBxGGw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CEiI5ra2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.177
-Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.239.133.39
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796143564;
+	b=dF9HugzrP3u1iNT0IVb+8ZkMTiTwMhbMyGBP3CEs4fEtsYYnKnIbPLLZyGeypp9ZXvFI
+	 YL+9Mx9lOUQPKxUZmvajYTK1LQzRdk6a33tl5H0qR/SRL92m6J6mxUEvxlLb8u1IQq/Z0
+	 mCqAF5P+KMm4WlIy3/q60UGvcXX2rzg3I9wDfBZiI89W1N9QB/hVPWPn0PLUmADSN8xAL
+	 i6q3rUICp9OLQS/eKo43oowL/XNNk9qMmLbCxwVjJSXvXzGD9TVlnzkFCNpYVGc62tdfE
+	 MetJdAlcwC69MiI6VzCX5nKXecYi7RAy4Lci0Wq7XGQcOTmK+26CQ2s6igRBLzQUjpw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143564;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-Authenticated-Id;
+	bh=BeairSs33npi6s1VZyNayamkqOQuIeooEg3ZuFBj5VY=;
+	b=teQkx/VBSFCXIsnGgLmgPC+/fjB36Q1tZALrw7josZP/rd3oev+9+6hhV82ZbbZidrnN
+	 UADItgSpJthrYwxOXi3AgjJIo2kl3nBK3gHvgkKHU+DR/h+qzUri+stWz7eB6vp9RvqCk
+	 MoXHBphxrzMF3f2wxFtlt/82Cu/HkmhVZ0n2vk8/Y0RzK3iXn3orPqppQW4+Jlrz2uzSi
+	 oW7khkTsj6kh1tbt0Cauj2N7MmdnuGQusNnRU8R7q5hHfNktcbddz+PgCgQ275yBd3fxI
+	 0gSmJC1sg5pVOw8ZqX+u3r1tuZFKjyUfE2xh+Osis4tBbKSklPJ7JFO2dxFgSsvKYOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kubik.pl;
+	spf=pass smtp.mailfrom=kubik.pl;
+	arc=none smtp.remote-ip=213.239.133.39
+Received: from mail-e618.seohost-mail.eu (mail-e618.seohost-mail.eu [213.239.133.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369BF606A31A
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 16:43:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 369BF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CEiI5ra2
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ab1bb9666aso8978161fa.3
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 08:43:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796143426; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PGjQIBUIiVEkSNLOkmT7djGc8D+LuLsVNfwZ9RArhdidinzA4sEH6IwIzXYrMQ1LOS
-         Mbtzm5SIaGpdmM3kk8UuFT2QspBCyJ5aMH9uH+M6rtjv6M7lnu6SnFmil+sIA3XFV796
-         3JgCIQbag0JSLleiIyR//9aZXFaSqjPRzkK/A+Ss2iq1bYsgFVYr8YxbRxASwtgIW4Yi
-         mN27dVqPBSAmV2v+c6DP8tf9T3y8k16/cf8J/NaZ85PxyRCumZZYo/fsNHcnZllqUcQi
-         Z45Kcl0Qvzpoe4t00fNo/veX1Yg2VtA4TeKwVuUOBRzX8zUt1ln5SxuGT3DE8ewNCQet
-         0e4A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=hyRGjo61IQ1tKfu/JIqx+MEKXNNMBLnE8jWHot03MuY=;
-        fh=GeLaVCCETEl4TTnvbVsHZXugmpyw1VnFINEnTKqihQM=;
-        b=RsPCxZUJnDdQmk3jHvavU6xEsHRiPej8woSV0+w9XjOSYAWsRyl32Sf5/BZXWmdoFi
-         xkOu0SwXkWbgYdiMTQxBFztfHwhvcuD539WQAyrzDN1UjIoBvTnTjaVMR9VA3Cr0TNve
-         qbCP0+ECJyQnH8bcbFOCa489ATD9YCftc9AYYrqcY9voya7vlbU9PzzR4NAJBFYp1Bmz
-         BGOSTtOdJLke8IcQ5Hgf77YFpXsXqqCbaz/lzLaVov/dzRWLaSTjFA/yDaT2E4sjqaVF
-         +vc7Jsx73lzFslKdFOT534lEySUW/1kqGXlkhwudlXOD1yWolB+RJsY5qWYE0ysrLklQ
-         e9Ug==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796143426; x=1796748226; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=hyRGjo61IQ1tKfu/JIqx+MEKXNNMBLnE8jWHot03MuY=;
-        b=CEiI5ra2g97HyktFi/UsAHAiQps9oD3l3j7kvb6sA11AY32lsiAnvFxUaCr+A0igY9
-         g60WY53vL957iPf7BuKMTchF9EzC6HF9JetdiDkOSGK930QWhVQ3MQEKIbK1vzSNvEor
-         FgLXBrwblCf7TYrKqklPhXzYBEVDU0IClGqnzm3keEB7fsIzXbQl0vJ5s76vxdl6N669
-         /bYM0abCFiUkvI2pGtNznNljMybG1N+Ae/iJWtmZftLLz2q9NixBlwBzy/nEhTHkCA+k
-         AF5f3QauVAFPMD9mZ10w0HVpue8jReR0K7TxIQeZIOt7eKhGN0RDTBrXAzl1RsVeFjvl
-         9qfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796143426; x=1796748226;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hyRGjo61IQ1tKfu/JIqx+MEKXNNMBLnE8jWHot03MuY=;
-        b=IwklHPQkP1PMlvrLL7R+9EkqyQ67ZUbksR/3+Im1aTsQhLb+a2ZxozzNVwgjqvCT6A
-         WFbwMUckBGrw6atrRBvzsylCLomAn/sVFvY1oNIxNpmoylSTADsB8eirdxcCo2/Xb91n
-         9NvH/ty8ScHxiHrmx9cIoXf7s9TAo7BMPAMAMr0uMp/Su5YSCYqKuMvIKs63wFjtUqoD
-         PYqjj+Z35b4vAjgsdHqnlPRhNENDsMAacykUjg9DNzwQ+WoaXeK+DnHGFhU+EJb9wfsT
-         i0d6iv52rHzhQ2tQoyOV/z6YRV6r6uk8zD8TO/81pCLi0Bwov9AnAlKOUMe921Pr6WSJ
-         unIQ==
-X-Forwarded-Encrypted: i=1; AL+hErG3KqCCLRaE+/LvL2PG8RAmB5WgCdiE8q8xWgSJ4xXRL84/8NzNfboFoheEBQ+noPWaxMc01o4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/stWCxzIK85IoF15iFhZ2+a9cmi82XgQteqfeLBudO9GCxvvVq
-	JaierKZdhDj5fWAYZJLvBzwS3bNx5moi2KQ0rXRSl2CDrONhfK1Rejyv2zaWK2O+O0cXQlkY3Cw
-	TuF6VEMbLOZFvMOv1P5H0efWssO9NNyE=
-X-Gm-Gg: AZFdTZcl7EKfF+AqLDEN8gBa2nGNi7lExlpoXYjt+1iSkkFZDnuAcVsLBUBtKcpDo/5
-	akGP5rTp/WGELcEyQptrldOKdhofV886hmYsclApesKPnO/Q2zVsNBzawUxKXZeHSJfskl5BtPl
-	0ovfX7HMM3VXRbjYqNO1h3+RfPQJZzRVTjrdrQ3HZe5FQ5iRfiOUs1rPlNhwP/S+5cJJmWyAcyU
-	gceXmvZ5i4VWLED5lKxxo1BqxSBKRhIypFCRmBYgfkfZ52cdVFXj8EnkM7Aduxm9EQBxjwCgB4g
-	uSws74kujODioN2JAvCZADhatCfrWNwRsVocFL3FZ2MCI8OXja4Ny3pH5iLeQizzBOHoqDpsRxh
-	rCsFBtFnDwkDTfYkgzuJJDJd41XFlYWM6xLFAoM4nMyU/UCqntOFQCZLGqqvzuvkO59HuxALHQZ
-	V8Sa/owbWHbcl/sOu+CeB3yvYrM+ZYAgt7qPVfRBnrJT6nHSPsALE/3UycsX+ajigVa31OZKlzP
-	HdhUPIWyan2BzddVF+9oVzAEuz3wAWoDkwuVAv9WUFVh4zxfqkFQyVTGxGVU25bScB9l4uS
-X-Received: by 2002:a05:6512:6313:b0:5c1:ac32:9904 with SMTP id
- 2adb3069b0e04-5c1bc80e619mr12073298e87.3.1796143426121; Tue, 01 Dec 2026
- 08:43:46 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A6F606A31A;
+	Tue,  1 Dec 2026 16:46:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81A6F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=kubik.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kubik.pl
+Received: from static-46-238-236-132.awacom.net ([46.238.236.132] helo=localhost)
+	by h84.seohost.pl with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <piotr@kubik.pl>)
+	id 1xYQzJ-00000007KgX-46j4;
+	Tue, 01 Dec 2026 17:45:53 +0100
+From: Piotr Kubik <piotr@kubik.pl>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Oliver Neukum <oneukum@suse.com>
+Cc: Piotr Kubik <piotr@kubik.pl>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Francesco Lavra <francescolavra@interfree.it>,
+	stable@vger.kernel.org
+Subject: [PATCH v3] USB: cdc-acm: restore the line coding after a reset-resume
+Date: Tue,  1 Dec 2026 17:45:34 +0100
+Message-ID: <20261201164534.340923-1-piotr@kubik.pl>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,33 +56,193 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117-formatter-lifetime-v2-0-e216d86ffb57@gmail.com>
-In-Reply-To: <20261117-formatter-lifetime-v2-0-e216d86ffb57@gmail.com>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Tue, 1 Dec 2026 17:43:34 +0100
-X-Gm-Features: Aa3M54oWmQYdxUN8rcwJzl8mDoV8qQ-WQq4DChS4wHujPdIMWgxkT_K8SjP1-5E
-Message-ID: <CANiq72mDkBkPAabVt3pO4vgzC7gemAva-ptxFSaqDXUFFyHfdA@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] rust: str: tie Formatter to its backing buffer
-To: peder.bergan@gmail.com
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Authenticated-Id: piotr@kubik.pl
 
-On Tue, Nov 17, 2026 at 6:57=E2=80=AFPM Peder Bergan via B4 Relay
-<devnull+peder.bergan.gmail.com@kernel.org> wrote:
->
->       rust: str: add an example for Formatter::new
+A device that loses power during system suspend comes back at its
+power-on line coding. With USB persist, the USB core then resets the
+device and calls acm_reset_resume(), but acm->line still holds the line
+coding that the driver sent last. acm_tty_set_termios() sends
+SET_LINE_CODING only when the termios differ from acm->line, so an open
+with the same settings sends nothing. The port then runs at the wrong
+rate until the termios change or the device is probed again.
 
-And now applied (just the second one) to `rust-next` instead -- thanks ever=
-yone!
+Send the cached line coding from acm_reset_resume() of the last
+interface to resume, which acm->susp_count shows, before acm_resume()
+restarts the URBs. The USB core calls reset_resume for each interface in
+the order of the configuration descriptor, so the control interface is
+not always the last one. Send it with __acm_set_line(), a new variant of
+acm_set_line() without the autopm reference, because reset_resume also
+runs in a runtime resume of the device, where usb_autopm_get_interface()
+would wait for that same resume and never return. Ignore the result, as
+acm_probe() does, because a device without USB_CDC_CAP_LINE need not
+support the request.
 
-Cheers,
-Miguel
+I saw the fault on my workstation while using serial consoles.
+Claude Code agent (Opus 5.5) traced the cause to the cached
+acm->line and wrote the first draft of this patch and this commit message.
+It also wrote and ran the test: a QEMU guest with the adapter passed
+through, and a USB power cut while the guest was in S3.
+Three other Claude instances reviewed the patch, the message and the test
+record. I reviewed the patch and I understand the change.
+
+Fixes: a91b0c502285 ("cdc_acm: add reset_resume method")
+Cc: stable@vger.kernel.org
+Signed-off-by: Piotr Kubik <piotr@kubik.pl>
+---
+
+Notes:
+    Changes in v3:
+    - Send the request with a new __acm_set_line() macro, next to
+      acm_set_line(), instead of a direct __acm_ctrl_msg() call (Oliver
+      Neukum). acm_set_line() itself takes an autopm reference, which waits
+      without end in a runtime reset-resume; the v2 thread has the test.
+    - Commit message: name __acm_set_line().
+    
+    Changes in v2:
+    - Send the line coding from the last interface to resume, which
+      acm->susp_count shows, instead of from the control interface, which
+      need not resume last (Oliver Neukum).
+    - Commit message: describe the interface order.
+    
+    v2: https://lore.kernel.org/all/20261120171809.1494779-1-piotr@kubik.pl/
+    v1: https://lore.kernel.org/all/20261119122842.3611681-1-piotr@kubik.pl/
+    
+    v3 changes only the source text: objdump -d of cdc-acm.o (x86_64, W=1)
+    is identical for v2 and v3. The tests below ran with v2.
+    
+    Reproduced and tested on v7.4-rc3 in a QEMU 10.0.13 q35 guest. The v2
+    runs used f11fe7603df0, the usb-linus head of 2026-11-19; three of the
+    runs without the patch used mainline 20eef29b7c84, which has the same
+    cdc-acm.c. The guest runs (TCG, qemu-xhci) with a WCH CH344 quad UART
+    (1a86:55d5) passed through from the host. Port 0 is wired to a 115200
+    8N1 console that answers a carriage return with a 24-byte login prompt.
+    The guest holds the port open and suspends to RAM. While the guest is
+    suspended, the host cuts VBUS of the hub port of the adapter for 3 s and
+    then wakes the guest, which reset-resumes the adapter. The host's own
+    cdc-acm binds the adapter between the power cut and the wakeup, so the
+    adapter is at 9600 or at its power-on line coding when the guest
+    resumes. The patch applies without offset to usb-linus 3a8ea89f0189 of
+    2026-11-30, whose cdc-acm.c adds only device IDs.
+    
+    Without this patch: the read after the resume returns 1 byte and no
+    prompt, and usbmon shows no SET_LINE_CODING after the resume (4 runs).
+    With v2: the read returns the prompt, and usbmon shows one
+    SET_LINE_CODING per port, with the cached line coding of that port
+    (2 runs, one with an extra dev_info() in acm_reset_resume()). On the
+    CH344 each control interface resumes before its data interface; the
+    extra print shows that the data interface, the last one, sends the
+    request, in S3 and in a runtime resume.
+    
+    Also with v2: a runtime resume with the RESET_RESUME quirk set for the
+    adapter sends the line coding once per port and completes. Without a
+    power cut the CH344 keeps its line coding, so the unpatched driver
+    shows no fault in that case.
+    
+    Build: make W=1 drivers/usb/class/cdc-acm.o gives no warnings.
+    checkpatch.pl --strict reports one check, "Macro argument reuse 'line'",
+    for __acm_set_line(). It reports the same check for acm_set_line(), and
+    sizeof does not evaluate its operand.
+    
+    Not tested:
+    - a device whose control interface resumes after its data interface
+    - a reset-resume of a single port that lost power: in the guest the
+      reset-resume came from the xHCI reinit ("root hub lost power or was
+      reset")
+    - a device that rejects SET_LINE_CODING (no USB_CDC_CAP_LINE)
+    - a device with a combined control and data interface
+    - this patch on bare metal; the fault itself was seen on a 6.12 host
+      after S3
+    - a port that is open during a runtime reset-resume
+
+ drivers/usb/class/cdc-acm.c | 42 ++++++++++++++++++++++++++++++-------
+ 1 file changed, 35 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
+index 666969ffd194..12cf4ad22c26 100644
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -108,15 +108,11 @@ static void acm_release_minor(struct acm *acm)
+  * Functions for ACM control messages.
+  */
+ 
+-static int acm_ctrl_msg(struct acm *acm, int request, int value,
+-							void *buf, int len)
++static int __acm_ctrl_msg(struct acm *acm, int request, int value,
++			  void *buf, int len)
+ {
+ 	int retval;
+ 
+-	retval = usb_autopm_get_interface(acm->control);
+-	if (retval)
+-		return retval;
+-
+ 	retval = usb_control_msg(acm->dev, usb_sndctrlpipe(acm->dev, 0),
+ 		request, USB_RT_ACM, value,
+ 		acm->control->altsetting[0].desc.bInterfaceNumber,
+@@ -126,9 +122,23 @@ static int acm_ctrl_msg(struct acm *acm, int request, int value,
+ 		"%s - rq 0x%02x, val %#x, len %#x, result %d\n",
+ 		__func__, request, value, len, retval);
+ 
++	return retval < 0 ? retval : 0;
++}
++
++static int acm_ctrl_msg(struct acm *acm, int request, int value,
++			void *buf, int len)
++{
++	int retval;
++
++	retval = usb_autopm_get_interface(acm->control);
++	if (retval)
++		return retval;
++
++	retval = __acm_ctrl_msg(acm, request, value, buf, len);
++
+ 	usb_autopm_put_interface(acm->control);
+ 
+-	return retval < 0 ? retval : 0;
++	return retval;
+ }
+ 
+ /* devices aren't required to support these requests.
+@@ -145,6 +155,8 @@ static inline int acm_set_control(struct acm *acm, int control)
+ 
+ #define acm_set_line(acm, line) \
+ 	acm_ctrl_msg(acm, USB_CDC_REQ_SET_LINE_CODING, 0, line, sizeof *(line))
++#define __acm_set_line(acm, line) \
++	__acm_ctrl_msg(acm, USB_CDC_REQ_SET_LINE_CODING, 0, line, sizeof *(line))
+ #define acm_send_break(acm, ms) \
+ 	acm_ctrl_msg(acm, USB_CDC_REQ_SEND_BREAK, ms, NULL, 0)
+ 
+@@ -1739,10 +1751,26 @@ static int acm_resume(struct usb_interface *intf)
+ static int acm_reset_resume(struct usb_interface *intf)
+ {
+ 	struct acm *acm = usb_get_intfdata(intf);
++	bool last;
+ 
+ 	if (tty_port_initialized(&acm->port))
+ 		tty_port_tty_hangup(&acm->port, false);
+ 
++	spin_lock_irq(&acm->write_lock);
++	last = acm->susp_count == 1;
++	spin_unlock_irq(&acm->write_lock);
++
++	/*
++	 * The device can lose its line coding, for example when it loses
++	 * power during system suspend, and acm_tty_set_termios() sends the
++	 * line coding only when it differs from acm->line. Send it from the
++	 * last interface to resume, before acm_resume() restarts the URBs.
++	 * In a runtime resume of the device, an autopm reference here would
++	 * wait for this resume and never return.
++	 */
++	if (last)
++		__acm_set_line(acm, &acm->line);
++
+ 	return acm_resume(intf);
+ }
+ 
+
+base-commit: f11fe7603df07fbb9fa02b0d385c1696c87a6dab
+-- 
+2.55.0
+
