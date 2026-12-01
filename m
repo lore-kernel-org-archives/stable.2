@@ -1,70 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123630;
-	b=dDa1vKNsRIUlHaJ06fu8gqJOBfFTflyIz/zqM84j0c4k+F14YlT9xVMUYeHHsh2h59Fc
-	 KFBE1mKHS/EcKx/xMlTSxDr43pmQXvlUEc3E3yXW4VR/+mblqEpwxxd3z3BwNXPCKTNGl
-	 yu3gLgRDL8nlrCSYWe3LrtP9e4u/T6acyhre40oUU5xUHFjf0Z2mAelEfgozVYgu76b1S
-	 4f1zgf8xpf3jmRuckvx6Df70lnGbc9MGtM9glCSbc4KP9qAvKxgwjEEgtxinjvNuoijnL
-	 SMvT5eiGPNMpWUOb4k2peCsSmnwczkzUZVUtiTu0ABJtpXV8TWDvQW/OoPCNJJXUGtg==
+	t=1796124043;
+	b=AYp45uiRIjRsCd/IlGYOSJviPX+mkfWcmMLyGZW+COED9fNuvI/WgZgI46uGMeHqr6LH
+	 pgE16oe4RHEEBG1HaVTDBPAEktZ/H4FwpjaIhJiXVxCtYYKUcPMDG/HkvB/EaMwRsQ1jJ
+	 cdGcK/moISDyl2HYn1uK+6BwSF7Ugv7Zv984yW4/As+lE+jMMQdzT4qnvuJMKoT5SxSYP
+	 eXFkFU2NkEK1f/9qDt2gwGo+gUguaYShgP89N1QEZlbUI04Fo6x1ovIOJ5LTN+0+CuIsD
+	 TFyTB1/g8BuDhF9Zbkp4xoY8oQpGVkv9n60hY1dx2853TSSxyB72Cr7cW5Au4Pg+0sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123630;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124043;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=kWKwLY3hiVPRGQAXcQUUTl4bEs5eFyaZPRRr9gE215I=;
-	b=PflP+CPM0rZtLcm8QSE6WV2ojj40pmb9vavoc79mz7ih+seM5mfx31IAcnA6qi2RwEMC
-	 6jyVtrZvomSfFkSpuTe1FInxRkaz1Zq3pkLUwvms9KndlIo1tPJa5LCwxQAiqjvJTyj+t
-	 Fv4MU24uZyFHSMLGdmuAoScuV0jhMEMolClEk217tu/0K83KPsl3FYRLWpjezKS0eS2ha
-	 I6xgcsdGaGLZh5TQUA8eB8lwbfF0V1sNOF0FePo74YT7py1csDVtZNZMjeLkk+uV1wHRD
-	 BPwP/Y9v+YXVYtHUxKeyfnUeDnXlVo4QAHWFv3qk1pHJ2WylL6o58t/rZ0gRVy0OPfA==
+	bh=rtQ7Zc9/mcR5edawNup9hbizB1ec0rLmnXXkFWRFPag=;
+	b=aCGZ7hpoK5Hamxj9y7lpUp3cwsFnSF4KEfLD7OTXHnjyFIM6/1Zq/YZUerzzHhOouqwr
+	 lDTJBck9lU3KybDjOqIjKrWBJXzNvn5t5eitexyjzIfUwc9ydbA0lXhGCC4cDETB3JPUa
+	 8bkW1sN3r0heRyYMRKFjUGESMbPf+WkIaik/tkuM5RXxlDsKkmXUrBCEUHduvg9C3zKzM
+	 RXdG6O125vI1Alcubed2pgkKbnbdVMM1FBYO7rvJY0RAYn2+cbYWmj4I81yycp8APUklS
+	 MWlJVjr9AuSQs3gi/DYk01BVRoMgOwVKLhwcmk7naVncXg5GzTrkMhzT+tb/4Ti9ThQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Na9x9eFa;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D885606A692;
-	Tue,  1 Dec 2026 11:13:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D885606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 3bb3a418ed7811f19a56ed5b684f684d-20261201
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:c1fa1ece-e77d-4a52-afe4-e8531aad5f15,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:d4150b0524d3f852dcd161d21c65a893,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
-	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
-	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3bb3a418ed7811f19a56ed5b684f684d-20261201
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1762388243; Tue, 01 Dec 2026 19:13:27 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com
-Cc: ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v5 2/6] ntfs: roll back the size update when the attribute lookup fails
-Date: Tue,  1 Dec 2026 19:13:17 +0800
-Message-Id: <20261201111321.747420-3-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261201111321.747420-1-zenghongling@kylinos.cn>
-References: <20261201111321.747420-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 676A9606A31A
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 11:20:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 676A9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Na9x9eFa
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so148266905e9.1
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 03:20:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796124041; x=1796728841; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rtQ7Zc9/mcR5edawNup9hbizB1ec0rLmnXXkFWRFPag=;
+        b=Na9x9eFa/0RoujnN/To45kNrlZ0+21TFQTekzx+u9cYgzw9EwvcXJJntNUR7aFzFk2
+         i7kgxZtd3FmJNyz2G6BYtZEU0A7gSeWu9Y2tpkZyHAbTzWFkKPgrmvfkIIV+JS7cwwmE
+         +Yqct49Cndl8mtoRAueZ7DahRgjwresaDdpaH5YwAN2vtaHpSkQ8WiG6BN2TbJ6CpICe
+         iTr4cLWRiw/eEvx5CEbcMUe0ieg1LNIUeybJzV0z0TPrLv+el7UvnkMMLG3NAaHah3pr
+         l5CPE6llgsKJfSlFWI6PXWDxJrrcaNaLaYqgLWsdGe4PyWX1TkvbvYh8o+eLnyRne1AY
+         XdDQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796124041; x=1796728841;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rtQ7Zc9/mcR5edawNup9hbizB1ec0rLmnXXkFWRFPag=;
+        b=NwRYGo7ZPRjfB77JDIGVSNoA6WlgjlXw8ZxPv0mlIQstUMMjmOCXYaODb+jpW+ApPW
+         fhZPyGG+HIErSptMq0FyjwM1zZhKYUwIVjRGbQtgKS8sHWpaHA8hSnzMFgkLYOJcKvvf
+         hELqWNehyOAsPn3P+javaBBlT4Et8+2Cw8vxogGoyF3X0cVs/yPhM+kqw1U5xvGSlp25
+         DLgCbKk4UYSBMlhQXinH4mUddUVWE3caktmS2Wm01QvkU3d6WkoCkpzfLbd/AupfaTYH
+         57b9csoczI0VeDlqwd1rWg7s7VVnlZbsOduFa4PO+zHQRtkd/zZWE/RJYpsyHdi9kIYK
+         dNNw==
+X-Forwarded-Encrypted: i=1; AL+hErEJNtm2IzDwGw0rFT9+8EPbuqZBiTTviIq9BSY6MWD8MyS3qJwXw08FK+v/6BgCYoyWEzcpCfA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/JIybYo0Cee0un8efpRtYqqiWDR7vYaeLlxpPFPBFLYMc2GHfa
+	Rav1HHdhNa2O47q6qi7kPQag+af0YLVseeSlzp87QNTF8SvJ6U+ryDltc63BLSiwrlU=
+X-Gm-Gg: AZFdTZcCtayZjA4Xqseu4pzSeLRtw/4jbhb/XGgvgAf8tV93Nr37Z5UbIS+xofG0Rfy
+	pQ5shnpvCzGCmHWicuLxNx6Mz/TSX9+ggcbZbJ5wHutxKFn6E5mOmbsZNX8t08kqbrFBhA3/mqw
+	LLd/ISsUqhQKRjwkEZRicnEGle45RGCTVhK6kZbg6yJ+fkOFnCKB++iRUPeqRmacRZzf81yF0j3
+	5CWmaictHNEap0lG5scBHVkHskeFxVOMw7hyxCWybRPD24AOrLTlGEMfk/vdau48M4ejSIXPgSF
+	CANwArDF3k2j+iUnO13NtGhSPJgfZnGfAPekCAnZ5GbfhfD/dDvOoJKtyO+ZSGEXVZPB0BJAdky
+	m4u7WQMhzY9a3jY7nrVmEtcIp6vnAauzX0jrtW+FpmWEnuqiVLWdSB8Otu1sY/5NBPmZAggg/W7
+	hlFVYyLhDnzYGtv05qS+3eZ9HsWSOiFEuGcrh8ZW+Rzez1Sx4RJ3yFLfQDiKLRekbXbFVcHZcyU
+	XzbSTNoVzY4c7caQDLL65gOCJrPIIyIN+RaQubna6XtAzu9Iy3p9hmZKyB9UKMgY6x6K71C+4XI
+	Tgk127ULlrhZjbCTaeViuVqrX9iyOHtTwlMEo+cmNYKkTeqxmNVH3XUxz7CJBzkSWwcmrq4YK5x
+	NuXy1ZNmZsEWg1+Tt
+X-Received: by 2002:a05:600c:8b6b:b0:4bb:5e8c:13bc with SMTP id 5b1f17b1804b1-4bbba61a187mr227240565e9.7.1796124040889;
+        Tue, 01 Dec 2026 03:20:40 -0800 (PST)
+Received: from ?IPV6:2a02:3033:27e:6449:f0e2:6233:74e1:8263? ([2a02:3033:27e:6449:f0e2:6233:74e1:8263])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853ca452sm957337835e9.15.2026.12.01.03.20.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 03:20:40 -0800 (PST)
+Message-ID: <5b1dadfb-1da7-4372-bae7-4475604ac55f@suse.com>
+Date: Tue, 1 Dec 2026 12:20:39 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,220 +93,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] USB: cdc-acm: Add MISSING_CAP_BRK quirk for the CH347F
+To: Weihong Guan <weihong.guan@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org
+References: <20261130044249.178335-1-weihong.guan@gmail.com>
+Content-Language: en-US
+From: Oliver Neukum <oneukum@suse.com>
+In-Reply-To: <20261130044249.178335-1-weihong.guan@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-ntfs_enlarge_attribute() truncates the attribute to the end of the
-write before looking it up again, because the truncation can move the
-attribute to a different mft record. If the lookup fails, the write
-fails but the attribute stays extended.
 
-Undo the truncation before returning the error. A resident resize
-shrinks the value in place without sleeping on a folio, so it is
-safe under mrec_lock. A non-resident shrink has to drop the folios
-beyond the old EOF, which cannot happen under mrec_lock: writeback
-locks a folio and waits for mrec_lock in
-ntfs_write_iomap_begin_non_resident(). Defer it to
-ntfs_inode_attr_pwrite(), which releases mrec_lock and follows
-ntfs_setattr_size(): truncate_setsize() outside the lock, then the
-size update under it, after re-checking that no concurrent write
-took over the extension. Roll the sizes back with
-__ntfs_attr_truncate_vfs() and ntfs_attr_set_data_size(): only the
-clusters the write allocated are freed, and the allocation that
-predates the write is preserved. If the rollback fails, mark the
-volume and sync i_size with data_size.
 
-Only the named streams can drop the folios in the deferred rollback:
-the stream ioctl holds the mapping invalidate lock across the write.
-The internal attributes reach it under the base mrec_lock their
-callers hold, and the folio locks would invert against it, since the
-writeback and the resident readers take mrec_lock with the folio
-locked. Their readers and writers serialize on the base mrec_lock,
-their mappings stay kernel only, and the failed write dirtied no
-folio, so the folios beyond the old EOF are left in place and i_size
-is synced by hand.
-
-Recompute the modified flag after the deferred rollback, so a failed
-write the rollback restored completely does not update the base file
-times of a named stream.
-
-Fixes: af0db57d4293 ("ntfs: update inode operations")
-Suggested-by: Hyunchul Lee <hyc.lee@gmail.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
----
- fs/ntfs/inode.c | 109 +++++++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 104 insertions(+), 5 deletions(-)
-
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 3aac1d7d310f..48182e0f9da8 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -3849,12 +3849,20 @@ s64 ntfs_inode_attr_pread(struct inode *vi, s64 pos, s64 count, u8 *buf)
- }
- 
- static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
--					 struct ntfs_attr_search_ctx *ctx)
-+					 struct ntfs_attr_search_ctx *ctx,
-+					 bool *deferred_rollback)
- {
- 	struct ntfs_inode *ni = NTFS_I(vi);
- 	struct super_block *sb = vi->i_sb;
-+	unsigned long flags;
-+	s64 old_data_size;
- 	int ret;
- 
-+	/* Snapshot the rollback target under size_lock. */
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	old_data_size = ni->data_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
-+
- 	if (pos + count <= ni->initialized_size)
- 		return 0;
- 
-@@ -3864,7 +3872,7 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
- 	if (NInoCompressed(ni))
- 		return -EOPNOTSUPP;
- 
--	if (pos + count > ni->data_size) {
-+	if (pos + count > old_data_size) {
- 		ret = ntfs_attr_truncate(ni, pos + count);
- 		if (ret) {
- 			ntfs_debug("Failed to truncate attribute");
-@@ -3876,7 +3884,37 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
- 				       CASE_SENSITIVE,
- 				       0, NULL, 0, ctx);
- 		if (ret) {
--			ntfs_error(sb, "Failed to look up attr %#x", ni->type);
-+			int rollback_err;
-+
-+			/* A resident resize never sleeps on a folio under mrec_lock. */
-+			if (NInoNonResident(ni)) {
-+				/*
-+				 * The shrink would drop folios under mrec_lock:
-+				 * let the caller roll back once the lock is out.
-+				 */
-+				*deferred_rollback = true;
-+				ntfs_error(sb, "Failed to look up attr %#x",
-+					 ni->type);
-+				return ret;
-+			}
-+			rollback_err = ntfs_attr_truncate(ni, old_data_size);
-+			if (rollback_err) {
-+				s64 current_data_size;
-+
-+				/* The sizes may be inconsistent now. */
-+				read_lock_irqsave(&ni->size_lock, flags);
-+				current_data_size = ni->data_size;
-+				read_unlock_irqrestore(&ni->size_lock, flags);
-+
-+				i_size_write(vi, current_data_size);
-+				NVolSetErrors(ni->vol);
-+				ntfs_error(sb,
-+					"Failed to look up attr %#x and roll back: %d",
-+					ni->type, rollback_err);
-+			} else {
-+				ntfs_error(sb, "Failed to look up attr %#x",
-+					ni->type);
-+			}
- 			return ret;
- 		}
- 	}
-@@ -4096,6 +4134,54 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(struct inode *vi,
- 	return ret ? ret : written;
- }
- 
-+/* Undo the deferred size update like ntfs_write_rollback() does. */
-+static void ntfs_inode_rollback_enlarge(struct inode *vi,
-+		struct ntfs_inode *mrec_ni, s64 new_data_size,
-+		s64 old_data_size, s64 old_alloc_size)
-+{
-+	struct ntfs_inode *ni = NTFS_I(vi);
-+	bool stream = ntfs_inode_is_named_stream(ni);
-+	unsigned long flags;
-+	s64 current_data_size;
-+	int rollback_err = 0;
-+
-+	if (stream)
-+		truncate_setsize(vi, old_data_size);
-+
-+	mutex_lock(&mrec_ni->mrec_lock);
-+	read_lock_irqsave(&ni->size_lock, flags);
-+	current_data_size = ni->data_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
-+	if (current_data_size == new_data_size) {
-+		/* Free only what the write allocated. */
-+		s64 keep = max(old_data_size, old_alloc_size);
-+
-+		if (ni->allocated_size > keep)
-+			rollback_err = __ntfs_attr_truncate_vfs(ni, keep,
-+					keep);
-+		if (!rollback_err && ni->data_size != old_data_size)
-+			rollback_err = ntfs_attr_set_data_size(ni,
-+					old_data_size);
-+	}
-+	mutex_unlock(&mrec_ni->mrec_lock);
-+	if (rollback_err) {
-+		/* The sizes may be inconsistent now. */
-+		read_lock_irqsave(&ni->size_lock, flags);
-+		current_data_size = ni->data_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+		i_size_write(vi, current_data_size);
-+		NVolSetErrors(ni->vol);
-+		ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
-+				rollback_err);
-+	} else if (current_data_size != new_data_size) {
-+		/* A concurrent write took over the extension. */
-+		i_size_write(vi, current_data_size);
-+	} else if (!stream) {
-+		/* No folio was dropped. */
-+		i_size_write(vi, old_data_size);
-+	}
-+}
-+
- s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool sync)
- {
- 	struct ntfs_inode *ni = NTFS_I(vi);
-@@ -4103,9 +4189,11 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 	struct ntfs_inode *mrec_ni = ntfs_inode_is_named_stream(ni) ?
- 			base_ni : ni;
- 	struct ntfs_attr_search_ctx *ctx;
--	loff_t old_data_size, old_init_size;
-+	loff_t old_data_size, old_init_size, old_alloc_size;
-+	unsigned long flags;
- 	s64 ret;
- 	bool modified = false;
-+	bool deferred_rollback = false;
- 
- 	WARN_ON(!NInoAttr(ni));
- 
-@@ -4152,7 +4240,9 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 
- 	old_data_size = ni->data_size;
- 	old_init_size = ni->initialized_size;
--	ret = ntfs_enlarge_attribute(vi, pos, count, ctx);
-+	old_alloc_size = ni->allocated_size;
-+	ret = ntfs_enlarge_attribute(vi, pos, count, ctx,
-+				      &deferred_rollback);
- 	modified = ni->data_size != old_data_size ||
- 		   ni->initialized_size != old_init_size;
- 	if (ret)
-@@ -4195,6 +4285,15 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
- 	ntfs_attr_put_search_ctx(ctx);
- out_unlock:
- 	mutex_unlock(&mrec_ni->mrec_lock);
-+	if (deferred_rollback) {
-+		ntfs_inode_rollback_enlarge(vi, mrec_ni, pos + count,
-+					    old_data_size, old_alloc_size);
-+		/* The rollback may have restored the sizes. */
-+		read_lock_irqsave(&ni->size_lock, flags);
-+		modified = ni->data_size != old_data_size ||
-+			   ni->initialized_size != old_init_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+	}
- 	if (modified && ntfs_inode_is_named_stream(ni))
- 		ntfs_stream_update_base_time(base_ni);
- 	return ret;
--- 
-2.25.1
-
+On 30.11.26 05:42, Weihong Guan wrote:
+> The WCH CH347F (1a86:55de) presents its two UARTs as CDC ACM
+> interfaces whose descriptors advertise only line coding
+> (bmCapabilities 0x02), yet it carries out SEND_BREAK: on (0xffff)
+> then off (0) drives a BREAK on the UART. Since 66aad7d8d3ec ("usb:
+> cdc-acm: return correct error code on unsupported break"), cdc-acm
+> refuses TIOCSBRK on such a device with -EOPNOTSUPP, so
+> tcsendbreak() fails.
+> 
+> The CH343 had the same trouble and got MISSING_CAP_BRK in
+> 14ae24cba291 ("usb: cdc-acm: Restore CAP_BRK functionnality to
+> CH343"). Give the CH347F the same quirk. Match its control
+> interfaces by class: its interface 4 is vendor-specific (SPI, I2C,
+> JTAG), and a plain USB_DEVICE() entry has cdc-acm probe it and fail.
+> 
+> Tested on a CH347F EVT board, each UART wired to a CH583 whose
+> serial bootloader is entered by a BREAK: without the quirk
+> tcsendbreak() fails with -EOPNOTSUPP on both ttyACMs; with it the
+> BREAK reaches the CH583 every time on either UART, and the
+> bootloader's test suite passes on each, 61 of 61.
+> 
+> Fixes: 66aad7d8d3ec ("usb: cdc-acm: return correct error code on unsupported break")
+> Cc: stable@vger.kernel.org
+> Assisted-by: Claude:claude-opus-5.5
+> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>Acked-by: Oliver Neukum <oneukum@suse.com>
