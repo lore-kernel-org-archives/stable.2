@@ -1,79 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796163524;
-	b=j/nB+hDmV0MlGihH4bMMSZ0qpizLBggAbT8JFk8cgg6eIfnKMGC7VxOPqU9G4GMDRqpK
-	 1cGyvjJI7d37OUE5xtlGLyFuVUcNNdLuTMTFAHOBfdZyhdFvqSxY4SRLRzcS/M2Aud7C5
-	 nxB3VuQ/pzDE8FJJLg3NC5ZphzuFwpdqv1IJ8ARG0dT2Gi963Vja2D08EtrGATUdrIjrG
-	 O4Vz42M28lroam1++o+v8OcflwV+bdnsZJBV4j7ZlgF45YfsOFPpZGMmBeQs/XZNA0X/a
-	 YJba5Tq9V8iZIn5n4aGUVc5KwfX11faWXvpiVXy8TAN0Nu8+ZVpNSJDiY8auOh7a+2g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163524;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=J2JgHdntmE8A6sXzKwfOYyps1it+9hSUHmV3h0zSBjQ=;
-	b=DrmqnH4eppfJvdmHqWHkx6WhyQmLqgHS3PxyIoVGwxh+ry/bICPcLqi9ycvMvbVnF4QS
-	 VG4u2gTT7YVOxgiRNo/M7/iZjGMxl5kfdEY7r+ym4drYa/G8BFEEx/pN3AlXAnVAeVLFT
-	 cI2fIDSZZGl3JajXXXOlLAAmdOOQ3MqnOjJycF8kSrOgoqcNovz9wQ3W98+wOACwud+ID
-	 ETQU0yLF9vN/bnSvNAr1c95kSWKng4W6h+2L297IHOTIw+zu1fBEvp7R626IPYUyaDvpS
-	 EtT5Fc5UHQZLwh/liPAXIUPIJFBfe0bLEBHfw8ap4D76Ve28gA1EgNpanKcOczSCLjg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6wShlsw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4151E606A32E;
-	Tue,  1 Dec 2026 22:18:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a6wShlsw
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796163523;
-	b=2UAF2wtS2taai3ceD0hBMxt1vxxaRYvojpb6q2JeiZyW3myqbgr4himjMeTa3/ZWhvKa
-	 pmlU4MHIZC/QOjDXRPkQy57zOdXxZWaOhxq+8wt3B12an7dHEATSOhRTCTQk1/RXUyDS9
-	 X/1a7dpKXfpuOy6j4GozKRbveLGFdmCtg7CKovY/KAE64YLEZ8SK55EkZbER7IBT9PZhj
-	 4hhiGFEYihyXlr4uwV+9LnNfQ/RCf6IHJxfqvAVI/8qSLg2VV6qSU3+f/9PCJOGiGPaWI
-	 Nu6Ehp+hm1A3e+M4oTF2VeAoZDttWinVv7RBwCuKqoxZl5SljcqcQc8MhByYpm3l+6g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796163523;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=J2JgHdntmE8A6sXzKwfOYyps1it+9hSUHmV3h0zSBjQ=;
-	b=VgSssAam7OkJj9iAD0BbofH1E+MVrvj/3jzbOyOh8nt+C7sgCYfc9RqnKU2evf23KUeq
-	 ahWHUOezwlKtXm8iFLcL6wgRYV1RtXQdbJXCIQ5urfxV3fHm03v6SKqi4dEOcqNchyMqo
-	 HmOFFkSgS3IdArRZ56ERppA//8fKdpArwCq1HC1rymNKnkUCyLUgsryq7msMUGTSGqHyr
-	 Iqk7y0BCPrCfwAl4TpgCageeBLxeoYsTg2M4kWaPug5iI0SdEe7NAZTykYnAfewURyd0Y
-	 ab3HSE/lsRssqpoReUOKPaNcnQKJq1dRGwXgXiXrcOWDj036dAX0mSAdAvpN+vGInbA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796163543;
+	b=5FKaqtOb1iTXGLOBRikVvYfnAt6KUMRIY2ANcorp6CmX66ZO3gqECOUeyii+8PXF6Ycj
+	 JnqyJ4dmJoDh7ISbFA9Ue5XksGt5ivsdQAsaD4i+tAe4jnUjp1PL77F9LRV/hdD4JAPxk
+	 jJQjygJL8Si1cRtv0ZBw4dfFO7Vub1ZYdzvLl/uL0KgtkXvXAyATYSavS6aAjKJVX6/CM
+	 S7ezwpls0MfmmBkR2jSBsy5071mcspz6A7I4/Fjt/HZIAnfvAJaxHZjwPy8SxrwKk2Ac4
+	 ZwnV3Ifdmgm/iD5mbgdntkqb09bz2FII8N18QyP8b8r4iBedKqVBfwMaBuMK2x5861Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796163543;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:X-Mailer:X-Mutt-Fcc;
+	bh=UZ48MngefBJdWf0J8QKgc4p/60pjqTYdCLU+OvMSko8=;
+	b=K4P/VaSiLSPTRvrMqMjJPz8A4t1eJlpX94LrpAmIfIMV1Wd2NGw4sJFgl7KJztt+tXU5
+	 yeta1+ZrQPhJzIulRqqVjiz78OZaA9qAueaxXlXQhxjChCMzj+/g4El3E9NjRBiHpXLig
+	 Ev/pL34NHsDyahVdVitQPlR6nNFtv+ziOPgiFoZpun0DimdM4VxpP245t18gzz85ZGm5O
+	 bTY6/KbHjmr5TFzjtVpSYYzaJja4LfUItMW8QeMaiO1kUHNcNUeSYpBj1iq2ocN6a2yHr
+	 e8tx5jwMCUXS2x6raV1ydrFVXEh6+rO56M/aF9tjKhO/PsLchufIZEk7x4IG1rHDJHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cMsjJOg6;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=P6AoQPIT;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4C0241F0089B;
-	Tue,  1 Dec 2026 22:18:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796163523;
-	bh=J2JgHdntmE8A6sXzKwfOYyps1it+9hSUHmV3h0zSBjQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=a6wShlsw+klKuCmBJfVC3aqLzvODzS1pnoKDSG9OoU845Pbu06TXu9zMOiXRcy8mY
-	 UQVSHdYjJatZ7jmkoP6aULW9DQZH5uaVgagub+yy3OYmaiLF5lrwzOUovTXweGEB8i
-	 KkrP9GAL0Kuw3s9uGlby2rmTlG5UySo454VWQhFFxzHHpQtVN8FSDibZf5Axo0dIZI
-	 oBr2N/NW9nSedLLmOfBG1VUZEO/6DH/dITxD+0u0Y6sQXPJhIZd5IRUg5vZuzyLgru
-	 3xR/rzaMQcKS8wDanGWWeUaL+S26NZNqrH2/kne+VkJ/AoY6x6ZCO5tYeMoHFlfmWT
-	 7G+MGolIrUAMw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D16C54F106;
-	Tue,  1 Dec 2026 22:18:42 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Tue, 01 Dec 2026 22:18:40 +0000
-Subject: [PATCH 1/2] rtc: interface: let rtc_timer_start() fail for an
- expired timer
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B09CF606A322
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 22:19:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B09CF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cMsjJOg6;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=P6AoQPIT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796163542;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=UZ48MngefBJdWf0J8QKgc4p/60pjqTYdCLU+OvMSko8=;
+	b=cMsjJOg6SsWAL4sEa6Jc4FX68R0cK/RZx2gysfoNqxqsmXMDKzjyb1Lq8soMuZeb17c3yu
+	HePy3SAQRDOjiIBfjzjMaOwEGCZEDzviki9gx3IFfLK8yMRYeOql92r/7ZDcF68mmCBofw
+	nVvdbn+C4sso29gIMkXxtPXpsdMwQdM=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-9-tOyQQe5aPqiDJEKr_EYRhA-1; Tue, 1 Dec 2026 22:19:00 +0000
+X-MC-Unique: tOyQQe5aPqiDJEKr_EYRhA-1
+X-Mimecast-MFC-AGG-ID: tOyQQe5aPqiDJEKr_EYRhA_1796163539
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a009f82bedso88039305e9.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 14:18:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796163539; x=1796768339; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UZ48MngefBJdWf0J8QKgc4p/60pjqTYdCLU+OvMSko8=;
+        b=P6AoQPIT4D0C1orQRMMa4NGmcfZaEy1cK2XYRaL7wghhns2KlSsoN2X5zk5yTCqTGK
+         G6izGAAwNhhNRRyTuNs8hkzpr/OXf5eWQPjHjFLycS5ll6QqfE+DFs+7NCnppVlIv0XQ
+         KLZWX95q9rVKQKY5BC4qHUdv5nKm7oTIgJhR9bbkJqqAt7doWvI5spk12Ubtj18OgJOo
+         jnAv9e+Tln0Z3p9RSfZXqFRrpQrNZ5+wz4PeBM26Kblnzv5RdeagkFpx+Bk2ununyAD1
+         TntVAoHATuR1u/FWvAoEkN5J5L9LiMttTy3MXgTTSQC22UZQsJ95E6KSwiGF13i3iO0B
+         z0tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796163539; x=1796768339;
+        h=content-transfer-encoding:content-disposition:content-type
+         :mime-version:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UZ48MngefBJdWf0J8QKgc4p/60pjqTYdCLU+OvMSko8=;
+        b=AAMQ3T1ApctxZnuiJCDRnCv5Hmji5WJskugCBm21gqAi11Kur32x1B9icwe77QNcdG
+         9DFmCDZFVv49CHR2DCtPl0eQUbJ1ytSBxBtohwzxmOhu3xx27IXS5YEpF83JW5UfJgnR
+         Ykr1QLNVWQOH7W4LRblKIDiItC4b3Xl75+lCOUc1X2U5pA5HALnaaw5kW+rmPZPoGM3X
+         WW9PWKYlA0FOjCiyVU+Dumf43ZSe/OM88sl747/j9HSnKuEV2ZBGI4G95bKGG8DfGZRD
+         rYe6rFPodQehrWQGAJ62K1E7iV1lw1qoX5X4gab/VpqIwrTtl3C/yJBNtdJgNkgfGXju
+         E5WQ==
+X-Gm-Message-State: APuU4Z99r6B4xPJDexH1Z3RJ0AYR1qPreMkazQdgtn/PAtloAg6j9qQq
+	JF5SQ5JBu2Y+PW3wlek0Oa+QOepkHuQIo5gd7iOh6Ea7J+F4k+o7wJbgoldnTYOzsApEZ6QPRtS
+	zpYLvZp1W2ODTU7imM7EX1Qj2w7WHMMslqeFwmskjaGmtv2N8ZNQvrfyHH9yV8qLtKw==
+X-Gm-Gg: AZFdTZeOsIkrNozH7+6q8NfAbiZed7/mIAfL8I/NlOHHQJSgw4nKwNQB1Gt/A+uaTal
+	LFB5J75MtgAxPjEB/SeKOsGZS4DSUm9jX4LzGz7g7D1tcYfXUn+Qb/vNhQvWdCmMrE5LwgULqH8
+	JAzkVzFbFjq5Peopw0nNVTlBV5h4Fpiye6tB/GEz8EayTh9/gFAhQZMeFhoibOiziWfgwTKqC6f
+	K4+ep4zwfpulM2QTrXuj7i2CzQ4J47Y9uOc0WtWP1QteaUwBIOxCtwcvUEwRPxkfQyPf9eWMae6
+	zRBWtvAgBC2abwPSYPKNB0b4/lyD6cMhnvvnBXRky0oUiVqZM8GSFVAruT7ayQbr8xViYzN88PQ
+	r5tfjyB5bj54qDIg27Q+LWWTA0nnzhtZiE1F1PWED9Q==
+X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr761272065e9.31.1796163538638;
+        Tue, 01 Dec 2026 14:18:58 -0800 (PST)
+X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr761271725e9.31.1796163538138;
+        Tue, 01 Dec 2026 14:18:58 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1529:2e00:86ec:bef7:c309:ba1f])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b8b7888sm73481653f8f.42.2026.12.01.14.18.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 14:18:56 -0800 (PST)
+Date: Tue, 1 Dec 2026 17:18:53 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org, Seohyeon Maeng <bioloidgp@gmail.com>,
+	minki@morningstarsec.dev, YanXin Li <fadouse@pm.me>,
+	Jason Wang <jasowangio@gmail.com>,
+	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Linfeng Sun <linfeng.sun.dev@gmail.com>, kvm@vger.kernel.org,
+	virtualization@lists.linux.dev, netdev@vger.kernel.org
+Subject: [PATCH] vhost: reject used ring batches larger than the ring
+Message-ID: <66327153423e98bd10778bac1f29c26ba633e02a.1796163071.git.mst@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,142 +117,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-b4-rtc-timer-round-down-v1-1-4ac60b362a54@iav.lv>
-References: <20261201-b4-rtc-timer-round-down-v1-0-4ac60b362a54@iav.lv>
-In-Reply-To: <20261201-b4-rtc-timer-round-down-v1-0-4ac60b362a54@iav.lv>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- John Stultz <jstultz@google.com>, Thomas Gleixner <tglx@kernel.org>
-Cc: Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, 
- linux-rtc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4369; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=V7hHfJXqPGH/gYTnZOT6ShC7Ksgaqgzw2HCaddJgFik=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNn87geDMtY2Pq2wlbJ6Pr0+tMer+5w3R0ndSg45jdDGB
- onn7eIdpSwMYlwMsmKKLBMOadzKWHL1r7+H+QOYOaxMIEMYuDgFYCJhjIwMD2SnPDtpfK/+RlRG
- +U+hjy2sc4XPltod7uzV9SuTtZV/xfBX7vl7Dv/ZWXaTJhzXarc4eFBYqvXGq2frlX5nmN+Uc4n
- gBwA=
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Reply-To: iav@iav.lv
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+X-Mailer: git-send-email 2.51.2.2891.g4157995a80.dirty
+X-Mutt-Fcc: =sent
 
-From: Igor Velkov <iav@iav.lv>
+A compliant driver never has more than vq->num buffers in flight at
+once, so a batch accumulated before used->idx advances never exceeds
+vq->num.
 
-When __rtc_set_alarm() finds that the alarm time has already passed,
-rtc_timer_enqueue() keeps the system awake with pm_stay_awake(),
-expires the timer from the work queue and returns 0. pm_stay_awake()
-aborts a suspend in progress only when the wakeup event check is armed,
-through /sys/power/wakeup_count or by autosleep. Otherwise the suspend
-goes on with no alarm set.
+Reject used count > vq->num in
+vhost_add_used_n()/vhost_add_used_n_in_order().
 
-alarmtimer_suspend() rejects the suspend when rtc_timer_start() fails
-("if in the past reject suspend briefly to handle"), but
-rtc_timer_start() never fails for an expired timer. alarmtimer passes
-an expiry at least 2 seconds ahead, so this shows once rtc_timer_start()
-rounds the expiry down to the minute.
-
-Return -ETIME from rtc_timer_start() and leave the timer stopped when
-its expiry has already passed, whether before queueing it or when
-programming the alarm. Removing the timer reprograms the alarm for the
-next timer on the queue, as rtc_timer_cancel() does. The alarm and
-update interrupt timers are still expired from the work queue when late.
-
-Fixes: 59a93c27c489 ("alarmtimer: Implement minimum alarm interval for allowing suspend")
 Cc: stable@vger.kernel.org
-Signed-off-by: Igor Velkov <iav@iav.lv>
+Reported-by: Seohyeon Maeng <bioloidgp@gmail.com>
+Reported-by: minki@morningstarsec.dev
+Reported-by: YanXin Li <fadouse@pm.me>
+Fixes: e2b3b35eb989 ("vhost_net: batch used ring update in rx")
+Fixes: 4afb52c2af44 ("vhost_net: batch update used ring for datacopy TX")
+Fixes: bfcde6b64769 ("vhost: fix dirty logging for in-order used ring entries")
+Cc: Jason Wang <jasowangio@gmail.com>
+Cc: Eugenio Pérez <eperezma@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 ---
- drivers/rtc/interface.c | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+ drivers/vhost/vhost.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/rtc/interface.c b/drivers/rtc/interface.c
-index 96626f8068f9..bc281037c67c 100644
---- a/drivers/rtc/interface.c
-+++ b/drivers/rtc/interface.c
-@@ -856,9 +856,11 @@ int rtc_irq_set_freq(struct rtc_device *rtc, int freq)
- }
- 
- /**
-- * rtc_timer_enqueue - Adds a rtc_timer to the rtc_device timerqueue
-+ * __rtc_timer_enqueue - Adds a rtc_timer to the rtc_device timerqueue
-  * @rtc: rtc device
-  * @timer: timer being added.
-+ * @fail_if_past: return -ETIME for a timer that has already expired
-+ *	instead of expiring it from the work queue
-  *
-  * Enqueues a timer onto the rtc devices timerqueue and sets
-  * the next alarm event appropriately.
-@@ -867,7 +869,8 @@ int rtc_irq_set_freq(struct rtc_device *rtc, int freq)
-  *
-  * Must hold ops_lock for proper serialization of timerqueue
-  */
--static int rtc_timer_enqueue(struct rtc_device *rtc, struct rtc_timer *timer)
-+static int __rtc_timer_enqueue(struct rtc_device *rtc, struct rtc_timer *timer,
-+			       bool fail_if_past)
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index d1831f4e09981..a00151932e4e5 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -3181,6 +3181,7 @@ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
  {
- 	struct timerqueue_node *next = timerqueue_getnext(&rtc->timerqueue);
- 	struct rtc_time tm;
-@@ -878,8 +881,11 @@ static int rtc_timer_enqueue(struct rtc_device *rtc, struct rtc_timer *timer)
- 	if (err)
- 		return err;
+ 	vring_used_elem_t __user *used;
+ 	u16 old, new = vq->last_used_idx;
++	unsigned int total = 0;
+ 	int start, i;
  
--	timer->enabled = 1;
- 	now = rtc_tm_to_ktime(tm);
-+	if (fail_if_past && timer->node.expires <= now)
-+		return -ETIME;
+ 	if (!nheads)
+@@ -3189,6 +3190,12 @@ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
+ 	start = vq->last_used_idx & (vq->num - 1);
+ 
+ 	for (i = 0; i < count; i++) {
++		total += nheads[i];
++		if (unlikely(total > vq->num)) {
++			vq_err(vq, "Added %u > %u used heads\n",
++			       total, vq->num);
++			return -EINVAL;
++		}
+ 		if (vhost_put_used(vq, &heads[i], start, 1)) {
+ 			vq_err(vq, "Failed to write used");
+ 			return -EFAULT;
+@@ -3245,6 +3252,11 @@ int vhost_add_used_n(struct vhost_virtqueue *vq, struct vring_used_elem *heads,
+ 	bool in_order = vhost_has_feature(vq, VIRTIO_F_IN_ORDER);
+ 	int r;
+ 
++	if (unlikely(count > vq->num)) {
++		vq_err(vq, "Added %u > %u used entries\n", count, vq->num);
++		return -EINVAL;
++	}
 +
-+	timer->enabled = 1;
- 
- 	/* Skip over expired timers */
- 	while (next) {
-@@ -897,6 +903,10 @@ static int rtc_timer_enqueue(struct rtc_device *rtc, struct rtc_timer *timer)
- 		alarm.enabled = 1;
- 		err = __rtc_set_alarm(rtc, &alarm);
- 		if (err == -ETIME) {
-+			if (fail_if_past) {
-+				rtc_timer_remove(rtc, timer);
-+				return err;
-+			}
- 			pm_stay_awake(rtc->dev.parent);
- 			schedule_work(&rtc->irqwork);
- 		} else if (err) {
-@@ -909,6 +919,11 @@ static int rtc_timer_enqueue(struct rtc_device *rtc, struct rtc_timer *timer)
- 	return 0;
- }
- 
-+static int rtc_timer_enqueue(struct rtc_device *rtc, struct rtc_timer *timer)
-+{
-+	return __rtc_timer_enqueue(rtc, timer, false);
-+}
-+
- static void rtc_alarm_disable(struct rtc_device *rtc)
- {
- 	if (!rtc->ops || !test_bit(RTC_FEATURE_ALARM, rtc->features) || !rtc->ops->alarm_irq_enable)
-@@ -1060,7 +1075,8 @@ void rtc_timer_init(struct rtc_timer *timer, void (*f)(struct rtc_device *r),
-  * @ expires: time at which to expire the timer
-  * @ period: period that the timer will recur
-  *
-- * Kernel interface to set an rtc_timer
-+ * Kernel interface to set an rtc_timer. Returns -ETIME and leaves the
-+ * timer stopped if @expires has already passed.
-  */
- int rtc_timer_start(struct rtc_device *rtc, struct rtc_timer *timer,
- 		    ktime_t expires, ktime_t period)
-@@ -1074,7 +1090,7 @@ int rtc_timer_start(struct rtc_device *rtc, struct rtc_timer *timer,
- 	timer->node.expires = expires;
- 	timer->period = period;
- 
--	ret = rtc_timer_enqueue(rtc, timer);
-+	ret = __rtc_timer_enqueue(rtc, timer, true);
- 
- 	mutex_unlock(&rtc->ops_lock);
- 	return ret;
-
+ 	if (!in_order || !nheads)
+ 		r = vhost_add_used_n_ooo(vq, heads, count);
+ 	else
 -- 
-2.43.0
-
-
+MST
