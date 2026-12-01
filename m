@@ -1,105 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126291;
-	b=HU61dCwderyoGSAsE7tbfNPg+3E1DKSH9zPgefTpIDzkrzDSZSbYtgObKJm0kFbpHQaa
-	 Q2BpfjFJcWB4Demwvi9PaKUG2uSUtKanpY92CZCNRu1V8x1vlgmiXkQXRKSaaSAx+A4Gs
-	 FCqT+5G5v0/N7j3noiwJv13LuK6l0ckjSzDTiivPjsV7dGigDBOhmMQypb95P5F5D6iuA
-	 fDemtha15gkgJdkh+12WIZCaN+D9OI1g0oQW0HgmgCq1j4LZHJbo75GnNzR8Lvhc6Fe/N
-	 xzyxw9RHS8lTlj9rG24VNfJ5h5zG10HW6h4cxPlKyXA7n/DnBHFoRARS7MM46EEGY0g==
+	t=1796126320;
+	b=sdRDDFLzNaulTDffCQfyz3TWEq2fyHVP4RX0C5cgtaOJN/En0aF6K2/FYuQSP2JBpOVO
+	 ++tZzhk1DxnCYV6nSsDNZMk2oL1znz9Al68GEUy8es4Ni8xXsOP/SdUiPeYza0PoWz4bl
+	 HYBsayKmBb/rSnsWWBc8pASq661OJvOrnTmJSeEFWOnD3WJWbYchZUfOMgKAvR1rSmMDI
+	 /H5lwVtxuXK2+DqlHKbKrBDwTK5i8xaiNk3CRgjuwqKBQhjYF2X0d4PNrfoswJziCYXSy
+	 Sxog9Q3zcep/NxVfg2uIHAe09sLzrDslKRpLshJPtpMkSkbF7uMOsNIKkdt7MU+9rIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126291;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sGh6XfQH3RIM4kgvUyyCK061C+QNSDm3+cUhFnAcXIw=;
-	b=XBxC0JR6EmGSpOEcc6MtuwjiQdPZaq0zwqw3K6m6rCe85RpcC1GDZehyZALQXYcNQ5yC
-	 P/6PFBd0WT25ZiBE3atmDDjl6DIejABeo95BFI4O0OWnXKxazhoo0XWGAivM9tF8rswA8
-	 b7yHcnHEevlZNELfMUWP20vC8qqN7G3cGELpCDwD+5ywRnSgi7zZ5l7c6VA8IrayD6QfA
-	 DpWbQbpbnGYRGhxGaBFkFmyDum7oJ2Qv1T3sH29EUCzhrxuJihlIDH/qccrvZra/v84GD
-	 xs7GT85CYiIlkafXy6hmDtehVB7pieZ3e7jA1UKfi6B5VDAtNzHyHB2qeKE2AWgnCMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126320;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=tnDfDkqH9JKPW11WA4LFOMswfq3bmoRUbD1mkJCYipQ=;
+	b=K0pKcnwtMiPnHtZuFB+8hJMfUpK+qs71XSVgY3he/WKadXH7p11o1JRWyeUy2N2RuZdO
+	 TqtiyKhQ96cfh5nP4GqAbzOIHeo+L6rTd+WY16EfWeGi7emyAVGC9QZ0OB2A9SFxnEkL7
+	 wroY53HtrqBs9DkGAsM/MY1G+BRsfMFJelUTKqBhAPTsH3OJe2unGJT54iQZ4lb/YO80u
+	 Ttf9PGiJoYsl2WHIMn5XteGMP/siZkaoZm9eyim3C6C6/MGO2v7Ou4e47q+mhBctZ0826
+	 3OLpBZvT9Wejec8LgaRpkTKn1m4KjAsF5tHzc3kEcWNt79ZZU+7gi3Zc6grHpicvpuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=WAB0jN1b;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvF+dFcS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB34606A31A
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 11:58:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CB34606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F25606A31A;
+	Tue,  1 Dec 2026 11:58:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=WAB0jN1b
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f04e3bf46dso87258875ad.2
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 03:58:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1796126290; x=1796731090; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sGh6XfQH3RIM4kgvUyyCK061C+QNSDm3+cUhFnAcXIw=;
-        b=WAB0jN1bb9qVSqxPym8LLMIzuCqvmVdCEj9QCWqiecget7dKHA3MxhieKoUraqcxrK
-         5OWup+zYk0rPv7FHefR5u3se48IIxOAa6GisG6mw6VRoOG48qH1jXx6OQKIn5q6fhVif
-         G0hKHuIE+lWMMRKb/2t7cTE+6aKFHzuAHo5NNyl8GiEFYEzFe9A5Nyp7RM5EYy7zE3MS
-         EvhSBH36mhXegEUVUVQTqTNpdGHZwSkxM5bAs9pETMfjHT+6jbVMJ+of8kOODWiShn9B
-         87N8LUSLTZ/GMCghSdVqeDA18LzPhgg5srWR8cCBPp38I2d2F+/cyg5sv+EZgCuLLkRh
-         SUow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796126290; x=1796731090;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sGh6XfQH3RIM4kgvUyyCK061C+QNSDm3+cUhFnAcXIw=;
-        b=N9nxXUSqxfz+Mu+xI4H60OaNtOIxl+ST5GFQTANuvRPOhHf0k7fx9B9jtkOKe3sJGj
-         h78ZKnkDrUigNiwe78FpzbxG2BMcNilm4dwzNt7WRee2A32lLV0E9CawffBlj4A1nXvl
-         i+e1VOMJJ3bbixOKpqI/D+lh+naylIAkNlb7KefeMhkHTU6OrgXS4kkCre/smQGoB+6V
-         3X0GwYbIyW2e/9WK9jwctD7MQtXsv55DnglX/uuSy6MMFDp6g4YJJLSDgY8B8SGE9mqV
-         9783YxF7ClyWY6kftJYrFUhm4FQTGY00qjV390Tl337hAQDxjzbwASD+PB+HUEowkRf8
-         i8Bg==
-X-Forwarded-Encrypted: i=1; AL+hErE26rgWKLg/Zkv8j/6KBKPBsIhT55eV6pAtteaV1k7EAxNlPuok1+QL5S+i31ypWVRS1a3t0Q0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+40TvCb5/UXDdRdBAnvGVvXUW6w8mA5v+7RiWJzHJBUq8XSOfm
-	OadA9DQUKm1umMQiBz7IoLeu9JnTsPYLt+U3281028rJIYcUrYNPMsxUUa6qt9BMlww=
-X-Gm-Gg: AZFdTZc9P8NKWHUsmncMfWaR8S3Foe3jKmgMXczcevwKkvyIYFdzk6P2o35VG3n+T4Q
-	qD/z8nADO2ShNoxyYwFGOrO726uxngJEgfHBTJHT2SjdQoe69QuDF0h+u02pkuunYsSanv5+y6l
-	EHr2Dk9+5sCGjlMj/mg1LISakDxJSnWiuFVMbu2vhX4sj96rQpUKkuR24Vfw2K1jjNZl1ntRc4A
-	gOOqW/cj3YiQUkxWrz6r4F/wj5Sosfyj9uSKWmZ2bCOz82vc4Vzh/1Im/dAltqVVfhtGXo9oZ81
-	fhJEFJeavLDsxzybaeInXaiavBjr500IVTixfPvyzZ96H0M0rjPaKm6KJ9NRYhMTVj96jXKA1HJ
-	e0oR4b173E/oaEARq6SXd3YE8hfOmWL7JAuK9mFwXBzBbx2ElIn/tqDIhf053QqbJr7DpxhU3jp
-	QhMXc4SwyB40e4QpFYNsLxFwkASzVX1vVXOv2Yxfkj5jbJY5XFQgqYp74uWf6UtKEgHY8eRncop
-	6Nqkjxt+ExNr0Q7QdSNcGfC9dzu0ci3KrFqI3NjbArfTcgmYqnkNo8dHhFvXmCwnQng48FZ5t0v
-	lizoiHmVaM98KmbbtJBJGIIb2EA02j7wHRBuUUcudOOfZSi4vx0=
-X-Received: by 2002:a17:903:41cd:b0:2e2:da4f:b2bf with SMTP id d9443c01a7336-2f03f239407mr375891885ad.44.1796126290122;
-        Tue, 01 Dec 2026 03:58:10 -0800 (PST)
-Received: from n232-176-004.byted.org ([36.110.163.103])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm145746915ad.69.2026.12.01.03.58.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 03:58:09 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Muchun Song <muchun.song@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
-	Pavithra Prakash <pavrampu@linux.ibm.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	linux-mm@kvack.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Muchun Song <songmuchun@bytedance.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 5/7] powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
-Date: Tue,  1 Dec 2026 19:56:49 +0800
-Message-ID: <20261201115651.3400202-6-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261201115651.3400202-1-songmuchun@bytedance.com>
-References: <20261201115651.3400202-1-songmuchun@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvF+dFcS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E91701F000C1;
+	Tue,  1 Dec 2026 11:58:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796126318;
+	bh=tnDfDkqH9JKPW11WA4LFOMswfq3bmoRUbD1mkJCYipQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GvF+dFcSfWLjWLypru97wM+xihS7sTNLyW1ZDX9rn6Y1NxDmGanH0dGsZ18OrayY2
+	 ZbVQe0v47Izp7Dnj4lC3/wvKrLqsPPZG9M3sDVdMigWBvjpib1M9SeAmFkmbMGsRug
+	 9CPvlMNYVbh7AfbZlnjX4PwQMyKKnJXlQGljHTyEHR2TABquHpiR0uGjs8Qqi4fbj3
+	 Xm24ohVK3aJCqxJFN40OHYhEKR7UqFmnhF4pmAqHVbOEGoGYDHtv/7ErcEIeUxdhhZ
+	 Ch3vSdxdu6Kik+rb1HQVjbDtMdXcZ/Ih9FRDNT4vD1bJQFoUmu2Z45vQB2tuIhOMGq
+	 gOxUvQBzUaJJg==
+Message-ID: <5f6a8c3c-1bd3-48ff-bfd2-acaff2ed477c@kernel.org>
+Date: Tue, 1 Dec 2026 12:58:18 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,77 +51,136 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+ "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
+ Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ SJ Park <sj@kernel.org>, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+ <179606232333.412063.9827468608746549903.b4-reply@b4>
+ <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
+ <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-PowerPC radix vmemmap population can reuse an existing PMD mapping for
-a device DAX range marked HVO-enabled. The reused mapping is ordinary:
-its tail struct pages are not remapped to the shared tail page.
+On 12/1/26 12:44, Vlastimil Babka (SUSE) wrote:
+> On 12/1/26 10:39 AM, David Hildenbrand (Arm) wrote:> On 11/30/26 19:12,
+> Gregory Price (Meta) wrote:
+>>>
+>>> Should we just blanket ignore mempolicy when spinning is not allowed?
+>>> If another mempolicy gets added later we have moles to whack.
+>>
+>> Yes, that's what we get for merging half-baked things like kmalloc_nolock().
+>>>
+>>> I think then this just becomes a slub.c-only change where we ignore
+>>> mempolicy is spinning isn't allowed and always prefer local.
+>>>
+>>> That also makes the behavior consistent - no-spin = no policy.
+>>
+>> I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
+>> this?
+> 
+> I think it's fine. kmalloc_nolock() are usually bpf allocations from
+> tracepoints/probes that do their own thing not related to the main code
+> and its policies. Preferring local makes more sense for them anyway? And
+> if they get remote allocations, the bpf programs will just be a bit slower?
 
-Leaving the section marked HVO-enabled makes memmap_init_zone_device()
-treat the range as optimized and skip initializing real tail struct pages
-that remain in use. This first triggers a zone mismatch warning, then
-faults while initializing the pageblock flags:
+Cool, could one of you take care of handling this in slab code then? Would be
+appreciated :)
 
-  WARNING: mm/mm_init.c:600 at __init_single_page+0xd0/0xf4
-  Call Trace:
-    memmap_init_zone_device+0x164/0x430
-    memremap_pages+0x43c/0x93c
-    devm_memremap_pages+0x3c/0xa4
-    dev_dax_probe+0x264/0x3d0
-    dax_bus_probe+0x140/0x1c8
-
-  BUG: Kernel NULL pointer dereference on read at 0x00001400
-    __set_pfnblock_flags_mask.constprop.0+0x34/0x160
-    memmap_init_zone_device+0x358/0x430
-
-Without these diagnostics, the uninitialized metadata remains latent until
-userspace accesses the device DAX range and triggers a later panic.
-
-Mark the section non-HVO when reusing a PMD mapping so its state matches
-the actual vmemmap layout and core ZONE_DEVICE code initializes all real
-struct pages.
-
-The Fixes target predates the section-based vmemmap optimization
-infrastructure, so this patch cannot be applied directly to some older
-kernels. Older kernels instead need to pass the vmemmap bounds to a
-range-aware vmemmap_can_optimize() and reject optimization on PowerPC if
-a PMD leaf overlaps the range. This reuses the existing mapping normally
-and makes core ZONE_DEVICE code initialize all real tail entries.
-
-Fixes: f2b79c0d7968 ("powerpc/book3s64/radix: add support for vmemmap optimization for radix")
-Cc: <stable@vger.kernel.org> # see patch description, needs a different fix for <= 7.3
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
-Reported-by: Pavithra <pavrampu@linux.ibm.com>
-Closes: https://lore.kernel.org/r/97f85592bb78a273be8519e6897e7f9b9bd31469.1793070429.git.ritesh.list@gmail.com
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
----
- arch/powerpc/mm/book3s64/radix_pgtable.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
-
-diff --git a/arch/powerpc/mm/book3s64/radix_pgtable.c b/arch/powerpc/mm/book3s64/radix_pgtable.c
-index 63f369d296b4..23deabb53e09 100644
---- a/arch/powerpc/mm/book3s64/radix_pgtable.c
-+++ b/arch/powerpc/mm/book3s64/radix_pgtable.c
-@@ -1255,7 +1255,16 @@ static int __meminit vmemmap_populate_compound_pages(unsigned long start_pfn,
- 			return -ENOMEM;
- 
- 		if (pmd_leaf(READ_ONCE(*pmd))) {
--			/* existing huge mapping. Skip the range */
-+			unsigned long addr_pfn = page_to_pfn((struct page *)addr);
-+			struct mem_section *ms = __pfn_to_section(addr_pfn);
-+
-+			/*
-+			 * Existing PMD mappings can cover the edges of a valid
-+			 * HVO populate range. They are ordinary vmemmap mappings,
-+			 * so the current section must not be treated as HVO-backed
-+			 * when its struct pages are initialized later.
-+			 */
-+			section_set_compound_order(ms, 0);
- 			next = pmd_addr_end(addr, end);
- 			continue;
- 		}
 -- 
-2.54.0
+Cheers,
 
+David
