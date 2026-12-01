@@ -1,65 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163645;
-	b=LFJqpNo9CJHRi2rjVTyCWolQBnxvKodiIv0noDw61tLr5EaGBC6hEUqV/v3DyfwAa1Ho
-	 CljsOC/KGolTY8fM0SbJjtNSMD5591h8eSKz4Y9Oj/UzI3WvDEJQUEBaSI1/JvVKEuFSk
-	 z3VJiONpDFnQAKtS2D7F8awEVh1ZOK7x+jeuq9dv/03C0NBCIrULPk25ZADaNJ4Zub7Ui
-	 xFF/ORW2D+exZxlxR+yewezCfM2B3QH0fU2H41FW7pnI1xsa/uZ2mgw8xxzGfOOe5mOIq
-	 Y5uwZ+hyKjwpEi1u6gQ7erkxxLfKqzFbwwd0LXCphJGzfpVqaKOtxT0LChXi4dSs5xw==
+	t=1796163728;
+	b=c8a13BF2rsg+s87AeihKWQwbKqz4PdV/qgOZgCX58vjjMEXMqyx9WGT3cFzNNMPfO004
+	 WBX+aT60fwP8Dx60Xd0NO9qAL0sFf3vAU+XoqkPNPTn244s5qhJWRZ0V1n5GWVFAY+AMH
+	 +xq0DdFGy0MLP1PlLNLfmPph6JepD75KUl78P4wdWR7WSTZwY6f8GbXx75EXufaYMZTQh
+	 tA95PSTnCZzau+vi7v6lJY+64u2pKjA12MM6LbpyhHQ4GHReqyC2WQ+jtOUs6ZHIzknpc
+	 jOceJQFPJexWwaX9Y5PGFdw08E+LU7kB3PlQxh/NiPQU39ygMDvj42wVa6jL4Gn+2og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163645;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=3WekwQJ8dtQCQ+jyzGlDKj/BuZ5CX0HMswr9scOz5N0=;
-	b=UPnMJ0TEko+6TRsLRGenw+cjgYMy+/Duk6Ny3eDPmh6gqp6CGQICG71ASM7VuicogA4q
-	 inrb+GuZs0kmNKeWWQFT7XT6p0Yae9t5H3eUWH0O3BAZpT20oANTLyhr5glYifOp6wdZD
-	 +0jkePjEz0bfaRXXiKNLUVLeoCdY0kS3DsxWrZ22svKGlSb2hMcA2wZXf9oMlIL6Gh+WT
-	 kuvXdj4rvah1VNEibzDxD9NE0FFMD3tzz2eJT+N3tDzweF1Q07s9PCeQhE/NMYW7tQ/NG
-	 +lHNFSXOLfSxD7EflUc2MNk/QZ4L466mT/p4hAqoHKgj2IfDl7jrqtf8kWLFH9OLRyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796163728;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=xYqRKAeCZ1A655vsBBG1nSY65pw/uKqjPXNk3x/pArA=;
+	b=X+qSMLQvPA59xt21tHrvHap04ASp0iK3d+OdP8t1+K9XSfR3P7O98ULFu9/84avb/tBm
+	 7UA2o5Kabtx7nFR5FPKt0wRLCbmIat3iFZM7sJ1Hvthxt6V0IjXB4BX53rqMLvG+MIkYt
+	 ur2cyPiWM02qQaUTNcnQyP39wu56oBaWg5tMIj8Xt/Xp5Akf9xPIbsR22WvZ6FRZJtgjO
+	 kJ2/AbUZo1CTin2GGCWmH3+XlarGlR9u6aJ+HtGMrgHyERNFi7vc5kFOTH8+86wRuoNy8
+	 5vGKqbSR/WpTt5Tw4oxpS62O3ucHgrXq2B+bcxqfd5aDEDmNVhseF6mFDW5zQVjpqBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrFTX4Si;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohGJX6vD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42EC9606A31A;
-	Tue,  1 Dec 2026 22:20:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEBC8606A32A
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 22:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TrFTX4Si
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8591F000C1;
-	Tue,  1 Dec 2026 22:20:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ohGJX6vD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B63301F00898;
+	Tue,  1 Dec 2026 22:22:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796163644;
-	bh=3WekwQJ8dtQCQ+jyzGlDKj/BuZ5CX0HMswr9scOz5N0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=TrFTX4Si7hto8znmwGa1+smNZxHX7F+0TeZfTc71lGC6RdVMCgNJ4tjGUlls4h9hf
-	 Ox9ffe3wSkIaG1aIRPQLrYiEKt4eblSNU1MkbIhCj/gkMtlgokmJVEjkXaUkPWJTjd
-	 bcalNWU3E+NTQGIy4LDJ3De54JyUAww/WaUdUywVm/FcJk1aDDzfny5WmXiaNSoU2J
-	 dlRoq89TRHytRNApeLjPaOhingglVVd/7OLZBevD2nTEFPallb9jfctiCNHWCoUG96
-	 +GMrwCNLs45PdvG6wVl2NSUEewa4121WS7qpKXUaFgjcu9h0M+TYGc2ULejBLNhXzo
-	 Unp7T1f3IAtuw==
-Subject:
- Re: [PATCH net v6 7/7] igb: only allow runtime PM if the device can wake up
-From: netdev-bot+sashiko@kernel.org
-To: antonio@mandelbit.com
-Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
- przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
- kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
- joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
- netdev@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
-Date: Tue, 01 Dec 2026 22:20:43 +0000
-Message-ID: <179616364306.3146.1188114987820092843@kernel.org>
-In-Reply-To: <20261130213740.3323814-8-antonio@mandelbit.com>
-References: <20261130213740.3323814-8-antonio@mandelbit.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1796163728;
+	bh=xYqRKAeCZ1A655vsBBG1nSY65pw/uKqjPXNk3x/pArA=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=ohGJX6vDpSlDhOT/Oup0MksviSdqS1lKfD08y1OSt44V/x83xvs+w99jqF7I/JrVD
+	 9CXeIqGOICmc0t3pKy21goFVBcbMLGx4xvmjl2Qdkg6P17SvXMNf7mFZpq/Dqn1IL1
+	 pA5V7hfokJ6LpCQYdzIgH52ViK3G6/DzD1zK7aHypeKi+BqpnoNcjk8D1oya88F7oR
+	 TdmbLzl3XltkxtiJmivvqXx+Rtp4eCAcbALqtoTxrvTqd531/TYzdOw3uixwUAIEJc
+	 MG/fPDiENzHHEP9+ntoYl7IGMyc8ARTCgAXnBL07MRX1y8iDasBoe+pLcv4A1hhx02
+	 WryqidaxZO+jg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id EB3A0F40068;
+	Tue,  1 Dec 2026 17:22:06 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Tue, 01 Dec 2026 17:22:06 -0500
+X-ME-Sender: <xms:jkgPa-QHUmlgol_Rdkppik-NRqkof0j4YsgH3lHwkVLDJ2mYedJCEA>
+    <xme:jkgPa-kHw2S5x64M6X33-XUKvhhZl4Bw99Oj03jXhW1EychZGaJp3R7lFXqVX7LSB
+    brzoqzumg4xKZjqfpFeMK1Q1vXJ5ESwgq2fVsLz9k2TEYWWWxgbjg7Y>
+X-ME-Proxy-Cause: dmFkZTE9I+tVAjppTNqtbhsAvDf4sZ7mZ2kxH1pTjncU1OVZqkEBqySSwMPGk5ILZyaYw6
+    RVlbbhCt+srbiok9PDcLibSuXGkubtGymQcMzP1NWoVHcanuyPt0vPg8talqYYSU8n09Ev
+    z8MNGyLhVKEf2M7W/PfJfsUoGx57S3pm+fzo6PhpphoeSe00mjVkUHa+RPFv0Wu8jX1xrQ
+    UhAaLGQLlwEU7uXLw7MiqPv5KbGZtlPpbZj+MRvD6o8pzWf8UQvKFfI5SWhCnIQDx5+Cmb
+    088QdNQlxRLLuIlQZQ/XyBcGmYi5xhrzXX+0xh/y9Htxq8iJ8R5rAINqa3DtKhYUjn1knH
+    gFNFcgOVKWpvKVF9JX50urFqu0dHInhFRj/N7/URO/VCjdIX9MX8TfNBcmLX2f9jqrWcKZ
+    ohzfZl4uY4M2fyacT3jVsoDfvF2h5IwCYh+NfnhHs26gC9LbPSeqVcXPcO27GYiS4OcNpq
+    n+wKwwWV1LZ9CWNgVRkbUwJ8Mz1dssO0f1RY1CZw2yP2ZNyixsJF98e4hU097sm/+9YtP1
+    atQApqUEtIC2V4a1zeJeYj6HaaVDJ1SmNNtZOG5dnPDxTHAND9W4xLTaYnXQJsj7wJF+eB
+    xCzDPjW8hM5dyfeZqZKdXltaag3Nz9TSXyMq6sYEsFn0/dqHCR00iJhlIwRg
+X-ME-Proxy: <xmx:jkgPa83pzXSu9hoxGWdvB59WPlEGImI9EhBMyz4poAbPYVhFka475g>
+    <xmx:jkgPa_1V36enRfGxvA2okbx4TpwZ5GPvW2Qo39MSUViD1yZqnHHAHw>
+    <xmx:jkgPazkKNBeoa-iZZlTAn8TUmxsKwZoJ_Ckpt0_0jzBYcGFSIQbkDg>
+    <xmx:jkgPa4Mn_t653VnlgeYzBo0mQdwzrG6DmwtElk6qhdhLJyz34J7eLw>
+    <xmx:jkgPay5EMexe-ZTEE1_GistZKIAXj8SmFutM4LQRV8eG0zdlp5nI2zFa>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id C572E780070; Tue,  1 Dec 2026 17:22:06 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,81 +77,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-ThreadId: A_umGGPHPaig
+Date: Tue, 01 Dec 2026 17:21:46 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: lixiasong1@huawei.com
+Cc: trondmy@gmail.com, jlayton@kernel.org, neil@brown.name,
+ okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com, trondmy@kernel.org,
+ anna@kernel.org, linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org,
+ stable@vger.kernel.org, yuehaibing@huawei.com, zhangchangzhong@huawei.com,
+ weiyongjun1@huawei.com, tmenninger@everpuredata.com, ammrat13@gmail.com,
+ leon@kernel.org
+Message-Id: <f516ede9-fd80-4c02-b4e3-1d2944d0cbd6@slotpi15m67>
+In-Reply-To: <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
+References: <20261124021842.130141-4-lixiasong1@huawei.com>
+ <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
+Subject: Re: [PATCH v3 3/3] xprtrdma: Wake connect worker on device removal
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Sun, 29 Nov 2026 17:13:03 -0500, Trond Myklebust wrote:
+> I've kept 1/3 and 2/3 in my testing branch, but dropped this one for
+> now.
 
-Low priority / nit picks for your consideration:
+With 3/3 dropped, the failed-connect underflow Tim reported on v7.4-rc3
+is unfixed. An NFS/RDMA client here on v7.4-rc5 (RoCE, mlx5) hit the
+same bug at boot as a KASAN use-after-free:
 
-- [Low] Two existing comments now leave out the wake-capability condition
-  this patch added.
+ BUG: KASAN: slab-use-after-free in rpcrdma_ep_put+0x1c/0x220 [rpcrdma]
+ Write of size 4 at addr ff1100026d5e3400 by task kworker/u50:0/90
+ Workqueue: events_dfl_long xprt_rdma_connect_worker [rpcrdma]
+ Call Trace:
+  rpcrdma_ep_put+0x1c/0x220 [rpcrdma]
+  rpcrdma_xprt_disconnect+0xf14/0x13a0 [rpcrdma]
+  xprt_rdma_connect_worker+0xc8/0x280 [rpcrdma]
 
---
+ Freed by task 90 on cpu 11 at 146.297216s:
+  rpcrdma_ep_put+0x1c2/0x220 [rpcrdma]
+  rpcrdma_xprt_disconnect+0x1c1/0x13a0 [rpcrdma]
+  xprt_rdma_connect_worker+0xc8/0x280 [rpcrdma]
 
-igb: only allow runtime PM if the device can wake up
+The underflow is new in v7.4. Since ba88a28b47a7 ("RDMA/core: Force
+disconnect if DREP and DREQ fail"), rdma_disconnect() queues a
+DISCONNECTED event through cma_force_disconnect() when an ID in
+RDMA_CM_CONNECT cannot send a DREQ or a DREP. A connect that fails
+before ESTABLISHED leaves the ID in RDMA_CM_CONNECT. When
+rpcrdma_xprt_disconnect() calls rdma_disconnect() on that ID, the
+forced event reaches the DISCONNECTED arm, which drops a reference
+ESTABLISHED never took. Tim's trace shows the same DISCONNECTED event
+without a prior ESTABLISHED.
 
-This patch adds igb_schedule_runtime_suspend(), which only calls
-pm_schedule_suspend() when pci_dev_run_wake() is true. The watchdog task
-and igb_runtime_idle() now use it. A device that can't signal a wake-up
-from D3 is no longer runtime suspended.
-
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
-
-> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-> index 79652ccbfdf00..bb1ef4320fb69 100644
-> --- a/drivers/net/ethernet/intel/igb/igb_main.c
-> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-> @@ -5642,6 +5642,15 @@ static void igb_watchdog(struct timer_list *t)
->  	schedule_work(&adapter->watchdog_task);
->  }
->  
-> +/* A device that can't wake up wouldn't notice the link coming back while
-> + * runtime suspended
-> + */
-> +static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
-> +{
-> +	if (pci_dev_run_wake(adapter->pdev))
-> +		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
-> +}
-> +
-
-[ ... ]
-
-> @@ -9764,7 +9772,7 @@ static int igb_runtime_idle(struct device *dev)
->  	struct igb_adapter *adapter = netdev_priv(netdev);
->  
->  	if (!igb_has_link(adapter))
-> -		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
-> +		igb_schedule_runtime_suspend(adapter);
->  
->  	return -EBUSY;
->  }
-
-[Severity: Low]
-This isn't a bug, but two existing comments that describe this path are
-now out of date. They don't mention the new pci_dev_run_wake() check.
-
-The comment above igb_rpm_retry_task() says:
-
-    /* Resuming and releasing the device runs igb_runtime_idle(), which schedules
-     * a new suspend if the link is still down
-     */
-
-And the comment in __igb_shutdown() says:
-
-    * Only try to take it: -EBUSY keeps the device active, and
-    * igb_rpm_retry_task() schedules a new suspend.
-    */
-
-With this patch, the retry path goes through
-igb_rpm_retry_task()->pm_runtime_put()->igb_runtime_idle()->
-igb_schedule_runtime_suspend(). That path no longer schedules a suspend
-when pci_dev_run_wake() has become false since the original suspend was
-scheduled. The commit message explicitly considers that case.
-
-Could these two comments be updated to say the new suspend is only
-scheduled if the device can still wake up?
+Ammar, Leon: is DISCONNECTED meant to reach an ID that never reported
+ESTABLISHED? The description of ba88a28b47a7 covers only the
+connected case.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130213740.3323814-1-antonio%40mandelbit.com
+Chuck Lever
