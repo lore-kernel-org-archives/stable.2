@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123333;
-	b=SEF5vbpVopGcS2nwHQHSFtWYmkY6KL19e2ISaUaOWaTth3UzHgc99IPoMGqUIRNF4YSx
-	 ruL8lBAQSnggrxCQYotwLF7oKBsq0kntKNYY1n6tFqoWVL+eQIsgQzW34bRwElP0KwFWQ
-	 C6f/aedTVgvG7LujuWEIDiJ22M+D7E732qFYOUf9NATu6FJnE95rjNX/9wlJKj2wm4o5/
-	 K92w/RVwkLEq/H4icIn0U4dJ6Q0LDJ4FymuSmRFSVFCl15iJZ7MVG1pRGYSTPnUx0DU0g
-	 6U9lv9nPkiuxAqM7BbFT7cEh5on/pYplM8qIWxjnMS93F0tkhyLZUJC+/F36ujrd4QA==
+	t=1796123335;
+	b=vrO6EV5TiXMWA1YEk++5DsJGVck41eyov/J9bqOl8li9tHnv3iqz1bl+PBYoScCoyKwJ
+	 I7kCPYn7YsJM1TOnp1xC5B+g3caxEvvfH0695JxSyvb89vXMcKGOaTlMiLvUxSB5OmCAp
+	 PAzuENK0hYd886mxvQwFcphze+ri72TVqJqVSDwtYnC0i/ZgisFhm4WwcFp12/cBuoZ6f
+	 GLWIsn3gtiXKsiQA1/ev/afTrGx+M2H7yohSPJI4E9xyu5d5xKwEhPwyovpdDdSpH/Ha7
+	 C6PUQztWUhn7N6hobiqo+mXAMsuYQSicJ0D7tARvxQJFUtDqaAirgy3sZbv5mo4J9Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123335;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fuW/u2y/MfpSDmxCt+GktdLSfcLRK+BRlM81wTl4WUE=;
-	b=SVVHaTJ+JlqxMjAn/2evfywhYt5080nFagwQIwBPgwXgyWivLWK8W0sZqyEQ3MMBjOdI
-	 Hs6t3nrI0p5pP5gpfoo2fBE+EU5EEOrUffvVPdNXaQF0Vj8JfeThLRpCUoPoa1NJL7+vt
-	 VuXqw+yZDwgp4MhVgtxddMFqwS0Y+XnoLf/xmvyz2vmD0qfkvdaciJ3D8GNTrJuFceUdW
-	 WA/5NCdnC9bvh4wzsQibCm/DlEn4QdNSb02ks0kF8hsy9nX5WJZ1XpuCIXVjh4RJfw15u
-	 8v1Tnk/br8wcGpGr3d8Xzik5/iBaaB57leoUA9UWhhiYxmZ4MzIKjdFmMTPYrY9EJOw==
+	bh=TLBrFh9Z6gb4mx9C6gKYjUEGCBWLv8io12Gj7RHCZ3c=;
+	b=AxSZpBIgMLvX+2WrO5k7kIsF0V/8yrP1Kt/9yNJ7yWp+SfJF5ra22JiLJBAn7M5weWiD
+	 A+JXvhJGZj/lQ6tauiTPiY8s7KHiLfM8Duu//ljpAlupXpmAzKN4ymzg+as32kGEML6HY
+	 UDq9oynGqzuIB4BEZcVZuKzAL/upMnWKIvo9ascHfHhiy161WcGNtLhnsCFikgRuj/B2B
+	 Ow1VRcHZOo4YTKatGPQtZcCxl9MqS8UA18Wm6s3xIr5ZUcy9hgCkyvnT03WK/yVwKzoLa
+	 ij2IOZ/DP0yyhaoQfPxXkqOl7vwX9tn8n7c1rMTPGJ2rYXkO247hoEMtkzAfHQVee8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSBRDbnn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzjNpboA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACEA6606A32C;
-	Tue,  1 Dec 2026 11:08:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1529B606A320;
+	Tue,  1 Dec 2026 11:08:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSBRDbnn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2A71F00897;
-	Tue,  1 Dec 2026 11:08:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RzjNpboA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0CF21F00893;
+	Tue,  1 Dec 2026 11:08:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796123333;
-	bh=fuW/u2y/MfpSDmxCt+GktdLSfcLRK+BRlM81wTl4WUE=;
+	s=k20260515; t=1796123334;
+	bh=TLBrFh9Z6gb4mx9C6gKYjUEGCBWLv8io12Gj7RHCZ3c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aSBRDbnnib0ePywijRc88ig2AtlZmUPE6zYGKPqPlllyRkQKXBy1jEvA60snTWQxK
-	 3Vyn6JY0jx/IoNNJN5iWZ0XHHzoklmQY2SgzP59BG+7Vfm4Xko/Ek7OfGiaI4Oob7H
-	 +05o1LLFwKU16YxM7TtDZdEZxtrWMC7PUcjDlLo4cji3y1MZ25BqRSbkS0CFNCqnkc
-	 WFLwIh2ESvksL0rrXXbk6j+JDqoa6V+zqJ5C1iWUqd4vvzAnoisi/5ivPl0m/V0AQT
-	 sc0488KJrC+xwXP4mTFZeAzjn6L3b2agxFdfp96gQxw7wdsI1p2SUfCxiD8wK3O2ur
-	 7xuqGOMbIcWnw==
+	b=RzjNpboAMVmWRvf5s7z0PYEX9dM3rG7VhoED5UQFl+za2BvZLJp5Plfw39uM4vnid
+	 ASsrk3eM6e0MZq94M0vHOSffIqZaIWHVFMavACLyEm9wqFwmZTUEn44SmwwBR/vcAz
+	 ndLnp5N433Wro0H2NrZohfsggxcoPJt3NVjb7lmkFVIalcn1tG88e0C6mCE8MvE4lT
+	 nHg4HUUFuTtEu1i8mNflXe+1o88SvL7rms+0urTE2mPV4wWld8WaOOmdTgapHSmwe/
+	 wQrXmwKiXlWTHdgYkKs8x6xmRaeRGisDv9F3DUoeumF4w3HsBsVpYEZim7wYMpsf2N
+	 pPWCem0kYazcg==
 From: Chao Yu <chao@kernel.org>
 To: jaegeuk@kernel.org
 Cc: linux-f2fs-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org,
 	Chao Yu <chao@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 3/6] f2fs: cache: fix to submit cached DATA bio when waiting writeback of meta cache
-Date: Tue,  1 Dec 2026 11:08:45 +0000
-Message-ID: <20261201110842.1825797-9-chao@kernel.org>
+	stable@vger.kernel.org,
+	Daeho Jeong <daehojeong@google.com>
+Subject: [PATCH 4/6] f2fs: atomic: fix to keep committed data of atomic file in f2fs_write_failed()
+Date: Tue,  1 Dec 2026 11:08:46 +0000
+Message-ID: <20261201110842.1825797-10-chao@kernel.org>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 In-Reply-To: <20261201110842.1825797-7-chao@kernel.org>
 References: <20261201110842.1825797-7-chao@kernel.org>
@@ -64,77 +65,80 @@ Content-Transfer-Encoding: 8bit
 
 From: Chao Yu <chao@kernel.org>
 
-GC migrates data blocks of post-read and atomic files via meta cache
-entries, and writes them w/ DATA bios in move_data_block(), however,
-f2fs_cache_wait_writeback() only submits cached META bio for a meta
-cache entry, so it may wait forever for a DATA bio which GC has not
-submitted yet, e.g. an ABBA deadlock found by consistency test w/
-atomic write workers and gc_urgent:
+With F2FS_IOC_START_ATOMIC_REPLACE, i_size of the original inode is set
+to zero, and the old i_size is saved in fi->original_i_size. If a later
+write past i_size fails in f2fs_write_begin(), f2fs_write_failed() will
+truncate blocks of the original inode beyond i_size, i.e. committed data:
 
-- lock A: writeback state (F2FS_BLOCK_WRITEBACK) of the meta cache
-  entry of new block B, it's cleared only after the DATA bio cached by
-  GC is submitted and completed
-- lock B: lock of node cache entry N
+f2fs_ioc_start_atomic_write(truncate=true)
+ original_i_size = 512KB, i_size = 0
+pwrite(0, 100000)
+ i_size = 100000, blocks are reserved in COW inode
+pwrite(300000, 4096)
+ f2fs_write_begin
+  f2fs_filemap_get_folio                -ENOMEM
+  f2fs_write_failed(inode, 304096)
+   f2fs_truncate_blocks(inode, 100000)  frees committed blocks 25..127
+f2fs_ioc_abort_atomic_write
+ i_size = original_i_size (512KB)
 
-GC thread                          atomic commit
-- do_garbage_collect
- - gc_data_segment (phase 4)
-  - move_data_block
-   - f2fs_start_cache_writeback(B) (set WRITEBACK of B: lock A)
-   - f2fs_submit_cache_write
-   : B's DATA bio is cached, not
-     submitted until the end of
-     do_garbage_collect
-                                   - f2fs_commit_atomic_write
-                                    - __replace_atomic_write_block
-                                     - f2fs_get_dnode_of_data
-                                                     (lock N: lock B)
-                                     - f2fs_truncate_data_blocks_range
-                                      - f2fs_invalidate_blocks(B)
-                                       - f2fs_truncate_meta_caches
-                                        - f2fs_cache_wait_writeback
-                                         - ..._wait_writeback_cond(META)
-                                         : submits META bio only
-                                          - wait_on_bit_io(WRITEBACK)
-                                          (wait for lock A, held by GC)
-  - is_alive (next block)
-   - f2fs_get_node_cache(N)
-   (wait for lock B, held by commit)
+Then, aborting the atomic write, or a crash before commit, leaves holes
+in the original file, or loses the whole file if the failing write comes
+first, while fsck.f2fs reports nothing.
 
-Then checkpoint, writeback and all syncs hang behind them.
+Reproducer (4KB blocks):
+  write 512KB to a file, fsync
+  ioctl(fd, F2FS_IOC_START_ATOMIC_REPLACE)
+  pwrite(fd, buf, 100000, 0)
+  pwrite(fd, buf, 4096, 300000)  -> -ENOMEM w/ FAULT_PAGE_GET injected
+  ioctl(fd, F2FS_IOC_ABORT_ATOMIC_WRITE)
 
-Before commit 7a1cf2a76b71 ("f2fs: cache: use meta cache"), GC staged
-such blocks in META_MAPPING folios, and f2fs_truncate_meta_inode_pages()
-submitted cached DATA bio of meta inode before waiting on their
-writeback, the conversion to f2fs_truncate_meta_caches() lost it.
+Before: 103 of 128 blocks are zeroed, and freed on disk
+After:  original data is intact
 
-Let's submit cached DATA bio as well in f2fs_cache_wait_writeback_cond()
-when waiting writeback of a meta cache entry w/ META type.
+Fix it by never truncating an atomic file below original_i_size in
+f2fs_write_failed(), so that only blocks preallocated w/
+FALLOC_FL_KEEP_SIZE beyond it are freed, as for a regular file.
 
+Also round it up to the block size, otherwise truncate_partial_data_block()
+zeroes and dirties the partial block via the original inode, while the
+folio may hold uncommitted data and have lost its atomic flag after it
+was written back to the COW inode, then the uncommitted data would be
+written to the original inode.
+
+For non-replace atomic write, i_size never goes below original_i_size,
+so only the round up applies. Regular files are not affected.
+
+Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
 Cc: stable@vger.kernel.org
-Fixes: 7a1cf2a76b71 ("f2fs: cache: use meta cache")
+Cc: Daeho Jeong <daehojeong@google.com>
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
- fs/f2fs/cache.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/f2fs/data.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/fs/f2fs/cache.c b/fs/f2fs/cache.c
-index 6cac7662fc1a..f22acf3e51ff 100644
---- a/fs/f2fs/cache.c
-+++ b/fs/f2fs/cache.c
-@@ -32,6 +32,12 @@ void f2fs_cache_wait_writeback_cond(struct f2fs_cached_block *entry,
+diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+index aecedd3a4298..5f6ad38c0de1 100644
+--- a/fs/f2fs/data.c
++++ b/fs/f2fs/data.c
+@@ -5168,6 +5168,17 @@ void f2fs_write_failed(struct inode *inode, loff_t to)
+ 		filemap_invalidate_lock(inode->i_mapping);
  
- 	/* submit cached bio */
- 	f2fs_submit_merged_write_cache(entry->cache->sbi, entry, 0, type);
-+	/*
-+	 * GC writes meta cache entries w/ DATA bio in move_data_block(),
-+	 * submit it as well, or we may wait for a bio cached by GC forever.
-+	 */
-+	if (type == META)
-+		f2fs_submit_merged_write_cache(entry->cache->sbi, entry, 0, DATA);
+ 		truncate_pagecache(inode, i_size);
++		/*
++		 * The original inode of an atomic file holds committed data
++		 * below original_i_size, don't truncate it, as i_size can be
++		 * smaller in atomic replace mode. Round it up as well, so the
++		 * partial block, which may hold uncommitted data, won't be
++		 * dirtied via the original inode.
++		 */
++		if (f2fs_is_atomic_file(inode))
++			i_size = round_up(max_t(loff_t, i_size,
++					F2FS_I(inode)->original_i_size),
++					F2FS_BLKSIZE(F2FS_I_SB(inode)));
+ 		f2fs_truncate_blocks(inode, i_size, true);
  
- 	wait_on_bit_io(&entry->state, F2FS_BLOCK_WRITEBACK,
- 					TASK_UNINTERRUPTIBLE);
+ 		filemap_invalidate_unlock(inode->i_mapping);
 -- 
 2.49.0
 
