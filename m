@@ -1,78 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111803;
-	b=PkakpgXLehtYFpBn6YBephI9LWhKfyce25nMiHgkS7MRgfRpa9V7vchHL6gRFLpg1Q7h
-	 4pvhdtn19TUp1eI3tSYOJfsPNKs/wygAmNp7rRZ0UzwlzBpfavm0/VC50ENRloGRAmHea
-	 dIbqtSWAn1jNmGVbHgj2bxW7+3vEYAGlBkD6pAcLFcOfALDPuXIqe3o5spJ2VQokwA6D3
-	 ouV7zRvGhWirLYfsx+f9c62uy/8r9QEdazJRE3qby9XIvsqw6+jGUmr8GAkhPYiXyiH7+
-	 HyTlMeN+ZGxdYpSIn4p5q3ntRyH3AS/OFYTVDY1u9nvgVyWOy/WtIwgUJwq8ekN3OHw==
+	t=1796111867;
+	b=eeGGFyl77FinWv4LLuxodallHdqbZvGvsvL2L7seUFfAE9I2Cb2UOlxsLtA7KzNmxOJg
+	 tR9HTLjSnnHoOb7JYqXYjd0MGZxoiGNYa8hExMMd2jsZa+uzg/8DxUgnvuPrEQJV73NrA
+	 WdftbyPIW78IrqVv3dp7gADHyQQQ1I9TP84V0gvyHdWEzyhP3w25EzExjI6X5j71DJvE5
+	 vLqD3T9xsAtezABvR3uSaNAvZveLxxzx2EjbFBrDh+aTL0SsSV7tSENMMFW9EtfUZF8UN
+	 KqyqIWJroYuPySMMqkShyivDPk6voK+jmRpluq7HVmD0U7aamv9gXIXfvpi4MJRRq8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111803;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
-	 X-MBO-RS-META;
-	bh=i02u8zGss2RMjnLcfSQ9YPfgzgiU5uoosearv6/+LHo=;
-	b=5ROoWfFgKRo4DAMwSwUsRnJ2fWSNOclCxNxQQ589JnP+hewhe9H1nmIemArmXDVLZMxA
-	 O1DrUYGsfkJtSdaQu1GqTYlz6glG94V6JzUm801wqm4+WU61Qto3DgmE3QM3u7I0gjS20
-	 qS7bt3VYngvC4uq7FPFnArcTMzj56G5UGta8pJ3wRN7g9aKs07njWRorjSdjO+EzUIZ5R
-	 bl2YWU8qUGUwUopYCU5hHGkw+QWCX+GBCOe/LftyNLAzbae3PwIkFB+6sq8qn7zZxoKzS
-	 BAG/EGjRlqUrq1H8n8V+ls8p6lOLtpmPj2Upfn38M0d2+CMh3N2sFMCDLaihWdMTUSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111867;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=MONZdEku5HVj5ezhmFClOUpIzykrax+77+Z7AM41gMA=;
+	b=vbSP0vy3XGIPbAKXMQ4WLdUCntZmNdil2GgBhLrbg9FZPlkhcwlAi/PcDab6zAp6JRZw
+	 nr4eNyAFH9blWoT9ZNvdnTY6DRnSst2+MEKPH+Jc79IARhhmMVgJVicLDUVkvSJbzxGAS
+	 cttjPIHTEbj/S0B/IDu+nY4qWgIR9Z9iNhIN0p32jkCm8rHJCNJRsCBuObtAM5EGn/zsN
+	 i75opwxV6IXN1jPhSvhHekyCyeqlzxxtFIYBTy1dm6MwQUbTwPRsNfO+Jf3KwAt5mpM4U
+	 E5xazdrbplxTrylk7VT/NXjxtH/2RXuTK7Rmv4PxCCiU+nt1Ah0ivvxf+60tSO1zO3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=LpH9KQ6M;
-	arc=none smtp.remote-ip=80.241.56.171
-Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="K0d6/MzD";
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31AD606A31A;
-	Tue,  1 Dec 2026 07:56:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C31AD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14937606A320
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 07:57:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14937606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=LpH9KQ6M
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jdtWV47nhzMll8;
-	Tue, 01 Dec 2026 08:56:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796111798; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=i02u8zGss2RMjnLcfSQ9YPfgzgiU5uoosearv6/+LHo=;
-	b=LpH9KQ6M/VIbF4MEDjHfvbjzv7ctnFPbJs72lkU/2B0i3Oldg0Uhj/bcepHlkglNZ9mcMz
-	rmMpXEqiZIj/HVAEJsuts9WhHhg49j+47eBJNO+sgmSdlJ0HnuVtLn7INTqUYeez4wuqBA
-	mWYZYqSEctgzAzYYrrKyrgTotVRejDHVaLl60gC2826MSa2hG/YtpJ0bWzmZQXxnmhJ55/
-	eOeMt3hn81giVVQ6T89qxp+nBOAfmmq/FqLwY/l2f7uJB2FoAGQQO3x7UUjHOkMv+Y4nrT
-	nnndx+HBOkaLfO6/+17vBYacDWVljE69qwoTOqWMIWlGsKlXcbqiihiiXVCjkQ==
-Message-ID: <132b66f04e0ed601e45f721f777834b15bf05ed3.camel@mailbox.org>
-Subject: Re: [PATCH] drm/sched: Sanitise wqueue_start/wqueue_stop/is_stopped
- interleavings
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, Boris Brezillon	
- <boris.brezillon@collabora.com>, Matthew Brost <matthew.brost@intel.com>, 
- Danilo Krummrich	 <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>,
- Christian =?ISO-8859-1?Q?K=F6nig?= <ckoenig.leichtzumerken@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	 <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Luben Tuikov	
- <luben.tuikov@amd.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	kernel@collabora.com, stable@vger.kernel.org
-Date: Tue, 01 Dec 2026 08:56:35 +0100
-In-Reply-To: <20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com>
-References: <20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K0d6/MzD
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38699cf08dfso15780346eec.1
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 23:57:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796111866; x=1796716666; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MONZdEku5HVj5ezhmFClOUpIzykrax+77+Z7AM41gMA=;
+        b=K0d6/MzDiOXdOEcyHhsXEeJ9kOznobJeT7YAqSoEOrSw12Cx3F46XMvHhCwfsyb5fj
+         TIJ4PTrj4y2+76HwaxglPrJVxIPSma08yTP0ILEOgBzLaJYIBuY4D7FvInHQkYswcnc+
+         lU9ig2WxNx1Xpua/CUWZ+K+Gm7zn4FAY4CAOK0jbbBTNWU3J5tEGPGiP1llQgXicVJFW
+         4a7h7ZPztg7zwjF87TUq3y86pP+dNJp9sMcAcloahbT9sY5jaz8T24PMLPVdwBsFdTJ2
+         E9kb4P7dpECPApCAhHRJ0w8NNE/2Az3O5HFDMDtt0a6j2knT4YFfuscMQ+TxHMtAznYm
+         CXRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796111866; x=1796716666;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MONZdEku5HVj5ezhmFClOUpIzykrax+77+Z7AM41gMA=;
+        b=KKe9EIOtNsOwhcClAMZCKlTAkt0WEiYpDlgcpIARDqNIH3y5AKk8bMuy0VNQl6adjB
+         neM8TvMjIJXKW3+hiZ7JaxoIGJexwnW2QDNVc9V3PLidV36a5UvqHMMKNInUJqgElSCb
+         IfghdJMqYiCvlsHBRm5/oG1RJwrKeU7KL3DUfsJ2j889j2j1LxBWHYhlGruyQijmg6HR
+         HS8/YuugTJK9dfyQSGh+E+WtnHyd8Un2Pn/Y1a3BFx/TwverdW0hKPe7wDa0STCJqWYD
+         x/b54T+TtyEssqP7BpMi+XfwjCAhBhwsan2RqK9Iz13R9uDa04FlD0j2/knSMuepcRIo
+         ynbw==
+X-Forwarded-Encrypted: i=1; AL+hErG72U32X9GuQKQd4DtfibrpwdTPEZL9UX1+hiRfhpDUxXw+1PSi6YojLF0cHucRVTaB6C7BRG4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4WGDG8gcYIYs7dskB2wy1/uT0/m1VLOM13zf6HbbMh1FKWKia
+	CR8IfoFGONVbBFk+IGPVOqlYRIiCHGUUHBIUObVManv9auf7AqC1wezB
+X-Gm-Gg: AZFdTZcW5tLicyo3ZkQLGPQoZKnGumAgh+PFZLRqGhTv3/hbHoOynAQRZoaFubIruLO
+	B75U/h/tjIw648UzQvCckmCy5nACbrYsBnursr6WjcNnHijInDc+2YLAR3kILXbST2tVtNmLQfg
+	5GABm874s5Hsa00qpYemBJ0lF4aUcMC6Yv/RaCZAAioNHb7dZ8fm/kNt9Hp8ks45WK9GybM3E8B
+	QICEug0akhAv9VL4KxD0VwoYUTOpyE0/spzDAYErNfI3ZhxAC0YLBtfxpnpGggwOOkm/pdnzyHx
+	59MLlm+RHQgcXsUfvEa0l5FpVeEosiyb7j3WVV9afhOEGa5a7HpjasLUiq098G4MEjKtslLoFPL
+	14UShJKXj5Pwqhk0s9tdB2evVi7cfXnA6bXdU3Comif9MnXbeZdYgrap65PPn0W35RgNBfGysWu
+	k7XbjzRI7BqhD7oZPPqwetWjQQBU+uO5+KTH2gS7pDy7O35gnDSXwmAbu2CmDKRc5oaE5R82Uul
+	85QnB8sNl4DUWvVhBQuZrG5nNZLLqLzTcoHGyya4n5xTc3K1GgppXAjQNxQ+xvKdw/gxgpK4Q9c
+	1r6JWag6ZuUvedh2V0ESZXat1DAsawERf97pruNXu3kPMb+pxuI2QLP97qdCnsbenR6obVdOq3D
+	3X1OTLH53a7YvFQFAxG6T7DeYrCtGPUHRvltwkSyWRbAXEQToCnXaqO2a1E7Nbug2UzpEhEig
+X-Received: by 2002:a05:693c:37c8:b0:386:a0d1:1b41 with SMTP id 5a478bee46e88-386a0d136aemr41166110eec.34.1796111866048;
+        Mon, 30 Nov 2026 23:57:46 -0800 (PST)
+Received: from localhost.localdomain ([38.114.108.154])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm112046693eec.6.2026.11.30.23.57.41
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 23:57:45 -0800 (PST)
+From: Jason Xing <kerneljasonxing@gmail.com>
+To: willemb@google.com,
+	magnus.karlsson@intel.com,
+	maciej.fijalkowski@intel.com,
+	sdf@fomichev.me,
+	bjorn@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
+	bpf@vger.kernel.org,
+	Jason Xing <kerneljasonxing@gmail.com>,
+	stable@vger.kernel.org,
+	Petr Oros <poros@redhat.com>
+Subject: [PATCH net v4 1/2] net: reset the mac header in __dev_direct_xmit()
+Date: Tue,  1 Dec 2026 15:57:30 +0800
+Message-ID: <20261201075731.36746-2-kerneljasonxing@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261201075731.36746-1-kerneljasonxing@gmail.com>
+References: <20261201075731.36746-1-kerneljasonxing@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,42 +111,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-ID: 2dbf9e6f2a76512b4b7
-X-MBO-RS-META: 44eytk98q386un18d91m57ug8fuxsenx
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sat, 2026-11-28 at 09:27 +0100, Nicolas Frattaroli wrote:
-> drm_sched_wqueue_stop() will WRITE_ONCE 1 to the sched's pause_submit
-> member. This member is checked (with READ_ONCE) in every
-> drm_sched_run_job_queue() and drm_sched_run_free_queue() invocation,
-> which is how the two work items drm_sched_wqueue_stop() cancels would
-> usually get re-armed.
->=20
-> However, this is of little consequence on SMP systems, where the effect
-> of WRITE_ONCE is not guaranteed to be ordered with READ_ONCE calls on
-> other CPUs. As a consequence, during drm_sched_fini(), a work item may
-> become re-armed after its call to drm_sched_wqueue_stop(), and run into
-> a sched->sched_rq that is now NULL, dereferencing a NULL pointer.
+Compared to __dev_queue_xmit(), __dev_direct_xmit() is the only open
+gate for skbs whose mac_header might not be initialized. A few months
+ago commit c2707480cfbf ("net/packet: reset the MAC header on the
+packet-socket transmit path") solves the case where AF_PACKET skb can
+miss resetting mac header if a few conditions in packet_parse_headers()
+are not satisified and it will cause out-of-bounds access.
 
+Similarly, Petr reported an issue about AF_XDP path where copy mode
+can also trigger the uninitialized mac header problem.
 
-I just realize that we have recently solved basically the same issue
-for drm::JobQueue.
+In reply to Petr's patch, Eric suggested to add the reset logic in a
+general layer to stop future issues like this happening instead of
+dealing with scattered cases one by one[1]. So anchor the mac header in
+__dev_direct_xmit() exactly as __dev_queue_xmit() does, before
+validate_xmit_skb_list() so that ndo_features_check() and the vlan helpers
+see it too.
 
-https://lore.kernel.org/rust-for-linux/20261124122951.878199-11-phasta@kern=
-el.org/
+For callers that already reset the header the operation is idempotent.
 
+[1]: https://lore.kernel.org/all/CANn89i+aacS2PfaMXnimzGgbCLz-JSnqo6QyoS122Gf+kxya3w@mail.gmail.com/
 
-We need to park and unpark the queue. We do that for scheduling-
-reasons, but the addressed issue is basically the same since we also
-use it to halt the run_worker in our JobQueue deconstructor.
+Fixes: 35fcde7f8deb ("xsk: support for Tx")
+Cc: stable@vger.kernel.org
+Reported-by: Petr Oros <poros@redhat.com>
+Closes: https://lore.kernel.org/all/20260817153957.3177627-1-poros@redhat.com/
+Suggested-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
+---
+1. this patch will be backported to stable branches to fix the xsk problem
+   and will also be merged in net-next. In the -next branch, I'm going to
+   follow Eric's thoughts to handle the mac_header 'issues' from the driver
+   side, and then finally remove the guarantee (reseting mac header in the
+   core stack layer) like this patch and that af_packet case.
+2. this patch is also a prep for the second patch in the series.
+---
+ net/core/dev.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-The mechanism is based on an atomic bool + srcu to wait for everyone to
-have seen the flag. Only then do we tear down. The flag is checked in
-the worker, so no matter who might kick the worker when for what
-reason, it will never access freed resources.
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 3c58db732761..6ea2fd3506f7 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5149,6 +5149,8 @@ int __dev_direct_xmit(struct sk_buff *skb, u16 queue_id)
+ 		     !netif_carrier_ok(dev)))
+ 		goto drop;
+ 
++	skb_reset_mac_header(skb);
++
+ 	skb = validate_xmit_skb_list(skb, dev, &again);
+ 	if (skb != orig_skb)
+ 		goto drop;
+-- 
+2.43.7
 
-Maybe you can draw inspiration from that and see whether a mechanism
-like that could address the observed problem in drm_sched?
-
-
-Thx
-P.
