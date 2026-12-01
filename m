@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154075;
-	b=Z+5een+Hh4ZU8mLTPtlnYP5SY4gbsxAI6+c2wvcmwaZ+UXOxr1flW3SS6me1b62mfANB
-	 VbLISgV2eW+D4Uy+X7DUg4U7FBzyBYJK7vTJSaXMn85NsoOO15VkNQ3yPGjxttyMABbsf
-	 gUO6InKTM/KKezl5B8sFCJn2FWSo5Xe4ukXUmNFNGXCfIjk0sd10Bgn/vXCIB4iM0TR+4
-	 zXlDGHyLqal4kpMR+gfBciXfesW82O0tggO9ojBMueU6kNBjW11xLTqNHATGyqXYfdgGM
-	 DvtIW0mTC/C5B/QsoMoSUCsK6lWOAyiNWHz9JUQONJXOGz/5e6wqF8Z4Vdxh8o2j/Uw==
+	t=1796154076;
+	b=D6uOb+MseFr6+fVzv6JvVXlYDkfcZNsUac8EO+ff72O+yXkQ6FLxzX63bZg4APctCaY4
+	 0PXkEV7+5vnEAJjPftXsWL2+IxJxlE1Bf/ss66lkllqL7C6RnFJAvdpvwVr87a1cJTSKz
+	 WB09mOkyyU0NYlglBUu7/z+XbFY4IrZ0k4SjF84RQUAVE/nBQvYxd+byU5XOfIvVPZFuu
+	 aL4R1sP/GT3DRgj4UEYqVE2eIRcvL9c75vqzdysGXIMdwE1Q312ZOhAkRQ8coCvKhIbKK
+	 8cgvh4mWwkxQWGvgveQhBlDbIqMklne03UPDuzNxEDRsO9f+T43yASgVoI/7KO1K9Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796154076;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=AZVkuMCM+i0GC0uEjd2tw9+UxqrcN8z2zmXOZbPiQVM=;
-	b=pk/3If8SZ1TuowPpaBXMfHsykia9QyoJDUtmDXdrSV5kS3R5ymumyIoNc3UPzwV2MqXQ
-	 neKKy1cQCz9vbMoYUs190ZEIgGO0cfaZcftPIvhuKtMBWOzc594Oh2yNdK0skCS4xIDPC
-	 tk5XM/R3uno+bzmkrToSBhQPuq3i3fjgVSWuSiNFC5SP6/HNhzkbookgyJETslgG1TIgL
-	 S/lW7xzrVb7pEB32v//8INW4n7tQdtckWvrQ8EWDvYEDHiInDrkuMDuGz1fT3aTFhnCCX
-	 LA5fWOL2uiR8geou7UUKJo513pWnHxk5kbZS+rT3eGtLK9iqoH7v8tDdLBic/G5g2Vg==
+	bh=VocV1gJ84+Uyitbacu3OeGWzEXHsfRg1tqqokEX8KI4=;
+	b=JYViC8yyWmzqgXdreYWPaYmNUvbMufLJ0LrLLPrHXH8JSo0qqdfq/Wq31RN0/aKNranf
+	 US5Re+kYD+kDsuWpUJk7y7NjsMRld+BeUv7e/qoQ8ia1S3qiXwHvsVj8olXuTi7PfCbrW
+	 6XfUySZP4ptCSEMvWiCuVwOWZ9IA2gPbnuwEJg7xoR4aEY4fata+d7GH3Cx8ogWkAprWg
+	 O4DdaUjiBXj8NRNqByTDYHaAonpSvwrCvhMrRpGZl69oR4Af95k8fWIxeOeWgDLHcCxK5
+	 mXKvh1U8cRoPmxRYv7kI2MD3IxEqOguFOLlF4ztIns+Fmpun/pHZdYT/Fp3II6SrIkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cDC603XH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACzdpF0m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3868E606A685
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 19:41:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF17606A33C
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 19:41:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cDC603XH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44E91F000C1;
-	Tue,  1 Dec 2026 19:41:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ACzdpF0m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 514CF1F00893;
+	Tue,  1 Dec 2026 19:41:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796154074;
-	bh=AZVkuMCM+i0GC0uEjd2tw9+UxqrcN8z2zmXOZbPiQVM=;
+	s=k20260515; t=1796154076;
+	bh=VocV1gJ84+Uyitbacu3OeGWzEXHsfRg1tqqokEX8KI4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cDC603XHBuWn6Q0DtkUWUh2zzsrLik18JMNlMdEV5wKrB0zrqyEKtTTN7Vs3XUKNv
-	 CHRnaKDYr1ppsPy0BxLda8+m6wDJ/OmP3p6PwfJguGW5djijd2BIpmg+742+Z/tjzg
-	 ysTK94aPgkp105WqkLg5IGQdRGkCajv2d1P63tYWP/j5TbTzghOdy1FpUMfh01eU2D
-	 hQvtEKrduGCuLC5IgXxgcUzD9CSVypq3Z1b8LYsmQ6vRrRaRf26bhRjij+kOCszkW9
-	 OL9CgLXiC0QUyxdwLuqSSbixgqLMw7FrkFIAQG4p2fcE1BuaWWanGwBS6GXyNZNGRy
-	 m8uJzrIbKmwOw==
+	b=ACzdpF0mH6Bj+L2q2wrFeKnO3c/BWPkWDe9P+nSaY9Fg84WQHT4KYS1YTvxKslaWR
+	 yTRyw2Uif2Q8gJPFdedDMnR3fGb6JYMmLQ/V3B/5OSaqwa1V8nzZojzcoPIl3sQRFm
+	 CeZ3Yi9uxZpbrTM1rPANlnuv05R+20jKYKZAOEPhcAy7uZxhjqNV5VQ9YyiGwgGRyH
+	 y13XKw3YmPXU0YBS+CbZfoZuSx6w6fwv75HqVhCzWehM9K8KeCayn/vtOccyd+gS+W
+	 5GN0CkCDW7hufWpz+2GxA5fBcij84RidcttXL25KCuryUJJY6AmcBSABmekgZHvgeK
+	 Rs/D6W+ay4oVQ==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Takashi Sakamoto <o-takashi@sakamocchi.jp>
 Cc: linux1394-devel@lists.sourceforge.net,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] firewire: core: retry page batch allocation in fw_iso_buffer_alloc()
-Date: Tue,  1 Dec 2026 20:41:08 +0100
-Message-ID: <20261201194109.3566-2-kaloz@kernel.org>
+Subject: [PATCH 2/2] firewire: ohci: retry page batch allocation in ar_context_init()
+Date: Tue,  1 Dec 2026 20:41:09 +0100
+Message-ID: <20261201194109.3566-3-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201194109.3566-1-kaloz@kernel.org>
 References: <20261201194109.3566-1-kaloz@kernel.org>
@@ -63,30 +63,28 @@ Content-Transfer-Encoding: 8bit
 alloc_pages_bulk() may return fewer pages than requested, e.g. a single
 page when the per-cpu page lists are not used on a CONFIG_SMP=n kernel
 since commit a373f371166d ("mm/page_alloc: effectively disable pcp with
-CONFIG_SMP=n"). fw_iso_buffer_alloc() treats any short count as failure,
-so isochronous buffers with more than one page cannot be allocated
-there.
+CONFIG_SMP=n"). ar_context_init() treats any short count as failure, so
+the probe fails with -ENOMEM there.
 
 Call alloc_pages_bulk() again until the array is filled, and fail only
 when a call makes no progress.
 
 Cc: stable@vger.kernel.org # v7.1
-Fixes: c2f60aa1602d ("firewire: core: use common kernel API to allocate and release a batch of pages")
+Fixes: f2ae92780ab9 ("firewire: ohci: split page allocation from dma mapping")
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- drivers/firewire/core-iso.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ drivers/firewire/ohci.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/firewire/core-iso.c b/drivers/firewire/core-iso.c
-index fd6cbbf79d0b..09fb213cfe4a 100644
---- a/drivers/firewire/core-iso.c
-+++ b/drivers/firewire/core-iso.c
-@@ -39,8 +39,17 @@ int fw_iso_buffer_alloc(struct fw_iso_buffer *buffer, int page_count)
- 	// Retrieve noncontiguous pages. The descriptors for 1394 OHCI isochronous DMA contexts
- 	// have a set of address and length per each, while the reason to use pages is the
- 	// convenience to map them into virtual address space of user process.
--	unsigned long nr_populated = alloc_pages_bulk(GFP_KERNEL | GFP_DMA32 | __GFP_ZERO,
--						      page_count, page_array);
+diff --git a/drivers/firewire/ohci.c b/drivers/firewire/ohci.c
+index 2dd9b6bdca2b..5300623a6284 100644
+--- a/drivers/firewire/ohci.c
++++ b/drivers/firewire/ohci.c
+@@ -871,7 +871,15 @@ static int ar_context_init(struct ar_context *ctx, struct fw_ohci *ohci,
+ 	// Retrieve noncontiguous pages. The descriptors for 1394 OHCI AR DMA contexts have a set
+ 	// of address and length per each. The reason to use pages is to construct contiguous
+ 	// address range in kernel virtual address space.
+-	unsigned long nr_populated = alloc_pages_bulk(GFP_KERNEL | GFP_DMA32, AR_BUFFERS, pages);
 +	// A single call may return fewer pages than requested, e.g. when the per-cpu page lists
 +	// are unavailable. Call again until the array is filled, or no progress is made.
 +	unsigned long nr_populated = 0;
@@ -94,13 +92,11 @@ index fd6cbbf79d0b..09fb213cfe4a 100644
 +
 +	do {
 +		last = nr_populated;
-+		nr_populated = alloc_pages_bulk(GFP_KERNEL | GFP_DMA32 | __GFP_ZERO, page_count,
-+						page_array);
-+	} while (nr_populated != page_count && nr_populated != last);
-+
- 	if (nr_populated != page_count) {
- 		// Assuming the above call fills page_array sequentially from the beginning.
- 		release_pages(page_array, nr_populated);
++		nr_populated = alloc_pages_bulk(GFP_KERNEL | GFP_DMA32, AR_BUFFERS, pages);
++	} while (nr_populated != AR_BUFFERS && nr_populated != last);
+ 
+ 	if (nr_populated != AR_BUFFERS) {
+ 		release_pages(pages, nr_populated);
 -- 
 2.47.3
 
