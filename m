@@ -1,78 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796141542;
-	b=XP2HwB7Ikh08iTZ4egbPxCPi5+05mf0IaFu2Ew259DpTP8FlAOj+72F80TXB8x/IpSPL
-	 uuWznfFMDmavwIiWlRJE2UgHVofYLlfgXYqPKT/e3kLPj+q0eSCatkmWsj/VnOJbDpYsU
-	 AXM6vry2Adfvmb+YmXK2pcQvVS2NVwXTYJVlhHot0jNwJTrnItFfjFfNJQKL9MhjWezq8
-	 QzFQEbGGSdr33jmP4lWyVYeJWP/tdxVLOt+FqMN2BAAC3hTGYlO7V5AyZfntZ2CDhuYkb
-	 4vZf6IoZ6gmpsFeEfRKObOoWNI0fAa56wH5Ospx0P33zsu2QvjiW//5DBpYVFoNhsBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141542;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LANClyG8I9ykflJKHoFLgr24YRDvvlFgEKkSnEtc38M=;
-	b=AlK9mU18h64oDDVsLZamFc+bKCBXaeFro4+0+5uXomcRjO3lSxB8mx+JngH2TfcIky/g
-	 tLQ5x3xxQ9nb+IqZH3P9TkSup0bSw+1EpBxdHOGe4DqYcRFRWnxjSg/i78hGeE7EPrgM0
-	 s07JH+aor3bVBFxQklo56LxX92e4Q6ew/js1z+jsttgBeJ8cilVIrTCXXX5ZyYcDSk6km
-	 3te3SBUn6laaJ40oPMMN1vDPXOl9/z/avA2MSmiqk8HJUKKwsupuwvk9TgGLD7PJdVXlx
-	 2UUVO+5PAyOCplEJKDZ1VNrfwj6IfnAFT6QnNbUWERbqb4wpJBv2B1Sy9lqTZ2Rj3Rw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwKTbu2x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796141632;
+	b=k7n3OFL18dgYeM+61HFkiVNgtwqZDI8B8MAzIgpROrSmdJSXH+EMAR7dVZ9ckXDqYplr
+	 okQeujIbhB2xIyRxETPSa0BYL7qTGgGeKC0d3O26oFGE7cvxNaf0HfcswLYwo3NcVBqSy
+	 mb6r4YES5zNMauqxISMptETuU/D2lWjHsfOlbzaf9h6I2iSufVGs9Qk+ClgNbPcQfnC7w
+	 O3fSiNIBYecLYFteawdNLqMu0xblPM38waJnmy0MRXh3LmNVeN0e7ZiWqUTJUXmPbah3U
+	 VJd4rXgU+duVcj9aNRH6PxvoYS0RHPGVLu9Rk9dkcKo48GKjsix69I1y7KjK5ZwsqWg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141632;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
+	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=Zpuq5/jPvb43aA14glUNMUgyMo7r4Fo+myqZkzaCicw=;
+	b=Da0O2hdHP8TH/btYkigywnLzV0bxPtRSyFtOWkhVnKFfa0X9y7Ymoh75s1Dxh72xYCnr
+	 ITttQPggFrJp9FI7kK10fU9madPq/9vwWOKLuF9FwOJ56HNUJrSkToGwPurD+85GcMZf4
+	 CmWOURTHSLKVND70q+MGk7M/RTPy5Fe0UILgkKI61yPvL+eZSpIQR3P2FdwrZikUNIhB/
+	 IDqaxwAAzOUbBKwSIQr3bOG5CPy08DhN6TiIumwLmfy8k5ydyCzm4hYCa3L/CkbbEN7/S
+	 Czfwjun687hnXKyPZrpXwRZ1mPnkuafBbjzadLzvUOwjBzAJrQIu9nO/rTUDsXhPIdA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=morknet.de;
+	spf=pass smtp.mailfrom=morknet.de;
+	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=s4i4n0n0;
+	arc=none smtp.remote-ip=212.227.126.131
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B827A606A31A;
-	Tue,  1 Dec 2026 16:12:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2267C606A31A
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 16:13:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2267C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwKTbu2x
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796141542;
-	b=PwRAscBE6r8KTFmXYlA7wtdf+8BPFRt4ALG8Y/iOfZHZT/J4aA+0IzRkrdShlNqf6fba
-	 3a9D9A8tEouD2A8lQRRyUjPiDDugn9RrKvxX1/R5buQg5xMFH+YqDUhkkKCIzzz8yelxX
-	 QCYYMsFYkdPkScUQ7HFCqdIOvYee1wSiaifG/gxDJKxzE9LVok5w70SxiQJBJlSU0wmNU
-	 Ft4aozhcuDgrj5vGo696YlfX6RArh7jRAE9D7vOVniewnTCeBtQKpVLjpmwemblCj4etJ
-	 D8QP8u/jEuCu1/BUxUo4J6UB6g8D1Fqg9Yo7CpuxwixKHwXDJApvnI9dJbgMQExhIjQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796141542;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LANClyG8I9ykflJKHoFLgr24YRDvvlFgEKkSnEtc38M=;
-	b=bD/erm60haZ6rJ9s18uFrF1GweH/1Hip9qsfsQt4eAhYpFWDCQiBkWLa5YX20vWC/7n+
-	 fZu/4K7qnCtCEpj6gZaStL38qDbsDZUP5f1GhUJ/5dm1ssluF0WOWWvOzDp86kA5ooxaR
-	 gZBgN62bZWMJhgPIkW6T3kyuVSfceULYRV+8Ogt6jpGakF2JgZzk/YyngLKK/llIDkxU9
-	 7RMtCKwkVvwd285gDZQGp0ioFFTS9TNDhwKQQ2eVwxpfouhmsX52XtFRy8DhTwvgDby9T
-	 9y8Wk7HD0p0bJWr4zxqL69xgfG5VxfiAQetqMkPF3wm3K3UObL6z7Q64BFCRpghlHvA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EE6AF1F000C1;
-	Tue,  1 Dec 2026 16:12:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796141542;
-	bh=LANClyG8I9ykflJKHoFLgr24YRDvvlFgEKkSnEtc38M=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=DwKTbu2x7JDwcxeHvZ0aQHlinwl6CisET7vR2jEVsbR+akt6Zkn+D5W4cArhVjiNI
-	 zKb576mGWTv/83/15kXvAY1FpO5qDMqQ9grHbUhlHLCGLTMBiIhNuj+R9a/8Tv5A5f
-	 iQctiCBL+Ey2yFBhlrMkleHTQztZ/HF6xX0ReeIXzQhB/2ALs5tO/j1GNaSV5KMUOW
-	 QENZ1nNkcIH9HvKPeDoMW0FDEFVXWKMgbiMJdeP7HggoJydUSiMT46vJ4+dmYToSR5
-	 YB/RuPlmY00stP1QoN1q4uSOnbVwY16DMCOl2oMKTkpkhmPghzkpP047u1vJbhABc3
-	 oOqR6RgBV5ZqA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 761824EE9A;
-	Tue,  1 Dec 2026 16:12:19 +0000 (UTC)
-From: Justin Oberdorf via B4 Relay <devnull+joberdorf.ddn.com@kernel.org>
-Date: Tue, 01 Dec 2026 11:12:18 -0500
-Subject: [PATCH] fuse: io-uring: end the request of a pending send on abort
+	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=s4i4n0n0
+DKIM2-Signature:  i=1; m=1; t=1796141629;
+ mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
+ rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+ d=morknet.de;
+ s=s1-ionos:rsa-sha256:HmIY0AcpgNSj+3C7BG9PnsGKDUyJ
+   LAut4jMK+J4dFiTY5H+ETYugwn6mqx7h/x5R4G0Q1drzllSqMfuqi53JgESt7T8ZzNzYfgTykWv
+   E7DtC9O8SUuHfWHhTTizG/9n5SPLsdCXaG7VLOnxv8Di+BM/lP+B68zGOBVx6L+wNd91BO+bBtw
+   5Cwe3N1iLvKZPwGIwh7OqkYmetQIJb0GNw6LmjWztWd5z9JP+tqluZMHWBGzB8y3kM5iRm5k5xl
+   /McqS71SUAF9b3ahVYs1McWW1jT+lXp188wyFsXFT9fjUXNeUauqnIrWQzPNaKR9qSIIOVdrwG3
+   ZgUlsm6vt7eSTQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   1Hdcuv2HUt9jt7/FFM0C88LkoX+R3BQBLLsKIligCAY=:
+   G6RdjbGvSwmBuHS82KZ2+ZxtFVzcZ7T6vBQJm7Deyc4=,
+  sha512:
+   UjoB5B3YaQZpUg9lhhoF44hUJUM3VkpgoPvhGHcQU46G2HQVNNH8LL+732MHtD79J+J6L4CkdZKtCalxUF/irw==:
+   U30EEIuzso03WzWQiLsewMlvCdWWNHc6k3uGoLmzXFo7/AFDwxKYfMsT9v0hneCHzLSDOzg9GDPExTBQUl9fIA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
+	s=s1-ionos; t=1796141612; x=1796746412; i=linux-dev@morknet.de;
+	bh=Zpuq5/jPvb43aA14glUNMUgyMo7r4Fo+myqZkzaCicw=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=s4i4n0n0pl2DKV6S2XAcZB6LQ2jP7dqJBh1jD2eKHgAe9hC7kcJVOZ0d/jtq+qbA
+	 VMD0YRo//RV34HwfxZVW6KkRNqZsBq9r/Q2y4fTUsU7l0vI1HuRQG42hvAU2v4qXh
+	 oRDP3OzvmfMo+3i69X5YHXhRA0x30GG9NucZE06s/WRvZUQ7xxMkAQoYsTvQRRp6r
+	 z0py6IxSEVZUPR5fgRDlJbj4T5mUcVN59oT6xRDN7Tln3G1T+/zXZus9hHL95vsZg
+	 ReOhycCrZ3DYgfuNLD4sXKNRM737fBtIQmrv8p0KeNeTvDHK9f4li98e3zRXF5tnz
+	 AnemVLJPaVrYvi8xQg==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue011
+ [212.227.15.167]) with ESMTPSA (Nemesis) id 1Myb09-1yQOBN2TIT-00rDjG; Tue, 01
+ Dec 2026 17:13:32 +0100
+Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
+	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B1GDV9T3572556
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Tue, 1 Dec 2026 17:13:31 +0100
+Received: from sagittarius.morknet.de (localhost [127.0.0.1])
+	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTP id 6B1GDVfA1165360;
+	Tue, 1 Dec 2026 17:13:31 +0100
+From: "Steffen A. Mork" <linux-dev@morknet.de>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+        "Steffen A. Mork" <linux-dev@morknet.de>
+Subject: [PATCH] input: amikbd: fix scancode to key code conversion
+Date: Tue,  1 Dec 2026 17:12:32 +0100
+Message-ID: <20261201161232.1165283-1-linux-dev@morknet.de>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,282 +94,160 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-fuse-uring-abort-pending-send-v1-1-3386615f48c3@ddn.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTsJ7aKxXsW4gPYHx0UhM9SYE
- O5u0dXLt3k7GVRgdOt2UrzFZCkN7tJReg5lBktuJt/74HzveKoGripl5mFcdOMVJZ+yVs4pRBc
- RryEnao9VMcnn978//rY6vpC2c0rH8QX+dy6VgQAAAA==
-X-Change-ID: 20261201-fuse-uring-abort-pending-send-dc6919e986dc
-To: Bernd Schubert <bernd@bsbernd.com>, 
- Joanne Koong <joannelkoong@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
- Pavel Begunkov <asml.silence@gmail.com>, Luis Henriques <luis@igalia.com>
-Cc: Miklos Szeredi <mszeredi@redhat.com>, 
- Bernd Schubert <bschubert@ddn.com>, fuse-devel@lists.linux.dev, 
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Justin Oberdorf <joberdorf@ddn.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141539; l=9850;
- i=joberdorf@ddn.com; s=20261201; h=from:subject:message-id;
- bh=M0Zf7jdrGNwDkIzMSPBXrsgRtCgPBfzP8SWSXlkW5y0=;
- b=dGUslD4AU4wgRne44s76K1f2HPSeIISaoGlkn0W3mNTbL+9v7LhZ+AMcRoHGQ2aPuszo+0ZMv
- Cl8s/7TSKlWDZQAujtf0WdtXV3dAHf1p4Gg5FR0+kP4zTqRodAe/pYC
-X-Developer-Key: i=joberdorf@ddn.com; a=ed25519;
- pk=OHc7Su6VhkuLCfrOiCyRlRtlCwAhd27REBDw2juhdE0=
-X-Endpoint-Received: by B4 Relay for joberdorf@ddn.com/20261201 with
- auth_id=1713
-X-Original-From: Justin Oberdorf <joberdorf@ddn.com>
-Reply-To: joberdorf@ddn.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: clamav-milter 1.5.4 at scorpius
+X-Virus-Status: Clean
+X-Provags-ID: V03:K1:7o3+VHcKW/E7+HJBw4SUnWJjdgD+FI6QaZr6SuKNt1ddJIgpXTa
+ 8QT5Zy02dXkJBC3aN6Hb2j7ACzXs6I83PfA2TDeozOswTE2N8E1XTsAHDVqdwaAnlswiXIv
+ sq0VMMvM2N57HMvtkPdC4kjw8Ridfo0D0Ekj1kpNkyXWZpQ3AW/B4Uj5lZ+obqx/21onqEk
+ B5dHCeJ+eZeKsbB+OcBHA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:j+BjQmsr550=;/lO70+HvYnMhFNduArdlW6otyjf
+ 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
 
-From: Justin Oberdorf <joberdorf@ddn.com>
+Previously the amikbd.c driver passed raw Amiga keyboard scancodes via
+input_report_key(). As a result incorrect key codes were transmitted to
+libinput and the input event framework, while a remapping was
+simultaneously being performed for the VT console via
+amikbd_init_console_keymaps().
 
-When a request is queued through io-uring and a ring entry is available,
-fuse_uring_queue_fuse_req() (and fuse_uring_queue_bq_req()) assigns the
-request to the entry and dispatches the send as task work in the server's
-task (fuse_uring_dispatch_ent -> io_uring_cmd_complete_in_task). Until that
-task work runs, the entry sits on ent_w_req_queue and the request is on no
-list at all (fuse_uring_add_req_to_ring_ent() detaches it; it is hashed
-into fpq->processing only by fuse_uring_send()).
+This patch corrects the transmission of these scancodes by ensuring that
+the proper Linux key codes are passed to input_report_key() instead.
+Consequently, the remapping for the console is no longer necessary.
 
-A stopped server never runs that task work: SIGSTOP, a frozen cgroup, a
-debugger. That is exactly the server the request timeout is there for, and
-fuse_uring_request_expired() does see the entry (ent_list_request_expired()
-on ent_w_req_queue) and aborts the connection. But the abort ends nothing
-for it: fuse_uring_abort_end_requests() ends only fuse_req_queue and
-fuse_uring_teardown_entries() handles only ent_in_userspace and
-ent_avail_queue. The caller stays in request_wait_answer() until the server
-is continued or killed, and fuse_uring_async_stop_queues() logs
-" ent-req-queue ... state=3" every 50 ms meanwhile. An idle server has
-every entry available, so this is the common shape of a frozen server, and
-the request timeout is ineffective for it. With FUSE_HAS_SYNCFS the caller
-is sync(2): one stopped server pins every host-wide sync in D state. The
-classic /dev/fuse transport leaves such a request on fiq->pending, which
-the abort ends.
+The Atari keyboard driver atakbd.c served as a reference for implementing
+this fix.
 
-Reproducer, with libfuse 3.18's example/passthrough_ll (its io-uring
-queues run in the multi-threaded loop) and the timeout from the sysctl, so
-no server option is involved:
+Tested-by: Steffen A. Mork <linux-dev@morknet.de> # native Amiga 2000
+Tested-by: Steffen A. Mork <linux-dev@morknet.de> # FS-UAE virtual Amiga 3=
+000
+Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
+=2D--
+ drivers/input/keyboard/amikbd.c | 42 ++++++++++-----------------------
+ 1 file changed, 12 insertions(+), 30 deletions(-)
 
-  echo 10 > /proc/sys/fs/fuse/default_request_timeout
-  passthrough_ll -f -o io_uring -o source=/some/dir /mnt/x &
-  cat /mnt/x/file          # the ring serves
-  kill -STOP $!
-  stat /mnt/x/file         # from another shell
-
-v7.4-rc5: the stat hangs; from 5 s after the abort the kernel logs
-" ent-req-queue ring=... state=3" every 50 ms; kill -CONT (or -KILL)
-frees it - 45 s later in the run traced here. ftrace of that run:
-fuse_uring_queue_fuse_req from stat on CPU 5, fuse_chan_abort from the
-timeout work 15 s later, and the queue-5 thread's
-fuse_uring_send_in_task only after SIGCONT. With this patch the stat
-returns ECONNABORTED 15 s after it was issued (the timeout plus one check
-period), the server still stopped. Our own server, which negotiates the
-timeout at INIT, showed the same with sync(2) as the caller.
-
-Fix it in two halves that hand the entry over under the queue lock:
-
- - Entries dispatched to task work get a state of their own,
-   FRRS_FUSE_REQ_PENDING_SEND, set under the queue lock by the two
-   dispatching paths. The synchronous send in
-   fuse_uring_get_next_fuse_req() keeps FRRS_FUSE_REQ: it copies at once in
-   the server's own syscall.
-
- - fuse_uring_abort_end_requests() detaches and ends the requests of every
-   FRRS_FUSE_REQ_PENDING_SEND entry (fuse_dev_end_requests(), as for
-   fuse_req_queue). The entries stay for their task work.
-
- - fuse_uring_send_in_task() takes the queue lock first: on a live queue it
-   claims the entry (state FRRS_FUSE_REQ) and proceeds as before; on a
-   stopped queue, or on cancel, it releases the entry the way the cancel
-   branch did, ending the request only if the abort has not.
-
-ent_list_request_expired() tolerates an entry whose request the abort took
-(a concurrent fusectl abort can race the timeout check there).
-
-The entry's cmd still completes only when its task work runs, so
-fuse_uring_wait_stopped_queues() keeps its semantics: killing the stopped
-server is what releases the ring, as before.
-
-Fixes: c2c9af9a0b13 ("fuse: Allow to queue fg requests through io-uring")
-Cc: stable@vger.kernel.org
-Signed-off-by: Justin Oberdorf <joberdorf@ddn.com>
----
-Single patch; the description is in the commit message.
----
- fs/fuse/dev_uring.c   | 89 ++++++++++++++++++++++++++++++++++++++++++---------
- fs/fuse/dev_uring_i.h |  6 ++++
- 2 files changed, 80 insertions(+), 15 deletions(-)
-
-diff --git a/fs/fuse/dev_uring.c b/fs/fuse/dev_uring.c
-index 460776cd69cd..874ea0c2a561 100644
---- a/fs/fuse/dev_uring.c
-+++ b/fs/fuse/dev_uring.c
-@@ -194,6 +194,40 @@ static void fuse_uring_abort_end_queue_requests(struct fuse_ring_queue *queue)
- 	fuse_dev_end_requests(&req_list);
- }
- 
-+/*
-+ * End the requests of entries whose send is still pending as task work in
-+ * the server's task (fuse_uring_dispatch_ent). That task work does not run
-+ * while the server is stopped (SIGSTOP, a frozen cgroup) - exactly the case
-+ * the request timeout aborts the connection for - and nothing else would end
-+ * these requests: they are on no list, only reachable through their entry.
-+ * The entries stay for their task work, which finds the queue stopped and
-+ * releases them (fuse_uring_send_in_task).
-+ */
-+static void fuse_uring_abort_end_pending_send_requests(struct fuse_ring_queue *queue)
-+{
-+	struct fuse_ring_ent *ent;
-+	struct fuse_req *req;
-+	LIST_HEAD(req_list);
+diff --git a/drivers/input/keyboard/amikbd.c b/drivers/input/keyboard/amik=
+bd.c
+index ecfae0b0b6aa..8cfb49e5362d 100644
+=2D-- a/drivers/input/keyboard/amikbd.c
++++ b/drivers/input/keyboard/amikbd.c
+@@ -27,7 +27,7 @@ MODULE_DESCRIPTION("Amiga keyboard driver");
+ MODULE_LICENSE("GPL");
+=20
+ #ifdef CONFIG_VT
+-static unsigned char amikbd_keycode[0x78] __initdata =3D {
++static unsigned short amikbd_keycode[0x78] =3D {
+ 	[0]	 =3D KEY_GRAVE,
+ 	[1]	 =3D KEY_1,
+ 	[2]	 =3D KEY_2,
+@@ -126,28 +126,6 @@ static unsigned char amikbd_keycode[0x78] __initdata =
+=3D {
+ 	[103]	 =3D KEY_RIGHTMETA
+ };
+=20
+-static void __init amikbd_init_console_keymaps(void)
+-{
+-	/* We can spare 512 bytes on stack for temp_map in init path. */
+-	unsigned short temp_map[NR_KEYS];
+-	int i, j;
+-
+-	for (i =3D 0; i < MAX_NR_KEYMAPS; i++) {
+-		if (!key_maps[i])
+-			continue;
+-		memset(temp_map, 0, sizeof(temp_map));
+-		for (j =3D 0; j < 0x78; j++) {
+-			if (!amikbd_keycode[j])
+-				continue;
+-			temp_map[j] =3D key_maps[i][amikbd_keycode[j]];
+-		}
+-		for (j =3D 0; j < NR_KEYS; j++) {
+-			if (!temp_map[j])
+-				temp_map[j] =3D 0xf200;
+-		}
+-		memcpy(key_maps[i], temp_map, sizeof(temp_map));
+-	}
+-}
+ #else /* !CONFIG_VT */
+ static inline void amikbd_init_console_keymaps(void) {}
+ #endif /* !CONFIG_VT */
+@@ -177,11 +155,13 @@ static irqreturn_t amikbd_interrupt(int irq, void *d=
+ata)
+ 	scancode >>=3D 1;
+=20
+ 	if (scancode < 0x78) {		/* scancodes < 0x78 are keys */
++		const unsigned short keycode =3D amikbd_keycode[scancode];
 +
-+	spin_lock(&queue->lock);
-+	list_for_each_entry(ent, &queue->ent_w_req_queue, list) {
-+		if (ent->state != FRRS_FUSE_REQ_PENDING_SEND)
-+			continue;
-+
-+		req = ent->fuse_req;
-+		if (WARN_ON_ONCE(!req))
-+			continue;
-+
-+		ent->fuse_req = NULL;
-+		/* detached since fuse_uring_add_req_to_ring_ent() */
-+		list_add_tail(&req->list, &req_list);
-+	}
-+	spin_unlock(&queue->lock);
-+
-+	/* must not hold queue lock to avoid order issues with fi->lock */
-+	fuse_dev_end_requests(&req_list);
-+}
-+
- void fuse_uring_abort_end_requests(struct fuse_ring *ring)
- {
- 	int qid;
-@@ -213,6 +247,7 @@ void fuse_uring_abort_end_requests(struct fuse_ring *ring)
- 		spin_unlock(&fch->bg_lock);
- 		spin_unlock(&queue->lock);
- 		fuse_uring_abort_end_queue_requests(queue);
-+		fuse_uring_abort_end_pending_send_requests(queue);
- 	}
- }
- 
-@@ -225,7 +260,10 @@ static bool ent_list_request_expired(struct fuse_chan *fch, struct list_head *li
- 	if (!ent)
- 		return false;
- 
-+	/* NULL once an abort ended the request of a pending send */
- 	req = ent->fuse_req;
-+	if (!req)
-+		return false;
- 
- 	return time_is_before_jiffies(req->create_time +
- 				      fch->timeout.req_timeout);
-@@ -1745,9 +1783,19 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
- 	struct io_uring_cmd *cmd = io_uring_cmd_from_tw(tw_req);
- 	struct fuse_ring_ent *ent = uring_cmd_to_ring_ent(cmd);
- 	struct fuse_ring_queue *queue = ent->queue;
-+	struct fuse_req *req;
- 	int err;
- 
--	if (!tw.cancel) {
-+	spin_lock(&queue->lock);
-+	WARN_ON_ONCE(ent->state != FRRS_FUSE_REQ_PENDING_SEND);
-+	if (!tw.cancel && !queue->stopped) {
-+		/*
-+		 * Claim the entry: from here on an abort leaves it and its
-+		 * request to this path (fuse_uring_abort_end_pending_send_requests).
-+		 */
-+		ent->state = FRRS_FUSE_REQ;
-+		spin_unlock(&queue->lock);
-+
- 		err = fuse_uring_prepare_send(ent, ent->fuse_req, issue_flags);
- 		if (err) {
- 			if (!fuse_uring_get_next_fuse_req(ent, queue,
-@@ -1756,21 +1804,28 @@ static void fuse_uring_send_in_task(struct io_tw_req tw_req, io_tw_token_t tw)
- 			err = 0;
+ 		if (scancode =3D=3D 98) {	/* CapsLock is a toggle switch key on Amiga *=
+/
+-			input_report_key(dev, scancode, 1);
+-			input_report_key(dev, scancode, 0);
++			input_report_key(dev, keycode, 1);
++			input_report_key(dev, keycode, 0);
+ 		} else {
+-			input_report_key(dev, scancode, down);
++			input_report_key(dev, keycode, down);
  		}
- 		fuse_uring_send(ent, cmd, err, issue_flags);
--	} else {
--		err = -ECANCELED;
+=20
+ 		input_sync(dev);
+@@ -210,11 +190,13 @@ static int __init amikbd_probe(struct platform_devic=
+e *pdev)
+ 	dev->id.version =3D 0x0100;
+=20
+ 	dev->evbit[0] =3D BIT_MASK(EV_KEY) | BIT_MASK(EV_REP);
++	dev->keycode =3D amikbd_keycode;
++	dev->keycodesize =3D sizeof(amikbd_keycode[0]);
++	dev->keycodemax =3D ARRAY_SIZE(amikbd_keycode);
+=20
+-	for (i =3D 0; i < 0x78; i++)
+-		set_bit(i, dev->keybit);
 -
--		spin_lock(&queue->lock);
--		list_del_init(&ent->list);
--		fuse_uring_recycle_buffer(ent);
--		spin_unlock(&queue->lock);
--
--		io_uring_cmd_done(cmd, err, issue_flags);
--
--		fuse_uring_req_end(ent, ent->fuse_req, err, issue_flags);
--		kfree(ent);
--		if (atomic_dec_and_test(&queue->ring->queue_refs))
--			wake_up_all(&queue->ring->stop_waitq);
-+		return;
- 	}
-+
-+	/*
-+	 * The task is dying (cancel) or the connection got aborted before the
-+	 * send ran: release the entry. The abort may have ended the request
-+	 * already (fuse_req is NULL then); end it here otherwise.
-+	 */
-+	err = tw.cancel ? -ECANCELED : -ENOTCONN;
-+	req = ent->fuse_req;
-+	list_del_init(&ent->list);
-+	fuse_uring_recycle_buffer(ent);
-+	spin_unlock(&queue->lock);
-+
-+	io_uring_cmd_done(cmd, err, issue_flags);
-+
-+	if (req)
-+		fuse_uring_req_end(ent, req, tw.cancel ? err : -ECONNABORTED,
-+				   issue_flags);
-+	kfree(ent);
-+	if (atomic_dec_and_test(&queue->ring->queue_refs))
-+		wake_up_all(&queue->ring->stop_waitq);
- }
- 
- static struct fuse_ring_queue *fuse_uring_task_to_queue(struct fuse_ring *ring)
-@@ -1831,6 +1886,8 @@ void fuse_uring_queue_fuse_req(struct fuse_iqueue *fiq, struct fuse_req *req)
- 	}
- 
- 	fuse_uring_add_req_to_ring_ent(ent, req);
-+	/* sent by the server's task work; an abort before that ends the req */
-+	ent->state = FRRS_FUSE_REQ_PENDING_SEND;
- 	spin_unlock(&queue->lock);
- 	fuse_uring_dispatch_ent(ent);
- 	return;
-@@ -1882,6 +1939,8 @@ bool fuse_uring_queue_bq_req(struct fuse_req *req)
- 				       list);
- 	if (ent && req && !fuse_uring_prep_buffer(ent, req)) {
- 		fuse_uring_add_req_to_ring_ent(ent, req);
-+		/* sent by the server's task work; an abort before that ends the req */
-+		ent->state = FRRS_FUSE_REQ_PENDING_SEND;
- 		spin_unlock(&queue->lock);
- 		fuse_uring_dispatch_ent(ent);
- 	} else {
-diff --git a/fs/fuse/dev_uring_i.h b/fs/fuse/dev_uring_i.h
-index 263d0f8b9714..95c182d5087b 100644
---- a/fs/fuse/dev_uring_i.h
-+++ b/fs/fuse/dev_uring_i.h
-@@ -28,6 +28,12 @@ enum fuse_ring_req_state {
- 	/* The ring entry got assigned a fuse req */
- 	FRRS_FUSE_REQ,
- 
-+	/*
-+	 * The ring entry got assigned a fuse req and the send is pending as
-+	 * task work in the server's task (fuse_uring_dispatch_ent)
-+	 */
-+	FRRS_FUSE_REQ_PENDING_SEND,
-+
- 	/* The ring entry is in or on the way to user space */
- 	FRRS_USERSPACE,
- 
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261201-fuse-uring-abort-pending-send-dc6919e986dc
-
-Best regards,
---  
-Justin Oberdorf <joberdorf@ddn.com>
-
+-	amikbd_init_console_keymaps();
++	for (i =3D 0; i < dev->keycodemax; i++)
++		if (amikbd_keycode[i])
++			set_bit(amikbd_keycode[i], dev->keybit);
+=20
+ 	ciaa.cra &=3D ~0x41;	 /* serial data in, turn off TA */
+ 	err =3D devm_request_irq(&pdev->dev, IRQ_AMIGA_CIAA_SP, amikbd_interrupt=
+,
+=2D-=20
+2.43.0
 
