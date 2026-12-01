@@ -1,66 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796136660;
-	b=DYKy3AExh40g+lExRKKz0KI4xp5gieVfMzjt+CyFa9BCF35Pfo9OpvToDDR0hcQVc7/2
-	 iyUQgOSWgyvQ2TcwsteNR28Uy/rPGNNqNBnckOYSr5lj0tcpRIoaxNz0yyb8prZtAgmAS
-	 vhhtRekr4M0hLc1zi1V6ixz5IgOQJ58a2VpsPIrsXB7DtVUgMo5lx8rcr0Qv2zYY2w2OW
-	 edkRTBEkgGDd7JudyOgnl8Fk9cU9ch3SQ4pMBQ+7Y2lIfJ6ePNfrR/utMOQ/WXqQmzTWl
-	 XTmN3zjIVMP+uDpi69DdEVq3+K5Mil+V068+WgbLN3cAm1KS3rCkdlQG3NOExqW/Iaw==
+	t=1796136682;
+	b=UwIRhzo41yF5Nd1fXHRE/GSAtkjIccVw8c5xwKNYw0RwNyqNywb+6OP5opqa2SUR6Qvu
+	 FuOYDIeL9i43/ExOIfvjzVOjBL7yBoZumCUPBzpGtQcHlJwQAxiVPxHmTwQrliNa7opo8
+	 IgrUCNUwv4SN5OShQHzdEjVtRPiPPYxUoph3xcYCnvgkLtAcjkdiYiQzJh+T4G5uugVpl
+	 381kdJvDFeJa/tdH9HVNNUbwyNw+fr/MwR8RGT0ejrBQOcp2n+1hrWXzKMCZBSr3XyH0x
+	 Y54jxjoCH8wJxY+LViZnPb4Qx5bqC+vtIWa9/dvrd6HEZ7gA8hmgCrELj3vGXfWHqkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136660;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
-	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
-	bh=DumejcszTkYTk4iWYTMTIoJgbWzzDg1sO5dUbk0kH68=;
-	b=ExqZTCKlo/6Iezzl8f128XaKqo+hlC35MIohqrqzA9pAYuod/3csYTLdiBODxfJH7Mlp
-	 gWfAeg4zRCsFIj/wjmOPirNWMRXcxoUxUrwq9Lq/o5xmOZoym8uvq5U8mGtn3FsEuUHzB
-	 6ul4/1yPzAVnqHYFEOBzfASo3BZNdlfRBsXRQwbJpsr0zEIG9A+/TuSGNPMrD/ENQZJ0n
-	 nG33N3aP5CHZenrqE1gIvsSU9SwQiGMucfO/3KA7k+rSa6Lx+rUU25TBnXV9DHSiZfoLr
-	 pp8WHxSbM21+5noxfiEtZSCA2e5A7HZ6Co+oe1INfTqlkqURzCbIaMMpctBOIEVD0lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136682;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=cYZ1DMaySO9i+IO7kViHBjMVTfBoiDwLO5D+29NYOHc=;
+	b=3glIeGWfthU8PYrSWMngpuMC8Ec6AZSgI4wJgiwLMQgRQuc/IwDs/Leq6QV2tUfKK/qy
+	 /0tjbXHXw2wWsERnWcMYud/HklYRuEuPHGM7eAUr0yaM43r6paQ2yRf0q0HWAFgNu9IUp
+	 5sEP+pLid5rtMyvx4f3RWcAXJ8l5xqgEwgifw60TujZuwIU9AJMXM1D16pRLuKzl0N5fI
+	 MXWinSEAoXM2e5663WWoK8/fdKZN3n3cxXMvg1PCr/rM3TA8I+mUQzUBk60S2TfIEi64s
+	 I7LOnYPYoI9SVCIh7bP4Y/yFiZ0GQT/E7vo6/PIo3/cgcqOQ+x5+x4oIMd/cKGj1foA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=ZC8JQvip;
-	arc=none smtp.remote-ip=160.30.148.35
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ocbd4Ab7;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A166C606A31A;
-	Tue,  1 Dec 2026 14:50:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A166C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A2C606A322;
+	Tue,  1 Dec 2026 14:51:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48A2C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=ZC8JQvip
-Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jf3jQ6knBz8Xrrh;
-	Tue, 01 Dec 2026 22:50:50 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796136650;
-	bh=emuaTUG8ptnwVHc+Bon9PImJuxe2BGbdY5f2rTvES8I=;
-	h=Date:From:To:Cc:Subject;
-	b=ZC8JQvipG1F3wFi9oIVSayC6HRD8r7/ukc02MmEWTAx1NBbN8UWvgE+z69Ku8Vi1/
-	 pj1+xzOjO3YyLPQsgBOCtnWN/Rv7t8MJc4tR6XlXmaY85fhw7f4Cbw/iv070unx99+
-	 i1TKZdSv2mwJBcH9f8EBtNrF/ZLrCUhYOs2oq4Opjk0PN2tsEwU9CmiyuIJXcEqnP8
-	 ClwaZqoPxx1xPj+pE2mzLbKOn7No2Nw/DuOVM24D9+mZTMqP8G+TtUh5KgcIIf5Vnr
-	 V/R6shhnETSIKMVdcV0abPcQnI2gQJwWI+olC3BMFHNR1U1n7nannXsLFa01G6JCtK
-	 jrE7NuwBGrihA==
-Received: from xaxapp04.zte.com.cn ([10.99.98.157])
-	by mse-fl2.zte.com.cn with SMTP id 6B1EoheL054991;
-	Tue, 1 Dec 2026 22:50:43 +0800 (+08)
-	(envelope-from shao.mingyin@zte.com.cn)
-Received: from mapi (xaxapp05[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Tue, 1 Dec 2026 22:50:46 +0800 (CST)
-X-Zmail-TransId: 2afc6b0edec6ce5-477df
-X-Mailer: Zmail v1.0
-Message-ID: <20261201225046814_l7P_pKitpwLv0fPKbc5_@zte.com.cn>
-Date: Tue, 1 Dec 2026 22:50:46 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ocbd4Ab7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796136682; x=1827672682;
+  h=from:to:cc:in-reply-to:references:subject:message-id:
+   date:mime-version:content-transfer-encoding;
+  bh=cYZ1DMaySO9i+IO7kViHBjMVTfBoiDwLO5D+29NYOHc=;
+  b=Ocbd4Ab7qMtqsZGzRY5KPRp8+r/UQ0pD/w/ILDat752i6paculy3CRRF
+   Ggj7VeZZOgqAh98F9J8AAp01tsEWzeuLsx7quo8XdsVy++jIeuCoTVPiA
+   9FaPE55ZsE7BgOBGx5MwnuFtlN7iEUMvM5T58QYnc7L7o72FMQORUMp6y
+   AvIPyPiQGL+0ULTOmMp6KyU09TmlAQ58p16eTc2npMmCbj1oholLLeL3q
+   lN5ky6HMD0pxLAMlmNFV846EDKOZqiIbZmjaC4+hPeJ7Wc0seKkVv4q3Y
+   lzyBsGB+cWko9BuWrhnK1D4cmzwG5PfrVmKMNBRJ0m0wnzpKjCPlfStzY
+   Q==;
+X-CSE-ConnectionGUID: auiX+uuqT/uXFSi0SPLZLA==
+X-CSE-MsgGUID: 2zG+OfIiS/SljTNK68Dycg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4932033"
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="4932033"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:51:22 -0800
+X-CSE-ConnectionGUID: LK4eJ4NxSSiq6+qDZ95Ntg==
+X-CSE-MsgGUID: HReYrZpyRvuIkrZi3trhAw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,244,1787036400"; 
+   d="scan'208";a="13652042"
+Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 06:51:17 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+To: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>, Gergo Koteles <soyer@irl.hu>, 
+ Ike Panhc <ikepanhc@gmail.com>, Andrew Kallmeyer <kallmeyeras@gmail.com>, 
+ Rong Zhang <i@rong.moe>
+Cc: Eduard Aliman <edialiman20@gmail.com>, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Mahir Faisal <mahirfaisalantiq33@gmail.com>, stable@vger.kernel.org
+In-Reply-To: <20261126-ymc-82yl-v3-0-e30842671ec3@rong.moe>
+References: <20261126-ymc-82yl-v3-0-e30842671ec3@rong.moe>
+Subject: Re: [PATCH v3 0/8] platform/x86: ideapad-laptop: Trigger the EC on
+ YMC events following Windows behavior
+Message-Id: <179613667111.15932.13185881523363199742.b4-ty@b4>
+Date: Tue, 01 Dec 2026 16:51:11 +0200
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,114 +84,51 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <shao.mingyin@zte.com.cn>
-To: <miquel.raynal@bootlin.com>, <richard@nod.at>, <vigneshr@ti.com>,
-        <linux-mtd@lists.infradead.org>
-Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: =?UTF-8?B?W1BBVENIXSBtdGQ6IHBhcnNlcnM6IHRwbGlua19zYWZlbG9hZGVyOiBwcmV2ZW50IG91dC1vZi1ib3VuZHMgdGFibGUgcmVhZHM=?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl2.zte.com.cn 6B1EoheL054991
-X-TLS: YES
-X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
-X-SOURCE-IP: 10.5.228.133 unknown Tue, 01 Dec 2026 22:50:51 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B0EDECA.001/4jf3jQ6knBz8Xrrh
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+On Thu, 26 Nov 2026 02:08:18 +0800, Rong Zhang wrote:
 
-The SafeLoader parser starts scanning the partition table at offset 4.
-The read helper allocates size + 1 bytes and writes a NUL at buf[size],
-but the scan does not check its starting offset against the table length.
+> Currently, the ideapad-laptop driver triggers the EC with YMC command
+> 0x01, which is necessary for existing devices in the DMI quirk table to
+> clear the pending event to allow further events to be emitted.
+> 
+> Newer models do not require command 0x01 anymore (writing it is a
+> no-op), but some of them require other commands to properly synchronize
+> and set the hardware state.
+> 
+> [...]
 
-If size is less than 4, the first sscanf() starts past the buffer. If
-the last entry is followed directly by the NUL instead of a newline, the
-bytes + 1 step skips the NUL and can put the next sscanf() past the
-buffer. Both cases can cause a KASAN slab-out-of-bounds report in
-vsscanf().
+Thank you for your contribution, it has been applied to my local
+review-ilpo-next branch. Note it will show up in the public
+platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+local branch there, which might take a while.
 
-Return the table length from the read helper and check offset < size
-before calling sscanf(). The parser still accepts a final entry without
-a trailing newline.
+FYI [if applicable to your patch], as per Linus' policy change, also
+fixes are mostly routed through for-next unless the fix is for a
+commit introduced in the most recent cycle or is clearly a regression
+fix.
 
-Fixes: 00a3588084be ("mtd: parsers: add TP-Link SafeLoader partitions table parser")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
----
-Tested on next-20261130 (QEMU/TCG aarch64 virt guest) with a test-only
-hook (not part of this patch) that registers a RAM-backed MTD device whose
-image holds a crafted safeloader table; the hook only feeds data to the
-parser.  The parser is architecture-independent and was built on arm64 by
-relaxing its Kconfig dependency in the test tree only.
+The list of commits applied:
+[1/8] platform/x86: lenovo-ymc: Use enumeration to represent device posture
+      commit: c1075fdb1fa1d78f7658f753cdcc168acfdd15b7
+[2/8] platform/x86: lenovo-ymc: Serialize WMI event handling
+      commit: 8a09da0490129ca685e2e6098d2c3372bae3bb8d
+[3/8] platform/x86: lenovo-wmi-events: Modernize WMI event handling
+      commit: 65ad5ca4fe497cab6768f2ae3f3b10b6820b1921
+[4/8] platform/x86: lenovo-ymc: Modernize WMI driver and factor out events
+      commit: 421a6666611a4ec778585ec16bc2b00a0ea08acc
+[5/8] platform/x86: lenovo-ymc: Refresh posture on resume
+      commit: c4ae0f20a3f050d5599a5de5ec11ff4caab1b689
+[6/8] platform/x86: ideapad-laptop: Trigger the EC on YMC events following Windows behavior
+      commit: 538a23992110791865e060ba4dcfc515fc612797
+[7/8] platform/x86: ideapad-laptop: Enable ymc_ec_trigger for Lenovo Yoga 7 14IRL8
+      commit: c221c3b17288b96bed8bf04ddff753acf7d4094a
+[8/8] platform/x86: ideapad-laptop: Enable ymc_ec_trigger for Lenovo Yoga 7 14ARP8
+      commit: 802a116f3ff7ae26b4ce79758e15b9ee7322ddc5
 
-A table whose last entry has no trailing newline advances the scan to
-offset == size + 1, and a table shorter than
-TPLINK_SAFELOADER_DATA_OFFSET starts the scan past the allocation.  With
-KASAN the guest reports a slab-out-of-bounds read of size 1 in vsscanf()
-called from mtd_parser_tplink_safeloader_parse():
+--
+ i.
 
-  table                    unpatched                            patched
-  no final newline (85)    0 bytes past the 86-byte allocation  2 partitions
-  two-byte table (2)       1 byte past the 3-byte allocation    0 partitions
-
-Kernel next-20261130 (253f86660c1f); arm64 defconfig with CONFIG_MTD=y,
-CONFIG_MTD_PARSER_TPLINK_SAFELOADER=y and CONFIG_KASAN=y; built with
-aarch64-linux-gnu-gcc 13.3.0 and run on QEMU 8.2.2 (TCG).
-
- drivers/mtd/parsers/tplink_safeloader.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/mtd/parsers/tplink_safeloader.c b/drivers/mtd/parsers/tplink_safeloader.c
-index b770f41ef874..cd4c66623d9b 100644
---- a/drivers/mtd/parsers/tplink_safeloader.c
-+++ b/drivers/mtd/parsers/tplink_safeloader.c
-@@ -18,7 +18,8 @@ struct safeloader_cmn_header {
- 	uint32_t unused;
- } __packed;
- 
--static void *mtd_parser_tplink_safeloader_read_table(struct mtd_info *mtd)
-+static void *mtd_parser_tplink_safeloader_read_table(struct mtd_info *mtd,
-+						     size_t *table_size)
- {
- 	struct safeloader_cmn_header hdr;
- 	struct device_node *np;
-@@ -61,6 +62,8 @@ static void *mtd_parser_tplink_safeloader_read_table(struct mtd_info *mtd)
- 
- 	of_node_put(np);
- 
-+	*table_size = size;
-+
- 	return buf;
- 
- err_kfree:
-@@ -78,6 +81,7 @@ static int mtd_parser_tplink_safeloader_parse(struct mtd_info *mtd,
- 	char name[65];
- 	size_t offset;
- 	size_t bytes;
-+	size_t size;
- 	char *buf;
- 	int idx;
- 	int err;
-@@ -88,14 +92,14 @@ static int mtd_parser_tplink_safeloader_parse(struct mtd_info *mtd,
- 		goto err_out;
- 	}
- 
--	buf = mtd_parser_tplink_safeloader_read_table(mtd);
-+	buf = mtd_parser_tplink_safeloader_read_table(mtd, &size);
- 	if (!buf) {
- 		err = -ENOENT;
- 		goto err_free_parts;
- 	}
- 
- 	for (idx = 0, offset = TPLINK_SAFELOADER_DATA_OFFSET;
--	     idx < TPLINK_SAFELOADER_MAX_PARTS &&
-+	     idx < TPLINK_SAFELOADER_MAX_PARTS && offset < size &&
- 	     sscanf(buf + offset, "partition %64s base 0x%llx size 0x%llx%zn\n",
- 		    name, &parts[idx].offset, &parts[idx].size, &bytes) == 3;
- 	     idx++, offset += bytes + 1) {
-
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
--- 
-2.43.0
