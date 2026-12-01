@@ -1,67 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796146974;
-	b=BgfXgjOQcELpzOzANRX4VnKk8E4Swx7imIwXf+zsBA6nRqygPwLBBKJleImwY7eTpp1T
-	 alx0SUEv79zo4J7sdjMhaaUK6vWzaF3sspMN+gmHcBys0eAN3j46NuPKl0jViKRvWWWVE
-	 jOo+9Pa29HR2xDl8/UsU/pt7X7kHqNFRG8dpAkwtDHIIzleRbJPVJedg48Al9wZaUxUIq
-	 z568Sm+OBBh9Z+beTbd7tAwEw3WKhAkCsyH9FwQXFuYIRe+lxMoNNbDvboNI7wYAXabJI
-	 vd1GqpGNhZc7knJXMKygvV4C+wXqVS/oNAFLIa/aB4QcbaqrFl7pZidmFOgOAqfTlfA==
+	t=1796146988;
+	b=niVhjWCJ2cb6Lm+A/kRb0fiegwWV+AqwRHw8YSzRjLcdhZOVplGuDFBOjY3CSMcZ2fTq
+	 Yrc27SZvMlR6E7V2c+Csdyj9jZeC7nYMWcLK54y96eONYhHNVjACuvNYdHqJnz+Vo/Aiw
+	 zuadO7ZMYTFOtTGlsBnlH7aJm3oj16qZ9zS4+YBPzJ+Nh+TkDLef5G6ALnaHd7Qzbqd0n
+	 Ezsv6wKs/IWEwRQhgutdBwSaTxLY04RI9+OyKaGoMG5Blvb3ncDQE/DPPtwYOZbL1Zu3O
+	 RGY+sRQ5GKntXJVVxmLfT8SCcKdGz2PgpNg46mS0iv1zW6DqMHMesO0dC9WgoH93stQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146974;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=DIBxIwD0U8LI594MOLRFnmBq4UN/WK1pcnWWI8ynMJE=;
-	b=O1uwqqAwcu5iP2ultniuTDJNBUGgQmi5MafACyQsYjICKTn8XSMGYpvzGht3aybjrkWu
-	 HRA8PRyIMDd+gJ66I2ufjEFAdXbC4EZbEjwwcWmj6Z8/Hl9cw8ZlS3V8RAbPCagPwFOEz
-	 G0Lv1NjMQ910+C1jDGrgDWI+y+3eMq1+TV6nV+xoefpuT3nGWryhy40R+p35z1rY+cp0v
-	 aEzl9ZRRbvamuR/mUiwdBEN/JraeftbJ7/39NzSYMajC4r32cRttc4gvuKjDY1YGbpfm6
-	 XlKYrSbQBqKPfkiZ3KPYzeZ8wJ5yiRg4zcvKIOI5N+x45S/Q0/VgJXt0Ujr7V0NvhSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146988;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mUrqAs3Mw0Xk1MnKJKxxznXjkAX3tAFMbaPtPTNKIqo=;
+	b=ylxzr4wD/1TjmHfufOyld3DEl0gLMH/qwi7zCZaJRcLlWn5nj5omPji6XcNT28FCK1mB
+	 KckCw4bpQAfSbQWvie333wgf1T6h57CpHSImqsF6UViWc7ceS9E67Dmmt9ZjaJ5yLTGt4
+	 8Td8EC6enidYAouS+JU7FPeNnil/z7i3GHpZfKlqxcWglw4Kfe0Kt0HJmL03hFZ7nvALk
+	 li5vQ/21ReTcNSsDfDCMTH1wJQargh1VvviztEw0v6Zt5OGvUQ/uZg8IJxUiqmIV7RFs3
+	 Wh7xswnHuxaHqwGQVmoMMf/MhjqZFzfjtdue8p0wjuuYyg6yha4yg+eOSTudYRIJ1Zg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qLr3LaxH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h09tsxMb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B82CA606A68B;
+	Tue,  1 Dec 2026 17:43:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h09tsxMb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796146987;
+	b=Q8w7fwgRj4svDTOhxqYwm9S8v8u7XpepM7cPjw5/TbSwq1I0KSBtbJZYJcibq6687HOL
+	 uoPsqRIiHHyqFqpnjLFFOtgMkQJFNTRDVNl5LXO+uM1hPebB6VCuzI2ddBGxzJ8O9fg94
+	 8VbGUgCz2UD+7kDKx3rBMyYfZH4ok7FVHDSMaG82S0ShSOhbe/PsIPkB5KMY7I5+llo5F
+	 nqmPPpGHmVKSwliKiFh2TmSzlkNRFHQ0EBC8QnUC7I8xCnwd1z9ckk9p/kP+BUfpDUuTE
+	 +f+loynFHSYTGPBI1W1OyDb/aHz6LFrh1kUEW4fSwSJtjRdVh4f2kMm3d9COyiJfGgQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796146987;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mUrqAs3Mw0Xk1MnKJKxxznXjkAX3tAFMbaPtPTNKIqo=;
+	b=iRiBijDMPPAzGu4NWkbyQC9c2tbwlkmQwz629NFRs4uLn1wPcUV3UFzZBGjIsIHP8dje
+	 j7N52gCC8fJktD/vbTayxcLz2c2SonsE9+UVRL78v5/vDW7PuZBmmS+Z4G/xYKarNTzy3
+	 jbzxXDzHduoeuhzW7GqegJN1ZxwC9aU0kdICGkDcXdlspKH42KiRQgNn5UeJiYMkYjgAp
+	 /vLBIYPpILZobAeXAlZijThTv2CoUvcehtryYSTJPs5SH/aQI/Z4jP6ShC7u1iRSNLCYx
+	 g5+5qbN1Xf7X3yrrVXKJQ/8YXMRD79gHf7kdKhqW+AoHl8/51tZ71AJr0910ezkfv0Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32074606A325;
-	Tue,  1 Dec 2026 17:42:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32074606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=qLr3LaxH
-ARC-Seal: i=1; a=rsa-sha256; t=1796146944; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=euhpFquKIghc0Bk+dFb2wuFfqWd4aIR4HoHpg08mSwEMGegBneuwqGQxex2BNat05FuPrRcXL0t+SKbJwHoBwKfZuDW4ozavzA+eVi37OQ3CYJprWtRKOYxnMei3HceMKQYXzqdEPJ+avjprxBacqtunvVve4pIsX3zUjlt8qn0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796146944; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=DIBxIwD0U8LI594MOLRFnmBq4UN/WK1pcnWWI8ynMJE=; 
-	b=LJfjarkqfmg4RstmZtOQI5fWFTTluIKXlCOrp574fIriK8LQVQkrJoPwBFEAH+cY8NOP29X2d+17wwQHjdch8raUwekdpfCwOHfKCeXZ0jNqOEF4FYXDJ7dVAjahG345bvte/4BP6xz6E8D6msbVo77MK6fAbti6Jep8FiywAa4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=qLr3LaxH+xkd6o7n3FMvuD9v0Tl+f0cMR6uzdgymCpm7bKGIcDbtbJdYcChcsHXJ87Ux9NJUdi2Zv+ztrbWBL97xOmkyjHi8s9vtcCRSs/LImNNY4fFrb+jEMckLSzKk6hdqHmLmacVr9/vyflDjG5x2HO8YhjnOEHvAAemMA8RT8cSpK7JQvuMsvlU1uSYuAgDgxxi/yohYuk0eukydmhCCcBPDtxzzJc352Z11jJ5Rs7WdTqugbV/TRZ00wDHyczfun5djNM3nrq7dptFT/oU5/B8YDozYzJP51m319GmMS91B0/4u8FLwy5mA1LjKflvdJeM869PFTAUDmbat9A==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=DIBxIwD0U8LI594MOLRFnmBq4UN/WK1pcnWWI8ynMJE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796146941016602.9544724478043;
-	Tue, 1 Dec 2026 09:42:21 -0800 (PST)
-Message-ID: <46649abf4d02743350f4358ca9ed4adc8be573da.camel@rong.moe>
-Subject: Re: On the hid-lamparray design (was: Re: [PATCH v5 00/13] HID:
- Add hid-plugin framework & convert hid-haptic into a generic plugin)
-From: Rong Zhang <i@rong.moe>
-To: Aaron Erhardt <aer@tuxedocomputers.com>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>, Jiri
- Kosina	 <jikos@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
- Henrik Rydberg	 <rydberg@bitmath.org>, Angela Czubak <aczubak@google.com>
-In-Reply-To: <e68d513a-dc81-44ce-b74e-4ce15e055dd7@tuxedocomputers.com>
-References: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
-	 <e68d513a-dc81-44ce-b74e-4ce15e055dd7@tuxedocomputers.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 01:39:30 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 5A3F41F00A1A;
+	Tue,  1 Dec 2026 17:42:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796146987;
+	bh=mUrqAs3Mw0Xk1MnKJKxxznXjkAX3tAFMbaPtPTNKIqo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=h09tsxMbaEpcEFo9fhXyu0EonMTH2GKtpSYw3kbp9T8CkysnAFIz9C/gLLV53slPe
+	 lFbGucuX9rVp8fXstMPYOCIsnz3VjapOGich7U2Rl5JldUkr81YNG5BAPTVODpIC6u
+	 F8BiobbqNO5AVe9drLVwzRcB3saVQ0y3udlm2n0cJzd05bqSLNwD1Un8CbhwLnPvZ5
+	 gSd4sJ+jiHwQRrgVZulOjABqWsMbU1iRXYQww2mLPOBG7HxRRW9CfCdhL0HosQfRlz
+	 1b3BCxsfIooyPhxr1eWYpb7glsWh1Lwhb8cV9OyfebVR2lkBq49xIibgnW8X0aiJzU
+	 TEe7IHPHWwmXQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DF7A94EF37;
+	Tue,  1 Dec 2026 17:42:39 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Date: Tue, 01 Dec 2026 18:42:46 +0100
+Subject: [PATCH v4 11/11] ntfs: revalidate a buffered write's mapping after
+ its clusters were allocated
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,298 +83,183 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.1-4 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-b4-ntfs-delalloc-fixes-v4-11-e5dd6f77016a@proton.me>
+References: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me>
+In-Reply-To: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me>
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, 
+ "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, 
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, 
+ stable@vger.kernel.org, Ernest Borowski <ernest.borowski.git@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5793;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=7YfBywwxzWoTOmvLHhfQBnYWAESnlSrM2KSuzsoMVqA=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmx+dt5W7zSLF1lPK7hfSexofZPPyesdH/05+s1f03jNO
+ 89uOu7sKGVhEONikBVTZOn4fyPEJ+Tbp2VxWn0wc1iZQIYwcHEKwESsmRgZPvh90HG8PpfR3z/x
+ /zybB9NCZ8m0+G+VUZ7N8zpiU3nrCkaGzbKzpPiSTijISyx7lLUj1Zlphcepoz5R4XbPF1r/Orq
+ eDwA=
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
+Content-Transfer-Encoding: 7bit
 
-Hi Aaron,
+From: Ernest Borowski <ernest.borowski.git@proton.me>
 
-On Tue, 2026-12-01 at 12:07 +0100, Aaron Erhardt wrote:
-> Am 29.11.26 um 18:52 schrieb Rong Zhang:
-> > Several weeks ago, I bought a Logitech MX Master 4 with haptic feedback=
-.
-> > The hid-haptic already supports the Haptic usage page, but it only work=
-s
-> > with hid-multitouch. I am also working on adding support for the
-> > LampArray usage page recently [1].
-> >=20
-> > The two drivers have a common characteristic, i.e., they targets
-> > specific HID usage pages instead of specific devices. This leads to
-> > additional linkage dependences because the device drivers need to call
-> > functions provided by the usage page drivers.
-> >=20
-> > Logically, the dependence should be reversed, i.e., a usage page driver
-> > should be an optional component of the associated device driver and is
-> > only loaded by the device driver when the device has the usage page.
-> >=20
-> > Introduce hid-plugin framework for loadable plugin modules to achieve
-> > the said logical dependence. Each plugin has a unique hid_plugin_id whe=
-n
-> > enabled, so that HID drivers can connect to it accordingly. The
-> > framework loads the plugin module when needed. Once loaded (or if the
-> > plugin is builtin), plugin connection only requires an RCU dereference
-> > plusing an module refcount increment. Once connected, the plugin's
-> > private data is initialized with its pointer stored in hid_device.
-> >=20
-> > On HID driver removal, all HID plugins are automatically disconnected.
-> > When a plugin turns out to be unsuitable for the associated HID device,
-> > it's disconnected early to release the resources.
-> >=20
-> > When a plugin is disabled, its ID maps to HID_PLUGIN_DISABLED, and call=
-s
-> > to the plugin helper functions are eliminated by the compiler.
-> >=20
-> > With the framework, convert hid-haptic to the first plugin. After the
-> > conversion, it connects to hid-input and becomes a generic plugin.
-> >=20
-> > The first few patches fix pre-existing bugs in hid-haptic and
-> > hid-multitouch. Then the later patches refactor hid-haptic, implement
-> > the hid-plugin framework and finish the conversion.
-> >=20
-> > I volunteer to maintain the framework as well as its plugins, including
-> > hid-haptic and future ones.
-> >=20
-> > Thanks Benjamin Tissoires for the inspiration for the implementation.
-> >=20
-> > [1]: I know Texudo folks are working on adding hid-lamparray to connect
-> > it to hid-generic. I am not in favor of their design, so I decided to
-> > write a new one. In my local tree, I've had an independent
-> > implementation with HIDRAW sniff, autonomous mode as an LED trigger,
-> > RGB/non-RGB LampArray support, per-key LED device support, etc. I will
-> > submit it once this series settles.
->=20
-> Thanks for your feedback! I would highly appreciate to hear your comments=
- on
-> our patch series.=C2=A0
->=20
+A buffered write turns a hole into an LCN_DELALLOC run in
+->iomap_begin() and copies into the page cache afterwards, with only
+the inode lock held.  A write fault or writeback does not take that
+lock and can allocate the clusters in the meantime.  If the folio the
+write has not reached yet is then written back and reclaimed,
+__iomap_write_begin() still sees IOMAP_DELALLOC and zeroes the parts of
+the block that the write does not cover instead of reading them, and
+data that a write through a shared mapping put there is lost.
 
-Thanks for working on this, too. I am not replying there as I am busy
-these days and don't have the time to seriously review your series. I
-will share my opinions based on my recall when I read your series the
-last time.
+Reproducer: block the copy of a write into a hole on a userfaultfd page
+before its second page, store a byte through a shared mapping next to
+where the write ends, sync_file_range() the file and drop the page with
+POSIX_FADV_DONTNEED, then let the copy go on.  The byte reads back as
+zero.
 
-I originally noticed your series in July and tried it out, only to find
-it unable to work on my device because it overfit your devices. At that
-time I found myself very confusing about the design, so I try figured out
-my own design and implemented it.
+Give the delalloc mapping of a buffered write a validity cookie.
+ntfs_attr_map_cluster() bumps a per-inode count whenever it allocates
+clusters, and ->iomap_valid() calls the mapping stale when the count
+moved and its clusters are no longer all delalloc.  ->iomap_end() then
+releases what was not copied, as for a short write, and the rest of the
+write is mapped again.
 
-I am not an HID maintainer (though I have maintainership elsewhere) so I
-am just talking about my very personal opinion:
+Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+---
+ fs/ntfs/attrib.c |  2 ++
+ fs/ntfs/inode.c  |  1 +
+ fs/ntfs/inode.h  |  3 +++
+ fs/ntfs/iomap.c  | 48 ++++++++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 54 insertions(+)
 
-I believe your latest series should work on my device based on my glance,
-but I am still not in favor of the design because it's still fragile.
+diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
+index 3de589ca0b..a980198046 100644
+--- a/fs/ntfs/attrib.c
++++ b/fs/ntfs/attrib.c
+@@ -5680,6 +5680,8 @@ int ntfs_attr_map_cluster(struct ntfs_inode *ni, s64 vcn_start, s64 *lcn_start,
+ 	}
+ 	ni->runlist.rl = rl;
+ 	ni->runlist.count = new_rl_count;
++	/* Delalloc mappings of buffered writes in flight go stale. */
++	WRITE_ONCE(ni->alloc_seq, ni->alloc_seq + 1);
+ 
+ 	if (!update_mp) {
+ 		u64 free = atomic64_read(&vol->free_clusters) * 100;
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 651427c31f..ba00c09e1b 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -557,6 +557,7 @@ void __ntfs_init_inode(struct super_block *sb, struct ntfs_inode *ni)
+ 	ni->target = NULL;
+ 	ni->linuxflags = 0;
+ 	ni->i_dealloc_clusters = 0;
++	ni->alloc_seq = 0;
+ }
+ 
+ /*
+diff --git a/fs/ntfs/inode.h b/fs/ntfs/inode.h
+index 8c1929bebe..9ccaf55682 100644
+--- a/fs/ntfs/inode.h
++++ b/fs/ntfs/inode.h
+@@ -94,6 +94,8 @@ enum ntfs_inode_mutex_lock_class {
+  *   record. For fake inodes, the real (base) inode to which the attribute
+  *   belongs.
+  * @i_dealloc_clusters: delayed allocated clusters.
++ * @alloc_seq: bumped under the runlist lock whenever clusters are allocated
++ *   for a hole or delalloc run; a buffered write's ->iomap_valid() uses it.
+  * @target: symlink buffer.
+  * @linuxflags: Linux-specific file attributes loaded from the $LINUXFLAGS EA.
+  */
+@@ -144,6 +146,7 @@ struct ntfs_inode {
+ 		struct ntfs_inode *base_ntfs_ino;
+ 	} ext;
+ 	unsigned int i_dealloc_clusters;
++	unsigned int alloc_seq;
+ 	__le32 reparse_tag;
+ 	__le32 reparse_flags;
+ 	char *target;
+diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
+index 2ee08fa738..a5727968fa 100644
+--- a/fs/ntfs/iomap.c
++++ b/fs/ntfs/iomap.c
+@@ -79,8 +79,55 @@ static void ntfs_iomap_put_folio(struct inode *inode, loff_t pos,
+ 	folio_put(folio);
+ }
+ 
++/* Never 0: a mapping with no cookie is not checked. */
++static u64 ntfs_alloc_cookie(struct ntfs_inode *ni)
++{
++	return (u64)READ_ONCE(ni->alloc_seq) + 1;
++}
++
++/*
++ * A buffered write maps a hole or delalloc run as delalloc and copies into
++ * the page cache afterwards, without the locks a write fault or writeback
++ * takes to allocate the clusters.  If one of them allocates them meanwhile
++ * and the folio is written back and reclaimed, __iomap_write_begin() would
++ * zero the parts of a block that the write does not cover instead of
++ * reading what a write through a mapping put there.  Every allocation
++ * bumps ni->alloc_seq; when it moved since the mapping was made, the
++ * mapping is still good only if its clusters are all still delalloc.
++ * A stale mapping ends like a short write (->iomap_end() releases what was
++ * not copied) and the rest of the write is mapped again.
++ */
++static bool ntfs_iomap_valid(struct inode *inode, const struct iomap *iomap)
++{
++	struct ntfs_inode *ni = NTFS_I(inode);
++	struct ntfs_volume *vol = ni->vol;
++	struct runlist_element *rl;
++	s64 vcn, end;
++	bool valid = true;
++
++	if (!iomap->validity_cookie ||
++	    iomap->validity_cookie == ntfs_alloc_cookie(ni))
++		return true;
++
++	vcn = ntfs_bytes_to_cluster(vol, iomap->offset);
++	end = ntfs_bytes_to_cluster(vol, round_up(iomap->offset + iomap->length,
++						  vol->cluster_size));
++	down_read(&ni->runlist.lock);
++	rl = __ntfs_attr_find_vcn_nolock(&ni->runlist, vcn);
++	if (IS_ERR(rl))
++		valid = false;
++	for (; valid && vcn < end; rl++) {
++		if (!rl->length || rl->lcn != LCN_DELALLOC)
++			valid = false;
++		vcn = rl->vcn + rl->length;
++	}
++	up_read(&ni->runlist.lock);
++	return valid;
++}
++
+ const struct iomap_write_ops ntfs_iomap_folio_ops = {
+ 	.put_folio = ntfs_iomap_put_folio,
++	.iomap_valid = ntfs_iomap_valid,
+ };
+ 
+ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, loff_t length,
+@@ -468,6 +515,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
+ 			ni->runlist.count = new_rl_count;
+ 			ni->i_dealloc_clusters += max_clu_count;
+ 		}
++		iomap->validity_cookie = ntfs_alloc_cookie(ni);
+ 		up_write(&ni->runlist.lock);
+ 		mutex_unlock(&mrec_ni->mrec_lock);
+ 
 
-> The hid-lamparray module is designed is to make it easy for
-> other drivers to pick it up as a dependency.=C2=A0
->=20
-
-It's not really easy. A standard HID usage page should be wired to hid-
-input, so most drivers can take the advantage of it without any
-modification, which is also why this series exists. The hid-plugin
-framework is designed for exactly these use cases.
-
-> The only reason to include it in
-> hid-generic is to keep the generic functionality of keyboards that are al=
-so
-> lamparray devices.=C2=A0
->=20
-
-IMO this is where you made a mistake. hid-generic does not provide any
-"generic functionality", it's just a fallback wildcard driver that
-connects devices to hid-input which provides the things you said.
-Thinking about that, it's very natural to wire standard HID usage pages
-to hid-input.
-
-> Otherwise, a separate lamparray driver would take over the
-> device,=C2=A0leaving the keyboard in a bad state (LEDs working but no typ=
-ing). If
-> there was another solution but to hijack hid-generic I would also prefer =
-that.
->=20
-> On the other side, per-key LED support is not planned for our driver unle=
-ss the
-> maintainers agree that this is acceptable in the kernel.=C2=A0
->=20
-
-I don't think the issue is about how it can be accept, but how correct
-the implementation can be. Handling so many LEDs is tricky, but it should
-be acceptable as long as we can synchronize everything correctly and
-expose correct semantics to userspace IMO.
-
-I have some experience of working with the leds subsystem so I believe
-per-key LEDs can be implemented right with its APIs. I can also extend
-the leds subsystem if, in case, it shows some shortages.
-
-> In general, we should
-> settle the debate what should be included in the kernel and what is suppo=
-sed to
-> be userspace.=C2=A0
->=20
-
-No one is arguing about that, and the debate has settled years ago, or am
-I missing anything?
-
-> In the meanwhile, OpenRGB has already gone the hidraw route and I
-> think it's feasible to completely handle this in userspace.=C2=A0
->=20
-
-I believe the result of the debate meant "we should honor hidraw whenever
-it takes control", and not "we can't provide more functionalities than
-userspace".
-
-Apparently, by deconflicting them correctly we can get *both* plentiful
-kernel control and plentiful userspace control.
-
-It's OK if you want to implement things step by step, but if the
-implementation is inherently broken you could accidentally break both.
-The use_leds_uapi attribute is such a broken thing: it can't really track
-userspace consumers.
-
-For example, if we have two processes, whateverRGB and howeverRGB, and
-both poke the attribute, we will be in a horrible mess: once whateverRGB
-writes 1 to use_leds_uapi before exiting, both howeverRGB and kernel now
-controls the LampArray!
-
-Besides, no one will recover the attribute when the process crashes.
-
-OTOH, the permissions of the hidraw character device and the attribute
-may be different so relying on the attribute is also prone to permission
-misalignment.
-
-The only reliable way to deconflict userspace and kernel is to snoop
-hidraw.
-
-> Either way, I would
-> like to have some clarity soon.
-
-The above comments are basically the same as Benjamin's replies in 2024,
-see:
-
-https://lore.kernel.org/all/vjd5xqgd2gsyz4ubgk6eusuyqdtxpdw6vogc5u537x2a245=
-xcj@m2twppbxea4p/
+-- 
+2.56.1
 
 
-Before finishing this reply, I decided to have another glance at your v7
-series, and had some very offensive and hypothetical thoughts about your
-series. If you don't want to hear them, please don't scroll below.
-
-...
-...
-...
-...
-...
-
-I have no intention of undermining anyone, but you don't really seem to
-understand how an HID driver should work.
-
-In the earlier revisions of your series, you missed hid_device_io_start()
-and hid_hw_request(), so hid_hw_request(GET_REPORT) never receive
-anything. Unexpectedly, you decided to add a quirk table to work around
-it!
-
-I just checked v7, the quirk table is gone, but both calls are still
-missing, and you hack the issue by combining hid_hw_raw_request() and
-hid_report_raw_event(). What a misuse!
-
-Moreover, the implementation still overfits all sorts of things: uses u8
-to store update channels, assumes all lamps to share the same attributes,
-etc. Not to mention the issues found by Sashiko.
-
-Sigh, now I can recall why I didn't send a review when I first saw the
-series, but decided to reimplement it myself following Benjamin's
-suggestions of which I am in favor.
-
-Speaking of my implementation, I will find some time to polish it and
-make it public in advance (I originally decided to defer it until this
-series settles).
-
-Sorry if my words were too offensive,
-Rong
-
->=20
-> >=20
-> > Suggested-by: Benjamin Tissoires <bentiss@kernel.org>
-> > Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdil=
-zc35inqda3exwzs3tk3ff@oagat6g46zto/
-> > Signed-off-by: Rong Zhang <i@rong.moe>
-> > ---
-> > Changes in v5:
-> > - Manage HID plugins' private data in the framework
-> > - Disconnect all connected HID plugins on HID driver removal
-> > - Add debug printk()s to track (dis)connection and (un)registration
-> > - Only use HID_PLUGIN to build Kconfig menuconfig, rather than having
-> >   plugins depend on it
-> >   - Enable HID_PLUGIN by default to ease Kconfig migration
-> >   - Build the hid-plugin framework only if HID_PLUGIN_CORE is selected
-> >   - HID_HAPTIC selects it, so that olddefconfig preserves HID_HAPTIC's
-> >     old value
-> > - Connect hid-haptic to hid-inpput
-> > - Convert hid-haptic to a generic plugin
-> > - Add a quirk flag for Logitech MX Master 4
-> > - Link to v4: https://patch.msgid.link/20261125-hid-haptic-kmod-v4-0-03=
-713a89f656@rong.moe
-> >=20
-> > Changes in v4:
-> > - Drop get_device()/put_device() and try_module_get()/module_put()
-> >   completely, as they are needless now (thanks Dmitry Torokhov)
-> > - Drop synchronize_rcu() during registration as other drivers do, as
-> >   there is nothing to protect
-> > - Link to v3: https://patch.msgid.link/20261113-hid-haptic-kmod-v3-0-e7=
-dfa8766c0d@rong.moe
-> >=20
-> > Changes in v3:
-> > - Correct the Fixes: tag of PATCH 4 (thanks Sashiko)
-> > - Add missing Return: to hid_plugin_register()'s kernel-doc (ditto)
-> > - Fix the return value of hid_haptic_connected_to_input() when
-> >   hid-haptic is disabled (ditto)
-> > - Link to v2: https://patch.msgid.link/20261110-hid-haptic-kmod-v2-0-b8=
-35a067cb62@rong.moe
-> >=20
-> > Changes in v2:
-> > - Reject touchpad applications with non-force units (thanks Sashiko)
-> > - Only call runtime methods if the event source is the same input devic=
-e
-> >   as the stored one (ditto)
-> > - Rebase on top of v7.4-rc2 due to the devm_kzalloc_obj() changes
-> > - Link to v1: https://patch.msgid.link/20261102-hid-haptic-kmod-v1-0-a3=
-de5626dade@rong.moe
-> >=20
-> > ---
-> > Rong Zhang (13):
-> >       HID: haptic: Get rid of input_ff_destroy() in error paths
-> >       HID: haptic: Fix use-after-free when draining workqueue
-> >       HID: haptic, multitouch: Check haptic prerequisite properly
-> >       HID: haptic: Postpone GET_REPORT to init
-> >       HID: Add hid-plugin framework for loadable plugin modules
-> >       HID: haptic: Convert to a loadable plugin module
-> >       HID: haptic: Adopt pr_fmt, dev_fmt and hid_*() printk helpers
-> >       HID: Add Ordinal page defines
-> >       HID: haptic: Handle list reports separately and make auto trigger=
- optional
-> >       HID: haptic: Decouple from hid-multitouch and support other devic=
-es
-> >       HID: haptic: Add quirk table
-> >       HID: haptic: Add HID_HAPTIC_QUIRK_NO_RETRIGGER to disable retrigg=
-ering
-> >       HID: haptic: Add quirk flag for Logitech MX Master 4
-> >=20
-> >  MAINTAINERS                  |   7 +
-> >  drivers/hid/Kconfig          |  24 ++-
-> >  drivers/hid/Makefile         |   4 +-
-> >  drivers/hid/hid-core.c       |   3 +
-> >  drivers/hid/hid-haptic.c     | 444 ++++++++++++++++++++++++++++-------=
---------
-> >  drivers/hid/hid-haptic.h     | 181 ++++++++++++------
-> >  drivers/hid/hid-input.c      |  50 ++++-
-> >  drivers/hid/hid-multitouch.c |  41 +---
-> >  drivers/hid/hid-plugin.c     | 172 +++++++++++++++++
-> >  drivers/hid/hid-plugin.h     | 208 ++++++++++++++++++++
-> >  include/linux/hid.h          |  25 +++
-> >  11 files changed, 906 insertions(+), 253 deletions(-)
-> > ---
-> > base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
-> > change-id: 9644469a-hid-haptic-kmod-4e8e420f8e5f
-> >=20
-> > Thanks,
-> > Rong
-> >=20
-> >=20
