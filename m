@@ -1,88 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167919;
-	b=wJcwo4HSiVSuhCDmD/3dqg3BnGohWmbNzcV8njvxqnxspeasdv4zpOO2E7X45ysqRbC5
-	 HZvI79HowiOn7Wz0mT9uIZhfLn7SsBcJb7k5p++9EM9cbqnpV0QGwniTHyVulI5QnoNth
-	 Mlpj0oblXky2nmngVhHZJHBf5bGE0wd3mrEzoYzc5Ia/EWQgSBf45NiB9NW+YelTr+6Pc
-	 ch8va7qnfSRAsp1ZWXoVF361kyRHpIuS7faQHVhw9fwUp0oMbEtycLw48KnpUUOYYpvrs
-	 Dam62Wh2rdV+rHUloLx4ok3RdiR7jxVujvvRrmEmrO2Y8zVrhOYzb9mBWxAR+aK99yQ==
+	t=1796168835;
+	b=Orsa8u8aBPN3LqBvJdDkt8GuEYOBcK6ylJKHRzsfcMYtGbS5JB0bAIsCazL7o+BfWxKM
+	 smWW3x0aGMTiMkYl0MvrpdFMGUeeqmMyPYD8NTRXbC6JaY3MQPkoTLkOV+EB2Sj+XKX8p
+	 1ityoAfAz0OvZ9IFKXyeR138T6/jB0flkukMyw68bdHhm7DPmfB6h9eW28jzsunx+upqQ
+	 WX3HUD68zuwS6vTaeCog1II/7aM9wBn4Hl1f9VO+MasacygB4wzsHNFUH0voWjv1kD9gO
+	 5/D/UK/Fywwy5IcFevx1s5KjUOngb833gxjKSIFAn1eESU9VvQ40YwMnoIIR2Uv9Rcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796168835;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=KcDfA4DVNVIlSyyAfo12DDb9nZvNrgsqFpF/JN6UbRE=;
-	b=PHlFO8hCcphEpvUBHUXNsbijtksnu2WnftAniC7fwvqqPKPXHazoVRgJKoOn4/5Ies3S
-	 Y4+qXweDDTLTiKzV2e8YNgkMX0y7032lx8/kqoyRJzcp7HrthuDbMy/sniEVQl8onUQzJ
-	 nlvLmbi55V6zjjm+o8sHyT/p99PidvNuK8NPOvcvvAWUOnjI+EePlLjQUi3p9WY9ZY9Tj
-	 l3tuCL/SmJt5d9RV2WPVCRsQjH4Lv/nA+QF7mVPJlYXu6wPbE0PY7QgDZvP9lz4n91kAe
-	 CL/WC4OurCsLHykv7NJHO9K0g/ZYBibPXPFBFWSx44qggkVUlKTHmxCsQFmY0EiuHFw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=6iqCKUDR5dbApGIrGr9L7Ce+QcZG6vFcL2m3MEoY3l4=;
+	b=cjCVsutcNa4GROlqBCPmbw+5J/k2IyHZugcX/A2JeVTUDvhYNgiUnyTzfUVcsMSoJ0ox
+	 NHeDcEcsfIYlH4mmqgm9GijR62lGQgN2ymfc6lGMftcM1YG6oELykKc7MhnI/stmnYH/c
+	 vZMoK0+lCZsukQlDeBU8PaR6YQzSMsWJeERv+FREym8du4cLjMRzWXqW9Hd+fUxldPfgM
+	 2p061MX7bc4bopspbhzf6uKbMx3Tszzz4XXWjhal0X+AsFj6el59MpXCNzAcH/QCUshtD
+	 1Xd5eITWUfy64sglE2M11z5bNr/A8ioTT9V1S2jGC4iZi3lraHyITnHShyD3pjwX5Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSD2Tiru;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cL1DZXrp;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE106606A31A
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 23:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE106606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8475F606A322
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 23:47:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8475F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSD2Tiru
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso118444295e9.3
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 15:31:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cL1DZXrp
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f17334f36fso4110305ad.3
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 15:47:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796167917; x=1796772717; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KcDfA4DVNVIlSyyAfo12DDb9nZvNrgsqFpF/JN6UbRE=;
-        b=HSD2TiruI3ArKI5N2Y0JnGdUF570Gj3JSEp2dM18iHxFFcbs42ZheZ82sIDbaQo+QV
-         D5HiKL/gOtJWqKVq2rAvu9EiucAfrLNFGn6yDxUbmNPggOYxVwqGN3VhmgwzuF4/7Z8h
-         qfwNQyCo7PwMCakiWR4z3IbSdMU2ozJPZheGo0XyD8cNjB0sR2RYVtqj2F6Fq0mXHyxM
-         rGEQA66yMNHghEYJ93Uy6cvsAYeU0dbhrEwxbtZe/myozTxjmH8f9/3RSNQ/h7jOGXSw
-         //LHOgjoo/XqxCNtBXE7k9TVUrqXw2lttCfwlwlqweV2XIibxpahuaXQpCfXC9K1lB0I
-         yh3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796167917; x=1796772717;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796168835; x=1796773635; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KcDfA4DVNVIlSyyAfo12DDb9nZvNrgsqFpF/JN6UbRE=;
-        b=tUQwxusURcHw9YehtTUUgE5ARkDngpROqhSsIlJo3im/dN+4jGlR5iGseYXCjsiuVn
-         q9fYX2P+r29UhnnzPI+bsewrmHgAzbE4Mdse5OB/TNbXFJ8j4QPjH4Zgl5yORBwrLxIV
-         Qc+86lGpm0e5DUrHl8ztSQS8j89o9lQEeYhOlQ8TufdlqJHmNgtRxCmqeFAllNFxHLBT
-         NOW67JgVw1Mh1Kr27EFLEEIVbUVP6Xm6oizhkjZ3agg1eyC5xxRDU+RUZrkXlqMzNIM7
-         rverS2W2JECwMKmxZQBluT5Gs0rlGqpzH5NzEyEfW2rNJWK06AAT8kYvyT9B0r4VAZIi
-         3Lcw==
-X-Forwarded-Encrypted: i=1; AL+hErFlAheVqYYCrS/Aybx9UlkFM5KXw9qojUWctBcOa6wqQlsQZth7KWK9+aIRQ/iolb7aRVGSLWw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Knc0/kf3VWAiIgIBetoUOQypRqNGW2yfaJ/3E7Wihvy109gSX
-	3w9Puwk/JzuiT+SWdbJj00fuYSkiGFxCwvtoEI/UckuKlWNQe4w+UJa4
-X-Gm-Gg: AZFdTZcODEuZgANRcuGYS5yJP4gKiTt+H1yPVnvmrseA1TwzLFdtw4cQkNtxpV0FgZk
-	FFweTTLzUITK8e+Wq7xiMh+jYM4CXOGPtWNHbVjg1QtVWkFdsKXFHEZIljU4nCf4ZlTB8DPVUry
-	Y4TEdAqnB3ee4JzYz2d/Dsfr3nq2Eb1eHYbDn5P7cutjmGHMyB/y40AU7A5Qh6KcTSwiMQbkKE4
-	IRnrd69HVS+x/A2YSJEHB1zhCa9B5seUCeBKQDQ/7M0IqiIZsIGdjWJL4HwxNcASxAg8q8nfPDx
-	C3yGpglnRNp15waExy3ItNGb2Gf5izXlNL3dRb1NI9KHs6rDvhZimqYMDDMgQlERfuq61635me0
-	OSpQPmwAFVBsZmJmZC8NSPTTp/C9ghJKDgVcVRQ7LVSIGzLlbjEYG92tSHXptqxHJ8bMl0WYTyH
-	em66HUxpfe24IT7zqoESPcOZJu29UrL5ZQ+/QpshdiOf2vlbDwr+wlpnRDUV5+dmNvsYbFWcOmI
-	P3387dX3qrHJca94wkJMoCxH1jfLU+DkEo3Kfkj/6cQmqYYsJ0wB2E02iHas5QdKe6Pw6RtbSHR
-	4yBe4afPp8fRQXtujzOjYee3+FA=
-X-Received: by 2002:a05:600c:e558:10b0:4bb:c9f8:aeb with SMTP id 5b1f17b1804b1-4bbc9f80cb1mr83114025e9.1.1796167917084;
-        Tue, 01 Dec 2026 15:31:57 -0800 (PST)
-Received: from [127.0.1.1] ([85.105.252.11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a680483sm73983323f8f.28.2026.12.01.15.31.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 15:31:55 -0800 (PST)
-From: Bartu Alev <bartualev@gmail.com>
-Date: Wed, 02 Dec 2026 02:31:42 +0300
-Subject: [PATCH 1/3] platform/asus: asus-wmi: Fix NULL deref and integer
- handling in asus_wmi_evaluate_method_buf()
+        bh=6iqCKUDR5dbApGIrGr9L7Ce+QcZG6vFcL2m3MEoY3l4=;
+        b=cL1DZXrpc8rk2TlFUpB1qBsagGwl0GTs6gYljn4rSsnM/LkV4phS6EN9aMJDSSSgKG
+         zgaAtYfEWqTznMwMSUCh+MQV37Zal7vnQK6DGy2WfnmzU6jbd5TXOniCnYna5kMFblVq
+         jrI1pMN3cwjkN5bOKLOiu71Cd5JpkZt9nZoZnPaYFW9oAt5G0x2xeLQnlcalm7nuP8tJ
+         tJJSufaAa1hpyxOXPh87m9rBAP3jxN/0PvtdiktbgMch+j457D0EGhr2H5L3jNBV51IR
+         Ey+6FjNONKETCz276Bb0rvGSx5FBF60lXWiVcRnRTblhOA+8426tTyvMJmbnRjIYPAxA
+         cEgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796168835; x=1796773635;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6iqCKUDR5dbApGIrGr9L7Ce+QcZG6vFcL2m3MEoY3l4=;
+        b=FbXLJT5bVlbXWDKO9ofnmTCmkAIHO/GxTrHmaptYI9BAldMQcCJz30BkowVvwQgJF5
+         WxGQaNsBANoca8l7kW1pAY+/dC5qQeW8dVvs8TdEoS8/zDM3Ekd27Fq7TmFLrPgBaO1W
+         6ddkPrQcwQ/GaEj1DtQwhCKglGavhoBrkCiYZarrSB93DfxMAqd/YTXJlG+MDMIe2gWi
+         GTywqvERn5MGbmGMlBWiroibmGL3vO3FxEw2KqqeexQ6rbcaZDmyDG9skCmzR7JKUYGe
+         K9nnBWwvOuB9EMxwMGm7hWCSSg04141G1UQF3HyEQ4apIsSvUgWM6V/yquJGz6CFNfmo
+         s/4g==
+X-Forwarded-Encrypted: i=1; AL+hErE9TV4+CK20bOJrOYAXBeEWIx5lCIbIWcrlFy3WSr4TKleJzseMwrkwsRJj/0rcSx3QNwBHry4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/IMVR19KoYUXDuUEJsxrDfulG/SQn3pHvNaMNPziINx/u5YPfS
+	x1efvCaW38dNzzJ9uzBymE0YlBmT7jTJb641vKW3dHew3LoUr4Akopqqzfd5YBiww6Z9e0k36zJ
+	zd0J9oA==
+X-Received: from plbmf15.prod.google.com ([2002:a17:902:fc8f:b0:2ef:e9a7:dfde])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:1c9:b0:2e2:e0f8:e57c
+ with SMTP id d9443c01a7336-2f114345b77mr156142685ad.70.1796168834530; Tue, 01
+ Dec 2026 15:47:14 -0800 (PST)
+Date: Tue, 1 Dec 2026 15:47:13 -0800
+In-Reply-To: <aw8B4sRhtLpqM9mF@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,113 +77,83 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-asus-wmi-eval-buf-v1-1-640c12d437dc@gmail.com>
-References: <20261202-asus-wmi-eval-buf-v1-0-640c12d437dc@gmail.com>
-In-Reply-To: <20261202-asus-wmi-eval-buf-v1-0-640c12d437dc@gmail.com>
-To: Corentin Chary <corentin.chary@gmail.com>, 
- "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Bartu Alev <bartualev@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
+Mime-Version: 1.0
+References: <20261125182703.1694998-1-yosry@kernel.org> <20261125182703.1694998-3-yosry@kernel.org>
+ <aw8AaM0HwfvUINaL@seanjc-mac.roam.internal> <aw8B4sRhtLpqM9mF@google.com>
+Message-ID: <aw9cgai0_KE3pV55@seanjc-mac.roam.internal>
+Subject: Re: [PATCH 2/3] KVM: x86/pmu: Always defer PMU reprogramming on SVM
+ nested transitions
+From: Sean Christopherson <seanjc@google.com>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-acpi_evaluate_object() reports AE_OK and leaves output.pointer NULL when
-the evaluated WMI method returns no object at all, but
-asus_wmi_evaluate_method_buf() dereferenced the pointer in
-switch (obj->type) unconditionally, causing an oops during probe via
-asus_wmi_custom_fan_curve_init() -> fan_curve_check_present() and on
-writes to pwmN_enable via fan_curve_enable_store().
+On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+> On Tue, Dec 01, 2026 at 09:14:16AM -0800, Sean Christopherson wrote:
+> > On Wed, Nov 25, 2026, Yosry Ahmed wrote:
+> > > Always defer PMU counter reprogramming via KVM_REQ_PMU on SVM nested
+> > > transitions and EFER.SVME toggles instead of invoking
+> > > kvm_pmu_handle_event() synchronously. The motivation for synchronous
+> > > handling was to ensure to-be-emulated PMCs are updated before
+> > > instruction emulation completes, such that instructions count in the
+> > > mode they retire in (as per the hardware behavior).
+> > > 
+> > > However, since kvm_pmu_request_counters_reprogram() now recalculates
+> > > to-be-emulated PMCs synchronously, and kvm_pmu_recalc_pmc_emulation() ->
+> > > pmc_is_locally_enabled() already accounts for Host-Only and Guest-Only
+> > > bits on AMD, VMRUN or WRMSR(MSR_EFER) would correctly be counted in the
+> > > mode they retire in.
+> > > 
+> > > In addition to being a nice cleanup, this fixes an unprotected SRCU
+> > > access (and potential UAF) when userspace updates EFER.SVME via
+> > > KVM_SET_SREGS[2], as svm_set_efer() ends up calling
+> > > kvm_mediated_pmu_refresh_event_filter() -> pmc_is_event_allowed(), which
+> > > dereferences kvm->arch.pmu_event_filter via srcu_dereference(). This
+> > > results in the following splat (with CONFIG_PROVE_RCU):
+> > > 
+> > >   WARNING: suspicious RCU usage
+> > >   arch/x86/kvm/pmu.c:539 suspicious rcu_dereference_check() usage!
+> > >   ...
+> > >   pmc_is_event_allowed+0x27c/0x2b0 [kvm]
+> > >   kvm_pmu_handle_event+0x365/0x880 [kvm]
+> > >   svm_set_efer+0x16b/0x1a0 [kvm_amd]
+> > >   __set_sregs_common+0x2fd/0x6a0 [kvm]
+> > >   __set_sregs+0x37/0xd0 [kvm]
+> > >   kvm_arch_vcpu_ioctl_set_sregs+0x3e/0x50 [kvm]
+> > >   kvm_vcpu_ioctl+0x53a/0x6b0 [kvm]
+> > > 
+> > > Fixes: a02a25a65246 ("KVM: x86/pmu: Reprogram Host/Guest-Only counters on nested transitions")
+> > 
+> > I strongly prefer we fix the immediate SRCU issue and then do the more agressive
+> > cleanup.  I don't want to get into a game of whack-a-mole with stable@ backports,
+> > e.g. if it turns out there's a flaw with always deferring updates.
+> 
+> Yeah I figured you might prefer this (and called it out in the cover
+> letter).
+> 
+> > 
+> > IIUC, it would be this?
+> 
+> Actually what I had was more localized, in kvm_pmu_handle_event(). It's
+> consistent with kvm_pmu_trigger_event(), and avoids hiding other bugs.
 
-The ACPI_TYPE_INTEGER case also stored the firmware's u32 reply in the
-signed int err. A value with bit 31 set therefore aliased a negative
-errno (0xffffffff became -EPERM) and any other value leaked out as a
-positive number: a DSTS reply carrying only ASUS_WMI_DSTS_UNKNOWN_BIT
-(0x2), seen on ASUS hardware for unsupported device IDs, was returned as
-+2 through fan_curve_enable_store() on writes of 2 and 3 to pwmN_enable,
-which sysfs treats as a successful write. fan_curve_check_present()
-swallows the error at probe, so only the NULL dereference is fatal
-there.
+Well, kvm_pmu_trigger_event() is very different, as it's used from the fastpath
+run loop and we explicitly want to support that.  For kvm_pmu_handle_event(),
+its caller(s) really should acquire SCRU.
 
-Treat a missing object as -ENODATA, decode integer replies via u32 and
-map ASUS_WMI_UNSUPPORTED_METHOD and 0xffffffff to -ENODEV, matching
-asus_wmi_get_devstate(), and any other integer to -ENODATA. A survey of
-102 ASUS DSDTs and the SMM path of a recent model found unsupported
-methods answering 0xfffffffe or 0 rather than no object or 0xffffffff,
-so both defects are latent rather than observed in the field.
+I'm not opposed to a more precise fix, though if we go that route, I'd vote to
+make it *extremely* precise, e.g. put it in svm_leave_nested() or something.
 
-Fixes: 0f0ac158d28ff ("platform/x86: asus-wmi: Add support for custom fan curves")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/228df241-da5e-49cb-b29f-6b9158557f55@gmail.com/
-Signed-off-by: Bartu Alev <bartualev@gmail.com>
----
- drivers/platform/asus/asus-wmi.c | 26 +++++++++++++++++++-------
- 1 file changed, 19 insertions(+), 7 deletions(-)
+> I think we generally don't want to hold the SRCU read lock more than
+> needed?
 
-diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-index 552080ff5be25..4f74fdfd7a0c2 100644
---- a/drivers/platform/asus/asus-wmi.c
-+++ b/drivers/platform/asus/asus-wmi.c
-@@ -478,6 +478,7 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
- 	struct acpi_buffer output = { ACPI_ALLOCATE_BUFFER, NULL };
- 	acpi_status status;
- 	union acpi_object *obj;
-+	u32 retval;
- 	int err = 0;
- 
- 	status = asus_wmi_evaluate_method_locked(method_id, &input, &output);
-@@ -492,6 +493,15 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
- 
- 	obj = (union acpi_object *)output.pointer;
- 
-+	/*
-+	 * acpi_evaluate_object() reports AE_OK with a NULL buffer when the
-+	 * method returned no object at all.
-+	 */
-+	if (!obj) {
-+		err = -ENODATA;
-+		goto out_free;
-+	}
-+
- 	switch (obj->type) {
- 	case ACPI_TYPE_BUFFER:
- 		if (obj->buffer.length > size) {
-@@ -506,15 +516,16 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
- 		memcpy(ret_buffer, obj->buffer.pointer, obj->buffer.length);
- 		break;
- 	case ACPI_TYPE_INTEGER:
--		err = (u32)obj->integer.value;
--
--		if (err == ASUS_WMI_UNSUPPORTED_METHOD)
--			err = -ENODEV;
-+		retval = (u32)obj->integer.value;
- 		/*
--		 * At least one method returns a 0 with no buffer if no arg
--		 * is provided, such as ASUS_WMI_DEVID_CPU_FAN_CURVE
-+		 * ASUS_WMI_UNSUPPORTED_METHOD (0xfffffffe) and 0xffffffff
-+		 * mean the device or method is not implemented. Any other
-+		 * integer, such as the 0 some methods return when called
-+		 * without an argument, is not usable data either.
- 		 */
--		if (err == 0)
-+		if (retval == ASUS_WMI_UNSUPPORTED_METHOD || retval == ~0U)
-+			err = -ENODEV;
-+		else
- 			err = -ENODATA;
- 		break;
- 	default:
-@@ -522,6 +533,7 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
- 		break;
- 	}
- 
-+out_free:
- 	kfree(obj);
- 
- 	if (err) {
+Eh, only if we care about letting flows run in parallel.  I suppose it's possible
+userspace would configure memslots and/or I/O buses concurrently with restoring
+vCPU state, but I doubt it's a high priority.
 
--- 
-2.56.1
+> I can add this as patch #1 in the series for a stable fix, not sure if
+> you'd prefer that we keep it anyway or revert it later in the series:
 
+If we go with a precise fix, revert it.  If we smack all of KVM_SET_SREGS, leave
+it there.
