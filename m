@@ -1,74 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116674;
-	b=aenHfhK6chqSJdVMCoSmEQ9nXBfzMJGwT/wd2RALQr/giYa/Usckg3AZM053duvqXKxq
-	 cbaYOTQwx8pyd1WguC3vU89ZKCE/N1wr4MEHz1Wcni6BGWAz1++MVvVylkJRFn+uXTBkM
-	 zh67rU4JLl7rCc+CnPmyYc8twlB4qY0cvwdOqYKapZlV49nS8tMe9thOG0aLv6k94NeHz
-	 9loPmLjhaDHQeFxX1yRZpNo+IY3eZgoIGuIx/jQUyKeivkHU1IX6ZK924iDq3onrzWmxj
-	 yn3m/B4TQmmzrVjiHj2d4aLYD6SPJL0pflA0RYB330/Z5oFDqOvCiffDx347pqOV4Ug==
+	t=1796116808;
+	b=s+avcA7GGsFZVgv78mAtXkOAmeiPrT//QqP7n9g7THOBKGRC/xub21KmTguUiQ/VCpwD
+	 4yDghqMVZ43AR7JU4Ljxji0Tsb/RnNlZ14LNcyXiXfDXehAaGj2bHT88EQwUH5+XVaLWc
+	 XCqI7PF/eC5hk4AZyFMt1VFeIWaeca84M7smNxJ7Z950yUdU+PjgLJLJelQKabfDBHeW5
+	 8k87hZo+RLagWJCkfA+46HZpvsYhjYbb81PDP7nOejxHRTnaJm7QQ6yFG5CGJ11Bx+H1W
+	 ihfNrlxjY3vW+Ont+UVS4OpqBLzWRIet3PxSrjJ/tbKCPoz5e76i85xD9fq6EMVCDgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116674;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9o2JgsckZYIuPWEYJ68yaNsVx1MTs7HxEV9cN3pPkCY=;
-	b=MHjcrY5hW2Pex2Jaf3Wwen4ywYswUp4BbXXZmdXA8M5HEbj0oDGdIJIA+kY/DItA2ISI
-	 iWw4i7xyLqW3ZPbuucBOw6SHFY0VGTcG6Qq8IyEdBpTadHE+bJSiL7jCV2u6yo0KDm6v7
-	 QnJALkIIj1bwYJrYLFIJqgTu19n361Y8727GkY03LUb7YD4HdAkFuutimXoUs4SFNrUXh
-	 KCmYY129/cuYqW+gMqAMOkRZao318PpXLqfjDW0zbjBZ3XWcwdoCKEgOduPU64IVX5qao
-	 BIhzNiTat6HwVpYtUl/s8GvoNJiROGqT2B/0hCvx+ebXniDtiEdOdp5QFtRgEs5IviA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116808;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=qvYzXCPwPdb5sXJBm1aACtJi0jcW58Ukd5QwFSTJxPY=;
+	b=JzeYIfTyR4yXBy5rhzviuv7FXCY0RkFwjlux10rwapwSaPxAxrwljqa51tOPjiKZYW4J
+	 Zo7OZjVj6hopMUlQESOJpt8MCAbJSDJArgt7gNvzFGXH39wCoZVrqhF0Dk409EQLWliDs
+	 z59kHpvJajiBxgZiprs6YXHTZiGXehTJ+4+OAaoFgfcaHJzz/jwCiXRz6H29P1Wh5ayAe
+	 jsg5XAfLUa7Tbutl5frS57wmLuCtJuEub2xXE189n+FKfVQ9Ola2OhpmlPxrijvX6PweW
+	 1vvknhxvCKWDmYkmyxhBnrQEBjh3/c4IfNennq8UM+vf/3/7axzcJHbTtPbeBRNAxxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0Rvr4KL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksLN4Y0E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9874E606A325;
-	Tue,  1 Dec 2026 09:17:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74B5B606A31A;
+	Tue,  1 Dec 2026 09:20:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0Rvr4KL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E812A1F00919;
-	Tue,  1 Dec 2026 09:17:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ksLN4Y0E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00C1E1F000C1;
+	Tue,  1 Dec 2026 09:20:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796116674;
-	bh=9o2JgsckZYIuPWEYJ68yaNsVx1MTs7HxEV9cN3pPkCY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y0Rvr4KLRX+2yPsovdT1e/TSKSl0ybMFzL9RiBNcrDIL/FPZCw/cytDAmzW3iwFxI
-	 aKmOTVk3VmZFeUZM5St2dMdMG+7SH+vaCWZJo+Z8+Mr/80RcD/PIstvn/VwW/GaqsJ
-	 oTA7HBEXp/VPsgDX7myvuag57L8Zg7Gkn5S7hRVbPLKyNUgoPpFHPzmaVkWJBvzgfK
-	 OZPQ7K0XkpcrsEZ91WTS9JCvHo9hprExII1W0THNYOchVOYJoi1bgD4zjNBSHfnX9l
-	 ziZF2Lg2oUzcQZBj4uBMDySFSTD3mHty3UWBQhchO0DYSBQgh1V06XUrRqK62XG1mA
-	 QRrP05gqklyxw==
-From: Philipp Stanner <phasta@kernel.org>
-To: Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
-	Shahyan Soltani <shahyan.soltani@amd.com>,
-	Ruslan Vagner <rusya92266@gmail.com>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Gustavo Padovan <gustavo.padovan@collabora.com>,
-	Chris Wilson <chris@chris-wilson.co.uk>
-Cc: linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	amd-gfx@lists.freedesktop.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/3] drm/amdgpu: Fix timestamp misordering
-Date: Tue,  1 Dec 2026 10:17:13 +0100
-Message-ID: <20261201091712.716354-5-phasta@kernel.org>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261201091712.716354-2-phasta@kernel.org>
-References: <20261201091712.716354-2-phasta@kernel.org>
+	s=k20260515; t=1796116808;
+	bh=qvYzXCPwPdb5sXJBm1aACtJi0jcW58Ukd5QwFSTJxPY=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=ksLN4Y0EJLM6uWDYYIPBCyBvBb8YYkEeIgIpIuM4DHDtfNWed3AlmibiiMh37D3Qz
+	 vTpp2t7v4gZY1WNg3QMfpB2lZ6Mp+5VIEep3u6YO18I2FcN3CAX0r9wnw/mbZBuVsC
+	 6sYp0fP+VlRfe/CSOTgzzEL1ZnWiUoZ75MTsRiSlluPtjy1EYbZ3nT0d/e3jo5gNif
+	 YiFsEb/lq7j06xJ4VFKkP0gybEQjoF8GzVdh2QKfjoa7UUY1WwMhG/RbyiU8l1zqN5
+	 /PU10B+YGCWVJAJeTw7IRsIIwbWCD8AfodDwoqpicOjAe4c4mxR/47oo1lTsVmhvQw
+	 8YKfrZ+0woFcA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB95238068C0;
+	Tue,  1 Dec 2026 09:20:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,44 +54,66 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net 00/10] mptcp: misc fixes for v7.4-rc5
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179611680675.134962.818359084118093022.git-patchwork-notify@kernel.org>
+Date: Tue, 01 Dec 2026 09:20:06 +0000
+References: 
+ <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-0-278042217e8d@kernel.org>
+In-Reply-To: 
+ <20261123-net-mptcp-misc-fixes-7-4-rc5-v1-0-278042217e8d@kernel.org>
+To: Matthieu Baerts <matttbe@kernel.org>
+Cc: edumazet@kernel.org, davem@davemloft.net, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ martineau@kernel.org, geliang@kernel.org, cpaasch@openai.com, fw@strlen.de,
+ netdev@vger.kernel.org, mptcp@lists.linux.dev, dcaratti@redhat.com,
+ mason@kernel.org, stable@vger.kernel.org, ncardwell@google.com,
+ kuniyu@google.com, imv4bel@gmail.com, josef@toxicpanda.com, kafai@fb.com,
+ daniel@iogearbox.net, ast@kernel.org, martin.lau@kernel.org,
+ bpf@vger.kernel.org
 
-dma_fence timestamps could so far be written and read without any memory
-ordering, a bug that presumably got overlooked because x86 is strongly
-ordered.
+Hello:
 
-The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
-to be read as true before the union containing the timestamp actually
-gets the timestamp set. Thus, amdgpu could interpret the list-head
-pointer in the union as a timestamp value by accident.
+This series was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-Fix amdgpu's manual timestamp evaluation with test_bit_acquire().
+On Mon, 23 Nov 2026 14:24:48 +0100 you wrote:
+> Here are some unrelated fixes:
+> 
+> - Patches 1-2: drain the queues of a TCP or MPTCP socket when listen()
+>   fails, not to leak sockets and their netns. Fixes for v4.4 and v5.11.
+> 
+> - Patch 3: clear inet_opt in the child of an IPv6 listener, to avoid a
+>   double free with SELinux and NetLabel. A fix for v5.6.
+> 
+> [...]
 
-Cc: stable@vger.kernel.org
-Fixes: af0b54167009 ("drm/amdgpu: Convert to common fdinfo format v5")
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Here is the summary with links:
+  - [net,01/10] tcp: drain the queues of a listen() that fails
+    https://git.kernel.org/netdev/net/c/90fecf474972
+  - [net,02/10] mptcp: drain the queues of a listen() that fails
+    https://git.kernel.org/netdev/net/c/767e6df88441
+  - [net,03/10] mptcp: clear inet_opt in the child of an IPv6 listener
+    https://git.kernel.org/netdev/net/c/0eee4a53c8b2
+  - [net,04/10] mptcp: fix use-after-free of the subflow context on the delegated list
+    https://git.kernel.org/netdev/net/c/308bf0d44e1d
+  - [net,05/10] mptcp: leave an orphan's DATA_FIN to the worker
+    https://git.kernel.org/netdev/net/c/7f1c51dce304
+  - [net,06/10] mptcp: don't leak an orphan when the PM closes its last subflow
+    https://git.kernel.org/netdev/net/c/78289c2e39ef
+  - [net,07/10] net: add __sk_net_refcnt_upgrade() with a GFP mask
+    https://git.kernel.org/netdev/net/c/fc9aa6e5c0fa
+  - [net,08/10] mptcp: pm: don't let listeners pin their netns
+    https://git.kernel.org/netdev/net/c/724ee40d2dda
+  - [net,09/10] mptcp: initialize drop_req in subflow_init_req()
+    https://git.kernel.org/netdev/net/c/ff3a60db8ee8
+  - [net,10/10] tcp: do not pass a BPF reqsk to an MPTCP listener
+    https://git.kernel.org/netdev/net/c/84050f6a6892
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-index 2f0349233695..415f23aa08a0 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ctx.c
-@@ -177,11 +177,11 @@ static ktime_t amdgpu_ctx_fence_time(struct dma_fence *fence)
- 
- 	/* When the fence is not even scheduled it can't have spend time */
- 	s_fence = to_drm_sched_fence(fence);
--	if (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags))
-+	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags))
- 		return ns_to_ktime(0);
- 
- 	/* When it is still running account how much already spend */
--	if (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->finished.flags))
-+	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->finished.flags))
- 		return ktime_sub(ktime_get(), s_fence->scheduled.timestamp);
- 
- 	return ktime_sub(s_fence->finished.timestamp,
+You are awesome, thank you!
 -- 
-2.56.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
