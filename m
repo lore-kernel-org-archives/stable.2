@@ -1,100 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146529;
-	b=Dk77BC8JzogGKzLBctAzn+UoJ2yyuBekSMO/dXnz+FJ7n1pcUGn86/nEEvFGcUn2eNl/
-	 K6Boo2mOiPzqSZaBfWMYZxImIlbYU15K1DEcI0DLd7aE1P4OizpgBEM1kYiQFPXMEOJdu
-	 26z5WGqTWphVQ5S52Lt5vIhoLd86EwbTgBcvKvwtIXm6Ly3CEHBDI1NMe/UcLOqJ0Dg3s
-	 OlDCayMmpqYMQwVeFU/sHgt2JCJxMUq6kt/lmxE6fK6FwKpcV6nE7wRrm9o5VJj2lwz0/
-	 hG0OcFqdSRhFahxorMSEkgjQ8LiCDPotPT4JANHC8bCLPXplGIle2DWro7HyzpqUNKA==
+	t=1796146600;
+	b=Q0Y1eEQdrvi+tWp+bMjH0AoFGZxSoMSoBYuUoxWujjozYPABxyqEhyw2H4DDb3Q3YMhu
+	 xoU2nHfXXAG+QkCRshF22R13K9923MYuEm9Z2MIrCj6Ya4c6cQZ3iry/bvl9Rl1KPJgbn
+	 03AFxgDBPMQFOLsiiiHnBUSBPLAeTcmkkfxNnkB4txr/JWdatCgZxQiPhrubV+AknM1Zo
+	 D2XYQ6Bc6Ht+rvOzdq8NxkpZtichDw8f6pCIIKmUa1nlvZsQ444davTrhwlcLkZTPNjfZ
+	 odPdwTJ+5FDMaAbkovhPqIqU+0yCWTYOajy+lAsjZTlA2V9Yyh4DHAoW19/ARYiQWNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146600;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=vkbdSmu+dQraZUo0QnE+FtMSYXYndybzNJM37bWuN9I=;
-	b=Q8Y3NTKf7FWhc34XFX+TSdciBeVdvamg5k0QE4rshASqu26bBpmUunixze2oUYfsaumC
-	 EALf208iknvlxEBCBxn/6Y7vn6p4eqJtEQ600QhTFsf3Q7ua4SdYEMsbIWugI/K4t1C1Z
-	 Ehgc0jNViUrR/Y/TTAABa6jiFsePselTtQzooKkQwjiLt9QuzWK5vVPXvqItVMZfGRd3w
-	 a/fRDdpp6YegfxvMpQ0uVtEXyyQKs/1YNbet7NDeRsT2AOjJ9wxksgVcW8iWMriMglWpT
-	 7GZ2ppN78nX2JMAdGwfC5syz+amCJx5ecljMWIKT9dWTzwTBY+DAGTs/aAEchdTAv6w==
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=TSBQ1MuOVb2h488K0rJ/p2dg4eBuxrU4PPYeolRyLh0=;
+	b=Y93D19hgcNy472JirMQTCSyBk98lshYSaaTB7chviHwSwC1oBiuMLJ+xUPYGYw7EObuU
+	 Lxdnr0/Pz47QtPKQMfrDlE1m2goQuRSAWO311mK6uWmlTKmySz1LPKGRjKkhMoGs5d5wW
+	 yLBdpZYpAmhFLHoxW1IgXB+8uxhvSShnhTudiBPgERCYY4uDZymehzu571EGn+uhIi1XS
+	 6nGayn89Vlji9ChlL8O2/Tef7J4BmwS/EkRHX/N6ZpbLqtx/bXFoz1LlX7Uvf9RptzHo0
+	 2g0cjNv9IilKlmM7+mHOeNun2JUunjWv6zlwJ9ST4F0rKUejJeHGGv0+SLQXSY4u33A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6wind.com;
-	spf=pass smtp.mailfrom=6wind.com;
-	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=Ha9sa+aA;
-	arc=none smtp.remote-ip=209.85.128.99
-Received: from mail-wm1-f99.google.com (mail-wm1-f99.google.com [209.85.128.99])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k7LYGPoV;
+	arc=none smtp.remote-ip=209.85.128.72
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9561606A320
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 17:35:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9561606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88889606A325
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 17:36:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88889606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=Ha9sa+aA
-Received: by mail-wm1-f99.google.com with SMTP id 5b1f17b1804b1-4a68f888a41so11334705e9.0
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 09:35:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k7LYGPoV
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4bbb2a62535so31046605e9.2
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 09:36:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=6wind.com; s=google; t=1796146527; x=1796751327; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vkbdSmu+dQraZUo0QnE+FtMSYXYndybzNJM37bWuN9I=;
-        b=Ha9sa+aARyWG4RwXUkLXZUngBDf98k+gY703un7UcnudoyJS6k/Bu+9HipUAHRced5
-         gnozNqyRhVGBOhRFzqGD9502k/FuqFHak3deijrcbehadgIa+pXFoZz0uUgrkZZCS5Uq
-         8c4alZRW+MLmVsWV5BVMcGjWDv/RzYiwW6ox7IbqWOlQlbkmxyr0ZZykH8H4/ST4d7VW
-         0snJUwPRVbPH5R49pz1qakNLJkGBcp6dXHDdXzuyrgku/utTE+UK2bRg+wEN4p7OkY4G
-         0YHIFvRpQ5CHSlm/1C9mVL21nFcWpk7pnNhC/3OvxLGjeyk3/xnqg9T9W/A6ir2Um8Et
-         1Otg==
+        d=google.com; s=20260707; t=1796146599; x=1796751399; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TSBQ1MuOVb2h488K0rJ/p2dg4eBuxrU4PPYeolRyLh0=;
+        b=k7LYGPoV6z1CgWDJZgz09WBsOWmEH6KNp7d2sOEvv48GzSN7pM4Cmv+EztKr3RZ+rY
+         3dP64bsEDt1KW2MT78clKWBos4P45Zw7GrOCPhoBScFv15iAQUWBnNwSz1jbXh6gl2sM
+         fERZRiaKM1IPJovcXm4alC8KfNB6ZXRR8++XkckYWrdQbQAsjVK3W0JnwO6hdY6qxcD9
+         4MIdj5WKEyq5B0lDpjQcfHbR6MYzdRYmu3mPpV7v/gnDk88qTR4oi3RUOky1qVLtx/mb
+         E3PFkfnLbLhmGS2yEFIErMjdTOkjgj1Mx7AZcEIUJHOFyOhGJlKf/JiPIR+q6DCs4Wvb
+         DEXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796146527; x=1796751327;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vkbdSmu+dQraZUo0QnE+FtMSYXYndybzNJM37bWuN9I=;
-        b=Ep75Z6bHEQl9AWf+BMDnbrAfv1+3Vv6mYrdoWsAIzg3YNVUi/6mqheCSkGBgyfWujF
-         HtZZNm3iF+iG/TNuZM9mw1ZiG05WqkEXvz2Zc4DF90x0KCJ/38vLgdgCARPmy+YAboSY
-         o9m+iUgfKIiVciuCU5TEZA3cmz7Q66k+9fsXKjn8wqRzGQzYJVVHQtRiXWstDDeLTh7M
-         mFe6Z0TJhxGP21GUO1pzWHzcnVNSP00tMs5Co1aK/51lGO9bQdRBJ44vY2y1zNuD/ZkU
-         r88qgWiK3U8klWgv7kXTGJLxzGX4j14N42KNndD1MYToXlCB0EH69csSfe7wS9VEbLAM
-         9euA==
-X-Forwarded-Encrypted: i=1; AL+hErGiHRkuDBHNNzkIXXq2Gfjh8PN9CawVvYjp/kNsjpITt7GL2cqUKYfXC+bxddplrwM980ea5DQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Jk/xiDqfKf0EjPpObX//AUUp+RyMUry7pERPIyHTBnhhXmlDi
-	wGKhSanztkJomtW0g5sh8hxyxME0li7n6nZajBjQHzWQt8cJv+Gy5UK2mOQQ1O2YQ2hMZuW75eF
-	8dYEJbqic/8XHBuvIU+I0Wg10GJGUzMKGW5TU
-X-Gm-Gg: AZFdTZf37rHOaBdq5TAZGc26r6Ucfh7r/+H8J2fUg7+WXCVcIde5Vfs6CPSY5UAWB9G
-	ZiabUcugukI0exjWO1x+R3uT+gkqSNn0yomTnos6fZMDwumaWkvU1kW9LqWi0emSa3a3M2GJvHp
-	XBPSw6bw2fE7oRtX2HND6sgH0P96Ta+R7bx78Ia0xWc+a1zDNjUU/Yo1kFzLJVYdtUwg7k4tPKK
-	ElgNj3K6AcRjeJvFeN/PApLrTb9qFLLb6JUI9gWPT0aBO6/1DNXnbm8y/ZAuMpsCO75D/RHTgQ6
-	rIF6k8bPSrqOdPxOZDiC18EQL3u3N/kJaYjxd6zZneYg9RHwoSi0KAP+1YQxhCanNSSIkJ0TAXz
-	whflcC9yoo2wPtzLIzvkTlqZkfg==
-X-Received: by 2002:a05:600c:8210:b0:4bb:7ad8:99f2 with SMTP id 5b1f17b1804b1-4bb88785da4mr695596895e9.0.1796146527161;
-        Tue, 01 Dec 2026 09:35:27 -0800 (PST)
-Received: from smtpservice.6wind.com ([185.13.181.2])
-        by smtp-relay.gmail.com with UTF8SMTP id 5b1f17b1804b1-4bb8843da6esm134310045e9.2.2026.12.01.09.35.27;
-        Tue, 01 Dec 2026 09:35:27 -0800 (PST)
-X-Relaying-Domain: 6wind.com
-Received: from localhost (bretzel.dev.6wind.com [10.17.1.57])
-	by smtpservice.6wind.com (Postfix) with UTF8SMTP id 0622610D14;
-	Tue,  1 Dec 2026 18:35:27 +0100 (CET)
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	James Chapman <jchapman@katalix.com>,
-	Simon Horman <horms@kernel.org>,
-	Qingfang Deng <qingfang.deng@linux.dev>
-Cc: netdev@vger.kernel.org,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v3] pppox: drop queued packets on channel handoff
-Date: Tue,  1 Dec 2026 18:34:40 +0100
-Message-ID: <20261201173520.3359805-1-nicolas.dichtel@6wind.com>
-X-Mailer: git-send-email 2.47.3
+        d=1e100.net; s=20260707; t=1796146599; x=1796751399;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TSBQ1MuOVb2h488K0rJ/p2dg4eBuxrU4PPYeolRyLh0=;
+        b=IifT6qC+PmF1/d9YBf/We6p4Y41y7nx2Dd8+5WxfDQ2aFfv2cY3OpXNuj8TUNxwa9X
+         cB8nyewA7vI2NTTCyfP64CE8XsaK0S91kQm4Y6/6c5+DRAdO6njich82w//St3L7zEF1
+         XL9NfqIlpvKwz7Ty+U6/dLXES4RXA57G4Ir98P1sYOceI5wKT5NxaZEWYHtGeao+AQqZ
+         sWuQQTvGrhGSfP6h6jKnNwLOBFXeAvlTNnLc5woJ7QnKICWc7masOpPArsv66Gj34DCq
+         7wd5RSM4Anwt4HARX8utOjp97Pxv+bhu+lb7yKlG+LTRSzf/91jmyQCnn1VIhg88XgYN
+         xEYw==
+X-Gm-Message-State: APuU4Z9mRn7qnud44mXtr0ZtlmgaQnubDM7m/+7X7oQngj6qMV+fP1vC
+	C2zMIu3nqZck+KzYDYl8cJhEPP4MOCV0TpdPpy2KA6Lh/A4SePtxX8bR7ClxAqKK3WOdyTAFt1U
+	8CyW+hMSDN/GeOGA6gD6hYu8hDOfkcsex4C+Yfo6s5ABtGUJd54LvhxMdMLIAZQvTwAmdLuqfiK
+	HQ/pQXgtxfOli5+FRJMkbWU4J8WrlRAnyWvTs1D2zZTQ+BSZY=
+X-Received: from wmbje17.prod.google.com ([2002:a05:600c:1f91:b0:4bb:5e69:8177])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:1d09:b0:4bb:73d5:ab33 with SMTP id 5b1f17b1804b1-4bb88816acemr828627995e9.22.1796146598585;
+ Tue, 01 Dec 2026 09:36:38 -0800 (PST)
+Date: Tue,  1 Dec 2026 17:36:37 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,167 +75,199 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261201173537.1103264-1-jpiecuch@google.com>
+Subject: [PATCH 6.18.y] sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+From: Kuba Piecuch <jpiecuch@google.com>
+To: stable@vger.kernel.org
+Cc: Tejun Heo <tj@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Sasha Levin <sashal@kernel.org>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Kuba Piecuch <jpiecuch@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-Commit 92c1bf630abf ("pppox: drain queued packets on channel handoff")
-added a synchronize_net() call to PPPIOCGCHAN, so that the receive paths
-that observed the old state finish queueing their packets before the queue
-is drained.
+From: Tejun Heo <tj@kernel.org>
 
-PPPIOCGCHAN is issued once per session by PPP daemons, so each session
-setup now waits for a full RCU grace period. With accel-ppp, the PPPoE
-session setup rate drops from ~1100 to ~250 sessions per second, and the
-latency of pppox_ioctl() goes from a few microseconds to 4-8 ms. L2TP is
-affected as well: the setup rate of an LNS is more than halved.
+[ Upstream commit 3dd52416e44a70bc993adb96d2e0d71b9ea21359 ]
 
-The regression was triggered in CI testing by a PPPoE performance test
-(accel-ppp server in a VM using ConnectX-6 VFs, bngblaster client) on an
-unmodified kernel. It was validated by reverting 92c1bf630abf, which
-restores the v7.2 setup rate, and by measuring the latency of pppox_ioctl()
-while PPPoE sessions are being set up:
+Under core scheduling, dispatch runs from within the core-wide pick and can
+target a sibling rq, so ops.dispatch() may execute on a CPU different from
+the dispatched rq's. Several kfunc paths assumed the two always coincide:
 
-  bpftrace -e 'kprobe:pppox_ioctl { @s[tid] = nsecs }
-    kretprobe:pppox_ioctl /@s[tid]/ {
-      @us = hist((nsecs - @s[tid]) / 1000); delete(@s[tid]); }'
+- scx_dsq_move() decided whether an rq lock is held by testing this_rq()'s
+  rq flags and lock-danced accordingly. A dispatch for a sibling took the
+  unlocked-context branch and acquired the source rq lock on top of the
+  already held dispatched rq lock which could deadlock.
 
-Waiting for a grace period only for the lockless receive paths is not an
-option, as PPPoE is going to receive packets without serialization as well,
-once its __sk_receive_skb() call is removed.
+- scx_bpf_sub_dispatch() dispatched this_rq() with its stashed
+  sub_dispatch_prev, which is NULL when dispatching for a sibling.
 
-Purging the queue right away is not enough either: a receive path that
-observed the old state can still queue packets after the purge. Instead,
-defer the work to an RCU callback, so that PPPIOCGCHAN does not block: on
-the PPPOX_BOUND transition, take a reference on the socket and queue an RCU
-callback. Once the receive paths that observed the old state are done,
-the callback purges the receive queue and releases the socket.
+- finish_dispatch(), scx_bpf_dsq_reenq() and scx_bpf_dsq_nr_queued()
+  resolved SCX_DSQ_LOCAL to this CPU's local DSQ rather than the dispatched
+  rq's. The latter two are callable from other rq-locked operations too,
+  where SCX_DSQ_LOCAL now likewise resolves to the op's rq. This changes
+  behavior also without core scheduling, e.g. for ops.enqueue() running a
+  remote wakeup on the waking CPU, and is intended: which CPU happens to
+  execute an operation is incidental, the op's rq is what it is operating
+  on, and the resolution now matches the insert side where SCX_DSQ_LOCAL
+  dispatches land on the task's rq.
 
-The queued packets are dropped rather than delivered to generic PPP, as
-the callback runs in softirq context and cannot serialize with the
-unregistration of the channel. These packets are early PPP control frames,
-which the peer retransmits. Before the faulty commit, they were not
-delivered either: they stayed in the queue until the socket was destroyed.
+Use the rq tracked by scx_locked_rq(), which is set to the dispatched rq
+around ops invocations and NULL in unlocked contexts.
 
-The rcu_head cannot be reused while a callback is pending. This can happen
-if a PPPoE socket is reconnected and bound again within a grace period: in
-that rare case, wait for the grace period and purge the queue
-synchronously. Nothing is done when PPPIOCGCHAN is issued on an already
-bound socket. pppox_exit() waits for the pending callbacks.
+Fixes: 4c95380701f5 ("sched/ext: Fold balance_scx() into pick_task_scx()")
+Cc: stable@vger.kernel.org # v6.19+
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ jpiecuch: The bug affects 6.18.y because balance_scx() runs
+  balance_one() for SMT sibling rqs under core scheduling since commit
+  7b0888b7cc19 ("sched_ext: Implement core-sched support"). Adapted path
+  to kernel/sched/ext.c, replaced switch_rq_lock() with
+  raw_spin_rq_unlock()/raw_spin_rq_lock(), kept scx_breather(), and
+  dropped the scx_bpf_sub_dispatch() and scx_bpf_dsq_reenq() hunks which
+  do not exist in 6.18.y. ]
 
-This fix was tested against the reproducer: the PPPoE setup rate goes
-from ~250 to ~1020 sessions per second, and the L2TP (LNS) setup rate
-from ~270 to ~650 sessions per second. The pppoe.sh and pppol2tp.sh
-selftests also pass.
-
-Fixes: 92c1bf630abf ("pppox: drain queued packets on channel handoff")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 ---
+Tested on v6.18.66 (CONFIG_SCHED_CORE=y, CONFIG_PROVE_LOCKING=y,
+CONFIG_DEBUG_ATOMIC_SLEEP=y, SMT-2 4-CPU VM):
+- Custom SMT-2 PR_SCHED_CORE BPF reproducer exercising sibling
+  ops.dispatch():
+  - scx_bpf_dsq_insert(SCX_DSQ_LOCAL): fails 5/5 without (wrong CPU),
+    passes 5/5 with (0 wrong CPU).
+  - scx_bpf_dsq_nr_queued(SCX_DSQ_LOCAL): fails 5/5 without (mismatches),
+    passes 5/5 with (0 mismatches).
+  - scx_bpf_dsq_move(..., SCX_DSQ_LOCAL): fails 3/3 without (lockdep
+    possible recursive locking detected + deadlock), passes 5/5 with
+    (0 wrong CPU, 0 lockdep splats).
+- tools/testing/selftests/sched_ext/runner: 23/23 pass (after locally
+  working around the unrelated select_cpu_vtime.bpf.c build break on
+  v6.18.66), with no kernel warnings or lockdep splats.
 
-v3:
-  - defer the purge to an RCU callback (Qingfang)
-  - do nothing when PPPIOCGCHAN is issued on an already bound socket
-  - if the purge of a previous binding is still pending, wait for a grace
-    period and purge the queue synchronously
-  - wait for the pending callbacks in pppox_exit()
-  - add the L2TP setup rates to the commit log
+This backport was prepared with the help of an AI coding assistant. I have
+reviewed the patch and verified the tests run by the tool.
 
-v2: https://lore.kernel.org/netdev/20261130101628.1560335-1-nicolas.dichtel@6wind.com/
-  - drop the queued packets instead of waiting for a grace period
-    only for lockless receive paths (Qingfang)
-  - new subject, was "pppox: only wait for a grace period for lockless
+ kernel/sched/ext.c | 47 ++++++++++++++++++++++++++--------------------
+ 1 file changed, 27 insertions(+), 20 deletions(-)
 
-v1: https://lore.kernel.org/netdev/20261127152822.2098330-1-nicolas.dichtel@6wind.com/
-
- drivers/net/ppp/pppox.c  | 37 +++++++++++++++++++++++++++----------
- include/linux/if_pppox.h |  3 +++
- 2 files changed, 30 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/net/ppp/pppox.c b/drivers/net/ppp/pppox.c
-index a6f72c813bef..605054013a34 100644
---- a/drivers/net/ppp/pppox.c
-+++ b/drivers/net/ppp/pppox.c
-@@ -64,6 +64,17 @@ EXPORT_SYMBOL(register_pppox_proto);
- EXPORT_SYMBOL(unregister_pppox_proto);
- EXPORT_SYMBOL(pppox_unbind_sock);
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index b3a6d6070940..8a378a50c344 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -2062,7 +2062,7 @@ static void finish_dispatch(struct scx_sched *sch, struct rq *rq,
  
-+static void pppox_purge_rcv_queue(struct rcu_head *head)
-+{
-+	struct pppox_sock *po = container_of(head, struct pppox_sock,
-+					     purge_rcu);
-+	struct sock *sk = &po->sk;
-+
-+	skb_queue_purge(&sk->sk_receive_queue);
-+	WRITE_ONCE(po->purge_pending, false);
-+	sock_put(sk);
-+}
-+
- int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
+ 	BUG_ON(!(p->scx.flags & SCX_TASK_QUEUED));
+ 
+-	dsq = find_dsq_for_dispatch(sch, this_rq(), dsq_id, p);
++	dsq = find_dsq_for_dispatch(sch, rq, dsq_id, p);
+ 
+ 	if (dsq->id == SCX_DSQ_LOCAL)
+ 		dispatch_to_local_dsq(sch, rq, dsq, p, enq_flags);
+@@ -5762,9 +5762,8 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
  {
- 	struct sock *sk = sock->sk;
-@@ -74,7 +85,6 @@ int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
+ 	struct scx_sched *sch = scx_root;
+ 	struct scx_dispatch_q *src_dsq = kit->dsq, *dst_dsq;
+-	struct rq *this_rq, *src_rq, *locked_rq;
++	struct rq *p_rq, *src_rq, *locked_rq;
+ 	bool dispatched = false;
+-	bool in_balance;
+ 	unsigned long flags;
  
- 	switch (cmd) {
- 	case PPPIOCGCHAN: {
--		struct sk_buff *skb;
- 		int index;
+ 	/*
+@@ -5780,19 +5779,23 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
+ 		return false;
  
- 		rc = -ENOTCONN;
-@@ -91,17 +101,22 @@ int pppox_ioctl(struct socket *sock, unsigned int cmd, unsigned long arg)
- 		 * generic PPP; pppd then attaches the returned channel to
- 		 * /dev/ppp.
- 		 */
-+		if (sk->sk_state & PPPOX_BOUND)
-+			break;
- 		sk->sk_state |= PPPOX_BOUND;
--		/* Let lockless receive paths finish queueing against the old
--		 * state.
-+		/* A bound socket is no longer readable: drop the packets
-+		 * queued before the handoff, once the receive paths that
-+		 * observed the old state are done. Do not wait for them here:
-+		 * this ioctl is issued for each session setup.
- 		 */
--		synchronize_net();
--		/* Drain packets queued before the handoff because a bound
--		 * socket is no longer readable.
--		 */
--		while ((skb = skb_dequeue(&sk->sk_receive_queue))) {
--			skb_orphan(skb);
--			ppp_input(&po->chan, skb);
-+		if (READ_ONCE(po->purge_pending)) {
-+			/* The purge of a previous binding is still pending. */
-+			synchronize_net();
-+			skb_queue_purge(&sk->sk_receive_queue);
-+		} else {
-+			WRITE_ONCE(po->purge_pending, true);
-+			sock_hold(sk);
-+			call_rcu(&po->purge_rcu, pppox_purge_rcv_queue);
+ 	/*
+-	 * Can be called from either ops.dispatch() locking this_rq() or any
+-	 * context where no rq lock is held. If latter, lock @p's task_rq which
+-	 * we'll likely need anyway.
++	 * Can be called from either ops.dispatch() holding the dispatched rq's
++	 * lock or any context where no rq lock is held. If latter, lock @p's
++	 * task_rq which we'll likely need anyway.
+ 	 */
+ 	src_rq = task_rq(p);
+ 
+ 	local_irq_save(flags);
+-	this_rq = this_rq();
+-	in_balance = this_rq->scx.flags & SCX_RQ_IN_BALANCE;
+ 
+-	if (in_balance) {
+-		if (this_rq != src_rq) {
+-			raw_spin_rq_unlock(this_rq);
++	/*
++	 * Under core scheduling, dispatch can run for a sibling rq, so the
++	 * locked rq is not necessarily this CPU's.
++	 */
++	locked_rq = scx_locked_rq();
++
++	if (locked_rq) {
++		if (locked_rq != src_rq) {
++			raw_spin_rq_unlock(locked_rq);
+ 			raw_spin_rq_lock(src_rq);
  		}
- 		break;
- 	}
-@@ -161,6 +176,8 @@ static int __init pppox_init(void)
- static void __exit pppox_exit(void)
- {
- 	sock_unregister(PF_PPPOX);
-+	/* Wait for pending pppox_purge_rcv_queue() calls. */
-+	rcu_barrier();
- }
+ 	} else {
+@@ -5806,7 +5809,7 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
+ 	 */
+ 	scx_breather(src_rq);
  
- module_init(pppox_init);
-diff --git a/include/linux/if_pppox.h b/include/linux/if_pppox.h
-index 594d6dc3f4c9..f9e6c261b002 100644
---- a/include/linux/if_pppox.h
-+++ b/include/linux/if_pppox.h
-@@ -47,6 +47,9 @@ struct pppox_sock {
- 		struct pptp_opt  pptp;
- 	} proto;
- 	__be16			num;
-+	/* Purge of the receive queue after the PPPOX_BOUND transition */
-+	struct rcu_head		purge_rcu;
-+	bool			purge_pending;
- };
- #define pppoe_dev	proto.pppoe.dev
- #define pppoe_ifindex	proto.pppoe.ifindex
+-	locked_rq = src_rq;
++	p_rq = src_rq;
+ 	raw_spin_lock(&src_dsq->lock);
+ 
+ 	/*
+@@ -5822,7 +5825,7 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
+ 	}
+ 
+ 	/* @p is still on $src_dsq and stable, determine the destination */
+-	dst_dsq = find_dsq_for_dispatch(sch, this_rq, dsq_id, p);
++	dst_dsq = find_dsq_for_dispatch(sch, locked_rq ?: this_rq(), dsq_id, p);
+ 
+ 	/*
+ 	 * Apply vtime and slice updates before moving so that the new time is
+@@ -5835,16 +5838,16 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
+ 		p->scx.slice = kit->slice;
+ 
+ 	/* execute move */
+-	locked_rq = move_task_between_dsqs(sch, p, enq_flags, src_dsq, dst_dsq);
++	p_rq = move_task_between_dsqs(sch, p, enq_flags, src_dsq, dst_dsq);
+ 	dispatched = true;
+ out:
+-	if (in_balance) {
+-		if (this_rq != locked_rq) {
+-			raw_spin_rq_unlock(locked_rq);
+-			raw_spin_rq_lock(this_rq);
++	if (locked_rq) {
++		if (locked_rq != p_rq) {
++			raw_spin_rq_unlock(p_rq);
++			raw_spin_rq_lock(locked_rq);
+ 		}
+ 	} else {
+-		raw_spin_rq_unlock_irqrestore(locked_rq, flags);
++		raw_spin_rq_unlock_irqrestore(p_rq, flags);
+ 	}
+ 
+ 	kit->cursor.flags &= ~(__SCX_DSQ_ITER_HAS_SLICE |
+@@ -6276,6 +6279,10 @@ __bpf_kfunc void scx_bpf_kick_cpu(s32 cpu, u64 flags)
+  *
+  * Return the number of tasks in the DSQ matching @dsq_id. If not found,
+  * -%ENOENT is returned.
++ *
++ * %SCX_DSQ_LOCAL resolves to the local DSQ of the rq the current scheduler
++ * operation is locked to - e.g. the rq being dispatched for in ops.dispatch() -
++ * or the calling CPU's when no rq is locked.
+  */
+ __bpf_kfunc s32 scx_bpf_dsq_nr_queued(u64 dsq_id)
+ {
+@@ -6292,7 +6299,7 @@ __bpf_kfunc s32 scx_bpf_dsq_nr_queued(u64 dsq_id)
+ 	}
+ 
+ 	if (dsq_id == SCX_DSQ_LOCAL) {
+-		ret = READ_ONCE(this_rq()->scx.local_dsq.nr);
++		ret = READ_ONCE((scx_locked_rq() ?: this_rq())->scx.local_dsq.nr);
+ 		goto out;
+ 	} else if ((dsq_id & SCX_DSQ_LOCAL_ON) == SCX_DSQ_LOCAL_ON) {
+ 		s32 cpu = dsq_id & SCX_DSQ_LOCAL_CPU_MASK;
+
+base-commit: 2c7bb1d0212c23234a9f85123eb7a36eecc76776
 -- 
-2.47.3
+2.56.1.839.g22a8290db9-goog
 
