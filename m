@@ -1,80 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.187.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164939;
-	b=H7sIJRKHSW+JKrrgtlk0jEiR7S+iagVXz/t+Y3UF7/Sep+ak8t0rHbeN4TrUCN5NzxzV
-	 FPxxB9kkYBbWzrhHNE9KLsCJTED8Bck2H3OSOC+CsmG8vAp8dVxxPME+JbSnz/m2LBNMk
-	 tWnV9qQjZ//DD9y3AZoS2Svw0Vau1Fz5YsT8TYw5fRApd9h6DWG5gsTariV5SCsIzADni
-	 bgzekx7ZOeETFzyV9a/p3gzE1EO77DYbEB2bpyYAbrjWAR3PsrVadU5ULsTI9DJybP7lg
-	 0kWPrM2oVWGykUi5Cb6IK6Uz7S+L2rdjJCJBvrPGZy+XA38MR9kTXM6UvfUS6ptAlDg==
+	t=1796165118;
+	b=VSSAqNOZKXji1yMap0KZcUF/9AgDYQ6bWqg8gKGtjjNtykMe2pS2sHuxY4crLpUXMnB5
+	 Op2Aofgp8a5Hx5rSFDNtSYTjtGKBPQbvJRJE3buo1i1DjwzhnqSZfeBblvKATeQSKiNiK
+	 uth2GbySWwtZ5kQ8YUSf9hZ5crkXFN2l6TJP+trGB29yC/eTqy2smqy5Ta7g1eSw/a9Y2
+	 W59UJKJQ36fT6CehdnxW0cQitNLQPyzNBzYznqg17T2DLTXNNGrc//pGaraX+4yr2tQlp
+	 vWQCUsM218iL1lbnhc1y5iPorvrTiFTjMenQ06tT7CJ156jDA4xizYTlAVkuU03JM7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164939;
-	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
-	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=2zMyuNIk2ErGOTFUqy6/297QCnHFPWyuuWSmSLBsMMQ=;
-	b=2dU3jkk+GbpBKLnZsyMsdr4bboGysdEVmFjKbZJYIe30A4ENClpyueKruWyTfICAvO1A
-	 m6bnsKTZ3qOawSXEIqffqpnNRuCavxfbv8IAt8njQ9AVUd90dlSeJ8Dt4Jx9JRtgKQX/3
-	 QfwF2Bkg54GwRF/n1YzrG1kM51t5bV4uZ0OYkITQGn/pA33l6gHzRQNsyPHvp44/vLqPR
-	 3gJYugG7DdqTUqdsNHCpbM4Q4UALfKx05N4nEE5ds83wSZkmOMT2aRTCTpoHcHaLqL2R/
-	 i2m/0SnWtOW3QWIaWTfhieJ9BKgVl7kz0NeeHeYAR+rqfFIoEwv17YSvvJneQpbPUKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796165118;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=fZvP5btlcHZCTMkidjnltUANqRWVA9IZT+VfFpzajBs=;
+	b=HAfUa4ax2YF9qt1IJnt83S+gmXyHiFy47zxPpaumHw4YHrg+0mf7y78/1/r1qs/LziFE
+	 F8p7ss+jffyi008GWrXLXNql3uUntg+blg8mrqxvMjPnvz+cuwkgZoMvpTnUXonjWfbpC
+	 4MnT43YKzzJ6vGx2AlIPHMRSuGVi9rRVF78p7Zj125cKY0qXsWiOx/H8MN/F0XrKKjhNU
+	 aNSTT/8UwU3Fg5NW3gZ/jFOI+C8+p8kvFfzgs+aXVVokvFlcnZdlQKmKRyJDkt3k3mO4h
+	 RtPcsdR6srwr+L89fULe4sNCl0nviJ8U45SEqKhmvAWi4n8IiVWUtMiUljk9vvFsL3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=schaufler-ca.com;
-	spf=pass smtp.mailfrom=schaufler-ca.com;
-	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=dWaDsBaC;
-	arc=none smtp.remote-ip=66.163.187.38
-Received: from sonic308-15.consmr.mail.ne1.yahoo.com (sonic308-15.consmr.mail.ne1.yahoo.com [66.163.187.38])
+	dmarc=pass header.from=sigma-star.at;
+	spf=pass smtp.mailfrom=sigma-star.at;
+	dkim=pass header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=ntJ2vrzH;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC756606A327
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 22:42:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC756606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=schaufler-ca.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schaufler-ca.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B83606A325
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 22:45:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2B83606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sigma-star.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sigma-star.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=dWaDsBaC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796164938; bh=2zMyuNIk2ErGOTFUqy6/297QCnHFPWyuuWSmSLBsMMQ=; h=Date:Subject:To:Cc:References:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type; b=dWaDsBaCMyKcaK7CoFI+4oGl5el19XZw0lKRWKAjoIcRr5zBPG4QNBGa4bfyNr18hfD4s6T3qfkZ1CQjkOyngrenXgCPSFugE/U6j58yOQaziDQABqWSgNKC0sOlFJaZh+fyJEozu7GlV/yU5d828rWHDp0ozwbqpqFj0W6VyjtCZ7Hh/fVArv5QP3o2/+NwkR9f5i5nrYhCROGUuyhpKAHdp95MqtUcO1SQJXxgUv6dLB/4t0nVC+hIcMkULuKLzELGZCAipKivPzxOiukKDb/at7NXp9X/f+swp15Cdy9JydeqJ8fRVp2RucSxjjA/JhsQNcZfv2w7OLCg3LMbCg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796164938; bh=87rWGXT2kWQWsY7yvwe48JBkTvUl38iBcOIX2+vKd1V=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=Ew1ag6oJMDd6nRmLuitOpJvhncW7GKcPAyvzJAABVqBWIR+4+KPUWRHsobb3wgQ40U4iBUtm9+uk4p4P3nP5EQxihLqTgcgWLuVaOV1btj+KfgsozfKbFrYBOWzNUgeDGYJenIwT8iLMsJrgC/pEmZWn15K3RRKCcon0Tl3Dzk0h7JbhDSfLQsNhCr3Cw4KUo0SfqnNmyPhb9pDyCjkOqLtx5sbZlahniUAMEfPX8iZV2ebn30IGabUZHIucCoPX3EQ/mxD0ABTJ5N9b0ML4nuxa7FMOqYi2sGsI0AoD19rDrdTajI4gpI9z+aRmTWGNwVwgauL/j12YV2Zvh0JgLA==
-X-YMail-OSG: ypdslZEVM1kUE71fBlJpH6sDpDEBdHQi._b8B9vYPu8twmWbMk_TC_MmzAalp2C
- pQ2Lv5TLaaYSa9c6SYUisIuPB8y_uVfb0S6cZRO12yG2vuP2CbvnEPZBLBJwTxOKRa7D2hGldSg_
- gDbBQBwFDXFWFPcQ72skFBkgTMYijV9yQ9XQ9VEsUMZpK50zd3NnUGHptWMEOsAUfrTu.cb7AgH.
- X_Xu8GavbdhCOWLk_ssb_4rJXMASwWt3.eR38ZiRIhyhfOaxBfI.FVhwG.8FqsjpNcuneWkiivTU
- a3yCfKDGq.3OoCDuBXGuEyQmyMSQdltnHVY26zYHzuexetEIJNRYF10lJtZlnQep1fYW1ew6EO.L
- UzKjAcA4nugNld2PVWtVw.lpRmAalD_Pz8ScJhsH2RFsXExW199OtNlb84VB852ID.2W47I99WTb
- f.5z79Hf54upUYuou15Jl077I5_NIL0z4lC0Vb2FT6GI89hyx6vHSEzZDMyZOEx3Rldmh7iTt1Kv
- S4PhcLS7sENzErZa9jqBaPYcsF0hPzYMNh2DAPEcAUO3FSCxC8wxt7bf8q_HRDU0ZTYWe98_yjn6
- vQ0SuD59J8y4KFMbDPkss7No4.TkZiW0Ii4lulAGe35WMEyjkFPXxa3nu9Osqlhd7L5ngS6nCJAK
- .4DjTff9WVyv2X1HX_C9EipgBG3QoSK4aPCdwvYgwgiqErvwhyF0dIkvhMpvunJXsuTDOec5LxC4
- V0vKAC8m0gHSGKRmbSDsZfYwfJaX1lSnSDlNQDyYgSCK3fcuE3p1vM7I0oxIB9Clg6miGxS2AiM3
- xyv3X0Gb6GpR_STMNZLSO1f2WOJXnQ4MIfuiRJNTVSb7qDjJeoje5uYftDaYMWG85a5gpc2yRiuA
- hFHLHfazLpPqcyoV9MFWW8kifZ9J7b9oQLHnzfNlrVFnXBX8Lpc67tYg1BH0Tmfg9CNxUBpPv6vj
- YpN63ByK4QUjBJ64HJLE_sqEVu4PlWwACpN6GzMsnul0zxgIvvutJyhg0Qa4CsAXcPywhDj2nczZ
- i98KeO2nvx0kVryE0rT8qWcZEmWhxrrayehL0nEf670TlJkwuNjTvHuoq_.RsBDsYL2jlooarli0
- I1_MqsY2._uHqZhmIBe._EWnkv33uqBIx10jIWbtDd0CvQqXu8mM7VWO6S3frcR3qYzJ6XmUtNG7
- mDjUFSsKKDjP_KQHQI9HLh1R3hej5pixbIyCTHreSivJfiUjBb1M31qk4Cj3ZODnhGBBuQv6KYbN
- BC4GDiilZDYzFp3uFJQ7r5NiroGxHbMwnbyn0zR.QEgtRxlV4PyAt5tA1dyxylMlQiRJUrBe4Mzi
- 5oUlLDXWYOr.LffrbLWWZD6TeUwSMj13VH9fo0Vd9b6Xhs3hmDzhDQflk26grhJzfQPhjTzd25uh
- JfgwCCKaGEKJEzpoiZLvOQWSEKFBakabiTiPFgei61QmJwoztKyYGfYQoonrfYwQCJvB_b2ke5JP
- 8p8b9kXKnJdLpJYChtD4yBRnjzJZqlACQEcEk7Hdm_81ZvvDFTiXrSIb4JFslZhDr_gF3t0SyvtM
- T8cNluPnFZSxawhgS9Z_wDxeftx1c5mct_LS6tlMYUwp8nrVB3vy0_B5J6fHY4nDCCdJST_3liqV
- VpLwQnrckxotsq74k3MTtr_feIw77D7u8FdeIdo6iL5E2IWj6syd9ynpz5a3Y7zt3rpN46sR.oPw
- 2r1Ly9l1bqpPWqQNrU7t0LTmliEEqHUFi0jmdTPirEQAtJRAW2YqOMySr98pTVXFO2DDkU3QSlU7
- F5eGhN2Nx0JbpAQQtj1XmQ7v7Ya8yzq2b0Gco3X_gvfBkUCCN1E_CCXXlEjjFYJFYiLsZSW6WPJ7
- PFc0.dktjcLvJ0xyN48jrcFdhKLTdth2CELxvbDMeWRDM4tTjbO0uGnHLtuALu_drDlu_Yfc6sfy
- GyZaWa0vUTObuLF.b75mket38utR1fu1AwjS2oWuonkU31P2eFn0FrxfzAYHMQPTKJwlHUow8BKw
- i2w2BKeXVLT0yvA6pw49hn24wa8MjRB_LmPHrkKVr_CqsacKSq16z0ERjTFEJVuhJ_sWXwOFy_ZK
- mGokxIDihMiUAivGjvdp0Fbn442roGWSwp_x9ao5MkZhZVbGJTVW_nwQJBrwBuI_pwzBlRoygjYx
- NkF5k9JnqojH4fs7ZbonrNqIjGSmgmtrTW5gakMkriok6DwUo3MNB32nywFgmCiTFDq9GQhx8LVM
- D7aEku1VOCYYs_3d.Gt0RI2oeWVTdR6dEreTue0IFXy7vaxPE3.Hr3RdpxF.gUykfLAjkMMXI5Ti
- OoZqsQxeQrghR6_SLjwNp3w--
-X-Sonic-MF: <casey@schaufler-ca.com>
-X-Sonic-ID: 9855f79e-7172-406c-a60d-3dcead3fb672
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic308.consmr.mail.ne1.yahoo.com with HTTP; Tue, 1 Dec 2026 22:42:18 +0000
-Received: by hermes--production-gq1-7c58b65db6-hw9r9 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 6a9dd2a40f012f4387dd5acfb3e86299;
-          Tue, 01 Dec 2026 22:42:14 +0000 (UTC)
-Message-ID: <8122a6f4-237b-4324-af55-980d76a93efb@schaufler-ca.com>
-Date: Tue, 1 Dec 2026 14:42:12 -0800
+	dkim=pass (2048-bit key) header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=ntJ2vrzH
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso114157385e9.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 14:45:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sigma-star.at; s=google; t=1796165116; x=1796769916; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fZvP5btlcHZCTMkidjnltUANqRWVA9IZT+VfFpzajBs=;
+        b=ntJ2vrzHb12eomE8TweoBPvz73f210r7aewzQBFmUl+TV0T6SXFE14Z6pe9wOI2rL8
+         DjUuRBYpITUBu6liDTVWD7Z62M8JcE9hLH+wXIxPlpjNZpphEqPQGHschreoebn1qCar
+         lwxHXIKDqzRrWmAewYIMEYDRoXKa4DfZjm58rolRXnFdvssgWB03DQJSEu0dCl6lE0cA
+         kTqT10jZXGaKHyDWeO/z46amPaGvNs0dCD3jOxa1p5dYn+F7YutWm2qKQTBsyBL1kXkg
+         6Y+paHihKpAJSAoO0U+h7CqCGOXLzmY1Zg+tFADAHwIi0uTF8T46KSMwHZJdw5EA4HdZ
+         fhYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796165116; x=1796769916;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fZvP5btlcHZCTMkidjnltUANqRWVA9IZT+VfFpzajBs=;
+        b=D2J5iz8jk0kAis/mZypFpjLMAGq4vsVp2D7OGmOS1d6Oxpr8+ipiZOkHwlXYluMBJX
+         S9i6C8gn+CrD5iThb/uB75lJvkfPfZQRQozE1FhGOxFBinBGLwOJJkAIEeE9kfE1a6r7
+         w/TdDd8z0s14BeUKNgSpC2JBZrPRkAj4fRJ/5HaFlvol56Mt13ZzQoygm86QG0uldn/L
+         gkvjrAi4ro86NIFkG6uY4DB0RQ1ho83WUGv3WgNMMHHATC+C2bOkw/N3K1NlxGOHDh8Z
+         sbDfwQuUeh1o1SXXP8iFS7NMQz6xw3jV+Eb1z5wyPOACdUzxIW0SbGEbNzDistRMoDu/
+         0Shw==
+X-Forwarded-Encrypted: i=1; AL+hErH4wAhcHn9ZFp6wwSuw9iEL6qrSUFhahMmdgm3gkDqQQQJRk8rHz4pVXnocEHZICJlQUyw7Bmc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/qz9n1LiPOdY1nrpmmrR3SnR14cf4DwcC1S4Fzb5yYk3uZry8Y
+	lOBi9dUcjahJXd9qAGtktO6VSRY988b6k5EPOhzXFsicZN+q580r/+z0nHO5r4AI3cI=
+X-Gm-Gg: AZFdTZcTFEFcStAHeRH7dagiOykRi3bDVitGRYO2foTwwzNN4egX7NhUgnSuTSjf5fW
+	CRO5k2ZPLwK5HPflnej5+Rdsm1K0pDRr0NEl4B56FnfKB2L9pZ0tyzpqcrzR6dvNGV4c4uIU9WS
+	+SmIvTys7eq3IjbBrkWDmuDfJlQ/asQXqLq6U1f71YQ1u1AHXG+3t/ZtlL/7O9YVGYTV6mOkbMM
+	0vvABqQRZO8YfqyK+EZZyDy0He/rgcJRHWcg7WpZch68kplO3X73aN4Z0hzUlrx5OsEZNjl/952
+	UZBhv4VCyGJ81kXTPDAK0ACkXy7RFNo1VGLNZy2K+OmoDMwZBlwwVX2LiqntmHvWjKABn3xm/Zr
+	apEtHNayBcgMYEJlBAO1iCMaEj+KXVSyorskW2KmuGD8Tpc6NBZI6y/VSpex0veXqzMKb5yQ2lT
+	sKgXc8MZGrL7FH8xVChugMoVMyBstm/AK/1CqCC8RjAPBRI1N/Uygo1x6F1mwJ4lWreH2icAa8O
+	o4DWP+HzE+2+ZEhZDCej1FfF637US4EkMv193O/r4vVYR3R8Rb7FSWWJXtlKbvFBGDg4JIIWewa
+	9be4F4LsTTr/Odm52tXKxdXoYL3pbBJFuUuMD1Lx/p9y7D9h5ia+eZoFyB9/mOcVIqQIVg==
+X-Received: by 2002:a05:600c:64c8:b0:4bb:6848:d433 with SMTP id 5b1f17b1804b1-4bb8881d141mr725564475e9.26.1796165113221;
+        Tue, 01 Dec 2026 14:45:13 -0800 (PST)
+Received: from somecomputer (85-127-104-29.dsl.dynamic.surfer.at. [85.127.104.29])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b2c5sm1014413825e9.5.2026.12.01.14.45.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 14:45:13 -0800 (PST)
+From: Richard Weinberger <richard@sigma-star.at>
+To: David Woodhouse <dwmw2@infradead.org>,
+ Richard Weinberger <richard@nod.at>, linux-mtd@lists.infradead.org
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Tristan Madani <tristan@talencesecurity.com>,
+ syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com,
+ Tristan Madani <tristmd@gmail.com>
+Subject:
+ Re: [PATCH 2/3] jffs2: clean up xattr refs in jffs2_del_ino_cache instead of
+ BUG_ON
+Date: Tue, 01 Dec 2026 23:45:00 +0100
+Message-ID: <5hmscKuSR3ughce1aoesBg@sigma-star.at>
+In-Reply-To: <20260501110246.50647-2-tristmd@gmail.com>
+References:
+ <20260501110246.50647-1-tristmd@gmail.com>
+ <20260501110246.50647-2-tristmd@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,71 +104,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] smack: reject relabel-self writes from io_uring workers
-To: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
-Cc: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
- "Serge E . Hallyn" <serge@hallyn.com>, Rafal Krypa <r.krypa@samsung.com>,
- Zbigniew Jasinski <z.jasinski@samsung.com>,
- linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
- syzbot+fa63184795283ac3f842@syzkaller.appspotmail.com, stable@vger.kernel.org
-References: <20260919035351.88453-1-ngocthang2710.1999@gmail.com>
-Content-Language: en-US
-From: Casey Schaufler <casey@schaufler-ca.com>
-In-Reply-To: <20260919035351.88453-1-ngocthang2710.1999@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On 9/18/2026 8:53 PM, Nguyen Ngoc Thang wrote:
-> smk_write_relabel_self() calls commit_creds() on current. When the write
-> is issued through io_uring it runs on an io-wq worker, and io_uring
-> override_creds()es the submitter's creds when they differ from the
-> worker's. commit_creds() then trips BUG_ON(task->cred != task->real_cred):
->
->   kernel BUG at kernel/cred.c:376!
->   commit_creds
->   smk_write_relabel_self
->   loop_rw_iter
->   io_write
->   io_wq_submit_work
->   io_worker_handle_work
->   io_wq_worker
->
-> Even without the override, committing creds on a worker would relabel
-> the worker rather than the submitting task. Refuse the write from
-> PF_IO_WORKER context.
->
-> Fixes: 38416e53936e ("Smack: limited capability for changing process label")
-> Reported-by: syzbot+fa63184795283ac3f842@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=fa63184795283ac3f842
+On Freitag, 1. Mai 2026 13:02 Tristan Madani wrote:
+> From: Tristan Madani <tristan@talencesecurity.com>
+>=20
+> jffs2_del_ino_cache() triggers BUG_ON(old->xref) when an inode cache
+> entry still has xattr references.  This can happen during unmount:
+> generic_shutdown_super() calls evict_inodes() before put_super(), but
+> jffs2_evict_inode -> jffs2_do_clear_inode -> jffs2_xattr_delete_inode
+> only clears xrefs when pino_nlink =3D=3D 0.  For inodes with nlink > 0
+> at unmount time, xrefs survive past eviction, and the subsequent
+> jffs2_del_ino_cache() hits the BUG_ON.
+>=20
+> Replace the BUG_ON with a call to jffs2_xattr_free_inode(), which
+> walks the xref list and frees each entry without writing delete markers
+> to flash.  This is appropriate during unmount since the flash state
+> will be reconstructed by the next mount scan anyway.
+>=20
+> jffs2_xattr_free_inode() already exists for this purpose and is used
+> by jffs2_clear_xattr_subsystem() in the put_super path, but that
+> runs too late -- after jffs2_del_ino_cache has already been called
+> from evict_inode.
+>=20
+> Reported-by: syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3D44664704c1494ad5f7a0
+> Fixes: aa98d7cf59b5 ("[JFFS2][XATTR] XATTR support on JFFS2 (version 5)")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
-
-Applied to smack-next. Thank you.
-
+> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
 > ---
-> Reproduced under QEMU (x86, v7.3-rc3 + 00834fcb20d0) with a small io_uring
-> program: async IORING_OP_WRITE to /sys/fs/smackfs/relabel-self to spawn
-> the worker, a direct write() to change the submitter's creds, then a
-> second async write. Before: BUG at kernel/cred.c:376. After: the write
-> fails with -EOPNOTSUPP and the program completes.
->
->  security/smack/smackfs.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/security/smack/smackfs.c b/security/smack/smackfs.c
-> index a72bc7fabea9..0061220e2d00 100644
-> --- a/security/smack/smackfs.c
-> +++ b/security/smack/smackfs.c
-> @@ -2678,6 +2678,10 @@ static ssize_t smk_write_relabel_self(struct file *file, const char __user *buf,
->  	if (!smack_privileged(CAP_MAC_ADMIN))
->  		return -EPERM;
->  
-> +	/* commit_creds() must act on the caller, not an io_uring worker. */
-> +	if (current->flags & PF_IO_WORKER)
-> +		return -EOPNOTSUPP;
-> +
->  	/*
->  	 * No partial write.
->  	 * Enough data must be present.
+>  fs/jffs2/nodelist.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/fs/jffs2/nodelist.c b/fs/jffs2/nodelist.c
+> index b86c78d178c60..9af269b78b241 100644
+> --- a/fs/jffs2/nodelist.c
+> +++ b/fs/jffs2/nodelist.c
+> @@ -459,7 +459,8 @@ void jffs2_del_ino_cache(struct jffs2_sb_info *c, str=
+uct jffs2_inode_cache *old)
+>  	struct jffs2_inode_cache **prev;
+> =20
+>  #ifdef CONFIG_JFFS2_FS_XATTR
+> -	BUG_ON(old->xref);
+> +	if (old->xref)
+> +		jffs2_xattr_free_inode(c, old);
+
+jffs2_del_ino_cache() can get called under a spinlock, but jffs2_xattr_free=
+_inode() down's a semaphore.
+
+Thanks,
+//richard
+
+=2D-=20
+=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8Bsigma star gmbh | Eduard-Bodem=
+=2DGasse 6, 6020 Innsbruck, AUT UID/VAT Nr:
+ATU 66964118 | FN: 374287y
+
+
