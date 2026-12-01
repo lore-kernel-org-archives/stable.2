@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796153209;
-	b=yVuRfSZrGIKqFvrcgv5OEn9tW4kAQRnjOyxEp4KCB2I5PJeCzzmkDRJk5x308KeZNzOW
-	 ZB5oGFNihJgDL4fH56LCPOCBKcZC4zu/NGYshrwoFC1OpOTxEl6K5vjReoJIfp61hpkW8
-	 Umy7PcwHRp4l7cp9Ud+bCL65SwwbAAjn2EXn0VR6B/F4mas9D53/IVY4SMu995ZG7AkUA
-	 BP5LO4xv68w8i/dmC/pYiFXZhsceEB8zagSobupFNCNcvg2IR47VnmN3cClfmX1jTowkN
-	 CHPHpSnQ12vt//OW6380MQwm+mzFrvlzwp0L6YYqhotujLlWEsK53vAjaOpeWR1brUQ==
+	t=1796153227;
+	b=wbGurtl45xST9cnkyFEI++AS4AIpHZYdSO8Vi8Vz9k3buEpc/Dqj0tf2XuzbUHzYAiPT
+	 hHwZhRQNK9DUi9qRECXDdX3/NVmde6yq3gKx9qnR+kxVzEpMvkhKQR6CFWoVbIiGJ5PYS
+	 aNCi45Doq3oFGrQDV++V8DiIyFbrZJev9y5/a0d3PuCm5Vz+EsZC8sEhswPzBndzgyfD/
+	 D7uGEkj8a6Q9DOS74zL1AwblDln4jjbPIUX9ZDTU68s/y04psLXoHPgmVIGerm9c4AX/d
+	 DGiOS0y4RX/sbD7IYN0R3IGFGkXBdVo+znAhxZ+BaicUYXpvCfqTBQG4oe7tuRNgbXA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153227;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BBl1Jq9afymZRDq7aJkNTopLyF3bUbq2sjG3hs8xcI0=;
-	b=2addtTZB4X3gP8gA+bhgDHdHCNjRm2rcrsT2pLZWWGC7bM98TEYVa93VWv+5Y4LEwGxD
-	 BYl9GaJ6WQG4rTmv+YibMVMT+Mrbv9jNK56CTfl9xCLhy72B5oUNnF58HAjtqRSYbAUlv
-	 Vd1H7m/8feIoOixPMHE7ZXDU121YtYYjfLsFzIhG13h6DBo84130bY1gXOyXkLqeOKsIV
-	 Mmlux/Sgwt2mFHI+pbNncUNlN5xjbRJCV0uMQp9WOL8j74mNyGDkSwxwfQDkjCuOaoG4h
-	 IkSd1MuWr2IMAC/NMeV2BH/OC8+Ovfpy47nAzK2FvHjU1QQdYiciTgx5S26vqOt8CFA==
+	bh=VXUTSPzhoEcGSwSklZojwFJulAitc6ty+H5UC5+khP4=;
+	b=MwndUq6LBJYVvbR6pgdmU9dinpBjd7VEiwXbJV30C68VeS83P/0O9szMSWRpDcRizZCs
+	 uNbkmtKTdD8YxHXYIBB49tb9a28wgH5DquUymWfcfzCXBj82TGjDYG35FjObXlOaAYTFF
+	 jRKc0Vf7lv1WwRX7uXBGCc4FaBib9QCHRoqJDkG8uOXEI81FJR3Fx2HwCjbeRfRWoIzpm
+	 uQ+3m6e0QaOwpkX8A7iiA9DKFCTbXzHNQ0cbKW1HfgMBGfqOCYzJFjgxHy/3cELaab/Gq
+	 tMk+ixa9IT4CgkRHGGQAtlbBVjPiiGlPlUUvJDpYyOIofk4de2o1vbHPs4tBuNWFskg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzDgFI0o;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e49cSPAN;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42497606A31A;
-	Tue,  1 Dec 2026 19:26:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E00606A320;
+	Tue,  1 Dec 2026 19:27:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZzDgFI0o
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e49cSPAN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796153208;
-	b=mUhhy7lOsEHMFeLzTdhsnyolc+pUr0O95cjZJm1eZujqDg7EedeaqelVM/p2KMJTGqDh
-	 8sSOenmirTOrVlf9i0w8Cey0YxO0PHZzjqmtMNsyZwoZyL1ASP3db3JvJyi7uD6+5nPVW
-	 sru6Q5tjAMB+432fdDpvAvyloXIDIhCf6kpcASlRg/feIOf9voD8vCr0cDhYXc3EPtIbF
-	 oQie8hyfCdJT3cHHdO8YOMW5u6eRyGAZgdV91xklDe1PD3/Zkpgl5tRQqUrlO+4HYPinP
-	 bhFMe9zHLlqTOShk0+LnUsa5GCHHl409Sy8AGq8hG/vj8ZTzOW5CKu6g8MkyQv4BlwA==
+	t=1796153227;
+	b=qOg4Ah8NhPA9GvjXSkEVoeRkJs1wY3OLQh/LyKnhWxHZpZEnQ/HRIjSfAQltOIWAZStZ
+	 EKxSkGdMIVLK/xY0STokE9flSflAjoYUIGm6t+unC6NjRvf3urtbb+v3OsCKrgx1L5h/Q
+	 RJq96KBPlyghBwS8pPbJbk7ZK8l6hy/Q3vKNKXgW17wqjf6qTz+5A7Yh6p1zSbedtcJ5j
+	 xSO79Nw+Et/bOlipiQr127adTAzwfdU66k5oqIssOo7nrKjjY7j4AXWVSD5w9mb99kMQ4
+	 Ah08rhO3LQhcqaF60Y3VNwYjQEE4hYScoLxL+OPdkpW8FzYzQNiyTlsP9/44b+Sz20A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796153208;
+	c=relaxed/relaxed; t=1796153227;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BBl1Jq9afymZRDq7aJkNTopLyF3bUbq2sjG3hs8xcI0=;
-	b=03yQEwdKjVMIif7//Js8wwGGjQ/5WwEf5vAtdoHucNEqJKRHB3yruwKC7dikrhe/0DPB
-	 mU6xRdJZtNp40EH4fz/LFt8mJoyW3uaNmuDoKEJqlJQo5Ju/pxK2pGFQmqpvY+pgF7iRy
-	 oGzW3GEZEQWTDHtnu8jpYBGbB4D2EPQ1DPCCJsEa8ZF9+oo6eCo9mvYYSfi5NsqZyiRG6
-	 Ofmd8OQbB5T/bRDZovSADAybEtVn+u9gBiiChc0jbI3Top9DdOyJQB2qU4u9xhJGUmEoM
-	 Od/2E+rlLg4zonTG+7nkfu/YwSQzCimPLK77g6aaC3x5FxsTZwBbjvYIyBu7sOrWImQ==
+	bh=VXUTSPzhoEcGSwSklZojwFJulAitc6ty+H5UC5+khP4=;
+	b=qDrLzKAdVUfFWkutwArQR7rGE0ZUAvYn/dup2cmxE6uDNGzJIzQl/V0x/BLZvoOCYHkg
+	 7RA1oupsSHJV31e0x3bNvFby5pXOdQ494vlN1FtHjNBCYMObe4mWW2Ip/pUqEwNcsVg6O
+	 foPXzByFJrkPkpBmE/WYxFUIObC0wYneJEJBMKnqMu0tYyXL5GfH1I+z7DEhjJrRukNDU
+	 uJ1eaGYudv26DeJk1UIRekQzGECfJoNKxFaQbOWOupPWIBpp8jpOy0vAfGVLHo2rAxzPX
+	 m/1V5PGzaWSJl8Y3BHWiRx0RJ+DSYAq5b2ZsnrTo9oOiFV3ZmQdW4wq2/uitIcDRQAw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4AB701F00897;
-	Tue,  1 Dec 2026 19:26:44 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 106301F00893;
+	Tue,  1 Dec 2026 19:27:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153208;
-	bh=BBl1Jq9afymZRDq7aJkNTopLyF3bUbq2sjG3hs8xcI0=;
+	s=k20260515; t=1796153227;
+	bh=VXUTSPzhoEcGSwSklZojwFJulAitc6ty+H5UC5+khP4=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ZzDgFI0oNuGxt7biJIO8z6pQZktW+H82G7CKSogGZwgHHmTtPBXRYL6HClh+SXoVe
-	 lBC+IUmHcAO5i203Tc62YP2LdmVXQ2inGPq0DuNw+AqY2e4BOHh2u8/fq6WtprqnMy
-	 lXVFm3Vj2VZtv+FOljVZwPNfuOhHnnPP79gBIVK71snjwFLTVyQX8RoqpJeLdmeisY
-	 Zq7eRwCWMLjHWTZ/BvsgBde9x8vUvI3WFI2tCD6pTA8iDd4MfU0ld21WIQp8WxGIAs
-	 xB3vFOuBYkH5PqaPezUW636o3wFFR9hX2YJoa0/eG3VKxewXo85IVCTNbbeM4uvsAn
-	 B/LFX0gtXwIvA==
+	b=e49cSPAN5VcIf4eH+OjTddvw/0AHVmQ+FhV+Srnc6ajDV7MIydK1VIytmflDZWRuH
+	 jO7okpCXyecPKHFKaYRBXVpFwDlkN9HSLd1l/SP6woIGV6W2g/c8xeCkJQ1ABtj3I+
+	 HW+S76g7EcIRWsHE6Zbyunx7/ebtQKVNr3j33lts/ba+X7+GyIt/2mSq88GT4tz5tZ
+	 eJCyNf/DQDEJ9fDx2/IVfFnU4SSq4Z1XverT+zYItkv7nXU7s7xyEz8nvPjkmUEFoI
+	 wFpio5GqFLbsNWXmnh06bCFL85b7+INUF46nCYhQw3Tk8t9z2WgKDzN0lSFwSwh2sM
+	 QjDKFZTvWiOUg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D00F24EF3F;
-	Tue,  1 Dec 2026 19:26:43 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 942FA4F021;
+	Tue,  1 Dec 2026 19:27:04 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:26:40 +0400
-Subject: [PATCH] hwmon: (da9052) Tie the tsiref regulator to the hwmon
+Date: Tue, 01 Dec 2026 23:27:02 +0400
+Subject: [PATCH] iio: gyro: fxas21002c: Get the regulators from the sensor
  device
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -84,23 +84,23 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-lpr-hwmon-v1-1-c9dacf93eae1@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-lpr-iio-v1-1-dd9309a0c65d@mbzuai.ac.ae>
 X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwND3WKjAt2cgiLdjPLc/DzdtCTjNAOTlMTERHNTJaCegqLUtMwKsHn
- RsRB+cWlSVmpyCcgQpdpaALcZVb1xAAAA
-X-Change-ID: 20261201-s2p-lpr-hwmon-fb3f04daaa75
-To: Support Opensource <support.opensource@diasemi.com>, 
- Guenter Roeck <linux@roeck-us.net>, Liam Girdwood <lgirdwood@gmail.com>, 
- Mark Brown <broonie@kernel.org>, David Lechner <dlechner@baylibre.com>, 
- Jonathan Cameron <jic23@kernel.org>
-Cc: linux-hwmon@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ vPSU3UzU4B8JSMDIzNDIwND3WKjAt2cgiLdzMx83UTTRHNzC4tky8Q0cyWgjoKi1LTMCrBp0bE
+ QfnFpUlZqcgnICKXaWgAt38tKbwAAAA==
+X-Change-ID: 20261201-s2p-lpr-iio-a5a7788c9af7
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>
+Cc: Rui Miguel Silva <rui.silva@linaro.org>, linux-iio@vger.kernel.org, 
  stable@vger.kernel.org, Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153203; l=3185;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153223; l=2173;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=b1HxyKd4eBWdNyAEK9wLgp/41/lir4pmkJUEpmwPVws=;
- b=zpWRajRJFX4ZP7PWMbT9aLQAIWnB6c6PIgUvuo5HsegkNB/LW5+rMIwWc0X5sfsKubCNC8DQe
- 9YkxIxrzjK8DEvArfwejrQaOn6uOOkoXXcGYewQfURjokQWBm/x9Y/t
+ bh=LpkPQBUeDO+D8i8kLdIy0poJiSFdmKi/uYb27Ugl8jk=;
+ b=tlqtTTnE9Hd5nlIUH3pxOVHwMS6mz15FQYnHyKn9yf+LLaX91D3KpujOeXms6EnLToN3eD43g
+ psxjBrW7WO2CnIyWJeh67HMFB8Aor/53eHeKMRni/QNFyPTytV9ppMf
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -111,21 +111,22 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-da9052_hwmon_probe() calls devm_regulator_get_enable_read_voltage() on
-the parent MFD device, because the tsiref supply is described in the
-PMIC node. The reference and the enable then belong to the parent and
-are not dropped when the probe fails later or when the hwmon driver is
-unbound. Every new bind enables the regulator once more.
+fxas21002c_regulators_get() passes dev->parent to
+devm_regulator_get(). dev is the I2C client or SPI device, so its
+parent is the bus adapter or controller. The vdd-supply and
+vddio-supply properties of the sensor node are never used, and the
+regulator references are added to the bus device. They are not
+dropped when the sensor driver is unbound or its probe fails, so each
+probe adds two more.
 
-Look the regulator up on the parent, but enable it with the plain
-calls and disable and put it from a devm action of the hwmon device.
+Pass the sensor device.
 
-Fixes: d72fd5228c9f ("hwmon: (da9052) Use devm_regulator_get_enable_read_voltage()")
+Fixes: a0701b6263ae ("iio: gyro: add core driver for fxas21002c")
 Cc: stable@vger.kernel.org
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
-The tsiref regulator stays enabled after unbind or a failed probe,
-and every bind enables it once more.
+The supplies are looked up on the bus device, so the sensor's own
+supply properties are ignored and references leak on every probe.
 
 I found this with spec2patch. I model-checked the probe and remove paths
 of the driver with CBMC against formal specifications of the kernel APIs
@@ -135,68 +136,31 @@ code. I also checked lock usage separately. With the help of an AI
 coding assistant (Claude); I reviewed the analysis and the fix.
 Compile-tested only, not tested on hardware.
 ---
- drivers/hwmon/da9052-hwmon.c | 37 +++++++++++++++++++++++++++++++++++--
- 1 file changed, 35 insertions(+), 2 deletions(-)
+ drivers/iio/gyro/fxas21002c_core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/hwmon/da9052-hwmon.c b/drivers/hwmon/da9052-hwmon.c
-index a795b71c54f6..428da8022695 100644
---- a/drivers/hwmon/da9052-hwmon.c
-+++ b/drivers/hwmon/da9052-hwmon.c
-@@ -391,6 +391,40 @@ static irqreturn_t da9052_tsi_datardy_irq(int irq, void *data)
- 	return IRQ_HANDLED;
- }
- 
-+static void da9052_tsiref_disable(void *data)
-+{
-+	struct regulator *tsiref = data;
-+
-+	regulator_disable(tsiref);
-+	regulator_put(tsiref);
-+}
-+
-+/*
-+ * The tsiref supply is a property of the parent node, so look it up there,
-+ * but let this device own the reference and the enable.
-+ */
-+static int da9052_tsiref_enable_read_voltage(struct device *dev)
-+{
-+	struct regulator *tsiref;
-+	int ret;
-+
-+	tsiref = regulator_get_optional(dev->parent, "tsiref");
-+	if (IS_ERR(tsiref))
-+		return PTR_ERR(tsiref);
-+
-+	ret = regulator_enable(tsiref);
-+	if (ret) {
-+		regulator_put(tsiref);
-+		return ret;
-+	}
-+
-+	ret = devm_add_action_or_reset(dev, da9052_tsiref_disable, tsiref);
-+	if (ret)
-+		return ret;
-+
-+	return regulator_get_voltage(tsiref);
-+}
-+
- static int da9052_hwmon_probe(struct platform_device *pdev)
+diff --git a/drivers/iio/gyro/fxas21002c_core.c b/drivers/iio/gyro/fxas21002c_core.c
+index a88670207cec..aa12783579c1 100644
+--- a/drivers/iio/gyro/fxas21002c_core.c
++++ b/drivers/iio/gyro/fxas21002c_core.c
+@@ -912,11 +912,11 @@ static int fxas21002c_regulators_get(struct fxas21002c_data *data)
  {
- 	struct device *dev = &pdev->dev;
-@@ -413,8 +447,7 @@ static int da9052_hwmon_probe(struct platform_device *pdev)
- 		device_property_read_bool(pdev->dev.parent, "dlg,tsi-as-adc");
+ 	struct device *dev = regmap_get_device(data->regmap);
  
- 	if (hwmon->tsi_as_adc) {
--		tsiref_uv = devm_regulator_get_enable_read_voltage(dev->parent,
--								   "tsiref");
-+		tsiref_uv = da9052_tsiref_enable_read_voltage(dev);
- 		if (tsiref_uv < 0)
- 			return dev_err_probe(dev, tsiref_uv,
- 					     "failed to get tsiref voltage\n");
+-	data->vdd = devm_regulator_get(dev->parent, "vdd");
++	data->vdd = devm_regulator_get(dev, "vdd");
+ 	if (IS_ERR(data->vdd))
+ 		return PTR_ERR(data->vdd);
+ 
+-	data->vddio = devm_regulator_get(dev->parent, "vddio");
++	data->vddio = devm_regulator_get(dev, "vddio");
+ 
+ 	return PTR_ERR_OR_ZERO(data->vddio);
+ }
 
 ---
-base-commit: 32a9f95f4fd42a0b7c0b750597e68175948fd3d0
-change-id: 20261201-s2p-lpr-hwmon-fb3f04daaa75
+base-commit: 23c47e17ad8c18057f17be2a5beeccde9b5ca112
+change-id: 20261201-s2p-lpr-iio-a5a7788c9af7
 
 Best regards,
 --  
