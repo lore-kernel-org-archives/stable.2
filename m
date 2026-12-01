@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145824;
-	b=NkMh6nsqe4EvIB7Bu+0KMlU9MsDT3ZBKFpP6r6zh16RT+EFFV7bQnZp2KrFIbshPsA9v
-	 Iy1qFxCkwlN1RY0vyOzh/t8oUezIs6YlK4ugumG/HBMyfRPa4yPnHLkiab+ydKoS4ycoV
-	 JwdS+8DJu56v4Y7aKcs/8cXyA3L+UPLlkhid/RYQZBhx6QZrT/OX8zAoLIHZT5RWZomxN
-	 ohz2Hw+bZLXnUBldLkxb62zfTFUkYZoP179kVdjZ/8zv9RWzJ18nX/BlucMX3XVCIYt/J
-	 WdksMGySp3GA+y7qQbOCpboViqDke0aqjZhwDyBSPCTWCPFG1ADtb8vmvU3EOH/lPTQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145824;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AyUG9gu+hmnFVbMMWfb+vwn/Mn7sdWo5x2neojrw8NI=;
-	b=CFzCaA08U28UvBiD1Nobi7coNY6XDnBg9Xd3269I3zoTAaN9R43spPrz1CVqvnyMOs5n
-	 LSXvlxP8WbKGoVi6XjyompkyeHyNwQD3tUiYg7n6PknbsImggvvo2sFxIClKwZT4/qTrR
-	 j/bjRN8c117qPnQAEaV/gzr68g938Yv17RNF9R+4YErDKQm7Xju9d+ouqI8RAEcItWcrm
-	 vpceqn7QlU20Ph/nhjkB2IyVyIHuUEERE67vQbfzRMbO5Pi6o16YpO9Hu0UEukIY18CeU
-	 thTYlZ0bzzoO2KbY4czJqd4VMkGYaL2Zmdtc1xyi+M17A+L/OGsUBozomCEmHElhZ2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQNVav2j;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796146180;
+	b=fa3wqk75mqXoYiItvWRx11U+26WFvGS4gfDCUYj3fNfeC+az/JLSIor5B2fm49bvPqiz
+	 vq6twcJw4T1ckLi3CUWiJWlH4b3IvuVmVzBZaSe0edvZ0LBHtGrVAsFIBvPjE5+XV80xj
+	 bGwbq8ke/mnyiHN1kto+gACbMRpyxpcpknsecth4xFhRwowaBfrVf0odugSWVHZIV/3ZC
+	 b/A7tJ63ssJjal2K+frOapSG04vcRoU2cezzKDgTgoDioQaQ59RlrtoC82cTCB0/5nDk1
+	 FPbW/ZJ5ZYC0h6NfIy4n/TlK/YhxZaJ85YkbgxkkfC3GbtaS48PusfnTlcTt/z/rUDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146180;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CS+lv1pHnts2e5qIKqoYPsBwPqdbObgyYdHkFdZctkc=;
+	b=ozTZM3KPGGtQlcIzLhEJKaGE7m7ewE8HB8MBZcfnkzWob5Vfz7eflg7Dhyt+BK9im9PU
+	 9gIjDGYNEFaQVFMRvs+48byUwsnNqLahpl4CbXGTaMILl8Z2WbK2uwlqc51yOzWy4dMIJ
+	 hTrqW19zzD9bWvOeA3KY7LkN+bpjS024q9pZxfaBe0CwMYYPWG3V+uA9g8oNKBBrHQxcN
+	 GJj25KvWy6RJYinhERkBb+5wPvZXGNCsPt9HsVk1SbBdrHxqJ1taxs48sO4JO6Lns/gAE
+	 88ehk1SZR7VV+QHm/fR2I98ult290Su+PUwd238TPFPnGb7mt4db41MgbZGp67FRIOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKPTFXfY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0285606A325;
-	Tue,  1 Dec 2026 17:23:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E54B8606A31A;
+	Tue,  1 Dec 2026 17:29:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQNVav2j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24DAA1F008A0;
-	Tue,  1 Dec 2026 17:23:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKPTFXfY
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796146179;
+	b=dUpr7Bznq9LS3pj751fd2DW/xgvkgm1fs7tiRyJr0Y5wjq72m80Gv3kCl6zpXVrfA5HO
+	 ruh2N+JMYQ49L5dmU9/DDi4zTXbr8ZfBMl3t1WlX/L/v9d0vsrE5V5euEOHa2TZvti1nh
+	 5bpvYe6VVhqy9UfikWGqLtnshFVLlKWSsTHuspNsc2Pei6Gifw2JGYy0DosFBXg3nUE1+
+	 Uw+XhbAPH6jbwX3rNfYU+1ZRfzkSDG2Z4iPUgvrmJv3b9yzJcudpgFBqjl5AVD9cP18+R
+	 Wi1wSVzghjnR6mOfInz7bdGMVVu9Z1gUs06bnuVjsVf7jzSUVOhYORVhaU9UqrRSA6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796146179;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CS+lv1pHnts2e5qIKqoYPsBwPqdbObgyYdHkFdZctkc=;
+	b=2Q/4VtyYKwPIINVW0Wrbx61r5GznUwFEI1/iuOvet4jEP0xNMoRvK0rxcNZNsGozLzJD
+	 VGWucbuIn9JLWhiX4JGjtPj5RpKQfrjGCuTqNRCutnJxI62Q+GJ4b6qdrrgmI803+rSvZ
+	 5xSrPEXpuTbujM9OJ6QjlnOe+04auk7Z05RQoSBCJ+ECoB5+IkaglJ3tAaoSf5A7iCWQC
+	 o+vQy0VsZBHzTuq0nssoLfmup8BEDP6QNi7/yhdW2ERKGGoo0f63mOyI9nxqnKsofEjpQ
+	 9Qycai8+QNzI8YodN8VqdaDdheadnm2M9FPgFn90pxLkFQCdrHjgyG05T8RTPf+2tFg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AD87C1F000C1;
+	Tue,  1 Dec 2026 17:29:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796145824;
-	bh=AyUG9gu+hmnFVbMMWfb+vwn/Mn7sdWo5x2neojrw8NI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oQNVav2jkSJ8oHPqnRoIV3cnP7vyDQxYydLW2QbJaBRQDgmmhHSMmyPBNknI7I0QW
-	 XsdDcKI6GZTfOqy0P2zy2GGwziyp3oBQZVOPXaieJspwaaTKfSVLF39Zkdjtd0I/hH
-	 JboWsQ3O9sBc65gJS8QonRxBfWzhrjUruHQMd7LICqgdi5o4BhuOpwkjcU6BeW2LAh
-	 mIfnMaKRjWs8PmnAqx2YvesCw7kSle6gdy3S9CivhEjV2SWX0IbtrPpnt7YuETO+6g
-	 RGwpgpiJKmvD0aDfhpwSybwRvHKDuM5QUNdHQeI5/AlkdN8GKH4cjQnhFy0p1mHLbt
-	 UeO8qD02jzvuw==
-Date: Tue, 1 Dec 2026 17:23:42 +0000
-From: Yosry Ahmed <yosry@kernel.org>
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 2/3] KVM: x86/pmu: Always defer PMU reprogramming on SVM
- nested transitions
-Message-ID: <aw8B4sRhtLpqM9mF@google.com>
-References: <20261125182703.1694998-1-yosry@kernel.org>
- <20261125182703.1694998-3-yosry@kernel.org>
- <aw8AaM0HwfvUINaL@seanjc-mac.roam.internal>
+	s=k20260515; t=1796146179;
+	bh=CS+lv1pHnts2e5qIKqoYPsBwPqdbObgyYdHkFdZctkc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kKPTFXfY36Ty0nm23YaMwdwmtWr7LlzGM0vUxhKOCJR/arIuVp/7l6QS2RtByt/wv
+	 gyKW23jCzkpTPaNqg5q6PBmsFa7XCJlz1zi9tLSRAkTju1zL9K9xl8S8nKjCb9dhQl
+	 rOPUKPRbkDMoRQJ+OUaC5/J9zl1rAHQ2+8n79IrtdNtUKgSYR7yD+I7n6HcN4lW+zl
+	 iXoCi/0BFJ2lDFgbJTFFheqKd8ubCGKBg8TmC0ZXWtC0o+AUpG+Xl4HDC1NvZ8Ukq6
+	 8puxXTtQOaVoISvtMyryS5CpXLqsB2Qee/vNl6xDXLJpgRfkozvc6JqXgxI7u1swmP
+	 FDzEYqORyCdZw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 05D844EEE0;
+	Tue,  1 Dec 2026 17:29:38 +0000 (UTC)
+From: Birk Skyum via B4 Relay <devnull+birk.skyum.pm.me@kernel.org>
+Date: Tue, 01 Dec 2026 18:29:37 +0100
+Subject: [PATCH v3] Bluetooth: hci_qca: Reset the in-band sleep state on
+ power off
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,130 +83,153 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw8AaM0HwfvUINaL@seanjc-mac.roam.internal>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-bluetooth-hci-qca-ibs-reset-v3-1-87a25a8dc998@pm.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBAF0KuUWTuQRLHiVcRFkn7NiDSaSYtQe
+ vdGXb7NW0hRBErnbqGCWVTy2LDfdRSTH+9gGZrJGXe0zlgOzwk155o4ReF39CxBuUBR2Z48Ag5
+ 9742hNrwKbvL57Zfr3zqFB2L9lrSuG5qSp0N/AAAA
+X-Change-ID: 20261201-bluetooth-hci-qca-ibs-reset-18aebe477a00
+To: Bartosz Golaszewski <brgl@kernel.org>, 
+ Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Vladyslav Tymoshchuk <tvlad744@gmail.com>, 
+ linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Birk Skyum <birk.skyum@pm.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796146177; l=5419;
+ i=birk.skyum@pm.me; s=20261201; h=from:subject:message-id;
+ bh=Q32ngvuAKUpFTwVoU77Hwr3o0ZoAzLgPmB+GBsve7Bc=;
+ b=g1Il8H3O1EOL9UwQ93ZjtR5/6hfR1GfmWgwSpABkg6hEB31DwiQLdfHTdY8dPCdzqSK343PKD
+ 3TzIs1pQjBQBO1jOSz0+UevyYfNinBKKsqV0GVhFBQwBARYTIebTaoP
+X-Developer-Key: i=birk.skyum@pm.me; a=ed25519;
+ pk=larBsKApouuUWo4r/sm8B5rrJR9lnlpxuR0Cc29nYu8=
+X-Endpoint-Received: by B4 Relay for birk.skyum@pm.me/20261201 with
+ auth_id=1710
+X-Original-From: Birk Skyum <birk.skyum@pm.me>
+Reply-To: birk.skyum@pm.me
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 09:14:16AM -0800, Sean Christopherson wrote:
-> On Wed, Nov 25, 2026, Yosry Ahmed wrote:
-> > Always defer PMU counter reprogramming via KVM_REQ_PMU on SVM nested
-> > transitions and EFER.SVME toggles instead of invoking
-> > kvm_pmu_handle_event() synchronously. The motivation for synchronous
-> > handling was to ensure to-be-emulated PMCs are updated before
-> > instruction emulation completes, such that instructions count in the
-> > mode they retire in (as per the hardware behavior).
-> > 
-> > However, since kvm_pmu_request_counters_reprogram() now recalculates
-> > to-be-emulated PMCs synchronously, and kvm_pmu_recalc_pmc_emulation() ->
-> > pmc_is_locally_enabled() already accounts for Host-Only and Guest-Only
-> > bits on AMD, VMRUN or WRMSR(MSR_EFER) would correctly be counted in the
-> > mode they retire in.
-> > 
-> > In addition to being a nice cleanup, this fixes an unprotected SRCU
-> > access (and potential UAF) when userspace updates EFER.SVME via
-> > KVM_SET_SREGS[2], as svm_set_efer() ends up calling
-> > kvm_mediated_pmu_refresh_event_filter() -> pmc_is_event_allowed(), which
-> > dereferences kvm->arch.pmu_event_filter via srcu_dereference(). This
-> > results in the following splat (with CONFIG_PROVE_RCU):
-> > 
-> >   WARNING: suspicious RCU usage
-> >   arch/x86/kvm/pmu.c:539 suspicious rcu_dereference_check() usage!
-> >   ...
-> >   pmc_is_event_allowed+0x27c/0x2b0 [kvm]
-> >   kvm_pmu_handle_event+0x365/0x880 [kvm]
-> >   svm_set_efer+0x16b/0x1a0 [kvm_amd]
-> >   __set_sregs_common+0x2fd/0x6a0 [kvm]
-> >   __set_sregs+0x37/0xd0 [kvm]
-> >   kvm_arch_vcpu_ioctl_set_sregs+0x3e/0x50 [kvm]
-> >   kvm_vcpu_ioctl+0x53a/0x6b0 [kvm]
-> > 
-> > Fixes: a02a25a65246 ("KVM: x86/pmu: Reprogram Host/Guest-Only counters on nested transitions")
-> 
-> I strongly prefer we fix the immediate SRCU issue and then do the more agressive
-> cleanup.  I don't want to get into a game of whack-a-mole with stable@ backports,
-> e.g. if it turns out there's a flaw with always deferring updates.
+From: Birk Skyum <birk.skyum@pm.me>
 
-Yeah I figured you might prefer this (and called it out in the cover
-letter).
+qca_power_off() cuts the power of the controller but leaves the host
+side of the in-band sleep (IBS) protocol as it was. tx_ibs_state and
+rx_ibs_state are initialised in qca_open() only, so a controller that
+qca_setup() powers on again meets whatever state the last session ended
+in.
 
-> 
-> IIUC, it would be this?
+If that state is HCI_IBS_TX_AWAKE, the host sends the frames after the
+next setup without a wake indication. qca_hci_shutdown() stops both IBS
+timers, but the pre-shutdown command it sends afterwards goes through
+qca_enqueue() and arms tx_idle_timer again for 2 s, so a power on within
+those 2 s finds the state at AWAKE. On a OnePlus Pad 3 (WCN7880) this
+happens with a power off and on within 2 s, and at every boot of a board
+without local-bd-address when user space sets the address right after
+the controller registers. The controller comes back asleep, and the
+first command after it has gone to sleep breaks the link:
 
-Actually what I had was more localized, in kvm_pmu_handle_event(). It's
-consistent with kvm_pmu_trigger_event(), and avoids hiding other bugs. I
-think we generally don't want to hold the SRCU read lock more than
-needed?
+  Bluetooth: hci0: Frame reassembly failed (-84)
+  Bluetooth: hci0: Opcode 0x0c56 failed: -110
+  Bluetooth: hci0: crash the soc to collect controller dump
 
-I can add this as patch #1 in the series for a stable fix, not sure if
-you'd prefer that we keep it anyway or revert it later in the series:
+The timer left armed can also send HCI_IBS_SLEEP_IND in the middle of
+the next setup.
 
-diff --git a/arch/x86/kvm/pmu.c b/arch/x86/kvm/pmu.c
-index ae781bce7d322..e740da2f2a92e 100644
---- a/arch/x86/kvm/pmu.c
-+++ b/arch/x86/kvm/pmu.c
-@@ -662,7 +662,7 @@ void kvm_pmu_handle_event(struct kvm_vcpu *vcpu)
-        DECLARE_BITMAP(bitmap, X86_PMC_IDX_MAX);
-        struct kvm_pmu *pmu = vcpu_to_pmu(vcpu);
-        struct kvm_pmc *pmc;
--       int bit, r;
-+       int bit, r, idx;
+If the state is HCI_IBS_TX_WAKING, the host is waiting for a wake
+acknowledgment, and qca_hci_shutdown() has deleted the timer that
+sends the wake indication again. The setup still works, because frames
+bypass IBS while QCA_IBS_DISABLED is set. Once the flag is cleared,
+qca_enqueue() puts every frame on tx_wait_q and nothing takes it off:
 
-        bitmap_copy(bitmap, pmu->reprogram_pmi, X86_PMC_IDX_MAX);
+  Bluetooth: hci0: QCA setup on UART is completed
+  Bluetooth: hci0: Opcode 0x0c03 failed: -110
 
-@@ -674,6 +674,7 @@ void kvm_pmu_handle_event(struct kvm_vcpu *vcpu)
-        BUILD_BUG_ON(sizeof(bitmap) != sizeof(atomic64_t));
-        atomic64_andnot(*(s64 *)bitmap, &pmu->__reprogram_pmi);
+A restore from hibernation gets there on a Lenovo Yoga Slim 7x
+(WCN7850). The controller has been through a power cycle, while the
+restored kernel holds the state from before the image was taken. Its
+wake indications go unanswered, the commands behind them time out, and
+the core closes the device and sets it up again. From then on
+tx_ibs_state reads 1 in debugfs and Bluetooth stays dead until hci_uart
+is reloaded.
 
-+       idx = srcu_read_lock(&vcpu->kvm->srcu);
-        kvm_for_each_pmc(pmu, pmc, bit, bitmap) {
-                /*
-                 * If reprogramming fails on a transient condition, e.g. due to
-@@ -686,6 +687,7 @@ void kvm_pmu_handle_event(struct kvm_vcpu *vcpu)
-                if (r == -EBUSY || r == -ENOMEM)
-                        set_bit(pmc->idx, pmu->reprogram_pmi);
-        }
-+       srcu_read_unlock(&vcpu->kvm->srcu, idx);
+When the controller loses power, cancel the IBS work, wait for the IBS
+timers, drop what was queued and put both sides back to asleep, which
+is where qca_open() starts. The timer callbacks take hci_ibs_lock, so
+the timers are deleted outside of it. All callers of qca_power_off()
+can sleep, and the work items do not call it.
 
-        /*
-         * Release unused perf_events if the corresponding guest MSRs weren't
+Fixes: 3e4be65eb82c ("Bluetooth: hci_qca: Add poweroff support during hci down for wcn3990")
+Cc: stable@vger.kernel.org
+Co-developed-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+Signed-off-by: Birk Skyum <birk.skyum@pm.me>
+---
+Changes since v2:
+- Rebased onto bluetooth-next (e0e943a9d) after the qca_serdev refactor
+- Dropped Assisted-by: trailer per Bartosz Golaszewski's review
+- No functional changes from v2
+- v2: https://lore.kernel.org/r/20261014180201.57109-1-birk.skyum@pm.me
 
-> 
-> diff --git a/arch/x86/kvm/regs.c b/arch/x86/kvm/regs.c
-> index 3621f1a47d37..36e518df017b 100644
-> --- a/arch/x86/kvm/regs.c
-> +++ b/arch/x86/kvm/regs.c
-> @@ -577,7 +577,6 @@ static bool kvm_is_valid_sregs(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs)
->  static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
->  			      int *mmu_reset_needed, bool update_pdptrs)
->  {
-> -	int idx;
->  	struct desc_ptr dt;
-> 
->  	if (!kvm_is_valid_sregs(vcpu, sregs))
-> @@ -589,6 +588,8 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
->  	if (vcpu->arch.guest_state_protected)
->  		return 0;
-> 
-> +	guard(srcu)(&vcpu->kvm->srcu);
-> +
->  	dt.size = sregs->idt.limit;
->  	dt.address = sregs->idt.base;
->  	kvm_x86_call(set_idt)(vcpu, &dt);
-> @@ -611,13 +612,9 @@ static int __set_sregs_common(struct kvm_vcpu *vcpu, struct kvm_sregs *sregs,
->  	*mmu_reset_needed |= kvm_read_cr4(vcpu) != sregs->cr4;
->  	kvm_x86_call(set_cr4)(vcpu, sregs->cr4);
-> 
-> -	if (update_pdptrs) {
-> -		idx = srcu_read_lock(&vcpu->kvm->srcu);
-> -		if (is_pae_paging(vcpu)) {
-> -			load_pdptrs(vcpu, kvm_read_cr3(vcpu));
-> -			*mmu_reset_needed = 1;
-> -		}
-> -		srcu_read_unlock(&vcpu->kvm->srcu, idx);
-> +	if (update_pdptrs && is_pae_paging(vcpu)) {
-> +		load_pdptrs(vcpu, kvm_read_cr3(vcpu));
-> +		*mmu_reset_needed = 1;
->  	}
-> 
->  	kvm_set_segment(vcpu, &sregs->cs, VCPU_SREG_CS);
-> 
+Changes since v1:
+- Cancel both IBS work items and wait for both timers before the reset,
+  with the timers deleted outside hci_ibs_lock, and flush after that, as
+  the Sashiko review of v1 pointed out (Vladyslav)
+- Describe the AWAKE trigger next to the WAKING one
+- Add Fixes: and Cc: stable
+- v1: https://lore.kernel.org/r/179163212446.46972.2306254853726299632@pm.me
+
+Testing notes (carried from v2, identical code):
+- Vladyslav tested this patch on a OnePlus Pad 3 (SM8750, WCN7880): in
+  five quick power cycles, four fail without it and none with it [1].
+- On a Lenovo Yoga Slim 7x (X1E80100, WCN7850) with v7.3-rc7, debugfs
+  reads tx_ibs_state=2 and rx_ibs_state=1 after power off on stock and
+  0 and 0 with this patch.
+- Compiled cleanly on arm64 against bluetooth-next with W=1.
+
+[1] https://lore.kernel.org/r/20261014162025.3733-1-tvlad744@gmail.com
+---
+ drivers/bluetooth/hci_qca.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index d51db761f..835874260 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -2265,12 +2265,25 @@ static void qca_power_off(struct hci_uart *hu)
+ 	bool sw_ctrl_state;
+ 
+ 	/* From this point we go into power off state. But serial port may
+-	 * still be open, stop queueing the IBS data and flush all the buffered
+-	 * data in skb's.
++	 * still be open, stop queueing the IBS data.
+ 	 */
+ 	spin_lock_irqsave(&qca->hci_ibs_lock, flags);
+ 	set_bit(QCA_IBS_DISABLED, &qca->flags);
++	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
++
++	/* The controller loses the IBS state with its power and comes back
++	 * with both sides asleep, as qca_open() assumes. Stop the IBS work and
++	 * timers, drop what they queued and start over from there.
++	 */
++	cancel_work_sync(&qca->ws_awake_device);
++	cancel_work_sync(&qca->ws_awake_rx);
++	timer_delete_sync(&qca->wake_retrans_timer);
++	timer_delete_sync(&qca->tx_idle_timer);
++
++	spin_lock_irqsave(&qca->hci_ibs_lock, flags);
+ 	qca_flush(hu);
++	qca->tx_ibs_state = HCI_IBS_TX_ASLEEP;
++	qca->rx_ibs_state = HCI_IBS_RX_ASLEEP;
+ 	spin_unlock_irqrestore(&qca->hci_ibs_lock, flags);
+ 
+ 	/* Non-serdev device usually is powered by external power
+
+---
+base-commit: e0e943a9dbcd7675652e2900d09e8595f28f724e
+change-id: 20261201-bluetooth-hci-qca-ibs-reset-18aebe477a00
+
+Best regards,
+--  
+Birk Skyum <birk.skyum@pm.me>
+
+
