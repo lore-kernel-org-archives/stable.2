@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111229;
-	b=zSWKWa2Rv8ipPtcMrJFiycTdpO3fF1Eo0awKFG+/tAu1O7DiQzzNA7k/KccxsVhSu2jq
-	 0ZMnvvTVTMf7g5LxC/ssk+7eTIEY2heW8KGBoRVCZ9eQOkiCB79aqQdNclY343FpFPBih
-	 ZX3RZbnMHor0MulGhuunY8nOC/GAdM4+yWmWUxdL/SaNSNbyzsKxb1RmjSm/rQt8TQ3v4
-	 kCK7rJ+M5xkd4NGt2IfvA4Ct9p8PLXHbF4nntfynirL5LTgxNfuBGz7VQx19MKQ26ZDNJ
-	 zZ3yZH1j7FQlqm45rSqksCqsc2JsX0WehBtOqowCfX8pLrHlIRIhHiBYzBqNprhbkDg==
+	t=1796111303;
+	b=heyd6mPDxQZ4JORph/bSvhZo23y2+AtC+oV2rFY1sUzvuDxVft33uR8T6I5KzpT4bkGe
+	 pxiNS3yFbSM34pgRXOZjGGdUBB42hQc39n1/7wu0uPGpBlvcfR7HO2S4Uj0zAcM3/n23Q
+	 6WALI80Y1+J0rJmbzumlnKQtKRrCCu9IXakzjuWcpVwep2EVXvm3TN53XWRarJhocK6gu
+	 SAgQpiC+j47X7fEmXRrz/m8CAfTXYBt65FOrwvbVnYkAQDf0GXjGVn9pCNNvnSNPhf54I
+	 WnJU9l8o/npg1ipIX4fF43u1QD9nf3QORp8OTkPv4uexWWexIrXrBD0mmVp6EEVuHUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111303;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DTVaXjhs5gdAsXVZFv9GAIPmU8OePOkJQhNa92fm3bQ=;
-	b=47eCHGdAkkUPrnotLxMuAtuvs16goCd2dXUBq5hm46BNHPtAyNmE13Y79JhmO2/S85jX
-	 LWyN2nHpDuzBQVcTVUS+bkSA/lsCEHAj9IXWuKqPhaY2tiOceDeAbv9zBNWGH+E+NNXrk
-	 5nGvWK+n0xok6C4Rro3lCtJTHT5IwmyxOzVb/MyRj+ZIF1h81/e46s4WonT5kkjU4cTt4
-	 zDVwfUV+c1UrVjaraGhYstFR31WrHlALWDczpHTwpm2Z8irTaUEhDy1RxXQJEf7TFDT+n
-	 Ahp1NHB65AYs8AeQ90kuTxiV4CQ6dRpeu2+w3tmKeVqOMoV2KfsX1+vGe0Dw5JCcKHg==
+	bh=4Nvif/zy8nXwMzdlXpzWNmPVYu5po1CWs69prlB54yA=;
+	b=1mgVzf+Z4yR5yjbThCRr+heqNILYCJyg2M4kNouySS/W2D0Q/fkagHP86qfMvxFrjxCU
+	 j7a3Cd6fnVAttHkROllG7HyGZFJ54e2I+g7yl96s56TKBkmtk3dnZtHegxjMQhxc/Z1Ao
+	 I1ZgSbcjfSp+HrSbDssx5hInUwGC+4WRyQ8KXRFKGVMsZG3i5pUajgJSUxITrz5D6V34h
+	 UbhgM6AWeF8fnpqN9Aw/Z0Q+yVoWpbQWCiC1gu9nE7TTqpErn5OKOoDAikgvM9oqI/aLR
+	 tjicpCZS/5UVo1rq59cv1S1ixN4gmRBs5HmJOOxFJPEQnMMcKxur2yHnqxOuVQlnhXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGaZ1oAX;
-	arc=none smtp.remote-ip=95.215.58.231
-Received: from mta1.migadu.com (out-231.mta1.migadu.com [95.215.58.231])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FP91WoVu;
+	arc=none smtp.remote-ip=91.218.175.110
+Received: from mta0.migadu.com (out-110.mta0.migadu.com [91.218.175.110])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C0F606A325
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 07:47:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2C0F606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FF2C606A333
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 07:48:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FF2C606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGaZ1oAX
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FP91WoVu
 X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=U38oYndYil2ULITTdIg/oomXGjuTbOBTinLWcIevMGM=;
+DKIM-Signature: a=rsa-sha256; bh=mpVQuChkSuXh+ZwlF2xIGNECJvmjaO61XAtxHhPKcik=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796111225; v=1; x=1796716025;
- b=XGaZ1oAXiK+Ypmg8I2y+RSZw1vEeGsyyMBRlu+4EwBlkYS4W/1NNVfBzCgVeFRZTtR/fl77f
- B0gukdXxF15C9WBFOvpZ7/VB4M1l5vHVQUWstgIjiqNrWAFQqXYtpreCZu2ncWN1OLucFcjIq9+
- sjDvv8XbNEngmDSbMmrBgoS0=
+ t=1796111299; v=1; x=1796716099;
+ b=FP91WoVu8PYnHhxoYvStfMwL9Pg6BaxxVFOXSPv91wD4Q22JBvYwJsEvaR+RzdySOSUu7F8g
+ c7MqaPLmFv05tm1vVduHMUBFINf6JPK1vB4NhaK94cyOpEx1QPaBpCT4+rmY7G1Wb2XYBnIrOyg
+ ydZXdryEZ3cPPJf1Y8JP/GlI=
 X-Envelope-To: stable@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 4db61732b2d6be8e;
-	Tue, 01 Dec 2026 07:47:05 +0000
-X-Mizu-Trace-ID: 4db61732b2d6be8e
+Received: by mta11.migadu.com with ESMTPS id cdc97c29fbcdc953;
+	Tue, 01 Dec 2026 07:48:19 +0000
+X-Mizu-Trace-ID: cdc97c29fbcdc953
 X-Migadu-Flow: FLOW_OUT
 From: xu.xin@linux.dev
 To: xu.xin@linux.dev
@@ -56,9 +56,9 @@ Cc: akpm@linux-foundation.org,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	stable@vger.kernel.org
-Subject: [PATCH v5 1/3] mm/ksm: do not inherit ksm_zero_pages counter or PTE markers on fork
-Date: Tue,  1 Dec 2026 15:46:53 +0800
-Message-Id: <20261201074653.540214-1-xu.xin@linux.dev>
+Subject: [PATCH v5 2/3] selftests/mm: fix false-positive and racy KSM fork test
+Date: Tue,  1 Dec 2026 15:48:05 +0800
+Message-Id: <20261201074805.540729-1-xu.xin@linux.dev>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261201074524.539495-1-xu.xin@linux.dev>
 References: <20261201074524.539495-1-xu.xin@linux.dev>
@@ -75,136 +75,95 @@ Content-Transfer-Encoding: 8bit
 
 From: "Xu Xin (vivo)" <xu.xin@linux.dev>
 
-As documented in Documentation/admin-guide/mm/ksm.rst, ksm_zero_pages
-accounts only for zero pages actually placed by KSM.  However, the
-current implementation wrongly accounts for forked zero-page PTEs as
-KSM's contribution, inflating both the child's per-mm counter and the
-global ksm_zero_pages counter.
+Currently, test_fork_ksm_merging_page_count() passes wrongly even if
+fork() fails to reset mm->ksm_merging_pages, because the child process
+calls init_global_file_handles() -> ksm_stop(), which unmerges all KSM
+pages across the system before reading its counters.
 
-Originally, commit e2942062e01d ("ksm: count all zero pages placed by
-KSM") marked KSM-placed zero-page PTEs with the dirty bit for unmap
-accounting, but forgot to clear this marker during fork().  Later, to
-prevent ksm_might_unmap_zero_page() from underflowing the counters on
-child exit[1], commit 4d6fc29f3634 ("mm/ksm: fix incorrect KSM counter
-handling in mm_struct during fork") kept the child's inherited per-mm
-counter and added it to the global counter.
+Fix three issues in test_fork_ksm_merging_page_count():
 
-Instead of inflating the counters, fix the root cause by resetting the
-child's mm->ksm_zero_pages to 0 in ksm_fork() and clearing the KSM
-zero-page marker via ksm_fork_pte() when copying present PTEs in
-copy_present_ptes().  With the marker cleared,
-ksm_might_unmap_zero_page() will not decrement the counters on child
-exit, MADV_UNMERGEABLE in the child will not unnecessarily unshare
-inherited zero pages, and the global counter remains untouched.
+- Drop init_global_file_handles() in the child process so it does not
+  call ksm_stop() and mutate global KSM sysfs state (unmerging all KSM
+  pages across the system) before reading its counters.
 
-[1] https://lore.kernel.org/all/53a7bf3d-843d-4e19-b0a3-cc6852fe72c1@redhat.com/
+- Use '!!' in exit(!!ksm_get_self_merging_pages()) to avoid 8-bit exit
+  status truncation (e.g., 512 pages on 4 KiB systems truncating to 0).
 
-Fixes: 4d6fc29f3634 ("mm/ksm: fix incorrect KSM counter handling in mm_struct during fork")
-Cc: stable@vger.kernel.org
-Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
+- Introduce ksm_pause() to pause ksmd (write "0" to /sys/kernel/mm/ksm/run)
+  before fork(), preventing ksmd from scanning the child and incrementing
+  its counter before it is read.
+
+Fixes: 08ff89b5659d ("selftests/mm: add fork inheritance test for ksm_merging_pages counter")
 Signed-off-by: Xu Xin (vivo) <xu.xin@linux.dev>
 Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
 Changes in v5:
-- Rename ksm_fork_pte() to ksm_fork_zero_pte() (David)
+- Add Fixes tag (suggested by Sashiko-bot)
 
- Documentation/admin-guide/mm/ksm.rst |  7 ++++++-
- include/linux/ksm.h                  | 24 +++++++++++++++++++++---
- mm/memory.c                          |  5 ++++-
- 3 files changed, 31 insertions(+), 5 deletions(-)
+ .../testing/selftests/mm/ksm_functional_tests.c  |  8 ++++++--
+ tools/testing/selftests/mm/vm_util.c             | 16 ++++++++++++++++
+ tools/testing/selftests/mm/vm_util.h             |  1 +
+ 3 files changed, 23 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/admin-guide/mm/ksm.rst b/Documentation/admin-guide/mm/ksm.rst
-index c329ca747b8c..8968ae3f55c0 100644
---- a/Documentation/admin-guide/mm/ksm.rst
-+++ b/Documentation/admin-guide/mm/ksm.rst
-@@ -214,7 +214,12 @@ stable_node_dups
-         number of duplicated KSM pages
- ksm_zero_pages
-         how many zero pages that are still mapped into processes were mapped by
--        KSM when deduplicating.
-+        KSM when deduplicating. Note: on fork(), the child process does not
-+        inherit the ``ksm_zero_pages`` counter, and any inherited KSM-placed
-+        zero-page mappings are converted into ordinary shared zero-page
-+        mappings. Consequently, these mappings are neither accounted for in
-+        the child's counter nor unshared when ``MADV_UNMERGEABLE`` is called
-+        in the child.
+diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
+index 135191f99962..b871d5656688 100644
+--- a/tools/testing/selftests/mm/ksm_functional_tests.c
++++ b/tools/testing/selftests/mm/ksm_functional_tests.c
+@@ -668,10 +668,14 @@ static void test_fork_ksm_merging_page_count(void)
+ 	if (map == MAP_FAILED)
+ 		return;
  
- When ``use_zero_pages`` is/was enabled, the sum of ``pages_sharing`` +
- ``ksm_zero_pages`` represents the actual number of pages saved by KSM.
-diff --git a/include/linux/ksm.h b/include/linux/ksm.h
-index 96a4f8e31d13..171e7bda1146 100644
---- a/include/linux/ksm.h
-+++ b/include/linux/ksm.h
-@@ -31,6 +31,16 @@ void __ksm_exit(struct mm_struct *mm);
-  */
- #define is_ksm_zero_pte(pte)	(is_zero_pfn(pte_pfn(pte)) && pte_dirty(pte))
- 
-+/*
-+ * Strip KSM information from the PTE for the child to simplify
-+ * ksm_zero_pages accounting, and to indicate each deduplicated zeropage
-+ * only once towards the user.
-+ */
-+static inline pte_t ksm_fork_zero_pte(pte_t pte)
-+{
-+	return pte_mkclean(pte);
-+}
-+
- extern atomic_long_t ksm_zero_pages;
- 
- static inline void ksm_map_zero_page(struct mm_struct *mm)
-@@ -56,11 +66,9 @@ static inline void ksm_fork(struct mm_struct *mm, struct mm_struct *oldmm)
- {
- 	/* Adding mm to ksm is best effort on fork. */
- 	if (mm_flags_test(MMF_VM_MERGEABLE, oldmm)) {
--		long nr_ksm_zero_pages = atomic_long_read(&mm->ksm_zero_pages);
--
- 		mm->ksm_merging_pages = 0;
- 		mm->ksm_rmap_items = 0;
--		atomic_long_add(nr_ksm_zero_pages, &ksm_zero_pages);
-+		atomic_long_set(&mm->ksm_zero_pages, 0);
- 		__ksm_enter(mm);
- 	}
- }
-@@ -94,6 +102,11 @@ bool ksm_process_mergeable(struct mm_struct *mm);
- 
- #else  /* !CONFIG_KSM */
- 
-+static inline bool is_ksm_zero_pte(pte_t pte)
-+{
-+	return false;
-+}
-+
- static inline vma_flags_t ksm_vma_flags(struct mm_struct *mm,
- 		const struct file *file, vma_flags_t vma_flags)
- {
-@@ -113,6 +126,11 @@ static inline void ksm_exit(struct mm_struct *mm)
- {
- }
- 
-+static inline pte_t ksm_fork_zero_pte(pte_t pte)
-+{
-+	return pte;
-+}
-+
- static inline void ksm_might_unmap_zero_page(struct mm_struct *mm, pte_t pte)
- {
- }
-diff --git a/mm/memory.c b/mm/memory.c
-index 3cc4f463615e..d82a21cf06e1 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -1184,8 +1184,11 @@ copy_present_ptes(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma
- 	int err, nr;
- 
- 	page = vm_normal_page(src_vma, addr, pte);
--	if (unlikely(!page))
-+	if (unlikely(!page)) {
-+		if (unlikely(is_ksm_zero_pte(pte)))
-+			pte = ksm_fork_zero_pte(pte);
- 		goto copy_pte;
++	if (ksm_pause() < 0) {
++		ksft_test_result_fail("Stop ksmd from running failed\n");
++		goto unmap;
 +	}
++
+ 	child_pid = fork();
+ 	if (!child_pid) {
+-		init_global_file_handles();
+-		exit(ksm_get_self_merging_pages());
++		exit(!!ksm_get_self_merging_pages());
+ 	} else if (child_pid < 0) {
+ 		ksft_test_result_fail("fork() failed\n");
+ 		goto unmap;
+diff --git a/tools/testing/selftests/mm/vm_util.c b/tools/testing/selftests/mm/vm_util.c
+index 4bab0d3b599b..8caf917d9f7c 100644
+--- a/tools/testing/selftests/mm/vm_util.c
++++ b/tools/testing/selftests/mm/vm_util.c
+@@ -1137,6 +1137,22 @@ int ksm_stop(void)
+ 	return ret == 1 ? 0 : -EIO;
+ }
  
- 	folio = page_folio(page);
++int ksm_pause(void)
++{
++	int ksm_fd;
++	ssize_t ret;
++
++	ksm_fd = open("/sys/kernel/mm/ksm/run", O_RDWR);
++	if (ksm_fd < 0)
++		return -errno;
++
++	ret = write(ksm_fd, "0", 1);
++	close(ksm_fd);
++	if (ret < 0)
++		return -errno;
++	return ret == 1 ? 0 : -EIO;
++}
++
+ int get_hardware_corrupted_size(unsigned long *val)
+ {
+ 	unsigned long size;
+diff --git a/tools/testing/selftests/mm/vm_util.h b/tools/testing/selftests/mm/vm_util.h
+index 8d706f2009fe..21ba6b18c508 100644
+--- a/tools/testing/selftests/mm/vm_util.h
++++ b/tools/testing/selftests/mm/vm_util.h
+@@ -198,6 +198,7 @@ int ksm_set_smart_scan(bool enable);
+ int ksm_use_zero_pages(void);
+ int ksm_start(void);
+ int ksm_stop(void);
++int ksm_pause(void);
+ int get_hardware_corrupted_size(unsigned long *val);
+ int unpoison_memory(unsigned long pfn);
  
 -- 
 2.34.1
