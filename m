@@ -1,80 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1796121055;
-	b=aLXefhLV8CNN/3APSgL1+uUq8ZnROMO9+6J7UiztvitfcAzqRAl4nT9yDD8wncX1DNO4
-	 YZ61Xc/DGPjsemDyWSJR8IzJU2anaoFcOejoVmtuoLO9qjmzE01X3xF1EC7WUUByC3Tit
-	 +/hXvh548s9ITF3CPU4MtrFeK3JL0KggLL6HQzIs9yf2osyCK2vNimRmzMUR+/FpuBHmC
-	 LfJC4zmm9mbCDm70Qmkbu1KswQSxSsDpJhmbGt9JOYKxAylER9NqZZ9hb0nvtRq9Hl6Tg
-	 93JKP+7gIVOGovs2Lb7Auq5WhLurjE8SePPgS1/Uo6bIiOwGGQh9EZpu9HDgQOqfy5w==
+	b=JJ/CUDtjVvfqFD28fQDgA3W9ctgZh547XRSHqWuX3jbBCAQvmElW7DIfng+jedreaOnj
+	 oyOcnysxrtv1uLUMRLJA2/Nl9T73J5EdgtTZW/FpCkRIRMdYQKwgJDmYKW8Xb3BWDQFL3
+	 uNHDXUV5k6qWin6r3fHCmS9qe3kd4CkiK8IsE+ypNynpLyoYQ3IsfKwEZ4BQUotqU2xgr
+	 Uk9LB6JFmn9bGB2P07ZVSopYeft4odHby5xDXB4mV7Om/39imB9avWQWVl6l37PjP+dgy
+	 0hqWgMxvwaIAgpT47fS2GMXTJ1yeu/xrWgMVgdNlhBNRHPoryM2pHzBtNWMm/n7wjqQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796121055;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ZUmqWEWHExz15k/zn+pN093JeUh8pWP9f4QMXklC5mE=;
-	b=O0si+zD7UUod4WsyJkB7N5BHaCc11ThtiLzhxfKPDXoNyJGLnMRcKZ5ZCieLnu1TQfhp
-	 whSlH4PLXybCsXI1WWRaM9lzdkwuUD3M7SY5tctHOAO+CtTcqAuXKyJCUU9BnTA+T2/4w
-	 UP9WohmlOt1dcqP2aMjKFv7UdFFVVhNPLhgb8JNYTbHs+A+DKW25p01bHHcek8ts++OC+
-	 AZbjijXAu9n11P0KvvvqlZATAvLNQG5wyul2sljkv+eEx72sJkQiV5VzK1pTLe83KmcnK
-	 58IK10XalUBZrrYVZ9KMt7TAWxkcCQskSuWwtOAPoY3V3ScDfAL3S1S0bdJC57LG3eg==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=K2+WISazeVm/Pih/tv75pXfZGC3g7n4PocAfladlJoE=;
+	b=nbcI2Fs6vFNSO0FKbu29zeY+rH+WnPjJgSY5M2NyF5sl6QB12ggEOfTFiCjdovWHxgUc
+	 +qL/RvDyt7gvMC1rvoSRI/DzjSfYKpMQcWBAfgQyjcNWHhn8Kjkor+rSHdRj1UVeodDSX
+	 9afNlTqHib30piDnodn1jqZ+zNv36vehuMsy7dnuYTYbOWODJY7tmSu1KWRjtFw2iAEJz
+	 6PAKxNZh7WJXQkEBPX0ADgcR3JPEN4GNxD5cNexCYHbW4r1PuvRjdyKV44JyR/OyM/iTX
+	 +C1MCICbuUoIjHwGmiQIDWXuOTofMNlxvnK5YeMqLGMkKdcuOXjlSoJpm39+DT+Fvtg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tyd4ORyE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcFa5UOE;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02528606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86C5606A32A;
 	Tue,  1 Dec 2026 10:30:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tyd4ORyE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcFa5UOE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796121054;
-	b=KVh11F++FQrXd6sG81+hVXrhd8vPAlftVYvLRIBFQXluGMRCFDzkVHgZ99Ct/5Y17R6H
-	 Y4QuELjp1J9q1d/flrbxjSUd3Gc3NyR7F9QDzUtSkhIbXA/xZ7baA4ATC15Hk2zP8+/F5
-	 YNAh4a3JaoKPMajG6Kz21QhGTUIloLFNjAD3V4gi4I5wR1Z/iu8TP7nslEcjLXo0AMai9
-	 3oQBV9/SXMOdK0QdBGCEdQN3pqM94wIkw5VtBWrcSlTMgVRWo/mzUTsgRXef5oa3AwLmS
-	 /ZS7NYE+QzGeBsnxzGo5HoqEiJwGtFOMwgziJJyMj4v7rY1rUVkIohqTW8gATEOYKlw==
+	t=1796121055;
+	b=whwXDcQvbtR3y2E8OXBHy3Ccb16evCujyaM3IeDmXVUximY3MNuIg05U52l1u0wl8FYr
+	 bzjoNyiyfKrMi6Qq+KvWxXBsneE8VNcEzqKeYwQclaUe1zXzWWn7vXVQDqrNNalQ9JW6x
+	 JX71q7YXmoo7bBZc0ybC3jVbLx1SPTJLmt9qg99+UrKGrvT+6Ic+md6RysoqRGCM61G8e
+	 3DZW1Zm68lICJQRlgCXwV9VY8g5Rb75wqdnHX+n/sLTZvajJP2WW6pHR3+D6dqlah3pN5
+	 TLGqyFKrJThfoF4OlmoL3FpUHB09Yu8QYtHHjf/mLQxIjFJmUTH2gQQiYdGZJvGWRjw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796121054;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=ZUmqWEWHExz15k/zn+pN093JeUh8pWP9f4QMXklC5mE=;
-	b=EQUAdQBmp/83nNoePmF1vLOXF0QYJ5i/d5QZNRhNor5n1kn3viCfjY7ncw8B/c3+DE4u
-	 ERlCVHXspYjfoKXhRh8SDs2BWKBZpx3kpuNMCtQi1ca7LCOI2mifsklrUUp7PBe+B/6XR
-	 m5KrN2GwkDNCNfEd0gCLOzOHEI7nmZQLKJ8TDRO2pcMuaJ4wQEKmHzZgb27ZJyz7oa/Y6
-	 jYHdfkKoQc02xq3ipw6gThe/WxVvGDIOweouwXjWfcAicgZwFrrZB8QNHGznIt6gf6PMR
-	 9dq7KQnYtsP6T4it4lhZzJ8yNtz0BDZ5R1Snn9FBLDt60hHmX9ReOf/2Ow/ZJ3rz6tQ==
+	c=relaxed/relaxed; t=1796121055;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=K2+WISazeVm/Pih/tv75pXfZGC3g7n4PocAfladlJoE=;
+	b=WJKiZYzDB+T8A1qdmxoO3pPjzZPk3vy/KeLLfIY+F5fIwoIi4IjjF6XehZOUz/HPusbD
+	 ZzzYoxt0pmQCSIosj1HKKx3n+Rqh0td2xLv125Qx/8YxysrGkVDcPFo2FAFqoJKwk3YYT
+	 VjIDKtmTYWagxeYWwLt2LfXInEBvoesmluNnAtvD/gx0nJYh47t3lUWDcjyPUd8b2UZji
+	 ijy28UnpaMvIDCfQu0vhSHdspid34Wq2cKpRA3aLVnduXULkU+267fommvH7uKWfncLT/
+	 7cFY21m6YXr7FWv7fdzh6s4bqsUYK92yoMhl1cb4CU2wSWojLdEDkUdJy9tdXNH9HDg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3F71E1F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id 813A51F00893;
 	Tue,  1 Dec 2026 10:30:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796121054;
-	bh=ZUmqWEWHExz15k/zn+pN093JeUh8pWP9f4QMXklC5mE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Tyd4ORyEex3kgdnx0787/lMSuhYiVvuMtn7A7Tx4/ybS68fjR9VbmBfxWs34sQHZk
-	 WWf3YGhJaHvWjq3Cz4vhMZf1EtRQ5McKTCKWetZu+SPY9w84WiiiLjcD2urmE4twlO
-	 Q9h93l2rEH2TArNYkqW+8lcIiaqes7r3anpGu7Z56Fy01bJtwUIMf6zMvozWtZ3sgy
-	 rBYxgHuDZ3IEjbuAQdOn5+cEfJduj4KZnflYd8hZA0NKzSDM1AqgsIQjmhBIJpUW9h
-	 uYUFeJ8Jr/ktmY1RmfBuManlIU2IIGYsR0YsfquXAi59Buagsr5WVe8tw6UE+lYa77
-	 /vjd8cEPYye6A==
+	s=k20260515; t=1796121055;
+	bh=K2+WISazeVm/Pih/tv75pXfZGC3g7n4PocAfladlJoE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=bcFa5UOEL9iZ1++wa3HWqFAc4SDxnkAgMSwlesilW88hvrRNb+o6vgcapphwWG41n
+	 Ni1mzEbcWuhRhn/4211+iF/qB2NG+z6WnUFwQZd1Jw5NJnAqUWrx+467dIdwn2BxfE
+	 tsSFiJGjWST8xaotdFV5gYIrVbhr0XrkkTSmtjqtJ4MX6MX2BnTCDhXUolacGXVHRO
+	 5MjpW0I65bA00cTM8NkfuiWI/SCvmLENpeW2onf2I9N/2ey8Ik/jeavQUKwsPPax62
+	 gCI1+U/Hh+bu+b0JITgwh6h1lgmW+MTL1R+C7BAkIvzMOnOiUHWNNF8QQnQ4xlozMo
+	 6t0OI9xvILRIw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B09074ED12;
-	Tue,  1 Dec 2026 10:30:53 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0D23E4ED1E;
+	Tue,  1 Dec 2026 10:30:54 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Subject: [PATCH v2 0/2] media: rkvdec: Stop VDPU381 and VDPU383 cores on
- timeout
-Date: Tue, 01 Dec 2026 10:30:52 +0000
-Message-Id: <20261201-rkvdec-wdt-stop-v2-0-0f2662ea15e8@gmail.com>
+Date: Tue, 01 Dec 2026 10:30:54 +0000
+Subject: [PATCH v2 2/2] media: rkvdec: Stop the VDPU383 core on timeout
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,12 +83,9 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WOzQ6CMBCEX4Xs2RpboFJOvofhAMuqq/JjW1BDe
- HcLevM4ycw33wSOLJODPJrA0siOuzYEtYkAL2V7JsF1yKB2SkspE2FvY00onrUXzne9QBNnyuw
- TaRAhrHpLJ36txGPxzW6oroR+wfwalh5DuPLfGlSlI4Fd07DPI5OizEylNJ0qWAgXDkf2vSqOc
- h38bNI/m1GKnUgN6WyPGlHHh3NT8n0b4FDM8/wB1t6jZfAAAAA=
-X-Change-ID: 20261114-rkvdec-wdt-stop-c938297419cc
+Message-Id: <20261201-rkvdec-wdt-stop-v2-2-0f2662ea15e8@gmail.com>
+References: <20261201-rkvdec-wdt-stop-v2-0-0f2662ea15e8@gmail.com>
+In-Reply-To: <20261201-rkvdec-wdt-stop-v2-0-0f2662ea15e8@gmail.com>
 To: Detlev Casanova <detlev.casanova@collabora.com>, 
  Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>, 
  Mauro Carvalho Chehab <mchehab@kernel.org>, 
@@ -102,59 +97,98 @@ Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
  Alex Kazinsky <a.kazinsky@ideco.ru>, stable@vger.kernel.org, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796121053; l=1634;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796121053; l=3069;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=i9Jga/KjsEHl2xk3IuKmZW71mzHMuQWBJgHQvlPePHM=;
- b=NolT3K9ViWWpWwbRIbdSqHK8gTUMg7UimIpD3ULG+XwLL7PbgQFhs/k4jt+8jtSqqJSDbr+mN
- mY6L8w8ff6GCyWS7WijosC543zeXMGc1i9oiicmSWqcpcdrIj+cPv3/
+ bh=weUMj08AR7XkkWquheXZZtJfiFLwjQv5AhaUv2nCiSI=;
+ b=6zRFItsiJlgSiEkKxvQ+TZo0zBnSAnBuja94C4G5Anjm3Pb/g2x7qTX/RjG/Wol4Vg/pTSmjT
+ O9TadGmTE7qCmLpPEX5GjmMAgleWvflZmZ/7xTSKxwDQE5s5bXTkoyt
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
  auth_id=1480
 X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
 Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The rkvdec watchdog writes an RK3399 register on VDPU381 and VDPU383,
-so a timed-out core keeps running after its IOMMU and power domain are
-suspended. On RK3588 this corrupts memory and panics.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-1/2 fixes VDPU381 and is board-tested. 2/2 fixes VDPU383 and is
-compile-tested only.
+The watchdog's RK3399 register write does not stop a VDPU383 core
+either. Use the IP reset, as the Rockchip BSP does, then reprogram the
+IOMMU, which the reset leaves in bypass. No reset line pulse: on RK3576
+the DT lines are the BIU resets.
 
-For stable this needs commit 7b9b0b62d7ca ("media: rkvdec: Handle
-interrupts without a current context") first.
+Compile-tested only.
 
-Tested on an Orange Pi 5 (RK3588S) with KASAN, my pending
-rockchip-iommu fixes [1] and the watchdog cut to a few ms: unpatched
-panics within 8 s; patched, 5955 timeouts with no KASAN, IOMMU or WARN
-report, fluster H.264/H.265 unchanged.
-
-Developed with Claude (Anthropic), which wrote the code and the commit
-messages. I reviewed every change.
-
-[1] https://patch.msgid.link/20261110-iommu-rockchip-faults-v1-0-b1dda574dbb8@gmail.com
-
+Fixes: fde24907570d ("media: rkvdec: Add H264 support for the VDPU383 variant")
+Cc: stable@vger.kernel.org
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
-Changes in v2:
-- Rebased on media next; prerequisite merged.
-- Link to v1: https://patch.msgid.link/20261115-rkvdec-wdt-stop-v1-0-59e687c6cc63@gmail.com
+ .../platform/rockchip/rkvdec/rkvdec-vdpu383-regs.h   |  4 ++++
+ drivers/media/platform/rockchip/rkvdec/rkvdec.c      | 20 +++++++++++++++++++-
+ 2 files changed, 23 insertions(+), 1 deletion(-)
 
----
-Arun Iyengar (2):
-      media: rkvdec: Stop the VDPU381 core on timeout
-      media: rkvdec: Stop the VDPU383 core on timeout
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-regs.h b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-regs.h
+index da46f8601fcce..bd742af9d6f38 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-regs.h
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-regs.h
+@@ -33,6 +33,9 @@
+ #define VDPU383_LINK_DEC_ENABLE		0x40
+ #define VDPU383_DEC_E_BIT		BIT(0)
+ 
++#define VDPU383_LINK_IP_RESET		0x044
++#define VDPU383_IP_RESET_EN		BIT(0)
++
+ #define VDPU383_LINK_INT_EN		0x048
+ #define VDPU383_INT_EN_IRQ		BIT(0)
+ #define VDPU383_INT_EN_LINE_IRQ		BIT(1)
+@@ -40,6 +43,7 @@
+ #define VDPU383_LINK_STA_INT		0x04c
+ #define VDPU383_STA_INT_DEC_RDY_STA	BIT(0)
+ #define VDPU383_STA_INT_SOFTRESET_RDY	(BIT(10) | BIT(11))
++#define VDPU383_STA_INT_IP_RESET_RDY	BIT(11)
+ #define VDPU383_STA_INT_ALL		0x3ff
+ 
+ /* Reference read cache, in the "cache" register region */
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec.c b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+index 3d40f5f059c33..d6cc88a79f70c 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec.c
+@@ -1667,6 +1667,24 @@ static void vdpu381_stop(struct rkvdec_dev *rkvdec)
+ 	rkvdec_iommu_restore(rkvdec);
+ }
+ 
++static void vdpu383_stop(struct rkvdec_dev *rkvdec)
++{
++	void __iomem *link = rkvdec->link;
++	u32 status;
++
++	writel(FIELD_PREP_WM16(VDPU383_INT_EN_IRQ | VDPU383_INT_EN_LINE_IRQ, 0),
++	       link + VDPU383_LINK_INT_EN);
++	writel(VDPU383_IP_RESET_EN, link + VDPU383_LINK_IP_RESET);
++	if (readl_poll_timeout_atomic(link + VDPU383_LINK_STA_INT, status,
++				      status & VDPU383_STA_INT_IP_RESET_RDY,
++				      1, 200))
++		dev_warn(rkvdec->dev, "IP reset failed\n");
++	writel(FIELD_PREP_WM16(VDPU383_STA_INT_ALL | VDPU383_STA_INT_SOFTRESET_RDY, 0),
++	       link + VDPU383_LINK_STA_INT);
++
++	rkvdec_iommu_restore(rkvdec);
++}
++
+ static void rkvdec_watchdog_func(struct work_struct *work)
+ {
+ 	struct rkvdec_dev *rkvdec;
+@@ -1802,7 +1820,7 @@ static const struct rcb_size_info vdpu383_rcb_sizes[] = {
+ 
+ static const struct rkvdec_variant_ops vdpu383_variant_ops = {
+ 	.irq_handler = vdpu383_irq_handler,
+-	.stop = rk3399_stop,
++	.stop = vdpu383_stop,
+ 	.colmv_size = vdpu383_colmv_size,
+ 	.flatten_matrices = vdpu383_flatten_matrices,
+ 	.config_cache = rkvdec_vdpu383_config_cache,
 
- .../platform/rockchip/rkvdec/rkvdec-vdpu381-regs.h |  4 ++
- .../platform/rockchip/rkvdec/rkvdec-vdpu383-regs.h |  4 ++
- drivers/media/platform/rockchip/rkvdec/rkvdec.c    | 82 +++++++++++++++++++++-
- drivers/media/platform/rockchip/rkvdec/rkvdec.h    |  3 +
- 4 files changed, 92 insertions(+), 1 deletion(-)
----
-base-commit: 95c189b26efb07257888ccf9d873a5c366aafbc6
-change-id: 20261114-rkvdec-wdt-stop-c938297419cc
-
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+-- 
+2.55.0
 
 
