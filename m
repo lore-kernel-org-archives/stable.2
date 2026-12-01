@@ -1,100 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796164744;
-	b=llDwtefl/UBVSg6HcP5ZW7BIWvwuY20JUsNYSs+zexheJANtQdcvJpUDwx3r+P4HWT1Z
-	 0rE5ftTSovbIxo6epGmeOGIAeKozge1AN5zhI0GLrshabOAw1YB1KiKIURosCmb4hSVGm
-	 4AVXbSd8wA5Zjo/uC6AozS+vYF2kn0pfoUxzqsEqX0JapHS/2LaxFnh+WjjNqPAbzp+DP
-	 Sta6DjitKzyRkyrR55gZgJJK8o/nLHSZG64xi76ZNcValcd/UT8hB7ZFEtk2pY99ycqGV
-	 /HEGefbjCsgO6lCzUmJVAmaeBFQKjgB1FoLLkWqumwzcR29uqALC9dpPqE4z1UQhKQg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164744;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=CKNSPMG8dZVnsUqOsoUs6HRwqRXCQWwXX2xZxgUnFZs=;
-	b=Mh5ufuf3Mx2dlyZN7zGDDpoJQE9Qr7wz7R5j5GEFQ/9t4/tuGgjnLxNN/9FJJ5NSFFry
-	 BHRbC2SopUEKVGJY32TiZx6hwDPVPrkJIDCerD0u8DhKIBUBezM9GS+Fae4XNbqDWMcuC
-	 WFRxofvzAGRUxpo/YXo3r0TIlWBM9BK7Csgu9PdrfZbJlqbcZ/pFtU1O1fV+0C0cvy2oL
-	 jncNTNE6mZNvpaHPwPSLE2M9msjiGdeAaFY6R7/06Bd6Jd4bIeXz1ZLVljIw7iw7YqyP2
-	 W4MH1SOFnGyfSzdE8fN7+IAAVeiGDNWeA4QKTcTA5ioDHoVnYW32OSwlEcg7RFm/vaA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nw3l4L8f;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.13
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796164771;
+	b=sTDYhkBolvSSVly+FcjV8Mal53yHjeTkpKjO+zSytresBAMpzgcRqFi4nKD7s5u4buZ9
+	 FPx6natr1fztc3tm4YOMvDuB2CM0LhjYuOM9RkMPDhU+2DrbPY80wkw5EJjNLsAff6VAz
+	 5w8Kf6wkp2u8D5dHIZBG/DSaoDzsLn9Zp/VJ+AP7FfDxItVZbVk6RUlVa3TnkLWIO+5Rr
+	 NZCMgrit3bXKkgbpBz0Tjy4tARSA5ANTXAutG6AMK0aEJ/xVj3uA5lUOoBsTV5wT8KMl/
+	 ngaY4CriYCQRtLSiuSo9OoiKVJmBsO69TsBvh9l57TxdBaFmByW8FUgqR9pUiHUzkWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164771;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
+	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=ZP+PfsE+7t5MPR45kLNlTIkgr3WTpMs9RHBC13kJALc=;
+	b=WCSuKIr8juZLsWr86kr9qrbz65KAwDLRDDT7jS0rdzRYoLarsYX6CRsN8bRG3KwB96v5
+	 5yFGl4SFPiQXCuPjTgYQc3SUUqOvj9we3cS82PB6sZAD8uBfV1RGI9QygrkqPYN+adI9m
+	 QmIy//XX5QIoc9/Jk+l3rqsg0hRgvoagErOlZj7pO622DXmWgaUqiBNM6VArF8Z8PEB7s
+	 4IBzOJK29pHscVgdBQUEL2mtaJE9wY/NavHryJL8da9ndAFzcOwaSrc+vSOukM8nLTasJ
+	 Nk+KdFi7k+G0SOTUnu/8Yrjatw80mhePvzebaxUHAaXeeTAy76gOLFZ8Ewj0/jmhAyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hTQLybm3;
+	arc=none smtp.remote-ip=216.40.44.13
+Received: from relay.hostedemail.com (smtprelay0013.hostedemail.com [216.40.44.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06F88606A320
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 22:39:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06F88606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B361606A31A;
+	Tue,  1 Dec 2026 22:39:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B361606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nw3l4L8f
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so14568848a12.1
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 14:39:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796164742; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QRX2KB9nMuIXaH5Hv1LT6vXfMndCsY+55x9jaq3ycC2zrpVbCZ5SoSLLdM2y9hOQMu
-         57wlVOA+gd5KBhPtzTZ3IpfCKFQG4q/n2D8KCIFS0yiO02NqVQEowf/uklP8mbT2EWGD
-         4LWOKiCnrB5nqC5NTEyENuPN1Qqg1Fvroe8bebPnsL8XPFgZxUr5CGJQIgQT/2F9YDiv
-         oMYxRBnceAXXHOPo9yp5O9nCPX+mPt+iOcrg5M/UveQIy7OCQc58OVbg7r/e37u7SlkP
-         nDnLeYd8AfkUCXFOPiND4amTeHLj2Md+kN7Jja/ZnR17VoYzUpuKuoLQpH3dIbzkA5j+
-         D6xg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=CKNSPMG8dZVnsUqOsoUs6HRwqRXCQWwXX2xZxgUnFZs=;
-        fh=rlgq1a+yxqqjbEzQIvveo9Y7DyG/+vnMfcYtKO6fsOw=;
-        b=RydntBlk70swJy4fO3Pf6B6gfoaKYm9qF+Mn8vsrPzdoCOzV64omi/4Kc4+xoF3/1M
-         64V/39xLLo4vMowPouRaPna3PxIsLDblDWmbc4Ol+I0npKysreuA5QdmP4E8astC39XI
-         Le8pOt8zfVMzVpCMUKajoWuKKu7Vcc2pLzsoimXpSfkMhlFGrLhOXLYdC7wDArRubPP3
-         dpDrk2yevc/jqk62C5fdhI7PxUoUcCsWjcfFBjIecq6hNS0i/lOK2XUeN9GP9pdgFtTU
-         Q7FhSoY+Gi+7L2nIheaO5ROdH7TnOINE2k7K3FJLO/XoME5DtqclR87gX32JuLSpi7F0
-         FirQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796164742; x=1796769542; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CKNSPMG8dZVnsUqOsoUs6HRwqRXCQWwXX2xZxgUnFZs=;
-        b=nw3l4L8fL11+HOSnIWAxn/nKzepsZdJbiMLIoAs0F46I7zJLdJwYCuw5dz5BZBEC9d
-         X+Gq6+rNruUcQFMluJdu2hW+YYUqMUn/NYXTNz+qcXRnzFeaCFEzN2D4p4zjAgdjgNCe
-         2mDnIMAqi2+br3hiN3c6uttE8ClpDuAcl/LdwuuDH4Ih/GrX8fWIf4WE2iIZ8bMGaYX0
-         lwFeqwZa1enUL6babxt/2zAweKI7HYM1wsdeYrpO7X87ELxn1zlEtnfs9Xw0N8y+FByb
-         OInbk9j+sbun3CIx1bGZsujp/4Ef5gF3SZMYW0YvdK/4iqmab/DMX27GQG1jEE6v3Few
-         sn3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796164742; x=1796769542;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=CKNSPMG8dZVnsUqOsoUs6HRwqRXCQWwXX2xZxgUnFZs=;
-        b=ZrABM9Ols4hJiHz7MtgBNeukSIITlb9ZQr217s+cidks4L63gqCAsBrdPVhOzxb2Am
-         i+ki/sOwGQ9kh6FghpIOiSOFUDM0wVBeXau0/URU/UMoCOf2uv3HW9TTnves2CE4d+ei
-         BGmf4USu4+zhkkHUx95tBaPFNFuKgCMUDbokezK9f8Mifn36VxqeJn0R+4v/E3h9wQ86
-         nwc3pAT6l9dLhPkMOkmSLDY5xLI3myUdKEg6NDHNzU+LKwTB1doKZNL0yZuyqLGQFBxk
-         JdTqFYMoYvg+KZ3P++fBA2xSy1wgp9a8La26cSNudfhAcPUavpCHx2v1UzyY/bh6Mbp5
-         BfHw==
-X-Forwarded-Encrypted: i=1; AL+hErE8zyXMOqx6NFm5Uet3gXcbBRkLf9saEC1A4DlUshE1k6I8Y6MKQ+6RGsIZKBDlMNvHvKbOaTo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/C4Wxyi3qLIk+5r8TGT1ND+90NLjyVgZqJp1v3GJXxURL+kCr5
-	0bHY277wHROmsBscbRNmcIOzj88aqJa2qCH3g/OewbKuH+FFHtRTmRiz4ZcpyHWVQMhMn2VIS7Y
-	pQ23Q81990O5ANYRaNI3bZgPehEO2eE0=
-X-Gm-Gg: AZFdTZerNdFXjLwIdEc4+E++Z1TPzCOYQrhj7UJRzXvprkwyw9GK+xmuhOtU5fIW74R
-	KP0xJeksWxA2y8m7prb8gmlhquBR9oQvJXw6Ucfox/oFkWqa7tK/fooK+NdpDTV47yW260GCJu3
-	7o+5WVW1Zav2jGbLwiJkNwWqqybucjkBeGF9+BhPPEf0YPnW87m9a4Or7xktQuavDJ0yuXtVODp
-	pcamnd5tIlWAlhOk4+SEYG+e4NVgi9+ydGChxPvyzZXWDtv8gbB6y23C1Py8y9NtiACErHRP1DD
-	usYeVle5Q8W35iWV43JejtLsnxT+ZJDSGaqWW5FNFraRktGq0Uoa41wlL9aiSpL+X+5MAYKKU7t
-	PClRJguZbFActz8Um1xeo8FzegOg62lpIAGmO12gevxID6y1v6qm92oqSw6QhzsE0I0e5JHoPf6
-	p74Mx1EZxEaclaFSi/Lk4r8YuXkEx8txi5FVGmmV7BQqfdfA5/3icrhYLAlzrx7bjg6yQ8zQ==
-X-Received: by 2002:a05:6402:51cd:b0:6ba:3a5f:ab13 with SMTP id
- 4fb4d7f45d1cf-6ba3a5fad1fmr25525224a12.7.1796164742219; Tue, 01 Dec 2026
- 14:39:02 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 1 Dec 2026 14:39:01 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=hTQLybm3
+Received: from omf10.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay05.hostedemail.com (Postfix) with ESMTP id C0A684109A;
+	Tue,  1 Dec 2026 22:39:28 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf10.hostedemail.com (Postfix) with ESMTPA id D741B3D;
+	Tue,  1 Dec 2026 22:39:26 +0000 (UTC)
+Date: Tue, 1 Dec 2026 17:39:25 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Tom Zanussi
+ <tom.zanussi@linux.intel.com>, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] tracing/synthetic: Bound dynamic string copy to
+ reserved length
+Message-ID: <20261201173925.1bda8445@gandalf.local.home>
+In-Reply-To: <20261201142918.1849179-3-lee@kernel.org>
+References: <20261201142918.1849179-1-lee@kernel.org>
+	<20261201142918.1849179-3-lee@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,126 +63,234 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: aviral srivastava <aviralyash27@gmail.com>
-Date: Tue, 1 Dec 2026 14:39:01 -0800
-X-Gm-Features: Aa3M54o3xPhBe9iyzOiWlkZEqjB3es8CcIdylK_xL8fbXzP6tDCwv1gNz-9HgBk
-Message-ID: <CAPPYDrArg6UbAhqxqPJ--di4DK2aDmmNkeQzY-99rHv+pBFxFA@mail.gmail.com>
-Subject: [PATCH net v3] udp: gro: do not match tunnel-processed and plain packets
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
-	aviralyash27@gmail.com, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: D741B3D
+X-Stat-Signature: f1xc1ey3pgcngdxfenmnaqzbpiak1c7p
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+SI0ku0G3t16pe6Ns4K1MWo9iEMIs+6YM=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=ZP+PfsE+7t5MPR45kLNlTIkgr3WTpMs9RHBC13kJALc=; b=hTQLybm3uVF9iHXRSdcQHngte9EKkcYNc+lasXcOK0NdJCI5sW/2tZmvJgDrFR99yo4aSxKBkaaIMUFoZilE2QyoCVndN9yruX1spMtB250zJNKCOsd0AurLkCuJSrPK7lO/+mqBXAyregtIlfvsjto16pvczRPtnwvV650lKUw=
+X-HE-Tag: 1796164766-910030
+X-HE-Meta: U2FsdGVkX18DSeuBm6kg5tjq6JyCEk4iakCpg5sMZGIsiej4XRAkOU2u44N08T3jHypMb9qr+qFCKqCtB8oTEwjVNN9SsPX3ug/L2BrB3y2aelLfWpiyj5x2pXC3OUcZnF9Xqsu+BC3KUigsA27H2pASAdXT0F/98Q6mHb73WTxizPPeuIqSKXpWYAF3ZT/7qshQvIlRLZNJL34nIBiTEnf5RPz8FaIc0tbzhz1HtCWaIUq0bzHXTjxTKkf/BnciXCzgzWKy9ZizP/FMwGEPlZAJntBMt+faKrpuSTsVFBCB+wlcC/gYoK+SKIKOx2tuXk0LV7SxkfSxz9QTKmd6TrlnMI5H2rtR
 
-udp_gro_receive_segment() matches an incoming UDP packet against the
-held packets using udp_hdr(p), while every other GRO layer compares at
-p->data + off. When an inner network header was parsed for p (vxlan,
-geneve, or IPIP/SIT/GRE carried over FOU/GUE), the transport header of
-p points at the inner L4 header. The port check then compares the ports
-of an incoming plain UDP datagram with the inner TCP/UDP ports of the
-tunnelled flow, and on a match the datagram is handled as the next
-segment of that flow.
+On Tue,  1 Dec 2026 14:29:07 +0000
+Lee Jones <lee@kernel.org> wrote:
 
-This needs both packets in the same GRO bucket with the same outer
-addresses (no RX hash, or an equal one), a UDP tunnel GRO socket on the
-receiver, and a UDP_GRO socket on the port, rx-udp-gro-forwarding or
-rx-gro-list. Plain and tunnelled TCP cannot meet this way, their outer
-IP protocols differ.
+>  static unsigned int trace_string(struct synth_trace_event *entry,
+>  				 struct synth_event *event,
+>  				 char *str_val,
+>  				 bool is_dynamic,
+>  				 unsigned int data_size,
+> +				 u16 max_len,
+>  				 unsigned int *n_u64)
+>  {
+>  	unsigned int len = 0;
+> @@ -442,14 +453,13 @@ static unsigned int trace_string(struct synth_trace_event *entry,
+>  
+>  		data->as_dynamic.offset = struct_size(entry, fields, event->n_u64) + data_size;
+>  
+> -		ret = fetch_store_strlen((unsigned long)str_val);
+> -		if (ret <= 0) {
+> +		if (!max_len) {
 
-Since commit e20cf8d3f1f7 ("udp: implement GRO for plain UDP sockets.")
-the datagram can be merged into the tunnelled aggregate. On v6.6.162 a
-plain datagram with ordinary outer header values (same TTL, TOS and DF
-as the vxlan packet) is appended to the inner TCP segment and never
-reaches the UDP socket.
+Why not just make this into:
 
-Since commit 4b0ebbca3e16 ("net: gro: move L3 flush checks to
-tcp_gro_receive and udp_gro_receive_segment")
-gro_receive_network_flush() also derives the network header of the
-incoming skb from p's offsets (outer network header to inner transport
-header: 70 bytes for vxlan over IPv4, more with larger inner headers)
-and reads before the incoming skb's network header, out of bounds on
-skbs with small headroom:
+		if (!is_dynamic || !max_len) {
 
-  BUG: KASAN: slab-out-of-bounds in __gro_receive_network_flush
-  Read of size 1 ...
-   udp_gro_receive <- udp4_gro_receive <- inet_gro_receive <- dev_gro_receive
+>  			data->as_dynamic.len = 0;
+>  			(*n_u64)++;
+>  			return 0;
+>  		}
+>  
+> -		data->as_dynamic.len = ret;
+> +		data->as_dynamic.len = max_len;
+>  
+>  		ret = fetch_store_string((unsigned long)str_val, &entry->fields[*n_u64], entry);
+>  		if (ret > 0)
+> @@ -512,7 +522,8 @@ static unsigned int trace_stack(struct synth_trace_event *entry,
+>  
+>  static __always_inline int get_field_size(struct synth_event *event,
+>  					  u64 *var_ref_vals,
+> -					  unsigned int *var_ref_idx)
+> +					  unsigned int *var_ref_idx,
+> +					  u16 *dyn_lens)
+>  {
+>  	int fields_size;
+>  
+> @@ -532,9 +543,8 @@ static __always_inline int get_field_size(struct synth_event *event,
+>  			len = *((unsigned long *)str_val) + 1;
+>  			len *= sizeof(unsigned long);
+>  		} else {
+> -			len = fetch_store_strlen((unsigned long)str_val);
+> -			if (len <= 0)
+> -				continue;
+> +			len = synth_str_len(str_val);
+> +			dyn_lens[field_pos] = len;
+>  		}
+>  
+>  		fields_size += len;
+> @@ -545,7 +555,8 @@ static __always_inline int get_field_size(struct synth_event *event,
+>  static __always_inline void write_synth_entry(struct synth_event *event,
+>  					      struct synth_trace_event *entry,
+>  					      u64 *var_ref_vals,
+> -					      unsigned int *var_ref_idx)
+> +					      unsigned int *var_ref_idx,
+> +					      const u16 *dyn_lens)
+>  {
+>  	int data_size = 0;
+>  	int i, n_u64;
+> @@ -556,10 +567,12 @@ static __always_inline void write_synth_entry(struct synth_event *event,
+>  		val_idx = var_ref_idx[i];
+>  		if (event->fields[i]->is_string) {
+>  			char *str_val = (char *)(long)var_ref_vals[val_idx];
+> +			bool is_dynamic = event->fields[i]->is_dynamic;
+>  
+>  			len = trace_string(entry, event, str_val,
+> -					   event->fields[i]->is_dynamic,
+> -					   data_size, &n_u64);
+> +					   is_dynamic, data_size,
+> +					   is_dynamic ? dyn_lens[i] : 0,
 
-The merge then depends on the bytes read there. When it happens with
-rx-gro-list and forwarding, the datagram is forwarded as part of the
-inner flow's aggregate, so netfilter rules matching the datagram itself
-are not applied to it. Without a merge, the wrong comparison still
-flushes the tunnelled flow on every such datagram.
+As you duplicate the above for each instance of trace_string, it would be
+better to eliminate the conditional operator and simply have:
 
-When udp_gro_receive_segment() runs, NAPI_GRO_CB()->encap_mark is set
-only if an inner network header was parsed for the packet, which is
-also the only case where the transport header is past the first UDP
-header. FOU and GUE clear encap_mark, but when they carry an L4
-protocol directly the transport header and network offsets still
-describe the outer headers, the same layer as for plain UDP; when they
-carry IPIP, SIT or GRE the inner handler sets it again. Skip held
-packets whose encap_mark differs from the incoming packet: both are 0
-or both are 1 within one flow, so legitimate aggregation is unchanged.
+			len = trace_string(entry, event, str_val,
+					   is_dynamic, data_size, dyn_lens[i],
 
-Found by an AI code review agent (Claude) reviewing the UDP GRO code.
-Confirmed with reproducers on unmodified kernels (arm64 QEMU with
-KASAN, network namespaces over veth), and the fix was tested there:
-- torvalds/master 4843f6873f7c, vxlan, geneve, and FOU/GUE carrying
-  IPIP, SIT, GRE and vxlan: KASAN reports on every run before, none
-  after; forced merge of 98% of the datagrams before, none after.
-- v6.6.162 with this change backported, vxlan and geneve: 2000 of 2000
-  datagrams merged before, none after; no KASAN report either way.
-- Plain UDP GRO, UDP and TCP in vxlan, UDP in geneve and UDP in
-  FOU/GUE + IPIP/GRE still aggregate.
-Not tested: x86_64, real NICs, vxlan-gpe.
+> +					   &n_u64);
+>  			data_size += len; /* only dynamic string increments */
+>  		} else if (event->fields[i]->is_stack) {
+>  			long *stack = (long *)(long)var_ref_vals[val_idx];
+> @@ -600,6 +613,7 @@ static void trace_event_raw_event_synth(void *__data,
+>  	struct trace_event_file *trace_file = __data;
+>  	struct synth_trace_event *entry;
+>  	struct trace_event_buffer fbuffer;
+> +	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
+>  	struct trace_buffer *buffer;
+>  	struct synth_event *event;
+>  	int fields_size;
+> @@ -609,7 +623,7 @@ static void trace_event_raw_event_synth(void *__data,
+>  	if (trace_trigger_soft_disabled(trace_file))
+>  		return;
+>  
+> -	fields_size = get_field_size(event, var_ref_vals, var_ref_idx);
+> +	fields_size = get_field_size(event, var_ref_vals, var_ref_idx, dyn_lens);
+>  
+>  	/*
+>  	 * Avoid ring buffer recursion detection, as this event
+> @@ -623,7 +637,7 @@ static void trace_event_raw_event_synth(void *__data,
+>  	if (!entry)
+>  		return;
+>  
+> -	write_synth_entry(event, entry, var_ref_vals, var_ref_idx);
+> +	write_synth_entry(event, entry, var_ref_vals, var_ref_idx, dyn_lens);
+>  
+>  	trace_event_buffer_commit(&fbuffer);
+>  }
+> @@ -635,6 +649,7 @@ static void perf_event_raw_event_synth(void *__data,
+>  {
+>  	struct trace_event_call *call = __data;
+>  	struct synth_trace_event *entry;
+> +	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
+>  	struct hlist_head *perf_head;
+>  	struct synth_event *event;
+>  	struct pt_regs *regs;
+> @@ -649,7 +664,7 @@ static void perf_event_raw_event_synth(void *__data,
+>  	if (!perf_head || hlist_empty(perf_head))
+>  		return;
+>  
+> -	fields_size = get_field_size(event, var_ref_vals, var_ref_idx);
+> +	fields_size = get_field_size(event, var_ref_vals, var_ref_idx, dyn_lens);
+>  
+>  	size = ALIGN(sizeof(*entry) + fields_size, 8);
+>  
+> @@ -658,7 +673,7 @@ static void perf_event_raw_event_synth(void *__data,
+>  	if (unlikely(!entry))
+>  		return;
+>  
+> -	write_synth_entry(event, entry, var_ref_vals, var_ref_idx);
+> +	write_synth_entry(event, entry, var_ref_vals, var_ref_idx, dyn_lens);
+>  
+>  	perf_fetch_caller_regs(regs);
+>  
+> @@ -1834,6 +1849,7 @@ __synth_event_trace_end(struct synth_event_trace_state *trace_state)
+>  int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
+>  {
+>  	unsigned int i, n_u64, len, data_size = 0;
+> +	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
+>  	struct synth_event_trace_state state;
+>  	va_list args;
+>  	int ret;
+> @@ -1855,7 +1871,9 @@ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
+>  			    state.event->fields[i]->is_dynamic) {
+>  				char *str_val = (char *)(long)val;
+>  
+> -				data_size += strlen(str_val) + 1;
+> +				len = synth_str_len(str_val);
+> +				dyn_lens[i] = len;
+> +				data_size += len;
+>  			}
+>  		}
+>  
+> @@ -1881,10 +1899,12 @@ int synth_event_trace(struct trace_event_file *file, unsigned int n_vals, ...)
+>  
+>  		if (state.event->fields[i]->is_string) {
+>  			char *str_val = (char *)(long)val;
+> +			bool is_dynamic = state.event->fields[i]->is_dynamic;
+>  
+>  			len = trace_string(state.entry, state.event, str_val,
+> -					   state.event->fields[i]->is_dynamic,
+> -					   data_size, &n_u64);
+> +					   is_dynamic, data_size,
+> +					   is_dynamic ? dyn_lens[i] : 0,
 
-Fixes: e20cf8d3f1f7 ("udp: implement GRO for plain UDP sockets.")
-Fixes: 4b0ebbca3e16 ("net: gro: move L3 flush checks to
-tcp_gro_receive and udp_gro_receive_segment")
-Cc: stable@vger.kernel.org
-Signed-off-by: Aviral Srivastava <aviralyash27@gmail.com>
----
+Because this...
 
-Notes:
-    v3:
-    - Condense the encap_mark comment to one line, per review.
-      No functional changes.
-    v2:
-    - Add Fixes: e20cf8d3f1f7 and Cc: stable. The merge without the
-      out-of-bounds read is reproduced on v6.6.162 (Sashiko).
-    - Reword the comment and changelog on what encap_mark means with
-      FOU/GUE. No functional change: FOU/GUE carrying L4 directly keep the
-      transport header at the outer UDP header (Sashiko).
-    - Changelog: state the preconditions, correct the netfilter sentence
-      (the hooks see the aggregate, not the datagram), move discovery and
-      testing into the changelog, add geneve, FOU/GUE and v6.6 results.
-    - v1 reported "28 and 29" KASAN reports; that was the dmesg ring
-      limit. The console logs of those runs hold 1023 and 308 reports.
-    v1: https://lore.kernel.org/netdev/20261122183951.73210-1-aviralyash27@gmail.com/
+> +					   &n_u64);
+>  			data_size += len; /* only dynamic string increments */
+>  		} else {
+>  			struct synth_field *field = state.event->fields[i];
+> @@ -1939,6 +1959,7 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+>  			    unsigned int n_vals)
+>  {
+>  	unsigned int i, n_u64, field_pos, len, data_size = 0;
+> +	u16 dyn_lens[SYNTH_FIELDS_MAX] = {};
+>  	struct synth_event_trace_state state;
+>  	char *str_val;
+>  	int ret;
+> @@ -1952,9 +1973,12 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+>  
+>  	if (state.event->n_dynamic_fields) {
+>  		for (i = 0; i < state.event->n_dynamic_fields; i++) {
+> +			if (!state.event->dynamic_fields[i]->is_string)
+> +				continue;
+>  			field_pos = state.event->dynamic_fields[i]->field_pos;
+>  			str_val = (char *)(long)vals[field_pos];
+> -			len = strlen(str_val) + 1;
+> +			len = synth_str_len(str_val);
+> +			dyn_lens[field_pos] = len;
+>  			data_size += len;
+>  		}
+>  	}
+> @@ -1973,10 +1997,12 @@ int synth_event_trace_array(struct trace_event_file *file, u64 *vals,
+>  	for (i = 0, n_u64 = 0; i < state.event->n_fields; i++) {
+>  		if (state.event->fields[i]->is_string) {
+>  			char *str_val = (char *)(long)vals[i];
+> +			bool is_dynamic = state.event->fields[i]->is_dynamic;
+>  
+>  			len = trace_string(state.entry, state.event, str_val,
+> -					   state.event->fields[i]->is_dynamic,
+> -					   data_size, &n_u64);
+> +					   is_dynamic, data_size,
+> +					   is_dynamic ? dyn_lens[i] : 0,
 
-    The analysis, reproducers, fix and changelog were drafted with an LLM
-    coding assistant (Claude). I reviewed them before sending. Reproducers
-    and logs are available on request.
+and this, surely are error prone.
 
- net/ipv4/udp_offload.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+-- Steve
 
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index b77ae2f00c62..a9368a6abde2 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -723,6 +723,12 @@ static struct sk_buff
-*udp_gro_receive_segment(struct list_head *head,
- 		if (!NAPI_GRO_CB(p)->same_flow)
- 			continue;
+> +					   &n_u64);
+>  			data_size += len; /* only dynamic string increments */
+>  		} else {
+>  			struct synth_field *field = state.event->fields[i];
 
-+		/* Do not merge packets with different encapsulation states. */
-+		if (NAPI_GRO_CB(p)->encap_mark != NAPI_GRO_CB(skb)->encap_mark) {
-+			NAPI_GRO_CB(p)->same_flow = 0;
-+			continue;
-+		}
-+
- 		uh2 = udp_hdr(p);
-
- 		/* Match ports only, as csum is always non zero */
--- 
-2.55.0
