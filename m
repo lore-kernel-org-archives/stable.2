@@ -1,74 +1,94 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796140934;
-	b=hLFEeu32oevnAEcL5m7VEwzYDOOcPoespVCf5sBm4xfLtH3+fP1bqmIprTWDthc90G80
-	 bnOqqObZO1b85+O7jUeAnW1LKKiR923Oh6CHj1lkW0Y79WMH2faFOjFn2rlmGBrI8CdhQ
-	 Thm0qhTNXURa32kx2e8xaj8MDNTiRwWJBAAIDaMdnZZ11cwqTGY9077ejoQeYGhTBnWnM
-	 1eLLIWAgUEyKQ1/6sEdkw2L20E22/0G2gVnMNvBzw0Nsqxjn+gFbrBT1zFJ0D66lk4qq0
-	 CdEJU/Uc0/hJpfR0zOPirThG2sscGI0sPKHcdvM9yKLO69COku7ojGCGRGQoe62yzzg==
+	t=1796140941;
+	b=VhCHR0GaBmIkMkrAqL9nTuIgzTmrQudqG+B77Dv2fDHvEB+kmefexh6/CC7/txNk9bjY
+	 Ig9mveLNvKfeVUHeXYt2YxbNgX+mHP6Hd4zSp2O6isb5UN7C25OFO4QqWVPvPJMkYEMDm
+	 eVN7ivtxmY8curoN4rGsWlv8U7KdirMKLMM7A1cWlS/BVKn1LtNkFKcYh4IzqIDi/IKzG
+	 SzZ2rtlXWXt09ee/UP1q7TFGc1XItMrNU5aqSjw3SKn2cn9LhI7MiIcivhnLv5aD2mO4v
+	 Wlp70mYvQ5fW0r8/Mey3AUu5U6B+kMt9jxbE3mZPZQ3IA+yFo98WGJa/LKWtrRc2ldw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796140934;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=iTbtF7KLTIao5yl/vGCaKQT2LL0t2rTSXud3CdYgX0M=;
-	b=IfDfyu+imsn6RqNnbEmC7La/zbJd+jaNSwHkqIuEBca82U9nvnnwno67s1tiOpOuWUsv
-	 MxX2XsqDZ79QeDyGz1AKm/trh5DRjgOdsp82ZaQALfgKmq+smgrPsOnDIjqzhpGfmbCRP
-	 jT6A6YgGStUYWGNOIkovffxRGkKeJk2L2px+zzJ0e8UpXU/XJJjgWJPBRihEPLeQjhYm8
-	 5q4NhCkaCGK6Llt/gOVcOGhAMobrSbH3QNWDIf0PzI3hz6zT43MyobzAXEd1T9V2Y+aCE
-	 i9gBT45KAYQsX5GjR8TiY6a4wEuDNq+q7ET42XTAIcV+nc4HhJwQsmuHhE5KZCtCS7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140941;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=7ude6lmNse0MaIZbQav85CIwQlfTQUxH3V5HMVHJmv4=;
+	b=QI4QZDm//F9lbBqT+d9KvuRD+qIQTzUvJSYlxrMUtgiFeoDmDt0AtpwIp7CJW6S/aISE
+	 RJCYgnTpwMCi4lk9lkg8KhTPtz4E4AH+KFaVErDiR9W1TNnaoL1qw58JTk6SXBBnVvVzG
+	 mlup3QYK2EmBWuJJxfM9uKyovkz6tvC7++E+iOgHFFhepMm3c6MSl1aTSfF6LSbhVxpqX
+	 KnOOrUHUddBlgV6OzhhbyJM1UXZvhrc36NXF/TmUXR9YuA8S9wqkaL4xce8t0An/lMEbB
+	 3SSurajOixiGQjxVzdp/1qQLFzoK2faVjeSTwV3ESZUtnsHJkTDqudM2icFhTAQrImA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bpKhh3nS;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="R/xGwC8E";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8DFAD606A329;
-	Tue,  1 Dec 2026 16:02:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DFAD606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 36286606A31A;
+	Tue,  1 Dec 2026 16:02:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36286606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bpKhh3nS
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=R/xGwC8E
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8302C152B;
-	Tue,  1 Dec 2026 08:02:09 -0800 (PST)
-Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C5AD03F7D8;
-	Tue,  1 Dec 2026 08:02:09 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CCE961570;
+	Tue,  1 Dec 2026 08:02:17 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EE02C3F7D8;
+	Tue,  1 Dec 2026 08:02:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796140932; bh=09tyU7qE/4te+b/nCD9jox49VqxOBj2ZJBa8vMX4eWU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=bpKhh3nS0tlINSnK6pT5TC66JLpJCKva2wSUn8WHaBfT1SIiL19EoJRA+qSb/7FNy
-	 Xwow+G0G49sMeQB05kerQkBJUp57jdrK0WRh0+cpgY5i+Mj6nvXLdr7D8TJ987VaQH
-	 GeZB4ZG9Q06ZL76HeGBx1ZdA00kwlrBe3WmfEDRM=
-From: Leonardo Bras <leo.bras@arm.com>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Leonardo Bras <leo.bras@arm.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
+	t=1796140940; bh=bbp7sskDUjNg3C9jHp5jh/aQ+dDhf8tOZPdPZRi/8Ak=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=R/xGwC8E8eJM2y7Y8w4+r9nTY7pxGrqRzMNFsEp88VyGat3mCs1DAPMslacXVhm+Z
+	 DqM24cQmP92ObT//LJzdruzWLmDfKuzKoEmNlH7MCjhClBxIOKkQ7svxLAfoKzSZpG
+	 UFlrYqKBd7wbeQ7QEwnr8gS3jcWkd4DJkDv5VPn4=
+Date: Tue, 1 Dec 2026 16:02:10 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Christoffer Dall <christoffer.dall@linaro.org>,
-	Jintack Lim <jintack.lim@linaro.org>,
-	Wei-Lin Chang <weilin.chang@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Usama Arif <usama.arif@linux.dev>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: Top up the mmu memcache on user fault for NV
-Date: Tue,  1 Dec 2026 16:02:07 +0000
-Message-ID: <aw7vT-B0rd2Uslu2@LeoBrasDK>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <aw7rJOsiwosVoKse@gremlin>
-References: <20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org> <awlwTGHVjoO72YFw@LeoBrasDK> <awl76RV-OOU7i0xm@gremlin> <aw1mDe8J1w3C6EE2@LeoBrasDK> <aw2plpf6T34llnBK@gremlin> <aw7aBZ-WHK6VY0bl@LeoBrasDK> <aw7rJOsiwosVoKse@gremlin>
+	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>, Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
+	Sohil Mehta <sohil.mehta@intel.com>
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
+ compile-time folded pgtable
+Message-ID: <aw7vglplVBXCCZ6b@e129823.arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+ <179612937612.21767.14588433831450071031.b4-ty@b4>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,30 +100,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <179612937612.21767.14588433831450071031.b4-ty@b4>
 
-On Tue, Dec 01, 2026 at 03:53:53PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Tue, Dec 01, 2026 at 02:30:29PM +0000, Leonardo Bras wrote:
-> > Sure, an even better idea, as it simplifies things :)
+On Tue, Dec 01, 2026 at 01:52:22PM +0100, David Hildenbrand (Arm) wrote:
+> On Mon, 30 Nov 2026 17:18:33 +0000, Yeoreum Yun wrote:
+> > Using ptep_get() and its counterparts in common code is suboptimal on
+> > kernel configurations with generic compile-time folded page tables.
+> > By default, ptep_get() and its friends expands to READ_ONCE(),
+> > forcing the compiler to emit a load even when the value is not used afterwards.
+> > 
+> > This issue was recently reported by Christophe Leroy [1] for ppc32
+> > preventing futher code conversion to ptep_get()/pmdp_get()/... helper
+> > and the same behavior can also be observed on arm64 when built with
+> > 2- or 3-level page tables
+> > 
+> > [...]
 > 
-> Thanks :)
+> I fixed up all things I reported (commit messages, cover letter in merge
+> commit, smaller fixups) and pushed it to a topic branch to give it
+> some exposure in -next.
 > 
-> > I suppose it won't negatively impact throughput, but it would be nice to
-> > see some numbers. (it can be even faster :))
-> 
-> I think in general we're fairly safe in terms of any perf impact since the topup
-> only tops up if you need to, and assuming further page table mapping that is
-> going to happen at some point in any case.
-> 
-> And in any case, the conditional is now wrong (it was hidden in the 40 magic
-> number before), and I'm not sure it's possible to reasonably add another
-> expression to the if().
-> 
-> I will try to get some numbers though regardless and see if there's anything
-> impactful there!
+> Levi, it would be good to send an official v4. You can see all the fixed
+> up commits on the branch below.
 
-Since it will be testing for less stuff, I suppose it will be actually 
-faster :P
+I see. I'll respin with your comment and post soon.
 
 Thanks!
-Leo
+
+[...]
+
+-- 
+Sincerely,
+Yeoreum Yun
