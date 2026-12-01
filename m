@@ -1,90 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143245;
-	b=p8bgwpXNxze4iY6RQL9bK4AzyP57Xbdb46lxMCsxtiVqM9sF0rWeLM92t2lB7y0LKQ9W
-	 XYykHJsCdAycmzglgIG5GgCMZyrTDbnJlYzWTYvLVlDP5XEZ2Q+JbjQ2sNjC/6UK7k9UI
-	 X74gFl8Cp7ofyAHEZkUxHMIZvobsHUdQz6xitmlteQYIOt43FehbfV7A/IyP5h4/JmqwG
-	 Miv5nOFLWoKYA1quz3JXNI8dnDdlEgjLLZcFg/wbTBR4pfYlKx/RQCEsesrv07vW6ooau
-	 98CKUD9Q21U6H/SKp6dMsmy210GaFZFmhnWmG8uHJtyJxVxOgX+KZVdlh+QPc616liQ==
+	t=1796143407;
+	b=1ZzYRc8hSxZ8gZ05W0cvGkU1egx9S7UG/0ELF8iJCa01Wzsh+2ZaKQDneLTKoW8UsOW2
+	 OwGP3DTJ/dhCgG1JMLU1nZxSTjibD3IEv1pGatnvv8erhBCv94fVSv/iwzikHA6MLRyuS
+	 D/p0XaUKUDBo4wiY2WqNT4pQTa+rROA/CJNJpFms+K3rrO0EiHwF9mzIM3EoAIJ4JdKyn
+	 xM8vEbIG89b7gQDc/gk7wxNdk0dpn7iiaSpTQy/5M1jceJiho0XH0482RkvE3SW0hYQzB
+	 v7TOqVgLpXmhgaVx2C81P6zgPUGdHLd2uF8KFHnQeuaZbcPtqg5fA1YWtFBxof0D3wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143245;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
-	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=TlLJZMSLgEdfb8CY4oUnUQP01ChTFeDKMMfr2qlX4ec=;
-	b=GukLW+3sFuS2LdmOmsSuG5U6gOgfqiGKrfpmtdrb/BDqsEAZ5N5h6lVyqs4hCclmuREi
-	 WEyNi3msGFtgn1EjHVRezYF8B2KtO/7aL00EKSZ1I62bYTyJoI1vAyY6WpxlHG7JY9n8Z
-	 hZDW7G+ajYWbFcS0yhU9czTRgjr1zqoRMXcIdHulPSY2UTG6jQjM770Oz69bKtQpgNEUe
-	 5vLS+rDg3I3srzM4fkNcWAnTcVZr6lJpkbgBEPZhQ2xVK9fcnEO1JvH5orG9pxeo9+GWT
-	 xtI4gyX4qPP+1AKUxvJD2yqRwjbCBc9f9vPH9QBexnpgLhIUuiMoRk+FbxEO5HLtWoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796143407;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eLIX9ut0emrMMZsT+EXkxvZgJ85f/hasws+YMCFvAQc=;
+	b=x7rFdUxl0YD/fXx6E9QbJuUK3leo5xX6JrGyFkxgCXRH5r8pg+o3/+Z85VkgI2rcDo93
+	 OQ8ZfW8AxynDUmVOfyblfSjddND0wy2ijtvP8lZF84rR75UbhvQZsLdylhVQ5utHOMKZu
+	 xLo0knGtr2XCEhCQIM7jJp4JKU+7/YtGYoJQTfhuR1gjd4DM+7qQy3s9YWivvzgt+Of6h
+	 tGVURQnctVOKrqyIbQZjUewqk51ON8Jp8fGHc09vkoDcpLWJisJy+xBKlh2CfTk4vsfP6
+	 JVTH8OxusAByTO0d/OyIottNRjaxcs/nOEKGfGieLx8bHA8Kbyr/OLUVT2pUda/3Yug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morknet.de;
-	spf=pass smtp.mailfrom=morknet.de;
-	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=N7YsPKAy;
-	arc=none smtp.remote-ip=217.72.192.74
-Received: from mout.kundenserver.de (mout.kundenserver.de [217.72.192.74])
+	dmarc=pass header.from=timdoug.com;
+	spf=pass smtp.mailfrom=timdoug.com;
+	dkim=pass header.d=timdoug.com header.i=@timdoug.com header.a=rsa-sha256 header.s=fm3 header.b=PhUhnVKB;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=rDoPKcGO;
+	arc=none smtp.remote-ip=202.12.124.154
+Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6AA1606A325
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 16:40:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6AA1606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D344D606A325
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 16:43:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D344D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=timdoug.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=timdoug.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=N7YsPKAy
-DKIM2-Signature:  i=1; m=1; t=1796143242;
- mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
- rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
- d=morknet.de;
- s=s1-ionos:rsa-sha256:rRFeX5W/I9HgZGh40Be4ms0Q2oyG
-   KLoODHu9xJcn6nGp4JG9sQQyu5xxrVd8iPQ/VxinmyB1/uJIWP/kyWJs4huMtYHS14Ay/8ZE7P7
-   aOyMzvN75prLQGllAkxrPFR5Wt/PQ18pDiHms7w7C3L/FnbMkZH0yJmtBKHuK2ul+LYZyODurPh
-   hnzI/Juxs1/izSsqiNEqGc6JUPhM/nqwEwRI8azzIfh7F3wem3zlMSWl+UST1ILwcraTetKjXnL
-   PVHba1HXFW/SkjVVaO08by0CeW7d8oLRa/fA66cd+DSW7pq/kNsOKlxBZ/peBCXre4lFZXuQMwH
-   TBhznRpprN3oKw==;
-Message-Instance:  m=1;
- h=sha256:
-   3uZrQSnoRr661+ib/LRaXdKoYiQl9xB629E9aN6I6n4=:
-   ZavGdF7EflcH5iTC9QgqeMlrznH01UX4wLuCVD39Iek=,
-  sha512:
-   gOA2qte6EdDkZtx+n+qHy5qelqMgxf0a2NWyo+TVhLWiqf1YxL7G63Y+Q0sg+0SRMYF1c0YSTGwoFon6gqCLYg==:
-   XbqMsXSc2j3Q1sBggZMMlC6rmPWvuf1+moYeU+u6izYOs0yvvwnP4wMIsZYL5vklNXInSAfmgJCkFezvLQplrg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
-	s=s1-ionos; t=1796143226; x=1796748026; i=linux-dev@morknet.de;
-	bh=TlLJZMSLgEdfb8CY4oUnUQP01ChTFeDKMMfr2qlX4ec=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=N7YsPKAyqTCV5Em3yoGgFhpQ/KjYoAnCwKvAF7uzgOwGXo6Ww1z3rPSWfzucozEM
-	 +7PoRNnrX48WDbh1As4uD0JXkcWwixQTW3SNRUoIq9V951C2w5PMz2w2XheyY5XmA
-	 4sqK5O0uXDguBfqE3XZRnMDJ3LTe7XSpWHOZNfK2dlMgUV1Gn9q6U2Ga3w5N7napv
-	 JU/YhDTKNaU5hVbii9KGjFQcXoK6IADWw9IG166KqNpTvZT/H4NCA4VqMQGMwzVVZ
-	 d1E7Do3RvTK7Ln8iN1z2jd7vBTBclp1uDZ2Iz4WTFhU6+hKyvDryF3izpLaaboVej
-	 pK63cQBZKS0KqjsEvA==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue108
- [212.227.15.183]) with ESMTPSA (Nemesis) id 1MXGzQ-1xzG4d48ti-00VKZi; Tue, 01
- Dec 2026 17:40:26 +0100
-Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
-	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B1GeOUP3583116
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Tue, 1 Dec 2026 17:40:24 +0100
-Received: from sagittarius.morknet.de (localhost [127.0.0.1])
-	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTP id 6B1GeOmA1170165;
-	Tue, 1 Dec 2026 17:40:24 +0100
-From: "Steffen A. Mork" <linux-dev@morknet.de>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-        "Steffen A. Mork" <linux-dev@morknet.de>
-Subject: [PATCH v2] input: amikbd: fix scancode to key code conversion
-Date: Tue,  1 Dec 2026 17:40:21 +0100
-Message-ID: <20261201164021.1170152-1-linux-dev@morknet.de>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=timdoug.com header.i=@timdoug.com header.a=rsa-sha256 header.s=fm3 header.b=PhUhnVKB;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=rDoPKcGO
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 556487A052A
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 11:43:26 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-07.internal (MEProxy); Tue, 01 Dec 2026 11:43:26 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timdoug.com; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm3; t=1796143404; x=1796229804; bh=eLIX9ut0emrMMZsT+EXkx
+	vZgJ85f/hasws+YMCFvAQc=; b=PhUhnVKBbrRsUCKpijqPYKLp5Uzj6qsOlOg14
+	Dv1fQ9nUE6060dxh1BCggozkfUvCux6dusy/+D5IMvz5PzfCQ3hbvGm1ejFfNiOC
+	CObFQsb2Kpnhe0OIcjFQYlRk/6Ai1kPxFOiE/Egy3aG5aTeGx3eTnyM4AIycEaiz
+	NF1A4EQ2Zu//vYOg13zZEKPGJyvZCyIzWxiU+qvEJnt95QQDbSu/GELCUBgCxWJ8
+	RjPDOA4Zzm1B1utxksKAdWillTJg2xvDOYB1KxEGUnw3oIRIlEV7PdkSnlHvGVlH
+	2/bFDxGGIxrvMrsPgLAr8Gtc4WQ/Ot8MsgeT42y06brklApRg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796143404; x=1796229804; bh=eLIX9ut0emrMMZsT+EXkxvZgJ85f/hasws+
+	YMCFvAQc=; b=rDoPKcGO4Dq9cwrYxC25w+VeHQW7OIEqwxcxQ5RF/dKN2OJ6cXP
+	4Ioi14NOiO/FdB2HiziUEBZSBg5leZypA9c3WMb2kACmli/b79w5DFAhLvYY3a7C
+	ExK6u5ble8jDpKLzt00GpuMKqZHR7TQWMOALVCvQ20PB2gtKt6PT+h6brRo1dhsO
+	tG3k/XJ8t+fwj5AFFlM/E2u2WqAZSyeEEzHKZahN3foxSMEHQQ5eLBXzgjdncrfp
+	hm8vITH8T0pCGHidrri2FvjAsvjPuZe1p8BuhToVPXXtH/Q2waKZqt802oy9O/00
+	ya9hFaQaetGtlSOgmCas1BOhYWsFUoomURg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=timdoug.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796143404; d=timdoug.com;
+	mf=PG1lQHRpbWRvdWcuY29tPg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:TeKFFCWvox2g6RWmvoEJAWTDNq5lsWhlgwsFiaGN6o0bv3j
+	77rF2FyUkWqAxY3n/sPXjx/LcKjkWXwx8hjoMllvWYue47zlthDXlhpxxj13qsIH
+	dzT0/VjldJZLeaMcxv21LQvnuYbcELJV0XKDcmBXLjw/WpyQF+tn+O+ZPn9TirmT
+	BK3K/TX9HFQVbtALbICxN3EJBxGtDxSYIVD9mEUtlSkqIxTipzYF8JcOLo8kgbnP
+	IrzqMfkAUZUKjkLrO6P0yf79ezXv5yRonUvuE8M98lgImlGw9g5h24kn1r4K5kPe
+	iBDnoZ164rYb++LnqPAmMEbPWLQpEKmZ6Ttd/8Q==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:1rALD61jkcd5vj66Ek//7CIbxU8bIk6nBknTlApC/iM=:hBMNIopeSJx2gNgGmPxHtDpp6kVhTjklMVgH5RkmrvA=;
+X-ME-Sender: <xms:K_kOa2nD8b7Pn4xSuYMu73H-5m3ANDSyeRY97LE-QpGxDmY-EXuJnA>
+    <xme:K_kOa0UpuhpRAxACEUo_h8qo8FozaHeLtsoGG2AXn_CXjQWrrRFXKPAFxspr7v4TB
+    rkLf_t8Ho1wk1RKRNBhJFaQwz4PWNhls5YoHH9K5hiYt52x9YMfNA>
+X-ME-Received: <xmr:K_kOayqb3RySW_lRN2jUIr8PvOD7AiLIq8HjulDL3Q5fxq0QZPOdgYcMSnAX>
+X-ME-Proxy-Cause: dmFkZTEvkxB6aE/cDXqFIfOW+rcDBgocAvYfyFTBIf7rLaNWW8VczONchSyO/efF6SpKeQ
+    8bxXNwQqBG9rw7iQNs5Vr1I3uJsMND5w8kKDXUieZ2Bp2H/IdcJ+44th2/193l74s9X25V
+    D+XHU+AgVop03jTI3cVjeJoPxwmPjjj/FDdRt3njxVqlakjO7DJmusXfrZRRHtSt1KEAZr
+    2KwsybFsel6BgBy6QvOZpFLgWStP9Wap/r8CnhSjDEY+RXuYf02DMtSsE0e2xpKvORiMSO
+    8dHsPBSwnORHynBRgIw/8zJjRtf4kjvh4iH/xkllSE3xTnkPhYjWmZeeVa6NpxN5kkPvrs
+    yNtqwFKdmJNmkjGE3/bs+IE5fvAkwmmjBd3U05YXa9Gbx6nMA2ROppGWViGC7KYTxZPzAW
+    idB57s+Gbt0PQDao+bk+9IEi5i0SYY8i1diqNB9IO4Pp1iBiU2vfXOqsH2Y+E/G4k4qg1i
+    OkNvntrlK4bvtexw2R3N5+FZa8kjF+WAHoRndwlViCOv3UA+Hzza3QsLOD7FzjdUG+rxaX
+    bCmJDroPYq6UBPn/xpzNcijTnVrJ+f2P0OjMa62I+/spriSNW44EyAemeId1xJdy+WDyEV
+    kQkZPBbEskOXpZqffd55C3QzI9VLRc+K2MzAbKKMJtq8ROBBRVM5aWBvXWSA
+X-ME-Proxy: <xmx:K_kOa9UYJehAjW_4BDvYhW-_qaKJQMAjt07NesUyuTx10EoK7TNcgA>
+    <xmx:K_kOa7HTZEDyzidhrSTZbIZY_pCDKCxNjL6BmSPlzJfRvLBm55w6Qg>
+    <xmx:K_kOa8AbEUQ_4SNo5cnY1Hab6nmS9Nb9TaXiq4TmVNnjczUspC0Zig>
+    <xmx:K_kOa1yerjbSyFHiAAmCzFbx0YsPo0geZ4CWNdKpHHl55k1ADZrlBw>
+    <xmx:LPkOa_AVsc2Rsok97WR_Pn2k842HwkzHQWVHc1paZ9ezz_iEjTfaQZci>
+Feedback-ID: i12bc4175:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 1 Dec 2026 11:43:22 -0500 (EST)
+From: Tim Douglas <me@timdoug.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Juri Lelli <juri.lelli@redhat.com>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-kernel@vger.kernel.org,
+	Tim Douglas <me@timdoug.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] sched/fair: Fix removal of load and runnable sums on 32-bit
+Date: Tue,  1 Dec 2026 11:43:20 -0500
+Message-ID: <20261201164320.96708-1-me@timdoug.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,170 +131,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: clamav-milter 1.5.4 at scorpius
-X-Virus-Status: Clean
-X-Provags-ID: V03:K1:zMnfEmNpHRoxVAopVhRbyvPrpl1i48g0dknanEi41lyFsgqBvg9
- 715FbuwLuXPF+iVn6z5CtN6XDg9k6NnHvIArTPseboZr2I5duYfhQW3l5LJ8W8DvCxLZ04w
- ADCt9HB5sgMSI1cUJuwULEP9ATD3KKQOl2qqexsfj1dMs523LR4wurncDV+r/veuH7ZDsSt
- ePYQdH89b2+fvZKNySpmQ==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:pRZYgSUTiFQ=;Qll8GDXE38oEoKZ4Om3o//M9ecA
- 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
+Content-Transfer-Encoding: 8bit
 
-Previously the amikbd.c driver passed raw Amiga keyboard scancodes via
-input_report_key(). As a result incorrect key codes were transmitted to
-libinput and the input event framework, while a remapping was
-simultaneously being performed for the VT console via
-amikbd_init_console_keymaps().
+Since commit 089d84203ad4 ("sched/fair: Fold the sched_avg update"),
+update_cfs_rq_load_avg() drains cfs_rq->removed with -r*divider as the
+sum delta, where r is an unsigned long. On 32-bit, the product is a
+32-bit unsigned value, which add_positive() zero-extends to the s64
+delta for load_sum and runnable_sum. For 0 < r*divider < 2^32, the
+resulting delta is 2^32 too large. (The u32 util_sum update is
+unaffected.)
 
-This patch corrects the transmission of these scancodes by ensuring that
-the proper Linux key codes are passed to input_report_key() instead.
-Consequently, the remapping for the console is no longer necessary.
+For runnable_sum, that excess corresponds to about 90000 units of
+runnable_avg before decay, which saturates cpu_util_cfs_boost() and
+causes schedutil to select the highest CPU frequency on a mostly idle
+system. Seen on an Allwinner R16 (Cortex-A7) with runnable_avg up to
+342000 and at most three runnable tasks. With the fix, the highest
+runnable_avg in 73000 samples under the same workload was 1828, and
+schedutil scaled with load as expected.
 
-The Atari keyboard driver atakbd.c served as a reference for implementing
-this fix.
+Make r an s64 so that the delta is computed in 64 bits.
 
-Tested-by: Steffen A. Mork <linux-dev@morknet.de> # native Amiga 2000
-Tested-by: Steffen A. Mork <linux-dev@morknet.de> # FS-UAE virtual Amiga 3=
-000
-Fixes: 5fa28ea42f28 ("[PATCH] m68k: restore amikbd compatibility with 2.4"=
-)
-Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
-=2D--
-Changes in v2:
-- Fix conditional compile issues.
-=2D--
- drivers/input/keyboard/amikbd.c | 47 +++++++++------------------------
- 1 file changed, 12 insertions(+), 35 deletions(-)
+Fixes: 089d84203ad4 ("sched/fair: Fold the sched_avg update")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tim Douglas <me@timdoug.com>
+---
+ kernel/sched/fair.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/input/keyboard/amikbd.c b/drivers/input/keyboard/amik=
-bd.c
-index ecfae0b0b6aa..02efa9ddd719 100644
-=2D-- a/drivers/input/keyboard/amikbd.c
-+++ b/drivers/input/keyboard/amikbd.c
-@@ -26,8 +26,7 @@ MODULE_AUTHOR("Vojtech Pavlik <vojtech@ucw.cz>");
- MODULE_DESCRIPTION("Amiga keyboard driver");
- MODULE_LICENSE("GPL");
-=20
--#ifdef CONFIG_VT
--static unsigned char amikbd_keycode[0x78] __initdata =3D {
-+static unsigned short amikbd_keycode[0x78] =3D {
- 	[0]	 =3D KEY_GRAVE,
- 	[1]	 =3D KEY_1,
- 	[2]	 =3D KEY_2,
-@@ -126,32 +125,6 @@ static unsigned char amikbd_keycode[0x78] __initdata =
-=3D {
- 	[103]	 =3D KEY_RIGHTMETA
- };
-=20
--static void __init amikbd_init_console_keymaps(void)
--{
--	/* We can spare 512 bytes on stack for temp_map in init path. */
--	unsigned short temp_map[NR_KEYS];
--	int i, j;
--
--	for (i =3D 0; i < MAX_NR_KEYMAPS; i++) {
--		if (!key_maps[i])
--			continue;
--		memset(temp_map, 0, sizeof(temp_map));
--		for (j =3D 0; j < 0x78; j++) {
--			if (!amikbd_keycode[j])
--				continue;
--			temp_map[j] =3D key_maps[i][amikbd_keycode[j]];
--		}
--		for (j =3D 0; j < NR_KEYS; j++) {
--			if (!temp_map[j])
--				temp_map[j] =3D 0xf200;
--		}
--		memcpy(key_maps[i], temp_map, sizeof(temp_map));
--	}
--}
--#else /* !CONFIG_VT */
--static inline void amikbd_init_console_keymaps(void) {}
--#endif /* !CONFIG_VT */
--
- static const char *amikbd_messages[8] =3D {
- 	[0] =3D KERN_ALERT "amikbd: Ctrl-Amiga-Amiga reset warning!!\n",
- 	[1] =3D KERN_WARNING "amikbd: keyboard lost sync\n",
-@@ -177,11 +150,13 @@ static irqreturn_t amikbd_interrupt(int irq, void *d=
-ata)
- 	scancode >>=3D 1;
-=20
- 	if (scancode < 0x78) {		/* scancodes < 0x78 are keys */
-+		const unsigned short keycode =3D amikbd_keycode[scancode];
-+
- 		if (scancode =3D=3D 98) {	/* CapsLock is a toggle switch key on Amiga *=
-/
--			input_report_key(dev, scancode, 1);
--			input_report_key(dev, scancode, 0);
-+			input_report_key(dev, keycode, 1);
-+			input_report_key(dev, keycode, 0);
- 		} else {
--			input_report_key(dev, scancode, down);
-+			input_report_key(dev, keycode, down);
- 		}
-=20
- 		input_sync(dev);
-@@ -210,11 +185,13 @@ static int __init amikbd_probe(struct platform_devic=
-e *pdev)
- 	dev->id.version =3D 0x0100;
-=20
- 	dev->evbit[0] =3D BIT_MASK(EV_KEY) | BIT_MASK(EV_REP);
-+	dev->keycode =3D amikbd_keycode;
-+	dev->keycodesize =3D sizeof(amikbd_keycode[0]);
-+	dev->keycodemax =3D ARRAY_SIZE(amikbd_keycode);
-=20
--	for (i =3D 0; i < 0x78; i++)
--		set_bit(i, dev->keybit);
--
--	amikbd_init_console_keymaps();
-+	for (i =3D 0; i < dev->keycodemax; i++)
-+		if (amikbd_keycode[i])
-+			set_bit(amikbd_keycode[i], dev->keybit);
-=20
- 	ciaa.cra &=3D ~0x41;	 /* serial data in, turn off TA */
- 	err =3D devm_request_irq(&pdev->dev, IRQ_AMIGA_CIAA_SP, amikbd_interrupt=
-,
-=2D-=20
-2.43.0
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 8a55571b9..74d4f9ced 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -5814,7 +5814,7 @@ update_cfs_rq_load_avg(u64 now, struct cfs_rq *cfs_rq)
+ 	int decayed = 0;
+ 
+ 	if (cfs_rq->removed.nr) {
+-		unsigned long r;
++		s64 r;
+ 		u32 divider = get_pelt_divider(&cfs_rq->avg);
+ 
+ 		raw_spin_lock(&cfs_rq->removed.lock);
+-- 
+2.56.1
 
