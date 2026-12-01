@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167644;
-	b=1Kpr/3caX7Qk40JpI/1YibpOc0miJwgZ2TzFOHM/iNlRTcr3AGbaL7bBUqgIjFLO+Xht
-	 1IBuEqUE27u43cSoo2GHJ37PR+cUl4A5E5Az0jWvXXB1v4a96h3hsLFdGio0/Jq0qt+D6
-	 GVsXrdUexiBMFzRjEb5Lkbqi3fMTAa2S+XPwEEyMhhqL8kwI/tnUbNuzbM1W2NMIoHkMp
-	 B/TEuSpOAXbaV4TH7kmKk0P0+IpIAhS78q3a5g/qTcPOfwMkubE2Jk5ApSuim4vHLE8tV
-	 G/97bY6YCLZ8R9z3eBlkM6pjOfCWX/ClaTP2eeG+T4z4BK+FseBqE7C9YgiOu7wamng==
+	t=1796167640;
+	b=Z17B87jpjVkTeFtP0KnG51wSace62xcSUonwwK7h81CAwikn1cH6a65PJGiO6ghsGJOg
+	 zrqlCSORjunZzvMaGgOnjPQiD5IZr9/p4C8CNLgKug/dRuK+mnbNdjChpG3seYrDiC6qW
+	 xbWMPAgDj2YKD+xmuN536OcNRau2FAKCcFz2/U0If/rzXQ+iBiqHbVcQs3+0jTdj+QF7j
+	 2lXW4FRkaTw3KasuM1SFallB0qs1amDTjyfC6PE17vA5L6x9vQC225foilZAz1N9xNHeP
+	 5DYylcQS+C421c3GEvYOQ5ioDwcDUWX0wxxVgoESpaYfMPcInZ1vk2nDOAi/lm9eZ2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167640;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WPmKPfv5Hktq1+p7L6x9E7s7kdis6jys/Cs6tpd1flQ=;
-	b=2VyiSF+YgFr7zsCNFflTYB6buQNUlMHzKeSFdRj9+XN95YahfELw3j5DDTyITeZrBVUo
-	 HVNGISYHK9a8xHM5cCu6leTxf7pVzxgu+mkgXk8YKw2FAkcYolQ7bdkiesbjoMZVu5cUv
-	 BwgyOIos6KAyjTdyIwk3AGcjBw3iPXg5a7pF8v09VllnF45asu+WUSChi6ybiuvvY2Xzt
-	 3sMltwx2Tp1XuZ83VJ/pSHibt8ZAhbyaG32Cv+yEiTOvY9ixb1UfziWFikalBVV+V2BcO
-	 Z4wrnHn+dh06wf5foemLAMgVWnakcr4ll+EU369oKmI41E/9QwSI1nIOBlxxZcDmzzw==
+	bh=UYu81qL55t59GBsIUR67IiyRyE74aBFkTJys/fh1ZuM=;
+	b=nJtBe8UgTOWcxx70Q4i6IAVNDc7KCLtVgMAl7fGGfFC8Nsoi3Sflaa6UuCAGz5SIxIFK
+	 O+Bih0s7f9SY8DJuNEw7z6aZFSwlPqYifTELFsLmmKLQroQjcxov+4WA0NS8tEMFWKN+p
+	 MbFeRyrdA9GcfpT0lEEGOrV0jeNWCP9t/TeQzlCxoPNRUHmTw3zooFZ992fg3yNt3Y3Si
+	 3oHm0c9Cvw8CqVSkaOAhmgrdCobgrGcHuIgWzd/W04a5V9Uaqq2KenVF/hCGLb6NQUNg+
+	 jo+/gJodq1lnCDY0M8MaE3Im0wGC5XX5QT6hUsDygN1zhqRA+cfZ0F1OHApgwYXb4jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l12m4/KV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkpspPfd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3FCB606A322;
-	Tue,  1 Dec 2026 23:27:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BA0E606A684;
+	Tue,  1 Dec 2026 23:27:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l12m4/KV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B27291F00898;
-	Tue,  1 Dec 2026 23:27:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mkpspPfd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBDD51F0089B;
+	Tue,  1 Dec 2026 23:27:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167644;
-	bh=WPmKPfv5Hktq1+p7L6x9E7s7kdis6jys/Cs6tpd1flQ=;
+	s=k20260515; t=1796167640;
+	bh=UYu81qL55t59GBsIUR67IiyRyE74aBFkTJys/fh1ZuM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l12m4/KVzSKfAtzm+LG4nbShTIUjrhCQAzS9tSJctD6Khxms6hgUe7FfNGI89CUXV
-	 AVxakHwXwF5LAVvbJ6rYMWhNW1VaKqwVk9IIx1MnMXmj8KV8upyKO1sJmLlR0qUnLV
-	 6tmzEiKIL6UHYbZbVDHZklBuxSD8vR7Mt4FTvWtBEy+CeGqmXHF2iHtd70ghHtgBas
-	 4GM4aAu1nuqQELVRmPC85tjVGk2rV0D2ibe51pX0XP96CoAtazRE6vKU0RYQpEU83z
-	 /7vREhRnBUGXKMtgsl2wZ6IZy7fqkjrOJttZE1j1EX9XdJBKfOp57sp9URCf722T18
-	 WCzg+zLxtOVsQ==
+	b=mkpspPfdU/d/9Rf5fDUIAQp/ibUsz5NDrIO9gxnUpr2oaZWmhDjOj2evzeuDnDoZn
+	 VTj/I+F64ShEGNHXYPfC3X//SOYhuMqPohpX3axyc//WVczp15k4LC9hPxr8AMsZyu
+	 Zqwuarv0lASi2Hd8NWpew6aSuhASDlUX4OLbVu5msjVVPw0iTTmDpid8VBf9Ez2nil
+	 IJGgedBVaTbu2IGOo6iEMwhtyExkbJry29lj3cAJ6fmbPfYhxukqcVrv93Q/51jek0
+	 eJ5rm7kJvyHOZ7ED3xuX/zcvPJ7mLtC7uS8PWW9+kx5Logwvv9DP15SVAVZ0QCDAtG
+	 GTjpDkzVydvPw==
 From: srini@kernel.org
 To: gregkh@linuxfoundation.org
 Cc: linux-kernel@vger.kernel.org,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	James Hilliard <james.hilliard1@gmail.com>,
 	stable@vger.kernel.org,
-	Daniel Baluta <daniel.baluta@nxp.com>,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 08/10] nvmem: imx-ocotp-scu: assign nvmem_cell_info::raw_len
-Date: Tue,  1 Dec 2026 23:26:55 +0000
-Message-ID: <20261201232657.537736-9-srini@kernel.org>
+Subject: [PATCH 06/10] nvmem: release write protection when the provider disconnects
+Date: Tue,  1 Dec 2026 23:26:53 +0000
+Message-ID: <20261201232657.537736-7-srini@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201232657.537736-1-srini@kernel.org>
 References: <20261201232657.537736-1-srini@kernel.org>
@@ -63,54 +62,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-Avoid getting error messages at startup like the following on i.MX8QXP,
-i.MX8QM and i.MX8DXL, printed once for each MAC address cell:
+Retained NVMEM consumers keep the device allocation alive after unregister.
+Keeping the write-protect GPIO until final device release prevents a
+replacement provider from requesting the same GPIO.
 
-nvmem imx-scu-ocotp0: cell mac raw len 6 unaligned to nvmem word size 4
+Release it after draining provider callbacks, when no write can still
+use it. Do this for registration failures as well as unregister.
 
-The same was already done for imx-ocotp and imx-ocotp-ele by commit
-48b5163c9575 ("nvmem: imx: assign nvmem_cell_info::raw_len"), but the
-SCU based driver was not covered.
-
-This shouldn't cause any functional change as this alignment would
-otherwise be done in nvmem_cell_info_to_nvmem_cell_entry_nodup().
-
-Fixes: 13bcd440f2ff ("nvmem: core: verify cell's raw_len")
+Fixes: 6a7b4134fb7a ("nvmem: protect nvmem_device::ops with SRCU")
 Cc: stable@vger.kernel.org
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-Reviewed-by: Daniel Baluta <daniel.baluta@nxp.com>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
 ---
- drivers/nvmem/imx-ocotp-scu.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/nvmem/core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/nvmem/imx-ocotp-scu.c b/drivers/nvmem/imx-ocotp-scu.c
-index 20312fba22d2..80f78bcf3841 100644
---- a/drivers/nvmem/imx-ocotp-scu.c
-+++ b/drivers/nvmem/imx-ocotp-scu.c
-@@ -218,6 +218,12 @@ static int imx_scu_ocotp_write(void *context, unsigned int offset,
- 	return res.a0;
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index 0bfe26ed86f9..b334a64b85fc 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -563,7 +563,6 @@ static void nvmem_release(struct device *dev)
+ {
+ 	struct nvmem_device *nvmem = to_nvmem_device(dev);
+ 
+-	gpiod_put(nvmem->wp_gpio);
+ 	nvmem_device_remove_all_cells(nvmem);
+ 	ida_free(&nvmem_ida, nvmem->id);
+ 	of_node_put(nvmem->dev.of_node);
+@@ -913,6 +912,8 @@ static void nvmem_disconnect(struct nvmem_device *nvmem)
+ 		ops = rcu_replace_pointer(nvmem->ops, NULL,
+ 					 lockdep_is_held(&nvmem_mutex));
+ 	synchronize_srcu(&nvmem->srcu);
++	gpiod_put(nvmem->wp_gpio);
++	nvmem->wp_gpio = NULL;
+ 	kfree(ops);
  }
  
-+static void imx_scu_ocotp_fixup_dt_cell_info(struct nvmem_device *nvmem,
-+					     struct nvmem_cell_info *cell)
-+{
-+	cell->raw_len = round_up(cell->bytes, 4);
-+}
-+
- static struct nvmem_config imx_scu_ocotp_nvmem_config = {
- 	.name = "imx-scu-ocotp",
- 	.add_legacy_fixed_of_cells = true,
-@@ -227,6 +233,7 @@ static struct nvmem_config imx_scu_ocotp_nvmem_config = {
- 	.owner = THIS_MODULE,
- 	.reg_read = imx_scu_ocotp_read,
- 	.reg_write = imx_scu_ocotp_write,
-+	.fixup_dt_cell_info = imx_scu_ocotp_fixup_dt_cell_info,
- };
- 
- static const struct of_device_id imx_scu_ocotp_dt_ids[] = {
 -- 
 2.53.0
 
