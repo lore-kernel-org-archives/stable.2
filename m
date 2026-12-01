@@ -1,49 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796109498;
-	b=WkgYYOeerzt5WJC9E+LAPirVDgQckPNl9XEgOygVX5TFMH80S9OeVsdj+ObCGnwojq3T
-	 lXc56CRnG8n8NHGyZDeveAphIJc0bb5VSiemo5oX90t4UmWoz1AtSMspc//1rztEnRHh+
-	 zU+K4DSqKPaSj8SXVU5emG5Jt7rK1cpYEcYkpc/EakGGbGvAWVzFmptVae7Eu41AKZP7b
-	 FAnyKEBsfRQr2WdMKtBlfGat6nIxOOBuCFG8X9bAE8KjKPFauODoHBz6IBY+rKR34OfRq
-	 YyADScMrY6gVCOohNYUq7MdJ0ByeiBsYVGHa3L/RuFPf1uqnygpZOhzBzKZ+lRJ9g5Q==
+	t=1796109791;
+	b=JK6FTr1NewQ5jPw/MWpRYYvVtVB5GaFfkHwS4929Ny3RTes7QzdGu96ohVLhsnUupug5
+	 tvdBTbHhL/xKXRFvDL2F2VmgEkjK7tGm08vym+Sb6SrdVl/t27Om6L/4jOJdkQ6qKUZFO
+	 CURMNujF+CMOsElsFM6/aJNyynikAgD2P1aBpD4HxCMTGVr/weyHVzTY+0ztVOVf6jJra
+	 GayenZAgCtl7YCLNM1Ue7SaaLPEj2quCwWKX/+q+QvJHJhdOc60VMrcmR0Y+MthdFDRfo
+	 vvXPETHTLqiLGPvlflBj8VqZHAXrFjFmKQ3vWYNtZUz01kEXTiBQm92xsEr8/UCJnLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109498;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=WZDTygY6vOd2Ozs/JURt5dLZt3yAD2SdaQYaU/4uNWQ=;
-	b=a707FJg8x7ytwcVBKx9LnK6ml3NRjvDCCR0J3cSK168ZbEYqbiCUQgiXF6JP2C6cTNSh
-	 Lpvi+/tcWwmn1dRvQje1NC1bbfTAIR2dTZIaptL3tppsK9j36ptrlFNjxQ1q0kyaYZRVL
-	 Psyy5k8bSUiA99W24GJqAXHYuESAMgjt0TGF1h2VP6/Tvmfld60Q1gM2h656+MddllrGU
-	 HEJAFUA/eS7cYBJokZnZGeuxt1ZEiXOnR47CbeeW03YsHxTfo8A224jZQmdh3Lv3zCZ1x
-	 tRrK2Tb1WoKuoPm9AkfUcNhpamBPkqn9uEL4dWSj7IkqQENKKolovmJZUMGLEfTxBhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796109791;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1Khug+0IsjAoJCQVENE7/zmQPSdoeNOtYIPjQAp9ml0=;
+	b=4arI5guPMRkygwJTPKmmRr089Oetwnq5CKHb83EOEp3CdoBg1OzB5zMqqwwCH67zjq7k
+	 hQj0rTedJ9yyfgmNCVbmUKu8TdajFYJNyihbXL1lox24MZJgxZjoMgCeuRfjj4wJ9FLWx
+	 gKh1O5nfa+mlfw5RqNqFzowC5Lvg2w5ozsCm2m1Uvdodt9j2ex4Bgz21AV2QUY78cSH6m
+	 UpgOtN2D6+V071U0RHru5YOfTd4FPYtyuLkJYo97ESZ6sj+aplzzzQ7SJK4tglOnuckKl
+	 YAZzo22eqQB27DVMehXLFoFz7/pTAQP/pV3tXZhP3RUPW90FecEIJiKuHWj4f3rxB3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pMzbjBLT;
-	arc=none smtp.remote-ip=115.124.30.133
-Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apONUh7Q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3731606A687;
-	Tue,  1 Dec 2026 07:18:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3731606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCB2606A690;
+	Tue,  1 Dec 2026 07:23:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=pMzbjBLT
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796109488; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=WZDTygY6vOd2Ozs/JURt5dLZt3yAD2SdaQYaU/4uNWQ=;
-	b=pMzbjBLTVvvv1anTCnYoGXDa8ij6InXxysV/KAw7xCeJpdFi/0c4iiOmM+prf4AlK4c1W2tyi9c8c5jPQ4prcgqaaQrR4jwUAcXid1wYS0xSbOfAvgXke5O3sq5ERYhUxsjQokmOt+0VG+3t8pDAj5nwTVDc/76FWUI6ueeSycs=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R701e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=18;SR=0;TI=SMTPD_---0XFvuofD_1796109485;
-Received: from 30.74.144.135(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XFvuofD_1796109485 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 15:18:07 +0800
-Message-ID: <86852b44-03c1-4865-8ef0-a7c0d0b26113@linux.alibaba.com>
-Date: Tue, 1 Dec 2026 15:18:05 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=apONUh7Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FEA71F00898;
+	Tue,  1 Dec 2026 07:23:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796109791;
+	bh=1Khug+0IsjAoJCQVENE7/zmQPSdoeNOtYIPjQAp9ml0=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=apONUh7Q2TI8tW8Rc6cT7QFjxJy5Qa5yFTZHoJ6h17CDnxy4okcGR5MKcQX/jLbgJ
+	 dltLgTawx2mPnY2merQtBtKmVZw9WQjlHxqtGFxZCFjtNXy7niIJeRfiBBaASW+YIC
+	 /K6b33yjTF3fx5wV39AEh8058YKvErD2E/ix1WRD4Xm1i5OIRDh80PaGe0XksvJ0Qg
+	 bld+2zXzxU8dAjTqsy38yzqMAB/FV5S8VnieLBfoaWsyzjAz10ckteaY3/+9BrxUXA
+	 VonUca4Ads70amUDFbdAYhXmtx89rAymccJ59Z6W80cvwN9ClvZOvFO9vOAmZzphZA
+	 9qpYI3oyWWJ9A==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Jason Xing <kerneljasonxing@gmail.com>
+Cc: willemb@google.com, magnus.karlsson@intel.com,
+ maciej.fijalkowski@intel.com, sdf@fomichev.me, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v3 2/2] xsk: fill in header offsets for TX checksum
+ offload
+In-Reply-To: <CAL+tcoDPcWeawPzgRpKepGLa5d8-CXtPRkKED4-yUXTzHKtvkw@mail.gmail.com>
+References: <20261129111056.11124-1-kerneljasonxing@gmail.com>
+ <20261129111056.11124-3-kerneljasonxing@gmail.com>
+ <87tskyyu3b.fsf@all.your.base.are.belong.to.us>
+ <CAL+tcoDPcWeawPzgRpKepGLa5d8-CXtPRkKED4-yUXTzHKtvkw@mail.gmail.com>
+Date: Tue, 01 Dec 2026 08:23:07 +0100
+Message-ID: <87ik1dzcpw.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,67 +63,28 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] mm/mglru: test PG_lru before taking a folio reference
-To: "Barry Song (Xiaomi)" <baohua@kernel.org>, akpm@linux-foundation.org
-Cc: hannes@cmpxchg.org, mhocko@kernel.org, qi.zheng@linux.dev,
- shakeel.butt@linux.dev, kasong@tencent.com, axelrasmussen@google.com,
- yuanchu@google.com, weixugc@google.com, baoquan.he@linux.dev,
- mason@kernel.org, david@kernel.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, ridong.chen@linux.dev, yuzhao@google.com,
- stable@vger.kernel.org
-References: <20261129143759.96221-1-baohua@kernel.org>
- <20261129143759.96221-3-baohua@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129143759.96221-3-baohua@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+Jason Xing <kerneljasonxing@gmail.com> writes:
 
+> On Tue, Dec 1, 2026 at 3:53=E2=80=AFAM Bj=C3=B6rn T=C3=B6pel <bjorn@kerne=
+l.org> wrote:
+> ...
+>> > +     skb->protocol =3D eth->h_proto;
+>> > +     skb_set_network_header(skb, nhoff);
+>> > +     skb_set_transport_header(skb, skb_checksum_start_offset(skb));
+>>
+>> I think you can drop skb_set_transport_header(). The core does it in
+>> validate_xmit_skb().
+>
+> Actually, no. validate_xmit_skb() calls
+> netif_skb_features()->ice_features_check()->skb_network_header_len()
+> (which uses transport_header to compute) first, then
+> skb_set_transport_header(). So if we remove this one, ICE driver will
+> run into trouble.
 
-On 11/29/26 10:37 PM, Barry Song (Xiaomi) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> With MGLRU, reclaim that races with compaction for a folio can deadlock
-> on the lruvec->lru_lock that it already holds.
-> 
-> isolate_folio() runs under the lru_lock. It takes a reference, and drops
-> it again if another isolator has already cleared PG_lru. That
-> folio_put() must not be the last one, since the free path takes the
-> lru_lock if PG_lru is set. But compaction can release the lru_lock while
-> the folio is still on the list with PG_lru clear. If the folio is
-> truncated or unmapped meanwhile, the two isolators hold the only
-> references:
-> 
->      isolate_migratepages_block()  evict_folios()
->      ============================  ==============
->      folio_get_nontail_page()
->      folio_test_clear_lru()
->      goto isolate_abort
->      lruvec_unlock_irqrestore()
->                                    lruvec_lock_irq()
->                                    isolate_folio()
->                                      folio_try_get()
->                                      folio_test_clear_lru() fails
->      folio_set_lru()
->      folio_put()
->                                      folio_put()
->                                        __page_cache_release()
->                                          folio_lruvec_lock_irqsave()
-> 
-> The fix used here is to leave a folio alone if PG_lru is already clear,
-> before a reference is taken, as isolate_lru_folios() does. An isolator
-> that clears PG_lru after that test has to take the lru_lock before it
-> drops its own reference.
-> 
-> Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> [Kairui: Improved the comment]
-> Signed-off-by: Kairui Song <kasong@tencent.com>
-> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-> ---
+Ah! Got it, sorry for the noise!
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Bj=C3=B6rn
+
