@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796114695;
-	b=K4TOVlcYDMkNLcLBIp084O/EfNyVWPe0DWQkc4qodz3re79LKpcY8M+oVvplbfQDETRb
-	 0qgIjZk8s2dgcePg7wYuSluCJE4eGeNMz0qciKz4Fn3eVwyap+0gBOG6wxCdggUF2ehll
-	 7YU4JtZxQmHGYXI9aoh6PmoHQuyOpbuVQb7xX1MOyXgkVThWRqubmsmSilyD3v4eyJnX1
-	 dLhYxQgTut0erBvcakJnItVmT3xif4fIEmndonGwXrcUU4GAd5is6rpqYBeY6jHalSFjQ
-	 jN3dgbt1McdfVQezGDorZJoD5zjBw54stIs0Y+LUvsYmjfRZ4Pj/DGKlOBMQCtSsYUg==
+	t=1796114953;
+	b=JdzA44n1/VoMgB5nd/ukOMNnab37eoHGODIEdue1reGV6DqY01Cy4eQ4U1Xr46wy9YMK
+	 bmD1kGfhgC0op8CxfuGIqoDy7izIePPVdNg1S5Lj9HU2KLH2oGmuKG5Kj0PBqUsWrnhG1
+	 9pQjHzNNOpizOW7bC1b0MbWMkmzoamO8IDWTCfdL+Scc/iUl9fQxg5MHIgVcTaVw0iypr
+	 xw/ikIU5K0p2K2ibkIWl3tKdQYywyV2J+wY1JYtcU6Rb9pvBA64ewrgM9JsdupdEWTmDS
+	 zwx8uUJPTmccv74NKqH9ZC/83Y+POdQyyIZHvndN6+wveSXp7y1ruF764U18Go1cIRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796114695;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=z/x/zGBcsQjPWo1HBFw3IJqb2ghDzEwDleZDPMuCydA=;
-	b=lCQDjg7WCjbZz5EFEM6de1nSZZJIo2mCI0fm43Ya2EX0VnpU4/4J0yjNfcK5Q9rMJit1
-	 DXFMpg4J6zU+CvHyMEXS3/rU2WLtjy/OINm0B4aHszgHcwHEzxezVENf2itHgiLh1Rnb7
-	 IFnFBAU1KGQzTFkr7Z3UJjAoTSTpkHQqB0d5sZQhmi1hdpeCpbwMDCOJQpbD6oBu1y6gz
-	 0VX49rDy5oTSZ3m1Y0AkyxsVQKvSo4m76VmG9qX94PIJz95mDetA6BL8whnyKpe36mRbf
-	 g9pmPBOA8Sd+7uYfNvK4c+MMy30j+WlUV0WyxRTgcckLzddB6t8/JrQaTqNdIiw85ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114953;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=YJXYsKXcNyucVfqgmoGSx3RoMOr/QO5RuJfluAhK0IM=;
+	b=xdIEugUgrLlXdi//Rk9W8yvhnu1j9If92calelzqXZTPkuUg0c/kheBox37PVo/G6nV9
+	 bDXKVzLUFaG4n47X9Rzz/2g3R/zRCbeFTaEb5lH0HXACQdsi+buXCe90+pxqBz0sFDlFk
+	 LZDhjisy7xjYftxLC1+rjI3CAOMVtJPeA7LECuavQ4UgatZzRUx6mvXAQMHE4l0utKY3d
+	 jAXrWR9uxPWtAgyjqD/VKa3jGqgP9ZQAGOm7ztuUP4Xmt0KCdQYezRGEXTa/Druf1Pmmj
+	 oNFvkOBXlyRj+35+HwqClkuCqT1ISljVYs3InbMEfh7uXrjuui/MIm4RkQnrjJiJTRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xq94Iz7g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZ4gbEvx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A13B1606A325
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 08:44:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0C56606A32E;
+	Tue,  1 Dec 2026 08:49:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xq94Iz7g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 402261F0089F
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 08:44:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZ4gbEvx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42E3E1F00893;
+	Tue,  1 Dec 2026 08:49:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796114695;
-	bh=z/x/zGBcsQjPWo1HBFw3IJqb2ghDzEwDleZDPMuCydA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Xq94Iz7gEMoUKUT0Jh/XjqT9gEbGWkarfPSCog/YenarX+9PhDmpdS00Z6Uizaz8M
-	 WJZSQs6H8Wf2A/o20Qhd1bWdkln1wNP+uG89JEgQwoBmqFerZJAB1DQQJoE/xRhKok
-	 08nDXmGl5mtqOiW/TUezkHBtqJJxuSkcdA4WztKnCMLvCfO0bCunw9TTQPj81v9hqe
-	 lZJCkKIZAhaFT/QCgPavnHR7oonhHdRbgKZQB0gR5oYNeUa2qy15woHq7HhFaLog8c
-	 yU5JTiPVWCiFiHzyoq8QzIt4hMpLz1JXbpJ78URe8Z8i/kwpsYMVpzec413OjBgpmm
-	 ZF+Eq5WH88wrA==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c17ef1e18cso7476871e87.0
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 00:44:55 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG2cpxtmhI1tI8j2q3Ow6inCZmg3Hjnm+JWgiLZU5a4m7RmDcrj7TzsPoki7J0d87huxC1PHP8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/DZMqgojLfhLc8rPeQZ/pAEeErWM7p4WJ46/XrQNaKSXy1sb+r
-	5o+EvP9aC5IvknVdLL+kPbSYP8mMhLFdSKZWonP67l1xbYWsh+Nm1bq+gfsTrTs82IVBuvenV/0
-	Liyrkop1A/hNj57uNl9KLZxsHcrNFStU=
-X-Received: by 2002:a05:6512:1090:b0:5c0:d102:8363 with SMTP id
- 2adb3069b0e04-5c1bc842c7amr9439733e87.38.1796114694001; Tue, 01 Dec 2026
- 00:44:54 -0800 (PST)
+	s=k20260515; t=1796114952;
+	bh=YJXYsKXcNyucVfqgmoGSx3RoMOr/QO5RuJfluAhK0IM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YZ4gbEvxOxJVjHKRc9H+8uGzgAsCNmLSdRzeX0b3XhFnn5lc2cx1Tu1d8UO2UKxzp
+	 XY0ZpR8f8vL3jBYswLgS4EBUDTYpJIiVW4eWFyS+xEtpO5JugWltxesw0CrE2vXIaJ
+	 XycrnyJJS7x6lUxcYepu9wRbqqsrl/0oxlCqC2reM/yz96nwWEuxyqZqc8JsN2KVls
+	 6YYSN4yjk7QFnwsfX71iZ3kZ1ApZ2ec8dzc4TJQnAeeypLl5JVHJtgBuQXQyroXLxL
+	 rSta/co6mfOGhBcMeP+29JSq+BDBSbAvGm0pqIJCqNM4ONV+x3aU2aW9gNxdTPPw2Q
+	 MPSVDBlnM7Hww==
+Subject: Re: [PATCH net v9 1/2] nfc: annotate firmware download state accesses
+From: netdev-bot+sashiko@kernel.org
+To: shubham@octane.security
+Cc: netdev@vger.kernel.org, horms@kernel.org, gio@octane.security,
+ david@ixit.cz, oe-linux-nfc@lists.linux.dev, stable@vger.kernel.org,
+ kuba@kernel.org
+Date: Tue, 01 Dec 2026 08:49:11 +0000
+Message-ID: <179611495176.3146.1188806879982477881@kernel.org>
+In-Reply-To: <20261130080645.60464-2-shubham@octane.security>
+References: <20261130080645.60464-2-shubham@octane.security>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,43 +62,211 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123-upboard-pinctrl-add-intc1057-intc105e-support-v1-0-f2322a91686d@gmail.com>
- <20261123-upboard-pinctrl-add-intc1057-intc105e-support-v1-4-f2322a91686d@gmail.com>
- <awSbkAjWErc0ac_n@ashevche-desk.local> <CANYHO6qir4Zb9TBG+JP36=tCpQdf+uUiOwv5XurP7XGRz5GnSg@mail.gmail.com>
-In-Reply-To: <CANYHO6qir4Zb9TBG+JP36=tCpQdf+uUiOwv5XurP7XGRz5GnSg@mail.gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 1 Dec 2026 09:44:41 +0100
-X-Gmail-Original-Message-ID: <CAD++jLk3Y0ht4tjVOcfd+T9PMciR3DWgbshmhy7urz+EjYFP2A@mail.gmail.com>
-X-Gm-Features: Aa3M54oI7bu09aQzGDtNnk6YPy0FhdREG6bWUujb6pUNm6O7aQe5kULHTmx2T0Q
-Message-ID: <CAD++jLk3Y0ht4tjVOcfd+T9PMciR3DWgbshmhy7urz+EjYFP2A@mail.gmail.com>
-Subject: Re: [PATCH 4/5] pinctrl: upboard: fix I2C pinmux-select set CPLD GPIO
- OUT not function mode
-To: GaryWang <is0124@gmail.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Mika Westerberg <mika.westerberg@linux.intel.com>, Andy Shevchenko <andy@kernel.org>, 
-	Thomas Richard <thomas.richard@bootlin.com>, Daniele Cleri <danielecleri@aaeon.eu>, 
-	JunYingLai <junyinglai@aaeon.com.tw>, Louis Chen <louischen@aaeon.com.tw>, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	BillyChou <BillyChou@aaeon.com.tw>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 23, 2026 at 9:39=E2=80=AFPM GaryWang <is0124@gmail.com> wrote:
-> On Tue, Nov 24, 2026 at 4:01=E2=80=AFAM Andy Shevchenko
-> <andriy.shevchenko@linux.intel.com> wrote:
-> > On Mon, Nov 23, 2026 at 11:16:17PM +0800, Gary Wang wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> > > Fixes: dca2f73cf19f ("pinctrl: Add pin controller driver for AAEON UP=
- boards")
-> >
-> > You need to read the AI slops, test them and add your formal SoB.
-> Tested, but I'll check AI slops than add SoB.
+Critical: 0 · High: 1 (2) · Medium: 0 · Low: 0
 
-It doesn't, because AGENTS.md in the kernel tree tells your agent
-*explicitly* not to add a SoB, you're supposes to do that *manually*.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-This is one of the ways we check that people actually read the code
-they conjure.
+- [High] The commit message says the patch marks "every lockless access"
+  to fw_download_in_progress with READ_ONCE()/WRITE_ONCE(), and that…
 
-Yours,
-Linus Walleij
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  nfcmrvl_nci_unregister_dev() (drivers/nfc/nfcmrvl/main.c:179-191) has…
+- [High] This problem wasn't introduced by this patch, but in nfcmrvl the
+  fw_download_in_progress flag is used as the only gate that sends rx…
+
+--
+
+nfc: annotate firmware download state accesses
+
+This commit wraps accesses to nfc_dev->fw_download_in_progress in
+READ_ONCE()/WRITE_ONCE(). The changed sites are in net/nfc/core.c and in
+the nfcmrvl receive and UART transmit callbacks. The commit describes
+itself as preparation for rejecting overlapping firmware downloads, with no
+change to the state machine.
+
+> diff --git a/drivers/nfc/nfcmrvl/main.c b/drivers/nfc/nfcmrvl/main.c
+> index 6efa832191172..b9b66127f9e62 100644
+> --- a/drivers/nfc/nfcmrvl/main.c
+> +++ b/drivers/nfc/nfcmrvl/main.c
+> @@ -205,7 +205,7 @@ int nfcmrvl_nci_recv_frame(struct nfcmrvl_private *priv, struct sk_buff *skb)
+>  		}
+>  	}
+>  
+> -	if (priv->ndev->nfc_dev->fw_download_in_progress) {
+> +	if (READ_ONCE(priv->ndev->nfc_dev->fw_download_in_progress)) {
+>  		nfcmrvl_fw_dnld_recv_frame(priv, skb);
+>  		return 0;
+>  	}
+
+[Severity: High]
+The commit message says the patch will "Mark every lockless access with
+READ_ONCE() or WRITE_ONCE()". It also says it was "Validated by inspecting
+every access to fw_download_in_progress".
+
+Was one reader in this same file missed?
+
+drivers/nfc/nfcmrvl/main.c:nfcmrvl_nci_unregister_dev() {
+	...
+	nci_unregister_device(ndev);
+	if (priv->ndev->nfc_dev->fw_download_in_progress)
+		nfcmrvl_fw_dnld_abort(priv);
+	...
+}
+
+This function runs from the driver remove paths: USB disconnect, i2c/spi
+remove, and nfcmrvl_nci_uart_close(). Nothing serializes it against the
+asynchronous completion:
+
+fw_dnld_timeout() or fw_dnld_rx_work()
+  fw_dnld_over()
+    nfc_fw_download_done()
+      WRITE_ONCE(dev->fw_download_in_progress, false);
+
+Won't KCSAN still report the plain load in nfcmrvl_nci_unregister_dev()
+racing with that WRITE_ONCE()?
+
+The later patch "nfc: reject overlapping firmware downloads" does not seem
+to touch this site either. So it is still a plain load at the end of the
+series.
+
+The st-nci accesses in vendor_cmds.c look fine. Their callers are all genl
+doit handlers, which run serialized under genl_mutex.
+
+This patch carries Fixes: and Cc: stable. Should this site be handled too?
+It may need real synchronization here rather than another READ_ONCE(): shut
+down fw_dnld.timer and cancel fw_dnld.rx_work before testing the flag.
+
+[ ... ]
+
+> diff --git a/net/nfc/core.c b/net/nfc/core.c
+> index f521669293f05..91b3274dad41a 100644
+> --- a/net/nfc/core.c
+> +++ b/net/nfc/core.c
+> @@ -53,10 +53,10 @@ int nfc_fw_download(struct nfc_dev *dev, const char *firmware_name)
+>  		goto error;
+>  	}
+>  
+> -	dev->fw_download_in_progress = true;
+> +	WRITE_ONCE(dev->fw_download_in_progress, true);
+>  	rc = dev->ops->fw_download(dev, firmware_name);
+
+[Severity: High]
+This is a pre-existing issue, but in nfcmrvl this flag is the only thing
+that routes rx frames into the fw_dnld state machine.
+
+Neither the flag nor the fields it guards (fw_dnld.fw, header,
+binary_config and state) are updated under a lock or with any ordering.
+
+Can queued frames be processed against a NULL binary_config?
+
+On the completion side, a successful boot response in STATE_BOOT does
+this:
+
+drivers/nfc/nfcmrvl/fw_dnld.c:process_state_boot() {
+	...
+	priv->if_ops->nci_update_config(priv,
+					&priv->fw_dnld.binary_config->config);
+	...
+	} else {
+		nfc_info(priv->dev, "FW loading: firmware loaded");
+		fw_dnld_over(priv, 0);
+	}
+	return 0;
+}
+
+fw_dnld_over() sets fw, header and binary_config to NULL and clears the
+flag. However, state stays at STATE_BOOT and the return value is 0, so the
+loop in fw_dnld_rx_work() keeps dequeuing:
+
+	while ((skb = skb_dequeue(&fw_dnld->rx_q))) {
+		...
+		case STATE_BOOT:
+			ret = process_state_boot(priv, skb);
+
+Suppose nfcmrvl_nci_recv_frame() had already queued a second boot response
+while the flag was true. Then process_state_boot() runs again with
+binary_config == NULL. Both nfcmrvl_uart_nci_update_config() and
+nfcmrvl_spi_nci_update_config() dereference that pointer.
+
+This needs no CPU race. With a pty-backed UART controller, the device side
+controls the input.
+
+On the start side, the flag is set here before ops->fw_download().
+nfcmrvl_fw_dnld_start() then sleeps in request_firmware(), and only sets
+header, binary_config and state = STATE_RESET after that.
+
+Frames that arrive in that window are dispatched on the state left by the
+previous download. After a successful download that is STATE_BOOT, and the
+pointers are still NULL.
+
+The error break in fw_dnld_rx_work() also leaves skbs in rx_q. Those are
+later processed against the next download's state.
+
+READ_ONCE()/WRITE_ONCE() do not order accesses to these fields.
+
+> @@ -73,7 +73,7 @@ int nfc_fw_download(struct nfc_dev *dev, const char *firmware_name)
+>  int nfc_fw_download_done(struct nfc_dev *dev, const char *firmware_name,
+>  			 u32 result)
+>  {
+> -	dev->fw_download_in_progress = false;
+> +	WRITE_ONCE(dev->fw_download_in_progress, false);
+>  
+>  	return nfc_genl_fw_download_done(dev, firmware_name, result);
+>  }
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can
+nfcmrvl_nci_unregister_dev() race with this completion and free priv while
+it is still in use?
+
+nfcmrvl_nci_unregister_dev()
+  if (fw_download_in_progress)
+    nfcmrvl_fw_dnld_abort()
+      fw_dnld_over()
+  nfcmrvl_fw_dnld_deinit()
+  nci_free_device()
+  kfree(priv)
+
+Nothing stops fw_dnld_timeout() or fw_dnld_rx_work() from running
+fw_dnld_over() at the same time. fw_dnld_over() checks and releases the
+firmware without a lock:
+
+	if (priv->fw_dnld.fw) {
+		release_firmware(priv->fw_dnld.fw);
+		priv->fw_dnld.fw = NULL;
+
+So both callers could call release_firmware() on the same firmware, and
+nfc_fw_download_done() would run twice.
+
+While fw_dnld_timeout() is running, timer_pending(&priv->fw_dnld.timer)
+returns false. The unregister path therefore skips timer_delete_sync():
+
+	if (timer_pending(&priv->fw_dnld.timer))
+		timer_delete_sync(&priv->fw_dnld.timer);
+
+It then frees priv and the nfc_dev. Meanwhile the timer callback still uses
+priv->ndev, priv->fw_dnld.name and dev->idx in
+nfc_genl_fw_download_done().
+
+The callback may also have cleared the flag but not yet returned. In that
+case the abort is skipped entirely and priv is freed underneath it.
+
+fw_dnld.rx_work is not cancelled or flushed before the abort either, and
+destroy_workqueue() runs only afterwards. process_state_fw_dnld() could
+therefore still be reading priv->fw_dnld.fw->data after the firmware was
+released.
+
+Would this need timer_shutdown_sync() on fw_dnld.timer and
+cancel_work_sync() on fw_dnld.rx_work before the flag check?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130080645.60464-1-shubham%40octane.security
