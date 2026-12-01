@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796108523;
-	b=DMRkwE7nJopxtgTbKCizSuBx95o59EtF1OSTYd40+wSfqnaSpohoXFXnZUViN2L81kTX
-	 ZstjGfNpbN/CpdBi6W9T9QglqtShLYFSRKZpkwx86jlNutfmg71RAGQP3stuw6+bxHP1X
-	 0uF689sh2WrxBoC4cP8Vq1Dfq1fZQTTNvvBCHlTwuSdZVXcxKDi/oPhSRlDkrq9jUj3Fs
-	 uvUCKAgJQFLkX898GRuUjPPSJpDGLKFoGMjsaJoCkIc9fLnhMrF4qYMQBt57S7ZqxKwNj
-	 99cHDq4VVyAf399tOTtWdDteHyEudkGmJtlLS/KoxSup7MUEta1TeFwbiy4dpdJ3Nzg==
+	t=1796108586;
+	b=1WMZWfgEte6xvpOthQpCUeU5ubg92PXVUaqiaagCu6vTypnzonKQKtW+8rdmawgMB5+z
+	 hsHoXiRlGgK0LvKrlAl7gdM1S/CqYFoKdu8afiDsQz6a4zi94DQTvhlPuLJ6XEYIKXa78
+	 k9qIuZcqYfATFVITABpd39DV4t5Xm3TqK+ngiTA5JlPla/IW7lijslqPIqPSUGvRZfXMk
+	 4AOkZrvGe23cSIUhMZV23CZtAMPCQ6bzLPz+VwMWr7hBtcuGshbfTybeLUjoRnflUCOAQ
+	 DQzesr1dfNuENX/YfabBulZYOa1Oq0Wrp/oxjqxw9PNf9hwnbSDlFJypPbRUdysnlpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796108523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108586;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rK4z/Ntur4jlZJ+Gl/ocdWge+zGzri/1UJoqhG6PUz0=;
-	b=kRnyU9xU0jNwBaJtyTBv2U43DSt1VrvgyDSe4QPKDKAB6OSt4nUKot+aZpG4cBtbAOfO
-	 XVDgZWYeY4P0IfmA6KfM35CMNC4FTGxQPmz1BASni2RcFEmt1hmc2t3SktMguWv/6Zacf
-	 X9GpuK3f0IQVLag7Z/ZQD7I0CiMhcK0oK/gowHJ589oLT/Ru4uluycnEKpVOlaNT/6m3p
-	 w+wHJTqz2L4h2997n8cMyb089lAUyUxlfd/IiNx+kuzBzatBXNafTiT4fFR8mCUHXRzkF
-	 kZVWbSSL0aJfEL6dotkmtQ6R7c3WolKiVXnQ+qjX2HoORzrkWOZSxDZXPp47M7lFHZw==
+	bh=lIkzdpnPGCrSyWC3sIWHKOS+xuykd1qkltJQIMuOwVs=;
+	b=wTX5+UkzHJP3zp5tD618mVZ6i0xIdhLlZgwDjcb2uimg1bdqnmbfeaSijcOQpknDw5Wm
+	 FJ9k3m8wgW7NpVm8B2eIYkEx8szW2RbqpFb4EpJ1Kshlu6eUie922ueScxHmttu9FsPR/
+	 xr960VAAo3K7mLxnjQEZipLafOL27FG4fOuwKSBdY4rWTluSAZYp+xDMu/PDkxUIkjZXK
+	 4HvEsFYLELBr58qAowjojQv0uqZ0lyaxNdi2INQl5RtIb7hWweEjjbGjGXDAjh246xSeh
+	 4fkxRbXTYRlJbpqmno3ku5XOrhlV/SQgTzV3D/pxd+eqvAdZzx8pj23iMXMbPgvs9DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="cGV5Tn/B";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JSN+cyPe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB46606A31A;
-	Tue,  1 Dec 2026 07:02:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58B7606A32A;
+	Tue,  1 Dec 2026 07:03:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cGV5Tn/B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EF4B1F00899;
-	Tue,  1 Dec 2026 07:02:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JSN+cyPe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32CE31F000C1;
+	Tue,  1 Dec 2026 07:03:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796108522;
-	bh=rK4z/Ntur4jlZJ+Gl/ocdWge+zGzri/1UJoqhG6PUz0=;
+	s=korg; t=1796108585;
+	bh=lIkzdpnPGCrSyWC3sIWHKOS+xuykd1qkltJQIMuOwVs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cGV5Tn/BcQVptOMgBOj4wF51dzBvLzlZdmBv5XRCKrBMtGMBZmOXPic4b6mbHGYEz
-	 vQ63nUSJivkPgmoDclWo14n6msnyX/IZBnYO1sVnjjDZ0rVV0gDOf7DIZ3nKIKMSP1
-	 NzSqhfkx+uaWxyFaH0/JhZ40zT0svk68I4/VdbYI=
+	b=JSN+cyPegh0qomkBPDxDuosfrfr+RZ+0ObClifF70yDZqjuQrtRYvGiUz2bvHzFI6
+	 rCMsScERuQomLS+MoIlLpblnsaJ5ptHQ1LBjedEaO2dAKCDZzGZGuqy3+cfkosY6WA
+	 DLwEu3+cI8l8XsZfE+yd+++28RTfUDOkbn0Cu0fw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: linux-kernel@vger.kernel.org,
 	akpm@linux-foundation.org,
@@ -44,12 +44,12 @@ To: linux-kernel@vger.kernel.org,
 Cc: lwn@lwn.net,
 	jslaby@suse.cz,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Subject: Re: Linux 5.10.276
-Date: Tue,  1 Dec 2026 08:01:48 +0100
-Message-ID: <2026120143-singular-viewer-6494@gregkh>
+Subject: Re: Linux 5.15.227
+Date: Tue,  1 Dec 2026 08:02:52 +0100
+Message-ID: <2026120106-precision-gleeful-97e5@gregkh>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2026120143-straw-chef-ed1e@gregkh>
-References: <2026120143-straw-chef-ed1e@gregkh>
+In-Reply-To: <2026120106-voter-shed-269f@gregkh>
+References: <2026120106-voter-shed-269f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,8 +61,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
+diff --git a/Documentation/spi/spi-summary.rst b/Documentation/spi/spi-summary.rst
+index d4239025461d..aab5d07cb3d7 100644
+--- a/Documentation/spi/spi-summary.rst
++++ b/Documentation/spi/spi-summary.rst
+@@ -336,14 +336,6 @@ certainly includes SPI devices hooked up through the card connectors!
+ Non-static Configurations
+ ^^^^^^^^^^^^^^^^^^^^^^^^^
+ 
+-Developer boards often play by different rules than product boards, and one
+-example is the potential need to hotplug SPI devices and/or controllers.
+-
+-For those cases you might need to use spi_busnum_to_master() to look
+-up the spi bus master, and will likely need spi_new_device() to provide the
+-board info based on the board that was hotplugged.  Of course, you'd later
+-call at least spi_unregister_device() when that board is removed.
+-
+ When Linux includes support for MMC/SD/SDIO/DataFlash cards through SPI, those
+ configurations will also be dynamic.  Fortunately, such devices all support
+ basic device identification probes, so they should hotplug normally.
 diff --git a/Documentation/trace/kprobes.rst b/Documentation/trace/kprobes.rst
-index b757b6dfd3d4..341b4eef9c6c 100644
+index 998149ce2fd9..1aebcd752d0f 100644
 --- a/Documentation/trace/kprobes.rst
 +++ b/Documentation/trace/kprobes.rst
 @@ -31,7 +31,7 @@ can trap at almost any kernel code address [1]_, specifying a handler
@@ -75,17 +94,17 @@ index b757b6dfd3d4..341b4eef9c6c 100644
  There are currently two types of probes: kprobes, and kretprobes
  (also called return probes).  A kprobe can be inserted on virtually
 diff --git a/Makefile b/Makefile
-index 30b16bf24df6..015c253441e0 100644
+index b4c8f2b85610..3bf3dff0387e 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -1,7 +1,7 @@
  # SPDX-License-Identifier: GPL-2.0
  VERSION = 5
- PATCHLEVEL = 10
--SUBLEVEL = 275
-+SUBLEVEL = 276
+ PATCHLEVEL = 15
+-SUBLEVEL = 226
++SUBLEVEL = 227
  EXTRAVERSION =
- NAME = Dare mighty things
+ NAME = Trick or Treat
  
 diff --git a/arch/arm/mach-omap2/omap4-common.c b/arch/arm/mach-omap2/omap4-common.c
 index 0b80f8bcd304..1553d70546c1 100644
@@ -99,11 +118,25 @@ index 0b80f8bcd304..1553d70546c1 100644
  
  	return 0;
  }
+diff --git a/arch/arm/mm/flush.c b/arch/arm/mm/flush.c
+index 7ff9feea13a6..26690a8751a1 100644
+--- a/arch/arm/mm/flush.c
++++ b/arch/arm/mm/flush.c
+@@ -280,6 +280,9 @@ void __sync_icache_dcache(pte_t pteval)
+ 		return;
+ 
+ 	page = pfn_to_page(pfn);
++	if (PageReserved(page))
++		return;
++
+ 	if (cache_is_vipt_aliasing())
+ 		mapping = page_mapping_file(page);
+ 	else
 diff --git a/arch/mips/Kconfig b/arch/mips/Kconfig
-index 57839f63074f..5156f13ce304 100644
+index b2869b606fd8..a113a7f505d1 100644
 --- a/arch/mips/Kconfig
 +++ b/arch/mips/Kconfig
-@@ -72,7 +72,7 @@ config MIPS
+@@ -79,7 +79,7 @@ config MIPS
  	select HAVE_IRQ_TIME_ACCOUNTING
  	select HAVE_KPROBES
  	select HAVE_KRETPROBES
@@ -111,9 +144,9 @@ index 57839f63074f..5156f13ce304 100644
 +	select HAVE_LD_DEAD_CODE_DATA_ELIMINATION if !FTRACE_MCOUNT_USE_RECORDMCOUNT
  	select HAVE_MOD_ARCH_SPECIFIC
  	select HAVE_NMI
- 	select HAVE_OPROFILE
+ 	select HAVE_PATA_PLATFORM
 diff --git a/arch/mips/alchemy/common/prom.c b/arch/mips/alchemy/common/prom.c
-index d910c0a64de9..7033e680fe34 100644
+index b13d8adf3be4..11dc800f7566 100644
 --- a/arch/mips/alchemy/common/prom.c
 +++ b/arch/mips/alchemy/common/prom.c
 @@ -45,6 +45,11 @@ int prom_argc;
@@ -193,10 +226,10 @@ index 86f49c48fc34..6859a0c4ca55 100644
  
  	return 0;
 diff --git a/arch/powerpc/kernel/watchdog.c b/arch/powerpc/kernel/watchdog.c
-index 75b2a6c4db5a..91c1601b8d18 100644
+index ad94a2c6b733..be67876d507d 100644
 --- a/arch/powerpc/kernel/watchdog.c
 +++ b/arch/powerpc/kernel/watchdog.c
-@@ -376,6 +376,9 @@ static void start_watchdog(void *arg)
+@@ -380,6 +380,9 @@ static void start_watchdog(void *arg)
  	if (!(watchdog_enabled & NMI_WATCHDOG_ENABLED))
  		return;
  
@@ -207,7 +240,7 @@ index 75b2a6c4db5a..91c1601b8d18 100644
  		return;
  
 diff --git a/arch/x86/kernel/ldt.c b/arch/x86/kernel/ldt.c
-index b8aee71840ae..fb4f19b307ef 100644
+index 525876e7b9f4..b577ce4e56c2 100644
 --- a/arch/x86/kernel/ldt.c
 +++ b/arch/x86/kernel/ldt.c
 @@ -43,7 +43,7 @@ void load_mm_ldt(struct mm_struct *mm)
@@ -219,7 +252,7 @@ index b8aee71840ae..fb4f19b307ef 100644
  	ldt = READ_ONCE(mm->context.ldt);
  
  	/*
-@@ -414,8 +414,14 @@ static void install_ldt(struct mm_struct *mm, struct ldt_struct *ldt)
+@@ -420,8 +420,14 @@ static void install_ldt(struct mm_struct *mm, struct ldt_struct *ldt)
  {
  	mutex_lock(&mm->context.lock);
  
@@ -237,10 +270,10 @@ index b8aee71840ae..fb4f19b307ef 100644
  	/* Activate the LDT for all CPUs using currents mm. */
  	on_each_cpu_mask(mm_cpumask(mm), flush_ldt, mm, true);
 diff --git a/block/partitions/efi.c b/block/partitions/efi.c
-index 2de016565ae5..64f98bbc4bd6 100644
+index c94569585838..2d98263141a3 100644
 --- a/block/partitions/efi.c
 +++ b/block/partitions/efi.c
-@@ -463,6 +463,7 @@ static inline int
+@@ -461,6 +461,7 @@ static inline int
  is_pte_valid(const gpt_entry *pte, const u64 lastlba)
  {
  	if ((!efi_guidcmp(pte->partition_type_guid, NULL_GUID)) ||
@@ -249,10 +282,10 @@ index 2de016565ae5..64f98bbc4bd6 100644
  	    le64_to_cpu(pte->ending_lba)   > lastlba)
  		return 0;
 diff --git a/crypto/essiv.c b/crypto/essiv.c
-index 7db206fc97f2..a1b703ae609b 100644
+index 365f3082ea04..42063068614d 100644
 --- a/crypto/essiv.c
 +++ b/crypto/essiv.c
-@@ -249,7 +249,7 @@ static int essiv_aead_crypt(struct aead_request *req, bool enc)
+@@ -250,7 +250,7 @@ static int essiv_aead_crypt(struct aead_request *req, bool enc)
  	err = enc ? crypto_aead_encrypt(subreq) :
  		    crypto_aead_decrypt(subreq);
  
@@ -262,21 +295,176 @@ index 7db206fc97f2..a1b703ae609b 100644
  	return err;
  }
 diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
-index 08a43d1393e0..745a9d42307b 100644
+index 389457772ded..fcf5f10af713 100644
 --- a/drivers/acpi/scan.c
 +++ b/drivers/acpi/scan.c
-@@ -169,8 +169,9 @@ static acpi_status acpi_bus_offline(acpi_handle handle, u32 lvl, void *data,
+@@ -113,11 +113,7 @@ bool acpi_scan_is_offline(struct acpi_device *adev, bool uevent)
+ 	bool offline = true;
+ 	char *envp[] = { "EVENT=offline", NULL };
+ 
+-	/*
+-	 * acpi_container_offline() calls this for all of the container's
+-	 * children under the container's physical_node_lock lock.
+-	 */
+-	mutex_lock_nested(&adev->physical_node_lock, SINGLE_DEPTH_NESTING);
++	mutex_lock(&adev->physical_node_lock);
+ 
+ 	list_for_each_entry(pn, &adev->physical_node_list, node)
+ 		if (device_supports_offline(pn->dev) && !pn->dev->offline) {
+@@ -132,15 +128,69 @@ bool acpi_scan_is_offline(struct acpi_device *adev, bool uevent)
+ 	return offline;
+ }
+ 
++static struct acpi_device_physical_node *
++acpi_find_physical_node(struct acpi_device *adev, struct device *dev)
++{
++	struct acpi_device_physical_node *pn;
++
++	lockdep_assert_held(&adev->physical_node_lock);
++
++	list_for_each_entry(pn, &adev->physical_node_list, node)
++		if (pn->dev == dev)
++			return pn;
++
++	return NULL;
++}
++
++static struct device *acpi_next_offline_pending(struct acpi_device *adev)
++{
++	struct acpi_device_physical_node *pn;
++
++	lockdep_assert_held(&adev->physical_node_lock);
++
++	/*
++	 * Find the first physical node that is still to be offlined, clear its
++	 * offline_pending flag and return its device with a reference held.
++	 */
++	list_for_each_entry(pn, &adev->physical_node_list, node)
++		if (pn->offline_pending) {
++			pn->offline_pending = false;
++			return get_device(pn->dev);
++		}
++
++	return NULL;
++}
++
++static struct device *acpi_next_put_online(struct acpi_device *adev)
++{
++	struct acpi_device_physical_node *pn;
++
++	lockdep_assert_held(&adev->physical_node_lock);
++
++	/*
++	 * Find the first physical node that has been offlined by
++	 * acpi_bus_offline(), clear its put_online flag and return its device
++	 * with a reference held.
++	 */
++	list_for_each_entry(pn, &adev->physical_node_list, node)
++		if (pn->put_online) {
++			pn->put_online = false;
++			return get_device(pn->dev);
++		}
++
++	return NULL;
++}
++
+ static acpi_status acpi_bus_offline(acpi_handle handle, u32 lvl, void *data,
+ 				    void **ret_p)
+ {
+-	struct acpi_device *device = NULL;
++	struct acpi_device *device = acpi_fetch_acpi_dev(handle);
+ 	struct acpi_device_physical_node *pn;
+ 	bool second_pass = (bool)data;
+ 	acpi_status status = AE_OK;
++	struct device *dev;
+ 
+-	if (acpi_bus_get_device(handle, &device))
++	if (!device)
+ 		return AE_OK;
+ 
+ 	if (device->handler && !device->handler->hotplug.enabled) {
+@@ -151,25 +201,43 @@ static acpi_status acpi_bus_offline(acpi_handle handle, u32 lvl, void *data,
+ 	mutex_lock(&device->physical_node_lock);
+ 
+ 	list_for_each_entry(pn, &device->physical_node_list, node) {
+-		int ret;
+-
+ 		if (second_pass) {
+ 			/* Skip devices offlined by the first pass. */
+-			if (pn->put_online)
+-				continue;
++			pn->offline_pending = !pn->put_online;
+ 		} else {
++			pn->offline_pending = true;
+ 			pn->put_online = false;
+ 		}
+-		ret = device_offline(pn->dev);
++	}
++
++	/*
++	 * Drop physical_node_lock around device_offline(), because the latter
++	 * acquires locks, like the CPU hotplug ones, that must not nest under
++	 * it.
++	 */
++	while ((dev = acpi_next_offline_pending(device))) {
++		int ret;
++
++		mutex_unlock(&device->physical_node_lock);
++		ret = device_offline(dev);
++		mutex_lock(&device->physical_node_lock);
++
  		if (ret >= 0) {
- 			pn->put_online = !ret;
+-			pn->put_online = !ret;
++			/* The device may have been unbound in the meantime. */
++			pn = acpi_find_physical_node(device, dev);
++			if (pn)
++				pn->put_online = !ret;
  		} else {
 -			*ret_p = pn->dev;
 +			*ret_p = &device->dev;
  			if (second_pass) {
-+				dev_warn(pn->dev, "Offline failed.\n");
++				dev_warn(dev, "Offline failed.\n");
  				status = AE_ERROR;
- 				break;
+-				break;
  			}
-@@ -239,7 +240,6 @@ static int acpi_scan_try_to_offline(struct acpi_device *device)
+ 		}
++
++		put_device(dev);
++		if (ACPI_FAILURE(status))
++			break;
+ 	}
+ 
+ 	mutex_unlock(&device->physical_node_lock);
+@@ -180,19 +248,20 @@ static acpi_status acpi_bus_offline(acpi_handle handle, u32 lvl, void *data,
+ static acpi_status acpi_bus_online(acpi_handle handle, u32 lvl, void *data,
+ 				   void **ret_p)
+ {
+-	struct acpi_device *device = NULL;
+-	struct acpi_device_physical_node *pn;
++	struct acpi_device *device = acpi_fetch_acpi_dev(handle);
++	struct device *dev;
+ 
+-	if (acpi_bus_get_device(handle, &device))
++	if (!device)
+ 		return AE_OK;
+ 
+ 	mutex_lock(&device->physical_node_lock);
+ 
+-	list_for_each_entry(pn, &device->physical_node_list, node)
+-		if (pn->put_online) {
+-			device_online(pn->dev);
+-			pn->put_online = false;
+-		}
++	while ((dev = acpi_next_put_online(device))) {
++		mutex_unlock(&device->physical_node_lock);
++		device_online(dev);
++		mutex_lock(&device->physical_node_lock);
++		put_device(dev);
++	}
+ 
+ 	mutex_unlock(&device->physical_node_lock);
+ 
+@@ -234,7 +303,6 @@ static int acpi_scan_try_to_offline(struct acpi_device *device)
  					 (void **)&errdev);
  
  		if (errdev) {
@@ -284,11 +472,75 @@ index 08a43d1393e0..745a9d42307b 100644
  			acpi_bus_online(handle, 0, NULL, NULL);
  			acpi_walk_namespace(ACPI_TYPE_ANY, handle,
  					    ACPI_UINT32_MAX, acpi_bus_online,
+@@ -595,6 +663,19 @@ int acpi_bus_get_device(acpi_handle handle, struct acpi_device **device)
+ }
+ EXPORT_SYMBOL(acpi_bus_get_device);
+ 
++/**
++ * acpi_fetch_acpi_dev - Retrieve ACPI device object.
++ * @handle: ACPI handle associated with the requested ACPI device object.
++ *
++ * Return a pointer to the ACPI device object associated with @handle, if
++ * present, or NULL otherwise.
++ */
++struct acpi_device *acpi_fetch_acpi_dev(acpi_handle handle)
++{
++	return handle_to_device(handle, NULL);
++}
++EXPORT_SYMBOL_GPL(acpi_fetch_acpi_dev);
++
+ static void get_acpi_device(void *dev)
+ {
+ 	acpi_dev_get(dev);
+@@ -797,7 +878,7 @@ static const char * const acpi_ignore_dep_ids[] = {
+ 
+ static struct acpi_device *acpi_bus_get_parent(acpi_handle handle)
+ {
+-	struct acpi_device *device = NULL;
++	struct acpi_device *device;
+ 	acpi_status status;
+ 
+ 	/*
+@@ -812,7 +893,9 @@ static struct acpi_device *acpi_bus_get_parent(acpi_handle handle)
+ 		status = acpi_get_parent(handle, &handle);
+ 		if (ACPI_FAILURE(status))
+ 			return status == AE_NULL_ENTRY ? NULL : acpi_root;
+-	} while (acpi_bus_get_device(handle, &device));
++
++		device = acpi_fetch_acpi_dev(handle);
++	} while (!device);
+ 	return device;
+ }
+ 
+@@ -2004,11 +2087,10 @@ static bool acpi_bus_scan_second_pass;
+ static acpi_status acpi_bus_check_add(acpi_handle handle, bool check_dep,
+ 				      struct acpi_device **adev_p)
+ {
+-	struct acpi_device *device = NULL;
++	struct acpi_device *device = acpi_fetch_acpi_dev(handle);
+ 	acpi_object_type acpi_type;
+ 	int type;
+ 
+-	acpi_bus_get_device(handle, &device);
+ 	if (device)
+ 		goto out;
+ 
+@@ -2549,8 +2631,8 @@ int __init acpi_scan_init(void)
+ 	if (result)
+ 		goto out;
+ 
+-	result = acpi_bus_get_device(ACPI_ROOT_OBJECT, &acpi_root);
+-	if (result)
++	acpi_root = acpi_fetch_acpi_dev(ACPI_ROOT_OBJECT);
++	if (!acpi_root)
+ 		goto out;
+ 
+ 	/* Fixed feature devices do not exist on HW-reduced platform */
 diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
-index 6374cd9062a2..aab7b7950b6a 100644
+index 231e1d2faa2f..c5ce4df945de 100644
 --- a/drivers/ata/libata-scsi.c
 +++ b/drivers/ata/libata-scsi.c
-@@ -3776,7 +3776,7 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
+@@ -3730,7 +3730,7 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
  			goto invalid_fld;
  		}
  
@@ -297,7 +549,7 @@ index 6374cd9062a2..aab7b7950b6a 100644
  		hdr_len = 8;
  	}
  
-@@ -3802,7 +3802,7 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
+@@ -3756,7 +3756,7 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
  	if (six_byte)
  		bd_len = p[3];
  	else
@@ -306,7 +558,7 @@ index 6374cd9062a2..aab7b7950b6a 100644
  
  	len -= hdr_len;
  	p += hdr_len;
-@@ -3810,7 +3810,6 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
+@@ -3764,7 +3764,6 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
  		goto invalid_param_len;
  	if (bd_len != 0 && bd_len != 8) {
  		fp = (six_byte) ? 3 : 6;
@@ -314,7 +566,7 @@ index 6374cd9062a2..aab7b7950b6a 100644
  		goto invalid_param;
  	}
  
-@@ -3825,8 +3824,18 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
+@@ -3779,8 +3778,18 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
  		if (len < 4)
  			goto invalid_param_len;
  
@@ -334,7 +586,7 @@ index 6374cd9062a2..aab7b7950b6a 100644
  		p += 4;
  		len -= 4;
  	} else {
-@@ -3851,6 +3860,17 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
+@@ -3805,6 +3814,17 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
  	if (pg_len > len)
  		goto invalid_param_len;
  
@@ -352,7 +604,7 @@ index 6374cd9062a2..aab7b7950b6a 100644
  	switch (pg) {
  	case CACHE_MPAGE:
  		if (ata_mselect_caching(qc, p, pg_len, &fp) < 0) {
-@@ -3871,13 +3891,6 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
+@@ -3825,13 +3845,6 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
  		goto invalid_param;
  	}
  
@@ -367,10 +619,10 @@ index 6374cd9062a2..aab7b7950b6a 100644
  
   invalid_fld:
 diff --git a/drivers/base/power/runtime.c b/drivers/base/power/runtime.c
-index ec14c3089e32..4d3b808d9c28 100644
+index f94d9223ab15..4f396efd7081 100644
 --- a/drivers/base/power/runtime.c
 +++ b/drivers/base/power/runtime.c
-@@ -793,6 +793,12 @@ static int rpm_resume(struct device *dev, int rpmflags)
+@@ -791,6 +791,12 @@ static int rpm_resume(struct device *dev, int rpmflags)
  		pm_runtime_deactivate_timer(dev);
  
  	if (dev->power.runtime_status == RPM_ACTIVE) {
@@ -383,7 +635,7 @@ index ec14c3089e32..4d3b808d9c28 100644
  		retval = 1;
  		goto out;
  	}
-@@ -1776,7 +1782,7 @@ void pm_runtime_reinit(struct device *dev)
+@@ -1774,7 +1780,7 @@ void pm_runtime_reinit(struct device *dev)
  void pm_runtime_remove(struct device *dev)
  {
  	__pm_runtime_disable(dev, false);
@@ -392,367 +644,55 @@ index ec14c3089e32..4d3b808d9c28 100644
  	pm_runtime_reinit(dev);
  }
  
-diff --git a/drivers/base/regmap/internal.h b/drivers/base/regmap/internal.h
-index 2720d8d7bbfc..93e028445dad 100644
---- a/drivers/base/regmap/internal.h
-+++ b/drivers/base/regmap/internal.h
-@@ -53,6 +53,10 @@ struct regmap {
- 			spinlock_t spinlock;
- 			unsigned long spinlock_flags;
- 		};
-+		struct {
-+			raw_spinlock_t raw_spinlock;
-+			unsigned long raw_spinlock_flags;
-+		};
- 	};
- 	regmap_lock lock;
- 	regmap_unlock unlock;
-diff --git a/drivers/base/regmap/regmap.c b/drivers/base/regmap/regmap.c
-index 3ad37e5615ea..6945bcf72ee1 100644
---- a/drivers/base/regmap/regmap.c
-+++ b/drivers/base/regmap/regmap.c
-@@ -525,6 +525,23 @@ __releases(&map->spinlock)
- 	spin_unlock_irqrestore(&map->spinlock, map->spinlock_flags);
- }
+diff --git a/drivers/base/swnode.c b/drivers/base/swnode.c
+index d4f012677bd4..9cc2742ffe02 100644
+--- a/drivers/base/swnode.c
++++ b/drivers/base/swnode.c
+@@ -18,6 +18,8 @@ struct swnode {
+ 	struct fwnode_handle fwnode;
+ 	const struct software_node *node;
+ 	int id;
++	/* Device the managed node's lifetime is tied to. */
++	struct device *owner;
  
-+static void regmap_lock_raw_spinlock(void *__map)
-+__acquires(&map->raw_spinlock)
-+{
-+	struct regmap *map = __map;
-+	unsigned long flags;
-+
-+	raw_spin_lock_irqsave(&map->raw_spinlock, flags);
-+	map->raw_spinlock_flags = flags;
-+}
-+
-+static void regmap_unlock_raw_spinlock(void *__map)
-+__releases(&map->raw_spinlock)
-+{
-+	struct regmap *map = __map;
-+	raw_spin_unlock_irqrestore(&map->raw_spinlock, map->raw_spinlock_flags);
-+}
-+
- static void dev_get_regmap_release(struct device *dev, void *res)
- {
- 	/*
-@@ -774,11 +791,19 @@ struct regmap *__regmap_init(struct device *dev,
- 	} else {
- 		if ((bus && bus->fast_io) ||
- 		    config->fast_io) {
--			spin_lock_init(&map->spinlock);
--			map->lock = regmap_lock_spinlock;
--			map->unlock = regmap_unlock_spinlock;
--			lockdep_set_class_and_name(&map->spinlock,
--						   lock_key, lock_name);
-+			if (config->use_raw_spinlock) {
-+				raw_spin_lock_init(&map->raw_spinlock);
-+				map->lock = regmap_lock_raw_spinlock;
-+				map->unlock = regmap_unlock_raw_spinlock;
-+				lockdep_set_class_and_name(&map->raw_spinlock,
-+							   lock_key, lock_name);
-+			} else {
-+				spin_lock_init(&map->spinlock);
-+				map->lock = regmap_lock_spinlock;
-+				map->unlock = regmap_unlock_spinlock;
-+				lockdep_set_class_and_name(&map->spinlock,
-+							   lock_key, lock_name);
-+			}
- 		} else {
- 			mutex_init(&map->mutex);
- 			map->lock = regmap_lock_mutex;
-diff --git a/drivers/block/null_blk/null_blk.h b/drivers/block/null_blk/null_blk.h
-index 7de703f28617..0778d249924a 100644
---- a/drivers/block/null_blk/null_blk.h
-+++ b/drivers/block/null_blk/null_blk.h
-@@ -12,6 +12,8 @@
- #include <linux/configfs.h>
- #include <linux/badblocks.h>
- #include <linux/fault-inject.h>
-+#include <linux/spinlock.h>
-+#include <linux/mutex.h>
+ 	/* hierarchy */
+ 	struct ida child_ids;
+@@ -26,7 +28,6 @@ struct swnode {
+ 	struct swnode *parent;
  
- struct nullb_cmd {
- 	struct request *rq;
-@@ -33,6 +35,26 @@ struct nullb_queue {
- 	struct nullb_cmd *cmds;
+ 	unsigned int allocated:1;
+-	unsigned int managed:1;
  };
  
-+struct nullb_zone {
-+	/*
-+	 * Zone lock to prevent concurrent modification of a zone write
-+	 * pointer position and condition: with memory backing, a write
-+	 * command execution may sleep on memory allocation. For this case,
-+	 * use mutex as the zone lock. Otherwise, use the spinlock for
-+	 * locking the zone.
-+	 */
-+	union {
-+		spinlock_t spinlock;
-+		struct mutex mutex;
-+	};
-+	enum blk_zone_type type;
-+	enum blk_zone_cond cond;
-+	sector_t start;
-+	sector_t wp;
-+	unsigned int len;
-+	unsigned int capacity;
-+};
-+
- struct nullb_device {
- 	struct nullb *nullb;
- 	struct config_item item;
-@@ -46,10 +68,11 @@ struct nullb_device {
- 	unsigned int nr_zones_imp_open;
- 	unsigned int nr_zones_exp_open;
- 	unsigned int nr_zones_closed;
--	struct blk_zone *zones;
-+	unsigned int imp_close_zone_no;
-+	struct nullb_zone *zones;
- 	sector_t zone_size_sects;
--	spinlock_t zone_lock;
--	unsigned long *zone_locks;
-+	bool need_zone_res_mgmt;
-+	spinlock_t zone_res_lock;
+ static DEFINE_IDA(swnode_root_ids);
+@@ -1116,7 +1117,7 @@ int device_create_managed_software_node(struct device *dev,
+ 	if (IS_ERR(fwnode))
+ 		return PTR_ERR(fwnode);
  
- 	unsigned long size; /* device size in MB */
- 	unsigned long completion_nsec; /* time in ns to complete a request */
+-	to_swnode(fwnode)->managed = true;
++	to_swnode(fwnode)->owner = dev;
+ 	set_secondary_fwnode(dev, fwnode);
+ 
+ 	if (device_is_registered(dev))
+@@ -1160,7 +1161,7 @@ void software_node_notify_remove(struct device *dev)
+ 	sysfs_remove_link(&dev->kobj, "software_node");
+ 	kobject_put(&swnode->kobj);
+ 
+-	if (swnode->managed) {
++	if (swnode->owner == dev) {
+ 		set_secondary_fwnode(dev, NULL);
+ 		kobject_put(&swnode->kobj);
+ 	}
 diff --git a/drivers/block/null_blk/zoned.c b/drivers/block/null_blk/zoned.c
-index 2bad11424734..71ee8ad91181 100644
+index e41ec5096a63..d0c882a121c3 100644
 --- a/drivers/block/null_blk/zoned.c
 +++ b/drivers/block/null_blk/zoned.c
-@@ -13,9 +13,49 @@ static inline unsigned int null_zone_no(struct nullb_device *dev, sector_t sect)
- 	return sect >> ilog2(dev->zone_size_sects);
- }
- 
-+static inline void null_lock_zone_res(struct nullb_device *dev)
-+{
-+	if (dev->need_zone_res_mgmt)
-+		spin_lock_irq(&dev->zone_res_lock);
-+}
-+
-+static inline void null_unlock_zone_res(struct nullb_device *dev)
-+{
-+	if (dev->need_zone_res_mgmt)
-+		spin_unlock_irq(&dev->zone_res_lock);
-+}
-+
-+static inline void null_init_zone_lock(struct nullb_device *dev,
-+				       struct nullb_zone *zone)
-+{
-+	if (!dev->memory_backed)
-+		spin_lock_init(&zone->spinlock);
-+	else
-+		mutex_init(&zone->mutex);
-+}
-+
-+static inline void null_lock_zone(struct nullb_device *dev,
-+				  struct nullb_zone *zone)
-+{
-+	if (!dev->memory_backed)
-+		spin_lock_irq(&zone->spinlock);
-+	else
-+		mutex_lock(&zone->mutex);
-+}
-+
-+static inline void null_unlock_zone(struct nullb_device *dev,
-+				    struct nullb_zone *zone)
-+{
-+	if (!dev->memory_backed)
-+		spin_unlock_irq(&zone->spinlock);
-+	else
-+		mutex_unlock(&zone->mutex);
-+}
-+
- int null_init_zoned_dev(struct nullb_device *dev, struct request_queue *q)
- {
- 	sector_t dev_capacity_sects, zone_capacity_sects;
-+	struct nullb_zone *zone;
- 	sector_t sector = 0;
- 	unsigned int i;
- 
-@@ -44,26 +84,12 @@ int null_init_zoned_dev(struct nullb_device *dev, struct request_queue *q)
- 	if (dev_capacity_sects & (dev->zone_size_sects - 1))
- 		dev->nr_zones++;
- 
--	dev->zones = kvmalloc_array(dev->nr_zones, sizeof(struct blk_zone),
--			GFP_KERNEL | __GFP_ZERO);
-+	dev->zones = kvmalloc_array(dev->nr_zones, sizeof(struct nullb_zone),
-+				    GFP_KERNEL | __GFP_ZERO);
- 	if (!dev->zones)
- 		return -ENOMEM;
- 
--	/*
--	 * With memory backing, the zone_lock spinlock needs to be temporarily
--	 * released to avoid scheduling in atomic context. To guarantee zone
--	 * information protection, use a bitmap to lock zones with
--	 * wait_on_bit_lock_io(). Sleeping on the lock is OK as memory backing
--	 * implies that the queue is marked with BLK_MQ_F_BLOCKING.
--	 */
--	spin_lock_init(&dev->zone_lock);
--	if (dev->memory_backed) {
--		dev->zone_locks = bitmap_zalloc(dev->nr_zones, GFP_KERNEL);
--		if (!dev->zone_locks) {
--			kvfree(dev->zones);
--			return -ENOMEM;
--		}
--	}
-+	spin_lock_init(&dev->zone_res_lock);
- 
- 	if (dev->zone_nr_conv >= dev->nr_zones) {
- 		dev->zone_nr_conv = dev->nr_zones - 1;
-@@ -86,10 +112,13 @@ int null_init_zoned_dev(struct nullb_device *dev, struct request_queue *q)
- 		dev->zone_max_open = 0;
- 		pr_info("zone_max_open limit disabled, limit >= zone count\n");
- 	}
-+	dev->need_zone_res_mgmt = dev->zone_max_active || dev->zone_max_open;
-+	dev->imp_close_zone_no = dev->zone_nr_conv;
- 
- 	for (i = 0; i <  dev->zone_nr_conv; i++) {
--		struct blk_zone *zone = &dev->zones[i];
-+		zone = &dev->zones[i];
- 
-+		null_init_zone_lock(dev, zone);
- 		zone->start = sector;
- 		zone->len = dev->zone_size_sects;
- 		zone->capacity = zone->len;
-@@ -101,8 +130,9 @@ int null_init_zoned_dev(struct nullb_device *dev, struct request_queue *q)
- 	}
- 
- 	for (i = dev->zone_nr_conv; i < dev->nr_zones; i++) {
--		struct blk_zone *zone = &dev->zones[i];
-+		zone = &dev->zones[i];
- 
-+		null_init_zone_lock(dev, zone);
- 		zone->start = zone->wp = sector;
- 		if (zone->start + dev->zone_size_sects > dev_capacity_sects)
- 			zone->len = dev_capacity_sects - zone->start;
-@@ -147,33 +177,18 @@ int null_register_zoned_dev(struct nullb *nullb)
- 
- void null_free_zoned_dev(struct nullb_device *dev)
- {
--	bitmap_free(dev->zone_locks);
- 	kvfree(dev->zones);
- 	dev->zones = NULL;
- }
- 
--static inline void null_lock_zone(struct nullb_device *dev, unsigned int zno)
--{
--	if (dev->memory_backed)
--		wait_on_bit_lock_io(dev->zone_locks, zno, TASK_UNINTERRUPTIBLE);
--	spin_lock_irq(&dev->zone_lock);
--}
--
--static inline void null_unlock_zone(struct nullb_device *dev, unsigned int zno)
--{
--	spin_unlock_irq(&dev->zone_lock);
--
--	if (dev->memory_backed)
--		clear_and_wake_up_bit(zno, dev->zone_locks);
--}
--
- int null_report_zones(struct gendisk *disk, sector_t sector,
- 		unsigned int nr_zones, report_zones_cb cb, void *data)
- {
- 	struct nullb *nullb = disk->private_data;
- 	struct nullb_device *dev = nullb->dev;
--	unsigned int first_zone, i, zno;
--	struct blk_zone zone;
-+	unsigned int first_zone, i;
-+	struct nullb_zone *zone;
-+	struct blk_zone blkz;
- 	int error;
- 
- 	first_zone = null_zone_no(dev, sector);
-@@ -183,19 +198,25 @@ int null_report_zones(struct gendisk *disk, sector_t sector,
- 	nr_zones = min(nr_zones, dev->nr_zones - first_zone);
- 	trace_nullb_report_zones(nullb, nr_zones);
- 
--	zno = first_zone;
--	for (i = 0; i < nr_zones; i++, zno++) {
-+	memset(&blkz, 0, sizeof(struct blk_zone));
-+	zone = &dev->zones[first_zone];
-+	for (i = 0; i < nr_zones; i++, zone++) {
- 		/*
- 		 * Stacked DM target drivers will remap the zone information by
- 		 * modifying the zone information passed to the report callback.
- 		 * So use a local copy to avoid corruption of the device zone
- 		 * array.
- 		 */
--		null_lock_zone(dev, zno);
--		memcpy(&zone, &dev->zones[zno], sizeof(struct blk_zone));
--		null_unlock_zone(dev, zno);
--
--		error = cb(&zone, i, data);
-+		null_lock_zone(dev, zone);
-+		blkz.start = zone->start;
-+		blkz.len = zone->len;
-+		blkz.wp = zone->wp;
-+		blkz.type = zone->type;
-+		blkz.cond = zone->cond;
-+		blkz.capacity = zone->capacity;
-+		null_unlock_zone(dev, zone);
-+
-+		error = cb(&blkz, i, data);
- 		if (error)
- 			return error;
- 	}
-@@ -211,7 +232,7 @@ size_t null_zone_valid_read_len(struct nullb *nullb,
- 				sector_t sector, unsigned int len)
- {
- 	struct nullb_device *dev = nullb->dev;
--	struct blk_zone *zone = &dev->zones[null_zone_no(dev, sector)];
-+	struct nullb_zone *zone = &dev->zones[null_zone_no(dev, sector)];
- 	unsigned int nr_sectors = len >> SECTOR_SHIFT;
- 
- 	/* Read must be below the write pointer position */
-@@ -225,11 +246,9 @@ size_t null_zone_valid_read_len(struct nullb *nullb,
- 	return (zone->wp - sector) << SECTOR_SHIFT;
- }
- 
--static blk_status_t null_close_zone(struct nullb_device *dev, struct blk_zone *zone)
-+static blk_status_t __null_close_zone(struct nullb_device *dev,
-+				      struct nullb_zone *zone)
- {
--	if (zone->type == BLK_ZONE_TYPE_CONVENTIONAL)
--		return BLK_STS_IOERR;
--
- 	switch (zone->cond) {
- 	case BLK_ZONE_COND_CLOSED:
- 		/* close operation on closed is not an error */
-@@ -256,13 +275,24 @@ static blk_status_t null_close_zone(struct nullb_device *dev, struct blk_zone *z
- 	return BLK_STS_OK;
- }
- 
--static void null_close_first_imp_zone(struct nullb_device *dev)
-+static void null_close_imp_open_zone(struct nullb_device *dev)
- {
--	unsigned int i;
-+	struct nullb_zone *zone;
-+	unsigned int zno, i;
-+
-+	zno = dev->imp_close_zone_no;
-+	if (zno >= dev->nr_zones)
-+		zno = dev->zone_nr_conv;
- 
- 	for (i = dev->zone_nr_conv; i < dev->nr_zones; i++) {
--		if (dev->zones[i].cond == BLK_ZONE_COND_IMP_OPEN) {
--			null_close_zone(dev, &dev->zones[i]);
-+		zone = &dev->zones[zno];
-+		zno++;
-+		if (zno >= dev->nr_zones)
-+			zno = dev->zone_nr_conv;
-+
-+		if (zone->cond == BLK_ZONE_COND_IMP_OPEN) {
-+			__null_close_zone(dev, zone);
-+			dev->imp_close_zone_no = zno;
- 			return;
- 		}
- 	}
-@@ -289,10 +319,8 @@ static blk_status_t null_check_open(struct nullb_device *dev)
+@@ -338,10 +338,8 @@ static blk_status_t null_check_open(struct nullb_device *dev)
  		return BLK_STS_OK;
  
  	if (dev->nr_zones_imp_open) {
 -		if (null_check_active(dev) == BLK_STS_OK) {
--			null_close_first_imp_zone(dev);
+-			null_close_imp_open_zone(dev);
 -			return BLK_STS_OK;
 -		}
 +		null_close_imp_open_zone(dev);
@@ -760,7 +700,7 @@ index 2bad11424734..71ee8ad91181 100644
  	}
  
  	return BLK_STS_ZONE_OPEN_RESOURCE;
-@@ -308,10 +336,14 @@ static blk_status_t null_check_open(struct nullb_device *dev)
+@@ -357,8 +355,11 @@ static blk_status_t null_check_open(struct nullb_device *dev)
   *
   * ZBC states that an implicit open zone shall be closed only if there is not
   * room within the open limit. However, with the addition of an active limit,
@@ -772,371 +712,13 @@ index 2bad11424734..71ee8ad91181 100644
 + * zone already holds an active zone resource, so only the open limit has to
 + * be checked for a closed zone.
   */
--static blk_status_t null_check_zone_resources(struct nullb_device *dev, struct blk_zone *zone)
-+static blk_status_t null_check_zone_resources(struct nullb_device *dev,
-+					      struct nullb_zone *zone)
- {
- 	blk_status_t ret;
- 
-@@ -335,7 +367,7 @@ static blk_status_t null_zone_write(struct nullb_cmd *cmd, sector_t sector,
- {
- 	struct nullb_device *dev = cmd->nq->dev;
- 	unsigned int zno = null_zone_no(dev, sector);
--	struct blk_zone *zone = &dev->zones[zno];
-+	struct nullb_zone *zone = &dev->zones[zno];
- 	blk_status_t ret;
- 
- 	trace_nullb_zone_op(cmd, zno, zone->cond);
-@@ -346,26 +378,12 @@ static blk_status_t null_zone_write(struct nullb_cmd *cmd, sector_t sector,
- 		return null_process_cmd(cmd, REQ_OP_WRITE, sector, nr_sectors);
- 	}
- 
--	null_lock_zone(dev, zno);
-+	null_lock_zone(dev, zone);
- 
--	switch (zone->cond) {
--	case BLK_ZONE_COND_FULL:
-+	if (zone->cond == BLK_ZONE_COND_FULL) {
- 		/* Cannot write to a full zone */
- 		ret = BLK_STS_IOERR;
- 		goto unlock;
--	case BLK_ZONE_COND_EMPTY:
--	case BLK_ZONE_COND_CLOSED:
--		ret = null_check_zone_resources(dev, zone);
--		if (ret != BLK_STS_OK)
--			goto unlock;
--		break;
--	case BLK_ZONE_COND_IMP_OPEN:
--	case BLK_ZONE_COND_EXP_OPEN:
--		break;
--	default:
--		/* Invalid zone condition */
--		ret = BLK_STS_IOERR;
--		goto unlock;
- 	}
- 
- 	/*
-@@ -390,60 +408,69 @@ static blk_status_t null_zone_write(struct nullb_cmd *cmd, sector_t sector,
- 		goto unlock;
- 	}
- 
--	if (zone->cond == BLK_ZONE_COND_CLOSED) {
--		dev->nr_zones_closed--;
--		dev->nr_zones_imp_open++;
--	} else if (zone->cond == BLK_ZONE_COND_EMPTY) {
--		dev->nr_zones_imp_open++;
-+	if (zone->cond == BLK_ZONE_COND_CLOSED ||
-+	    zone->cond == BLK_ZONE_COND_EMPTY) {
-+		null_lock_zone_res(dev);
-+
-+		ret = null_check_zone_resources(dev, zone);
-+		if (ret != BLK_STS_OK) {
-+			null_unlock_zone_res(dev);
-+			goto unlock;
-+		}
-+		if (zone->cond == BLK_ZONE_COND_CLOSED) {
-+			dev->nr_zones_closed--;
-+			dev->nr_zones_imp_open++;
-+		} else if (zone->cond == BLK_ZONE_COND_EMPTY) {
-+			dev->nr_zones_imp_open++;
-+		}
-+
-+		if (zone->cond != BLK_ZONE_COND_EXP_OPEN)
-+			zone->cond = BLK_ZONE_COND_IMP_OPEN;
-+
-+		null_unlock_zone_res(dev);
- 	}
--	if (zone->cond != BLK_ZONE_COND_EXP_OPEN)
--		zone->cond = BLK_ZONE_COND_IMP_OPEN;
- 
--	/*
--	 * Memory backing allocation may sleep: release the zone_lock spinlock
--	 * to avoid scheduling in atomic context. Zone operation atomicity is
--	 * still guaranteed through the zone_locks bitmap.
--	 */
--	if (dev->memory_backed)
--		spin_unlock_irq(&dev->zone_lock);
- 	ret = null_process_cmd(cmd, REQ_OP_WRITE, sector, nr_sectors);
--	if (dev->memory_backed)
--		spin_lock_irq(&dev->zone_lock);
--
- 	if (ret != BLK_STS_OK)
- 		goto unlock;
- 
- 	zone->wp += nr_sectors;
- 	if (zone->wp == zone->start + zone->capacity) {
-+		null_lock_zone_res(dev);
- 		if (zone->cond == BLK_ZONE_COND_EXP_OPEN)
- 			dev->nr_zones_exp_open--;
- 		else if (zone->cond == BLK_ZONE_COND_IMP_OPEN)
- 			dev->nr_zones_imp_open--;
- 		zone->cond = BLK_ZONE_COND_FULL;
-+		null_unlock_zone_res(dev);
- 	}
-+
- 	ret = BLK_STS_OK;
- 
- unlock:
--	null_unlock_zone(dev, zno);
-+	null_unlock_zone(dev, zone);
- 
- 	return ret;
- }
- 
--static blk_status_t null_open_zone(struct nullb_device *dev, struct blk_zone *zone)
-+static blk_status_t null_open_zone(struct nullb_device *dev,
-+				   struct nullb_zone *zone)
- {
--	blk_status_t ret;
-+	blk_status_t ret = BLK_STS_OK;
- 
- 	if (zone->type == BLK_ZONE_TYPE_CONVENTIONAL)
- 		return BLK_STS_IOERR;
- 
-+	null_lock_zone_res(dev);
-+
- 	switch (zone->cond) {
- 	case BLK_ZONE_COND_EXP_OPEN:
- 		/* open operation on exp open is not an error */
--		return BLK_STS_OK;
-+		goto unlock;
- 	case BLK_ZONE_COND_EMPTY:
- 		ret = null_check_zone_resources(dev, zone);
- 		if (ret != BLK_STS_OK)
--			return ret;
-+			goto unlock;
- 		break;
- 	case BLK_ZONE_COND_IMP_OPEN:
- 		dev->nr_zones_imp_open--;
-@@ -451,35 +478,57 @@ static blk_status_t null_open_zone(struct nullb_device *dev, struct blk_zone *zo
- 	case BLK_ZONE_COND_CLOSED:
- 		ret = null_check_zone_resources(dev, zone);
- 		if (ret != BLK_STS_OK)
--			return ret;
-+			goto unlock;
- 		dev->nr_zones_closed--;
- 		break;
- 	case BLK_ZONE_COND_FULL:
- 	default:
--		return BLK_STS_IOERR;
-+		ret = BLK_STS_IOERR;
-+		goto unlock;
- 	}
- 
- 	zone->cond = BLK_ZONE_COND_EXP_OPEN;
- 	dev->nr_zones_exp_open++;
- 
--	return BLK_STS_OK;
-+unlock:
-+	null_unlock_zone_res(dev);
-+
-+	return ret;
- }
- 
--static blk_status_t null_finish_zone(struct nullb_device *dev, struct blk_zone *zone)
-+static blk_status_t null_close_zone(struct nullb_device *dev,
-+				    struct nullb_zone *zone)
- {
- 	blk_status_t ret;
- 
- 	if (zone->type == BLK_ZONE_TYPE_CONVENTIONAL)
- 		return BLK_STS_IOERR;
- 
-+	null_lock_zone_res(dev);
-+	ret = __null_close_zone(dev, zone);
-+	null_unlock_zone_res(dev);
-+
-+	return ret;
-+}
-+
-+static blk_status_t null_finish_zone(struct nullb_device *dev,
-+				     struct nullb_zone *zone)
-+{
-+	blk_status_t ret = BLK_STS_OK;
-+
-+	if (zone->type == BLK_ZONE_TYPE_CONVENTIONAL)
-+		return BLK_STS_IOERR;
-+
-+	null_lock_zone_res(dev);
-+
- 	switch (zone->cond) {
- 	case BLK_ZONE_COND_FULL:
- 		/* finish operation on full is not an error */
--		return BLK_STS_OK;
-+		goto unlock;
- 	case BLK_ZONE_COND_EMPTY:
- 		ret = null_check_zone_resources(dev, zone);
- 		if (ret != BLK_STS_OK)
--			return ret;
-+			goto unlock;
- 		break;
- 	case BLK_ZONE_COND_IMP_OPEN:
- 		dev->nr_zones_imp_open--;
-@@ -490,27 +539,35 @@ static blk_status_t null_finish_zone(struct nullb_device *dev, struct blk_zone *
- 	case BLK_ZONE_COND_CLOSED:
- 		ret = null_check_zone_resources(dev, zone);
- 		if (ret != BLK_STS_OK)
--			return ret;
-+			goto unlock;
- 		dev->nr_zones_closed--;
- 		break;
- 	default:
--		return BLK_STS_IOERR;
-+		ret = BLK_STS_IOERR;
-+		goto unlock;
- 	}
- 
- 	zone->cond = BLK_ZONE_COND_FULL;
- 	zone->wp = zone->start + zone->len;
- 
--	return BLK_STS_OK;
-+unlock:
-+	null_unlock_zone_res(dev);
-+
-+	return ret;
- }
- 
--static blk_status_t null_reset_zone(struct nullb_device *dev, struct blk_zone *zone)
-+static blk_status_t null_reset_zone(struct nullb_device *dev,
-+				    struct nullb_zone *zone)
- {
- 	if (zone->type == BLK_ZONE_TYPE_CONVENTIONAL)
- 		return BLK_STS_IOERR;
- 
-+	null_lock_zone_res(dev);
-+
- 	switch (zone->cond) {
- 	case BLK_ZONE_COND_EMPTY:
- 		/* reset operation on empty is not an error */
-+		null_unlock_zone_res(dev);
- 		return BLK_STS_OK;
- 	case BLK_ZONE_COND_IMP_OPEN:
- 		dev->nr_zones_imp_open--;
-@@ -524,12 +581,15 @@ static blk_status_t null_reset_zone(struct nullb_device *dev, struct blk_zone *z
- 	case BLK_ZONE_COND_FULL:
- 		break;
- 	default:
-+		null_unlock_zone_res(dev);
- 		return BLK_STS_IOERR;
- 	}
- 
- 	zone->cond = BLK_ZONE_COND_EMPTY;
- 	zone->wp = zone->start;
- 
-+	null_unlock_zone_res(dev);
-+
- 	return BLK_STS_OK;
- }
- 
-@@ -538,19 +598,19 @@ static blk_status_t null_zone_mgmt(struct nullb_cmd *cmd, enum req_opf op,
- {
- 	struct nullb_device *dev = cmd->nq->dev;
- 	unsigned int zone_no;
--	struct blk_zone *zone;
-+	struct nullb_zone *zone;
- 	blk_status_t ret;
- 	size_t i;
- 
- 	if (op == REQ_OP_ZONE_RESET_ALL) {
- 		for (i = dev->zone_nr_conv; i < dev->nr_zones; i++) {
--			null_lock_zone(dev, i);
- 			zone = &dev->zones[i];
-+			null_lock_zone(dev, zone);
- 			if (zone->cond != BLK_ZONE_COND_EMPTY) {
- 				null_reset_zone(dev, zone);
- 				trace_nullb_zone_op(cmd, i, zone->cond);
- 			}
--			null_unlock_zone(dev, i);
-+			null_unlock_zone(dev, zone);
- 		}
- 		return BLK_STS_OK;
- 	}
-@@ -558,7 +618,7 @@ static blk_status_t null_zone_mgmt(struct nullb_cmd *cmd, enum req_opf op,
- 	zone_no = null_zone_no(dev, sector);
- 	zone = &dev->zones[zone_no];
- 
--	null_lock_zone(dev, zone_no);
-+	null_lock_zone(dev, zone);
- 
- 	switch (op) {
- 	case REQ_OP_ZONE_RESET:
-@@ -581,7 +641,7 @@ static blk_status_t null_zone_mgmt(struct nullb_cmd *cmd, enum req_opf op,
- 	if (ret == BLK_STS_OK)
- 		trace_nullb_zone_op(cmd, zone_no, zone->cond);
- 
--	null_unlock_zone(dev, zone_no);
-+	null_unlock_zone(dev, zone);
- 
- 	return ret;
- }
-@@ -589,29 +649,28 @@ static blk_status_t null_zone_mgmt(struct nullb_cmd *cmd, enum req_opf op,
- blk_status_t null_process_zoned_cmd(struct nullb_cmd *cmd, enum req_opf op,
- 				    sector_t sector, sector_t nr_sectors)
- {
--	struct nullb_device *dev = cmd->nq->dev;
--	unsigned int zno = null_zone_no(dev, sector);
-+	struct nullb_device *dev;
-+	struct nullb_zone *zone;
- 	blk_status_t sts;
- 
- 	switch (op) {
- 	case REQ_OP_WRITE:
--		sts = null_zone_write(cmd, sector, nr_sectors, false);
--		break;
-+		return null_zone_write(cmd, sector, nr_sectors, false);
- 	case REQ_OP_ZONE_APPEND:
--		sts = null_zone_write(cmd, sector, nr_sectors, true);
--		break;
-+		return null_zone_write(cmd, sector, nr_sectors, true);
- 	case REQ_OP_ZONE_RESET:
- 	case REQ_OP_ZONE_RESET_ALL:
- 	case REQ_OP_ZONE_OPEN:
- 	case REQ_OP_ZONE_CLOSE:
- 	case REQ_OP_ZONE_FINISH:
--		sts = null_zone_mgmt(cmd, op, sector);
--		break;
-+		return null_zone_mgmt(cmd, op, sector);
- 	default:
--		null_lock_zone(dev, zno);
-+		dev = cmd->nq->dev;
-+		zone = &dev->zones[null_zone_no(dev, sector)];
-+
-+		null_lock_zone(dev, zone);
- 		sts = null_process_cmd(cmd, op, sector, nr_sectors);
--		null_unlock_zone(dev, zno);
-+		null_unlock_zone(dev, zone);
-+		return sts;
- 	}
--
--	return sts;
- }
-diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-index 8a492dd94fa1..288aeeefb6b3 100644
---- a/drivers/block/virtio_blk.c
-+++ b/drivers/block/virtio_blk.c
-@@ -706,6 +706,7 @@ static int virtblk_probe(struct virtio_device *vdev)
- 	u32 v, blk_size, max_size, sg_elems, opt_io_size;
- 	u16 min_io_size;
- 	u8 physical_block_exp, alignment_offset;
-+	size_t max_dma_size;
- 
- 	if (!vdev->config->get) {
- 		dev_err(&vdev->dev, "%s failure: config access disabled\n",
-@@ -810,7 +811,8 @@ static int virtblk_probe(struct virtio_device *vdev)
- 	/* No real sector limit. */
- 	blk_queue_max_hw_sectors(q, -1U);
- 
--	max_size = virtio_max_dma_size(vdev);
-+	max_dma_size = virtio_max_dma_size(vdev);
-+	max_size = max_dma_size > U32_MAX ? U32_MAX : max_dma_size;
- 
- 	/* Host can optionally specify maximum segment size and number of
- 	 * segments. */
+ static blk_status_t null_check_zone_resources(struct nullb_device *dev,
+ 					      struct nullb_zone *zone)
 diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
-index dbacddbe16ab..d881e989e4be 100644
+index 8b8dad2e1f4a..2842a3dc20fe 100644
 --- a/drivers/bluetooth/btintel.c
 +++ b/drivers/bluetooth/btintel.c
-@@ -869,7 +869,29 @@ static int btintel_download_firmware_payload(struct hci_dev *hdev,
+@@ -996,7 +996,29 @@ static int btintel_download_firmware_payload(struct hci_dev *hdev,
  	err = -EINVAL;
  
  	while (fw_ptr - fw->data < fw->size) {
@@ -1168,7 +750,7 @@ index dbacddbe16ab..d881e989e4be 100644
  		frag_len += sizeof(*cmd) + cmd->plen;
  
 diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index 043f71269466..48801cd8a262 100644
+index d6bf5058a430..8fe2a6cc56a2 100644
 --- a/drivers/bluetooth/hci_qca.c
 +++ b/drivers/bluetooth/hci_qca.c
 @@ -161,6 +161,7 @@ struct qca_data {
@@ -1179,15 +761,15 @@ index 043f71269466..48801cd8a262 100644
  	struct completion drop_ev_comp;
  	wait_queue_head_t suspend_wait_q;
  	enum qca_memdump_states memdump_state;
-@@ -637,6 +638,7 @@ static void qca_debugfs_init(struct hci_dev *hdev)
+@@ -648,6 +649,7 @@ static void qca_debugfs_init(struct hci_dev *hdev)
  		return;
  
  	ibs_dir = debugfs_create_dir("ibs", hdev->debugfs);
 +	qca->debugfs_ibs_dir = ibs_dir;
  
  	/* read only */
- 	mode = S_IRUGO;
-@@ -706,6 +708,9 @@ static int qca_close(struct hci_uart *hu)
+ 	mode = 0444;
+@@ -723,6 +725,9 @@ static int qca_close(struct hci_uart *hu)
  
  	hu->priv = NULL;
  
@@ -1214,7 +796,7 @@ index 1a5644051d31..8a6a8763797b 100644
  	return format;
  
 diff --git a/drivers/char/tpm/eventlog/tpm1.c b/drivers/char/tpm/eventlog/tpm1.c
-index 60b03e285998..0312833e6793 100644
+index bdc301b21e0d..c4279e0b2e79 100644
 --- a/drivers/char/tpm/eventlog/tpm1.c
 +++ b/drivers/char/tpm/eventlog/tpm1.c
 @@ -178,6 +178,10 @@ static int get_event_name(char *dest, struct tcpa_event *event,
@@ -1238,22 +820,115 @@ index 60b03e285998..0312833e6793 100644
  			for (i = 0; i < 20; i++)
  				d_len += sprintf(&data[2*i], "%02x",
  						pc_event->event_data[i]);
+diff --git a/drivers/comedi/drivers/addi_apci_1500.c b/drivers/comedi/drivers/addi_apci_1500.c
+index b04c15dcfb57..1f12a11ab184 100644
+--- a/drivers/comedi/drivers/addi_apci_1500.c
++++ b/drivers/comedi/drivers/addi_apci_1500.c
+@@ -696,7 +696,7 @@ static int apci1500_timer_insn_config(struct comedi_device *dev,
+ 			return -EINVAL;
+ 
+ 		val = z8536_read(dev, Z8536_CT_MODE_REG(chan));
+-		val &= Z8536_CT_MODE_EGE;
++		val &= ~Z8536_CT_MODE_EGE;
+ 		if (data[1] == 1)
+ 			val |= Z8536_CT_MODE_EGE;
+ 		else if (data[1] > 1)
+diff --git a/drivers/comedi/drivers/ni_660x.c b/drivers/comedi/drivers/ni_660x.c
+index e60d0125bcb2..f65b61542477 100644
+--- a/drivers/comedi/drivers/ni_660x.c
++++ b/drivers/comedi/drivers/ni_660x.c
+@@ -460,7 +460,8 @@ static int ni_660x_input_poll(struct comedi_device *dev,
+ 
+ 	/* lock to avoid race with comedi_poll */
+ 	spin_lock_irqsave(&devpriv->interrupt_lock, flags);
+-	mite_sync_dma(counter->mite_chan, s);
++	if (counter->mite_chan)
++		mite_sync_dma(counter->mite_chan, s);
+ 	spin_unlock_irqrestore(&devpriv->interrupt_lock, flags);
+ 	return comedi_buf_read_n_available(s);
+ }
+diff --git a/drivers/comedi/drivers/ni_tio.c b/drivers/comedi/drivers/ni_tio.c
+index da6826d77e60..98b5b44416cf 100644
+--- a/drivers/comedi/drivers/ni_tio.c
++++ b/drivers/comedi/drivers/ni_tio.c
+@@ -800,7 +800,7 @@ static int ni_tio_set_clock_src(struct ni_gpct *counter,
+ 				GI_PRESCALE_X2(counter_dev->variant) |
+ 				GI_PRESCALE_X8(counter_dev->variant), bits);
+ 	}
+-	counter->clock_period_ps = period_ns * 1000;
++	counter->clock_period_ps = (u64)period_ns * 1000;
+ 	ni_tio_set_sync_mode(counter);
+ 	return 0;
+ }
+diff --git a/drivers/comedi/drivers/vmk80xx.c b/drivers/comedi/drivers/vmk80xx.c
+index 07d10373b954..9574124638bd 100644
+--- a/drivers/comedi/drivers/vmk80xx.c
++++ b/drivers/comedi/drivers/vmk80xx.c
+@@ -152,7 +152,7 @@ struct vmk80xx_private {
+ 	enum vmk80xx_model model;
+ };
+ 
+-static void vmk80xx_do_bulk_msg(struct comedi_device *dev)
++static int vmk80xx_do_bulk_msg(struct comedi_device *dev)
+ {
+ 	struct vmk80xx_private *devpriv = dev->private;
+ 	struct usb_device *usb = comedi_to_usb_dev(dev);
+@@ -162,6 +162,7 @@ static void vmk80xx_do_bulk_msg(struct comedi_device *dev)
+ 	unsigned int rx_pipe;
+ 	size_t tx_size;
+ 	size_t rx_size;
++	int ret;
+ 
+ 	tx_addr = devpriv->ep_tx->bEndpointAddress;
+ 	rx_addr = devpriv->ep_rx->bEndpointAddress;
+@@ -170,11 +171,13 @@ static void vmk80xx_do_bulk_msg(struct comedi_device *dev)
+ 	tx_size = usb_endpoint_maxp(devpriv->ep_tx);
+ 	rx_size = usb_endpoint_maxp(devpriv->ep_rx);
+ 
+-	usb_bulk_msg(usb, tx_pipe, devpriv->usb_tx_buf, tx_size, NULL,
+-		     PACKET_TIMEOUT);
++	ret = usb_bulk_msg(usb, tx_pipe, devpriv->usb_tx_buf, tx_size, NULL,
++			   PACKET_TIMEOUT);
++	if (ret)
++		return ret;
+ 
+-	usb_bulk_msg(usb, rx_pipe, devpriv->usb_rx_buf, rx_size, NULL,
+-		     PACKET_TIMEOUT);
++	return usb_bulk_msg(usb, rx_pipe, devpriv->usb_rx_buf, rx_size, NULL,
++			    PACKET_TIMEOUT);
+ }
+ 
+ static int vmk80xx_read_packet(struct comedi_device *dev)
+@@ -184,10 +187,8 @@ static int vmk80xx_read_packet(struct comedi_device *dev)
+ 	struct usb_endpoint_descriptor *ep;
+ 	unsigned int pipe;
+ 
+-	if (devpriv->model == VMK8061_MODEL) {
+-		vmk80xx_do_bulk_msg(dev);
+-		return 0;
+-	}
++	if (devpriv->model == VMK8061_MODEL)
++		return vmk80xx_do_bulk_msg(dev);
+ 
+ 	ep = devpriv->ep_rx;
+ 	pipe = usb_rcvintpipe(usb, ep->bEndpointAddress);
+@@ -205,10 +206,8 @@ static int vmk80xx_write_packet(struct comedi_device *dev, int cmd)
+ 
+ 	devpriv->usb_tx_buf[0] = cmd;
+ 
+-	if (devpriv->model == VMK8061_MODEL) {
+-		vmk80xx_do_bulk_msg(dev);
+-		return 0;
+-	}
++	if (devpriv->model == VMK8061_MODEL)
++		return vmk80xx_do_bulk_msg(dev);
+ 
+ 	ep = devpriv->ep_tx;
+ 	pipe = usb_sndintpipe(usb, ep->bEndpointAddress);
 diff --git a/drivers/cpufreq/acpi-cpufreq.c b/drivers/cpufreq/acpi-cpufreq.c
-index 0f74c5e5ed0f..ea97ec29d500 100644
+index 7fc831cbe12b..c8cd637f75db 100644
 --- a/drivers/cpufreq/acpi-cpufreq.c
 +++ b/drivers/cpufreq/acpi-cpufreq.c
-@@ -163,9 +163,9 @@ static ssize_t store_cpb(struct cpufreq_policy *policy, const char *buf,
- 	if (ret || val > 1)
- 		return -EINVAL;
- 
--	get_online_cpus();
-+	cpus_read_lock();
- 	set_boost(policy, val);
--	put_online_cpus();
-+	cpus_read_unlock();
- 
- 	return count;
- }
 @@ -196,14 +196,13 @@ static unsigned extract_io(struct cpufreq_policy *policy, u32 value)
  {
  	struct acpi_cpufreq_data *data = policy->driver_data;
@@ -1274,10 +949,21 @@ index 0f74c5e5ed0f..ea97ec29d500 100644
  }
  
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 47ba1e73e77c..ddb927c5c68f 100644
+index b8d347d0f68e..59301722974c 100644
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -2636,11 +2636,16 @@ static int cpufreq_boost_set_sw(struct cpufreq_policy *policy, int state)
+@@ -539,8 +539,8 @@ static unsigned int __resolve_freq(struct cpufreq_policy *policy,
+ 
+ 	idx = cpufreq_frequency_table_target(policy, target_freq, relation);
+ 	policy->cached_resolved_idx = idx;
+-	policy->cached_target_freq = target_freq;
+-	return policy->freq_table[idx].frequency;
++	policy->cached_target_freq = policy->freq_table[idx].frequency;
++	return policy->cached_target_freq;
+ }
+ 
+ /**
+@@ -2697,11 +2697,16 @@ static int cpufreq_boost_set_sw(struct cpufreq_policy *policy, int state)
  	return 0;
  }
  
@@ -1295,7 +981,7 @@ index 47ba1e73e77c..ddb927c5c68f 100644
  
  	/*
  	 * Don't compare 'cpufreq_driver->boost_enabled' with 'state' here to
-@@ -2648,24 +2653,29 @@ int cpufreq_boost_trigger_state(int state)
+@@ -2709,6 +2714,7 @@ int cpufreq_boost_trigger_state(int state)
  	 */
  
  	write_lock_irqsave(&cpufreq_driver_lock, flags);
@@ -1303,25 +989,19 @@ index 47ba1e73e77c..ddb927c5c68f 100644
  	cpufreq_driver->boost_enabled = state;
  	write_unlock_irqrestore(&cpufreq_driver_lock, flags);
  
--	get_online_cpus();
-+	cpus_read_lock();
- 	for_each_active_policy(policy) {
- 		ret = cpufreq_driver->set_boost(policy, state);
+@@ -2718,6 +2724,10 @@ int cpufreq_boost_trigger_state(int state)
  		if (ret)
  			goto err_reset_state;
  	}
--	put_online_cpus();
 +
 +	if (ret)
 +		goto err_reset_state;
 +
-+	cpus_read_unlock();
+ 	cpus_read_unlock();
  
  	return 0;
- 
- err_reset_state:
--	put_online_cpus();
-+	cpus_read_unlock();
+@@ -2726,7 +2736,7 @@ int cpufreq_boost_trigger_state(int state)
+ 	cpus_read_unlock();
  
  	write_lock_irqsave(&cpufreq_driver_lock, flags);
 -	cpufreq_driver->boost_enabled = !state;
@@ -1329,103 +1009,46 @@ index 47ba1e73e77c..ddb927c5c68f 100644
  	write_unlock_irqrestore(&cpufreq_driver_lock, flags);
  
  	pr_err("%s: Cannot %s BOOST\n",
-diff --git a/drivers/cpufreq/cpufreq_ondemand.c b/drivers/cpufreq/cpufreq_ondemand.c
-index ac361a8b1d3b..eb4320b619c9 100644
---- a/drivers/cpufreq/cpufreq_ondemand.c
-+++ b/drivers/cpufreq/cpufreq_ondemand.c
-@@ -418,7 +418,7 @@ static void od_set_powersave_bias(unsigned int powersave_bias)
- 	default_powersave_bias = powersave_bias;
- 	cpumask_clear(&done);
- 
--	get_online_cpus();
-+	cpus_read_lock();
- 	for_each_online_cpu(cpu) {
- 		struct cpufreq_policy *policy;
- 		struct policy_dbs_info *policy_dbs;
-@@ -442,7 +442,7 @@ static void od_set_powersave_bias(unsigned int powersave_bias)
- 		od_tuners = dbs_data->tuners;
- 		od_tuners->powersave_bias = default_powersave_bias;
- 	}
--	put_online_cpus();
-+	cpus_read_unlock();
- }
- 
- void od_register_powersave_bias_handler(unsigned int (*f)
 diff --git a/drivers/cpufreq/intel_pstate.c b/drivers/cpufreq/intel_pstate.c
-index 7ae59be19a9a..546c582787f2 100644
+index a382ab8ba68c..267e8dbe10d4 100644
 --- a/drivers/cpufreq/intel_pstate.c
 +++ b/drivers/cpufreq/intel_pstate.c
-@@ -2744,7 +2744,7 @@ static void intel_pstate_driver_cleanup(void)
+@@ -2898,10 +2898,11 @@ static int intel_cpufreq_cpu_exit(struct cpufreq_policy *policy)
+ 
+ static int intel_cpufreq_suspend(struct cpufreq_policy *policy)
  {
- 	unsigned int cpu;
++	struct cpudata *cpu = all_cpu_data[policy->cpu];
++
+ 	intel_pstate_suspend(policy);
  
--	get_online_cpus();
-+	cpus_read_lock();
- 	for_each_online_cpu(cpu) {
- 		if (all_cpu_data[cpu]) {
- 			if (intel_pstate_driver == &intel_pstate)
-@@ -2754,7 +2754,7 @@ static void intel_pstate_driver_cleanup(void)
- 			all_cpu_data[cpu] = NULL;
- 		}
- 	}
--	put_online_cpus();
-+	cpus_read_unlock();
+ 	if (hwp_active) {
+-		struct cpudata *cpu = all_cpu_data[policy->cpu];
+ 		u64 value = READ_ONCE(cpu->hwp_req_cached);
  
- 	intel_pstate_driver = NULL;
- }
-diff --git a/drivers/cpufreq/powernow-k8.c b/drivers/cpufreq/powernow-k8.c
-index 40bb3845d52d..b4b97264d2c7 100644
---- a/drivers/cpufreq/powernow-k8.c
-+++ b/drivers/cpufreq/powernow-k8.c
-@@ -1182,7 +1182,7 @@ static int powernowk8_init(void)
- 	if (!x86_match_cpu(powernow_k8_ids))
- 		return -ENODEV;
- 
--	get_online_cpus();
-+	cpus_read_lock();
- 	for_each_online_cpu(i) {
- 		smp_call_function_single(i, check_supported_cpu, &ret, 1);
- 		if (!ret)
-@@ -1190,10 +1190,10 @@ static int powernowk8_init(void)
+ 		/*
+@@ -2912,6 +2913,17 @@ static int intel_cpufreq_suspend(struct cpufreq_policy *policy)
+ 		value &= ~HWP_DESIRED_PERF(~0L);
+ 		wrmsrl_on_cpu(cpu->cpu, MSR_HWP_REQUEST, value);
+ 		WRITE_ONCE(cpu->hwp_req_cached, value);
++	} else {
++		/*
++		 * Invalidate the cached P-state value that may be stale when
++		 * the governor is started again during resume and may prevent
++		 * MSR_IA32_PERF_CTL from being updated.
++		 *
++		 * This does not require synchronization because the core
++		 * prevents frequency updates for suspended policies from
++		 * occurring.
++		 */
++		cpu->pstate.current_pstate = 0;
  	}
  
- 	if (supported_cpus != num_online_cpus()) {
--		put_online_cpus();
-+		cpus_read_unlock();
- 		return -ENODEV;
- 	}
--	put_online_cpus();
-+	cpus_read_unlock();
- 
- 	ret = cpufreq_register_driver(&cpufreq_amd64_driver);
- 	if (ret)
-diff --git a/drivers/cpufreq/powernv-cpufreq.c b/drivers/cpufreq/powernv-cpufreq.c
-index 8977e4de5915..169ad5415ae1 100644
---- a/drivers/cpufreq/powernv-cpufreq.c
-+++ b/drivers/cpufreq/powernv-cpufreq.c
-@@ -911,7 +911,7 @@ static void powernv_cpufreq_work_fn(struct work_struct *work)
- 	unsigned int cpu;
- 	cpumask_t mask;
- 
--	get_online_cpus();
-+	cpus_read_lock();
- 	cpumask_and(&mask, &chip->mask, cpu_online_mask);
- 	smp_call_function_any(&mask,
- 			      powernv_cpufreq_throttle_check, NULL, 0);
-@@ -932,7 +932,7 @@ static void powernv_cpufreq_work_fn(struct work_struct *work)
- 		cpufreq_cpu_put(policy);
- 	}
- out:
--	put_online_cpus();
-+	cpus_read_unlock();
- }
- 
- static int powernv_cpufreq_occ_msg(struct notifier_block *nb,
+ 	return 0;
 diff --git a/drivers/gpio/gpio-brcmstb.c b/drivers/gpio/gpio-brcmstb.c
-index fcfc1a1f1a5c..3332173502b4 100644
+index c5d85e931f2a..7bf750197733 100644
 --- a/drivers/gpio/gpio-brcmstb.c
 +++ b/drivers/gpio/gpio-brcmstb.c
-@@ -506,6 +506,7 @@ static int brcmstb_gpio_irq_setup(struct platform_device *pdev,
+@@ -505,6 +505,7 @@ static int brcmstb_gpio_irq_setup(struct platform_device *pdev,
  
  out_free_domain:
  	irq_domain_remove(priv->irq_domain);
@@ -1433,11 +1056,190 @@ index fcfc1a1f1a5c..3332173502b4 100644
  
  	return err;
  }
+diff --git a/drivers/gpio/gpio-mpc8xxx.c b/drivers/gpio/gpio-mpc8xxx.c
+index 763256efddc2..674bbbd6850d 100644
+--- a/drivers/gpio/gpio-mpc8xxx.c
++++ b/drivers/gpio/gpio-mpc8xxx.c
+@@ -302,16 +302,25 @@ static const struct of_device_id mpc8xxx_gpio_ids[] = {
+ 	{}
+ };
+ 
++static void mpc8xxx_irq_domain_remove(void *data)
++{
++	struct mpc8xxx_gpio_chip *mpc8xxx_gc = data;
++
++	if (mpc8xxx_gc->irq)
++		irq_domain_remove(mpc8xxx_gc->irq);
++}
++
+ static int mpc8xxx_probe(struct platform_device *pdev)
+ {
++	const struct mpc8xxx_gpio_devtype *devtype = NULL;
+ 	struct device_node *np = pdev->dev.of_node;
+ 	struct mpc8xxx_gpio_chip *mpc8xxx_gc;
+-	struct gpio_chip	*gc;
+-	const struct mpc8xxx_gpio_devtype *devtype = NULL;
++	struct device *dev = &pdev->dev;
+ 	struct fwnode_handle *fwnode;
++	struct gpio_chip *gc;
+ 	int ret;
+ 
+-	mpc8xxx_gc = devm_kzalloc(&pdev->dev, sizeof(*mpc8xxx_gc), GFP_KERNEL);
++	mpc8xxx_gc = devm_kzalloc(dev, sizeof(*mpc8xxx_gc), GFP_KERNEL);
+ 	if (!mpc8xxx_gc)
+ 		return -ENOMEM;
+ 
+@@ -324,32 +333,28 @@ static int mpc8xxx_probe(struct platform_device *pdev)
+ 		return PTR_ERR(mpc8xxx_gc->regs);
+ 
+ 	gc = &mpc8xxx_gc->gc;
+-	gc->parent = &pdev->dev;
+-
+-	if (device_property_read_bool(&pdev->dev, "little-endian")) {
+-		ret = bgpio_init(gc, &pdev->dev, 4,
+-				 mpc8xxx_gc->regs + GPIO_DAT,
+-				 NULL, NULL,
+-				 mpc8xxx_gc->regs + GPIO_DIR, NULL,
+-				 BGPIOF_BIG_ENDIAN);
++	gc->parent = dev;
++
++	if (device_property_read_bool(dev, "little-endian")) {
++		ret = bgpio_init(gc, dev, 4, mpc8xxx_gc->regs + GPIO_DAT,
++				 NULL, NULL, mpc8xxx_gc->regs + GPIO_DIR,
++				 NULL, BGPIOF_BIG_ENDIAN);
+ 		if (ret)
+ 			return ret;
+-		dev_dbg(&pdev->dev, "GPIO registers are LITTLE endian\n");
++		dev_dbg(dev, "GPIO registers are LITTLE endian\n");
+ 	} else {
+-		ret = bgpio_init(gc, &pdev->dev, 4,
+-				 mpc8xxx_gc->regs + GPIO_DAT,
+-				 NULL, NULL,
+-				 mpc8xxx_gc->regs + GPIO_DIR, NULL,
+-				 BGPIOF_BIG_ENDIAN
++		ret = bgpio_init(gc, dev, 4, mpc8xxx_gc->regs + GPIO_DAT,
++				 NULL, NULL, mpc8xxx_gc->regs + GPIO_DIR,
++				 NULL, BGPIOF_BIG_ENDIAN
+ 				 | BGPIOF_BIG_ENDIAN_BYTE_ORDER);
+ 		if (ret)
+ 			return ret;
+-		dev_dbg(&pdev->dev, "GPIO registers are BIG endian\n");
++		dev_dbg(dev, "GPIO registers are BIG endian\n");
+ 	}
+ 
+ 	mpc8xxx_gc->direction_output = gc->direction_output;
+ 
+-	devtype = device_get_match_data(&pdev->dev);
++	devtype = device_get_match_data(dev);
+ 	if (!devtype)
+ 		devtype = &mpc8xxx_gpio_devtype_default;
+ 
+@@ -374,16 +379,21 @@ static int mpc8xxx_probe(struct platform_device *pdev)
+ 	 * associated input enable must be set (GPIOxGPIE[IEn]=1) to propagate
+ 	 * the port value to the GPIO Data Register.
+ 	 */
+-	fwnode = dev_fwnode(&pdev->dev);
++	fwnode = dev_fwnode(dev);
+ 	if (of_device_is_compatible(np, "fsl,qoriq-gpio") ||
+ 	    of_device_is_compatible(np, "fsl,ls1028a-gpio") ||
+ 	    of_device_is_compatible(np, "fsl,ls1088a-gpio") ||
+ 	    is_acpi_node(fwnode))
+ 		gc->write_reg(mpc8xxx_gc->regs + GPIO_IBE, 0xffffffff);
+ 
+-	ret = devm_gpiochip_add_data(&pdev->dev, gc, mpc8xxx_gc);
++	/* GPIO chip cleanup still needs the IRQ domain. */
++	ret = devm_add_action_or_reset(dev, mpc8xxx_irq_domain_remove, mpc8xxx_gc);
++	if (ret)
++		return ret;
++
++	ret = devm_gpiochip_add_data(dev, gc, mpc8xxx_gc);
+ 	if (ret) {
+-		dev_err(&pdev->dev,
++		dev_err(dev,
+ 			"GPIO chip registration failed with status %d\n", ret);
+ 		return ret;
+ 	}
+@@ -404,34 +414,53 @@ static int mpc8xxx_probe(struct platform_device *pdev)
+ 	gc->write_reg(mpc8xxx_gc->regs + GPIO_IER, 0xffffffff);
+ 	gc->write_reg(mpc8xxx_gc->regs + GPIO_IMR, 0);
+ 
+-	ret = devm_request_irq(&pdev->dev, mpc8xxx_gc->irqn,
++	ret = devm_request_irq(dev, mpc8xxx_gc->irqn,
+ 			       mpc8xxx_gpio_irq_cascade,
+ 			       IRQF_NO_THREAD | IRQF_SHARED, "gpio-cascade",
+ 			       mpc8xxx_gc);
+ 	if (ret) {
+-		dev_err(&pdev->dev,
+-			"failed to devm_request_irq(%d), ret = %d\n",
++		dev_err(dev, "failed to devm_request_irq(%d), ret = %d\n",
+ 			mpc8xxx_gc->irqn, ret);
+-		goto err;
++		return ret;
+ 	}
+ 
++	device_init_wakeup(dev, true);
++
+ 	return 0;
+-err:
+-	irq_domain_remove(mpc8xxx_gc->irq);
+-	return ret;
+ }
+ 
+-static int mpc8xxx_remove(struct platform_device *pdev)
++static void mpc8xxx_remove(struct platform_device *pdev)
+ {
+ 	struct mpc8xxx_gpio_chip *mpc8xxx_gc = platform_get_drvdata(pdev);
+ 
+-	if (mpc8xxx_gc->irq) {
++	if (mpc8xxx_gc->irq)
+ 		irq_set_chained_handler_and_data(mpc8xxx_gc->irqn, NULL, NULL);
+-		irq_domain_remove(mpc8xxx_gc->irq);
+-	}
++}
++
++#ifdef CONFIG_PM
++static int mpc8xxx_suspend(struct platform_device *pdev, pm_message_t state)
++{
++	struct mpc8xxx_gpio_chip *mpc8xxx_gc = platform_get_drvdata(pdev);
++
++	if (mpc8xxx_gc->irqn && device_may_wakeup(&pdev->dev))
++		enable_irq_wake(mpc8xxx_gc->irqn);
++
++	return 0;
++}
++
++static int mpc8xxx_resume(struct platform_device *pdev)
++{
++	struct mpc8xxx_gpio_chip *mpc8xxx_gc = platform_get_drvdata(pdev);
++
++	if (mpc8xxx_gc->irqn && device_may_wakeup(&pdev->dev))
++		disable_irq_wake(mpc8xxx_gc->irqn);
+ 
+ 	return 0;
+ }
++#else
++#define mpc8xxx_suspend NULL
++#define mpc8xxx_resume NULL
++#endif
+ 
+ #ifdef CONFIG_ACPI
+ static const struct acpi_device_id gpio_acpi_ids[] = {
+@@ -443,7 +472,9 @@ MODULE_DEVICE_TABLE(acpi, gpio_acpi_ids);
+ 
+ static struct platform_driver mpc8xxx_plat_driver = {
+ 	.probe		= mpc8xxx_probe,
+-	.remove		= mpc8xxx_remove,
++	.remove_new	= mpc8xxx_remove,
++	.suspend	= mpc8xxx_suspend,
++	.resume		= mpc8xxx_resume,
+ 	.driver		= {
+ 		.name = "gpio-mpc8xxx",
+ 		.of_match_table	= mpc8xxx_gpio_ids,
 diff --git a/drivers/gpio/gpio-omap.c b/drivers/gpio/gpio-omap.c
-index 19af2480acf7..049ce4c49c5c 100644
+index 171e2150c362..cdb17d4bce74 100644
 --- a/drivers/gpio/gpio-omap.c
 +++ b/drivers/gpio/gpio-omap.c
-@@ -778,8 +778,11 @@ static int omap_gpio_request(struct gpio_chip *chip, unsigned offset)
+@@ -777,8 +777,11 @@ static int omap_gpio_request(struct gpio_chip *chip, unsigned offset)
  {
  	struct gpio_bank *bank = gpiochip_get_data(chip);
  	unsigned long flags;
@@ -1450,7 +1252,7 @@ index 19af2480acf7..049ce4c49c5c 100644
  
  	raw_spin_lock_irqsave(&bank->lock, flags);
  	omap_enable_gpio_module(bank, offset);
-@@ -1470,7 +1473,13 @@ static int omap_gpio_probe(struct platform_device *pdev)
+@@ -1465,7 +1468,13 @@ static int omap_gpio_probe(struct platform_device *pdev)
  	platform_set_drvdata(pdev, bank);
  
  	pm_runtime_enable(dev);
@@ -1465,8 +1267,43 @@ index 19af2480acf7..049ce4c49c5c 100644
  
  	if (bank->is_mpuio)
  		omap_mpuio_init(bank);
+diff --git a/drivers/gpio/gpio-rockchip.c b/drivers/gpio/gpio-rockchip.c
+index 6b70b61c0284..6a102c6905e3 100644
+--- a/drivers/gpio/gpio-rockchip.c
++++ b/drivers/gpio/gpio-rockchip.c
+@@ -198,20 +198,25 @@ static int rockchip_gpio_set_debounce(struct gpio_chip *gc,
+ {
+ 	struct rockchip_pin_bank *bank = gpiochip_get_data(gc);
+ 	const struct rockchip_gpio_regs	*reg = bank->gpio_regs;
+-	unsigned long flags, div_reg, freq, max_debounce;
++	unsigned long flags, div_reg, freq;
+ 	bool div_debounce_support;
+ 	unsigned int cur_div_reg;
+-	u64 div;
++	u64 div, max_debounce;
+ 
+ 	if (bank->gpio_type == GPIO_TYPE_V2 && !IS_ERR(bank->db_clk)) {
+ 		div_debounce_support = true;
+ 		freq = clk_get_rate(bank->db_clk);
+-		max_debounce = (GENMASK(23, 0) + 1) * 2 * 1000000 / freq;
++		if (!freq)
++			return -EINVAL;
++
++		div = (u64)(GENMASK(23, 0) + 1) * 2 * USEC_PER_SEC;
++		max_debounce = div64_u64(div, freq);
+ 		if (debounce > max_debounce)
+ 			return -EINVAL;
+ 
+-		div = debounce * freq;
+-		div_reg = DIV_ROUND_CLOSEST_ULL(div, 2 * USEC_PER_SEC) - 1;
++		div = (u64)debounce * freq;
++		div_reg = DIV_ROUND_CLOSEST_ULL(div, 2 * USEC_PER_SEC);
++		div_reg = div_reg ? div_reg - 1 : 0;
+ 	} else {
+ 		div_debounce_support = false;
+ 	}
 diff --git a/drivers/gpio/gpio-sodaville.c b/drivers/gpio/gpio-sodaville.c
-index aed988e78251..8fcda22c5915 100644
+index c2a2c76c1652..4b16b7387882 100644
 --- a/drivers/gpio/gpio-sodaville.c
 +++ b/drivers/gpio/gpio-sodaville.c
 @@ -165,9 +165,12 @@ static int sdv_register_irqsupport(struct sdv_gpio_chip_data *sd,
@@ -1486,10 +1323,10 @@ index aed988e78251..8fcda22c5915 100644
  	sd->id = irq_domain_add_legacy(pdev->dev.of_node, SDV_NUM_PUB_GPIOS,
  				sd->irq_base, 0, &irq_domain_sdv_ops, sd);
 diff --git a/drivers/gpio/gpiolib-of.h b/drivers/gpio/gpiolib-of.h
-index ed26664f1537..7951793358c0 100644
+index 8af2bc899aab..9cab0194554e 100644
 --- a/drivers/gpio/gpiolib-of.h
 +++ b/drivers/gpio/gpiolib-of.h
-@@ -27,7 +27,7 @@ static inline int of_gpiochip_add(struct gpio_chip *gc) { return 0; }
+@@ -28,7 +28,7 @@ static inline int of_gpiochip_add(struct gpio_chip *gc) { return 0; }
  static inline void of_gpiochip_remove(struct gpio_chip *gc) { }
  static inline int of_gpio_get_count(struct device *dev, const char *con_id)
  {
@@ -1499,19 +1336,50 @@ index ed26664f1537..7951793358c0 100644
  static inline bool of_gpio_need_valid_mask(const struct gpio_chip *gc)
  {
 diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-index 6286eadc084a..23d5775201c0 100644
+index a87dbd3173d6..e30dbb3cca7b 100644
 --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
 +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c
-@@ -114,6 +114,9 @@ static int amdgpu_cs_parser_init(struct amdgpu_cs_parser *p, union drm_amdgpu_cs
+@@ -113,6 +113,9 @@ static int amdgpu_cs_parser_init(struct amdgpu_cs_parser *p, union drm_amdgpu_cs
  	if (cs->in.num_chunks == 0)
  		return -EINVAL;
  
 +	if (cs->in.flags)
 +		return -EINVAL;
 +
- 	chunk_array = kmalloc_array(cs->in.num_chunks, sizeof(uint64_t), GFP_KERNEL);
+ 	chunk_array = kvmalloc_array(cs->in.num_chunks, sizeof(uint64_t), GFP_KERNEL);
  	if (!chunk_array)
  		return -ENOMEM;
+diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu11/smu_v11_0.c b/drivers/gpu/drm/amd/pm/swsmu/smu11/smu_v11_0.c
+index 83fa3d20a1d5..d7dbff65e239 100644
+--- a/drivers/gpu/drm/amd/pm/swsmu/smu11/smu_v11_0.c
++++ b/drivers/gpu/drm/amd/pm/swsmu/smu11/smu_v11_0.c
+@@ -1585,7 +1585,25 @@ int smu_v11_0_set_azalia_d3_pme(struct smu_context *smu)
+ int smu_v11_0_baco_set_armd3_sequence(struct smu_context *smu,
+ 				      enum smu_v11_0_baco_seq baco_seq)
+ {
+-	return smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_ArmD3, baco_seq, NULL);
++	struct smu_baco_context *smu_baco = &smu->smu_baco;
++	int ret;
++
++	ret = smu_cmn_send_smc_msg_with_param(smu, SMU_MSG_ArmD3, baco_seq, NULL);
++	if (ret)
++		return ret;
++
++	/*
++	 * PMFW owns the BACO transition once armed, so keep the driver's view
++	 * in sync.  Otherwise smu_v11_0_get_bamaco_support() falls back to the
++	 * live BACO feature bit, which PMFW clears when armed, and the runtime
++	 * resume wrongly concludes BACO is unsupported and skips the exit.
++	 */
++	if (baco_seq == BACO_SEQ_BAMACO || baco_seq == BACO_SEQ_BACO)
++		smu_baco->state = SMU_BACO_STATE_ENTER;
++	else
++		smu_baco->state = SMU_BACO_STATE_EXIT;
++
++	return 0;
+ }
+ 
+ bool smu_v11_0_baco_is_support(struct smu_context *smu)
 diff --git a/drivers/gpu/drm/bridge/sii902x.c b/drivers/gpu/drm/bridge/sii902x.c
 index 89558e581530..91c627ff6d6e 100644
 --- a/drivers/gpu/drm/bridge/sii902x.c
@@ -1533,11 +1401,24 @@ index 89558e581530..91c627ff6d6e 100644
  
  	sii902x->audio.mclk = devm_clk_get_optional(dev, "mclk");
  	if (IS_ERR(sii902x->audio.mclk)) {
+diff --git a/drivers/hwmon/aht10.c b/drivers/hwmon/aht10.c
+index 2d9770cb4401..9bdaf7d65a9a 100644
+--- a/drivers/hwmon/aht10.c
++++ b/drivers/hwmon/aht10.c
+@@ -182,7 +182,7 @@ static int aht10_read_values(struct aht10_data *data)
+ static ssize_t aht10_interval_write(struct aht10_data *data,
+ 				    long val)
+ {
+-	data->min_poll_interval = ms_to_ktime(clamp_val(val, 2000, LONG_MAX));
++	data->min_poll_interval = ms_to_ktime(clamp_val(val, 2000, INT_MAX));
+ 	return 0;
+ }
+ 
 diff --git a/drivers/i3c/master.c b/drivers/i3c/master.c
-index 457e112dbc0f..5595d980a2c8 100644
+index 6e02c91060ab..40aca5006b87 100644
 --- a/drivers/i3c/master.c
 +++ b/drivers/i3c/master.c
-@@ -1520,12 +1520,16 @@ static int i3c_master_early_i3c_dev_add(struct i3c_master_controller *master,
+@@ -1481,12 +1481,16 @@ static int i3c_master_early_i3c_dev_add(struct i3c_master_controller *master,
  static void
  i3c_master_register_new_i3c_devs(struct i3c_master_controller *master)
  {
@@ -1554,7 +1435,7 @@ index 457e112dbc0f..5595d980a2c8 100644
  	i3c_bus_for_each_i3cdev(&master->bus, desc) {
  		if (desc->dev || !desc->info.dyn_addr || desc == master->this)
  			continue;
-@@ -1546,15 +1550,30 @@ i3c_master_register_new_i3c_devs(struct i3c_master_controller *master)
+@@ -1507,15 +1511,30 @@ i3c_master_register_new_i3c_devs(struct i3c_master_controller *master)
  		if (desc->boardinfo)
  			desc->dev->dev.of_node = desc->boardinfo->of_node;
  
@@ -1593,7 +1474,7 @@ index 457e112dbc0f..5595d980a2c8 100644
  }
  
  /**
-@@ -1583,9 +1602,7 @@ int i3c_master_do_daa(struct i3c_master_controller *master)
+@@ -1544,9 +1563,7 @@ int i3c_master_do_daa(struct i3c_master_controller *master)
  	if (ret)
  		return ret;
  
@@ -1603,7 +1484,7 @@ index 457e112dbc0f..5595d980a2c8 100644
  
  	return 0;
  }
-@@ -2627,9 +2644,7 @@ int i3c_master_register(struct i3c_master_controller *master,
+@@ -2585,9 +2602,7 @@ int i3c_master_register(struct i3c_master_controller *master,
  	 * register I3C devices discovered during the initial DAA.
  	 */
  	master->init_done = true;
@@ -1614,7 +1495,7 @@ index 457e112dbc0f..5595d980a2c8 100644
  	return 0;
  
 diff --git a/drivers/iio/accel/kxsd9.c b/drivers/iio/accel/kxsd9.c
-index 63bf936f6b59..ff64316e0468 100644
+index 168c09c8ce06..42cd75db6775 100644
 --- a/drivers/iio/accel/kxsd9.c
 +++ b/drivers/iio/accel/kxsd9.c
 @@ -484,8 +484,8 @@ int kxsd9_common_remove(struct device *dev)
@@ -1627,6 +1508,20 @@ index 63bf936f6b59..ff64316e0468 100644
  	pm_runtime_get_sync(dev);
  	pm_runtime_put_noidle(dev);
  	pm_runtime_disable(dev);
+diff --git a/drivers/iio/afe/iio-rescale.c b/drivers/iio/afe/iio-rescale.c
+index ea0a39882eb2..59d15bf0c0f0 100644
+--- a/drivers/iio/afe/iio-rescale.c
++++ b/drivers/iio/afe/iio-rescale.c
+@@ -242,7 +242,8 @@ static int rescale_configure_channel(struct device *dev,
+ 	chan->info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
+ 		BIT(IIO_CHAN_INFO_SCALE);
+ 
+-	if (rescale->offset)
++	if (rescale->offset ||
++	    iio_channel_has_info(schan, IIO_CHAN_INFO_OFFSET))
+ 		chan->info_mask_separate |= BIT(IIO_CHAN_INFO_OFFSET);
+ 
+ 	/*
 diff --git a/drivers/iio/chemical/atlas-ezo-sensor.c b/drivers/iio/chemical/atlas-ezo-sensor.c
 index b1bacfe3c3ce..e10bfe228146 100644
 --- a/drivers/iio/chemical/atlas-ezo-sensor.c
@@ -1642,10 +1537,10 @@ index b1bacfe3c3ce..e10bfe228146 100644
  	case IIO_CHAN_INFO_RAW: {
  		int ret;
 diff --git a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-index 442ff787f7af..e3ac79319261 100644
+index 9b279937a24e..650016e4a40f 100644
 --- a/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
 +++ b/drivers/iio/common/hid-sensors/hid-sensor-attributes.c
-@@ -45,6 +45,8 @@ static struct {
+@@ -38,6 +38,8 @@ static struct {
  	{HID_USAGE_SENSOR_COMPASS_3D, 0, 0, 1000000},
  	{HID_USAGE_SENSOR_COMPASS_3D, HID_USAGE_SENSOR_UNITS_GAUSS, 1, 0},
  
@@ -1654,7 +1549,7 @@ index 442ff787f7af..e3ac79319261 100644
  	{HID_USAGE_SENSOR_INCLINOMETER_3D, 0, 0, 17453293},
  	{HID_USAGE_SENSOR_INCLINOMETER_3D,
  		HID_USAGE_SENSOR_UNITS_DEGREES, 0, 17453293},
-@@ -98,9 +100,14 @@ static void simple_div(int dividend, int divisor, int *whole,
+@@ -93,9 +95,14 @@ static void simple_div(int dividend, int divisor, int *whole,
  static void split_micro_fraction(unsigned int no, int exp, int *val1, int *val2)
  {
  	int divisor = int_pow(10, exp);
@@ -1670,7 +1565,7 @@ index 442ff787f7af..e3ac79319261 100644
  }
  
  /*
-@@ -142,7 +149,10 @@ static u32 convert_to_vtf_format(int size, int exp, int val1, int val2)
+@@ -137,7 +144,10 @@ static u32 convert_to_vtf_format(int size, int exp, int val1, int val2)
  	if (val1 < 0 || val2 < 0)
  		sign = -1;
  	exp = hid_sensor_convert_exponent(exp);
@@ -1683,7 +1578,7 @@ index 442ff787f7af..e3ac79319261 100644
  		value = abs(val1) * int_pow(10, -exp);
  		value += abs(val2) / divisor;
 diff --git a/drivers/iio/dac/mcp4725.c b/drivers/iio/dac/mcp4725.c
-index 0c0e726ae054..1a08db4594bb 100644
+index 795b5b9e6772..b0fabf767fbe 100644
 --- a/drivers/iio/dac/mcp4725.c
 +++ b/drivers/iio/dac/mcp4725.c
 @@ -353,6 +353,8 @@ static int mcp4725_write_raw(struct iio_dev *indio_dev,
@@ -1696,10 +1591,10 @@ index 0c0e726ae054..1a08db4594bb 100644
  		break;
  	default:
 diff --git a/drivers/iio/gyro/bmg160_core.c b/drivers/iio/gyro/bmg160_core.c
-index c82d0afc72a4..ee8164fdf123 100644
+index f943ba557d56..e823a8ba4066 100644
 --- a/drivers/iio/gyro/bmg160_core.c
 +++ b/drivers/iio/gyro/bmg160_core.c
-@@ -765,7 +765,7 @@ static int bmg160_write_event_config(struct iio_dev *indio_dev,
+@@ -767,7 +767,7 @@ static int bmg160_write_event_config(struct iio_dev *indio_dev,
  	struct bmg160_data *data = iio_priv(indio_dev);
  	int ret;
  
@@ -1709,10 +1604,10 @@ index c82d0afc72a4..ee8164fdf123 100644
  
  	mutex_lock(&data->mutex);
 diff --git a/drivers/iio/humidity/am2315.c b/drivers/iio/humidity/am2315.c
-index 3398fa413ec5..38d4bc0ab81d 100644
+index 4a39f1019347..c26b55e702d8 100644
 --- a/drivers/iio/humidity/am2315.c
 +++ b/drivers/iio/humidity/am2315.c
-@@ -114,6 +114,7 @@ static int am2315_read_data(struct am2315_data *data,
+@@ -113,6 +113,7 @@ static int am2315_read_data(struct am2315_data *data,
  	 */
  	u8 rx_buf[8];
  	u16 crc;
@@ -1720,7 +1615,7 @@ index 3398fa413ec5..38d4bc0ab81d 100644
  
  	/* First wake up the device. */
  	am2315_ping(data->client);
-@@ -145,8 +146,15 @@ static int am2315_read_data(struct am2315_data *data,
+@@ -144,8 +145,15 @@ static int am2315_read_data(struct am2315_data *data,
  
  	sensor_data->hum_data = (rx_buf[AM2315_HUM_OFFSET] << 8) |
  				 rx_buf[AM2315_HUM_OFFSET + 1];
@@ -1739,10 +1634,10 @@ index 3398fa413ec5..38d4bc0ab81d 100644
  	return ret;
  
 diff --git a/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c b/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c
-index 0150f8ce3897..d2093efc77e5 100644
+index b79304e16af5..d2a8a65dd3a8 100644
 --- a/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c
 +++ b/drivers/iio/imu/inv_mpu6050/inv_mpu_core.c
-@@ -1137,6 +1137,8 @@ static const unsigned long inv_mpu_scan_masks[] = {
+@@ -1153,6 +1153,8 @@ static const unsigned long inv_mpu_scan_masks[] = {
  		.type = IIO_MAGN,					\
  		.modified = 1,						\
  		.channel2 = _chan2,					\
@@ -1752,10 +1647,10 @@ index 0150f8ce3897..d2093efc77e5 100644
  				      BIT(IIO_CHAN_INFO_RAW),		\
  		.scan_index = _index,					\
 diff --git a/drivers/iio/imu/kmx61.c b/drivers/iio/imu/kmx61.c
-index b5c3500b7e9e..d48a0a2a499b 100644
+index 950570ae2980..6a3a0ef02194 100644
 --- a/drivers/iio/imu/kmx61.c
 +++ b/drivers/iio/imu/kmx61.c
-@@ -948,7 +948,7 @@ static int kmx61_write_event_config(struct iio_dev *indio_dev,
+@@ -946,7 +946,7 @@ static int kmx61_write_event_config(struct iio_dev *indio_dev,
  	struct kmx61_data *data = kmx61_get_data(indio_dev);
  	int ret = 0;
  
@@ -1765,10 +1660,10 @@ index b5c3500b7e9e..d48a0a2a499b 100644
  
  	mutex_lock(&data->lock);
 diff --git a/drivers/iio/industrialio-trigger.c b/drivers/iio/industrialio-trigger.c
-index 6bcc562d7857..59f863cb5efe 100644
+index cbc2bf79d2b7..f85478742d50 100644
 --- a/drivers/iio/industrialio-trigger.c
 +++ b/drivers/iio/industrialio-trigger.c
-@@ -254,6 +254,7 @@ int iio_trigger_attach_poll_func(struct iio_trigger *trig,
+@@ -290,6 +290,7 @@ int iio_trigger_attach_poll_func(struct iio_trigger *trig,
  	if (pf->irq < 0) {
  		pr_err("Could not find an available irq for trigger %s, CONFIG_IIO_CONSUMERS_PER_TRIGGER=%d limit might be exceeded\n",
  			trig->name, CONFIG_IIO_CONSUMERS_PER_TRIGGER);
@@ -1776,8 +1671,81 @@ index 6bcc562d7857..59f863cb5efe 100644
  		goto out_put_module;
  	}
  
+diff --git a/drivers/iio/light/tsl2591.c b/drivers/iio/light/tsl2591.c
+index 511b6d574ca0..a113a8348a83 100644
+--- a/drivers/iio/light/tsl2591.c
++++ b/drivers/iio/light/tsl2591.c
+@@ -16,6 +16,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/iopoll.h>
+ #include <linux/kernel.h>
++#include <linux/math64.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/pm_runtime.h>
+@@ -425,6 +426,10 @@ static int tsl2591_wait_adc_complete(struct tsl2591_chip *chip)
+  * Scale values to get more representative value of lux i.e.
+  * lux = ((C0DATA - C1DATA) * (1000 - ((C1DATA * 1000) / C0DATA))) / CPL
+  *
++ * CPL is not computed on its own: at 1x gain it is below 1 for integration
++ * times under 500 ms, so the division by LUX DF is folded into the final
++ * division instead.
++ *
+  * Channel 0 = IR + Visible
+  * Channel 1 = IR only
+  */
+@@ -436,8 +441,10 @@ static int tsl2591_read_channel_data(struct iio_dev *indio_dev,
+ 	struct tsl2591_als_settings *settings = &chip->als_settings;
+ 	struct i2c_client *client = chip->client;
+ 	u8 als_data[TSL2591_NUM_DATA_REGISTERS];
+-	int counts_per_lux, int_time_fval, gain_multi, lux;
++	int int_time_fval, gain_multi;
+ 	u16 als_ch0, als_ch1;
++	u64 lux;
++	u32 rem;
+ 	int ret;
+ 
+ 	ret = tsl2591_wait_adc_complete(chip);
+@@ -473,23 +480,28 @@ static int tsl2591_read_channel_data(struct iio_dev *indio_dev,
+ 			return gain_multi;
+ 		}
+ 
+-		int_time_fval = TSL2591_FVAL_TO_MSEC(settings->als_int_time);
+-		/* Calculate counts per lux value */
+-		counts_per_lux = (int_time_fval * gain_multi) / TSL2591_LUX_COEFFICIENT;
++		/* No visible light, this also catches C0DATA == 0 */
++		if (als_ch0 <= als_ch1) {
++			*val = 0;
++			*val2 = 0;
++			break;
++		}
+ 
+-		dev_dbg(&client->dev, "Counts Per Lux: %d\n", counts_per_lux);
++		int_time_fval = TSL2591_FVAL_TO_MSEC(settings->als_int_time);
+ 
+ 		/* Calculate lux value */
+-		lux = ((als_ch0 - als_ch1) *
+-		       (1000 - ((als_ch1 * 1000) / als_ch0))) / counts_per_lux;
++		lux = (u64)(als_ch0 - als_ch1) *
++		      (1000 - ((als_ch1 * 1000) / als_ch0)) *
++		      TSL2591_LUX_COEFFICIENT;
++		lux = div_u64(lux, int_time_fval * gain_multi);
+ 
+-		dev_dbg(&client->dev, "Raw lux calculation: %d\n", lux);
++		dev_dbg(&client->dev, "Raw lux calculation: %llu\n", lux);
+ 
+ 		/* Divide by 1000 to get real lux value before scaling */
+-		*val = lux / 1000;
++		*val = div_u64_rem(lux, 1000, &rem);
+ 
+ 		/* Get the decimal part of lux reading */
+-		*val2 = (lux - (*val * 1000)) * 1000;
++		*val2 = rem * 1000;
+ 
+ 		break;
+ 	default:
 diff --git a/drivers/iio/light/vcnl4035.c b/drivers/iio/light/vcnl4035.c
-index 76b1d6efe223..5dc9af32a6c7 100644
+index db8df596bafa..4a3d50798e4d 100644
 --- a/drivers/iio/light/vcnl4035.c
 +++ b/drivers/iio/light/vcnl4035.c
 @@ -46,8 +46,8 @@
@@ -1825,10 +1793,10 @@ index a765e185c7a1..41609fd328b1 100644
  void input_ff_destroy(struct input_dev *dev)
  {
 diff --git a/drivers/input/input.c b/drivers/input/input.c
-index 9190aa18263e..c648b31a0b2d 100644
+index 171f71bd4c2a..18b642ef6145 100644
 --- a/drivers/input/input.c
 +++ b/drivers/input/input.c
-@@ -2193,6 +2193,8 @@ static void __input_unregister_device(struct input_dev *dev)
+@@ -2291,6 +2291,8 @@ static void __input_unregister_device(struct input_dev *dev)
  	mutex_unlock(&input_mutex);
  
  	device_del(&dev->dev);
@@ -1838,7 +1806,7 @@ index 9190aa18263e..c648b31a0b2d 100644
  
  static void devm_input_device_unregister(struct device *dev, void *res)
 diff --git a/drivers/md/dm-cache-metadata.c b/drivers/md/dm-cache-metadata.c
-index 43d271c35885..5f3fd24b12f7 100644
+index c183c2fc1691..ad8e7ee918cf 100644
 --- a/drivers/md/dm-cache-metadata.c
 +++ b/drivers/md/dm-cache-metadata.c
 @@ -760,6 +760,7 @@ static struct dm_cache_metadata *metadata_open(struct block_device *bdev,
@@ -1860,10 +1828,10 @@ index 43d271c35885..5f3fd24b12f7 100644
  			return r;
  		}
 diff --git a/drivers/md/dm-cache-target.c b/drivers/md/dm-cache-target.c
-index 2d01a5c59291..b4c7ed26e3de 100644
+index 04b11ad0d7c7..ea1843bb70b3 100644
 --- a/drivers/md/dm-cache-target.c
 +++ b/drivers/md/dm-cache-target.c
-@@ -2582,6 +2582,7 @@ static int cache_create(struct cache_args *ca, struct cache **result)
+@@ -2512,6 +2512,7 @@ static int cache_create(struct cache_args *ca, struct cache **result)
  	if (IS_ERR(cache->copier)) {
  		*error = "could not create kcopyd client";
  		r = PTR_ERR(cache->copier);
@@ -1872,10 +1840,10 @@ index 2d01a5c59291..b4c7ed26e3de 100644
  	}
  
 diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
-index dd1c011a1014..7a528f62fbbd 100644
+index 4899b6d16d0f..611d92ae3218 100644
 --- a/drivers/md/dm-crypt.c
 +++ b/drivers/md/dm-crypt.c
-@@ -3173,6 +3173,14 @@ static int crypt_ctr(struct dm_target *ti, unsigned int argc, char **argv)
+@@ -3157,6 +3157,14 @@ static int crypt_ctr(struct dm_target *ti, unsigned int argc, char **argv)
  		ti->error = "Cannot allocate encryption context";
  		return -ENOMEM;
  	}
@@ -1890,7 +1858,7 @@ index dd1c011a1014..7a528f62fbbd 100644
  	cc->key_size = key_size;
  	cc->sector_size = (1 << SECTOR_SHIFT);
  	cc->sector_shift = 0;
-@@ -3184,10 +3192,6 @@ static int crypt_ctr(struct dm_target *ti, unsigned int argc, char **argv)
+@@ -3168,10 +3176,6 @@ static int crypt_ctr(struct dm_target *ti, unsigned int argc, char **argv)
  	crypt_calculate_pages_per_client();
  	spin_unlock(&dm_crypt_clients_lock);
  
@@ -1902,10 +1870,10 @@ index dd1c011a1014..7a528f62fbbd 100644
  	if (argc > 5) {
  		ret = crypt_ctr_optional(ti, argc - 5, &argv[5]);
 diff --git a/drivers/md/dm-integrity.c b/drivers/md/dm-integrity.c
-index c3801dc41d54..21e41c510f19 100644
+index a3a223f096a3..7f11536ec845 100644
 --- a/drivers/md/dm-integrity.c
 +++ b/drivers/md/dm-integrity.c
-@@ -2240,6 +2240,11 @@ static void integrity_commit(struct work_struct *w)
+@@ -2345,6 +2345,11 @@ static void integrity_commit(struct work_struct *w)
  
  	spin_lock_irq(&ic->endio_wait.lock);
  	flushes = bio_list_get(&ic->flush_bio_list);
@@ -1917,7 +1885,45 @@ index c3801dc41d54..21e41c510f19 100644
  	if (unlikely(ic->mode != 'J')) {
  		spin_unlock_irq(&ic->endio_wait.lock);
  		dm_integrity_flush_buffers(ic, true);
-@@ -4293,7 +4298,6 @@ static int dm_integrity_ctr(struct dm_target *ti, unsigned argc, char **argv)
+@@ -3111,6 +3116,24 @@ static void dm_integrity_postsuspend(struct dm_target *ti)
+ 	ic->journal_uptodate = true;
+ }
+ 
++/*
++ * The superblock is authenticated only if fix_hmac and journal_mac are used,
++ * so SB_FLAG_DIRTY_BITMAP may have been set by someone who doesn't know the
++ * key. Apply the policy that the constructor applies to SB_FLAG_RECALCULATING.
++ */
++static bool dm_integrity_may_recalc_dirty_bitmap(struct dm_integrity_c *ic)
++{
++	if (!ic->internal_hash) {
++		DMERR("Dirty bitmap found, but internal_hash is not used");
++		return false;
++	}
++	if (dm_integrity_disable_recalculate(ic)) {
++		DMERR("Dirty bitmap found, but HMAC recalculation requires \"legacy_recalculate\"");
++		return false;
++	}
++	return true;
++}
++
+ static void dm_integrity_resume(struct dm_target *ti)
+ {
+ 	struct dm_integrity_c *ic = (struct dm_integrity_c *)ti->private;
+@@ -3169,8 +3192,10 @@ static void dm_integrity_resume(struct dm_target *ti)
+ 			if (!(ic->sb->log2_blocks_per_bitmap_bit == ic->log2_blocks_per_bitmap_bit &&
+ 			      block_bitmap_op(ic, ic->journal, 0, ic->provided_data_sectors, BITMAP_OP_TEST_ALL_CLEAR)) ||
+ 			    ic->reset_recalculate_flag) {
+-				ic->sb->flags |= cpu_to_le32(SB_FLAG_RECALCULATING);
+-				ic->sb->recalc_sector = cpu_to_le64(0);
++				if (dm_integrity_may_recalc_dirty_bitmap(ic)) {
++					ic->sb->flags |= cpu_to_le32(SB_FLAG_RECALCULATING);
++					ic->sb->recalc_sector = cpu_to_le64(0);
++				}
+ 			}
+ 			init_journal(ic, 0, ic->journal_sections, 0);
+ 			replay_journal(ic);
+@@ -4444,7 +4469,6 @@ static int dm_integrity_ctr(struct dm_target *ti, unsigned argc, char **argv)
  		r = create_journal(ic, &ti->error);
  		if (r)
  			goto bad;
@@ -1926,7 +1932,7 @@ index c3801dc41d54..21e41c510f19 100644
  
  	if (ic->mode == 'B') {
 diff --git a/drivers/md/dm-log-userspace-base.c b/drivers/md/dm-log-userspace-base.c
-index 4a14c8f933c9..4cfc7f9eb986 100644
+index 7fcebfe2cfc2..ece6f48c00b6 100644
 --- a/drivers/md/dm-log-userspace-base.c
 +++ b/drivers/md/dm-log-userspace-base.c
 @@ -293,9 +293,11 @@ static int userspace_ctr(struct dm_dirty_log *log, struct dm_target *ti,
@@ -1952,7 +1958,7 @@ index 4a14c8f933c9..4cfc7f9eb986 100644
  		kfree(lc);
  		kfree(ctr_str);
 diff --git a/drivers/md/dm-mpath.c b/drivers/md/dm-mpath.c
-index 2f7152f9d256..e9e3408b7841 100644
+index 278cc9dff4b8..f2a26854133f 100644
 --- a/drivers/md/dm-mpath.c
 +++ b/drivers/md/dm-mpath.c
 @@ -792,7 +792,8 @@ static void queue_if_no_path_timeout_work(struct timer_list *t)
@@ -1977,7 +1983,7 @@ index 2f7152f9d256..e9e3408b7841 100644
  			len += strlen(as->argv[i]) + 1;
  		p = m->hw_handler_params = kzalloc(len, GFP_KERNEL);
 diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
-index aa70f668b5cc..fda95726af27 100644
+index d4a44dca33fd..9ecaf48f5c81 100644
 --- a/drivers/md/dm-raid.c
 +++ b/drivers/md/dm-raid.c
 @@ -2395,7 +2395,8 @@ static int super_init_validation(struct raid_set *rs, struct md_rdev *rdev)
@@ -1991,10 +1997,10 @@ index aa70f668b5cc..fda95726af27 100644
  
  			if (role != r->raid_disk) {
 diff --git a/drivers/md/dm-snap.c b/drivers/md/dm-snap.c
-index 8f3157416726..9c3e0b22691e 100644
+index 3a026f543478..6f239a281e38 100644
 --- a/drivers/md/dm-snap.c
 +++ b/drivers/md/dm-snap.c
-@@ -1975,8 +1975,8 @@ static void zero_exception(struct dm_snapshot *s, struct dm_exception *e,
+@@ -1976,8 +1976,8 @@ static void zero_exception(struct dm_snapshot *s, struct dm_exception *e,
  
  static bool io_overlaps_chunk(struct dm_snapshot *s, struct bio *bio)
  {
@@ -2005,7 +2011,7 @@ index 8f3157416726..9c3e0b22691e 100644
  }
  
  static int snapshot_map(struct dm_target *ti, struct bio *bio)
-@@ -2036,11 +2036,13 @@ static int snapshot_map(struct dm_target *ti, struct bio *bio)
+@@ -2037,11 +2037,13 @@ static int snapshot_map(struct dm_target *ti, struct bio *bio)
  	e = dm_lookup_exception(&s->complete, chunk);
  	if (e) {
  		remap_exception(s, e, bio, chunk);
@@ -2051,10 +2057,10 @@ index a05fcd50e1b9..c3bd060b22a8 100644
  
  /*
 diff --git a/drivers/md/dm-thin-metadata.c b/drivers/md/dm-thin-metadata.c
-index 81357e27f501..e15ab9cbe58f 100644
+index aeb00fdf7bc0..9a2b1b672853 100644
 --- a/drivers/md/dm-thin-metadata.c
 +++ b/drivers/md/dm-thin-metadata.c
-@@ -1180,10 +1180,13 @@ static int __create_snap(struct dm_pool_metadata *pmd,
+@@ -1203,10 +1203,13 @@ static int __create_snap(struct dm_pool_metadata *pmd,
  	__close_device(td);
  
  	if (r)
@@ -2070,7 +2076,7 @@ index 81357e27f501..e15ab9cbe58f 100644
  	dm_btree_remove(&pmd->tl_info, pmd->root, &key, &pmd->root);
  	dm_btree_remove(&pmd->details_info, pmd->details_root,
 diff --git a/drivers/md/dm-thin.c b/drivers/md/dm-thin.c
-index 18cf05d13f5a..776ee9876e9e 100644
+index afdd1efed614..57ae14695194 100644
 --- a/drivers/md/dm-thin.c
 +++ b/drivers/md/dm-thin.c
 @@ -2531,7 +2531,9 @@ static void set_pool_mode(struct pool *pool, enum pool_mode new_mode)
@@ -2094,7 +2100,7 @@ index 18cf05d13f5a..776ee9876e9e 100644
  
  	/*
 diff --git a/drivers/md/dm-zoned-reclaim.c b/drivers/md/dm-zoned-reclaim.c
-index 9c0ecc9568a4..d4a3d26a5f5f 100644
+index d58db9a27e6c..4c0ce1e38a15 100644
 --- a/drivers/md/dm-zoned-reclaim.c
 +++ b/drivers/md/dm-zoned-reclaim.c
 @@ -290,7 +290,13 @@ static int dmz_reclaim_rnd_data(struct dmz_reclaim *zrc, struct dm_zone *dzone)
@@ -2130,10 +2136,10 @@ index 9c0ecc9568a4..d4a3d26a5f5f 100644
  		if (!dmz_check_dev(zmd))
  			return;
 diff --git a/drivers/md/persistent-data/dm-btree.c b/drivers/md/persistent-data/dm-btree.c
-index 0b416fea8d3b..2836449c46fb 100644
+index 5ce64e93aae7..39004fe16b1f 100644
 --- a/drivers/md/persistent-data/dm-btree.c
 +++ b/drivers/md/persistent-data/dm-btree.c
-@@ -1506,7 +1506,13 @@ int dm_btree_cursor_begin(struct dm_btree_info *info, dm_block_t root,
+@@ -1571,7 +1571,13 @@ int dm_btree_cursor_begin(struct dm_btree_info *info, dm_block_t root,
  	if (r)
  		return r;
  
@@ -2149,10 +2155,10 @@ index 0b416fea8d3b..2836449c46fb 100644
  EXPORT_SYMBOL_GPL(dm_btree_cursor_begin);
  
 diff --git a/drivers/media/usb/uvc/uvc_driver.c b/drivers/media/usb/uvc/uvc_driver.c
-index e9fe09ed6968..d3c87ce87f0e 100644
+index a521038903f2..2cd4ae6342fd 100644
 --- a/drivers/media/usb/uvc/uvc_driver.c
 +++ b/drivers/media/usb/uvc/uvc_driver.c
-@@ -1016,9 +1016,7 @@ static int uvc_parse_streaming(struct uvc_device *dev,
+@@ -1023,9 +1023,7 @@ static int uvc_parse_streaming(struct uvc_device *dev,
  				streaming->header.bEndpointAddress);
  		if (ep == NULL)
  			continue;
@@ -2164,10 +2170,10 @@ index e9fe09ed6968..d3c87ce87f0e 100644
  			streaming->maxpsize = psize;
  	}
 diff --git a/drivers/media/usb/uvc/uvc_video.c b/drivers/media/usb/uvc/uvc_video.c
-index 909e158a017a..a33b99cecd39 100644
+index d0415ebe54d0..4d84726b605e 100644
 --- a/drivers/media/usb/uvc/uvc_video.c
 +++ b/drivers/media/usb/uvc/uvc_video.c
-@@ -1788,8 +1788,7 @@ static void uvc_video_stop_transfer(struct uvc_streaming *stream,
+@@ -1841,8 +1841,7 @@ static void uvc_video_stop_transfer(struct uvc_streaming *stream,
  /*
   * Compute the maximum number of bytes per interval for an endpoint.
   */
@@ -2178,10 +2184,10 @@ index 909e158a017a..a33b99cecd39 100644
  	u16 psize;
  	u16 mult;
 diff --git a/drivers/media/usb/uvc/uvcvideo.h b/drivers/media/usb/uvc/uvcvideo.h
-index 184ff2c10560..14ebb78d7e00 100644
+index 2dd8d04589ab..e2732986b7e8 100644
 --- a/drivers/media/usb/uvc/uvcvideo.h
 +++ b/drivers/media/usb/uvc/uvcvideo.h
-@@ -894,6 +894,7 @@ void uvc_simplify_fraction(u32 *numerator, u32 *denominator,
+@@ -926,6 +926,7 @@ void uvc_simplify_fraction(u32 *numerator, u32 *denominator,
  u32 uvc_fraction_to_interval(u32 numerator, u32 denominator);
  struct usb_host_endpoint *uvc_find_endpoint(struct usb_host_interface *alts,
  					    u8 epaddr);
@@ -2189,11 +2195,93 @@ index 184ff2c10560..14ebb78d7e00 100644
  
  /* Quirks support */
  void uvc_video_decode_isight(struct uvc_urb *uvc_urb,
+diff --git a/drivers/misc/bcm-vk/bcm_vk_sg.c b/drivers/misc/bcm-vk/bcm_vk_sg.c
+index 2e9daaf3e492..578b93583676 100644
+--- a/drivers/misc/bcm-vk/bcm_vk_sg.c
++++ b/drivers/misc/bcm-vk/bcm_vk_sg.c
+@@ -80,7 +80,8 @@ static int bcm_vk_dma_alloc(struct device *dev,
+ 		dma->nr_pages = (err >= 0) ? err : 0;
+ 		dev_err(dev, "get_user_pages_fast, err=%d [%d]\n",
+ 			err, dma->nr_pages);
+-		return err < 0 ? err : -EINVAL;
++		err = err < 0 ? err : -EINVAL;
++		goto err_pages;
+ 	}
+ 
+ 	/* Max size of sg list is 1 per mapped page + fields at start */
+@@ -92,8 +93,10 @@ static int bcm_vk_dma_alloc(struct device *dev,
+ 					 dma->sglen,
+ 					 &dma->handle,
+ 					 GFP_KERNEL);
+-	if (!dma->sglist)
+-		return -ENOMEM;
++	if (!dma->sglist) {
++		err = -ENOMEM;
++		goto err_pages;
++	}
+ 
+ 	dma->sglist[SGLIST_NUM_SG] = 0;
+ 	dma->sglist[SGLIST_TOTALSIZE] = vkdata->size;
+@@ -110,8 +113,8 @@ static int bcm_vk_dma_alloc(struct device *dev,
+ 			       dma->direction);
+ 	transfer_size = size;
+ 	if (unlikely(dma_mapping_error(dev, sg_addr))) {
+-		__free_page(dma->pages[0]);
+-		return -EIO;
++		err = -EIO;
++		goto err_sglist;
+ 	}
+ 
+ 	for (i = 1; i < dma->nr_pages; i++) {
+@@ -123,8 +126,8 @@ static int bcm_vk_dma_alloc(struct device *dev,
+ 				    size,
+ 				    dma->direction);
+ 		if (unlikely(dma_mapping_error(dev, addr))) {
+-			__free_page(dma->pages[i]);
+-			return -EIO;
++			err = -EIO;
++			goto err_unmap;
+ 		}
+ 
+ 		/*
+@@ -169,6 +172,32 @@ static int bcm_vk_dma_alloc(struct device *dev,
+ #endif
+ 
+ 	return 0;
++
++err_unmap:
++	/*
++	 * Unmap completed SG entries and the in-progress DMA range,
++	 * which has not been written to the SG list yet.
++	 */
++	sgdata = (struct _vk_data *)&dma->sglist[SGLIST_VKDATA_START];
++	for (i = 0; i < dma->sglist[SGLIST_NUM_SG]; i++) {
++		size = sgdata[i].size;
++		addr = get_unaligned(&sgdata[i].address);
++		dma_unmap_page(dev, addr, size, dma->direction);
++	}
++	dma_unmap_page(dev, sg_addr, transfer_size, dma->direction);
++
++err_sglist:
++	dma_free_coherent(dev, dma->sglen, dma->sglist, dma->handle);
++
++err_pages:
++	for (i = 0; i < dma->nr_pages; i++)
++		put_page(dma->pages[i]);
++	kfree(dma->pages);
++	dma->pages = NULL;
++	dma->sglist = NULL;
++	dma->sglen = 0;
++	dma->nr_pages = 0;
++	return err;
+ }
+ 
+ int bcm_vk_sg_alloc(struct device *dev,
 diff --git a/drivers/misc/ibmvmc.c b/drivers/misc/ibmvmc.c
-index 72885df3f553..8c2367faee7e 100644
+index cd9fc0086887..8d4f237aad1d 100644
 --- a/drivers/misc/ibmvmc.c
 +++ b/drivers/misc/ibmvmc.c
-@@ -2361,14 +2361,6 @@ static int __init ibmvmc_module_init(void)
+@@ -2359,14 +2359,6 @@ static int __init ibmvmc_module_init(void)
  	ibmvmc.state = ibmvmc_state_initial;
  	pr_info("ibmvmc: version %s\n", IBMVMC_DRIVER_VERSION);
  
@@ -2208,7 +2296,7 @@ index 72885df3f553..8c2367faee7e 100644
  	/* Initialize data structures */
  	memset(hmcs, 0, sizeof(struct ibmvmc_hmc) * MAX_HMCS);
  	for (i = 0; i < MAX_HMCS; i++) {
-@@ -2378,6 +2370,14 @@ static int __init ibmvmc_module_init(void)
+@@ -2376,6 +2368,14 @@ static int __init ibmvmc_module_init(void)
  			hmcs[i].queue_outbound_msgs[j] = VMC_INVALID_BUFFER_ID;
  	}
  
@@ -2224,7 +2312,7 @@ index 72885df3f553..8c2367faee7e 100644
  	ibmvmc_scrub_module_parms();
  
 diff --git a/drivers/mmc/host/meson-gx-mmc.c b/drivers/mmc/host/meson-gx-mmc.c
-index 78c9a56b051d..8dce25884288 100644
+index db2491d9a95c..76065decbb18 100644
 --- a/drivers/mmc/host/meson-gx-mmc.c
 +++ b/drivers/mmc/host/meson-gx-mmc.c
 @@ -123,6 +123,7 @@
@@ -2258,7 +2346,7 @@ index 78c9a56b051d..8dce25884288 100644
  }
  
  static struct mmc_command *meson_mmc_get_next_command(struct mmc_command *cmd)
-@@ -839,7 +854,7 @@ static void meson_mmc_start_cmd(struct mmc_host *mmc, struct mmc_command *cmd)
+@@ -850,7 +865,7 @@ static void meson_mmc_start_cmd(struct mmc_host *mmc, struct mmc_command *cmd)
  		cmd_data = host->bounce_dma_addr & CMD_DATA_MASK;
  	} else {
  		cmd_cfg |= FIELD_PREP(CMD_CFG_TIMEOUT_MASK,
@@ -2267,7 +2355,7 @@ index 78c9a56b051d..8dce25884288 100644
  	}
  
  	/* Last descriptor */
-@@ -1075,8 +1090,8 @@ static int meson_mmc_card_busy(struct mmc_host *mmc)
+@@ -1086,8 +1101,8 @@ static int meson_mmc_card_busy(struct mmc_host *mmc)
  
  	regval = readl(host->regs + SD_EMMC_STATUS);
  
@@ -2279,10 +2367,10 @@ index 78c9a56b051d..8dce25884288 100644
  
  static int meson_mmc_voltage_switch(struct mmc_host *mmc, struct mmc_ios *ios)
 diff --git a/drivers/mmc/host/mmci.c b/drivers/mmc/host/mmci.c
-index a72ca7416138..0d06f0804a9a 100644
+index 1ffb9dbdf78e..0e471c94f860 100644
 --- a/drivers/mmc/host/mmci.c
 +++ b/drivers/mmc/host/mmci.c
-@@ -2194,11 +2194,13 @@ static int mmci_probe(struct amba_device *dev,
+@@ -2257,11 +2257,13 @@ static int mmci_probe(struct amba_device *dev,
  
  	ret = mmc_add_host(mmc);
  	if (ret)
@@ -2298,10 +2386,46 @@ index a72ca7416138..0d06f0804a9a 100644
  	clk_disable_unprepare(host->clk);
   host_free:
 diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 0d56ff2a8bd1..5d1da60067ea 100644
+index 558bff14740b..13c85464842a 100644
 --- a/drivers/net/bonding/bond_main.c
 +++ b/drivers/net/bonding/bond_main.c
-@@ -3485,18 +3485,13 @@ static int bond_slave_netdev_event(unsigned long event,
+@@ -2195,7 +2195,7 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
+ 				     "Slave does not support XDP");
+ 			res = -EOPNOTSUPP;
+-			goto err_sysfs_del;
++			goto err_dec_slave_cnt;
+ 		}
+ 	} else if (bond->xdp_prog) {
+ 		struct netdev_bpf xdp = {
+@@ -2209,14 +2209,14 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 			SLAVE_NL_ERR(bond_dev, slave_dev, extack,
+ 				     "Slave has XDP program loaded, please unload before enslaving");
+ 			res = -EOPNOTSUPP;
+-			goto err_sysfs_del;
++			goto err_dec_slave_cnt;
+ 		}
+ 
+ 		res = slave_dev->netdev_ops->ndo_bpf(slave_dev, &xdp);
+ 		if (res < 0) {
+ 			/* ndo_bpf() sets extack error message */
+ 			slave_dbg(bond_dev, slave_dev, "Error %d calling ndo_bpf\n", res);
+-			goto err_sysfs_del;
++			goto err_dec_slave_cnt;
+ 		}
+ 		if (bond->xdp_prog)
+ 			bpf_prog_inc(bond->xdp_prog);
+@@ -2231,6 +2231,9 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
+ 	return 0;
+ 
+ /* Undo stages on error */
++err_dec_slave_cnt:
++	WRITE_ONCE(bond->slave_cnt, bond->slave_cnt - 1);
++
+ err_sysfs_del:
+ 	bond_sysfs_slave_del(new_slave);
+ 
+@@ -3607,18 +3610,13 @@ static int bond_slave_netdev_event(unsigned long event,
  	case NETDEV_CHANGE:
  		/* For 802.3ad mode only:
  		 * Getting invalid Speed/Duplex values here will put slave
@@ -2326,10 +2450,10 @@ index 0d56ff2a8bd1..5d1da60067ea 100644
  		if (BOND_MODE(bond) == BOND_MODE_8023AD)
  			bond_3ad_adapter_speed_duplex_changed(slave);
 diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index b80e4216f98c..a6eab07ae07b 100644
+index a43cbb481529..cc6810ae58f2 100644
 --- a/drivers/net/dsa/b53/b53_common.c
 +++ b/drivers/net/dsa/b53/b53_common.c
-@@ -669,6 +669,59 @@ void b53_brcm_hdr_setup(struct dsa_switch *ds, int port)
+@@ -709,6 +709,59 @@ void b53_brcm_hdr_setup(struct dsa_switch *ds, int port)
  }
  EXPORT_SYMBOL(b53_brcm_hdr_setup);
  
@@ -2389,7 +2513,7 @@ index b80e4216f98c..a6eab07ae07b 100644
  static void b53_enable_cpu_port(struct b53_device *dev, int port)
  {
  	u8 port_ctrl;
-@@ -1095,6 +1148,10 @@ static int b53_setup(struct dsa_switch *ds)
+@@ -1159,6 +1212,10 @@ static int b53_setup(struct dsa_switch *ds)
  			b53_disable_port(ds, port);
  	}
  
@@ -2400,7 +2524,7 @@ index b80e4216f98c..a6eab07ae07b 100644
  	return b53_setup_devlink_resources(ds);
  }
  
-@@ -1417,6 +1474,16 @@ void b53_phylink_mac_link_up(struct dsa_switch *ds, int port,
+@@ -1481,6 +1538,16 @@ void b53_phylink_mac_link_up(struct dsa_switch *ds, int port,
  		return;
  
  	if (mode == MLO_AN_FIXED) {
@@ -2418,10 +2542,10 @@ index b80e4216f98c..a6eab07ae07b 100644
  				      tx_pause, rx_pause);
  		b53_force_link(dev, port, true);
 diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
-index bdb2ade7ad62..4f011e80f577 100644
+index 959a52d41f0a..07a1c765f4cb 100644
 --- a/drivers/net/dsa/b53/b53_priv.h
 +++ b/drivers/net/dsa/b53/b53_priv.h
-@@ -317,6 +317,7 @@ static inline int b53_switch_get_reset_gpio(struct b53_device *dev)
+@@ -319,6 +319,7 @@ static inline int b53_switch_get_reset_gpio(struct b53_device *dev)
  /* Exported functions towards other drivers */
  void b53_imp_vlan_setup(struct dsa_switch *ds, int cpu_port);
  int b53_configure_vlan(struct dsa_switch *ds);
@@ -2458,10 +2582,10 @@ index 95f70248c194..0b4343fcfcfd 100644
  #define B53_BRCM_HDR_RX_DIS		0x60
  
 diff --git a/drivers/net/dsa/bcm_sf2.c b/drivers/net/dsa/bcm_sf2.c
-index 7c64317e0f19..7377729440e6 100644
+index 6105f4d8faf0..f7b2ef0f3df3 100644
 --- a/drivers/net/dsa/bcm_sf2.c
 +++ b/drivers/net/dsa/bcm_sf2.c
-@@ -948,6 +948,7 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
+@@ -1041,6 +1041,7 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
  {
  	struct bcm_sf2_priv *priv = bcm_sf2_to_priv(ds);
  	unsigned int port;
@@ -2469,7 +2593,7 @@ index 7c64317e0f19..7377729440e6 100644
  
  	/* Enable all valid ports and disable those unused */
  	for (port = 0; port < priv->hw_params.num_ports; port++) {
-@@ -963,6 +964,10 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
+@@ -1056,6 +1057,10 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
  	b53_configure_vlan(ds);
  	bcm_sf2_enable_acb(ds);
  
@@ -2480,11 +2604,56 @@ index 7c64317e0f19..7377729440e6 100644
  	return b53_setup_devlink_resources(ds);
  }
  
+diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+index 5831f7bd81c2..be6c6e8c35b7 100644
+--- a/drivers/net/ethernet/amazon/ena/ena_netdev.c
++++ b/drivers/net/ethernet/amazon/ena/ena_netdev.c
+@@ -1502,7 +1502,7 @@ static struct sk_buff *ena_rx_skb(struct ena_ring *rx_ring,
+ 	page_offset = rx_info->page_offset;
+ 	buf_addr = page_address(rx_info->page) + page_offset;
+ 
+-	if (len <= rx_ring->rx_copybreak) {
++	if (len <= rx_ring->rx_copybreak && likely(descs == 1)) {
+ 		skb = ena_alloc_skb(rx_ring, NULL, len);
+ 		if (unlikely(!skb))
+ 			return NULL;
+@@ -1525,6 +1525,10 @@ static struct sk_buff *ena_rx_skb(struct ena_ring *rx_ring,
+ 
+ 	buf_len = SKB_DATA_ALIGN(len + buf_offset + tailroom);
+ 
++	skb = ena_alloc_skb(rx_ring, buf_addr, buf_len);
++	if (unlikely(!skb))
++		return NULL;
++
+ 	/* If XDP isn't loaded try to reuse part of the RX buffer */
+ 	reuse_rx_buf_page = !is_xdp_loaded &&
+ 			    ena_try_rx_buf_page_reuse(rx_info, buf_len, len, pkt_offset);
+@@ -1532,10 +1536,6 @@ static struct sk_buff *ena_rx_skb(struct ena_ring *rx_ring,
+ 	if (!reuse_rx_buf_page)
+ 		ena_unmap_rx_buff_attrs(rx_ring, rx_info, DMA_ATTR_SKIP_CPU_SYNC);
+ 
+-	skb = ena_alloc_skb(rx_ring, buf_addr, buf_len);
+-	if (unlikely(!skb))
+-		return NULL;
+-
+ 	/* Populate skb's linear part */
+ 	skb_reserve(skb, buf_offset);
+ 	skb_put(skb, len);
+@@ -1808,7 +1808,8 @@ static int ena_clean_rx_irq(struct ena_ring *rx_ring, struct napi_struct *napi,
+ 
+ 		skb_record_rx_queue(skb, rx_ring->qid);
+ 
+-		if (rx_ring->ena_bufs[0].len <= rx_ring->rx_copybreak)
++		if (rx_ring->ena_bufs[0].len <= rx_ring->rx_copybreak &&
++		    ena_rx_ctx.descs == 1)
+ 			rx_copybreak_pkt++;
+ 
+ 		total_len += skb->len;
 diff --git a/drivers/net/ethernet/broadcom/bgmac-platform.c b/drivers/net/ethernet/broadcom/bgmac-platform.c
-index c2e0bc1326fe..85e5bab28670 100644
+index 3f4e8bac40c1..f7ff7ddc690e 100644
 --- a/drivers/net/ethernet/broadcom/bgmac-platform.c
 +++ b/drivers/net/ethernet/broadcom/bgmac-platform.c
-@@ -239,7 +239,8 @@ static int bgmac_probe(struct platform_device *pdev)
+@@ -243,7 +243,8 @@ static int bgmac_probe(struct platform_device *pdev)
  		bgmac->phy_connect = platform_phy_connect;
  	} else {
  		bgmac->phy_connect = bgmac_phy_connect_direct;
@@ -2495,7 +2664,7 @@ index c2e0bc1326fe..85e5bab28670 100644
  
  	return bgmac_enet_probe(bgmac);
 diff --git a/drivers/net/ethernet/broadcom/bgmac.c b/drivers/net/ethernet/broadcom/bgmac.c
-index 34d260637c49..a97ce359b53a 100644
+index 8abb8179ecc2..9f29571a46f1 100644
 --- a/drivers/net/ethernet/broadcom/bgmac.c
 +++ b/drivers/net/ethernet/broadcom/bgmac.c
 @@ -1429,11 +1429,15 @@ void bgmac_adjust_link(struct net_device *net_dev)
@@ -2517,7 +2686,7 @@ index 34d260637c49..a97ce359b53a 100644
  		}
  
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h
-index b79dc1e28c41..abeba54b985c 100644
+index 99d46fda9f82..69a666d91c64 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h
 @@ -78,7 +78,7 @@ void mlx5i_pkey_qpn_ht_cleanup(struct net_device *netdev);
@@ -2530,7 +2699,7 @@ index b79dc1e28c41..abeba54b985c 100644
  
  /* Shared ndo functions */
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-index 7163d9f6c4a6..6b63ae7de218 100644
+index 5308f23702bc..f0df52aa26a7 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
 @@ -31,6 +31,7 @@
@@ -2614,8 +2783,26 @@ index 7163d9f6c4a6..6b63ae7de218 100644
  	if (!node)
  		return NULL;
  
+diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
+index 27c93d6b9de4..e131b4cc3d85 100644
+--- a/drivers/net/ethernet/microsoft/mana/mana_en.c
++++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
+@@ -946,10 +946,9 @@ static void mana_rx_skb(void *buf_va, struct mana_rxcomp_oob *cqe,
+ 	skb_checksum_none_assert(skb);
+ 	skb_record_rx_queue(skb, rxq_idx);
+ 
+-	if ((ndev->features & NETIF_F_RXCSUM) && cqe->rx_iphdr_csum_succeed) {
+-		if (cqe->rx_tcp_csum_succeed || cqe->rx_udp_csum_succeed)
+-			skb->ip_summed = CHECKSUM_UNNECESSARY;
+-	}
++	if ((ndev->features & NETIF_F_RXCSUM) &&
++	    (cqe->rx_tcp_csum_succeed || cqe->rx_udp_csum_succeed))
++		skb->ip_summed = CHECKSUM_UNNECESSARY;
+ 
+ 	if (cqe->rx_hashtype != 0 && (ndev->features & NETIF_F_RXHASH)) {
+ 		hash_value = cqe->ppi[0].pkt_hash;
 diff --git a/drivers/net/ethernet/realtek/8139cp.c b/drivers/net/ethernet/realtek/8139cp.c
-index 086fce1b1526..6e48cf171f0c 100644
+index 6938093e36ac..b8cb0d589b9d 100644
 --- a/drivers/net/ethernet/realtek/8139cp.c
 +++ b/drivers/net/ethernet/realtek/8139cp.c
 @@ -600,11 +600,11 @@ static irqreturn_t cp_interrupt (int irq, void *dev_instance)
@@ -2635,10 +2822,10 @@ index 086fce1b1526..6e48cf171f0c 100644
  	if (status & (TxOK | TxErr | TxEmpty | SWInt))
  		cp_tx(cp);
 diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
-index 3e131788a4a3..1e7ff7f9cd4d 100644
+index 4f115058eba1..0a8f65152369 100644
 --- a/drivers/net/ethernet/renesas/ravb_main.c
 +++ b/drivers/net/ethernet/renesas/ravb_main.c
-@@ -2352,10 +2352,12 @@ static int __maybe_unused ravb_suspend(struct device *dev)
+@@ -2502,10 +2502,12 @@ static int __maybe_unused ravb_suspend(struct device *dev)
  
  	netif_device_detach(ndev);
  
@@ -2649,10 +2836,10 @@ index 3e131788a4a3..1e7ff7f9cd4d 100644
  		ret = ravb_close(ndev);
 +	rtnl_unlock();
  
- 	return ret;
- }
-@@ -2393,12 +2395,16 @@ static int __maybe_unused ravb_resume(struct device *dev)
- 	ravb_write(ndev, priv->desc_bat_dma, DBAT);
+ 	if (priv->info->ccc_gac)
+ 		ravb_ptp_stop(ndev);
+@@ -2552,12 +2554,16 @@ static int __maybe_unused ravb_resume(struct device *dev)
+ 		ravb_ptp_init(ndev, priv->pdev);
  
  	if (netif_running(ndev)) {
 +		rtnl_lock();
@@ -2942,11 +3129,53 @@ index a2b4e3befa59..b720ee908cd7 100644
  }
  
  static int efx_phc_enable(struct ptp_clock_info *ptp,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index a7347cd844b7..773c64dd130a 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -4857,7 +4857,8 @@ static struct sk_buff *stmmac_construct_skb_zc(struct stmmac_channel *ch,
+ 		return NULL;
+ 
+ 	skb_reserve(skb, xdp->data - xdp->data_hard_start);
+-	memcpy(__skb_put(skb, datasize), xdp->data, datasize);
++	__skb_put(skb, datasize);
++	memcpy(skb->data - metasize, xdp->data_meta, datasize + metasize);
+ 	if (metasize)
+ 		skb_metadata_set(skb, metasize);
+ 
+diff --git a/drivers/net/hyperv/rndis_filter.c b/drivers/net/hyperv/rndis_filter.c
+index f6c9c2a670f9..579d2654703e 100644
+--- a/drivers/net/hyperv/rndis_filter.c
++++ b/drivers/net/hyperv/rndis_filter.c
+@@ -411,12 +411,12 @@ static inline void *rndis_get_ppi(struct net_device *ndev,
+ 		/* Validate ppi_offset and ppi_size */
+ 		if (ppi->size > len) {
+ 			netdev_err(ndev, "Invalid ppi size: %u\n", ppi->size);
+-			continue;
++			return NULL;
+ 		}
+ 
+ 		if (ppi->ppi_offset >= ppi->size) {
+ 			netdev_err(ndev, "Invalid ppi_offset: %u\n", ppi->ppi_offset);
+-			continue;
++			return NULL;
+ 		}
+ 
+ 		if (ppi->type == type && ppi->internal == internal) {
+@@ -424,7 +424,7 @@ static inline void *rndis_get_ppi(struct net_device *ndev,
+ 			if (ppi->size - ppi->ppi_offset < ppi_size) {
+ 				netdev_err(ndev, "Invalid ppi: size %u ppi_offset %u\n",
+ 					   ppi->size, ppi->ppi_offset);
+-				continue;
++				return NULL;
+ 			}
+ 			return (void *)((ulong)ppi + ppi->ppi_offset);
+ 		}
 diff --git a/drivers/net/team/team.c b/drivers/net/team/team.c
-index f39339438cdc..2c0a69a1ff12 100644
+index 64f8215fc2f1..9d7d4bf5caf3 100644
 --- a/drivers/net/team/team.c
 +++ b/drivers/net/team/team.c
-@@ -1303,11 +1303,8 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
+@@ -1304,11 +1304,8 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
  	/* set allmulti level to new slave */
  	if (dev->flags & IFF_ALLMULTI) {
  		err = dev_set_allmulti(port_dev, 1);
@@ -2960,7 +3189,7 @@ index f39339438cdc..2c0a69a1ff12 100644
  	}
  
  	err = team_dev_type_check_change(dev, port_dev);
-@@ -1333,6 +1330,11 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
+@@ -1334,6 +1331,11 @@ static int team_port_add(struct team *team, struct net_device *port_dev,
  	return 0;
  
  err_set_dev_type:
@@ -2973,10 +3202,10 @@ index f39339438cdc..2c0a69a1ff12 100644
  	__team_option_inst_del_port(team, port);
  
 diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index d706c7fd6ade..4875c943e203 100644
+index 652cb1c63808..374ff3c16905 100644
 --- a/drivers/net/tun.c
 +++ b/drivers/net/tun.c
-@@ -683,7 +683,7 @@ static void __tun_detach(struct tun_file *tfile, bool clean)
+@@ -672,7 +672,7 @@ static void __tun_detach(struct tun_file *tfile, bool clean)
  		}
  
  		synchronize_net();
@@ -2985,7 +3214,7 @@ index d706c7fd6ade..4875c943e203 100644
  		/* Drop read queue */
  		tun_queue_purge(tfile);
  		tun_set_real_num_queues(tun);
-@@ -3241,6 +3241,10 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+@@ -3186,6 +3186,10 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
  			netif_info(tun, drv, tun->dev,
  				   "Linktype set failed because interface is up\n");
  			ret = -EBUSY;
@@ -2994,13 +3223,13 @@ index d706c7fd6ade..4875c943e203 100644
 +			   (unsigned short)arg == ARPHRD_6LOWPAN) {
 +			ret = -EINVAL;
  		} else {
- 			tun->dev->type = (int) arg;
- 			tun->dev->addr_len = tun_get_addr_len(tun->dev->type);
+ 			ret = call_netdevice_notifiers(NETDEV_PRE_TYPE_CHANGE,
+ 						       tun->dev);
 diff --git a/drivers/net/usb/cdc_ncm.c b/drivers/net/usb/cdc_ncm.c
-index dc39ca3295ed..7499cf891c42 100644
+index 7c9108205743..6c2aa3aae771 100644
 --- a/drivers/net/usb/cdc_ncm.c
 +++ b/drivers/net/usb/cdc_ncm.c
-@@ -1107,7 +1107,7 @@ static struct usb_cdc_ncm_ndp16 *cdc_ncm_ndp16(struct cdc_ncm_ctx *ctx, struct s
+@@ -1120,7 +1120,7 @@ static struct usb_cdc_ncm_ndp16 *cdc_ncm_ndp16(struct cdc_ncm_ctx *ctx, struct s
  		cdc_ncm_align_tail(skb, ctx->tx_ndp_modulus, 0, ctx->tx_curr_size);
  
  	/* verify that there is room for the NDP and the datagram (reserve) */
@@ -3009,7 +3238,7 @@ index dc39ca3295ed..7499cf891c42 100644
  		return NULL;
  
  	/* link to it */
-@@ -1162,7 +1162,7 @@ static struct usb_cdc_ncm_ndp32 *cdc_ncm_ndp32(struct cdc_ncm_ctx *ctx, struct s
+@@ -1175,7 +1175,7 @@ static struct usb_cdc_ncm_ndp32 *cdc_ncm_ndp32(struct cdc_ncm_ctx *ctx, struct s
  		cdc_ncm_align_tail(skb, ctx->tx_ndp_modulus, 0, ctx->tx_curr_size);
  
  	/* verify that there is room for the NDP and the datagram (reserve) */
@@ -3045,27 +3274,11 @@ index 72ef319feeda..195fc1d92417 100644
  	}
  
  	if ((changed & BSS_CHANGED_BEACON_ENABLED) && !bss_conf->enable_beacon) {
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7615/mcu.c
-index 6ed470050632..4244b8488a09 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7615/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7615/mcu.c
-@@ -1378,8 +1378,10 @@ mt7615_mcu_wtbl_sta_add(struct mt7615_dev *dev, struct ieee80211_vif *vif,
- 
- 	wtbl_hdr = mt7615_mcu_alloc_wtbl_req(dev, msta, WTBL_RESET_AND_SET,
- 					     NULL, &wskb);
--	if (IS_ERR(wtbl_hdr))
-+	if (IS_ERR(wtbl_hdr)) {
-+		dev_kfree_skb(sskb);
- 		return PTR_ERR(wtbl_hdr);
-+	}
- 
- 	if (enable) {
- 		mt7615_mcu_wtbl_generic_tlv(wskb, vif, sta, NULL, wtbl_hdr);
 diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index 70784bbf21dc..4d34b2c14265 100644
+index 9d6cb96f7078..c6f8bf15b682 100644
 --- a/drivers/nvme/host/core.c
 +++ b/drivers/nvme/host/core.c
-@@ -3029,7 +3029,11 @@ static int nvme_init_subsystem(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
+@@ -2850,7 +2850,11 @@ static int nvme_init_subsystem(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
  	return 0;
  
  out_put_subsystem:
@@ -3078,7 +3291,7 @@ index 70784bbf21dc..4d34b2c14265 100644
  	mutex_unlock(&nvme_subsystems_lock);
  	return ret;
 diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
-index 29171d4ca2a6..3d6546edc89f 100644
+index 10d45906c5ee..835e4dd12e6d 100644
 --- a/drivers/nvme/host/fc.c
 +++ b/drivers/nvme/host/fc.c
 @@ -1404,7 +1404,7 @@ nvme_fc_disconnect_assoc_done(struct nvmefc_ls_req *lsreq, int status)
@@ -3090,7 +3303,7 @@ index 29171d4ca2a6..3d6546edc89f 100644
   * understanding of the association and connections will implicitly
   * be torn down. The action is implicit as it may be due to a loss of
   * connectivity with the fc-nvme target, so you may never get a
-@@ -2794,7 +2794,7 @@ nvme_fc_queue_rq(struct blk_mq_hw_ctx *hctx,
+@@ -2793,7 +2793,7 @@ nvme_fc_queue_rq(struct blk_mq_hw_ctx *hctx,
  	 * as WRITE ZEROES will return a non-zero rq payload_bytes yet
  	 * there is no actual payload to be transferred.
  	 * To get it right, key data transmission on there being 1 or
@@ -3100,10 +3313,10 @@ index 29171d4ca2a6..3d6546edc89f 100644
  	 */
  	if (blk_rq_nr_phys_segments(rq)) {
 diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-index f87ae42ec9e4..9cee068a3c3d 100644
+index 6a5d21d3e14f..ec7064536879 100644
 --- a/drivers/nvme/host/tcp.c
 +++ b/drivers/nvme/host/tcp.c
-@@ -1778,11 +1778,12 @@ static void nvme_tcp_stop_io_queues(struct nvme_ctrl *ctrl)
+@@ -1794,11 +1794,12 @@ static void nvme_tcp_stop_io_queues(struct nvme_ctrl *ctrl)
  		nvme_tcp_wait_queue(ctrl, i);
  }
  
@@ -3118,7 +3331,7 @@ index f87ae42ec9e4..9cee068a3c3d 100644
  		ret = nvme_tcp_start_queue(ctrl, i);
  		if (ret)
  			goto out_stop_queues;
-@@ -1791,7 +1792,7 @@ static int nvme_tcp_start_io_queues(struct nvme_ctrl *ctrl)
+@@ -1807,7 +1808,7 @@ static int nvme_tcp_start_io_queues(struct nvme_ctrl *ctrl)
  	return 0;
  
  out_stop_queues:
@@ -3127,7 +3340,7 @@ index f87ae42ec9e4..9cee068a3c3d 100644
  		nvme_tcp_stop_queue(ctrl, i);
  	return ret;
  }
-@@ -1918,7 +1919,7 @@ static void nvme_tcp_destroy_io_queues(struct nvme_ctrl *ctrl, bool remove)
+@@ -1934,7 +1935,7 @@ static void nvme_tcp_destroy_io_queues(struct nvme_ctrl *ctrl, bool remove)
  
  static int nvme_tcp_configure_io_queues(struct nvme_ctrl *ctrl, bool new)
  {
@@ -3136,7 +3349,7 @@ index f87ae42ec9e4..9cee068a3c3d 100644
  
  	ret = nvme_tcp_alloc_io_queues(ctrl);
  	if (ret)
-@@ -1938,7 +1939,13 @@ static int nvme_tcp_configure_io_queues(struct nvme_ctrl *ctrl, bool new)
+@@ -1954,7 +1955,13 @@ static int nvme_tcp_configure_io_queues(struct nvme_ctrl *ctrl, bool new)
  		}
  	}
  
@@ -3151,7 +3364,7 @@ index f87ae42ec9e4..9cee068a3c3d 100644
  	if (ret)
  		goto out_cleanup_connect_q;
  
-@@ -1960,6 +1967,15 @@ static int nvme_tcp_configure_io_queues(struct nvme_ctrl *ctrl, bool new)
+@@ -1976,6 +1983,15 @@ static int nvme_tcp_configure_io_queues(struct nvme_ctrl *ctrl, bool new)
  		nvme_unfreeze(ctrl);
  	}
  
@@ -3168,10 +3381,10 @@ index f87ae42ec9e4..9cee068a3c3d 100644
  
  out_wait_freeze_timed_out:
 diff --git a/drivers/nvme/target/fc.c b/drivers/nvme/target/fc.c
-index 57ad6031cde9..aaa5d5c0ca8c 100644
+index 8580afd8327e..e84289adf917 100644
 --- a/drivers/nvme/target/fc.c
 +++ b/drivers/nvme/target/fc.c
-@@ -449,7 +449,7 @@ nvmet_fc_disconnect_assoc_done(struct nvmefc_ls_req *lsreq, int status)
+@@ -460,7 +460,7 @@ nvmet_fc_disconnect_assoc_done(struct nvmefc_ls_req *lsreq, int status)
   * down, and the related FC-NVME Association ID and Connection IDs
   * become invalid.
   *
@@ -3180,7 +3393,7 @@ index 57ad6031cde9..aaa5d5c0ca8c 100644
   * understanding of the association and connections will implicitly
   * be torn down. The action is implicit as it may be due to a loss of
   * connectivity with the fc-nvme host, so the target may never get a
-@@ -2274,7 +2274,7 @@ nvmet_fc_transfer_fcp_data(struct nvmet_fc_tgtport *tgtport,
+@@ -2290,7 +2290,7 @@ nvmet_fc_transfer_fcp_data(struct nvmet_fc_tgtport *tgtport,
  	ret = tgtport->ops->fcp_op(&tgtport->fc_target_port, fod->fcpreq);
  	if (ret) {
  		/*
@@ -3189,7 +3402,7 @@ index 57ad6031cde9..aaa5d5c0ca8c 100644
  		 * execution (not an async timer routine) and doesn't
  		 * contend with any clearing action
  		 */
-@@ -2592,7 +2592,7 @@ nvmet_fc_handle_fcp_rqst(struct nvmet_fc_tgtport *tgtport,
+@@ -2608,7 +2608,7 @@ nvmet_fc_handle_fcp_rqst(struct nvmet_fc_tgtport *tgtport,
   * and the api of the FC LLDD which may issue a hw command to send the
   * response, but the LLDD may not get the hw completion for that command
   * and upcall the nvmet_fc layer before a new command may be
@@ -3199,10 +3412,10 @@ index 57ad6031cde9..aaa5d5c0ca8c 100644
   * the appearance of more commands received than fits in the sq.
   * To alleviate this scenario, a temporary queue is maintained in the
 diff --git a/drivers/nvme/target/rdma.c b/drivers/nvme/target/rdma.c
-index 6f72d4fc9b87..e6269e3391d9 100644
+index f4819e2976a8..5ef1efe7045e 100644
 --- a/drivers/nvme/target/rdma.c
 +++ b/drivers/nvme/target/rdma.c
-@@ -1197,13 +1197,18 @@ static void nvmet_rdma_free_dev(struct kref *ref)
+@@ -1199,13 +1199,18 @@ static void nvmet_rdma_free_dev(struct kref *ref)
  	struct nvmet_rdma_device *ndev =
  		container_of(ref, struct nvmet_rdma_device, ref);
  
@@ -3224,7 +3437,42 @@ index 6f72d4fc9b87..e6269e3391d9 100644
  	kfree(ndev);
  }
  
-@@ -1696,17 +1701,17 @@ static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
+@@ -1690,7 +1695,7 @@ static void nvmet_rdma_queue_established(struct nvmet_rdma_queue *queue)
+ 
+ static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
+ {
+-	bool disconnect = false;
++	bool disconnect = false, live = false;
+ 	unsigned long flags;
+ 
+ 	pr_debug("cm_id= %p queue->state= %d\n", queue->cm_id, queue->state);
+@@ -1709,6 +1714,7 @@ static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
+ 		}
+ 		fallthrough;
+ 	case NVMET_RDMA_Q_LIVE:
++		live = queue->state == NVMET_RDMA_Q_LIVE;
+ 		queue->state = NVMET_RDMA_Q_DISCONNECTING;
+ 		disconnect = true;
+ 		break;
+@@ -1718,24 +1724,34 @@ static void __nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
+ 	spin_unlock_irqrestore(&queue->state_lock, flags);
+ 
+ 	if (disconnect) {
+-		rdma_disconnect(queue->cm_id);
++		/*
++		 * Over iWARP rdma_disconnect() sleeps until the CM has handled
++		 * the ESTABLISHED event of this connection. The CM handles the
++		 * events of all connections one at a time, and our handler
++		 * takes nvmet_rdma_queue_mutex, which callers of this function
++		 * hold. So a queue that has not seen the event is left to the
++		 * release work: ib_drain_qp() moves the queue pair to the error
++		 * state, which ends the connection.
++		 */
++		if (live)
++			rdma_disconnect(queue->cm_id);
+ 		queue_work(nvmet_wq, &queue->release_work);
+ 	}
+ }
  
  static void nvmet_rdma_queue_disconnect(struct nvmet_rdma_queue *queue)
  {
@@ -3248,7 +3496,7 @@ index 6f72d4fc9b87..e6269e3391d9 100644
  }
  
  static void nvmet_rdma_queue_connect_fail(struct rdma_cm_id *cm_id,
-@@ -1733,10 +1738,13 @@ static void nvmet_rdma_queue_connect_fail(struct rdma_cm_id *cm_id,
+@@ -1762,10 +1778,13 @@ static void nvmet_rdma_queue_connect_fail(struct rdma_cm_id *cm_id,
   * queue cm_id and/or a device bound listener cm_id (where in this
   * case queue will be null).
   *
@@ -3266,7 +3514,7 @@ index 6f72d4fc9b87..e6269e3391d9 100644
   */
  static int nvmet_rdma_device_removal(struct rdma_cm_id *cm_id,
  		struct nvmet_rdma_queue *queue)
-@@ -1744,11 +1752,7 @@ static int nvmet_rdma_device_removal(struct rdma_cm_id *cm_id,
+@@ -1773,11 +1792,7 @@ static int nvmet_rdma_device_removal(struct rdma_cm_id *cm_id,
  	struct nvmet_rdma_port *port;
  
  	if (queue) {
@@ -3279,7 +3527,7 @@ index 6f72d4fc9b87..e6269e3391d9 100644
  		return 0;
  	}
  
-@@ -1765,7 +1769,7 @@ static int nvmet_rdma_device_removal(struct rdma_cm_id *cm_id,
+@@ -1794,7 +1809,7 @@ static int nvmet_rdma_device_removal(struct rdma_cm_id *cm_id,
  
  	/*
  	 * We need to return 1 so that the core will destroy
@@ -3288,11 +3536,150 @@ index 6f72d4fc9b87..e6269e3391d9 100644
  	 */
  	return 1;
  }
+diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
+index 76f9dae1086f..deb2b31a01b0 100644
+--- a/drivers/nvme/target/tcp.c
++++ b/drivers/nvme/target/tcp.c
+@@ -43,6 +43,7 @@ MODULE_PARM_DESC(idle_poll_period_usecs,
+ #define NVMET_TCP_RECV_BUDGET		8
+ #define NVMET_TCP_SEND_BUDGET		8
+ #define NVMET_TCP_IO_WORK_BUDGET	64
++#define NVMET_TCP_ACCEPT_BUDGET		16
+ 
+ enum nvmet_tcp_send_state {
+ 	NVMET_TCP_SEND_DATA_PDU,
+@@ -1733,9 +1734,9 @@ static void nvmet_tcp_accept_work(struct work_struct *w)
+ 	struct nvmet_tcp_port *port =
+ 		container_of(w, struct nvmet_tcp_port, accept_work);
+ 	struct socket *newsock;
+-	int ret;
++	int ret, i;
+ 
+-	while (true) {
++	for (i = 0; i < NVMET_TCP_ACCEPT_BUDGET; i++) {
+ 		ret = kernel_accept(port->sock, &newsock, O_NONBLOCK);
+ 		if (ret < 0) {
+ 			if (ret != -EAGAIN)
+@@ -1748,6 +1749,9 @@ static void nvmet_tcp_accept_work(struct work_struct *w)
+ 			sock_release(newsock);
+ 		}
+ 	}
++
++	/* There may be more. Come to an end for those who flush nvmet_wq. */
++	queue_work(nvmet_wq, &port->accept_work);
+ }
+ 
+ static void nvmet_tcp_listen_data_ready(struct sock *sk)
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index 4ded50d6176e..374fae334812 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -896,7 +896,8 @@ static void nvmem_device_release(struct kref *kref)
+  */
+ void nvmem_unregister(struct nvmem_device *nvmem)
+ {
+-	kref_put(&nvmem->refcnt, nvmem_device_release);
++	if (nvmem)
++		kref_put(&nvmem->refcnt, nvmem_device_release);
+ }
+ EXPORT_SYMBOL_GPL(nvmem_unregister);
+ 
+diff --git a/drivers/ptp/ptp_clock.c b/drivers/ptp/ptp_clock.c
+index d6dee90bed35..d1e76f9ecea2 100644
+--- a/drivers/ptp/ptp_clock.c
++++ b/drivers/ptp/ptp_clock.c
+@@ -348,6 +348,11 @@ static int unregister_vclock(struct device *dev, void *data)
+ 
+ int ptp_clock_unregister(struct ptp_clock *ptp)
+ {
++	/*
++	 * Stop and drain virtual-clock creation and deletion before walking the
++	 * children. Do not hold n_vclocks_mux while waiting for sysfs callbacks.
++	 */
++	ptp_vclock_remove_sysfs(ptp);
+ 	if (ptp_vclock_in_use(ptp)) {
+ 		device_for_each_child(&ptp->dev, NULL, unregister_vclock);
+ 	}
+diff --git a/drivers/ptp/ptp_kvm_x86.c b/drivers/ptp/ptp_kvm_x86.c
+index 5e5b2ef78547..ab35b20dfb7d 100644
+--- a/drivers/ptp/ptp_kvm_x86.c
++++ b/drivers/ptp/ptp_kvm_x86.c
+@@ -36,7 +36,7 @@ int kvm_arch_ptp_init(void)
+ 		clock_pair = page_address(p);
+ 		ret = set_memory_decrypted((unsigned long)clock_pair, 1);
+ 		if (ret) {
+-			__free_page(p);
++			/* The page may be left shared, so leak it. */
+ 			clock_pair = NULL;
+ 			goto nofree;
+ 		}
+@@ -68,8 +68,9 @@ int kvm_arch_ptp_init(void)
+ void kvm_arch_ptp_exit(void)
+ {
+ 	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
+-		WARN_ON(set_memory_encrypted((unsigned long)clock_pair, 1));
+-		free_page((unsigned long)clock_pair);
++		/* Leak the page if it cannot be made private again. */
++		if (!WARN_ON(set_memory_encrypted((unsigned long)clock_pair, 1)))
++			free_page((unsigned long)clock_pair);
+ 		clock_pair = NULL;
+ 	}
+ }
+diff --git a/drivers/ptp/ptp_private.h b/drivers/ptp/ptp_private.h
+index 1787fb7a9e1d..2497c37b2de0 100644
+--- a/drivers/ptp/ptp_private.h
++++ b/drivers/ptp/ptp_private.h
+@@ -146,6 +146,7 @@ extern const struct attribute_group *ptp_groups[];
+ 
+ int ptp_populate_pin_groups(struct ptp_clock *ptp);
+ void ptp_cleanup_pin_groups(struct ptp_clock *ptp);
++void ptp_vclock_remove_sysfs(struct ptp_clock *ptp);
+ 
+ struct ptp_vclock *ptp_vclock_register(struct ptp_clock *pclock);
+ void ptp_vclock_unregister(struct ptp_vclock *vclock);
+diff --git a/drivers/ptp/ptp_sysfs.c b/drivers/ptp/ptp_sysfs.c
+index be58d5257bcb..2bde9f516af5 100644
+--- a/drivers/ptp/ptp_sysfs.c
++++ b/drivers/ptp/ptp_sysfs.c
+@@ -212,7 +212,7 @@ static ssize_t n_vclocks_store(struct device *dev,
+ 		for (i = 0; i < num - ptp->n_vclocks; i++) {
+ 			vclock = ptp_vclock_register(ptp);
+ 			if (!vclock)
+-				goto out;
++				goto err_register;
+ 
+ 			*(ptp->vclock_index + ptp->n_vclocks + i) =
+ 				vclock->clock->index;
+@@ -241,12 +241,24 @@ static ssize_t n_vclocks_store(struct device *dev,
+ 	mutex_unlock(&ptp->n_vclocks_mux);
+ 
+ 	return count;
++err_register:
++	num = i;
++	if (num)
++		device_for_each_child_reverse(dev, &num, unregister_vclock);
++	for (num = 0; num < i; num++)
++		ptp->vclock_index[ptp->n_vclocks + num] = -1;
+ out:
+ 	mutex_unlock(&ptp->n_vclocks_mux);
+ 	return err;
+ }
+ static DEVICE_ATTR_RW(n_vclocks);
+ 
++void ptp_vclock_remove_sysfs(struct ptp_clock *ptp)
++{
++	if (!ptp->is_virtual_clock)
++		device_remove_file(&ptp->dev, &dev_attr_n_vclocks);
++}
++
+ static ssize_t max_vclocks_show(struct device *dev,
+ 				struct device_attribute *attr, char *page)
+ {
 diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
-index 020a00d6696b..5d92bfede22d 100644
+index 4fd13b06231f..672cdffb6f9d 100644
 --- a/drivers/regulator/Kconfig
 +++ b/drivers/regulator/Kconfig
-@@ -865,6 +865,7 @@ config REGULATOR_QCOM_SMD_RPM
+@@ -953,6 +953,7 @@ config REGULATOR_QCOM_SMD_RPM
  config REGULATOR_QCOM_SPMI
  	tristate "Qualcomm SPMI regulator driver"
  	depends on SPMI || COMPILE_TEST
@@ -3301,10 +3688,10 @@ index 020a00d6696b..5d92bfede22d 100644
  	  If you say yes to this option, support will be included for the
  	  regulators found in Qualcomm SPMI PMICs.
 diff --git a/drivers/regulator/qcom_spmi-regulator.c b/drivers/regulator/qcom_spmi-regulator.c
-index e62e1d72d943..69b840398f87 100644
+index 41424a3366d0..26c92d8f5e5e 100644
 --- a/drivers/regulator/qcom_spmi-regulator.c
 +++ b/drivers/regulator/qcom_spmi-regulator.c
-@@ -11,13 +11,13 @@
+@@ -12,13 +12,13 @@
  #include <linux/bitops.h>
  #include <linux/slab.h>
  #include <linux/of.h>
@@ -3319,7 +3706,7 @@ index e62e1d72d943..69b840398f87 100644
  #include <linux/io.h>
  
  /* Pin control enable input pins. */
-@@ -1218,6 +1218,14 @@ static irqreturn_t spmi_regulator_vs_ocp_isr(int irq, void *data)
+@@ -1223,6 +1223,14 @@ static irqreturn_t spmi_regulator_vs_ocp_isr(int irq, void *data)
  
  static struct regmap *saw_regmap;
  
@@ -3334,7 +3721,7 @@ index e62e1d72d943..69b840398f87 100644
  static void spmi_saw_set_vdd(void *data)
  {
  	u32 vctl, data3, avs_ctl, pmic_sts;
-@@ -2110,7 +2118,8 @@ static int qcom_spmi_regulator_probe(struct platform_device *pdev)
+@@ -2120,7 +2128,8 @@ static int qcom_spmi_regulator_probe(struct platform_device *pdev)
  	const char *name;
  	struct device *dev = &pdev->dev;
  	struct device_node *node = pdev->dev.of_node;
@@ -3344,7 +3731,7 @@ index e62e1d72d943..69b840398f87 100644
  	struct property *reg_prop;
  	int ret, lenp;
  	struct list_head *vreg_list;
-@@ -2129,12 +2138,22 @@ static int qcom_spmi_regulator_probe(struct platform_device *pdev)
+@@ -2139,12 +2148,22 @@ static int qcom_spmi_regulator_probe(struct platform_device *pdev)
  	if (!match)
  		return -ENODEV;
  
@@ -3373,29 +3760,11 @@ index e62e1d72d943..69b840398f87 100644
  	}
  
  	for (reg = match->data; reg->name; reg++) {
-diff --git a/drivers/remoteproc/imx_rproc.c b/drivers/remoteproc/imx_rproc.c
-index 373fce8b9106..95b17eaa216e 100644
---- a/drivers/remoteproc/imx_rproc.c
-+++ b/drivers/remoteproc/imx_rproc.c
-@@ -290,9 +290,12 @@ static int imx_rproc_addr_init(struct imx_rproc *priv,
- 		if (!node)
- 			continue;
- 		/* Not map vdevbuffer, vdevring region */
--		if (!strncmp(node->name, "vdev", strlen("vdev")))
-+		if (!strncmp(node->name, "vdev", strlen("vdev"))) {
-+			of_node_put(node);
- 			continue;
-+		}
- 		err = of_address_to_resource(node, 0, &res);
-+		of_node_put(node);
- 		if (err) {
- 			dev_err(dev, "unable to resolve memory region\n");
- 			return err;
 diff --git a/drivers/s390/block/dasd_eckd.c b/drivers/s390/block/dasd_eckd.c
-index c32dcf9637d9..69c9056a97af 100644
+index f94221d9c145..a209ef79bb04 100644
 --- a/drivers/s390/block/dasd_eckd.c
 +++ b/drivers/s390/block/dasd_eckd.c
-@@ -2518,7 +2518,8 @@ dasd_eckd_build_check_tcw(struct dasd_device *base, struct format_data_t *fdata,
+@@ -2618,7 +2618,8 @@ dasd_eckd_build_check_tcw(struct dasd_device *base, struct format_data_t *fdata,
  	return cqr;
  
  out_err:
@@ -3406,10 +3775,10 @@ index c32dcf9637d9..69c9056a97af 100644
  	return ERR_PTR(rc);
  }
 diff --git a/drivers/s390/block/dasd_ioctl.c b/drivers/s390/block/dasd_ioctl.c
-index 07845b6e09a2..0e6f329ec4c5 100644
+index 16806f144d21..6bc780a61a46 100644
 --- a/drivers/s390/block/dasd_ioctl.c
 +++ b/drivers/s390/block/dasd_ioctl.c
-@@ -312,7 +312,9 @@ static int dasd_ioctl_check_format(struct block_device *bdev, void __user *argp)
+@@ -309,7 +309,9 @@ static int dasd_ioctl_check_format(struct block_device *bdev, void __user *argp)
  		goto out_err;
  	}
  
@@ -3420,8 +3789,21 @@ index 07845b6e09a2..0e6f329ec4c5 100644
  		rc = -EFAULT;
  		goto out_err;
  	}
+diff --git a/drivers/scsi/aha1542.c b/drivers/scsi/aha1542.c
+index 584a59522038..f13a49b665c1 100644
+--- a/drivers/scsi/aha1542.c
++++ b/drivers/scsi/aha1542.c
+@@ -273,8 +273,6 @@ static void aha1542_free_cmd(struct scsi_cmnd *cmd)
+ 			buf += bv.bv_len;
+ 		}
+ 	}
+-
+-	scsi_dma_unmap(cmd);
+ }
+ 
+ static irqreturn_t aha1542_interrupt(int irq, void *dev_id)
 diff --git a/drivers/scsi/aic7xxx/aic7xxx_core.c b/drivers/scsi/aic7xxx/aic7xxx_core.c
-index a6b18547df7d..769d28be09d4 100644
+index d747d0b72a13..989e8c9bda4a 100644
 --- a/drivers/scsi/aic7xxx/aic7xxx_core.c
 +++ b/drivers/scsi/aic7xxx/aic7xxx_core.c
 @@ -1097,7 +1097,7 @@ ahc_handle_seqint(struct ahc_softc *ahc, u_int intstat)
@@ -3454,6 +3836,258 @@ index 86ad17597f5f..0b32714633e9 100644
  			goto xfer_out;
  		}
  	}
+diff --git a/drivers/spi/spi.c b/drivers/spi/spi.c
+index 490dfaad46e1..a32a1cb4ddcd 100644
+--- a/drivers/spi/spi.c
++++ b/drivers/spi/spi.c
+@@ -2272,11 +2272,13 @@ EXPORT_SYMBOL_GPL(spi_new_ancillary_device);
+ #ifdef CONFIG_ACPI
+ struct acpi_spi_lookup {
+ 	struct spi_controller 	*ctlr;
++	acpi_handle		device_handle;
+ 	u32			max_speed_hz;
+ 	u32			mode;
+-	int			irq;
+ 	u8			bits_per_word;
+ 	u8			chip_select;
++	int			n;
++	int			index;
+ };
+ 
+ static void acpi_spi_parse_apple_properties(struct acpi_device *dev,
+@@ -2308,6 +2310,8 @@ static void acpi_spi_parse_apple_properties(struct acpi_device *dev,
+ 		lookup->mode |= SPI_CPHA;
+ }
+ 
++static struct spi_controller *acpi_spi_find_controller_by_adev(struct acpi_device *adev);
++
+ static int acpi_spi_add_resource(struct acpi_resource *ares, void *data)
+ {
+ 	struct acpi_spi_lookup *lookup = data;
+@@ -2321,14 +2325,32 @@ static int acpi_spi_add_resource(struct acpi_resource *ares, void *data)
+ 		sb = &ares->data.spi_serial_bus;
+ 		if (sb->type == ACPI_RESOURCE_SERIAL_TYPE_SPI) {
+ 
+-			status = acpi_get_handle(NULL,
++			if (lookup->index != -1 && lookup->n++ != lookup->index)
++				return 1;
++
++			status = acpi_get_handle(lookup->device_handle,
+ 						 sb->resource_source.string_ptr,
+ 						 &parent_handle);
+ 
+-			if (ACPI_FAILURE(status) ||
+-			    ACPI_HANDLE(ctlr->dev.parent) != parent_handle)
++			if (ACPI_FAILURE(status))
+ 				return -ENODEV;
+ 
++			if (ctlr) {
++				if (ACPI_HANDLE(ctlr->dev.parent) != parent_handle)
++					return -ENODEV;
++			} else {
++				struct acpi_device *adev;
++
++				if (acpi_bus_get_device(parent_handle, &adev))
++					return -ENODEV;
++
++				ctlr = acpi_spi_find_controller_by_adev(adev);
++				if (!ctlr)
++					return -ENODEV;
++
++				lookup->ctlr = ctlr;
++			}
++
+ 			/*
+ 			 * ACPI DeviceSelection numbering is handled by the
+ 			 * host controller driver in Windows and can vary
+@@ -2356,32 +2378,59 @@ static int acpi_spi_add_resource(struct acpi_resource *ares, void *data)
+ 			if (sb->device_polarity == ACPI_SPI_ACTIVE_HIGH)
+ 				lookup->mode |= SPI_CS_HIGH;
+ 		}
+-	} else if (lookup->irq < 0) {
+-		struct resource r;
+-
+-		if (acpi_dev_resource_interrupt(ares, 0, &r))
+-			lookup->irq = r.start;
+ 	}
+ 
+ 	/* Always tell the ACPI core to skip this resource */
+ 	return 1;
+ }
+ 
+-static acpi_status acpi_register_spi_device(struct spi_controller *ctlr,
+-					    struct acpi_device *adev)
++static int acpi_spi_add_irq_resource(struct acpi_resource *ares, void *data)
++{
++	int *irq = data;
++	struct resource r;
++
++	if (*irq < 0 && ares->type != ACPI_RESOURCE_TYPE_SERIAL_BUS &&
++	    acpi_dev_resource_interrupt(ares, 0, &r))
++		*irq = r.start;
++
++	/* Always tell the ACPI core to skip this resource */
++	return 1;
++}
++
++/**
++ * acpi_spi_device_alloc - Allocate a spi device, and fill it in with ACPI information
++ * @ctlr: controller to which the spi device belongs
++ * @adev: ACPI Device for the spi device
++ * @index: Index of the spi resource inside the ACPI Node
++ *
++ * This should be used to allocate a new spi device from and ACPI Node.
++ * The caller is responsible for calling spi_add_device to register the spi device.
++ *
++ * If ctlr is set to NULL, the Controller for the spi device will be looked up
++ * using the resource.
++ * If index is set to -1, index is not used.
++ * Note: If index is -1, ctlr must be set.
++ *
++ * Return: a pointer to the new device, or ERR_PTR on error.
++ */
++struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
++					 struct acpi_device *adev,
++					 int index)
+ {
+ 	acpi_handle parent_handle = NULL;
+ 	struct list_head resource_list;
+ 	struct acpi_spi_lookup lookup = {};
+ 	struct spi_device *spi;
++	int irq = -1;
+ 	int ret;
+ 
+-	if (acpi_bus_get_status(adev) || !adev->status.present ||
+-	    acpi_device_enumerated(adev))
+-		return AE_OK;
++	if (!ctlr && index == -1)
++		return ERR_PTR(-EINVAL);
+ 
+ 	lookup.ctlr		= ctlr;
+-	lookup.irq		= -1;
++	lookup.device_handle	= acpi_device_handle(adev);
++	lookup.index		= index;
++	lookup.n		= 0;
+ 
+ 	INIT_LIST_HEAD(&resource_list);
+ 	ret = acpi_dev_get_resources(adev, &resource_list,
+@@ -2390,33 +2439,66 @@ static acpi_status acpi_register_spi_device(struct spi_controller *ctlr,
+ 
+ 	if (ret < 0)
+ 		/* found SPI in _CRS but it points to another controller */
+-		return AE_OK;
++		return ERR_PTR(-ENODEV);
+ 
+ 	if (!lookup.max_speed_hz &&
+ 	    ACPI_SUCCESS(acpi_get_parent(adev->handle, &parent_handle)) &&
+-	    ACPI_HANDLE(ctlr->dev.parent) == parent_handle) {
++	    ACPI_HANDLE(lookup.ctlr->dev.parent) == parent_handle) {
+ 		/* Apple does not use _CRS but nested devices for SPI slaves */
+ 		acpi_spi_parse_apple_properties(adev, &lookup);
+ 	}
+ 
+ 	if (!lookup.max_speed_hz)
+-		return AE_OK;
++		return ERR_PTR(-ENODEV);
+ 
+-	spi = spi_alloc_device(ctlr);
++	/*
++	 * Only look up the IRQ once we know this is an SPI device for us.
++	 * Parsing an interrupt resource maps its GSI, which must not be done
++	 * for every unrelated ACPI device walked during enumeration.
++	 */
++	INIT_LIST_HEAD(&resource_list);
++	ret = acpi_dev_get_resources(adev, &resource_list,
++				     acpi_spi_add_irq_resource, &irq);
++	if (ret < 0)
++		return ERR_PTR(ret);
++
++	acpi_dev_free_resource_list(&resource_list);
++
++	spi = spi_alloc_device(lookup.ctlr);
+ 	if (!spi) {
+-		dev_err(&ctlr->dev, "failed to allocate SPI device for %s\n",
++		dev_err(&lookup.ctlr->dev, "failed to allocate SPI device for %s\n",
+ 			dev_name(&adev->dev));
+-		return AE_NO_MEMORY;
++		return ERR_PTR(-ENOMEM);
+ 	}
+ 
+-
+ 	ACPI_COMPANION_SET(&spi->dev, adev);
+ 	spi->max_speed_hz	= lookup.max_speed_hz;
+ 	spi->mode		|= lookup.mode;
+-	spi->irq		= lookup.irq;
++	spi->irq		= irq;
+ 	spi->bits_per_word	= lookup.bits_per_word;
+ 	spi->chip_select	= lookup.chip_select;
+ 
++	return spi;
++}
++EXPORT_SYMBOL_GPL(acpi_spi_device_alloc);
++
++static acpi_status acpi_register_spi_device(struct spi_controller *ctlr,
++					    struct acpi_device *adev)
++{
++	struct spi_device *spi;
++
++	if (acpi_bus_get_status(adev) || !adev->status.present ||
++	    acpi_device_enumerated(adev))
++		return AE_OK;
++
++	spi = acpi_spi_device_alloc(ctlr, adev, -1);
++	if (IS_ERR(spi)) {
++		if (PTR_ERR(spi) == -ENOMEM)
++			return AE_NO_MEMORY;
++		else
++			return AE_OK;
++	}
++
+ 	acpi_set_modalias(adev, acpi_device_hid(adev), spi->modalias,
+ 			  sizeof(spi->modalias));
+ 
+@@ -3119,41 +3201,6 @@ int spi_controller_resume(struct spi_controller *ctlr)
+ }
+ EXPORT_SYMBOL_GPL(spi_controller_resume);
+ 
+-static int __spi_controller_match(struct device *dev, const void *data)
+-{
+-	struct spi_controller *ctlr;
+-	const u16 *bus_num = data;
+-
+-	ctlr = container_of(dev, struct spi_controller, dev);
+-	return ctlr->bus_num == *bus_num;
+-}
+-
+-/**
+- * spi_busnum_to_master - look up master associated with bus_num
+- * @bus_num: the master's bus number
+- * Context: can sleep
+- *
+- * This call may be used with devices that are registered after
+- * arch init time.  It returns a refcounted pointer to the relevant
+- * spi_controller (which the caller must release), or NULL if there is
+- * no such master registered.
+- *
+- * Return: the SPI master structure on success, else NULL.
+- */
+-struct spi_controller *spi_busnum_to_master(u16 bus_num)
+-{
+-	struct device		*dev;
+-	struct spi_controller	*ctlr = NULL;
+-
+-	dev = class_find_device(&spi_master_class, NULL, &bus_num,
+-				__spi_controller_match);
+-	if (dev)
+-		ctlr = container_of(dev, struct spi_controller, dev);
+-	/* reference got in class_find_device */
+-	return ctlr;
+-}
+-EXPORT_SYMBOL_GPL(spi_busnum_to_master);
+-
+ /*-------------------------------------------------------------------------*/
+ 
+ /* Core methods for SPI resource management */
 diff --git a/drivers/staging/media/atomisp/pci/sh_css_param_dvs.c b/drivers/staging/media/atomisp/pci/sh_css_param_dvs.c
 index ff0082d02af3..0d08629797a4 100644
 --- a/drivers/staging/media/atomisp/pci/sh_css_param_dvs.c
@@ -3527,7 +4161,7 @@ index 69cc4e423d8b..460a8099af8e 100644
  		if (!me->data[i]) {
  			unsigned int j;
 diff --git a/drivers/staging/media/atomisp/pci/sh_css_params.c b/drivers/staging/media/atomisp/pci/sh_css_params.c
-index 34d8ffb7742d..edb21110e9a9 100644
+index 85cf280bd12a..a7983a656a48 100644
 --- a/drivers/staging/media/atomisp/pci/sh_css_params.c
 +++ b/drivers/staging/media/atomisp/pci/sh_css_params.c
 @@ -13,6 +13,7 @@
@@ -3538,7 +4172,7 @@ index 34d8ffb7742d..edb21110e9a9 100644
  #include "gdc_device.h"		/* gdc_lut_store(), ... */
  #include "isp.h"			/* ISP_VEC_ELEMBITS */
  #include "vamem.h"
-@@ -1405,11 +1406,11 @@ struct ia_css_morph_table *ia_css_morph_table_allocate(
+@@ -1402,11 +1403,11 @@ struct ia_css_morph_table *ia_css_morph_table_allocate(
  	}
  
  	for (i = 0; i < IA_CSS_MORPH_TABLE_NUM_PLANES; i++) {
@@ -3554,7 +4188,7 @@ index 34d8ffb7742d..edb21110e9a9 100644
  						GFP_KERNEL);
  
  		if ((!me->coordinates_x[i]) ||
-@@ -4390,13 +4391,17 @@ ia_css_dvs_statistics_allocate(const struct ia_css_dvs_grid_info *grid)
+@@ -4369,13 +4370,17 @@ ia_css_dvs_statistics_allocate(const struct ia_css_dvs_grid_info *grid)
  		goto err;
  
  	me->grid = *grid;
@@ -3576,7 +4210,7 @@ index 34d8ffb7742d..edb21110e9a9 100644
  	if (!me->ver_proj)
  		goto err;
  
-@@ -4665,24 +4670,26 @@ ia_css_dvs2_6axis_config_allocate(const struct ia_css_stream *stream)
+@@ -4642,24 +4647,26 @@ ia_css_dvs2_6axis_config_allocate(const struct ia_css_stream *stream)
  				    params->pipe_dvs_6axis_config[IA_CSS_PIPE_ID_VIDEO]->height_uv;
  	IA_CSS_LOG("table Y: W %d H %d", width_y, height_y);
  	IA_CSS_LOG("table UV: W %d H %d", width_uv, height_uv);
@@ -3610,10 +4244,10 @@ index 34d8ffb7742d..edb21110e9a9 100644
  	if (!dvs_config->ycoords_uv)
  		goto err;
 diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index cf8d536fa3e7..ce492125aec3 100644
+index 94200c1553ca..524fe2c15bd0 100644
 --- a/drivers/target/target_core_pr.c
 +++ b/drivers/target/target_core_pr.c
-@@ -3216,10 +3216,11 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
+@@ -3215,10 +3215,11 @@ core_scsi3_emulate_pro_register_and_move(struct se_cmd *cmd, u64 res_key,
  	transport_kunmap_data_sg(cmd);
  	buf = NULL;
  
@@ -3630,7 +4264,7 @@ index cf8d536fa3e7..ce492125aec3 100644
  		goto out_put_pr_reg;
  	}
 diff --git a/drivers/tty/serial/8250/8250_lpss.c b/drivers/tty/serial/8250/8250_lpss.c
-index e1fc1cb295ec..5645cd0dd1b7 100644
+index 39414272a784..e29ef331a38c 100644
 --- a/drivers/tty/serial/8250/8250_lpss.c
 +++ b/drivers/tty/serial/8250/8250_lpss.c
 @@ -82,6 +82,9 @@ static void byt_set_termios(struct uart_port *p, struct ktermios *termios,
@@ -3644,10 +4278,27 @@ index e1fc1cb295ec..5645cd0dd1b7 100644
  	fuart *= rounddown_pow_of_two(fref / fuart);
  
 diff --git a/drivers/tty/serial/samsung_tty.c b/drivers/tty/serial/samsung_tty.c
-index 661e9af32c32..09dc73654ae3 100644
+index 1d8f5d3f440b..c1927d0bc2ab 100644
 --- a/drivers/tty/serial/samsung_tty.c
 +++ b/drivers/tty/serial/samsung_tty.c
-@@ -1418,11 +1418,14 @@ static void s3c24xx_serial_set_termios(struct uart_port *port,
+@@ -737,14 +737,13 @@ static irqreturn_t s3c24xx_serial_rx_chars_dma(void *dev_id)
+ 
+ 	s3c24xx_serial_rx_drain_fifo(ourport);
+ 
+-	if (tty) {
++	if (tty)
+ 		tty_flip_buffer_push(t);
+-		tty_kref_put(tty);
+-	}
+ 
+ 	wr_regl(port, S3C2410_UTRSTAT, S3C2410_UTRSTAT_TIMEOUT);
+ 
+ finish:
++	tty_kref_put(tty);
+ 	uart_port_unlock(port);
+ 
+ 	return IRQ_HANDLED;
+@@ -1581,11 +1580,14 @@ static void s3c24xx_serial_set_termios(struct uart_port *port,
  
  		if (!IS_ERR(ourport->baudclk)) {
  			clk_disable_unprepare(ourport->baudclk);
@@ -3662,11 +4313,69 @@ index 661e9af32c32..09dc73654ae3 100644
  	}
  
  	if (ourport->info->has_divslot) {
+diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
+index 760a71d90ff0..ed9c1eb5d1fb 100644
+--- a/drivers/tty/vt/keyboard.c
++++ b/drivers/tty/vt/keyboard.c
+@@ -320,15 +320,20 @@ int kbd_rate(struct kbd_repeat *rpt)
+ 
+ /*
+  * Helper Functions.
++ *
++ * A flip buffer allows one producer at a time, and respond_string() in vt.c
++ * feeds the same one under the console lock. So take the lock of the port.
+  */
+ static void put_queue(struct vc_data *vc, int ch)
+ {
++	guard(spinlock_irqsave)(&vc->port.lock);
+ 	tty_insert_flip_char(&vc->port, ch, 0);
+ 	tty_flip_buffer_push(&vc->port);
+ }
+ 
+ static void puts_queue(struct vc_data *vc, const char *cp)
+ {
++	guard(spinlock_irqsave)(&vc->port.lock);
+ 	tty_insert_flip_string(&vc->port, cp, strlen(cp));
+ 	tty_flip_buffer_push(&vc->port);
+ }
+@@ -583,6 +588,7 @@ static void fn_inc_console(struct vc_data *vc)
+ 
+ static void fn_send_intr(struct vc_data *vc)
+ {
++	guard(spinlock_irqsave)(&vc->port.lock);
+ 	tty_insert_flip_char(&vc->port, 0, TTY_BREAK);
+ 	tty_flip_buffer_push(&vc->port);
+ }
+diff --git a/drivers/tty/vt/vt.c b/drivers/tty/vt/vt.c
+index 187d42f61426..0465f30568c7 100644
+--- a/drivers/tty/vt/vt.c
++++ b/drivers/tty/vt/vt.c
+@@ -1834,6 +1834,8 @@ static void csi_m(struct vc_data *vc)
+ 
+ static void respond_string(const char *p, size_t len, struct tty_port *port)
+ {
++	/* The keyboard handler feeds the same flip buffer. */
++	guard(spinlock_irqsave)(&port->lock);
+ 	tty_insert_flip_string(port, p, len);
+ 	tty_flip_buffer_push(port);
+ }
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+index f17eafe2a1b0..570dfdc56141 100644
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -3609,6 +3609,7 @@ static void dwc3_gadget_endpoint_command_complete(struct dwc3_ep *dep,
+ 	if (dep->stream_capable)
+ 		dep->flags |= DWC3_EP_IGNORE_NEXT_NOSTREAM;
+ 
++	dep->flags &= ~DWC3_EP_DELAY_STOP;
+ 	dep->flags &= ~DWC3_EP_END_TRANSFER_PENDING;
+ 	dep->flags &= ~DWC3_EP_TRANSFER_STARTED;
+ 	dwc3_gadget_ep_cleanup_cancelled_requests(dep);
 diff --git a/drivers/usb/gadget/function/f_mass_storage.c b/drivers/usb/gadget/function/f_mass_storage.c
-index ec7b4f2b8577..6ba417d09bae 100644
+index 5a4edb856e92..5c9d37dfb6a2 100644
 --- a/drivers/usb/gadget/function/f_mass_storage.c
 +++ b/drivers/usb/gadget/function/f_mass_storage.c
-@@ -2560,8 +2560,9 @@ static ssize_t nofua_store(struct device *dev, struct device_attribute *attr,
+@@ -2528,8 +2528,9 @@ static ssize_t nofua_store(struct device *dev, struct device_attribute *attr,
  			   const char *buf, size_t count)
  {
  	struct fsg_lun		*curlun = fsg_lun_from_dev(dev);
@@ -3677,7 +4386,7 @@ index ec7b4f2b8577..6ba417d09bae 100644
  }
  
  static ssize_t file_store(struct device *dev, struct device_attribute *attr,
-@@ -3127,7 +3128,10 @@ static ssize_t fsg_lun_opts_nofua_show(struct config_item *item, char *page)
+@@ -3095,7 +3096,10 @@ static ssize_t fsg_lun_opts_nofua_show(struct config_item *item, char *page)
  static ssize_t fsg_lun_opts_nofua_store(struct config_item *item,
  				       const char *page, size_t len)
  {
@@ -3720,8 +4429,33 @@ index f9b1cea7382f..8014228167c0 100644
  	} else {
  		/* Upon success, put request at the back of the queue. */
  		kfifo_skip(&midi->in_req_fifo);
+diff --git a/drivers/usb/gadget/function/f_ncm.c b/drivers/usb/gadget/function/f_ncm.c
+index 9ec6bdf81f91..498a1a77b1be 100644
+--- a/drivers/usb/gadget/function/f_ncm.c
++++ b/drivers/usb/gadget/function/f_ncm.c
+@@ -1157,6 +1157,7 @@ static enum hrtimer_restart ncm_tx_timeout(struct hrtimer *data)
+ {
+ 	struct f_ncm *ncm = container_of(data, struct f_ncm, task_timer);
+ 	struct net_device *netdev = READ_ONCE(ncm->netdev);
++	netdev_tx_t ret;
+ 
+ 	if (netdev) {
+ 		/* XXX This allowance of a NULL skb argument to ndo_start_xmit
+@@ -1167,7 +1168,11 @@ static enum hrtimer_restart ncm_tx_timeout(struct hrtimer *data)
+ 		 *
+ 		 * This will call directly into u_ether's eth_start_xmit()
+ 		 */
+-		netdev->netdev_ops->ndo_start_xmit(NULL, netdev);
++		ret = netdev->netdev_ops->ndo_start_xmit(NULL, netdev);
++		if (ret == NETDEV_TX_BUSY) {
++			hrtimer_forward_now(data, TX_TIMEOUT_NSECS);
++			return HRTIMER_RESTART;
++		}
+ 	}
+ 	return HRTIMER_NORESTART;
+ }
 diff --git a/drivers/usb/gadget/function/storage_common.c b/drivers/usb/gadget/function/storage_common.c
-index 021984921f91..340073f81678 100644
+index e122050eebaf..50685c9f75e8 100644
 --- a/drivers/usb/gadget/function/storage_common.c
 +++ b/drivers/usb/gadget/function/storage_common.c
 @@ -414,7 +414,8 @@ ssize_t fsg_store_ro(struct fsg_lun *curlun, struct rw_semaphore *filesem,
@@ -3761,10 +4495,10 @@ index bdeb1e233fc9..da2bc14004bc 100644
  		       const char *buf, size_t count);
  ssize_t fsg_store_cdrom(struct fsg_lun *curlun, struct rw_semaphore *filesem,
 diff --git a/drivers/usb/gadget/function/u_serial.c b/drivers/usb/gadget/function/u_serial.c
-index 02470345d854..3553ad570327 100644
+index 2e5ce075935a..8cd1d51203a2 100644
 --- a/drivers/usb/gadget/function/u_serial.c
 +++ b/drivers/usb/gadget/function/u_serial.c
-@@ -680,6 +680,9 @@ static void gs_close(struct tty_struct *tty, struct file *file)
+@@ -678,6 +678,9 @@ static void gs_close(struct tty_struct *tty, struct file *file)
  	struct gs_port *port = tty->driver_data;
  	struct gserial	*gser;
  
@@ -3820,7 +4554,7 @@ index 1b3e4718cfca..7e483af41358 100644
  	while (retval == 0 && iterations-- > 0) {
  		init_completion(&completion);
 diff --git a/drivers/usb/serial/garmin_gps.c b/drivers/usb/serial/garmin_gps.c
-index c02c19bb1183..ad77af639f9b 100644
+index e5c75944ebb7..38e8bc86b212 100644
 --- a/drivers/usb/serial/garmin_gps.c
 +++ b/drivers/usb/serial/garmin_gps.c
 @@ -750,11 +750,7 @@ static int nat_receive(struct garmin_data *garmin_data_p,
@@ -3885,7 +4619,7 @@ index c02c19bb1183..ad77af639f9b 100644
  
  
 diff --git a/drivers/usb/serial/io_edgeport.c b/drivers/usb/serial/io_edgeport.c
-index c7c93b3540f8..a9ff84469763 100644
+index b308111a37b6..03b51d2f9bf6 100644
 --- a/drivers/usb/serial/io_edgeport.c
 +++ b/drivers/usb/serial/io_edgeport.c
 @@ -168,6 +168,7 @@ struct edgeport_port {
@@ -3912,19 +4646,19 @@ index c7c93b3540f8..a9ff84469763 100644
 -static atomic_t CmdUrbs = ATOMIC_INIT(0);
 -
  
- /* local function prototypes */
+ /* function prototypes */
  
-@@ -313,9 +312,6 @@ static int  send_iosp_ext_cmd(struct edgeport_port *edge_port, __u8 command,
+@@ -281,8 +280,7 @@ static void handle_new_lsr(struct edgeport_port *edge_port, __u8 lsrData,
+ static int  send_iosp_ext_cmd(struct edgeport_port *edge_port, __u8 command,
+ 				__u8 param);
  static int  calc_baud_rate_divisor(struct device *dev, int baud_rate, int *divisor);
- static int  send_cmd_write_baud_rate(struct edgeport_port *edge_port,
- 				int baudRate);
 -static void change_port_settings(struct tty_struct *tty,
 -				struct edgeport_port *edge_port,
--				struct ktermios *old_termios);
++static void edge_set_termios(struct tty_struct *tty, struct usb_serial_port *port,
+ 				struct ktermios *old_termios);
  static int  send_cmd_write_uart_register(struct edgeport_port *edge_port,
  				__u8 regNum, __u8 regValue);
- static int  write_cmd_usb(struct edgeport_port *edge_port,
-@@ -853,11 +849,6 @@ static void edge_bulk_out_cmd_callback(struct urb *urb)
+@@ -777,11 +775,6 @@ static void edge_bulk_out_cmd_callback(struct urb *urb)
  	struct device *dev = &urb->dev->dev;
  	int status = urb->status;
  
@@ -3936,7 +4670,7 @@ index c7c93b3540f8..a9ff84469763 100644
  	/* clean up the transfer buffer */
  	kfree(urb->transfer_buffer);
  
-@@ -953,22 +944,22 @@ static int edge_open(struct tty_struct *tty, struct usb_serial_port *port)
+@@ -877,22 +870,22 @@ static int edge_open(struct tty_struct *tty, struct usb_serial_port *port)
  		}
  	}
  
@@ -3967,7 +4701,7 @@ index c7c93b3540f8..a9ff84469763 100644
  	if (response < 0) {
  		dev_err(dev, "%s - error sending open port command\n", __func__);
  		edge_port->openPending = false;
-@@ -978,8 +969,7 @@ static int edge_open(struct tty_struct *tty, struct usb_serial_port *port)
+@@ -902,8 +895,7 @@ static int edge_open(struct tty_struct *tty, struct usb_serial_port *port)
  	/* now wait for the port to be completely opened */
  	wait_event_timeout(edge_port->wait_open, !edge_port->openPending,
  								OPEN_TIMEOUT);
@@ -3977,7 +4711,7 @@ index c7c93b3540f8..a9ff84469763 100644
  		/* open timed out */
  		dev_dbg(dev, "%s - open timedout\n", __func__);
  		edge_port->openPending = false;
-@@ -1007,6 +997,13 @@ static int edge_open(struct tty_struct *tty, struct usb_serial_port *port)
+@@ -931,6 +923,13 @@ static int edge_open(struct tty_struct *tty, struct usb_serial_port *port)
  		return -ENOMEM;
  	}
  
@@ -3991,7 +4725,7 @@ index c7c93b3540f8..a9ff84469763 100644
  	dev_dbg(dev, "%s - Initialize TX fifo to %d bytes\n",
  		__func__, edge_port->maxTxCredits);
  
-@@ -1166,7 +1163,9 @@ static void edge_close(struct usb_serial_port *port)
+@@ -1090,7 +1089,9 @@ static void edge_close(struct usb_serial_port *port)
  
  	/* port->close = true; */
  	edge_port->closePending = false;
@@ -4001,7 +4735,7 @@ index c7c93b3540f8..a9ff84469763 100644
  	edge_port->openPending = false;
  
  	usb_kill_urb(edge_port->write_urb);
-@@ -1208,6 +1207,12 @@ static int edge_write(struct tty_struct *tty, struct usb_serial_port *port,
+@@ -1132,6 +1133,12 @@ static int edge_write(struct tty_struct *tty, struct usb_serial_port *port,
  
  	spin_lock_irqsave(&edge_port->ep_lock, flags);
  
@@ -4014,7 +4748,7 @@ index c7c93b3540f8..a9ff84469763 100644
  	/* calculate number of bytes to put in fifo */
  	copySize = min((unsigned int)count,
  				(edge_port->txCredits - fifo->count));
-@@ -1496,9 +1501,11 @@ static void edge_throttle(struct tty_struct *tty)
+@@ -1395,9 +1402,11 @@ static void edge_throttle(struct tty_struct *tty)
  
  	/* if we are implementing RTS/CTS, toggle that line */
  	if (C_CRTSCTS(tty)) {
@@ -4026,7 +4760,7 @@ index c7c93b3540f8..a9ff84469763 100644
  		if (status != 0)
  			return;
  	}
-@@ -1533,36 +1540,15 @@ static void edge_unthrottle(struct tty_struct *tty)
+@@ -1432,36 +1441,15 @@ static void edge_unthrottle(struct tty_struct *tty)
  	}
  	/* if we are implementing RTS/CTS, toggle that line */
  	if (C_CRTSCTS(tty)) {
@@ -4065,7 +4799,7 @@ index c7c93b3540f8..a9ff84469763 100644
  /*****************************************************************************
   * get_lsr_info - get line status register info
   *
-@@ -1599,6 +1585,7 @@ static int edge_tiocmset(struct tty_struct *tty,
+@@ -1498,6 +1486,7 @@ static int edge_tiocmset(struct tty_struct *tty,
  	struct edgeport_port *edge_port = usb_get_serial_port_data(port);
  	unsigned int mcr;
  
@@ -4073,7 +4807,7 @@ index c7c93b3540f8..a9ff84469763 100644
  	mcr = edge_port->shadowMCR;
  	if (set & TIOCM_RTS)
  		mcr |= MCR_RTS;
-@@ -1617,6 +1604,7 @@ static int edge_tiocmset(struct tty_struct *tty,
+@@ -1516,6 +1505,7 @@ static int edge_tiocmset(struct tty_struct *tty,
  	edge_port->shadowMCR = mcr;
  
  	send_cmd_write_uart_register(edge_port, MCR, edge_port->shadowMCR);
@@ -4081,7 +4815,7 @@ index c7c93b3540f8..a9ff84469763 100644
  
  	return 0;
  }
-@@ -1630,6 +1618,7 @@ static int edge_tiocmget(struct tty_struct *tty)
+@@ -1529,6 +1519,7 @@ static int edge_tiocmget(struct tty_struct *tty)
  	unsigned int mcr;
  
  	msr = edge_port->shadowMSR;
@@ -4089,7 +4823,7 @@ index c7c93b3540f8..a9ff84469763 100644
  	mcr = edge_port->shadowMCR;
  	result = ((mcr & MCR_DTR)	? TIOCM_DTR: 0)	  /* 0x002 */
  		  | ((mcr & MCR_RTS)	? TIOCM_RTS: 0)   /* 0x004 */
-@@ -1637,6 +1626,7 @@ static int edge_tiocmget(struct tty_struct *tty)
+@@ -1536,6 +1527,7 @@ static int edge_tiocmget(struct tty_struct *tty)
  		  | ((msr & EDGEPORT_MSR_CD)	? TIOCM_CAR: 0)   /* 0x040 */
  		  | ((msr & EDGEPORT_MSR_RI)	? TIOCM_RI:  0)   /* 0x080 */
  		  | ((msr & EDGEPORT_MSR_DSR)	? TIOCM_DSR: 0);  /* 0x100 */
@@ -4097,7 +4831,7 @@ index c7c93b3540f8..a9ff84469763 100644
  
  	return result;
  }
-@@ -1868,9 +1858,9 @@ static void process_rcvd_status(struct edgeport_serial *edge_serial,
+@@ -1749,9 +1741,9 @@ static void process_rcvd_status(struct edgeport_serial *edge_serial,
  {
  	struct usb_serial_port *port;
  	struct edgeport_port *edge_port;
@@ -4108,7 +4842,7 @@ index c7c93b3540f8..a9ff84469763 100644
  
  	/* switch the port pointer to the one being currently talked about */
  	if (edge_serial->rxPort >= edge_serial->serial->num_ports)
-@@ -1914,24 +1904,22 @@ static void process_rcvd_status(struct edgeport_serial *edge_serial,
+@@ -1795,24 +1787,22 @@ static void process_rcvd_status(struct edgeport_serial *edge_serial,
  	}
  
  	if (code == IOSP_STATUS_OPEN_RSP) {
@@ -4141,7 +4875,7 @@ index c7c93b3540f8..a9ff84469763 100644
  		wake_up(&edge_port->wait_open);
  		return;
  	}
-@@ -2259,24 +2247,21 @@ static int write_cmd_usb(struct edgeport_port *edge_port,
+@@ -2140,24 +2130,21 @@ static int write_cmd_usb(struct edgeport_port *edge_port,
  	if (!urb)
  		return -ENOMEM;
  
@@ -4168,7 +4902,7 @@ index c7c93b3540f8..a9ff84469763 100644
  		return status;
  	}
  
-@@ -2441,18 +2426,12 @@ static int send_cmd_write_uart_register(struct edgeport_port *edge_port,
+@@ -2322,18 +2309,12 @@ static int send_cmd_write_uart_register(struct edgeport_port *edge_port,
  }
  
  
@@ -4192,7 +4926,7 @@ index c7c93b3540f8..a9ff84469763 100644
  	int baud;
  	unsigned cflag;
  	__u8 mask = 0xff;
-@@ -2463,12 +2442,6 @@ static void change_port_settings(struct tty_struct *tty,
+@@ -2344,12 +2325,6 @@ static void change_port_settings(struct tty_struct *tty,
  	__u8 txFlow;
  	int status;
  
@@ -4205,7 +4939,7 @@ index c7c93b3540f8..a9ff84469763 100644
  	cflag = tty->termios.c_cflag;
  
  	switch (cflag & CSIZE) {
-@@ -2584,12 +2557,14 @@ static void change_port_settings(struct tty_struct *tty,
+@@ -2465,12 +2440,14 @@ static void change_port_settings(struct tty_struct *tty,
  		return;
  
  	/* set up the MCR register and send it to the EdgePort */
@@ -4220,7 +4954,7 @@ index c7c93b3540f8..a9ff84469763 100644
  	if (status != 0)
  		return;
  
-@@ -2602,7 +2577,7 @@ static void change_port_settings(struct tty_struct *tty,
+@@ -2483,7 +2460,7 @@ static void change_port_settings(struct tty_struct *tty,
  
  	dev_dbg(dev, "%s - baud rate = %d\n", __func__, baud);
  	status = send_cmd_write_baud_rate(edge_port, baud);
@@ -4229,7 +4963,7 @@ index c7c93b3540f8..a9ff84469763 100644
  		/* Speed change was not possible - put back the old speed */
  		baud = tty_termios_baud_rate(old_termios);
  		tty_encode_baud_rate(tty, baud, baud);
-@@ -2840,6 +2815,7 @@ static int edge_startup(struct usb_serial *serial)
+@@ -2721,6 +2698,7 @@ static int edge_startup(struct usb_serial *serial)
  
  	spin_lock_init(&edge_serial->es_lock);
  	edge_serial->serial = serial;
@@ -4237,7 +4971,7 @@ index c7c93b3540f8..a9ff84469763 100644
  	usb_set_serial_data(serial, edge_serial);
  
  	/* get the name for the device from the device */
-@@ -3044,6 +3020,8 @@ static void edge_disconnect(struct usb_serial *serial)
+@@ -2925,6 +2903,8 @@ static void edge_disconnect(struct usb_serial *serial)
  {
  	struct edgeport_serial *edge_serial = usb_get_serial_data(serial);
  
@@ -4246,7 +4980,7 @@ index c7c93b3540f8..a9ff84469763 100644
  	if (edge_serial->is_epic) {
  		usb_kill_urb(edge_serial->interrupt_read_urb);
  		usb_kill_urb(edge_serial->read_urb);
-@@ -3081,6 +3059,12 @@ static int edge_port_probe(struct usb_serial_port *port)
+@@ -2962,6 +2942,12 @@ static int edge_port_probe(struct usb_serial_port *port)
  		return -ENOMEM;
  
  	spin_lock_init(&edge_port->ep_lock);
@@ -4260,7 +4994,7 @@ index c7c93b3540f8..a9ff84469763 100644
  
  	usb_set_serial_port_data(port, edge_port);
 diff --git a/drivers/usb/serial/oti6858.c b/drivers/usb/serial/oti6858.c
-index 8151dd7a45e8..49263db13467 100644
+index a5caedbe72e2..dbbda3c03ac7 100644
 --- a/drivers/usb/serial/oti6858.c
 +++ b/drivers/usb/serial/oti6858.c
 @@ -251,7 +251,7 @@ static void setup_line(struct work_struct *work)
@@ -4281,7 +5015,7 @@ index 8151dd7a45e8..49263db13467 100644
  			dev_err(&port->dev, "%s(): usb_submit_urb() failed with error %d\n",
  				__func__, result);
  		}
-@@ -566,6 +566,13 @@ static void oti6858_close(struct usb_serial_port *port)
+@@ -564,6 +564,13 @@ static void oti6858_close(struct usb_serial_port *port)
  
  	dev_dbg(&port->dev, "%s(): after buf_clear()\n", __func__);
  
@@ -4295,7 +5029,7 @@ index 8151dd7a45e8..49263db13467 100644
  	/* cancel scheduled setup */
  	cancel_delayed_work_sync(&priv->delayed_setup_work);
  	cancel_delayed_work_sync(&priv->delayed_write_work);
-@@ -574,7 +581,8 @@ static void oti6858_close(struct usb_serial_port *port)
+@@ -572,7 +579,8 @@ static void oti6858_close(struct usb_serial_port *port)
  	dev_dbg(&port->dev, "%s(): shutting down urbs\n", __func__);
  	usb_kill_urb(port->write_urb);
  	usb_kill_urb(port->read_urb);
@@ -4305,7 +5039,7 @@ index 8151dd7a45e8..49263db13467 100644
  }
  
  static int oti6858_tiocmset(struct tty_struct *tty,
-@@ -831,7 +839,7 @@ static void oti6858_write_bulk_callback(struct urb *urb)
+@@ -829,7 +837,7 @@ static void oti6858_write_bulk_callback(struct urb *urb)
  	/* schedule the interrupt urb if we are still open */
  	dev_dbg(&port->dev, "%s(): submitting interrupt urb\n", __func__);
  	result = usb_submit_urb(port->interrupt_in_urb, GFP_ATOMIC);
@@ -4315,7 +5049,7 @@ index 8151dd7a45e8..49263db13467 100644
  					" error %d\n", __func__, result);
  	}
 diff --git a/drivers/usb/serial/sierra.c b/drivers/usb/serial/sierra.c
-index 177dbcedcba9..7946e9726c9c 100644
+index e54bde833f28..314389ea489b 100644
 --- a/drivers/usb/serial/sierra.c
 +++ b/drivers/usb/serial/sierra.c
 @@ -577,12 +577,24 @@ static void sierra_instat_callback(struct urb *urb)
@@ -4373,10 +5107,10 @@ index d73282c0ec50..7817aeb79c4c 100644
  			/* No streams info, assume ASM1051 */
  			flags |= US_FL_IGNORE_UAS;
 diff --git a/drivers/vfio/fsl-mc/vfio_fsl_mc.c b/drivers/vfio/fsl-mc/vfio_fsl_mc.c
-index 8722f5effacd..c410f8860544 100644
+index 0ead91bfa838..411bb8fbecd2 100644
 --- a/drivers/vfio/fsl-mc/vfio_fsl_mc.c
 +++ b/drivers/vfio/fsl-mc/vfio_fsl_mc.c
-@@ -494,9 +494,13 @@ static int vfio_fsl_mc_mmap(void *device_data, struct vm_area_struct *vma)
+@@ -394,9 +394,13 @@ static int vfio_fsl_mc_mmap(struct vfio_device *core_vdev,
  			&& (vma->vm_flags & VM_READ))
  		return -EINVAL;
  
@@ -4394,10 +5128,10 @@ index 8722f5effacd..c410f8860544 100644
  	vma->vm_private_data = mc_dev;
  
 diff --git a/drivers/vfio/platform/vfio_platform_common.c b/drivers/vfio/platform/vfio_platform_common.c
-index ce67ed9510cc..ea4b243adaeb 100644
+index 2b268f4fc2f0..eb6efced851d 100644
 --- a/drivers/vfio/platform/vfio_platform_common.c
 +++ b/drivers/vfio/platform/vfio_platform_common.c
-@@ -617,9 +617,13 @@ static int vfio_platform_mmap(void *device_data, struct vm_area_struct *vma)
+@@ -603,9 +603,13 @@ static int vfio_platform_mmap(struct vfio_device *core_vdev, struct vm_area_stru
  			&& (vma->vm_flags & VM_READ))
  		return -EINVAL;
  
@@ -4414,86 +5148,11 @@ index ce67ed9510cc..ea4b243adaeb 100644
  
  	vma->vm_private_data = vdev;
  
-diff --git a/drivers/vhost/iotlb.c b/drivers/vhost/iotlb.c
-index 0fd3f87e913c..483ea5451b52 100644
---- a/drivers/vhost/iotlb.c
-+++ b/drivers/vhost/iotlb.c
-@@ -36,25 +36,42 @@ void vhost_iotlb_map_free(struct vhost_iotlb *iotlb,
- EXPORT_SYMBOL_GPL(vhost_iotlb_map_free);
- 
- /**
-- * vhost_iotlb_add_range - add a new range to vhost IOTLB
-+ * vhost_iotlb_add_range_ctx - add a new range to vhost IOTLB
-  * @iotlb: the IOTLB
-  * @start: start of the IOVA range
-  * @last: last of IOVA range
-  * @addr: the address that is mapped to @start
-  * @perm: access permission of this range
-+ * @opaque: the opaque pointer for the new mapping
-  *
-  * Returns an error last is smaller than start or memory allocation
-  * fails
-  */
--int vhost_iotlb_add_range(struct vhost_iotlb *iotlb,
--			  u64 start, u64 last,
--			  u64 addr, unsigned int perm)
-+int vhost_iotlb_add_range_ctx(struct vhost_iotlb *iotlb,
-+			      u64 start, u64 last,
-+			      u64 addr, unsigned int perm,
-+			      void *opaque)
- {
- 	struct vhost_iotlb_map *map;
- 
- 	if (last < start)
- 		return -EFAULT;
- 
-+	/* If the range being mapped is [0, ULONG_MAX], split it into two entries
-+	 * otherwise its size would overflow u64.
-+	 */
-+	if (start == 0 && last == ULONG_MAX) {
-+		u64 mid = last / 2;
-+		int err = vhost_iotlb_add_range_ctx(iotlb, start, mid, addr,
-+				perm, opaque);
-+
-+		if (err)
-+			return err;
-+
-+		addr += mid + 1;
-+		start = mid + 1;
-+	}
-+
- 	if (iotlb->limit &&
- 	    iotlb->nmaps == iotlb->limit &&
- 	    iotlb->flags & VHOST_IOTLB_FLAG_RETIRE) {
-@@ -71,6 +88,7 @@ int vhost_iotlb_add_range(struct vhost_iotlb *iotlb,
- 	map->last = last;
- 	map->addr = addr;
- 	map->perm = perm;
-+	map->opaque = opaque;
- 
- 	iotlb->nmaps++;
- 	vhost_iotlb_itree_insert(map, &iotlb->root);
-@@ -80,6 +98,15 @@ int vhost_iotlb_add_range(struct vhost_iotlb *iotlb,
- 
- 	return 0;
- }
-+EXPORT_SYMBOL_GPL(vhost_iotlb_add_range_ctx);
-+
-+int vhost_iotlb_add_range(struct vhost_iotlb *iotlb,
-+			  u64 start, u64 last,
-+			  u64 addr, unsigned int perm)
-+{
-+	return vhost_iotlb_add_range_ctx(iotlb, start, last,
-+					 addr, perm, NULL);
-+}
- EXPORT_SYMBOL_GPL(vhost_iotlb_add_range);
- 
- /**
 diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
-index 3b15955751fa..38ee0706a7a7 100644
+index fde8e61c236e..41c9c87c7ee3 100644
 --- a/drivers/vhost/scsi.c
 +++ b/drivers/vhost/scsi.c
-@@ -503,6 +503,16 @@ vhost_scsi_do_evt_work(struct vhost_scsi *vs, struct vhost_scsi_evt *evt)
+@@ -487,6 +487,16 @@ vhost_scsi_do_evt_work(struct vhost_scsi *vs, struct vhost_scsi_evt *evt)
  		return;
  	}
  
@@ -4510,7 +5169,7 @@ index 3b15955751fa..38ee0706a7a7 100644
  	if ((vq->iov[out].iov_len != sizeof(struct virtio_scsi_event))) {
  		vq_err(vq, "Expecting virtio_scsi_event, got %zu bytes\n",
  				vq->iov[out].iov_len);
-@@ -532,7 +542,7 @@ static void vhost_scsi_evt_work(struct vhost_work *work)
+@@ -516,7 +526,7 @@ static void vhost_scsi_evt_work(struct vhost_work *work)
  	struct llist_node *llnode;
  
  	mutex_lock(&vq->mutex);
@@ -4519,7 +5178,7 @@ index 3b15955751fa..38ee0706a7a7 100644
  	llist_for_each_entry_safe(evt, t, llnode, list) {
  		vhost_scsi_do_evt_work(vs, evt);
  		vhost_scsi_free_evt(vs, evt);
-@@ -1592,14 +1602,19 @@ vhost_scsi_set_endpoint(struct vhost_scsi *vs,
+@@ -1557,14 +1567,19 @@ vhost_scsi_set_endpoint(struct vhost_scsi *vs,
  		}
  	}
  
@@ -4541,7 +5200,7 @@ index 3b15955751fa..38ee0706a7a7 100644
  
  	list_for_each_entry(tpg, &vhost_scsi_list, tv_tpg_list) {
  		mutex_lock(&tpg->tv_tpg_mutex);
-@@ -1614,11 +1629,6 @@ vhost_scsi_set_endpoint(struct vhost_scsi *vs,
+@@ -1579,11 +1594,6 @@ vhost_scsi_set_endpoint(struct vhost_scsi *vs,
  		tv_tport = tpg->tport;
  
  		if (!strcmp(tv_tport->tport_name, t->vhost_wwpn)) {
@@ -4553,7 +5212,7 @@ index 3b15955751fa..38ee0706a7a7 100644
  			/*
  			 * In order to ensure individual vhost-scsi configfs
  			 * groups cannot be removed while in use by vhost ioctl,
-@@ -1656,6 +1666,9 @@ vhost_scsi_set_endpoint(struct vhost_scsi *vs,
+@@ -1621,6 +1631,9 @@ vhost_scsi_set_endpoint(struct vhost_scsi *vs,
  
  		for (i = 0; i < VHOST_SCSI_MAX_VQ; i++) {
  			vq = &vs->vqs[i].vq;
@@ -4563,7 +5222,7 @@ index 3b15955751fa..38ee0706a7a7 100644
  			mutex_lock(&vq->mutex);
  			vhost_vq_set_backend(vq, vs_tpg);
  			vhost_vq_init_access(vq);
-@@ -1663,15 +1676,15 @@ vhost_scsi_set_endpoint(struct vhost_scsi *vs,
+@@ -1628,15 +1641,15 @@ vhost_scsi_set_endpoint(struct vhost_scsi *vs,
  		}
  		ret = 0;
  	} else {
@@ -4583,7 +5242,7 @@ index 3b15955751fa..38ee0706a7a7 100644
  	vs->vs_tpg = vs_tpg;
  	goto out;
  
-@@ -1688,6 +1701,7 @@ vhost_scsi_set_endpoint(struct vhost_scsi *vs,
+@@ -1653,6 +1666,7 @@ vhost_scsi_set_endpoint(struct vhost_scsi *vs,
  			target_undepend_item(&tpg->se_tpg.tpg_group.cg_item);
  		}
  	}
@@ -4591,7 +5250,7 @@ index 3b15955751fa..38ee0706a7a7 100644
  	kfree(vs_tpg);
  out:
  	mutex_unlock(&vs->dev.mutex);
-@@ -1776,6 +1790,7 @@ vhost_scsi_clear_endpoint(struct vhost_scsi *vs,
+@@ -1742,6 +1756,7 @@ vhost_scsi_clear_endpoint(struct vhost_scsi *vs,
  	vhost_scsi_flush(vs);
  	kfree(vs->vs_tpg);
  	vs->vs_tpg = NULL;
@@ -4599,7 +5258,7 @@ index 3b15955751fa..38ee0706a7a7 100644
  	WARN_ON(vs->vs_events_nr);
  	mutex_unlock(&vs->dev.mutex);
  	mutex_unlock(&vhost_scsi_mutex);
-@@ -1937,10 +1952,16 @@ vhost_scsi_ioctl(struct file *f,
+@@ -1900,10 +1915,16 @@ vhost_scsi_ioctl(struct file *f,
  	default:
  		mutex_lock(&vs->dev.mutex);
  		r = vhost_dev_ioctl(&vs->dev, ioctl, argp);
@@ -4634,190 +5293,22 @@ index a09dedc79f68..e68611a56627 100644
  	if (!enable) {
  		vhost_poll_stop(&vq->poll);
  		backend = vhost_vq_get_backend(vq);
-diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-index db488b98cc9f..cfe3bf958f31 100644
---- a/drivers/vhost/vdpa.c
-+++ b/drivers/vhost/vdpa.c
-@@ -517,7 +517,7 @@ static long vhost_vdpa_unlocked_ioctl(struct file *filep,
- 	return r;
- }
- 
--static void vhost_vdpa_iotlb_unmap(struct vhost_vdpa *v, u64 start, u64 last)
-+static void vhost_vdpa_pa_unmap(struct vhost_vdpa *v, u64 start, u64 last)
- {
- 	struct vhost_dev *dev = &v->vdev;
- 	struct vhost_iotlb *iotlb = dev->iotlb;
-@@ -539,6 +539,11 @@ static void vhost_vdpa_iotlb_unmap(struct vhost_vdpa *v, u64 start, u64 last)
- 	}
- }
- 
-+static void vhost_vdpa_iotlb_unmap(struct vhost_vdpa *v, u64 start, u64 last)
-+{
-+	return vhost_vdpa_pa_unmap(v, start, last);
-+}
-+
- static void vhost_vdpa_iotlb_free(struct vhost_vdpa *v)
- {
- 	struct vhost_dev *dev = &v->vdev;
-@@ -619,38 +624,35 @@ static void vhost_vdpa_unmap(struct vhost_vdpa *v, u64 iova, u64 size)
- 	}
- }
- 
--static int vhost_vdpa_process_iotlb_update(struct vhost_vdpa *v,
--					   struct vhost_iotlb_msg *msg)
-+static int vhost_vdpa_pa_map(struct vhost_vdpa *v,
-+			     u64 iova, u64 size, u64 uaddr, u32 perm)
- {
- 	struct vhost_dev *dev = &v->vdev;
--	struct vhost_iotlb *iotlb = dev->iotlb;
- 	struct page **page_list;
- 	unsigned long list_size = PAGE_SIZE / sizeof(struct page *);
- 	unsigned int gup_flags = FOLL_LONGTERM;
- 	unsigned long npages, cur_base, map_pfn, last_pfn = 0;
--	unsigned long lock_limit, sz2pin, nchunks, i;
--	u64 iova = msg->iova;
-+	unsigned long lock_limit, sz2pin, i;
-+	unsigned long page_offset;
-+	u64 start = iova;
- 	long pinned;
- 	int ret = 0;
- 
--	if (msg->iova < v->range.first || !msg->size ||
--	    msg->iova > U64_MAX - msg->size + 1 ||
--	    msg->iova + msg->size - 1 > v->range.last)
--		return -EINVAL;
--
--	if (vhost_iotlb_itree_first(iotlb, msg->iova,
--				    msg->iova + msg->size - 1))
--		return -EEXIST;
--
- 	/* Limit the use of memory for bookkeeping */
- 	page_list = (struct page **) __get_free_page(GFP_KERNEL);
- 	if (!page_list)
- 		return -ENOMEM;
- 
--	if (msg->perm & VHOST_ACCESS_WO)
-+	if (perm & VHOST_ACCESS_WO)
- 		gup_flags |= FOLL_WRITE;
- 
--	npages = PFN_UP(msg->size + (iova & ~PAGE_MASK));
-+	page_offset = iova & ~PAGE_MASK;
-+	if (size > ULONG_MAX - page_offset) {
-+		ret = -EINVAL;
-+		goto free;
-+	}
-+
-+	npages = PFN_UP(size + page_offset);
- 	if (!npages) {
- 		ret = -EINVAL;
- 		goto free;
-@@ -664,9 +666,8 @@ static int vhost_vdpa_process_iotlb_update(struct vhost_vdpa *v,
- 		goto unlock;
- 	}
- 
--	cur_base = msg->uaddr & PAGE_MASK;
-+	cur_base = uaddr & PAGE_MASK;
- 	iova &= PAGE_MASK;
--	nchunks = 0;
- 
- 	while (npages) {
- 		sz2pin = min_t(unsigned long, npages, list_size);
-@@ -681,7 +682,6 @@ static int vhost_vdpa_process_iotlb_update(struct vhost_vdpa *v,
- 			}
- 			goto out;
- 		}
--		nchunks++;
- 
- 		if (!last_pfn)
- 			map_pfn = page_to_pfn(page_list[0]);
-@@ -695,7 +695,7 @@ static int vhost_vdpa_process_iotlb_update(struct vhost_vdpa *v,
- 				csize = PFN_PHYS(last_pfn - map_pfn + 1);
- 				ret = vhost_vdpa_map(v, iova, csize,
- 						     PFN_PHYS(map_pfn),
--						     msg->perm);
-+						     perm);
- 				if (ret) {
- 					/*
- 					 * Unpin the pages that are left unmapped
-@@ -712,7 +712,6 @@ static int vhost_vdpa_process_iotlb_update(struct vhost_vdpa *v,
- 
- 				map_pfn = this_pfn;
- 				iova += csize;
--				nchunks = 0;
- 			}
- 
- 			last_pfn = this_pfn;
-@@ -724,10 +723,10 @@ static int vhost_vdpa_process_iotlb_update(struct vhost_vdpa *v,
- 
- 	/* Pin the rest chunk */
- 	ret = vhost_vdpa_map(v, iova, PFN_PHYS(last_pfn - map_pfn + 1),
--			     PFN_PHYS(map_pfn), msg->perm);
-+			     PFN_PHYS(map_pfn), perm);
- out:
- 	if (ret) {
--		if (nchunks) {
-+		if (last_pfn) {
- 			unsigned long pfn;
- 
- 			/*
-@@ -739,17 +738,36 @@ static int vhost_vdpa_process_iotlb_update(struct vhost_vdpa *v,
- 			 * the corresponding unpinning will be handled by
- 			 * vdpa_unmap().
- 			 */
--			WARN_ON(!last_pfn);
- 			for (pfn = map_pfn; pfn <= last_pfn; pfn++)
- 				unpin_user_page(pfn_to_page(pfn));
- 		}
--		vhost_vdpa_unmap(v, msg->iova, msg->size);
-+		vhost_vdpa_unmap(v, start, size);
- 	}
- unlock:
- 	mmap_read_unlock(dev->mm);
- free:
- 	free_page((unsigned long)page_list);
- 	return ret;
-+
-+}
-+
-+static int vhost_vdpa_process_iotlb_update(struct vhost_vdpa *v,
-+					   struct vhost_iotlb_msg *msg)
-+{
-+	struct vhost_dev *dev = &v->vdev;
-+	struct vhost_iotlb *iotlb = dev->iotlb;
-+
-+	if (msg->iova < v->range.first || !msg->size ||
-+	    msg->iova > U64_MAX - msg->size + 1 ||
-+	    msg->iova + msg->size - 1 > v->range.last)
-+		return -EINVAL;
-+
-+	if (vhost_iotlb_itree_first(iotlb, msg->iova,
-+				    msg->iova + msg->size - 1))
-+		return -EEXIST;
-+
-+	return vhost_vdpa_pa_map(v, msg->iova, msg->size, msg->uaddr,
-+				 msg->perm);
- }
- 
- static int vhost_vdpa_process_iotlb_msg(struct vhost_dev *dev,
 diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
-index 4b667cfbdc49..d107789b13fe 100644
+index d8c81c25b747..15ded95d4117 100644
 --- a/drivers/vhost/vhost.c
 +++ b/drivers/vhost/vhost.c
-@@ -1171,6 +1171,12 @@ ssize_t vhost_chr_write_iter(struct vhost_dev *dev,
+@@ -1171,7 +1171,8 @@ ssize_t vhost_chr_write_iter(struct vhost_dev *dev,
  		goto done;
  	}
  
+-	if (msg.type == VHOST_IOTLB_UPDATE && msg.size == 0) {
 +	if (msg.type == VHOST_IOTLB_UPDATE &&
 +	    (!msg.size || !msg.perm || (msg.perm & ~VHOST_ACCESS_RW))) {
-+		ret = -EINVAL;
-+		goto done;
-+	}
-+
- 	if (dev->msg_handler)
- 		ret = dev->msg_handler(dev, &msg);
- 	else
+ 		ret = -EINVAL;
+ 		goto done;
+ 	}
 diff --git a/drivers/w1/masters/ds2482.c b/drivers/w1/masters/ds2482.c
-index 61a46f48f13e..d9aa7681b074 100644
+index e4cd059a67f1..6ec89efd3605 100644
 --- a/drivers/w1/masters/ds2482.c
 +++ b/drivers/w1/masters/ds2482.c
 @@ -105,6 +105,7 @@ struct ds2482_data;
@@ -4884,7 +5375,7 @@ index 61a46f48f13e..d9aa7681b074 100644
  
  
 diff --git a/drivers/w1/slaves/w1_ds2805.c b/drivers/w1/slaves/w1_ds2805.c
-index 206186db727d..4d540886408c 100644
+index 6b5d12ba1b65..cf8525a75217 100644
 --- a/drivers/w1/slaves/w1_ds2805.c
 +++ b/drivers/w1/slaves/w1_ds2805.c
 @@ -102,7 +102,7 @@ static ssize_t w1_f0d_read_bin(struct file *filp, struct kobject *kobj,
@@ -4999,7 +5490,7 @@ index 6cef6e2edb89..27a97a9912df 100644
  	/* check for acknowledgement */
  	if (ack != 0xAA)
 diff --git a/drivers/w1/slaves/w1_therm.c b/drivers/w1/slaves/w1_therm.c
-index 8c97706cfc28..71ca4a48f96d 100644
+index 7ebf8db6e1d7..7d82f75d4008 100644
 --- a/drivers/w1/slaves/w1_therm.c
 +++ b/drivers/w1/slaves/w1_therm.c
 @@ -850,6 +850,19 @@ static inline bool bulk_read_support(struct w1_slave *sl)
@@ -5022,7 +5513,7 @@ index 8c97706cfc28..71ca4a48f96d 100644
  /**
   * conversion_time() - get the Tconv for the slave
   * @sl: device to get the conversion time
-@@ -1442,9 +1455,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
+@@ -1441,9 +1454,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
  	 * so we can apply a strong pullup if required
  	 */
  	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
@@ -5033,7 +5524,7 @@ index 8c97706cfc28..71ca4a48f96d 100644
  			int t_cur = conversion_time(sl);
  
  			t_conv = t_cur > t_conv ? t_cur : t_conv;
-@@ -1482,7 +1493,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
+@@ -1481,7 +1492,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
  			/* set a flag to instruct that converT pending */
  			list_for_each_entry(sl,
  				&dev_master->slist, w1_slave_entry) {
@@ -5042,7 +5533,7 @@ index 8c97706cfc28..71ca4a48f96d 100644
  					SLAVE_CONVERT_TRIGGERED(sl) = -1;
  			}
  
-@@ -1511,7 +1522,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
+@@ -1510,7 +1521,7 @@ static int trigger_bulk_read(struct w1_master *dev_master)
  set_flag:
  	/* set a flag to register convsersion is done */
  	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
@@ -5051,7 +5542,7 @@ index 8c97706cfc28..71ca4a48f96d 100644
  			SLAVE_CONVERT_TRIGGERED(sl) = 1;
  	}
  error:
-@@ -1879,16 +1890,14 @@ static ssize_t therm_bulk_read_show(struct device *device,
+@@ -1878,16 +1889,14 @@ static ssize_t therm_bulk_read_show(struct device *device,
  	int ret = 0;
  
  	list_for_each_entry(sl, &dev_master->slist, w1_slave_entry) {
@@ -5076,10 +5567,10 @@ index 8c97706cfc28..71ca4a48f96d 100644
  	}
  show_result:
 diff --git a/drivers/w1/w1.c b/drivers/w1/w1.c
-index 35ed951aeb71..16e4bfc583e9 100644
+index d800f062acd1..965d361b5948 100644
 --- a/drivers/w1/w1.c
 +++ b/drivers/w1/w1.c
-@@ -119,7 +119,7 @@ static ssize_t rw_write(struct file *filp, struct kobject *kobj,
+@@ -121,7 +121,7 @@ static ssize_t rw_write(struct file *filp, struct kobject *kobj,
  {
  	struct w1_slave *sl = kobj_to_w1_slave(kobj);
  
@@ -5088,7 +5579,7 @@ index 35ed951aeb71..16e4bfc583e9 100644
  	if (w1_reset_select_slave(sl)) {
  		count = 0;
  		goto out_up;
-@@ -128,7 +128,7 @@ static ssize_t rw_write(struct file *filp, struct kobject *kobj,
+@@ -130,7 +130,7 @@ static ssize_t rw_write(struct file *filp, struct kobject *kobj,
  	w1_write_block(sl->master, buf, count);
  
  out_up:
@@ -5097,7 +5588,7 @@ index 35ed951aeb71..16e4bfc583e9 100644
  	return count;
  }
  
-@@ -138,9 +138,9 @@ static ssize_t rw_read(struct file *filp, struct kobject *kobj,
+@@ -140,9 +140,9 @@ static ssize_t rw_read(struct file *filp, struct kobject *kobj,
  {
  	struct w1_slave *sl = kobj_to_w1_slave(kobj);
  
@@ -5109,7 +5600,7 @@ index 35ed951aeb71..16e4bfc583e9 100644
  	return count;
  }
  
-@@ -783,16 +783,24 @@ int w1_unref_slave(struct w1_slave *sl)
+@@ -785,16 +785,24 @@ int w1_unref_slave(struct w1_slave *sl)
  {
  	struct w1_master *dev = sl->master;
  	int refcnt;
@@ -5136,7 +5627,7 @@ index 35ed951aeb71..16e4bfc583e9 100644
  		memset(&msg, 0, sizeof(msg));
  		memcpy(msg.id.id, &sl->reg_num, sizeof(msg.id));
  		msg.type = W1_SLAVE_REMOVE;
-@@ -806,7 +814,6 @@ int w1_unref_slave(struct w1_slave *sl)
+@@ -808,7 +816,6 @@ int w1_unref_slave(struct w1_slave *sl)
  		kfree(sl);
  	}
  	atomic_dec(&dev->refcnt);
@@ -5196,10 +5687,10 @@ index fa490aa4407c..8291e41d472c 100644
  	mutex_lock(&dev->list_mutex);
  	list_del(&async_cmd->async_entry);
 diff --git a/drivers/xen/gntdev.c b/drivers/xen/gntdev.c
-index 8af9c86e0fd9..3169f1b88cc1 100644
+index 6b538c3c7bab..e327b79a283b 100644
 --- a/drivers/xen/gntdev.c
 +++ b/drivers/xen/gntdev.c
-@@ -668,15 +668,19 @@ static long gntdev_ioctl_map_grant_ref(struct gntdev_priv *priv,
+@@ -678,15 +678,19 @@ static long gntdev_ioctl_map_grant_ref(struct gntdev_priv *priv,
  	mutex_lock(&priv->lock);
  	gntdev_add_map(priv, map);
  	op.index = map->index << PAGE_SHIFT;
@@ -5222,7 +5713,7 @@ index 8af9c86e0fd9..3169f1b88cc1 100644
  }
  
 diff --git a/drivers/xen/grant-table.c b/drivers/xen/grant-table.c
-index 0a2d24d6ac6f..7084065eda4e 100644
+index a10e0741bec5..2b50ee6fa236 100644
 --- a/drivers/xen/grant-table.c
 +++ b/drivers/xen/grant-table.c
 @@ -37,6 +37,7 @@
@@ -5296,10 +5787,73 @@ index 0a2d24d6ac6f..7084065eda4e 100644
  	return data.result;
  }
 diff --git a/drivers/xen/pvcalls-back.c b/drivers/xen/pvcalls-back.c
-index f43a4a3591b2..894d52e2d152 100644
+index 50dc72c5e4ab..94b710a11692 100644
 --- a/drivers/xen/pvcalls-back.c
 +++ b/drivers/xen/pvcalls-back.c
-@@ -443,6 +443,7 @@ static int pvcalls_back_release_active(struct xenbus_device *dev,
+@@ -333,7 +333,7 @@ static struct sock_mapping *pvcalls_new_active_socket(
+ 
+ 	ret = xenbus_map_ring_valloc(fedata->dev, &ref, 1, &page);
+ 	if (ret < 0)
+-		goto out;
++		goto out_map;
+ 	map->ring = page;
+ 	map->ring_order = map->ring->ring_order;
+ 	/* first read the order, then map the data ring */
+@@ -341,19 +341,19 @@ static struct sock_mapping *pvcalls_new_active_socket(
+ 	if (map->ring_order > MAX_RING_ORDER) {
+ 		pr_warn("%s frontend requested ring_order %u, which is > MAX (%u)\n",
+ 				__func__, map->ring_order, MAX_RING_ORDER);
+-		goto out;
++		goto out_unmap_ring;
+ 	}
+ 	ret = xenbus_map_ring_valloc(fedata->dev, map->ring->ref,
+ 				     (1 << map->ring_order), &page);
+ 	if (ret < 0)
+-		goto out;
++		goto out_unmap_ring;
+ 	map->bytes = page;
+ 
+ 	ret = bind_interdomain_evtchn_to_irqhandler_lateeoi(
+ 			fedata->dev, evtchn,
+ 			pvcalls_back_conn_event, 0, "pvcalls-backend", map);
+ 	if (ret < 0)
+-		goto out;
++		goto out_unmap_bytes;
+ 	map->irq = ret;
+ 
+ 	map->data.in = map->bytes;
+@@ -361,7 +361,7 @@ static struct sock_mapping *pvcalls_new_active_socket(
+ 
+ 	map->ioworker.wq = alloc_workqueue("pvcalls_io", WQ_UNBOUND, 1);
+ 	if (!map->ioworker.wq)
+-		goto out;
++		goto out_unbind;
+ 	atomic_set(&map->io, 1);
+ 	INIT_WORK(&map->ioworker.register_work,	pvcalls_back_ioworker);
+ 
+@@ -377,11 +377,16 @@ static struct sock_mapping *pvcalls_new_active_socket(
+ 	write_unlock_bh(&map->sock->sk->sk_callback_lock);
+ 
+ 	return map;
+-out:
+-	down(&fedata->socket_lock);
+-	list_del(&map->list);
+-	pvcalls_back_release_active(fedata->dev, fedata, map);
+-	up(&fedata->socket_lock);
++
++out_unbind:
++	unbind_from_irqhandler(map->irq, map);
++out_unmap_bytes:
++	xenbus_unmap_ring_vfree(fedata->dev, map->bytes);
++out_unmap_ring:
++	xenbus_unmap_ring_vfree(fedata->dev, (void *)map->ring);
++out_map:
++	sock_release(sock);
++	kfree(map);
+ 	return NULL;
+ }
+ 
+@@ -443,6 +448,7 @@ static int pvcalls_back_release_active(struct xenbus_device *dev,
  
  	atomic_set(&map->release, 1);
  	flush_work(&map->ioworker.register_work);
@@ -5307,6 +5861,196 @@ index f43a4a3591b2..894d52e2d152 100644
  
  	xenbus_unmap_ring_vfree(dev, map->bytes);
  	xenbus_unmap_ring_vfree(dev, (void *)map->ring);
+diff --git a/fs/9p/v9fs_vfs.h b/fs/9p/v9fs_vfs.h
+index bc417da7e9c1..efdb943a51d7 100644
+--- a/fs/9p/v9fs_vfs.h
++++ b/fs/9p/v9fs_vfs.h
+@@ -49,7 +49,12 @@ struct inode *v9fs_get_inode(struct super_block *sb, umode_t mode,
+ int v9fs_init_inode(struct v9fs_session_info *v9ses,
+ 		    struct inode *inode, umode_t mode, dev_t rdev);
+ void v9fs_evict_inode(struct inode *inode);
+-ino_t v9fs_qid2ino(struct p9_qid *qid);
++#if (BITS_PER_LONG == 32)
++#define QID2INO(q) ((ino_t) (((q)->path+2) ^ (((q)->path) >> 32)))
++#else
++#define QID2INO(q) ((ino_t) ((q)->path+2))
++#endif
++
+ void v9fs_stat2inode(struct p9_wstat *stat, struct inode *inode,
+ 		      struct super_block *sb, unsigned int flags);
+ void v9fs_stat2inode_dotl(struct p9_stat_dotl *stat, struct inode *inode,
+diff --git a/fs/9p/vfs_dir.c b/fs/9p/vfs_dir.c
+index 78a9a1838142..4ce08e3125b0 100644
+--- a/fs/9p/vfs_dir.c
++++ b/fs/9p/vfs_dir.c
+@@ -134,7 +134,7 @@ static int v9fs_dir_readdir(struct file *file, struct dir_context *ctx)
+ 			}
+ 
+ 			over = !dir_emit(ctx, st.name, strlen(st.name),
+-					 v9fs_qid2ino(&st.qid), dt_type(&st));
++					QID2INO(&st.qid), dt_type(&st));
+ 			p9stat_free(&st);
+ 			if (over)
+ 				return 0;
+@@ -196,9 +196,13 @@ static int v9fs_dir_readdir_dotl(struct file *file, struct dir_context *ctx)
+ 
+ 			if (!dir_emit(ctx, curdirent.d_name,
+ 				      strlen(curdirent.d_name),
+-				      v9fs_qid2ino(&curdirent.qid),
+-				      curdirent.d_type))
++				      QID2INO(&curdirent.qid),
++				      curdirent.d_type)) {
++				kfree(curdirent.d_name);
+ 				return 0;
++			}
++
++			kfree(curdirent.d_name);
+ 
+ 			ctx->pos = curdirent.d_off;
+ 			rdir->head += err;
+diff --git a/fs/9p/vfs_inode.c b/fs/9p/vfs_inode.c
+index 6b9c6590a265..9b35a9f6f86a 100644
+--- a/fs/9p/vfs_inode.c
++++ b/fs/9p/vfs_inode.c
+@@ -442,7 +442,6 @@ static struct inode *v9fs_qid_iget(struct super_block *sb,
+ 	dev_t rdev;
+ 	int retval;
+ 	umode_t umode;
+-	unsigned long i_ino;
+ 	struct inode *inode;
+ 	struct v9fs_session_info *v9ses = sb->s_fs_info;
+ 	int (*test)(struct inode *inode, void *data);
+@@ -452,8 +451,7 @@ static struct inode *v9fs_qid_iget(struct super_block *sb,
+ 	else
+ 		test = v9fs_test_inode;
+ 
+-	i_ino = v9fs_qid2ino(qid);
+-	inode = iget5_locked(sb, i_ino, test, v9fs_set_inode, st);
++	inode = iget5_locked(sb, QID2INO(qid), test, v9fs_set_inode, st);
+ 	if (!inode)
+ 		return ERR_PTR(-ENOMEM);
+ 	if (!(inode->i_state & I_NEW))
+@@ -463,7 +461,7 @@ static struct inode *v9fs_qid_iget(struct super_block *sb,
+ 	 * FIXME!! we may need support for stale inodes
+ 	 * later.
+ 	 */
+-	inode->i_ino = i_ino;
++	inode->i_ino = QID2INO(qid);
+ 	umode = p9mode2unixmode(v9ses, st, &rdev);
+ 	retval = v9fs_init_inode(v9ses, inode, umode, rdev);
+ 	if (retval)
+@@ -1212,26 +1210,6 @@ v9fs_stat2inode(struct p9_wstat *stat, struct inode *inode,
+ 	v9inode->cache_validity &= ~V9FS_INO_INVALID_ATTR;
+ }
+ 
+-/**
+- * v9fs_qid2ino - convert qid into inode number
+- * @qid: qid to hash
+- *
+- * BUG: potential for inode number collisions?
+- */
+-
+-ino_t v9fs_qid2ino(struct p9_qid *qid)
+-{
+-	u64 path = qid->path + 2;
+-	ino_t i = 0;
+-
+-	if (sizeof(ino_t) == sizeof(path))
+-		memcpy(&i, &path, sizeof(ino_t));
+-	else
+-		i = (ino_t) (path ^ (path >> 32));
+-
+-	return i;
+-}
+-
+ /**
+  * v9fs_vfs_get_link - follow a symlink path
+  * @dentry: dentry for symlink
+diff --git a/fs/9p/vfs_inode_dotl.c b/fs/9p/vfs_inode_dotl.c
+index 0f73aa26ddf4..619c62f564e5 100644
+--- a/fs/9p/vfs_inode_dotl.c
++++ b/fs/9p/vfs_inode_dotl.c
+@@ -104,7 +104,6 @@ static struct inode *v9fs_qid_iget_dotl(struct super_block *sb,
+ 					int new)
+ {
+ 	int retval;
+-	unsigned long i_ino;
+ 	struct inode *inode;
+ 	struct v9fs_session_info *v9ses = sb->s_fs_info;
+ 	int (*test)(struct inode *inode, void *data);
+@@ -114,8 +113,7 @@ static struct inode *v9fs_qid_iget_dotl(struct super_block *sb,
+ 	else
+ 		test = v9fs_test_inode_dotl;
+ 
+-	i_ino = v9fs_qid2ino(qid);
+-	inode = iget5_locked(sb, i_ino, test, v9fs_set_inode_dotl, st);
++	inode = iget5_locked(sb, QID2INO(qid), test, v9fs_set_inode_dotl, st);
+ 	if (!inode)
+ 		return ERR_PTR(-ENOMEM);
+ 	if (!(inode->i_state & I_NEW))
+@@ -125,7 +123,7 @@ static struct inode *v9fs_qid_iget_dotl(struct super_block *sb,
+ 	 * FIXME!! we may need support for stale inodes
+ 	 * later.
+ 	 */
+-	inode->i_ino = i_ino;
++	inode->i_ino = QID2INO(qid);
+ 	retval = v9fs_init_inode(v9ses, inode,
+ 				 st->st_mode, new_decode_dev(st->st_rdev));
+ 	if (retval)
+diff --git a/fs/9p/vfs_super.c b/fs/9p/vfs_super.c
+index 51ac2653984a..118fe8069bf7 100644
+--- a/fs/9p/vfs_super.c
++++ b/fs/9p/vfs_super.c
+@@ -113,7 +113,6 @@ static struct dentry *v9fs_mount(struct file_system_type *fs_type, int flags,
+ 	struct inode *inode = NULL;
+ 	struct dentry *root = NULL;
+ 	struct v9fs_session_info *v9ses = NULL;
+-	umode_t mode = 0777 | S_ISVTX;
+ 	struct p9_fid *fid;
+ 	int retval = 0;
+ 
+@@ -143,7 +142,7 @@ static struct dentry *v9fs_mount(struct file_system_type *fs_type, int flags,
+ 	else
+ 		sb->s_d_op = &v9fs_dentry_operations;
+ 
+-	inode = v9fs_get_inode(sb, S_IFDIR | mode, 0);
++	inode = v9fs_get_new_inode_from_fid(v9ses, fid, sb);
+ 	if (IS_ERR(inode)) {
+ 		retval = PTR_ERR(inode);
+ 		goto release_sb;
+@@ -155,32 +154,6 @@ static struct dentry *v9fs_mount(struct file_system_type *fs_type, int flags,
+ 		goto release_sb;
+ 	}
+ 	sb->s_root = root;
+-	if (v9fs_proto_dotl(v9ses)) {
+-		struct p9_stat_dotl *st = NULL;
+-
+-		st = p9_client_getattr_dotl(fid, P9_STATS_BASIC);
+-		if (IS_ERR(st)) {
+-			retval = PTR_ERR(st);
+-			goto release_sb;
+-		}
+-		d_inode(root)->i_ino = v9fs_qid2ino(&st->qid);
+-		v9fs_stat2inode_dotl(st, d_inode(root), 0);
+-		kfree(st);
+-	} else {
+-		struct p9_wstat *st = NULL;
+-
+-		st = p9_client_stat(fid);
+-		if (IS_ERR(st)) {
+-			retval = PTR_ERR(st);
+-			goto release_sb;
+-		}
+-
+-		d_inode(root)->i_ino = v9fs_qid2ino(&st->qid);
+-		v9fs_stat2inode(st, d_inode(root), sb, 0);
+-
+-		p9stat_free(st);
+-		kfree(st);
+-	}
+ 	retval = v9fs_get_acl(inode, fid);
+ 	if (retval)
+ 		goto release_sb;
 diff --git a/fs/adfs/dir_fplus.c b/fs/adfs/dir_fplus.c
 index 4a15924014da..c68c301d8903 100644
 --- a/fs/adfs/dir_fplus.c
@@ -5321,10 +6065,10 @@ index 4a15924014da..c68c301d8903 100644
  	offset = adfs_fplus_offset(h, le32_to_cpu(h->bigdirentries));
  	offset += le32_to_cpu(bde.bigdirobnameptr);
 diff --git a/fs/aio.c b/fs/aio.c
-index 8ba65b4ec8fc..a26214401482 100644
+index 86532d483a8e..d6f18b3d9ac6 100644
 --- a/fs/aio.c
 +++ b/fs/aio.c
-@@ -343,7 +343,8 @@ static int aio_ring_mremap(struct vm_area_struct *vma)
+@@ -342,7 +342,8 @@ static int aio_ring_mremap(struct vm_area_struct *vma)
  
  		ctx = rcu_dereference(table->table[i]);
  		if (ctx && ctx->aio_ring_file == file) {
@@ -5334,7 +6078,7 @@ index 8ba65b4ec8fc..a26214401482 100644
  				ctx->user_id = ctx->mmap_base = vma->vm_start;
  				res = 0;
  			}
-@@ -893,7 +894,7 @@ void exit_aio(struct mm_struct *mm)
+@@ -892,7 +893,7 @@ void exit_aio(struct mm_struct *mm)
  	if (!table)
  		return;
  
@@ -5343,7 +6087,7 @@ index 8ba65b4ec8fc..a26214401482 100644
  	init_completion(&wait.comp);
  
  	skipped = 0;
-@@ -917,7 +918,7 @@ void exit_aio(struct mm_struct *mm)
+@@ -916,7 +917,7 @@ void exit_aio(struct mm_struct *mm)
  		kill_ioctx(mm, ctx, &wait);
  	}
  
@@ -5353,10 +6097,10 @@ index 8ba65b4ec8fc..a26214401482 100644
  		wait_for_completion(&wait.comp);
  	}
 diff --git a/fs/btrfs/scrub.c b/fs/btrfs/scrub.c
-index 6dce695b8aed..6383102413d4 100644
+index 5a44cd54d071..df98aa5c099f 100644
 --- a/fs/btrfs/scrub.c
 +++ b/fs/btrfs/scrub.c
-@@ -3971,7 +3971,6 @@ int btrfs_scrub_dev(struct btrfs_fs_info *fs_info, u64 devid, u64 start,
+@@ -4233,7 +4233,6 @@ int btrfs_scrub_dev(struct btrfs_fs_info *fs_info, u64 devid, u64 start,
  
  	wait_event(sctx->list_wait, atomic_read(&sctx->bios_in_flight) == 0);
  	atomic_dec(&fs_info->scrubs_running);
@@ -5364,7 +6108,7 @@ index 6dce695b8aed..6383102413d4 100644
  
  	wait_event(sctx->list_wait, atomic_read(&sctx->workers_pending) == 0);
  
-@@ -3986,6 +3985,13 @@ int btrfs_scrub_dev(struct btrfs_fs_info *fs_info, u64 devid, u64 start,
+@@ -4248,6 +4247,13 @@ int btrfs_scrub_dev(struct btrfs_fs_info *fs_info, u64 devid, u64 start,
  	dev->scrub_ctx = NULL;
  	mutex_unlock(&fs_info->scrub_lock);
  
@@ -5378,11 +6122,24 @@ index 6dce695b8aed..6383102413d4 100644
  	scrub_workers_put(fs_info);
  	scrub_put_ctx(sctx);
  
+diff --git a/fs/btrfs/verity.c b/fs/btrfs/verity.c
+index 4968535dfff0..e5d7763fe6e0 100644
+--- a/fs/btrfs/verity.c
++++ b/fs/btrfs/verity.c
+@@ -605,7 +605,7 @@ static int btrfs_begin_enable_verity(struct file *filp)
+ 		set_bit(BTRFS_INODE_VERITY_IN_PROGRESS, &inode->runtime_flags);
+ 	btrfs_end_transaction(trans);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ /*
 diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index 9a6f6a26d97e..c45084c51d93 100644
+index 33624c68a3d7..f6dbd3eaaccd 100644
 --- a/fs/ext4/extents.c
 +++ b/fs/ext4/extents.c
-@@ -4386,9 +4386,13 @@ int ext4_ext_map_blocks(handle_t *handle, struct inode *inode,
+@@ -4392,9 +4392,13 @@ int ext4_ext_map_blocks(handle_t *handle, struct inode *inode,
  
  	err = ext4_ext_insert_extent(handle, inode, &path, &newex, flags);
  	if (err) {
@@ -5399,10 +6156,10 @@ index 9a6f6a26d97e..c45084c51d93 100644
  			 * free data blocks we just allocated.
  			 * not a good idea to call discard here directly,
 diff --git a/fs/inode.c b/fs/inode.c
-index 59ad098db6c9..ac1c681669e3 100644
+index 34e0a0482bff..284427beebbe 100644
 --- a/fs/inode.c
 +++ b/fs/inode.c
-@@ -2318,9 +2318,10 @@ struct timespec64 timestamp_truncate(struct timespec64 t, struct inode *inode)
+@@ -2364,9 +2364,10 @@ struct timespec64 timestamp_truncate(struct timespec64 t, struct inode *inode)
  {
  	struct super_block *sb = inode->i_sb;
  	unsigned int gran = sb->s_time_gran;
@@ -5414,11 +6171,134 @@ index 59ad098db6c9..ac1c681669e3 100644
  		t.tv_nsec = 0;
  
  	/* Avoid division in the common cases 1 ns and 1 s. */
+diff --git a/fs/ksmbd/smb2pdu.c b/fs/ksmbd/smb2pdu.c
+index a3b4b09d2281..bb4695b61ec3 100644
+--- a/fs/ksmbd/smb2pdu.c
++++ b/fs/ksmbd/smb2pdu.c
+@@ -2425,6 +2425,11 @@ static int smb2_set_ea(struct smb2_ea_info *eabuf, unsigned int buf_len,
+ 		if (!eabuf->EaNameLength)
+ 			goto next;
+ 
++		if (eabuf->name[eabuf->EaNameLength]) {
++			rc = -EBADMSG;
++			break;
++		}
++
+ 		ksmbd_debug(SMB,
+ 			    "name : <%s>, name_len : %u, value_len : %u, next : %u\n",
+ 			    eabuf->name, eabuf->EaNameLength,
+@@ -3574,6 +3579,8 @@ int smb2_open(struct ksmbd_work *work)
+ 	if (rc) {
+ 		if (rc == -EINVAL)
+ 			rsp->hdr.Status = STATUS_INVALID_PARAMETER;
++		else if (rc == -EBADMSG)
++			rsp->hdr.Status = STATUS_EA_LIST_INCONSISTENT;
+ 		else if (rc == -EOPNOTSUPP)
+ 			rsp->hdr.Status = STATUS_NOT_SUPPORTED;
+ 		else if (rc == -EACCES || rc == -ESTALE || rc == -EXDEV)
+@@ -6103,7 +6110,6 @@ static int set_file_mode_info(struct ksmbd_file *fp,
+  * @share:	ksmbd_share_config pointer
+  *
+  * Return:	0 on success, otherwise error
+- * TODO: need to implement an error handling for STATUS_INFO_LENGTH_MISMATCH
+  */
+ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 			      struct smb2_set_info_req *req,
+@@ -6116,14 +6122,14 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 	case FILE_BASIC_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_basic_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return set_file_basic_info(fp, (struct smb2_file_basic_info *)buffer, share);
+ 	}
+ 	case FILE_ALLOCATION_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_alloc_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return set_file_allocation_info(work, fp,
+ 						(struct smb2_file_alloc_info *)buffer);
+@@ -6131,7 +6137,7 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 	case FILE_END_OF_FILE_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_eof_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return set_end_of_file_info(work, fp,
+ 					    (struct smb2_file_eof_info *)buffer);
+@@ -6139,7 +6145,7 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 	case FILE_RENAME_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_rename_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return set_rename_info(work, fp,
+ 				       (struct smb2_file_rename_info *)buffer,
+@@ -6148,7 +6154,7 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 	case FILE_LINK_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_link_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return smb2_create_link(work, work->tcon->share_conf,
+ 					(struct smb2_file_link_info *)buffer,
+@@ -6158,7 +6164,7 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 	case FILE_DISPOSITION_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_disposition_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return set_file_disposition_info(work, fp,
+ 						 (struct smb2_file_disposition_info *)buffer);
+@@ -6172,7 +6178,7 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 		}
+ 
+ 		if (buf_len < sizeof(struct smb2_ea_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return smb2_set_ea((struct smb2_ea_info *)buffer,
+ 				   buf_len, &fp->filp->f_path, true);
+@@ -6180,14 +6186,14 @@ static int smb2_set_info_file(struct ksmbd_work *work, struct ksmbd_file *fp,
+ 	case FILE_POSITION_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_pos_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return set_file_position_info(fp, (struct smb2_file_pos_info *)buffer);
+ 	}
+ 	case FILE_MODE_INFORMATION:
+ 	{
+ 		if (buf_len < sizeof(struct smb2_file_mode_info))
+-			return -EINVAL;
++			return -EMSGSIZE;
+ 
+ 		return set_file_mode_info(fp, (struct smb2_file_mode_info *)buffer);
+ 	}
+@@ -6294,6 +6300,10 @@ int smb2_set_info(struct ksmbd_work *work)
+ 		rsp->hdr.Status = STATUS_ACCESS_DENIED;
+ 	else if (rc == -EINVAL)
+ 		rsp->hdr.Status = STATUS_INVALID_PARAMETER;
++	else if (rc == -EBADMSG)
++		rsp->hdr.Status = STATUS_EA_LIST_INCONSISTENT;
++	else if (rc == -EMSGSIZE)
++		rsp->hdr.Status = STATUS_INFO_LENGTH_MISMATCH;
+ 	else if (rc == -ESHARE)
+ 		rsp->hdr.Status = STATUS_SHARING_VIOLATION;
+ 	else if (rc == -ENOENT)
 diff --git a/fs/nfs/pnfs.c b/fs/nfs/pnfs.c
-index 3ca159998287..b5581eb94cb3 100644
+index 6d53fe9eb9a6..9866ae5366ee 100644
 --- a/fs/nfs/pnfs.c
 +++ b/fs/nfs/pnfs.c
-@@ -1906,7 +1906,7 @@ static bool pnfs_within_mdsthreshold(struct nfs_open_context *ctx,
+@@ -1900,7 +1900,7 @@ static bool pnfs_within_mdsthreshold(struct nfs_open_context *ctx,
  		break;
  	}
  	if (size_set && io_set) {
@@ -5428,10 +6308,10 @@ index 3ca159998287..b5581eb94cb3 100644
  	} else if (size || io)
  		ret = true;
 diff --git a/fs/proc/proc_sysctl.c b/fs/proc/proc_sysctl.c
-index 2b233e04f53b..4012ac78ae0f 100644
+index 780d182d7542..8361341d547b 100644
 --- a/fs/proc/proc_sysctl.c
 +++ b/fs/proc/proc_sysctl.c
-@@ -541,6 +541,8 @@ static ssize_t proc_sys_call_handler(struct kiocb *iocb, struct iov_iter *iter,
+@@ -539,6 +539,8 @@ static ssize_t proc_sys_call_handler(struct kiocb *iocb, struct iov_iter *iter,
  	struct ctl_table_header *head = grab_header(inode);
  	struct ctl_table *table = PROC_I(inode)->sysctl_entry;
  	size_t count = iov_iter_count(iter);
@@ -5440,7 +6320,7 @@ index 2b233e04f53b..4012ac78ae0f 100644
  	char *kbuf;
  	ssize_t error;
  
-@@ -591,7 +593,8 @@ static ssize_t proc_sys_call_handler(struct kiocb *iocb, struct iov_iter *iter,
+@@ -589,7 +591,8 @@ static ssize_t proc_sys_call_handler(struct kiocb *iocb, struct iov_iter *iter,
  			goto out_free_buf;
  	}
  
@@ -5451,7 +6331,7 @@ index 2b233e04f53b..4012ac78ae0f 100644
  	kvfree(kbuf);
  out:
 diff --git a/fs/read_write.c b/fs/read_write.c
-index 1e02faeb652b..0411034a32b1 100644
+index b2d9a27a7414..87862c127395 100644
 --- a/fs/read_write.c
 +++ b/fs/read_write.c
 @@ -237,11 +237,15 @@ loff_t default_llseek(struct file *file, loff_t offset, int whence)
@@ -5496,10 +6376,10 @@ index 1e02faeb652b..0411034a32b1 100644
  	}
  	retval = -EINVAL;
 diff --git a/fs/stat.c b/fs/stat.c
-index 04550c0ba540..74a774dc4eb4 100644
+index fdea43738d50..3036bb36cbd2 100644
 --- a/fs/stat.c
 +++ b/fs/stat.c
-@@ -195,11 +195,14 @@ static int vfs_statx(int dfd, const char __user *filename, int flags,
+@@ -227,11 +227,14 @@ static int vfs_statx(int dfd, const char __user *filename, int flags,
  		goto out;
  
  	error = vfs_getattr(&path, stat, request_mask, flags);
@@ -5515,10 +6395,10 @@ index 04550c0ba540..74a774dc4eb4 100644
  	if (retry_estale(error, lookup_flags)) {
  		lookup_flags |= LOOKUP_REVAL;
 diff --git a/fs/udf/super.c b/fs/udf/super.c
-index 6994cf6a09d6..d3c8846d8ebf 100644
+index 6857c15f5a0f..c7e3cf9721c1 100644
 --- a/fs/udf/super.c
 +++ b/fs/udf/super.c
-@@ -1216,10 +1216,21 @@ static int udf_load_vat(struct super_block *sb, int p_index, int type1_index)
+@@ -1217,10 +1217,21 @@ static int udf_load_vat(struct super_block *sb, int p_index, int type1_index)
  
  	if (map->s_partition_type == UDF_VIRTUAL_MAP15) {
  		map->s_type_specific.s_virtual.s_start_offset = 0;
@@ -5540,7 +6420,7 @@ index 6994cf6a09d6..d3c8846d8ebf 100644
  		if (vati->i_alloc_type != ICBTAG_FLAG_AD_IN_ICB) {
  			pos = udf_block_map(sbi->s_vat_inode, 0);
  			bh = sb_bread(sb, pos);
-@@ -1233,8 +1244,12 @@ static int udf_load_vat(struct super_block *sb, int p_index, int type1_index)
+@@ -1234,8 +1245,12 @@ static int udf_load_vat(struct super_block *sb, int p_index, int type1_index)
  
  		map->s_type_specific.s_virtual.s_start_offset =
  			le16_to_cpu(vat20->lengthHeader);
@@ -5555,11 +6435,31 @@ index 6994cf6a09d6..d3c8846d8ebf 100644
  			udf_err(sb, "Corrupted VAT header length %u (VAT inode size %lld)\n",
  				map->s_type_specific.s_virtual.s_start_offset,
  				sbi->s_vat_inode->i_size);
+diff --git a/include/acpi/acpi_bus.h b/include/acpi/acpi_bus.h
+index 7ce4e01b2406..26e9678b63a7 100644
+--- a/include/acpi/acpi_bus.h
++++ b/include/acpi/acpi_bus.h
+@@ -338,6 +338,7 @@ struct acpi_device_physical_node {
+ 	struct list_head node;
+ 	struct device *dev;
+ 	bool put_online:1;
++	bool offline_pending:1;
+ };
+ 
+ struct acpi_device_properties {
+@@ -505,6 +506,7 @@ extern int unregister_acpi_notifier(struct notifier_block *);
+  */
+ 
+ int acpi_bus_get_device(acpi_handle handle, struct acpi_device **device);
++struct acpi_device *acpi_fetch_acpi_dev(acpi_handle handle);
+ acpi_status acpi_bus_get_status_handle(acpi_handle handle,
+ 				       unsigned long long *sta);
+ int acpi_bus_get_status(struct acpi_device *device);
 diff --git a/include/linux/fs.h b/include/linux/fs.h
-index 5417515c4111..9abc697b208b 100644
+index a6845fdc73cf..fe4bcaefff09 100644
 --- a/include/linux/fs.h
 +++ b/include/linux/fs.h
-@@ -782,6 +782,11 @@ static inline void inode_lock(struct inode *inode)
+@@ -795,6 +795,11 @@ static inline void inode_lock(struct inode *inode)
  	down_write(&inode->i_rwsem);
  }
  
@@ -5571,7 +6471,7 @@ index 5417515c4111..9abc697b208b 100644
  static inline void inode_unlock(struct inode *inode)
  {
  	up_write(&inode->i_rwsem);
-@@ -792,6 +797,11 @@ static inline void inode_lock_shared(struct inode *inode)
+@@ -805,6 +810,11 @@ static inline void inode_lock_shared(struct inode *inode)
  	down_read(&inode->i_rwsem);
  }
  
@@ -5584,7 +6484,7 @@ index 5417515c4111..9abc697b208b 100644
  {
  	up_read(&inode->i_rwsem);
 diff --git a/include/linux/i3c/master.h b/include/linux/i3c/master.h
-index b31170e37655..1b646b2067db 100644
+index 604a126b78c8..d73770f5f69e 100644
 --- a/include/linux/i3c/master.h
 +++ b/include/linux/i3c/master.h
 @@ -219,6 +219,8 @@ struct i3c_dev_desc {
@@ -5605,7 +6505,7 @@ index b31170e37655..1b646b2067db 100644
  
  /*
 diff --git a/include/linux/key.h b/include/linux/key.h
-index 5239f37e0937..1076edd13dc1 100644
+index 4a81a5242f4b..36ac0f46a533 100644
 --- a/include/linux/key.h
 +++ b/include/linux/key.h
 @@ -37,6 +37,9 @@ struct net;
@@ -5619,10 +6519,10 @@ index 5239f37e0937..1076edd13dc1 100644
  #define KEY_POS_READ	0x02000000	/* possessor can read key payload / view keyring */
  #define KEY_POS_WRITE	0x04000000	/* possessor can update key payload / add link to keyring */
 diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index e0106e13f74f..31c56c6d63c6 100644
+index 34d02383023a..225065f7669c 100644
 --- a/include/linux/mmzone.h
 +++ b/include/linux/mmzone.h
-@@ -1030,7 +1030,8 @@ extern struct zone *next_zone(struct zone *zone);
+@@ -1127,7 +1127,8 @@ extern struct zone *next_zone(struct zone *zone);
  
  static inline struct zone *zonelist_zone(struct zoneref *zoneref)
  {
@@ -5632,47 +6532,44 @@ index e0106e13f74f..31c56c6d63c6 100644
  }
  
  static inline int zonelist_zone_idx(struct zoneref *zoneref)
-diff --git a/include/linux/regmap.h b/include/linux/regmap.h
-index 83a7485de78f..418f8ce1e1dc 100644
---- a/include/linux/regmap.h
-+++ b/include/linux/regmap.h
-@@ -350,6 +350,7 @@ typedef void (*regmap_unlock)(void *);
-  * @ranges: Array of configuration entries for virtual address ranges.
-  * @num_ranges: Number of range configuration entries.
-  * @use_hwlock: Indicate if a hardware spinlock should be used.
-+ * @use_raw_spinlock: Indicate if a raw spinlock should be used.
-  * @hwlock_id: Specify the hardware spinlock id.
-  * @hwlock_mode: The hardware spinlock mode, should be HWLOCK_IRQSTATE,
-  *		 HWLOCK_IRQ or 0.
-@@ -416,6 +417,7 @@ struct regmap_config {
- 	unsigned int num_ranges;
+diff --git a/include/linux/spi/spi.h b/include/linux/spi/spi.h
+index 9ab3dab9568a..c7d865ffcc90 100644
+--- a/include/linux/spi/spi.h
++++ b/include/linux/spi/spi.h
+@@ -17,6 +17,7 @@
+ #include <linux/ptp_clock_kernel.h>
  
- 	bool use_hwlock;
-+	bool use_raw_spinlock;
- 	unsigned int hwlock_id;
- 	unsigned int hwlock_mode;
+ #include <uapi/linux/spi/spi.h>
++#include <linux/acpi.h>
  
-diff --git a/include/linux/vhost_iotlb.h b/include/linux/vhost_iotlb.h
-index 6b09b786a762..2d0e2f52f938 100644
---- a/include/linux/vhost_iotlb.h
-+++ b/include/linux/vhost_iotlb.h
-@@ -17,6 +17,7 @@ struct vhost_iotlb_map {
- 	u32 perm;
- 	u32 flags_padding;
- 	u64 __subtree_last;
-+	void *opaque;
+ struct dma_chan;
+ struct software_node;
+@@ -763,7 +764,11 @@ extern int devm_spi_register_controller(struct device *dev,
+ 					struct spi_controller *ctlr);
+ extern void spi_unregister_controller(struct spi_controller *ctlr);
+ 
+-extern struct spi_controller *spi_busnum_to_master(u16 busnum);
++#if IS_ENABLED(CONFIG_ACPI)
++extern struct spi_device *acpi_spi_device_alloc(struct spi_controller *ctlr,
++						struct acpi_device *adev,
++						int index);
++#endif
+ 
+ /*
+  * SPI resource management while processing a SPI message
+diff --git a/include/net/9p/client.h b/include/net/9p/client.h
+index 7060de84c559..0a068e206205 100644
+--- a/include/net/9p/client.h
++++ b/include/net/9p/client.h
+@@ -173,7 +173,7 @@ struct p9_dirent {
+ 	struct p9_qid qid;
+ 	u64 d_off;
+ 	unsigned char d_type;
+-	char d_name[256];
++	char *d_name;
  };
  
- #define VHOST_IOTLB_FLAG_RETIRE 0x1
-@@ -29,6 +30,8 @@ struct vhost_iotlb {
- 	unsigned int flags;
- };
- 
-+int vhost_iotlb_add_range_ctx(struct vhost_iotlb *iotlb, u64 start, u64 last,
-+			      u64 addr, unsigned int perm, void *opaque);
- int vhost_iotlb_add_range(struct vhost_iotlb *iotlb, u64 start, u64 last,
- 			  u64 addr, unsigned int perm);
- void vhost_iotlb_del_range(struct vhost_iotlb *iotlb, u64 start, u64 last);
+ struct iov_iter;
 diff --git a/include/net/arp.h b/include/net/arp.h
 index 4a23a97195f3..d7ef4ec71dfe 100644
 --- a/include/net/arp.h
@@ -5693,10 +6590,10 @@ index 4a23a97195f3..d7ef4ec71dfe 100644
  }
  
 diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index c76ac9a036e9..67828f941ba5 100644
+index bb5c8fdd9d33..8656ce27eb33 100644
 --- a/include/net/bluetooth/hci_core.h
 +++ b/include/net/bluetooth/hci_core.h
-@@ -1620,8 +1620,6 @@ static inline struct smp_irk *hci_get_irk(struct hci_dev *hdev,
+@@ -1685,8 +1685,6 @@ static inline struct smp_irk *hci_get_irk(struct hci_dev *hdev,
  static inline int hci_check_conn_params(u16 min, u16 max, u16 latency,
  					u16 to_multiplier)
  {
@@ -5705,7 +6602,7 @@ index c76ac9a036e9..67828f941ba5 100644
  	if (min > max) {
  		BT_WARN("min %d > max %d", min, max);
  		return -EINVAL;
-@@ -1647,19 +1645,14 @@ static inline int hci_check_conn_params(u16 min, u16 max, u16 latency,
+@@ -1712,19 +1710,14 @@ static inline int hci_check_conn_params(u16 min, u16 max, u16 latency,
  		return -EINVAL;
  	}
  
@@ -5798,7 +6695,7 @@ index 0e9d33e4439e..1dbd543d8378 100644
  int neigh_table_clear(int index, struct neigh_table *tbl);
  struct neighbour *neigh_lookup(struct neigh_table *tbl, const void *pkey,
 diff --git a/include/net/netfilter/nf_conntrack_helper.h b/include/net/netfilter/nf_conntrack_helper.h
-index 37f0fbefb060..a85c1a80f109 100644
+index 9939c366f720..53d957ffbaa6 100644
 --- a/include/net/netfilter/nf_conntrack_helper.h
 +++ b/include/net/netfilter/nf_conntrack_helper.h
 @@ -105,6 +105,7 @@ void nf_ct_helper_init(struct nf_conntrack_helper *helper,
@@ -5810,10 +6707,10 @@ index 37f0fbefb060..a85c1a80f109 100644
  int nf_conntrack_helpers_register(struct nf_conntrack_helper *, unsigned int);
  void nf_conntrack_helpers_unregister(struct nf_conntrack_helper *,
 diff --git a/include/net/sock.h b/include/net/sock.h
-index b9c44e47cb7a..3c58b28570c4 100644
+index 2b13a41cd99a..095a3490c99e 100644
 --- a/include/net/sock.h
 +++ b/include/net/sock.h
-@@ -2070,10 +2070,13 @@ sk_dst_get(struct sock *sk)
+@@ -2159,10 +2159,13 @@ sk_dst_get(struct sock *sk)
  
  static inline void __dst_negative_advice(struct sock *sk)
  {
@@ -5828,7 +6725,7 @@ index b9c44e47cb7a..3c58b28570c4 100644
  }
  
  static inline void dst_negative_advice(struct sock *sk)
-@@ -2122,6 +2125,14 @@ struct dst_entry *__sk_dst_check(struct sock *sk, u32 cookie);
+@@ -2211,6 +2214,14 @@ struct dst_entry *__sk_dst_check(struct sock *sk, u32 cookie);
  
  struct dst_entry *sk_dst_check(struct sock *sk, u32 cookie);
  
@@ -5843,7 +6740,7 @@ index b9c44e47cb7a..3c58b28570c4 100644
  static inline void sk_dst_confirm(struct sock *sk)
  {
  	if (!READ_ONCE(sk->sk_dst_pending_confirm))
-@@ -2132,13 +2143,11 @@ static inline void sock_confirm_neigh(struct sk_buff *skb, struct neighbour *n)
+@@ -2221,13 +2232,11 @@ static inline void sock_confirm_neigh(struct sk_buff *skb, struct neighbour *n)
  {
  	if (skb_get_dst_pending_confirm(skb)) {
  		struct sock *sk = skb->sk;
@@ -5860,7 +6757,7 @@ index b9c44e47cb7a..3c58b28570c4 100644
  	}
  }
  
-@@ -2710,14 +2719,6 @@ skb_sk_is_prefetched(struct sk_buff *skb)
+@@ -2815,14 +2824,6 @@ skb_sk_is_prefetched(struct sk_buff *skb)
  #endif /* CONFIG_INET */
  }
  
@@ -5875,8 +6772,23 @@ index b9c44e47cb7a..3c58b28570c4 100644
  static inline bool
  sk_is_refcounted(struct sock *sk)
  {
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index 07be0ecfd020..ba14e8f76eb7 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -148,10 +148,6 @@ BTF_ID(func, bpf_lsm_file_lock)
+ BTF_ID(func, bpf_lsm_file_open)
+ BTF_ID(func, bpf_lsm_file_receive)
+ 
+-#ifdef CONFIG_SECURITY_NETWORK
+-BTF_ID(func, bpf_lsm_inet_conn_established)
+-#endif /* CONFIG_SECURITY_NETWORK */
+-
+ BTF_ID(func, bpf_lsm_inode_create)
+ BTF_ID(func, bpf_lsm_inode_free_security)
+ BTF_ID(func, bpf_lsm_inode_getattr)
 diff --git a/kernel/locking/osq_lock.c b/kernel/locking/osq_lock.c
-index 1de006ed3aa8..59a3bcc1ae8c 100644
+index d5610ad52b92..29597052f442 100644
 --- a/kernel/locking/osq_lock.c
 +++ b/kernel/locking/osq_lock.c
 @@ -37,26 +37,23 @@ static inline struct optimistic_spin_node *decode_cpu(int encoded_cpu_val)
@@ -6012,23 +6924,8 @@ index 1de006ed3aa8..59a3bcc1ae8c 100644
  	if (next)
  		WRITE_ONCE(next->locked, 1);
  }
-diff --git a/kernel/module.c b/kernel/module.c
-index 7f3ba597af6c..c1b5e2d044ad 100644
---- a/kernel/module.c
-+++ b/kernel/module.c
-@@ -3035,6 +3035,10 @@ static int elf_validity_check(struct load_info *info)
- 	 * strings in the section safe.
- 	 */
- 	info->secstrings = (void *)info->hdr + strhdr->sh_offset;
-+	if (strhdr->sh_size == 0) {
-+		pr_err("empty section name table\n");
-+		return -ENOEXEC;
-+	}
- 	if (info->secstrings[strhdr->sh_size - 1] != '\0')
- 		return -ENOEXEC;
- 
 diff --git a/kernel/sched/pelt.c b/kernel/sched/pelt.c
-index 2c613e1cff3a..c125dd58670e 100644
+index a554e3bbab2b..5cd0e188f000 100644
 --- a/kernel/sched/pelt.c
 +++ b/kernel/sched/pelt.c
 @@ -102,7 +102,7 @@ static u32 __accumulate_pelt_segments(u64 periods, u32 d1, u32 d3)
@@ -6041,10 +6938,10 @@ index 2c613e1cff3a..c125dd58670e 100644
  	       unsigned long load, unsigned long runnable, int running)
  {
 diff --git a/kernel/time/timekeeping.c b/kernel/time/timekeeping.c
-index 98b7f7aced09..3d495cdd05c2 100644
+index 84bb2549c44e..e9f83ef5235e 100644
 --- a/kernel/time/timekeeping.c
 +++ b/kernel/time/timekeeping.c
-@@ -2233,7 +2233,13 @@ void update_wall_time(void)
+@@ -2235,7 +2235,13 @@ void update_wall_time(void)
  void getboottime64(struct timespec64 *ts)
  {
  	struct timekeeper *tk = &tk_core.timekeeper;
@@ -6059,11 +6956,43 @@ index 98b7f7aced09..3d495cdd05c2 100644
  
  	*ts = ktime_to_timespec64(t);
  }
+diff --git a/kernel/trace/trace_eprobe.c b/kernel/trace/trace_eprobe.c
+index dbe6ef2489a4..0bc8c1b4f470 100644
+--- a/kernel/trace/trace_eprobe.c
++++ b/kernel/trace/trace_eprobe.c
+@@ -343,21 +343,21 @@ static unsigned long get_event_field(struct fetch_insn *code, void *rec)
+ 	switch (field->size) {
+ 	case 1:
+ 		if (field->is_signed)
+-			val = *(char *)addr;
++			val = *(s8 *)addr;
+ 		else
+-			val = *(unsigned char *)addr;
++			val = *(u8 *)addr;
+ 		break;
+ 	case 2:
+ 		if (field->is_signed)
+-			val = *(short *)addr;
++			val = *(s16 *)addr;
+ 		else
+-			val = *(unsigned short *)addr;
++			val = *(u16 *)addr;
+ 		break;
+ 	case 4:
+ 		if (field->is_signed)
+-			val = *(int *)addr;
++			val = *(s32 *)addr;
+ 		else
+-			val = *(unsigned int *)addr;
++			val = *(u32 *)addr;
+ 		break;
+ 	default:
+ 		if (field->is_signed)
 diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
-index 044df6073211..cfba33f74813 100644
+index 03d4ac41d903..354ad90ceb68 100644
 --- a/kernel/trace/trace_kprobe.c
 +++ b/kernel/trace/trace_kprobe.c
-@@ -1967,6 +1967,9 @@ static __init void setup_boot_kprobe_events(void)
+@@ -1920,6 +1920,9 @@ static __init void setup_boot_kprobe_events(void)
  	char *p, *cmd = kprobe_boot_events_buf;
  	int ret;
  
@@ -6073,8 +7002,41 @@ index 044df6073211..cfba33f74813 100644
  	strreplace(kprobe_boot_events_buf, ',', ' ');
  
  	while (cmd && *cmd != '\0') {
+diff --git a/kernel/trace/trace_probe_tmpl.h b/kernel/trace/trace_probe_tmpl.h
+index 3e2f5a43b974..5c6a3fd1bd16 100644
+--- a/kernel/trace/trace_probe_tmpl.h
++++ b/kernel/trace/trace_probe_tmpl.h
+@@ -87,15 +87,27 @@ fetch_store_symstrlen(unsigned long addr)
+ static nokprobe_inline int
+ fetch_store_symstring(unsigned long addr, void *dest, void *base)
+ {
++	char namebuf[KSYM_SYMBOL_LEN];
+ 	int maxlen = get_loc_len(*(u32 *)dest);
+ 	void *__dest;
++	int len;
+ 
+ 	if (unlikely(!maxlen))
+ 		return -ENOMEM;
+ 
+ 	__dest = get_loc_data(dest, base);
++	len = sprint_symbol(namebuf, addr);
++	if (len < 0) {
++		*(u32 *)dest = make_data_loc(0, __dest - base);
++		return 0;
++	}
++
++	len = min(len, maxlen - 1);
++	memcpy(__dest, namebuf, len);
++	((char *)__dest)[len] = '\0';
++	*(u32 *)dest = make_data_loc(len + 1, __dest - base);
+ 
+-	return sprint_symbol(__dest, addr);
++	return len + 1;
+ }
+ 
+ /* From the 2nd stage, routine is same */
 diff --git a/lib/bootconfig.c b/lib/bootconfig.c
-index f6bede03c692..0e2fedf04073 100644
+index ac878b861c0b..a3b0c721acd6 100644
 --- a/lib/bootconfig.c
 +++ b/lib/bootconfig.c
 @@ -236,9 +236,9 @@ int __init xbc_node_compose_key_after(struct xbc_node *root,
@@ -6088,7 +7050,7 @@ index f6bede03c692..0e2fedf04073 100644
  		node = xbc_node_get_parent(node);
  	}
  	if (!node && root)
-@@ -556,16 +556,17 @@ static int __init __xbc_parse_value(char **__v, char **__n)
+@@ -586,16 +586,17 @@ static int __init __xbc_parse_value(char **__v, char **__n)
  				return xbc_parse_error("No value delimiter", p);
  			if (*p)
  				p++;
@@ -6108,11 +7070,41 @@ index f6bede03c692..0e2fedf04073 100644
  	if (c == '#') {
  		p = skip_comment(p);
  		c = '\n';	/* A comment must be treated as a newline */
+diff --git a/mm/internal.h b/mm/internal.h
+index fa8f43cdc39e..85b9faf74eca 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -611,12 +611,11 @@ unsigned int reclaim_clean_pages_from_list(struct zone *zone,
+ #define ALLOC_OOM		ALLOC_NO_WATERMARKS
+ #endif
+ 
+-#define ALLOC_NON_BLOCK		 0x10 /* Caller cannot block. Allow access
+-				       * to 25% of the min watermark or
+-				       * 62.5% if __GFP_HIGH is set.
+-				       */
++#define ALLOC_NON_BLOCK		 0x10 /* Caller cannot block. */
+ #define ALLOC_MIN_RESERVE	 0x20 /* __GFP_HIGH set. Allow access to 50%
+-				       * of the min watermark.
++				       * of the min watermark, or 62.5% if
++				       * the caller cannot block either
++				       * (ALLOC_NON_BLOCK).
+ 				       */
+ #define ALLOC_CPUSET		 0x40 /* check for correct cpuset */
+ #define ALLOC_CMA		 0x80 /* allow allocations from CMA areas */
+@@ -629,7 +628,7 @@ unsigned int reclaim_clean_pages_from_list(struct zone *zone,
+ #define ALLOC_KSWAPD		0x800 /* allow waking of kswapd, __GFP_KSWAPD_RECLAIM set */
+ 
+ /* Flags that allow allocations below the min watermark. */
+-#define ALLOC_RESERVES (ALLOC_NON_BLOCK|ALLOC_MIN_RESERVE|ALLOC_HIGHATOMIC|ALLOC_OOM)
++#define ALLOC_RESERVES (ALLOC_MIN_RESERVE|ALLOC_HIGHATOMIC|ALLOC_OOM)
+ 
+ /* Flags that mean GFP_ATOMIC */
+ #define ALLOC_MASK_ATOMIC (ALLOC_NON_BLOCK|ALLOC_MIN_RESERVE)
 diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index bf70c3bbf91e..51ce38f4febf 100644
+index bd909aa4b8fe..19c2a749e85d 100644
 --- a/mm/khugepaged.c
 +++ b/mm/khugepaged.c
-@@ -1518,10 +1518,14 @@ void collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr)
+@@ -1517,10 +1517,14 @@ void collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr)
  	for (i = 0, addr = haddr, pte = start_pte;
  	     i < HPAGE_PMD_NR; i++, addr += PAGE_SIZE, pte++) {
  		struct page *page;
@@ -6127,11 +7119,89 @@ index bf70c3bbf91e..51ce38f4febf 100644
  		page_remove_rmap(page, false);
  	}
  
+diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+index bf0bc71510f9..60e9b8f75993 100644
+--- a/mm/memory_hotplug.c
++++ b/mm/memory_hotplug.c
+@@ -390,6 +390,22 @@ static unsigned long find_biggest_section_pfn(int nid, struct zone *zone,
+ 	return 0;
+ }
+ 
++/*
++ * The page allocator checks pages against the span of their zone while the
++ * zone is resized, see page_outside_zone_boundaries(). It must not see the
++ * new value of one field together with the old value of the other one.
++ */
++static void zone_set_span(struct zone *zone, unsigned long start_pfn,
++			  unsigned long spanned_pages)
++{
++	unsigned long flags;
++
++	write_seqlock_irqsave(&zone->span_seqlock, flags);
++	zone->zone_start_pfn = start_pfn;
++	zone->spanned_pages = spanned_pages;
++	write_sequnlock_irqrestore(&zone->span_seqlock, flags);
++}
++
+ static void shrink_zone_span(struct zone *zone, unsigned long start_pfn,
+ 			     unsigned long end_pfn)
+ {
+@@ -405,13 +421,10 @@ static void shrink_zone_span(struct zone *zone, unsigned long start_pfn,
+ 		 */
+ 		pfn = find_smallest_section_pfn(nid, zone, end_pfn,
+ 						zone_end_pfn(zone));
+-		if (pfn) {
+-			zone->spanned_pages = zone_end_pfn(zone) - pfn;
+-			zone->zone_start_pfn = pfn;
+-		} else {
+-			zone->zone_start_pfn = 0;
+-			zone->spanned_pages = 0;
+-		}
++		if (pfn)
++			zone_set_span(zone, pfn, zone_end_pfn(zone) - pfn);
++		else
++			zone_set_span(zone, 0, 0);
+ 	} else if (zone_end_pfn(zone) == end_pfn) {
+ 		/*
+ 		 * If the section is biggest section in the zone, it need
+@@ -422,11 +435,10 @@ static void shrink_zone_span(struct zone *zone, unsigned long start_pfn,
+ 		pfn = find_biggest_section_pfn(nid, zone, zone->zone_start_pfn,
+ 					       start_pfn);
+ 		if (pfn)
+-			zone->spanned_pages = pfn - zone->zone_start_pfn + 1;
+-		else {
+-			zone->zone_start_pfn = 0;
+-			zone->spanned_pages = 0;
+-		}
++			zone_set_span(zone, zone->zone_start_pfn,
++				      pfn - zone->zone_start_pfn + 1);
++		else
++			zone_set_span(zone, 0, 0);
+ 	}
+ }
+ 
+@@ -653,12 +665,12 @@ static void node_states_set_node(int node, struct memory_notify *arg)
+ static void __meminit resize_zone_range(struct zone *zone, unsigned long start_pfn,
+ 		unsigned long nr_pages)
+ {
+-	unsigned long old_end_pfn = zone_end_pfn(zone);
++	unsigned long end_pfn = max(start_pfn + nr_pages, zone_end_pfn(zone));
+ 
+-	if (zone_is_empty(zone) || start_pfn < zone->zone_start_pfn)
+-		zone->zone_start_pfn = start_pfn;
++	if (!zone_is_empty(zone) && start_pfn > zone->zone_start_pfn)
++		start_pfn = zone->zone_start_pfn;
+ 
+-	zone->spanned_pages = max(start_pfn + nr_pages, old_end_pfn) - zone->zone_start_pfn;
++	zone_set_span(zone, start_pfn, end_pfn - start_pfn);
+ }
+ 
+ static void __meminit resize_pgdat_range(struct pglist_data *pgdat, unsigned long start_pfn,
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index a278962af4d5..cb0614988479 100644
+index b31f50daad31..e58f3f514e64 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -4340,7 +4340,7 @@ static DEFINE_SEQLOCK(zonelist_update_seq);
+@@ -4634,7 +4634,7 @@ static DEFINE_SEQLOCK(zonelist_update_seq);
  
  static unsigned int zonelist_iter_begin(void)
  {
@@ -6140,7 +7210,7 @@ index a278962af4d5..cb0614988479 100644
  		return read_seqbegin(&zonelist_update_seq);
  
  	return 0;
-@@ -4348,7 +4348,7 @@ static unsigned int zonelist_iter_begin(void)
+@@ -4642,7 +4642,7 @@ static unsigned int zonelist_iter_begin(void)
  
  static unsigned int check_retry_zonelist(unsigned int seq)
  {
@@ -6149,11 +7219,41 @@ index a278962af4d5..cb0614988479 100644
  		return read_seqretry(&zonelist_update_seq, seq);
  
  	return seq;
+diff --git a/net/9p/protocol.c b/net/9p/protocol.c
+index d473e5eb29cc..d4387f972447 100644
+--- a/net/9p/protocol.c
++++ b/net/9p/protocol.c
+@@ -607,7 +607,7 @@ int p9dirent_read(struct p9_client *clnt, char *buf, int len,
+ {
+ 	struct p9_fcall fake_pdu;
+ 	int ret;
+-	char *nameptr;
++	char *nameptr = NULL;
+ 
+ 	fake_pdu.size = len;
+ 	fake_pdu.capacity = len;
+@@ -622,15 +622,7 @@ int p9dirent_read(struct p9_client *clnt, char *buf, int len,
+ 		return ret;
+ 	}
+ 
+-	ret = strscpy(dirent->d_name, nameptr, sizeof(dirent->d_name));
+-	if (ret < 0) {
+-		p9_debug(P9_DEBUG_ERROR,
+-			 "On the wire dirent name too long: %s\n",
+-			 nameptr);
+-		kfree(nameptr);
+-		return ret;
+-	}
+-	kfree(nameptr);
++	dirent->d_name = nameptr;
+ 
+ 	return fake_pdu.offset;
+ }
 diff --git a/net/batman-adv/bat_iv_ogm.c b/net/batman-adv/bat_iv_ogm.c
-index 7dd42f91ac2d..cd6e97bd5756 100644
+index 375fe4882543..7378a2d73a3e 100644
 --- a/net/batman-adv/bat_iv_ogm.c
 +++ b/net/batman-adv/bat_iv_ogm.c
-@@ -1305,7 +1305,7 @@ batadv_iv_ogm_update_seqnos(const struct ethhdr *ethhdr,
+@@ -1297,7 +1297,7 @@ batadv_iv_ogm_update_seqnos(const struct ethhdr *ethhdr,
  		return BATADV_NO_DUP;
  
  	orig_ifinfo = batadv_orig_ifinfo_new(orig_node, if_outgoing);
@@ -6163,10 +7263,10 @@ index 7dd42f91ac2d..cd6e97bd5756 100644
  		return 0;
  	}
 diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 62d652635d4f..98534f664a61 100644
+index cae27a76f44d..9821984ade29 100644
 --- a/net/bluetooth/hci_core.c
 +++ b/net/bluetooth/hci_core.c
-@@ -2300,17 +2300,16 @@ struct link_key *hci_find_link_key(struct hci_dev *hdev, bdaddr_t *bdaddr)
+@@ -2312,17 +2312,16 @@ struct link_key *hci_find_link_key(struct hci_dev *hdev, bdaddr_t *bdaddr)
  	rcu_read_lock();
  	list_for_each_entry_rcu(k, &hdev->link_keys, list) {
  		if (bacmp(bdaddr, &k->bdaddr) == 0) {
@@ -6186,7 +7286,7 @@ index 62d652635d4f..98534f664a61 100644
  			return k;
  		}
  	}
-@@ -2479,7 +2478,6 @@ struct link_key *hci_add_link_key(struct hci_dev *hdev, struct hci_conn *conn,
+@@ -2491,7 +2490,6 @@ struct link_key *hci_add_link_key(struct hci_dev *hdev, struct hci_conn *conn,
  		key = kzalloc(sizeof(*key), GFP_KERNEL);
  		if (!key)
  			return NULL;
@@ -6194,7 +7294,7 @@ index 62d652635d4f..98534f664a61 100644
  	}
  
  	BT_DBG("%s key for %pMR type %u", hdev->name, bdaddr, type);
-@@ -2503,6 +2501,9 @@ struct link_key *hci_add_link_key(struct hci_dev *hdev, struct hci_conn *conn,
+@@ -2515,6 +2513,9 @@ struct link_key *hci_add_link_key(struct hci_dev *hdev, struct hci_conn *conn,
  	else
  		key->type = type;
  
@@ -6204,7 +7304,7 @@ index 62d652635d4f..98534f664a61 100644
  	if (persistent)
  		*persistent = hci_persistent_key(hdev, conn, type,
  						 old_key_type);
-@@ -2524,7 +2525,6 @@ struct smp_ltk *hci_add_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr,
+@@ -2536,7 +2537,6 @@ struct smp_ltk *hci_add_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr,
  		key = kzalloc(sizeof(*key), GFP_KERNEL);
  		if (!key)
  			return NULL;
@@ -6212,7 +7312,7 @@ index 62d652635d4f..98534f664a61 100644
  	}
  
  	bacpy(&key->bdaddr, bdaddr);
-@@ -2536,15 +2536,19 @@ struct smp_ltk *hci_add_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr,
+@@ -2548,15 +2548,19 @@ struct smp_ltk *hci_add_ltk(struct hci_dev *hdev, bdaddr_t *bdaddr,
  	key->enc_size = enc_size;
  	key->type = type;
  
@@ -6234,7 +7334,7 @@ index 62d652635d4f..98534f664a61 100644
  	if (!irk) {
  		irk = kzalloc(sizeof(*irk), GFP_KERNEL);
  		if (!irk)
-@@ -2553,12 +2557,14 @@ struct smp_irk *hci_add_irk(struct hci_dev *hdev, bdaddr_t *bdaddr,
+@@ -2565,12 +2569,14 @@ struct smp_irk *hci_add_irk(struct hci_dev *hdev, bdaddr_t *bdaddr,
  		bacpy(&irk->bdaddr, bdaddr);
  		irk->addr_type = addr_type;
  
@@ -6250,7 +7350,7 @@ index 62d652635d4f..98534f664a61 100644
  	return irk;
  }
  
-@@ -4700,18 +4706,22 @@ static void hci_acldata_packet(struct hci_dev *hdev, struct sk_buff *skb)
+@@ -4900,18 +4906,22 @@ static void hci_acldata_packet(struct hci_dev *hdev, struct sk_buff *skb)
  /* SCO data packet */
  static void hci_scodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
  {
@@ -6277,7 +7377,7 @@ index 62d652635d4f..98534f664a61 100644
  
  	hdev->stat.sco_rx++;
  
-@@ -4729,6 +4739,7 @@ static void hci_scodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
+@@ -4929,6 +4939,7 @@ static void hci_scodata_packet(struct hci_dev *hdev, struct sk_buff *skb)
  			   handle);
  	}
  
@@ -6286,10 +7386,10 @@ index 62d652635d4f..98534f664a61 100644
  }
  
 diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 15809ca665ff..2c7330d02187 100644
+index 3d6bfe6c000e..8aaa30e65b5b 100644
 --- a/net/bluetooth/l2cap_core.c
 +++ b/net/bluetooth/l2cap_core.c
-@@ -4080,6 +4080,7 @@ void __l2cap_le_connect_rsp_defer(struct l2cap_chan *chan)
+@@ -4054,6 +4054,7 @@ void __l2cap_le_connect_rsp_defer(struct l2cap_chan *chan)
  
  	l2cap_send_cmd(conn, chan->ident, L2CAP_LE_CONN_RSP, sizeof(rsp),
  		       &rsp);
@@ -6297,7 +7397,7 @@ index 15809ca665ff..2c7330d02187 100644
  }
  
  static void l2cap_ecred_list_defer(struct l2cap_chan *chan, void *data)
-@@ -6129,10 +6130,10 @@ static int l2cap_le_connect_req(struct l2cap_conn *conn,
+@@ -6095,10 +6096,10 @@ static int l2cap_le_connect_req(struct l2cap_conn *conn,
  
  	__set_chan_timer(chan, chan->ops->get_sndtimeo(chan));
  
@@ -6309,7 +7409,7 @@ index 15809ca665ff..2c7330d02187 100644
  		l2cap_state_change(chan, BT_CONNECT2);
  		/* The following result value is actually not defined
  		 * for LE CoC but we use it to let the function know
-@@ -6355,10 +6356,10 @@ static inline int l2cap_ecred_conn_req(struct l2cap_conn *conn,
+@@ -6321,10 +6322,10 @@ static inline int l2cap_ecred_conn_req(struct l2cap_conn *conn,
  
  		__set_chan_timer(chan, chan->ops->get_sndtimeo(chan));
  
@@ -6352,11 +7452,32 @@ index a411b7fa5f9d..e67674fa7299 100644
  	skb_push(reply, sizeof(struct ethhdr));
  	skb_set_mac_header(reply, 0);
  
+diff --git a/net/bridge/br_if.c b/net/bridge/br_if.c
+index 7fb8014b8469..fd11b0417389 100644
+--- a/net/bridge/br_if.c
++++ b/net/bridge/br_if.c
+@@ -330,13 +330,13 @@ static void del_nbp(struct net_bridge_port *p)
+ 
+ 	nbp_delete_promisc(p);
+ 
++	br_mrp_port_del(br, p);
++	br_cfm_port_del(br, p);
++
+ 	spin_lock_bh(&br->lock);
+ 	br_stp_disable_port(p);
+ 	spin_unlock_bh(&br->lock);
+ 
+-	br_mrp_port_del(br, p);
+-	br_cfm_port_del(br, p);
+-
+ 	br_ifinfo_notify(RTM_DELLINK, NULL, p);
+ 
+ 	list_del_rcu(&p->list);
 diff --git a/net/core/filter.c b/net/core/filter.c
-index a7897c1c5e38..398dddc9a255 100644
+index e8bb5d9b9a2f..e27978405398 100644
 --- a/net/core/filter.c
 +++ b/net/core/filter.c
-@@ -3317,9 +3317,25 @@ static int bpf_skb_generic_pop(struct sk_buff *skb, u32 off, u32 len)
+@@ -3307,9 +3307,25 @@ static int bpf_skb_generic_pop(struct sk_buff *skb, u32 off, u32 len)
  	return 0;
  }
  
@@ -6383,7 +7504,7 @@ index a7897c1c5e38..398dddc9a255 100644
  	int ret;
  
  	/* There's no need for __skb_push()/__skb_pull() pair to
-@@ -3330,8 +3346,8 @@ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
+@@ -3320,8 +3336,8 @@ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
  	if (likely(!ret)) {
  		skb->mac_header -= len;
  		skb->network_header -= len;
@@ -6394,7 +7515,7 @@ index a7897c1c5e38..398dddc9a255 100644
  	}
  
  	return ret;
-@@ -3339,7 +3355,7 @@ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
+@@ -3329,7 +3345,7 @@ static int bpf_skb_net_hdr_push(struct sk_buff *skb, u32 off, u32 len)
  
  static int bpf_skb_net_hdr_pop(struct sk_buff *skb, u32 off, u32 len)
  {
@@ -6403,7 +7524,7 @@ index a7897c1c5e38..398dddc9a255 100644
  	int ret;
  
  	/* Same here, __skb_push()/__skb_pull() pair not needed. */
-@@ -3347,8 +3363,17 @@ static int bpf_skb_net_hdr_pop(struct sk_buff *skb, u32 off, u32 len)
+@@ -3337,8 +3353,17 @@ static int bpf_skb_net_hdr_pop(struct sk_buff *skb, u32 off, u32 len)
  	if (likely(!ret)) {
  		skb->mac_header += len;
  		skb->network_header += len;
@@ -6423,7 +7544,7 @@ index a7897c1c5e38..398dddc9a255 100644
  	}
  
  	return ret;
-@@ -3648,6 +3673,14 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
+@@ -3629,6 +3654,14 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
  			return -ENOTSUPP;
  	}
  
@@ -6438,7 +7559,7 @@ index a7897c1c5e38..398dddc9a255 100644
  	ret = skb_unclone(skb, GFP_ATOMIC);
  	if (unlikely(ret < 0))
  		return ret;
-@@ -5730,11 +5763,15 @@ static int bpf_push_seg6_encap(struct sk_buff *skb, u32 type, void *hdr, u32 len
+@@ -6080,11 +6113,15 @@ static int bpf_push_seg6_encap(struct sk_buff *skb, u32 type, void *hdr, u32 len
  	if (!seg6_validate_srh(srh, len, false))
  		return -EINVAL;
  
@@ -6457,7 +7578,31 @@ index a7897c1c5e38..398dddc9a255 100644
  		err = seg6_do_srh_inline(skb, srh);
  		break;
  	case BPF_LWT_ENCAP_SEG6:
-@@ -5951,6 +5988,7 @@ BPF_CALL_3(bpf_lwt_seg6_adjust_srh, struct sk_buff *, skb, u32, offset,
+@@ -6173,11 +6210,12 @@ BPF_CALL_4(bpf_lwt_seg6_store_bytes, struct sk_buff *, skb, u32, offset,
+ 		this_cpu_ptr(&seg6_bpf_srh_states);
+ 	struct ipv6_sr_hdr *srh = srh_state->srh;
+ 	void *srh_tlvs, *srh_end, *ptr;
+-	int srhoff = 0;
++	int srhoff;
+ 
+ 	if (srh == NULL)
+ 		return -EINVAL;
+ 
++	srhoff = (unsigned char *)srh - skb->data;
+ 	srh_tlvs = (void *)((char *)srh + ((srh->first_segment + 1) << 4));
+ 	srh_end = (void *)((char *)srh + sizeof(*srh) + srh_state->hdrlen);
+ 
+@@ -6190,8 +6228,7 @@ BPF_CALL_4(bpf_lwt_seg6_store_bytes, struct sk_buff *, skb, u32, offset,
+ 
+ 	if (unlikely(bpf_try_make_writable(skb, offset + len)))
+ 		return -EFAULT;
+-	if (ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, NULL) < 0)
+-		return -EINVAL;
++	/* The head may have moved. */
+ 	srh_state->srh = (struct ipv6_sr_hdr *)(skb->data + srhoff);
+ 
+ 	memcpy(skb->data + offset, from, len);
+@@ -6306,15 +6343,17 @@ BPF_CALL_3(bpf_lwt_seg6_adjust_srh, struct sk_buff *, skb, u32, offset,
  {
  	struct seg6_bpf_srh_state *srh_state =
  		this_cpu_ptr(&seg6_bpf_srh_states);
@@ -6465,7 +7610,18 @@ index a7897c1c5e38..398dddc9a255 100644
  	struct ipv6_sr_hdr *srh = srh_state->srh;
  	void *srh_end, *srh_tlvs, *ptr;
  	struct ipv6hdr *hdr;
-@@ -5970,21 +6008,42 @@ BPF_CALL_3(bpf_lwt_seg6_adjust_srh, struct sk_buff *, skb, u32, offset,
+-	int srhoff = 0;
++	int srhoff;
+ 	int ret;
+ 
+ 	if (unlikely(srh == NULL))
+ 		return -EINVAL;
+ 
++	srhoff = (unsigned char *)srh - skb->data;
+ 	srh_tlvs = (void *)((unsigned char *)srh + sizeof(*srh) +
+ 			((srh->first_segment + 1) << 4));
+ 	srh_end = (void *)((unsigned char *)srh + sizeof(*srh) +
+@@ -6325,26 +6364,46 @@ BPF_CALL_3(bpf_lwt_seg6_adjust_srh, struct sk_buff *, skb, u32, offset,
  		return -EFAULT;
  	if (unlikely(len < 0 && (void *)((char *)ptr - len) > srh_end))
  		return -EFAULT;
@@ -6509,6 +7665,12 @@ index a7897c1c5e38..398dddc9a255 100644
  	hdr = (struct ipv6hdr *)skb->data;
  	hdr->payload_len = htons(skb->len - sizeof(struct ipv6hdr));
  
+-	if (ipv6_find_hdr(skb, &srhoff, IPPROTO_ROUTING, NULL, NULL) < 0)
+-		return -EINVAL;
++	/* The bytes in front of offset have moved together with skb->data. */
+ 	srh_state->srh = (struct ipv6_sr_hdr *)(skb->data + srhoff);
+ 	srh_state->hdrlen += len;
+ 	srh_state->valid = false;
 diff --git a/net/core/lwt_bpf.c b/net/core/lwt_bpf.c
 index 7953a3d0f94e..efec218bbe15 100644
 --- a/net/core/lwt_bpf.c
@@ -6541,10 +7703,10 @@ index 7953a3d0f94e..efec218bbe15 100644
  		size_t iph_sz = ipv4 ? iph->ihl * 4 : sizeof(struct ipv6hdr);
  
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 207c4d85fad7..408e4b9935a1 100644
+index 32511b77d812..7dc2498b544f 100644
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
-@@ -6026,7 +6026,7 @@ int skb_mpls_dec_ttl(struct sk_buff *skb)
+@@ -6183,7 +6183,7 @@ int skb_mpls_dec_ttl(struct sk_buff *skb)
  
  	lse = be32_to_cpu(mpls_hdr(skb)->label_stack_entry);
  	ttl = (lse & MPLS_LS_TTL_MASK) >> MPLS_LS_TTL_SHIFT;
@@ -6553,8 +7715,73 @@ index 207c4d85fad7..408e4b9935a1 100644
  		return -EINVAL;
  
  	lse &= ~MPLS_LS_TTL_MASK;
+diff --git a/net/core/sock_reuseport.c b/net/core/sock_reuseport.c
+index 5a165286e4d8..e7685956b09d 100644
+--- a/net/core/sock_reuseport.c
++++ b/net/core/sock_reuseport.c
+@@ -124,10 +124,10 @@ static int reuseport_sock_index(struct sock *sk,
+ static void __reuseport_add_sock(struct sock *sk,
+ 				 struct sock_reuseport *reuse)
+ {
+-	reuse->socks[reuse->num_socks] = sk;
++	WRITE_ONCE(reuse->socks[reuse->num_socks], sk);
+ 	/* paired with smp_rmb() in reuseport_(select|migrate)_sock() */
+ 	smp_wmb();
+-	reuse->num_socks++;
++	WRITE_ONCE(reuse->num_socks, reuse->num_socks + 1);
+ 	reuseport_get_incoming_cpu(sk, reuse);
+ }
+ 
+@@ -139,8 +139,8 @@ static bool __reuseport_detach_sock(struct sock *sk,
+ 	if (i == -1)
+ 		return false;
+ 
+-	reuse->socks[i] = reuse->socks[reuse->num_socks - 1];
+-	reuse->num_socks--;
++	WRITE_ONCE(reuse->socks[i], reuse->socks[reuse->num_socks - 1]);
++	WRITE_ONCE(reuse->num_socks, reuse->num_socks - 1);
+ 	reuseport_put_incoming_cpu(sk, reuse);
+ 
+ 	return true;
+@@ -149,7 +149,7 @@ static bool __reuseport_detach_sock(struct sock *sk,
+ static void __reuseport_add_closed_sock(struct sock *sk,
+ 					struct sock_reuseport *reuse)
+ {
+-	reuse->socks[reuse->max_socks - reuse->num_closed_socks - 1] = sk;
++	WRITE_ONCE(reuse->socks[reuse->max_socks - reuse->num_closed_socks - 1], sk);
+ 	/* paired with READ_ONCE() in inet_csk_bind_conflict() */
+ 	WRITE_ONCE(reuse->num_closed_socks, reuse->num_closed_socks + 1);
+ 	reuseport_get_incoming_cpu(sk, reuse);
+@@ -163,7 +163,8 @@ static bool __reuseport_detach_closed_sock(struct sock *sk,
+ 	if (i == -1)
+ 		return false;
+ 
+-	reuse->socks[i] = reuse->socks[reuse->max_socks - reuse->num_closed_socks];
++	WRITE_ONCE(reuse->socks[i],
++		   reuse->socks[reuse->max_socks - reuse->num_closed_socks]);
+ 	/* paired with READ_ONCE() in inet_csk_bind_conflict() */
+ 	WRITE_ONCE(reuse->num_closed_socks, reuse->num_closed_socks - 1);
+ 	reuseport_put_incoming_cpu(sk, reuse);
+@@ -522,7 +523,7 @@ static struct sock *run_bpf_filter(struct sock_reuseport *reuse, u16 socks,
+ 	if (index >= socks)
+ 		return NULL;
+ 
+-	return reuse->socks[index];
++	return READ_ONCE(reuse->socks[index]);
+ }
+ 
+ static struct sock *reuseport_select_sock_by_hash(struct sock_reuseport *reuse,
+@@ -533,7 +534,7 @@ static struct sock *reuseport_select_sock_by_hash(struct sock_reuseport *reuse,
+ 
+ 	i = j = reciprocal_scale(hash, num_socks);
+ 	do {
+-		struct sock *sk = reuse->socks[i];
++		struct sock *sk = READ_ONCE(reuse->socks[i]);
+ 
+ 		if (sk->sk_state != TCP_ESTABLISHED) {
+ 			/* Paired with WRITE_ONCE() in __reuseport_(get|put)_incoming_cpu(). */
 diff --git a/net/ipv4/fib_trie.c b/net/ipv4/fib_trie.c
-index 5c061dffc379..cd0292c50d48 100644
+index 3657e61defd4..0b91def919c3 100644
 --- a/net/ipv4/fib_trie.c
 +++ b/net/ipv4/fib_trie.c
 @@ -60,6 +60,7 @@
@@ -6574,7 +7801,7 @@ index 5c061dffc379..cd0292c50d48 100644
  		/* keep searching until we find a perfect match leaf or NULL */
  	} while (IS_TNODE(n));
  
-@@ -1423,6 +1426,8 @@ int fib_table_lookup(struct fib_table *tb, const struct flowi4 *flp,
+@@ -1465,6 +1468,8 @@ int fib_table_lookup(struct fib_table *tb, const struct flowi4 *flp,
  		if (IS_LEAF(n))
  			goto found;
  
@@ -6583,7 +7810,7 @@ index 5c061dffc379..cd0292c50d48 100644
  		/* only record pn and cindex if we are going to be chopping
  		 * bits later.  Otherwise we are just wasting cycles.
  		 */
-@@ -1720,6 +1725,8 @@ static struct key_vector *leaf_walk_rcu(struct key_vector **tn, t_key key)
+@@ -1762,6 +1767,8 @@ static struct key_vector *leaf_walk_rcu(struct key_vector **tn, t_key key)
  		if (cindex >> pn->bits)
  			break;
  
@@ -6592,7 +7819,7 @@ index 5c061dffc379..cd0292c50d48 100644
  		/* descend into the next child */
  		n = get_child_rcu(pn, cindex++);
  		if (!n)
-@@ -1741,6 +1748,8 @@ static struct key_vector *leaf_walk_rcu(struct key_vector **tn, t_key key)
+@@ -1783,6 +1790,8 @@ static struct key_vector *leaf_walk_rcu(struct key_vector **tn, t_key key)
  			continue;
  		}
  
@@ -6601,7 +7828,7 @@ index 5c061dffc379..cd0292c50d48 100644
  		/* grab the next available node */
  		n = get_child_rcu(pn, cindex++);
  		if (!n)
-@@ -2396,7 +2405,10 @@ static struct key_vector *fib_trie_get_next(struct fib_trie_iter *iter)
+@@ -2430,7 +2439,10 @@ static struct key_vector *fib_trie_get_next(struct fib_trie_iter *iter)
  
  	while (!IS_TRIE(pn)) {
  		while (cindex < child_length(pn)) {
@@ -6637,7 +7864,7 @@ index 556323c687e5..9636a31e0a63 100644
  	default:
  		goto out;
 diff --git a/net/ipv4/igmp.c b/net/ipv4/igmp.c
-index 5d87e912e1f2..b4f9746ec7ec 100644
+index ed0e342e9bc6..6164c8e51dd8 100644
 --- a/net/ipv4/igmp.c
 +++ b/net/ipv4/igmp.c
 @@ -2291,6 +2291,8 @@ int ip_mc_leave_group(struct sock *sk, struct ip_mreqn *imr)
@@ -6650,10 +7877,10 @@ index 5d87e912e1f2..b4f9746ec7ec 100644
  
  		*imlp = iml->next_rcu;
 diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index 3d5816a8894f..b3a847838e75 100644
+index ef18e663a547..0c76b5f1c9d4 100644
 --- a/net/ipv4/inet_connection_sock.c
 +++ b/net/ipv4/inet_connection_sock.c
-@@ -1102,17 +1102,15 @@ void inet_csk_listen_stop(struct sock *sk)
+@@ -1310,17 +1310,15 @@ void inet_csk_listen_stop(struct sock *sk)
  
  		cond_resched();
  	}
@@ -6681,10 +7908,10 @@ index 3d5816a8894f..b3a847838e75 100644
  	WARN_ON_ONCE(sk->sk_ack_backlog);
  }
 diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
-index 15850e85ddf1..09e0a9d17a8c 100644
+index e7baf948c6dd..c6af68f59d10 100644
 --- a/net/ipv4/ip_output.c
 +++ b/net/ipv4/ip_output.c
-@@ -1135,16 +1135,16 @@ static int __ip_append_data(struct sock *sk,
+@@ -1132,16 +1132,16 @@ static int __ip_append_data(struct sock *sk,
  			 */
  			skb->ip_summed = csummode;
  			skb->csum = 0;
@@ -6706,7 +7933,7 @@ index 15850e85ddf1..09e0a9d17a8c 100644
  			if (fraggap) {
  				skb->csum = skb_copy_and_csum_bits(
 diff --git a/net/ipv4/netfilter/arp_tables.c b/net/ipv4/netfilter/arp_tables.c
-index bc8a5b6eccc3..b8319e8f8502 100644
+index 2c39529769f1..0590ef05458e 100644
 --- a/net/ipv4/netfilter/arp_tables.c
 +++ b/net/ipv4/netfilter/arp_tables.c
 @@ -371,11 +371,12 @@ static int mark_source_chains(const struct xt_table_info *newinfo,
@@ -6725,7 +7952,7 @@ index bc8a5b6eccc3..b8319e8f8502 100644
  					if (!xt_find_jump_offset(offsets, newpos,
  								 newinfo->number))
 diff --git a/net/ipv4/netfilter/ip_tables.c b/net/ipv4/netfilter/ip_tables.c
-index 55798e12fb37..94618e604fcc 100644
+index 15a9e303a153..a71829a65cf6 100644
 --- a/net/ipv4/netfilter/ip_tables.c
 +++ b/net/ipv4/netfilter/ip_tables.c
 @@ -423,11 +423,12 @@ mark_source_chains(const struct xt_table_info *newinfo,
@@ -6744,10 +7971,10 @@ index 55798e12fb37..94618e604fcc 100644
  					if (!xt_find_jump_offset(offsets, newpos,
  								 newinfo->number))
 diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index 088c207c10fa..a7f05cf70938 100644
+index 92c70648651b..0440fe07e0a1 100644
 --- a/net/ipv4/route.c
 +++ b/net/ipv4/route.c
-@@ -615,6 +615,17 @@ static void ip_rt_build_flow_key(struct flowi4 *fl4, const struct sock *sk,
+@@ -593,6 +593,17 @@ static void ip_rt_build_flow_key(struct flowi4 *fl4, const struct sock *sk,
  
  static DEFINE_SPINLOCK(fnhe_lock);
  
@@ -6765,7 +7992,7 @@ index 088c207c10fa..a7f05cf70938 100644
  static void fnhe_flush_routes(struct fib_nh_exception *fnhe)
  {
  	struct rtable *rt;
-@@ -622,14 +633,12 @@ static void fnhe_flush_routes(struct fib_nh_exception *fnhe)
+@@ -600,14 +611,12 @@ static void fnhe_flush_routes(struct fib_nh_exception *fnhe)
  	rt = rcu_dereference(fnhe->fnhe_rth_input);
  	if (rt) {
  		RCU_INIT_POINTER(fnhe->fnhe_rth_input, NULL);
@@ -6782,7 +8009,7 @@ index 088c207c10fa..a7f05cf70938 100644
  	}
  }
  
-@@ -1537,10 +1546,8 @@ static bool rt_bind_exception(struct rtable *rt, struct fib_nh_exception *fnhe,
+@@ -1516,10 +1525,8 @@ static bool rt_bind_exception(struct rtable *rt, struct fib_nh_exception *fnhe,
  		if (do_cache) {
  			dst_hold(&rt->dst);
  			rcu_assign_pointer(*porig, rt);
@@ -6795,7 +8022,7 @@ index 088c207c10fa..a7f05cf70938 100644
  			ret = true;
  		}
  
-@@ -2364,6 +2371,8 @@ out:	return err;
+@@ -2466,6 +2473,8 @@ out:	return err;
  
  		if (unlikely(!rt_cache_route(nhc, rth)))
  			rt_add_uncached_list(rth);
@@ -6805,11 +8032,11 @@ index 088c207c10fa..a7f05cf70938 100644
  	skb_dst_set(skb, &rth->dst);
  	err = 0;
 diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 58e92af1398e..a640ddb61ff0 100644
+index 8b8c892810ee..54e30bc368ca 100644
 --- a/net/ipv4/tcp_input.c
 +++ b/net/ipv4/tcp_input.c
-@@ -102,7 +102,8 @@ int sysctl_tcp_max_orphans __read_mostly = NR_FILE;
- #define FLAG_ACK_MAYBE_DELAYED	0x10000 /* Likely a delayed ACK */
+@@ -103,7 +103,8 @@ int sysctl_tcp_max_orphans __read_mostly = NR_FILE;
+ #define FLAG_DSACK_TLP		0x20000 /* DSACK for tail loss probe */
  
  #define FLAG_ACKED		(FLAG_DATA_ACKED|FLAG_SYN_ACKED)
 -#define FLAG_NOT_DUP		(FLAG_DATA|FLAG_WIN_UPDATE|FLAG_ACKED)
@@ -6818,7 +8045,7 @@ index 58e92af1398e..a640ddb61ff0 100644
  #define FLAG_CA_ALERT		(FLAG_DATA_SACKED|FLAG_ECE|FLAG_DSACKING_ACK)
  #define FLAG_FORWARD_PROGRESS	(FLAG_ACKED|FLAG_DATA_SACKED)
  
-@@ -3591,11 +3592,11 @@ static int tcp_ack_update_window(struct sock *sk, const struct sk_buff *skb, u32
+@@ -3632,11 +3633,11 @@ static int tcp_ack_update_window(struct sock *sk, const struct sk_buff *skb, u32
  		nwin <<= tp->rx_opt.snd_wscale;
  
  	if (tcp_may_update_window(tp, ack, ack_seq, nwin)) {
@@ -6831,7 +8058,7 @@ index 58e92af1398e..a640ddb61ff0 100644
  
  			/* Note, it is the only place, where
  			 * fast path is recovered for sending TCP.
-@@ -3878,7 +3879,6 @@ static int tcp_ack(struct sock *sk, const struct sk_buff *skb, int flag)
+@@ -3919,7 +3920,6 @@ static int tcp_ack(struct sock *sk, const struct sk_buff *skb, int flag)
  		 */
  		tcp_update_wl(tp, ack_seq);
  		tcp_snd_una_update(tp, ack);
@@ -6839,8 +8066,38 @@ index 58e92af1398e..a640ddb61ff0 100644
  
  		NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPHPACKS);
  	} else {
+diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
+index be4fb0ce2574..1abe28b8bfc5 100644
+--- a/net/ipv4/tcp_minisocks.c
++++ b/net/ipv4/tcp_minisocks.c
+@@ -810,7 +810,7 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
+ 		tcp_reset(sk, skb);
+ 	}
+ 	if (!fastopen) {
+-		bool unlinked = inet_csk_reqsk_queue_drop(sk, req);
++		bool unlinked = inet_csk_reqsk_queue_drop(req->rsk_listener, req);
+ 
+ 		if (unlinked)
+ 			__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
+diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+index 65780cf993ea..b3878e610c2a 100644
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -2642,8 +2642,11 @@ int udp_v4_early_demux(struct sk_buff *skb)
+ 	skb->destructor = sock_efree;
+ 	dst = rcu_dereference(sk->sk_rx_dst);
+ 
+-	if (dst)
++	/* A dual-stack socket can cache an IPv6 dst. */
++	if (dst && dst->ops->family == AF_INET)
+ 		dst = dst_check(dst, 0);
++	else
++		dst = NULL;
+ 	if (dst) {
+ 		u32 itag = 0;
+ 
 diff --git a/net/ipv6/calipso.c b/net/ipv6/calipso.c
-index 2aeccea1ec19..0d7183183181 100644
+index 583c912ffe60..e7e85c2c1293 100644
 --- a/net/ipv6/calipso.c
 +++ b/net/ipv6/calipso.c
 @@ -1223,7 +1223,7 @@ static int calipso_req_setattr(struct request_sock *req,
@@ -6882,10 +8139,10 @@ index 2aeccea1ec19..0d7183183181 100644
  	kfree(new);
  }
 diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-index 53b79a83e0e5..3dc1f5765043 100644
+index fe192625c46b..7538d14d1729 100644
 --- a/net/ipv6/exthdrs.c
 +++ b/net/ipv6/exthdrs.c
-@@ -1244,7 +1244,7 @@ static void ipv6_renew_option(int renewtype,
+@@ -1305,7 +1305,7 @@ static void ipv6_renew_option(int renewtype,
   * not copied into the new set of options.
   *
   * The new set of options is allocated from the socket option memory
@@ -6894,7 +8151,7 @@ index 53b79a83e0e5..3dc1f5765043 100644
   */
  struct ipv6_txoptions *
  ipv6_renew_options(struct sock *sk, struct ipv6_txoptions *opt,
-@@ -1272,7 +1272,8 @@ ipv6_renew_options(struct sock *sk, struct ipv6_txoptions *opt,
+@@ -1333,7 +1333,8 @@ ipv6_renew_options(struct sock *sk, struct ipv6_txoptions *opt,
  		return NULL;
  
  	tot_len += sizeof(*opt2);
@@ -6930,10 +8187,10 @@ index ce3724f49e33..f5b6e25580e8 100644
  		len -= optlen;
  	}
 diff --git a/net/ipv6/icmp.c b/net/ipv6/icmp.c
-index e8325d9780e9..9ac91e473aa3 100644
+index fcfb0f79b07a..db9dffa592a1 100644
 --- a/net/ipv6/icmp.c
 +++ b/net/ipv6/icmp.c
-@@ -335,7 +335,6 @@ static void mip6_addr_swap(struct sk_buff *skb, const struct inet6_skb_parm *opt
+@@ -336,7 +336,6 @@ static void mip6_addr_swap(struct sk_buff *skb, const struct inet6_skb_parm *opt
  {
  	struct ipv6hdr *iph = ipv6_hdr(skb);
  	struct ipv6_destopt_hao *hao;
@@ -6941,7 +8198,7 @@ index e8325d9780e9..9ac91e473aa3 100644
  	int off;
  
  	if (opt->dsthao) {
-@@ -343,9 +342,12 @@ static void mip6_addr_swap(struct sk_buff *skb, const struct inet6_skb_parm *opt
+@@ -344,9 +343,12 @@ static void mip6_addr_swap(struct sk_buff *skb, const struct inet6_skb_parm *opt
  		if (likely(off >= 0)) {
  			hao = (struct ipv6_destopt_hao *)
  					(skb_network_header(skb) + off);
@@ -6958,10 +8215,10 @@ index e8325d9780e9..9ac91e473aa3 100644
  	}
  }
 diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index c8d975749c2b..904351c73e80 100644
+index bc6c02918ca7..0e5a49d81d5a 100644
 --- a/net/ipv6/ip6_output.c
 +++ b/net/ipv6/ip6_output.c
-@@ -1233,7 +1233,7 @@ EXPORT_SYMBOL_GPL(ip6_dst_lookup_flow);
+@@ -1257,7 +1257,7 @@ EXPORT_SYMBOL_GPL(ip6_dst_lookup_flow);
   *	@sk: socket which provides the dst cache and route info
   *	@fl6: flow to lookup
   *	@final_dst: final destination address for ipsec lookup
@@ -6970,7 +8227,7 @@ index c8d975749c2b..904351c73e80 100644
   *
   *	This function performs a route lookup on the given flow with the
   *	possibility of using the cached route in the socket if it is valid.
-@@ -1250,11 +1250,14 @@ struct dst_entry *ip6_sk_dst_lookup_flow(struct sock *sk, struct flowi6 *fl6,
+@@ -1274,11 +1274,14 @@ struct dst_entry *ip6_sk_dst_lookup_flow(struct sock *sk, struct flowi6 *fl6,
  					 const struct in6_addr *final_dst,
  					 bool connected)
  {
@@ -6990,7 +8247,7 @@ index c8d975749c2b..904351c73e80 100644
  	dst = ip6_dst_lookup_flow(sock_net(sk), sk, fl6, final_dst);
  	if (connected && !IS_ERR(dst))
 diff --git a/net/ipv6/mip6.c b/net/ipv6/mip6.c
-index 878fcec14949..c7793bb92fb2 100644
+index aeb35d26e474..a28ff5814da6 100644
 --- a/net/ipv6/mip6.c
 +++ b/net/ipv6/mip6.c
 @@ -211,9 +211,16 @@ static int mip6_destopt_reject(struct xfrm_state *x, struct sk_buff *skb,
@@ -7012,7 +8269,7 @@ index 878fcec14949..c7793bb92fb2 100644
  
  	stamp = skb_get_ktime(skb);
 diff --git a/net/ipv6/netfilter/ip6_tables.c b/net/ipv6/netfilter/ip6_tables.c
-index 9d5a2b4c6e2a..b805bcbfda00 100644
+index 6fdd00ac2f84..1ffd93f124a2 100644
 --- a/net/ipv6/netfilter/ip6_tables.c
 +++ b/net/ipv6/netfilter/ip6_tables.c
 @@ -442,11 +442,12 @@ mark_source_chains(const struct xt_table_info *newinfo,
@@ -7031,10 +8288,10 @@ index 9d5a2b4c6e2a..b805bcbfda00 100644
  					if (!xt_find_jump_offset(offsets, newpos,
  								 newinfo->number))
 diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 98e670e425f2..d54f0597006c 100644
+index 521ee189235d..28ae96e29a2f 100644
 --- a/net/ipv6/route.c
 +++ b/net/ipv6/route.c
-@@ -1089,6 +1089,12 @@ static void ip6_rt_init_dst(struct rt6_info *rt, const struct fib6_result *res)
+@@ -1094,6 +1094,12 @@ static void ip6_rt_init_dst(struct rt6_info *rt, const struct fib6_result *res)
  		return;
  	}
  
@@ -7047,7 +8304,7 @@ index 98e670e425f2..d54f0597006c 100644
  	rt->dst.error = 0;
  	rt->dst.output = ip6_output;
  
-@@ -1123,10 +1129,10 @@ static void ip6_rt_copy_init(struct rt6_info *rt, const struct fib6_result *res)
+@@ -1128,10 +1134,10 @@ static void ip6_rt_copy_init(struct rt6_info *rt, const struct fib6_result *res)
  	const struct net_device *dev = nh->fib_nh_dev;
  	struct fib6_info *f6i = res->f6i;
  
@@ -7059,7 +8316,7 @@ index 98e670e425f2..d54f0597006c 100644
  	rt->rt6i_flags = res->fib6_flags;
  	if (nh->fib_nh_gw_family) {
  		rt->rt6i_gateway = nh->fib_nh_gw6;
-@@ -3278,9 +3284,9 @@ static int ip6_route_check_nh(struct net *net,
+@@ -3389,9 +3395,9 @@ static int ip6_route_check_nh(struct net *net,
  			      struct net_device **_dev,
  			      struct inet6_dev **idev)
  {
@@ -7070,11 +8327,263 @@ index 98e670e425f2..d54f0597006c 100644
  	struct fib6_result res = {};
  	int err = -EHOSTUNREACH;
  
+diff --git a/net/ipv6/seg6_iptunnel.c b/net/ipv6/seg6_iptunnel.c
+index 2820e8a8dfee..2a6848ef7aa4 100644
+--- a/net/ipv6/seg6_iptunnel.c
++++ b/net/ipv6/seg6_iptunnel.c
+@@ -18,6 +18,7 @@
+ #include <net/ip6_fib.h>
+ #include <net/route.h>
+ #include <net/seg6.h>
++#include <net/dst_metadata.h>
+ #include <linux/seg6.h>
+ #include <linux/seg6_iptunnel.h>
+ #include <net/addrconf.h>
+@@ -58,6 +59,21 @@ static inline struct seg6_lwt *seg6_lwt_lwtunnel(struct lwtunnel_state *lwt)
+ 	return (struct seg6_lwt *)lwt->data;
+ }
+ 
++static bool seg6_skb_has_lwtstate(struct sk_buff *skb)
++{
++	struct dst_entry *dst;
++
++	if (unlikely(!skb_valid_dst(skb)))
++		return false;
++
++	dst = skb_dst(skb);
++	if (unlikely(!dst->lwtstate ||
++		     dst->lwtstate->type != LWTUNNEL_ENCAP_SEG6))
++		return false;
++
++	return true;
++}
++
+ static inline struct seg6_iptunnel_encap *
+ seg6_encap_lwtunnel(struct lwtunnel_state *lwt)
+ {
+@@ -537,6 +553,17 @@ static int seg6_input_core(struct net *net, struct sock *sk,
+ 	return err;
+ }
+ 
++static int seg6_input_core_nf(struct net *net, struct sock *sk,
++			      struct sk_buff *skb)
++{
++	if (unlikely(!seg6_skb_has_lwtstate(skb))) {
++		kfree_skb(skb);
++		return -EINVAL;
++	}
++
++	return seg6_input_core(net, sk, skb);
++}
++
+ static int seg6_input_nf(struct sk_buff *skb)
+ {
+ 	struct net_device *dev = skb_dst(skb)->dev;
+@@ -545,10 +572,10 @@ static int seg6_input_nf(struct sk_buff *skb)
+ 	switch (skb->protocol) {
+ 	case htons(ETH_P_IP):
+ 		return NF_HOOK(NFPROTO_IPV4, NF_INET_POST_ROUTING, net, NULL,
+-			       skb, NULL, dev, seg6_input_core);
++			       skb, NULL, dev, seg6_input_core_nf);
+ 	case htons(ETH_P_IPV6):
+ 		return NF_HOOK(NFPROTO_IPV6, NF_INET_POST_ROUTING, net, NULL,
+-			       skb, NULL, dev, seg6_input_core);
++			       skb, NULL, dev, seg6_input_core_nf);
+ 	}
+ 
+ 	return -EINVAL;
+@@ -623,6 +650,17 @@ static int seg6_output_core(struct net *net, struct sock *sk,
+ 	return err;
+ }
+ 
++static int seg6_output_core_nf(struct net *net, struct sock *sk,
++			       struct sk_buff *skb)
++{
++	if (unlikely(!seg6_skb_has_lwtstate(skb))) {
++		kfree_skb(skb);
++		return -EINVAL;
++	}
++
++	return seg6_output_core(net, sk, skb);
++}
++
+ static int seg6_output_nf(struct net *net, struct sock *sk, struct sk_buff *skb)
+ {
+ 	struct net_device *dev = skb_dst(skb)->dev;
+@@ -630,10 +668,10 @@ static int seg6_output_nf(struct net *net, struct sock *sk, struct sk_buff *skb)
+ 	switch (skb->protocol) {
+ 	case htons(ETH_P_IP):
+ 		return NF_HOOK(NFPROTO_IPV4, NF_INET_POST_ROUTING, net, sk, skb,
+-			       NULL, dev, seg6_output_core);
++			       NULL, dev, seg6_output_core_nf);
+ 	case htons(ETH_P_IPV6):
+ 		return NF_HOOK(NFPROTO_IPV6, NF_INET_POST_ROUTING, net, sk, skb,
+-			       NULL, dev, seg6_output_core);
++			       NULL, dev, seg6_output_core_nf);
+ 	}
+ 
+ 	return -EINVAL;
+diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+index de26ab96b43d..0c1423651a9a 100644
+--- a/net/ipv6/seg6_local.c
++++ b/net/ipv6/seg6_local.c
+@@ -23,6 +23,7 @@
+ #include <net/addrconf.h>
+ #include <net/ip6_route.h>
+ #include <net/dst_cache.h>
++#include <net/dst_metadata.h>
+ #include <net/ip_tunnels.h>
+ #ifdef CONFIG_IPV6_SEG6_HMAC
+ #include <net/seg6_hmac.h>
+@@ -150,6 +151,21 @@ static struct seg6_local_lwt *seg6_local_lwtunnel(struct lwtunnel_state *lwt)
+ 	return (struct seg6_local_lwt *)lwt->data;
+ }
+ 
++static bool seg6_local_skb_has_lwtstate(struct sk_buff *skb)
++{
++	struct dst_entry *dst;
++
++	if (unlikely(!skb_valid_dst(skb)))
++		return false;
++
++	dst = skb_dst(skb);
++	if (unlikely(!dst->lwtstate ||
++		     dst->lwtstate->type != LWTUNNEL_ENCAP_SEG6_LOCAL))
++		return false;
++
++	return true;
++}
++
+ static struct ipv6_sr_hdr *get_and_validate_srh(struct sk_buff *skb)
+ {
+ 	struct ipv6_sr_hdr *srh;
+@@ -428,6 +444,17 @@ static int input_action_end_dx6_finish(struct net *net, struct sock *sk,
+ 	return dst_input(skb);
+ }
+ 
++static int input_action_end_dx6_finish_nf(struct net *net, struct sock *sk,
++					  struct sk_buff *skb)
++{
++	if (unlikely(!seg6_local_skb_has_lwtstate(skb))) {
++		kfree_skb(skb);
++		return -EINVAL;
++	}
++
++	return input_action_end_dx6_finish(net, sk, skb);
++}
++
+ /* decapsulate and forward to specified nexthop */
+ static int input_action_end_dx6(struct sk_buff *skb,
+ 				struct seg6_local_lwt *slwt)
+@@ -448,7 +475,7 @@ static int input_action_end_dx6(struct sk_buff *skb,
+ 	if (static_branch_unlikely(&nf_hooks_lwtunnel_enabled))
+ 		return NF_HOOK(NFPROTO_IPV6, NF_INET_PRE_ROUTING,
+ 			       dev_net(skb->dev), NULL, skb, skb->dev,
+-			       NULL, input_action_end_dx6_finish);
++			       NULL, input_action_end_dx6_finish_nf);
+ 
+ 	return input_action_end_dx6_finish(dev_net(skb->dev), NULL, skb);
+ drop:
+@@ -482,6 +509,17 @@ static int input_action_end_dx4_finish(struct net *net, struct sock *sk,
+ 	return dst_input(skb);
+ }
+ 
++static int input_action_end_dx4_finish_nf(struct net *net, struct sock *sk,
++					  struct sk_buff *skb)
++{
++	if (unlikely(!seg6_local_skb_has_lwtstate(skb))) {
++		kfree_skb(skb);
++		return -EINVAL;
++	}
++
++	return input_action_end_dx4_finish(net, sk, skb);
++}
++
+ static int input_action_end_dx4(struct sk_buff *skb,
+ 				struct seg6_local_lwt *slwt)
+ {
+@@ -498,7 +536,7 @@ static int input_action_end_dx4(struct sk_buff *skb,
+ 	if (static_branch_unlikely(&nf_hooks_lwtunnel_enabled))
+ 		return NF_HOOK(NFPROTO_IPV4, NF_INET_PRE_ROUTING,
+ 			       dev_net(skb->dev), NULL, skb, skb->dev,
+-			       NULL, input_action_end_dx4_finish);
++			       NULL, input_action_end_dx4_finish_nf);
+ 
+ 	return input_action_end_dx4_finish(dev_net(skb->dev), NULL, skb);
+ drop:
+@@ -1122,6 +1160,17 @@ static int seg6_local_input_core(struct net *net, struct sock *sk,
+ 	return rc;
+ }
+ 
++static int seg6_local_input_core_nf(struct net *net, struct sock *sk,
++				    struct sk_buff *skb)
++{
++	if (unlikely(!seg6_local_skb_has_lwtstate(skb))) {
++		kfree_skb(skb);
++		return -EINVAL;
++	}
++
++	return seg6_local_input_core(net, sk, skb);
++}
++
+ static int seg6_local_input(struct sk_buff *skb)
+ {
+ 	if (skb->protocol != htons(ETH_P_IPV6)) {
+@@ -1132,7 +1181,7 @@ static int seg6_local_input(struct sk_buff *skb)
+ 	if (static_branch_unlikely(&nf_hooks_lwtunnel_enabled))
+ 		return NF_HOOK(NFPROTO_IPV6, NF_INET_LOCAL_IN,
+ 			       dev_net(skb->dev), NULL, skb, skb->dev, NULL,
+-			       seg6_local_input_core);
++			       seg6_local_input_core_nf);
+ 
+ 	return seg6_local_input_core(dev_net(skb->dev), NULL, skb);
+ }
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index c950d4907cd6..4303d46fd405 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -571,8 +571,8 @@ static int tcp_v6_send_synack(const struct sock *sk, struct dst_entry *dst,
+ 
+ static void tcp_v6_reqsk_destructor(struct request_sock *req)
+ {
+-	kfree(inet_rsk(req)->ipv6_opt);
+-	kfree_skb(inet_rsk(req)->pktopts);
++	kfree_rcu(inet_rsk(req)->ipv6_opt, rcu);
++	consume_skb(inet_rsk(req)->pktopts);
+ }
+ 
+ #ifdef CONFIG_TCP_MD5SIG
+@@ -1582,7 +1582,7 @@ static int tcp_v6_do_rcv(struct sock *sk, struct sk_buff *skb)
+ 		}
+ 	}
+ 
+-	kfree_skb(opt_skb);
++	consume_skb(opt_skb);
+ 	return 0;
+ }
+ 
+diff --git a/net/ipv6/udp.c b/net/ipv6/udp.c
+index 21f34a3a4e8e..46b98f46dca3 100644
+--- a/net/ipv6/udp.c
++++ b/net/ipv6/udp.c
+@@ -1108,8 +1108,11 @@ void udp_v6_early_demux(struct sk_buff *skb)
+ 	skb->destructor = sock_efree;
+ 	dst = rcu_dereference(sk->sk_rx_dst);
+ 
+-	if (dst)
++	/* A dual-stack socket can cache an IPv4 dst. */
++	if (dst && dst->ops->family == AF_INET6)
+ 		dst = dst_check(dst, sk->sk_rx_dst_cookie);
++	else
++		dst = NULL;
+ 	if (dst) {
+ 		/* set noref for now.
+ 		 * any place which wants to hold dst has to call
 diff --git a/net/iucv/af_iucv.c b/net/iucv/af_iucv.c
-index 034c4c79b898..c21a0326951f 100644
+index 8247f1f6c20b..b4238fbac2d1 100644
 --- a/net/iucv/af_iucv.c
 +++ b/net/iucv/af_iucv.c
-@@ -2065,11 +2065,20 @@ static int afiucv_hs_rcv(struct sk_buff *skb, struct net_device *dev,
+@@ -2067,11 +2067,20 @@ static int afiucv_hs_rcv(struct sk_buff *skb, struct net_device *dev,
  	int err = NET_RX_SUCCESS;
  	char nullstring[8];
  
@@ -7096,10 +8605,10 @@ index 034c4c79b898..c21a0326951f 100644
  	EBCASC(trans_hdr->destAppName, sizeof(trans_hdr->destAppName));
  	EBCASC(trans_hdr->destUserID, sizeof(trans_hdr->destUserID));
 diff --git a/net/mac80211/ibss.c b/net/mac80211/ibss.c
-index 936b688430e7..3ce6e658cdbf 100644
+index 13fa4d64a84d..3f8a40f6118b 100644
 --- a/net/mac80211/ibss.c
 +++ b/net/mac80211/ibss.c
-@@ -713,6 +713,7 @@ static void ieee80211_ibss_disconnect(struct ieee80211_sub_if_data *sdata)
+@@ -706,6 +706,7 @@ static void ieee80211_ibss_disconnect(struct ieee80211_sub_if_data *sdata)
  		spin_unlock_bh(&ifibss->incomplete_lock);
  
  		sta_info_free(local, sta);
@@ -7107,7 +8616,7 @@ index 936b688430e7..3ce6e658cdbf 100644
  		spin_lock_bh(&ifibss->incomplete_lock);
  	}
  	spin_unlock_bh(&ifibss->incomplete_lock);
-@@ -1242,9 +1243,18 @@ void ieee80211_ibss_rx_no_sta(struct ieee80211_sub_if_data *sdata,
+@@ -1235,9 +1236,18 @@ void ieee80211_ibss_rx_no_sta(struct ieee80211_sub_if_data *sdata,
  	scan_width = cfg80211_chandef_to_scan_width(&chanctx_conf->def);
  	rcu_read_unlock();
  
@@ -7127,7 +8636,7 @@ index 936b688430e7..3ce6e658cdbf 100644
  
  	/* make sure mandatory rates are always added */
  	sband = local->hw.wiphy->bands[band];
-@@ -1703,8 +1713,13 @@ void ieee80211_ibss_work(struct ieee80211_sub_if_data *sdata)
+@@ -1701,8 +1711,13 @@ void ieee80211_ibss_work(struct ieee80211_sub_if_data *sdata)
  		list_del(&sta->list);
  		spin_unlock_bh(&ifibss->incomplete_lock);
  
@@ -7144,10 +8653,10 @@ index 936b688430e7..3ce6e658cdbf 100644
  	}
  	spin_unlock_bh(&ifibss->incomplete_lock);
 diff --git a/net/mac80211/ieee80211_i.h b/net/mac80211/ieee80211_i.h
-index 04ccf036783b..99179aaa6394 100644
+index 9769aaa181e7..fbde31edda5d 100644
 --- a/net/mac80211/ieee80211_i.h
 +++ b/net/mac80211/ieee80211_i.h
-@@ -592,6 +592,7 @@ struct ieee80211_if_ibss {
+@@ -596,6 +596,7 @@ struct ieee80211_if_ibss {
  
  	spinlock_t incomplete_lock;
  	struct list_head incomplete_stations;
@@ -7155,7 +8664,7 @@ index 04ccf036783b..99179aaa6394 100644
  
  	enum {
  		IEEE80211_IBSS_MLME_SEARCH,
-@@ -606,6 +607,7 @@ struct ieee80211_if_ibss {
+@@ -610,6 +611,7 @@ struct ieee80211_if_ibss {
   * @wrkq_flags: OCB deferred task action
   * @incomplete_lock: delayed STA insertion lock
   * @incomplete_stations: list of STAs waiting for delayed insertion
@@ -7163,7 +8672,7 @@ index 04ccf036783b..99179aaa6394 100644
   * @joined: indication if the interface is connected to an OCB network
   */
  struct ieee80211_if_ocb {
-@@ -614,6 +616,7 @@ struct ieee80211_if_ocb {
+@@ -618,6 +620,7 @@ struct ieee80211_if_ocb {
  
  	spinlock_t incomplete_lock;
  	struct list_head incomplete_stations;
@@ -7172,7 +8681,7 @@ index 04ccf036783b..99179aaa6394 100644
  	bool joined;
  };
 diff --git a/net/mac80211/ocb.c b/net/mac80211/ocb.c
-index 736e5c08bfd7..d862859fb159 100644
+index 6688b1dd8aaa..b496424f818d 100644
 --- a/net/mac80211/ocb.c
 +++ b/net/mac80211/ocb.c
 @@ -71,9 +71,18 @@ void ieee80211_ocb_rx_no_sta(struct ieee80211_sub_if_data *sdata,
@@ -7220,10 +8729,10 @@ index 736e5c08bfd7..d862859fb159 100644
  	}
  	spin_unlock_bh(&ifocb->incomplete_lock);
 diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index fd2887004689..e80ca7024479 100644
+index 4e25a7af7d86..11cf2fa8d1f6 100644
 --- a/net/mac80211/tx.c
 +++ b/net/mac80211/tx.c
-@@ -2400,6 +2400,12 @@ netdev_tx_t ieee80211_monitor_start_xmit(struct sk_buff *skb,
+@@ -2424,6 +2424,12 @@ netdev_tx_t ieee80211_monitor_start_xmit(struct sk_buff *skb,
  	/* remove the injection radiotap header */
  	skb_pull(skb, len_rthdr);
  
@@ -7236,6 +8745,73 @@ index fd2887004689..e80ca7024479 100644
  	ieee80211_xmit(sdata, NULL, skb);
  	rcu_read_unlock();
  
+diff --git a/net/mctp/af_mctp.c b/net/mctp/af_mctp.c
+index 61476eb6aac7..19a4be43f2a8 100644
+--- a/net/mctp/af_mctp.c
++++ b/net/mctp/af_mctp.c
+@@ -148,7 +148,7 @@ static int mctp_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
+ 	u8 type;
+ 	int rc;
+ 
+-	if (flags & ~(MSG_DONTWAIT | MSG_TRUNC | MSG_PEEK))
++	if (flags & ~(MSG_DONTWAIT | MSG_TRUNC | MSG_PEEK | MSG_CMSG_COMPAT))
+ 		return -EOPNOTSUPP;
+ 
+ 	skb = skb_recv_datagram(sk, flags, flags & MSG_DONTWAIT, &rc);
+diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+index 28bdff9ee8e3..cc6d43ca7072 100644
+--- a/net/mptcp/options.c
++++ b/net/mptcp/options.c
+@@ -1093,9 +1093,9 @@ static void ack_update_msk(struct mptcp_sock *msk,
+ 			   struct sock *ssk,
+ 			   struct mptcp_options_received *mp_opt)
+ {
+-	u64 new_wnd_end, new_snd_una, snd_nxt = READ_ONCE(msk->snd_nxt);
++	u64 new_wnd_end, new_snd_una, old_snd_una;
+ 	struct sock *sk = (struct sock *)msk;
+-	u64 old_snd_una;
++	u64 snd_nxt;
+ 
+ 	mptcp_data_lock(sk);
+ 
+@@ -1104,10 +1104,14 @@ static void ack_update_msk(struct mptcp_sock *msk,
+ 	 * more dangerous than missing an ack
+ 	 */
+ 	old_snd_una = msk->snd_una;
++	snd_nxt = READ_ONCE(msk->snd_nxt);
+ 	new_snd_una = mptcp_expand_seq(old_snd_una, mp_opt->data_ack, mp_opt->ack64);
+ 
+-	/* ACK for data not even sent yet? Ignore.*/
+-	if (unlikely(after64(new_snd_una, snd_nxt)))
++	/* The active-open state sync can defer the snd_nxt update. Do not
++	 * accept an ACK against a reversed interval, or beyond snd_nxt.
++	 */
++	if (unlikely(before64(snd_nxt, old_snd_una) ||
++		     after64(new_snd_una, snd_nxt)))
+ 		new_snd_una = old_snd_una;
+ 
+ 	new_wnd_end = new_snd_una + tcp_sk(ssk)->snd_wnd;
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 2f18dcb8d034..f1122038d17c 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -2834,6 +2834,16 @@ static void mptcp_close(struct sock *sk, long timeout)
+ 	sk->sk_shutdown = SHUTDOWN_MASK;
+ 
+ 	if ((1 << sk->sk_state) & (TCPF_LISTEN | TCPF_CLOSE)) {
++		struct sock *ssk = mptcp_sk(sk)->first;
++
++		if (ssk) {
++			lock_sock_nested(ssk, SINGLE_DEPTH_NESTING);
++			if (ssk->sk_state == TCP_LISTEN) {
++				tcp_set_state(ssk, TCP_CLOSE);
++				inet_csk_listen_stop(ssk);
++			}
++			release_sock(ssk);
++		}
+ 		inet_sk_state_store(sk, TCP_CLOSE);
+ 		goto cleanup;
+ 	}
 diff --git a/net/netfilter/ipvs/ip_vs_app.c b/net/netfilter/ipvs/ip_vs_app.c
 index f9132b359f0c..62b4f451aa56 100644
 --- a/net/netfilter/ipvs/ip_vs_app.c
@@ -7250,10 +8826,10 @@ index f9132b359f0c..62b4f451aa56 100644
  		/* decrease the module use count */
  		ip_vs_use_count_dec();
 diff --git a/net/netfilter/ipvs/ip_vs_core.c b/net/netfilter/ipvs/ip_vs_core.c
-index a49dd1a2ed08..7dbe82de7ef3 100644
+index a28713ef68dd..26fbd6b301e4 100644
 --- a/net/netfilter/ipvs/ip_vs_core.c
 +++ b/net/netfilter/ipvs/ip_vs_core.c
-@@ -2436,12 +2436,12 @@ static int __net_init __ip_vs_init(struct net *net)
+@@ -2424,12 +2424,12 @@ static int __net_init __ip_vs_init(struct net *net)
  	if (ip_vs_estimator_net_init(ipvs) < 0)
  		goto estimator_fail;
  
@@ -7269,7 +8845,7 @@ index a49dd1a2ed08..7dbe82de7ef3 100644
  	if (ip_vs_app_net_init(ipvs) < 0)
  		goto app_fail;
  
-@@ -2461,10 +2461,10 @@ static int __net_init __ip_vs_init(struct net *net)
+@@ -2449,10 +2449,10 @@ static int __net_init __ip_vs_init(struct net *net)
  conn_fail:
  	ip_vs_app_net_cleanup(ipvs);
  app_fail:
@@ -7282,7 +8858,7 @@ index a49dd1a2ed08..7dbe82de7ef3 100644
  	ip_vs_estimator_net_cleanup(ipvs);
  estimator_fail:
  	net->ipvs = NULL;
-@@ -2481,8 +2481,8 @@ static void __net_exit __ip_vs_cleanup_batch(struct list_head *net_list)
+@@ -2469,8 +2469,8 @@ static void __net_exit __ip_vs_cleanup_batch(struct list_head *net_list)
  		ipvs = net_ipvs(net);
  		ip_vs_conn_net_cleanup(ipvs);
  		ip_vs_app_net_cleanup(ipvs);
@@ -7293,10 +8869,10 @@ index a49dd1a2ed08..7dbe82de7ef3 100644
  		IP_VS_DBG(2, "ipvs netns %d released\n", ipvs->gen);
  		net->ipvs = NULL;
 diff --git a/net/netfilter/nf_conntrack_helper.c b/net/netfilter/nf_conntrack_helper.c
-index 24f3f8d5e699..5ce70eb904d2 100644
+index b5f4bfc60f89..0688428f4d2b 100644
 --- a/net/netfilter/nf_conntrack_helper.c
 +++ b/net/netfilter/nf_conntrack_helper.c
-@@ -456,6 +456,18 @@ static bool expect_iter_me(struct nf_conntrack_expect *exp, void *data)
+@@ -457,6 +457,18 @@ static bool expect_iter_me(struct nf_conntrack_expect *exp, void *data)
  	return this == me;
  }
  
@@ -7315,7 +8891,7 @@ index 24f3f8d5e699..5ce70eb904d2 100644
  void nf_conntrack_helper_unregister(struct nf_conntrack_helper *me)
  {
  	mutex_lock(&nf_ct_helper_mutex);
-@@ -468,13 +480,7 @@ void nf_conntrack_helper_unregister(struct nf_conntrack_helper *me)
+@@ -469,13 +481,7 @@ void nf_conntrack_helper_unregister(struct nf_conntrack_helper *me)
  	 */
  	synchronize_rcu();
  
@@ -7368,11 +8944,71 @@ index acd73f717a08..1cd5341ad1ce 100644
  	newrange.flags		= range->flags | NF_NAT_RANGE_MAP_IPS;
  	newrange.min_addr.in6	= src;
  	newrange.max_addr.in6	= src;
+diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
+index c12b2ded6519..fa258466b52c 100644
+--- a/net/netfilter/nf_tables_api.c
++++ b/net/netfilter/nf_tables_api.c
+@@ -521,16 +521,6 @@ static int nft_delrule(struct nft_ctx *ctx, struct nft_rule *rule)
+ 	if (trans == NULL)
+ 		return -ENOMEM;
+ 
+-	if (ctx->chain->flags & NFT_CHAIN_HW_OFFLOAD) {
+-		flow = nft_flow_rule_create(ctx->net, rule);
+-		if (IS_ERR(flow)) {
+-			nft_trans_destroy(trans);
+-			return PTR_ERR(flow);
+-		}
+-
+-		nft_trans_flow_rule(trans) = flow;
+-	}
+-
+ 	err = nf_tables_delrule_deactivate(ctx, rule);
+ 	if (err < 0) {
+ 		nft_trans_destroy(trans);
+@@ -538,6 +528,14 @@ static int nft_delrule(struct nft_ctx *ctx, struct nft_rule *rule)
+ 	}
+ 	nft_rule_expr_deactivate(ctx, rule, NFT_TRANS_PREPARE);
+ 
++	if (ctx->chain->flags & NFT_CHAIN_HW_OFFLOAD) {
++		flow = nft_flow_rule_create(ctx->net, rule);
++		if (IS_ERR(flow))
++			return PTR_ERR(flow);
++
++		nft_trans_flow_rule(trans) = flow;
++	}
++
+ 	return 0;
+ }
+ 
+@@ -3805,8 +3803,7 @@ static int nf_tables_newrule(struct sk_buff *skb, const struct nfnl_info *info,
+ err_destroy_flow_rule:
+ 	nft_use_dec_restore(&chain->use);
+ err_destroy_flow:
+-	if (flow)
+-		nft_flow_rule_destroy(flow);
++	nft_flow_rule_destroy(flow);
+ err_release_rule:
+ 	nft_rule_expr_deactivate(&ctx, rule, NFT_TRANS_PREPARE_ERROR);
+ 	nf_tables_rule_destroy(&ctx, rule);
+diff --git a/net/netfilter/nf_tables_offload.c b/net/netfilter/nf_tables_offload.c
+index 27907fa6f157..6c91cba23d13 100644
+--- a/net/netfilter/nf_tables_offload.c
++++ b/net/netfilter/nf_tables_offload.c
+@@ -147,6 +147,9 @@ void nft_flow_rule_destroy(struct nft_flow_rule *flow)
+ 	struct flow_action_entry *entry;
+ 	int i;
+ 
++	if (!flow)
++		return;
++
+ 	flow_action_for_each(i, entry, &flow->rule->action) {
+ 		switch (entry->id) {
+ 		case FLOW_ACTION_REDIRECT:
 diff --git a/net/netfilter/nft_ct.c b/net/netfilter/nft_ct.c
-index 5e4ea0f800d2..f947c95b6b22 100644
+index 4e723257f356..4a130c45d4f2 100644
 --- a/net/netfilter/nft_ct.c
 +++ b/net/netfilter/nft_ct.c
-@@ -1181,11 +1181,91 @@ struct nft_ct_expect_obj {
+@@ -1184,11 +1184,91 @@ struct nft_ct_expect_obj {
  	u32		timeout;
  };
  
@@ -7464,7 +9100,7 @@ index 5e4ea0f800d2..f947c95b6b22 100644
  
  	if (!tb[NFTA_CT_EXPECT_L4PROTO] ||
  	    !tb[NFTA_CT_EXPECT_DPORT] ||
-@@ -1221,15 +1301,18 @@ static int nft_ct_expect_obj_init(const struct nft_ctx *ctx,
+@@ -1224,15 +1304,18 @@ static int nft_ct_expect_obj_init(const struct nft_ctx *ctx,
  		return -EOPNOTSUPP;
  	}
  
@@ -7485,7 +9121,7 @@ index 5e4ea0f800d2..f947c95b6b22 100644
  {
  	nf_ct_netns_put(ctx->net, ctx->family);
  }
-@@ -1242,7 +1325,7 @@ static int nft_ct_expect_obj_dump(struct sk_buff *skb,
+@@ -1245,7 +1328,7 @@ static int nft_ct_expect_obj_dump(struct sk_buff *skb,
  	if (nla_put_be16(skb, NFTA_CT_EXPECT_L3PROTO, htons(priv->l3num)) ||
  	    nla_put_u8(skb, NFTA_CT_EXPECT_L4PROTO, priv->l4proto) ||
  	    nla_put_be16(skb, NFTA_CT_EXPECT_DPORT, priv->dport) ||
@@ -7494,7 +9130,7 @@ index 5e4ea0f800d2..f947c95b6b22 100644
  	    nla_put_u8(skb, NFTA_CT_EXPECT_SIZE, priv->size))
  		return -1;
  
-@@ -1254,11 +1337,9 @@ static void nft_ct_expect_obj_eval(struct nft_object *obj,
+@@ -1257,11 +1340,9 @@ static void nft_ct_expect_obj_eval(struct nft_object *obj,
  				   const struct nft_pktinfo *pkt)
  {
  	const struct nft_ct_expect_obj *priv = nft_obj_data(obj);
@@ -7507,7 +9143,7 @@ index 5e4ea0f800d2..f947c95b6b22 100644
  	struct nf_conn *ct;
  
  	ct = nf_ct_get(pkt->skb, &ctinfo);
-@@ -1266,38 +1347,28 @@ static void nft_ct_expect_obj_eval(struct nft_object *obj,
+@@ -1269,38 +1350,28 @@ static void nft_ct_expect_obj_eval(struct nft_object *obj,
  		regs->verdict.code = NFT_BREAK;
  		return;
  	}
@@ -7557,7 +9193,7 @@ index 5e4ea0f800d2..f947c95b6b22 100644
  }
  
  static const struct nla_policy nft_ct_expect_policy[NFTA_CT_EXPECT_MAX + 1] = {
-@@ -1377,6 +1448,7 @@ static void __exit nft_ct_module_exit(void)
+@@ -1380,6 +1451,7 @@ static void __exit nft_ct_module_exit(void)
  	nft_unregister_obj(&nft_ct_helper_obj_type);
  	nft_unregister_expr(&nft_notrack_type);
  	nft_unregister_expr(&nft_ct_type);
@@ -7628,10 +9264,10 @@ index f3b6a7b554f8..5dde9cc1a609 100644
  
  	sg_set_page(rm->atomic.op_sg, page, 8, offset_in_page(args->local_addr));
 diff --git a/net/sched/act_ife.c b/net/sched/act_ife.c
-index 757b116cf2f3..62526b8d5d0f 100644
+index 2dccad61e23b..8934f3a8edf7 100644
 --- a/net/sched/act_ife.c
 +++ b/net/sched/act_ife.c
-@@ -49,8 +49,7 @@ int ife_encode_meta_u16(u16 metaval, void *skbdata, struct tcf_meta_info *mi)
+@@ -48,8 +48,7 @@ int ife_encode_meta_u16(u16 metaval, void *skbdata, struct tcf_meta_info *mi)
  		edata = *(u16 *)mi->metaval;
  	else if (metaval)
  		edata = metaval;
@@ -7641,7 +9277,7 @@ index 757b116cf2f3..62526b8d5d0f 100644
  		return 0;
  
  	edata = htons(edata);
-@@ -93,8 +92,7 @@ int ife_encode_meta_u32(u32 metaval, void *skbdata, struct tcf_meta_info *mi)
+@@ -92,8 +91,7 @@ int ife_encode_meta_u32(u32 metaval, void *skbdata, struct tcf_meta_info *mi)
  		edata = *(u32 *)mi->metaval;
  	else if (metaval)
  		edata = metaval;
@@ -7680,10 +9316,10 @@ index 9057d4f2ee5c..24c81f9ffb71 100644
  	if (m->slaves) {
  		if (m->dev->flags & IFF_UP) {
 diff --git a/net/sctp/sm_make_chunk.c b/net/sctp/sm_make_chunk.c
-index de17f6ef1540..e6c7415f9103 100644
+index c15d62ad2475..021d09d12797 100644
 --- a/net/sctp/sm_make_chunk.c
 +++ b/net/sctp/sm_make_chunk.c
-@@ -2845,7 +2845,6 @@ struct sctp_chunk *sctp_make_asconf_update_ip(struct sctp_association *asoc,
+@@ -2891,7 +2891,6 @@ struct sctp_chunk *sctp_make_asconf_update_ip(struct sctp_association *asoc,
  	int addr_param_len = 0;
  	union sctp_addr *addr;
  	int totallen = 0, i;
@@ -7691,7 +9327,7 @@ index de17f6ef1540..e6c7415f9103 100644
  	struct sctp_af *af;
  	void *addr_buf;
  
-@@ -2860,16 +2859,21 @@ struct sctp_chunk *sctp_make_asconf_update_ip(struct sctp_association *asoc,
+@@ -2906,16 +2905,21 @@ struct sctp_chunk *sctp_make_asconf_update_ip(struct sctp_association *asoc,
  		totallen += addr_param_len;
  
  		addr_buf += af->sockaddr_len;
@@ -7723,7 +9359,7 @@ index de17f6ef1540..e6c7415f9103 100644
  	}
  
  	/* Create an asconf chunk with the required length. */
-@@ -2892,7 +2896,7 @@ struct sctp_chunk *sctp_make_asconf_update_ip(struct sctp_association *asoc,
+@@ -2938,7 +2942,7 @@ struct sctp_chunk *sctp_make_asconf_update_ip(struct sctp_association *asoc,
  
  		addr_buf += af->sockaddr_len;
  	}
@@ -7732,7 +9368,7 @@ index de17f6ef1540..e6c7415f9103 100644
  		addr = asoc->asconf_addr_del_pending;
  		af = sctp_get_af_specific(addr->v4.sin_family);
  		addr_param_len = af->to_addr_param(addr, &addr_param);
-@@ -3135,9 +3139,12 @@ static __be16 sctp_process_asconf_param(struct sctp_association *asoc,
+@@ -3181,9 +3185,12 @@ static __be16 sctp_process_asconf_param(struct sctp_association *asoc,
  		 * packet MUST be deleted.
  		 */
  		if (af->is_any(&addr)) {
@@ -7748,7 +9384,7 @@ index de17f6ef1540..e6c7415f9103 100644
  			return SCTP_ERROR_NO_ERROR;
  		}
  
-@@ -3150,13 +3157,9 @@ static __be16 sctp_process_asconf_param(struct sctp_association *asoc,
+@@ -3196,13 +3203,9 @@ static __be16 sctp_process_asconf_param(struct sctp_association *asoc,
  		if (!peer)
  			return SCTP_ERROR_DNS_FAILED;
  
@@ -7765,10 +9401,10 @@ index de17f6ef1540..e6c7415f9103 100644
  	case SCTP_PARAM_SET_PRIMARY:
  		/* ADDIP Section 4.2.4
 diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
-index 759e73919e95..ba9216c469ea 100644
+index aec07ab9b951..bc1a812510eb 100644
 --- a/net/sctp/sm_statefuns.c
 +++ b/net/sctp/sm_statefuns.c
-@@ -1093,9 +1093,11 @@ enum sctp_disposition sctp_sf_send_reconf(struct net *net,
+@@ -1100,9 +1100,11 @@ enum sctp_disposition sctp_sf_send_reconf(struct net *net,
  		return SCTP_DISPOSITION_DELETE_TCB;
  	}
  
@@ -7783,7 +9419,7 @@ index 759e73919e95..ba9216c469ea 100644
  	sctp_add_cmd_sf(commands, SCTP_CMD_STRIKE, SCTP_TRANSPORT(transport));
  
  	return SCTP_DISPOSITION_CONSUME;
-@@ -6048,9 +6050,11 @@ enum sctp_disposition sctp_sf_t4_timer_expire(
+@@ -6147,9 +6149,11 @@ enum sctp_disposition sctp_sf_t4_timer_expire(
  	 * chunk, it MUST be the same (including its serial number) as the last
  	 * ASCONF sent.
  	 */
@@ -7799,7 +9435,7 @@ index 759e73919e95..ba9216c469ea 100644
  	/* ADDIP 4.1 B5) Restart the T-4 RTO timer. Note that if a different
  	 * destination is selected, then the RTO used will be that of the new
 diff --git a/net/sctp/socket.c b/net/sctp/socket.c
-index 74031d3e064a..4e9c069318ef 100644
+index cb2c20152095..2f61515125df 100644
 --- a/net/sctp/socket.c
 +++ b/net/sctp/socket.c
 @@ -806,7 +806,6 @@ static int sctp_send_asconf_del_ip(struct sock		*sk,
@@ -7920,10 +9556,10 @@ index e3aad75cb11d..c25e7492752b 100644
  
  	sctp_intl_reap_ordered(ulpq, sid);
 diff --git a/net/socket.c b/net/socket.c
-index eb157ea2a3ef..8897e45da29c 100644
+index 0c87e99c8e69..5c9cf3f0a2a9 100644
 --- a/net/socket.c
 +++ b/net/socket.c
-@@ -2361,8 +2361,6 @@ static int ____sys_sendmsg(struct socket *sock, struct msghdr *msg_sys,
+@@ -2428,8 +2428,6 @@ static int ____sys_sendmsg(struct socket *sock, struct msghdr *msg_sys,
  	}
  	msg_sys->msg_flags = flags;
  
@@ -7932,7 +9568,7 @@ index eb157ea2a3ef..8897e45da29c 100644
  	/*
  	 * If this is sendmmsg() and current destination address is same as
  	 * previously succeeded address, omit asking LSM's decision.
-@@ -2426,6 +2424,9 @@ static int ___sys_sendmsg(struct socket *sock, struct user_msghdr __user *msg,
+@@ -2493,6 +2491,9 @@ static int ___sys_sendmsg(struct socket *sock, struct user_msghdr __user *msg,
  
  	msg_sys->msg_name = &address;
  
@@ -7942,7 +9578,7 @@ index eb157ea2a3ef..8897e45da29c 100644
  	err = sendmsg_copy_msghdr(msg_sys, msg, flags, &iov);
  	if (err < 0)
  		return err;
-@@ -2589,9 +2590,6 @@ static int ____sys_recvmsg(struct socket *sock, struct msghdr *msg_sys,
+@@ -2656,9 +2657,6 @@ static int ____sys_recvmsg(struct socket *sock, struct msghdr *msg_sys,
  	/* We assume all kernel code knows the size of sockaddr_storage */
  	msg_sys->msg_namelen = 0;
  
@@ -7952,7 +9588,7 @@ index eb157ea2a3ef..8897e45da29c 100644
  	if (unlikely(nosec))
  		err = sock_recvmsg_nosec(sock, msg_sys, flags);
  	else
-@@ -2633,6 +2631,9 @@ static int ___sys_recvmsg(struct socket *sock, struct user_msghdr __user *msg,
+@@ -2700,6 +2698,9 @@ static int ___sys_recvmsg(struct socket *sock, struct user_msghdr __user *msg,
  	struct sockaddr __user *uaddr;
  	ssize_t err;
  
@@ -7963,10 +9599,10 @@ index eb157ea2a3ef..8897e45da29c 100644
  	if (err < 0)
  		return err;
 diff --git a/net/sunrpc/clnt.c b/net/sunrpc/clnt.c
-index 0a4b4870c4d9..7205c6cdd766 100644
+index 48ffdd419253..799b61a1be01 100644
 --- a/net/sunrpc/clnt.c
 +++ b/net/sunrpc/clnt.c
-@@ -627,6 +627,8 @@ static struct rpc_clnt *__rpc_clone_client(struct rpc_create_args *args,
+@@ -638,6 +638,8 @@ static struct rpc_clnt *__rpc_clone_client(struct rpc_create_args *args,
  	}
  	args->servername = xprt->servername;
  	args->nodename = clnt->cl_nodename;
@@ -7975,8 +9611,25 @@ index 0a4b4870c4d9..7205c6cdd766 100644
  
  	new = rpc_new_client(args, xps, xprt, clnt);
  	if (IS_ERR(new))
+@@ -1082,7 +1084,7 @@ void rpc_task_set_transport(struct rpc_task *task, struct rpc_clnt *clnt)
+ 		      (task->tk_flags & RPC_TASK_MOVEABLE)))
+ 			return;
+ 		xprt_release(task);
+-		xprt_put(task->tk_xprt);
++		rpc_task_release_xprt(clnt, task->tk_xprt);
+ 	}
+ 	if (task->tk_flags & RPC_TASK_NO_ROUND_ROBIN)
+ 		task->tk_xprt = rpc_task_get_first_xprt(clnt);
+@@ -2129,6 +2131,7 @@ call_connect_status(struct rpc_task *task)
+ 
+ 				xprt_release(task);
+ 				value = atomic_long_dec_return(&xprt->queuelen);
++				atomic_long_dec(&xps->xps_queuelen);
+ 				if (value == 0)
+ 					rpc_xprt_switch_remove_xprt(xps, saved);
+ 				xprt_put(saved);
 diff --git a/net/sunrpc/rpc_pipe.c b/net/sunrpc/rpc_pipe.c
-index a3545ecf9a6e..9519aea4bc60 100644
+index 35588f0afa86..248fa843efc8 100644
 --- a/net/sunrpc/rpc_pipe.c
 +++ b/net/sunrpc/rpc_pipe.c
 @@ -190,6 +190,7 @@ rpc_close_pipes(struct inode *inode)
@@ -7988,10 +9641,10 @@ index a3545ecf9a6e..9519aea4bc60 100644
  }
  
 diff --git a/net/tipc/bearer.c b/net/tipc/bearer.c
-index fe56328d4ff4..76fbb3b8f8c6 100644
+index e72318f1a418..58544cc62fef 100644
 --- a/net/tipc/bearer.c
 +++ b/net/tipc/bearer.c
-@@ -277,17 +277,50 @@ static int tipc_enable_bearer(struct net *net, const char *name,
+@@ -287,17 +287,50 @@ static int tipc_enable_bearer(struct net *net, const char *name,
  	bearer_id = MAX_BEARERS;
  	i = MAX_BEARERS;
  	while (i-- != 0) {
@@ -8043,10 +9696,10 @@ index fe56328d4ff4..76fbb3b8f8c6 100644
  		    (++with_this_prio > 2)) {
  			pr_warn("Bearer <%s>: already 2 bearers with priority %u\n",
 diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-index c2344a46dddd..d8f29e597692 100644
+index 37e92d1386e2..35a390aa964e 100644
 --- a/net/tls/tls_sw.c
 +++ b/net/tls/tls_sw.c
-@@ -408,7 +408,8 @@ int tls_tx_records(struct sock *sk, int flags)
+@@ -433,7 +433,8 @@ int tls_tx_records(struct sock *sk, int flags)
  
  	/* Tx all ready records */
  	list_for_each_entry_safe(rec, tmp, &ctx->tx_list, list) {
@@ -8056,7 +9709,7 @@ index c2344a46dddd..d8f29e597692 100644
  			if (flags == -1)
  				tx_flags = rec->tx_flags;
  			else
-@@ -472,8 +473,14 @@ static void tls_encrypt_done(struct crypto_async_request *req, int err)
+@@ -498,8 +499,14 @@ static void tls_encrypt_done(struct crypto_async_request *req, int err)
  	if (rec) {
  		struct tls_rec *first_rec;
  
@@ -8073,7 +9726,7 @@ index c2344a46dddd..d8f29e597692 100644
  
  		/* If received record is at head of tx_list, schedule tx */
  		first_rec = list_first_entry(&ctx->tx_list,
-@@ -2532,7 +2539,8 @@ int tls_set_sw_offload(struct sock *sk, struct tls_context *ctx, int tx)
+@@ -2560,7 +2567,8 @@ int tls_set_sw_offload(struct sock *sk, struct tls_context *ctx, int tx)
  		}
  	}
  
@@ -8084,10 +9737,10 @@ index c2344a46dddd..d8f29e597692 100644
  	rc = crypto_aead_setkey(*aead, key, keysize);
  
 diff --git a/net/wireless/scan.c b/net/wireless/scan.c
-index c798991714d8..b308a75ee95e 100644
+index bd1f702edada..71b27a3dad14 100644
 --- a/net/wireless/scan.c
 +++ b/net/wireless/scan.c
-@@ -2104,6 +2104,7 @@ cfg80211_inform_single_bss_data(struct wiphy *wiphy,
+@@ -2109,6 +2109,7 @@ cfg80211_inform_single_bss_data(struct wiphy *wiphy,
  					       &res->pub)) {
  			if (__cfg80211_unlink_bss(rdev, res)) {
  				rdev->bss_generation++;
@@ -8095,7 +9748,7 @@ index c798991714d8..b308a75ee95e 100644
  				res = NULL;
  			}
  		}
-@@ -2235,7 +2236,7 @@ static void cfg80211_parse_mbssid_data(struct wiphy *wiphy,
+@@ -2240,7 +2241,7 @@ static void cfg80211_parse_mbssid_data(struct wiphy *wiphy,
  		if (elem->data[0] < 1 || (int)elem->data[0] > 8)
  			continue;
  		for_each_element(sub, elem->data + 1, elem->datalen - 1) {
@@ -8105,19 +9758,19 @@ index c798991714d8..b308a75ee95e 100644
  			if (sub->id != 0 || sub->datalen < 4) {
  				/* not a valid BSS profile */
 diff --git a/net/xfrm/xfrm_replay.c b/net/xfrm/xfrm_replay.c
-index aedc61ceadb3..1e8e23dded61 100644
+index 6f6a18dc375b..9937d0e61b7d 100644
 --- a/net/xfrm/xfrm_replay.c
 +++ b/net/xfrm/xfrm_replay.c
-@@ -37,7 +37,7 @@ EXPORT_SYMBOL(xfrm_replay_seqhi);
- ;
- static void xfrm_replay_notify(struct xfrm_state *x, int event)
+@@ -40,7 +40,7 @@ static void xfrm_replay_notify_esn(struct xfrm_state *x, int event);
+ 
+ void xfrm_replay_notify(struct xfrm_state *x, int event)
  {
 -	struct km_event c;
 +	struct km_event c = {};
  	/* we send notify messages in case
  	 *  1. we updated on of the sequence numbers, and the seqno difference
  	 *     is at least x->replay_maxdiff, in this case we also update the
-@@ -278,7 +278,7 @@ static void xfrm_replay_advance_bmp(struct xfrm_state *x, __be32 net_seq)
+@@ -304,7 +304,7 @@ static void xfrm_replay_advance_bmp(struct xfrm_state *x, __be32 net_seq)
  
  static void xfrm_replay_notify_bmp(struct xfrm_state *x, int event)
  {
@@ -8126,7 +9779,7 @@ index aedc61ceadb3..1e8e23dded61 100644
  	struct xfrm_replay_state_esn *replay_esn = x->replay_esn;
  	struct xfrm_replay_state_esn *preplay_esn = x->preplay_esn;
  
-@@ -330,7 +330,7 @@ static void xfrm_replay_notify_bmp(struct xfrm_state *x, int event)
+@@ -356,7 +356,7 @@ static void xfrm_replay_notify_bmp(struct xfrm_state *x, int event)
  static void xfrm_replay_notify_esn(struct xfrm_state *x, int event)
  {
  	u32 seq_diff, oseq_diff;
@@ -8136,7 +9789,7 @@ index aedc61ceadb3..1e8e23dded61 100644
  	struct xfrm_replay_state_esn *preplay_esn = x->preplay_esn;
  
 diff --git a/security/keys/key.c b/security/keys/key.c
-index 30fd311bb3ef..ab62642893e9 100644
+index e671876619fc..8b1777895c2e 100644
 --- a/security/keys/key.c
 +++ b/security/keys/key.c
 @@ -245,6 +245,8 @@ struct key *key_alloc(struct key_type *type, const char *desc,
@@ -8148,7 +9801,7 @@ index 30fd311bb3ef..ab62642893e9 100644
  	quotalen = desclen + 1 + type->def_datalen;
  
  	/* get hold of the key tracking for this user */
-@@ -833,6 +835,7 @@ key_ref_t key_create_or_update(key_ref_t keyring_ref,
+@@ -834,6 +836,7 @@ key_ref_t key_create_or_update(key_ref_t keyring_ref,
  	key_ref_t key_ref;
  	int ret;
  	struct key_restriction *restrict_link = NULL;
@@ -8156,7 +9809,7 @@ index 30fd311bb3ef..ab62642893e9 100644
  
  	/* look up the key type to see if it's one of the registered kernel
  	 * types */
-@@ -872,7 +875,12 @@ key_ref_t key_create_or_update(key_ref_t keyring_ref,
+@@ -874,7 +877,12 @@ key_ref_t key_create_or_update(key_ref_t keyring_ref,
  		if (!index_key.description)
  			goto error_free_prep;
  	}
@@ -8171,7 +9824,7 @@ index 30fd311bb3ef..ab62642893e9 100644
  
  	ret = __key_link_lock(keyring, &index_key);
 diff --git a/security/keys/keyctl.c b/security/keys/keyctl.c
-index 51a6703edd82..a69571d728e5 100644
+index e9fa1b94d0d0..d79f25c5790e 100644
 --- a/security/keys/keyctl.c
 +++ b/security/keys/keyctl.c
 @@ -24,8 +24,6 @@
@@ -8184,7 +9837,7 @@ index 51a6703edd82..a69571d728e5 100644
  	[0] = (KEYCTL_CAPS0_CAPABILITIES |
  	       (IS_ENABLED(CONFIG_PERSISTENT_KEYRINGS)	? KEYCTL_CAPS0_PERSISTENT_KEYRINGS : 0) |
 diff --git a/security/keys/keyring.c b/security/keys/keyring.c
-index fc6b9894c32d..3959f08dfcc0 100644
+index 83fa6f0a54d4..aea1a90f78d4 100644
 --- a/security/keys/keyring.c
 +++ b/security/keys/keyring.c
 @@ -598,6 +598,12 @@ static int keyring_search_iterator(const void *object, void *iterator_data)
@@ -8301,7 +9954,7 @@ index a7673ad86d18..b153f36973ac 100644
  	kenter("%s,%s", type->name, description);
  
 diff --git a/sound/hda/hdac_controller.c b/sound/hda/hdac_controller.c
-index 522d1897659c..d1d2dd7e77ff 100644
+index f7bd6e2db085..d5c58cdb8f49 100644
 --- a/sound/hda/hdac_controller.c
 +++ b/sound/hda/hdac_controller.c
 @@ -322,6 +322,13 @@ int snd_hdac_bus_parse_capabilities(struct hdac_bus *bus)
@@ -8341,7 +9994,7 @@ index 41ce12597177..ad7ef4d12f85 100644
  	  Say Y here to include support for Emagic Audiowerk 2 soundcards.
  
 diff --git a/sound/soc/codecs/max98090.c b/sound/soc/codecs/max98090.c
-index 531cd172cb5c..3d8227cbab03 100644
+index 4f173f86e157..2a3da1bc630e 100644
 --- a/sound/soc/codecs/max98090.c
 +++ b/sound/soc/codecs/max98090.c
 @@ -742,14 +742,6 @@ static int max98090_micinput_event(struct snd_soc_dapm_widget *w,
@@ -8390,49 +10043,78 @@ index 531cd172cb5c..3d8227cbab03 100644
  
  	SND_SOC_DAPM_MIXER("LINEA Mixer", SND_SOC_NOPM, 0, 0,
  		&max98090_linea_mixer_controls[0],
-diff --git a/sound/soc/codecs/mt6359.c b/sound/soc/codecs/mt6359.c
-index 81aafb553bdd..4eb199a190c9 100644
---- a/sound/soc/codecs/mt6359.c
-+++ b/sound/soc/codecs/mt6359.c
-@@ -2668,6 +2668,7 @@ static int mt6359_parse_dt(struct mt6359_priv *priv)
+diff --git a/sound/soc/meson/axg-fifo.c b/sound/soc/meson/axg-fifo.c
+index 5218e40aeb1b..4a81aa3f384f 100644
+--- a/sound/soc/meson/axg-fifo.c
++++ b/sound/soc/meson/axg-fifo.c
+@@ -244,17 +244,10 @@ int axg_fifo_pcm_open(struct snd_soc_component *component,
+ 	if (ret)
+ 		return ret;
  
- 	ret = of_property_read_u32(np, "mediatek,mic-type-2",
- 				   &priv->mux_select[MUX_MIC_TYPE_2]);
-+	of_node_put(np);
- 	if (ret) {
- 		dev_warn(priv->dev, "%s() failed to read mic-type-2\n",
- 			 __func__);
-diff --git a/sound/soc/codecs/rt700.c b/sound/soc/codecs/rt700.c
-index 80acf0daabf8..7d221f93523b 100644
---- a/sound/soc/codecs/rt700.c
-+++ b/sound/soc/codecs/rt700.c
-@@ -162,7 +162,7 @@ static void rt700_jack_detect_handler(struct work_struct *work)
- 	if (!rt700->hs_jack)
- 		return;
+-	/* Use the threaded irq handler only with non-atomic links */
+-	ret = request_threaded_irq(fifo->irq, NULL,
+-				   axg_fifo_pcm_irq_block,
+-				   IRQF_ONESHOT, dev_name(dev), ss);
+-	if (ret)
+-		return ret;
+-
+ 	/* Enable pclk to access registers and clock the fifo ip */
+ 	ret = clk_prepare_enable(fifo->pclk);
+ 	if (ret)
+-		goto free_irq;
++		return ret;
  
--	if (!rt700->component->card->instantiated)
-+	if (!rt700->component->card || !rt700->component->card->instantiated)
- 		return;
+ 	/* Setup status2 so it reports the memory pointer */
+ 	regmap_update_bits(fifo->map, FIFO_CTRL1,
+@@ -271,17 +264,24 @@ int axg_fifo_pcm_open(struct snd_soc_component *component,
+ 	/* Clear any pending interrupt */
+ 	axg_fifo_ack_irq(fifo, FIFO_INT_MASK);
  
- 	reg = RT700_VERB_GET_PIN_SENSE | RT700_HP_OUT;
-diff --git a/sound/soc/codecs/rt711.c b/sound/soc/codecs/rt711.c
-index 0e343ad205fc..e0117e576fd3 100644
---- a/sound/soc/codecs/rt711.c
-+++ b/sound/soc/codecs/rt711.c
-@@ -242,7 +242,7 @@ static void rt711_jack_detect_handler(struct work_struct *work)
- 	if (!rt711->hs_jack)
- 		return;
++	/* Use the threaded irq handler only with non-atomic links */
++	ret = request_threaded_irq(fifo->irq, NULL,
++				   axg_fifo_pcm_irq_block,
++				   IRQF_ONESHOT, dev_name(dev), ss);
++	if (ret)
++		goto free_clk;
++
+ 	/* Take memory arbitror out of reset */
+ 	ret = reset_control_deassert(fifo->arb);
+ 	if (ret)
+-		goto free_clk;
++		goto free_irq;
  
--	if (!rt711->component->card->instantiated)
-+	if (!rt711->component->card || !rt711->component->card->instantiated)
- 		return;
+ 	return 0;
  
- 	reg = RT711_VERB_GET_PIN_SENSE | RT711_HP_OUT;
+-free_clk:
+-	clk_disable_unprepare(fifo->pclk);
+ free_irq:
+ 	free_irq(fifo->irq, ss);
++free_clk:
++	clk_disable_unprepare(fifo->pclk);
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(axg_fifo_pcm_open);
+@@ -295,12 +295,12 @@ int axg_fifo_pcm_close(struct snd_soc_component *component,
+ 	/* Put the memory arbitror back in reset */
+ 	ret = reset_control_assert(fifo->arb);
+ 
+-	/* Disable fifo ip and register access */
+-	clk_disable_unprepare(fifo->pclk);
+-
+ 	/* remove IRQ */
+ 	free_irq(fifo->irq, ss);
+ 
++	/* Disable fifo ip and register access */
++	clk_disable_unprepare(fifo->pclk);
++
+ 	return ret;
+ }
+ EXPORT_SYMBOL_GPL(axg_fifo_pcm_close);
 diff --git a/sound/usb/caiaq/device.c b/sound/usb/caiaq/device.c
-index cfcbd403a172..dbbc690f44c6 100644
+index 39b88f5fc481..a10d7aefe798 100644
 --- a/sound/usb/caiaq/device.c
 +++ b/sound/usb/caiaq/device.c
-@@ -601,14 +601,19 @@ static void snd_disconnect(struct usb_interface *intf)
+@@ -587,14 +587,19 @@ static void snd_disconnect(struct usb_interface *intf)
  
  	snd_card_disconnect(card);
  
@@ -8456,10 +10138,10 @@ index cfcbd403a172..dbbc690f44c6 100644
  }
  
 diff --git a/sound/usb/pcm.c b/sound/usb/pcm.c
-index 82cfa3f75d53..38224c0d0762 100644
+index 2f3fadeeb3a3..38b1df40b713 100644
 --- a/sound/usb/pcm.c
 +++ b/sound/usb/pcm.c
-@@ -1432,6 +1432,12 @@ static void retire_capture_urb(struct snd_usb_substream *subs,
+@@ -1222,6 +1222,12 @@ static void retire_capture_urb(struct snd_usb_substream *subs,
  			// continue;
  		}
  		bytes = urb->iso_frame_desc[i].actual_length;
@@ -8473,7 +10155,7 @@ index 82cfa3f75d53..38224c0d0762 100644
  			unsigned int adj = min(subs->stream_offset_adj, bytes);
  			cp += adj;
 diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index e36f178f7dcb..4dffe2bf8cce 100755
+index a2c484c243f5..be8d05833704 100755
 --- a/tools/bootconfig/test-bootconfig.sh
 +++ b/tools/bootconfig/test-bootconfig.sh
 @@ -170,6 +170,24 @@ $BOOTCONF $INITRD > $OUTFILE
