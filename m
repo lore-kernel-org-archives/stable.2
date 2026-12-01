@@ -1,121 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796132639;
-	b=uuXgpunIFZO9FkthkkqcB0PWiaG5YN7V6ORzqfNwj083xCwRoIQ360NTJ04YONFHYpsk
-	 z+rx6pi96ON2H3GF7N0hr63kDf8bXL1V9Do+qBq7QqXqhMk2DUboATmam6PsY+whjU49l
-	 5LMcT7iT8ggsYtGdDU8S3s8Mv5I7xkjKqVWQAsDiluqi5RPjWuL94RW1L1r1FrZs13hRc
-	 /6AIaO3wpvnOyJtsThR341htxbJ5JNzfrB6k2DNSJw59HR+jbRr97WNMlUqgjClT7D6M/
-	 IrkUTUs8v/rQj01D9hhZ5aAaPYgl3bdZJ1wyX49zJfnPUVOR4/A3n0g6fV6UG3anuog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132639;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=VqGUBNTT+bWWDLV/OJf4cFGpZSuiYazSH1Si5ygGgrE=;
-	b=gS5azsQI1vmpXJSseE9U6MiQ9hyPEIedHgKQ9YIpeAo+a4BJpjFzHTL4+eE9Ue5mU32U
-	 4C2BTqxqTk9YUZF2RHvsPcnbX4IOdH/NCWuuU3LXTdXL1QIoqpwwYyO+yKEX5TQ3LFkfJ
-	 7hq6KvoJ2cuc7eyrVC3QUg0UYn5OUSoaWiIXJxiAwI0wKpGo8DcsVH+VUL1zUC8XCi3XA
-	 OVtIxeLmcR4BTNqbBO4CVTB0ot2gfSmIS55xv2apt075mMqbubFu1sh5wbhmbfVVgfGrd
-	 ccS92bx6abJwCYDJ4ZD0BGdYeCHICIg7OHPPTUYRgSHjskNvfNDeIJJ1lD+xpOdJtJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sakamocchi.jp;
-	spf=pass smtp.mailfrom=sakamocchi.jp;
-	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm3 header.b=UMDvF7VH;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=jkl6nblA;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796132649;
+	b=PoI6VsFt2kNi3aNwf2jP/Iu3UDxpL08QtLnpIPeDElWUnSNAVJYVuKGMzBG7j2aSO1po
+	 WPPDScUPEggTx++p4Uehh2DirzZxIzvQm/BpjInyQI/fB+gcA1mN12C4MBH4rGqlhlLG3
+	 40Xg/kISWQJLDEVHkL28Gq2X2zNCEFd0nb3iRXvu6vPJfRAVcYS027q5fkV3IVouSNA7d
+	 jagc1KXrUtdTcTBSFEsvv1lYnyY2VsckqgpmJVikn5JUJkGpiiDNM4Xq5j1fsrXXXD7cP
+	 VHmM/7jU1MfoRl1ZdfK4ZgW/82hT0Fp2UFGvSzrnxDoyLjUlKUiyQJFhlaMjTXI5cGg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132649;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=m5FT0E+me0ArJRv5Fc/sEDPE6yNNgR6iwvh3eM3AEvk=;
+	b=HOly+ChKfPW7sRAQHb3DX3OxH8xc4K8PxY6g6QVE1bPKrbCiTH7Om2Hfn3pfcvg1yPce
+	 6f4dA5VPsBCsiaN4lcB+9xExnsj6EVDQLrMVLJnkwjy3iX46OZtM2G2BthWLJnJd3j6Ig
+	 5mixhUsI6eHabl5bU0QQxqEC354fRwh1U1E2KBuQulb3GVsSXtPexRXIYn8NDNZNVJ0uE
+	 vMbzmwd4Ce4xLunEc765NBKsfGPg1HasIE565Q8ISwWmRw+rT3eeyuU6Nc1liFQhGnMK2
+	 jbW/Gm8WYcsYe0g4EQbr5jYFI7m0qsP+VJZHgIt9ELnv26VRO7fC4cUEMZXOP+uVsFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g+QG7Hfd;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rFEEEPgD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC46606A32E
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 13:43:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DC46606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C1C606A33C
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 13:44:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C1C606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm3 header.b=UMDvF7VH;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=jkl6nblA
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.stl.internal (Postfix) with ESMTP id 847CE1D005B1
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 08:43:53 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Tue, 01 Dec 2026 08:43:53 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796132632; x=
-	1796219032; bh=VqGUBNTT+bWWDLV/OJf4cFGpZSuiYazSH1Si5ygGgrE=; b=U
-	MDvF7VHEPG9bx5bNcCLuswxxWaa2g5W45XgSw8UaTCHLCK+D5NzUgRB2+KjCFu52
-	/wJboDa35kKTWjJthjVCi7I5xDNj2tWztqltlW067DOhuKSO/yGSw0fqOrfnH+Tc
-	NtQvHFp0NyjT1/PTnYPdqyV2+sa0+e90efVsW5HSz6f2lQCD9K8e8Qyi833Oiocx
-	SJXdMD9zC7YsEe4dalHCb5+q9L8j08hDNhm5JEz+1RACksqh8Dudp6FXNe/rh1pe
-	uPiO/TYsabDmqYgeHbM8pKUwh5SqlmTkDM3T+TnNa7JIdTH/QN3b3MVcegEzzZbp
-	bXvl7BIiQO2b3RxGPu5Jw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796132632; x=1796219032; bh=VqGUBNTT+bWWDLV/OJf4cFGpZSuiYazSH1S
-	i5ygGgrE=; b=jkl6nblAne7Sx6TJHeMxhrELd8mNw/Dp3oOc5JjtHljIhmcNk3E
-	oOEjjuOoI9KF2iQGtf+VYAdkYmpZULQWalCL9W0HHhD+Q4vo2tscAPSiSkbWn/Be
-	eZ2VRciV876WjBmhdaVtpm8NLqnw5W9IXcjkqVCdPedXP2UYSYEbLLz512D1yNF+
-	Avac/jG/wxipVkRnXe9fA2jtABwBIjDBCUvRCwKgh4n4UiH6NPXj/8hXnbnwj3BX
-	7hMSRl/oaEV7z85SJxuAEJpbTQNR3/XN3eQ1A7hBkgFH19BFbmtroMt+y9pfVoB/
-	1u+xqK7B72dWLWeNEcsV4gN8fjMakiEAUmw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=sakamocchi.jp a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796132632; d=sakamocchi.jp;
-	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:DZjeyRkzoAiG8lnVNYwFybEGfzwkSN77our1Pubhi72Ob9F
-	EoVV+OURvz0socETKAT8zy7asAdizSIYMa02rnqCwqIeeW+GPdkJA8aPvnHPRQx9
-	fnHFT+tdNtGlV6qpr1DzqueLMXhd614sFKPV+Xg64L1lJ2jIqfsg+/qEShn6jyTU
-	2gHYlNX4DvotkxgD+4wfrPMGd+hlFRCK5OjL5dwG7RMBy+uT5PEPMmeJy378w1tX
-	v+jFpJz3lWP647lhNKmV9PwvUs5qtlO99RiJ59lgshiChf5vFBnr/3v8m/FfY04n
-	/i1P//srlKrvLeL+HiI09Xl2W1fkNU/atPcPRog==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:EiPxeY4gm2ZSGLX/bYblTLaLLa5f1E5+Bk+Jl8/4k2E=:HDjtR4Gzo9AwjEGs/cDzTyD0lqMURg+T9lv7UbcZsJU=;
-X-ME-Sender: <xms:F88Oa0SYFQDMnlbzx_HVzCzxi9eUfEwZENjVKwOI2v5ISV3kH_5f6w>
-    <xme:F88Oa7FcnKqvQbXNDRJgb_M3NDIIxJ376g6nt-gGc6RWNa0E_GVq8jP41Wpk7egMm
-    aTHW2NMIcbV0nswQA2UTph48cyzidiGADUiDQrrYrHnfRTHS7w4QLu_>
-X-ME-Received: <xmr:F88Oa5FMfHc3GjVcGtASuIpdmklNjVzr1JymZWxH10C2bMxxl1TYO5nazbWQMtb2ws8kxcAQDYvWkso0N-R6da_GyXgQl_0>
-X-ME-Proxy-Cause: dmFkZTEDmSiS+AyeAdTu0vcSmz3D3Ajq9MSBTGDYcNxpWpqESp8KMAbmZPx2Yb3McUIDHE
-    5z/FiJBBcGm4gfuBWSx4tDhdbI9BEGSa33Bvf7kh43ZyJpep/RAJula79Kan90E0fXtv1a
-    sOPyPnfcw+9cg9upeMrLD3Z03+f9M2pU2ZviPeIQkcXZ+O/nC7xXdIKMRRBEnQa37XTYDt
-    fKOsvBTop+PCSji8mkLcmn5EIENjF7Bky8MPeheXjyCtepVGSDHD6CVcmacD3R+m4h77GB
-    tHczSvrd1Gxlk6FxS4xrOA3BUC8gp51iStx2fBNBYm+VNty/IgaABvp/DtuYp/4dIbqFhA
-    lDMHHicJhHvIN1nLvFBT8At/VHcTWiIKLULGH7Ycp1f3gyGkawY6eG0m1rc+huM93Ho8dt
-    67L95VFARr1m/ZtK5+x+SUt1Z750agaB4NiKetGNJro6cZD5u3ZvpPoftADf4OskiklWpW
-    o66LSKQiGOY2M0g1jVdMiRgBMH9KYJUscbPqh7VPq+Gs0q2ma0IB+jqIVuPH1swTLim8ah
-    Bzzz5v2rfn7b7cFBH6KHsUy31pgf2/aaaWYhP+nXagsJ7kD/o1HH7Ao7kF4T0vNpCgGZKE
-    Lq46XZocBf30UMkahRtm4iuAZVZPerlSTF3uSHq6rI6/k6j4BGpKzCSjbcFA
-X-ME-Proxy: <xmx:F88Oa5T-km_Pr_5CkscCNYWYDxFzQ3cnyFGtY2sU38oS2eIcr6Gc0g>
-    <xmx:F88Oa6LTx6hfWzlN6cEk_JSIVdXqzmUYzFMH0JvFwRI6yzQSzOeZjw>
-    <xmx:F88Oa0asXvkSNM2GawT82PhCHswCcugat6BVFCfoxEK_gsmmB_G7Tg>
-    <xmx:F88Oa88Z4qvUn5IWI6OulnyoQ-ZPeQXVpVYXrKOnrZEZoFnGgp6eJg>
-    <xmx:GM8Oa1qp7jbLRINm10EqXHM6h7oXnn2KQvVosI_iBaPHyeC9DxvM7g1Q>
-Feedback-ID: ie8e14432:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 08:43:50 -0500 (EST)
-Date: Tue, 1 Dec 2026 22:43:47 +0900
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-To: Maoyi Xie <maoyixie.tju@gmail.com>
-Cc: Clemens Ladisch <clemens@ladisch.de>, Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>, linux-sound@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] ALSA: oxfw: bound the stream format entries to
- the response length
-Message-ID: <20261201134347.GA340563@sakamocchi.jp>
-References: <20261130104949.2216908-1-maoyixie.tju@gmail.com>
- <20261130104949.2216908-4-maoyixie.tju@gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=g+QG7Hfd;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=rFEEEPgD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796132644;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=m5FT0E+me0ArJRv5Fc/sEDPE6yNNgR6iwvh3eM3AEvk=;
+	b=g+QG7Hfduuw09RYoV/SSho5tv3Ryvk6QHwmiA+wvCPTps/ZFiJ6KtWVRqxpIAn2njGhqNX
+	9H1Fqvb71h2t+eH5lbpSIKuo92wIsfckIGfTc9GPgLBK5L2mGVLjiaL+U3Y8bYK+OJhOum
+	YngZfxvlyIV6cvAHIrZ4HpBdBarq9Qo=
+Received: from mail-lj1-f198.google.com (mail-lj1-f198.google.com
+ [209.85.208.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-187-RS8OxO_PO-OnZdNO8IjEOQ-1; Tue, 1 Dec 2026 13:44:03 +0000
+X-MC-Unique: RS8OxO_PO-OnZdNO8IjEOQ-1
+X-Mimecast-MFC-AGG-ID: RS8OxO_PO-OnZdNO8IjEOQ_1796132642
+Received: by mail-lj1-f198.google.com with SMTP id 38308e7fff4ca-3ab36a71c66so42834901fa.1
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 05:44:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796132641; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NXifpr6dIf49cP+rF2Tu67kyF7Pd66HxwYHrVw/1iaDJdF2tFc4PV3o1KXwWjiDk10
+         yEGWfPw+Z6i0idgGpD4S5R7HCg/bPzLDDiwQ0I6gaw918c6DEjqbZyl1rNkH/zwQcWIT
+         r1k9LgSC8Ucs4hJO51oU1jdPNby8NYeY0GXlwBl/ayIHqFet1BPMvx5UmRfO7PtVjIUV
+         mviPCTheTTkNeRTwNO8HA659zYyHSjDZEsLwx/dXi0YiR6X6tsp0+eGIdPHG0lHYdOji
+         H5AgnArwfc98OpddRld1RN/SwnNZh6RW0FEzEZF052FHdSlrY1Sd8bHVgRhm5TIhVjDz
+         Hcyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=m5FT0E+me0ArJRv5Fc/sEDPE6yNNgR6iwvh3eM3AEvk=;
+        fh=x2uY2OH8WvzVaq7oxMdNz6NdpuWVHDQBhuR15yyNstk=;
+        b=fBpp4B8usK7NVVPKX/E5VW+B2gbUeorqiwgFW4/oGMBDPtvCAnV8LcUb2EIOWxGFHO
+         bslMivxOTdNdJLwGeSVb6yZ5Rc4Z0YFVILxARU9bXOa+nkW1kW+Bds8xzm6JFIlHmtjy
+         CG8U22KQECThyfn/QE3co5pJumeeMRPlu/kIcMtHtdUig8yeLM2NCVqV+jvLs9oOVUio
+         DZeo4y/nHzDOufJg98GzRZPX3KLHB/a64wSi2wzGO8OrMvW5Ege1RMKgom49DNxugehW
+         gl6dolLXLiaKYFVRoxuMbeIn1Mf56910/fI6padB9tjV0TPpaGmUlUSJuZh74YzOUCWn
+         7D1Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796132641; x=1796737441; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=m5FT0E+me0ArJRv5Fc/sEDPE6yNNgR6iwvh3eM3AEvk=;
+        b=rFEEEPgDWaK6Py5dqcj8wsioCZmiC1+rl2aU9sYPQSXhJSrwYLjV2u4guqeOENMLCX
+         w8PfMJ1oaxnIcuZB6Fveib87Tg0ZWkfxnOR2QYebOOJuF67LLl8s+z7uiTVYLVmSIH4+
+         lcg51jZKEF72v3vtSWKjKm24CjI7+onQRpdAMWUNvgnm3ExUtGvbQ2yGMO/l2x9QPmhJ
+         ymMG2NlBzBMEOroXwKAMwf+Dx+DUiiEvBwKoKVA4Qx4ozzgjudp67HrCgTcQGtzH6dks
+         3vqmqUCnbxiv4nX6ga7BIllC1ZZGBo06zf0KOESGLmgLCCGMTKTIz3WTl1xo9TnlKNQn
+         gOnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796132641; x=1796737441;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=m5FT0E+me0ArJRv5Fc/sEDPE6yNNgR6iwvh3eM3AEvk=;
+        b=eGjmCvsTFzqom+c9Mc9TKkAGPSgT+tqMrfy9YWjRhl5fXuyNtVgV256X8rNDpiFmVD
+         74oDCTKZwv8rUr4NDxhTDfZaBwRAT2WSshXhUc1lqZMfa2lLqMFsWOO29yC+/Om1tsQz
+         t/xpdyqqmhQnNPaK7iMjeYKs6ThQ1v/56mGVWUsXKtJwt2oZ+t+w6Kr/RQmoFccY7Ozk
+         z/97ilTd23VWD2ImkUcQQKjxrLVb+BhUvZnXOHtVaib18r9MurRoLkRUDHq5/9ND/nId
+         RAvW0WuNNE87cIrOqM5AAPLl3HR5+rr+Vtwam597sZo+uhqu2edShKVGkg1ayKo/pGSY
+         OHnA==
+X-Forwarded-Encrypted: i=1; AL+hErHdG2C/Q6R2+JcH7Ze7z2NdWeuD/sjoqdRT695gLzLz7Qi4a/Sph1d6tjqZv9r5tlE6BZyglqc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z91OPqcR0JhiNDipIna0sgz/OMMlZruAQQmmx+O0OORa5LyczYt
+	2Rx0b3N//uY5KSohW87DR3cTO+HB1vFnvKG07qHM0XU4gMSVmks+b66cGhKXT+/1wfHjsmugFHa
+	VuV2F6RawIkH4TH+I6Y+1CQbaWV/pvcAMYTtarIA+PHPlAQ/5SvE6rAThMch160PYN5huWPRozK
+	YTyXQsr02L6HFwkFFgad62dl9RfUXqi64=
+X-Gm-Gg: AZFdTZdxR4J/esUxHBiMuv1iLqWXBVxJkx+a1QjTfnWRTj2gIQXTqcGqO75l2zqm1eD
+	H69L0UOrAawAVkBPC3w6qV/DCatodpHzNnGg0GgUIhp185DzQ38XI7qhKCWFtHKuTrHf6JOFn89
+	Mox33qEt5MSGaPFWYTJxvJSCh1bWOT0TdLHBylr2VA56kzYjYe5uEyR3T3RDZrrqnQhnl9i0q90
+	WJRZ0Vh/qGiRnFTSfg8kYC7jlvAV4R9rEcdbbg1WYKKOFR/pZU=
+X-Received: by 2002:a2e:a98d:0:b0:3ae:7eee:15d2 with SMTP id 38308e7fff4ca-3ae7fa63ad1mr119760971fa.18.1796132641469;
+        Tue, 01 Dec 2026 05:44:01 -0800 (PST)
+X-Received: by 2002:a2e:a98d:0:b0:3ae:7eee:15d2 with SMTP id
+ 38308e7fff4ca-3ae7fa63ad1mr119760831fa.18.1796132641104; Tue, 01 Dec 2026
+ 05:44:01 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -125,443 +125,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130104949.2216908-4-maoyixie.tju@gmail.com>
+References: <20261130182704.2728591-1-den@openvz.org> <20261130182704.2728591-3-den@openvz.org>
+In-Reply-To: <20261130182704.2728591-3-den@openvz.org>
+From: Ming Hung Tsai <mtsai@redhat.com>
+Date: Tue, 1 Dec 2026 21:43:48 +0800
+X-Gm-Features: Aa3M54pLY3YHeaB-Fy831fC2b_BeRlMXpZDLrg4RASiYVWotydjj9q2SWz2PgIM
+Message-ID: <CALjSBEvjx1AJCiEp2pvY_9uU0HNsCd1SoRwMUfGwmVpCCq84jg@mail.gmail.com>
+Subject: Re: [PATCH v3 2/3] dm era: refuse metadata rpcs once the target is suspended
+To: "Denis V. Lunev" <den@openvz.org>
+Cc: agk@redhat.com, snitzer@kernel.org, mpatocka@redhat.com, 
+	dm-devel@lists.linux.dev, bmarzins@redhat.com, thornber@redhat.com, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
-
-Thank you for revising the patch. However, it is no need to validate the
-stream formats again once they are checked and cached. Validation is only
-required along the call graph from snd_oxfw_stream_discover() and  serves
-no purpose elsewhere. There is also no need to store the length of the
-stream formats in the structure.
-
-
-Thanks
-
-Takashi Sakamoto
-
-On Mon, Nov 30, 2026 at 06:49:49PM +0800, Maoyi Xie wrote:
-> snd_oxfw_stream_parse_format() takes the number of two-byte entries of
-> a stream format from format[4] and never sees the length of the
-> response. A count of 254 or 255 can read past the 512-byte response
-> buffer. An accepted format is copied into a buffer of the response
-> length and parsed again later. A count that needs more than that length
-> reads past the copy.
-> 
-> Pass the length to snd_oxfw_stream_parse_format() and return -EIO when
-> the entries do not fit. Keep the length of each copy for the later
-> calls. Formats other than AM824 compound still get -ENXIO.
-> 
-> Found with a CodeQL-based static analysis tool. Reproduced in a
-> userspace harness under AddressSanitizer. Not tested on hardware.
-> 
-> Fixes: 5cd1d3f47a63 ("ALSA: oxfw: Change the way to make PCM rules/constraints")
-> Suggested-by: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+On Tue, Dec 1, 2026 at 2:33=E2=80=AFAM Denis V. Lunev <den@openvz.org> wrot=
+e:
+>
+> From: Denis V. Lunev <den@openvz.org>
+>
+> An rpc reaches the worker in two steps: the caller puts it on the rpc
+> list, then wake_worker() queues the work unless the target is
+> suspended. stop_worker() raises that flag and drains the workqueue with
+> no ordering against either step, so an rpc can land on both sides of
+> the drain.
+>
+> An rpc queued before the flag is raised, whose wake_worker() runs after
+> it, is never served. The caller waits for a completion that only the
+> next resume can deliver, and it waits holding the table srcu, so a
+> reload blocks in dm_swap_table() and the device can no longer be
+> reloaded or removed.
+>
+> An rpc whose wake_worker() read the flag as clear can instead queue the
+> work after drain_workqueue() has returned. The worker then commits the
+> metadata beside the commit era_postsuspend() runs in its own thread.
+> Both commits allocate from the same space map and take the same block,
+> which corrupts it, and every commit after that fails:
+>
+>   device-mapper: space map common: unable to decrement block
+>   device-mapper: era: metadata_commit: pre commit failed
+>
+> Add the rpc and queue the work under the rpc lock, take that lock to
+> raise the flag, and refuse an rpc that arrives once it is raised. An
+> rpc that made it onto the list is then queued before the drain waits
+> for it.
+>
+> Userspace sees one change. A status query on a suspended era device
+> used to block until the device was resumed, and now reports the target
+> in error.
+>
+> Fixes: eec40579d848 ("dm: add era target")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-> ---
-> I used an LLM to help write the harness and this patch.
-> 
-> v2: Move the check into snd_oxfw_stream_parse_format() (Takashi Sakamoto).
-> 
->  sound/firewire/oxfw/oxfw-pcm.c    | 44 ++++++++++++++++++++++------
->  sound/firewire/oxfw/oxfw-proc.c   |  6 ++--
->  sound/firewire/oxfw/oxfw-stream.c | 48 +++++++++++++++++++++++--------
->  sound/firewire/oxfw/oxfw.h        |  3 ++
->  4 files changed, 78 insertions(+), 23 deletions(-)
-> 
-> diff --git a/sound/firewire/oxfw/oxfw-pcm.c b/sound/firewire/oxfw/oxfw-pcm.c
-> index 774b8a763795..4b8417ba1227 100644
-> --- a/sound/firewire/oxfw/oxfw-pcm.c
-> +++ b/sound/firewire/oxfw/oxfw-pcm.c
-> @@ -10,7 +10,10 @@
->  static int hw_rule_rate(struct snd_pcm_hw_params *params,
->  			struct snd_pcm_hw_rule *rule)
->  {
-> -	u8 **formats = rule->private;
-> +	struct snd_pcm_substream *substream = rule->private;
-> +	struct snd_oxfw *oxfw = substream->private_data;
-> +	u8 **formats;
-> +	const unsigned int *lens;
->  	struct snd_interval *r =
->  		hw_param_interval(params, SNDRV_PCM_HW_PARAM_RATE);
->  	const struct snd_interval *c =
-> @@ -21,11 +24,19 @@ static int hw_rule_rate(struct snd_pcm_hw_params *params,
->  	struct snd_oxfw_stream_formation formation;
->  	int i, err;
->  
-> +	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE) {
-> +		formats = oxfw->tx_stream_formats;
-> +		lens = oxfw->tx_stream_format_lens;
-> +	} else {
-> +		formats = oxfw->rx_stream_formats;
-> +		lens = oxfw->rx_stream_format_lens;
-> +	}
-> +
->  	for (i = 0; i < SND_OXFW_STREAM_FORMAT_ENTRIES; i++) {
->  		if (formats[i] == NULL)
->  			continue;
->  
-> -		err = snd_oxfw_stream_parse_format(formats[i], &formation);
-> +		err = snd_oxfw_stream_parse_format(formats[i], lens[i], &formation);
->  		if (err < 0)
->  			continue;
->  		if (!snd_interval_test(c, formation.pcm))
-> @@ -41,7 +52,10 @@ static int hw_rule_rate(struct snd_pcm_hw_params *params,
->  static int hw_rule_channels(struct snd_pcm_hw_params *params,
->  			    struct snd_pcm_hw_rule *rule)
->  {
-> -	u8 **formats = rule->private;
-> +	struct snd_pcm_substream *substream = rule->private;
-> +	struct snd_oxfw *oxfw = substream->private_data;
-> +	u8 **formats;
-> +	const unsigned int *lens;
->  	struct snd_interval *c =
->  		hw_param_interval(params, SNDRV_PCM_HW_PARAM_CHANNELS);
->  	const struct snd_interval *r =
-> @@ -50,12 +64,20 @@ static int hw_rule_channels(struct snd_pcm_hw_params *params,
->  	int i, j, err;
->  	unsigned int count, list[SND_OXFW_STREAM_FORMAT_ENTRIES] = {0};
->  
-> +	if (substream->stream == SNDRV_PCM_STREAM_CAPTURE) {
-> +		formats = oxfw->tx_stream_formats;
-> +		lens = oxfw->tx_stream_format_lens;
-> +	} else {
-> +		formats = oxfw->rx_stream_formats;
-> +		lens = oxfw->rx_stream_format_lens;
-> +	}
-> +
->  	count = 0;
->  	for (i = 0; i < SND_OXFW_STREAM_FORMAT_ENTRIES; i++) {
->  		if (formats[i] == NULL)
->  			break;
->  
-> -		err = snd_oxfw_stream_parse_format(formats[i], &formation);
-> +		err = snd_oxfw_stream_parse_format(formats[i], lens[i], &formation);
->  		if (err < 0)
->  			continue;
->  		if (!snd_interval_test(r, formation.rate))
-> @@ -77,7 +99,8 @@ static int hw_rule_channels(struct snd_pcm_hw_params *params,
->  	return snd_interval_list(c, count, list, 0);
->  }
->  
-> -static void limit_channels_and_rates(struct snd_pcm_hardware *hw, u8 **formats)
-> +static void limit_channels_and_rates(struct snd_pcm_hardware *hw, u8 **formats,
-> +				     const unsigned int *lens)
->  {
->  	struct snd_oxfw_stream_formation formation;
->  	int i, err;
-> @@ -93,7 +116,7 @@ static void limit_channels_and_rates(struct snd_pcm_hardware *hw, u8 **formats)
->  		if (formats[i] == NULL)
->  			break;
->  
-> -		err = snd_oxfw_stream_parse_format(formats[i], &formation);
-> +		err = snd_oxfw_stream_parse_format(formats[i], lens[i], &formation);
->  		if (err < 0)
->  			continue;
->  
-> @@ -111,6 +134,7 @@ static int init_hw_params(struct snd_oxfw *oxfw,
->  {
->  	struct snd_pcm_runtime *runtime = substream->runtime;
->  	u8 **formats;
-> +	const unsigned int *lens;
->  	struct amdtp_stream *stream;
->  	int err;
->  
-> @@ -118,22 +142,24 @@ static int init_hw_params(struct snd_oxfw *oxfw,
->  		runtime->hw.formats = AM824_IN_PCM_FORMAT_BITS;
->  		stream = &oxfw->tx_stream;
->  		formats = oxfw->tx_stream_formats;
-> +		lens = oxfw->tx_stream_format_lens;
->  	} else {
->  		runtime->hw.formats = AM824_OUT_PCM_FORMAT_BITS;
->  		stream = &oxfw->rx_stream;
->  		formats = oxfw->rx_stream_formats;
-> +		lens = oxfw->rx_stream_format_lens;
->  	}
->  
-> -	limit_channels_and_rates(&runtime->hw, formats);
-> +	limit_channels_and_rates(&runtime->hw, formats, lens);
->  
->  	err = snd_pcm_hw_rule_add(runtime, 0, SNDRV_PCM_HW_PARAM_CHANNELS,
-> -				  hw_rule_channels, formats,
-> +				  hw_rule_channels, substream,
->  				  SNDRV_PCM_HW_PARAM_RATE, -1);
->  	if (err < 0)
->  		goto end;
->  
->  	err = snd_pcm_hw_rule_add(runtime, 0, SNDRV_PCM_HW_PARAM_RATE,
-> -				  hw_rule_rate, formats,
-> +				  hw_rule_rate, substream,
->  				  SNDRV_PCM_HW_PARAM_CHANNELS, -1);
->  	if (err < 0)
->  		goto end;
-> diff --git a/sound/firewire/oxfw/oxfw-proc.c b/sound/firewire/oxfw/oxfw-proc.c
-> index 260c60364f39..bcae6299ceca 100644
-> --- a/sound/firewire/oxfw/oxfw-proc.c
-> +++ b/sound/firewire/oxfw/oxfw-proc.c
-> @@ -30,7 +30,8 @@ static void proc_read_formation(struct snd_info_entry *entry,
->  		if (format == NULL)
->  			continue;
->  
-> -		err = snd_oxfw_stream_parse_format(format, &formation);
-> +		err = snd_oxfw_stream_parse_format(format, oxfw->rx_stream_format_lens[i],
-> +						   &formation);
->  		if (err < 0)
->  			continue;
->  
-> @@ -60,7 +61,8 @@ static void proc_read_formation(struct snd_info_entry *entry,
->  		if (format == NULL)
->  			continue;
->  
-> -		err = snd_oxfw_stream_parse_format(format, &formation);
-> +		err = snd_oxfw_stream_parse_format(format, oxfw->tx_stream_format_lens[i],
-> +						   &formation);
->  		if (err < 0)
->  			continue;
->  
-> diff --git a/sound/firewire/oxfw/oxfw-stream.c b/sound/firewire/oxfw/oxfw-stream.c
-> index 5e36d7153a7b..034bdaae09df 100644
-> --- a/sound/firewire/oxfw/oxfw-stream.c
-> +++ b/sound/firewire/oxfw/oxfw-stream.c
-> @@ -58,6 +58,7 @@ static int set_stream_format(struct snd_oxfw *oxfw, struct amdtp_stream *s,
->  			     unsigned int rate, unsigned int pcm_channels)
->  {
->  	u8 **formats;
-> +	const unsigned int *lens;
->  	struct snd_oxfw_stream_formation formation;
->  	enum avc_general_plug_dir dir;
->  	unsigned int len;
-> @@ -65,15 +66,17 @@ static int set_stream_format(struct snd_oxfw *oxfw, struct amdtp_stream *s,
->  
->  	if (s == &oxfw->tx_stream) {
->  		formats = oxfw->tx_stream_formats;
-> +		lens = oxfw->tx_stream_format_lens;
->  		dir = AVC_GENERAL_PLUG_DIR_OUT;
->  	} else {
->  		formats = oxfw->rx_stream_formats;
-> +		lens = oxfw->rx_stream_format_lens;
->  		dir = AVC_GENERAL_PLUG_DIR_IN;
->  	}
->  
->  	/* Seek stream format for requirements. */
->  	for (i = 0; i < SND_OXFW_STREAM_FORMAT_ENTRIES; i++) {
-> -		err = snd_oxfw_stream_parse_format(formats[i], &formation);
-> +		err = snd_oxfw_stream_parse_format(formats[i], lens[i], &formation);
->  		if (err < 0)
->  			return err;
->  
-> @@ -202,6 +205,7 @@ static int keep_resources(struct snd_oxfw *oxfw, struct amdtp_stream *stream)
->  {
->  	enum avc_general_plug_dir dir;
->  	u8 **formats;
-> +	const unsigned int *lens;
->  	struct snd_oxfw_stream_formation formation;
->  	struct cmp_connection *conn;
->  	int i;
-> @@ -210,10 +214,12 @@ static int keep_resources(struct snd_oxfw *oxfw, struct amdtp_stream *stream)
->  	if (stream == &oxfw->rx_stream) {
->  		dir = AVC_GENERAL_PLUG_DIR_IN;
->  		formats = oxfw->rx_stream_formats;
-> +		lens = oxfw->rx_stream_format_lens;
->  		conn = &oxfw->in_conn;
->  	} else {
->  		dir = AVC_GENERAL_PLUG_DIR_OUT;
->  		formats = oxfw->tx_stream_formats;
-> +		lens = oxfw->tx_stream_format_lens;
->  		conn = &oxfw->out_conn;
->  	}
->  
-> @@ -227,7 +233,7 @@ static int keep_resources(struct snd_oxfw *oxfw, struct amdtp_stream *stream)
->  		if (formats[i] == NULL)
->  			break;
->  
-> -		err = snd_oxfw_stream_parse_format(formats[i], &fmt);
-> +		err = snd_oxfw_stream_parse_format(formats[i], lens[i], &fmt);
->  		if (err < 0)
->  			return err;
->  
-> @@ -504,7 +510,7 @@ int snd_oxfw_stream_get_current_formation(struct snd_oxfw *oxfw,
->  			if (len < 3)
->  				err = -EIO;
->  			else
-> -				err = snd_oxfw_stream_parse_format(format, formation);
-> +				err = snd_oxfw_stream_parse_format(format, len, formation);
->  		}
->  
->  		kfree(format);
-> @@ -513,22 +519,26 @@ int snd_oxfw_stream_get_current_formation(struct snd_oxfw *oxfw,
->  		// command. Use the duplicated hard-coded format, instead.
->  		unsigned int rate;
->  		u8 *const *formats;
-> +		const unsigned int *lens;
->  		int i;
->  
->  		err = avc_general_get_sig_fmt(oxfw->unit, &rate, dir, 0);
->  		if (err < 0)
->  			return err;
->  
-> -		if (dir == AVC_GENERAL_PLUG_DIR_IN)
-> +		if (dir == AVC_GENERAL_PLUG_DIR_IN) {
->  			formats = oxfw->rx_stream_formats;
-> -		else
-> +			lens = oxfw->rx_stream_format_lens;
-> +		} else {
->  			formats = oxfw->tx_stream_formats;
-> +			lens = oxfw->tx_stream_format_lens;
-> +		}
->  
->  		for (i = 0; (i < SND_OXFW_STREAM_FORMAT_ENTRIES); ++i) {
->  			if (!formats[i])
->  				continue;
->  
-> -			err = snd_oxfw_stream_parse_format(formats[i], formation);
-> +			err = snd_oxfw_stream_parse_format(formats[i], lens[i], formation);
->  			if (err < 0)
->  				continue;
->  
-> @@ -549,6 +559,7 @@ int snd_oxfw_stream_get_current_formation(struct snd_oxfw *oxfw,
->   * Also 'Clause 12 AM824 sequence adaption layers' in IEC 61883-6:2005
->   */
->  int snd_oxfw_stream_parse_format(const u8 *format,
-> +				 unsigned int len,
->  				 struct snd_oxfw_stream_formation *formation)
->  {
->  	unsigned int i, e, channels, type;
-> @@ -563,6 +574,10 @@ int snd_oxfw_stream_parse_format(const u8 *format,
->  	if ((format[0] != 0x90) || (format[1] != 0x40))
->  		return -ENXIO;
->  
-> +	/* The entries should be within the response. */
-> +	if (len < 5 || len < 5 + format[4] * 2)
-> +		return -EIO;
-> +
->  	/* check the sampling rate */
->  	for (i = 0; i < ARRAY_SIZE(avc_stream_rate_table); i++) {
->  		if (format[2] == avc_stream_rate_table[i])
-> @@ -627,7 +642,7 @@ int snd_oxfw_stream_parse_format(const u8 *format,
->  static int
->  assume_stream_formats(struct snd_oxfw *oxfw, enum avc_general_plug_dir dir,
->  		      unsigned int pid, u8 *buf, unsigned int *len,
-> -		      u8 **formats)
-> +		      u8 **formats, unsigned int *lens)
->  {
->  	struct snd_oxfw_stream_formation formation;
->  	unsigned int i, eid;
-> @@ -664,7 +679,7 @@ assume_stream_formats(struct snd_oxfw *oxfw, enum avc_general_plug_dir dir,
->  
->  	/* parse and set stream format */
->  	eid = 0;
-> -	err = snd_oxfw_stream_parse_format(buf, &formation);
-> +	err = snd_oxfw_stream_parse_format(buf, *len, &formation);
->  	if (err < 0)
->  		goto end;
->  
-> @@ -674,6 +689,7 @@ assume_stream_formats(struct snd_oxfw *oxfw, enum avc_general_plug_dir dir,
->  		err = -ENOMEM;
->  		goto end;
->  	}
-> +	lens[eid] = *len;
->  
->  	/* apply the format for each available sampling rate */
->  	for (i = 0; i < ARRAY_SIZE(oxfw_rate_table); i++) {
-> @@ -693,6 +709,7 @@ assume_stream_formats(struct snd_oxfw *oxfw, enum avc_general_plug_dir dir,
->  			err = -ENOMEM;
->  			goto end;
->  		}
-> +		lens[eid] = *len;
->  		formats[eid][2] = avc_stream_rate_table[i];
->  	}
->  
-> @@ -707,6 +724,7 @@ static int fill_stream_formats(struct snd_oxfw *oxfw,
->  			       unsigned short pid)
->  {
->  	u8 *buf, **formats;
-> +	unsigned int *lens;
->  	unsigned int len, eid = 0;
->  	struct snd_oxfw_stream_formation dummy;
->  	int err;
-> @@ -715,10 +733,13 @@ static int fill_stream_formats(struct snd_oxfw *oxfw,
->  	if (buf == NULL)
->  		return -ENOMEM;
->  
-> -	if (dir == AVC_GENERAL_PLUG_DIR_OUT)
-> +	if (dir == AVC_GENERAL_PLUG_DIR_OUT) {
->  		formats = oxfw->tx_stream_formats;
-> -	else
-> +		lens = oxfw->tx_stream_format_lens;
-> +	} else {
->  		formats = oxfw->rx_stream_formats;
-> +		lens = oxfw->rx_stream_format_lens;
-> +	}
->  
->  	/* get first entry */
->  	len = AVC_GENERIC_FRAME_MAXIMUM_BYTES;
-> @@ -727,7 +748,7 @@ static int fill_stream_formats(struct snd_oxfw *oxfw,
->  		/* LIST subfunction is not implemented */
->  		len = AVC_GENERIC_FRAME_MAXIMUM_BYTES;
->  		err = assume_stream_formats(oxfw, dir, pid, buf, &len,
-> -					    formats);
-> +					    formats, lens);
->  		goto end;
->  	} else if (err < 0) {
->  		dev_err(&oxfw->unit->device,
-> @@ -746,7 +767,7 @@ static int fill_stream_formats(struct snd_oxfw *oxfw,
->  		}
->  
->  		/* parse and set stream format */
-> -		err = snd_oxfw_stream_parse_format(buf, &dummy);
-> +		err = snd_oxfw_stream_parse_format(buf, len, &dummy);
->  		if (err < 0)
->  			break;
->  
-> @@ -756,6 +777,7 @@ static int fill_stream_formats(struct snd_oxfw *oxfw,
->  			err = -ENOMEM;
->  			break;
->  		}
-> +		lens[eid] = len;
->  
->  		/* get next entry */
->  		len = AVC_GENERIC_FRAME_MAXIMUM_BYTES;
-> @@ -814,6 +836,7 @@ int snd_oxfw_stream_discover(struct snd_oxfw *oxfw)
->  				if (format == NULL)
->  					continue;
->  				err = snd_oxfw_stream_parse_format(format,
-> +								   oxfw->tx_stream_format_lens[i],
->  								   &formation);
->  				if (err < 0)
->  					continue;
-> @@ -842,6 +865,7 @@ int snd_oxfw_stream_discover(struct snd_oxfw *oxfw)
->  				if (format == NULL)
->  					continue;
->  				err = snd_oxfw_stream_parse_format(format,
-> +								   oxfw->rx_stream_format_lens[i],
->  								   &formation);
->  				if (err < 0)
->  					continue;
-> diff --git a/sound/firewire/oxfw/oxfw.h b/sound/firewire/oxfw/oxfw.h
-> index aeb83e1595b7..439182c50c8a 100644
-> --- a/sound/firewire/oxfw/oxfw.h
-> +++ b/sound/firewire/oxfw/oxfw.h
-> @@ -72,6 +72,8 @@ struct snd_oxfw {
->  	bool has_input;
->  	u8 *tx_stream_formats[SND_OXFW_STREAM_FORMAT_ENTRIES];
->  	u8 *rx_stream_formats[SND_OXFW_STREAM_FORMAT_ENTRIES];
-> +	unsigned int tx_stream_format_lens[SND_OXFW_STREAM_FORMAT_ENTRIES];
-> +	unsigned int rx_stream_format_lens[SND_OXFW_STREAM_FORMAT_ENTRIES];
->  	bool assumed;
->  	struct cmp_connection out_conn;
->  	struct cmp_connection in_conn;
-> @@ -141,6 +143,7 @@ struct snd_oxfw_stream_formation {
->  	unsigned int midi;
->  };
->  int snd_oxfw_stream_parse_format(const u8 *format,
-> +				 unsigned int len,
->  				 struct snd_oxfw_stream_formation *formation);
->  int snd_oxfw_stream_get_current_formation(struct snd_oxfw *oxfw,
->  				enum avc_general_plug_dir dir,
-> -- 
-> 2.34.1
-> 
+> Signed-off-by: Denis V. Lunev <den@openvz.org>
+
+Reviewed-by: Ming-Hung Tsai <mtsai@redhat.com>
