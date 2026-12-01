@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137015;
-	b=jqdQ06qaiO2OFgrHYFb3a7ZFLyCVt28hBNFO2GfDIFstRgWxnYoh5Wd+rA/z78k2gDKi
-	 hWwrj+pbBgde2kcNjlirheLW4oba0876HPKawKmKOBlQ2rkZddg/6rqIYys5bPfXxOLy4
-	 1nhVLGdO2LwLaKcNS7k01xheGLGBZPVCBF73pR3BmY3RlCBeNmDSBS0ujaFkRzBYnw5p+
-	 tgG/JX4OeQfg5/OVb/yh5HdfYrPzGcccoDN5zRviFgAkjn5uEGM4PVOQy0Ki6650fHD2N
-	 Cqws3y4VDAh8WpPs7KVkZvYNgVO40TV2nymtLK6e/3eOWRLuK7Nb46a9y/sgDcL8dRQ==
+	t=1796137025;
+	b=DQCSDXRjStl/N3UaSeLNN1Z9x9YqmwpoQG70F1ylcO4HA87rsnzaF0WBqu2pu5zatFUI
+	 JpH59O/T274ggS364YDpvqAuCmUxE+0GGuwk0w27rwKXOHuUcDDRJOOnyfny2OPXyoFlw
+	 6uZ/kxwE+FVH9aaXXFE2QhpPSAooXwdJ/7eV641M5hFO7pudNCK3zthl3UwFa3gIJsIMv
+	 nw2q+yFIX1EQdE5Lj3w5hjVY0J6H7ePumNpIfKFFjKlcs+z+GB3LRaa9539x0/nbIjFXb
+	 joTh0NtebPd+p09kSsI+gLvhr5IY5Od9hlUiB7KDXEkPAEiUjJMVGTJU9trDQxNWw8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137015;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sfnVH6Sbig37aqKOecsHiH6gHyI4uti3OowWjbnqEXk=;
-	b=jSo6IorVPj1cHu6RHtMAgG/1NDfz6muI+L5F+2cJZw/DSxukLuFLXAvcA+BRqqdYToMA
-	 cOOkx9fvnk3MBKsp+uQChwVPv6MPtHUuipAuU1N+zOmehoj2AA5ZD7C5rk8D6nTLrnGxe
-	 fE/ec2aOW9REgJTjRIvzWnf0mCiz/pfnIYojkr9RNVeJsb1dteNgQlIhCS1Cx4JzYGJ91
-	 cxTQIVvb6ljRTSosWyC+lse/5pWgr884fWn6owcv2VplIfj15ekQ7pzcUP4fz929qN6g4
-	 AZdVAlPLJCJTIlSgRd5Xno/Ndkdrgx8watE0JU/m0gq33FVR1kaniDgsa2jMgGxBMFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137025;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=XEfF+0S01mFizWwmMDSGUtkkqNWT9IjeYcaH6xu72wo=;
+	b=f6i405FdX8qCwoDZ0Ax5dAj40+TmJqC8OjSgYoqKEDVdaSk9jEpwb9+hBDHLgTUgelRT
+	 xEqam73O69YR6oyD7XQTlTJIwH2V6nAXVA+SQlz0uV0FDt3Lt2TDFeICaovwmLgVp6bwJ
+	 HxQv7iI8dIDFrGVza/6aHPLQ9mhTm9dUR2KBfGcLl0SmysGbxIXXGZ3ospkl5k2MjSD4Z
+	 r1/1yJT216aMF8SawELiBKQhl6sLdt2bg7dKBTMgQI6iTUjwedvSsBIO13ViLqgP2pmWv
+	 3/Dyxmx5DgjjJYeYn/5huMj7YMpLYx9n0yw9Ske5iddaBmHkMCyA2Ik/LFrHuSIQCWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvDkykDo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=kpF2Mq7n;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D49606A320;
-	Tue,  1 Dec 2026 14:56:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D8ED606A32A
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 14:57:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D8ED606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jvDkykDo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 185E91F008A0;
-	Tue,  1 Dec 2026 14:56:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796137015;
-	bh=sfnVH6Sbig37aqKOecsHiH6gHyI4uti3OowWjbnqEXk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jvDkykDodCfCssytRSHvcxrEkXMPE3fL1Blke5HRSh1/C2yW7aThlOE5GzGwkOtBI
-	 q2lCYFE7ZS2SuOoIKnlFcBmtTal3H7cISN31UOOqr3QGwt1ayYAJo5ss1LOYToOLSM
-	 y1uPECfmMD1qALibcoTOJbbi6Zvtf2z1i7jV8H8fGvIwt3LklRe8Eymb3/4yxKrvyD
-	 +hwCoTgPt27kUc17UIdQmYfvovkHxQM8/KSkKG9sClte89kMXoq2LTOZBknfgxEpz3
-	 uqtolKglcrV/OY+d1aWy3pGnUFPLKEdlNr+wlW3TbHjWGIygPoB+0GJDgGSP+6bJyR
-	 5pn/kaTfDSkXQ==
-Date: Tue, 1 Dec 2026 14:56:49 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, David Hildenbrand <david@kernel.org>, 
-	Jann Horn <jannh@google.com>, Noah Weinberger <NoahWeinberger2003@proton.me>, 
-	Pedro Falcato <pfalcato@suse.de>, Peter Xu <peterx@redhat.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] mm/vma: undo userfaultfd unmap preparation when
- unmapping fails
-Message-ID: <aw7cP2X55GmrAO9U@gremlin>
-References: <20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org>
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=kpF2Mq7n
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-943e8d35f74so1154455785a.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 06:57:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796137024; x=1796741824; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=XEfF+0S01mFizWwmMDSGUtkkqNWT9IjeYcaH6xu72wo=;
+        b=kpF2Mq7nESFFrj74IhLObCUH7qlCca2WINP+WZJWkdpfBr6uQuP3vlF7RMVGL64sFg
+         XdxxUWRYb7NcrBYPmAFw6RApsIvx+0Flb5QAgGtIQeQ8d44HU3NhHPBSCyPK1/CplHqW
+         BgVfSlL+jYP2rXgCyI7WTHBYkHP6QBd66X1b5FDMEKo5BqpNgXgyiYanuB7ngBN/DXli
+         zKRfKJsg2NJvU6Mo95ToID07XfoPA0ztjpKWkBnKarwnkEEh7SlK0KtVxcmdt3V5iKpF
+         lGrRQnrcZElfK35+kDu9qAuas90PP8nGvAwcQFvUsYILPSSM7HmZREykX0jSAwSUWq0p
+         A1zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796137024; x=1796741824;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XEfF+0S01mFizWwmMDSGUtkkqNWT9IjeYcaH6xu72wo=;
+        b=ivmegLHfHf0+KrZouS8fGoGT45Tqw+piJBzv1tU1CE1ogCr6YiOfFAmSWgZNyYSP76
+         hQAvROzDTXhN4FX3tcn7+h4W4Nuf17xbb6fdhGQMS/navea9cB37NM+x6wWGuGrnQvQI
+         T3NrWdcTmx0vrmvDALk1ABG6oP7VmlCd8y3sExuyygd/IxpOdSGqzGkvo5Aob4L7XVN1
+         /3wKU6O4d0DQWUoe2a9kvuJNG988uAKemnkzYqiCR43eifaGRzn+H7BrUImakIg4OGs7
+         G6jGGsp/OyA2/Lm3As/gt+9omHU9j+pRYDti4cSGdIol3brEmwXQErPCzkAVAdxL5RX6
+         KU4w==
+X-Forwarded-Encrypted: i=1; AL+hErGHoF2AuexkHpeBOW1N8fdsxnNe0GU9LW6u0lF1OVtAFyzC2Xn//D+vFBuXbWDaUfumhz5Rcfg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/YRhveblbqOY5EIxerDDxOSGqNroj4CLSpX+lteOgrPQ/tPUQd
+	OL56qZjw8aWkQQ6dxHSZvZ4sLjSaOgN/DmpKb9Sb9AVlaDq/wvSjf5r/w2Uvgmf3peE=
+X-Gm-Gg: AZFdTZcLa24zTk85/wbMlU5EnbVD9uzFVjvefnDu9dUp9NCxonNCYQwscKKukXtj64V
+	eD1vRl1m2BN1qNSLDj7cPi4g6tZyo2Gnu8GqyfrozpR8+Ws+zYFj8iuE7mhIhrwvxazt6DpoLBB
+	zglEAXm3zCjMJg88+/GmaMrKEycRRwkbfL+XD7L77aKvKNxdMK3nU0zjIkjz8e7yP0QooM2MyY5
+	xNnPYj+hMqjgvbJiKDDtvZaWJkYcalM3h+gummNx+1y4F9yAjpKtnyXkthbVSy/cdll0pljjv3T
+	gd/7hRbGKCpUVSbvQlimQ2cCqL2A8Na8PCRkphEMbyxKuKD44cl6y5HmaTXSDlefxZGHvotjDAY
+	Kzhvu3FD/bHMrHiinOd47a6YoOGodLTkWZRMjsxsctMNAanElChDf3YE0MbBB9DQqKHJXTE3Pqm
+	HEXjneNzMnknoPugJnh/JtmrZy2tTb6b2+gsV1MSo+5N8rjLMY+HWdBag5G20PjuQ38KY4mj6vq
+	aJKv39aCV72PW5hfLh+MATMxGlxzUNLS0NCrNG2kx3xl9TSc3QEJ1rboHk38QrHobFD6BLO7VOT
+	CoCMFy/gt0z0ArG6s6fZHY/kNerJbI6sn+JH1QIVovMF7PVPNv+qwZCbWIdqBD+YeBwKB92l8jG
+	k1RlT7TTUvjOTAgmQecQWmlFyhNsZ
+X-Received: by 2002:a05:620a:700e:b0:949:735c:90c4 with SMTP id af79cd13be357-949bab1df97mr6514796685a.70.1796137024391;
+        Tue, 01 Dec 2026 06:57:04 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0175c67fsm1824728485a.31.2026.12.01.06.56.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 06:57:03 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,57 +89,126 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 27/32] mm/ksm: copy KSM folios at swap-in without
+ VM_MERGEABLE
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261129-fixes_core_3-v1-27-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-27-f66094116801@kernel.org>
+Date: Tue, 01 Dec 2026 09:56:54 -0500
+Message-Id: <179613701470.412063.16914787842119276918.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Sun, Nov 01, 2026 at 10:24:02AM +0200, Mike Rapoport (Microsoft) wrote:
-> vms_gather_munmap_vmas() collects VMAs to unmap and calls
-> userfaultfd_unmap_prep() for each of these VMAs. This takes a reference
-> to the userfaultfd context, raises ctx->mmap_changing and queues an
-> UFFD_EVENT_UNMAP on the caller's list.
->
-> If gathering fails half way, e.g. because one of the VMAs is sealed, or
-> the operation fails after the VMAs were gathered, the original mappings
-> stay intact but the queued events remain on the list.
->
-> Depending on the caller they are either delivered although nothing was
-> unmapped (munmap(), mremap(), mmap(MAP_FIXED)), or silently dropped
-> (brk()). In the latter case the userfaultfd context and the mm_struct it
-> pins are leaked and mmap_changing is never lowered, so UFFDIO_COPY,
-> UFFDIO_ZEROPAGE and all other ioctls that check mmap_changing fail with
-> -EAGAIN forever.
->
-> With mseal() this is trivially triggered by an unprivileged process.
-
-Great... :)
-
->
-> Collect the events in do_vmi_align_munmap() on a local list and splice
-> it to the caller's list only when the unmap completes, because mremap()
-> may already have events for earlier unmaps on that list.
->
-> Drop the pending events with a new userfaultfd_unmap_abort() helper when
-> do_vmi_align_munmap() or __mmap_setup() fail.
->
-> Fixes: 65ac132027a88 ("userfaultfd: fix regression in userfaultfd_unmap_prep()")
-> Reported-by: Noah Weinberger <NoahWeinberger2003@proton.me>
+On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> So far we were under the assumption that only VM_MERGEABLE VMAs may
+> contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
+> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
+> rmap walks) relies on related properties: for example that a KSM folio
+> is always mapped at rmap_item->address, also in child processes.
+> 
+> We ignored one scenario: when unmerging, break_ksm() skips swap entries.
+> If the KSM folio is still in the swap cache, swapping it in after
+> clearing VM_MERGEABLE will map the KSM folio in a VMA without
+> VM_MERGEABLE.
+> 
+> Consequently, rmap walks can miss such folio mappings, resulting in
+> the KSM folio no longer being reclaimable or migratable.
+> 
+> Worse, until ksmd notices that VM_MERGEABLE was cleared and drops the
+> rmap_item of the process, rmap walks still look for the KSM folio at the
+> old address. If the rmap_item belongs to the parent process instead,
+> that will never happen. If the process calls mremap() while the kernel
+> is migrating the KSM folio, mremap() moves the migration entry that
+> try_to_migrate() installed, and remove_migration_ptes() will not find it
+> at its new address. Once migration frees the source folio, the moved PTE
+> still holds a migration entry that refers to the freed, and possibly
+> already reused, folio: the next access through that PTE will hang, or
+> worse.
+> 
+> Let's fix it by copying KSM folios during swap-in if the VMA lacks
+> VM_MERGEABLE, like we already do while KSM_RUN_UNMERGE is set.
+> 
+> Note that mremap() in a VM_MERGEABLE VMA can similarly move a swap entry
+> of a KSM folio, as break_ksm() skips swap entries. But in that case,
+> rmap walks will find the KSM folio again once ksmd scanned the new
+> address, and we cannot end up with a stale migration entry, so we'll
+> leave that for another day.
+> 
+> This has medium urgency, as an unprivileged process can trigger a
+> use-after-free if KSM is enabled.
+> 
+> Fixes: 5ad6468801d2 ("ksm: let shared pages be swappable")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: code cleanups; clarify comment and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Ahem. I see this got merged already without any input from VMA people :)
+I could reproduce a stale KPF_KSM flag through some convoluted
+interactions with vmsplice, swap, and toggling ksm.  This patch
+does fix that.
 
-The AI slop wave is making the workload nearly unmanageable, so it's easy
-to miss stuff, you are welcome to nag though.
+In theory this could generate a UAF or the hang as suggested, but
+I couldn't find a way to reproduce that.
 
-This gets fixed next cycle when the VMA tree becomes independent, but let's
-try to avoid this for the remainder of the cycle please!
+This otherwise does seem fine.  I am now a little worried that
+toggling KSM can generate some other degenerate race conditions
+that aren't otherwise covered (haven't looked at the other ksm
+patches yet).
 
-I wonder if we could have avoided propagating this terrible linked list
-stuff here. But ah well, too late.
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
-Maybe not possible for a backport but would have been good to explore at
-least!
+-- 
+~Gregory
 
---
-Cheers, Lorenzo
