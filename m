@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796123332;
-	b=s2DI693w8nLsx4sNY2zA025+3JcPymecwhrGCMlWbvZKg6vuTPNeRd2/mBEz7zubew3e
-	 xb76gggmkVAbVrKtJDAlJeP8YLWkrVZfoWcpYiGkcrgWfLvMvCq/lxJ08vEvNWeAdtnlQ
-	 Ie+BvvOZ1r77g9hM4jBNZJSnOvEnq+eS8TQjLgpFNwoeCAlvLNWynF0eseHn2YYnZ5SSC
-	 Nx86lBjURRlzXR/2dCNAkTxXlGdJnnQrRHja0EuPkd0nTDQUp1kjeghSlA4wdfsXiO2yW
-	 tSt2FeX/sXUj0gAmN1xwvL/uRbG1ZK6rKXOhw7R+sPccutBc171Xr32eo4/lSzMbtiQ==
+	t=1796123333;
+	b=SEF5vbpVopGcS2nwHQHSFtWYmkY6KL19e2ISaUaOWaTth3UzHgc99IPoMGqUIRNF4YSx
+	 ruL8lBAQSnggrxCQYotwLF7oKBsq0kntKNYY1n6tFqoWVL+eQIsgQzW34bRwElP0KwFWQ
+	 C6f/aedTVgvG7LujuWEIDiJ22M+D7E732qFYOUf9NATu6FJnE95rjNX/9wlJKj2wm4o5/
+	 K92w/RVwkLEq/H4icIn0U4dJ6Q0LDJ4FymuSmRFSVFCl15iJZ7MVG1pRGYSTPnUx0DU0g
+	 6U9lv9nPkiuxAqM7BbFT7cEh5on/pYplM8qIWxjnMS93F0tkhyLZUJC+/F36ujrd4QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796123332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123333;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=RtKej1zV8U3E0L1FmGazOkEhPSjmHhIc+b5K+8jkmsw=;
-	b=jiPxXAAsvtaQudf+Zj6P3+YXEbSbo+hYtCAUn9XGtEPOOkXw9zYMNx1hSzyTndmtJbT3
-	 hf61EtIaq5rWaUrsTjvpN2sJaGYI3CAcJCFy9dlq7Q0jyeWQ1A8bz3OCV5SkPwg6KVQqD
-	 9HvLGefhurRsS/pQd2Fv1yflC9EdwVsVMQFqUh8yGj1+R+cc3IpFuccNPbitbWW9IgT7E
-	 iuHhh1J1xEsG4bSMnwAWpZpta1TFkF/zUkwsPbfg4Bc0q0PxpHMiQeEwPV0j+pe8LsC1x
-	 CtWwNOkfTa2a4mrlgJ3CXrU4PedHvghy2E2Z1KxsAArXGLZKyX521DfeJdfeuoyLvng==
+	bh=fuW/u2y/MfpSDmxCt+GktdLSfcLRK+BRlM81wTl4WUE=;
+	b=SVVHaTJ+JlqxMjAn/2evfywhYt5080nFagwQIwBPgwXgyWivLWK8W0sZqyEQ3MMBjOdI
+	 Hs6t3nrI0p5pP5gpfoo2fBE+EU5EEOrUffvVPdNXaQF0Vj8JfeThLRpCUoPoa1NJL7+vt
+	 VuXqw+yZDwgp4MhVgtxddMFqwS0Y+XnoLf/xmvyz2vmD0qfkvdaciJ3D8GNTrJuFceUdW
+	 WA/5NCdnC9bvh4wzsQibCm/DlEn4QdNSb02ks0kF8hsy9nX5WJZ1XpuCIXVjh4RJfw15u
+	 8v1Tnk/br8wcGpGr3d8Xzik5/iBaaB57leoUA9UWhhiYxmZ4MzIKjdFmMTPYrY9EJOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4rs10Oa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSBRDbnn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376F9606A329;
-	Tue,  1 Dec 2026 11:08:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACEA6606A32C;
+	Tue,  1 Dec 2026 11:08:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4rs10Oa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 317C71F00898;
-	Tue,  1 Dec 2026 11:08:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSBRDbnn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2A71F00897;
+	Tue,  1 Dec 2026 11:08:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796123332;
-	bh=RtKej1zV8U3E0L1FmGazOkEhPSjmHhIc+b5K+8jkmsw=;
+	s=k20260515; t=1796123333;
+	bh=fuW/u2y/MfpSDmxCt+GktdLSfcLRK+BRlM81wTl4WUE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W4rs10Oa5tN4a+RckIgOY+PNsZdBHJ6NCxvPBoRQU98aTtVPKnQo+752mAd86TGqF
-	 gRi4LqsdkQnhnKzaA6HCMzkfZMLSCgLCji0UvWcnfsgGa1Cb5Ajhk4kErsmNHL2bFT
-	 qtP/Ui+RQ11aH07ZUvmRPm8HY7NAyLFNb3pd2AVToAOZQAS+49nI99G+vg1EbjyByg
-	 nYNkeONKvEM/FXqlFecsqk3ts73VIc0QTpVA8Kl4QtEr1eSZesRaCMSmiJd4LSnFwl
-	 VFXiNQ3J+hTBU5A4OMRlbutA/V3z6GLfvoSHEfSVktwWw4zj22KSO3hv8LgPVeZAKY
-	 y3RAdyv2pTssA==
+	b=aSBRDbnnib0ePywijRc88ig2AtlZmUPE6zYGKPqPlllyRkQKXBy1jEvA60snTWQxK
+	 3Vyn6JY0jx/IoNNJN5iWZ0XHHzoklmQY2SgzP59BG+7Vfm4Xko/Ek7OfGiaI4Oob7H
+	 +05o1LLFwKU16YxM7TtDZdEZxtrWMC7PUcjDlLo4cji3y1MZ25BqRSbkS0CFNCqnkc
+	 WFLwIh2ESvksL0rrXXbk6j+JDqoa6V+zqJ5C1iWUqd4vvzAnoisi/5ivPl0m/V0AQT
+	 sc0488KJrC+xwXP4mTFZeAzjn6L3b2agxFdfp96gQxw7wdsI1p2SUfCxiD8wK3O2ur
+	 7xuqGOMbIcWnw==
 From: Chao Yu <chao@kernel.org>
 To: jaegeuk@kernel.org
 Cc: linux-f2fs-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org,
 	Chao Yu <chao@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH 2/6] f2fs: quota: fix to recheck quota flush after taking node_change in checkpoint
-Date: Tue,  1 Dec 2026 11:08:44 +0000
-Message-ID: <20261201110842.1825797-8-chao@kernel.org>
+Subject: [PATCH 3/6] f2fs: cache: fix to submit cached DATA bio when waiting writeback of meta cache
+Date: Tue,  1 Dec 2026 11:08:45 +0000
+Message-ID: <20261201110842.1825797-9-chao@kernel.org>
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
 In-Reply-To: <20261201110842.1825797-7-chao@kernel.org>
 References: <20261201110842.1825797-7-chao@kernel.org>
@@ -64,96 +64,77 @@ Content-Transfer-Encoding: 8bit
 
 From: Chao Yu <chao@kernel.org>
 
-block_operations() flushes quota until __need_flush_quota() returns
-false, then takes node_change and rechecks F2FS_DIRTY_IMETA. However,
-block allocation w/ F2FS_GET_BLOCK_PRE_AIO only holds node_change, so
-it can dirty quota in between, and the F2FS_DIRTY_IMETA recheck misses
-it once the inode is synced:
+GC migrates data blocks of post-read and atomic files via meta cache
+entries, and writes them w/ DATA bios in move_data_block(), however,
+f2fs_cache_wait_writeback() only submits cached META bio for a meta
+cache entry, so it may wait forever for a DATA bio which GC has not
+submitted yet, e.g. an ABBA deadlock found by consistency test w/
+atomic write workers and gc_urgent:
 
-checkpoint                          write (F2FS_GET_BLOCK_PRE_AIO)
-block_operations
- f2fs_lock_all
- __need_flush_quota
- : return false
-                                    prepare_write_begin
-                                     f2fs_map_lock(node_change)
-                                     f2fs_reserve_block
-                                     : dirty dquot, update i_blocks
-                                     f2fs_map_unlock(node_change)
-                                    f2fs_write_inode
-                                    : clear F2FS_DIRTY_IMETA
- f2fs_down_write(node_change)
- F2FS_DIRTY_IMETA is 0, go on
-do_checkpoint
-: persist new i_blocks w/ stale quota,
-  CP_QUOTA_NEED_FSCK_FLAG is not set
+- lock A: writeback state (F2FS_BLOCK_WRITEBACK) of the meta cache
+  entry of new block B, it's cleared only after the DATA bio cached by
+  GC is submitted and completed
+- lock B: lock of node cache entry N
 
-After a sudden power-off, fsck.f2fs reports "Quota file is missing or
-invalid quota file content found." w/o quota_need_fsck flag in the
-checkpoint. It was hit by f2fs consistency test (fault injection +
-fsstress/fio/atomic write + periodic shutdown).
+GC thread                          atomic commit
+- do_garbage_collect
+ - gc_data_segment (phase 4)
+  - move_data_block
+   - f2fs_start_cache_writeback(B) (set WRITEBACK of B: lock A)
+   - f2fs_submit_cache_write
+   : B's DATA bio is cached, not
+     submitted until the end of
+     do_garbage_collect
+                                   - f2fs_commit_atomic_write
+                                    - __replace_atomic_write_block
+                                     - f2fs_get_dnode_of_data
+                                                     (lock N: lock B)
+                                     - f2fs_truncate_data_blocks_range
+                                      - f2fs_invalidate_blocks(B)
+                                       - f2fs_truncate_meta_caches
+                                        - f2fs_cache_wait_writeback
+                                         - ..._wait_writeback_cond(META)
+                                         : submits META bio only
+                                          - wait_on_bit_io(WRITEBACK)
+                                          (wait for lock A, held by GC)
+  - is_alive (next block)
+   - f2fs_get_node_cache(N)
+   (wait for lock B, held by commit)
 
-Fix it by rechecking quota after taking node_change, and retrying the
-quota flush if quota is dirty, or quota_sem is held, e.g. quota file
-is written by f2fs_dquot_acquire(). The retry is still bounded by
-DEFAULT_RETRY_QUOTA_FLUSH_COUNT, and the recheck is skipped once
-SBI_QUOTA_SKIP_FLUSH is set.
+Then checkpoint, writeback and all syncs hang behind them.
+
+Before commit 7a1cf2a76b71 ("f2fs: cache: use meta cache"), GC staged
+such blocks in META_MAPPING folios, and f2fs_truncate_meta_inode_pages()
+submitted cached DATA bio of meta inode before waiting on their
+writeback, the conversion to f2fs_truncate_meta_caches() lost it.
+
+Let's submit cached DATA bio as well in f2fs_cache_wait_writeback_cond()
+when waiting writeback of a meta cache entry w/ META type.
 
 Cc: stable@vger.kernel.org
-Fixes: db6ec53b7e03 ("f2fs: add a rw_sem to cover quota flag changes")
+Fixes: 7a1cf2a76b71 ("f2fs: cache: use meta cache")
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
- fs/f2fs/checkpoint.c | 30 +++++++++++++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
+ fs/f2fs/cache.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/fs/f2fs/checkpoint.c b/fs/f2fs/checkpoint.c
-index a8c98a2acc53..a5efc2a82224 100644
---- a/fs/f2fs/checkpoint.c
-+++ b/fs/f2fs/checkpoint.c
-@@ -1522,6 +1522,29 @@ static bool __need_flush_quota(struct f2fs_sb_info *sbi)
- 	return ret;
- }
+diff --git a/fs/f2fs/cache.c b/fs/f2fs/cache.c
+index 6cac7662fc1a..f22acf3e51ff 100644
+--- a/fs/f2fs/cache.c
++++ b/fs/f2fs/cache.c
+@@ -32,6 +32,12 @@ void f2fs_cache_wait_writeback_cond(struct f2fs_cached_block *entry,
  
-+/* Like __need_flush_quota(), but don't clear SBI_QUOTA_NEED_FLUSH. */
-+static bool __quota_flush_pending(struct f2fs_sb_info *sbi)
-+{
-+	bool ret = false;
-+
-+	if (!is_journalled_quota(sbi))
-+		return false;
-+
-+	/* we gave up flushing quota, don't retry */
-+	if (is_sbi_flag_set(sbi, SBI_QUOTA_SKIP_FLUSH))
-+		return false;
-+
-+	/* quota is being updated, e.g. by f2fs_dquot_acquire() */
-+	if (!f2fs_down_write_trylock(&sbi->quota_sem))
-+		return true;
-+	if (!is_sbi_flag_set(sbi, SBI_QUOTA_NEED_REPAIR) &&
-+	    (is_sbi_flag_set(sbi, SBI_QUOTA_NEED_FLUSH) ||
-+	     get_nr_caches(sbi, F2FS_DIRTY_QDATA)))
-+		ret = true;
-+	f2fs_up_write(&sbi->quota_sem);
-+	return ret;
-+}
-+
- /*
-  * Freeze all the FS-operations for checkpoint.
-  */
-@@ -1574,7 +1597,12 @@ static int block_operations(struct f2fs_sb_info *sbi)
- 	 */
- 	f2fs_down_write(&sbi->node_change);
- 
--	if (get_nr_caches(sbi, F2FS_DIRTY_IMETA)) {
+ 	/* submit cached bio */
+ 	f2fs_submit_merged_write_cache(entry->cache->sbi, entry, 0, type);
 +	/*
-+	 * F2FS_GET_BLOCK_PRE_AIO allocates blocks w/ node_change only, so it
-+	 * may have updated i_blocks and quota since the checks above.
++	 * GC writes meta cache entries w/ DATA bio in move_data_block(),
++	 * submit it as well, or we may wait for a bio cached by GC forever.
 +	 */
-+	if (get_nr_caches(sbi, F2FS_DIRTY_IMETA) ||
-+	    __quota_flush_pending(sbi)) {
- 		f2fs_up_write(&sbi->node_change);
- 		f2fs_unlock_all(sbi);
- 		err = f2fs_sync_inode_meta(sbi);
++	if (type == META)
++		f2fs_submit_merged_write_cache(entry->cache->sbi, entry, 0, DATA);
+ 
+ 	wait_on_bit_io(&entry->state, F2FS_BLOCK_WRITEBACK,
+ 					TASK_UNINTERRUPTIBLE);
 -- 
 2.49.0
 
