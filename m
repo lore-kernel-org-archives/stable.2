@@ -1,93 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796135214;
-	b=nQYVEzcJxe1rhXHxStUkIU7qQBVYKcQbv2aPdd8SrriP8/CUWBkGKGaW07Uz4CrKDuuU
-	 1l++MVOOKsz4KzZ4/MGcXtwb7mWNjh0r9/I12+dM00YzDUeTIz3eWypUHiqJcDtIc8+zo
-	 3Ti5LT7/CjrB7IL9bWGlZT8hWRDj2tmDx8p5inaCNgXwItkCQhiOVomHpyEZ0zT+9SPn1
-	 0LqvWviJLV7ehb5ZbBuUA6ExEMzwyh58Z1w3+od2hNXk7Uz6NzrtXpVBBQ5ugk7oXWLaU
-	 GhINO55XjioiVODopuePenipo2XO1nuSVIA9iGGmZwQMC5Zn7cvKfNrsy15reKZY3cA==
+	t=1796135244;
+	b=jHhVcTlxtXj932D4b7cuNQx/vpNmPdfHUOHw5MFu/lZ4ju9Dtp8d2ZBn6r0l3GlHstvt
+	 Z4bXmKvL8InnoyczjHUKjrNQ0xncsfPCViv0H/9dIAWMvk3uN/56wYFkfzMsGUBPpViym
+	 S9OZg7EHBrPceV8MSOE+9KNEGtB/fRS145HMQXHlz+Id0Ni3BCM+Lho3s0EW1VjdjSzqu
+	 b5euaP3G4t4uOWCecrK7RDaO3xMmWW9D3sS9jjAU648kSeyENv/x3nECLlfN4zm+g0vJI
+	 keAgkHG3NkOUGA15wZHH4QWjakiIapONRAnUVTLhWbbnCV5V2dGS6kFl2LNlm+Cgqqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796135214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796135244;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=kKjGoRe8783RZcxDXS0vi7Y//S1bUzPUhpR9FzO97GA=;
-	b=4AJOw9qgOAlxEP4OV5lsyGzPus+fqFNUZyo42tY6+I9G5UKcCQvf11rIhXPTo/WdKM/m
-	 AY68OJ+EuEes0tG+3bjNDgxxtbcXz1AAhl8K1ljBrDg9LBY/qlNmMbznz/T2COZ8iiVmJ
-	 m8nfYfW9a8BS8dz5z3gdO71OFIEZd+J+YGpQu8NB5O07wLsRzNElVClr6WnU+wDAuQidt
-	 0VEPkvP12YNfj3Jmg0ip0T1caKrFZ4FBBrO56+vtPMaY0faZ4Yefba7i4VdhPK3dpsaHc
-	 miIHZg3KDU4ZysEUZfl/6ciD3brrHJd/6evEfqggfzwHF/aE+vhBAjUOOQ4EZSp1eXA==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=De9bjO4vyCO0Y1kCqiqaePMj7Hqo5xbjQosSio22zuI=;
+	b=XTslnCrA6DoNgmPmEs5DJzzM4+t43PuSrfVZwcfhx7vLiqEXhekHOnVoNJvx3cw6Ux35
+	 LHpyXxYQJGaAVcBKMmIXIviayA8nOJu4YdvuGhkdhftDE+5R6/ntPpLF4l/hgNfUv3dDM
+	 O3d4QZAMszzH9pZ9SeANhNXNEsz9cgNhfHQQaxkldsRzgWREc7p60yhUF6wJS1SsMMfoE
+	 3l+tLUL6eRaTs69vc7I7tOQOK6OQVJ724Qiz140ci0QUNEjgNzQFXGoys5f6P7ZZaa0xW
+	 8aI6jiuNfz4Z3DvATVSaI707d3FMm3h/VNyn5hgoeFO8oqRLJ1N/72EU7S3L38nEqSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V1HPOfF6;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hAOh1ADF;
+	arc=none smtp.remote-ip=209.85.167.46
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37619606A325
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 14:26:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37619606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7EE2606A695
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 14:27:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7EE2606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V1HPOfF6
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f052ae3c86so64978885ad.1
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 06:26:54 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hAOh1ADF
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c00c727a26so1019479e87.2
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 06:27:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796135213; x=1796740013; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kKjGoRe8783RZcxDXS0vi7Y//S1bUzPUhpR9FzO97GA=;
-        b=V1HPOfF6p6hNO4vFXzCdSOT1kJ+x73pFlDPupNZQOramEKTCKYqktdm2OIH0Nzj1nC
-         UtvdSXllyEA21I1EJjXIlDDaVu5yGPVq9kWj0cO3JhagqKAfmU0EN344nQix6V1ybbvA
-         SS/jgc7/7XK7Hr4YZlmaMmIVW9BcFl4kp2Wh6/VaSl03f/x9fuqNUhO4xSkRQBWuVR4o
-         ybYtVKXTPDGafzK2vo9hVt9XO1xrM8il9tO3OeXmJL7DnzpDEMDePyMyx9cxKsB8rSXx
-         J1JXoeqj1OnFESxWXUbi9v+pnQC/3ZhgXCg5rRDicwDB+D/QJc5Ov1qkGxnm3elVdsQq
-         tkWg==
+        d=linaro.org; s=google; t=1796135242; x=1796740042; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=De9bjO4vyCO0Y1kCqiqaePMj7Hqo5xbjQosSio22zuI=;
+        b=hAOh1ADFo3gSnycvt91m4FkxCQl79t3DT1BibgG+eRV4LqCpRWN9kk9i3DO6cRG5+E
+         dXuHkO1ie4zmlCM+/4fr8aVEaJVwqlTxjZUGJa/lFVcI/qbM1phRxsZK+FNrsbhiJ1hh
+         W0e8ZtqDiKQopO1bqvQMA0FoIVuoshvMyP+mB7c0WGodIL+rT98HMwaNE/p+5mDirLMH
+         I/bEnxLelEHxYZk2beyVitZ7tGMljfok56NpZhj2rskPJfA3H+PIFfxZNvVG8+rOhS9Q
+         iVf0GR1IRuthNGx1iSush0zh+z/moAd6iZuTmYxO/mgYlopHHPRGYnVU/nmI3LtVDqrt
+         T/vA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796135213; x=1796740013;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kKjGoRe8783RZcxDXS0vi7Y//S1bUzPUhpR9FzO97GA=;
-        b=tT4RjdbcK9ybjvAQaitM4BaJ6eIWfI+NxlajWRBMz2FrDC93BFr46BOBXPDP0KhOjb
-         LawY7eQ4dqnjZWmFuxwjP+III71QB8i0N4HUj6V1ta6Y9qgtk/M21pAgOkCbtUSb9vV7
-         c8MXJtExClyrU5KuP0kXJ5TDZjsFnnjKfl8d53P5HfBYbgPE8mMpu9s0Va5CF2JMz+il
-         sI6ntdsbG/xLh6Y+VuBVKAM8hICmXRGU8BVRC3+yNRxMkK3XrvEkvimGIz24yMOCssaw
-         2UStCRCDlA9/kjnyx5p346NcIQWERVE+JxuGuvYXM/LgUdvqSLpU4fVbubvy3/7th1Ub
-         SwUg==
-X-Forwarded-Encrypted: i=1; AL+hErEhNXxNpi2dnm9BbkB9ha0YiIeIBjjDBB4CXZzH6e4l6MrFDbymf4QO0k0wjq/OUAtL0USPYPk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/sCcFsplKsIxBfbawtmz4g12qGwwyN0Zk2QljtoymW2lv5D8Z9
-	osxgBOyaRli+zBBhAkEHmKrau2OQVzOmVtYEcyHE1qZe/EgRH5qDbfrn
-X-Gm-Gg: AZFdTZc1mFgac9eti1HQV55DyDS/L7QtHMPrb5+Gc7NMSEadtSjVGjoJqnjlIx9ypfz
-	FkaPfRWIo7ZH0XYJXlEh2zbCe2jRM7WVjth6i0vXO2ZUhts/nj+lyGADkjfaQC8kNHQvLzO5lj5
-	RT3BY7W4+6gQbaDlpc7p6YLKTgBGHKvNtMVP/nVSM+N7O6a6ITwv/4cpcfA6uONbBi5N48RVYz2
-	FRnVdRBhAM3M7wtnDvEjNpo4KUpG3h9pKPRcZEoEqCIgkr+DAHNjGF5hxUR8axfTsMZBVYQgHdT
-	zEVSLMtsK1skWNG1mMqw4ssA4pNKUu5pO4hZU/YYIQGfAv/Bf/chP6qAn21H3ErTdRUFLaz5ZSP
-	DrzD0ZLKQ/MF3lE3jlRS3l2XJ6nHchTVWLdXR0yEm7+JsEaUI39YmNAoQgMhqnDz4pTwO67xVut
-	OZRIc3l8KvvTAZ4yMpUAv9AWfMsgYg+1wwOml4lHaCkx95sn3s/5nC9+Wrr+UIrifrHPeWad24/
-	kUKI/1V60sXUUVxztuBxtDRGp3RkAnqOGy7S45mrnlXJacQ2eAT5L8J1SScMaPFUMYcgyG3kVb3
-	Oh2qi1oQX2HyCbAFwFqjhUZA2m6D+JhRrcYgO549zBsl7gMtUZnJq27AxtsGBylYN8bFpBberA3
-	Jr1Opd2A=
-X-Received: by 2002:a17:903:3d06:b0:2db:733c:fd1f with SMTP id d9443c01a7336-2f03ef3d448mr374100385ad.8.1796135212954;
-        Tue, 01 Dec 2026 06:26:52 -0800 (PST)
-Received: from DESKTOP-TPPBPA1 (36-226-254-86.dynamic-ip.hinet.net. [36.226.254.86])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03ee84294sm182992765ad.9.2026.12.01.06.26.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:26:52 -0800 (PST)
-From: Lin Tzu Yang <rongh7426@gmail.com>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] gpio: virtuser: report the right dev_name before the device is live
-Date: Tue,  1 Dec 2026 22:26:49 +0800
-Message-ID: <20261201142649.900883-1-rongh7426@gmail.com>
-X-Mailer: git-send-email 2.51.1.windows.1
+        d=1e100.net; s=20260707; t=1796135242; x=1796740042;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=De9bjO4vyCO0Y1kCqiqaePMj7Hqo5xbjQosSio22zuI=;
+        b=FMi523BGTHkfZUFv4TrsX1fc7+koe6joMhOITBcZ4b6KqPN0ApqO5e2S/zr8ox+/+W
+         pHSWheQcy7V8wz+n217Rjc2GEErtBkvd8iVQUNHRt8PPgBLaiYVa5EYKTi506W3AzR3W
+         6KRGouTfvGHR29OAxTmsKYfO16EvHEprjvyaM0vWy3vQIUtwLGPOQOGH0i9lMyJR8sMd
+         3xNF1my7kWpBzjYfPzB0xrkY3a1XLNXvF21g5vaWA5BibPpLhXJQrXKENwXhsXpzFyuW
+         UFpjGx2AXevOhIQkq01VGlievNMka7rfmSu9FGLwmF0rl1DLgw4pEK3nWc/bIoV9ELa9
+         sYfw==
+X-Forwarded-Encrypted: i=1; AL+hErG+lF4ZdU6lK81jdGRj2BtMyUYMHDq+/5P32I7PRFRRo5iYMQ2CQBWagMET4Z32p50zLXFaos4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+hYkgYpAbNkdzfPOnXOqCoMNkIMVeqtOB5wX4C6wF1WC6wcsYo
+	qOZcoXQjTKdTdd/UchoUG6eaHQJtP/3ZhpH+eb9CjlmMm2DKbPtR8QXbO0QtkjaVH1Q=
+X-Gm-Gg: AZFdTZdnVNO2c6eSFUy5newCHqxfuf1Ao6q+cSBb2FtkdOXcX4lWCog2xpGAxLav5fY
+	DdZ/YfoaP4Mo3xhKtGsUR0T2zVju8GtmXyGi+IZ2Fsfp9wCM9vStSVxhO/pIUG50wnprc6GgZx4
+	zF6hb7gA2U+Y2T3Zy6uF5aTdgNgFtKt+dzPBaE9D+awF0QCeHCEaXVA1ZbAV82iicQgI14/QqZb
+	9+pnHwDa+g0XZfwzAyGUj781mPssTSlO2UMVtrPrim90uBwQLRW2Ui9N149LNOadyYmamseUPak
+	CHAOOgTnbgWobTAoFCtak0QtnAhx4+O9tb8Rz1c1F/WfmB8wNvEeZCJVnk5YxQyos/q6RkZQcWQ
+	hccVLc1C4Noe2QOcv+syd6R0tTpL1eH7OUH6JchFmlT1NbsnNP2rMijYxDXs+vg/qdUAfvAuDEx
+	yJzNi2G/yuQGEVzq/l7QMWR7Zh74MA4VIZJc1Bw932Buzp46TIEUJTx4SJnEf7car/i1l6Bwbt6
+	4yDNLRQBqTMZKJ69ldqbtA7Eq0I/DkRK0pBfCPP/QCQeblb0+/oNErgPer+j9TQAuEjTIL3i4HS
+	Mxp4tdiTdxV+I79DvUq1P1cv1LANvAoGKYESScCh+DShZIEKRHLWPRkv8SYOK95G645UIecvX6u
+	rVeJEuA==
+X-Received: by 2002:a05:6512:6719:b0:5bf:ba43:fa67 with SMTP id 2adb3069b0e04-5c1bc935c91mr11036684e87.6.1796135242151;
+        Tue, 01 Dec 2026 06:27:22 -0800 (PST)
+Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd018b3asm9010037e87.32.2026.12.01.06.27.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 06:27:21 -0800 (PST)
+Message-ID: <02cca4bd-b57c-4a3a-aaee-8f50e85cdd57@linaro.org>
+Date: Tue, 1 Dec 2026 16:27:20 +0200
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,53 +91,39 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] clk: qcom: camcc-x1e80100: Use clk_rcg2_shared_ops for
+ PLL sourced RCGs
+To: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+ Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Rajendra Nayak <quic_rjendra@quicinc.com>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261201-hamoa-clk-fix-v1-1-5d38c3cdfa16@oss.qualcomm.com>
+From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
+In-Reply-To: <20261201-hamoa-clk-fix-v1-1-5d38c3cdfa16@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Until the consumer is enabled, dev_name_show() prints the name the
-platform device is going to get, but it uses the gpio-sim prefix:
-"gpio-sim.N". The device is registered as "gpio-virtuser.N", which is
-also what the lookup table built for it uses, and that is what
-dev_name shows once the consumer is live.
+On 12/1/26 11:24, Wenmeng Liu wrote:
+> The camera RCGs fed by the camera PLLs use clk_rcg2_ops, so they stay
+> parented to their PLL after being disabled. Once that PLL is off and the
+> clock controller has runtime suspended, they are not restored on the
+> next use.
+> 
+> Use clk_rcg2_shared_ops for them, so they are parked on XO while
+> disabled, matching the other PLL sourced RCGs in this driver and the
+> same clocks in the X1P42100 camcc driver.
+> 
+> Fixes: 76126a5129b5 ("clk: qcom: Add camcc clock driver for x1e80100")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 
-The wrong name can also belong to a real device: with one gpio-sim
-chip and one consumer, dev_name of the disabled consumer reads
-"gpio-sim.0", the name of the simulated chip.
+Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
 
-Print "gpio-virtuser.N" instead.
-
-Fixes: 91581c4b3f29 ("gpio: virtuser: new virtual testing driver for the GPIO API")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
----
-Found while writing a selftest for gpio-virtuser, which I will send
-separately for gpio/for-next. In a QEMU/KVM arm64 guest with one
-gpio-sim chip, dev_name read "gpio-sim.0" before enabling and after
-disabling the consumer, and "gpio-virtuser.0" while it was live. With
-this patch it reads "gpio-virtuser.0" in all three states, and the
-platform device of that name exists once the consumer is live.
-Tested on configfs-next 2e0fad9d2eae, where this file is the same
-apart from the key show fix I sent earlier today; the patch is
-against gpio/for-current.
-
-This patch was written with the help of an AI coding assistant
-(Claude). I ran the tests above and reviewed the change.
-
- drivers/gpio/gpio-virtuser.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/gpio/gpio-virtuser.c b/drivers/gpio/gpio-virtuser.c
-index 5bf5d891c4..5d000aff98 100644
---- a/drivers/gpio/gpio-virtuser.c
-+++ b/drivers/gpio/gpio-virtuser.c
-@@ -1375,7 +1375,7 @@ gpio_virtuser_device_config_dev_name_show(struct config_item *item,
- 	if (pdev)
- 		return sprintf(page, "%s\n", dev_name(&pdev->dev));
- 
--	return sprintf(page, "gpio-sim.%d\n", dev->id);
-+	return sprintf(page, "gpio-virtuser.%d\n", dev->id);
- }
- 
- CONFIGFS_ATTR_RO(gpio_virtuser_device_config_, dev_name);
 -- 
-2.47.3
-
+Best wishes,
+Vladimir
