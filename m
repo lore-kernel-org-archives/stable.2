@@ -1,85 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137025;
-	b=DQCSDXRjStl/N3UaSeLNN1Z9x9YqmwpoQG70F1ylcO4HA87rsnzaF0WBqu2pu5zatFUI
-	 JpH59O/T274ggS364YDpvqAuCmUxE+0GGuwk0w27rwKXOHuUcDDRJOOnyfny2OPXyoFlw
-	 6uZ/kxwE+FVH9aaXXFE2QhpPSAooXwdJ/7eV641M5hFO7pudNCK3zthl3UwFa3gIJsIMv
-	 nw2q+yFIX1EQdE5Lj3w5hjVY0J6H7ePumNpIfKFFjKlcs+z+GB3LRaa9539x0/nbIjFXb
-	 joTh0NtebPd+p09kSsI+gLvhr5IY5Od9hlUiB7KDXEkPAEiUjJMVGTJU9trDQxNWw8g==
+	t=1796137270;
+	b=nAADfBrqLtct/QS3+gmELeLgbcJF7q2CWf0OMNapfu9OYwm+8N3WpyN5M49k9HEIGLpT
+	 U/3SSNxxoxjF1Of50/nkXknQeL2nWdR9LiRBevQWJ61feTFacFxJH+NzKqKMUcLPTyFHx
+	 yDwWKqPWRUYotRBVcdVzfN0ULbcRvO85sgVWQv8+MuP2QR+gFhocDqvOcl4GefNLPDozQ
+	 3jJpW4f/VBpxrb28UDEBnCYfcO2geGx3LgWLvLRcJoL8AZdXmyparUcwImAN3vVwp8WE1
+	 yTonOQCHXsD/c14PjH+LN15OjyHtRT62UGEiWGtrgIReieh3B7xHX1aQ7j0/PUMnC5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796137270;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=XEfF+0S01mFizWwmMDSGUtkkqNWT9IjeYcaH6xu72wo=;
-	b=f6i405FdX8qCwoDZ0Ax5dAj40+TmJqC8OjSgYoqKEDVdaSk9jEpwb9+hBDHLgTUgelRT
-	 xEqam73O69YR6oyD7XQTlTJIwH2V6nAXVA+SQlz0uV0FDt3Lt2TDFeICaovwmLgVp6bwJ
-	 HxQv7iI8dIDFrGVza/6aHPLQ9mhTm9dUR2KBfGcLl0SmysGbxIXXGZ3ospkl5k2MjSD4Z
-	 r1/1yJT216aMF8SawELiBKQhl6sLdt2bg7dKBTMgQI6iTUjwedvSsBIO13ViLqgP2pmWv
-	 3/Dyxmx5DgjjJYeYn/5huMj7YMpLYx9n0yw9Ske5iddaBmHkMCyA2Ik/LFrHuSIQCWA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=qnGYTZ2rI4DPUcsS/o22Ks69353RI5bOyNETQUEm1MA=;
+	b=bP5CPL2ccGB5kELei+/bm3QZYI0ol16yQMBH1VnsIXoMGGRdS7ll5j/usH1a8dxWLFur
+	 mk8FYczufQDK3b0aeHmnphK1E151LDaSTV8mVTI5AjUb67rpRh9hzCCd8+AEz1Uxy7MAu
+	 yLDLdVfpSePzjUmcMNmTmXWDRObW6Y0uQLOKYi392V3SF2c80rlSo+/J+e9LgFQeRS9ge
+	 hPqFVPIO2YzCngjsLTvz/LDrmWjK2RRVKVRFoTtMFwmXGSMPzUQCH0S6DNvsa75kK/Jlz
+	 J+ctecIsHgZonuqqdJ0rvzBf1hq9J6l2PxQeka42OEfWUyIaCJYvFUZ056nQknjQllA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=kpF2Mq7n;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yLkOuGtr;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D8ED606A32A
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 14:57:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D8ED606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B8B0606A322
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 15:01:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B8B0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=kpF2Mq7n
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-943e8d35f74so1154455785a.0
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 06:57:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yLkOuGtr
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so122778755e9.3
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 07:01:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796137024; x=1796741824; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=XEfF+0S01mFizWwmMDSGUtkkqNWT9IjeYcaH6xu72wo=;
-        b=kpF2Mq7nESFFrj74IhLObCUH7qlCca2WINP+WZJWkdpfBr6uQuP3vlF7RMVGL64sFg
-         XdxxUWRYb7NcrBYPmAFw6RApsIvx+0Flb5QAgGtIQeQ8d44HU3NhHPBSCyPK1/CplHqW
-         BgVfSlL+jYP2rXgCyI7WTHBYkHP6QBd66X1b5FDMEKo5BqpNgXgyiYanuB7ngBN/DXli
-         zKRfKJsg2NJvU6Mo95ToID07XfoPA0ztjpKWkBnKarwnkEEh7SlK0KtVxcmdt3V5iKpF
-         lGrRQnrcZElfK35+kDu9qAuas90PP8nGvAwcQFvUsYILPSSM7HmZREykX0jSAwSUWq0p
-         A1zg==
+        d=gmail.com; s=20260707; t=1796137269; x=1796742069; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qnGYTZ2rI4DPUcsS/o22Ks69353RI5bOyNETQUEm1MA=;
+        b=yLkOuGtr7xsBcXN0MPoeLNaZmBhecJM2jqzguqfpuegMAeiDl9JioaarwO6/XBLlkH
+         PecZqtV71W+PNU9gJuFU8JU7i7isSmsrZzfmZpOqVRV8ZaLGZi/fOnl6rjtMUrpwukmT
+         MGgD3y7gw2pSoE1sxO77b6kUchSK2s7MwgKP5Hui3tbi1OmDcb/5JpCkBF//TNMIeG4C
+         WGVefCGfOr44r2ZIQH9gsjUp+3879+YSgBpVgzA1n4VbFjFfFZr84RWm/JoV98K16IrV
+         Ka8vuZBQsE0mYuX/l6ZJUP59pBetSIjuOKsNTBdjVK6ltfSHYjzUwBAM5lpDqtX9NLXK
+         gvbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796137024; x=1796741824;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XEfF+0S01mFizWwmMDSGUtkkqNWT9IjeYcaH6xu72wo=;
-        b=ivmegLHfHf0+KrZouS8fGoGT45Tqw+piJBzv1tU1CE1ogCr6YiOfFAmSWgZNyYSP76
-         hQAvROzDTXhN4FX3tcn7+h4W4Nuf17xbb6fdhGQMS/navea9cB37NM+x6wWGuGrnQvQI
-         T3NrWdcTmx0vrmvDALk1ABG6oP7VmlCd8y3sExuyygd/IxpOdSGqzGkvo5Aob4L7XVN1
-         /3wKU6O4d0DQWUoe2a9kvuJNG988uAKemnkzYqiCR43eifaGRzn+H7BrUImakIg4OGs7
-         G6jGGsp/OyA2/Lm3As/gt+9omHU9j+pRYDti4cSGdIol3brEmwXQErPCzkAVAdxL5RX6
-         KU4w==
-X-Forwarded-Encrypted: i=1; AL+hErGHoF2AuexkHpeBOW1N8fdsxnNe0GU9LW6u0lF1OVtAFyzC2Xn//D+vFBuXbWDaUfumhz5Rcfg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/YRhveblbqOY5EIxerDDxOSGqNroj4CLSpX+lteOgrPQ/tPUQd
-	OL56qZjw8aWkQQ6dxHSZvZ4sLjSaOgN/DmpKb9Sb9AVlaDq/wvSjf5r/w2Uvgmf3peE=
-X-Gm-Gg: AZFdTZcLa24zTk85/wbMlU5EnbVD9uzFVjvefnDu9dUp9NCxonNCYQwscKKukXtj64V
-	eD1vRl1m2BN1qNSLDj7cPi4g6tZyo2Gnu8GqyfrozpR8+Ws+zYFj8iuE7mhIhrwvxazt6DpoLBB
-	zglEAXm3zCjMJg88+/GmaMrKEycRRwkbfL+XD7L77aKvKNxdMK3nU0zjIkjz8e7yP0QooM2MyY5
-	xNnPYj+hMqjgvbJiKDDtvZaWJkYcalM3h+gummNx+1y4F9yAjpKtnyXkthbVSy/cdll0pljjv3T
-	gd/7hRbGKCpUVSbvQlimQ2cCqL2A8Na8PCRkphEMbyxKuKD44cl6y5HmaTXSDlefxZGHvotjDAY
-	Kzhvu3FD/bHMrHiinOd47a6YoOGodLTkWZRMjsxsctMNAanElChDf3YE0MbBB9DQqKHJXTE3Pqm
-	HEXjneNzMnknoPugJnh/JtmrZy2tTb6b2+gsV1MSo+5N8rjLMY+HWdBag5G20PjuQ38KY4mj6vq
-	aJKv39aCV72PW5hfLh+MATMxGlxzUNLS0NCrNG2kx3xl9TSc3QEJ1rboHk38QrHobFD6BLO7VOT
-	CoCMFy/gt0z0ArG6s6fZHY/kNerJbI6sn+JH1QIVovMF7PVPNv+qwZCbWIdqBD+YeBwKB92l8jG
-	k1RlT7TTUvjOTAgmQecQWmlFyhNsZ
-X-Received: by 2002:a05:620a:700e:b0:949:735c:90c4 with SMTP id af79cd13be357-949bab1df97mr6514796685a.70.1796137024391;
-        Tue, 01 Dec 2026 06:57:04 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0175c67fsm1824728485a.31.2026.12.01.06.56.55
+        d=1e100.net; s=20260707; t=1796137269; x=1796742069;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qnGYTZ2rI4DPUcsS/o22Ks69353RI5bOyNETQUEm1MA=;
+        b=0psX1ZswyCjOnuiS0017HJ7UURn5ZkgX/Cr3Y30zyukHrVr2kac5GojWLzDN+/Iivh
+         aRs1T8TufhWNiOilyBsE5RCfWnoUEdNP1W6vI/wSwKVFOBmVI3zQmnvgjrtqRT+a6XR2
+         4KqvW0imXBWoFDRdsRpvWyQQiiEL6E+uV2bT225POBQuVT/nOvffChqbswhi4PRwLtab
+         AuqBE698LDcVY6PAWkMVNnaDiEddBdkKNe7C/4mHFWy1DpMn0FSqgRYjUjM0nQWacf47
+         jga8mN1vEIBwNcQ33Utmu7pU6/vLGthTTXOzHWx/b6L2prVS11KlKepPeML781oX+fV/
+         2ZPA==
+X-Gm-Message-State: APuU4Z/kH3frAojdJeKIZQAB5RgYZ18paB0pOhhnrG7FFfJfuzXWgsiQ
+	UCjUn/1PE3dl/wt9OMkXt6cmcYhI2S66a+8+ADjlA9nWpP3Th0CLaU5Xw173AXcq
+X-Gm-Gg: AZFdTZdYXP4iAS8LR5v3XscZvGe0sMID1vW0E27W5jwgEoEW/vXonYdbpUbLuKTbOEg
+	zOMQYF0y5NSqMZxwnsVTjoCBX0eojl2QV2y6YCcwcClgXj4q6OU2cgWYMK8YLFrT5lw7cM7Q3y+
+	GpWf2wx2qOhV4AqvucyUhqhyOZlkFp6v3AFBYcnSPVzLcF6OTnKPt4sMt7nAcDv6Dtwz6h/XpAC
+	8prD8I8FrRoxvwAeEIE3EEy6StOcE7a01CzcIk0Ep75KFR06vjZdYrMIWzzm4npRfdDkkgnAEky
+	Nkjn4yH3RifTHnYoSlBD2fwIH5JjWSKfEhAFpfw5GCDG1TlmrnS+M9OXvOmOEiN5YJFmviKohXE
+	9dVIUq2LN0UYw6qGWYqOl7sOOdMgauOPUA5KE3v0lRKI0SWkzK2Pl61OdizOD+bqYZTlBZyVERF
+	ysv/ajJ1eSIi6hUoTCyOxC5vIufFmVi3A9sVQCCGJZX14EzVuXB9T90K6u4brJwvnx73cypENKr
+	iWEXz0+ZUo+fGCrxwZ+id6ZH1MR1AnasDjZAPyMGVCGYE1IjUbWtVzNmLUr3VmXvj34uIiAdKEz
+	7ElP2yMYHF78rBu1kyoYikIz8RXdFJohHbkFYXA=
+X-Received: by 2002:a05:600c:1c28:b0:4bb:867b:f0f0 with SMTP id 5b1f17b1804b1-4bb88810708mr809181075e9.15.1796137268310;
+        Tue, 01 Dec 2026 07:01:08 -0800 (PST)
+Received: from grower.termidesk.ru ([185.32.132.89])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb85399d52sm954355915e9.6.2026.12.01.07.01.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 06:57:03 -0800 (PST)
+        Tue, 01 Dec 2026 07:01:07 -0800 (PST)
+From: Alexander Martyniuk <alexevgmart@gmail.com>
+To: stable@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Alexander Martyniuk <alexevgmart@gmail.com>,
+	lvc-project@linuxtesting.org,
+	Mike Marciniszyn <mike.marciniszyn@cornelisnetworks.com>,
+	Dennis Dalessandro <dennis.dalessandro@cornelisnetworks.com>,
+	Doug Ledford <dledford@redhat.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	"Michael N. Henry" <michael.n.henry@intel.com>,
+	"Michael J. Ruhl" <michael.j.ruhl@intel.com>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyan Xu <getshell@seu.edu.cn>,
+	Leon Romanovsky <leon@kernel.org>
+Subject: [PATCH 5.10] RDMA/hfi1: shut down the trap timer before unregistering
+Date: Tue,  1 Dec 2026 18:00:53 +0300
+Message-ID: <20261201150054.510414-1-alexevgmart@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,126 +103,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 27/32] mm/ksm: copy KSM folios at swap-in without
- VM_MERGEABLE
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261129-fixes_core_3-v1-27-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-27-f66094116801@kernel.org>
-Date: Tue, 01 Dec 2026 09:56:54 -0500
-Message-Id: <179613701470.412063.16914787842119276918.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> So far we were under the assumption that only VM_MERGEABLE VMAs may
-> contain KSM folios, because we unmerge when clearing VM_MERGEABLE, and
-> KSM only merges within VM_MERGEABLE VMAs. Various infrastructure (e.g.,
-> rmap walks) relies on related properties: for example that a KSM folio
-> is always mapped at rmap_item->address, also in child processes.
-> 
-> We ignored one scenario: when unmerging, break_ksm() skips swap entries.
-> If the KSM folio is still in the swap cache, swapping it in after
-> clearing VM_MERGEABLE will map the KSM folio in a VMA without
-> VM_MERGEABLE.
-> 
-> Consequently, rmap walks can miss such folio mappings, resulting in
-> the KSM folio no longer being reclaimable or migratable.
-> 
-> Worse, until ksmd notices that VM_MERGEABLE was cleared and drops the
-> rmap_item of the process, rmap walks still look for the KSM folio at the
-> old address. If the rmap_item belongs to the parent process instead,
-> that will never happen. If the process calls mremap() while the kernel
-> is migrating the KSM folio, mremap() moves the migration entry that
-> try_to_migrate() installed, and remove_migration_ptes() will not find it
-> at its new address. Once migration frees the source folio, the moved PTE
-> still holds a migration entry that refers to the freed, and possibly
-> already reused, folio: the next access through that PTE will hang, or
-> worse.
-> 
-> Let's fix it by copying KSM folios during swap-in if the VMA lacks
-> VM_MERGEABLE, like we already do while KSM_RUN_UNMERGE is set.
-> 
-> Note that mremap() in a VM_MERGEABLE VMA can similarly move a swap entry
-> of a KSM folio, as break_ksm() skips swap entries. But in that case,
-> rmap walks will find the KSM folio again once ksmd scanned the new
-> address, and we cannot end up with a stale migration entry, so we'll
-> leave that for another day.
-> 
-> This has medium urgency, as an unprivileged process can trigger a
-> use-after-free if KSM is enabled.
-> 
-> Fixes: 5ad6468801d2 ("ksm: let shared pages be swappable")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: code cleanups; clarify comment and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+From: Hongyan Xu <getshell@seu.edu.cn>
 
-I could reproduce a stale KPF_KSM flag through some convoluted
-interactions with vmsplice, swap, and toggling ksm.  This patch
-does fix that.
+commit a1c9d476c2316685f85fffb6450ad88d01836357 upstream.
 
-In theory this could generate a UAF or the hang as suggested, but
-I couldn't find a way to reproduce that.
+MAD processing arms a trap timer embedded in each hfi1_ibport. Device
+unregistration does not stop the timer, so its callback can run after
+the port and its containing hfi1_devdata have been released.
 
-This otherwise does seem fine.  I am now a little worried that
-toggling KSM can generate some other degenerate race conditions
-that aren't otherwise covered (haven't looked at the other ksm
-patches yet).
+Shut down every port timer before unregistering the IB device. The
+shutdown form also prevents a concurrent path from rearming the timer.
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Fixes: bf90aadd630c ("IB/hfi1: Send MAD traps until repressed")
+Signed-off-by: Hongyan Xu <getshell@seu.edu.cn>
+Link: https://patch.msgid.link/20260928134151.1213-1-getshell@seu.edu.cn
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
+[Alexander: del_timer_sync() used instead of the timer_shutdown_sync()]
+Signed-off-by: Alexander Martyniuk <alexevgmart@gmail.com>
+---
+Backport fix for CVE-2026-139571
+ drivers/infiniband/hw/hfi1/verbs.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
+diff --git a/drivers/infiniband/hw/hfi1/verbs.c b/drivers/infiniband/hw/hfi1/verbs.c
+index 693922df3543..06cb57da73b2 100644
+--- a/drivers/infiniband/hw/hfi1/verbs.c
++++ b/drivers/infiniband/hw/hfi1/verbs.c
+@@ -1950,6 +1950,10 @@ int hfi1_register_ib_device(struct hfi1_devdata *dd)
+ void hfi1_unregister_ib_device(struct hfi1_devdata *dd)
+ {
+ 	struct hfi1_ibdev *dev = &dd->verbs_dev;
++	int i;
++
++	for (i = 0; i < dd->num_pports; i++)
++		del_timer_sync(&dd->pport[i].ibport_data.rvp.trap_timer);
+ 
+ 	hfi1_verbs_unregister_sysfs(dd);
+ 
 -- 
-~Gregory
-
+2.43.0
