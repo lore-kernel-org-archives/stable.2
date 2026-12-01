@@ -1,67 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796111331;
-	b=HfDxgtRJPCdHsXGcQse9R+wGYJvQHr088AgprG0faBe2HSxfEMuPYtNZ8TQ1jBPsBW+r
-	 Ut0i9VcQBT7TydWiryvXmHFRXKbQcmFMILS9XwFXW7FS2U8H8oLePWbULjKVs+8NgCdSN
-	 y9AdDrIIA1YxB6DJwSHAjungYxeNuE1IpGh7uV+PsoArDuyiYOiyJo8Zau3AaxlHe2tPq
-	 5ZE6jrXcmh3M0v83nBr9toaWpYDxOWiPfOxjZgErlRbuo46MILAsEIwpjPPOhc2Of6hkm
-	 vJLDCyzvHg2+gMldu3mYDVhTLNPTCmXbMa51mj//BjEud0g8NzxnC3AfKqugvshV+2Q==
+	t=1796111620;
+	b=XrTfkK/rdzMNbvgufbZUbOM4Wn6dR/Qo/QavGwhVMgt5wKt0sE9pdwIc5ljuCSFZrapJ
+	 YMbNhXb2I3QqNXKRhDR62T46YGO7+yOYnn8/1bF5NigjySaX4TGsO4Myrd9pH/S7eIwGg
+	 ULC6MLofRw8HBGG31gP1LZlIoGtSmu3VHqT30XsQsM8OrJxeSxTIbENKh9ULY9FI6fXMf
+	 et6VnJO6wqofcErxm0trFVJgez9yEYsGZoiJOZUfOy3LRpv8Ee6ew6b/0H76Yx947fVkc
+	 LtWNimtEbSTpiVUHlIXmenk/fKeyYAsWm7L295/zQrSIjk4JdV6KkYVZ06nFkNb3NHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111331;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GJQUKZ0KsUAMn81FgR5SdcjPuYB5Uete1XWuNgb+EMg=;
-	b=K/H+pSTC5J3imVBqlURFQtHJyM9ACtUzJAP7VT47yqzhO6LtPmtFYuy8IB102quD4mvz
-	 i4hkrVnF/W+OSdI5LPOUMdYxf8irRxbV9BQFB15A5yQjUEj9X/UIgQHNoSkHrEBDjWsbn
-	 FL9bcC8uaOqCYafBs3GECmdUHU8LPnd0YRwPF5UJytWbcDYNgXnHu/UhToZiYFd1V0SXN
-	 iK/2RweuvbbxOJW40YCdVFD4AmehNylDVSz+dB1z2AigfeRs6I8lcagyD+ibooNftAdeV
-	 MrMpdQF3Joy4BWzooD4fXqpBIYJRLVFxT++q6+fjso5pC+wnYypq2LA2ffT2pkrJcyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111620;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:X-Rspamd-Action:
+	 X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
+	bh=yokS+3Y9ZlssTFElvFTxPKgzZ00SHIZ7xemEv8lmrB8=;
+	b=VSNDvOPrxR/KYQ40RIRiZlGtvfbD9cy4nBni8Fi+7u89l17WA0TFS8h0Sw0slNmKZrXd
+	 KTycZEh614suqHDDVoDOYLb0Nyqhqv2RpR5IaHn3i5ZquvJ5W+CJvP0mtLRPR4ZUeH/W4
+	 IiV+vpmkWKGhv18xVvRfSi6e0LW+q2J/JIJ8aevO0m4rgCqLb3w4KYQMzBOWooYAmWiCf
+	 Fdaq+motKcWaJBR28HY773UMOmWlA2F2LbvJ8WiG6qzXAflsEUAQK48/UE+CByOurlBWr
+	 lNxov58X4upXAtDU9onCprn8B0ra4Q2VRrf4sK4xzgq5xDyW2zZMeWeq3kgLm/fZr3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SIHLymRa;
-	arc=none smtp.remote-ip=95.215.58.5
-Received: from mta1.migadu.com (out-5.mta1.migadu.com [95.215.58.5])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=KIurAHAA;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9QN047bd;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ds+ebZtW;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AoD6yzv2;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3235F606A33A
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 07:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3235F606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81531606A327;
+	Tue,  1 Dec 2026 07:53:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81531606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SIHLymRa
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=IBoXhLZLou5CXbSLSRUStwGZbKAr5A3j5W6DqHnnLKo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796111326; v=1; x=1796716126;
- b=SIHLymRaPyg/JfIlMb7/KHvIDZbJF9udfLP6clrreVhNv9uT9CZGWGar/wDAyIGSBMpqhKYL
- UESmsJn9zL6rBpWzYlnB8n8KgncvFXY7LHRqGRTsc5VtYwwriABjld9+PgBEo5wJEMDDXLLj24q
- +aOkHR5xipIjHBAymyQRmleQ=
-X-Envelope-To: stable@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 5b8d99fe04647a5b;
-	Tue, 01 Dec 2026 07:48:46 +0000
-X-Mizu-Trace-ID: 5b8d99fe04647a5b
-X-Migadu-Flow: FLOW_OUT
-From: xu.xin@linux.dev
-To: xu.xin@linux.dev
-Cc: akpm@linux-foundation.org,
-	chengming.zhou@linux.dev,
-	david@kernel.org,
-	kmehltretter@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	stable@vger.kernel.org
-Subject: [PATCH v5 3/3] selftests/mm: verify ksm_zero_pages is not inherited on fork
-Date: Tue,  1 Dec 2026 15:48:31 +0800
-Message-Id: <20261201074831.541094-1-xu.xin@linux.dev>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261201074524.539495-1-xu.xin@linux.dev>
-References: <20261201074524.539495-1-xu.xin@linux.dev>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=KIurAHAA;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9QN047bd;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Ds+ebZtW;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AoD6yzv2
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id AD1E2223A2;
+	Tue,  1 Dec 2026 07:53:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796111617; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yokS+3Y9ZlssTFElvFTxPKgzZ00SHIZ7xemEv8lmrB8=;
+	b=KIurAHAAX26GsDiuJQXORKJuemg8wmPDwtcJ8q0MyK5yd5puWi77/TPx24VZxs2NZQeOnS
+	Ndcwr4JUKRmJ1ti70sUCEfT3smB+9A+z92jbfgBlu9Ki1nJ2ljNttI5lS7a97s6ffbOUEV
+	gRjrHlc4UYHEZoh2Fd+3fr50AdELgPA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796111617;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yokS+3Y9ZlssTFElvFTxPKgzZ00SHIZ7xemEv8lmrB8=;
+	b=9QN047bdVAdbDUwc6/XAcUmv2Ve+qu7RgTVpm1k9ml1QgJwxxoUdBDBL95Q1hw8i65Um0a
+	wqAJmkswkvqX7mBQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Ds+ebZtW;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=AoD6yzv2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796111614; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yokS+3Y9ZlssTFElvFTxPKgzZ00SHIZ7xemEv8lmrB8=;
+	b=Ds+ebZtWq2FZX/lUbXWgwANjnuzpHqu0/cKPPkuAPxtUuPkq/A/0DW1159b0yNw406lgm/
+	zkixDLeKaNalSejF2HX1uP1Vj2MFmECjoHpSFZwtjnAZOELd//QN9c1O7Kz1PP4zlg4siy
+	6mwG8jA7eeKeGK9YWHQziU6RCnK/q+g=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796111614;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yokS+3Y9ZlssTFElvFTxPKgzZ00SHIZ7xemEv8lmrB8=;
+	b=AoD6yzv2VXCAXpra51m6GTMMUHmYs5yFqYACiNUxTaqNHv/wWJ2URHzyAamo9Kc7n8eMB4
+	BxLtpZp8XMWjn3Aw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 52506134E9;
+	Tue,  1 Dec 2026 07:53:34 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id UlVpCv58DmubLgAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Tue, 01 Dec 2026 07:53:34 +0000
+Date: Tue, 01 Dec 2026 08:53:33 +0100
+Message-ID: <878q291loi.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: arina.kharlamova@mbzuai.ac.ae
+Cc: Jaroslav Kysela <perex@perex.cz>,	Takashi Iwai <tiwai@suse.com>,
+	=?ISO-8859-2?Q?=A9erif?= Rami <ramiserifpersia@gmail.com>,	Takashi Iwai
+ <tiwai@suse.de>,	linux-sound@vger.kernel.org,	stable@vger.kernel.org
+Subject: Re: [PATCH] ALSA: us144mkii: Do not submit a MIDI URB when there is no data
+In-Reply-To: <20261129-s2p-c02-v1-1-b697e1fe317f@mbzuai.ac.ae>
+References: <20261129-s2p-c02-v1-1-b697e1fe317f@mbzuai.ac.ae>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,112 +111,60 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Rspamd-Queue-Id: AD1E2223A2
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-12.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	FREEMAIL_CC(0.00)[perex.cz,suse.com,gmail.com,suse.de,vger.kernel.org];
+	DKIM_TRACE(0.00)[suse.de:+];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.de:dkim,mbzuai.ac.ae:email]
+X-Spam-Score: -12.51
 
-From: "Xu Xin (vivo)" <xu.xin@linux.dev>
+On Sun, 29 Nov 2026 08:27:43 +0100,
+Arina Kharlamova via B4 Relay wrote:
+> 
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> 
+> In tascam_midi_out_work_handler() the "No more data" break sits inside
+> scoped_guard(), so it only leaves the guarded block and not the while
+> loop. The URB is then anchored and submitted with the previous buffer
+> contents and length, without its bit set in midi_out_urbs_in_flight.
+> 
+> Return from the handler instead, as the "no free URBs" case already
+> does. The guard drops the lock on return.
+> 
+> Fixes: 67afec157fe6 ("ALSA: usb-audio: us144mkii: Add MIDI support and mixer controls")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Extend test_fork_ksm_merging_page_count() to enable use_zero_pages and
-merge zero pages alongside non-zero pages before fork(), verifying that
-neither ksm_merging_pages nor ksm_zero_pages is inherited by the child.
+Applied now.  Thanks.
 
-Signed-off-by: Xu Xin (vivo) <xu.xin@linux.dev>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
----
- .../selftests/mm/ksm_functional_tests.c       | 44 +++++++++++++++----
- 1 file changed, 35 insertions(+), 9 deletions(-)
 
-diff --git a/tools/testing/selftests/mm/ksm_functional_tests.c b/tools/testing/selftests/mm/ksm_functional_tests.c
-index b871d5656688..7aadce09e6c7 100644
---- a/tools/testing/selftests/mm/ksm_functional_tests.c
-+++ b/tools/testing/selftests/mm/ksm_functional_tests.c
-@@ -655,27 +655,51 @@ static void test_prot_none(void)
- 	munmap(map, size);
- }
- 
--static void test_fork_ksm_merging_page_count(void)
-+static void test_fork_ksm_counters(void)
- {
-+	char *zero_map = MAP_FAILED, *map = MAP_FAILED;
- 	const unsigned int size = 2 * MiB;
--	char *map;
-+	long merging_pages, zero_pages;
- 	pid_t child_pid;
- 	int status;
- 
- 	ksft_print_msg("[RUN] %s\n", __func__);
- 
-+	if (ksm_use_zero_pages() < 0) {
-+		ksft_test_result_skip("Enabling use_zero_pages failed\n");
-+		return;
-+	}
-+
- 	map = mmap_and_merge_range(0xcf, size, PROT_READ | PROT_WRITE, KSM_MERGE_MADVISE);
- 	if (map == MAP_FAILED)
- 		return;
- 
-+	zero_map = mmap_and_merge_range(0x00, size, PROT_READ | PROT_WRITE, KSM_MERGE_MADVISE);
-+	if (zero_map == MAP_FAILED)
-+		goto unmap;
-+
-+	merging_pages = ksm_get_self_merging_pages();
-+	zero_pages = ksm_get_self_zero_pages();
-+	if (merging_pages < 0 || zero_pages < 0) {
-+		ksft_test_result_skip("Reading KSM counters failed\n");
-+		goto unmap;
-+	}
-+
-+	if (!merging_pages || !zero_pages) {
-+		ksft_test_result_fail("KSM failed to merge pages before fork\n");
-+		goto unmap;
-+	}
-+
- 	if (ksm_pause() < 0) {
--		ksft_test_result_fail("Stop ksmd from running failed\n");
-+		ksft_test_result_fail("Stopping ksmd from running failed\n");
- 		goto unmap;
- 	}
- 
- 	child_pid = fork();
- 	if (!child_pid) {
--		exit(!!ksm_get_self_merging_pages());
-+		merging_pages = ksm_get_self_merging_pages();
-+		zero_pages = ksm_get_self_zero_pages();
-+		exit(merging_pages != 0 || zero_pages != 0);
- 	} else if (child_pid < 0) {
- 		ksft_test_result_fail("fork() failed\n");
- 		goto unmap;
-@@ -688,15 +712,17 @@ static void test_fork_ksm_merging_page_count(void)
- 
- 	status = WEXITSTATUS(status);
- 	if (status) {
--		ksft_test_result_fail("ksm_merging_page in child: %d\n", status);
-+		ksft_test_result_fail("KSM counters are not zero in child\n");
- 		goto unmap;
- 	}
- 
--	ksft_test_result_pass("ksm_merging_pages is not inherited after fork\n");
--
-+	ksft_test_result_pass("ksm_merging_pages and ksm_zero_pages are reset after fork\n");
- unmap:
-+	if (zero_map != MAP_FAILED)
-+		munmap(zero_map, size);
-+	if (map != MAP_FAILED)
-+		munmap(map, size);
- 	ksm_stop();
--	munmap(map, size);
- }
- 
- static void test_merge_aged_pairs(void)
-@@ -842,7 +868,7 @@ int main(int argc, char **argv)
- 	test_prctl_fork();
- 	test_prctl_fork_exec();
- 	test_prctl_unmerge();
--	test_fork_ksm_merging_page_count();
-+	test_fork_ksm_counters();
- 	test_merge_aged_pairs();
- 
- 	err = ksft_get_fail_cnt();
--- 
-2.34.1
-
+Takashi
