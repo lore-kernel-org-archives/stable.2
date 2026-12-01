@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796118166;
-	b=zhf/Uz0noKNqU66MOAeBdOn7eSdAc2KsU8YV1fW2ggnRhQLvJSqyyzQaWrywniBxucvg
-	 0qAii7APsEt4oIvlS9ujjakpctqsMFcyMzE6xH2KmR6JtJ3pvnfBGk7xsMoBGW4fXCezo
-	 MRk03jFdjwFnWMxSrD4LjiduherbFvLgOeXdHdK2hcFtXyYUocIyxoq7z08ijp+7hXoYL
-	 oBu/G+VcVZdXuQTDFl1oOM02rIh+AzNDpm2jkkyLZc+jT9aCLs1uXkZFSWJwZXhf3PxrC
-	 t0fOW7tQJ0BqBUN3qJuoi0N9LVu/jHekYg9Ew726uPnc6gJ4i/LBJYZe7bqBN+qNkSA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118166;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=K4KeIy/RV3zMIMQSh7W4vXyZ2uEoKWGk98UkP+pD7xE=;
-	b=a0mx/zTQ+o+etTWn+uJq6tkKZc5mKd92gkkAOLlOpnvwFir0YHggEokOdWBDYrDP1Xhn
-	 wZ6t4EOossKwX2rk9ohMGzB2MKgQCl008kIj2YsJGFvlNkUFQY1pf1PWF4nfetmNj0Des
-	 2Lxpekk298IJbIhKTXyt9p4P9AqgLpaSQKx5B6eP0XcVRa1E886RlJo0GyaLYoyBHKaYc
-	 JFmhhUpzjD5rEdTuwNBbRqm7uIpGnewKKFLSjSRTe7kwF4Iw9p95hfI2+Ze0Qm4GyxBs2
-	 +JUzqsiR2XqAo+UvUm32OEghW1mLDvi1+Fcu2J658UncjMmaoS2eG/Vtx+mQ+Gbyz4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Gn+THvHV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.13
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010013.outbound.protection.outlook.com [40.93.198.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796118172;
+	b=1asLGf8yrb848bVGoymb+HtjcBwvpQhrpIZ+6FhGqxAZochRGXDlUJMchZajCh0N3i6H
+	 GxYRzyVlPUzCQyO4hS/hG6B4t0kmSNtH4AoswvxS9PxcZJcg+XJfpe2XkglfUAijq+o2k
+	 EL/uBpyOeR9JNzLatcVaelMCpntpnzsydi+2+o2aGd5D+r1CHHhrK/5tj8qsna1M1wkG9
+	 N3/k8Q/t0GBHQUPvx1D+ONr4cWf9mfvEV+tkM/1Zx8EuRRMuGB7q9mf/P3r6hey9yMQ1X
+	 GFaNWZ2EL34oQA/xvcTA2j3wCq2aACQtOjWWfyVubeejNeAIGyxW3f4ysvhBWOdjDgw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118172;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=hZjf0KbNzmKj4ZF0+RF7FGgfkf63D3bu2i7NRaeYy3s=;
+	b=YrozBjsYwufWUrdBq2bWjdXei4kzuYPDmg6eepF7x88+jb3/voxGZ4oQNNYTYpcdoRXg
+	 6W37rjYAhb80VNrvQNnrIUFJ34BuhBNx9+g2Di5sJDQffAGKLC20aUPqdippoRPI/43Vb
+	 /CqP0wV0VW45a/QZNt5+o2Ovoh0Jr+Knb70xSzfDPRN6Dtld7asBPDJl+9gUlWsjH/dK1
+	 i6KyNBi59nL5NGDX4JqHT8OmvlwVD6ivzQxZtVVhf5p4nkZayWSQGB3nii8GaxkThZn6a
+	 Nd8ITurbQ3MgRW4ZSyu+wVYsgfC3uX0eT/xAfJrsbcguLe+2s8s6AZ7znIVGe18DQ2w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZuMaUHmZ;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 641B4606A320;
-	Tue,  1 Dec 2026 09:42:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 641B4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3952606A329
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 09:42:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3952606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Gn+THvHV
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=g1ZAqf9sBDAOtvDCkDjMNPjk5nu5fpQMVqGK0evHY+JC90/gQu2lLjKVbe7qAqo8xEVN5u6/bVv6PDAzVoxBUddg96Z2YbLssedQVN5Zr4Cg2yZ3rNiXW8m8sAGNh9TfvgyJu0aCBzLa4GR4BynSGJKcxaRf3NJhr0UUdL/n/nBDGuTSlckieCNjo9IfqVd6AaWmq0bBv2aUWn437nf3T0fbl7eTgOgdeZYICDfF3zYsAN3fh1Iw1G0h+QEFQWJEKLEUafiWzsn/+Nbc29XODYWhfjQVT2Jmj8bJWVHWtpqGy9510zaNCseiLY02WEpgZGF/q0TOFpaldx6JzlB64A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=K4KeIy/RV3zMIMQSh7W4vXyZ2uEoKWGk98UkP+pD7xE=;
- b=X0pt4FwHelWyuNaeG3MpurnSwoiiFQSStXx/07i+b0C5wtsxNFwV2QWfbMEWfk38lY/CjBEvHsF95kDokd+4/Ze1mcZC3LYIE95zIFaFr2gOBFWYaKMF0tj8Xp0hzD2pGGHXtgwlG4VCeoBU39nNdSjMmRhV7PifHxIlp6NlLrRuz0aeYT3tguEpCAtyJb/u4nCGfiwIKJfQjnzvzWiVyhf9dF1cNsYKnehdew6P4CUd3rvgk19u1RFGQKcZhIBGUB7AYhAs1Gs33t3E+7BOJ5ww/lYYncvRTKc+qLx9BT/CTIWVjXUJvYWHYRB2yamgYaD1Pq/NhJupoVBZfJat9w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=K4KeIy/RV3zMIMQSh7W4vXyZ2uEoKWGk98UkP+pD7xE=;
- b=Gn+THvHVWuzh+ciN0r5T8CoUGcaq0y0OoA4FinHBMJVCxTuCSbGHlbvR0sAzofKVVKte60/FEVKuKlpTQ2XQa/jLUW15CF6WH4ZkujXnIkagFa48wiwX3H6bLWQ1LK/GNYzqq5U2N3kFrcx76Yxd1CrVOPzL+OEo6OKtvbAa67Q=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from IA4PR12MB663679.namprd12.prod.outlook.com
- (2603:10b6:207:12d::18) by SJ2PR12MB8977.namprd12.prod.outlook.com
- (2603:10b6:a03:539::20) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Tue, 1 Dec
- 2026 09:42:42 +0000
-Received: from IA4PR12MB663679.namprd12.prod.outlook.com
- ([fe80::ef2:e849:3d0c:c6af]) by IA4PR12MB663679.namprd12.prod.outlook.com
- ([fe80::ef2:e849:3d0c:c6af%5]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 09:42:42 +0000
-Message-ID: <ce20dc16-edfd-41fb-9c16-516bfb3ca2a5@amd.com>
-Date: Tue, 1 Dec 2026 17:42:36 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] media: amd: isp4: keep the subdev format when a stream
- stops
-To: mateoamadoares@gmail.com, Nirujogi Pratap <pratap.nirujogi@amd.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
- Sultan Alsawaf <sultan@kerneltoast.com>,
- Mario Limonciello <superm1@kernel.org>, linux-media@vger.kernel.org,
- stable@vger.kernel.org, "Chan, Benjamin (Koon Pan)" <Benjamin.Chan@amd.com>,
- "Li, King" <King.Li@amd.com>
-References: <20261201-isp4-start-stream-deadlock-v2-1-7e654e81e243@gmail.com>
-Content-Language: en-US
-From: Bin Du <Bin.Du@amd.com>
-In-Reply-To: <20261201-isp4-start-stream-deadlock-v2-1-7e654e81e243@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TPYP295CA0006.TWNP295.PROD.OUTLOOK.COM
- (2603:1096:7d0:9::16) To IA4PR12MB663679.namprd12.prod.outlook.com
- (2603:10b6:207:12d::18)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZuMaUHmZ
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-385c497bf94so115932eec.1
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 01:42:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796118171; x=1796722971; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hZjf0KbNzmKj4ZF0+RF7FGgfkf63D3bu2i7NRaeYy3s=;
+        b=ZuMaUHmZ9km1WoR3wQdkbE9WpZxEKbyVNcz0V3CIy+ZfvcJ4hVc/oi05b0VnZGyrsZ
+         TGMvl5UcUjX7Bxz+cm92rqmmpvSrBAuEWzg4z8BJLn6SVH4EB0LIwvmW47cmm6W9Qw6e
+         EI3+sT7wBTSLEG+UIKv+D1CszEmcnga0KkxHqdxM0cPtIBQwGQSnCfWZJaGSiDOfeV5y
+         LD0IRahBTDfnaOq+rGZgt1rvmf/FzcbmmwIDJGHMifSMcpLCtcmWD68DuwFTI4Wdh1jv
+         rih8INAG6rYz+IBjE8EXgW21TTX5XNMv5Jm5KAQ/HjcZOaNTpkgkMXrvpX4kUeZCjghv
+         0mNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796118171; x=1796722971;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hZjf0KbNzmKj4ZF0+RF7FGgfkf63D3bu2i7NRaeYy3s=;
+        b=W612NZ+fFdUIGnaPCqomXI5/k06AWXlnTpshChtErpJ3QL1MsDz4fjwKIp++N9kzRo
+         h3NMPuCgPHWmp24MFG96xKo66civ1vGdpF8no09K8L+wLbLcAP11XMdMpyWGwwxikijU
+         aqEM72mTdJwlK9yrUqYoYw6P4x+4ElUgLAoVSvqC1fzl2fiiKDFI34/J5+0MizV4Th3A
+         a3w5pVr3e0YiykEH2k/NVR+BnXB9GoWDkUsTCl5/2ptr/dfSfIxGMKAJR1Nvxi2G6wDb
+         BJp3q8feGHU8udcZYbky7IoHuITNsBRkqF7WyNl7Zn2kN4u5/TvxKFcQeE+7rb8B7tq4
+         W7pg==
+X-Forwarded-Encrypted: i=1; AL+hErEEIG9LkfnLYFZR5lpTvDiHuHdYA+LVzUxSwo0+Qg9OB34yB1tPd6zlgcSdOlO8vCgXanNl00A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8L7qh2ib7iNeuhf2iRdaWVuoKhfwuyJQl0xwqD+C+yg9v7UiBR
+	OGIKLCEQLsyatMs/gSOCho4cqxIlX2qx+9OrBBrXEgv/j0s2ohyOoHCI
+X-Gm-Gg: AZFdTZf8IY+4+iKqj1PTIhnyntaQOSuEaddubim2Hl1eTNK7h6fo/Rc78s47ubsxOcx
+	bxOy/roENCvq3TIG7hyk9cmjsmJW74EeMznvXyc2ZVJ49O9wq+an2cPnXLDD1ZfJXV5U9q8EqQr
+	TGSmYgEYb57M1sg9XkId0n4YBBafSK/B0PtWRJugRaK2KOKGCsrhpEWCEmtrZTeD7NxAraS8Pyb
+	HBfwA3RxdXRMXj99lVL2O8X3KmVxiLF5YA7hVhRG8fEao7NqTwNxkP/fNe2xOun/3QM/HAN+wry
+	RKo/N3QkxuvNELada1pkgdFn6WbgGCFI5E1BG8ATw6QwXyG6ZdJ60e+nzfmN/JXeKvhwR9jV/y3
+	NOoHJNaAwKqSg0QG/I09vauXIHDlwJM14+uNfEWdhUZ1unFNsZyK90VMSocSm0QoVDeoGKw8Xv5
+	e5HR1GEuFerZQ01yCfUvIAUPKJ3iaYW/OhAVZvywDR02J56OiGY3gX3blT61UuKmRkYYJkBr7Dw
+	mRiLtwh2Fz80O/KXtPkFXQOlumQD2yAkcOZLtfEfw/F2d5VSKFwVhbLAWF2bVOkIpZ1ZEbpP+Us
+	KjK9VfRGX5kLjhdlzwefuFENfeV6Y60Y106v05mwK8V5WnbpwOs2/6wA+7Xw9GIyUUjnHOvHvXS
+	fx2+maTThZzvlKGCNuvC3kH3sXsG8aFBG8X52yFhNM17RufC07g==
+X-Received: by 2002:a05:7300:d0af:b0:386:a3fe:4503 with SMTP id 5a478bee46e88-386a3fe46b5mr28352233eec.41.1796118170929;
+        Tue, 01 Dec 2026 01:42:50 -0800 (PST)
+Received: from localhost.localdomain ([2601:646:4300:d042:f49c:45c4:c676:a80f])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm49138495eec.2.2026.12.01.01.42.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 01:42:50 -0800 (PST)
+From: Ozgun Kultekin <ozgunkultekin@gmail.com>
+To: slava@dubeyko.com,
+	glaubitz@physik.fu-berlin.de,
+	frank.li@vivo.com
+Cc: linux-fsdevel@vger.kernel.org,
+	yangguikun19@qq.com,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	kovalev@altlinux.org,
+	brauner@kernel.org,
+	cengiz.can@canonical.com,
+	Ozgun Kultekin <ozgunkultekin@gmail.com>
+Subject: [PATCH v5 0/3] hfs/hfsplus: pass the key buffer size to hfs_bnode_read_key()
+Date: Tue,  1 Dec 2026 01:42:43 -0800
+Message-ID: <20261201094246.80197-1-ozgunkultekin@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261127045416.1160-1-ozgunkultekin@gmail.com>
+References: <20261127045416.1160-1-ozgunkultekin@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,147 +106,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA4PR12MB663679:EE_|SJ2PR12MB8977:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5a0a648e-77ab-47d0-c4f6-08df4f8f7219
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|56012099006|10067099003|261021121427099003|261028144727099003|261102123227099003|261026140227099003|261026121527099003|261022075727099003|261022105027099003|261021123027099003|261009223027099003|18002099003|22082099003|11063799006|6133799003|13003099007|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	crcgr8lN3Stcdw21Olpj0m+IqnIUuU9rJcYhK9Y7iXwGPJaONND1EReIYpc9dJbvnHSM5kuj7EFyYxGLS7I+AcGgTcB+avI1je8UjqdB0W5YpoWXWtFm/7LbHIfECXuHeif/OVOBKeKXJ49K1xKZ5Hx6cc+JMPGt0uVvhL0sFs+zOmkg82DXeXLDefVg/Ooc8rLNKTHj+XgMnIYCLVrQK3SsZhrBmq/jz+PmCtna3IzGsnqpAmsyUUUrMC3LSUonLFj9Nq5lxkSutS13SP8p2YMGNUKkF/gSRJqKJTXIYr0xec6SzYu/eH/XdJ6BtpwOjqmWa1f6JApqMMAFqkNjyx96Mf7NZE+aj1q6FXXrBpPjcQzcOtVdrprY/Jz3qZnuwC7ndmRhUYno0zGg4uZsxJR9QZl2ltWPr2mN+NlKIBeOmomc3g7W+5ybggWxnfIv1aC4VfMws2mHhjsE9qZEJKj4pJgGAM1qcaOeZWoAIpYqfMFTHLx0jGLsLGaGX3Sr0qGCTIf2hBOBteOJMUD1QVP2ySKaczVrFsv5oJCA7MSA+o4f2R+0Fa/lp9h2hmEXRhWYJ/tDP/WHH5hz5xpFZVIzv2ia66vtVlmGt8iFHaLRYKwBBMdA1rm3kb+3gHBl
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR12MB663679.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(56012099006)(10067099003)(261021121427099003)(261028144727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261022075727099003)(261022105027099003)(261021123027099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?MEhGMjVaMGpZNWJUZGNEWDIwOVd4N28yM1pCclh2V0JjU2c0SXdNL2FOeEtN?=
- =?utf-8?B?RTUwMnovOFZrVTNMMDV3Q0UyKzV0bDZaYWhQQnJCMXFtVkJ6c2lWa1dqL2wr?=
- =?utf-8?B?K2dFM0dOTTNSVWhoamZHOUthbk13SHUwMWxCakVsc1NCbTltRkhMTXd4dmli?=
- =?utf-8?B?bnJxSGFxTGlpNG9pZkliVzNQbG9hYU1icGFiL2VITjBnMzU5STU4dnZxekNJ?=
- =?utf-8?B?TUlkVVlpSk9Ld0tOUWd1UWNTQU44cGh3KzZNOWhUcTBxRWFJZzZCbWkycjNo?=
- =?utf-8?B?RXFwYWZ0c1hSdVBkd29nN0o1anp3QkV4UWFJUVVhajRQeXhsZHVpWjdDWkd4?=
- =?utf-8?B?ZTRKMThESW0rVnY0MU1NZEZia2l1UHkrTnNsbkU4ay9YYnRNUVFac2I0MWwx?=
- =?utf-8?B?MWYxQmVPVFpxbm9YT2djWGVOMHY2YUJlTXRIZXpibFJjZFBRR1kyeWhXblNt?=
- =?utf-8?B?U3Q5Z2t4TEFmZWRndGRISy9wNDJYZHN5b0RvUUFQYkRtZEs5bWJsZ2NNY2FT?=
- =?utf-8?B?MHZMU2dISHp6eG85M2ZDMlpQYW5xTzFYeEFjNkV4dHhvK0ZjRU1nWUt3dUtG?=
- =?utf-8?B?NGlKU1Mza3hRRklFRmVPc05Bd3I4RVpFYWlpMnB2UHRKeWlyaVNOV1ZtOE1U?=
- =?utf-8?B?VjJHR1B1aGliWFFRcUNBTUdxVVFraFgyOVJuNVVXMUJKY2pZQ25rdVRxZ0Nl?=
- =?utf-8?B?MGJIZ3lKVUl0aGF2UUpUWmZhVmh6c0hMcjQzYSsvd2ppMTEwdWlaWnc5Tno3?=
- =?utf-8?B?dzIyQ3BBclpyR2FoS1BMTzg3MXNub2NhU1loQTd0Um5iU21Pd2NwMzJXaGpW?=
- =?utf-8?B?ZWR0NUN1NmVPWDR1UmJWTkZKS1lPbnVrUkd6WXREUXVieGdXdkpnUU9NNUVi?=
- =?utf-8?B?bWorMGdoRmRhTGJtRUJ3NDU4SHhIWFFCK05NMXNYUU5nQTBselRiQi9LVkx1?=
- =?utf-8?B?T0J1WHVDMzVRMFVwTy9pWU0xK3VRdGRaVzBJcVBWSUtWQU4ya1psMi9IQzZJ?=
- =?utf-8?B?aERRdjN6K3gxMmVpT3ZOZjR6MFljOTFiTFdhQm4yOFFJakZ3WWNZT1FsajZJ?=
- =?utf-8?B?b1EydmdzaGZjS0Y3RHRGK3dacHB3aW0rM3hSY05jMmJOY004RXV2R3NrVmZB?=
- =?utf-8?B?TjBRSWZOa1B6NEc0WG83Q29HQzdXRWRFbU4wYWtMMnlUS2UzNHdtaE95YTN1?=
- =?utf-8?B?MGpmaHpBK0s5NENnaDBvaUVrWXRmNXhFZ2JVVENSeThKaXRHWFFweUdiQWJ1?=
- =?utf-8?B?M016UVRqeS84dEk0djFML2JIcW94ZDR1L25hSXVwOUp0bnpONUdSY0t2dDBQ?=
- =?utf-8?B?UXZKcUtCTkxRYXM3T01sVUwxeG9hVy9rWEpvYTEya0pvcjA4ZFJvMlRFTmlV?=
- =?utf-8?B?dFIrWENoVCtDdU1vUHg2WG8rdnZ2clhGZVFsTUhkckV0QitWa2JwS0w5cWRP?=
- =?utf-8?B?QnBKTkxkc240SjZGM2xQTmUrajBvU1o4ZkdlSDB6SHJvVzljWjdmV3ZVS3JK?=
- =?utf-8?B?ZWJCdTJXeXorWnBSTVkraTl4eFMzSmoycHJza0FiNHBYN0VOWDAxSnpSeU1R?=
- =?utf-8?B?SWF0N2ZYN3E1a0xEbVNKZmNJY2RMd1g2dGZvczBqVXBlZ0tBaWQvdW4xajhj?=
- =?utf-8?B?OU5UVU9IbGRSSUkrdHhpMDdSVUMvNFdkRUtHTlBVMUY0cmo2RFlEWEVaZ3gz?=
- =?utf-8?B?WnZBNUdZMkFGRVlNMmpCWXpOVHloSzIvTGxtY3Ezd1Qvc08xQ2hiVEdwL2Jl?=
- =?utf-8?B?ZktBM0FjVzJnZlFtUkZuZnptRWx4K01zai92eGhwakxvZTE5dnhPVFUrMnpE?=
- =?utf-8?B?c1hFdkgyaVFJdk1vTFpZQ0xZMy9iWHpPVG1jQldVZVBLTTd1Z1lITVFoOHVi?=
- =?utf-8?B?aVVaV1pFTkxvRnFBNmRqNUh5bWNsTUNJNWtiU1o1cDdudkZuUmlkTko2bW9u?=
- =?utf-8?B?ak1YRUNzc3RjSlg1Rmg5Y1FGN3pzdGpFaDg4V2U5WmZlT0srZGZoSDhVWDNn?=
- =?utf-8?B?dnpRNEtlT1NvUXltT0Z4OG15VDA5dEwyZXZUSjh6Q0xKMUx0YWlyc01tbmNm?=
- =?utf-8?B?TzNHSnJhMVBBODN6a25IdXV0b1ZPZjFhUDBJQXRyZlpXRWFieHlIa3RCV0RX?=
- =?utf-8?B?Ym0xVGk2YWd1MVNjTmlhWnNEbVBLZVNUWGJlMHI1KzhvYit6ZFdPOWppOGNO?=
- =?utf-8?B?UVlHQ0tEVHJoaG1ORzFWWm51T0QycUV0Ykc3Qi9wYkJvQ00ya2NqRlI2WE9M?=
- =?utf-8?B?WnRQSFZvSnBUMEFwL2JjSzd3WDRoQ0tFSkpZeDJPd280NWxibGFKcDNpeW15?=
- =?utf-8?Q?mTp75yWYwYEjLEhAli?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5a0a648e-77ab-47d0-c4f6-08df4f8f7219
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR12MB663679.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:42:42.5683
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: A1Vcm0TQ6WsHw1vgfBcu01a97vegBshGQMLeWnqH0glFdrUWO3SGtvmDCqqsva7s
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8977
+Content-Transfer-Encoding: 8bit
+
+hfs_bnode_read_key() checks the on-disk key length against the size of
+the key union, but the buffers from hfs_find_init() are only
+max_key_len + 2 bytes each. A crafted extents leaf key overflows them.
+
+Changes in v5, following Viacheslav's review of v4:
+
+- One allocation or two: two kzalloc() calls would not be measurably
+  slower, since both buffers are small. But every hfs_find_init() would
+  allocate twice, and the error path and hfs_find_exit() would need a
+  second kfree(). I kept the single allocation so the fixes stay small
+  for stable, and wrote it the way you suggested:
+  kzalloc(fd->key_capacity * 2, ...) with a comment saying that
+  search_key and key share it. HFS_FIND_KEY_BUFS is gone. If you would
+  rather have two allocations, I can send that as a separate patch.
+
+- HFSPLUS_KEY_LEN_SIZE is gone. hfs_find_init() now has the local
+  constant you proposed:
+  const size_t key_len_size = sizeof_field(hfsplus_btree_key, key_len);
+  HFS_KEY_LEN_MAX_SIZE is gone from hfs as well. Its local is
+  sizeof(u16), because the key length is a u16 in HFS_TREE_BIGKEYS
+  trees, and a comment says so. The allocation size is unchanged in
+  both drivers.
+
+- key_len < 1: it came in with bb5e07cb9277 ("hfs/hfsplus: fix
+  slab-out-of-bounds in hfs_bnode_read_key"), and neither the commit
+  message nor its thread says why. As far as I can see it is never
+  true. In hfsplus key_len is either hfs_bnode_read_u16() + 2 (2 to
+  65537) or max_key_len + 2. In hfs it is hfs_bnode_read_u8() + 1 or
+  max_key_len + 1. hfs_bnode_read() zeroes the buffer before it checks
+  the offset, so even a bad offset gives a length of 2 (1 in hfs). The
+  original patch printed key_len with %d, so it was probably an int at
+  the time, but even then 0 and negative values could not reach the
+  check. Now that key_len is a u32, a negative value is not possible at
+  all. I left the check as it is so the fixes change only what they
+  need to. If you agree, it can go in a separate cleanup.
+
+- 3/3, fd->key_capacity in hfs_btree_inc_height(): no, that function
+  only gets the tree, while its callers have the hfs_find_data. The
+  key_size it reads from disk is used only to copy the key from the old
+  root to the new root node and to place the child pointer.
+  hfs_bnode_copy() and hfs_bnode_write() clamp that to the node through
+  check_and_correct_requested_length(), and nothing is copied into
+  search_key or key there. The tree-level bound would be
+  max_key_len + 2, the same value as key_capacity. Rejecting a longer
+  key there changes behaviour, so it belongs in its own fix, not in
+  this no-functional-change cleanup. I can send that separately.
+
+- 3/3, map_node_bits in hfsplus/xattr.c is now
+  (node_size - HFS_BNODE_DESC_SIZE - (sizeof(u16) * 2) - 2) * 8.
+
+- for-next: v4 did conflict with "hfs: fix orphaned b-tree node in
+  hfs_bnode_split()". v5 is based on for-next (d536283b12c4). 1/3 and
+  2/3 applied unchanged. In 3/3, hfs_bnode_split() in hfs now has the
+  node_desc_size local from that commit, and it is converted the same
+  way as the hfsplus one.
+
+Tested on for-next d536283b12c4 (7.4-rc1) with KASAN in QEMU, with and
+without the series:
+- hfsplus crafted images: without the series, the mount of the first
+  image fails with EINVAL after the overflow has corrupted the heap.
+  KASAN then reports a use-after-free in rcu_cblist_dequeue() and the
+  kernel oopses on a NULL pointer. With the series the key is rejected
+  with "Invalid key length: 516", there is no KASAN report, and the two
+  other images mount.
+- hfsplus image made by mkfs.hfsplus: create, rename, delete, fill to
+  ENOSPC, xattrs, appends and remount work, and fsck.hfsplus reports it
+  clean, with and without the series.
+- hfs image made by hformat: 400 creates, 200 deletes, fragmented
+  appends and remount work, and hfsutils reads the result, with and
+  without the series.
+
+checkpatch --strict shows no errors. The remaining items are the
+"Unknown commit id" warning for 1da177e4c3f4, which my shallow clone
+does not have, and the extern CHECK on the hfs prototype, which is kept
+to match its neighbours. Each patch builds on its own with W=1 and no
+warnings. 1/3 and 2/3 still apply to 6.12.y and 6.6.y, except for the
+same context conflict in hfs_find_init() as in v4.
+
+v4: https://lore.kernel.org/all/20261127045416.1160-1-ozgunkultekin@gmail.com/
+v3: https://lore.kernel.org/all/20261119005943.37851-1-ozgunkultekin@gmail.com/
+v2: https://lore.kernel.org/all/20261118013337.67813-1-ozgunkultekin@gmail.com/
+v1: https://lore.kernel.org/all/20261114043522.48764-1-ozgunkultekin@gmail.com/
+
+Ozgun Kultekin (3):
+  hfsplus: pass the key buffer size to hfs_bnode_read_key()
+  hfs: pass the key buffer size to hfs_bnode_read_key()
+  hfs/hfsplus: name the node descriptor size and the first record offset
+
+ fs/hfs/bfind.c             | 15 ++++++++--
+ fs/hfs/bnode.c             |  9 +++---
+ fs/hfs/brec.c              | 49 +++++++++++++++++++-------------
+ fs/hfs/btree.c             |  9 +++---
+ fs/hfs/btree.h             |  4 ++-
+ fs/hfsplus/bfind.c         | 11 ++++++--
+ fs/hfsplus/bnode.c         |  9 +++---
+ fs/hfsplus/brec.c          | 57 +++++++++++++++++++++++---------------
+ fs/hfsplus/btree.c         |  9 +++---
+ fs/hfsplus/hfsplus_fs.h    | 19 +++++++------
+ fs/hfsplus/xattr.c         |  8 +++---
+ include/linux/hfs_common.h |  6 ++++
+ 12 files changed, 129 insertions(+), 76 deletions(-)
 
 
-
-On 12/1/2026 4:26 PM, Mateo Amado Ares via B4 Relay wrote:
-> 
-> From: Mateo Amado Ares <mateoamadoares@gmail.com>
-> 
-> isp4sd_uninit_stream() clears the subdev pad format when a stream stops,
-> but the video node only sets it at probe and on VIDIOC_S_FMT. Restarting
-> a stream without S_FMT, which Chromium does during video calls, then
-> fails:
-> 
->   amd_isp_capture amd_isp_capture: fail to get out prop
->   amd_isp_capture amd_isp_capture: fail to setup output
-> 
-> Keep the format across stream stop.
-> 
-> Fixes: 4e5e7a7ddb4a ("media: platform: amd: isp4 subdev and firmware loading handling added")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Bin Du <bin.du@amd.com>
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Mateo Amado Ares <mateoamadoares@gmail.com>
-> ---
-> Sultan, if you already have a fix for this, I'm happy to drop mine.
-> 
-> Tested on an HP ZBook Ultra G1a with v7.3.6 plus Caspar's deadlock fix:
-> STREAMOFF/STREAMON without S_FMT now streams frames instead of failing.
-> 
-> Changes in v2:
-> - Drop patch 1, a duplicate of Caspar's fix [1].
-> - Keep the format on stream stop instead of setting it on every start
->   (Bin).
-> - Link to v1: https://lore.kernel.org/r/20261130-isp4-start-stream-deadlock-v1-0-9bf5a6647ef9@gmail.com
-> 
-> [1] https://lore.kernel.org/all/20261028-isp4-start-stream-deadlock-v1-1-babd80273148@proton.me/
-> ---
->  drivers/media/platform/amd/isp4/isp4_subdev.c | 9 ---------
->  1 file changed, 9 deletions(-)
-> 
-> diff --git a/drivers/media/platform/amd/isp4/isp4_subdev.c b/drivers/media/platform/amd/isp4/isp4_subdev.c
-> index a108d90ac..5b63909d3 100644
-> --- a/drivers/media/platform/amd/isp4/isp4_subdev.c
-> +++ b/drivers/media/platform/amd/isp4/isp4_subdev.c
-> @@ -354,15 +354,6 @@ static void isp4sd_uninit_stream(struct isp4_subdev *isp_subdev,
->         struct isp4sd_sensor_info *sensor_info = &isp_subdev->sensor_info;
->         struct isp4sd_output_info *output_info = &sensor_info->output_info;
->         struct isp4_interface *ispif = &isp_subdev->ispif;
-> -       struct v4l2_mbus_framefmt *format;
-> -
-> -       format = v4l2_subdev_state_get_format(state, pad, 0);
-> -       if (!format) {
-> -               dev_err(isp_subdev->dev, "fail to get v4l2 format\n");
-> -       } else {
-> -               memset(format, 0, sizeof(*format));
-> -               format->code = MEDIA_BUS_FMT_YUYV8_1_5X8;
-> -       }
-> 
-
-state and pad are now unused in isp4sd_uninit_stream(). Please remove
-both parameters and update the call site accordingly.
-
-This cleanup overlaps with Caspar's deadlock fix:
-https://lore.kernel.org/all/20261028-isp4-start-stream-deadlock-v1-1-babd80273148@proton.me/
-
-Could you base the revised patch on it to avoid the patch-context
-conflict?
-
->         isp4if_clear_bufq(ispif);
->         isp4if_clear_cmdq(ispif);
-> 
-> ---
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> change-id: 20261130-isp4-start-stream-deadlock-08e421deb181
-> 
-> Best regards,
-> --
-> Mateo Amado Ares <mateoamadoares@gmail.com>
-
-Regards,
-Bin
+base-commit: d536283b12c4597f8fc8cc65a034edb8753a9880
+-- 
+2.39.5
 
