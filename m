@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796167646;
-	b=VSBTn7tt+GoQpRyZqbKO2QaXrrVrTVkNLr5WEROFT4Dn9trtcVNxZVPBdV290Z8DJ2BC
-	 2vKn4WsgDGkpwEGt3D2RK8k36qpO5FHGpNA0I3mhrecQLSbwWboWUv0SBdJN1qhlUqfqE
-	 tQ89K7skJsQ1FiDnJSutAe+1Nk5LmgScrtfrytvzoTBF/pOiBMrKuIwmo2N7k5H3+leqy
-	 2FgIKT6ioVCFXEvisRjQb7ilVPlbkhWv3iZtQBvENpFKFWjkfJOVmSUi5ZI6gCc0ByfzG
-	 RxopKEYhFw9qu8Ly85+Y6zrz/H21Z5Z33YGpow0d0Ne43x+KTO60nYgvh+9lKE1Bo/A==
+	t=1796167648;
+	b=OyPTZz86QLy5s2CLDmd/Q+uzwY2DkjPAX9zZGc022+SjuT5216pbHJGDqdvPHuOn4fnO
+	 XappSBmhlg9u1FJ2Va7d90ICZTLqylUqTUiNdoLmxtAq5guI8iWLEY6omvkPJBIgs+Fym
+	 iY8cvRlDmESkdDealGaZ4qYi5nUcy3X3WNOE3Tn+wY15aqQZ8ykCDv0gl8z3EPKgPF5pN
+	 7Z6RXaWinv+71MW0LxYViV9w0OHuZQW6lOO0oN48XaiBHzVXNU0qINuu5wpTUpBgDOdyN
+	 yfLkqjvbp0vya3+nCt6GP3kScUAFzFtNQM5d74rGPmCF2Fq9+6/iGswMFUKe5C4Cyag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796167646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796167648;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=gJ0nsiRoKyTulzPm1qSbaZao9B68dmGxyX+R5pL5Xag=;
-	b=ho6AONmUymhS6TIVLa8oDCSe/c3SYlmkx0QmuqvtVNcBm/K/TnGeN/3y71hPiwMeQWPz
-	 ZxTWZPzQYW1q3sV6nR/tpDqfkPwWwDrFQO5J7SUmpi3prs8gFQXNcFq/84G4wL2RJnvhw
-	 YxDf9rjVpCFZlfZSw84xt94nR6AL9Ypz+a1GR5iGcEZNA1dS8sqxaZhbTcWjfdPu8xYzl
-	 VRJG9dkB6cmmRk4NCEROYfAog0vbrrwt0dFiTf2kexANtJdVHlJSqLbcNZFokJBz7eRTy
-	 yH7FTZQINBIVIWg0RTgdGRc/s8L09W5CCkwGo8cb09EkhmxmlkQcm1MDcl25AuBAV6w==
+	bh=tBA0GdaHI+Gx+DMzdn74kCGOx5wVOi5W4mNVYAnbk9I=;
+	b=adgLAmlNFDKhiePJJtdbX/41lHBHZ0oi/c1mUtl8RjkR+HwCdgWLg5n+eK8tvFyE4Rsd
+	 GpXEyr0EJBZIA0Bna01V06hbUaQhweZ05g61Dq5/ei6O8DWC/HsLDEbGMlLYxlbyazrc3
+	 bAwhBD1NFU9BaAE//87PyYFxw6NXLyzpY01ujotr0u+tLkFgzRzlwD1lUPE72UaeKSFJ2
+	 e/HUo4whZYxvbAm+hgNF0X7cwQQm0RspxZZvP6nrAIOsZXqSFrXbO2AssTEC4FUNI8VGG
+	 Fc/Xm/3EpwfEDNHRpI0iBg00/YaWUcmJbOS1qm/xRY3B0gZQVNF5ifI9lzCmXRDPbqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoJhw3Ba;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArqgRdFO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4996606A333;
-	Tue,  1 Dec 2026 23:27:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D5E2606A320;
+	Tue,  1 Dec 2026 23:27:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoJhw3Ba
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD6B31F0089B;
-	Tue,  1 Dec 2026 23:27:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ArqgRdFO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAA6B1F0089B;
+	Tue,  1 Dec 2026 23:27:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796167646;
-	bh=gJ0nsiRoKyTulzPm1qSbaZao9B68dmGxyX+R5pL5Xag=;
+	s=k20260515; t=1796167648;
+	bh=tBA0GdaHI+Gx+DMzdn74kCGOx5wVOi5W4mNVYAnbk9I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FoJhw3BaHO1ug+mHT3I3676NM8CZC6PTainLtjbHSQ7bSH2//k4l0drziCGJqbKoG
-	 CNa8slVWRjp7PSt1gf1YSlEArN02GMOaU5PPZvJA1xJtJ71ktghOkMzqZqTSlMuRUM
-	 JxE/Flpuaz/he9AajmATJz4AjZ+Obz1kzMBsFrwCI8umauWyGYzQi50BOQi5eejiuu
-	 2pqxow6hIbhJd//Hz98G82ulPasSuQi7vMCowyoev7ha7iAF/bgXvlLybU/XaQjMkl
-	 ickt5YvhQutCfHbA4yIX0OqqEKb0H05C+rhtYVumlQgt1+c258+vwjyNPUA3ypI1R1
-	 jyDPPetaDPgmw==
+	b=ArqgRdFOtZt7JBqnl6dM0UJpJlQpnBTDUghuno8ldhX8wtPiikTxfmLAXjX6dj//8
+	 +Yjfeda7qBkc7nL6Bpp7i6CZNu+oRfSaxYoVuzvdLET3+avEI3927TpgQMp5HJfc0a
+	 oR+claRsXbDq4Y0GyzIlowNd65lUfVuJBUHDFv9XAyDeMLWmrJvz+AEGcRFzGz934M
+	 2soOYo63eoCrk6awBICAD4afiCtX5bz3y1CfxYEvtbDLyKmyZgK1/SuCvn0+nn5//o
+	 Sw/szE6xG2DVfxEJdWBBta5X1cQcOqWxYwAUF9+buY2WA18+z7PYhU28GaW1QN0lep
+	 XP/MnsqkRc4Pw==
 From: srini@kernel.org
 To: gregkh@linuxfoundation.org
 Cc: linux-kernel@vger.kernel.org,
 	Sanman Pradhan <psanman@juniper.net>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH 09/10] nvmem: core: reject reads and writes beyond the device size
-Date: Tue,  1 Dec 2026 23:26:56 +0000
-Message-ID: <20261201232657.537736-10-srini@kernel.org>
+	stable@vger.kernel.org,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: [PATCH 10/10] nvmem: sprd: fix out-of-bounds read in sprd_efuse_read()
+Date: Tue,  1 Dec 2026 23:26:57 +0000
+Message-ID: <20261201232657.537736-11-srini@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201232657.537736-1-srini@kernel.org>
 References: <20261201232657.537736-1-srini@kernel.org>
@@ -64,41 +64,74 @@ Content-Transfer-Encoding: 8bit
 
 From: Sanman Pradhan <psanman@juniper.net>
 
-The nvmem core passes the requested offset and length to the provider
-callbacks without checking them against the device size. The sysfs
-binary attribute is bounded by its size, but the in-kernel device and
-cell APIs are not, so a caller can request a range that extends past
-the end of the device.
+sprd_efuse_read() reads a single four-byte block into the stack variable
+"data" and then copies the caller's full "bytes" length from it. The
+provider advertises word_size and stride of 1, so a whole-device sysfs
+read reaches the callback as a single 96-byte request, and
+__nvmem_cell_read() likewise submits cell->raw_len in one call.
 
-Add a bounds check to nvmem_access_locked(), the common entry point for
-device and cell reads and writes, so out-of-range requests are rejected
-before keepout processing or provider access, rather than relying on
-each provider to validate. The subtraction-based test avoids an
-offset + bytes overflow.
+Reading the whole device (96 bytes for ums312_data) therefore copies 92
+bytes past the end of the four-byte stack variable into the caller's
+buffer. The read is reachable from the nvmem sysfs file when
+CONFIG_NVMEM_SYSFS is enabled, and from any DT cell wider than four
+bytes. Only the first block is read, so the returned data is also
+incorrect: later blocks are never fetched.
 
-Fixes: 69aba7948cbe ("nvmem: Add a simple NVMEM framework for consumers")
-Suggested-by: Srinivas Kandagatla <srini@kernel.org>
+Read and copy one block at a time, capping each copy to the bytes left
+in the block so it cannot exceed sizeof(data), and account for an
+unaligned starting offset.
+
+Fixes: 096030e7f449 ("nvmem: sprd: Add Spreadtrum SoCs eFuse support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sanman Pradhan <psanman@juniper.net>
 Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
 ---
- drivers/nvmem/core.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/nvmem/sprd-efuse.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index b334a64b85fc..fe9b8a3a5ea0 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -93,6 +93,9 @@ static int nvmem_access_locked(struct nvmem_device *nvmem,
- 	const struct nvmem_keepout *keepoutend;
- 	int rc;
+diff --git a/drivers/nvmem/sprd-efuse.c b/drivers/nvmem/sprd-efuse.c
+index 5395eb460d34..c4d242326808 100644
+--- a/drivers/nvmem/sprd-efuse.c
++++ b/drivers/nvmem/sprd-efuse.c
+@@ -5,6 +5,7 @@
+ #include <linux/delay.h>
+ #include <linux/hwspinlock.h>
+ #include <linux/io.h>
++#include <linux/minmax.h>
+ #include <linux/module.h>
+ #include <linux/nvmem-provider.h>
+ #include <linux/of.h>
+@@ -297,6 +298,7 @@ static int sprd_efuse_read(void *context, u32 offset, void *val, size_t bytes)
+ 	bool blk_double = efuse->data->blk_double;
+ 	u32 index = offset / SPRD_EFUSE_BLOCK_WIDTH + efuse->data->blk_offset;
+ 	u32 blk_offset = (offset % SPRD_EFUSE_BLOCK_WIDTH) * BITS_PER_BYTE;
++	u8 *buf = val;
+ 	u32 data;
+ 	int ret;
  
-+	if (offset > nvmem->size || bytes > nvmem->size - offset)
-+		return -ERANGE;
+@@ -308,10 +310,19 @@ static int sprd_efuse_read(void *context, u32 offset, void *val, size_t bytes)
+ 	if (ret)
+ 		goto unlock;
+ 
+-	ret = sprd_efuse_raw_read(efuse, index, &data, blk_double);
+-	if (!ret) {
++	while (bytes) {
++		size_t avail = SPRD_EFUSE_BLOCK_WIDTH - blk_offset / BITS_PER_BYTE;
++		size_t count = min(bytes, avail);
 +
- 	if (!nvmem->nkeepout)
- 		return nvmem_access_chunk(nvmem, ops, offset, val, bytes, write);
++		ret = sprd_efuse_raw_read(efuse, index++, &data, blk_double);
++		if (ret)
++			break;
++
+ 		data >>= blk_offset;
+-		memcpy(val, &data, bytes);
++		memcpy(buf, &data, count);
++		buf += count;
++		bytes -= count;
++		blk_offset = 0;
+ 	}
  
+ 	clk_disable_unprepare(efuse->clk);
 -- 
 2.53.0
 
