@@ -1,91 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796132963;
-	b=Z2NByF+04lxzixtgMY9ME55pHg6p3KY0wnCXGQOn3txSphxov1rgU67Lkw7zNNMXHfl3
-	 OMZW3Ea630WEyPM6A2DXN30V6C9PTMvUdn322AKnnsue/5OWbu+xp4Zco6jWfJppUv+bi
-	 3MH0cBNi4ZGoYMD17i0YneHjRFT/hung2CLOLpWcyVgpo5R7d92gLH+9my4L+3nUEt+Ty
-	 iuqsY2CSnqRJYauBGbYS45zer+le4bR0xWcfiGuhSdzpRiGTL2EvGg2nCNWavUJGHTOde
-	 fhJfyEkNLTGWp7/oir6Er06tg7aw7FC63Iw298BvJmHewFn7SY0236C7BwTGSp/9pHA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796132963;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=KCOgacBPTSMvLP+x0c5pveE4JxZl1et+a/vRExBdzYE=;
-	b=glu2gaKg1SOfTrPiVB/Z80D5VF/peSV/iD1Kp3sGrXZQi3ibm65+IO84FT6yrW7aYou3
-	 xSPvfm6AMxLA0Moie7Z2k3C+vzg0OqbpreVPiFf5gOQvFxgyrgq9t7V8qAEB4p69mue/C
-	 HWtr6N//QluFAeBTtbBc15O4q3fdMQ6NIQFlZYoV0LM/9RD3T1NLAfeVTOFGgGVKkhX3b
-	 i79k1Cpq++n4IstrmYvAMMAoAG2nsrbf5R3GORsEW4KL3QYx5/yqEfpThZ6xUg1Wof9aR
-	 5fllZylrH2IXdEkgpkRvJIhAoKBc3F7otxQXp8jden3/jmDeecb/UeS4AbC0WvrN9Aw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=SWrBrNXR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796132983;
+	b=YeLXDeUDrqe31hCQQ3fIRtJeUO4yz2qd0RJtVbgnLCbKZ1PLxcILaiQ9J86ejRmSCL27
+	 Cb0MNrt2EDjGx5BZJCygbOP1zsQzbn7zxhmcGMD1IMT34HOckbLPQTfwRKHG21gJ15h4u
+	 74MA5xmvAj4CDXVCt1O3qRfUKv1XHYMRLBDPpVWIx1cjWYBHoWBnGeLZBluOFiX84m43U
+	 ctuKpCUoXRwCrNszvH4TI8N+2Z2Osid3mPkbYCfJeirFQlZQXpi4hAJ+ZUafMQDFW0D3Q
+	 d5//JJ+DJzpxt/ER+grapY7mo6REjgFSnOk8naMpzeczQCSmrdnkbqp6QZhpyr6O4qw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796132983;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=6f6FP4jPvC/+c1Nwfn/nIxtqFlqI8vkXKmMomK7y/4I=;
+	b=auXKtKVcKa5kYeyUMv6IOlRrlZUzTo0U1C5/kgGgQcQZN+En40fMh1PVPiv+Hw1sykpq
+	 J65PDCSc1GPhCuK9+zmKz7bsT4Cid+5FVJtralNDQrIKYmPBD36+FZguJ7G2wq0HWFJ23
+	 YlC835iURGHRf9lwxkUDiirhbrwvRcDmJHu6lvaVY2cPklPpeAzWRK6/y6V8mx6ZXEyo4
+	 ounbxIOb6iI3H2SYxYcxMlBRW1dBsUHgKNqa3LXL8driBDwozZQmwyetXuOHaog8OTAUl
+	 l6WOU0R/jP76T7ihgNWdNqEYk/+VZHGL/HfoX7HOcuwFQmsF4Jx89Q+5aGtlcCw96lw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=LDYkOBf7;
+	arc=none smtp.remote-ip=209.85.160.170
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B09606A325;
-	Tue,  1 Dec 2026 13:49:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B09606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C35606A327
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 13:49:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3C35606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=SWrBrNXR
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id BE9C0201B44;
-	Tue, 01 Dec 2026 14:49:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796132955;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KCOgacBPTSMvLP+x0c5pveE4JxZl1et+a/vRExBdzYE=;
-	b=SWrBrNXR1wFAzhDeYz50kXu/zC/9GZhKRTS7j5uS1jy4t3ZmmJZkznF8eYFVzo8Z5rhTNr
-	FPJwwP7Dqzj+kcO3TxzoGvPPEPRJIB7yqROGlEFfww72kdD88ZSutLsaVEcsbs78DODeaY
-	kGh1Bn3he6+3+fCtrNbbzTybcTU1e3VAHw7CiBRKRhOwQkUAtHJohX7IbRIi0xjD59q8Si
-	VuKkkfxSpsVGdY0TcRClxcs0pjU0nYtJNLnJYItGbxGw+j+7yeNa7GdHmsgMM8GutBO9/D
-	BrERYTxXIVL0pyMQRwAVGy7/0BQ6dsdbLEp3TSQaR+NPSybfaobQ8lVqEMycxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796132955;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=KCOgacBPTSMvLP+x0c5pveE4JxZl1et+a/vRExBdzYE=;
-	b=IRZLQ0EiGSGkK+jrfxHKf9EOTOm6LB2heRP15SAU1iVTdl5tbK4cgfTrZDeqWR2Lge7Plb
-	tn3KdtDaawNgNJlEMjG0oPasWp9yBRO6XOr5xJpSSoxVhLcsJSvi6VAOcnXkgmOQVMPiUx
-	Qkfrw3tXkT9IjtDegohQBrgkSddPuP8BneZVjWlxtGtMAU1JGo5tuIR+PqyPihWW8wk9M4
-	LohzBqiX8cqtDrw4skDPKwohCQzWEl7q3tRp0Xxs68FPPJ2XrEiF+6OYP/23BqjC4SfArD
-	tHyW2dd5QfxuSNkGeo900R8PNUpSDzZQM7PiVnZjvR+eQ7HihP4gStmu5kBURg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796132955; a=rsa-sha256;
-	cv=none;
-	b=SnLnYjr/w2TJ0se0bC0xfF2ju1lSpnRC1vCHerQW1NqNWuyz/o4AkeW96lq2i5bJQ1REkV
-	eeUZcjP1xuWkvO0r4yxf3PbtaizJAdOUwnyc+oAfXP4fDTPqhPmoZ+bzPS/HyK1V7b6lgT
-	ciX+RRuHEl4mUOkXnBxnSXW07s5pkefJmoecuP8AxiYvN1CuvEBPkhl/EQe+WaUoFrTMyf
-	t+n4WylEndmgOqqbmfFaQW6UB1rJJYiiOSr2NdCqHpqOhd0Wy354q+lmnjjskPUrnrXCrm
-	bCmLuSBxhCG9J9XEXxzyJe+afQXaCDqMV1pwjxd0SOeUd6S3SZ8SXPP7X1LTqg==
-Message-ID: <c810e3df80c4b56f3b17575d291953000590a2a4.camel@pengutronix.de>
-Subject: Re: [PATCH] reset: core: translate GPIO specifier via of_xlate for
- reset GPIO devices
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Pufan Jin <cyan2254650260@gmail.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Linus Walleij <linusw@kernel.org>
-Date: Tue, 01 Dec 2026 14:49:15 +0100
-In-Reply-To: <jqqkkaphpuoxrn2t7xbymoqkgfw5vmp5qi6xfdhhejr2nj4cx7@vl4iym72nwge>
-References: <20261128165814.740455-1-cyan2254650260@gmail.com>
-	 <63bac83829bb0662340d044a19e4d79cb457a9f6.camel@pengutronix.de>
-	 <jqqkkaphpuoxrn2t7xbymoqkgfw5vmp5qi6xfdhhejr2nj4cx7@vl4iym72nwge>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=LDYkOBf7
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-55d2f5f1e26so127511841cf.3
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 05:49:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796132982; x=1796737782; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6f6FP4jPvC/+c1Nwfn/nIxtqFlqI8vkXKmMomK7y/4I=;
+        b=LDYkOBf7HcRN/Qb9PczCaksd43T1XsMfXE/cmb2iabHCrFeATddTwWrJVISHHNJXGy
+         rVNt+GbHe8XnXECfoOHT5uxirjuHmtlgA1cAYEAVfnZxf5GeJkj/21CIwSuCMwdy8Ojs
+         yjyGULBHNiXTm58UMr0EId/Rha+I5ST0YGkPNbnnlYMYAO9fCqcCr8v4QpHYFrFCyheZ
+         6BKVNM884CcGxkjpEwQB4J6iH8+dEsxje12aSrUFQrWkSFIAbHQH+yVskMxaWHfg5LKJ
+         T+EWmq4tuETMN0D2HX3TPJ9G8HMMfDDKUdEX80uyqUHC/rUWuoiRV/9QakyR7E6qVv2I
+         54ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796132982; x=1796737782;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6f6FP4jPvC/+c1Nwfn/nIxtqFlqI8vkXKmMomK7y/4I=;
+        b=Vuq6ko6KA4xj+XV3V8cCXfaMliMnEbXQKfcey/zc+t4B/ktd4n2Ld1lln2IHtojWrQ
+         ZpklHa7AQ2SlcwnNASJn3JkgsItur8Szjt0pXjGdfTNw1p3FOt8zpYdSS+9/gc/owOlg
+         pIHJIMMw0UH3VyI+zlk8ahhqXSfA9NtVs/35DyBo2y+LyE+HpBSe1iIZLxcwVAeHRuKo
+         maK+3mwNeSWOW6UNWg4E1k2pq5NNI+1cPgtkmbBLPRoL98noR6fHDhsRe4vUocMPtPNC
+         1xaISP+YXBqE5vlt6Ly/6RvJA2vdRPh9OqIP0X+pnIYH0Bjegcn/XsWZc8MR8ruhPTLC
+         oxaQ==
+X-Forwarded-Encrypted: i=1; AL+hErEYKVgygHv25HuBPdrS++tMEH4fND86eL+a+/pSoCdcSGZeZZ1E+v9qYMifmmCRjBEeVS/XU5g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9wnqo7aeUa/sbC/VhFbi7h7aLoNuIqkNjH/CNB+zIkSufq63PJ
+	Fj5Oc+SodGvB0DLf4sozb8coh/uXUrvpMUP2/IFmHIYkdR/IV9NnsKjJttqCcoPsKLg=
+X-Gm-Gg: AZFdTZeESGQgzZoKzwPfYDi1rqT3TYLJJogcxPLBOH/9ukZKHkaYzwXjS7w5zXhKQ3G
+	sTlFi4F3CnW/zGGEfDyJJYThDh+qo8aiDWSeW60u6zrZ0Ev7H//waKh8BtwlKMZ5ZK8w8Qsf6PW
+	F850Asr6evv6AxFwrCA3c1IC94PzWVyrRUJZoAsqUq0Pke6effSgH0agPJv40CQQtfo/o7M8feT
+	uqllAKoV07Zhcl5RE4phyoSdFn/mnZxO27sR2oApDcvDOYWbyyFxyiPsSSjGmfIeKszPTHy6pJf
+	rHLNXf0LKu42ie4yPRKyE3QTT49v9GnqAHNffPQoHh3WX+3821OGp1GYPPlo6F3xPkYsnBsHNSo
+	97bAgWLFffWgjZQnyvf+wobSc+68uAcyrFoGEOtI+Zt+I9LJ0Qf8v0dyS1XBddrFCWr10nnsunn
+	nsdjPooS0mLI1CfX/lt+ufUvF+El0iWCUkNPqAJdmvfZmxe0bJSZl89CjM7Jnua30WpgCEVG6ya
+	x0Q+mZXk4FBoK/jX3O1Z1Gte+zjWXyP8b7lOfLywy9HwC0/32FZfsWGOdlhe5BeXuto1hTb/beq
+	ZBlYq32lvPm4gsgVon7eTtyTbsl//xUlbmNzHPqqCzjvcIp41kYjeiT6NOAhFRGm078a51i5TgH
+	gSs61POk=
+X-Received: by 2002:a05:622a:4894:b0:532:9ef1:729e with SMTP id d75a77b69052e-55d7693d3e4mr699960511cf.10.1796132981903;
+        Tue, 01 Dec 2026 05:49:41 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7882e2d1sm309556111cf.14.2026.12.01.05.49.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 05:49:41 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,85 +89,107 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 03/32] mm/shmem: reject userfaultfd fills during hole
+ punch
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
+Date: Tue, 01 Dec 2026 08:49:39 -0500
+Message-Id: <179613297931.412063.11723247459504916236.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Di, 2026-12-01 at 14:27 +0100, Bartosz Golaszewski wrote:
-> On Tue, Dec 01, 2026 at 10:57:40AM +0100, Philipp Zabel wrote:
-> > Cc: Linus, Bartosz
-> >=20
-> > On So, 2026-11-29 at 00:58 +0800, Pufan Jin wrote:
-> > > In __reset_add_reset_gpio_device(), when parsing GPIO arguments from
-> > > firmware nodes, the code assigns:
-> > >   offset =3D args->args[0];
-> > >   flags =3D args->args[1];
-> > >=20
-> > > However, this assumes a direct mapping between the devicetree GPIO
-> > > specifier argument and the driver's internal GPIO chip pin offset. Wh=
-ile
-> > > this holds for controllers using the standard simple 2-cell binding,
-> > > it fails on GPIO controllers that implement a custom of_xlate() callb=
-ack
-> > > (such as Tegra's tegra186-gpio, where GPIOs are addressed as
-> > > TEGRA186_MAIN_GPIO(port, pin)).
-> > >=20
-> > > This leads to two issues on such platforms:
-> > > 1. Wrong pin assignment or lookup failure: Since args->args[0] is not
-> > >    translated through chip->of_xlate, the GPIO hardware offset passed=
- to
-> > >    PROPERTY_ENTRY_GPIO() does not match the chip-relative pin offset,
-> > >    causing the driver to request the wrong GPIO pin or fail with -EIN=
-VAL.
-> > > 2. Unparsed or corrupted flags: Devicetree GPIO flags are not parsed
-> > >    through chip->of_xlate(), preventing drivers from translating or
-> > >    validating custom cell flags.
-> > >=20
-> > > Fix this by looking up the gpio_device from args->fwnode earlier,
-> > > retrieving its gpio_chip, and invoking chip->of_xlate() when the node=
- is
-> > > an OF node. The resulting translated hardware offset and flags are th=
-en
-> > > used for subsequent reset-gpio device registration.
-> > >=20
-> > > Fixes: c721f189e89c ("reset: Instantiate reset GPIO controller for sh=
-ared reset-gpios")
-> > > Cc: stable@vger.kernel.org
-> > > Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
-> > > ---
-> > >  drivers/reset/core.c | 35 ++++++++++++++++++++++++++++++-----
-> > >  1 file changed, 30 insertions(+), 5 deletions(-)
-> > >=20
-> > > diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-> > > index 1ae7ca1e8..ce524820b 100644
-> > > --- a/drivers/reset/core.c
-> > > +++ b/drivers/reset/core.c
-> > > @@ -1072,6 +1072,36 @@ static int __reset_add_reset_gpio_device(struc=
-t fwnode_handle *fwnode,
-> > >  	offset =3D args->args[0];
-> > >  	flags =3D args->args[1];
-> > > =20
-> > > +	struct gpio_device *gdev __free(gpio_device_put) =3D
-> > > +			gpio_device_find_by_fwnode(args->fwnode);
-> > > +	if (!gdev)
-> > > +		return -EPROBE_DEFER;
-> > > +
-> > > +#if IS_ENABLED(CONFIG_OF_GPIO)
-> > > +	if (is_of_node(args->fwnode)) {
-> > > +		struct gpio_chip *chip =3D gpio_device_get_chip(gdev);
-> > > +
-> > > +		if (chip && chip->of_xlate) {
-> >=20
-> > Please, not more poking into gpiolib-of internals.
-> >=20
-> > This should be a function in gpiolib and also address the TODO above
-> > (#gpio-cells > 2) and the FIXME below (GPIO flag matching).
-> >=20
->=20
-> TBH I don't see much "poking" into GPIOLIB internals in existing code in
-> reset/core.c.
+On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> While punching a shmem/tmpfs hole, regular page faults in the range wait
+> for the hole punch to finish, but UFFDIO_COPY, UFFDIO_ZEROPAGE and
+> UFFDIO_CONTINUE keep mapping pages into it. The hole punch must then
+> repeatedly walk the file's VMAs to unmap these pages, while holding
+> i_rwsem.
+> 
+> Consequently, punching a hole can become very slow if userfaultfd keeps
+> filling the range, blocking other writers. Any user that can read the
+> file can trigger that through a MAP_PRIVATE mapping and UFFDIO_CONTINUE.
+> 
+> Let's fix it by making UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE
+> return -EAGAIN when faults in the range are blocked, so user space can
+> retry, instead of waiting in the uffd code.
+> 
+> Returning -EAGAIN simplifies the implementation. These ioctls already
+> return -EAGAIN, including before making any progress: for example,
+> UFFDIO_CONTINUE can encounter this when khugepaged removes a shmem page
+> table concurrently.
+> 
+> QEMU, for example, prevents concurrent RAM discards and page placement
+> during incoming postcopy entirely. Applications that allow concurrent
+> hole punching and do not handle -EAGAIN could be affected, although
+> existing races would already require proper -EAGAIN handling.
+> 
+> The existing uffd code already handles partial progress and wakes
+> resolved faults properly.
+> 
+> Share the range check with shmem_falloc_wait() and preserve -EAGAIN from
+> the filesystem in the UFFDIO_CONTINUE path.
+> 
+> This has medium urgency, as unprivileged users can make a hole punch,
+> and writers of the file, stall for minutes.
+> 
+> Fixes: 4c27fe4c4c84 ("userfaultfd: shmem: add shmem_mcopy_atomic_pte for userfaultfd support")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Sorry, the "more" part was hyberbole.
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
-What we are currently doing in reset/core.c is not so much "poking" as
-partially reimplementing GPIO phandle parsing.
+-- 
+~Gregory
 
-regards
-Philipp
