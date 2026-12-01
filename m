@@ -1,98 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796105660;
-	b=irs2osv6aBu8IV3QZqfQ6MYw0ZrTxzC2DEUB1e9prKml4FtOsWJ2QqW61VebClVdoRT2
-	 6x4UjWbqVnCnqANqy7qIxd2jCxV5rBIeihtaNkoqdgevEa8ltT3M3A4KLrWYMb2M4yhmK
-	 653tzQSXJTCF+YwqnbbXvULOri0sV9oeqUjuIBPD36HRQ7xXGnqz2pW0ouaLMnZdgA3FN
-	 K30nAkNNBxSKW1n/yTPbs8Q6kgJ1Rw7z+K7MsCH4HDGhNrKHoo1ZJi/44iJXuileOosnV
-	 Q9LGqge+ZVvYgOBwPhiuLLHpoMuf0LQOydJ2EoS7ozj/GKjiMfVxupnhhnqXKRpX9uQ==
+	t=1796105922;
+	b=Xp3B1oIb82YqUruT2rxj1MOm2BiM0fdfjOJYvwjiCLIGsvTpa8tIx0gLpnWjaWrRwJ/+
+	 Mqpvgqw36OHz2q5nRYhSiPFoUFxzPHZqohM5KeGOY2YBAOC0H9Zc0msybCiR10MK+HmPI
+	 DujLKcqlx98aVFoDrqmeRQJGWVy/OJw/8b6mVqpG+BPmRF1t0dw01RM2f4LZBJWuFph4f
+	 AT7S1rvW+/dqZNkN9JSUc6BSOwSDJKzCJ3Qtk6iJFomA5svcRRrFx1lLTM+4kC+6IQnDR
+	 Fgh/7wo4ZEAvCgkx0vnWuykOCyq/5JAXzqFwlSCacgY2lI/X3fo7vOjXY+M4q4xttnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796105660;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=cQTlsaJKO3VJYnx4vROL7SNfvHC9bMdQDzdytSJyeSk=;
-	b=CEB0ZOST+7LUQD0zp+M3WmdiiAdE6BY9mg9yARZzMr5EJU6DqSPwWYxwZYAIZgamQcjc
-	 A3BbnhlcOHkdZJXbOmSzim6ADFlb2VGgeUxTAfz/1TKp+bfQETP43cXeyGzNJKXba1v33
-	 /nzZampc5n3/78nYkv6WQFrLRi5kGmWZVH5iinsToF0i2J1wIDFOp/QZeNStPSaSwRvBg
-	 zrCDK5Qf4jjj2d8F3RXtzv9SzDpdYsiUmPK+rPsidYnomQ6l/IW33j9Gpar5eiwuJ0Vp8
-	 UwRgMhym2mAiz/rp9RnS1UqCihqv4g+duZ067BBGd5sf0RH16xuIq+E+HHiLzBwaP/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796105922;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=m2vVucO2o2d21mGMzJ1wAr+FvoqNJaFRjvBuSXamECzpQ0sm959mj0bkebD5DOxHCWyG
+	 6yWXWS3Y5WFZd8icE0FAk3ixD77bn4TyVQ0LNKc5M5OZ/GFflOKtuKVG+JRNrncumqQfP
+	 hJ+Bc/qaORsiwVYLTP3rtr4ykdWxVsk7y0aKm/UZUbfly0MYpFai08LEhyZc2OTruFzus
+	 WBKxZvZqoXQAz3h/l78EeFBzz/ifCO7ERU83dfkT1wKtt/WPl1GvbTsuZch3Al1g2Rrf4
+	 3xZgGDqEGwsrArE85A17hRiukP7gqVKvJjkCYZXS5LiU9BE5I9vr3sT4VPCeh7SWagA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GrL50n4m;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjhanySj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A73606A31A
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 06:14:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52A73606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31F6B606A31A;
+	Tue,  1 Dec 2026 06:18:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GrL50n4m
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5bbedcdbeso796157c88.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 22:14:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796105659; x=1796710459; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cQTlsaJKO3VJYnx4vROL7SNfvHC9bMdQDzdytSJyeSk=;
-        b=GrL50n4mRVY8gUYhjl00a8ysDwwEH+fkara9b9iAt4UtrdjhOqFedwwtFI3Qe5+dar
-         7AAlm+TZcOPGeINfUg/0eY55HICaBVJ9/8rTdiDxHVinJuv2+UoZJmJmbDRtH3Zpb5iF
-         4SF8A0NXKQI3ieT/RDJRByPowpX2CU0a9HwMt0FfhrBEKRAA7ixBkr+n7ORhocveRkrN
-         vnIXdNNmZgr52zTWNB4RNZhxz3mwsN4rLcfhMfXgSDqlxi+AmSR8pvI3DPDm9J0SNJa4
-         Db5oHsP87PmnsoS5DOc67oc5D9nYoS1NUbbuUTbiwqiBl33TPKtX4UpjOvdB17kGLiDS
-         tfjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796105659; x=1796710459;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cQTlsaJKO3VJYnx4vROL7SNfvHC9bMdQDzdytSJyeSk=;
-        b=GNwqcHEaGTj4tZErME2ldbkQtFMpgNn/OANX/bM4ig+3MM0bnhdQpgg1lCVaLQY7SI
-         TUxNC96tDJknQ+m5G8zZ0RcV+xV2fr6B7ASp8iz3Q3HBW5a2//zmv2RzQWKhB63vzBt0
-         gkZloDvMZXkL+Npuk78TBWi4CG1wb5aW0NGLYqUNKl6yL5J/2Ow3PFtAkFowlceaMbGL
-         KGonrPaNbysJ3U85PuAhd/w/R8yyva937xanUjueEUmDBs492nHKLF4ZtBkHfO2gTmMq
-         hDIWeroZaWpgPHJp1IgZA1a89VNtlyw23LDADyNEiHUDq5QVxUZA2eK471DkBfX+UA1p
-         xVeg==
-X-Gm-Message-State: APuU4Z9ZCSnRTun1ZFE1fEIUwCkvSJn66nHJ535v0Ntb5x0zMjhDNDQp
-	Zq7Fjp/g2GYTaEQq2aB/fmkBtDLusozccC7xsRRkXU6k+COg5WKHhqSV
-X-Gm-Gg: AZFdTZeFu6/K8fMEdDfJlfoMA0JIq+aAKDHVA1TzxR4hQVDuSjCZz1XtcrN3jZOl8gj
-	sJWB/WwexglVwSdIEDfljJ9KafwvIUVcnYKnksSXNxVi6dcCDWM183Q2Uq1QVxwy6H+K+L064Lj
-	9VSrs6tkCTwcyWtq7PDvEtr7I0FKDEyIRKDqbl7Ibu8oyCnxNEi8P8elV3uaWYj6ZsSeL0GlZQT
-	AwYIQpNw7NSUnR6zMTCKXPpbUCaehlpa41bK7t7+yMjHpV5jGH8wXSxv1zt4puK+akmKsU9SQsf
-	nJlqnrWeAFZyrzLjdu+mq5Z60bVgC2+vOeuFfjhODh1MqDxl8Gmir1vUSZwzi0D2iAhFopgSpsj
-	3WvjwII6oWyozxcwaDOMAUT1zDNJ7TUmGjPwBk3R7c1/WhmU0RVqV6Kfgg4ZIF29IWMYjOJp7qK
-	AhwY/Hzl1AIQuk+VHYTGgK3tdfBlvW9pe2xPiRt2er4Xqd0pd9iOsiUphey4B0oiMjFBN49ossW
-	X6XikH41Be8f3I4JFrUVTEMGuMalZxwSt9dNeSYq4uGOwnGYj/vDLPa1b6G9rs69dXFxZRoIXBx
-	g/pkZgswS9fjqTBa3+mLgk1A8gSRDOqEpxGmScR4zcuaXQ==
-X-Received: by 2002:a05:701b:20ce:20b0:1b5:709f:d57a with SMTP id a92af1059eb24-1b5709fd6e6mr26786091c88.31.1796105659437;
-        Mon, 30 Nov 2026 22:14:19 -0800 (PST)
-Received: from dev-ubuntu ([128.14.159.2])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5568592adsm80082061c88.15.2026.11.30.22.14.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:14:18 -0800 (PST)
-From: faicker.mo@gmail.com
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HjhanySj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 036F61F000C1;
+	Tue,  1 Dec 2026 06:18:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796105921;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HjhanySjyZys36f3TzHXHOc5dmXdWQT+vH1LWncPaMx2yoOddkIo6C2TU+buP7r2W
+	 0G8+sTKOut97ccve3cjYXyRRE2YDR/ILKNG57gd3GfDRrwxzGOfDqNekGHmaH0t+AF
+	 JPdQrvltDzi7tJTr2thXwxg378OyPVJbddLDPTofSia72izvbU2Z0QsVBYY+XNcyas
+	 h+04Gx1WXNH800SeQxSD/ZhFRnUrD5PqS07eVFGWLlkIn6Fpf50TrLcB+b0D/BuNnb
+	 UjHuyn37RdaldtowttvqeuHaBsCeEC7qGDRU91CBbW69ne7zZPMe5GANICdZ7Y7tJN
+	 t6PuFhrzlc/rQ==
+From: netdev-bot+sinfo@kernel.org
 To: faicker.mo@gmail.com
-Cc: stable@vger.kernel.org,
-	Jamal Hadi Salim <jhs@mojatatu.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Louis Peens <louis.peens@netronome.com>,
-	Baowen Zheng <baowen.zheng@corigine.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH] net/sched: act_police: fix false drops of pps-only policers
-Date: Tue,  1 Dec 2026 14:12:23 +0800
-Message-ID: <20261201061300.3321513-1-faicker.mo@gmail.com>
-X-Mailer: git-send-email 2.53.0
+Cc: stable@vger.kernel.org, Jamal Hadi Salim <jhs@mojatatu.com>,
+ Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Louis Peens <louis.peens@netronome.com>,
+ Baowen Zheng <baowen.zheng@corigine.com>, netdev@vger.kernel.org
+Subject: 
+ Re: [PATCH] net/sched: act_police: fix false drops of pps-only policers
+Date: Tue, 01 Dec 2026 06:18:40 +0000
+Message-ID: <179610592048.3305.15828133581338928987@kernel.org>
+In-Reply-To: <20261201061300.3321513-1-faicker.mo@gmail.com>
+References: <20261201061300.3321513-1-faicker.mo@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,39 +66,26 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Faicker Mo <faicker.mo@gmail.com>
+Hi!
 
-tcf_police_act() reads the clock before taking tcfp_lock. Meanwhile
-another CPU may update tcfp_t_c to a later time, making
-now - tcfp_t_c negative.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-With a byte rate, toks gets tcfp_toks added and is usually absorbed. A
-pps-only policer has no byte rate, so the negative toks fails the
-(toks | ptoks | ppstoks) >= 0 check and the packet is dropped even
-if the pps bucket is full.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Clamp now to tcfp_t_c after taking the lock.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Fixes: 2ffe0395288a ("net/sched: act_police: add support for packet-per-second policing")
-Signed-off-by: Faicker Mo <faicker.mo@gmail.com>
----
- net/sched/act_police.c | 1 +
- 1 file changed, 1 insertion(+)
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-diff --git a/net/sched/act_police.c b/net/sched/act_police.c
-index 3f8147f37549..0b3163385a69 100644
---- a/net/sched/act_police.c
-+++ b/net/sched/act_police.c
-@@ -280,6 +280,7 @@ TC_INDIRECT_SCOPE int tcf_police_act(struct sk_buff *skb,
- 
- 		now = ktime_get_ns();
- 		spin_lock_bh(&police->tcfp_lock);
-+		now = max_t(s64, now, police->tcfp_t_c);
- 		toks = min_t(s64, now - police->tcfp_t_c, p->tcfp_burst);
- 		if (p->peak_present) {
- 			ptoks = toks + police->tcfp_ptoks;
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.53.0
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
