@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796133187;
-	b=mTrqiLbdtTKqB2T3mMUNgcBhHBp5MzTSrUjMI/80zc9aFPxJqXT7TH4PgqeShaPl/xBC
-	 /+Q8iA6EkoIqKmCw1Z0mdqmqESdWxgVrfQxCxto0/RslvZvNwMJWeBdui2eAMinP95/fE
-	 Evpni4RctrPDbjuhtmebyKwdTQ5ycabreQGxwBuEAVGM+SCVLc8RC3c+tuSS3Fvvo5VRQ
-	 SMGuXavLmK/L8HuEdWjcOPnBG4bf91NixkG3B+2MS0lUprlANyPTpDVrxXSuJOa5ytn2e
-	 IEPvxOHyH3ZzTGrK87OtVKcBQCkDcPla3sPuYozzVDndWbVCd8DHJ6GukKEobsYvVEA==
+	t=1796133283;
+	b=kIdZlYIId0JulCBIsvIDI/t5wTFevThe3+/u9BN1vQ5YjPRcTFwUPTOsPbiIIFPeHq1n
+	 V8p5BCAugwDG67nuFqGerPLrB9YaQiWQV6EpODcBxnsa6ftbCWvljgjb4ljfxjxkTvvxY
+	 ogM06cUCMphPsiBrp1klltIPEK536D8ITGex9uPtlviWfU2Q2kNzYXX0o1SWP0LEn+ZF7
+	 uoAERHou8QEBH61svfuRA93MevnEEAWcVXE28tFyKMbLDIYvw9C/SZ4j+D7x9ILeHsrBE
+	 lRQV19Yar7BbSul5U6oTGgahLnkesdWViOQgWQcp7oAv2um76CIxZPLcVvOcMcsENbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796133187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796133283;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=x4OuzUCzv3vu6Dpm9snTl80aK0E/0wD5Gkc7Xk79ynU=;
-	b=zXMZTmSPi46IHT7B7KC/cGdsWa398+hjhVhmXf4N/1GP8+U+aXUk1aVMjhbLAT9UcMuS
-	 pS1ix6WsctBrHU4GCK+BEIz/9NbhVA9Su1RxG3ClHdIHpalh8tpCPy565Yolfq3l/qPHU
-	 vJ6dcSgCjnhlu3PTqFWaTBfTmZVrTxiS1sEaijPKA0n6oNxN3x+B/wOHAqNZopg0/L0ko
-	 VzA+hz73DueE7S7s1KB2z4ezYTeDMyBQ+NaCYuP+NBP0Me9TwivYvJymkxTG6h92h+8s5
-	 BPGoBelE30aA8VgOJVUW5uDhdTS/C0bqJpMCaAyzXs2vDbPSongRULDE6MSQ87PkjdQ==
+	bh=Q76tL/2AaXzotuKPUWO8woY2OJcOaBVsX+sIzjFORwo=;
+	b=L56UHBpN9JNY75dcU9UIcWbVsLrSuoIblpw0VFMt+jJTzTBrEHcy6hTsjn+U6vLV7onO
+	 oQHqXRp1KmFZ6WMe+RMGYy+CpgEKuw0B+z7rWQ4FmDazPTvodjgAaFn7gh4e8bd2UFxk9
+	 NUW/TUw4kLK4QOIf1tWXD+xHqUBwzpEfw9ReWVZgr8MXOWnjDrTdb34dN/jtF5DY0X0aD
+	 zvUYQJPHfA3GV6qzeC5yLL9SQLz6LKM7Nj9ooRdPKw26Y4StrC9Bl70ZsXZ5DZiE8+uWh
+	 m3eGJHiT8j/7MGVIYF9TgVsogTam5Fogjg68pfTXk57CxLI3CTYjPZopIiWC0WHOrGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=gourry.net;
 	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=CWHlqtwi;
-	arc=none smtp.remote-ip=209.85.160.179
-Received: from mail-qt1-f179.google.com (mail-qt1-f179.google.com [209.85.160.179])
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b="TqNjC6/s";
+	arc=none smtp.remote-ip=209.85.222.176
+Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3E8606A329
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 13:53:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D3E8606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7085606A329
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 13:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7085606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=CWHlqtwi
-Received: by mail-qt1-f179.google.com with SMTP id d75a77b69052e-55d2d380f6aso125926991cf.2
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 05:53:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=TqNjC6/s
+Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-9495f083657so1256420585a.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 05:54:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796133186; x=1796737986; darn=vger.kernel.org;
+        d=gourry.net; s=google; t=1796133282; x=1796738082; darn=vger.kernel.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=x4OuzUCzv3vu6Dpm9snTl80aK0E/0wD5Gkc7Xk79ynU=;
-        b=CWHlqtwiWN2q3JXg7K3fiuAKeYqrZUPeeN2LVF/9h6bunn1yUZ5+DOS4BIe7odDOHD
-         vnb75tM306DVeaWBcYlGKFDVvQ1lXFZRksZdG9dAr9ogym5no/C8gdQOAzFkeG7j1tEn
-         2NTJW5GiNuN0lHvG1Rex2eeiZQat9C5zHxK3T/YxIjSEZQexx2jqbTzuIc9FPchAA3Si
-         sG6sfoYZO1apla9hgfEosV0sb8FO+ZN8Ov5JBfr45waLp8a7qGxoHZqC60cRgiItPX/+
-         e7iD3vvQZZvwiZi/Ecr/eqrXdsg21RbNxtsUgu1kYMOy3GROxUmVir2HoiIz0MSc1PSq
-         CEZw==
+        bh=Q76tL/2AaXzotuKPUWO8woY2OJcOaBVsX+sIzjFORwo=;
+        b=TqNjC6/sCwk/fdihcUL7tbncrX/Xn5hcCphC2g7V5yVKii6ZDxC+aXd5onwnDDLSpS
+         yEwnN56n0gCw+xzzIB4RnderwY+631myHPZDFy3wh83qP1LESSXqDcvhhXQ4xnwn2T63
+         upmUN7zWhZQqJhiLt/JxjHuyUbMoM/FLlWBulTC3VBduJbneh3d1qyM+w/hXAP7e23UU
+         /aucHaQSwFW2r/K1zM9VF7FhfxSJH52wmB7fA8/oT5pIw1CZ7HWIKI7CF6SKScs+oUq4
+         Mldxlf9iYUgmV5ri+kzeg+5xb9N86o2uHgeNArQe/zqQcOADXFznoXSelj6/6yxrl5f5
+         /tUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796133186; x=1796737986;
+        d=1e100.net; s=20260707; t=1796133282; x=1796738082;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=x4OuzUCzv3vu6Dpm9snTl80aK0E/0wD5Gkc7Xk79ynU=;
-        b=D9zg5UWQaituXrcg7pDYSqhE4DEkk69LFJm8YNC+qH+3lj8ImHwatttYqxN9rP16v5
-         dAjbsDLGHNgs87G2rm5j6e//W8ZYWo4dP0hn5AwnZf6djTxojm64DpFH3Ueuhb5ARrbw
-         AbR8TfytnO5oswG837jOSgY9g/istsr0syETcgqCFjAVDT8GP4iUXv+2ygKZKI9JNfZa
-         UH3rTvswd231biT+/0mOsBFQkdBxmrRCbriYqPBo6gFpD5rm/eBK5RJlvQDnnaFwGsdF
-         0HwpU8dFbT3WfqScwC7hFd/rLbBJfgoBD9xemIOVg/+fTDByJRhIzbLU6ipMY2YxrY09
-         olJg==
-X-Forwarded-Encrypted: i=1; AL+hErGBpBQMGEtHYm8Nkgdx35WWqurmb33dS5FsSsACvcB8Q/jDgJgeT9+GhP7AeMWQ8z3sO7fNLD4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z//MxTWjXv8colztc0MaWh+u70Wm9fqNiR21uUD+9WmWthLZifk
-	IwKJ0c5aKkEG37D3pSpAgcbihCaRe/LJbmVpRotSGzEECUtcpMANIaCOuTAuTlNgYWM=
-X-Gm-Gg: AZFdTZdxbEZqgwgucVgiiE0fBEjrppy6SXMa0SEhVfjJnGLw1tOw+o0xbWbr/JVWl/t
-	VNyJIexSg/aHBNQ0g/fjG/a9160vnR/+rAf1Bawfq/5gcsWX29FoT1t3KLzuSTj9gDg8BQoynBx
-	/ZFzLttWN2gW78laQcQLoJuUFQR1C8KCvR592dddyNQNzRpjr9gL+wO5avX9XK6jBeCh2EcRN+D
-	ql2j/WnL5ugKTXDqkf38hYZ5bnisR6f9RBNHda76Vl6hGFBFee/PWd7wbdTClUjefr+Y+81+oRw
-	ocYYbAYMwmuTuxqb3XRY+wsH+fymxcuI2HYVR3sBHpiiXWY4GXoMvtK9vAVc3mxLXviW5QnTCZx
-	xKSWdfCuSzfDXKbltNTjFwU3eRWuDHaOSbdYPTilc0fGxmBywddmgMQ+DgyE+TcgGW2GYx2h36X
-	mo1sup2rks43ZnJO+2Y1pTunVZGplOnpZYQZmzlv3d1l8BH2JaB3RKMzMFkswFIRX662lly8AHf
-	yMFW83lUfAkhFVhv9bsQ3fJVP6FCmtQjAdhQ9slZyVZw0dfO4lJS65pcs3QxSB6XsbIFsX8kvHl
-	8LM5fSomT/JEHwIXnnJ/CjBRVwoC4uweW1OiJRUlHXT6u8Q8GGRQ6TovPFc5IWmOo83bbm91QV5
-	t0EXJbhbFcAsqHIWGrfQ/xbG3055m
-X-Received: by 2002:a05:622a:ab0a:10b0:55d:bd82:16b3 with SMTP id d75a77b69052e-55dbd821b79mr269923321cf.77.1796133171485;
-        Tue, 01 Dec 2026 05:52:51 -0800 (PST)
+        bh=Q76tL/2AaXzotuKPUWO8woY2OJcOaBVsX+sIzjFORwo=;
+        b=JE7F2K/wBTNG9uVw5IddHJ3AseN74MCyLrWRJ4Xf1ok8HtLWdaNnY2WZKQH2Y/Jrrd
+         TAYDSKoyObTwcFmimkWSCUd66apHKdOs5boa2Z76qKXhOBMoViQNHKprq2A0zeUUMUVa
+         i+pmz5Ig5pKkxkk7Lw6HO3ROx7AjvKr87OqouFImuAr+hyJrFE9wa3feeL6yHNHw2qg7
+         kRrEFrnh8AlWKyhGws1RiKdjjYvXOeosmOpi4za94R7zCFs8Jio7cp7epNHKwuA2O6eR
+         mIQrTZlFlcZnybo31YyOyStbcesUnvG1CaMXKHSdMH7KQkKnh2leWbKYVjw+IrTYeTWM
+         al9Q==
+X-Forwarded-Encrypted: i=1; AL+hErGsdyw0PBah0bDi246NJiqWpgivWtizQfvRTFnbvPL/Q/V3argXP/2IL7CvuRgdDVvMW9QdJCk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wTHP1nawEiZdSBluEADYo14+zVnWqYICy7PwyAZvdJPs/gurg
+	CYSCAUgS83ZKbNVaC62aOKJ0Ldcq7cug9pdlqyiye8ae3o0NjxZusZjnp3EAFIIsWWE=
+X-Gm-Gg: AZFdTZcTrU+bu6McPQ0P3C3CRclT8qtzprMTaaIr3iMczV4XiXG0+6E3lKQxThM7JSV
+	UAHmMsiuOkdKnOI1bmNPiEZ421Sx+SXZvbCxNI7e6DfWaRSgTAYEqvaZzKqNzHsz1LqX9ya4uJT
+	ileZ6GD1hbkIHNKjzNX+iHSlDjWAoPQBZ6Pu0lZkXbtHzXaydrdkcZvjKzV9V4h+/aJKrs3mIIK
+	S36nD7xT4tcBDQzV05nG4XKEddbpwr/jO0C4p6lceVxWfH4jbQFVHNEhcIy6TUpOofFPmpfVk1M
+	E8mh3YGpEhA5AemkSTYzKWfnbi1urATin+HW2J4d6wUYw+V2i0XahRpj726xONCU1GuJiImqg3I
+	orazlrXNnB3sc3aIEyy2529FK6tCE/znjuldfNkaSUzFvKCZhON8Ww6k0lsOwVYxrXY6udjx4nb
+	Dc0Mf1L142CoTviuATdUp+YLnkyr/4TyZuTI0XPxYctgGpwCQNdKCNnVXk87BCuu/trtO3Fyo4o
+	Q7GY87ihyVrAC84eqI0TWNI2ofBP+8YlhF0wcP3JUWytZ4YX98P7q4e66ItxldxGiXfi1DHpvM4
+	b8SmAQrtKc5iZab4Mv4hi97tE7L5hwNR/qV/ZaSFQ4DZShbl0Dh7ms1Q078nNKT+8y0W2CFwcpZ
+	5Ox2Kw7E=
+X-Received: by 2002:a05:620a:4591:b0:93e:5060:f929 with SMTP id af79cd13be357-949ba9b64d9mr6709455385a.19.1796133281824;
+        Tue, 01 Dec 2026 05:54:41 -0800 (PST)
 Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7889f8absm304792731cf.27.2026.12.01.05.52.49
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb4219c4sm2840947585a.41.2026.12.01.05.54.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:52:51 -0800 (PST)
+        Tue, 01 Dec 2026 05:54:41 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,8 +91,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 17/32] mm/memory: drop the swap device ref before
- do_wp_page()
+Subject: Re: [PATCH 20/32] mm/migrate_device: don't collect secretmem pages
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 To: "David Hildenbrand (Arm)" <david@kernel.org>
 Cc: Hugh Dickins <hughd@google.com>, 
@@ -141,50 +140,42 @@ Cc: Hugh Dickins <hughd@google.com>,
  linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
  linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
  Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261129-fixes_core_3-v1-17-f66094116801@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-20-f66094116801@kernel.org>
 References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-17-f66094116801@kernel.org>
-Date: Tue, 01 Dec 2026 08:52:48 -0500
-Message-Id: <179613316879.412063.5173966058931866821.b4-reply@b4>
+ <20261129-fixes_core_3-v1-20-f66094116801@kernel.org>
+Date: Tue, 01 Dec 2026 08:54:39 -0500
+Message-Id: <179613327963.412063.14270849401121185844.b4-reply@b4>
 X-Mailer: b4 0.17-dev
 
 On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
 > From: Chris Mason <mason@kernel.org>
 > 
-> swapoff kills si->users and waits for the last put_swap_device() with
-> wait_for_completion(). do_swap_page() currently holds its reference to the
-> swap device until it returns to the caller. If it ends up calling into
-> do_wp_page() and triggers uffd-wp, we will sleep in handle_userfault()
-> until the user space handler has processed the event and woken up the
-> thread:
+> secretmem folios are removed from the directmap. GUP refuses secretmem
+> VMAs for that reason, but migrate_vma_setup() hands out secretmem folios
+> to drivers.
 > 
->     do_swap_page()                 swapoff
->     ==============                 =======
->     get_swap_device()
->     set_ptes()
->     folio_unlock()
->     do_wp_page()
->       handle_userfault()
->         schedule()
->                                    try_to_unuse() returns 0
->                                    percpu_ref_kill(&p->users)
->                                    wait_for_completion(&p->comp)
->     put_swap_device()
+> Consequently, drivers that are not aware of this might access these
+> folios through the directmap, resulting in a kernel page fault. For
+> example, test_hmm copies the folio content using copy_highpage(), and
+> nouveau and amdkfd use dma_map_page(), where swiotlb bounce buffering
+> reads the folio through the directmap.
 > 
-> Consequently, swapoff hangs until the user space handler resolves the
-> fault.
+> Note that migrate_vma_pages() refuses to migrate file folios to device
+> memory, but only after the driver already copied the folio content.
 > 
-> Let's fix it by dropping the swap device reference before calling
-> do_wp_page().
+> Let's fix it by not collecting secretmem folios in migrate_vma_setup(),
+> just like GUP refuses them.
 > 
-> This has medium urgency, as an unprivileged process can make swapoff hang
-> for as long as it likes, using a UFFD_USER_MODE_ONLY userfaultfd.
+> This has low urgency, as it requires a driver to migrate secretmem to
+> device memory.
 > 
-> Fixes: 2799e77529c2 ("swap: fix do_swap_page() race with swapoff")
+> Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: minor code cleanups, adjust comment and description ]
+> [ david: adjust description and comment ]
 > Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+
+tested with test_hmm.c and produced an Oops - enoent after the fix
 
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
