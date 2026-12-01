@@ -1,89 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796119064;
-	b=AXaesz1mfvXMbfFuVjTzqbCczJ88u2peij6PADrj6w/uN9QUECHPZ9ME4zV/Vaww9xdK
-	 nCKnZoBXBowzZreBam3oj1vaApx3gjI0ByNeuuOn0gwh3t7/Fq4DfFD/okr0QY9T80lUQ
-	 b+rmEiADUTPNUHu+Ax3m9xvqea1RD+1pMnem3vMQxMk6p2yQuGv4YrNETHjs4pweeUcUi
-	 FqNhV+21EYnms/X04EN51bWeL+xbuEKMGRqOSOykhEuyrGXn1OCqrL1qCLtqdleOUwiSH
-	 0yQO2yORb0do+fwVigE616fwquiplO+nXhBfwSAmwXSvEWPVoYE+bF3EFfRwqLJbuEQ==
+	t=1796119063;
+	b=ncV1tELHHk6Dzbun5gcbsdljFeUxymBn8kzZk71Bp+EznoUx0FtpHAbphYl4DcxmX575
+	 Me2cugcZoij1igiUIAF9tQ3cvTYzaSiCZgA/i2iqhhY23P4U9whIqNQBBv9ymJOwkewwV
+	 lknjBJJiQzS1DFlIdYCqcOQQpLtqoaA6c0p60Y05dCo1SMBwmEEonb1MDxySE/0p3Hz+P
+	 2vrLNsstT3upJRySc0IvKyNwXlAcaMYOV/1sVk/Ktb2xOgpiepJRGogRF24L7dnfg5zt8
+	 hBcqCwqT7u5MqjAW0ZVKgbKcNgFyJqtc38vp5qU90i5Zsx3qwxpwev1LXCAl21FxP2Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119064;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=rru2hvclvxzehdRqUgbjHD8hKOisGwBMsHx32y/upjA=;
-	b=DZ/aEZFRjQJA9Wm1UHOgHGa52smYUz1Lj4Y5BTkPIN1PKFTEzD/7l9S3Bv/Tpoc3t/BS
-	 +0NDUS0LLNrdnXdNfqB3Or357OHPSD3YxIgX6V1J5UcE4TZ6yi5rowBsfC9xKoXz5AV7S
-	 VT0kiI0aUKKjsj9W0RgmLYQQOivaUOcZKcyfMJ7dnkVNa+qScaZMndgTE3wKCouzJPuna
-	 GpfpCk6XwAtKDLStvcM6HWerWuTwqqUb/pcKdHzN9qzuXQw2rtTowMLP2AJbTTJA1K3ZB
-	 wK255D8DcIznsusfTUv/4XHVA3aU7Rveb01fx3FIItcmba92lfyk2bMVc/ut4PlAInw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119063;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8YvNODrt4+xuW1kAXdKXb5RceDTCSvK2z0vF/0ZMEZs=;
+	b=oQ98m9/HIuYuQWFSHlRaw3KHKMm2yXZx5HTCiBcFR5drXRems2mCDHMHfbiiYGbAmouY
+	 D3wVu74HWOUOOCdNjKSEWEMn6lIMVrRtWYeIM71DWNYMhsa9mD38UoofaXJ5LzJKfuYeZ
+	 xFxizdPxrEXHdD+Wchoe+QUPdZONhLKy0So2Rvyk+1fdfOw4+GqUv7Vz+nqUXd7Xmjahy
+	 ylDK1IOEDoHJr6w1PKdIZYlyemUiDvF14KWbaQwWo5vjbaDIZOQ/4Gn/98Wv7Q2C6K9Vl
+	 D7LX0oPMFtcXtbyPOWOsbxkNPkxgbquuO5FZWJyyHpIIZ3TB6vKSywkGLGnJyD/yumw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LIk2kO1K;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0p7dg1n;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DCAF606A31A;
-	Tue,  1 Dec 2026 09:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DCAF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D0BB606A320;
+	Tue,  1 Dec 2026 09:57:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LIk2kO1K
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id DE7F4201010;
-	Tue, 01 Dec 2026 10:57:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796119060;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rru2hvclvxzehdRqUgbjHD8hKOisGwBMsHx32y/upjA=;
-	b=LIk2kO1KN6nWioeT39PH8kwU6+WGIw0717kCPWkPIvvDQMIAIjT8uOldaxVHF3TLblglFx
-	/diS8sEKQmXW6GSY5SYgCvwI4F/Pnpsl//VFuijpxdeYXesrSIb7c3CR9NiOhmn4S/hyf+
-	Q3ByuZ3HUDLOBy7uqrea1YjlvdrfWz0MG0SE1mg1WRq9g+J5CIIljVthCEF0opAZXDzf4h
-	Dsrz5urKB2pYEwGrm5C3J200nBlH/aeznYmYBA4dstw83d85fT22cPDdufdwnoASeFHSbJ
-	HQr3ehFpoms9c6qlWwQzW6hclaMJ44vgmsW4zkIb5EKh0XqAFt9isA5UitBWnw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796119060;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=rru2hvclvxzehdRqUgbjHD8hKOisGwBMsHx32y/upjA=;
-	b=gCfS9BEcxwWT6H6nicpJ35EV7310jwV+BmwgQdu3qgQDGwcWFylkPVVM5ASnWvzp/KDkCg
-	hColI42hzwmLlKhvr1UHhXGFKWkCPnEgnh/rJgz66fMerXPoV+jmym3PlM2Tpi+92NwZ8G
-	g9NWeyLImv69ZTO87NeFU9A+cKaU3ZhMZnB8lzm1yIY3ZupHFCZZum0KiLZGkA4X1zDQPo
-	K+lYsLsTyERlFKPlbKAzSdxq9V3TGCZOuEW9jEaBMqSKqndTFbLEyqtcmOvPMAVGq3EgxV
-	jy6scW+czUUTsLisqBdj0eyPZh/fDfDB1i484qqhNPRXUTSJI0Dl2a0F7zbhkQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796119060; a=rsa-sha256;
-	cv=none;
-	b=FJlykpFGMY64VGIAGACodLiofKIwnbL6q5DO5bYkTpWJNyh5COWMxF5th9Yc6PptPqC1cR
-	mJzG/O/Xjq042zM/rIcxp3qAEAayIFpzIPcCla9fjyhJCGBLF6wvRQxnFD/yge1NJnJUJK
-	dG2/xQYqMY4exLYzD3AlltMiNkija+O/XJfdnOusCAjIHqM5OeFDepNXq81Qh0R6l2di5M
-	Z0Ua4a+MZH3z/czIpK3LNG4UOsJNCK2XEmrzkOQqxqm7hxifnCPv/ajI+0ZqFcJx29nXqB
-	Xhhq2ykZpg6SQkMGzaySvB8St7976APQhghadXAohy+0KIynRpsKUMQWQtDkAg==
-Message-ID: <63bac83829bb0662340d044a19e4d79cb457a9f6.camel@pengutronix.de>
-Subject: Re: [PATCH] reset: core: translate GPIO specifier via of_xlate for
- reset GPIO devices
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Pufan Jin <cyan2254650260@gmail.com>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, Linus Walleij
-	 <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>
-Date: Tue, 01 Dec 2026 10:57:40 +0100
-In-Reply-To: <20261128165814.740455-1-cyan2254650260@gmail.com>
-References: <20261128165814.740455-1-cyan2254650260@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0p7dg1n
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796119063;
+	b=DUn/JKz/Owh8UNZV1iqI0slKha8iaNuFPQBdHDszMT4i0IXMPtM2zabdCmNXkImg+5yp
+	 YxtsGBg/5c24taU5XIFdfj5mVPH1cXJural7Zcn2xc4L84lCODUWVl9cqKl3QQMofxJkP
+	 +DAD1aLlaeiCQpfxmHI7dTyFCAlcDDZOU+eUB/sspiTNMR0C4h2e66xQfPyZnWjQFovXB
+	 awt0jDeM6w874KO8f5AfI8HUCogD0+D/FrUNRTP7lfoQiSF+D/BOqAL8wULq+D5MAZzLV
+	 srEXJnJOxCtZuOpPcqtpGEcCh7YL1FCuwz7sqF7xrQ4qM+OUz0kHBjW7D5pF9T6Czjw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796119063;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8YvNODrt4+xuW1kAXdKXb5RceDTCSvK2z0vF/0ZMEZs=;
+	b=RPDI0xx5BSMBI/sz90HRu5k02pXHIgsCPREgQwhvvt6ILkr+vaJzHwk/FQEFz7RPSrUl
+	 BtY7Rlf24KnzAQFCrqFUXn5FnvlbXVo/rwojluInssExP27fxtdaDYnvxrBe4Um6S9fYV
+	 e2Cfod42/PTEyzDEbtceHds/ApJMT6heX+qdIpVGOrM81bDIRoAXRPLnHmjCaJG0X+rpr
+	 ig/QOZfduM0Nigij2NdxmmWLwaAL1SAsyaT6b42amroMz+4EKY3ZT3Vsh9BlwHwB5kPre
+	 SY+ItEUV9YTem3vREeQU/k0fauJVr0BnpMfDCgP8vRPqpmItiSRxac5uixFg6nCtYsQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C3AB51F00897;
+	Tue,  1 Dec 2026 09:57:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796119063;
+	bh=8YvNODrt4+xuW1kAXdKXb5RceDTCSvK2z0vF/0ZMEZs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=h0p7dg1nhKQryR2Lv+IHisIGBtj5bYNj9coRuRT3c+G2SjU/7OWgMYGPOX/lyyrm8
+	 QGqjvK3RXBlHzoxgjjR7vxaclkciqhvTJdVDjRY+pgVLp4N/cJrFpS6X8xLNUM9S8u
+	 T8Nm/pqreonGqAqAarUV03Eaw3lH+q180c9sNzZW9bOLgu+NPe2oUF+U1ghsxvgHGj
+	 f3bsF6HLdj21pZkdb4D5vgaAdzW7Vg5fpP5BBh1VKiTk/vMpGcwp9eRp+S128jrffN
+	 GJmdzg3THTaJvVu/wbShUKv/8i8M17NW1xz6bdHoj75KbnVg6+JywegbHhaqypqa8L
+	 8TVh9s9KvAPxQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5215E4ECC8;
+	Tue,  1 Dec 2026 09:57:42 +0000 (UTC)
+From: Mateo Amado Ares via B4 Relay <devnull+mateoamadoares.gmail.com@kernel.org>
+Date: Tue, 01 Dec 2026 10:57:42 +0100
+Subject: [PATCH v3] media: amd: isp4: keep the subdev format when a stream
+ stops
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,105 +83,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-isp4-start-stream-deadlock-v3-1-21b41d0448d7@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42QzU7EIBSFX6VhLRMuBUobY+Y9jAsolxl0+iMwj
+ WYy7y5tF7pSNyQnufm+w7mRhDFgIl11IxGXkMI0llA/VKQ/m/GENLiSCWdcAdSMhjQLmrKJubw
+ RzUAdGneZ+jfKNAoODi1oIAUwR/ThY4M/v+w5Xe0r9nklrhfnkPIUPzf7Auvdv0QLUEZb66VRS
+ jTo2+NpMOFy6KeBrKKFf6M4g19RnAJtUEmBGpCL+ifqvpeO+H4tw+T9J2TAlMw2TFc9bg7G9R9
+ 1gVpjnWa8qUHo4xynPI2HAZ/WFaxJSItwCLmrPCrvtZNONbJn0LS1bT2T4EAxKZ0TxjSSC1Ha3
+ b8AApVZ2L4BAAA=
+X-Change-ID: 20261130-isp4-start-stream-deadlock-08e421deb181
+To: Bin Du <bin.du@amd.com>, Nirujogi Pratap <pratap.nirujogi@amd.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Sultan Alsawaf <sultan@kerneltoast.com>, 
+ Mario Limonciello <superm1@kernel.org>, linux-media@vger.kernel.org, 
+ stable@vger.kernel.org, Mateo Amado Ares <mateoamadoares@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796119061; l=3280;
+ i=mateoamadoares@gmail.com; s=20261130; h=from:subject:message-id;
+ bh=VJ6F4FHeuXIpKHNFCEmLAsFuxfK5VS/tbfvPaTK5leg=;
+ b=bsqda/1XH5FjkfB45P1xm3hSNiZ8+Ulx6hMQ63gD7E6L5DN44mAhIpnhc4tJnl5Xz+7bkohXu
+ /Kjp3E3DJ46BuLc/9fwMnZqznVbnbUXs/Om+RpmaPSf5c6xCdQoEiP7
+X-Developer-Key: i=mateoamadoares@gmail.com; a=ed25519;
+ pk=H39pWupQ8AzWlWDq2wp73pvcRDIYI/xM7zPT3ovEvos=
+X-Endpoint-Received: by B4 Relay for mateoamadoares@gmail.com/20261130 with
+ auth_id=1706
+X-Original-From: Mateo Amado Ares <mateoamadoares@gmail.com>
+Reply-To: mateoamadoares@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Cc: Linus, Bartosz
+From: Mateo Amado Ares <mateoamadoares@gmail.com>
 
-On So, 2026-11-29 at 00:58 +0800, Pufan Jin wrote:
-> In __reset_add_reset_gpio_device(), when parsing GPIO arguments from
-> firmware nodes, the code assigns:
->   offset =3D args->args[0];
->   flags =3D args->args[1];
->=20
-> However, this assumes a direct mapping between the devicetree GPIO
-> specifier argument and the driver's internal GPIO chip pin offset. While
-> this holds for controllers using the standard simple 2-cell binding,
-> it fails on GPIO controllers that implement a custom of_xlate() callback
-> (such as Tegra's tegra186-gpio, where GPIOs are addressed as
-> TEGRA186_MAIN_GPIO(port, pin)).
->=20
-> This leads to two issues on such platforms:
-> 1. Wrong pin assignment or lookup failure: Since args->args[0] is not
->    translated through chip->of_xlate, the GPIO hardware offset passed to
->    PROPERTY_ENTRY_GPIO() does not match the chip-relative pin offset,
->    causing the driver to request the wrong GPIO pin or fail with -EINVAL.
-> 2. Unparsed or corrupted flags: Devicetree GPIO flags are not parsed
->    through chip->of_xlate(), preventing drivers from translating or
->    validating custom cell flags.
->=20
-> Fix this by looking up the gpio_device from args->fwnode earlier,
-> retrieving its gpio_chip, and invoking chip->of_xlate() when the node is
-> an OF node. The resulting translated hardware offset and flags are then
-> used for subsequent reset-gpio device registration.
->=20
-> Fixes: c721f189e89c ("reset: Instantiate reset GPIO controller for shared=
- reset-gpios")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
-> ---
->  drivers/reset/core.c | 35 ++++++++++++++++++++++++++++++-----
->  1 file changed, 30 insertions(+), 5 deletions(-)
->=20
-> diff --git a/drivers/reset/core.c b/drivers/reset/core.c
-> index 1ae7ca1e8..ce524820b 100644
-> --- a/drivers/reset/core.c
-> +++ b/drivers/reset/core.c
-> @@ -1072,6 +1072,36 @@ static int __reset_add_reset_gpio_device(struct fw=
-node_handle *fwnode,
->  	offset =3D args->args[0];
->  	flags =3D args->args[1];
-> =20
-> +	struct gpio_device *gdev __free(gpio_device_put) =3D
-> +			gpio_device_find_by_fwnode(args->fwnode);
-> +	if (!gdev)
-> +		return -EPROBE_DEFER;
-> +
-> +#if IS_ENABLED(CONFIG_OF_GPIO)
-> +	if (is_of_node(args->fwnode)) {
-> +		struct gpio_chip *chip =3D gpio_device_get_chip(gdev);
-> +
-> +		if (chip && chip->of_xlate) {
+isp4sd_uninit_stream() clears the subdev pad format when a stream stops,
+but the video node only sets it at probe and on VIDIOC_S_FMT. Restarting
+a stream without S_FMT, which Chromium does during video calls, then
+fails:
 
-Please, not more poking into gpiolib-of internals.
+  amd_isp_capture amd_isp_capture: fail to get out prop
+  amd_isp_capture amd_isp_capture: fail to setup output
 
-This should be a function in gpiolib and also address the TODO above
-(#gpio-cells > 2) and the FIXME below (GPIO flag matching).
+Keep the format across stream stop.
 
-> +			struct of_phandle_args of_args;
-> +			u32 of_flags =3D flags;
-> +			unsigned int i;
-> +			int xlate_ret;
-> +
-> +			of_args.np =3D to_of_node(args->fwnode);
-> +			of_args.args_count =3D args->nargs;
-> +			for (i =3D 0; i < args->nargs; i++)
-> +				of_args.args[i] =3D args->args[i];
-> +
-> +			xlate_ret =3D chip->of_xlate(chip, &of_args, &of_flags);
-> +			if (xlate_ret < 0)
-> +				return xlate_ret;
-> +
-> +			offset =3D xlate_ret;
-> +			flags =3D of_flags;
-> +		}
-> +	}
-> +#endif
-> +
->  	/*
->  	 * Later we map GPIO flags between OF and Linux, however not all
->  	 * constants from include/dt-bindings/gpio/gpio.h and
-> @@ -1086,11 +1116,6 @@ static int __reset_add_reset_gpio_device(struct fw=
-node_handle *fwnode,
->  		return -EINVAL;
->  	}
-> =20
-> -	struct gpio_device *gdev __free(gpio_device_put) =3D
-> -			gpio_device_find_by_fwnode(args->fwnode);
-> -	if (!gdev)
-> -		return -EPROBE_DEFER;
-> -
->  	guard(mutex)(&reset_gpio_lookup_mutex);
-> =20
->  	list_for_each_entry(rgpio_dev, &reset_gpio_lookup_list, list) {
+Fixes: 4e5e7a7ddb4a ("media: platform: amd: isp4 subdev and firmware loading handling added")
+Cc: stable@vger.kernel.org
+Suggested-by: Bin Du <bin.du@amd.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Mateo Amado Ares <mateoamadoares@gmail.com>
+---
+Based on Caspar's deadlock fix [1].
 
-regards
-Philipp
+Tested on an HP ZBook Ultra G1a with v7.3.6 plus [1]: STREAMOFF/STREAMON
+without S_FMT now streams frames instead of failing. v3 only drops the
+unused parameters and was build-tested.
+
+Changes in v3:
+- Drop the unused state and pad parameters of isp4sd_uninit_stream()
+  (Bin).
+- Rebase on [1].
+- Link to v2: https://lore.kernel.org/r/20261201-isp4-start-stream-deadlock-v2-1-7e654e81e243@gmail.com
+
+Changes in v2:
+- Drop patch 1, a duplicate of [1].
+- Keep the format on stream stop instead of setting it on every start
+  (Bin).
+- Link to v1: https://lore.kernel.org/r/20261130-isp4-start-stream-deadlock-v1-0-9bf5a6647ef9@gmail.com
+
+[1] https://lore.kernel.org/all/20261028-isp4-start-stream-deadlock-v1-1-babd80273148@proton.me/
+---
+ drivers/media/platform/amd/isp4/isp4_subdev.c | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/media/platform/amd/isp4/isp4_subdev.c b/drivers/media/platform/amd/isp4/isp4_subdev.c
+index 08512f060..a72d265cd 100644
+--- a/drivers/media/platform/amd/isp4/isp4_subdev.c
++++ b/drivers/media/platform/amd/isp4/isp4_subdev.c
+@@ -348,21 +348,11 @@ static int isp4sd_init_stream(struct isp4_subdev *isp_subdev)
+ 	return 0;
+ }
+ 
+-static void isp4sd_uninit_stream(struct isp4_subdev *isp_subdev,
+-				 struct v4l2_subdev_state *state, u32 pad)
++static void isp4sd_uninit_stream(struct isp4_subdev *isp_subdev)
+ {
+ 	struct isp4sd_sensor_info *sensor_info = &isp_subdev->sensor_info;
+ 	struct isp4sd_output_info *output_info = &sensor_info->output_info;
+ 	struct isp4_interface *ispif = &isp_subdev->ispif;
+-	struct v4l2_mbus_framefmt *format;
+-
+-	format = v4l2_subdev_state_get_format(state, pad, 0);
+-	if (!format) {
+-		dev_err(isp_subdev->dev, "fail to get v4l2 format\n");
+-	} else {
+-		memset(format, 0, sizeof(*format));
+-		format->code = MEDIA_BUS_FMT_YUYV8_1_5X8;
+-	}
+ 
+ 	isp4if_clear_bufq(ispif);
+ 	isp4if_clear_cmdq(ispif);
+@@ -785,7 +775,7 @@ static void __isp4sd_stop_stream(struct isp4_subdev *isp_subdev,
+ 			dev_dbg(dev, "wait stop stream suc\n");
+ 	}
+ 
+-	isp4sd_uninit_stream(isp_subdev, state, pad);
++	isp4sd_uninit_stream(isp_subdev);
+ }
+ 
+ static int isp4sd_stop_stream(struct isp4_subdev *isp_subdev,
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261130-isp4-start-stream-deadlock-08e421deb181
+prerequisite-message-id: <20261028-isp4-start-stream-deadlock-v1-1-babd80273148@proton.me>
+prerequisite-patch-id: c6e32b46d8f414f9ca7d03294132efc76dfd3391
+
+Best regards,
+--  
+Mateo Amado Ares <mateoamadoares@gmail.com>
+
+
