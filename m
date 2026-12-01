@@ -1,45 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120502;
-	b=Bq+XF/3/H2dHC898fSsGzR3FVorlGi8o7iLnBug8L0bVmUX4bWdb7TywAiOs8VAB7TlK
-	 nUoWU6v9JWkLU+1IpyrvrV13ipf2a/YD6uKGm7t5SHmP8NLsVBcUmXtZhxyaySAm8DNAm
-	 W+CZ4aD86gAxn3TLr0mje6utIp0t19nvZ79fHslJXiRyIde9KvRaWkY0mKqeMilPNfpsN
-	 SdQporRclAAnMh2SxYvMRqbFsC7Yma34MwzyCd3986IWUwwN5CMGQheb0pVqAACkCW7yL
-	 znxDe/uhbJEkuVY4HsmatKstDRgkT4bfSLtMyS4mCHR3C+AYsES91eTkax5IDUGxv8A==
+	t=1796120526;
+	b=unlBvBqElEbWYUg9rMHx7ngy3Py1pXuHyl4vCutyEykfeoSFLFIjp2LHyfTMHlmOxtDb
+	 16uuPrRGY92ywgk9VvRmjI+KgoImH9WoZLbBU/pF3TFjk46SoA8lKwaq0Rtg4fo0Us1fG
+	 bUpPvOZftp8t6YABEVuw1omzPhnFZGXzVQVFr0saGLAXLfc0icffow2gbTNZzmqR1uwXx
+	 1bj5F4z8zzIOramHswvUqN7O7YI7y1DpKCm8i5LV9A3gQZwpyNUzBnIKVVb8riInOsJCl
+	 5MBmOqAwdFkoEVuwQ6c7M+SB6V76eg/Vl8WGkgwJdhN66KKZCUWLChmSGAdbbfJbJvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120502;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=vno6Hfboyo72WeeFkMTfNw3brD3JZ/uzmy+ZEBWieHc=;
-	b=BWgpZyG/EfwxviCM3XKinTCo/74HhmpH89sQpxAtXXO+kfINWhfYZWpaBPwJgW3Saf4H
-	 NNeeifx+kva6xfqawOoFJppAU613Mf9oSeIz9DDuemzeD/V5rTjvTwvAgn0tN/9XtQ0+s
-	 +W92JKMe03zD4RlgmtJFqR+1GNI7HEHiuPR+qFx3C+9QajY9X/khi0OYrqu9T8s60d1qr
-	 X+QX/8NIq5QwcvFeGQ5FdPkrJGUl0U+GLPnxfBWPsp/R5yOIE1260qqBZlD4bluQlMGFN
-	 LfNI/M5L7IKauYVPpb80fsEADB58CSdhJ3LMgZcpHmGAofVuFfjIzbUblOy3+OkXH6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120526;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LMQfDYnG1VddrcDyTtEXiKqqjPB6Vd2RXjG3wRciCiU=;
+	b=PCfQypgeAV2hHHVyDIOyyMcOQAYGuXQEdm3lu6QHo60OvMZxJbpoosV+l0xphrAU6Bty
+	 eSj3Lh5fndHdPAy6Py3f7KsWmsdPAzk9h/d16A5yE+D7z/Knc86VnfE8A8r1q48xlC1za
+	 Mla8bhluMA1w0hzZh+LR0d5rj7FJJosVbSNYJ1HQ7fKViZwqHRqGXgNlB6PaOTPIxnkrH
+	 WXG8Q1eFO+Yra60mzNJR+Zxwt7mxyQY/oJyM2Ysp7KAHZG63G1VZgkgi7eiAxM91QnMeY
+	 Zf6J+lbkXyXRcvtZt7jAteuF0Xk8mFvgtj0srmxFOi7rit57Cjv2T0JSh9rI29YofXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2Rv1LIu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=bwNyPgHG;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93791606A32E;
-	Tue,  1 Dec 2026 10:21:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4AE606A31A
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 10:22:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC4AE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a2Rv1LIu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1B91F0089A;
-	Tue,  1 Dec 2026 10:21:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120502;
-	bh=vno6Hfboyo72WeeFkMTfNw3brD3JZ/uzmy+ZEBWieHc=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=a2Rv1LIu/JlJB6zPJTHwwZCh+23I0e7aIltbNqfUzlDgvfvy8jOwM+dTVtBq2LkeV
-	 ZU+LFxPvuk4533IkX/cgo4ps6jsUmDHq9JJvIlVWRViJ8M7y2KBqKV8xZ4gVzz/Vys
-	 uX5lQ4Ojm72mmwvnKThINVhvo5ufatSlBIvGrHB1UiRYcf/1+YjPhr6ZhIOzgxVwwt
-	 ioY/Lsd6Sh+SnJKtutEiapUXvbFLWE2Rd6hz1W37VHY96yhthvai9OPCsb/cQHpCSP
-	 TXehqz9n23gct1btq/LsxdUcF+wzGEXCBD5dZ7PhgdA51MBsaPAiaU1Kn2wY1IexcQ
-	 uz6FeA78bObXA==
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=bwNyPgHG
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso142411335e9.1
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 02:22:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796120524; x=1796725324; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LMQfDYnG1VddrcDyTtEXiKqqjPB6Vd2RXjG3wRciCiU=;
+        b=bwNyPgHGJRFh3Feerxny9GaJjSfPCh7wBZZuE4uq5AX1rI1RG6sk36yOQ3JmpQOgl1
+         N5o2cH+CYIes3PXzRezouIXMa6L5f5DSECp3/XdvUaE28bHjvtsTlQOJo933BBQlxor1
+         2BLCvJSGMOZh+pdwsgIRUzadzgZAyo53tV6lfexOstILSwl1k+AfWnoF+7WYlbQahhMe
+         1bAakA/HTg9wXQLZK2+EklQpUAfo5omFMaCrF8jOp9yrYHWWEiycLEnbo2f4Jgso1nSY
+         U7Ykoz7wUbB9fcIxWeSeM1H7vs8ahpJcjoNhtvCtJknhNcYq6vQC0IF4J1qWnjQXyizt
+         scew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796120524; x=1796725324;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LMQfDYnG1VddrcDyTtEXiKqqjPB6Vd2RXjG3wRciCiU=;
+        b=07Dr9SQBofK5SJboroRLcLCVtkF6c4E2ktWYczjfCgaWc1yD7rLnL1Imu6v0PdZSlM
+         1Sn7XpIAcIy4SjJU0fJ75ge3dU3wX/C1I/Umt4GowJhRuNsI56HKJ16QhN/vsQAubhEk
+         Q3eX96jHDaJOdIPrZmJmNsJ49c3M40Kp5K407FRc72d1D0s4wLmiIysf7P2nupzXT6lt
+         F2NG581ub3Ojyk5uoU82wx1q8TP4qvwYg+j9dinlA3gltYPV1UgiYBBKQbcICIsH6Cwv
+         RjfelWjIra6ERrzlmEz80jibWc9RuZ6r4zyEWtMxfCXQZ/WWfYu7jamxNs5Sqs7QmM0x
+         HK1Q==
+X-Forwarded-Encrypted: i=1; AL+hErEAiuNLpk5Shwu/uadGezGckl+6+uXFlJvnJ6L+R5nLg7MdAuThFUZRUT1kkVu43nHBvv3y+ds=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9m4miU6HDP76j5lOjgP0jsEE63/2O0BBiLVbQZsq/fpzOR6Rlf
+	kYkTRcYx3MojrtO3Dg6yvPYF26oaKkaIruC4Kgcwe8lsmV5Q1fphwHL/RZ1+om3+dek=
+X-Gm-Gg: AZFdTZe9SJRUO10Kkncw81a5o2XbsKuJwQ5zvxtSTrBRDM3GfPNPA5WQUYEmfyViKh1
+	mbzJHrLcYrVlxDLN8JmL/Gl1n4v6Meo5zL+KkKtAJwe2bLTTESrzLyHBS4w8Xys/dGWioe9ApQj
+	4sWcwTsZT9DxCzzdEfp+8+aXGbH7MNHY/R+UqT+oxuCOcqijfCZ5Z0AFSSmWoC8Ak0cUQ0dDXop
+	C5zAK1aGkhn2S25qZ4nkPfVYjkrT8g0Tlm1yGF3hNlRl5nsJbKHEgCvMpe4f4+MXiFC7M0gPV/b
+	9mrCbE1PmFZwa7ca3J9bAYo+SJ3IObXPDb4bSddKAOWZPKeTww5Gq3ZBCMXc62ZITf9CG4/5Lnc
+	htYqISslDPNZ6pUnFq4i61TIcePFKKW4xd9H3y047cM2fxWEy/yQG1K8xqPKvAtdgjilQ3g8EcZ
+	ji5ndwDd03MDcQuHc1J8FAB0sgpEJllTjtq9PPbzXNawecpoBedW0eukXC5fEHQjBXgVx0d/NVh
+	6+/ojkgk2+mM5Xwm2+WlBI56qvqWlLXC908tx0E4VvTuljtyQP/n0yMAD0lpfmP5WoKJUS2ZPAl
+	8tQI4eJvmoWzevuuC686t1nfwbd2WDWb5r38LfQHB3qvgStEEtWsNWYriq6LAD/R6aaaBxc=
+X-Received: by 2002:a05:600c:a4b:b0:4a1:dade:f049 with SMTP id 5b1f17b1804b1-4bb88806292mr756804635e9.15.1796120524200;
+        Tue, 01 Dec 2026 02:22:04 -0800 (PST)
+Received: from ?IPV6:2a02:3033:283:5140:36b9:1786:9f13:ae3c? ([2a02:3033:283:5140:36b9:1786:9f13:ae3c])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb97e5356sm342149335e9.4.2026.12.01.02.22.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 02:22:03 -0800 (PST)
+Message-ID: <167bad89-c402-488b-af2d-24799cab1c2f@suse.com>
+Date: Tue, 1 Dec 2026 11:22:02 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -49,91 +92,38 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 3/3] media: qcom: iris: Skip register access in IRQ
- handler after power-off
-From: bod@kernel.org
-To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, 
- Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
- Hungyu Lin <dennylin0707@gmail.com>, 
- Stefan Schmidt <stefan.schmidt@linaro.org>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261120-fix-disable-irq-safely-v3-3-82f9561394cb@oss.qualcomm.com>
-References: <20261120-fix-disable-irq-safely-v3-0-82f9561394cb@oss.qualcomm.com>
- <20261120-fix-disable-irq-safely-v3-3-82f9561394cb@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 10:21:36 +0000
-Message-Id: <179612049621.1465785.10396053242614247680.b4-reply@b4>
-X-Mailer: b4 0.17-dev-cdd92
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2318; i=bod@kernel.org;
- h=from:subject:message-id; bh=RQsyPEDSHkPqu2yksehnCwGFEfC30pqBCA6CbvT1BZw=;
- b=owEBbQKS/ZANAwAKASJxO7Ohjcg6AcsmYgBrDp+wm6Br0ewyj+qST4qJLifCblEu5djwIT1WL
- Gaavw+ZWWqJAjMEAAEKAB0WIQTmk/sqq6Nt4Rerb7QicTuzoY3IOgUCaw6fsAAKCRAicTuzoY3I
- OlKHEACAIkYJTJx07mnX68kW7oH4RP1jetIuGZj+RDrK+8djiZ5pDYh7DejvNHDmjHVmqizsPXa
- ODtSr2hc/3ajcNPYdbGhuZM16xiNCfNXrDHrBZ6b9PohzG6EvMzDRPmRUZqSDVibM2Ri3OxTRlk
- XIf+T8UrphcyUkmdPuUz/vYofzhntB9rvee2y8n5FIwn2qZCX3f576c/Biv2LgKpqj95z01OezI
- vuHHyMsEbU/qfujO4W3+CSpDxb9fxEO9xGNivHjlN9yKUe6BMFh9n2AXzpmI/54xhdgMHB+u4vC
- 4WMe/uVsZrNB9AuxFO8AsMJxJCMZX1C5TSUnNSbmc0exJ0UUO97ds/MOx18S3RMhU7+pvqUSb96
- AcbCPDUHs11YyC9OPXgClw+1kikmhY2URK2ilf4ajnIrAqk6sst01opXTuukbGq8Vx+lkU14CYK
- XaCQCDui0fKdMJxUWAvJ+jioG6Hnt0B6lSXKtTYu8G9m3l8VCXgAwnYgzLORr3xo2ayj7YBBnvf
- nVXXtP7VWufF3Rj4rZ9TrEc3FOzCJY/3KdFfoUFbLKZ+WuoHv4iJ3smeytFJgfwCnZ7gYj5nKzf
- rvN6yMPxuymkD3bOnH7MnuTXVcG1DY7DHs7n7K6KjYGdBSN8csdHMOOx/Os8VoDHSEFppqnTjFh
- /GddBU28SiUF0sw==
-X-Developer-Key: i=bod@kernel.org; a=openpgp;
- fpr=E693FB2AABA36DE117AB6FB422713BB3A18DC83A
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] USB: cdc-acm: restore the line coding after a
+ reset-resume
+To: Piotr Kubik <piotr@kubik.pl>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Francesco Lavra <francescolavra@interfree.it>, stable@vger.kernel.org
+References: <20261120171809.1494779-1-piotr@kubik.pl>
+ <51674f53-673c-4115-af66-c0fae252fcd3@suse.com>
+ <76f74f5f-11c5-4a25-839e-f3c5f0273c68@kubik.pl>
+Content-Language: en-US
+From: Oliver Neukum <oneukum@suse.com>
+In-Reply-To: <76f74f5f-11c5-4a25-839e-f3c5f0273c68@kubik.pl>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-20 13:12 +0530, Vishnu Reddy wrote:
-> The threaded IRQ handler reads and clears the interrupt registers
-> under core->lock. Power-off disables the IRQ without waiting for a
-> queued handler. If the handler is woken and queued around the same
-> time power-off is entered, it runs after the VPU is powered down and
-> accesses the registers of powered-off hardware.
-> 
-> disable_irq() cannot be used to wait for the handler. The caller of
-> power-off holds core->lock and blocks in disable_irq() waiting for the
-> handler, while the handler blocks waiting for core->lock.
-> 
-> Track the power state in core->powered, which power-on and power-off
-> change under core->lock. The handler checks it after taking the lock
-> and returns without touching the hardware when the VPU is off.
-> 
-> Fixes: bb8a95aa038e ("media: iris: implement power management")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
-> ---
->  drivers/media/platform/qcom/iris/iris_core.h       | 2 ++
->  drivers/media/platform/qcom/iris/iris_hfi_common.c | 6 ++++++
->  drivers/media/platform/qcom/iris/iris_vpu_common.c | 2 ++
->  3 files changed, 10 insertions(+)
-> 
-> diff --git a/drivers/media/platform/qcom/iris/iris_core.h b/drivers/media/platform/qcom/iris/iris_core.h
-> index 468ccb551ec3..ca1a55bec334 100644
-> --- a/drivers/media/platform/qcom/iris/iris_core.h
-> +++ b/drivers/media/platform/qcom/iris/iris_core.h
-> @@ -70,6 +70,7 @@ struct qcom_ubwc_cfg_data;
->   * @message_queue: shared interface queue to receive responses from firmware
->   * @debug_queue: shared interface queue to receive debug info from firmware
->   * @lock: a lock for this strucure
-> + * @powered: VPU is powered on, protected by @lock
->   * @wdt_irq_disabled: IRQ was disabled by the handler on a watchdog interrupt
->   * @response_packet: a pointer to response packet from fw to driver
->   * @header_id: id of packet header
-> @@ -117,6 +118,7 @@ struct iris_core {
->  	struct iris_iface_q_info		message_queue;
->  	struct iris_iface_q_info		debug_queue;
->  	struct mutex				lock; /* lock for core related operations */
-> +	bool					powered;
 
-Instead of adding flags the thing to do is rework the watchdog
-disable/enable/mask logic so the flags aren't necessary.
----
-bod
+
+On 30.11.26 20:34, Piotr Kubik wrote:
+
+> To keep the driver consistent, I can add a macro next to
+> acm_set_line(), something like:
+> 
+> #define __acm_set_line(acm, line) \
+>      __acm_ctrl_msg(acm, USB_CDC_REQ_SET_LINE_CODING, 0, line, sizeof *(line))
+> 
+> and use it in acm_reset_resume(). Is that fine with you?
+Hi,
+
+that is an excellent suggestion. Thank you for keeping the driver
+consistent. Could you send a patch?
+
+	Regards
+		Oliver
 
