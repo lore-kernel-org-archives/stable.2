@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796116073;
-	b=SKASDHWFYwpx8h4gbaPznpseFa40qUrXX+7Q0NqKAD2o2bwb5vmkiffpNH3hGD1+CjXY
-	 xBp7Q/MHuEnCWZnPcUoesM1+d+oFAK14C5FK0CuSR2HMRqRhPey2JqDZ8HDtvOIQRUH3f
-	 1OAHDXnnQpu+RIBNNt9gJY73kIbisbwL3+iVmzvXHdTdcwBxMq4yBdneXsV8wyHqrtcOJ
-	 Fg6biMlAA1Pt+0rCbHJCjj+4akMnFFnLi3X38O8jTLZTdsi+GM4yFzinTxY8bXkktOcwb
-	 yZp9C9/9yxStxp/12/MXJm1BoDOqXnxsVu6smwQEy/Ai4Ta6SgOptWxKESWVLMQDgnw==
+	t=1796116241;
+	b=K+Ji87cPLtoZ80vgj+Ae5cjYFkv8o14e14FjysXAuc9b4h4CZTyJqySaIfaRISN4wwvG
+	 vFEpQPx6bh7eo+cjguY6iGegpFCpBHI5A11Ofds3Tj8QA+mo/dwDoqvHMEXuLcLb8jOoF
+	 vrrFUa8GosWPK62BxuHWNDAZetS9UaRWlH5D3b+8B99GWtEH9G4+m60Vf8j+wedpS4sl9
+	 BVgIMo4eB551++m/sMLe4t5oBg5FrnSOG/5bnbfE3dIxhY0gyrcE+KXCW7pR2OMSVyd0s
+	 S8GxjsQn981y81ZXymDRbB8nMg5zA5C9Jk/3slJ17odgPTpRUfjbPWGr6VkUDfPK9pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116073;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116241;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=cwyq1YWoInl47h8Zj1hn7WOrq3pbY6gohxk+30GybL4=;
-	b=Ym2c4i59yaNUTUaSR/YylNEUxXwVLBRf2pR/8jtcl4tI7nThNFitL1EzJoXfiittqk4j
-	 et9LeJNs++k0tDfpdYDpKJgue6OtyBhsnewCd+0Op5F9mcKtyo/7fzm8M1CvoR1V2RULL
-	 lJ2Or7qsqrL/yGqRQDBm3/rACVtUbRtImn2w2rOEKUCT/n52GvXRaoyEKZwCApjyVnHs2
-	 aV6nJFd0Vi9MJhvJe88Ce1GGw92iFYr3BLVQ9aveZia1BlNMKGDc4FNohLqPnetfEtteP
-	 VQi7Nj9Gt1WjV8pJhAqvDg2YYVagt6+cWZgvdtx1r6BBtfmmzGQHCd2m/hovxlgLAhQ==
+	bh=jtZf1I3dOhANNN6uCJa5hvEKLnpI6AQWpL4vAAFIpdE=;
+	b=MugZurkScPK4IS4X8sxg3rBLaNpihKEu8cs+WuMqIBT8WB5TVQcR/EfSQP7gnbefXOvM
+	 yqGaiWTSkd+q2Ld4IDhIqxNZOcXRmnyDTDNAjRSXSdfJUjUetOa2Vl8FxIjyqqi6Ner9a
+	 17fdO9D377AUSGpdzCJRpcpRvW38DiuXySWd5J8bExrRMoHg1ig5zK8y7MUki+1VBCXee
+	 Xxibh3ERU+hI2X2zel7JcwXTcyYVGugZ0GiW1aoh6mF1FpU016oG8FKJ5j08J8E30SMGY
+	 W5Lhh3a1JIt6Q0s00qYU6LC2c9eMB8DEjFgyDYafz4ViIOimkhcx5AK87n7kL7zjDxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kaihong.com;
-	spf=pass smtp.mailfrom=kaihong.com;
-	arc=none smtp.remote-ip=115.124.28.53
-Received: from out28-53.mail.aliyun.com (out28-53.mail.aliyun.com [115.124.28.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vlYC2XLZ;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E7F606A33A;
-	Tue,  1 Dec 2026 09:07:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1E7F606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kaihong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaihong.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.148943|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00221578-0.000296395-0.997488;FP=14793181350578554533|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=wangxiaolei01@kaihong.com;NM=1;PH=DS;RN=13;RT=13;SR=0;TI=SMTPD_---.kE5Vdku_1796116061;
-Received: from nj-vm-261.pxvirt.local(mailfrom:wangxiaolei01@kaihong.com fp:SMTPD_---.kE5Vdku_1796116061 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 17:07:43 +0800
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
-To: linusw@kernel.org,
-	florian.fainelli@broadcom.com,
-	bcm-kernel-feedback-list@broadcom.com,
-	daniel@dragonzap.com,
-	wangxiaolei01@kaihong.com,
-	iivanov@suse.de,
-	andrea.porta@suse.com,
-	phil@raspberrypi.com
-Cc: linux-gpio@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B18606A320
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 09:10:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2B18606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vlYC2XLZ
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso141460455e9.1
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 01:10:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796116239; x=1796721039; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jtZf1I3dOhANNN6uCJa5hvEKLnpI6AQWpL4vAAFIpdE=;
+        b=vlYC2XLZqp3GR+ABRV42XcHXM9Nu7xEcSrFrDArMlOAq8FbVlJLk0JR2mpkHZeh14m
+         lbKZFk206lFG5OEQlOiO94gqUgZNOsgJqhDa9vNqT8loBFiVm3v6eijCDoxlp4c6B1fH
+         kdQFoZT28BjwwXGsQU7TonkET5MPsb9VX2DZDF3b5AsJURBqIvx0Tl1tRjnhtqbvmATN
+         1BUkkMLGLKntPAv99pTJwnf+ATFjfHC5g5CFu/uk/9KlVZr48svrqqkYj7TaQr3Wltts
+         oZmxitkZ8TRQbySvySystLcrrYKiNq4KWzw30VyhtdfyZssGjrYCeseArmYuV2trhecN
+         cF6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796116239; x=1796721039;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jtZf1I3dOhANNN6uCJa5hvEKLnpI6AQWpL4vAAFIpdE=;
+        b=Wnd2RqMOhjIIjdyG2AN7z+DyLsGdEIqvc4APFYNcQDHrLKR3ZiiJmCVLs5gvrkSVtA
+         jbyL3/szKBTyIxb7A8w5IA+yyZ4uBet9V+xVSfXj1U9sD7MEiOFxt0n1rn5jQ7DUsLxU
+         3mgMVmmCaXZPIAt5c4A4ctF7cU6EyfUlsKj6gWc4lQQztrcvwRr24sQoOpKTi0WZF2C0
+         owAn7cnm/xlfwilveDKhUY02zkldiZ709vlybZMwtY2Pn98KBSuFbg4RiswoeEIo8tYT
+         xnS7hY74PJDUZU8QPvmXhe3GGrOwL1JHzLG0BiJ4Vp55TFGnMyfSFjpNuWcY2/ZbheuV
+         6dEw==
+X-Forwarded-Encrypted: i=1; AL+hErHFKStoALABwiDXNOlpqLOCsP+18PqxJjFUc3Rokk3vPzAvh5DvsfYch1OLn42a49vzQNTGjCA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2P3ab+h9I7ot5zDFonHjFvf/74FSWfdplnSdHimX33hiYiAM7
+	h1gs+sRm0cAcUd2dfvUZJlDFqF/pWgqslZyj8AXWdxOx2ZRvOTVECwpg
+X-Gm-Gg: AZFdTZdPrBO9+aAWpQiH2J60DTxKi4700Myb+clan7/5MQeZO7NdStEHMSTiUQM08US
+	9YpbTVcZSEaHN/52M05Q7xbc9mXtHDaR6hncvqCWbo7qwvtNExvxuv3MK2iGRTfMijmXZgt18AP
+	4yV5ImBKXzbSawUHHe1kC/eNd+xr4mY9lZbGQQYI2fdKIwYDxNQvLPYMzZMwMnd6qhZqSAT3Qjk
+	r42T4jh3JQ2rmPfYmWmtwvTG8DysDty64ZAXkQWOt+sThL6ziiH2E35XlxqXZRRIEbpWzZJ+Vyk
+	suq+vk5D7YOd4+MDeUHwxfHbznMgxai/qxYYG5oM8l7IXcoKZSJ9O/yF0NPC+gxymDR/583tEyU
+	zBSJXRq0a3Gg2pnz/QhK5v27ecJNkyC+31ICA93yf6m3yDTdkjvFKeXIT13gthgRySuxC0H1MeY
+	ou1bseP7Jpw2kL/vCj+W8xjL2zTHwHSlnWiLfU8ccgD5wUv0UvDt5mpPaOTjFsRggk6bDIAuRQY
+	5V4PNmf+Aq0gDUhypaPtlctPgib9JLY/thKnXqS8/NtGQSz3qGZZHFdyPxYHHq/PjmlwF17xwru
+	7g3KUEgiBdMwCPJC2Tb0TgYrPkcxAWcQudffErNX5wlEMiVq6L10BURs
+X-Received: by 2002:a05:600c:4755:b0:4bb:7033:de79 with SMTP id 5b1f17b1804b1-4bb8881dd02mr756341205e9.35.1796116238612;
+        Tue, 01 Dec 2026 01:10:38 -0800 (PST)
+Received: from ingenieria31.oficinasStQ.local ([79.116.4.158])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8533579csm846922165e9.2.2026.12.01.01.10.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 01:10:38 -0800 (PST)
+From: =?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>
+To: Jyri Sarha <jyri.sarha@iki.fi>,
+	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] pinctrl: rp1: use pinctrl_utils_free_map() for map cleanup
-Date: Tue,  1 Dec 2026 09:07:17 +0000
-Message-Id: <20261201090717.2470936-3-wangxiaolei01@kaihong.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261201090717.2470936-1-wangxiaolei01@kaihong.com>
-References: <20261201090717.2470936-1-wangxiaolei01@kaihong.com>
+Subject: [PATCH] drm/tilcdc: Fix the driver data used in suspend and resume
+Date: Tue,  1 Dec 2026 10:10:36 +0100
+Message-Id: <20261201091036.230021-1-maximpedraza@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,67 +104,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rp1 driver open-codes a dt_free_map callback that frees the config
-arrays of pinctrl maps and the map array itself.  This duplicates
-pinctrl_utils_free_map(), which the pinctrl core already provides for
-exactly this purpose.
+The probe stores the driver private structure as driver data, but the
+suspend and resume callbacks read it back as a struct drm_device. Since
+the DRM device is embedded in the private structure, but not at its
+start, they pass a wrong pointer to drm_mode_config_helper_suspend() and
+drm_mode_config_helper_resume(), and suspend oopses:
 
-The local copy only handles CONFIGS_PIN maps.  Because the driver can
-delegate map creation to the generic pinconf DT parser, CONFIGS_GROUP
-maps may also be produced, and their config arrays would be leaked by
-the open-coded version.  The core helper handles both types, so using
-it removes the duplicate code and closes that leak at the same time.
+  Unable to handle kernel paging request at virtual address 3bd8be0c
 
-Fixes: e3ce7b897388 ("pinctrl: rp1: Implement RaspberryPi RP1 pinmux/pinconf support")
+Get the private structure and use the DRM device embedded in it.
+
+Fixes: 3301302060da ("drm/tilcdc: Modernize driver initialization and cleanup paths")
 Cc: stable@vger.kernel.org
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Màxim Pedraza Padilla <maximpedraza@gmail.com>
 ---
- drivers/pinctrl/pinctrl-rp1.c | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/tilcdc/tilcdc_drv.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pinctrl/pinctrl-rp1.c b/drivers/pinctrl/pinctrl-rp1.c
-index 99566a25ecb4..bf2c300eef29 100644
---- a/drivers/pinctrl/pinctrl-rp1.c
-+++ b/drivers/pinctrl/pinctrl-rp1.c
-@@ -1089,18 +1089,6 @@ static void rp1_pctl_pin_dbg_show(struct pinctrl_dev *pctldev,
- 		   irq, irq_type_names[pin->irq_type]);
- }
+diff --git a/drivers/gpu/drm/tilcdc/tilcdc_drv.c b/drivers/gpu/drm/tilcdc/tilcdc_drv.c
+index 1d6c9a423a41..e82cb2686c5f 100644
+--- a/drivers/gpu/drm/tilcdc/tilcdc_drv.c
++++ b/drivers/gpu/drm/tilcdc/tilcdc_drv.c
+@@ -235,7 +235,8 @@ static const struct drm_driver tilcdc_driver = {
  
--static void rp1_pctl_dt_free_map(struct pinctrl_dev *pctldev,
--				 struct pinctrl_map *maps, unsigned int num_maps)
--{
--	int i;
--
--	for (i = 0; i < num_maps; i++)
--		if (maps[i].type == PIN_MAP_TYPE_CONFIGS_PIN)
--			kfree(maps[i].data.configs.configs);
--
--	kfree(maps);
--}
--
- static int rp1_pctl_legacy_map_func(struct rp1_pinctrl *pc,
- 				    struct device_node *np, u32 pin, u32 fnum,
- 				    struct pinctrl_map *maps,
-@@ -1286,7 +1274,7 @@ static int rp1_pctl_dt_node_to_map(struct pinctrl_dev *pctldev,
- 	return 0;
+ static int tilcdc_pm_suspend(struct device *dev)
+ {
+-	struct drm_device *ddev = dev_get_drvdata(dev);
++	struct tilcdc_drm_private *priv = dev_get_drvdata(dev);
++	struct drm_device *ddev = &priv->ddev;
+ 	int ret = 0;
  
- out:
--	rp1_pctl_dt_free_map(pctldev, maps, reserved_maps);
-+	pinctrl_utils_free_map(pctldev, maps, reserved_maps);
- 	return err;
- }
+ 	ret = drm_mode_config_helper_suspend(ddev);
+@@ -248,7 +249,8 @@ static int tilcdc_pm_suspend(struct device *dev)
  
-@@ -1296,7 +1284,7 @@ static const struct pinctrl_ops rp1_pctl_ops = {
- 	.get_group_pins = rp1_pctl_get_group_pins,
- 	.pin_dbg_show = rp1_pctl_pin_dbg_show,
- 	.dt_node_to_map = rp1_pctl_dt_node_to_map,
--	.dt_free_map = rp1_pctl_dt_free_map,
-+	.dt_free_map = pinctrl_utils_free_map,
- };
+ static int tilcdc_pm_resume(struct device *dev)
+ {
+-	struct drm_device *ddev = dev_get_drvdata(dev);
++	struct tilcdc_drm_private *priv = dev_get_drvdata(dev);
++	struct drm_device *ddev = &priv->ddev;
  
- static int rp1_pmx_free(struct pinctrl_dev *pctldev, unsigned int offset)
+ 	/* Select default pin state */
+ 	pinctrl_pm_select_default_state(dev);
+
+base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
 -- 
-2.34.1
+2.39.5
 
