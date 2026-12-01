@@ -1,90 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796130817;
-	b=aafvRgkMg9McdKCJzLeZBwIig9AXNluTc1D9TXdJ64R5LXWqzh9hK9dp+mkRv+iM50fn
-	 OtY6kS5v5In2U9kc36qi7QhPmPdQf2bHFbRDHp4douByG60aZUraI2qBZX5SosQEYGT3S
-	 LrIu5PDW9/LXNcMb75faIWdaikbOdzg3RdwtRbp+6lAElmjhAz5btt4Gi4auByVdQUNDP
-	 5liAZRUaGy+aAbmOvM0pK5pEKSLU3TeUV+8+9UQPZrqJq8Kvz3rnEE10Lea8l6BJprBeA
-	 nkgjYbga3iyIEmnZjDymGwGi+5i5CWt4wTwYJmulUYxgfa5hCmX42N+MpeIlDMElgig==
+	t=1796131063;
+	b=r7KbjaTx0FWFKJ+Q9If2DUoutmltQZ33vAaIPdzzFgiuhE3XWsrwtcLNabsWJp0kI5V+
+	 Ud5nnpE9ptTFfZiSonthPQA2zcVqmmkdg/bjeUM0r4tEq8F74g+jyeQwRAumDjVYDeTWV
+	 STVHbiOssw76w/bIzni4OYlCwNmFa5BUBI/uN8KAeursZHRb1AGJTiCsNae3ZQMawCw2c
+	 bs1S689+3sn57wbAmXWQBl1Y5KNxn7BeQRu7Ej1cXBZO6rRgd3Wl3+qhhZnHsM6IEg+y4
+	 G+59dL3gx9CvcluT/m0y3HOJTk+lkRJaE4CRPAVOQGRG68FlA1bLZZBJerfqvUvo7zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130817;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Sp4sMOFqQUFagF+Bi1pp54gQV01aozy4WkCWsCaGo7A=;
-	b=qlQ1p995ekZDPmRt1xwNP1L+tLB0PQjNb+Jq7Z3zU8WOydGu4QypcenXdciJUopP0Iqe
-	 nRIiP5JNw8u5LpjcrcQk4xZw6YcF8itn5HDAjA6+Hg68ra6wd3moc0k6HVku0A1MfpOq8
-	 fTFgW8RbDqRGCdvGctW93V8503iDTPPpXxFARxNMEMVUH1RvksEdJ8qzl2jqTgbbVIp0n
-	 M9NzADYDnfjLOk+c+Ogoht7ZlWImekAJ6Tz+ss3FSESlXD/QbBf25NpvnLeooxMjMOM7k
-	 ndIpfo7kCZzt+ZmEZ+4loEdqrk2okwZ5BFeAEz5XoLyUtO6EkVg6fMvUm+FpTV6rxWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131063;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=OI0t7HxVJBQpzUKNQzUDcp+ObbGvIxa03WZEqGYp+Vg=;
+	b=w4aASiLeiP2CYj43xrNCAoBgMVthQNmxLVbopvZTD+Px+5cciYpmGA0Fb72JnKusEEyK
+	 K86v3s2xBGfqL3u2IjeXZ5aFfz9tts0i2K7rGpeK3dlECbhXv5uQt1z29Tygslf8ROPEk
+	 c+sJ9TK1r9jqwjBnkwzbmD8H66DkJIx/qieWlaWxp22jy0CUOhdCQbFbfPYX7RnMigNNr
+	 l0bm8lg4mkSj4rxSF/NsFhKPqTBIPpa/+IWN6NDjo8hTHbg9k/RvHi7fAYyuCr8xLQ4YN
+	 59+sVDgY8QNZKqQ6oUXqRmtopYDOBlOOJO0lTRh96IlLQ5FgJxy4cr55h06103yjcag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQbMCtBb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XrhCV0xo;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jwc4cOJk;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XrhCV0xo;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jwc4cOJk;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A2A606A329;
-	Tue,  1 Dec 2026 13:13:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14287606A31A;
+	Tue,  1 Dec 2026 13:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14287606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQbMCtBb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4B11F0092A;
-	Tue,  1 Dec 2026 13:13:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796130816;
-	bh=Sp4sMOFqQUFagF+Bi1pp54gQV01aozy4WkCWsCaGo7A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mQbMCtBb7D4RvqDBNCwD63Oua5t2QwjCoBpiRdN6qgkIyn4yDN7+vEIOfheksNZpa
-	 YKuJM+GT6bDJMMMX3JD2scB2fze4HNf6tQGkEF3OejNHfitdn58MAC6Idpel+gyb0I
-	 Jbp4oinGHI4OikNqRG2jfqYVIkNirBgJpYPwcUhrwlBWNnid4eOYQBWfZDY9H7Siuc
-	 tSSkpSpGp+e5QfPKM7eJZ4m/grp02MaD3PGsdpqQEipJu2lxl7WLWpNOs9iADz8vFV
-	 +Pk7Jt06JOy1xbIvW8YzIibNehWgQqp4cYwpZOOakfzU8A++w1AFOcEygjDBN6lHqL
-	 lXasgKuvi15uQ==
-Date: Tue, 1 Dec 2026 13:13:34 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	"Gregory Price (Meta)" <gourry@gourry.net>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, Jann Horn <jannh@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-Message-ID: <aw7BfOwVJ0ghUIHT@minisforum>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
- <179606232333.412063.9827468608746549903.b4-reply@b4>
- <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
- <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XrhCV0xo;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jwc4cOJk;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XrhCV0xo;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=jwc4cOJk
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 2CFB92204D;
+	Tue,  1 Dec 2026 13:17:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796131061; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OI0t7HxVJBQpzUKNQzUDcp+ObbGvIxa03WZEqGYp+Vg=;
+	b=XrhCV0xotOBt5RouLN94Lv0RyDjbj9C+5DxNSv4d4UK3EVktaLmEFgNqt5SCYfIMBq1TxZ
+	CaDX10LvM+ndLlNMjihQndlcfLq4KsQxk33Z9zuMru5BmETsuP3XcqgmNNv3S0aoLlk8+y
+	20K8QWCkSJpdMb6ATQB4AdqGjIMbvkk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796131061;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OI0t7HxVJBQpzUKNQzUDcp+ObbGvIxa03WZEqGYp+Vg=;
+	b=jwc4cOJk9SXtH5kr57OYMVr2rxJrw/g2FDNOYWM/PSwI1FhztcBCmS+BY1woCqyr9/0THd
+	m2AlH4D80utO/VDw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796131061; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OI0t7HxVJBQpzUKNQzUDcp+ObbGvIxa03WZEqGYp+Vg=;
+	b=XrhCV0xotOBt5RouLN94Lv0RyDjbj9C+5DxNSv4d4UK3EVktaLmEFgNqt5SCYfIMBq1TxZ
+	CaDX10LvM+ndLlNMjihQndlcfLq4KsQxk33Z9zuMru5BmETsuP3XcqgmNNv3S0aoLlk8+y
+	20K8QWCkSJpdMb6ATQB4AdqGjIMbvkk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796131061;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OI0t7HxVJBQpzUKNQzUDcp+ObbGvIxa03WZEqGYp+Vg=;
+	b=jwc4cOJk9SXtH5kr57OYMVr2rxJrw/g2FDNOYWM/PSwI1FhztcBCmS+BY1woCqyr9/0THd
+	m2AlH4D80utO/VDw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E169A133F6;
+	Tue,  1 Dec 2026 13:17:40 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id yvpKLvTIDmumAwAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 13:17:40 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 6BD0151510; Tue, 01 Dec 2026 14:17:40 +0100 (CET)
+Date: Tue, 1 Dec 2026 14:17:40 +0100
+From: Jan Kara <jack@suse.cz>
+To: Jia Zhu <zhujia.zj@bytedance.com>
+Cc: Jan Kara <jack@suse.cz>, Theodore Ts'o <tytso@mit.edu>, 
+	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, Christoph Hellwig <hch@lst.de>, 
+	Zhang Yi <yi.zhang@huaweicloud.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] jbd2: skip updating journal superblock on -ESHUTDOWN
+ abort
+Message-ID: <ckqiugut657flnongacezhlunyz6qzjdwxuux26bufyitrqvo2@zrj552bnr2nk>
+References: <20261201073538.33788-1-zhujia.zj@bytedance.com>
+ <x2omgobxa5zl7nieqhx2bqjvreteoszuayzsb6yxlxwg7l2x6q@henicx2li65z>
+ <20261201123234.85345-1-zhujia.zj@bytedance.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,62 +115,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+In-Reply-To: <20261201123234.85345-1-zhujia.zj@bytedance.com>
+X-Spamd-Result: default: False [-12.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	URIBL_BLOCKED(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo];
+	RCVD_COUNT_THREE(0.00)[3];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[8];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_TLS_LAST(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.80
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-On Tue, Dec 01, 2026 at 12:44:35PM +0100, Vlastimil Babka (SUSE) wrote:
-> On 12/1/26 10:39 AM, David Hildenbrand (Arm) wrote:> On 11/30/26 19:12,
-> Gregory Price (Meta) wrote:
-> >> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> >>> kmalloc_nolock() must not wait for locks, including seqlocks.
-> >>> get_from_any_partial() therefore skips read_mems_allowed_begin() if
-> >>> spinning is not allowed.
-> >>>
-> >>> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
-> >>> mempolicy_slab_node() calls interleave_nodes() or
-> >>> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
-> >>> since commit 274519ed414b ("mm/mempolicy: protect task interleave
-> >>> functions with tsk->mems_allowed_seq"). The same applies to
-> >>> apply_strict_numa_policy() with slab_strict_numa.
-> >>>
-> >>> Consequently, a BPF program that allocates using kmalloc_nolock() within
-> >>> the write section of that seqcount, for example in
-> >>> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
-> >>> the seqcount can then even sleep in atomic context.
-> >>>
-> >>> Let's fix it by passing whether spinning is allowed to
-> >>> mempolicy_slab_node(), simply using the local node for interleave
-> >>> policies if disallowed.
-> >>>
-> >>> While not perfect, it shouldn't matter in practice, is in line with
-> >>> !in_task() handling, and slab interleaving is best-effort either way,
-> >>> unless slab_strict_numa is set.
-> >>>
-> >>
-> >> Should we just blanket ignore mempolicy when spinning is not allowed?
-> >> If another mempolicy gets added later we have moles to whack.
-> > 
-> > Yes, that's what we get for merging half-baked things like kmalloc_nolock().
-> >>
-> >> I think then this just becomes a slub.c-only change where we ignore
-> >> mempolicy is spinning isn't allowed and always prefer local.
-> >>
-> >> That also makes the behavior consistent - no-spin = no policy.
-> > 
-> > I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
-> > this?
+On Tue 01-12-26 20:32:34, Jia Zhu wrote:
+> On Tue, Dec 01, 2026 at 11:29:06AM +0100, Jan Kara wrote:
+> > Thanks for the fix but I think instead of this special-casing of shutdown,
+> > we should just modify jbd2_write_superblock() to properly detect dead
+> > device and stop doing IO to it. In fact we have there such check:
+> >
+> >         /* Buffer got discarded which means block device got invalidated */
+> >         if (!buffer_mapped(bh)) {
+> >                 unlock_buffer(bh);
+> >                 return -EIO;
+> >         }
+> >
+> > but it doesn't work for this shutdown path because invalidate_bdev() gets
+> > called only after ->mark_dead() callback is done. So just enhance this
+> > check to something like:
+> >
+> >         /*
+> >          * If buffer got discarded or gendisk is dead, the device doesn't
+> >          * exist anymore.
+> >          */
+> >         if (!buffer_mapped(bh) || !disk_live(bh->b_bdev->bd_disk))
 > 
-> I think it's fine. kmalloc_nolock() are usually bpf allocations from
-> tracepoints/probes that do their own thing not related to the main code
-> and its policies.
+> Hi Jan,
+> 
+> Thanks for the review!
+> 
+> My concern with !disk_live() in jbd2_write_superblock() is that on an
+> orderly removal of a healthy disk, disk_live() becomes false before
+> the final sync:
+> 
+>   __del_gendisk()
+>     bdev_unhash(part)                      /* disk_live() is now false */
+>     blk_report_disk_dead(disk, false)
+>       fs_bdev_mark_dead(bdev, false)
+>         sync_filesystem(sb)                /* disk can still do I/O */
+>           ...
+>           jbd2_journal_commit_transaction()
+>             if (JBD2_FLUSHED)
+>               jbd2_journal_update_sb_log_tail()  /* retval ignored */
+>                 jbd2_write_superblock()          /* -EIO, no abort */
+>             /* commit succeeds with on-disk s_start still 0 */
+>         sb->s_op->shutdown(sb)
+> 
+> Recovery could then treat the journal as empty and skip that transaction.
+> (GD_DEAD isn't set until after blk_report_disk_dead() either.)
+> 
+> Checking disk_live() also misses blk_mark_disk_dead() (which doesn't
+> unhash part0) and EXT4_IOC_SHUTDOWN(EXT4_GOING_FLAGS_NOLOGFLUSH) on an
+> unresponsive device that is still live.
 
-I don't have a good answer to "should BPF programs follow the task's
-mempolicy or have their own memplicy".
+Fair, what I've suggested doesn't work.
 
-But I think it's fine. We've never properly supported mempolicy in
-kmalloc_nolock() anyway to avoid deadlock. And at this stage it doesn't
-make much sense to try too hard to enforce mempolicy when we have a
-bigger problem of allocating memory reliably :)
+> Fixing this in jbd2_journal_abort() instead avoids touching
+> jbd2_write_superblock() at all.  When the journal has not been aborted
+> before, there is no prior error recorded in s_errno, and
+> jbd2_journal_update_sb_errno() would only convert -ESHUTDOWN to 0 and
+> write 0 again.  If an error abort already happened first, the existing
+> JBD2_ABORT branch still writes 0 to clear that error.
+> 
+> Would you be OK with keeping the fix in jbd2_journal_abort()?
 
+I'm a bit nervous with skipping the superblock write (the errno update
+isn't needed, that's correct, I was more concerned about some other fields
+needing to be written back as this is practically their last chance to be
+written). But after some more thinking that shouldn't be an issue so I'm ok
+with your fix.
+
+								Honza
 -- 
-Cheers,
-Harry / Hyeonggon
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
