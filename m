@@ -1,79 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796113624;
-	b=204FAImyOCJoNIDgsmclZA0UPDe+4b0pvU735OKa9KD+dZif/eicT9Iq5C3p+eTD8bnE
-	 Pkq1t8+bBvGevORnFpjywGlYCsPCFIAgkTR0wERGUDEjOTIAkLSIaDExpQbW3XoD5Ow1P
-	 CLlRs8cjZI37nrMjpF69f0w1hPFP/VXTd2wVzv/yJCbTTGkOJmgySwCYg+A7vuv48FLQ5
-	 LPzXWbInx7d2CcnK+xfQy16Xqd3iqyyHssARaI/uYBC5Qk/duMOfFdXt+8rOuKPAV3O6w
-	 K5GJAwMrGMCXQbtj/BPEpnga2sHA1hPbhx7EWrlDMi6W5vE/W9BZoRda6im8QYTCj0g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113624;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QijLOL/OXfD30RZe2I/zLDDGNq6NY1KwhBLImd6FWDk=;
-	b=uvWlHc8G7qrPvdhurE7F0FApItYMLT7mtk8S+o6CED5JDGJq3tGUs9roqsuXS5ucGUP4
-	 vie51kIMbkeNw4pqPJSjUGNfaC+blFoxG9299GM7yAE0pE6XXKxHd7oRUj4M55a3JOHza
-	 x7R8Di5LmRnT1EURuct0ymHo52MNFY7KJqu2/n01XrSccrp+cK7xApIAanM5rCiOR81Cz
-	 I1tVegbQN/wooiVjjN43vN0623totFAtlT1lmPOuSopXJADRivqBpusylE4L2t2nww5PM
-	 f3yJ5skLx85Rgcfw+oT2mMwvjKscg7j0mEWNvLpiHezzpomGibBdD3+CpPmj/19CGuQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCbLq1UL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796113683;
+	b=wWu7gKFn01KlbTxaga66m/gsxABuPjTiH8FNCC+mnKPAF4moc1cu4hWaoSdqFKFDU5LT
+	 eYzO17htBwY0fIyyB4gw/CSv0YoKmsROXxz1zLO3+7dl0ORonsKZS3i42HkhmGO/bSMRg
+	 hPrk0Vjv3sz3CXbHLKS5YXdMaNAghaAxVKSxrj3ncLX6X3hFTEN+I0/rQx/zF+Tgpz5fj
+	 AbOSRkLe17JXeOWmhsOoSc68tUiq+uZN8RLUKG8GqHmb1x6g8KbNbp+fWCw87d6G4X3ok
+	 oSYiI1Ps0vWNJDWqMlC48qjLwT6TJ7r3LuHeFL7hfdLfNY743G2ts79G4xtnJ8LHDzw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113683;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=WhAqq1ObFO98yiJapwRrp6omOoPldhrRtZX8NaEnmIQ=;
+	b=DvRoRbn7GNJ0Rk4kQN+5MpI9y1v02+iHvs8I9zieJelrWIzsosDCmSz2trQ4qXrRI99s
+	 6Ai43m4HcV/7R5MzghMp1leURVzdxOlxqHonTxoXeSdlV2Y/z8IIVL2B/B5Z1viK2/bOG
+	 3fk70k0jk5wrObkR97V6hMLu2ZbbKYlbKHijQTRG4Oxlq+FfoT7ueg8rRUwVyGtZXPR7+
+	 dyXlibjoNkxIt0IbUpRQE5Ab3wN+k4kaf3frv79Qrcvpe0QNDzIP4t925hgx2bAlgR2VN
+	 YU2b+BbFePQC/kn32KIxUf7q4M+5Cz5T+9F7/Em0n6w48inXjGkyb3Z7fsLtNJY4KsA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HboRF6oi;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC09606A31A;
-	Tue,  1 Dec 2026 08:27:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB5F6606A31A;
+	Tue,  1 Dec 2026 08:28:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCbLq1UL
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796113624;
-	b=ZNZBHBaenPEOc93kfU+4Fc6mkLAQ57uDY0jzCk0e9LgZXLFsQt2tRTLgdnIE08qMKv3R
-	 P0uxRtfSeGtgXb8vFv+ZYBHTCBnPvavbfNSbwtA7+6CI6bkc4Dz/N1vKpEv+JkyJdgx2A
-	 i7ze2/71CrNzGTZgVFE/1tjeBGNmQ9bu1YzQXuPb00g9ceWdpzxD/qoBI3WxysgwKk6Vz
-	 D3BOzqGu4bR1RRf3ufb/UaoirJovD8XXvwkJCQRvTW1NBJOSnfDV19cEUc968OgzxgZrh
-	 +SIOrr6ZwEHAUb/ie4wsa9qkkfcxoAz1Utp8ku/E5jfLvL/rf9VjHIjSjlCQAMo5mjQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796113624;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QijLOL/OXfD30RZe2I/zLDDGNq6NY1KwhBLImd6FWDk=;
-	b=wzkfy5CeY/RwBxrWYRPoXINADIT9VEUUcjwvw3vadbcNWgBDhv9oDcL5Lm5SIgACO5Ik
-	 lrmjyFs1xzZpGXIYvvi8hjPKY6+FtysH3w/X8+I0h2HcxtZN9kFyAXxissVoPJGWDdrr4
-	 Hf5DmihY18+IkStymGLB78oOAb7Ksvz6sbiXOTZ5H2DNrHvtkB2UC3u3ih/EXkibJzoWi
-	 XSuxeScvxbcjbQhk0VITVF3WczEI1wdYmqJIYMCbsndAxasZL0z+fL5v02rhc7gPJaGJI
-	 PngsnzhZ8IUwEpwuFce+rpxEpVD0Qa+LHyq1DHj/AYtzsyDIU0PrBSNkfD3ctnhfzpQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A6A351F00897;
-	Tue,  1 Dec 2026 08:26:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796113624;
-	bh=QijLOL/OXfD30RZe2I/zLDDGNq6NY1KwhBLImd6FWDk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=bCbLq1ULGGVomZNilufXe4AQTpRY2LvUcja2Re+mOOtarct3minFrno4rkKZ6RuGT
-	 wlogk4o0QPfJMSUo47T86oe9/4hetPGX0rZHZCM/Feth+S4d3i4x+VzSM3gFXnCpZi
-	 bCxkbqhJfNPnVlCV2CRifGDCB92eNpIFixuPh5fOU39KBRWt7CqNZoQPqZIcO28f14
-	 jIhK6CQI1c2zteRrRYywOvyhFHJis8d3/6hNxGrjwZINkQYanKtD2QMyd5p8iEfQdS
-	 SzRuhlv4u32CCrZAb3uSyXGpkAAwyKaFmSYrGUS1ES+i5e2QlkV73Xejk4z8wXq6h1
-	 sosYSxwmi7A6w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3411F4EC55;
-	Tue,  1 Dec 2026 08:26:53 +0000 (UTC)
-From: Mateo Amado Ares via B4 Relay <devnull+mateoamadoares.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 09:26:53 +0100
-Subject: [PATCH v2] media: amd: isp4: keep the subdev format when a stream
- stops
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HboRF6oi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CCE1F0089A;
+	Tue,  1 Dec 2026 08:28:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796113683;
+	bh=WhAqq1ObFO98yiJapwRrp6omOoPldhrRtZX8NaEnmIQ=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=HboRF6oiiFrAViTfC7aBusAs8Z5VCl/oqU6heWRd2UtY0PGNuIKjgWD/2A5k28WMM
+	 Xgfdp3oSHdrH2F9Uq5qqwCVvHAjcZGZE3gOuhImWgike2E+G/2m/+OWiCavIOOgOnw
+	 zB+5WzFYdM0KDuV57OkkVKKoKooYiciDts/97uw0=
+Date: Tue, 01 Dec 2026 00:28:02 -0800
+To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
+	stable@vger.kernel.org,shakeel.butt@linux.dev,qi.zheng@linux.dev,
+	mhocko@kernel.org,liuqiqi@kylinos.cn,kasong@tencent.com,hannes@cmpxchg.org,
+	baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
+	axelrasmussen@google.com,zelin.deng@linux.alibaba.com,
+	akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261130064652.184634-1-zelin.deng@linux.alibaba.com>
+References: <20261130064652.184634-1-zelin.deng@linux.alibaba.com>
+Subject: + mm-vmscan-fix-inverted-free-page-check-in-allow_direct_reclaim.patch added to mm-new branch
+Message-Id: <20261201082803.47CCE1F0089A@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,95 +56,100 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-isp4-start-stream-deadlock-v2-1-7e654e81e243@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NQQ6CMBBFr0JmbU1bEcGV9zAsSjvAKKWkrURDu
- LsFL+DmJy/5eW+BgJ4wwDVbwONMgdyYQB4y0L0aO2RkEoPkshDixBmFKWchKh/TelSWGVRmcPr
- JeIm5FAYbUQpIgsljS+9dfq9/HF7NA3XcjNujpxCd/+z1WWy/v0KzYJxVTXtWRZFfsK1unVU0H
- LWzUK/r+gXV+2dP1gAAAA==
-X-Change-ID: 20261130-isp4-start-stream-deadlock-08e421deb181
-To: Bin Du <bin.du@amd.com>, Nirujogi Pratap <pratap.nirujogi@amd.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Sultan Alsawaf <sultan@kerneltoast.com>, 
- Mario Limonciello <superm1@kernel.org>, linux-media@vger.kernel.org, 
- stable@vger.kernel.org, Mateo Amado Ares <mateoamadoares@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796113612; l=2381;
- i=mateoamadoares@gmail.com; s=20261130; h=from:subject:message-id;
- bh=7zb51xDaQPcSl+wbehNPNWTLnK8mdGp7sCAf+FOlSEw=;
- b=qiurPCmJiQC1m1TpNtpPaTw1uwXW2CVc8ZN3rOXslEutmOraKVsNdncNPZrQGV/G80Reupw2A
- 49eRU85oxPwAkwHi5jtCvrbws6uFikv2tAcPxPeGq1/0AjntrdoGuzy
-X-Developer-Key: i=mateoamadoares@gmail.com; a=ed25519;
- pk=H39pWupQ8AzWlWDq2wp73pvcRDIYI/xM7zPT3ovEvos=
-X-Endpoint-Received: by B4 Relay for mateoamadoares@gmail.com/20261130 with
- auth_id=1706
-X-Original-From: Mateo Amado Ares <mateoamadoares@gmail.com>
-Reply-To: mateoamadoares@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Mateo Amado Ares <mateoamadoares@gmail.com>
 
-isp4sd_uninit_stream() clears the subdev pad format when a stream stops,
-but the video node only sets it at probe and on VIDIOC_S_FMT. Restarting
-a stream without S_FMT, which Chromium does during video calls, then
-fails:
+The patch titled
+     Subject: mm: vmscan: fix inverted free page check in allow_direct_reclaim()
+has been added to the -mm mm-new branch.  Its filename is
+     mm-vmscan-fix-inverted-free-page-check-in-allow_direct_reclaim.patch
 
-  amd_isp_capture amd_isp_capture: fail to get out prop
-  amd_isp_capture amd_isp_capture: fail to setup output
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-vmscan-fix-inverted-free-page-check-in-allow_direct_reclaim.patch
 
-Keep the format across stream stop.
+This patch will later appear in the mm-new branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-Fixes: 4e5e7a7ddb4a ("media: platform: amd: isp4 subdev and firmware loading handling added")
-Cc: stable@vger.kernel.org
-Suggested-by: Bin Du <bin.du@amd.com>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Mateo Amado Ares <mateoamadoares@gmail.com>
----
-Sultan, if you already have a fix for this, I'm happy to drop mine.
+Note, mm-new is a provisional staging ground for work-in-progress
+patches, and acceptance into mm-new is a notification for others take
+notice and to finish up reviews.  Please do not hesitate to respond to
+review feedback and post updated versions to replace or incrementally
+fixup patches in mm-new.
 
-Tested on an HP ZBook Ultra G1a with v7.3.6 plus Caspar's deadlock fix:
-STREAMOFF/STREAMON without S_FMT now streams frames instead of failing.
+The mm-new branch of mm.git is not included in linux-next
 
-Changes in v2:
-- Drop patch 1, a duplicate of Caspar's fix [1].
-- Keep the format on stream stop instead of setting it on every start
-  (Bin).
-- Link to v1: https://lore.kernel.org/r/20261130-isp4-start-stream-deadlock-v1-0-9bf5a6647ef9@gmail.com
+If a few days of testing in mm-new is successful, the patch will me moved
+into mm.git's mm-unstable branch, which is included in linux-next
 
-[1] https://lore.kernel.org/all/20261028-isp4-start-stream-deadlock-v1-1-babd80273148@proton.me/
----
- drivers/media/platform/amd/isp4/isp4_subdev.c | 9 ---------
- 1 file changed, 9 deletions(-)
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-diff --git a/drivers/media/platform/amd/isp4/isp4_subdev.c b/drivers/media/platform/amd/isp4/isp4_subdev.c
-index a108d90ac..5b63909d3 100644
---- a/drivers/media/platform/amd/isp4/isp4_subdev.c
-+++ b/drivers/media/platform/amd/isp4/isp4_subdev.c
-@@ -354,15 +354,6 @@ static void isp4sd_uninit_stream(struct isp4_subdev *isp_subdev,
- 	struct isp4sd_sensor_info *sensor_info = &isp_subdev->sensor_info;
- 	struct isp4sd_output_info *output_info = &sensor_info->output_info;
- 	struct isp4_interface *ispif = &isp_subdev->ispif;
--	struct v4l2_mbus_framefmt *format;
--
--	format = v4l2_subdev_state_get_format(state, pad, 0);
--	if (!format) {
--		dev_err(isp_subdev->dev, "fail to get v4l2 format\n");
--	} else {
--		memset(format, 0, sizeof(*format));
--		format->code = MEDIA_BUS_FMT_YUYV8_1_5X8;
--	}
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: Zelin Deng <zelin.deng@linux.alibaba.com>
+Subject: mm: vmscan: fix inverted free page check in allow_direct_reclaim()
+Date: Mon, 30 Nov 2026 14:46:52 +0800
+
+Commit 4bd22a7ae574 ("mm: fix duplicate accounting of free pages in
+should_reclaim_retry()") removed the free-page fallback from
+zone_reclaimable_pages() and added an explicit check in
+allow_direct_reclaim().
+
+Before that change, allow_direct_reclaim() skipped a zone only when it had
+neither reclaimable nor free pages.  The new check was inverted: it skips
+a zone when it has no reclaimable pages but does have free pages.  It also
+keeps a zone that has neither, adding its watermark without adding any
+free pages.
+
+As a result, allow_direct_reclaim() can keep returning false and leave
+direct reclaimers throttled even though free pages are available.
+
+Negate the free-page test to restore the previous behavior while keeping
+free pages out of zone_reclaimable_pages().
+
+Link: https://patch.msgid.link/20261130064652.184634-1-zelin.deng@linux.alibaba.com
+Fixes: 4bd22a7ae574 ("mm: fix duplicate accounting of free pages in should_reclaim_retry()")
+Signed-off-by: Zelin Deng <zelin.deng@linux.alibaba.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: liuqiqi <liuqiqi@kylinos.cn>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: <stable@vger.kernel.org>
+
+ mm/vmscan.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+--- a/mm/vmscan.c~mm-vmscan-fix-inverted-free-page-check-in-allow_direct_reclaim
++++ a/mm/vmscan.c
+@@ -6940,7 +6940,8 @@ static bool allow_direct_reclaim(pg_data
+ 		return true;
  
- 	isp4if_clear_bufq(ispif);
- 	isp4if_clear_cmdq(ispif);
+ 	for_each_managed_zone_pgdat(zone, pgdat, i, ZONE_NORMAL) {
+-		if (!zone_reclaimable_pages(zone) && zone_page_state_snapshot(zone, NR_FREE_PAGES))
++		if (!zone_reclaimable_pages(zone) &&
++		    !zone_page_state_snapshot(zone, NR_FREE_PAGES))
+ 			continue;
+ 
+ 		pfmemalloc_reserve += min_wmark_pages(zone);
+_
 
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261130-isp4-start-stream-deadlock-08e421deb181
+Patches currently in -mm which might be from zelin.deng@linux.alibaba.com are
 
-Best regards,
---  
-Mateo Amado Ares <mateoamadoares@gmail.com>
-
+mm-vmscan-fix-inverted-free-page-check-in-allow_direct_reclaim.patch
 
