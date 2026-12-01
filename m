@@ -1,99 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796107304;
-	b=mtgKUC+84Vkktt3G4YMAT64ELlyjDajdPK+e48Y735vPG9Q9OQYX711bfvWFpx+Przqu
-	 OvJ64SWgAY6dVZV6Ffb668TY8+ebBNkHu/uEMJTlCWCOLXTpc8aZ6iq2Vcj4G/Epw9QGO
-	 QRCSlkWkm2vSMx+8P5ImaAtDZqjzLDGYY4hxvy010B2iHQDrtyIuJQf/KyHlESt+gCzRy
-	 X/X3Kdu03mNrWR6d86FPZwnt57X1OMUkJyskc0/lqhJ7f/5ss40SWzcONTkRHvDhcRW1W
-	 WDFo28THBUCZK1MVEowW2j/R62NJ1+8Vb333NS5GFq9VBA9BDvKT4+UIAFeJ2G+jkyg==
+	t=1796107459;
+	b=LuqpfOHyUJgUETQtEVQyQUMEnqi8+8Bue+lVQLesu0qTNbpg3JfscDPflgPJ8Ve4N+Gg
+	 mk6SRkWMth0BYs+Rr5mIKEFGL7BtXTdXQf6HHJ3ME27Pf1OjZaRjEzYZFlVjOB2aPWcyz
+	 svQQRYzWIqRBTb85HdLgleasMsKRqtEf9QzBdL1EeQkWOZxb765j1GZ0IqZvzeLU+etIq
+	 zM+5HiO5iAM0YyjpjFmCRmJ0rfEs1pz9phQ5rOVT9R6eNKPXJ/kFOBOR0QvmH6W+kv2Rw
+	 kOZ7Gd9gBSmyXlHmsPf9dG+X6Dlp2m1RgpMYxr2NBVxq1+3p/U9hW7QurJA3OaBtJoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796107304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796107459;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1AZvSCs5F9ha4dOrSvumZnsd3LYSVcirwduXp/hl8Ho=;
-	b=O9OnZKNGOff+lJkr0HEuKHPxxap+ULwwAJVsebtLilcBegnKHAchemipjrYBWMyDi1rD
-	 cvtYOoty6Bio5S9wXbBOHvyCvvF4tJx+9ZefYysHxeTeN5izFLXlMoSMg2CzhQ6Tx39x+
-	 bpH0ZmZuYnpuTmicphjhrKcGOtDx62D18H+WEIY0SyqSrtZjV28ZjvTcSELGBF70cHEsA
-	 Z8YTjcmmxjVXFclMwugjVWXEKtccvdbiaAQqHh5ZbhpQdIFLgr+lpToEV44ja4ThhA2Tg
-	 SuHKg5MNkgY7UdyLc9a7RIXICELgm1hJSJEotB/eVZzhodIxla/rvoE7ja3n7IxR2nQ==
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=zusqfYKWiMCgId4wrJHpUo1dC3hCpXiMgh9FArzUsyo=;
+	b=L8s+tWU0jrUIc5qcwUfqs29coqC8HXWtLvkE95BJJ9jvZyw2GBY6X4NdcITF/RnGLdBI
+	 XE0nNOYYzyzxhjbQ5PcLwGykrD5rRSbLEjMSElBwzG070YmpRyfi9C/jId4BsAcF4idWf
+	 WUWY2YzKdpCPaZu2SxALgTsK/dVJc975+5Fyb8J3/dhkfgCE/G7S1LOYRotV5yX+w7LdA
+	 SV/eT9pdfaEMqNHCeLp005U+Do+K9BFNO8Oq14C++fPeXI03pFCylLjYOLpAEVUhsMW+P
+	 Gy0C2lP6wVAXZGcMpaFGJoOqcEQXCQpR2wHQW08F9vrILEJntOTK8Mwk6Y+xmw5MzdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YBKeSz2Z;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bobjdQzD;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A68606A330
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 06:41:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83A68606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F02B606A327
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 06:44:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F02B606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YBKeSz2Z
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cdb2dfcca94so4851176a12.1
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 22:41:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bobjdQzD
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386ab9ab619so17084849eec.1
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 22:44:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796107304; x=1796712104; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1AZvSCs5F9ha4dOrSvumZnsd3LYSVcirwduXp/hl8Ho=;
-        b=YBKeSz2Zg3d+z++oihpsWPR/JDwOufyKAP9OsDBZ4xeYh8pOKBVR5TPwhPe6N+20H/
-         cRl0aD1Z8i/Y6qkIlDL053o2hEJMgX2pCfK4E6NhJcrqwvMW9ocqZq4Z6aogfQZmnXUO
-         ruTpsVo+b7Jk2WSzK7Sixt1ddmIap27XBNH5TkPSvh7j4s/dl+CUISm5iaq9lAjh5YNG
-         UemP9mOW255DNQsSKWyp0nVrW0LXgg2FnaEBcTkobHy8erWBFSOucbS2iy0x1yGOGSH+
-         65Ozupl4uOfuwx1lFu8xhYq1s0aQ0UurG2prlWqwvHb+8xGOQobeXHyAiaPMCei9pAWV
-         MDXg==
+        d=gmail.com; s=20260707; t=1796107458; x=1796712258; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zusqfYKWiMCgId4wrJHpUo1dC3hCpXiMgh9FArzUsyo=;
+        b=bobjdQzDGQ6wo7ZhiqZt2NiJT+PVTHEXb6ubxrsHRbeuIbrzgD++Jh0hcsQhdbyTsa
+         lKvjwryqQuNNJJklEP9ULlx0/vsbDyr7sIXpeGqMucczvE6ezRMMZv8TczBVwNFV+TI9
+         CCBx2QdyS+/p+f159caXctbkuHoiZV4ZetL3LfQWqLKHb+dpbk9gjN8qfaNjDoDOdIZK
+         K6zPcKszZ1mQCa2fp1Djs3OhbF3hzzSGM22KQHkCbrQkdJGb0/NLvUU/lczwZxUZGn9L
+         woqENmO6qPOG/gV2ZszlH7ZQKWd2UzWermV4lu2NYGwxhFRkQQOGcMT6Wb3hiiM2eixv
+         IRDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796107304; x=1796712104;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1AZvSCs5F9ha4dOrSvumZnsd3LYSVcirwduXp/hl8Ho=;
-        b=e0XWpgozGm9vYIHfHVUQORjZ1e2U1wB+pK8v+i+aG8Gb2MZQWbcRXHfFWvTLVmASMI
-         6yg5MHYTKtgk1odM6VkyU1xSzIfh7inmW2dAVOSLSUNLCxHET3A/KGD/Y17PxSuvfU6d
-         sNNc+JLCBvyPb/MNVCpfGdOigOFbMDBnvp5IwZSBKfFjcX8jNfVPLqhm9JXr+pOEMarB
-         32WZv9VGYABTdD9wHi05klxSVCYGZChylTTeKzPLg7/0LMnpIhau8tOOb+EkTcrchGi8
-         iwLFhPuxPv4UaxCgd8+rmzcEN5Yhig2pXKrEbgG6Yr0yRyglgJDOSw5gcKfe548cQkl3
-         tjfg==
-X-Forwarded-Encrypted: i=1; AL+hErEHYzXj389jfoHHOuolFS8AcX46FM0h7g2e4KsXfJzNKjUP5r3z4nqS24Do35Y+q10BG7WbPro=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+mdBmULuum+QGWCPxXvODEtLelpJH7jR92imbtu8Vb/JakYch2
-	so94jwy/8vi4Ac3XZfIpsDmZlXKOfjrkNIfrCAx1YaR/adHkyx588+GR
-X-Gm-Gg: AZFdTZfM0VKM4ODjr9URgimie2fRUCo6jwfYA0BzsdzTW3hYs/ZseT/vud4/eRQYMcU
-	MUiIumcB1k3WONOk6cvgxuNbt/aTfBu4674te6eewc6DXXrj/L6ne9DxZTHZRbs7U6DFUxeyFff
-	4kTNFenHfI5zRhMVeL75Qsj9h83ugkf8FtMDaPLvc3Zp4Gea8yWKHquI63GLEtxoQDl92honOav
-	VWd3BevNuot/Ap6azdqZN+20acC3MgVT2nkrLV+W2QL0mtuX/zEfavFlXhkBqpsW22ug3otDL/v
-	pqxrIyu5bzCZSvCxyKmzCiz6VDSMBsBlcw4WkB7i4IvLwLqT+tIGadLT8kX3QW73XCtQe7hrStH
-	PgBs0TEUdPwiVytv/5K2znWd4M7kdZiCF8EaPynePnj6kqleD6hY9pYl72uINSnrEiP6gKONGJQ
-	u7G/dOsLVpcADQnMMLv+R+GnDkmDGkc9RzAbdyYrVEJYhySRbyTP4Rit85w8mm750O+kmyRs63c
-	mnVnH848mdgaOPh5GqVqoobuF7U7DiTTU/W4yIocql0O5ddVEYC9gpkoegDCOAsNfubTI2kJNu9
-	U9zFbS68MvvMnLr2eOr2QvuwAVRE2Yo=
-X-Received: by 2002:a17:90b:134e:b0:3ac:9a5e:9ce7 with SMTP id 98e67ed59e1d1-3b41c96764dmr37618932a91.49.1796107303633;
-        Mon, 30 Nov 2026 22:41:43 -0800 (PST)
-Received: from smtp.gmail.com ([111.201.209.250])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce0ea3d3402sm3525745a12.14.2026.11.30.22.41.24
+        d=1e100.net; s=20260707; t=1796107458; x=1796712258;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=zusqfYKWiMCgId4wrJHpUo1dC3hCpXiMgh9FArzUsyo=;
+        b=pRzZldywwNHMeymOBVzKSDWYGer0mjjMGxPOANqXFHwep/FvNgWEGrLYZzNCCoOddU
+         GQ+rS4eobu5skAvBnSSjdVQ9Ynld/fvYMy9bKPCRVEorTBN9eP9zaAXOueIt6UqTFAlc
+         RpVW1CTvo5SV54TWV/sjnt5EGTpkvsRoAGhksCA5BsrnTvqQP8MoCNkHmtL23qP9SHss
+         VteQZCRZWTRagThark4qci6ow3tJf57b8P8/6T1CkCEkpoZGB/V6HSVCEiNuL9H7DEJF
+         E13y2XuyfR8ET1jdQ0atFPgVVqQb4HKfEQuAEVSd1R60KxiwFuD4QnyJkDWrBWZuriJi
+         yDaA==
+X-Forwarded-Encrypted: i=1; AL+hErElO2RcL7eAAlS2gHbgUZ1SVTDIS1tKGvDGh/fNWX3pdBncAP0+9JQKxcqXJ8JFcsnKsOwAZck=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/rqg7pBV6szK1uRq3AwZQvu242kDHdDkjuMnpYWH74+9qa7BM6
+	7Xjut/4Tft46VHfbNdowu3VBj1p1nqFo7GY7Lm3e1AzkRDX0QWEDvQIq
+X-Gm-Gg: AZFdTZc3rzNgho6e1avleBu4CRSpurnt/ufJhnoAM0tXqSQzLiDmHOzMd0PMb4hQGEs
+	Y1WS5uHeKf43UlIbxCqJXOdG4E6rCBw+n9exIRHdkIDBYdT8xEUB+sXv9yjTdb6oUK0bbF5i4Wr
+	PSjUEHhQ2YiBK8NuUDfEgFt7A0gCDNqPoz3RGJ5/CPsN5MIGdZ7g1XNuRghBJmmwU2QNeRH0hg1
+	vHXSUau/XVS2Q4Qfg2pvAYK1FNPhgWLstSwKKWBjGkV6xBtyH3beED6O21AQekHfHndVKTQtMH9
+	IjsG00qSgGermkF8Q3/Cb+kmb1v0nCRe+8Y68WhVbHXnoiwGlFSVS7UZSZ1wbDkSKftIK7GRiF6
+	TBZyElfeqMk75CzmFfHBap9nkX1UJeu5w5pOvEH67mRUVTDQtelLt0X0Lry873oIvtnMW0YiOGF
+	U2oH2F/ImfKQEIpy7kgsA71gs0lTu+rIsxvRejYbBQ8uS8gFqCOL6q7EJU0ciE5sL5SNb10ftcB
+	Qz2PX7PfPYuvINYKOBEkIWuX53VIZSCrMDlw7JN5xxVTrFLGdlNTsukZDt2Nj326lmfX1DmqlIS
+	N9RZeYaF0sVCPXAsqqcSPQcwrDkKWcsL1bTiQ2YTmerhM/L4iP2rmU1AWL2tJmdgwTQs
+X-Received: by 2002:a05:7301:4d11:b0:386:c666:ec45 with SMTP id 5a478bee46e88-386c666eeb2mr19029396eec.12.1796107458309;
+        Mon, 30 Nov 2026 22:44:18 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:9f42:1ffe:38c8:d6a])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm66631441eec.17.2026.11.30.22.44.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:41:43 -0800 (PST)
-From: Franklin-Qi <yusq77@gmail.com>
-To: Andreas Hindborg <a.hindborg@kernel.org>, Lyude Paul <lyude@redhat.com>,
- Miguel Ojeda <ojeda@kernel.org>, Alice Ryhl <aliceryhl@google.com>
-Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>, Boqun Feng <boqun@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, rust-for-linux@vger.kernel.org,
- Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>,
- Stephen Boyd <sboyd@kernel.org>, Frederic Weisbecker <frederic@kernel.org>,
- Anna-Maria Behnsen <anna-maria@linutronix.de>,
- Georgios Androutsopoulos <georgeandrout13@gmail.com>, stable@vger.kernel.org
-Subject:
- [PATCH] rust: time: keep Instant invariant when adding/subtracting Delta
-Date: Tue, 01 Dec 2026 14:41:17 +0800
-Message-ID: <179610727734.137620.3884652165779521586@gmail.com>
-X-Mailer: git-send-email-compatible
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        Mon, 30 Nov 2026 22:44:17 -0800 (PST)
+Date: Mon, 30 Nov 2026 22:44:16 -0800
+Message-ID: <cf414aed6b5dcd0e6f3edecde47f195c@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Rostislav Maksimenko <Maildeltachat1@yandex.ru>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] Input: i8042 - add reset quirk for NEC VersaPro PC-VK22TGSCN
+In-Reply-To: <20261128110810.3347-1-Maildeltachat1@yandex.ru>
+References: <20261128110810.3347-1-Maildeltachat1@yandex.ru>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,74 +99,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-Instant documents inner in 0..=KTIME_MAX, but Add/Sub<Delta> only
-asserted non-negativity under CONFIG_RUST_OVERFLOW_CHECKS. With checks
-disabled, a negative result can be returned and later Instant-Instant
-subtraction may no longer be overflow-safe.
+Hi Rostislav,
 
-Always assert the result is non-negative, and document the panic in the
-operators' rustdoc.
+On Sat, Nov 28, 2026 at 02:08:10PM +0300, Rostislav Maksimenko wrote:
+> On the NEC VersaPro PC-VK22TGSCN the internal keyboard and the Elantech
+> touchpad intermittently fail to work at boot. atkbd reports:
+>
+>   atkbd serio0: Failed to deactivate keyboard on isa0060/serio0
+>   atkbd serio0: Failed to enable keyboard on isa0060/serio0
+>
+> and the AUX port is never registered, so the touchpad does not appear at
+> all. Both devices work in BIOS and in GRUB, and i8042 status reads are
+> fine (no "Can't read CTR" / "Reset failed"), so the EC-emulated PS/2
+> interface simply does not accept commands until it is reset.
+>
+> The failure is frequent: 22 of the last 47 boots in my journal show it,
+> and in all 22 the AUX port is missing as well. Rebooting usually fixes
+> it, which matches the EC not being ready when i8042 initializes.
+>
+> Booting with "i8042.reset" fixes both devices: the last 13 boots with
+> that parameter show no failure and a working AUX port, with no side
+> effects observed. Add a DMI quirk for the model I can test. Other
+> VersaPro models from the same era likely need the same quirk, but I have
+> no unit to confirm that.
 
-Fixes: 22b65a40574e ("rust: time: Implement Add<Delta>/Sub<Delta> for Instant")
-Cc: stable@vger.kernel.org
-Reported-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Closes: https://github.com/Rust-for-Linux/linux/issues/1272
-Signed-off-by: Franklin-Qi <yusq77@gmail.com>
----
-Note: Per discussion on the GitHub issue with Miguel Ojeda, this uses an
-unconditional assert to preserve the Instant invariant (not clamp +
-warn_once), and documents the panic condition in the operators' rustdoc.
+Before applying this quirk, could you help check whether the EC actually
+needs the controller selftest reset command (0xaa), or whether
+"i8042.reset" just delays initialization enough to avoid a boot race
+(for example with the EC finishing initialization or concurrent async
+ACPI EC traffic such as the battery driver)?
 
- rust/kernel/time.rs | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+Note that "i8042.probe_defer" would not distinguish the two here because
+it only defers when reading CTR fails. Instead, if you have an external
+keyboard or SSH access on a failed boot (without "i8042.reset"), could
+you test whether simply rebinding i8042 later recovers both devices:
 
-diff --git a/rust/kernel/time.rs b/rust/kernel/time.rs
-index b6a2aab12a50..f58f55e440af 100644
---- a/rust/kernel/time.rs
-+++ b/rust/kernel/time.rs
-@@ -258,14 +258,17 @@ fn sub(self, other: Instant<C>) -> Delta {
- impl<T: ClockId> ops::Add<Delta> for Instant<T> {
-     type Output = Self;
- 
-+    /// # Panics
-+    ///
-+    /// Panics if the result of the addition is negative.
-     #[inline]
-     fn add(self, rhs: Delta) -> Self::Output {
-         // INVARIANT: With arithmetic over/underflow checks enabled, this will panic if we overflow
--        // (e.g. go above `KTIME_MAX`)
-+        // (e.g. go above `KTIME_MAX`). The assert below also rejects a wrapped negative result when
-+        // overflow checks are disabled.
-         let res = self.inner + rhs.value;
- 
--        // INVARIANT: With overflow checks enabled, we verify here that the value is >= 0
--        #[cfg(CONFIG_RUST_OVERFLOW_CHECKS)]
-+        // INVARIANT: The result must be non-negative (`0..=KTIME_MAX`).
-         assert!(res >= 0);
- 
-         Self {
-@@ -278,14 +281,17 @@ fn add(self, rhs: Delta) -> Self::Output {
- impl<T: ClockId> ops::Sub<Delta> for Instant<T> {
-     type Output = Self;
- 
-+    /// # Panics
-+    ///
-+    /// Panics if the result of the subtraction is negative.
-     #[inline]
-     fn sub(self, rhs: Delta) -> Self::Output {
-         // INVARIANT: With arithmetic over/underflow checks enabled, this will panic if we overflow
--        // (e.g. go above `KTIME_MAX`)
-+        // (e.g. go above `KTIME_MAX`). The assert below also rejects a wrapped negative result when
-+        // overflow checks are disabled.
-         let res = self.inner - rhs.value;
- 
--        // INVARIANT: With overflow checks enabled, we verify here that the value is >= 0
--        #[cfg(CONFIG_RUST_OVERFLOW_CHECKS)]
-+        // INVARIANT: The result must be non-negative (`0..=KTIME_MAX`).
-         assert!(res >= 0);
- 
-         Self {
+	echo i8042 > /sys/bus/platform/drivers/i8042/unbind
+	echo i8042 > /sys/bus/platform/drivers/i8042/bind
+
+Under the default reset mode, unbinding does not issue the controller
+selftest, so if rebinding works that points to a timing issue rather
+than a permanently wedged controller.
+
+Could you also share dmesg with "i8042.debug=1" from both a failing boot
+and a working "i8042.reset" boot (including the "PNP: PS/2 Controller"
+line)? That will show where i8042_check_aux() fails and whether
+i8042_controller_selftest() succeeds right away or has to retry.
+
+Thanks.
+
 -- 
-2.55.0
-
+Dmitry
