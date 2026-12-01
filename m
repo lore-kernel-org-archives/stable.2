@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796128677;
-	b=L0hdqtWqDczp+kQ1f+icihhkiziZBAkFvGYd22HMsZh9eSS/Gw9SeYeuGQjYHorYX5dD
-	 79WleOlz7h8Ete/5rFjAsJCq/spnjUnoDrESg85K+Rqr7txykiVoMThtcm2uMm27UovpT
-	 pVKvEFe9d24mbq0gILT+uLgbjoB0xklheZe8HKHJ0KyrDSWnQb7t8WfRlkQbwZx5uek8x
-	 29cCTdk5M71rqsXdLqCMGf+F1JyUpJHHq6ZCQFPbQt2TpJsW4YwTbm+RqAMMv0oNvmPG4
-	 0B5B3qRlexWCp1q0/MnNhqKFeE+ZYqY9n6zqGbTA3Kx2Gt+GjpszvS1OinvqiLIqszg==
+	t=1796129215;
+	b=i/5M8W7xVWhs5Ef8DiOdQezvkqP++gGAREjWBr6BByyS4gvYrVEsULjbY7kCCBXK6a06
+	 ONkepTEKIKlq3Q1Q+QWY9Avf7sRkWdaeC2E+uiLnrYYklX8quE6YW4FFplEiCH/6nkre4
+	 +rjaseLKqEFSkwiF7TfLi0zM6K5FnnX0qnO0IBJHJ2Qu+qWrBYr7gtMSsRBnQ5fU+5X9o
+	 4wgTWCKufPiEf0Dp3b7WODnKRHFdqujQrpY3fo3va8j7uh5N9KjPjBShj4hdlBkDMKz+h
+	 sDHPaMO4Qudmf4TclWCA+ksmDG6RnJ3FwFS/t2ZyVNwGco+5iZrvB5gtwrOCToR5HBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796128677;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gCTySrvkb0a4OnbY6XZdmaCj847pFVPCNqnv7XnPlg4=;
-	b=Umq42OtzzHlTKjvmXff/kzOI9RXJ4P//cRL071TLw3kqp0oc6sJXRrYB3WaM6uqALGDz
-	 6we1eDad9U2GEmFxYjMbpP3OCaG1c3BJrccbhbq7WUuJ/AeToFPy1X1mXwEEvZ6jrBE5w
-	 HcEFKeue5bjhv1zq5WF/ah9r6P4yVeqx5Qo0mnzYwFXiCrglwbcRUNIqWrD4T5FCZlKO7
-	 YIQSFLA6VN/UrNqFn7rwIQxL+IxtA7AtNjxHyRHzt1c+ZWeE/vEWlEUCpbM/wIqhHtVyT
-	 QfnaacHCZirjMdIRiCQg34aEL/3SeGCk5bo4UEF0OLIxiwjxw826Wzhaa2yMMihD2wA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129215;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=xeVCes69Mf10JYiYbwm8s4JC6knlMOSqFwSwr6ETRX4=;
+	b=Ldj2/0s6zYGNzL2Yu5PXkweoNICYCx7gS1sCx5YTBNCmTqxXdDnZOT2GNPZ24emXf4ro
+	 dI8xfN4Alveh34G8wrpueffhQ66uL0j/e1lqBTF6zK7FKutXw+jLGOYddi/9XcxkbogIH
+	 ageOPcP8Cbnaxdu7/x4QhfFuBqnl/fxrJ4KgAWFmHSqVqprhPFF+vsc38zDqSO+q/q2QY
+	 W6TVJxyL70aLuPOV2mdDrTGClBiXwWjyGnS4dP09tP8WkFxsxUKKvHehpPPcBbLk5r1xE
+	 1Gxay4w21T/qOIaljF1RHCpCQtYclewkmnJ5vyCG0/SYCio0tOapq0LBHlZ9+e5BQwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOyDMlSq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3VsFLZG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D4A606A681;
-	Tue,  1 Dec 2026 12:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 913BE606A69A;
+	Tue,  1 Dec 2026 12:46:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VOyDMlSq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4B51F00898;
-	Tue,  1 Dec 2026 12:37:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3VsFLZG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3AA01F00893;
+	Tue,  1 Dec 2026 12:46:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796128677;
-	bh=gCTySrvkb0a4OnbY6XZdmaCj847pFVPCNqnv7XnPlg4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=VOyDMlSqpgbRS946//IWvEJ/+JviiX7tr2ig3PUVB28T0hm9PWfjs8zzk74z6dBjh
-	 759CdyZje3pNgBq0U/SdaS91RxCChuAO/7vKgGDkcB65qECCCZUyncljVbnIlYUzMW
-	 F/lHkDCKYu21QF3YaznO0t4oiUKtsYZ55teyJa3g/nTxFAPDnl9tC8x35zDod/dZPf
-	 rKledEIzsDtq7EKCxOf/2rbz49/WMEIIDwJ9nx6g754i0SwkjvL9g/5W1sPUlM48Kk
-	 8P+vEBzJY+W2yQqWr0gWnKJQFpQhxA8dHCM0kmV9PFfaDYA3tHAEB/yV7lJeNq35gB
-	 HYG3Rj8IOPEpA==
-From: Christian Brauner <brauner@kernel.org>
-Date: Tue, 01 Dec 2026 13:37:26 +0100
-Subject: [PATCH 2/4] mount: don't let an empty mount namespace undo a
- chroot
+	s=k20260515; t=1796129215;
+	bh=xeVCes69Mf10JYiYbwm8s4JC6knlMOSqFwSwr6ETRX4=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=c3VsFLZGiqJNIAFhgz2ZQEg/fBfJfvKJVx5oCXdQZljWamwxEG6GzGE34So/PEYca
+	 jvpuy5vZl84YaJSQYkDdHSFL4TbuyVIs9iMhTM3wmCIeRJLFHCKrbC9Povyk4O7rvd
+	 wvbv14VNXtXfiu4b4NCH5Cnw7dBv4/SdOFzL0YhP6zvCLOHFIUZCJ7cKiq83LUT6XP
+	 LzX52/KW+sfBG/nkXO3QpY7K/xD9sNAUDBboGZiUsb5Md+whT9GYJhRM26og8I6pdJ
+	 YKF3Gh3e/TTxmw0pTPkP+RsphXNj+lUebyJuH/ahl6SKSSriOo70IaY0vm7Jq4P/qT
+	 pAbZ75JIn1mGg==
+From: David Hildenbrand <david@kernel.org>
+To: david@kernel.org, xu.xin@linux.dev
+Cc: akpm@linux-foundation.org, chengming.zhou@linux.dev, 
+ donettom@linux.ibm.com, kmehltretter@gmail.com, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, stable@vger.kernel.org
+In-Reply-To: <20261201074524.539495-1-xu.xin@linux.dev>
+References: <20261201074524.539495-1-xu.xin@linux.dev>
+Subject: Re: [PATCH v5 0/3] mm/ksm: fix ksm_zero_pages accounting on fork
+Message-Id: <179612921262.21066.12624453181739083039.b4-ty@b4>
+Date: Tue, 01 Dec 2026 13:46:52 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,65 +61,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-work-mount-empty_mntns_chroot-v1-2-070c96c234bc@kernel.org>
-References: <20261201-work-mount-empty_mntns_chroot-v1-0-070c96c234bc@kernel.org>
-In-Reply-To: <20261201-work-mount-empty_mntns_chroot-v1-0-070c96c234bc@kernel.org>
-To: linux-fsdevel@vger.kernel.org
-Cc: Jann Horn <jannh@google.com>, Josef Bacik <josef@toxicpanda.com>, 
- Serge Hallyn <sergeh@kernel.org>, linux-kernel@vger.kernel.org, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- "Christian Brauner (Amutable)" <brauner@kernel.org>, stable@vger.kernel.org, 
- Forest Huang <foresthuang3@gmail.com>
-X-Mailer: b4 0.17-dev-04696
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1487; i=brauner@kernel.org;
- h=from:subject:message-id; bh=WrQ/imS7airU02HWQefXqvoWk0yZ0Zi3s9O3/ionSPc=;
- b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTz7Z9RXyf7TbZDVULvdd//pg2/udK8L2yf+olrmcoN8
- /ar+TclOkpZGMS4GGTFFFkc2k3C5ZbzVGw2ytSAmcPKBDKEgYtTACYSl8rI8N3q+uTlp7SSQlO+
- PZ4R8Iizz6lm0j+GpxzPg9IaZ2neucnIsErz6ZcGuRWlFnHJle6WqjJ+nqf2P40MMXl7KcyI01u
- eCwA=
-X-Developer-Key: i=brauner@kernel.org; a=openpgp;
- fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
+X-Mailer: b4 0.16.0
 
-CLONE_EMPTY_MNTNS resets root and pwd to the root of the new mount
-namespace. For a chrooted caller that means leaving the chroot. setns()
-requires CAP_SYS_CHROOT for that but here CAP_SYS_ADMIN was enough.
+On Tue, 01 Dec 2026 15:45:24 +0800, xu.xin@linux.dev wrote:
+> From: "Xu Xin (vivo)" <xu.xin@linux.dev>
+> 
+> Currently, fork() wrongly inherits the parent's ksm_zero_pages counter
+> and keeps the KSM dirty-bit marker on zero-page PTEs, inflating both the
+> child's per-mm counter and the global ksm_zero_pages counter.
+> 
+> Patch 1 fixes this by resetting the child's mm->ksm_zero_pages to 0 in
+> ksm_fork() and clearing the KSM zero-page marker when copying present
+> PTEs, and documents the behavior.
+> 
+> [...]
 
-The new root is an empty nullfs so no files become reachable. But the
-caller isn't chrooted anymore and can create user namespaces again. The
-same goes for a task rooted in failfs.
+Applied, thanks!
 
-Require CAP_SYS_CHROOT if the caller is chrooted.
+tree: mm/core.git
+branch: ksm-7.5.misc
 
-Fixes: 9d4e752a24f7 ("namespace: allow creating empty mount namespaces")
-Cc: stable@vger.kernel.org # v7.1+
-Reported-by: Forest Huang <foresthuang3@gmail.com>
-Closes: https://lore.kernel.org/CA+_=DuRsVXZuvxJuGBmLX-9=p-K9wa0k+4EW9F_hOJU_ATbCQQ@mail.gmail.com
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
----
- fs/namespace.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Applied patches will appear soon in mm-next, followed by linux-next.
 
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 82738b818c1d0..4acd6f0773530 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -4431,6 +4431,15 @@ struct mnt_namespace *copy_mnt_ns(u64 flags, struct mnt_namespace *ns,
- 		return ns;
- 	}
- 
-+	/*
-+	 * An empty mount namespace resets root and pwd, which takes a
-+	 * chrooted caller out of its chroot. Ask for CAP_SYS_CHROOT then,
-+	 * like setns() does.
-+	 */
-+	if ((flags & CLONE_EMPTY_MNTNS) && current_chrooted() &&
-+	    !ns_capable(user_ns, CAP_SYS_CHROOT))
-+		return ERR_PTR(-EPERM);
-+
- 	old = ns->root;
- 
- 	new_ns = alloc_mnt_ns(user_ns, 0);
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
+
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[1/3] mm/ksm: do not inherit ksm_zero_pages counter or PTE markers on fork
+      https://git.kernel.org/mm/core/c/61da5a94
+[2/3] selftests/mm: fix false-positive and racy KSM fork test
+      https://git.kernel.org/mm/core/c/1277a157
+[3/3] selftests/mm: verify ksm_zero_pages is not inherited on fork
+      https://git.kernel.org/mm/core/c/56e0ea1b
 
 -- 
-2.53.0
+Cheers,
+
+David
 
