@@ -1,95 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.74.76
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796111656;
-	b=2fP3zLjdjNl5ZRxJIQCTe+h6vbXkXKuEO8ruJHK6swnIZx7MGVoBcyA5DD9PtH90yObT
-	 BLf4X9bl94Uw2V5zM53ylQuAyPoZO5k9NkxgZq6pMmVsLTB0N7iUBdSe9r/bRfaG7Tjri
-	 XM7c/Ghv0WjZQYRe+8dKccHEjIjJULcQ+6Mn4w6f7F+f3zOxjPrcLiM41H9QSz7/g0T+Y
-	 KzLYEqP21+0vVjodXVq16iiltwgfFUJWVIb+OcEoy6Yh/3Dey3n1WkYASThM4X0SU0ApO
-	 iwZ5QhJAtC8bGUGzFlqfs0AYKZhXFWsYPGGAEG84urfJ4bXFMEL3Yv3EyWezSfFaNlg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796111656;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zj6gITHv5rW6HOded9l9khVZuOARxUg2ZOAZd0i61lw=;
-	b=oU9I18J3zBK/Hs1lbN83JgAXQAerFgOklBy3xvCtX2RzURqf1tXLcEh/hMH6OBxOaNEV
-	 BcLZj6bQlrVKmEUkC/QHAP4f1kpCebG+xpFz8HFpnXp5onMmdwu+H7x/QPsZ9LODWw3CJ
-	 ghWXYhsCOKY5DRGh9wBaOA4GNpWQgO+X6QgqNGJHdw5FXYMNGet9JXoZt24rO/ObzzT1b
-	 MFx/IBiHSwaXMVZmzK+xYs/GoXeOG+ZDlY3g1DoOLy7jl2ERVbxGVBdwtzkwltV4c+CKu
-	 C6xj86XlpxlVJstWmGMp2ZaMOHBS1ikk+l9mYt5e42FE3IYdTayxu2tn1+VBWE+r1KQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hotmail.com;
-	spf=pass smtp.mailfrom=hotmail.com;
-	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=mc9DxOL1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.74.76
-Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazolkn19013076.outbound.protection.outlook.com [52.103.74.76])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796111729;
+	b=kWn14D19LL/AEV5305wDb1JiUnlwodyoacqVSElmt4Ezaa3sUEjRjxciKXvcVT9YIFLl
+	 swQWzZe/uwi5ivY1F5z0aTgP9iYPxoxCUBcbB6aIr0JpdZOB5nYfhZITch7V6pn6HRY6O
+	 pEP6Qh0yfgYVapyjSVDW8zaNJLPqlgo7FF6JOcT537MkVrQn1XOIw8bE8gRXp50urONZK
+	 1lbu9r4ODjow6fttYUVmv29+FSVrgD7VkFxtCCRnRcRKQkCSK0nEr76eQqBFS2g9COKK9
+	 MQMYoRm1gG1F8vvLHY/84ApCwlNmTRW/0g2yPL1jSELIpbqyWWrKTOd3qACbOBlBW1w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111729;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JW4E+WL2Z2aO33NqfBFQXiqcZbpB26k9Z3PGhTGWYKQ=;
+	b=EvjNlhi9OcUOxRk0wWcLY6210sjFIBevPgMxCsw48WWV434pDpKv+FUJbVjz2QGIWeq+
+	 NF4OevJ+9HeUIlXxJG+V2GaFSFA9Piw1gAiP4hFLKGStxVeqGVF4I9C49SgsFRCDgltMa
+	 fJjqdh3l1HahD1t8dofHOXrfpb/EltgHocX69RMOyQZqy3m10gOToFq7aPNx/IVJxxZ7o
+	 g3a1MfepUKYOx4lwGK76cRIh9MsxTJIKq9FUY3xTcWLabtb++zZFn7/0rxTcDqN5qqldr
+	 uMxoWOLabzHCXzUaCLoYx0LFeUO/bpinS/9hiHVJXwFPm474WOYRxPPBsEGAlZWU3wg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="eoyaT/vy";
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 748A9606A32D;
-	Tue,  1 Dec 2026 07:54:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 748A9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hotmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC3A606A320
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 07:55:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CC3A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=mc9DxOL1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZjpD3nhVSWT8kgv5amCFwAFrcMgYWAMqf3znrq+SJ12pkeuAkSKGJEqnNTxfkwun2l+UMSWBAWimLkqFFLQ7XiVKll0GHRisIbPjaRBvYY6YQZ3WTnw1DlDeN2VjiEnepHFTZkDc/qanuizWxAfGbOoQ1XOCQXv+xeG0zQoJ0OCz8wuQ5ZV4Fjk7cJTj70xr+rEO1YIpRTlpl0BTuoMaaELctVrPUwl8f1fFjW1EqlMJMJJRQaRaAJmu3bO9YzPD1DnmfLEDOgZwbSSw4Yd89fsjoARa7CZOh9KVFOMoDDYBvu0K/DblqmbQelfvNsKkW+M6ndrl0QuExzIlZ+JUVA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zj6gITHv5rW6HOded9l9khVZuOARxUg2ZOAZd0i61lw=;
- b=Lb5+nOpokwtM9LFuYwC4SntiudmPZJvvVymVHpNHFmXvmLObj5xWyl55U9wTBbAa0omtpBB95bSrGYa0QUhRyhw2V8x8tQRDdr6IysE6bkUw4+0Ur31SRzDZfkrZVrKfOot9W4jCiq4vDcTt3jl+J0ivfk90BkzPvtjNWldtORZT0wt8r7+DncIro2VsYUFieelNQghWtQATT3YPpBtyV2sOuarx3OaptdZSeOWrm7fs/VCAHM3GsWF8XVOQAwsUWBKd6SON8MgWIHVkwULLkFUpzaR/0AO6sEs1t9CHm3bv9UHo9/t4ac3rgBlPr8cOuuDFKZkC4oWLkaiy7h6kuQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zj6gITHv5rW6HOded9l9khVZuOARxUg2ZOAZd0i61lw=;
- b=mc9DxOL1D+dzZoI/Bc/3nqVrFcoI7TSTe1Zluox6DQLwZQJ3YXsX7sEwIVpAujKmyQF7PimdWk/yS7FGR0Gxrd2ASZH0AzZ/m5yTTRbDRZeOQnawgiLvcbb7xLR4P3SDA5bR88+gzYhQ2A/gdeiXc2ACLMcnrIEoelUBvWOEpphVB0YGZ9G7zR6tYd5xSlh+NVMB/nTMIKjOOvqNskb+tSGxokkkTx/CVEBU/F+XCUU9XM5ZgbPSF8EodVqFHZm7R+1EHNeKZvuplURz5PIvbxLun4jXOqz9Zy8PrJvKPx9Vujizd/RUWDvpzaKKEXZKAm953q4ENAbrcfLACmbGiw==
-Received: from JH0PR01MB5779.apcprd01.prod.exchangelabs.com
- (2603:1096:990:49::9) by JH0PR01MB5987.apcprd01.prod.exchangelabs.com with
- HTTP via P2P; Tue, 1 Dec 2026 07:54:09 +0000
-Received: from JH0PR01MB5779.apcprd01.prod.exchangelabs.com
- ([fe80::1d17:30a3:e2ff:4f45]) by JH0PR01MB5779.apcprd01.prod.exchangelabs.com
- ([fe80::1d17:30a3:e2ff:4f45%6]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 07:54:09 +0000
-From: Wei Wang <wei.w.wang@hotmail.com>
-To: vasant.hegde@amd.com,
-	joro@8bytes.org,
-	suravee.suthikulpanit@amd.com,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	artem.anisimov.255@gmail.com
-Cc: iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Wei Wang <wei.w.wang@hotmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] iommu/amd: Skip the southbridge IOAPIC PCI class check in guests
-Date: Tue,  1 Dec 2026 15:53:41 +0800
-Message-ID:
- <JH0PR01MB5779C0E82E9178AFBBDD11D0DC4D2@JH0PR01MB5779.apcprd01.prod.exchangelabs.com>
-X-Mailer: git-send-email 2.51.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TY4P301CA0028.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:405:2b1::10) To JH0PR01MB5779.apcprd01.prod.exchangelabs.com
- (2603:1096:990:49::9)
-X-Microsoft-Original-Message-ID:
- <20261201075341.1580689-1-wei.w.wang@hotmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eoyaT/vy
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0481b35c9so66548035ad.0
+        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 23:55:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796111728; x=1796716528; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JW4E+WL2Z2aO33NqfBFQXiqcZbpB26k9Z3PGhTGWYKQ=;
+        b=eoyaT/vyrxhcUDpPwG4QHNwVrJkk1aDlOxgmZXUbRur1m0sId5+Aosn20CSOnBDFuU
+         pQffOPwx3SWRl8rrZ0/ugAfHHcG0vK+OkEHktusEuwihvGGyHC2Iq6sZ9kMN1CYVv6rG
+         CFvOymsf108N/sjNRzd2sLQy7nYt8JRnlS02xfo3og2NjR36jlaZcNMg2JiYcWuJa5hK
+         bi4WMPmf8UdhfFVSi+rxhmXjM8sZRKYGj3G2TDUCZHW+Y0Focfm9jP5OzlImSymHEA1S
+         kkER0UPF/pGJ0MNv6cNqdi8ydoqtlPLPr3wbH8bFzZamLNbojv4lFoQqisDqyQUcCD14
+         rzzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796111728; x=1796716528;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JW4E+WL2Z2aO33NqfBFQXiqcZbpB26k9Z3PGhTGWYKQ=;
+        b=mtW08g1wsDomGBPxRckwzXf5kJKGlcjRvReh3Q1BOnvEsKVsjJfzMDr/9RXH9ZZp8l
+         dTFDtqvJFiDKklBasxZSSg6L4+DFxl4NXeOT0Pd0LuvjBEOCpq78QyuDwc0EonPdkD97
+         bvtQzcFSSiQRaBT9EzlF/aqejHMRUPF+vOrMfxwss+hrVm8HFybJ2g58xiHs+AZ1yq6k
+         EQdknsMU9BSK3y1tKO9G2s9Uc7IChzPg4EpteqqtTnyioszAh0J8iov7F8O0CtmJHaSC
+         DyvzVbBnvIREqJhSeUwwOnOLr4oA52TYoDEhoPzCSvzSP7vshQljJK/BdQnYiy701+hs
+         EMzA==
+X-Forwarded-Encrypted: i=1; AL+hErE+W8cfL+3KMPHfCSZ8/UPYBWxSrhxqroPzbhb2Skj1Ykea73WtcbZCZ86HezGzR4eHuKai3K4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/AwMfTKiWMONlWvt2zbQn1EYC1m9btzQqd7PdykdtiLzUQBIx+
+	jyN44z49qFVznTEwK54goL8e57LOQLFf3x/NuxSkI/xovzQqMPDYzveG
+X-Gm-Gg: AZFdTZe498TRYe5sS1hMLv+tXhNnD9bsc5P2BB3bT7JdXZ0g7cmLjHOTyyfsAe3iO+W
+	5wkSrJsSYUezQ6hTiHha4BKsdi5ifik+z86vccgWZqKm8v995qwFpLPqyPIs7TB+JZ/PhPY5TYT
+	lQCBM7WifQBoqOlJ7gj/7/PrTz//3At/N6ycb3jJfJ+CrplAoJcQZU8ZpAxRCzHZDCR7BWdTS/H
+	cyNqkAQjDrBrkHGbHLaDYDisOptw5KGs+hyiZTiGPiJ8PmwJVoWMF800UMntykDHyttwXELEm0j
+	MRjZbvn8HRwndY9qF4H/DqXC3Cy/FpQWTcMkJxGZP21gsXfTjnGOk40z9vmev7qnCw1wbEPu/7Z
+	3mcGNslznGm3pxI9Js8WopuTrUpL0QedU8CAiV3ShuA6jBQ8S7pqxjY6X7DhspJLozZR8Pr3Tsw
+	KhmoSbEZTzOn3FZsvFTAbSMT9vYyUmVL76lrHvT3Wwg6wciFK5uFgdG2Alx1uEoMFL8rHtbIZmS
+	TmLpwQdQrzb6RR7u9Px/L2niKoQrnmmUYyURelxiAKWpdsNypktbhsHXytpkV/rTuj92bJPr0cl
+	5vzsLq3Icp2Y6Cbs2mBl0dItVzFg
+X-Received: by 2002:a17:902:e847:b0:2ed:294c:2b9c with SMTP id d9443c01a7336-2f03f242559mr314149845ad.51.1796111727801;
+        Mon, 30 Nov 2026 23:55:27 -0800 (PST)
+Received: from Mac ([123.215.20.10])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f08d73dfe0sm142228235ad.69.2026.11.30.23.55.25
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 30 Nov 2026 23:55:27 -0800 (PST)
+From: Jiwoong Wi <dwdnlzj@gmail.com>
+To: Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>
+Cc: linux-nfs@vger.kernel.org,
+	stable@vger.kernel.org,
+	bobtobabz@gmail.com,
+	Jiwoong Wi <dwdnlzj@gmail.com>
+Subject: [PATCH v2 1/2] nfsd: reject LAYOUTGET on non-regular files
+Date: Tue,  1 Dec 2026 16:55:01 +0900
+Message-ID: <20261201075502.22214-1-dwdnlzj@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261130070511.65684-1-dwdnlzj@gmail.com>
+References: <20261130070511.65684-1-dwdnlzj@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,119 +104,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: JH0PR01MB5779:EE_|JH0PR01MB5987:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 6c1fd913-2270-49de-a6ca-fc69f13b23ed
-request-id: f6d9bc2e-8d29-4196-192f-08df4f8047ba
-X-MS-Office365-Filtering-Correlation-Id: f6d9bc2e-8d29-4196-192f-08df4f8047ba
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|41001999006|5062599005|15080799012|8060799015|55001999006|260925184616899003|5072599009|12121999013|37011999003|23021999003|19101099003|51005399006|4140399003|25010399006|19110799012|19061999003|4302099013|440099028|3412199025|10035399007|1602099012|40105399003|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?bJx6ib8y/W7K3LBxRSwZdhj01pjM43ypdE+xruBtby2yoQsEbrA1IR2HUJcj?=
- =?us-ascii?Q?Zalr/2ShXoFJYuKwXSOyKfSgWgfiyt19/H32JChOvo1YJVWeKFkrXBpt009E?=
- =?us-ascii?Q?p9UC8CcWlv80Kp+y9QxXHu/UPBL7aBlzUSrxXcEYTxTaqAha1WPJFil8+HUQ?=
- =?us-ascii?Q?ewC9PHx93Tf/fod9eZJixMKjJwNqvYhXfc9nS1CVRIWuNfjnBgVsa7XUssxd?=
- =?us-ascii?Q?S0DKpqgpsu4Z9tUMjRqdwQg0uZkoasCx+5zcWu1zsw4gK4vS1RlMX/br9zaN?=
- =?us-ascii?Q?fm+NYC1nia6TDF0UE4DgyCAOG7TNG5S7zRC9gdQvcyyGBzh2L1RHqVu37/cx?=
- =?us-ascii?Q?yRCxAs4n8ZDMq2IZ8Q0ND9x1/ZMXhHNzgcJXQHxCXZMWbhRcijtHGOh7oWxo?=
- =?us-ascii?Q?Rc6kuoeofhYSDBHcsTh3QfwoUrGVY2Gll9N4rzbPmw0YFzqpGzW2y1E7Ajb0?=
- =?us-ascii?Q?oXOlmwrzGBhqXzyLeTnDE3A2f8J6z/Iqpnw62Ocb0xFHhyf1VoOE6qYVLZgk?=
- =?us-ascii?Q?OH53AYaRRIOYw7zTLKDrcTOKNVf970P3QVxKJ6DxFXelAoKDno/ewyKE7AWf?=
- =?us-ascii?Q?KpHTDS2kwy7Yea3FpoOPqW+xve3x1MEPBxJfaWAHDJF8gq61OBgeBsJyL2UX?=
- =?us-ascii?Q?qlLxO3VzuVEcoZKjjeYzAJ+En6THnVWtmT3LXCpKhNaxJ6Y7EPoSjZT41ptQ?=
- =?us-ascii?Q?IYufoGKnGy3aXVUXMF+T7PMXBI3H78NtJWLJj0X3bRMfD+Xj+JzDveVvwgPL?=
- =?us-ascii?Q?VaEud+2tpHIcEUR3PbUOKzNwjdg+Z+ou0XvgPkfrYFzsPCHkqwNr3F4QTS3g?=
- =?us-ascii?Q?3XWwW94ErTE+hi8gtIGxJQEWmARi96gqBq3KqolO36BpoYpaHlqns5C4RxEQ?=
- =?us-ascii?Q?JSWEZ7pbHrRIReE3q1d8/C09gJkzXRWv78qz5/VNnKCY/H8vd85bceqVXLzI?=
- =?us-ascii?Q?Ez8B3lbXYzKAT/qUDsIjuabvBJ/yrlFwXb0I9GPGG72fPiv+8nChjD/k4+4b?=
- =?us-ascii?Q?Gp+7v+AbXmJaY0MuFQW+OTCy5P8xf96Gi79vc7dqyUVtbZ+hMFHl2PLqaHYr?=
- =?us-ascii?Q?RAoa8Tj+n8OW/UtbpxcIyndbYMadYavTMiMDsXD9NCLjjxWmZ8ENaChVr0Ni?=
- =?us-ascii?Q?zQnSIFnQhoHlR1rW0JYaEwxc4wPa6qO+2bRI60eqgcV/Y12hYVL2+H4poJKr?=
- =?us-ascii?Q?c0y2SD6/voP4K89h?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?nvUeqpKrnzvjTf47Vo7uoS/824WwE8P5jTEroixBpf54j5TuvxTXmWV4gS5a?=
- =?us-ascii?Q?CzxbFt7arrL8zJ7k7Ip+YMoaWFAoB4XsgK3x8Gcaf6/zaZvMGmeFbfnOck69?=
- =?us-ascii?Q?YKU+Aeg2RwwqkKIqlvLmOP1IccolElqFFVNbIxxWJ+H+6jFZ5EcNnvtw2731?=
- =?us-ascii?Q?g+kNE1sJZCeJV8iNZ2+izDz7955noZ/7OwkAFKPL9RNy2r/KdgkC9B1Qii3u?=
- =?us-ascii?Q?TpOrS0gcTx9ra6OjDs4SbpHeD723KCDoIKiC0I8QaUa1lDLR6Miw1eqYDEGq?=
- =?us-ascii?Q?fV3LjBNcjj1t+u9epaDZYLGZ9f5/CBs2/YYUN4V5XpPmK/QrAPCSkIpZ/3Wq?=
- =?us-ascii?Q?+P8rFcxpUWcqH9Y1N6jRONpznFVXndHWbilwP086KOYfcPweCN3TGNwdHu0M?=
- =?us-ascii?Q?t5a8D0WtOuTRowoaX1XHW/0jMz9MJwtMxs0efrzo0Wf1sS3XTJbYYlHfeS8h?=
- =?us-ascii?Q?0auJQg2IkFG1BRBtwk5w1rn1k5Y/1fouFT7uP64BedCWzeBOeQPICDnl47jL?=
- =?us-ascii?Q?VhzoCusKHnFbDD+X+9Q3Oe+dokpRzgAG7emXZc3H5C6PAsj2GtuHJgiLxqFU?=
- =?us-ascii?Q?5/czXizBAC24U9PQzBDiBqrVPlEmUn+YOVUEbtoheqDHmQFMdv6hYV3F04L8?=
- =?us-ascii?Q?b88J+4bq6p5yX18S8rS0kiuj/hpmwjLfuqjDhVKCgGzE0HWZabEhjNSqgO/M?=
- =?us-ascii?Q?vjKUyQH6lIvET+brI93DYUUKjrnKl1DfWnkan1lciWCyzN+cHtt54XWCHBbs?=
- =?us-ascii?Q?FcU/KYs/mZp5ZcmQGoKk9oUxBh9cSLuhv4FUTFtYWZmrJ5rRk9FPICvl342p?=
- =?us-ascii?Q?Y7umoLHBi0HwBHk+9gRFt+qkUfgsgDmxcfY08GKBVMHC9Ba/9AprVwfzIjYo?=
- =?us-ascii?Q?pOTk1nexFBYWpmvnJGcrgMmJo7t613WyVIFlszaxp9Xj1miK8sO+UuiYZUEM?=
- =?us-ascii?Q?kFGphIVpJv5nxpEK9bZOPvvlekPk2EI6mcc5Ipl0dhmPS6TG/7W3436AGrY2?=
- =?us-ascii?Q?sbP8jr6WV8xH2iCCSHq8G0kcxKydD4rfq2wUDzPxT/03hjEHHwpMVmhIawtw?=
- =?us-ascii?Q?c1wEgT39/aQfPHiCJAcEieSsTydWRhGseRcx/GeSJ6Lnm/18tdpS2hZMxvFQ?=
- =?us-ascii?Q?chLxBukvoViPrAgUTu9YsL/80jYBmnKACk8tt9LfTCDB+O+yNiKiC0BKO7sD?=
- =?us-ascii?Q?gKFIcSYjoRu+2os5Z3QnXlr59XlV1fCQoKC0SALayBkgL3M759tWntGDpdLz?=
- =?us-ascii?Q?0jZG8OgP9HaximcyqcGU1NN1/CZD9HnuzpyXBCGJbib16syvjjbWCVlxJsw+?=
- =?us-ascii?Q?P1O0EIvqDn2OrkBmqVcKxcH6ClwXlkcV6nUnQzGVrPpRDsglezBm0dw+KsX/?=
- =?us-ascii?Q?zzTboKfesOCZOUlyPtsW05DpPeEq?=
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-3e488.templateTenant
-X-MS-Exchange-CrossTenant-Network-Message-Id: f6d9bc2e-8d29-4196-192f-08df4f8047ba
-X-MS-Exchange-CrossTenant-AuthSource: JH0PR01MB5779.apcprd01.prod.exchangelabs.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 07:54:09.6334
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR01MB5987
+Content-Transfer-Encoding: 8bit
 
-Linux 7.3 hangs during boot in a VMware ESXi 7.0U3 guest with the virtual
-IOMMU enabled. IVRS reports 00:14.0 as the source ID for the southbridge
-IOAPIC, but reading the PCI class at that address returns 0xffff. The PCI
-class check therefore rejects a valid mapping, causing Linux to disable
-interrupt remapping.
+LAYOUTGET expects the current filehandle to identify a regular file, but
+nfsd4_layoutget() passes a zero type to fh_verify(). A client can obtain
+a directory delegation via GET_DIR_DELEGATION and use its stateid with
+the matching directory filehandle. This passes the filehandle match in
+nfsd4_preprocess_layout_stateid(), allowing an RW block layout for the
+directory.
 
-On bare metal, the PCI class provides a sanity check that the source ID
-corresponds to a southbridge function. In a VM, the VMM typically supplies
-both the IVRS mapping and the source ID used by the emulated IOAPIC. That
-ID need not correspond to a guest-visible PCI function.
+With a nonzero minimum length, the block layout provider asks the
+filesystem to allocate the requested range. On XFS this can create
+noncontiguous directory data blocks. A later CREATE can then index beyond
+the leaf directory bests table and cause a two-byte heap out-of-bounds
+write.
 
-Skip the PCI class check when the CPU advertises a hypervisor. The driver
-still requires a source-ID mapping for each IOAPIC. With the check skipped,
-the guest boots with interrupt remapping enabled.
+Check the dentry type after fh_verify() so its security and access checks
+retain their existing order. Return NFS4ERR_WRONG_TYPE for non-regular
+files before any layout provider or filesystem callback is invoked.
 
-Fixes: 16f52863b2ec ("iommu/amd: Dynamically verify Southbridge IOAPIC via PCI config space")
-Reported-by: Artem Anisimov <artem.anisimov.255@gmail.com>
-Closes: https://lore.kernel.org/r/d5646630-9f56-4b29-b0e5-56f5052f9f75@gmail.com
+Validation used an arm64 kernel with 64 KiB pages, Generic KASAN, and
+lockdep. The full kernel built with GCC 13.3 and CONFIG_WERROR=y; the
+changed object also built with W=1.
+The unpatched three-block directory layout trigger reproduced the
+out-of-bounds write twice. With this change, directory and symlink
+LAYOUTGET requests returned NFS4ERR_WRONG_TYPE, while a regular-file
+LAYOUTGET succeeded. The CREATE following the directory request and
+NFSv4.1 mount, write/readback, and unmount tests completed without a
+KASAN, Oops, or panic report.
+
+Fixes: 8b99f6a8c116 ("nfsd: wire up GET_DIR_DELEGATION handling")
+Link: https://lore.kernel.org/r/dded948f-dfdb-4919-aae1-bf84147bcd72@slotpi15m67/
 Cc: stable@vger.kernel.org
-Signed-off-by: Wei Wang <wei.w.wang@hotmail.com>
+Signed-off-by: Jiwoong Wi <dwdnlzj@gmail.com>
 ---
- drivers/iommu/amd/init.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Changes since v1:
+- Explain the GET_DIR_DELEGATION prerequisite.
+- Correct the Fixes tag.
+- Add a separate LAYOUTCOMMIT fix as patch 2/2.
 
-diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
-index 69f38ca8ff87..a7f7e9e7e96c 100644
---- a/drivers/iommu/amd/init.c
-+++ b/drivers/iommu/amd/init.c
-@@ -3208,6 +3208,14 @@ static bool __init check_sb_ioapic(int devid)
- 	u8 devfn = devid & 0xff;
- 	u16 val;
- 
-+	/*
-+	 * A virtual IOAPIC may use a source ID with no corresponding PCI
-+	 * function. Skip the PCI class check in guests and accept the source
-+	 * ID from IVRS.
-+	 */
-+	if (boot_cpu_has(X86_FEATURE_HYPERVISOR))
-+		return true;
-+
- 	val = read_pci_config_16(bus, PCI_SLOT(devfn), PCI_FUNC(devfn),
- 				 PCI_CLASS_DEVICE);
- 
+v1: https://lore.kernel.org/r/20261130070511.65684-1-dwdnlzj@gmail.com/
 
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+ fs/nfsd/nfs4proc.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/fs/nfsd/nfs4proc.c b/fs/nfsd/nfs4proc.c
+index bb149a3e9a..92a92b3e6d 100644
+--- a/fs/nfsd/nfs4proc.c
++++ b/fs/nfsd/nfs4proc.c
+@@ -3082,6 +3082,10 @@ nfsd4_layoutget(struct svc_rqst *rqstp,
+ 	nfserr = fh_verify(rqstp, current_fh, 0, accmode);
+ 	if (nfserr)
+ 		goto out;
++	if (!d_is_reg(current_fh->fh_dentry)) {
++		nfserr = nfserr_wrong_type;
++		goto out;
++	}
+ 
+ 	nfserr = nfserr_layoutunavailable;
+ 	ops = nfsd4_layout_verify(current_fh->fh_export, lgp->lg_layout_type);
+
+base-commit: 3c6328ce32970f15f882ff3c6ab1b1648723b000
 -- 
-2.51.0
+2.50.1 (Apple Git-155)
 
