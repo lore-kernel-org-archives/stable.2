@@ -1,103 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796117551;
-	b=4N37S/s9Bv1YtWbN/Nukbw4QmPRpVHkGa85NzCm0rwYq6Xmo47SVGqsQbCqFFGFZgnhx
-	 B25uXXI5+LmR5/9dxWZPWrpzp14AW0ZocbusGqjaQmsxQwrKbW25MwR7XV5flfZIrlMsw
-	 3yO04bny/Qv6wqd31tt+Zh+kBKPIHw720nP/WpcoNlTTPcZrPei59qPnayOEuzvNHEqqI
-	 7TtWfBHefr+ZqFqSJ1nuvFLeO99y8oSbkHqv6dV63MMCfbYbLD2h1F8Ls4QLBHtg4hk+q
-	 Qnv7tgRFhny1dKMBbWbkn0nrrkIvld/4/JEsYD+GcRaiY5n/4wWIFvLcveH4Cz+b2Qw==
+	t=1796117676;
+	b=hBTiRiCtEPFd8IzyMWM0S6+7vGruQn+K61soaCxA+q3uu6cy64UsMbwBs/txeKYIFVp1
+	 w9dK5WmL9CUBTBgMjp3WjWQWKk5XIhrQhFAjKXgpjRojyR6YRcrCZOQCaUgqg6tjE2Oj6
+	 O2sWElOQw+LWsPRtaR2pkkHpzSfenzRVwV8+4tKJwRUPFqcQM0wGlG874T8va+V85Trie
+	 1FL3pVPlaTLsTJObgLtgpDtkpAyLKBCiqQEFrNQlpSs7Z8+IhN3GjDwvhQ3EyUl5veakU
+	 Yw+KidkNvdn5b7vNun1hyrmXWLjCo/2ZP5OUONR/iheN2oa2POehIhq9HO+0GDuLQZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796117551;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/O+lq593H0PXmK301BWVlv0TbSKoz31DBtbofbQ4oQs=;
-	b=lQgPTIEc4WAsuO2aPabjtBP3o+Nwk3z4sb6eju/ru1f7frNLtii/qGvIjCqouZogckhA
-	 4pPMBCwgOHcb7Aja2j3wwdcP29wCEcIIRiwnSka1qG/3tPP33Bc0n2esgsRCoptBE0IAr
-	 3KoXsTzz7qWVitFdhgif9+v+hk9InAiVvfHLwirojK5B4M/Hb3jCsRj6IcbJhyqcQ0EXd
-	 UyeUxb7095CMm7E4iCMIp6kM0erTPEXKa1Hug263kjuKmLAH4TJrNgMcoZNbySRaWXwXe
-	 oPJ9COzSf0qKXutreTasIXsmrFf+6JR+GosDgeezjF03EyCWEhmrWK9ORTF53MH3Fng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117676;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5njv+gAXZJPlyVieki68FhQDKYjUg4vKVuYnRt7Yzxs=;
+	b=fvwy69QhZhMxkfqELj9Dj8f4jkEOT5VQaOUib+nD11DJSI5zw8FARQ902hHVB6rE/UXx
+	 SgiopkWRg9sSIRANUSDBKJ6sa4iMdX/N1ZIoqqNqH4pMUDvzFlA5r08RVZ+fYPkMRRt1f
+	 qntYjP/bcXSlAEnFGTXQ5VYbZAEJSFuH1MgWzOFFwK2JUXPfqMQTqrPLpbxue1E/jbqjX
+	 4Pp582KVwMIcKF2ll0W8rmMj3MNik3VvqROywd9txWk2TcjnNsFkkpvGRYw1kGzqXEnRO
+	 3vbnwSM5hzhAFZNc1LM/tODy6tuUrBdFr1mtQfitYyFF37e1uNlSukz6AmblshCn7tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AtR1CRQq;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y89sxbv+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 039A1606A325
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 09:32:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 039A1606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25ADF606A33A
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 09:34:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AtR1CRQq
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-49d05d51553so79005205e9.2
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 01:32:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796117549; x=1796722349; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/O+lq593H0PXmK301BWVlv0TbSKoz31DBtbofbQ4oQs=;
-        b=AtR1CRQqzBpNZ8iwBnyarKkfUx0hEbaApayTJmqAS+s9tv6AQ08QNM704C8AUvopCD
-         RbjBWZs12chPDxhMP9uzdBXCzinyFSvbiMqGx8DqP1LF3VY1yCuCRt2K3eclHf7s2w7P
-         A1H4P2ZrmQtCjNv6DCczRVj/GxctTddOE2qFqUX2RZMe97zPn057+t85gxOinUqoIeED
-         U8AIHAwznLq6TpjmdHabT7MxxgNjD4+yq43Mz0LO1M5I8mf+DrqeC6W2R92NkwxNd8YE
-         VyavtEhSPiTkHL4NXrpa+D0nQpftNzgy4n9re8sM7MbBbKbk/LruLZQt5wEsbTIo4Etd
-         IPjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796117549; x=1796722349;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/O+lq593H0PXmK301BWVlv0TbSKoz31DBtbofbQ4oQs=;
-        b=BBRZqfUnWyOKzhV8jjijDyTrF6/NSWzCbTw13SNsOppCxCc8S+tFxpCbPhosplwZnG
-         mdRJMrI97rf4VHbqKmYHIe+hDIvLy2Upa/SYvfEUoN+8jzJ3FKACBgbjVLISSwykhC9y
-         Nnp614ZTcM+8CMmtsjocf/wSMel+vvJ1ENZB24p4ZB3D4wwB2xWpktpS8aUZd0nx2POn
-         bEOwE2B3+2S3JPdU5p0tTKr8xBbBI+cMIn4jKu0rOQXvv4WMpqb7tQEkJ6qLkWTHJVFR
-         0P0pcqO2x4y6qo97yrWBjq/qvcsNA0q8QjgomdizojxMHlVCDelGtjLHkSqbWRwR9yU3
-         11QQ==
-X-Forwarded-Encrypted: i=1; AL+hErH4NFkXgq+GEouWEa/LbIls5DEw3Nx8eS3WtHPVADu8/NzOgknT1xaVJDM+QKEI2pqkr2eg87k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Zunr59mJ8vdGMHijFS/n9bbWxCYdwuToNICVdVCxbnr0tbIqN
-	ArlohKRAE0Y5ly3omdifO1oSIqOvbPZShr+JkbPydFiuNGnFUj/J51Z3
-X-Gm-Gg: AZFdTZfJWNtWookbHJ+ciZtKRsigLM6pF3H3zIjDtEP4RVwCTAi1g3c0q5VKhf8qkeY
-	lNncizovphs9ZUAzDAALWkxgaW1IROV2H1ZSU32BssR0uBXlDvajVyv//3Dxg5bCJ79RwuQyEF/
-	aH8MEV/XtOUn07LdIYGqxdKMniGvRsXQCUPHQEVm19SnsIoXbKXDQOyFJLGlFNe1zKN+bR3gLkU
-	vXsBPOcwlEf8oXIb7fy6SIzoXfMZPHSQye0XAxD7tWh0zVLMVgxv5htGMpOHsRNgmiVIL56/Emk
-	H+qRplxcmhoad9LjVZr0Xs5+QYvxEjrM1xk8Nzr64K1GZD29xTlBH2g5TJJ2TGfMgoAnoHf8OpF
-	ekZb2ekJKid/VhgJ+nUjBoo5Qr0NdH8xLLXlz2EpjyxTIz7gXgzHIcVfF7r7/IsnqjB94BBxldw
-	C+aN6j/RJez/vcgy3Vzt6GrAqXw36SnxBUvu4L6NpnKTzkEAJs9m2MvqC82OnT5rvkGI+ptVh3q
-	Md+LkOiOP6ji8hdRQTYSlvcNlVukMxO2CPfLMA3Gbt8Bp9vB40e7jWg1AiyHqdz4J5e8mpTO6cK
-	pX+K0FCLbttVFjQKZ6rfABeBKjXjSZAI6Xdp4SrTbfIJhVbD1LUKSgE=
-X-Received: by 2002:a05:600d:1c:b0:4a4:fc8c:cfd9 with SMTP id 5b1f17b1804b1-4bb9de0d5ffmr446398255e9.25.1796117549333;
-        Tue, 01 Dec 2026 01:32:29 -0800 (PST)
-Received: from ingenieria31.oficinasStQ.local ([79.116.4.158])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1574579045e9.14.2026.12.01.01.32.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 01:32:28 -0800 (PST)
-From: =?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>
-To: Kory Maincent <kory.maincent@bootlin.com>
-Cc: Jyri Sarha <jyri.sarha@iki.fi>,
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] drm/tilcdc: Fix the driver data used in suspend and resume
-Date: Tue,  1 Dec 2026 10:32:27 +0100
-Message-Id: <20261201093227.242432-1-maximpedraza@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <5f25071e-8c8d-4b05-8359-fd63757a3c1e@bootlin.com>
-References: <20261201091036.230021-1-maximpedraza@gmail.com> <5f25071e-8c8d-4b05-8359-fd63757a3c1e@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y89sxbv+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9EAF1F00923
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 09:34:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796117675;
+	bh=5njv+gAXZJPlyVieki68FhQDKYjUg4vKVuYnRt7Yzxs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Y89sxbv+vKm5shpCeO5fk61lE3/5JNWtWJIKkmcFR2/4Op/wClU2hsTWi+jw39Aop
+	 HHL6a360WR2GPQRwjyiKlmeYsOg6Mxv/Ssup34UUKLFsaRlPBcn5BsOlF5SYLy0akq
+	 t96iFlrGdhnvgMZIgSGR3tj89kGDAEzX4idPKtZ5Vv11MWYQOgjTQ+8NtiGulpo8lJ
+	 PQixyaf5Ru+SWoo9q7RnC1WgVfbkor0EZJK9k5xJb0VWA0PBoeQKo9B/dv6F5hG60X
+	 xhrLOsUNkvJMstvMRpNl/LqYC0ozNulVbb8GJyWqCLEbVmBqBDedzUp3fSv4trhQSv
+	 1/ynPbLD/tAgw==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c4322d310e7so979175866b.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 01:34:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGZ3u6C7xZHJCJjIXbPj/EpuyCLuyx1I3T7TP5NOYjMGOy8c+cFzuP/3M5oYhD7GAgS7XFQoGU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9TrMQRO1vRV1590Dycq1ymL0+b7NmZNm4Ra2nZgMc08T/TpWCy
+	4cQajll9fxgV89jk/RrTDGYCqMfmuILG8LKNP8484HAJOYm48xEk51VPId/ECHeBuejXjqLW9ka
+	6pR/3O+1gMGx0jTD00O7e0l6USuJLuqk=
+X-Received: by 2002:a17:906:c10f:b0:c51:b21d:72f4 with SMTP id
+ a640c23a62f3a-c51b21d76b4mr1694866966b.36.1796117674266; Tue, 01 Dec 2026
+ 01:34:34 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,16 +59,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261127031053.3695758-1-zhanxusheng1024@gmail.com>
+In-Reply-To: <20261127031053.3695758-1-zhanxusheng1024@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Tue, 1 Dec 2026 18:34:22 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9r35AogmMA9ZWcssffXOtgXgufiCsKJ4d4M+5ASuZkUw@mail.gmail.com>
+X-Gm-Features: Aa3M54rIGzFIfad99PA83mdQKfYfQ1nd6yh8cSg62Teq2ZpOEUxAP75ooqzHfcY
+Message-ID: <CAKYAXd9r35AogmMA9ZWcssffXOtgXgufiCsKJ4d4M+5ASuZkUw@mail.gmail.com>
+Subject: Re: [PATCH v12] ntfs: trim the sizes after a short write
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>
+Cc: hyc.lee@gmail.com, ernest.borowski.git@proton.me, liubaolin12138@163.com, 
+	ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Kory,
-
-On Tue, Dec 01, 2026 at 10:29:04AM +0100, Kory Maincent wrote:
-> This has already been fixed.
-> https://lore.kernel.org/lkml/20261103-v7-4-topic-am335lpm-tilcdc-v1-1-b7f91f9c9a05@baylibre.com/
-
-Thanks, I missed it as I only checked drm-misc-next. Please disregard
-mine.
-
-Màxim
+On Fri, Nov 27, 2026 at 12:11=E2=80=AFPM Zhan Xusheng <zhanxusheng1024@gmai=
+l.com> wrote:
+>
+> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+>
+> ntfs_file_write_iter() moves the data size and, for a non-resident
+> uncompressed file, the initialized size to pos + count before the copy.
+> __ntfs_extend_initialized_size() only zeroes [old initialized size, pos),
+> so the range [pos, pos + count) is initialized only by the copy itself.
+> When iomap_file_buffered_write() copies less than count, it returns a
+> positive short count and the error rollback at out: does not run.  The
+> file keeps the size pos + count, and [pos + ret, pos + count) reads back
+> whatever the freed clusters held before, also after a remount.  A local
+> user can read the old contents of freed clusters this way.
+>
+> Run the existing rollback for a short write as well, and roll the data
+> size back to the end of what was written, keeping the clusters that were
+> allocated on disk before the write, such as space reserved with
+> FALLOC_FL_KEEP_SIZE.  Keep the initialized size, as a page fault through
+> a shared mapping may rely on it while the write is stalled on its
+> source, and zero what the write did not reach, up to the end of the
+> block holding pos + count.  Only if that fails, take the initialized
+> size back to where the zeroing started, if it is above that.  A writer
+> killed during the copy also leaves a short write, but iomap_zero_range()
+> then fails with -EINTR, so zero from a worker when a fatal signal is
+> pending.
+>
+> An asynchronous direct write that fails after submitting bios returns
+> -EIOCBQUEUED, and the rollback does not run for it either.  Wait for a
+> direct write that moves the initialized size, and fail a non-blocking
+> one with -EAGAIN so that it is retried blocking, as ext4 does.
+>
+> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> Signed-off-by: Ernest Borowski <ernest.borowski.git@proton.me>
+> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Applied it to #ntfs-next.
+Thanks!
