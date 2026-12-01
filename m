@@ -1,53 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113683;
-	b=wWu7gKFn01KlbTxaga66m/gsxABuPjTiH8FNCC+mnKPAF4moc1cu4hWaoSdqFKFDU5LT
-	 eYzO17htBwY0fIyyB4gw/CSv0YoKmsROXxz1zLO3+7dl0ORonsKZS3i42HkhmGO/bSMRg
-	 hPrk0Vjv3sz3CXbHLKS5YXdMaNAghaAxVKSxrj3ncLX6X3hFTEN+I0/rQx/zF+Tgpz5fj
-	 AbOSRkLe17JXeOWmhsOoSc68tUiq+uZN8RLUKG8GqHmb1x6g8KbNbp+fWCw87d6G4X3ok
-	 oSYiI1Ps0vWNJDWqMlC48qjLwT6TJ7r3LuHeFL7hfdLfNY743G2ts79G4xtnJ8LHDzw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113683;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=WhAqq1ObFO98yiJapwRrp6omOoPldhrRtZX8NaEnmIQ=;
-	b=DvRoRbn7GNJ0Rk4kQN+5MpI9y1v02+iHvs8I9zieJelrWIzsosDCmSz2trQ4qXrRI99s
-	 6Ai43m4HcV/7R5MzghMp1leURVzdxOlxqHonTxoXeSdlV2Y/z8IIVL2B/B5Z1viK2/bOG
-	 3fk70k0jk5wrObkR97V6hMLu2ZbbKYlbKHijQTRG4Oxlq+FfoT7ueg8rRUwVyGtZXPR7+
-	 dyXlibjoNkxIt0IbUpRQE5Ab3wN+k4kaf3frv79Qrcvpe0QNDzIP4t925hgx2bAlgR2VN
-	 YU2b+BbFePQC/kn32KIxUf7q4M+5Cz5T+9F7/Em0n6w48inXjGkyb3Z7fsLtNJY4KsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HboRF6oi;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796113964;
+	b=Zyst2dvu0cNNSZ1j8yWxpTWe4ASXKpHgiU7NTrM4fIvrd6McSb1TaEsA4XP2i6cm+ZKX
+	 P3KqkjrBWEnSolN4SDoGrViZdFxnwTxLtORux9+4IHj+DkypgCuETf54VdAJGdN2N6zMz
+	 dw4EMrGe6KqJ6fefIu6LGb8f6v2R8kKx0qfYI2aFMcOTWjdBjjEw6rAANd283xes3+CQG
+	 uNlAIdipWWZnARloypVMHb6FR6fQijn8Q8OJL2O+DN9eav42MSKjbyEaTfAOXpcZP1e4v
+	 C8ZJzyfP5KSHD9NOvNH3bXGm0wBIofPTxdI6lYUaZRRmRHi1Q8PxF49/i09vTDGU1kQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113964;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2WoPnsB29hUckWtcGnITcBWAYkI4fEkgOq/g+GkQSrg=;
+	b=t0wUNjNyveEuOegR8KrCy35/P/TAg3k+ktsMFKMqp9Nj6G4gU0t5VR5cfy8eNjdO7WJP
+	 W+FSCV2XmO1xkFW1GSnhxBHI6M1rovfxjEicr46oHSP40hE4eC6b02j5Ct7RhD4NHkbsy
+	 GdcxTnsOOh/ngjevDZqHGCPevjWki5ytvJDEvC+99HEh54WH8Ky1wHQjUM3zelQ2n0W7O
+	 I7cJr7JmTw4QWX9cFRgFUmI7ppFDZ99TuFQzlUxu0GehNVVrt1Wm5mTcg9KHNOmJMFEjp
+	 C+P8/bjAePY+9TNFLFUdAKDLngUHcRBsTBd8UXhpKpDbtTE8QGxix5WWnfI2y9sKm7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdUjq1lm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB5F6606A31A;
-	Tue,  1 Dec 2026 08:28:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B375E606A31A;
+	Tue,  1 Dec 2026 08:32:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=HboRF6oi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CCE1F0089A;
-	Tue,  1 Dec 2026 08:28:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796113683;
-	bh=WhAqq1ObFO98yiJapwRrp6omOoPldhrRtZX8NaEnmIQ=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=HboRF6oiiFrAViTfC7aBusAs8Z5VCl/oqU6heWRd2UtY0PGNuIKjgWD/2A5k28WMM
-	 Xgfdp3oSHdrH2F9Uq5qqwCVvHAjcZGZE3gOuhImWgike2E+G/2m/+OWiCavIOOgOnw
-	 zB+5WzFYdM0KDuV57OkkVKKoKooYiciDts/97uw0=
-Date: Tue, 01 Dec 2026 00:28:02 -0800
-To: mm-commits@vger.kernel.org,yuanchu@google.com,weixugc@google.com,
-	stable@vger.kernel.org,shakeel.butt@linux.dev,qi.zheng@linux.dev,
-	mhocko@kernel.org,liuqiqi@kylinos.cn,kasong@tencent.com,hannes@cmpxchg.org,
-	baoquan.he@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	axelrasmussen@google.com,zelin.deng@linux.alibaba.com,
-	akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261130064652.184634-1-zelin.deng@linux.alibaba.com>
-References: <20261130064652.184634-1-zelin.deng@linux.alibaba.com>
-Subject: + mm-vmscan-fix-inverted-free-page-check-in-allow_direct_reclaim.patch added to mm-new branch
-Message-Id: <20261201082803.47CCE1F0089A@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdUjq1lm
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796113964;
+	b=sgXhLM7JAi7WesSvzYM78Sv50U7FwByi135bT50oVYAGKysA1/GrmLyq3bSgey3RHz/b
+	 cM1ghJkvzBYqOWrFndCeBL6SS+s8WRnS8gCWa+IpnpyXAzhCLr6Ttvw1pwtiir+wSrhQc
+	 7Gukz9mMBt4e5FfYWTBQdOucGApRP0pCvGuVLjJd7MHkeibCYMIQhu2IXgSSJG9xcy2zQ
+	 5ncUV7PAv10+Z1DGhz2OSiBwTTiOswn0pseShHYWupg+Tg8GSuqM01+TMbJyTcILQYQ4R
+	 fL5H8QPgXmV9PTEmelkp9qBgJE9mPC/byvYD9jDkpnY9v9QK15CqLGVRbv6sAeu2aHA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796113964;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2WoPnsB29hUckWtcGnITcBWAYkI4fEkgOq/g+GkQSrg=;
+	b=vSdDNav+hgCWKyURo9sflEv6u9jHD0/oS0VVc4ZucRJdhrepOhqc6DNhuQBMnXKQNUcL
+	 a0jxojMZh+L3ZKXzG1jjawrKahnsoO0Tpe7vUp3iYhPGE0SlpEYrvTK0ldbpe6qoaJZl0
+	 F8jO2+gUDbtHfXjXCp+qaocpbAxFV1f97JSEgqZHudvFZ0NUzV2w0D1LS/JZAjkGrXL62
+	 XBsDyvc08Ni41y+TwqnPiU67wDZYr3bYiAzJODBKuYBdEZj2tdFSat10X3eM1SRZFIfQL
+	 i17gzmqu7gi+9IV73M76R1zPFlpdfOwJ4vR0Ghz109ztyb4QpuloBvr1s8of9xpdd+Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3964C1F00893;
+	Tue,  1 Dec 2026 08:32:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796113964;
+	bh=2WoPnsB29hUckWtcGnITcBWAYkI4fEkgOq/g+GkQSrg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=CdUjq1lmGLSEkceVIsPK4mcMvoTlU6mzYX85UcediW9nGRqjHSuVu9sg2DayYT96A
+	 N+okn6D7dxr8EWgMB4x/KM+skZh3kTHzzpZ38tiW9WmmJbulBl8ivHTfpaILlWOR4z
+	 7au9/ebGN6ddyqmMJ0mg5oJHr4FI72szWOMQmSvVi9zIVLrWYHcxEBeGH+RvGI94IF
+	 oWuwprZALkVJfkJ5AxUqylf+19VtAH1UNLa/+EZ/VuS+dNoWIJm4Mze5HVz5QN847f
+	 JW7Y7TOKkGJIScZEJx5IrRsfbQ1XNTUhGMqVml7kjeypIhF8hGAJy9CDgUhSXNNsKK
+	 JUF0tswDjFfnQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A9B7E4EC57;
+	Tue,  1 Dec 2026 08:32:40 +0000 (UTC)
+From: Jerome Mohm via B4 Relay <devnull+jrmmhm.kernel.eldare.de@kernel.org>
+Date: Tue, 01 Dec 2026 09:32:33 +0100
+Subject: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data to
+ read
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,100 +82,107 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvIAp2IK/MvZgbeaikEmjIoj/b
+ t0e7+DuAOMsbNBWB2TexOSrBehRQf/pdGCUVBhc7Ty5mnBa54CiQ2YztCmisSZ0XfCJqEnBRyj
+ tnPkt++/7BOUFXn9paxy5X+4jnOcFraP4gX4AAAA=
+X-Change-ID: 20261201-kup7-ingress-skb-send-2a76d115d76b
+To: Stefano Garzarella <sgarzare@redhat.com>, 
+ Bobby Eshleman <bobbyeshleman@meta.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+ "Michael S. Tsirkin" <mst@redhat.com>, Alexei Starovoitov <ast@kernel.org>
+Cc: Michal Luczaj <mhal@rbox.co>, linux-kernel@vger.kernel.org, 
+ virtualization@lists.linux.dev, netdev@vger.kernel.org, bpf@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
+ Jerome Mohm <jrmmhm.kernel@eldare.de>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796113960; l=3154;
+ i=jrmmhm.kernel@eldare.de; s=20260928; h=from:subject:message-id;
+ bh=l/C6wOTK3kAY5rP7XR2Bqf/RMz5IeQOwhkMDLELMwv4=;
+ b=CVTQ9tZGKDiDd8YN+DmyOJIbE+iLHt+qBtlJGl2pQXjc3aOdPDazvN90DwI3cSOcAy5lbcDkO
+ 8zJWAe0Z2G5CgcS6xu7XU7Aur0sKLF6X5vr2ZaaxVlGok4T82oIQMMp
+X-Developer-Key: i=jrmmhm.kernel@eldare.de; a=ed25519;
+ pk=xRCxNXbnNottaHpmvPDAOC9NuMJxqKo24abkehKRVlo=
+X-Endpoint-Received: by B4 Relay for jrmmhm.kernel@eldare.de/20260928 with
+ auth_id=1075
+X-Original-From: Jerome Mohm <jrmmhm.kernel@eldare.de>
+Reply-To: jrmmhm.kernel@eldare.de
+Content-Transfer-Encoding: 7bit
 
+From: Jerome Mohm <jrmmhm.kernel@eldare.de>
 
-The patch titled
-     Subject: mm: vmscan: fix inverted free page check in allow_direct_reclaim()
-has been added to the -mm mm-new branch.  Its filename is
-     mm-vmscan-fix-inverted-free-page-check-in-allow_direct_reclaim.patch
+A blocking recv() on a vsock socket in a sockmap can keep sleeping
+after its data has become readable, until its timeout or a signal.
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-vmscan-fix-inverted-free-page-check-in-allow_direct_reclaim.patch
+vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
+cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
+__vsock_recvmsg(), which waits for transport data and never looks at
+ingress_msg, where a verdict program puts the data. This happens when
+the socket is the target of an egress redirect and its peer does not
+read: the socket's own data queues behind the redirected skbs.
 
-This patch will later appear in the mm-new branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Do not count ingress_skb (tcp_bpf does not either), so the reader
+stays in vsock_msg_wait_data() until the backlog has moved the data to
+ingress_msg. Before the prerequisite named in the stable tag that wait
+held the socket lock, so this must not be backported without it.
 
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
+One behaviour change, read in the code and not run: a stream read of
+at least the buffer size with MSG_WAITALL (or with SO_RCVLOWAT that
+high) got -ENOMEM at once while skbs sat only in ingress_skb. It now
+waits for data, as it already does when ingress_skb is empty.
 
-The mm-new branch of mm.git is not included in linux-next
+Found by the netdev Sashiko review of an earlier patch to this file.
+A way to trigger it, an egress redirect to a socket whose peer does
+not read, was found with the help of Anthropic's Claude. Reproduced on
+an unmodified kernel in a VM over vsock loopback, with stream and
+seqpacket sockets: the reader got -EAGAIN when its SO_RCVTIMEO ran out
+with its data queued. With the fix it gets the data. The vsock
+vmtest.sh single-VM tests and the BPF sockmap_basic, sockmap_listen
+and sockmap_redir tests pass but do not reach this case. I did not run
+this case over the virtio transport and did not test a tree without
+that prerequisite.
 
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
+Fixes: 634f1a7110b4 ("vsock: support sockmap")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/netdev/179123556339.434549.8635789838298158117@kernel.org/
+Cc: stable@vger.kernel.org # cfd56c8720f8: vsock/bpf: release sock lock while waiting for data in recvmsg
+Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
+---
+The review named an ingress redirect as the way into ingress_skb. For
+vsock that returns SK_DROP since commit 9c5bd93edf7b ("bpf, sockmap:
+SK_DROP on attempted redirects of unsupported af_vsock"); hence the
+egress redirect above.
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+Also run: with skbs in ingress_skb the read still ends on timeout,
+signal, shutdown and socket error. The test programs are available
+on request.
+---
+ net/vmw_vsock/vsock_bpf.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Zelin Deng <zelin.deng@linux.alibaba.com>
-Subject: mm: vmscan: fix inverted free page check in allow_direct_reclaim()
-Date: Mon, 30 Nov 2026 14:46:52 +0800
-
-Commit 4bd22a7ae574 ("mm: fix duplicate accounting of free pages in
-should_reclaim_retry()") removed the free-page fallback from
-zone_reclaimable_pages() and added an explicit check in
-allow_direct_reclaim().
-
-Before that change, allow_direct_reclaim() skipped a zone only when it had
-neither reclaimable nor free pages.  The new check was inverted: it skips
-a zone when it has no reclaimable pages but does have free pages.  It also
-keeps a zone that has neither, adding its watermark without adding any
-free pages.
-
-As a result, allow_direct_reclaim() can keep returning false and leave
-direct reclaimers throttled even though free pages are available.
-
-Negate the free-page test to restore the previous behavior while keeping
-free pages out of zone_reclaimable_pages().
-
-Link: https://patch.msgid.link/20261130064652.184634-1-zelin.deng@linux.alibaba.com
-Fixes: 4bd22a7ae574 ("mm: fix duplicate accounting of free pages in should_reclaim_retry()")
-Signed-off-by: Zelin Deng <zelin.deng@linux.alibaba.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: liuqiqi <liuqiqi@kylinos.cn>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: <stable@vger.kernel.org>
-
- mm/vmscan.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
---- a/mm/vmscan.c~mm-vmscan-fix-inverted-free-page-check-in-allow_direct_reclaim
-+++ a/mm/vmscan.c
-@@ -6940,7 +6940,8 @@ static bool allow_direct_reclaim(pg_data
- 		return true;
+diff --git a/net/vmw_vsock/vsock_bpf.c b/net/vmw_vsock/vsock_bpf.c
+index 41307759da99..c1bc4ed04680 100644
+--- a/net/vmw_vsock/vsock_bpf.c
++++ b/net/vmw_vsock/vsock_bpf.c
+@@ -14,7 +14,6 @@
  
- 	for_each_managed_zone_pgdat(zone, pgdat, i, ZONE_NORMAL) {
--		if (!zone_reclaimable_pages(zone) && zone_page_state_snapshot(zone, NR_FREE_PAGES))
-+		if (!zone_reclaimable_pages(zone) &&
-+		    !zone_page_state_snapshot(zone, NR_FREE_PAGES))
- 			continue;
+ #define vsock_sk_has_data(__sk, __psock)				\
+ 		({	!skb_queue_empty(&(__sk)->sk_receive_queue) ||	\
+-			!skb_queue_empty(&(__psock)->ingress_skb) ||	\
+ 			!list_empty(&(__psock)->ingress_msg);		\
+ 		})
  
- 		pfmemalloc_reserve += min_wmark_pages(zone);
-_
 
-Patches currently in -mm which might be from zelin.deng@linux.alibaba.com are
+---
+base-commit: 656683f2e292a8ab28b1863a9a8aa0f9417b58a5
+change-id: 20261201-kup7-ingress-skb-send-2a76d115d76b
 
-mm-vmscan-fix-inverted-free-page-check-in-allow_direct_reclaim.patch
+Best regards,
+--  
+Jerome Mohm <jrmmhm.kernel@eldare.de>
+
 
