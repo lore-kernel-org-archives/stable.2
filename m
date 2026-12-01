@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796138832;
-	b=dQ7oogx73N99RE1he6zZiYDHv9+5E0EX8/24EJ7KYIX8IYuj/X04cv/B/fV9rgM29NDS
-	 Abk/Efgz7rlT5+N+WfXh8OTaeUxrJinRT1Y8s1R4UHllUfB2Yb2U9D387tc88K6cai+zJ
-	 Cu7IcE3xwcUdTl9djpGrgRSxI9yZTRLjqQm+A18AcGiyjeryRa1KlpVCgNrMLXctxD7DC
-	 fGvypOZzlVVX+hajXpCNGLEsdf3C46a1qmM0eC4E9Ee5uejfsCRaZ2T5fSF0xPu1o/U80
-	 i7wbeMjeZonGasEGXg/Paiv7eu6rBBOYN2BMG3TTq4HemO2RgRwh/JfZGNR++T4znYw==
+	t=1796138828;
+	b=Z4MWjMMsa6NAU0nR+8UTxEbpXh+T3O/R+FlQe4lvYNqmit8WFzLFYBhB+qzQ+/raqL8g
+	 6AawHaZVZO5iw081dXIih1lwEfG2CV38rtUsC3y4X2w/47SeU1jYmOw0JJfeyRHrnj2Wg
+	 H3D2843Ijp1jvAcfbLE6qU+Ltm/Cs9mso6Lx51v5+8U7yXJCIEysXZbeiwQ+hMtcWZNEZ
+	 bHU3zuE70DD2IpwCg2JxdSPX7bKke5LvtZT2+sqjdHGDxoSHNTHxSrgSIZYIZwbQiP+aP
+	 keqBrMznWSbXQ2o9/bu44B/bQyM8SvwJg5vOe4bKzjHdC40LizJFcgr3m395kUBPkPA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138828;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lQbT6TequJ67/bEHRgMLhrYjfEt/ES4OfkL6xJ2rZm8=;
-	b=x6nbQ+MXl9MxbSsTZVNhxLp2PX78cyLqHY0Lljr/Evtf6Fdo2A19fQAf1Hfu71JURH6o
-	 3mQ1SNxRZSv6lO2V4ywmxZ9vBW0hLNQm5xxedPIrn/KgAXF+syci9X7XvbaTAWKk42hyy
-	 GZMSjcEAyEXKUwtv2PxBqE0UxQRxeJ43isOOerT671E93SzWKhkqy3ll6V20PsXH2ZuMK
-	 52geZk1sZpCdW9+qe92jpz/6kElQNYNJR8gQZ5lGzTCYclCggeBnCyvGLDDBojK0tJf5+
-	 GbJg9rrjzAakODFg8NVCDGjvpg2zTL74MBLjDdkPGOc7I7/CtJK7/7V1s0fTRHemw2A==
+	bh=ky4j0NeT2QKgV23Z4WfBCfP44Ms8zBRAUXp09hZDcPw=;
+	b=LHvSSUkTaogLdBkf/A3+EBMYnXBsF3zH9OliuY4ITjKear1BzDuW85FlN7t6vKlMUBD0
+	 6W5ODYG1Q/CZ0F8+Mng6KVjC50JzhUB8WDXUMZisC83EW20SVBc0Ef9YkPBpcv3Aij7YU
+	 1uGKnENyi18gBiJEc/sisX7ie9ewYXN43OXTNYriXx/MgFyZV4TFTez/te/zwPA2acUoM
+	 1BQUFt25WdHylYa1WG7sY227r4Fsj6ohN1008cXLnhbi+Pdhiz+9oUeNxonMmGBx8zg7+
+	 iTJjef5WM2Sfb1cx5U4SijyXGOSma2NrgZTDwsC7e/FzmLj9S742oQO8FhHtWH3GuEQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOTlDmcE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekFIkff8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD901606A32E;
-	Tue,  1 Dec 2026 15:27:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7B9606A32A;
+	Tue,  1 Dec 2026 15:27:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MOTlDmcE
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ekFIkff8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796138832;
-	b=gtsFQIijNwKhcGUgwDD5s4IflmVrIvSwT4cKCMtVafeDCAl9MvP+FCcx4vmZIGkGe69h
-	 AA9tpyt4G15YHcR3O384IIMv/jdmkZt9TqBKOnqbDPVWmm6qlI66xLmJdgFIMp+OVo2Ld
-	 p2SZkDqsL2BObQWsmMVobKZHCqXJYJFk3J+2cjrEWEZrvGhhfEBh/hbyyWtGZ2TBCjX4C
-	 bLMb1phfiV7UW1wX3qWay87rccXmzsxLX0YUvP/JAG+0P4AUAQUHBB3vZ5hQfoQ9gMjzM
-	 ynb87GK9T6Ej0Hj4naTKdyyY3tSPqtEASJUhDSvt1GiasjQoLN2Xv3tTGEd/LYooH/g==
+	t=1796138827;
+	b=D9rnvUucUZviN3q38sLCrXoWMWQZrI230zbB1TKIVui0cuXzqmD3p4vLx/NP/hTha27O
+	 pXloMBe9iSPcPGacTDBWSE+eUC2pDxXSX8bteK5dz+LzQwhtoC2PeKOFaOrAFRG5YBHAm
+	 85maHsZwh8++douNoFbjocSFMUfN/c56SXTYfxltsqtGOJgREIPWzOb0pqjxXujrT2E4L
+	 Kv2ZDCZKqAZXvDm+TGuYr6WuPwxqJVnMDDTGUp8aMHPsRX54nn6TxKVbFMW6cBlqLvpMw
+	 XpHYxpXidX6IJSzaMOZ1m0ba1YF/YL1nz/wiot6ezNdylPHKBmnAi1zeyGHVMNL5XhA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796138832;
+	c=relaxed/relaxed; t=1796138827;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lQbT6TequJ67/bEHRgMLhrYjfEt/ES4OfkL6xJ2rZm8=;
-	b=W24KC9IKCLClsBUeAFzipmDfBffAK5g9NUlVsVWOhkJGj+qRjW21A+0O07j2x+zE605z
-	 Y+39ZDpPhG8I0mfIljlZYMnXRDoCifHVZe4beDkx249jCInmKBpUulEf2zxRjWAQRMUYh
-	 miocpGrU0LWYd/Fqi8azwTnjKnhhc9S7uMzMVAXZ1D4Q37VgfzjzXjmYNfaqdPAjfig8C
-	 gks/hG0XamufvTWGfcWSe596D9WA/Hu25cgES7EBu3aTQk7zduVbfcpqv7KgNLFaG2S4F
-	 trp9zH11lFd0F1dGFOmOQ1z57+lHrrOFUZ9B/QZXb0d9YRaDSHT0irtDbZXSAPDd8tw==
+	bh=ky4j0NeT2QKgV23Z4WfBCfP44Ms8zBRAUXp09hZDcPw=;
+	b=P0Fz2BfQf7szoK5/KenWNNTxQRg9+28m7SxjBG2fL3TeoRnztKNjVlyq48paSubbwgIZ
+	 ToZt66NgfSOJPYpynwiVlVU9E5VfaiDNMHaRZVzG9fHq+xBjteBAYO0o0OqecU1WEu12T
+	 NvhaM8lL9CeyVb0V5+ICyLH78I+WFek1YW90crhht4T8qm5OdDObOg7bZihAGMM1BsIaX
+	 So8tz5b9YAFU3hUwfuQuc65G441W/R/MRQRtDPv9OqI2LsOpFCrJHZg1SV73EskZxt0Se
+	 J3AaHEWwv1MQlRZWwYprhhwe8StM0WTKumawAATEOC+Ob0nb4uau5jWprfbB973qxKA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 15BA11F00899;
-	Tue,  1 Dec 2026 15:26:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796138832;
-	bh=lQbT6TequJ67/bEHRgMLhrYjfEt/ES4OfkL6xJ2rZm8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MOTlDmcEFACo1YMaYnCTuAPIHsGN5sIk8XeMaI5Fs08jm8EgqbafCbxJlS1X67O+s
-	 D/iJnWMlXMOKV4wykpuaGVtpjFxD8Xjgjl+A7PhbqqMEAfDEhwd7HLVUzrpK7MVhk5
-	 eYtfUFeRFO3SRivJuyFUqVbHJ5pAcz3Hjqka+w4kGYCOpnEDw7jxzr+PhYCM26lO6v
-	 L4hASrqBApw3mnRMNaOyEx8pyugmJTYXSySo3YDZYN0FgU+jLVa08k2IqFtFInCUVc
-	 gvp8NvR7zGGnXLW8tzAZIMDNZqVc9Tpjmc7IF0ztte0G/p2Yay2nnXxG9+otfiAtvf
-	 8Ya80KUNhmvYQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1EBBB4EE6A;
+	by smtp.kernel.org (Postfix) with ESMTPS id 79F931F0089B;
 	Tue,  1 Dec 2026 15:26:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796138827;
+	bh=ky4j0NeT2QKgV23Z4WfBCfP44Ms8zBRAUXp09hZDcPw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ekFIkff87R5zMelo5vYgTtYPrpmQOlrxEtpcucXPgjr9tisgr0dKU4/rzabf+gZpg
+	 8Euwh9XVW6Hh+RASFct9CEn7FdsOseXs8vp98c2AbAxBVieXrx0XpUcOu0/chPGe6T
+	 UguV4ywQE+zlmhgABAkxmvfzeXfWEbqcES8gqsHj1v7orGAdKc210YT74FD2MaGn4r
+	 N7OKi4Z8CB2s+w0IOGbthYnqIeZhO4OMGDrHzHzAxJzrA3swDhc88bhHm9s+P6f6pn
+	 4uHe6zAyo/WhFIMVcLVJHiglvrER1Fhkv6FcLS9wwdy7BNiBN31Rk+wNtDPs5Q5vKJ
+	 rqHTlH3KE3b2A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F0DE04EE66;
+	Tue,  1 Dec 2026 15:26:57 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 15:27:01 +0000
-Subject: [PATCH 5/5] media: staging: cedrus: vp8: fail the job on a bit
- reader timeout
+Date: Tue, 01 Dec 2026 15:27:00 +0000
+Subject: [PATCH 4/5] media: staging: cedrus: h265: fail the job when the
+ bit reader times out
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-b4-cedrus-bitreader-v1-5-678ded51faf1@gmail.com>
+Message-Id: <20261201-b4-cedrus-bitreader-v1-4-678ded51faf1@gmail.com>
 References: <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
 In-Reply-To: <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
 To: Maxime Ripard <mripard@kernel.org>, 
@@ -101,11 +101,11 @@ Cc: linux-media@vger.kernel.org, linux-staging@lists.linux.dev,
  Nicolas Dufresne <nicolas.dufresne@collabora.com>, stable@vger.kernel.org, 
  Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796138816; l=9040;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796138816; l=3882;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=/bgQxqzIUM8UC3an05hDaY8pNl8cGNKsMYMKngsqjeU=;
- b=iqjjUQsIG0A0iBgwuk3xYFnszMYKpQ5mrInIsdktEU0gJM80of8TmxHiWS44mn+qzvvaK2na8
- 1W2G9cNzbE4DcMuHPe9om9lGXrhT359qPyHpKQzgqjJzYldClfrWQre
+ bh=4MDbdzEEv6maD3l3XBWBVCpbzc0WAaojv6piD6XP+Kw=;
+ b=KuRAcIjiTq3VWapSj31kNmz8uHwWNCG18kU1Q/31pFI1qEXe5GrJklRad/oxsYzxoxx4ma0Jw
+ oSsyn4t8HatDF9bVe6PqmULBK0VLv77h8PZz3lF4KVnaTd0u+hlrVqc
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -116,289 +116,116 @@ Content-Transfer-Encoding: 7bit
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-The VP8 header parser ignores bit reader timeouts and decodes the frame
-from a wrong position. Stop reading after the first timeout and fail
-the job.
+From Dmitry Osipenko's v1 [1], as Jernej asked [2].
 
-Fixes: 3c39a16d30d8 ("media: cedrus: Add support for VP8 decoding")
+cedrus_h265_skip_bits() logs a timeout and goes on, and
+cedrus_h265_show_bits() ignores it, so the slice is set up from a wrong
+position. Return -ETIMEDOUT from both and fail the job.
+
+Fixes: 91db7a3fc7fe ("media: cedrus: Fix endless loop in cedrus_h265_skip_bits()")
+Fixes: e9120e76a6f7 ("media: cedrus: hevc: Fix offset adjustments")
 Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/all/20220914150105.209484-1-dmitry.osipenko@collabora.com/ [1]
+Link: https://lore.kernel.org/all/1733932.VLH7GnMWUR@kista/ [2]
+Suggested-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+Co-developed-by: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+Signed-off-by: Dmitry Osipenko <dmitry.osipenko@collabora.com>
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/staging/media/sunxi/cedrus/cedrus_vp8.c | 159 ++++++++++++++----------
- 1 file changed, 91 insertions(+), 68 deletions(-)
+ drivers/staging/media/sunxi/cedrus/cedrus_h265.c | 37 ++++++++++++++++++------
+ 1 file changed, 28 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_vp8.c b/drivers/staging/media/sunxi/cedrus/cedrus_vp8.c
-index bb32232d37ff..b5ae9a2f9d96 100644
---- a/drivers/staging/media/sunxi/cedrus/cedrus_vp8.c
-+++ b/drivers/staging/media/sunxi/cedrus/cedrus_vp8.c
-@@ -433,87 +433,101 @@ static const u8 k_mv_entropy_update_probs[2][V4L2_VP8_MV_PROB_CNT] = {
- 	  254, 254, 254, 254, 254, 251, 251, 254, 254, 254 }
- };
+diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_h265.c b/drivers/staging/media/sunxi/cedrus/cedrus_h265.c
+index 44539936b550..a00d7bc705c3 100644
+--- a/drivers/staging/media/sunxi/cedrus/cedrus_h265.c
++++ b/drivers/staging/media/sunxi/cedrus/cedrus_h265.c
+@@ -237,7 +237,7 @@ static void cedrus_h265_pred_weight_write(struct cedrus_dev *dev,
+ 	}
+ }
  
--static uint8_t read_bits(struct cedrus_dev *dev, unsigned int bits_count,
-+struct cedrus_vp8_bits {
-+	struct cedrus_dev *dev;
-+	int error;
-+};
-+
-+static uint8_t read_bits(struct cedrus_vp8_bits *b, unsigned int bits_count,
- 			 unsigned int probability)
+-static void cedrus_h265_skip_bits(struct cedrus_dev *dev, int num)
++static int cedrus_h265_skip_bits(struct cedrus_dev *dev, int num)
  {
-+	struct cedrus_dev *dev = b->dev;
-+
-+	if (b->error)
-+		return 0;
-+
- 	cedrus_write(dev, VE_H264_TRIGGER_TYPE,
- 		     VE_H264_TRIGGER_TYPE_VP8_GET_BITS |
- 		     VE_H264_TRIGGER_TYPE_BIN_LENS(bits_count) |
- 		     VE_H264_TRIGGER_TYPE_PROBABILITY(probability));
+ 	int count = 0;
  
--	cedrus_wait_for(dev, VE_H264_STATUS, VE_H264_STATUS_VLD_BUSY);
-+	if (cedrus_wait_for(dev, VE_H264_STATUS, VE_H264_STATUS_VLD_BUSY)) {
-+		dev_err_ratelimited(dev->dev, "timed out waiting to read bits\n");
-+		b->error = -ETIMEDOUT;
-+		return 0;
+@@ -248,23 +248,32 @@ static void cedrus_h265_skip_bits(struct cedrus_dev *dev, int num)
+ 			     VE_DEC_H265_TRIGGER_FLUSH_BITS |
+ 			     VE_DEC_H265_TRIGGER_TYPE_N_BITS(tmp));
+ 
+-		if (cedrus_wait_for(dev, VE_DEC_H265_STATUS, VE_DEC_H265_STATUS_VLD_BUSY))
++		if (cedrus_wait_for(dev, VE_DEC_H265_STATUS, VE_DEC_H265_STATUS_VLD_BUSY)) {
+ 			dev_err_ratelimited(dev->dev, "timed out waiting to skip bits\n");
++			return -ETIMEDOUT;
++		}
+ 
+ 		count += tmp;
+ 	}
++
++	return 0;
+ }
+ 
+-static u32 cedrus_h265_show_bits(struct cedrus_dev *dev, int num)
++static int cedrus_h265_show_bits(struct cedrus_dev *dev, int num, u32 *val)
+ {
+ 	cedrus_write(dev, VE_DEC_H265_TRIGGER,
+ 		     VE_DEC_H265_TRIGGER_SHOW_BITS |
+ 		     VE_DEC_H265_TRIGGER_TYPE_N_BITS(num));
+ 
+-	cedrus_wait_for(dev, VE_DEC_H265_STATUS,
+-			VE_DEC_H265_STATUS_VLD_BUSY);
++	if (cedrus_wait_for(dev, VE_DEC_H265_STATUS,
++			    VE_DEC_H265_STATUS_VLD_BUSY)) {
++		dev_err_ratelimited(dev->dev, "timed out waiting to show bits\n");
++		return -ETIMEDOUT;
 +	}
  
- 	return cedrus_read(dev, VE_H264_BASIC_BITS);
- }
- 
--static void get_delta_q(struct cedrus_dev *dev)
-+static void get_delta_q(struct cedrus_vp8_bits *b)
- {
--	if (read_bits(dev, 1, VP8_PROB_HALF)) {
--		read_bits(dev, 4, VP8_PROB_HALF);
--		read_bits(dev, 1, VP8_PROB_HALF);
-+	if (read_bits(b, 1, VP8_PROB_HALF)) {
-+		read_bits(b, 4, VP8_PROB_HALF);
-+		read_bits(b, 1, VP8_PROB_HALF);
- 	}
- }
- 
--static void process_segmentation_info(struct cedrus_dev *dev)
-+static void process_segmentation_info(struct cedrus_vp8_bits *b)
- {
- 	int update, i;
- 
--	update = read_bits(dev, 1, VP8_PROB_HALF);
-+	update = read_bits(b, 1, VP8_PROB_HALF);
- 
--	if (read_bits(dev, 1, VP8_PROB_HALF)) {
--		read_bits(dev, 1, VP8_PROB_HALF);
-+	if (read_bits(b, 1, VP8_PROB_HALF)) {
-+		read_bits(b, 1, VP8_PROB_HALF);
- 
- 		for (i = 0; i < 4; i++)
--			if (read_bits(dev, 1, VP8_PROB_HALF)) {
--				read_bits(dev, 7, VP8_PROB_HALF);
--				read_bits(dev, 1, VP8_PROB_HALF);
-+			if (read_bits(b, 1, VP8_PROB_HALF)) {
-+				read_bits(b, 7, VP8_PROB_HALF);
-+				read_bits(b, 1, VP8_PROB_HALF);
- 			}
- 
- 		for (i = 0; i < 4; i++)
--			if (read_bits(dev, 1, VP8_PROB_HALF)) {
--				read_bits(dev, 6, VP8_PROB_HALF);
--				read_bits(dev, 1, VP8_PROB_HALF);
-+			if (read_bits(b, 1, VP8_PROB_HALF)) {
-+				read_bits(b, 6, VP8_PROB_HALF);
-+				read_bits(b, 1, VP8_PROB_HALF);
- 			}
- 	}
- 
- 	if (update)
- 		for (i = 0; i < 3; i++)
--			if (read_bits(dev, 1, VP8_PROB_HALF))
--				read_bits(dev, 8, VP8_PROB_HALF);
-+			if (read_bits(b, 1, VP8_PROB_HALF))
-+				read_bits(b, 8, VP8_PROB_HALF);
- }
- 
--static void process_ref_lf_delta_info(struct cedrus_dev *dev)
-+static void process_ref_lf_delta_info(struct cedrus_vp8_bits *b)
- {
--	if (read_bits(dev, 1, VP8_PROB_HALF)) {
-+	if (read_bits(b, 1, VP8_PROB_HALF)) {
- 		int i;
- 
- 		for (i = 0; i < 4; i++)
--			if (read_bits(dev, 1, VP8_PROB_HALF)) {
--				read_bits(dev, 6, VP8_PROB_HALF);
--				read_bits(dev, 1, VP8_PROB_HALF);
-+			if (read_bits(b, 1, VP8_PROB_HALF)) {
-+				read_bits(b, 6, VP8_PROB_HALF);
-+				read_bits(b, 1, VP8_PROB_HALF);
- 			}
- 
- 		for (i = 0; i < 4; i++)
--			if (read_bits(dev, 1, VP8_PROB_HALF)) {
--				read_bits(dev, 6, VP8_PROB_HALF);
--				read_bits(dev, 1, VP8_PROB_HALF);
-+			if (read_bits(b, 1, VP8_PROB_HALF)) {
-+				read_bits(b, 6, VP8_PROB_HALF);
-+				read_bits(b, 1, VP8_PROB_HALF);
- 			}
- 	}
- }
- 
--static void process_ref_frame_info(struct cedrus_dev *dev)
-+static void process_ref_frame_info(struct cedrus_vp8_bits *b)
- {
--	u8 refresh_golden_frame = read_bits(dev, 1, VP8_PROB_HALF);
--	u8 refresh_alt_ref_frame = read_bits(dev, 1, VP8_PROB_HALF);
-+	u8 refresh_golden_frame = read_bits(b, 1, VP8_PROB_HALF);
-+	u8 refresh_alt_ref_frame = read_bits(b, 1, VP8_PROB_HALF);
- 
- 	if (!refresh_golden_frame)
--		read_bits(dev, 2, VP8_PROB_HALF);
-+		read_bits(b, 2, VP8_PROB_HALF);
- 
- 	if (!refresh_alt_ref_frame)
--		read_bits(dev, 2, VP8_PROB_HALF);
-+		read_bits(b, 2, VP8_PROB_HALF);
- 
--	read_bits(dev, 1, VP8_PROB_HALF);
--	read_bits(dev, 1, VP8_PROB_HALF);
-+	read_bits(b, 1, VP8_PROB_HALF);
-+	read_bits(b, 1, VP8_PROB_HALF);
- }
- 
- static void cedrus_irq_clear(struct cedrus_dev *dev)
-@@ -522,73 +536,79 @@ static void cedrus_irq_clear(struct cedrus_dev *dev)
- 		     VE_H264_STATUS_INT_MASK);
- }
- 
--static void cedrus_read_header(struct cedrus_dev *dev,
--			       const struct v4l2_ctrl_vp8_frame *slice)
-+static int cedrus_read_header(struct cedrus_dev *dev,
-+			      const struct v4l2_ctrl_vp8_frame *slice)
- {
-+	struct cedrus_vp8_bits b = { .dev = dev };
- 	int i, j;
- 
- 	if (V4L2_VP8_FRAME_IS_KEY_FRAME(slice)) {
--		read_bits(dev, 1, VP8_PROB_HALF);
--		read_bits(dev, 1, VP8_PROB_HALF);
-+		read_bits(&b, 1, VP8_PROB_HALF);
-+		read_bits(&b, 1, VP8_PROB_HALF);
- 	}
- 
--	if (read_bits(dev, 1, VP8_PROB_HALF))
--		process_segmentation_info(dev);
-+	if (read_bits(&b, 1, VP8_PROB_HALF))
-+		process_segmentation_info(&b);
- 
--	read_bits(dev, 1, VP8_PROB_HALF);
--	read_bits(dev, 6, VP8_PROB_HALF);
--	read_bits(dev, 3, VP8_PROB_HALF);
-+	read_bits(&b, 1, VP8_PROB_HALF);
-+	read_bits(&b, 6, VP8_PROB_HALF);
-+	read_bits(&b, 3, VP8_PROB_HALF);
- 
--	if (read_bits(dev, 1, VP8_PROB_HALF))
--		process_ref_lf_delta_info(dev);
-+	if (read_bits(&b, 1, VP8_PROB_HALF))
-+		process_ref_lf_delta_info(&b);
- 
--	read_bits(dev, 2, VP8_PROB_HALF);
-+	read_bits(&b, 2, VP8_PROB_HALF);
- 
- 	/* y_ac_qi */
--	read_bits(dev, 7, VP8_PROB_HALF);
-+	read_bits(&b, 7, VP8_PROB_HALF);
- 
- 	/* Parses y_dc_delta, y2_dc_delta, etc. */
- 	for (i = 0; i < QUANT_DELTA_COUNT; i++)
--		get_delta_q(dev);
-+		get_delta_q(&b);
- 
- 	if (!V4L2_VP8_FRAME_IS_KEY_FRAME(slice))
--		process_ref_frame_info(dev);
-+		process_ref_frame_info(&b);
- 
--	read_bits(dev, 1, VP8_PROB_HALF);
-+	read_bits(&b, 1, VP8_PROB_HALF);
- 
- 	if (!V4L2_VP8_FRAME_IS_KEY_FRAME(slice))
--		read_bits(dev, 1, VP8_PROB_HALF);
-+		read_bits(&b, 1, VP8_PROB_HALF);
+-	return cedrus_read(dev, VE_DEC_H265_BITS_READ);
++	*val = cedrus_read(dev, VE_DEC_H265_BITS_READ);
 +
-+	if (b.error)
-+		return b.error;
- 
- 	cedrus_write(dev, VE_H264_TRIGGER_TYPE, VE_H264_TRIGGER_TYPE_VP8_UPDATE_COEF);
- 	cedrus_wait_for(dev, VE_H264_STATUS, VE_H264_STATUS_VP8_UPPROB_BUSY);
- 	cedrus_irq_clear(dev);
- 
--	if (read_bits(dev, 1, VP8_PROB_HALF))
--		read_bits(dev, 8, VP8_PROB_HALF);
-+	if (read_bits(&b, 1, VP8_PROB_HALF))
-+		read_bits(&b, 8, VP8_PROB_HALF);
- 
- 	if (!V4L2_VP8_FRAME_IS_KEY_FRAME(slice)) {
--		read_bits(dev, 8, VP8_PROB_HALF);
--		read_bits(dev, 8, VP8_PROB_HALF);
--		read_bits(dev, 8, VP8_PROB_HALF);
--
--		if (read_bits(dev, 1, VP8_PROB_HALF)) {
--			read_bits(dev, 8, VP8_PROB_HALF);
--			read_bits(dev, 8, VP8_PROB_HALF);
--			read_bits(dev, 8, VP8_PROB_HALF);
--			read_bits(dev, 8, VP8_PROB_HALF);
-+		read_bits(&b, 8, VP8_PROB_HALF);
-+		read_bits(&b, 8, VP8_PROB_HALF);
-+		read_bits(&b, 8, VP8_PROB_HALF);
-+
-+		if (read_bits(&b, 1, VP8_PROB_HALF)) {
-+			read_bits(&b, 8, VP8_PROB_HALF);
-+			read_bits(&b, 8, VP8_PROB_HALF);
-+			read_bits(&b, 8, VP8_PROB_HALF);
-+			read_bits(&b, 8, VP8_PROB_HALF);
- 		}
- 
--		if (read_bits(dev, 1, VP8_PROB_HALF)) {
--			read_bits(dev, 8, VP8_PROB_HALF);
--			read_bits(dev, 8, VP8_PROB_HALF);
--			read_bits(dev, 8, VP8_PROB_HALF);
-+		if (read_bits(&b, 1, VP8_PROB_HALF)) {
-+			read_bits(&b, 8, VP8_PROB_HALF);
-+			read_bits(&b, 8, VP8_PROB_HALF);
-+			read_bits(&b, 8, VP8_PROB_HALF);
- 		}
- 
- 		for (i = 0; i < 2; i++)
- 			for (j = 0; j < V4L2_VP8_MV_PROB_CNT; j++)
--				if (read_bits(dev, 1, k_mv_entropy_update_probs[i][j]))
--					read_bits(dev, 7, VP8_PROB_HALF);
-+				if (read_bits(&b, 1, k_mv_entropy_update_probs[i][j]))
-+					read_bits(&b, 7, VP8_PROB_HALF);
- 	}
-+
-+	return b.error;
++	return 0;
  }
  
- static void cedrus_vp8_update_probs(const struct v4l2_ctrl_vp8_frame *slice,
-@@ -659,6 +679,7 @@ static int cedrus_vp8_setup(struct cedrus_ctx *ctx, struct cedrus_run *run)
- 	struct cedrus_dev *dev = ctx->dev;
- 	dma_addr_t luma_addr, chroma_addr;
- 	dma_addr_t src_buf_addr;
-+	int ret;
- 	int header_size;
+ static void cedrus_h265_write_scaling_list(struct cedrus_ctx *ctx,
+@@ -433,8 +442,10 @@ static int cedrus_h265_setup(struct cedrus_ctx *ctx, struct cedrus_run *run)
+ 	u32 pic_order_cnt[2];
+ 	size_t slice_bytes;
+ 	u8 padding;
++	u32 bits;
+ 	int count;
  	u32 reg;
++	int ret;
  
-@@ -766,7 +787,9 @@ static int cedrus_vp8_setup(struct cedrus_ctx *ctx, struct cedrus_run *run)
- 		reg |= VE_VP8_PPS_PIC_TYPE_P_FRAME;
- 	cedrus_write(dev, VE_VP8_PPS, reg);
+ 	sps = run->h265.sps;
+ 	pps = run->h265.pps;
+@@ -546,9 +557,15 @@ static int cedrus_h265_setup(struct cedrus_ctx *ctx, struct cedrus_run *run)
+ 	if (slice_params->data_byte_offset == 0)
+ 		return -EOPNOTSUPP;
  
--	cedrus_read_header(dev, slice);
-+	ret = cedrus_read_header(dev, slice);
+-	cedrus_h265_skip_bits(dev, (slice_params->data_byte_offset - 1) * 8);
++	ret = cedrus_h265_skip_bits(dev, (slice_params->data_byte_offset - 1) * 8);
++	if (ret)
++		return ret;
++
++	ret = cedrus_h265_show_bits(dev, 8, &bits);
 +	if (ret)
 +		return ret;
  
- 	/* reset registers changed by HW */
- 	cedrus_write(dev, VE_H264_CUR_MB_NUM, 0);
+-	padding = cedrus_h265_show_bits(dev, 8);
++	padding = bits;
+ 
+ 	/* at least one bit must be set in that byte */
+ 	if (padding == 0)
+@@ -561,7 +578,9 @@ static int cedrus_h265_setup(struct cedrus_ctx *ctx, struct cedrus_run *run)
+ 	/* Include the one bit. */
+ 	count++;
+ 
+-	cedrus_h265_skip_bits(dev, 8 - count);
++	ret = cedrus_h265_skip_bits(dev, 8 - count);
++	if (ret)
++		return ret;
+ 
+ 	/* Bitstream parameters. */
+ 
 
 -- 
 2.55.0
