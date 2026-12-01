@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.74
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796110512;
-	b=PYK/BnvF2rqFIoN4oGuVsKVu9MZUUS2iGvmMVDd+gnWp85+oVi8vTkrg64UTwHGA78Vv
-	 RBJrzUvEF5XAmX0huIOV4V/uPYyaB85eFadwEOB1Z3d06Q1Yl2ugP7ic1o8utH5erYZSt
-	 aD/05el4QMZJbMZIhfFRDH6O83/xl75J3sOryw0Zln8KOYLb/nCNsr7PH5BOUg1bvhUsk
-	 D+WtVaTNqXYLTqJo89/R8Zcs7uxdpVvOfAjGG1kJM22FLoiWRG0VzZB8ySq/kp+4CBgRk
-	 l2NLCYBKdowkJ0IeG21rmuXCgrY5Ppl7cDZ7MYGh8R2Q5VOjvmV0d5V/REbKcCwjK9Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110512;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=oEn4GXbU4wEBtgAy1tvd/9p/xKExjOi0hyBCAG9sa1A=;
-	b=4JjBfENxo9fMmTSWuEVypJLaL00d4k35Pz+eJLuVktZtuPMGeZkKA4dhQ+As8NJIKX9t
-	 dj1gQwJqxEheMlElM5PHTl/9zSGokdjcX9BRIxvV8zL7cnRjKEZVvttIzqwZBd7hE2CFw
-	 1fob+qLS/K3ZKJzkkPbzSpFEkKnuAg2AKIq2TjjvEydltbDIp8FIVhT06SZKMc+WBpuV+
-	 wP9OZZx+3E3/6TOLEv8AKzVQAqN/HRvB3J5VPLREnLsWoGyQvDEKojB5sjbYxzb96vnho
-	 OoA/qRrEKfps/303PsRPxNju21sZAHsyZvkwfvBdzT+Dijq0JkEKxrxmiIa4IXU/J4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DsIWmpJR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.74
-Received: from mail-lr2-f10.google.com (mail-lr2-f10.google.com [74.125.230.74])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.111
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796110557;
+	b=DDQ/IISUl/zUsF76htQYMhPF+GXOK5kYxd/6jueQzvYyHlKsmwUlRnXtNXO4E5Bjowt4
+	 1xmfc3w17RrBRFhwX/OTKoPeIMaiPN9n1ZUTwJNiFDTXo9lC6xT4SYcpB3ysCLZJrjVnJ
+	 GN6We2UKQ+0wd83CyIAbVB3o1WQ0/mO1XQOOb0k4lVwyQwL+MuP1KMd/fH7FdzombfpMT
+	 CXzPkJ0EZ48YAa0FXBpTCvnRHfHYGj7jvdf3fZYTVxZR0NfIZ1ng77ggOUEsyq6l2U1z3
+	 Ji3Ra+Q3Tl0QMtArL7pgI8e/Q1rs9IxQ/wMAjbvqsdfXDPZqCMQd4Hkmzi2+37/ov7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110557;
+	h=DMARC-Filter:DKIM-Signature:X-Lms-Return-Path:To:From:X-Mailer:
+	 Message-Id:Content-Transfer-Encoding:X-Original-From:Subject:
+	 Mime-Version:Content-Type:Cc:Date;
+	bh=P2uO6AiRD5zZC03Diq4FHHdgdXJMMXGu9vRIb67sPtg=;
+	b=E3SOQgPd3kHmEBfKP84E9gu0/NbPtjrJRNMdOmSMmYdfAn/io+5OWj1IBEGKLvqf1aN9
+	 bl0YBrg4LHBDmv+NAfzpl0TgXDY544/ACJvpfZF7KVc8LjhDb1/GSF+yC9ME6ae50wGNW
+	 zBAXMEOwz8fk490E/yIhDGoyWHigGNZKUKDk5YHNdwyezEJ+7pw1Pg1YcDDB3KotP6pns
+	 i3v2WDPrQdt0vC9BHtENertE6tv4XqAAGn7LhmPy3L1PA5lRMW0ymeuY53lO1tbNJrCcL
+	 6sJy728hwxrI8cOOJEWkTYGt9JCGCEorgp3JOfTAUwBeuyGlbCJjXL5oOwBOKuxIyJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WA9f6gw7;
+	arc=none smtp.remote-ip=209.127.231.111
+Received: from va-2-111.ptr.blmpb.com (va-2-111.ptr.blmpb.com [209.127.231.111])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6EBF606A690
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 07:35:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6EBF606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2483A606A320
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 07:35:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2483A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DsIWmpJR
-Received: by mail-lr2-f10.google.com with SMTP id 38308e7fff4ca-3acdab5afe2so53513131fa.0
-        for <stable@vger.kernel.org>; Mon, 30 Nov 2026 23:35:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796110510; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pJqP0EbRmSqoqgW9Gp/Lwl03I0M3ogQ5SENruveE09Ri0aCW+J4UaULTqeZhL09q42
-         hoxtp8bG/s9k0Iyy1QGK1xbjyJn/cpxfp+xg+heIvDklytp5vykhkftNxW21pd/VCvhf
-         QO21Cc2gAyJAND8kjFMfjfHQ1NMJRFb5VbOiAZCVAdn/6LDfZAh8Hj3YWz6xEWs6LFrc
-         xkObMuqRsGqmbPUhN2Oxc6fJiYjWZ2PlVs0+N8pdkM+bsGs4hquRG6/nlyTFvrpxFePF
-         PqknnLLJCL8T9duT3jLKG9yEcZ6OFOcJhrq8UlUkv7xhiO8gE7Irq7eYCDuXK3Ca10RN
-         pX5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=oEn4GXbU4wEBtgAy1tvd/9p/xKExjOi0hyBCAG9sa1A=;
-        fh=IMfEPi23LyCCXEyvQl6UJOMOf6w8FGxT5hKOIUJKqcw=;
-        b=h17gw/MFhT3fOmS5DcFIGO5AfzEhSis18t2nxud/0nra3pOTt1aRmgJaGsdbDjH/Au
-         frWPO1+llm5uSJHBEWYUXScB936xcY2OmTiVqiZ9LooF4+BmYuEHyVcz+LMCJWYZRKpR
-         ou60VNaLRglytlRccsRvQf+w+VJJYiOyLPa7MzL2YuKJuzTopfwWejUTE4fGuCBYWPFC
-         pmM7KWx1HwlbbSAKvSi5vSZeTjWElntbP6LnSpH+ZUkBaTwcqlsREptCs6Oojl/E1AY2
-         1L4VZy1ZgutzlBVOMsjXMD+d2YkBNRXxT7zNyQSxJXA/8WCzKK8EnATsdgOgrIKfAl/s
-         02pQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796110510; x=1796715310; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oEn4GXbU4wEBtgAy1tvd/9p/xKExjOi0hyBCAG9sa1A=;
-        b=DsIWmpJRkMK96skEJK2rzXGbMFyaJte97fb4oJWbVs3YrnkZevIYmVcP4XD7yQnAQ6
-         aSitn675+xvoWhViCt5YKBqCFQIOt3eM3gkrNkqfyFcx/unOkIIvS4ZK0IVGqsxVQJt6
-         Y//ojxCtk5/tV0vxxdM/dHyiEZ4vqnhYVxLHuYmD4QaN26ybHCcvGgckyVskGf3d8uHn
-         3F4d/EyHupL0x4jP3v/CmkIRXahtC0HtmeqHlNgRWxi49VmS/32/q0OSpWIMHVyAkWyM
-         WUeKa05KLyvLm4yDAMnl2/UwtTR7XbGsR9NBsA3ZZp1pe/RzhDRvnSC0MfX2BgBOhtHd
-         jFMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796110510; x=1796715310;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oEn4GXbU4wEBtgAy1tvd/9p/xKExjOi0hyBCAG9sa1A=;
-        b=mcAKhdbA9cQoEes4JoPn7vvt5eGZfzX6DVOpERpDjZQJLS0n8uKS/6lmzgXpNXLXBg
-         akqKvMx8FwlHPN/2nW5zComxMXn+OJhWUsdOamyj6K1V56hBY4AOs5QG/Ip45SbqMW/p
-         ah4W1UbUrljSKJg9/Sc8gQYKny+Icie80djlinNtvuD3KMuGgAPWsi1GSb8GYa8ZtOgW
-         GBeuYaYMRB93hofrwsD9qjOSoS5v7MdGjFMCAiOmpm4qxc3P3QuBJL1VXRmOPXKkVjks
-         kW7fYk0n/wNaU/YclOz/A8MakctDSgKV8AVkdQexzahEeD08c6WNQ5vTbWfUthavNFdS
-         Mm1g==
-X-Forwarded-Encrypted: i=1; AL+hErEjcjkX92EgAlhE8Y+4fCDJNKhU2D/PldO0IrWIx+nHdTTQd4ZAZ5S9PpPAWkzceTNOvck5BQs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+0/tgdl34fngcEKQCBJ3XBPTi6QoDuTYFrVRrEdscXp0ivSxK7
-	pfyTl0rwm+Psg6NE54aDrpD3H6+B5azNRIsHRadhXAWg3B62UsIWXRA72nVQgMXhtLHjvTiHErm
-	88D6H5sy84o4GNf5BMIb5nrFwpYHpvns=
-X-Gm-Gg: AZFdTZe4KX1Dr9HtRapjx2wpMJV+IEFTk5tJIDrmKWdF1Z2lfjxmhz0TSj/O1wTzih1
-	JyHXX5BuksQI+ZDJQjqHeV3KBbuvVwwqynicKYHJg9gjHA0jJj2gBa2xDRpQlQgQF7fsS+0bcQE
-	yG2aNWn7JrwQpxpHteHswAcuFu4iHf1np5PolHAa1X8k5KXVrQbfnBeY49jyavLJWQFgc3yCUqi
-	/v8sZQRmlQXSzgQnkE/+VfXXggtzWAA6zG/g4acYEgA61cFBGVYBOiUnR9s7rOHv13VcEaIXBOB
-	uyovzlcLDD6Tjbtnc93n2HfyLHF9eedYIDESHoOAkqEeIOmYyc5VipUIVEuG49OPVcnR+guv9Mp
-	ANd47kRnas0gC+H8FYqu8h06tfpn/4YL0v0z2G/Q=
-X-Received: by 2002:a05:6512:1282:b0:5c3:3e1f:54a4 with SMTP id
- 2adb3069b0e04-5c33e1f5582mr5517569e87.27.1796110509843; Mon, 30 Nov 2026
- 23:35:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WA9f6gw7
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1796110544; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=P2uO6AiRD5zZC03Diq4FHHdgdXJMMXGu9vRIb67sPtg=;
+ b=WA9f6gw7D6G3FmmVmr19ZU/ibMRhA7nT24SI1+uNEMFxs1w01KfHMlx9CbGeSBR5sLCVJn
+ HilrHfrJBySMIu+xZxe5Mbz+3+7uVu2YAhlFmu7XggEPuqfbMNhnkcZfcgoCLYV7BK8mGo
+ oj2Z7hbnK540u37wQCUu1WV4qI2Gj1/VcWvbgLY62cwUFrmRsxX/XDmoUCqMbT8e0vQ0/a
+ N3/+2ZCLMrxl0FFugGQhSV9fmJ3gFJisrd05LzfpqrdIblk8UC+YO/fLCmx7T/peBjHEz0
+ MqaoAYzOHF3O7teo9eeCmFDGzkoLsor3BPY+axrl/3irTHpiiaLqLG3IAm+6Ww==
+X-Lms-Return-Path: <lba+26b0e78ce+03cce0+vger.kernel.org+zhujia.zj@bytedance.com>
+To: "Theodore Ts'o" <tytso@mit.edu>, "Jan Kara" <jack@suse.cz>
+From: "Jia Zhu" <zhujia.zj@bytedance.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Message-Id: <20261201073538.33788-1-zhujia.zj@bytedance.com>
+Content-Transfer-Encoding: 7bit
+X-Original-From: Jia Zhu <zhujia.zj@bytedance.com>
+Subject: [PATCH] jbd2: skip updating journal superblock on -ESHUTDOWN abort
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,47 +59,77 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261128143710.811389-1-bsdhenrymartin@gmail.com>
- <CAEnQdOpWPRRjNepc4zoL56hQqPFr32UoUbuaGmHKj8TPRkADjg@mail.gmail.com> <awtP0lW3xmefK1Ol@chamomile>
-In-Reply-To: <awtP0lW3xmefK1Ol@chamomile>
-From: henry martin <bsdhenrymartin@gmail.com>
-Date: Tue, 1 Dec 2026 15:34:58 +0800
-X-Gm-Features: Aa3M54qRhnKyD7F-rWxmWImDvrDg6txzMlUMBIFcHG3Hg_tvLVrePI2xdeJG9I8
-Message-ID: <CAEnQdOrbc=hkgtq=Xg9_wfZof+yba-nciuemnKV0hPc9NLfVJg@mail.gmail.com>
-Subject: Re: [PATCH net] netfilter: ipv6: fix out-of-bounds write in fragment reassembly
-To: Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Florian Westphal <fw@strlen.de>, 
-	Phil Sutter <phil@nwl.cc>, Peter Oskolkov <posk@google.com>, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Cc: <linux-ext4@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
+	"Christoph Hellwig" <hch@lst.de>, "Zhang Yi" <yi.zhang@huaweicloud.com>, 
+	"Jia Zhu" <zhujia.zj@bytedance.com>, <stable@vger.kernel.org>
+Date: Tue,  1 Dec 2026 15:35:38 +0800
 
-Pablo Neira Ayuso <pablo@netfilter.org> =E4=BA=8E2026=E5=B9=B411=E6=9C=8829=
-=E6=97=A5=E5=91=A8=E6=97=A5 06:04=E5=86=99=E9=81=93=EF=BC=9A
->
-> On Sun, Nov 29, 2026 at 01:04:26AM +0800, henry martin wrote:
-> > Sorry for the noise - this posting is a duplicate of
-> >
-> >     https://lore.kernel.org/netdev/20261128144437.819730-1-bsdhenrymart=
-in@gmail.com/
-> >
-> >  Please disregard this copy and follow up in the other thread instead.
-> >  The patch content is identical in both postings.
->
-> Yes.
->
-> We're now see a flood of duplicated reports from "security AI folks"
-> that do not follow the mailing list.
+Removing a block device with a mounted ext4 filesystem can trigger a
+hung task (or hang indefinitely) in ext4_shutdown():
 
-Agreed on the noise. Would you mind taking a look at the bug itself when
-you get a chance =E2=80=94 that one-byte controlled OOB write looks like it=
- might
-be usable for privilege escalation.
+  EXT4-fs (nvme3n1p1): shut down requested (2)
+  Aborting journal on device nvme3n1p1-8.
+  INFO: task kworker/u456:2:885880 blocked for more than 122 seconds.
+  Workqueue: kacpi_hotplug acpi_hotplug_work_fn
+  Call Trace:
+   __wait_on_buffer
+   jbd2_write_superblock
+   jbd2_journal_update_sb_errno
+   jbd2_journal_abort
+   ext4_force_shutdown
+   ext4_shutdown
+   fs_bdev_mark_dead
+   bdev_mark_dead
+   blk_report_disk_dead
+   __del_gendisk
+   del_gendisk
+   nvme_ns_remove
+   nvme_remove_namespaces
+   nvme_remove
+   pci_device_remove
+   ...
+   acpiphp_disable_and_eject_slot
 
-Thanks,
-Henry
+Stalling here holds sb->s_umount, device_lock, and (on ACPI/PCI hotplug)
+the ordered kacpi_hotplug workqueue and pci_rescan_remove_lock, blocking
+teardown, umount, subsequent hotplug, and device_shutdown().
+
+Commit fb7c02445c49 ("ext4: pass -ESHUTDOWN code to jbd2 layer") switched
+shutdown aborts from 0 to -ESHUTDOWN so a racing error abort could be
+cleared back to s_errno = 0, inadvertently causing an initial -ESHUTDOWN
+abort to write 0 over an already-zero s_errno (and attempt writes on
+read-only mounts or NOLOGFLUSH shutdowns).
+
+Skip jbd2_journal_update_sb_errno() on the initial abort path when errno
+is -ESHUTDOWN, leaving the existing JBD2_ABORT override path for racing
+error aborts unchanged.
+
+Fixes: fb7c02445c49 ("ext4: pass -ESHUTDOWN code to jbd2 layer")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
+---
+ fs/jbd2/journal.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+index eb8e944f1f9e6..866132fbcd8c9 100644
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -2629,9 +2629,11 @@ void jbd2_journal_abort(journal_t *journal, int errno)
+ 
+ 	/*
+ 	 * Record errno to the journal super block, so that fsck and jbd2
+-	 * layer could realise that a filesystem check is needed.
++	 * layer could realise that a filesystem check is needed.  Skip
++	 * -ESHUTDOWN since no error needs to be recorded on disk.
+ 	 */
+-	jbd2_journal_update_sb_errno(journal);
++	if (errno != -ESHUTDOWN)
++		jbd2_journal_update_sb_errno(journal);
+ 	mutex_unlock(&journal->j_abort_mutex);
+ }
+ 
+-- 
+2.39.5 (Apple Git-154)
