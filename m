@@ -1,110 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129554;
-	b=IjxiCD3an3gu4kuJqPnDH4GsySMYZoPt/XodvujdRM79mOCZ4agl/hbv8ocd4+TNfKOD
-	 bPYaobDqi70ir3cGoq+hsBdpnewmj+U1N2+sEJnJG+QV0Z0fdRR+5ZBNIuGiV8zVAZ3DH
-	 iMSvukPcjp4uaLo2LG1tMb0fwyLSDyr0Cr49kEI0X4nINcml7hHsPF9PqVMm/kRzJ11/j
-	 /YEAg00zHUWrTAhh9hUfz+BORA4BCorrFhWjEaH+00fL2fdWHVZCGtCZe+2/nPxbQoiMT
-	 SQL86faZiE/M6H9TxmMtrLxjaFwne7PBikE/K09Oqo/qmQYGa76h+6e1v4PhksYffsA==
+	t=1796129570;
+	b=ipl8db7sd1mkxcugXQ6tliNzNCT/jUk6yZ3+MoTE3S8HjSJrPQe1RxtlqbBiei/YFmBW
+	 9ejsOumVzjM+4KLLROfgBeMslFxl5f+aM7aAWxGMJRLmJ8MMuS08t2i+I3muFcwJPKRs1
+	 2MwFpImztRCCSCS9/h5IDS8E+Df4N+Ak5co9GipqL8B73O4xbRGUbCbbZ9F2QinCvhxNY
+	 F+ulPHo/BUbgYwl06vCG2nvRUTBcIn0dIF0ymlSKRMqg7YXhaM8SrXsEM9optuKNJfb/0
+	 AvtNdWpjBNFD8Rrt7nDhSv94K4vQfLrLFClEPjKCOTD6WnMeef9poHVbS/RExGGb7Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129554;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=pbGcFOD8mS5OWs1LHsyZagNPBmoPqynrzOD0niyjw8I=;
-	b=MIP+70krLRtXRm7AbKNMWss+Hgm/5LJH6O0j+iSvFqFmhS+KnsNjB42oUiH7bC5ZG45D
-	 Udkklms6llDClti6M/StQfk11/yZFhkQnp38STOEsqs2SW4n4uNo5IKI3+HaJ/rGTVQXV
-	 CUMmR6asAsRnJSAJ2DTS4TY4ogZ221V9p9LV5Y4ZSZ2BpvoYx/pemmMfJ0KTs/pl3R2Y/
-	 /EkmpKD+q76LVDqtcmDre8wY2EFdofKVAwKPTxVEPCv6r6WYWJn3lYrHN3ooJTILyMPgr
-	 Zkq76lLC/aCRfI5R8hDpc4mNlhK7jSUr+kfi3DmAtepFLCV5Nr0+EC9/eYReijbT39g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129570;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NE4rqwt0aDwH+miD/xpzeVPCHRv52Q9cjifTSo6F1Xo=;
+	b=fL22CczelEGuUUjiZuACPRO4+rciXxcZNqZxLW5bXDmjD0AiW+Y1lVWRckTJMmqVgvkq
+	 ElNKzNiR5JaoQpPQYScbGfZ0KzWYzGR7qfKRYBnUFdvtdZewelnUlKY2QCkCxNDiU61Wv
+	 NIW0wrWAsTp7+6eKxrAAcEMYVZMa7WuZf7Y1pxQrDYTnnojfB1uzadfat35yYYeWfeR/7
+	 289nDGIGHUmXJaUCD8piqLuP1NBBHggXksXfb59LKSEuH5S5TmXPnQJtzrrBzt6n59Ym2
+	 h8M9gH23QiVmQf1fqqWYdlVokw50fYaSgFFeIxy90/O5NNOZFRJ/MICG36qaoLIj+LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Nr5ts6wM;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pR0TQ1rZ;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Nr5ts6wM;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pR0TQ1rZ;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oktKGwn0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F92E606A32A;
-	Tue,  1 Dec 2026 12:52:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F92E606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C0A606A31A;
+	Tue,  1 Dec 2026 12:52:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Nr5ts6wM;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pR0TQ1rZ;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Nr5ts6wM;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=pR0TQ1rZ
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 37BB0222F0;
-	Tue,  1 Dec 2026 12:52:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796129552; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=pbGcFOD8mS5OWs1LHsyZagNPBmoPqynrzOD0niyjw8I=;
-	b=Nr5ts6wMxTIlBwvDBWtIcR8RSA4U+YvAKaQYFnXpIwmE1NDdImgN8TfogK3cFFgHvB9V9g
-	hAyDVl9Vt2R1OgW2cYJ5zPB4EIdqvaGLKW7wo4owK2F+8NARSMlftkkfVyK5B4FsdtjgAR
-	4suz7GXfmfeZ2ixRtjcV/c975foew0Y=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796129552;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=pbGcFOD8mS5OWs1LHsyZagNPBmoPqynrzOD0niyjw8I=;
-	b=pR0TQ1rZ1bnTxRywSDXS0HN9PvhuXKtGBi3E08eVh05bs5WKY24u/IDBqGxKrJHmF2so7+
-	X+0JxPoziqz0umCA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796129552; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=pbGcFOD8mS5OWs1LHsyZagNPBmoPqynrzOD0niyjw8I=;
-	b=Nr5ts6wMxTIlBwvDBWtIcR8RSA4U+YvAKaQYFnXpIwmE1NDdImgN8TfogK3cFFgHvB9V9g
-	hAyDVl9Vt2R1OgW2cYJ5zPB4EIdqvaGLKW7wo4owK2F+8NARSMlftkkfVyK5B4FsdtjgAR
-	4suz7GXfmfeZ2ixRtjcV/c975foew0Y=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796129552;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=pbGcFOD8mS5OWs1LHsyZagNPBmoPqynrzOD0niyjw8I=;
-	b=pR0TQ1rZ1bnTxRywSDXS0HN9PvhuXKtGBi3E08eVh05bs5WKY24u/IDBqGxKrJHmF2so7+
-	X+0JxPoziqz0umCA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id DD5D51352B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oktKGwn0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 209641F0092C;
 	Tue,  1 Dec 2026 12:52:31 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id +CGFIw/DDmuMZwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 01 Dec 2026 12:52:31 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 434E551504; Tue, 01 Dec 2026 13:52:27 +0100 (CET)
-Date: Tue, 1 Dec 2026 13:52:27 +0100
-From: Jan Kara <jack@suse.cz>
-To: Xing Ma <maxing.lan@bytedance.com>
-Cc: linux-ext4@vger.kernel.org, Theodore Ts'o <tytso@mit.edu>, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Jan Kara <jack@suse.cz>, Baokun Li <libaokun@linux.alibaba.com>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, Harshad Shirwadkar <harshadshirwadkar@gmail.com>, 
-	Xin Yin <yinxin.x@bytedance.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] ext4: keep tracking newer transactions while
- older tid is fc-ineligible
-Message-ID: <j6gsnmmoq5nr34f5r4ruzboaoqceig3b574m3ai7rqxeyxontp@jrkgp6w235m6>
-References: <20261201013742.1562967-1-maxing.lan@bytedance.com>
- <20261201013742.1562967-4-maxing.lan@bytedance.com>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796129569;
+	bh=NE4rqwt0aDwH+miD/xpzeVPCHRv52Q9cjifTSo6F1Xo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oktKGwn0vdh9E9lCSYAoaP7X76atmPx2RgkCy+WW4FhhWCRqDDdAtUb1D3wXBUnum
+	 DqlT5Pqgg03UUvO7RH/S05yxnv/x+J7ywseyfy+7DlcTahQJ5Y+sRFz/4mbk1m4/fX
+	 ca6jdEK3eyb/nBbqRDKnHRFgauV1UL8mEeTVwr+SrpN7BhmjDpH4psIMtkkTseIBUk
+	 8BxMEdI2yBZ0Vn3sbQfKtBNbrhulPlv3bGY92aWJfdf+Mg4lZ817MUNErjzPLvPfJf
+	 hv1FE3kRb2gmCZL5MYY7UMkt6k+w0zzs5sE2JjLnUa3pPzVnmeEeoVXi8P5jQXRRSI
+	 VBxzymvlZ2lpA==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+To: Russell King <linux@armlinux.org.uk>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Kairui Song <kasong@tencent.com>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Tianrui Zhao <zhaotianrui@loongson.cn>,
+	Bibo Mao <maobibo@loongson.cn>,
+	Anup Patel <anup@brainfault.org>,
+	Atish Patra <atish.patra@linux.dev>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Jonas Bonn <jonas@southpole.se>,
+	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+	Stafford Horne <shorne@gmail.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	loongarch@lists.linux.dev,
+	linux-mips@vger.kernel.org,
+	linux-arch@vger.kernel.org,
+	linux-mm@kvack.org,
+	kvm@vger.kernel.org,
+	kvm-riscv@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-openrisc@vger.kernel.org,
+	stable@vger.kernel.org,
+	Sohil Mehta <sohil.mehta@intel.com>
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in compile-time folded pgtable
+Date: Tue,  1 Dec 2026 13:52:22 +0100
+Message-ID: <179612937612.21767.14588433831450071031.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,231 +112,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201013742.1562967-4-maxing.lan@bytedance.com>
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_TLS_LAST(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCPT_COUNT_TWELVE(0.00)[12];
-	RCVD_COUNT_THREE(0.00)[3];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	FREEMAIL_CC(0.00)[vger.kernel.org,mit.edu,dilger.ca,suse.cz,linux.alibaba.com,linux.ibm.com,gmail.com,huawei.com,bytedance.com];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,bytedance.com:email,suse.com:email]
-X-Spam-Score: -11.30
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Tue 01-12-26 01:37:45, Xing Ma wrote:
-> While an ineligible transaction T (with s_fc_ineligible_tid == T) is
-> performing a full JBD2 commit, EXT4_MF_FC_INELIGIBLE remains set until
-> ext4_fc_cleanup(journal, full=1, T) runs at the end of that commit.
-> Meanwhile, JBD2 already allows new handles to run in transaction T + 1.
+On Mon, 30 Nov 2026 17:18:33 +0000, Yeoreum Yun wrote:
+> Using ptep_get() and its counterparts in common code is suboptimal on
+> kernel configurations with generic compile-time folded page tables.
+> By default, ptep_get() and its friends expands to READ_ONCE(),
+> forcing the compiler to emit a load even when the value is not used afterwards.
 > 
-> Because ext4_fc_track_{inode,range,create,link,unlink}() and
-> ext4_rename() check only EXT4_MF_FC_INELIGIBLE without comparing
-> handle->h_transaction->t_tid against s_fc_ineligible_tid, updates in
-> T + 1 silently skip fast commit tracking.  Once T's full commit finishes
-> and clears EXT4_MF_FC_INELIGIBLE, a subsequent fsync() in T + 1 proceeds
-> with a fast commit that omits some or all of T + 1's updates:
+> This issue was recently reported by Christophe Leroy [1] for ppc32
+> preventing futher code conversion to ptep_get()/pmdp_get()/... helper
+> and the same behavior can also be observed on arm64 when built with
+> 2- or 3-level page tables
 > 
->   - If both range and inode tracking were skipped, fsync() writes an
->     empty fast commit and silently loses operations such as truncate.
->   - If range tracking was skipped before cleanup cleared the flag and
->     inode tracking ran afterward, fast commit replays the shrunk inode
->     without DEL_RANGE, leaving stale extents beyond EOF ("end of extent
->     exceeds allowed value" in e2fsck).
-> 
-> In addition, ext4_fc_cleanup() cleared EXT4_MF_FC_INELIGIBLE even when
-> full == 0, which allows jbd2_fc_end_commit_fallback() to clear the flag
-> before the fallback full commit has even started.
-> 
-> Introduce ext4_fc_handle_eligible() and use it in all fast commit
-> tracking entry points (including ext4_rename()).  On the slow path when
-> EXT4_MF_FC_INELIGIBLE is set, re-check under s_fc_lock (serializing
-> with ext4_fc_mark_ineligible() and ext4_fc_cleanup() so a cleared
-> s_fc_ineligible_tid == 0 is never passed to tid_gt()) and continue
-> tracking handles whose TID is newer than s_fc_ineligible_tid.  Also
-> inline ext4_fc_eligible() into ext4_fc_eligible_test() to avoid an
-> unused-function warning when CONFIG_EXT4_KUNIT_TESTS=n, and only clear
-> EXT4_MF_FC_INELIGIBLE in ext4_fc_cleanup() when full is set.
-> 
-> Fixes: e85c81ba8859 ("ext4: fast commit may not fallback for ineligible commit")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Xing Ma <maxing.lan@bytedance.com>
+> [...]
 
-I agree with the sentiment of the fix but I think it would be cleaner if
-the ineligibility tracking moved to jbd2. As you correctly observed,
-ineligibility is a property of a transaction so why not just store it there
-like t_fc_ineligible? jbd2_mark_fc_ineligible(journal) would set it for the
-running transaction, we never clear it from the transaction (which
-simplifies matters a lot, in particular jbd2_handle_fc_eligible() can do
-just a lockless check).
+I fixed up all things I reported (commit messages, cover letter in merge
+commit, smaller fixups) and pushed it to a topic branch to give it
+some exposure in -next.
 
-Also I see any case where jbd2_handle_fc_eligible() would be needed without
-a handle so you can drop that checking as well.
+Levi, it would be good to send an official v4. You can see all the fixed
+up commits on the branch below.
 
-								Honza
+tree: mm/core.git
+branch: core-7.5.folded
 
-> ---
->  fs/ext4/ext4.h        |  1 +
->  fs/ext4/fast_commit.c | 47 ++++++++++++++++++++++++++++++++++---------
->  fs/ext4/namei.c       |  4 +---
->  3 files changed, 39 insertions(+), 13 deletions(-)
-> 
-> diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-> index fb595277f2c1c..f7ecd7925e8e3 100644
-> --- a/fs/ext4/ext4.h
-> +++ b/fs/ext4/ext4.h
-> @@ -3144,6 +3144,7 @@ void ext4_fc_init(struct super_block *sb, journal_t *journal);
->  void ext4_fc_init_inode(struct inode *inode);
->  void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t start,
->  			 ext4_lblk_t end);
-> +bool ext4_fc_handle_eligible(struct super_block *sb, handle_t *handle);
->  void __ext4_fc_track_unlink(handle_t *handle, struct inode *inode,
->  	struct dentry *dentry);
->  void __ext4_fc_track_link(handle_t *handle, struct inode *inode,
-> diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
-> index f02dca2c9a3a1..6af6c1d37e4b4 100644
-> --- a/fs/ext4/fast_commit.c
-> +++ b/fs/ext4/fast_commit.c
-> @@ -229,10 +229,36 @@ static bool ext4_fc_disabled(struct super_block *sb)
->  		(EXT4_SB(sb)->s_mount_state & EXT4_FC_REPLAY));
->  }
->  
-> -static bool ext4_fc_eligible(struct super_block *sb)
-> +bool ext4_fc_handle_eligible(struct super_block *sb, handle_t *handle)
->  {
-> -	return !ext4_fc_disabled(sb) &&
-> -		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
-> +	struct ext4_sb_info *sbi = EXT4_SB(sb);
-> +	bool eligible;
-> +	int alloc_ctx;
-> +
-> +	if (ext4_fc_disabled(sb))
-> +		return false;
-> +	if (!ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))
-> +		return true;
-> +	if (!handle || !handle->h_transaction)
-> +		return false;
-> +
-> +	/*
-> +	 * EXT4_MF_FC_INELIGIBLE may still be set for an older committing
-> +	 * transaction while new handles are already modifying the next running
-> +	 * transaction. Re-check under s_fc_lock (which serializes both
-> +	 * ext4_fc_mark_ineligible() and ext4_fc_cleanup()) so we never compare
-> +	 * against a cleared s_fc_ineligible_tid == 0, and continue tracking
-> +	 * handles whose TID is newer than s_fc_ineligible_tid.
-> +	 */
-> +	alloc_ctx = ext4_fc_lock(sb);
-> +	if (!ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))
-> +		eligible = true;
-> +	else
-> +		eligible = tid_gt(handle->h_transaction->t_tid,
-> +				  sbi->s_fc_ineligible_tid);
-> +	ext4_fc_unlock(sb, alloc_ctx);
-> +
-> +	return eligible;
->  }
->  
->  /*
-> @@ -522,7 +548,7 @@ void ext4_fc_track_unlink(handle_t *handle, struct dentry *dentry)
->  {
->  	struct inode *inode = d_inode(dentry);
->  
-> -	if (ext4_fc_eligible(inode->i_sb))
-> +	if (ext4_fc_handle_eligible(inode->i_sb, handle))
->  		__ext4_fc_track_unlink(handle, inode, dentry);
->  }
->  
-> @@ -543,7 +569,7 @@ void __ext4_fc_track_link(handle_t *handle,
->  void ext4_fc_track_link(handle_t *handle, struct inode *inode,
->  			struct dentry *dentry)
->  {
-> -	if (ext4_fc_eligible(inode->i_sb))
-> +	if (ext4_fc_handle_eligible(inode->i_sb, handle))
->  		__ext4_fc_track_link(handle, inode, dentry);
->  }
->  
-> @@ -565,7 +591,7 @@ void ext4_fc_track_create(handle_t *handle, struct dentry *dentry)
->  {
->  	struct inode *inode = d_inode(dentry);
->  
-> -	if (ext4_fc_eligible(inode->i_sb))
-> +	if (ext4_fc_handle_eligible(inode->i_sb, handle))
->  		__ext4_fc_track_create(handle, inode, dentry);
->  }
->  
-> @@ -594,7 +620,7 @@ void ext4_fc_track_inode(handle_t *handle, struct inode *inode)
->  		return;
->  	}
->  
-> -	if (!ext4_fc_eligible(inode->i_sb))
-> +	if (!ext4_fc_handle_eligible(inode->i_sb, handle))
->  		return;
->  
->  	/*
-> @@ -654,7 +680,7 @@ void ext4_fc_track_range(handle_t *handle, struct inode *inode, ext4_lblk_t star
->  	if (S_ISDIR(inode->i_mode))
->  		return;
->  
-> -	if (!ext4_fc_eligible(inode->i_sb))
-> +	if (!ext4_fc_handle_eligible(inode->i_sb, handle))
->  		return;
->  
->  	if (ext4_has_inline_data(inode)) {
-> @@ -1785,7 +1811,7 @@ static void ext4_fc_cleanup(journal_t *journal, int full, tid_t tid)
->  	list_splice_init(&sbi->s_fc_q[FC_Q_STAGING],
->  				&sbi->s_fc_q[FC_Q_MAIN]);
->  
-> -	if (tid_geq(tid, sbi->s_fc_ineligible_tid)) {
-> +	if (full && tid_geq(tid, sbi->s_fc_ineligible_tid)) {
->  		sbi->s_fc_ineligible_tid = 0;
->  		ext4_clear_mount_flag(sb, EXT4_MF_FC_INELIGIBLE);
->  	}
-> @@ -2860,7 +2886,8 @@ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_disabled_test);
->  
->  bool ext4_fc_eligible_test(struct super_block *sb)
->  {
-> -	return ext4_fc_eligible(sb);
-> +	return !ext4_fc_disabled(sb) &&
-> +		!(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE));
->  }
->  EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_fc_eligible_test);
->  
-> diff --git a/fs/ext4/namei.c b/fs/ext4/namei.c
-> index b2753daad49f4..85942dde3421a 100644
-> --- a/fs/ext4/namei.c
-> +++ b/fs/ext4/namei.c
-> @@ -3865,9 +3865,7 @@ static int ext4_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
->  
->  		if (new.inode)
->  			ext4_fc_track_unlink(handle, new.dentry);
-> -		if (test_opt2(sb, JOURNAL_FAST_COMMIT) &&
-> -		    !(EXT4_SB(sb)->s_mount_state & EXT4_FC_REPLAY) &&
-> -		    !(ext4_test_mount_flag(sb, EXT4_MF_FC_INELIGIBLE))) {
-> +		if (ext4_fc_handle_eligible(sb, handle)) {
->  			__ext4_fc_track_link(handle, old.inode, new.dentry);
->  			__ext4_fc_track_unlink(handle, old.inode, old.dentry);
->  			if (whiteout)
-> -- 
-> 2.39.5
+Applied patches will appear soon in mm-next, followed by linux-next.
+
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
+
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
+
+[01/20] mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
+        https://git.kernel.org/mm/core/c/6564cc97
+[02/20] ARM: mm: make nommu pgd_t a scalar
+        https://git.kernel.org/mm/core/c/28d66222
+[03/20] ARM: mm: make 2-level pgd_t a scalar
+        https://git.kernel.org/mm/core/c/4a240a55
+[04/20] ARM: mm: remove custom pgdp_get()
+        https://git.kernel.org/mm/core/c/e84a1737
+[05/20] LoongArch: mm: define pud_leaf() only when PUD exists
+        https://git.kernel.org/mm/core/c/6f717fc7
+[06/20] MIPS: mm: define pud_leaf() only when PUD exists
+        https://git.kernel.org/mm/core/c/e20c807c
+[07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for folded page tables
+        https://git.kernel.org/mm/core/c/296a08f0
+[08/20] loongarch: kvm: remove stack copy address of pXd in pXd_offset()
+        https://git.kernel.org/mm/core/c/bfa25acc
+[09/20] riscv: kvm: remove stack copy address of pXd in pXd_offset()
+        https://git.kernel.org/mm/core/c/f9d6060a
+[10/20] riscv: mm: use proper set_pXd() for generic compile-time folded patable in vmalloc_fault()
+        https://git.kernel.org/mm/core/c/616c8b83
+[11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with ascend order from PGD
+        https://git.kernel.org/mm/core/c/6097176c
+[12/20] x86/mm: Introduce helper for checking direct map 1G page support
+        https://git.kernel.org/mm/core/c/bc54d4d3
+[13/20] x86: mm: use pgtable_level enum in effective_prot_pXd()
+        https://git.kernel.org/mm/core/c/c7fbc5e3
+[14/20] x86: mm: carve out the generic compile-time folded pgtable case in effective_prot()
+        https://git.kernel.org/mm/core/c/a330dee4
+[15/20] openrisc/pgtable: drop __pmd_offset()
+        https://git.kernel.org/mm/core/c/0a90b8ae
+[16/20] mm/pgtable: optimize pmdp_get() and friends for folded pagetable levels
+        https://git.kernel.org/mm/core/c/cb108376
+[17/20] mm/pgtable: catch abuse of folded dummy pgd_t/p4d_t/pud_t
+        https://git.kernel.org/mm/core/c/3410e8df
+[18/20] mm/pgtable: disallow calling (pgd|p4d|pud)_page, pgd_page_vaddr() and (p4d|pud)_pgtable with dummy
+        https://git.kernel.org/mm/core/c/c0611c1d
+[19/20] mm/pgtable: disallow calling folded set_pgd/set_p4d/set_pud with dummy
+        https://git.kernel.org/mm/core/c/2276a877
+[20/20] Documentation: mm: clarify behaviour of compile-time folded page tables
+        https://git.kernel.org/mm/core/c/20280c60
+
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Cheers,
+
+David
