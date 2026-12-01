@@ -1,49 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796142349;
-	b=PJKjshMBOdbirL5/maUeugE/vVfcR60Lf0Re+0MU10YJkIsEI2ZwqaMHlA0NKCjvU3ke
-	 +kqP431jhTCVjyYSWWq/CYm9kF1mqoRYc60CoUNaBI2i1N9o3/6QmtFcnj6BzV630K+qg
-	 1atQ/BZeukZQHfogTw3MxbAYFLf9AHtJ/WzXVtQXRB1u1qcXsT/LHz+0o/MH7sK6FS/sL
-	 D+A7rmzSdBme6BzWn44tCOXnekprrwCw0oDKaYcZHwkbDPEeJTGfY/YwmsOHkS+q7hOJt
-	 efdZlkU7jI6Oe92TlkUW41rUieme6WfH2/phjgXNP3dx6zjK8tBY757zRmfXdoBLCnA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796142349;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=e4ce4TnxR+pFuPFnuMscz6K838DJv/q6XqR1Upn754w=;
-	b=L8tUBPJOAnPPVWwhjkqqLJfLJseKnacqIFhcd6fLU7kR+3ISMDSUfQHIIsRS9FCQNI+T
-	 34il3RgPnpxjQvx/xLuAK/mF3skIGEviyzki2i8avWdh+R1l9weYZw5f7tFLRJt1aj3ju
-	 e89rOyjnLyJnenYRkGfcY/oI+iq4vb/IddZH6Ga5psJOyMlbov+cqXK1stWpJoggBtqWk
-	 F+TWlkiOpVdvE77abMdEGxMjlvA+F4cXF1+yByMPjYZWZgylKzN6KjWrtEedGvlnZAGF/
-	 Gig1gqzNZDthDJT4pcyH7WY2kIbpRA2q3vuuhxmltLuzeGnChyLPM82wq4v4UeXU7pg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJGA6o0S;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.27
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796142366;
+	b=jUaNvY26rrgOVcNUTpWvtZ/DJca/0DYDeJ7XOoqkxUUxfK9yZ31YDj3XB78F3/5EUJqN
+	 uhYZ3lF7cG9YVQXkDjA0zzezG0/LLcg9iyDlmZO4qa67XfxH/OlT07oq4DGwYR9AqsfbD
+	 QPGBcWWur6VuKXKckJrQwE0s1SwwmVdJi9Nb80oy/0Zm/iHcSLon9kNYhhY9FiOpU+s9S
+	 7ltdX0aH2p2HFpK92dZI3w04TwnvmhVRhzjm6S7dgroVidxPV+ekYEJvyh0kaPJbEAXUe
+	 2+uAHFzYEXBQBMHJlh4ya+DRJw6r964tBNXnBcA0Vo6O+ZXiuLs7M6dFd1VR+FSJXlQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142366;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pe5yQ4+VF4Dh7ok9uIFzUZUPPcR7FdUnSeuTdCr9xQk=;
+	b=NxSFqm1FfjUnbPvCiJr/zkcWXABjr6dMnj8m4mDpGK/aWmYVjJTuZg+vjuQYP/N2eZGg
+	 o6A7hD26+M0lZVl/LO4nm06bK2tj2iXcDU7eb5L/tTkwogpH9wexOIa/ldTDyJInb0nrd
+	 j9dYC+/V5aAMim5BbodIjRlpwGL+IvOMk6vEvjTqopPMKHkBEjIxKsAmO22UGVFlcOe83
+	 OQ3Wbvcyvjf0KMxMrPVRwUuLLkULo+IWlRr7hnJIyrS9xg/Dvl5KDr0N+hLLydpemIx9h
+	 EHDd+9/8AY3sbf5AS2IOmcBRURvo5/R5kJkBNHEYmfYAedXiaZ4ZzXq2tTiIRYKTf5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="PiU1fy/8";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.27
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011027.outbound.protection.outlook.com [40.107.130.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3700B606A332;
-	Tue,  1 Dec 2026 16:25:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24BC0606A33B;
+	Tue,  1 Dec 2026 16:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24BC0606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bJGA6o0S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84D6B1F0089C;
-	Tue,  1 Dec 2026 16:25:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796142348;
-	bh=e4ce4TnxR+pFuPFnuMscz6K838DJv/q6XqR1Upn754w=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=bJGA6o0Sge8uGWdftcPdQEJccHFQ1UtUyGiAj2z+nNG9ayUDdN/JA1Dfu3982T/1T
-	 jtB+wlGkeN9vgqXKhxpgGDOU7Sr6fWLvl8r5FYFq1XJjaIrxJSIhBcQ4AWeGs8zsmm
-	 OGIt+DsS0mkveLAT7Z/yagzuFs/PaQSSpSgXXrROzi00nMpEaSD+iiPBRHe0wcsGx8
-	 zKacYXKBjFhn7YHeN5mNx1bvVucmqhGABoadILd2AaYNJIDojLbBfcFkRwN+ZUIwBt
-	 46NA6qJp+HxI6JJBA32wwI7mlckx9gWPMNiLcamMff56mws7fFBfyVW6m4jkwHNpki
-	 ocsc2kWP38F5Q==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Tue, 01 Dec 2026 17:25:06 +0100
-Subject: [PATCH v2 2/2] mm/vmscan: unlock unmapped folios only after the
- deferred TLB flush
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=PiU1fy/8
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=OGGkagLrJM57QcwsLyVBV8Am2P4jAD0tElr9eoAY+OnWZsrfkpKCVIDGBzlT/in9hliTHBJ8PFYzoPO/NjOtXyoMd80KqUcs75/PVYVGxAO3/VdOZWStku014u4UFHLI6CwTLdIIr5CBpprZTp2x3Iee/g4Tjx5GpCROngdkYFuthhmKXIqI/MzcYHFDuMowa3vJAg2uPovKGiTM3+4WL8GGYeQGYCSQGhP2fyMaXwTU7SLSikgpjyAyA7HysHKoJF8zL19wwR8PrLMb15kTFL/tmmx0InNZCDdZv7BjtRnEuw62jJTJcvxhnz3+ogfUsHhlKVWbwsHtJag7R/hcBg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pe5yQ4+VF4Dh7ok9uIFzUZUPPcR7FdUnSeuTdCr9xQk=;
+ b=jKo9jiCWEUAWarTRhfKXFFTzMWIFPQyaQigzkFkIe17jqpcOGSNOPMp5RavUBGeC/TmOiuxfOCr55NULnTIHXSK+QlzfCcbkHtKJ7VkDELrn2OmPyQWyZB7+HlT/+ndvGuNpgSOM5N6rdJeD+DCHCQR19jjrizYakHIBwe90uWoYWAXWeOd2iMgUeddpE7Uug1DXLNh/mgdeWjsOyx1ZWWjhZFFd8OSvoXC5Pe15MGdnLfru2YJCJ/UFNIlQ9Np3QyxVaR1keFe2pZh7UCwkykoYz56A/giMW2liuJbHe0BihsiM/Ftp0DNpmqXOzM1S5vpq1/4y4ne4PNwxq5juDQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pe5yQ4+VF4Dh7ok9uIFzUZUPPcR7FdUnSeuTdCr9xQk=;
+ b=PiU1fy/8W/yB8+1CstzYmXqAZbc4xkJrWf+kW60M7pEOSOaB8OtXyrVWfZllwQxgqYaGiEUzOOoAmB3HxLOl905GSx8kV3zHpZd9gjRz4TDav3OM4n8Rfb5D3m1GS8ak08K9zq3+WNE4miUwGeNVT/6JEGqFTAuWde3VyrkrtKyUs9KS/WLscOjSmxSmOWufcosJS/cJdA7a/RfsTIAHhuzW3nrAzEFW2G6d6BU4y8z8bPBVmAb18sLU1jDjvxF8STVQf6EqZ6FTN+e2SMtM/9X3FIaY98fb6FfDfLb4ygjP1JDB6V2cT1vooJFUtXygh7PyRBKVXvfkcKud80+vZA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AM9PR04MB7505.eurprd04.prod.outlook.com (2603:10a6:20b:285::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 16:26:03 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 16:26:02 +0000
+Date: Tue, 1 Dec 2026 10:25:56 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Yige Jiang <yigejiang86@gmail.com>
+Cc: Georgi Djakov <djakov@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, linux-pm@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] interconnect: imx: Hold a device reference for main NoC
+ QoS
+Message-ID: <aw71FFXhTWEVqUm0@SMW015318>
+References: <20261201183829.474c6efd48b8.imx-icc@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201183829.474c6efd48b8.imx-icc@gmail.com>
+X-ClientProxiedBy: CPAP307CA0003.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:3::7)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,523 +99,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-file_folio_flush-v2-2-994d587aec8e@kernel.org>
-References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
-In-Reply-To: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
-To: Lorenzo Stoakes <ljs@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- "Borislav Petkov (AMD)" <bp@alien8.de>, 
- =?utf-8?q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, 
- Zhang Peng <zippermonkey@icloud.com>, Mike Rapoport <rppt@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>, 
- Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Chris Li <chrisl@kernel.org>, 
- Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
- Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
- Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, 
- Mel Gorman <mgorman@suse.de>, Sasha Levin <sasha.levin@oracle.com>, 
- Ingo Molnar <mingo@kernel.org>, Peter Xu <peterx@redhat.com>, 
- Hugh Dickins <hughd@google.com>, Axel Rasmussen <axelrasmussen@google.com>, 
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Thomas Gleixner <tglx@kernel.org>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=17266; i=david@kernel.org;
- h=from:subject:message-id; bh=dN7d/MiZxOXiZHNfFdiX75RiQLdWoZB4GHNOJ4JLZhk=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLL5vryevbajdOu7iENBpv3zbDJ3xzD3Fq7lWsDIvmPC6
- 5/THlwM7yhlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiWzkZGZZ/eX47Mb4gckmL
- 7PmugwKbQhbozltY3PDEySP1j4NgnDMjw7TkrqzZC511DvRsa3I2mODlte7diaVZPxg2Gch8vGh
- eyQ8A
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM9PR04MB7505:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9b00eafe-d82d-4d4f-290b-08df4fc7caa5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|7416014|376014|366016|1800799024|23010399003|11063799006|261009223027099003|18002099003|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261021123027099003|261022105027099003|261102123227099003|22082099003;
+X-Microsoft-Antispam-Message-Info:
+	TGFlDh9I/w0y3lxasEYUUOOlV/cIJ0AORMysWv4xVJGZ3+BBiDmJfUqzOjs2zqSUR0k9AsENUEyKI1foVNAle+81kY2nmRk5homLAuycqyL2wTDOu935CQf2nJlgLsuGlyHmH/muPJId2Z/HoVuo4qtxud09MSQpx0iZGiq3xSId4egCXPpTeHElDkw4X7ubacJf2/v6bOzUbcvc3TQXZErSAgUNRtz6bZHn0fFqexH4LGYg+wQEsRVuPN9cxU1L59p2OZR6qrLAkr019De+aRyDgyi/nJKKDpiOTUNJi79itW2e9GTNk5vkAq8X03rUkKvAKn8SPSIB6mf3CWpom7MOZt++1zULhWQBm2zmPoXsYVlmIBCJrpRQs896/f3SVribuovwxzuAOV9zpj+3mxTVKRzJH5s8aw37JmwqevVnFAvlKe3ltmm1iZfrTUkXblItkJljKc5kxy/F4kleZo8mi2Lxyx7LubYMkwa5WHgD8CdpS/6RKai3XaSR0IadDX5T4v5AXgNy9GmV1ZHKFViGUMGnv8yybCYI9jH8HL/8QalUjwYaFjfTXUdw2BGwn7i/vbNyEMfHaX3KX30s9ujzq9hbXO5wjQno55b2DsBrBNnVY4kkB2Zk5q7bIUYPXPqmUbjL0YJh+s/RtiT/OogFYJBjxCd25sHM7zuwT04=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(366016)(1800799024)(23010399003)(11063799006)(261009223027099003)(18002099003)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261102123227099003)(22082099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Eh0UyIr7f1dXxAeMG9MaLDtaByv2+9nhTDANvIyRJNk/fSGjCPOsajPaH6bc?=
+ =?us-ascii?Q?083oqfquMJIGQEb2/A5vJ398iU4y57XblNTtDP2ore2OKMNb0s1j5PvYGepr?=
+ =?us-ascii?Q?ZVaxrWt9Rk6v1/0YuERtHAxlYAwKqLaBfF0GUcpwN3xpv6Rz0hys4qeBdGWW?=
+ =?us-ascii?Q?hXPFuPGBWVZ6KhlnDFtYI1If4rS8G5DVhZjAic6+OaHguT9l6KzNb2MItlm7?=
+ =?us-ascii?Q?7pdvSHTRClr6u8HTZAerfsva7Q/y50faOvaboP/49oNZJtSi6V5zL9fP0/4T?=
+ =?us-ascii?Q?GFq/MYZZ9P1GvicNC6nxZ9Gj1tNsR6gxY7t9zZVIbmSeWnVTIbLJ/7UZHUjB?=
+ =?us-ascii?Q?QJ06VHz2V5FAFTNgAn9MXPC4ukMKIQzr6iXy/i9Fcay5t6Hcy1ricmzYVPhJ?=
+ =?us-ascii?Q?AngaaSMkVthWhB84jjnWndwsdHjEs5sLOY3sI/wbX/6Ij97qiQYUBpwFIcsG?=
+ =?us-ascii?Q?NycorgwzDoVgTB1MYPAU3dh5fcy8e24nZntotr+ga1XEVS1AiFZ1Fgt19E5a?=
+ =?us-ascii?Q?nGfm6Mv3a4ZHjaDCEkf/gzNeKhSvdyXey9U8IvG3g4tfpFrFPzG8g/jhx9h7?=
+ =?us-ascii?Q?zGxCTeaPQXokpzBPD2Rp1iovODGSMaohoArI2JiJ0nABy5dg+VePbLZ00VWV?=
+ =?us-ascii?Q?LizgmUU+6inJRf7QI1ODKUbuV4QVow4catXMbFDyb9k963AMTEzTzfCB3f+r?=
+ =?us-ascii?Q?lPUC/SkSeTxvbv6j2ovlAakaHQOH0PjDN+HHXkib1s8L271TT2aV5HfY/u1y?=
+ =?us-ascii?Q?qL6D7il6AjB8L85ysXbyYJ2e34Xs9jXkqmJ31rmHWBrIb/JXZ42DwmMK962o?=
+ =?us-ascii?Q?BP+wO7PWKhQTwJn3pPXf+mNGV3CLIRXf2u5GRzLYQlhR2oAE91b7fJwxc3SI?=
+ =?us-ascii?Q?QLZn+d6AkpmaXpz29Zs+GP0h8ZXbI3RZG129teiHbShzvnUjSiSR7t82MXXn?=
+ =?us-ascii?Q?u0FHtE3PI4JPDrN2LhKPdQ302t9QRlrqqfGoDPUX29wp+YpWW9xdszw2HWe1?=
+ =?us-ascii?Q?OmtCJGYLsf9mr3x8E7QHI4WoxUhiWYJw+Xtcj7htEs1jnBO4g4LM8RUAVTsf?=
+ =?us-ascii?Q?3NPuVCJQupHe6BdVZRxuM14n5ofKq29105keEX0jwmy0d+w+dGm5JikC9ldK?=
+ =?us-ascii?Q?ud4zaGPxUTkaEY5KP5X+IC/jMYaDHtsMKagss6eeaYtMFIqadaN02aBb2ds7?=
+ =?us-ascii?Q?ptgVjWvLDqtFEsgd9F6Z/R1ilPjerN8o7pyyO3eHezt842LmIbSMffCIvi/K?=
+ =?us-ascii?Q?wb0BC2HyAXQ44L5ImbpRMnGB+n6lWOlxV+NnVR1IZPveGqUZwCHuUm2nZW0T?=
+ =?us-ascii?Q?FgzH50ZAmwWTuTKHEDFtmKIACvCI7Sba95NxjVH3o7JiZZ1wcaycO97yciWV?=
+ =?us-ascii?Q?23vUzzm0fBe1qCzBhCxIjGXZrNVEyBVdfm3AwhuQhsqE/PSDI7/tYr9L4nUm?=
+ =?us-ascii?Q?xVYXSzBgxWsowaLWJlCk14vga5LZWMFEeXuiYiAqtMpslkk60MXQHpDVzVje?=
+ =?us-ascii?Q?Jb0H97XdACeMEKoEL47XRP9kQpU/4wXv4zd8bX91E56yw/Vrt396TdV0OhaB?=
+ =?us-ascii?Q?92VIixs2zMyN/FXCABOyeIkaf9URD9eV6h6sbNj1E/7M0mcYZp5nFWihX3Cf?=
+ =?us-ascii?Q?/ipeMfWDEgkkAS/8XTO4AKwr0NbMdLCkm1o2dot9fZw81394mlO4H0Pj8E+m?=
+ =?us-ascii?Q?6qGt5R780JAlW4X+l5taZme9zKhJ9oUzsAemqdgEklVyuRe7gexTTgl26I8M?=
+ =?us-ascii?Q?KpR0L15kyRMPB4HNWwKlfuqK3VZgNjLhdoiUvD/BMecq+KaKQGn0?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9b00eafe-d82d-4d4f-290b-08df4fc7caa5
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 16:26:02.8958
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: VNSAFnVMoxfFhSQcSus0y55aBK3KFj4elEeDoi6AmeEg/LF3MMKicIEdeyoCikc7fBD4BQg4RUE/Q1/RZaYYO11dQgMYq8FmG3drDn1WqSGICTZ81Owile+wMwYMfzSV
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB7505
 
-try_to_unmap() with TTU_BATCH_FLUSH zaps the PTEs, transfers the PTE
-dirty bit to the folio and defers the TLB flush. Until the TLB is
-flushed, other CPUs might still access the folio through stale TLB
-entries.
+On Tue, Dec 01, 2026 at 07:22:42PM +0800, Yige Jiang wrote:
+> [You don't often get email from yigejiang86@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> imx_icc_node_destroy() drops the device reference held in qos_dev. For
+> nodes found by of_find_device_by_node(), the lookup supplies that
+> reference. For the main NoC node, imx_icc_node_init_qos() stores the
+> provider device without taking a reference. Removing the provider then
+> drops a reference belonging to another owner.
+>
+> Take a reference to the provider device when assigning it to qos_dev so
+> that both paths own the reference released at teardown.
 
-However, reclaim unlocks folios it keeps and removes folios it frees
-from the page-cache / swap-cache before performing the deferred TLB
-flush.
+Move this after ---, needn't log into commit message.
 
-Stale writable TLB entries are currently handled by flushing them right
-after try_to_unmap() if the folio is dirty, so writes through stale TLB
-entries cannot get lost, but they are also not batched.
+Frank
 
-Stale read-only TLB entries, on the other hand, are problematic:
-
- (1) A page fault can map a new page-cache folio, or swap in a new folio
-     once reclaim removed the old one from the swap-cache (e.g., a clean
-     swap-cache folio, or a dirty folio mapped by clean PTEs after
-     synchronous swap-out to zram or zswap). Modifications of the new
-     folio (e.g., through write() or page table mappings) are then not
-     visible to CPUs that still read the old folio.
-
- (2) A CoW fault in a MAP_PRIVATE mapping can copy a page-cache folio
-     that reclaim kept. Writes go to the new anon folio, while other CPUs
-     still read the old folio.
-
- (3) Invalidation (e.g., invalidate_inode_pages2()) can remove a folio
-     that reclaim kept from the page-cache without flushing the TLB, as
-     the folio is no longer mapped. A page fault can then map a new
-     folio while other CPUs still read the old folio.
-
-This can be reproduced easily by swapping out an anon memory range with
-MADV_PAGEOUT, reading it back in, and swapping it out again
-(MADV_PAGEOUT) while one thread keeps reading the range and another
-thread writes to pages as soon as reclaim removed the folios from the
-swap-cache. The first thread will occasionally read the old content.
-
-Fix it by reclaiming folios in batches of up to 64 folios:
-
- (a) Lock each folio, check whether we want to reclaim it, and unmap it.
-     Keep the folio locked if any deferred TLB flush is pending after
-     unmapping it, otherwise unlock it right away.
-
- (b) Flush the TLB once, and unlock all folios that are still locked.
-
- (c) Lock the folios again, one at a time, to try reclaiming them.
-     Activate folios that are still or again mapped, or that are under
-     writeback by now (marking them for immediate reclaim, like we do
-     in (a)), and skip folios that are poisoned by now, or that somebody
-     else holds locked.
-
-As others might map or unmap folios while they are unlocked, we might
-now activate or reclaim some folios that we would previously have kept
-or activated, which is fine.
-
-Keeping folios locked until the TLB flush makes sure that nobody can
-remove them from the page-cache / swap-cache, copy them or start
-writeback. Page faults will either wait on the folio lock, or find the
-old folio and map it again, which is fine.
-
-Unlocking folios before trying to reclaim them makes sure that we never
-hold more than one folio lock while performing I/O or waiting on the
-filesystem.
-
-The idea of unlocking folios and locking them again using a trylock
-before trying to reclaim them was inspired by [1] from Zhang Peng.
-
-As nobody can start writeback before the TLB flush, we no longer have to
-flush stale writable TLB entries right after try_to_unmap(), so remove
-the try_to_unmap_flush_dirty() call and batch these flushes as well.
-This effectively enables batching TLB flushes of stale writable TLB
-entries, which is what [1] tried to achieve.
-
-We must not wait for a folio lock, a folio flag or I/O while keeping
-other folios locked, as that could deadlock. So flush the TLB and unlock
-the batch early before waiting for writeback (legacy memcg), and before
-allocating swap space would perform synchronous discard I/O
-(folio_alloc_swap() now returns -EBUSY if allocation failed but retrying
-with synchronous discard might help).
-
-Allocating swap space can otherwise only sleep when allocating memory
-for the swap table, which cannot enter direct reclaim or compaction,
-as reclaim runs with PF_MEMALLOC.
-
-We'll limit batching to 64 folios for now; the limit mostly matters for,
-e.g., MADV_PAGEOUT and DAMON that can pass more, or when reclaim splits
-large folios.
-
-Note that khugepaged and batched (async) folio migration already keep up
-to HPAGE_PMD_NR (e.g., 512 with 4 KiB pages) small folios locked after
-unmapping them with a deferred TLB flush. Both also call MMU notifiers
-while keeping other folios locked, just like we do now.
-
-Keep code churn to a minimum. Some follow-up cleanups and optimizations
-make sense, in particular:
-
- (1) Cleanly separate the stages of shrink_folio_list() (see the TODO).
-
- (2) Avoid unlocking and locking folios again that do not require a TLB
-     flush. But only if it's worth it and doesn't make the code too
-     ugly.
-
- (3) Remove the remaining try_to_unmap_flush() calls before freeing
-     folios; we only free folios that we flushed already or that we
-     never unmapped.
-
- (4) Remove the now-unused try_to_unmap_flush_dirty() infrastructure.
-
-Fixes: 72b252aed506 ("mm: send one IPI per CPU to TLB flush all entries after unmapping pages")
-Link: https://lore.kernel.org/linux-mm/20261031-batch-tlb-flush-v6-0-190539839eec@tencent.com/ [1]
-Cc: stable@vger.kernel.org
-Acked-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: Kairui Song <kasong@tencent.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- mm/internal.h |   5 ++
- mm/rmap.c     |   5 ++
- mm/shmem.c    |   2 +-
- mm/swap.h     |   5 +-
- mm/swapfile.c |   7 ++-
- mm/vmscan.c   | 175 ++++++++++++++++++++++++++++++++++++++++++++++++++++++----
- 6 files changed, 185 insertions(+), 14 deletions(-)
-
-diff --git a/mm/internal.h b/mm/internal.h
-index 96cb55d7816b1..06c895a4078f1 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -1246,6 +1246,7 @@ extern struct workqueue_struct *mm_percpu_wq;
- #ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
- void try_to_unmap_flush(void);
- void try_to_unmap_flush_dirty(void);
-+bool try_to_unmap_flush_pending(void);
- void flush_tlb_batched_pending(struct mm_struct *mm);
- #else
- static inline void try_to_unmap_flush(void)
-@@ -1254,6 +1255,10 @@ static inline void try_to_unmap_flush(void)
- static inline void try_to_unmap_flush_dirty(void)
- {
- }
-+static inline bool try_to_unmap_flush_pending(void)
-+{
-+	return false;
-+}
- static inline void flush_tlb_batched_pending(struct mm_struct *mm)
- {
- }
-diff --git a/mm/rmap.c b/mm/rmap.c
-index 7459722d22d9f..f7f08649f27e3 100644
---- a/mm/rmap.c
-+++ b/mm/rmap.c
-@@ -731,6 +731,11 @@ void try_to_unmap_flush_dirty(void)
- 		try_to_unmap_flush();
- }
- 
-+bool try_to_unmap_flush_pending(void)
-+{
-+	return current->tlb_ubc.flush_required;
-+}
-+
- static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
- 		unsigned long start, unsigned long end)
- {
-diff --git a/mm/shmem.c b/mm/shmem.c
-index a5713109c843c..fe749cfd529a8 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -1954,7 +1954,7 @@ int shmem_writeout(struct swap_io_ctx *ctx, struct folio *folio,
- 		folio_mark_uptodate(folio);
- 	}
- 
--	ret = folio_alloc_swap(folio);
-+	ret = folio_alloc_swap(folio, /* may_sync_discard= */ true);
- 	if (!ret) {
- 		bool first_swapped = shmem_recalc_inode(inode, 0, nr_pages);
- 		int error;
-diff --git a/mm/swap.h b/mm/swap.h
-index d5bf21f517dce..b77c8a071a0a8 100644
---- a/mm/swap.h
-+++ b/mm/swap.h
-@@ -243,7 +243,7 @@ extern int swap_retry_table_alloc(swp_entry_t entry, gfp_t gfp);
-  *
-  * folio_put_swap(): does the opposite thing of folio_dup_swap().
-  */
--int folio_alloc_swap(struct folio *folio);
-+int folio_alloc_swap(struct folio *folio, bool may_sync_discard);
- int folio_dup_swap(struct folio *folio, struct page *page);
- void folio_put_swap(struct folio *folio, struct page *page);
- 
-@@ -363,7 +363,8 @@ static inline struct swap_info_struct *__swap_entry_to_info(swp_entry_t entry)
- 	return NULL;
- }
- 
--static inline int folio_alloc_swap(struct folio *folio)
-+static inline int folio_alloc_swap(struct folio *folio,
-+		bool may_sync_discard)
- {
- 	return -EINVAL;
- }
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index c2af13eb15b33..03b9484b88fc9 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -1737,16 +1737,19 @@ static int swap_dup_entries_cluster(struct swap_info_struct *si,
- /**
-  * folio_alloc_swap - allocate swap space for a folio
-  * @folio: folio we want to move to swap
-+ * @may_sync_discard: whether we may wait for synchronous discard I/O
-  *
-  * Allocate swap space for the folio and add the folio to the
-  * swap cache.
-  *
-  * Context: Caller needs to hold the folio lock.
-  * Return: %0 on success, %-E2BIG if splitting the folio might allow swapout,
-+ * %-EBUSY if allocation failed but retrying with @may_sync_discard might
-+ * succeed,
-  * %-ENOSPC if no global swap space is available, or %-ENOMEM if splitting
-  * would not help.
-  */
--int folio_alloc_swap(struct folio *folio)
-+int folio_alloc_swap(struct folio *folio, bool may_sync_discard)
- {
- 	unsigned int order = folio_order(folio);
- 	unsigned int size = 1 << order;
-@@ -1779,6 +1782,8 @@ int folio_alloc_swap(struct folio *folio)
- 	local_unlock(&percpu_swap_cluster.lock);
- 
- 	if (!order && unlikely(!folio_test_swapcache(folio))) {
-+		if (!may_sync_discard)
-+			return -EBUSY;
- 		if (swap_sync_discard())
- 			goto again;
- 	}
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 053f8e437bdd8..fb3a801ecbfbf 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -1155,6 +1155,105 @@ static bool may_enter_fs(struct folio *folio, gfp_t gfp_mask)
- 	return false;
- }
- 
-+/*
-+ * Maximum number of staged folios that shrink_folio_list() collects before
-+ * it flushes the TLB.
-+ */
-+#define MAX_STAGED_FOLIOS	64
-+
-+struct staged_folios {
-+	/* Locked folios, waiting for the TLB flush. */
-+	struct list_head unflushed;
-+	/* Unlocked folios, after the TLB flush (if required). */
-+	struct list_head flushed;
-+	/* Number of folios in the current batch. */
-+	unsigned int nr_folios;
-+	/* Whether we are reclaiming the folios of the current batch. */
-+	bool reclaiming;
-+};
-+
-+static bool staged_folios_empty(struct staged_folios *staged)
-+{
-+	return list_empty(&staged->unflushed) &&
-+	       list_empty(&staged->flushed);
-+}
-+
-+static void staged_folios_add(struct staged_folios *staged,
-+		struct folio *folio, bool unmapped)
-+{
-+	if (unmapped && try_to_unmap_flush_pending()) {
-+		/* Keep the folio locked until we flushed the TLB. */
-+		list_add_tail(&folio->lru, &staged->unflushed);
-+	} else {
-+		folio_unlock(folio);
-+		list_add_tail(&folio->lru, &staged->flushed);
-+	}
-+	staged->nr_folios++;
-+}
-+
-+static void staged_folios_flush(struct staged_folios *staged)
-+{
-+	struct folio *folio;
-+
-+	try_to_unmap_flush();
-+	list_for_each_entry(folio, &staged->unflushed, lru)
-+		folio_unlock(folio);
-+	list_splice_tail_init(&staged->unflushed, &staged->flushed);
-+}
-+
-+static struct folio *staged_folios_next(struct staged_folios *staged,
-+		struct list_head *folio_list)
-+{
-+	struct folio *folio;
-+
-+	if (staged_folios_empty(staged))
-+		return NULL;
-+	/*
-+	 * (a) Collect more folios until we have enough or there are no more.
-+	 * Once we started reclaiming the folios of a batch, finish that first,
-+	 * even if reclaim (e.g., splitting a folio) added folios to folio_list.
-+	 */
-+	if (!staged->reclaiming && staged->nr_folios < MAX_STAGED_FOLIOS &&
-+	    !list_empty(folio_list))
-+		return NULL;
-+
-+	/*
-+	 * (b) Flush the TLB and unlock the folios that waited for the flush.
-+	 * Nothing to do if we already did that for this batch.
-+	 */
-+	staged_folios_flush(staged);
-+	staged->reclaiming = true;
-+
-+	/* (c) Hand out the next folio to reclaim. */
-+	folio = list_first_entry(&staged->flushed, struct folio, lru);
-+	list_del(&folio->lru);
-+	/* We handed out all folios: start collecting again (a). */
-+	if (list_empty(&staged->flushed)) {
-+		staged->nr_folios = 0;
-+		staged->reclaiming = false;
-+	}
-+	return folio;
-+}
-+
-+static int staged_folios_alloc_swap(struct staged_folios *staged,
-+		struct folio *folio)
-+{
-+	bool may_sync_discard = list_empty(&staged->unflushed);
-+	int ret;
-+
-+	ret = folio_alloc_swap(folio, may_sync_discard);
-+	if (ret != -EBUSY)
-+		return ret;
-+
-+	/*
-+	 * Don't wait for synchronous discard I/O while keeping other folios
-+	 * locked: there is potential for deadlocks and long delays.
-+	 */
-+	staged_folios_flush(staged);
-+	may_sync_discard = true;
-+	return folio_alloc_swap(folio, may_sync_discard);
-+}
-+
- /*
-  * shrink_folio_list() returns the number of reclaimed pages
-  */
-@@ -1166,6 +1265,10 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 	struct folio_batch free_folios;
- 	LIST_HEAD(ret_folios);
- 	LIST_HEAD(demote_folios);
-+	struct staged_folios staged = {
-+		.unflushed = LIST_HEAD_INIT(staged.unflushed),
-+		.flushed = LIST_HEAD_INIT(staged.flushed),
-+	};
- 	unsigned int nr_reclaimed = 0, nr_demoted = 0;
- 	unsigned int pgactivate = 0;
- 	bool do_demote_pass;
-@@ -1177,15 +1280,43 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 	do_demote_pass = can_demote(pgdat->node_id, sc, memcg);
- 
- retry:
--	while (!list_empty(folio_list)) {
-+	/*
-+	 * We reclaim folios in batches, in three phases:
-+	 *
-+	 * (a) Collect: we take folios from folio_list to pre-process them
-+	 *     (lock, check, unmap). Then, they move to the staged(unflushed)
-+	 *     list. If no TLB flush is pending for a folio, it moves to the
-+	 *     staged(flushed) list directly.
-+	 *
-+	 * (b) Flush: once we collected a batch of staged folios, or there are
-+	 *     no more folios to pre-process, we perform a single TLB flush and
-+	 *     move the staged(unflushed) folios to the staged(flushed) list
-+	 *     after unlocking them.
-+	 *
-+	 * (c) Reclaim: we take folios from the staged(flushed) list to actually
-+	 *     reclaim them, or to activate them if they are still mapped. Once
-+	 *     we took all folios of the batch, we start collecting again (a).
-+	 *
-+	 * Once all lists are empty, we are done.
-+	 *
-+	 * TODO: the stages of this algorithm should be cleanly separated.
-+	 */
-+	while (!list_empty(folio_list) || !staged_folios_empty(&staged)) {
- 		struct address_space *mapping;
- 		struct folio *folio;
- 		enum folio_references references = FOLIOREF_RECLAIM;
- 		bool dirty, writeback;
-+		bool unmapped = false;
- 		unsigned int nr_pages;
- 
- 		cond_resched();
- 
-+		folio = staged_folios_next(&staged, folio_list);
-+		if (folio) {
-+			nr_pages = folio_nr_pages(folio);
-+			goto reclaim_staged;
-+		}
-+
- 		folio = lru_to_folio(folio_list);
- 		list_del(&folio->lru);
- 
-@@ -1324,6 +1455,11 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 			/* Case 3 above */
- 			} else {
- 				folio_unlock(folio);
-+				/*
-+				 * Don't wait for writeback while keeping
-+				 * staged folios locked.
-+				 */
-+				staged_folios_flush(&staged);
- 				folio_wait_writeback(folio);
- 				/* then go back and try same folio again */
- 				list_add_tail(&folio->lru, folio_list);
-@@ -1382,7 +1518,7 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 				    split_folio_to_list(folio, folio_list))
- 					goto activate_locked;
- 			}
--			ret = folio_alloc_swap(folio);
-+			ret = staged_folios_alloc_swap(&staged, folio);
- 			if (ret) {
- 				int __maybe_unused order = folio_order(folio);
- 
-@@ -1401,7 +1537,7 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 				}
- #endif
- 				count_mthp_stat(order, MTHP_STAT_SWPOUT_FALLBACK);
--				if (folio_alloc_swap(folio))
-+				if (staged_folios_alloc_swap(&staged, folio))
- 					goto activate_locked_split;
- 			}
- 			/*
-@@ -1455,21 +1591,40 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 				flags |= TTU_SYNC;
- 
- 			try_to_unmap(folio, flags);
--			/*
--			 * Flush deferred writable TLB entries before we could
--			 * drop the folio lock and others could start writeback.
--			 */
--			if (folio_test_dirty(folio))
--				try_to_unmap_flush_dirty();
-+			unmapped = true;
- 			if (folio_mapped(folio)) {
- 				stat->nr_unmap_fail += nr_pages;
- 				if (!was_swapbacked &&
- 				    folio_test_swapbacked(folio))
- 					stat->nr_lazyfree_fail += nr_pages;
--				goto activate_locked;
- 			}
- 		}
- 
-+		staged_folios_add(&staged, folio, unmapped);
-+		continue;
-+
-+reclaim_staged:
-+		if (!folio_trylock(folio))
-+			goto keep;
-+
-+		/*
-+		 * We failed to unmap the folio, or it was mapped again while it
-+		 * was unlocked.
-+		 */
-+		if (folio_mapped(folio))
-+			goto activate_locked;
-+		/*
-+		 * While the folio was unlocked, writeback might have started, or
-+		 * it might have been poisoned.
-+		 */
-+		if (folio_test_writeback(folio)) {
-+			folio_set_reclaim(folio);
-+			stat->nr_writeback += nr_pages;
-+			goto activate_locked;
-+		}
-+		if (folio_contain_hwpoisoned_page(folio))
-+			goto keep_locked;
-+
- 		/*
- 		 * Folio is unmapped now so it cannot be newly pinned anymore.
- 		 * No point in trying to reclaim folio if it is pinned.
-
--- 
-2.56.1
-
+>
+> Tool use: Codex helped prepare the commit message and check the diff
+> against the interconnect tree.
+>
+> Fixes: f0d8048525d7 ("interconnect: Add imx core driver")
+> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+> ---
+>  drivers/interconnect/imx/imx.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/interconnect/imx/imx.c b/drivers/interconnect/imx/imx.c
+> index 9511f80cf041..f930a947a622 100644
+> --- a/drivers/interconnect/imx/imx.c
+> +++ b/drivers/interconnect/imx/imx.c
+> @@ -124,7 +124,7 @@ static int imx_icc_node_init_qos(struct icc_provider *provider,
+>         struct platform_device *pdev;
+>
+>         if (adj->main_noc) {
+> -               node_data->qos_dev = dev;
+> +               node_data->qos_dev = get_device(dev);
+>                 dev_dbg(dev, "icc node %s[%d] is main noc itself\n",
+>                         node->name, node->id);
+>         } else {
+>
