@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796121578;
-	b=B+BRpYBNWkBUIM/JaVIVs+mhCV0w4XJvq2j1QB+eWN0ixH/1fePKpXX9IAfn1Xy5M0gW
-	 Ph8pqa4qR0WRGRRtEmgu3HBTlnOY96tIlsN9J6eB7w5uK+F8XtLHzxvvHL1g7bPE9vPi9
-	 X93YFhY6P/VzQiT1LTu2Lk/Sj4JEdQhoGIsnnf518ko4mFXRAKiNFmwbMLTm3DV0m6AUK
-	 8jkl+5UijL6mOfDL6l5q6scuO4/oO69/QgHWYbv/WMKp0DXLycot7U3M89aZ8Iz7y/65m
-	 xiLOBYi3ZtJwdwWngBCUisSoUU46SzWav80Wl7f0i+Mihx7M6CBkea6TFSiNfhpO2QA==
+	t=1796121582;
+	b=c9caI2N29HER09jtkBz/inWTFT01wgbeBrdesz8g+gpW8/UcJRtluWeCYQGk1Kj0hvtb
+	 LF1usFfMAKZvriUmwPFUe5bH/+7sTbjCO3vZ0JH1Vy5c590Ya6NoX453Ad3xWzrjqSHjn
+	 Ap8Qaz4q0cTdpXsQjSdRgQjUB9pYxnjif4+aIsfZ9T2NHaAZH7s4Lvbmz0YPUeQW8nr6Y
+	 E5HNeINiWvCZmlQoO2W83Oyfix3JuCG2r/EU+zt3Au5YjhOQzzwOPKlgP3aijmUysONHA
+	 0l3foyGCO7DNyC1fi7woKiDWS3RvhAGUJhobX6/nsU5rdEQC34xunrfqUccDkEVK5ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796121578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796121582;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=HpmhdNvYn9SANptd8hd+jmIH73kSGcqw4GJEgF9wUyQ=;
-	b=wy3JIKc5tqHAT0fxzhuhfkhkafABt1nxNae+avLiDmZehl5Ygy6oIZMq6hZOYzAEqgul
-	 JQ1+7brWngo5Sq0VYt3sMwyZT2HjRLvbvKHlGI+qFzTLTZR4T9LqaaQONxV4lBnGBWH/P
-	 vJUbx/+0b5Ld/PXPComgYYyGVw2ekuhWiVGs4TZX0XCi10sMHyF+JkSUd4Be7l/Ubmry4
-	 lxzUMujeQQXIQzYtlqKEowM68ELCI6Zwtj5CUx1WEab7QaxTIb/r3FnEol0eWlE6FuS0B
-	 RW0cJbqBMt93kRIXZ7q0hH/wVDkAdzuTF2g6sfOhuQQ7G2AJnHN7lDz4zE6dKyO8/hw==
+	bh=olt7FR/IyIyGouaEacK72ermgyXlQyHfyJvOcbi7kvM=;
+	b=2vdZwuPSBF3w/xxlQJNwEBf1Hb3z7WsKZuosNchgUlaYnAVljs0s0FRHGNXgplUPrbuJ
+	 HwxE2CDFz7wJpIsUEIqmX9fGSZsI2P0BWIosZoC0LeXSJiM7DO+YEa8bRDAhOdOfbDsZA
+	 goY3/1j1h/R+hzH5je+tuxezh2jmhFIWoU+UL9QAjqS7c7EicIqq1OFwV+aE8LFUDWSBj
+	 r4ddUGXVcARJq0tZDv+HOUKHvVlVBSIaxDL9AFM1oBYXZuwWI7YeS3vRZBDncdpBLFfRF
+	 uNK0HJKPNBjIGBaSVdKBgsry9tUJcAHlJKxiVvg08HMISELdejtLXFMYFhGz//0452Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ojWYQ0lR;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=n8n8AaMB;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C2D0606A32E;
-	Tue,  1 Dec 2026 10:39:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C2D0606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 713BD606A33D;
+	Tue,  1 Dec 2026 10:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 713BD606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ojWYQ0lR
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=n8n8AaMB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
 	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=HpmhdNvYn9SANptd8hd+jmIH73kSGcqw4G
-	JEgF9wUyQ=; b=ojWYQ0lR3IJbRXrz2teqN2hKkmhxAzvfmerZ2CyFieFq2Fl4KX
-	GsrUtzw9b3Tw2Vph/Ki/LioXZEn4gPKdEqz0EMk+uH4N3PLwlz4a/oQ7cD9PvIqY
-	dsdyNlukXPJcEmEnSFlrzLOQaZD3ed8v8fN/NOKwn+ojoS0TAKE5W3ymY=
+	Content-Transfer-Encoding; bh=olt7FR/IyIyGouaEacK72ermgyXlQyHfyJ
+	vOcbi7kvM=; b=n8n8AaMBC2b1fBnVxYcZhyi+weyMt5B+MIk+QeekQgnQ8il3Im
+	HE0plgwjfjOVHFEqsYp2ijttvE+rDU12CdYw3rIfAueA+TGyY8+zsfMGNCERrQKU
+	YYMFtkPwiNUfiAyPvYW1KmfOH7TTqrL3ZMpcL/p8Qn7ODNHyR8d+UibaU=
 Received: from xuqianhui.ustc.edu.cn (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgCXDjPTow5rscMWAQ--.1143S4;
-	Tue, 01 Dec 2026 18:39:20 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCXDjPTow5rscMWAQ--.1143S6;
+	Tue, 01 Dec 2026 18:39:31 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jessica Zhang <jesszhan0024@gmail.com>,
@@ -52,9 +52,9 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Simona Vetter <simona@ffwll.ch>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/4] drm/panel: novatek-nt36536: finish setup before attaching DSI devices
-Date: Tue,  1 Dec 2026 18:39:13 +0800
-Message-ID: <20261201103915.3503057-3-xiaqinghuan@mail.ustc.edu.cn>
+Subject: [PATCH v2 4/4] drm/panel: novatek-nt36536: reject enable when prepare failed
+Date: Tue,  1 Dec 2026 18:39:15 +0800
+Message-ID: <20261201103915.3503057-5-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201103915.3503057-1-xiaqinghuan@mail.ustc.edu.cn>
 References: <20261201103915.3503057-1-xiaqinghuan@mail.ustc.edu.cn>
@@ -68,90 +68,70 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgCXDjPTow5rscMWAQ--.1143S4
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZrWrZF43tryxuFykAw15XFb_yoW8KFWUpF
-	48ZFyayryrXr1xta9Iy3Z7WF1fZw4IqFyfKFWDG3Z7uFnrZr4j9ryUJ3yaya13Kry8ur13
-	ZFsrAFyrAa4fZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPGb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+X-CM-TRANSID:3pYKCgCXDjPTow5rscMWAQ--.1143S6
+X-Coremail-Antispam: 1UD129KBjvJXoW7urWrJw1UCw4ktF45Ar4Utwb_yoW8CFyrpF
+	W7JryakrWDJF1YyanrAaykXFy3Aan7tF4xKFWDCas8ZFn0yF4UAay8Jry2kFW5trWxA3W3
+	tFnxtFykWay5ArDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUmjb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIE
-	c7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I
-	8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCF
-	s4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x
-	0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC2
-	0s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI
-	0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv2
-	0xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2js
-	IE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIF
-	yTuYvjxUI8sqDUUUU
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2sOByIAjwAxsu
+	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
+	jxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI
+	8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E
+	87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
+	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
+	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI
+	1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_
+	Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17
+	CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0
+	I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I
+	8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2Kfnx
+	nUUI43ZEXa7IU83UUUUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREHB2sOByIAjwAzss
 
-Attaching a DSI device can bind the DRM bridge and immediately prepare
-the panel. Two things must be ready by then: the backlight device, which
-prepare() enables, and the MIPI DSI format/mode flags of every DSI
-device of a dual-DSI panel. Resolve the backlight before
-drm_panel_add()/attach, and configure all DSI devices in a separate loop
-before attaching any of them.
+drm_panel_prepare() cannot report a failure to its caller, so the enable
+part of the bridge chain still runs with panel->prepared unset. Provide
+an enable() callback that returns -EIO in that case, so the panel is not
+marked as enabled and the backlight stays off.
+
+Checking this in drm_panel_enable() instead was considered: the state
+lives in the core, but drm_panel_enable() is void and there is no way to
+tell "prepare was never called" from "prepare failed". Panels that never
+implement prepare(), or whose bridge ops skip drm_panel_prepare(), would
+then be skipped as well, so the guard stays local to the driver that can
+actually fail.
 
 Fixes: 75a5dbd1f4f7 ("drm/panel: Add Novatek NT36536 panel driver")
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 ---
- drivers/gpu/drm/panel/panel-novatek-nt36536.c | 26 +++++++++++--------
- 1 file changed, 15 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/panel/panel-novatek-nt36536.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-index 4d661033791b7..fb77ae437bbc8 100644
+index 88a003f5a9441..698e7b85a8a76 100644
 --- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
 +++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-@@ -439,6 +439,18 @@ static int novatek_probe(struct mipi_dsi_device *dsi)
- 	ctx->dsi[0] = dsi;
- 	mipi_dsi_set_drvdata(dsi, ctx);
- 
-+	/* Resolve suppliers before attachment can bind DRM and prepare the panel. */
-+	if (desc->has_dcs_backlight) {
-+		ctx->backlight = novatek_create_backlight(ctx);
-+		if (IS_ERR(ctx->backlight))
-+			return dev_err_probe(dev, PTR_ERR(ctx->backlight),
-+					     "Failed to create backlight\n");
-+	} else {
-+		ret = drm_panel_of_backlight(&ctx->panel);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "Failed to get backlight\n");
-+	}
-+
- 	ctx->panel.prepare_prev_first = true;
- 
- 	ret = devm_drm_panel_add(dev, &ctx->panel);
-@@ -450,23 +462,15 @@ static int novatek_probe(struct mipi_dsi_device *dsi)
- 		ctx->dsi[i]->format = desc->format;
- 		ctx->dsi[i]->mode_flags = desc->mode_flags;
- 		ctx->dsi[i]->dsc = &ctx->dsc;
-+	}
-+
-+	for (i = 0; i < num_dsi; i++) {
- 		ret = devm_mipi_dsi_attach(dev, ctx->dsi[i]);
- 		if (ret < 0)
- 			return dev_err_probe(dev, ret,
- 					     "Failed to attach to DSI host\n");
- 	}
- 
--	if (desc->has_dcs_backlight) {
--		ctx->backlight = novatek_create_backlight(ctx);
--		if (IS_ERR(ctx->backlight))
--			return dev_err_probe(dev, PTR_ERR(ctx->backlight),
--					     "Failed to create backlight\n");
--	} else {
--		ret = drm_panel_of_backlight(&ctx->panel);
--		if (ret)
--			return dev_err_probe(dev, ret, "Failed to get backlight\n");
--	}
--
- 	return 0;
+@@ -123,6 +123,12 @@ static int novatek_prepare(struct drm_panel *panel)
+ 	return ret;
  }
  
++static int novatek_enable(struct drm_panel *panel)
++{
++	/* The bridge enable chain can continue after a failed prepare callback. */
++	return panel->prepared ? 0 : -EIO;
++}
++
+ static int novatek_off(struct mipi_dsi_multi_context *dsi_ctx)
+ {
+ 	mipi_dsi_dcs_set_display_off_multi(dsi_ctx);
+@@ -186,6 +192,7 @@ static int novatek_get_modes(struct drm_panel *panel,
+ 
+ static const struct drm_panel_funcs novatek_panel_funcs = {
+ 	.prepare = novatek_prepare,
++	.enable = novatek_enable,
+ 	.unprepare = novatek_unprepare,
+ 	.get_modes = novatek_get_modes,
+ };
 -- 
 2.53.0
 
