@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796130311;
-	b=3kNhrWGrt0cSCoAzg6E2HYTf97iIhZcEsGq/uyMwWx//5X5uJaPzKT9nGAZjuuoLrotV
-	 aVQHc+g+DzdffD0lkIhtn82zl7V5Oguc7AZJIjCjzGVF5EUQrrJxxNOnO2mikJDQOHrpX
-	 y8Pw+BPxszepne8HWZj2QAxVxLZWD443oDGC4Ngf5nu0uMCZ7RscMR86H/CzR6Q4FsL5q
-	 BDeIf8ss+XG9qOrAOpKEa3qf6ipQEdQJDOK/pjqtPiL8OmbcXevsYXYS2uPqZzUbtcBwR
-	 t8XwOL+p8OCw6DQFIuKa+80GqTiulr7IGkYuGDPteXXFnScHrvwJaLQCRpUIZMFa7Dg==
+	t=1796130315;
+	b=jdlEiH1frR29TmHF0ZEHD4ulrwmV8F4kEg4qYllOBhqU9z3IjngCawvlBEm7MNDD6uZJ
+	 2ev9IDWFIoyuEuxttcuIIggwNSmRSMxpWqe+vP9aW3ZxasaO6zO66iiWGDpvIGPToDqbd
+	 LinkwxZdpO0wviXJeUMwMmrFDdKVnCr6/FMuV/n+eq/Nz24t7ajYj4M2csPRnUuR3tT7j
+	 AcvBs5O0qccuRX4VmTORpIowPdS8tEP2e/z4ahsx29NzlsYtIwQrzhNq8vZ+iGyBBhRRN
+	 ppa7BY9pApaILQP+offvd2UTij3mPaMZaX3N5STpJSp09dXyw32TxcVhND78ATl1y6Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796130311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796130315;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3knVTsXYEbx7G/jhCJwhsOB5x/D85/vCyPiqcyT7AQM=;
-	b=xwyl9wlk2iMI1YmIhjMh1d7u6KOveS75pl8vfz1AVtDt9kWbTAOaXW8tc2XomHzfmxYS
-	 aNasIAdjfjNMSL8TqS5KJ5ovv3Z1SWwgHXGX/vYFLwQgF6M01/WIXQSb6kKxwQs1VGnkm
-	 6CAGtm4hlDZLqmsrzIUqWhqqedBk3tVltEAaEGeY4/4xSpiwOVH7LoWrpksztEmn6M981
-	 eR80QPH41SyrfNAZLaZ4/vvq4ABvsbgNm+Cd+35fpf+NU17c//aiT6yec4yaHLeN32ehs
-	 IbevKjUjgffVjdboFHYlBuhR0Mo8cvO/Pb3m9EFa5mmmul1ePvDbfmPs4/2ZeQ2qSlw==
+	bh=FsISzsSNywwdP0RHBSXMkOCPDwW0gEfwLUhMzC3utMc=;
+	b=ov2/O0Yelxx/AMgKr0H8GRE6NOIAfk15vBhO2OKPgyiIi8Jdbj3ng88XkZU/bBMrUB8S
+	 jfXGJI7IV4CY46tbPbhNy7+615GrIgiT0kG0gEZVbD/CaIV0JFPCD+CaNtQvBpqRDx/uN
+	 w6vj7NQVDvw1JkJMolUN8I0/aWKY2znJ7hwJrGPjA9r0tDVYp2Ybu86QHLWF6HUcYxXIN
+	 HtAkV0Lw6XaAmKoRV137eoGhdq9rbefDF41A71fbQi9KFvkMl8DylldaoFUC1BmvnAbGQ
+	 5oFJDSBP26b8UZlsMvH4hP1xwK3ATgKuuHgK9rjFBxZ5rdSUO0bO2rLGBOMvaAc1sZA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Q7KbRE9+;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EP0X6h3a;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BB2A606A32A;
-	Tue,  1 Dec 2026 13:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BB2A606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA671606A327;
+	Tue,  1 Dec 2026 13:05:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA671606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Q7KbRE9+
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EP0X6h3a
 Received: from pengutronix.de (p20030102af17cb00c4330b233ae7cbb8.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:c433:b23:3ae7:cbb8])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C17DA20284F;
-	Tue, 01 Dec 2026 14:05:04 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1BD7F20200B;
+	Tue, 01 Dec 2026 14:05:09 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796130304;
+	s=20260414; t=1796130309;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3knVTsXYEbx7G/jhCJwhsOB5x/D85/vCyPiqcyT7AQM=;
-	b=Q7KbRE9+l70Otp8WT62y9ClpfhWgQbA+VDM6Z4kUjz79Qx1cSJ3muSagcvUjLeWZ/FMUd7
-	6ebShizwJLM+azhTMphX7yAQcSJIpUEmARB28fIEBzBE4KXu2ZkDc9yO4weDCEK0pF+ZqL
-	m1YpPWrYKH52hPHlkK2bVQ5JEDJRkIk9Fjvee3wm9MYv4KKE4MEA2UywuYw7Fe9nOf55+T
-	flK1L6bp5HidzNmTISpIMmHccslp04N6/LfSBIZHqteEw9ccCBTVTUBbi+tahm+NyBtX4G
-	VzPUzkGZ0zv+AyF3p0xDXMcbFoIb8bSZdgVQUI5inM3X+TTy3e7mygZriMtzJw==
+	bh=FsISzsSNywwdP0RHBSXMkOCPDwW0gEfwLUhMzC3utMc=;
+	b=EP0X6h3aafoXisNYKbZsAet/G/Npbiuft5bLs3NiIdOKOKtszQTZaqEzTPTELbsLVWCy8i
+	9KKT0txTGFIjZLCAXnUyO5AKIc31xUOBxXH/nZLUToKeaOAHpjWgXwDySywd9CgPfzwhkU
+	ZVw1pFeQPKKBPZ3xQjQl+4Ha7vl44TtKEIUJmlqmI/CxXXQholXQq3hG7xRvNj3VHO78pB
+	+rO1BVlsWTCDyRhYYua+H2DHjUb/0661Ke6a7Acx3uPQTIUlYcFwu0QVpKocR9q4iv1Frh
+	YOpYLpBrY79G8jaN1tJb/IqTPraYmrnp+VaUSCcC7LQeWAnjEo3Ohrh4buxEFA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796130304;
+	s=20260414; t=1796130309;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=3knVTsXYEbx7G/jhCJwhsOB5x/D85/vCyPiqcyT7AQM=;
-	b=PDeQBgm2Eht5mAP4gXlOEJ7IzMVPEWgasE2iiD8fuqy4VfqGkNvYHLjMXKvZ8aDvcT3elL
-	BqQSegKyFFxfGTQx/VAryK3XyCiTeasQKhxM6vzhQE8aoHTDC+nf1DMbFc+mXvEWdOZ2cx
-	tFpxWrRbHJ3rR6QSP5fnPWly4ngjBfYLmhyKMRQtEEmM9V0uqJCMFA76z2lVnWRJv7OCnm
-	pqUPsD42gxwKo9j8oPkJNlAbOJCD+WZZmtdKtYHObTOSQ7ActnJsqyRhKG44XeVE47Dthl
-	30FMYOf5Yj3s07G+w2foSU+x5UMWRZNmG8wV9gGd83v+EUMKgIVLCaEyUKMBAw==
+	bh=FsISzsSNywwdP0RHBSXMkOCPDwW0gEfwLUhMzC3utMc=;
+	b=Vk28g73E0f06IZLw7uuTJn6c82pJFswrvX14lsb3pv7oEys17sGXNpyUZd6zJYDPczFOn0
+	YcPJyO3z+OFLGoH77Tw+ooqRBvt9o1OeQdbEz6tCR95m9S9S/WHKyAKY/HevdGDy2g3aT9
+	f+EPxM9trq0TI+XPWQDyTh6xMWoJn415rVRfYFwD1avXK10xKekcwpowJyOhFAjNdF2ORi
+	QgSHEPwQd23J2NTmr2lYKqvLZWPJh46CaOFrg/TsuaL831vDYfPbK6EPypEPaj8e1FYj6x
+	pDxDgDK0dobgb23WkCwbdOMzJs3tSDiHBQ8+3HxYKEACb/dGH3dZWwS8s9F9Rg==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796130304; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796130309; a=rsa-sha256;
 	cv=none;
-	b=DU2EhmwxGRIMX8Kh8C2q4vkA50XIz4Ph/EnyIWMFMuj7DwIaCMPQCV2QY4CsNEYbFzAkWS
-	l+TBSUgtco2NR3oO4om/DUziACvvuUCiVKD7IP84Czaxi12GFpWCcBKFjsaGA+op5bvfiX
-	CML0Xk7oAb+CW8csoNA7gLlngTga31TZQqJu37ZCWSqmTHEKwuAlEmNBYzn1HdR9xH+N30
-	SKuawhySM3L5B3KmmqWpH1R+zfDVgixwv6U2e1kqmAY7OT/l5mbyz7jHVb7i0E928s3PNE
-	3vDyrI5ekRMvg196LCj6w/iM2nCQjcoK/EPezD4oWmUEqv0fNSvohRnHMI+s/Q==
+	b=cS/kKRpUWstR70+lWfQejYfpiiF9R0y12pCQ4VCC4C0Q7Ec6tkq0d0cz6quqlg0f3EE50l
+	x6FZrTNScgfU+/EKBG8MyKNFoEi+k5i77F79KCMA/y0YgeU52g0oVNAqlG/01BBMG17T/Q
+	vVgXXIALHAGPscYm4peERy4OFFRunggyfLK4eGG55KEtgfdySCDbLHVWNlH4NKEKUBFqPu
+	dCr8Mqsw1Y868eqE3e3WT+b1f0tvM3QoheSGvDJgIcP2EAPZG9mKOSlTWDxonAHzX4obTf
+	CPcg1IhKW6G1t7uf/gVhhxK3vPFcLiQ0IsTRT6f4uw8ShWxAFqRs7Lneeo+SwQ==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -80,9 +80,9 @@ Cc: davem@davemloft.net,
 	Vincent Mailhol <mailhol@kernel.org>,
 	Marc Kleine-Budde <mkl@pengutronix.de>,
 	stable@vger.kernel.org
-Subject: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev completely before register_candev()
-Date: Tue,  1 Dec 2026 14:02:55 +0100
-Message-ID: <20261201130450.2195418-2-mkl@pengutronix.de>
+Subject: [PATCH net-next 2/9] can: gs_usb: gs_usb_receive_bulk_callback(): update state even if SKB allocations fails
+Date: Tue,  1 Dec 2026 14:02:56 +0100
+Message-ID: <20261201130450.2195418-3-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201130450.2195418-1-mkl@pengutronix.de>
 References: <20261201130450.2195418-1-mkl@pengutronix.de>
@@ -97,163 +97,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In gs_usb_probe(), gs_make_candev() is called to allocate and set up the
-CAN channel, as well as to call register_candev(). However, gs_usb_probe()
-defers the assignment of dev->parent and parent->hf_size_rx until after
-gs_make_candev() returns. This opens a race window for the user space to
-bring up the CAN interface, while it's not completely setup.
+If the device sends a CAN error frame and the SKB allocation fails, the CAN
+state is not updated.
 
-To close the race window, initialize all CAN interfaces in a first loop and
-then register them in a second loop: Don't call register_candev() from
-gs_make_candev() but explicitly from gs_usb_probe(). Adjust
-gs_destroy_candev() likewise, move unregister_candev() to
-gs_usb_disconnect() and the error paths in gs_usb_probe(), to keep it
-inverse to symmetric to gs_make_candev().
+To avoid losing CAN state updates, analyze CAN error frames before
+allocating the skb. Update gs_update_state() to work on a struct
+gs_host_frame instead of a struct can_frame. Check length of received
+struct gs_host_frame::data before accessing it.
 
-While moving the error message, use "%u" instead of "%d" to print the
-channel number, which is an unsigned int.
-
-However, there is still a small time window. Between the registration of
-the first and the second channel, the first channel is already visible to
-the user space and can be activated. If the device sends a CAN frame for an
-unregistered channel, the check by `!netif_device_present()` triggers,
-and the URB is not re-submitted and is therefore lost.
-
-Instead of returning early, re-submit the URB. This should be no problem
-during shutdown, since during usb_kill_anchored_urbs() an usb_submit_urb()
-will fail.
-
-Closes: https://sashiko.dev/#/bug/linux-be54de7d-0b75-408c-b3ee-dd90c9756857
-Closes: https://sashiko.dev/#/bug/linux-71076d59-0843-4749-a5ab-fdd98a08582f
 Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devices")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261201-gs_usb-fixes-v13-1-f28c5cf468da@pengutronix.de
+Link: https://patch.msgid.link/20261201-gs_usb-fixes-v13-2-f28c5cf468da@pengutronix.de
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/usb/gs_usb.c | 66 ++++++++++++++++++++++--------------
- 1 file changed, 41 insertions(+), 25 deletions(-)
+ drivers/net/can/usb/gs_usb.c | 25 +++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index 15f28833f2de..dae4e07e8519 100644
+index dae4e07e8519..e2e425e5512b 100644
 --- a/drivers/net/can/usb/gs_usb.c
 +++ b/drivers/net/can/usb/gs_usb.c
-@@ -652,7 +652,7 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
- 	stats = &netdev->stats;
+@@ -495,23 +495,24 @@ static void gs_usb_timestamp_stop(struct gs_usb *parent)
+ 	cancel_delayed_work_sync(&parent->timestamp);
+ }
  
- 	if (!netif_device_present(netdev))
--		return;
-+		goto resubmit_urb;
- 
- 	if (!netif_running(netdev))
- 		goto resubmit_urb;
-@@ -1490,18 +1490,8 @@ static struct gs_can *gs_make_candev(unsigned int channel,
- 	can_rx_offload_add_manual(netdev, &dev->offload, GS_NAPI_WEIGHT);
- 	SET_NETDEV_DEV(netdev, &intf->dev);
- 
--	rc = register_candev(dev->netdev);
--	if (rc) {
--		dev_err(&intf->dev,
--			"Couldn't register candev for channel %d (%pe)\n",
--			channel, ERR_PTR(rc));
--		goto out_can_rx_offload_del;
--	}
--
- 	return dev;
- 
--out_can_rx_offload_del:
--	can_rx_offload_del(&dev->offload);
- out_free_candev:
- 	free_candev(dev->netdev);
- 	return ERR_PTR(rc);
-@@ -1509,7 +1499,6 @@ static struct gs_can *gs_make_candev(unsigned int channel,
- 
- static void gs_destroy_candev(struct gs_can *dev)
+-static void gs_update_state(struct gs_can *dev, struct can_frame *cf)
++static void gs_update_state(struct gs_can *dev, const struct gs_host_frame *hf,
++			    unsigned int data_length)
  {
--	unregister_candev(dev->netdev);
- 	can_rx_offload_del(&dev->offload);
- 	free_candev(dev->netdev);
- }
-@@ -1587,21 +1576,16 @@ static int gs_usb_probe(struct usb_interface *intf,
+ 	struct can_device_stats *can_stats = &dev->can.can_stats;
  
- 	for (i = 0; i < icount; i++) {
- 		unsigned int hf_size_rx = 0;
-+		struct gs_can *dev;
+-	if (cf->can_id & CAN_ERR_RESTARTED) {
++	if (hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED)) {
+ 		dev->can.state = CAN_STATE_ERROR_ACTIVE;
+ 		can_stats->restarts++;
+-	} else if (cf->can_id & CAN_ERR_BUSOFF) {
++	} else if (hf->can_id & cpu_to_le32(CAN_ERR_BUSOFF)) {
+ 		dev->can.state = CAN_STATE_BUS_OFF;
+ 		can_stats->bus_off++;
+-	} else if (cf->can_id & CAN_ERR_CRTL) {
+-		if ((cf->data[1] & CAN_ERR_CRTL_TX_WARNING) ||
+-		    (cf->data[1] & CAN_ERR_CRTL_RX_WARNING)) {
++	} else if (hf->can_id & cpu_to_le32(CAN_ERR_CRTL) && data_length > 1) {
++		if ((hf->classic_can->data[1] & CAN_ERR_CRTL_TX_WARNING) ||
++		    (hf->classic_can->data[1] & CAN_ERR_CRTL_RX_WARNING)) {
+ 			dev->can.state = CAN_STATE_ERROR_WARNING;
+ 			can_stats->error_warning++;
+-		} else if ((cf->data[1] & CAN_ERR_CRTL_TX_PASSIVE) ||
+-			   (cf->data[1] & CAN_ERR_CRTL_RX_PASSIVE)) {
++		} else if ((hf->classic_can->data[1] & CAN_ERR_CRTL_TX_PASSIVE) ||
++			   (hf->classic_can->data[1] & CAN_ERR_CRTL_RX_PASSIVE)) {
+ 			dev->can.state = CAN_STATE_ERROR_PASSIVE;
+ 			can_stats->error_passive++;
+ 		} else {
+@@ -685,6 +686,10 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
  
--		parent->canch[i] = gs_make_candev(i, intf, &dconf);
--		if (IS_ERR_OR_NULL(parent->canch[i])) {
-+		dev = gs_make_candev(i, intf, &dconf);
-+		if (IS_ERR_OR_NULL(dev)) {
- 			/* save error code to return later */
--			rc = PTR_ERR(parent->canch[i]);
-+			rc = PTR_ERR(dev);
+ 			memcpy(cfd->data, hf->canfd->data, data_length);
+ 		} else {
++			/* ERROR frames tell us information about the controller */
++			if (hf->can_id & cpu_to_le32(CAN_ERR_FLAG))
++				gs_update_state(dev, hf, data_length);
++
+ 			skb = alloc_can_skb(netdev, &cf);
+ 			if (!skb)
+ 				goto resubmit_urb;
+@@ -693,10 +698,6 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
+ 			can_frame_set_cc_len(cf, hf->can_dlc, dev->can.ctrlmode);
  
--			/* on failure destroy previously created candevs */
--			icount = i;
--			for (i = 0; i < icount; i++)
--				gs_destroy_candev(parent->canch[i]);
+ 			memcpy(cf->data, hf->classic_can->data, data_length);
 -
--			usb_kill_anchored_urbs(&parent->rx_submitted);
--			kfree(parent);
--			return rc;
-+			goto out_gs_destroy_candev;
+-			/* ERROR frames tell us information about the controller */
+-			if (le32_to_cpu(hf->can_id) & CAN_ERR_FLAG)
+-				gs_update_state(dev, cf);
  		}
-+		parent->canch[i] = dev;
- 		parent->canch[i]->parent = parent;
  
- 		/* set RX packet size based on FD and if hardware
-@@ -1621,7 +1605,37 @@ static int gs_usb_probe(struct usb_interface *intf,
- 		parent->hf_size_rx = max(parent->hf_size_rx, hf_size_rx);
- 	}
- 
-+	for (i = 0; i < icount; i++) {
-+		struct gs_can *dev = parent->canch[i];
-+
-+		rc = register_candev(dev->netdev);
-+		if (rc) {
-+			const unsigned int cur = i;
-+
-+			dev_err(&intf->dev,
-+				"Couldn't register candev for channel %u (%pe)\n",
-+				i, ERR_PTR(rc));
-+
-+			for (i = 0; i < cur; i++)
-+				unregister_candev(parent->canch[i]->netdev);
-+
-+			goto out_gs_destroy_candev;
-+		}
-+	}
-+
- 	return 0;
-+
-+out_gs_destroy_candev:
-+	for (i = 0; i < parent->channel_cnt; i++) {
-+		if (!parent->canch[i])
-+			continue;
-+
-+		gs_destroy_candev(parent->canch[i]);
-+	}
-+
-+	kfree(parent);
-+
-+	return rc;
- }
- 
- static void gs_usb_disconnect(struct usb_interface *intf)
-@@ -1637,8 +1651,10 @@ static void gs_usb_disconnect(struct usb_interface *intf)
- 	}
- 
- 	for (i = 0; i < parent->channel_cnt; i++)
--		if (parent->canch[i])
--			gs_destroy_candev(parent->canch[i]);
-+		unregister_candev(parent->canch[i]->netdev);
-+
-+	for (i = 0; i < parent->channel_cnt; i++)
-+		gs_destroy_candev(parent->canch[i]);
- 
- 	kfree(parent);
- }
-
-base-commit: d7f7fac1c3220a430559c6d43904e27917ae1eb0
+ 		gs_usb_rx_offload(dev, skb, hf);
 -- 
 2.53.0
 
