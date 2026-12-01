@@ -1,62 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126705;
-	b=N3ZV/9UXFDIwfdsa4GBwXAOm9z+Gg3SRahcAfIYuyJHWlzFiQ4k1RrA+sNMkpyWveHuL
-	 uKDW5e4r3T/eXjiNbpQhBotEpsd2KccpiLf4PuM5dDfSBEn9dq0a451NCNnhn7iNmbFj1
-	 8udij3XOuvAjqrHfnnkiwuOUllZ1ep5xhYB58zQCsgF3OEGFWjMWOBQSC2chyi3x+40QC
-	 m3UFsJgepiDnp5SGypeDfHt+4A+Ag9tTmzNJzmV4ycqU97myixX6IR3GZaMb5qNbAILQE
-	 JvE7qEdFsB8jCITsx+4pc67qwEpjPh4ZgroCPT6HBf7r5S+K1Ptlt9YrxEycPHFQI1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126705;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=m88rlf2ASMgdYYaEIXUAF2EpAoCHeFONda+LCmL3Yro=;
-	b=f2SeItPRgHSRsG72VaKg53Czn0lVCTFYZ4MYN2lGnFyDlXibC8XNxC+qUZ0xwntXSmES
-	 swa82XqD2qdR94PLXcLF2dpmxn3iAs+gcDYxMyNzmKn1TCjojNgcFF3Blt0snhBZ40+Wt
-	 y+soy8Z+GOCHyOv+ssxqMGdyMeXY29jJwAi9QpquBn1c5+31cCkBoEZbgVtYEMKMdgHF9
-	 83GmeZSKypkrtB9ILv+9lcHk8s830YJBd8Pzq5OwTZNmvq6SPLxK3sw9wpNxO13VWhYju
-	 b6SVeR4/jrouu9R6360L0EpBuQS7v2vfUvvkLDKKAyeYZvIZhLHpmRO4fDAx3IPWYVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxpVBPSH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796126760;
+	b=Udyp2i1bRaUijf/eXo3JglOLuexEJrHP4ksR//j/VA71aXlVRTz6OgtHysb82simgrKe
+	 Q1O2Ukjp2BLlDC8tY/wDQhQiZX/8d5EMnoUiSNphs67d0+0/Rb3UFc5zh8M15KyOlOqmK
+	 NNmLJJ9Z4aOsQAyFlpW8Mn0ZUbBzPZ50PO3DwR0v19TrEk3xehD7vPPrPAx/Z9gws6Wyr
+	 bgs0X59zpeCBhCh0qpID8XogDL41iOWS1O6l91E1U9uC4mg8aLyZPFt+/KfZ6TRwQ4UXO
+	 DZVyNYaW8ltqocO3hA1LPxaeAYWVoKp8ov5aFaxmxHQUrFSFETPjHVoatzpHUIhZQOg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796126760;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=wDxsuBQFLNdTiORxcyl0u9sAM4QkCJv/9f9TH+3cb/k=;
+	b=Z/Nlqm2/BgTznvdzVylzjivvTO3hzj/hgnOpv3CZvfrVieda+GTS0+lUMFp4xtlfC9gD
+	 MMDG/VdI/M7qvSP4dc8jxFZpz793JhgiRNLNObX/eI2qpTeTfsFVT0w5Gt/sDFTPhA03l
+	 5/VrYBIEvYmlujnhGQQDAk00L/ufpqhTLUk8Wn6iqoEobotb8WQriGDIfOWjfvHzrfadM
+	 IKYD0atA42bsXOTIZbeP6+VwMYBs5m7hJGoKhgOuW+O04AJBTKV9ikfH2UumDm4x4KMWe
+	 yzdRGjq6Nzy5iiOg7ZrcQc5JhXu9lZM6BQQYfZ6cRnL8b9hpEhlRRLG0lPPN6vEbQIA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KvrMM9g2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 791AC606A31A;
-	Tue,  1 Dec 2026 12:05:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C243C606A320;
+	Tue,  1 Dec 2026 12:05:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C243C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VxpVBPSH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE5461F00893;
-	Tue,  1 Dec 2026 12:05:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126704;
-	bh=m88rlf2ASMgdYYaEIXUAF2EpAoCHeFONda+LCmL3Yro=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=VxpVBPSH3Gk4riYGv9PWESNuvHbl0+sEJ2XxRxuNHNHPBasbGsEmX9qMruzj0xn15
-	 rlcmaFZdZu5MV6WB0tdgVlo4LrVztpPMRkJwqIixNBnZkaodi9fkAN02/EN6wK3f7P
-	 egn9zG9HMTPy4l36223H1IZOoEEwoLvBcOEtKbFjV0t3ewswKVbgDa93TZvw8XnHW5
-	 GIlkapC8eKDscoWpMmVuMV97mJ57mghn+0Rg5MpOxtqDjH1OM8gc07DaOfw06EriyI
-	 K/VirLCegCgRuMVbBQMKncnVPcQh8ntHv4zweeagpMUodcwBZ8zr8BCFzeBpXNo1b8
-	 cto/DIdXThd/Q==
-From: Mark Brown <broonie@kernel.org>
-To: Cezary Rojewski <cezary.rojewski@intel.com>, 
- Liam Girdwood <liam.r.girdwood@linux.intel.com>, 
- Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
- Bard Liao <yung-chuan.liao@linux.intel.com>, 
- Kai Vehmanen <kai.vehmanen@linux.intel.com>, 
- Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- bui duc phuc <phucduc.bui@gmail.com>, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Cc: linux-sound@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261129-s2p-c01-v1-1-12c1ed41896f@mbzuai.ac.ae>
-References: <20261129-s2p-c01-v1-1-12c1ed41896f@mbzuai.ac.ae>
-Subject: Re: [PATCH] ASoC: Intel: atom: Fix double unlock in
- sst_register_dsp()
-Message-Id: <179605227837.253439.6063532996704480959.b4-ty@b4>
-Date: Mon, 30 Nov 2026 15:24:38 +0000
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KvrMM9g2
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 286F4205AD1;
+	Tue, 01 Dec 2026 13:05:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796126752;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wDxsuBQFLNdTiORxcyl0u9sAM4QkCJv/9f9TH+3cb/k=;
+	b=KvrMM9g2gVnb3TYRHmzu77I+rBgDR4Lka5Rkwp0azqIs2cPV/3itkiXIVdrX923/yc1nLJ
+	mqbeyxP6ar+TaaEV6wjxa8fidgzDVYNiEZLUmrkPhFT4PwdglmshKKEt906eOderyOo8sY
+	N9/Q9f6YvgPcUZLxvjkydhCKZzvUVQJBJEQzie5RJlEBieg8217mCrmW/MMUFBjrfcT641
+	ZpWLfkvaYRgT04bzd/xtZRfudhsq8C5TztnFBT19Wh3InkefOgwhxfWsrCdYT6ZROr17wc
+	bLzCRI5OiuJpsxcORC2XqPfqyAj8jrWmcmgPYULiXLWIgmLD+qjw9OayCCpjaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796126752;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wDxsuBQFLNdTiORxcyl0u9sAM4QkCJv/9f9TH+3cb/k=;
+	b=LTKuDYg2mktentub0y9pRR13HBVCMYtWUppaFHBnKfXjX2ix9mVImIY9wCK7CiDQOLBg+u
+	beo7vb2qgnFoP+OsufV1rxJYSgmc3Ajgi3yS2aGpMVxDF024P+w56Coxj8mVqTzPJ+kF98
+	Z7yQSGHHT5N1PlpF7Q2S4zek8j6/W8MBfkE5JNo0/6y8jxtVlIn77VpJ8Bcq/fhkkSN5ZI
+	842TH3ppL04mieJKJuyn0JiYuixOO9AFKxinPCpOcDQXyNhMpCWmWiDDKSsHVlD5faB+v4
+	1hs2BUQ2vIO//aBvImJwB1unez99VN7rNVd0L2pnfvSyBruD2EFgob8X54mm+g==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796126752; a=rsa-sha256;
+	cv=none;
+	b=T1kGqNp2V70uJxU8yUL9NYm5L3hnjAHYpKEK1H25/Me6BJg9to3XbFeQom6/IfFQYYqXEh
+	UWbx78OevABkEbtL7sirO76PyMvbYeXJEJQ49eZY5/VZfth68Fzgm2l2vzlrj3EMV4F6Ts
+	P9Cn6C2Bvl3ULVYPitdMmwv3AnX3ri1Xo4j3VbfMw2fVfa06cAGBlW3tpljgvK5GjToPsf
+	ygW61CkS6fl8zyArIgGCJhlrm6MpJoH5W4A6PPYQjKo9RlE7+ijnmcF4Q1LViuHJi0nkp8
+	NsCvwevYD3qWzS7yeCf4RLH0zr3jPhq92FneaEiDtQmEIyxQ94nf9FmRdlI7SQ==
+Date: Tue, 1 Dec 2026 13:05:51 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: mailhol@kernel.org, pfink@christ-es.de, eric@evenchick.com, 
+	max@schneidersoft.net, wg@grandegger.com, kernel@pengutronix.de, 
+	linux-can@vger.kernel.org, stable@vger.kernel.org, kuba@kernel.org
+Subject: Re: [PATCH can-next v10 02/14] can: gs_usb:
+ gs_usb_receive_bulk_callback(): check for overflow flag if SKB allocation
+ fails
+Message-ID: <20261201-adamant-nickel-snail-f5120a-mkl@pengutronix.de>
+References: <20261122-gs_usb-fixes-v10-2-7c165c35d04a@pengutronix.de>
+ <179551265385.3131.15670583860360674202@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,46 +90,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1138; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Xz+Vs8ajKkiHR/DinjdT/2kAGwifeAG91uQ0DbNYbVo=;
- b=kA0DAAoWL+9zsLPQOIkByyZiAGsOt+2iPVNYAXpZUtW4Ro87/I1U4gIlmjYIx3US5NQ6bkY3Q
- Ih1BAAWCgAdFiEEXmoL6X9066wOwaGGL+9zsLPQOIkFAmsOt+0ACgkQL+9zsLPQOIkGmwD/VJyq
- jP1Byk3GrXDhMV4tM0MhMT62BecjNc03NM6sUJEA/1syQWCyHcukHDMmHesbJ1RMoM/wpcijGTB
- LAP+HMr0N
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4kc22lyigy7z7iku"
+Content-Disposition: inline
+In-Reply-To: <179551265385.3131.15670583860360674202@kernel.org>
 
-On Sun, 29 Nov 2026 11:27:30 +0400, Arina Kharlamova wrote:
-> ASoC: Intel: atom: Fix double unlock in sst_register_dsp()
 
-Applied to
+--4kc22lyigy7z7iku
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH can-next v10 02/14] can: gs_usb:
+ gs_usb_receive_bulk_callback(): check for overflow flag if SKB allocation
+ fails
+MIME-Version: 1.0
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+On 24.11.2026 09:30:53, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [Medium] In gs_usb_receive_bulk_callback()
+>   (drivers/net/can/usb/gs_usb.c), the CAN-CC RX branch now handles an=E2=
+=80=A6
 
-Thanks!
+Will fix!
 
-[1/1] ASoC: Intel: atom: Fix double unlock in sst_register_dsp()
-      https://git.kernel.org/broonie/sound/c/507609718a06
+pw-bot: cr
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Marc
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+--4kc22lyigy7z7iku
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+-----BEGIN PGP SIGNATURE-----
 
-Thanks,
-Mark
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw64HQAKCRDMOmT6rpmt
+0vorAQC/Y0Qa9g1yMn5bRXH4EaF3oUHfJzdPQ/FF/avEHO5vkQEAzGFhuXgwHqmV
+Y3iuX9BIL9ux/kvqYkJyH/jLUFs75w0=
+=Z0kr
+-----END PGP SIGNATURE-----
 
+--4kc22lyigy7z7iku--
