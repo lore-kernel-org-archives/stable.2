@@ -1,72 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796146800;
-	b=hrRCPpaFw9HWEdaZ/MB163kIy1a9H7QMfUFy6j8UDFeEYzJIXKcq+2OF+yqVlquu220q
-	 HSV7GKQwiNuEyj64cf/lpsAaoPxwyp5hQs7ZyWiR0/RwGc7svIxi8KBAIq8KJa3y5z1Bq
-	 xtseVmwg0KL1U17ffmXUpkUtI3+rsoigynFjT4mjKP2J6g99LIr11k0tGXWEfTbxd1jAq
-	 VL4mOvmXUjl9lAD5ZBbD3MmC6qZ08mOD9fhricLitB2U1l8JIoYvJ3/tbgS1o3Ak1uD9C
-	 aIhBeDPol/R8zIqERuj91uarO8yc0kZAyOKREGiFA21awrdTdh9LtAeOYlM7U2H8Vyw==
+	t=1796146956;
+	b=aCcG/mHBTQlPUg9iLFQaU3qDa8WN5It3fcmqqxy6VP/AzPlynuCuBUWImN4ywO4RZ0cV
+	 mz55N37BjKqwiecNjTrrcQK/wUGNbzgoqyVim/K11P/zvAMMu1jEnEipnXAM5Bh/1BRt6
+	 T0REs2D749Ty4+/wMKJHQuI5r4jG+wnbx39DGKZ47yEKeKT7ojpJxl94RDnpqwmtX7crl
+	 nyI0N5BhMpsFmgdXnF/HRVaDaWGpiwmtCLtjnY9gxCJZj6KhQ7VZTyo5Rs58YPRkSFoAN
+	 M0Ntifz1eWJYgxnGrQdcdvaYwpqHeboUn4c+mNSvVgh8rpvqJP7FOdB0eMHA8ZR1aMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796146800;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=LfrV7GZ4IWWLJ1AjGCbHXKVi1w7skTuxI+s3LOCzlGU=;
-	b=ywPhfPi4Us9sLAM7xse7VwBvIF4azaXx7F/PHBtKEsV9gKliLiKzuSriVU3/3H++lzBt
-	 t80FcJzWvIdLOYZENQupaEURGPpIp08aJIjw96BhU0juSDpNlflkRB2qtDBWmvpxADdzX
-	 Z9HvQAvncKcyLi3TDW4GnKnENBnehs8kyOvAXNOPM11+NS3ZyOyzW9adNb5tZvpALncYc
-	 Q4Net0ysiH405XNFDYeTwJp/071+JMPypgoZ+P7SV/byXccSFtd9bdBEzCP6DQWiQB3l6
-	 AdObY6vfl9SeUMenC2U3MaMy38zB4cShe65NLLvRv6x/HnaeHEQNOl99OxH82Mh8ztw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796146956;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=gzMIASrQUD2BEHf9h09YTEqJQMkSJBchHZBymRIyQg8=;
+	b=spAfeZwLKacAWgk635jLCgquGSFu6P+LstTjNh/fkJ2Gd7wskNc+loJmOs6A6qGvC1nn
+	 UHKPLtoMSUO9zYPviUgj9rZd5mdtydfyQ9zqwHWjkXVBW1M8viYDGMULS3nZHypj7yZaL
+	 yRrGWf0tNcJtWMdvidRm8Y/a2l/Zl8YxEt+iN9Y64XvnOK5qT4KP31JFchTU0cJSNl+t1
+	 BKL3nsIfjE8/xDO8VvSxEP8tRygfv0u0iSgIHPyzuKjkoZgJtdYQOg0mEFG3HfLSMkCgU
+	 YP1KWSwfrfvXeVTDv4EM4GPZtjoKo7HI7v/V8NSW/brKqmOqVHZbeQ35R2Uu65TJ1HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IAdH8zTu;
-	arc=none smtp.remote-ip=209.85.128.71
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=GqYkDGlo;
+	arc=none smtp.remote-ip=109.224.244.24
+Received: from mail-24424.protonmail.ch (mail-24424.protonmail.ch [109.224.244.24])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A52606A320
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 17:39:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9A52606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E6E606A33C;
+	Tue,  1 Dec 2026 17:42:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E6E606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IAdH8zTu
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb9379a835so67488765e9.3
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 09:39:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796146797; x=1796751597; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LfrV7GZ4IWWLJ1AjGCbHXKVi1w7skTuxI+s3LOCzlGU=;
-        b=IAdH8zTu+UUzgcsl7QlgEh3PJUmXLiMJ1a8KnuNE8jLfZ0ewDIGNc21B+BynrKui78
-         ztXAS97isethd/8RgrxxNfJavpTbSUFZ8MLMMozWMn4QQeXx9RCU46JoLkxAneFcXBNl
-         rZhLCWM0+JNKuVGN0NPRdENwcFyQf6vBdicRb+fZbJc713m3EKDQDnL+0OVBL0iDTEOh
-         sTy33IoHIuH+wHuxy7q8IktUsgLGCf2BthRoXubaJazkitsyaAnEg1fVu9iXluUhMO/G
-         P8IXJw+UAAzt5WiRd/jxacbXNXA2SimzU1ezWL9lWBJ1qTy1mYbyoFKU6IpmmxGsuruH
-         HmCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796146797; x=1796751597;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LfrV7GZ4IWWLJ1AjGCbHXKVi1w7skTuxI+s3LOCzlGU=;
-        b=DhpgCfHDz3hmzWNaVqphQNtE7a6NkvmjpyY5BLCDpTSpoqSMutkK3foprsqe4mq2N1
-         7rGidNEFBeWocj9vk6S20blemhugyuhG9eaYR/9u+9Llop7DVDBmynB1gSAsKAUUOdyb
-         jJ51GpvkpXwnnoFFuVgGIpmT0b0Tf6Fa3hb7CsaPzaxWxmr+hVSM+JEaZmMHl4LIvKRJ
-         shNeicc4gT+eYA3JClrWFuLi3B9Lm8kZMpFDsoCBf0o/VVWDKF4YR8j0TUDwhnYcPXQK
-         JInhQnfCfH9C9O6IwyheX0H0bXDVUuhnoU7EP0tjNXXe7fApzkPdf3beVlmDZgy9EITv
-         pACA==
-X-Gm-Message-State: APuU4Z8+gqqFJPmpmo7rj8xbG39TJaL+pNm+/zBvkfzoQ5n7JL9aKmns
-	eo/lgWcuR/kC5/lHQrnUnIttTRBouMXpBmDHu6JWYRxtVuR/3AHXQxKvniDcEaYdNt4Knf0cRK1
-	/cl/sAzxh4iHCDUcAYGYslJIYTmL0npfeq+JpnsM+2IgnOTEvx9iHXL+O4jvcUIml97bZ+o2LDF
-	R1ztG1uDYx4KY/gus8CASlX/1jyeL57iT+N8360FgYLzBM+WI=
-X-Received: from wmsp23.prod.google.com ([2002:a05:600c:1d97:b0:4a1:811f:6de2])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:8888:b0:4bb:aa4f:c022 with SMTP id 5b1f17b1804b1-4bbaa4fc136mr316584055e9.2.1796146797173;
- Tue, 01 Dec 2026 09:39:57 -0800 (PST)
-Date: Tue,  1 Dec 2026 17:39:56 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=GqYkDGlo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796146952; x=1796406152;
+	bh=gzMIASrQUD2BEHf9h09YTEqJQMkSJBchHZBymRIyQg8=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=GqYkDGloClT6ct5HDp8cg1QDAcLhGEX3twfv5hrQuOmZI5HIb2mgWEETLAZb14cHN
+	 L8gTR07g/EzTu/YHYwKhfjAdaeuTe8YQhGC854NV6wUj8r45L5+EnCzHZF1n7GXgfk
+	 AUdThEysJkIhgHBlx5aV0o8NyVgc4zLVlgGukIJobgIgyxyGQra6eXuabrI8iT1+Uv
+	 jKbb95OcaBGRhksuNipYZ61XE/6T4eecheagxZ3WIn+sr+1Zg6rXgWW7r24+rdhirP
+	 DWSWmzjpQKG9kd8LQJfcTH8d6mar9JBRNL/eE+yhpBOe1FEYuyFl1JvJxHMQcMZvnm
+	 mZMeZY70g0L+A==
+Date: Tue, 01 Dec 2026 17:42:26 +0000
+To: liubaolin <liubaolin12138@163.com>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v3 10/11] ntfs: zero the rest of a new cluster after a short buffered write
+Message-ID: <179614694023.3867606.441277987058381329.b4-reply@b4>
+In-Reply-To: <7bba2d49-ef11-4fe8-b949-1f396c3207b0@163.com>
+References: <20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me> <20261130-b4-ntfs-delalloc-fixes-v3-10-874d34a6f1fe@proton.me> <7bba2d49-ef11-4fe8-b949-1f396c3207b0@163.com>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: 7105a56c9e4449ce671b827b86a0e7be62a3365c
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,204 +63,44 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261201173846.2308513-1-jpiecuch@google.com>
-Subject: [PATCH 6.12.y] sched_ext: Fix this_rq() assumptions in dispatch kfuncs
-From: Kuba Piecuch <jpiecuch@google.com>
-To: stable@vger.kernel.org
-Cc: Tejun Heo <tj@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Sasha Levin <sashal@kernel.org>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Kuba Piecuch <jpiecuch@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Tejun Heo <tj@kernel.org>
+On Tue, Dec 01, 2026 at 10:26:49AM +0800, Baolin Liu wrote:
+>     Could we also call mapping_set_error(inode->i_mapping, err) here?
+>     The write can still return a positive short count when the tail
+> zeroing fails, and ntfs_file_fsync() doesn't check NVolErrors, so a
+>   subsequent fsync() could succeed without reporting this error.
 
-[ Upstream commit 3dd52416e44a70bc993adb96d2e0d71b9ea21359 ]
+Yes, thank you.  ntfs_file_fsync() ignores NVolErrors() and sees only
+the errors that file_write_and_wait_range() returns, so fsync() returned
+0 after a failed zeroing.  v4 records the error in the mapping:
 
-Under core scheduling, dispatch runs from within the core-wide pick and can
-target a sibling rq, so ops.dispatch() may execute on a CPU different from
-the dispatched rq's. Several kfunc paths assumed the two always coincide:
+=09=09if (err) {
+=09=09=09ntfs_error(vol->sb,
+=09=09=09=09   "Failed to zero [%lld, %lld) of inode 0x%llx after a short w=
+rite: %d",
+=09=09=09=09   start, end, NTFS_I(inode)->mft_no, err);
+=09=09=09NVolSetErrors(vol);
+=09=09=09/* the write returns the bytes copied; let fsync() see it */
+=09=09=09mapping_set_error(inode->i_mapping, err);
+=09=09}
 
-- scx_dsq_move() decided whether an rq lock is held by testing this_rq()'s
-  rq flags and lock-danced accordingly. A dispatch for a sibling took the
-  unlocked-context branch and acquired the source rq lock on top of the
-  already held dispatched rq lock which could deadlock.
+fsync() then returns that error instead of 0.
 
-- scx_bpf_sub_dispatch() dispatched this_rq() with its stashed
-  sub_dispatch_prev, which is NULL when dispatching for a sibling.
+A new test checks this [1].  It does a short buffered write into a
+hole, uses fail-nth to inject a failure at each fault site of that
+write, and checks fsync() whenever the zeroing fails.  The zeroing
+failed 33 times, with 16 KiB and 64 KiB clusters on Ubuntu and Arch.
+After each of them fsync() returned 0 on v3, and it fails with ENOMEM
+on v4.
 
-- finish_dispatch(), scx_bpf_dsq_reenq() and scx_bpf_dsq_nr_queued()
-  resolved SCX_DSQ_LOCAL to this CPU's local DSQ rather than the dispatched
-  rq's. The latter two are callable from other rq-locked operations too,
-  where SCX_DSQ_LOCAL now likewise resolves to the op's rq. This changes
-  behavior also without core scheduling, e.g. for ops.enqueue() running a
-  remote wakeup on the waking CPU, and is intended: which CPU happens to
-  execute an operation is incidental, the op's rq is what it is operating
-  on, and the resolution now matches the insert side where SCX_DSQ_LOCAL
-  dispatches land on the task's rq.
+v4 also drops this patch's own copy of ntfs_zero_range_unkillable().
+Now that Zhan's short write fix is in ntfs-next, the patch uses the
+copy in file.c instead.  It also adds the lockdep check of the
+invalidate lock that its own copy had, as both callers hold the lock.
 
-Use the rq tracked by scx_locked_rq(), which is set to the dispatched rq
-around ops invocations and NULL in unlocked contexts.
-
-Fixes: 4c95380701f5 ("sched/ext: Fold balance_scx() into pick_task_scx()")
-Cc: stable@vger.kernel.org # v6.19+
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ jpiecuch: The bug affects 6.12.y because balance_scx() runs
-  balance_one() for SMT sibling rqs under core scheduling since commit
-  7b0888b7cc19 ("sched_ext: Implement core-sched support"). Adapted path
-  to kernel/sched/ext.c and scx_dispatch_from_dsq(), replaced
-  switch_rq_lock() with raw_spin_rq_unlock()/raw_spin_rq_lock(), and
-  dropped the scx_bpf_sub_dispatch() and scx_bpf_dsq_reenq() hunks which
-  do not exist in 6.12.y. 6.12.y lacks scx_locked_rq(), so resolve the
-  dispatched rq from scx_dsp_ctx->rq when SCX_KF_DISPATCH is set
-  (balance_one() is its sole caller and always initializes dspc->rq);
-  non-dispatch rq-locked ops such as remote-wakeup ops.enqueue() keep
-  using this_rq() in scx_bpf_dsq_nr_queued(SCX_DSQ_LOCAL). ]
-
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
----
-Tested on v6.12.120 (CONFIG_SCHED_CORE=y, CONFIG_SCHED_DEBUG=y,
-CONFIG_PROVE_LOCKING=y, CONFIG_DEBUG_ATOMIC_SLEEP=y, SMT-2 4-CPU VM):
-- Custom SMT-2 PR_SCHED_CORE BPF reproducer exercising sibling
-  ops.dispatch():
-  - scx_bpf_dispatch(SCX_DSQ_LOCAL): fails 5/5 without (wrong CPU),
-    passes 5/5 with (0 wrong CPU).
-  - scx_bpf_dsq_nr_queued(SCX_DSQ_LOCAL): fails 5/5 without (mismatches),
-    passes 5/5 with (0 mismatches).
-  - scx_bpf_dispatch_from_dsq(..., SCX_DSQ_LOCAL): fails 3/3 without
-    (lockdep possible recursive locking detected + deadlock), passes 5/5
-    with (0 wrong CPU, 0 lockdep splats).
-- tools/testing/selftests/sched_ext/runner: 21/21 pass, with no kernel
-  warnings or lockdep splats.
-
-This backport was prepared with the help of an AI coding assistant. I have
-reviewed the patch and verified the tests run by the tool.
-
- kernel/sched/ext.c | 50 +++++++++++++++++++++++++++-------------------
- 1 file changed, 30 insertions(+), 20 deletions(-)
-
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index 7a4b23e48cc6..5206c43f3f1e 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -2754,7 +2754,7 @@ static void finish_dispatch(struct rq *rq, struct task_struct *p,
- 
- 	BUG_ON(!(p->scx.flags & SCX_TASK_QUEUED));
- 
--	dsq = find_dsq_for_dispatch(this_rq(), dsq_id, p);
-+	dsq = find_dsq_for_dispatch(rq, dsq_id, p);
- 
- 	if (dsq->id == SCX_DSQ_LOCAL)
- 		dispatch_to_local_dsq(rq, dsq, p, enq_flags);
-@@ -6415,9 +6415,8 @@ static bool scx_dispatch_from_dsq(struct bpf_iter_scx_dsq_kern *kit,
- 				  u64 enq_flags)
- {
- 	struct scx_dispatch_q *src_dsq = kit->dsq, *dst_dsq;
--	struct rq *this_rq, *src_rq, *locked_rq;
-+	struct rq *p_rq, *src_rq, *locked_rq;
- 	bool dispatched = false;
--	bool in_balance;
- 	unsigned long flags;
- 
- 	/*
-@@ -6432,26 +6431,31 @@ static bool scx_dispatch_from_dsq(struct bpf_iter_scx_dsq_kern *kit,
- 		return false;
- 
- 	/*
--	 * Can be called from either ops.dispatch() locking this_rq() or any
--	 * context where no rq lock is held. If latter, lock @p's task_rq which
--	 * we'll likely need anyway.
-+	 * Can be called from either ops.dispatch() holding the dispatched rq's
-+	 * lock or any context where no rq lock is held. If latter, lock @p's
-+	 * task_rq which we'll likely need anyway.
- 	 */
- 	src_rq = task_rq(p);
- 
- 	local_irq_save(flags);
--	this_rq = this_rq();
--	in_balance = this_rq->scx.flags & SCX_RQ_IN_BALANCE;
- 
--	if (in_balance) {
--		if (this_rq != src_rq) {
--			raw_spin_rq_unlock(this_rq);
-+	/*
-+	 * Under core scheduling, dispatch can run for a sibling rq, so the
-+	 * locked rq is not necessarily this CPU's.
-+	 */
-+	locked_rq = (current->scx.kf_mask & SCX_KF_DISPATCH) ?
-+		    this_cpu_read(scx_dsp_ctx->rq) : NULL;
-+
-+	if (locked_rq) {
-+		if (locked_rq != src_rq) {
-+			raw_spin_rq_unlock(locked_rq);
- 			raw_spin_rq_lock(src_rq);
- 		}
- 	} else {
- 		raw_spin_rq_lock(src_rq);
- 	}
- 
--	locked_rq = src_rq;
-+	p_rq = src_rq;
- 	raw_spin_lock(&src_dsq->lock);
- 
- 	/*
-@@ -6467,7 +6471,7 @@ static bool scx_dispatch_from_dsq(struct bpf_iter_scx_dsq_kern *kit,
- 	}
- 
- 	/* @p is still on $src_dsq and stable, determine the destination */
--	dst_dsq = find_dsq_for_dispatch(this_rq, dsq_id, p);
-+	dst_dsq = find_dsq_for_dispatch(locked_rq ?: this_rq(), dsq_id, p);
- 
- 	/*
- 	 * Apply vtime and slice updates before moving so that the new time is
-@@ -6480,16 +6484,16 @@ static bool scx_dispatch_from_dsq(struct bpf_iter_scx_dsq_kern *kit,
- 		p->scx.slice = kit->slice;
- 
- 	/* execute move */
--	locked_rq = move_task_between_dsqs(p, enq_flags, src_dsq, dst_dsq);
-+	p_rq = move_task_between_dsqs(p, enq_flags, src_dsq, dst_dsq);
- 	dispatched = true;
- out:
--	if (in_balance) {
--		if (this_rq != locked_rq) {
--			raw_spin_rq_unlock(locked_rq);
--			raw_spin_rq_lock(this_rq);
-+	if (locked_rq) {
-+		if (locked_rq != p_rq) {
-+			raw_spin_rq_unlock(p_rq);
-+			raw_spin_rq_lock(locked_rq);
- 		}
- 	} else {
--		raw_spin_rq_unlock_irqrestore(locked_rq, flags);
-+		raw_spin_rq_unlock_irqrestore(p_rq, flags);
- 	}
- 
- 	kit->cursor.flags &= ~(__SCX_DSQ_ITER_HAS_SLICE |
-@@ -6860,6 +6864,9 @@ __bpf_kfunc void scx_bpf_kick_cpu(s32 cpu, u64 flags)
-  *
-  * Return the number of tasks in the DSQ matching @dsq_id. If not found,
-  * -%ENOENT is returned.
-+ *
-+ * %SCX_DSQ_LOCAL resolves to the local DSQ of the rq being dispatched for in
-+ * ops.dispatch(), or the calling CPU's otherwise.
-  */
- __bpf_kfunc s32 scx_bpf_dsq_nr_queued(u64 dsq_id)
- {
-@@ -6869,7 +6876,10 @@ __bpf_kfunc s32 scx_bpf_dsq_nr_queued(u64 dsq_id)
- 	preempt_disable();
- 
- 	if (dsq_id == SCX_DSQ_LOCAL) {
--		ret = READ_ONCE(this_rq()->scx.local_dsq.nr);
-+		struct rq *rq = (current->scx.kf_mask & SCX_KF_DISPATCH) ?
-+				this_cpu_read(scx_dsp_ctx->rq) : this_rq();
-+
-+		ret = READ_ONCE(rq->scx.local_dsq.nr);
- 		goto out;
- 	} else if ((dsq_id & SCX_DSQ_LOCAL_ON) == SCX_DSQ_LOCAL_ON) {
- 		s32 cpu = dsq_id & SCX_DSQ_LOCAL_CPU_MASK;
-
-base-commit: fa3ff5a9ce6f5ada4510bda0d8b891018a0be4b7
--- 
-2.56.1.839.g22a8290db9-goog
+[1] https://github.com/xerrni/linux-ntfs/blob/master/tests/delalloc_tail_ze=
+ro_failure.sh
 
