@@ -1,136 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796166633;
-	b=wF94dMzzFjMyUaHh18iu/xh73oNoeK+9EmYFp6TYjLQcRnZP4opFJxvsh4OkL5jC6+w6
-	 sThpej1ANgrvNJ3xKWFubHQ7Je3n/7+tUbwLjwrsR5SfREChcmD5kugeX8W3ocdp4++3c
-	 vS0nUu1adYRZobyFbHQGQAyljz5WChWh5g7scGOujFs+JqrABR/uMBeMToUk5YGHM0KAv
-	 B91fZ6jtln2PdPW/PPdEYPOj2dRs6QWmK8D2pbpJBBS4Oo+iBXejQPnrUuRcT4orE/ygZ
-	 DunvOB5B2JlvPlW26Kh4I+nTZ3oHIrwHsJ62qxLyzDECckw3MjgAG9PSNLToXylO4Tg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796166633;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=HIMpt8M90KyEgiDJIY4Ld+fnf9EncOC9VN9HF3zO5XY=;
-	b=GW4LM3GyG4jOIWUIYGQ+rTzBbtSdSns3jZxpczcl5Ja2bltPu5pEBCJgUqQLYKvsVUe7
-	 UT/JqGM3J/4cpvcHLAZ/8FptkjIpapaAf7KZ1J8C46tEnBtBaBeNttAx4PLt9CGdh2J3o
-	 EYyTrhYuO1Je2IqgU5k5+IfHVCPlfxezhdBC9i4E6+wu0ws5C4i6f78ZnJy6BAEqRcmCL
-	 U1i1sPUrfhwDPtFM6AqnRou067JYE85A51o+U2YXjs7n7MZy+LZGF5O8ua+m9UUno8czt
-	 eSCdM1lyFvCNa2D1XB/1gHt71yLOR9bjcNGTBsBLIscjc4SLvWhgObMTgpzfiVrAm9Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pS5eRS5y;
-	arc=none smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796166814;
+	b=NW5kHr0tfKUxWpqYCjujEhswdZLWXFT2Jp763SnTh0+6UIzo8Q/0yCDf1PgQqJZOH4iI
+	 xp2Usvk789w2HP2VIvTtu/Y9jsESqNdzdiaKnGUdyffC67KMsIebFtMzJZ9+Ka0Bz3OmI
+	 RA+XLDm5dUuMBv7vkJpp2gMEmp2JTUG38FCtca2un6ClzpNfwDxXTXUsFkd2YILqfwXk4
+	 FNoILHuW+PKJHAve1z9X4gGwEHEI0SeqpLFyjPqVYtrQKlRInzgEk3oSLYCy4bbua4ngh
+	 UhiF3x5xQT0hJnwfTVjPleoEVO+moiET3nQxSnAEBXDJ+NaEZORd53GyccW1yvtmjRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796166814;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=AB8odSKjj8U9mxfyUZ5sU9w3eJvcbG4kn8dyIDNesZE=;
+	b=nw3lKcMZRvqBM233njDmtokFySaXeAJ/mZVxWWd39FlaiwP2y5jGxKykk/F5z284w/P0
+	 6tRrwhTr2OscqAsxAHRuyjhqyocJNyF1W5BsD9nD5zZOUbx7lLw2u9NtJ4Kl5lO3qoZb6
+	 1SfLrqs8h05dIsk7U4fT3YFJvG0EcuBiZ2E6QRyXvbQGxF/Ibhx+Phh5o/BtcfA37i2jQ
+	 CasxRL3JQPl+BfZc7T6YdFxYs5sYgbZVg4WBr6jZsIk7si9k9ra5aaj07G8LpGcFHU9ap
+	 tl+eX9tt1IKatiMfcZnwQumb694wCBwKPcsBDGpy88/kPnIxQuWxpMaaickNPZlvL/g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TDaoFxuo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0592C606A322
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 23:10:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0592C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97B9F606A31A;
+	Tue,  1 Dec 2026 23:13:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97B9F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pS5eRS5y
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4d86f5328so84265737b3.0
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 15:10:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TDaoFxuo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796166632; x=1796771432; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HIMpt8M90KyEgiDJIY4Ld+fnf9EncOC9VN9HF3zO5XY=;
-        b=pS5eRS5yKKvcpy41qgPeEJ1SYLW0EnidIFKoseKDjXV0OcwYEKvSWbPjUgJfkmSoUM
-         2YAlRCKdU7FVzvpHx8443OQEi4eqGdCZqkc5H/ytWFBWkAYgpjrq0mcRoLKTPK56BUZ5
-         D5CqaeAA38pUSJRMb2zNBTJUnzsx4UecIR4/sPDMz6cWcHqd4zGRPamQDDdX461KqjVz
-         6d2bARSejz5j4di1yArKj4V2bPGzbPTAT7BTqkZmBANZOmMlPd0JFyww9Ravph0sLZuL
-         +KA4hruGo3v+G/7nDPzcGvwhTnkPOGovPAUmq6Se6tLbNZEpaIzoLa1vjd1rXiieuY/6
-         2U9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796166632; x=1796771432;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=HIMpt8M90KyEgiDJIY4Ld+fnf9EncOC9VN9HF3zO5XY=;
-        b=yCAiamib9+StBd+aDm6umy9n1lgc8GlRAB28yZv26zt8+fcrqD8mIFdbp9dYwUY/ve
-         WIfCrtPoTHs6LpUlHRLqPie0z4UDMgZixbdGI01vanJ6PAF9t/o3RSWQFW+aW0lFpsUa
-         48GGOu6+FSyU0rYjVn4fr55/++vN/1jGMLJ323ApvjvY2tO02/4coptmmP0f62aTaMno
-         XsPiF7CT4HIfkIX0gMU+qItNP0ASpHgGosEFgZIAmLILeb0IJO4/1ssmBpjdB+6fsj7p
-         lpH0KL3nliozUmvyKX2Qlaa6A9JXdO/dWDeIIsP2QUyAycCPQqs3oD8Ix2bKf6b1hyeh
-         DVuw==
-X-Forwarded-Encrypted: i=1; AL+hErGsfleJAiOd+0Wl6MoqjJfJMdl4bkC1rWSfJoJchZtXbO43OqdVPxjQ3YoK1owTR/D5OypEc4k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+nwjI2PxTjyUmP9IMl5i0z0X9xa+cxkcnDcFk71mMW1VdUSEUI
-	D7prlAXWQVw3B1+2hE6+wT72mD3euQNWpG9A+e+hNp7W8TtgaQyyL5TfY3hWSdrW4Xs=
-X-Gm-Gg: AZFdTZc12AdsKLU0LBNq2TYsJOFjV3fdb/E3GgiYLHmYss4uUcAmKwYe6+/gDQS310W
-	bsbUGGWM8Z9r6rYCO5K/v7n3d2Lgb2xBU/dQshfzGTG0I1CZk7JdBTaMfoV7/vhcEqF595RSUO+
-	iEdOqOtI8haoZUZyMhIIagcwMNsnGxlWvZQvqUlO5scZLNxb2kqvzew9LyjyH+vNM/+LeDCnXEl
-	Av/QLlp0WgeZXIO5QIxVhi7ikCMrW+9UVR8PLP/kqVkVpLl1YlfAeVXyc3fj1WcvtEo0QCrB4lW
-	3j1YpYPhaA+kl6OUsBRMxg66AIy2zQXC0DAAzCFE+fIzlWvLTGfmjIjIean8a13pSJlW9vFaLj4
-	ehcWo9Tpvx4xI/YJ4tM7rNFVkqrkOQFNl8zezW26w9PbsLXrgh4Rwl/6YN+Lbr3V9UWPTbZzu42
-	Y98CQFpjNzxLIzGrf6JPAonvPP2hnFPS7sFR/5H1UEFmYSyC0a6hUIlpiGFyyD9try0ZhuezHp7
-	YYoTNzoUgGSdjuoEElwG4BeEiu+hBGJu0H6GmD5Sn5xW+wqoIPoPZlcWxhpc9oxE6LsRA01Umd0
-	Sy3fU82LIjDVix8/+WYqi9G5eqcRI1EgLYCtlnNJlpXk0RFUKIiILLAVYULQ2OzHmjI+JlsmjDz
-	pB2u0yxaBdxAxYwVHlD+NNk7k8GEFJRFKxzetnys4bvuqfP/TwSIhb3jM2rcfINtklbe/hkhStc
-	NmOCX7hJpasKcZnrs7
-X-Received: by 2002:a05:690c:6307:b0:8b3:22c:b40c with SMTP id 00721157ae682-8b520329badmr176315917b3.7.1796166631951;
-        Tue, 01 Dec 2026 15:10:31 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:f726:86c4:c7ef:c27? ([2600:1700:6476:1430:f726:86c4:c7ef:c27])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5201b8cdbsm147642237b3.1.2026.12.01.15.10.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 15:10:31 -0800 (PST)
-Message-ID: <c19929ab7567b1f555b522f426ed1892264fdb12.camel@dubeyko.com>
-Subject: Re: [PATCH v5 2/3] hfs: pass the key buffer size to
- hfs_bnode_read_key()
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Ozgun Kultekin <ozgunkultekin@gmail.com>, glaubitz@physik.fu-berlin.de, 
-	frank.li@vivo.com
-Cc: linux-fsdevel@vger.kernel.org, yangguikun19@qq.com,
- stable@vger.kernel.org, 	linux-kernel@vger.kernel.org,
- kovalev@altlinux.org, brauner@kernel.org, 	cengiz.can@canonical.com
-Date: Tue, 01 Dec 2026 15:10:29 -0800
-In-Reply-To: <20261201094246.80197-3-ozgunkultekin@gmail.com>
-References: <20261127045416.1160-1-ozgunkultekin@gmail.com>
-	 <20261201094246.80197-1-ozgunkultekin@gmail.com>
-	 <20261201094246.80197-3-ozgunkultekin@gmail.com>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796166814; x=1827702814;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=AB8odSKjj8U9mxfyUZ5sU9w3eJvcbG4kn8dyIDNesZE=;
+  b=TDaoFxuo1iF7+f6OfLJpbiN2bCxRTVZMBAVlSZMIO0g0utVW/OBx8fTE
+   AyMTSJXsS2i/TGqqRBu8TM0eb+brxR+uwsFm3dHMIb6FSCZJmwDq1K8GN
+   17CpPxw2aBeFYi9v/PVTKlHTuaFt7GxdC/YWSvx1fLVDT6sTTuCvHsd+V
+   UTvRuTM+QedTFuwPrBc7LFGcNBYhiaIsP809edEJO0fdty+jKdlK6ZSut
+   8LkOkHamr/RfGCXlUrNbQt9nI5QaffZQxStZha6wFoWk16ib/B61CpGaJ
+   QoNyt2XmKSpi3RwbkFNO1ilvTHzv7cQkVGRnHcN07oWikeg0MmDzAzW9s
+   g==;
+X-CSE-ConnectionGUID: D3znEjsqRD2l68nkpEEH1A==
+X-CSE-MsgGUID: VjyKBJPFS7uCfRXL5UaeWA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4921165"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4921165"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:13:33 -0800
+X-CSE-ConnectionGUID: zRtQ5OVWSGq5CcVqKxxwOA==
+X-CSE-MsgGUID: 3XKqhoQJRqu6MsBvF1sNSg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="15337919"
+Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
+  by fmviesa013.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 15:13:33 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 15:13:32 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 15:13:32 -0800
+Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.41) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 15:13:31 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=roeoWyLTo96etf5+2ejeb7YFjdWVv0pQTJtg1fgWdhpbz290Is6v7/rrKxbA+/Rljb0QXGnT4QOHvoGNzHXS2vHEwiIlWDa9qxGZzj5xU0P6SlSdlYwwg5YsB/QsqGUBKclK4vSIsVGiD8XZKzewuNKrCGuW6tgSJnic2aSRYeoUpNmTDq5mvRngdDLw1VhZPRno0RVmKGMNK/P1pJrZQGdp6oh/wBPalL00J55577a69eTUrmTH82BFOo/OUeW7sk1qYFkk90mB+jPTBfQVSDZyAvFWvoHZeaSQnJKo8BbJl/pcgqh+WpGgtznSjVtqKXZg/pVMXzLWsa0ca0abzA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=AB8odSKjj8U9mxfyUZ5sU9w3eJvcbG4kn8dyIDNesZE=;
+ b=fvsAYv9lroo/2CYTuHs52OXqrYNxE6J6HDSk+vzETGBPc91vH1JvnaQHYkHuw8zkr1OKmUIpJNSYco86gNuGwzLo6jMmH5WS7rLZai+664DOlg6zLE0qVWAkf2bTFlA893oNKzoFOkJyLQrlXg41Kc01rMSFiZLFnuDSQQacrOwvXB1lDGwa7ct0HvKJjodkPSdoDw5Zpbw48HAwpHvkZzwsjMBe1TFzUG8MOpbQerEGD9qPGXYotrsvmUfai8a64tL1AEWXVOC4fXnvbvtODQzNpCGEkhJZkORD1RDlhw9tvuR4xMyEhXSZUQJ00/zflnRZ93pcTMWfSDyfEyZRTw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from PH0PR11MB7710.namprd11.prod.outlook.com (2603:10b6:510:298::9)
+ by MN0PR11MB6302.namprd11.prod.outlook.com (2603:10b6:208:3c2::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 23:13:15 +0000
+Received: from PH0PR11MB7710.namprd11.prod.outlook.com
+ ([fe80::dc6:ac78:d884:137b]) by PH0PR11MB7710.namprd11.prod.outlook.com
+ ([fe80::dc6:ac78:d884:137b%3]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
+ 23:13:15 +0000
+Message-ID: <40ad9bef-4816-4c1c-b030-22cd15360087@intel.com>
+Date: Tue, 1 Dec 2026 15:13:12 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 5/6] idpf: fix use-after-free in the PTP auxiliary
+ worker
+To: <netdev-bot+sashiko@kernel.org>
+CC: <davem@davemloft.net>, <kuba@kernel.org>, <pabeni@redhat.com>,
+	<edumazet@kernel.org>, <andrew+netdev@lunn.ch>, <willemb@google.com>,
+	<netdev@vger.kernel.org>, <tianxun.ng@bytedance.com>,
+	<oss.patchbox@gmail.com>, <emil.s.tantilov@intel.com>,
+	<richardcochran@gmail.com>, <milena.olech@intel.com>,
+	<konstantin.ilichev@intel.com>, <stable@vger.kernel.org>,
+	<Samuel.salin@intel.com>
+References: <20261125225145.4126333-6-anthony.l.nguyen@intel.com>
+ <179573641527.3135.11397629327838341318@kernel.org>
+Content-Language: en-US
+From: Tony Nguyen <anthony.l.nguyen@intel.com>
+In-Reply-To: <179573641527.3135.11397629327838341318@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MW4PR03CA0274.namprd03.prod.outlook.com
+ (2603:10b6:303:b5::9) To PH0PR11MB7710.namprd11.prod.outlook.com
+ (2603:10b6:510:298::9)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -140,237 +140,250 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR11MB7710:EE_|MN0PR11MB6302:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1cabcbd9-e617-4df6-3768-08df5000ad46
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|4143699003|18002099003|22082099003|10067099003|56012099006|11063799006|261028144727099003|261102123227099003|261009223027099003|261026140227099003|261021123027099003|261021121427099003|261026121527099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info: UXRWytYhW43B93lXOD+Rc0yViHl3Hc1dSmURlJdt5frtDSJy6L82+v+tJ3JTinywgs/Igo/P1BpzpKNgo3CrMWcKxHbhi6Tkc4HudO3ykAnK7IqmMxRE+mqPqtkN0gJ04ND8YgaUoH/uuyDk59qDGxG34jLG4fm9JjeS+R/+e+U7ctdkVkUAoX3xwdHbDe5RLBlCE0IjaoRUWcKYlBRvZw91RqopZ3iQuTAjRU+eQHqGSaxrL6GV08Hu3XCjXFsBwX1oe/OlJkFepSs7bUsDYoZiPn87cuuGHTFsrkmR6mZtfjfWgXGcjIdGx/bjBKgpmHiACfiE1D+Iqtc2g/4oacLsI2ldGy4vo3m6MPN50aOs0vHbsdBerUAR7plMFLnzSwbICpuEdFHRxmOwy2T4Bu0isot3/spmYLjlKCSUhSgG57dWIbOCpn+8Z18lA7uGKDecphv71EtX4eRluGLgYS9hmpL2x/0MyyvJ6DpzStMgqZZUAf/Fx1IVlNjqz0wg+RhonCYMKWd1sEHK35IrUq79Ri8MG0jxYa0RFKVhgSO9Ps9/bJVq7Yu69lNPaREO4tHWsbQ4J3rHKwv/bA7V5untgwMbM91AgtEjtoyog7eNaORh83Q8VJrULogQok8zdNmy9ERaLv04nYAy+IYzIjq8d3h8DHjkkYKiEQ7d1c8=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR11MB7710.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(4143699003)(18002099003)(22082099003)(10067099003)(56012099006)(11063799006)(261028144727099003)(261102123227099003)(261009223027099003)(261026140227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MFJieWh2L291dWhaeUNXNjlqRVBpQ3M2TzdlcmxCWjNQKzM1eDlBdXIxak9t?=
+ =?utf-8?B?allUVnRQLzNTWGtMSVh2WmhqUnBnNXFGTXNuWWZMRzZOTi9ZeUR4eFJidkVJ?=
+ =?utf-8?B?MnF4YTVha0kzNzJnNEZ2MkdRbEozZkxSVWZvQ3FXYTkraWtkTDNxc09xVUR6?=
+ =?utf-8?B?dnVLNmNZbHBpOGRWWFhxR28vTHFGM2ExZ2xyUUJtRUlNVzBIZVBsaDdvMWtN?=
+ =?utf-8?B?VGhPT1l2aEVTVHplRWY1blZUZjdmT0o2Qmdvc1JIb2ZmZW1uemwzeld3aUxK?=
+ =?utf-8?B?dENaaTdaVnFIdW05TWJyejI2dDFPSUJmWEZ2Qlk3UFlSUm5EajdGRUVDYUZx?=
+ =?utf-8?B?T2xkNm5zb25HQzEwVmV5RDBnV1dBZVFkSlRqTnVZOFZOQlkveGVmd3hCNk84?=
+ =?utf-8?B?bk10SGNRcW5MVklFbHZ5T09Cck13MFU1a2VIUGUrRTkyQU1ldVBVTUNiTDJj?=
+ =?utf-8?B?YldlakNPMjhVek5VUUNON3ZiVStDZUlhclJIUGxxYU5nQndwNU9kbGRrWjN0?=
+ =?utf-8?B?a3NTQW9ZVE9WVTNLT2UvZlAreUJhVUUvVWVlYUcwMm9pSklPb0thZUVQRm4x?=
+ =?utf-8?B?OEptWmRuZmhtZ2prNmNpWmx4b1Q4NHRpVVNQeGtFVmtYV3c4Q3prNVpybGJX?=
+ =?utf-8?B?SXdMVFRuRXhoZjVRM21TYW9hZzVpMXkwNXRBYnQzQ3VMQnJ3dVE1WmdDRDE3?=
+ =?utf-8?B?KzhKanBQVnFRc1ZlRWQyMHcrUlp5UWxTbHlCSzNkYkMxdWU5Q052d1lmdHNS?=
+ =?utf-8?B?US9yeFVDcTF6UVJaMVZBUkoySlNDdFlmYW83TWhpelpFcmdqd294blFwUUFj?=
+ =?utf-8?B?Sm93S3BPSkFQSjhWblRtZFFjVDVkWVFsbVNGRGxiY29wdm1tN2xaOXBSSHBF?=
+ =?utf-8?B?NFNUVlc3cytrYm8yMUdPNDJVTitjQjdLR1FuWWNjSlRMaGx0U3Z6SU1FNXkv?=
+ =?utf-8?B?MWRjTFB1bXRsUEY4QTUvc1dqY3pCaDgva0IzQVcvVndRajVRaEp3NVVTVTZY?=
+ =?utf-8?B?VldSYXBIMG9FSXplMzJvU1JpUzB3UUhoVTZEK0lRZkMwWWdXZFE5a1BaWFJn?=
+ =?utf-8?B?NXhId3Vha2JMNjVEbWRXMVhQdVh3NHJ4QXpyUnQ5MEdDTUZpbjNaZ1hnV1B0?=
+ =?utf-8?B?U3J2eVZyb2RrenoxWk5Nemw3YnpWZTJnVnZwUks3ZXB3aXZFYW5UYkxGMFVu?=
+ =?utf-8?B?SjNXQUYzNGlxSjd2VmVZbmVzY3gyS3hCV0p6M2szZnZxajRxUEFSa0FkUXg3?=
+ =?utf-8?B?dmhuOUxSWjdhbW9FWHcwazkvT3lHZFpLUTQ1K3VkUGZ6ZThacGlCL21Eai9V?=
+ =?utf-8?B?ZlZmVlhUV1E4bENXMGdtcStoL05hS3JyZThpN1N5enhVWkhPRzVLVnM3RWRT?=
+ =?utf-8?B?QXlOYXpQR2lTd21oTHB3L0d3My9Od01CTlJobVU2dEpRckcvV3MvajhaZDhG?=
+ =?utf-8?B?MU5uYW9XTWlMWkZaVmY3M3A0R0xEaGlGTi9yM1BJK3hKbWVCRk5SRnp5V3ZU?=
+ =?utf-8?B?V0VyMFB4MkVpVVJzcG9ITzlBQ2hsYWloazRST01kN0ZvdHdhNXlkRnJKY2cv?=
+ =?utf-8?B?cnVTQzYvYTlkcTJYaGZ5NXk5eTEvbHBPRndRZmpVa2d3dml2NndHTzdjbXFt?=
+ =?utf-8?B?MW90VjMycUhmbURVazFEUjJvSVB0K0xyVzE5UUNHK0ZEZTVHb2V1U29GNUQ5?=
+ =?utf-8?B?cUhxanRUMXpsYVhyR3IrRHhhMnRia3g4YnJQdDFtd0pDSmJLb2ZDMzBkazRI?=
+ =?utf-8?B?ejNPMXYrQ0xSQmpMYUQrdXN2U2h1KzRKRmw5d3dacXVvZnc2Y0RNMFlMcWFu?=
+ =?utf-8?B?QmhmdmcxVXdLQkhOaXJySkJISjVPR1o0YnlxZ2xaQklJbzJ4VG5oS2ZwUGM2?=
+ =?utf-8?B?cFkrQ01LaWU5cm5pVW5sVjBLQmR3dkRuWU5HOFE0N3ZJMG02dXp3VEExQStu?=
+ =?utf-8?B?ZEtIbUk1VkpKL3JPVC9NSU9mS2dSZEpyMmp2R0wzZ2R0ZEFJNXQrRlJ1UUVl?=
+ =?utf-8?B?MzJHcGtuWFR2aGNuNzhGcWlBNHFLV2I5Z3pDMVAyb2tMSmlJNkI3cGZBZXpV?=
+ =?utf-8?B?ZkFTYU11cFd0ZXJFNUNPdnZMaG5XMjl6Z3BHbmIzaDYxMFVFTitaVUoyTWYw?=
+ =?utf-8?B?bDB4aWl4VkFDRlkxRC94WkdWRzlvS0E1OCtFbXJJaTlmMXpLNG5sN2hKRXR3?=
+ =?utf-8?B?SStQalIzNWpRTHlVSWxVT0RjcFJOZk1rbDU2NzVqWmlIeFhSTWVraHcwMlpV?=
+ =?utf-8?B?aGdZN0lJMzlkcWhjbFFUTlZyaFhRY01EMFJtbUgyd0lYdVd1S2YxUTl1ZDk5?=
+ =?utf-8?B?Ry9iS0dXS0lxdk93R054M3VWeE9WbjhRK0k1QXpHSjNmTjhjTFU2bjYzS3Q2?=
+ =?utf-8?Q?tqIxM4doAPeazRW4=3D?=
+X-Exchange-RoutingPolicyChecked: VhF5ybanu03PYu4Ol8Aa1D8jj0Jxpc1ya3X7T/MpFq1fvJkrWJ5E21WszSPB3fPNa0xaZMmyJVLh0UMPHh0CsOiUGvoTBgBdWXK9fDeV4hbsKPLUPcJWbSJQg5BhusqScgFKlJvU2dqz8Owoc7rHGpNbH80NC0+vHi/WAQUgOr6wuMxPczDfDlhF9D9eAHoE5zpvhYJeLZnrYQygKh0SlLFMZBSGnowio77MpWLcotIT1gbRAUtpBqSCdQSRHEm1i0SnWlQlgIHbe0yJglrP+lgpAAa9kKZJjnjmW6UfpW/zf3aBkUt6CuqO+eeDPefMCYkrKSmuD4mxiZrfi24oew==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1cabcbd9-e617-4df6-3768-08df5000ad46
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR11MB7710.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 23:13:15.0605
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: T3TErvc7ITWlYKZU6wsqXo3NkSbZpjrvM91FZipen9l7Z1deZ6CKGNdjmQHhU72FjnnsfJLlII+daIbG+Sh608RnPHL9gHXfmJZ4OuBTM2I=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR11MB6302
+X-OriginatorOrg: intel.com
 
-On Tue, 2026-12-01 at 01:42 -0800, Ozgun Kultekin wrote:
-> hfs_bnode_read_key() reads the key length of leaf records (and of all
-> records of variable-key trees) from disk and only checks it against
-> sizeof(hfs_btree_key). The destination is always one of the two key
-> buffers hfs_find_init() allocates, each tree->max_key_len + 2 bytes
-> long: max_key_len in the b-tree header record does not count the key
-> length field, as hfs_btree_open() checks (HFS_MAX_EXT_KEYLEN is
-> sizeof(struct hfs_ext_key) - sizeof(u8)). For the extents tree
-> max_key_len is 7, so the whole allocation is 18 bytes and a crafted
-> leaf
-> key writes up to 256 bytes from the image past it. The error path
-> clears sizeof(hfs_btree_key) bytes of the same buffer.
->=20
-> hfs_brec_insert() and hfs_brec_update_parent() reach this with keys
-> that were never validated, the same way as in hfsplus.
->=20
-> Store the capacity of each key buffer in struct hfs_find_data as
-> key_capacity in hfs_find_init(), allocate the two buffers from it,
-> and
-> pass it to every hfs_bnode_read_key() call. Keys longer than the
-> buffer
-> are rejected as before, and the error path clears only the buffer.
->=20
-> The allocation size does not change: max_key_len * 2 + 4 is now
-> key_capacity * 2, where key_capacity is max_key_len plus sizeof(u16),
-> room for the 16-bit key length of HFS_TREE_BIGKEYS trees.
-> key_capacity
-> goes after bnode, where it pairs with record, so struct hfs_find_data
-> stays 56 bytes on 64-bit.
->=20
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Fixes: bb5e07cb9277 ("hfs/hfsplus: fix slab-out-of-bounds in
-> hfs_bnode_read_key")
-> Reported-by: Guikun Yang <yangguikun19@qq.com>
-> Closes:
-> https://lore.kernel.org/all/tencent_F85118A9AFDF9B230D4E8FA672510A3E2F08@=
-qq.com/
-> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ozgun Kultekin <ozgunkultekin@gmail.com>
-> ---
->=20
-> Notes:
-> =C2=A0=C2=A0=C2=A0 v5: the same changes as in the hfsplus patch: key_capa=
-city * 2
-> with a
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 comment, a local key_len_size,=
- HFS_FIND_KEY_BUFS and
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 HFS_KEY_LEN_MAX_SIZE are gone.=
- Rebased on the hfs tree for-
-> next
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 branch. As suggested by Viache=
-slav.
-> =C2=A0=C2=A0=C2=A0 v4:
-> https://lore.kernel.org/all/20261127045416.1160-3-ozgunkultekin@gmail.com=
-/
-> =C2=A0=C2=A0=C2=A0 v3:
-> https://lore.kernel.org/all/20261119005943.37851-4-ozgunkultekin@gmail.co=
-m/
-> =C2=A0=C2=A0=C2=A0 v2:
-> https://lore.kernel.org/all/20261118013337.67813-1-ozgunkultekin@gmail.co=
-m/
-> =C2=A0=C2=A0=C2=A0 v1:
-> https://lore.kernel.org/all/20261114043522.48764-1-ozgunkultekin@gmail.co=
-m/
->=20
-> =C2=A0fs/hfs/bfind.c | 15 +++++++++++++--
-> =C2=A0fs/hfs/bnode.c |=C2=A0 7 ++++---
-> =C2=A0fs/hfs/brec.c=C2=A0 | 12 ++++++++----
-> =C2=A0fs/hfs/btree.h |=C2=A0 4 +++-
-> =C2=A04 files changed, 28 insertions(+), 10 deletions(-)
->=20
-> diff --git a/fs/hfs/bfind.c b/fs/hfs/bfind.c
-> index d56e47bdc5..98e2774fd6 100644
-> --- a/fs/hfs/bfind.c
-> +++ b/fs/hfs/bfind.c
-> @@ -14,6 +14,11 @@
-> =C2=A0
-> =C2=A0int hfs_find_init(struct hfs_btree *tree, struct hfs_find_data *fd)
-> =C2=A0{
-> +	/*
-> +	 * The key length field is a u8, or a u16 in
-> HFS_TREE_BIGKEYS trees
-> +	 * (see hfs_brec_keylen()); leave room for the larger one.
-> +	 */
 
-I don't think that this comment is useful. And, anyway, it is wrong
-place for comment. Let's simply remove it.
 
-> +	const size_t key_len_size =3D sizeof(u16);
-> =C2=A0	void *ptr;
-> =C2=A0
-> =C2=A0	if (!tree || !fd)
-> @@ -21,11 +26,17 @@ int hfs_find_init(struct hfs_btree *tree, struct
-> hfs_find_data *fd)
-> =C2=A0
-> =C2=A0	fd->tree =3D tree;
-> =C2=A0	fd->bnode =3D NULL;
-> -	ptr =3D kzalloc(tree->max_key_len * 2 + 4, GFP_KERNEL);
-> +	/*
-> +	 * max_key_len does not count the key length field at the
-> start of
-> +	 * every key, so each key buffer needs max_key_len +
-> key_len_size
-> +	 * bytes. search_key and key share one allocation of two
-> buffers.
-> +	 */
-> +	fd->key_capacity =3D tree->max_key_len + key_len_size;
-> +	ptr =3D kzalloc(fd->key_capacity * 2, GFP_KERNEL);
-> =C2=A0	if (!ptr)
-> =C2=A0		return -ENOMEM;
-> =C2=A0	fd->search_key =3D ptr;
-> -	fd->key =3D ptr + tree->max_key_len + 2;
-> +	fd->key =3D ptr + fd->key_capacity;
-> =C2=A0	hfs_dbg("cnid %d, caller %ps\n",
-> =C2=A0		tree->cnid, __builtin_return_address(0));
-> =C2=A0	switch (tree->cnid) {
-> diff --git a/fs/hfs/bnode.c b/fs/hfs/bnode.c
-> index ec1b0189a4..f2781afea7 100644
-> --- a/fs/hfs/bnode.c
-> +++ b/fs/hfs/bnode.c
-> @@ -71,7 +71,8 @@ u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32
-> off)
-> =C2=A0	return data;
-> =C2=A0}
-> =C2=A0
-> -void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off)
-> +void hfs_bnode_read_key(struct hfs_bnode *node, void *key, u32 off,
-> +			u32 key_capacity)
-> =C2=A0{
-> =C2=A0	struct hfs_btree *tree;
-> =C2=A0	u32 key_len;
-> @@ -83,8 +84,8 @@ void hfs_bnode_read_key(struct hfs_bnode *node,
-> void *key, u32 off)
-> =C2=A0	else
-> =C2=A0		key_len =3D tree->max_key_len + 1;
-> =C2=A0
-> -	if (key_len > sizeof(hfs_btree_key) || key_len < 1) {
-> -		memset(key, 0, sizeof(hfs_btree_key));
-> +	if (key_len > key_capacity || key_len < 1) {
+On 11/26/2026 3:40 PM, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 1 · Medium: 0 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [High] This patch makes idpf leak the top-level Rx queue group array
+>    every time a vport is stopped, and also on the allocation error path.
+> - [Low] idpf: inaccurate Fixes trailer citing 1a49cf814fe1 instead of
+>    494565a74502
+> 
+> --
+> 
+> idpf: fix use-after-free in the PTP auxiliary worker
+> 
+> This patch adds a per-vport rxq_grps_lock that serializes changes to
+> rsrc->rxq_grps against the PTP auxiliary worker. idpf_rxq_group_rel() now
+> clears the pointer under the lock and passes the array to a new
+> idpf_rxq_grps_free() helper. idpf_rxq_group_alloc() now builds the array
+> privately and publishes it at the end. The patch also clears the stale
+> pointer in the soft reset clone and fixes a NULL check in
+> idpf_ptp_update_phctime_rxq_grp().
+> 
+>> diff --git a/drivers/net/ethernet/intel/idpf/idpf_txrx.c b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+>> index 281b96daa5c1a..968b62f89d873 100644
+>> --- a/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+>> +++ b/drivers/net/ethernet/intel/idpf/idpf_txrx.c
+>> @@ -1357,16 +1357,15 @@ static void idpf_rxq_sw_queue_rel(struct idpf_rxq_group *rx_qgrp)
+>>   }
+>>   
+>>   /**
+>> - * idpf_rxq_group_rel - Release all resources for rxq groups
+>> + * idpf_rxq_grps_free - Free an Rx queue group array and everything in it
+>>    * @rsrc: pointer to queue and vector resources
+>> + * @rxq_grps: group array to free, not reachable through @rsrc any more
+>>    */
+>> -static void idpf_rxq_group_rel(struct idpf_q_vec_rsrc *rsrc)
+>> +static void idpf_rxq_grps_free(struct idpf_q_vec_rsrc *rsrc,
+>> +			       struct idpf_rxq_group *rxq_grps)
+>>   {
+>> -	if (!rsrc->rxq_grps)
+>> -		return;
+>> -
+>>   	for (unsigned int i = 0; i < rsrc->num_rxq_grp; i++) {
+>> -		struct idpf_rxq_group *rx_qgrp = &rsrc->rxq_grps[i];
+>> +		struct idpf_rxq_group *rx_qgrp = &rxq_grps[i];
+>>   		u16 num_rxq;
+>>   
+>>   		if (idpf_is_queue_model_split(rsrc->rxq_model)) {
+>> @@ -1391,14 +1390,37 @@ static void idpf_rxq_group_rel(struct idpf_q_vec_rsrc *rsrc)
+>>   	rsrc->rxq_grps = NULL;
+>>   }
+>>   
+>> +/**
+>> + * idpf_rxq_group_rel - Release all resources for rxq groups
+>> + * @vport: vport the queue groups belong to
+>> + * @rsrc: pointer to queue and vector resources
+>> + */
+>> +static void idpf_rxq_group_rel(struct idpf_vport *vport,
+>> +			       struct idpf_q_vec_rsrc *rsrc)
+>> +{
+>> +	struct idpf_rxq_group *rxq_grps;
+>> +
+>> +	if (!rsrc->rxq_grps)
+>> +		return;
+>> +
+>> +	spin_lock(&vport->rxq_grps_lock);
+>> +	rxq_grps = rsrc->rxq_grps;
+>> +	rsrc->rxq_grps = NULL;
+>> +	spin_unlock(&vport->rxq_grps_lock);
+>> +
+>> +	idpf_rxq_grps_free(rsrc, rxq_grps);
+> 
+> [Severity: High]
+> Does this leak the rxq_grps array?
+> 
+> The last two lines of idpf_rxq_grps_free() are unchanged from the old
+> idpf_rxq_group_rel(). They still free through rsrc, not through the new
+> argument:
+> 
+> drivers/net/ethernet/intel/idpf/idpf_txrx.c:idpf_rxq_grps_free() {
+>      ...
+> 	kfree(rsrc->rxq_grps);
+> 	rsrc->rxq_grps = NULL;
+> }
 
-Ditto.
+I missed a hunk here when I was resolving a conflict so this correct and 
+I'll need to bring it back.
 
-> +		memset(key, 0, key_capacity);
-> =C2=A0		pr_err("hfs: Invalid key length: %u\n", key_len);
-> =C2=A0		return;
-> =C2=A0	}
-> diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
-> index 1ca1ee9f73..15520b2b15 100644
-> --- a/fs/hfs/brec.c
-> +++ b/fs/hfs/brec.c
-> @@ -138,7 +138,8 @@ int hfs_brec_insert(struct hfs_find_data *fd,
-> void *entry, u32 entry_len)
-> =C2=A0	 * at the start of the node and it is not the new node
-> =C2=A0	 */
-> =C2=A0	if (!rec && new_node !=3D node) {
-> -		hfs_bnode_read_key(node, fd->search_key, data_off +
-> size);
-> +		hfs_bnode_read_key(node, fd->search_key, data_off +
-> size,
-> +				=C2=A0=C2=A0 fd->key_capacity);
-> =C2=A0		hfs_brec_update_parent(fd);
-> =C2=A0	}
-> =C2=A0
-> @@ -156,7 +157,8 @@ int hfs_brec_insert(struct hfs_find_data *fd,
-> void *entry, u32 entry_len)
-> =C2=A0		entry_len =3D sizeof(cnid);
-> =C2=A0
-> =C2=A0		/* get index key */
-> -		hfs_bnode_read_key(new_node, fd->search_key, 14);
-> +		hfs_bnode_read_key(new_node, fd->search_key, 14,
-> +				=C2=A0=C2=A0 fd->key_capacity);
-> =C2=A0		__hfs_brec_find(fd->bnode, fd);
-> =C2=A0
-> =C2=A0		hfs_bnode_put(new_node);
-> @@ -458,7 +460,8 @@ static int hfs_brec_update_parent(struct
-> hfs_find_data *fd)
-> =C2=A0		}
-> =C2=A0		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
-> =C2=A0		/* create index key and entry */
-> -		hfs_bnode_read_key(new_node, fd->search_key, 14);
-> +		hfs_bnode_read_key(new_node, fd->search_key, 14,
-> +				=C2=A0=C2=A0 fd->key_capacity);
-> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
-> =C2=A0
-> =C2=A0		__hfs_brec_find(fd->bnode, fd);
-> @@ -470,7 +473,8 @@ static int hfs_brec_update_parent(struct
-> hfs_find_data *fd)
-> =C2=A0			if (new_node =3D=3D node)
-> =C2=A0				goto out;
-> =C2=A0			/* restore search_key */
-> -			hfs_bnode_read_key(node, fd->search_key,
-> 14);
-> +			hfs_bnode_read_key(node, fd->search_key, 14,
-> +					=C2=A0=C2=A0 fd->key_capacity);
-> =C2=A0		}
-> =C2=A0		new_node =3D NULL;
-> =C2=A0	}
-> diff --git a/fs/hfs/btree.h b/fs/hfs/btree.h
-> index 1f703f2c53..b42c47b212 100644
-> --- a/fs/hfs/btree.h
-> +++ b/fs/hfs/btree.h
-> @@ -79,6 +79,7 @@ struct hfs_find_data {
-> =C2=A0	btree_key *search_key;
-> =C2=A0	struct hfs_btree *tree;
-> =C2=A0	struct hfs_bnode *bnode;
-> +	u32 key_capacity;
-> =C2=A0	int record;
-> =C2=A0	int keyoffset, keylength;
-> =C2=A0	int entryoffset, entrylength;
-> @@ -117,7 +118,8 @@ extern void hfs_bmap_free(struct hfs_bnode
-> *node);
-> =C2=A0extern void hfs_bnode_read(struct hfs_bnode *node, void *buf, u32
-> off, u32 len);
-> =C2=A0extern u16 hfs_bnode_read_u16(struct hfs_bnode *node, u32 off);
-> =C2=A0extern u8 hfs_bnode_read_u8(struct hfs_bnode *node, u32 off);
-> -extern void hfs_bnode_read_key(struct hfs_bnode *node, void *key,
-> u32 off);
-> +extern void hfs_bnode_read_key(struct hfs_bnode *node, void *key,
-> u32 off,
-> +			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 u32 key_capacity);
-> =C2=A0extern void hfs_bnode_write(struct hfs_bnode *node, void *buf, u32
-> off, u32 len);
-> =C2=A0extern void hfs_bnode_write_u16(struct hfs_bnode *node, u32 off, u1=
-6
-> data);
-> =C2=A0extern void hfs_bnode_write_u8(struct hfs_bnode *node, u32 off, u8
-> data);
+> By the time the helper runs here, rsrc->rxq_grps has already been set to
+> NULL under rxq_grps_lock, so this is kfree(NULL). The helper frees the
+> contents of each group through rxq_grps[i], but the array allocated by
+> kzalloc_objs() is never freed.
+> 
+> This path runs on every interface down, every soft reset (channel, ring,
+> MTU or GRO_HW changes) and every vport dealloc:
+> 
+> idpf_vport_stop()
+>    idpf_vport_queues_rel()
+>      idpf_vport_queue_grp_rel_all()
+>        idpf_rxq_group_rel()
+>          idpf_rxq_grps_free()
+> 
+> The error path in idpf_rxq_group_alloc() seems to have the same problem:
+> 
+> err_alloc:
+> 	idpf_rxq_grps_free(rsrc, rxq_grps);
+> 
+> Here rxq_grps was never published to rsrc->rxq_grps, so again only
+> kfree(NULL) runs. The err_out path in idpf_vport_queue_grp_alloc_all()
+> calls idpf_vport_queue_grp_rel_all(), but that does not free it either,
+> because idpf_rxq_group_rel() returns early when rsrc->rxq_grps is NULL.
+> 
+> Also, the helper's rsrc->rxq_grps = NULL store writes the protected pointer
+> without holding rxq_grps_lock. The new @rxq_grps_lock kernel-doc says the
+> lock serializes every transition of that pointer.
+> 
+> The same code is still there at the end of the series (73aecc14293f).
+> 
+> Should idpf_rxq_grps_free() end with kfree(rxq_grps) and leave
+> rsrc->rxq_grps alone?
+> 
+>> +}
+>> +
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/net/ethernet/intel/idpf/idpf_ptp.c b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+>> --- a/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+>> +++ b/drivers/net/ethernet/intel/idpf/idpf_ptp.c
+>> @@ -348,9 +348,11 @@ idpf_ptp_update_phctime_rxq_grp(const struct idpf_rxq_group *grp, bool split,
+>>   		}
+>>   	} else {
+>>   		for (i = 0; i < grp->splitq.num_rxq_sets; i++) {
+>> +			if (!grp->splitq.rxq_sets[i])
+>> +				continue;
+>> +
+>>   			rxq = &grp->splitq.rxq_sets[i]->rxq;
+>> -			if (rxq)
+>> -				WRITE_ONCE(rxq->cached_phc_time, systime);
+>> +			WRITE_ONCE(rxq->cached_phc_time, systime);
+>>   		}
+>>   	}
+>>   }
+> 
+> [Severity: Low]
+> Is the Fixes tag pointing at the right commit?
+> 
+> As far as I can tell, in 1a49cf814fe1 ("idpf: add Tx timestamp flows")
+> idpf_ptp_update_cached_phctime() only refreshed
+> adapter->ptp->cached_phc_time and adapter->ptp->cached_phc_jiffies. It
+> did not walk the vports and never touched rxq_grps.
+> 
+> The code this patch fixes seems to come from 494565a74502 ("idpf: add
+> support for Rx timestamping"). That commit added the
+> idpf_for_each_vport() loop that reads vport->dflt_qv_rsrc.rxq_grps.
+> It also added idpf_ptp_update_phctime_rxq_grp(), including the
+> always-true test on &grp->splitq.rxq_sets[i]->rxq.
+> 
+> This is going to net and will be picked up for stable. Should the
+> trailer be the following instead?
+> 
+> Fixes: 494565a74502 ("idpf: add support for Rx timestamping")
 
-Please, delete the comment. I am going to run xfstests for patchset.
+Will update to this Fixes: as well.
+
+pw-bot: cr
 
 Thanks,
-Slava.
+Tony
+
+> 
+> As it stands, stable trees that carry 1a49cf814fe1 but not the Rx
+> timestamping commit would be told they need this fix. They do not
+> contain the Rx queue walk at all, so the patch would not apply there.
+> 
+
