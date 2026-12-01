@@ -1,60 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796156912;
-	b=3373RtgKKHRoB1Jo95KEwk6FGxJzIP5/1hpNp2n0XNUlRHFpasCdr1vYV/S2Ksg6j70a
-	 5x13UAb/lDO8LsaHLHJajrVRhG91HGDdZADFgNQhszDY1ourwh6pBmIi1eB4Hp8n+lNyH
-	 WbbkbQYm+Cd8+/y5SSlEG1oI4iXcmiECz//Ec6QRi5s0si1DYj76F90F/8rZaBGEwHsm7
-	 k0g+dy6uNGI4gxX8biHn61xFA5d5uJ/0Tg8SsZM7qqjskFtTfhgJi4h+5/2QuS7C1Z+Dk
-	 jUD3t/b+QwsE/HOoWH1gIFT6XF6gW8NdzZ5GIO87kfK69hALOKMQSkdqDY9BmMI4h3w==
+	t=1796157008;
+	b=1r/DzSx6O9j8Iga7HXnAyMZGeul8PCpKgKEluTW7gkKkfr/kookHzFLTvFtH9tawu3+5
+	 zRilCPJHoTF9zhbxt8goBChcemNbsh1Prcq6bOCKcdx8/Mj453mDBWNvuylf6Nzvv49Jz
+	 FGqMJS54UX3UhgbUEW2xg2CG1kmqDRzqgWJwIAmIhpkJ5ynw+Xs7Jk1x0IFmENXKf4qgG
+	 iNk3THGFCkj1mlHhYarxiiIo4gAE/JAfbofOUQoGKO1X1WNXHyn7WuBK4sKyw7S3CJ3DB
+	 94v/MhDFH9d8NJsd2UoggDHpMWkEl8Cn2dMSKf1OzuSYqjPYyBnSCXWD8uusHIe6lgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796156912;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ijt6Yns5jgrTiRgkrNJggj/Me/XslD5EJ6Bjj9MuO9o=;
-	b=ZT9C1oL6+I0rRxYJEbVkHSF7qkQp/Z/oRf0meZ0Hl6tSY9ZMNGeDz2cNFiC4KsYnXCim
-	 kRv8+fiOFwNwTGPvuX1OLZqnVX/PwgCp+LYRnU0n/8wB+vOPXjdPzsQssW0b+tLWxmuyb
-	 6e+uXn6jJbqETDBlXhFAHwchKdUkdJhxtmw15U6/G+T21AS7KvV/SVdWPto5jFL5EcdFO
-	 JBvAGcfFGG99D65YPn+cEuFBhfIsesnQIO7Kcqgknn6ShbXle8giFOoXAB4wRzMB1bccw
-	 mDbyf5O9+U8TPjPzYb9v9Nnwg+cXmOxc+Ahd5l5HyW+eM9FQsYYmqtORHYQE+/TiUMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157008;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mLdv6E+L9nb/Whpt+kYh4jQBkIu+WUlw7tQdMe6ksWs=;
+	b=R4idRFSHD4EDY5ySn2ORcmRx8M/L6AR90lgmzbVfD04TcKhZvYzk8q5DVSj0ptrxmzRP
+	 ad46tblai/AZgC8hIiyUp2n72Ps5xrB/yngqzyF+3R3GcuvLKf9Xn9ymFQxmZiLMXfsil
+	 O2KVs3HUIF9Tbs9jf2zn5BX61Pt3nDZiJG1j6HW4AAj6XI9mF+2fTqXeOBcdtCAeDfniy
+	 tKKMWdI3bZ849mu7k0hXFt95jSDo6hUnWruQK++4PEsnQ2AEY+j0eYtzyIaLn0/NyEUek
+	 iSdpcpmEfr0FVl5gB7LyyMjk5E0Iseys1bYhWnedy1uLvwlyuKh+q8x5uvAMAgOyv9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XdJcyfOU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvtCoxHT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6741D606A320;
-	Tue,  1 Dec 2026 20:28:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78BDF606A31A;
+	Tue,  1 Dec 2026 20:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=XdJcyfOU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B23D01F00893;
-	Tue,  1 Dec 2026 20:28:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796156912;
-	bh=ijt6Yns5jgrTiRgkrNJggj/Me/XslD5EJ6Bjj9MuO9o=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=XdJcyfOUTXav8kIyIZrZ5d3BUd1BmmXwgZITLYNScWn0LHpi5a7RE37XMwLFd7fR8
-	 VJJlwyk7ujSWUZ5eJXqXlPRkkyLVr9o1lAD+DKOMmaXH+FYZ3rKXo4UV+ZILq2PKpL
-	 QfVbNYe7vhp8SkDb23iI6WCXwDxntgadbyThggJ4=
-Date: Tue, 1 Dec 2026 12:28:31 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>, Qi Zheng <qi.zheng@linux.dev>,
- muchun.song@linux.dev, osalvador@suse.de, azpijr@gmail.com,
- lance.yang@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, Qi
- Zheng <zhengqi.arch@bytedance.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/4] mm: gup: allow long-term pins of CMA-allocated
- HugeTLB folios
-Message-Id: <20261201122831.7ea6961660bd88cef8994fc6@linux-foundation.org>
-In-Reply-To: <3eb941b6-6cca-435b-9ff9-ad5aa044588c@kernel.org>
-References: <cover.1793850539.git.zhengqi.arch@bytedance.com>
-	<818fb0b4bbb234e4a2bd0552d61634f1a8431616.1793850539.git.zhengqi.arch@bytedance.com>
-	<aw6PjVj1Z78xpqnF@tiehlicka>
-	<a62c7f39-3638-4e2f-90ae-a8907c7938ea@kernel.org>
-	<aw6jtnFk2fZi99-H@tiehlicka>
-	<3eb941b6-6cca-435b-9ff9-ad5aa044588c@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvtCoxHT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE611F00897;
+	Tue,  1 Dec 2026 20:30:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796157008;
+	bh=mLdv6E+L9nb/Whpt+kYh4jQBkIu+WUlw7tQdMe6ksWs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=BvtCoxHTklsNiAonbkos5u9Kuz1LpsVS9GgDd6Ao7+ULQJShbnZ1OB/sIxiVD+30K
+	 Mw/Rxp6Gi4oyrOJRAV1HD2IPZU+hxrEXhkflz4/+ynuPEswwtXg1OAtTxph2TeXszr
+	 pjntlLRys2m5imn3NN8IxQ3MIGEDKOJ/4D4YXzICNwY8ZpxP022nKc/hDMfkuI3XbK
+	 Gxv8MN5MTbBI3ws2CDiU2SAwuKKyUKqoHPcovABmbMCXLme7jMVAUxZ9tFSY5uhdn1
+	 N7K5ZbHyWif/0x372I1SBgwU3KseQ5L5UyvXpEgfQanvj8w46Vlj7Imf1Ir1k6kcxQ
+	 ahr2VIjGoujVw==
+Message-ID: <bbf6a96c-eab8-4902-883c-08ce9eeda47c@kernel.org>
+Date: Tue, 1 Dec 2026 14:30:06 -0600
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,53 +50,57 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when HOST_BUSY
+ is stuck
+Content-Language: en-US
+To: =?UTF-8?Q?Yannick_Vo=C3=9Fen?= <Y.Vossen@beckhoff.com>,
+ Jean Delvare <jdelvare@suse.com>, Andi Shyti <andi.shyti@kernel.org>
+Cc: "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+References: <20261130-piix4-fch-reset-v1-1-b19497ed5514@beckhoff.com>
+ <7a7e8d26-6f3d-4b79-ade0-f68ab447fb17@kernel.org>
+ <8db7978c30414489894930948e438a36@beckhoff.com>
+From: Mario Limonciello <superm1@kernel.org>
+In-Reply-To: <8db7978c30414489894930948e438a36@beckhoff.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, 1 Dec 2026 11:50:01 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
-
-> On 12/1/26 11:38, Michal Hocko wrote:
-> > On Tue 01-12-26 10:26:03, David Hildenbrand wrote:
-> >> On 12/1/26 10:12, Michal Hocko wrote:
-> >>>
-> >>> Sorry to chime in this late but I just learned about this change
-> >>> recently. I have to say I am quite surprised that long term pins
-> >>> failed on their own cmas. Is there any actual usecase to require those
-> >>> to work out there?
-> >>>
-> >>> I have no objections to the patch but I want to learn about why nobody
-> >>> cared until just now.
-> >>
-> >> I previously had reports from people using hugetlb_cma for backing VMs and just
-> >> wanting to use vfio for device-passthrough.
-> > 
-> > OK, so there is an explicit request behind that. So probably good to
-> > have that mentioned in the changelog so that we have that for future
-> > reference.
+On 12/1/26 06:54, Yannick Voßen wrote:
+> Mario Limonciello wrote:
+>> I'll pose what I hope is the obvious question - why are there two
+>> masters on the same bus in this design?  And do you have full
+>> control of the second master?
 > 
-> I remember a discussion at LPC about that, where people also raised the demand
-> for PMD allocations from hugetlb areas [2], which apparently in combination
-> makes that easier to hit for some workloads.
+> The second master is a microcontroller on our power supply module. It
+> is a slave to the host, but it also talks to a battery on the same
+> bus, so it becomes a master for those transfers. It runs our own
+> firmware, so yes, we have full control over it.
 > 
-> Yes, we should highlight that in the commit message.
+>> Is that master following the arbitration rules mentioned in the
+>> SMBUS spec (https://www.smbus.org/specs/smbus20.pdf section 4.3.2)?
+> 
+> Not 100%, thanks for the pointer. We will go through the firmware and
+> try making it fully SMBus compliant, then run a long-term test and let you
+> know whether the hang still shows up.
 
-I did this to the changelog:
+Sounds good.
 
---- a/txt/mm-gup-allow-long-term-pins-of-cma-allocated-hugetlb-folios.txt
-+++ b/txt/mm-gup-allow-long-term-pins-of-cma-allocated-hugetlb-folios.txt
-@@ -12,6 +12,10 @@ through HPG_cma.  Allow them to be pinned even in ZONE_MOVABLE, since
- memory blocks overlapping boot-time CMA areas cannot be offlined. 
- Ordinary movable allocations that borrow CMA memory remain unpinnable.
- 
-+One use case is VMs backed by hugetlb_cma whose users want VFIO device
-+passthrough. VFIO needs long-term pins of guest memory; currently those
-+pins can fail or unnecessarily migrate the HugeTLB folios out of CMA.
-+
- Link: https://patch.msgid.link/295af6601ce79f2c2b3dc4352a3279f0e6ac513e.1794907279.git.zhengqi.arch@bytedance.com
- Fixes: cf11e85fc08c ("mm: hugetlb: optionally allocate gigantic hugepages using cma")
- Signed-off-by: Qi Zheng <zhengqi.arch@bytedance.com>
+> 
+> Even so, the host controller should not end up in a state it can only
+> leave by rebooting, even if a second master misbehaves. If our
+> suspicion is right, the FCH sees a collision on the bus, but instead
+> of aborting the transfer it stays HOST_BUSY until reboot. The patch
+> only adds a way to recover from that state.
+> 
+> Would you prefer this recovery as a quirk, e.g. DMI-matched and
+> limited to affected boards, instead of enabling it for all KERNCZ FCH
+> controllers? I'm happy to rework the patch either way.
+> 
+IMO -
 
-
-> [2] https://lkml.kernel.org/r/cover.1792651104.git.zhengqi.arch@bytedance.com
-
+Let's wait until you have your microcontroller firmware fully compliant 
+and then decide whether to adopt tech debt and what form it looks like.
