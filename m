@@ -1,49 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796110309;
-	b=K07L+6jncluJxqeRXX/q0eJOKG9KQkYMpru3Bx9qijtG4310jfQnlDCogW1RVqDJubP1
-	 T2ApFzYiMueym0sd+AM2Jx8viCei5mvvDasCEv8qzGrSrwx6aUWtZrv1J5aZI2pF0Bvs5
-	 J2nsMo2W3GtEbT8wmuRclow3irXieCX56ozKamJtSGsX7frCcduPgX1oZiUv5z92QWnCT
-	 yq/pZj6UtdyB9f0HuperFdTWyBQFQEoMkNRHx4z5U+OD3ZVNDtzQVPu+cwkdk7+4yhc1J
-	 E71Bm2DCKMa0fuWQ5VYOCxypI23vcFA5Gn+DgwV+t5jtWargFtYRjais6HAER8NIEOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110309;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Ycu0aNX/TRiNgNWpBEMWh1FxhAUM7SO9MfCbfbcGLzk=;
-	b=ipjMq068CUrtQMddsyyj/ktMXBYmsj3xMqeAA3euUpfzGNylvPhA4MGyh5yxHAhss/WL
-	 BBI6zAT1Pom0U6aT8Q6QTAaDkOx7MdXDOLHCRC9yUVY6iHUr9q701fs/gyxUJLo+MtQHK
-	 eTMPkGKSFpep7MZOFmjZwBz4lJaRED6jJfPt693/XpwlVvlUEi81OdAFzynZRgBE8yQkE
-	 I9Mj9NWlHEHScmI/en4K/4idRvATCJAIe76Nen1ml2Zq44NCjzjrOvMSe3zg002OLJWpb
-	 wqvrzjl2e9TB4p5UwIu2hW3/HMOoMrtAREOy0ZxmldK9jUx9nZpWJpkBbpVuKd4sTJw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ttz8Hqdp;
-	arc=none smtp.remote-ip=115.124.30.97
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796110444;
+	b=p73ZHkVvyjW4gs1U9wSqQeRtAoEEwbb4OudJeOUb7wBeqABzBwAxK7uhZOdcjGNr3C0y
+	 l7r/MKCXjy+TKnVaZRa5l3S0Pac70w6mDM7JdgVs0FMzHzJ9lhlNplYGSMbZKiYLib7il
+	 vE/CRH6UIrwKDBFntJtxH0TBeo9xwrIlqJlU0QeipiGVdqIP0faSYxA0iYxI0oiwCqcap
+	 EocgsWfhJqs25G7DESTSZuMxXrRx9yrqAeCPMlAHxYCgsGvuu/M5LWjR1oR6JvS9WzCvK
+	 hQhyKZe4JCkMRk2xJg5Sf8fYTMyGPmL7eCgJWwVdTv4yCX7iVdo05OKXO4kexE9imeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110444;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DJ+Ys76y5h6I8yIdhZq5p8BnJFObqHG2mKKZ2oa1AoE=;
+	b=BfdvBSQaxFCrakrDAZK0vo5HSXFfHNGKZziRJ+DukqOJdiSqQbx6Mj6Js+3dkAW+MzR3
+	 C8brgebRAoBdnM1uU6IZnQE1WGj1GhOQUS3gDeZUvJgchHvNZozu4D59vwr9DO4piX8mo
+	 B0j+4zrHRMHOSW1ilOe8R6yqZMnMjQmJxdk9PzyKgpqRaU0ro2g1Z7I04IpwWxAJYD/hG
+	 kxhzayytkDZ7nbND/fF/68eIfpwCFSj0IUiZIXDPHwv4UH0InkBgN6iodgS9/zoJQKjoE
+	 PVTJ71UVsth4MTpC0VsKsbsxGz50bKoszgfTrKzdYuR7/EgiqY3728xX74gcnl+NY7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H86YrGM3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5ED606A33A;
+	Tue,  1 Dec 2026 07:34:04 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H86YrGM3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796110444;
+	b=wjUvg6gcJSrta+0Bs0SsvlmH/+vLjGiUNUuF6G7Z8YaL6joF5tZPjcu/xWPcsMM6Hdsa
+	 YH+OVeII5Ca8BIQBYc8NzLanLxxpkQOTqm/PprQGrvzWjCKo5WELXn5usJ1DWOc4PsfaQ
+	 nnmms29nSokwzjSmsnDfTZjnaklR4IlGv5LvOfMPyYrqMoRnIEmRK0JzKJOowCFGvUioK
+	 xpXfns8S+5woc1pHnTfFlqSXCI1Yfqsd5amlZyvQgPQ27mg29GN8VKztAYY4lxQ5Xobs/
+	 AWXE7QPD/PQ4kwD2nnaD8j+D/+mvlMXBHLBQmxyd3MnqKsRqqhA7Ix65ZfE6YNn2/ig==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796110444;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=DJ+Ys76y5h6I8yIdhZq5p8BnJFObqHG2mKKZ2oa1AoE=;
+	b=FgRnl0l/R0B/R9dOXbyHFsnEzeuLppuUlXuTbIbwEOniehIzbVdv5s+1vH1VhcNGRIfJ
+	 SZdmZqTWpweKtO9MaQdBjbDeea6DsFCQbbLpwMnQAOBXItIBoJuI6eP9UrJo8bCGfNE3T
+	 ReOY5Fjp1hvRtMhCXnWb5fedeYxunwzLWCdtpDJlqGAJ4StKFhG+Hw9UaXjskbNWdDTRs
+	 2LUBt5gQ1BQv/vsQ8SMc/09xyDAEpWE7cctrrXrD9ziCTIMG8RAMRTLGWzM4uR0M8poAl
+	 ucA/I2VefjJdDBznkY4RvQqTVswpIuI6tMmgBNPBghlGetx2iA6DT9J3adUg7o2tS9A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B7B7606A690
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 07:31:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B7B7606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ttz8Hqdp
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796110303; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=Ycu0aNX/TRiNgNWpBEMWh1FxhAUM7SO9MfCbfbcGLzk=;
-	b=ttz8HqdpNaITowYzJAxB7CY0Iq7c04nZruBuee/lJ+lErixCWvDKnagjVbcSE/4snCvGOUcNCywuXT7kUQn1S66UbaZF0o3TuVqkZZagSyEltn/MLvNikLqZxXHjW08fWx/XCMwERqWQKG4JQvjrd78EpnkWcPt69rbrpMZLGxE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XFwRHs3_1796110301;
-Received: from 30.74.144.135(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XFwRHs3_1796110301 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 15:31:42 +0800
-Message-ID: <908d52b3-07d0-4977-91c3-cf63ec073489@linux.alibaba.com>
-Date: Tue, 1 Dec 2026 15:31:40 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id C9C581F000C1;
+	Tue,  1 Dec 2026 07:34:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796110444;
+	bh=DJ+Ys76y5h6I8yIdhZq5p8BnJFObqHG2mKKZ2oa1AoE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=H86YrGM32ZtQR7ZqKHQvBSSnG/RKRkajjMm9mdLCAc/p1aSaE60pPyZWS6M1dYUjh
+	 e11/ExQqam7imYOeROmkhRi44Eifq/+uvb16oIRqKHy6aM22QYw8yFk2sdMVhyi5G8
+	 4ntobHwT/Ud8/dSwfDqKmoaqb3+zyrAYMwf4oLzmQi7c/vNcawHTSNFsOoU9qzqXLg
+	 UE1LevgXET1Vl+hu7qGumk8HAmfpHeBX7VAEwaeuuPg6P+l1Xnv+yaPK0Z7uyRW6LN
+	 D1F2eXUASGg9unpnhQdbiDJ82vEor7i8WShIRyGiD7xx8X6eiMjN+43TW1pbes5Wis
+	 7NRGIgrSmdmew==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2CE7F4EC3C;
+	Tue,  1 Dec 2026 07:34:02 +0000 (UTC)
+From: Athira Palliprath via B4 Relay <devnull+palliprath.chromium.org@kernel.org>
+Date: Tue, 01 Dec 2026 07:33:58 +0000
+Subject: [PATCH v2] mmc: sdhci-pci-gli: GL9763E: Fix LPM ordering and
+ restore hw settings on resume
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,49 +83,192 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm: vmscan: fix inverted free page check in
- allow_direct_reclaim()
-To: Zelin Deng <zelin.deng@linux.alibaba.com>, linux-mm@kvack.org,
- Andrew Morton <akpm@linux-foundation.org>,
- "hannes@cmpxchg.org >> Johannes Weiner" <hannes@cmpxchg.org>,
- Kairui Song <kasong@tencent.com>
-Cc: stable@vger.kernel.org, Qi Zheng <qi.zheng@linux.dev>,
- Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
- Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>
-References: <20261130064652.184634-1-zelin.deng@linux.alibaba.com>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261130064652.184634-1-zelin.deng@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-gl9763e-lpm-ordering-v2-1-85e6bfac7f62@chromium.org>
+X-B4-Tracking: v=1; b=H4sIAGZ4DmsC/4WNTQ6CMBBGr0JmbY1T5aeuvIdhIe1QJgFKpko0p
+ He3cgGX70ve+zaIJEwRrsUGQitHDnMGfSjADo/Zk2KXGfRJV4i6Un40dXUmNS6TCuKyPXtlXVk
+ aNH1jrYasLkI9v/fsvc08cHwG+ewvK/7WP8EVFaoaLWF3Idc15mYHCRO/pmMQD21K6QuFVdt3u
+ wAAAA==
+X-Change-ID: 20261126-gl9763e-lpm-ordering-cd55919f8cc2
+To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
+Cc: linux-mmc@vger.kernel.org, 
+ Victor Shih <victor.shih@genesyslogic.com.tw>, 
+ Ben Chuang <ben.chuang@genesyslogic.com.tw>, 
+ Sven van Ashbrook <svenva@chromium.org>, Tomasz Figa <tfiga@chromium.org>, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Athira Palliprath <palliprath@chromium.org>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796110441; l=5639;
+ i=palliprath@chromium.org; h=from:subject:message-id;
+ bh=gMIYpQDU6ivmc0g1/TexZyA30GTV8PG/yXa/urssUQs=;
+ b=XDgqGDpiO04/762b45I/5mo/y2yygU+4gx/fc7PWHkyLqWR4+1y0tgT4oOjvZjR1r75qcrjro
+ rr7rXGWRZihA2E4H4CYP0zWjnuZInicmY9VK3st//Qgq6euyvYV/prf
+X-Developer-Key: i=palliprath@chromium.org; a=ed25519;
+ pk=tumKET4w5oWCmHTf0TugEzwRThbeZ+jP/wMfBOM/w9U=
+X-Endpoint-Received: by B4 Relay for palliprath@chromium.org/default with
+ auth_id=1651
+X-Original-From: Athira Palliprath <palliprath@chromium.org>
+Reply-To: palliprath@chromium.org
 Content-Transfer-Encoding: 7bit
 
-CC more relevant people
+From: Athira Palliprath <palliprath@chromium.org>
 
-On 11/30/26 2:46 PM, Zelin Deng wrote:
-> Commit 4bd22a7ae574 ("mm: fix duplicate accounting of free pages in
-> should_reclaim_retry()") removed the free-page fallback from
-> zone_reclaimable_pages() and added an explicit check in
-> allow_direct_reclaim().
-> 
-> Before that change, allow_direct_reclaim() skipped a zone only when it had
-> neither reclaimable nor free pages. The new check was inverted: it skips a
-> zone when it has no reclaimable pages but does have free pages. It also
-> keeps a zone that has neither, adding its watermark without adding any free
-> pages.
-> 
-> As a result, allow_direct_reclaim() can keep returning false and leave
-> direct reclaimers throttled even though free pages are available.
-> 
-> Negate the free-page test to restore the previous behavior while keeping
-> free pages out of zone_reclaimable_pages().
-> 
-> Fixes: 4bd22a7ae574 ("mm: fix duplicate accounting of free pages in should_reclaim_retry()")
-> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Zelin Deng <zelin.deng@linux.alibaba.com>
-> ---
+In gl9763e_runtime_suspend() and gl9763e_suspend(), LPM negotiation is
+currently enabled before SDHCI/CQHCI MMIO register accesses finish, and
+in gl9763e_runtime_resume() and gl9763e_resume(), SDHCI/CQHCI MMIO
+registers are accessed before LPM negotiation is disabled. Because the
+GL9763E has known hardware ASPM/L1 exit and replay-timer issues when
+accessed while L1 negotiation is enabled, this ordering allows the
+controller to enter L1 mid-transition and become inaccessible (0xffffffff
+MMIO reads).
 
-The fix looks good to me.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+In addition, gl9763e_hw_setting() (which programs AXI_REQ, L1DLY,
+HS400_RXDLY, and masks the AER replay timer timeout) is only executed
+during probe and is not restored after D3cold or a controller reset.
+
+Fix the ordering so LPM negotiation is disabled (and gl9763e_hw_setting()
+is re-applied) before touching SDHCI/CQHCI MMIO on resume, and LPM
+negotiation is re-enabled only after MMIO accesses complete on suspend.
+
+Fixes: f9e5b33934ce ("mmc: host: Improve I/O read/write performance for GL9763E")
+Fixes: 1202d617e3d0 ("mmc: sdhci-pci-gli: fix LPM negotiation so x86/S0ix SoCs can suspend")
+Fixes: 340be332e420 ("mmc: sdhci-pci-gli: GL9763e: Mask the replay timer timeout of AER")
+Cc: stable@vger.kernel.org
+Signed-off-by: Athira Palliprath <palliprath@chromium.org>
+---
+Changes in v2:
+- Disable LPM negotiation before calling gl9763e_hw_setting() in both
+  gl9763e_runtime_resume() and gl9763e_resume() so vendor config registers
+  (such as L1DLY) are not modified while LPM negotiation is enabled.
+- Read back SDHCI_CLOCK_CONTROL in gl9763e_runtime_suspend() to flush the
+  posted MMIO write before enabling LPM negotiation.
+- Link to v1: https://lore.kernel.org/r/20261126-gl9763e-lpm-ordering-v1-1-71ce1b4edb89@chromium.org
+---
+ drivers/mmc/host/sdhci-pci-gli.c | 58 +++++++++++++++++++++-------------------
+ 1 file changed, 30 insertions(+), 28 deletions(-)
+
+diff --git a/drivers/mmc/host/sdhci-pci-gli.c b/drivers/mmc/host/sdhci-pci-gli.c
+index 66452ed8c..5e62d3762 100644
+--- a/drivers/mmc/host/sdhci-pci-gli.c
++++ b/drivers/mmc/host/sdhci-pci-gli.c
+@@ -1880,12 +1880,14 @@ static int gl9763e_runtime_suspend(struct sdhci_pci_chip *chip)
+ 	struct sdhci_host *host = slot->host;
+ 	u16 clock;
+ 
+-	/* Enable LPM negotiation to allow entering L1 state */
+-	gl9763e_set_low_power_negotiation(slot, true);
+-
+ 	clock = sdhci_readw(host, SDHCI_CLOCK_CONTROL);
+ 	clock &= ~(SDHCI_CLOCK_PLL_EN | SDHCI_CLOCK_CARD_EN);
+ 	sdhci_writew(host, clock, SDHCI_CLOCK_CONTROL);
++	/* Flush the posted MMIO write before enabling LPM negotiation. */
++	sdhci_readw(host, SDHCI_CLOCK_CONTROL);
++
++	/* Enable LPM negotiation only after SDHCI MMIO accesses complete. */
++	gl9763e_set_low_power_negotiation(slot, true);
+ 
+ 	return 0;
+ }
+@@ -1896,6 +1898,13 @@ static int gl9763e_runtime_resume(struct sdhci_pci_chip *chip)
+ 	struct sdhci_host *host = slot->host;
+ 	u16 clock;
+ 
++	/*
++	 * Disable LPM negotiation and restore vendor PCI settings (lost across
++	 * D3cold/reset) before touching SDHCI MMIO registers.
++	 */
++	gl9763e_set_low_power_negotiation(slot, false);
++	gl9763e_hw_setting(slot);
++
+ 	if (host->mmc->ios.power_mode != MMC_POWER_ON)
+ 		return 0;
+ 
+@@ -1916,9 +1925,6 @@ static int gl9763e_runtime_resume(struct sdhci_pci_chip *chip)
+ 	clock |= SDHCI_CLOCK_CARD_EN;
+ 	sdhci_writew(host, clock, SDHCI_CLOCK_CONTROL);
+ 
+-	/* Disable LPM negotiation to avoid entering L1 state. */
+-	gl9763e_set_low_power_negotiation(slot, false);
+-
+ 	return 0;
+ }
+ #endif
+@@ -1939,21 +1945,19 @@ static int gl9763e_resume(struct sdhci_pci_chip *chip)
+ 	struct sdhci_pci_slot *slot = chip->slots[0];
+ 	int ret;
+ 
+-	ret = sdhci_pci_gli_resume(chip);
+-	if (ret)
+-		return ret;
+-
+-	ret = cqhci_resume(slot->host->mmc);
+-	if (ret)
+-		return ret;
+-
+ 	/*
+-	 * Disable LPM negotiation to bring device back in sync
+-	 * with its runtime_pm state.
++	 * Disable LPM negotiation and restore vendor PCI config settings
++	 * (AXI_REQ, L1DLY, HS400_RXDLY, AER replay-timer-timeout mask) lost
++	 * across D3cold/reset before touching SDHCI/CQHCI MMIO registers.
+ 	 */
+ 	gl9763e_set_low_power_negotiation(slot, false);
++	gl9763e_hw_setting(slot);
+ 
+-	return 0;
++	ret = sdhci_pci_gli_resume(chip);
++	if (ret)
++		return ret;
++
++	return cqhci_resume(slot->host->mmc);
+ }
+ 
+ static int gl9763e_suspend(struct sdhci_pci_chip *chip)
+@@ -1961,28 +1965,26 @@ static int gl9763e_suspend(struct sdhci_pci_chip *chip)
+ 	struct sdhci_pci_slot *slot = chip->slots[0];
+ 	int ret;
+ 
+-	/*
+-	 * Certain SoCs can suspend only with the bus in low-
+-	 * power state, notably x86 SoCs when using S0ix.
+-	 * Re-enable LPM negotiation to allow entering L1 state
+-	 * and entering system suspend.
+-	 */
+-	gl9763e_set_low_power_negotiation(slot, true);
+-
+ 	ret = cqhci_suspend(slot->host->mmc);
+ 	if (ret)
+-		goto err_suspend;
++		return ret;
+ 
+ 	ret = sdhci_suspend_host(slot->host);
+ 	if (ret)
+ 		goto err_suspend_host;
+ 
++	/*
++	 * Certain SoCs can suspend only with the bus in low-
++	 * power state, notably x86 SoCs when using S0ix.
++	 * Re-enable LPM negotiation to allow entering L1 state
++	 * only after CQHCI/SDHCI MMIO suspend accesses finish.
++	 */
++	gl9763e_set_low_power_negotiation(slot, true);
++
+ 	return 0;
+ 
+ err_suspend_host:
+ 	cqhci_resume(slot->host->mmc);
+-err_suspend:
+-	gl9763e_set_low_power_negotiation(slot, false);
+ 	return ret;
+ }
+ #endif
+
+---
+base-commit: d2616724e01132376c78872b8324f38659af9f28
+change-id: 20261126-gl9763e-lpm-ordering-cd55919f8cc2
+
+Best regards,
+-- 
+Athira Palliprath <palliprath@chromium.org>
+
+
