@@ -1,79 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796119063;
-	b=ncV1tELHHk6Dzbun5gcbsdljFeUxymBn8kzZk71Bp+EznoUx0FtpHAbphYl4DcxmX575
-	 Me2cugcZoij1igiUIAF9tQ3cvTYzaSiCZgA/i2iqhhY23P4U9whIqNQBBv9ymJOwkewwV
-	 lknjBJJiQzS1DFlIdYCqcOQQpLtqoaA6c0p60Y05dCo1SMBwmEEonb1MDxySE/0p3Hz+P
-	 2vrLNsstT3upJRySc0IvKyNwXlAcaMYOV/1sVk/Ktb2xOgpiepJRGogRF24L7dnfg5zt8
-	 hBcqCwqT7u5MqjAW0ZVKgbKcNgFyJqtc38vp5qU90i5Zsx3qwxpwev1LXCAl21FxP2Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119063;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8YvNODrt4+xuW1kAXdKXb5RceDTCSvK2z0vF/0ZMEZs=;
-	b=oQ98m9/HIuYuQWFSHlRaw3KHKMm2yXZx5HTCiBcFR5drXRems2mCDHMHfbiiYGbAmouY
-	 D3wVu74HWOUOOCdNjKSEWEMn6lIMVrRtWYeIM71DWNYMhsa9mD38UoofaXJ5LzJKfuYeZ
-	 xFxizdPxrEXHdD+Wchoe+QUPdZONhLKy0So2Rvyk+1fdfOw4+GqUv7Vz+nqUXd7Xmjahy
-	 ylDK1IOEDoHJr6w1PKdIZYlyemUiDvF14KWbaQwWo5vjbaDIZOQ/4Gn/98Wv7Q2C6K9Vl
-	 D7LX0oPMFtcXtbyPOWOsbxkNPkxgbquuO5FZWJyyHpIIZ3TB6vKSywkGLGnJyD/yumw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0p7dg1n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D0BB606A320;
-	Tue,  1 Dec 2026 09:57:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h0p7dg1n
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796119063;
-	b=DUn/JKz/Owh8UNZV1iqI0slKha8iaNuFPQBdHDszMT4i0IXMPtM2zabdCmNXkImg+5yp
-	 YxtsGBg/5c24taU5XIFdfj5mVPH1cXJural7Zcn2xc4L84lCODUWVl9cqKl3QQMofxJkP
-	 +DAD1aLlaeiCQpfxmHI7dTyFCAlcDDZOU+eUB/sspiTNMR0C4h2e66xQfPyZnWjQFovXB
-	 awt0jDeM6w874KO8f5AfI8HUCogD0+D/FrUNRTP7lfoQiSF+D/BOqAL8wULq+D5MAZzLV
-	 srEXJnJOxCtZuOpPcqtpGEcCh7YL1FCuwz7sqF7xrQ4qM+OUz0kHBjW7D5pF9T6Czjw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796119063;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8YvNODrt4+xuW1kAXdKXb5RceDTCSvK2z0vF/0ZMEZs=;
-	b=RPDI0xx5BSMBI/sz90HRu5k02pXHIgsCPREgQwhvvt6ILkr+vaJzHwk/FQEFz7RPSrUl
-	 BtY7Rlf24KnzAQFCrqFUXn5FnvlbXVo/rwojluInssExP27fxtdaDYnvxrBe4Um6S9fYV
-	 e2Cfod42/PTEyzDEbtceHds/ApJMT6heX+qdIpVGOrM81bDIRoAXRPLnHmjCaJG0X+rpr
-	 ig/QOZfduM0Nigij2NdxmmWLwaAL1SAsyaT6b42amroMz+4EKY3ZT3Vsh9BlwHwB5kPre
-	 SY+ItEUV9YTem3vREeQU/k0fauJVr0BnpMfDCgP8vRPqpmItiSRxac5uixFg6nCtYsQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796119691;
+	b=2e3oHhO/X9XleWzMP2lFroDpCbgBA2jnuErOxboOu2iFDq3IPWBoXjQKk6728DM5dO80
+	 +fG6pKrwqTy11tqiX9XnlqnxGK10wdzPvznmWoxV0eDvB2C2RzNcaJfL8Bcav57OfDjRp
+	 bZo0Yk5120Lsj7fxgu6wXk5uFlnoQd+V/CGsSE0q7eLB36SePFJWCerSLGh8SPhgYaXFi
+	 Onw53wtncaCTSw33Xg50rHgQGtkaaPt7Ynl7dIc7jYEaWWcpdogGFSDJv1HFFUCVlpmb+
+	 GHeAQzDMOCoHZRx9jPLwEPPB3EVIDyjyMAR16I5OSWXA9p8pPk0H8K7NzK9QeMqL4MQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119691;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=skIw02cxn1ZGBMbM2CQEN1KwPpUezLjlaB70ATYsn9U=;
+	b=ja+aiKh6SvnJyMWm5O4bUyTzL+r6tmJBmNWIRfhwUHyZZi3au+fZgxCVyJac1h43ODs3
+	 MhFpw/oOD1blRnQnv2snaPC/eKnfoL8BFcxZfPlcgkcOYiC+rNm77yt9xHswx20tnf2KT
+	 HcjDdAvgxBrqGDRyCOaFBgalAASV63u3OF81ZOJxGaPpsW7dsysCfHMDXqYc7EkK3+ZWA
+	 /z8HrnmL/cpEuEtz56zSCi1UH2fvbLxJTazUxTwDoGpecacIHwrbf67k31gLkVpCopNuO
+	 Ck3MHutLgRlUMcT3fZ68K56LHQ+InGZxf24ZPz4HeaXuCSlptNfi0V+1cNvzM1jM2cQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="a/B9YU52";
+	arc=none smtp.remote-ip=209.85.128.70
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C3AB51F00897;
-	Tue,  1 Dec 2026 09:57:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796119063;
-	bh=8YvNODrt4+xuW1kAXdKXb5RceDTCSvK2z0vF/0ZMEZs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=h0p7dg1nhKQryR2Lv+IHisIGBtj5bYNj9coRuRT3c+G2SjU/7OWgMYGPOX/lyyrm8
-	 QGqjvK3RXBlHzoxgjjR7vxaclkciqhvTJdVDjRY+pgVLp4N/cJrFpS6X8xLNUM9S8u
-	 T8Nm/pqreonGqAqAarUV03Eaw3lH+q180c9sNzZW9bOLgu+NPe2oUF+U1ghsxvgHGj
-	 f3bsF6HLdj21pZkdb4D5vgaAdzW7Vg5fpP5BBh1VKiTk/vMpGcwp9eRp+S128jrffN
-	 GJmdzg3THTaJvVu/wbShUKv/8i8M17NW1xz6bdHoj75KbnVg6+JywegbHhaqypqa8L
-	 8TVh9s9KvAPxQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5215E4ECC8;
-	Tue,  1 Dec 2026 09:57:42 +0000 (UTC)
-From: Mateo Amado Ares via B4 Relay <devnull+mateoamadoares.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 10:57:42 +0100
-Subject: [PATCH v3] media: amd: isp4: keep the subdev format when a stream
- stops
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEACB606A32A
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 10:08:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEACB606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=a/B9YU52
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4b764ffc014so97389405e9.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 02:08:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796119688; x=1796724488; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=skIw02cxn1ZGBMbM2CQEN1KwPpUezLjlaB70ATYsn9U=;
+        b=a/B9YU52NuugxHXcz9s+Yd0ZghHe/FiSPrQTXXRh63Nf/e1jaM+gEjcoiwCWJD8cHu
+         6/m8KMkd+wkITeKIK2YbxWTDY1VbVzCwUhIzCYnDXK96b53sDXwYJws8W0FtYKoQr+bV
+         aNE3jE46ucpdJemfCGWtW+97ESrAjla9eQxgF/Xp9z4nrVkQfSt/5xu36PII9oQuktb0
+         16/QR0U70Xd7DP/Hns4/SKmpmsEFVOBWzI9Z7OxE8Al1zPhSWWkZT4uRjYr5oolSzitv
+         aG8np35Fcd6b1/LDgZfT9NJmUU9i131BRq522zXAXSzaatobbfNDr00sYCTJ8PcRBoYg
+         pREA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796119688; x=1796724488;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=skIw02cxn1ZGBMbM2CQEN1KwPpUezLjlaB70ATYsn9U=;
+        b=Zc1krqPyIFBobi/cD29Ewfn5oIS4gUGPInGReI+ac2aoDbPCui84Ymqlw2tDxD16RO
+         U1fTBekqAIyasPiXKR9fwj6arc8EiFcDHZgOzkvqjEexy1tB5HGFaSkJebWrwZdd5qMH
+         nb1/50+RmIGyRcI3OYBPpgzsSFt+brpVrkzytHatUrUIyvDtDcgmcUNwpfz58BYchx3Q
+         VY/AnujyNZ1Yhf3AwSp4XVDNN73adIyobVt8pIM1GUNqK5qKX4DUTVipUb4fPeNPyizL
+         UZEBbPVDx9n60aX65pHaaZGhq5Ez6M51HHojo45d6s8UcIIkDxjoic3CpkFW3HoRFB7V
+         oHWg==
+X-Gm-Message-State: APuU4Z9gZ5/jtVm+Sd5lZQQ9ngU5YKVRL+xXb/nbSmyeXIvg+rbthgnl
+	T7PoZmbb6dsd1q0Sb9nB9lje51oDM/YSIL1q/oIaMswDx3yAIBENtnmT7zTY6Y+xgCRDX/LtfCj
+	rD2vJJpVtOiWGRkEJwgI52Z7nor3v8FVPUdwDfBdx2gGzbY7PSG4t6oWum1kCt79fh+MP0VZvWT
+	QUi7IKDYLPZXj/4DXPx9iFHXHckcp0K68eI4APsRnotUfvsaY=
+X-Received: from wmlc12.prod.google.com ([2002:a7b:c84c:0:b0:4bb:b1a5:d091])
+ (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:600c:4e0e:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bb88938dc9mr762975405e9.31.1796119688208;
+ Tue, 01 Dec 2026 02:08:08 -0800 (PST)
+Date: Tue,  1 Dec 2026 10:08:07 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,122 +75,147 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-isp4-start-stream-deadlock-v3-1-21b41d0448d7@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42QzU7EIBSFX6VhLRMuBUobY+Y9jAsolxl0+iMwj
- WYy7y5tF7pSNyQnufm+w7mRhDFgIl11IxGXkMI0llA/VKQ/m/GENLiSCWdcAdSMhjQLmrKJubw
- RzUAdGneZ+jfKNAoODi1oIAUwR/ThY4M/v+w5Xe0r9nklrhfnkPIUPzf7Auvdv0QLUEZb66VRS
- jTo2+NpMOFy6KeBrKKFf6M4g19RnAJtUEmBGpCL+ifqvpeO+H4tw+T9J2TAlMw2TFc9bg7G9R9
- 1gVpjnWa8qUHo4xynPI2HAZ/WFaxJSItwCLmrPCrvtZNONbJn0LS1bT2T4EAxKZ0TxjSSC1Ha3
- b8AApVZ2L4BAAA=
-X-Change-ID: 20261130-isp4-start-stream-deadlock-08e421deb181
-To: Bin Du <bin.du@amd.com>, Nirujogi Pratap <pratap.nirujogi@amd.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Sultan Alsawaf <sultan@kerneltoast.com>, 
- Mario Limonciello <superm1@kernel.org>, linux-media@vger.kernel.org, 
- stable@vger.kernel.org, Mateo Amado Ares <mateoamadoares@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796119061; l=3280;
- i=mateoamadoares@gmail.com; s=20261130; h=from:subject:message-id;
- bh=VJ6F4FHeuXIpKHNFCEmLAsFuxfK5VS/tbfvPaTK5leg=;
- b=bsqda/1XH5FjkfB45P1xm3hSNiZ8+Ulx6hMQ63gD7E6L5DN44mAhIpnhc4tJnl5Xz+7bkohXu
- /Kjp3E3DJ46BuLc/9fwMnZqznVbnbUXs/Om+RpmaPSf5c6xCdQoEiP7
-X-Developer-Key: i=mateoamadoares@gmail.com; a=ed25519;
- pk=H39pWupQ8AzWlWDq2wp73pvcRDIYI/xM7zPT3ovEvos=
-X-Endpoint-Received: by B4 Relay for mateoamadoares@gmail.com/20261130 with
- auth_id=1706
-X-Original-From: Mateo Amado Ares <mateoamadoares@gmail.com>
-Reply-To: mateoamadoares@gmail.com
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261201100626.3602852-1-jpiecuch@google.com>
+Subject: [PATCH 6.18.y] sched_ext: Enable tick for finite slices on nohz_full
+From: Kuba Piecuch <jpiecuch@google.com>
+To: stable@vger.kernel.org
+Cc: Andrea Righi <arighi@nvidia.com>, Tejun Heo <tj@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>, 
+	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Kuba Piecuch <jpiecuch@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Mateo Amado Ares <mateoamadoares@gmail.com>
+From: Andrea Righi <arighi@nvidia.com>
 
-isp4sd_uninit_stream() clears the subdev pad format when a stream stops,
-but the video node only sets it at probe and on VIDIOC_S_FMT. Restarting
-a stream without S_FMT, which Chromium does during video calls, then
-fails:
+[ Upstream commit 4ec10f38ff901dc10503d57cbdcf941248419ac1 ]
 
-  amd_isp_capture amd_isp_capture: fail to get out prop
-  amd_isp_capture amd_isp_capture: fail to setup output
+set_next_task_scx() updates the tick dependency before __schedule()
+updates rq->curr. When switching from a non-EXT task, such as idle, to
+an EXT task with a finite slice, sched_update_tick_dependency() checks
+the outgoing task and can allow the tick to remain stopped.
 
-Keep the format across stream stop.
+The dependency can also be lost without a slice-type transition. After a
+finite-slice task leaves the CPU idle, the enqueue path can clear the
+dependency against the idle rq->curr. SCX_RQ_CAN_STOP_TICK still records
+a finite slice, so another finite task skips the transition block and
+can run without the ticks needed to expire its slice.
 
-Fixes: 4e5e7a7ddb4a ("media: platform: amd: isp4 subdev and firmware loading handling added")
-Cc: stable@vger.kernel.org
-Suggested-by: Bin Du <bin.du@amd.com>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Mateo Amado Ares <mateoamadoares@gmail.com>
+The reverse mismatch can also happen when the last finite-slice EXT task
+is dequeued: sub_nr_running() updates the dependency before rq->curr
+changes, so the outgoing task state can keep the dependency set after
+the CPU goes idle.
+
+Fix this by unconditionally enabling the scheduler tick whenever a
+finite-slice EXT task is selected on a nohz_full CPU. Moreover, when the
+last runnable EXT task leaves, ignore the outgoing EXT slice state so
+the generic scheduler can correctly re-evaluate and clear the tick
+dependency.
+
+Fixes: 22a920209ab6 ("sched_ext: Implement tickless support")
+Signed-off-by: Andrea Righi <arighi@nvidia.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ jpiecuch: Adapted path to kernel/sched/ext.c and moved scx_rq_bypassing()
+  below the !rq->scx.nr_running check in scx_can_stop_tick(). ]
+
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 ---
-Based on Caspar's deadlock fix [1].
+Tested on v6.18.65 (CONFIG_NO_HZ_FULL=y, CONFIG_SCHED_CORE=y,
+CONFIG_PROVE_LOCKING=y, booted with nohz_full=1-3):
+- Custom BPF reproducer exercising SCX_SLICE_INF -> idle -> finite and
+  finite -> idle -> finite slice transitions on a nohz_full CPU: fails 5/5
+  without the backport, passes 10/10 with it.
+- tools/testing/selftests/sched_ext/runner: 23/23 pass (after locally
+  working around the unrelated select_cpu_vtime.bpf.c build break on
+  v6.18.65), with no kernel warnings or lockdep splats.
 
-Tested on an HP ZBook Ultra G1a with v7.3.6 plus [1]: STREAMOFF/STREAMON
-without S_FMT now streams frames instead of failing. v3 only drops the
-unused parameters and was build-tested.
+This backport was prepared with the help of an AI coding assistant. I have
+reviewed the patch and verified the tests run by the tool.
 
-Changes in v3:
-- Drop the unused state and pad parameters of isp4sd_uninit_stream()
-  (Bin).
-- Rebase on [1].
-- Link to v2: https://lore.kernel.org/r/20261201-isp4-start-stream-deadlock-v2-1-7e654e81e243@gmail.com
+ kernel/sched/ext.c | 53 +++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 38 insertions(+), 15 deletions(-)
 
-Changes in v2:
-- Drop patch 1, a duplicate of [1].
-- Keep the format on stream stop instead of setting it on every start
-  (Bin).
-- Link to v1: https://lore.kernel.org/r/20261130-isp4-start-stream-deadlock-v1-0-9bf5a6647ef9@gmail.com
-
-[1] https://lore.kernel.org/all/20261028-isp4-start-stream-deadlock-v1-1-babd80273148@proton.me/
----
- drivers/media/platform/amd/isp4/isp4_subdev.c | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/media/platform/amd/isp4/isp4_subdev.c b/drivers/media/platform/amd/isp4/isp4_subdev.c
-index 08512f060..a72d265cd 100644
---- a/drivers/media/platform/amd/isp4/isp4_subdev.c
-+++ b/drivers/media/platform/amd/isp4/isp4_subdev.c
-@@ -348,21 +348,11 @@ static int isp4sd_init_stream(struct isp4_subdev *isp_subdev)
- 	return 0;
- }
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index af5828f09304..9fb229882f8d 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -2308,24 +2308,38 @@ static void set_next_task_scx(struct rq *rq, struct task_struct *p, bool first)
  
--static void isp4sd_uninit_stream(struct isp4_subdev *isp_subdev,
--				 struct v4l2_subdev_state *state, u32 pad)
-+static void isp4sd_uninit_stream(struct isp4_subdev *isp_subdev)
- {
- 	struct isp4sd_sensor_info *sensor_info = &isp_subdev->sensor_info;
- 	struct isp4sd_output_info *output_info = &sensor_info->output_info;
- 	struct isp4_interface *ispif = &isp_subdev->ispif;
--	struct v4l2_mbus_framefmt *format;
--
--	format = v4l2_subdev_state_get_format(state, pad, 0);
--	if (!format) {
--		dev_err(isp_subdev->dev, "fail to get v4l2 format\n");
--	} else {
--		memset(format, 0, sizeof(*format));
--		format->code = MEDIA_BUS_FMT_YUYV8_1_5X8;
--	}
+ 	/*
+ 	 * @p is getting newly scheduled or got kicked after someone updated its
+-	 * slice. Refresh whether tick can be stopped. See scx_can_stop_tick().
++	 * slice. Update SCX_RQ_CAN_STOP_TICK to reflect whether the tick can be
++	 * stopped. See scx_can_stop_tick().
++	 *
++	 * Moreover, refresh the load_avgs just when transitioning in and out of
++	 * nohz. In the future, we might want to add a mechanism to update
++	 * load_avgs periodically on tick-stopped CPUs.
+ 	 */
+-	if ((p->scx.slice == SCX_SLICE_INF) !=
+-	    (bool)(rq->scx.flags & SCX_RQ_CAN_STOP_TICK)) {
+-		if (p->scx.slice == SCX_SLICE_INF)
++	if (p->scx.slice == SCX_SLICE_INF) {
++		if (!(rq->scx.flags & SCX_RQ_CAN_STOP_TICK)) {
++			/*
++			 * Bypass mode always assigns finite slices, so @p
++			 * can't have an infinite slice while bypassing.
++			 * Therefore, sched_update_tick_dependency() can safely
++			 * evaluate the outgoing task.
++			 */
+ 			rq->scx.flags |= SCX_RQ_CAN_STOP_TICK;
+-		else
+-			rq->scx.flags &= ~SCX_RQ_CAN_STOP_TICK;
++			sched_update_tick_dependency(rq);
  
- 	isp4if_clear_bufq(ispif);
- 	isp4if_clear_cmdq(ispif);
-@@ -785,7 +775,7 @@ static void __isp4sd_stop_stream(struct isp4_subdev *isp_subdev,
- 			dev_dbg(dev, "wait stop stream suc\n");
+-		sched_update_tick_dependency(rq);
++			update_other_load_avgs(rq);
++		}
++	} else {
++		if (rq->scx.flags & SCX_RQ_CAN_STOP_TICK) {
++			rq->scx.flags &= ~SCX_RQ_CAN_STOP_TICK;
++			update_other_load_avgs(rq);
++		}
+ 
+ 		/*
+-		 * For now, let's refresh the load_avgs just when transitioning
+-		 * in and out of nohz. In the future, we might want to add a
+-		 * mechanism which calls the following periodically on
+-		 * tick-stopped CPUs.
++		 * @rq still references the outgoing scheduling context. A finite
++		 * slice is sufficient by itself to require the tick.
+ 		 */
+-		update_other_load_avgs(rq);
++		if (tick_nohz_full_cpu(cpu_of(rq)))
++			tick_nohz_dep_set_cpu(cpu_of(rq), TICK_DEP_BIT_SCHED);
  	}
- 
--	isp4sd_uninit_stream(isp_subdev, state, pad);
-+	isp4sd_uninit_stream(isp_subdev);
  }
  
- static int isp4sd_stop_stream(struct isp4_subdev *isp_subdev,
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261130-isp4-start-stream-deadlock-08e421deb181
-prerequisite-message-id: <20261028-isp4-start-stream-deadlock-v1-1-babd80273148@proton.me>
-prerequisite-patch-id: c6e32b46d8f414f9ca7d03294132efc76dfd3391
-
-Best regards,
---  
-Mateo Amado Ares <mateoamadoares@gmail.com>
-
+@@ -3170,12 +3184,21 @@ bool scx_can_stop_tick(struct rq *rq)
+ {
+ 	struct task_struct *p = rq->curr;
+ 
+-	if (scx_rq_bypassing(rq))
+-		return false;
+-
+ 	if (p->sched_class != &ext_sched_class)
+ 		return true;
+ 
++	/*
++	 * @rq->curr may still reference an outgoing EXT task after it has been
++	 * dequeued. If no EXT tasks are accounted on @rq, ignore its stale
++	 * slice state. If another task is dispatched from a DSQ,
++	 * set_next_task_scx() will update the dependency for the incoming task.
++	 */
++	if (!rq->scx.nr_running)
++		return true;
++
++	if (scx_rq_bypassing(rq))
++		return false;
++
+ 	/*
+ 	 * @rq can dispatch from different DSQs, so we can't tell whether it
+ 	 * needs the tick or not by looking at nr_running. Allow stopping ticks
+-- 
+2.56.1.839.g22a8290db9-goog
 
