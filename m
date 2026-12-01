@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796119691;
-	b=2e3oHhO/X9XleWzMP2lFroDpCbgBA2jnuErOxboOu2iFDq3IPWBoXjQKk6728DM5dO80
-	 +fG6pKrwqTy11tqiX9XnlqnxGK10wdzPvznmWoxV0eDvB2C2RzNcaJfL8Bcav57OfDjRp
-	 bZo0Yk5120Lsj7fxgu6wXk5uFlnoQd+V/CGsSE0q7eLB36SePFJWCerSLGh8SPhgYaXFi
-	 Onw53wtncaCTSw33Xg50rHgQGtkaaPt7Ynl7dIc7jYEaWWcpdogGFSDJv1HFFUCVlpmb+
-	 GHeAQzDMOCoHZRx9jPLwEPPB3EVIDyjyMAR16I5OSWXA9p8pPk0H8K7NzK9QeMqL4MQ==
+	t=1796119743;
+	b=ZCI1uI/mn149eWjR6Tsu+kK80y/5fdkWrzuMtU46W0mMRsK5jaOpF2aV8hVZkPA917Sq
+	 jCbkb0IBNmDFPkStE15JciV9wZLIJYqXsCh5mV9uBnYCH0+WvSX3queErUZjBmpVHLkad
+	 /8vwOMjNlDy88h5ufU19ZhKa0q2GI9GMC+xXG/MokIZxzs9Xa98J7PU+1MaYAn802EEvy
+	 kxYY0K3pHPvq37VQf/AEspWKIDH1L0L4w3lHhi4qn5CIts8gxBACoDByNjeMS7KPpOkqf
+	 4ZE6tNX18dmqMtvF9NrcLAz4UfLXaVmLveE4fcO7Kx9AvL3Ig+sMXuXW1xMc+m2xRAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796119691;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119743;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
 	 Subject:From:To:Cc:Content-Type;
-	bh=skIw02cxn1ZGBMbM2CQEN1KwPpUezLjlaB70ATYsn9U=;
-	b=ja+aiKh6SvnJyMWm5O4bUyTzL+r6tmJBmNWIRfhwUHyZZi3au+fZgxCVyJac1h43ODs3
-	 MhFpw/oOD1blRnQnv2snaPC/eKnfoL8BFcxZfPlcgkcOYiC+rNm77yt9xHswx20tnf2KT
-	 HcjDdAvgxBrqGDRyCOaFBgalAASV63u3OF81ZOJxGaPpsW7dsysCfHMDXqYc7EkK3+ZWA
-	 /z8HrnmL/cpEuEtz56zSCi1UH2fvbLxJTazUxTwDoGpecacIHwrbf67k31gLkVpCopNuO
-	 Ck3MHutLgRlUMcT3fZ68K56LHQ+InGZxf24ZPz4HeaXuCSlptNfi0V+1cNvzM1jM2cQ==
+	bh=W0jZAukKbEqd6CI4tD+HJuU8aFk+2Cj9grPRuQ00+dk=;
+	b=ASkypcePLE/I2TnHkElJjz7MYEa4QQpnUy9XuNf1bIxvXmzfal60ovaU+p22PzF6DLi5
+	 tyajn3XTjPGOnIjqyzwd4OO7tmc9DEwbRWymyYNWSxB3vEje0KmIcljY8GL9Ta1moUUFb
+	 Ss0wUNFBRN0kThqkeIssDgF98c1jxA1JcsUS5fXuv1Ixjw02v+zST4AxE20ckqUj+wIva
+	 7xsHVDqiBUFK+vyQNlHpBi6uNgFh1gc50kEpmLrMenEHXIqJ1K6qDekhJQWRfbyntNJrI
+	 yikTlWEfMPtCe3JQXFeWrtsyFMM+To5rmtp8poF1Uw7C601uo/7O4OQGKNUu3w6h57A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="a/B9YU52";
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RW9fKKrG;
 	arc=none smtp.remote-ip=209.85.128.70
 Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEACB606A32A
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 10:08:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEACB606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C042D606A32C
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 10:09:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C042D606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=a/B9YU52
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4b764ffc014so97389405e9.0
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 02:08:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RW9fKKrG
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a20e41008cso66079785e9.1
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 02:09:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796119688; x=1796724488; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796119741; x=1796724541; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:mime-version:date:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=skIw02cxn1ZGBMbM2CQEN1KwPpUezLjlaB70ATYsn9U=;
-        b=a/B9YU52NuugxHXcz9s+Yd0ZghHe/FiSPrQTXXRh63Nf/e1jaM+gEjcoiwCWJD8cHu
-         6/m8KMkd+wkITeKIK2YbxWTDY1VbVzCwUhIzCYnDXK96b53sDXwYJws8W0FtYKoQr+bV
-         aNE3jE46ucpdJemfCGWtW+97ESrAjla9eQxgF/Xp9z4nrVkQfSt/5xu36PII9oQuktb0
-         16/QR0U70Xd7DP/Hns4/SKmpmsEFVOBWzI9Z7OxE8Al1zPhSWWkZT4uRjYr5oolSzitv
-         aG8np35Fcd6b1/LDgZfT9NJmUU9i131BRq522zXAXSzaatobbfNDr00sYCTJ8PcRBoYg
-         pREA==
+        bh=W0jZAukKbEqd6CI4tD+HJuU8aFk+2Cj9grPRuQ00+dk=;
+        b=RW9fKKrGtRaIQgqcvQJzrvNzhXfOB1jRXA3ZTQM+o0Xl0kH8Xj02ztlBf/RuFYYXSQ
+         pfVUm+NxpIlOj5OEQ1myKMhueus84A4NOdWMiGSd9pTALuPSo8KtWPtIrXX/seBG6lNV
+         cVpjZmH4UDuJwLFTzWFkrm7BRZ8nfuReATmsWwbnickXAZwI1XIOEm1HR+ShC/oI5Ibx
+         PQCIu0axi9Knu3FDshMNzg9sgITZF9nc7xR00TDBWiuaHkHFsOM1cVGy6i+AwdEJxMYR
+         ZbgGrKQDWvuram8m8bHWYp0DSWTL4SJrzxrozJeHVeZnJY8azRyvOsFL/CHeTLpsYa1C
+         HsKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796119688; x=1796724488;
+        d=1e100.net; s=20260707; t=1796119741; x=1796724541;
         h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=skIw02cxn1ZGBMbM2CQEN1KwPpUezLjlaB70ATYsn9U=;
-        b=Zc1krqPyIFBobi/cD29Ewfn5oIS4gUGPInGReI+ac2aoDbPCui84Ymqlw2tDxD16RO
-         U1fTBekqAIyasPiXKR9fwj6arc8EiFcDHZgOzkvqjEexy1tB5HGFaSkJebWrwZdd5qMH
-         nb1/50+RmIGyRcI3OYBPpgzsSFt+brpVrkzytHatUrUIyvDtDcgmcUNwpfz58BYchx3Q
-         VY/AnujyNZ1Yhf3AwSp4XVDNN73adIyobVt8pIM1GUNqK5qKX4DUTVipUb4fPeNPyizL
-         UZEBbPVDx9n60aX65pHaaZGhq5Ez6M51HHojo45d6s8UcIIkDxjoic3CpkFW3HoRFB7V
-         oHWg==
-X-Gm-Message-State: APuU4Z9gZ5/jtVm+Sd5lZQQ9ngU5YKVRL+xXb/nbSmyeXIvg+rbthgnl
-	T7PoZmbb6dsd1q0Sb9nB9lje51oDM/YSIL1q/oIaMswDx3yAIBENtnmT7zTY6Y+xgCRDX/LtfCj
-	rD2vJJpVtOiWGRkEJwgI52Z7nor3v8FVPUdwDfBdx2gGzbY7PSG4t6oWum1kCt79fh+MP0VZvWT
-	QUi7IKDYLPZXj/4DXPx9iFHXHckcp0K68eI4APsRnotUfvsaY=
-X-Received: from wmlc12.prod.google.com ([2002:a7b:c84c:0:b0:4bb:b1a5:d091])
+        bh=W0jZAukKbEqd6CI4tD+HJuU8aFk+2Cj9grPRuQ00+dk=;
+        b=XwsxAeYgp4XU2bZcVsmy7Sdnal9bzU3sh2I8bHtAAiRhNbih82lIcrh9QQEmAonkQp
+         zwcsBE6laFSoL2GP64W6gnWhxlMMhzhEEFwu7hmwEXue3nN98Br06TtGnDkGv/bAUzgU
+         Lkx0m54G27V2ZOnl200hsD9y22dheRUHb5ZJIHzcgRxblYGkjIPeIKecAQXyi9GKyDU8
+         KFX+NrpGZgWKQbGEJjDQX+GtxbWQxp/v2kYdDTr3hz+JTAwzlxipLtllY3EgB8+TK9dH
+         s2Cg0m3R4P0zcid3H0KbcelGihBXbpvz11tlNDXL9wFKrIrlIieo6Cfz4ukkGgwSrUif
+         1B7A==
+X-Gm-Message-State: APuU4Z8odVCDOAL2M96AJ/XnXWXywMDX48aK18GEEZTB7g22rEyqH4ow
+	T5cfxU8+vLco5MkkVeaGFPOmvniWPEnjIl2CCKCKSigs+ucL2oKUCvflyN44uNVQ7iDcimXxwPi
+	HZz32macHweddaU6daRD3rl3O46YttDAXmByRbliv0znrwxC52QfjsVqGFe30a+TzLOJtAvtkLK
+	p0OsLxXpIJOL36V7RT4OG3AbWljZc8D67CcKy0V8SXGVOM/Zg=
+X-Received: from wrvh7.prod.google.com ([2002:a5d:5487:0:b0:48d:f7b7:436f])
  (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:4e0e:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bb88938dc9mr762975405e9.31.1796119688208;
- Tue, 01 Dec 2026 02:08:08 -0800 (PST)
-Date: Tue,  1 Dec 2026 10:08:07 +0000
+ 2002:a05:600c:1548:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bb88800013mr769481375e9.6.1796119740958;
+ Tue, 01 Dec 2026 02:09:00 -0800 (PST)
+Date: Tue,  1 Dec 2026 10:09:00 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,8 +77,8 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261201100626.3602852-1-jpiecuch@google.com>
-Subject: [PATCH 6.18.y] sched_ext: Enable tick for finite slices on nohz_full
+Message-ID: <20261201100829.1669582-1-jpiecuch@google.com>
+Subject: [PATCH 6.12.y] sched_ext: Enable tick for finite slices on nohz_full
 From: Kuba Piecuch <jpiecuch@google.com>
 To: stable@vger.kernel.org
 Cc: Andrea Righi <arighi@nvidia.com>, Tejun Heo <tj@kernel.org>, 
@@ -121,14 +121,13 @@ Signed-off-by: Tejun Heo <tj@kernel.org>
 
 Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 ---
-Tested on v6.18.65 (CONFIG_NO_HZ_FULL=y, CONFIG_SCHED_CORE=y,
+Tested on v6.12.119 (CONFIG_NO_HZ_FULL=y, CONFIG_SCHED_CORE=y,
 CONFIG_PROVE_LOCKING=y, booted with nohz_full=1-3):
 - Custom BPF reproducer exercising SCX_SLICE_INF -> idle -> finite and
   finite -> idle -> finite slice transitions on a nohz_full CPU: fails 5/5
   without the backport, passes 10/10 with it.
-- tools/testing/selftests/sched_ext/runner: 23/23 pass (after locally
-  working around the unrelated select_cpu_vtime.bpf.c build break on
-  v6.18.65), with no kernel warnings or lockdep splats.
+- tools/testing/selftests/sched_ext/runner: 21/21 pass with no kernel
+  warnings or lockdep splats.
 
 This backport was prepared with the help of an AI coding assistant. I have
 reviewed the patch and verified the tests run by the tool.
@@ -137,10 +136,10 @@ reviewed the patch and verified the tests run by the tool.
  1 file changed, 38 insertions(+), 15 deletions(-)
 
 diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index af5828f09304..9fb229882f8d 100644
+index 7a4b23e48cc6..d429209103ef 100644
 --- a/kernel/sched/ext.c
 +++ b/kernel/sched/ext.c
-@@ -2308,24 +2308,38 @@ static void set_next_task_scx(struct rq *rq, struct task_struct *p, bool first)
+@@ -2980,24 +2980,38 @@ static void set_next_task_scx(struct rq *rq, struct task_struct *p, bool first)
  
  	/*
  	 * @p is getting newly scheduled or got kicked after someone updated its
@@ -191,7 +190,7 @@ index af5828f09304..9fb229882f8d 100644
  	}
  }
  
-@@ -3170,12 +3184,21 @@ bool scx_can_stop_tick(struct rq *rq)
+@@ -3987,12 +4001,21 @@ bool scx_can_stop_tick(struct rq *rq)
  {
  	struct task_struct *p = rq->curr;
  
