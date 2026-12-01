@@ -1,63 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134740;
-	b=1MZKl5iMzNs3NDoK2WYDWkA9LaRcwcRytscQbs1xPIfAY1llToS7W8YLpw7zg0bp3mYI
-	 6POnTyScdGVD23MypCqZMRzKbThJ/ZiuREvugPMGaDe9sni1D6JVAqkzYZrTKsgJimI6Q
-	 NWZN0gH1kGfXVkj8Waux9zFP4hru/TzoxGjsTOXlL+F3GImWl+cU2V+/hamppku/V9E+y
-	 OGTP9RBRHl2Ejb2QeyRKytzoIoEdnLDUgnv1wk9p5wRe3brT871jB1niuqcWIRRLN0F6V
-	 pBhOJOMs9ImgxO3k45L4Qq2ZR9tIhhaFlP2K8ogbYVULJcA5O+yD60Eq1iNiu1bJDeQ==
+	t=1796134745;
+	b=peK53pEOrfqBaM1Hjfcc9ODDPV0GXsw2fwqMq/D0ZEQvWVDC+6fZG2UZShAUTXFdFe2f
+	 DQQhxTT2R11kwpLuEwAwGoQx7H03DUIgA4ewrs3m/ru8neWgZVR/Ome9sNY5cifiYzAUc
+	 u4d8G9GApVJB4d2HblcKslUVfqShFNqLLeDowZqQ/qGzXNMBSn6V9unZqdsQpJMt6VViP
+	 Fk4vizVmhe2W09rIaNW9TG4qt8klt/poefe5O4jeB7Q9vMmM/iTbst1qERvLqenM3AwPR
+	 Z0kmcoiLvkZpclFqxYugy1/pJPu5ZZkwo3NbaR2+/qN6ylkGxTbCKdpH3DPIK9hpayA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134740;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=L3S2chV7R67pc4lLJ95Trg0vl7MnbFMahQbxVqUxNW4=;
-	b=znr0qXnEZjqG7D1+kYWyTEqauQ+wqtiHIHJ0yvDj5vz/xpTole/mCB6DaMBVZ1O4gWP3
-	 RXOui6lC+4A84hsGd3Y8VbOKt0Gp76h/93s/t6bTeZCrME8YlOGy/8eg1Bd7uOkGUcS+4
-	 8oky0FlQL6X+pcvaXlu5P52JUp5PJkCcyShfMW/Zhi7NxD399FQfI7SfZujGWamK95O0b
-	 90OU04TciKp/P6Rs6WgfQ7x+lrowj0qCNk5r7pl8OBhIgVQxqZvRvSnuZm2inHLbCrwYk
-	 4+ssZSxmD5lLMdRRjzIFED5gliCQUij6/yvNevjbq8i5/NdM8Q0xAZQjPd9LB4aFW6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796134745;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
+	 X-MBO-RS-ID;
+	bh=YcNydu4y5L4CuAKYzzJ1CYYqpnDWj1zDEhtVGf4Hm4Q=;
+	b=QXIPqn37nxMgMkIi+nPXulb89KnhOHp2P9bzW/jHBtFjYAGzOg+VqfU2sRo/UNQt5B+U
+	 deLfSK+i6lkapqx8Xd2PV88FYYdiym2UIUTm0q6GJWf8KFhrrT7G9RfldYZQ9EnAwxBKO
+	 7D+hCrsGCigWQcsHELMfQC+41jO4UAp40xYgXI/lYtRs+0eTxqviUE/SfQlrTJ2UiEp8/
+	 8OdBhfm8FacaEef4DUkI2xIWq2kBadoitvdA6SwmxzosO1NNvKXSrAjXy86xOiSw4fOsr
+	 kxjtU3NG34UXQQGaaNNy3gWY8GtrUjoaEwPgZ8Vce9ZcYWOa2AMJ00LG5zf+VBu4Fww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Cyv0crXR;
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=L282wCmI;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553D3606A31A;
-	Tue,  1 Dec 2026 14:18:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 553D3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555DA606A32A;
+	Tue,  1 Dec 2026 14:19:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555DA606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Cyv0crXR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID; bh=L3S2chV7R67pc4l
-	LJ95Trg0vl7MnbFMahQbxVqUxNW4=; b=Cyv0crXRTbmgqRPMRhD0RXIy+I5zoG0
-	sqbTIySziLfSNLB4mhC70CE5fWXH5sg/s/FAuUFgBXUisZsOSDoF4TT91Dn4EuHF
-	4E2pliqY6XXl71Uhj+g6V0GfUtDphIhI8AG6qcxLhuGdTschOj3gFCVPmiWPS4m9
-	BhGVJ4GNCY3g=
-From: Shawn Shao <shawnq1@163.com>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Sungjong Seo <sj1557.seo@samsung.com>,
-	Yuezhang Mo <yuezhang.mo@sony.com>, exfat@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH v2] exfat: skip FAT walk for out-of-range readdir offsets
-In-Reply-To:
- <CAKYAXd-SFZQj3kBpaRSXSVeThjm3aLJ3QLnP8DE5K53tXHptpg@mail.gmail.com>
-References: <20261130065620.2178115-1-shawnq1@163.com>
-	<CAKYAXd-SFZQj3kBpaRSXSVeThjm3aLJ3QLnP8DE5K53tXHptpg@mail.gmail.com>
-Date: Tue, 01 Dec 2026 14:18:15 -0000
-Message-ID:
- <179613469562.187341.13150833826034690563.1796134695.8-1-shawnq1@163.com>
-X-CM-TRANSID:PigvCgB3nS4n1w5rXnmRJQ--.9687S9
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZF47urWkuw4xGw4xXF1rCrg_yoW5Jw4rpF
-	4vga45tr4Fqw1DWr1ktF4UZaySvF93GF47tFW8Wr1xZrZFgw10vFyIqrWYqr1rC34kWw4Y
-	qFWjyw1a9anrGFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jna93UUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8QxfbWsO1yyjfAAA3O
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=L282wCmI
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jf30g45tvzKsk5;
+	Tue, 01 Dec 2026 15:18:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1796134739; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YcNydu4y5L4CuAKYzzJ1CYYqpnDWj1zDEhtVGf4Hm4Q=;
+	b=L282wCmIi3dLX4vGCM2/nnryYgtQxES5zv6zEmiN8EGrtwrCUvOAT+11J57b2aWcUAnAuj
+	B7lr/54ikyClR/0n5mMP4HN9PveAmm3V6Aq7bAnoez1P/Az5ZYMlEsty0Whk+vYgygo4b1
+	GOhDGPhTNP9dy+g9Fg5seb8mhSCB9acJbmnsD4tubIuES79Y/wNW7feHrUVhfJyPQ0nbsk
+	JGLXhJgJbVHRsnvoVCUw1YDTj0eQFsNeNQ32+MX5GOnjHWilX91KUQQbxMCxYB9jOjKDTl
+	ouzuVkWKDNKG9GGhc1BT1Q3bQ1Km0rgWQli8KJQFPlPcNJI8s6zHlG19+eeO4g==
+Message-ID: <8707fa1a4a42139cf0e0e1d6b7d02ace68c824d8.camel@mailbox.org>
+Subject: Re: [PATCH v2 3/3] drm/amdgpu: Fix timestamp misordering
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Christian =?ISO-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>, Philipp
+ Stanner <phasta@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, Alex
+ Deucher	 <alexander.deucher@amd.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter	 <simona@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>,
+ Danilo Krummrich	 <dakr@kernel.org>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, Tvrtko Ursulin	
+ <tvrtko.ursulin@igalia.com>, Pierre-Eric Pelloux-Prayer	
+ <pierre-eric.pelloux-prayer@amd.com>, Shahyan Soltani
+ <shahyan.soltani@amd.com>,  Ruslan Vagner <rusya92266@gmail.com>, "Mario
+ Limonciello (AMD)" <superm1@kernel.org>, Gustavo Padovan	
+ <gustavo.padovan@collabora.com>, Chris Wilson <chris@chris-wilson.co.uk>
+Cc: linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
+	stable@vger.kernel.org
+Date: Tue, 01 Dec 2026 15:18:54 +0100
+In-Reply-To: <64705913-aeb2-40e0-9ebd-5a22da974ce8@amd.com>
+References: <20261201091712.716354-2-phasta@kernel.org>
+	 <20261201091712.716354-5-phasta@kernel.org>
+	 <64705913-aeb2-40e0-9ebd-5a22da974ce8@amd.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,64 +87,39 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MBO-RS-META: 11zbgd6dkzx6u1xdjxrt8sfcr1yc4pqc
+X-MBO-RS-ID: 07862edb557d390d8ec
 
-Hello Namjae,
+On Tue, 2026-12-01 at 15:10 +0100, Christian K=C3=B6nig wrote:
+> On 12/1/26 10:17, Philipp Stanner wrote:
+> >=20
 
-Thanks for the suggestions. This version uses `EXFAT_DATA_CLUSTER_COUNT()`
-when calculating the maximum dentry count, excluding the two reserved
-cluster values included in `num_clusters`. It compares the original
-`loff_t` position with the byte limit before converting it to a dentry
-index, so a large offset cannot wrap during the narrowing conversion.
+[=E2=80=A6]
 
-The check returns through the existing end-of-directory path without
-walking the FAT. The maximum-offset cyclic-image case now returns promptly;
-the offset-zero case still returns 48 bytes. The acyclic control and the
-concurrent-create probe also return promptly.
+> > =C2=A0
+> > =C2=A0	/* When the fence is not even scheduled it can't have spend time=
+ */
+> > =C2=A0	s_fence =3D to_drm_sched_fence(fence);
+> > -	if (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->scheduled.flags=
+))
+> > +	if (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &s_fence->schedul=
+ed.flags))
+>=20
+> That one looks unnecessary to me because we don't really care about the t=
+imestamp value.
 
-Tested on Linux 7.4-rc4, commit
-7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046, tree
-194227446ae61b4971eea1b7bed06856fe3cc477, with gcc 11.4.0 and QEMU 6.2.0.
-The x86-64 bzImage build completed. The reproducer, updated kernel
-configuration, patch, and v2 console logs are collected here:
-https://gist.github.com/shaos26/d4b02e7959f89c86725e379c1abb6a96
+You do care, you read it at the end of the function. It's just that
+coincidentally another memory barrier is in between which should do the
+ordering.
 
-Changes in v2:
-- Bound the dentry count using `EXFAT_DATA_CLUSTER_COUNT(sbi)`.
-- Check `*cpos` against the byte limit before converting it to a dentry.
+I suggest we do this formally correct here.
+Originally btw I wrote it like that because the entire code can be made
+more readable with two helper variables. So this code here could then
+use the new dma_fence_timestamp().
 
-Fixes: 8534eb11ac05 ("exfat: fix reading a directory whose FAT chain is longer than its size")
-Cc: stable@vger.kernel.org
-Thanks,
-Shawn Shao
+But ultimately your choice, since it's your user whose bypassing the
+API here.
 
-Signed-off-by: Shawn Shao <shawnq1@163.com>
----
-diff --git a/fs/exfat/dir.c b/fs/exfat/dir.c
-index 46514b13bebda..a04f76e98f3f4 100644
---- a/fs/exfat/dir.c
-+++ b/fs/exfat/dir.c
-@@ -76,7 +76,7 @@ static int exfat_readdir(struct inode *inode, loff_t *cpos, struct exfat_dir_ent
- 	struct super_block *sb = inode->i_sb;
- 	struct exfat_sb_info *sbi = EXFAT_SB(sb);
- 	struct exfat_inode_info *ei = EXFAT_I(inode);
--	unsigned int dentry = exfat_bytes_to_dentries(*cpos) & 0xFFFFFFFF;
-+	unsigned int dentry;
- 	struct buffer_head *bh;
- 
- 	/* check if the given file ID is opened */
-@@ -88,7 +88,13 @@ static int exfat_readdir(struct inode *inode, loff_t *cpos, struct exfat_dir_ent
- 
- 	dentries_per_clu = sbi->dentries_per_clu;
- 	max_dentries = (unsigned int)min_t(u64, MAX_EXFAT_DENTRIES,
--			exfat_cluster_to_dentries(sbi, sbi->num_clusters));
-+			exfat_cluster_to_dentries(sbi,
-+						  EXFAT_DATA_CLUSTER_COUNT(sbi)));
-+	if (*cpos >= exfat_dentries_to_bytes(max_dentries)) {
-+		dentry = max_dentries;
-+		goto out;
-+	}
-+	dentry = exfat_bytes_to_dentries(*cpos);
- 
- 	clu_offset = exfat_dentries_to_cluster(sbi, dentry);
- 	exfat_chain_dup(&clu, &dir);
 
+P.
