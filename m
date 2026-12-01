@@ -1,55 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102713;
-	b=H66k/cgGBd4FWuZR8gGOwdwSCP+pUkqtPdHIv+3p/qXt8iVhN00h7TLsvVFpnCo19Rn8
-	 +cm0F1Db3FOfURDaogpN1pw7YYZ0cVRW8ccQsb1XucjXPBgxeWdO7kuZzm7+MyGnVHiOr
-	 XUv6WYG23Pk//ebDkd+oYJ6zuFYodjROXqagn9K+0TUMuILq/op9t3d9XkE+cVaEbLc6V
-	 WwNjYdmUC3ew1y6q5xTKtk4WkQ/CRR1k6A3DwIRGtv87HaZnEsTa3I2zKpqMUHJCa6OZO
-	 bE5lR8DrROQ+8GZwOtX1/oxPuXjnSQcaq7/GIw3A2zphqJGogo3nLGS0BGvAqTfa7rg==
+	t=1796104102;
+	b=Am2HaOjpmdMLIKDVuXvfrdrEs4vuWpPbVIkitcS/lJP5aeAoKj9VuPl899ikQASSInmN
+	 7dxP6hn7pPymIljVYsiL43kPDOgbhn8lbMYTB6Ne1120WXBvaoLvdww8fT5O1BB/F3Mhz
+	 gVaKOaaRCStzty+pdYpR0M1MCy1I57jR6oJvqLN+KEavL0rEzBOFzMY4c6b5NDRHuZ6QF
+	 RUZXooqZErYh33TIfJpq5oZpVF9YDP6luPTqrPYVmPuwElrrVh4Pqrc37Cu8kYlOEgcNh
+	 NWQMwJgGkbI1mwQfa6Z5LLFWb2R2kmM7dgcZFALo77hfSz0tfVA5scIIPkVbZ+zV7ZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102713;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=O0ZSQf/0rwJquNyr7X6H5fSMRzGl0A3cxC87gC0spOQ=;
-	b=Eecp0S327fz+q/SQuftu+VI0EDmKo+jBOs4PtVlPbrAJjHSSJpnGpxZt1MYSPBsAR5Mu
-	 XWODWTL7xr9fxa9cG6RozeAPhZ77NnxqiRQzeMLWygGFP7REdBeBEavjnVoRxK/srvsMp
-	 F5zrbJrqSlWC6ZYK3jdg8GV3Z/vMAHmp4AV/HPsayUNqTCOsYBsvYPjvP/M2oKxZSm7So
-	 FQCXTUrzRnTgUQrYFI+KBdG6e4fqLKthUINuHSjf2tiHAulPdD4lPyIwEjyQHcL/19Du/
-	 ItVeSJMtHzjepJkppRcsLxQYvhO6JpmrD+o7AxMgoTAb7qRbJpq1WUv+feUfcT9rz/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796104102;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=4xHyqbCnnxSzN0PaFfOtIJ9dJV32whqubBJSqzKrNtw=;
+	b=VNy4kzQK2e9lBEhO45T97kUoCAwnrsQkJpfyCqqETnV3fj+DSEmkPkwT4825bY/PuMQB
+	 /oXTHJALpDA0k+FcIj533mtHBiCGBb8RYUQZ1d38TpvHWETNrc2B/ndYmO9kQmS6pSe5f
+	 TORxjCiDsYPgYL33Tw7CplZdefFxpdiDkRf1vP3mpj6rg9Fopox+ZVRCigmHNYfwwadpl
+	 qyMu8bn1c5e+qCuVtg593ChD5M0zjYRYKDN4FfXBGKE9fR1oSzjW6dy4/2FsWQxWW9QzZ
+	 FUKRiqTtW0QQgP5f9L7GUeyJjakP1p/x5PzwDO8MBGk2okOyh6E6xElrBhKvhyTWpaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=knFnHEqz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qMe0N1+C;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97AB606A334;
-	Tue,  1 Dec 2026 05:25:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25EA6606A32A;
+	Tue,  1 Dec 2026 05:48:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25EA6606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=knFnHEqz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CB251F00899;
-	Tue,  1 Dec 2026 05:25:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796102713;
-	bh=O0ZSQf/0rwJquNyr7X6H5fSMRzGl0A3cxC87gC0spOQ=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=knFnHEqzGbUHxB3CXD/Ik0klBtA0y+qzBBcwfasgdRnHNKNYYvMzefNRfnHX/86Lc
-	 9NXM8XBuCdwDuzguZD01aAHmTsNBM0fpm2rjpl8Gq7LX+PQW8296chYm051hqG07wq
-	 2elNZXHf/62oCyppCn4cZbrjB0REEAKVWmEbOeCg=
-Date: Mon, 30 Nov 2026 21:25:12 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,willy@infradead.org,
-	vbabka@kernel.org,usama.arif@linux.dev,surenb@google.com,
-	stable@vger.kernel.org,shakeel.butt@linux.dev,ryan.roberts@arm.com,
-	roman.gushchin@linux.dev,nico.pache@linux.dev,muchun.song@linux.dev,
-	mhocko@kernel.org,liam@infradead.org,lance.yang@linux.dev,kas@kernel.org,
-	hannes@cmpxchg.org,escape@deepseek.com,dev.jain@arm.com,david@kernel.org,
-	brendan.jackman@linux.dev,baolin.wang@linux.alibaba.com,baohua@kernel.org,
-	daejun7.park@samsung.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261104-kpagecgroup-split-v1-1-f70e947fec85@samsung.com>
-References: <20261104-kpagecgroup-split-v1-1-f70e947fec85@samsung.com>
-Subject: + mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio.patch added to mm-new branch
-Message-Id: <20261201052513.4CB251F00899@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qMe0N1+C
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12Z5N3783164;
+	Tue, 1 Dec 2026 05:48:15 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=4xHyqb
+	CnnxSzN0PaFfOtIJ9dJV32whqubBJSqzKrNtw=; b=qMe0N1+C8ZKUA81udNvcQ+
+	GMg4FEWkjln3rnLOJX3vfLMn99yRxaw+OAprdftZB5hk+f49MGJSiMDrmVwXHDTk
+	7VLYCNtIj3ADsVhMn3+9Ksk8kxkQot+5ZZ+bEh/9rloKHJ6pe/T0bSyDyaOaDo5Y
+	b13Wd7E+e6GfkEPAZW1iObGl6t4AQvPYk34HiTRbjsgkLriIS8VvY4NROepFHOvJ
+	OlbauCpLdMIlb4ZHQ0NZN1vxIJvLIKkUASlsYeskdVg1QvJ4wgkJ3Ktrs4pH/tnw
+	a3hm9xIF1JfMqNwiTfQNlXKjY2JEH4QSH+oVUYiGBf5nBb/zTPy1S92sLWYkBG0g
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf3ua4h-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 05:48:14 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12JLCL939098;
+	Tue, 1 Dec 2026 05:48:13 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8byxynpn-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 05:48:13 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B15mCCU7471680
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 1 Dec 2026 05:48:12 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id A53885805C;
+	Tue,  1 Dec 2026 05:48:12 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B21FA58051;
+	Tue,  1 Dec 2026 05:48:06 +0000 (GMT)
+Received: from [9.123.8.233] (unknown [9.123.8.233])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue,  1 Dec 2026 05:48:06 +0000 (GMT)
+Message-ID: <f515dff5-1d88-441b-972c-4b4f0cde0f89@linux.ibm.com>
+Date: Tue, 1 Dec 2026 11:18:05 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,168 +84,81 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net/smc: fix sock reference leak on abort_work cancel
+To: netdev-bot+sinfo@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
+        kuba@kernel.org, pabeni@redhat.com, alibuda@linux.alibaba.com,
+        dust.li@linux.alibaba.com, sidraya@linux.ibm.com,
+        hidayath@linux.ibm.com, pasic@linux.ibm.com, horms@kernel.org,
+        tonylu@linux.alibaba.com, guwen@linux.alibaba.com,
+        netdev@vger.kernel.org, linux-s390@vger.kernel.org,
+        linux-rdma@vger.kernel.org, stable@vger.kernel.org
+References: <20261124073602.2341904-1-mjambigi@linux.ibm.com>
+ <179550622759.3294.11500155506194750683@kernel.org>
+Content-Language: en-US
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+In-Reply-To: <179550622759.3294.11500155506194750683@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX28edkgid7iWL
+ 58E+Gx0IXclejzQXI4OVemLgsA+urEE7hs3X+gsfA73mILY0iCMeWzDvUQ7ZceKBRfbU3lJVyMt
+ 3W8x1H1vebJg64GIiqFJinT1c+3gKhQ=
+X-Proofpoint-ORIG-GUID: dLZai7Ao-5NqQVWoh2PZxjG3YuevPESW
+X-Proofpoint-GUID: CYX-UPlQWJ6KbPmZCjHAvhQ08p4OqJv9
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0e5f9e cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8
+ a=dcj2vVfg1v-xAQKbY6oA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyMiBTYWx0ZWRfX4d6pMvb7gVJk
+ fO9HQAZGGzIZ44NlBjs0DRQWNsnUqX6zJ/A4xuhTP/ZFu0u+s3d6SwWntuozjarw5LgnCCCwbUz
+ E5euOxFCHFPiY+WkEROQVCjq/h97pIDddj7eJo+5XbhPJaBBFHhdZ2EoQ3yvwpDJC2cH6o9HCdP
+ CieZYskd13vkjqmsHkQqHvK5JY0/BcvjovJEWDPcDlXzPkCtrWC7zZvHGs7/6uJTRhjkS6bHE06
+ VVO3f2CqV7PSW5+WZiIWpjFjuE1ptX6MgPg2Er89QS6LkrlmOsowdT9ACwowgk0DWS440vLNdxi
+ nq37GM1zuJ7bITxLDm5IOAev61pNIRkJjQ847VHSsZsGKoFMJ9Ukgv/fdm02T2UkzvDnYCO9Ml9
+ BpsMY9X8Vam9D750EdZtdTbI9Jl6Jxxa04Urgq7LmOQYD9m6xsrYCC2QH2UqmvZeqE5gS58+DQf
+ oJYhutduw8//oJ1zGgw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010022
 
 
-The patch titled
-     Subject: mm/huge_memory: set memcg_data before a split page leaves the folio
-has been added to the -mm mm-new branch.  Its filename is
-     mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio.patch
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio.patch
+On 24/11/26 1:13 pm, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
+> 
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+> 
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
 
-This patch will later appear in the mm-new branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Manual code inspection while reviewing the CDC validation and tear-down
+paths. No report, no reproducer, no tool.
 
-Note, mm-new is a provisional staging ground for work-in-progress
-patches, and acceptance into mm-new is a notification for others take
-notice and to finish up reviews.  Please do not hesitate to respond to
-review feedback and post updated versions to replace or incrementally
-fixup patches in mm-new.
+> 
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
 
-The mm-new branch of mm.git is not included in linux-next
+Not triggered at runtime, and there is no stack trace to include: the
+failure is silent, the socket is simply never freed.
 
-If a few days of testing in mm-new is successful, the patch will me moved
-into mm.git's mm-unstable branch, which is included in linux-next
-
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
-
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
-
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
-
-------------------------------------------------------
-From: Daejun Park <daejun7.park@samsung.com>
-Subject: mm/huge_memory: set memcg_data before a split page leaves the folio
-Date: Wed, 04 Nov 2026 18:59:08 +0900
-
-Patch series "mm: fix memcg_data reads during a THP split".
-
-Tao Yi reported an oops in page_cgroup_ino() while reading
-/proc/kpagecgroup and traced it to the THP split in an RFC [1]. The
-RFC skips frozen folios in the reader. Patch 1 moves the memcg_data
-copy in the split instead. Patch 2 orders the same loads in
-page_owner and needs patch 1.
-
-Charged large kmalloc pages are frozen, so the RFC would report them
-as uncharged. My review of the RFC [2] got no reply. Tested on x86_64
-with KASAN, see patch 1.
-
-
-This patch (of 2):
-
-__split_folio_to_order() copies memcg_data to a new folio after
-clear_compound_head(). Until then, memcg_data of the first tail page
-holds the folio's _nr_pages. page_cgroup_ino() can see that page as a
-folio in the window and take _nr_pages for an objcg pointer. Reading
-/proc/kpagecgroup as root then oopses while folios are split to
-order 0.
-
-Copy memcg_data before the smp_wmb(), as before commit fa23a338de93
-("mm: separate folio_split_memcg_refs() from split_page_memcg()"). Add
-the paired smp_rmb() to page_cgroup_ino().
-
-Link: https://lore.kernel.org/20261104-kpagecgroup-split-v1-0-f70e947fec85@samsung.com
-Link: https://patch.msgid.link/20261104-kpagecgroup-split-v1-1-f70e947fec85@samsung.com
-Link: https://lore.kernel.org/all/20260907124001.1544655-1-escape@deepseek.com/ [1]
-Link: https://lore.kernel.org/all/20261028040418epcms2p7ac0f584cdfdc6a0ea9b7f20eadeada3d@epcms2p7/ [2]
-Fixes: fa23a338de93 ("mm: separate folio_split_memcg_refs() from split_page_memcg()")
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Tao Yi <escape@deepseek.com>
-Closes: https://lore.kernel.org/all/20260907124001.1544655-1-escape@deepseek.com/
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Nico Pache <nico.pache@linux.dev>
-Cc: Ryan Roberts <ryan.roberts@arm.com>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Lance Yang <lance.yang@linux.dev>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Brendan Jackman <brendan.jackman@linux.dev>
-Cc: <stable@vger.kernel.org>
-
- mm/huge_memory.c |   17 +++++++++++++----
- mm/memcontrol.c  |    9 ++++++++-
- 2 files changed, 21 insertions(+), 5 deletions(-)
-
---- a/mm/huge_memory.c~mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio
-+++ a/mm/huge_memory.c
-@@ -3858,7 +3858,19 @@ static void __split_folio_to_order(struc
- 		if (folio_test_swapcache(folio))
- 			new_folio->swap.val = folio->swap.val + i;
- 
--		/* Page flags must be visible before we make the page non-compound. */
-+#ifdef CONFIG_MEMCG
-+		/*
-+		 * In the first tail page, memcg_data still holds
-+		 * folio->_nr_pages. Lockless PFN walkers (page_cgroup_ino(),
-+		 * page_owner) read memcg_data once the page is not a tail.
-+		 */
-+		new_folio->memcg_data = folio->memcg_data;
-+#endif
-+
-+		/*
-+		 * Page flags and memcg_data must be visible before we make the
-+		 * page non-compound.
-+		 */
- 		smp_wmb();
- 
- 		/*
-@@ -3889,9 +3901,6 @@ static void __split_folio_to_order(struc
- 			folio_set_young(new_folio);
- 		if (folio_test_idle(folio))
- 			folio_set_idle(new_folio);
--#ifdef CONFIG_MEMCG
--		new_folio->memcg_data = folio->memcg_data;
--#endif
- 
- 		folio_xchg_last_cpupid(new_folio, folio_last_cpupid(folio));
- 	}
---- a/mm/memcontrol.c~mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio
-+++ a/mm/memcontrol.c
-@@ -373,12 +373,19 @@ struct cgroup_subsys_state *get_mem_cgro
-  */
- ino_t page_cgroup_ino(const struct page *page)
- {
-+	const struct folio *folio;
- 	struct mem_cgroup *memcg;
- 	unsigned long ino = 0;
- 
- 	rcu_read_lock();
- 	/* page_folio() is racy here, but the entire function is racy anyway */
--	memcg = folio_memcg_check(page_folio(page));
-+	folio = page_folio(page);
-+	/*
-+	 * Order the memcg_data load after the compound_info load in
-+	 * page_folio(). Pairs with smp_wmb() in __split_folio_to_order().
-+	 */
-+	smp_rmb();
-+	memcg = folio_memcg_check(folio);
- 
- 	while (memcg && !css_is_online(&memcg->css))
- 		memcg = parent_mem_cgroup(memcg);
-_
-
-Patches currently in -mm which might be from daejun7.park@samsung.com are
-
-mm-huge_memory-set-memcg_data-before-a-split-page-leaves-the-folio.patch
-mm-page_owner-also-check-pagetail-before-reading-memcg_data.patch
+smc_cdc_msg_validate() holds a reference only when queue_work()
+succeeds, and smc_conn_abort_work() is the only place that drops it.
+When smc_conn_free() cancels the work while it is still pending,
+cancel_work_sync() removes it, the handler never runs and the reference
+is lost. Once the work is running, cancel_work_sync() waits for it and
+returns false, so the leak needs the queued-but-not-started window, for
+example a close racing with a failed CDC validation.
 
