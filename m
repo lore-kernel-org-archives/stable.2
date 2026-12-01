@@ -1,108 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796129570;
-	b=ipl8db7sd1mkxcugXQ6tliNzNCT/jUk6yZ3+MoTE3S8HjSJrPQe1RxtlqbBiei/YFmBW
-	 9ejsOumVzjM+4KLLROfgBeMslFxl5f+aM7aAWxGMJRLmJ8MMuS08t2i+I3muFcwJPKRs1
-	 2MwFpImztRCCSCS9/h5IDS8E+Df4N+Ak5co9GipqL8B73O4xbRGUbCbbZ9F2QinCvhxNY
-	 F+ulPHo/BUbgYwl06vCG2nvRUTBcIn0dIF0ymlSKRMqg7YXhaM8SrXsEM9optuKNJfb/0
-	 AvtNdWpjBNFD8Rrt7nDhSv94K4vQfLrLFClEPjKCOTD6WnMeef9poHVbS/RExGGb7Zw==
+	t=1796129688;
+	b=e2/Xiz/SeeYNJ9jo8/Wo93vHvhEkgwDPCtE0+i+xic5fkoQ4MV2m8bay/Cq+AMIHi/no
+	 eqqb+Yznuxv4Ei+y57ilir4Xtu8xRF3OOcQGqOO64rZ67fbtNH8CZLep5wNzlzyxuPPH5
+	 CVvx1HZYZXioQAmEQxJkvhVSdUbB6Ghkvh3a62Jkn5gmmNomEnXDbRMmHP/qE/g37uszv
+	 +jkU5H5AN3WMJKJlNJbOKiLdttImGICfY0fUYEI+bmvOCAnmj8S7nFM4CCGPqZ7mOoOnU
+	 Y3ttnCcHylQnKBNSYkrKrJgEJmUKrC/+PfFyFZxRWrlsYQzc/DateX7D1GPiCOoGIaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796129570;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NE4rqwt0aDwH+miD/xpzeVPCHRv52Q9cjifTSo6F1Xo=;
-	b=fL22CczelEGuUUjiZuACPRO4+rciXxcZNqZxLW5bXDmjD0AiW+Y1lVWRckTJMmqVgvkq
-	 ElNKzNiR5JaoQpPQYScbGfZ0KzWYzGR7qfKRYBnUFdvtdZewelnUlKY2QCkCxNDiU61Wv
-	 NIW0wrWAsTp7+6eKxrAAcEMYVZMa7WuZf7Y1pxQrDYTnnojfB1uzadfat35yYYeWfeR/7
-	 289nDGIGHUmXJaUCD8piqLuP1NBBHggXksXfb59LKSEuH5S5TmXPnQJtzrrBzt6n59Ym2
-	 h8M9gH23QiVmQf1fqqWYdlVokw50fYaSgFFeIxy90/O5NNOZFRJ/MICG36qaoLIj+LA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796129688;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sfw5YYiS/QmcZ4dfmIEl8J+iGgI86wpEkWkivmzNQxI=;
+	b=bRbEB0lAuCQReKruY6aIramqd02eWzgcGtwcUkle8nm3tVmzuiNQBzDMJ4/qFKQCTE9i
+	 L1aI6mYrzyjPObZggbiW8y9j4N+RNc3cEqC6nwmpF8fkJpe5B8FUELYCrpynkpe/n9vRa
+	 l0ZevRDQG6AU/GIRPoTxgjP/QtCSHUOJQ/BrEWSiYlvoZ4Ophm/skODdrR7NsToRn7qRF
+	 /gLa75kvI3e1YL1FoA6k4HrNEjSLrYUzFBH6Q2WYS+LCiE+vipX/NHHNocXWp3diqA+EM
+	 56EZXryeM/GssTH1A+8dCYH2yLFS2ZYa8307kiFokDfywu9uLoQi/2HQwsHO6qOFMiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oktKGwn0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMQmNSrW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C0A606A31A;
-	Tue,  1 Dec 2026 12:52:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AC1606A330;
+	Tue,  1 Dec 2026 12:54:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oktKGwn0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 209641F0092C;
-	Tue,  1 Dec 2026 12:52:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMQmNSrW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EACE01F000C1;
+	Tue,  1 Dec 2026 12:54:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796129569;
-	bh=NE4rqwt0aDwH+miD/xpzeVPCHRv52Q9cjifTSo6F1Xo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oktKGwn0vdh9E9lCSYAoaP7X76atmPx2RgkCy+WW4FhhWCRqDDdAtUb1D3wXBUnum
-	 DqlT5Pqgg03UUvO7RH/S05yxnv/x+J7ywseyfy+7DlcTahQJ5Y+sRFz/4mbk1m4/fX
-	 ca6jdEK3eyb/nBbqRDKnHRFgauV1UL8mEeTVwr+SrpN7BhmjDpH4psIMtkkTseIBUk
-	 8BxMEdI2yBZ0Vn3sbQfKtBNbrhulPlv3bGY92aWJfdf+Mg4lZ817MUNErjzPLvPfJf
-	 hv1FE3kRb2gmCZL5MYY7UMkt6k+w0zzs5sE2JjLnUa3pPzVnmeEeoVXi8P5jQXRRSI
-	 VBxzymvlZ2lpA==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>,
-	Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Jonas Bonn <jonas@southpole.se>,
-	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
-	Stafford Horne <shorne@gmail.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org,
-	stable@vger.kernel.org,
-	Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in compile-time folded pgtable
-Date: Tue,  1 Dec 2026 13:52:22 +0100
-Message-ID: <179612937612.21767.14588433831450071031.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
-References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
+	s=k20260515; t=1796129688;
+	bh=sfw5YYiS/QmcZ4dfmIEl8J+iGgI86wpEkWkivmzNQxI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZMQmNSrWvsbJicgNE9+tqkaA54Rqy4a8lHEs6Seto+Rifq0QhtELQG5l1XF3t4PoP
+	 JLmmdvgXP5QivNVQCfvWLvXH18IbnATYx0uKCclthlCrxQoYAmEbLHkik1iQNVVvLm
+	 dsYhxTuKGyCJzOewTeQ5rUkHRgdxTTrIHuTRlio269bLzQK2jcpJChTGiJ4hoInkzE
+	 oL/lF/SQ/tKNdV8CoPipMgiyeyDe/NoFSd6tcxYJVVlyya3HmIFsey9lYVLVM+hVJB
+	 nnkbRblyMjT9fEvMg0mWOUmYnoywVP3xVsGwx6TME63UAjFfmnYSurThfVPFDXNk03
+	 SsL1PyCQ6d34g==
+Subject: Re: [PATCH net v3 4/5] net/sched: cls_u32: feed
+ u32_replace_hw_knode() with correct set of flags
+From: netdev-bot+sashiko@kernel.org
+To: jedrzej.jagielski@intel.com
+Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com, kuba@kernel.org,
+ jhs@mojatatu.com, jiri@resnulli.us, edumazet@google.com,
+ stable@vger.kernel.org, sashiko-bot@kernel.org
+Date: Tue, 01 Dec 2026 12:54:47 +0000
+Message-ID: <179612968754.3146.9944840736432058737@kernel.org>
+In-Reply-To: <20261130123028.516696-5-jedrzej.jagielski@intel.com>
+References: <20261130123028.516696-5-jedrzej.jagielski@intel.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -112,87 +63,127 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 
-On Mon, 30 Nov 2026 17:18:33 +0000, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expands to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
-> 
-> This issue was recently reported by Christophe Leroy [1] for ppc32
-> preventing futher code conversion to ptep_get()/pmdp_get()/... helper
-> and the same behavior can also be observed on arm64 when built with
-> 2- or 3-level page tables
-> 
-> [...]
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-I fixed up all things I reported (commit messages, cover letter in merge
-commit, smaller fixups) and pushed it to a topic branch to give it
-some exposure in -next.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Levi, it would be good to send an official v4. You can see all the fixed
-up commits on the branch below.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-tree: mm/core.git
-branch: core-7.5.folded
+- [Medium] This patch passes `userflags` into u32_replace_hw_knode(), so
+  a `skip_sw` knode now reaches tc_setup_cb_add() with err_stop=true.
 
-Applied patches will appear soon in mm-next, followed by linux-next.
+--
 
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
+net/sched: cls_u32: feed u32_replace_hw_knode() with correct set of flags
 
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
+This commit passes the parsed TCA_U32_FLAGS value (userflags) to
+u32_replace_hw_knode() instead of the TCA_ACT_FLAGS_* flags argument of
+u32_change(). With this change, tc_skip_sw() sees skip_sw and the offload
+path honours it.
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
+> diff --git a/net/sched/cls_u32.c b/net/sched/cls_u32.c
+> index bf4dc4244b84a..48c581d6830c9 100644
+> --- a/net/sched/cls_u32.c
+> +++ b/net/sched/cls_u32.c
 
-[01/20] mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
-        https://git.kernel.org/mm/core/c/6564cc97
-[02/20] ARM: mm: make nommu pgd_t a scalar
-        https://git.kernel.org/mm/core/c/28d66222
-[03/20] ARM: mm: make 2-level pgd_t a scalar
-        https://git.kernel.org/mm/core/c/4a240a55
-[04/20] ARM: mm: remove custom pgdp_get()
-        https://git.kernel.org/mm/core/c/e84a1737
-[05/20] LoongArch: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/6f717fc7
-[06/20] MIPS: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/e20c807c
-[07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for folded page tables
-        https://git.kernel.org/mm/core/c/296a08f0
-[08/20] loongarch: kvm: remove stack copy address of pXd in pXd_offset()
-        https://git.kernel.org/mm/core/c/bfa25acc
-[09/20] riscv: kvm: remove stack copy address of pXd in pXd_offset()
-        https://git.kernel.org/mm/core/c/f9d6060a
-[10/20] riscv: mm: use proper set_pXd() for generic compile-time folded patable in vmalloc_fault()
-        https://git.kernel.org/mm/core/c/616c8b83
-[11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with ascend order from PGD
-        https://git.kernel.org/mm/core/c/6097176c
-[12/20] x86/mm: Introduce helper for checking direct map 1G page support
-        https://git.kernel.org/mm/core/c/bc54d4d3
-[13/20] x86: mm: use pgtable_level enum in effective_prot_pXd()
-        https://git.kernel.org/mm/core/c/c7fbc5e3
-[14/20] x86: mm: carve out the generic compile-time folded pgtable case in effective_prot()
-        https://git.kernel.org/mm/core/c/a330dee4
-[15/20] openrisc/pgtable: drop __pmd_offset()
-        https://git.kernel.org/mm/core/c/0a90b8ae
-[16/20] mm/pgtable: optimize pmdp_get() and friends for folded pagetable levels
-        https://git.kernel.org/mm/core/c/cb108376
-[17/20] mm/pgtable: catch abuse of folded dummy pgd_t/p4d_t/pud_t
-        https://git.kernel.org/mm/core/c/3410e8df
-[18/20] mm/pgtable: disallow calling (pgd|p4d|pud)_page, pgd_page_vaddr() and (p4d|pud)_pgtable with dummy
-        https://git.kernel.org/mm/core/c/c0611c1d
-[19/20] mm/pgtable: disallow calling folded set_pgd/set_p4d/set_pud with dummy
-        https://git.kernel.org/mm/core/c/2276a877
-[20/20] Documentation: mm: clarify behaviour of compile-time folded page tables
-        https://git.kernel.org/mm/core/c/20280c60
+[ ... ]
+
+> @@ -1194,7 +1194,7 @@ static int u32_change(struct net *net, struct sk_buff *in_skb,
+>  		struct tc_u_knode __rcu **ins;
+>  		struct tc_u_knode *pins;
+>  
+> -		err = u32_replace_hw_knode(tp, n, flags, true, extack);
+> +		err = u32_replace_hw_knode(tp, n, userflags, true, extack);
+
+[Severity: Medium]
+With skip_sw now reaching tc_setup_cb_add() as err_stop=true, the error
+branch in u32_replace_hw_knode() can run for the first time since
+695176bfe5de. Can that rollback remove an unrelated filter from hardware?
+
+net/sched/cls_u32.c:u32_replace_hw_knode() {
+    ...
+	err = tc_setup_cb_add(block, tp, TC_SETUP_CLSU32, &cls_u32, skip_sw,
+			      &n->flags, &n->in_hw_count, true);
+	if (err) {
+		if (new_handle)
+			u32_remove_hw_knode(tp, n, NULL);
+    ...
+}
+
+u32_remove_hw_knode() sends TC_CLSU32_DELETE_KNODE through
+tc_setup_cb_destroy() to every block callback. That includes the driver
+that has just rejected the add and never programmed the knode.
+
+In ixgbe, the driver named in the commit message, root table knodes
+(uhtid 0x800) are deleted by slot alone. The child_loc_map ownership check
+is skipped:
+
+drivers/net/ethernet/intel/ixgbe/ixgbe_main.c:ixgbe_delete_clsu32() {
+    ...
+	u32 loc = cls->knode.handle & 0xfffff;
+    ...
+	if (uhtid != 0x800) {
+		...
+		if (!test_bit(loc - 1, jump->child_loc_map))
+			return -EINVAL;
+    ...
+	spin_lock(&adapter->fdir_perfect_lock);
+	err = ixgbe_update_ethtool_fdir_entry(adapter, NULL, loc);
+	spin_unlock(&adapter->fdir_perfect_lock);
+    ...
+}
+
+ixgbe_update_ethtool_fdir_entry() then erases the FDIR perfect filter at
+sw_idx == loc, whatever it is, and frees its fdir_filter_list entry.
+Ethtool ntuple rules and u32 knodes in child hash tables use the same
+sw_idx space.
+
+As an example, an admin could first add an existing rule in slot 5 with
+"ethtool -N ethX ... loc 5" or a u32 filter 1:0:5 in a linked table. Then
+they could run something like:
+
+  tc filter add dev ethX ingress protocol ipv6 u32 handle 800::5 ... skip_sw
+
+The call chain would be:
+
+u32_change()
+  u32_replace_hw_knode(tp, n, userflags, true, ...)
+    tc_setup_cb_add(..., err_stop = true, ...)
+      ixgbe_configure_clsu32() returns -EINVAL (protocol != ETH_P_IP)
+    u32_remove_hw_knode(tp, n, NULL)
+      tc_setup_cb_destroy()
+        ixgbe_delete_clsu32()
+          ixgbe_update_ethtool_fdir_entry(adapter, NULL, 5)
+
+A mask that differs from adapter->fdir_mask, or an action rejected by
+parse_tc_actions(), would hit the same path. In each case
+ixgbe_configure_clsu32() fails before it touches the hardware.
+
+The tc command fails, as the commit message expects. However, the filter
+that was already live in slot 5 also seems to be gone from the device.
+
+If slot 5 belonged to another u32 knode, the software side would still
+report it as offloaded (TCA_CLS_FLAGS_IN_HW, in_hw_count, child_loc_map
+bit). If that knode is also skip_sw, its traffic would no longer match in
+either software or hardware.
+
+Before this patch, err_stop was always false. tc_setup_cb_add() returned
+0 and this rollback never ran. Since the patch is Cc: stable, would stable
+trees pick up this behaviour as well?
+
+Should the rollback only notify callbacks that accepted the add? Or should
+ixgbe_delete_clsu32() check ownership for uhtid 0x800 before it erases
+the slot?
+
+>  		if (err)
+>  			goto errunbind;
+>
 
 -- 
-Cheers,
-
-David
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130123028.516696-1-jedrzej.jagielski%40intel.com
