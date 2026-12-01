@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113361;
-	b=BoAKQi0CspTEt3sBc31OmlkrsxS6ouJYI6SXZ8qj1uX8SvTqTP0+Llgl4OK/WqwN9Lrt
-	 NnGdMZuwJiDTaJ0tXRTAPKm560mj/uDuyWtT34maa2rob5rEn8VTnHeK2q9d3WeYCDbV4
-	 bp5lyz4J8lJhjFiH5Q1tO+GapFJTOz2Px5ZJNBuKk4NkqY7UFOUCh8IFrgcK1iici6Nzq
-	 bXAa7NPHxiywttIg65UT63pUpZ20uI18F6r0O+JvlrlFh4KfG38aNJbUnYXqLIeH3XNrM
-	 /yK2oOndqvcn50nSduZJ+ujLQ02xibdg7G3Wp8quxjCYNf09iAFRGEeH/Aafz+b1L5A==
+	t=1796113364;
+	b=tqTjR49dHAIMYQMFo3qSjYzsWHbb6VfKKD7mRjB+flE75b1uRCMg8q0c5OmsRNkfGzfQ
+	 XgHRHmj6sQFn4fD0wnFNHG1Ckn6EVa8GEQnXSV1UQVzwWrO8mrKpL8OmStumYq5uAKihn
+	 +om3YyUPgXABepQjOebNiX8i64HL1F5U7nkI5p/MNG5/1CzpbQh9LLf/FPFCMu3sX1h5O
+	 65oyuBpgaX/QCh5nUgbwxDX2L4z/EkEUYI3sECzFQFWWKXzOsMzHBojIL8WDNqwNwztVr
+	 rlWfyLadDWGCeM94Fo0csi+07RN5Gh3ns0Eeqv8S83aXUPkgI+AR10PpTOOsKxWOKjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113364;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=r9Xhs+HNFlqpnrBXh3/paOqQnMrVHCZgywkOuDpe5d0=;
-	b=WNvl/Nn4GoRUV8I58fLyYKQP/zo6JeDuni0ARFvwqCGQGr912rKNznw+SDFgXlJ76hk/
-	 hnX05AEWwZqiSJ0IGTnM9fP9FlUJNDAc0H4iJ1q/zhahZ/2+Hv7P/tJmq9ZiEkoAOPVOe
-	 3uIa/9Yju6WGoCCnxS9lGOPMzSWJ/+uE/xImzurI8eBIyT/gRdwkzDdMQcB3M3avnO6Oq
-	 +pqKCFGl45UPyw5YvaPe6DOBCzGcWrKGTDygKdXKI0XE60DR1WJA43DNQiYSbjOtbmKEA
-	 Ve56GekOqzmk5q8Eaa/6HPIki2yK+x/bgOrTp4pMPs5pSF4Nrj3Y87wgy5fY4hw3xTw==
+	bh=7d3X5tW7Y4QFZ8Fl7oH222LRIYyec/L6gtLUCrE5Dsc=;
+	b=Je2abKJf9ohHgG5VmDUAf01I38Vfx3GavfU1r39nmEZT1eDtWqdjerloQBl1JHoBXl2l
+	 TzDp16dwvMIT8P25MDbm3kKWRSky+7rkNWUVvTuSFtzLUagJKHW2EJ1X1LBwPV25fjFve
+	 CI+f6zk9y9NqcVHCQ7jnbQPxnMuc+QC3PHMdI0XWrKKcywdXLw/7IpXCbh/hu+aSWVRiy
+	 1bvuoBbCWzdkvQGn/Myf4EXbtVmyh1RnhZZetrjkhTHSf6k7G8n/j6Bz+dwqNF2KOJReU
+	 6j3V0f1Yc6Avtz3d8MIGLwQce6hnauNwPDRaENuLRSFKKj4dn548z4gEQoindSztz2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pereq.eu;
 	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=FWyJBUCz;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=U7zHZy4M;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3140E606A325
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 08:22:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3140E606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D1A606A325
+	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 08:22:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25D1A606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=FWyJBUCz
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so53419425e9.2
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 00:22:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=U7zHZy4M
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so120291445e9.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 00:22:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796113360; x=1796718160; darn=vger.kernel.org;
+        d=pereq.eu; s=google; t=1796113362; x=1796718162; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=r9Xhs+HNFlqpnrBXh3/paOqQnMrVHCZgywkOuDpe5d0=;
-        b=FWyJBUCzLp3uZq7IfewA+j7g22e6N8RxXk0kT7iC4bOeTAvKDn8pIhPdfnVqFVL+Y4
-         JihROhWdQ8oEY201tzc7XRmP2SFAJZy4zHBORCXbEzqK+LKI07Gien73h/aaW1slwRpq
-         6FR83hUBySOscvx2kuXi+Z8D+RMsGq+ho7LYolchLbneUxzzpEviYLtQ6mUI/6hniRFw
-         gRbLPgG+i4egRcXbNbmtVomFC6dy2CZT91ecjISi0nAyJzMwSy8KNpa9i5gFzTdxprtm
-         gsjuxuFmHecK7nj30w8hfb0tT+QOcdbZflkV0o1QYC/G/7ptv8cqrsoymH6m3AakCW9R
-         OgTg==
+        bh=7d3X5tW7Y4QFZ8Fl7oH222LRIYyec/L6gtLUCrE5Dsc=;
+        b=U7zHZy4MiVl1B9iFn7/vH4tri5aXlK06WIXCO4CR26hZgo8DO9/qGD3hOThJOdaS1c
+         P/+INTnp9z6oFK+RqZF/5gcrSgckuw4oCedf1K2upJnSVYTfOursTcGoOYvm2VrI7520
+         jtYM/pwfG0FnZWL79AmCZmsgV0qDhiX9Q9oCB34QujVTaPqK01dyBmCnzK3RuSStTTcB
+         ZLBWmOTeQyzVsp8FZ3c65rXSrC/SISEtKafewqvYiaUcLzdQItG7JswzDfPKSMnE9wue
+         i0h8BcJw6GPik0izgyDQboFW+FODai2wHnXJc7rvz4iBhqYuLynVDcHz7NqvlfcPYo0a
+         N5dQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796113360; x=1796718160;
+        d=1e100.net; s=20260707; t=1796113362; x=1796718162;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=r9Xhs+HNFlqpnrBXh3/paOqQnMrVHCZgywkOuDpe5d0=;
-        b=sEwflLk33gV2+uPsLQWSsY+CFy+r3BfXMB0qDXFoYbply4u0XNwc1+dy0Z6TVuS9Na
-         NOgjz3fqDkPjKs9Dkf4hJzUWBHUi2ZJzXnOdV8osNUZSDvqxwg0s/d/cBG6p7nSkD91i
-         fDJ5zT2uKDodHbdsKFQ3smPLx8/+tYgHNsK0SAsTiz/j5CMKUH+k90kW7/suqziFBXnd
-         +CU1FqD14qqcP9TVJZXWusghG5rjLeXqegvUC8BejUKWdWIWrcw7Ym/dH2SaVRRmGZ/c
-         YIl6rriUtpsAiSbvuQJrft4iErgX2IK+uTWqUfiRZNfFksBKJqZOTYv7pbb38d68u+iS
-         3cHw==
-X-Forwarded-Encrypted: i=1; AL+hErG78FIoKLWJVFmXdMAKFjXq9k8ikzF1fOYPnyrMwETqfHv4SQZIufOnsihILr8pqI59tATZk5Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9zWYnoiyiJDmemN5xV8TTbiyErB4D4KRcm7ZmLfnBGSVuR8gLb
-	gSMoDJEBbbKJ/YSNBecaZnd4h0WgZiLzQSNuCyMXgYPVK4XNjrKjTSd/2/ICrqE1Vsc=
-X-Gm-Gg: AZFdTZffaJWR7mYiKt7Bz2Yb3YJV10leV/2uPUrdjHWQw8oro9A1TQz7WzRaLsWSc/x
-	G7icFqqCyxH6LEMiQ6eTYA+y6kQXyIV66YUSkJsA5m8YUmUmH9t4dvzMN2dWLKK1oszOsdEy+U1
-	CGoz70a4lnbxM5Tn7FfMWI4d5n3ogmfMN5cgYh3fO9w1BiD9NhC1FJfxNmFQXgH6aEi4/05g+yo
-	/U/DyoRJ1u7mGV75OGk9ezbiFfvPHVtW4ImvvzsmvW5UQiypXJO3n6GxQctzenbEz7XN5ux7aHe
-	NS4jWRt3ISJeNmusWi6/Ltk+eBghG70Dn9+9fdrmRb34YKgsCzryMOC/X3xc98d9/8Wbj2sNvh5
-	j1dnxfOUkMRi8T5bTLuph3WZ+GVUqeewL1UKfJSXMldrXtesyU+YSdbTKdOjNDUfO8kyVY8LIcO
-	RYSJGlyOExbMICONrL/RbUVcJtlkgzUKxyK7nwltllYSUraI59VWFAniBJFwQ/BQXgrHNkI+STd
-	Eb8MtE4u7hxhxCPEJZln74YQzUun7fCBVnvqus1JIahFFOrCPUxLZSnEEeM8QEqy6G59JkaoKot
-	7R4WVdZaLV+ppDSpm4E=
-X-Received: by 2002:a05:600c:848d:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bb88940f1bmr714257855e9.34.1796113359465;
-        Tue, 01 Dec 2026 00:22:39 -0800 (PST)
+        bh=7d3X5tW7Y4QFZ8Fl7oH222LRIYyec/L6gtLUCrE5Dsc=;
+        b=KeTjEo6TnamdXnx8ikqUuoh3HUdZw5gHHmUa/m0ODPtZWdZsZrGZbcpChzh2Dx3bEZ
+         MIj4+Ity3ayMYTpDVZjV+ZF3lv6y2KN9KMwyFbOHydpX9gB6Be4yqBSNzFyKhZ/LdYLc
+         hN/bPk5nqGGxrpcnVfMTQul/go5Ndok16pW7NBFUBTTHtfUqI6J6N/6lhthnugFyqmOR
+         DkzAz8PXCmhiom4p8U9AeQ2k/Tkinnk/Nlbe7wXZPYBUm0gQVx6VELtZjlUPJhObd81S
+         77DPkXwRg9eJ7rMp/oQPRIKaHadcRmJj2g/TEJxKbfMTCUwVslYcWofVQqaS5UAC7/dN
+         U3fQ==
+X-Forwarded-Encrypted: i=1; AL+hErFlDvV4/hdp/SDmrmybaUHoVWXg7zAHlXdd59i6yLc0l1D00ZzI4gzphfyhkad0rj9CN4npp78=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/QnRszEq6O9Q4UxRwEZP+9RNXjdIDQX8d3BzZwNEyAF9WDeSZc
+	k2WqLOOt+0/bX/g69zPNPvwUDF6i8IEKUzD+ug3Zo8xCb8LX2AeaZL26ARB7/4KjQKQ=
+X-Gm-Gg: AZFdTZeAw274WTWBenB0wFr/IYr1fp3iiO2i5YNN3mCRCQnVUAYKCPshuc2vbOcVYIM
+	YozxRlVND042f98Bq4nAZtUD2f++qC26exm8ZJ5S1TX5hnpTmSi7SDqMXsZ1KmiAOSGnI01o+9B
+	9mrlSVP7p8t5/YIIVTBBxAd2Qt2XV8jPqjsqOsYlSVJ2SNEozEsoYx8c9heoGroU70UQxRCBwv9
+	oA/kJtcA87Up1EYk34C/h1lPDr7nP2rMYynas3sKxHb7xHAEb20dZZ8YrtGSDtqi8aQZVcWAVyA
+	OhqTKcwbMJb7+Adzv67zhvYyKdRL0+NeDg0dOPG4MxspbkWpjts3dZcqQ9Jk/psFVfwEQ9APlqJ
+	uwgu8gq7rA0RthLcFB2koNrEXDbSruRnLHMy7WpLW9ce1GkOKOVBTffEFxbPxeaNhtMBc/Ecu9G
+	pVPcSBcnofBzPVW1g7XacNwBukv89zdu4cv637BFQdVh6d+dyCr7dNRetRlUyGiEpvxydBl1R5o
+	OOAAx+CzIuYklENpiOdeABqw8mCG+wl6xxw8gWUD2LgkvP6euQmov6iTKp1wdSNNGZFSIWCMA+T
+	SK7A+MTBoHpS1uSOcGU=
+X-Received: by 2002:a05:600d:18:b0:4bb:be79:2d with SMTP id 5b1f17b1804b1-4bbbe79011fmr156606535e9.12.1796113362443;
+        Tue, 01 Dec 2026 00:22:42 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853368d3sm959027125e9.1.2026.12.01.00.22.38
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906d6a13sm602982385e9.3.2026.12.01.00.22.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 00:22:39 -0800 (PST)
+        Tue, 01 Dec 2026 00:22:42 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Date: Tue, 01 Dec 2026 11:22:27 +0300
-Subject: [PATCH 1/5] pkcs7: Don't trust a blacklisted certificate
+Date: Tue, 01 Dec 2026 11:22:28 +0300
+Subject: [PATCH 2/5] certs: Fix error checking in
+ is_key_on_revocation_list()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-pkcs7-v1-1-ace9edcd1a53@pereq.eu>
+Message-Id: <20261201-pkcs7-v1-2-ace9edcd1a53@pereq.eu>
 References: <20261201-pkcs7-v1-0-ace9edcd1a53@pereq.eu>
 In-Reply-To: <20261201-pkcs7-v1-0-ace9edcd1a53@pereq.eu>
 To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, 
@@ -107,42 +108,42 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  Dan Carpenter <dan@pereq.eu>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
 
-If you have a signed module but the signature is blacklisted then it
-shouldn't load unless you have a second valid signature.  The bug
-here is that an attacker can load the module by adding a SignerInfo
-that names a certificate which isn't in the message, with random bytes
-as the signature.
+The is_key_on_revocation_list() function is a bit unusual because it
+always returns errors.  An -EKEYREJECTED error is bad, while -ENOKEY
+means the key was not on the revocation list and that's the success
+path.
 
-The problem is that pkcs7_verify() checks for the blacklist but it
-relies on pkcs7_validate_trust() to check if the nonsense signature
-is valid.  But pkcs7_validate_trust() says that the blacklisted signature
-is in the accepted list and accepts it.
+It works by re-using the pkcs7_validate_trust() function to find the key
+in the revoked list.  If the key is found that's bad.  If it's not that's
+good.  The problem is that pkcs7_validate_trust() gives up early with
+-EKEYREJECTED when it encounters an invalid signature.
 
-Make pkcs7_validate_trust_one() reject a blacklisted SignerInfo.
+We could write a different function that doesn't give up instead of
+re-using pkcs7_validate_trust(), but in practice a key with a bad
+signature should never succeed so just treat that as revoked and return
+-EKEYREJECTED.  Or if we hit an -ENOMEM in a non-malicious situation
+then we are already scuppered so rejecting the key is fine.
 
-Fixes: 03bb79315ddc ("PKCS#7: Handle blacklisted certificates")
+Fixes: 56c5812623f9 ("certs: Add EFI_CERT_X509_GUID support for dbx entries")
 Cc: stable@vger.kernel.org
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- crypto/asymmetric_keys/pkcs7_trust.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ certs/blacklist.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/crypto/asymmetric_keys/pkcs7_trust.c b/crypto/asymmetric_keys/pkcs7_trust.c
-index 9a87c34ed173..7f8b80c8488a 100644
---- a/crypto/asymmetric_keys/pkcs7_trust.c
-+++ b/crypto/asymmetric_keys/pkcs7_trust.c
-@@ -30,6 +30,11 @@ static int pkcs7_validate_trust_one(struct pkcs7_message *pkcs7,
+diff --git a/certs/blacklist.c b/certs/blacklist.c
+index fa561c12eabf..abadeeb5baa7 100644
+--- a/certs/blacklist.c
++++ b/certs/blacklist.c
+@@ -294,6 +294,8 @@ int is_key_on_revocation_list(struct pkcs7_message *pkcs7)
  
- 	kenter(",%u,", sinfo->index);
+ 	if (ret == 0)
+ 		return -EKEYREJECTED;
++	if (ret != -ENOKEY && ret != -ENOPKG)
++		return ret;
  
-+	if (sinfo->blacklisted) {
-+		kleave(" = -ENOKEY [blacklisted]");
-+		return -ENOKEY;
-+	}
-+
- 	if (sinfo->unsupported_crypto) {
- 		kleave(" = -ENOPKG [cached]");
- 		return -ENOPKG;
+ 	return -ENOKEY;
+ }
 
 -- 
 2.53.0
