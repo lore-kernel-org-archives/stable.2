@@ -1,120 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796116835;
-	b=xSVZAeZ5xEX5471OZ1ww68hUPWocWggw41LJOQkr20+wr0GQK9hg50JvUv7FA+aJLUAX
-	 T7Bk6dArj+Tn/cqcm+YQhwwZYn42iVYRMlxg28n8dZxXu4ciCMNfbBrS8WT27ERPePbi2
-	 m0TKx0P1RbkhmpeFsgeOtKzteuHBPkUO2VgYGQMRG78VqriXeCUCgJTprQBoqNEm5AX9Y
-	 WSpviBfwZhywtm3Dv7L47V2jisTZbn/vZyZMVQAm4UaXAQ6BzdIQ8WopChczI/7lTd2M5
-	 3wU+QOq09yQQanDbChWY3Y/iOd7S9M6V1iiiy7eADfogHpqruSKY7DzTrsr/oMqBgOw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796116835;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796117037;
+	b=V1LIMUThhPygruwNazqUtY6fSAMaLq1P+2YAeH89d7DggwePNivqdFOfkWHnWugtVL5C
+	 m+L8XttroosbWG7TcmEJB5hKt79BXCBEVOxCXcLRP6V8YMMaHDYO0BbiS1GgkOPRtV89S
+	 WaGgifwm4ysVaXh94AFaAal8BjVk6yrNpkzcehZG2F8otrfjopHqpqKeT72lc4snJvvAy
+	 DKv0vF0yFk1LOQVwMhUIu69OI1ICxIM//crDo2e0W/LieRumZ8XGvLQY0vayIiKOOpHMc
+	 K53KMpRq0rhgf5CZR+0y5nB3MEzdZb47Bkn/F87yjh18V6VG37RNlNUg9gxo2WFQtFw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796117037;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=+HTjXX2iWPcMY39VdUYwt/i2rfqrA9KYKnmTG0NdLsE=;
-	b=GkR5zouWidub9LKinG+u74VZXvMNwPForIC87+5x12iPYHapMTka2hIQceltEjUd4gEy
-	 u/yIVwh1gPe9eKb4SDcu7sM5N7UQd+wBdbAMV9d1sYMA5PLaoy4gK4p4NDFNHw4/RJroB
-	 5QylH+os92W9ll9zHc8yTN4GT8zw4PbGZPXiwON2i2XpyjudSQO9WND/JP0FttIRcUJrX
-	 bWnm51vSOLiZWEzoeE1JhV8oYeYeYT/hcM4GEJ0cEEcPL/a4rNtzcpomh+4kyR8BrkHl6
-	 wlpxyPN7AaU/dDURx3vN6MfoCJ6usymPkdGQxK0/Su98Ftd7Ii7GgALGwOjcxH0eicg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IQ2TGCDK;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q1DuavnX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	bh=4jVJFN1IOa/Twh5v5uQrHkb+1hct7M6pgE1ODM6w5X0=;
+	b=oFxZVIvHnJIPxv7lUB39Ql1E3Lfgoh8FRBzK029t9Tfhb7aO4iqOHSYc+90lfsdf8UuQ
+	 CqrMmJbrq3L5vxzi22WWiE+9DsGk4S8WsS3kyDsM8ZOkRpagQqr52hVbkGYGEHl3nQ9Qa
+	 NaUEbUsSU5YOXt/Rj+iHkD480mmapcKHBq3qAB8MfJwbJmHyFkx3Gf2tN/Uqe3Iyh2KZt
+	 0MO7VF60vn8+g0A91GTBSExbQj9kawGZr7plRvhRiI5KsvFPNUVCrmBMiISuq//1HRDcl
+	 KHuEiMMCIB5ETWLADQ9LzmKCfsq9LqF9CgKJgzkZjTukYzwveWqI6/ypze1g/OLLluw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gbh+GB/N";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F43C606A31A
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 09:20:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F43C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC64606A31A;
+	Tue,  1 Dec 2026 09:23:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IQ2TGCDK;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q1DuavnX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796116834;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+HTjXX2iWPcMY39VdUYwt/i2rfqrA9KYKnmTG0NdLsE=;
-	b=IQ2TGCDKJGVnmP/1kmncgz6YI3OJNKPpPlngd1MGIit4nJ6wxUPyOsTBHwEWCwWr7SmYv9
-	oTVUVBtf/+4VfsRfNJx1Q1Xx2/9u51i19ZdQf1zZjTL8qysZMSQF6w/kleuG2ugFbq6HzD
-	9T399S9Ec4QkX/yHe7L6d+WT4YSByso=
-Received: from mail-lj1-f200.google.com (mail-lj1-f200.google.com
- [209.85.208.200]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-374-kz2nzOweMkyyBYc-XeNIkQ-1; Tue, 1 Dec 2026 09:20:32 +0000
-X-MC-Unique: kz2nzOweMkyyBYc-XeNIkQ-1
-X-Mimecast-MFC-AGG-ID: kz2nzOweMkyyBYc-XeNIkQ_1796116831
-Received: by mail-lj1-f200.google.com with SMTP id 38308e7fff4ca-3adf2609b2eso6069231fa.1
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 01:20:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796116831; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CQixHng030PejC4YGsFUZ35O+/XiFOT9DUXx9WcqpeVG8Vu7W5G/sydwheKFXGtUyL
-         BZmRjubYniPpQ7CIqd93FtpAWCkiHanyRmKyn4ZCMBtMt5M/PUxU0a1+mc5AUCZ7ipXX
-         hiXLz/dGksmYsDbH76J0h5nkbH0woaJC+L8F41iR3F64q0chvKla+DfPPH7cYE8N09B1
-         EhKb/rIlYrFMeJ+bO0qVLXFuVtTTBUOwHj76X3dQHlGcIiL52gKq8O3AAqEyRJDqBWae
-         H1RfIyAq9kNgu9qia5jZlFkqKs5prE6K8qNMCShyxlVzkR7a5QSqAzrRfPk+oGOdI94S
-         t7mw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=+HTjXX2iWPcMY39VdUYwt/i2rfqrA9KYKnmTG0NdLsE=;
-        fh=/97+vaKUxnwyima16lAlgA/3eq/ss6Zvwz+PDDxSnIY=;
-        b=UKK/qx2SUj++HSjzVsVvYG/i2bWQWJrAdU+xyhXHWp5pA6s0NHB7szeleUp17PQ9Pr
-         MqUw7dCjMAI8L32gdcReXC5tu70FqUFGd5POAwpCS2SddmBcYfzZDyTd4vxyLipDfXCx
-         gDOjJTD7uTszqKxwjpnrYKgriea7O8RushdoUMTb+bqTQ3GejXtCm28p48S5uJhlp3hT
-         mLV1kLCnW0i+aoaSBeS92fLaJLcaSZKk3xXAb4mcgjxYYc1KwbIOLe1y07gmQthLrR+q
-         A/kKOzUhyNa7R6QEjx7c1kUOtIuXrnb6ozQWiimMDbYJapdE3JRJBqys2vBEkoiTbbon
-         lAUg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796116831; x=1796721631; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+HTjXX2iWPcMY39VdUYwt/i2rfqrA9KYKnmTG0NdLsE=;
-        b=q1DuavnX2GqtuSrcTttCeKG+y5Hw1U2vzf7V1UTS7w0n6jSclcMh4jjmwlvEEeuYj+
-         k52GL5sstW4lSOCIG8LfQdBOrT1M9LLeu1smC3AAtI47TJXEMgOUP4FYsiucdlCCHZe5
-         fLctdUpctmiezsKcRcSaO+KYyTOm4HrOQCYTFo9izAP0FkHXyL4YyjsmGjtyXORnpomI
-         Ukkq2q5WFt9ZtY51D5Edo8HXkg06lkYEGadozG7gl8+NJVnIRttsPV4PqLsFrJr5+H4X
-         oq9+ETSSBt1lkpYLG9Tp5j2ZA/28ESpYl9Mu++36KCH9fd31T5tqTZ/aD7HELcYwNfEk
-         TBGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796116831; x=1796721631;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+HTjXX2iWPcMY39VdUYwt/i2rfqrA9KYKnmTG0NdLsE=;
-        b=mM2o/wwQzLQ6zr8fSTaZrMj4WTXdqYyD/794wYenCADGimv9wKwD1or/QPKFSCHJzJ
-         rU8350PHtivVT5Nd0dkAbkZABduaL2aX692taG7rjF/ANMbkegPdOClDAABrXJ8jvMyw
-         MZR5E6DGCISgt/uY/fEenMGSe5rfZz0qfgq/lgiW3QORnkJxsfErel4sRvoZH0kAEgfS
-         2y8E18nLU6eHi3mmHAmqXEn/yCNHPWMOPYssiUSLSht3kb4Si966zkdo0zW1Zbtx4qKH
-         wD99nf7zcozHMBk1TninNZxP1fVR1jQ9fyc9yaZukjGoyaA3Dc8tmDbNx0sHok+qgucl
-         umUw==
-X-Forwarded-Encrypted: i=1; AL+hErEAZxR28vBxS1MfA8t3vAozqDRtrW8a3GJjt8MF57/tNCd5OBM4m2nAamRoiu16M08RbPGO8vg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8k+KwUnbDpjLU0CHvKMieF7qPYhG6Cnlf4stT17WwMeGtOf53
-	mYZ85bHp+5cBQg2RLjh00Utui4+qlHG0U+yrTqswDEoknqiBppyIZjiwJVDQCcXlo4RYY51zBt6
-	D3ttw6LrJ1WmjXa551PCNnXvjyf+xKgj4r+nNxDS2y+qgyvIZEL1R1SdTTYdyO/lA2+kQJBQifE
-	5SMFDtHTuml8CCWRGKvBIhFEnmC7PT6zt6
-X-Gm-Gg: AZFdTZeik11AAhYXrnEX5pGl4OHGxs6qM2954dA3ZOgZ7uqhHJFRBPtesPVlbibirhg
-	XzR6Qpi60FZ1OrO0INggEXIjan+ZEdVThAMB3Qbm/o56wZawBKa0+8pgigScoi75YuDwKVivUnS
-	+sewjOKc+fk2SBQw+Ez7g4oXb5GdjMkJ3KWwkRCJ5neEwDZ60SY3d9PpXg
-X-Received: by 2002:a05:651c:a110:20b0:3ae:1073:570 with SMTP id 38308e7fff4ca-3ae7f7cdcf9mr78694381fa.0.1796116830738;
-        Tue, 01 Dec 2026 01:20:30 -0800 (PST)
-X-Received: by 2002:a05:651c:a110:20b0:3ae:1073:570 with SMTP id
- 38308e7fff4ca-3ae7f7cdcf9mr78694201fa.0.1796116830307; Tue, 01 Dec 2026
- 01:20:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbh+GB/N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E81A1F00897;
+	Tue,  1 Dec 2026 09:23:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796117037;
+	bh=4jVJFN1IOa/Twh5v5uQrHkb+1hct7M6pgE1ODM6w5X0=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=gbh+GB/NmlyUCsPziVZ/S/MLVfhe1UVuLl4+8MUpW9cOrSOW6v8vcJ6W3PWB955Eg
+	 xXtSu9Kt8wUg5SAgWnjKjazVSHvnyM3XonTrvB+1+rz2LrXNyTui88xcQltZmgOlqU
+	 mxy6SjbEUj4yIzHcQ+/OeiT7uQyyivtAbcWstQDn12FgXUZDcIYCuepuY4waIdAFWD
+	 Qz4m1FyiJxOC8Raxnaw1MeQPzju5nMC2Wy8d9NNP8P6cuiBRihzdOArQieOmyZRrz9
+	 0Gv+ZfmzwMKmmc84U5X3w4gC8W73Kfa+8wsfDqeG9v3C0syy0og0E67hFg5I6Pivv0
+	 mfZuh4piSVTQg==
+Message-ID: <007d482a-b02a-42d1-8408-0f1cb4cd4628@kernel.org>
+Date: Tue, 1 Dec 2026 17:23:54 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -124,131 +51,163 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261015113738.435986-1-juhee.kang@redhat.com>
- <a626dba9-6aa2-4cf9-883d-8c6f94770d6c@oss.nxp.com> <CANBgpCxKYVExEgpS-8PqWqHvXV1nkF+1CzekQKnHGsTJCq7WKA@mail.gmail.com>
-In-Reply-To: <CANBgpCxKYVExEgpS-8PqWqHvXV1nkF+1CzekQKnHGsTJCq7WKA@mail.gmail.com>
-From: Enric Balletbo i Serra <eballetb@redhat.com>
-Date: Tue, 1 Dec 2026 10:20:18 +0100
-X-Gm-Features: Aa3M54rh7QVbbNwyPhvnnZAR8gDPHmX3gYTsK0Su87a706M2wK5hPsVdH473_Jc
-Message-ID: <CALE0LRtFNdL=4rvRUU7sMFJQw-9bSUtBH_T2yZdGwTY2p7MDFQ@mail.gmail.com>
-Subject: Re: [PATCH v2] clocksource/drivers/nxp-stm: Register sched_clock once
-To: Juhee Kang <juhee.kang@redhat.com>
-Cc: Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	NXP S32 Linux Team <s32@nxp.com>, Dustin Black <dblack@redhat.com>, stable@vger.kernel.org, 
-	Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, Daeho Jeong <daehojeong@google.com>,
+ stable@vger.kernel.org
+Subject: Re: [f2fs-dev] [PATCH] f2fs: don't run out of free sections in the
+ dry run of resize_fs
+To: Daeho Jeong <daeho43@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, kernel-team@android.com
+References: <20261116193542.111825-1-daeho43@gmail.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <20261116193542.111825-1-daeho43@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On 11/17/26 03:35, Daeho Jeong wrote:
+> From: Daeho Jeong <daehojeong@google.com>
+> 
+> f2fs_resize_fs() migrates the blocks in the range to be shrunk in a dry
+> run before freeze_super(). Checkpoint is blocked there to protect
+> MAIN_SECS, so the space freed in the meantime can't be reused, while GC
+> and other writers keep using free sections in the remaining area. On a
+> busy filesystem, free sections can run out and we hit the below.
+> 
+>  kernel BUG at fs/f2fs/segment.c:3020!
+>  Call trace:
+>   new_curseg+0x9dc/0xa50
+>   f2fs_allocate_data_block+0xa2c/0xcb8
+>   do_write_block+0xd4/0x2b4
+>   f2fs_outplace_write_data+0x78/0xcc
+>   f2fs_do_write_data_page+0x564/0x69c
+>   do_garbage_collect+0x1668/0x21ec
+>   f2fs_gc_range+0x274/0x41c
+>   free_segment_range+0x290/0x33c
+>   f2fs_resize_fs+0x200/0x530
+> 
+> Without CONFIG_F2FS_CHECK_FS, checkpoint is stopped by
+> STOP_CP_REASON_NO_SEGMENT instead, and writes fail with -EIO.
+> 
+> Stop the dry run before free sections run out. To migrate as much as
+> possible before freeze_super(), write a checkpoint before the dry run,
+> and repeat them as long as the valid blocks in the range decrease. The
+> rest, if any, is migrated after freeze_super() as before, where no one
+> else allocates blocks.
+> 
+> Shrinking a 4GB filesystem down to 4MB of free space with two writers
+> running hit the BUG in 3 of 4 runs on a 4KB page kernel, and in none of
+> 4 runs with this patch.
+> 
+> Fixes: b4b10061ef98 ("f2fs: refactor resize_fs to avoid meta updates in progress")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Daeho Jeong <daehojeong@google.com>
+> ---
+> This applies on top of "f2fs: reserve space to be shrunk during resize_fs"
+> (v3), which changes the same function.
+> https://lore.kernel.org/linux-f2fs-devel/20261114011807.3811774-1-daeho43@gmail.com/
+> 
+>  fs/f2fs/gc.c | 51 ++++++++++++++++++++++++++++++++++++++++++++++-----
+>  1 file changed, 46 insertions(+), 5 deletions(-)
+> 
+> diff --git a/fs/f2fs/gc.c b/fs/f2fs/gc.c
+> index 7609c23ec27b..2d2cc3417c36 100644
+> --- a/fs/f2fs/gc.c
+> +++ b/fs/f2fs/gc.c
+> @@ -2241,6 +2241,14 @@ int f2fs_gc_range(struct f2fs_sb_info *sbi,
+>  		if (is_cursec(sbi, GET_SEC_FROM_SEG(sbi, segno)))
+>  			goto next;
+>  
+> +		/*
+> +		 * Checkpoint is blocked in the dry run of resize, so the space
+> +		 * freed in the meantime can't be reused. Stop before free
+> +		 * sections run out, and let the caller migrate the rest later.
+> +		 */
+> +		if (dry_run && !lock && has_not_enough_free_secs(sbi, 0, 0))
+> +			break;
+> +
+>  		do_garbage_collect(sbi, segno, &gc_list, FG_GC, true, false);
+>  		put_gc_inode(&gc_list);
+>  
+> @@ -2411,15 +2419,30 @@ static void update_fs_metadata(struct f2fs_sb_info *sbi, int secs)
+>  	}
+>  }
+>  
+> +/* Count the valid blocks in the last @secs sections. */
+> +static block_t f2fs_valid_blocks_in_tail(struct f2fs_sb_info *sbi,
+> +					 unsigned int secs)
+> +{
+> +	unsigned int secno;
+> +	block_t valid = 0;
+> +
+> +	for (secno = MAIN_SECS(sbi) - secs; secno < MAIN_SECS(sbi); secno++)
+> +		valid += get_valid_blocks(sbi, GET_SEG_FROM_SEC(sbi, secno),
+> +					  true);
+> +	return valid;
+> +}
+> +
+>  int f2fs_resize_fs(struct file *filp, __u64 block_count)
+>  {
+>  	struct f2fs_sb_info *sbi = F2FS_I_SB(file_inode(filp));
+>  	__u64 old_block_count, shrunk_blocks;
+>  	struct cp_control cpc = { CP_RESIZE, 0, 0, 0 };
+> +	struct cp_control sync_cpc = { __get_cp_reason(sbi), 0, 0, 0 };
+>  	struct f2fs_lock_context lc;
+>  	struct f2fs_lock_context glc;
+>  	struct f2fs_lock_context clc;
+>  	unsigned int secs, old_tail;
+> +	block_t valid, prev_valid;
+>  	bool reserved = false;
+>  	int err = 0;
+>  	__u32 rem;
+> @@ -2468,9 +2491,6 @@ int f2fs_resize_fs(struct file *filp, __u64 block_count)
+>  		goto out_drop_write;
+>  	}
+>  
+> -	/* stop CP to protect MAIN_SEC in free_segment_range */
+> -	f2fs_lock_op(sbi, &lc);
+> -
+>  	spin_lock(&sbi->stat_lock);
+>  	if (shrunk_blocks + valid_user_blocks(sbi) >
+>  			__get_available_block_count(sbi, false)) {
+> @@ -2488,10 +2508,31 @@ int f2fs_resize_fs(struct file *filp, __u64 block_count)
+>  	if (err)
+>  		goto out_unlock;
+>  
+> -	err = free_segment_range(sbi, secs, true);
+> +	/*
+> +	 * Migrate the blocks in the range to be shrunk before freeze_super().
+> +	 * Checkpoint is blocked in the dry run, so the dry run stops before
+> +	 * free sections run out. A checkpoint makes the space freed so far
+> +	 * reusable: write one first, and repeat as long as the range gets
+> +	 * emptier. The rest is migrated after freeze_super().
+> +	 */
+> +	valid = f2fs_valid_blocks_in_tail(sbi, secs);
+> +	do {
+> +		prev_valid = valid;
+> +
+> +		stat_inc_cp_call_count(sbi, TOTAL_CALL);
+> +		err = f2fs_write_checkpoint(sbi, &sync_cpc);
+> +		if (err)
+> +			break;
+> +
+> +		/* stop CP to protect MAIN_SEC in free_segment_range */
+> +		f2fs_lock_op(sbi, &lc);
+> +		err = free_segment_range(sbi, secs, true);
+> +		f2fs_unlock_op(sbi, &lc);
+> +
+> +		valid = f2fs_valid_blocks_in_tail(sbi, secs);
+> +	} while (!err && valid && valid < prev_valid);
 
-On Wed, Nov 11, 2026 at 3:20=E2=80=AFPM Juhee Kang <juhee.kang@redhat.com> =
-wrote:
->
-> Hi Daniel,
->
-> Just following up on this v2. Ghennadi reviewed and tested the patch.
-> Could you take a look when you have a chance and let me know
-> if anything else is needed?
->
+Do we need to add a timeout like we did in f2fs_disable_checkpoint() to avoid
+long time loop during resize_fs? since it may block other checkpoint by gc_lock.
 
-I tested this patch on an S32G board and confirmed that it
-successfully resolves the timestamp jump issue.
+Thanks,
 
-Tested-by: Enric Balletbo i Serra <eballetbo@kernel.org>
+>  
+>  out_unlock:
+> -	f2fs_unlock_op(sbi, &lc);
+>  	f2fs_up_write_trace(&sbi->gc_lock, &glc);
+>  out_drop_write:
+>  	mnt_drop_write_file(filp);
 
-Best regards,
-  Enric
-
-> Thanks.
->
-> On Thu, Oct 15, 2026 at 8:40=E2=80=AFPM Ghennadi Procopciuc
-> <ghennadi.procopciuc@oss.nxp.com> wrote:
-> >
-> > On 10/15/2026 2:37 PM, Juhee Kang wrote:
-> > > [You don't often get email from juhee.kang@redhat.com. Learn why this=
- is important at https://aka.ms/LearnAboutSenderIdentification ]
-> > >
-> > > Each probe updates stm_sched_clock before calling sched_clock_registe=
-r()
-> > > again. The call then subtracts the counter value saved during the
-> > > previous registration from the new STM's counter. If the new counter =
-is
-> > > smaller, the subtraction wraps and the timestamp jumps forward.
-> > > (e.g. from 0.4 to 32.9 seconds below)
-> > >
-> > >   [    0.403653] sched_clock: 32 bits at 132MHz, resolution 7ns, wrap=
-s every 16243448316ns
-> > >   [    0.404056] clocksource: timer@40120000: mask: 0xffffffff max_cy=
-cles: 0xffffffff, max_idle_ns: 14456668980 ns
-> > >   [   32.890509] sched_clock: 32 bits at 132MHz, resolution 7ns, wrap=
-s every 16243448316ns
-> > >   [   32.890882] clocksource: timer@40124000: mask: 0xffffffff max_cy=
-cles: 0xffffffff, max_idle_ns: 14456668980 ns
-> > >
-> > > To fix this, register sched_clock once at the end of the first
-> > > successful probe. Clocksource and per-CPU clockevent registration
-> > > remain unchanged.
-> > >
-> > > Fixes: cec32ac75827 ("clocksource/drivers/nxp-timer: Add the System T=
-imer Module for the s32gx platforms")
-> > > Reported-by: Dustin Black <dblack@redhat.com>
-> > > Signed-off-by: Juhee Kang <juhee.kang@redhat.com>
-> > > Reviewed-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-> > > ---
-> > > Changes in v2:
-> > >   - add the comment
-> > > ---
-> > >  drivers/clocksource/timer-nxp-stm.c | 13 +++++++++----
-> > >  1 file changed, 9 insertions(+), 4 deletions(-)
-> > >
-> > > diff --git a/drivers/clocksource/timer-nxp-stm.c b/drivers/clocksourc=
-e/timer-nxp-stm.c
-> > > index 6fe098a4a33f..23b2d44e4b78 100644
-> > > --- a/drivers/clocksource/timer-nxp-stm.c
-> > > +++ b/drivers/clocksource/timer-nxp-stm.c
-> > > @@ -211,10 +211,6 @@ static int nxp_stm_clocksource_init(struct devic=
-e *dev, struct stm_timer *stm_ti
-> > >         if (ret)
-> > >                 return ret;
-> > >
-> > > -       stm_sched_clock =3D stm_timer;
-> > > -
-> > > -       sched_clock_register(nxp_stm_read_sched_clock, 32, stm_timer-=
->rate);
-> > > -
-> > >         dev_dbg(dev, "Registered clocksource %s\n", name);
-> > >
-> > >         return 0;
-> > > @@ -473,6 +469,15 @@ static int nxp_stm_timer_probe(struct platform_d=
-evice *pdev)
-> > >                         return ret;
-> > >         }
-> > >
-> > > +       /*
-> > > +        * STM counters run independently at the same rate. Use the f=
-irst
-> > > +        * probed instance for sched_clock to avoid timestamp jumps.
-> > > +        */
-> > > +       if (!stm_sched_clock) {
-> > > +               stm_sched_clock =3D stm_timer;
-> > > +               sched_clock_register(nxp_stm_read_sched_clock, 32, st=
-m_timer->rate);
-> > > +       }
-> > > +
-> > >         return 0;
-> > >  }
-> > >
-> > > --
-> > > 2.55.0
-> >
-> > Thank you for addressing this issue!
-> >
-> > Tested-by: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
-> >
-> > --
-> > Regards,
-> > Ghennadi
-> >
->
->
