@@ -1,92 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796136637;
-	b=yczs3uswG3x1Rf57BSd8p5D91fcNNe7B4pkqLQaMBDvvx5F87ZZYs77i3nPzSbavpool
-	 IUz8dHQJ62qtZIXZmgu2fA1SEtPSHZDZ3AXpDmm0p/Y4teWqm/ZmRbnQlOD1H7bbRcNeS
-	 d5IlsmmNv4QO8VDTrruQX1z4Xy0igXT2qFeBd0rKmIpDr/4lvecEULf/glApLG9rQHfRF
-	 p1QMz1747/pvVhVOySWm+jFbl0Bd5XT1uUrenxpqv4F6hcoA0C/gB32v+nlOlqERwVz1V
-	 776QdaiVMPEIEZm1jx49KMsHBJnJOoJ5k1ysdvs81xtz+nqmGoonmv8k+ZdZf0RclUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136637;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MkHJ23IPc5yCtk9abJ1Ga/TpbllhWMdzVCv+XZwh8Uc=;
-	b=ciYrdwoXGzPprRHTWeAT7UCvUjHm7WphBRkOpyzT3OxB+YqxePvC+yboWkwjxDXZJKMY
-	 C8HiRPOGhhC/h6PkUV5pMw4skOujKGherIOBBeG4Gd6Xa7SE610lm6vPlHQuhf8la6+65
-	 V53aQgYf+whTaarScEFzWbX+piF+mJwYgWWC9ANUpUSTPlyPsFvy1MJx0wSVerj9h4cch
-	 6Dt3XuofLU8+APoNTB7YGLwrrfKNViblcVdHurOce1nKpEa8xeUxdQDECw229Q8PrAU5Z
-	 2460gWC0cLN0X4TEN6lOcLvTqCCjzOyGgJrlY9JSowQkDAjxp3IgJPNyvCBNnY4H+ig==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IyTfOhu6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796136660;
+	b=DYKy3AExh40g+lExRKKz0KI4xp5gieVfMzjt+CyFa9BCF35Pfo9OpvToDDR0hcQVc7/2
+	 iyUQgOSWgyvQ2TcwsteNR28Uy/rPGNNqNBnckOYSr5lj0tcpRIoaxNz0yyb8prZtAgmAS
+	 vhhtRekr4M0hLc1zi1V6ixz5IgOQJ58a2VpsPIrsXB7DtVUgMo5lx8rcr0Qv2zYY2w2OW
+	 edkRTBEkgGDd7JudyOgnl8Fk9cU9ch3SQ4pMBQ+7Y2lIfJ6ePNfrR/utMOQ/WXqQmzTWl
+	 XTmN3zjIVMP+uDpi69DdEVq3+K5Mil+V068+WgbLN3cAm1KS3rCkdlQG3NOExqW/Iaw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136660;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=DumejcszTkYTk4iWYTMTIoJgbWzzDg1sO5dUbk0kH68=;
+	b=ExqZTCKlo/6Iezzl8f128XaKqo+hlC35MIohqrqzA9pAYuod/3csYTLdiBODxfJH7Mlp
+	 gWfAeg4zRCsFIj/wjmOPirNWMRXcxoUxUrwq9Lq/o5xmOZoym8uvq5U8mGtn3FsEuUHzB
+	 6ul4/1yPzAVnqHYFEOBzfASo3BZNdlfRBsXRQwbJpsr0zEIG9A+/TuSGNPMrD/ENQZJ0n
+	 nG33N3aP5CHZenrqE1gIvsSU9SwQiGMucfO/3KA7k+rSa6Lx+rUU25TBnXV9DHSiZfoLr
+	 pp8WHxSbM21+5noxfiEtZSCA2e5A7HZ6Co+oe1INfTqlkqURzCbIaMMpctBOIEVD0lA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=ZC8JQvip;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AF34606A330;
-	Tue,  1 Dec 2026 14:50:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AF34606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A166C606A31A;
+	Tue,  1 Dec 2026 14:50:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A166C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IyTfOhu6
-Received: from pengutronix.de (p20030102af17cb00c4330b233ae7cbb8.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:c433:b23:3ae7:cbb8])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 53A2C202860;
-	Tue, 01 Dec 2026 15:50:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796136631;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MkHJ23IPc5yCtk9abJ1Ga/TpbllhWMdzVCv+XZwh8Uc=;
-	b=IyTfOhu6kloHAUkGIlyly4smi1PRpg4Ft6csZv9sQXw5kMK/yJYqoL22cPt+vIV0XnDtqz
-	PiO7skiDjQVYc2grCN3m2yLunFRnedb4A1SL1IIFWbmRQjaG4MBczz+IaNy63450ZgwlE1
-	8WvlUwZrbx9nfrLfF2JLBalWVKct+RnXk9wOxinsr4v5b/Tas+q9cZjDdOqm4JmoHRXkhD
-	FhaVCPiPs8wG03Jsg3ppDoP6xOG4cnnVdeWYL6Gl3MyURIysGZEH94PmEH0fN5wMROpku8
-	ZJraJSlXQyxjZ0+LIPtSxFWkHLBrHoZ4NQt1Ws/ENslGyiFOUNMRstko1HJUrw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796136631;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MkHJ23IPc5yCtk9abJ1Ga/TpbllhWMdzVCv+XZwh8Uc=;
-	b=WDdvGK42TftGlaErlhI9wpl33yGvl/SQnk39rv2SFM6pv+I0+4sfxRKZx1U6McKLAmD2vE
-	GmhuvNfvGFCrKm2VSkIugHGlnw5SAMraOMX7R0I5LJTBNkhXw/Z55dojay5hVlb7QyAXTy
-	mjhx4KtPrqcrf47c0boerypI4x69gt6op7z7U1L8xj6DN5/ls42RJJbmGAOQt6tUmM5Dp4
-	LrmTKDpr3llTKIDoeE0up9dTNEmNvKwaSeZRVm8mKRV0Kc0pIFRTUnrG3Z8tx77boEDUnA
-	2ehmXy7GaR9Sm/0ZVXjx5qHF5lj3YvLmIJaTUZbziPC2WmkTvCKROWQ9dZZZeQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796136631; a=rsa-sha256;
-	cv=none;
-	b=ZYbxZQLrPUjJiaTEa4PV+pcdsKRjXRSr23CMYGH9VZvmAEmGAKqNoSVYCA+SdmFCpnR5Gg
-	np7ZZsIKCswUF2Q+EHNRlu4GiCKpyxqyebIgtCl9to1fqrQ0RqUq9HMFhtObCL307+j6yI
-	U+AB2mwaJJmfOTP3i5vBnbwRlO2bYdNoApe624BYGAoak9pN77Q7hLuKkWPlGIzdJbmHTx
-	YUvaqjysUmM2jupRORWdyKfJjAk+AZDxo8qDSIGPQj6SxhOKRE4ZPmGMoYzMXeyfsFV1X7
-	CiMPsbZGhcVwMGMwKhEoI5V+h76CHItZDeV3p5cwFD8Vq/S9PK4s4qxwsTUjog==
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	linux-can@vger.kernel.org,
-	kernel@pengutronix.de,
-	Felix Hoffmann <f3lix.dev@gmx.de>,
-	stable@vger.kernel.org,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net 1/3] can: j1939: avoid address-claim timer deadlock
-Date: Tue,  1 Dec 2026 15:46:10 +0100
-Message-ID: <20261201145025.2264811-2-mkl@pengutronix.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201145025.2264811-1-mkl@pengutronix.de>
-References: <20261201145025.2264811-1-mkl@pengutronix.de>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=ZC8JQvip
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jf3jQ6knBz8Xrrh;
+	Tue, 01 Dec 2026 22:50:50 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796136650;
+	bh=emuaTUG8ptnwVHc+Bon9PImJuxe2BGbdY5f2rTvES8I=;
+	h=Date:From:To:Cc:Subject;
+	b=ZC8JQvipG1F3wFi9oIVSayC6HRD8r7/ukc02MmEWTAx1NBbN8UWvgE+z69Ku8Vi1/
+	 pj1+xzOjO3YyLPQsgBOCtnWN/Rv7t8MJc4tR6XlXmaY85fhw7f4Cbw/iv070unx99+
+	 i1TKZdSv2mwJBcH9f8EBtNrF/ZLrCUhYOs2oq4Opjk0PN2tsEwU9CmiyuIJXcEqnP8
+	 ClwaZqoPxx1xPj+pE2mzLbKOn7No2Nw/DuOVM24D9+mZTMqP8G+TtUh5KgcIIf5Vnr
+	 V/R6shhnETSIKMVdcV0abPcQnI2gQJwWI+olC3BMFHNR1U1n7nannXsLFa01G6JCtK
+	 jrE7NuwBGrihA==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl2.zte.com.cn with SMTP id 6B1EoheL054991;
+	Tue, 1 Dec 2026 22:50:43 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp05[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Tue, 1 Dec 2026 22:50:46 +0800 (CST)
+X-Zmail-TransId: 2afc6b0edec6ce5-477df
+X-Mailer: Zmail v1.0
+Message-ID: <20261201225046814_l7P_pKitpwLv0fPKbc5_@zte.com.cn>
+Date: Tue, 1 Dec 2026 22:50:46 +0800 (CST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,138 +69,114 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <miquel.raynal@bootlin.com>, <richard@nod.at>, <vigneshr@ti.com>,
+        <linux-mtd@lists.infradead.org>
+Cc: <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIXSBtdGQ6IHBhcnNlcnM6IHRwbGlua19zYWZlbG9hZGVyOiBwcmV2ZW50IG91dC1vZi1ib3VuZHMgdGFibGUgcmVhZHM=?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6B1EoheL054991
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Tue, 01 Dec 2026 22:50:51 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B0EDECA.001/4jf3jQ6knBz8Xrrh
 
-From: Felix Hoffmann <f3lix.dev@gmx.de>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-j1939_ac_process() holds priv->lock while synchronously canceling an
-ECU's address-claim hrtimer. The timer callback takes the same lock. If the
-callback starts on another CPU after the receive path takes the lock, the
-callback waits for priv->lock while hrtimer_cancel() waits for the callback
-to finish. This deadlocks both CPUs and makes the system unresponsive.
+The SafeLoader parser starts scanning the partition table at offset 4.
+The read helper allocates size + 1 bytes and writes a NUL at buf[size],
+but the scan does not check its starting offset against the table length.
 
-Replace the callback's blocking lock acquisition with write_trylock(). If
-the lock is busy, move the expiry forward and restart the timer. This lets
-a concurrent hrtimer_cancel() observe the callback finish and remove the
-requeued timer. Without a cancellation, address mapping is retried shortly.
+If size is less than 4, the first sscanf() starts past the buffer. If
+the last entry is followed directly by the NUL instead of a newline, the
+bytes + 1 step skips the NUL and can put the next sscanf() past the
+buffer. Both cases can cause a KASAN slab-out-of-bounds report in
+vsscanf().
 
-The failed write trylock does not necessarily mean that the address-claim
-writer owns priv->lock. Receive processing also takes its read side for
-other frames, and an active reader prevents write_trylock() from
-succeeding. Document both the address-claim writer and receive-path readers
-as possible sources of contention.
+Return the table length from the read helper and check offset < size
+before calling sscanf(). The parser still accepts a final entry without
+a trailing newline.
 
-Name the 1 ms retry interval J1939_ECU_TIMER_RETRY_DELAY_MS instead of
-using a literal in the callback. Track consecutive failures per ECU, reset
-the counter when its timer starts, and emit a warning guarded by
-net_ratelimit() on the fifth retry. Five is a pragmatic threshold for
-detecting unusual delay; it is not specified by J1939.
-
-The timer uses HRTIMER_MODE_REL_SOFT, so its callback runs from
-HRTIMER_SOFTIRQ with bottom halves already disabled. write_trylock() does
-not change bottom-half state and must therefore pair with write_unlock() on
-success. The write_lock_bh()/write_unlock_bh() pair is unnecessary in this
-context.
-
-This patch was created with LLM assistance.
-
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Fixes: 00a3588084be ("mtd: parsers: add TP-Link SafeLoader partitions table parser")
 Cc: stable@vger.kernel.org
-Signed-off-by: Felix Hoffmann <f3lix.dev@gmx.de>
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Link: https://patch.msgid.link/20260803101503.21023-1-f3lix.dev@gmx.de
-[mkl: convert Assisted-by: tag into prose]
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
- net/can/j1939/bus.c        | 34 ++++++++++++++++++++++++++++++++--
- net/can/j1939/j1939-priv.h |  1 +
- 2 files changed, 33 insertions(+), 2 deletions(-)
+Tested on next-20261130 (QEMU/TCG aarch64 virt guest) with a test-only
+hook (not part of this patch) that registers a RAM-backed MTD device whose
+image holds a crafted safeloader table; the hook only feeds data to the
+parser.  The parser is architecture-independent and was built on arm64 by
+relaxing its Kconfig dependency in the test tree only.
 
-diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-index cdc3c0a71937..eb9a3fd847f4 100644
---- a/net/can/j1939/bus.c
-+++ b/net/can/j1939/bus.c
-@@ -10,10 +10,19 @@
-  * Since rtnetlink, no real bus is used.
-  */
- 
-+#include <linux/net.h>
-+
- #include <net/sock.h>
- 
- #include "j1939-priv.h"
- 
-+#define J1939_ECU_TIMER_RETRY_DELAY_MS 1
-+/*
-+ * J1939 does not specify a lock-contention retry count. Five retries are a
-+ * pragmatic threshold for warning about an unusual address-claim delay.
-+ */
-+#define J1939_ECU_TIMER_RETRY_WARN 5
-+
- static void __j1939_ecu_release(struct kref *kref)
- {
- 	struct j1939_ecu *ecu = container_of(kref, struct j1939_ecu, kref);
-@@ -109,6 +118,8 @@ void j1939_ecu_unmap_all(struct j1939_priv *priv)
- 
- void j1939_ecu_timer_start(struct j1939_ecu *ecu)
- {
-+	ecu->ac_timer_retries = 0;
-+
- 	/* The ECU is held here and released in the
- 	 * j1939_ecu_timer_handler() or j1939_ecu_timer_cancel().
- 	 */
-@@ -131,7 +142,26 @@ static enum hrtimer_restart j1939_ecu_timer_handler(struct hrtimer *hrtimer)
- 		container_of(hrtimer, struct j1939_ecu, ac_timer);
- 	struct j1939_priv *priv = ecu->priv;
- 
--	write_lock_bh(&priv->lock);
-+	/*
-+	 * j1939_ac_process() cancels this timer while holding priv->lock.
-+	 * Don't block here, otherwise the timer and receive paths can
-+	 * deadlock waiting for each other on different CPUs. Retry shortly
-+	 * if the lock is held by the address claim writer or by a reader on
-+	 * the receive path.
-+	 */
-+	if (!write_trylock(&priv->lock)) {
-+		ecu->ac_timer_retries++;
-+		if (ecu->ac_timer_retries == J1939_ECU_TIMER_RETRY_WARN &&
-+		    net_ratelimit())
-+			netdev_warn(priv->ndev,
-+				    "address claim timer retried %u times due to lock contention, name: 0x%016llx\n",
-+				    ecu->ac_timer_retries, ecu->name);
-+
-+		hrtimer_forward_now(hrtimer,
-+				    ms_to_ktime(J1939_ECU_TIMER_RETRY_DELAY_MS));
-+		return HRTIMER_RESTART;
-+	}
-+
- 	/* TODO: can we test if ecu->addr is unicast before starting
- 	 * the timer?
- 	 */
-@@ -141,7 +171,7 @@ static enum hrtimer_restart j1939_ecu_timer_handler(struct hrtimer *hrtimer)
- 	 * j1939_ecu_timer_start().
- 	 */
- 	j1939_ecu_put(ecu);
--	write_unlock_bh(&priv->lock);
-+	write_unlock(&priv->lock);
- 
- 	return HRTIMER_NORESTART;
- }
-diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
-index cf26352d1d8c..5ed4f4b592e3 100644
---- a/net/can/j1939/j1939-priv.h
-+++ b/net/can/j1939/j1939-priv.h
-@@ -36,6 +36,7 @@ struct j1939_ecu {
- 
- 	/* indicates that this ecu successfully claimed @sa as its address */
- 	struct hrtimer ac_timer;
-+	unsigned int ac_timer_retries;
- 	struct kref kref;
- 	struct j1939_priv *priv;
- 	netdevice_tracker priv_dev_tracker;
+A table whose last entry has no trailing newline advances the scan to
+offset == size + 1, and a table shorter than
+TPLINK_SAFELOADER_DATA_OFFSET starts the scan past the allocation.  With
+KASAN the guest reports a slab-out-of-bounds read of size 1 in vsscanf()
+called from mtd_parser_tplink_safeloader_parse():
 
-base-commit: 656683f2e292a8ab28b1863a9a8aa0f9417b58a5
+  table                    unpatched                            patched
+  no final newline (85)    0 bytes past the 86-byte allocation  2 partitions
+  two-byte table (2)       1 byte past the 3-byte allocation    0 partitions
+
+Kernel next-20261130 (253f86660c1f); arm64 defconfig with CONFIG_MTD=y,
+CONFIG_MTD_PARSER_TPLINK_SAFELOADER=y and CONFIG_KASAN=y; built with
+aarch64-linux-gnu-gcc 13.3.0 and run on QEMU 8.2.2 (TCG).
+
+ drivers/mtd/parsers/tplink_safeloader.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/mtd/parsers/tplink_safeloader.c b/drivers/mtd/parsers/tplink_safeloader.c
+index b770f41ef874..cd4c66623d9b 100644
+--- a/drivers/mtd/parsers/tplink_safeloader.c
++++ b/drivers/mtd/parsers/tplink_safeloader.c
+@@ -18,7 +18,8 @@ struct safeloader_cmn_header {
+ 	uint32_t unused;
+ } __packed;
+ 
+-static void *mtd_parser_tplink_safeloader_read_table(struct mtd_info *mtd)
++static void *mtd_parser_tplink_safeloader_read_table(struct mtd_info *mtd,
++						     size_t *table_size)
+ {
+ 	struct safeloader_cmn_header hdr;
+ 	struct device_node *np;
+@@ -61,6 +62,8 @@ static void *mtd_parser_tplink_safeloader_read_table(struct mtd_info *mtd)
+ 
+ 	of_node_put(np);
+ 
++	*table_size = size;
++
+ 	return buf;
+ 
+ err_kfree:
+@@ -78,6 +81,7 @@ static int mtd_parser_tplink_safeloader_parse(struct mtd_info *mtd,
+ 	char name[65];
+ 	size_t offset;
+ 	size_t bytes;
++	size_t size;
+ 	char *buf;
+ 	int idx;
+ 	int err;
+@@ -88,14 +92,14 @@ static int mtd_parser_tplink_safeloader_parse(struct mtd_info *mtd,
+ 		goto err_out;
+ 	}
+ 
+-	buf = mtd_parser_tplink_safeloader_read_table(mtd);
++	buf = mtd_parser_tplink_safeloader_read_table(mtd, &size);
+ 	if (!buf) {
+ 		err = -ENOENT;
+ 		goto err_free_parts;
+ 	}
+ 
+ 	for (idx = 0, offset = TPLINK_SAFELOADER_DATA_OFFSET;
+-	     idx < TPLINK_SAFELOADER_MAX_PARTS &&
++	     idx < TPLINK_SAFELOADER_MAX_PARTS && offset < size &&
+ 	     sscanf(buf + offset, "partition %64s base 0x%llx size 0x%llx%zn\n",
+ 		    name, &parts[idx].offset, &parts[idx].size, &bytes) == 3;
+ 	     idx++, offset += bytes + 1) {
+
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
 -- 
-2.53.0
-
+2.43.0
