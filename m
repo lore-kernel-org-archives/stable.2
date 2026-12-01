@@ -1,47 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796118040;
-	b=SKlQcm2R3KDoZgnt/+TfMsacXFkUXM0wbiTZWqyRuad6C+8X9HxNvvb3U2GDHZEx/Tcc
-	 Gas1RNC69//oU/H0rP9j+avRqFpRFlsyWOq27eT41DmlGBEDkAhjVe5k72M65KrOXMGod
-	 wLPJfSYwkoHt0S3w0aWyct/xKE/VLz0xOGscVGV+NQBWPvKJ16e1DIIrT4r0vhHj3RTQo
-	 dI8yHFEKMPaJmXq15hJ+ETZujYAB0Qwjyc5bU/CXIxT5xxO1lPcVz5Q33HDHrXj/gPWy3
-	 VMGEj8q/pjqMKjFVUmlURRpXOYHUvSZ7A1d6F5KtU629INU3s0vgnekC+PuFgl7H5GA==
+	t=1796118090;
+	b=HzO1MNju++NAYMmqKP+Fb2UITB3MbedpFn/Cjeye3IjZumHAnZQTR2q+0njjN+HxqV+q
+	 8wPOAkKMsYYc5wPtUbWqiIoxH+/gqEmYTI7MEe4rNxn3uCYG8WXD5rLyRKiw6uGblLNK4
+	 WmxWG+TlD9uOYPBZSk3P+yKsPblkb+w790Q0QlF6NFvxynx9gUhEzhEFQWIF6+neS7y2x
+	 88wizBzPEntlHVmk6dtLdiQKll1sPcuCsRqk8h/gbgYr0sN2qH6A7mzyn+PC8PPTQZWqV
+	 p/jp1KHGBp+3C7GGEHBr7vMsWjnhxzVGlOkcdAHxIwAVTRwDwPx1O25VZUWzTA/a4Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796118040;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=XcktLPyizLbpTbcGBz4It5ITM0QtYGefJFnTIw7JfdU=;
-	b=hI8mB9/k2aNlhrDJ+bfDg1N9eH6w7iSYiI0Eh8krTrhDK6uRkkcQmLE/88sexnqJtPVw
-	 TJtXrg+RBDqFFkJdYMqlSs9CUd/Eehh7Y1JNDzFZjB2fbIlJ0ozGYiuQNV5xSMiJfjGSR
-	 HQG98tYlScvlIBvGsei0KqXWsBZEFBvu80wvldazoVoMcajXcYc4QxAt2rTBJ/6w/H8wu
-	 rx81i7CxeOZw4JM4YkypJth1vK6Ocki4MWxNEUPSpjBj2jye/p8gmAt65dCA5Wv4x0hQu
-	 Is/+owDeh089QpQ3KKfSmbyVeGZS0xb6yJRQ6gq4Lqbr1r47bKpMIluwNuZEq2tSrPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118090;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=m+ByIoe6KfgvyeOQ6vsMIjcwx5eP6S2jL/FSUnWKRbI=;
+	b=Bd8iJrKWAr55LwFUequeQ1r4Xsmg9lFni1P+a9sznRNLPOdceQ0Q7XssmT3TZUFn4WyA
+	 dqV7q6ErFDhhJqpOOrAGHbrAxvz3w0m8sdrR5hZJwKHEiKI9jMfH86pc9gPWkh17XD9I3
+	 9w0i3svSZLpVlGR1CR7QeSRuhKa2WWFEw4eumJ3sgZKi+bSwXW3H2qyhiyr3ifY80BboW
+	 /mrPYSeUviJL4G/u/JpYOmektpW/l1BFrE9GR2fHOgt7OPLrZTtLhULmbmTKJqt+6hyYO
+	 NNkhHcV0oCqrqTa53qb/3zu2NZMv2/TlxvFu9rLun8Hkuo5yMFErAeo2NUKTSXcFcvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYQkjzm7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbUidU65;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1657B606A31A;
-	Tue,  1 Dec 2026 09:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F089606A329;
+	Tue,  1 Dec 2026 09:41:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYQkjzm7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5BD71F000C1;
-	Tue,  1 Dec 2026 09:40:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbUidU65
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 829231F000C1;
+	Tue,  1 Dec 2026 09:41:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796118039;
-	bh=XcktLPyizLbpTbcGBz4It5ITM0QtYGefJFnTIw7JfdU=;
-	h=Date:Subject:To:References:From:In-Reply-To;
-	b=oYQkjzm7DlMsefzHF/DDR8OkHiQWckyft0AgcvBhpjjw3cSgqBLx9U/UUgyzcX5H1
-	 rLhiCkpt6IfjqAtq7mThwV8lARwy/WZmvJkC2EoemWWu2C+mDHn99IFtIRw/61HDNW
-	 6KBSopqa3mclS5bqelfP29XM/mkyfauWI1pave3gGi0K4VRPxvghb8PdasQFeynE2O
-	 gF4uUudpecIiL1SJk0Qi/Vim8WrHfJbGZBgvCgQ3wFQh14erqgq9B2ED/9UKGO+i3R
-	 5HLFaBJ+q2H7QpC+aZPwv3eachX+zKSXmucl4jXZ7fAumEQxdjcPTPNON15jNRvEzr
-	 08prowlKvMmuA==
-Message-ID: <0b0086cf-456b-4db6-babf-3841c50845bb@kernel.org>
-Date: Tue, 1 Dec 2026 10:40:17 +0100
+	s=k20260515; t=1796118090;
+	bh=m+ByIoe6KfgvyeOQ6vsMIjcwx5eP6S2jL/FSUnWKRbI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=MbUidU654RViuER1xX9XZNwHOGFBf7qaP+gHvjXVBNDaOCjSGOhIrNyMesqFxJhD0
+	 wrMx/KxR76qLoTcJfN+t7hmpm3+TCx+iFhJdkUKWBkGazut2t0sDrk64pNqrvDXNKI
+	 ZNnORRRQZRGRb1mXP1O7ivZYx/d4sM2aP1nHtclV5OdL/XXeGrETQ0dUhHF0Wneilp
+	 hN2wYQ3wKAZWqt510UZ5UeootqsxEIaWJZkqLd97JRx3tVJNyyFm4jhNNyWgF7UEIO
+	 KC680nkYlJCsyEUu5k1QfFpRR4IC5J5e4W8e6B0oJwgsy07Huj6CdQrbQALLxsfsav
+	 fKERvpMf60vdA==
+Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
+ completely before register_candev()
+From: netdev-bot+sashiko@kernel.org
+To: mkl@pengutronix.de
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, kernel@pengutronix.de, shuangpeng.kernel@gmail.com,
+ stable@vger.kernel.org, vadim.fedorenko@linux.dev
+Date: Tue, 01 Dec 2026 09:41:29 +0000
+Message-ID: <179611808903.3146.10926780520247936704@kernel.org>
+In-Reply-To: <20261130092003.1946901-2-mkl@pengutronix.de>
+References: <20261130092003.1946901-2-mkl@pengutronix.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,143 +63,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
- kmalloc_nolock()
-To: Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@hansenpartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, stable@vger.kernel.org,
- Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
- <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
- dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
- QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
- XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
- Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
- PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
- WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
- UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
- jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
- B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
- ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
- AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
- 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
- g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
- ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
- 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
- /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
- jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
- DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
- HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
- 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
- LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
- 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
- VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
- /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
- iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
- 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
- zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
- azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
- FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
- sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
- 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
- EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
- IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
- 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
- Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
- sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
- yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
- 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
- r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
- 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
- CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
- qIws/H2t
-In-Reply-To: <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 11/30/26 16:55, Joshua Hahn wrote:
-> On Sun, Nov 29, 2026 at 11:06:56AM +0100, David Hildenbrand (Arm) wrote:
->> kmalloc_nolock() must not wait for locks, including seqlocks.
->> get_from_any_partial() therefore skips read_mems_allowed_begin() if
->> spinning is not allowed.
->>
->> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
->> mempolicy_slab_node() calls interleave_nodes() or
->> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
->> since commit 274519ed414b ("mm/mempolicy: protect task interleave
->> functions with tsk->mems_allowed_seq"). The same applies to
->> apply_strict_numa_policy() with slab_strict_numa.
->>
->> Consequently, a BPF program that allocates using kmalloc_nolock() within
->> the write section of that seqcount, for example in
->> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
->> the seqcount can then even sleep in atomic context.
->>
->> Let's fix it by passing whether spinning is allowed to
->> mempolicy_slab_node(), simply using the local node for interleave
->> policies if disallowed.
->>
->> While not perfect, it shouldn't matter in practice, is in line with
->> !in_task() handling, and slab interleaving is best-effort either way,
->> unless slab_strict_numa is set.
-> 
-> In general this one looks good to me but I just want to note that below,
-> we turn the strict slab_strict_numa into a best-effort case when
-> spinning is not allowed. Maybe something that is worth documenting?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Yes, probably, what would be the best place?
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Meanwhile I figure out if we can drop mempolicy support for kmalloc_nolock()
-entirely.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] This patch moves register_candev() out of gs_make_candev()
+  into a second loop in gs_usb_probe().
+
+--
+
+can: gs_usb: gs_usb_probe(): init netdev completely before register_candev()
+
+This patch takes register_candev() out of gs_make_candev(). The probe
+routine now allocates and fully initializes every CAN channel first, then
+registers them all in a second loop. unregister_candev() moves out of
+gs_destroy_candev() into gs_usb_disconnect() and the probe error paths.
+
+Link: https://patch.msgid.link/20261130-gs_usb-fixes-v12-1-9ba1f84c179a@pengutronix.de
+
+> diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
+> index 15f28833f2deb..965151ab50a1e 100644
+> --- a/drivers/net/can/usb/gs_usb.c
+> +++ b/drivers/net/can/usb/gs_usb.c
+
+[ ... ]
+
+> @@ -1621,7 +1605,37 @@ static int gs_usb_probe(struct usb_interface *intf,
+>  		parent->hf_size_rx = max(parent->hf_size_rx, hf_size_rx);
+>  	}
+>  
+> +	for (i = 0; i < icount; i++) {
+> +		struct gs_can *dev = parent->canch[i];
+> +
+> +		rc = register_candev(dev->netdev);
+
+[Severity: Medium]
+With this ordering, every parent->canch[i] is non-NULL before any channel
+is registered. Once register_candev() returns for channel 0, userspace can
+open can0 while canch[1..n] are still unregistered.
+
+Opening the first channel submits all of the shared bulk-IN URBs:
+
+gs_can_open() {
+    ...
+	if (!parent->active_channels) {
+		...
+		for (i = 0; i < GS_MAX_RX_URBS; i++) {
+			...
+}
+
+Suppose the device sends a frame for a channel that is not registered yet,
+inside this window. What happens in gs_usb_receive_bulk_callback()?
+
+	dev = parent->canch[hf->channel];
+
+	netdev = dev->netdev;
+	stats = &netdev->stats;
+
+	if (!netif_device_present(netdev))
+		return;
+
+Only register_netdevice() sets __LINK_STATE_PRESENT, so the unregistered
+netdev looks detached. The bare return skips the resubmit_urb label. USB
+core has already unanchored the URB, so it is never resubmitted.
+
+Could each such frame permanently remove one URB from the shared RX pool?
+If enough of them arrive, would reception stop on all channels until every
+channel is closed and reopened?
+
+The window covers the rest of gs_can_open(), including its control
+transfers, which run under RTNL. register_candev() for the next channel
+also has to wait for RTNL.
+
+Triggering this needs a device that sends frames for a channel the host has
+not started. One example is firmware that keeps channel state across
+re-enumeration, because probe does not reset the channels.
+
+Before this patch the same input would dereference a NULL canch[1], so this
+is an improvement. However, the RX path now treats the new "allocated but
+not yet registered" state as a detached device.
+
+The early return in gs_usb_receive_bulk_callback() is still unchanged at the
+end of the series (6f2e6f8d658b).
 
 -- 
-Cheers,
-
-David
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130092003.1946901-2-mkl%40pengutronix.de
