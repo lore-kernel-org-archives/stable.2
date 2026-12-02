@@ -1,94 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219267;
-	b=DtQedHynuJ0L3YTvC0od58x1IRqpSiKmKRL9VcAcoHxytgKaVSul7/ziQXtMqUsjmFoT
-	 Nm8Z0IIsUKY05dRLcFeDSsL1bbZfLI3/8ywufLCMBc6t77v41ZzQIID9aTF8L/671i1EK
-	 Hjn+u/nHDY+oVAXFU+IJEBjS4fCVR+1dNzEf2hJ0s1ldsKC2ts6AxFL1FztK42sj1tufx
-	 2gDuUEVgncf9mz2pSdzzGFtC+hESGbNultnd5hEnJ8OdTNy4gljwcF+U1mwEPTBSozPfg
-	 +EsvvtZMtmwxlt1nhqQD5jf3gXgTh+0FYNkh4xIXEew1ZiqunHaeumTqwrDOl5D2yaA==
+	t=1796219329;
+	b=IBdBSp+oKh5Bjh9DwRF7nefwJ3czLFGvpaIOKuJdPMxDq42hFmoacLfb+GYkr/sRWHPA
+	 snXqnMayWWDwshk2Oe+opgQQFNyonx3UUEb7HXC57YNj3uSXLjPtUGm6zY3Wpyh2n/U8K
+	 juFp+IJFX5dqBnp8lCreg6cpvUtWY2j+6/NMIxXTR7BZuVVTBJHNy1ijpBeEmD1CXjtib
+	 hJrurJB+kxyNxI+0O6Ru3hccgQX/M54EfJyupHA6VUjg0Ep5i+Cl6lWuHBvRGWYHy9E53
+	 OX9YuPODajqvT7+moh0TclBmUR/AGYvD73UoqzKrsqrl6uf+Y1ZhMwGM4Z6iO449/cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219329;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=95VIbZHyLuwANTgBguKt2axDyRHmGau28YR2WFurTgM=;
-	b=oBKqCGY72bN+A0jwZ5+Y0Y8LhhTHkj10/28BBR5ORE1v2y+IQiIgR2WsnPLJ/C/tBUeZ
-	 nhrak3KgoNlpy2g8BLMxqf1jBvUTSpbRYUnF8HulsujnD2HB/SOvXtxkg0SHuakCXmBjI
-	 xA6uehgH2yxclRFw4HPEwi7LZqFs1dfN4djcIpiXTTIMyELobeZuqMhrzu85A8tkeCvoL
-	 z5NcEA77OehYcDzW32gxaPZu1I+CosymFa6Vhb6Fd/j6waTerquwlyJ3oRf7EFoGa3ZOM
-	 gdnptKOPCnkf2NqMjOCtbhmuAO6R7O6V9fZF9AMZdtB/D63SVYiiFv1AHZKzSvH1aiA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=q4Ho/tgiqMj1FdzxU/TWY5ltIggSobNLL6DhM5Itkso=;
+	b=r6bXiYLA4N51Le2zeIEr/Lm7lTM71V8DU9JojWkF1BeXsniOxTNfe6rsYyo4HLgtAqOo
+	 HvosufwrKTP17nO/GYhDACLB7yl9FXy+T5xodffJ1BJaodTiVb4ZZixDj5jcYOn57JysP
+	 Acq+XAmyHbbxFbzwAbh9nVwUrZ5mEMsq6tTnN6sefWRJP5ynqdmpyuolTOWdrNrRQknPu
+	 3nyQIhxrMg/jGX0cnbsoDjk12me0rCFuEveCCIuNaNJn2b19PGLIucbpZIzFyZ0/lm7mb
+	 Cr4/fj72Nmgxnekm3Jb/A4XhHRoDn+O4VM32LI8dDJ2i5ZKlTNhoZxpiOve4VJKiXUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiWRyFOn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCxpyywv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24603606A322;
-	Wed,  2 Dec 2026 13:47:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5152B606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 13:48:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiWRyFOn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4981F000C1;
-	Wed,  2 Dec 2026 13:47:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCxpyywv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56A131F000C1;
+	Wed,  2 Dec 2026 13:48:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219267;
-	bh=95VIbZHyLuwANTgBguKt2axDyRHmGau28YR2WFurTgM=;
+	s=k20260515; t=1796219328;
+	bh=q4Ho/tgiqMj1FdzxU/TWY5ltIggSobNLL6DhM5Itkso=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FiWRyFOnSTcfdQ1L00JP5Tn0J4P2sWhNSFRZaAH9lINypD3Z7m9my6utrmdxIoJHc
-	 l/qA5Su0Ksr0JuYxJbOP8RMDVpJkI/vqVkp6ZQob5Y0nmeXQ+aTLuGC1dcPU4djCYR
-	 MSNdsDcQ1mSOdLKlWkt4/d8Xmx+yULbpeDbLncEs4wWP6p+RX2olVQ9RFgLXEpEsH1
-	 R4+d7j0yARHGN+G9T8a55A4uKyavq7eIRgvZkReh+amCLZU4yKejic0cZDSATPF2Yd
-	 VvAB0zbhluD6tNqKuOq6zelF1z2H7NztAegUgrsnzs0TbFh7fR+IMDqbdCBwdzNL3J
-	 tE725pCL7WvMw==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	=?UTF-8?q?Cenk=20Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
-	Zhang Peng <zippermonkey@icloud.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Zi Yan <ziy@nvidia.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Chris Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Sasha Levin <sasha.levin@oracle.com>,
-	Ingo Molnar <mingo@kernel.org>,
-	Peter Xu <peterx@redhat.com>,
-	Hugh Dickins <hughd@google.com>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Cc: linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] mm: fixes for stale TLB entries due to delayed/batched TLB flushes
-Date: Wed,  2 Dec 2026 14:47:30 +0100
-Message-ID: <179621924204.4848.13404106535733158639.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
-References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
+	b=eCxpyywvCH+ufbHuddJhh34LEbPPqIR706Zz9BxxBmQwnhzsZyyth/hJJftbjSB5l
+	 5EHzykCXpHkBHCcW+sF/27ch4bSB06Fc985AQ69I4U39ph0ip42yQAgTt2rOMQZTvF
+	 1WjH+FbH/QlT9zJ+9+R+FJFi+IQibt9JRUCLv3HAb3dX5GKQYkd/59sZ/nKHCSW1D3
+	 zbNFr7Y1kyK7JB1jlCU8fllIlxJTVu57IryDjyYDSHpXqGPJaNznTQNuVN8N/0gRB6
+	 hcJI1f5W9C1mz7T4q+opWtUaBsFpZjMv+o0JLyejyz5zYuNEt5me1UnR7deAwO8neE
+	 4z3B0tTtONyVQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@fb.com>,
+	linux-nvme@lists.infradead.org,
+	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>
+Subject: Re: [PATCH 6.1.y v2 0/2] nvme-tcp: sanitize request list handling
+Date: Wed,  2 Dec 2026 08:48:14 -0500
+Message-ID: <2026-12-01-1-daily-reply-0001@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261130-nvme-r2t-61v2-v2-0-bcb5d92ced96@certik.com>
+References: <20261130-nvme-r2t-61v2-v2-0-bcb5d92ced96@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,44 +65,13 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Tue, 01 Dec 2026 17:25:04 +0100, David Hildenbrand (Arm) wrote:
-> These are the two remaining fixes from v1, whereby we fix two stale TLB
-> issues with TTU_BATCH_FLUSH during reclaim.
-> 
-> Patch #1: Don't defer TLB flushes when unmapping lazyfree folios. Handles
->           mapping a new anon folio after reclaim discarded a lazyfree folio
->           (do_anonymous_page(), migrate_vma_insert_page(), UFFDIO_COPY,
->           UFFDIO_MOVE).
-> 
-> [...]
+> This 6.1.y series replaces v1 at
+> <20261128-nvme-r2t-61-v1-1-2c1875964e5c@certik.com> per Sasha Levin.
 
-Applied, thanks!
-
-tree: mm/core.git
-branch: for-next-fixes
-
-Applied patches will appear soon in mm-next, followed by linux-next.
-
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
-
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[1/2] mm/rmap: don't defer TLB flushes when unmapping lazyfree folios
-      https://git.kernel.org/mm/core/c/1bde274f
-[2/2] mm/vmscan: unlock unmapped folios only after the deferred TLB flush
-      https://git.kernel.org/mm/core/c/aa304dfe
+Queued the series for 6.1, thanks.
 
 -- 
-Cheers,
-
-David
+Thanks,
+Sasha
