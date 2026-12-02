@@ -1,47 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796221545;
-	b=ANi+7+a3NK14Fe4GLGgZ9R+6JKt+cGSS37orjyID9G2a7yqXRNpTIF0LxZ48bcOxS01x
-	 0p2Vvaa0ggf1ZwrQM+gHhvZmWKC4PaqLPPa/Zvp8Uw4JHYnGTzrVRF/0AiPMxlTQyLaWC
-	 3HDaOaE4GZMb7Jzto9mgcWBLxKFNJyxQZWPWLacObcqsBgFzXBd4SNCWeSG84cEIPXcyG
-	 g3PPIcm3RTVeRgYysDnPp0ceSMQkgnSTWyHwfXIyo7UlbL2NRYStejPVfWn4fYXKDW/CZ
-	 CFt2lLa5NBxPjt1KtpkQ9qfnFUdous4pRa5THgVFq78zM9+5UMpMo/376sA/6m5prYA==
+	b=IfPPaNfYmghnMZkBfl1s6jpQBNsTk0ceEA8KomDH/+jzdoUirLIV/s8yEGETya1zz+xC
+	 ftkQywpaSXgqEktax2vEXFoWsrg6zFkL8jDzy/ZSOZCx5cLNvRnP3jWcFaVotaKJZ9BpK
+	 KO7PJ2jtfGhvgkujkV7GWdRlEskdcbkKjrtTrD3spjQyL5uaeIzdRsFe1dV3W7N2CzheA
+	 vV+BRoWfKiOn++aousSV/5GMK/r9xGXvjZv0+2ZeRNCWl1jui/Oc8vgWBhs80wW5xPlTs
+	 JPZoyYXBaLYRJAdD1DRWaQJV4dCr8p0xtkISHryo/hi/TVk6yyvAKM2lAQmX5OoqiQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796221545;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=X0ck9TePeLLTvIeKAHGPEVE8cn/LQnCpv4/nthfiZlg=;
-	b=IGbQa1Ic+MZYV/WOKNaAfyc+W8eG9+TuM2xlu1TyM+LHaQbxZ1fR3WY6CiJNDZDxllcL
-	 ARj7AzBxzgKR8fHZeilFypeOvcvHdk7VOTKxvmbGZOQroCRqTw0x3jxAhIDD18QhdREvr
-	 WvwBqE96hEsgyjbCW1C20+Rro3lemwUrYDNFRT8B3/2KNxCYIZMtq3HTDyKJfaTB7cB4L
-	 TWjHorjvFtySbzJa4XsRlyVtukzQXpd7yoasZzi3OgLapCblt+JzLcQkG10dnpqOxQ/vr
-	 bYvbk7w4Pf7NK2X0mt1NtajIZc7V5SVUAueRMTX9/RCXrwaxzlGmU1x0ZyPssza0evA==
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HRfatLCKeaord6vvLJ2MJ+p9LfkukCu/PKlRSbwxpT0=;
+	b=d7GLWFmdolDO3WHKQ6kdVyeiQjaXsZfPdsju1s35C97d/xE0K3thmcFQbm/nKbiEfCZA
+	 VGBwUauSgrkNUiNIevmOvzmU+uQM5hYrOYtqrIQuoiQkRRP14jCr7TwG/lbbMzjJFIjuV
+	 HTl52SOdWX8aYQycsXg2rF144g4xA32KLotZnRzWdMXJV/XfEon/n8BudEutg4xTTuO4I
+	 m4NI057ZBefOkzlyUD5HpZmI6J0QRUDwNtSqCGUwzN2FjfxjR/x0MDZfGUlng4TIXCFbI
+	 zxtTUWMfmOYvbNFJBCbyNqPwaG0ZmI14SuEgfgM6iGZ7romOkmF3Xaztv6kBia/2DYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uxactKn5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QuxJTrDb;
+	arc=none smtp.remote-ip=91.218.175.46
+Received: from mta0.migadu.com (out-46.mta0.migadu.com [91.218.175.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E576606A32F
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24016606A32E
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24016606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uxactKn5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D7921F0092F;
-	Wed,  2 Dec 2026 14:25:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221545;
-	bh=X0ck9TePeLLTvIeKAHGPEVE8cn/LQnCpv4/nthfiZlg=;
-	h=Subject:To:Cc:From:Date;
-	b=uxactKn5BoQn5vr/5G6O8QXUZ4R8eEtwTF28WvJFU8JV3nlFmk978rJM7UbgFxSQb
-	 Q+DGCscMaCDP0F6lwCektd3uRPYqcA5lVytA6MA/+AlICNdJw6LJERc2SBJyOZpIi3
-	 dX4b7egwjZmrNRHg+1qYjorNomKj5D1Qcabaio6s=
-Subject: FAILED: patch "[PATCH] smb: client: don't use read data that failed signature" failed to apply to 6.18-stable tree
-To: stevewong@hust.edu.cn,kaixuan.li@ntu.edu.sg,pc@manguebit.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:55:20 +0100
-Message-ID: <2026120220-throbbing-marbled-290c@gregkh>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QuxJTrDb
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=wex8nF26VAdpiiaL6kzLe5HxY1XdrBT42bg3ljN0tOQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796221543; v=1; x=1796826343;
+ b=QuxJTrDbkE4z6+ieUhsA66PdewQi/L+ePtP5XuF27jhqsn7zWrMp7xmAnfoTPUQizUVchul8
+ /Dp4+esWFeM3WQ2tkg32y+Wno9yvOjplYzS38/vtflwKQPjahuNjyVhbtpa6DVPZmRph/nSKSuq
+ B0trTT3dtuQWDTrn2DRq87h0=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 4ec764b2c7dfde32;
+	Wed, 02 Dec 2026 14:25:33 +0000
+X-Mizu-Trace-ID: 4ec764b2c7dfde32
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	willy@infradead.org,
+	jack@suse.cz,
+	david@kernel.org,
+	axboe@kernel.dk,
+	Christoph Hellwig <hch@lst.de>,
+	hannes@cmpxchg.org,
+	jlayton@kernel.org,
+	brauner@kernel.org,
+	tz2294@columbia.edu,
+	ritesh.list@gmail.com,
+	chentaotao@didiglobal.com,
+	ziy@nvidia.com,
+	bigeasy@linutronix.de,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	apopple@nvidia.com,
+	byungchul@sk.com,
+	gourry@gourry.net,
+	joshua.hahnjy@gmail.com,
+	matthew.brost@intel.com,
+	ying.huang@linux.alibaba.com,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	kas@kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com
+Cc: Usama Arif <usama.arif@linux.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH 2/4] mm/filemap: clear PG_dropbehind on lookup under the folio lock
+Date: Wed,  2 Dec 2026 06:24:37 -0800
+Message-ID: <20261202142513.2951661-3-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261202142513.2951661-1-usama.arif@linux.dev>
+References: <20261202142513.2951661-1-usama.arif@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,97 +98,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
+Lookups without FGP_LOCK clear PG_dropbehind and then test PG_dirty to
+adjust WB_DONTCACHE_DIRTY without holding the folio lock, so they race
+with dirtying and cleaning and the counter drifts. Do it under the folio
+lock and inside the wb transaction, and leave the flag set if the lock
+is contended.
 
-The patch below does not apply to the 6.18-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+With a 50us delay widening the race, the counter was left at 25 to 522
+pages after sync in three five-minute runs; with this it was 0.
 
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
-git checkout FETCH_HEAD
-git cherry-pick -x a1a0ef3ba8e802060bfc2b0ebf131a2cf98c3b71
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120220-throbbing-marbled-290c@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From a1a0ef3ba8e802060bfc2b0ebf131a2cf98c3b71 Mon Sep 17 00:00:00 2001
-From: Suyuan Wang <stevewong@hust.edu.cn>
-Date: Thu, 19 Nov 2026 04:00:48 +0000
-Subject: [PATCH] smb: client: don't use read data that failed signature
- verification
-
-When smb2_readv_callback() finds a bad signature, it sets the error in
-rdata->result but leaves rdata->got_bytes alone. Further down, a short
-read that reaches the remote EOF clears the error again:
-
-    size_t trans = rdata->subreq.transferred + rdata->got_bytes;
-    if (trans < rdata->subreq.len &&
-        rdata->subreq.start + trans >= netfs_read_remote_i_size(inode)) {
-            rdata->result = 0;
-
-and got_bytes is then added to subreq.transferred. So the last part of a
-file, or all of a small one, is returned even though its signature is
-wrong.
-
-Clearing got_bytes is not enough on its own. If the read starts at or
-past the cached remote size, for example because the file has grown on
-the server since the size was last fetched, the check above still
-matches and the error turns into EOF, or into a zero-filled tail when
-NETFS_SREQ_CLEAR_TAIL is set.
-
-Clear got_bytes when the signature check fails, as the retry path in the
-same function already does, and only treat a short read as hitting the
-remote EOF when the read itself succeeded. That is what commit
-1da29f2c39b6 ("netfs, cifs: Fix handling of short DIO read") describes:
-"clear the error if a short read occurred without error and the read-to
-file position is now at the remote inode size".
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: 1da29f2c39b6 ("netfs, cifs: Fix handling of short DIO read")
+Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
 Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
+---
+ mm/filemap.c | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index 2f05ba613f34..7b7d25364e20 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -4819,6 +4819,8 @@ smb2_readv_callback(struct TCP_Server_Info *server, struct mid_q_entry *mid)
- 					      rc);
- 				rdata->subreq.error = rc;
- 				rdata->result = rc;
-+				/* the data can't be trusted, don't count it */
-+				rdata->got_bytes = 0;
+diff --git a/mm/filemap.c b/mm/filemap.c
+index 64eefcdb24b393..a49cca600f8c3e 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -2104,19 +2104,32 @@ struct folio *__filemap_get_folio_mpol(struct address_space *mapping,
  
- 				if (is_replayable_error(rc)) {
- 					trace_netfs_sreq(&rdata->subreq, netfs_sreq_trace_io_retry_needed);
-@@ -4898,9 +4900,8 @@ smb2_readv_callback(struct TCP_Server_Info *server, struct mid_q_entry *mid)
- 			__set_bit(NETFS_SREQ_CLEAR_TAIL, &rdata->subreq.flags);
- 	} else {
- 		size_t trans = rdata->subreq.transferred + rdata->got_bytes;
--		if (trans < rdata->subreq.len &&
-+		if (!rdata->result && trans < rdata->subreq.len &&
- 		    rdata->subreq.start + trans >= netfs_read_remote_i_size(inode)) {
--			rdata->result = 0;
- 			if (rdata->subreq.start + trans >= i_size_read(inode))
- 				__set_bit(NETFS_SREQ_HIT_EOF, &rdata->subreq.flags);
- 			else
+ 	if (!folio)
+ 		return ERR_PTR(-ENOENT);
+-	/* not an uncached lookup, clear uncached if set */
+-	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_clear_dropbehind(folio)) {
+-		if (folio_test_dirty(folio) &&
+-		    mapping_can_writeback(mapping)) {
++	/*
++	 * Not an uncached lookup, clear uncached if set. Dirtying and cleaning
++	 * normally hold the folio lock; take it to keep WB_DONTCACHE_DIRTY in
++	 * sync.
++	 */
++	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_dropbehind(folio)) {
++		bool locked = fgp_flags & FGP_LOCK;
++
++		if (!locked && !folio_trylock(folio))
++			return folio;
++		if (mapping_can_writeback(mapping)) {
+ 			struct inode *inode = mapping->host;
+ 			struct bdi_writeback *wb;
+ 			struct wb_lock_cookie cookie = {};
+-			long nr = folio_nr_pages(folio);
+ 
+ 			wb = unlocked_inode_to_wb_begin(inode, &cookie);
+-			wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
++			if (folio_test_clear_dropbehind(folio) &&
++			    folio_test_dirty(folio))
++				wb_stat_mod(wb, WB_DONTCACHE_DIRTY,
++					    -folio_nr_pages(folio));
+ 			unlocked_inode_to_wb_end(inode, &cookie);
++		} else {
++			folio_clear_dropbehind(folio);
+ 		}
++		if (!locked)
++			folio_unlock(folio);
+ 	}
+ 	return folio;
+ }
+-- 
+2.53.1-Meta
 
