@@ -1,96 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221361;
-	b=Z/JzAwuuwtFVjr+pYJuFlaoXg4Lusq6YKVe/T8gPXYSKmdNng8+04JvVHYuF8uPXrjKH
-	 bA70kWFaDIY43Q+CFQxI+1CF4ZAjwoF/8aOcZa9R/8RwKylrEie48iuZ54xGHj0x4hbOe
-	 S4aelX0TaZ9UklC0/CScRBRYemrqbRCUrJqUpaOQhPpJ4m+qPmdkOPNe/M2G526aU0RQ+
-	 9/GHRsMut/QKCYfKQ+24f0QcIlizxi4lOnpfm4mtOXZeSqYZR7ywzRGGwr0UIoNvleulF
-	 M0LFNAFrYgSJxSo5x6+04oVXgabj1otbCVKWdVg5+7kLjd7MaMN9DG8UVVzJISmWv/g==
+	t=1796221363;
+	b=YMjjcrurincfs/MPT4WphdPpkZZ+p5PxhIO+PQVwYe2We9Vwn21Xt9SCPSPuGaPcf5XN
+	 0fPyjXuQqml6kwpJzCd15KpxNxdD8N7Q1Q0zRp3Wd6bvQCHfqW8NbNwl4abLicFH1k9TF
+	 55AkBPxJ5ZfKc89VpP13KjAH9/8NUN1cErQ74iebDQpwtaLI9qjKvLNHS2HtPKgwDoU+a
+	 aSAiodQn08tUM4j14TlfGgbq5EJ57DRyBXkBNo/y14S0NemsgyOKbXhfTGswVeQrFDxy9
+	 AUCHRYXqfTh+rsxFpVGNKhugalFVmsoHYxyc7cVEj4sIxGGNHA7mf1N8+WZ9bYW4Mxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221361;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2+VQ7M206y283A8e4gAA/CUE7nJaowcEgmRavJz8q+0=;
-	b=EDxnEMSNtvnVJRzXZWmpQs1WuzIxPy2uTAQVf2CVLIfPv4T+CC0kLm0H2hKFXpkygT5x
-	 zKVjjCEp201jrx46MZzfJhvdMsRZLHY2/Gst6pitlKZk4ZjYpfueXlUZQgBuClQLnfBPP
-	 MHMa2W1k2BEriB4Pbb7grR31GiwUoEXgW8/3heissLKloycnsVucNrgJQn+XpGJqdl4hE
-	 bR/HGUm7DxdinvLvUlFGAcSOoPNbanB1LuFuFuPBlWICWbiEjKvdxyXYhs3gXeYcxRpFc
-	 T91wf1++3w/pWN4K7msQS/GbbhNBbBvC4+NaRO06ODoMi8ES7ikeTmIKYVRXzd/Vslw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221363;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3s8jtk/1GV4zg+I8FPp+SACn0LubRNxoHJXLi3gJdIM=;
+	b=y9WQA/7x8FB1SdKx4JniioeP4PT+4KNXhRMJx5s7reSA8F1d/+dONZjeZ8ke9cFOSGYF
+	 JZciahHh0my46dlSSb/e7ONDqCIkBhwD9tJjaoVnApq7XikuLcfEgTz/1xkXG4Aep0/oz
+	 t+hoDtZ6dvXU6I6I8L+pu1kGwiQEJhQeyUKu277sorlLkX265A1URgdIFF0mV//LLc3c2
+	 Panr4I2rSm70ztNPD36wZQFzaqwgXlV3hIwHVsit7n+ZhrA+4+A+CtkOZ7L0qc0DK9cTT
+	 2+GFoRl/3vNHj/6mdlmDPMBrntnwZVM+xmEZQYEcydurK+gRHqcuZ45WIH0F8TnQ1zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=daOhNXQU;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gsMrcJjg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647F2606A329
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:22:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 647F2606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF62B606A32A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=daOhNXQU
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so69569495e9.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 06:22:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796221360; x=1796826160; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2+VQ7M206y283A8e4gAA/CUE7nJaowcEgmRavJz8q+0=;
-        b=daOhNXQUxXqbcue2PgqoLizE7RBFLatMhUr/5fT58pAZkSDit3YUfNdgmkQWkaqoE5
-         FCOLlyNGBKN0FHtoIs8WoKf7CbRY07/hqNdT67FdY3js+1sjrRdCxY6Qn1LuN1AJcHra
-         B+EetuxxoQTK/MEFy/k7wnKCqoCUfsXcXU1xKzJs0OARfIxhQidEiEFEv1Z9g5lgIa6D
-         REBw99tMunzDP22L5MFYO9zle+y3X4jSTMAEx5sglx4lS54LnuEu6xxjHKL93iR3TPTP
-         e6vo9HeIlN65v4uauAeRqKwAGOKrX6eU2VB7QxBg5hVCn4SsGlXqedIPTLIkuvchfSRM
-         JJtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796221360; x=1796826160;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2+VQ7M206y283A8e4gAA/CUE7nJaowcEgmRavJz8q+0=;
-        b=FwC45BlIGIFV/1fikBpYQx8D/uB8gHfcR8cpgE387EYSWYGo4unPTZ3/2k6Qosd/IP
-         l6EGdIEeqE9FP7UAnZMLzL5Z204Rirz+XS6c0YLr0E/A0YRIWY2Ggwa87HsXGoHeGrUF
-         o8UGlLxJIOy/y2UAadgCzcP1NnE3W7ZQFNx2YetoT45kvEuE7l/2DUynr14Xpx05gscw
-         B6wzvXDa5sBuyHALeGyDgxkfXffZt9zUCTgEkqoyjnQ7lsVcZE0/CyHXensh3z1xWvTF
-         5ps2dnTjRxYfi3/WlGEot/cV4gnymbU37YGC64NspB1ZhxObWTtAtgj1ZaTNMeeJwui3
-         dpeQ==
-X-Forwarded-Encrypted: i=1; AL+hErFIft8WbxaCCcWZBuFypdB4TB9NSQ1IDWh9vohCbitzNUm65nZwY6Z6kfOb+2pDqj2oGkArH3w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z99/oYQTtwoqhbpcvsIGp5W3DUU0LGWUZ9eiD2zBbysAfJHvoxZ
-	7cniIih2i+SYXXBAg3iAIVS1OvYd3JXatdRmmHSnWjanqW+5KrP5LOk=
-X-Gm-Gg: AZFdTZczrekjlaDFGCNImg1TSjDOxMcNmPBVsd9umTALuxUylZIc6BPKnKwBfwXyg0n
-	cNRCvzKeZONzpuJqc486eniAm0qJFgxT0L9EjxTFJUJM4sZQk/p9N8Y4DawotunWXTdfna51psX
-	bvoLGsRe33taRrwZcR6r6ZE/PDxaPmiaIVjiNP6No8EAs62Ceb0/cdzuMx2JECF2UIPD70K2aRs
-	6Cs/R/PvTKHYmcLggb/g54QbzeTW456LZgoHl6mdgqnGFcrFVWhMFvTx2aqv1KNFYM9C7Rk+PRp
-	xr93a0e8EKMmhT4sKQrm1iJjOBX3V288ZOdXejCIcDZBIU/pqB1ySZBn4Q4qf5+45+saz4p4W7w
-	ez4NDSr1a2CsuLsC756wK6dZjYFAgFTBZZrZWpqfDwyLeTuM5Axl82C0BpI6UAwDi/ZeG+h9imN
-	d4aEnbPpjxzXQ2p6ftySXtxxIGjEVxQPBDqhms19r9Oo9rHL7Zus0cKdi6YFouoUkb3CbZfCtTK
-	UjpDvcfx5L/1jw0V0IRK3ZrqTXiSsNmK1Sx30tRSLrzNvJx8Z21cJ9CxOnQ0YvoYFTJdUU/xSTP
-	CQlAbd1O51sT6dQJXz0WLqUN00dNKn/iwIi1
-X-Received: by 2002:a05:600c:8b83:b0:4a3:59c9:a747 with SMTP id 5b1f17b1804b1-4bb8880642cmr759544385e9.17.1796221359527;
-        Wed, 02 Dec 2026 06:22:39 -0800 (PST)
-Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb42absm76528647f8f.1.2026.12.02.06.22.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:22:38 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: David Woodhouse <dwmw2@infradead.org>,
-	Richard Weinberger <richard@nod.at>
-Cc: Haris Iqbal <haris.iqbal@linux.dev>,
-	KaiGai Kohei <kaigai@ak.jp.nec.com>,
-	linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Tristan Madani <tristan@talencesecurity.com>,
-	syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com
-Subject: [PATCH v4] jffs2: free xattr refs before deleting inode cache in jffs2_do_clear_inode
-Date: Wed,  2 Dec 2026 14:22:29 +0000
-Message-ID: <20261202142230.2786265-1-tristmd@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gsMrcJjg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03F771F000C1;
+	Wed,  2 Dec 2026 14:22:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796221363;
+	bh=3s8jtk/1GV4zg+I8FPp+SACn0LubRNxoHJXLi3gJdIM=;
+	h=Subject:To:Cc:From:Date;
+	b=gsMrcJjgAsOv4Bb2XuyiSvf0CxPJYN0+Fwxm9IX7ts+uhnxM+8qyN5k52l/giaHQF
+	 ASlqJNhBQeA+ZxuAt3/MhxIs4Fdth6rCw77R76vfHrBVbhw4ihaHEfe3QVoD3i2lLy
+	 gjZBjKgFGB2Wu5uS5KloXUOXw+DdEZetQwnDykdw=
+Subject: FAILED: patch "[PATCH] riscv: mm: reserve the DTB before scanning reserved memory" failed to apply to 6.6-stable tree
+To: m.szyprowski@samsung.com,pjw@kernel.org
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 02 Dec 2026 14:41:31 +0100
+Message-ID: <2026120231-unchain-virus-1036@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,70 +51,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-From: Tristan Madani <tristan@talencesecurity.com>
 
-jffs2_del_ino_cache() triggers BUG_ON(old->xref) when an inode cache
-entry still has xattr references.  This can happen during unmount:
-generic_shutdown_super() calls evict_inodes() before put_super(), but
-jffs2_evict_inode -> jffs2_do_clear_inode -> jffs2_xattr_delete_inode
-only clears xrefs when pino_nlink == 0.  For inodes with nlink > 0
-at unmount time, xrefs survive past eviction, and the subsequent
-jffs2_del_ino_cache() hits the BUG_ON.
+The patch below does not apply to the 6.6-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-Call jffs2_xattr_free_inode() just before jffs2_del_ino_cache() in
-jffs2_do_clear_inode(), where no spinlock is held and the semaphore
-in jffs2_xattr_free_inode() can safely sleep.  This cleans up the
-remaining xrefs for inodes whose nlink was still positive at unmount.
-The earlier jffs2_xattr_delete_inode() call at the top of
-jffs2_do_clear_inode() already handles the nlink == 0 case by writing
-delete markers to flash; jffs2_xattr_free_inode() handles the
-remaining entries without writing to flash, which is appropriate
-since the flash state is reconstructed by the next mount scan.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-Reported-by: syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=44664704c1494ad5f7a0
-Suggested-by: Haris Iqbal <haris.iqbal@linux.dev>
-Fixes: aa98d7cf59b5 ("[JFFS2][XATTR] XATTR support on JFFS2 (version. 5)")
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git checkout FETCH_HEAD
+git cherry-pick -x fc91dacd0c2b4f9ca7e0ce30016f5aee6256cba5
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120231-unchain-virus-1036@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From fc91dacd0c2b4f9ca7e0ce30016f5aee6256cba5 Mon Sep 17 00:00:00 2001
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+Date: Wed, 4 Nov 2026 11:46:03 +0100
+Subject: [PATCH] riscv: mm: reserve the DTB before scanning reserved memory
+
+early_init_fdt_scan_reserved_mem() allocates memory from memblock while
+it scans /reserved-memory: the reserved_mem array, and the regions that
+are placed dynamically by size. On RISC-V the DTB was only reserved
+after that scan, so memblock could hand out the memory the DTB occupies
+while the DTB was still being parsed.
+
+Reserve the DTB before the scan, so that memblock never allocates from
+it.
+
+Fixes: ef69d2559fe9 ("riscv: Move early dtb mapping into the fixmap region")
+Closes: https://lore.kernel.org/all/b71ac175-fba5-4f61-bbdb-0b98dec9ccee@samsung.com/
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Link: https://patch.msgid.link/20261104104604.3370384-1-m.szyprowski@samsung.com
 Cc: stable@vger.kernel.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
----
-Changes in v4:
-- Move jffs2_xattr_free_inode() call from jffs2_del_ino_cache() (which
-  can be called under spinlock) to jffs2_do_clear_inode() (which holds
-  only the inode mutex), avoiding sleeping-in-atomic (Richard Weinberger).
-- Use Haris Iqbal's approach of placing the call just before
-  jffs2_del_ino_cache() inside the nodes-exhausted check (Haris Iqbal).
-- Dropped patches 1/3 and 3/3 from the original series; this v4 is a
-  standalone single patch replacing the entire series.
+Signed-off-by: Paul Walmsley <pjw@kernel.org>
 
-Changes in v3:
-- Replace BUG_ON with jffs2_xattr_free_inode() call (v2 downgrade to
-  WARN still triggered syzbot).
-
-Changes in v2:
-- Downgrade BUG_ON to WARN_ON_ONCE (dropped in v3).
-
- fs/jffs2/readinode.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
-index 1caabff9dc910..9ff780e5f65f1 100644
---- a/fs/jffs2/readinode.c
-+++ b/fs/jffs2/readinode.c
-@@ -1439,8 +1439,10 @@ void jffs2_do_clear_inode(struct jffs2_sb_info *c, struct jffs2_inode_info *f)
+diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
+index 070ee69eabb3..d73688402b50 100644
+--- a/arch/riscv/mm/init.c
++++ b/arch/riscv/mm/init.c
+@@ -294,13 +294,6 @@ static void __init setup_bootmem(void)
  
- 	if (f->inocache && f->inocache->state != INO_STATE_CHECKING) {
- 		jffs2_set_inocache_state(c, f->inocache, INO_STATE_CHECKEDABSENT);
--		if (f->inocache->nodes == (void *)f->inocache)
-+		if (f->inocache->nodes == (void *)f->inocache) {
-+			jffs2_xattr_free_inode(c, f->inocache);
- 			jffs2_del_ino_cache(c, f->inocache);
-+		}
- 	}
+ 	reserve_initrd_mem();
  
- 	mutex_unlock(&f->sem);
--- 
-2.47.3
+-	/*
+-	 * No allocation should be done before reserving the memory as defined
+-	 * in the device tree, otherwise the allocation could end up in a
+-	 * reserved region.
+-	 */
+-	early_init_fdt_scan_reserved_mem();
+-
+ 	/*
+ 	 * If DTB is built in, no need to reserve its memblock.
+ 	 * Otherwise, do reserve it but avoid using
+@@ -309,6 +302,13 @@ static void __init setup_bootmem(void)
+ 	 */
+ 	if (!IS_ENABLED(CONFIG_BUILTIN_DTB))
+ 		memblock_reserve(dtb_early_pa, fdt_totalsize(dtb_early_va));
++
++	/*
++	 * No allocation should be done before reserving the memory as defined
++	 * in the device tree, otherwise the allocation could end up in a
++	 * reserved region.
++	 */
++	early_init_fdt_scan_reserved_mem();
+ }
+ 
+ #ifdef CONFIG_RELOCATABLE
 
