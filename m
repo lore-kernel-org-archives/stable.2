@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204299;
-	b=qkMiINGHXLnifduRh7wnkzim54srZA9O8Co2rISS2CQuIRXwxU62REe4EvRhIXR2TaZp
-	 fGU7Jf0LOb1ofIhpb7hlJeetWjIkDykrg15mCMLbpSkeuK/GqNL2UqXkPpkuvsF1ACsZC
-	 bxEMMTQxZ7+issGgXUbuHVFkpBPyfR60ylvFNw9VqVG8tzpNxjz3K22EcFPvtSn+ZhqD1
-	 Kxdr36c88B3TgCLNdGkShJsjeScvyGYFcIukMIt7foa+7VNaYIn1bmK7Ju6u8LWp8VdEK
-	 AfuG7fEVk6UkEMy/YiH0rOM+B/UAJjRe5+FYjcbvHxmH2QcDUxx6eHGm42Ju6QP8cng==
+	t=1796204311;
+	b=dMXKAAwZ2K8NblXrS0evOLPFceQ9G/SKgw3cNuXV2SPae0uVsfI14dzanjvg3ELmpYvY
+	 B2ex8C2KWCd3BV+8T3B1Hpbhyk5FY5dwbvEtz6hsISKdeqoeJtIQuSwTM2htTh0DvgQGE
+	 mQYVXKdpNrLqirA7yoqvAldq16ff9WC+C7RyuNiQnuzj/JkcrlLIIdcxQ9IBUsJN0Ixkl
+	 PSWoe+69UapFbtKbtpo4czoHp4D/2oR03UVniP5ka8ypEBcFZvRIpvJV0w8QwW1LQrkui
+	 3fMeQQfRYEJpob8jPB43kQc2KAcBFGkpybwRn8AoPldCK5cyWcjil8NnMxKlSFvNkng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204311;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wz5V6Zc9v84lEadiI6wawi0NNqhoSHus1XaFoeQUz50=;
-	b=WVYa9ZVCVIKCo7T+9ZNA9cll1JSAZsCy1ikAYMAJ8YQIj/sfuCGvk3ofTgkcRYTee+Rx
-	 vo/4S5MWpmEqCS8Rf43TPFcosEmetO52iu5TFrj1qb9HfDeu1yZ8dbZMHW506wSk0GWON
-	 ijfKTXLUiIp1YSG29p3tZGFmSokt9OvX83VtmrHaDwGSIDbee37JgfIiUjZlOsfvWsMat
-	 3dNTSPZIyjxLH1gumDOpLBcZofHmEuNfVM16nxW66arzsy9Zi0TXQJ2vN3IHvcAqgVz73
-	 jv5J2CGEy4i7D9etkFEW9VFSvSJ3hap3Bz1YbxxZ3V8aMBP99uwFDnU+B6hxqZnpB9Q==
+	bh=4jx6vN29t86L0/SCakKr+elCcguH1ShKjMZSERBJkeo=;
+	b=lLIzIR0fUBtZ1aqDBYcyfUbgb9FcXXWKHprRD+v8qQNjsmaPfaJ2uyZwRGmc4Fiq/6Xp
+	 mftcubSpnPCODz4SsAfP+0qq+0nm28W+nFPsXmiPl9KM+wXVsDNOjo3f31khBgLs6xwlS
+	 fBJjuIKmYe724Mzx6eKUfWBe1l4p66iKQGRNPUNMYX0r/Oz9jf/nbjGo/k36ra64MtSRr
+	 OFsTJW1N/d9ouvS00ePqD56gog7cm7H+N08j9nljQVOuLi8X8bNp+KncV1uEHZEg3JbIu
+	 faLlin0B2ceIPsc2aOiXkUAy8pVKlIYgm2PB/ko09fasZAmB3pkGHT459AgrVdosWFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6I+aO3v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZC1wqzU0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F41606A31A;
-	Wed,  2 Dec 2026 09:38:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B5CE606A31A;
+	Wed,  2 Dec 2026 09:38:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6I+aO3v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BDDC1F00899;
-	Wed,  2 Dec 2026 09:38:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZC1wqzU0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5777A1F00899;
+	Wed,  2 Dec 2026 09:38:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204298;
-	bh=wz5V6Zc9v84lEadiI6wawi0NNqhoSHus1XaFoeQUz50=;
+	s=k20260515; t=1796204310;
+	bh=4jx6vN29t86L0/SCakKr+elCcguH1ShKjMZSERBJkeo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T6I+aO3vJXhPlhJ1A2QrdPDeJX/9kMG5doLDl+aDxzRi1YCKisjz1O2FOMXCe2o9s
-	 QxFTc/lTVrX8PFn+OUfsxdjz5qjXlcBlkfxH4IxCxYrj3uPnKOME6bf6s0yAMXx/L3
-	 X7ntKWqJolAgKvAqoe/PQkoKiyCG1EGC0C4+z4ONvfxkE3Uqr3ulL7HZCnJ+obZlFU
-	 cO+I/uexoiSFfSowiTbf5VZ2A1yEPpUtkQIIKDrSHyHz6QejT0f37ewdR6F+T92+zY
-	 P0wa0jnBih+3fGcto1DFA09bQX1010CPft3nKWJ+/WmKOl2iOVIRxX71pQflWaGrJR
-	 3JlLWvkOrUGyg==
+	b=ZC1wqzU0Dvx9toKdpm25OtNWoJ50nlTjxzjfh7iBerfalNYmy5o8cHAuujVZN6MXR
+	 c9y+XgQ4o6oEG/mFKlwq1fCo3i82W1Dz5BFR+FRB+6ULjrDFwaqY5EkbRafI34eusk
+	 5LXHQ9+fb6HMbbJV2yo8GdJ4RW/BwtMmJz6/xkNJN5yKFAy6u1v74Om0PfSS/yk8i1
+	 WI2+y1C7/itWzlm3FVB7vrydhj2A02yXsyuZCRWpOH55CszKfdWqcXx0ITmLiGrqRM
+	 8+LeixRMrMCifNjklNTMSO3+bhWOHQS5vBidW2WwW9YdeHJ/rbDWAAHSvtT1bco9C3
+	 j2UvA7dsASWfQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Krzysztof Kozlowski <krzk@kernel.org>,
 	Evgeniy Polyakov <zbr@ioremap.net>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 3/6] w1: Return actual bytes read from w1_read_block() and rw_read()
-Date: Wed,  2 Dec 2026 09:36:45 +0000
-Message-ID: <cdafe0234e4cdb03ea28f75efd565fedd29d6cab.1796204137.git.lee@kernel.org>
+Subject: [PATCH 4/6] w1: Protect w1_masters traversal with w1_mlock during removal
+Date: Wed,  2 Dec 2026 09:36:46 +0000
+Message-ID: <ee419fefcfc27e4a0bd4dc28793fea0003b72192.1796204137.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796204137.git.lee@kernel.org>
 References: <cover.1796204137.git.lee@kernel.org>
@@ -63,99 +62,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rw_read() discards the return value of w1_read_block() and always
-returns the requested count.  When a bus master's read_block callback
-fails (for instance ds9490r_read_block() returning 0 on a USB error or
-allocation failure), buf is left untouched and rw_read() exposes up to
-PAGE_SIZE bytes of uninitialised kernel heap memory to userspace.  In
-addition, w1_bus_master::read_block, w1_read_block(), and
-ds9490r_read_block() return u8, which truncates counts of 256 bytes or
-more (such as a PAGE_SIZE read).
+w1_remove_master_device() and w1_fini() iterate over the global
+w1_masters list without holding w1_mlock, racing with concurrent
+w1_add_master_device() and w1_remove_master_device() calls that mutate
+the list.  In addition, leaving list_del() to
+__w1_remove_master_device() creates a window in which two concurrent
+removals can find and tear down the same master device.
 
-Widen the return type of read_block, w1_read_block(), and
-ds9490r_read_block() from u8 to int, return 0 in w1_read_block() when
-len is non-positive, and return the byte count from w1_read_block() in
-rw_read().
+Hold w1_mlock across lookup and list_del() in both
+w1_remove_master_device() and w1_fini(), and remove the now-redundant
+locking and list_del() from __w1_remove_master_device().
 
-Fixes: f522d2396138 ("[PATCH] w1: Added default generic read/write operations.")
-Closes: https://sashiko.dev/#/bug/linux-ea892b13-33ef-4375-ae35-db4cafb332c0
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Closes: https://sashiko.dev/#/bug/linux-568be2be-e67b-4b92-8416-512e4968f535
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/w1/masters/ds2490.c | 2 +-
- drivers/w1/w1.c             | 2 +-
- drivers/w1/w1_io.c          | 7 +++++--
- include/linux/w1.h          | 4 ++--
- 4 files changed, 9 insertions(+), 6 deletions(-)
+ drivers/w1/w1.c     | 12 ++++++++++--
+ drivers/w1/w1_int.c |  8 ++++----
+ 2 files changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/w1/masters/ds2490.c b/drivers/w1/masters/ds2490.c
-index b4e1415573c1..b40145441fd5 100644
---- a/drivers/w1/masters/ds2490.c
-+++ b/drivers/w1/masters/ds2490.c
-@@ -921,7 +921,7 @@ static void ds9490r_write_block(void *data, const u8 *buf, int len)
- 	kfree(tbuf);
- }
- 
--static u8 ds9490r_read_block(void *data, u8 *buf, int len)
-+static int ds9490r_read_block(void *data, u8 *buf, int len)
- {
- 	struct ds_device *dev = data;
- 	int err;
 diff --git a/drivers/w1/w1.c b/drivers/w1/w1.c
-index 048cf8cb7f6b..7ed2a01c8571 100644
+index 7ed2a01c8571..73505cf53572 100644
 --- a/drivers/w1/w1.c
 +++ b/drivers/w1/w1.c
-@@ -142,7 +142,7 @@ static ssize_t rw_read(struct file *filp, struct kobject *kobj,
- 	struct w1_slave *sl = kobj_to_w1_slave(kobj);
+@@ -1263,11 +1263,19 @@ static int __init w1_init(void)
  
- 	mutex_lock(&sl->master->bus_mutex);
--	w1_read_block(sl->master, buf, count);
-+	count = w1_read_block(sl->master, buf, count);
- 	mutex_unlock(&sl->master->bus_mutex);
- 	return count;
- }
-diff --git a/drivers/w1/w1_io.c b/drivers/w1/w1_io.c
-index db3c9522a8a2..445a60a18e6c 100644
---- a/drivers/w1/w1_io.c
-+++ b/drivers/w1/w1_io.c
-@@ -293,10 +293,13 @@ EXPORT_SYMBOL_GPL(w1_touch_block);
-  * @len:	the number of bytes to read
-  * Return:	the number of bytes read
-  */
--u8 w1_read_block(struct w1_master *dev, u8 *buf, int len)
-+int w1_read_block(struct w1_master *dev, u8 *buf, int len)
+ static void __exit w1_fini(void)
  {
- 	int i;
--	u8 ret;
-+	int ret;
-+
-+	if (len <= 0)
-+		return 0;
+-	struct w1_master *dev, *n;
++	struct w1_master *dev;
  
- 	if (dev->bus_master->read_block)
- 		ret = dev->bus_master->read_block(dev->bus_master->data, buf, len);
-diff --git a/include/linux/w1.h b/include/linux/w1.h
-index 064805bfae3f..985537c51a27 100644
---- a/include/linux/w1.h
-+++ b/include/linux/w1.h
-@@ -142,7 +142,7 @@ struct w1_bus_master {
+ 	/* Set netlink removal messages and some cleanup */
+-	list_for_each_entry_safe(dev, n, &w1_masters, w1_master_entry)
++	mutex_lock(&w1_mlock);
++	while (!list_empty(&w1_masters)) {
++		dev = list_first_entry(&w1_masters, struct w1_master,
++				       w1_master_entry);
++		list_del(&dev->w1_master_entry);
++		mutex_unlock(&w1_mlock);
+ 		__w1_remove_master_device(dev);
++		mutex_lock(&w1_mlock);
++	}
++	mutex_unlock(&w1_mlock);
  
- 	void		(*write_byte)(void *, u8);
+ 	w1_fini_netlink();
  
--	u8		(*read_block)(void *, u8 *, int);
-+	int		(*read_block)(void *data, u8 *buf, int len);
+diff --git a/drivers/w1/w1_int.c b/drivers/w1/w1_int.c
+index c5bc7e662294..c76f22bfd394 100644
+--- a/drivers/w1/w1_int.c
++++ b/drivers/w1/w1_int.c
+@@ -166,16 +166,13 @@ int w1_add_master_device(struct w1_bus_master *master)
+ }
+ EXPORT_SYMBOL(w1_add_master_device);
  
- 	void		(*write_block)(void *, const u8 *, int);
++/* Caller must have removed @dev from w1_masters under w1_mlock. */
+ void __w1_remove_master_device(struct w1_master *dev)
+ {
+ 	struct task_struct *thread;
+ 	struct w1_netlink_msg msg;
+ 	struct w1_slave *sl, *sln;
  
-@@ -300,7 +300,7 @@ int w1_reset_bus(struct w1_master *);
- u8 w1_calc_crc8(u8 *, int);
- void w1_write_block(struct w1_master *, const u8 *, int);
- void w1_touch_block(struct w1_master *, u8 *, int);
--u8 w1_read_block(struct w1_master *, u8 *, int);
-+int w1_read_block(struct w1_master *dev, u8 *buf, int len);
- int w1_reset_select_slave(struct w1_slave *sl);
- int w1_reset_resume_command(struct w1_master *);
- void w1_next_pullup(struct w1_master *, int);
+-	mutex_lock(&w1_mlock);
+-	list_del(&dev->w1_master_entry);
+-	mutex_unlock(&w1_mlock);
+-
+ 	set_bit(W1_ABORT_SEARCH, &dev->flags);
+ 
+ 	/*
+@@ -232,15 +229,18 @@ void w1_remove_master_device(struct w1_bus_master *bm)
+ {
+ 	struct w1_master *dev, *found = NULL;
+ 
++	mutex_lock(&w1_mlock);
+ 	list_for_each_entry(dev, &w1_masters, w1_master_entry) {
+ 		if (!dev->initialized)
+ 			continue;
+ 
+ 		if (dev->bus_master->data == bm->data) {
+ 			found = dev;
++			list_del(&dev->w1_master_entry);
+ 			break;
+ 		}
+ 	}
++	mutex_unlock(&w1_mlock);
+ 
+ 	if (!found) {
+ 		pr_err("Device doesn't exist.\n");
 -- 
 2.56.1.911.g883d8bcb20-goog
 
