@@ -1,117 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.242
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796187069;
-	b=RharO3ZKEVB/wwTPXy9n7Ridf3F3aT3TXv9ABeqt/iPSR8Kt7AtFKGphdPkuK567DFp0
-	 UMe36wHloYP0FAYJFd/NwKkuT8wr6Ydb22Hu507o9msddUxoPYo2XVSvfhBGSd8cVkVtp
-	 pxbBXDslyaMMTHpiN58Ps6IWYRWE9405Tengx1l0wAouGxJn3mboNDvkAa+eI7UL0lbo2
-	 a/51YPwsiKQI0ORAiFreyqG5LO+2d+i7oSI7I7DJ5L74w6yxT1g+c8czNiFGREVtL5hA9
-	 /0KGIWxF1ebpsxRc+y4k75Vc07cTgVAFUxyZLOGJKpZ7RfuwufZxkRZ1MztDT88xVLw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796187069;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.242
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796187151;
+	b=rotLyV7laa8ADRkznKdsrfwcFzc4RP1YOuL6hXJVUT9Z4zBgO1Ky4a+pQJPH/XIVF+de
+	 YV0z2PySSM4aKKPlKiMEjI5wLIJjViYI71lkFsuFlYtfZr6mA4oFDpesmH8jLNMqSi1u/
+	 oHb5rYfveSHrfDbyJZM7rInTj0BYDk9WxF51cabVc9amxXXHsjQIDmp/kcmwy7ft+vrGX
+	 M54ewep+YUgDAA4GIQQCiixirV5s7qbJDjR3RYk5EsXyUgltblR43c9L/7RX8EbylM4tV
+	 BuDJKsV0mF8sAv0EoPAekVQUtHYYNsqpXujlfen+V71+1iwpgaaS0pimZj/7fSQpixQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796187151;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Orig-IP:X-Proofpoint-Spam-Details;
-	bh=OJ7xSo4SYfVCCvlQp9S+rAFkyq10ofQWIkp+xNtOrh0=;
-	b=N8Mov1Ue8S49R27S+IalQZ3vf0sOg9fT7OAO80e+O/Zwm6WBJol2LThzz2u1PjLQ05oZ
-	 zpJilHcHqNCIVbrC6qxvWsQ6q8IXsSifvcjvtswwqZsyD/2NJ9bFvGTjzI7ybIVF0RwLR
-	 kb/GVsRDkDS8RRYrk9SciPjyFmHyvIyPGbDz6U62AhtESjgPKsFkbwIFYsrqSKBkP/oAs
-	 OckBcSgUQpwIhh0YmSoJWfcBQlPqj1eOVxq0AuZ0Nh7mu+791gyohdGK7zSuZmhnEg79v
-	 3OLaLPmisSlnYS7LRPVMt8asWTYQAfhGLMPSjRTVrZC/Ta1t8J1yHm2+JZDBZProWVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Orig-IP:
+	 X-Proofpoint-Spam-Details;
+	bh=PIHD/xqOheifScbQdI2da6w6PABHXI2IaCDjL9vbcmE=;
+	b=R87odJQJ/+LtQNP1OU1AEGENJrJXeM7kaqe7zNvMLrfDazdtvM8y/rxAewMDgQ6gmckh
+	 i69tsLHj4DCIbyViq8gaNelrIlpk18foUiVJBaGiAjef3G/LeJ30UGBcLCy88bF/6QIUm
+	 rvVslYtzb+sXScjQJIMOGzXDX8MKsvsMhnydMkH93O6GgbTTpkW7RLxpub0bOfScew0j4
+	 F+bjXh5yiR+KDzmQ2Upu3iMvYEr2cFLG85YUZv7byp39zBOrOvpf3z1ypOQZcWENxWlcl
+	 fiDP7Qpkg78h3zgy3pEEcRT1vXA/MlygEGFVrfKH4CBZy7WZbghzkdT3ko9V4//cUNw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nyu.edu;
 	spf=pass smtp.mailfrom=nyu.edu;
-	dkim=pass header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=20180315 header.b=KNnbLr1B;
-	dkim=pass header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=nyu-googleapps1 header.b=ef5RfckK;
-	arc=none smtp.remote-ip=67.231.153.242
+	dkim=pass header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=20180315 header.b=UqTUSkcp;
+	dkim=pass header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=nyu-googleapps1 header.b=L0iYQXTO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.153.242
 Received: from mx0b-00256a01.pphosted.com (mx0b-00256a01.pphosted.com [67.231.153.242])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AE1606A330
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 04:51:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96AE1606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4938D606A32A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 04:52:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4938D606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nyu.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nyu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=20180315 header.b=KNnbLr1B;
-	dkim=pass (2048-bit key) header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=nyu-googleapps1 header.b=ef5RfckK
-Received: from pps.filterd (m0355792.ppops.net [127.0.0.1])
-	by mx0b-00256a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NYsUG2269360
-	for <stable@vger.kernel.org>; Tue, 1 Dec 2026 23:51:07 -0500
+	dkim=pass (2048-bit key) header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=20180315 header.b=UqTUSkcp;
+	dkim=pass (2048-bit key) header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=nyu-googleapps1 header.b=L0iYQXTO
+Received: from pps.filterd (m0119692.ppops.net [127.0.0.1])
+	by mx0b-00256a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NZjPk2195944
+	for <stable@vger.kernel.org>; Tue, 1 Dec 2026 23:52:30 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nyu.edu; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=20180315; bh=OJ7xSo4SYfVC
-	CvlQp9S+rAFkyq10ofQWIkp+xNtOrh0=; b=KNnbLr1Bmm6QaYXnCcnQfOQIqiIo
-	jjPgmaImA7tg9oBautVirUCqsUug9GXbHSVhehU4aLf2J8G88bMq95t1cIU10J9U
-	tFfKlyRxjzCBmfJe40c5Nr+T0rLOq23D2ACb1XtsKIAj7HyB61w7R9hgfZrvBtrV
-	kefijbvuZkOuGVgZ+poMvT/imdYOa0JvzF6UMO6DMaJqzqDYvZjtsngecy+so+dI
-	sm0BQ18fu4QUQJ+/GRJhgYWY1a/A57IMV+vUe3aMfrvJLdS+qOLDFQfrvnsoBBgQ
-	s3Zo/thtn/pjuGvxenYZtp+UCcK1cjCZrObKU28Q/JFyeu31OPNSygT1vA==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0b-00256a01.pphosted.com (PPS) with ESMTPS id 4ja81pugke-1
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=20180315; bh=P
+	IHD/xqOheifScbQdI2da6w6PABHXI2IaCDjL9vbcmE=; b=UqTUSkcp+3GYb2woX
+	pam9eW6BYJivFYi/ei5b1sEYAGOyX3isEfpPGq9BX+oagvFnzshYqucc43HdQEV2
+	OlKa9HFrrCJb1en5SiXiJZVIwqz4QUyo6lofV1jQCHwfoGtQ9PQeJabbGq0xwiD2
+	E68w1qUKplW1/uNpyMQTldYPNlBfePhOnYSoGEJuu4nTD9kD19t5aBRUXuLng7jE
+	xHUfnqU/CFPoC8IUHKs5WeI0fEp4v74RnHvfn1zvkOJASKYj7WkVjbmT53H5u0XT
+	aFpFfEutVqxkXXhI6fv2ZB8rG4v3NGqBhnIHUsSIwwbpIv8vaNixW+2up532k716
+	hRV0g==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0b-00256a01.pphosted.com (PPS) with ESMTPS id 4ja81t3fg8-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Tue, 01 Dec 2026 23:51:07 -0500 (EST)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-948d83322f6so1332243985a.1
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 20:51:07 -0800 (PST)
+	for <stable@vger.kernel.org>; Tue, 01 Dec 2026 23:52:29 -0500 (EST)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386ad819860so9401630eec.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 20:52:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796187148; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LkV9AdNhRwbryuTyWOYz0hBGPsOkm5RdmCGsGYIA58Q1KoHlmrSkj0THAV8yaHW430
+         2jmLE2p0Me4Un6MLByoknl3elSVN+vCseTuS1l3TUkstiRbEGfVy4cc5jnrIz2QiHwtq
+         0zJ72ZfDUuZgZiF5NW0PyNp98AkBbRTDpMHZ5u7yJ52mJCFtgKRcTemtH8yi+i6QEIKU
+         p8Uu8aykfsETw35yiJ60iU687DaHu4dkWRhnsUf5NmWTJhAgPm54tRUbhmgl00+sOsQh
+         IkD+1nSFcdjgFH34xQgTsARGV6KfTDeNCZYgeXZfv7SVsNraLhtMPiQSkvvFhZri4zqa
+         j21A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=PIHD/xqOheifScbQdI2da6w6PABHXI2IaCDjL9vbcmE=;
+        fh=yoHKobK4RxViLuff+mLSpBKkB82ZeWG86rhjwb7u76g=;
+        b=QHaBGiao9eT69ExBy4yCT9+zSaau2mYKUTWGcucaR/bleC+9RmMXD7JT/uxYXgeTTg
+         ByM2H+usVgddj/9+0hIC1HoL9Yhkp1jnYgXJus+kioYaOne+G0NOfIEToie6crRRVg39
+         OC1MWWeX56D77JlUSj2PgrMBxaVLE+zL2HRqVfmev/R2ZEGU6m6xdi4VjuEVIR5jIreS
+         Qwn53AdAc2cy6u5ktBmAfFhE2HDuOYcSEVFbA8CGJRWdGV9b08WMRXti4GFTSyLRiinn
+         GaY47JTyUxV665tTtPjDyOpUGcjL//rBHcRtVqWhkIUsEg4ucnu21YtU/RxBR2CqxBp9
+         bQ5Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nyu.edu; s=nyu-googleapps1; t=1796187067; x=1796791867; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OJ7xSo4SYfVCCvlQp9S+rAFkyq10ofQWIkp+xNtOrh0=;
-        b=ef5RfckKBiMvqMWG2/Zi2k9FJaK4uBmxVbCo/8suD+n3/XR0gB1ht/7a7gPZgnLEhJ
-         c32uGNJllfWBm5Xo9oTiO+wuMPe8lva5EUKJDJXticQWODYr4pjJKikTfv06DUfOWgMl
-         akB8kv+HXrfRwAt+Z6fRRm1wGc8zY+mTmmY7eMdqyYhFu0+T8c8ndJKqzyayoUmy6ueO
-         7Qv7Li23UY67sU6J+WRFxlWVjctZXRTDosiBGrXMYheD9bHn7fFWIbZZBKcPXZv+xZE5
-         jDxllrLD8rX9tF5lHcvqYwEs/cWQIVjcSeEE/WXqKZIwAgOR31Rmr8RahgMjXFPPBOtn
-         //mA==
+        d=nyu.edu; s=nyu-googleapps1; t=1796187148; x=1796791948; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=PIHD/xqOheifScbQdI2da6w6PABHXI2IaCDjL9vbcmE=;
+        b=L0iYQXTOEVDSgI6EmQUG6ghU22jC60VspQxYRQnGh2GeMf2Je1EI5fv7Ys1ZKaefGv
+         bEI6EKOA8b0Jz0AY3jvPXCwxy8KjO53nlmLEWaJU75syVXF/cf31BJ8bD1b+8ytdUi2A
+         mwlhXQz/G5N+YkVN9EenMhONGZAEvTRnxudObc+/IkrzST4GaHFDhosEJ4vWgSzEPMW6
+         efwiu35qVfghyYEMNFOqcNjsGrQRkBnAkyDllhDcHKnNmR4Gn2YIFz5VYgqzZlJsi9/+
+         krb/0vGsRJDYpDylxV0sH3rDNyu8IYR5UAuU/UIf2oGdLMisDvY8Dmzye0bhJDBi097j
+         jcfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796187067; x=1796791867;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OJ7xSo4SYfVCCvlQp9S+rAFkyq10ofQWIkp+xNtOrh0=;
-        b=CgWnuCSk8SO8ye7zoSadrypCSkenEpCU8Zb4jJkWByt0EIaasXvwN3C2Kj8JLVpaho
-         Kpq0aaFJGVeHeb6kmCicen3qwbXNetRp4ZwWGW4d+2Z/qqDxwoKYyyAIgA5nf2G6UMuL
-         46EQm8usPXCnAhTBMdfaReM9SPi95RUYhYmvI6F3AWSGU4zWGxHtoTjM0WmtMmjKyYLn
-         rhMWJ4iF7UZp986PzF8yvxZcYgWEorZgkaKPuYkdCC3+QLe8khbadu0taLsIl6VJC2to
-         LT6UoV2X+PYfpSJhCJZLMSbo1CPmG8ndGa0VmfollSPzsMFRA7l1ahG2Cd0NHWATtmia
-         J3/w==
-X-Forwarded-Encrypted: i=1; AL+hErG8tELYPYfUg4euPbJJEuqZMDmxj976sK3KUd+P2Q/7lG7qgPsH7Q6ydT9Fx1XKsc55e9juLeE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/tutH5WIMQqfCBlib6qHRP/07O0jQvjcrES2ZLhGdJ8EW6pyrk
-	FvmFRo1Psk/ybKHjn2pKcGV5SCYFhvmZsG2W1C98ToxHhlvluTd2dwpXPMwPkclQXlAe5HzGGGd
-	IjEMY0fQ6p2atgkxLSNjWmbP9PrgorF3ZpLTyHhc3mG9Ic9POHMDaToI=
-X-Gm-Gg: AZFdTZcncc2S0Md2dLrF5xkXmIgGGk27sAAFSrZxm4LxXess/5gtTFEDvM9yfbxABWz
-	qLXmGuuF7H2N0913wg4l1FemENfSEoLYTzwFWsbvGr8S7ev6Mp51MB2wDOeGKAPiGRXdaB1dVrY
-	ueQdg17SYnn006q0M4Sey/yVyQ1y6W+yQbrNgkT3U2wnb57ca1TboO7RoeJz+rmSoggyrmjUduV
-	I0gpoiPFRrPIZZAp0jLk2L6NcY22sXqRcoxcqJrteuh+HeY2/13ev+vyUY/oyXFXKA1EONAQcE9
-	pwEs+3jolkkIv/K//r3KcWqILpfnnFhwbsjDaDamITO8NzFLmpi2a+fBytK5sfSrn/EzwTV6vVl
-	67cFMA101dlF5wc9VF82BIh4rSjO3yxMsb3ANivOoc4MkP5ehmor813BoFajpbU85s0Y268aKVI
-	A7tGgClXLDWw==
-X-Received: by 2002:a05:620a:270d:b0:949:8109:8bcd with SMTP id af79cd13be357-949bab6d24dmr6864777085a.77.1796187066971;
-        Tue, 01 Dec 2026 20:51:06 -0800 (PST)
-X-Received: by 2002:a05:620a:270d:b0:949:8109:8bcd with SMTP id af79cd13be357-949bab6d24dmr6864774385a.77.1796187066432;
-        Tue, 01 Dec 2026 20:51:06 -0800 (PST)
-Received: from jerrythepro.nyu.edu (216-165-95-171.natpool.nyu.edu. [216.165.95.171])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0189dbcesm1945973685a.13.2026.12.01.20.51.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 20:51:06 -0800 (PST)
-From: Kaho Jiang <kj2864@nyu.edu>
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
-        Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org, co+408fcc361565713f@bugs.sh,
-        Kaho Jiang <kj2864@nyu.edu>
-Subject: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS worker
-Date: Tue,  1 Dec 2026 23:50:41 -0500
-Message-ID: <20261202045041.130195-2-kj2864@nyu.edu>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202045041.130195-1-kj2864@nyu.edu>
-References: <20261202045041.130195-1-kj2864@nyu.edu>
+        d=1e100.net; s=20260707; t=1796187148; x=1796791948;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PIHD/xqOheifScbQdI2da6w6PABHXI2IaCDjL9vbcmE=;
+        b=TKZ0ejg/YMGB11URFDJU1Wsx9NjTcNwQ8q/IIhwZbToeU/a77GebnRnUCwauiNB3fH
+         t1/3MmnJkBDSGHqfz7dNPapaFPiExo1PXSy/ew6gQljGeepB41aL4udJGDxwH0IHy8Co
+         v8BhbW9dz2kkEmwNa6RzwHLxMGQxjZwnNHNQ3Oa+CtpBYFQy8h7fiuAsj4zena235Kc5
+         s3y/yQWfoNMtUwXY2ZCdOKgdDqQExx4dth8Epu+1uneZ9ZSZh6Hn1r0QiCVXW7Bb08yX
+         Fd150ymbXT1O6HDKS8GsyHkAiau/evohSg/+Ca2QWD2ri5kQMiNC6iZUerIReRUY1gbo
+         OCxw==
+X-Forwarded-Encrypted: i=1; AL+hErEznFz97PblTN02KSCv+E7gFmqPguMqNgvrgNAZh+V87ea9eKQKltINCrBCQ1Sz7hC+o+Wai0o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+rySeThF4XDnmKl36r1bvCjXj+NwCrQid7+duX4/xESCOUIFCM
+	QM9y0s5Honr2l8/WItGjIMi7NlgU60O7rCnJCfQW7DEaFdk5NZpKGM88JsgQk+UcZeHy1j4dfFL
+	laPYUo40Nljlgvf2vyfkTkAspxUT6ZaEHuZ6wWOsZnmwKAUMWwowPywJQY4Fnvx7oSgYJ9EGpe5
+	R4kXs7n8ZcdiapTtUoEu2cvblrsYgIrQ==
+X-Gm-Gg: AZFdTZcEd3Rh9ItsR03sQf3TcYV88gpUD62HBhf4OaUAiEhzPMwiwUlGBEbjZAoyWgs
+	VD9WrwDqLTWokT0MtMBI0RqZB3chRsU3ZEzQEI60u8zODac1onHractAR7RA2t/GXE49HMfthzK
+	SVSEKvpfzxChD9P2aSPAIRJAy2YkweYaCAymKRP8/O+Si3VjTnaWlCXdwK7A==
+X-Received: by 2002:a05:693c:894c:20b0:386:b566:85e with SMTP id 5a478bee46e88-386b5660d73mr30684554eec.16.1796187148510;
+        Tue, 01 Dec 2026 20:52:28 -0800 (PST)
+X-Received: by 2002:a05:693c:894c:20b0:386:b566:85e with SMTP id
+ 5a478bee46e88-386b5660d73mr30684524eec.16.1796187147948; Tue, 01 Dec 2026
+ 20:52:27 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -121,272 +127,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAxOCBTYWx0ZWRfX3QINsJuCE2bF
- jRgl7VXqnA6kitDAUajw5N01zrkvkjQ3FMRDeLWdniEr8ei44HjKxMvSHC6TZz+PrnbgfjUSJ55
- 2BDzrCR2reUjd5tHhFV4hQd+BHWVdN8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAxOCBTYWx0ZWRfX667mL1kaUete
- y8aB4FEg/U0fErWnfWlV1DSQO//O3ibNMcf8PH3Ri60fDkRceRfWnnKsJq9+n0IbPuia7hP5Mcu
- wzKp/M4Dtb4SQOyqqT/eCX9bds9mW/yp6WpN8AQQva/SO/bYH1pZIn2tYy24Auf0UVlglR2bE8l
- WCSd2s6A1ITX/njQY7fsmbCalpfZ2KN6A6i1WGjhrUBC0ZSRsQfpY5rCA1jQf2YsQk9Cq1y4QlY
- kqrNgD+rp2v/L0I4QFikwSus6yHitKTpCpEbpjbc6V42JlMnQ26fJhXBvkveZGXf/il23gSSQI0
- rl5Zqdbrncqc3qlGs7X8bSh8IxDhfmWjCnyneLBFU2YVvUo6xO3fsiWbz7NYosXiKLsDZpsISto
- oS7yF63ifD2MhN/MUaipn+urtUuBD6aYJLj8loD+pGzL2QNT0ImIYQ4FOG07AVug7jVg1Emaww8
- 7lj9aMYUJd8EWLPv8vA==
-X-Proofpoint-GUID: AAEN2GDihPaGS75Ivw-KBc0t5iOhEYBl
-X-Authority-Analysis: v=2.4 cv=cNh1IVeN c=1 sm=1 tr=0 ts=6b0fa3bb cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=KedNMhGAb3LEZ+tc39L0GQ==:17
- a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10 a=S0S_EcBMpFAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Se5WoFf3ZZRiLcel0nel:22 a=16cGfGHOS5B3VL_TWyp6:22
- a=Mk1KcDJtfSK924iSat4A:9 a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-ORIG-GUID: AAEN2GDihPaGS75Ivw-KBc0t5iOhEYBl
-X-Orig-IP: 209.85.222.199
+References: <20261126032756.265377-2-kj2864@nyu.edu> <20261130154441.33052-1-amarkuze@redhat.com>
+In-Reply-To: <20261130154441.33052-1-amarkuze@redhat.com>
+From: Jerry Jiang <kj2864@nyu.edu>
+Date: Tue, 1 Dec 2026 23:52:15 -0500
+X-Gm-Features: Aa3M54o8y67RHkGOg2Qn30W37kXRpipsoRhDTS0l2SDvk24Ro6dsSr2NIjOp_os
+Message-ID: <CAPqbLS1tkmzA9=KvSw20iCqLJxa3+P-E0n1e2f_S94J5tDusYA@mail.gmail.com>
+Subject: Re: [PATCH v4] ceph: Use unsigned types for snapshot split counts
+To: Alex Markuze <amarkuze@redhat.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Xiubo Li <xiubo.li@clyso.com>,
+        Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+        co+408fcc361565713f@bugs.sh
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-ORIG-GUID: Uw89Mj-1AXRlxzNZT_notNiQ4sW5uhTm
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAxOCBTYWx0ZWRfXyUMHZkKpEXEt
+ yj2tHzuWRER/cMz/UM0qAvn3sQkp06/utj80S1ujRlI7wrKEH5xqXyOY8R/1HOjZDjsPRiyiEEm
+ 5AxE+JY0i9osnLIcdJptwG+dKxno8wOnYbnIccox/4Ekkvh8XL8FKwPxsSnfgBmX0BVHV8KFJIa
+ 5OEjH1u3UimkaFgRRSkG6ph+pcPlORKIFSGEfCeONkTA7G/7V9brxynkdh0n9frUe+I9aNMML3O
+ aR9RAQlZaDPbfgtQw+x4f1V+BxfooFaocNENvB2g/5m9uBDAeV/RTi7tIsueJZtd4UL/a+eFaHi
+ HFFev+EAUroORV6uQKpCyvG94/9eIxNHtPhO6nZD6AqJ5civgaUp82y3oWibI9PmSVkynp1xf8u
+ AqSFUUhE9zYD1O2uoQAjRpYKZgiXtlc8DeBykUXTEhkf0G+tA3pcUbgpjG1wAbde++28yjzS4iy
+ VoMdn/WLuhU5At6E54w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAxOCBTYWx0ZWRfX0hgpsfOCteKZ
+ CMg/5UuYRndIMc5ZJzB1c5jS9s7nhchQBMPz73MIxHkO1CO7/DKXr4KAwZ16PUWksxkeUbc7qOW
+ Z20z/EZM3bcD5zEytoMDV+/2FvwNCF4=
+X-Authority-Analysis: v=2.4 cv=KurYSmWN c=1 sm=1 tr=0 ts=6b0fa40d cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=S0S_EcBMpFAA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Se5WoFf3ZZRiLcel0nel:22 a=_0uBWF9-lnOxR1nRej8j:22 a=VwQbUJbxAAAA:8
+ a=20KFwNOVAAAA:8 a=QzIzIrvco3pBxalm6uMA:9 a=QEXdDO2ut3YA:10
+ a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-GUID: Uw89Mj-1AXRlxzNZT_notNiQ4sW5uhTm
+X-Orig-IP: 74.125.82.197
 X-Proofpoint-Spam-Details: rule=outbound_bp_notspam policy=outbound_bp score=0
- clxscore=1015 lowpriorityscore=0 spamscore=0 suspectscore=0 phishscore=0
- bulkscore=0 priorityscore=1501 impostorscore=0 malwarescore=0 adultscore=0
+ phishscore=0 priorityscore=1501 clxscore=1015 spamscore=0 adultscore=0
+ bulkscore=0 lowpriorityscore=0 malwarescore=0 impostorscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020018
 
-On a malformed SPLIT the failure path calls ceph_monc_blocklist_add()
-with snap_rwsem held, and then ceph_mdsc_close_sessions() from the MDS
-connection worker that must deliver the SESSION_CLOSE reply it waits
-for.  With mount_timeout=0 the worker never processes the reply, so the
-wait is indefinite.
+Hi Xiubo and Alex,
 
-Defer the blocklist (and its OSD map wait) and the fence to a work item
-so the worker is never blocked.  Keep the client fenced by setting
-CEPH_MOUNT_FENCE_IO synchronously, then fail pending MDS requests and
-drop each session's caps from the work item, as the force-umount path
-does, without waiting for a close ack a blocklisted client can never
-get.  Also discard the target inode in handle_reply() when it is still
-I_NEW, so a later cap lookup cannot block forever on it.
+I've read through both of your suggestions and split my patch into
+two. Please let me know what you think and if I am missing anything. I
+also would like to ask if Xiubo can provide more detail on the ways
+you test my patch, for example code you ran or commands you've used so
+I could do more thorough tests so I can create more robust patches. I
+appreciate the time and effort Alex and Xiubo have made to help me
+improve my patches.
 
-Fixes: a68e564adcaa ("ceph: blocklist the kclient when receiving corrupted snap trace")
-Reported-by: co+408fcc361565713f@bugs.sh
-Assisted-by: LLM
-Signed-off-by: Kaho Jiang <kj2864@nyu.edu>
----
- fs/ceph/caps.c       |  2 +-
- fs/ceph/mds_client.c | 41 ++++++++++++++++++++++++++++++++++++++++-
- fs/ceph/mds_client.h |  3 +++
- fs/ceph/snap.c       | 33 ++++++++++-----------------------
- 4 files changed, 54 insertions(+), 25 deletions(-)
+v5 has been proposed:
+https://lore.kernel.org/all/20261202045041.130195-1-kj2864@nyu.edu/
+https://lore.kernel.org/all/20261202045041.130195-2-kj2864@nyu.edu/
 
-diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index cc8748f7e0bd..4e86c277ac00 100644
---- a/fs/ceph/caps.c
-+++ b/fs/ceph/caps.c
-@@ -4983,7 +4983,7 @@ void ceph_handle_caps(struct ceph_mds_session *session,
- 
- 	/* Defer closing the sessions after s_mutex lock being released */
- 	if (close_sessions)
--		ceph_mdsc_close_sessions(mdsc);
-+		ceph_mdsc_schedule_snap_fence(mdsc);
- 
- 	kfree(extra_info.fscrypt_auth);
- 	return;
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 3d3bd5e06a92..d6a2bb660a49 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -69,6 +69,7 @@ static void __wake_requests(struct ceph_mds_client *mdsc,
- static void ceph_cap_release_work(struct work_struct *work);
- static void ceph_cap_reclaim_work(struct work_struct *work);
- static void ceph_mdsc_reset_workfn(struct work_struct *work);
-+static void ceph_mdsc_snap_fence_workfn(struct work_struct *work);
- 
- static const struct ceph_connection_operations mds_con_ops;
- 
-@@ -4373,6 +4374,9 @@ static void handle_reply(struct ceph_mds_session *session, struct ceph_msg *msg)
- 		ceph_unreserve_caps(mdsc, &req->r_caps_reservation);
- 	}
- out_err:
-+	if (req->r_target_inode && (req->r_target_inode->i_state & I_NEW))
-+		discard_new_inode(req->r_target_inode);
-+
- 	mutex_lock(&mdsc->mutex);
- 	if (!test_bit(CEPH_MDS_R_ABORTED, &req->r_req_flags)) {
- 		if (err) {
-@@ -4398,7 +4402,7 @@ static void handle_reply(struct ceph_mds_session *session, struct ceph_msg *msg)
- 
- 	/* Defer closing the sessions after s_mutex lock being released */
- 	if (close_sessions)
--		ceph_mdsc_close_sessions(mdsc);
-+		ceph_mdsc_schedule_snap_fence(mdsc);
- 	return;
- }
- 
-@@ -6515,6 +6519,8 @@ int ceph_mdsc_init(struct ceph_fs_client *fsc)
- 	init_waitqueue_head(&mdsc->reset_state.blocked_wq);
- 	atomic_set(&mdsc->reset_state.blocked_requests, 0);
- 	INIT_WORK(&mdsc->reset_work, ceph_mdsc_reset_workfn);
-+	INIT_WORK(&mdsc->snap_fence_work, ceph_mdsc_snap_fence_workfn);
-+	atomic_set(&mdsc->snap_fence_pending, 0);
- 
- 	ceph_caps_init(mdsc);
- 	ceph_adjust_caps_max_min(mdsc, fsc->mount_options);
-@@ -6909,6 +6915,38 @@ static bool done_closing_sessions(struct ceph_mds_client *mdsc, int skipped)
- 	return atomic_read(&mdsc->num_sessions) <= skipped;
- }
- 
-+static void ceph_mdsc_snap_fence_workfn(struct work_struct *work)
-+{
-+	struct ceph_mds_client *mdsc =
-+		container_of(work, struct ceph_mds_client, snap_fence_work);
-+	struct ceph_client *cl = mdsc->fsc->client;
-+	int ret;
-+
-+	ret = ceph_monc_blocklist_add(&cl->monc, &cl->msgr.inst.addr);
-+	if (ret)
-+		pr_err_client(cl, "failed to blocklist %s: %d\n",
-+			      ceph_pr_addr(&cl->msgr.inst.addr), ret);
-+	else
-+		pr_warn_ratelimited_client(cl,
-+					   "%s %s was blocklisted, do remount to continue after corrupted snaptrace is fixed\n",
-+					   __func__, ceph_pr_addr(&cl->msgr.inst.addr));
-+
-+	ceph_mdsc_force_umount(mdsc);
-+	ceph_dec_osd_stopping_blocker(mdsc);
-+}
-+
-+void ceph_mdsc_schedule_snap_fence(struct ceph_mds_client *mdsc)
-+{
-+	if (atomic_cmpxchg(&mdsc->snap_fence_pending, 0, 1))
-+		return;
-+
-+	if (!ceph_inc_osd_stopping_blocker(mdsc))
-+		return;
-+
-+	if (!queue_work(system_dfl_wq, &mdsc->snap_fence_work))
-+		ceph_dec_osd_stopping_blocker(mdsc);
-+}
-+
- /*
-  * called after sb is ro or when metadata corrupted.
-  */
-@@ -7067,6 +7105,7 @@ void ceph_mdsc_destroy(struct ceph_fs_client *fsc)
- 	wake_up_all(&mdsc->reset_state.blocked_wq);
- 
- 	cancel_work_sync(&mdsc->reset_work);
-+	cancel_work_sync(&mdsc->snap_fence_work);
- 	ceph_mdsc_stop(mdsc);
- 
- 	ceph_metric_destroy(&mdsc->metric);
-diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
-index ff9ba09f3b59..65d0fd878741 100644
---- a/fs/ceph/mds_client.h
-+++ b/fs/ceph/mds_client.h
-@@ -590,6 +590,8 @@ struct ceph_mds_client {
- 	struct ceph_client_metric metric;
- 	struct work_struct	reset_work;
- 	struct ceph_client_reset_state reset_state;
-+	struct work_struct	snap_fence_work;
-+	atomic_t		snap_fence_pending;
- 	struct ceph_subvolume_metrics_tracker subvol_metrics;
- 
- 	/* Subvolume metrics send tracking */
-@@ -633,6 +635,7 @@ int ceph_mdsc_wait_for_reset(struct ceph_mds_client *mdsc);
- 
- extern int ceph_mdsc_init(struct ceph_fs_client *fsc);
- extern void ceph_mdsc_close_sessions(struct ceph_mds_client *mdsc);
-+extern void ceph_mdsc_schedule_snap_fence(struct ceph_mds_client *mdsc);
- extern void ceph_mdsc_force_umount(struct ceph_mds_client *mdsc);
- extern void ceph_mdsc_destroy(struct ceph_fs_client *fsc);
- 
-diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index 3a1b3beaacf5..6bf6a74f76fa 100644
---- a/fs/ceph/snap.c
-+++ b/fs/ceph/snap.c
-@@ -796,11 +796,9 @@ int ceph_update_snap_trace(struct ceph_mds_client *mdsc,
- 	struct ceph_snap_realm *realm;
- 	struct ceph_snap_realm *first_realm = NULL;
- 	struct ceph_snap_realm *realm_to_rebuild = NULL;
--	struct ceph_client *client = mdsc->fsc->client;
- 	size_t snaps_len;
- 	int rebuild_snapcs;
- 	int err = -ENOMEM;
--	int ret;
- 	LIST_HEAD(dirty_realms);
- 
- 	lockdep_assert_held_write(&mdsc->snap_rwsem);
-@@ -924,22 +922,8 @@ int ceph_update_snap_trace(struct ceph_mds_client *mdsc,
- 	 * When receiving a corrupted snap trace we don't know what
- 	 * exactly has happened in MDS side. And we shouldn't continue
- 	 * writing to OSD, which may corrupt the snapshot contents.
--	 *
--	 * Just try to blocklist this kclient and then this kclient
--	 * must be remounted to continue after the corrupted metadata
--	 * fixed in the MDS side.
- 	 */
- 	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
--	ret = ceph_monc_blocklist_add(&client->monc, &client->msgr.inst.addr);
--	if (ret)
--		pr_err_client(cl, "failed to blocklist %s: %d\n",
--			      ceph_pr_addr(&client->msgr.inst.addr), ret);
--
--	pr_warn_ratelimited_client(cl, "%s %s%sdo remount to continue%s",
--			    __func__,
--			    ret ? "" : ceph_pr_addr(&client->msgr.inst.addr),
--			    ret ? "" : " was blocklisted, ",
--			    err == -EIO ? " after corrupted snaptrace is fixed" : "");
- 
- 	return err;
- }
-@@ -1050,7 +1034,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 
- 	/* decode */
- 	if (msg->front.iov_len < sizeof(*h))
--		goto bad;
-+		goto fail;
- 	h = p;
- 	op = le32_to_cpu(h->op);
- 	split = le64_to_cpu(h->split);   /* non-zero if we are splitting an
-@@ -1076,12 +1060,12 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 		 * child.
- 		 */
- 		split_inos = p;
--		ceph_decode_need(&p, e, size_mul(num_split_inos, sizeof(u64)), bad);
-+		ceph_decode_need(&p, e, size_mul(num_split_inos, sizeof(u64)), fail);
- 		p += sizeof(u64) * num_split_inos;
- 		split_realms = p;
--		ceph_decode_need(&p, e, size_mul(num_split_realms, sizeof(u64)), bad);
-+		ceph_decode_need(&p, e, size_mul(num_split_realms, sizeof(u64)), fail);
- 		p += sizeof(u64) * num_split_realms;
--		ceph_decode_need(&p, e, sizeof(*ri), bad);
-+		ceph_decode_need(&p, e, sizeof(*ri), fail);
- 		/* we will peek at realm info here, but will _not_
- 		 * advance p, as the realm update will occur below in
- 		 * ceph_update_snap_trace. */
-@@ -1158,8 +1142,8 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 		 * positioned at the start of realm info, as expected by
- 		 * ceph_update_snap_trace().
- 		 */
--		ceph_decode_skip_n(&p, e, size_mul(num_split_inos, sizeof(u64)), bad);
--		ceph_decode_skip_n(&p, e, size_mul(num_split_realms, sizeof(u64)), bad);
-+		ceph_decode_skip_n(&p, e, size_mul(num_split_inos, sizeof(u64)), fail);
-+		ceph_decode_skip_n(&p, e, size_mul(num_split_realms, sizeof(u64)), fail);
- 	}
- 
- 	/*
-@@ -1185,6 +1169,9 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 	ceph_dec_mds_stopping_blocker(mdsc);
- 	return;
- 
-+fail:
-+	WRITE_ONCE(mdsc->fsc->mount_state, CEPH_MOUNT_FENCE_IO);
-+	close_sessions = true;
- bad:
- 	pr_err_client(cl, "corrupt snap message from mds%d\n", mds);
- 	ceph_msg_dump(msg);
-@@ -1195,7 +1182,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 	ceph_dec_mds_stopping_blocker(mdsc);
- 
- 	if (close_sessions)
--		ceph_mdsc_close_sessions(mdsc);
-+		ceph_mdsc_schedule_snap_fence(mdsc);
- 	return;
- }
- 
--- 
-2.43.0
 
+
+On Mon, Nov 30, 2026 at 10:44=E2=80=AFAM Alex Markuze <amarkuze@redhat.com>=
+ wrote:
+>
+> Hi Kaho,
+>
+> Please send the unsigned split counts and array bounds checks as a
+> standalone fix for stable. Check both the SPLIT and non-SPLIT paths
+> without changing the existing snapshot error handling.
+>
+> Please keep the fencing changes separate. As Xiubo noted, when snap trace
+> decoding fails during a cap IMPORT, v4 drops the blocklist attempt but
+> still closes sessions from the messenger worker. The new fence worker
+> also runs unmount cleanup that can free snapid mappings still held by
+> live snapshot inodes.
+>
+> Thanks,
+> Alex
+>
