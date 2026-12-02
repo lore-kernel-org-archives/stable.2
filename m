@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221019;
-	b=uinUzEY33GpSWtFMoqGcpwcf9PjnmMAbvuK7pK69/K/gy62X1dCfCV1h/774WwjNN3YY
-	 AToH2TcsTwzFKIsse+Ia+y5qXGdLYTPs4Ig1o5JMUUYGY/uMrcYbm6coeT+KlR84F1MLt
-	 XmLQEsHdLb6KZgG6AtkuW056g0yoEJUaa4t9tYcMRc82DtuMEYrp7c54f59zLurbzA8Zb
-	 AQHNXklwPnBdtbhPB6SI5FDhOr/drMhdsc+/uOgGDOdnow+ioTlq2ajDGRiCx++iPaHAV
-	 uWP4KJoU8JDKVSN9M6J8k/zoocwUM1VmQWILlcdRy7mQLgH99Ue02kKmxQ3eaYswCSw==
+	t=1796221022;
+	b=Km7nsjHo1t9Q8hJ0G1ePnNkx+mV3mDuIhM61TNg71qczqUzo0mr+CeURV+Z8Kpixrpuo
+	 UF9bQFC1C+1qyrR/5VlyivMeAA5CwslOXf5XYLhaBXhEUe7TCbzZ2Yqg9f3UKHZLtqOxg
+	 hVn0iHztE3EqAi31muWzGY9SbbPqs7rA6ht/eec9QdtlNphXhqeDTNEN69f0P2yjy0ua9
+	 ht5Y0dPOVA1nZGX/AHe9xLPZvbMimYHs7z3GHihdyCGjpTE2DDhxligjk6qOSuHBh3ZyT
+	 2ws1SzOdPl94w9Up3pD/BI7Hfzd0fLXrpiZoJF6Nf5Eeg0HdgMHB72hQ/0oFBWeIvyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221022;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ki3sZoyTEOSFbmK44QADTNKhywtgTokkrLOEVo+Iaf8=;
-	b=hgj+1fxDUBtPhsWjcmIs1xf5GdaFa7uizsu+cBmr4uT2lHQkuXA8kp8HM0iE8RH/AEoW
-	 /m7UzWeHnLG2kr6U/gzOYCOdtQ9P/GyYJCC2nHye8lzL1EI5O8nyTDtDNpbHqRbgSMLdt
-	 8rm4d/pP9QszoWtmTC3uRejLrIP2vIjSzoFmbaFvT1oV6Zf7g/uCGr2q2k34db3vi8OP3
-	 hvBVg+kq7OrF0I7NmiLzGoqFnwYHogyj/m8sVgGzwV9+Sx4hBy74sgUF6gaI2zJ9bhld6
-	 sX/od03/X0z1FMqeJ1P0pUAhc9JzpFxfII8HHRJ6QG9WKZSyonxzKhbNODD/TrD/gRQ==
+	bh=7vlsrR0Vsti3uGUDHtVUOdxsO9QPz5UIxGMjdMtY+bI=;
+	b=cMg7bgKCZ1ISMxrAS2U+2t2hZ/EsU7qRvYqf74xO0Xk2DxP/dTxfxDSgNYTFyzi0JnRz
+	 6pK7o4rDHdq4XG24KtlUW519wAP5emD/RbkPsjOVX9uSJkmIzDNBwjzLva+6BbENccrmA
+	 pKTcFmnQvO3s/lLyb2ARs+P9whLp9mqOG6MJ7awB8gsSKO/JG6P85zgUZVLqXo1piX8E2
+	 XuvnXu3xShLisG3QMM5IaPPv0cRpLy7A2FEW3xJC1AYGlMc95zcIrVPJsWpOjRSVcPjyC
+	 9ht4dCh+FBqMw5aI3u3VznSSnh2oeI+MNk2iJoyGkBKn0uhDVaC3RzrUwm4LYNujP9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cQffEJ6+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aLRs7aKa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E25606A33D
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:16:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9055360A263A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:17:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cQffEJ6+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6264A1F00899;
-	Wed,  2 Dec 2026 14:16:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aLRs7aKa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0211F008A0;
+	Wed,  2 Dec 2026 14:17:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221019;
-	bh=ki3sZoyTEOSFbmK44QADTNKhywtgTokkrLOEVo+Iaf8=;
+	s=korg; t=1796221022;
+	bh=7vlsrR0Vsti3uGUDHtVUOdxsO9QPz5UIxGMjdMtY+bI=;
 	h=Subject:To:Cc:From:Date;
-	b=cQffEJ6+JgDWDXa3rXOBSQcyyOIIKHm7MuYB0aJa9woqv0x9Q7jNkAYpf1wNgVp/b
-	 5pw5jBAYs3oh78Wc+BnMNUB3GLce8uxWj1EajDaI1yq2d9syD6QvNX8zwYPo2QYIbE
-	 sEaRRIvr+kYpUjoSqO/5T2QdCvni02DV95d21xA4=
-Subject: FAILED: patch "[PATCH] dma: swiotlb: Round restricted DMA pool size down to" failed to apply to 6.18-stable tree
+	b=aLRs7aKaccNJXOL15tdOkbCcBSNbe21s3sRpZJVSFg1qZekz8F211UND4TqXIhWoe
+	 Tvf4483qJbw6yTAgaKcUYCEdbGkJm0eimrkv1hMftJk13BZWid2aPHts2ivCmtKE2R
+	 GaE9+hiUxIOsMkFnuf7/GYTn6RPeJUDHkD/jhaBY=
+Subject: FAILED: patch "[PATCH] dma: swiotlb: Round restricted DMA pool size down to" failed to apply to 6.6-stable tree
 To: m.szyprowski@samsung.com,gkobakhi@asu.edu,mhklinux@outlook.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:00:22 +0100
-Message-ID: <2026120222-jury-tactful-9b18@gregkh>
+Date: Wed, 02 Dec 2026 14:00:23 +0100
+Message-ID: <2026120223-underline-scoff-4a47@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5b4b87935bf9c6c81b603558c2e167fc27c22a1b
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120222-jury-tactful-9b18@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120223-underline-scoff-4a47@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
