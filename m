@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242882;
-	b=A6QnZiaCZdqNoyNpywlhNRnanG95fUtJjR5/y4PIJh7s9s/pVvde6BuZuZQ5Z7ltmlzr
-	 Uu4Sj5xgpEj9G+gYsBkQEbzrV+6Q4fGhG8h79cBTBTTW03+yrkfAKhG9emdGUm07unK+k
-	 kJQL95Z4YRJppOc14hxwVzHtDP8WxK7BMHdmew38EOLEYFssoKQJnldP+G91GcooE56vn
-	 zFbiV2kGHjpZga2pc2iKi+cXUqkl9TNNJ6qRTd68Yw5COIabg+dXpW+llsAh4eF//siKB
-	 1BmjQIOl5qO2kYrw7tmYoQEz+cxo/4QwYfi6oYN1tQDYjy0yT5EJR0qcxso2vfoMn7A==
+	t=1796242878;
+	b=LYR7sGJ7wr+Ug6T/0lCTCLklPSTDvEYEoqfTVq0yLsFbFkRQj7IIKhynnabwAiwv+H31
+	 qi5qhOpsh/MVI7cAzw1UzDsFD9bPBkJ1p/7vLx7pe59Pp/7dv8QGcKSic9YzEJJM6BoK3
+	 Yi0O9iGAMwjiXrzc5QaRU/eABuDnP1BNB+Y2ssULnmXpGn5uZkwMwngIMf1C3DbfmODrE
+	 dRaxJ3NyDkx1J3ImbTDVXMNFi9cGbijtf9PXG6xG1J4+5IJhoiBnV0GYK6I22OHJ20Go7
+	 tsTZY8IkD2VE5hzlIBfwf6fgPhHG6+atA2Gq+0eWItXF0FAa4w/1vkRDyD7wyQ0nHxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242878;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=oW3arUE31FmDvbzo2HMCCavgd5Emp92lYR4HS0k+U58=;
-	b=1FGEoEVZB4MScCyy4tUuKidlgYkiyAxILYXDr5XzDJX2TQOxs7mGxZYSyEXMKuufu06e
-	 +LSVmCe/d8/NK6kQjEDojT4f1LJxdY1bEN2Pl3z6j99rzLaAEbmdF9qKbKFfXqMOeNLpG
-	 in9yo1af0Mgqq8nbhxGAe7CXosf59uLrDf8+zKwWD8hn9+kY39xIbmHaw+9iAo4DuOc/3
-	 YhHI4JRGD0L0jOEvQD/0tiexqKuYYLkT/jsGVx+c2WR81ONq2b/PDhnN+BycIwqt8qG8p
-	 2ixE63sNyxQHsYKdLFxlh0x+MNkN2dwp0Dh/U8AhFBD4n9wv1581sJIpQB+utJz3I0w==
+	bh=QeoWHI2wJSZdW3GSmHsr+KE5OreXfs4ohnaDNVhXLWY=;
+	b=qi2ltbnQXn1IcIPfjkdY9JSae2Y0TDLEWgJvA05E8Io+HKEBneq+yzH0UL9/Oa6zOM0n
+	 J5CWjnJsNKk7gFIm1UeJBKxh3wwu710htg6M5SbGD209yOK2HJJvYWiADKuc0juW/EXP5
+	 wUck8EkdVoUhvn9U95Eh++QPaVgyRpMkQ/AC78udtJbANWNc2mB99BSCNqyls5zvcRAo3
+	 UzRbxVSr9K2hZmPibX1q2KRWMtkly/KLk6TlQMQ19sNqysWhcUE5t7+wrdcjKxXdfsrH+
+	 jxypDUhWdlPzdIUPtlpiwXCBQgc/XPKv1WKE5kVH9NfykVSI7whBQIej1NJiElWidlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLa50VWR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUrUQurf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46579606A33F;
-	Wed,  2 Dec 2026 20:21:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E08606A336;
+	Wed,  2 Dec 2026 20:21:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLa50VWR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABA471F00927;
-	Wed,  2 Dec 2026 20:21:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUrUQurf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6D1B1F00897;
+	Wed,  2 Dec 2026 20:21:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242882;
-	bh=oW3arUE31FmDvbzo2HMCCavgd5Emp92lYR4HS0k+U58=;
+	s=k20260515; t=1796242878;
+	bh=QeoWHI2wJSZdW3GSmHsr+KE5OreXfs4ohnaDNVhXLWY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RLa50VWRTD2/7WRkShWmea6SF2I1hL9fPE4Cl/gelYTF34+l1fqCVSat851fo5RdU
-	 mXFXM3hZJs1f7iaM7YosqwkZTeiaAFFXaXdq6OxWJZ2YbiApnsmNKb+Hpu9SSSvSEf
-	 4sR5vIagKd7nChOpbookFFTnBSqN/qIWoEhJ/+tvEE99b9xjXSIg+eiSmYRg0tjVYF
-	 IiiBCrz6ZuHRNpx3/g5AoBAt8PnWe1Ik4vLRy99TvR8vgjHI6wxg5yNwHtXXdRlxUv
-	 MrK2dzQTxdrm7CKWNJ3AIWEGxtrYMH7SWmB+oP1PVK7EXuKSCPEfKvNM34Enmoa9b4
-	 EiL9u2kWWMdgA==
+	b=VUrUQurfCAvpU5I4nQdqZpKJY71yYeOuzwRB+elYdES4DCVVybhxoJ0Fqtzc95+dX
+	 1xVzl+OOwslmz9n//ywds/hHj+u8j16SDHmh+rcgjeNXRSmF9y+APnIuDhE6VmA+l0
+	 mWLMguQgp6zL6HHxymTbBTY9sBNxEvLvvdLA6npbLcYOp7nnkPFEzljQjm9KIy4RnW
+	 H+WxLNtQwDOM+Kb4146kKlE4w8vheRjOpxxKI+ZLE/yauGvJ/aXkUzQhOY+p9LJUYi
+	 ZR/r900rjQ5FAtKakcekujZhApQu2rCR7xryICGYAsypoX3G7hJJY7QlA9ukwjGc4d
+	 vuJUkj3jYMwPw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
@@ -47,12 +47,13 @@ Cc: linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andriy.shevchenko@intel.com>,
 	David Lechner <dlechner@baylibre.com>,
+	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
 	Jonathan Cameron <jic23@kernel.org>,
-	linux-iio@vger.kernel.org,
-	Mathieu Othacehe <othacehe@gnu.org>
-Subject: [PATCH v3 3/3] iio: proximity: isl29501: Fix division by zero and overflow in isl29501_set_freq()
-Date: Wed,  2 Dec 2026 20:21:12 +0000
-Message-ID: <d152e7b47f288cb36136dfb3bbb715807a8da137.1796242847.git.lee@kernel.org>
+	linux-arm-msm@vger.kernel.org,
+	linux-iio@vger.kernel.org
+Subject: [PATCH v3 1/3] iio: adc: qcom-spmi-adc5-gen3: Free TM auxiliary device wrapper in release callback
+Date: Wed,  2 Dec 2026 20:21:10 +0000
+Message-ID: <f3d2f3071221d2f6f2c36019b8bf5a516af1b2a2.1796242847.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796242847.git.lee@kernel.org>
 References: <cover.1796242847.git.lee@kernel.org>
@@ -68,77 +69,158 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-isl29501_set_freq() computes freq = val * 1000000 + val2 % 1000000 in a
-signed 32-bit int and passes it directly to do_div() without checking
-for zero or negative inputs.  Writing 0 to the sampling_frequency
-attribute triggers a division by zero in the kernel, while valid
-frequencies above 2147 Hz up to the sensor's 2222 Hz limit overflow
-signed int.
+struct tm5_aux_dev_wrapper embeds a reference-counted struct
+auxiliary_device, whose memory must be released from its dev.release
+callback once the final device reference is dropped.
 
-Validate val and val2 up front so that the requested frequency lies
-within (0, 2222] Hz with val2 in [0, MICROHZ_PER_HZ), compute freq as
-an unsigned int using MICROHZ_PER_HZ, and return -ERANGE otherwise.
+Allocating the wrapper and its tm_props array with parent-managed
+devm_*() helpers and providing an empty adc5_gen3_aux_device_release()
+causes parent devres teardown to free both allocations immediately when
+the parent unbinds, even if external references to the embedded struct
+device are still held.  It also leaks the OF node reference taken by
+device_set_of_node_from_dev().
 
-Fixes: 1c28799257bc ("iio: light: isl29501: Add support for the ISL29501 ToF sensor.")
-Closes: https://sashiko.dev/#/bug/linux-e4bc1c30-bbf1-458a-99f9-a36e949af67c
+Allocate the wrapper and tm_props array without devm, release them
+together with the OF node reference in adc5_gen3_aux_device_release(),
+and register auxiliary_device_destroy() via devm_add_action_or_reset()
+once the auxiliary device has been added.
+
+Fixes: baff45179e90 ("iio: adc: Add support for QCOM PMIC5 Gen3 ADC")
+Closes: https://sashiko.dev/#/bug/linux-b738d116-f32b-4edf-aa73-77827b79a407
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v2 => v3:
- - Fold the zero and upper-bound frequency checks into the initial
-   validation guard, rejecting val2 >= MICROHZ_PER_HZ, zero frequency,
-   and values above 2222 Hz (val == 2222 && val2 > 0) before computing
-   freq without modulo (Andy)
- - Use MICROHZ_PER_HZ rather than HZ_PER_MHZ for unit accuracy
+ - Rebase onto fixes-togreg (resolving devm_kzalloc_obj() conversion)
 
 v1 => v2:
- - Order local variables in reverse Christmas tree style (Andy)
- - Group val range checks together (Andy)
- - Use units.h multiplier macros (Andy)
+ - Include linux/container_of.h (Andy)
+ - Move auxiliary_device_init() earlier and drop devm_release_action()
+   unwinding in favour of a single auxiliary_device_destroy() devm
+   action (Jonathan, Andy)
+ - Move tm_props allocation out of devm and free it alongside the
+   wrapper and OF node reference in adc5_gen3_aux_device_release()
+   (Jonathan)
 
 Cc: "Nuno Sá" <nuno.sa@analog.com>
 Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
 Cc: David Lechner <dlechner@baylibre.com>
+Cc: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 Cc: Jonathan Cameron <jic23@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org
 Cc: linux-iio@vger.kernel.org
-Cc: Mathieu Othacehe <othacehe@gnu.org>
 
- drivers/iio/proximity/isl29501.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ drivers/iio/adc/qcom-spmi-adc5-gen3.c | 57 +++++++++++++--------------
+ 1 file changed, 27 insertions(+), 30 deletions(-)
 
-diff --git a/drivers/iio/proximity/isl29501.c b/drivers/iio/proximity/isl29501.c
-index a98a9975323c..a61d70db28c4 100644
---- a/drivers/iio/proximity/isl29501.c
-+++ b/drivers/iio/proximity/isl29501.c
-@@ -18,6 +18,7 @@
- #include <linux/iio/trigger_consumer.h>
- #include <linux/iio/buffer.h>
- #include <linux/iio/triggered_buffer.h>
-+#include <linux/units.h>
+diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
+index 308d431e6217..a9d3f93af6ac 100644
+--- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
++++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
+@@ -21,9 +21,11 @@
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+ #include <linux/regmap.h>
++#include <linux/slab.h>
+ #include <linux/types.h>
+ #include <linux/unaligned.h>
  
- /* Control, setting and status registers */
- #define ISL29501_DEVICE_ID			0x00
-@@ -863,12 +864,16 @@ static int isl29501_set_calibbias(struct isl29501_private *isl29501,
- static int isl29501_set_freq(struct isl29501_private *isl29501,
- 			     int val, int val2)
+@@ -597,24 +599,22 @@ static int adc5_get_fw_data(struct adc5_chip *adc)
+ 	return 0;
+ }
+ 
+-static void adc5_gen3_uninit_aux(void *data)
++static void adc5_gen3_aux_device_release(struct device *dev)
  {
--	int freq;
- 	unsigned long long sample_time;
-+	unsigned int freq;
+-	auxiliary_device_uninit(data);
+-}
++	struct tm5_aux_dev_wrapper *aux_device =
++		container_of(dev, struct tm5_aux_dev_wrapper, aux_dev.dev);
+ 
+-static void adc5_gen3_delete_aux(void *data)
+-{
+-	auxiliary_device_delete(data);
++	of_node_put(dev->of_node);
++	kfree(aux_device->tm_props);
++	kfree(aux_device);
+ }
+ 
+-static void adc5_gen3_aux_device_release(struct device *dev) {}
+-
+ static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
+ {
+ 	struct tm5_aux_dev_wrapper *aux_device;
+ 	int i, ret, i_tm = 0;
+ 
+-	aux_device = devm_kzalloc_obj(adc->dev, *aux_device);
++	aux_device = kzalloc_obj(*aux_device);
+ 	if (!aux_device)
+ 		return -ENOMEM;
+ 
+@@ -623,11 +623,20 @@ static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
+ 	aux_device->aux_dev.dev.parent = adc->dev;
+ 	aux_device->aux_dev.dev.release = adc5_gen3_aux_device_release;
+ 
+-	aux_device->tm_props = devm_kzalloc_objs(adc->dev,
+-						 *aux_device->tm_props,
+-						 adc->n_tm_channels);
+-	if (!aux_device->tm_props)
++	ret = auxiliary_device_init(&aux_device->aux_dev);
++	if (ret) {
++		kfree(aux_device);
++		return ret;
++	}
 +
-+	if (val < 0 || val > 2222 || val2 < 0 || val2 >= MICROHZ_PER_HZ ||
-+	    (val == 0 && val2 == 0) || (val == 2222 && val2 > 0))
-+		return -ERANGE;
++	device_set_of_node_from_dev(&aux_device->aux_dev.dev, adc->dev);
++
++	aux_device->tm_props = kzalloc_objs(*aux_device->tm_props,
++					    adc->n_tm_channels);
++	if (!aux_device->tm_props) {
++		auxiliary_device_uninit(&aux_device->aux_dev);
+ 		return -ENOMEM;
++	}
  
- 	/* sample_freq = 1 / (0.000450 * (sample_time + 1) * 10^-6) */
--	freq = val * 1000000 + val2 % 1000000;
--	sample_time = 2222ULL * 1000000ULL;
-+	freq = val * MICROHZ_PER_HZ + val2;
-+	sample_time = 2222ULL * MICROHZ_PER_HZ;
- 	do_div(sample_time, freq);
+ 	aux_device->dev_data = &adc->dev_data;
  
- 	sample_time -= 1;
+@@ -638,28 +647,16 @@ static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
+ 		i_tm++;
+ 	}
+ 
+-	device_set_of_node_from_dev(&aux_device->aux_dev.dev, adc->dev);
+-
+ 	aux_device->n_tm_channels = adc->n_tm_channels;
+ 
+-	ret = auxiliary_device_init(&aux_device->aux_dev);
+-	if (ret)
+-		return ret;
+-
+-	ret = devm_add_action_or_reset(adc->dev, adc5_gen3_uninit_aux,
+-				       &aux_device->aux_dev);
+-	if (ret)
+-		return ret;
+-
+ 	ret = auxiliary_device_add(&aux_device->aux_dev);
+-	if (ret)
+-		return ret;
+-	ret = devm_add_action_or_reset(adc->dev, adc5_gen3_delete_aux,
+-				       &aux_device->aux_dev);
+-	if (ret)
++	if (ret) {
++		auxiliary_device_uninit(&aux_device->aux_dev);
+ 		return ret;
++	}
+ 
+-	return 0;
++	return devm_add_action_or_reset(adc->dev, auxiliary_device_destroy,
++					&aux_device->aux_dev);
+ }
+ 
+ void adc5_gen3_mutex_lock(struct device *dev)
 -- 
 2.56.1.911.g883d8bcb20-goog
 
