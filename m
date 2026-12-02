@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221374;
-	b=gZE2rD5AiebDvrszbmfTpvc0+qmB6v5iEC2TY0SQaMWO+GpKatfDCf1ATySCQL7m25PZ
-	 whFO6okRL9rm7HA3Qcx566boyDEbLf5DdPoYIdDuWffLtbrWtXqXJ3ENLWv1x9SDpIuHi
-	 s2iLk77ZSYYIhbQXK/E9SgCjf1J95sOidBTLcZVdOQTtaiQwMSbhsyZVfCAXVPLVXfUsd
-	 E/Rjt3dYQZNRtAcUAdmXv3CItCb0IvBCO8WwXqmn9jZ+GDF6RPmX/sb8WAHuS78xTWPvb
-	 aVj8Bg3l52nXhR2utFoaDcrCmCmvLveNZVajvCKZoTYxGMaJYoY03kkachsWfdCQCaQ==
+	t=1796221377;
+	b=QO8nL9EdkQt49xhrEyxJgwMaHaVaOfXPyDflHr5BuGokhda9ncz+5XbykyeJfYiaDlJg
+	 fDzhvTyXphDq4i+K2tBaMCUeiTYwpIE72RRLwxqFV/c1epjIrNyOLDYoOhIQ7KYXGuh+n
+	 0sUgbbYhjQN+vBBj27oZsUzG1O84Emw/1nD7xgKs0yodjxmU3IQMht1HD2GRJfXIXFGZD
+	 1Z+72vT+WC22wKNV3nHF7bbznccDT3HdFr5ALjU868sFbqWeqz8dDNwmyBX0RUIUH17Xx
+	 onuRWANDUfZ3LQVH096cqARhPRzxM9VVZJRJg/ROIt6CQH8JIL06sLDBmVkTvr+TTeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221377;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=65Ny51iXVTHdPIHrZ1v75scvn8n2OxI17b9qbnzueo4=;
-	b=ZAd6cZuw6EDrHtSQVXOCXlaAXkHPi6S1/2eRGud5BfOzidzaCEQs2DcWbEq7eOxhOgMV
-	 HCSEVnveX7eVx/6UCFji+JvMpPn4c8ZTd3OLVMcagByKJ8FFiQ9aogDuxgUc1XYzu9JB0
-	 zgkBwfRw0wBReXh5U00+iwcYMNN3R6J9e7MjxHB38aNQBU50SLU/UWBe8aPDV9FMqyjqN
-	 cyFHlKDgbN9cg06CWmUktZsJ6BlxFSZJcAOS0qUmakNdbaL0J6+Z0PAOhLyjCj3Vd82mi
-	 VPbTD3ivoH3bnddsxp3laHLAvGrSJySFeJYyJSBLVGQdlS99nnMvsHLzUltt8uHv9pA==
+	bh=vUPQ2ABYz76LsAfLu9gjxisjWSsWcYsltTQObUSdxDY=;
+	b=kReCb127iIw96tjW+zy1TUg2KIxU417e/PSClR5fVnIizDuZ3Dcq018Hn48r3s3Ogmby
+	 6XgavQQq1BMQM0Uuc4TQL/Uxc9fA9Iq9xToKgAM8NWPfNhQ4PXRufFAB288dHHdqRLzA1
+	 UWMyrufbx4RqjMvCkHv7UOMAtF2d6YDUtF7ARLsPAgy346RP2Inc45Z3fnY8Pv9QxvZpq
+	 aZaWrmYxLWxGs93ZOz72csrZwsSWcySaKzjZ0NEfWTM0X3k/+GCn2dBK23iggwD+m+gaI
+	 3di0Z0EJRiB5EeTRwjSzvsftmWhAAP6M/oI8SdhqmgFNmzGl+/8w/buYmIChWcRF39g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DNEv3Q6M;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eMxZp9dx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576EF606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92526606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:22:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DNEv3Q6M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762031F000C1;
-	Wed,  2 Dec 2026 14:22:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eMxZp9dx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E735B1F00897;
+	Wed,  2 Dec 2026 14:22:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221374;
-	bh=65Ny51iXVTHdPIHrZ1v75scvn8n2OxI17b9qbnzueo4=;
+	s=korg; t=1796221377;
+	bh=vUPQ2ABYz76LsAfLu9gjxisjWSsWcYsltTQObUSdxDY=;
 	h=Subject:To:Cc:From:Date;
-	b=DNEv3Q6MUunnkLNKuOv6Hzs6k3Oqnw9f70ebEzQACEF/UFHSPxzU4BcD7dIolxZ2w
-	 HF3pvCJinHnAb7sy40ymcVhklW8oCyC6+ikamk68e58GSMexQc+VJHuFSd1OmRFMcb
-	 ddEyzLnxAzzH8faNJY+paiw+nCh0cAdyYAaoLYnQ=
-Subject: FAILED: patch "[PATCH] riscv: signal: protect regs->status RMW from concurrent" failed to apply to 6.1-stable tree
-To: guobin.zhang@intel.com,pjw@kernel.org,tchiu@tenstorrent.com
+	b=eMxZp9dxL6v+bXllFgGgNASLdy+TIlxA1KJ9lNG4p/xzshtJryuTPW7IF9zio0ZfE
+	 Ud7/Y5uodPsUqlUtCFUUbHl+CgfzK1MK0S9fFxAro0PzaBS1EoJZq66g5D7FKV4vNu
+	 mB62ICiEuAyUrtN0AeZ1To7ZDU0APrVl16AgkBVA=
+Subject: FAILED: patch "[PATCH] s390/syscall: Set -ENOSYS return value before calling" failed to apply to 6.18-stable tree
+To: hca@linux.ibm.com,agordeev@linux.ibm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:42:20 +0100
-Message-ID: <2026120220-tabloid-hardship-0acd@gregkh>
+Date: Wed, 02 Dec 2026 14:42:59 +0100
+Message-ID: <2026120259-unbounded-swung-2ee3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 018fe0700c569b50465b27d68deee7e9157e8e5f
+git cherry-pick -x f3ebe20a4898708bd9617b7eeea0c8c4f66724cb
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120220-tabloid-hardship-0acd@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120259-unbounded-swung-2ee3@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,174 +79,165 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 018fe0700c569b50465b27d68deee7e9157e8e5f Mon Sep 17 00:00:00 2001
-From: Guobin Zhang <guobin.zhang@intel.com>
-Date: Tue, 20 Oct 2026 19:24:25 +0800
-Subject: [PATCH] riscv: signal: protect regs->status RMW from concurrent
- preemption
+From f3ebe20a4898708bd9617b7eeea0c8c4f66724cb Mon Sep 17 00:00:00 2001
+From: Heiko Carstens <hca@linux.ibm.com>
+Date: Wed, 21 Oct 2026 10:56:43 +0200
+Subject: [PATCH] s390/syscall: Set -ENOSYS return value before calling
+ syscall_enter_from_user_mode_work()
 
-__fstate_clean() performs a non-atomic read-modify-write (RMW) on
-task_pt_regs(current)->status to clear the FS bits. This RMW is
-unprotected - it runs with preemption enabled and IRQs on during
-signal delivery (setup_rt_frame -> fstate_save) and sigreturn
-(restore_fp_state -> fstate_restore).
+On s390 gpr2 contains both the system call return value and the system call
+number. With [1] it is expected to set gpr2 to -ENOSYS before calling
+syscall_enter_from_user_mode_work(), so that a skipped system call has a
+defined default return value, and not the system call number like today.
 
-If a reschedule IPI or timer interrupt triggers preemption between
-the load and store of this RMW, __switch_to_vector() calls
-riscv_v_vstate_set_restore() which modifies the VS bits of the
-same regs->status. When the preempted task resumes, it stores back
-the stale value captured before preemption, overwriting the VS
-update and restoring VS=DIRTY while TIF_RISCV_V_DEFER_RESTORE
-remains set - a combination that should never occur and leads to
-vector state corruption.
+To make that work and stay compatible with existing ptrace users, replace
+PIF_SYSCALL_RET_SET with PIF_SYSCALL_ENTRY. PIF_SYSCALL_ENTRY is set before
+syscall_enter_from_user_mode_work() is called and indicates that reads and
+writes to gpr2 via PTRACE_PEEKUSR, PTRACE_POKEUSR, PTRACE_GETREGSET, and
+PTRACE_SETREGSET are redirected to regs->int_code, which contains the
+system call number. gpr2, which contains the system call return value, can
+only be changed via syscall_set_return_value() (e.g. seccomp).
 
-The race window:
+After syscall_enter_from_user_mode_work() returns, PIF_SYSCALL_ENTRY is
+cleared and the code behaves as before.
 
-  __fstate_clean (signal path)      set_restore (schedule path)
-  -----------------------------     -----------------------------
-  ld  a0, regs->status  // VS=DIRTY, FS=DIRTY
-                                     <- preempted (reschedule IPI)
-                                     regs->status VS = INITIAL
-                                     set TIF_RISCV_V_DEFER_RESTORE
-                                     <- resumed
-  andi a0, ~FS
-  ori  a0, FS_CLEAN     // stale a0 still has VS=DIRTY
-  sd   a0, regs->status // overwrites VS=INITIAL with VS=DIRTY
-  -> result: VS=DIRTY + DEFER -> ANOMALY
+PIF_SYSCALL_RET_SET was introduced with [2]. The flag was set by
+syscall_set_return_value() and allowed seccomp to skip syscalls
+and inject a return value despite the gpr2 aliasing.
 
-Fix by adding preempt_disable/enable in fstate_save() and
-fstate_restore(), which covers the RMW in __fstate_clean(), and
-around the RMW in fstate_off(). Add fstate_{save,restore}_preempt_off()
-for code that already runs with preemption disabled (the scheduler and
-kernel_mode_fpu).
+Kernel seccomp and ptrace selftests, as well as strace selftests, show no
+difference with and without this change.
 
-riscv_v_vstate_set_restore() has the identical hazard: it is called
-from __restore_v_state() (sigreturn path) with preemption enabled, and
-it can race the same way against the scheduler's own call to
-riscv_v_vstate_set_restore() for the same task in __switch_to_vector().
-Wrap that call site with preempt_disable/enable as well.
+[1] 05c033db7e9a ("entry, treewide: Make syscall_enter_from_user_mode[_work]() indicate syscall execution")
+[2] 56e62a737028 ("s390: convert to generic entry")
 
-Add WARN_ON_ONCE(preemptible()) to riscv_v_vstate_restore()
-to catch any future unprotected callers at development time.
-
-Suggested-by: Andy Chiu <tchiu@tenstorrent.com>
-Signed-off-by: Guobin Zhang <guobin.zhang@intel.com>
-Reviewed-by: Andy Chiu <tchiu@tenstorrent.com>
-Link: https://patch.msgid.link/20261020-vector_fpu_regs_status_rmw_fix-v2-1-474a59155e96@intel.com
+Fixes: 05c033db7e9a ("entry, treewide: Make syscall_enter_from_user_mode[_work]() indicate syscall execution")
 Cc: stable@vger.kernel.org
-Signed-off-by: Paul Walmsley <pjw@kernel.org>
+Acked-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 
-diff --git a/arch/riscv/include/asm/switch_to.h b/arch/riscv/include/asm/switch_to.h
-index 123c89b694e8..970f89935f0e 100644
---- a/arch/riscv/include/asm/switch_to.h
-+++ b/arch/riscv/include/asm/switch_to.h
-@@ -28,11 +28,13 @@ static inline void __fstate_clean(struct pt_regs *regs)
- static inline void fstate_off(struct task_struct *task,
- 			      struct pt_regs *regs)
+diff --git a/arch/s390/include/asm/ptrace.h b/arch/s390/include/asm/ptrace.h
+index 3e56ef8c268b..d8f3a2dbe689 100644
+--- a/arch/s390/include/asm/ptrace.h
++++ b/arch/s390/include/asm/ptrace.h
+@@ -15,14 +15,14 @@
+ 
+ #define PIF_SYSCALL			0	/* inside a system call */
+ #define PIF_PSW_ADDR_ADJUSTED		1	/* psw address has been adjusted */
+-#define PIF_SYSCALL_RET_SET		2	/* return value was set via ptrace */
++#define PIF_SYSCALL_ENTRY		2	/* ptrace gpr2 access redirected to syscall nr */
+ #define PIF_FTRACE_FULL_REGS		3	/* all register contents valid (ftrace) */
+ #define PIF_WARN_TRAP_SKIPPED		4	/* __WARN_trap() was skipped */
+ #define PIF_PGM_CHECK			5	/* inside a program check */
+ 
+ #define _PIF_SYSCALL			BIT(PIF_SYSCALL)
+ #define _PIF_ADDR_PSW_ADJUSTED		BIT(PIF_PSW_ADDR_ADJUSTED)
+-#define _PIF_SYSCALL_RET_SET		BIT(PIF_SYSCALL_RET_SET)
++#define _PIF_SYSCALL_ENTRY		BIT(PIF_SYSCALL_ENTRY)
+ #define _PIF_FTRACE_FULL_REGS		BIT(PIF_FTRACE_FULL_REGS)
+ #define _PIF_WARN_TRAP_SKIPPED		BIT(PIF_WARN_TRAP_SKIPPED)
+ #define _PIF_PGM_CHECK			BIT(PIF_PGM_CHECK)
+diff --git a/arch/s390/include/asm/syscall.h b/arch/s390/include/asm/syscall.h
+index 5f310caad1fc..47f66202977f 100644
+--- a/arch/s390/include/asm/syscall.h
++++ b/arch/s390/include/asm/syscall.h
+@@ -59,7 +59,6 @@ static inline void syscall_set_return_value(struct task_struct *task,
+ 					    struct pt_regs *regs,
+ 					    int error, long val)
  {
-+	preempt_disable();
- 	regs->status = (regs->status & ~SR_FS) | SR_FS_OFF;
-+	preempt_enable();
+-	set_pt_regs_flag(regs, PIF_SYSCALL_RET_SET);
+ 	regs->gprs[2] = error ? error : val;
  }
  
--static inline void fstate_save(struct task_struct *task,
--			       struct pt_regs *regs)
-+static inline void fstate_save_preempt_off(struct task_struct *task,
-+					   struct pt_regs *regs)
- {
- 	if ((regs->status & SR_FS) == SR_FS_DIRTY) {
- 		__fstate_save(task);
-@@ -40,8 +42,8 @@ static inline void fstate_save(struct task_struct *task,
+diff --git a/arch/s390/kernel/ptrace.c b/arch/s390/kernel/ptrace.c
+index 5202f9a2d939..577fb2c3d5a8 100644
+--- a/arch/s390/kernel/ptrace.c
++++ b/arch/s390/kernel/ptrace.c
+@@ -204,15 +204,24 @@ static unsigned long __peek_user(struct task_struct *child, addr_t addr)
+ 	addr_t offset, tmp;
+ 
+ 	if (addr < offsetof(struct user, regs.acrs)) {
+-		/*
+-		 * psw and gprs are stored on the stack
+-		 */
+-		tmp = *(addr_t *)((addr_t) &task_pt_regs(child)->psw + addr);
++		struct pt_regs *regs = task_pt_regs(child);
++
++		/* psw and gprs are on the stack. */
++		tmp = *(addr_t *)((addr_t)&regs->psw + addr);
+ 		if (addr == offsetof(struct user, regs.psw.mask)) {
+ 			/* Return a clean psw mask. */
+ 			tmp &= PSW_MASK_USER | PSW_MASK_RI;
+ 			tmp |= PSW_USER_BITS;
+ 		}
++		/*
++		 * During system call entry gpr2 contains the return
++		 * value. Redirect reads of gpr2 to int_code so that
++		 * readers see the system call number.
++		 */
++		if (addr == offsetof(struct user, regs.gprs[2])) {
++			if (test_pt_regs_flag(regs, PIF_SYSCALL_ENTRY))
++				tmp = syscall_get_nr(child, regs);
++		}
+ 
+ 	} else if (addr < offsetof(struct user, regs.orig_gpr2)) {
+ 		/*
+@@ -347,8 +356,17 @@ static int __poke_user(struct task_struct *child, addr_t addr, addr_t data)
+ 		}
+ 
+ 		if (addr == offsetof(struct user, regs.gprs[2])) {
+-			if (test_pt_regs_flag(regs, PIF_SYSCALL))
++			if (test_pt_regs_flag(regs, PIF_SYSCALL_ENTRY)) {
++				/*
++				 * System call entry path: only change system
++				 * call number in int_code, but leave gpr2
++				 * alone, which contains the return value.
++				 */
+ 				syscall_set_nr(child, regs, data);
++				return 0;
++			} else if (test_pt_regs_flag(regs, PIF_SYSCALL)) {
++				syscall_set_nr(child, regs, data);
++			}
+ 		}
+ 		*(addr_t *)((addr_t) &regs->psw + addr) = data;
+ 	} else if (addr < offsetof(struct user, regs.orig_gpr2)) {
+diff --git a/arch/s390/kernel/syscall.c b/arch/s390/kernel/syscall.c
+index bcc0b76bd868..a94bfcef2e8c 100644
+--- a/arch/s390/kernel/syscall.c
++++ b/arch/s390/kernel/syscall.c
+@@ -117,24 +117,22 @@ void noinstr __do_syscall(struct pt_regs *regs, unsigned long flags)
+ 		regs->int_code &= ~0xffffUL;
+ 		regs->int_code |= nr;
  	}
- }
- 
--static inline void fstate_restore(struct task_struct *task,
--				  struct pt_regs *regs)
-+static inline void fstate_restore_preempt_off(struct task_struct *task,
-+					      struct pt_regs *regs)
- {
- 	if ((regs->status & SR_FS) != SR_FS_OFF) {
- 		__fstate_restore(task);
-@@ -49,14 +51,30 @@ static inline void fstate_restore(struct task_struct *task,
+-	regs->gprs[2] = nr;
+ 	if (nr == __NR_restart_syscall && !(current->restart_block.arch_data & 1)) {
+ 		regs->psw.addr = current->restart_block.arch_data;
+ 		current->restart_block.arch_data = 1;
  	}
- }
- 
-+static inline void fstate_save(struct task_struct *task,
-+			       struct pt_regs *regs)
-+{
-+	preempt_disable();
-+	fstate_save_preempt_off(task, regs);
-+	preempt_enable();
-+}
-+
-+static inline void fstate_restore(struct task_struct *task,
-+				  struct pt_regs *regs)
-+{
-+	preempt_disable();
-+	fstate_restore_preempt_off(task, regs);
-+	preempt_enable();
-+}
-+
- static inline void __switch_to_fpu(struct task_struct *prev,
- 				   struct task_struct *next)
- {
- 	struct pt_regs *regs;
- 
- 	regs = task_pt_regs(prev);
--	fstate_save(prev, regs);
--	fstate_restore(next, task_pt_regs(next));
-+	fstate_save_preempt_off(prev, regs);
-+	fstate_restore_preempt_off(next, task_pt_regs(next));
- }
- 
- static __always_inline bool has_fpu(void)
-diff --git a/arch/riscv/include/asm/vector.h b/arch/riscv/include/asm/vector.h
-index cd09f32e1ea3..3381a535abb4 100644
---- a/arch/riscv/include/asm/vector.h
-+++ b/arch/riscv/include/asm/vector.h
-@@ -320,6 +320,8 @@ static inline void riscv_v_vstate_save(struct __riscv_v_ext_state *vstate,
- static inline void riscv_v_vstate_restore(struct __riscv_v_ext_state *vstate,
- 					  struct pt_regs *regs)
- {
-+	WARN_ON_ONCE(preemptible());
-+
- 	if (riscv_v_vstate_query(regs)) {
- 		__riscv_v_vstate_restore(vstate, vstate->datap);
- 		__riscv_v_vstate_clean(regs);
-diff --git a/arch/riscv/kernel/kernel_mode_fpu.c b/arch/riscv/kernel/kernel_mode_fpu.c
-index 0ac8348876c4..03d847fbfcf6 100644
---- a/arch/riscv/kernel/kernel_mode_fpu.c
-+++ b/arch/riscv/kernel/kernel_mode_fpu.c
-@@ -14,7 +14,7 @@
- void kernel_fpu_begin(void)
- {
- 	preempt_disable();
--	fstate_save(current, task_pt_regs(current));
-+	fstate_save_preempt_off(current, task_pt_regs(current));
- 	csr_set(CSR_SSTATUS, SR_FS);
- }
- EXPORT_SYMBOL_GPL(kernel_fpu_begin);
-@@ -22,7 +22,7 @@ EXPORT_SYMBOL_GPL(kernel_fpu_begin);
- void kernel_fpu_end(void)
- {
- 	csr_clear(CSR_SSTATUS, SR_FS);
--	fstate_restore(current, task_pt_regs(current));
-+	fstate_restore_preempt_off(current, task_pt_regs(current));
- 	preempt_enable();
- }
- EXPORT_SYMBOL_GPL(kernel_fpu_end);
-diff --git a/arch/riscv/kernel/signal.c b/arch/riscv/kernel/signal.c
-index 59784dc117e4..6f6f3315bc09 100644
---- a/arch/riscv/kernel/signal.c
-+++ b/arch/riscv/kernel/signal.c
-@@ -123,7 +123,9 @@ static long __restore_v_state(struct pt_regs *regs, void __user *sc_vec)
- 	 * to avoid getting the vstate incorrectly clobbered by the
- 	 *  discarded vector state.
+-
+-	permit = syscall_enter_from_user_mode_work(regs, &nr);
+-
+ 	/*
+-	 * In the s390 ptrace ABI, both the syscall number and the return value
+-	 * use gpr2. However, userspace puts the syscall number either in the
+-	 * svc instruction itself, or uses gpr1. To make at least skipping syscalls
+-	 * work, the ptrace code sets PIF_SYSCALL_RET_SET, which is checked here
+-	 * and if set, the syscall will be skipped.
++	 * gpr2 is the return value register. Set it to -ENOSYS so that a
++	 * skipped system call gets a defined default return value.
++	 * Set PIF_SYSCALL_ENTRY so that ptrace reads and writes to gpr2
++	 * are redirected to the system call number in int_code.
  	 */
-+	preempt_disable();
- 	riscv_v_vstate_set_restore(current, regs);
-+	preempt_enable();
- 
- 	/* Copy everything of __sc_riscv_v_state except datap. */
- 	err = __copy_from_user(&current->thread.vstate, &state->v_state,
+-	if (unlikely(test_and_clear_pt_regs_flag(regs, PIF_SYSCALL_RET_SET) || !permit))
++	syscall_set_return_value(current, regs, -ENOSYS, 0);
++	set_pt_regs_flag(regs, PIF_SYSCALL_ENTRY);
++	permit = syscall_enter_from_user_mode_work(regs, &nr);
++	clear_pt_regs_flag(regs, PIF_SYSCALL_ENTRY);
++	if (unlikely(!permit))
+ 		goto out;
+-	regs->gprs[2] = -ENOSYS;
+ 	if (likely(nr < NR_syscalls)) {
+ 		nr = array_index_nospec(nr, NR_syscalls);
+ 		regs->gprs[2] = sys_call_table[nr](regs);
 
