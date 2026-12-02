@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220892;
-	b=UUkwTSRW/dR+6bNxjdSjSxRLDj75rv3Bxo5DTWkrIffNea5qdk0VlFffKp8GEjQIOUkH
-	 egMfCRVtLSsQ/yqxNMfcUy8G/zewtEzzQJohYHs6Y7TVRjBiCTAXxDsi4qSYlABmVuaaG
-	 VYyOSoIjuDz+7EFu8xLwg63j07LcMxsb6UmGjN0s87KATvLWuI+HsMfVdT89+AS2Mdlwb
-	 wjBchm674Zay6ytCU3BppEazvaSCRprLWsEtvPgWT5CRq3lmxABFqDxYGF9ZboX68RJCd
-	 aOQYJpTIpngwHZzoHVeGZASPsyoiTjHt/piK8XtKQR53X+vp2nlp3u4dzqMC0uXbMfw==
+	t=1796220896;
+	b=sipfK92UXw+F4rW4bXzjrFHqSee/LeLXC6zQVzTSOO/Wq+EI264I5H3aVC4LsBJWjlGj
+	 EOmJH+CizQZCgwOYZgvqZfx3dtkszicWUECIKsxhEycsY0JKcHDz2dXlkpKTrAGFzRN0a
+	 d3lEqLQc9RL3Zat0ExYy9NPr3DzeGGTdSb4o4IGFKnY6V+75V8lonBqk7XQ6AfofHZXyY
+	 1nR2y7HJ8KBlA1sGFUr4LD4XcCPrKvA0jzUtrDlfev7PVt/A/fpNepSYwaguJSRXSc+iC
+	 PXpwVgG+RuWJfSGYCeDugyfzm17sfDWAF5+VSMV2SK2OFFcxF3ieJl86vWoFQUq8gZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220892;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220896;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BbJhpi+7EjjiYECI5j+b4ChwSGqJ9MIZymrlvkWWIsU=;
-	b=IjZmqYg+Yl4lX1SDCswhm3A4wNMsb4MeGiI1ELLYG7cZxb+RkCtM6jtJbfKV1H9R5hKR
-	 izlmmnYC9nuP/wJX/9q5OGHvEBnCvIi3iNV1bqlybMC4ycrIY+yYfebfZ2Z1NVkiSE8hJ
-	 Lk8Ijd9PSx+EqCccp42NiFC58Kk4DQvpKD/wqeCsZo66SnPXWaiJzrHeG8y5TGGRvr+02
-	 Q7TvXJlVlqaJGy40A7ZbAfvNdHbpVYvpB6zkdGCrDdgUtjMe4b94z0gN2An++Jd4N/I1F
-	 t11JUF3bRTVmaFyM2YTpD0tDZtVrtgBYVKS/0JCl53ZqO0/gIBNYzv8ycuELRZ88JGA==
+	bh=ICIeqvXxSMRlpZHJeOewy1Z2FoLOIZIHWM7vyV/LO7E=;
+	b=C5SSBvHWaVdlRlfS6egy33I5JBIXEl8U2U3jBEhxA0y0YAG7pBoGOXZxh3klKjV3YD1P
+	 mEju7v0Bh1k9Z+GLvtjOAIOtKyM1G9hnDWGxdyHQzQYgQaoWzw12Apc/Z48mZEz6InL8k
+	 J+cmLi3ESbPl9eszMe+x1VcBLJOksvZkJdgCZ6S2vLwgSyPWM75ljV6LiBBcRqfEYDY/X
+	 u8taCc9qu0K7K5A0PkeFWdiYTS0OrRRb7Vkvc4hbnM6gZBVK6DkxxC/D6jr4OrXu/qSqd
+	 w/BtzRiwXe4nSFIS7Sl9mlb4m8kk/HOMP+j8kOkBRmeq/IusqSWioD62N3b3lvPEZGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rA6+vQ0B;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="O1z3//O7";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF3D606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0850E606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rA6+vQ0B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4A41F00899;
-	Wed,  2 Dec 2026 14:14:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O1z3//O7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF2641F00899;
+	Wed,  2 Dec 2026 14:14:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220891;
-	bh=BbJhpi+7EjjiYECI5j+b4ChwSGqJ9MIZymrlvkWWIsU=;
+	s=korg; t=1796220895;
+	bh=ICIeqvXxSMRlpZHJeOewy1Z2FoLOIZIHWM7vyV/LO7E=;
 	h=Subject:To:Cc:From:Date;
-	b=rA6+vQ0BBeENo3iHzNM9gsWzA48JLCla6bJQShDdSKCHV6vhMm6yU4RyzXL1WsW4V
-	 Kqyn941ATeB7M0YIjMs2XZbGc8XKChnEE1HBMvbdqhzclOn6TKGk58bLzT5X6x+25s
-	 hvtLq89J6sIIKMYeW7UpzPLpugHbezI9ZhdkJ1xk=
-Subject: FAILED: patch "[PATCH] drm/vmwgfx: include legacy hotspots in GB-only cursor images" failed to apply to 6.1-stable tree
-To: tomas@slax.org,maaz.mombasawala@broadcom.com,yunfeng.li.nb@gmail.com,zack.rusin@broadcom.com
+	b=O1z3//O7KjkiB04sGGTu6+IL0nAA5Z1Lhnd2fwUBzP/WbMq6LG3n2phDnhQPCCfAi
+	 lxjIFTdsnJoH/6YmJM9945c6F+BkqCsaNYjAiYGa2faxlEVy/l5VP7PaHXSGhf/S5W
+	 6/i6ju1NP7twygmJkXh5bJZ9n8O4P9NWUqW6Drug=
+Subject: FAILED: patch "[PATCH] drm/vmwgfx: keep cursor mappings and pins with each plane" failed to apply to 6.12-stable tree
+To: zack.rusin@broadcom.com,maaz.mombasawala@broadcom.com,yunfeng.li.nb@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:51:29 +0100
-Message-ID: <2026120229-irate-tapered-0f78@gregkh>
+Date: Wed, 02 Dec 2026 13:51:46 +0100
+Message-ID: <2026120246-speculate-unlisted-ad9a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x c116d38c3ad3ccdc1153ee7713c0eafd62b1c235
+git cherry-pick -x 556271f0ade9d3f1ed0a386f29d3363be294c1fc
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120229-irate-tapered-0f78@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120246-speculate-unlisted-ad9a@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,65 +79,208 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From c116d38c3ad3ccdc1153ee7713c0eafd62b1c235 Mon Sep 17 00:00:00 2001
-From: Tomas M <tomas@slax.org>
-Date: Tue, 27 Oct 2026 03:23:23 +0200
-Subject: [PATCH] drm/vmwgfx: include legacy hotspots in GB-only cursor images
+From 556271f0ade9d3f1ed0a386f29d3363be294c1fc Mon Sep 17 00:00:00 2001
+From: Zack Rusin <zack.rusin@broadcom.com>
+Date: Tue, 27 Oct 2026 02:07:05 -0400
+Subject: [PATCH] drm/vmwgfx: keep cursor mappings and pins with each plane
+ state
 
-The guest-backed cursor path without cursor MOB support defines the image
-using only the hotspot from the plane state. Its position calculation
-also includes the legacy hotspot supplied through DRM_VMW_CURSOR_BYPASS.
+Cursor plane states duplicate the user object reference without acquiring
+its mapping or pin. Preparing the duplicated state nevertheless unmaps
+that object, and only pins the new buffer if it is not already pinned.
+Cleanup of an older state can therefore remove a mapping or pin still
+needed by another cursor commit. Repeated cursor updates from KMS clients
+can then access an unmapped or movable buffer.
 
-Xorg's xf86-video-vmware driver supplies its hotspot through that ioctl
-and loads the image with drmModeSetCursor(), which does not set a plane
-hotspot. The mismatched image and position hotspots displace the visible
-cursor by the legacy offset.
+Give each prepared state its own mapping, buffer reference and pin, and
+reset the mapping when duplicating a state. Release only the resources
+owned by that state in cleanup_fb(). Map the required image extent for
+every state so resizing a cursor on the same buffer cannot reuse a
+smaller cached mapping. Unwind the pin and reservation if preparation
+fails.
 
-Use the combined hotspot for both the GB-only image command and cursor
-position, matching the legacy and MOB image paths.
-
-Fixes: eef295a85082 ("drm/vmwgfx: Restore Guest-Backed only cursor plane support")
+Fixes: 965544150d1c ("drm/vmwgfx: Refactor cursor handling")
 Cc: stable@vger.kernel.org
 Assisted-by: LLM
-Signed-off-by: Tomas M <tomas@slax.org>
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
 Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
 Tested-by: fausten <yunfeng.li.nb@gmail.com>
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/20261027211729.646988-4-zack.rusin@broadcom.com
+Link: https://patch.msgid.link/20261027211729.646988-2-zack.rusin@broadcom.com
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c b/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
-index 14490ead99cd..f0661e5effeb 100644
+index 5a69606a0593..942d07079ef7 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
-@@ -852,6 +852,10 @@ vmw_cursor_plane_atomic_update(struct drm_plane *plane,
- 		return;
+@@ -112,8 +112,7 @@ static void vmw_cursor_update_mob(struct vmw_private *vmw,
+ {
+ 	SVGAGBCursorHeader *header;
+ 	SVGAGBAlphaCursorHeader *alpha_header;
+-	struct vmw_bo *bo = vmw_user_object_buffer(&vps->uo);
+-	u32 *image = vmw_bo_map_and_cache(bo);
++	u32 *image = vps->cursor.map.virtual;
+ 	const u32 image_size = vps->base.crtc_w * vps->base.crtc_h * sizeof(*image);
+ 
+ 	header = vmw_bo_map_and_cache(vps->cursor.mob);
+@@ -132,7 +131,6 @@ static void vmw_cursor_update_mob(struct vmw_private *vmw,
+ 	memcpy(header + 1, image, image_size);
+ 	vmw_write(vmw, SVGA_REG_CURSOR_MOBID, vmw_bo_mobid(vps->cursor.mob));
+ 
+-	vmw_bo_unmap(bo);
+ 	vmw_bo_unmap(vps->cursor.mob);
+ }
+ 
+@@ -490,9 +488,21 @@ vmw_cursor_plane_cleanup_fb(struct drm_plane *plane,
+ {
+ 	struct vmw_cursor_plane *vcp = vmw_plane_to_vcp(plane);
+ 	struct vmw_plane_state *vps = vmw_plane_state_to_vps(old_state);
++	struct vmw_bo *bo;
++	int ret;
+ 
+-	if (!vmw_user_object_is_null(&vps->uo))
+-		vmw_user_object_unmap(&vps->uo);
++	if (vps->cursor.map.bo) {
++		bo = to_vmw_bo(&vps->cursor.map.bo->base);
++		ret = ttm_bo_reserve(&bo->tbo, false, false, NULL);
++		if (WARN_ON_ONCE(ret))
++			return;
++
++		ttm_bo_kunmap(&vps->cursor.map);
++		vps->cursor.map.bo = NULL;
++		ttm_bo_unpin(&bo->tbo);
++		ttm_bo_unreserve(&bo->tbo);
++		vmw_bo_unreference(&bo);
++	}
+ 
+ 	vmw_cursor_mob_unmap(vps);
+ 	vmw_cursor_mob_put(vcp, vps);
+@@ -625,10 +635,12 @@ int vmw_cursor_plane_prepare_fb(struct drm_plane *plane,
+ 	struct vmw_surface *surface;
+ 	int ret = 0;
+ 
+-	if (!vmw_user_object_is_null(&vps->uo)) {
+-		vmw_user_object_unmap(&vps->uo);
++	/*
++	 * A duplicated state only owns the user object reference. Its mappings
++	 * and pins belong to the old state until cleanup_fb().
++	 */
++	if (!vmw_user_object_is_null(&vps->uo))
+ 		vmw_user_object_unref(&vps->uo);
+-	}
+ 
+ 	if (fb) {
+ 		if (vmw_framebuffer_to_vfb(fb)->bo) {
+@@ -652,31 +664,34 @@ int vmw_cursor_plane_prepare_fb(struct drm_plane *plane,
+ 		bo = vmw_user_object_buffer(&vps->uo);
+ 		if (bo) {
+ 			struct ttm_operation_ctx ctx = { false, false };
++			size_t size = (size_t)new_state->crtc_w *
++				      new_state->crtc_h * sizeof(u32);
+ 
+ 			ret = ttm_bo_reserve(&bo->tbo, true, false, NULL);
+ 			if (ret != 0)
+-				return -ENOMEM;
++				return ret;
+ 
+ 			ret = ttm_bo_validate(&bo->tbo, &bo->placement, &ctx);
+ 			if (ret != 0)
+-				return -ENOMEM;
++				goto out_unreserve;
+ 
+ 			/*
+-			 * vmw_bo_pin_reserved also validates, so to skip
+-			 * the extra validation use ttm_bo_pin directly
++			 * vmw_bo_pin_reserved() also validates, so to skip
++			 * the extra validation use ttm_bo_pin directly.
++			 * Every state takes its own pin, the buffer can
++			 * still be in use by an older state whose commit
++			 * hasn't been cleaned up yet.
+ 			 */
+-			if (!bo->tbo.pin_count)
+-				ttm_bo_pin(&bo->tbo);
++			ttm_bo_pin(&bo->tbo);
+ 
+-			if (vmw_framebuffer_to_vfb(fb)->bo) {
+-				const u32 size = new_state->crtc_w *
+-						 new_state->crtc_h *
+-						 sizeof(u32);
+-
+-				(void)vmw_bo_map_and_cache_size(bo, size);
+-			} else {
+-				vmw_bo_map_and_cache(bo);
++			ret = ttm_bo_kmap(&bo->tbo, 0, PFN_UP(size),
++					  &vps->cursor.map);
++			if (ret) {
++				vps->cursor.map.bo = NULL;
++				ttm_bo_unpin(&bo->tbo);
++				goto out_unreserve;
+ 			}
++			vmw_bo_reference(bo);
+ 			ttm_bo_unreserve(&bo->tbo);
+ 		}
+ 		if (!vmw_user_object_is_null(&vps->uo)) {
+@@ -703,6 +718,10 @@ int vmw_cursor_plane_prepare_fb(struct drm_plane *plane,
  	}
  
-+	/* Include legacy Xorg cursor-bypass offsets in the image and position. */
-+	hotspot_x = vps->cursor.legacy.hotspot_x + new_state->hotspot_x;
-+	hotspot_y = vps->cursor.legacy.hotspot_y + new_state->hotspot_y;
+ 	return 0;
 +
- 	switch (vps->cursor.update_type) {
- 	case VMW_CURSOR_UPDATE_LEGACY:
- 		vmw_cursor_plane_update_legacy(dev_priv, vps);
-@@ -864,8 +868,7 @@ vmw_cursor_plane_atomic_update(struct drm_plane *plane,
- 			vmw_send_define_cursor_cmd(dev_priv, vps->cursor.map.virtual,
++out_unreserve:
++	ttm_bo_unreserve(&bo->tbo);
++	return ret;
+ }
+ 
+ /**
+@@ -796,7 +815,6 @@ void
+ vmw_cursor_plane_atomic_update(struct drm_plane *plane,
+ 			       struct drm_atomic_commit *state)
+ {
+-	struct vmw_bo *bo;
+ 	struct drm_plane_state *new_state =
+ 		drm_atomic_get_new_plane_state(state, plane);
+ 	struct drm_plane_state *old_state =
+@@ -823,9 +841,8 @@ vmw_cursor_plane_atomic_update(struct drm_plane *plane,
+ 		vmw_cursor_update_mob(dev_priv, vps);
+ 		break;
+ 	case VMW_CURSOR_UPDATE_GB_ONLY:
+-		bo = vmw_user_object_buffer(&vps->uo);
+-		if (bo)
+-			vmw_send_define_cursor_cmd(dev_priv, bo->map.virtual,
++		if (vps->cursor.map.virtual)
++			vmw_send_define_cursor_cmd(dev_priv, vps->cursor.map.virtual,
  						   vps->base.crtc_w,
  						   vps->base.crtc_h,
--						   vps->base.hotspot_x,
--						   vps->base.hotspot_y);
-+						   hotspot_x, hotspot_y);
- 		break;
- 	case VMW_CURSOR_UPDATE_NONE:
- 		/* do nothing */
-@@ -878,9 +881,6 @@ vmw_cursor_plane_atomic_update(struct drm_plane *plane,
- 	cursor_x = new_state->crtc_x + du->set_gui_x;
- 	cursor_y = new_state->crtc_y + du->set_gui_y;
+ 						   vps->base.hotspot_x,
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.h b/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.h
+index d32cf17d013b..9b50f80f9635 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.h
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.h
+@@ -14,6 +14,8 @@
+ #include "drm/drm_fourcc.h"
+ #include "drm/drm_plane.h"
  
--	hotspot_x = vps->cursor.legacy.hotspot_x + new_state->hotspot_x;
--	hotspot_y = vps->cursor.legacy.hotspot_y + new_state->hotspot_y;
--
- 	vmw_cursor_update_position(dev_priv, true, cursor_x + hotspot_x,
- 				   cursor_y + hotspot_y);
- }
++#include <drm/ttm/ttm_bo.h>
++
+ #include <linux/types.h>
+ 
+ struct SVGA3dCmdHeader;
+@@ -41,6 +43,8 @@ struct vmw_cursor_plane_state {
+ 	enum vmw_cursor_update_type update_type;
+ 	bool changed;
+ 	bool surface_changed;
++	/* The mapped buffer is referenced and pinned by this state. */
++	struct ttm_bo_kmap_obj map;
+ 	struct vmw_bo *mob;
+ 	struct {
+ 		s32 hotspot_x;
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c b/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
+index a6c3304e1a67..f196e29f1b3b 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
+@@ -275,6 +275,7 @@ vmw_du_plane_duplicate_state(struct drm_plane *plane)
+ 	vps->cpp = 0;
+ 
+ 	vps->cursor.mob = NULL;
++	memset(&vps->cursor.map, 0, sizeof(vps->cursor.map));
+ 
+ 	/* Each ref counted resource needs to be acquired again */
+ 	vmw_user_object_ref(&vps->uo);
 
