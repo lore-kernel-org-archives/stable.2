@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208825;
-	b=vEtEJoYEZlLW7ryYpSrl9dCAMJAGbqYJR9N8xOPk0QHn+NHsa0MalTvCxZZgY9vQFeDT
-	 LDFmGxSwz/g3GuK9sVMIJxp31my9FQA3QVYPaeUmJ/kls7ZUMZK8XnwIUSgjfKMFm3pUQ
-	 YkdKmtkm4t3B2ac5H9ga/y57i2ydkOw3vQJ7G5HhTC+DFDgzynwE5wX6vCWTNl2lUhY+d
-	 dS/42RQPtOrHGQ2qQJAUbeKawiRFfA3pI+/nvBgGsWTAweo56/wC8yZ16VCkP3lwMX2ey
-	 DdCy5HIuOsEZrt9vL+GvEarsb4+ZKbsacSdaivAAQHW3leNdH/q+4X8lRSbS9+CIKUA==
+	t=1796208827;
+	b=NYuANZvK3vEUoKgj4AtldfCoCN43bCasqoBc5itkuEoCqFtHRlc1dZKJDbiQTBwqixqc
+	 7o1YXFmY7mxJVFwbyNPjSor5KSbiaXoQn/coraL06HBEXBzKoz9EzkAXCxpe6FYZqfc6Y
+	 J1gBDmc1S7f7qlRrRCi6Lfi570jAra3vQDe2dzdpp3dIWACvJRgUs5pLotXoFFi8GSDKq
+	 OgN/+pVJnVSd1T2AI/FCwblU54h0GZswNCiMwPvS8gAWqjdDgyQ53Hhj9gqMolGd2odj4
+	 2fTDK7n/iWihyd0RQDgEtfFaRShQXwSKFykSH68sA3azoYMgeFiZD19A+WTGSOUCG9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208827;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=1Ov2V46vljH94ovqSfVAD+JlvtQq7dEtuioNxp2mT4E=;
-	b=plNKhMm/vecXgB/VApCk8nzSakBeJwNqM6mNCc4yNDNxdJH5mcpDj1lwyCQg0+svxE3F
-	 pPBN/VtgWNFMxiOtmTWoOEddSBeJZLmKF+42dXB1I2I7SGsMrPmf3iCS+R3WNKa+r0po1
-	 ws5v5m59nsJwHpdiN30bcgZGfEkx07aC6KONYoQ3tjvXyF12kovc6TJ2yStM52ZyR0Kud
-	 4RZoTo2bGLfYgFveuHcrU68yrx2tA4vB3hofQhNUTmISU6ki/1nqktTxeq5Npwaq+U0TS
-	 JeaSeuOFkBGiovH2PVZqb5mNS1BaHRQnpmp2FVFKfHXlufUtP6zLYrjIBNGVCe9FFOg==
+	bh=9KdenpGZwJcY+IhvZqXbNMIOS4Feq5q6ISvwhIIwMKg=;
+	b=oObPqjJ0j7aGzW5lecplDrkNxBMXCxm9zJyOe4rDohyrgnZE1apg1r4D9KQgWKAUkqlE
+	 ktUdwIGyk77lTf3mS9ktUk4T7h+SvYitNSA3FHKs/kpaoJVxpunMeosVBsnH4DWSQuujq
+	 H+++5Q/hu6pkoyFIL4xlFfu+RUqH1+at8go8M2igR71Q4a93CzJV15XE3tuhG7S3bJ5yv
+	 UieusgenOFR/huT7pu38G6Z4iWf1DnDRMxgQ5mKm8tK20j0MkbnrLJg0MQw4RlAgjh0KU
+	 df4mwUPnzIzzVfYf8+VT3vf0lZKZgO2Y2s2ewH6P/MFuoEk8mBr1t6PjwUaVB1HgN9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BV7R10QB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jK58QbQr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BD0606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD22C606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:53:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BV7R10QB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CD9A1F000C1;
-	Wed,  2 Dec 2026 10:53:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jK58QbQr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048611F00893;
+	Wed,  2 Dec 2026 10:53:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796208824;
-	bh=1Ov2V46vljH94ovqSfVAD+JlvtQq7dEtuioNxp2mT4E=;
+	s=korg; t=1796208827;
+	bh=9KdenpGZwJcY+IhvZqXbNMIOS4Feq5q6ISvwhIIwMKg=;
 	h=Subject:To:Cc:From:Date;
-	b=BV7R10QBmdM9iLmoAPPzfrbWajNf+/is5XJjDSGqhUSxEJxzV4z/v7aTN+X7B97sY
-	 7tTpEBYOukwclYJiozchGNbiWy0zKmK9pR5fjByiAiUKGo1ivmwGYA6vtmaEPEMcNB
-	 r27gtPbackDGn532qCY1yGTqhcdZ4IN190CDgz4g=
-Subject: FAILED: patch "[PATCH] drm/syncobj: Limit the number of handles and use kvmalloc for" failed to apply to 6.6-stable tree
+	b=jK58QbQroUYmI421WQsuEGfo4K794+r93TtiS5sC401JtOECNWMrVDehGZ5naWGqu
+	 q7efmnvyZTe/DHucfNLgAg/lK+azT+JCFNmSLa2wmlJUVYBWoftVSpaZQDZxYlFSc1
+	 9NYDknhiZrJZpnZ7HO+WF/JExq8oaUdnDlybhTTM=
+Subject: FAILED: patch "[PATCH] drm/syncobj: Limit the number of handles and use kvmalloc for" failed to apply to 6.1-stable tree
 To: fei.yu@intel.com,christian.koenig@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 11:53:29 +0100
-Message-ID: <2026120229-exploit-scrambler-58d1@gregkh>
+Date: Wed, 02 Dec 2026 11:53:30 +0100
+Message-ID: <2026120230-fondue-unsaved-1a14@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 6ca87397aeebcfae3057653c3e7c008ccb0bb926
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120229-exploit-scrambler-58d1@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120230-fondue-unsaved-1a14@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
