@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233533;
-	b=lYXIaUz3x3KKJWc7zTlhT0PEIMMe9nBkSg7M3X0TOZaEuuIwjFoutkbA/t4ZnAMZ9+nh
-	 efNpBwtj1KJ9uhwspxlXIkPGpm2SHDX68OnLn5LN/RbdVJ2AU5D2Peq0uPLg6Y+7bRqke
-	 366uBrF7hmSgSEH6qFc/BqarsMwwgWswvHUDP+hl8+A/ZhyY+zJNtYc8N0QdvwW5uHc5+
-	 nEnX1GxrMH8Z38lvf0mX2f7mIfl5HMvHUXX7SUdmttLJKE/tBh4Lt1z0PLoiOt6on63Le
-	 AGFn5sLSVFBsQ+pwM3upjPYkwe1czWF0OBkQLsO9MarsiMjCXdycwRJ5QMLG1ddpjlg==
+	t=1796233807;
+	b=AaiKAHrDGfjRK8XZ/+d0gnF/Xg/cwZCqANlYkgciqjVjvebwwvK+PCtpjnIvb3x0xCYk
+	 9hu+J0be6cqUvOegby3KYaasHu9wrFWPLvXiT0PhT5iyGRoAiPINvoEQaSh5Mdg7zKi8q
+	 PF2KC9aZjv7N77pSTfvcHj+3jMV5VeH2gLOOcpWVDZWBpNyhTvdHicpo59e9wsc0c4deN
+	 2AVqSg2auB8ozsSBkkKDiAKNQFTCgJbfapaFxs4PsPlj7N3qsbzwO4JK2+4FMnsuDfpk5
+	 dXRNvb9TSLR+HRoMTwjbtd+8W2Zq15SC0s09wTHDB1ONN74FSoBmfFhJjGTyz4sC12Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233533;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=sZEhftUM2VtIsROk4ESl7OxnQJN4P1xpgSgw+jX0c30=;
-	b=A8rhVj+0zQdvUJ2Xurkr500klC3C21d574rAKutSlbYCuLhH4oHpMkx9OYb/tfQqFPp7
-	 wrgpPmneVDaeBQmkqnfTruA1uWP0LORQpcbroCQjUeNdE6H9IIqijxYn1PkR3dE9SWUkr
-	 WhJNzXUwVfNwTyljfFMoA1v58NJR+xjRmflSzSMiP8Rla5OZlVEkz18kqwK6WAwXpPSCR
-	 DGa70uRyDQjCUCzPU5AjzFCLk88tcvBZORA8YTf7l4L6u2EPY4vuITqLg/T/K5Ni7f3Mk
-	 6zdxRH+A1Ig9L+WQO0fvKLUzv8Uip2kP82So2dPWiEJdfP4R6K/wQ25AvRceMLPuRPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233807;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=pXMEptBKrfC+vfLwXocXt734WQ/51jDjWfNRalC7pQU=;
+	b=hzGR1OSMGPf3rhp7l97dlu0wFyYrztIwLl95G6zuhAG3YKkjr3qQMtEYPaxi246VXgWP
+	 HUHKWmT27WdXEL+LdDnl9fOB9mSvmw7ZMR6F2qpXBnBQwKtJApswXqe9/anvOe4ECcYPZ
+	 M51AMDq4SfqQccUFyH3CncPrd9ARjn8uNWKWKa8Vx6qA5BONioG4CzS9Drl5gYrxdCwkp
+	 qvTSfTqsS8kkNQL3a/wqC0HgMiT6dQ7lSDjnQx+ADENqB5C1EqGxCR/eHNh48xQ/siuU6
+	 rQ847/2jLeksCPI5lOlTuL8mxtPeP+c+6IWCLCakI9ZZES+qSh66ElAOzR5XIYE4uQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfUl0sfV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HltYlvkU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2105A606A697
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 17:45:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74FEF606A322;
+	Wed,  2 Dec 2026 17:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfUl0sfV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E851F00893;
-	Wed,  2 Dec 2026 17:45:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HltYlvkU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00E1D1F00893;
+	Wed,  2 Dec 2026 17:50:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796233533;
-	bh=sZEhftUM2VtIsROk4ESl7OxnQJN4P1xpgSgw+jX0c30=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hfUl0sfVDV0PPmc+H29nVcsYA52XqelN1xfOs+XVrMOwt8KtkMeCf7q78Wi6CnsmD
-	 +y6K7vKa4LDSpkkJy0DpPSr3pb2g7zEQkqWHX2v6r0UPVq6gYUjhGoWO8ZQp1Jtx8B
-	 nLlBAzxq9CT1Fy1OWu0I1aWm9+UaUACun9bQN9zhv9Q/i+V/Fgg0rMA0VLRdJia7zM
-	 LXub8iA/odRsdtQTCRUVILpvWczE99T9xca3ZDvmnY2ZI0R7dWI2ZOdv4/7q9e3+3m
-	 IHEh7fgBnQq6f0HAf1DTbkVAm0bi+JXP1rHuZPTrI11Kc7zna8mKuxWilFNPNZir8P
-	 BojkI59CpT9+w==
-From: Nathan Chancellor <nathan@kernel.org>
-To: gregkh@linuxfoundation.org,
-	stable@vger.kernel.org
-Cc: kuba@kernel.org,
-	matttbe@kernel.org,
-	Nathan Chancellor <nathan@kernel.org>
-Subject: [PATCH 6.6.y / 6.1.y] mptcp: Avoid unsequenced accesses to jiffies in mptcp_reset_tout_timer()
-Date: Wed,  2 Dec 2026 10:44:50 -0700
-Message-ID: <20261202174449.2109291-2-nathan@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2026120202-autopilot-december-2be2@gregkh>
-References: <2026120202-autopilot-december-2be2@gregkh>
+	s=k20260515; t=1796233807;
+	bh=pXMEptBKrfC+vfLwXocXt734WQ/51jDjWfNRalC7pQU=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=HltYlvkUp1rayqCdJ9tl8EsdDTP5E/Pwy87OQda1+IFd1ycJmiy2XqvR/2EHS5WYy
+	 cuk9kWbB8MLRlvVy/RNzviwQ1a97/bxi16LhhGY5mmg/OwNOm6IgiQunNj4jrz9Ma5
+	 EfK018rtXlf5eK9hciF5X3VPrC4uWd/tyyAe3Km/YUe81+fz8kw6c02CCAIGz8aDIw
+	 BxBH+YBwqZJUfpbvxZ20j0xKvcHnd8wpajdLVktG5GyTFEV9DIcelP2OPTp3w1Oom9
+	 xjObEJOI5snWRqX1xcWnPBbihZ5j6PDq0iNBZx8tn+ZkgDtzhrxMkQ3c+iqwcc0OpH
+	 Wvp3PgAXuAJ8Q==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB9A43808236;
+	Wed,  2 Dec 2026 17:50:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,55 +54,48 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v2 1/3] Bluetooth: btintel_pcie: Add yoyo configuration
+ for
+ trigger tlv
+From: patchwork-bot+bluetooth@kernel.org
+Message-Id: 
+ <179623380575.2098082.7121855335681830045.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 17:50:05 +0000
+References: <20261202113103.69237-1-ajay.k.v@intel.com>
+In-Reply-To: <20261202113103.69237-1-ajay.k.v@intel.com>
+To: Ajay KV <ajay.k.v@intel.com>
+Cc: linux-bluetooth@vger.kernel.org, chandrashekar.devegowda@intel.com,
+ kiran.k@intel.com, linux-kernel@vger.kernel.org, luiz.dentz@gmail.com,
+ marcel@holtmann.org, stable@vger.kernel.org,
+ chethan.tumkur.narayan@intel.com, lakshmipathi.k@intel.com
 
-commit 728a2abd15a767f662a44030931ea7b2959b4e88 upstream.
+Hello:
 
-After a recent improvement in clang to warn on unsequenced accesses to
-volatile variables [1], an instance appears in mptcp_reset_tout_timer(),
-which can break the build with CONFIG_WERROR=y / W=e:
+This series was applied to bluetooth/bluetooth-next.git (master)
+by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-  net/mptcp/protocol.c:3044:20: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
-   3044 |                         tcp_jiffies32 + jiffies + mptcp_close_timeout(sk);
-        |                         ~~~~~~~~~~~~~   ^
+On Wed,  2 Dec 2026 13:31:01 +0200 you wrote:
+> This patch enables TLV-based debug configuration for Trigger TLV
+> Type.
+> 
+> A Trigger TLV binds a timepoint to a 64-bit bitmask of debug region
+> IDs. It collects nothing by itself: it records which regions a dump
+> should contain when the matching timepoint is reached. Looking the
+> trigger up and acting on its region mask is done by a later patch.
+> 
+> [...]
 
-Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
-6.5.2, unsequenced side effects on the same scalar object are undefined
-behavior. Per C11 6.5.3, unless otherwise specified, side effects and
-value computations of subexpressions are unsequenced within expressions.
+Here is the summary with links:
+  - [v2,1/3] Bluetooth: btintel_pcie: Add yoyo configuration for trigger tlv
+    https://git.kernel.org/bluetooth/bluetooth-next/c/2380d118c38e
+  - [v2,2/3] Bluetooth: btintel_pcie: Collect dump regions from yoyo region TLVs
+    https://git.kernel.org/bluetooth/bluetooth-next/c/b7e5315f30f0
+  - [v2,3/3] Bluetooth: btintel_pcie: Dispatch yoyo triggers at timepoints
+    https://git.kernel.org/bluetooth/bluetooth-next/c/738af1958d2e
 
-Add an explicit sequence point by splitting the addition expression in
-half, eliminating the undefined behavior and clearing up the warning.
-
-Cc: stable@vger.kernel.org
-Fixes: 76a13b315709 ("mptcp: invoke MP_FAIL response when needed")
-Closes: https://github.com/ClangBuiltLinux/linux/issues/2193
-Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261114-mptcp-wunsequenced-v1-1-707a73a6c172@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[nathan: Fix conflict in older trees]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
----
- net/mptcp/protocol.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index d2ffd3b46de2..f742c89eab88 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -2803,7 +2803,8 @@ void mptcp_reset_tout_timer(struct mptcp_sock *msk, unsigned long fail_tout)
- 		return;
- 
- 	close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
--			tcp_jiffies32 + jiffies + TCP_TIMEWAIT_LEN;
-+			tcp_jiffies32;
-+	close_timeout += jiffies + TCP_TIMEWAIT_LEN;
- 
- 	/* the close timeout takes precedence on the fail one, and here at least one of
- 	 * them is active
-
-base-commit: e2bb30811e063ce0db964484357973b855b06572
+You are awesome, thank you!
 -- 
-2.56.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
