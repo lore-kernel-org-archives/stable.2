@@ -1,78 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796183146;
-	b=YrjadLLcCJQ/3nMKcUfCqOU+/PSOig5Eoc8kJ3TjHePSHNdn6pKwCSyi/OgLLXrsVi6t
-	 zrjy5Sm4boOeSt+RglMTkUMkLs2ZqqoWEtijbQD3BCf/SZRotFkjK6G5IbKfEY81OB5tC
-	 z3hSlurzmHGhvH3sPHaW6HSoHqJpkYNX7nJsZnSgc2D4jyVtdIKzax67z7ChqvqqSk6D1
-	 6WxIv7/O8YF9+3LHGQNODLSQp8HI9eemI7cY/LiYR98XC8my0BDWNXq1JiGYuOUROO3tm
-	 vWSYnXwPramduYMGKjIrmMbvQwu8YvS2XxZBgxGo+l0KFyuAAEuig3kWcQLS57eDNow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183146;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zKjHzUtNhuxk/BMwE/IBsZ3hs61DJjRAs7wFkzicb/U=;
-	b=dwA0BejlD4MIm5+7EIGmsxg1Uv9EqfANJ53bz0Jmmg51gyahEEtdI0O7GTg0OHf75ApZ
-	 2eDr853tV/ZlmceCi0F2izYIXmjd6Xsj6pDpJqvVGmEugcNXF+ZUIqF8Ce0qSZ2E1JSTP
-	 VFTZ/EG+Nf2Hz2I580SNzrUMk9emVFshiwL3gPcNztKHr3EtWecpX9qiNAYUgMRZyEjiE
-	 12MErjB7zTuUgN2B0icNkS/SB5nhizDO936QutIDIhtpeOgaBvAAExzlumdRADx1Lwsd7
-	 dq0h1lSQiBCjtW8juRFoHx2NpdLzdJ6KNYBK8BUOcrH1iZ1HaDSAfqCIXiXCLHZMJLg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6myc+4c;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F412606A325;
-	Wed,  2 Dec 2026 03:45:46 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6myc+4c
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796183146;
-	b=W8PBj7g2aW4IRV/cpZqf+A4P3Q3q9Wx4RNQE/Tjwq3ouJdvN7uIBGYoje/3p5I/LFfpN
-	 hECaveL6OWw71pJn6nDyQuAjBRKwF1g8uBcdJQcwJLVao5n4Dlty2c2tAPshp33bPQ3HB
-	 vTcyxsHW0yA3fwHkVhnfk5ZTgEKksXW0gKYN/CqT+iYzTPvt1tsoizaFPBN5F7eAK9uKV
-	 mG7ZC4+9OrPfp3zc1Vvk4186wGUIwM1fAd0AW1oFZj1EnRb//hksmp+Hxk3FeoUfU8icD
-	 0oixCc3I1alVRQ3qt/3YzlsvEPgq9S9mYP0qGv5kkKG+9s46yOkzurtqSHeF+52vIqQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796183146;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zKjHzUtNhuxk/BMwE/IBsZ3hs61DJjRAs7wFkzicb/U=;
-	b=Y8zHpJGwxxNizA7pxGWG21xrUJ19NI23yJMDbrwiYlxSXhnMljYDoggQqgfdWWtK+lK1
-	 5CjygSPArr72FW9orUueQvPD6TQ/6KeNDdfJOU7ugb8U6rj3qvulT6wSon6FciJbmHjNb
-	 oxinwdtyny5fFNHY9/q4h0lrxuHuIpq3GPjw0bP/q0fAMeGIv+L3hK924aN0mOyubeEpW
-	 qMuSBRG8P1zfOTbyFIWkOIOxeeRvIKN3qAKIBxhUqRdKq3SODAhbMkA+wGM8TsuWFNW1M
-	 cfAaYVDr3hsFcypEVxJoLn8KUSMGhB2ix7GPoQUhtYJC/1hwNJfFJ6uRJ1sLwZdsqvA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796183249;
+	b=OoXZ1qcVcs61bJKVBJgmgjt+uRkV9zkmOwBY6qrIQQOco9O7cY4G+54b+RrCz75crWez
+	 /BYgtbq7bPGUmPeVHWsDvhZh5nUeEix0ogrVEMuAVIRCtg0140hjta/YLbi5JEz0nS7zz
+	 ameArQNWkfuNbXQMkg/YbqjPgEfKMgPtWx36iI+pmdBNBqKp4gl5AZVOi5GroDUPK06Xk
+	 tv6cqYVF6rghuCFNK0SWFyM/3gJX9gJLDpTMPyTlXYidXW3YEoKZVvbfueJiLaLmMsFi1
+	 j1Z9Vvv7xp9TqEsNjR4aQFoK145vzwS3M86SLeeUwZPrAWK64mFeXNB7DQ8x9kdZxUQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183249;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MZifnDoR4kRQeDPUAPoWCwvtNrtyXqzleBkEmnnZ2p8=;
+	b=cZFzHN3/NxwuruPERg2xkmciNerdMWY7TBIceJn7vL3Y7mFztO1f79y0FDVzH2DKcV9y
+	 p9UYRCUpxwt0fBENYYOsEJmZ6T86MvgQARWHX6inIjOT6oTMgmu8DOWSR88gm5LCTY0tr
+	 KSQP9kRNxBO5oVRq5gVt+9XHu5G4psKhVvWk3eSi2ZhLBX+I0Z22m6/9g01Inhx7qN1uR
+	 hunl+p0bZM2hv2zL9gNNtPgCUnxrKGuZ/+z2+n4wnpGau/PZaSPnd+hyqvg7P3m2gEZLQ
+	 PNc+O+ufVmGsb3I0PkXVjEFfJTv9EY/HdU+PC2r/rw5ViSOlc7ysIBQknGapwS+EmpA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dDJ+1We1;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E342C1F0089A;
-	Wed,  2 Dec 2026 03:45:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796183146;
-	bh=zKjHzUtNhuxk/BMwE/IBsZ3hs61DJjRAs7wFkzicb/U=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=U6myc+4cmJ/YpyA1KF9RWKMbjIg0GfsbiiJzXYcLplYe75wvLjqC6RQI+a3yqGAml
-	 fenMkuJOqgKfjr+gt1UeJ34blrWkyRp/qHePpDzfTc9KTmlwKjNWLiCYiDs/28DnUm
-	 OwfIUcUdHvHZG9DFwPlT7BE/YFvZ8w4tVJIDcdzZLu0OJkSrEp+yRAW/PpETlvYe3a
-	 n4uKyIHhqrsBNQ4LJMOyM6iAACY4zyT0P3DLWnuurdGj7gOHsdkXB9RgQXaIy28LBD
-	 SoibJRaDum/Lu+frtVem0n+7KTqtLMSfYD8cfDhLxE6E4GTBW6aOyIHkqLqc9nQAyG
-	 lPI68eChZRPeA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5F9AD4F237;
-	Wed,  2 Dec 2026 03:45:40 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Tue, 01 Dec 2026 21:45:40 -0600
-Subject: [PATCH v2] fbdev: cirrusfb: Fix overflow in the video memory check
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ABA8606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 03:47:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ABA8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dDJ+1We1
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b58d6f67a5so6282981b3a.2
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 19:47:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796183248; x=1796788048; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MZifnDoR4kRQeDPUAPoWCwvtNrtyXqzleBkEmnnZ2p8=;
+        b=dDJ+1We19MMZ/5W64O7B20XtfMupya96tBwRcVpmRbXxQMTEuD2gzVQ5M/PJY8kBBf
+         wHuVOOD9jTjdBdGymjy4ACGHFUYIvuvmv+DL3Gpq0RXMmRe9WXi6kCZzhV5roCxyIJwx
+         tN6r5Ktr+T30kdsz4vxwtnjzgIL0gCQds++ohWypn2CGUNlcI86ylWbyio9W2bM4SXCu
+         Lc4+oeCRdaPrMs/E+O3b9zWWLjVyWzpo0IwQEqOfusgSP8wa5x1pIkHUuITzn/C6+Squ
+         GHKMKt9r0nd2HMPJNgZp232DO8amK5TycZMHSqpXIynfRaMO+VecmDNcEPJhfx8E6TXU
+         uKYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796183248; x=1796788048;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MZifnDoR4kRQeDPUAPoWCwvtNrtyXqzleBkEmnnZ2p8=;
+        b=fiUN3ARc1B/xj6HAfxT7yBQ8Q8xP/fTlrMVeuROyZ8ITRx929a1eAf5+33uQSJ9EPu
+         fYQKsESALad8fAb+rFSFWq3PHqUJ77cfzN66xHkiL6fnkUcYiqIt/PzL2mY1cbEBISx+
+         04wqMJFriqx2eybApfNv/tr5w/8o9gONICBmvL2sCfoNA3ALgatVtB+r3CyBcE2H6yYE
+         n/r2TZve5x+TJTbe/Ui2VHeJk1pPS6ndOkQpfX78BkBqwVDVBHEoYd+1qCE1oYtvn4SJ
+         +rdtHM14jWvjRqMT3IcvHSIj/C0813Io0whpJQ1hOYR0Mh8BSy1adnMxPk37rDnmrgf+
+         VFEQ==
+X-Forwarded-Encrypted: i=1; AL+hErFxTvy9SgGmaWk4BlXdl3uzaxLEhLuRw0p5P/RWyjNUSjQR5CW1OYo9GmvpwhV3oUo42wxEhmM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8abtJ+LEP5byiH/UJN6SIUhJv/i1Ll2gY04ygGJyKT9iE16o9n
+	nXUUl9dpDU32mabSSVAIPHfxzGw81eg71EjWHtVnuKIS8XD0v7Zx+pw3
+X-Gm-Gg: AZFdTZdDxNUY80mcn4vO8PROd0N0ppkTja8snF4yYoTnI1GozofOh650KfMxkPHFxDd
+	x/lXZzQ6d5LFUxRTEiUCviu2UPUBHJu+3xhauoCUd6SP1wIuhWmegsrP2g4UD6NknZ6LOhX/g16
+	zZYT5WDecFwMECEuH8/Vu5eOcNuChmlwPyoJ6+d0viaK6EJ3A6ZcYEhqcTA63O6zegXa8gS6872
+	1hHvsbna5XPefupOPQ9QlokBr+KkjhIXQdl7VM6uCuo54XS2SsOVeT7fLOIdehK72U/s6KbwCGa
+	6gkWElfkd/DhxIwRnBrAWHtBrEkHi6jV/RYbZv5WW34xuRIxC/q569c8/wng1IpOwIJ9hGS0Zuz
+	4L65JE0MF35OD1LaGDfg8NZGZLBAmkvaqmrDztFiA32ESiKo7SwJ8m9a87Hu/5yC2iyP8rgahwf
+	+KJuPK4d0Gbr/YrhYX5ow1tfmkv6uvmEoyiJtATVrna6uMgtohleL+TgrXPVqKNoHe6SeN01R1C
+	Zio5wuGXEBq0sKELNLiiCoMfjvbuOFOmzxHYXYhE6+MpobZvIhXiyKFA8yd1nHxNrzSFAg7vMXO
+	v1kqUxCftOP4KE4=
+X-Received: by 2002:a05:6a00:39a3:b0:8a0:59d2:7d41 with SMTP id d2e1a72fcca58-8c87dcdf45cmr40024581b3a.56.1796183248422;
+        Tue, 01 Dec 2026 19:47:28 -0800 (PST)
+Received: from dell ([58.246.183.50])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8d329855224sm9133009b3a.38.2026.12.01.19.47.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 19:47:28 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] iio: trigger: loop: fix use-after-free on configfs removal
+Date: Wed,  2 Dec 2026 11:47:18 +0800
+Message-ID: <20261202034718.2917551-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,134 +98,177 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-c4-n053-v2-1-e18ac50a32cf@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAGOUD2sC/2WNQQ6CMBREr0L+2pq2gBRX3sOwqO1HviEtaaHRE
- O5uwaWZ1UvezKwQMRBGuBYrBEwUybsM8lSAGbR7IiObGSSXFyGEZKZijtclk02rtLKKy1ZDtqe
- APb2PpXv347g8Xmjmvb4bA8XZh89xlcTu/a8mwXKwqrFv6pJX5kbjSM5TPKNdoNu27Qv0qf29s
- wAAAA==
-X-Change-ID: 20261112-c4-n053-2798a8d8029a
-To: Helge Deller <deller@gmx.de>
-Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Krzysztof Helt <krzysztof.h1@wp.pl>, 
- Andrew Morton <akpm@linux-foundation.org>, stable@vger.kernel.org, 
- Zijie Zhao <zijie4@illinois.edu>, Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796183140; l=4627;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=GP8rfyilCv/Jq6gP4gNVpBBKvDVaQb2EoN2cbSAXEko=;
- b=ClCKsH0FquEGidipy7anFU5zZLmxNvoYINj36+7vwOrJCO+CWdbJ35He1B8NoePyrE60ZeLaB
- LQYJA6/sdBdC0OrkkX7MCgb7ea9cp8d1YiOKXN5HNMAJbPQotNAuBT7
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Weidong Wang <weidongw@illinois.edu>
+Removing a tight-loop trigger directory via configfs while an IIO
+consumer still holds a reference to its iio_trigger frees iio_loop_info
+underneath the consumer:
 
-cirrusfb_check_var() raises xres_virtual to xres and then checks
-xres_virtual * yres_virtual against the video memory in 32-bit
-arithmetic. fb_set_var() checks the product for overflow, but only for
-the values passed in, before the driver raises xres_virtual. A mode with
-xres 65536, xres_virtual 640 and yres_virtual 65536 passes that check,
-becomes 65536 x 65536 here, and the product wraps to 0, so the mode is
-accepted on a 4 MiB card. The framebuffer console then draws far past
-the end of the video memory mapping.
+1. iio_trig_loop_probe() allocates struct iio_loop_info (embedding
+   struct iio_sw_trigger swt and storing struct task_struct *task) and
+   sets it as the trigger's drvdata.
+2. Attaching the trigger to a device's current_trigger acquires a
+   reference on struct iio_trigger via iio_trigger_get().
+3. rmdir on the configfs trigger directory invokes
+   iio_trig_loop_remove(), which calls iio_trigger_unregister() and
+   iio_trigger_free() (only dropping one device reference), then
+   configfs drops the last config_item reference and iio_loop_release()
+   frees iio_loop_info.  Any active loop kthread is also left running.
+4. Disabling or re-enabling the consumer's buffer calls
+   iio_loop_trigger_set_state(), which retrieves the freed
+   iio_loop_info via iio_trigger_get_drvdata() and reads or writes
+   loop_trig->task.
 
-Reject an xres_virtual above 16384 and a yres_virtual above 65536, which
-keeps the product below 2^30, and cap the yres_virtual the driver picks
-for -1 ("use highest possible virtual resolution") at the same limit.
-The yres_virtual limit is above 16384 because at 1 bpp a 4 MiB card
-holds 52428 lines of 640 pixels, which the driver picks today.
+On an x86_64 KASAN QEMU guest with commit 8fb20cdf9c86 applied,
+disabling the buffer after rmdir triggers:
 
-Found by an AI code review agent. Reproduced on x86_64 under QEMU with
--vga cirrus (GD5446, 4 MiB), KASAN and video=cirrusfb:noaccel: the mode
-above was accepted and fbcon faulted in cfb_imageblit(). With this patch
-it is rejected, and 1024x768x8 and 640x480x1 with yres_virtual -1
-(640x52428) are still accepted.
+  BUG: KASAN: slab-use-after-free in iio_loop_trigger_set_state+0x138/0x150
+  Read of size 8 at addr ffff888008b25a98 by task bash/336
+  Call Trace:
+   iio_loop_trigger_set_state+0x138/0x150
+   iio_trigger_detach_poll_func+0x23a/0x2d0
+   iio_disable_buffers+0x38e/0x490
+   __iio_update_buffers+0x1dfc/0x2470
+   enable_store+0x1c1/0x1f0
+  Allocated by task 344:
+   iio_trig_loop_probe+0x47/0x1d0
+   iio_sw_trigger_create+0x156/0x260
+   trigger_make_group+0x33/0x90
+   configfs_mkdir+0x521/0xe90
+  Freed by task 354:
+   kfree+0x154/0x420
+   config_item_cleanup+0x143/0x1e0
+   config_item_put+0x91/0xa0
+   configfs_rmdir+0x881/0xac0
 
-The reproducer, fix and changelog were drafted with AI assistance
-(Claude), then reviewed and tested by the submitter.
+Re-enabling the buffer afterwards also triggers a slab-use-after-free
+write of size 8 at iio_loop_trigger_set_state+0x149/0x150.
 
-Fixes: 09a2910e5464 ("cirrusfb: check_par fixes")
+Commit 8fb20cdf9c86 ("iio: trigger: free hrtimer and loop triggers on
+configfs release") moved kfree(trig_info) from iio_trig_loop_remove()
+to iio_loop_release(), fixing the plain mkdir/rmdir config_item UAF,
+but left the consumer-outlives-rmdir lifetime mismatch intact.
+
+Serialize iio_loop_trigger_set_state() and iio_trig_loop_remove() with a
+static mutex.  In iio_trig_loop_remove(), stop any running kthread
+after iio_trigger_unregister() and clear the trigger's drvdata to NULL
+before iio_trigger_free().  In iio_loop_trigger_set_state(), return 0 on
+disable or -ENODEV on enable once drvdata has been cleared.
+
+Discovered by manual code inspection following the sibling hrtimer
+trigger UAF report, with Gemini assisting in path verification, QEMU
+reproduction, and preparing this patch and changelog.
+
+Fixes: bc2e1126eccb ("iio:trigger: Experimental kthread tight loop trigger (thread only)")
 Cc: stable@vger.kernel.org
-Cc: Zijie Zhao <zijie4@illinois.edu>
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-Tested on v7.4-rc1 (05441d697f7f), x86_64, KASAN, QEMU/KVM -vga cirrus
-(GD5446, 4 MiB), video=cirrusfb:noaccel. FBIOPUT_VSCREENINFO:
+Sibling hrtimer trigger UAF report on lkml/linux-iio:
+  https://lore.kernel.org/lkml/20261201154946.904264-1-rongh7426@gmail.com/
 
-                                       unpatched           v2
-  65536x128x8, virtual 640x65536       accepted as         rejected
-                                       65536x65536, fbcon
-                                       faults, panic
-  640x480x1, yres_virtual -1           640x52428           640x52428
-  640x200x8, virtual 16384x200         accepted            accepted
-  640x200x8, virtual 16385x200         accepted            rejected
-  1024x768x8                           accepted            accepted
+Base: next-20261201 / fixes-togreg state of drivers/iio/trigger/iio-trig-loop.c
+(blob e6bea96cc565, i.e. 666539eecdf with 8fb20cdf9c86 applied).
 
-No KASAN/UBSAN reports with v2; checkpatch clean. The code is the same
-in linux-next. The reproducer is not attached (AI-found issue, see
-security-bugs.rst) and can be shared on request.
+Testing:
+- drivers/iio/trigger/iio-trig-loop.o compiled with W=1 on x86_64
+  (GCC 15.2.0, CONFIG_IIO_TIGHTLOOP_TRIGGER=y, CONFIG_KASAN=y) with
+  0 warnings and 0 errors.
+- On an x86_64 KASAN QEMU guest (iio_simple_dummy with buffer support),
+  before this fix rmdir of triggers/loop/t0 while a buffer held t0
+  followed by buffer disable/enable triggered KASAN slab-use-after-free
+  reads and writes in iio_loop_trigger_set_state().  With this fix,
+  the same sequence plus rmdir-before-enable, 10x create/bind/enable/
+  disable/unbind/rmdir cycles, and active kthread teardown checks
+  completed with 0 KASAN reports or warnings; post-rmdir buffer enable
+  returns -ENODEV cleanly.
 
-Changes in v2:
-- Bound xres_virtual (16384) and yres_virtual (65536) instead of doing
-  the multiplication in 64 bits, as suggested by Helge. yres_virtual
-  gets the higher limit so that 1 bpp modes that work today still do.
-- Cap the yres_virtual the driver picks for -1 at the same limit.
-- Fixes: 09a2910e5464, which added this check (pointed out by Sashiko).
-- Shorter changelog.
-- Link to v1: https://patch.msgid.link/20261112-c4-n053-v1-1-1e45ef75304c@illinois.edu
----
- drivers/video/fbdev/cirrusfb.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/iio/trigger/iio-trig-loop.c | 43 +++++++++++++++++++++++++----
+ 1 file changed, 37 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/video/fbdev/cirrusfb.c b/drivers/video/fbdev/cirrusfb.c
-index 2693b5cc053f..8e6fca3b2fed 100644
---- a/drivers/video/fbdev/cirrusfb.c
-+++ b/drivers/video/fbdev/cirrusfb.c
-@@ -527,6 +527,10 @@ static int cirrusfb_check_pixclock(struct fb_var_screeninfo *var,
- 	return 0;
- }
+diff --git a/drivers/iio/trigger/iio-trig-loop.c b/drivers/iio/trigger/iio-trig-loop.c
+index e6bea96cc56..661901ac95e 100644
+--- a/drivers/iio/trigger/iio-trig-loop.c
++++ b/drivers/iio/trigger/iio-trig-loop.c
+@@ -18,8 +18,10 @@
+  * element kfifo buffer.
+  */
  
-+/* keep xres_virtual * yres_virtual below 2^30 */
-+#define CIRRUSFB_MAX_XRES_VIRTUAL	16384
-+#define CIRRUSFB_MAX_YRES_VIRTUAL	65536
++#include <linux/cleanup.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/platform_device.h>
+ #include <linux/slab.h>
+ #include <linux/irq_work.h>
+@@ -35,6 +37,12 @@ struct iio_loop_info {
+ 	struct task_struct *task;
+ };
+ 
++/*
++ * Serializes set_trigger_state() and remove(): iio_loop_info may be freed on
++ * configfs release while a consumer still holds a reference to iio_trigger.
++ */
++static DEFINE_MUTEX(iio_loop_lock);
 +
- static int cirrusfb_check_var(struct fb_var_screeninfo *var,
- 			      struct fb_info *info)
+ static void iio_loop_release(struct config_item *item)
  {
-@@ -579,7 +583,8 @@ static int cirrusfb_check_var(struct fb_var_screeninfo *var,
- 		var->xres_virtual = var->xres;
- 	/* use highest possible virtual resolution */
- 	if (var->yres_virtual == -1) {
--		var->yres_virtual = pixels / var->xres_virtual;
-+		var->yres_virtual = min(pixels / var->xres_virtual,
-+					CIRRUSFB_MAX_YRES_VIRTUAL);
+ 	struct iio_sw_trigger *swt = to_iio_sw_trigger(item);
+@@ -66,18 +74,29 @@ static int iio_loop_thread(void *data)
  
- 		dev_info(info->device,
- 			 "virtual resolution set to maximum of %dx%d\n",
-@@ -588,7 +593,9 @@ static int cirrusfb_check_var(struct fb_var_screeninfo *var,
- 	if (var->yres_virtual < var->yres)
- 		var->yres_virtual = var->yres;
+ static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
+ {
+-	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
++	struct iio_loop_info *loop_trig;
++	struct task_struct *task;
++
++	guard(mutex)(&iio_loop_lock);
++
++	loop_trig = iio_trigger_get_drvdata(trig);
++	if (!loop_trig)
++		return state ? -ENODEV : 0;
  
--	if (var->xres_virtual * var->yres_virtual > pixels) {
-+	if (var->xres_virtual > CIRRUSFB_MAX_XRES_VIRTUAL ||
-+	    var->yres_virtual > CIRRUSFB_MAX_YRES_VIRTUAL ||
-+	    var->xres_virtual * var->yres_virtual > pixels) {
- 		dev_err(info->device, "mode %dx%dx%d rejected... "
- 		      "virtual resolution too high to fit into video memory!\n",
- 			var->xres_virtual, var->yres_virtual,
-
----
-base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
-change-id: 20261112-c4-n053-2798a8d8029a
-
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
-
+ 	if (state) {
+-		loop_trig->task = kthread_run(iio_loop_thread,
+-					      trig, trig->name);
+-		if (IS_ERR(loop_trig->task)) {
++		if (loop_trig->task)
++			return -EBUSY;
++
++		task = kthread_run(iio_loop_thread, trig, trig->name);
++		if (IS_ERR(task)) {
+ 			dev_err(&trig->dev,
+ 				"failed to create trigger loop thread\n");
+-			return PTR_ERR(loop_trig->task);
++			return PTR_ERR(task);
+ 		}
+-	} else {
++		loop_trig->task = task;
++	} else if (loop_trig->task) {
+ 		kthread_stop(loop_trig->task);
++		loop_trig->task = NULL;
+ 	}
+ 
+ 	return 0;
+@@ -123,7 +142,19 @@ static struct iio_sw_trigger *iio_trig_loop_probe(const char *name)
+ 
+ static int iio_trig_loop_remove(struct iio_sw_trigger *swt)
+ {
++	struct iio_loop_info *trig_info;
++
+ 	iio_trigger_unregister(swt->trigger);
++
++	scoped_guard(mutex, &iio_loop_lock) {
++		trig_info = iio_trigger_get_drvdata(swt->trigger);
++		if (trig_info && trig_info->task) {
++			kthread_stop(trig_info->task);
++			trig_info->task = NULL;
++		}
++		iio_trigger_set_drvdata(swt->trigger, NULL);
++	}
++
+ 	iio_trigger_free(swt->trigger);
+ 
+ 	return 0;
+-- 
+2.53.0
 
