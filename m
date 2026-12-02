@@ -1,83 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231222;
-	b=S3N+uOyoIt+X5xARZHmLcLS3zI0qzPU98nWihjxffDF4HbFmnk30Xdbx1bHIMaaFAV47
-	 hRO+9wC3Ue5nMkItEgee2lNptD8pXDaHVggWhvYKTM8YkBHu7ITZqicJZ/8cCvW/CUwjo
-	 /hYqVwlVarTFV+FzOl4FpkoWacLd6e4D8Ciyx+3UMLZ0zlhCrYbVFHSG8QZwP5XTJWfj4
-	 0oXI267O0jwDnha+tMS7WLMV5YbzTRyZe+zzXTVGEiaNDtZgl/9Xl4+twvfdeiIL7WZfl
-	 EFMd54SoSht79kQlCCjyH0JvcASp6sYs3bQ4SPg3iEkLIkSea5WSp/6fOhwDYPQG6kA==
+	t=1796231364;
+	b=bcjKwPmtufOtZG/tjVmNJJSPotKEZNZRwNWYPLjoeOY9bTbH7mbk+HmJ8N9Ru3KL8riI
+	 rnVFANb3poLx9+oYMgsDuZsIZEJGS4W0eSwkZVnMz1pvBy0vNjDTsMf+cHpQn6UgZmiru
+	 WZmDvGFeKfL7zp4TWmSAo49uKp2e0QPWm892oT/ch7HwBZvfOj6BIZhaSHoEWvQyDKh3y
+	 buVBm2bChB2sRyZbaVeZVsC+E6T6zR9ragByIivo91ZRrt+aA8iRlZu4gj1cyUIb3ToPU
+	 5mtP1i24p2QtR2clWZFjs+yoNG6utX+Xmfe9N2K6bXQWFCSYJ8j2tlXnZAv48B/zQbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231222;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ri+vZQBjFQV2WYKDY9tvxHaQ/50sVQ3GPtsbuR9cTSE=;
-	b=Mz3zccYbzrG3t9nRNV4d2WD8Pq4wyNq0rUdJIX74SF24WotET9iZ2fGbJ5Ym40Zg4LBG
-	 w6EcXXSCLmljwq8OF/f2KuhdseTYDmFdY79KrrItZe8NjoZp2QfvpOKHb5mF+hvRbt4db
-	 J7tWwygWeAMBnj2vEOSue27LlE5q563hi0IW6wYcWVpG6O2BOgKEtOmokaw/gjSOavmxV
-	 V5CQNElaUPxsO68Rem4Y01NwVTuyL2KqLGzJVhbReZ48IkPLsPeos8ktNnnL2suWBzka6
-	 yjSCtU3JYvjOa9NkEcVRkwO4nZpx+tqVxXE2xthc+FBd6Z8q59CXRTWZMJdaU8f2CdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231364;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JNxA2w/2CcQ9Ikd8+Bro/w4Ql/K+4f07VgdRL7wxK9o=;
+	b=qhOE6NcAuGHmLD/Jv7PCvdEBHkDt5FXVLQ1DtlMx/R4icRTUXYvOg7Vg1kCZBfZsbwU4
+	 He6xd1KoZvGwAyJp1oXZUnGT/khqtNHeSrrtWBmIORcImPhVpTUVO/lCsFym+B8IOxmOr
+	 90oFlOKHQJYzkgly+kcrKwfgh3CIZZdpIYGFtwKBzsaUFYU7UHOY4j006EHMbg7KngbQr
+	 eeTsxAHZ95HMUL40J53Xtjyq/Rvrv6hZ6EEKxeq+KS8PgM3LXEB0KDXaKW6YrNklGhxrt
+	 s8X8Yv/BnE7pzV+gGnfnyWsXeDrcmTT9upNyDLZ0VPAKxN3dgFsFmNU61WzcU4r3T7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mdh80h8c;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GkQK38Jr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E869606A329;
-	Wed,  2 Dec 2026 17:07:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E869606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E41606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 17:09:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Mdh80h8c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796231222; x=1827767222;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ri+vZQBjFQV2WYKDY9tvxHaQ/50sVQ3GPtsbuR9cTSE=;
-  b=Mdh80h8c7H+1TkuwX5di30cFV6u82F3oEV7Nlt4d1grOZdS6RdBglXen
-   Ee41QRGLI3hpiu3T5uuibAlghlg7IcnXX5dvO0OJqCJzW5bEOH7IwT6QZ
-   B6YpqP/ymDABb+vcVPkD7krKhGJzK5OBeou0dLdR6MZZA9jKIwqQOl2jt
-   zzf4X86xtIqI/PZCCJyrG8JOuCLragqt8Z/v0etrq68rr0DxNLzP9nqqM
-   XJphVmz/Z8i/nugrWpyZzYKVwid2mUSI79Jq3n0eyjY3K+4rIhWlbOrEJ
-   i7Sw7tAywPya1ZdEjKdGI7T51p+D8Mn67KgjL8Q7SCPIuA6C/cPapM2le
-   g==;
-X-CSE-ConnectionGUID: jL8Fji89S2y3Cvy9AzjH1Q==
-X-CSE-MsgGUID: bJIGi1ScQ1OSmWnq2LXkYA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5046522"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5046522"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 09:06:58 -0800
-X-CSE-ConnectionGUID: 4eKmLbgGTQGEdY4wRSysOA==
-X-CSE-MsgGUID: WoLlIDFiSlS3WL+yUeGLHg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13801520"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa002.fm.intel.com with ESMTP; 02 Dec 2026 09:06:54 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYnn8-00000001frx-2sKT;
-	Wed, 02 Dec 2026 17:06:50 +0000
-Date: Thu, 3 Dec 2026 01:06:08 +0800
-From: kernel test robot <lkp@intel.com>
-To: Kaho Jiang <kj2864@nyu.edu>, Ilya Dryomov <idryomov@gmail.com>,
-	Alex Markuze <amarkuze@redhat.com>, Xiubo Li <xiubo.li@clyso.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, co+408fcc361565713f@bugs.sh,
-	Kaho Jiang <kj2864@nyu.edu>
-Subject: Re: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS
- worker
-Message-ID: <20261203010135.A4ixKV92-lkp@intel.com>
-References: <20261202045041.130195-2-kj2864@nyu.edu>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GkQK38Jr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C6D31F000C1;
+	Wed,  2 Dec 2026 17:09:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796231363;
+	bh=JNxA2w/2CcQ9Ikd8+Bro/w4Ql/K+4f07VgdRL7wxK9o=;
+	h=Subject:To:Cc:From:Date;
+	b=GkQK38JrJpl6tNN+DCTId+CeVxOJyQSZMq4FWVwkytJ+a35BgFrbGxGcN3xnBlWS1
+	 LTIn6y+sGvmyHHnUuzlfMdQlpewNn8hBqAlzBj1LBpu9RgzAtmjnF8Eyxco+N1ggAg
+	 93QEcWOYHP1oQlvR+PrwE79R5OAYO0XHSDL5YNH8=
+Subject: FAILED: patch "[PATCH] ocfs2: fix kernel BUG in ocfs2_page_mkwrite() when write_end" failed to apply to 6.6-stable tree
+To: zhiyuanzhang912@gmail.com,akpm@linux-foundation.org,heming.zhao@suse.com,jlbec@evilplan.org,joseph.qi@linux.alibaba.com,mark@fasheh.com,stable@vger.kernel.org,syzbot+42984127d45ad96219de@syzkaller.appspotmail.com,vicky.yangwenfang@huawei.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 02 Dec 2026 17:29:47 +0100
+Message-ID: <2026120247-upload-whole-d8f1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,295 +51,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202045041.130195-2-kj2864@nyu.edu>
-
-Hi Kaho,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on ceph-client/testing]
-[cannot apply to ceph-client/for-linus linus/master v7.4-rc5 next-20261130]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Kaho-Jiang/ceph-defer-the-blocklist-and-fence-off-the-MDS-worker/20261201-235041
-base:   https://github.com/ceph/ceph-client.git testing
-patch link:    https://lore.kernel.org/r/20261202045041.130195-2-kj2864%40nyu.edu
-patch subject: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS worker
-config: loongarch-defconfig (https://download.01.org/0day-ci/archive/20261203/20261203010135.A4ixKV92-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project ed93dc8f7a98c7dfdbf6f203bf72e6e9a82cde3e)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203010135.A4ixKV92-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203010135.A4ixKV92-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
->> fs/ceph/mds_client.c:4377:59: error: invalid operands to binary expression ('struct inode_state_flags' and 'int')
-    4377 |         if (req->r_target_inode && (req->r_target_inode->i_state & I_NEW))
-         |                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^ ~~~~~
-   1 error generated.
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
 
-vim +4377 fs/ceph/mds_client.c
+The patch below does not apply to the 6.6-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-  4158	
-  4159	/*
-  4160	 * Handle mds reply.
-  4161	 *
-  4162	 * We take the session mutex and parse and process the reply immediately.
-  4163	 * This preserves the logical ordering of replies, capabilities, etc., sent
-  4164	 * by the MDS as they are applied to our local cache.
-  4165	 */
-  4166	static void handle_reply(struct ceph_mds_session *session, struct ceph_msg *msg)
-  4167	{
-  4168		struct ceph_mds_client *mdsc = session->s_mdsc;
-  4169		struct ceph_client *cl = mdsc->fsc->client;
-  4170		struct ceph_mds_request *req;
-  4171		struct ceph_mds_reply_head *head = msg->front.iov_base;
-  4172		struct ceph_mds_reply_info_parsed *rinfo;  /* parsed reply info */
-  4173		struct ceph_snap_realm *realm;
-  4174		unsigned int nofs_flags;
-  4175		struct dentry *lookup_dn;
-  4176		u64 tid;
-  4177		int err, result;
-  4178		int mds = session->s_mds;
-  4179		bool close_sessions = false;
-  4180	
-  4181		if (msg->front.iov_len < sizeof(*head)) {
-  4182			pr_err_client(cl, "got corrupt (short) reply\n");
-  4183			ceph_msg_dump(msg);
-  4184			return;
-  4185		}
-  4186	
-  4187		/* get request, session */
-  4188		tid = le64_to_cpu(msg->hdr.tid);
-  4189		mutex_lock(&mdsc->mutex);
-  4190		req = lookup_get_request(mdsc, tid);
-  4191		if (!req) {
-  4192			doutc(cl, "on unknown tid %llu\n", tid);
-  4193			mutex_unlock(&mdsc->mutex);
-  4194			return;
-  4195		}
-  4196		doutc(cl, "handle_reply %p\n", req);
-  4197	
-  4198		/* correct session? */
-  4199		if (req->r_session != session) {
-  4200			pr_err_client(cl, "got %llu on session mds%d not mds%d\n",
-  4201				      tid, session->s_mds,
-  4202				      req->r_session ? req->r_session->s_mds : -1);
-  4203			mutex_unlock(&mdsc->mutex);
-  4204			goto out;
-  4205		}
-  4206	
-  4207		/* dup? */
-  4208		if ((test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags) && !head->safe) ||
-  4209		    (test_bit(CEPH_MDS_R_GOT_SAFE, &req->r_req_flags) && head->safe)) {
-  4210			pr_warn_client(cl, "got a dup %s reply on %llu from mds%d\n",
-  4211				       head->safe ? "safe" : "unsafe", tid, mds);
-  4212			mutex_unlock(&mdsc->mutex);
-  4213			goto out;
-  4214		}
-  4215		if (test_bit(CEPH_MDS_R_GOT_SAFE, &req->r_req_flags)) {
-  4216			pr_warn_client(cl, "got unsafe after safe on %llu from mds%d\n",
-  4217				       tid, mds);
-  4218			mutex_unlock(&mdsc->mutex);
-  4219			goto out;
-  4220		}
-  4221	
-  4222		result = le32_to_cpu(head->result);
-  4223	
-  4224		if (head->safe) {
-  4225			set_bit(CEPH_MDS_R_GOT_SAFE, &req->r_req_flags);
-  4226			__unregister_request(mdsc, req);
-  4227	
-  4228			/* last request during umount? */
-  4229			if (mdsc->stopping && !__get_oldest_req(mdsc))
-  4230				complete_all(&mdsc->safe_umount_waiters);
-  4231	
-  4232			if (test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags)) {
-  4233				/*
-  4234				 * We already handled the unsafe response, now do the
-  4235				 * cleanup.  No need to examine the response; the MDS
-  4236				 * doesn't include any result info in the safe
-  4237				 * response.  And even if it did, there is nothing
-  4238				 * useful we could do with a revised return value.
-  4239				 */
-  4240				doutc(cl, "got safe reply %llu, mds%d\n", tid, mds);
-  4241	
-  4242				mutex_unlock(&mdsc->mutex);
-  4243				goto out;
-  4244			}
-  4245		} else {
-  4246			set_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags);
-  4247			list_add_tail(&req->r_unsafe_item, &req->r_session->s_unsafe);
-  4248		}
-  4249	
-  4250		/*
-  4251		 * Now that all mutex-protected state has been updated above
-  4252		 * (the request has been unregistered or added to the
-  4253		 * session's unsafe list), we can unlock it.
-  4254		 */
-  4255		mutex_unlock(&mdsc->mutex);
-  4256	
-  4257		doutc(cl, "tid %lld result %d\n", tid, result);
-  4258		if (test_bit(CEPHFS_FEATURE_REPLY_ENCODING, &session->s_features))
-  4259			err = parse_reply_info(session, msg, req, (u64)-1);
-  4260		else
-  4261			err = parse_reply_info(session, msg, req,
-  4262					       session->s_con.peer_features);
-  4263	
-  4264		/* Must find target inode outside of mutexes to avoid deadlocks */
-  4265		rinfo = &req->r_reply_info;
-  4266		if ((err >= 0) && rinfo->head->is_target) {
-  4267			struct inode *in = xchg(&req->r_new_inode, NULL);
-  4268			struct ceph_vino tvino = {
-  4269				.ino  = le64_to_cpu(rinfo->targeti.in->ino),
-  4270				.snap = le64_to_cpu(rinfo->targeti.in->snapid)
-  4271			};
-  4272	
-  4273			/*
-  4274			 * If we ended up opening an existing inode, discard
-  4275			 * r_new_inode
-  4276			 */
-  4277			if (req->r_op == CEPH_MDS_OP_CREATE &&
-  4278			    !req->r_reply_info.has_create_ino) {
-  4279				/* This should never happen on an async create */
-  4280				WARN_ON_ONCE(req->r_deleg_ino);
-  4281				iput(in);
-  4282				in = NULL;
-  4283			}
-  4284	
-  4285			in = ceph_get_inode(mdsc->fsc->sb, tvino, in);
-  4286			if (IS_ERR(in)) {
-  4287				err = PTR_ERR(in);
-  4288				mutex_lock(&session->s_mutex);
-  4289				goto out_err;
-  4290			}
-  4291			req->r_target_inode = in;
-  4292			ceph_inode_set_subvolume(in, rinfo->targeti.subvolume_id);
-  4293		}
-  4294	
-  4295		mutex_lock(&session->s_mutex);
-  4296		if (err < 0) {
-  4297			pr_err_client(cl, "got corrupt reply mds%d(tid:%lld)\n",
-  4298				      mds, tid);
-  4299			ceph_msg_dump(msg);
-  4300			goto out_err;
-  4301		}
-  4302	
-  4303		/* snap trace */
-  4304		realm = NULL;
-  4305		if (rinfo->snapblob_len) {
-  4306			down_write(&mdsc->snap_rwsem);
-  4307			err = ceph_update_snap_trace(mdsc, rinfo->snapblob,
-  4308					rinfo->snapblob + rinfo->snapblob_len,
-  4309					le32_to_cpu(head->op) == CEPH_MDS_OP_RMSNAP,
-  4310					&realm);
-  4311			if (err) {
-  4312				up_write(&mdsc->snap_rwsem);
-  4313				close_sessions = true;
-  4314				if (err == -EIO)
-  4315					ceph_msg_dump(msg);
-  4316				goto out_err;
-  4317			}
-  4318			downgrade_write(&mdsc->snap_rwsem);
-  4319		} else {
-  4320			down_read(&mdsc->snap_rwsem);
-  4321		}
-  4322	
-  4323		/* insert trace into our cache */
-  4324		mutex_lock(&req->r_fill_mutex);
-  4325	
-  4326		/*
-  4327		 * ceph_fill_trace() may end the lookup of an in-lookup r_dentry
-  4328		 * (d_splice_alias()), which lockdep sees as releasing its
-  4329		 * DCACHE_PAR_LOOKUP lock: own it here meanwhile, see
-  4330		 * ceph_mdsc_do_request().  splice_dentry() may replace r_dentry.
-  4331		 */
-  4332		lookup_dn = NULL;
-  4333		if (test_bit(CEPH_MDS_R_LOOKUP_HANDOFF, &req->r_req_flags)) {
-  4334			lookup_dn = req->r_dentry;
-  4335			d_lookup_acquire(lookup_dn);
-  4336		}
-  4337	
-  4338		/* disable fs reclaim while we are using current->journal_info
-  4339		 * for our own purposes, or else shrinkers of other
-  4340		 * filesystems might dereference this pointer as a different
-  4341		 * type
-  4342		 */
-  4343		nofs_flags = memalloc_nofs_save();
-  4344	
-  4345		current->journal_info = req;
-  4346		err = ceph_fill_trace(mdsc->fsc->sb, req);
-  4347		if (err == 0) {
-  4348			if (result == 0 && (req->r_op == CEPH_MDS_OP_READDIR ||
-  4349					    req->r_op == CEPH_MDS_OP_LSSNAP))
-  4350				err = ceph_readdir_prepopulate(req, req->r_session);
-  4351		}
-  4352		current->journal_info = NULL;
-  4353		memalloc_nofs_restore(nofs_flags);
-  4354	
-  4355		if (lookup_dn)
-  4356			d_lookup_release(lookup_dn);
-  4357		mutex_unlock(&req->r_fill_mutex);
-  4358	
-  4359		up_read(&mdsc->snap_rwsem);
-  4360		if (realm)
-  4361			ceph_put_snap_realm(mdsc, realm);
-  4362	
-  4363		if (err == 0) {
-  4364			if (req->r_target_inode &&
-  4365			    test_bit(CEPH_MDS_R_GOT_UNSAFE, &req->r_req_flags)) {
-  4366				struct ceph_inode_info *ci =
-  4367					ceph_inode(req->r_target_inode);
-  4368				spin_lock(&ci->i_unsafe_lock);
-  4369				list_add_tail(&req->r_unsafe_target_item,
-  4370					      &ci->i_unsafe_iops);
-  4371				spin_unlock(&ci->i_unsafe_lock);
-  4372			}
-  4373	
-  4374			ceph_unreserve_caps(mdsc, &req->r_caps_reservation);
-  4375		}
-  4376	out_err:
-> 4377		if (req->r_target_inode && (req->r_target_inode->i_state & I_NEW))
-  4378			discard_new_inode(req->r_target_inode);
-  4379	
-  4380		mutex_lock(&mdsc->mutex);
-  4381		if (!test_bit(CEPH_MDS_R_ABORTED, &req->r_req_flags)) {
-  4382			if (err) {
-  4383				req->r_err = err;
-  4384			} else {
-  4385				req->r_reply =  ceph_msg_get(msg);
-  4386				set_bit(CEPH_MDS_R_GOT_RESULT, &req->r_req_flags);
-  4387			}
-  4388		} else {
-  4389			doutc(cl, "reply arrived after request %lld was aborted\n", tid);
-  4390		}
-  4391		mutex_unlock(&mdsc->mutex);
-  4392	
-  4393		mutex_unlock(&session->s_mutex);
-  4394	
-  4395		/* kick calling process */
-  4396		complete_request(mdsc, req);
-  4397	
-  4398		ceph_update_metadata_metrics(&mdsc->metric, req->r_start_latency,
-  4399					     req->r_end_latency, err);
-  4400	out:
-  4401		ceph_mdsc_put_request(req);
-  4402	
-  4403		/* Defer closing the sessions after s_mutex lock being released */
-  4404		if (close_sessions)
-  4405			ceph_mdsc_schedule_snap_fence(mdsc);
-  4406		return;
-  4407	}
-  4408	
+To reproduce the conflict and resubmit, you may use the following commands:
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git checkout FETCH_HEAD
+git cherry-pick -x 5158f371faceb185235ba42882e67a840cfd7f48
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120247-upload-whole-d8f1@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 5158f371faceb185235ba42882e67a840cfd7f48 Mon Sep 17 00:00:00 2001
+From: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
+Date: Wed, 11 Nov 2026 02:34:44 +0000
+Subject: [PATCH] ocfs2: fix kernel BUG in ocfs2_page_mkwrite() when write_end
+ fails
+
+syzbot reported a kernel BUG in the ocfs2 write fault path:
+
+  (syz.0.17,5578,0):ocfs2_write_end_nolock:1945 ERROR: status = -30
+  kernel BUG at fs/ocfs2/mmap.c:106!
+  Call Trace:
+   do_page_mkwrite+0x147/0x310 mm/memory.c:3879
+   do_shared_fault mm/memory.c:6145 [inline]
+   handle_mm_fault+0x1a53/0x3750 mm/memory.c:6943
+
+__ocfs2_page_mkwrite() calls ocfs2_write_begin_nolock() and then
+ocfs2_write_end_nolock(), and uses BUG_ON() to assert that the latter
+returns the full length.  But ocfs2_write_end_nolock() can fail: since
+commit 7f27ec978b0e ("ocfs2: call ocfs2_journal_access_di() before
+ocfs2_journal_dirty() in ocfs2_write_end_nolock()") it gets journal
+access to the inode buffer again, because the handle may have been
+restarted since ocfs2_write_begin_nolock().  That fails with -EROFS or
+-EIO once the journal has been aborted or jbd2 has seen write errors
+on the device.  The syzbot reproducer gets there by shrinking the
+backing loop device to zero with LOOP_SET_STATUS while writing to a
+shared file mapping.
+
+Handle the failure instead of crashing.  ocfs2_write_end_nolock()
+leaves the mmap folio locked, because ocfs2_unlock_folios() skips it
+when w_target_locked is set so that it can be returned with
+VM_FAULT_LOCKED, and do_page_mkwrite() does not unlock it either when
+->page_mkwrite() returns an error.  So unlock it and fail the fault;
+the faulting task gets SIGBUS, like for the other errors in this
+function.
+
+For an mmap write ocfs2_write_end_nolock() returns either len or a
+negative errno: inline data has already been converted to extents by
+ocfs2_write_begin_nolock(), and copied is equal to len.
+
+The BUG matters for local mounts, where the filesystem is expected to
+go read-only and keep running after a journal abort.  On clustered
+mounts ocfs2_abort() panics the node anyway as soon as it notices the
+aborted journal.
+
+Link: https://lore.kernel.org/20261111023444.22688-1-zhiyuanzhang912@gmail.com
+Fixes: 7f27ec978b0e ("ocfs2: call ocfs2_journal_access_di() before ocfs2_journal_dirty() in ocfs2_write_end_nolock()")
+Signed-off-by: Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: <syzbot+42984127d45ad96219de@syzkaller.appspotmail.com>
+Closes: https://syzkaller.appspot.com/bug?extid=42984127d45ad96219de
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Reviewed-by: Heming Zhao <heming.zhao@suse.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: yangwenfang <vicky.yangwenfang@huawei.com>
+Cc: <stable@vger.kernel.org>
+
+ fs/ocfs2/mmap.c |   12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/fs/ocfs2/mmap.c b/fs/ocfs2/mmap.c
+index 6c570157caf1..1c03f45e8965 100644
+--- a/fs/ocfs2/mmap.c
++++ b/fs/ocfs2/mmap.c
+@@ -103,7 +103,17 @@ static vm_fault_t __ocfs2_page_mkwrite(struct file *file,
+ 		goto out;
+ 	}
+ 	err = ocfs2_write_end_nolock(mapping, pos, len, len, fsdata);
+-	BUG_ON(err != len);
++	if (err != len) {
++		/*
++		 * ocfs2_write_end_nolock() keeps the mmap folio locked so
++		 * that it can be returned to the VM with VM_FAULT_LOCKED.
++		 * On failure nobody else will unlock it, so do it here.
++		 */
++		folio_unlock(locked_folio);
++		mlog_errno(err);
++		ret = vmf_error(err);
++		goto out;
++	}
+ 	ret = VM_FAULT_LOCKED;
+ out:
+ 	return ret;
+
