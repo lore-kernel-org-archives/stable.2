@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208884;
-	b=KKq5jPqithAc1DNKjyGenOZ18X/6YSHbDMPXp3r5/dQdwZ70w6VTbYV+Now1qfk8Mlgf
-	 E7aZzsmK5ucRPLKpzZFll0jVX21cjYuYhZhLgSO6HQa6FTs13xjcPS401qDKtnNtJH0aZ
-	 TxMBgI40MFO2YPYFYl7B7vx1+aZQb5fbq/6PiO0NK13FOIP61QWLmflKdXiEHTs+wsGHh
-	 mJ7Tk5LBjV/m8rdg2i5p89PQTr0Oycc4Fn/fcAODeKDKyPi8p29ZlcYQWYAKvjFjL9Arz
-	 WH8nMOy6KGDSF5LPArZ9VsZGA0Wh+n/x0wpdBU2x61phCGl3Q3+ePtw7ps6+60ON19w==
+	t=1796208886;
+	b=Cycf1A6k/2j6QAVcMI1Syb3zz8sed/XOx4kymaOBlj9G/ZRwtnxhhD3QMn3YhO/4Te0A
+	 TfarnhXv2EfzghaiPWx1/nNZMmdIL0I4i9fQiHl9XhlTdBPcVzl3J4OyeVoqnoZXh65Ga
+	 YUdgtNMICSkI72tQD/+LeAnuQnr4OKuMAywf3Jt/JYZPw2/g5D01TEKrL0zX2gIDYsX4/
+	 wG1cdcziI28lXqsmrDA+KaYSqf5xTOS4WNJWhDuxd7g2yug0wG9EowajU/X7sXINh86Lc
+	 EQxHpWAxtp1HMzFEEoeLl7GJCJcRERG1i8/L6YGUMmU1KazMl/ydGDNZQKV5/J1ENxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208886;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=75x6RF9Lol2Z0AAypAkmoV2vTZa5mxIWklC4nwzgqI0=;
-	b=s1LTxKkqeXq/SxqA99VdlYV965zFfN2f83Geu0qGmWn0cAqR2mDqIsntpBuQ5nURLp/8
-	 B1vPk9Vnpo0JfgN/nHwckTIB0iwqxKg8nxlADzPExJ6DgDPgmhLxsnWDJqkiTfox+BoAM
-	 6apm074ym3lUEJIN2UhGuhW/xI7S1gsB6wvONLD3T6w2pSDxvtIXStN0GfF3uwk0m387H
-	 30c85vlHF0/2dAjxeVv6mt3OAcfTmUefjndDwSe030MFUMyn2lzV+YvRMTL1LKH0TeCp+
-	 pAFOaa1dXQsS+M43jR2dqFXckBZkF+HFE3MNjSeTTfRPonIimDFMQN0ub1FkqrandOw==
+	bh=989Ery97qYuS14DPT0Ay1jmbvIMviFwDtW7tVurDioY=;
+	b=dtRmm9EWJVXuC5PYuS8XSjA/DVqdUlULkkSwzIyBhrhlqqeonkMdnxVtSN01j36GIRmh
+	 g8gzdrqQEyFUYXW5Cf7Cs9xla8wxtCTbUeQfIN1Lm4ynjpYI7Bm24sdeV06A/Iq6TwEuu
+	 St5qR0haxp8H3VRoxvhGD7KKfvkQAEdbdD44a3ViBKu51mTLcRUiKs90jAIHKVuYTJ2dv
+	 21Na2R35TnAqNke96ZSeOfsIqyfvclMtHh5Ds/P4sV/rxlkA4HBabagihXPEzz/cQMeAl
+	 nP8XMXdyO10pz7IKUBQXR7zyZAMZnd3eYjYdHk8yzaKEFxoJ9PUzyuo0ee8XMEwOL5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vSoue4IN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UpJwvhFy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F7D7606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:54:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5676E606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:54:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vSoue4IN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A26621F000C1;
-	Wed,  2 Dec 2026 10:54:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UpJwvhFy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FFFD1F000C1;
+	Wed,  2 Dec 2026 10:54:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796208883;
-	bh=75x6RF9Lol2Z0AAypAkmoV2vTZa5mxIWklC4nwzgqI0=;
+	s=korg; t=1796208886;
+	bh=989Ery97qYuS14DPT0Ay1jmbvIMviFwDtW7tVurDioY=;
 	h=Subject:To:Cc:From:Date;
-	b=vSoue4INDLaGlDFa6oDwxHKr9G6Nz2y/F/wdJTqnU2+Icp9jNZzXl4YBFkYwH4hVA
-	 qeX4NrlppLMHxMqm8nDMmiSth9t2h1V+H2aiXFAPV9YVFSl/HaBJI41iw66sNiLwSD
-	 quQOeDZFOgps753XuDpcbsmqvU/H8czDySdaW/Jk=
-Subject: FAILED: patch "[PATCH] drm/xe: Unwrap sync fences before adding them as job" failed to apply to 6.18-stable tree
+	b=UpJwvhFy+FvJj2mAjbrVkE2plrefHP1o8en+O2q4u7HMiwdSnw7TOOTBklxxMVphq
+	 aE1e0Y5cY0p4NibYbVPyrd4rvSdjNeaNvKVxv5kGpGmjsELuu8Wm6JbwkGrTlULqHy
+	 TxWTi6PnsOtw+QAs3ITvtXCVuxe/XJGUoGB+MSQ8=
+Subject: FAILED: patch "[PATCH] drm/xe: Unwrap sync fences before adding them as job" failed to apply to 6.12-stable tree
 To: junjia.chen@intel.com,airlied@redhat.com,matthew.brost@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 11:54:32 +0100
-Message-ID: <2026120232-quartet-sandlot-73e6@gregkh>
+Date: Wed, 02 Dec 2026 11:54:33 +0100
+Message-ID: <2026120233-consensus-unison-69ec@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x e2cdad51ec53dd0f48e7f767cc1390dec69d54d4
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120232-quartet-sandlot-73e6@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120233-consensus-unison-69ec@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
