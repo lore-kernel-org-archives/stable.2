@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209763;
-	b=zyShJ44Pn0jMbkePZjc4hffENeujNhRanE+HhWaKR3/kH7XDF99QraF/GEzR+DOjPNvV
-	 pJLhp2RtIMixU+btZmwiKaQBZVj1LrrG1S5DCb9weammfh1ktv+LMqayIMUvLqp6U8QrC
-	 Eq9mF+K7JRYN0Rbshx1Ylgb68or7VAA5+b/iJaq8OnDWZ/e5hvsBaiUlF7gI+AX7H2Pmd
-	 EtujRaM0+8xszRHQ/Mk6sHtPQXgZ+XwFAZFV7cWmCtRpiuMDziTmHP7nDrWkyI7F4myTo
-	 +0+6w3FVwHYeebaJoHRUeaDKQ1q3Zr2oukl8HdkTgsbfDzrPYM1NbvujEHl6Yod8Xpg==
+	t=1796209770;
+	b=xtJuQ2L7/dwfxdqlVVKKyOleRPyji+NsBOoanvUByPYbJz7psn5+sxCFIVmHT5DegoSZ
+	 izMcBSYyrj2OJlF4aE72INYCp0c37lmdpLtEdFc8UkHmOVJ/hb3vHe6NKH9+HQRP0bapg
+	 OdrAONcvMbdH4mCXo0WsNlYnq/RoF5MSx1Noz56zCmYOeGEaA52Yrm+s9s0xAgoaEo0A9
+	 62nkzVbrtum4HRr/m9ImYQF5IwzTxsleqRG8DTlXPZsnjOE/LlQJXJTAiiSIhwjGcWyiZ
+	 BRaSH83e2JhPkVHVQLNSfIbbreNnb6L8N10ETjaiOJQfyg6spYXIgfOvVH6EwVrmn8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209770;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4a3cetFRTCTrdfhZara4YBpUZ280OCsfDTokinG6Nys=;
-	b=wiyy5TnL8Na4rUUIu+fy/kWYLEPg7ZqEd+XSfX/Mvp5/eSnbkrGap6a/zbFBpKPeV/kb
-	 KzfPRnit9jxIecYCV5nkFSAbnOYAD3u7RyjbwRI7utNtgMaf1MqKsthFtJsiF7rSw726r
-	 EYau+SrNo2Ul3M4i0EIADJSHeSUT4oDcofsoWdSPsAgFgp1X0F90MofbOQJwWb04RV5ER
-	 qUyIAcdv2NkaDjtHyQ+FvXKvI47zi4ImKGZPFVCwYqfRgt27lIYMbJDOBASZ1w3S8GmLQ
-	 FqJHx/+T5ooNID+JmaTmAXgnfhK128OJY3u074X6Q1lWqiU0SYqYYpIBwVOHlKKqN0Q==
+	bh=/gcry6FoHaQ5aHnGyf0VCTx4+3UcGrjrv9MY9fhALQs=;
+	b=XyFqNg1OT2zjLn+zJs9BKD8vEen1D+Wmjcz8G6HlBkKrElOPvc7YtmFy3Avbv2I0bK5U
+	 OnbusqRHYjRlJO+WplXpGnWKC9wP8Y6nN1tJGvB2Gha2m54Ws1+Fdbfz2h1zjVsoo2Zga
+	 6N2EN81PSusrAPsK4kDz3YyXwvP1XnqFzrVa09luCHy5JihH2aRSIrTYXfIvuiBRL1b9n
+	 D6kfvzPfjisihTZddhvN2y7ZvJCh69v/9oUlGj/ItI/VOGYYj2weezGQDU/rTdf1wik2o
+	 tGGunjspxKrYYZk2HbVXjeAUlKKzwu+6blnl9VEfKLN+zQGrYyrQpyFu4uI/LeM7pMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WJ5jkYHE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vXIXFNfU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389E6606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:09:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE950606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:09:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WJ5jkYHE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E640B1F00893;
-	Wed,  2 Dec 2026 11:09:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vXIXFNfU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6354E1F00893;
+	Wed,  2 Dec 2026 11:09:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796209762;
-	bh=4a3cetFRTCTrdfhZara4YBpUZ280OCsfDTokinG6Nys=;
+	s=korg; t=1796209770;
+	bh=/gcry6FoHaQ5aHnGyf0VCTx4+3UcGrjrv9MY9fhALQs=;
 	h=Subject:To:Cc:From:Date;
-	b=WJ5jkYHE5HbpaamzvLbVEx/Ay9rwyajh4Nm9Z2brtb99qP6siQoaFWH5uDGu4ZUY6
-	 hFj02FVBQKn5hIkPIAuORe2bYbcLdLhbJWH8YphSeDfS4pHdP+FQwakrlZ/jPETAVg
-	 k85MM4EUFN13ELCMuiHM3AkWlpPcUJSuXNQZ05II=
-Subject: FAILED: patch "[PATCH] accel/rocket: Fix drm_mm UAF on close vs in-flight job" failed to apply to 7.3-stable tree
+	b=vXIXFNfUFZEyjWDMODvXvjE8m4cNZOdU7mtU4eZj+Q48MNiOnx0ctgcaZAiIlbBVG
+	 O2eO82YSUxcqcVT10Woj42EOBRRTN0P/fX8ADLuPslraZOo544+eUzReQ2NRrZFcqn
+	 SDvm9S+gD1n1K2Odis/4N89uCJ6j3trXc+/O6KHE=
+Subject: FAILED: patch "[PATCH] accel/rocket: Fix drm_mm UAF on close vs in-flight job" failed to apply to 6.18-stable tree
 To: gye976@gmail.com,tomeu@tomeuvizoso.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 12:09:19 +0100
-Message-ID: <2026120219-prize-curled-f73f@gregkh>
+Date: Wed, 02 Dec 2026 12:09:20 +0100
+Message-ID: <2026120220-unwelcome-sift-a74c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x c3fe8795ecd844d0bf76102217bec01cce01b715
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120219-prize-curled-f73f@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120220-unwelcome-sift-a74c@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
