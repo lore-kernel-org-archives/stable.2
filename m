@@ -1,92 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223707;
-	b=O7JtwqVvrnJD/l7XpW+KoFHTa0CeyPUd6JXLVWNYqbminITHFfUDab8oO20zflkmUAk/
-	 3iHsp2kmojcrNtDayBBwfEBQj2OXWFScDcjRTHwI+bjHOSqhhOIgTGsO+FNFiI7pzHVSq
-	 fXXQYQU0Tj3oq+lHtiJvJQ4yW//tiWRXybOXmil7J55B0lwsqkFXPaOjFN2RM22BivIf7
-	 K8maqTXaq+fLh/9Q48XhOesyBwdyBEI2iGM5dwDNACst2OM9vAblsP9IwHBIi84tlz6Uo
-	 wD6mp2PPbN3eFfns71k+G5fk5XRyWIRImax64z8V3eIxsS6T0YSZ0cjMX6k9JGULh5A==
+	t=1796223758;
+	b=109qq1Qoffgv3XbTimz5tc2X6VGcVSlgmTQ0c42TuqRbuonLekjR9ABOgIkin6s55XaC
+	 mFsCc4nb4h4cOCS4YfSh79kFvn88ROxcCIWJEB7UA2/fKB9nE4Na1XyGe5x1//28qF6on
+	 5i9OSEQBHgkA6ub7xcOQl90064ULDhsBWSxDlCu+RuARkEBzUlqIRwF5xiUZgdVUeNVYF
+	 g1zAjSmB0fNbq0VIkvZSIgnGtUCMuZG2/eAPWRNPKr1sNG975KBfYXxipXl8VT+qvW0sz
+	 k7SjKmDyiP8QoNP3rElTf88rn+UJSUttz/Kze1NgYYX7ll89MAF6/jFMQtAcKrReEJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223707;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223758;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Nn+LeA/1j7g56VspWkMRJgDpO+QGRAoB0iLzohLptKM=;
-	b=B7w1OI1PX7XCdLm8GGEczvR5IG9/sG7L6zE2sUvyYwq48JkO0wCuJuF44xApkDmZES40
-	 QIesfmzklUXDD9zNpIDz3Rens0xMYJx5T7jersHQlkkmEg6wokJgEq77iofWApHje689+
-	 fUtRn+C/GsBE373OYWHAqx+87/4hQq2JHckPfVmKbEtlNsAI136vyGZC8qJArapEcwwtQ
-	 5nOOjycnVlVKKzRESQRk4Y0arFxrGpwBw4Wj5aS3QP400SVN8/PWiA0gj91/B5kHIdBye
-	 vAwKIUep+jlUhNvz/KMUK6BrjuW2eaRZD/+9Q+/8YgiS6UL3a5TZ4cwqZByAO3Hc7rQ==
+	bh=qDZNhQqTLiJF1VwiSCbsu2KRCKCLE0ZjS6V1S4mZcHQ=;
+	b=x4ty++svkIjBjEYF+m9brcMyyFhOKNdvOAqAb++lK2RO+XOgDijEHk6rHMGL95tGk4N8
+	 E+wH+SCZUAq/JwqCYTd1MIvZuJgrA2y752XOTKOI2tbRkEuoeHMm32NkAeGm3SEzbCE8q
+	 Nz5hQZ83AigiP9Yw6jVsqF/jwrjMbq84rOzbYShw8EWXHzi2bVg9k2XRpisYBZUeag379
+	 FgVGbtnHW5lVdPdaIpXk+VVDIpIkG6ohZNPKIiaosj5IkLbxSf8uCCRYcno+BUtyw7PC+
+	 MI3wbD1fCMLhUPnJOm8yE69pN76m1cYRYSX8yFCgXPh4GeVVHZbPjOZQg3f3/JYCLlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="uRviS/vd";
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Zsp2fb6B;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44820606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:01:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44820606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD91606A32A;
+	Wed,  2 Dec 2026 15:02:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AD91606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uRviS/vd
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cddac941ed1so5924322a12.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 07:01:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796223706; x=1796828506; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Nn+LeA/1j7g56VspWkMRJgDpO+QGRAoB0iLzohLptKM=;
-        b=uRviS/vdTEVFGbekRhKU/XH9Mzo5sfA3x45g7LrOimc2rEiRBYbwfZSiqhQLkTCuS9
-         zuP/zI4gT/nKrZ+9rQ/c1Y91jmVzP2fOnkBlvtDew48euffzSyrDA2DOr+h7VisRLs0m
-         wkdxPp5/gbNq7qD9ip7JaE/wc4Sd2Mkly3F9oR4XzLQ+1LAT8lSiH3VzG9hnU+g4QjwA
-         H2x+V3e+Otn8aRoFYs8Mg69bOPffMl0jWnxtSwZjVtbOJw7BP1trLSsCLfXsbQq6zmVv
-         voasSF87oRDzDoe+mrXKBVLlcYXV68qF4e2g7i1oXvVmUow3p3hsbwTNlYseuvGJUsC+
-         3Riw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796223706; x=1796828506;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nn+LeA/1j7g56VspWkMRJgDpO+QGRAoB0iLzohLptKM=;
-        b=nrL8SSFP5QYJQ7aHy6dD/M4YCW96XsQtt8kRXqMd5euyr8hSQsT1+yvh5/Vny/kR4r
-         r/4QQq01O80BQjlDCPU81drkkJXEFs1BtgZ6OwMeXz4p/dzhU401aExaK8Gk25KyJvrR
-         TDYqX1dFTMKWGxBW0OUE+vbHDmaDMYy2Kq8lE594B4Gi1df19vjle4BkvCq1DkfGTW5o
-         TaYk+VbJYTVibzidwma8r4mFL8hW4DE3bUVXHmbLlvGcYPouu7Iwb59I8nLx/Y3+Tomv
-         Qgtv3NYX5oVDfLqApyEw/t6kLgfO0sQCySDzHY9gGjEgId06AMDm/RNxHuO4TAzVagft
-         g33A==
-X-Gm-Message-State: APuU4Z/jpqzwbet9zFQZVET9Ds6kgoFyheOWwmQ1ohLJiB5naQiaqEqZ
-	Z1lVFgDCc+F6tNif12qX29AaBSaotxePW5Vv3LLTQUgbFJxu7J/Yrl96bzjvUAOD
-X-Gm-Gg: AZFdTZd03AqPrwjdtTuc7xz0GYqsvTEGvVsTRWdkd9e3ab5w228QadrmKO1hps90ttR
-	82D1zlknk99lAJ/BP3CxGOI/Y1wD2ObVYgI1YuqiGIErB7ysFhNKhcmidlvDViMQPHN93wdMJGD
-	lfCKaeZkdQJ2sO1qkCYx9lAOuStZeaIKCe72yEuYTtK35OekdBxvst9oCj6b8vUZ4vSshmxN+Pn
-	mFQ5954UCzn9CTa3zdjG5CVXmMMfkhsZbAi5dFB2dJdYM2L+E7qtOd1nbpH5TmFjFNEcFocSyM3
-	KFZkcdyQgq5EBEuknCIrOv6/j7Mqg+U5m59m7C9VnwIUfIKrCEPOzijphXGMbNN2tHFEAvjGoBA
-	tdDqr5vg6Ra81ihQzVEI8DhedVG9jr51/UdE7QJj9UtxsPfXlvpw5w3IMQtUSVd0mtJIy0mRs+p
-	swwS5wh6jLOCs+m0EdYbIHCTNvYmgtYxrqaacj71uGhm6p6ojy7CO6dVYvjAm0aqpiEpw3qoe25
-	3CjPdvhp3uW9Z6zkjXGbDp/8QcK1j4TSziXqQ1vJewwYOWVyHsOixtQAD00fkHq6mfHD5pL1FIB
-	Gu37vaAUXV6qWNI069RwPgBCuUyQd8AmvZ7Fog==
-X-Received: by 2002:a05:6a20:af1f:b0:3fb:3d85:ef56 with SMTP id adf61e73a8af0-40295495278mr26458562637.66.1796223706247;
-        Wed, 02 Dec 2026 07:01:46 -0800 (PST)
-Received: from rigel.home.arpa ([203.206.255.89])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce103a1ce7asm2459256a12.0.2026.12.02.07.01.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:01:45 -0800 (PST)
-From: Kent Gibson <warthog618@gmail.com>
-To: stable@vger.kernel.org
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Kent Gibson <warthog618@gmail.com>
-Subject: [PATCH 6.12.y] gpiolib: don't overwrite the entire flags field in gpiod_get_direction()
-Date: Wed,  2 Dec 2026 23:01:20 +0800
-Message-ID: <20261202150120.94305-1-warthog618@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2026120226-attitude-radial-6af0@gregkh>
-References: <2026120226-attitude-radial-6af0@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=Zsp2fb6B
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jfgwY5PZVz1XMYJf;
+	Wed,  2 Dec 2026 15:02:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796223755; x=1798815756; bh=qDZNhQqTLiJF1VwiSCbsu2KR
+	CKCLE0ZjS6V1S4mZcHQ=; b=Zsp2fb6BAaXwHTw1ttNVrJxysPrGGOV7BnApYJlq
+	QBTPDCDvxIxrehBjeDHh6H/nUe921LHXDHLP0k2FJ+6obKwfOmG2chHqZF5dSBTF
+	02+wkn7mYgpU6VVWBWnqCd6VptfjtAbnjO4PfeEd+JKCbD2E7Blnns5PWxUZf08o
+	rcReHD+0O3EJvan1Ywe3xgRbCQPoSsQXF6tuQigQdhI+hoUuSWRdsgEf5PJUj9Hc
+	Vhb9bEx2CTVbU0LtGgCsdsb1mgAF6Q6aelZlaZLgHc1UjV8ksqXRKfmGtuvosx7T
+	Fn4Rkz5YkEfpelN0e+RyUyyySTiMUiiM9qwhaGtW2doWmQ==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id WLYECsZUtrQa; Wed,  2 Dec 2026 15:02:35 +0000 (UTC)
+Received: from [192.168.0.215] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jfgwV5nzhz1XMYJg;
+	Wed,  2 Dec 2026 15:02:34 +0000 (UTC)
+Message-ID: <46018d9e-df6c-499c-adbb-4de10edc8806@acm.org>
+Date: Wed, 2 Dec 2026 07:02:33 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,45 +70,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] sbitmap: reset alloc_hint to NULL after freeing
+To: Thanh Nguyen <thanhnguyentuan2007@gmail.com>, Jens Axboe
+ <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Ming Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org,
+ linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, syzbot+4138704b4276d9a57251@syzkaller.appspotmail.com
+References: <20261202041507.603-1-thanhnguyentuan2007@gmail.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261202041507.603-1-thanhnguyentuan2007@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+On 12/1/26 8:15 PM, Thanh Nguyen wrote:
+> diff --git a/include/linux/sbitmap.h b/include/linux/sbitmap.h
+> index cc7ad189c..620480e33 100644
+> --- a/include/linux/sbitmap.h
+> +++ b/include/linux/sbitmap.h
+> @@ -185,6 +185,7 @@ static inline unsigned int __map_depth(const struct sbitmap *sb, int index)
+>   static inline void sbitmap_free(struct sbitmap *sb)
+>   {
+>   	free_percpu(sb->alloc_hint);
+> +	sb->alloc_hint = NULL;
+>   	kvfree(sb->map);
+>   	sb->map = NULL;
+>   }
+> diff --git a/lib/sbitmap.c b/lib/sbitmap.c
+> index 4d188d05d..59879e27d 100644
+> --- a/lib/sbitmap.c
+> +++ b/lib/sbitmap.c
+> @@ -119,6 +119,7 @@ int sbitmap_init_node(struct sbitmap *sb, unsigned int depth, int shift,
+>   
+>   	if (depth == 0) {
+>   		sb->map = NULL;
+> +		sb->alloc_hint = NULL;
+>   		return 0;
+>   	}
+>   
+> @@ -132,6 +133,7 @@ int sbitmap_init_node(struct sbitmap *sb, unsigned int depth, int shift,
+>   	sb->map = kvzalloc_node(sb->map_nr * sizeof(*sb->map), flags, node);
+>   	if (!sb->map) {
+>   		free_percpu(sb->alloc_hint);
+> +		sb->alloc_hint = NULL;
+>   		return -ENOMEM;
+>   	}
+>   
 
-gpiod_get_direction() snapshots desc->flags with READ_ONCE(), updates
-FLAG_IS_OUT in the local copy and writes the whole word back with
-WRITE_ONCE(). Any bit that a concurrent user sets or clears atomically in
-between - for instance: FLAG_USED_AS_IRQ from gpiochip_lock_as_irq() - is
-silently lost.
+This patch looks more complete to me:
+https://lore.kernel.org/linux-block/d8da37180d44f60c0d4345683bfa2e3a2cfb8335.1795999192.git.bvanassche@acm.org/
 
-Update FLAG_IS_OUT with a single atomic assign_bit() directly on
-desc->flags. The earlier READ_ONCE() snapshot is only used for the
-open-drain check and stays.
+Thanks,
 
-Cc: stable@vger.kernel.org
-Fixes: 2559f2e09211 ("gpio: reinforce desc->flags handling")
-Reviewed-by: Kent Gibson <warthog618@gmail.com>
-Link: https://patch.msgid.link/20261110-gpio-desc-flags-atomic-v3-1-2f463bce8086@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-(cherry picked from commit 8ed87a9adf48703b5729f9d020eb15fa79ffb099)
-Signed-off-by: Kent Gibson <warthog618@gmail.com>
----
- drivers/gpio/gpiolib.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index c9dae5cf4db3..95b1a4824f4d 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -393,8 +393,7 @@ int gpiod_get_direction(struct gpio_desc *desc)
- 	if (ret > 0)
- 		ret = 1;
- 
--	assign_bit(FLAG_IS_OUT, &flags, !ret);
--	WRITE_ONCE(desc->flags, flags);
-+	assign_bit(FLAG_IS_OUT, &desc->flags, !ret);
- 
- 	return ret;
- }
--- 
-2.56.1
-
+Bart.
