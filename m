@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221348;
-	b=IxTJbpzbA/8FLtLg2EgM/JGFNlWtn7rXoaDkLDYOArIZk7ayzpxs5ZcJNXcG2Xwct++3
-	 Y3/sDAxLCseJIkNgtzruDJx7IKABS+ouaQ3DVVB2UnkrMsnRoRvjaXuy2+Ry8nhCIgEQE
-	 DJTKAzI+OgFGx95RxnllHlo8VjbgR4+kDuHju8NKh3z5e6eBbsnxwuZxlAlDs3PBAbJtY
-	 W7yXGAyokC/wwej9IAcYNMlGzcXM//fxRRR1l72RyJCNRz9ptYrEYrf2K5y9RhYGLBqCt
-	 TXLRBntmQziS1A2j5IG4AWCVsNi5Qkwz1lBz6NIA45HbIY22+h0Hl/8NcaNVaiqgE0w==
+	t=1796221352;
+	b=0Ejda3xVwdbzz53aYaKS8+Mm0vgV9ww2swj4M4zG0NXLPevbgIkJrymlGdwhCfQ1SIfO
+	 JAuAPIdxP/8GOHcnqlS9EJ1RhcsZPsAXNNAoXNtjMeCDg/akoxoCxCvCFrN+Twn4TIz20
+	 fzdZwUtdJ7ZdnZSf0mfWi3BJK9cw93JB5K0l2UI/AtO7PKLU0bnM4eCwtirTd/cG61ugr
+	 BDm8kFZOIaw+ImwpxwxF5YgyxaBnGMEMrFFx+zovDEKEYK5JSkajiCJOWtpL0/pBobzSh
+	 ZzpVPvK4hsBWuhzVra7Co40qIS2A20PDeypRLlfYjIVzGcN7s6ffzCkH5AFQv2rpR5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221352;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Xrdra8dGtKBlY2MXLu1HAnrnvwXSf9fKdj+jVNSVjjU=;
-	b=F1S1t01hrWcm+hBLcw5cKqW0/gcIu0ymMcAamBvnAg7xvf0oc6Qp7eHXhgNq8EPHGYL6
-	 2fo75TzQdmCoeOm+3/UP0FDXDDOQbPtakmITw4QwBL84CTx8AsApjR39kwBOzhuq0aoYk
-	 EvXjulwyPGeAAF/SQ4YQlx93n/Ikvq5YDbMmsth8P7x/0DXX5uJ3c5GYv3wzAN6REb9I+
-	 +FrnGK1+mBpMKS5lF8orTfjBmBhYA4PpqjAxDaSk8hHaLbf4Y7H1M1gFF0cNOSxGApWew
-	 sJOxEnPPScK4k9DAu6J7+BN71yAU9YY94mWwdsUQymdlXRdlNdw424QF1S34XBACgEA==
+	bh=h8AcrFovKPfSMs4uk+siyNIkTqiaqYvXisKH1gWSzQI=;
+	b=lclkitVxfw5u39ux31G1ajI9r5qmwU6kMNuanxNItq4U8h9A0bY4+8CFwODLZPdLJem+
+	 u9OieoYObjFyzOYjfB/+YJFCZMEzPTWKLVT4nzuGY/P3YRI9CYSXZ/9AYpeMSNxBPT2CB
+	 H5KC2tZZwH12CsnNQpbZzRcTtA399luhsChycqbCx6kGicknD8Y9P8V4MoIShw4c+CRj1
+	 uVl9hXSd0m/K066FWKwSy/b6oAyB1YqlS69Q/tL/+kSYYv1q9Zp23v66KuBDNlc8Bxif1
+	 kmA3F9QuypO+VB2N1+FS/FxfM7eSgAByhhxJ7gHJsNmHFKNvQdmb5t/cuBYKyhnFvZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=atuehK0s;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TOoQVDb8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F82606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:22:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D0B5606A323
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:22:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=atuehK0s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A78941F00897;
-	Wed,  2 Dec 2026 14:22:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TOoQVDb8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFC3E1F00897;
+	Wed,  2 Dec 2026 14:22:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221348;
-	bh=Xrdra8dGtKBlY2MXLu1HAnrnvwXSf9fKdj+jVNSVjjU=;
+	s=korg; t=1796221351;
+	bh=h8AcrFovKPfSMs4uk+siyNIkTqiaqYvXisKH1gWSzQI=;
 	h=Subject:To:Cc:From:Date;
-	b=atuehK0sE/B/+Iy/orYED6Fa+0FoyzWoYfn6MISytHYTEuTnpetAnE2YHYhb7cdof
-	 H7J95M01Tzo3EnNC4J7yX2BqcGxLV1tpuDDIyv+GgQzdkFlvNA/SrhDhdKSHQPm8wT
-	 BEP0F0r72YRLOATGwMuEbYQGPYBSFNg1gT48VcH8=
-Subject: FAILED: patch "[PATCH] riscv: Fix SR_SUM leakage across context switches" failed to apply to 6.1-stable tree
+	b=TOoQVDb8grzxjimPyd0vCqau1ap/0Oi3AMHi/MhpG/mJujP66l4mmBklDJsciCh9p
+	 b+zAzrUq5S7zKdRgzoMTna1CLSMbktsB2uM/YXdVjR6T3zPH47wrtFLAd1NpaF72C1
+	 IGD5oCYwdRshf2YrtK46pvwDrfupvPGarq66YIII=
+Subject: FAILED: patch "[PATCH] riscv: Fix SR_SUM leakage across context switches" failed to apply to 6.6-stable tree
 To: cuiyunhui@bytedance.com,jszhang@kernel.org,pjw@kernel.org,tchiu@tenstorrent.com,yang.yicong@picoheart.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 02 Dec 2026 14:41:13 +0100
-Message-ID: <2026120213-stiffly-snout-4a8b@gregkh>
+Message-ID: <2026120213-mortuary-lying-96d8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 807b09be9c8f234ce758bcf43101f34e0a036b83
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120213-stiffly-snout-4a8b@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120213-mortuary-lying-96d8@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
