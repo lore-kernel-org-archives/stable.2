@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221085;
-	b=wADUHPUjgzY1rFKufqE3fDSxZzBtstqV3VkykEeondrmTf1EPWXRrV9izgBLMUsjFnT/
-	 eFmkUYivz3PxCf0P5R/vvYV/D5G/hhZjX/IumJrbFTHtkB1FGiTZleUXOGLijvzIgjpjF
-	 r6kDS9MqxlNpPrYTYYt63Eb+qvJlvBbKtyef5tKoh1sLrx+/nRDq6SI0UZYypUTyBP549
-	 FkUl6tQQ0Vj0HG/PzOmngK36qbof09mXmqkefDGxGkc4bhwHuftdQbR+RVXreivDm4R+c
-	 GbZn2zWqH9ddKxVjdfRSw2YpjnfQIHkot9Qnz3ijotSUZeui4O4XVEeRlyyEim0A0OQ==
+	t=1796221088;
+	b=XLVHpFumBC5LH+TPjgXUbq/hgIz6rKTyb93XYk+gkK5a3HSGtaaoXc/VjeDOMYoZEWci
+	 NLD4bcNXC5LF3dJ3V/ebvBdq9qUzrjUCLriMNaWx6BhzsPDTY5AFvbnTAUjaj0HEP1iaV
+	 79BSVVB/yTOqjnTxjal7KXN8yM76/pPcSThe6nx1H5LaJx1LdcuVMFeUFery83OpeFnMY
+	 nDIeqARL6p19zBdngko128Vzv4zyXQAD/562SjNU2AptPiT1PLq/Li7QIuJMwvT2dV0YX
+	 B3A5nEzV3FMT1vnOgpDihehbSTDo+RhK8pxA299wa0uYbINLr2dmV1+k13SVgNy7maw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221088;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YrK7qL/bYlfLiza7Bi0Bhf3Qkyv0nWjKKaaszeM/IRg=;
-	b=N6MP1ER//0kNaOarV8M1aD5G+MSc1Oh3L7o+Vh2TuFEUr4UzVbO7LeIWQxzDyyOw7otO
-	 vrMZyUetXKS2GH8LdPgY+ThXF5PNSYjZQ/LvLmd5XTCojVOfxaDDFSG6WdXYb3UWbxH9i
-	 0AzffdsBdSLf6YMLkGNZjGqIMLdJlQjmmyH/PC7rVo/u7oubimmoKvAL+IuSF6UtjRFoA
-	 KStbGGlBzHgsy9QT2bkoZFSvHhgXoQT2jLX/O0fWX/4DhryI2Lqo1a1AWWbaMOdfiKfFs
-	 lASBs4+Z/ZxUf7jWd7sSSLkHH9wfS5e2/ujvLVUfDGRFpzhs1xlUByp/gbHR+RlChzA==
+	bh=78/h93+1jECF03ppC7o3MzuaLMbNsO+ICjHXnrvxiqM=;
+	b=kOjaUGIjBpSZMGP2ydDYQ5BR2gJMO2ecpC06scF0udtIVKZ8CkCImsNtrFKbo030jGtR
+	 df+pdBYwPsUdh6ztTC8MH88oexyDDAPvhNkedllJiK4mZLYwp6oOxhqv/f4QbaHGatbH1
+	 VhTXp+gZxQl2cKZPhkYvKwCD3XM3iIJWDWD/15asSEDuRY0fVQV0jNL6/ox2ly4Hv0Z8A
+	 wd9pOLhIapQLjkM2pnvQSWWxp+CoL1qM+15i4Z/vkIszLF0CQxQEm6SC2mBsNHx6XlEUz
+	 1hU+3ZWJIDpdRPf97255Dy+Iq8kdmmwX3szsy5q85+hC4DiIbkUGQpwQjVQR9FYaoLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="q/BVfb7K";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JrJ9WKYB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1D74606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C186606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q/BVfb7K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B16E81F0089B;
-	Wed,  2 Dec 2026 14:18:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JrJ9WKYB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D1BA1F000C1;
+	Wed,  2 Dec 2026 14:18:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221084;
-	bh=YrK7qL/bYlfLiza7Bi0Bhf3Qkyv0nWjKKaaszeM/IRg=;
+	s=korg; t=1796221087;
+	bh=78/h93+1jECF03ppC7o3MzuaLMbNsO+ICjHXnrvxiqM=;
 	h=Subject:To:Cc:From:Date;
-	b=q/BVfb7K93JNnOUStJz+O0ND4Lk/7hYlGoEHZkLT6EJK6nvTsU1aC8IzOhf0sc/ld
-	 dU1vT8akt+sCqMgOR8FNXIqxCRcB7RV3DWcUcln98FI+id5BckXxlfILOTCp7VHg7h
-	 21SvUZ3ITwBWrzAJ7FIuvAMCMY2aCkaBLsbNDhCs=
-Subject: FAILED: patch "[PATCH] fuse: preserve ENOTCONN after failed initialization and" failed to apply to 7.3-stable tree
-To: hengyul@cs.unc.edu,mszeredi@redhat.com
+	b=JrJ9WKYBngYPuNf1FxdJNTmmD1kD8shqUNKKHDXOHAzMdTBRwu4QL+bdSB262ZEZ+
+	 HsDgXoZ9ZYbc0oC2eLjWeK/5oHOQQlxh5tw1AHGWp7UqY+XRCp1XAYzX9DBsv8XnnS
+	 BSe2QurMFdJbPjRQpj0uUR2l+697XYxotisNtZ+A=
+Subject: FAILED: patch "[PATCH] gpio: mlxbf2: Disable interrupts around the chip lock in" failed to apply to 6.6-stable tree
+To: davthompson@nvidia.com,bartosz.golaszewski@oss.qualcomm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:03:54 +0100
-Message-ID: <2026120254-uplifting-daughter-6d2b@gregkh>
+Date: Wed, 02 Dec 2026 14:04:25 +0100
+Message-ID: <2026120225-spending-hexagram-1489@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x 2eb2329f9ce7f29f227656cc2686fe6f1879d11c
+git cherry-pick -x f95bdff1d53471159e3c7112c5de4f6240772521
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120254-uplifting-daughter-6d2b@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120225-spending-hexagram-1489@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,116 +79,146 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 2eb2329f9ce7f29f227656cc2686fe6f1879d11c Mon Sep 17 00:00:00 2001
-From: Hengyu Liang <hengyul@cs.unc.edu>
-Date: Sat, 17 Oct 2026 05:46:01 -0400
-Subject: [PATCH] fuse: preserve ENOTCONN after failed initialization and
- disconnect
+From f95bdff1d53471159e3c7112c5de4f6240772521 Mon Sep 17 00:00:00 2001
+From: David Thompson <davthompson@nvidia.com>
+Date: Fri, 13 Nov 2026 13:44:44 -0500
+Subject: [PATCH] gpio: mlxbf2: Disable interrupts around the chip lock in
+ direction ops
 
-Commit 794e811d1443 ("fuse: split out filesystem part of request
-sending") moved the INIT failure check into fuse_req_prep(), before
-the channel checks whether it is still connected.
+mlxbf2_gpio_lock_acquire() takes the generic GPIO chip lock with
+gpio_generic_chip_lock(), a plain raw_spin_lock() that leaves
+interrupts enabled. The same lock is also taken with the irqsave
+variant by the IRQ callbacks (irq_set_type, irq_enable, irq_disable),
+which run with the IRQ descriptor lock held.
 
-If a daemon closes /dev/fuse before replying to INIT, aborting the
-channel completes INIT with an error. stat() and open() on the mount
-then return ECONNREFUSED instead of the previous ENOTCONN. The same
-change occurs when INIT is rejected before the daemon closes the fd.
+This creates a possible deadlock that lockdep reports as an IRQ lock
+inversion:
 
-Record INIT failure in the channel before publishing initialized, and
-check it in fuse_get_req() after waiting for initialization and checking
-for disconnection. This preserves ECONNREFUSED for failed INIT while
-the device remains open, and restores ENOTCONN after disconnection.
+  CPU0                              CPU1
+  ----                              ----
+  lock(&chip->lock)                 lock(irq_desc->lock)
+  <GPIO interrupt>                  lock(&chip->lock)
+    lock(irq_desc->lock)
 
-Set the failure flag only while the channel is connected, since abort
-also marks it initialized to wake waiters after a successful INIT.
+If a GPIO interrupt arrives on CPU0 while it holds the chip lock during
+a direction change, the interrupt handler spins on the descriptor lock
+that CPU1 holds, while CPU1 spins on the chip lock held by CPU0.
 
-Fixes: 794e811d1443 ("fuse: split out filesystem part of request sending")
+This was seen during probe of pwr-mlxbf. acpi_dev_gpio_irq_get() sets
+the pin to input through mlxbf2_gpio_direction_input(), and then
+irq_set_irq_type() runs with the descriptor lock held.
+
+Use the irqsave variant for the chip lock in mlxbf2_gpio_lock_acquire()
+and its release counterpart, and pass the saved flags from
+mlxbf2_gpio_direction_input() and mlxbf2_gpio_direction_output(). This
+matches the IRQ callbacks, so interrupts stay disabled for the whole
+ModeX update.
+
+Fixes: 2b725265cb08 ("gpio: mlxbf2: Introduce IRQ support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Signed-off-by: David Thompson <davthompson@nvidia.com>
+Link: https://patch.msgid.link/20261113184444.3431-1-davthompson@nvidia.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
-index 3641abb90d6b..ec2306c63d0d 100644
---- a/fs/fuse/dev.c
-+++ b/fs/fuse/dev.c
-@@ -80,6 +80,10 @@ void fuse_chan_set_initialized(struct fuse_chan *fch, struct fuse_chan_param *pa
- 			fuse_uring_conn_init(fch);
+diff --git a/drivers/gpio/gpio-mlxbf2.c b/drivers/gpio/gpio-mlxbf2.c
+index b3b107c07cbe..ed724d544c03 100644
+--- a/drivers/gpio/gpio-mlxbf2.c
++++ b/drivers/gpio/gpio-mlxbf2.c
+@@ -128,12 +128,20 @@ static int mlxbf2_gpio_get_lock_res(struct platform_device *pdev)
+  * Acquire the YU arm_gpio_lock to be able to change the direction
+  * mode. If the lock_active bit is already set, return an error.
+  */
+-static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
++static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs,
++				    unsigned long *flags)
+ {
+ 	u32 arm_gpio_lock_val;
+ 
+ 	mutex_lock(yu_arm_gpio_lock_param.lock);
+-	gpio_generic_chip_lock(&gs->chip);
++	/*
++	 * Disable interrupts before taking the chip lock. The GPIO irq
++	 * callbacks take this lock while holding the irq descriptor lock,
++	 * and the irq handler takes the descriptor lock in hardirq context.
++	 * A plain spin_lock() here lets lockdep report an inversion, and
++	 * can deadlock if a GPIO interrupt arrives on this CPU.
++	 */
++	gpio_generic_chip_lock_irqsave(&gs->chip, *flags);
+ 
+ 	arm_gpio_lock_val = readl(yu_arm_gpio_lock_param.io);
+ 
+@@ -141,7 +149,7 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
+ 	 * When lock active bit[31] is set, ModeX is write enabled
+ 	 */
+ 	if (YU_LOCK_ACTIVE_BIT(arm_gpio_lock_val)) {
+-		gpio_generic_chip_unlock(&gs->chip);
++		gpio_generic_chip_unlock_irqrestore(&gs->chip, *flags);
+ 		mutex_unlock(yu_arm_gpio_lock_param.lock);
+ 		return -EINVAL;
  	}
- 
-+	/* An aborted channel is also marked initialized to wake waiters. */
-+	if (!param && fch->connected)
-+		fch->conn_refused = true;
-+
- 	/* Pairs with smp_load_acquire() readers of fch->initialized */
- 	smp_store_release(&fch->initialized, 1);
- 	wake_up_all(&fch->blocked_waitq);
-@@ -130,6 +134,10 @@ static struct fuse_req *fuse_get_req(struct fuse_chan *fch, bool for_background)
- 	if (!fch->connected)
- 		goto out;
- 
-+	err = -ECONNREFUSED;
-+	if (fch->conn_refused)
-+		goto out;
-+
- 	req = fuse_request_alloc(fch, GFP_KERNEL);
- 	err = -ENOMEM;
- 	if (!req) {
-diff --git a/fs/fuse/fuse_dev_i.h b/fs/fuse/fuse_dev_i.h
-index 4b412a76225f..0c078bdc270c 100644
---- a/fs/fuse/fuse_dev_i.h
-+++ b/fs/fuse/fuse_dev_i.h
-@@ -245,6 +245,9 @@ struct fuse_chan {
- 	/** Is interrupt not implemented by fs? */
- 	bool no_interrupt;
- 
-+	/** @conn_refused: INIT failed while the channel was still connected. */
-+	bool conn_refused;
-+
- 	/* Use io_uring for communication */
- 	unsigned int io_uring;
- 
-diff --git a/fs/fuse/req.c b/fs/fuse/req.c
-index 6274a23af445..d96b947c61e6 100644
---- a/fs/fuse/req.c
-+++ b/fs/fuse/req.c
-@@ -49,20 +49,11 @@ static int fuse_fill_creds(struct fuse_mount *fm, struct fuse_args *args,
- 	return 0;
+@@ -154,12 +162,13 @@ static int mlxbf2_gpio_lock_acquire(struct mlxbf2_gpio_context *gs)
+ /*
+  * Release the YU arm_gpio_lock after changing the direction mode.
+  */
+-static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs)
++static void mlxbf2_gpio_lock_release(struct mlxbf2_gpio_context *gs,
++				     unsigned long flags)
+ 	__releases(&gs->chip.lock)
+ 	__releases(yu_arm_gpio_lock_param.lock)
+ {
+ 	writel(YU_ARM_GPIO_LOCK_RELEASE, yu_arm_gpio_lock_param.io);
+-	gpio_generic_chip_unlock(&gs->chip);
++	gpio_generic_chip_unlock_irqrestore(&gs->chip, flags);
+ 	mutex_unlock(yu_arm_gpio_lock_param.lock);
  }
  
--static int fuse_req_prep(struct fuse_mount *fm, struct fuse_args *args,
--			 const struct mnt_idmap *idmap)
--{
--	if (!args->force && fm->fc->conn_error)
--		return -ECONNREFUSED;
--
--	return fuse_fill_creds(fm, args, idmap);
--}
--
- ssize_t __fuse_simple_request(const struct mnt_idmap *idmap, struct fuse_mount *fm,
- 			      struct fuse_args *args)
+@@ -185,20 +194,21 @@ static int mlxbf2_gpio_direction_input(struct gpio_chip *chip,
+ 				       unsigned int offset)
  {
- 	struct fuse_conn *fc = fm->fc;
--	int err = fuse_req_prep(fm, args, idmap);
-+	int err = fuse_fill_creds(fm, args, idmap);
+ 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
++	unsigned long flags;
+ 	int ret;
  
- 	if (err)
- 		return err;
-@@ -77,7 +68,7 @@ int fuse_simple_background(struct fuse_mount *fm, struct fuse_args *args, gfp_t
+ 	/*
+ 	 * Although the arm_gpio_lock was set in the probe function, check again
+ 	 * if it is still enabled to be able to write to the ModeX registers.
+ 	 */
+-	ret = mlxbf2_gpio_lock_acquire(gs);
++	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
+ 	if (ret < 0)
+ 		return ret;
  
- 	WARN_ON(args->force && !args->nocreds);
+ 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_CLEAR);
+ 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
  
--	err = fuse_req_prep(fm, args, &invalid_mnt_idmap);
-+	err = fuse_fill_creds(fm, args, &invalid_mnt_idmap);
- 	if (err)
- 		return err;
+-	mlxbf2_gpio_lock_release(gs);
++	mlxbf2_gpio_lock_release(gs, flags);
  
-@@ -92,7 +83,7 @@ int fuse_simple_notify_reply(struct fuse_mount *fm, struct fuse_args *args, u64
+ 	return ret;
+ }
+@@ -212,6 +222,7 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
+ 					int value)
+ {
+ 	struct mlxbf2_gpio_context *gs = gpiochip_get_data(chip);
++	unsigned long flags;
+ 	int ret = 0;
  
- 	WARN_ON(args->force && !args->nocreds);
+ 	/*
+@@ -219,14 +230,14 @@ static int mlxbf2_gpio_direction_output(struct gpio_chip *chip,
+ 	 * check again it is still enabled to be able to write to the
+ 	 * ModeX registers.
+ 	 */
+-	ret = mlxbf2_gpio_lock_acquire(gs);
++	ret = mlxbf2_gpio_lock_acquire(gs, &flags);
+ 	if (ret < 0)
+ 		return ret;
  
--	err = fuse_req_prep(fm, args, &invalid_mnt_idmap);
-+	err = fuse_fill_creds(fm, args, &invalid_mnt_idmap);
- 	if (err)
- 		return err;
+ 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE1_CLEAR);
+ 	writel(BIT(offset), gs->gpio_io + YU_GPIO_MODE0_SET);
  
+-	mlxbf2_gpio_lock_release(gs);
++	mlxbf2_gpio_lock_release(gs, flags);
+ 
+ 	return ret;
+ }
 
