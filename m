@@ -1,47 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215967;
-	b=vnEL/jmWl0jxNDlMAWk5a6Teiz0iBDji3bGAPu+ALZgW5QF84LVqmyrrClHycTXry37i
-	 tW0cG5uu1pMGSZjbBJdnEmSRMdBlZOSOIwg0Qmw5wX9wZWCmPow7HY08ZnsQAWaopxMiC
-	 iI7QF2Zr5Vh/bmfRegPmLS9IfZWVGov0BZ3RhpDh0ENMN2uesLBFT3iOw93uq8ef6IZ88
-	 oxEjD3HooZXn0KAAwWJT+rxWkjebBu+XR8hzeAa8Re5qJHggo4pINwJd3jkJY/+cKxiDb
-	 jcFbVWJSI2XFSSxlEpmtZSrvvQKlVJsT7E7qikDPErcXdP04ymNLQ0dhhunbsmrts2Q==
+	t=1796216631;
+	b=RNQAaYHx69wL7gvu4En2uIxQIv6OV1BFDd+MI+uNlTe7Dn52z/c3KTdKi/DKl01pwWOl
+	 xeaetnMziypi7AC4/kQOwHpvarMIDBZnjnYQsrG7FkpghOHDFJNy94kqinlHxdw4Gp8lu
+	 pShvYS059yfxWfDC3FkyXLOyzwgwi08z7G9p+cABqOrWqkzGbvWx113hyMh71ZEa7W3Tk
+	 +YalIF/wkRZybooa5hmJ3/jR+BQK2P4Ig+uqOXlOfnYuBJjA64kwmDkEa9N3and5h14yX
+	 n0xCaXmek/YRsuaMp6WAFzOv9wOVswJ7aELdR5+fMagfpZcQAzmYfRfZuo0B33cWL4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215967;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cximxEnbWcr/ucHVrVWr/zCi0i4LBaGvxgXxHxdyP/k=;
-	b=vAS86yO8UzOAaREXbWSyOTgBkU9zxCuJUNRDJB7r9QvLe1pHs+IsVw3M/PV+T1Stgzay
-	 kYf6Z+PWojcfxWDIy4VqLPf3Hzq73YDp7STBqgEWsGEN4HGbCWAnYxfSuEzI/1AwV7UtR
-	 DzkaPtXaOCTndHfoFvSIhT3IgCqskCDObhlq5n0WvKC1BchLckc3bYZhijO3A44ZVJb/z
-	 CnwFHmve6XmD8oSz0TKrxQNW9NA44UU6FnaaWAGAcK03VBuqyrUgzDb6SECvUoXh+Gx98
-	 d5xVPgAx0O385rRkG7OFrtdB7DkLitedowJIn1GzF2c4lT7LqF6XTrhVS0eqaxyQ/xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216631;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=VrZzO1TnnqF25/Ep3IvVf/TxYyhu3T1jzJNgGkAbmiQ=;
+	b=TgUaUTYL7jzrZHHRF6stCeB9RloENcLzQtR9tzNjyxwcgoRMdS/R1ysEAMyIrkzyt2PI
+	 +3FHTSGawb1Offn0JjV1aJsHP/1JhIxLcVTkAnT/fefTxb1SnmP01kT5397eyd0c/qRmv
+	 2dD4LZCQlYv9F1vUofAT/snaBReDq8fQbeMf4BVpw3GvYvAkvAT1vs7ZTOFnmv6pXji0t
+	 g9/UYzi0H0lq6DEPg+Qc2zq3hH0cdbT/tYw6QI48mNyxjWOCr42sX8fvbR49LXID8KgO3
+	 nSy+ljpM8bwQdQHKNGXrWOHAxl3D9HKTO8aX+xt0mRtbgaXVwbd9tlYERwMiut6dCCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cEtRqJiD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jurbanowicz.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=onqj8OzX;
+	arc=none smtp.remote-ip=209.85.218.71
+Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com [209.85.218.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7592606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 12:52:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22857606A323
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 13:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22857606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jurbanowicz.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cEtRqJiD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAA701F0089C;
-	Wed,  2 Dec 2026 12:52:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796215967;
-	bh=cximxEnbWcr/ucHVrVWr/zCi0i4LBaGvxgXxHxdyP/k=;
-	h=Subject:To:Cc:From:Date;
-	b=cEtRqJiDBWbhsl6JaLfe0iHgnTbvqbtvKLOx+hbYF7tamtrmcWaF2HPf9XhQCIukK
-	 BG+lf30spBcHEtxIHjbmKETqm2TbLSU3N/jRqV+B3i92sP/lV7dnFyVv2Nlk9L+Ym5
-	 fTlH+ISu+v1Ikrw6wH6sCftUyjx8k6/5F3R4azNs=
-Subject: FAILED: patch "[PATCH] drm/amd/display: Saturate refresh rates in v1/v2 FreeSync" failed to apply to 6.1-stable tree
-To: ext-github@cwooper.dev,Wayne.Lin@amd.com,alexander.deucher@amd.com,harry.wentland@amd.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:37:12 +0100
-Message-ID: <2026120211-snub-headless-b61c@gregkh>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=onqj8OzX
+Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c505ee610feso1059868366b.2
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 05:03:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796216629; x=1796821429; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VrZzO1TnnqF25/Ep3IvVf/TxYyhu3T1jzJNgGkAbmiQ=;
+        b=onqj8OzXDnpkHd0JAHlWOG3+oOgKEYdnIJPZ2x8QS+jgzZZ3s1U2xvHNjgiceRf9mV
+         251AQrktVafRhdOKAoS78eTFYDOhIR3m8JlrIzFqVjMi3YIWkiuPM2Edi9rKJ886oTqZ
+         sfo1l55JksexBAqD6th+ujzbE+GKnG0JgkXvh8rEsl4U9fVbaROGDNH+orVm/GsLwxPv
+         PivL4/W1A3Qnv4/tYbyM2yjl4H3u2PAqQKPlxPhFQebGp8VRiKn65i+2+bxWjO5azcmj
+         /V3GZqSJFQt+6vi4aByUMC9enB6Ukxs9h1i9r8IaaLgVmQZIZfwAjAXwkdsUxHWYJJng
+         ydag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796216629; x=1796821429;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VrZzO1TnnqF25/Ep3IvVf/TxYyhu3T1jzJNgGkAbmiQ=;
+        b=aq3JlfNDXPIw4rV0qqoq7ZLvUt5r/DNNYSkb27EvziRG6a2IQAjpTkPiHW7ANuYpDX
+         LPWmy+o6zeU7J8dQsIoLurBqhX7MvBRu6HZaEHA0if7NJCCqW8ggGxxus3RHLliogxeE
+         1vWk5eIZKjcRBReJFxPt0USdFJSj8zuIAF1uTgBnpxgxP4x9OfkrmRrqvPeoNXjx9jH9
+         bun4skDwRWyeTjMNqjom5byNhBED0wLvdLq0QE+Sj6GS5xPkThL6nHVP3f1pT+3DsQ6k
+         9jTI/0o/EuerguPoZoBXB0aKgDsLfDYHcb/RQfkakOzYfLCrdMnd+CwQ2CxfS9wToe/C
+         Ws3Q==
+X-Forwarded-Encrypted: i=1; AL+hErGnQ1sg6O/gle9zcTsJFJ0cXDRj4V1rVU+MxaP/DiOJsn1eV/UKyLgR+YVSGDQoaNfrZ/Qi/iE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+x5qhJGZEC9aHmvwqHGb/NpMfQ/6iY7+QrSx46oU50U6SoqKsb
+	il181gY/3ziLfCpDNDA3DyCyZXoP24VSYJb7bU7r1FjAUSy9o4PHvSJxX9hMlThrwxTRLQxemvI
+	9kB+5YruSkbU4tpkEhrzIr3bIzQ==
+X-Received: from edcob24.prod.google.com ([2002:a05:6402:ca18:b0:6b8:94f9:d813])
+ (user=jurbanowicz job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6402:4028:b0:6bb:2a86:1a58 with SMTP id 4fb4d7f45d1cf-6bb2a86201emr19234479a12.43.1796216629145;
+ Wed, 02 Dec 2026 05:03:49 -0800 (PST)
+Date: Wed,  2 Dec 2026 13:03:24 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -50,176 +75,63 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202130324.1739821-1-jurbanowicz@google.com>
+Subject: [PATCH] media: i2c: ov5675: Use fwnode_graph_get_next_endpoint()
+From: Jacek Urbanowicz <jurbanowicz@google.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Antti Laakso <antti.laakso@linux.intel.com>, 
+	Hans de Goede <johannes.goede@oss.qualcomm.com>, 
+	Daniel Scally <dan.scally@ideasonboard.com>, Hans Verkuil <hverkuil+cisco@kernel.org>, 
+	Ricardo Ribalda <ribalda@chromium.org>, linux-media@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Jacek Urbanowicz <jurbanowicz@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
+Commit c409dea36f00 ("media: i2c: ov5675: Wait for endpoint") replaced
+fwnode_graph_get_next_endpoint() with fwnode_graph_get_endpoint_by_id().
+fwnode_graph_get_endpoint_by_id() requires the remote endpoint to
+resolve to an available device.
 
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+On the Redrix Chromebook, the ACPI _DSD graph for OVTI5675 references
+IPU0 port 1, while IPU0 defines port 2. Because port 1 does not exist,
+fwnode_graph_get_endpoint_by_id() returns NULL.
+v4l2_fwnode_endpoint_alloc_parse() then returns -EPROBE_DEFER on every
+probe attempt, and the sensor fails to bind.
 
-To reproduce the conflict and resubmit, you may use the following commands:
+Restore fwnode_graph_get_next_endpoint() at the start of
+ov5675_get_hwcfg(). On systems that use ipu-bridge,
+fwnode_graph_get_next_endpoint() returns NULL until the driver attaches
+the software node, so probe defers as before. This change restores
+camera probing and capture on Redrix Chromebook hardware.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x 76850a457474a629dc0ceffaafb3aed78ff5f469
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120211-snub-headless-b61c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 76850a457474a629dc0ceffaafb3aed78ff5f469 Mon Sep 17 00:00:00 2001
-From: Cooper Morgan <ext-github@cwooper.dev>
-Date: Fri, 30 Oct 2026 21:18:25 -0700
-Subject: [PATCH] drm/amd/display: Saturate refresh rates in v1/v2 FreeSync
- infopackets
-
-The v1 and v2 FreeSync infopackets carry the minimum and maximum
-refresh rate in one byte each, and build_vrr_infopacket_data_v1() casts
-the rate in Hz to unsigned char. On a sink whose range goes above
-255 Hz the value wraps: a 320 Hz mode is advertised as a 64 Hz maximum.
-
-Sinks that treat the field as authoritative misbehave once the wrapped
-value lands inside their range. An MSI MAG 271QPX32 (48-320 Hz) over
-native DP looks like a ~720p image upscaled to the full screen at 320 Hz
-and runs its self-test pattern at 305-315 Hz, while 300 Hz (wrapping to
-44 Hz, below its minimum) is fine. Capping the EDID range at 255 Hz, so
-the packet says 255, gives a correct picture at 320 Hz.
-
-Saturate the fields at 255 Hz instead of wrapping.
-
-Capping v1 at 255 as a fallback was suggested by oystersuki in the linked
-issue.
-
-Fixes: 98e6436d3af5 ("drm/amd/display: Refactor FreeSync module")
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/5988
-Reviewed-by: Harry Wentland <harry.wentland@amd.com>
-Signed-off-by: Cooper Morgan <ext-github@cwooper.dev>
-Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 8f91c13d9a14085216725f60b55546fce5c2dd19)
+Fixes: c409dea36f00 ("media: i2c: ov5675: Wait for endpoint")
 Cc: stable@vger.kernel.org
+Signed-off-by: Jacek Urbanowicz <jurbanowicz@google.com>
+---
+ drivers/media/i2c/ov5675.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-index 658b2630923d..bbd2b74f8eaa 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-@@ -622,6 +622,62 @@ static void dm_test_update_freesync_state_pcon_default(struct kunit *test)
- 	dm_test_update_freesync_state_pcon_version(test, 0);
- }
+diff --git a/drivers/media/i2c/ov5675.c b/drivers/media/i2c/ov5675.c
+index a86f7af7798d..3d83a142dc7f 100644
+--- a/drivers/media/i2c/ov5675.c
++++ b/drivers/media/i2c/ov5675.c
+@@ -1182,8 +1182,12 @@ static int ov5675_get_hwcfg(struct ov5675 *ov5675)
+ 	if (!fwnode)
+ 		return -ENXIO;
  
-+/*
-+ * Build the VRR infopacket for a non-PCON, non-Replay sink with VRR inactive
-+ * over 48Hz to @mode_hz, the max that mod_freesync_build_vrr_params() clamps
-+ * to the mode's rate.
-+ */
-+static struct dc_info_packet
-+dm_test_freesync_packet(struct kunit *test, enum signal_type signal,
-+			u8 vsdb_version, int sink_max_hz, int mode_hz)
-+{
-+	struct amdgpu_device *adev = dm_kunit_alloc_adev(test);
-+	struct dc_link *link = dm_kunit_alloc_link(test);
-+	struct dc_stream_state *stream = dm_kunit_alloc_stream(test, link);
-+	struct amdgpu_dm_connector *aconnector;
-+	struct mod_vrr_params *vrr;
-+	struct amdgpu_crtc *acrtc;
-+	struct dm_crtc_state crtc_state = { 0 };
-+
-+	acrtc = kunit_kzalloc(test, sizeof(*acrtc), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, acrtc);
-+	aconnector = kunit_kzalloc(test, sizeof(*aconnector), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, aconnector);
-+	crtc_state.base.crtc = &acrtc->base;
-+	stream->timing.h_total = 2200;
-+	stream->timing.v_total = 1125;
-+	stream->signal = signal;
-+	stream->dm_stream_context = aconnector;
-+	aconnector->vsdb_info.amd_vsdb_version = vsdb_version;
-+	aconnector->max_vfreq = sink_max_hz;
-+	vrr = &acrtc->dm_irq_params.vrr_params;
-+	vrr->send_info_frame = true;
-+	vrr->state = VRR_STATE_INACTIVE;
-+	vrr->min_refresh_in_uhz = 48000000;
-+	vrr->max_refresh_in_uhz = mode_hz * 1000000;
-+	adev->dm.adev = adev;
-+
-+	amdgpu_dm_update_freesync_state_on_stream(&adev->dm, &crtc_state, stream, NULL, 0);
-+
-+	return crtc_state.vrr_infopacket;
-+}
-+
-+/**
-+ * dm_test_update_freesync_state_dp_v2_saturates - Test v1 saturates above 255Hz
-+ * @test: The KUnit test context
-+ *
-+ * A VSDB v2 sink keeps the v1 packet, which cannot carry 320Hz.
-+ */
-+static void dm_test_update_freesync_state_dp_v2_saturates(struct kunit *test)
-+{
-+	struct dc_info_packet p =
-+		dm_test_freesync_packet(test, SIGNAL_TYPE_DISPLAY_PORT, 2, 320, 320);
-+
-+	KUNIT_EXPECT_EQ(test, p.hb3, 0x04);
-+	KUNIT_EXPECT_EQ(test, p.sb[7], 255);
-+	KUNIT_EXPECT_EQ(test, p.sb[8], 255);
-+}
-+
- /* Tests for amdgpu_dm_update_stream_irq_parameters() */
- 
- /**
-@@ -952,6 +1008,7 @@ static struct kunit_case amdgpu_dm_freesync_tests[] = {
- 	KUNIT_CASE(dm_test_update_freesync_state_pcon_v2),
- 	KUNIT_CASE(dm_test_update_freesync_state_pcon_v3),
- 	KUNIT_CASE(dm_test_update_freesync_state_pcon_default),
-+	KUNIT_CASE(dm_test_update_freesync_state_dp_v2_saturates),
- 	/* amdgpu_dm_update_stream_irq_parameters */
- 	KUNIT_CASE(dm_test_update_stream_irq_parameters_no_stream),
- 	KUNIT_CASE(dm_test_update_stream_irq_parameters_invalid_timing),
-diff --git a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-index f154a619b533..21165855cb92 100644
---- a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-+++ b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-@@ -571,6 +571,12 @@ static bool vrr_settings_require_update(struct core_freesync *core_freesync,
- 	return false;
- }
- 
-+/* v1/v2 packets hold each rate in one byte; saturate instead of wrapping. */
-+static unsigned char vrr_refresh_hz_u8(unsigned int refresh_in_uhz)
-+{
-+	return min((refresh_in_uhz + 500000) / 1000000, 255U);
-+}
-+
- static void build_vrr_infopacket_data_v1(const struct mod_vrr_params *vrr,
- 		struct dc_info_packet *infopacket,
- 		bool freesync_on_desktop)
-@@ -614,15 +620,15 @@ static void build_vrr_infopacket_data_v1(const struct mod_vrr_params *vrr,
- 	/* PB7 = FreeSync Minimum refresh rate (Hz) */
- 	if (vrr->state == VRR_STATE_ACTIVE_VARIABLE ||
- 			vrr->state == VRR_STATE_ACTIVE_FIXED) {
--		infopacket->sb[7] = (unsigned char)((vrr->min_refresh_in_uhz + 500000) / 1000000);
-+		infopacket->sb[7] = vrr_refresh_hz_u8(vrr->min_refresh_in_uhz);
- 	} else {
--		infopacket->sb[7] = (unsigned char)((vrr->max_refresh_in_uhz + 500000) / 1000000);
-+		infopacket->sb[7] = vrr_refresh_hz_u8(vrr->max_refresh_in_uhz);
- 	}
- 
- 	/* PB8 = FreeSync Maximum refresh rate (Hz)
- 	 * Note: We should never go above the field rate of the mode timing set.
- 	 */
--	infopacket->sb[8] = (unsigned char)((vrr->max_refresh_in_uhz + 500000) / 1000000);
-+	infopacket->sb[8] = vrr_refresh_hz_u8(vrr->max_refresh_in_uhz);
- }
- 
- static void build_vrr_infopacket_data_v3(const struct mod_vrr_params *vrr,
+-	ep = fwnode_graph_get_endpoint_by_id(fwnode, 0, 0,
+-					     FWNODE_GRAPH_ENDPOINT_NEXT);
++	/*
++	 * Do not use fwnode_graph_get_endpoint_by_id(). Some Chromebooks ship
++	 * broken ACPI tables where the remote-endpoint port does not match
++	 * the host port, so the remote availability check fails.
++	 */
++	ep = fwnode_graph_get_next_endpoint(fwnode, NULL);
+ 	ret = v4l2_fwnode_endpoint_alloc_parse(ep, &bus_cfg);
+ 	fwnode_handle_put(ep);
+ 	if (ret)
 
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
