@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208801;
-	b=vr2edTD6yLqF7YcXt17buq/BR//r9mfxoKHdCmQ/8WlUoMxDHFQVb+a+apT5S6USAdUo
-	 wssvuhHQYPZL5ujaS+ylsej2uFVA5D6T84WU0mTcrLdQxAhFwGHKp54YG26xF+0LfI2AY
-	 UhpUQ9m61pzmxdYU2X5MF5wWHlR5V7CXHiyxWyEY7AJS51criZPIzfzQ+EfJHuPn1gNDV
-	 6CWf2Tcfqwc/+/dFXSeB8IMz827CAhU/vZI0m5B7QSS+xZq49/Gps58EdJoyh5IjXuuaR
-	 1ZLIBzwkyzzD7vpiFSGKcm8O82jkDry8pX/c/sneZXh+DLEWV+RJynvV/ZgOyPxQRxQ==
+	t=1796208809;
+	b=bsCNTtxAdlm+sFtgJMXf/Wlfkmv6dE/sCnFkPTSpggvnBK35vflRNJX5Bu+/QPbml1Q7
+	 S/4MP9AGSE5520po5d5NBm1awR1gvRl8+KXPseS2FpOYhV8DD0uMhfyEE1kQXwTcE7Ytu
+	 ABx8MeRh652UntZyGxQToPVPad5tVbH+kFgxO6nlEII5zDIS3lJQr0/Ozu6F+xFRmEQez
+	 N4exjC2dQwe6xKHDv8ZGfkEsQ/0QBEMhpBsPKbNMs1vtFrXz+Lo1bf+B4oQXkcZG1lji6
+	 kshIZ4xxAvh6CzF74bldYcPhC3RSv131rQvX315qjdi7Wac05U2yAHe47vS1xTvUFfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208809;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+3ZKdrfPI+fyJJ6JNSXg0X5+0IVwXYoG4fdvB53ZkiM=;
-	b=4vYlYUQjNgHbl/JGxSwLyxszR2Vl6aOpU/rwxrOsGXd/TsxNXUe8y3XNDWI85lhqxPDH
-	 4cJJx12fvyiXWpXxZrqOXgP/66wP6smWM2Wh2vBVkkyp/Uv0i7X3NyfnzCDL52xA8qcGX
-	 ElZVvSmMdMbn+6PiXcxzvIgueyo18ttowpru5CkaT9k/yFVt9QUtPA10muKSJi0RObezd
-	 jvKuwqJ419cs6FmtgRzciQl1PEpHJq20hHTtxHtomKlCjE8noF0EJ/QwYBARLIPRPXfY4
-	 KNRH75vN0OfQojAiFrJAOHvuTGhZ2YVTkTdYyPy/iNIl8CF+d7mpMWFRjwXmROElCdA==
+	bh=Dg2EAYTF9l6/Qi4Nhr2OYtVc/uZlOrHHhQx2GZq5g/Y=;
+	b=gKiTCx9gU52Yrs7zD68xB0XAOcoqtDmE9jsdawuMj1xatM93FXoeV+BVmKo7aOQ687OO
+	 bObHkWODM3aTESqbMcx3IneytHhF2YbLxZz60nz2/6ASqrG/aO0mmQGar4GiVtVouNRXF
+	 7sYKGFWwG5J5hlka25m9Q//A/sP/r6SyDxnF9ApaQ3KaJW5trReJMyGkd7ch9w9sEFugp
+	 vzsD6wjo9ukxbqfhP7yJwltELGye/2iMs/qFmCLC8JmnPdKNNlX7TZdjuAxVqCZkxvnQV
+	 SXR4fYrGQZ8xbhx7cmmYnVcW8v4jXJmhIDeZgbqnVxHRcQSWUYYows3ESQUQbPx+ZPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ps2H07aY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W7bmWoLX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A17E606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6057606A33F
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:53:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ps2H07aY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54D731F00924;
-	Wed,  2 Dec 2026 10:53:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W7bmWoLX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F17241F00A3F;
+	Wed,  2 Dec 2026 10:53:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796208800;
-	bh=+3ZKdrfPI+fyJJ6JNSXg0X5+0IVwXYoG4fdvB53ZkiM=;
+	s=korg; t=1796208809;
+	bh=Dg2EAYTF9l6/Qi4Nhr2OYtVc/uZlOrHHhQx2GZq5g/Y=;
 	h=Subject:To:Cc:From:Date;
-	b=ps2H07aY0hWgYCvM0twWRDxZRXNci6P9Q71shlsj7FNOfp9xso12rGo0Ha+otL8jm
-	 PDzFuo0XpwliAwSHfxg+OCHu1+Q7AvZSQyno1QtENkHoCic2/VczVI9eYnhLV0MPpl
-	 6CtlDVK56kFmV9k/ITp1wpWcy53yVTM3JJUPfEUw=
-Subject: FAILED: patch "[PATCH] drm/sched: Ensure stopped entity cannot be re-added to the" failed to apply to 6.18-stable tree
+	b=W7bmWoLXAKuT2dmlHlQy4MkX49oUdzYi7OYFae6QLddXXRvoaPG4+SPdVypmSGk1D
+	 WZpJQ34PTwARx+ds+0Vf7VXDEC5D8SONoej80Qfrjk5bsie08+P/bYwQgPG3tymOPQ
+	 ZMFSKYLVC5rHPKTXMB4yuHJrLCsWugP1CQLJyq3o=
+Subject: FAILED: patch "[PATCH] drm/sched: Ensure stopped entity cannot be re-added to the" failed to apply to 6.6-stable tree
 To: tvrtko.ursulin@igalia.com,airlied@gmail.com,andrey.grodzovsky@amd.com,christian.koenig@amd.com,dakr@kernel.org,luben.tuikov@amd.com,matthew.brost@intel.com,phasta@kernel.org,simona@ffwll.ch
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 11:53:18 +0100
-Message-ID: <2026120218-politely-chain-ca03@gregkh>
+Date: Wed, 02 Dec 2026 11:53:19 +0100
+Message-ID: <2026120219-wackiness-tug-1d0d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 7e2645d5c05ac03f240685fe76a2c04733d36a1a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120218-politely-chain-ca03@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120219-wackiness-tug-1d0d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
