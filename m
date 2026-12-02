@@ -1,106 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796224736;
-	b=N0xcNHttglElBqzJ3kHCtpWZz7z5ddKqSHIDjydNbGb9sQlHGTqbF7Z9oRpd/G+rl3+L
-	 roVDAQAH4/cq9oD9uuLJSeJPBSc4hu8k4NKS/hnD3mvJ4teQcxIpVZrp2GDLGWZWLUWEJ
-	 9Zth2YYARW9TBlibG6l2gJbtjs/5EZgN0I9SsHwATx3Ta4p2tFnQofV+N67/kj41/OAIh
-	 wYyxSgPLl+xXLlfIrmbfiUE9i9dQKYWmCj+EdNEpQ1JCjXxXUOKvXup88s8NWxDTW2Odk
-	 47YrTq5m5cYxtLbW7bpccy/ik5dri0hxyKqAJVDdauSf7BJ2CiRjfH/z3ZKya1kGQPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224736;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=i2URE9wasEw0qgAAlOkVfxeATi6IFEYu2lwDqE7sR5A=;
-	b=w7VRh4RltRO7LknkIWZQwOAqAOisTlls/2E8vKrvv+SZBT2HNHg6sw0J2GqULy9h4K+4
-	 OrFJmNz/O9H1e4Nbke8PCZJ/wZJK3uBy5eh8byMUFQPP7FGKuqqze9UgA+q3ZMhPGpApZ
-	 S05Fn1TLosRWooHvN5Mft1ttofFnjPsD1aWWSMcM4LZ+FrsnNNZk0fAZ+rbIiGF6TedPR
-	 QSHGlkjzh4ibc7NCx9ebTHH776byEtK8wVhsQPTqZjl/S1LRMAl+uQlO2b7in2kqT0+Qp
-	 FF56dE6k2p81gwVU61GqNu7G0t2kz/xv9ytdnDj7IyIn62rrgwgPqP8MXfOlBBMoylg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JyN1meaF;
-	arc=fail smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796225055;
+	b=W+3OyExlwb7jKwdNJQDCjCCNnr77JZ32b/jkNrZECu1nB/YVLckjgab0N3eWguyTNJXd
+	 TQP/MpzuNNSZIRIY9WPVwKzivYCzLb56D9TgkOXETH2dws6tXc35K3tRw4lwonhwQqmKV
+	 8/vk/ALDBqVO5/PRP4cvBSK2gURke81f6/aQPL0j0Ye3KTEaK0RC1U2rx2i9a9Vodkh9/
+	 3X3K7elFKSLITy5fwc2veiZ++wc5HWsWNZDWSlf8zA5MR5uC/CmTuREhCP7of9XnDE1W6
+	 U3odFXqlIbeZMpm3/5caPj+4xeZiG7lSpJc5rylPtazbVa+yH6qRm4jdlppiWITLiIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225055;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=hFhydpvw9Vdhn7WGChzhhH/QohnNIOagQ3tcy59GFQU=;
+	b=kXbIrwujW16/aUhtMp7h4CS1GEyXJmdK1dXSxG4E/xZWbs060BuH/2UE556Cj2CUPdef
+	 L5imrIrfwTZff9EuiBCNKIhBe70mh+0xQO/C97BrE0qMl6TEj8rExUYgJekevXMFbfT7L
+	 yzkDkDEJjgcMc+yu6zltbGyIKCYGxuVEL4I/JShuxJdQAIptBFIRa2Ty1hMcV+ZnvtuO4
+	 bpYFOJc4ENDsuEn9tmunZKiuLGabXaBNWKpiMwtnkfnigmk6bBD/oLIRPy2koCu/gtJrA
+	 /jsT2h4PdKEywO+1p2YaqRJV4o1fX7RrD0ugBB3UNHfQUFtBwRjlPwrjs+d3keL84hw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MH7Hg1yE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE00606A687
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:18:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FE00606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F29606A333;
+	Wed,  2 Dec 2026 15:24:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JyN1meaF
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-93f20b304c0so1177093285a.3
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 07:18:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796224735; cv=none;
-        d=google.com; s=arc-20260327;
-        b=nkVYlLvx4MG6IcYX6HJAWVKF0rVXzOZ8HkzV2LU2He2+BNxq3872EJA9yesbwTcKfD
-         JXRmfRPMl3FYyipSlbrj4fCZlJiixJUvf48W434r79E3ueZxkRsEegpqp9LrXDaqDWTH
-         hZlmd6SKjOf3EeQz/aiUp4anUIeLuP3/wa+8MK2r7gbebdhGz19JcQy9kuQXhkJdAyqg
-         F2aAH1AuHx7fWyWU4cpWn04FUhxWpKfmp1BLtJyb3JhRDgb6sN28KuzZvtn+IvJb/B3i
-         qFWZ9l9PoH49LTbIwl6CqZUS51zFMv2qIgoVJp9S3qEjqST88QvLwBkbMTUqiNYSadw2
-         Hk7g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date
-         :mime-version:references:in-reply-to:from:dkim-signature;
-        bh=i2URE9wasEw0qgAAlOkVfxeATi6IFEYu2lwDqE7sR5A=;
-        fh=+3qrz55eCRpTMYLCLlWTDTFoA1yynwZgxBiiDS427os=;
-        b=ZZQQcAUW9bFjGR0j/3pTZLYqL5pgk94YLkbpGQNZw416a1kjwX7hJMGAFtuvKom9ve
-         zMNmWuU+/U51VvKZy8PQEwG6Nr78ji0aRTV1eSNrpR7Dn7QYtbn30+6/QHqZftsSUITH
-         r9z7ACiTq/FjiC5/AuyojB+tEDZnyhvLkSoDF6BA/hMfi1QWt31d9EnGQDQzog1+soL0
-         LnQpfBaRwao9dfVKPhJBsDz5Y9q79jixEanbQKY5B3gvVXnfFjFegckpyojg5At+iPCk
-         t5T1z7GY1TW71UQ/WtV8HuN7x8WPhlY1HQlEA3oXAJdLtlLaVBagy9rAFCj+ziOhB0m8
-         xXvg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796224735; x=1796829535; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=i2URE9wasEw0qgAAlOkVfxeATi6IFEYu2lwDqE7sR5A=;
-        b=JyN1meaFEYdekoxCT8sUj3JLDgGdTAjn0UD4al/TqyeZfoUbpZC6qoTrRmFTQ8+/vq
-         uQ7kGmVux0Qic5hf/Tcus+xknFmwwqG+YceiOc+G+yo1ElBhNCec1n+9lr7bqvTOQWaM
-         /gVTefgaxZJqd96La8Em2XyBo3A7ErWy1/6dsz6z8w05Ou08fKYeT+8ySeYOwWVOmZwI
-         ina1SXvBNmosrxlalTxDj8IyKadsJd+0OBDVHGwAfz+m/QV2JSCXcQlYf+QSGAsewJnH
-         95xg/xLyytvNOTpA6fJ181oBUhx/aGlNq9cMT4NUALmMlcabGBTwPS/T0XWFPTDLytVt
-         4ATQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796224735; x=1796829535;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:mime-version:references:in-reply-to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i2URE9wasEw0qgAAlOkVfxeATi6IFEYu2lwDqE7sR5A=;
-        b=GlpBIlyb/OZYNHATq8yQzrzw7jMhh19rTdOD+TYtwafzEwegCg94LiNxPrwAkQ1mNH
-         9tFG0Ol57udwCeJdZGvoqxd/CdUAjDlK3gbOs9/sgD9BsG9qp0TI94C7GdXecpvYod4s
-         4uSUIzAuLirUassTItATP35AnxTh6KoeqSWNyREQH0CtWNYbR2r4yPSARxo+h0umHj9I
-         6LiUuWjeNZG/rfQobXSUqZtE9rb9DxIHJg5qx6lX+Hntp6AjMihok2hNVSpuVL9fhl+g
-         9amFNW37XqipKLs2xkKIJXGqx4wdayD1kfSuTv80P/F/QbxUYKR8asIfw+L18KG2Rrik
-         iOCQ==
-X-Forwarded-Encrypted: i=1; AL+hErGG9h1/e2P3lk337lAzbZjXeJVTQKSKvPptKr6FheDtynDlWmBnOZBBZsGshJBriF5S9ZvtUzw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/8OeJULRLJSClO6hIjVvgWGg0yHL7JshDdbb4TykvJHANhpf4M
-	MTq3sqPzWhhZT3vQWP3YUV0trrhvzK/a+1djCOXJvyxU3s8QjxnXiGe/y2GNPu0Qt4BhoW/RrPn
-	VRkdj65OEILKtvVTKffYRhLqhASR2ZVA=
-X-Gm-Gg: AZFdTZcUGkgvxzM66X9wg3kWqndyPZF58Mub7ppLgk+dTe8YtU74g92x3Mm5W0qroan
-	HFl8xX7QXRiiz0ud5gM4xVkXl9orMCzcNzZefy2rRdH6UT/Nweiq2kUxwpVd1hzuNUJ4ain34Hl
-	wRo5d9LEbcEKf8i8Ky189xnlokt3BT1jQMrCFpnbx5Zl65Ty4iILMyCnRQBbTlv74aODxv25HkD
-	1QzI46c6CavE4s1A+hF70ocXT9CPt6EESUb7kfZ1mcpqlpVLjPeNYIkTWig1oX6N+5IiNRQveFJ
-	d8qHJot0otrU16bVZmS7NmsO4+HpcpN1dNxeiOgFhX4T6NHVkwV9HN2DkKVWVP6tpLWI9QO2SHV
-	TzpDQTn6oKyEJTJoFkXr7Z7OZY1s3tR1F+oB4nSOsoytFv0zMNwDrCiX8Z6rbaqtpRKs22Eo1YH
-	Vb9R9JXDxjnik=
-X-Received: by 2002:a05:620a:40c2:b0:949:5db7:b32a with SMTP id
- af79cd13be357-949ba9be85fmr7395258785a.43.1796224735428; Wed, 02 Dec 2026
- 07:18:55 -0800 (PST)
-Received: from 138594053405 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 2 Dec 2026 10:18:54 -0500
-From: thanhnguyentuan2007@gmail.com
-In-Reply-To: <46018d9e-df6c-499c-adbb-4de10edc8806@acm.org>
-References: <20261202041507.603-1-thanhnguyentuan2007@gmail.com> <46018d9e-df6c-499c-adbb-4de10edc8806@acm.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MH7Hg1yE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54F11F00896;
+	Wed,  2 Dec 2026 15:23:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796225055;
+	bh=hFhydpvw9Vdhn7WGChzhhH/QohnNIOagQ3tcy59GFQU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=MH7Hg1yE9jhcgQfeKcWZ3z/yN93u0I3sxzHkUC4k2eRWnc+ffuCLCljHxYBXBoHvQ
+	 KH6hK7APDD+bnop+3dNRDSteC3bYJCugdCH5nnir56kMRGVDvSgLbLk4WQ01UtOSbM
+	 Zq2H5Pd9IpgwzZSBJYHvbRpEKOaelmzkOaMPDzTDPXZ9cMaZTK8mK4W9ffRrCP1Ias
+	 CMPsrcoEAiNGaYEecjUIoFum7UEWgSsXU27a1uzzgAimVOE0xui3cGGa8AAuiCPnRR
+	 S378bvVnM4OdjwSRfslFBajtxWKZwOABux8io2KuaHMPj1LTRDF9brUvaKJFV/gCmf
+	 vzgy2XimFgkeA==
+Message-ID: <ed0707dd-16c0-4f65-acd9-f6f779671fcf@kernel.org>
+Date: Wed, 2 Dec 2026 16:23:52 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,75 +51,147 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 2 Dec 2026 10:18:54 -0500
-X-Gm-Features: Aa3M54pULijQ6pC4Rbj0yt-yRP2HCr0nunv3l445GPz22V19Z4KupPAY4-gIHro
-Message-ID: <CADjmwVVbxqiZg1eQcCVfhDSJ6u+df9q13TRQpMACfNYPdR3FRw@mail.gmail.com>
-Subject: Re: [PATCH] sbitmap: reset alloc_hint to NULL after freeing
-To: Bart Van Assche <bvanassche@acm.org>
-Cc: Jens Axboe <axboe@kernel.dk>, Andrew Morton <akpm@linux-foundation.org>, 
-	Ming Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org, 
-	linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, syzbot+4138704b4276d9a57251@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
+ tables when collapsing
+To: Dev Jain <dev.jain@arm.com>, Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+ Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
+ Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
+ <adf6227a-cd3b-4e08-9aab-a321b4de215b@arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <adf6227a-cd3b-4e08-9aab-a321b4de215b@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Bart,
+On 12/2/26 06:18, Dev Jain wrote:
+> 
+> 
+> On 29/11/26 3:36 pm, David Hildenbrand (Arm) wrote:
+>> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
+>> through find_pmd_or_thp_or_none() before verifying that the VMA is still
+>> as expected.
+>>
+>> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
+>> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
+>> a pointer to a PMD table.
+>>
+>> Consequently, we can end up interpreting the memory mapped by a PUD leaf
+>> as a PMD table.
+>>
+>> Let's fix it by performing the thp_vma_allowable_order() check before
+>> the page table walk.
+>>
+>> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
+>> by rejecting any pgd/p4d/pud leaves.
+>>
+>> This has high urgency, as unprivileged users can trigger it, although
+>> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
+>> in most setups.
+>>
+>> Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
+>> Cc: stable@vger.kernel.org
+>> Reported-by: Chris Mason <mason@kernel.org>
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>> ---
+> 
+> So for retract_page_tables(), when we use the struct address_space to traverse
+> the VMAs, we cannot get a hugetlb or DAX VMA.
+> 
+> But for the case described here, vma_lookup() can perhaps get a completely new
+> VMA.
 
-Thanks for pointing this out. Your patch is indeed more complete =E2=80=94 =
-I
-missed the dangling sbq->ws in sbitmap_queue_free() and the
-init_alloc_hint() failure path. I hadn't seen your patch before
-sending mine.
+Yes, quite scary ... :)
 
-I'll drop my patch.
+-- 
+Cheers,
 
-Thanks,
-Thanh
-
-On Wed, 2 Dec 2026 07:02:33 -0800, Bart Van Assche <bvanassche@acm.org> wro=
-te:
-> On 12/1/26 8:15 PM, Thanh Nguyen wrote:
-> > diff --git a/include/linux/sbitmap.h b/include/linux/sbitmap.h
-> > index cc7ad189c..620480e33 100644
-> > --- a/include/linux/sbitmap.h
-> > +++ b/include/linux/sbitmap.h
-> > @@ -185,6 +185,7 @@ static inline unsigned int __map_depth(const struct=
- sbitmap *sb, int index)
-> >   static inline void sbitmap_free(struct sbitmap *sb)
-> >   {
-> >   	free_percpu(sb->alloc_hint);
-> > +	sb->alloc_hint =3D NULL;
-> >   	kvfree(sb->map);
-> >   	sb->map =3D NULL;
-> >   }
-> > diff --git a/lib/sbitmap.c b/lib/sbitmap.c
-> > index 4d188d05d..59879e27d 100644
-> > --- a/lib/sbitmap.c
-> > +++ b/lib/sbitmap.c
-> > @@ -119,6 +119,7 @@ int sbitmap_init_node(struct sbitmap *sb, unsigned =
-int depth, int shift,
-> >
-> >   	if (depth =3D=3D 0) {
-> >   		sb->map =3D NULL;
-> > +		sb->alloc_hint =3D NULL;
-> >   		return 0;
-> >   	}
-> >
-> > @@ -132,6 +133,7 @@ int sbitmap_init_node(struct sbitmap *sb, unsigned =
-int depth, int shift,
-> >   	sb->map =3D kvzalloc_node(sb->map_nr * sizeof(*sb->map), flags, node=
-);
-> >   	if (!sb->map) {
-> >   		free_percpu(sb->alloc_hint);
-> > +		sb->alloc_hint =3D NULL;
-> >   		return -ENOMEM;
-> >   	}
-> >
->
-> This patch looks more complete to me:
-> https://lore.kernel.org/linux-block/d8da37180d44f60c0d4345683bfa2e3a2cfb8=
-335.1795999192.git.bvanassche@acm.org/
->
-> Thanks,
->
-> Bart.
+David
