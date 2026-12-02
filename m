@@ -1,49 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183285;
-	b=YFFhCDjE0peUsra3skHmPSaUUHTwJ16rlJpHbPl06ohM+HBxm9itEAHZ0gUbGP/BJRpK
-	 /evdp4de7RU3DCkmxdOdTvuJkKOIYxLW618WHh8QA6cVItZS4FBuDdEunIYqIMYVJjEnT
-	 D7vUEgo3kiTaEycLBIdteivOqc9eTp1Qew3Sv3bMz5ph7ogByLCSgXR2XhA6/vGUOQg1w
-	 xrImAfapXt4DMIbZPQaNp5L9AE2ELDD6izqyoPGDYsDkw+6CHkvu1zFFVvCsWZEMppGxw
-	 vXLkCiCfNlB/VHMQyuGRGUIF/pwNO2eQnLAfcugL0G4Hb2gQoqEI18VwKdcPHmcEk0w==
+	t=1796183458;
+	b=045GRzj04FLfEPf6LdieouuGXsKeA1WHwjf3WfptnIw0fP60X3fGf6wGVMFcHfJzEOPI
+	 LKl8wGnCiIZBBmkyOf3DGkEA3pFk4XwZaari5fu/vMONQi3i/xDuuvD8bn225kaud5fkU
+	 niCdpVBco/AmjMGpysZx+pr6IoY2qQ+qKovF1eph01mHRT3ario5q0wzb4vlxu4tizAB2
+	 e/uxD0uY2jyQtEMkQtND9lXqbGJpK70MIPJjrOu2b53ANkcKLCOENtRlqXmP+aEMomxIL
+	 lgtHp5lnqaSnnx2Iv74qjOaQpmcxOvK/52qpQ2yI+yE2AWNe0pys6pxCJxUb2gFlDFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183285;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=V18LxwmAz0bJCt2QPGdkzY/qA7tWAxtO9VJIFMP8jyY=;
-	b=LccIUpJI7AJ40mw688gi44A9orXqE51XGZk9Icym8EEIVhSgCD4pYkL+nKa/QqkJtKb4
-	 9Lv3r6JzcJm6u8MJWCspXk/NGWARMGUPi6C2mCl2X1cpyjNA3pyU5RwJO97rOW81KNcTj
-	 vIpkDpI8WpveECYLB56aq/jPbti3qJVuWRfE7H1RJmmJal2R70TrLzqJsKJZ61yzPbC/W
-	 /TMm52PXK0fKpbsIBrJMNOidkebjhEjnaYohmdSukon8T2uvSezWHIy4pv+LanocrXpTu
-	 tbYa9DELEUqlssHc4dsOFBmqF1FYK1++7Mb20wo3u2N4VMB07WDd6uMfJSUqxs7hNjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183458;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=zDcsmUzJc9xkTZNhOB2RvqafhAmHvol1cbfeiFA54HI=;
+	b=bHK5Kj0Od1KL3iMONFuVl3Y/daaX+wrcg4pNVRkj4yCF5m7vfp+HR63XQxrfWtFDTxPP
+	 QztHuOoI13f7nalRcRx+w1rek6nr2hEJv8Zidrqbyq4ghF0HKPMWdQTtXHbKXgZPJk7vw
+	 hF6PDRNpk9pP5AJtlAl3n2lTEV9LBeixNVgqEdbwXEbZ4UwxEz7PAdTGEEtxf4Ky/Rsz+
+	 oIV3/L8gdgRULsQxfmfsKmOt5lbxIItJSOQ9HOd0uV9t4TrTkx5xMJ4Lb3H77jUpB2VpE
+	 zdKRIJDwz6Utm3TANr0/2YwnYz9jkS8ha41pGTXid1x2/2MXu8ycPsEMYzH7Nr6xF2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="q8XW0RS/";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2wVjAmSG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5803606A322;
-	Wed,  2 Dec 2026 03:48:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7169606A322;
+	Wed,  2 Dec 2026 03:50:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=q8XW0RS/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E5881F00893;
-	Wed,  2 Dec 2026 03:48:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=2wVjAmSG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71EB31F000C1;
+	Wed,  2 Dec 2026 03:50:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796183285;
-	bh=V18LxwmAz0bJCt2QPGdkzY/qA7tWAxtO9VJIFMP8jyY=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=q8XW0RS/tULhAZhDyvxrPDkps8yEPzrl9wbgK53tcg8kkoknbtUybzIHfOTPOCfNl
-	 VlyDA0YYz13H0Iyzn69A3mST3Aroyw9DT/WajkmWmXNnSWhuPanRx++dMXwHxbbaOX
-	 zcxQTxyoxBu6UW4rnesSOhJX/BdTiVkWcOrl1brM=
-Date: Tue, 01 Dec 2026 19:48:05 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,sj@kernel.org,
-	akpm@linux-foundation.org
+	d=linux-foundation.org; s=korg; t=1796183458;
+	bh=zDcsmUzJc9xkTZNhOB2RvqafhAmHvol1cbfeiFA54HI=;
+	h=Date:To:From:Subject;
+	b=2wVjAmSG2Cvm/35WOezm12r0PLLprFV07yF+qWccFfw1y55YndT8iL0r3BQz+oqOM
+	 gxErXn6gaQsVxZi5DMY3qpSxkrfIUI5PemvDn8q6ub0tFmcafaAzL10BfhipqSPWid
+	 XunlmMGsqjjHTH7Dw23/R4KbD1qgn//zj/5BYLlw=
+Date: Tue, 01 Dec 2026 19:50:58 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,
+	manfred@colorfullife.com,dave@stgolabs.net,akpm@linux-foundation.org,
+	songhh06101@gmail.com
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129185631.89391-1-sj@kernel.org>
-References: <20261129185631.89391-1-sj@kernel.org>
-Subject: [merged mm-hotfixes-stable] mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch removed from -mm tree
-Message-Id: <20261202034805.8E5881F00893@smtp.kernel.org>
+Subject: [merged mm-nonmm-hotfixes-stable] ipc-msg-keep-expelled-receivers-from-taking-new-messages.patch removed from -mm tree
+Message-Id: <20261202035058.71EB31F000C1@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,119 +53,102 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/damon/core: do not update stat for core filter rejecting region
+     Subject: ipc/msg: keep expelled receivers from taking new messages
 has been removed from the -mm tree.  Its filename was
-     mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region.patch
+     ipc-msg-keep-expelled-receivers-from-taking-new-messages.patch
 
-This patch was dropped because it was merged into the mm-hotfixes-stable branch
+This patch was dropped because it was merged into the mm-nonmm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: SJ Park <sj@kernel.org>
-Subject: mm/damon/core: do not update stat for core filter rejecting region
-Date: Sun, 29 Nov 2026 10:56:29 -0800
+From: Hyunho Song <songhh06101@gmail.com>
+Subject: ipc/msg: keep expelled receivers from taking new messages
+Date: Wed, 18 Nov 2026 12:28:21 +0900
 
-damos_apply_scheme() update stats for regions that were unable to apply
-the scheme due to the quota.  Those are counted as tried and failed.  It
-doesn't update stats for regions that were rejected by DAMOS core filters.
-Those are counted as not tried at all.
+Patch series "ipc/msg: prevent reads after queue permission revocation".
 
-However, the DAMOS quota-driven failure is handled before DAMOS core
-filters.  Regions that would be rejected by the core filter can, hence, be
-accounted as tried and failed.  As a result, users could show confusing
-stat changes.
+A process whose read access to a SysV message queue was revoked by IPC_SET
+can receive a message sent afterward.  A blocked receiver needs no
+capability and can have a different UID from the queue owner.  Patch 1
+prevents delivery to a receiver awakened by IPC_SET.  Patch 2 closes the
+window between the read permission check and waiter insertion.
 
-Fix by handling core filters before quotas.
+IPC_SET wakes all blocked receivers, including those whose read access is
+unchanged.  Each leaves q_receivers when it runs; a receiver that must
+wait again rejoins at the tail, so IPC_SET can change their FIFO order. 
+Until they run, a sender queues a message instead of handing it to one of
+them.  An authorized receiver may then take it from the queue.
 
-The user impact is not critical.  No crash or leak happens.  Only the
-DAMOS stat could occasionally move in an unexpected way.
+Waking only receivers whose access was revoked is not a small change. 
+IPC_SET runs in the setter's context, but ipcperms() checks current's
+credentials and invokes the security hook.  Deciding which waiters lost
+access would need a way to check each receiver's credentials and security
+policy, with appropriate audit behavior.  Leave that separate from this
+fix; IPC_SET is infrequent, and the existing wake-all behavior remains.
 
-Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
-Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
-Signed-off-by: SJ Park <sj@kernel.org>
+This patch (of 2):
+
+IPC_SET sets a blocked receiver's result to -EAGAIN so it retries its read
+permission check.  expunge_all() leaves the receiver on q_receivers; a
+sender can hand it a new message before it wakes.  If IPC_SET revoked its
+read access, it receives data that was sent after the revocation.
+
+Mark every receiver that expunge_all() touched and skip it in
+pipelined_send().  Keep it linked until it wakes so IPC_RMID can still
+find it and change its result to -EIDRM.  The sender queues the message
+instead.  On retry, a receiver with read access can take it from the
+queue; a receiver whose read access was revoked gets -EACCES.
+
+Signed-off-by: Hyunho Song <songhh06101@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
-Cc: <stable@vger.kernel.org> # 6.6.x
+Reported-by: Hyunho Song <songhh06101@gmail.com>
+Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: <stable@vger.kernel.org>
 
- mm/damon/core.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ ipc/msg.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/mm/damon/core.c~mm-damon-core-do-not-update-stat-for-core-filter-rejecting-region
-+++ a/mm/damon/core.c
-@@ -2790,6 +2790,9 @@ static void damos_apply_scheme(struct da
- 	}
+--- a/ipc/msg.c~ipc-msg-keep-expelled-receivers-from-taking-new-messages
++++ a/ipc/msg.c
+@@ -82,6 +82,7 @@ struct msg_receiver {
+ 	long			r_maxsize;
  
- 	if (c->ops.apply_scheme) {
-+		if (damos_core_filter_out(c, t, r, s))
-+			return;
-+		sz = damon_sz_region(r);
- 		if (damos_quota_is_set(quota) &&
- 				quota->charged_sz + sz > quota->esz) {
- 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
-@@ -2799,8 +2802,6 @@ static void damos_apply_scheme(struct da
- 			if (damon_split_region_at(t, r, sz))
- 				goto update_stat;
+ 	struct msg_msg		*r_msg;
++	bool			r_expunge;
+ };
+ 
+ /* one msg_sender for each sleeping sender */
+@@ -255,6 +256,8 @@ static void expunge_all(struct msg_queue
+ 		struct task_struct *r_tsk;
+ 
+ 		r_tsk = get_task_struct(msr->r_tsk);
++		/* IPC_RMID must still find this waiter and set -EIDRM. */
++		msr->r_expunge = true;
+ 
+ 		/* see MSG_BARRIER for purpose/pairing */
+ 		smp_store_release(&msr->r_msg, ERR_PTR(res));
+@@ -819,6 +822,9 @@ static inline int pipelined_send(struct
+ 	struct msg_receiver *msr, *t;
+ 
+ 	list_for_each_entry_safe(msr, t, &msq->q_receivers, r_list) {
++		/* IPC_SET needs the receiver to recheck its access. */
++		if (msr->r_expunge)
++			continue;
+ 		if (testmsg(msg, msr->r_msgtype, msr->r_mode) &&
+ 		    !security_msg_queue_msgrcv(&msq->q_perm, msg, msr->r_tsk,
+ 					       msr->r_msgtype, msr->r_mode)) {
+@@ -1178,6 +1184,7 @@ static long do_msgrcv(int msqid, void __
+ 			goto out_unlock0;
  		}
--		if (damos_core_filter_out(c, t, r, s))
--			return;
- 		sz = damon_sz_region(r);
- 		ktime_get_coarse_ts64(&begin);
- 		trace_damos_before_apply(cidx, sidx, tidx, r, nr_accesses,
+ 
++		msr_d.r_expunge = false;
+ 		list_add_tail(&msr_d.r_list, &msq->q_receivers);
+ 		msr_d.r_tsk = current;
+ 		msr_d.r_msgtype = msgtyp;
 _
 
-Patches currently in -mm which might be from sj@kernel.org are
+Patches currently in -mm which might be from songhh06101@gmail.com are
 
-mm-damon-core-copy-only-installed-probe-in-damon_split_region_at.patch
-mm-damon-core-add-damos_filter_type_age_ms.patch
-mm-damon-sysfs-schemes-support-damos_filter_type_age_ms.patch
-docs-mm-damon-design-update-for-age_ms-damos-core-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-age_ms-damos-core-filter.patch
-mm-damon-api-define-damon_filter_type_active.patch
-mm-damon-ops-common-implement-damon_filter_type_active-operation.patch
-mm-damon-sysfs-support-lru-activeness-based-damon-filter-setup.patch
-docs-mm-damon-design-update-for-damon_filter_type_active.patch
-maintainers-change-damon-scm-tree-to-mm-damongit.patch
-docs-mm-damon-maintainer-profile-use-damongit-for-patch-baselines.patch
-docs-mm-damon-maintainer-profile-drop-scm-trees-section.patch
-docs-mm-damon-maintainer-profile-update-key-cycle-dates-for-damongit.patch
-mm-damon-api-introduce-struct-damon_report.patch
-mm-damon-core-implement-data-attribute-report-queue.patch
-mm-damon-core-introduce-damon_submit_report.patch
-mm-damon-sysfs-add-admin-reports-directory.patch
-mm-damon-sysfs-add-reports-producers-directory.patch
-mm-damon-sysfs-add-producers-nr_producers-file.patch
-mm-damon-sysfs-implement-report-producer-directory.patch
-mm-damon-sysfs-implement-report-producer-type-and-state-files.patch
-docs-mm-damon-design-update-for-report-system.patch
-docs-admin-guide-mm-damon-usage-update-for-report-producer-sysfs.patch
-docs-abi-damon-update-for-report-producer-sysfs-files.patch
-mm-damon-core-introduce-damon_filter_type_report_made.patch
-mm-damon-core-introduce-damon_report_exist.patch
-mm-damon-paddr-support-report_made-type-probe-filter.patch
-mm-damon-sysfs-add-filter_report_type-file-under-probe-filter-directory.patch
-mm-damon-sysfs-support-report_made-type-probe-filter-setup.patch
-docs-mm-damon-design-update-for-report_made-probe-filter-type.patch
-docs-admin-guide-mm-damon-usage-update-for-report_made-probe-filter.patch
-docs-abi-damon-update-for-report_made-probe-filter.patch
-mm-damon-api-introduce-user_report-report-type.patch
-mm-damon-sysfs-add-user_report-support-for-report-type-input.patch
-mm-damon-sysfs-implement-report-producer-addr_startend-files.patch
-mm-damon-sysfs-implement-submit-command-for-report-producer.patch
-selftests-damon-sysfssh-add-basic-tests-for-admin-reports.patch
-docs-mm-damon-design-update-for-user-report-support.patch
-docs-admin-guide-mm-damon-usage-update-for-user_report-report-support.patch
-docs-abi-damon-update-for-user_report-report-support.patch
-mm-damon-sysfs-define-damon_sysfs_cmd_name-type-and-array.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_store.patch
-mm-damon-sysfs-use-damon_sysfs_cmd_names-in-state_show.patch
-mm-damon-sysfs-remove-damon_sysfs_cmd_strs-and-nr_damon_sysfs_cmds.patch
-mm-damon-kconfig-update-for-features-other-than-access-monitoring.patch
-mm-damon-kconfig-clarify-kunit-scope-of-kunit-configs.patch
-mm-damon-vaddr-advance-migration-attempt-in-folio-level-for-filter-out.patch
-mm-damon-vaddr-use-damos-last_applied-for-migrate-action.patch
-mm-damon-vaddr-implement-sz_filter_passed-for-migrate_hotcold-action.patch
-mm-damon-sysfs-schemes-drop-redundant-and-racy-zero-target_value-check.patch
-selftests-damon-damos_apply_interval-remove-unused-variables.patch
-selftests-damon-remove-unused-imports-of-sys-and-time-modules.patch
-mm-damon-update-file-intro-comments-to-call-damon-just-damon.patch
 
