@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796219665;
-	b=wYFgWGfh0vhCTzyz0Mf5xkB5oALM6+Wk9E6Xma8tanTFJEkl5NzOc8WK1kthvsraDF9G
-	 HtT6z4tXyB4oAsBAlsXov/kUK8lyC0o9oNx+HfOlKEJlTHRsWMDgLxbPCFKwxye/NMt/X
-	 Z9ebePvE8j9m9McwIJSosyTOmWSXEXWKd6bvWfq1+U0D0SBV9Uwf7WmviXyQxyAb9pX5U
-	 u9CxFC4Ib+mIOEQDvWNlvHM9HMzJn/FNrLvLCgNGtQwBfl8Xk3ZdZPEQFox8gclxt/lSX
-	 K5QQVgpOPtPrgzBsdy0w+F5x0GiCOLdKfGLp6UEYEM19mJEqGXkD53lJg3HUz0mQzeA==
+	t=1796219870;
+	b=BYLm8ynCR88cLGhwlQVUyxLT+hhTqkTvY0qUYC1FGpDfmtMbURKDbLlhPLugmITAkWgx
+	 oVu7oOKUrctgGY+2YHDFcmG/p4NSkME3EyjZ77cxHuJFfNRpIGJI0dE7arYvfbTmLzIWt
+	 qhkX5BHOtugEPVQmNarolbgQuNuF0Y3uz4Dzm+w/Xxk5zHH2HIXXGYVjcfmJkvgqRb945
+	 9ZiE/wEQUl4lnN34M/w++2KMYsdaOgRewHLPTz5yu6KlvZPs/zEnshbb/m0llHE5sWYb0
+	 uighm053CAnkduSxFza33zhZxLm8naZx2++67f7FG0LTvzjYhK5a4ozK+XMvF1G2Qeg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219665;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=sRfSIgxSPbrQGMe1ttUMSBV3CvxoGba3NB5u15koKtQ=;
-	b=JOpew0xvk9cVYuaJTBccGpFMgj/JdogbaI4lzkq1n4R4mITCXGWz6+gOTNv1JvO6si50
-	 iMf41cHn6qT0Ebs3KfI/a0nhYANerZLRZjn5XcJy1V2AAfRA1CDoPQmUPp8F/8Jqa21D+
-	 lnkTxk+iXgvBs5obZgx5TEolIs5IXQou9y9frFKv5/3rpK4X8aZ7u4pWHdSwvwvRl90VO
-	 sxUv0+Oh2CASrJOimgoV4Wxm9WNtbG9E0RHtGb3UqEIM8I6F4Qine1hcI+5beNq7A4mT/
-	 N1+JhcJLltB/j7OaWFIPtrSSGHJ186eg4G6KwndtRESyvitRSCSw6btsU6paUhviYFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219870;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=INfh/mJOHUF8w9XZLFQBkKDmB9Wm0TBrwr9ggz79QZE=;
+	b=MwXF+ue0NzDSiScA1soPt0wyVrdfoix33S7guvRwf3NCeqIEpns0WiU52O9EypGxf01s
+	 COdQTcQnrBc0Z3x8RYTlc5mXmZVlrV/K12oKKDCW1R15sptembnFPJf9E32g9nyGpkE/Y
+	 ux6lYzNNMPP2zkUKtG3p25VRa4gHbKFOc54NZ/MbDSl+oCaOqpnMf2OrsDfzvoQwrubPG
+	 0okd29z+0WbnkZPPC58eXZgaV8yPcaZXyWGBUy9EggFhPL/vDQWZJUkBn6QFbbsq7K6Jl
+	 hjKtH3vPbh3AHdtL5unBdserqWIZT1HnDBqYnPrRsaNyFaN3e/Ye33KcaIcirg5MsGg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=UttutAQa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.41
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012041.outbound.protection.outlook.com [52.101.66.41])
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=HzfWgGfD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 790A0606A327;
-	Wed,  2 Dec 2026 13:54:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 790A0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18D48606A31A;
+	Wed,  2 Dec 2026 13:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18D48606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=UttutAQa
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YDDK6lKkNuDLb7oqJTMBAcW5y2PU/RebUs9Tv3cZ/5iXzzrtktBFo8DhsjA37/4loyRJJR+7hR9hLKD/pZKUzSci1eXcqqjU05T7bXtNzREfkLGNcvA4Cja217EoCYL7fp/vJDHr2JXT7Q3MfbV516oL6Uv2rPVfgloHaa7N8TYTmYwQ3y48l0+kHBimSzAuu+A+BTAOwSY74owNeg5ha//JlcpsihpqyKeQ71daiQABh2OKGvxYZyBuSIMsAm4fI5p3o77sf6Wqf9aSdeB+r+Hkr6TYYZzHvMpm5JoO3fe9fqb+sCz1URQjzL1QdMDcfoTNWOfypCUgOCG41+JJKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=sRfSIgxSPbrQGMe1ttUMSBV3CvxoGba3NB5u15koKtQ=;
- b=RDMXJ5O/IyBrDoct7GHEajKZLIddVVbtjvJ5ksui0iS38jn3Jc5xh6MH5xwZriUDwi2ZGBSsEiS3iVnF/oZkoupGjR8lbJUt0J7vzQo5BH6Q8T9xBe5Pxqm8xeYYpOXdCASeAhSvpubbIC32OdJPPJ8DBMLn3NtQYrMuBJOCHqmEq+jds6/bPj+rOEP7RRm7RAO+pIZAUsl+g/ewT41/BwNtVz54HPYCf5PJYeeHWdadAO36cwr0EbnZ4NTARvLdMkBqSogc6/2ia57K5WzoMto+o/2Pz32aD31fAzA72FFm3toE4+r9eAC20oknWa/O7HDFuF/JVDT6T/3W0rfyUg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sRfSIgxSPbrQGMe1ttUMSBV3CvxoGba3NB5u15koKtQ=;
- b=UttutAQaNCKWaAz0vCvYjXFIczw0cz5I3O+2Y2/8Ex6NdqeSFqUpWh+qh1S7t3UGIwSd5zm0LD+qwbFuEzNuKkBjRfOF9KSqWVekJ70Vu2bs3YuyXhkoGwRw2VPpWXM/lHN08ZkYupsXNeXhzrxlwY1xvoPc928oy35mkEJW/KCFgXx0jc5R/Neef6lZwZH9L0AOBg9NDaSVegwLUPucl847b+Cq9m+9Svfun0/dQo+dNhkDxsbyv0RSHCUs6Op/hHOsXQ62SB8cy7GcKEUNv8s7tkxKcGMm/wl1eDABxQ3DIiiSnZu4eat83FVsdM8RAmlGMCzt+6iJa4N6rD+v2A==
-Received: from AS9PR0301CA0013.eurprd03.prod.outlook.com
- (2603:10a6:20b:468::13) by GV1PR10MB6635.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:150:83::6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.4; Wed, 2 Dec 2026
- 13:54:20 +0000
-Received: from AMS0EPF0000056B.eurprd02.prod.outlook.com
- (2603:10a6:20b:468:cafe::96) by AS9PR0301CA0013.outlook.office365.com
- (2603:10a6:20b:468::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 13:54:20 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- AMS0EPF0000056B.mail.protection.outlook.com (10.167.242.121) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 13:54:19 +0000
-Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 14:55:39 +0100
-Received: from [10.48.87.93] (10.48.87.93) by STKDAG1NODE1.st.com
- (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 14:54:19 +0100
-Message-ID: <d40fec79-94b3-4afe-bc3c-1a66434fda63@foss.st.com>
-Date: Wed, 2 Dec 2026 14:54:17 +0100
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=HzfWgGfD
+Received: from pengutronix.de (p20030102af17cb00796611a948ef4207.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:7966:11a9:48ef:4207])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A1F6A202853;
+	Wed, 02 Dec 2026 14:57:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796219862;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=INfh/mJOHUF8w9XZLFQBkKDmB9Wm0TBrwr9ggz79QZE=;
+	b=HzfWgGfDgfZhtY5ObRrGmPHgWt/VpOqif3nuCYqc9qaM5SyCF/J6h6TTjmJrDf8WHkmzPH
+	ta5v8epw/sjUz7jJVXxe8jnhMVU/t6Q9aI3vThHAFDtlYHcdSi0bLBZwt20Za4PC+fnE+C
+	TczRNYx+1uaKhexwo9SFil9vKj52/dGTDy+JIo9JfEi79mw5ecIRcTWGGIUe0ZaOBx/whK
+	n396U+nFrKTocKJ21671vCDkQF5ZH4ISi5Rm4UqDEkZw5V6KgN8BU4DLcjMxfeRGie19Pk
+	N6MdPngCOCFJSkgVCRj0GtIiDCdAeUOf/DETbAbqY2ax8p1Z3LYgo9VBvHBonA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796219862;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=INfh/mJOHUF8w9XZLFQBkKDmB9Wm0TBrwr9ggz79QZE=;
+	b=Z6DaVp+pB06MCiwvTpCEhjVdHkDHuKLk3WGIPgaRP+BwbnkwiTkNLeC4HVA1W82EZV/zuc
+	yFIS+/AV49VxC/lFg1DfrTMD5Q0/+cEqkuPV5sH1asrRw/JpIYrD+LkARC9b9H3MtA3EXO
+	bJxsTqT7jkRhzVY4LvChcSdI5ia9DiojfvleWJZ1yThlQnW5Wz7g+dklbmlnJu2uTgwtrZ
+	ySQ0hwVKnew8IgoRmwmkFfUSHp93moUj9sg3XEw1nVAN3GUfm7HE2gEgJIWqkFUpBUDWSA
+	W2x+Khw/5McjJPqeRL2wWmc1rXsHmfw3xNeQJuaiNtI96zSoVIaXlUDvgxFqKA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796219862; a=rsa-sha256;
+	cv=none;
+	b=I+GWBdsfto1ayVLHvIYTAFU6SBrtp4GFfH9hC3TTvAvVctLSBZioZpjNPEFRIRVV/f7UxJ
+	okj+u7+zrI1aV7/6JnvpUj1WJJQKb8XjcCelxHk0UxmIFZBC15PoHbbKr9vwJDHLyi/c0V
+	b8Yae5XtPlPka7w1FotHg2j7QuGTwfC65eNDF2twSvo4q2GwjtAorf9fWYWZNLds9TUeQC
+	1SLgiyp785XV4e+eF/iOoIHfDvvVJ4S3DV74bjWpQYcT4d1DjUUlYO+FM6DkGGQsIE56Gt
+	g9CJB+eK/ArGaTBsnfjz83KRZWXFyhT5xNMiSIu3JjUS/a+Is7tKPDgmn6NHJQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH can-next v4 0/6] can: bittiming: fix integer overflows in
+ the userspace bit rate conversion and reject invalid timing constants
+Date: Wed, 02 Dec 2026 14:57:26 +0100
+Message-Id: <20261202-bittiming-fix-conversion-v4-0-fae7aaaf3191@pengutronix.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,101 +83,109 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/8] memory: stm32_omm: Depopulate child devices before
- disabling clocks
-To: Lee Jones <lee@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, "Maxime
- Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
-	<alexandre.torgue@foss.st.com>, Christophe Kerello
-	<christophe.kerello@foss.st.com>, <linux-kernel@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>
-CC: <stable@vger.kernel.org>
-References: <cover.1796203994.git.lee@kernel.org>
- <a7f884f8ebfd8b80acfdb14ed77ee8c1d652bc84.1796203994.git.lee@kernel.org>
-Content-Language: en-US
-From: Patrice CHOTARD <patrice.chotard@foss.st.com>
-In-Reply-To: <a7f884f8ebfd8b80acfdb14ed77ee8c1d652bc84.1796203994.git.lee@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
- (10.75.128.132)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS0EPF0000056B:EE_|GV1PR10MB6635:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1575cab0-86d7-4a95-fd9d-08df507bc37b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|1800799024|36860700016|23010399003|376014|4143699003|18002099003|22082099003|13003099007|11063799006|10067099003|56012099006|261022075727099003|261028144727099003|261022105027099003|261026140227099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	BF0aC6Dp1uyyrDzmk91cdAbV7KlZZlwwrXWeTos7J9cfIq8dQ4/WzIk8+kCJzG8j/PU2vYV12OO5q3r67RkJHBAJK3BKAMjyAwaLqrWpe0ven3yDkRkSQNnF6qESNTAcU1MS8/iXa6L7SexqCL8Rna15FH3KiZFwyK2C9F/NCGGHJTs+hH3TorSSKAfQBnQ9RkpF2nFk0IyzlDDccwjlSyt3riXCGTnv93JznL5KlffyLqGWdLNHwQgHnfFyK9n5w/S3QmaoBUIaBqe1tJN7ExGm5IGIkMjDlSdbWviEJ9WJI6CfQ1sy8bbSV6WwjgxLZEZqiNNAPkiSXnlHy9OlX52EoFd3/Ic0ieh1WKKnHujpBxQrz8XOD0MG+3hoHWcekc4mg2KJBVMLjj6200PWOgM7TQVro12doRSV+7CW7JwcQ2AJKx8OEu4T9rBK3IjnzNgrLm3BG8GDo55JmbLs2WMLCyqZFrl7OPaX02rvO9FxEeZM02r11/UeC73EelmPXU1iF45yvGnimWEtdMog2qQAy/wfJdiy4zBN08fbLIGJUgOEuuMcJKB6K3K5xgjC3ml+r3kcmnZWmdkcyoJDggfvfsrAewO3Cz37oTi/YXTO2JBRIDDetPLKZAUlACVliCZEBKYql0jPTswYP9/lBw==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(23010399003)(376014)(4143699003)(18002099003)(22082099003)(13003099007)(11063799006)(10067099003)(56012099006)(261022075727099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	wnWoKJogEJ3zj9PIHSVTu3DcabW8FXtYLCJtqWDWDbnDOEStyZT0ULjDujRKoA9KIdfzlJhe2qw5qVDdvWsfMVg94NF2CuEl0CTYByaxZBWRScHsqJNySd2zVGabvcm7U78i1fB/dMaW3ZXd2PSiBVlI7PlauJAACoKH5DCByL/4E0JYLH094hs/8N9m9F3SizkuHRRyEsQSfpfXA2BQyDcEzPl4BtbrPA/vqtoZi6O8l7LRk1hJlaOVo635+zpudRYDnjr6AglM6eL17tiMGcpQgXWYNfs/S2Ud2GfmWM/YBNaQdSlS/TWPt87pRnH5h1CtZ4D4pu4nPnfe9HeilohKcUvOcaTu4lViMIbXHPsX/VxUgDGikIkRxHd552WIMOosvSDM73JYfmU0ce+U/XBu5/deA0WcX0l405H7zXXjJCUMQhkWP+LdN9nAy8AX
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 13:54:19.9948
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1575cab0-86d7-4a95-fd9d-08df507bc37b
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	AMS0EPF0000056B.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR10MB6635
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42PzW6EMAyEX2WVc40ch59lT/seVQ8hGEhVklUSE
+ NWKd2+gUi9VpR5Hnvlm/BSRg+UobpenCLzaaL3Lony5CDNpNzLYPmtBSLVEktDZlOxs3QiD3cB
+ 4t3I4QkClRqW4G2SlRI4/AmfHiX4VRjtwvCXx9n2JS/fOJh3kwzsEP0OaAuufMryiwlaWVBfUY
+ oUgIcYlJ6c59s19nLX9KIyfj/hkY/Lh83xipbPw3CsV/r13JUBQNV81UlO1pO4PduOSgnd2K3o
+ +p67qvzSVaVzLoaXeNHWPv2j7vn8BG1Cd/24BAAA=
+X-Change-ID: 20261021-bittiming-fix-conversion-24a033ebf153
+To: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Vincent Mailhol <mailhol@kernel.org>, 
+ Oliver Hartkopp <socketcan@hartkopp.net>, 
+ Wolfgang Grandegger <wg@grandegger.com>, 
+ "David S. Miller" <davem@davemloft.net>
+Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
+ Sureshkumar S <ssureshmsd7@gmail.com>, stable@vger.kernel.org, 
+ YuanZhe Liu <25031212351@stu.xidian.edu.cn>, Bin Yu <byu@xidian.edu.cn>, 
+ Cheng Wen <wencheng@xidian.edu.cn>
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3344; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=x3upIH5qK0eIdda67IBGO27nkMFi8OIRna16fm4ZiEo=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYsgWUD5bLHLi8QNRlyVbeGaf0Jux3vrzObMjQnuVEuw62
+ f7H3d27u6OUhUGMi0FWTJFl6Y8TigKBDqW9LxMmwcxhZQIZwsDFKQATcd3AyLD7cvqW5w1PLkV9
+ +tjKmP+hJutLbUTVztQTVbqsu9e9LuRiZLi0dLvzvWU8ZYaidhMOvnRU/fBW7BTnHSXBtqjWuBi
+ p5xwA
+X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
+ fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
+This series combines all bit timing relates fixes into one series.
 
+Patch #1 by Sureshkumar S fixes a potential divide-by-zero in
+can_calc_bittiming(). If the 32 bit `tsegall * bt->bitrate` product wraps
+to zero for bit rates carrying enough factors of two, the following
+division faults. A bit rate of 16777216 is already enough, which is below
+the 20 Mbit/s CAN XL data bit rate ceiling.
 
-On 12/2/26 10:33, Lee Jones wrote:
-> stm32_omm_probe() registers child OSPI devices via
-> devm_of_platform_populate(), whose devres cleanup runs after
-> stm32_omm_remove() returns.  When CR_MUXEN is set, stm32_omm_remove()
-> disables the OSPI child clocks while the child drivers are still bound
-> and may access their hardware during removal.
-> 
-> Populate child devices with of_platform_populate() and explicitly call
-> of_platform_depopulate() on partial population failure and at the start
-> of stm32_omm_remove() before disabling the child clocks.
-> 
-> Fixes: 8181d061dcff ("memory: Add STM32 Octo Memory Manager driver")
-> Closes: https://sashiko.dev/#/bug/linux-24c34b63-4c84-4d67-8ee1-eb7964079c44
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/memory/stm32_omm.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/memory/stm32_omm.c b/drivers/memory/stm32_omm.c
-> index 3599683ab04a..5ff63870421f 100644
-> --- a/drivers/memory/stm32_omm.c
-> +++ b/drivers/memory/stm32_omm.c
-> @@ -368,8 +368,9 @@ static int stm32_omm_probe(struct platform_device *pdev)
->  			return ret;
->  	}
->  
-> -	ret = devm_of_platform_populate(dev);
-> +	ret = of_platform_populate(dev->of_node, NULL, NULL, dev);
->  	if (ret) {
-> +		of_platform_depopulate(dev);
->  		if (omm->cr & CR_MUXEN)
->  			stm32_omm_toggle_child_clock(&pdev->dev, false);
->  
-> @@ -383,6 +384,8 @@ static void stm32_omm_remove(struct platform_device *pdev)
->  {
->  	struct stm32_omm *omm = platform_get_drvdata(pdev);
->  
-> +	of_platform_depopulate(&pdev->dev);
-> +
->  	if (omm->cr & CR_MUXEN)
->  		stm32_omm_toggle_child_clock(&pdev->dev, false);
->  }
+Patch #2 by me fixes fixes a similar 32 bit multiplication overflow in
+can_calc_bittiming() for `brp * tsegall`.
 
-Hi Lee
+Patch #3 by Sureshkumar S hardens the candidate rating in
+can_calc_bittiming(), which applies abs() to an unsigned subtraction. A
+wrapped difference is read back as a small error, so a bit rate far outside
+what the controller can reach passes the 5% gate and is silently accepted
+instead of rejected.
 
-Reviewed-by: Patrice Chotard <patrice.chotard@foss.st.com>
+Patch #4 by me applies the same hardening to an abs on an unsigned int
+subtraction in can_update_sample_point().
 
-Thanks
-Patrice
+Patch #5 (by me) rejects too high values for prop-seg/phase-seg1 in
+can_fixup_bittiming().
+
+Patch #6 (by YuanZhe Liu) reject unusable bit timing constants while
+registering CAN interfaces with register_candev().
+
+Sureshkumar S says:
+
+Both problems were found with a netlink fuzzer against dummy_can and
+verified under KASAN in QEMU. Testing covered the unpatched tree, patch #1
+alone and the full series: bit rates from 125 kbit/s to 10 Mbit/s produce
+byte-identical bittiming at every step, patch #1 alone removes the oops,
+and patch #3 turns the silently accepted out-of-range bit rates into
+-EINVAL.
+
+---
+Changes in v4:
+- reordered patches
+- patch #1: reworked patch description
+- patch #2: new
+- patch #3: reworked patch description
+- patch #4: reworked patch description
+- patch #5: reworked patch description + add Fixes tag + stable on Cc
+- patch #6: reworked patch description + also check brp_max
+- Link to v3: https://patch.msgid.link/20261130-bittiming-fix-conversion-v3-0-e61f92dc76d0@pengutronix.de
+
+Changes in v3:
+- patch #1: reject divisor exceeding 32 bit instead of using 64 bit math
+- patch #4: rename constant
+- patch #5: new
+- patch #6: new
+- Link to v2: https://patch.msgid.link/20261130-bittiming-fix-conversion-v2-0-36e8a0275923@pengutronix.de
+
+---
+Marc Kleine-Budde (3):
+      can: bittiming: can_calc_bittiming(): catch brp * tsegall overflow
+      can: bittiming: can_update_sample_point(): harden sample point error calculation on unsigned operands
+      can: bittiming: can_fixup_bittiming(): reject too high values for prop-seg/phase-seg1
+
+Sureshkumar S (2):
+      can: bittiming: can_calc_bittiming(): fix potential divide-by-zero
+      can: bittiming: can_calc_bittiming(): harden bitrate error calculation on unsigned operands
+
+YuanZhe Liu (1):
+      can: bittiming: register_candev(): reject unusable bit-timing constants
+
+ drivers/net/can/dev/bittiming.c      |  8 +++-
+ drivers/net/can/dev/calc_bittiming.c | 17 ++++++--
+ drivers/net/can/dev/dev.c            | 85 ++++++++++++++++++++++++++++++++++--
+ 3 files changed, 101 insertions(+), 9 deletions(-)
+---
+base-commit: cb9006be6e667801260d6135696979c17a8e915d
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git main
+change-id: 20261021-bittiming-fix-conversion-24a033ebf153
+
+Best regards,
+--  
+Marc Kleine-Budde <mkl@pengutronix.de>
+
