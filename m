@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238849;
-	b=kWbXPs3npSyw2pGHcB1db7R15YMPpiNmnqAgJOL6G2+9/XrZGroGe104RgLPKwuVlDG1
-	 W8/cKmmn1g6Q+sF3Sfx09Wzeh/Z9blMRJ0lzQ4AKM6HhMYCbk9lR/WtlFqt8dsqSECP6s
-	 z/JhzdrOTBrfhSjEWal2mUJnauUGti8IcgZLQUoziGErwnpwyuDtw1J6ZU7q2GMxVYFYH
-	 8SZ+9VcQQP8YgqmG0/92gG7qeFzra1xF8gg9AP/GLzjwfZJxr2RoVFsQ78RKu7atpJ5yo
-	 jAy1OzGIxW+79Ellhz0IOR/VsSwWA4dytHNAuDTdCP1eoWej6Myu8EJ83j+qKi9TEGg==
+	t=1796238944;
+	b=vMEZhZwLi3a80gRav/9gGkhqBs8Do+ZS3QBuVTYDGlv1TuOhF+lHHFeT+zuB+ulMY2d9
+	 BG+EXaS9cdar3DgM4A5i9ShI8P4SJh6lQ++OSGm7Uc+eiirUeUySy3zWVUZeniI3sZGnJ
+	 YZ42d5hkQu1QTJevPgk+otDddHon4GB/kWG6fLrgPC/hf1kN48/Mmvy4l/pQaf+K53Wgm
+	 m6qKEhIGsgf28CWpklVIcy2UPOrocqToMrzeEdpLYviNOBbmdTv53iFTWpl0I/KfSx03c
+	 zPFAYjmTR96n5sdy+KoONZXg+/Ek+9F1NhdWkK4Ly5TQ0uQNDIWxalKWKcUsL0z1sxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238849;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ytNje5twMYQDP5QYosRffjPhj6YIg9QgHDArNARcPpQ=;
-	b=h6bDFgA/V07UknUu8bDhgRgwf28ihp8OIZm/OFqekoZWQ/6oSzqU/VQi7ZReU4rZVfsN
-	 duyzHoxfDkLeKnDOM8ysAYmfOuF0RTv3H6D68qvTmu4ZsBoH7CpZhmkZ9+JWc1hBQtPL6
-	 J5/54XsjGoylnYw0LXEr62aAaWTJ4QkBgT7SIUxdax3nyPWk1aTAG/AITik3T+OVKHuXE
-	 EDHWQAmCXHRIxRIUP2JSr85XX/MoqVb9VCaKF6STxBMBqKAlK4IpGOq7zMB3IiLYuzhCj
-	 Z9rmAz8Vv5GQcjFVQbiXEdAu/MKpy/YRqQPHvgo/S7AW3cI4ViCwaAQ1uVSA0zgbKlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238944;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fplwoqaT+PMdQ99FCT3i/BX6jFfDZKqxA/L387NstCM=;
+	b=EmsnQt5eKdV+RAyuqSZaIK1z4fCV/WYARe2OFjSfOXz5XU6ogwDwFQq8eXtnMBwlvgAE
+	 wFRFeq7eoPVooZAmKR+pmHHBu/3SF+KXGBKKrcZR0CcBvPo2bCnQRUnjZ56e2B0um+zjb
+	 xIKr5NxZripFcZDSQxewZA/3SUrQNYtEaSGTHB3sQotRWPghDLIwr2qMjRifxIkPOpwiU
+	 RzpgmpucJxsmNaGJXgTU9sXBkxnVAJD8WzYjVjAikCm80CcR/h5u/g5fkEVU/7ybXLuFr
+	 rhEA0oQ/UaiWmlnkR65QLSoiG4APGxOmrO/DB0yiLuZCbRtti+WNGPrCWN8Dql2ichQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="al73/WWI";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R6V4xpkZ;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F38E606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 19:14:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B56606A68A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 19:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93B56606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al73/WWI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360AD1F00897
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 19:14:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796238849;
-	bh=ytNje5twMYQDP5QYosRffjPhj6YIg9QgHDArNARcPpQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=al73/WWI/S3IVXlFFwqW56zZnOg/tErfQHB37pvQYkLi7lL9i1L9V3jTsq7Tw7n7V
-	 /6/OiAGvk3/nqGGsc5M5B85LdXbZZt8WKEuKymZqhz/mzlkHvIy+vNuv3rctJpk0sj
-	 9BCAQmG/uCy2EzOxjA3Z2QNgkMwAm2LhD/aRv2EhlKZsizLRRiaPBJnImTlgin6RcZ
-	 nDtk5cJHHxhUl1ttwgotMMoG+aAc4xoihQBlvKO2LX11zRIy+dUUaoE/jeJSeunabZ
-	 NTwTvlXAIjIVHp2trkSNVN4A0/1XLl5LVckLUO47HhykioYYqA3vadGJ/1QR8qFxF1
-	 KMrerXWpegSzg==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5be4fea434bso137546e87.1
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 11:14:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHEtmSEyC001o9B39pdH3KyaN81OZbS8+5qKaz0bbjKSEwRA89pOPAmCeQjeAE8F3cmhdNJq+M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/3P3MnSJJZPk+fcaO0jTtLteh3ld/iItjMXCSouo020O4kqO/4
-	1geuWRNaWaWGdkww3puYXlNzqEHM+uISJ0Z1M0v74wiHilqBWglkZq+dG2PgVxnNKQ2HY8v0cEa
-	t2aW2hr/HmjLbfxTVlcb6Ph34VnaRH2I=
-X-Received: by 2002:a05:6512:85c6:10b0:5c3:182f:bac5 with SMTP id
- 2adb3069b0e04-5c3182fbd1fmr5102611e87.0.1796238847720; Wed, 02 Dec 2026
- 11:14:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R6V4xpkZ
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386bd881d39so8678315eec.1
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 11:15:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796238943; x=1796843743; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fplwoqaT+PMdQ99FCT3i/BX6jFfDZKqxA/L387NstCM=;
+        b=R6V4xpkZ4fwBAKb2XJWv23prTdrF+RxWfw5dBnOp+k3anJWl89HahISO0I6ymALOSb
+         +EYamcXmKP3AjfCwrGlRbs9IO9iGBBwUBvxLuQnpGbGu3cnryVaHO4q2vwzXTZrrDae/
+         xJ4MUqElHGBiqyKe+PsbMxYzOP1yCettw1y5zhrYCUijpW5CZgXgfwCyEXPV8R+v3DNd
+         JfX4B6VLBkZG3Sd3Rl2G0LfjRx+cN2/MClhsZA5oLQEPar+woj4+c42g9gJH2mZrDkv4
+         uny8UK9OupvfvTAov6CEUYP9Jsq3yVtcUej+lyWjEphp2E/RmN9jnwFIHtuxNCYoS0iI
+         BzXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796238943; x=1796843743;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fplwoqaT+PMdQ99FCT3i/BX6jFfDZKqxA/L387NstCM=;
+        b=oJTK8//igG6r2AlOZ6si/O15Oh9nr9wQ+ZPMTTNsBqbx/7k3U4UhG070jziI65ejZe
+         aIX+Ip/RDm7oYXTr9U1ZondcHNhAxvJXSGqmnPAXz5sjiQk7SZgVUUvnsHoQMaLF7ZVE
+         buzEw4y1d9r4+L2dWGuDtNVtoTipu6MhFnlhGIFxiIcO/ctlKyQgfDqmDGnjdD+oYQ4p
+         9cDT1XT2WRdgN5ubfifN4J8fvngWP16G5+SRVKmcJFuwg6Cm7XA/+jbYOsb9e82UrwIe
+         ZhHlnQtYBEjhyxXGcFQ61x/zJB5EIOmHAJxL0vwog0dUVZiHgDzShpUPMtqVJMkvfzR6
+         DQSA==
+X-Forwarded-Encrypted: i=1; AL+hErEaimVGL9p8oGzq2ISLunIELDX9eyi1rQrLL2DktUjaoas2Oi7kzbY2JvndUl5CIohiHo6UwDk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/BX9lagabY4vv6c61PIb9mV+TcIMnxGKLf19FQW5UnotCQWNRu
+	h2B+eZafO5XkhuM0MgGWHxkKsHKY2NB7cRcR6xeeZp18R5vQAKKKdx8=
+X-Gm-Gg: AZFdTZfLbf4lUe6R4orrJu/KBEtr3qdp+yADVPVEeTibgUn/ft6AHF92E8OZ6yO1a/Q
+	lWKG/3TGLYDjI2fiJQ92rD9KARm9y6440AhtvGc0yHZoHzFsDpAML3ojXniNl3PKr7uIY8NKZK6
+	p8WnDKP6+bPczXsoLnTkgdDHATz2V3vRt9WQck0X8nGqXBq8y04DX4pXnpKxGMP+j60pvVvhwPz
+	Biarg3TL8ohpJFg4cbSlQUCdVK190q8BuHPBIfDpnydn5wcjJ41BCGK/2LofW01RNImBYqjvq7J
+	DOeLWRf7x2X5Ru+LmYjdDR57yeKM4P6Tzp7pG6VOV12xoNmjXWPOL/9zjdbpjb6MHgO5wObvhC0
+	JlmLv0niYgHuGUXZcIZcXJ1Z3oxUJoXK0BGqO6KNhWtfQSMqu/En4zcYZjL/Q32PF1mQ9vmqN4A
+	ySw3U9HWqe5SriRew2+1akimSmTwScp6oW74vPws1+XE3Q7RH+y2KwuJdrXjmsDtXYtsqhCpX6Q
+	NQgKjeJaklChw0cgxM31EyjJaO4LIztNbm8CsZLTjocYmZJ64GAfKhRzBuWVSkGCicqXqyiVuAK
+	HP2W+/VGc3GU7CzxNNaXtcj6+7YxheJQ4axrdtr235Rf2sPXgbdb3gHPekXvxw5/dg85
+X-Received: by 2002:a05:7300:f483:b0:384:e31e:3c58 with SMTP id 5a478bee46e88-385714160f6mr39569718eec.33.1796238942422;
+        Wed, 02 Dec 2026 11:15:42 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:f013:a857:4ef9:f8ab])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm43986270eec.12.2026.12.02.11.15.39
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 11:15:42 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Sam Ravnborg <sam@ravnborg.org>,
+	Tomi Valkeinen <tomi.valkeinen@ti.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/panel: panel-dsi-cm: Fix double put of external backlight
+Date: Thu,  3 Dec 2026 03:15:33 +0800
+Message-ID: <20261202230210.3dd14d92d006.panel-dsi-cm@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,70 +104,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123-acpi-mechrevo-gm6xg0x-v1-1-8ad76455267e@gmail.com>
-In-Reply-To: <20261123-acpi-mechrevo-gm6xg0x-v1-1-8ad76455267e@gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 2 Dec 2026 20:13:51 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0h3ODz8=JEaG_Ah5-DvLnN4BpoQGZcFNJBR4Ez50_ffVw@mail.gmail.com>
-X-Gm-Features: Aa3M54oRG08FrzfXaf-c88ec1-k6PNk4z9hpp6ZgVpta82S88ymSVLykZVl_H2E
-Message-ID: <CAJZ5v0h3ODz8=JEaG_Ah5-DvLnN4BpoQGZcFNJBR4Ez50_ffVw@mail.gmail.com>
-Subject: Re: [PATCH] ACPI: resource: Do IRQ override on MECHREVO GM6XG0X
-To: cagedbird043@gmail.com
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Mario Limonciello <mario.limonciello@amd.com>, Chuanhong Guo <gch981213@gmail.com>, 
-	linux-acpi@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 23, 2026 at 8:52=E2=80=AFAM Xiuqi Xu via B4 Relay
-<devnull+cagedbird043.gmail.com@kernel.org> wrote:
->
-> From: Xiuqi Xu <cagedbird043@gmail.com>
->
-> The MECHREVO Jiaolong16S Series laptop (board name GM6XG0X) has the
-> same problem as the Jiaolong17KS (GM7XG0M) already listed: the DSDT
-> describes the keyboard IRQ as Edge, ActiveLow, Shared, so the internal
-> keyboard does not work.
->
-> Add it to irq1_edge_low_force_override[] to make the internal keyboard
-> work.
->
-> Tested on a GM6XG0X (AMD Ryzen 7 7840H, BIOS N.1.24MRO14) with a DSDT
-> override that changes the PS2K IRQ descriptor to Edge, ActiveHigh, which
-> is what this override does. The keyboard works with no other kernel
-> parameters.
->
-> Fixes: 9946e39fe8d0 ("ACPI: resource: skip IRQ override on AMD Zen platfo=
-rms")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Xiuqi Xu <cagedbird043@gmail.com>
-> ---
-> I used an AI assistant to find that this board was missing from the list
-> and to draft this commit message. I have reviewed the change and the
-> message.
-> ---
->  drivers/acpi/resource.c | 6 ++++++
->  1 file changed, 6 insertions(+)
->
-> diff --git a/drivers/acpi/resource.c b/drivers/acpi/resource.c
-> index 56df4599d360..144173f2c272 100644
-> --- a/drivers/acpi/resource.c
-> +++ b/drivers/acpi/resource.c
-> @@ -553,6 +553,12 @@ static const struct dmi_system_id irq1_edge_low_forc=
-e_override[] =3D {
->                         DMI_MATCH(DMI_BOARD_NAME, "GM7XG0M"),
->                 },
->         },
-> +       {
-> +               /* MECHREVO Jiaolong16S Series GM6XG0X */
-> +               .matches =3D {
-> +                       DMI_MATCH(DMI_BOARD_NAME, "GM6XG0X"),
-> +               },
-> +       },
->         {
->                 /* XMG APEX 17 (M23) */
->                 .matches =3D {
->
-> ---
+dsicm_probe_of() obtains the external backlight with
+devm_of_find_backlight(). The returned reference is released by
+devm_backlight_release() when the panel driver detaches.
 
-Applied as 7.5 material, thanks!
+The probe error path and dsicm_remove() still call put_device() on
+the external backlight as well. These calls survived the conversion
+from of_find_backlight_by_node() and cause the same reference to be
+dropped twice. This can free the backlight while its provider still
+uses it, including during backlight_device_unregister().
+
+Remove both explicit puts and leave the release to devres.
+
+Fixes: 1efa9eff7b94 ("drm/omap: display: use devm_of_find_backlight")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Based on drm-misc-fixes-2026-11-27.
+Compile-tested on next-20261104: arm64, GCC 14.2.0, W=1;
+baseline and patched panel-dsi-cm.o built without warnings.
+The driver source and code diff are unchanged from that build.
+No hardware or runtime test was performed.
+
+ drivers/gpu/drm/panel/panel-dsi-cm.c | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/drivers/gpu/drm/panel/panel-dsi-cm.c b/drivers/gpu/drm/panel/panel-dsi-cm.c
+index ae6e9ffc46cb49ddb53981815ad248953bb37fbb..499ee6a43d8eaa68358d6a9a59745e5b893f7240 100644
+--- a/drivers/gpu/drm/panel/panel-dsi-cm.c
++++ b/drivers/gpu/drm/panel/panel-dsi-cm.c
+@@ -571,9 +571,6 @@ err_dsi_attach:
+ 	drm_panel_remove(&ddata->panel);
+ 	sysfs_remove_group(&dsi->dev.kobj, &dsicm_attr_group);
+ err_bl:
+-	if (ddata->extbldev)
+-		put_device(&ddata->extbldev->dev);
+-
+ 	return r;
+ }
+ 
+@@ -588,9 +585,6 @@ static void dsicm_remove(struct mipi_dsi_device *dsi)
+ 	drm_panel_remove(&ddata->panel);
+ 
+ 	sysfs_remove_group(&dsi->dev.kobj, &dsicm_attr_group);
+-
+-	if (ddata->extbldev)
+-		put_device(&ddata->extbldev->dev);
+ }
+ 
+ static const struct dsic_panel_data taal_data = {
+
+base-commit: bf57105b00e32d37b666c029c8c6b8708391da20
