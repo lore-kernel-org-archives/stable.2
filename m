@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229282;
-	b=t7eNgxiFIeHC0qnd4vhukDPxqmdOln7M/5nnpYYEf56/CmPaqob3lOkeZC2aosVjkAQR
-	 +35Zm3qCL4tWkqy//nT/EzM01uTMj/UDOEDuJfXQVOJWyEH8LYQtfWq38gIK+7y5GVs+2
-	 LNAZLIW068ja8KdX88EnrwtVHnbl/WZ8IkF5BNtX0v0JB62P6JLlLPWyByhISdr059i19
-	 xdPcQ+NO2TxPwNYSqfwW8VOl2x061BhiJ/pJ5WUg2uXBgHNAozWplvUi2qaUbXfXZxiz+
-	 A/RbTkpU6kfjED9QISIOj8n5gbAcBOFimarEPkDbOKwLGiuIgub6w53JGGGBdrAPhKQ==
+	t=1796229285;
+	b=ZgNXWMlCKU9bihcjcPOZ4t/mTWvLrRsW5wb3vWAjKi5xzUDqyLR2NqZxZ3GIgWoLtF14
+	 CU7OWuRb+PVDslpjhBwK+DUV/Z1XWC7Brxg2zj0RFqX5fa4HXzfP/vfpR9oxMwwQQLnqt
+	 FhuzLyRbtWEsuhpsFqkb6AwqLbB6DFxS3nRKhbyKE65r1Efyg6gm59HZefEZCQS4vR2mO
+	 8UXVtza3QhB6xHQfonc3q4BwfTfspy8bS7FzmiYb3O5IbEE6R7QvBqL8x+TZlrg6Lr+LB
+	 j+C68YMDrp4aYAEHN/HrgW4+R7sC1Svv7ruG2edL8eBSeqyOhsADPuQAmpGjazCeJIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229285;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Y6qKdkgHsrQT1UZVSRHk/RiadapqzF4aJ6dFdLm/sGE=;
-	b=qekgHNXlgv1WurPJ4LLrW9U67ldI+3Lya0R8yeidh0+iVyzHp7pbaakxT9hsVOR+mZ5I
-	 rUD/iTxVHX2H8dbu+UCfq40zW/4/EWJ2mkJAoRepJwdpDQD+lQ9MPNjm774n00Tf45bem
-	 wEuvljcYKE8zOWmS6kF1t0DzQtGggtQyp2K/Al62uY4nIiN3c/a8joN4jk+T0+1i1gEmy
-	 WvTev28at6fbWPCYp/URM4TPUz0Y6mxvxUiuZlcPRIBXZUKoap+8CdsQgh1D4zieVnOwd
-	 mb+6XMKjMpfkdN6x7d1gOf7N3AYuiRjYAam/na+CjKoqBkD1gKckIRrvzkOGrw1bVFA==
+	bh=tSndh0DYm4s0ySdC0n1PO7nN1Ah14aHlgx1ARcthK68=;
+	b=JbXIXxW67sB7vFQk8pFeKPOJjyR28ZO2lKpV3MTv190EbHI80yxN5RU9awW7/bL2EOZd
+	 xkAkbqHpwkNzVle7PRSBFJMqig/TPqmNNaLbfVw4wvKlswFVuj2FxKxwAi/EmyNdLEiwL
+	 CbhPsaiislfIGdzHefp7n3YDK4RKuHs5CshgLuZSbRJdBUphH80nT2110wyuGWWsdkLqS
+	 tLE7Qv638xXwFhS2HT1gWcu7KXSbyjjewu4vXA1T/B/DPhzF4X82BUGg+z4KfyHN302aJ
+	 FN6VZhJztE5QoUvGplZDnvfPj99NYxgePdkXkfaRIfQ5L/oiqi+wYxl98llcrRSUJ/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rWPLTmsv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hKth+aOw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17581606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:34:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA86606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:34:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rWPLTmsv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 659DE1F000C1;
-	Wed,  2 Dec 2026 16:34:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hKth+aOw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4758C1F000C1;
+	Wed,  2 Dec 2026 16:34:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796229281;
-	bh=Y6qKdkgHsrQT1UZVSRHk/RiadapqzF4aJ6dFdLm/sGE=;
+	s=korg; t=1796229284;
+	bh=tSndh0DYm4s0ySdC0n1PO7nN1Ah14aHlgx1ARcthK68=;
 	h=Subject:To:Cc:From:Date;
-	b=rWPLTmsvsiujeF8NLguhIcu1qjQbm/VIoKrnIqRjxtx3US7iVv7BR1R+FyMepm7fi
-	 fAKKmuqHijNo/BI/g4KRJlqtIukT8tP4ExDtijNO08h4IJpi9VsDxdmsnkP3jESYaD
-	 ONJ88s5bCFZsTyh4fdbOq5yR3tcow+vdHKXhKsH4=
-Subject: FAILED: patch "[PATCH] smb: client: fix busy dentry and inode on unmount from late" failed to apply to 6.12-stable tree
-To: sidchintamaneni@gmail.com,adamkim@microsoft.com,pc@manguebit.org
+	b=hKth+aOwAWk/keINHwjTkJRrr0Sp20NeSaDMBDKHQx0jJhae91DB89CLrFv2HW1Wr
+	 /saz4cXLCilZ2WEJ9F0BQgkxjUiEEgg67nx6xi+dLqYU0/3yBRX1DFY6JDUFRvkZIF
+	 AYdud9MMJrKCrT6dfKggMqaMJYCYmqvhTpGuOFEE=
+Subject: FAILED: patch "[PATCH] smb: client: convert path_consumed to mount charset units" failed to apply to 6.12-stable tree
+To: fredric.cover.lkernel@gmail.com,pc@manguebit.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 17:03:35 +0100
-Message-ID: <2026120235-supermom-idiocy-8294@gregkh>
+Date: Wed, 02 Dec 2026 17:05:24 +0100
+Message-ID: <2026120224-sensuous-enunciate-2483@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,7 +51,7 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x a10ec8dba77799a0460a4b3dfcac040ac452a325
+git cherry-pick -x 3a191eec3627acd558640cf4092e9e337aa15291
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120235-supermom-idiocy-8294@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120224-sensuous-enunciate-2483@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,124 +79,141 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From a10ec8dba77799a0460a4b3dfcac040ac452a325 Mon Sep 17 00:00:00 2001
-From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Date: Tue, 17 Nov 2026 00:17:32 +0000
-Subject: [PATCH] smb: client: fix busy dentry and inode on unmount from late
- oplock break
+From 3a191eec3627acd558640cf4092e9e337aa15291 Mon Sep 17 00:00:00 2001
+From: Fredric Cover <fredric.cover.lkernel@gmail.com>
+Date: Thu, 12 Nov 2026 04:21:36 +0000
+Subject: [PATCH] smb: client: convert path_consumed to mount charset units
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-During unmount, cifs_kill_sb() flushes cifsoplockd_wq and deferredclose_wq
-before waiting on cifs_sb->outstanding_rreq for in-flight netfs I/O
-requests to finish their cleanup_work in cifs_free_request().
+path_consumed in a DFS referral counts bytes of the canonical path,
+which is in the DFS cache charset (utf8). dfs_parse_target_referral()
+applies it as an offset into full_path, which is in the mount charset.
+When the mount charset is not utf8, each non-ASCII character in the
+consumed part that encodes longer in utf8 than in the mount charset
+makes the offset too large, so leading characters of the prefix path
+are dropped. For example, with iocharset=iso8859-1, mounting
+//srv/dfs/café é/sub yields the prefix "ub" instead of "sub" and the
+mount fails with -ENOENT. (A single accented character only worked
+because the offset happened to land after the delimiter.)
 
-While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
-referenced by an in-flight request (req->cfile) still has cfile->count >= 1
-and remains on tcon->openFileList. If the SMB server sends a lease or
-oplock break for that file during this window, the demultiplex thread
-(cifsd) finds cfile on tcon->openFileList and calls
-cifs_queue_oplock_break(cfile), which takes a new reference on cfile and
-queues cfile->oplock_break onto cifsoplockd_wq after cifsoplockd_wq was
-already flushed:
+Translate the count in parse_dfs_target(), where both strings are
+available, by matching path components: count the delimiters in the
+consumed part of the canonical path and find the same position in the
+mount charset path. Delimiters are ASCII in both and are not affected
+by remapping. If the consumed bytes are identical in both strings,
+which is the case for utf8 mounts and ASCII-only prefixes using the
+default backslash delimiter, the value is used unchanged.
 
-  Thread 1 (umount)      Thread 2 (cifsd)       Thread 3 (workers)
-  -----------------      ----------------       ------------------
-  cifs_kill_sb()
-  flush(cifsoplockd_wq)
-  flush(deferredclose_wq)
-  wait(outstanding_rreq)
-    [blocks: rreq == 1]
-                         SMB2 Lease Break
-                         finds cfile on list
-                         cifs_queue_oplock_break()
-                           queue(cifsoplockd_wq)
-                           cifsFileInfo_get(cfile)
-                           [cfile->count: 1 -> 2]
-                                                cifs_oplock_break()
-                                                  ihold(inode)
-                                                cifs_free_request()
-                                                  cifsFileInfo_put()
-                                                  [cfile->count: 2 -> 1]
-                                                  dec(outstanding_rreq)
-    [wakes: rreq == 0]
-  flush(serverclose_wq)
-  flush(fileinfo_put_wq)
-  kill_anon_super(sb)
-    -> generic_shutdown_super()
-       BUG: Dentry still in use (1)
-       VFS: Busy inodes after unmount!
+This assumes the server reports PathConsumed on a component boundary;
+a translated value that ends mid-component is rounded up to the next
+boundary.
 
-Furthermore, cifs_oplock_break() itself holds the inode via ihold() after
-dropping cfile and may initiate writeback via filemap_fdatawrite(),
-spawning new netfs I/O requests.
+Tested against Samba on a KASAN kernel: with iocharset=iso8859-1, links
+with 0 to 3 accented characters followed by a tail, a two-level tail,
+an accented tail, a link in a subdirectory, and mapposix with an
+accented name; iso8859-15 and cp932 mounts; and iocharset=utf8
+controls. Not tested against Windows servers, with posixpaths, or with
+reserved characters under mapchars/mapposix.
 
-Fix this by counting queued oplock breaks in cifs_sb->outstanding_rreq
-from when cifs_queue_oplock_break() queues the work until
-cifs_oplock_break() finishes, so wait_var_event() in cifs_kill_sb() waits
-for both in-flight I/O requests and any late oplock breaks to complete.
-
-Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
+Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
 Cc: stable@vger.kernel.org
-Reported-by: Adam Kim <adamkim@microsoft.com>
-Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 
-diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
-index 8cff7857b450..9faba158f8b6 100644
---- a/fs/smb/client/cifsfs.c
-+++ b/fs/smb/client/cifsfs.c
-@@ -418,11 +418,11 @@ static void cifs_kill_sb(struct super_block *sb)
- 		flush_workqueue(deferredclose_wq);
- 
- 		/*
--		 * Wait for all in-flight netfs I/O requests to finish their
--		 * cleanup_work so that any cifsFileInfo final puts they queue
--		 * to fileinfo_put_wq/serverclose_wq have been queued, then
--		 * drain the workqueue so the cfile dentry refs are dropped to
--		 * avoid the busy dentry warning.
-+		 * Wait for all in-flight netfs I/O requests and oplock breaks
-+		 * to finish so that any cifsFileInfo final puts they queue to
-+		 * fileinfo_put_wq/serverclose_wq have been queued, then drain
-+		 * the workqueue so the cfile dentry refs are dropped to avoid
-+		 * the busy dentry warning.
- 		 */
- 		wait_var_event(&cifs_sb->outstanding_rreq,
- 			       !atomic_read(&cifs_sb->outstanding_rreq));
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index f51653cb6432..146ff2adfa24 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -4023,6 +4023,8 @@ void cifs_oplock_break(struct work_struct *work)
- out:
- 	cifs_done_oplock_break(cinode);
- 	iput(inode);
-+	if (atomic_dec_and_test(&cifs_sb->outstanding_rreq))
-+		wake_up_var(&cifs_sb->outstanding_rreq);
+diff --git a/fs/smb/client/dfs.c b/fs/smb/client/dfs.c
+index 57c90a2512a3..788cdda9a573 100644
+--- a/fs/smb/client/dfs.c
++++ b/fs/smb/client/dfs.c
+@@ -85,16 +85,87 @@ static void set_root_smb_session(struct cifs_mount_ctx *mnt_ctx)
+ 	ctx->dfs_root_ses = ses;
  }
  
- #ifdef CONFIG_SWAP
-diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-index 4d0df73d15d7..a8f4c8644562 100644
---- a/fs/smb/client/misc.c
-+++ b/fs/smb/client/misc.c
-@@ -371,6 +371,8 @@ void cifs_put_writer(struct cifsInodeInfo *cinode)
-  */
- void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
- {
-+	struct cifs_sb_info *cifs_sb = CIFS_SB(cfile->dentry);
++static bool dfs_is_delim(wchar_t c)
++{
++	return c == '/' || c == '\\';
++}
 +
- 	/*
- 	 * Bump the handle refcount now while we hold the
- 	 * open_file_lock to enforce the validity of it for the oplock
-@@ -379,8 +381,10 @@ void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
- 	 *
- 	 * Only take a reference if the work is actually queued.
- 	 */
--	if (queue_work(cifsoplockd_wq, &cfile->oplock_break))
-+	if (queue_work(cifsoplockd_wq, &cfile->oplock_break)) {
- 		cifsFileInfo_get(cfile);
-+		atomic_inc(&cifs_sb->outstanding_rreq);
++/*
++ * @consumed counts bytes of the canonical (cache charset) path @cpath.
++ * Return the matching byte offset in @fpath, which holds the same path in
++ * the mount charset.  Offsets are matched by path component, since the
++ * delimiters are ASCII in every charset and survive remapping.
++ */
++static int dfs_consumed_to_local(const struct nls_table *nls,
++				 const char *cpath, const char *fpath,
++				 int consumed)
++{
++	size_t clen = strlen(cpath), flen = strlen(fpath), off = 0;
++	int ndelims = 0, seen = 0, i;
++	bool ends_on_delim;
++
++	if (consumed < 0)
++		return -EINVAL;
++
++	/* Identical bytes in both strings: units already agree */
++	if ((size_t)consumed <= min(clen, flen) &&
++	    !memcmp(cpath, fpath, consumed))
++		return consumed;
++
++	if ((size_t)consumed > clen)
++		consumed = clen;
++
++	for (i = 0; i < consumed; i++)
++		if (dfs_is_delim(cpath[i]))
++			ndelims++;
++	ends_on_delim = consumed && dfs_is_delim(cpath[consumed - 1]);
++
++	while (off < flen) {
++		wchar_t uni;
++		int len;
++
++		len = nls->char2uni((const unsigned char *)fpath + off,
++				    flen - off, &uni);
++		if (len <= 0) {
++			uni = (unsigned char)fpath[off];
++			len = 1;
++		}
++		if (dfs_is_delim(uni)) {
++			/* check if start of next component */
++			if (!ends_on_delim && seen == ndelims)
++				break;
++			seen++;
++			if (ends_on_delim && seen == ndelims) {
++				/* just past the last consumed delimiter */
++				off += len;
++				break;
++			}
++		}
++		off += len;
 +	}
++	return off;
++}
++
+ static inline int parse_dfs_target(struct smb3_fs_context *ctx,
+ 				   struct dfs_ref_walk *rw,
+ 				   struct dfs_info3_param *tgt)
+ {
+-	int rc;
+ 	const char *fpath = ref_walk_fpath(rw) + 1;
++	const char *cpath = ref_walk_path(rw) + 1;
++	int rc;
+ 
+ 	rc = ref_walk_get_tgt(rw, tgt);
+-	if (!rc)
+-		rc = dfs_parse_target_referral(fpath, tgt, ctx);
++	if (!rc) {
++		struct dfs_info3_param local = *tgt;
++		int off;
++
++		off = dfs_consumed_to_local(rw->mnt_ctx->cifs_sb->local_nls,
++					    cpath, fpath, tgt->path_consumed);
++		if (off < 0)
++			return off;
++		local.path_consumed = off;
++		rc = dfs_parse_target_referral(fpath, &local, ctx);
++	}
+ 	return rc;
  }
  
- void cifs_done_oplock_break(struct cifsInodeInfo *cinode)
 
