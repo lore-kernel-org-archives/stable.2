@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221452;
-	b=oNQB6mCJLzY9etGaa/cvfg7fbbqZYnZCXTICV8dFZaqFCa/ITfP3O0a4aZAGTZqlQ7os
-	 qB7/jCdBE27FktB5XHlV1iBe30xAqlt3AU/vbVZ/txZTl8moWDrNUqlS3yGdkwovKMxQZ
-	 zOH7wXcTgkNOZn4QGsxviA+hMgKHhrACP1ahG8tIxsAi6S+aVc2Ameyd168t8vPnIQ9XH
-	 zSQvAEEZiqDtz/Bcn8c4/oJZUdqexfiq9NpX49hlPk2OpqI7qpy/WVDRaDAFDMd6UmdrP
-	 W9TMF4r77H3Pv1Kh23BSRz+4VHLLAFrSdKH/1E4eGLPMKW6x95LNQBY2qEVjiZbUbPg==
+	t=1796221455;
+	b=VEhHcR7imxcbOcmqKIflQNw26tcPSMU/5uYCqTW8kv/e3yPIoABgXzRzh4p4jMq/fcIC
+	 YP7pmDcIlz5kN3ySrmxBaaGCa9wXKl1YoQue8pF6rpJJGyjI2iEST2yuJ0eIA1ejGpAG8
+	 Ra+oC9BRH5RxJINT+gb4VAET1ClgrhY5RVP8caitbqcPbzdMWU0N5ckkkXwd5Ql8tO++H
+	 qXgKdbL5qZka2nWk1NPM+SJ87NHOhrf3DRfTXEpoRrQZwK72XOp2ei7hjN6jh9dGNP+rX
+	 aM96l7/zu1it2WUT3JiuRRIRELjZU6S/8JtSmp9wLCZS0HcU8Rpnsx7h5VDSkyvpYyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221455;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5p36H7jsyRqYBzlLi/8hsYJmUtE7DVlK/BWDZwjxoWM=;
-	b=iX/nm0QB8htfZfrfia6SrVybaxQYfrgkaMCBCmya2Gp8Olo9/8y04hv1W3gFxAwSdQrA
-	 3/0/km9f+hkHKlxeblQ57eLskNqdrTS4iWUgcXzu2/+0Aa8BPoceLcH5/h/ZnhIdZcQMx
-	 q7LRtXczTh9lXxHDH+yFdcG+hpEfk98n5iEh1PLAriVDGtihDBMYppzqQJLhf5dXxafL6
-	 O7TLRnW9bBvbmX7rMhuTpMzytqjvkRHyX/dBaP1CniamdBcpVtFChvrC9HOtizDp4uAth
-	 znS4a98IjZ0k5UyVKrfnG5j6CfxGVxD93ew28CLMO4DIwi9eGAGJvAoYRYDUmFuQ7fA==
+	bh=JT59bhgsms5ZcfvBxY7SB1LtVMkFM7/sNPfeyhMrse0=;
+	b=RF3xdtoICDlJ8750HLANJESNbTIZACuMz/9i4nGivE/2OfTKlcvviuiooulEVuQ94N75
+	 iD4F5LNeyCW4Q0tAg/bXfqi+1iej1bjvaH0my9VAi7FtMkcMfg8S7Ovzs3/4IgW/iJvMA
+	 w7uQIvxz7FfCK7EnO/ze/iA7XkXknwMwbFeK04K+vdbRbRFpiQQADFBrqtSV+cOPOLY95
+	 PkJw9Q0NZtBu1qvosrk3DzXdQgQwHzcNM1rGq3ZqBGQREi9mqrGEc9AzGsUWm9keqha35
+	 od7SCAFAEJCthqdzqNpUpFPb9POzysfSFMh/NDnQBvg8EY8bL+TfsQSNow0ZmpupuqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OoxAqCP4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i8MbXcvn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFCBF606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:24:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD92C606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:24:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OoxAqCP4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23C241F00896;
-	Wed,  2 Dec 2026 14:24:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i8MbXcvn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B5E41F00897;
+	Wed,  2 Dec 2026 14:24:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221452;
-	bh=5p36H7jsyRqYBzlLi/8hsYJmUtE7DVlK/BWDZwjxoWM=;
+	s=korg; t=1796221455;
+	bh=JT59bhgsms5ZcfvBxY7SB1LtVMkFM7/sNPfeyhMrse0=;
 	h=Subject:To:Cc:From:Date;
-	b=OoxAqCP45OXTd9Onse3xC7fuxcNHtrMR2ClHojNI6zEi/++6hNf0IU4V2rK6z3kSH
-	 uZa6x7dR3eD16oPGiC3vkYzHfkSbsEzMqI/CWmgBAa94WRleeYmyij+QocRH1OrYGI
-	 JP++/EgUxEH31Tib2fauQT89QsJnMlI1ERIxLXo4=
-Subject: FAILED: patch "[PATCH] net: stmmac: dwmac1000: stop hardware from dropping" failed to apply to 6.6-stable tree
+	b=i8MbXcvnwlAVoOEpOSROSAyufOVqDMU9Yu7MGHc2PradzZk0NZN5d0FfCI5QonQZS
+	 qTGi7r4sGk1Kp0bVRM8+kNFh5mBhBKulTvLPDes3lhaQOMZ7YMERfURY7amTGsTNdi
+	 C75qjxkrbDdSJRckyDVG4Hl6QFnH3P2HCG6ZCeJw=
+Subject: FAILED: patch "[PATCH] net: stmmac: dwmac1000: stop hardware from dropping" failed to apply to 6.12-stable tree
 To: opensource@grische.xyz,maxime.chevallier@bootlin.com,pabeni@redhat.com,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 02 Dec 2026 14:49:52 +0100
-Message-ID: <2026120252-succulent-unroll-63bd@gregkh>
+Message-ID: <2026120252-lagging-dehydrate-85d5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 2dd48c4615a67ebb1762c2b0d79801be1949fcfb
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120252-succulent-unroll-63bd@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120252-lagging-dehydrate-85d5@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
