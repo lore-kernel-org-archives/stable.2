@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221386;
-	b=bVunkeR9XQBhDi55Z/gPnNY5zskdULxjH+YEVwuae8SRHqNVYNBjyqugVgowpmy+aoW7
-	 oE082BIGWSZf64PL0ZAe1AmOaVb+EuFFPHQPSR6ullGvajs2ODTvVkX88Mjh3XhF9yXVY
-	 IYffARfFKZy63vo6t8AYfwLnRNKVRFBtsa1AIsLL429j4Ma24UhXJ8vmO7kvC1YC93A86
-	 MbW+yX3bGUPcSJXsZJL2ia4QNoAJVAe8mlEGCdOZXfVNFnYNlnebnlDxKLnt+CJKTXFB8
-	 b8PKDQcXS9cCE9+/hLTdrycoPnnodfULVwehXOzeQrpB4l1NrBm3WQDjL+zfaknZKeA==
+	t=1796221389;
+	b=wRB7FioA574MQywdpGkMX7ZQUmXdoiU9B965b9kZcA9yvrTbHx8fnNQVXmZAE8Lu3Q5C
+	 scOygZBJXGApVaUGdEwi6AflSIM9AaSFLjbjR6lJ4rKej5zETZrh5iEB6H1/JAKWPMhGi
+	 rZh0qcBG2W/3aQE6vYy15DZu37WtemR7o3aIdDWw/m+yNZL+I6I41raJL3a7eIJmiy8hH
+	 tKyfErB6Gvuq1UZYvMDebnEedV/u4Wg3nP/1nc18aYkZWDU0Dz6IY+0+TEcwZSDbw4p6R
+	 kLOhehiYHWh4H9KyCWcsPwt7Yzgi1wgfS6RsP4dw+MRTB92oreMqwlbw0MaMRK9bsDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221389;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=duqMOHBtSb48n9Bv1KfGXWoJ7InTsYCFzK4Mt+4ig/I=;
-	b=hW9bo6Zs/mlgRSIeHs3OVnyUs1mOTOiPBUZSoxdPvcjLcfftLNFgfq42xnEy2JgKwVmh
-	 vTYcBdTCA001jayITVSCO72Z6RqMtAtHdmyzJdWlzQk89k5n0E0LTKUl/0Hra409Bb2qV
-	 xZi2iIp3rSiJReh6QNiBaiJRDGa7WR2T0piWPkIsX/cCxDso7vyALfMPuD6T2LrnthoSf
-	 zkcV1MRpLnFhL8upJsj5wIlI0VQ8jEca7qgBZhqQDUNs3AeB/KRK+zfJNTh30DbyDf0Ru
-	 xbfaqQCw1MUU23ouKqCYIDlWNetIEjAHPKSUjW3fA8b6tsw95gtgOGeML0T/yEkFuuA==
+	bh=GBmgUULiPF5/EVOxEB43G+J6sEtImcbaXhqXkibrRJA=;
+	b=mCNcBuhoKo28YWGKbE95fAzsoKcdhZdFggQeShUr+oQyOm/DFOcwI47heSq/0LALBtD9
+	 fO5zrn1X5eCHrbbH+iirSYwCN8kiJuDpVawXc6u+0RIJ7QCWmFE498V2YsAaGgKASRoTg
+	 xGX5jENXWlKDyEuB5ZRcWuggTswV5UpEGeHyJ9HIEU9eUAhbubQAcm8VcgkgxCQTj9FRN
+	 42OXpcgDKt65RtjCWS0jW4aAaD0Qk0hHxrCbQbGKNB3Prrts7+bxDAOyQm4sjeBtFrU7z
+	 Ppi1yYk1vlW0UfvG1IfViP2HBkFMUQHz8dzKdVxSrgIAOLKri/Jvh3ec36bNA2KLLRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YqIU6Oct;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=im5fCbMP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25EDE606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FAEB606A327
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YqIU6Oct
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 770571F000C1;
-	Wed,  2 Dec 2026 14:23:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=im5fCbMP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50F391F00897;
+	Wed,  2 Dec 2026 14:23:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221386;
-	bh=duqMOHBtSb48n9Bv1KfGXWoJ7InTsYCFzK4Mt+4ig/I=;
+	s=korg; t=1796221388;
+	bh=GBmgUULiPF5/EVOxEB43G+J6sEtImcbaXhqXkibrRJA=;
 	h=Subject:To:Cc:From:Date;
-	b=YqIU6OctDS7zDmuejhdyvaMarK5VBfSUNaBysSsnwkh7bbCs6T7HTvz0F85F79WPh
-	 ub37bZDnd7bDXf+6xOZXL7sWbS5eqRUW03BOmTvCC8tUuyT0gzeidhgsPY571dtMjH
-	 Vzi8Ba6DlM80TYi0eVcU3Eg4XsTKt5NpI5/bVFpY=
-Subject: FAILED: patch "[PATCH] s390/syscall: Set -ENOSYS return value before calling" failed to apply to 6.1-stable tree
-To: hca@linux.ibm.com,agordeev@linux.ibm.com
+	b=im5fCbMPVQZoupwh8wEeA4gJ+F2oZbzq1R2dtn2NGBsMhCwF+jlJoyXkXdJDLdEZq
+	 M2mJrRPsoGAzvpYXvB5MXDkphizYYxBCYWs0L9Rdhtwer3rd6qop1elVsXsxOl3Sq9
+	 bmIlfShtde7JdeyPounJHJeOdzoPNpT0qtg8V0vc=
+Subject: FAILED: patch "[PATCH] selinux: check MAP_SHARED_VALIDATE mappings as shared" failed to apply to 6.1-stable tree
+To: stephen.smalley.work@gmail.com,paul@paul-moore.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:43:02 +0100
-Message-ID: <2026120202-retriever-paparazzi-8c1e@gregkh>
+Date: Wed, 02 Dec 2026 14:44:58 +0100
+Message-ID: <2026120258-blog-astrology-e2ad@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x f3ebe20a4898708bd9617b7eeea0c8c4f66724cb
+git cherry-pick -x beb0ae6bcd7505e2e61babe5d98a8dd3b3f03c7f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120202-retriever-paparazzi-8c1e@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120258-blog-astrology-e2ad@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,165 +79,41 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From f3ebe20a4898708bd9617b7eeea0c8c4f66724cb Mon Sep 17 00:00:00 2001
-From: Heiko Carstens <hca@linux.ibm.com>
-Date: Wed, 21 Oct 2026 10:56:43 +0200
-Subject: [PATCH] s390/syscall: Set -ENOSYS return value before calling
- syscall_enter_from_user_mode_work()
+From beb0ae6bcd7505e2e61babe5d98a8dd3b3f03c7f Mon Sep 17 00:00:00 2001
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
+Date: Fri, 6 Nov 2026 13:29:13 -0500
+Subject: [PATCH] selinux: check MAP_SHARED_VALIDATE mappings as shared
 
-On s390 gpr2 contains both the system call return value and the system call
-number. With [1] it is expected to set gpr2 to -ENOSYS before calling
-syscall_enter_from_user_mode_work(), so that a skipped system call has a
-defined default return value, and not the system call number like today.
+selinux_mmap_file() only recognizes MAP_SHARED as a shared mapping,
+but MAP_SHARED_VALIDATE is also a shared mapping type. The mmap flags
+reach this hook before the mm code processes the mapping type.
 
-To make that work and stay compatible with existing ptrace users, replace
-PIF_SYSCALL_RET_SET with PIF_SYSCALL_ENTRY. PIF_SYSCALL_ENTRY is set before
-syscall_enter_from_user_mode_work() is called and indicates that reads and
-writes to gpr2 via PTRACE_PEEKUSR, PTRACE_POKEUSR, PTRACE_GETREGSET, and
-PTRACE_SETREGSET are redirected to regs->int_code, which contains the
-system call number. gpr2, which contains the system call return value, can
-only be changed via syscall_set_return_value() (e.g. seccomp).
+Consequently, a writable MAP_SHARED_VALIDATE mapping was failing to
+check the file write permission at mmap time, and a writable
+executable file mapping was wrongly checking process execmem
+permission as if it were private.
 
-After syscall_enter_from_user_mode_work() returns, PIF_SYSCALL_ENTRY is
-cleared and the code behaves as before.
-
-PIF_SYSCALL_RET_SET was introduced with [2]. The flag was set by
-syscall_set_return_value() and allowed seccomp to skip syscalls
-and inject a return value despite the gpr2 aliasing.
-
-Kernel seccomp and ptrace selftests, as well as strace selftests, show no
-difference with and without this change.
-
-[1] 05c033db7e9a ("entry, treewide: Make syscall_enter_from_user_mode[_work]() indicate syscall execution")
-[2] 56e62a737028 ("s390: convert to generic entry")
-
-Fixes: 05c033db7e9a ("entry, treewide: Make syscall_enter_from_user_mode[_work]() indicate syscall execution")
 Cc: stable@vger.kernel.org
-Acked-by: Alexander Gordeev <agordeev@linux.ibm.com>
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Link: https://github.com/SELinuxProject/selinux-kernel/issues/78
+Fixes: 1c9725974074 ("mm: introduce MAP_SHARED_VALIDATE, a mechanism to safely define new mmap flags")
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 
-diff --git a/arch/s390/include/asm/ptrace.h b/arch/s390/include/asm/ptrace.h
-index 3e56ef8c268b..d8f3a2dbe689 100644
---- a/arch/s390/include/asm/ptrace.h
-+++ b/arch/s390/include/asm/ptrace.h
-@@ -15,14 +15,14 @@
- 
- #define PIF_SYSCALL			0	/* inside a system call */
- #define PIF_PSW_ADDR_ADJUSTED		1	/* psw address has been adjusted */
--#define PIF_SYSCALL_RET_SET		2	/* return value was set via ptrace */
-+#define PIF_SYSCALL_ENTRY		2	/* ptrace gpr2 access redirected to syscall nr */
- #define PIF_FTRACE_FULL_REGS		3	/* all register contents valid (ftrace) */
- #define PIF_WARN_TRAP_SKIPPED		4	/* __WARN_trap() was skipped */
- #define PIF_PGM_CHECK			5	/* inside a program check */
- 
- #define _PIF_SYSCALL			BIT(PIF_SYSCALL)
- #define _PIF_ADDR_PSW_ADJUSTED		BIT(PIF_PSW_ADDR_ADJUSTED)
--#define _PIF_SYSCALL_RET_SET		BIT(PIF_SYSCALL_RET_SET)
-+#define _PIF_SYSCALL_ENTRY		BIT(PIF_SYSCALL_ENTRY)
- #define _PIF_FTRACE_FULL_REGS		BIT(PIF_FTRACE_FULL_REGS)
- #define _PIF_WARN_TRAP_SKIPPED		BIT(PIF_WARN_TRAP_SKIPPED)
- #define _PIF_PGM_CHECK			BIT(PIF_PGM_CHECK)
-diff --git a/arch/s390/include/asm/syscall.h b/arch/s390/include/asm/syscall.h
-index 5f310caad1fc..47f66202977f 100644
---- a/arch/s390/include/asm/syscall.h
-+++ b/arch/s390/include/asm/syscall.h
-@@ -59,7 +59,6 @@ static inline void syscall_set_return_value(struct task_struct *task,
- 					    struct pt_regs *regs,
- 					    int error, long val)
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 9950f89dfaa2..6c4c64d6e904 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -4179,8 +4179,11 @@ static int selinux_mmap_file(struct file *file,
+ 			     unsigned long reqprot __always_unused,
+ 			     unsigned long prot, unsigned long flags)
  {
--	set_pt_regs_flag(regs, PIF_SYSCALL_RET_SET);
- 	regs->gprs[2] = error ? error : val;
++	const unsigned long map_type = (flags & MAP_TYPE);
++
+ 	return selinux_mmap_file_common(file, prot,
+-					(flags & MAP_TYPE) == MAP_SHARED,
++					(map_type == MAP_SHARED ||
++					 map_type == MAP_SHARED_VALIDATE),
+ 					false);
  }
  
-diff --git a/arch/s390/kernel/ptrace.c b/arch/s390/kernel/ptrace.c
-index 5202f9a2d939..577fb2c3d5a8 100644
---- a/arch/s390/kernel/ptrace.c
-+++ b/arch/s390/kernel/ptrace.c
-@@ -204,15 +204,24 @@ static unsigned long __peek_user(struct task_struct *child, addr_t addr)
- 	addr_t offset, tmp;
- 
- 	if (addr < offsetof(struct user, regs.acrs)) {
--		/*
--		 * psw and gprs are stored on the stack
--		 */
--		tmp = *(addr_t *)((addr_t) &task_pt_regs(child)->psw + addr);
-+		struct pt_regs *regs = task_pt_regs(child);
-+
-+		/* psw and gprs are on the stack. */
-+		tmp = *(addr_t *)((addr_t)&regs->psw + addr);
- 		if (addr == offsetof(struct user, regs.psw.mask)) {
- 			/* Return a clean psw mask. */
- 			tmp &= PSW_MASK_USER | PSW_MASK_RI;
- 			tmp |= PSW_USER_BITS;
- 		}
-+		/*
-+		 * During system call entry gpr2 contains the return
-+		 * value. Redirect reads of gpr2 to int_code so that
-+		 * readers see the system call number.
-+		 */
-+		if (addr == offsetof(struct user, regs.gprs[2])) {
-+			if (test_pt_regs_flag(regs, PIF_SYSCALL_ENTRY))
-+				tmp = syscall_get_nr(child, regs);
-+		}
- 
- 	} else if (addr < offsetof(struct user, regs.orig_gpr2)) {
- 		/*
-@@ -347,8 +356,17 @@ static int __poke_user(struct task_struct *child, addr_t addr, addr_t data)
- 		}
- 
- 		if (addr == offsetof(struct user, regs.gprs[2])) {
--			if (test_pt_regs_flag(regs, PIF_SYSCALL))
-+			if (test_pt_regs_flag(regs, PIF_SYSCALL_ENTRY)) {
-+				/*
-+				 * System call entry path: only change system
-+				 * call number in int_code, but leave gpr2
-+				 * alone, which contains the return value.
-+				 */
- 				syscall_set_nr(child, regs, data);
-+				return 0;
-+			} else if (test_pt_regs_flag(regs, PIF_SYSCALL)) {
-+				syscall_set_nr(child, regs, data);
-+			}
- 		}
- 		*(addr_t *)((addr_t) &regs->psw + addr) = data;
- 	} else if (addr < offsetof(struct user, regs.orig_gpr2)) {
-diff --git a/arch/s390/kernel/syscall.c b/arch/s390/kernel/syscall.c
-index bcc0b76bd868..a94bfcef2e8c 100644
---- a/arch/s390/kernel/syscall.c
-+++ b/arch/s390/kernel/syscall.c
-@@ -117,24 +117,22 @@ void noinstr __do_syscall(struct pt_regs *regs, unsigned long flags)
- 		regs->int_code &= ~0xffffUL;
- 		regs->int_code |= nr;
- 	}
--	regs->gprs[2] = nr;
- 	if (nr == __NR_restart_syscall && !(current->restart_block.arch_data & 1)) {
- 		regs->psw.addr = current->restart_block.arch_data;
- 		current->restart_block.arch_data = 1;
- 	}
--
--	permit = syscall_enter_from_user_mode_work(regs, &nr);
--
- 	/*
--	 * In the s390 ptrace ABI, both the syscall number and the return value
--	 * use gpr2. However, userspace puts the syscall number either in the
--	 * svc instruction itself, or uses gpr1. To make at least skipping syscalls
--	 * work, the ptrace code sets PIF_SYSCALL_RET_SET, which is checked here
--	 * and if set, the syscall will be skipped.
-+	 * gpr2 is the return value register. Set it to -ENOSYS so that a
-+	 * skipped system call gets a defined default return value.
-+	 * Set PIF_SYSCALL_ENTRY so that ptrace reads and writes to gpr2
-+	 * are redirected to the system call number in int_code.
- 	 */
--	if (unlikely(test_and_clear_pt_regs_flag(regs, PIF_SYSCALL_RET_SET) || !permit))
-+	syscall_set_return_value(current, regs, -ENOSYS, 0);
-+	set_pt_regs_flag(regs, PIF_SYSCALL_ENTRY);
-+	permit = syscall_enter_from_user_mode_work(regs, &nr);
-+	clear_pt_regs_flag(regs, PIF_SYSCALL_ENTRY);
-+	if (unlikely(!permit))
- 		goto out;
--	regs->gprs[2] = -ENOSYS;
- 	if (likely(nr < NR_syscalls)) {
- 		nr = array_index_nospec(nr, NR_syscalls);
- 		regs->gprs[2] = sys_call_table[nr](regs);
 
