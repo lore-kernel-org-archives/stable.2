@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222069;
-	b=KGWz/XJLurT2vpGrx7XRMXC5ysjGsUj572LnA7LbYLesLd/Foq8eLiERFwAxKcatHlV1
-	 ZC2bGETXGIsKEzJqcZi+tdCfB01tIWsCTvEaOVfkWnEVbPdCdtIooKEEt3kBMVzF4q7er
-	 sn3w0lC/X5QvT22e7u99ua6/5mgTazYfP0OvVpNWaYP6mWurP6FT6Uj3T24zeHI32FAip
-	 W1IFekx0SqZbhYSTglJDQk8UrBiZV/SG+9UJCYJ/z6b4LDCsyo6rS5DX07lxFtU++xSYV
-	 GCxhqFK1SR64bp6o937tMEePInRyCfxVkC6XdwjpOJHP1SQOcFddagfZeFI9idhZ9xA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222069;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=izLcMdCbq0e5ve85xkId5uXLE85cP6fGztsMwC08QkA=;
-	b=oeglmXK3gkoQJizdw53xfLqxYrbYPnDRM7ekuBBbzDwmCevEQzSD7jokqAeiAdw2fLM/
-	 T6LyXWCbqAF0ZIOnmp5rzONcpNmHwf6+uHW63eTOk7mlAPdBmxOIJmmOreMMWtBhTH6EO
-	 ie5jy6t1mJU0Zn0zi4E44I2LmLufmU10U8Lfsuw5B2YWKqznu//2J3VX5cKfqc2Jh3cb2
-	 /ufIMy5uAjpXSNRZQ6UVRSHjfSL37Ca6x2sZTTAqKjCG6T9tB5qF1Fh17XQ9/6i9QKqZI
-	 oFevQxab50wv03vJvwRJZbZQUm3CSMMAJylSy7xxFYFZSnMQqGLHO9YXjvedkLDbOpA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="C69+ARS/";
-	arc=none smtp.remote-ip=95.215.58.4
-Received: from mta1.migadu.com (out-4.mta1.migadu.com [95.215.58.4])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796222130;
+	b=wmZnQAtyByUOPSeERb43oEXpQsQX6RX9S3JDsEm7371evcGW/jsIlUhu9dDv6C5n+iZx
+	 XM/lsChasBimtKp1E8avw9OoZS6K65j4vEPticKRzHcCqA+YG7Gsyj43HtSaCq9o5VTFp
+	 A4Uu84h6ci+/fYVaO+lF6Z6Vm82mZqOIwuJ23v9q4t01Ehv0xSlXgDEvM+eW6bnpGKT66
+	 UZOVz4RirUM08z9QBycipA+jlQhwo9YzRgCjiEGO6Q4ait5kqOScZvS5ADhRDJD3J+DO/
+	 GcZ84H0QoD47pWwBx+/w8QnEy1J7FiNuHTKC3rNcI/QeZXW28mBJh5pIe9uIbIeboKg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222130;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vJ/Lk+DD7Av5T7mOc/ffReCVYrfxsmrhApXh/BMFAWs=;
+	b=ZG5vN0Sa+bD42nc7TjLKuAKO2L+nO/PDB2rEEVH6Wa5IU7wPNIzyJQXx79VjHm2U0bey
+	 hwFHs0aRl50OB7nRt/hiZqX4fuoS71N/F2d4n2MZNfC7MVoh4ZhfXmsQZMz9j8FE67y65
+	 g9ukszIZLzOYaTtK8rYlJs/xGkUYXSSxyVff9xZHdRlAWRVHgLAU1bv3dgcgQfZK/Ibti
+	 eeGQc0T/Dm0NR9qaTbyKmbYkjzox69axQ+EmQ+UN7E3DMQV4O23Nzid0dF3eLtLGp68n3
+	 mJ2MsS1AcMd19O/0zci075+0YPJpadfv7Dfs3YDBGzBjwcQYEMi571DqeDeYfHehkQQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOSEemGi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD25606A6B7;
+	Wed,  2 Dec 2026 14:35:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOSEemGi
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796222129;
+	b=JBTuIcQ8SGNpjFxYIkJxpVP6d9Qhbp2KbznhHqfBXWMSkcznRQyf/F86BquVb4AiGdjY
+	 HxO/IWn/RlEqggpr+7oBPWHAYkVlOjSmhLT6NdcYg60TjJNL4wtDkFiyk//JdBChJZUSr
+	 Yy1RzR416T9FSpXgSg/uxqmQBBy75QB7F44Ro2+y3iZh+waxuvWjberipUv4Lv2dilizU
+	 rNlZnP073DN/RTkWgrul3Hdss2hNqixSU6aIlleBoGtmM9T75IANt5mJn4RR6pAVmwOZs
+	 lvKucxQheYJ/WRtqsL7bMwmYB2VMWo0iSru6JkAUfKtAjsNMkRW/icZ2zzSmZo7suDw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796222129;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vJ/Lk+DD7Av5T7mOc/ffReCVYrfxsmrhApXh/BMFAWs=;
+	b=cxadOqbk4gOs3tp7an9aYk8QxBPbGtY8YvyM7sPnG2rSTv5mlSGgQQnk7OGO5gdr5PaR
+	 MKMzi9Hrnp8PwaTKcZRUSAvSX6D9sQUpCE/6VZAKvdv+2rSO0nQqOYzR0WR6VQgFgQtLW
+	 F3u/kV4h6AUBrEpJpoMVLbS+9H1wn8xJKwfvYmZ/zF83dbQS+VSg7UsiBMhh0RlXOtQZF
+	 lLFs+hEbvTqtGZSeZj+nhQbebhou9Ul7QQTmTGVya9USss/ADwcKN5vT80TWvhGS59gJN
+	 3QkzjeU01Fnhfc4Bxvw0rsPaunl+VL+sXJo5TTRdXeLPJm6I/6IqaMVBa2ozaM7vW/w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B55A606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:34:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B55A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C69+ARS/
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=RaaYZDsE3Lvdc+L4N6WmwzWcd1GdT+GklYXM/T5ad5Y=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796222066; v=1; x=1796826866;
- b=C69+ARS/J84OsjJI32lsMLz/m1zWqAcQndV94Vro0Wdr7crsUgQNLECds1H4pRDwTtYVnCW0
- NsPW4dyeAwusd0/zIs351x7Nv9W2OnQFuMVe1oCiql1WV9dOvT0HxBmgNVRKOC6sKDo7L/UgTj7
- fqyf1P7fCmclMnQ4pcHgtdkM=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3524bf191c43311c;
-	Wed, 02 Dec 2026 14:34:26 +0000
-X-Mizu-Trace-ID: 3524bf191c43311c
-X-Migadu-Flow: FLOW_OUT
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
-	stable@vger.kernel.org,
-	Vega <vega@nebusec.ai>,
-	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
-	Zhiling Zou <zhilinz@nebusec.ai>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Jakub Sitnicki <jakub@cloudflare.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Shuah Khan <shuah@kernel.org>,
-	Sechang Lim <rhkrqnwk98@gmail.com>,
-	Michal Luczaj <mhal@rbox.co>,
-	Mattia Meleleo <mattia.meleleo@coralogix.com>,
-	Zijian Zhang <zijianzhang@bytedance.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf v3 1/9] bpf, sockmap: Fix copied_seq updates with strparser
-Date: Wed,  2 Dec 2026 22:30:40 +0800
-Message-ID: <20261202143337.400831-2-jiayuan.chen@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202143337.400831-1-jiayuan.chen@linux.dev>
-References: <20261202143337.400831-1-jiayuan.chen@linux.dev>
+	by smtp.kernel.org (Postfix) with ESMTPS id B21461F00931;
+	Wed,  2 Dec 2026 14:35:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796222129;
+	bh=vJ/Lk+DD7Av5T7mOc/ffReCVYrfxsmrhApXh/BMFAWs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=bOSEemGiu3bK4/R5AHD5/PvKxKM5y/tPwrphy7pGOTiR7iw32LFnUjqHcywUMcnrM
+	 xq+/GzkNvesqG2h6tWHOkk7pw+oTbRDoGAjWHsrCJrlKWuO8spdPKiH3KX+MtTwVwJ
+	 obaSHu2y+semWETTggu7Y8OMsT5k4BRg+tSoEWY7s7itsyI+0bgvpcSRpazmURuvSh
+	 F5s0SM3HN92SWBCwRVu37x48rYInxDpJC3/BtIVpkbTC3Db9Xs8q/Jg/k0yio3iRqs
+	 TgIc787Rh9BYPCTbtX8OYCVY85HTaOtFUfa+SY0khOZngkUHf/Aeg/YRzxzAXNBjYj
+	 PjI9veizQsaBg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 103774F497;
+	Wed,  2 Dec 2026 14:35:19 +0000 (UTC)
+From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
+Date: Wed, 02 Dec 2026 14:35:19 +0000
+Subject: [PATCH RFT] drm/amd/display: Leave IPS alone when VRR turns off
+ with the CRTC
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,226 +83,267 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-amdgpu-vrr-ips-followup-v1-1-9ee6b801271e@hsal.es>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIKGbmJuSXlCqW1ZUpJtZUKyblp+Tk19eWqCblGJoZmRulGKZYmqhBNR
+ dUJSallkBNjlaKcgtRCkWIlhcmpSVmlwCMlOpthYApGyYAYAAAAA=
+X-Change-ID: 20261202-amdgpu-vrr-ips-followup-bd16272d9d58
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Wayne Lin <Wayne.Lin@amd.com>, Ivan Lipski <ivan.lipski@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ Alex Hung <alex.hung@amd.com>, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Hugo Sales <hugo@hsal.es>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9523; i=hugo@hsal.es;
+ h=from:subject:message-id;
+ bh=BuuaTy3HDn4PjDjLbiUDudzfeTxbkXP4VzMW87dpknE=;
+ b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsgV0lskJ7HLj2pd9MlK6MsLVMzN47TvntX1tWx/Ly
+ JzqXJK49V1HKQuDGBeDrJgii+4NTwaWiZNn5hQ9XwIzh5UJZAgDF6cATERkIyPD5gltHqrLOF8Y
+ Sn2rE0pW6LgkucX9lLp4w5JenTtsCQstGf4KR7/zuby66Vzp5bZtVkdUEr5OTv7TIhdT7vn1m8Q
+ mpSIWANr7RzI=
+X-Developer-Key: i=hugo@hsal.es; a=openpgp;
+ fpr=193D095149CF7E8737B39064D912B0DB205A91C1
+X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
+X-Original-From: Hugo Sales <hugo@hsal.es>
+Reply-To: hugo@hsal.es
+Content-Transfer-Encoding: 7bit
 
-With strparser, read_sock advances tp->copied_seq when it pulls skbs
-off sk_receive_queue, and recvmsg() advances it again when the user
-reads from ingress_msg. For a skb that the verdict passes back to the
-same socket, this counted the bytes twice, so commit 36b62df5683c
-("bpf: Fix wrong copied_seq calculation") added psock->ingress_bytes to
-record how many bytes went to self and take them out of the read_sock
-side.
+From: Hugo Sales <hugo@hsal.es>
 
-That works for RPC style traffic, where each reply is read before the
-next one arrives. But psock->copied_seq is advanced on every read_sock
-call while ingress_bytes is reset on every call, so tp->copied_seq
-moves forward whenever a new skb arrives, even if the user never calls
-recvmsg(). Once the parser runs twice before a read, the SK_PASS bytes
-of the first run are no longer subtracted and tp->copied_seq already
-covers them. recvmsg() then adds them again and copied_seq passes
-rcv_nxt. The socket now looks empty to TCP, the parser is not woken for
-new data anymore and recvmsg() keeps returning -EAGAIN while the skbs
-sit on sk_receive_queue.
+Since commit ad40065dc8bd ("drm/amd/display: Hold the VRR vblank
+reference only on active CRTCs"), disabling a CRTC with VRR on goes
+through the VRR on->off branch of amdgpu_dm_handle_vrr_transition(). That
+branch calls dc_exit_ips_for_hw_access() before clearing the PSR and
+Replay events
 
-tcp_bpf_recvmsg_parser() has the same problem from the other side. It
-snapshots tp->copied_seq at entry and writes the snapshot plus
-copied_from_self back at exit. In between, tcp_msg_wait_data() releases
-the socket lock and tcp_data_ready() runs the verdict of read_skb under
-it. Both can advance copied_seq after the snapshot. Writing the snapshot
-back rewinds that progress and leaves copied_seq behind the queued data.
+When the last display goes off while VRR is active,
+amdgpu_dm_commit_streams() allows IPS (idle power states), since no
+display is left, but the IPS exit in the VRR transition that follows
+disallows it. DCN 3.5 and later APUs would then stay out of IPS with all
+displays off
 
-tp->copied_seq should only cover bytes that have left the socket: what
-the verdict redirected or dropped, plus what the user has read. SK_PASS
-bytes still queued in ingress_msg must not count until recvmsg() hands
-them out. So let both sides add only their own delta to the current
-tp->copied_seq instead of recomputing it from a saved value. The
-read_sock side advances by what this call consumed minus what it passed
-to self, taking the delta from psock->copied_seq rather than the return
-value so that the FIN byte is still counted. The recvmsg() side adds
-copied_from_self, and counts the FIN there as well. Either change alone
-moves the mismatch to the other side, so they go together.
+A disabled CRTC has no stream, so there are no PSR or Replay events to
+clear. Return after dropping the vblank reference when the new state has
+no stream, which skips the IPS exit as well
 
-ingress_bytes is also bumped from sk_psock_skb_ingress_enqueue(), which
-the backlog work reaches without the socket lock for skbs redirected
-from other sockets. Those bytes are not part of this socket's stream
-and recvmsg() never adds them back, so subtracting them leaves
-copied_seq behind. Count only in sk_psock_skb_ingress_self(), where
-msg->sk is set, which is what recvmsg() checks.
+The test helper is split into setup and run steps so the new IPS case can
+set up the dc before the transition runs
 
-A strparser skb has no owner when the verdict runs.
-sk_psock_skb_ingress_self() sets one with skb_set_owner_r(), and when
-the enqueue fails after that, the skb is left to the backlog with
-skb->sk still set. It is not in ingress_bytes, so read_sock has already
-counted it as consumed. But the backlog picks the path by skb->sk:
-
-  sk_psock_backlog
-    sk_psock_handle_skb
-      sk_psock_skb_ingress
-        if (skb->sk == sk)
-          sk_psock_skb_ingress_self   <- sets msg->sk
-
-and recvmsg() counts the bytes again. So once a strparser skb is left
-to the backlog, it must not take the skb->sk == sk path. Drop the owner
-with skb_orphan() when the enqueue fails, in sk_psock_skb_ingress() as
-well, where the backlog sets the owner before the enqueue. This also
-gives the rmem charge back, and the backlog charges the skb again like
-any other strparser skb queued there. Picking the path by skb->sk is
-nasty and will be reworked later.
-
-The drop path clears the strparser bit before tcp_eat_skb(), so
-tcp_eat_skb() no longer skips the skb and adds skb->len to
-tp->copied_seq. The old code overwrote that at the end of read_sock.
-With the delta it would stay, so call tcp_eat_skb() first.
-
-Fixes: 36b62df5683c ("bpf: Fix wrong copied_seq calculation")
-Fixes: e5c6de5fa025 ("bpf, sockmap: Incorrectly handling copied_seq")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Co-developed-by: Zhiling Zou <zhilinz@nebusec.ai>
-Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Fixes: ad40065dc8bd ("drm/amd/display: Hold the VRR vblank reference only on active CRTCs")
+Link: https://sashiko.dev/#/patchset/20261031143351.3222033-1-hugo@hsal.es?part=1
+Cc: stable@vger.kernel.org # 7.3.x: ad40065dc8bd: drm/amd/display: Hold the VRR vblank reference only on active CRTCs
+Signed-off-by: Hugo Sales <hugo@hsal.es>
 ---
-The BUG_ON(offset < 0) in tcp_collapse() when copied_seq trails the head
-of sk_receive_queue is not addressed here.
+sashiko-bot found this on v1 of "Hold the VRR vblank reference only on
+active CRTCs" [1], but v1 was applied before I got around to sending the
+v2
 
-A message that spans several segments moves copied_seq back when it is
-passed. That is fine, the old code did the same and recvmsg() adds the
-bytes back.
+I couldn't test it on hardware, since my laptop is DCN 2.1 and has no
+IPS. dm_test_vrr_transition_crtc_off_keeps_ips fails without this patch
+and passes with it. The amdgpu_dm_freesync KUnit suite passes 42/42 on
+v7.4-rc5. Other amdgpu_dm suites fail or panic in amdgpu_dm_hpd_init()
+the same way with and without the patch
+
+Could someone with a DCN 3.5 or later APU confirm that it stays out of
+IPS when the last display goes off with VRR on, and that this patch
+fixes it?
+
+For stable, this only applies on top of ad40065dc8bd, so on 7.3.y it has
+to go in after that commit's backport. The LTS trees don't have the IPS
+exit in amdgpu_dm_handle_vrr_transition(), so they don't need it
+
+[1] https://lore.kernel.org/r/20261031143351.3222033-1-hugo@hsal.es
 ---
- net/core/skmsg.c   | 26 ++++++++++++++++++++------
- net/ipv4/tcp_bpf.c | 12 ++++++------
- 2 files changed, 26 insertions(+), 12 deletions(-)
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c |   8 ++
+ .../amdgpu_dm/tests/amdgpu_dm_freesync_test.c      | 107 +++++++++++++++++----
+ 2 files changed, 94 insertions(+), 21 deletions(-)
 
-diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-index 4089901a9581..5c730eb56bc0 100644
---- a/net/core/skmsg.c
-+++ b/net/core/skmsg.c
-@@ -574,9 +574,6 @@ static int sk_psock_skb_ingress_enqueue(struct sk_buff *skb,
- 			return num_sge;
- 	}
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
+index f2539bcf824fc..001992111d80b 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
+@@ -453,6 +453,14 @@ void amdgpu_dm_handle_vrr_transition(struct amdgpu_display_manager *dm,
+ 		drm_dbg_driver(new_state->base.crtc->dev, "%s: crtc=%u VRR on->off: Drop vblank ref\n",
+ 				 __func__, new_state->base.crtc->base.id);
  
--#if IS_ENABLED(CONFIG_BPF_STREAM_PARSER)
--	psock->ingress_bytes += len;
--#endif
- 	copied = len;
- 	msg->sg.start = 0;
- 	msg->sg.size = copied;
-@@ -616,8 +613,11 @@ static int sk_psock_skb_ingress(struct sk_psock *psock, struct sk_buff *skb,
- 	 */
- 	skb_set_owner_r(skb, sk);
- 	err = sk_psock_skb_ingress_enqueue(skb, off, len, psock, sk, msg, true);
--	if (err < 0)
-+	if (err < 0) {
- 		kfree(msg);
-+		/* Same as in sk_psock_skb_ingress_self() */
-+		skb_orphan(skb);
-+	}
- 	return err;
- }
- 
-@@ -642,8 +642,21 @@ static int sk_psock_skb_ingress_self(struct sk_psock *psock, struct sk_buff *skb
- 	 */
- 	msg->sk = sk;
- 	err = sk_psock_skb_ingress_enqueue(skb, off, len, psock, sk, msg, take_ref);
--	if (err < 0)
-+	if (err < 0) {
- 		kfree(msg);
 +		/*
-+		 * A strparser skb comes in without an owner and read_sock counts
-+		 * it as consumed once it is left to the backlog. Drop the owner
-+		 * again, or sk_psock_skb_ingress() takes the skb->sk == sk path
-+		 * and recvmsg() counts it a second time.
++		 * A disabled CRTC has no stream, so there are no PSR or Replay
++		 * events to clear. Leave IPS as amdgpu_dm_commit_streams() set
++		 * it, which allows it once the last display is gone
 +		 */
-+		if (skb_bpf_strparser(skb))
-+			skb_orphan(skb);
-+	}
-+#if IS_ENABLED(CONFIG_BPF_STREAM_PARSER)
-+	else
-+		psock->ingress_bytes += len;
-+#endif
- 	return err;
++		if (!new_state->stream)
++			return;
++
+ 		scoped_guard(mutex, &dm->dc_lock) {
+ 			dc_exit_ips_for_hw_access(dm->dc);
+ 			amdgpu_dm_psr_set_event(dm, new_state->stream, false,
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
+index 8f219f08cd55b..a8b3c1febca1c 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
+@@ -939,19 +939,19 @@ static void dm_test_handle_vrr_transition_round_trip(struct kunit *test)
  }
  
-@@ -1061,8 +1074,9 @@ static int sk_psock_verdict_apply(struct sk_psock *psock, struct sk_buff *skb,
- 	case __SK_DROP:
- 	default:
- out_free:
--		skb_bpf_redirect_clear(skb);
-+		/* tcp_eat_skb() checks the strparser bit, clear it after */
- 		tcp_eat_skb(psock->sk, skb);
-+		skb_bpf_redirect_clear(skb);
- 		sock_drop(psock->sk, skb);
- 	}
+ /*
+- * Runs a transition on a CRTC whose vblank is on with two references held,
+- * so a get or put never has to enable or disable it, and returns the
+- * refcount afterwards
++ * Sets up a transition on a CRTC whose vblank is on with two references
++ * held, so a get or put never has to enable or disable it
+  */
+-static int dm_test_vrr_transition_refcount(struct kunit *test,
+-					   bool old_active, enum mod_vrr_state old_vrr,
+-					   bool new_active, enum mod_vrr_state new_vrr)
++static struct amdgpu_display_manager *
++dm_test_vrr_transition_setup(struct kunit *test,
++			     bool old_active, enum mod_vrr_state old_vrr,
++			     bool new_active, enum mod_vrr_state new_vrr,
++			     struct dm_crtc_state **old_state,
++			     struct dm_crtc_state **new_state)
+ {
+ 	struct amdgpu_device *adev = dm_kunit_alloc_adev(test);
+ 	struct amdgpu_display_manager *dm = dm_kunit_alloc_dm(test);
+-	struct dm_crtc_state *old_state, *new_state;
+ 	struct drm_crtc *crtc;
+-	int refcount;
  
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index 788ce08eef4d..e59103e77aa5 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -249,7 +249,6 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
- 	struct tcp_sock *tcp;
- 	int copied_from_self = 0;
- 	int copied = 0;
--	u32 seq;
+ 	KUNIT_ASSERT_EQ(test, drm_vblank_init(&adev->ddev, 1), 0);
+ 	adev->ip_versions[DCE_HWIP][0] = IP_VERSION(2, 1, 0);
+@@ -962,30 +962,55 @@ static int dm_test_vrr_transition_refcount(struct kunit *test,
+ 	KUNIT_ASSERT_NOT_NULL(test, crtc);
+ 	crtc->dev = &adev->ddev;
  
- 	if (unlikely(flags & MSG_ERRQUEUE))
- 		return inet_recv_error(sk, msg, len);
-@@ -263,7 +262,6 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
+-	old_state = kunit_kzalloc(test, sizeof(*old_state), GFP_KERNEL);
+-	new_state = kunit_kzalloc(test, sizeof(*new_state), GFP_KERNEL);
+-	KUNIT_ASSERT_NOT_NULL(test, old_state);
+-	KUNIT_ASSERT_NOT_NULL(test, new_state);
+-	old_state->base.crtc = crtc;
+-	old_state->base.active = old_active;
+-	old_state->freesync_config.state = old_vrr;
+-	new_state->base.crtc = crtc;
+-	new_state->base.active = new_active;
+-	new_state->freesync_config.state = new_vrr;
++	*old_state = kunit_kzalloc(test, sizeof(**old_state), GFP_KERNEL);
++	*new_state = kunit_kzalloc(test, sizeof(**new_state), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, *old_state);
++	KUNIT_ASSERT_NOT_NULL(test, *new_state);
++	(*old_state)->base.crtc = crtc;
++	(*old_state)->base.active = old_active;
++	(*old_state)->freesync_config.state = old_vrr;
++	(*new_state)->base.crtc = crtc;
++	(*new_state)->base.active = new_active;
++	(*new_state)->freesync_config.state = new_vrr;
  
- 	lock_sock(sk);
- 	tcp = tcp_sk(sk);
--	seq = tcp->copied_seq;
- 	/* We may have received data on the sk_receive_queue pre-accept and
- 	 * then we can not use read_skb in this context because we haven't
- 	 * assigned a sk_socket yet so have no link to the ops. The work-around
-@@ -295,11 +293,10 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
+ 	adev->ddev.vblank[0].enabled = true;
+ 	atomic_set(&adev->ddev.vblank[0].refcount, 2);
  
- 		if (is_fin) {
- 			copied = 0;
--			seq++;
-+			copied_from_self++;
- 			goto out;
- 		}
- 	}
--	seq += copied_from_self;
- 	if (!copied) {
- 		long timeo;
- 		int data;
-@@ -341,7 +338,7 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
- 	}
- out:
- 	if (!peek)
--		WRITE_ONCE(tcp->copied_seq, seq);
-+		WRITE_ONCE(tcp->copied_seq, tcp->copied_seq + copied_from_self);
- 	tcp_rcv_space_adjust(sk);
- 	/* Data on the psock outlives the connection that it came in on */
- 	if (copied > 0 && tcp_can_send_ack(sk))
-@@ -756,6 +753,7 @@ int tcp_bpf_strp_read_sock(struct strparser *strp, read_descriptor_t *desc,
- 	struct sk_psock *psock;
- 	struct tcp_sock *tp;
- 	int copied = 0;
-+	u32 seq;
++	return dm;
++}
++
++/* Returns the refcount after the transition */
++static int dm_test_vrr_transition_run(struct amdgpu_display_manager *dm,
++				      struct dm_crtc_state *old_state,
++				      struct dm_crtc_state *new_state)
++{
++	struct drm_vblank_crtc *vblank = &dm->adev->ddev.vblank[0];
++	int refcount;
++
+ 	amdgpu_dm_handle_vrr_transition(dm, old_state, new_state);
+-	refcount = atomic_read(&adev->ddev.vblank[0].refcount);
++	refcount = atomic_read(&vblank->refcount);
  
- 	tp = tcp_sk(sk);
- 	rcu_read_lock();
-@@ -765,6 +763,7 @@ int tcp_bpf_strp_read_sock(struct strparser *strp, read_descriptor_t *desc,
- 		goto out;
- 	}
+ 	/* drm_vblank_init_release() warns if vblank is still enabled */
+-	adev->ddev.vblank[0].enabled = false;
+-	atomic_set(&adev->ddev.vblank[0].refcount, 0);
++	vblank->enabled = false;
++	atomic_set(&vblank->refcount, 0);
  
-+	seq = psock->copied_seq;
- 	psock->ingress_bytes = 0;
- 	copied = tcp_read_sock_noack(sk, desc, recv_actor, true,
- 				     &psock->copied_seq);
-@@ -775,7 +774,8 @@ int tcp_bpf_strp_read_sock(struct strparser *strp, read_descriptor_t *desc,
- 	 * For SK_REDIRECT, we need to ack the frame immediately but for
- 	 * SK_PASS, we want to delay the ack until tcp_bpf_recvmsg_parser().
- 	 */
--	tp->copied_seq = psock->copied_seq - psock->ingress_bytes;
-+	WRITE_ONCE(tp->copied_seq, tp->copied_seq + psock->copied_seq - seq -
-+				   psock->ingress_bytes);
- 	tcp_rcv_space_adjust(sk);
- 	__tcp_cleanup_rbuf(sk, copied - psock->ingress_bytes);
- out:
--- 
-2.43.0
+ 	return refcount;
+ }
+ 
++static int dm_test_vrr_transition_refcount(struct kunit *test,
++					   bool old_active, enum mod_vrr_state old_vrr,
++					   bool new_active, enum mod_vrr_state new_vrr)
++{
++	struct dm_crtc_state *old_state, *new_state;
++	struct amdgpu_display_manager *dm;
++
++	dm = dm_test_vrr_transition_setup(test, old_active, old_vrr,
++					  new_active, new_vrr,
++					  &old_state, &new_state);
++
++	return dm_test_vrr_transition_run(dm, old_state, new_state);
++}
++
+ /**
+  * dm_test_vrr_transition_crtc_off_drops_ref - Test disabling the CRTC drops the ref
+  * @test: The KUnit test context
+@@ -1031,6 +1056,45 @@ static void dm_test_vrr_transition_crtc_off_keeps_ref(struct kunit *test)
+ 			2);
+ }
+ 
++static int dm_test_vrr_idle_calls;
++
++static bool dm_test_vrr_apply_idle(struct dc *dc, bool allow)
++{
++	dm_test_vrr_idle_calls++;
++
++	/* Not applied, so dc_allow_idle_optimizations() skips its logging */
++	return false;
++}
++
++/**
++ * dm_test_vrr_transition_crtc_off_keeps_ips - Test disabling the CRTC leaves IPS alone
++ * @test: The KUnit test context
++ *
++ * amdgpu_dm_commit_streams() allows IPS once the last display is gone. The
++ * disabled CRTC has no stream, so there is nothing for the VRR transition
++ * to program, and it must not disallow IPS again
++ */
++static void dm_test_vrr_transition_crtc_off_keeps_ips(struct kunit *test)
++{
++	struct dm_crtc_state *old_state, *new_state;
++	struct amdgpu_display_manager *dm;
++	struct dc *dc;
++
++	dm = dm_test_vrr_transition_setup(test, true, VRR_STATE_ACTIVE_VARIABLE,
++					  false, VRR_STATE_ACTIVE_VARIABLE,
++					  &old_state, &new_state);
++	dc = dm->dc;
++	dc->caps.ips_support = true;
++	dc->caps.is_apu = true;
++	dc->idle_optimizations_allowed = true;
++	dc->clk_mgr = dm_kunit_alloc_clk_mgr(test);
++	dc->hwss.apply_idle_power_optimizations = dm_test_vrr_apply_idle;
++	dm_test_vrr_idle_calls = 0;
++
++	KUNIT_EXPECT_EQ(test, dm_test_vrr_transition_run(dm, old_state, new_state), 1);
++	KUNIT_EXPECT_EQ(test, dm_test_vrr_idle_calls, 0);
++}
++
+ static struct kunit_case amdgpu_dm_freesync_tests[] = {
+ 	/* amdgpu_dm_is_timing_unchanged_for_freesync */
+ 	KUNIT_CASE(dm_test_timing_unchanged_null_args),
+@@ -1081,6 +1145,7 @@ static struct kunit_case amdgpu_dm_freesync_tests[] = {
+ 	KUNIT_CASE(dm_test_vrr_transition_crtc_off_drops_ref),
+ 	KUNIT_CASE(dm_test_vrr_transition_crtc_on_takes_ref),
+ 	KUNIT_CASE(dm_test_vrr_transition_crtc_off_keeps_ref),
++	KUNIT_CASE(dm_test_vrr_transition_crtc_off_keeps_ips),
+ 	{}
+ };
+ 
+
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261202-amdgpu-vrr-ips-followup-bd16272d9d58
+
+Best regards,
+--  
+Hugo Sales <hugo@hsal.es>
+
 
