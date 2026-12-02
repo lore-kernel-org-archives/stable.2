@@ -1,104 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213465;
-	b=QM8GD+cAcFyHJLU8JDUP1XgimBJ+nhkGctSbEwiNVLcBETW4yx6nAmXeFwbBFjSh98lq
-	 aufVUsYcvjfAwjir5Ye6JjbUyPnnwtVqGoOpZN8d6wAuRxZ4inRuOet1h5aOc41LmTRZq
-	 wpDXOGOfA57jgQX/eo4g9B3pkIr9vfj1biTN9B9bLX4wsed7zV7VvGwOCQw2GVIDgRGGR
-	 96oLtxwpJknCEAL7a3kOg32skzzBKYijcFQNHmlzNNn9seczB+uEy4ruutVNNDiiO6q8V
-	 kmgaHewgTvFcbAEJkT8KMxKnL5bhj67g/ajO1p+Hjw49DBetphfsRtFMBrSLViO4W7Q==
+	t=1796213514;
+	b=Q2l+PcsnDvbvjvuCQp415tueoeVMgCEHPvcQeS5myWWkuqdV+iQfQwHWJPOEBqM3/vVq
+	 YKVzh/K8CMjJ7ofTyz00H5NwiWPo7DcyrIiFmVERwCxCn9wzX2L6Hzrh0MRxk4DqR9176
+	 /vhyRJLr94vACqvOKhLvF11f9OE5/zSKVu4CrbBjVB6ZadIx3asKapPE+T7kJzOYGjq3o
+	 pzEjlpfr/L4SQHXgkYv8qDXEDO28Zfa+9Hwg8bJq5Q34NrNYXKqlPLXxREs7GrQ4CNWRV
+	 nzNH0tvZWpuh1DKSGdyw7c+jkBPOtM5YOAshypsFEfhTz6s1w5kDZydyl1L9m9jhPwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213465;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ehO+7WTY1zUC/isc6D9GXDNRugnJPffnRDL7Y3Ff+JU=;
-	b=JnkcHa7JT3aP4sW8qvsK4MNG718WnIzOpahcBotG9MKfxEj/RKpUI6rOOMWQWQJMzk50
-	 +kaIxJfSTszgO5nLJOsra8rgKz6j+mO/e21MkNR/UIxrq/J5U2HnVRWsge4Dhy78QbO10
-	 L9lXDg9dtSCoz3CgwuEBVSYhciUccTpfAjV2gfIWUlQSi3tnMafF/XsCDJ6NOJf9kQUQN
-	 Eth/Cu/2/KhFlEb0/2X3LYiBhtwkavJpWY8QcPek1u6y8cued3/FYzDzIhWHf42jukv+N
-	 BkSBtRbCf4e99WqoJL+i8dFR6AwoB4iMAHIF4m9wZjYI30O6xYUc3c2r2dntseBh6NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213514;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Qjb4EHxhozDnoUXFDEVD39vAVbhVYMS3zQFbN1H8lf8=;
+	b=QN/rA2LSsRwappKCgOh8xU/5jxt4Q3VYYa/0YdYOCGokfDEZlcuuoNNZF2xoQoEMxfs/
+	 5flg5Q1d3UWnAQPbCfiKSKIL2HAePdK8CsJsAF/81vHL88aLZVXdDc/gAnLNKsNSzd8KC
+	 9qZ9+6TyWij363VZc4ZkRu3dl3iqsN1eEOwM62gaNjIgR592yqSRQhDejMe3C1GL7lUIs
+	 e43hXt5EFLXl2itvW4mhEFoTCf4HQynFhbbqd+z2CsPBVTVe5xHPrrslBnokTCoav5JVR
+	 SHDLuiE4woGU1s+Q/SSKdhXE4pWhFq6+NC345g5VEsaYqyrvtN89dscMawNsZ2wMtNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZMEiKTX;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=canonical.com;
+	spf=pass smtp.mailfrom=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=hJxqE+YE;
+	arc=none smtp.remote-ip=185.125.188.123
+Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 885E4606A331
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 12:11:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 885E4606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 823DE606A33E
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 12:11:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 823DE606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZMEiKTX
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38644aedba1so21831513eec.0
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 04:11:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796213464; x=1796818264; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ehO+7WTY1zUC/isc6D9GXDNRugnJPffnRDL7Y3Ff+JU=;
-        b=lZMEiKTXnXJqYgWlkURDBSiq3tuegWZtArNMF3m6vEle4sWuEZyUBCNX807AnVsf1N
-         Hz4+SK/mBoxajlNkSuEH5IOAY/BaXGXKdwPj52+HygZw0/0zDWonnvXKQyoiW5Sz6Qh5
-         zfqTRep/KOczmfEuix8rjFwgEHrFZcv4Q7hvYA7/9LYcFJLMdUGvw5KVVVQNcpk9PfA6
-         kZp5eaCwOoMMdsfKSlWMy9hC0dMeG0CMjkz29UtWctWvP6cqxAa1GtzHNx7peBxaK/Qg
-         TthOX+R+GmaF7yxmlVbEq0zWA8AzQUVwwkjVk6hWxoNlvPTlPmkI9yxmJJEkThBVYC7f
-         QMYg==
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=hJxqE+YE
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id A1DA83F1FA
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 12:11:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+	s=20251003; t=1796213511;
+	bh=Qjb4EHxhozDnoUXFDEVD39vAVbhVYMS3zQFbN1H8lf8=;
+	h=Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:In-Reply-To;
+	b=hJxqE+YEWlAn4e/XhF5EHYqWux89Sbw2/Zoa4wwMUR4NskB4uDTMF8hX0yPZ72RZ3
+	 YaXHCfxMLB64Gna8YrSKMdoF1rx1irLsh5ZbIcXgUfJBYIOKkbdRNBcca994RNWxKz
+	 VUTBgYByQGDdk0lYhKYLV4NSKjlPDok3IdoBF4Mkm5TebkHJX1JHXYCMMb/haF1JcI
+	 W7ivRZNnBkmsw+7QM+JTNmwlQGoxoKYgTkvqTAPwlJa6xokAQ6LhHw5qWm8RdZcyG9
+	 i11mafjE92IWKakLCFxte3r/Fte8/TWVCjS1C8UcFrs2m+JvQVtAWrfCn0XEFf0IU5
+	 oeTovrSBJlNzzlmXtws3ML0qegfENw+ibg9Sp15Ynq5u1zL5mx02ENeVXL1qnfcTbJ
+	 d6sp9x701aGYjIYi9snhAOP8xEeeAtv3BkJ7P2sZHMxS9Yx0nmRXWaOlLeiAG1otAW
+	 c463SEXe1OnFzcyRVUaPzPepYtoRyDvyr9mbp/fZFSE9/iwxsHuxLP3qqKI/n3NSPF
+	 ZlGr5yaenGbDkPSYne36Up5q6vgVLoZ0MgdvInfPKlrqbzcv6bUDYGtpUlLcaIAAm3
+	 6+7TL+5KMHVEqEBvnc9rXpbH4u3yLgNqkuykjZ/WzKN/akB5bRseUdeSHEmda3/tCA
+	 OgCEG3nY1qrBSVJXhJklHSbc=
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cde8c5d34a6so1323862a12.3
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 04:11:51 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796213464; x=1796818264;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ehO+7WTY1zUC/isc6D9GXDNRugnJPffnRDL7Y3Ff+JU=;
-        b=TgrOCDUVlflr0RTQrJSo6ushqrko6CLum59IuKDl7/3Om85S+y6qy4vESzgkcBHsOM
-         6R8M3StcBbZZPIEH9HS5Xar+XEant8uygZ4YQjzfy6iS8Yv8d5ftwbMJYiQXIL4pPask
-         nZzUye104tqxVuFLVteDux8FLdLaa0r2JlTWmXH7f3FaTYKDTmzKWQvWk86OZVEzxZxQ
-         m/duHnZ+4c3JtlcEuDC3wMWypZlyXt8nryyheqJLRKmLjjlgrOAVKKd1N42Essvsac3P
-         x3HO12wmDmKKj3wHoQbPoFCOcDFt62JGwZt8VpkyPLsE1l9X7CfIJ2cIjfG/wZ9sRkOB
-         sAOw==
-X-Forwarded-Encrypted: i=1; AL+hErEjbXY6CL089S6p2pRY9HnCm7CptrWgplamVXKz21kUZdornusEOhhvSLXvgrg5LIBUE1hxPgM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9p9FBzKNdfHxIRAJNTaeynmQOSWxnCO52F14t0BODIzvlnYXEt
-	efpy51+JHDrnJ1Trq/PTZPl09ZTtMkNuR/qFYFyiacQApWEIBdMtDVp5
-X-Gm-Gg: AZFdTZdth/FDs0pNcjZzMQ342ee6tHEJHxbaowvzayzvE/Xg739U+HlidRu04UiPmzR
-	/eo/X2dakJcHCDgSF1rM9qbGB0oyNbWqo3BzSKzp8GndZShj44nue0aTxrBPaYh/9fH+fhOKGo8
-	jq765B5o5VXAcKBPzOfk2IFqE1lFBgJ3Qad1Ru3IqHTfQK3oWhCVuU0mbPtmSjoDzgOxmOKKp3J
-	dsQnqwuMGxa7B+RG74MmcNeDm8qSAejBJVpfy3yBIC01GnmxxGbVDiZwBTH4lf231Pn4lSbHSF8
-	+cTGeV3kTOgpVXsMXm39ezSXSn/hPIyiu6A++MK64fLccM7KNDdU1h/Gkwp7vCB90i/wjZ/0SAI
-	aAjEpL2PPb6yKIwzLv2cwFydGBP0ev2bL5reikSSDNoQii8IhT9jU0Gevq/UTMAfj7RbQ0qmccU
-	0fmex6i9UT/m/zeNAtejL3CvB78f+rw5/YCcKr4obGOynk+F9j+R5kxJnTLwIaaUU5nQt/7KZEA
-	PEqcG0DJDDwm7mL632HduBImyxu46Uk6IQATfLXGpBUI9NkoA4UWAbhMKEByXFqcNsVf8PfdSbC
-	ouRc0yqY8cBsi02/F3PH+C5zE/0LILU92OHT8bZxKtVpw6xCD/d+/ulu
-X-Received: by 2002:a05:7301:f02:b0:386:a3a1:6f24 with SMTP id 5a478bee46e88-386a3a17d5fmr33113630eec.24.1796213464441;
-        Wed, 02 Dec 2026 04:11:04 -0800 (PST)
-Received: from Desktop ([182.161.246.158])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e96bdsm110542594eec.7.2026.12.02.04.11.01
+        d=1e100.net; s=20260707; t=1796213510; x=1796818310;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Qjb4EHxhozDnoUXFDEVD39vAVbhVYMS3zQFbN1H8lf8=;
+        b=U7St0lN2w301PjQTUag7BBM8SnVIwW34zIGA99Gx4q9F/eMSvYqzhBRp+dzpHX5wlT
+         tuGVzSdIe6NqQrKcxqhajgeuS+xQBCU2uU25dL/tfykt1Ybo/rwVZHT9bikKDI3U2f+a
+         bTzrmqLdhiIEknPkQ3ELDsiklaOl+UX5/CJew0kh7fFjUvG5oruWYMJTJzxg45ssKuxh
+         Iv93sjSsbQOBW5Ta3MNKOZc9tia6P9OouSONmzuHCq+oH26mNYIsl15ts0RIo1OdPG6A
+         AuSiTXKQPspt37jTXlzMepk+mWhmbq7REZtwESNjcD9CV3m9pbS5ahIhcUHTKkLb9s2z
+         RIzg==
+X-Forwarded-Encrypted: i=1; AL+hErHo7P6gL4hZljtXuevIxnk/YMEl5ZoQsmc2GEctNosipl4WCCVs35vOp2/jSNKVKjdTGyUUUOE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8AY5cNtmnefOCuthWkEJmm7spA+ZCbLhXlTdLBgL7BQZPPkrXv
+	F8q1ZkQcn+PEln+zYNfcxHLMeG425mnq8a4HxuQLC7YnD4tpP38IWq1hCGapwjmYYHDELdTi9qm
+	AHaiUFddVS+IvWLYmIqI8Ol9RPcvMdR4uF5HZcBn3tPEzkrSuI9Rn3EcJuimZB64/1XRkKrePLa
+	zuQwRXFg==
+X-Gm-Gg: AZFdTZea0GrrvDnvpIPxEOw9TXNdghEhX1VPG8ScTXFTjpid78UZJUpLAwWMw3BqWBV
+	bVa+R5r8grqQ4/CO7jo95aG1WBqkF8G6OuVtrY/GDvYMa9v8hksgDJNMu1/bDvRPszt6vRSE4gV
+	eiy+d7ujD9Egv31MOOKO2i+Rp3rzFvqe8HpPLHY+1SWYOePgztNscEDNdPqeMZ8SxmWuBm67wtC
+	cqQHtRsz1IdJAThHhVWOQlEU17iV3sTNub482Lgir93jLDKBCMv/hCuK30JjNJNdKtflvTqnldf
+	a+Gqi9DLNx9+ljqHxbzz2cg3/sAW+yJ7nA+Ylp4dLXQ/iNi//MXnG24ZasWRD11gVzNveIjiQrj
+	fRPmOFVqf5EJtWqfi7LvYaK+UHww5gJMs4qaf97U7VLRqm62e6kjme3NKbdFwmLPSLSrPqAMFtg
+	6U8BEi72qQLAEdfKfNQpt7LnlGrmZmv2kK/NGpsayyAXALztXgV7M5jGMM3JrDuIooeqinFWtoU
+	bbSMam0W1++6ZJZ4qGxrkmbAfAJDHZ0asUNijCTxdFdoS8m5Uycfq3DjXt3rOR4R3uzsKHwxQ==
+X-Received: by 2002:aa7:8f93:0:b0:8a0:8832:7b51 with SMTP id d2e1a72fcca58-8c8766407acmr48300098b3a.0.1796213510160;
+        Wed, 02 Dec 2026 04:11:50 -0800 (PST)
+X-Received: by 2002:aa7:8f93:0:b0:8a0:8832:7b51 with SMTP id d2e1a72fcca58-8c8766407acmr48300076b3a.0.1796213509733;
+        Wed, 02 Dec 2026 04:11:49 -0800 (PST)
+Received: from localhost (2001-b011-2008-63d2-26db-0706-262b-dd03.dynamic-ip6.hinet.net. [2001:b011:2008:63d2:26db:706:262b:dd03])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87353b333sm21615751b3a.40.2026.12.02.04.11.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 04:11:03 -0800 (PST)
-From: JunYoung Lee <ljyoung04@gmail.com>
-To: peterz@infradead.org
-Cc: acme@kernel.org,
-	adrian.hunter@intel.com,
-	alexander.shishkin@linux.intel.com,
-	irogers@google.com,
-	james.clark@linaro.org,
-	jolsa@kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	ljyoung04@gmail.com,
-	mark.rutland@arm.com,
-	mingo@redhat.com,
-	namhyung@kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] perf/core: Don't expose kernel page sizes to exclude_kernel events
-Date: Wed,  2 Dec 2026 21:10:59 +0900
-Message-ID: <20261202121059.589515-1-ljyoung04@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202104456.GH2883950@noisy.programming.kicks-ass.net>
-References: <20261202104456.GH2883950@noisy.programming.kicks-ass.net>
+        Wed, 02 Dec 2026 04:11:49 -0800 (PST)
+Date: Wed, 2 Dec 2026 20:11:48 +0800
+From: ChunAn Wu <an.wu@canonical.com>
+To: Lukas Wunner <lukas@wunner.de>
+Cc: bhelgaas@google.com, linux-pci@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] PCI/AER: Keep ANFE masked on Dell Pro Precision 9 R2
+Message-ID: <axALBKdEKOPJ4NwC@an-XPS-15-9520>
+References: <20261202032740.123728-1-an.wu@canonical.com>
+ <aw_53Byl1bki8ekl@wunner.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,25 +110,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw_53Byl1bki8ekl@wunner.de>
 
-On Wed, Dec 02, 2026, Peter Zijlstra wrote:
-> This is a cumbersome long Changelog for what is essentially a simple
-> patch.
+On Wed, Dec 02, 2026 at 11:58:36AM +0100, Lukas Wunner wrote:
+> On Wed, Dec 02, 2026 at 11:27:40AM +0800, ChunAn Wu wrote:
+> > Since commit eddba19b8b5f ("PCI/AER: Support Advisory Non-Fatal
+> > Errors"), pci_aer_init() unmasks Advisory Non-Fatal Errors (ANFE) on
+> > devices with native AER.
+> > 
+> > On the Dell Pro Precision 9 R2 PW9R2275, enumeration reads absent devices
+> > behind some bridges, such as the PLDA PCIe-to-PCI bridge in front of the
+> > BMC VGA device and the PCIe switch in front of an AMD GPU.  The bridge
+> > returns a UR completion and, with ANFE unmasked, also signals the error
+> > through Firmware First.  The firmware reports it as a fatal error even
+> > though the hardware severity is non-fatal (bit 20 of the Uncorrectable
+> > Error Severity register is clear).
+> [...]
+> > - Tested on Dell Pro Precision 9 R2 PW9R2275 (BIOS 0.0.8): no GHES
+> >   fatal records, and both amdgpu and mgag200 probe.
+> 
+> That's a brand new machine with the latest "Granite Rapids" Xeon CPU.
+> The BIOS version looks like it's still in beta.
+> 
+> Isn't there a newer BIOS available from Dell?  Do you have an FAE or
+> other contact there whom you could ask for the BIOS to be fixed?
+> 
+> Usually quirks are only accepted if there's no newer, fixed BIOS available
+> and the vendor is never going to provide one.
 
-[...]
+understood, We actually have a ticket to track pogress on BIOS side
+But haven't heard anything for around 2 months
 
-> This is a separate issue and should therefore be a separate patch.
+> 
+> > +++ b/drivers/pci/quirks.c
+> 
+> This would better fit in arch/x86/pci/fixup.c so that's it's not compiled
+> on other arches that don't need it.  Also it should be #ifdef'ed to
+> CONFIG_PCIEAER.
+>
+Really apreciate your guidence, will update if we really need this patch.
+ 
+> > +static void quirk_dmi_no_aer_anfe(struct pci_dev *dev)
+> > +{
+> > +	static int dmi_matched = -1;
+> > +
+> > +	if (dmi_matched < 0)
+> > +		dmi_matched = dmi_check_system(no_aer_anfe_dmi_table) ? 1 : 0;
+> > +
+> > +	if (dmi_matched)
+> > +		dev->no_aer_anfe = 1;
+> > +}
+> 
+> Why not simply:
+> 
+> 	if (dmi_check_system(no_aer_anfe_dmi_table))
+> 		dev->no_aer_anfe = 1;
+> 
+> ?
 
-[...]
+I tend to do only once dmi check. If match, apply to all. If not, skip all.
+ 
+> 
+> > +DECLARE_PCI_FIXUP_EARLY(PCI_ANY_ID, PCI_ANY_ID, quirk_dmi_no_aer_anfe);
+> 
+> Applying this to all devices is pretty heavy-handed:  It means a DMI check
+> is performed for *every* PCI device on *every* x86 machine.  It would be
+> better to constrain it to the Vendor/Device IDs that actually need it.
 
-> I'm thinking this is doing things at the wrong level. If exclude_kernel
-> then neither data->addr nor data->ip should be kernel to begin with.
-> You're now randomly fixing up one consumer of that data.
+I was plan to constrain it to Vendor/Device. But during test, we found 
+there are quite a few. 
+ 
+> But again, if Dell can provide a fixed BIOS that would be even better.
+> 
 
-Thanks. v2 filters the IP in perf_instruction_pointer(), where data->ip
-is set, splits out the pmd_bad fix and has a shorter changelog:
+We also waiting for the update from Dell, hope can have good news soon.
+Thank you so much for your patience and time on this patch. 
 
-https://lore.kernel.org/all/20261202115902.586760-1-ljyoung04@gmail.com/
-
-The cover letter has a question about data->addr.
+BR
+    An
