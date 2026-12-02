@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221367;
-	b=H3BM9bo8qNnn7ro1p2XcRfjVMy5aL5jG/eCiXAWkP8TlPxrBmHN1Mqpy9oWWlNcMnwFg
-	 ZgH5unAevq7GMuTOIth8xnOf6u36tDckUazjFBwSATe4dwTyokGHzkgxGBpmQI0tb4wa1
-	 rHfIbOTZGZk1aDcznNGULl1BcZQQutICAQCYkyfyN4TJWZw7MTD35zT84ANeLIltIrLn9
-	 qFuN8WO2ZZQut/I7r7rvjwSufvCBdYAww1uEP+XXYZv1Fc0oGnB/4ngAqXx5c3dODEnMI
-	 2zrS9zWA2eyXhjpsvVF5eWBdf3piTC/vJZnrYu9Zosr9WjalgeMKF5zHeMV2jm4+N1g==
+	t=1796221370;
+	b=RN2cajBqXK8Jzz+KGNEXkQv3tWNigryLKB5RHvnaMAM78pj7dVK2yfVY3JA3ZvhpSOr2
+	 v0eQJb89jZ07zySeP+Dtf7mQD1GtJ9xvYfphDQ0KZ44gSkqfryVEC7LTLFJZ+Q/jp1lV6
+	 BkyvW7kMvB9JUOHY25jCTm15XHXVkaEqMRpL8UFqPeeCY1MTdOfgtvjgVa/DXgN+yq/u+
+	 TT4OPOIG5ZyHnnDwbT2dcY2GBZNobN9ntxuo+bR2/W1VInKePKDiiIRJpN+yHCUuPeUNT
+	 rSoePKZwYepkJjx7C69xw3QfBmxD3JMo2YeOoeu6ZOhXh8HJn/n7OrWAIxCHfW6EX+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221370;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dEjWl5bc+373Eb/L+XHKHXfupKS3xcE1Jvb7h/TaM1Y=;
-	b=1DNuh8jE6YZUpuiTMbMeDJjasoUUjAIdAMzHyT0Z0ri5ly1FhFh/Cs8dV8RNFMV1HhNC
-	 Fl/vys1bmv3zFkGBnqC6KXc7kkgUlRMouZcLFOcpluq6m+q3FkqnFLtreurY/A034HNZo
-	 JSMVk3I1e+gVZnLfsFaAN69zESC0h2E4j22SYNzB58u4Q4bSvg2YQq0sAAn64LF1TUPmK
-	 OfxUPzsbw0B+4ujhWp4LgnCu4JTfNL+lGepmbpY8veVBLOrKJ0jNhiOflrBRfchuCavcZ
-	 xb1Vc0snqi7V5DbTt8mSl6qsyBMUt3KswVuws6VmgVExRiuUybqJzksTME9Y/o8S6FQ==
+	bh=gcEtl2TSjBMqhjuiKpDFOVbpxevmdu1u83mDt7iMZYM=;
+	b=UjWcRVQTrUkZ/Q2kciVPq7RvJsV1X6x5fbcqAoIWbmpT9Zoqz3TRXeZgQ9A38ENPPrAv
+	 y6ubpiwPwkmdmkjtChyUoxmh0x/dxdQgiY4F9RoX9Cm80GwrJyIDQcQe48H5rsibcTga6
+	 iqB+9lTiJMQ6qcOgZETCOu/0e19mFGQEhrfkmtuxXmWDoaV5uILayUZnP0/QA2QnjLI1M
+	 +TqVO3EBbgoYgoSLBuqQPPh3WIVTIPKFJsW4n6jr+NWNgU4LkI2uZ/XBuvFYbm72gPFcm
+	 pTAb7XttcqyDY9EbN1FoH0xdccTmQKadcIGERukV0wPUFX/qGF+IY9s13AyY4G0apCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ofgBQUdJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BoieWuA1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193B8606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:22:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80AB3606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:22:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ofgBQUdJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD7351F0089A;
-	Wed,  2 Dec 2026 14:22:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BoieWuA1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C4DC1F00896;
+	Wed,  2 Dec 2026 14:22:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221366;
-	bh=dEjWl5bc+373Eb/L+XHKHXfupKS3xcE1Jvb7h/TaM1Y=;
+	s=korg; t=1796221369;
+	bh=gcEtl2TSjBMqhjuiKpDFOVbpxevmdu1u83mDt7iMZYM=;
 	h=Subject:To:Cc:From:Date;
-	b=ofgBQUdJv98xqCTuXWIPvFWvzbefVOkigy6SIGb20G0evadXfbhfe+bQ/73WpDbCP
-	 Yvs3JH6dDFBzx4hCDj9121gy/qOTmTA8B5/hiYrhQIvSP7ySzJXWbrLgWYefkjWBti
-	 QVCIzAAfUJOUJoMWClnMBy24TrbD9NqnQBvNLML0=
-Subject: FAILED: patch "[PATCH] riscv: signal: protect regs->status RMW from concurrent" failed to apply to 6.12-stable tree
+	b=BoieWuA1R+lEp6NmgYTDu4qEsDJOWIZ46XdaEidrLJztEVUclih8LH97L4X7s53Zl
+	 YXJXOQ6gnaABPLA52a69qH4Xsad6WZgjsKKe+/fV7KxArDysB/f+H6Wpx2SHfvI3Af
+	 lGE6aiXjPGoLZpJHFO73w41aDsR7wD/V48zJg840=
+Subject: FAILED: patch "[PATCH] riscv: signal: protect regs->status RMW from concurrent" failed to apply to 6.6-stable tree
 To: guobin.zhang@intel.com,pjw@kernel.org,tchiu@tenstorrent.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:42:18 +0100
-Message-ID: <2026120218-ongoing-squeamish-e2f5@gregkh>
+Date: Wed, 02 Dec 2026 14:42:19 +0100
+Message-ID: <2026120219-hardly-crimson-7b7d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 018fe0700c569b50465b27d68deee7e9157e8e5f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120218-ongoing-squeamish-e2f5@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120219-hardly-crimson-7b7d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
