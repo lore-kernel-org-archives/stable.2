@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221293;
-	b=BcX5aY7NZOmlJ124oqNJJiYHuVDX/WZ+SbAX9aU8+z9w2X+s4Ijn98K0txEI4WBiGGLs
-	 qX73aASZexCNmILJIQfsOk0olJVuq6Ktv4vmu/JRUp5Ne/iO76t2HZ68dpKrP5K/U6t4q
-	 WjpA8zFFqo3L9ZbLNwLV7kQ9voQX03DNJQGdn/Rv4xDvqKPgCD19N8RGvhdDjQI2NaCEg
-	 AfKempsZwuzEcDQG/3t67HMyVL/K/A2GsB9r7alKJhi2SO9w8lqbPZNJBk8uZGp38fAFe
-	 rfAwdoB+mY5dTG0oFsYA3kfEObe3RGjGNmh+Otf0QythaGaovvxHDNnMfa5VE7RTuAQ==
+	t=1796221295;
+	b=nlO5jdQlsyHrtxkYV5eNw0L24oiNPADdZzGcHVNZ5qpSKNbefHjQaR4KOoUXF+1Sz87c
+	 WT2xTQJkpu7KojImpcYIk/Wc/1QFOonCB3q+ozs6T63DJ3a3Ormi2XWvCXUFFJTkWMADI
+	 B/dsy8/4cK5YbF8vHZuTJLLJEGyez7bU0ehWd2mVgvpX1C76C4Iu87OR0Ohb7sVDSqRtS
+	 HTBRJC6+m5MV4KeKyVPNycuDE+wY4MeiqeqH1PJx9WuS4vkrzL0LzPV6GsXm7a9pEaaSQ
+	 pLzN4mexn49WfRHGweaW432xQK96Hxm9e5Xs0cq46og9jN3uyfer02Rb7hjiBRXd6sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221295;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5NotyOYNJJOLAXo/31xlGIdblF5/Lulv+ETZ2DjDgvg=;
-	b=vDW60IkNlPfLn78DsCbwEH2QnSrf9k81mTA9UL2WvmqtHNSRSNDD/GFov2wlrZPYIL6B
-	 jPvo10BG4CXGPRRCK6WPkFvqci63xMiMqglWXCHXdprVU6WA9HlMZpx7axIIYBCTtcPwk
-	 loT8AxT8nb1iyaSEHZJZKk9bCanxzq7/8oJrq9kx6JKbtapNzfUkZs7twCLhqKiuU1Tq8
-	 W6y4jlKvO/jO9klicBAPSoX50C58p9aV4e3Qb2khINciOg3xelCH7nxboGaBdY8EqO1Ra
-	 kerSrOoftEn1Jvw5+9PP1KIO6/SSOy4ZHiZuY/+h6iNvFZQWLZ7+QrDYSJyMTbYtx6w==
+	bh=cvrAJLOA6HJhBM4h8C1hgGu37YPerYJss+7GiOx9se0=;
+	b=TMN/EBUQMQ9wkWC2tlcHlfyCPnm2pZyssLb+btAe12cl4nXSTdhJqSRk2xt1v6kSTM+C
+	 G3z7N4aBOsVGtaTxoNI2lpK+z98HisayNGJaRZ76jTg5L/SlRgmcF7h1eUCo7Vu2UE9Qq
+	 NO+JJf/8WVAcTT/HA4gb43xW61ZVtFHvKAgeIGGpJbVYQWAZZ+trekNq6MpBPC2Aq3KMu
+	 OqCgEVf+V7OOr+MhDHyRUzwoPSQlqRlhsQUFICl66j76h7VHthGRzUDO2/3WGAcIu30HP
+	 p0JeVl4Kb/WD3AcJ3uYidhD6WlNCtYZa2UYiZuuiwHMZ4SnfURWbI3hBG8XXaUYkRAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tNIGL4zn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=chxRYVzb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 053A1606A329
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA117606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tNIGL4zn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 526A41F000C1;
-	Wed,  2 Dec 2026 14:21:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=chxRYVzb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 285061F00896;
+	Wed,  2 Dec 2026 14:21:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221292;
-	bh=5NotyOYNJJOLAXo/31xlGIdblF5/Lulv+ETZ2DjDgvg=;
+	s=korg; t=1796221295;
+	bh=cvrAJLOA6HJhBM4h8C1hgGu37YPerYJss+7GiOx9se0=;
 	h=Subject:To:Cc:From:Date;
-	b=tNIGL4znENdmqA+En6KAo8JxAOg7+OljvWvVFolQbUNe3xzQ6UrxeD8QxcFywYj6R
-	 rDYcD9DeQcI0TxHbShTAMPWvntY7vXtIHV8eMQsiKie5o8aRAJCz8F/fVHR/55iKqS
-	 XOW5yzmhl0gDpeala7jP8opTVFNbaXTnXx1n0H7Q=
-Subject: FAILED: patch "[PATCH] mm/gup: limit pagecache folio refcount when grabbing" failed to apply to 6.1-stable tree
-To: david@kernel.org,azpijr@gmail.com,pfalcato@suse.de
+	b=chxRYVzb9Zxw/EAXa0P4jYb/UkzGh9nDOkQUW2gG/pDCgvo5TQhsowCaXEkImhOEr
+	 4SHxFNPF2UvoS2jWbKBl5H25T3GQuTQJs1lNi/Imkpyn6NOUcRWeBrvMgivFyEkHom
+	 WjjD5UB6Jt7LU5FsyTUizOn9Dvw26dNy3AaEWnrY=
+Subject: FAILED: patch "[PATCH] mm/mmu_gather: flush pending references early before the" failed to apply to 6.12-stable tree
+To: david@kernel.org,azpijr@gmail.com,lance.yang@linux.dev,mason@kernel.org,pfalcato@suse.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:37:43 +0100
-Message-ID: <2026120243-half-hexagon-6817@gregkh>
+Date: Wed, 02 Dec 2026 14:37:53 +0100
+Message-ID: <2026120253-rubbing-deliverer-6dbd@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 2d9bcd380585abc436f055fbb618b34f98882004
+git cherry-pick -x 317bd7d28b248fd4d4e14614d7c30b17a36ef4d7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120243-half-hexagon-6817@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120253-rubbing-deliverer-6dbd@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,132 +79,107 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 2d9bcd380585abc436f055fbb618b34f98882004 Mon Sep 17 00:00:00 2001
+From 317bd7d28b248fd4d4e14614d7c30b17a36ef4d7 Mon Sep 17 00:00:00 2001
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 12 Nov 2026 23:53:24 +0100
-Subject: [PATCH] mm/gup: limit pagecache folio refcount when grabbing
- references
+Date: Thu, 12 Nov 2026 23:53:22 +0100
+Subject: [PATCH] mm/mmu_gather: flush pending references early before the
+ folio limit
 
-Let's add __folio_ref_count_over_limit() checks in fast and slow GUP
-before acquiring additional references or pins.
+When a task zaps mappings (e.g., MADV_DONTNEED), it can drop the PT lock
+and defer dropping the folio references. In the meantime, page faults
+can refault pagecache folios, creating more references for the same
+folios. These deferred references can build up over multiple VMAs.
 
-Keep it simple and use the check for all folio types.
+Let's just request a flush after enqueueing folios whose refcount reached
+a certain threshold. Start flushing well before new references are refused,
+regardless of the caller's privileges.
 
-Also propagate try_grab_folio() errors when grabbing additional
-references in __get_user_pages() and in memfd_pin_folios(), so hitting
-the limit returns -ENOMEM instead of -EFAULT and -EINVAL, respectively.
+When returning "true" from __tlb_remove_folio_pages_size(), PTE zapping
+will flush the TLB before dropping the PT lock, but drop the references
+afterwards. Refaults can still race with that, but flushing early reduces
+the risk of letting others hit the limit.
 
-Keep the existing invalid-refcount warnings.
+This is a temporary measure until we have something better.
 
+Reported-by: Chris Mason <mason@kernel.org>
 Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
 Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
 Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
 Cc: stable@vger.kernel.org
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
 Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-5-ad3deef0bd23@kernel.org
+Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-3-ad3deef0bd23@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
+diff --git a/include/asm-generic/tlb.h b/include/asm-generic/tlb.h
+index 3f4a180b48f3..4bba02fd5d54 100644
+--- a/include/asm-generic/tlb.h
++++ b/include/asm-generic/tlb.h
+@@ -75,8 +75,8 @@
+  *  - __tlb_remove_folio_pages_size()
+  *
+  *    __tlb_remove_folio_pages_size() is the basic primitive that queues pages
+- *    for freeing. It will return a boolean indicating if the queue is (now)
+- *    full and a call to tlb_flush_mmu() is required.
++ *    for freeing. It returns true when a call to tlb_flush_mmu() is required,
++ *    either because the queue is full or a folio is near its refcount limit.
+  *
+  *    tlb_remove_page() and tlb_remove_page_size() imply the call to
+  *    tlb_flush_mmu() when required and has no return value.
 diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 12a090d8d07f..daf07b2d208f 100644
+index 95d5e9a13e51..12a090d8d07f 100644
 --- a/include/linux/mm.h
 +++ b/include/linux/mm.h
-@@ -2266,6 +2266,9 @@ bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
-  * to pagecache folios (!hugetlb), either before acquiring references or
-  * afterwards with rollback if the operation is refused.
-  *
-+ * Also required when pinning folios without a dedicated pincount that use
-+ * GUP_PIN_COUNTING_BIAS.
-+ *
-  * Checking other folios does no harm.
-  *
-  * This check is an approximation; we leave some headroom such that concurrent
-@@ -2987,12 +2990,8 @@ static inline bool folio_maybe_dma_pinned(struct folio *folio)
- 		return atomic_read(&folio->_pincount) > 0;
+@@ -2252,6 +2252,7 @@ vm_fault_t finish_fault(struct vm_fault *vmf);
+ /* Leave separate reserves for administrators and concurrent reference gains. */
+ #define FOLIO_REF_COUNT_LIMIT		(INT_MAX - (1U << 26))
+ #define FOLIO_REF_COUNT_ADMIN_LIMIT	(INT_MAX - (1U << 25))
++#define FOLIO_REF_COUNT_FLUSH_LIMIT	(INT_MAX - (1U << 27))
+ 
+ bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
+ 		unsigned int ref_count);
+diff --git a/mm/memory.c b/mm/memory.c
+index 115b994cabfd..7f019afc35ca 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -2076,8 +2076,8 @@ static unsigned long zap_pte_range(struct mmu_gather *tlb,
+ 	pte_unmap_unlock(start_pte, ptl);
  
  	/*
--	 * folio_ref_count() is signed. If that refcount overflows, then
--	 * folio_ref_count() returns a negative value, and callers will avoid
--	 * further incrementing the refcount.
--	 *
--	 * Here, for that overflow case, use the sign bit to count a little
--	 * bit higher via unsigned math, and thus still get an accurate result.
-+	 * Use unsigned math so even an unexpected negative refcount is
-+	 * treated as possibly pinned.
+-	 * If we forced a TLB flush (either due to running out of
+-	 * batch buffers or because we needed to flush dirty TLB
++	 * If we forced a TLB flush (either to release batched
++	 * references or because we needed to flush dirty TLB
+ 	 * entries before releasing the ptl), free the batched
+ 	 * memory too. Come back again if we didn't do everything.
  	 */
- 	return ((unsigned int)folio_ref_count(folio)) >=
- 		GUP_PIN_COUNTING_BIAS;
-diff --git a/mm/gup.c b/mm/gup.c
-index 2b405cce2ca5..7605da0e06d8 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -74,10 +74,14 @@ static inline void sanity_check_pinned_pages(struct page **pages,
- static inline struct folio *try_get_folio(struct page *page, int refs)
- {
- 	struct folio *folio;
-+	int ref_count;
+diff --git a/mm/mmu_gather.c b/mm/mmu_gather.c
+index 9f353f0e2ef4..e98397ac577c 100644
+--- a/mm/mmu_gather.c
++++ b/mm/mmu_gather.c
+@@ -179,10 +179,7 @@ static bool __tlb_remove_folio_pages_size(struct mmu_gather *tlb,
+ #endif
  
- retry:
- 	folio = page_folio(page);
--	if (WARN_ON_ONCE(folio_ref_count(folio) < 0))
-+	ref_count = folio_ref_count(folio);
-+	if (WARN_ON_ONCE(ref_count < 0))
-+		return NULL;
-+	if (unlikely(__folio_ref_count_over_limit(folio, ref_count)))
- 		return NULL;
- 	if (unlikely(!folio_ref_try_add(folio, refs)))
- 		return NULL;
-@@ -140,7 +144,13 @@ static void gup_put_folio(struct folio *folio, int refs, unsigned int flags)
- int __must_check try_grab_folio(struct folio *folio, int refs,
- 				unsigned int flags)
- {
--	if (WARN_ON_ONCE(folio_ref_count(folio) <= 0))
-+	const int ref_count = folio_ref_count(folio);
+ 	batch = tlb->active;
+-	/*
+-	 * Add the page and check if we are full. If so
+-	 * force a flush.
+-	 */
++	/* Add the pages before deciding whether we need to flush. */
+ 	if (likely(nr_pages == 1)) {
+ 		batch->encoded_pages[batch->nr++] = encode_page(page, flags);
+ 	} else {
+@@ -190,6 +187,11 @@ static bool __tlb_remove_folio_pages_size(struct mmu_gather *tlb,
+ 		batch->encoded_pages[batch->nr++] = encode_page(page, flags);
+ 		batch->encoded_pages[batch->nr++] = encode_nr_pages(nr_pages);
+ 	}
++	/* Flush pending references well before new references are refused. */
++	if (unlikely((unsigned int)folio_ref_count(page_folio(page)) >=
++		     FOLIO_REF_COUNT_FLUSH_LIMIT))
++		return true;
 +
-+	if (WARN_ON_ONCE(ref_count <= 0))
-+		return -ENOMEM;
-+
-+	if ((flags & (FOLL_GET | FOLL_PIN)) &&
-+	    unlikely(__folio_ref_count_over_limit(folio, ref_count)))
- 		return -ENOMEM;
- 
- 	if (unlikely(!(flags & FOLL_PCI_P2PDMA) && folio_is_pci_p2pdma(folio)))
-@@ -1482,17 +1492,17 @@ static long __get_user_pages(struct mm_struct *mm,
- 				struct folio *folio = page_folio(page);
- 
- 				/*
--				 * Since we already hold refcount on the
--				 * large folio, this should never fail.
-+				 * Grabbing more references can fail once we
-+				 * hit folio refcount limits.
- 				 */
--				if (try_grab_folio(folio, page_increm - 1,
--						   gup_flags)) {
-+				ret = try_grab_folio(folio, page_increm - 1,
-+						     gup_flags);
-+				if (ret) {
- 					/*
--					 * Release the 1st page ref if the
--					 * folio is problematic, fail hard.
-+					 * Release the folio reference we
-+					 * already took.
- 					 */
- 					gup_put_folio(folio, 1, gup_flags);
--					ret = -EFAULT;
- 					goto out;
- 				}
- 			}
-@@ -3538,10 +3548,10 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
- 					break;
- 				}
- 
--				if (try_grab_folio(folio, 1, FOLL_PIN)) {
-+				ret = try_grab_folio(folio, 1, FOLL_PIN);
-+				if (ret) {
- 					folio_unlock(folio);
- 					folio_batch_release(&fbatch);
--					ret = -EINVAL;
- 					goto err;
- 				}
- 
+ 	/*
+ 	 * Make sure that we can always add another "page" + "nr_pages",
+ 	 * requiring two entries instead of only a single one.
 
