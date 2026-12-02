@@ -1,54 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246704;
-	b=HVJ4IH8b9a+XpChLxDBwgrozMJ81h+59pv1kSi5Eh6LVY6i1bLavtVMy61JuzFb70Fgl
-	 ws68MAHdTyvzSZmCiKCuZ3uegNSNONAjAPYZq0em+89lF+a27OU+/KKWvCv4b8OEcV8Vs
-	 Yd3jjDe/FldI6lB3iwyTGLevxwKfAxq6RomYEqu/Wlzj6+XFmRWlhIJS/DOjR/ZGZ2RlL
-	 0mpp8Ji9L+JZJCa/CPOMAt/Ih+Miq6t+W/ZqF3XaRLeT3AJSd8nyPad2mj4YRn5cJpiiY
-	 FzGJfmF4iPTrp/omykm9Ifcs5UQmxPVKbkLbcf1s8e8t7JMLGKJ85M+krZVdOIMghRQ==
+	t=1796246722;
+	b=fJIo5pZaSMXtqd6+XhHRIoMISiMCC472J+EAIgqSwU+sztwS3/ZLsvHM2q+Ldeu4VrEU
+	 Zx7rxVav+vBxfdK+MjnQ0SABuQ5Kt0WoF0QWbcBU0C6yfqoH3+X2jU4ya2lun2S2c57Y9
+	 uJt3JlcUOTMY5G0x2/6r7x/LXnaBDimkfRLh3mOC3nXKrxoShIX8cHaCPCkCh4b6zIXQG
+	 D1V7nQONhGV697QIukk0okFXv3hLXV2wHalji6tQyKeHWmRtG1k++JGnZ9a4yS2rWxce+
+	 XVQuq8pD7SCZ5vnQWvDaJ70cRPZISudsPjQBN3vqA7xDaULx++jTgvn7TNl9hzkPTvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246704;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yuEvLV4aNREn8cpMhK6tBBUNJ2SKc8HkT7EGXTWl6IY=;
-	b=yTYKjlPBzY0tkyy1y6J0rfA7DWqPs2rtwXGUkaZpTGGAdx55BGgUt4SIcqKNP07DKM0M
-	 NoDVisQC41xPfRrz9V24sreHi2TSqhxmaodUmi9/jOeWmMuD/MMHL7k3cMrTS/ULK+7FA
-	 EtxulZQJkzKGJWkitTGFBDKhmyHjD0aL6VsT3hVmNHX0ur8SyX8weI+7mitnIG+XEs2e/
-	 JdUK4I5nuSetlzUpgQqhBwG5PUdZA8zhZFvb+11Ya4kSFp5+fgPuThj8PjedQxtoJbHhl
-	 OOvV3JntXT4euhVaaDvT3F1Lnf0s1WMgA8WrBkf8Gc9aqqb3ivwno7EBpWOm9h7wrbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246722;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=vfTz6eRwh95YC1DecOjJBrF5GDVP5Vjx4glc9jlK/jc=;
+	b=qQHIfZDGuSIKaWs6MSn/Ul4So+1UwGWriRM1uV8k0K6Am+N9ZfHV/Z03kNDtKNFTZOdM
+	 2SfXWEVkTjXfPHvYzrYrOq03a22YeqFbnMUlo1fjCLpvYn6hgqA4I0vdAd65UGnkrIo11
+	 3aGOz1mHrhKdqMhJtyVG/erpTkKD2Bh6uMKb/8WMrRPLlxJqPdTGgIDKaHiXs6iZxgrbf
+	 Ome84bPECU0sLj4Jto7tU9q2bFvdm8M0feqM3LFxDvxgJNn6Akq7BeJbmkIACtVwt5LOj
+	 QjbpNW/+KYaRJ3l7rcV8aD+0uT9grGbIN4LD6LDSLT2Bt0u6m6xscYgGtCIX2faEZOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IH54RU7S;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=HHeGdVRu;
+	arc=none smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 753DE606A335;
-	Wed,  2 Dec 2026 21:25:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 010EE606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 21:25:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 010EE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IH54RU7S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FD0A1F00899;
-	Wed,  2 Dec 2026 21:25:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796246703;
-	bh=yuEvLV4aNREn8cpMhK6tBBUNJ2SKc8HkT7EGXTWl6IY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IH54RU7SlwbBpgDwXZJbLYNkSJmHGMz2dU036k1nojU0AIWXRFaoCebePy/JmIPRU
-	 Q1KkjZd8uu4eWkY1/mQlopFVXNZRrBA6HAXv8QDo7aRbq6Eo1RBVVgGvNd/kSjhQGo
-	 pSn/PgWXTYV2bBH1ppxQg4RruBVjY11hjTa1RcV5dOLMiHOMDWrkoN3P7ar0JttkGM
-	 OYheNLQ1QxP7hRdzPpRRNFFOvQqWxY3TK3F8Ku5jlk3h7mKAVEpuDaNF0njUaDPkLe
-	 /pclVp3z6BHZbj6jW54a1gYYlI9mimx62kWoz1FlI/WZTiF8LIipjTlk+gQ9KMf0vU
-	 E9JzozH5tnpLA==
-Date: Wed, 2 Dec 2026 14:24:59 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: gregkh@linuxfoundation.org, ardb@kernel.org
-Cc: catalin.marinas@arm.com, ebiggers@kernel.org,
-	stable-commits@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: Patch "arm64: Drop stdint.h type overrides from
- asm/neon-intrinsics.h" has been added to the 6.18-stable tree
-Message-ID: <20261202212459.GA2007483@ax162>
-References: <2026120251-scarce-wrongdoer-3631@gregkh>
- <20261202201303.GA3614410@ax162>
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=HHeGdVRu
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-5363316fa0cso142216531cf.3
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 13:25:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796246721; x=1796851521; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vfTz6eRwh95YC1DecOjJBrF5GDVP5Vjx4glc9jlK/jc=;
+        b=HHeGdVRu5TUdg7KvVdwCoEZ/aSUTSqPdO9JnKpNbNnSMX/Y/T8KzIJtfgF1Jzins/g
+         aAXlA+8ASlf6dT3HX5JntEWxk+RmAvdIdosyagAIUe2qStD+B9AWpLlvro8jV68aJamw
+         PD5oyDRLp99BxHvAjYzRI1J5yla2Q9NFfPpcjGQ1VRHLNosnINCz3NTaAPrcwiYCK/8I
+         +xttJB0rBx01jK7sS+a9ptZgTB2X6ISqisF1GngEDl9hWQiicTPdDja8nrcRzPuQhejC
+         pYDmXViFXoPBrfb9X7SF+7hxXrGuZ59OKUp0HjVmFQ50Xax72G5CIzKb12s5P2pkRiOM
+         aP1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796246721; x=1796851521;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vfTz6eRwh95YC1DecOjJBrF5GDVP5Vjx4glc9jlK/jc=;
+        b=z93iCU8Gld7egEo0sGd+kBuPgm/R7Ea6wip9zhrrU6lu6BIl3v7bPoFQaYIe90vCGL
+         O5iZpWYXPtn2StzM6J0Cm9DL+aSZ7vXXNTbZKF0KPD7i+f7q7ZghPvm6OVRurO512xhp
+         TYWLGVy/XCqnO75Zbg7KdWZMJCSOZ4rAzGaMdiwz/Wm0TUE/413v5S+bJ7ymr+OaRyBn
+         dTb//FDeowlZ2ek3p4wcfVi7x5hpkOmYWZuXJnnUuJI0b6AFwiyHKMQ8xQE6neTlYTUg
+         eUOSPE5yI8aCngQ+OOZdYFG36vlOpTBbCknDrTnitVqgvYXD8CHlgO3o40bRyv0i+kIQ
+         i7sg==
+X-Forwarded-Encrypted: i=1; AL+hErF2vajyrMMU6s/Rtxxxs03VAZv9yr3Isek42nF2kGZJ0WTRn0i9c7yFr2pYSQsT8ZmwjMohEdg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z80v4d/DNiAh5T/MVyY7mOMySpY+gAC22z1/GGzSiD7lFYwk6SH
+	31BtXJ1VzpUYcqtEk35AyoO9RFTeVb/EqW+CKy6CCpBd8GfUAbw/EXRU/FaF+6Mt748=
+X-Gm-Gg: AZFdTZfH0l7QS6jmpHP7qT/YwUpUuPjjSKWrh+Uwjzm35xsFdk1MbeUI6AiGDZlL659
+	dgst3nTK6PKBbIi2GFWOKqzrzpErL0e5NRZ77ThOgvB/pSP3PDBMloN//MNRtKB+foaPzWcMLbZ
+	JcUagHardm5CF9kgj6WopswcZM3mg+mgSw+OwoYJQ86PD7IcOpipAmG2OtBDxmcVkQ7z6jp81hl
+	/ublAbyf8J3dbOi5XOjbS7U3+RZDlNaZCEWL+h/TehSy9w8qiATseez9sKvVz/t2mX6qjhJpk2K
+	+6yOpqihfwaOEPpHTuQ8yUsNFM+4dqzSCC9XCzBXRaTxHFKtrzdleFzK0a0c8xD7i3taaieTVOd
+	1nyTP1v1zyGIqCmugO5lBb+t9pUWINBBcMc0S8NSQZXzb3pt6EivJTKTvQYGWktx0SOePDh7IHl
+	UDZ2LYrl4RUQ0kv7FCs9lMZxkKkialLP+9z2YLHc+zgYpef0eICL5eZDoQtt3n2rSlLvnPsH/Nq
+	4YuHyfmbJ8mH/IyTNK4KKZvKpYsDt1T5Xa9l36hZ5H1WGGPeWIop9+gjRK+XO/ZWyUIBJ701wOw
+	ie/uCCb2XGz+9eBL/pITZcek8uap3Kq/81JBP2F3ze3/qtGhvORtL7+h5t70pgIVwA26a2fOqD4
+	NpeaGaq3y4XRCOXN3es6eczCW3xgT
+X-Received: by 2002:a05:622a:4d97:b0:532:abc9:8f4f with SMTP id d75a77b69052e-55d76a1fc19mr763773071cf.37.1796246720621;
+        Wed, 02 Dec 2026 13:25:20 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921cf1e78ebsm9347406d6.16.2026.12.02.13.25.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 13:25:20 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,312 +89,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202201303.GA3614410@ax162>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 02/32] mm/shmem: don't skip parts of a split swap entry
+ when punching holes
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+In-Reply-To: <20261129-fixes_core_3-v1-2-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-2-f66094116801@kernel.org>
+Date: Wed, 02 Dec 2026 16:25:17 -0500
+Message-Id: <179624671795.2841792.9232720270890845730.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Wed, Dec 02, 2026 at 01:13:12PM -0700, Nathan Chancellor wrote:
-> Hi Greg,
+On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> The final loop in shmem_undo_range() looks up a batch of entries and
+> calls shmem_free_swap() for each swap entry. Concurrently swapping in a
+> folio that is smaller than the swap entry splits the entry. The first
+> piece keeps the value of the original entry, so shmem_free_swap() only
+> frees that piece and reports success. The loop then continues with the
+> next entry of the batch, skipping the remaining pieces:
 > 
-> On Wed, Dec 02, 2026 at 05:15:52PM +0100, gregkh@linuxfoundation.org wrote:
-> > 
-> > This is a note to let you know that I've just added the patch titled
-> > 
-> >     arm64: Drop stdint.h type overrides from asm/neon-intrinsics.h
-> > 
-> > to the 6.18-stable tree which can be found at:
-> >     http://www.kernel.org/git/?p=linux/kernel/git/stable/stable-queue.git;a=summary
-> > 
-> > The filename of the patch is:
-> >      arm64-drop-stdint.h-type-overrides-from-asm-neon-intrinsics.h.patch
-> > and it can be found in the queue-6.18 subdirectory.
-> > 
-> > If you, or anyone else, feels it should not be added to the stable tree,
-> > please let <stable@vger.kernel.org> know about it.
-> > 
-> > 
-> > From a041bdbe1f3a8efa8a527a89c84d3771232b4942 Mon Sep 17 00:00:00 2001
-> > From: Ard Biesheuvel <ardb@kernel.org>
-> > Date: Thu, 29 Oct 2026 14:50:23 +0100
-> > Subject: arm64: Drop stdint.h type overrides from asm/neon-intrinsics.h
-> > 
-> > From: Ard Biesheuvel <ardb@kernel.org>
-> > 
-> > commit a041bdbe1f3a8efa8a527a89c84d3771232b4942 upstream.
-> > 
-> > None of the users of NEON intrinsics include <linux/types.h> anymore,
-> > and so there is no longer a need to override __INT64_TYPE__ and
-> > __UINT64_TYPE__ in order to make the definitions of int64_t and uint64_t
-> > provided by the compiler's freestanding <stdint.h> compatible with the
-> > kernel's. So drop the overrides.
-> > 
-> > This also means that uint64_t now matches the type that Clang uses for
-> > 64-bit quantities in the prototypes of its NEON builtins, and so the
-> > -Wincompatible-pointer-types warnings that are currently being disabled
-> > for all NEON intrinsics code will no longer occur. So drop the pragma
-> > that disables them as well.
-> > 
-> > Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-> > Tested-by: Nathan Chancellor <nathan@kernel.org>
-> > Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-> > Cc: <stable@vger.kernel.org>
-> > Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-> > Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> > ---
-> >  arch/arm64/include/asm/neon-intrinsics.h |   24 +++++-------------------
-> >  1 file changed, 5 insertions(+), 19 deletions(-)
-> > 
-> > --- a/arch/arm64/include/asm/neon-intrinsics.h
-> > +++ b/arch/arm64/include/asm/neon-intrinsics.h
-> > ...
+>     hole punch                        read()
+>     ==========                        ======
+>     find_get_entries()
+>       index 192: swap, order 6
+>       index 256: swap, order 6
+>                                       shmem_swapin_folio(), index 200
+>                                         shmem_split_large_entry()
+>     shmem_free_swap(), index 192
+>       order 0 by now: frees 1 page
+>     shmem_free_swap(), index 256
+>       /* 193 to 255 are left behind */
 > 
-> This cannot go to 6.18 without an adaptation of
+> While truncate scans again until nothing is left, a hole punch only
+> makes a single pass and does not revisit these entries.
 > 
->   14e346032143 ("xor: arm/arm64: Move NEON xor_gen() dispatch into the glue code")
+> Consequently, punching a hole into a shmem/tmpfs file with large swap
+> entries can leave old data behind if it races with a read of that range:
+> fallocate() succeeds, but later reads return the old data instead of
+> zeroes, and the swap space stays in use.
 > 
-> for arch/arm64/lib/xor-neon.c; otherwise, the build just breaks in a
-> different way for everyone:
+> Let's fix it by letting shmem_free_swap() return the number of pages the
+> swap entry covered, and looking up the remaining entries again starting
+> at the first index that was not freed.
 > 
->   In file included from arch/arm64/lib/xor-neon.c:11:
->   In file included from arch/arm64/include/asm/neon-intrinsics.h:23:
->   In file included from .../lib/clang/24/include/arm_neon.h:33:
->   .../lib/clang/24/include/stdint.h:100:24: error: typedef redefinition with different types ('long' vs 's64' (aka 'long long'))
->     100 | typedef __INT64_TYPE__ int64_t;
->         |                        ^
->   include/linux/types.h:116:15: note: previous definition is here
->     116 | typedef s64                     int64_t;
->         |                                 ^
->   In file included from arch/arm64/lib/xor-neon.c:11:
->   In file included from arch/arm64/include/asm/neon-intrinsics.h:23:
->   In file included from .../lib/clang/24/include/arm_neon.h:33:
->   .../lib/clang/24/include/stdint.h:102:25: error: typedef redefinition with different types ('unsigned long' vs 'u64' (aka 'unsigned long long'))
->     102 | typedef __UINT64_TYPE__ uint64_t;
->         |                         ^
->   include/linux/types.h:114:15: note: previous definition is here
->     114 | typedef u64                     uint64_t;
->         |                                 ^
+> As the first loop in shmem_undo_range() already frees all swap entries
+> within the range, these additional lookups are rare.
 > 
-> Ard, I guess that would be something like this for 6.18 at least? I
-> don't mind sending full patches if it looks right.
+> This has low urgency, as the race is hard to hit.
+> 
+> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Whoops, that one had modpost problems (didn't let my build finish before
-sending...), this one should be better.
+race is indeed hard to hit, i could not actually prove that i could
+hit it even with the normal tricks.  I did at least validate the
+behavior looks otherwise unchanged and the return value is a nice
+improvement.
 
-diff --git a/arch/arm64/lib/Makefile b/arch/arm64/lib/Makefile
-index a74507503a4a..a1c831386789 100644
---- a/arch/arm64/lib/Makefile
-+++ b/arch/arm64/lib/Makefile
-@@ -10,7 +10,8 @@ lib-y		:= clear_user.o delay.o copy_from_user.o		\
- 		   strnlen.o strchr.o strrchr.o tishift.o
- 
- ifeq ($(CONFIG_KERNEL_MODE_NEON), y)
--obj-$(CONFIG_XOR_BLOCKS)	+= xor-neon.o
-+obj-$(CONFIG_XOR_BLOCKS)	+= xor-neon-arm64.o
-+xor-neon-arm64-y := xor-neon-init.o xor-neon.o
- CFLAGS_xor-neon.o		+= $(CC_FLAGS_FPU)
- CFLAGS_REMOVE_xor-neon.o	+= $(CC_FLAGS_NO_FPU)
- endif
-diff --git a/arch/arm64/lib/xor-neon-init.c b/arch/arm64/lib/xor-neon-init.c
-new file mode 100644
-index 000000000000..ca201b17cb39
---- /dev/null
-+++ b/arch/arm64/lib/xor-neon-init.c
-@@ -0,0 +1,40 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * arch/arm64/lib/xor-neon-init.c
-+ *
-+ * Authors: Jackie Liu <liuyun01@kylinos.cn>
-+ * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
-+ */
-+
-+#include <linux/raid/xor.h>
-+#include <linux/module.h>
-+#include "xor-neon.h"
-+
-+struct xor_block_template xor_block_inner_neon __ro_after_init = {
-+	.name	= "__inner_neon__",
-+	.do_2	= xor_arm64_neon_2,
-+	.do_3	= xor_arm64_neon_3,
-+	.do_4	= xor_arm64_neon_4,
-+	.do_5	= xor_arm64_neon_5,
-+};
-+EXPORT_SYMBOL(xor_block_inner_neon);
-+
-+static int __init xor_neon_init(void)
-+{
-+	if (cpu_have_named_feature(SHA3)) {
-+		xor_block_inner_neon.do_3 = xor_arm64_eor3_3;
-+		xor_block_inner_neon.do_4 = xor_arm64_eor3_4;
-+		xor_block_inner_neon.do_5 = xor_arm64_eor3_5;
-+	}
-+	return 0;
-+}
-+module_init(xor_neon_init);
-+
-+static void __exit xor_neon_exit(void)
-+{
-+}
-+module_exit(xor_neon_exit);
-+
-+MODULE_AUTHOR("Jackie Liu <liuyun01@kylinos.cn>");
-+MODULE_DESCRIPTION("ARMv8 XOR Extensions");
-+MODULE_LICENSE("GPL");
-diff --git a/arch/arm64/lib/xor-neon.c b/arch/arm64/lib/xor-neon.c
-index 8fffebfa17b2..34ca063b7aa0 100644
---- a/arch/arm64/lib/xor-neon.c
-+++ b/arch/arm64/lib/xor-neon.c
-@@ -6,11 +6,10 @@
-  * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
-  */
- 
--#include <linux/raid/xor.h>
--#include <linux/module.h>
- #include <asm/neon-intrinsics.h>
-+#include "xor-neon.h"
- 
--static void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
-+void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2)
- {
- 	uint64_t *dp1 = (uint64_t *)p1;
-@@ -37,7 +36,7 @@ static void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
- 	} while (--lines > 0);
- }
- 
--static void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
-+void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2,
- 	const unsigned long * __restrict p3)
- {
-@@ -73,7 +72,7 @@ static void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
- 	} while (--lines > 0);
- }
- 
--static void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
-+void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2,
- 	const unsigned long * __restrict p3,
- 	const unsigned long * __restrict p4)
-@@ -118,7 +117,7 @@ static void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
- 	} while (--lines > 0);
- }
- 
--static void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
-+void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2,
- 	const unsigned long * __restrict p3,
- 	const unsigned long * __restrict p4,
-@@ -172,15 +171,6 @@ static void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
- 	} while (--lines > 0);
- }
- 
--struct xor_block_template xor_block_inner_neon __ro_after_init = {
--	.name	= "__inner_neon__",
--	.do_2	= xor_arm64_neon_2,
--	.do_3	= xor_arm64_neon_3,
--	.do_4	= xor_arm64_neon_4,
--	.do_5	= xor_arm64_neon_5,
--};
--EXPORT_SYMBOL(xor_block_inner_neon);
--
- static inline uint64x2_t eor3(uint64x2_t p, uint64x2_t q, uint64x2_t r)
- {
- 	uint64x2_t res;
-@@ -191,7 +181,7 @@ static inline uint64x2_t eor3(uint64x2_t p, uint64x2_t q, uint64x2_t r)
- 	return res;
- }
- 
--static void xor_arm64_eor3_3(unsigned long bytes,
-+void xor_arm64_eor3_3(unsigned long bytes,
- 	unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2,
- 	const unsigned long * __restrict p3)
-@@ -226,7 +216,7 @@ static void xor_arm64_eor3_3(unsigned long bytes,
- 	} while (--lines > 0);
- }
- 
--static void xor_arm64_eor3_4(unsigned long bytes,
-+void xor_arm64_eor3_4(unsigned long bytes,
- 	unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2,
- 	const unsigned long * __restrict p3,
-@@ -270,7 +260,7 @@ static void xor_arm64_eor3_4(unsigned long bytes,
- 	} while (--lines > 0);
- }
- 
--static void xor_arm64_eor3_5(unsigned long bytes,
-+void xor_arm64_eor3_5(unsigned long bytes,
- 	unsigned long * __restrict p1,
- 	const unsigned long * __restrict p2,
- 	const unsigned long * __restrict p3,
-@@ -316,23 +306,3 @@ static void xor_arm64_eor3_5(unsigned long bytes,
- 		dp5 += 8;
- 	} while (--lines > 0);
- }
--
--static int __init xor_neon_init(void)
--{
--	if (cpu_have_named_feature(SHA3)) {
--		xor_block_inner_neon.do_3 = xor_arm64_eor3_3;
--		xor_block_inner_neon.do_4 = xor_arm64_eor3_4;
--		xor_block_inner_neon.do_5 = xor_arm64_eor3_5;
--	}
--	return 0;
--}
--module_init(xor_neon_init);
--
--static void __exit xor_neon_exit(void)
--{
--}
--module_exit(xor_neon_exit);
--
--MODULE_AUTHOR("Jackie Liu <liuyun01@kylinos.cn>");
--MODULE_DESCRIPTION("ARMv8 XOR Extensions");
--MODULE_LICENSE("GPL");
-diff --git a/arch/arm64/lib/xor-neon.h b/arch/arm64/lib/xor-neon.h
-new file mode 100644
-index 000000000000..f0a30af1ef33
---- /dev/null
-+++ b/arch/arm64/lib/xor-neon.h
-@@ -0,0 +1,37 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * arch/arm64/lib/xor-neon.h
-+ *
-+ * Authors: Jackie Liu <liuyun01@kylinos.cn>
-+ * Copyright (C) 2018,Tianjin KYLIN Information Technology Co., Ltd.
-+ */
-+
-+void xor_arm64_neon_2(unsigned long bytes, unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2);
-+void xor_arm64_neon_3(unsigned long bytes, unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2,
-+	const unsigned long * __restrict p3);
-+void xor_arm64_neon_4(unsigned long bytes, unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2,
-+	const unsigned long * __restrict p3,
-+	const unsigned long * __restrict p4);
-+void xor_arm64_neon_5(unsigned long bytes, unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2,
-+	const unsigned long * __restrict p3,
-+	const unsigned long * __restrict p4,
-+	const unsigned long * __restrict p5);
-+void xor_arm64_eor3_3(unsigned long bytes,
-+	unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2,
-+	const unsigned long * __restrict p3);
-+void xor_arm64_eor3_4(unsigned long bytes,
-+	unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2,
-+	const unsigned long * __restrict p3,
-+	const unsigned long * __restrict p4);
-+void xor_arm64_eor3_5(unsigned long bytes,
-+	unsigned long * __restrict p1,
-+	const unsigned long * __restrict p2,
-+	const unsigned long * __restrict p3,
-+	const unsigned long * __restrict p4,
-+	const unsigned long * __restrict p5);
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+
 -- 
-Cheers,
-Nathan
+~Gregory
+
