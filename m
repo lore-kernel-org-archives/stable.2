@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796186639;
-	b=alGtJK20+LQrmHQLrustLDFQnojrD+KzSQ1Sd/fe0cB7FLzubkl9pnJWfkVFdfKmI6nL
-	 KASTd5sbgGT/uEyiwbgxmz/aVsmKGpKfQCJ8dZq5sDxc1XB/LVGt0HwywB7Xb9C2PqyC+
-	 R9JjegTY5EKTJx4vWILvlCr5ar/ljsnKLXTd2XTdJepgKOZhYlI3mimUr0VwVl/aEAaDs
-	 +ZSpdO2UcddmXHJeTq3FDNiSZgBOsE8xLREiNy1IeN4F582C5stna3DrFOtFrNi6lMoHR
-	 zbUmXYmKFnwoCkBZtqpmeT7VxLLozaOm6WILjuIKlpSii7yP7KCn7yP0PTk2ql2NW8g==
+	t=1796186648;
+	b=R5mzfVy1OtonLxYcBVQamKRp+y5X+ZIHiHD33g+GFmYtdayuGZJQ9B6phl+sHPzmqEF6
+	 oaHTo6BI6fIDPlDXvmmRksdbRFAfC8eC69amFBfivawbvvIZ5ecDzvcy43BkVkT+7FthS
+	 TDBd/WIC5rgah/+uUVVHy8R/WPEw1pgecDzPVQqCW92FSybjIOOWYTkWS+CXeLn+gttVM
+	 bFMiVXjeW/l3O2eAJ8D6DzgHKNdOaNAblHzrw7pjli5yCBo2kwgl1GQySf1MyqlGOFxmU
+	 LhITv3RtPbPwRDYjceR28rdzeXzNNe90BjxDk1AjR0xOvNbhXFyR75IpvODhuFDX01Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796186648;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=oUKZCtQp30X5jtsvd6NO8EWX9//6jrzr9jT1V0/2+5o=;
-	b=w/QpZ6tP/ruP22uDnSIBAWJbgwx7A+UZ8nbc2lVJZUaEga/ALqmC1S85OOq6NUTkED7t
-	 Z9AiQIw0VVB4Xa/uT5aXs0ocyDMmgnYsl5il9cC9WDzoNuVbhX6V9zxp4NQ6mRm5gZtzd
-	 VnsQ9Azoh/xOZV7diuVV5EYS2QFISPzpqepxamKEsWBAB5ZoMpLKWHgzvJ46MlA6F2dBj
-	 CWjMBQ7jqs1d1GYYJbzTy1sQ51U6FnZ7Go29s27oSTNkfE1o7Y3emhTzz4tPMLXEMWgSa
-	 UFHHhH8Kj4zXEJnpr77fXRcRu475cLYDYopC2CytLlO57/9c94+8u+LBz8IGpgbhiDA==
+	bh=kBPe6Q/6APlQ7zzRz3BY4ib9xsCRJxK++RgMG3Fbh0k=;
+	b=m8+KHf13IulNt8mSNW6+Gzs51RFTZbmjuWNXbghtNpuOcojjCg4p0YXgCLyzGM8bTfKN
+	 O4pMXzBM59X+mAkIiGW9JbgZZG/tA8BEOnQXua2ph0krCH299PB+rmk0veNOcQmEOLp6j
+	 ltpeXjHcki6VhQtROMOTd4beEWNhgC+3uiMl5Ah87NCsB/LAuVhZB+j8UXf5kCCnnv5Dd
+	 n/UhvScXPGd5XSI6jmdCa5tnLlXknEP5Mbx1a+upoz7S+594SDSzdssGinmPyG81nQcHa
+	 DcCL0vbmed1vm1c2oEqejfv5V8S0I4whlKHzw8BldrqMqmCKRIvNgAUswQepFEeSBqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzzBTuud;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5PTycn9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B233606A31A;
-	Wed,  2 Dec 2026 04:43:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345D4606A31A;
+	Wed,  2 Dec 2026 04:44:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzzBTuud
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A4F1F00896;
-	Wed,  2 Dec 2026 04:43:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5PTycn9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FD4B1F00897;
+	Wed,  2 Dec 2026 04:44:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796186639;
-	bh=oUKZCtQp30X5jtsvd6NO8EWX9//6jrzr9jT1V0/2+5o=;
+	s=k20260515; t=1796186648;
+	bh=kBPe6Q/6APlQ7zzRz3BY4ib9xsCRJxK++RgMG3Fbh0k=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=XzzBTuudvHwp/RbZ6YjS9jeX2BLE3vGhAhbhktrmsGxE7qOTPcmJwAsSS/itkF5TO
-	 WasQP8Pd7w6sihMcurq3Jzd1GMvT/aY5Ryh9QalqJfj6XLUY8+pmU/UqK1C5OkjAgv
-	 ClDPT/SJQbe1xKDG+9M3EvLzXi7GN2QMxoCBnjEfQis0GAjx2X7TZ+h2iJVfoI7zLh
-	 IQAtNJ2f/lE55/AKicUM30VMS2vJwJVmlNxPkdZd03kqysKEo6oalkWNAxifzlkqQj
-	 ZXzDRAmBk+NRnCFSAKTJourxDfxZHfghtJchQa0M9t7ie208vj3XkafTkwRmFTlog9
-	 3ZnmGNkYT1Xmw==
+	b=T5PTycn97PIm8VprOtDhHk7WgI+24h43fEOh89fpaVoqCi2HdIPJ/oGrxCmNx5IdD
+	 +d8jzFOHL/cS/pNEBIEK/KF5KKy594ka5TK/i5WkTEXAJosu1kW7AMYTcMPWqgYkBc
+	 dwEM3oZHpaqEQFtftpvrqj2Acl+yhNVCNQkEWp/6KIDovvT3u9iqrD00hU7pbN2put
+	 tR5rwMoSaLlfXqTaU/b+Ad4MClC3VPXfTf5KS9XWNa46U24XIci4Wxl9NTOG3EbvbY
+	 ufEH11hK20YmTl8KqU0O+lY+eEcn80XEZXrDxdJb+KwKiZQccLW3FAaa9tdi3w2ihv
+	 yCNFOe/3WUIyg==
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Alex Elder <elder@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, mhi@lists.linux.dev, 
+To: jeff.hugo@oss.qualcomm.com, krishna.chundru@oss.qualcomm.com, 
+ Slark Xiao <slark_xiao@163.com>
+Cc: loic.poulain@oss.qualcomm.com, val@packett.cool, mhi@lists.linux.dev, 
  linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Jiale Yao <yaojiale02@163.com>
-Cc: stable@vger.kernel.org
-In-Reply-To: <20261021110428.4143200-1-yaojiale02@163.com>
-References: <20261021110428.4143200-1-yaojiale02@163.com>
-Subject: Re: [PATCH v2] bus: mhi: ep: cancel reset work during controller
- teardown
-Message-Id: <179618663653.208077.4443006983641733008.b4-ty@b4>
-Date: Wed, 02 Dec 2026 10:13:56 +0530
+ stable@vger.kernel.org
+In-Reply-To: <20261021105434.29897-1-slark_xiao@163.com>
+References: <20261021105434.29897-1-slark_xiao@163.com>
+Subject: Re: [PATCH v3] bus: mhi: host: pci_generic: Update the default
+ autosuspend_delay_ms as 5000ms
+Message-Id: <179618664473.208125.12997051171977261303.b4-ty@b4>
+Date: Wed, 02 Dec 2026 10:14:04 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,22 +66,25 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.16.0
 
 
-On Wed, 21 Oct 2026 19:04:28 +0800, Jiale Yao wrote:
-> The doorbell IRQ schedules reset_work on the system workqueue when the
-> host requests an MHI reset. The controller teardown only drains the
-> private MHI workqueue before releasing the controller state, so
-> reset_work can still run after that state has been freed.
+On Wed, 21 Oct 2026 18:54:34 +0800, Slark Xiao wrote:
+> For some MHI devices in some specific scenarios, the default value
+> of autosuspend_delay_ms may not be enough to handle the last wake
+> event, potentially leading to device timeout or link drop issues.
+> This can lead to a runtime resume failure and a subsequent system
+> error:
 > 
-> Cancel reset_work before destroying the private workqueue and releasing
-> the controller resources. The caller is required to power down the
-> controller first, so the IRQ can no longer queue the work at this point.
+>   [ 8749.089545] mhi mhi0: Resuming from non M3 state (SYS ERROR)
+>   [ 8749.089573] mhi-pci-generic 0000:73:00.0: failed to resume device: -22
+>   [ 8749.090218] mhi-pci-generic 0000:73:00.0: device recovery started
+>   ...
+>   [ 8752.940324] mhi-pci-generic 0000:73:00.0: reset failed
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] bus: mhi: ep: cancel reset work during controller teardown
-      commit: bb2628beff30da28c3c3d59f68c0f0013d21b97d
+[1/1] bus: mhi: host: pci_generic: Update the default autosuspend_delay_ms as 5000ms
+      commit: 75ff80b389e37c0fc777f174852a9e51106a588a
 
 Best regards,
 -- 
