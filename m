@@ -1,100 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.36
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796221995;
-	b=ViDA3ARNCpZb+4ivT9ih80vRf2ujnfffIz1tVamFtKZSNRebGWYiAqhqp6V1+NYDhB1p
-	 f7U9qkk1E4k+Y66oXUn1wtX6E0lu/wFRZZlQvPwvw3cIE2yT5oDMmQPkoY9vZhtWyit+6
-	 9M+IMieDwWUReM8UJGDxyXKdtclKGBA/YddL7+HdHdIoKFVpWaP3jq2DR8vz0iQHBaC0m
-	 NO7EfvFsR1njelmguV3UY4wC7QS14/kILN/nBEPsrPJc0VFqJnCb3mfGVQGZ7o+okYFDj
-	 1vFbd6WzRfyegWR230neCq1tQ4+uXdtbYnNGTr+D0TPrPdj95I0JleCxSTRTKtIBefQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221995;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=HT8H0WRdNxMEr99AiRNFnfAts8yMrE1KThqMaVYz4Xs=;
-	b=oexdxTiw2VU16PsbJ5ptowSgHgvytecKfCct1NIgAfQo5SI6qQe89izeiPumJ3XF7ffT
-	 yhaHPOFZWNPloQk+5EFdh0H8VVz46Fq62O6xZJQ3pEiOqZhgIeNJWEVxS2+t2x1/VxYZx
-	 iWqeOQg2hU8DvEoP5Ybl32aQYwE5p39EOsqVqFYxN0kxRa+q5zWPC49g4/jFPP0oM0trh
-	 iuq01EiDT0sQkT/kHWd6sF+49/Mzzct0/Q7cZJmwWMp9tuwJKKBpA4MN684zUWVFUtIxH
-	 9x2NvptaATeGvvbtuYYHhDqBE0mpIa6ou7JaxFntILoILOHVA0B8WTNSzirYSyckN8w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=drjzFDTe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.36
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013036.outbound.protection.outlook.com [52.101.83.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796222069;
+	b=KGWz/XJLurT2vpGrx7XRMXC5ysjGsUj572LnA7LbYLesLd/Foq8eLiERFwAxKcatHlV1
+	 ZC2bGETXGIsKEzJqcZi+tdCfB01tIWsCTvEaOVfkWnEVbPdCdtIooKEEt3kBMVzF4q7er
+	 sn3w0lC/X5QvT22e7u99ua6/5mgTazYfP0OvVpNWaYP6mWurP6FT6Uj3T24zeHI32FAip
+	 W1IFekx0SqZbhYSTglJDQk8UrBiZV/SG+9UJCYJ/z6b4LDCsyo6rS5DX07lxFtU++xSYV
+	 GCxhqFK1SR64bp6o937tMEePInRyCfxVkC6XdwjpOJHP1SQOcFddagfZeFI9idhZ9xA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222069;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=izLcMdCbq0e5ve85xkId5uXLE85cP6fGztsMwC08QkA=;
+	b=oeglmXK3gkoQJizdw53xfLqxYrbYPnDRM7ekuBBbzDwmCevEQzSD7jokqAeiAdw2fLM/
+	 T6LyXWCbqAF0ZIOnmp5rzONcpNmHwf6+uHW63eTOk7mlAPdBmxOIJmmOreMMWtBhTH6EO
+	 ie5jy6t1mJU0Zn0zi4E44I2LmLufmU10U8Lfsuw5B2YWKqznu//2J3VX5cKfqc2Jh3cb2
+	 /ufIMy5uAjpXSNRZQ6UVRSHjfSL37Ca6x2sZTTAqKjCG6T9tB5qF1Fh17XQ9/6i9QKqZI
+	 oFevQxab50wv03vJvwRJZbZQUm3CSMMAJylSy7xxFYFZSnMQqGLHO9YXjvedkLDbOpA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="C69+ARS/";
+	arc=none smtp.remote-ip=95.215.58.4
+Received: from mta1.migadu.com (out-4.mta1.migadu.com [95.215.58.4])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B82606A31A;
-	Wed,  2 Dec 2026 14:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B82606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B55A606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:34:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B55A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=drjzFDTe
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hTrQAJyT4apOzXTXwEUc5XMZIvFHfE5wAY+MM/cZr4quxwrr5P03wlgugHpUjsJXoRjBmALfe8Ee7Osu7IX2YRF9X+JxnDx4p5gY61n/u8ALhEH2ul+GAxlbkOP3XRG5uaPdp2GfjLMMFvaw4oKCIC+NbrU65sRZkunM5VvbVIDm/xxeLkwc3B1zwbTRdKInZnu/3kwMsjzADxkdgP7N/Ls9+xYFwx+MwQmzt3mjaixlBSbyXZY/uCU1q0vT+pzIGTtJaeNB2RLF4NAy+5PhkOrg7QaH05m1tUXPRjNREOd32NvbDEeX326JlZWB9hXPB5jGfi7qsL46PrnKHvDvoQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=HT8H0WRdNxMEr99AiRNFnfAts8yMrE1KThqMaVYz4Xs=;
- b=h/0eDbQ4eehPvvyX+GbH5AX+oWI8Dc0f5yX/Ut1bnkPx0uSCQo+KH5/3pHK6aGvSkwBnEgKN60KluejFVILPxz0pMFvHJpugceODraa6fRa5GxtJdd7WDvmSEqgUHMek3abblQN/4qLHhKowIkNYlPevIjPnXmjT248z7GMZ31ztDnlNIzOoGC9U0poK288sesIzZaTrAYU9TO9/wVCqmQaZmzwrrwpGNeOS+HwbBER/aBwVAZR8wGcbWobux6PdRU9mSr4BszuZu4cp2Ez/eqAEpPh3U1f42NJc9+8kVAzlQs84nJhPEXJ2jIFpBT278sSlMFvmJPCSVJYpQREn8A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=HT8H0WRdNxMEr99AiRNFnfAts8yMrE1KThqMaVYz4Xs=;
- b=drjzFDTeLItM4dkBF3fzgG6guJ4KG1UV/P+9fK8dvLp6sRZiWgiQICWVSZfOQ2Fo4/3V9CKfDe/dB82G6a43daY4kFoLOJ0TSrQG4uScixxFg6eKcdIaiYJibvr8yvHrP1CIQ9qQpEIuwD8RMP2C/91J1W/49jUG/pWEWI2QlcG/+tnvckgUCc+Vr4epqn6m3VsOsdjNYalnIDz6Hn18GOIC42+qZUVpORa37zIjgA44fV5LtxKRNY/0bO3b8ftTP1Y/v0pu/JxMzBjCFwSVBycjpUnKUU0bn53HRCEFSpHVvVjR5qmDCoc16QzVMvnQtQmw+y6OiLNfwWtdbLRjUQ==
-Received: from AS4P192CA0011.EURP192.PROD.OUTLOOK.COM (2603:10a6:20b:5da::8)
- by AM0PR10MB3697.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:155::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Wed, 2 Dec 2026
- 14:33:10 +0000
-Received: from CPH1EPF0000051B.eurprd04.prod.outlook.com
- (2603:10a6:20b:5da:cafe::42) by AS4P192CA0011.outlook.office365.com
- (2603:10a6:20b:5da::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 14:33:10 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- CPH1EPF0000051B.mail.protection.outlook.com (10.167.241.230) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:33:10 +0000
-Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 15:34:16 +0100
-Received: from [10.48.87.93] (10.48.87.93) by STKDAG1NODE1.st.com
- (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 15:33:09 +0100
-Message-ID: <de40911e-c34a-4493-89cf-4a9056c764cd@foss.st.com>
-Date: Wed, 2 Dec 2026 15:33:07 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=C69+ARS/
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=RaaYZDsE3Lvdc+L4N6WmwzWcd1GdT+GklYXM/T5ad5Y=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796222066; v=1; x=1796826866;
+ b=C69+ARS/J84OsjJI32lsMLz/m1zWqAcQndV94Vro0Wdr7crsUgQNLECds1H4pRDwTtYVnCW0
+ NsPW4dyeAwusd0/zIs351x7Nv9W2OnQFuMVe1oCiql1WV9dOvT0HxBmgNVRKOC6sKDo7L/UgTj7
+ fqyf1P7fCmclMnQ4pcHgtdkM=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3524bf191c43311c;
+	Wed, 02 Dec 2026 14:34:26 +0000
+X-Mizu-Trace-ID: 3524bf191c43311c
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	stable@vger.kernel.org,
+	Vega <vega@nebusec.ai>,
+	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Zhiling Zou <zhilinz@nebusec.ai>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	Sechang Lim <rhkrqnwk98@gmail.com>,
+	Michal Luczaj <mhal@rbox.co>,
+	Mattia Meleleo <mattia.meleleo@coralogix.com>,
+	Zijian Zhang <zijianzhang@bytedance.com>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf v3 1/9] bpf, sockmap: Fix copied_seq updates with strparser
+Date: Wed,  2 Dec 2026 22:30:40 +0800
+Message-ID: <20261202143337.400831-2-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202143337.400831-1-jiayuan.chen@linux.dev>
+References: <20261202143337.400831-1-jiayuan.chen@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,113 +98,226 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/8] memory: stm32_omm: Shift and mask AMCR value in
- stm32_omm_set_amcr()
-To: Lee Jones <lee@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, "Maxime
- Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
-	<alexandre.torgue@foss.st.com>, Christophe Kerello
-	<christophe.kerello@foss.st.com>, <linux-kernel@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>
-CC: <stable@vger.kernel.org>
-References: <cover.1796203994.git.lee@kernel.org>
- <38de9a4431c4d997fc56cefda75ca8d6ae01c56c.1796203994.git.lee@kernel.org>
-Content-Language: en-US
-From: Patrice CHOTARD <patrice.chotard@foss.st.com>
-In-Reply-To: <38de9a4431c4d997fc56cefda75ca8d6ae01c56c.1796203994.git.lee@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
- (10.75.128.132)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CPH1EPF0000051B:EE_|AM0PR10MB3697:EE_
-X-MS-Office365-Filtering-Correlation-Id: 73d3a247-d284-4c46-8950-08df5081307f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|82310400026|36860700016|23010399003|4143699003|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261102123227099003|261026140227099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	dBkBlBWkiTQ6RRtZQuCNQ8w80nvjRfY8dkZpSXI01ZWOyWzStWXmshyvGj58hXAF1UG2tam4ru0iM8tlST0y+x+HDgI2ujQ1kj6Idh+nemdyWAKDPbOJYlsZpLKkRyN9g8Ux8H1exlMdSciBdnUu5Xl2dAfpRq/MJtjPmqiGnyLLP92KUeScx5TKQNeWofkcuNgr56JVoi2hiz/23YrOZTwWYGhtf4Nz13nQzp8aOZx2xAAiXgIYo7IMHOACH55T75VkEbdEj89++TAn+VPOKGqLGrK1DQ7+qShx7WpNnGnTScFptoCuwqj7/5UXmwU5N6sodnP7dxKzWRJ7Z78g9XIUWMO9s4obdotwtC9fthE3Fi9Kxs/a4N9lqPm8W2aSrD4A0VjSKfeNSpi9Nfbm3BvzztsS1RB+d2NtqnJLliZEnnp0CXVw6u48LPkfk3YQZnd+8Kej7k8PTkJ0Mqg8gHHwrSPqae8GeQSh+2GeO2BBFiJ+UakCwoj4VXRc3sp13Ridlqgn4pt6ifWsmwcp+fcgbAxK1AW//xEUTjigmnp37Q47nhcr/p9P4hDqBVeAMMyWrDKaH6b+5ygUSx68+dOgkrefmZHcLLB8Ke4Bq7yzAIu0O7kVZIIk4aIdsLgVoM0mjwaHiZBZRBSr/2afLw==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(376014)(82310400026)(36860700016)(23010399003)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	TsfEbfAOaCEkZmHypoGQHASfJAPwrm6uawKOWHP36V9ubF4muEv47STEo3oJvpS2ggMxmofptxBWIDtR3qP/3L68sjUzcPBGjEnDwP7X9YeOTEy2/88cJrL5RtTCTp5mRxjomDB/9IF73ONBN3K0h4gtCq6RwTWE3jDRtrM/AZg2vjjdu+wB0eIhkG+Pu+tJ62FxCww8UKnZ0JT9r0PSsXhO48cNQ00S5fgXY93aexcHCN3I3dFQbzzhnoPZnhqIxbOydIvLVO0KX4mkOvER8T//s07OR3Gp05crDV2P9gVngXIJBzg8RdnVZ4tan/LjbAD4R35OwFZ/muBp+wEkIl0xtB2Z8z7/zwXzsoYscJhI2aHEVSaYzijcTDC07aIZPejt7r+tWCAiqvvNLttSlPCjuL0UkzkZOBv+uxI/nLjWooOpG5MlbtGZL54C3Mto
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:33:10.3606
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 73d3a247-d284-4c46-8950-08df5081307f
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CPH1EPF0000051B.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR10MB3697
+Content-Transfer-Encoding: 8bit
 
+With strparser, read_sock advances tp->copied_seq when it pulls skbs
+off sk_receive_queue, and recvmsg() advances it again when the user
+reads from ingress_msg. For a skb that the verdict passes back to the
+same socket, this counted the bytes twice, so commit 36b62df5683c
+("bpf: Fix wrong copied_seq calculation") added psock->ingress_bytes to
+record how many bytes went to self and take them out of the read_sock
+side.
 
+That works for RPC style traffic, where each reply is read before the
+next one arrives. But psock->copied_seq is advanced on every read_sock
+call while ingress_bytes is reset on every call, so tp->copied_seq
+moves forward whenever a new skb arrives, even if the user never calls
+recvmsg(). Once the parser runs twice before a read, the SK_PASS bytes
+of the first run are no longer subtracted and tp->copied_seq already
+covers them. recvmsg() then adds them again and copied_seq passes
+rcv_nxt. The socket now looks empty to TCP, the parser is not woken for
+new data anymore and recvmsg() keeps returning -EAGAIN while the skbs
+sit on sk_receive_queue.
 
-On 12/2/26 10:33, Lee Jones wrote:
-> stm32_omm_set_amcr() passes the unshifted amcr value to
-> regmap_update_bits() and reads back the register without masking
-> against syscon_args[1] before shifting right.  In addition, if
-> syscon_args[1] is zero, ffs(syscon_args[1]) - 1 evaluates to -1 and
-> causes an undefined shift.
-> 
-> Reject a zero AMCR mask, shift amcr by ffs(syscon_args[1]) - 1 when
-> updating the register, and mask read_amcr with syscon_args[1] before
-> shifting it right.
-> 
-> Fixes: 8181d061dcff ("memory: Add STM32 Octo Memory Manager driver")
-> Closes: https://sashiko.dev/#/bug/linux-c5113484-83da-4bf2-9016-a95d3bd37a5b
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/memory/stm32_omm.c | 13 ++++++++++---
->  1 file changed, 10 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/memory/stm32_omm.c b/drivers/memory/stm32_omm.c
-> index c6f605531239..211ef9bc59b6 100644
-> --- a/drivers/memory/stm32_omm.c
-> +++ b/drivers/memory/stm32_omm.c
-> @@ -49,7 +49,7 @@ static int stm32_omm_set_amcr(struct device *dev, bool set)
->  	struct resource res, res1;
->  	unsigned int syscon_args[2];
->  	int ret = 0, idx;
-> -	unsigned int i, amcr, read_amcr;
-> +	unsigned int i, amcr, read_amcr, shift;
->  
->  	for (i = 0; i < omm->nb_child; i++) {
->  		idx = of_property_match_string(dev->of_node,
-> @@ -105,14 +105,21 @@ static int stm32_omm_set_amcr(struct device *dev, bool set)
->  		return dev_err_probe(dev, PTR_ERR(syscfg_regmap),
->  				     "Failed to get st,syscfg-amcr property\n");
->  
-> +	if (!syscon_args[1]) {
-> +		dev_err(dev, "Invalid AMCR mask\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	shift = ffs(syscon_args[1]) - 1;
->  	amcr = mm_ospi2_size / SZ_64M;
->  
->  	if (set)
-> -		regmap_update_bits(syscfg_regmap, syscon_args[0], syscon_args[1], amcr);
-> +		regmap_update_bits(syscfg_regmap, syscon_args[0], syscon_args[1],
-> +				   amcr << shift);
->  
->  	/* read AMCR and check coherency with memory-map areas defined in DT */
->  	regmap_read(syscfg_regmap, syscon_args[0], &read_amcr);
-> -	read_amcr = read_amcr >> (ffs(syscon_args[1]) - 1);
-> +	read_amcr = (read_amcr & syscon_args[1]) >> shift;
->  
->  	if (amcr != read_amcr) {
->  		dev_err(dev, "AMCR value not coherent with DT memory-map areas\n");
-Hi Lee
+tcp_bpf_recvmsg_parser() has the same problem from the other side. It
+snapshots tp->copied_seq at entry and writes the snapshot plus
+copied_from_self back at exit. In between, tcp_msg_wait_data() releases
+the socket lock and tcp_data_ready() runs the verdict of read_skb under
+it. Both can advance copied_seq after the snapshot. Writing the snapshot
+back rewinds that progress and leaves copied_seq behind the queued data.
 
-Reviewed-by: Patrice Chotard <patrice.chotard@foss.st.com>
+tp->copied_seq should only cover bytes that have left the socket: what
+the verdict redirected or dropped, plus what the user has read. SK_PASS
+bytes still queued in ingress_msg must not count until recvmsg() hands
+them out. So let both sides add only their own delta to the current
+tp->copied_seq instead of recomputing it from a saved value. The
+read_sock side advances by what this call consumed minus what it passed
+to self, taking the delta from psock->copied_seq rather than the return
+value so that the FIN byte is still counted. The recvmsg() side adds
+copied_from_self, and counts the FIN there as well. Either change alone
+moves the mismatch to the other side, so they go together.
 
-Thanks
-Patrice
+ingress_bytes is also bumped from sk_psock_skb_ingress_enqueue(), which
+the backlog work reaches without the socket lock for skbs redirected
+from other sockets. Those bytes are not part of this socket's stream
+and recvmsg() never adds them back, so subtracting them leaves
+copied_seq behind. Count only in sk_psock_skb_ingress_self(), where
+msg->sk is set, which is what recvmsg() checks.
+
+A strparser skb has no owner when the verdict runs.
+sk_psock_skb_ingress_self() sets one with skb_set_owner_r(), and when
+the enqueue fails after that, the skb is left to the backlog with
+skb->sk still set. It is not in ingress_bytes, so read_sock has already
+counted it as consumed. But the backlog picks the path by skb->sk:
+
+  sk_psock_backlog
+    sk_psock_handle_skb
+      sk_psock_skb_ingress
+        if (skb->sk == sk)
+          sk_psock_skb_ingress_self   <- sets msg->sk
+
+and recvmsg() counts the bytes again. So once a strparser skb is left
+to the backlog, it must not take the skb->sk == sk path. Drop the owner
+with skb_orphan() when the enqueue fails, in sk_psock_skb_ingress() as
+well, where the backlog sets the owner before the enqueue. This also
+gives the rmem charge back, and the backlog charges the skb again like
+any other strparser skb queued there. Picking the path by skb->sk is
+nasty and will be reworked later.
+
+The drop path clears the strparser bit before tcp_eat_skb(), so
+tcp_eat_skb() no longer skips the skb and adds skb->len to
+tp->copied_seq. The old code overwrote that at the end of read_sock.
+With the delta it would stay, so call tcp_eat_skb() first.
+
+Fixes: 36b62df5683c ("bpf: Fix wrong copied_seq calculation")
+Fixes: e5c6de5fa025 ("bpf, sockmap: Incorrectly handling copied_seq")
+Cc: stable@vger.kernel.org
+Reported-by: Vega <vega@nebusec.ai>
+Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Co-developed-by: Zhiling Zou <zhilinz@nebusec.ai>
+Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+The BUG_ON(offset < 0) in tcp_collapse() when copied_seq trails the head
+of sk_receive_queue is not addressed here.
+
+A message that spans several segments moves copied_seq back when it is
+passed. That is fine, the old code did the same and recvmsg() adds the
+bytes back.
+---
+ net/core/skmsg.c   | 26 ++++++++++++++++++++------
+ net/ipv4/tcp_bpf.c | 12 ++++++------
+ 2 files changed, 26 insertions(+), 12 deletions(-)
+
+diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+index 4089901a9581..5c730eb56bc0 100644
+--- a/net/core/skmsg.c
++++ b/net/core/skmsg.c
+@@ -574,9 +574,6 @@ static int sk_psock_skb_ingress_enqueue(struct sk_buff *skb,
+ 			return num_sge;
+ 	}
+ 
+-#if IS_ENABLED(CONFIG_BPF_STREAM_PARSER)
+-	psock->ingress_bytes += len;
+-#endif
+ 	copied = len;
+ 	msg->sg.start = 0;
+ 	msg->sg.size = copied;
+@@ -616,8 +613,11 @@ static int sk_psock_skb_ingress(struct sk_psock *psock, struct sk_buff *skb,
+ 	 */
+ 	skb_set_owner_r(skb, sk);
+ 	err = sk_psock_skb_ingress_enqueue(skb, off, len, psock, sk, msg, true);
+-	if (err < 0)
++	if (err < 0) {
+ 		kfree(msg);
++		/* Same as in sk_psock_skb_ingress_self() */
++		skb_orphan(skb);
++	}
+ 	return err;
+ }
+ 
+@@ -642,8 +642,21 @@ static int sk_psock_skb_ingress_self(struct sk_psock *psock, struct sk_buff *skb
+ 	 */
+ 	msg->sk = sk;
+ 	err = sk_psock_skb_ingress_enqueue(skb, off, len, psock, sk, msg, take_ref);
+-	if (err < 0)
++	if (err < 0) {
+ 		kfree(msg);
++		/*
++		 * A strparser skb comes in without an owner and read_sock counts
++		 * it as consumed once it is left to the backlog. Drop the owner
++		 * again, or sk_psock_skb_ingress() takes the skb->sk == sk path
++		 * and recvmsg() counts it a second time.
++		 */
++		if (skb_bpf_strparser(skb))
++			skb_orphan(skb);
++	}
++#if IS_ENABLED(CONFIG_BPF_STREAM_PARSER)
++	else
++		psock->ingress_bytes += len;
++#endif
+ 	return err;
+ }
+ 
+@@ -1061,8 +1074,9 @@ static int sk_psock_verdict_apply(struct sk_psock *psock, struct sk_buff *skb,
+ 	case __SK_DROP:
+ 	default:
+ out_free:
+-		skb_bpf_redirect_clear(skb);
++		/* tcp_eat_skb() checks the strparser bit, clear it after */
+ 		tcp_eat_skb(psock->sk, skb);
++		skb_bpf_redirect_clear(skb);
+ 		sock_drop(psock->sk, skb);
+ 	}
+ 
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index 788ce08eef4d..e59103e77aa5 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -249,7 +249,6 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
+ 	struct tcp_sock *tcp;
+ 	int copied_from_self = 0;
+ 	int copied = 0;
+-	u32 seq;
+ 
+ 	if (unlikely(flags & MSG_ERRQUEUE))
+ 		return inet_recv_error(sk, msg, len);
+@@ -263,7 +262,6 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
+ 
+ 	lock_sock(sk);
+ 	tcp = tcp_sk(sk);
+-	seq = tcp->copied_seq;
+ 	/* We may have received data on the sk_receive_queue pre-accept and
+ 	 * then we can not use read_skb in this context because we haven't
+ 	 * assigned a sk_socket yet so have no link to the ops. The work-around
+@@ -295,11 +293,10 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
+ 
+ 		if (is_fin) {
+ 			copied = 0;
+-			seq++;
++			copied_from_self++;
+ 			goto out;
+ 		}
+ 	}
+-	seq += copied_from_self;
+ 	if (!copied) {
+ 		long timeo;
+ 		int data;
+@@ -341,7 +338,7 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
+ 	}
+ out:
+ 	if (!peek)
+-		WRITE_ONCE(tcp->copied_seq, seq);
++		WRITE_ONCE(tcp->copied_seq, tcp->copied_seq + copied_from_self);
+ 	tcp_rcv_space_adjust(sk);
+ 	/* Data on the psock outlives the connection that it came in on */
+ 	if (copied > 0 && tcp_can_send_ack(sk))
+@@ -756,6 +753,7 @@ int tcp_bpf_strp_read_sock(struct strparser *strp, read_descriptor_t *desc,
+ 	struct sk_psock *psock;
+ 	struct tcp_sock *tp;
+ 	int copied = 0;
++	u32 seq;
+ 
+ 	tp = tcp_sk(sk);
+ 	rcu_read_lock();
+@@ -765,6 +763,7 @@ int tcp_bpf_strp_read_sock(struct strparser *strp, read_descriptor_t *desc,
+ 		goto out;
+ 	}
+ 
++	seq = psock->copied_seq;
+ 	psock->ingress_bytes = 0;
+ 	copied = tcp_read_sock_noack(sk, desc, recv_actor, true,
+ 				     &psock->copied_seq);
+@@ -775,7 +774,8 @@ int tcp_bpf_strp_read_sock(struct strparser *strp, read_descriptor_t *desc,
+ 	 * For SK_REDIRECT, we need to ack the frame immediately but for
+ 	 * SK_PASS, we want to delay the ack until tcp_bpf_recvmsg_parser().
+ 	 */
+-	tp->copied_seq = psock->copied_seq - psock->ingress_bytes;
++	WRITE_ONCE(tp->copied_seq, tp->copied_seq + psock->copied_seq - seq -
++				   psock->ingress_bytes);
+ 	tcp_rcv_space_adjust(sk);
+ 	__tcp_cleanup_rbuf(sk, copied - psock->ingress_bytes);
+ out:
+-- 
+2.43.0
+
