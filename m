@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221225;
-	b=hKTzh16tjVRSGEl1bZ1ty+PApCBsoyxp2KpUqyzf/MJShqlKuFMrydOwPoi9b0Q3HJen
-	 g86AAbn9ZfKBQGjpay2UQuwi4FWA51s6gaQnM+ylTDynEZGNwuKlg5YxNcNT/DQp8TZxR
-	 FI3lIWjApQkVU7oHwHOBRpPcAF91x3Ch+zRIQ1Yc/gLv52LiolEeXEnPLNVZkqCxfZiS0
-	 5Ugaf62B0Wk1MXGxeunuZ2iqZ01grPgZ1rcsO4GjGPiV2TuvAGOiGpZxR2dGymrYkp3x3
-	 AyqFn5mxVIArU416crjNzYMbLjpwt3dg9zgkYRvU4mWHGp/FitMRVNgSSPtrB2osP/A==
+	t=1796221228;
+	b=hgb1zV9gYDzArl88n8oLsspSdT+SAPjZkDCpnslvzSN0jHooYJrCBJ4MMMT/mTtNptZ8
+	 wHsKnCFzgQiMeyh1rcv2ZO4JelyO98+YL5wVrLPPjA2Li/gzSOmkbtM3uDVKpUXMuMWgx
+	 hW7tv40rKUXT2nBEnypXP3OtHj4x5UxBPtqxmIWEV70k2w/hnySAjnleBNfTGQyCKUpxt
+	 hg6SJl/ghPyT3JGDHv1iDudnDDukIf9fQnoBFoyr0JbjRIeqt8/nPJfhm1D44JQJvMkA7
+	 PK98d9Ek9g0Al2zBHhN6UPpnd/61b+xhwyOuqNDYA4PY42SDypOg8w0wHW1IaixVzIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221228;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9d2wZibm6ZrtU2/25xsMsXvRzmg5Mz84NDo2n4EBGx4=;
-	b=oqVM1auOJu9nVNPFziiHwrjzlo8Lv8XkVpH7BwrbrDzTVhsHvjFo83RhoUjYHHAJdIxJ
-	 6UdWBXvKUu9x3uezZ6mWK//mLR5Ee7XYiRkzl8Emnnh45rrqqRLUFS2COp+kKsOJLjqu6
-	 HKTQ+PLHWUHZXhULgTAse11enq0qW7a3+ZUs/LKLOXtUhNWBPJ+DrwnvR+0+BIBo7hWCY
-	 DsxiuQTuACgFE5iuvAC8ZbBYUqrlGvydOd3njG28G9f4D/5PP27GrCXYxl+F9pV/L3f8M
-	 Hu1Fpdc9bO8xhOn6t8z1AJe3sYqCY+B0DDJcEhWjnTzGCCkTwk8bUvi4O5IaAxW6lkQ==
+	bh=sKJpF5QrorIvYWbfQV1UoMLWHXlBh0/Jfp6C1YcwPlY=;
+	b=RfaJgzIt5DozsNYoWmAhVzWrgPNZmuUXxxCN+Usaac973fRcT1V+vrrLBbydbI6Gi3dX
+	 XPX16Ay2qorf+NJhvSmVJ7gmYXZelwldh6M2simzN1tFNdOK11XicQ1VMKK5rzGm9VvGi
+	 Om7mEQ1gp7EavBLjugV9xwdWuTWkR2VFLvuZdvUqiFeaZ4kUJTMjVAzSPv3ISyXHrsq4Y
+	 2RcB9eJHDDak2Hog5LkntY0CH2u0V1r5owhiVjRdfFEnWQiKhm6asn0XkX/cp7lN78n2p
+	 /RzqgUJluvrP9S4jymBDY4lCAC1V8Uz0pWtQw06P50Fm0F/SASIU2ZAu81g15u9lC5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x43ukkE4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R0ErZc1p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B54A606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:20:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3702B606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:20:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x43ukkE4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BA821F00923;
-	Wed,  2 Dec 2026 14:20:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R0ErZc1p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71BF11F000C1;
+	Wed,  2 Dec 2026 14:20:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221224;
-	bh=9d2wZibm6ZrtU2/25xsMsXvRzmg5Mz84NDo2n4EBGx4=;
+	s=korg; t=1796221228;
+	bh=sKJpF5QrorIvYWbfQV1UoMLWHXlBh0/Jfp6C1YcwPlY=;
 	h=Subject:To:Cc:From:Date;
-	b=x43ukkE4hIX6NLAMUmUhYamYTDs+62ZB9mfzULk9B3zo/5JGYiKIAsBzz41DF4LQU
-	 w7mqnPlRuROnYrsAPLz+Kof8QSY+S8/gvnp4vNpO33TWJVqJc71P2iaj6hRc2BIR2a
-	 VisIMTaS/3N92MLdcCaVis4NRs/QMU0wrT+UF8mw=
-Subject: FAILED: patch "[PATCH] mm/huge_memory: prevent losing PG_waiters in" failed to apply to 6.12-stable tree
-To: ziy@nvidia.com,baolin.wang@linux.alibaba.com,david@kernel.org,kas@kernel.org,liuye@kylinos.cn,ye.liu@linux.dev
+	b=R0ErZc1pJRTth9iaomt3ge5q6iWbCHkJq8K63g0VxIsVJVS1Mwrp67/b+6Mb52kDs
+	 +9nYVqfwA2AD2nzP6T9PdoxYblSZbdty2WJxhuMB9ZWJT7v4yct3SooiEJ9PgwImi6
+	 rzDQ2MEDACJ9YwHZbuNHX8FRtz5LKPC/0v9OejAQ=
+Subject: FAILED: patch "[PATCH] mm/kasan: detect double-free involving kfree_rcu_sheaf()" failed to apply to 6.18-stable tree
+To: kuniyu@google.com,akpm@linux-foundation.org,andreyknvl@gmail.com,cl@gentwo.org,dvyukov@google.com,glider@google.com,hao.li@linux.dev,harry@kernel.org,rientjes@google.com,roman.gushchin@linux.dev,ryabinin.a.a@gmail.com,stable@vger.kernel.org,vbabka@kernel.org,vincenzo.frascino@arm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:16:15 +0100
-Message-ID: <2026120215-fetal-threaten-7c70@gregkh>
+Date: Wed, 02 Dec 2026 14:16:31 +0100
+Message-ID: <2026120231-fool-hunchback-0e68@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 7183af7f01c839ecef87840a90c0d8c5843f37d7
+git cherry-pick -x e212c463eee96b2568d8c85ca4ee63049dbb18f2
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120215-fetal-threaten-7c70@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120231-fool-hunchback-0e68@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,191 +79,370 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 7183af7f01c839ecef87840a90c0d8c5843f37d7 Mon Sep 17 00:00:00 2001
-From: Zi Yan <ziy@nvidia.com>
-Date: Tue, 10 Nov 2026 22:19:25 -0500
-Subject: [PATCH] mm/huge_memory: prevent losing PG_waiters in
- __split_folio_to_order()
+From e212c463eee96b2568d8c85ca4ee63049dbb18f2 Mon Sep 17 00:00:00 2001
+From: Kuniyuki Iwashima <kuniyu@google.com>
+Date: Wed, 28 Oct 2026 19:39:19 +0000
+Subject: [PATCH] mm/kasan: detect double-free involving kfree_rcu_sheaf()
 
-__split_folio_to_order() calls prep_compound_page() on each new head page
-to create a compound page after clear_compound_head(). prep_compound_page()
-uses non atomic __SetPageHead(). It is mostly OK, since the folio is locked
-and frozen and no one else is supposed to modify the folio's flags.
+Patch series "mm/kasan: Detect double-free involving kfree_rcu_sheaf().",
+v3.
 
-However, code calling migration_entry_wait() can reach the folio by PFN,
-then access its flags. It is because softleaf_entry_wait_on_locked() used
-by migration_entry_wait() sets PG_waiters concurrently without taking a
-reference and the frozen refcount during split cannot block it. Meanwhile,
-__SetPageHead() does a plain read and write, so PG_waiters atomically set
-by softleaf_entry_wait_on_locked() will be lost if the set happens after
-__SetPageHead()'s read and before its write.
+Recently, syzbot has reported several weird use-after-free splats.
 
-One example code interleaving:
+What they have in common is that "Freed by" points to rcu_free_sheaf(),
+whereas the object shown in "Call Trace:" and "Allocated by" is never
+supposed to be freed via kfree_rcu().
 
-CPU0: __split_folio_to_order(new_order>0)  CPU1: do_swap_page()
+This means the object was a victim of a double-free somewhere else and
+was silently poisoned by rcu_free_sheaf() after being reallocated.
 
-1. clear_compound_head(new_head)
-   new_head->compound_info = 0
-   (page_folio(new_head) == new_head now)
+This happens because kfree_rcu_sheaf() queues an object into the RCU
+sheaf without invoking any KASAN hooks.
 
-                                           2. migration_entry_wait()
-                                             softleaf_to_folio(entry)
-                                             page_folio() -> new_head
-                                             (not the old head any more)
+This series enables KASAN to detect double-free involving
+kfree_rcu_sheaf() immediately and adds KUnit tests for it.
 
-3. prep_compound_page(new_head, new_order)
-     __SetPageHead(new_head)
-       tmp = new_head->flags.f  <-- load; PG_waiters == 0 in tmp
 
-                                           4. folio_set_waiters(new_head)
-                                             set_bit(PG_waiters, &flags.f)
-                                             enqueue on waitqueue, sleep
+This patch (of 2):
 
-5.     new_head->flags.f = tmp | (1UL << PG_head)
-       <-- store; overwrites step 4, PG_waiters == 0 again
+syzbot reported a weird use-after-free splat. [0]
 
-Later, folio_unlock(new_folio) sees no PG_waiters, skips folio_wake_bit(),
-and CPU1 can remain blocked indefinitely.
+In the report, an object in the kmalloc-64 cache was freed via
+rcu_free_sheaf() while it was still in use, even though the
+object should always be freed with kfree() (in xfrm_hash_free()),
+implying that the object was a victim of a double-free involving
+kfree_rcu() somewhere else.
 
-Fix it by setting PG_head along with other flags in new_folio->flags before
-smp_wmb() and clear_compound_head(). The remaining compound page metadata
-is set after clear_compound_head(). In that way, after
-clear_compound_head() makes new_folio visible, nothing overwrites the
-PG_waiters from softleaf_entry_wait_on_locked() by modifying
-new_folio->flags non-atomically.
+When kvfree_call_rcu() frees an object via kfree_rcu_sheaf() and
+queues it into pcs->rcu_free, debug facilities are skipped, e.g.,
+kasan_slab_pre_free(), kasan_record_aux_stack(),
+debug_rcu_head_queue(), etc.
 
-While at it, use data_race() to suppress the KCSAN issue reported by Ye
-Liu's patch (the second Closes) on reading folio->flags in
-__split_folio_to_order().
+As a result, KASAN cannot detect the double-free at the call site.
 
-Suggested-by: Kiryl Shutsemau <kas@kernel.org>
-Reported-by: David Hildenbrand <david@kernel.org>
-Closes: https://lore.kernel.org/all/DMHE8BEEER1H.2BIY52NXATPIA@nvidia.com/
-Reported-by: Ye Liu <ye.liu@linux.dev>
-Closes: https://lore.kernel.org/all/20261029-data_race_huge_mem-v1-1-112e331291c1@linux.dev/
-Fixes: c010d47f107f6 ("mm: thp: split huge page to any lower order pages")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Reviewed-by: Ye Liu <liuye@kylinos.cn>
-Link: https://patch.msgid.link/20261110-fix-split_folio_to_order-race-v4-1-cc5042f33408@nvidia.com
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+If the object is still in the KASAN quarantine when the sheaf is
+flushed, KASAN can detect the double-free in rcu_free_sheaf(), but
+with no trace of the suspect.
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index eb913acb03b7..2e7f4e4c13d2 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -3775,6 +3775,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
- 		 * Don't pass it around before clear_compound_head().
- 		 */
- 		struct folio *new_folio = (struct folio *)new_head;
-+		memdesc_flags_t new_flags;
- 
- 		VM_BUG_ON_PAGE(atomic_read(&new_folio->_mapcount) != -1, new_head);
- 
-@@ -3791,8 +3792,15 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
- 		 * unreferenced sub-pages of an anonymous THP: we can simply drop
- 		 * PG_anon_exclusive (-> PG_mappedtodisk) for these here.
- 		 */
--		new_folio->flags.f &= ~PAGE_FLAGS_CHECK_AT_PREP;
--		new_folio->flags.f |= (folio->flags.f &
-+		new_flags.f = new_folio->flags.f & ~PAGE_FLAGS_CHECK_AT_PREP;
-+		/*
-+		 * data_race() is used because folio->flags is only read here,
-+		 * but a reference-less writer can still write to it, e.g.,
-+		 * PG_waiters update from softleaf_entry_wait_on_locked().
-+		 * The flag is not transferred to new_flags as it is
-+		 * folio specific, so it is not lost.
-+		 */
-+		new_flags.f |= data_race(folio->flags.f) &
- 				((1L << PG_referenced) |
- 				 (1L << PG_swapbacked) |
- 				 (1L << PG_swapcache) |
-@@ -3810,7 +3818,19 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
- #endif
- 				 (1L << PG_dirty) |
- 				 (1L << PG_dropbehind) |
--				 LRU_GEN_MASK | LRU_REFS_MASK));
-+				 LRU_GEN_MASK | LRU_REFS_MASK);
-+
-+		/*
-+		 * Set PG_head before smp_wmb() and clear_compound_head().
-+		 * After clear_compound_head() marks new_head as a folio of its
-+		 * own, new_head->flags must not be modified by plain RMWs.
-+		 * A plain RMW can cause a loss of atomic PG_* updates from
-+		 * a reference-less writer, e.g., setting PG_waiters via
-+		 * softleaf_entry_wait_on_locked().
-+		 */
-+		if (new_order)
-+			new_flags.f |= 1L << PG_head;
-+		WRITE_ONCE(new_folio->flags.f, new_flags.f);
- 
- 		new_folio->mapping = folio->mapping;
- 		new_folio->index = folio->index + i;
-@@ -3840,7 +3860,11 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
- 		 */
- 		clear_compound_head(new_head);
- 		if (new_order) {
--			prep_compound_page(new_head, new_order);
-+			/*
-+			 * PG_head is set above, so only set up the remaining
-+			 * metadata on head page and tail pages.
-+			 */
-+			__prep_compound_page(new_head, new_order);
- 			folio_set_large_rmappable(new_folio);
- 		}
- 
-diff --git a/mm/internal.h b/mm/internal.h
-index e3f92883bf23..a0e0c4f91020 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -834,6 +834,8 @@ static inline void prep_compound_tail(struct page *tail,
- 	VM_WARN_ON_ONCE(tail->private);
+Worse yet, once the object is evicted from the quarantine and
+reallocated before the sheaf is flushed, rcu_free_sheaf() silently
+poisons the live object, resulting in a false-positive use-after-free
+report on the new user.
+
+If __kfree_rcu_sheaf() simply calls kasan_slab_pre_free(), we
+can detect the second kfree_rcu(), but only while the object is
+poisoned in the KASAN quarantine after the first free:
+
+  kfree()     --(poisoned)--------------------> kfree_rcu()
+  kfree_rcu() -> rcu_free_sheaf() -(poisoned)-> kfree_rcu()
+
+An object queued in pcs->rcu_free remains unpoisoned until the
+sheaf becomes full and rcu_free_sheaf() runs after the RCU
+grace period, so a subsequent kfree_rcu() or kfree() before
+rcu_free_sheaf() cannot be detected by shadow bytes alone:
+
+  kfree_rcu() -(unpoisoned)-> kfree_rcu() -> rcu_free_sheaf() (too late!)
+  kfree_rcu() -(unpoisoned)-> kfree()     -> rcu_free_sheaf() (too late!)
+
+These cases can be detected if we call debug_rcu_head_queue()
+before kfree_rcu_sheaf(), but ODEBUG splat only shows the second
+free.
+
+To detect these cases with KASAN, we just need a 1-bit flag
+to indicate the state, which can reuse an unused bit in struct
+kasan_track.pid. (PID_MAX_LIMIT is 1<<22)
+
+The bit is marked along with recording the stack trace when
+deferring slab frees in kfree_rcu_sheaf() and checked in
+check_slab_allocation() so that any double-free pattern above
+can be detected immediately.
+
+Link: https://lore.kernel.org/20261028194014.3671161-1-kuniyu@google.com
+Link: https://lore.kernel.org/20261028194014.3671161-2-kuniyu@google.com
+Link: https://lore.kernel.org/all/6ac959ee.70ed5d86.2ac85.007d.GAE@google.com/ #[0]
+Fixes: ec66e0d59952 ("slab: add sheaf support for batching kfree_rcu() operations")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Tested-by: Alexander Potapenko <glider@google.com>
+Reviewed-by: Alexander Potapenko <glider@google.com>
+Reviewed-by: Andrey Ryabinin <ryabinin.a.a@gmail.com>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: Andrey Konovalov <andreyknvl@gmail.com>
+Cc: Dmitry Vyukov <dvyukov@google.com>
+Cc: Vincenzo Frascino <vincenzo.frascino@arm.com>
+Cc: Hao Li <hao.li@linux.dev>
+Cc: Christoph Lameter <cl@gentwo.org>
+Cc: David Rientjes <rientjes@google.com>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: <stable@vger.kernel.org>
+
+diff --git a/include/linux/kasan.h b/include/linux/kasan.h
+index bf233bde68c7..c1ac7971601e 100644
+--- a/include/linux/kasan.h
++++ b/include/linux/kasan.h
+@@ -180,10 +180,12 @@ static __always_inline void * __must_check kasan_init_slab_obj(
  }
  
-+void __prep_compound_page(struct page *page, unsigned int order);
-+
- #if defined CONFIG_COMPACTION || defined CONFIG_CMA
+ bool __kasan_slab_pre_free(struct kmem_cache *s, void *object,
+-			unsigned long ip);
++			   unsigned long ip, bool after_rcu_delay);
+ /**
+  * kasan_slab_pre_free - Check whether freeing a slab object is safe.
++ * @s: Cache the object belongs to.
+  * @object: Object to be freed.
++ * @after_rcu_delay: Whether the free follows an RCU grace period.
+  *
+  * This function checks whether freeing the given object is safe. It may
+  * check for double-free and invalid-free bugs and report them.
+@@ -193,10 +195,12 @@ bool __kasan_slab_pre_free(struct kmem_cache *s, void *object,
+  * @Return true if freeing the object is unsafe; false otherwise.
+  */
+ static __always_inline bool kasan_slab_pre_free(struct kmem_cache *s,
+-						void *object)
++						void *object,
++						bool after_rcu_delay)
+ {
+ 	if (kasan_enabled())
+-		return __kasan_slab_pre_free(s, object, _RET_IP_);
++		return __kasan_slab_pre_free(s, object, _RET_IP_,
++					     after_rcu_delay);
+ 	return false;
+ }
+ 
+@@ -424,7 +428,8 @@ static inline void *kasan_init_slab_obj(struct kmem_cache *cache,
+ 	return (void *)object;
+ }
+ 
+-static inline bool kasan_slab_pre_free(struct kmem_cache *s, void *object)
++static inline bool kasan_slab_pre_free(struct kmem_cache *s, void *object,
++				       bool after_rcu_delay)
+ {
+ 	return false;
+ }
+@@ -495,6 +500,7 @@ void kasan_cache_create(struct kmem_cache *cache, unsigned int *size,
+ void kasan_cache_shrink(struct kmem_cache *cache);
+ void kasan_cache_shutdown(struct kmem_cache *cache);
+ void kasan_record_aux_stack(void *ptr);
++void kasan_mark_rcu_free_pending(void *ptr);
+ 
+ #else /* CONFIG_KASAN_GENERIC */
+ 
+@@ -512,6 +518,7 @@ static inline void kasan_cache_create(struct kmem_cache *cache,
+ static inline void kasan_cache_shrink(struct kmem_cache *cache) {}
+ static inline void kasan_cache_shutdown(struct kmem_cache *cache) {}
+ static inline void kasan_record_aux_stack(void *ptr) {}
++static inline void kasan_mark_rcu_free_pending(void *ptr) {}
+ 
+ #endif /* CONFIG_KASAN_GENERIC */
+ 
+diff --git a/mm/kasan/common.c b/mm/kasan/common.c
+index 7d21c4db68d2..4187606a88cf 100644
+--- a/mm/kasan/common.c
++++ b/mm/kasan/common.c
+@@ -68,6 +68,7 @@ void kasan_set_track(struct kasan_track *track, depot_stack_handle_t stack)
+ 	track->timestamp = ts_nsec >> 9;
+ #endif /* CONFIG_KASAN_EXTRA_INFO */
+ 	track->pid = current->pid;
++	track->rcu_free = 0;
+ 	track->stack = stack;
+ }
+ 
+@@ -231,7 +232,7 @@ void * __must_check __kasan_init_slab_obj(struct kmem_cache *cache,
+ 
+ /* Returns true when freeing the object is not safe. */
+ static bool check_slab_allocation(struct kmem_cache *cache, void *object,
+-				  unsigned long ip)
++				  unsigned long ip, bool after_rcu_delay)
+ {
+ 	void *tagged_object = object;
+ 
+@@ -242,7 +243,8 @@ static bool check_slab_allocation(struct kmem_cache *cache, void *object,
+ 		return true;
+ 	}
+ 
+-	if (!kasan_byte_accessible(tagged_object)) {
++	if (!kasan_byte_accessible(tagged_object) ||
++	    kasan_check_rcu_free(cache, object, after_rcu_delay)) {
+ 		kasan_report_invalid_free(tagged_object, ip, KASAN_REPORT_DOUBLE_FREE);
+ 		return true;
+ 	}
+@@ -259,17 +261,18 @@ static inline void poison_slab_object(struct kmem_cache *cache, void *object,
+ 
+ 	kasan_poison(object, round_up(cache->object_size, KASAN_GRANULE_SIZE),
+ 			KASAN_SLAB_FREE, init);
++	kasan_clear_rcu_free(cache, object);
+ 
+ 	if (kasan_stack_collection_enabled())
+ 		kasan_save_free_info(cache, tagged_object);
+ }
+ 
+ bool __kasan_slab_pre_free(struct kmem_cache *cache, void *object,
+-				unsigned long ip)
++			   unsigned long ip, bool after_rcu_delay)
+ {
+ 	if (is_kfence_address(object))
+ 		return false;
+-	return check_slab_allocation(cache, object, ip);
++	return check_slab_allocation(cache, object, ip, after_rcu_delay);
+ }
+ 
+ bool __kasan_slab_free(struct kmem_cache *cache, void *object, bool init,
+@@ -544,7 +547,7 @@ bool __kasan_mempool_poison_object(void *ptr, unsigned long ip)
+ 
+ 	slab = page_slab(page);
+ 
+-	if (check_slab_allocation(slab->slab_cache, ptr, ip))
++	if (check_slab_allocation(slab->slab_cache, ptr, ip, false))
+ 		return false;
+ 
+ 	poison_slab_object(slab->slab_cache, ptr, false);
+diff --git a/mm/kasan/generic.c b/mm/kasan/generic.c
+index 2b8e73f5f6a7..3532a41ce966 100644
+--- a/mm/kasan/generic.c
++++ b/mm/kasan/generic.c
+@@ -533,10 +533,13 @@ size_t kasan_metadata_size(struct kmem_cache *cache, bool in_object)
+ }
  
  /*
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index eb4f02617f53..fcc6ec394678 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -682,18 +682,31 @@ static inline bool pcp_allowed_order(unsigned int order)
-  * This usage means that zero-order pages may not be compound.
++ * Records an auxiliary stack trace for the object at @addr and, if @rcu_free
++ * is set, marks the object as pending an RCU-delayed free.
++ *
+  * This function avoids dynamic memory allocations and thus can be called from
+  * contexts that do not allow allocating memory.
   */
- 
--void prep_compound_page(struct page *page, unsigned int order)
-+/*
-+ * Set up the metadata on head page and tail pages.
-+ * Caller must set PG_head before this.
-+ */
-+void __prep_compound_page(struct page *page, unsigned int order)
+-void kasan_record_aux_stack(void *addr)
++static void __kasan_record_aux_stack(void *addr, bool rcu_free)
  {
- 	int i;
- 	int nr_pages = 1 << order;
+ 	struct slab *slab = kasan_addr_to_slab(addr);
+ 	struct kmem_cache *cache;
+@@ -552,10 +555,22 @@ void kasan_record_aux_stack(void *addr)
+ 	if (!alloc_meta)
+ 		return;
  
--	__SetPageHead(page);
- 	for (i = 1; i < nr_pages; i++)
- 		prep_compound_tail(page + i, page, order);
- 
- 	prep_compound_head(page, order);
++	if (rcu_free)
++		alloc_meta->alloc_track.rcu_free = 1;
+ 	alloc_meta->aux_stack[1] = alloc_meta->aux_stack[0];
+ 	alloc_meta->aux_stack[0] = kasan_save_stack(0, 0);
  }
  
-+/*
-+ * PG_head is set non-atomically. It should be used when no one else can modify
-+ * @page's flags.
-+ */
-+void prep_compound_page(struct page *page, unsigned int order)
++void kasan_record_aux_stack(void *addr)
 +{
-+	__SetPageHead(page);
-+	__prep_compound_page(page, order);
++	__kasan_record_aux_stack(addr, false);
 +}
 +
- static inline void set_buddy_order(struct page *page, unsigned int order)
++void kasan_mark_rcu_free_pending(void *addr)
++{
++	__kasan_record_aux_stack(addr, true);
++}
++
+ void kasan_save_alloc_info(struct kmem_cache *cache, void *object, gfp_t flags)
  {
- 	set_page_private(page, order);
+ 	struct kasan_alloc_meta *alloc_meta;
+diff --git a/mm/kasan/kasan.h b/mm/kasan/kasan.h
+index fc9169a54766..43d608899544 100644
+--- a/mm/kasan/kasan.h
++++ b/mm/kasan/kasan.h
+@@ -191,7 +191,10 @@ static inline bool kasan_requires_meta(void)
+ #define KASAN_STACK_DEPTH 64
+ 
+ struct kasan_track {
+-	u32 pid;
++#define KASAN_PID_BITS const_ilog2(PID_MAX_LIMIT)
++	u32 pid:KASAN_PID_BITS;
++	u32 rcu_free:1;
++	u32 unused:32 - (KASAN_PID_BITS + 1);
+ 	depot_stack_handle_t stack;
+ #ifdef CONFIG_KASAN_EXTRA_INFO
+ 	u64 cpu:20;
+@@ -390,8 +393,37 @@ struct kasan_alloc_meta *kasan_get_alloc_meta(struct kmem_cache *cache,
+ struct kasan_free_meta *kasan_get_free_meta(struct kmem_cache *cache,
+ 						const void *object);
+ void kasan_init_object_meta(struct kmem_cache *cache, const void *object);
++
++static inline bool kasan_check_rcu_free(struct kmem_cache *cache,
++					const void *object,
++					bool after_rcu_delay)
++{
++	struct kasan_alloc_meta *alloc_meta;
++
++	alloc_meta = kasan_get_alloc_meta(cache, object);
++	if (!alloc_meta)
++		return false;
++
++	return alloc_meta->alloc_track.rcu_free != after_rcu_delay;
++}
++
++static inline void kasan_clear_rcu_free(struct kmem_cache *cache,
++					const void *object)
++{
++	struct kasan_alloc_meta *alloc_meta;
++
++	alloc_meta = kasan_get_alloc_meta(cache, object);
++	if (alloc_meta)
++		alloc_meta->alloc_track.rcu_free = 0;
++}
+ #else
+ static inline void kasan_init_object_meta(struct kmem_cache *cache, const void *object) { }
++static inline bool kasan_check_rcu_free(struct kmem_cache *cache, const void *object,
++					bool after_rcu_delay)
++{
++	return false;
++}
++static inline void kasan_clear_rcu_free(struct kmem_cache *cache, const void *object) { }
+ #endif
+ 
+ depot_stack_handle_t kasan_save_stack(gfp_t flags, depot_flags_t depot_flags);
+diff --git a/mm/slub.c b/mm/slub.c
+index 45e077c7526c..cbc51440b3d9 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -2722,7 +2722,7 @@ bool slab_free_hook(struct kmem_cache *s, void *x, bool init,
+ 	 * Give KASAN a chance to notice an invalid free operation before we
+ 	 * modify the object.
+ 	 */
+-	if (kasan_slab_pre_free(s, x))
++	if (kasan_slab_pre_free(s, x, after_rcu_delay))
+ 		return false;
+ 
+ #ifdef CONFIG_SLUB_RCU_DEBUG
+@@ -2738,7 +2738,7 @@ bool slab_free_hook(struct kmem_cache *s, void *x, bool init,
+ 			 * We have to do this manually because the rcu_head is
+ 			 * not located inside the object.
+ 			 */
+-			kasan_record_aux_stack(x);
++			kasan_mark_rcu_free_pending(x);
+ 
+ 			delayed_free->object = x;
+ 			call_rcu(&delayed_free->head, slab_free_after_rcu_debug);
+@@ -6298,6 +6298,12 @@ bool __kfree_rcu_sheaf(struct kmem_cache *s, void *obj, unsigned int free_flags)
+ 	}
+ 
+ do_free:
++	if (unlikely(kasan_slab_pre_free(s, obj, false))) {
++		local_unlock(&s->cpu_sheaves->lock);
++		goto out;
++	}
++
++	kasan_mark_rcu_free_pending(obj);
+ 
+ 	rcu_sheaf = pcs->rcu_free;
+ 
+@@ -6338,6 +6344,7 @@ bool __kfree_rcu_sheaf(struct kmem_cache *s, void *obj, unsigned int free_flags)
+ 	local_unlock(&s->cpu_sheaves->lock);
+ 
+ 	stat(s, FREE_RCU_SHEAF);
++out:
+ 	if (!IS_ENABLED(CONFIG_PREEMPT_RT))
+ 		lock_map_release(&kfree_rcu_sheaf_map);
+ 	return true;
+@@ -6971,7 +6978,7 @@ void kfree_nolock(const void *object)
+ 	 *  -> kfree_nolock() -> kasan_report_invalid_free() on the same CPU
+ 	 * is double buggy and deserves to deadlock.
+ 	 */
+-	if (kasan_slab_pre_free(s, x))
++	if (kasan_slab_pre_free(s, x, false))
+ 		return;
+ 	/*
+ 	 * memcg, kasan_slab_pre_free are done for 'x'.
 
