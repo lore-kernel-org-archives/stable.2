@@ -1,103 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796252850;
-	b=BBIG7gxghuBWVI1VUFGnT/5mGZ6l+MAiibJ6svJIvRdrj06pJcgm/D7PrulH5GlcXmqD
-	 b4JhU94PTFlKoTLSBmNxCB0+x3LhtAvdA8FTVo3jhf768ARpTCyc623ic0rN39EnJwAVj
-	 T/o+HJCCa9gin/TykFnS10JwPmbHBR1yduv+TPLcxUR3Hx8hIEOx+nVT1CmxqWEXAlgyi
-	 qd+jfVCllK48rVCBHO0q3QHAs881hfLwiT457qGsz+y7SiNdpCv9cRI6az+evgs821prI
-	 hxpgGaxksXmV1Kk/5QEYjYZto0DImp1o3/D1aRxN1evQyVEDraprx8UUziGdtmZKqGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796252850;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=UJI51nmFi8eZLJicZuJO+aaCMXYDMl80rgQPmHEat4M=;
-	b=s30NzKzcMlTRTxQysSh2VaNphenkFj+3Kv74f+nN1avjFJbwzTRN8KMYb0QJnJlcp29k
-	 ahNmTjdxhh+BYRvxgOauVqlodvZ6dcPcJsHVRir3Ag7wS4Cmr0PJQj3MS3Hyk2upSAFk9
-	 fKustI85ugf9R4VuS4R2l3fyivwK5ZwOavX5GcIzGcEkVUNqhNKZdgVgkiLQd5DtGoX3B
-	 THBtHCYe8oaSDSo8+2IFPssH++B1uO60AQo5n8ID16GRH0+gQwEL/3oXc2Rh032CQEzuj
-	 ppt9hKjfbFkXFQLF+3QgeGHYAJc8F/94iz5FcYdIufZCehWZLNrccL8Huj0ID/5PaaQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=mXA59Mt2;
-	arc=none smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796252988;
+	b=C48ZkUqG1ww/DXnHrKg6i9nn1KtOUc/YSJF2O+SWHcb0If7wGvPTMvpGzgajvuKJUqfO
+	 AGMtNGiMY+aFfQIrASTOkocisbmRUy+dj0YEArzbqHjtPRj3DQBL5fRhfGZk0WM1go22k
+	 hhd9XpbRO8GVynxHp64iXwpQyBUsD+coCiB8R0C43+Zan1MLDcrYAFOIG77o8qIzgr0oA
+	 xlGwysv0RvlARl7rFY2zt7jLrF9DyR2JarZfkj+boOQwoakzZ4LWybQcwAC4D73xPEIkj
+	 6CF/V6k8E/bQQ+mlA6BG3E+iJkfNhaZcLOGhm7ZxhOPJoxnN76MrwlDSTdeoZ8fP22A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796252988;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=R9i9zxQR1VHMLwY8/hXqcT8CWN5bWmrNRY8+bo+5Wzs=;
+	b=P008GWV6F70I0+1k96TiZfUdNuO22Kj0zt9JPdK0DllAYgD6p3Nic6R2H3JC4SUrtZxN
+	 kXQnKxEQHPpibCTvQ7IPXAFn1hhhrampDOnz7/Nklppe9eZ0CNr+4w520BRw8PikQ88LW
+	 kLfldzFHyGx3iPxI5HN/aPky+rvURqCYnl1LS1hc6WqdZYfQFywkIFi8CTOS+/hcfVMwB
+	 lNaLKwGXGqF288UTLe6bGLg4mjKWIG8UJj8dtIo1NGJzy6G9G7SCxFxgMqodwyoW62aiE
+	 eQ2wrNU54dxZnf13gERJvl5KJG8xX0u/UiiD1v1o1wJdrsTMk25KtdQQRdTWBT7xCwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EwdVaMi5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A1B606A32C
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 23:07:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A1B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59C99606A332;
+	Wed,  2 Dec 2026 23:09:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59C99606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=mXA59Mt2
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b503e2a87bso146907887b3.3
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 15:07:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796252849; x=1796857649; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UJI51nmFi8eZLJicZuJO+aaCMXYDMl80rgQPmHEat4M=;
-        b=mXA59Mt2y4Ll5BY9rKr0I/az7G0PcjJTRCqGf39gYONVTTu9KoRwtNqkAIrSVyXaMY
-         hARWr9ksNfDW98YVoEwwXZ/QJRlobBXg2ff4H8XqbAiLF2wJ0FnYOY0EOLf+VtsvJZ+D
-         fhhqc9Vq51HtpOInQWTZVZ9X83xlQFDmP7d9Q=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796252849; x=1796857649;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UJI51nmFi8eZLJicZuJO+aaCMXYDMl80rgQPmHEat4M=;
-        b=IaMbYvWhEKf2HSOk50EfUSlrhbo588/OP4NgRsbML/QQTLny6tcBGq641g91K6jU9i
-         8876GtxzY10WLTpzMT4b3WX75NGzwoPkk4PkoChQXQ4SPI4slylcdbkd+D98bsO6MzFx
-         OuIUtFh9WQsRrPbnzAruHu/plXCubFQJmC/vRL5MmGKRIXPfqvq+oDqbTTai9mssgFdc
-         wirwlRPAMzE+2fLgkguCXjo0Na5MQxdAS2eLqoboCOjG1YOBoKf7rzs2JB0g+Fdmqe/C
-         v62g7adDw4B82dSfhebnBHtfAehmUzg2yidFXW+802blvAjTaBMLdmg0NwIRc77Xx09L
-         +2nw==
-X-Forwarded-Encrypted: i=1; AL+hErGxPvkT5h7dH1t4VO43DvqgSnOoLpkNYHeHloz2l6XUlCLBlIJ/i2qTymajPLwcXlFgSf+/KgE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z++kZf2Y/Oac0rio7YE66H7GlO/KW0x3GYkaOAX1pHbPgyKwMQJ
-	dtxbnJSeKQzkH/Lz1PaEUstHMlPRxSuN5QjS+G9JnWjzIwhpAAWVDQslKynmhuDgdJI=
-X-Gm-Gg: AZFdTZcwJnwfRl+rxYszmizPVos397XCjFa1yKOHUTBjPJ90SbXZPpiqJWfY7bFWqBW
-	ZHHHEtp+OHUkBGRvWJh3KTjPQOyMetndMPw6gbj2E/PvPo6g1qaHYUpGKrLETAs0krt9PuRQrQY
-	ugzZEbZkRQl5Hm+VTzhrpVoU54umzU8KmT6RW5KIjzsOGetp9RpcepDTbib3PlMQ4N+iFQEnc1B
-	9cSGhbKEVfhM9aFOpI7GRItiAwYlzcJFXXuf5E3clawpclZHELY6HmgdACKkQK3spwff+8l8vF1
-	DfitV2x5vJQJIQ1aQFq0hbmrZ2im5RiQV8cx9hbFvwszccUKhS0EHwNGbj52ldp1vCMHg9L1UrZ
-	ekkBfUNyGhJtTf+5Kj6apSIWSdUFlLI1CRlqWdw0aAfSjUO+rjBrxDrrDpGNGuW0YtcZ6HZATAj
-	kJQVeiznkDmxNWcqDICJ5Qs8ATMfxVQmZFGlrIa5e+EaPicxOYEOOkBAS6tK1XJHY/zJULOnJWW
-	mtpjJDCVs4WEJX4j6yURmhEsosRu6/mH+wRMdpaDMkpdWWmNp7Tpw2cvkMCip9hsm0ZF2QfWFJF
-	UajcPOxfM/kISwtbFwi/1e/+jbknkCnx5RPhCVks+x/idPhzh9fKsLqu3JdEH9i9SoduiaLRtPY
-	2EmeZoSV+FkeZiXHPiJL+RgSdEXo6VUEj6x5zA7VMbqKqss136hejxpppbtmgcw1BuEx/Fhogv+
-	ncm4WeQ2SURZUx4MFrl2xKJ1ArE7V7+5KuOH779NDZYRjGgBsvbRpOKgbyysZ9ZSgjnk++8wT4d
-	BGP7UiDYN42IMOpHGxKahw=
-X-Received: by 2002:a05:690c:3749:b0:8b4:d6de:975a with SMTP id 00721157ae682-8b520442f78mr211323777b3.17.1796252849170;
-        Wed, 02 Dec 2026 15:07:29 -0800 (PST)
-Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b59a06f3e9sm71675557b3.25.2026.12.02.15.07.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 15:07:28 -0800 (PST)
-Date: Wed, 02 Dec 2026 15:07:25 -0800
-From: Chris Down <chris@chrisdown.name>
-To: Barry Song <baohua@kernel.org>
-Cc: bingfangguo@tencent.com, Andrew Morton <akpm@linux-foundation.org>,
-	Johannes Weiner <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
-	Kairui Song <kasong@tencent.com>, Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Yu Zhao <yuzhao@google.com>,
-	Bingfang Guo <bfguo@icloud.com>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] mm/mglru: skip oom killing for order != 0 allocs in
-	kswapd
-In-Reply-To: <CAGsJ_4z-UdXQg0LYqymEZdoHALPmAZC7eGcXbGad6f0sdjmkcw@mail.gmail.com>
-References: <20261125-fix-mglru-kswapd-age-v2-1-4cc37437af9b@tencent.com>
-	<CAGsJ_4z-UdXQg0LYqymEZdoHALPmAZC7eGcXbGad6f0sdjmkcw@mail.gmail.com>
-Message-ID: <axCkraL5KIE_1bl0@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EwdVaMi5
+Received: from pengutronix.de (unknown [IPv6:2a0e:1580:1000::2dff:fe0e:e982])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6B71F205BD6;
+	Thu, 03 Dec 2026 00:09:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796252982;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=R9i9zxQR1VHMLwY8/hXqcT8CWN5bWmrNRY8+bo+5Wzs=;
+	b=EwdVaMi5NNCVnp2TzddY2vZZcACNwZeT8lMUx9LlJHAb9axvPZiHQasdq7oyn2POYFrTNb
+	n3d5G6lRypoWz5R9lgR75as3FGfP2v6bpILJq0Hm3ykyV6wmD7Ifgv1sjHa6s4HrweYhwH
+	N/y8RI+cwPe5+MIeTZMs/tMwiPTqtuMPEP/75FxDkO9eHeysBAFoG7EXGaiVnAqq7T23mM
+	60bmUboshD8HgKM3Jjl7PflktDaEsSa0CbkWr2kJk7EVSW+KTh0IfVmH57fkbR+4+GUddf
+	rTI1Kw5KzjZCgP8lq8DHVd+ZXlr6aGwmaNOn4lY0fJveLsG1XjukIv5yOwUmzg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796252982;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=R9i9zxQR1VHMLwY8/hXqcT8CWN5bWmrNRY8+bo+5Wzs=;
+	b=LZffiEh1EV8gjXewhh92/1sUTJZ8YZtq+NSRPEwZlosv6o9C8oiFDItzGYh50QVEpv5VD+
+	EN0Ly98hBvXXYeAY8QocR4vPtIRPkFeDwph1cOJL0qycWhex1Oh2tpLZQoVoshQZdKGWA8
+	hhJ5R7ePYRccr0mjrmZlHcezI1RPyzp9LaKTArcANcZKFzAaQSUyW3L06gj3wxIVTsw8xm
+	a7Ix88FIiBidC+UF9djvcNYbt/O+Fn9buK9v0MRfvBEEcDKn23FZ+PU/DlWH6KYsUwmN55
+	DfaUigeXuq6OGlVpgTg/AZNG/gT/pu2Htf+KcAq3B8ZCqUD2HhrtkfT/04yymw==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796252982; a=rsa-sha256;
+	cv=none;
+	b=Y+zA2RDuAI4MNpjYx1LhS0X+DLAU/+4q/JK3qGq/xAAWFUlIZ6iO64/FekUH4H7jv0UARd
+	yMpP6nCfAp65kcw2IqFvGJl148Qrhq+ZN2XxnRQtOjypYtkf5fB5flMqU8C71Gpg4ygB0C
+	wN82rVAAfwPP+qHtaeuIzq4Gx6MFxWUAgl3G0UkBw0D70jDiEfn3Xdx8bq0/Rm6NVZh+D8
+	6BRDN1Nzx2Y+AdbCyuDwVdS1lRV9qb0LkVQ+dgZF37K4lSSqyAcw99AsaH5kJd6XWKpG5Q
+	zt3yew1TfIx/+s0/5eaRX5b1TriC8ZYNaaiYXHJpCwZb0kCYP2ymQY4JZTuF2g==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	linux-can@vger.kernel.org,
+	kernel@pengutronix.de,
+	=?UTF-8?q?Stefan=20G=C3=BCnther?= <stefangun@pm.me>,
+	stable@vger.kernel.org,
+	=?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH net-next 10/23] can: peak_usb: fix missing CAN_ERR_FLAG when reporting error counters
+Date: Thu,  3 Dec 2026 00:04:35 +0100
+Message-ID: <20261202230853.2665144-11-mkl@pengutronix.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202230853.2665144-1-mkl@pengutronix.de>
+References: <20261202230853.2665144-1-mkl@pengutronix.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,30 +96,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Barry, Bingfang,
+From: Stefan Günther <stefangun@pm.me>
 
-Barry Song writes:
->I'm not really convinced this is the correct fix. It seems to work
->around an issue with min_ttl for higher-order allocations, but it
->doesn't appear to address the root cause.
+When the device reports error counters, the driver incorrectly uses an
+assignment (=) instead of a bitwise OR (|=) for CAN_ERR_CNT. This wipes
+out the CAN_ERR_FLAG and CAN_ERR_CRTL flags, causing the error frame to
+be sent to userspace as a regular CAN frame with ID 0x200.
 
-Hmm... the over-reclaim for high-order wakeups does need fixing, but I
-think the OOM kills are a separate regression and should be fixed on their
-own. Before 30d77b7eef01 ("mm/mglru: fix ineffective protection
-calculation"), lru_gen_age_node() returned early for any non-zero
-sc->order, with a comment saying that this was to exclude
-compaction-induced reclaim.
+Fix this by using a bitwise OR to preserve the flags.
 
-That commit needed the memcg walk to always run for
-mem_cgroup_calculate_protection(), so the early return was dropped and the
-order check went with it. Its changelog only talks about the DEF_PRIORITY
-part, so it looks like the order check was lost by accident.
-should_abort_scan() still has the same check with the same comment.
+Signed-off-by: Stefan Günther <stefangun@pm.me>
+Cc: stable@vger.kernel.org
+Fixes: 3e5c291c7942 ("can: add CAN_ERR_CNT flag to notify availability of error counter")
+Signed-off-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
+Link: https://patch.msgid.link/20261126-canfd_check_channel_idx-v9-1-abe0099b4585@peak-system.fr
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+---
+ drivers/net/can/usb/peak_usb/pcan_usb.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Thanks!
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
+index 8fd058c32856..785224e00c4e 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
+@@ -526,7 +526,7 @@ static int pcan_usb_decode_error(struct pcan_usb_msg_context *mc, u8 n,
+ 			/* Supply TX/RX error counters in case of
+ 			 * controller error.
+ 			 */
+-			cf->can_id = CAN_ERR_CNT;
++			cf->can_id |= CAN_ERR_CNT;
+ 			cf->data[6] = mc->pdev->bec.txerr;
+ 			cf->data[7] = mc->pdev->bec.rxerr;
+ 		}
+-- 
+2.53.0
 
-Chris
