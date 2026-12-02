@@ -1,87 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226174;
-	b=3JHZmtfTf3vqkBELhSE70i/z17p5XtA5n4ejr3XyvjS77YAfPgbqCkra6L4VbTiYvKnI
-	 s5r+P2SgHwxLqTsVBuEJfSVvmgBhvWzdXlhdww1Mj/cFTGMhGyWNTIFy1Q39J7XSXp17c
-	 SAn0ESynd98ONrrwQ6NveD1L0eyQn2xQ98oZVcRcdWsUTQW8iKyIXhn6sjX9h+lTOhG9U
-	 uchfW3rrC7PY5WUMscX1B0jwa5UpHiOqAlziOf/W85V56R5vRxY/KY8ho6hNEx+Ih/3MS
-	 MnosMCPtMz+6TLhGEEzeRi+TtV2il2QZsm45AbaOTbuEnzWCDGNwltJe7RBzO+5vT8g==
+	t=1796226313;
+	b=Jk15sDyeuz3lYNIx1ITjbIpmX7wwr1RcO7Io1NJTgRi2ujDyRmvf5MOp8LrghbCfQMQC
+	 3vtE8zUI/hcWKH5+fXAp5HZKQWxv+9hNipEjekAfJydxHqNMb7w8ucRww/aqB/1PeQKua
+	 1TtWIHp0DSnM0g5ITywXU0wkkdMzDoUOloN+pR/TOuvhl5NZMiaPtHBrxdgPvxRL0ejgh
+	 2F6UGnETCIEyUjqBxBI3WCaaMqG3rWvUf/rHZTr2IvQWAEG7lB+J1DoM2kxPHbdPUwFvn
+	 UOCbIxRdPacPT4A7JC48jguqMKAmdoovh3RvAU1WcevKo0UsrL/BHwfk2BbxmY6Ge/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226313;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=eg1H3GkEBtflM363nV04vmcE9ccrM2CzFXrJtVbreco=;
-	b=SogntrtG+iXV9REzGWlAi8C5S0uzM7zOEIfWrzG2VyZPSkiYLZDGS77SUBzAIREn7H6P
-	 8WScjC7cVKfnfWc4cSTxiI09rByumSEXJ0p/kQheCGK1VCQHQo6KhJB1gTgkbuk6CCESo
-	 0ZRJfLwjLnZEr2Mw3pQtktu4vW9S8OUPZzgK1U+agyb4FHVC22WUkhPtc5kMPBYxmFBtP
-	 n62yM4gn4jN1wq2em5HCPtlssL5XqBa9j1JcAPcQzsSjnXlPoWGIGOI1MsO14eIN0x9PZ
-	 57FljvVQSR/Be2DjeJcI0P1Sx1PQN8S5DNxxrWqN/Yx3BWlSJgygvxfiOizm4ZR7w1A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CuSCp603ILAz2EnAZr0MF0iImhyiTaC0VHGsEcQbl9A=;
+	b=Fp1gSVIeVUVLHZyFPuskCfEsR5XlQcy0gXYq0TZ0gRhVxykaBPTcAXdxnaFoDrTbSHVZ
+	 PZiQOcUEUyuMH2Lrplin/k2yNbT0kdkNzUB3YFWbw2+fPhd3LVi5rCSeM6pW9f7TPZP7L
+	 hWWPYauCWFIFQCaWZ4OjK4iijlLn6bLzJIw+AjxJGxjTeAncw6zyG5T3rmLS9Pr244/6q
+	 cyCUv2Zxq86u5rwqEJF9nGg5vsPWG2Ibdl4KDGU+8Vu/JLx5bDPl+6TXb71C229LHHhZn
+	 CdEub1BL7Xz5/zBm7MePJHqkfD/94jgg8hPKyawn4GhK65rv/5dUncZmpHMhS68slQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CF9E0VQt;
-	arc=none smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wH4QMuBg;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E15606A332
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:42:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E15606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAA04606A323
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:45:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAA04606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CF9E0VQt
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3adfe7a31dfso9326091fa.3
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 07:42:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wH4QMuBg
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3869f03af6aso12538360eec.1
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 07:45:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796226172; x=1796830972; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=eg1H3GkEBtflM363nV04vmcE9ccrM2CzFXrJtVbreco=;
-        b=CF9E0VQtuvblmWhdqk/mYCKeXffZtI+byzWsO8S16bkN++/ZLqQGUCktwDl4OiCGSB
-         iopov+axkWtd9bPvLqwWE+cyURqe+pRE53Ff53RCfOmvepnA/FbIOm4OPJ1CGOoh1GGh
-         ifPME5HiWFfgt6O9Y0gTa+/jRM2t4JZOh7jhq8H12FMqY/HrLvLZGbWKHGx3kViFz9ld
-         Yavd1WBAJXCLDmpCmEYHVjXpKTi7WxbY8IUq6/Kit4kLGFEoNTMEFJ+Jam8Onqnlx9eP
-         Dwv3Tt+HqKFomQHLBYIepsSAO6AOqaVhvMCcMu8uJN2CDAu2OnU86cy16T38d6V5t3nO
-         Vv9A==
+        d=gmail.com; s=20260707; t=1796226312; x=1796831112; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CuSCp603ILAz2EnAZr0MF0iImhyiTaC0VHGsEcQbl9A=;
+        b=wH4QMuBg/Y8QlSfcNysR8Ms+i0tZyv1tAzMmD1PHnLC+QDqKiWzcca/LmBjjdXpUB1
+         K4mEkrX23Tg0PJoVPu9h5UvcMHc1UDuYXN3r/HOqVt1uDwzm9zwc11zu155Rg00o9vZY
+         JaIKTLwA0eDRA+6iZ/1mfEOvDyr95DdzzWlKw76VaPzVg/inro08GYwEbS4d4Ztr3tsu
+         BfBgKOTOyBkIWJavjZXAC4bqTV77i3jHl+Su3GfoACBRoSSxx+uLPnZgjbXTQK+QS6iD
+         6EO8dUtPnU7mPqg8CMjTTS4i6mk8ZiWgk7037GRhwodHQ7WLg5SUMmEqRWplYx9oBTw4
+         xyXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796226172; x=1796830972;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eg1H3GkEBtflM363nV04vmcE9ccrM2CzFXrJtVbreco=;
-        b=CfGp77QedbFhbWy9GpyqLHwVDiPyQBEsRfix3jGnsEoDs1AUxrzauTdlTjC3G6FHdf
-         3uaHQ89X6CESEloHezXQMnx5QvWtucJzc9JhOjg83KFNGB4o1l6lMUtlwrYimQShxIMa
-         X9rUkTNK1JZ9ozcbjAaQtQ718cjAY+Hb5grzWIWFdWFuvsHeduGITM/ue7vV4GDl6/oG
-         TPNesiS4uK5Eqh+ikL6FhAgeFRWznr3QdxlyCmLtYbUC4o43d1e9L764cVSs63Lbepmj
-         ck5oDT2un6oO857QkNvzSuT73CkkEwh94kQI1erbHL5EsLOQHuWyUkGJZtiXT4YVpTQ+
-         RoBQ==
-X-Forwarded-Encrypted: i=1; AL+hErHMGAPyzyoTwlqzHvNmPOnKldgxxFNLnIND0ccw+MhiKRhqbAOZBIGSrdCdCej2kE5MaEBjG4U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8WosUY1rs0rF4aZVlIEgTFxrUm3jWxwbYOdtyGT27rSWH71LdO
-	DjcF6fFw5PzXZQF67g9SZOc9XZo+/oM+0Nvj4QABGF382Gkg9gildcoVGnI84zzzpnA=
-X-Gm-Gg: AZFdTZeh2Cde3c16sFrIoPqmUtHS3OinSpJbinxID7y8ULfSHrUrvtBm0R4DYHsQ51K
-	8zG5hn/TfxGSydzu6fUsrIT5XaFEkwF7lTiv99MVGOP6Lmv5msdEMaPO2OBHgkbCQloVZBFHjka
-	0WhbjWE4WJimFq+1DRQ3EvjCviw0E791pp2SNx8F4asi2OSRD2LXvFB4t44X+U0aStlcs3Rbo5q
-	y/VDHNCAKOJ12/EXyL3MB2UD+4rjD9d1LanFIpfrIWuxcPrzNk9sE1bmJvrzlYYEjBro5KYld86
-	BetY9RrPn9irurXmSc6dIaNeONSpuTFAhunep5tve+CEe5v7bqWT+x2q1lKyFfJ/ImSAye5W8Xm
-	VKU9wPycmp8zGDvyJBHDvFJVNaNkFM95r+WsMARo4nnxlIsOSWK3UIG3jEr3BdMbD4pLpkH2Jqb
-	G3x4Y+Oydy6zRoamLG3uItqXqM4jJXClHCJ0WAU2YLwXxcvhuLGVlkHn7l6fnIXt+Mb5D/RLwls
-	BVgr7QlA0GKuqYKOZVdBgTR6HNzjLPEdAtn03Gvd/sxe0xZaO2gw2clAaOmlAPNeCagCOxdbLM+
-	eMUFUIwJECkK6LDVtCzEgut0F/kQLiTTPQHV5S/nUu8BR+LVsfbV+4qA06ObbKsRT6gcSKBA3gi
-	C2PF3XA==
-X-Received: by 2002:a05:6512:304a:b0:5c1:57b9:90d3 with SMTP id 2adb3069b0e04-5c1bc6d29ffmr14201863e87.1.1796226172357;
-        Wed, 02 Dec 2026 07:42:52 -0800 (PST)
-Received: from [192.168.1.100] (91-159-24-186.elisa-laajakaista.fi. [91.159.24.186])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcff98c6sm10143364e87.25.2026.12.02.07.42.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 07:42:52 -0800 (PST)
-Message-ID: <df172aa2-a414-4648-8ffd-bb3dbc63bf5c@linaro.org>
-Date: Wed, 2 Dec 2026 17:42:12 +0200
+        d=1e100.net; s=20260707; t=1796226312; x=1796831112;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CuSCp603ILAz2EnAZr0MF0iImhyiTaC0VHGsEcQbl9A=;
+        b=c5zUw7qQ6D0GL7pCOs6adHPj3KDiegbjFYTUIx1hehj9qa63zRqeFzMACyMTcT+sjx
+         4uU7JPSWQ6JbtSsGlNcZ75sNgz+TSiDHujHrlZbkSNz4eZ9zUSqEJ1kJ21XEUz5aurHq
+         0NTBuUnoB+lZyUgPRDvSUpOLz/aXcCR2+/XaQaBead/RcPwvRmIti03NWp8B99Lqvd4e
+         4IPpVqN82njriL6LaTrCj2hrgLXYbRtm/OeDznyFfNIUUQh+y98jAP0QriHY+qbMG4ga
+         5NoNwOmVmqrkrjwV1AvtQqlrQL32F/k64a+3DLEcyQtfUvJU5hDnLJNeJ72Ayyh1hP8W
+         U5Cg==
+X-Gm-Message-State: APuU4Z+MTq7v9JsZ0LrNcYM3pQMzLhQC8gc1Ii0R9HU3qTAigDl2a+eQ
+	lCTjktGiYW0qEL7vdcNbY2AxIdHjaloi3JzFUqiwd2mP8cWN6N7IxXDiQYLY4TnN
+X-Gm-Gg: AZFdTZcKvHpiLCMrrzHfWiu6abiYsB1jTOhYztXgoTzpvUpQ886nKJT/D4FEbQQv/no
+	Xhu6ox88lqFZ2I3heylt9P3CDyvlXFDfVS/19UJkcWuZzkwxlBNOaZ3+Jeu9dCIyhxFf0EJUkKV
+	JZB3/ZdiC5sSdLXe9Hn3Aj1y+hjEzOKWWqcwCQJbgfka7h1oBy+MoVlls8EuYWkpRFXse4KimJF
+	EhLUT7arKU0JKSvnDqwJLCET5GP4yt2Hsm/ctJjiSZYrApm9zHYM1hCr2Z9Y6PHoV4tSYqTsx4t
+	kxrk6wYER0Bl7SxPbxl9HNA9fGBnIs3fuJRM4E4RE/Xch7oc1tUB8jkp03mlaTgsCmNCVkNZJ0S
+	lwNNxL74fFZqClYGdCAeWkgaO7KDqTAL1xl3FV0RbWaF4zFvDmyL2fhN3iVfGxPyTvfhkcVJPku
+	W/rcjbiEB36MMxeQj2r37A8Nwy/zoo7dd7cjQghNxroWLJoHumRbXo0iPujZwPXW16AvkujQ+KQ
+	TgUU83nXmc8B+q3UNpkjxxkw0F+jxHGWhzHoDri/n8L7iQqYnGYdi2cr3ZjkOr3PnhCk73uN9y+
+	99t2hVjp9pTA/sajzLUuqf/XNi49voRsA7uY
+X-Received: by 2002:a05:7301:3c0b:b0:386:d466:51f1 with SMTP id 5a478bee46e88-386db4e2b51mr31532652eec.4.1796226311481;
+        Wed, 02 Dec 2026 07:45:11 -0800 (PST)
+Received: from rigel.home.arpa ([203.206.255.89])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm42946113eec.12.2026.12.02.07.45.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:45:11 -0800 (PST)
+From: Kent Gibson <warthog618@gmail.com>
+To: stable@vger.kernel.org
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Kent Gibson <warthog618@gmail.com>
+Subject: [PATCH 7.3.y] gpiolib: don't overwrite the entire flags field in gpiod_free_commit()
+Date: Wed,  2 Dec 2026 23:45:02 +0800
+Message-ID: <20261202154502.212029-1-warthog618@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <2026120233-apron-masculine-33d6@gregkh>
+References: <2026120233-apron-masculine-33d6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,57 +96,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] scsi: core: Clear cmd->flags for terminal queuing
- error
-To: John Garry <john.garry@linux.dev>, Bart Van Assche <bvanassche@acm.org>,
- James.Bottomley@HansenPartnership.com, mkp@kernel.org
-Cc: linux-scsi@vger.kernel.org, stable@vger.kernel.org
-References: <20261130075402.113855-1-john.garry@linux.dev>
-From: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-In-Reply-To: <20261130075402.113855-1-john.garry@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 11/30/26 09:54, John Garry wrote:
-> If a request can't be queued in scsi_queue_rq(), then we error out with
-> a blk_status_t code. Such a scenario may be the scsi_device has its
-> transport offline.
-> 
-> For BLK_STS_RESOURCE or BLK_STS_DEV_RESOURCE, the request may be requeued
-> in the block layer. For other errors, the block layer ends the request and
-> so we won't see it again (until recycled).
-> 
-> Normally when a request completes scmd->flags is cleared in
-> scsi_end_request().
-> 
-> However for the error scenario mentioned above, scsi_end_request() is
-> not called and so scmd->flags is not cleared. As such, when the request
-> is recycled we see the old value in scmd->flags.
-> 
-> Fix this issue by clearing scmd->flags in the error scenario mentioned by
-> calling scsi_cleanup_rq().
-> 
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-It's even a better fix than my change sent earlier today:
+Use set_mask_bits() to clear all request-related flags in one go
+instead of risking racing with concurrent users and overwriting any
+changes they could have done between READ_ONCE() and WRITE_ONCE().
 
-* https://lore.kernel.org/linux-scsi/20261202140713.1614683-2-vladimir.zapolskiy@linaro.org
+Cc: stable@vger.kernel.org
+Fixes: 35b545332b80 ("gpio: remove gpio_lock")
+Reviewed-by: Kent Gibson <warthog618@gmail.com>
+Link: https://patch.msgid.link/20261110-gpio-desc-flags-atomic-v3-4-2f463bce8086@oss.qualcomm.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+(cherry picked from commit 63d7aedf6add8a24415af4c010588f63fa7296ab)
+Signed-off-by: Kent Gibson <warthog618@gmail.com>
+---
+ drivers/gpio/gpiolib.c | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-> Fixes: 54bebe46871d ("scsi: core: Clear flags for scsi_cmnd that did not complete")
-> Cc: stable@vger.kernel.org # v6.1+
-
-The only discrepancy I see is the mismatch between v6.1+ and commit
-54bebe46871d, which landed into v6.2.
-
-I've also noticed that there was a relevant discussion about it at
-v2/v3 times, anyway it might be better to specify commit 4abafdc4360d
-("block: remove the initialize_rq_fn blk_mq_ops method") from v5.16.
-
-> Signed-off-by: John Garry <john.garry@linux.dev>
-
-Tested-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-Reviewed-by: Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>
-
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index a16a787c58cb..7587c4a8844b 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -2687,23 +2687,23 @@ void gpiod_free_commit(struct gpio_desc *desc)
+ 		if (guard.gc->free)
+ 			guard.gc->free(guard.gc, gpiod_hwgpio(desc));
+ 
+-		clear_bit(GPIOD_FLAG_ACTIVE_LOW, &flags);
+-		clear_bit(GPIOD_FLAG_REQUESTED, &flags);
+-		clear_bit(GPIOD_FLAG_OPEN_DRAIN, &flags);
+-		clear_bit(GPIOD_FLAG_OPEN_SOURCE, &flags);
+-		clear_bit(GPIOD_FLAG_PULL_UP, &flags);
+-		clear_bit(GPIOD_FLAG_PULL_DOWN, &flags);
+-		clear_bit(GPIOD_FLAG_BIAS_DISABLE, &flags);
+-		clear_bit(GPIOD_FLAG_EDGE_RISING, &flags);
+-		clear_bit(GPIOD_FLAG_EDGE_FALLING, &flags);
+-		clear_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &flags);
+-		clear_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &flags);
+-		clear_bit(GPIOD_FLAG_IS_HOGGED, &flags);
+ #ifdef CONFIG_OF_DYNAMIC
+ 		WRITE_ONCE(desc->hog, NULL);
+ #endif
+ 		desc_set_label(desc, NULL);
+-		WRITE_ONCE(desc->flags, flags);
++		set_mask_bits(&desc->flags,
++			      BIT(GPIOD_FLAG_ACTIVE_LOW) |
++			      BIT(GPIOD_FLAG_REQUESTED) |
++			      BIT(GPIOD_FLAG_OPEN_DRAIN) |
++			      BIT(GPIOD_FLAG_OPEN_SOURCE) |
++			      BIT(GPIOD_FLAG_PULL_UP) |
++			      BIT(GPIOD_FLAG_PULL_DOWN) |
++			      BIT(GPIOD_FLAG_BIAS_DISABLE) |
++			      BIT(GPIOD_FLAG_EDGE_RISING) |
++			      BIT(GPIOD_FLAG_EDGE_FALLING) |
++			      BIT(GPIOD_FLAG_EVENT_CLOCK_REALTIME) |
++			      BIT(GPIOD_FLAG_EVENT_CLOCK_HTE) |
++			      BIT(GPIOD_FLAG_IS_HOGGED), 0);
+ #ifdef CONFIG_GPIO_CDEV
+ 		WRITE_ONCE(desc->debounce_period_us, 0);
+ #endif
 -- 
-Best wishes,
-Vladimir
+2.56.1
+
