@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796173237;
-	b=B9EYe1nF7wO017LShdcHK0r/OvSsLf4dYaKzPdFsMe9RTdbXUIztFUbhRIpaiTu4T7z2
-	 Llk/zcvVGnpJjhJ3/LlYDlk7GeVqZlc4yVC33eG1x3eJoW7JIEvj9HzH3KvNMEsFBHEpE
-	 DrCZst6YW9DFqadY/T2xV8PEQP4DI9ye7Ia15g9VKsdVHmLHTP74SOvofnI/T7t86J8vt
-	 mxlQNqiNjmkAQW2ZuC9LxIODAYXx00W5eJfDIZ/7pNT5dRU8CdS9dwJzrvMrloBXEaz2/
-	 bcebmt6DQfgJfxj9/ChLUycGD9NP0Fq1jqnsJMWUAccmxfZWHGxjZkGkRVD/2zYrm2Q==
+	t=1796173411;
+	b=4MLKAMPRf4N4a3T64bjWz4l8UMMXXmG+RC3N+g2Q0ONwpjiMd0lCINobtooTQSGoGFkf
+	 jTjDMHPYyg3gHs7oMR7+R7eIAIz1ZCu3dwp65GdABiBLieN6hxydNSm7BLerE7H12QX0g
+	 SYTG/T/HF8CEyGG06YaYIJsJWUMV9W7/kenMqdB0PQqLYWQAEJgW8QiPPODH1woMyRhhn
+	 ZsSfbq/cPKtM1dHISnqw5qj5C3VZYLxirrDO0HQ54A4BI0/802wK3e7fbfmOQFq4OdWkl
+	 zqBMhFwJxoJRIkU/pPd8CPVZ3egmN9VnusBfdRnXXAOQ3Ts37RYQsqUoNnCAadDpeDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796173411;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:Date:
-	 Message-Id:Cc:Subject:From:To:In-Reply-To:References:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=vKyUNmaglNBDmPnxYRLoaVhnFUjA39VVWNMZDXWxWuI=;
-	b=fSztQwsKTevlp4xo1Nj6qu1jg3nxMjEropVVdJFMU6AfUD8ZdA0iCZSUcDvmKL+c6e/Q
-	 uX0jiDMCbwPVKKtF9laq4ivP1xIN46FwLQnVA2WExOdYqBu5j15ixbcXlqC1eJsU28mJP
-	 MMTO/IP3FIB2mVTKXXAK4c2M364PVfUgRWYgYGB/umH+XO6o49eMQgxO3jtEfSlHoc7+h
-	 oiNn3rZjVsh4VUu5TRQv1v55S4lGMdTGMf0DXmITF8XdYzl5kMCNMpnlgUHxNU+4pNzlI
-	 hgWP2l8HR/9xDAn00TMVWl9TSfPin/adHczf29SvH/0QLkyo1FmCbiFExZ0rhwr0lqA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=KMOU2lzMNI2g5zAMPM+Nb8bKsMRpkg2NGo/aXjHEGx8=;
+	b=vDrgnIkfiGZ2OLUKc693zlrSeHcR+XDBeB4w76PJ5gtkUaN9sJmOl6iaHQ1rHDS0Ksmv
+	 SlNHreD8d9nW+3w9zJaGb/nepi5wV7TR5/qh04buGYlz+ot+72RKP2eAoZZIr/0xuK9yY
+	 OIUSTjk43PrM3yLJPKGTUTlNevNYXu187+fAUt03jlviT/YBN+wSZbyc/piUkoDGDIeKi
+	 pQKUXY80It8g6CxMeyUX5nxeIRtzmGedWElkksm10552dAN3ySqzRhkmKxtQNcA46Sf92
+	 CA1jHZN/qtiHKVjBmBt4LB/2rG1iGDlgLarQEzZPVfDH4WYbrbX100sBvoNs9UszyXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=btfuIHn6;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f5isAuhi;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32B8C606A325
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 01:00:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32B8C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF238606A33C
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 01:03:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF238606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=btfuIHn6
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso6132878a91.2
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 17:00:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f5isAuhi
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386ad819860so8975565eec.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 17:03:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796173236; x=1796778036; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vKyUNmaglNBDmPnxYRLoaVhnFUjA39VVWNMZDXWxWuI=;
-        b=btfuIHn6FFLAeM8PXBZZYv7uhDkoo5W01Spya9vhvpW7z10w1Tvb1xiwJzgWBQm2LB
-         h8uDM8Hq+21rW/szs7P4Ea51N/dn7M1EwimTIkR9BPpzgifi8JcQwQD1X9UP32CJKQ8B
-         uCE+f3OGqUIp1IvDOBN9bP6BH+RtDzWlT5WaG66dq+KMD/HiDsWUZ7InIOGANrPnP6B4
-         uSWRVM3ENVVXpH6uP3K897fOCBbGL5vlB13578bMVHf5Z+LYxNpscVKV7PAqIKy+3z1x
-         nPCDHC3QBLAwyCfxblfR+dVKf6VJp28d2129p8Kbs2KgcXcHEYqtZhEA5nCMWWkAgQXV
-         Xr7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796173236; x=1796778036;
-        h=mime-version:content-transfer-encoding:references:in-reply-to:to
-         :from:subject:cc:message-id:date:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796173410; x=1796778210; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vKyUNmaglNBDmPnxYRLoaVhnFUjA39VVWNMZDXWxWuI=;
-        b=y8Wc5fSehcM1R3J70vATrdUwInm/QKBIWAb92018kdYAjPTfsTgd69Afr0JQhx0ri+
-         GekySTWBsPFwfu2GagjJ/tNL9zHvEH8TTQznzYhoWtmf3woXr0TaRx63YcxBGoYm6BOD
-         SQ3HrT9fKaDESYmNVQVraDIZ/ENCyRvXqgTbf/W1xAF6mQIWoenbcYZ+tgo8qbAXUer+
-         GkwBNAVLFlLGDwGyYyiPieXjssMxKdMkp88JFD8BAT2LqUcN3Se3OQ2flpT/gelV+8pg
-         wFifGUy4jhGMr1hZKhY0UrqT/D/EHKVDEtCWGG542wD2dSO9RWmrNJydYlG5z6fHA9HR
-         k+JQ==
-X-Gm-Message-State: APuU4Z9EyXLoeu9fK4fpy6MNGY7pIQDzfdfH96SmXMvvwceOGqrAKprE
-	tLzY98txfrbWdWV1+5S1qnLgZucm+oWmkJrNhqS/AYND0Q2kMiEkayf0
-X-Gm-Gg: AZFdTZdZKYOyjr+GQKGsizaP/xoXjrZfHcVpdkgJzN+v49Oqi8t/3P9HMZo3PLr6ywp
-	QsoeRGGz4Efl1wkHKYQbv0EMCXZ/mk/HOA4aEq9SsDtnP7f6pF79JZ03I2Z4yDdTgH862nQLu0R
-	4iK8UVmqsnetGHkI+3vgqocwd+kf1wSS+EdgFQOXNGzty3q6LhXEMN2Jv7TS+TMQIJyAU2pCXLN
-	jZDlBmQtNYUdshqmseFylcLJKFLMXDBxd7HqQwA3oJJmJSpSVA8LBhVd4meEjKHtrbkYHtJh/3y
-	+rRnTr136ZdkqeyKxhIOU3aTUrpAOPEnzBSiD+0LGlvzXsTDDttTu4Hyu+bM+9NiO6zADuMMtjz
-	/+ndYFCyZPDc1jmO+8KYlGnSbkzJzljrPmbJIediFM/9AMnfqOYgeROkwl31OmHMgfclB8VMoF6
-	FhFU11FoJ/QkGcaZsMjaGok8+w+Rm5O2aK/GemOHDCXx3wH0p4azZaCGbSrw0j4LnzLUc2LF7nd
-	f9CNzc1irbBtvIXHdozUvb+PHLt2xcHpI8+Ve4Cdtk1nB8YnDyTdS974CniUNfZELo/iWtQSLYI
-	D0cNVLUe848VqkUvUG0nWAPJ0KzdTKORBBLM2aIh+BQ18MI5t5hxrzzUc53qCBhb87patPTwv09
-	VknwS2rn3WwWGgl9TcGbSVRBehewIR/xz7w==
-X-Received: by 2002:a17:90b:3f0f:b0:3a0:b312:1fbe with SMTP id 98e67ed59e1d1-3b41c9006d4mr54295752a91.23.1796173235997;
-        Tue, 01 Dec 2026 17:00:35 -0800 (PST)
-Received: from localhost ([153.61.198.240])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b7d36bcsm27026545a91.3.2026.12.01.17.00.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 17:00:35 -0800 (PST)
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 01:00:35 +0000
-Message-Id: <DN9U9SW75S1I.2VWPZ7BD0SWM4@gmail.com>
-Cc: <stable@vger.kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, "Ingo Molnar" <mingo@kernel.org>,
- "Andrii Nakryiko" <andrii@kernel.org>, "Daniel Borkmann"
- <daniel@iogearbox.net>, <linux-mm@kvack.org>, <bpf@vger.kernel.org>,
- "Sashiko" <sashiko-bot@kernel.org>
-Subject: Re: [PATCH] mm/maccess: Check nmi_uaccess_okay() in user nofault
- helpers
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-To: "James Houghton" <jthoughton@google.com>, "David Hildenbrand"
- <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Andrew Morton"
- <akpm@linux-foundation.org>
-In-Reply-To: <20261201211926.3463573-1-jthoughton@google.com>
-References: <20261201211926.3463573-1-jthoughton@google.com>
-Content-Transfer-Encoding: 8bit
+        bh=KMOU2lzMNI2g5zAMPM+Nb8bKsMRpkg2NGo/aXjHEGx8=;
+        b=f5isAuhio3/fgnu6tqXRFlB280RG8cWNu/JLBXIajoYxHPglbuRRZIVbfJO7QnAzED
+         P7P3xp61+2dADRBTt7wc89EwfCsBVatkHeEe9FAA1subYGnLBRl/1SEVvWGGKXirOD2g
+         zO6Ip/3giG/UJwI1D3G/KKdxUav1RzvAxxWWWKRzm0rvNfaX87qQaSaAboNXs+g/SQz4
+         86GkmFsZtNZM4ikH14p20QwrGQh0KOfoRFnbmVXopNCzRE2U0ackhxosWdYuQe8JjZZG
+         xyUS4seu3k3S96PCJ81QoCl2QNrGXGoPrSVLgaFqadqB63P/If55hB0oBcyFepaEElYq
+         DA6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796173410; x=1796778210;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KMOU2lzMNI2g5zAMPM+Nb8bKsMRpkg2NGo/aXjHEGx8=;
+        b=Som/GKpSLxSbyrly8Nt/l++cNn5daSkohcQyag8tmGZBA4/nQxyettZMIAfvNyIq/c
+         qhPScy5/6PLIdZqRMO98nfTaciJxLBwOcOU3tUYGg2uQ7tuwuN4mQi5OHERwRZbCnpC+
+         ttpSd64xdSf+5pOxSe4UemcZqwagiQdLugMubSpcYvi7peC4qRqdqp3xaeNBGmMq5P37
+         YWvyjkxuXtlKAvJRajlyBcsIMhiwgZ/jHZqWfUiVc6Q5WDC1+2mRObtFk+Gd+sXAfR4+
+         8WN7nDqi+AS32eVI4RMNvGm8dZbSQ7CR6McaG3N5RDCMIcZIz8Qc36jugTBcKoWPknZC
+         bJPQ==
+X-Forwarded-Encrypted: i=1; AL+hErEB4NmedFg5dJFkL85us4eitdhMGNYyuDB6kWKe1ZotNGi3puPkmn1OxDSDpLhHhIaMlksuhgw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9kSt7nfDORy9YHp99YyZJYSq8ugXQYXoimeKSc8VHdbXWbq+v1
+	YlkHMIFuXPBV5tGhGqkHAbSG3T5QfuqIFiCtxB14nP6xQM01Fu6nLnMcOWJQ/EVt/aMFKVogWuJ
+	Waw==
+X-Received: from dycmq19.prod.google.com ([2002:a05:7301:793:b0:384:98fd:1945])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:87d3:20b0:382:8358:9e03
+ with SMTP id 5a478bee46e88-3856ef457c4mr41818292eec.17.1796173409482; Tue, 01
+ Dec 2026 17:03:29 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:59:24 +0000
+In-Reply-To: <awgUBa_9VrhDahUt@jlelli-thinkpadt14gen4.remote.csb>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,11 +78,35 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <awgUBa_9VrhDahUt@jlelli-thinkpadt14gen4.remote.csb>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202005924.3487311-1-elkin@google.com>
+Subject: Re: [PATCH] sched/core: Avoid atomic cpuset_lock() in __sched_setscheduler()
+From: Elkin Cruz <elkin@google.com>
+To: Juri Lelli <juri.lelli@redhat.com>
+Cc: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
+	stable@vger.kernel.org, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 01, 2026 at 01:19 PM James Houghton <jthoughton@google.com> wrote:
-> Unlike copy_from_user_nofault(), which checks nmi_uaccess_okay() before
-> accessing user memory, copy_to_user_nofault(), strncpy_from_user_nofault(),
-> and strnlen_user_nofault() do not.
+On 2026-11-26, Juri Lelli wrote:
+> Hello,
+>
+>
+> Thanks for this, but I believe Mathieu's patch takes care of it already?
+>
+> https://lore.kernel.org/lkml/9194486f15bb0cb36b51e4525f471d1150c0d58b.1795115075.git.mathieu.desnoyers@efficios.com/
+>
+> Best,
+> Juri
 
-Acked-by: Alexei Starovoitov <ast@kernel.org>
+Sorry for the belated reply. Yes, you are correct. Mathieu's patch
+completely covers this fix. Please drop my patch :)
+
+Thanks for the pointer!
+Elkin
