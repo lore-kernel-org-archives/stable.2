@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220942;
-	b=Tv94zH2DueI//6QkfrDg1vYj02zHDeve+hgfdgSAqqo3b/9eISnRl6quJL5PYQ2bumcV
-	 BqqYLp+ls1b59LczxI4JwxAKm1hwvlVQhQxyTy/5JamueG/uXjZTY20J6UYeHRMsSVApy
-	 PbfC6ZGTwFbpBGPZ5pkPRvOqL0ZYeqqR97T+DyOWDABnb2Z16lFlQN0F1MYZbLHCwQgMz
-	 4Ry8sOTJOqbxGGXqAs3boTD1MvRg+mSaBPs8MJW/53kuAshaAKJLn9Jm9nPfGXwsLxgEL
-	 SwlBNt/o+6Pzje20aJjb9EoyfgoOJ0zQnSE0XFXqgvA3HmONybq8pnIs8OsHN06Z1zg==
+	t=1796220943;
+	b=iW4zxRH+B78CuVkSsJfjPvf9aTnwyISy9H1LIod8x/YfaXEYhVBjsHixtyqdfQGom0gE
+	 IiIwdEr4Kr+ei00hXuPi6k1CdjmIMnx2YCts9ZKX6TM8d4CYQd4PVf9vEiTOL/yLYgc0q
+	 86f8RXeetPw6SkfDSBNhPhO70fIH5SHxnTzwx3Xsd8sSJfFOu3IPJaG9dHwkIOxAcStng
+	 essJLY4KHIj9Xt24JbP+B3OSYbUsfwkHhbh55uBfvty6Yq6EeIBJc3Tl7+7jHm+pnNC3R
+	 V9wjuIlMyBFvxw1cF8Jczyqka64VL7tUZut4TyibPJ8MoaHdONK3qMh0h8bR0a5WJjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220943;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=8hTUJaz1eLDrlWQczYHf8oUJfOFsSRFWRmhqHy2wshU=;
-	b=ce9iscGNO6qLMfo2e78ANQ9+ThDaW/4y3HRAsQyIGo6DGuDkeqSEiOeTR6qokdJ8C0ql
-	 qe5TsQQkUO+JhmLHkywrCV7w1/wEBojXlWWp4x6J5dOqmjvpyl8cnWbxABqGbNA4iaSY0
-	 2VFNIgiOsu0yVYpzlnfqP6AZTXxEToShm3h9HrKnbS/BNo+hi4+1VUJ2EhxYyBdXPO3pu
-	 rnshOYX8EaEKfaMC9AoJNk0X8znskd80swcyj/E0U2NouqxFMbSodn7Mw0MCtApwkKRpt
-	 D5uDE5C0n/hC9uTz0B88zyAvSSYN5jrUOpQnGK0Q2LOc994Yv5EuZTza1wP0v9Tn22w==
+	bh=OMmpT/7AxW0lBJctoAJoY4Xk9BXBGIVaYLjpgTHbP2M=;
+	b=weGz+vnRi80TPybEGZa76dvTc2JJO627TvjgaxzrdkXx661Nvojw4Q6uGgE5Q3JjBYKr
+	 pCG8XTa+GcYjU9+aJ+XYi0pmkgZz7bOfckfp5ZT9l5pLc5CUOEPgtg8ImBUzjuG7PFA8s
+	 hSop0UIHo5NTpxkXBUGBO/Wq9qF8z+kNL7RwrA0H4P17oK73UeOOGFITtOUkMtePpDGrh
+	 WUAqSMc8TnJO3VPOOzyAWdCgmqIOuqk9uLiNSwneumfPSJEh36FqTFYINfOrDxQW4z1/z
+	 E+/2x2rEJORpDFTm1/sl82xzYweIIWfDR2zdH3Zc+7XZPCTQs18Gnfqhy+boID7/cgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hsal.es;
 	spf=pass smtp.mailfrom=hsal.es;
-	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=zLDIPxb5;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=vuUkJeEB;
+	arc=none smtp.remote-ip=80.241.56.151
+Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 884DD606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:15:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 884DD606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A379606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A379606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=zLDIPxb5
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=vuUkJeEB
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jfftM6yNVzKnlF;
-	Wed, 02 Dec 2026 15:15:39 +0100 (CET)
+	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jfftP2HL3z8vQc;
+	Wed, 02 Dec 2026 15:15:41 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
-	t=1796220940;
+	t=1796220941;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=8hTUJaz1eLDrlWQczYHf8oUJfOFsSRFWRmhqHy2wshU=;
-	b=zLDIPxb5OxWPayk/s8x+XbnGnBLouCyjDZeA3kOS+IHSudp3Lazi8UGO9RHLzCdORy3rYf
-	/01rIWoj4nWShhChWPqGop5A/pvwR2GpibQVylrSHVSjig+FxmQKJfeIKpPgrv0i3TbkH/
-	VFdD8YAQMfqZHtLlq4zOmymm5T20HkOrfvBKOqF26h1fChkQUwvi5uu86B6YjGl4ybah8J
-	qfa/YsA7VxbhGTAzNH9NqlwvowBkVJOxeOqesbT5dFUOR+r0/ZqGnxRO5T2/YSpcux4CTf
-	5iK5RE0XfD0uixbLK6O1a5Uh95CKgLurtYPwwmgoBRnhwBLHO+vccNZeKMzlig==
+	bh=OMmpT/7AxW0lBJctoAJoY4Xk9BXBGIVaYLjpgTHbP2M=;
+	b=vuUkJeEBwT2qJNcn032tD8SaVdivcHdz7wo2Z4UrVwjuG7IBrmkr3mMfnZQ/Ha0/BBEDR6
+	TdaGJGtsBkpqwLrUjc79a0NFqr1uWBkzvFepfd9RE2CwumkBkiuSVdlnded8kZyOS0LFh6
+	/86orMhlqwgq+1eH7zcdrdhHsr74POx64DFDGFzSHaLilqLMt46CX8G7LQkYA4lIhNVrjx
+	HZjYDioNhoHhYuVSflciixA/wpngLkTkl5HYTqh1SLl8WZSTtchFGWr7qw8gdNg5Ksabww
+	2/d86CPqZOClvehnzxdoScrquRgZzca+ITkAJppO/RwkvRlUM1tHZ/Egnk2lXw==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=hugo@hsal.es
+	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=hugo@hsal.es
 From: Hugo Sales <hugo@hsal.es>
 To: stable@vger.kernel.org
 Cc: Ivan Lipski <ivan.lipski@amd.com>,
 	Wayne Lin <Wayne.Lin@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.12.y] drm/amd/display: Hold the VRR vblank reference only on active CRTCs
-Date: Wed,  2 Dec 2026 14:15:38 +0000
-Message-ID: <20261202141538.3124639-1-hugo@hsal.es>
+Subject: [PATCH 6.6.y] drm/amd/display: Hold the VRR vblank reference only on active CRTCs
+Date: Wed,  2 Dec 2026 14:15:40 +0000
+Message-ID: <20261202141540.3124695-1-hugo@hsal.es>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <2026120220-escapist-flagstick-b258@gregkh>
-References: <2026120220-escapist-flagstick-b258@gregkh>
+In-Reply-To: <2026120223-action-pronounce-6103@gregkh>
+References: <2026120223-action-pronounce-6103@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,7 +75,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jfftM6yNVzKnlF
+X-Rspamd-Queue-Id: 4jfftP2HL3z8vQc
 
 amdgpu_dm_handle_vrr_transition() takes a vblank reference when a CRTC
 state turns VRR on and drops it when a later state turns it off. It only
@@ -116,10 +116,10 @@ Signed-off-by: Hugo Sales <hugo@hsal.es>
  1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 0302109de6baa..170bdedeb1f2d 100644
+index de16398e0ca07..d24b06e8c1313 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -8984,8 +8984,16 @@ static void update_stream_irq_parameters(
+@@ -8060,8 +8060,16 @@ static void update_stream_irq_parameters(
  static void amdgpu_dm_handle_vrr_transition(struct dm_crtc_state *old_state,
  					    struct dm_crtc_state *new_state)
  {
