@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221420;
-	b=yhA7SDxTjjUiRGVpM014GRHbDMgaLNnHlcpkwxUno0gM1+cYa1FikxU3odY3Ip+LmIq+
-	 TBdIk7M6AUqruWurKqkosMTydG8Z1/Cabyq7fv1YweK/qZ8wP7WnPVHrw9i54rWAezF6N
-	 BlYSD/OHT+gUrCRbI+/j5gVWJzEYfb5R2fJfbRfOGHgnQXbHykbAP5JnqqBHjIvLydFRs
-	 3m4FtRquMurQXPcPTh0Qq+MgZ8A6KUBJLt4CMtCAGpevy/hNkcfOUaamWdqo8jV02kDE5
-	 g2hQvr7o6ox+GgpTuXSURkR2LadoGsh43Rxtzcrl6Rn5iLJX1OM+NRHFl3CzEaRwksQ==
+	t=1796221423;
+	b=L0MlvBnIp3r8SE9e0U5rJ+XKPusFnw9U010ZhQoZohtVx1hEfCGt1oubjY/BZu2W505U
+	 Bfi97qPdbZ/EggTuzXVo+xborrVPyVZE39IVLtPK0XEBH6sOEItq02MhP97r6n8V1IAo0
+	 61Dwd6TpMLIYp0dRDP8Ss5WANfMjDSBbbnsUK488MG01W3zCtCI8vaahkenhaf2GXN6CZ
+	 1gE33uGdegz+s3LrFkXCzkAbKmtIt+lx8BU/HBQbqwUkC2hBTVbp7TRplzbve9COZ5tad
+	 tlNLW5s3b87xND9NvVSB6ERoF1YIcxDTk33OWwPoGwayALAi+E3ZK+hEbd+3RcOdK3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221420;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221423;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=hp3ROPg/0Dh2B2m0OSi3ktDwkmFEOnbpX8zqv3tuNwY=;
-	b=b5uSy/7rFSbxcOMOqAl61AWufeO667J+wvPDAoOM5eC+hSIzyNQQQhue+ht0wV4wzHSQ
-	 bwO+aiTJH/tjN7od6kDXAutexzkT/fUU44H1LdHwvPCfV7bPMRssoJWAav6JNoDRvaV+M
-	 1ucsyOrseyrj4jvP4xigZ+kUCvN+/tXLtg5+vz9se6L5JbTPjnrdrR5oXMuWFrNFKTXj5
-	 of9Jh8cAa3I3R5a9nmGHkeNnHgG6OuXbmzz7mEs9peVC37Zk1v9TDsI0RbZ2eze8g19Tj
-	 Sp81Q2TWZ8jzisVvMA9VZUjNz2Gc9cFrlkj68i7weB/SSLpZ/AEniTN6nkVffjqPUlw==
+	bh=QQglvc+cMD07yR+ddWRvdPjNrt+FyLTMmh3ZYxrZQ90=;
+	b=T31ekbW+Sd+C3PifhwPV6o3hKyQsjd4J9/wu5FV1tEGsAup4G8n4bae9fcRazXQNWhyc
+	 6ZijXmrDtcRC8n50p3mQuwogiDSLslFLo53Al7515IPhG0aAltqwx8D26ebl731pxcYMW
+	 iaLj+iFF8RYMEJmUOGCd83CVrL7RL8NakyDKLdk8De4lW1QmpxeKUaRoICeBmYNw2qJer
+	 iyFGPfYGJTAoYk6DVL8NGd1PInx13YA/tuch8LHTAwGiyq+WCO7aCZst5mQDZCSrziQuH
+	 kl4QkwFy6thQqs+vgRmSdp7O2vJSDIaZlysd6vKob67n060IDPeh0cFBBQXGV7G05Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AMgIxnFJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fzi89dxO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AF5F606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6672D606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AMgIxnFJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DD6D1F00893;
-	Wed,  2 Dec 2026 14:23:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fzi89dxO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD6551F00893;
+	Wed,  2 Dec 2026 14:23:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221420;
-	bh=hp3ROPg/0Dh2B2m0OSi3ktDwkmFEOnbpX8zqv3tuNwY=;
+	s=korg; t=1796221423;
+	bh=QQglvc+cMD07yR+ddWRvdPjNrt+FyLTMmh3ZYxrZQ90=;
 	h=Subject:To:Cc:From:Date;
-	b=AMgIxnFJSrWb+Cgg47bg33QRlwua0G9BDQ089UBSEa8vDS8RddXt+8LaWni0X3Agw
-	 6Pwb4PKQF55PSlu+JJ3BTmxR4PEtS/jQwi/U+Jb+mfg82DAlsBOyUbTSyhbp2aSrfu
-	 m4BscIXVFbYPupTQVM4WcyPFEaHSbU+EM4Olj+aM=
-Subject: FAILED: patch "[PATCH] vhost: split out-of-order used ring batches at every wrap" failed to apply to 6.1-stable tree
+	b=Fzi89dxO/6kWDxfiijymuoydXyN0hZ5gCuxNzhrnupO4aIHYPAwtDttqRudQMZToi
+	 5+6JiDkvwNQwhnAcih3pK/EbctXSSXD8NUkQEmsNWPW1qW04/eGjetBNttKiFImH3T
+	 vLTIAX8REBfBHIcdYXe+FWH25dGP5Q/YuUi0l7as=
+Subject: FAILED: patch "[PATCH] vhost: split out-of-order used ring batches at every wrap" failed to apply to 6.6-stable tree
 To: mst@redhat.com,bioloidgp@gmail.com,jasowangio@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 02 Dec 2026 14:46:20 +0100
-Message-ID: <2026120220-overrule-rebel-abe4@gregkh>
+Message-ID: <2026120220-jellied-negligee-d19c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5570a998b884c988dbe105430d7e2d8e9411e37e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120220-overrule-rebel-abe4@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120220-jellied-negligee-d19c@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
