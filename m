@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221120;
-	b=OVnhyfUy6QkTErGZ2aol1erRbqKCle/7GAxE9JFqKs1A8pfqAcY+kZPZzDVjE6gejW5F
-	 zOkkp2Ulu5nNPzdc3spRJ8fZsk5/LP1XLIAda6pnMYXJ/flcxKDfbfgVJhB1qJ1kwsQWV
-	 u89wYHLPBebYwhaqlzs06wlfJ51I3SJNcJA78b8wuvV8tmNPqNut/J64edDBTnvMo+jGQ
-	 SPYoV5eX44EoJ+c8RFEwwcS5dblJxeqz/cMs96itO/0Agqz6Zz7mAMixpnQWEOaXd99I1
-	 AUeslFHKtVvYv8Fu8jF1czIfwF9Jhj3GCXc5uQFkr0S2bLmWjl76+kSHQ0JZDbw/ILw==
+	t=1796221123;
+	b=gpIbT4EFZwLLiBv4fRnIUCvptbNY32AZpaJdw2eyojhTlrfC+3QMkdzvbeS8h3AHW9xY
+	 o+ECX1+X/iVhSFeQqZuWhBg56n8fpKZolZzCGYe/PDPZmNE2mCEKRzQodj6qvjdoCPasG
+	 OaGrlQ2kqiBvHD7MON8y0V5lq2gdIKFMv/xPd2gB5c97LbP0z05mRLIfDrXin6TFqIHQe
+	 Is9Kp5lvsMSr2O11FlMSekhpljhPjWjzpVx3nOd+AXJLrP7SLClmx3G1jVWtHR8/VncN/
+	 1N/63S6TtNp1xrsB5InRr+HyakdDnL0wFgA4DGtkHh2wZzw0lTflsxGZyS1fr9XjqYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221123;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5YGxDutTbhKJy5ZMx6UVcaJxUMTyPllkePRdydQN9l8=;
-	b=AAC1Z83c4FYwFK/31SmKaB5FB/8FpfoqkcWtKLQ+hcO1sFxvk80b5SXUVpvov8uUT/wl
-	 CARv4BHqU3HNmnzOZMYx6/L1TBO9v/Sbar8ZwnfT3KxfaDhmEv/vGRwVA4ocqXwTBXv1j
-	 EBE8kVvHcqPPR0jpgUQCTxHuUBUyIyh2hucu5LcZRvJMyqpqJIDZFPFPxMzfMiJrLo9DF
-	 DgBcbFyYmoDbRp+OUVI9HnTDz5gu4sAZVuqQ0ik+1AOOS05LjrB4t4b4tXGvKhFqRXTV4
-	 aC7iHSnhyeAusdUUIOh0v2vZdC3Vi8kLZIqeffzyUeZrQRTQ4uGUbEpgn3bSrHAlWcQ==
+	bh=Mkuw/wMUlUsjRCavCKAKnSARVyZC1sxsoG+Q/5sZ7wQ=;
+	b=2GAzmGyySKt0QzNz3v/3WrTL2+HMJC7gN9EGECKqsBqduQG6OsomeJv3VsVEOTUR2Hlx
+	 GpmD6NHElI3FYV9FDQI1t3h0qbWlsBg3/UnZN3qU44QRQmtHZ0DZ8JlGF+fnAfIPQNhcp
+	 y3xQa4DiozqqkWPEJXGZWrrHyse1sj8+7wnQw7uemahO3IdREN0ux4KCcueIhFZG/Scff
+	 w60XJNMcEAhDIeIWp3aDM9zl615u769OpMSFpGYsm3+shSGwEDxrX6+iXSaNGp1hcDs1g
+	 IKNhiRZwUB2sX4Zrdpg4dWdX/qVLMjZp7GuuLM3rHWuPsdHd44cJvvSt/xOt47Y9kDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rx08LpyT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="xol/bs2t";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FA3606A336
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB739606A327
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rx08LpyT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 967BD1F0092F;
-	Wed,  2 Dec 2026 14:18:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xol/bs2t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D97C21F00897;
+	Wed,  2 Dec 2026 14:18:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221120;
-	bh=5YGxDutTbhKJy5ZMx6UVcaJxUMTyPllkePRdydQN9l8=;
+	s=korg; t=1796221123;
+	bh=Mkuw/wMUlUsjRCavCKAKnSARVyZC1sxsoG+Q/5sZ7wQ=;
 	h=Subject:To:Cc:From:Date;
-	b=rx08LpyTxMfNCXXc0rMlJ4WNr5z1fEOnSexK9b27s07SDmxT1GKFeh4mp1L1U55c3
-	 iQY/McO29pW+gebUOB1boXz0IjMCqjFNNAGZNLaf6LcEGhcx1cfzTaZ4GENEiMUz8a
-	 D0v1cWoZTIRyWUMZN6eQFfjO83gHc8AbzVs5TEZk=
-Subject: FAILED: patch "[PATCH] i40e: avoid resetting BQL state when freeing temporary Tx" failed to apply to 7.3-stable tree
+	b=xol/bs2tkx/jYw34tB+zC2ARaSAIGhEwcVZWQoJNL5kXvkMio1nCCrXEhYCdFZqqY
+	 K9y4s8RNkJc6PuGisrxQESL9bdCaJqTUsQ8Qj36+OC/BTNHJ5jrFnwuFmlI8uE31n7
+	 cPOH/pzMlkl9C4dIJOPutCigCcuubB+fRVi5iX7Y=
+Subject: FAILED: patch "[PATCH] i40e: avoid resetting BQL state when freeing temporary Tx" failed to apply to 6.18-stable tree
 To: aleksandr.loktionov@intel.com,alexander.nowlin@intel.com,anthony.l.nguyen@intel.com,kuba@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:08:08 +0100
-Message-ID: <2026120208-tree-unworn-aafb@gregkh>
+Date: Wed, 02 Dec 2026 14:08:09 +0100
+Message-ID: <2026120209-bamboo-bacon-d27f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x e3916fa03f4d300be91468a7b7a608d38b6b3277
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120208-tree-unworn-aafb@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120209-bamboo-bacon-d27f@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
