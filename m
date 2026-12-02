@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221117;
-	b=rwGfSSCK1ttzdY3tXUPIgauppeyfVT5nzTS0IpgFgfSujrjmv5FPC0YL0TH+8HnOhTWw
-	 4AmOCGJnGltP98AqykebTJtqG6aivSFS7aNtOrysCwBQhCBTpM6PLiNrtyr6bHRdjdvFn
-	 hPjHnRzuTAcgPnY7c8KuLo/DBo5jm2nTILsTlDfFVK4SkezrWQc0vtdHBPJrtB5khjfWU
-	 415FR1DP4lDmQ1fuic+vg8/8u14/SbOtIUGvN4cl7SXGb9b2/FbfJzaibGRLILhiqr5gJ
-	 +AygjE62XTPcyUcnXkbotIBbuYZ/d2uls3jsJT8tCunuU+W1B2DjwJcihwvH5Z25wuw==
+	t=1796221120;
+	b=OVnhyfUy6QkTErGZ2aol1erRbqKCle/7GAxE9JFqKs1A8pfqAcY+kZPZzDVjE6gejW5F
+	 zOkkp2Ulu5nNPzdc3spRJ8fZsk5/LP1XLIAda6pnMYXJ/flcxKDfbfgVJhB1qJ1kwsQWV
+	 u89wYHLPBebYwhaqlzs06wlfJ51I3SJNcJA78b8wuvV8tmNPqNut/J64edDBTnvMo+jGQ
+	 SPYoV5eX44EoJ+c8RFEwwcS5dblJxeqz/cMs96itO/0Agqz6Zz7mAMixpnQWEOaXd99I1
+	 AUeslFHKtVvYv8Fu8jF1czIfwF9Jhj3GCXc5uQFkr0S2bLmWjl76+kSHQ0JZDbw/ILw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221120;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Z4AlquvPjNzyyycxJK3kk92++46YsQWX6abw/ixW038=;
-	b=nS9D7Sx8AljsgNjqhbzjeNE6Flqg8SSs8rPOWCwWWezOKG/ivbh1K8LOQ2rMWFpX2oj9
-	 c4ZbMX1TJouuQxc9gVwxLjpWFWHnEVKqAVqqAA32X0k//zJb58iAbMXL5sq7gedu8Kaeo
-	 upXamTwtXuPkA6MS1NoTVnLEdJfI5tB4rfvgbqYEr1lKfS6qMGIEpd7DpJ7iruQcRBuA0
-	 m8s8eq4fcQNXtqpb7CA4+LKctV+LoHiv7DqlVHQ7lvz2Afrv86UNcAtT/wy0TkqExYLDj
-	 zsJGnZ6rBBMg4UsFYAW2N+mP08rtXdX49xR+7K1kGyWrBsrNU9RSjHa8IvauNXFApWA==
+	bh=5YGxDutTbhKJy5ZMx6UVcaJxUMTyPllkePRdydQN9l8=;
+	b=AAC1Z83c4FYwFK/31SmKaB5FB/8FpfoqkcWtKLQ+hcO1sFxvk80b5SXUVpvov8uUT/wl
+	 CARv4BHqU3HNmnzOZMYx6/L1TBO9v/Sbar8ZwnfT3KxfaDhmEv/vGRwVA4ocqXwTBXv1j
+	 EBE8kVvHcqPPR0jpgUQCTxHuUBUyIyh2hucu5LcZRvJMyqpqJIDZFPFPxMzfMiJrLo9DF
+	 DgBcbFyYmoDbRp+OUVI9HnTDz5gu4sAZVuqQ0ik+1AOOS05LjrB4t4b4tXGvKhFqRXTV4
+	 aC7iHSnhyeAusdUUIOh0v2vZdC3Vi8kLZIqeffzyUeZrQRTQ4uGUbEpgn3bSrHAlWcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mia1LXd2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rx08LpyT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB85606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FA3606A336
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mia1LXd2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 398BA1F0089F;
-	Wed,  2 Dec 2026 14:18:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rx08LpyT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 967BD1F0092F;
+	Wed,  2 Dec 2026 14:18:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221116;
-	bh=Z4AlquvPjNzyyycxJK3kk92++46YsQWX6abw/ixW038=;
+	s=korg; t=1796221120;
+	bh=5YGxDutTbhKJy5ZMx6UVcaJxUMTyPllkePRdydQN9l8=;
 	h=Subject:To:Cc:From:Date;
-	b=mia1LXd2ZkwOixvc4IICpIA7wKdP7ThO3Q78OqIx64Ew3FKdBcZ7ljbJPaZ6Q81eS
-	 PIirYxDeum46MX7VIEgWp7ckuSqr7Q4Z+8qWDDcNvDca14tu/5MZmIQPODI1dHcsQV
-	 ADq2qswqaHzarmnFs9NBNR28t0SHnI+jxR04Yo0U=
-Subject: FAILED: patch "[PATCH] gve: fix RX page refcount overflow from INT_MAX pagecnt_bias" failed to apply to 6.1-stable tree
-To: amaan.cheval@gmail.com,hramamurthy@google.com,kuba@kernel.org,maciej.fijalkowski@intel.com
+	b=rx08LpyTxMfNCXXc0rMlJ4WNr5z1fEOnSexK9b27s07SDmxT1GKFeh4mp1L1U55c3
+	 iQY/McO29pW+gebUOB1boXz0IjMCqjFNNAGZNLaf6LcEGhcx1cfzTaZ4GENEiMUz8a
+	 D0v1cWoZTIRyWUMZN6eQFfjO83gHc8AbzVs5TEZk=
+Subject: FAILED: patch "[PATCH] i40e: avoid resetting BQL state when freeing temporary Tx" failed to apply to 7.3-stable tree
+To: aleksandr.loktionov@intel.com,alexander.nowlin@intel.com,anthony.l.nguyen@intel.com,kuba@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:06:50 +0100
-Message-ID: <2026120250-sterility-identical-35f8@gregkh>
+Date: Wed, 02 Dec 2026 14:08:08 +0100
+Message-ID: <2026120208-tree-unworn-aafb@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x 3946899dbeac2397fdd1727d74a3547d2b13caf3
+git cherry-pick -x e3916fa03f4d300be91468a7b7a608d38b6b3277
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120250-sterility-identical-35f8@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120208-tree-unworn-aafb@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,161 +79,93 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 3946899dbeac2397fdd1727d74a3547d2b13caf3 Mon Sep 17 00:00:00 2001
-From: Amaan Cheval <amaan.cheval@gmail.com>
-Date: Thu, 12 Nov 2026 14:44:51 +0530
-Subject: [PATCH] gve: fix RX page refcount overflow from INT_MAX pagecnt_bias
+From e3916fa03f4d300be91468a7b7a608d38b6b3277 Mon Sep 17 00:00:00 2001
+From: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Date: Thu, 12 Nov 2026 16:45:57 -0800
+Subject: [PATCH] i40e: avoid resetting BQL state when freeing temporary Tx
+ rings in set_ringparam
 
-gve's GQI and DQO-QPL RX paths set every RX page's refcount to INT_MAX and
-hand references to the stack by decrementing page_info->pagecnt_bias, to
-avoid an atomic op per packet. This leaves no room for anyone else: while
-a fresh page's buffer sits in an skb its refcount is already INT_MAX, so a
-single get_page() from the stack overflows it to negative.
+Temporary Tx rings built by i40e_set_ringparam() while resizing
+descriptor counts are shallow struct copies of the live vsi->tx_rings[]
+entries, so they retain the same ring->netdev and ring->queue_index as
+the live ring they are staged to replace.
 
-splice() of received TCP data into a pipe takes such a reference, and the
-onward splice into a socket then fails: skb_splice_from_iter() sees
-page_count() < 1, sendpage_ok() fails and the send returns -EIO (since
-commit 2e910b95329c ("net: Add a function to splice pages into an
-skbuff for MSG_SPLICE_PAGES")). tee() of the pipe fails with -EFAULT via
-try_get_page(). On GQI the reuse check gve_rx_can_recycle_buffer() also
-sees page_count() < pagecnt_bias, WARNs and calls gve_schedule_reset(),
-so a task that merely pins a fresh RX page (e.g. holds spliced data in
-an undrained tee() pipe) can reset the NIC.
+If an error path frees one of these clones with
+i40e_free_tx_resources() before i40e_down() has run - either the
+i40e_setup_tx_descriptors() failure unwind loop, or the free_tx: error
+label - i40e_clean_tx_ring() will call netdev_tx_reset_queue() on
+txring_txq(tx_ring), which resolves to the *same* netdev_queue as the
+live ring because netdev/queue_index alias. That call resets the
+queue's BQL/dql state (dql_reset(): num_queued = num_completed = 0)
+while the live ring is still actively transmitting and completing
+Tx on that same queue.
 
-Use USHRT_MAX in a u16, as igb, igc, ixgbe, i40e and hns3 do: the bias
-only has to make the per-packet atomic rare, so a small value keeps
-page_count() far below INT_MAX however many references the stack takes.
-Refill by adding a fixed batch and setting the bias to it, which keeps
-the rule `references = page_count() - bias` intact.
+The next time the live ring reports completions for bytes that were
+queued before the reset, dql_completed() can underflow its own
+sanity check and hit:
 
-Refilling at 0 hands the driver's last reference to the consumer once
-every USHRT_MAX handoffs rather than once every INT_MAX, which is only
-safe because every consumer on these paths holds its reference until
-the driver has recycled the buffer. The previous patch keeps it that
-way by blocking XDP on DQO-QPL, so this one depends on it. Trees before
-6.17, without commit d8a8ca14c937 ("gve: add XDP_TX and XDP_REDIRECT
-support for DQ RDA"), still refuse XDP on every format but GQI-QPL in
-verify_xdp_configuration(), so there this patch stands alone.
+	BUG_ON(count > num_queued - dql->num_completed);
 
-Reproduced on gVNIC in GQI-QPL mode (GCE n2-standard-8, 6.12) and in
-DQO-RDA mode (GCE c3-standard-8, 6.12, where DQO-RDA still uses the
-bias) with the help of relay.py -- a small splice(2) TCP proxy --
-relaying a download while the RX ring is refilled with fresh pages:
+i.e. a guaranteed kernel panic, not just a warning, given a queue with
+outstanding (queued but not yet completed) Tx traffic at the moment
+the clone is freed.
 
-  ethtool -G eth0 rx 512 && ethtool -G eth0 rx 1024   # fresh RX pages
-  ./relay.py $HOST 8080 &                             # splice()s both ways
-  for i in $(seq 200); do curl -so /dev/null \
-      --connect-to $HOST:80:127.0.0.1:8080 http://$HOST/file; done
+Reproduced on real hardware by forcing i40e_setup_tx_descriptors() to
+fail partway through building tx_rings[] while flooding real Tx
+traffic on the affected queues:
 
-Most downloads failed with EIO before the fix (tee() with EFAULT) and
-all completed after it. relay.py is at the Link below.
+    kernel BUG at lib/dynamic_queue_limits.c:99!
+    RIP: 0010:dql_completed+0x285/0x2a0
+    Call Trace:
+     <IRQ>
+     i40e_napi_poll+0x74b/0x1700 [i40e]
+     __napi_poll+0x10a/0x200
+     net_rx_action+0x2f7/0x380
+     handle_softirqs+0xcc/0x270
 
-This bug was found and fixed with the help of an AI coding assistant
-(Claude Code) over an interactive session; it read the driver and
-splice/pipe code and ran the tests above.
+Confirmed the same trigger no longer panics with this fix applied,
+including repeated resize/traffic cycles.
 
-Link: https://github.com/amaanc/kernel-bias
-Fixes: 9b8dd5e5ea48 ("gve: DQO: Add RX path")
-Fixes: 58401b2a46e7 ("gve: Add rx buffer pagecnt bias")
-Fixes: 82fd151d38d9 ("gve: Reduce alloc and copy costs in the GQ rx path")
+Clear the clone ring netdev before freeing it in both error paths, so
+i40e_clean_tx_ring()'s existing `if (!tx_ring->netdev) return;` guard
+skips the netdev_tx_reset_queue() call for the clone. This mirrors the
+same idiom i40e already uses for XDP Tx rings, which also have no
+netdev_queue of their own (ring->netdev = NULL in i40e_vsi_setup_tx()).
+Only the temporary, about-to-be-freed clone is touched; the live ring
+in vsi->tx_rings[] keeps its netdev.
+
+Fixes: 9f65e15b4f98 ("i40e: Move rings from pointer to array to array of pointers")
 Cc: stable@vger.kernel.org
-Reviewed-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Tested-by: Harshitha Ramamurthy <hramamurthy@google.com>
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
-Tested-by on v2:
-Link: https://patch.msgid.link/20261112091451.22969-3-amaan.cheval@gmail.com
+Signed-off-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
+Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Link: https://patch.msgid.link/20261113004602.129864-4-anthony.l.nguyen@intel.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 
-diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
-index e509488a3d3e..143d8cd595aa 100644
---- a/drivers/net/ethernet/google/gve/gve.h
-+++ b/drivers/net/ethernet/google/gve/gve.h
-@@ -119,7 +119,7 @@ struct gve_rx_slot_page_info {
- 	void *page_address;
- 	u32 page_offset; /* offset to write to in page */
- 	unsigned int buf_size;
--	int pagecnt_bias; /* expected pagecnt if only the driver has a ref */
-+	u16 pagecnt_bias; /* expected pagecnt if only the driver has a ref */
- 	u16 pad; /* adjustment for rx padding */
- 	u8 can_flip; /* tracks if the networking stack is using the page */
- };
-diff --git a/drivers/net/ethernet/google/gve/gve_buffer_mgmt_dqo.c b/drivers/net/ethernet/google/gve/gve_buffer_mgmt_dqo.c
-index 6880d1531ba5..52223baf0303 100644
---- a/drivers/net/ethernet/google/gve/gve_buffer_mgmt_dqo.c
-+++ b/drivers/net/ethernet/google/gve/gve_buffer_mgmt_dqo.c
-@@ -149,8 +149,8 @@ int gve_alloc_qpl_page_dqo(struct gve_rx_ring *rx,
- 	buf_state->last_single_ref_offset = 0;
- 
- 	/* The page already has 1 ref. */
--	page_ref_add(buf_state->page_info.page, INT_MAX - 1);
--	buf_state->page_info.pagecnt_bias = INT_MAX;
-+	page_ref_add(buf_state->page_info.page, USHRT_MAX - 1);
-+	buf_state->page_info.pagecnt_bias = USHRT_MAX;
- 
- 	return 0;
- }
-diff --git a/drivers/net/ethernet/google/gve/gve_rx.c b/drivers/net/ethernet/google/gve/gve_rx.c
-index 81ea800e66e9..3bed19866376 100644
---- a/drivers/net/ethernet/google/gve/gve_rx.c
-+++ b/drivers/net/ethernet/google/gve/gve_rx.c
-@@ -152,8 +152,8 @@ static void gve_setup_rx_buffer(struct gve_rx_ring *rx,
- 	page_info->buf_size = rx->packet_buffer_size;
- 	*slot_addr = cpu_to_be64(addr);
- 	/* The page already has 1 ref */
--	page_ref_add(page, INT_MAX - 1);
--	page_info->pagecnt_bias = INT_MAX;
-+	page_ref_add(page, USHRT_MAX - 1);
-+	page_info->pagecnt_bias = USHRT_MAX;
- }
- 
- static int gve_rx_alloc_buffer(struct gve_priv *priv, struct device *dev,
-@@ -230,8 +230,8 @@ static int gve_rx_prefill_pages(struct gve_rx_ring *rx,
- 			rx->qpl_copy_pool[j].buf_size = rx->packet_buffer_size;
- 
- 			/* The page already has 1 ref. */
--			page_ref_add(page, INT_MAX - 1);
--			rx->qpl_copy_pool[j].pagecnt_bias = INT_MAX;
-+			page_ref_add(page, USHRT_MAX - 1);
-+			rx->qpl_copy_pool[j].pagecnt_bias = USHRT_MAX;
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+index ef756487d668..58d842d67642 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
+@@ -2143,6 +2143,8 @@ static int i40e_set_ringparam(struct net_device *netdev,
+ 					i--;
+ 					if (!i40e_active_tx_ring_index(vsi, i))
+ 						continue;
++					/* not live yet, skip its BQL reset on free */
++					tx_rings[i].netdev = NULL;
+ 					i40e_free_tx_resources(&tx_rings[i]);
+ 				}
+ 				kfree(tx_rings);
+@@ -2248,8 +2250,11 @@ static int i40e_set_ringparam(struct net_device *netdev,
+ 	/* error cleanup if the Rx allocations failed after getting Tx */
+ 	if (tx_rings) {
+ 		for (i = 0; i < tx_alloc_queue_pairs; i++) {
+-			if (i40e_active_tx_ring_index(vsi, i))
++			if (i40e_active_tx_ring_index(vsi, i)) {
++				/* not live yet, skip its BQL reset on free */
++				tx_rings[i].netdev = NULL;
+ 				i40e_free_tx_resources(&tx_rings[i]);
++			}
  		}
- 	}
- 
-diff --git a/drivers/net/ethernet/google/gve/gve_utils.c b/drivers/net/ethernet/google/gve/gve_utils.c
-index caed38cd5f2b..930555ac8fe9 100644
---- a/drivers/net/ethernet/google/gve/gve_utils.c
-+++ b/drivers/net/ethernet/google/gve/gve_utils.c
-@@ -93,15 +93,11 @@ void gve_dec_pagecnt_bias(struct gve_rx_slot_page_info *page_info)
- {
- 	page_info->pagecnt_bias--;
- 	if (page_info->pagecnt_bias == 0) {
--		int pagecount = page_count(page_info->page);
--
--		/* If we have run out of bias - set it back up to INT_MAX
--		 * minus the existing refs.
-+		/* Out of bias: take another batch. USHRT_MAX keeps this rare
-+		 * while leaving page_count() far below INT_MAX.
- 		 */
--		page_info->pagecnt_bias = INT_MAX - pagecount;
--
--		/* Set pagecount back up to max. */
--		page_ref_add(page_info->page, INT_MAX - pagecount);
-+		page_info->pagecnt_bias = USHRT_MAX;
-+		page_ref_add(page_info->page, USHRT_MAX);
- 	}
- }
- 
-diff --git a/drivers/net/ethernet/google/gve/gve_utils.h b/drivers/net/ethernet/google/gve/gve_utils.h
-index bf2e9a0adb36..c686142d37ea 100644
---- a/drivers/net/ethernet/google/gve/gve_utils.h
-+++ b/drivers/net/ethernet/google/gve/gve_utils.h
-@@ -25,7 +25,7 @@ struct sk_buff *gve_rx_copy_data(struct net_device *dev, struct napi_struct *nap
- struct sk_buff *gve_rx_copy(struct net_device *dev, struct napi_struct *napi,
- 			    struct gve_rx_slot_page_info *page_info, u16 len);
- 
--/* Decrement pagecnt_bias. Set it back to INT_MAX if it reached zero. */
-+/* Decrement pagecnt_bias. Top it up by USHRT_MAX if it reached zero. */
- void gve_dec_pagecnt_bias(struct gve_rx_slot_page_info *page_info);
- 
- void gve_add_napi(struct gve_priv *priv, int ntfy_idx,
+ 		kfree(tx_rings);
+ 		tx_rings = NULL;
 
