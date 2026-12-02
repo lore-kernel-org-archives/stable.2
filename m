@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229310;
-	b=n/a9OOjMcWx5puVrRtKKfxBe8dYxIFhwWepScflVOGU2Cm2tXYdv4+Kha3uzWHhfYHg7
-	 L/mYa28LZtB8DoTFSUqmR4xbijtQ5MiGP3Esb4j/bx2Mg3VqPb87meyRT9tuRRDxrpmId
-	 FyKt8x6oB7AivsYdh7ZvifgmHmpevV05OL3Vpa2XvnF70RNsoqBhswoKwJ99oY9Irx70d
-	 8NFrX5xZdajx04nJ3ZnhdlEqj7e6o8hxBTQ+b/Ly40V0XO1/ID6AGTuRqYI2KuI7luY3b
-	 otQq29hmTSK/oofmK6jr9B0oAFu1A4LrJ9VN+R2S3eTsCJlzY+fnp/6l8U0XAc4eB+A==
+	t=1796229539;
+	b=0iCp7kicrULFaDPyjVJrpjp/0IRNQA1a3eXAirSUsGdTOcdxdyQvD+t63CDeHS6ytJuG
+	 FRP/nIO80BbHv1eHSaRlAgxJ/4S1LGc2h7okOOBibxsy9NQH3v2BlDgpa94yt1pPUZexp
+	 5XXAiciyW5wk9oYET77DlNpXRJ7Gnco9BH0XXpSx7BguHz4hyhXlBgmPSNcOTJx+4cIVm
+	 VxQb3gYwkwZTyfAitH2yNuXCwM+jCN/XKv9MOCJiOUavSzYFG+mbMWKCWzZcbh7n+10QU
+	 s/G4tVwxov/T5mkKhC37VDNenHeilvlWhLeL/BXUkoXcmPLCseRfjZJGY9QkZPYh3TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229310;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229539;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/t+eK8cV1840wNejaX6He1bf8JNLnX9hYBd3VDWJ6NA=;
-	b=jl4grt76caAp26jgYOeaL0qWvblEJJC8Bs8TSYhuBcNFPTG4IkLnc7hU4BnGtF/ieEGa
-	 Mr/p87Ei1w54cTlWtABtFS7bvih+hh5vco/5Pv/NVBHFOeEfywHfIft1FtMD3f24Gfyzi
-	 BrUl7FK2OxBiUoEM8rwAY8MRBrQts9HvfZtyrKr6Amp9qYCQRlNivCciytLwoi6tTtbyy
-	 ti6ChCpN0o3yFYQls4U2WXDUsLQJHPiTPtN7PBYlDts7+pRjChy65nKvtZWmSTwa8N4rZ
-	 gX+IatVmdNN41WG0jysu17bT/D5F43JgD02iFQJmmeLW5Qo1kpZd5zpT6MwcrnOQlLA==
+	bh=AksiAhdb6ChgnobwTwQPYQAr9qMkyPhS7JSqmHIhX/4=;
+	b=jacgHQAcjNwC1bQykeOlBeN5agrUKKBe9TNU1CJmjc+O9/T+p35OyAsop7ym9GdGXaeb
+	 4aFVN6WKZ2adieJ0/j98gLHU1ag+Z8qsQQC9/BxMCkhv1nLnZg+AXUWH0aX2gvQbEwcFr
+	 IBAHKOpU49OdQTEAi33xhKDJA0US4EV2TLhPcM17G2HxAeIGWG5pQJIrPaW+G0YVA+67z
+	 brCbVQumBDE1+bDcA/hNyHR6t68N+KzUecvdkWyUeshAn00tUuIEUutLfPwye5Sedqwlm
+	 lq4187gkiFDLXoWEd+gQmmpoR5ropu3rY8oE4x2QC0TYxUlCGEJRRNlHz2eFJuMA8yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1ZggVeUC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p3YfkJpI;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF46F606A32F
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:35:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E9B606A337
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E9B606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1ZggVeUC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1275F1F00925;
-	Wed,  2 Dec 2026 16:35:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796229310;
-	bh=/t+eK8cV1840wNejaX6He1bf8JNLnX9hYBd3VDWJ6NA=;
-	h=Subject:To:Cc:From:Date;
-	b=1ZggVeUChvMC5LDdKxHUS2yBLRL7Xh4wSZGhY8+dtHGay/AQ+nZZ5BiBjQiFlWYvw
-	 5KDkHHX2dvXKX/v9tlCLGwwO/VccjNZvcuZ6fITH9uQsRpP5izv8BXytAsBT3w+qRm
-	 jqAedNOle3+jysq51LITej3cBNMUE/QGmCrnek+I=
-Subject: FAILED: patch "[PATCH] mm/migrate: move NR_FILE_THPS on cross-node migration" failed to apply to 6.1-stable tree
-To: chenridong@xiaomi.com,akpm@linux-foundation.org,apopple@nvidia.com,byungchul@sk.com,david@kernel.org,gourry@gourry.net,joshua.hahnjy@gmail.com,matthew.brost@intel.com,shivankg@amd.com,stable@vger.kernel.org,willy@infradead.org,ying.huang@linux.alibaba.com,ziy@nvidia.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 17:10:40 +0100
-Message-ID: <2026120240-antibody-librarian-f579@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p3YfkJpI
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso9437233eec.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 08:38:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796229538; x=1796834338; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AksiAhdb6ChgnobwTwQPYQAr9qMkyPhS7JSqmHIhX/4=;
+        b=p3YfkJpIW514gbmm08lEtZh/6wEJ0FVC52GPnLd+XauKaqnzMAoxYQMQcVRmi+0oXY
+         JSyj8uy9jkynmoANsXwlcFYmCr0NDF+31ko9YVGZ3MPtuncj1uFZth3+spu8aAAWNLTd
+         tXxpkAG8MapCWSdO93hgOICecCEh33iNtW7BPT0MpYMYLKwSnzoA8s1Gw+yThuc3rDaN
+         VpzweRQBQ5VDzAX0qjMwu911o6uQt0BLi3MLM7MtbbDwwFFCnDF5dLn5DxJq7il9eFZc
+         YnOqHLkdRwE3xX45KY8yxm/wew1HTgXe7nwOzFBiUwBS/CjDY4l4sVlju/FK1sW5DiDt
+         /S8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796229538; x=1796834338;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AksiAhdb6ChgnobwTwQPYQAr9qMkyPhS7JSqmHIhX/4=;
+        b=GUWLT2mWN2kEbM0K9SYB0GxHNXQD9ZEB/KEhO9kS2NEBw60cD8R0LtAWs4wByymi0C
+         i9cG7IDKWOvIITQslwDNPNyxpIrnVUg5N88VS+XOpngN/MJYTWSBB+TDslykAqVXKIAx
+         HoufpBaRfr8RIpdghrD+AueIvpkHuNq+QivVnYMw4dBrp4K6k+Xq0YC+/dUvsKRQ72PO
+         z97NgPUeWJNGHU1HARdb8/wh3Ec9NkJt/iJcvhuE6iM1sKtzhIihp+tHHMoqzb+11+4b
+         CYS5/0yF9INB4MyIu5DqefMFf3HuxWVyOoJuRfbF/eSusvHa3/z7zx90/v1CxALVU07A
+         AHzA==
+X-Forwarded-Encrypted: i=1; AL+hErEAqVsbDDFiBaloo9RAdD/AJdQQvBG1XZjnriDiM6B9JhVcNjoPgLy+tIxpQnys6/5zqdhSfrM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Qa4D8CQAhQ1EoBzukWUqjFfTUJffnTC1z6vgLD5eGQ0vfWF8R
+	iZOsc+c51Fbm+vM4DYoIB6W+B5ZQgRPbpHbt9GUDjIG7C1i+GgCSyRgQ
+X-Gm-Gg: AZFdTZdmsRHsOOsgypn0+Qib894KNz9zKb02+hx0VEWpwcNVBB43etkap15yJJf1aCv
+	cmRaQGeqEAfdvld0zQeAdjcKsP3Ufma+MKzEQr/KwXkN9ZTAQbVf7XKCSlsnI7tiMcEDNKtV7iN
+	ZcZQaNYkCps8k08rztgdgrCzOI/2Sd4l+/ELy7pdgYHSRTVSeQHu5DPuw/oQpZ7CfOoKTDo17BB
+	x7qfhO8k6vm0+bacyLxBp2SWL3hdy6mvE708N8Ueb5baWxstcp9suHPoKG6IBf0nr6ngpnxyKSR
+	CPhtsIsx6nthr7XO0W8pNeoOTzU9XlDvf+x29ikplwOdy8KcM9kaK59H6YFortMiNEefj3UITfl
+	6WqQ3xOkKYxzFB+QBOImKx1d2UmxwSF7wIE/vMqzvneSDZdzvxgY4npSkfSV3OtvHPzhmGwkprz
+	vNRt8UwthMoKVFgZ4wQc5go0mCU9q0RjBLAh5chD0Q0bY2gDXXaJNpPptJ9i5CMJi3e3PrjRH3N
+	ppJbaDKSsQ/+7vX92heXKYHYteFgZIy6GAM2sMGdhxIdvWncbOgtydKj4o4H1osrYwnWT+08TEa
+	dor2r+63TfH4Tp1DYVvzGNC3KcgEv6o51+rPgNzQowE1WyNHpkQnVRFNJx6hNevHtkXjQau8ViE
+	1n1Z9HHyxOnfOJw==
+X-Received: by 2002:a05:7301:c005:b0:386:a0c0:5e59 with SMTP id 5a478bee46e88-386a0c0757fmr38947337eec.20.1796229538019;
+        Wed, 02 Dec 2026 08:38:58 -0800 (PST)
+Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([124.197.199.8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm62969704eec.4.2026.12.02.08.38.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 08:38:57 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] media: rcar-isp: Account for the header in the ConfigDMA bounds check
+Date: Thu,  3 Dec 2026 01:38:31 +0900
+Message-Id: <20261202163831.743683-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202162645.GG3157946@ragnatech.se>
+References: <20261202162645.GG3157946@ragnatech.se>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,113 +104,37 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Hi Niklas,
 
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Thanks for the review.
 
-To reproduce the conflict and resubmit, you may use the following commands:
+On 2026-12-02 17:26:45 +0100, Niklas Söderlund wrote:
+> Nice catch, but could you move the magic values to defines, maybe
+> something like,
+>
+> #define RISP_IO_PARAMS_HEADER_SIZE 8
+> #define RISP_IO_PARAMS_MAX_PAIRS ((RISP_IO_PARAMS_BUF_SIZE - RISP_IO_PARAMS_HEADER_SIZE) / 8)
+>
+> And use them here?
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x a2108a958143de74b4e5ddca12b01f05ecd030f9
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120240-antibody-librarian-f579@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+Will do in v2. The check then becomes
 
-Possible dependencies:
+	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
+		return -ENOMEM;
 
+and I will also update the comment above RISP_IO_PARAMS_BUF_SIZE, which
+says 2048 pairs.
 
+One related question, also in the cover letter: risp_core_job_prepare()
+in core.c rejects the buffer if
 
-thanks,
+	pairs > (RISP_IO_PARAMS_BUF_SIZE - 8) / 16
 
-greg k-h
+which is 1023, i.e. it counts 16 bytes per pair. Should that become
+RISP_IO_PARAMS_MAX_PAIRS as well? If so I can add a patch for it to v2.
 
------------------- original commit in Linus's tree ------------------
-
-From a2108a958143de74b4e5ddca12b01f05ecd030f9 Mon Sep 17 00:00:00 2001
-From: Ridong Chen <chenridong@xiaomi.com>
-Date: Sun, 25 Oct 2026 19:02:09 +0800
-Subject: [PATCH] mm/migrate: move NR_FILE_THPS on cross-node migration
-
-When a page cache folio is migrated to another node,
-__folio_migrate_mapping() moves the per-node and per-memcg counters
-that are keyed off the folio's node: NR_FILE_PAGES, NR_SHMEM,
-NR_SHMEM_THPS, NR_SWAPCACHE and NR_FILE_DIRTY.  NR_FILE_THPS is not
-moved, although __filemap_add_folio() charges it to the source node and
-filemap_unaccount_folio() takes it off whatever node the folio lives on
-when it is removed.
-
-Commit 0b52c420350e ("mm: fix shmem THP counters on migration") added
-the NR_SHMEM_THPS case but not its file-backed counterpart.  Now that
-ext4, xfs, btrfs and erofs can all have PMD-sized page cache folios,
-migrating them via NUMA balancing, mbind(), migratepages, demotion or
-memory offlining leaks FileHugePages on the source node and underflows
-it on the destination, in both /sys/devices/system/node/nodeN/meminfo
-and memory.numa_stat.  The global value is unaffected, which is why this
-went unnoticed.
-
-Reproducer, on a 2-node QEMU guest with THP set to "always":
-
-  1. read a 256M ext4 file through a MADV_HUGEPAGE mapping while bound
-     to node 0, so its page cache is 128 PMD-sized folios on node 0;
-  2. move the mapping to node 1 with mbind(MPOL_MF_MOVE);
-  3. unmap the file and drop its page cache.
-
-nr_file_hugepages in /sys/devices/system/node/nodeN/vmstat after each
-step (in units of PMD-sized folios):
-
-                    without this patch     with this patch
-                     node0     node1       node0     node1
-  1. cached           128         0         128         0
-  2. migrated         128         0           0       128
-  3. dropped          128         0 (*)       0         0
-
-  (*) the counter has underflowed to -128; negative values read as 0.
-
-Without the patch the 128 folios stay accounted to node 0 forever, and
-every further round adds another 128.  The same happens to the per-memcg
-per-node counter: after step 3, memory.stat of the cgroup shows
-"file_thp 0", while memory.numa_stat still shows
-"file_thp N0=268435456 N1=0".  With the patch both are 0.
-
-Move NR_FILE_THPS together with NR_FILE_PAGES, using the same condition
-filemap_unaccount_folio() uses to take it off, so that THPs in the swap
-cache are left alone.
-
-Link: https://lore.kernel.org/20261025110209.4105994-1-ridong.chen@linux.dev
-Fixes: d68eccad3706 ("mm/filemap: Allow large folios to be added to the page cache")
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Byungchul Park <byungchul@sk.com>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: "Garg, Shivank" <shivankg@amd.com>
-Cc: <stable@vger.kernel.org>
-
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 875079464930..f7dfe4765618 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -700,6 +700,10 @@ static int __folio_migrate_mapping(struct address_space *mapping,
- 				mod_lruvec_state(old_lruvec, NR_SHMEM_THPS, -nr);
- 				mod_lruvec_state(new_lruvec, NR_SHMEM_THPS, nr);
- 			}
-+		} else if (!folio_test_swapbacked(folio) &&
-+			   folio_test_pmd_mappable(folio)) {
-+			mod_lruvec_state(old_lruvec, NR_FILE_THPS, -nr);
-+			mod_lruvec_state(new_lruvec, NR_FILE_THPS, nr);
- 		}
- #ifdef CONFIG_SWAP
- 		if (folio_test_swapcache(folio)) {
-
+Thanks,
+Hyeonjun
