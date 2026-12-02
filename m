@@ -1,47 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220941;
-	b=vf5GbeQzaP0Q8xc1WAcgbUdAs6d1xbmjrE1BANpqe5qlImho/p6zyxrsdo9L5NAcDlwM
-	 DXhpbDoXsZ4bJjoADYjwOmSHvlwvQ7is5Uer4tvhtr2lh6uEIsMYRlOm2K/IrLfUkn5P1
-	 G8uszr8vtf9vE9oueeXKd0mNHzk1uzW+lGqLOQw5Yjk9k9O8r2W9GptPh0P3f/rhJNY+h
-	 +WqjBkimyR+TniJgnA2coyGxuvWvO7o76n/PWaeAPrJqW1mcob7KV1j/91m7A+551GZ+L
-	 cMLu+D8ewzlomoZAqXRC+NDqdtB36vzEmA8E2ZDSX6iBgQ21WJqOtH3oqteNxQ+JAYA==
+	t=1796220942;
+	b=Tv94zH2DueI//6QkfrDg1vYj02zHDeve+hgfdgSAqqo3b/9eISnRl6quJL5PYQ2bumcV
+	 BqqYLp+ls1b59LczxI4JwxAKm1hwvlVQhQxyTy/5JamueG/uXjZTY20J6UYeHRMsSVApy
+	 PbfC6ZGTwFbpBGPZ5pkPRvOqL0ZYeqqR97T+DyOWDABnb2Z16lFlQN0F1MYZbLHCwQgMz
+	 4Ry8sOTJOqbxGGXqAs3boTD1MvRg+mSaBPs8MJW/53kuAshaAKJLn9Jm9nPfGXwsLxgEL
+	 SwlBNt/o+6Pzje20aJjb9EoyfgoOJ0zQnSE0XFXqgvA3HmONybq8pnIs8OsHN06Z1zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220941;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=S2sPWDjmRSyCR0iiqNL57QaUGpiBm7gCxz1Wlwgo+uc=;
-	b=VOK/wZihBMkOaCXx7W77ox6o+SP2GHu7SLIBh+kVOzdQPh98CZr1YlPo5UeuEzxDtT3u
-	 p90UIAwQLkSZLpTNGHdy2gRiAK/+X6koRuUe2E2WmQiz3ORFi/hD6uOTpgkjIVsBDVZxg
-	 PNOnt9ANjmIUIT+s6o++3/q+f55VBmev21IuTh5ZU44BWoQ+nf1prvhaerqZUDEXD1A1z
-	 o+ZiNKbns3QRkX3GATZ6jJ9f9vqIq7tYWT8OH+J09bZKRQZ7hNsAuBIi3BXh/1Y4gGeWt
-	 TzeTZafFMq4qYEiULfEkOitG+qrBUbKqYfTIDaBK/7myDzno/XdSaiT/b608f0dE9QA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220942;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=8hTUJaz1eLDrlWQczYHf8oUJfOFsSRFWRmhqHy2wshU=;
+	b=ce9iscGNO6qLMfo2e78ANQ9+ThDaW/4y3HRAsQyIGo6DGuDkeqSEiOeTR6qokdJ8C0ql
+	 qe5TsQQkUO+JhmLHkywrCV7w1/wEBojXlWWp4x6J5dOqmjvpyl8cnWbxABqGbNA4iaSY0
+	 2VFNIgiOsu0yVYpzlnfqP6AZTXxEToShm3h9HrKnbS/BNo+hi4+1VUJ2EhxYyBdXPO3pu
+	 rnshOYX8EaEKfaMC9AoJNk0X8znskd80swcyj/E0U2NouqxFMbSodn7Mw0MCtApwkKRpt
+	 D5uDE5C0n/hC9uTz0B88zyAvSSYN5jrUOpQnGK0Q2LOc994Yv5EuZTza1wP0v9Tn22w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jKtDsqNY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hsal.es;
+	spf=pass smtp.mailfrom=hsal.es;
+	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=zLDIPxb5;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD52E606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 884DD606A322
 	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 884DD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jKtDsqNY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3A4B1F00896;
-	Wed,  2 Dec 2026 14:15:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220941;
-	bh=S2sPWDjmRSyCR0iiqNL57QaUGpiBm7gCxz1Wlwgo+uc=;
-	h=Subject:To:Cc:From:Date;
-	b=jKtDsqNYU/QiAvHd/i7/hZ0tlAt6fa0bVb1tkOPKUqa/1AiG7UX65/fAjT30vkGCV
-	 rH23ZSznAhCl9WAyv7A/MHoVmkP0d1APfcNNUrfy7dtB5iqlwGppmefmLD/+EFgVrm
-	 ssDsa3uzCGYd4BmvDPU04bSzG4D5udRSIabp2aBM=
-Subject: FAILED: patch "[PATCH] arm64: cpufeature: Remove Cortex-X4 from the BBML3 allow list" failed to apply to 6.18-stable tree
-To: ryan.roberts@arm.com,catalin.marinas@arm.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:56:34 +0100
-Message-ID: <2026120234-unscathed-affluent-0a72@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=zLDIPxb5
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jfftM6yNVzKnlF;
+	Wed, 02 Dec 2026 15:15:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
+	t=1796220940;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=8hTUJaz1eLDrlWQczYHf8oUJfOFsSRFWRmhqHy2wshU=;
+	b=zLDIPxb5OxWPayk/s8x+XbnGnBLouCyjDZeA3kOS+IHSudp3Lazi8UGO9RHLzCdORy3rYf
+	/01rIWoj4nWShhChWPqGop5A/pvwR2GpibQVylrSHVSjig+FxmQKJfeIKpPgrv0i3TbkH/
+	VFdD8YAQMfqZHtLlq4zOmymm5T20HkOrfvBKOqF26h1fChkQUwvi5uu86B6YjGl4ybah8J
+	qfa/YsA7VxbhGTAzNH9NqlwvowBkVJOxeOqesbT5dFUOR+r0/ZqGnxRO5T2/YSpcux4CTf
+	5iK5RE0XfD0uixbLK6O1a5Uh95CKgLurtYPwwmgoBRnhwBLHO+vccNZeKMzlig==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=hugo@hsal.es
+From: Hugo Sales <hugo@hsal.es>
+To: stable@vger.kernel.org
+Cc: Ivan Lipski <ivan.lipski@amd.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.12.y] drm/amd/display: Hold the VRR vblank reference only on active CRTCs
+Date: Wed,  2 Dec 2026 14:15:38 +0000
+Message-ID: <20261202141538.3124639-1-hugo@hsal.es>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <2026120220-escapist-flagstick-b258@gregkh>
+References: <2026120220-escapist-flagstick-b258@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,82 +74,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jfftM6yNVzKnlF
 
+amdgpu_dm_handle_vrr_transition() takes a vblank reference when a CRTC
+state turns VRR on and drops it when a later state turns it off. It only
+looks at freesync_config.state, and disabling a CRTC keeps that state,
+so a suspend or DPMS off with VRR active keeps the reference
 
-The patch below does not apply to the 6.18-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+On resume, drm_atomic_helper_resume() first calls drm_mode_config_reset(),
+which swaps the CRTC state for a zeroed one. The restored state then goes
+from VRR_STATE_UNSUPPORTED to active and takes a second reference, and
+the first is never dropped. The vblank irq stays on for good, so the CRTC
+never idles and PSR is never entered
 
-To reproduce the conflict and resubmit, you may use the following commands:
+A VRR change on a disabled CRTC can't take the reference at all, since
+vblank is off there and drm_crtc_vblank_get() fails with a WARN
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
-git checkout FETCH_HEAD
-git cherry-pick -x c6ba16d8157b05e0a05b773422f5d3c5941e22de
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120234-unscathed-affluent-0a72@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+On a Cezanne laptop with VRR always on, each suspend added one to the
+eDP CRTC's vblank refcount, and it stayed at 1 rather than 0 after VRR
+was turned off again
 
-Possible dependencies:
+Treat VRR as active for the reference only while the CRTC is active too.
+Disabling the CRTC then drops it and enabling it takes it again, which
+balances suspend, resume and DPMS, and the get only happens once
+manage_dm_interrupts() has turned vblank on
 
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From c6ba16d8157b05e0a05b773422f5d3c5941e22de Mon Sep 17 00:00:00 2001
-From: Ryan Roberts <ryan.roberts@arm.com>
-Date: Fri, 13 Nov 2026 14:50:16 +0000
-Subject: [PATCH] arm64: cpufeature: Remove Cortex-X4 from the BBML3 allow list
-
-Cortex-X4 erratum 3043263 can cause a load or store to livelock when
-mapping size changes without break-before-make or when contiguous hints
-are programmed inconsistently.
-
-The erratum was previously reported as fixed in r0p3. On that basis,
-commit 5aa4b625762e ("arm64: Add BBM Level 2 cpu feature") added
-Cortex-X4 from r0p3.
-
-The updated Cortex-X4 SDEN v13, dated 18 June 2026, lists r0p0, r0p1,
-r0p2 and r0p3 as affected and the erratum as open.
-
-Remove the entry so Cortex-X4 observes break-before-make, and record the
-workaround in the silicon errata registry.
-
-Fixes: 5aa4b625762e ("arm64: Add BBM Level 2 cpu feature")
+Fixes: 66b0c973d7f7 ("drm/amd/display: Prevent vblank irq disable while VRR is active. (v3)")
+Reviewed-by: Ivan Lipski <ivan.lipski@amd.com>
+Signed-off-by: Hugo Sales <hugo@hsal.es>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 4232ec2333ab3ef16520b399b30d50f17ceb9c63)
 Cc: stable@vger.kernel.org
-Link: https://support.arm.com/documentation/109148/13-0/?lang=en
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+(cherry picked from commit ad40065dc8bd5a5e16b13523d9fef6ac94cf2b66)
+[ Hugo: the function is in amdgpu_dm.c in this tree, and the KUnit tests
+  are dropped since this tree has no amdgpu_dm tests ]
+Signed-off-by: Hugo Sales <hugo@hsal.es>
+---
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
-index 598acae27f9b..bffaa46c664b 100644
---- a/Documentation/arch/arm64/silicon-errata.rst
-+++ b/Documentation/arch/arm64/silicon-errata.rst
-@@ -209,6 +209,8 @@ stable kernels.
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-X3       | #4193786        | ARM64_ERRATUM_4118414       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Cortex-X4       | #3043263        | N/A                         |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-X4       | #3194386        | ARM64_ERRATUM_3194386       |
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-X4       | #4118414        | ARM64_ERRATUM_4118414       |
-diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
-index a79f010fb547..a8a1a73ba1b8 100644
---- a/arch/arm64/kernel/cpufeature.c
-+++ b/arch/arm64/kernel/cpufeature.c
-@@ -2012,7 +2012,6 @@ bool cpu_supports_bbml3(void)
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index 0302109de6baa..170bdedeb1f2d 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -8984,8 +8984,16 @@ static void update_stream_irq_parameters(
+ static void amdgpu_dm_handle_vrr_transition(struct dm_crtc_state *old_state,
+ 					    struct dm_crtc_state *new_state)
  {
- 	/* CPUs that support BBML3 but dont advertise through ID_AA64MMFR2_EL1 */
- 	static const struct midr_range supports_bbml3_list[] = {
--		MIDR_REV_RANGE(MIDR_CORTEX_X4, 0, 3, 0xf),
- 		MIDR_ALL_VERSIONS(MIDR_NVIDIA_OLYMPUS),
- 		MIDR_ALL_VERSIONS(MIDR_NVIDIA_RIGEL),
- 		MIDR_ALL_VERSIONS(MIDR_AMPERE1),
+-	bool old_vrr_active = amdgpu_dm_crtc_vrr_active(old_state);
+-	bool new_vrr_active = amdgpu_dm_crtc_vrr_active(new_state);
++	/*
++	 * A disabled CRTC keeps its freesync state, but drm_crtc_vblank_get()
++	 * fails there because vblank is off. Hold the reference only while
++	 * the CRTC is active as well, which also covers resume, where the
++	 * reset state lost track of the reference taken before suspend
++	 */
++	bool old_vrr_active = old_state->base.active &&
++			      amdgpu_dm_crtc_vrr_active(old_state);
++	bool new_vrr_active = new_state->base.active &&
++			      amdgpu_dm_crtc_vrr_active(new_state);
+ 
+ 	if (!old_vrr_active && new_vrr_active) {
+ 		/* Transition VRR inactive -> active:
+-- 
+2.56.0
 
