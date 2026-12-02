@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220095;
-	b=TqMeCrJsBspEoKEJAkv4SL9d/IRLKrlQmMgxloFejYWLJiipgP2bCSpg/tJ95J181iXW
-	 0Sy/xz9iM7O5z7SRNPBXpfjsSJ0U520NMyVOkcpiYAetjj0oBohJTxdrqcnV8Pcqf0Ftp
-	 DDKbLvdnOV/1f4rYc61IJaQYD2A/uBcEr6zqVigsEMlBP/gPnNOterwx7iqx6ncLpSapq
-	 EC6XyvWbH50SQeynhoRrBBBy7bRJknEbUU+Dmc1QHjgrBk+r9hENQB6rydbwpsJS3ddYP
-	 8q23utTfP1IZO56PNFzylwaB90ya9p2FcdQBRAE8BLJsNS0iwEFM332dTETAT75kVsA==
+	t=1796220097;
+	b=0hufRJpi/CZSWopapNecx0yBmwi1HKTB8L8Xn4AN1CpyVuiONuPXiV84I/7PlRJ6pYzF
+	 gbjd7A/ApKJcA67P3bHM8rk1JSBBXYUU/xS4hzJGUmUPKQ8fHfi4uPDPYXLBauDNqMi31
+	 dDHPpiqiL2iBgQotFo9swM8oVhJYKNwT9MIr7fFRTjoinw8NxZA0/diMKtr93Kuk1/zeS
+	 oxlgd6Njmmucwv+5JaLqH5984TTYPnbVWqgRYLetkq0j4S8Ysd/J+xYB1hmWThU+kskpi
+	 d3apbZaDMIYkeX6PG9+MBfTXXRSbODJ47AKb7lc5UJavjROHv01msG7BriQNbVTq7Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220097;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y6zCeSEMBUvMyzOUn9jnYCYZ9uj3hkoB+M7dJtQzLAE=;
-	b=iMCnYnQJIZJM/+IUgep5LKcNMxYprbca2o0GFBAIcd2cUveKe7Ke7BlFmK2CvP8E5a0R
-	 8165fij8qysrxdrCY1LU62F0CikssGQ+BNLk5NPCzRWra+fNCJ6FGCK+JoxN0oZxzjJFV
-	 Lu8DQb5HmJykJMm6yi/+f+o8FqeI4MSn2ruBYhTysbAVxLH0YWRdKzfFukwG9VGl/17T6
-	 pSB//ZE2oZ+xT4c/BPoVlTzq7+3FvujuFISDR1qw/9eAAEDc+LUgFRkPFmH7HDJ7feUNF
-	 Rt7iAqlpZmHw7XlaYLpxK6kQth6gedkvQGYhbCwCd2hOMLQ8ugX9rcJOwYw3cNIpnkw==
+	bh=YGjiPae/ZwjFQx7AqbHfI7gFxT022uLECyAuvFF/5zs=;
+	b=Qs5ZGE0bUYrEVR4jYiF81lKGwqbwWAFYscMJFahX0PhhfA5DWorEufsVUasOFYa0lajO
+	 Q0LOkRsIscXgQPiyLHzhShxNJ6DC07HnHKvPEJqzmKxTnKnJkgFb6tPNBWRw1J1yH54oZ
+	 U0/ZTmaV083GQUObyoyW5JHwrxe+0vZ67v3tmZSRBcVSyngYAXEC1h07v4rMPK6VRTUFY
+	 i6nAmTsKbTu8QaBzTbBoTVS11opayLR9BErfN5wPj6+EkS16EPKUAafQRWpJCkW0rbZZY
+	 dSzXts8q/ZbCoBCOV7F9t+KAgePWNf4VXSWxudhMEzie3PqyFFwMWqhu9iuJICgrqTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JhApBGEz;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="WO/K9i99";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D367606A32A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:01:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D367606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C15606A331
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:01:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70C15606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JhApBGEz
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so137172535e9.0
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 06:01:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WO/K9i99
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so101823835e9.2
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 06:01:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796220093; x=1796824893; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796220095; x=1796824895; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Y6zCeSEMBUvMyzOUn9jnYCYZ9uj3hkoB+M7dJtQzLAE=;
-        b=JhApBGEzn6H5thz6kxNvirCUMeFQwzR2ZICWnlV5SE1JZEebbk2tFhLDXZ4XxIOe86
-         wnNqKFY0JMdrWXxVnINij7MoQPxZhJFQcqq/mlgYrqAUduswDjsm0m2p/0Ie/XkA1WkD
-         4W2DLLl6FfvymiJLellu4XADeYxue9ZgcWrNqvwEQpB8kg539twXoZNaqL4gTJ/z7en7
-         pHeBV2a6LxR4CAnYZFhcYua6MgUFyuEzO/awd2OXfj4axyFZ1eVzxX5ULm7e3Jirimj9
-         br4oeJBOF3RQu5xmLvuZ/ZzY2m7/9pa90kVUIu61txPwg9ZwAsswzMRpKBbpZMAzbh9S
-         uLPA==
+        bh=YGjiPae/ZwjFQx7AqbHfI7gFxT022uLECyAuvFF/5zs=;
+        b=WO/K9i99EQjsSd9ybeqtAcERh53K5+ni1ILz+X6RzrsZJTqB9sGC2Ulw6oPhD1FMj8
+         AToN8/iFiFSyAf/XVazr4MFy/I0wbetNT4e9tUJoY15arMW2g2Z1Wxw/I/RWGC3O6uDX
+         SalBDmP4i7rUPEziokU6ixqNRE4OTwVzsbUGJJVLBdqxEsUCJVlkmVqwwRP1Ew9ZEgDg
+         Z60Q4r3D6cpY3UdDilqMRMEsTKO72MncKT50AWM4oglYmiwyHfJQ0yS+/g92qoCjrX70
+         NQmsSGn4fNYRxKmDrxBVtKPHXjuClMBxTN4SLrWvsnosCWsoYx2lwICWrH0Nav1PVSBo
+         rQlw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796220093; x=1796824893;
+        d=1e100.net; s=20260707; t=1796220095; x=1796824895;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y6zCeSEMBUvMyzOUn9jnYCYZ9uj3hkoB+M7dJtQzLAE=;
-        b=Y0/6mUCUbPggfAZnZ17tUbjyPSkjt7d65aQ++bzSzmufQgDYjFz9Knw1nYlxuz5BlY
-         QfqGR/nkRhYGMb8IPjVBtKl4TLcIBCzLZxrzmm2UbFGBsPGhj1q2o3GHgTfw2yqJu1G7
-         dMiYQ91ZzalEPBvHOFVEuW5YHajPOJoaSZ1gvRGzKZxMGsKCAU/NYMcVXSN4UB5wpbET
-         NgwV/w0uZoKh+NE6gKg9sOW/sx193NT9McgO86uc89aU2WPsozg8ZxXkkblx/6noUCvF
-         sEhLCN/WwH6YbAaI2emoJCGEBXdUKiBWh/SkJb4OMByAZJBuxyh4Lga4pVnlMMllm0PV
-         C9qA==
-X-Forwarded-Encrypted: i=1; AL+hErGYQCFiCQo1bM20jaaEWsQFFn8pIfrUgWw1FzCGuEUp5CShkjfT7ngGSnPw8pEGkUVz/osy5S4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z98J4nO8uTJJis2kS83bReM1OYDgZb47rOVUP3wfonuIgvA6jHq
-	4EkS6kux+nEmRYedAoabXkKawLzR8WunGiwbTu79AhZ3TVrZ6t/Zyze4O+JACT9woro=
-X-Gm-Gg: AZFdTZdl8mVJtVkYHcY3LxKGYImWQAqwb3fESigvDCMzq/igNEA8HMjmgtTp32gtbyw
-	0pWRp6siM6Chy0bV0UUwovbrczqELSwJ7CrwPzl/TzI71AIgxNa4HoL3x7TorX6CJ8juw4wOCNm
-	U9VikPKqB/e6xWtf2HwETNnRnon3YAcV5Y1JmGD/XglWB1Gj876WM3/5P+udcPMS6egaPrr8IXC
-	/Kh80UqRwQqf8nF10cn9KYqaiYm3EGQtApUrG53SJ9nhvU46Pb/P8XJpSvehwiMM2eci4lfZNme
-	0yUHpPxn35eDR4rXw2AWxJXj9kiJj/hvVOXE/pU8SpdoAFwS7NeqHqoiXUiQBplZcMiydYMr9p/
-	CW7cVJSw8Llb+tV4iOVKcxyzw2COAtj7VbmPOKtcIEgRtvaAIruThXhlEWcOwM1XLbL3o459d5k
-	g/htWtpBOK6EbKXpBiSZHcT+h6rX8wJspUP4qJnQadhiRRsHmJx9Mt+W17ashA/If+kON92cW0g
-	hyxCg7PWFv62hShEjdbxXteUvDJfTO4XrmEiqJ/i4KgdAEdEKx5eiLWqKRn6VqjmClOGu80B/sj
-	lkiayQGM3EVmPXClO3vjoCwBPFJI8HyLP7QNFi/cE+G1Xtg0cOba/ucreSpV6Xuw
-X-Received: by 2002:a05:600c:37ca:b0:4bb:ddef:1587 with SMTP id 5b1f17b1804b1-4bbddef15a2mr229335e9.6.1796220093123;
-        Wed, 02 Dec 2026 06:01:33 -0800 (PST)
+        bh=YGjiPae/ZwjFQx7AqbHfI7gFxT022uLECyAuvFF/5zs=;
+        b=AZ2A2IM8UbiMmkGCr+/zBcLSpODsmYNc+z+IF6+HaPpGH8PugdUCUK8IEkxREIzxSj
+         J0ItWLxXaObV4V8HiKJbpNC1bLFF3xulu0pPv14NFaVDzd3nf2o7W384zr0wnjKfWnpB
+         Dfgirp1bVLOAFuYdjmjLXnL+VKimT+rDOsydRWF4bNDsV3jAgEhuB7tc+XsiO8MliP/I
+         v2EAbm5psHtxokY0OoMM0l4B4qSX2T4yTgHZKWEYX7xVJpqc8ey5tGaDnf5kIEimiNO8
+         8j0nwdfFQS4HH630eaxihTLZLZqaBBnx1oV1vseHDwDD/J6E3uOWjA+/dMzl5rLRxGBj
+         e2hQ==
+X-Forwarded-Encrypted: i=1; AL+hErEfPIZ3Gzu6PXfnkgi5Y5Quhg69Tcq7qm+Megtuv5V/hQoLszKjDdqGKluFFajv6VxYrmp52zI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/wVwbvshwhrG2Fyj08/bHm2rRrRE3kK8hUqCxidi08wmEyxAA5
+	Fw0f7OeHlRldD0zEbuhy79mjVYVhe4eJM5A/KjOyXzJ4lMRtnEP4N1MT
+X-Gm-Gg: AZFdTZegk9EQOLSKoZPyJ6HW8kK1S4s3Oh/SrPuyWkf7hHTmSgCvupSubpikRwzFUfK
+	aVMEUpWtSCPpYl9N2ZQ0LR85IpBan34x+x9K+CjClUehcU4YxRYP62CHdmNhMRZ0fvMi4wtfTz3
+	Nsj4P9ONGzYKWvFC6nFu0yW016ytIwE3da9zHZkvRJ8ICxPBRuB2aO+T4p9yADkyJtxG34mSMp5
+	RdO9hM49XXZ6WRGB+ogWtFSUQ48ZNNg50RlOe5VmXg2ID5++mjup+/2nWJ0YUI5LIOytFOuIvK5
+	6HvoIcYtWSj1eA1b/eDiWFF6FiKTLyswBpE4uuOjYWhsgxJ4dkAEBMdNImqBa9UDpnmcTxIxcRP
+	1TKDORwYm32Kw4w6s/X72Sd5Yd0FrKvWP78f8anMCMTWnXSOgRDDwKaOALi/9HLO0vf2BFlajnn
+	4ax0yT0E61p/DZq57BHkFlEB2TEMhIESSFxujCCYbSrcXCHGOxHUjPpgOqyD4KhOz7U65n4SG2T
+	G4z/vv3dwrQPFzxgIvyifNMdA0JF0n4yHdUbGwdoznMOMBIeBtv6kEXIanaPkTHRZYVTrV+F9bn
+	0AzMgZ5yCkmQkTlylF3X/L5A8DwCiW1gRwny04SgaEyHIguOu8nQfDwtebB6I2NX
+X-Received: by 2002:a05:600c:1548:b0:4bb:7347:d5df with SMTP id 5b1f17b1804b1-4bb88814405mr830360875e9.13.1796220094547;
+        Wed, 02 Dec 2026 06:01:34 -0800 (PST)
 Received: from WIN-11-2.drag-and-code.local ([196.179.202.103])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbab390cf5sm678088995e9.7.2026.12.02.06.01.32
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbab390cf5sm678088995e9.7.2026.12.02.06.01.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:01:32 -0800 (PST)
+        Wed, 02 Dec 2026 06:01:34 -0800 (PST)
 From: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
 To: tiwai@suse.com,
 	perex@perex.cz
@@ -85,9 +85,9 @@ Cc: linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 2/3] ALSA: pcm: Check mmap_count before freeing buffer in error path
-Date: Wed,  2 Dec 2026 14:01:16 +0000
-Message-ID: <20261202140117.1164633-3-ahmedabdelmoumen05@gmail.com>
+Subject: [PATCH 3/3] ALSA: pcm: Clear mmap tail padding to avoid info leak
+Date: Wed,  2 Dec 2026 14:01:17 +0000
+Message-ID: <20261202140117.1164633-4-ahmedabdelmoumen05@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com>
 References: <20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com>
@@ -102,41 +102,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The error cleanup in snd_pcm_hw_params() frees a managed buffer with
-snd_pcm_lib_free_pages() without checking mmap_count. With
-preallocate_dma=0 the pages are returned to the page allocator while a
-VM_PFNMAP mapping may still reference them (no refcount), yielding a
-use-after-free: userspace retains access to pages that can be
-reallocated to security-sensitive objects such as struct cred.
+snd_pcm_mmap_data() validates the request against
+PAGE_ALIGN(runtime->dma_bytes), so when the logical buffer is smaller
+than a page (e.g. 512 bytes via OSS SETFRAGMENT) userspace may map the
+whole page. The tail padding is backed by the same page and may hold
+data from prior use of the buffer. hw_params zeroes
+PAGE_ALIGN(dma_bytes) for MMAP-capable streams, but a stream mapped
+through the OSS path can be exposed without that memset having run.
 
-The previous patch closes the primary route here (the is_oss_stream
-bypass), but the free should not depend on an upstream guard remaining
-in place. Guard it directly: if a mapping is still held, skip the free.
-The buffer is freed on the normal teardown path (release -> do_hw_free)
-once the mapping is gone and mmap_count has dropped to zero, so no leak
-results.
+Zero the padding in the mmap path, immediately before the mapping is
+established, so bytes beyond the logical buffer are always zero.
 
-Fixes: 0dba808eae26 ("ALSA: pcm: Introduce managed buffer allocation mode")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
 ---
- sound/core/pcm_native.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ sound/core/pcm_native.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
-index d77045aba..f8d9d145b 100644
+index f8d9d145b..605e596db 100644
 --- a/sound/core/pcm_native.c
 +++ b/sound/core/pcm_native.c
-@@ -900,7 +900,8 @@ static int snd_pcm_hw_params(struct snd_pcm_substream *substream,
- 		snd_pcm_set_state(substream, SNDRV_PCM_STATE_OPEN);
- 		if (substream->ops->hw_free != NULL)
- 			substream->ops->hw_free(substream);
--		if (substream->managed_buffer_alloc)
-+		if (substream->managed_buffer_alloc &&
-+		    !atomic_read(&substream->mmap_count))
- 			snd_pcm_lib_free_pages(substream);
- 	}
-  unlock:
+@@ -4136,6 +4136,12 @@ int snd_pcm_mmap_data(struct snd_pcm_substream *substream, struct file *file,
+ 		return -EINVAL;
+ 	if (offset > dma_bytes - size)
+ 		return -EINVAL;
++	/* Zero the page tail beyond the logical buffer so the mapping
++	 * cannot expose stale contents (DMA buffers are page-granular).
++	 */
++	if (runtime->dma_area && runtime->dma_bytes < dma_bytes)
++		memset(runtime->dma_area + runtime->dma_bytes, 0,
++		       dma_bytes - runtime->dma_bytes);
+ 
+ 	area->vm_ops = &snd_pcm_vm_ops_data;
+ 	area->vm_private_data = substream;
 -- 
 2.43.0
 
