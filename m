@@ -1,100 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796228776;
-	b=lEfY1mToaNSTitb/nkpSGUFIDdM6o5LP7s4J48Avm/4rr7q4woN7o0wJto78RdmD0q9S
-	 zSKYkB74hd/8owWW5dXY/nAhHEv2fyxDME7hyuzt52ql4DYVAZcb8UZ3scKduGJk/33Ta
-	 8HB4jTAIuhVn5RDPybiSn+pifS35iqXKChnMz6q4zDKOuU7YKRJkOWhkNUQ4+iRuSmcjn
-	 bKC23EFG1R4nS43l8RTGV+swDcUIA/urKmxMsaLmj4NLKBe95i7qeHB7DLMbtwk+5Qx42
-	 OxwjFNaLgH+u0+pSHtbD5evxj4EY73/G5LyyNTxEljRUkrXKmCSzoAcn57iKL+Lg6Hw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kKW+YzScrJerHwcG1NpqslaYbQpCRzbLtk91Z29lq8E=;
-	b=YByPGA6irX/E20wp6V4aT93G+mZmvTdmrH1xqxeShCuFaPluAmXQI8Q3btmA8Dpa0gl+
-	 R+erLFF7hWShPR6Hln8NibyIIIUxCv0LE/4Q5/GCtcVyWICcMvL7bk5AaO6MkIYZfi0f8
-	 Gf0h7Em+cXuV/b03s87rkO2sUWDxnO5hjA+Icob/KmWG/p5KWRiCzN5keK1SbevPCnXOl
-	 GZCAMqjL7t8+TR7jIGy54EblYt/sE0sIBU10FeCmKfpZ0pKYdMFITL2TuVHZOfjmruJnm
-	 yDDqqM0cV1N19aH6HHxwsJ6CoIAioGUf2lNGgK6e2OJXbqC8ro6hY9kwwNmaOhx3Xuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sdu9rfI0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796228809;
+	b=V2ALqX+seDMYLM+/HLD2IpJ9AIOumxTI7VIw5ox1MBgMb758FmaCqatBH2N/pu8p9TH6
+	 HDN5VPnOomIGvHApFXky8FPly1XmrFfS7aNi8YLPlOtT9PMjSU3LxL8QSmsfO5nKapPVn
+	 ldEJMAxtADw85+xYi+msE3z/Vp1ydWMRuxHtfMH+SZ8vYHOO07r6qkffrWH8oFUXWciau
+	 ON80Vus2mCW7aJqZg6KAYS32OhbMnNszIooPd/XUx/xYCFWYgo/124PmcbSiGWmf1sYSw
+	 d4wGm+rpll5y4ESI0sGv/aMIsI5E5JD1xw5FLvEwbEBJYU9hrsgjskjOKgkcTqm2mlQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228809;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=t0cNTknrKNv96Jj4EwRigBBfGg/qe7MfrU8c+PwTD+k=;
+	b=A+7IwLFXsD6+INXPvO8gjBoMqkXw6XK8KGDlV0OySPE3Lc20oq+Ej46XWjjW/+7OUvSy
+	 dhGPvmhyJDIMZHaQ+N+s3aUUmvmtjS1Ck8QaeJ9pMA3hXJzfo5UAgZS1E1b9KGbDDR6r0
+	 z/FTMTQ/PWwYNoNNTQC8EtakM4KfP0MqXHVgz9/ltu/sbHoy5QOqbg1ffV2pricmkqaND
+	 xP2mJ1X1QI/1b01aNaGFwpZ8W9jUkyD6QCnQEQSZ2qm8eL1T5p2GUPe3faHxmnZT4TIDG
+	 eEz/zEDoOBLncyS1nc4jpnH9y1c4jzUoQau9AX/hqqt3J3PipP34PxvSBsibhUHBEsg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b="smc3Kh/H";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=H02mGqse;
+	arc=none smtp.remote-ip=103.168.172.148
+Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69269606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69269606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28770606A325
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:26:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28770606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sdu9rfI0
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-54492d8a988so302011cf.0
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 08:26:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796228774; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ibz/7lmJIJAK1nxHx46n3L3Z9ideK7flrMpjYB4LhRxDDPUv0JQR6MLHKs1Rlzhkxm
-         xaSD+vOBkBqTSfUlsgwEVjtWAJE0eiQRwXSEUmC8aZfWO7eQywu4qRnTBdl8lwrROnTt
-         EoU3oxhBXG0kuqARYabLXat/EB7ctBMA0UV0RFQotleJlY9KDY3ZGfU4vw9SmNzdGA6P
-         Re1+qX51k82K5a2fEBXNqEbUFkGuxZxpbxI3nyQe4KTrmR61ioC2yJnqjRvmPVgf4Jf3
-         Nh0VEwFgOa8HEZ/hmAxhktfEIGrscs2QWNrxlKHBKY6l4AE03dzUa4bTe2V3N89Bm3dS
-         4naA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=kKW+YzScrJerHwcG1NpqslaYbQpCRzbLtk91Z29lq8E=;
-        fh=AdtUnGHv2FHu2i2AIlNh7dgvB3GelURbKG9/UEVnHDo=;
-        b=JcDz0zQaLDwj7J3MF6oeD7hpCRVwol2gwVHCiH11gms37HSPRkc8+qmleGyjVF8AHF
-         KwhGU+jae8hynnGqM/dzWx0TF/Ds/hmD50YE802SMYSn75fQeRcMTH/HQ6TcCyCRiYgF
-         iHR/i+L9CEeb7o5zJUZeGQXegaNfes3wQEHPUf7sAa1g+aOKPLrSmhOe0sOGjiGSloL4
-         Qmh6p1SHYCk3N+pO/uz6DbUV7dvt6/3zcbCiwjqYbbLMIa9O7wMp9LjVLJR6kdgmxRCW
-         ENTjyM2QUwhrxlGwMK7ZXN4KWvPxeHoHJPZnn6dL4AAQs5W6Uw9KU+xmNWAzLk1gp8Ym
-         e9DA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796228774; x=1796833574; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kKW+YzScrJerHwcG1NpqslaYbQpCRzbLtk91Z29lq8E=;
-        b=Sdu9rfI0qYaeqxT7J28dIyBNFOmyhka0+mZ39wvmee2xdwNK8W7xkp4bfOYWJBQht3
-         HDt0E0jKqMbC2MTzFXTyPGQQoprceuIMeETSfUU/SrNEYZhj5gjAABs5srAvKmYSPDN4
-         QT0szOfiF1No0xkip1KzK4IrCP//SxNnWatUSLQIrX0NUrw7kxzRlgcx8DCnvIyWxjm0
-         Iw/RJIngEedok17OuS0HwCbqrDx/3S/1IybUFFTS6DUQw+TZ78semvBZkNCsKknt5/GE
-         fRDlXrW7ndWomkPgq8R5HKf6ByMg1pxUjSaULQkbV2UR9geHsVSH/GA+Z1hbHgt3vC9x
-         Ry4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796228774; x=1796833574;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kKW+YzScrJerHwcG1NpqslaYbQpCRzbLtk91Z29lq8E=;
-        b=tMcArdP7a7Y46Cd85ERssr2ga3EUzhSy25gjHtpuW298TyzUKlfIC00nep61VnmXRm
-         FYL/nhM3G66RwSA4OfwJ2JGDV5SPqe0u3Wwp6pXOGSrXFur/q/mZ5csaNI/FwxXLYb8k
-         mSkdumCjzSt3mQEBUe0j/P7JDZqMWkvVzc6QOIYZuiIPSub3lmnWda9Hu/HRwA8sYDzB
-         ljeeHR1P4vIGjpODXYF5n1YyNcdXKotlLoaki/dKMlMlJmGDhPNPKgW6R4uiZGn5D9KL
-         onW/v8OmXC1QPg5qMskzLcy/22+YJR5MJWRymYL+6K2HUhl/E/7PIUxgyg9ARPpernOB
-         yQpA==
-X-Forwarded-Encrypted: i=1; AL+hErHuUvP3fNLMgIOcb/NHh+zAUKtc+ChRSjZWY4hOnJig93Nsbft0m4WMbiTQ+whFLwD/eWuvDyc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8H4PnSU/Ymy5aO/CTazjMOuongX794zemF3VSJ1IjYtNjo/3pZ
-	5iCyoNw3VGHwJ3ihiKxHqY8v2TM4CD4C0sC39ACBlhtYW8aG+Qgk0WMka98YQ4tLxhRrnvWsowF
-	HXaKoitvWClXi88tqx53uFlsLzJn0jT2yEqIhQqvy
-X-Gm-Gg: AZFdTZfipH0LnptR6NqIoY9HJ6Aufgo/lqWk4DIq8z4v3UjdaUeIw0A7hGcLBV6cdlB
-	RGvjwN3Y7aGp6/8amffMnHAwWRFb0WfY5k16Wxl2EBcIW6J6jPdP/xmuUs6Eij58NBiZ3MJktTS
-	sF2wYZ1oLYwBtEoQeZU1Tza48ppPUCkKLGVIjLwroQo6L9NdjO/Tmt3oTuX4C5R7MbDYBQ8AVHC
-	44lJZmPJoXv6Cs4DWThOQ+PiJCVXnZcJUfSWWCFMO5B476fdKMwZFaaGTgkVT0j3ZVrKXOAztut
-	xirwkG/4UvDLf7gemvtJAB+KDdaC4rQWObtLQlGhhMltD3iuL3qfCgpV+/2zwrf1Scc5rdF8nsL
-	bKGU4cE4ko/8CfKitQ6k0Qd7lVLCvSbNpF/C08ZTnuSjaYki/iqbLNvsJ3OzTQDM2fm4=
-X-Received: by 2002:a05:622a:2590:b0:535:9aa3:5ebb with SMTP id
- d75a77b69052e-55e1aed86abmr17083051cf.8.1796228773692; Wed, 02 Dec 2026
- 08:26:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=smc3Kh/H;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=H02mGqse
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id 6A3EFEC148A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:26:48 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-05.internal (MEProxy); Wed, 02 Dec 2026 11:26:48 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796228808;
+	 x=1796315208; bh=t0cNTknrKNv96Jj4EwRigBBfGg/qe7MfrU8c+PwTD+k=; b=
+	smc3Kh/HglGao1s+xCj/gXVJXy62BbpNtKgMBRqylS8WTPeGIO4G32nGGKuiYU5z
+	Htlt0//y4JX8rJMgbQhGhLje3OClUx8He63tb6WN5BHRX3CzqDePEjUtTyHKiUK9
+	LYJWxorpSI+a7ubK3SSk5E6v+bfAaT6CnsNtmFKVAxfcyQaBIrqqDkVgRRzT66Up
+	mEF2az7OPX0QKHMjaQcngSpl80oUrXBdRibvNTV+5xvyNO4YFQeVLKeieMC+1qcd
+	bBSwzKYsLUpgJrvTedB2D0B3TWoEsz59H42md46+BwFpK0rrbJz3hlSuWA0lv4Gs
+	OCII9XPm1AU9B+HsJ8n4tw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796228808; x=
+	1796315208; bh=t0cNTknrKNv96Jj4EwRigBBfGg/qe7MfrU8c+PwTD+k=; b=H
+	02mGqse5ZipE+zVSLk2SZam7aLS+8rHgrwnjz6jgobn2yDjMjOA+NPeiLh3dC071
+	/q5AZmskkD1gGD+avUS+wAMUT34yzNwj7SqEU8ptt3x4/HQufj3iWG1JthLsrcCN
+	62EI6a9f4Hp1V6tKLYGCncsCfJtz+wxUXwrew1dFF0x+0pRFxNhRq8BoDDYewh/g
+	tNSTZy4kR5NN4xO6zbgjq8hjpeBcCgJAZU8JgufMBMXd7LkYVny+NZAFbzyDbUSx
+	jJwQFJ54/wj8wpco3ug99Thy48bOokKKQHbXCvgG7qCubIwx/JQx25t7o0IKkfCe
+	Ruz7fkB1GototmkL74Q2A==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796228808; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:FO0Me7A7ICxgh72YkKvVUSKKELrKLRrbrtUh9iQ55W3G7xw
+	3qb+CkbrHU2Coatx9EVJyc9rDCYvPIhsLfm1vkwGSdRq+aOLaxWgkk00apzsUpPL
+	aMekMq+jGKLEjPekAgVIhW0mc6ul4UP/Q5yTiM0nzxwnNV35Rev4NPFtZfu6NIK6
+	CQRqFlePrfL8U9bCNfTpPKk5EW0R4k7DdKCw3B+BsqlU7aGFOeEofRMq8fV6xpiO
+	MT9VnYPOukrD3loYKEdEmeV0VEspFZYYt/AZktPtVlp2U5ZhHEOfw7K6N2N1O8aK
+	WDktYHUhop/3s/uO2W6J9kTifzzNioQwkca9qxQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:orAFODBVW3Wh4I1dcFAj5Bfj7kbTi4viVSyi4ztKVck=:ieQz5W9WS+WXOpt70FxSN10rQf6At4dALAJAWFzeLM8=;
+X-ME-Sender: <xms:yEYQa2go9VfgOGjhRNA_xIjvk9uJKq6i8wRA-s0DgfwPE_oiKZPSOw>
+    <xme:yEYQa5mEQ1jalmpLQ4cYq-BfaJYvgxezmotUgUi5XX7REKx3ivEy4FxP8ghj-WKTj
+    y40jzD-pJdwz2dl_4tOvCyoWoG7Qf18UPIurwLYgiQw-Qx574OOuoCf>
+X-ME-Received: <xmr:yEYQaxvACrDeVXmbZx8GlRnIcPRIDk9FtLmwZVOwfI-Nch9N2LOBPy5hlmFRrlSl1iPScIUEquYFb5-mGmLJ_MPWJOzxh78>
+X-ME-Proxy-Cause: dmFkZTGw/XewOeUkQeAJnXerRBTRFvNKu3gs08OF8omX2P4OzN/0wL0widKVoh8YTN86RQ
+    VAv0C1XwkYpA4dqsG0yhIKSeE/132Xi7kK2fyZMgrm6yL698cUjw/EDYTdL/ZVICyNo91x
+    VPI19loR34nvRosYFj5upJEslm6F+hGvMsdXBvzUxmtHDJroNzKNec0uJF1go3I8V7xeyq
+    aFykd4iQRe4v2LQRDxp5uL52VLr7JGWOuy9p9CX1YbL4a2kqnkcx3rrTsiJXaXTJnhuAZx
+    ynn8rBQhzprUwkDbpHb3VJBxopBHvj6Ys1vcrx70O/W7u85mOaFs4BVi7XCrlfGq5ssThH
+    /v+JoUq2bC9Pon+igYZrgWiA4Kt71s4cxfdHrllJmOPR29lAkt5i9CLuDLfEvBH2tmrQIr
+    ICvokuhFZTlVHZcfxu2kEqanyJ7YJAPntMjWn9MKIzZVc9MtrsmS2Pb4te8wnfiNcUQ3V1
+    W3CMnDsdozFZsxAVvR2Dz4MtFxWsXp4aREeAN1BAV8fF9K4g8shXxgieqVJVV3EAqjv5vG
+    zmv7NE/fa0pRl/fQCpaeZSATLj7fYoghf4EaDBmjiqhts0YMxUqshhiIU1fOGA/fLV/mjd
+    EnaKqYtx52Ya7DnNhgdia08yIcgaO/MUHSh5/FCCrdsav2QM7SJ47GTC6m5w
+X-ME-Proxy: <xmx:yEYQa_bCnC3ecP64JsZE4wPuBBMX3P5VBXajaX9YQWvwevTueJcFTw>
+    <xmx:yEYQa5A2MNNmXAaQ9AKP9X_2vC3g09if_vtFVLn5rIqmldgbeiCZ-A>
+    <xmx:yEYQa39R7nqL8EsLiRV6Ax0yRIygzpdwLBqGfNUhTNB-mxHvpdtB-w>
+    <xmx:yEYQa1TJy4BmzOjiVo-76eXpLHmCxgG6nvzKLFP3TSzLJo9XI5_KCA>
+    <xmx:yEYQa2ipMEFtu4o2RosBnWB1pFcQGg2Wj-ty1bX6FLB9MV7GgQ7BlrCv>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 2 Dec 2026 11:26:47 -0500 (EST)
+Date: Wed, 2 Dec 2026 17:26:45 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] media: rcar-isp: Account for the header in the
+ ConfigDMA bounds check
+Message-ID: <20261202162645.GG3157946@ragnatech.se>
+References: <20261202151718.694973-1-hyeonjunhong330@gmail.com>
+ <20261202151718.694973-2-hyeonjunhong330@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,210 +130,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261013194005.96615-1-zide.chen@intel.com>
-In-Reply-To: <20261013194005.96615-1-zide.chen@intel.com>
-From: Ian Rogers <irogers@google.com>
-Date: Wed, 2 Dec 2026 08:26:01 -0800
-X-Gm-Features: Aa3M54pRUJOKKad4w267HcdmYigZyJeS8uNeHh0f6hLgmIZXlIUonu_OhkStaOw
-Message-ID: <CAP-5=fX3vSBuB9K=hDcHUKQkVuJhzD=COY1sW_BaRAiQifASbQ@mail.gmail.com>
-Subject: Re: [PATCH] perf/x86/intel/uncore: Add Granite Rapids CMS PMU support
-To: Zide Chen <zide.chen@intel.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Andi Kleen <ak@linux.intel.com>, 
-	Eranian Stephane <eranian@google.com>, linux-kernel@vger.kernel.org, 
-	linux-perf-users@vger.kernel.org, stable@vger.kernel.org, 
-	Dapeng Mi <dapeng1.mi@linux.intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202151718.694973-2-hyeonjunhong330@gmail.com>
 
-On Tue, Oct 13, 2026 at 12:50=E2=80=AFPM Zide Chen <zide.chen@intel.com> wr=
-ote:
->
-> Add support for the CMS (Common Mesh Stop) uncore PMON unit, shared by
-> GNR, SRF, GRR, and CWF. One CMS box exists per CHA box, at a fixed MSR
-> address: 0x3400 + 0x10 * unit_no + <reg offset>.
->
-> CMS is not enumerated in the discovery table, so it is added as an
-> extra MSR uncore type instead of going through the normal gnr_uncores[]
-> array. Since the CMS unit numbering matches the CHA unit numbering,
-> build the CMS box rb-tree by mirroring the discovered CHA (die, id)
-> pairs, ensuring CMS boxes only appear where a corresponding CHA exists.
->
-> Make generic_uncore_msr_ops global so the CMS type can reuse it.
-> Opportunistically add the intel_ prefix to match the naming convention.
->
+Hi Hyeonjun,
+
+Thanks for your work.
+
+On 2026-12-03 00:17:17 +0900, Hyeonjun Hong wrote:
+> risp_io_params_buffer_prepare() fills the ConfigDMA buffer with
+> address/value pairs starting 8 bytes into the buffer, the first 8 bytes
+> being reserved for the header. The bounds check in
+> risp_conf_dma_prepare() compares the size of the pairs alone against
+> RISP_IO_PARAMS_BUF_SIZE, so it accepts one pair more than fits and the
+> last accepted pair is written to bytes 16384..16391 of the 16384 byte
+> buffer.
+> 
+> The number of pairs is controlled by the parameters buffer queued by
+> userspace. v4l2_isp_params_validate_buffer() accepts repeated blocks of
+> the same type and a header-only block still results in register writes.
+> For example 171 header-only RPPX1_PARAMS_BLOCK_TYPE_CCOR_POST blocks
+> with V4L2_ISP_PARAMS_FL_BLOCK_DISABLE set (1368 bytes of block data)
+> produce more than the 2047 pairs that fit.
+> 
+> Include the header in the check.
+> 
+> Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Zide Chen <zide.chen@intel.com>
-
-Reviewed-by: Ian Rogers <irogers@google.com>
-
-Thanks,
-Ian
-
+> Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
 > ---
->  arch/x86/events/intel/uncore_discovery.c |  4 +-
->  arch/x86/events/intel/uncore_discovery.h |  1 +
->  arch/x86/events/intel/uncore_snbep.c     | 81 +++++++++++++++++++++++-
->  3 files changed, 82 insertions(+), 4 deletions(-)
->
-> diff --git a/arch/x86/events/intel/uncore_discovery.c b/arch/x86/events/i=
-ntel/uncore_discovery.c
-> index 0a22edf4d509..170f299385a0 100644
-> --- a/arch/x86/events/intel/uncore_discovery.c
-> +++ b/arch/x86/events/intel/uncore_discovery.c
-> @@ -532,7 +532,7 @@ static void intel_generic_uncore_msr_disable_event(st=
-ruct intel_uncore_box *box,
->         wrmsrq(hwc->config_base, 0);
->  }
->
-> -static struct intel_uncore_ops generic_uncore_msr_ops =3D {
-> +struct intel_uncore_ops intel_generic_uncore_msr_ops =3D {
->         .init_box               =3D intel_generic_uncore_msr_init_box,
->         .disable_box            =3D intel_generic_uncore_msr_disable_box,
->         .enable_box             =3D intel_generic_uncore_msr_enable_box,
-> @@ -743,7 +743,7 @@ static bool uncore_update_uncore_type(enum uncore_acc=
-ess_type type_id,
->
->         switch (type_id) {
->         case UNCORE_ACCESS_MSR:
-> -               uncore->ops =3D &generic_uncore_msr_ops;
-> +               uncore->ops =3D &intel_generic_uncore_msr_ops;
->                 break;
->         case UNCORE_ACCESS_PCI:
->                 uncore->ops =3D &generic_uncore_pci_ops;
-> diff --git a/arch/x86/events/intel/uncore_discovery.h b/arch/x86/events/i=
-ntel/uncore_discovery.h
-> index 142e1b56cfc2..cececf6ecdc5 100644
-> --- a/arch/x86/events/intel/uncore_discovery.h
-> +++ b/arch/x86/events/intel/uncore_discovery.h
-> @@ -151,6 +151,7 @@ void intel_uncore_generic_uncore_mmio_init(void);
->  int intel_generic_uncore_msr_init_box(struct intel_uncore_box *box);
->  void intel_generic_uncore_msr_disable_box(struct intel_uncore_box *box);
->  void intel_generic_uncore_msr_enable_box(struct intel_uncore_box *box);
-> +extern struct intel_uncore_ops intel_generic_uncore_msr_ops;
->
->  int intel_generic_uncore_mmio_init_box(struct intel_uncore_box *box);
->  void intel_generic_uncore_mmio_disable_box(struct intel_uncore_box *box)=
-;
-> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel=
-/uncore_snbep.c
-> index a97cd029db36..3abbc1bbf577 100644
-> --- a/arch/x86/events/intel/uncore_snbep.c
-> +++ b/arch/x86/events/intel/uncore_snbep.c
-> @@ -6492,6 +6492,32 @@ int gnr_uncore_units_ignore[] =3D {
->         UNCORE_IGNORE_END
->  };
->
-> +/*
-> + * One CMS box exists per CHA box, at a fixed MSR address:
-> + * 0x3400 + 0x10 * unit_no + <reg offset>.
-> + */
-> +#define GNR_CMS_MSR_PMON_BOX_CTL       0x3400
-> +#define GNR_CMS_MSR_PMON_CTL0          0x02
-> +#define GNR_CMS_MSR_PMON_CTR0          0x08
-> +#define GNR_CMS_MSR_OFFSET             0x10
-> +/* Type ID for CMS */
-> +#define UNCORE_GNR_CMS                 50
-> +
-> +static struct intel_uncore_type gnr_uncore_cms =3D {
-> +       /* Keep the PMU name aligned with the published CHACMS event list=
-. */
-> +       .name                   =3D "chacms",
-> +       .type_id                =3D UNCORE_GNR_CMS,
-> +       .event_mask             =3D SNBEP_PMON_RAW_EVENT_MASK,
-> +       .num_counters           =3D 4,
-> +       .perf_ctr_bits          =3D 48,
-> +       .event_ctl              =3D GNR_CMS_MSR_PMON_CTL0,
-> +       .perf_ctr               =3D GNR_CMS_MSR_PMON_CTR0,
-> +       .ops                    =3D &intel_generic_uncore_msr_ops,
-> +       .format_group           =3D &snbep_uncore_format_group,
-> +       .attr_update            =3D uncore_alias_groups,
-> +       .cleanup_extra_boxes    =3D spr_extra_boxes_cleanup,
-> +};
-> +
->  static struct intel_uncore_type gnr_uncore_ubox =3D {
->         .name                   =3D "ubox",
->         .attr_update            =3D uncore_alias_groups,
-> @@ -6595,15 +6621,66 @@ static struct freerunning_counters gnr_iio_freeru=
-nning[] =3D {
->         [SPR_IIO_MSR_BW_OUT]    =3D { 0x2e0e, 0x10, 0x80, 8, 48 },
->  };
->
-> +/*
-> + * Neither the free-running IIO counters nor CMS are covered by the
-> + * discovery table, so both are added as "extra" MSR uncore types, in
-> + * addition to the ones enumerated in gnr_uncores[].
-> + */
-> +#define UNCORE_GNR_MSR_EXTRA_UNCORES   2
-> +
-> +static struct intel_uncore_type *gnr_msr_uncores[UNCORE_GNR_MSR_EXTRA_UN=
-CORES] =3D {
-> +       &spr_uncore_iio_free_running,
-> +       &gnr_uncore_cms,
-> +};
-> +
-> +/* Build the CMS boxes rb-tree by mirroring CHA's discovered boxes. */
-> +static void gnr_uncore_cms_init_boxes(struct intel_uncore_type **uncores=
-)
-> +{
-> +       struct intel_uncore_discovery_unit *cha_unit, *cms_unit;
-> +       struct intel_uncore_type *cha;
-> +       struct rb_root *root;
-> +       struct rb_node *node;
-> +       u16 num_units =3D 0;
-> +
-> +       cha =3D uncore_find_type_by_id(uncores, UNCORE_SPR_CHA);
-> +       if (!cha || !cha->boxes)
-> +               return;
-> +
-> +       root =3D kzalloc_obj(*root);
-> +       if (!root)
-> +               return;
-> +       *root =3D RB_ROOT;
-> +
-> +       for (node =3D rb_first(cha->boxes); node; node =3D rb_next(node))=
- {
-> +               cha_unit =3D rb_entry(node, struct intel_uncore_discovery=
-_unit, node);
-> +
-> +               cms_unit =3D kzalloc_obj(*cms_unit);
-> +               if (!cms_unit)
-> +                       break;
-> +
-> +               cms_unit->id   =3D cha_unit->id;
-> +               cms_unit->die  =3D cha_unit->die;
-> +               cms_unit->addr =3D GNR_CMS_MSR_PMON_BOX_CTL +
-> +                                cha_unit->id * GNR_CMS_MSR_OFFSET;
-> +
-> +               uncore_find_add_unit(cms_unit, root, &num_units);
-> +       }
-> +
-> +       gnr_uncore_cms.boxes =3D root;
-> +       gnr_uncore_cms.num_boxes =3D num_units;
-> +}
-> +
->  void gnr_uncore_cpu_init(void)
+>  drivers/media/platform/renesas/rcar-isp/core-io.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
+> index b60b91f43d42..5c6018491160 100644
+> --- a/drivers/media/platform/renesas/rcar-isp/core-io.c
+> +++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
+> @@ -507,8 +507,8 @@ static int risp_conf_dma_prepare(void *priv, u32 offset, u32 value)
 >  {
->         uncore_msr_uncores =3D uncore_get_uncores(UNCORE_ACCESS_MSR,
-> -                                               UNCORE_SPR_MSR_EXTRA_UNCO=
-RES,
-> -                                               spr_msr_uncores,
-> +                                               UNCORE_GNR_MSR_EXTRA_UNCO=
-RES,
-> +                                               gnr_msr_uncores,
->                                                 UNCORE_GNR_NUM_UNCORE_TYP=
-ES,
->                                                 gnr_uncores);
->         spr_uncore_iio_free_running.num_boxes =3D uncore_type_max_boxes(u=
-ncore_msr_uncores, UNCORE_SPR_IIO);
->         spr_uncore_iio_free_running.freerunning =3D gnr_iio_freerunning;
-> +
-> +       gnr_uncore_cms_init_boxes(uncore_msr_uncores);
->  }
->
->  int gnr_uncore_pci_init(void)
-> --
-> 2.55.0
->
+>  	struct risp_conf_dma_write_desc *desc = priv;
+>  
+> -	/* Bounds check, 8 bytes = address (4)+ value (4). */
+> -	if ((desc->count + 1) * 8 > RISP_IO_PARAMS_BUF_SIZE)
+> +	/* Bounds check, 8 bytes header + 8 bytes = address (4) + value (4). */
+> +	if (8 + (desc->count + 1) * 8 > RISP_IO_PARAMS_BUF_SIZE)
+
+Nice catch, but could you move the magic values to defines, maybe 
+something like,
+
+#define RISP_IO_PARAMS_HEADER_SIZE 8
+#define RISP_IO_PARAMS_MAX_PAIRS ((RISP_IO_PARAMS_BUF_SIZE - RISP_IO_PARAMS_HEADER_SIZE) / 8)
+
+And use them here? I really should have added RISP_IO_PARAMS_MAX_PAIRS 
+myself when writing this...
+
+>  		return -ENOMEM;
+>  
+>  	(*desc->buf++) = desc->base | offset;
+> -- 
+> 2.34.1
+> 
+
+-- 
+Kind Regards,
+Niklas Söderlund
