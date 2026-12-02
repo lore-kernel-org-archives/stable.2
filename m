@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221030;
-	b=FAGhMkoPhfDpJYeiaW1WTWOWeIvELK/5HdWNT2Ow6S1S3jtlq8LO9qEaynHotgGIVF3A
-	 afKrjYLTAvltwrqWL4vmfHQWAjGgzv5xpHnoZcZOxuLpviXLXQt+4jZA6zWxxotG9HXBS
-	 k5sgGFI8e9u9bCMQpRc+Mdbj9TfbhonGVM3vkvuIqxd/RQOXCxTVAH2CVMh1w4u2uWygW
-	 tmy8WAEwXvGFSiLfl2mc2rgmejFSxxZlUx0gkQ4fOtmrDajh7cAZdEL4/TGGtGCcbPzp8
-	 njrtSeCI8kuRu0B+VNW43H2fUvrqvnMfXIUbu4YQ+yRowA8dI3SlIAerHcBJa3klVkQ==
+	t=1796221034;
+	b=2FVSN2NsZSqj53KPFSZxzI6Fq3TaY3I8x9darcWXYpusOq47GFRKme88oFnZyxOHz6hw
+	 PGhdzIyI+BELoEl0Fnku3ZN/DgauQEeOd03oXwYm78LQUb6OhhRVfC938+GTAuhx2Sb+d
+	 LNE1FLhjmugL9k7c8necfikeM681svglSui4/HIJHrX+fN3S08fkTRh6EnYlomP+hEXSQ
+	 LNZakSsaS4GsD8C0+OaKEH2UH0NpEaCs9O1XrdOoqLdgFHgqiUIcW7qrcJPQlPhknrFgc
+	 xylTBKAY9oNy9v/PewHWlyryB+GSg5xVerVP5hRYdodYyEUM7tnEsNiidyuOLk+MIlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221034;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ygnZMmWi0Q547Ey1DTkDZzAiHxRjipfu5bY9FSJ9f8Y=;
-	b=tK23GpGy1ODzwzJ/eeLBsefMEx6cSmsZisi54NLnAzqfmm+eDRMxOlC+14iz9H8pY1XW
-	 fyNXyIOccU4zEo3kBxRm4tvJiYcpok9a1dvboU6rvV/V8RcqtM725OfNdy7fQLjVs7HLj
-	 Lt9TEvXYh4eioYlN+UEx5S/Aw/mkqg2/UD4zziyZGO3lwfA1aHYChoFOwz379uY/OlIhq
-	 IMXFST6RMhEkZG9zmTiEm0qO9qR/7Ix3k2pDEK1L/w7Wl/lBnz+oCkBKeYaCtNkjSoZN5
-	 pgKmuWXaftkan7ZUKr0ECaD+Y4TsMDmJ3184KYPDosRFT8WzZO7OlcnO7OiWjT/295g==
+	bh=6HSYqSGqI9MVHnd0xn16cwXO3DWnPWjf4hwKIjk396o=;
+	b=4vgsqJuexp/MKNyX7eIPquQHWXiQezJ+W/Lri59QVHFhehnA/YReLQD5IxCTZYmEIQ43
+	 YYFXKZtC/L7WEEPXDdDq3YzjS4zyP1n9fAl/PxiOtCZyGpUYR3ALNEZbnsRzFMDHnfEg/
+	 /sgbLFeU0GgDpcw0gfwb32l8dqEGS61v9ODWfYQy6XVptOfk2VbupmACdFJJXjzwNTtDh
+	 fJZsPUxgyA1iOs6LnFNT5HMmWPAMD4W9Xgb3inBpT+SuywSv2PfdLMQinVtvBRiqYsgux
+	 n2Qe6AokkgNauhyx/jZQwLSEQQVPjYAXVdBtd6xz154pJHj+cFEA/fyqFyKS+eFivJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hMJCMhUB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BWfutpp3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931F9606A339
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:17:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F35606A329
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hMJCMhUB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61D151F0089A;
-	Wed,  2 Dec 2026 14:17:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BWfutpp3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 232FC1F0092A;
+	Wed,  2 Dec 2026 14:17:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221030;
-	bh=ygnZMmWi0Q547Ey1DTkDZzAiHxRjipfu5bY9FSJ9f8Y=;
+	s=korg; t=1796221033;
+	bh=6HSYqSGqI9MVHnd0xn16cwXO3DWnPWjf4hwKIjk396o=;
 	h=Subject:To:Cc:From:Date;
-	b=hMJCMhUBQ3p6mGk/ue/pf6EpHQs2wCe3fLjAdlwsAMgIXzR4zDT5scv40PE1Fq8VH
-	 zIfS3PcDFZ+c38fW2FsoToDau6CbpA6ERZlqXy/TqCDD/tbgO7pPdJbnMUdEtPSX7c
-	 Afh8I3fzmEbSEB3kKQteLImnD2OWM0xQP1DfUMdM=
-Subject: FAILED: patch "[PATCH] fbcon: Avoid cancel_delayed_work_sync() in atomic context" failed to apply to 6.18-stable tree
+	b=BWfutpp3lVb5AZp6lDPk4BJlV1NdanMjPcGsMba4eY3jsl1Flj7se9OtDRDSCXUM2
+	 NaXR6Ny3tXGeJV6UEQaS7gOmN6Lv7kUKsoZd+XqMEvTz7RbT07S8CGVGT80l+kpDoJ
+	 gurrVQXdzVM+U49EVfp7ubofNH2NUAo4MekV5twA=
+Subject: FAILED: patch "[PATCH] fbcon: Avoid cancel_delayed_work_sync() in atomic context" failed to apply to 6.6-stable tree
 To: yaoyiqi3@huawei.com,deller@gmx.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:00:57 +0100
-Message-ID: <2026120257-hurling-subject-d5e0@gregkh>
+Date: Wed, 02 Dec 2026 14:00:58 +0100
+Message-ID: <2026120258-task-ovary-7d3b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x b3a3f241dace3d4a775e1401b53a3f6d304534f0
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120257-hurling-subject-d5e0@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120258-task-ovary-7d3b@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
