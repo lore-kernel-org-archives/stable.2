@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229288;
-	b=iVue6n205zTHuMzzN4iqAIvRVbT8jjrJeoq9feSdbiPG9jUnUEwisXix56zImm9jVzeg
-	 W3YiUr3lB8QrxpmdcraJo2vDaVIysJ4vSm4DT9Cjb6l1ai4dtK/9PYAYc4vvvkGFLpl47
-	 W91rWoFpXi0A2G++jLEAZkBzsETZei+KVxDpHWQB9No0BZaZOZuHmQnXWlgnmCNoZyh51
-	 EkZaWynp528VnHQQmhBy0aM0EmiOfDfr5I2OUDf3Vm4YT8rMBWhzoAYgahqGoX0C2ZJuM
-	 gpo8a1kYzOqEpWBM+D/zALqTeV+uj1IOctafy25D/DvtHFoTLW7KW3vYZKn4qoLLo+Q==
+	t=1796229291;
+	b=0Ejrrk/kwdjwyfZlx4XHylYOLcyYTIFdlHqdV684r8TibIyn6wBgQH89MEflU7ZP6o0U
+	 TSrLj1/S4Jaw+VmbXpFaqSl0IW4ZTRr6qVs26tVFXBTFJum9hFhKq5//PHmuHd0tw7dEr
+	 WARzU8JRKTceZ4MReQNUeLwzmpnaxAMoi9uA4JrjGCInj/e7ZcVqRRng5yAH6IfL8Od5D
+	 O/iqXCSVqMddPD88Xcgpbiv5TM+XoeQaSNFyK4FAqCYmmkeC6cEH5+DRSeE87sZ1eC4Pa
+	 oX5sc+FajQ8FXjKmttFMuT/ZxRFc5uO7a3AXfxrHZwSupSHLA4lSc1StMfaLeO+FxFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229288;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229291;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Gh5fJX2E0Y13cklYptgCHUCPsOzDoofNNP+etaT+mSA=;
-	b=ph4nhW0G8EdLn9R9FdbhoU3uiS8ZzK02imY/Qjlk2AhNdAYsJ6qy8ohtODgZHvPKWHXL
-	 8wglvw0i27Tsr20N4LBDBn6Wjq7+BkmfaLsGugRXtjJrLdE1jn7bwqd0VOeZy0P79AC1S
-	 jIT3NoStWBe2LcFabLKfEqnk9msd06XM886SU9h212TkpKG+b6ubxR15vQS+xfhNVf/Gn
-	 a1rD+JpDorQD8sAMgcKyn+PTAQgk9cz8WkpwrWpJZ/rcoOA/gLNBvPs6v2EXEC3jnW9yC
-	 G1LaKkYRL3OTbEVFjeJSDwtP/C9Q+Di9sTYVi1EQ+619foSdGFIER8+f4aoPAyRp28g==
+	bh=kryLTpRiR3wWbVTjhRNVHHOnlsE/gYMRJUM1cwsQEqg=;
+	b=eZ5czWbmzHHrP66bxCdwRbtKk3Vt3MTOmyichDtH9FvJigFZ0Q15/gs0G9GlvU8wto2I
+	 2D865EmNE/fbhTDiWAFxp3I5iDxe47g4zHrsqUhXs0/pBcm5+JROKiFZ1rq0HZGi/EZuZ
+	 SuHbtC7tSNegk5FqvyYrTl1V/+R4K4f3eCAkt1yA/rcL/4wNvSj+oqqnQspohoNOYLYbq
+	 7RJHXOl5kK5YI1QNtxUa2ieobcutTv2ehy5G9cQKnUFSQjavao73hLpI+DlGm0RKB8O8P
+	 0BtAnCFNbH5bAdCIh+PT8HkYZAapodrNzzfRMSlRFJfmZodncizmyEghad15zTMKrUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="HS/Cgo/y";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2F+ffmEC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42521606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:34:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39352606A325
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:34:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HS/Cgo/y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 731AA1F00897;
-	Wed,  2 Dec 2026 16:34:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2F+ffmEC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8321F0089C;
+	Wed,  2 Dec 2026 16:34:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796229288;
-	bh=Gh5fJX2E0Y13cklYptgCHUCPsOzDoofNNP+etaT+mSA=;
+	s=korg; t=1796229291;
+	bh=kryLTpRiR3wWbVTjhRNVHHOnlsE/gYMRJUM1cwsQEqg=;
 	h=Subject:To:Cc:From:Date;
-	b=HS/Cgo/yypkESGapVz0AAzrA8myA1t3nj4xyu+a+citqcoxoijaD6Cl6YQdEj5Gr5
-	 NlZN9MJPjRIyCJUZwJATHsxBNisItm6g5hFRjCaPlEbXEzMhnerZrijWUg3MbFXEUz
-	 jPjYMtCQHKSh/ghCa6L1xM2N5SF3r2M7OyFSVINw=
-Subject: FAILED: patch "[PATCH] smb: client: convert path_consumed to mount charset units" failed to apply to 6.6-stable tree
-To: fredric.cover.lkernel@gmail.com,pc@manguebit.org
+	b=2F+ffmEC7JdRL0/8p750cYcBjcouL2v2hW6MznwmfOBwcAXCjiF/xRHgWj2w/kPlM
+	 M0EHpAd5RXwzNux7AU9d4p3xYQY+CsgcLSbtV/sS9TlSHq+8/jpSPFaWIxadYcXWbp
+	 +ycbkSHDA8kj3cs/t6IeX30Keqm/Z64DlwUHfNQ8=
+Subject: FAILED: patch "[PATCH] net: stmmac: drop the rest of the frame when napi_build_skb()" failed to apply to 6.6-stable tree
+To: aiyengar1990@gmail.com,kuba@kernel.org,maxime.chevallier@bootlin.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 17:05:25 +0100
-Message-ID: <2026120225-banister-race-ec5d@gregkh>
+Date: Wed, 02 Dec 2026 17:07:13 +0100
+Message-ID: <2026120213-mocha-handyman-a43d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,7 +51,7 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x 3a191eec3627acd558640cf4092e9e337aa15291
+git cherry-pick -x ece404eac250fc4be7aa4cec82e8c248cca83c28
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120225-banister-race-ec5d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120213-mocha-handyman-a43d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,141 +79,54 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 3a191eec3627acd558640cf4092e9e337aa15291 Mon Sep 17 00:00:00 2001
-From: Fredric Cover <fredric.cover.lkernel@gmail.com>
-Date: Thu, 12 Nov 2026 04:21:36 +0000
-Subject: [PATCH] smb: client: convert path_consumed to mount charset units
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From ece404eac250fc4be7aa4cec82e8c248cca83c28 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 17:13:40 +0000
+Subject: [PATCH] net: stmmac: drop the rest of the frame when napi_build_skb()
+ fails
 
-path_consumed in a DFS referral counts bytes of the canonical path,
-which is in the DFS cache charset (utf8). dfs_parse_target_referral()
-applies it as an offset into full_path, which is in the mount charset.
-When the mount charset is not utf8, each non-ASCII character in the
-consumed part that encodes longer in utf8 than in the mount charset
-makes the offset too large, so leading characters of the prefix path
-are dropped. For example, with iocharset=iso8859-1, mounting
-//srv/dfs/café é/sub yields the prefix "ub" instead of "sub" and the
-mount fails with -ENOENT. (A single accented character only worked
-because the offset happened to land after the delimiter.)
+If napi_build_skb() fails on the first buffer of a frame that spans
+several descriptors, stmmac_rx() drops that buffer but goes on with the
+next descriptor of the same frame as if a new frame started there. The
+rest of the frame is then passed up the stack as a frame of its own. A
+frame spans several descriptors when it does not fit in the RX buffers
+of one descriptor.
 
-Translate the count in parse_dfs_target(), where both strings are
-available, by matching path components: count the delimiters in the
-consumed part of the canonical path and find the same position in the
-mount charset path. Delimiters are ASCII in both and are not affected
-by remapping. If the consumed bytes are identical in both strings,
-which is the case for utf8 mounts and ASCII-only prefixes using the
-default backslash delimiter, the value is used unchanged.
+Mark the frame as errored instead, so that its remaining descriptors are
+discarded like those of a frame with a receive error. The frame is
+counted once in rx_dropped and once against the NAPI budget.
 
-This assumes the server reports PathConsumed on a component boundary;
-a translated value that ends mid-component is rounded up to the next
-boundary.
+Found while working on the sun8i EMAC jumbo frame series, where frames
+over 2032 bytes span several descriptors. Tested on an Orange Pi Zero2
+(dwmac-sun8i, MTU 4070), w/ jumbo series and error injection.
 
-Tested against Samba on a KASAN kernel: with iocharset=iso8859-1, links
-with 0 to 3 accented characters followed by a tail, a two-level tail,
-an accented tail, a link in a subdirectory, and mapposix with an
-accented name; iso8859-15 and cp932 mounts; and iocharset=utf8
-controls. Not tested against Windows servers, with posixpaths, or with
-reserved characters under mapchars/mapposix.
-
-Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
+Fixes: ec222003bd94 ("net: stmmac: Prepare to add Split Header support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Link: https://patch.msgid.link/20261113-stmmac-rx-skb-fail-v1-1-fcaae89f2d2c@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 
-diff --git a/fs/smb/client/dfs.c b/fs/smb/client/dfs.c
-index 57c90a2512a3..788cdda9a573 100644
---- a/fs/smb/client/dfs.c
-+++ b/fs/smb/client/dfs.c
-@@ -85,16 +85,87 @@ static void set_root_smb_session(struct cifs_mount_ctx *mnt_ctx)
- 	ctx->dfs_root_ses = ses;
- }
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index ee63f5ecf570..9a9c44aab2e4 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -6045,7 +6045,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 							 buf->page);
+ 				buf->page = NULL;
+ 				rx_dropped++;
+-				count++;
++				error = 1;
+ 				goto drain_data;
+ 			}
  
-+static bool dfs_is_delim(wchar_t c)
-+{
-+	return c == '/' || c == '\\';
-+}
-+
-+/*
-+ * @consumed counts bytes of the canonical (cache charset) path @cpath.
-+ * Return the matching byte offset in @fpath, which holds the same path in
-+ * the mount charset.  Offsets are matched by path component, since the
-+ * delimiters are ASCII in every charset and survive remapping.
-+ */
-+static int dfs_consumed_to_local(const struct nls_table *nls,
-+				 const char *cpath, const char *fpath,
-+				 int consumed)
-+{
-+	size_t clen = strlen(cpath), flen = strlen(fpath), off = 0;
-+	int ndelims = 0, seen = 0, i;
-+	bool ends_on_delim;
-+
-+	if (consumed < 0)
-+		return -EINVAL;
-+
-+	/* Identical bytes in both strings: units already agree */
-+	if ((size_t)consumed <= min(clen, flen) &&
-+	    !memcmp(cpath, fpath, consumed))
-+		return consumed;
-+
-+	if ((size_t)consumed > clen)
-+		consumed = clen;
-+
-+	for (i = 0; i < consumed; i++)
-+		if (dfs_is_delim(cpath[i]))
-+			ndelims++;
-+	ends_on_delim = consumed && dfs_is_delim(cpath[consumed - 1]);
-+
-+	while (off < flen) {
-+		wchar_t uni;
-+		int len;
-+
-+		len = nls->char2uni((const unsigned char *)fpath + off,
-+				    flen - off, &uni);
-+		if (len <= 0) {
-+			uni = (unsigned char)fpath[off];
-+			len = 1;
-+		}
-+		if (dfs_is_delim(uni)) {
-+			/* check if start of next component */
-+			if (!ends_on_delim && seen == ndelims)
-+				break;
-+			seen++;
-+			if (ends_on_delim && seen == ndelims) {
-+				/* just past the last consumed delimiter */
-+				off += len;
-+				break;
-+			}
-+		}
-+		off += len;
-+	}
-+	return off;
-+}
-+
- static inline int parse_dfs_target(struct smb3_fs_context *ctx,
- 				   struct dfs_ref_walk *rw,
- 				   struct dfs_info3_param *tgt)
- {
--	int rc;
- 	const char *fpath = ref_walk_fpath(rw) + 1;
-+	const char *cpath = ref_walk_path(rw) + 1;
-+	int rc;
+@@ -6081,7 +6081,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 		if (likely(status & rx_not_ls))
+ 			goto read_again;
+ 		if (!skb)
+-			continue;
++			goto next;
  
- 	rc = ref_walk_get_tgt(rw, tgt);
--	if (!rc)
--		rc = dfs_parse_target_referral(fpath, tgt, ctx);
-+	if (!rc) {
-+		struct dfs_info3_param local = *tgt;
-+		int off;
-+
-+		off = dfs_consumed_to_local(rw->mnt_ctx->cifs_sb->local_nls,
-+					    cpath, fpath, tgt->path_consumed);
-+		if (off < 0)
-+			return off;
-+		local.path_consumed = off;
-+		rc = dfs_parse_target_referral(fpath, &local, ctx);
-+	}
- 	return rc;
- }
+ 		/* Got entire packet into SKB. Finish it. */
  
 
