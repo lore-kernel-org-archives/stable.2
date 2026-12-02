@@ -1,70 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221862;
-	b=lJdTs6KaT/xYx3nMTa8eEvSZwPqryLu3ncSZsmj6G0ZMjRBAK37pVdzIEsMrXyRhsMOC
-	 gOpcsw0MuzdGql7tyWuNNG3ghmvSlyBx6vueOqfHBhGIli6wsQzYJC/2sipv2Ju4ZbFBy
-	 OVkvbDaK4yDfvDTa8FEqFq8nT28YlFCgVQArNAYihpNZx4vlt2FBXQhMitzmky2UsxKnY
-	 MC2+v+GI061GcvqliU93vDjmcXhXZJL2KDupcjtqTImKxgXd3whoYnkd3K7iKXmc9nwnP
-	 y73abmvhCLZ1hu0eCWNIFYo77RlcTwBHSMKuBsM/6TE2vOJhiKmlBn5pWFazkWdavvA==
+	t=1796221865;
+	b=M2WA+3Cve+u7p9QXuu7nxmfT/9lfz/7iElpGq37aK2//NXPqkKd3euXB7GrN/a0u2Ulh
+	 0hZusQMphJnYHyynehqyaQ0qyAPNecUIYo89kMJXrXzqL7aawwhsZcwMk8qZwpBszkpX4
+	 1ebMCjLiTUCndEHGkO5uxiPjFt1c171ZS1lPe1EdZy4XXpYe4QlEW8i5Z8RNf9ypm4evQ
+	 HdF8KrPinIx7n6BHiYOk1LYtdIWMHoBk4RKKcxpe3vQS66ru9ZS38B6G8RlBnRAAcvBUa
+	 DCFkfokrA35Hqew9HLK5WRzXRnXJgBuFIlmmbBFlYgsvwHSfHNbWYfckqlvYIuIde9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221862;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=EeM3LhNccjRAS+CAjXRd/I/A5uFfEB1073Yv0coISjM=;
-	b=KsyTOYFF5H/h9ZUckXHftzj4nYCTdWQ7Qt5XgqY2HU7C7dhzbl0hmRGmd/WcCDnYuqsA
-	 wm6S0KykKBzKtxKJw7y0SMm3ej+1906KkUmM31F/BiRB8b2ESnu8XMNy+HmmaJAK8To26
-	 //Ov8ORH5y7kaeb1a9q0GCX15PR6F5k5dB+Ea30ChwYt53xIPt2y6T4N5Z1mzuDTcaNcN
-	 0LES9xZT2pJTWhRwTA/ByEiTwVaTiXkVIjqoOhIoJTnaBRRlJCpHizKTgyJA8RaxFRUDS
-	 f/6CsPvXCxEZ3izD7QbKKbo9NeDWHnBVouX0U1n4+pNMHEpwL0NU5vjJPXDm62CLgTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221865;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=d37RZIe15OmgCEC1ntyXiNyPda2IiyPbswC+L//3FKg=;
+	b=mYoETgVGsvTvP4N6AtNjpkCP4dsvIhCt/b85G8JbLINn2gC9L2oWS7qEvejdDK+0ynWd
+	 Zdo6y7LpmoblCNYOhAAFBqZsz9tfU838noUEZonHQvv/ZNEAzbzqfl5xLvh+68yX3oUV5
+	 lPUAg6QhxdIiQPUD3E4i8uU19MB2Q5hiVs5zgrldgpWKslAem/D7qhZF5oBo57HG+ltH4
+	 otWa20GIZTbJaLo0qYhuRld8fYgRMu4DBkkoHXQqqUrish2mi00iT+FzumcQTizfGrKaD
+	 uzDZF7mCPtvvdl6/+v9TtnGYTX1oUy0dsb9+biGUY70rpayVceGlHJXzOb3HcG/fOeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hsal.es;
-	spf=pass smtp.mailfrom=hsal.es;
-	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=MVcn7W8T;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RqdNDYt9;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE4E606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:31:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BE4E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BD7606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:31:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50BD7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=MVcn7W8T
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jfgD402knzKn9C;
-	Wed, 02 Dec 2026 15:31:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
-	t=1796221860;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=EeM3LhNccjRAS+CAjXRd/I/A5uFfEB1073Yv0coISjM=;
-	b=MVcn7W8Tkxe2BmjxDNuwOK81Y0dA3L/jDzg3HMnQvHNsXg7VjkFTfOT8OL9nH88TCmQAgn
-	IKrhmW4JibSUz1OzcVafrEGETjTfRQLQyOrR3A9GOIBZqpndYJY4VsxYEOcDUkC6VenKTh
-	/OMZKCtMZR/noqGwyNukwJ9v5gEYxAlLwEJg6s5azWruipmVy35N7skv5MTpMTA5t86Alk
-	KgZUVoL9OjJNLYwBIBq00Jysf9klUD3j4HSgugmf5qA1sxyG3kKsSbqvKsfQmNkiehRxkW
-	3lbpOhpZBZhpIILhjG2+xmurBMMkFwdzl+BzDqYHeYk9k7qZXchpeSNyY24NJg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=hugo@hsal.es
-From: Hugo Sales <hugo@hsal.es>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RqdNDYt9
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1a2761c69fbso22291287c88.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 06:31:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796221864; x=1796826664; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d37RZIe15OmgCEC1ntyXiNyPda2IiyPbswC+L//3FKg=;
+        b=RqdNDYt9xE+EFu6Nzfbku78TxBPkBovoRFbfGonUPBe4EdjsK4TYYzyljx4bBI9fNf
+         PfTWmFLEJ1jSXqDYK6bysdFihd3E7Oeqy5otOT8+rZ8APvzjcjoYJy59uJ6JkqTuFWtG
+         Wy8Zvfozog/G5TDOxwHDnfBU4priqWlKWqj0+8Bu3WINsQ6hfJwaFY1vVmcQr5RU0K3o
+         5sf4+1xTEW/EhIo03MwzaHGtXYlx08gPG4rTAydShQXkJcXUT5Hd+m7VAKDAtwZ51YEY
+         T5/UyC/VpYaH9WK+mCQVx+fWa6PZ4kEOjDxrQNFQfoJlWipatCxY+RALPfv9h+fZXqIy
+         MZLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796221864; x=1796826664;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d37RZIe15OmgCEC1ntyXiNyPda2IiyPbswC+L//3FKg=;
+        b=KsAOaMjf23JlGKc8kH/VrCeBblscU9oa5DVbdN/dN0Lc5jTNGVkAYqif8ZQkpvq5EP
+         XWg+5xzaYhf4KIhU1NIakI+h7vnq3E9U1ZefRWEbQemD4oXUhxXsQOfdmAO2gN17Ftuy
+         fAfDwYuPLEsov8Ign5IlEbGYht6rnnxLd0cRPt7eX7zk7XtA2rOZTUITGMF71ZJYHadM
+         Vdz32nzPEH0ABfylNqoKFEjzVpwkkukeSSIBOYhwqxRFAJCS/zd1rIZzOCTYzOxwI9jY
+         lid4PiJ68Dy3MINEJ3txJRPsKaTIQ0swa8ovwO2J1r/Z7gtITGQ3TXBDiQmQjRHduAP/
+         8GRg==
+X-Gm-Message-State: APuU4Z++ZUhxAFX6CekVXLp0Nu/A10YDXkqIJ1ZMYFX304UlPxD7ssQh
+	vmuKpMVJPNeQ+REooTDMYQxvoh2+gHsPfePiDKDbCZQRCWG5i+yyp4mcdOsTsw==
+X-Gm-Gg: AZFdTZdjWbehPjdxUrHM84iwbG78Hru3jOkk9mNKJpvqaJUUOGSSbc8X3Wm+iLLR/Bu
+	ZKnyeeTFu0YSV4/D4wYeHpiHcFKMsMYWXwISdRxQOJqN6UbtW0La4RW+4Pfd4zYU5ZI2y1TzW8y
+	uydj+0kE7cxEPOt4Nm/PR8bApjvZeh1QAD2KIgmaGPkI+nu9YudmOi0TGlU+alMDjThbIW+YOOZ
+	ZIo+DvXSDi/nI/oM3nMkmxSWDuB5oNQmUMzj7WkRL0gzuKIIkCgiLtgiItYbXs1zyNxTcOGc980
+	Gu6vpWmCFpvvRNHN/4QYygFJgmmvLck72/gXmBnYdLFuUBj3gfGU/yFqK6/BdAxEz5bWe5EwleU
+	rfNRBQHOKBIjVMF5/wB93ssk2QpRZResUYyxwoywbppAiXOjkDgf57l5tJWzxiua6mokKyf8VbB
+	/M0ecXN86iNZ6J7P0lTmpan6sytXlxGPYaPF/a5QyXFlKSean6n3OLlGnksv8pRfiFlfVfyH5Ow
+	zOHNPZdOPmItj4HMY8cLYA+EP3VVJW9fkTAv7jDVXKh8ePqLygBMgcaUqHugCdYm17TCianf3kj
+	5hvKSFgczP9gAR7/jpDu7ZdtPjv+vHyTu6ZuoCEdr1MnPw==
+X-Received: by 2002:a05:701a:844d:10b0:1b5:888a:a1ab with SMTP id a92af1059eb24-1b5888aa35bmr26161071c88.15.1796221864176;
+        Wed, 02 Dec 2026 06:31:04 -0800 (PST)
+Received: from gye-SER8.tail6a86d6.ts.net ([121.125.115.175])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm85670700c88.11.2026.12.02.06.31.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 06:31:03 -0800 (PST)
+From: Gyeyoung Baek <gye976@gmail.com>
 To: stable@vger.kernel.org
-Cc: Ivan Lipski <ivan.lipski@amd.com>,
-	Wayne Lin <Wayne.Lin@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3.y] drm/amd/display: Hold the VRR vblank reference only on active CRTCs
-Date: Wed,  2 Dec 2026 14:30:58 +0000
-Message-ID: <20261202143058.3202995-1-hugo@hsal.es>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <2026120245-early-dyslexia-23e5@gregkh>
-References: <2026120245-early-dyslexia-23e5@gregkh>
+Cc: Guangshuo Li <lgs201920130244@gmail.com>,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Gyeyoung Baek <gye976@gmail.com>
+Subject: [PATCH 7.3.y 1/2] accel/rocket: put IOMMU domain on BO creation failure
+Date: Wed,  2 Dec 2026 23:27:36 +0900
+Message-ID: <20261202142737.620605-1-gye976@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <2026120219-prize-curled-f73f@gregkh>
+References: <2026120219-prize-curled-f73f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,194 +98,45 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jfgD402knzKn9C
 
-amdgpu_dm_handle_vrr_transition() takes a vblank reference when a CRTC
-state turns VRR on and drops it when a later state turns it off. It only
-looks at freesync_config.state, and disabling a CRTC keeps that state,
-so a suspend or DPMS off with VRR active keeps the reference
+From: Guangshuo Li <lgs201920130244@gmail.com>
 
-On resume, drm_atomic_helper_resume() first calls drm_mode_config_reset(),
-which swaps the CRTC state for a zeroed one. The restored state then goes
-from VRR_STATE_UNSUPPORTED to active and takes a second reference, and
-the first is never dropped. The vblank irq stays on for good, so the CRTC
-never idles and PSR is never entered
+rocket_ioctl_create_bo() takes an IOMMU domain reference for each newly
+created BO.
 
-A VRR change on a disabled CRTC can't take the reference at all, since
-vblank is off there and drm_crtc_vblank_get() fails with a WARN
+The normal GEM object release path drops that reference from
+rocket_gem_bo_free(). However, the BO creation error paths free the
+object with drm_gem_shmem_object_free(), which bypasses the driver's GEM
+.free callback. Those paths therefore release the shmem object without
+dropping the IOMMU domain reference.
 
-On a Cezanne laptop with VRR always on, each suspend added one to the
-eDP CRTC's vblank refcount, and it stayed at 1 rather than 0 after VRR
-was turned off again
+Drop the domain reference explicitly on the BO creation error path before
+freeing the shmem object.
 
-Treat VRR as active for the reference only while the CRTC is active too.
-Disabling the CRTC then drops it and enabling it takes it again, which
-balances suspend, resume and DPMS, and the get only happens once
-manage_dm_interrupts() has turned vblank on
-
-Fixes: 66b0c973d7f7 ("drm/amd/display: Prevent vblank irq disable while VRR is active. (v3)")
-Reviewed-by: Ivan Lipski <ivan.lipski@amd.com>
-Signed-off-by: Hugo Sales <hugo@hsal.es>
-Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 4232ec2333ab3ef16520b399b30d50f17ceb9c63)
-Cc: stable@vger.kernel.org
-(cherry picked from commit ad40065dc8bd5a5e16b13523d9fef6ac94cf2b66)
-[ Hugo: dropped the changes to dm_test_handle_vrr_transition_round_trip,
-  which this tree doesn't have ]
-Signed-off-by: Hugo Sales <hugo@hsal.es>
+Fixes: 658ebeac3351 ("accel/rocket: Add IOCTL for BO creation")
+Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
+Reviewed-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Link: https://patch.msgid.link/20260708114354.753817-1-lgs201920130244@gmail.com
+(cherry picked from commit 90035d3f26e011e16fcf9c5071571f0d956b5219)
+Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
 ---
- .../display/amdgpu_dm/amdgpu_dm_freesync.c    | 12 ++-
- .../amdgpu_dm/tests/amdgpu_dm_freesync_test.c | 99 +++++++++++++++++++
- 2 files changed, 109 insertions(+), 2 deletions(-)
+ drivers/accel/rocket/rocket_gem.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-index a51cf46d0e448..d5c511e2a30b3 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-@@ -338,8 +338,16 @@ void amdgpu_dm_handle_vrr_transition(struct amdgpu_display_manager *dm,
- 				     struct dm_crtc_state *new_state)
- {
- 	struct amdgpu_device *adev = dm->adev;
--	bool old_vrr_active = amdgpu_dm_crtc_vrr_active(old_state);
--	bool new_vrr_active = amdgpu_dm_crtc_vrr_active(new_state);
-+	/*
-+	 * A disabled CRTC keeps its freesync state, but drm_crtc_vblank_get()
-+	 * fails there because vblank is off. Hold the reference only while
-+	 * the CRTC is active as well, which also covers resume, where the
-+	 * reset state lost track of the reference taken before suspend
-+	 */
-+	bool old_vrr_active = old_state->base.active &&
-+			      amdgpu_dm_crtc_vrr_active(old_state);
-+	bool new_vrr_active = new_state->base.active &&
-+			      amdgpu_dm_crtc_vrr_active(new_state);
+diff --git a/drivers/accel/rocket/rocket_gem.c b/drivers/accel/rocket/rocket_gem.c
+index d981c6a93ff..79135351b8e 100644
+--- a/drivers/accel/rocket/rocket_gem.c
++++ b/drivers/accel/rocket/rocket_gem.c
+@@ -127,6 +127,8 @@ int rocket_ioctl_create_bo(struct drm_device *dev, void *data, struct drm_file *
+ 	mutex_unlock(&rocket_priv->mm_lock);
  
- 	/* Only DCE gates vupdate on VRR, keep it enabled for DCN */
- 	bool vrr_gates_vupdate = amdgpu_ip_version(adev, DCE_HWIP, 0) == 0;
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-index 0ae636dcbbe4e..0667d3f3251e1 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-@@ -10,6 +10,7 @@
- #include <drm/drm_connector.h>
- #include <drm/drm_crtc.h>
- #include <drm/drm_modes.h>
-+#include <drm/drm_vblank.h>
+ err:
++	rocket_iommu_domain_put(rkt_obj->domain);
++	rkt_obj->domain = NULL;
+ 	drm_gem_shmem_object_free(gem_obj);
  
- #include "dc.h"
- #include "inc/core_types.h"
-@@ -416,6 +417,100 @@ static void dm_test_reset_freesync_config(struct kunit *test)
- 	KUNIT_EXPECT_FALSE(test, crtc_state->vrr_infopacket.valid);
- }
- 
-+/*
-+ * Runs a transition on a CRTC whose vblank is on with two references held,
-+ * so a get or put never has to enable or disable it, and returns the
-+ * refcount afterwards
-+ */
-+static int dm_test_vrr_transition_refcount(struct kunit *test,
-+					   bool old_active, enum mod_vrr_state old_vrr,
-+					   bool new_active, enum mod_vrr_state new_vrr)
-+{
-+	struct amdgpu_device *adev = dm_kunit_alloc_adev(test);
-+	struct amdgpu_display_manager *dm = dm_kunit_alloc_dm(test);
-+	struct dm_crtc_state *old_state, *new_state;
-+	struct drm_crtc *crtc;
-+	int refcount;
-+
-+	KUNIT_ASSERT_EQ(test, drm_vblank_init(&adev->ddev, 1), 0);
-+	adev->ip_versions[DCE_HWIP][0] = IP_VERSION(2, 1, 0);
-+	dm->adev = adev;
-+	mutex_init(&dm->dc_lock);
-+
-+	crtc = kunit_kzalloc(test, sizeof(*crtc), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, crtc);
-+	crtc->dev = &adev->ddev;
-+
-+	old_state = kunit_kzalloc(test, sizeof(*old_state), GFP_KERNEL);
-+	new_state = kunit_kzalloc(test, sizeof(*new_state), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, old_state);
-+	KUNIT_ASSERT_NOT_NULL(test, new_state);
-+	old_state->base.crtc = crtc;
-+	old_state->base.active = old_active;
-+	old_state->freesync_config.state = old_vrr;
-+	new_state->base.crtc = crtc;
-+	new_state->base.active = new_active;
-+	new_state->freesync_config.state = new_vrr;
-+
-+	adev->ddev.vblank[0].enabled = true;
-+	atomic_set(&adev->ddev.vblank[0].refcount, 2);
-+
-+	amdgpu_dm_handle_vrr_transition(dm, old_state, new_state);
-+	refcount = atomic_read(&adev->ddev.vblank[0].refcount);
-+
-+	/* drm_vblank_init_release() warns if vblank is still enabled */
-+	adev->ddev.vblank[0].enabled = false;
-+	atomic_set(&adev->ddev.vblank[0].refcount, 0);
-+
-+	return refcount;
-+}
-+
-+/**
-+ * dm_test_vrr_transition_crtc_off_drops_ref - Test disabling the CRTC drops the ref
-+ * @test: The KUnit test context
-+ *
-+ * Disabling the CRTC keeps the freesync state, as on suspend or DPMS off.
-+ * The reference must still be dropped, since resume restores the state from
-+ * a reset one and takes a new reference
-+ */
-+static void dm_test_vrr_transition_crtc_off_drops_ref(struct kunit *test)
-+{
-+	KUNIT_EXPECT_EQ(test,
-+			dm_test_vrr_transition_refcount(test, true, VRR_STATE_ACTIVE_VARIABLE,
-+							false, VRR_STATE_ACTIVE_VARIABLE),
-+			1);
-+}
-+
-+/**
-+ * dm_test_vrr_transition_crtc_on_takes_ref - Test enabling the CRTC takes the ref
-+ * @test: The KUnit test context
-+ *
-+ * Covers resume, where the old state is a reset one, and DPMS on
-+ */
-+static void dm_test_vrr_transition_crtc_on_takes_ref(struct kunit *test)
-+{
-+	KUNIT_EXPECT_EQ(test,
-+			dm_test_vrr_transition_refcount(test, false, VRR_STATE_UNSUPPORTED,
-+							true, VRR_STATE_ACTIVE_VARIABLE),
-+			3);
-+}
-+
-+/**
-+ * dm_test_vrr_transition_crtc_off_keeps_ref - Test no ref change while off
-+ * @test: The KUnit test context
-+ *
-+ * A disabled CRTC has vblank off, so a VRR change there must neither take
-+ * nor drop a reference
-+ */
-+static void dm_test_vrr_transition_crtc_off_keeps_ref(struct kunit *test)
-+{
-+	KUNIT_EXPECT_EQ(test,
-+			dm_test_vrr_transition_refcount(test, false, VRR_STATE_UNSUPPORTED,
-+							false, VRR_STATE_ACTIVE_VARIABLE),
-+			2);
-+}
-+
-+
- static struct kunit_case amdgpu_dm_freesync_tests[] = {
- 	/* amdgpu_dm_is_timing_unchanged_for_freesync */
- 	KUNIT_CASE(dm_test_timing_unchanged_null_args),
-@@ -438,6 +533,10 @@ static struct kunit_case amdgpu_dm_freesync_tests[] = {
- 	KUNIT_CASE(dm_test_freesync_config_active_fixed),
- 	/* amdgpu_dm_reset_freesync_config_for_crtc */
- 	KUNIT_CASE(dm_test_reset_freesync_config),
-+	/* amdgpu_dm_handle_vrr_transition */
-+	KUNIT_CASE(dm_test_vrr_transition_crtc_off_drops_ref),
-+	KUNIT_CASE(dm_test_vrr_transition_crtc_on_takes_ref),
-+	KUNIT_CASE(dm_test_vrr_transition_crtc_off_keeps_ref),
- 	{}
- };
- 
+ 	return ret;
 -- 
-2.56.0
+2.43.0
 
