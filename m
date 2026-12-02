@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211404;
-	b=ZQCFoYzGrLR5JGnpcT95Pnl9/CaW7pcCDoVpjvysviSKRR6F76/8MmVux+09kpn+jIik
-	 O4idwy8inQMlwl0tivvbnDKo7ULVsPdX4aspBszWRM4yWYWuqiSPtCn0pLx7exUmpJqTr
-	 vccWdZnXHo2SdKm20YN4IKHwcwNiogkbdfPdjn6KsKQq8dFLmNUU1VsmHtb2aE7csoJp5
-	 CIThfvj1xoexAGQY8vFZy5boEBfKnExwzsS+h+2FhES7BB2/Elb5RBu8n+QotOMXefFpW
-	 Z/S5k5F1zV+Qer62BZcWNbbk1VTuanIsKCj3faatm6bjEXSXkQZt+HhhEielrK6vB8A==
+	t=1796211568;
+	b=VxhXOpcVt4VKyCXsAOJBvrMjIW5LfP1uB3NjIcbQLYrt1GU363WsXHgV2seXHyfxm6Lb
+	 bgBTYvO98IN8FAOOdoPhJzJ9D0+jAYA/EAx2MAn2wvSFo4csvoUiKp+zJKTG6MDhbIms1
+	 ETqIawzTuTzQ6dL5sRlkKz6Jy1Q7VivlW8KN+PSbWyK/w+bsFFJhTitNtwVucVV6O0ccr
+	 1oWsqcnKgPLt/1TQLCrW08sFuPlz4BfDHr+F/Yg8eptzeSNv2xZ4l14zLWAWSBq8uPcEA
+	 1co9/+N9OZyVUL3ruteRv+gem4p2XNI0/XqyyXGAUDTWXvKfvhcTjKxyrlYuySo/dgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211404;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iAkuKM4uf6dFnPM/YOmisld/1KQXIzGAsVaEJEjJvto=;
-	b=aFieIh7oefowkhqPwoauUHWVOoGcyS7r7jfBNlqYs2N82ZN3BTf+jDhTrG0B6QL4Ctke
-	 jkTVwxjtLxWCf87CeDsKAZpZaU0ORI6gKUf3bZn6pQ8Etc2v6Izw3wjeU03Gjyd/QwSVh
-	 rKEMQRWiYPUmTC3H1Ji+ffvlUbHC8kuIFaLwHigcf22xftSUprGi7J2Sf34ocp1uwqME6
-	 aMKVicdmiXYTj5psfh1l51LNVNIB9msgq/xNMvVyIz3oMM7bxVVSyI1uKOdO0bHHUSq5m
-	 zADhRpxU5uIBj4KMkbBDudFQ5nO4NVfs+Pt4QEy4iJzUF6SPI52FqAhLAYhbrFDpN+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211568;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=4Bp2X+iMx14w/hLgjr/c/rw5zngSuCJAO4RmassP5tQ=;
+	b=pPKW1BYLUTReHA5S7K+JybLvyfFAmLqi2V2V+CKet72dNaoCEapE4+ST59P9fPzOCCBd
+	 u96vKbxlYQxSOc+8cMf14baFVZdyYOTxzhgoOdsWILflUcPFwMDs/IUCiiwdfoR0lPibx
+	 J49/IjTiMYTtQlkgm0W5d38xRUl1Evk/+UEsXcDGArpKY6GtCdYlRebEgU7/lpNl0wTC3
+	 bamu0Ml06rmGtIu2ackvECtRMWbQtzfPIKt+slV5qji9nJsOPQhsZEB8S1S0TINhg3sSL
+	 3YP0SFeSjRsQ4pt2PWLoJRpQzMLe3h95ivfe1Dd3hk+hK9eMOUjFhJzcs2C466Pb8nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HNDLIZof;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gHesBccq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60DAB606A686
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:36:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34A0606A32C
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:39:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HNDLIZof
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0151F00A17
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:36:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211404;
-	bh=iAkuKM4uf6dFnPM/YOmisld/1KQXIzGAsVaEJEjJvto=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=HNDLIZoflAzw7rq8ASKdN05Fk7w0A9IzWS4pnXLn1ZWBt1pCa27vzxJrcZPd1y3bR
-	 RR21t88x3Isqscffr6/7QRNOENeB4wW7bD2cKUdTT1ElvQ6ks2D9LQeMxkYP+VkHT0
-	 vTxFqVI5GKIdwVwhO4RCfWK/m4/Tu9ZvoaYTOIsQ0lAOAuAlYFijwRXZRKdAZxWall
-	 4izog5h1/qzWb8UixoTJI9KzsqsluIPcG1ncSVeR0q0Xr4O50+cIpoAvFYH+HoeaYu
-	 4Fy/Ng+LCtRF4JCrLskc4vRLD2odWeIBFNYS6RRGg6knB+HC9QauHC38tFxAsKH6dY
-	 fwYsEsOa1Fe7w==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c365b3a5f2so1205801e87.0
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 03:36:43 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG0sczTqtzy1WFV/GiOLDOeziFd0rFKz7ylIOLxZerXKPZ/mPFBH3QJfuyAFVMLWauwtaX8GJw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8dZQ/Ps/IxJA3e9SCdlo9Vs+AL/JvQYZcoeMp807ZuqoWvYhnS
-	n91mzU+Ej9PtDySCwIFwcMqQ6QyJ7E8kmFx288MEAnlHC0o2QFMraR1qEtn+sdouJj26YmSt2Ga
-	WVpekmNd/zl80uDvIspssXPIWQAnQ9kA=
-X-Received: by 2002:a05:6512:39c8:b0:5c3:3614:22bd with SMTP id
- 2adb3069b0e04-5c33614234cmr6999938e87.23.1796211402703; Wed, 02 Dec 2026
- 03:36:42 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gHesBccq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B40A1F00896;
+	Wed,  2 Dec 2026 11:39:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796211567;
+	bh=4Bp2X+iMx14w/hLgjr/c/rw5zngSuCJAO4RmassP5tQ=;
+	h=Subject:To:Cc:From:Date;
+	b=gHesBccq/RpvRrkvrqEEZri8Z67pybbww3q1pms25wwtdPCpb/JypApjosZCL9D1P
+	 +8jFjBXEQaIhjT8IMlYRXydBd+7gHXBNLGYdiPOcyKcqLw7RQqQkKDfi9hkTPdr5x3
+	 bEZVAQZfEC4/gdn4v8p4IQC4LJssnUrHAg1fEHyE=
+Subject: FAILED: patch "[PATCH] drm/amdgpu: wait for tlb flush before freeing BO" failed to apply to 6.18-stable tree
+To: benjamin.cheng@amd.com,alexander.deucher@amd.com,christian.koenig@amd.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 02 Dec 2026 12:39:24 +0100
+Message-ID: <2026120224-unquote-vagabond-3714@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,72 +51,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261027-mali-c55-irq-supend-resume-v2-1-759b3f5b2cfd@kernel.org>
- <avMP-y1B9K0cp4M8@zed> <CAD++jLnuS9ZE8mRwkCizsqo3f40s5etqOJAUqLJNsCtE5eEkDg@mail.gmail.com>
- <awP0mKeNtrJj8zh6@zed> <CAD++jLnTCEPKG5hNtfQ8rbijxF8nsk3H_K+R4H+f1HJak3Dhvw@mail.gmail.com>
- <awQYXLhEd2royiLw@zed>
-In-Reply-To: <awQYXLhEd2royiLw@zed>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 2 Dec 2026 12:36:29 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=j31WRk=Lp3YsyYLqkwWX77e9DnGNBEtn3QZPk82UFWw@mail.gmail.com>
-X-Gm-Features: Aa3M54p8NHb2nCFnoLfxKSZqixJPQb-Y4NQx8BbY20Vjg8cBrU4tkVAQrdTflWc
-Message-ID: <CAD++jL=j31WRk=Lp3YsyYLqkwWX77e9DnGNBEtn3QZPk82UFWw@mail.gmail.com>
-Subject: Re: [PATCH v2] media: mali-c55: Keep IRQ requested during suspend
-To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Cc: Li Youhong <dayou5941@163.com>, Daniel Scally <dan.scally@ideasonboard.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil+cisco@kernel.org>, 
-	Nayden Kanchev <nayden.kanchev@arm.com>, linux-media@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 23, 2026 at 12:12=E2=80=AFPM Jacopo Mondi
-<jacopo.mondi@ideasonboard.com> wrote:
 
-> > An alternative is to call pm_runtime_force_suspend() before
-> > free_irq() so you know for sure the device is powered off,
-> > I can try this if you like it better.
->
-> Reading the pm_runtime_force_suspend() documentation
->
->  * Typically this function may be invoked from a system suspend callback =
-to make
->  * sure the device is put into low power state and it should only be used=
- during
->  * system-wide PM transitions to sleep states.  It assumes that the analo=
-gous
->  * pm_runtime_force_resume() will be used to resume the device.
->
-> Do you think it is appropriate at remove() ?
+The patch below does not apply to the 6.18-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-It seems this doesn't really work as I wanted because the
-force suspend is designed to be used for runtime suspend only,
-as it has no effect on !PM systems.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-> Is pm_runtime_force_suspend() different than open coding
->
->         pm_runtime_disable(&pdev->dev);
->         if (pm_runtime_status_suspended(&pdev->dev) {
->                 __mali_c55_power_off(mali_c55);
->                 pm_runtime_set_suspended(&pdev->dev);
->         }
->         free_irq(mali_c55->irqnum, &pdev->dev);
->
->
-> Is it different because of the dev_pm_enable_wake_irq_check() (which I
-> don't the purpose of) ?
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git checkout FETCH_HEAD
+git cherry-pick -x 11f1080ba1bd3df2b2539dab878b3e2a0a89681f
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120224-unquote-vagabond-3714@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
-The open coding is necessary because of the !PM stubs as it
-turns out.
+Possible dependencies:
 
-I'll repost a v4 with just changes to the comments so maybe
-it's a bit clearer...
 
-Dealing with sporadic events from the framework going up and
-down is also a bit dubious but if we don't handle them the AI
-bots will go bananas and it is indeed a theoretical problem, I
-guess the framework could be fixed to not create this ambiguity
-but I'm not smart enough to do that :/
 
-Yours,
-Linus Walleij
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 11f1080ba1bd3df2b2539dab878b3e2a0a89681f Mon Sep 17 00:00:00 2001
+From: Benjamin Cheng <benjamin.cheng@amd.com>
+Date: Tue, 13 Oct 2026 14:39:44 -0400
+Subject: [PATCH] drm/amdgpu: wait for tlb flush before freeing BO
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+On gem object close, we previously only attached the fence of its own
+clear_freed() call to the BO's resv. If an unmap of this BO happened
+prior to the close call, clear_freed() would be invoked, leaving
+vm->freed empty, and no meaningful fence to be attached to the resv.
+Because of that the memory may be freed before the TLB flush is
+complete, and give a running userq potential access to a stale
+address translation.
+
+Fix this by attaching the last_tlb_inv fence to the BO's resv.
+
+Fixes: a1d201e16940 ("drm/amdgpu: enable GFX-V11 userqueue support")
+Signed-off-by: Benjamin Cheng <benjamin.cheng@amd.com>
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit ab88e18030a1f2c340f64172287af19d1a48d3cc)
+Cc: stable@vger.kernel.org
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+index b190b6c9adf2..f1b06ce28ef6 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gem.c
+@@ -340,7 +340,7 @@ static void amdgpu_gem_object_close(struct drm_gem_object *obj,
+ 
+ 	drm_exec_init(&exec, DRM_EXEC_IGNORE_DUPLICATES, 0);
+ 	drm_exec_until_all_locked(&exec) {
+-		r = drm_exec_prepare_obj(&exec, &bo->tbo.base, 1);
++		r = drm_exec_prepare_obj(&exec, &bo->tbo.base, 2); /* clear_freed + last_tlb_inv */
+ 		drm_exec_retry_on_contention(&exec);
+ 		if (unlikely(r))
+ 			goto out_unlock;
+@@ -371,11 +371,14 @@ static void amdgpu_gem_object_close(struct drm_gem_object *obj,
+ 		dev_err(adev->dev, "failed to clear page "
+ 			"tables on GEM object close (%ld)\n", r);
+ 	if (r || !fence)
+-		goto out_unlock;
++		goto out_tlb;
+ 
+ 	amdgpu_bo_fence(bo, fence, true);
+ 	dma_fence_put(fence);
+ 
++out_tlb:
++	amdgpu_bo_fence(bo, vm->last_tlb_inv, true);
++
+ out_unlock:
+ 	if (r && !drm_dev_is_unplugged(adev_to_drm(adev)))
+ 		dev_err(adev->dev, "leaking bo va (%ld)\n", r);
+
