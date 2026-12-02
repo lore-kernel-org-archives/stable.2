@@ -1,80 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796219877;
-	b=ONpZ1uyD6YrijPBYv/q7gajoFcKPvCdxtIjOkkYyd9NY6mq5tw4ZlmUgckIrspuQDXDO
-	 1KWBUHu95hnhrYiRA14iw/9/0cdrr4+Qal6oKvAc8A+OFk4FTBcIs0B3tpfpXgPzJvKZm
-	 SiTCjU8wyygA5iGag7m2wjW47c3QEqckeczL9KnPPICPwdkhD0svYT+7DYVoZPxE8U5oN
-	 NpzmuTCjLHT5r52P/xoNEypRqFTAHCth0ZnnK4cC5skKIoBa8GaeXV/tPUk5MEkWDEoKO
-	 FkvWzz/p9ms82JQ4WvBS3Gv3nJdBH/QmdSyE+08AqjUi1hjvSG7cy/LrmdZwhgPLvtA==
+	t=1796219873;
+	b=oAB5OdcNbJKpcjLh3ptGI7ZtXjufpNyLSZdWFqs0q0sJKErV8sXOICLU+4j4Qln8i6qX
+	 iN//aNvGms6zMBOICaoJy8T8wDwjhgMg2KlPyJmNgLGNZz9o0Opkj7drs/CiEf95tWJ2c
+	 Y7tjyMcfbf8L+GEsRMZiJWM6LmQhk6cNvqcR8HcUODSFSYMEakg3XNxYp59TfjSxhPqsx
+	 jeQlUhPd9mi83rEUBGODX6JKKI1hWeWKHLRsIJla8WG1z/SX2rW1xDb36Qhd9AEyLm08G
+	 CNR5rsFZxTLODP0Oo3Qy5vV8JktRzUBf2Ud5lUH0XH1Pkfk1na3PqL0hhd6yCeubI2Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219873;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=cjftK0N2UlNPTApsk9TkIcljqZZLrm7BkS5wy3xFAls=;
-	b=idPSrMCU9X01q9u+Bhrx4R/pCxvkt4egbD/UpvfUsRadK/uTAkB1swrYQrmbkCPoh6DW
-	 jeMsYj8KS0XKoh4E+/86R+BnW2PWBWrV30SBMhEqwcasgDdtI2nsDkuFV4k6Y8nlox9kq
-	 /GLsPo3aYpUl81Ng18ZduXELiEtK5GFpwPV5WNHqhx5VpqM7OvVGDCbCvST/jcj/hnNeL
-	 GKYMZaWm9AagV6lh8edpFPEX4GcheqxRfJqkRYsPHWi0Ha0alfSDdOv6tz9rVVBwcdfgK
-	 IKXpLdDVvQTlZNY+nFFKT7X4ieJBlBSAi6IGIiZm4zTn+RQb7We/+CZzDqLeqqOlIEg==
+	bh=IwldBdSUVdwZjwiguIT94BJ1mJ6GKEeVWwpiAc/1bEY=;
+	b=tDZpwiGYZg68309c39yJHIdy9P0JNU2VsjRfD8wkAGcIDKC0/gU0Zt6eygCnxsIU+TqC
+	 otU9aQSDHhMMDhUIHfDs8EWKdvUFYPsD7DlK9RX2vkuD3wuoWBI1NbzphfKSl0ubLPppE
+	 aW3YGArVvaUVy/5uhybAalrl8f/sNenqksZJaTfZIOZZSrj61Qr8lmHdyaHLWf35fL6Kw
+	 Xpaer8VHk88Nm41nZZwKktK/81zB5RKbBxv3LiT132w97Bb1PNstnTyFJ3fTWBe2MNGne
+	 jvaFB3+KktUIaCZdBgf4qznstYVxHVdLBeuDJ57YFEIBwjmp8azQcmlMNdERoxpF75Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QdGvRaC+;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RvQhp8E6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F38606A31A;
-	Wed,  2 Dec 2026 13:57:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F38606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC830606A322;
+	Wed,  2 Dec 2026 13:57:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC830606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QdGvRaC+
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RvQhp8E6
 Received: from pengutronix.de (p20030102af17cb00796611a948ef4207.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:7966:11a9:48ef:4207])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 63A24205BCA;
-	Wed, 02 Dec 2026 14:57:51 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 0BE25205BC0;
+	Wed, 02 Dec 2026 14:57:47 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796219871;
+	s=20260414; t=1796219867;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=cjftK0N2UlNPTApsk9TkIcljqZZLrm7BkS5wy3xFAls=;
-	b=QdGvRaC+oewuZt4aSaDAtbNrxcaJP3B8SuLcZJiA5b5wzvuRQW7XSfcsexqO9sNBlEK2YP
-	kGrab3sU5NuEYtLs1OlAImZd9bs3dFaWs8AjRICfziv5laIIlCscZRDA9vY1tEVEPsubML
-	2+eEBkcSingridj1iAZtf+MDMJ6NidcuaJsbMUAC2Ao+KjBtyX6QJqSYr3x8Qf3/pGrVFv
-	zBRDOhgz+gvuLmsOJNKpsTW7pGDAL3GNClRUf5vYf894YT7B7hqUfImiLd7/BOTU75yMua
-	/sKzvjyp1+9hslH8nE56CN8Thh4RuLltkj+bro9xkHV1CcH1PnNYz/NuIkDIEg==
+	bh=IwldBdSUVdwZjwiguIT94BJ1mJ6GKEeVWwpiAc/1bEY=;
+	b=RvQhp8E6JUA2s0UPT1ZF0Ww1QXdEUM5TA+WsRJlhdFSM4Zjilx84PObvEm3DMm3vZEH5mw
+	17LLXfBXYtT/uFnQl4pHibiKMqGg4LU4UKtTz1QcYX/1+Ys5CPTZJaIn/SkvnV0a9nmctj
+	PV7pf0qvpu8E+sYNe5s6jvAlqKD73osidWSAsSi/8gkhsKzWWhewcdFISIYpI/IW2o4wfm
+	ysyLHaaM5LnOUNHVfXky/ocvWpfy22OiqzVeVA/kvrriczxSz6XNm3mkZRVyxINI/7yGLW
+	1TGbocs+v73UWXERdu1A8DcLA2GJNRYnN5KsdGfNU0bLsNUzdGGpwFODrH535g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796219871;
+	s=20260414; t=1796219867;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=cjftK0N2UlNPTApsk9TkIcljqZZLrm7BkS5wy3xFAls=;
-	b=Wb94zDBPvEmA2V3qj1AYSOabvz7l6M1gTa2oFkkGZWgkdWP6R5cgxPyiztIFMxV5QIUvr2
-	+kK5nVuXti9Z741/04shAHX3Zv+ge2agIJzNeiwM3QKgu+VAZa4PYUjfhwl0x0O8+GQ9yJ
-	WOmWEy5rA8DnFW6xo6YfyNSpVCl3wp8TgtAnp5RtyzAaNL8VGmTWolBBXx7hU0EmONaXHA
-	nYpMEtMNCZacZSqPU3T0K9bWHLhu5h8zlbaNNNO55HRqI6a/jS9eX/lHOHM7Z/erTRGkfh
-	dfqduaOHCyAwtYTEVpFScse99bFcLkLzU+M/3+MYHlWk+JBWfn3OD6vZqRBqIQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796219871; a=rsa-sha256;
+	bh=IwldBdSUVdwZjwiguIT94BJ1mJ6GKEeVWwpiAc/1bEY=;
+	b=LqjFC3eBgbg0VINdE5gzAhmC/YxMu+fSFk4F4swuwDM1jEQJzgMIEZtQ2oR7l3GTimYZk0
+	D5cwzfXtW1uHnz5N6qYzrKB7U109Sawth/lgsgghE7LZsxnodtk2spMpaErqFS9QEt4ZGD
+	soioMyjOHlVq1Vlab+odehypE+5cHYR5tI9/pJ0WgIBEXq6tzED56GWiVNBak/KP7gnnMr
+	IwGOo5GtyL/pqC3yUPBLpUtuM7QrYZaUj+QPYHYyOOTccKjRDI1eiJBPFkoiIypIeXY+Fe
+	+k7pKxd8h1udvAo8jcNrNhKbB13SmfAQT6NYa85FdSNy5Ya9fbW/paLy+fLPqw==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796219867; a=rsa-sha256;
 	cv=none;
-	b=KVDOuL7mvUepBComGATNfFYInLs+rZL66B3zWB6gLaCKG2pOJi0IHDq1OWIslVGRQEa+8g
-	Rbq+UdiDwWIJW3MrVZpkc1xTefaAm12dO9K/8Y+GzEgdqMpvuKvHvalNRPHd5felSSIZ4s
-	i7IrR2LLvgoQs1flUQrMb32NLnCYusjqXTXEd5aXv6x6fm/KMTgjiKivOmJGtte/D8GMTm
-	dWyOeVe8Kn8DxJrde7i2xrb+IkHIyHJWVoDFakLE9uBfcMUnaYApsSuCoPmHpPww9BTjrM
-	4BfjmqLVYZsdkfIZlnAUJjCeoKrfjJgg8075tyuxQ/VyhOjv0HoxsIBdXCpqAg==
+	b=gBXVmwxFsQRP2yYlBRH0DPL14cXExZDSLjSLpV11Y6ZV16YlwA2A8e4U3v/czFKSWLvzdK
+	Vxr+XBYgteHPHq1jlEp0Fw1eXgeR+h1sdB8QMXKr1BXK6AnhcmJN1cOw95UsB5iNx9SLWd
+	jAyytH92hrZ80VsLKZhkiFiQwDLqPgfRrH8ff6Z4yzyWZm31KVvAWsEqL3f4kkLKYglyKF
+	R1Fl/K1BP74Fq+sxoLDldyTiPkMqK17DkC/dWKakA+0pOFQmVLHUAbz2/qEZSJDl7xGzjo
+	DPjociSWaOE4g9gGC36qfR5LGAz/MqiqFbPajVZoZn/nbyq1D98yzQrKVR/qGA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 From: Marc Kleine-Budde <mkl@pengutronix.de>
-Date: Wed, 02 Dec 2026 14:57:28 +0100
-Subject: [PATCH can-next v4 2/6] can: bittiming: can_calc_bittiming():
- catch brp * tsegall overflow
+Date: Wed, 02 Dec 2026 14:57:27 +0100
+Subject: [PATCH can-next v4 1/6] can: bittiming: can_calc_bittiming(): fix
+ potential divide-by-zero
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,7 +86,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-bittiming-fix-conversion-v4-2-fae7aaaf3191@pengutronix.de>
+Message-Id: <20261202-bittiming-fix-conversion-v4-1-fae7aaaf3191@pengutronix.de>
 References: <20261202-bittiming-fix-conversion-v4-0-fae7aaaf3191@pengutronix.de>
 In-Reply-To: <20261202-bittiming-fix-conversion-v4-0-fae7aaaf3191@pengutronix.de>
 To: Marc Kleine-Budde <mkl@pengutronix.de>, 
@@ -95,52 +95,96 @@ To: Marc Kleine-Budde <mkl@pengutronix.de>,
  Wolfgang Grandegger <wg@grandegger.com>, 
  "David S. Miller" <davem@davemloft.net>
 Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
- stable@vger.kernel.org
+ Sureshkumar S <ssureshmsd7@gmail.com>, stable@vger.kernel.org
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1428; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=KnrEuRRhYqcX02cWZtYfyMoxUFY51U7mxIM08KUFWMg=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYsgWUL5wYSazdr3pTs+K78ZarY6ee7u/b0z7f+3cFJF5u
- 0s8p9ZP7ShlYRDjYpAVU2RZ+uOEokCgQ2nvy4RJMHNYmUCGMHBxCsBEdh9g+B/8RjOwJofnR77P
- LaW/t6KcGWZOO86XzWt2aO3vLR0hW/cz/DObrCu2ld/1grKzqJbcve7LMya3WV6peuEXvXfmvUd
- //bkB
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3156; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=HHUFb08TzSNcvJ80eSttrIsWv66cHIC+1FryJeuwGXc=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYsgWUD733Gl38z2Ts58k/0ZOjHzcrfVDusljN/+HuwuUk
+ q62C+Xv7yhlYRDjYpAVU2RZ+uOEokCgQ2nvy4RJMHNYmUCGMHBxCsBE+KoZ/ntd3fn82JxefZPN
+ J0t7dxqyHr/aIB3aGDF/skZxuXdmnTwjw46SLKuDR//u66wsEP7JpcO1+Yj4q9ZjmfffhjxtSZ1
+ jzQUA
 X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
  fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
+From: Sureshkumar S <ssureshmsd7@gmail.com>
+
 can_calc_bittiming() scans the possible time segment combinations and
-computes the bit rate for each of them as:
+computes the prescaler for each of them as:
 
-        bitrate = priv->clock.freq / (brp * tsegall)
+	brp = priv->clock.freq / (tsegall * bt->bitrate)
 
-The threshold values for brp and tsegall are set by the CAN controller. On
-some controllers, these values are read via USB. `brp * tsegall` is a 32
-bit multiplication, so the product may overflow or wraps to zero.
+bt->bitrate is supplied by userspace via IFLA_CAN_BITTIMING and
+`tsegall * bt->bitrate` is a 32 bit multiplication, so the product wraps
+to zero as soon as bt->bitrate carries enough factors of two for the
+tsegall values walked by the loop. The division then faults:
 
-Check whether `brp * tsegall` exceeds the value of an unsigned int, and
-abort the calculation for this value if this is the case.
+  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+  RIP: 0010:can_calc_bittiming+0x32e/0xcc0
+  Call Trace:
+   can_changelink+0x8ba/0x2060
+   __rtnl_newlink+0x1013/0x18a0
+   rtnl_newlink+0x6b/0xa0
+   rtnetlink_rcv_msg+0x6f9/0xb70
+   netlink_rcv_skb+0x11f/0x350
+   netlink_unicast+0x5f5/0x860
+   netlink_sendmsg+0x70a/0xba0
+
+This does not require an absurd bit rate. With the segment limits of a
+typical controller tsegall reaches 256, so a bit rate of 16777216 is
+already enough to wrap the product, and that value is below the 20 Mbit/s
+CAN XL data bit rate ceiling. Any CAN driver providing a bittiming_const is
+affected; reproduced on dummy_can. Triggering it needs CAP_NET_ADMIN in the
+netns owning the device.
+
+priv->bitrate_max cannot guard against this: can_changelink() only consults
+it after can_get_bittiming() has already returned.
+
+Since the dividend priv->clock.freq is 32 bits wide, a divisor that exceeds
+32 bits would result in a quotient of 0, which is not a valid value for
+brp.
+
+Check whether `tsegall * bt->bitrate` exceeds the value of an unsigned int,
+and abort the calculation for this value if this is the case.
 
 Fixes: 39549eef3587 ("can: CAN Network device driver and Netlink interface")
+Signed-off-by: Sureshkumar S <ssureshmsd7@gmail.com>
 Cc: stable@vger.kernel.org
+Closes: https://sashiko.dev/#/bug/linux-880c95de-8fd9-4e53-8531-985d9b140f44
+Co-developed-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/dev/calc_bittiming.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/net/can/dev/calc_bittiming.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/can/dev/calc_bittiming.c b/drivers/net/can/dev/calc_bittiming.c
-index 8889d55fea65..cf8310537df2 100644
+index 42498e9d3f38..8889d55fea65 100644
 --- a/drivers/net/can/dev/calc_bittiming.c
 +++ b/drivers/net/can/dev/calc_bittiming.c
-@@ -133,7 +133,10 @@ int can_calc_bittiming(const struct net_device *dev, struct can_bittiming *bt,
- 		if (brp < btc->brp_min || brp > btc->brp_max)
- 			continue;
+@@ -6,6 +6,7 @@
+  */
  
--		bitrate = priv->clock.freq / (brp * tsegall);
-+		if (check_mul_overflow(brp, tsegall, &div))
+ #include <linux/units.h>
++#include <linux/overflow.h>
+ #include <linux/can/dev.h>
+ 
+ #define CAN_CALC_MAX_ERROR 500 /* max error 5% */
+@@ -117,10 +118,15 @@ int can_calc_bittiming(const struct net_device *dev, struct can_bittiming *bt,
+ 	/* tseg even = round down, odd = round up */
+ 	for (tseg = (btc->tseg1_max + btc->tseg2_max) * 2 + 1;
+ 	     tseg >= (btc->tseg1_min + btc->tseg2_min) * 2; tseg--) {
++		unsigned int div;
++
+ 		tsegall = CAN_SYNC_SEG + tseg / 2;
+ 
++		if (check_mul_overflow(tsegall, bt->bitrate, &div))
 +			continue;
 +
-+		bitrate = priv->clock.freq / div;
- 		bitrate_error = abs(bt->bitrate - bitrate);
+ 		/* Compute all possible tseg choices (tseg=tseg1+tseg2) */
+-		brp = priv->clock.freq / (tsegall * bt->bitrate) + tseg % 2;
++		brp = priv->clock.freq / div + tseg % 2;
  
- 		/* tseg brp biterror */
+ 		/* choose brp step which is possible in system */
+ 		brp = (brp / btc->brp_inc) * btc->brp_inc;
 
 -- 
 2.53.0
