@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221304;
-	b=LsAROcMN436eJkJ921eqJYliJih/mMuNvjak1aBKk9Co3YChBUfAJK90iyL5QRMRCjvz
-	 Lxc5aSWUKkHS8GoMyuNhushytG+UAM8xqbrCc6aF0SeDDz+qUYh1S7cg5Bm+0uklQb7JU
-	 iyvZZ2JUzylhA0tP3uHsH1BHL39LD36SLYbqOyszv7scyCjUGON6i5S3TC/P/crG5DFZP
-	 qK7Z3aRuSPjyylRfT9DL5lJf+mge8PniZHGmsdptSMkS/un2MyjaYZzRn7wohsJ96Guf8
-	 VoJmB7xXfdPezumeSnndLqbEmgs7cCWZJfqjrEG+JJvzke4gaUtxfUN/UR/eSt5SF9g==
+	t=1796221307;
+	b=m5UA2eA8pxfIk3fMTuwY+4QPN9NaIHrrGaEhLxr+VPRJeJfOUDrO1zZqp2MNeVf8k/Ye
+	 /eC1xEHP3lsaOOx5ynTSKTINS0qCf9xSCr2IGjDQQMEYWawfwuw7nXi96RRdQ0dYsUr4k
+	 UExYdZLxJndORaqVw7Px/js3f+rxcxqPPcgrL+/6KdEhyjogZQU3piXWJbMaYODEf/u1f
+	 Ad/hDJ799xwoNQNjOWIlvQPfGv8tdbpGzRF6mMDuPhnZStcwhClOBSG6hdd7MM2+uRglz
+	 oWIojWRKLZui18fHMRstziE+1gkm6BDIkXoFJzk39ZeuV9kD2+OfWn8WzYVlbdd49PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221307;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ph+PO169zMzbCuCCPEMhvF60PtO1BvdExEA5Yx/msSk=;
-	b=guUu2NwkKWyMJDVJogdpMHYu9f6530yHLL1Yo/Hbqe+eZ3pscnF7TZtB8YdYAzGyrz2Y
-	 4ha+hcYtA9y7D6hsLYMSecoZcFaP60U2NGfG3KPbxO8oHpDjL/xe/J0/AqK/71upXPIjk
-	 L46hUY75pUefZytCkkDRCva3zNmKBEvnRIOeR1m5+Bkk9olbVGtcuZLU9qsjSN5biov+P
-	 hzEkgfOtlHfEuxHYKs0WdQWZ+MA/QLoK1hEwRcxX2njiJmEdLnJVmm6GxTz+n1MSU9Deh
-	 vGzJ2OTGULxsK1wvn2eXD0KKX76r5klONjoPGKoNh+eumGc9FSQkovC2Mr+inG7tdyQ==
+	bh=zoRhsuKU5CcNWTRurw8hQkhdQLxe51BJXv9BbE/KiwU=;
+	b=ZVm8/Zq5S6zNNVhg6wKdPYPq1xlldzC7DrWsk29356qyR/kiUhbRDKZEWiCmvcPoNlJN
+	 eMNIkeN5boM9TRrSeVu4a0PpoTWcIRvpceij+VRflB/c96NVMF1q2VyDvq6pKl06pVduT
+	 mpVg3SMuRNvcSLGR5tPgZeB2Ebo1PR1KxI4vxDng1HkDTdC2IDIo2c40polSszOp3kao5
+	 GQZGplhfFJhiPwI57YpMNkaN6xu+Z9vFyYBJKqTyCjx/6vsktpkCGW20Pl+6wuW+uSedA
+	 mlLT5aQzRuk9k0ZN0iaCDG3Dqh2KQeneKgkenLxfOt+Rcwy7hdNG1ueJKZReir6jJng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aNrNOJoH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gGfsjdS9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 499C4606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02311606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aNrNOJoH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 863F81F00896;
-	Wed,  2 Dec 2026 14:21:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gGfsjdS9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 538C01F000C1;
+	Wed,  2 Dec 2026 14:21:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221304;
-	bh=Ph+PO169zMzbCuCCPEMhvF60PtO1BvdExEA5Yx/msSk=;
+	s=korg; t=1796221306;
+	bh=zoRhsuKU5CcNWTRurw8hQkhdQLxe51BJXv9BbE/KiwU=;
 	h=Subject:To:Cc:From:Date;
-	b=aNrNOJoH+lhnSjVEuEfN5hfOj3guqrFtFCiCk9qjbGTgXnDW9BYdrWuPwO+Vj/AlW
-	 +HAuicznR/HUS1QOIHr5DlorB1cxRylbahlS6lUdgjIyVrlmE4QHCQ6MrrFg1sZIpf
-	 sefXNTN7UB46TH9ujpF5RBA/Ejk5YbiKVJETEwQg=
-Subject: FAILED: patch "[PATCH] mm/mmu_gather: flush pending references early before the" failed to apply to 6.1-stable tree
-To: david@kernel.org,azpijr@gmail.com,lance.yang@linux.dev,mason@kernel.org,pfalcato@suse.de
+	b=gGfsjdS9j908lBM5YHDLaoF6RH4JXvIhxm6aQQ3FGnAdQPQG1E1+X9B2DVO0MKSAh
+	 f6+1shyuzGg8HIMZdNcMdwWDFiLGsPXZRC6V6XKR/QqmKLBo28t9gBGKfqGN/6btwo
+	 1Qyn9BMb9yaQhYYDbCqazjRDYgDhMN6494h31TZ8=
+Subject: FAILED: patch "[PATCH] rcu/nocb: Avoid unsequenced accesses to jiffies in" failed to apply to 6.6-stable tree
+To: nathan@kernel.org,jfern@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:37:55 +0100
-Message-ID: <2026120255-dollar-dissuade-09ee@gregkh>
+Date: Wed, 02 Dec 2026 14:38:27 +0100
+Message-ID: <2026120227-exit-regain-c236@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x 317bd7d28b248fd4d4e14614d7c30b17a36ef4d7
+git cherry-pick -x c3f98ff6309a29979e1867bc3c9d4172755ca122
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120255-dollar-dissuade-09ee@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120227-exit-regain-c236@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,107 +79,70 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 317bd7d28b248fd4d4e14614d7c30b17a36ef4d7 Mon Sep 17 00:00:00 2001
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 12 Nov 2026 23:53:22 +0100
-Subject: [PATCH] mm/mmu_gather: flush pending references early before the
- folio limit
+From c3f98ff6309a29979e1867bc3c9d4172755ca122 Mon Sep 17 00:00:00 2001
+From: Nathan Chancellor <nathan@kernel.org>
+Date: Sat, 14 Nov 2026 21:26:10 -0700
+Subject: [PATCH] rcu/nocb: Avoid unsequenced accesses to jiffies in
+ show_rcu_nocb_state()
 
-When a task zaps mappings (e.g., MADV_DONTNEED), it can drop the PT lock
-and defer dropping the folio references. In the meantime, page faults
-can refault pagecache folios, creating more references for the same
-folios. These deferred references can build up over multiple VMAs.
+After a recent improvement in clang to warn on unsequenced accesses to
+volatile variables [1], an instance appears in show_rcu_nocb_state(),
+which can break the build with CONFIG_WERROR=y / W=e:
 
-Let's just request a flush after enqueueing folios whose refcount reached
-a certain threshold. Start flushing well before new references are refused,
-regardless of the caller's privileges.
+  In file included from kernel/rcu/tree.c:5123:
+  kernel/rcu/tree_nocb.h:1651:3: error: unsequenced accesses to volatile qualified 'jiffies' [-Werror,-Wunsequenced]
+   1650 |                 jiffies - rdp->nocb_bypass_first,
+        |                 ~~~~~~~
+   1651 |                 jiffies - rdp->nocb_nobypass_last,
+        |                 ^
 
-When returning "true" from __tlb_remove_folio_pages_size(), PTE zapping
-will flush the TLB before dropping the PT lock, but drop the references
-afterwards. Refaults can still race with that, but flushing early reduces
-the risk of letting others hit the limit.
+Per C11 5.1.2.3.2, accessing a volatile object is a side effect. Per C11
+6.5.2, unsequenced side effects on the same scalar object are undefined
+behavior. Per C11 6.5.2.2.10/12, the evaluation of arguments in a
+function call is indeterminately sequenced, meaning any side effects in
+the arguments are unsequenced.
 
-This is a temporary measure until we have something better.
+Add a local variable to hold the value of jiffies before the function
+call so that there are no unsequenced side effects, clearing up the
+warning.
 
-Reported-by: Chris Mason <mason@kernel.org>
-Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
-Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
-Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
 Cc: stable@vger.kernel.org
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-3-ad3deef0bd23@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Fixes: f7a81b12d6af ("rcu/nocb: Print no-CBs diagnostics when rcutorture writer unduly delayed")
+Closes: https://github.com/ClangBuiltLinux/linux/issues/2192
+Link: https://github.com/llvm/llvm-project/commit/955715460eaf9188c241c74750637fc82dfcc423 [1]
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Reviewed-by: Joel Fernandes <jfern@kernel.org>
+Signed-off-by: Joel Fernandes <jfern@kernel.org>
 
-diff --git a/include/asm-generic/tlb.h b/include/asm-generic/tlb.h
-index 3f4a180b48f3..4bba02fd5d54 100644
---- a/include/asm-generic/tlb.h
-+++ b/include/asm-generic/tlb.h
-@@ -75,8 +75,8 @@
-  *  - __tlb_remove_folio_pages_size()
-  *
-  *    __tlb_remove_folio_pages_size() is the basic primitive that queues pages
-- *    for freeing. It will return a boolean indicating if the queue is (now)
-- *    full and a call to tlb_flush_mmu() is required.
-+ *    for freeing. It returns true when a call to tlb_flush_mmu() is required,
-+ *    either because the queue is full or a folio is near its refcount limit.
-  *
-  *    tlb_remove_page() and tlb_remove_page_size() imply the call to
-  *    tlb_flush_mmu() when required and has no return value.
-diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 95d5e9a13e51..12a090d8d07f 100644
---- a/include/linux/mm.h
-+++ b/include/linux/mm.h
-@@ -2252,6 +2252,7 @@ vm_fault_t finish_fault(struct vm_fault *vmf);
- /* Leave separate reserves for administrators and concurrent reference gains. */
- #define FOLIO_REF_COUNT_LIMIT		(INT_MAX - (1U << 26))
- #define FOLIO_REF_COUNT_ADMIN_LIMIT	(INT_MAX - (1U << 25))
-+#define FOLIO_REF_COUNT_FLUSH_LIMIT	(INT_MAX - (1U << 27))
+diff --git a/kernel/rcu/tree_nocb.h b/kernel/rcu/tree_nocb.h
+index b6cfee4e5039..8448a7c578e8 100644
+--- a/kernel/rcu/tree_nocb.h
++++ b/kernel/rcu/tree_nocb.h
+@@ -1618,6 +1618,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
+ 	struct rcu_segcblist *rsclp = &rdp->cblist;
+ 	bool waslocked;
+ 	bool wassleep;
++	unsigned long j;
  
- bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
- 		unsigned int ref_count);
-diff --git a/mm/memory.c b/mm/memory.c
-index 115b994cabfd..7f019afc35ca 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -2076,8 +2076,8 @@ static unsigned long zap_pte_range(struct mmu_gather *tlb,
- 	pte_unmap_unlock(start_pte, ptl);
- 
- 	/*
--	 * If we forced a TLB flush (either due to running out of
--	 * batch buffers or because we needed to flush dirty TLB
-+	 * If we forced a TLB flush (either to release batched
-+	 * references or because we needed to flush dirty TLB
- 	 * entries before releasing the ptl), free the batched
- 	 * memory too. Come back again if we didn't do everything.
- 	 */
-diff --git a/mm/mmu_gather.c b/mm/mmu_gather.c
-index 9f353f0e2ef4..e98397ac577c 100644
---- a/mm/mmu_gather.c
-+++ b/mm/mmu_gather.c
-@@ -179,10 +179,7 @@ static bool __tlb_remove_folio_pages_size(struct mmu_gather *tlb,
- #endif
- 
- 	batch = tlb->active;
--	/*
--	 * Add the page and check if we are full. If so
--	 * force a flush.
--	 */
-+	/* Add the pages before deciding whether we need to flush. */
- 	if (likely(nr_pages == 1)) {
- 		batch->encoded_pages[batch->nr++] = encode_page(page, flags);
- 	} else {
-@@ -190,6 +187,11 @@ static bool __tlb_remove_folio_pages_size(struct mmu_gather *tlb,
- 		batch->encoded_pages[batch->nr++] = encode_page(page, flags);
- 		batch->encoded_pages[batch->nr++] = encode_nr_pages(nr_pages);
- 	}
-+	/* Flush pending references well before new references are refused. */
-+	if (unlikely((unsigned int)folio_ref_count(page_folio(page)) >=
-+		     FOLIO_REF_COUNT_FLUSH_LIMIT))
-+		return true;
-+
- 	/*
- 	 * Make sure that we can always add another "page" + "nr_pages",
- 	 * requiring two entries instead of only a single one.
+ 	if (rdp->nocb_gp_rdp == rdp)
+ 		show_rcu_nocb_gp_state(rdp);
+@@ -1639,6 +1640,7 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
+ 		rsclp->gp_seq[RCU_NEXT_READY_TAIL].exp);
+ 	sprintf(bufn, "%ld", rsclp->seglen[RCU_NEXT_TAIL]);
+ 	sprintf(bufb, "%ld", rcu_cblist_n_cbs(&rdp->nocb_bypass));
++	j = jiffies;
+ 	pr_info("   CB %d^%d->%d %c%c%c%c%c F%ld L%ld C%d %c%s%c%s%c%s%c%s%c%s q%ld %c CPU %d%s\n",
+ 		rdp->cpu, rdp->nocb_gp_rdp->cpu,
+ 		nocb_next_rdp ? nocb_next_rdp->cpu : -1,
+@@ -1647,8 +1649,8 @@ static void show_rcu_nocb_state(struct rcu_data *rdp)
+ 		"lL"[raw_spin_is_locked(&rdp->nocb_lock)],
+ 		"sS"[!!rdp->nocb_cb_sleep],
+ 		".W"[swait_active(&rdp->nocb_cb_wq)],
+-		jiffies - rdp->nocb_bypass_first,
+-		jiffies - rdp->nocb_nobypass_last,
++		j - rdp->nocb_bypass_first,
++		j - rdp->nocb_nobypass_last,
+ 		rdp->nocb_nobypass_count,
+ 		".D"[rcu_segcblist_ready_cbs(rsclp)],
+ 		rcu_segcblist_segempty(rsclp, RCU_DONE_TAIL) ? "" : bufd,
 
