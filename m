@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221007;
-	b=pp7nGLf3kr9Yxr9N6cy2+6pmghtiKv0Pp4Gy5HvqW461hWB5GOO/rWfAPxnrAz96zY6Y
-	 agjGzNIoc05GNZolLCM+Ef32eRxb6vXnu4ieWcxiR3cSXuLIkZDI4rG55KHk9lMcfn6BQ
-	 1bvnYmxS0IgvD1qV/kC1xr0GNB5o0kHKk2rAJDQvVesRfqqax3Rg9MioqOEjEQNP7JfpS
-	 Vv/RFUkICsY5KTBMsJuI/4EmcxqI0PDGGrEwP900xoA+ckdU+me0seF5dk9C8mbGRC1aD
-	 539VLeQQVSftCf3+Ydz6vWkg8+kdyOJ0RoqSpOMnfAKywqlP85eSKWLxdLAxBxkjEuA==
+	t=1796221011;
+	b=FhArES9CGF2fWY2O6Z8du46FfsPGb18DDq+SQ2OI1P2Mb5knNmBlH5i3wzvBb8zL3Flb
+	 UyIJd2V+rxfSRo9t2UV9RzqY421lwW/prqThxVIZ5KZtoUouISwwIwFq5Mq04dSUpWp16
+	 +sa/IFxF3L0LiAR3Lj8cHMbPNhzE7REmqGmIrkMKQcgiAzv8k4dzjEirpH98RZoZXCA1S
+	 fh6rzN7FrTZH4kdvAbOoJERPgHQVnQg+xGlwnnAgp27+bGdbm1sgK1j4M0ZHyFblo8nNp
+	 OLE5+sLSiiezGCz3Jbb3cySheX2778+i3WCuHKuoqw41g0ZRcAO33/H65+kPSZIwGFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221011;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Et4eIkH+NX5GQ7yZCca7p93C5PQNMCQV5JzpUTkRFmA=;
-	b=GN0Nooyd/ykVEmOYQDeUMuTwxDXM0eMypkSSEfx8HX+79FyAOYsZPfOC6MpiTV/ZIM5J
-	 q0iYPLJjKT9dHvXGV5WDDaGilIH65epAeH/UzAqbCyLkV2BF+56GGn7EOh4xsPpwelwjy
-	 VBn+FH4vWJTs0D5ze1OKEd3lj5QYa6K0f78H4zBoUM76Zxzeu1NIvhmB+cahn1h9Vcy9H
-	 RnmsU3Pw1ZvlVGj2SSO32vu/tILb3WpZl3XsAZFFneV4QIFNgsvHz53O4LZP9mqDBrJUb
-	 GMyJfzlPwjyr9y2NH9+z25Gw4w9wB7C+bh+Om7VddGz6pfpM1wsuBQCV4Mao9p0AROw==
+	bh=RdUUMnXEWhrcRrJTmKt72fX3vfN08OOr0x2JZwioWYU=;
+	b=XnvgsesSTnFzcKmt7xrGLtmlUZgDKfwR3UFXfJgaXNjk3AGGNGc2D6mXLkEOc4WYKK8Z
+	 x4eIWEZB69SZmVJuVbWBUBiZeo/Mj8RC0uAQQHJlEUXDJsEzKC8h8o/EuUxtS0hKFa6sF
+	 t40r24zPGBNDmY7q0p0wAy7CGbn7TXWW/ubT37Bfs6qqKjxWopW00CzKsB92SkBbcUpaI
+	 4UF0T5qwOinwWRLvUUD+Z6bVRcF78YMPTooOLgKLHL4OdaNSvenPS3Dq6i8ZuzK5u6Gl+
+	 CFRpWoGvxAqde9RyeFusqlJuutJ+9Rzdy1QeHV0ZTUfsCtM7I98sjmk9ZWSweggRiGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JmuxIAAk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1xc5nmNR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0439606A33B
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:16:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C62606A32D
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:16:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JmuxIAAk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B707F1F00923;
-	Wed,  2 Dec 2026 14:16:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1xc5nmNR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9761F0089A;
+	Wed,  2 Dec 2026 14:16:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221007;
-	bh=Et4eIkH+NX5GQ7yZCca7p93C5PQNMCQV5JzpUTkRFmA=;
+	s=korg; t=1796221011;
+	bh=RdUUMnXEWhrcRrJTmKt72fX3vfN08OOr0x2JZwioWYU=;
 	h=Subject:To:Cc:From:Date;
-	b=JmuxIAAkMYhO9kNNSn55OpGXaknXDksnHkBXbkGp4fUKyh2/M1ur0Kv6w5QWe1LqQ
-	 Ew7NRd1sOrv0qrVYamkPqAYwI4EcoUNAzYAGM1e8HkZEwh08lHYbTwLfQE0Z/Y4vb/
-	 y9L5l1qXKvQ4YfoDy1hu7Z5snd+7wKR96MRHgzBg=
-Subject: FAILED: patch "[PATCH] dma-pool: release CMA pages on atomic_pool_expand() error" failed to apply to 6.12-stable tree
+	b=1xc5nmNRGdN9vISRH2ll60zEQYX1IxT9elEkZ9mbJ5VPfyKM5HQyAun38qmThCy6z
+	 PKz6EmmWUHV8EapBrnW7T0rA7vLvdPb1DSRHYOG9160m5HycDuObfVki0Nlw3LAlYU
+	 2+yz34R0cqdteJUJBObpdzJrThsiuebDnpRrI20A=
+Subject: FAILED: patch "[PATCH] dma-pool: release CMA pages on atomic_pool_expand() error" failed to apply to 6.1-stable tree
 To: m.szyprowski@samsung.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:00:05 +0100
-Message-ID: <2026120205-villain-friend-b1d2@gregkh>
+Date: Wed, 02 Dec 2026 14:00:06 +0100
+Message-ID: <2026120206-preacher-willow-783b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x ca010d38da7bf05a4572a54c2c16d6d64a758c3a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120205-villain-friend-b1d2@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120206-preacher-willow-783b@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
