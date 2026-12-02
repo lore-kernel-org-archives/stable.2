@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220882;
-	b=bE4Cbqrzfq3wnDHupLx9Hi6mWhrAaaNDTJltdZvRtu/44vONyWlyRMb58RVhVETh5q8l
-	 B9A7J8gm8jG37wyIo+UCPVXwtzGqECv2L82josOfEp5r8ReAPtS9pIKSHvgJldejAGQUq
-	 3i1JG/PprnnTIaU8a1bU1JaymVG/jwoveNj+cZhV3YiZfCmHbFUTT6jntqHIgT/iKfLkQ
-	 pI9VPsyrgVPjrJUmkh4id+q5UMYKWu9kClYL6kqS5Hu21CK9TX/MmFzWs0LLREQ0t14gd
-	 thvAv/UoGMZYybdZ5WIYHcJ1FNNfXSmHh5AYJ4ToqswMI5YuUHj4WbrwxdLNTI9n/XQ==
+	t=1796220885;
+	b=Ikbrddicn6ZB1vfGgORgGhVGEc550HPhzTHU15dClG+xfc+mWf+DHwbdiDRQAD+vpQGI
+	 H2ul+r5qwJekBTDI01eonPzDdi3bGixXb0C0nPAZxJCQYI+J+tdKz7eb96XBsfuIri/eb
+	 z/nPYqwmdE/GPQw7DyWpHVwsJIyTIVU1PxQK/l+11jeCwJDW6c0tK+L8d+P9W9RAXCRcl
+	 y0In3UTKPkEnFGPFYagTjr0g5hphOCGaMrOlI6LXP5neUTSDmb+f3pajBIfjlNjS3iuGl
+	 8NdKURzN0hWqHp4oko9lSelViEHiHgrimVDGtE0Yls0dHPUUEy6GhhZE/dkLLt/4kPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220885;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=uurjttnh5+JD53v7lThZHasnkra6QDaAzAh1SzcBaXY=;
-	b=ZrLxm8lMT2HRGHHFCiPHkDYUDInK0WJbeRvoK4yaH/4Ztw7qMhS0Cg/PSZT3rcwUFzia
-	 lEaeKRVs+OW1iNH4OMkUxYkilOlNFk8bJFiAsQE2dUpV2YX0V8u/JA48dSvhOZVyvQUeB
-	 90lPR6H3l1m5LOROKFTI2309FWEwrg+ZnzDtJH/GjCOtsWAqwPmNWVMqYqnqhr85mFGGy
-	 OJisTybUpkawacChtan9xF8cGjztxcw8g2F9eW1sOPPrnGBxOfBtHIGHMxMhG7ZYA2WOP
-	 A56gZmMkx5/okSFM8oKvLcrQ3nu3RFOzgvupw7kn1bScvehu/VyClUiE+u8In//eGiQ==
+	bh=0HPiwoDtnpsRUy9JWZfyCXIpUviSSm5t+eUWuRDkTdU=;
+	b=lA3Ll8o3LQ7RDFH96QSwhlizihDNnBleGbRJ2ozZ+qKoMJdKxCPj5A/bYVyWcCn277Io
+	 0xED+zzznbSELKcdeCnGiZMtxRM3eAoOf7IJH4XtXurehsmdt0PElK9E3l+d3QeGvth13
+	 QtgBPPQptNs0oZvpN224IyAJniBunpSZyuOd4Wqt0nQBQeJqlov8NVkFz+gckuM4F7J1z
+	 ia2mVb++agrykAM3VErZte2rx9CWz1EmCpyMnVc6ug4ayqVcpHx+kOqfgI2b8+6vWirEv
+	 nH8UcguLbd50g9L0Ksbs08Ya8OiZh/W10J1FR+KJG8uk/mnXm3x1dO2C4aq1NUF5A1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=baolIfpk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TW6JLW8p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55035606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B3F2606A32D
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=baolIfpk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 503A11F000C1;
-	Wed,  2 Dec 2026 14:14:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TW6JLW8p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BE9D1F000C1;
+	Wed,  2 Dec 2026 14:14:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220882;
-	bh=uurjttnh5+JD53v7lThZHasnkra6QDaAzAh1SzcBaXY=;
+	s=korg; t=1796220885;
+	bh=0HPiwoDtnpsRUy9JWZfyCXIpUviSSm5t+eUWuRDkTdU=;
 	h=Subject:To:Cc:From:Date;
-	b=baolIfpk24qp02P7zsuQzhi2VGnlE21CjuVoc43WVBbfTd6Luwibl6LaJgdd1duLY
-	 V1BuYGmwt4WZCGR8AMaEMDMOUk0XuFqaU7BZmtALqxt/lC96A0XzOy2Lyi1xn/Gb4J
-	 N3x68TiuptSTA+kELl+dZ1l/tfj4PCVetcwkz+Do=
-Subject: FAILED: patch "[PATCH] drm/vmwgfx: bound MKSSTAT lengths before rounding to pages" failed to apply to 6.1-stable tree
-To: zack.rusin@broadcom.com,maaz.mombasawala@broadcom.com
+	b=TW6JLW8pa5PaKPeTi8Py76qLbnvHv0LnFek/9ohDPDnkDjS9Nrcdnm+IT2KCjMksG
+	 O4GKB/u8i2uy7IcaxeFWFxHpI2k+cV6KRwHlUqVlPFw3zh0YgcVV5OVI3E2l7P7hSj
+	 +qk0T2UFUThN/406UNO7f7mhC3ofJEElNb9NiNyQ=
+Subject: FAILED: patch "[PATCH] drm/vmwgfx: include legacy hotspots in GB-only cursor images" failed to apply to 6.12-stable tree
+To: tomas@slax.org,maaz.mombasawala@broadcom.com,yunfeng.li.nb@gmail.com,zack.rusin@broadcom.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:50:36 +0100
-Message-ID: <2026120236-drool-cupbearer-6389@gregkh>
+Date: Wed, 02 Dec 2026 13:51:26 +0100
+Message-ID: <2026120226-steam-specks-9482@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 9725b0454e65f15ae76788f2004a7ba8b493362a
+git cherry-pick -x c116d38c3ad3ccdc1153ee7713c0eafd62b1c235
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120236-drool-cupbearer-6389@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120226-steam-specks-9482@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,70 +79,65 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 9725b0454e65f15ae76788f2004a7ba8b493362a Mon Sep 17 00:00:00 2001
-From: Zack Rusin <zack.rusin@broadcom.com>
-Date: Thu, 29 Oct 2026 10:45:07 -0400
-Subject: [PATCH] drm/vmwgfx: bound MKSSTAT lengths before rounding to pages
+From c116d38c3ad3ccdc1153ee7713c0eafd62b1c235 Mon Sep 17 00:00:00 2001
+From: Tomas M <tomas@slax.org>
+Date: Tue, 27 Oct 2026 03:23:23 +0200
+Subject: [PATCH] drm/vmwgfx: include legacy hotspots in GB-only cursor images
 
-vmw_mksstat_add_ioctl rounds the user-supplied 64bit lengths to page
-counts before comparing them with the descriptors page arrays. PFN_UP
-can wrap for lengths near U64_MAX. On 32bit kernels, storing a large page
-count in size_t can also truncate it to a value that passes the checks.
+The guest-backed cursor path without cursor MOB support defines the image
+using only the hotspot from the plane state. Its position calculation
+also includes the legacy hotspot supplied through DRM_VMW_CURSOR_BYPASS.
 
-A render-node client can therefore register a descriptor with lengths
-that exceed its pinned page arrays, including nonzero lengths with no
-backing pages.
+Xorg's xf86-video-vmware driver supplies its hotspot through that ioctl
+and loads the image with drmModeSetCursor(), which does not set a plane
+hotspot. The mismatched image and position hotspots displace the visible
+cursor by the legacy offset.
 
-Compare each byte length with its page array's capacity before rounding
-or narrowing it. Compute those capacities in 64 bits and calculate the
-page counts only after all three lengths have passed validation.
+Use the combined hotspot for both the GB-only image command and cursor
+position, matching the legacy and MOB image paths.
 
-Sashiko reported this while reviewing the i386 hypercall changes.
-
-Fixes: 7a7a933edd6c ("drm/vmwgfx: Introduce VMware mks-guest-stats")
+Fixes: eef295a85082 ("drm/vmwgfx: Restore Guest-Backed only cursor plane support")
 Cc: stable@vger.kernel.org
-Closes: https://sashiko.dev/#/patchset/4ab10678a8f50053934b62b56af81f881c1d3798.1788414669.git.zack.rusin%40broadcom.com
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Assisted-by: LLM
+Signed-off-by: Tomas M <tomas@slax.org>
 Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
-Link: https://patch.msgid.link/20261029215738.3010276-2-zack.rusin@broadcom.com
+Tested-by: fausten <yunfeng.li.nb@gmail.com>
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Link: https://patch.msgid.link/20261027211729.646988-4-zack.rusin@broadcom.com
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
-index 49e04a50c6ed..58da332486bd 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
-@@ -939,9 +939,12 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c b/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
+index 14490ead99cd..f0661e5effeb 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
+@@ -852,6 +852,10 @@ vmw_cursor_plane_atomic_update(struct drm_plane *plane,
+ 		return;
+ 	}
  
- 	struct vmw_private *const dev_priv = vmw_priv(dev);
- 
--	const size_t num_pages_stat = PFN_UP(arg->stat_len);
--	const size_t num_pages_info = PFN_UP(arg->info_len);
--	const size_t num_pages_strs = PFN_UP(arg->strs_len);
-+	const u64 max_stat_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_STAT_PPNS * PAGE_SIZE;
-+	const u64 max_info_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_INFO_PPNS * PAGE_SIZE;
-+	const u64 max_strs_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_STRS_PPNS * PAGE_SIZE;
-+	size_t num_pages_stat;
-+	size_t num_pages_info;
-+	size_t num_pages_strs;
- 	long desc_len;
- 	long nr_pinned_stat;
- 	long nr_pinned_info;
-@@ -965,11 +968,15 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
- 	if (!arg->description)
- 		return -EINVAL;
- 
--	if (num_pages_stat > ARRAY_SIZE(pdesc->statPPNs) ||
--		num_pages_info > ARRAY_SIZE(pdesc->infoPPNs) ||
--		num_pages_strs > ARRAY_SIZE(pdesc->strsPPNs))
-+	if (arg->stat_len > max_stat_len ||
-+	    arg->info_len > max_info_len ||
-+	    arg->strs_len > max_strs_len)
- 		return -EINVAL;
- 
-+	num_pages_stat = PFN_UP(arg->stat_len);
-+	num_pages_info = PFN_UP(arg->info_len);
-+	num_pages_strs = PFN_UP(arg->strs_len);
++	/* Include legacy Xorg cursor-bypass offsets in the image and position. */
++	hotspot_x = vps->cursor.legacy.hotspot_x + new_state->hotspot_x;
++	hotspot_y = vps->cursor.legacy.hotspot_y + new_state->hotspot_y;
 +
- 	/* Find an available slot in the mksGuestStats user array and reserve it */
- 	for (slot = 0; slot < ARRAY_SIZE(dev_priv->mksstat_user_pids); ++slot)
- 		if (!atomic_cmpxchg(&dev_priv->mksstat_user_pids[slot], 0, MKSSTAT_PID_RESERVED))
+ 	switch (vps->cursor.update_type) {
+ 	case VMW_CURSOR_UPDATE_LEGACY:
+ 		vmw_cursor_plane_update_legacy(dev_priv, vps);
+@@ -864,8 +868,7 @@ vmw_cursor_plane_atomic_update(struct drm_plane *plane,
+ 			vmw_send_define_cursor_cmd(dev_priv, vps->cursor.map.virtual,
+ 						   vps->base.crtc_w,
+ 						   vps->base.crtc_h,
+-						   vps->base.hotspot_x,
+-						   vps->base.hotspot_y);
++						   hotspot_x, hotspot_y);
+ 		break;
+ 	case VMW_CURSOR_UPDATE_NONE:
+ 		/* do nothing */
+@@ -878,9 +881,6 @@ vmw_cursor_plane_atomic_update(struct drm_plane *plane,
+ 	cursor_x = new_state->crtc_x + du->set_gui_x;
+ 	cursor_y = new_state->crtc_y + du->set_gui_y;
+ 
+-	hotspot_x = vps->cursor.legacy.hotspot_x + new_state->hotspot_x;
+-	hotspot_y = vps->cursor.legacy.hotspot_y + new_state->hotspot_y;
+-
+ 	vmw_cursor_update_position(dev_priv, true, cursor_x + hotspot_x,
+ 				   cursor_y + hotspot_y);
+ }
 
