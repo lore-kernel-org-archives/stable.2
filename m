@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220868;
-	b=S5+JYlJWctUxChRrs+UjEiutNE1if7o4PbNg+cfGVQHAtwIJYG/SCNryqphTSvNzEWwb
-	 SrvRjnfS6TJA2mhhDdz60zoTqeOKI0BgD22jtQOokxJVZ8qHgCkZTgoY4d3DC+LWJp+eg
-	 Jk6h716I/s33wJvO7382ptjXg3JHV8Dfv1BF71xKp5dlQ5ZtvPWJi2NmYqYruAaYsgezE
-	 JcOTfqVUU332Fl2/dz9ymOFXDyr+PPowO5J31g73DgCFLl6r866pCyDa5LQsg/6ARGIZm
-	 K1Fsq/bGatRWK6E+U5qVKZ0XMg3TAfddrCQqC0J57GyV9GR2jChdUiA9gCtehGfjz1w==
+	t=1796220872;
+	b=bH0WHe/FymfMvtFehK0+VVkagwYQIJymdF5qFMPlOQzo5cBHnHA2yqCle5qKa0aJB4lJ
+	 tNYWQgM/PPuIg5I+sU3LJXM6sIE8hCVJgmfJppq5z+c4freqRdB3ZBGSjdIA0m1bAKgH2
+	 1v8y44q5tOKj4aP7z3TpEPH15Xza9lB1OwS2q9mJhdIKwx+9G02X48STx6P/POazvjRZP
+	 MNS475GPgwkDBlM4Ty5Fa7ZF2lJfTiAabIBB1Avvv6jzE4szqrFSOufrI52l7PDd3V0AT
+	 lGHuHV9RYBOZjsgcAiqOvelt7naIYK3oE00Mx8R+Z5EOqeWT3db0lVPMEi2D08z/A1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220872;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/6irsfeJ08kqL8B0mumxR06IwMyNlDqPKIfUloXastg=;
-	b=FX75IWpAGsLGsRCgx5C8ksxxfKyklUQJpVyrWRwtsNYWO52i6Ig0I2jbUUHxHJiCPCay
-	 dCxumwx5h9RPz8Sr1HNJfzWBwytSg2COLqhuzwC95Qgt+IPhaTbq87+ag9Xhbt0k3DyDP
-	 al5LqKt6tNqqSBrAWQrtEeC+nSGsICNfd7Haxe+wsP6CoQzNoQZ6lfEBs/be1f/eMGcW9
-	 BBxObHa51IvHK8CcT7N0scz/+JAXCS5xS4u8ro35ePAnku3RKgW2BEotI9fofW9jYnW3n
-	 b6m9VgHkUkm1e8uHWjf2r1BIgrvkCuOGwhS9+9zZdGekDmlMHNdh0KbvNi1y1R6YLpQ==
+	bh=aIz1UfmPLDTvAKffR1K372bTClArlPjo3W9wTUcK+oM=;
+	b=IFO3ZbiigH+TMZBjahhLIjgThewHTlgdDH+MKhZxw85XpnUJlztpCmZI61G0SqiuDoqf
+	 rPU0ntmOstiVYzE/hns1WkU5HrOScS+VOI7JuTzmVv2Qniq8VCuEizbrLemT7F+QdHP/e
+	 oxBJ+exQXod6DzALjSUTphUYsCkB9mlGX8cJKHDcIPwXT6XhFcWZD9Er2j0PYKGDe0zgW
+	 e/+34TQ4CijuJTFutVtcUQTV5pzjfQewNqjax9RWFygA9q5I03WT9rk7T5PXzfSI4AXC/
+	 b5+TVa4q148U/yXHbQaDXCYUGr6/WrdIFHdJIyTfWb6qhGM0eWnR8FIGtME0siOapYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yF9PXhyS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="zg0jqI/2";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC06606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 244F9606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yF9PXhyS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FC921F00897;
-	Wed,  2 Dec 2026 14:14:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zg0jqI/2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F37961F00896;
+	Wed,  2 Dec 2026 14:14:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220867;
-	bh=/6irsfeJ08kqL8B0mumxR06IwMyNlDqPKIfUloXastg=;
+	s=korg; t=1796220871;
+	bh=aIz1UfmPLDTvAKffR1K372bTClArlPjo3W9wTUcK+oM=;
 	h=Subject:To:Cc:From:Date;
-	b=yF9PXhySkjHBFd2M9V6d2NVTBgfAwd7KMJspbFJMcBfgE+kJmETSHtb7xjAedCanB
-	 vIY+0tFZk9zcZMyqmUmmgJ/55FLimqMJT7yz64hkgshp5BthsVUYPZSKhDMEUxyqjL
-	 hYExLIX7IyBog7SQrJEkaZAWE06rFGHSSlVWAsJg=
-Subject: FAILED: patch "[PATCH] drm/vc4: Rebuild the V3D interrupt mask on every power" failed to apply to 6.18-stable tree
+	b=zg0jqI/20ZB7sTtH7PM90ZD9kdFCWQGIUtVSGHfnYPJuwOiSe6qCFa/1xIe0Ihs+k
+	 sQ+rC3EhFv3mXaC+ujE/jzIPHHj4K6D6J5LoxTUJ8iExazYRQCBC2c2SVTsI6YyK/9
+	 n1xLs0xewAhn5nixvs79PLTsEkf4u3LlWIkBD968=
+Subject: FAILED: patch "[PATCH] drm/vc4: Rebuild the V3D interrupt mask on every power" failed to apply to 6.12-stable tree
 To: mcanal@igalia.com,itoral@igalia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:49:20 +0100
-Message-ID: <2026120220-radish-stir-e585@gregkh>
+Date: Wed, 02 Dec 2026 13:49:22 +0100
+Message-ID: <2026120222-yonder-create-fd5c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 83dd19480c105c8bf96c93fb18b2ea554b44445d
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120220-radish-stir-e585@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120222-yonder-create-fd5c@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
