@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242971;
-	b=V5Fk0GA8mHLvXin/DhE/imDQ25j0CfZgDHOhSSUhe9rCOTE/y60pGnsqawmQTe1kq/Bx
-	 1LhGrsZkaKIandAw8t29dfs8GtKOt7Elm0uAUAJUFNFH3Esw0v+SjEqNbuUSkZgQCwmkR
-	 nBjiXGhSSsVG3hZqcmPNjnpS2KF6ym5LOkQh4dwGSVLY5/XBGLLVTxb6fWizjviH2b5rX
-	 hnL/rouklshmLKgJ2MMuHgXUQS09KOXOpV26pXK2LchJLsZUU0m8sTi8QVtKcXHyOMvUV
-	 zbsQxMRhjvCcQuIt1oSZO/ZcIg3ojDPogxdDlggBDrpbufw6OFNVUyboKl7HlM+2tIA==
+	t=1796242976;
+	b=S8wYKXBKArmYaPjd3/vxDySR6mw7lkkkaLueaXq8ya5xu1bfvZ0nxn3TQuCkfGeTk26z
+	 yM4bUSsbxH7yz0grciPBYYa1AvlzTJq0svED+bfGxYMYbAnZddj0lOIVGzjdqL/RWsnQX
+	 1mHZ05E3/KfZDl4p6D+A/i7HQOuT0HQLu99ZamiRy27klxB4kjgILvIEZApN1E6FskeSu
+	 45PWY5VdnqV+1lHqQLdU4jkrxUW/dRjPDo6nmeWJPOfUlEHo1sFxBKyJ4oYa6QAqO0mMQ
+	 J+4cgo1GVFRBZEQKVrAaQwPP9hcEEJ9zQ+mfyCFW2D+FV0EIvmfZsr+oOccpgUcDafw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242976;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=MbpLKOvnvryr7Ld2eg++IIb5TqCXdtqi4QutwA+CZbo=;
-	b=biG16llFxIlJTcsDp6yYFKrOqdhZtjSzXeunGxIXI06n6CrfUMdKpkJv52fcCRGRbRaI
-	 iBfYpS1ITX6ASHedOOwPjxtA/mLy0yVw2mPkVn9Eh5bo2CzbqBpa2BO05zv0umgVUQjys
-	 KTVgCfsJi8RF+ZLlboiWJclimAWr/y4xxpi1nrOu5WnoRt9MJKOC3I+/gUz/31i6IGJKu
-	 43pc5F7E2G9SBbHncu1FhMZEEVupO1ZP8A033VlS5dk2fIZoQ4dgB8UthYS52bpLt37Rv
-	 7fH/JCQG0zwSxcE8V2CY2Q18kE/FLOvuN/A8P08AhK2jtN19BKLAemrKcpohN0IzjGw==
+	bh=tax5pNAVOCg2FBYPuhpdT8b76W8hF/Xc89I9AdMbaGM=;
+	b=wdAl9tlf49tE4TMMRlIdu9ZVx+Zc7KwCqpENt8rr7EM3N/5R70G9Jag6eppLzb1eNzLf
+	 6n6RhOm1AuhNW9A1fN2+le6QmdW+og44ZObKf9nDk+bDuMdmEtYL8WdlmJVCeOiF39B8H
+	 Ln8qhKceSGruFEwjW0bXBDQGInvKhKxnSWkHRgTwEqGy34pdlLz0PH98DYm2eDkB5LOtU
+	 WGP8ZZ0tW0hdo/mZtHGz3icrJqd/umDcFmkFbyeXXnXbpeoRF8h6monnvPhRlBKt2fme3
+	 6eWOwoSHq6bmiGyJucQa+eRStNjbrN0L0VWiV3Mjf0BjR7Hu7JHvLVKj+8GauIUR6UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIFtlmMw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRobsCEL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1287606A334;
-	Wed,  2 Dec 2026 20:22:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF073606A336;
+	Wed,  2 Dec 2026 20:22:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIFtlmMw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 857761F00897;
-	Wed,  2 Dec 2026 20:22:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fRobsCEL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 018F51F00896;
+	Wed,  2 Dec 2026 20:22:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242971;
-	bh=MbpLKOvnvryr7Ld2eg++IIb5TqCXdtqi4QutwA+CZbo=;
+	s=k20260515; t=1796242976;
+	bh=tax5pNAVOCg2FBYPuhpdT8b76W8hF/Xc89I9AdMbaGM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XIFtlmMwjomAYzIKFq6FOsvHCgqREKIG51uWC1jgcXzifwwefHax9dbtBZ9KfvsGr
-	 H0SCyNWUAY5BvKSJDYNNmntKlxbcoKeqjr65MmXWke7fdBpNiQOm8k1qjssrcglo4q
-	 5iXhL1MlMBgIGxIqDy5Lr/uF65f0nHEez2DwchN6rTuQLnImCqDvZ4t6q8Q1HgdFAe
-	 APLpnBsgDf1RtPMHNF7Rik+QkB+FIhTfnBodaRdBcdQ4jgM67RnAhroTDXXZlE37Rz
-	 fk0lAQBomqX5q2w6Obxm6KPzTovR+YL5OTMoFpCx5FVmiysg7OzM+JcS4hV8XDaaUy
-	 bEQaNpnHjZpYA==
+	b=fRobsCELz9Xk6NoGn5diBr52hU1Mor+yq7ueqspf/cK6YRCSHdfDdyAmqjmEqcJv2
+	 K0m2tLxqhQyvnYVG6D7Ldc3lL8rjN05nzP/IfmO6C5DUXmNtxc78EHay3leiwcHf6/
+	 G1ECcmJkNRIcU0jzpT33on5ctixSOOP6prm5q+IHta3vIRamzmioUxBSRO7oGXZjrV
+	 deWDN2yhizcfs6Anxw6kiLXo5LxN9wUUMrl8QPA8s3Z7EhlcL9HkZhz7BYD9/qWjaa
+	 uZBy7jGnsCc5KbNgipxbOBEl12RU8K0hJ2tjo8yEzpKyaE9UH9Gcq6RDWmG92kivKw
+	 cK17+01whAxTg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Dmitry Rakhchev <rda@emcraft.com>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	linux-arm-kernel@lists.infradead.org,
 	linux-rtc@vger.kernel.org,
-	lm-sensors@lm-sensors.org,
-	Sergei Poselenov <sposelenov@emcraft.com>,
-	Wolfgang Grandegger <wg@grandegger.com>
-Subject: [PATCH v2 01/10] rtc: rx8025: pass parent I2C device in clock_adjust_ppb sysfs callbacks
-Date: Wed,  2 Dec 2026 20:22:30 +0000
-Message-ID: <9cde530866bcf81de92a33ae836fa66c5a2e52fa.1796242916.git.lee@kernel.org>
+	Ming-Jen Chen <mjchen@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>
+Subject: [PATCH v2 03/10] rtc: ma35d1: allocate RTC device before requesting interrupt
+Date: Wed,  2 Dec 2026 20:22:32 +0000
+Message-ID: <452e1316eff30ac08eefb3f92950f1e3f9d3e950.1796242916.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796242916.git.lee@kernel.org>
 References: <cover.1796242916.git.lee@kernel.org>
@@ -68,19 +68,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since rx8025_attr_group was converted to rtc_add_group(), the device
-pointer passed to rx8025_sysfs_show_clock_adjust() and
-rx8025_sysfs_store_clock_adjust() is the RTC class device (&rtc->dev)
-rather than the parent I2C client device.  Passing dev directly to
-rx8025_read_offset() and rx8025_set_offset() invokes to_i2c_client() on
-the RTC class device, causing type confusion and an invalid pointer
-dereference during SMBus register access.
+ma35d1_rtc_probe() registers ma35d1_rtc_interrupt() via
+devm_request_irq() before allocating rtc->rtcdev via
+devm_rtc_allocate_device().  During driver unbind or if
+devm_rtc_register_device() fails, devres unwinds in reverse order and
+frees struct rtc_device in devm_rtc_release_device() before
+devm_irq_release() unregisters the interrupt handler.  An RTC interrupt
+arriving in that teardown window passes a dangling rtc->rtcdev pointer
+to rtc_update_irq(), dereferencing freed memory and scheduling a freed
+work_struct.
 
-Pass dev->parent to rx8025_read_offset() and rx8025_set_offset() so
-they operate on the underlying I2C client device.
+Allocate and initialise rtc->rtcdev before requesting the IRQ so that
+devres frees the interrupt handler before releasing the RTC device.
 
-Fixes: 3d35840dfb75 ("rtc: rx8025: use rtc_add_group")
-Closes: https://sashiko.dev/#/bug/linux-39839b9a-7a00-4bdc-8d5a-b28de75dda80
+Fixes: dc0684adf3b6 ("rtc: Add driver for Nuvoton ma35d1 rtc controller")
+Closes: https://sashiko.dev/#/bug/linux-26674087-baed-4ef2-83a0-78888ea8d16a
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -89,37 +91,47 @@ v1 => v2:
  - No changes
 
 Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Dmitry Rakhchev <rda@emcraft.com>
+Cc: Jacky Huang <ychuang3@nuvoton.com>
+Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-rtc@vger.kernel.org
-Cc: lm-sensors@lm-sensors.org
-Cc: Sergei Poselenov <sposelenov@emcraft.com>
-Cc: Wolfgang Grandegger <wg@grandegger.com>
+Cc: Ming-Jen Chen <mjchen@nuvoton.com>
+Cc: Shan-Chun Hung <schung@nuvoton.com>
 
- drivers/rtc/rtc-rx8025.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/rtc/rtc-ma35d1.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/rtc/rtc-rx8025.c b/drivers/rtc/rtc-rx8025.c
-index 96a04c977d0f..53f43e16e631 100644
---- a/drivers/rtc/rtc-rx8025.c
-+++ b/drivers/rtc/rtc-rx8025.c
-@@ -482,7 +482,7 @@ static ssize_t rx8025_sysfs_show_clock_adjust(struct device *dev,
- 	int err;
+diff --git a/drivers/rtc/rtc-ma35d1.c b/drivers/rtc/rtc-ma35d1.c
+index cfcfc28060f6..f0a2e041b3a2 100644
+--- a/drivers/rtc/rtc-ma35d1.c
++++ b/drivers/rtc/rtc-ma35d1.c
+@@ -235,13 +235,6 @@ static int ma35d1_rtc_probe(struct platform_device *pdev)
+ 			return dev_err_probe(&pdev->dev, ret, "rtc init failed\n");
+ 	}
  
- 	dev_warn_once(dev, "clock_adjust_ppb is deprecated, use offset\n");
--	err = rx8025_read_offset(dev, &adj);
-+	err = rx8025_read_offset(dev->parent, &adj);
- 	if (err)
- 		return err;
+-	rtc->irq_num = platform_get_irq(pdev, 0);
+-
+-	ret = devm_request_irq(&pdev->dev, rtc->irq_num, ma35d1_rtc_interrupt,
+-			       IRQF_NO_SUSPEND, "ma35d1rtc", rtc);
+-	if (ret)
+-		return dev_err_probe(&pdev->dev, ret, "Failed to request rtc irq\n");
+-
+ 	platform_set_drvdata(pdev, rtc);
  
-@@ -500,7 +500,7 @@ static ssize_t rx8025_sysfs_store_clock_adjust(struct device *dev,
- 	if (kstrtol(buf, 10, &adj) != 0)
- 		return -EINVAL;
+ 	device_init_wakeup(&pdev->dev, true);
+@@ -254,6 +247,13 @@ static int ma35d1_rtc_probe(struct platform_device *pdev)
+ 	rtc->rtcdev->range_min = RTC_TIMESTAMP_BEGIN_2000;
+ 	rtc->rtcdev->range_max = RTC_TIMESTAMP_END_2099;
  
--	err = rx8025_set_offset(dev, -adj);
-+	err = rx8025_set_offset(dev->parent, -adj);
- 
- 	return err ? err : count;
- }
++	rtc->irq_num = platform_get_irq(pdev, 0);
++
++	ret = devm_request_irq(&pdev->dev, rtc->irq_num, ma35d1_rtc_interrupt,
++			       IRQF_NO_SUSPEND, "ma35d1rtc", rtc);
++	if (ret)
++		return dev_err_probe(&pdev->dev, ret, "Failed to request rtc irq\n");
++
+ 	ret = devm_rtc_register_device(rtc->rtcdev);
+ 	if (ret)
+ 		return dev_err_probe(&pdev->dev, ret, "Failed to register rtc device\n");
 -- 
 2.56.1.911.g883d8bcb20-goog
 
