@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221461;
-	b=p29SfodPnP7sr+hYSwbFiA8UkC/ptLEt2D0Ix8ds8pxPyXkD2yK15JDx6IIWw921lERy
-	 tgeP1edD9Cx3ZL/EHLI7fFH1jxoWioanvB3+1KkGLQtG2w0S3ugPYkaPa58HgI8wEvMBO
-	 QhlZF6ctY3lJGXVlr6qigjWSf0nWKrDyDhEcH6szr3o6cvdTKaE1+f5CG+UYeNchGwDu0
-	 WiPAOKwUJW0//yAi/CbHYmP2auMV8HGVLXGBb5wZ+kaSXiDQeTJT0H4K+aYGwhdybM03q
-	 wddLwMJWWJuJ1ATpvOQ5fsWXh/WeMNNZJwQkcJCaqADYVkv+fOb/U690M/jE+UQpwWw==
+	t=1796221464;
+	b=G0UzH/iTHxZEOrn7GVXSert4pscEpdRdfwAGXUAyP1r1YjyZIQA4yu+nHaYjqQjguKEs
+	 TLWkUi34l2PiB0DOi2FIb/e+zbEzHA7ugctfJKp0RUmFwYnd+rcsSTjhmnnAQdDVC/xHz
+	 afSpmcb5yHBFo4B/YQRBUfRS979bK3o1VKXorRP8aMwBi/LMbuXUuV9c/6kae+a74IPvH
+	 VteaIu+buZZlLTgq9jW1/DCu1uYRjRZu3Ga4jeFrT7bkicpVtDQCvrZtuiKy044mfpCYu
+	 F23jT5cHGB84COuZGSt3SfMPpcXULBBCUwam6LHxhM5ekVo0h6TeIrkbqVll21UZ+yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221464;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=uD4K7aKOVvErXh0qp0OipZw/hrQu5ZknIls/QGcAxqI=;
-	b=Vxe0SB4LSL8mTzIWLxf3/nlDS8/J2p0c/PIjck4elOWQ/amTSr+arPcszmzpjqmtpJg2
-	 3UvN3gfTF0gP67HkcZ5R6TGDyv+b0R2d7BW539iHuE+0EXt5VykRlgtE0UKvuSM4X74Oa
-	 ae5pvyvK/2jTncfjFtuWqbgYmM8VvumdrwA/FxvasHW36Vub9UJ8h1FB17piwevcUcu+v
-	 TtgnOGO2p5SprsikfsFXDX/67FmUbcALqkj5IQU82tvcQ+J5or6XxoW7q8kUX9eDnQnJg
-	 A7dcr48sppRRsGlqM8eY6H9+HBjckRLv4bQ9FZ6DNPQOvb8loA8rPfngnStFw6TjkuQ==
+	bh=rYLL54iy46SwAHrWaI/ncgBRujb5VMUQM23sbXaC9ik=;
+	b=nZ1hbl5HBvj6cvz3cyMRJboL6y4HgL1DYDyCBpYrRiUDR/wVUvyoc7bu650LlE6P1h67
+	 iKoCfF7ea1XD31a+5LN45K91Qqn21UrQbE0rzgXOiSxam/d6BHea9jYrLZCPZ/ei0X8EZ
+	 mClKVbELjYVeVDbhk7YLtarJsspFWgMx9RelDaPO/PwktaidZHz5na1htDNxfekpuixgC
+	 ZIrj+0V5RsVAVwwv1uX5cMgzH3ZLMuHO4UDwcfJGg+oUMZ9dpmJZmS1g/e72WqpqCoooY
+	 bqpcXHnPCG2PqfmBwGE4k69+ribUDnly/dsYzhTbqxHlqUA8As09+AhNmZUiJrXEGMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O8jEdhbv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=inyrS48T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 969FA606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:24:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B7EF606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:24:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O8jEdhbv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E10481F000C1;
-	Wed,  2 Dec 2026 14:24:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=inyrS48T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD5781F000C1;
+	Wed,  2 Dec 2026 14:24:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221461;
-	bh=uD4K7aKOVvErXh0qp0OipZw/hrQu5ZknIls/QGcAxqI=;
+	s=korg; t=1796221464;
+	bh=rYLL54iy46SwAHrWaI/ncgBRujb5VMUQM23sbXaC9ik=;
 	h=Subject:To:Cc:From:Date;
-	b=O8jEdhbv2L9dKtf7B1+toyxAoJR0W/Z7blGpuTmbYLObx4w0LWXH0Mi5TROqX/u6z
-	 Pso83Pl3xXam3qhW+kdmzFK6vVd8mrEu/ET0fzVtn3Y3z5xH9GP81bcmSeUm51pI8f
-	 5QAerrkR9ih79B4c3a29ZO1bektrMCDUF3TnbdWM=
-Subject: FAILED: patch "[PATCH] nvme: avoid wrapping admin_timeout and io_timeout" failed to apply to 6.12-stable tree
+	b=inyrS48Tb7Ll1OSXuQpVTyQ5K+FSeKEEM7agmbL90ATOXjr3PtJEqhYHR1y6vTHdd
+	 YDTrv/EBzEFcLCB73PnytK4OZ25nqlguD2R/YAEg5YjgGMXm3Fe4U8oZnPh68/m7mX
+	 JYNGzxJ9qg6fGFmqDMNnyS6LaxMcTUYnI2IimTb4=
+Subject: FAILED: patch "[PATCH] nvme: avoid wrapping admin_timeout and io_timeout" failed to apply to 6.6-stable tree
 To: 1075151112@qq.com,hch@lst.de,kbusch@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:51:23 +0100
-Message-ID: <2026120223-catatonic-tackiness-4d69@gregkh>
+Date: Wed, 02 Dec 2026 14:51:24 +0100
+Message-ID: <2026120224-president-backdrop-13ff@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 4a5aeebf1a00360bcc53c9e29fcd8d47aefa4c1d
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120223-catatonic-tackiness-4d69@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120224-president-backdrop-13ff@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
