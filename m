@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221535;
-	b=eM2eRJXkPZJ4ukamr3YG8T/R40xrRzofphx0+DbV2FeWtbF+A0ygRH0DWReTmyWKDlIh
-	 GNFiIOfpuiI7trhOD7ZGkiyg/PQTSQGWjotfGj7USYnyOqwyC3pTKgAySnIWy73/n1dtV
-	 Y5c29OBbS4biS/vBreII/jgliJe+mEHLN2pGZBPCbAccLCQ66cHYvyrJEp2dnNRPnigvD
-	 3CXVbDBefjVzungy2VhcsPDnKkqdGb9ZYdlFeKYPcnsXFLdpGfJvYba3LG7mL1H/hdKbq
-	 X3sipdFHMJ7eAsXjmSFns21OiCBYbrdHtxipClR+cV8cQUCVq3514MOE9ndTEvuL2Zw==
+	t=1796221539;
+	b=4xF4rGkcHKxYu16y9aK98c9G52QMtcSPEKmwlU7m55sNonNGS19DTnlqwzLThWajdqLQ
+	 mQr8XHby1+a4H4oaILXyVqpxFrJDqeX+RpZB6rsmZ9sExBoNI4cQuXxK4YAIYx+xuj/8i
+	 CQVCTvKNw1ibUEPci2WS/z92r7SkII972h4jKoZprGpnHMxKwBYnOa1w1pItQiLgEVglH
+	 m6MZLuYYLs2/Yhw5sAJ5uPmKRRPVb1X7p67ThPH674pqUb7+LiCkYM6bFE488qJwjF/55
+	 38wBR3uJj7juXva79nxH0wtiIUN7VI8fmYu1PRLurv08Vc4TRSMyW8c+/VQpZK3Qk9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221539;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sLuLbIfbaMkfyt6Sdteq9zh00WmuHoOIDUuz+MqG1Rc=;
-	b=cuhYTyMWEyMPPp5QrkCDyzrPuyVMj5KRQi6ptpwYOWUNYMKwfA9imFwpR1Y+1yUtH2vt
-	 s9U4GpBqzkWqMQMFGUZe2shGhMHnNb8UnVCsDUolew5Fu53m2e1jDoPEgF+0GVnx65RE+
-	 Ukz/73Au9YNmwCQrsWKbYkafrYjwhHcc+r+emKz1VYWyul1O51OlfpxJOLvZELX9f1VLU
-	 4gAgoM3qGjpu5ftiuts/12fGZtxAsk1TRjKhaBZ+pr1Ib2qVNKZ5gl/bEzCZSKjQm51kC
-	 fW+muZlSF8yBpLI6q5M4XowBCNqZfO30dAcIpCk2oNCXwOLrXMrctA6IiAvKbzSSBHw==
+	bh=yC7qUOxi06HETUQtgxHogiK/3qEpJYtkZHa3D9x7i7A=;
+	b=NVxZ/OHIgxPD2kqphyDgQ18eF8H5dHRUfqMRCr8AyZB5UlsDVBOw1QC0PeEC0V6Xl3UK
+	 KsCRBFuPe7b00LJ/AWH8TbqigJoYn5mEAl4F/lvYk0trU8etGBz6JX3peNc73/nw/OOfS
+	 JnRZ0bTofznXc1RrytHCKcJFkzAeodMiHTDDizFVBRp0sEW5LzvS8aYDQBj7sDx2KCu8Z
+	 4P2nKHcOXIgYbj0+inBUngsdbFdakxsrGVGwN9Vwrk4seg2xmE1gPXvosZRfNnb4J7ija
+	 DxjN1oIcCxKQzXSISunLsdqUiBmNaW+vp2aHZVe99DZxkDAldTnXiUAVTieBAbTx7ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LmWdcV3t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sNymgPPK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4AC606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C82606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LmWdcV3t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D56581F00925;
-	Wed,  2 Dec 2026 14:25:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sNymgPPK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8CC41F00896;
+	Wed,  2 Dec 2026 14:25:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221535;
-	bh=sLuLbIfbaMkfyt6Sdteq9zh00WmuHoOIDUuz+MqG1Rc=;
+	s=korg; t=1796221538;
+	bh=yC7qUOxi06HETUQtgxHogiK/3qEpJYtkZHa3D9x7i7A=;
 	h=Subject:To:Cc:From:Date;
-	b=LmWdcV3trVtcspqdyf29XiWA3D56Tb4lcyey/B/qegOW16JONuUVIYA3amayDMPlA
-	 uYEgqe0bUSfaQcHTq7izyM19CkB/LXXICQj3HZbtYvrpjftu2wfKdxfNpxnJLwxKQy
-	 67bR3B3aX+fyk1tLqmP5P2KHIYe1Xdwm2dUbimsw=
-Subject: FAILED: patch "[PATCH] scsi: ufs: sysfs: Propagate runtime PM resume errors" failed to apply to 6.6-stable tree
-To: stanleyjhu@google.com,bvanassche@acm.org,mkp@kernel.org,peter.wang@mediatek.com
+	b=sNymgPPKoQpZGzjOZAsUEEk6RVMRlJn+Oty+bIdA1EbNjEts3f7GHZt0AbvBqfgKX
+	 gI4iDRmbmhw4CU1Yewdxspzw0jWLidN9DgUrlqaNEt3FOlxhamKT7dDjYxjDzGqg5M
+	 y+srj5OczTQoph7aqvxFGhtfgCztPLyHpRBWvN3U=
+Subject: FAILED: patch "[PATCH] smb: client: do not let the server grow a write subrequest" failed to apply to 6.18-stable tree
+To: ozgunkultekin@gmail.com,linkinjeon@kernel.org,pc@manguebit.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:54:51 +0100
-Message-ID: <2026120251-removed-reach-5694@gregkh>
+Date: Wed, 02 Dec 2026 14:55:11 +0100
+Message-ID: <2026120211-barge-cope-7560@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 93891d1c486efcef2267c32e6e73ca2fd243704e
+git cherry-pick -x f834c81f108f8bdb0e3aa8375a536fb6dda56c70
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120251-removed-reach-5694@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120211-barge-cope-7560@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,215 +79,99 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 93891d1c486efcef2267c32e6e73ca2fd243704e Mon Sep 17 00:00:00 2001
-From: Stanley Jhu <stanleyjhu@google.com>
-Date: Thu, 29 Oct 2026 15:08:38 +0800
-Subject: [PATCH] scsi: ufs: sysfs: Propagate runtime PM resume errors
+From f834c81f108f8bdb0e3aa8375a536fb6dda56c70 Mon Sep 17 00:00:00 2001
+From: ozgun kultekin <ozgunkultekin@gmail.com>
+Date: Tue, 17 Nov 2026 16:21:59 -0800
+Subject: [PATCH] smb: client: do not let the server grow a write subrequest
 
-All 14 ufshcd_rpm_get_sync() callers in ufs-sysfs.c resume the UFS device
-W-LUN and ignore the return value. For example, for a UFS descriptor read:
+smb2_writev_callback() takes the byte count from the SMB2 WRITE
+response, masks it with 0xFFFF if it is larger than the request (for
+old OS/2 servers), and then copies it into wdata->subreq.len.  A server
+can return a count that is still larger than the request after the
+mask, for example 0x8002 for a 5-byte write or 0xFFFF for a 4 KiB
+write, and the subrequest then covers data that was never sent.
 
- 1. The W-LUN is runtime suspended.
- 2. User space reads a UFS descriptor attribute in sysfs.
- 3. ufs_sysfs_read_desc_param() calls ufshcd_rpm_get_sync().
- 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
- 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
- 6. ufs_sysfs_read_desc_param() sends a query UPIU while the W-LUN is
-    still suspended.
+netfs uses the subrequest length to decide how far the write collector
+may advance.  With a grown subrequest the collector moves collected_to
+past the data that was issued: netfs_writeback_unlock_folios() walks
+folio_queue slots that were never filled, and
+rolling_buffer_delete_spent() frees folio_queue segments that later
+in-flight subrequests still use.  This is a use-after-free that a
+malicious or broken server triggers from an ordinary write:
 
-The other sysfs callers follow the same sequence. They send other query
-UPIUs, or read a host register in ufshcd_read_hci_reg().
+  BUG: KASAN: slab-use-after-free in netfs_limit_iter+0xed4/0x1040
+  Read of size 1 at addr ff11000010561511 by task kworker/u8:4/63
+  Workqueue: events_unbound netfs_write_collection_worker
+   netfs_limit_iter+0xed4/0x1040
+   netfs_retry_writes+0x1410/0x1e90
+   netfs_write_collection+0x2647/0x3880
+   netfs_write_collection_worker+0x1cd/0x3e0
+  Allocated by task 141:
+   netfs_folioq_alloc+0x39a/0x470
+   rolling_buffer_init+0x29/0xc0
+   netfs_create_write_req+0x12f/0x840
+  Freed by task 42:
+   rolling_buffer_delete_spent+0xb1/0x220
+   netfs_write_collection+0x1f62/0x3880
 
-Switch all 14 sysfs callers to ufshcd_rpm_resume_and_get() and return the
-error after releasing any held buffer and hba->host_sem.
+Never change the subrequest length from the response.  If the count is
+still larger than the request after the mask, fail the write with -EIO
+and record it with a new write_overlarge trace point, like the read
+path does with read_overlarge.  A short count still returns -ENOSPC as
+before.
 
-Fixes: aef80fd1da32 ("scsi: ufs: sysfs: Resume the proper SCSI device")
-Fixes: b9d104465a6c ("scsi: ufs: Prepare to add HCI capabilities sysfs")
-Fixes: 600edc6620a4 ("scsi: ufs: sysfs: Make max_number_of_rtt read-write")
-Fixes: 6c4148ce7cc1 ("scsi: ufs: wb: Add explicit flush sysfs attribute")
-Fixes: 500d4b742e0c ("scsi: ufs: core: Add WB buffer resize support")
-Fixes: ae7795a8c258 ("scsi: ufs: core: Add HID support")
-Fixes: 1fd2e77b8897 ("scsi: ufs: core: Add device level exception support")
-Cc: stable@vger.kernel.org # needs "scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper"
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://patch.msgid.link/20261029040003.2100003-4-stanleyjhu@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+The folio_queue form of the use-after-free exists since
+commit cd0277ed0c18 ("netfs: Use new folio_queue data type and
+iterator instead of xarray iter").
 
-diff --git a/drivers/ufs/core/ufs-sysfs.c b/drivers/ufs/core/ufs-sysfs.c
-index cf49ad0258e1..19b62cf52410 100644
---- a/drivers/ufs/core/ufs-sysfs.c
-+++ b/drivers/ufs/core/ufs-sysfs.c
-@@ -250,13 +250,19 @@ EXPORT_SYMBOL_GPL(ufshcd_us_to_ahit);
+Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
+Cc: stable@vger.kernel.org
+Signed-off-by: ozgun kultekin <ozgunkultekin@gmail.com>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index b26bfb4bd91a..2f05ba613f34 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -5181,14 +5181,23 @@ smb2_writev_callback(struct TCP_Server_Info *server, struct mid_q_entry *mid)
+ 		if (written > wdata->subreq.len)
+ 			written &= 0xFFFF;
  
- static int ufshcd_read_hci_reg(struct ufs_hba *hba, u32 *val, unsigned int reg)
- {
-+	int ret;
++		/*
++		 * The server must not report more bytes than were sent.  netfs
++		 * uses the subrequest length to work out which folios this
++		 * write has finished with, so it must not be changed here.
++		 */
++		if (written > wdata->subreq.len) {
++			result = smb_EIO2(smb_eio_trace_write_overlarge,
++					  written, wdata->subreq.len);
++			break;
++		}
 +
- 	down(&hba->host_sem);
- 	if (!ufshcd_is_user_access_allowed(hba)) {
- 		up(&hba->host_sem);
- 		return -EBUSY;
- 	}
+ 		cifs_stats_bytes_written(tcon, written);
  
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret) {
-+		up(&hba->host_sem);
-+		return ret;
-+	}
- 	ufshcd_hold(hba);
- 	*val = ufshcd_readl(hba, reg);
- 	ufshcd_release(hba);
-@@ -350,7 +356,9 @@ static ssize_t wb_on_store(struct device *dev, struct device_attribute *attr,
- 		goto out;
- 	}
+-		if (written < wdata->subreq.len) {
++		if (written < wdata->subreq.len)
+ 			result = -ENOSPC;
+-		} else if (written > 0) {
+-			wdata->subreq.len = written;
++		else if (written > 0)
+ 			__set_bit(NETFS_SREQ_MADE_PROGRESS, &wdata->subreq.flags);
+-		}
+ 		break;
+ 	case MID_REQUEST_SUBMITTED:
+ 		trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_req_submitted);
+diff --git a/fs/smb/client/trace.h b/fs/smb/client/trace.h
+index 5331ce6dc8b3..18760a81949c 100644
+--- a/fs/smb/client/trace.h
++++ b/fs/smb/client/trace.h
+@@ -153,6 +153,7 @@
+ 	EM(smb_eio_trace_user_iter,			"user_iter") \
+ 	EM(smb_eio_trace_write_bad_buf_type,		"write_bad_buf_type") \
+ 	EM(smb_eio_trace_write_mid_state_unknown,	"write_mid_state_unknown") \
++	EM(smb_eio_trace_write_overlarge,		"write_overlarge") \
+ 	EM(smb_eio_trace_write_rsp_malformed,		"write_rsp_malformed") \
+ 	E_(smb_eio_trace_write_too_far,			"write_too_far")
  
--	ufshcd_rpm_get_sync(hba);
-+	res = ufshcd_rpm_resume_and_get(hba);
-+	if (res)
-+		goto out;
- 	res = ufshcd_wb_toggle(hba, wb_enable);
- 	ufshcd_rpm_put_sync(hba);
- out:
-@@ -421,7 +429,9 @@ static ssize_t enable_wb_buf_flush_store(struct device *dev,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	res = ufshcd_rpm_resume_and_get(hba);
-+	if (res)
-+		goto out;
- 	res = ufshcd_wb_toggle_buf_flush(hba, enable_wb_buf_flush);
- 	ufshcd_rpm_put_sync(hba);
- 
-@@ -490,7 +500,9 @@ static ssize_t wb_resize_enable_store(struct device *dev,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	res = ufshcd_rpm_resume_and_get(hba);
-+	if (res)
-+		goto out;
- 	res = ufshcd_wb_set_resize_en(hba, mode);
- 	ufshcd_rpm_put_sync(hba);
- 
-@@ -598,7 +610,9 @@ static ssize_t device_lvl_exception_id_show(struct device *dev,
- 	if (hba->dev_info.wspecversion < 0x410)
- 		return -EOPNOTSUPP;
- 
--	ufshcd_rpm_get_sync(hba);
-+	err = ufshcd_rpm_resume_and_get(hba);
-+	if (err)
-+		return err;
- 	err = ufshcd_query_attr_qword(hba, UPIU_QUERY_OPCODE_READ_ATTR,
- 				      QUERY_ATTR_IDN_DEV_LVL_EXCEPTION_ID,
- 				      0, 0, &exception_id);
-@@ -1101,7 +1115,9 @@ static ssize_t ufs_sysfs_read_desc_param(struct ufs_hba *hba,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 	ret = ufshcd_read_desc_param(hba, desc_id, desc_index,
- 				param_offset, desc_buf, param_size);
- 	ufshcd_rpm_put_sync(hba);
-@@ -1482,7 +1498,12 @@ static ssize_t _name##_show(struct device *dev,				\
- 		up(&hba->host_sem);					\
- 		return -ENOMEM;						\
- 	}								\
--	ufshcd_rpm_get_sync(hba);					\
-+	ret = ufshcd_rpm_resume_and_get(hba);				\
-+	if (ret) {							\
-+		kfree(desc_buf);					\
-+		up(&hba->host_sem);					\
-+		return ret;						\
-+	}								\
- 	ret = ufshcd_query_descriptor_retry(hba,			\
- 		UPIU_QUERY_OPCODE_READ_DESC, QUERY_DESC_IDN_DEVICE,	\
- 		0, 0, desc_buf, &desc_len);				\
-@@ -1548,7 +1569,9 @@ static ssize_t _name##_show(struct device *dev,				\
- 	}								\
- 	if (ufshcd_is_wb_flags(QUERY_FLAG_IDN##_uname))			\
- 		index = ufshcd_wb_get_query_index(hba);			\
--	ufshcd_rpm_get_sync(hba);					\
-+	ret = ufshcd_rpm_resume_and_get(hba);				\
-+	if (ret)							\
-+		goto out;						\
- 	ret = ufshcd_query_flag(hba, UPIU_QUERY_OPCODE_READ_FLAG,	\
- 		QUERY_FLAG_IDN##_uname, index, &flag);			\
- 	ufshcd_rpm_put_sync(hba);					\
-@@ -1608,7 +1631,9 @@ static ssize_t max_number_of_rtt_show(struct device *dev,
- 		return -EBUSY;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,
- 		QUERY_ATTR_IDN_MAX_NUM_OF_RTT, 0, 0, &rtt);
- 	ufshcd_rpm_put_sync(hba);
-@@ -1648,7 +1673,9 @@ static ssize_t max_number_of_rtt_store(struct device *dev,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 
- 	memflags = memalloc_noio_save();
- 	shost_for_each_device(sdev, hba->host)
-@@ -1700,7 +1727,11 @@ static int wb_read_resize_attrs(struct ufs_hba *hba,
- 	}
- 
- 	index = ufshcd_wb_get_query_index(hba);
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret) {
-+		up(&hba->host_sem);
-+		return ret;
-+	}
- 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,
- 			idn, index, 0, attr_val);
- 	ufshcd_rpm_put_sync(hba);
-@@ -1760,7 +1791,9 @@ static ssize_t _name##_show(struct device *dev,				\
- 	}								\
- 	if (ufshcd_is_wb_attrs(QUERY_ATTR_IDN##_uname))			\
- 		index = ufshcd_wb_get_query_index(hba);			\
--	ufshcd_rpm_get_sync(hba);					\
-+	ret = ufshcd_rpm_resume_and_get(hba);				\
-+	if (ret)							\
-+		goto out;						\
- 	if (ufshcd_is_qword_attr(QUERY_ATTR_IDN##_uname))		\
- 		ret = ufshcd_query_attr_qword(hba,			\
- 			UPIU_QUERY_OPCODE_READ_ATTR,			\
-@@ -1848,7 +1881,11 @@ static int hid_query_attr(struct ufs_hba *hba, enum query_opcode opcode,
- 		return -EBUSY;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret) {
-+		up(&hba->host_sem);
-+		return ret;
-+	}
- 	ret = ufshcd_query_attr(hba, opcode, idn, 0, 0, attr_val);
- 	ufshcd_rpm_put_sync(hba);
- 
-@@ -2121,7 +2158,9 @@ static ssize_t dyn_cap_needed_attribute_show(struct device *dev,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,
- 		QUERY_ATTR_IDN_DYN_CAP_NEEDED, lun, 0, &value);
- 	ufshcd_rpm_put_sync(hba);
 
