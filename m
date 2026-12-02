@@ -1,55 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228087;
-	b=sk3ipRs8xlomyKPmG2vCZYA8h5e2LfyRegHwLUaT26CFM2ARIJE0/CiAfA5w2oWTy8/+
-	 3nBC6VvyhVdQez9tXgM8ealDt5irIQ6r51XeeVd9i1cjz16cwDN8xLb9d6os00/dV0RcO
-	 yuHcO5FANEZlcNDpDitdOG4wyoO5jd9LZQIC6ml0+3nRsLVCmCUZZR8kAW9TJTtX0TKLw
-	 2nKnNx+P6of3akzsmUVgIkEN7iL8hSOlv15b+aMrTWXQWp3wqQjWnzujzKwnbxz+EH4OA
-	 7ISrthULd51iXIIooGSyWgzL9nNjmJ1Sd6QXLbKJ4OuvaCVZQTp/4buWRFuCpEsLuCA==
+	t=1796228130;
+	b=tPkCPJz0FHWbzo3Ctoz+GWs9dbyABMZRSoCK4IgXSVf/c55hqgrQjQmDBrB1J2yC7twE
+	 WQIfQ3l16ImwXV7NkQwvehEa+r+AUXSXSvjxBT3kdXtiG69+eHig3JdFaa4KmpBqL32kT
+	 JmxKjevodEDYWdqczSUbjIZvGnWSE+vuNqBZqI0f01xZVYiCf4iqz9iaOZmHGu9NZS20O
+	 KXemHzubvrIsnqlkry6mQo26BzfD4bvWUXh7+zy9ijN4j64xFuiwvEGfOpnzTikC50k9g
+	 GX8uqUQeMo4TBO19IINXzzUTcHOAKwAvXVxofZbiAaBY43UQg+zLmDyLwjvMlH10sSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228087;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=utou6HMZ/TMQJhxeiWvu2EAq0oiVCHfn9qRi9yG9OxA=;
-	b=N7g1LGNbrwJkvSRz7S2gJJQFAmtUcVOTDvb4jVGVJUx5//eL9MIrqzlh2jlIfbZzbi/c
-	 KBgmLKhdq4AXhwPVfjzYLhSRLHncNHadVnzF2bQ9aIF3YgI03TpGNzVPBN2On8LYJFVo9
-	 X+L8kPPEzIFUsj4KixBPkldQGYT/jA/bi0tnrdpxhZBUczr+OzpKm92iTLf4gPz3XJ/s3
-	 ow1tS6i7JuBzH7Qoii8VrQJGjDc71i+buhfD6WaXSxJHXC3v6y9sh2ZLov/JUE49I0/wb
-	 GSUeJe42vb74zsOSmgChJtd1HqVDNPV27hYY7Tg2j49vq/BPMxP5r26DJz6ZBfn8+cA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228130;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=qtrpnrbN8hat9mnxKSGz+pkagXaKMFGcvDJrZl4dX9o=;
+	b=1gF3DOfqeAgkRe5MNdbL6CSUHoSWEY2UTE6bOW9goOF8lw6HSskvzVf3vfAog81D/bOG
+	 s+Ev46LuXauVViaurNIuq7Ju3fZRww87fPJ6KoTfLKxXvQ1rkv8PCl3RjMiotdJ0a7Pkh
+	 9/Ynw5CZhclC8iyk3stOdNxnSe9X7UVn667iM9dJawnQkUWlCxK6TZHo9ONgB/w+VupNI
+	 fwmjN9H+XdyM38YNxf2xSI/WSncAVoasvaFIJRicnXYnocJYDUYoePhFEEhMs1b48uN2q
+	 J/+6Zrk6fN0NtCMZ+tQIVvJ5Wi8WJce5WNyu/2Ga35UM3eDcYX0XGRe0w6y/jiVVEPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dDDvM9Dt;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pN2O1hIJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD103606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:14:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD103606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40407606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:15:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=dDDvM9Dt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E0A66C01332;
-	Wed,  2 Dec 2026 16:14:55 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CD2786075F;
-	Wed,  2 Dec 2026 16:14:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 32BCA11EA1C62;
-	Wed, 02 Dec 2026 17:14:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796228080; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=utou6HMZ/TMQJhxeiWvu2EAq0oiVCHfn9qRi9yG9OxA=;
-	b=dDDvM9DtTgTbwbHMorZkTXDKEGcn2aRX8REFZEQeyo+So8xay8+2IqjAM1sI83NhmR8ZnT
-	umKsnuxpT0ctMGjCjHfTmStC9YNA2d72gwWaIjYz7ePIELpqBXfrwqfPAGof9MH0h/fh/E
-	eC4cOC4pLzpNrsoz2CG0B2QE9tNZlLCCTSWk394hD27qrPuc+nNv6PSksdpAp1x4bjkiMh
-	QuMQbZl4IGvoXimxdOnqK+EBAfQ/v6w6ffd+XHaNKLTrjkeKVEzrKR2qOp8zmNPscWZZVW
-	bhZ33nqkMfLI4Hhphs7pGHUkReAqrV81nsm1TkN5iBcQ7rc9A7i3zkYNEAXoSQ==
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pN2O1hIJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BED81F00925;
+	Wed,  2 Dec 2026 16:15:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796228129;
+	bh=qtrpnrbN8hat9mnxKSGz+pkagXaKMFGcvDJrZl4dX9o=;
+	h=Subject:To:Cc:From:Date;
+	b=pN2O1hIJrXWhXrB7AcJ4K1fYgs7v4cv+x47l6VCVJ7f7oI7Sjmmnavj/erbSV5o3f
+	 ayp3INDiUDC5A2qKwvoxHDEHsJ3sLLSuwsAUJQ+qTgC2LMShq1ZFlIqqKNnji80zRg
+	 bngYEj0h9vDdUwhH5Jn1pxfMPSvX3GCkXCFxJ2a4=
+Subject: FAILED: patch "[PATCH] tracing: Validate user addresses in faultable buffer copies" failed to apply to 6.18-stable tree
+To: kylebot@openai.com,rostedt@goodmis.org
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 02 Dec 2026 15:21:46 +0100
+Message-ID: <2026120246-immersion-rebuilt-0b60@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,37 +51,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3] mfd: cgbc-core: Add support for conga-PA7
-From: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-To: Markus Haberlander <markus.haberlander@rosenberger.com>
-Cc: Thomas Richard <thomas.richard@bootlin.com>, Lee Jones <lee@kernel.org>, 
- mfd@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261202-cgbc-conga-pa7-v3-1-5964985b95c3@rosenberger.com>
-References: <20261202-cgbc-conga-pa7-v3-1-5964985b95c3@rosenberger.com>
-Date: Wed, 02 Dec 2026 17:14:19 +0100
-Message-Id: <179622805945.1166865.10523662665356196774.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
-> The conga-PA7 is a Pico-ITX board with an Intel Elkhart Lake SoC, like
-> the conga-SA7 SMARC module. Its board controller is of the same
-> generation and is accessed through the same I/O ports, so the existing
-> driver works with it once the board is matched.
-> 
-> Match the board vendor and name.
-> 
-> Tested on a conga-PA7 (board revision A.2, BIOS PA70R026): the core
-> driver loads through its DMI alias and adds its GPIO, I2C and hwmon
-> cells.
-> 
-> Cc: stable@vger.kernel.org # 6.13.x
-> Signed-off-by: Markus Haberlander <markus.haberlander@rosenberger.com>
 
-I don't see the RB tag I sent for your v2.
+The patch below does not apply to the 6.18-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
--- 
-Best Regards,
-Thomas Richard
+To reproduce the conflict and resubmit, you may use the following commands:
+
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git checkout FETCH_HEAD
+git cherry-pick -x c62206dfe9c80490de8cc2d211fb28eea4958240
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120246-immersion-rebuilt-0b60@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From c62206dfe9c80490de8cc2d211fb28eea4958240 Mon Sep 17 00:00:00 2001
+From: Kyle Zeng <kylebot@openai.com>
+Date: Mon, 9 Nov 2026 21:44:11 -0800
+Subject: [PATCH] tracing: Validate user addresses in faultable buffer copies
+
+trace_user_fault_read() uses __copy_from_user() when no custom copy
+function is supplied. That primitive assumes the source address has
+already been validated, but the helper only checks the destination
+buffer size. A caller that passes an unchecked kernel address can
+therefore cause mapped kernel memory to be copied into the tracing
+buffer. The original syscall-array tracing implementation exposed this
+path to syscall arguments before the syscall validated them.
+
+Use copy_from_user() for the default copy as documented. Non-user
+addresses then fail the copy and follow the existing NULL-return path.
+Successful user copies, buffer bounds, and preemption and migration
+retry rules are unchanged.
+
+Cc: stable@vger.kernel.org
+Fixes: 64cf7d058a005 ("tracing: Have trace_marker use per-cpu data to read user space")
+Link: https://patch.msgid.link/20261110054411.75788-1-kylebot@openai.com
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index bffba5e27086..70b3c11ac166 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -6298,7 +6298,7 @@ char *trace_user_fault_read(struct trace_user_buf_info *tinfo,
+ 		if (copy_func) {
+ 			ret = copy_func(buffer, ptr, size, data);
+ 		} else {
+-			ret = __copy_from_user(buffer, ptr, size);
++			ret = copy_from_user(buffer, ptr, size);
+ 		}
+ 
+ 		preempt_disable_notrace();
 
