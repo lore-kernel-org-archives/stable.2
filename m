@@ -1,72 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796191275;
-	b=RjBzoYHUDoug+CimzuWv09Y+fdY7sdVK26VOGlz1uuVKYCUbK5r2BIyYH6s5VAu8MZxC
-	 SmZ/j/mvJJ0qSQw8dTsys5a1udQKOfQC/n4PScx2u/YZYfVir+MzxGXMgkbI9uqEQpwXe
-	 CM/EYGXr8cTsLSaTNioLeGXdVodcu2lnLVkHIWRNU/G3+d9G5mf3yNqPhEGGhnDQn82pP
-	 OjLfgZKfDkeX8SVPFPLiPjjcrFWcUwBGqYPKAzRwcSV6fCqGQGVQQquM8/O4TCnf+4xIE
-	 asafj9igDmJHIrvJFmHCkY/QRBbOUYJkKpHLo7CMp5sRJvXjkJ389lFf/9DDRcAVSMQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796191275;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=o7ptPQtV/EADqIiEN5RgsBw4jnCyJccvQqCQOD1EJkg=;
-	b=iOhqjo4IVm7N3V59CLchV4RKNSzAbYCnWgACpShSJfMmeOKOLAMz/VLZ6JSjBSjs+o9N
-	 qGjpNRXJYQR7iXXFj7x6eJ2eetSyEHzdEDvqPhY9PAelE6IgsBRIwVynMBkk0tf5blhMu
-	 YOsDTRcG1YYM0Hg/p3xybtDAGuU6BWSdJz5EPpaoSoYvKfiEzOGZNMUSJq6YMOL5UclH+
-	 7YNQcvGh9YpKH0/MSxQQ4B+iCbuuK+L0ngLKFKmo1MEIMoUVNCpiFZenMNnH830pAKZCF
-	 mLAtsXIWDiVszH1CHWZk6+QIN0rhq1LGxBgYx2GFX9dgkf4U3TzfkdvI/yQeDlV/DWA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="MmCm7Ke/";
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.26
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796191342;
+	b=uUgHcRxF+8L2oVa0tE0P6vdyOezyf6vmSLJGA4zrXoWJ7nQqUJk039VRlhgN+bToSeOm
+	 qvkjxay3c6KZBB/enaqmQSGg4qA2qv9dVGxxHX1EZHeafUzXWRNY2utNo/QsZwjbpe+P4
+	 EEtBooAogqeV9iT2PJ8o4bUJfU8k/ClXTOJXrJykcEp+WX9opZNpwp77yeOTW2F6eZv+G
+	 ma3dkg9t1EDut0qbBj62G89HcOPBogZDW9esV1pZxOpQovWHb2GcCijWWLGB+xQXsjP02
+	 Hs+x62uvLsbNIUE9mhCDL18EbHVKuAUiqOn2d/GbyPgKMB/BuofI7A+lCDPrKr0rrEw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796191342;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=pcoPpbyspEt+umV/DX7HYJQgTu/7EsFuTrnsVBYErVc=;
+	b=k1OHYiycG9BY/a1pQbar3JMuu0aJWSTiAZ/2C/5stBB1aG3VVttGzOsiWyrZGN58AHBc
+	 L8W91jizQsgqLCJnKKHg/qGquU8yVWYDmUgtdbmYQoZu46GzcSU4dXdGyaVWBJHSi+5Pv
+	 kZMdm7bdau1e09YGGty+jq2Mo1L1YtSf9MjZxuoM7Jg8G5qV2WR7yAp1PTySmobwrd2C8
+	 bxhLfw4m427xccAoEHkD0rVzetT2of8s0kGnSLlmPHhSGWMU5Wa9CxrS0pHLeqEuYrRYl
+	 BiMm2p4ouWfIVCeeZXsRs9EkeoyB25JdDDJVe1IS7uc190+M7GUz9eqsqcZ0ryPhvfg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qY8hPaFc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.26
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012026.outbound.protection.outlook.com [52.101.43.26])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AEA606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 06:01:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76AEA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9085A606A31A;
+	Wed,  2 Dec 2026 06:02:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9085A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MmCm7Ke/
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso14793058eec.1
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 22:01:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796191275; x=1796796075; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o7ptPQtV/EADqIiEN5RgsBw4jnCyJccvQqCQOD1EJkg=;
-        b=MmCm7Ke/NEgAzU4fG7ZGbkv1DcPcvjq7aI6CNVCKhBV1xZecz0J7XunoKO4qTD05FS
-         CpxcdW2/YnRMmTL03xTLogHQaMSV4TgAxjieXkUFrTOm3iOYu7/rDCpE2nJn/yRQdYuN
-         3WcGjCrEScTe5TO/6IjSu7VfgyPU6hlLBkjK+EkRRXexggWAnmc+ReBlbTkCCoV7lYTH
-         rPTShr3p1sdLOcu8MJI+NQnr2JzOzYYG5SBbjtQeg/rovbqNJ9SEzEuBnsTAieDanqLU
-         7DFsrIjD7rCKvKH0TQlEx49c7+EmHFyc7jOlM8da5UeKEFkXsqbXipRPCOC4PaNNQnZI
-         WYlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796191275; x=1796796075;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o7ptPQtV/EADqIiEN5RgsBw4jnCyJccvQqCQOD1EJkg=;
-        b=PfsvOH954O95JMhBhQM2eEVcJB8Yt6+WVxnjU1dKwIkmmTelWo4Pf/HBPoNTebvW4B
-         pxrW1+pbimG+665T+nS5y9/beZiCArClVUZGaiAKU2dw4BvTQzoDMzlIBvW2vtGtjfLR
-         bWshSJGKToKf2D3A0gFjfGjN7jeVMuhLGK3b8NHPhxZUAzmN0AKTSziYBfokVhTjHCeQ
-         6w/ojmGNWEMv+R7zJiokw8TTU5M9fDQfLUkOmpT5QjfCg9M4MT6pBjJsXsYzosL4U7o5
-         xJG/rxeLyUxh1CyuWPLf94umEtcK3pM7WXT/dycrdIZoebYLqnc4vY6QNoECrs5BPWgv
-         PXdg==
-X-Forwarded-Encrypted: i=1; AL+hErEl4q89HhLDxCU2Q69vQ7IM+IfoHsok9s05+1vP3OGX5VjM/u0j78T+L/uhat3iMyX1Pk3I4sI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85RttUUq4HLlMkC6fmRGzJAS+3jRlq7j/mbUIl/Un+U3HG3SJv
-	Ay1Tj+kkTMG+pM8LLOD++g0Xj5WwRS+ZoP6uiL5iwCCFeqr2Oy+2h1idEFhE2h9i2UZ6xf7Q6kr
-	+xzxqw+Y0m1S/rQTKMw==
-X-Received: from dlgw3-n2.prod.google.com ([2002:a05:701a:cc83:20b0:184:b43a:63ac])
- (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:701b:4306:20b0:1b2:4c54:d976 with SMTP id a92af1059eb24-1b55ff0e104mr34403726c88.31.1796191274162;
- Tue, 01 Dec 2026 22:01:14 -0800 (PST)
-Date: Tue,  1 Dec 2026 22:01:13 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qY8hPaFc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QmXAAO3tIIfKrQlgAXTkg6aJvmMkcso2pJlmbg7SNqjUeSVOFv5y8GXDMrHxwiq1Qu/uhI0sfU41sA5LZbQW06trRDWzh5tLsER8oTwDDwM/REuC70Lvyz+YXTuCSkNjwYr1xCfUU2kjroPy5SNvdmey+ipqHyw4Doh8naZi9R+9rbnX9A57HrYC9Wh+4d35UKN2jsrftWeto2b+VToUfGsoKUADqRPwOORzi8KKd5mAsmBaPbBsbfSWQEviB2kdhqXDRlRuzuzk23+6K6eqdxe8Ra+UnnXm/0FFBMLpgP41OLDRrluQha7hGFLOqqc46cm+iq2lJZb67cIr4L+0YQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pcoPpbyspEt+umV/DX7HYJQgTu/7EsFuTrnsVBYErVc=;
+ b=rCFSwllqTCdIRw4U8cTbStWDhVQ4eXpz3OXU12FtJvTGpI2/cXju5DKUmyrRmVfSZcjP8dKE4FnB/3aB1KcClsYmRHmyaA6CfSDKYvJtURkaVikXlzgE/frfXevOr6jRuEw+DesV0QSm8mg9WuZvfVcbAfl4Q1OqHXw3CdNfKtG3UixcRR/jOKvIcElE+oHcmgaYNh4m587h3lwM5Fixu6SyTJJIDI62upG4XipUkwAcToh6j77yDmLHD3YpxiG2MzRVCdIL0l/Hw9QHvlsf16uNIA2l4k/Yn+vJTX2wnZUgz//4qmpdgGESXwfH9YQmDsxVZV2Y9hE5ffoPXqWNZA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=pcoPpbyspEt+umV/DX7HYJQgTu/7EsFuTrnsVBYErVc=;
+ b=qY8hPaFc4dp7c/ZOQ/BYiLeZXQbxpXkXepf601o9dGSw8glAJI+/XoGn6swqRnE6nzUGgQZAZFY27XqriTucfuyxOIsmVd9779Ut2aM+GunD/TJ5n0hsxJqQKhK9KJ36keOtWHjKTRHwpQ+y1oeWR7ubfr2N4Vewj9dx6jYZVg4=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from LY0PR12MB903988.namprd12.prod.outlook.com
+ (2603:10b6:404:214::10) by SJ0PR12MB6757.namprd12.prod.outlook.com
+ (2603:10b6:a03:449::21) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
+ 2026 06:02:15 +0000
+Received: from LY0PR12MB903988.namprd12.prod.outlook.com
+ ([fe80::4e24:4085:cdc7:9f02]) by LY0PR12MB903988.namprd12.prod.outlook.com
+ ([fe80::4e24:4085:cdc7:9f02%3]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 06:02:15 +0000
+Message-ID: <dcaa9168-b6c7-48d9-aa1a-b45f4f7099f5@amd.com>
+Date: Wed, 2 Dec 2026 14:02:07 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] media: amd: isp4: keep the subdev format when a stream
+ stops
+To: mateoamadoares@gmail.com, Nirujogi Pratap <pratap.nirujogi@amd.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Sultan Alsawaf <sultan@kerneltoast.com>,
+ Mario Limonciello <superm1@kernel.org>, linux-media@vger.kernel.org,
+ stable@vger.kernel.org, "Li, King" <King.Li@amd.com>,
+ "Chan, Benjamin (Koon Pan)" <Benjamin.Chan@amd.com>,
+ "Limonciello, Mario" <Mario.Limonciello@amd.com>
+References: <20261201-isp4-start-stream-deadlock-v3-1-21b41d0448d7@gmail.com>
+Content-Language: en-US
+From: Bin Du <Bin.Du@amd.com>
+In-Reply-To: <20261201-isp4-start-stream-deadlock-v3-1-21b41d0448d7@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: TPYP295CA0013.TWNP295.PROD.OUTLOOK.COM (2603:1096:7d0:9::7)
+ To LY0PR12MB903988.namprd12.prod.outlook.com (2603:10b6:404:214::10)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,132 +100,95 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261202060113.1950478-1-penghuang@google.com>
-Subject: [PATCH v3] sched_ext, sched/fair: Drain blocked load on scx_switched_all
-From: Peng Huang <penghuang@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Tejun Heo <tj@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev, 
-	stable@vger.kernel.org, Peng Huang <penghuang@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LY0PR12MB903988:EE_|SJ0PR12MB6757:EE_
+X-MS-Office365-Filtering-Correlation-Id: c532124e-d825-4dc9-c6ed-08df5039d03a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|261026121527099003|56012099006|10067099003|261022075727099003|261021121427099003|261022105027099003|261026140227099003|261028144727099003|261102123227099003|11063799006|18002099003|22082099003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	9C6E6jDPvDxq+qT4VT5A8Gow3Kyk37BUFOHv2ZlOov6VPilL8dISPQ5uH1bJQFojoZI9CBSCVh/eFbETTmcaYkQZcsa0eRMCNFE+nrMHsptrFa4NZUgxMJ3pRLN96UkTn3A/sD6UE97qiCZExyaszy8Ddt8jC0hj+a7G8nHUfBK3dyB1H/k6uGPPdcOttS+6mZCmLdN3beYxFWUWzpA8t3X3DrDKDuLLpPuIsdibdVVi712HK2rIYQMyfJ/ZH6j/kYsF8AopLXD76kxiuJ3XjaOvO+SruI4YL9y8UxeJ1KxZVN2m24Wq8le2UUdiEx3HIHCYMqrZIS7asfg5ewuQhGX67jmtlR3JaImH1WpaScGaKa8cnrOxlI3mHma73wNQvhKzHAuSsq1hjaJoBnZvcwGNSjvH7qWzfS9PHOMC05RgOPT5tRk5DhhcP8n+8uFWW5FlaFR4vwTh7IDlhyfvP3kaCWLyWXp9h8uueAnUT+qvQ/G0oTPMncLNtJz33anc31vMhUNdubi1d3DQl6CmMCfoJ12g03wGhKBGwIdos1JzrL0+zc5XgSpBsaHXfNcLhLeU46V1lWJMcCnSqJOVJrbtGT4aILX8cJTUH8xdJqHlfOqAt/ykngWYImd7VsaoFaKrBlrDMUcYF8/cbvqYgtaADPtSADO0F0yxLFWMV9E=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LY0PR12MB903988.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(261026121527099003)(56012099006)(10067099003)(261022075727099003)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003)(261102123227099003)(11063799006)(18002099003)(22082099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cytRSko3YThiNXNudWZVSjR5QjhER3NrR29temVyaDhXK2dsb2w3L0NNaEZi?=
+ =?utf-8?B?VC9kWmN0R1VMR1o0YnN3VFB3bmh6VU41M01Ib3oxZ1VYMjc0MHhoOTNPbnFn?=
+ =?utf-8?B?ekhkYjUrYmY5bjBYNFRmaTBhemVOYlc2TWp0RW1NZktXNDNxUzV1aHN1TnFF?=
+ =?utf-8?B?U3FqM0FIR0M5SmRENzR4a0RGTEppa3dER1ZtRm45ZnN1OUFSNDRQQVFmRVVR?=
+ =?utf-8?B?UVJyZ0xlUXdteXl6L2hucTR4Znl1b3l1VTVBMXhMWDhJaVBjSHl5WWI2NFNB?=
+ =?utf-8?B?NXZwM3RGazJjNVVSNFFyQlVJcmJuQzRzWUtuUVgzL0p2V0dVZ3hCbTZCVDc1?=
+ =?utf-8?B?ZnhEem9QWlBEak5pS2lUS01GZWs0SXZvYzhHcDJZUytxRHNzN3dYN1hudmtN?=
+ =?utf-8?B?K0VkY3ZjdWFSTHZZUkRSR0ZJNUxiaGFyK2pGdTV6d1JTMEF4RzJrNFJQVHdU?=
+ =?utf-8?B?NW1xWjdOSlltZ2xqRDVlcWtmNncvTkxYckNoc1lrMklvY1c5WklJb2ZVS0Vk?=
+ =?utf-8?B?cXpZV3ZrZEMydVM5YmE2YjRpYXdFV2psbkc0dHNlTHJrN3B0RjJFTlorbUpH?=
+ =?utf-8?B?dGNNS2h1U1JEbzE3VXJ0YzYrZTQyaHZSNVN4NjFCQzlNd0dJTXVlSU1qV0NG?=
+ =?utf-8?B?TS9BcTlCRkRBZWg4ZmNBVFZUSXBIQ3IyRkJyYkdEQmpqNWJVWDZMT3l0eURq?=
+ =?utf-8?B?ajMxd3BWRU5zSlZzcUJ6aWxBa3FGMGhuZjhQM1MwcVFBWmcySW84cnpIQmtr?=
+ =?utf-8?B?WUNjS1Q0SWxlRk9uTmhSUmgrZm9MMEVLeUZqbEhuNFZrejBBMWlmRXhpVURL?=
+ =?utf-8?B?ZTVtUlI1L0hCdUtMbThLMm9wYWNFajNYZzAvNFh5Q2haQUs1Q3FNUkRtMmhP?=
+ =?utf-8?B?S0tMWHNLaXlOb0tRdzQ2cmNxSFNMMXVRU2t6akdOOGF4NkViMGhuQTZIK0Ju?=
+ =?utf-8?B?RkU0dEZxY0lrVllKdk8rRFdzbStuMGtMZlBFeFJrY0E5ZUVJTWkydWJWSVVy?=
+ =?utf-8?B?bFZLU2w2TDdYcW8yZmhOMWRzSnRlT1hnc2U2TG9IZzhRekVlUEpiZk1YSFo5?=
+ =?utf-8?B?eWJGSXlBU0hDTURsMC9uK0dZaVhma0Q3L3BDRGZpdHZ2cFZVazc5dXBwQjIz?=
+ =?utf-8?B?YUkzbW10NnJYeEFHcm1KbzltL3JURzZJRjZvNTRHK2Q0NWF2c2Zyd2Vmd0s5?=
+ =?utf-8?B?NmNwbFFVM3RqejRieldzM2NFZlVjVW42emFzUE5MdFNsV3JxY0ljaU5kbEcw?=
+ =?utf-8?B?eFBBYXVIMVQrTzhoQ1hYYjR5Rk51WHhRcDdVcUlUVzc1SFBVQVNGZzFRcU1I?=
+ =?utf-8?B?S1BQUTJMdG8xcFNZWnBabEhRMjMyYzZnTjBOMVVGLzhmVmUzeGltcDh4VjA0?=
+ =?utf-8?B?Uy9yQkx0Z3B1ZE9sL3FOQW5ITU92Y05XdHRrUWJGZmM2cjdHbVI5THJqeUFE?=
+ =?utf-8?B?N2R0a1NwRmJReGdqcmNFVk5iakxtS3N1MmttcmE1bEY2QU1lUUNJdDVMUzc3?=
+ =?utf-8?B?enZnc3l2REJhcnpmMDVFQWl5TUxiNVFYRWxRWXIrUC9Xd21VUVBnUzEzbzV5?=
+ =?utf-8?B?YXk5U2JXYzZINVZmbmRIYmZNbERBVmkrbzBkdkpkSlNwNmVCT2lGRmtoWEE2?=
+ =?utf-8?B?SXhTelZJRTZWOStKQnRHU2llaW9vUVJOa2pPV2E5RW1acG9tbUNvUHlwSE9G?=
+ =?utf-8?B?S2U2ek1BdGJJSnE4b3hqa1ZDRUNZQ1QyQURmZGpDN3pwLzBPbFhMVmx3Uzc2?=
+ =?utf-8?B?b3YycWwrUGcyZmlLRFVZVkQ0T3ZlblViclZsNnI3NHRzNUZRSWdxeUg0dnU2?=
+ =?utf-8?B?VTJiQWVtQVF1eERjTnBsZDBnOGtCOWxZRVNqRTJaamc3M1JpWG9jZjVrNTZl?=
+ =?utf-8?B?RmRwN1NCeHFHcGpydE54TVRHbHExbjVBZ0ZtZXdMRTZtVjNSdG53ZHRMdmR5?=
+ =?utf-8?B?bGYrbUdja2RHK3RKd3J0bHErUDRGYnlzRWlwMnFVVGtVY1FiYXRmNThocWpx?=
+ =?utf-8?B?bHZ1Y0lVSDJBUE9YT29KZjFIbC80akJjMWU2MmRrTnZnWC9hL2xxa0U3Vncy?=
+ =?utf-8?B?anBoa2ZQUXFnRFRWQkFQTVhtR2tXNkR3cGRUaUZqZVFwbDR0S2dTc3R6bUhT?=
+ =?utf-8?B?SDNoWjNSMUh4SytYcUd3NGhZTktQOFYxYzArQ28zaFpqVVc2cEZ0TFgwbHo2?=
+ =?utf-8?B?S0JrUlVtNEpETDdnM2VHVW9QUVowUDFmdkdDbmFpM3BvcnlIKzNVRUN3aENv?=
+ =?utf-8?B?WHNGOUN3ZXQvZjZza0p3Qi9xblRKdjJEaStxY1FsUmFWdTBkOWNHckxydE95?=
+ =?utf-8?Q?xOR3f+f/gGsvZQK+1a?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c532124e-d825-4dc9-c6ed-08df5039d03a
+X-MS-Exchange-CrossTenant-AuthSource: LY0PR12MB903988.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:02:14.9688
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1nSL11ZEHWFTxBHGPCJ8ZrzqHjjpfesZdGgSIwwlPmfIlkq/d5RreJcLnZVKwe+A
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB6757
 
-Tasks that exit or migrate while sleeping queue their PELT load and
-utilization in cfs_rq->removed rather than deducting and propagating
-immediately. When scx_enable() switches all fair tasks to sched_ext,
-switched_from_fair() only visits cfs_rq chains that still hold live
-fair tasks, leaving unvisited leaf cfs_rqs undrained in rq->cfs.avg.
 
-Once __scx_switched_all is enabled, scheduler_tick() skips
-sched_balance_trigger() and fair_sched_class is bypassed, freezing
-blocked-load updates. Stale rq->cfs.avg.util_sum can then combine with
-active RT/DL util_sum in update_idle_rq_clock_pelt() to exceed divider,
-inflating rq->lost_idle_time and stalling rq_clock_pelt().
 
-Export __sched_balance_update_blocked_averages() and call it on each
-CPU in scx_enable()'s per-CPU scx_switched_all() loop so pending
-cfs_rq->removed entries and task-group propagations are drained cleanly.
+On 12/1/2026 5:57 PM, Mateo Amado Ares via B4 Relay wrote:
 
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-Suggested-by: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: Peng Huang <penghuang@google.com>
-Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
----
-Peter, Tejun mentioned on v2 [1] that this looks fine to go through
-sched_ext and asked for your ack on exporting
-__sched_balance_update_blocked_averages() -- resending as a standalone
-patch after dropping v2 patch 1/2.
+> From: Mateo Amado Ares <mateoamadoares@gmail.com>
+> 
+> isp4sd_uninit_stream() clears the subdev pad format when a stream stops,
+> but the video node only sets it at probe and on VIDIOC_S_FMT. Restarting
+> a stream without S_FMT, which Chromium does during video calls, then
+> fails:
+> 
+>   amd_isp_capture amd_isp_capture: fail to get out prop
+>   amd_isp_capture amd_isp_capture: fail to setup output
+> 
+> Keep the format across stream stop.
+> 
+> Fixes: 4e5e7a7ddb4a ("media: platform: amd: isp4 subdev and firmware loading handling added")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Bin Du <bin.du@amd.com>
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Mateo Amado Ares <mateoamadoares@gmail.com>
 
-Changes in v3:
-- Drop v2 patch 1/2 (clearing residual _sum in update_tg_cfs_*()) per
-  Vincent Guittot and resend as a standalone patch.
-- Collect Reviewed-by from Vincent Guittot.
-- Rebase onto sched_ext/for-7.4-fixes.
 
-Changes in v2:
-- Drop the pelt.h workaround from v1 and reuse
-  __sched_balance_update_blocked_averages() in scx_enable() under
-  scx_switched_all() to drain remaining blocked fair load (Vincent
-  Guittot, Tejun Heo).
+Reviewed-by: Bin Du <bin.du@amd.com>
 
-[1] https://lore.kernel.org/r/322ab097a3e7c2dbae960aee2e8b4573@kernel.org
-v1: https://lore.kernel.org/r/20261122015729.2512645-1-penghuang@google.com
-v2: https://lore.kernel.org/r/cover.1795462673.git.penghuang@google.com
-
- kernel/sched/ext/ext.c | 9 ++++-----
- kernel/sched/fair.c    | 7 ++++++-
- kernel/sched/sched.h   | 1 +
- 3 files changed, 11 insertions(+), 6 deletions(-)
-
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 4139b90d37fb..a8c22249d2a9 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -9086,11 +9086,9 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 		static_branch_enable(&__scx_switched_all);
- 
- 	/*
--	 * Detach the fair_server bandwidth reservation now that the switch
--	 * is fully committed. In full mode (!SCX_OPS_SWITCH_PARTIAL) no
--	 * task will ever run in the fair class, so give that bandwidth
--	 * back to the RT class. The matching ext_server attach already
--	 * happened earlier; this only releases bandwidth and cannot fail.
-+	 * Detach the fair_server bandwidth reservation and drain any
-+	 * remaining blocked or removed fair load now that the switch is
-+	 * fully committed and periodic fair blocked-load updates stop.
- 	 *
- 	 * In partial mode keep fair_server attached.
- 	 */
-@@ -9101,6 +9099,7 @@ static void scx_root_enable_workfn(struct kthread_work *work)
- 			guard(rq_lock_irqsave)(rq);
- 			update_rq_clock(rq);
- 			dl_server_detach_bw(&rq->fair_server);
-+			__sched_balance_update_blocked_averages(rq);
- 		}
- 	}
- 
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index cfc982205b98..aa43808eb7e7 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -11623,10 +11623,15 @@ static unsigned long task_h_load(struct task_struct *p)
- }
- #endif /* !CONFIG_FAIR_GROUP_SCHED */
- 
--static void __sched_balance_update_blocked_averages(struct rq *rq)
-+/*
-+ * Update blocked PELT averages for RT/DL/IRQ and fair cfs_rqs on @rq.
-+ * Caller must hold @rq's lock and have updated @rq's clock.
-+ */
-+void __sched_balance_update_blocked_averages(struct rq *rq)
- {
- 	bool decayed = false, done = true;
- 
-+	lockdep_assert_rq_held(rq);
- 	update_blocked_load_tick(rq);
- 
- 	decayed |= __update_blocked_others(rq, &done);
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 017ebb5308df..a40e952f816d 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -2958,6 +2958,7 @@ extern struct task_struct *pick_task_idle(struct rq *rq, struct rq_flags *rf);
- extern void update_group_capacity(struct sched_domain *sd, int cpu);
- 
- extern void sched_balance_trigger(struct rq *rq);
-+void __sched_balance_update_blocked_averages(struct rq *rq);
- 
- extern int __set_cpus_allowed_ptr(struct task_struct *p, struct affinity_context *ctx);
- extern void set_cpus_allowed_common(struct task_struct *p, struct affinity_context *ctx);
-
-base-commit: b2b011d3d9cd7e01308ba8fa5775dcd1f2f11f70
--- 
-2.56.1.839.g22a8290db9-goog
-
+Regards,
+Bin
