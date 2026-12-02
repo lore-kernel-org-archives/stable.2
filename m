@@ -1,79 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796196640;
-	b=a3cP99zM0mOXbF2z242laUdcsHCbbQ5pa3ojt68XDxQko47I6sbxsmGE13g8IvyJG1y/
-	 uJBAW4UxEZ0px+lTLfnzaP6c2MkUXrKbNHna1dPwjOHFqgvpEPrMP+FuAZCcbW8mmdjNJ
-	 OvsN2v86Rmy3kDXvquICSXapEHjvdFacj50o/OVinWgD7f0dLoqedopmo2d0GJLu1vrlr
-	 M57oXr3Re9Drk4RXVqLBMutn1mBJSOXNiT91gBb8vllqGYaKL2391xTYyAUwSN6r3OvmL
-	 mvOkTho+0JNowlC9KD3Yf1SlbL5lu9GR5LtErPA/UyurPaCBO6ykIOzkTbji5FkwiyQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196640;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yR7aSyH0YA2C2AS+6Ys3lVjOBz4p9Dpu8+K2DZ+hWvQ=;
-	b=DDFPk/gsmtss200JXQgUio0bAgPfT2rHm+yBkOTaBs+2hXTHcRiL3YF7vUL8QjxdWoT6
-	 4hO33QYZlfRc7lzA3Q7oi0BmOgG3cEdt2XJExRmEa6THnIBHNHr+0b6jixQBfU6bQMB9I
-	 VZV7WwkxShKWoEkJDoluRRAaYBcundx5/9AFm85iFksKWTMMnJ/8f6AHqU1oVTxRDC7Pu
-	 88vKsTv+dTIBWGl4OfggZjEfRRB0xAaWfFKRdRDGoMcsdxyLTWu3JNo3iBlasf11bsUF9
-	 2FUb1hKp88yY3YvizkwOI3i/T7IbaWvzY7SxTbSWtq3p83a+k6Z6cy6qpJVOCTEBOvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZidGnJiq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB25D606A323;
-	Wed,  2 Dec 2026 07:30:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZidGnJiq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796196640;
-	b=hygZ0Lrm+V25I9JATSulTOEJnijgcn4TPJx4WEBxaVBE3+FybV6PLcWeUDJyDIrOCy1p
-	 OMSN7gDrG6Qrx4lcXYvB9N6cIXcVhk5rOSSSLNS95+mTCFBMViZvfSN8h/UwSE2pZsa/x
-	 LUd7JbyfGfpyQaqdb4RnXGC1TJzIDhU41ahaCnpfOrmfcOAf/Hbi+tIxFx/aie8Iwflbd
-	 Z+hgub0sQcfQMK3XT/C7wlKkEexa/zrHru/2dnH8tx07z6xwX+QvEU23rB2f9FzP/lf4q
-	 cnq2BcluZiw6bw+7PDe/VaR7b0JolVTeaMRRgiC5z8i5F6oylndX0tzl8A+Q/SG42zw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796196640;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=yR7aSyH0YA2C2AS+6Ys3lVjOBz4p9Dpu8+K2DZ+hWvQ=;
-	b=jaRsraUswjGCuLW1+0hLKIKmMiTRbv/XJcq3h4/5cR5mDVNcQRi/YVrQSc4JD2sCbhMm
-	 b7BVJvKg1KNqd+gvl2CiYHRfwrFU9MATn/nHIPa4EXYTDQKEBJOdiNlcC1JNxEII1uKN1
-	 hlR29coG4j8+rGuAxjg3vnPx2GsjdiI1V0z8gBE66sSNFqkUNScEDOdb780CFZXVptJSt
-	 iGUhhKIxGe2jfRWI1AS0yNkZQPPSI0TeJSmyUNQz4e/6W2x8QmE0VmfoupQsEMzUBYU8K
-	 eHgkdeIQKWumiZVwnwV/UiwIyUIkT/CXQJLSl/13S8NEM8C/kp30FwQ9iryG3CF9S7g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796198560;
+	b=WPOgTbK4TWwoOCzr9ljD4aGd3ULEO8sInCJoXTlJ/pzy0qGi8JhUhqp+GA4cBg19efOr
+	 fOMXi4lgyZtZ5di5rAqCaEHbkhwnIpva3tF/fKMnzLdufOnQqKuAzaiURnIMMYGqkwPFX
+	 LyXBMItZ6N/8pib3GuzuzEi4P9Pl6KzYeJdC5lq7Q9uoz3OwVWxhoo4EVApDRqIzm5nk3
+	 rEZa4gof/DoeopBMBurkErZkyBcVDucSVje4sNZLGL4k80vr5sCac5NcFFfR+5hrsakdZ
+	 7Kzg5HWTbgDYzBcH81UGfpKRflGXNOzxUJ2wwryP91okD0/Qab0R9k7FeKj1qHeLIrA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198560;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=RVA0rxhpPtuUTQpGbd3QA3kIWoxQ0WzFgCUHOqg75Yg=;
+	b=aT9bodP5Sw6itmnowpWTNLT+OBABEbbDP5xg/g+shqMF2k4KfGrlIaAxE0g0uyl2GKV1
+	 Vx/XcFhsBU1NsfwRJNpafJYcSSTZeiGKcdWkHpRVgGHUtkD1OSZpdeJOGabgc0XTZl7WW
+	 CPERGyAjLHotH3XVQm5FM/+EsT58dSMAnhUmjwAjxJtT0C9aNRmh4PhG4YSKgXd6ahRwn
+	 vrIvidpAF/ZglTe2VXP0OZDj5MdyZm+lm1pelFL73uQscrUm63sGV1l8MuV/r+DH3LNB7
+	 bCLZCFQN7FPf7wfyhHpCUkl/K6iC/q30HSQ6WwgO3yPx0mJY2vQmjCjrvS9KDx2Xg1w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sigma-star.at;
+	spf=pass smtp.mailfrom=sigma-star.at;
+	dkim=pass header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b="gyqa1k/9";
+	arc=none smtp.remote-ip=209.85.208.53
+Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E2C921F00893;
-	Wed,  2 Dec 2026 07:30:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796196640;
-	bh=yR7aSyH0YA2C2AS+6Ys3lVjOBz4p9Dpu8+K2DZ+hWvQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ZidGnJiqA+VmWtoAZUYdlKdCLbdWx4UM8GORhvfj17UWj/74NrQkKVCXB4OXA00Xy
-	 jT9eJnaLwVetqaF9zWegYiNsdaDVztNDVcHw7gy+0SyyFR61wgzzRcNn4HwBQH8STS
-	 bUgIo0qCUPV3bYYrUANJjeFZipShxdMkuS9fZ4TGfkmrnp2JDj6S16j/+LNNRLIPuP
-	 22gy2D+yQArzemk0uV1rxeGdIaOyLQqIO20QuHI5TBsCl9Un0tsufW+6raRlXUbAfe
-	 RfdHr8m4Git4Om10T9ETiiH6a7KPq8inJEqq7/UQfdVtlK8QA46le4n5ZsOyAlpiwX
-	 Njf8rYGLiVJXA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 40CE64F2D6;
-	Wed,  2 Dec 2026 07:30:39 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Wed, 02 Dec 2026 07:30:37 +0000
-Subject: [PATCH] arm64: dts: rockchip: Lower the SPI flash frequency on
- ROCK Pi 4A/B/C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6C6606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 08:02:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE6C6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sigma-star.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sigma-star.at
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=gyqa1k/9
+Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso8916488a12.2
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 00:02:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sigma-star.at; s=google; t=1796198558; x=1796803358; darn=vger.kernel.org;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RVA0rxhpPtuUTQpGbd3QA3kIWoxQ0WzFgCUHOqg75Yg=;
+        b=gyqa1k/9qLXTG0hnLZDp0uEBK4ehJ+BmbeSyTXxgciPMcn4pn+SNWBHQ8qiWCmm66G
+         oQoP33OM2q4KeRowN7xfenfdNXHqvTKnuzhHkqnkKunJnlCvKj92pNoJSIHUs53VmCzK
+         a9SBiPQrsm3HlwE7p4pzcj/cAuPp/ATvWugbbv5U7tzFL7iVGxsfkiIidW/e7x+6Ognw
+         StfN3ER3+UOzbIi6GaPUdsEfQj6DjzyHwktv9pROcLfhZTweU/WPjCl/1imkPWeo7vPh
+         Pa9uOi9k1iR3VKbO1ilzERWGLku1KzuglPGUvdwBgJgTcJ/ngnOTTb8OFO5iNdjoeMBp
+         bNSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796198558; x=1796803358;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RVA0rxhpPtuUTQpGbd3QA3kIWoxQ0WzFgCUHOqg75Yg=;
+        b=BSh6jmAcy6fMACI0H1Kfi0eEW69ztWrRmN0HgKkfUiZg0MxvJMPvr2edzTDM7Gq9Uv
+         yRRV52vLcTfNQjCvrHI8h1NqZaC0nzlAQxnBsA7amhAbuBSQ1lV6vzVB8PYLoEzjAr5Q
+         XlqClN1r5X4YUuX9wHWsnr0C3Zc+XOxjvKf2SkeKrCywc48AdW4tc5qaKwkCb6mZiPGm
+         9VEjNY+vww9SPsWZLBDoqLtyHt+iefTE5YtXwOwngHBWdIkQDq2EDXxoGWyaG7Qp3tEw
+         9xkDIm1wuwQfnNZbnHCKFPOr2ui+pPFkWc5z+xUTp5CMbHtGHPH2hGWx3Md2AwqYMgIz
+         cR5g==
+X-Forwarded-Encrypted: i=1; AL+hErHBxbtNRyBPKvHahWhMqnRz5/Mer1LzpXl2kQ2nxrprMpmMbWyXBuinpsCf5L/rFtJhzfX8cSA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94/isbXSyi6x3DYNtXmzhQv33RTVUxC17w2m/cmUq8o/u8DtfW
+	sB4WRPedGFpXWbTYWX2KBloVoau9nWH9iFBrOUYdW+fuAdUnODEWpteUcsA0cYxREUw=
+X-Gm-Gg: AZFdTZeqLfBQ1/r6xWitHPSzkbczmtR6crxwcKxEv55ye1DdRJlAuxalH0Ezx7gP/oo
+	RZW/KwTcRVNjG6bTqONS+Jj4xrNx7Z8qGIEuzGpOfBBLG+N9iDE2Ly9qoZVAJ9MtzYhptyPqEOV
+	r9GMMKNYcSHr/6EN5SpymOvFeQUiNtft8Z08NVMfYgJKbOPwz6tsmctEbHhCpVjSb00C4koSIgB
+	y0xli/v+qLs5i+ep6e3JPyKBWO8gpGkjS+nQ0xPwco4e1TcwWAkQZ6c+WFF0uToaWtBH3rGH3Tg
+	fSy1mBqUw0D/7s1XfM9VMM3O2zZD+FXlU75znh7gK8dpH+4BGKKce++6PVv3cKVgdt66M5zfJl5
+	soyVMWYksByVfcE0ey5Z7OqmyfmsfQEj6gZ9rVhSlhRzyPCqcKGgrpUGY+7mSo0DZnbs7ivDLDO
+	XzWRy+pbCty+6RrJEVPJ08929lgR6/pv4rZONr6vYWcN+C++LtJIoFKI/fcGixgSfxBT/xS0Aif
+	rLlXYzuNbhcXLnOg2eX/NCN+2BeozXBkLfarT/BBhtRZjlLW9J4kH6Kb1rOzRhF14qsFdjFEmFr
+	1iX3UB6MyQ6vlK81GW01ypoKQq/QStQUliIlMPyXd+Dz+mRLHfdizve0qKBUEhwodltRmaM0iUd
+	kxTD85swJ1jbenwQ=
+X-Received: by 2002:a05:6402:c521:20b0:6ba:a614:2fa6 with SMTP id 4fb4d7f45d1cf-6bb92479c87mr9209482a12.43.1796198557440;
+        Wed, 02 Dec 2026 00:02:37 -0800 (PST)
+Received: from somecomputer (85-127-104-29.dsl.dynamic.surfer.at. [85.127.104.29])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b2c9sm77981858f8f.31.2026.12.02.00.02.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 00:02:37 -0800 (PST)
+From: Richard Weinberger <richard@sigma-star.at>
+To: David Woodhouse <dwmw2@infradead.org>,
+ Richard Weinberger <richard@nod.at>, linux-mtd@lists.infradead.org,
+ Haris Iqbal <haris.iqbal@linux.dev>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Tristan Madani <tristan@talencesecurity.com>,
+ syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com,
+ Tristan Madani <tristmd@gmail.com>
+Subject:
+ Re: [PATCH 2/3] jffs2: clean up xattr refs in jffs2_del_ino_cache instead of
+ BUG_ON
+Date: Wed, 02 Dec 2026 09:02:35 +0100
+Message-ID: <GgsQSotOTt670iDuv3uaEA@sigma-star.at>
+In-Reply-To: <6fd8cc9d-57e7-46ee-ba38-df4e8e3132dd@linux.dev>
+References:
+ <20260501110246.50647-1-tristmd@gmail.com>
+ <5hmscKuSR3ughce1aoesBg@sigma-star.at>
+ <6fd8cc9d-57e7-46ee-ba38-df4e8e3132dd@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,105 +107,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-rp4-spi-10mhz-v1-1-1aaeeee61442@iav.lv>
-X-B4-Tracking: v=1; b=H4sIABzJD2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIKFbVGCiW1yQqWtokJtRpWtuYG6WbJFobGRmmaIE1FNQlJqWWQE2Lzq
- 2thYA1NP5PF8AAAA=
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
- Stefan Nagy <stefan.nagy@ixypsilon.net>, Dragan Simic <dsimic@manjaro.org>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2878; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=mQfz5XksPxkM/3p5lYr4bYSQ+5uPH96rDXeoV4fJAIU=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNn8J+XOGp3YuHFj8EOreqYLh+42+qo73XA1DFNVuR55i
- +2K/eq6jlIWBjEuBlkxRZYJhzRuZSy5+tffw/wBzBxWJpAhDFycAjCRH80M/1Sb3//fE7/s0LYY
- tmMhanFnso4cXGU7vVo1Ore7Jfqk6XxGhrZgTd1bZ28ULfNIP3238fzxnpYUDtXzrLt/fDzXKLZ
- 9FgcA
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Reply-To: iav@iav.lv
-Content-Transfer-Encoding: 7bit
 
-From: Igor Velkov <iav@iav.lv>
+On Mittwoch, 2. Dezember 2026 02:18 Haris Iqbal wrote:
+> I was able to reproduce the above BUG_ON hit described.
+>=20
+> One alternate way to solve it would be to move the free into=20
+> jffs2_do_clear_inode().
+>=20
+> diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
+> index 1caabff9dc91..9ff780e5f65f 100644
+> --- a/fs/jffs2/readinode.c
+> +++ b/fs/jffs2/readinode.c
+> @@ -1439,8 +1439,10 @@ void jffs2_do_clear_inode(struct jffs2_sb_info=20
+> *c, struct jffs2_inode_info *f)
+>=20
+>          if (f->inocache && f->inocache->state !=3D INO_STATE_CHECKING) {
+>                  jffs2_set_inocache_state(c, f->inocache,=20
+> INO_STATE_CHECKEDABSENT);
+> -               if (f->inocache->nodes =3D=3D (void *)f->inocache)
+> +               if (f->inocache->nodes =3D=3D (void *)f->inocache) {
+> +                       jffs2_xattr_free_inode(c, f->inocache);
+>                          jffs2_del_ino_cache(c, f->inocache);
+> +               }
 
-On a ROCK Pi 4A (XTX XT25F32B flash) running v7.4-rc3, reads from the
-SPI NOR flash come back corrupted from 16.5 MHz up. With clk_spi1 at
-198 MHz, three reads at each of 9.9, 12.4 and 14.1 MHz match a 4 MiB
-test image written at 9.9 MHz byte for byte; at 16.5 MHz every read
-differs from it in 90k to 450k bytes, and at 24.75 and 33 MHz the JEDEC
-ID reads as ff, so the flash is not probed. spi-rockchip caps the bus
-clock at 50 MHz and divides clk_spi1 by an even number, so the 108 MHz
-now in the device tree becomes 49.5 MHz. Raising the drive strength of
-the SPI pins to 12 mA, or setting rx-sample-delay-ns on the controller
-(5 to 45 ns), does not make 16.5 MHz reliable.
+This fixes the bug with a regular JFFS2, a crafted JFFS2 image
+could still hit the BUG_ON().
+On the other hand, I think it's okay that a crafted image
+can trigger a BUG_ON().
 
-A Helios64, with the same SoC and SPI1 pins, reads its W25Q128 cleanly
-at 24.75 MHz, so the limit is not in the SoC or the driver.
+Thanks,
+//richard
 
-Go back to 10 MHz, the value used before the commit in Fixes. Tested on
-ROCK Pi 4A; 4B and 4C return to the same earlier value.
-
-Fixes: fa16d7a820e4 ("arm64: dts: rockchip: Increase maximum frequency of SPI flash for ROCK Pi 4A/B/C")
-Cc: stable@vger.kernel.org
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a.dts | 2 +-
- arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b.dts | 2 +-
- arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4c.dts | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a.dts b/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a.dts
-index 32d6bce5e3d4..f2530339593c 100644
---- a/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4a.dts
-@@ -19,6 +19,6 @@ &spi1 {
- 	flash@0 {
- 		compatible = "jedec,spi-nor";
- 		reg = <0>;
--		spi-max-frequency = <108000000>;
-+		spi-max-frequency = <10000000>;
- 	};
- };
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b.dts b/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b.dts
-index 55285c7c6e54..672ff0b1eb6c 100644
---- a/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4b.dts
-@@ -37,7 +37,7 @@ &spi1 {
- 	flash@0 {
- 		compatible = "jedec,spi-nor";
- 		reg = <0>;
--		spi-max-frequency = <108000000>;
-+		spi-max-frequency = <10000000>;
- 	};
- };
- 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4c.dts b/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4c.dts
-index 5dc5505b58e2..12d4a4d95783 100644
---- a/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4c.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4c.dts
-@@ -49,7 +49,7 @@ &spi1 {
- 	flash@0 {
- 		compatible = "jedec,spi-nor";
- 		reg = <0>;
--		spi-max-frequency = <108000000>;
-+		spi-max-frequency = <10000000>;
- 	};
- };
- 
-
----
-base-commit: 3e016cc87fb9ff7b4174f9338cbd31314428c1a7
-change-id: 20261202-rp4-spi-10mhz-7076c8a3269d
-
-Best regards,
--- 
-Igor Velkov <iav@iav.lv>
+=2D-=20
+=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8Bsigma star gmbh | Eduard-Bodem=
+=2DGasse 6, 6020 Innsbruck, AUT UID/VAT Nr:
+ATU 66964118 | FN: 374287y
 
 
