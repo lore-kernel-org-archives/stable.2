@@ -1,58 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224510;
-	b=MkgT4rEKcSGcFrxIAnb41jrRJYBCpOyu4OFtXmMD7QFHGMY/A31JN19ddExNQcrjM2W5
-	 Pek4vQHeYGesqUhBm/fBJZKJ4vQ4Ah+epWMHJu+pdvocVHs6lOOrjlaEAOdAKRV+f7Kt6
-	 oj9/wwNr1A3x/z8xXJYdJagyICFP/gPzUr+vhL0ouvFCKRoC5c59Ru+qMMQnARc4iOr8b
-	 l6tHLfw1fsjFZRI2qxd4QGRZeWEvtRRsfGpIBIoK2USKttnr0488Wco5oEpvsNXVOvTaS
-	 NcevCDerMy3U7BhYGbMc3Qt054ej3saKyZ5kZuUxz34oaMkZDJ7Ag4Vk2HAQm5dM53w==
+	t=1796224518;
+	b=G9+v01yaKzb7N5rIUlp7cjlzUzXX3S7llTYk4SwIIPZ+MIyz//JGWUMnmL5wLXsXJ8n8
+	 Zkva0r6XPMbtDK9GXFMME83gtuyBOobH/bpMx8Q+T1Bxkpgo9Y03cvHVCLsg47lWRbpF9
+	 VPI/iX4e2Lm7wrJc9PrFe6CjQza1YdmmVMPvFnF/hVnobPxlm9aDr5MVIxCgWzpKu8mR9
+	 PNBF5qOvckuBxYIHfRTYb3VeYLCr69j72m7n4xWJiHwJz/MuXTpPGJ2SwSjo8gSd0QzHY
+	 h9zfQEq9LCy132tiiqTc4sR/In+TFTMkK/sLFL9eRnyWNF3pdpiFDIoxBlMQj7Fx03w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224510;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=j3fjOSHIPQPFu9LaD/0oldJ7PayH6hOKcEXU11zYlxA=;
-	b=gbveG0S2D3rNax5Sn7iqZRPvjbHK2w4eELdqfxq8B07JGgGwz8WO1S8AaLmDmY3SC7z7
-	 ObFd5PetFEq3K4NtWrupoTWWe16KOSK6vG7Yp0v8Qre5grnQBf2Gxn31eUJ02qGBlKmPi
-	 tYi8L9LbE1yRPk5VjMKhAZqy6uREcpx+sM7yUQGSWdoF2x5Tu5DfLN8lAXl0B6bwAjhmI
-	 lnE2iWklVWDrns/68A8Z8gug77c/Gmkl4U9N7C4MTw4uN2C7xzArxI+Y2mESoe9AKrsRB
-	 4Hv9Grnx0Cogk0g0ksyjYSYlpp7jKfIXus61QVejbHSaZ1i5LPVy10qn7To3rBnhEPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224518;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=q1sj770ZiezE5eIMBIgrbYxePqew7ya5vOkK9hQMXfY=;
+	b=K5p99qOAC068r3Bf16wv7f8NEnaool0o0BvUs4+mnexGlgZWMvF1afzF/OfV2Hy6LiTL
+	 eVq5LI/G58s4shP8qR3BpC73aWSycF/PFWstUBGIW5feCF2cxfTjbkpojIAKB3vbHgoLx
+	 aCE8cs3waI2ysMm6KK5fnkqfI1RbmZiF+Gv0DW9vRPNqCr4amycQAYpe1KVE30Jbgori9
+	 l0YBv9vFx3zNQ9z4K6ZNi/pldY6zbzvKeLi65ooNoGp/QNvFWJsFtFeiXBl9t4FgiOOcG
+	 9vfr0xa7x3gkvqwOJeJg+Mp7jATXdDUx/19Nn+LMIY/cKOvNfUmZ7rgh/YhDEuWYa4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJDJnPdW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iJtPFP4P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B36606A323;
-	Wed,  2 Dec 2026 15:15:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0EA606A329
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:15:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJDJnPdW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0D5F1F0089A;
-	Wed,  2 Dec 2026 15:15:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iJtPFP4P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFAB51F00896;
+	Wed,  2 Dec 2026 15:15:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224509;
-	bh=j3fjOSHIPQPFu9LaD/0oldJ7PayH6hOKcEXU11zYlxA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DJDJnPdWU5B35pMmzgxJZhWcF4pLUoeiAbRLWzh9PN10+2ZPm3kRkPBWQ2BarXDKX
-	 KR6Vk3+ZMUQuvTF7gOOYJObNazWyc21Ul+AaTfn3P6GHvHVK6IRGXDuu5Rb2qEbdwi
-	 F0MKJTSKkGIsO8chGgyb8piAm+x61iIKrPeGhKKZTXO/W/0va+qd4YO7MF00qdfnEz
-	 xP08GwOLrEKWQJFyBhnZEBd/+iGrCd4oA/0PlufeJZoP08O/JJo4d1Rw8GgfHYJlcX
-	 L8P0WENuXZf/yoaB3hr+XrjoRMf0hOAWVrGq8uCoeOnD07I0nvLtznns8EoGHHPJQO
-	 SyxViahli111Q==
-Date: Wed, 2 Dec 2026 16:15:06 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Thomas Richard <thomas.richard@bootlin.com>
-Cc: Lee Jones <lee@kernel.org>, 
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Werner Gartner <Werner.Gartner@congatec.com>, 
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
-	Markus Haberlander <markus.haberlander@rosenberger.com>
-Subject: Re: [PATCH v8 00/11] Congatec Board Controller: Add storage devices
- support
-Message-ID: <axA1iEruty8uQSYr@zenone.zhora.eu>
-References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
- <axApzd_cVguO1VWn@zenone.zhora.eu>
- <a153e246-df84-43bf-b079-b9b28df77636@bootlin.com>
+	s=k20260515; t=1796224518;
+	bh=q1sj770ZiezE5eIMBIgrbYxePqew7ya5vOkK9hQMXfY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=iJtPFP4PTt8CIn+MMebbjdxZd4QyQ4FdIvQDmBfGsNAmZUnJ1trYxNqNGwNIOcFGW
+	 ODmotPIMZXwwFfNIxHkm1m2kz34iJ6MJdRBZmRWVnRzD2QrOTTyin+bHyWUvN5sKiJ
+	 lruGbEvuPqscqXDGuHZWX+A57QPJSQnEm576V+XLqYV4ednfE9oLQULUy656PmeIze
+	 tRPnTHBVXSKiu1MqNDHobLO0hkLAgbkXl7iTmQXLi5O7xUGVPa64MxJSkjiZpk3uxZ
+	 WdfNfZYcVy4hWGAlRoa53v5+05X3A4LVs2a7Yy7PFZpnIbNb938auZebFerD6IT6Ef
+	 4QJ7sRQcAP/BA==
+Message-ID: <e088d36a-c052-4c8b-8070-8e7d938c3e79@kernel.org>
+Date: Wed, 2 Dec 2026 16:15:12 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,43 +51,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a153e246-df84-43bf-b079-b9b28df77636@bootlin.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/mmu_notifier: convert !CONFIG_MMU_NOTIFIER range_init
+ stubs to inline
+To: "Sverdlin, Alexander" <alexander.sverdlin@siemens.com>,
+ "linux-mm@kvack.org" <linux-mm@kvack.org>
+Cc: "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
+ "vbabka@kernel.org" <vbabka@kernel.org>,
+ "liam@infradead.org" <liam@infradead.org>, "mhocko@suse.com"
+ <mhocko@suse.com>, "stable@vger.kernel.org" <stable@vger.kernel.org>,
+ "rppt@kernel.org" <rppt@kernel.org>
+References: <20261202121602.3159289-1-alexander.sverdlin@siemens.com>
+ <0e2371df-698f-4086-8f02-ffaaa339899e@kernel.org>
+ <cf73ae1059446e9e5f605ed9f3688adcbf56f630.camel@siemens.com>
+ <3c87431d-04b6-4079-8e68-b3dc726a1d72@kernel.org>
+ <e71d7f218084f3db77881856740a7b2186ed0520.camel@siemens.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <e71d7f218084f3db77881856740a7b2186ed0520.camel@siemens.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 03:29:42PM +0100, Thomas Richard wrote:
-> On 12/2/26 3:25 PM, Andi Shyti wrote:
-> > Hi Thomas,
-> > 
-> >> Lee Jones (1):
-> >>       i2c: cgbc: Propagate hardware errors when polling read status
-> >>
-> >> Markus Haberlander (1):
-> >>       i2c: cgbc: Fetch the status of a write transfer
-> >>
-> >> Thomas Richard (congatec GmbH) (9):
-> >>       mfd: cgbc: Fix use of negative error code as valid session handle
-> >>       i2c: cgbc: Use real I2C bus names
-> >>       mfd: cgbc: Add I2C platform data
-> >>       i2c: cgbc: Use plateform data to get bus ID and adapter name
-> >>       mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
-> >>       i2c: cgbc: Add support for fixed frequency buses
-> >>       mfd: cgbc: Add virtual I2C bus support
-> >>       mfd: cgbc: Add virtual storage devices on the virtual I2C bus
-> >>       i2c: cgbc: Register known I2C devices on the bus
-> > 
-> > How are we going to merge this series?
-> > 
-> > While we agree, can I take patch 2 and 11 through fixes? They
-> > look to me independent from the rest.
-> 11 is independent. But patch 5 depends on 2.
-> The read_poll_timeout which is modified in patch 2 is also modified in
-> patch 5.
+>>> Now it probably doesn't make sense to address this issue as -stable
+>>> patch only, because these macros would probably cause issues again
+>>> and again until converted, that's why "master" commit. 
+>>
+>> If no build in mainline is broken, why should we care and why would it "cause
+>> issues again"?
+> 
+> Because a macro disguised as a function ignores most of its arguments
+> and causes warnings at perfectly valid call-sites and even worse, not
+> when original developers build with CONFIG_MMU_NOTIFIER, but after
+> the code has been merged and being built elsewhere without
+> CONFIG_MMU_NOTIFIER?
 
-If I take patch 2 now it would be merged in -rc6, so that you, or
-whoever will take the patch, will just need to rebase on top of
-mainline.
+We do that all of the time, and we fix it when it's a real problem upstream.
 
-Let me know what's your preference.
+I'm happy with having this as a cleanup (if you switch to two-tab indent ons
+econd parameter line etc).
 
-Andi
+But it will neither carry a Fixes: or stable.
+
+Because that's a stable-only issue.
+
+You can then send a backport request for that commit once it's upstream.
+
+-- 
+Cheers,
+
+David
