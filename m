@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221568;
-	b=kCYN/z3pEf1dfUeM73x646YanfFexnzMw6xb0iQku3XqUfEKSx1fs3PAa501MWCHw1Ch
-	 rT+VVwYPQU2OMqoBdCYNxSySHyn33x0SEN5SXXHMiLhErjx/d+EiFR2aEagVXc82U2tOQ
-	 BMKUtLCEjPdiWVs20Z2sDZU4YnxOW/F4nkzGsnHZfPmdF6xRagiTS0MqlZmpgtGoCtgJb
-	 w+GztbMkxv7mi8ojd/MutVXcnHZvPONxA76xpKWS/C8FN8DuMbct3VzuQMArK8ptpl3pg
-	 rmZYjH0QPcwkxSI31CjkBg3DMorgu08eopZkDHb59gvYgzAbezRd4gCm/8h5ClKDDXw==
+	t=1796221571;
+	b=Kez9A7J7t3XbGLw1HuQhlHgW00O+FxcyDjgYrb70GMNdNz1Q0ikcKWRcmA2IGGKjBxy/
+	 8axL0fD59Zjiz7Qd+h/BLABI+T5h+4vMDP7xGyb7HkSFwrTl5T4T9kGNXm+vYjMwbwKf3
+	 2Nh9B6zLXh3WNBLHwiAw0KgFtD4rLAyFva0BvjCau4P6tIAEtdpHdwfSMZSL/uHkAHBdT
+	 LNO010vkHoRz24keBKou7SdGIWBf2uZx/EHEpKPHEUK5+F5pbgwI+NnSSRJ3zP9PAR8xW
+	 +601ZbBuSIi1hWJSQ7PMLDZGuBUxfMJEsLfWB2AD1YXds+wh21BmWHzV2fsIn2nWEkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221571;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2IZQlSP/CKmNZPsFt7RhpSYT5whHBsAxPrq43cT3Gbo=;
-	b=P2B5VzjH+FBXYcVA/jsrD8heIX3vdB89cC6YY2KMeuOMyIg8jYOXIW7/Yg4iwOx+8ILG
-	 CTuPoD+je7mgz7MTg8/MphQq/n/20wfHmkItMI7o3y7/W6wkLkj7nTpc4//z03J+ssFAI
-	 Yd+8CzvemZ31rlfpM9d3rIq0yGC6aZCDfvXXm7jABB5AOWrY+Wed/z28NXxqZG2x3UqmR
-	 PPuJZdzdAUu/+Grhd+J3Xa/U9clJWKQFaAQsn2JjWtxFLuhZwB+F4bN399M2UsMan2qf5
-	 677ek3iRRRRK2+5PcVvBNbBzfaQX/ab9LuHgioKSfRKmTEBD7Ym9LD+ECE7yWQfv0sg==
+	bh=HipN9faDERRH7hzlXnIOETj/tvNiJKZP/jnK6bMGND4=;
+	b=AnVvOdnn16etX+FFjuvM59ebRLcmTgr4eOf7Za+nGh4ZJ5EbAe/M2x1NQ4bXd0P9kZhx
+	 qEOCldIK0Gm/7ZUjIG+4qHZEKo59ObQezVDrL+gwxb86ZvGX5gop0HginuuSrxNDJMXmq
+	 TnfVFuQfSrIwmhwPlKF1nu/hLkm6nn3yFf1I/cubP2e5ozS9WRezD6msbGEG6JgwGRkmD
+	 DUQT6RKh1vY1Pcyibgb4AyTybTPX7GyQv9cuqKUpYyWwYKnZycOea+G1rdL6DugKj5D/k
+	 lFYE2eV9nvYT+lzL/uLi2co/dycJd34+eb+DPqs6dZJ3a4V9jCMpPlAFAEJdNdM+/Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YjP38D7W;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Vgxj99F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C63606A32D
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:26:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728B4606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YjP38D7W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13FE61F00A18;
-	Wed,  2 Dec 2026 14:26:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Vgxj99F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74EFB1F00A15;
+	Wed,  2 Dec 2026 14:26:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221567;
-	bh=2IZQlSP/CKmNZPsFt7RhpSYT5whHBsAxPrq43cT3Gbo=;
+	s=korg; t=1796221571;
+	bh=HipN9faDERRH7hzlXnIOETj/tvNiJKZP/jnK6bMGND4=;
 	h=Subject:To:Cc:From:Date;
-	b=YjP38D7Wwx7BHTVnnqUpn+jfOZrkzUZSoOq4KgXMOdIX/dgQlAQYC/sA+cGLYldX9
-	 UP2Cou6FKR5hDZb0QML6Q4PQfq5knb66SnXGljyvjJwf9dmZUntOh1ivkgpHJ4d2UL
-	 Q7kANWOzlWxXs2UX4ttOTpj8bDu+P2cWf2nWNMiM=
-Subject: FAILED: patch "[PATCH] smb: client: fix busy dentry on unmount from persistent" failed to apply to 6.18-stable tree
+	b=2Vgxj99FmIszNtoeKVd7DmQzou6qs8FYMfwSCo+CjVsZ8Jsus+h18C0K9s/tS6ZYg
+	 BtXqmsnWKiSzfBcno6xoxPms2lucCH6FBS2N4xTi+0hNA2f8/HjkjU1aVWnnXMNNMf
+	 /UX8L9NEKG9/VOFD7UJNwuD9j4zexicElHaV/gAo=
+Subject: FAILED: patch "[PATCH] smb: client: fix busy dentry on unmount from persistent" failed to apply to 6.12-stable tree
 To: sidchintamaneni@gmail.com,adamkim@microsoft.com,pc@manguebit.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:55:59 +0100
-Message-ID: <2026120259-bullpen-chain-046c@gregkh>
+Date: Wed, 02 Dec 2026 14:56:00 +0100
+Message-ID: <2026120200-frantic-defective-e379@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 340ca61e9d31c31403013dc9190550d615844828
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120259-bullpen-chain-046c@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120200-frantic-defective-e379@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
