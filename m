@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221526;
-	b=FyuDUuGTim2Rlah7oacYBbGgodjzmHgT2qm1eA71erdVFLs5PI50ioKHpMtnhGOjVQCN
-	 Fj4BNYME4bL0s+SkZYdziaAdrGDDiI59vlTRA8i4MdMi1D4t0V+Vs7EHSicYZcTmpx9w9
-	 wHItU4TVHyBzL5a85fTQVTI+627PXO63vJ10iFcvwk7NFS57THVL+AtZEs2pmcdpeMOfz
-	 E8VqrJBIz/yfn0FEN8hDLhVpl3cRMcYQpgX19IgpSg7o6YWZEDkzCwlUjhq3WVOtO6SkI
-	 tqTdLDlkQyQkKUgUfenicD4eLGjXXu32Y9OLw1+/ve7d7mdAvJLfQuGyGESWxke6VOQ==
+	t=1796221529;
+	b=izhfc/NnQNHDfGZUXjDso4nAN+tmGjnlKOJL31EkAVbgO2+Xw9QBrXhZ1ftvi4YgWFWU
+	 HwE5cI/b8+1couUjxtEIXXIrleS5fydyeKlI+PExjInZb50I0QGZnaPhtc3+/IERdEXal
+	 x8US0GH/u5xGPb1gqGhQX/D13ezHjZIkKi5+NHrD2D9qnVAj60nGfe91puMxQ31PLUNyo
+	 Hc0Vp4NGf+rK8Hty4kx+Y8kbU0tsIt0WVWiIOJhSgjJwFgFJxPRTGJQ0jcIi7D9QnbnPc
+	 RaOyUlNfqDbwl5hFZjo37UTYRNBDOcN4ZYmw1G5hCrCdJXl3n0xk9EdKO5ZtTRn38bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221529;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=X4GmOwoclQEqiRmpJkj2PxHZm+BCHZa3aLuEXXj0ABA=;
-	b=4C+82WdJRPRkJylusHNxDOTqjd4zsdb5TNtvWFOZsMZm49Ydaz1CIEXsH4JfWYOF3K2P
-	 d0Hmq2CsVfBrbP8syuwootQMEyPXNO8rORNs1ad3ksqvGGw5GIoMo80j6c1XHE3+2HNBt
-	 aKlDGCOAaDcJpx5YfqlBYoXmZCnUmgCfbvvJ/ZjBxeJ5p0bw/1nDIPuqk3TsosgbgrajS
-	 SJKkHnjhBEzSauZmbJn4dEofk8bJCNWIyUFQoSlWGNlU9DnAeL2mV4FNysFj40j//Nb8k
-	 TmIUmAK2roRw+6KW0sjeSmlQP2wHzH8QLPSknJfO/Z8RNiZBdPBQquM12xcigfVLI4Q==
+	bh=N45PiqXWYl0Vye+fT9f54VF0g8WgeUDEvuBcdtqwYjU=;
+	b=g033d/tSvm1/oeIWJLPTmIgPNmKQG5JtdwUW4GHTWXvwSc0MpIl5aZI8ao0kAN/0HUPD
+	 Av2YdAFXUvtGwqwGaa9YpaLvxVYmvzdXBkF+06tsFvByfTqgO68s8T241SzFenz/9atPv
+	 0g68Tth41uoL++YJWw9aQlkj/uTW3I4C5vFLZ21aoszl2qF+EFwFUxYK4p03vzOYROR38
+	 ky8cdmnwj7QIMBqfgig6r320v5pGvqZtGf6aXS4fQTP8HRZCweUVLftFPlGulzidbfzwN
+	 GDEflkeWCyOVWwuQHF4mdYqrltmRKiVCZlRexoQpoSsygvPIzO5elQDK2Gf5+ShYQOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uEVwOmXS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UemtU6oP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A26A606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D06CB606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uEVwOmXS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C6281F00925;
-	Wed,  2 Dec 2026 14:25:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UemtU6oP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89A401F00896;
+	Wed,  2 Dec 2026 14:25:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221525;
-	bh=X4GmOwoclQEqiRmpJkj2PxHZm+BCHZa3aLuEXXj0ABA=;
+	s=korg; t=1796221529;
+	bh=N45PiqXWYl0Vye+fT9f54VF0g8WgeUDEvuBcdtqwYjU=;
 	h=Subject:To:Cc:From:Date;
-	b=uEVwOmXSSwaa65dlA4tdz1Kt1ZSuEiKyio2i6O/isne1sbi0o0aztjbSyurZp599/
-	 0TdIU0ijRPM7Nie9QkZ7wRHa9KmO8TBoq1JVg2+GdW4fTIry2o0zrWYLecbaxtQpXw
-	 34aw7wdaT8nLAF47kAVs7J7yMUIHhD8frxjFqiKI=
-Subject: FAILED: patch "[PATCH] scsi: ufs: sysfs: Propagate runtime PM resume errors" failed to apply to 6.18-stable tree
+	b=UemtU6oPFV7JfOEmEff1SbthAGS0kdPRr2W6If02RAYB/Wb35QG/GodDT9MognJfe
+	 qJGtQ66PmvYXATfqDvr8AF2YXYP9ktZXQC5tg1AYwe3D0V9dzUkCgXDxIniFx+U4vW
+	 WWLaKPYtLW7RN0U4N74CEB65JQiPtGk6STJta9Nk=
+Subject: FAILED: patch "[PATCH] scsi: ufs: sysfs: Propagate runtime PM resume errors" failed to apply to 6.12-stable tree
 To: stanleyjhu@google.com,bvanassche@acm.org,mkp@kernel.org,peter.wang@mediatek.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:54:49 +0100
-Message-ID: <2026120249-algorithm-antitrust-2c17@gregkh>
+Date: Wed, 02 Dec 2026 14:54:50 +0100
+Message-ID: <2026120250-embezzle-prankster-12ca@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 93891d1c486efcef2267c32e6e73ca2fd243704e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120249-algorithm-antitrust-2c17@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120250-embezzle-prankster-12ca@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
