@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234762;
-	b=TOyOTINkHof+4ViIHjkHad4ogbQFuEcx6HEqGvHA4Gbw5VIsLjbH8DG4j6B68IUxBZKE
-	 ybvqNBWMPVpXLDnZuVqgPKqurRm8DDkEzOL3MKNRZrAbXpjxrTw9o9SKv5RwHMpd2w229
-	 zu4yyj+/wLi/h47Z6kRXL+2D0oF7vwCtUaYNYbOYvwMH0tQaW49MGm/jX0Og3AMVE0Pz4
-	 KAeA9Jv+Rfh0R7M/SIB6VzhDtsQfTnHsK6wckgLJaoW25YMQoi/+sxTlTYki6Rk8UJr2s
-	 VvMmYwhFcMHraPfVZ/cNoHieR02njDXkSzgGq1s/qre3GqDVD3oJVdCy+f62rnMzDwA==
+	t=1796235009;
+	b=oCDwpAz4C7bxODcaBjpBZrN2x7oHpVMIhKoDpTBCn1iNC2QYfsXltB4MCzrSbN+TK6d9
+	 43Vq9Gahf3aEBFCnvbIzUY8SHNwe5Tj3jIN3I/zWFwPa0xkBrb2DggkUca0RMA34HQWmh
+	 4b9U7d4ik44VisEB7Ivg1GrD7E8ZMtxK7CLNgWAvhkoEH5uD3aeoa5YWtrAizpTaP7Gsm
+	 acyQnA7FIep8XdapanuqaBMhhKnuWS7Vfwngm5iSHUua6EI4fSyIOnCkgwHVvoh1HcMUl
+	 OjkSei6nOu2tzdpTykaBnZWci8Cisd2hqtTbdXWMVjTQHEUCTxnkYecx7b/qMKF9GkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234762;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=omCcCle7DBgShFU7FoeUsMknd4p/1taA9Zh4o7zqEjo=;
-	b=uXqEpRWXFF8P61gGu25A0qSzXZWxaxAJHl0NU6tMBuiqxTj+6PBTFLXscM5PnQTeu3Tb
-	 fyR8S13UjD0nWe5F2lX0brcFmBl8CDiH2eIqnLVwBUDrLGXXDGC9qnpvy4QK4RDEP3cOW
-	 DrqTo/y6T4nGrmOT5kEpu1vJlOIG2ys258hqWMGIwN4Fzd7xotoTMmnFYjPE9gWPgsEWd
-	 24/eilPXRsVf51KEbTtlf50YzU1ZkkjBzDLNf0K/gyOq2ITWdnwfg8eC0wENWM0hreWeB
-	 GJe6c6tcvc6QapDwbctOK789S7FCWj29YMJSPKAy2dewmfAmzy6X10nxhCqKVhmw5Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235009;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=5gozpypB6hx8aEGJq5yI/YY7iaCV7fiAD27MNAdgF6g=;
+	b=bwqoGofyTNoijZctVbuL4wVGN0DvdkiHAC4KbgE+hx5t6+KdliICt4RT0bCDwxVj6yEO
+	 j5ENtUNri4hkZEBY28zSPAkUm0WfCzUqCiy4xQ7BArqDwKQNltVPaSiTDBlI0f+o2HfpL
+	 qPKqwf3eadasxPJkIn0HlXOpF+PDgt6ISYnlnH3L248CpgxCNFaYw5iBkJrc2Y7W1Z5KW
+	 fKSDrpSCg6d9TMaedqiHGlhPCcHiNsbAOhUyOgMfB1tOBprTRLf8KerTyIKWs9ymnc8tV
+	 /t3uilPG90gxcTN+76cbzg+RrIYmlf591mait6LybctaXXecmgNybu3p/HSu+Fzc1qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EJOZcwLq;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQtuWOd2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B793B606A693
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 18:06:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B793B606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FB0606A686;
+	Wed,  2 Dec 2026 18:10:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EJOZcwLq
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-491971ac844so11668871f8f.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 10:06:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796234759; x=1796839559; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=omCcCle7DBgShFU7FoeUsMknd4p/1taA9Zh4o7zqEjo=;
-        b=EJOZcwLq4L49tQnr8uISqqnzvWfiUL9UEWxLtsGG8bNGqegnL59wkIUOIkYZ0w1Nfd
-         bth5/mQcT8RtqMMBcUu4IZL5uKkkrRm+UvXF2djmLEs0eKRbsuw3hyNWaauFZdl+YRFk
-         tqArxaM2Ifk05kvNfoxuYJUezAijMH9N5kxHwlEcZCww/gAzLvUt0zZrIWFb4y1dmyek
-         0R2Mva63VGtiSOwWUH1/4vII1bU3gYDJriF8589vJ7l0iGTYDK5FmEkctMqRALXEDxzV
-         2jH7jYKF3JK0fh5nvKnd0gt0TK8uALtHeUGSLk9huIaSnU6daageCFbjfG45l5E9l0pK
-         XqIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796234759; x=1796839559;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=omCcCle7DBgShFU7FoeUsMknd4p/1taA9Zh4o7zqEjo=;
-        b=dsZJWgFbuqYTz65OdiVfuvlAHSS1QT2I2o2VxFZ9MqlBRXCte89wyzwEpndVbE+Rxu
-         Tfk/w2BA2ukSaWjo0xjhBBdvBcqeUgJjslLtiTGH3T2O2MJ+UVBdWxtm7ocQ4MkrtTFK
-         se/tWe3wHGbvBWHQHPTFk8jvjqwlB5dVfd73wuNqQNlAaEariVnqoCgVZNCb6YgxopwQ
-         QGUrZzP4D5ct2O1bpCiMLgYuNPDD2p5undKiPF0TSHzeJPFvWhIKiYXPIiye1EEppLdw
-         OUSx3rWVdcyLiywitLMieYW2Mf4KSfvn4l4H55Hd4G3p/FpuHK96yNfC7BIy6TvcDmhU
-         tyxg==
-X-Forwarded-Encrypted: i=1; AL+hErGk7soWD7YnsjtBhHl0ZJlaHkX6gq98RlE8ij6ZDZ99eIRpuIofx14NUs1dsQwHMHvlORbZOjA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+llBPn5tJr+0cGNKpBXAxu0vZkYJ9RhMCyFbBoRZvkrDyfr6nw
-	HkJFmx5Nm3whuDPni7d+uNz2RV6dJZwjnoad1AJVlnvrxdQ0wiNfEWs=
-X-Gm-Gg: AZFdTZcT4jIUFd0VGpEMDRnOsGEXGcPGQmee8I1DFkwaCow/5vz6iDkSLZEH1EIgeQs
-	tMI0OXE4y0C+1z6cvc08NjyAku3UPZOkYQ6aob2GuxS8bIn4Carp6/rfs7QkwoUdboD55aFwKWx
-	gzXAsmEAqa1k6aW3++JjxYEVH2COUV6Ra+5ATaoKR1bQBZtXPlhPha+R2yRjOefcTfite7tSNQN
-	iWQXiAMXPEVniJnrnor9RLI8WadMrnhxM0xRfH61NMXOu0QNi5Yz4zAbkaT9Sl367b7rSf6v3c0
-	9lbVXTDtwKw7zkLvlmYqsfYTbgfj9bzCLA64Cu2UqX7ya/eiHyNSfbDaZpwcyKTvN7fJwDZps5l
-	Q41Ja8O07/01pHeJJn5FbZQnfxRDyszYG4D+dNZdgFIJ83GqF2x3E3HAVtx5s+9XQggy+OAGR2N
-	2Ax0cYXAWh9207KZmxKS7XlNk94hTnKyJh6T/6sadEjD0hC2ylmvQeEnero19FOgf/agtL11jvZ
-	hBCjObPdXD+zriHtiQGaqKlVzDz5u3z6qMx29j8UvUwikaEDVN9ntsSeb51VcySL4Bit28G4Rqs
-	vWLbhJmQGMm58gJomCWjsfUCUsUdXPpv75T9HMDQ9HshRcAiLA==
-X-Received: by 2002:a5d:5d10:0:b0:4a7:f82a:7f6d with SMTP id ffacd0b85a97d-4abaa9769demr86932982f8f.6.1796234759013;
-        Wed, 02 Dec 2026 10:05:59 -0800 (PST)
-Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa397asm79087460f8f.48.2026.12.02.10.05.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:05:58 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-X-Google-Original-From: Tristan Madani <tristan@talencesecurity.com>
-To: Richard Weinberger <richard@nod.at>
-Cc: David Woodhouse <dwmw2@infradead.org>,
-	Haris Iqbal <haris.iqbal@linux.dev>,
-	KaiGai Kohei <kaigai@ak.jp.nec.com>,
-	linux-mtd@lists.infradead.org,
-	stable@vger.kernel.org,
-	syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com,
-	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH v4] jffs2: free xattr refs before deleting inode cache in jffs2_do_clear_inode
-Date: Wed,  2 Dec 2026 18:05:49 +0000
-Message-ID: <20261202180549.4103211-1-tristan@talencesecurity.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202142230.2786265-1-tristmd@gmail.com>
-References: <20261202142230.2786265-1-tristmd@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQtuWOd2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4A21F00896;
+	Wed,  2 Dec 2026 18:10:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796235009;
+	bh=5gozpypB6hx8aEGJq5yI/YY7iaCV7fiAD27MNAdgF6g=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=kQtuWOd2YqB8w+Y1gvM5drztd5KPFYSRbn3juBqub6I7uI7k7i6YlIchkEKygMUm8
+	 HZgCWEhiLwr4q8jsAXKysPzviYvMlcS384jUp4f3ZRPNrD7agfZKLG6SNoJa6JkTTF
+	 D2mei1C3wBwVfMnDm+JRErtFKO9K4cfLsVuPFpUCFVkRAsTj7S4HV3gHzGhuTNqhPY
+	 cMutwK6vBWqQQblRFh1MtRT7lUnirFhgTX7vh1Zeh2emeo6L+g+Q5lHaZz1Fu40Wjx
+	 SV0VQl5i3lDUphnubWKoloCkqsxRZAb4QkULZsK1WGthdR15HewO0yANuDnJGGEn70
+	 955ANPpogt6GQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 346733808236;
+	Wed,  2 Dec 2026 18:10:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,18 +53,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
+ completely before register_candev()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179623500800.2109052.9930280527279321877.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 18:10:08 +0000
+References: <20261201130450.2195418-2-mkl@pengutronix.de>
+In-Reply-To: <20261201130450.2195418-2-mkl@pengutronix.de>
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, kernel@pengutronix.de, mailhol@kernel.org,
+ stable@vger.kernel.org
 
-Richard,
+Hello:
 
-Your helper function is a nicer approach.
+This series was applied to netdev/net-next.git (main)
+by Marc Kleine-Budde <mkl@pengutronix.de>:
 
-I went through the same analysis after sashiko flagged v4 and reached
-the same conclusion: jffs2_xattr_free_inode() frees the slab objects
-immediately without obsoleting the raw_node_refs, so using it at
-runtime (outside put_super) leaves stale pointers for GC to follow.
-Skipping the deletion and letting jffs2_free_ino_caches() clean up at
-unmount is the right fix.
+On Tue,  1 Dec 2026 14:02:55 +0100 you wrote:
+> In gs_usb_probe(), gs_make_candev() is called to allocate and set up the
+> CAN channel, as well as to call register_candev(). However, gs_usb_probe()
+> defers the assignment of dev->parent and parent->hf_size_rx until after
+> gs_make_candev() returns. This opens a race window for the user space to
+> bring up the CAN interface, while it's not completely setup.
+> 
+> To close the race window, initialize all CAN interfaces in a first loop and
+> then register them in a second loop: Don't call register_candev() from
+> gs_make_candev() but explicitly from gs_usb_probe(). Adjust
+> gs_destroy_candev() likewise, move unregister_candev() to
+> gs_usb_disconnect() and the error paths in gs_usb_probe(), to keep it
+> inverse to symmetric to gs_make_candev().
+> 
+> [...]
 
-Reviewed-by: Tristan Madani <tristan@talencesecurity.com>
+Here is the summary with links:
+  - [net-next,1/9] can: gs_usb: gs_usb_probe(): init netdev completely before register_candev()
+    https://git.kernel.org/netdev/net-next/c/875041d10f35
+  - [net-next,2/9] can: gs_usb: gs_usb_receive_bulk_callback(): update state even if SKB allocations fails
+    https://git.kernel.org/netdev/net-next/c/047b4a90e688
+  - [net-next,3/9] can: gs_usb: gs_usb_receive_bulk_callback(): check for overflow flag if SKB allocation fails
+    https://git.kernel.org/netdev/net-next/c/4c7232b4d791
+  - [net-next,4/9] can: gs_usb: gs_usb_receive_bulk_callback(): add missing call to can_rx_offload_irq_finish
+    https://git.kernel.org/netdev/net-next/c/95467fe0aec2
+  - [net-next,5/9] can: gs_usb: fix hardware timestamp state for mixed channels
+    https://git.kernel.org/netdev/net-next/c/fbbbea41593a
+  - [net-next,6/9] can: gs_usb: add support for context analysis
+    https://git.kernel.org/netdev/net-next/c/b75689de01ef
+  - [net-next,7/9] can: gs_usb: gs_make_candev(): check can_rx_offload_add_manual() return value
+    https://git.kernel.org/netdev/net-next/c/c607f8879178
+  - [net-next,8/9] can: gs_usb: gs_usb_receive_bulk_callback(): use dev_info_ratelimited() to print re-submit info messages
+    https://git.kernel.org/netdev/net-next/c/046a25b3ebc8
+  - [net-next,9/9] can: gs_usb: gs_usb_receive_bulk_callback(): emit error message on invalid channel instead of disconnecting interfaces
+    https://git.kernel.org/netdev/net-next/c/d899445f970f
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
