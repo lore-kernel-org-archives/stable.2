@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220889;
-	b=ogc4hncqbrSKd741Uff5CpSc39vEWv5UOIfJMH0ALKpxZh99krauqnb/Vs5PFtYaR6nT
-	 s1IcYYZb6lNk7ilnlM1mS0B48sZ6+Pvexbgg+A5q+fQD2hpA11Y6Bz6IbjIB1n/jS7yBC
-	 p5LPA6kyhGUhX7Mbbw4Js2FMAwRXDH/TpwqL33zJjWlWMcZQoDlk5hGb3qiqnbwlvav6U
-	 IaeHY1W/aQ62J4nYyFbrfso1bFAQORhCNcM2yFSu1eBTyzn1tys4PplpkhSM84xfMVPSc
-	 pUajGlhxPL3atD0HX21nF0UpIEkJq+uicEsrASUWfYGp5RwYr5Yv1UvjptO26Ss7QGQ==
+	t=1796220892;
+	b=UUkwTSRW/dR+6bNxjdSjSxRLDj75rv3Bxo5DTWkrIffNea5qdk0VlFffKp8GEjQIOUkH
+	 egMfCRVtLSsQ/yqxNMfcUy8G/zewtEzzQJohYHs6Y7TVRjBiCTAXxDsi4qSYlABmVuaaG
+	 VYyOSoIjuDz+7EFu8xLwg63j07LcMxsb6UmGjN0s87KATvLWuI+HsMfVdT89+AS2Mdlwb
+	 wjBchm674Zay6ytCU3BppEazvaSCRprLWsEtvPgWT5CRq3lmxABFqDxYGF9ZboX68RJCd
+	 aOQYJpTIpngwHZzoHVeGZASPsyoiTjHt/piK8XtKQR53X+vp2nlp3u4dzqMC0uXbMfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220892;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GHfC8E8aROhlNksDLF+n3KePViZVwD741VDlaNX1dYA=;
-	b=jICjbLH+nUscr0CuwEOAGKt2dWbkVWhel3Be0SCvjw/OpyKQVixTPiYC6jp7iMwl9OMv
-	 BZQpV3vXRL/KmqcL6t4NuC86hSYNCaOgDY1cX8nLurW3xWzZjmyF7jMZe+2ICa5+N/SmQ
-	 VtOzyUXc6fzd7Xk0w4HXTV9gGMcL8/Os0RGqXM4T1zYnQQVlFLtpjbdhQDRRIPeOrrgYo
-	 F9HQVybcoeIHftvN2StZVQbyWZkD31lLBwtc2gizNErZwU1gPNBHXBHC70X09S9Y8A88D
-	 tYvBb53fl39VxJgRs+X4xiZ2/xOTUV7AyJcMFg0CK3K/tmkUXXG0v+LnkZqBdfpKjtg==
+	bh=BbJhpi+7EjjiYECI5j+b4ChwSGqJ9MIZymrlvkWWIsU=;
+	b=IjZmqYg+Yl4lX1SDCswhm3A4wNMsb4MeGiI1ELLYG7cZxb+RkCtM6jtJbfKV1H9R5hKR
+	 izlmmnYC9nuP/wJX/9q5OGHvEBnCvIi3iNV1bqlybMC4ycrIY+yYfebfZ2Z1NVkiSE8hJ
+	 Lk8Ijd9PSx+EqCccp42NiFC58Kk4DQvpKD/wqeCsZo66SnPXWaiJzrHeG8y5TGGRvr+02
+	 Q7TvXJlVlqaJGy40A7ZbAfvNdHbpVYvpB6zkdGCrDdgUtjMe4b94z0gN2An++Jd4N/I1F
+	 t11JUF3bRTVmaFyM2YTpD0tDZtVrtgBYVKS/0JCl53ZqO0/gIBNYzv8ycuELRZ88JGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h2m4k2pt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rA6+vQ0B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E93A0606A325
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF3D606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h2m4k2pt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E506D1F00899;
-	Wed,  2 Dec 2026 14:14:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rA6+vQ0B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4A41F00899;
+	Wed,  2 Dec 2026 14:14:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220888;
-	bh=GHfC8E8aROhlNksDLF+n3KePViZVwD741VDlaNX1dYA=;
+	s=korg; t=1796220891;
+	bh=BbJhpi+7EjjiYECI5j+b4ChwSGqJ9MIZymrlvkWWIsU=;
 	h=Subject:To:Cc:From:Date;
-	b=h2m4k2ptWCLBwIvmCNlpKO8aXP6HWa5E0uwACn0JMrFiqWao/rMsHGVW6oC0BwHzb
-	 FNM+BbKeLVqLvHa5ohF7O/mq7S40wH2riNGGyVKWqMUvIpHL7n9laPPEUL8zo9+OVB
-	 PGcfzGJ8Rl1edWOps27sEJMYbpZGdwqi3kDbgo20=
-Subject: FAILED: patch "[PATCH] drm/vmwgfx: include legacy hotspots in GB-only cursor images" failed to apply to 6.6-stable tree
+	b=rA6+vQ0BBeENo3iHzNM9gsWzA48JLCla6bJQShDdSKCHV6vhMm6yU4RyzXL1WsW4V
+	 Kqyn941ATeB7M0YIjMs2XZbGc8XKChnEE1HBMvbdqhzclOn6TKGk58bLzT5X6x+25s
+	 hvtLq89J6sIIKMYeW7UpzPLpugHbezI9ZhdkJ1xk=
+Subject: FAILED: patch "[PATCH] drm/vmwgfx: include legacy hotspots in GB-only cursor images" failed to apply to 6.1-stable tree
 To: tomas@slax.org,maaz.mombasawala@broadcom.com,yunfeng.li.nb@gmail.com,zack.rusin@broadcom.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:51:27 +0100
-Message-ID: <2026120227-obstinate-monthly-4752@gregkh>
+Date: Wed, 02 Dec 2026 13:51:29 +0100
+Message-ID: <2026120229-irate-tapered-0f78@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x c116d38c3ad3ccdc1153ee7713c0eafd62b1c235
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120227-obstinate-monthly-4752@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120229-irate-tapered-0f78@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
