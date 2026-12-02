@@ -1,126 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796174998;
-	b=r9VNu8CE5Byay1DK2R4fHG7d4Re/3IzyxH0puXl1fi55gYEDA0XZbT8m0hmKZqgxyodw
-	 dtkM5B1CKE0fsg28w0eTcY4EebCohikVqMf6y3YudDS5I3d+xSvEPFuxscxQKP2qoccXm
-	 XuSM1QulgusHRpn33PKlo2VyX59B2jfRh4X5ebd90w4vfJbcjd86yRo/wLBu63RVJkNyb
-	 F99DREeMr6I0jWWOJjIw1Ckxer9FHHTT5oO+/Q+JIFn4fX2UCmTSiFkSIoAOuwXII4HIG
-	 5J0IysddTJlxxSY5LDz2aGTl2Fg3NDvDeGr71u9IRBXHye8kONN4k1oIW8312qT1Fig==
+	t=1796175405;
+	b=QkM+UXIOe5vOJQHYrjKH1mpJkqTOWXd9mZkNEGTPIKLBnd8qUaKQKiBonbLGJttAdKNp
+	 uS8pEEKcSs0KlZwAw5V8o3y7FZHvhWFJXMXEBXvvGabSxsw1cD0sUeyuW9icGEJULoE7v
+	 8J0kCeHcY36zoZeYs74bgThpPZaspP/3PxMlVnII2OruNJFaFPep7fkcZXJ4EoGHoc5Ye
+	 OHobqJfpy0ejEQ6S2rn8Qyenva1tPoQhrLSHnNE1nQG12D2LD5lpvAf3ox9TvqGFGZ0RZ
+	 PJU8+XdKq0nROkD9tb2Xl9ME0CI+I4rPnHA5UTRZfoh2Opk/NKDt+PjrCJ4/f9kUWjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796174998;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=JoDrXMrkSZEBISeKreTVMpcVC257zvO7jGE9VkEp+GM=;
-	b=pf0V7+J2P4sqmwJs017ZHU2We8hwmyyix8UKMPY7xGgcF765PSAOmuneLRWuJX1Vn0zM
-	 Jsn2ipnvgeczYxLCZhMkKphZxf6TwrsILUfcguTOEM43ryLl94c/I1px7s79hxtK7mKxa
-	 LNgPU7t3IcIOnZfZDSOt0mWd1h/6I1Xf10CvnQ1DpAXyX2rP7Pi7DVAyXR4exFL1hS38I
-	 HN/+jmx4O88S9hhUCg+Y/8S9uE0CRVVugOkC+iiD2rqMmAGwpaPJ8CfIQgqNHnQDEWZQa
-	 g4+vEZxDhmBf93p2qrhYAvsDWRyudAZJ3jP+6IfAQtFg1QoGfVHVvM4aw4GZosB7REQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796175405;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
+	bh=LSlXtPPq6bp3lZC0DfwFSkZxRJAlJquEu0dwJ78AYPk=;
+	b=BHBmrJ5F1eKNzhkgQAuN5GOYLtUPVdCxiJxqse+/+PONrhXyY9G1OQZnM49HbfxTtciC
+	 2XYVPbM/1XftJuXuX8/UCH8ZmuNNTNhRlqfnWVW4EBsqrB7N6FHs9US7Qu6sGzS2epJBb
+	 uMJi5Ib9QWDqU8kmqdPQzSA3ipZFtIIFh9LgJyDTN5sTyKnZ80Tu7CE9Tr2Vk35jhElyP
+	 xSXn2Hpxuv1mTskzATXhhNPLKCQ7dnYaKScGMHi/Fh/EPVwG0XX2rKfWPIdWITN5vWWkm
+	 1T6ailM39gODXWCY+joq8uvxWVY57wMNqUAu9GdIdEulvQZmnh5od6ENiuQjiY6Wctg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=MSTzjMdm;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=eCr0IxYC;
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="Pc/mJKO4";
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C75F606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 01:29:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C75F606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38075606A31A;
+	Wed,  2 Dec 2026 01:36:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38075606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=MSTzjMdm;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=eCr0IxYC
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 2E334140019C
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 20:29:57 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Tue, 01 Dec 2026 20:29:57 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796174997; x=
-	1796261397; bh=JoDrXMrkSZEBISeKreTVMpcVC257zvO7jGE9VkEp+GM=; b=M
-	STzjMdmmHN8FZLvI3HpEyGoESf9f5hFNIFYlVtEcbStaEfASrlWIsnuk7GkfVGx7
-	6sCm2K3yAYkCGZczmNziaFtSg+ME/uPenyvW1tJyIgWGMGPMsjWAwzUYATRIBD5N
-	Ar8F7zXkeUKezTtVx0MNOt1cgJ8Hhx5rKzt4++YJK8lgh4vZ1B64a0WFfEtwvvOV
-	fO9KPIn+vf33pWvi/pqYy+El8/u4CBhoRNT5oJZONnpyBhnj1Qm8G31Wol5dUpVm
-	NGffukViW7E+qlIA2eO/JNFjEKEjGVYcgyUFdBIrDJGi/wck61AbKzlC7gnlDqwB
-	W6XCF4N8h10UAtjHkZ94g==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796174997; x=1796261397; bh=J
-	oDrXMrkSZEBISeKreTVMpcVC257zvO7jGE9VkEp+GM=; b=eCr0IxYCt1cC3BwC0
-	ypcIwyv1eH5A4FhExxNLjpCAfuuopuH2rE6Q8jkg+OzSQVKBF31omSk3bYrT9pHx
-	UntD9NHxu5xTJHSAgkJzMQAi82vd44RilEPc2XA5uEYPVpJABsr9Kxc3Y8jeglzM
-	dFnAN98GochoJwzofcn9qgzVL8F2LMu+A2OatQ0md/8GF09pIPqQbLZO5lUGSXKi
-	Sb5tG+vNFs7Lcg5FjrsaIohWbZO+klPuOBLSz4IYr0LgPgZy9dNrjhesJTa968Fy
-	lxac+KGnGqT2+BU+e1rHapsDk8LFnMSaHQoAEubhHwFL2N5yZF0smImb1Xt/qBq+
-	bI3lA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796174997; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:1l3uGHBJLaUcW3ThMHKShtWMflPnnznjIVwZyY3+tZhKb3s
-	aUlceyc2a1/58AKxWQf12ZWlylCgG6htIEFdwaNX5O7EUJEiKTlPPNV91cLdpmfX
-	098BDxJAZLHHQUp+pujUNUIZZka335kfaKkyE4pYrYNCqmCVpuIeDvRWskMct0GS
-	eU+OW5SO/KUEdmBqgnxnTYmnPfN8cH4K7okLxqaqBqaOh104sUenD4a8UO+K/T44
-	WdoQZpqx8/C0txO8kat+TZFR3bvFF/OdMgS8P7LNnCrCT1lTe17lb1oPEcrUITTv
-	1HDfR296uFHZNuBQHcUJbNeJRRdzYSEO5YqaQCQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:sVxkQMdpy2UhkH9kJaQAdbjKmfyB8nPTgQt9P18KWJ8=:Iy+qGjkuajrJNpCa6kE+8LuqTyxeV9f7zjrdo73PWzQ=;
-X-ME-Sender: <xms:lHQPa60Fy8bA7boxsjRYncwai5Y3LVFB7NrmK24QgbtnHlFhIR0JuQ>
-    <xme:lHQPa3H278GENkXVSF7UCGrKJrvh2YDjg1IfREqB4kPkGhVFLN854CeBfQlrPXZvN
-    yQfjXuTpsdxhI4orMHtfV8h6Op_sMquG_wD7p40zkMuDlpLSjzNL6og>
-X-ME-Received: <xmr:lHQPa5gCAIGZhtys3fEBUJnsFSnkZbI39ggYukjXJ_PgA6Ra5LsIURXuQ72g7Z2x>
-X-ME-Proxy-Cause: dmFkZTFwkZs3bSlZ7RKltHGH7Zm2vqjwQocy+/1Z9/jwsyQsRsqwvaa1z0I00ZW1mepE/i
-    DMVz42oPAf0FY6RDt0D0B4gOP4G787xiO4XCyIdcEB3bNO0S6yLJFlfjaSw9TgjeY2LA2s
-    wiNJvFH4Tzn7W7c3jhfxJS6krKdBa1C9251fTP6gwP77bxNDpZ0HJj99wtV+x/2lE9TDox
-    P4yk+4suPBojgNcibowGTcDWH5w+VNw+wUE5/dzhcyFb9Z+UNH5mar8d7tPDGeEM5Y5Cfk
-    aKF5fjRJWsuTIkc7v1Ru59ri9Pu1n1aaocshlPi3oTDivP9RPfmiOyAP3qNjuwnM4xi1UB
-    hcfdS3H5p7XzVwgf7MWs9f0AJ7b8Dbw7GVGJxqZpQekjdSxmtK7DvDsfMxuPcYzcO6ToFC
-    onJqV0V5yEU/iP/D1iwXzFMp2E75U9TgV3P996ZgO3lLxr+uoZyarf+H3P6HRBP7jQTWb9
-    UY719Vfdy8OCXozVWAAiEFjMrFqWCAHmPUBf1q1H3gsk9dCyv3/AGCs1UEa5PopYn8bxHj
-    IN74Ijy2qPhjfVUNQxZ7syUG6Az1q2axkRoiLEmiYyCMlcaliUZMk9DJHzxfZz8rmgsdgq
-    GGM5p1gDYp1eqqWSMK9JTi8rzjc5G6AuAVnovs4P4oU0tcdCricNdigQ4/kw
-X-ME-Proxy: <xmx:lHQPa6CoLQRptBwpHQ0lcHTbcAh4Y1hxQmmJ16CCDWUezjTkMH8yPw>
-    <xmx:lHQPa7TcM4OUw5YLSVg8ztAsnqkz0-4gBC9gv4knsSSLlr7cTiFG2w>
-    <xmx:lHQPa_WQAjbCe9_rdzna_0ilArztjQwTmZvw5gonXv5bzFFsy69vIg>
-    <xmx:lHQPa0erTextLwJsZOLCwi62mt2332MC6qPGHziAbVq8P9Asx8jHNw>
-    <xmx:lXQPa65EEmG1ZkHLxsXJtu26gJs3wgkG1sJvLLXJ7PyKTE0i9SX67-Wi>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 20:29:56 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: linkinjeon@kernel.org
-Cc: senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	gael.blivet@gmail.com,
-	linux-cifs@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] ksmbd: delete only the stream whose handle has delete-on-close
-Date: Tue,  1 Dec 2026 19:29:41 -0600
-Message-ID: <20261202012941.2332340-3-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202012941.2332340-1-icb@fastmail.org>
-References: <20261202012941.2332340-1-icb@fastmail.org>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Pc/mJKO4
+Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NV2PN389392;
+	Tue, 1 Dec 2026 17:36:26 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=LSlXtPPq6bp
+	3lZC0DfwFSkZxRJAlJquEu0dwJ78AYPk=; b=Pc/mJKO4VML7/VQnJA0nVfraj8l
+	mvEAxwZgaxPerCKjbpGvV5p3JmpqvgACrk96mXekd20u29Wb5YTkKUbGGh/cne9z
+	/OwvQR2rChnZI/HJaan66X+pKr6b2bBYphfj3jVwBooGGZJBsrjUQsR9+SxIbY19
+	qzsMbg2qg4o40d50TrZcchk1pkcTz4nW4ko6ViJ+32d3vVjz7MkODr8R27a15BMi
+	4Lhkqlj2hTnWlcjVf0yKFZFyR4RkEElZl8eL/SJ9tqjCEjJmq7RUUjdbxSNqWsyt
+	owEJOpak/2q7vBR+dAq8Gb6mdBFzdwe6A9QDn6ZGkKjcUNr2/czy1zorFxA==
+Received: from mail.thefacebook.com ([163.114.134.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j9x5bwt1x-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Tue, 01 Dec 2026 17:36:26 -0800 (PST)
+Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
+ (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 2 Dec
+ 2026 01:36:25 +0000
+Date: Tue, 1 Dec 2026 17:36:24 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: <jrmmhm.kernel@eldare.de>
+CC: Stefano Garzarella <sgarzare@redhat.com>,
+        "David S. Miller"
+	<davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Willem de Bruijn
+	<willemb@google.com>,
+        Simon Horman <horms@kernel.org>,
+        "Michael S. Tsirkin"
+	<mst@redhat.com>,
+        Alexei Starovoitov <ast@kernel.org>, Michal Luczaj
+	<mhal@rbox.co>,
+        <linux-kernel@vger.kernel.org>, <virtualization@lists.linux.dev>,
+        <netdev@vger.kernel.org>, <bpf@vger.kernel.org>,
+        Sashiko <sashiko-bot@kernel.org>, <stable@vger.kernel.org>
+Subject: Re: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data
+ to read
+Message-ID: <aw92GP5n9ydBzM8x@devvm29614.prn0.facebook.com>
+References: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -130,439 +87,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
+X-Proofpoint-GUID: BVz87zRfKgU_8EECDsViNBES0LmYRy_E
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAwNiBTYWx0ZWRfX8WtE/MDAgSJf
+ MOJQJ1ZtK4rmpXRqNAP85N2TS50svdyc8pSLo15/C2dJQjFcNQamS4YChvKkwjAESqBYd/8XjIV
+ oGcttDHhi67YOlzEyFc0NKWDvueUsD8=
+X-Proofpoint-ORIG-GUID: BVz87zRfKgU_8EECDsViNBES0LmYRy_E
+X-Authority-Analysis: v=2.4 cv=U9sHnuru c=1 sm=1 tr=0 ts=6b0f761a cx=c_pps
+ a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22 a=VwQbUJbxAAAA:8
+ a=VabnemYjAAAA:8 a=8JYbACKAH1ird3OfTwoA:9 a=CjuIK1q_8ugA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAwNiBTYWx0ZWRfX1e7QuzdcIs3/
+ SsEAQ10CRFPEG4wwQ1Z/IOWV+WjnFIC6c5Bp4fg+ZKeMwXr+MQaItNEI+0uLa4N/WkEvyyIiUe4
+ dft5jbnAmEuz5YPcPvaUmT26MgeUpIR657mXGnIO0WrDbW3fiZ56YDKtIvm9MHnZCEMnJFJxlFn
+ bomsWJpPLPz2L95ex6VPAWCVRe4J+5Mm9L7Po4l/O1xRsHcWwUJMliYKSK0GdDGXfRuXrxAvm96
+ xp9gKnSjU40azAxvJhDlhzSlK9+9JvSFy1bTfYVwH+wOBUP18/Pucn0IulRE7gKXCurnOABciwb
+ 43QnY0A4y0hT5QMcwQlXdpC/rsPtmDEoZKm8tZtjEr6kqiycd6CAsLhJha9RANQnDWNMxGwBuLU
+ dUH6UC4iMi5cN7KjJjsLdoI5QEQPdtQ1wJwiW5/gjGSs9qaSwAqKfWWG1aM2U3uFymzrkpgAA+y
+ 3zSgFdeTNHs3d3T8g0w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_05,2026-12-01_01,2025-10-01_01
 
-A delete-on-close open of a named stream sets a flag on the inode
-instead of on the handle. The next stream handle of the file to close
-takes the flag and deletes its own stream. So when another stream
-handle of the file closes first, that other stream is deleted, and the
-stream that was opened with delete-on-close is kept.
+On Tue, Dec 01, 2026 at 09:32:33AM +0100, Jerome Mohm via B4 Relay wrote:
+> From: Jerome Mohm <jrmmhm.kernel@eldare.de>
+> 
+> A blocking recv() on a vsock socket in a sockmap can keep sleeping
+> after its data has become readable, until its timeout or a signal.
+> 
+> vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
+> cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
+> __vsock_recvmsg(), which waits for transport data and never looks at
+> ingress_msg, where a verdict program puts the data. This happens when
+> the socket is the target of an egress redirect and its peer does not
+> read: the socket's own data queues behind the redirected skbs.
+> 
+> Do not count ingress_skb (tcp_bpf does not either), so the reader
+> stays in vsock_msg_wait_data() until the backlog has moved the data to
+> ingress_msg. Before the prerequisite named in the stable tag that wait
+> held the socket lock, so this must not be backported without it.
+> 
+> One behaviour change, read in the code and not run: a stream read of
+> at least the buffer size with MSG_WAITALL (or with SO_RCVLOWAT that
+> high) got -ENOMEM at once while skbs sat only in ingress_skb. It now
+> waits for data, as it already does when ingress_skb is empty.
+> 
+> Found by the netdev Sashiko review of an earlier patch to this file.
+> A way to trigger it, an egress redirect to a socket whose peer does
+> not read, was found with the help of Anthropic's Claude. Reproduced on
+> an unmodified kernel in a VM over vsock loopback, with stream and
+> seqpacket sockets: the reader got -EAGAIN when its SO_RCVTIMEO ran out
+> with its data queued. With the fix it gets the data. The vsock
+> vmtest.sh single-VM tests and the BPF sockmap_basic, sockmap_listen
+> and sockmap_redir tests pass but do not reach this case. I did not run
+> this case over the virtio transport and did not test a tree without
+> that prerequisite.
+> 
+> Fixes: 634f1a7110b4 ("vsock: support sockmap")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/netdev/179123556339.434549.8635789838298158117@kernel.org/
+> Cc: stable@vger.kernel.org # cfd56c8720f8: vsock/bpf: release sock lock while waiting for data in recvmsg
+> Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
+> ---
+> The review named an ingress redirect as the way into ingress_skb. For
+> vsock that returns SK_DROP since commit 9c5bd93edf7b ("bpf, sockmap:
+> SK_DROP on attempted redirects of unsupported af_vsock"); hence the
+> egress redirect above.
+> 
+> Also run: with skbs in ingress_skb the read still ends on timeout,
+> signal, shutdown and socket error. The test programs are available
+> on request.
+> ---
+>  net/vmw_vsock/vsock_bpf.c | 1 -
+>  1 file changed, 1 deletion(-)
+> 
+> diff --git a/net/vmw_vsock/vsock_bpf.c b/net/vmw_vsock/vsock_bpf.c
+> index 41307759da99..c1bc4ed04680 100644
+> --- a/net/vmw_vsock/vsock_bpf.c
+> +++ b/net/vmw_vsock/vsock_bpf.c
+> @@ -14,7 +14,6 @@
+>  
+>  #define vsock_sk_has_data(__sk, __psock)				\
+>  		({	!skb_queue_empty(&(__sk)->sk_receive_queue) ||	\
+> -			!skb_queue_empty(&(__psock)->ingress_skb) ||	\
+>  			!list_empty(&(__psock)->ingress_msg);		\
+>  		})
+>  
+> 
+> ---
+> base-commit: 656683f2e292a8ab28b1863a9a8aa0f9417b58a5
+> change-id: 20261201-kup7-ingress-skb-send-2a76d115d76b
+> 
+> Best regards,
+> --  
+> Jerome Mohm <jrmmhm.kernel@eldare.de>
 
-The stream is removed with the credentials of the closing handle. A
-user who cannot write the file can open one stream with delete-on-close
-and make another user's handle delete a different stream on close.
+I remember modeling this after unix (and I think udp?) which seems to
+still use ingress_skb too. I wonder if the issue exists there too?
 
-A stream that is marked for deletion, by delete-on-close or by
-FileDispositionInformation, is also removed as soon as the handle that
-marked it closes, while other handles of the stream are still open. A
-READ on such a handle then fails with STATUS_FILE_CLOSED.
+Anyway, definitely not right for vsock. Thanks for the fix!
 
-Keep the deletion mark on the stream object that all handles of the
-stream share, as MS-FSA does. Remove the stream when its last handle
-closes, with the credentials of the handle that marked it last.
-
-Deleting a stream never removes the file, so delete-on-close of a
-stream no longer makes a new delete-on-close open close the
-disconnected durable handles of the file.
-
-Fixes: f44158485826 ("cifsd: add file operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ian Bridges <icb@fastmail.org>
----
- fs/smb/server/smb2pdu.c   |  30 ++++++--
- fs/smb/server/vfs_cache.c | 157 ++++++++++++++++++++++++--------------
- fs/smb/server/vfs_cache.h |  22 +++++-
- 3 files changed, 140 insertions(+), 69 deletions(-)
-
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 681036019537..3dc16476c399 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -4571,7 +4571,7 @@ int smb2_open(struct ksmbd_work *work)
- 	char *stream_name = NULL;
- 	bool file_present = false, created = false, already_permitted = false;
- 	bool app_instance_id_checked = false, app_instance_closed;
--	bool stream_created = false, overwrite = false;
-+	bool stream_created = false, overwrite = false, stream_locked = false;
- 	int share_ret, need_truncate = 0;
- 	u64 time, alloc_size = 0;
- 	umode_t posix_mode = 0;
-@@ -5374,6 +5374,14 @@ int smb2_open(struct ksmbd_work *work)
- 		char *xattr_name = NULL;
- 		ssize_t xattr_size = 0;
- 
-+		/*
-+		 * Hold m_stream_sem from the lookup of the stream until fp has
-+		 * passed the delete-pending check below. The final close of a
-+		 * stream handle takes it for writing, so this open sees either
-+		 * the stream with its deletion mark or no stream at all.
-+		 */
-+		down_read(&fp->f_ci->m_stream_sem);
-+		stream_locked = true;
- 		rc = smb2_set_stream_name_xattr(&path,
- 						fp,
- 						stream_name,
-@@ -5422,10 +5430,14 @@ int smb2_open(struct ksmbd_work *work)
- 	up_write(&fp->f_ci->m_lock);
- 
- 	/* Check delete pending among previous fp before oplock break */
--	if (ksmbd_inode_pending_delete(fp)) {
-+	if (ksmbd_fd_is_delete_pending(fp)) {
- 		rc = -EBUSY;
- 		goto err_out;
- 	}
-+	if (stream_locked) {
-+		up_read(&fp->f_ci->m_stream_sem);
-+		stream_locked = false;
-+	}
- 
- 	if (!stream_name && daccess & FILE_DELETE_LE &&
- 	    ksmbd_has_stream_without_delete_share(fp)) {
-@@ -5874,6 +5886,8 @@ int smb2_open(struct ksmbd_work *work)
- 	ksmbd_revert_fsids(work);
- 
- err_out2:
-+	if (stream_locked)
-+		up_read(&fp->f_ci->m_stream_sem);
- 	if (!rc) {
- 		if (!dh_info.replay) {
- 			smb2_complete_request_open(work);
-@@ -7446,7 +7460,7 @@ static int get_file_standard_info(struct smb2_query_info_rsp *rsp,
- 		return ret;
- 
- 	sinfo = (struct smb2_file_standard_info *)rsp->Buffer;
--	delete_pending = ksmbd_inode_pending_delete(fp);
-+	delete_pending = ksmbd_fd_is_delete_pending(fp);
- 
- 	if (ksmbd_stream_fd(fp) == false) {
- 		sinfo->AllocationSize = cpu_to_le64(fp->allocation_size);
-@@ -7457,7 +7471,9 @@ static int get_file_standard_info(struct smb2_query_info_rsp *rsp,
- 		sinfo->AllocationSize = cpu_to_le64((u64)seof);
- 		sinfo->EndOfFile = cpu_to_le64((u64)seof);
- 	}
--	sinfo->NumberOfLinks = cpu_to_le32(get_nlink(&stat) - delete_pending);
-+	/* For a stream handle, only its own delete pending lowers the count */
-+	sinfo->NumberOfLinks = cpu_to_le32(get_nlink(&stat) -
-+					   ksmbd_inode_pending_delete(fp));
- 	sinfo->DeletePending = delete_pending;
- 	sinfo->Directory = S_ISDIR(stat.mode) ? 1 : 0;
- 	rsp->OutputBufferLength =
-@@ -7517,7 +7533,7 @@ static int get_file_all_info(struct ksmbd_work *work,
- 	}
- 
- 	ksmbd_debug(SMB, "filename = %s\n", filename);
--	delete_pending = ksmbd_inode_pending_delete(fp);
-+	delete_pending = ksmbd_fd_is_delete_pending(fp);
- 	file_info = (struct smb2_file_all_info *)rsp->Buffer;
- 
- 	file_info->CreationTime = cpu_to_le64(fp->create_time);
-@@ -7537,8 +7553,10 @@ static int get_file_all_info(struct ksmbd_work *work,
- 		file_info->AllocationSize = cpu_to_le64((u64)seof);
- 		file_info->EndOfFile = cpu_to_le64((u64)seof);
- 	}
-+	/* For a stream handle, only its own delete pending lowers the count */
- 	file_info->NumberOfLinks =
--			cpu_to_le32(get_nlink(&stat) - delete_pending);
-+			cpu_to_le32(get_nlink(&stat) -
-+				    ksmbd_inode_pending_delete(fp));
- 	file_info->DeletePending = delete_pending;
- 	file_info->Directory = S_ISDIR(stat.mode) ? 1 : 0;
- 	file_info->Pad2 = 0;
-diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
-index 4456d34190cb..b35722f0e9ff 100644
---- a/fs/smb/server/vfs_cache.c
-+++ b/fs/smb/server/vfs_cache.c
-@@ -31,7 +31,6 @@
- 
- #define S_DEL_PENDING			1
- #define S_DEL_ON_CLS			2
--#define S_DEL_ON_CLS_STREAM		8
- 
- static unsigned int inode_hash_mask __read_mostly;
- static unsigned int inode_hash_shift __read_mostly;
-@@ -444,6 +443,28 @@ int ksmbd_stream_get(struct ksmbd_file *fp, char *name, ssize_t size)
- 	return 0;
- }
- 
-+/* Called with m_lock held for writing. */
-+static void ksmbd_stream_set_deleted(struct ksmbd_file *fp, bool deleted)
-+{
-+	struct stream *st = fp->stream;
-+
-+	if (st->del_cred) {
-+		put_cred(st->del_cred);
-+		path_put(&st->del_path);
-+		st->del_cred = NULL;
-+	}
-+	st->deleted = deleted;
-+	/*
-+	 * The deletion runs with the rights and through the mount of the
-+	 * handle that asked for it.
-+	 */
-+	if (deleted) {
-+		st->del_cred = get_cred(fp->filp->f_cred);
-+		st->del_path = fp->filp->f_path;
-+		path_get(&st->del_path);
-+	}
-+}
-+
- /* Drop the reference of fp on its stream object. */
- static void ksmbd_stream_put(struct ksmbd_file *fp)
- {
-@@ -451,14 +472,36 @@ static void ksmbd_stream_put(struct ksmbd_file *fp)
- 	struct stream *st = fp->stream;
- 	bool last;
- 
-+	down_write(&ci->m_stream_sem);
- 	down_write(&ci->m_lock);
-+	/* Closing a delete-on-close handle marks the stream deleted. */
-+	if (fp->stream_del_on_close)
-+		ksmbd_stream_set_deleted(fp, true);
- 	last = refcount_dec_and_test(&st->refs);
- 	if (last)
- 		list_del(&st->entry);
- 	up_write(&ci->m_lock);
- 	fp->stream = NULL;
- 
-+	/* The last reference removes a marked stream. */
-+	if (last && st->deleted) {
-+		const struct cred *saved_cred;
-+		int err;
-+
-+		saved_cred = override_creds(st->del_cred);
-+		err = ksmbd_vfs_remove_xattr(mnt_idmap(st->del_path.mnt),
-+					     &st->del_path, st->name, true);
-+		revert_creds(saved_cred);
-+		if (err)
-+			pr_err("remove xattr failed : %s\n", st->name);
-+	}
-+	up_write(&ci->m_stream_sem);
-+
- 	if (last) {
-+		if (st->del_cred) {
-+			put_cred(st->del_cred);
-+			path_put(&st->del_path);
-+		}
- 		kfree(st->name);
- 		kfree(st);
- 	}
-@@ -482,6 +525,21 @@ bool ksmbd_inode_pending_delete(struct ksmbd_file *fp)
- 	return ret;
- }
- 
-+/* The file, or for a stream handle the stream, is marked for deletion. */
-+bool ksmbd_fd_is_delete_pending(struct ksmbd_file *fp)
-+{
-+	struct ksmbd_inode *ci = fp->f_ci;
-+	bool ret;
-+
-+	down_read(&ci->m_lock);
-+	ret = ci->m_flags & S_DEL_PENDING;
-+	if (!ret && ksmbd_stream_fd(fp))
-+		ret = fp->stream->deleted;
-+	up_read(&ci->m_lock);
-+
-+	return ret;
-+}
-+
- void ksmbd_set_inode_pending_delete(struct ksmbd_file *fp)
- {
- 	struct ksmbd_inode *ci = fp->f_ci;
-@@ -537,11 +595,18 @@ void ksmbd_fd_set_delete_on_close(struct ksmbd_file *fp,
- {
- 	struct ksmbd_inode *ci = fp->f_ci;
- 
-+	if (ksmbd_stream_fd(fp)) {
-+		/*
-+		 * Set only by the initial CREATE and read only at final close.
-+		 * The opener holds a reference, so the read cannot race with
-+		 * this write.
-+		 */
-+		fp->stream_del_on_close = true;
-+		return;
-+	}
-+
- 	down_write(&ci->m_lock);
--	if (ksmbd_stream_fd(fp))
--		ci->m_flags |= S_DEL_ON_CLS_STREAM;
--	else
--		ci->m_flags |= S_DEL_ON_CLS;
-+	ci->m_flags |= S_DEL_ON_CLS;
- 	up_write(&ci->m_lock);
- }
- 
-@@ -551,32 +616,42 @@ void ksmbd_fd_set_delete_on_close(struct ksmbd_file *fp,
-  * deleting a single alternate data stream (e.g. AFP_AfpInfo) deletes
-  * the entire file's data along with it.
-  *
-- * This is tracked on fp itself (stream_del_pending), not the shared
-- * ksmbd_inode: the inode-wide S_DEL_ON_CLS_STREAM flag used by
-- * ksmbd_fd_set_delete_on_close() can't record *which* stream should be
-- * deleted, so if a different stream handle on the same file closed
-- * first, it would delete the wrong stream.
-+ * The mark is kept on the stream object, see struct stream.
-  */
- void ksmbd_fd_set_delete_pending(struct ksmbd_file *fp)
- {
--	if (ksmbd_stream_fd(fp)) {
--		spin_lock(&fp->f_lock);
--		fp->stream_del_pending = true;
--		spin_unlock(&fp->f_lock);
--	} else {
-+	struct ksmbd_inode *ci = fp->f_ci;
-+
-+	if (!ksmbd_stream_fd(fp)) {
- 		ksmbd_set_inode_pending_delete(fp);
-+		return;
- 	}
-+
-+	spin_lock(&fp->f_lock);
-+	fp->stream_del_pending = true;
-+	spin_unlock(&fp->f_lock);
-+
-+	down_write(&ci->m_lock);
-+	ksmbd_stream_set_deleted(fp, true);
-+	up_write(&ci->m_lock);
- }
- 
- void ksmbd_fd_clear_delete_pending(struct ksmbd_file *fp)
- {
--	if (ksmbd_stream_fd(fp)) {
--		spin_lock(&fp->f_lock);
--		fp->stream_del_pending = false;
--		spin_unlock(&fp->f_lock);
--	} else {
-+	struct ksmbd_inode *ci = fp->f_ci;
-+
-+	if (!ksmbd_stream_fd(fp)) {
- 		ksmbd_clear_inode_pending_delete(fp);
-+		return;
- 	}
-+
-+	spin_lock(&fp->f_lock);
-+	fp->stream_del_pending = false;
-+	spin_unlock(&fp->f_lock);
-+
-+	down_write(&ci->m_lock);
-+	ksmbd_stream_set_deleted(fp, false);
-+	up_write(&ci->m_lock);
- }
- 
- static void ksmbd_inode_hash(struct ksmbd_inode *ci)
-@@ -605,6 +680,7 @@ static int ksmbd_inode_init(struct ksmbd_inode *ci, struct ksmbd_file *fp)
- 	INIT_LIST_HEAD(&ci->m_op_list);
- 	INIT_LIST_HEAD(&ci->m_streams);
- 	init_rwsem(&ci->m_lock);
-+	init_rwsem(&ci->m_stream_sem);
- 	ci->m_de = fp->filp->f_path.dentry;
- 	return 0;
- }
-@@ -687,49 +763,12 @@ void ksmbd_release_inode_hash(void)
- static void __ksmbd_inode_close(struct ksmbd_file *fp)
- {
- 	struct ksmbd_inode *ci = fp->f_ci;
--	int err;
- 	struct file *filp;
- 
- 	filp = fp->filp;
- 
--	if (ksmbd_stream_fd(fp)) {
--		bool remove_stream_xattr = false;
--
--		down_write(&ci->m_lock);
--		if (ci->m_flags & S_DEL_ON_CLS_STREAM) {
--			ci->m_flags &= ~S_DEL_ON_CLS_STREAM;
--			remove_stream_xattr = true;
--		}
--		up_write(&ci->m_lock);
--
--		/*
--		 * Per-handle delete-pending from ksmbd_fd_set_delete_pending()
--		 * (FileDispositionInformation on this stream) -- separate from
--		 * the inode-wide flag above, which only ever meant "some
--		 * stream on this file" with no way to say which one.
--		 */
--		spin_lock(&fp->f_lock);
--		if (fp->stream_del_pending) {
--			fp->stream_del_pending = false;
--			remove_stream_xattr = true;
--		}
--		spin_unlock(&fp->f_lock);
--
--		if (remove_stream_xattr) {
--			const struct cred *saved_cred;
--
--			saved_cred = override_creds(filp->f_cred);
--			err = ksmbd_vfs_remove_xattr(file_mnt_idmap(filp),
--						     &filp->f_path,
--						     fp->stream->name,
--						     true);
--			revert_creds(saved_cred);
--			if (err)
--				pr_err("remove xattr failed : %s\n",
--				       fp->stream->name);
--		}
-+	if (ksmbd_stream_fd(fp))
- 		ksmbd_stream_put(fp);
--	}
- 
- 	down_write(&ci->m_lock);
- 	/* Promote S_DEL_ON_CLS to S_DEL_PENDING when close */
-@@ -1073,7 +1112,7 @@ bool ksmbd_close_disconnected_durable_delete_on_close(struct dentry *dentry)
- 		return false;
- 
- 	down_write(&ci->m_lock);
--	if (ci->m_flags & (S_DEL_ON_CLS | S_DEL_ON_CLS_STREAM | S_DEL_PENDING)) {
-+	if (ci->m_flags & (S_DEL_ON_CLS | S_DEL_PENDING)) {
- 		list_for_each_entry_safe(fp, tmp, &ci->m_fp_list, node) {
- 			if (fp->conn || !fp->is_durable ||
- 			    fp->f_state != FP_INITED)
-diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
-index 592edf89b043..149bda130e43 100644
---- a/fs/smb/server/vfs_cache.h
-+++ b/fs/smb/server/vfs_cache.h
-@@ -74,6 +74,16 @@ struct stream {
- 	/* The xattr name of the stream, and its length with the NUL */
- 	char			*name;
- 	ssize_t			size;
-+	/*
-+	 * The deletion mark (MS-FSA Stream.IsDeleted). Setting or clearing it
-+	 * through one handle holds for all of them, no new open of the stream
-+	 * is allowed while it is set, and the stream is removed when its last
-+	 * handle closes.
-+	 */
-+	bool			deleted;
-+	/* Credentials and path of the handle that marked the stream last */
-+	const struct cred	*del_cred;
-+	struct path		del_path;
- };
- 
- struct ksmbd_inode {
-@@ -89,6 +99,8 @@ struct ksmbd_inode {
- 	struct list_head		m_op_list;
- 	/* Named streams with open handles, struct stream */
- 	struct list_head		m_streams;
-+	/* Orders stream opens against stream removal, see smb2_open() */
-+	struct rw_semaphore		m_stream_sem;
- 	struct oplock_info		*m_opinfo;
- 	__le32				m_fattr;
- };
-@@ -158,12 +170,13 @@ struct ksmbd_file {
- 	struct list_head		blocked_works;
- 	struct list_head		lock_list;
- 	/*
--	 * Per-handle FileDispositionInformation delete-pending state for a
--	 * stream handle -- separate from ksmbd_inode's inode-wide m_flags,
--	 * which have no way to record which stream on a multi-stream file
--	 * was actually marked for deletion. See ksmbd_fd_set_delete_pending().
-+	 * FileDispositionInformation set through this stream handle. The
-+	 * deletion follows the mark on the stream object. This flag is only
-+	 * read through ksmbd_inode_pending_delete(), for a durable reconnect
-+	 * and for the link count in query info.
- 	 */
- 	bool				stream_del_pending;
-+	bool				stream_del_on_close;
- 
- 	unsigned int			durable_timeout;
- 	unsigned int			durable_scavenger_timeout;
-@@ -283,6 +296,7 @@ enum KSMBD_INODE_STATUS {
- 
- int ksmbd_query_inode_status(struct dentry *dentry);
- bool ksmbd_inode_pending_delete(struct ksmbd_file *fp);
-+bool ksmbd_fd_is_delete_pending(struct ksmbd_file *fp);
- void ksmbd_set_inode_pending_delete(struct ksmbd_file *fp);
- void ksmbd_clear_inode_pending_delete(struct ksmbd_file *fp);
- void ksmbd_fd_set_delete_on_close(struct ksmbd_file *fp,
--- 
-2.47.3
-
+Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
