@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219344;
-	b=XFTUKZ0RVfh2ay4nuUVXXWTCjv/pFXDehzD4lWViYeKIwThFmhEhCmajWnfPDJpdVVYt
-	 CSyvA89ip9xpsrPGn9MINWVt4ch7CNQ7mpnLxPrQMAQCO5f51XN/3pe+9QtMVjt9+gfKX
-	 365jZmtP/Gx0xdTZgjjpee9qJbsQQd9e8OYRNDOYtrWL7VqaoMWRfNceNfJ2epAPG2edz
-	 LE05bk86huLbSjN9Ief0f0ZseZWiIjwJ3XcrSBP3LnOuPf4qMcJOZiRj//PJnSVzGO99N
-	 K5LtA+IQZER9UhaQ+jqFE0j9wjURaDhIsF7Wm2VgEEeR0fc6RTimTuaS6qrlg5AecHA==
+	t=1796219350;
+	b=r2SZ4E0QQDPR8JPPRTdPc0P6Rhs8+/vdoEQRY4owoucLQw9m2nS2wBXn5oEMojt0kXlC
+	 F8fZpM9Po/puhJyXRaUaQLInSrTxitQPe0/j4QTqmkseO6KxbM4QvltW2y+ySzPO3/jbR
+	 HS60Ar/3q9t+1k1unQHARCGILDliZV+nhuCvNixfMyE5rrVYKNV7nWlU0D6ChCG1ZNjGX
+	 ZmAa7w65eYNnoih1pCBgXYGSeF+76JwWz06EC6tXY1ZbULg82HGTXMcWrhpeCCeATBSjD
+	 T5bZzlxi/hQT3bKSO4tJTTHIHBh28dj8K6ZP/QSkETaGsftGvQYpCupTNcjS3PcFDtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219350;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=A/yG4RK6XDfqdnrtGyNd8O3h/7/nXx4Y4uuFtAkDSrM=;
-	b=C7daTSB6yb7jSf8ULBXW8v1Zk/AAT9txOYb1VeqJ2aHJwKdf24kyZ3DlCD4sDbXkYAeI
-	 AESSanLIV9CrjiRPtwFim+0KSnvHtSb9oz/nnHXJZq6u0hwxulsBv8pf7D4EyFl2EuwHB
-	 gRYU+O8PjmVkJGlb0z8hpyYxTtgr4eDnSecIAdV6URB0oyl4VtFuK6tU6/3LZ6RyhpyHa
-	 831hCas+Q0uz077d9InUZoXUD0qsk6ssglyDS6PV0os5krwRpcPVQz0m4a45Q/kbs0kmh
-	 G9Jg6UYq4ZysEZxfed3q1iVzgR/BolhacElmM9nC5ei0/ZZaazmYV4IeHXPlF5rkjPw==
+	bh=4IR0NqVwWaLhv+eLMfsAdJEDWUt9ieldr7TahBVP/Hg=;
+	b=GjEWoEpRnr9ppFnBGnvAyvgRyUVaw3iXs6x1D+/vfUJgoPcT3Ya/kxTrbs+AxaOxy5zo
+	 qqTEckPqWtj4dhTj5ApUde6BDIw7jA4oH22+fYr/Lv0wA569mL9NDkirxXC+cMlqDcxuq
+	 llkNcIGawXutOrEbF7fZnywvvcQKNcRZc6nVQLX3oDd/SBX51QiTN1M8aIibUmrEIrinb
+	 G0gqmUEB5tlVk+LHYEQIq1zEh0XP3jiCy3p13yxr7lJCldqsfY7wSnZ+oVDZ2WmUGcogx
+	 0eaEb8RDbWiJePD3lpXpv+lzo6sjclf/aGYoMT3BNLsfzKFom9BMb18rLiCvJpR/xXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=od43RzqL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLhnP3Jf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDB3606A31A;
-	Wed,  2 Dec 2026 13:49:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C56A1606A322;
+	Wed,  2 Dec 2026 13:49:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=od43RzqL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CEA41F00899;
-	Wed,  2 Dec 2026 13:49:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLhnP3Jf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8EF01F0089B;
+	Wed,  2 Dec 2026 13:49:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219343;
-	bh=A/yG4RK6XDfqdnrtGyNd8O3h/7/nXx4Y4uuFtAkDSrM=;
+	s=k20260515; t=1796219350;
+	bh=4IR0NqVwWaLhv+eLMfsAdJEDWUt9ieldr7TahBVP/Hg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=od43RzqLg4Megsq+L+xAviG8tGzgCbaOxq60XyhX7Et0L7U+2w3x7LKvyYKBSqshf
-	 IHdZYaLhptsNHPNssJcBTttcRGbBRwAr2Jr7MBVlNhCVlCyUoH6WHamxFL3Z/F6LXU
-	 7+Vj+pAEskgPzn3ytPiMio6HhpH55AA/kebnktJ8zKMOQOOJUgCoGZ4Cc4U30YIX2a
-	 qIi0ybHJZ28HShZ9t83NvXCrq1c20OAgGmMQqeRn0vVeAl1PW0gSjWuGPNmV/WJurh
-	 SmA8Cv1ysh48kfTYAELof5FtsF+ln4Mc+2+djRIiMHzr7E3BHDPULcK5fvNKcvG4TI
-	 viLxihwDov/yw==
+	b=BLhnP3JfddNwo1JIuTnflw6n3FT2LBEzzyFoo4IrrFBKBi6nhGAhPrlaZYpX7RCp1
+	 eWnyyrUCy2SUg8L3QdGgMR7VgkshW+CkCnYtjs+veABcNKUEUwNIpc+6ZCrMqnAYt6
+	 23U0u40cnVvs+HKCmz44a8YYHg/bmdHN/EB172dqqi1x46L88jFrGrCU3QRjO9u2F9
+	 VoYy1DLJWSezAvZuGlryR7LZkAr3vLRIePgpxDs1TiQqQRalqJ/h30CkH9+rWtje+f
+	 qUCl4dszyZ3y5BmiQ0cGzi154bP8gumMxyXR30Rbqx7DpLt80N3Tdhx4+/8h6wEv5t
+	 Wb4wCJk0wORbg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	andrealmeid@igalia.com,
-	dave@stgolabs.net,
-	dvhart@infradead.org,
-	linux-kernel@vger.kernel.org,
-	mason@kernel.org,
-	mingo@redhat.com,
-	paulmck@kernel.org,
-	peterz@infradead.org,
-	tglx@kernel.org,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	horms@kernel.org,
+	jhs@mojatatu.com,
+	kuba@kernel.org,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	toke@toke.dk,
+	victor@mojatatu.com,
 	Artem Dinaburg <artem@trailofbits.com>
-Subject: Re: [PATCH 6.18.y] futex: Fix private hash use-after-free on resize
-Date: Wed,  2 Dec 2026 08:48:22 -0500
-Message-ID: <2026-12-01-1-daily-reply-0009@kernel.org>
+Subject: Re: [PATCH 6.12.y] net/sched: codel: bound the dropping loop per dequeue call
+Date: Wed,  2 Dec 2026 08:48:27 -0500
+Message-ID: <2026-12-01-1-daily-reply-0014@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130061323.13637-1-artem@trailofbits.com>
-References: <20261130061323.13637-1-artem@trailofbits.com>
+In-Reply-To: <20261130182220.37645-1-artem@trailofbits.com>
+References: <20261130182220.37645-1-artem@trailofbits.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,11 +69,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [ Backport to 6.18.y: 6.18 predates commit 1f7f4816b9b0 ("futex: Move
->   futex related mm_struct data into a struct"), so use mm->futex_phash
->   and mm->futex_batches instead of mmph->hash and mmph->batches. ]
+> [ Backport to 6.12.y: context adjusted in codel_dequeue(); 6.12.y lacks
+>   the upstream WRITE_ONCE() annotations of the codel state. The added
+>   code is unchanged. ]
 
-Queued for 6.18, thanks.
+Queued this for 6.12, and the 6.6 and 6.1 versions as well, thanks.
 
 -- 
 Thanks,
