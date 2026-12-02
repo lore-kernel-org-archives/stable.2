@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220838;
-	b=wwkT2Yb0fKImO515YZaJn2ZBYsMdblfq3qo66GUNeeOQ0UD1yPPxszAREJuUvdQSaQJ3
-	 LuvP0q+9Of6e0Oxce+85L7XAG085bSpc68u2X36AJ2KZGZCaGBaSLG3+50w9YbF/cYIX/
-	 ziyaUBuIBsId18CvTgS1mA3q6Zpywa5quFPy+F0ukHdHIX6odtl+ggeVKuGWELjSUp9Nb
-	 pZBFuMe9tkQdOpUBUV74WD6FqTImCkmvkV6L8BzqAk09AzSLWc1tfBf441UVT5Gp2onFH
-	 HpidrdXWI1n8WpK3fsr7VAMQDe9JCazyb4vyLFhFzFJI2XC6wUJE5/PS2Ib2aqc/SnQ==
+	t=1796220842;
+	b=gt49ucnKqz6FcX71Q+vfjCHMbJ9TCimNCrcHQgAmJW5dJMDRzc7WX9oMPU6L+3C5Dvc1
+	 wT9lOsgs39znFrfDh2T2N/C5yLJ2ffqsWoyKDn3z4gyUQLZ7sd1UljuwDMRh2xWsVUXf+
+	 LB4u3KgHz7bv/zOyOImy3+l6s57u7VrMw/L1yCcCC2WrJevDi2eOHceYo0aGDpDlPz7Sw
+	 ciwn2KLtSQrNMyC22sdqNQx5J7eMRXRJK91EhiY5O1E0t1y3l2xJxQyBf8Lgp7J8koxc2
+	 27T1EGv5ZW/g3TV9eGzUQjTGRPEg5YAXNIroC9s3Tlo+G4ODC4dKUR5zGyOCItMSlIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220842;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vGBo3OO7ohMhiymTig+vtOTiBVrjxDUZkjoit/Z2NmE=;
-	b=3fgxvx2tZCeOO73UcdMOd/sK7bV5feobhKsx39vNWrJPaNaNclb/A9R1o37TJksXJ7H8
-	 8Vq3aS+rI8o5NcJSbTCjSjCHuzt6FhY+rZw/YdPvnk85BBuMOxEWQLpgihu89+p1ANK0d
-	 UwVhSct43kVxSooh6akRAl3b7dkdMQn/GkaYu4cDCyBtRHPWYhVRAxlVh9V0OOhQXkC4g
-	 GW+ShSya+ITdpNcjYXtCozypGGmFwMw7mXkJbgjpFDsIIqGN0lDlX+2LOFgD8jxYtfLxH
-	 AVO017Vlw6hqTtfRI3YNr/lsvScpmm/4MYWc9onV/j0sZ0cuBq8kyZgRP9icmIMqLAw==
+	bh=cpLwlp7/HvgWxap0o1TkvI1vwraLpGoadtrDmbBSGq8=;
+	b=x8ksPhnzy9aP/iEhQX9E/vpLigiH/thdRQwMwSGYWxhTvuYAFcRkRXk8zkc/vHobrBUV
+	 Fi/wOBikXDy69auotvGIuAi/UJSKzz72NcUnVFAGYhNVF/Or6MK6WKZx2ine/xx6Cir0J
+	 rHI/ZZccJV6R0TflcS8d4MX7rhvP0OWgko9VXvybf4f4BgY2FoQtL1p39IOAfIc8S7XxX
+	 fkdpzGf+yIknfWyAsSPT8OozUNGeJJpTUScll3B05UzZ9tdrbJEj1m1L0zH7oxqDWiF+K
+	 emdVyygRumWusrJUCRKbhSKuUJKChvBG0ZMJa93V09o7Vb97Hd+STlfR/3VE+O6rOJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CnGh8W7P;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gFC3IrpK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C52F7606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:13:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AC9E606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CnGh8W7P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 005D21F00896;
-	Wed,  2 Dec 2026 14:13:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gFC3IrpK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A30D1F000C1;
+	Wed,  2 Dec 2026 14:14:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220838;
-	bh=vGBo3OO7ohMhiymTig+vtOTiBVrjxDUZkjoit/Z2NmE=;
+	s=korg; t=1796220841;
+	bh=cpLwlp7/HvgWxap0o1TkvI1vwraLpGoadtrDmbBSGq8=;
 	h=Subject:To:Cc:From:Date;
-	b=CnGh8W7Pk8VEA0NgKYJwgn6gHY5jibeC8jmAhi9v+Pii7ewRchgb3c9oDNJbdyten
-	 SX16w6bgHxMyaYcRZwK4b280lg5Ag40XqiHN/ySQm4VukiG/S6F2EyR56TD/GHLqhQ
-	 dh6DUStjGKGaGuVypkcZxydlLjnQXZxwruB7kIJw=
-Subject: FAILED: patch "[PATCH] drm/vc4: Drop BO usecnt before releasing the old FB" failed to apply to 6.12-stable tree
+	b=gFC3IrpKhcEzdqWeoVNy3NBF90sQQIk3HP65Ek1itglpC7fJwF01mgvPkzqeGvBNI
+	 toUF5V6P6p9NnnkT7cNWGWD0jEpNz936NbBzt68IM1vxDnVl8j+96XZ5PdJAsytjYI
+	 p9tjBeckvW0KkBbyQa7/pzJiZhOy4C5cHjLM9wwg=
+Subject: FAILED: patch "[PATCH] drm/vc4: Drop BO usecnt before releasing the old FB" failed to apply to 6.6-stable tree
 To: mcanal@igalia.com,itoral@igalia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:43:48 +0100
-Message-ID: <2026120248-backspin-pueblo-432c@gregkh>
+Date: Wed, 02 Dec 2026 13:44:34 +0100
+Message-ID: <2026120234-unhappy-corned-ef14@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 43b85636ea0d33152bf16816b7601e785723596d
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120248-backspin-pueblo-432c@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120234-unhappy-corned-ef14@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
