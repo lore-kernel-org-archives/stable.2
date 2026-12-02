@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215244;
-	b=PdlyUGb+YPMw6o2OJZjnDBH2UTcPiMHr3/AnXI4Pu3DFZrQvjn7q82MMsLDvr4W/ArSb
-	 S7OTi2c0mQHNXG21s8Z+H4Mp0OC9333FvukQalX/ABSEWLkMsPBFkOP5jHQeqCv4jclFw
-	 PPoqXJA5bGDkonVt6u44XSew9Gieen464If1a+tCrJGneMzMMX+Fi6RMKCwvvwdJtfnI2
-	 mrDDHSi5UY3LcNmN9Out4QDro48JRuY+iPhh8OOUSQri0efgBqV7AMrlvy8gBrY2zh02E
-	 Dxt+4sLtVB/3G0/gFaHKdtMEO5CiJU7hmXE87hEio1sSO6Ir6qD1SbFF+DvUrARPF7A==
+	t=1796215324;
+	b=SHnw1Ejv5D4siIhDzX0YtWZkXUoqd0lrP1X1DjrVlDoecyCYq7zh2LCvz+L7DyrMxoHx
+	 E75BseJ4SxS5d0Uxrx6huALtijatgVC0RtUS53LtUk4KXbLF/x2sQlw4ZwopejlRg0l/h
+	 GVdTHcPfv74n0baIdv0NqBK783qbzurFRQrvhdSyQ+YAngkfa+WAvgjVW7iFcHKF2hFgP
+	 SUOiVJ0kVvuUA0bbAgEBk2iOufzfNuKREiPIYOFRlC8+QsmegcO7rYjn3h+KH/tkqlaXz
+	 jBNuf6YQeB33WSsmHyckmekeGtlqyZGcDlwrNV61zSD/FbMIgI9qmuSd8YnEBTTx6fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215324;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=E4Wi8gPckGXkAIdUzCVKb6X89b9aBK0CkGSxPPgAlcc=;
-	b=A1kIWaoDYdXo8VJLK15j1LvaxfMpOHHeOLkDF8oHybOE9ORzAeS2ko3xF8qwTHCLSpOG
-	 SVqYXmWOMAJDOsNAyYLy2DhDGWzDzWcZYz4cNTF9XuSK4UuO0+EOIHx1baHYOnNvtnFW9
-	 GR/uKxGyqDwCpgY4A7x+70IQcOwl+U4cVQJ5/WWhARJXfyAmkOv1HqKHT+oM2edf92JwZ
-	 URA5DJjvSFaOdGEoNC/yCQ1eWNXBP9IKsAu3UwmPMi+fraBB9+IYgIfUUqZm6n0h5owfK
-	 +w+z5u03Hs6QRHMXu1P7J+dE3JzKcuJd8UwOFWx2AUFExNhQOtKX9iLzfHhL6ebcgmw==
+	bh=IiYg/dcf6xWOQRAclGgWiVY6TBrUJ0QeH0ZP/FATvR4=;
+	b=ieOIsa7XFwkOl5rnHfKy3SoRdHu0NEDKE/J1TLf4ba/wQOH4mnZBrTK595w29Ct4nSSH
+	 SP9IlUjsI4OTgDWOqzRbbO8kr/FS59h6bFjPy0uICRCowwiZdPGAYh1L96drlwzpqC3vp
+	 WeWzZ4N+Js279RijkeMHTyt1sQAqw5Vq+8CrESI0JJPxETa4STjTfBN70TjcnZ6VnLj6F
+	 eSgmhZPqujdknFjAeioU1wgTlS+gdRMqBv44GaappMaK5CgWFKGjPXO9dCG5x/xjGFPWi
+	 Q2/V1TQAv8Q5lN+iJ7uMGkIUJI2cWm7uj8HFZUqCAseEPjjVPHkq9il6OBdFJK3S6GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ILa1obPO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lFsK43ae;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E9F606A327
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 12:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F8E606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 12:42:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ILa1obPO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B1961F000C1;
-	Wed,  2 Dec 2026 12:40:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lFsK43ae
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 589A61F00893;
+	Wed,  2 Dec 2026 12:41:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796215244;
-	bh=E4Wi8gPckGXkAIdUzCVKb6X89b9aBK0CkGSxPPgAlcc=;
+	s=korg; t=1796215324;
+	bh=IiYg/dcf6xWOQRAclGgWiVY6TBrUJ0QeH0ZP/FATvR4=;
 	h=Subject:To:Cc:From:Date;
-	b=ILa1obPOonTkBUZm3KK2RrKe0kLZMuYpwx3OiC3AuxKNYSKuE57TrnyPgv4DZjaU1
-	 4YjdQVbwl9lwIYZ9+z41Lchf5cCM0YVECv1mBT7Q2yORuDs1G49CMwgGQz+GM6aFSR
-	 QtLVXdsIQ9Yq2a47JUf/Dz2PNygvMywDXPnyZPxw=
-Subject: FAILED: patch "[PATCH] drm/amd/display: Saturate refresh rates in v1/v2 FreeSync" failed to apply to 6.18-stable tree
+	b=lFsK43ae7qZ+4VF4bL45gVgffmlFgOJAYRDhD5SbpeQPa/8VjgIhhJI37v27LaSvU
+	 /+Q2zp9y+YyR9TvGW4NRawNbIZ1b6n0iSIGlzyzvQ0a3Ximwh9JAmwr0Zz2kn4ryu6
+	 71ay0YkuGzQzovjv4WmCc2UT2QNljXylKJRWdxvs=
+Subject: FAILED: patch "[PATCH] drm/amd/display: Saturate refresh rates in v1/v2 FreeSync" failed to apply to 6.12-stable tree
 To: ext-github@cwooper.dev,Wayne.Lin@amd.com,alexander.deucher@amd.com,harry.wentland@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:36:42 +0100
-Message-ID: <2026120242-dispute-amusable-0efb@gregkh>
+Date: Wed, 02 Dec 2026 13:36:47 +0100
+Message-ID: <2026120247-thesaurus-quit-2eeb@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 76850a457474a629dc0ceffaafb3aed78ff5f469
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120242-dispute-amusable-0efb@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120247-thesaurus-quit-2eeb@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
