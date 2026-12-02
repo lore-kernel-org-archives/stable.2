@@ -1,124 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796206804;
-	b=pi7Ah4Sye0L0klj1Ym1mOCAL3zg0FzJtTkykV59udBTnSaaH64gT3YJC4gr7WTcSUKRC
-	 Iv9rVpET5Z/31+JfCllWjJ1amn4LBS8YTaiCp9qwNDaYtkb8ECAyHbpnvY4XySMtywI6A
-	 G5Nywg10Yp8a1zWCwijqOrfiTWUVe3u73HUzE4Runxtt6geSRlE7aGnLQZFWsiFHdjva0
-	 RY5yQPgigtZNWsfd0FCa2AinrNWUKcbGkXtGfaEsxFHPbTvIc8s+iD2MYEYCeJ1j5lJEp
-	 VQM3y1mS3vC/1bgdbHtHrcn3iGxtDtkx0azEsygQ0pT/+dh+ra2SNiT8zoArtz6lr/g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206804;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=1XrYvQYnwq21KOunQlsJcwHLhFk+pNF7perVSREAFf8=;
-	b=PNV/mxufGReEx6QWD5Qz2vKJnU4MCVpoNn6iXa70b/kMKVoH0vl5QMA5Y9lo7QuCHerT
-	 P8KY7RJubQT7W8lUoWS8y0dtWky77eoq7XZZp9j9RlPPuMBqT7mqcVO0Q48b1PB8XFRoH
-	 e428wHYvYMQmIH0EpCmMn2OyCAlzwn057+QVSmPgBtyuXN7I1oxUOJ3ibSRpKGd2SjKdu
-	 oQF5NLE+RpbkanGkjFw0t5Z5mCoTQDIoRDCgmarmR0DACOPRKWzCupWms3CW1CO0VtC9p
-	 qY7daa7m+SuLPFIqUD2Yjr38x+ogJB2KVpiG3TRkEWEZ+wg3AWEpec7kdPZO6akMxpg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jYfW0aDT;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y8hPH+gC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796206911;
+	b=ub2nrtIMbdquraKSbpifwAiGUp+QprQUyMFuGjT0EV2mau6tddeoETBCagJeOtFTVjLU
+	 VVzOqY8BP3X9qLIYMPP7J7Iv+P8GyYnAu1Cl5+PG9mxizZRL02/QnySjMuXpizYdxcZ0c
+	 2hIPus3VZfINqnfXwtRWcaIYvSE/nn5I+iku8sFvwkAZ114D6+nHs0bwc1ITiL5gJLy97
+	 YH+GYsLyDLKDGNpvg9bA/OY9GWb280ug97XulUKuGiOqMaVfkzW8TMsoy6PnbpELP0V6f
+	 qZjXosl04/0jYNGlkHFdZyP9c6WB/Iqbj8+/ga2riJjwLiEuic1mHqIwGwa86hlF6kA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206911;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
+	b=o1HaDnHJoaUSNqrLeE5FZydG4iqNV9BJaX4FvsPpzLe4J4hLJjToHalJvuLwQSzEdHPf
+	 4hZxFhtAt0+8wpOU1xlEheFnUZfgwAftcz1zBZLgmatSqrDY8cfXpm7cdFIMhpq78JQLA
+	 Zp1g94BfykrVqhlG8wvPwvK9xwGesdpOdwR2mhvLutbKZg+cJCCQuJMUpN9kG7u7zveAW
+	 6AdfApm0Ewv/LOyWSMmjt0LdGsuEcLJ8dGj8W5q99fghMb5A2zk9KQUBxUei/jtRJdNcu
+	 51I2DE6k5BKfl31pGTxV15cMfU2zrsfUBPlxWdk/bxDGMPRhH9hgeHz41ZMowfA/nsg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=tuxon.dev;
+	spf=pass smtp.mailfrom=tuxon.dev;
+	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=MDC2Ubn8;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7666A606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:20:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7666A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B7D2606A325
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:21:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B7D2606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jYfW0aDT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y8hPH+gC
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pG873829937
-	for <stable@vger.kernel.org>; Wed, 2 Dec 2026 10:20:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	1XrYvQYnwq21KOunQlsJcwHLhFk+pNF7perVSREAFf8=; b=jYfW0aDTnxTmO7/9
-	dnMcrFN1tHL+6lkqqzWsSz6WbhSd/5X/cyGHVSHalmr6ivEUW3c2Ehgf3pmEN9nD
-	k2avWenwvZSWNWO/aC5O7PuI982Vo0Mf2UAAFXpZqj7+w2reKfSeDVI35smqeYH8
-	0xXkdD1A53gqQv2Iqdxp33aNhHdhyCMwEYkPXWglB0DacfWLz5/24rm83v5GaEZd
-	80npmVEz4+/7X/Ysm5tv9GOn1M+8cx0SCR/QNXTxHNaI7ioiSy8yJlpF3pbZoAnA
-	yJcSvxZDwqR6ZuplR9skWUJvbX2iiJQz7nezIiLocXT47ZbJef1NYBt+4l+DqDhn
-	iV8WOA==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m9k19r-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Wed, 02 Dec 2026 10:20:02 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-54af6c38092so154013801cf.0
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 02:20:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796206800; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EqmsZjioFMkz8Q3KilIjF3k2Di2ITfGDUOQdyGw3rI63Int4mOYYUqIb75mEAIiBgb
-         zbSmZjteD/0JuU4oO5VU3N+mtPI+D3S8lEQyFTdnGLgJdt2kqmDCy24oRkLfmViy6BXb
-         u6PKnFwV5JslBH9wz37urPrrY0r4tegNuFUR5VM7KEqjh5fzx6QccAclr4VhS6rCUwrC
-         VtMNDOZpSdthiFQYRFY1dRkXGZ+ImBMZ1Nx90YgVtln1jPjFDJmcuLllLKuz/f70gncY
-         Jgc24xsmQ/hBtLmvmChU3gKuEHi1qHA63f7coALLcfrts5Tml5YREDMmv6KOIEQcCyXf
-         4ffA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1XrYvQYnwq21KOunQlsJcwHLhFk+pNF7perVSREAFf8=;
-        fh=HOH/GPMJbNoErcKe7ribiR/znCUsHBO0j7sDC4H8RWQ=;
-        b=grcsom65sAJqks9c2gSg/UzIzbaxLX9OQGd3LVNj65aw7gyIWtDNaguwasL1ldgWFg
-         jc+wU8hqHDnJKyfTf2S/o+e7tNts6o7b2p2afKOjcdq/bFd2cYcBlb72Lcs+nARySCck
-         YsNlj3QMA5ByQmAH0gaisj9XmUx0xG5BZLLugzklhcuJKMcWwsAb0keTgdm1kJNUnJXq
-         56bwWxahXsOobjfxZA+NPX0JXzru181MUETFoRPByUeKcM2EbWcJdcUekgracZrJq4Hi
-         3cHP5fFKlFub/IMhYzoFXENaBvfhqj7A30Ifd1LHxhFXsJAvV4ByO7WEyQH9A9J3Qmry
-         YCdw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=MDC2Ubn8
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so18847515e9.1
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 02:21:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796206800; x=1796811600; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1XrYvQYnwq21KOunQlsJcwHLhFk+pNF7perVSREAFf8=;
-        b=Y8hPH+gCEUiCvxgiVlJFYbTxe4EQ2ojsgJaaMs/r95sAMzeW1ulSyXv2EGvt3inAPg
-         lyzNYHrg9wgggSonzRRKw2aCErDWglAGHANFSkLg6uErP2aGR7ZhSjDbwiP5HeV9pd1K
-         mUcU6ROcL67E8b3PrPWwEOHIhR15F97ru96m/Ziyfl/PLepZ1rU2tStE52faokjTAGjt
-         2SCKDanyblr4W36NQj8v+dpsdjQaEmEIXLkMDSQkUPX+NdnRUCfjaT3LzxkmXpISAcoc
-         DRy0H7dIciHXaBX/hPRj8+vi54dvOgW510CfDegOD1e3G1Q9qyQWorkFjcW/UNuV0PBr
-         k3Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206800; x=1796811600;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=tuxon.dev; s=google; t=1796206909; x=1796811709; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=1XrYvQYnwq21KOunQlsJcwHLhFk+pNF7perVSREAFf8=;
-        b=zFAOo5cgdnzN0+Rm47DUj4cDQcDp7mTuZAkDJGKmNp9coz3KbKBbKY6DwfSs256OXi
-         F5h4rSKgQtd4UClIt9noljPXZeMq5TwOEFyJDPOYqKdfi5xV4xZ/IhU9Iq1Cl7JTrKkd
-         g83m6rzSNtY5ADaCyHJRY+aqc8cC2DLwLp9wjuB0qx2/qvE5W/7f6BfaQjGVkBbCeH7R
-         ksSc6Nu/ZGghyDCISumFIUbJ5T0NM1IjMygWazUYJLNwBrF8JTYljt1GJ+qeuUakgMk/
-         T48K6Qjeh4UtWusvlwtIx8aQdtLRGUgrjUrOryq9GFEwhQ11ZK1lrkJMOoAngi9am0iL
-         tNMQ==
-X-Forwarded-Encrypted: i=1; AL+hErFdc7wNZ/oyM9yo30ijcNYclqN4/Yu0tnqz77DBI2yUHidBCqpBppmVPNObRNyIK3kZZU1yzVE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ZH/JLfPhJ+XmjthQ1AuGrYNWGyrcIlZMghLU+TgHxiYKns1XT
-	KaN5shAWIeGpIDHJhtjRQe02D7VxUuAfOD3ZU255hNRlRVO81L1520OVkZRigCjKhP/Tt+NZLSq
-	zFjbkisJRcOdd7hLahUsMBVGnA5fmTS0fAs+2cSHyM+VjJUDL3gZe6aI39+VOMHHmSNGq75MjDF
-	et8SrxHiPRqZntMsC8CR94aNk3tZ4x6gWn9Q==
-X-Gm-Gg: AZFdTZffElbMXc1R9eBFwIXpoimEtak7uJkiZ3wV04PBkZVnPO2YzOg6mVlOHf0BD6D
-	EvLzkqgzMfHqLYh3gsnF3ye9d4pEtd5fucYCzdI6PbNsXNhtYCYPCo7iTv7dcNN4BlWqoC2h6pZ
-	JKNa/bfzM+3W+r+OUsKBLu0Idv+JiwBleut3vnfJ0pBCTCI5ZbWbk2Ffwa6kz280sXDqsRdBTqv
-	Z4YzSdF4jYB9W233TBn3diD6gExy4szmnuLU//VG1iG3QFYsBOTT3Om3IN8FSpd0aCISjQVtrU=
-X-Received: by 2002:ac8:5a53:0:b0:55d:36ca:3d59 with SMTP id d75a77b69052e-55d769b8650mr794850991cf.12.1796206800514;
-        Wed, 02 Dec 2026 02:20:00 -0800 (PST)
-X-Received: by 2002:ac8:5a53:0:b0:55d:36ca:3d59 with SMTP id
- d75a77b69052e-55d769b8650mr794850681cf.12.1796206800010; Wed, 02 Dec 2026
- 02:20:00 -0800 (PST)
+        bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
+        b=MDC2Ubn8RHEuxUwMOrYO5kg633q+Vhh/f3zHAA3DnMAy4HrVhp8wuPrcCwq7Uix83T
+         2dOR3Ieebhd8fp7oXU/vIVGTZJI8tHEweuBpeop6GOTKQq7CKxj8asdbVpG7d6ixMrv3
+         lwo23fu1FCps5R/5OZH4/SoHOlPbn/o6hw+ESC4+fFHTKzEDZaO3q8Dud+5F3nLiI3sc
+         s9th7bOAP7vd6Ihs7B7+P/Wv76REIJcZWRbApwEpuxQEy74+UiYoj5ACQzMU+TzvPle7
+         f6799IIjm+aKldvuJeFgLq06OLXzlFh3VienjH2rNZ/Crea55YZpaNTWdBhJKIQWaljx
+         sMwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206909; x=1796811709;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
+        b=tfB66+3JuiuvC/GncHRFxmzcPxerKHSd5fMLFqaUWXtBNaVXuDgkfsvJRYCIbiDSxo
+         8xfDvxnBPX2EpE6JjfzBVS4cFaEAbSMCuD0UQ+W+eMzQ1vSELbtQ0BORbe6BFGHhT/fB
+         sV2hOjRs382d4N6SdywtS4Y7xUbXM2HRtI1LyGNnCySjqU6WNIepZJu4IXdNVEunaMLi
+         3syEuyCsCUxYB3bJzXaqyf3xgjJEhB8Ymy524F4rXS84fSoGK/f8v7jFFuigm8ndpqZj
+         YJK9lAuTOIdkljHCjyHnQmbtoP36Syb42pyNDLT+sExIKwgCrGZLpbiR2P2/Wgys20zQ
+         3w3A==
+X-Forwarded-Encrypted: i=1; AL+hErEHoyn3j2yTvaD65sZptGsGUiqTigNt65d9yY2WqdZC8nb4jKxvhiNj37p8t4C30Y/vGy/b/Oc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+g4q2EI9LTVsZBGJc727ntwoFSwEloAoaqhZV7bMgbXONFeEmp
+	2clMTW0OjXQ/QdkggGZtsCmZg4uD/4AeyLo2O19xrApZQ1Yn73lQD758qmVD9ZdHGTA=
+X-Gm-Gg: AZFdTZd+EYpDFjwoqwzVfL5TzrFl+V0CzT75eSp2ebaxEhxc77NLUCh1+4AZNTLBWL9
+	QdkiUG+ZXZ/nN9hhFhkE6oMFO/VnhoRXvz32WgTOlOA83887+FCDb3vXcNUUac6+Xe4s4u5BSix
+	R11eWKXTlr1iDqMipkZe844n2PP8dEVH9BcgoVUkKtLWkV+ZAlnx5tgR1G15V6aCFELdDnydUb+
+	lSyXOJMLAwAd0HmasyEsP+cBBUh0nJXk4DokTP6Ef8kaFKFJE2qZ5fRO+Vj1IaCrr0zWhoX8fgh
+	lLoxkGNcG/9lcmTe0+rMsOT8M9mwnfMKa2qHiRCOuRL3+y9jogRL+XitGV79viiPPtk7uYJVDuX
+	OtBoIA2OXCQ4AbW1+amT9unu8MpXnWjpatpHiw300Pxa7W5nYVjgj3Zp7ma/yjq1gUuqtd1HI5B
+	wK4Ktpt/XJ6E1WguMpofuvLhdY2IKyawMiIOjx6RyyR6vpfTNdSDKyYUYvpBflPpmWSXGxScICE
+	YrkUFR9XeJE5onZBZUqX0VEh8JJLjRiMu9gRA4axMBz7ngg0Kvg2DH7yAL6XF3Fr8EGDNtws7N/
+	MPTUDuHhHq8lxpxYEgYgtIc/+pvhbq6tSYYuOuYQs247TCp+/yDEQDYk
+X-Received: by 2002:a05:600c:6749:b0:4bb:5d38:259f with SMTP id 5b1f17b1804b1-4bb8881099cmr748768165e9.12.1796206908678;
+        Wed, 02 Dec 2026 02:21:48 -0800 (PST)
+Received: from [192.168.50.4] ([82.78.167.114])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1470472875e9.11.2026.12.02.02.21.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 02:21:48 -0800 (PST)
+Message-ID: <5b0fdcb1-aaf1-4b1a-a774-99fc9d403b5a@tuxon.dev>
+Date: Wed, 2 Dec 2026 12:21:46 +0200
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -128,157 +92,103 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com> <20261202-mhi-suspend-fix-v1-2-451bdce5733c@oss.qualcomm.com>
-In-Reply-To: <20261202-mhi-suspend-fix-v1-2-451bdce5733c@oss.qualcomm.com>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 11:19:47 +0100
-X-Gm-Features: Aa3M54rrge6sHXbXAtYDSyDLxefi51TWj44aFNdphdi1HuPR57lIh19sdp5QBLk
-Message-ID: <CAFEp6-2_Zgnj72HgV4Wppe-at1_wK=SiJqeL24LE50AUhoFpBA@mail.gmail.com>
-Subject: Re: [PATCH 2/2] bus: mhi: host: pci_generic: Use mhi_pm_suspend_force()
- for system suspend
-To: manivannan.sadhasivam@oss.qualcomm.com
-Cc: Manivannan Sadhasivam <mani@kernel.org>,
-        Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>,
-        Len Brown <len.brown@intel.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: PFVpSiopzTBQ9mtWW8Fh38j7M6fuFmf8
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MCBTYWx0ZWRfX67WzR0EWLyeD
- 2vhotoC0Gau4syUhpF2ymkyw+3F8UtKoivQAvLMMG3kEoOWxbJvknf7durJXmHigbkiXMKwClWx
- c0Z2EsS7b68ezYHwErreTfJA81tyEV8=
-X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b0ff0d2 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=QyXUC8HyAAAA:8
- a=12edDtJj_M_IHYtpn3cA:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-ORIG-GUID: PFVpSiopzTBQ9mtWW8Fh38j7M6fuFmf8
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MCBTYWx0ZWRfXzWxoJ+EHKKua
- WY5mTFxMhgcu9Q2YdsLTl7o5LkfBBjwzJwXcDNcP1xBzZKIs/vUHtf5GWzd0YJHNvfYRVOi7dj1
- 97s3dFSfYajqw4MKg10AVzYgMIJCg/yKvKuIibqRGNWFbKDfSBzxUIyGb6rJdeo/yNfEwVWK+0Y
- KDZ+5ZBIKhQdG7WzOePf+ujaZmAPlkt+05oLpHlIC/SQ43pCKUWH0B16lGH5ODkaGnvTSqzdo8W
- NwC+6jcy7mN1zFvS/VR3xj1ve3a9OZ/+UeGEwbV+/4YjwnClz5nFkRuuVVuIOiCzyST+TH5sdiX
- CeAwIekYbFnUCRTE6xdtQumsimGGBUEccCctgbnn0OhnyTp7lodfA/FLHyDxl505fGthX8DBlpV
- 0RI6z9oAoHEEWGBTbMkPvWjps7SUxpfEY22/zSkRVo0eXq9SDt0mUAxyOVCsUqoie+uOnlAePvt
- Q0epYrT1MqH3gkI95/A==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0 impostorscore=0
- malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020040
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/7] i3c: renesas: Fix zero I2C SCL rate on pure I3C
+ buses
+To: Diogo Ivo <diogo.ivo.sx@renesas.com>,
+ Wolfram Sang <wsa+renesas@sang-engineering.com>,
+ Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>
+Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, stable@vger.kernel.org
+References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com>
+ <20261026-divo-ssgrlpcsrc-2966-i3c-v2-1-2e76b87209bb@renesas.com>
+ <bd8014fe-6a77-445d-b73d-e87404638593@tuxon.dev>
+ <d132b7e9-ead1-4f6b-a3c2-7240b89156ae@renesas.com>
+Content-Language: en-US
+From: claudiu beznea <claudiu.beznea@tuxon.dev>
+In-Reply-To: <d132b7e9-ead1-4f6b-a3c2-7240b89156ae@renesas.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 2, 2026 at 9:44=E2=80=AFAM Manivannan Sadhasivam via B4 Relay
-<devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org> wrote:
->
-> From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
->
-> System suspend reuses the runtime suspend callback, so it inherits the
-> -EBUSY abort of mhi_pm_suspend() when the device has asserted WAKE or has
-> packets pending to be transferred. While aborting works fine for runtime
-> suspend, it is a disaster for system suspend, because a single driver
-> aborting suspend aborts the entire suspend process. This is what happens =
-on
-> Qcom Glymur based laptops and Lenovo Thinkpad T16 laptops, where a failed
-> MHI modem suspend aborts the whole system suspend:
->
->   mhi-pci-generic 0006:01:00.0: failed to suspend device: -16
->   mhi-pci-generic 0006:01:00.0: PM: failed to suspend async: error -16
->
-> To fix this issue, make use of the new API mhi_pm_suspend_force() during
-> system suspend and continue using mhi_pm_suspend() during runtime suspend=
-.
-> To achieve this, split the common part of the suspend code into
-> __mhi_pci_suspend() helper with the 'force' argument. And set this argume=
-nt
-> to true during system suspend and false during runtime suspend.
->
-> If the mhi_pm_suspend_force() API returns an error for any reason, contin=
-ue
-> the system suspend as there is nothing more the driver can do. Later duri=
-ng
-> resume, the device will be recovered if needed.
->
-> Reported-by: Len Brown <len.brown@intel.com>
-> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=3D220020
-> Reported-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> Fixes: d3800c1dce24 ("bus: mhi: pci_generic: Add support for runtime PM")
-> Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.=
-com>
-> Cc: stable@vger.kernel.org
+Hi, Diogo,
 
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+On 11/27/26 15:51, Diogo Ivo wrote:
+> On 11/27/2026 10:12 AM, claudiu beznea wrote:
+>> Hi, Diogo,
+>>
+>> On 10/26/26 13:35, Diogo Ivo wrote:
+>>> On a pure I3C bus there are no I2C devices, so the I3C core leaves
+>>> bus->scl_rate.i2c at zero if i2c-scl-hz is not specified in DT.
+>>> Deriving i2c_total_ticks from that zero rate programs a zero-width
+>>> open-drain SCL into the STDBR open-drain fields, which are still used
+>>> in pure I3C mode for example in DAA.
+>>>
+>>> Fall back to the 1 MHz FM+ limit instead, the fastest rate an I2C
+>>> device could have, so that a sane open-drain timing is programmed.
+>>>
+>>> Fixes: d028219a9f14 ("i3c: master: Add basic driver for the Renesas I3C 
+>>> controller")
+>>> Cc: stable@vger.kernel.org
+>>> Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+>>> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+>>> ---
+>>> Changes in v2:
+>>>   - Substituted if/else with ternary operator
+>>>   - Picked up R-b from Wolfram Sang
+>>> ---
+>>>   drivers/i3c/master/renesas-i3c.c | 10 +++++++++-
+>>>   1 file changed, 9 insertions(+), 1 deletion(-)
+>>>
+>>> diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/ renesas- 
+>>> i3c.c
+>>> index 8b264f72e55c..78d0a2c4a19e 100644
+>>> --- a/drivers/i3c/master/renesas-i3c.c
+>>> +++ b/drivers/i3c/master/renesas-i3c.c
+>>> @@ -579,7 +579,15 @@ static int renesas_i3c_bus_init(struct 
+>>> i3c_master_controller *m)
+>>>       if (!i3c->rate)
+>>>           return -EINVAL;
+>>> -    i2c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i2c);
+>>> +    /*
+>>> +     * A pure I3C bus has no I2C devices, so the I3C core leaves
+>>> +     * scl_rate.i2c at zero if not explicitly defined in DT. The
+>>> +     * open-drain SCL fields of STDBR, which are used for the DAA
+>>> +     * pending read, are derived from it though, so fall back to
+>>> +     * the 1 MHz FM+ limit instead of programming a zero-width clock.
+>>> +     */
+>>> +    i2c_total_ticks = DIV_ROUND_UP(i3c->rate,
+>>> +                       bus->scl_rate.i2c ?: I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE);
+>>
+>> The manual (at lest the RZ/G3S, Rev.1.30) mentions on the documentation of 
+>> BFCTL.FMPE bit:
+>>
+>> Set this bit to 1 when using the transmission rate within a range up to 1 Mbps 
+>> (Fast-mode Plus [Fm+]) of the I3C-bus specification. Set this bit to 0 when 
+>> using the transmission rate at other rates (up to 100 kbps [Sm], up to 400 kbps
+>> [Fm]).
+>>
+>> In case the i2c_total_ticks = I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE should the 
+>> BFCTL.FMPE bit also be set for the operation you mentioned? If so, maybe set 
+>> the default to I3C_BUS_I2C_FM_SCL_MAX_RATE to avoid any further changes?
+> 
+> I checked the RZ/G3L manual Rev 1.00 and this same block about FMPE is there. 
+> However, in that case shouldn't this be applied to the whole driver? For example 
+> on a pure I3C bus with a bus speed of 12.5 MHz what
+> this section says is that the bit should be enabled. I checked the driver and 
+> neither the BFCTL register nor the FMPE bit in the register
+> are defined, so if I understand this correctly the FMPE bit seems like
+> something that should be addressed for the entire driver on a separate
+> patch and here we can keep this speed, but please correct me if I am wrong.
+You're right, it should be applied to the entire driver. I overlooked it. Sorry 
+for the noise.
 
-> ---
->  drivers/bus/mhi/host/pci_generic.c | 18 +++++++++++++-----
->  1 file changed, 13 insertions(+), 5 deletions(-)
->
-> diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pc=
-i_generic.c
-> index b1938c55ffda..9eb7dbb68d2e 100644
-> --- a/drivers/bus/mhi/host/pci_generic.c
-> +++ b/drivers/bus/mhi/host/pci_generic.c
-> @@ -1694,7 +1694,7 @@ static const struct pci_error_handlers mhi_pci_err_=
-handler =3D {
->         .reset_done =3D mhi_pci_reset_done,
->  };
->
-> -static int  __maybe_unused mhi_pci_runtime_suspend(struct device *dev)
-> +static int __mhi_pci_suspend(struct device *dev, bool force)
->  {
->         struct pci_dev *pdev =3D to_pci_dev(dev);
->         struct mhi_pci_device *mhi_pdev =3D dev_get_drvdata(dev);
-> @@ -1714,11 +1714,14 @@ static int  __maybe_unused mhi_pci_runtime_suspen=
-d(struct device *dev)
->                 goto pci_suspend; /* Nothing to do at MHI level */
->
->         /* Transition to M3 state */
-> -       err =3D mhi_pm_suspend(mhi_cntrl);
-> +       err =3D force ? mhi_pm_suspend_force(mhi_cntrl) : mhi_pm_suspend(=
-mhi_cntrl);
->         if (err) {
->                 dev_err(&pdev->dev, "failed to suspend device: %d\n", err=
-);
-> -               clear_bit(MHI_PCI_DEV_SUSPENDED, &mhi_pdev->status);
-> -               return -EBUSY;
-> +               /* For system suspend, sleep anyway and recover on resume=
- */
-> +               if (!force) {
-> +                       clear_bit(MHI_PCI_DEV_SUSPENDED, &mhi_pdev->statu=
-s);
-> +                       return -EBUSY;
-> +               }
->         }
->
->  pci_suspend:
-> @@ -1728,6 +1731,11 @@ static int  __maybe_unused mhi_pci_runtime_suspend=
-(struct device *dev)
->         return 0;
->  }
->
-> +static int __maybe_unused mhi_pci_runtime_suspend(struct device *dev)
-> +{
-> +       return __mhi_pci_suspend(dev, false);
-> +}
-> +
->  static int __maybe_unused mhi_pci_runtime_resume(struct device *dev)
->  {
->         struct pci_dev *pdev =3D to_pci_dev(dev);
-> @@ -1780,7 +1788,7 @@ static int __maybe_unused mhi_pci_runtime_resume(st=
-ruct device *dev)
->  static int  __maybe_unused mhi_pci_suspend(struct device *dev)
->  {
->         pm_runtime_disable(dev);
-> -       return mhi_pci_runtime_suspend(dev);
-> +       return __mhi_pci_suspend(dev, true);
->  }
->
->  static int __maybe_unused mhi_pci_resume(struct device *dev)
->
-> --
-> 2.43.0
->
->
+Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+
