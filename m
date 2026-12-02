@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203988;
-	b=h5ihNdeII44unjvbBjHCcF13iNCq4sqPCA40P7pJzrQTmf7jFGBq9x1chofp523LRHMD
-	 gcd9CM6cZTJk+pxnyF6UxS5o+9Tf9iJEZTPJHNOWjPJGcd1Jr/ss8Z8OUZhXZ9usWkmcs
-	 Yp2SdwAZjtIIbJj0kyUVYM8CEF1knfmwDRX83sKzCVP2wtLj/pKZPad4S1H6e75ReFUdX
-	 YZKuAXDKkJU2UGKtIUeYHANdgASCPpbfUhgLhlZup5J/7DrysFazzHrbgJjMvtxRlM6Pa
-	 CGqahq4hlXXUjTJF3w0tjhc+XdVDNUd79eB8lL6DPVm2ltRtdYZcEloM6RmoV06B94Q==
+	t=1796203994;
+	b=cdGu96XLv4ymyFlIVzwsy7HlP9U8dS/Y50VO8WYJE4jRy68DlY04J3ObrNH/xDB2w0qK
+	 +RyrPVsPEMJS35/VEQMBoEUb7oZK6qEYtf8m3Kgz8+HTg2G6tG65KQ6a59inIws+QfYMU
+	 Oqo23Azu8R5vdyo3AMLuL1Ms/bx9NHRv3Pt3EBmNjzmhpsKXLvumnAcMHNpmflIxrEPOr
+	 WYjnvELOeuZhMzVj4UmxI6iSu11mPg2w/QJnHZKsJHoQGZV+Gz3/B6l6aaDDT0hjy0btB
+	 Yph22hKLC1i3PIzi4vl5FpUHCUySiD6utrS6kXrvIjlDt+BWhGiQbbiZ+azyUlu7r7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203988;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203994;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hAaEqwjNeBK+l10RixX5xRdSnQOJVDUn6SoAquzynLQ=;
-	b=3HlLVLGGN/ldVVCX+qOKD/zl2C1HutWg2EeBi/6H+MLKPLM+RC6HjHHK6HjYYWfWkFuY
-	 qomlRWG2bbgTkYQAqm3TnpJNe1+HyKdlTZDyzSFJ55P7DJ7phx83AhaVgvfiL694r/5Ps
-	 b2CL2+sk7dTQl5tJOneEWrDSkjQ/TCeztSKtUppZHuHOtAv0liXAhsbp2ExcAQKReAZsN
-	 NvOcQQ3PpsZDakvzbb2lNw8R3H9lGRVIseQlaEqwADtKBaFi9tZSaBloVaBB2uW5xusB/
-	 wXJ9wkrhsrXrMIS7XZzKYaTXe5DIX2ahEviBuSXeLVulbDojcjbKpl5WcUr++nZmkOA==
+	bh=xyN00PnNe/hxv+wqNc8EHFGr86YaY+AclfkByeD+cxQ=;
+	b=gq4rx7B+Aokjzs476alH8T8Re5yCuLxRwQTSkueYF4DwEg/oMVAfD3VKsRQYKeYSyvUx
+	 qenWXAajZUffw3dN8Vt/tx0JvtBAftHzY/y52tDgZAj5wMU6x9/NgV6MmtMfeYOKTDIVT
+	 oLOMeo+XVKA7uMz4bOP9uuh24luAoaOx1gKfbsM8ecxiRCtwB/5lJLBaE24yYduDnLEfu
+	 +JkUKQFtu82Ix+znTnTrwQrdEtndj1Pv0udPChmFFYFRe818j015sSn3la5JflLSBkO2i
+	 fBijDPvAkUzRjOgjcx8SKoyb5WVOLjpYAOE9aG2tgCOIl6OG0zj33BBVE2bnR35EaPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwxHjGsX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atcDDNLR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF995606A322;
-	Wed,  2 Dec 2026 09:33:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B89606A322;
+	Wed,  2 Dec 2026 09:33:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jwxHjGsX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 407F71F00927;
-	Wed,  2 Dec 2026 09:33:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atcDDNLR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30BD31F00919;
+	Wed,  2 Dec 2026 09:33:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203988;
-	bh=hAaEqwjNeBK+l10RixX5xRdSnQOJVDUn6SoAquzynLQ=;
+	s=k20260515; t=1796203994;
+	bh=xyN00PnNe/hxv+wqNc8EHFGr86YaY+AclfkByeD+cxQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jwxHjGsX/Ck/7YTfRpVzzMMOxBj+DFg0Y3//bOc8c6WBsV96aB11kZ2A9pNF0Zd43
-	 jssAAUzDGgpSCX6IdtrSXuKORnc0W0hAsuwgN7ARsc5K2XD5Mx+FWmVlOTgJTMbEIo
-	 6nVT8r2fTptS7e8ANVOV4cLzTAvYV1Y2Wj06lCPHjo01vie7jry1GQSK9nrW8Xj+6v
-	 3Azag9u5XokPurb9Ays2RZ3SpZExHJ3dvVnhEfgoQ7klSZ4IK2ZmdqbS2Z5Z7zYs6S
-	 0URpK1uHJXlzf3gaT2MgAfPmUMm4lrlEE6AAzNk6gOwZG+9YtAFWqnd5o88r49pOQv
-	 sf1Bmls2vukwQ==
+	b=atcDDNLRrz+L+H1P6Ut+n7jI9e5cKxy4xPvz2myiQt9u96d7jTLsSDvwBbY+kSrFt
+	 2zbGIEeMJSlh8w873wOL8HNJvg8MONiNdce1dKcwjYWG60S4Z9nzc8EsT67nM35jUI
+	 Jv/oew/2f0x/cpTNQTesAj5sOl11K2kP5iQQ8JT/1K58fNHggo3kaJ/44FugJEU7c0
+	 kJDe1cSIOtIWk21eXpE6rDqZsrUBjzRkOE1J7LeXMrkwy1Edq38wR1FCnnKjDpBcSy
+	 caQg6aKQJUPsOnAUuI3tLsu9PudKQQxzXhCRRO+2oznQBku30Z/sPPG8LV6885OCVS
+	 BfhUhV7rCV6aA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Antonio Borneo <antonio.borneo@foss.st.com>,
 	Linus Walleij <linusw@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Ju Nan <junan76@163.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Gregory Bean <gbean@codeaurora.org>,
 	linux-gpio@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 11/12] pinctrl: stm32: Protect irqmux restore with hwspinlock during resume
-Date: Wed,  2 Dec 2026 09:30:05 +0000
-Message-ID: <f5e091f326df21947e11a6c41b4f7544a461a16f.1796203691.git.lee@kernel.org>
+Subject: [PATCH 12/12] pinctrl: sx150x: Register threaded IRQ after adding GPIO chip
+Date: Wed,  2 Dec 2026 09:30:06 +0000
+Message-ID: <8870b35b8eb43112b7aa44e401ec92970520178e.1796203691.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796203691.git.lee@kernel.org>
 References: <cover.1796203691.git.lee@kernel.org>
@@ -68,58 +65,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Four IRQ lines share each 32-bit EXTI mux register in SYSCFG, and on
-heterogeneous multi-core SoCs (such as STM32MP1) those registers are
-shared with a remote coprocessor.  While stm32_gpio_domain_alloc()
-serialises regmap_field_write(pctl->irqmux[...]) with both
-pctl->irqmux_lock and pctl->hwlock, stm32_pinctrl_restore_gpio_regs()
-updates pctl->irqmux[offset] during resume without acquiring either
-lock, risking a read-modify-write race with the coprocessor.
+sx150x_probe() calls devm_request_threaded_irq() with IRQF_SHARED before
+devm_gpiochip_add_data().  If a shared or pending interrupt fires before
+the GPIO chip is registered, sx150x_irq_thread_fn() passes a NULL
+pctl->gpio.irq.domain to irq_find_mapping().  Because devres tears down
+resources in LIFO order, this ordering also removes the GPIO chip and
+its IRQ domain while the threaded IRQ handler is still active during
+probe failure or device unbind, causing a use-after-free.
 
-Acquire pctl->irqmux_lock and pctl->hwlock around the irqmux register
-restore in stm32_pinctrl_restore_gpio_regs().
+Move devm_request_threaded_irq() after devm_gpiochip_add_data() so the
+IRQ domain is created before the handler can run and torn down after the
+IRQ is freed.
 
-Fixes: e2f3cf18c3e2 ("pinctrl: stm32: add suspend/resume management")
-Closes: https://sashiko.dev/#/bug/linux-f428a25e-342d-4e81-bdba-0948cff6c22d
+Fixes: 0a04d767af8c ("pinctrl: sx150x: Use irqchip template")
+Closes: https://sashiko.dev/#/bug/linux-a189ae4f-4985-46ad-acce-6092c69d60e0
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/pinctrl/stm32/pinctrl-stm32.c | 20 +++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+ drivers/pinctrl/pinctrl-sx150x.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
-index 01c8a646d9a0..897da5fafaf4 100644
---- a/drivers/pinctrl/stm32/pinctrl-stm32.c
-+++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
-@@ -2094,9 +2094,27 @@ static int __maybe_unused stm32_pinctrl_restore_gpio_regs(
+diff --git a/drivers/pinctrl/pinctrl-sx150x.c b/drivers/pinctrl/pinctrl-sx150x.c
+index 0cf68fe22f89..bbc8c4f1f44a 100644
+--- a/drivers/pinctrl/pinctrl-sx150x.c
++++ b/drivers/pinctrl/pinctrl-sx150x.c
+@@ -1164,7 +1164,7 @@ static int sx150x_probe(struct i2c_client *client)
+ 				     I2C_FUNC_SMBUS_WRITE_WORD_DATA;
+ 	struct device *dev = &client->dev;
+ 	struct sx150x_pinctrl *pctl;
+-	u32 irq_type;
++	u32 irq_type = 0;
+ 	int ret;
+ 
+ 	if (!i2c_check_functionality(client->adapter, i2c_funcs))
+@@ -1288,7 +1288,13 @@ static int sx150x_probe(struct i2c_client *client)
+ 					"unsupported irq trigger type %x\n",
+ 					irq_type);
+ 		}
++	}
+ 
++	ret = devm_gpiochip_add_data(dev, &pctl->gpio, pctl);
++	if (ret)
++		return ret;
++
++	if (client->irq > 0) {
+ 		ret = devm_request_threaded_irq(dev, client->irq, NULL,
+ 						sx150x_irq_thread_fn,
+ 						IRQF_ONESHOT | IRQF_SHARED |
+@@ -1298,10 +1304,6 @@ static int sx150x_probe(struct i2c_client *client)
  			return ret;
  	}
  
--	if (pin_is_irq)
-+	if (pin_is_irq) {
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&pctl->irqmux_lock, flags);
-+		if (pctl->hwlock) {
-+			ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
-+							    HWSPNLCK_TIMEOUT_MS);
-+			if (ret) {
-+				dev_err(pctl->dev, "Can't get hwspinlock\n");
-+				spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
-+				return ret;
-+			}
-+		}
-+
- 		regmap_field_write(pctl->irqmux[offset], bank->bank_ioport_nr);
- 
-+		if (pctl->hwlock)
-+			hwspin_unlock_in_atomic(pctl->hwlock);
-+		spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
-+	}
-+
- 	return 0;
- }
- 
+-	ret = devm_gpiochip_add_data(dev, &pctl->gpio, pctl);
+-	if (ret)
+-		return ret;
+-
+ 	/*
+ 	 * Pin control functions need to be enabled AFTER registering the
+ 	 * GPIO chip because sx150x_pinconf_set() calls
 -- 
 2.56.1.911.g883d8bcb20-goog
 
