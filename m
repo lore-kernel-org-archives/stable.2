@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220823;
-	b=kd8ze/wy8nP1r5RlQI3zz+SZjnoPo31LwDbel6/v4UMsP69x998yKwy24PKvPV6CCDMy
-	 /8qx3Lqsgr5zuemOMB7blfGW9o3P5Z2a6T9u/s1ULL7eVzKhpPYgZdZFW3t6jFvrkmNI8
-	 jPJdEPsfHIMF193RT7XsdoBbkIoNcPdYPgMajSzZmOQVWzaF6IS1n3TdvCwUniukn8ax2
-	 +96hU8Y1UbJFdDmt3K+m2Tv8fC62aWdXpOLCDV+JNKv+su/vIgNa/wsCsaAeq+PuquMb2
-	 q0k8Gkh/IOTICKgAzOmPJUBFITk0HKnNdGG7J++uLRAu3KeO1BRaLW2bY5MM1UwkfUw==
+	t=1796220827;
+	b=admVgsutSzKj+wKmaExzaJZgUZ0eiSwLB6GdzKcTDQUtNkOaWllgV7oGVfjWC6InO0+g
+	 4/kHSzbQlcQ0gGr0SagWmUIpOsAIF8eV6fqEGh4lY/nTgHmn59vF/xCmCmEhG7TWoSgxd
+	 HTHgRdiTGlS0BoScHCmiJ+iSEkvEyz/l/9U/2ywMSH4YfNQjfkGMQWf/8diL3D5C1qCLO
+	 8zHIUMT14p0iB+e7dA7u2csH6SYTK+egl7hvb15teXiFajEpyqycwmq3xMCKsg9N5siXr
+	 pgDEsUtpoVpVLlLk8Ebx10LpXfBWPFCV+csYvltMB3TXLszkEUVIooph5cmySqlyvGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220827;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=a7zZsGxZ6tyf/eqOjtFQc97BvCtYiqpYb7dYoQAWEss=;
-	b=GPi5qAUDGReih5jte46pwzvji1vaGumW2hNJNzqUIk74XhDQrM8Lr2Q7L7Lp8v6a9aQX
-	 OPw5Av14jNQ/Cf0LhlAfxX6omkLNM76WP3gjZhapdvbDvmB6e8mWZrF8uKhlnPugPE8Fl
-	 d3PNdQypptNDDtA0ntyInyeYXeD6BNT4ftsB9QT74d9uDloOgYhpmYlRd49W5DhDDmOO1
-	 KsgY+7IGFDQwh4G2mJHT3avT3jeoZwvQCk80IX5/uhYThXyplPajTVeidUXCGfv683I/S
-	 C1wHsBOvsGtGyMYkx+88Qqyf9ZBCTD3zhMvbW98Omp1SBGvjMAelWAa0CuJzgXmc8aw==
+	bh=K2rr8ET2T5lcNDhCd72Z1jNB1horUEqnil/W16lguts=;
+	b=ZtJ7JeQvvi3yHPO/G9qMHm3Q3scLhOLk7NovACHIJ2rY5Fky2s1ohaJ/MJjmbl4IRMIg
+	 plQZIe6gwu7LK0PAfGK3p2tnMDug1+sifD/cqPxLn2Vpwtu6suiAj5vUw3BpwLi8NTXNM
+	 Nlpcn2QrT2N0/VRncT7V/zFCIDCtBJCsk/WMGXsO0c5KJ+k1SdfrzWcbdfhX3MmYrJYZP
+	 CNx6aTELcge72ceyWX14LvZYV8QWaZKVR65uR4dGjkwSok05HG/upXu5iWrizYc0YveTP
+	 VXu6Vcen6blqJlHhrNA7DV+khYdkrkhNq0tNSvvrh1OV6outqy7qvJxoULOMLKQgsvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dBR7woen;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gu4Z0+8r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A27606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:13:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D20C606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:13:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dBR7woen
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9343D1F00897;
-	Wed,  2 Dec 2026 14:13:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gu4Z0+8r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 533131F0089A;
+	Wed,  2 Dec 2026 14:13:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220823;
-	bh=a7zZsGxZ6tyf/eqOjtFQc97BvCtYiqpYb7dYoQAWEss=;
+	s=korg; t=1796220826;
+	bh=K2rr8ET2T5lcNDhCd72Z1jNB1horUEqnil/W16lguts=;
 	h=Subject:To:Cc:From:Date;
-	b=dBR7woenD8OgzysfTx6ffyc95wc+OiWPSB0LIzgTMK4a8QcNJwr84gZL/hqwYRp1G
-	 /QH5uYN36oCpcPyLMpSDzUdJzVx1GDs0eh8dx0xBvlhPWq53shdDQjLKYUOoBycCMb
-	 CXMGqoVrQzcKAA1IonrJgkY01gnNqjGw1HZq9qc0=
-Subject: FAILED: patch "[PATCH] drm/vc4: Fix firmware reference leak in vc4_hvs_bind()" failed to apply to 6.12-stable tree
+	b=Gu4Z0+8rRF+UnsgdLEN9NdMOYkwgDCHEMJhORong9CnZ+wZD1lCcuVV704FXAJHlt
+	 JB+CA9nWT+wzHzdoz6a8Er7pi6WgilXNasfRNbZ24t4UNx0/+jnVb0Vl0UuPgqhFuY
+	 OH9w+4JHU+DASaye20y44NNOX9aVHUF+WMAT+bpM=
+Subject: FAILED: patch "[PATCH] drm/vc4: Fix firmware reference leak in vc4_hvs_bind()" failed to apply to 6.6-stable tree
 To: vulab@iscas.ac.cn,mcanal@igalia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:41:45 +0100
-Message-ID: <2026120245-tag-sculptor-57d0@gregkh>
+Date: Wed, 02 Dec 2026 13:41:59 +0100
+Message-ID: <2026120259-onboard-version-d1e8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x af200e91c7b996177aa90981b2f0e794b085d43a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120245-tag-sculptor-57d0@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120259-onboard-version-d1e8@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
