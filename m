@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221441;
-	b=NxWjAqVbAKk3xFmQrY4DkYxS2Z7scqSdaTo7O12WSPQS89yRseBUUI6fFXspZ57zdCzR
-	 +Qd+GiWnMbVaFefQyLu4QkLTISn0NQ0cHLic0uLx4X4Bb+pyfMAby/mroxW40hmh4yF7W
-	 /CkJ9FhDVtlSFSJDKZ66rCwyC12IJhJ6uS6FnyihzmNbRNJkh2CZ2SovkrDur2RPWqI4W
-	 87+10YszYYag4Vz65N7rruL9tns+ig5+qugdPyKHkcyG5HTZQc5rFeTSyUf/SucC4/DQE
-	 gZ1z9UfF3/kAD1PCH7D8eN8JEsGErXqGMaL+ySPkoX36sue/nxmW8Ocl6zGW2w3U+pQ==
+	t=1796221444;
+	b=rnI1V4kqu10DVXp8QBnSR9JMrkw7krNIgjFJlPsal6eDLB6IqLeLqV2aMP7kjpgrZwHl
+	 Hyc6HNNq/l+AfU4R5iwZ4zX+wFFKrmm9DZWMhyiR/ndWOtIkjcUCjHM/9plKY9aHjBM2y
+	 VJ8YyfWYSzYyM7IhT/Q/S7m5W/lzywp0Xto5sx34RmJOM4KU7L5mMintFcrOxszC7E7Tz
+	 urXmTPtnMZBi2p2tlxLcXsU/ltQyLHfr4WI5Xwz84QtviuxMSU6K4P77KahwR18JFRlJZ
+	 01Uo6xx2AJmmUTaIGnHziE9zYtqGwna5FjZ/ORjfqa8gsd3zUT8Lr+qQtHHVH6jz68Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221441;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221444;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kgObgYHs2NzlIsisvpRQGW3s28VUt61FPL9WhJEQZCI=;
-	b=sS20yRZTT48Sb5A9yArbO9KGdP+3sEa6Ao7l7Q1Awh8KQl/JMK3ZGi+IopJZKgJaAZof
-	 0roqMfgoXOknKQy0fGOVqq1cxA0wkvF6l63rYTiAzemY1RBW/JnfJ6Yf8o5xLST8VosyG
-	 L4qp/Cezne/IX+RACG685KCuDPZ4jP/b36XWPYArCI75dYeWq9TAxT09lydbWIEPX+7sU
-	 8JkyJQFYmUW8r5Td9Z8MDgUO9L5CeD2VFSKOKRiWzjJvKIUt/mWM0db7b8twEksTZ5Td8
-	 W0gb8f5/Jt/SN6IL1Q+SOICLs2hiTLpngx+Im9H5M/uhm3yYfjHokuXoteoOoxg8PKg==
+	bh=fXf3w1XH+nRLgPXyn+hjnSZp9Rh5XuVscn2iUPCA4aU=;
+	b=Ao4BYDKwOBYntbtXA68eUMJAvUohrDG/BRl1QT9tIRCMOAUCgZjkkMrAD6hpH89NtSHi
+	 yqKyu5uCnx7v3kSOTVXwJPwMwFpuErW+r/S8ed3UB2+yyUZIYkhka5o9NHrJ66+9hb7lj
+	 JivnZRxig3xehgCFNY6e2nxIQbLACTv/A3dKk49lWtuvk0BsTiPczM97nfuuvF2fc2qFh
+	 2Q69Mx4yWTZ3eBLb5eQ19yP8DnWi7LKYyMdtCtnozKE0dvLYbynINX8Ltv0Vil4M2LZ1M
+	 cRDZjbEbsZzhvE/U5//0oThqRRCcvtfA40fqqT3SGwdV4ia844i9HBW2P3alSgDk/mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dZdj+y3H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oQPVeuIY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA3D606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:24:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A48606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:24:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dZdj+y3H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC7211F000C1;
-	Wed,  2 Dec 2026 14:24:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oQPVeuIY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6859E1F000C1;
+	Wed,  2 Dec 2026 14:24:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221441;
-	bh=kgObgYHs2NzlIsisvpRQGW3s28VUt61FPL9WhJEQZCI=;
+	s=korg; t=1796221443;
+	bh=fXf3w1XH+nRLgPXyn+hjnSZp9Rh5XuVscn2iUPCA4aU=;
 	h=Subject:To:Cc:From:Date;
-	b=dZdj+y3H6kGa9AwN3MTuVqk7B7GCFy1fFb0D9tuwAOufjFcZUop2FdQhaBIbpmfl0
-	 W2kEZ95yoryCopoz8AjyP2/ySIEg9aM7XGCtvDyJVINXSJTtuSZVHhY15zo1SACIuQ
-	 SyGp4hQHtzAyNGF05Cz/IZ0fNPQd5DKrsU413aqE=
-Subject: FAILED: patch "[PATCH] net: prevent receive header offset overflow during" failed to apply to 6.12-stable tree
+	b=oQPVeuIYJfzcRrYluoeag0Qq9JE8JC0pgRctCsOW1e0cj5MKDxaI6Y4oJaje0+K9J
+	 0mnUHvoPttolXrfe4M4g0UfMgfHVKOiPRdYZNWnZIuq94zwaw9xgt1QefxIpJS0wJg
+	 3+rwhHDyOdczycWZkyOW6neSLEtFvDusy1u76Y54=
+Subject: FAILED: patch "[PATCH] net: prevent receive header offset overflow during" failed to apply to 6.1-stable tree
 To: carges@cloudflare.com,edumazet@kernel.org,idosch@nvidia.com,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:49:27 +0100
-Message-ID: <2026120227-guzzler-quickness-a3af@gregkh>
+Date: Wed, 02 Dec 2026 14:49:28 +0100
+Message-ID: <2026120228-uneatable-plastic-08e6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x b10c986f1769287270de248548476f6dc2275d59
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120227-guzzler-quickness-a3af@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120228-uneatable-plastic-08e6@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
