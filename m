@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220927;
-	b=OMwmtYm+zbuKn7g+Ic2R6U4gOfuw0vkRS1cRjFFEgAF4p7WB/5LNxDjbKmc5K7h4+td/
-	 upHiCPsyj0MqMxb4S+i5nsRUTRXA+kuQRbzgy2mx9ZOJrKThxljWHr7TSMoWNk+E197Hw
-	 34U1+UN84lTsHTD6bdVc247gzPb3r78xjkG/WFCr+e4ywVB2eaIEAhLO/GC03izWHemLu
-	 IHri5uKkmxk+n7ftEdrzQvUo/+br3XoC7Rhm8nas6jHvtYiaFsD/tkvoQgCGupMO6ECK8
-	 F5g1k2T/W9d35XJQIceOiO4938wKc1drkv0VyMJogq3oCtSP628iGqhuW5PurZVhVMQ==
+	t=1796220931;
+	b=PnhFUuk0ENX8mPrtQPsj93yijQ/QBKoy6pv8jUx/yJxdC+3cOcnDQ/+OuWUvLGaRklxC
+	 b8/vUTu89wneCt4vkR1mik/NhTNqKgX1KwPX+9NGJp+ByIaf5w3yqxPJQazID5HEs90MD
+	 uDuABB5vyr+06erLbcTKnGslx457FYWJvhNShg1w6jSTKSnTk0/DF/GZCYNCxK2A/Qroj
+	 n6i5E7+PUaeLs+unYHqY/BzJkreA5wmwF7Yo5Y+Ar3HJLAJ4tTl/PNEGbChABoV385LjH
+	 g1+TgF6rXpb+lvdZGqSvfIN+WhZAzYKhlDCNd7ZTgxMNWVoqyUMJ/zNvu1Yl4kexlKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220931;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=86J+Z3p01+EAxStgSKleDJY2NJBP4vGey9/wmiXOrx0=;
-	b=oGDmCguLsSdf7oXeZOHRVZu8W42+tRZbMleNTzcATXtwHHp/HmwYTr/vNA7fU3I/Mdkl
-	 APS9Jt0MwOAvNplL5yPzus/+EpEyNU9nsSZAJBKahj14Lg5uPhGUvez6lM5D4NVZR60Qo
-	 /aF2H+NgNdvJ+5jcMdRkcPcZYbqwvqDVS8jUZ9T3QHoqt0ILeaRNUzCUflkNi7WM1XSWU
-	 jchQ7YCmb134wGknta0Q4DD9vthZRmMvKe2twV9r7YliRS/HfijtVm+pZF92k97+H8BCF
-	 uDTF+lB8NifEhyO6XQkXtBiezY/tPU41ifH1pp1HkADMa/eNb2uDiPFe3wosImoe0dA==
+	bh=wmUvs+nXCKPRRj8MqjjXioX/RkpDvsObKDs3OtHNGcQ=;
+	b=O90A/LQVhYuukyUT+pQHXEDn6wd3Skc/wRh7LeU9zZSWxq6KxT4N40UyvuPnHoVu6UaK
+	 aK+bpgac+I+aivcSVMuydS95wN/Ye3v7OXzu2bGpThcJuc9s8ucSbqvkZ3SSL5TMWGnsH
+	 joXmuFQ0/84lM6D/N0Mqb07CI3s1MCBfyyXEwdKqA+AU140/d3oJv2zc8NqLmYUZYL60m
+	 NlHso2WxtlWHpmAJ6Wure7i7Fl90PyKu83vPDROym8DrdayWsD2QB11w77GxiiCXe7IwU
+	 5Y8cpLKbLMtTZsf6Qm3dnuPg8wiVyVvmhlf8fcZeODuVqE0AMSXCjHYi2yzNjHnvKqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nciMsfwe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w57O7Pme;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB2E6606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:15:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71E2606A323
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:15:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nciMsfwe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78CF1F000C1;
-	Wed,  2 Dec 2026 14:15:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w57O7Pme
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E8C11F00897;
+	Wed,  2 Dec 2026 14:15:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220927;
-	bh=86J+Z3p01+EAxStgSKleDJY2NJBP4vGey9/wmiXOrx0=;
+	s=korg; t=1796220930;
+	bh=wmUvs+nXCKPRRj8MqjjXioX/RkpDvsObKDs3OtHNGcQ=;
 	h=Subject:To:Cc:From:Date;
-	b=nciMsfweLZfm01Sv2alS0Lm6jixOyedqPqPCA/Cd+oGRp37mFUHFnT16osyDLJWwM
-	 mWcTmqrv5VFhij6yMU32AUUhth6vGBI/uMb3wG70k3xKXJ13G9DCmno44jqw9rhHTM
-	 XMsZHsXidpcrH11RjmMEZnZRIQ4AeFkfIGKZavwU=
-Subject: FAILED: patch "[PATCH] drm/vmwgfx: validate backup buffer size in command buffer" failed to apply to 6.6-stable tree
+	b=w57O7PmeRllOUPkO3OmD1MbFIvuWZUlVlPve1X5a0K2Q9bALyUROOP0X/biKBiNnq
+	 DG4I85LfSo1TRLXGzZ5JWu1m6dzpmPPz+4GnOADxNLkRdsoyyh7iPyyG+8hHLPog9a
+	 D51mWEIA0DiJTeFQvKISnmvEUKHa7Y6d3Um8j81c=
+Subject: FAILED: patch "[PATCH] drm/vmwgfx: validate backup buffer size in command buffer" failed to apply to 6.12-stable tree
 To: zack.rusin@broadcom.com,ian.forbes@broadcom.com,zdi-disclosures@trendmicro.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 02 Dec 2026 13:54:56 +0100
-Message-ID: <2026120256-envision-turret-e764@gregkh>
+Message-ID: <2026120256-pants-schnapps-89b4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x c1e6267b9dd3e04f9dc29e500414cc4fc237dec1
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120256-envision-turret-e764@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120256-pants-schnapps-89b4@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
