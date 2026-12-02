@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204130;
-	b=mbZjcMRuhuHAg/2i6sV0/duDgNvDxvmB6ElhGq31mveHYDBIwcU9Xn/dof8JNn9voW4Y
-	 rc+zNZnZQtzZ0MmkUIfkOXFV5lRdjb2GkhPxGswbsnYPbt8OfuGZ13DR09itYFoOoFQHu
-	 ft6AoGNwSwTfis0fXnEp39V6U/6W9573VCg67/J+uXIQg+D56ga2v5Wqvclph5Mfcb6iL
-	 xOHmfxCg93kAsQzUyD+G9s5M0QOaUyyjqfCK6sHUeXOWTzuQmulj1B+ebpd4fuWo6fBxh
-	 5sUW+APAf9qD7Shp2cPheG8PozGo24wghyR4HHlqF4Mh6ortJTKpGs1tWCjPdHcmpIg==
+	t=1796204269;
+	b=SjhQzUyOUX0Rld9/EIvbuU9k1Ov+uqVyVDFRk2Jrm3BWtS2v1GtJNHI9ITTo0meGBcUu
+	 2ujhbS77FPlmklrqCPB7iQXjY0tCcHPDjMMX4/PTNy0duQjnXuHXkKGMTJpZWSxn3zdRS
+	 M7sWoBKs8eGAWHzTJDkBAU2w4JxfI5CUz5OKeUO1GkiJQE00AYOxRn5aulqZyIeYzIL5Q
+	 qvkW3YCxRvTkLXOHsA/4EfWYZ86QTEuwF0rPpJK2SRJYE998zUttH8fR7CEGxfnggzy9Q
+	 fybk/ruIMW+wOkv8m3XKcUBTeVbODZwRMmKwuFqgCVIykolc4DKwUSn5QzxDPLMxp4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204269;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dUR46Ii1YTkqRoAr+HPzpQFUnVpOOGLVmGvcm1zRqto=;
-	b=uSy4riGOjt/HiR6oqi+4BoVmKsn9k3J4Ob0fcdP2Y2YI/v3JzcMcewJPct0DKvdyVOYS
-	 1zOARbYDdH1rs8K9r28NJOzEOIN6Hla4/NK4KO5+KNpB4hinYxIoryQxH+MlXBfs1V2q/
-	 obpnOeT//+UrL5ON7l1CfE7rcY5wkuhqzEgv5LerzEujMC03+XR783pc5avyliYn77pdO
-	 5oz72xZVHQk31L7vXACYDDizXTA7pB75rnP1qYTzGaB5f2Iix/Jyvbl8bXH9uckU5CD8b
-	 DMccMOurDmchW3WMTnAORhJjzHOZn9xUil8ObqIJ1ULlOgKwDoJ/P3acmcaR6DtW+IA==
+	bh=s+/2aWRWf9uTRkZnz4IW59/wz4cvueBuT88NVCcLENc=;
+	b=CmTx6DgK3kMjyho/qmSVGH8D78eQdC1w+DlO3b6tsDrr6y58N9MXJnVp7VDZN+ia0oCE
+	 XvDKuNoOQABtFn7ffYbMwAmO7xbE/hHIBgz0f8NbssziroWNsmSR96wXSezbZpgOmpWmU
+	 +q9tzCctt/B9lY7GxxXds7oKuGEpphVPQAzU1nMr+GZawO3QqxqLeOAu65SwCh1qI2jhu
+	 Ltr9rW0X6C6HTv4f99nNrGoUH3k92C8ZZ6qlhcy35bQALx4naZsZCFOf16D8FR03dIhjG
+	 DJkGlBpwxkNw+twrHmCR1rUV70FdPpnPJHPHK4iV5RWiuamoll/4zvnPI1LKNuH75FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/snhsoJ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1dbyg7V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 732D5606A31A;
-	Wed,  2 Dec 2026 09:35:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7707606A31A;
+	Wed,  2 Dec 2026 09:37:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/snhsoJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643E31F0089C;
-	Wed,  2 Dec 2026 09:35:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1dbyg7V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 352F01F00897;
+	Wed,  2 Dec 2026 09:37:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204129;
-	bh=dUR46Ii1YTkqRoAr+HPzpQFUnVpOOGLVmGvcm1zRqto=;
+	s=k20260515; t=1796204269;
+	bh=s+/2aWRWf9uTRkZnz4IW59/wz4cvueBuT88NVCcLENc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W/snhsoJluyNy++x+uYsgFxhnvFos3LBJ5JtYhIrv6stb0giC4qcZmMz66BkC85Pb
-	 ZhhoM0lvGUPk6MqZ/4m0+lrG4wcuWk2jzbtxpDL58FECBFxdZG3zCHqrqIU9ld6AOb
-	 eMxk4EHX3i0IaGICaQ/cEZ+Eht5P12sVjLegj/tj1RHbVwRzXKy0I6nrB87h6QSDJF
-	 QXLkI5rv+OjIUNIdD466bs89BznqLTFaSwf+ns0n5/LIihhq99wfDLboOM/lJ4gBwz
-	 3diXj1GbqrbzsIG6KiON4bQb4mzqe/eBO+ObEOS0XvhVsaPeeEvlFBsKrB09H8Pi0B
-	 nHjgFbdRJIPbw==
+	b=P1dbyg7VQemH4CiqFplkJ2I4l99Kfv3LA/S3Ee/QVpEX5Zjow3trm8H6Cel4pOk8q
+	 sCM2bjM0N7+FvJGFVs2FPxNQFTxSGqDZFIPZ8qNuvgV3lEhEEX+myvirrsHu+jLdxs
+	 +qXLEcSEZJxoufMn4qEEZ4eHhO5wvm0QOFVvjwtqI3QPbQIk/IANGdgiaUfk7MvOrh
+	 7IRcwmsfn4NXfKOLjr3hiuH/O3McjXq5FJr+PZfR6zOs4xtiMAkoXDxDkM67+9SjrZ
+	 BGi2hZFJKgHA+LBEQuTfJpHMMHkO2ljyUi+sRWRu3+iyjyjZjeTGflCBmK7vEuLJzI
+	 lfBzyUR1IhEAg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Santosh Shilimkar <ssantosh@kernel.org>,
 	Krzysztof Kozlowski <krzk@kernel.org>,
-	Aneesh V <aneesh@ti.com>,
+	Evgeniy Polyakov <zbr@ioremap.net>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Grant Likely <grant.likely@secretlab.ca>,
-	Benoit Cousson <b-cousson@ti.com>,
+	David Fries <David@Fries.net>,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 7/8] memory: emif: Avoid __fls(0) and underflow in of_get_ddr_info()
-Date: Wed,  2 Dec 2026 09:33:54 +0000
-Message-ID: <144a9050516939f090b0e7e176b24e0e9ededaad.1796203994.git.lee@kernel.org>
+Subject: [PATCH 1/6] w1: Free slave structure in w1_slave_release()
+Date: Wed,  2 Dec 2026 09:36:43 +0000
+Message-ID: <04fc999ac2352c9b97aaa284983a2a44bd0c12e4.1796204137.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796203994.git.lee@kernel.org>
-References: <cover.1796203994.git.lee@kernel.org>
+In-Reply-To: <cover.1796204137.git.lee@kernel.org>
+References: <cover.1796204137.git.lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,52 +64,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-of_get_ddr_info() uses `x & (x - 1)` to test whether the "density" and
-"io-width" device tree properties are powers of two before calling
-__fls().  When either property is missing or zero, `0 & -1` evaluates
-to zero and __fls(0) is called, which has undefined behaviour.  Small
-power-of-two values (density < 64 or io-width < 4) also underflow when
-subtracting 5 or 1 from the bit index.
+w1_unref_slave() calls kfree(sl) immediately after device_unregister(),
+violating the driver model lifetime rules.  If another thread holds a
+reference on sl->dev (such as via sysfs or device iteration), the
+embedded struct device is freed while still in use, causing a
+use-after-free when w1_slave_release() later runs.  Similarly,
+__w1_attach_slave_device() calls put_device(&sl->dev) on registration
+failure, so freeing sl in w1_slave_release() means
+w1_attach_slave_device() must not touch or free sl afterwards.
 
-Use is_power_of_2() and check the minimum valid values (64 Mb for
-density and 4 bits for io-width) before calling __fls().
+Move kfree(sl) and the final atomic_dec(&master->refcnt) into
+w1_slave_release() so both the slave and its master remain valid until
+the final device reference is released.  Adjust w1_unref_slave() to
+decrement dev->refcnt only when refcnt remains non-zero, and update the
+error path in w1_attach_slave_device() accordingly.
 
-Fixes: e6b42eb6a66c ("memory: emif: add device tree support to emif driver")
-Closes: https://sashiko.dev/#/bug/linux-c8a6e639-7c1a-4114-99be-f6df07f04fb4
+Fixes: 9fcbbac5ded4 ("w1: process w1 netlink commands in w1_process thread")
+Closes: https://sashiko.dev/#/bug/linux-8d066669-dde3-4c3f-a842-12383edebc99
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/memory/emif.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/w1/w1.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/memory/emif.c b/drivers/memory/emif.c
-index 886c2ca0dc19..cb2c49028d6c 100644
---- a/drivers/memory/emif.c
-+++ b/drivers/memory/emif.c
-@@ -10,6 +10,7 @@
- #include <linux/cleanup.h>
- #include <linux/err.h>
- #include <linux/kernel.h>
-+#include <linux/log2.h>
- #include <linux/reboot.h>
- #include <linux/platform_data/emif_plat.h>
- #include <linux/io.h>
-@@ -892,13 +893,13 @@ static void of_get_ddr_info(struct device_node *np_emif,
- 	of_property_read_u32(np_ddr, "io-width", &io_width);
+diff --git a/drivers/w1/w1.c b/drivers/w1/w1.c
+index 4eb785c643c9..048cf8cb7f6b 100644
+--- a/drivers/w1/w1.c
++++ b/drivers/w1/w1.c
+@@ -75,11 +75,17 @@ static void w1_master_release(struct device *dev)
+ static void w1_slave_release(struct device *dev)
+ {
+ 	struct w1_slave *sl = dev_to_w1_slave(dev);
++	struct w1_master *master = sl->master;
  
- 	/* Convert from density in Mb to the density encoding in jedc_ddr.h */
--	if (density & (density - 1))
-+	if (!is_power_of_2(density) || density < 64)
- 		dev_info->density = 0;
- 	else
- 		dev_info->density = __fls(density) - 5;
+ 	dev_dbg(dev, "%s: Releasing %s [%p]\n", __func__, sl->name, sl);
  
- 	/* Convert from io_width in bits to io_width encoding in jedc_ddr.h */
--	if (io_width & (io_width - 1))
-+	if (!is_power_of_2(io_width) || io_width < 4)
- 		dev_info->io_width = 0;
- 	else
- 		dev_info->io_width = __fls(io_width) - 1;
+ 	w1_family_put(sl->family);
+-	sl->master->slave_count--;
++	master->slave_count--;
++#ifdef DEBUG
++	memset(sl, 0, sizeof(*sl));
++#endif
++	kfree(sl);
++	atomic_dec(&master->refcnt);
+ }
+ 
+ static ssize_t name_show(struct device *dev, struct device_attribute *attr, char *buf)
+@@ -761,10 +767,8 @@ int w1_attach_slave_device(struct w1_master *dev, struct w1_reg_num *rn)
+ 
+ 	err = __w1_attach_slave_device(sl);
+ 	if (err < 0) {
+-		dev_err(&dev->dev, "%s: Attaching %s failed.\n", __func__,
+-			 sl->name);
+-		atomic_dec(&sl->master->refcnt);
+-		kfree(sl);
++		dev_err(&dev->dev, "%s: Attaching %02x-%012llx failed.\n",
++			__func__, rn->family, (unsigned long long)rn->id);
+ 		return err;
+ 	}
+ 
+@@ -806,12 +810,9 @@ int w1_unref_slave(struct w1_slave *sl)
+ 
+ 		w1_family_notify(BUS_NOTIFY_DEL_DEVICE, sl);
+ 		device_unregister(&sl->dev);
+-		#ifdef DEBUG
+-		memset(sl, 0, sizeof(*sl));
+-		#endif
+-		kfree(sl);
++	} else {
++		atomic_dec(&dev->refcnt);
+ 	}
+-	atomic_dec(&dev->refcnt);
+ 	return refcnt;
+ }
+ 
 -- 
 2.56.1.911.g883d8bcb20-goog
 
