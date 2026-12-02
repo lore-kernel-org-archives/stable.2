@@ -1,90 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214347;
-	b=AAc+0rLyueGe/TDF/8+yWNrMEFXt8NqIKRiTXUzNNGtdO8z5KwQeg0LNFYAoCoOCjTgC
-	 usT74ig3NGZut0oq8MkjcJeIsGiwpJBnT4WC8GsEoITdItQ4iN1rsN5UOUKUlXrXcLeyP
-	 6XuHkvygSKh0dr71qNJQ1CvJmU2/J9T5DdNl2G11e0Wnv7cD0EqWhD2tiHDSEtauhjatZ
-	 9kmdoDYGLgeA8nMqYCxSx/h2XV2qeTpP7P2/5Xv8vhZ8S5iL+ukspDtC7pmC45yLFPfkr
-	 qkNFqPCSR99Xnioqm6AnPiJwlpRi6E+FKvky9PNcLee0QgIFb7UDloqAvN8rY9k2QlQ==
+	t=1796214997;
+	b=CuC89D1+OfrR0owr1vtb7r5N7+gOMQX2WjJEJUGus6jZYTYffL2ezXBXuz43ze9e82LL
+	 v/80C4KbuD4i5SqbJjAzzAP8e9f6lGuAu9gH8q9bK1cE9EozCVohGjbUCgeUrCWfvzfZQ
+	 9EkHfzGqCQvJLwhiSv85bES1j0KCRp/hxj3XRui0vFq5RcNawNEoXbOQELCnvUAZvBWaY
+	 HmLUeYSDrXIzPfzazL5xdEptI/gG7iSoBvZs6nkziz0q3Gud1D2Atq2nIb5cAUQbYnJnN
+	 U1P1Tpq6dVL0MAY9Gl4YyIVw47qE/i1iNwdwPQ34tcsIQKz0Jw4kIU4iRqy2CORaB5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214347;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=skV42g1XrOMIV4r4kUgaf3CUu01or/cbYTtIh6nqTrs=;
-	b=wXUULRxF1TD8G/7dWylyMqQD9Ay/RgJ1ROw92z7ISUex1UHstsk1FVuZwwkFGF6KEqtf
-	 VENjmQ4BXPGxskMMjYh4xlpGTAl1dLp5mY59ZvmtdMBOJdXc50aOgdTjOOKERaLwyqGBQ
-	 R6H162vvJ01q+fFLQEL8acNoXchjmDYD3jHWYrgQZ0RFVh9tl27JjLEnPbkWZY2mrFUK8
-	 7NabqjrIf+sytcQoi0w0zPEPGR907nXryYtFDx8uVuMAZtqqV0nJbihd8gn2fEhCdChEd
-	 +3Zk2P74T8ydmVJDcJ24xdb1v2Gb6CuOmOpPEIdDuVHOPvYB41pLSOZzGsPGmdTnkZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214997;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uolXV8/OVN2gnQnZTf1yDsFvfN2ddfd6t2RraOEceDY=;
+	b=aZiSj5Qh2aDGI/NYfm4pyTA7/ZAd0RXLHFvOGiaBAV3y7X1E2I2Ygj2ibs5QUkJajNvs
+	 who6HS0IxhwRde2BkcTgLSlkmmuXkGHwH8DIb8ZToiuUBNWqQOxzaWa30fr/MYy10P/2a
+	 EVvrOv4iZtOWz+C34FF6JUemEl3gkvH3wqlenPK3D8hUxeegpVmPHnQWDsbJZ8/7zRuUm
+	 UmM4fmeyWgTd74MW+ZGJMWPHYE+u0yQs3FHQMy+19n8/3LKcUabnyVotcES9IaIK0Q/Jb
+	 UnUjoA4Vm8+ejrvhsbmmFV78w5LZ7sS59cyny8psXc3mF8D4IzfVhc09eAFqTHy9NAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ofs9RFKz;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8p27To6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38747606A31A;
-	Wed,  2 Dec 2026 12:25:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38747606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F367606A323
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 12:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ofs9RFKz
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AM38m3160433;
-	Wed, 2 Dec 2026 12:25:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=skV42g1XrOMIV4r4k
-	Ugaf3CUu01or/cbYTtIh6nqTrs=; b=Ofs9RFKzR6NnKJxUlNxWzt4QXbJRGTkw/
-	JS/iLMZLNb9T2a9utm25azzKacHOtB/UqfZByencf0Zbq2xta8JZe6J5Fja10r5+
-	W6MCyfKLpSxn9mJPyz4hzaZFPV+HsQnA8Ms26jKLXmHJBgkwEbnystMdXm5hkMe1
-	fPp1ykzBkDEdjLTF4qsH/atGsNSB6O8vPMe3V8/hyzCe7K1jdFQwygX1wfCOJFsW
-	jr2oeK3eSWTHwvwFP03Kv6UsWrFwS0zZu/DF1efvWDfWUiAq8U3jP0UbUNTW5Szc
-	Su05WOEYyATHzsTB/VXN/B6dE0zTjpdCVJnEm7HSZo5Px8p5HNDRw==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchsjty-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 12:25:24 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BUuv42046259;
-	Wed, 2 Dec 2026 12:25:24 GMT
-Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajs9r0h-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 12:25:24 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
-	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2CPN9N23200426
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 12:25:23 GMT
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2F0725803F;
-	Wed,  2 Dec 2026 12:25:23 +0000 (GMT)
-Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 98C0F58055;
-	Wed,  2 Dec 2026 12:25:20 +0000 (GMT)
-Received: from li-7897874c-2179-11b2-a85c-c322b68a81ac.ibm.com.com (unknown [9.111.87.152])
-	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 12:25:20 +0000 (GMT)
-From: Janosch Frank <frankja@linux.ibm.com>
-To: pbonzini@redhat.com
-Cc: kvm@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
-        borntraeger@linux.ibm.com, cohuck@redhat.com,
-        linux-s390@vger.kernel.org, imbrenda@linux.ibm.com,
-        Yvan Janssens <yvanj@cyber.gent>, stable@vger.kernel.org
-Subject: [GIT PULL 3/4] KVM: s390: vsie: Rewind the PSW of ESA mode guests in the right format
-Date: Wed,  2 Dec 2026 13:14:09 +0100
-Message-ID: <20261202122437.289764-4-frankja@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202122437.289764-1-frankja@linux.ibm.com>
-References: <20261202122437.289764-1-frankja@linux.ibm.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8p27To6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0E01F000C1;
+	Wed,  2 Dec 2026 12:36:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796214996;
+	bh=uolXV8/OVN2gnQnZTf1yDsFvfN2ddfd6t2RraOEceDY=;
+	h=Subject:To:Cc:From:Date;
+	b=r8p27To6nvbc8FgnK/gwlHw4i44pXzDmJ7/EphvkAz97NeqlcD0W6kzo2VYI/vjmd
+	 rYMWn55zJA7aGEWzV9VW6UPCJO4r2pCLcwFOcZ5hLS7KLgovjCzkaZ13ub8XIAP0L8
+	 BKitreDUxXSQqhsfoFjlFN3zpdWmSY0TKZQWVQxA=
+Subject: FAILED: patch "[PATCH] drm/amd/display: Hold the VRR vblank reference only on active" failed to apply to 7.3-stable tree
+To: hugo@hsal.es,Wayne.Lin@amd.com,alexander.deucher@amd.com,ivan.lipski@amd.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 02 Dec 2026 13:34:45 +0100
+Message-ID: <2026120245-early-dyslexia-23e5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,104 +51,217 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfXzLafLsIehfkB
- yOFphHrQHCihwYWdRApJj9XFx2rn+EDMCxg/PX8Stq5Z5r9zmoUJOBwuIhb+z+oKalS1uOSS1fr
- SUDYg2elH6eu9HMAOZR5NFHdp++vGwHCYFo23Q38ZUBqT/BrmdrBTR61lXMMEX+t+tcuIzJiVW4
- 5gMJEwhepndJsHAr4fEiNtGzOpuqc2hJj4ZxoO1t5Xn48EMbhUU+8dXv6KaPCSQfnpWMG23yonn
- Tj2uWpvytkF8Te7ajQO5duNQnA2nAxDsrEHrazePltQjctK2IiwQknl80xwGCCwL7dBnsgMS+SY
- Vl9XGWrYefiGYJOkFiXe7/cffl3hKqobSKDtfzG5Xy74vZA1aYrZJ7ReSkI3Y6A/iVB18S4q/6s
- NeZ0wUZZvrpuRPqMZ39YevoIzqkH7HoJ0ZV91LG1cDXlQjAaXzOI+droJiV5VlFMoFwa6deaOwX
- 4wdOicWte7wE+wkovlA==
-X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b100e34 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=l9r1cnm4-fEY1RtK:21 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
- a=VnNF1IyMAAAA:8 a=z1rVN1QIY2vfavnEKDcA:9
-X-Proofpoint-ORIG-GUID: 21qIScqnGbehyBCOObI4l2wcCjHeDtni
-X-Proofpoint-GUID: 21qIScqnGbehyBCOObI4l2wcCjHeDtni
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfX1qlp8mBQ8Zqi
- GwrQqvHLiImj/NkLZ4s8zPD8eEPNBqqS7sfWC/5ABKav7vp+OZcLVor++0IHxNH4SFxv67tnbiT
- +R4cH4MiklB2dGVTzqFcu5PP+EKYQ6I=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1011
- adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020048
 
-From: Yvan Janssens <yvanj@cyber.gent>
 
-ESA-mode guests in vsie have existed since commit b0ad874d9852 ("KVM:
-s390: vsie: Allow non-zarch guests"); they use the 8-byte short PSW -
-the mask and instruction address share one doubleword.
+The patch below does not apply to the 7.3-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-vsie's PSW rewind originally still changed the second doubleword, which
-is unused in ESA mode, so the instruction is skipped instead of
-repeated. One visible effect is that the first STFLE after entering SIE
-does nothing in a nested guest.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-This patch adds a vsie-specific rewind function that handles both
-formats; no short-PSW type is introduced - for ESA guests mask and
-address are written into the mask field.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git checkout FETCH_HEAD
+git cherry-pick -x ad40065dc8bd5a5e16b13523d9fef6ac94cf2b66
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120245-early-dyslexia-23e5@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
-Fixes: b0ad874d9852 ("KVM: s390: vsie: Allow non-zarch guests")
-Cc: stable@vger.kernel.org # 7.1+
-Signed-off-by: Yvan Janssens <yvanj@cyber.gent>
-Reviewed-by: Janosch Frank <frankja@linux.ibm.com>
-Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-[frankja@de.ibm.com: Changed commit message as suggested by Christian]
-Signed-off-by: Janosch Frank <frankja@linux.ibm.com>
----
- arch/s390/kvm/s390/vsie.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+Possible dependencies:
 
-diff --git a/arch/s390/kvm/s390/vsie.c b/arch/s390/kvm/s390/vsie.c
-index e2cb9bd411fd..426724830c58 100644
---- a/arch/s390/kvm/s390/vsie.c
-+++ b/arch/s390/kvm/s390/vsie.c
-@@ -958,6 +958,20 @@ static inline void clear_vsie_icpt(struct vsie_page *vsie_page)
- 	vsie_page->scb_s.icptcode = 0;
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From ad40065dc8bd5a5e16b13523d9fef6ac94cf2b66 Mon Sep 17 00:00:00 2001
+From: Hugo Sales <hugo@hsal.es>
+Date: Sat, 31 Oct 2026 14:33:51 +0000
+Subject: [PATCH] drm/amd/display: Hold the VRR vblank reference only on active
+ CRTCs
+
+amdgpu_dm_handle_vrr_transition() takes a vblank reference when a CRTC
+state turns VRR on and drops it when a later state turns it off. It only
+looks at freesync_config.state, and disabling a CRTC keeps that state,
+so a suspend or DPMS off with VRR active keeps the reference
+
+On resume, drm_atomic_helper_resume() first calls drm_mode_config_reset(),
+which swaps the CRTC state for a zeroed one. The restored state then goes
+from VRR_STATE_UNSUPPORTED to active and takes a second reference, and
+the first is never dropped. The vblank irq stays on for good, so the CRTC
+never idles and PSR is never entered
+
+A VRR change on a disabled CRTC can't take the reference at all, since
+vblank is off there and drm_crtc_vblank_get() fails with a WARN
+
+On a Cezanne laptop with VRR always on, each suspend added one to the
+eDP CRTC's vblank refcount, and it stayed at 1 rather than 0 after VRR
+was turned off again
+
+Treat VRR as active for the reference only while the CRTC is active too.
+Disabling the CRTC then drops it and enabling it takes it again, which
+balances suspend, resume and DPMS, and the get only happens once
+manage_dm_interrupts() has turned vblank on
+
+Fixes: 66b0c973d7f7 ("drm/amd/display: Prevent vblank irq disable while VRR is active. (v3)")
+Reviewed-by: Ivan Lipski <ivan.lipski@amd.com>
+Signed-off-by: Hugo Sales <hugo@hsal.es>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 4232ec2333ab3ef16520b399b30d50f17ceb9c63)
+Cc: stable@vger.kernel.org
+
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
+index 0be4506e9ae5..2255ee5f8341 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
+@@ -400,8 +400,16 @@ void amdgpu_dm_handle_vrr_transition(struct amdgpu_display_manager *dm,
+ 				     struct dm_crtc_state *new_state)
+ {
+ 	struct amdgpu_device *adev = dm->adev;
+-	bool old_vrr_active = amdgpu_dm_crtc_vrr_active(old_state);
+-	bool new_vrr_active = amdgpu_dm_crtc_vrr_active(new_state);
++	/*
++	 * A disabled CRTC keeps its freesync state, but drm_crtc_vblank_get()
++	 * fails there because vblank is off. Hold the reference only while
++	 * the CRTC is active as well, which also covers resume, where the
++	 * reset state lost track of the reference taken before suspend
++	 */
++	bool old_vrr_active = old_state->base.active &&
++			      amdgpu_dm_crtc_vrr_active(old_state);
++	bool new_vrr_active = new_state->base.active &&
++			      amdgpu_dm_crtc_vrr_active(new_state);
+ 
+ 	/* Only DCE gates vupdate on VRR, keep it enabled for DCN */
+ 	bool vrr_gates_vupdate = amdgpu_ip_version(adev, DCE_HWIP, 0) == 0;
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
+index 5ad50bc31613..658b2630923d 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
+@@ -813,8 +813,10 @@ static void dm_test_handle_vrr_transition_round_trip(struct kunit *test)
+ 	mutex_init(&adev->dm.dc_lock);
+ 
+ 	old_state.base.crtc = &acrtc->base;
++	old_state.base.active = true;
+ 	old_state.stream = stream;
+ 	new_state.base.crtc = &acrtc->base;
++	new_state.base.active = true;
+ 	new_state.stream = stream;
+ 	new_state.freesync_config.state = VRR_STATE_ACTIVE_VARIABLE;
+ 
+@@ -825,6 +827,99 @@ static void dm_test_handle_vrr_transition_round_trip(struct kunit *test)
+ 	KUNIT_EXPECT_EQ(test, atomic_read(&vblank->refcount), 0);
  }
  
-+static void vsie_rewind_psw(struct kvm_s390_sie_block *scb, int ilen)
++/*
++ * Runs a transition on a CRTC whose vblank is on with two references held,
++ * so a get or put never has to enable or disable it, and returns the
++ * refcount afterwards
++ */
++static int dm_test_vrr_transition_refcount(struct kunit *test,
++					   bool old_active, enum mod_vrr_state old_vrr,
++					   bool new_active, enum mod_vrr_state new_vrr)
 +{
-+	u64 addr_mask;
++	struct amdgpu_device *adev = dm_kunit_alloc_adev(test);
++	struct amdgpu_display_manager *dm = dm_kunit_alloc_dm(test);
++	struct dm_crtc_state *old_state, *new_state;
++	struct drm_crtc *crtc;
++	int refcount;
 +
-+	if (atomic_read(&scb->cpuflags) & CPUSTAT_ZARCH) {
-+		scb->gpsw.addr = __rewind_psw(scb->gpsw, ilen);
-+		return;
-+	}
-+	/* ESA short PSW: mask and address both live in gpsw.mask */
-+	addr_mask = scb->gpsw.mask & PSW32_ADDR_AMODE ? PSW32_ADDR_INSN : 0x00ffffffUL;
-+	scb->gpsw.mask = (scb->gpsw.mask & ~PSW32_ADDR_INSN) |
-+			 ((scb->gpsw.mask - ilen) & addr_mask);
++	KUNIT_ASSERT_EQ(test, drm_vblank_init(&adev->ddev, 1), 0);
++	adev->ip_versions[DCE_HWIP][0] = IP_VERSION(2, 1, 0);
++	dm->adev = adev;
++	mutex_init(&dm->dc_lock);
++
++	crtc = kunit_kzalloc(test, sizeof(*crtc), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, crtc);
++	crtc->dev = &adev->ddev;
++
++	old_state = kunit_kzalloc(test, sizeof(*old_state), GFP_KERNEL);
++	new_state = kunit_kzalloc(test, sizeof(*new_state), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, old_state);
++	KUNIT_ASSERT_NOT_NULL(test, new_state);
++	old_state->base.crtc = crtc;
++	old_state->base.active = old_active;
++	old_state->freesync_config.state = old_vrr;
++	new_state->base.crtc = crtc;
++	new_state->base.active = new_active;
++	new_state->freesync_config.state = new_vrr;
++
++	adev->ddev.vblank[0].enabled = true;
++	atomic_set(&adev->ddev.vblank[0].refcount, 2);
++
++	amdgpu_dm_handle_vrr_transition(dm, old_state, new_state);
++	refcount = atomic_read(&adev->ddev.vblank[0].refcount);
++
++	/* drm_vblank_init_release() warns if vblank is still enabled */
++	adev->ddev.vblank[0].enabled = false;
++	atomic_set(&adev->ddev.vblank[0].refcount, 0);
++
++	return refcount;
 +}
 +
- /* rewind the psw and clear the vsie icpt, so we can retry execution */
- static void retry_vsie_icpt(struct vsie_page *vsie_page)
- {
-@@ -970,7 +984,7 @@ static void retry_vsie_icpt(struct vsie_page *vsie_page)
- 		if (!ilen)
- 			ilen = 4;
- 	}
--	scb_s->gpsw.addr = __rewind_psw(scb_s->gpsw, ilen);
-+	vsie_rewind_psw(scb_s, ilen);
- 	clear_vsie_icpt(vsie_page);
- }
++/**
++ * dm_test_vrr_transition_crtc_off_drops_ref - Test disabling the CRTC drops the ref
++ * @test: The KUnit test context
++ *
++ * Disabling the CRTC keeps the freesync state, as on suspend or DPMS off.
++ * The reference must still be dropped, since resume restores the state from
++ * a reset one and takes a new reference
++ */
++static void dm_test_vrr_transition_crtc_off_drops_ref(struct kunit *test)
++{
++	KUNIT_EXPECT_EQ(test,
++			dm_test_vrr_transition_refcount(test, true, VRR_STATE_ACTIVE_VARIABLE,
++							false, VRR_STATE_ACTIVE_VARIABLE),
++			1);
++}
++
++/**
++ * dm_test_vrr_transition_crtc_on_takes_ref - Test enabling the CRTC takes the ref
++ * @test: The KUnit test context
++ *
++ * Covers resume, where the old state is a reset one, and DPMS on
++ */
++static void dm_test_vrr_transition_crtc_on_takes_ref(struct kunit *test)
++{
++	KUNIT_EXPECT_EQ(test,
++			dm_test_vrr_transition_refcount(test, false, VRR_STATE_UNSUPPORTED,
++							true, VRR_STATE_ACTIVE_VARIABLE),
++			3);
++}
++
++/**
++ * dm_test_vrr_transition_crtc_off_keeps_ref - Test no ref change while off
++ * @test: The KUnit test context
++ *
++ * A disabled CRTC has vblank off, so a VRR change there must neither take
++ * nor drop a reference
++ */
++static void dm_test_vrr_transition_crtc_off_keeps_ref(struct kunit *test)
++{
++	KUNIT_EXPECT_EQ(test,
++			dm_test_vrr_transition_refcount(test, false, VRR_STATE_UNSUPPORTED,
++							false, VRR_STATE_ACTIVE_VARIABLE),
++			2);
++}
++
+ static struct kunit_case amdgpu_dm_freesync_tests[] = {
+ 	/* amdgpu_dm_is_timing_unchanged_for_freesync */
+ 	KUNIT_CASE(dm_test_timing_unchanged_null_args),
+@@ -867,6 +962,9 @@ static struct kunit_case amdgpu_dm_freesync_tests[] = {
+ 	/* amdgpu_dm_handle_vrr_transition */
+ 	KUNIT_CASE(dm_test_handle_vrr_transition_inactive),
+ 	KUNIT_CASE(dm_test_handle_vrr_transition_round_trip),
++	KUNIT_CASE(dm_test_vrr_transition_crtc_off_drops_ref),
++	KUNIT_CASE(dm_test_vrr_transition_crtc_on_takes_ref),
++	KUNIT_CASE(dm_test_vrr_transition_crtc_off_keeps_ref),
+ 	{}
+ };
  
-@@ -1423,7 +1437,7 @@ static int vsie_run(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
- 		scb_s->icptcode = ICPT_PROGI;
- 		scb_s->iprcc = PGM_ADDRESSING;
- 		scb_s->pgmilc = 4;
--		scb_s->gpsw.addr = __rewind_psw(scb_s->gpsw, 4);
-+		vsie_rewind_psw(scb_s, 4);
- 		rc = 1;
- 	}
- 	return rc;
--- 
-2.56.1
 
