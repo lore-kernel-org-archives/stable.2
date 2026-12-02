@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221188;
-	b=cQUnsioQPHn2nEyTVpIeZwG/+ixRha4opkg12UtecvsMrzZurUdF098po31p4wWCP0ha
-	 U7qIhM99dv8KzOlMu67VBCpBka8RTOMCAXkWomJctcf7+LoSGkG8tLVsI5Mmqgeb43LW/
-	 J9lLqDoz01scjSuuT6WqOku6qpN8+ASyLbczSQVBUBrNrz4VJVK3x0zwDhVhPPdRl+xUH
-	 P4SNH9wm3iVXM+R/9BdVqEMcRUQULZde1T7GtC+ViwB35nECB4IfPIaZmfAt6YJyfEmWd
-	 qdLgeZ0VfPryvMlg7vaMKNeBgLiinz9E0GW+/bJNCfU9w9Ny6caRYNmY9J6stj8621g==
+	t=1796221191;
+	b=cHOJbiqDuZd31UFquEduDe2LmS0s8+77jsX5A4wtiV763WxJrEKBlq3SgTNJCS2lGlAB
+	 dzr35OSGaomVZzc/T5Z1Pzg0f4DL1NBlgG8CNr+l9JyptPuMVbi7ubhZMgO9i5mMdB7Rd
+	 v+jMM/B6zXrCFR5bw0PAxmn6cyY8S+g8zWDvYZU/CUI4hpB0BGernQnUrAdvmoWSWm7N3
+	 ueDo8y1P5x7oAccZ4pTomZASb0loh4aeygb/H+H/MCBKPkzA0GUbH3b+Iv3EDUSw5z/7Z
+	 UAtdR2v/SiPErpYbXLj9hZZu6+18Aq8rAP9aBiQCe9LVGq784lf9PCis8U/mnxEXMxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221191;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=INTh363CLVckia6SLrbbZDuuM7ojgZTl/yU5ppOs1Bc=;
-	b=05dg/8WzjkscPInSwkDsvwLCPzxwHmLd9QkKgyKtnN8tmusxmgpasgLoloj1zzIS0WuA
-	 uxcSdojMheV7JY72YSpY5KRPRJp0HQ97iutDiIeUv0t/fcFDlMCoNOhG0lyXaaFoLilCD
-	 f4ckJLSJ+qBcBdewqTynhY+u9w+sSqvilU8ZbThijoBC+eOEqPIxY3atxjXrSlhZpGiw/
-	 4GK7QYVe6DuRRZwwJ/HXCDwb/R0JHwegnZ1vVUnVfId9GOYnCOXonLB7tWBVVpn/S4AZ5
-	 MCnxoklPYIog4TpyrPBDK95DJ0q0tdDyJfJelahUSHxfr5kcbvzKS65a/teWbzzItiw==
+	bh=EFAserwwtbnR73PrATXErVpHpFBqhFH8+07AQJlJqBs=;
+	b=R340HeKzxouPUoIN5zSL9VK804k7fhNB/oFDdoSU6OID9Vi44aYYBQGKL2KRJeXQrnbo
+	 f2W6JPw0Bco8UWfZNAXrHlwsUUZ/IYrZWFkgB1uHKKKe9CwHICVF0sRKMWteJq3+jT6jE
+	 86JNjlc2Ya5NzAu+Ja66IydXSn1umvifPxtnuDRS1jvpNJlbC5gfHjstc3Pr2v7FCFlMq
+	 NTG8a62Fb2RLcJHvRMzpubXY1JDRULX8jBssRW1jg/BiHkplHSIklypodwfrB09Fhytoc
+	 TTstmWgtG06thRo5KB2tbER3BFYqjewznBMoSGZsiLp/qXHGug85Y/RYfyHhtzPuJjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c4IXAQfe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OqG2xUtg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30346606A325
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58CCC606A327
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c4IXAQfe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E4B61F000C1;
-	Wed,  2 Dec 2026 14:19:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OqG2xUtg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64BE81F00897;
+	Wed,  2 Dec 2026 14:19:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221188;
-	bh=INTh363CLVckia6SLrbbZDuuM7ojgZTl/yU5ppOs1Bc=;
+	s=korg; t=1796221190;
+	bh=EFAserwwtbnR73PrATXErVpHpFBqhFH8+07AQJlJqBs=;
 	h=Subject:To:Cc:From:Date;
-	b=c4IXAQfeXNhL1DvkFVpUWsm/0qKETdfzd1+miaHzT3GEws4zsrIKQ31Jh4ddDuG9h
-	 dWfgNIiyyS46lk+fIwI+96Lrcl/aF0v1wF5K0WukFYsbEc9KOZPK0JgBTzauCllmM1
-	 k3vS50kAmFuteNZ7QuWiLWCumyhIkyDuSvDbiW2o=
-Subject: FAILED: patch "[PATCH] ipvs: avoid stack overflow from recursive connection" failed to apply to 6.12-stable tree
+	b=OqG2xUtgS1/r13o/wwKt2ON8uIkcNG3rUf5A7xaIz20kkbxDc6phU1sCdlPDnrZza
+	 BtcXnHiuwcHCWwPpRLRTPgQDYYn0M4d2eOF9esqC7PBdu1dHjVr3/3ny59LDTuEcOo
+	 BY1rXxOtaT/QIMAWdi22ROxU6jPINW7IExFJNGgA=
+Subject: FAILED: patch "[PATCH] ipvs: avoid stack overflow from recursive connection" failed to apply to 6.1-stable tree
 To: zihanx@nebusec.ai,ja@ssi.bg,pablo@netfilter.org,root@tr0jan.top,vega@nebusec.ai
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:14:13 +0100
-Message-ID: <2026120213-viability-premium-1a2c@gregkh>
+Date: Wed, 02 Dec 2026 14:14:14 +0100
+Message-ID: <2026120214-payable-outback-0558@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x d4e4cd04de2c47ed05f837a26edd20c56be3f097
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120213-viability-premium-1a2c@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120214-payable-outback-0558@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
