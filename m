@@ -1,125 +1,125 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796204594;
-	b=V30nrk78kjZkciWkJamjXE/DrnRa72eJTAD60A6bR2eEFpvU/xYzZD0bqXdTqpCL1ebg
-	 0b+Gwi0zAnm3y0SXWM4Bw3cXnfNlGaww0H6nJ5YdBbto5KmmzBcemeTqOHUomIlykQRx7
-	 Go/VWEqGdYNi6ae6duHiN0goxMkjcfOdwARsGJ3nBejEQv7MiX+ccqL4UmSECPw44G88d
-	 tWSoDvurNHF/CI9Df87OnJbsoEz/zIM3D5bjA6+Kh5k0Vwso+qDGr5HuQ+K4MXbG/NkJN
-	 JlQXTRCx5Vw1U2piLErxQSj9TTWccu925lG3/kkk44DTGmzgINKRj4wHc5SnnnWQngQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204594;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=FCA0QvllTK/ZllXuhwOzdbk1jbGL9JFt8ELEXNOwGBs=;
-	b=R4X6GApFYsIuGfjjcwJnc/IXQcnjqMzlEZhtKXsg+L3Rt8FCUbfHzfcVmqz+XKNSHy/T
-	 9vcGBdKn+jJ4Mol2HbzQhODpAcCLMs3h6cjoPxE2fRZyWDsdeGJZNRyt0NBlSIBYE485L
-	 bPnQkVYO3u+MANt+975o2xXDCKHRX/CZe2qQwb23yT5QPX03Uh2zc5zN4l8iuGNJoAVT8
-	 rgr6b/bMeBIiJbEoQoKPR2Olv5+yOHPyKghFcQR/Cx1atAqo6iy2gDjgSNP7etreaMrUS
-	 8EkOB4BVjkgSxA4gzK7+7jeB/oceV0gk5bY4vLglUzyE/PCJOfXVZ0ETpq/5gB8nNrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L6rBwQRB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.47
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010047.outbound.protection.outlook.com [52.101.46.47])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796204604;
+	b=pI9yAv8j77wMoHuy6632zYnU8f2k3evLGejkD3zcOcji8j87rzJo332KzOhT4ojjONqK
+	 Lu+jCzjXTbmGzewRFn1iIpC89Gu6FHtyGe4Z/jsAF4fMrxFrOKRhamIW3rGAAGAbsqRuQ
+	 LbWd0qa7q07U3Nhq4lFfigquzJlHHs/Ty8ttMOgjk2zFfVgNo5H3RjE6uWuS2hTO4CX7a
+	 p1ZOKfUg8v42v5ISPmtwUHxigmpwWTww7gPL7YCGje2H9LgQ0Tgoz15ghKYYkTUPGxFoE
+	 2jiYxOSGVquh6n+25UItxpBjksPiwuDUwneoFX5NjjzA+TImLVFmbosOJS6pWxjgIbg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204604;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=qjhYHgA/lMeLUwx/rJ92192NTfZZumdixUpaKAc6Jt8=;
+	b=CT7WO9FLTMrhB0SRCvrEcNo00Vgm1I20qGjfzWKNCuR/yRsClkptTBokgZ0vdg2lD6KI
+	 IXwJEJUOrC/7QlCkVKXS+c+IjNEeiQzKgbWeA8GxUZ7DapC9BUbQTOACXlANmjMPLV0qN
+	 x9i0uLlI9d5HCeQ+kcFNguNOk3K9wMEoMkEraP2bCwcJHRjrYwaSTaHwNNnQineiv/qJ+
+	 Q+ZEsE8NstXYL9dgPr/34q4PFtBq3c2f19BdzVnlBOdJd1SqyizuVFR2C+chB9z2lum9K
+	 pUeuxamiPYacl0G62wWCSdHsZ0+RatP/Wo4a3cCe2/zEVY1+gP5ydUmjpXrJLR8H1gg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Tteti/yH";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="lc/6MJLb";
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60107606A31A;
-	Wed,  2 Dec 2026 09:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60107606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A254F606A684
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 09:43:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A254F606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L6rBwQRB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HjCxfR1LLHcaSK6lT+Pvl5srMlAssojTR9Ku/i+FQvx3k5dHPPWyVG3ZDzb0OUaMcnMAMYlvYgN4ZIB7BTKOaN9YofuRPyBamwmoQJd1/k+XzXmAxAzqANaecuWK55Jp7/+3cB8yYbbW6oVWsTWzjVAO6q0ixo7lb/M8iW6hz06Ym0Y0jivYjV8py8tHQFzTtK08i0rgY8LkVbdJ7s6uiMJJB+14bhmOFLaMXMTGcq/d8mIedB5clKhBtqrSeuAeys8x/NH1BwkY6Ye6IrMcHJCKyUfZQoYLu9P61Ni1tHmnorMB0225IgErmvSVW44ak0nIrw3yJRIuh+/qU4L+Yw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FCA0QvllTK/ZllXuhwOzdbk1jbGL9JFt8ELEXNOwGBs=;
- b=gWLdEswfwRb2eW1T0POINT7qqhPk2X3IFNsmaO8YGhUwxmKvtU/s0hd41K0lzKc0eSiIV53abAazt6MrOHw1LYVkTsnUU9Zc3hNUbrrKp/C/+5TNGYe/OkTD2UwH599Yby//+wj5yEVDCv/KlbO1nJJMm5otz6MT6R6vQoihcQPsoF4/XjVJzjvln51z47qM12hP11UbJ+5QI8BBBVqVSQBZZNd5UPSSEJfsLiTVsOLzE8VBaw7CzABNzk/QAio8RBWYwUrpsN/eWDi+3G3nCavNb1UpWN17j1p6GNP7E+obk2LycDPHdxAfP8XtedQsNyNQcS6GC979xdYO0x4cUQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FCA0QvllTK/ZllXuhwOzdbk1jbGL9JFt8ELEXNOwGBs=;
- b=L6rBwQRBzVe/LFie3B8RiGJjzuTeN3211l8JbwTTitCAXOPUsGgMB3ZBp2fuR9HgdtHAav+gN52JGQmFtvu1IjcbtaXcWN5eBPLZkK2POSUxpKswScmxOkT4n0aCAVIdCdpED03lvabPXDS5V+vzomQOP8sE3y9FN5lcRnLK1/gbasZd67hyNDGiDW0WqVn7QxOO/sv11DFJ3gf66u3XvVGSC+ONT/+HUEvDlgkvGSspUtp2rlAzWo+iSlwudX449Md2ZsZ5XOlS9PH5dCSELMjsqHzRxwnJQNyOmlYkrfg9VhurkvGWsBMrMrGS2rkPuH4B1p8CjlbkFAVx7hRncw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CH3PR12MB9730.namprd12.prod.outlook.com (2603:10b6:610:253::9)
- by SA1PR12MB8857.namprd12.prod.outlook.com (2603:10b6:806:38d::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
- 2026 09:43:07 +0000
-Received: from CH3PR12MB9730.namprd12.prod.outlook.com
- ([fe80::843d:c1f0:b2ed:4128]) by CH3PR12MB9730.namprd12.prod.outlook.com
- ([fe80::843d:c1f0:b2ed:4128%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 09:43:07 +0000
-Date: Wed, 2 Dec 2026 20:43:01 +1100
-From: Balbir Singh <balbirs@nvidia.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
-	James Bottomley <James.Bottomley@hansenpartnership.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>, 
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Tteti/yH;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=lc/6MJLb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796204600;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qjhYHgA/lMeLUwx/rJ92192NTfZZumdixUpaKAc6Jt8=;
+	b=Tteti/yHf/HrybssGNRWpty6Nl7cfklrtdM8zDoGh/5dJ2lb4A9Ovv8F7MvCmDYwkY0xoG
+	4IwXTk4y5Cuqqfilum0MPHklr/3ibIUkZ7gFTFwJMsXwqJSzclBf9HwWfgagdaitDeC922
+	HB+RMQuHsz/3idg1fGwse1jzECWiGk4=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-627-TGkNzsDjOC-GQJX5b4PQpQ-1; Wed, 2 Dec 2026 09:43:19 +0000
+X-MC-Unique: TGkNzsDjOC-GQJX5b4PQpQ-1
+X-Mimecast-MFC-AGG-ID: TGkNzsDjOC-GQJX5b4PQpQ_1796204598
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bb8da397aaso85248555e9.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 01:43:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796204598; x=1796809398; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qjhYHgA/lMeLUwx/rJ92192NTfZZumdixUpaKAc6Jt8=;
+        b=lc/6MJLbQidwETlVAnbFpFkE+OCYd5bw8br5hWU83IjVmis1OagCirHJXFj9PS88Hk
+         XAae+YsD9LDfFq4/+Grd4au8O96YJ/iM0VWz6MqjEJ1BrExgoEVrFWeDt8tPakMWGK6N
+         8VEHdS9LLOWbzzZpT8WD2y0m4mmfnSSPI++wsscu4geGm1tqHdh7T0g2/CnZly+qx10q
+         F3WiR997hIuF0axGAUqhIhuT9y4yrzqp7K7MPCbHLMJerJ/AGf3iHE4G36xaF4qgs2UQ
+         KSbje3LuJWAO7MSmZkhcIr53wjmJPf9CnbSkcgwiyBKA/KK56MLo8eHJw6Kx+sfLDUlG
+         TG/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796204598; x=1796809398;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qjhYHgA/lMeLUwx/rJ92192NTfZZumdixUpaKAc6Jt8=;
+        b=yA7iAMBzlOyKeS07529qg850C9P9Nb0u05DNfiioXwyBMH20+1W9FDjSzbTOSqEeO5
+         6Y9BErSFl9PRmMByjuPlLxIvEg0JYng9fQaus+Y8w1vV2ghGqobKZFEnduw14P9J/da1
+         WDp/m4GO45tFTb/dkMRiO864ZiN2FxF31lsPXSdK5dWWw/uB8geRghj1ROvHpGLSzhLL
+         rB/uAjSMmnTTYNz/zq74f9EfdC1t5CTinhJgufluVIwEsL4fLlUL+oqDWP+Z7Pw2gqfc
+         HoM9UEeZTfImcwVnLG2JpGlRod3rXflpaM1RowiKM50aXzUAeERMOzNCsFywVm9XTx2v
+         ddBA==
+X-Forwarded-Encrypted: i=1; AL+hErGImLEbkPt3ExsPUxctv54UZ+pFKPzJYJ0HtY7H+a0Zhy53JZFFT/O6aTLlrsLIwDKjyiRNElU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wHKlW3RkEmx0HW3sHEUW7PTXmvlzfmVw0/omamsNoyxNjHQba
+	FUdX8ikYKGpzjmSD/odxH4Lmj1SibKQ1C9WsmUY0UFevfFKj8pOzYn4cvs5/gUEC0Wwk+HgqLkM
+	Igg8j+CzTk8jiDg6dKcPSX2ST/E9VKJeug1VKz7nETUIDptfBprxU2bbQOA==
+X-Gm-Gg: AZFdTZf2POX1VkB/VMpHnUexqUZUfLLNaCxQZp+zXTzvriM3UWyJ0/kHtvlNBP/XFkb
+	NQzgSUGwQZQH5MNT2dalY45byUxPpTBplGQuNklaxf/2Z7ZWB5bq8ok/SGz7NolG8lhglMrKCHx
+	h252eFZx0xRWArcJLsblsbYbDX/xvOPfyEwZNeAc/ztENj7BgN0EEl6Zk+Q+8K+dfxel+sAxt5d
+	jiJn7JbZdBgUY66PsMsS5n8SiVXgmKizm+zDW10TtP9pGRrg4bGxSf5u2r1A/IYvOAdgfPvbHZh
+	Fv0zTJsMBcuBUPtkRKE8n0DA0OhjjSQUdDh/IDTmIy95MCpRLUPKueRY/I3pOGrqek3sIngwkuX
+	LTKqIgKDLlfUvGUq8RYTUhxhaHpsBON7GZcyEYVvGFVTa05e476qmoAXHPuimeZ1fjDLVbtoyRT
+	M6xRE=
+X-Received: by 2002:a05:600c:848a:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bb887fb678mr729847265e9.4.1796204597495;
+        Wed, 02 Dec 2026 01:43:17 -0800 (PST)
+X-Received: by 2002:a05:600c:848a:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bb887fb678mr729846675e9.4.1796204596629;
+        Wed, 02 Dec 2026 01:43:16 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.146.153])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1467475275e9.11.2026.12.02.01.43.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:43:15 -0800 (PST)
+Date: Wed, 2 Dec 2026 10:43:11 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
+	tglx@kernel.org, will@kernel.org, boqun@kernel.org,
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
+	mathieu.poirier@linaro.org, longman@redhat.com,
+	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
+	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
+	clrkwllms@kernel.org, parri.andrea@gmail.com,
+	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
+	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH 31/32] mm/migrate_device: don't collect KSM folios
-Message-ID: <aw_n04DxpSzDaiH3@parvat>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-31-f66094116801@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261129-fixes_core_3-v1-31-f66094116801@kernel.org>
-X-ClientProxiedBy: MEWP282CA0184.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:220:1d6::18) To CH3PR12MB9730.namprd12.prod.outlook.com
- (2603:10b6:610:253::9)
+Subject: Re: [PATCH v13 01/36] sched/deadline: Hold a reference on the
+ deadline donor of a boosted task
+Message-ID: <aw_oL0jVjsZnK7h-@jlelli-thinkpadt14gen4.remote.csb>
+References: <cover.1796146461.git.mathieu.desnoyers@efficios.com>
+ <1fe992bb3b14c04df8e9d2e58fd9ad794e6f806f.1796146461.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -129,142 +129,116 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR12MB9730:EE_|SA1PR12MB8857:EE_
-X-MS-Office365-Filtering-Correlation-Id: 291ce81c-e6dc-4bb1-ecf4-08df5058ab2f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|4143699003|11063799006|6133799003|261009223027099003|22082099003|18002099003|10067099003|261026140227099003|56012099006|261102123227099003|261028144727099003|261022105027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	HnlEUF48McK9y/wMBv4s3/J7bNQFLyK20jsbkBZtvYIyXUbYvthqb1XtrEdNYGZJGFatbVD23MchR2f/asQ0AutveDPc9+5a7VA3I000a9igBMpY3Gppyc/yuxYRXVeB+ZBLAreecj7uwuEeZkxDF57itT4oCOTBPWypqKQveXWiqO/kaUzAxoMlMYDKFsuwhJjAHGwsBOfkJGXz0UBRKIB3agVBqFkeutzTEY9IeD3BegnHi30l6cKxLOIWUZhfvEl2VPscQIidpJ0Cwg7vKMmSnNcXnwFuh0PKrTSTcKz0BbCMRxZHNzA44eVLnxqFG2u6mKpxsowwuAhRSPQheYmZa5P8hF2XGTQUVOKfk3vr5ju/IjSXRu/4I3PPykiwVMeXoqDlIXimG6KsLHTrufpoDnP5vWT4v9pl6uqLzUHe9KFT2tp9TWls+YPGmPRMYLclpDdbcGb8lkGjUO0Oln/5nHVB48WDPpH4+rDQmm+XNtp7aNmWZMJE2I4cKACL9esiooTlWlB/Gn7eez2I57YHF3mC1rAeJ/BxhUb4JUzhqwgfk9ZDJc0aH9rEpFfyEkdcbyAVLIlTK8+GEvrK+Ub6paL96fEgRjG6WETM1czkq9J5I1DHPHx/yXDydcDFyAVML8+WzmNIpH7Y328dX4Oy/e59qNEj6IBPD6YqAwY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR12MB9730.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(4143699003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(261026140227099003)(56012099006)(261102123227099003)(261028144727099003)(261022105027099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RDExTUM4eFJRUjU0VmE0Rmluck9ITS80VVVGK2J5dWZ3VEFMd0FHUEVEMmpj?=
- =?utf-8?B?ZlNaK092NmRPN2R1RjNDeGNBU3dBUGIvdnphd29Ob1NNNzhSS3piMk1idDJJ?=
- =?utf-8?B?a3VCM3BtVjNMejlzcWRyREQ5aThuMDl5R1FPZkZtWW1FeHg1aC9YTkdFeG9S?=
- =?utf-8?B?V2lxeUVpSUlPdVc0eE5xL0MzenBjdGRZUkVOT1NGemIyMDdoY2hxUFArWUtu?=
- =?utf-8?B?MWt2QU5ITzhhamM4WFR0V2lvZEQ5Zk1LUFNhTVAvbnVhcHduVHVoTDB0citL?=
- =?utf-8?B?ekNCRG1hWXVsUGdtdGxHeUE1TlkraHQ3Y0tHTS8rRDFFMW53ZTFnZ1F1VG0r?=
- =?utf-8?B?MzhHSFhUNkcwdEVJYzNZS1RRVmQzRzFtRVBXRVF6b0FUMVRUN0prbEpvbWll?=
- =?utf-8?B?OVExd3Nwb21abURiSjB2bzZ4VmpPSTRTRjJvNFBGWXVnQ0gzTUw4MSsyNzB5?=
- =?utf-8?B?NXM3VnY4V0REeVZwSzNnb3pXbkFsZzcvMkUvMFJpdzg5SVdYdzcyamcrVDdv?=
- =?utf-8?B?bTRQTytyeXhwQjl6K2tLemdEekYwVTNncnpiNG82YkRGanFBNS9XSGhXMy9U?=
- =?utf-8?B?NllzQytuZlNHNFhiY2RJcmpIY1N2aTB3R1d1OUtLSThCVXZ2WnlVaTduUDVI?=
- =?utf-8?B?Y1NrYUx0NTlmMjVDdUdHcWtBb2VmcUYwd3A4TDVDRDkvZlNWMG5CNjlZSCtw?=
- =?utf-8?B?ell2S2VYK2dtcnJ6Zy9SMmZqdE15bzFJYk9xWGREbGYzUVlQKytTZzNjYXJP?=
- =?utf-8?B?NmEvbjlNTXNYNjBRd3VtbENOMEl6cEhPQzFlcXpvZlFidTdmd1B1L09vMzFG?=
- =?utf-8?B?YTRBM2FndkN6N0RBbUoxdktaUFJLYVZJeXYwU2FVRUZWRnVRdmpISHllc3hB?=
- =?utf-8?B?TWE1Q01pRTBpQ1Y1RS9jMVcwcDBpempRTUxmZUFUbTlOcVpQbjZyanB4V1U1?=
- =?utf-8?B?VjcwT09pWTl0RTNyQTlRWVFhUWZNNFVJVHJPc0tCL211bTBKd2Zpd3VXUnda?=
- =?utf-8?B?RXFxZSttSDBjeERoTGlFNWRRdlJSam1LUmcxZWhxb1Jmd1BCYVRTL1NISndJ?=
- =?utf-8?B?NmdvRjZ3aTRKa1F5RXBpQm1DczNsTGw4RmQrLzkxMVo2eDhZSytLRjdCMG01?=
- =?utf-8?B?aUdqMmZ6UzAzSUN6b0djZ0VEMWNHWHNtSTBVRFlOeVFUYTBQcVFvSTY2Q29v?=
- =?utf-8?B?aHVGREJHamJSMmFLZFhqUE85dGN3MnV0d3dvb0s3aGR2anYvRFN4d3hPNkZ2?=
- =?utf-8?B?dURpWWZQbVNjbzVtWXFlYmc4aHRnUFVpeDViZDNiNFJUN3hMVTk4eWVFdlNq?=
- =?utf-8?B?KzlubkZjRG8wbmR6dmFFdXU5ZUN0Z0pDNlJzY2RpV3MwZ0JGb3NXU29wUWJI?=
- =?utf-8?B?UFNhakpxQmZzUGoya2pGcmpFVlAwVDF6Ukt2VjNwOUdlK1R2WUNINUVXSDlr?=
- =?utf-8?B?bEphazFaUWJ4eHpjWUlvM2xJM1VlbkZsdm9TMG5rV0pWNG9TN2UvRHVJZThu?=
- =?utf-8?B?YUJScFUvQ3ROaEpNRStIVnFBVXJNK2RkRVRpVng1V2MrWnNSd0V4T1lndjNo?=
- =?utf-8?B?WVdWSEo0T20xQ3MwMlpBcEJLOUhObzJ6Y3lpei9BTmxJakpkbnlnbUJtRFFJ?=
- =?utf-8?B?OFkvaHJWWGxTZ1JxeVJJVlAyVlVKdG9tZ1pEMDJSWVZoSVlLSDdKMlZ1Sktm?=
- =?utf-8?B?anJka1pGdW1qMUt5akNka2dBMnhaeDU1MCtHM3BSdEdXV2tSM1RPeUh2RzRF?=
- =?utf-8?B?NktjZWxVRnBMODJpOHgrN1djT1ZocEQ3S1BBLzFLMW9KUFRFUGo5bUVPcW9Q?=
- =?utf-8?B?bkxnTnlZZE44d1lxQi9KbzdyQ3FvNDZhQjUySVNmUDhNa2p2TjQwVHY0cEJj?=
- =?utf-8?B?WTZIeFpNaW56eUJ1Q2E4eGZJaUR5WHZXZ3NUejl6Uk9BcktZU1RaYUNBa2tW?=
- =?utf-8?B?M29Sc3lYWnhHcHZJMHFTZEtxMllyZUFqekxTOWhHME5tODJsRUp6TDZrZytZ?=
- =?utf-8?B?cVBTU3FKM2VqZ2dSYUFGNkxvNThvQ1hzQzh4UVVVR0JxeW1pTWZvM1h2UEFs?=
- =?utf-8?B?dmkyMnhhV1liR0FBdU1VaXV6aFg4d2g1NHEybXFvMjBQdHoxTU1vcFlrOFM5?=
- =?utf-8?B?TGtCamEyMGZtNDBCSzZ1TDU2MTNwUy8wOWFSUTZtSnFTK3RBRnhXWjNkOVBH?=
- =?utf-8?B?SHJDeUlSTTVMNTErUTh2QTJaL0lVbFY0T1RabW8vQS91c2EzeUt6VEFtQjNa?=
- =?utf-8?B?QzhMdm1sT0JHWXZZd3E0OFp0V2o2R3Bha2RkakN3dDNZcEkzRFhwUTY3RnBM?=
- =?utf-8?B?aHhGZ3M4WFNhODMzL2dMNG5IZ0N2b2tLUXNTR3RRMkxnUk1DNHRZQT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 291ce81c-e6dc-4bb1-ecf4-08df5058ab2f
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB9730.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:43:07.2255
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9o+r90ENK3YifMdGpLApHlM7SO2llCO1SsJAzFDmLTx2Iinq3qzWd6OMQTBD0NrOrQDiXSQlLZy21xUWSa7Y/A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8857
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1fe992bb3b14c04df8e9d2e58fd9ad794e6f806f.1796146461.git.mathieu.desnoyers@efficios.com>
 
-On Sun, Nov 29, 2026 at 11:07:02AM +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
+Hello,
+
+On 01/12/26 12:43, Mathieu Desnoyers wrote:
+> A task boosted by a SCHED_DEADLINE waiter runs on the parameters of a
+> donor, dl.pi_se. Since commit 2279f540ea7d ("sched/deadline: Fix
+> priority inheritance with multiple scheduling classes"),
+> rt_mutex_setprio() copies the donor of the top waiter to the owner. So
+> each owner along a chain points at the deadline task at its head.
 > 
-> KSM can add page table mappings to a KSM folio without holding the folio
-> lock, and only makes them visible to rmap walks afterwards, when adding
-> the rmap_item to the stable node in stable_tree_append().
+> rt_mutex_setprio() keeps the top waiter, pi_top_task, as a plain
+> pointer. The top waiter is blocked, so it cannot exit. The donor further
+> up the chain has no such guarantee. When it stops waiting, the owners
+> below it are fixed by chain walks. A walk can be preempted, and it runs
+> in the context of the task that started it, not the donor's. So the
+> donor can exit before the walk reaches the last owner.
 > 
-> migrate_vma_collect_pmd() finds such a fresh mapping through its page
-> table walk, locks the folio and replaces the PTE by a migration entry.
+> M, O and P are SCHED_OTHER tasks. W is a SCHED_DEADLINE task:
 > 
-> But when restoring the migration entries, remove_migration_ptes() relies
-> on an rmap walk, and rmap_walk_ksm() might not yet find that PTE:
+>   P         O              M                          W
 > 
->     ksmd                            migrate_vma_setup()
->     ====                            ===================
->     try_to_merge_with_ksm_page()
->       replace_page()
->         PTE maps kfolio
->                                     migrate_vma_collect_pmd()
->                                       folio_trylock(kfolio)
->                                       PTE = migration entry
->                                     migrate_device_unmap()
->                                       remove_migration_ptes()
->                                         rmap_walk_ksm() misses it
->                                       folio_unlock(kfolio)
->     folio_lock(kfolio)
->     stable_tree_append()
+>   locks L3  locks L2       locks L1
+>             blocks on L3
+>                            blocks on L2
+>                                                       blocks on L1
+>                                                         M, O, P get W's parameters
+>                            times out on L2
+>                              O deboosted
+>                              walk from O: preempted
+>                                                       times out on L1
+>                                                         M not blocked: no walk
+>                                                       exits
+>   runs out of runtime
+>     refill reads P->dl.pi_se:
+>       W's freed task_struct
 > 
-> Consequently, we can leave a stale migration entry behind. If migration
-> succeeded, the migration entry will refer to the freed source folio, and
-> waiting on that migration entry will trigger a use-after-free.
+> P would run on parameters read from freed memory, until M's walk
+> reaches it. Setting up the deadline task needs CAP_SYS_NICE. The
+> timeout of a FUTEX_LOCK_PI needs no privilege. This was found by
+> reading.
 > 
-> Let's fix it by not collecting KSM folios in migrate_vma_collect_pmd().
-> 
-> This has medium urgency, as it can result in a use-after-free, but might
-> be hard to trigger in practice.
-> 
-> Fixes: 8c3328f1f36a ("mm/migrate: migrate_vma() unmap page from vma while collecting pages")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: clarify comment; simplify and clarify description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
->  mm/migrate_device.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
-> 
-> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> index c6473f2e5388b..f98ea2291d532 100644
-> --- a/mm/migrate_device.c
-> +++ b/mm/migrate_device.c
-> @@ -418,6 +418,18 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
->  			bool anon_exclusive;
->  			pte_t swp_pte;
->  
-> +			/*
-> +			 * rmap_walk_ksm() may not find this PTE to restore
-> +			 * the migration entry later.
-> +			 */
-> +			if (folio_test_ksm(folio)) {
-> +				if (fault_folio != folio)
-> +					folio_unlock(folio);
-> +				folio_put(folio);
-> +				mpfn = 0;
-> +				goto next;
-> +			}
+> Fix this by holding a reference on the donor's task, for each task whose
+> donor is another task. dl_set_donor() gives a task the donor of its top
+> waiter. dl_clear_donor() ends the boost. Both move the reference. A
+> late walk can still leave P on the parameters of an exited donor for a
+> while. P now reads them from valid memory.
+
+...
+
+> +/* Reads of the donor of a waiter before the lookup falls back. */
+> +#define DL_DONOR_TRIES	8
 > +
->  			if (pte_present(pte))
->  				flush_cache_page(vma, addr, pte_pfn(pte));
->  			anon_exclusive = folio_test_anon(folio) &&
-> 
->
+> +/*
+> + * Make the deadline donor of the waiter @pi_task the donor of @dl_se. A
+> + * boosted entity holds a reference on the task of its donor. The donor
+> + * is the deadline task at the head of the chain. It can stop waiting
+> + * and exit before the chain walk reaches @dl_se: that walk can be
+> + * preempted.
+> + *
+> + * The donor of @pi_task is read without the locks of @pi_task. Another
+> + * CPU can change it meanwhile, and put the last reference on the old
+> + * donor. That CPU stores the new donor first: read it again then. The
+> + * old task_struct stays readable while the rq lock is held:
+> + * put_task_struct() frees it through call_rcu(), and the rq lock holds
+> + * off the grace period.
+> + *
+> + * Each failed tryget_task_struct() means that another CPU stored a newer
+> + * donor. This holds as long as every writer of pi_se holds a reference
+> + * on the new donor. A writer that breaks this rule could leave a dead
+> + * donor in pi_se, and every read would fail on it. So stop after
+> + * DL_DONOR_TRIES reads, rather than spin forever with interrupts off.
+> + * Warn, and fall back to @pi_task itself. It waits on a lock, so it
+> + * cannot exit. If it has no parameters of its own,
+> + * replenish_dl_entity() handles it as a donor that left the class.
+> + *
+> + * The caller holds the rq lock and the pi_lock of the task of @dl_se.
+> + */
+> +static inline void dl_set_donor(struct sched_dl_entity *dl_se,
+> +				struct task_struct *pi_task)
+> +{
+> +	struct sched_dl_entity *pi_se;
+> +	int tries;
+> +
+> +	for (tries = 0; tries < DL_DONOR_TRIES; tries++) {
+> +		pi_se = READ_ONCE(pi_task->dl.pi_se);
+> +		if (pi_se == dl_se->pi_se)
+> +			return;
+> +		if (pi_se == dl_se ||
+> +		    tryget_task_struct(container_of(pi_se, struct task_struct, dl)))
+> +			goto set;
+> +		/* Pairs with the ordering of refcount_dec_and_test(). */
+> +		smp_rmb();
+> +	}
+> +	WARN_ON_ONCE(1);
+> +	pi_se = &pi_task->dl;
+> +	if (pi_se == dl_se->pi_se)
+> +		return;
+> +	if (pi_se != dl_se)
+> +		get_task_struct(pi_task);
+> +set:
+> +	dl_replace_donor(dl_se, pi_se);
+> +}
 
-Acked-by: Balbir Singh <balbirs@nvidia.com>
+This is what I had in mind, and the patch looks OK to me. Wonder what
+Peter/others think of it, but I can give
 
-Balbir
+Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
+
+Thanks,
+Juri
