@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171287;
-	b=DRIhY2+0Yalv5gnSttZSOVd7w3X4POOTfCTv6S2D+OgOfC6eKXU6fqjIpYWMPUumbck1
-	 1PNLrdNUWLLxhEumnJuBtA8ENtNpxZWEMu5OhH0H/du5mlqpMQAjFcEjF66p0x7W9LsDJ
-	 ndtpxTYVzOJ2bSzBW+3olMioYQuBr2480HoTsibJOnn+pXVXTjfPQl9Pl/xDfzlnG5oHO
-	 6VmbcHzVbJSThlTBElj1fvmdysbJT2KvXzlmRulkxmt8t4+NNXtj93qht4h9P+0h9o1XZ
-	 ztlhHtDS1niOzKY1NiDTWMXukWEtwrzASCorG4yXDWknFIeoytKl4+AaFXyzLJGrVWQ==
+	t=1796171288;
+	b=4oG2DQk01cpB/Z+MSjnRxdk5Pbt50uAwN0/Lv1OS0sHe0k0QOzZDV/T2VeeW7P2NMS+/
+	 DiQFptPiztiCHqnkzer5AOYt2R0/VVZ7vGMkfJqC1PHSfJBQiHVhYU+Hep6TWLLCeMugO
+	 seGLvtOcov5aDzYYmLf+bN11mlP5EKv9iuJRU8bHAmglL+enVXGF4zJhZLQRqTejCOlP5
+	 //qxpSNtd7ZfcNRZC+4DB4q9MUWK8NY1SASGmafKvB2RloEurCrm4b5orDpCWVd84kv8e
+	 ojsQzqb59bPo2GaVvZH/unV6YCglzgHZwCV1AfXDzqTMEyBaMTBt71OGWN3W0bRAiGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171288;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=EBy4YVeiBS3nQ5gaiqi5Nqd9guXfffKr9fIIBgOcYww=;
-	b=jEteeWVIOMPS/2KN9wBPj+6JDfq1sZ+sCTLynKthPoM2uQHe4jneJtunqv3lQMoLlzQB
-	 ISmHxEjWZ+eP+7j0JkCvnhScJ/QcA9YigyAGmagWDImGfsvALaszLtNJ+6tszKXROjLAM
-	 vJ0k98mebhr0q0e22pH9H1pzM3PVymDnyq3N/Pt6HfBA2AbwYRBRWi89ufRYL/moLrTNW
-	 T7gTM5p81oHOxitFnnWIj5uSd3egKwIkWrhznJ6CbS3wKXEyQHCxWzVawDrq1IHKRQAai
-	 PFNaXOevBHi5GPOYA7sECt3AoXTOHnblKLdbJypF4Cur7GuVf1jOhU3By40ZwTfVx3Q==
+	bh=wFjH61R8Kzxc4d1DqGRV557nwlTkxlWvedvbywMqca4=;
+	b=V6vCr4ktVTgl8lQ1+cTb3X91IOrcqRLQH5T2SCqrWhUcThmL9/jmcf+tUcr/Q4QexwQJ
+	 GyHwXIFcEbfOsJGogufWTO6gRoa3+9teEXcNn/8OLunZym6PMkIc1FQM5gBi79kWulvgN
+	 jl/085XfVZHUee2Kaqqi7StYh6y9YLQHQgI72DDv36TUdzEavI1R+nJ24p6yTFxsKwaPy
+	 +GjHgJG97h0LP6ojU+t4EP6en6ycxFYG0iu3Zd7+PE1DGRYy0mHFD6kGOlR1I9+BVHbVa
+	 kqO0LzQAMkPDhMTmnrgJXvWUHvGuIcRGePauLPWPQgjpsP7WYN8MRekM8QBbOYvA3lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gn14Rtkt;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ezETYzur;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C9C606A327;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DB4606A32E;
 	Wed,  2 Dec 2026 00:28:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C9C606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76DB4606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gn14Rtkt
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=ezETYzur
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1796171286;
-	bh=EBy4YVeiBS3nQ5gaiqi5Nqd9guXfffKr9fIIBgOcYww=;
+	bh=wFjH61R8Kzxc4d1DqGRV557nwlTkxlWvedvbywMqca4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=gn14Rtktzdcp/Mii7/lA64IUb46KARvaJZ4562pX5n0eo1YRLoj1nO7kuHRwo3xTz
-	 hDDy1Cqophuq7ZCpeLTTR57d8a+wopVfAc7371JtYjBMWhxo70/pB8juIG4fbriRSg
-	 EpUtIBF2LRjmy1qlhtNQc1z7f+6Ou7HmaOnY3qIGesqejiX7GN4szhxlg/D+phyr7a
-	 /+/PtE+XZy1UhCvKmxPqNsWNbg5mtO1zVX19lzJihnUoa2RcZCnAsdvRFIMCydmT1O
-	 yCsRFSXPYNWaiWkfvCN2xhXGHTkAJsIfMIjt/6Y8vb5aqUK48A/CyTQ8dqY3dd9E6f
-	 hXvXv/KOkkF1Q==
+	b=ezETYzurZlwaNYV9UVJQMremEPoRwn7vzPyidLO7fPwmExqQpCcdqPdTHFKyI2vFc
+	 EC0hNVLH8kXxhPNYHtLBsY/bpMQtHjgyWWKxGuQTYEywCkgSKJaxGQkFjZ48KkymHx
+	 N4Akb+i/ipwrshrOnmKMD0e/CUYqK7CXwnllGsEAlVCOcqvIOXSgIjSChz6Ff47YnX
+	 7usYohIVs6xjnusOgnsoUKAAzbAPukkBuqqyy/+txljEUA9C9AF4IbWvZTGlayerYx
+	 N3hnpks6h1oj+ssf9SmmDJ4ydrlEG+ClV+kPWTNb+8VKzVWFtvHdncnmmW95AE5f8k
+	 VP5lMVM7i/eBg==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWV0HD5zYkJ;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWV2rcZzYRB;
 	Tue, 01 Dec 2026 19:28:06 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: tglx@kernel.org,
@@ -75,10 +75,11 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	kmehltretter@gmail.com,
+	co+cab19e2ebe4d535a@bugs.sh,
 	stable@vger.kernel.org
-Subject: [PATCH v2 02/13] sched/mmcid: Add the allowed CPUs of each joining task to the mm
-Date: Tue,  1 Dec 2026 19:27:50 -0500
-Message-ID: <2028d140af6c087af493dc576315e0c1d5904936.1796169827.git.mathieu.desnoyers@efficios.com>
+Subject: [PATCH v2 03/13] sched/mmcid: Serialize joins and exits with affinity changes by pi_lock
+Date: Tue,  1 Dec 2026 19:27:51 -0500
+Message-ID: <863f228c8f0ed0dec6e8aaf0e67c0daa014ed1c9.1796169827.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
@@ -93,224 +94,242 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-max_cids, the CID range of an mm, depends on the number of CPUs its
-tasks may run on. The mm keeps the union of the allowed CPUs of its
-tasks. This set only grows. mm_init_cid() copies the allowed CPUs of
-one task into a new mm. A task becomes a user of the mm when it joins
-it in sched_mm_cid_fork(). Later affinity changes reach the mm through
-mm_update_cpus_allowed(). Since
-commit b0c3d51b54f8 ("sched/mmcid: Provide precomputed maximal value"),
-it does nothing for an mm with no user.
+An mm keeps the union of the allowed CPUs of its tasks, to bound its
+CIDs. set_cpus_allowed_common() adds the new CPUs of a task to p->mm
+with mm_update_cpus_allowed(). Commit 7e019dcc470f ("sched: Improve
+cache locality of RSEQ concurrency IDs for intermittent workloads") put
+this update under p->pi_lock and the runqueue lock. These locks do not
+keep p->mm alive.
 
-So a change made between the copy and the join is lost. In this
-sequence, task C runs on CPU 0 only and calls execve(). Its parent P
-widens the affinity of C to CPUs 0-63:
+In this example, task T runs execve() on CPU 0. Its old mm has no other
+user. Task A calls sched_setaffinity() on T from CPU 1. The kernel has
+CONFIG_FUTEX=n.
 
-  P (parent)                             C (in execve())
-                                         exec_mmap()
-                                           tsk->mm = new mm
-                                           mm_init_cid(new mm, C)
-                                             allowed CPUs of mm = 0
-                                             nr_cpus_allowed = 1
-  sched_setaffinity(C, CPUs 0-63)
-    set_cpus_allowed_common()
-      C->cpus_mask = CPUs 0-63
-      mm_update_cpus_allowed(new mm)
-        mm_cid.users == 0: return
-                                         sched_mm_cid_after_execve()
-                                           sched_mm_cid_fork()
-                                             mm_cid.users = 1
-                                             nr_cpus_allowed stays 1
+  CPU 0 (T)                                CPU 1 (A)
+                                           sched_setaffinity(T)
+                                             task_rq_lock(T)
+                                             set_cpus_allowed_common()
+                                               mm = T->mm (the old mm)
+  exec_mmap()
+    sched_mm_cid_before_execve()
+      T leaves the old mm
+    T->mm = the new mm
+    sched_mm_cid_after_execve()
+      T joins the new mm
+    futex_exec_done(): empty
+  setup_new_exec()
+    mmput(the old mm): the old mm is freed
+                                               mm_update_cpus_allowed(mm)
+                                                 reads mm->mm_cid.users:
+                                                 use after free
 
-max_cids and pcpu_thrs of the new mm then derive from one allowed CPU.
-So the mm switches to per CPU mode as soon as it has two threads. It
-switches back only below pcpu_thrs users, which is 1, so it stays in
-per CPU mode. There, each CPU keeps the CID it took. The CIDs stay
-below the number of possible CPUs, but they are no longer compact.
-Per-CID data in user space then spreads over more memory. In testing on
-a 64-CPU guest, C ran one thread per CPU, then stopped all but two.
-They read mm_cid 1 and 63, instead of values below 2.
+Weiming Shi reported this with KASAN. Any process which may change the
+affinity of T can trigger it. Without KASAN, the update would write to
+freed memory.
 
-A fork() child has the same window, between dup_mm() and
-sched_mm_cid_fork(). clone3() with CLONE_INTO_CGROUP into a cpuset with
-more CPUs hits it: cpuset_fork() changes the affinity of the child
-there. In testing on tip sched/urgent, a process in a cpuset of two
-CPUs created a child this way, into a cpuset of all CPUs. The child ran
-one thread per CPU, then stopped all but two. In 43 of 80 attempts on
-guests with 4 to 64 CPUs, one of the two read an mm_cid of 2 or more.
-A child created by a parent already in the cpuset of all CPUs never
-did.
+Since commit c5f0bc9fd1ce ("futex/pi: Plug private futex exec() race"),
+this needs CONFIG_FUTEX=n. Otherwise futex_exec_done() takes
+T->pi_lock, and CPU 0 waits there for CPU 1.
 
-Fix this by starting a new mm with no allowed CPUs. Each task adds its
-own in sched_mm_cid_add_user() when it joins. The new mm of execve()
-comes from mm_alloc(), which already calls mm_init_cid(). So
-exec_mmap() no longer calls it.
+Two more windows of this kind exist. Neither was reproduced on a
+kernel:
+- A kthread can switch to another mm with kthread_unuse_mm() and
+  kthread_use_mm(). It then drops its lazy reference on the old mm in
+  mmdrop_lazy_tlb(). No rq lock is held there. So the old mm can be
+  freed under the same update, on any architecture. A review of the code
+  found this.
+- The Spin model reaches the same window in exit_mm(), with
+  CONFIG_MMU_LAZY_TLB_SHOOTDOWN (powerpc). Elsewhere, the lazy TLB
+  reference of the task keeps the mm alive until a context switch.
 
-When the join widens the mm in per CPU mode, it also recomputes
-pcpu_thrs, as mm_update_cpus_allowed() does. Otherwise a race leaves a
-stale threshold. An affinity change can store the new CPUs of a task
-just before the task joins. The join adds them to the mm. The update
-then finds nothing to add, and returns before its own recompute. The
-mm would stay in per CPU mode too long. A Spin model of the CID
-management found this race.
+A Spin model of the CID management reaches a second race after
+"sched/mmcid: Add the allowed CPUs of each joining task to the mm". It
+was not reproduced on a kernel. Here task T on CPU 0 is the first
+task to join mm M. It joins in execve() or as a fork() child. Task A
+widens the CPUs of T from CPU 1.
 
-With this change, mm_cid_exec_affinity_test of this series passes on
-guests with 4 to 64 CPUs. In the clone3() test above, no attempt read
-an mm_cid of 2 or more, with this patch alone on tip sched/urgent.
+  CPU 0 (T)                                CPU 1 (A)
+  sched_mm_cid_fork(T)
+    takes M->mm_cid.lock
+    sched_mm_cid_add_user()
+      __mm_update_cpus_allowed(M, &T->cpus_mask)
+        M gets the old CPUs of T
+                                           sched_setaffinity(T)
+                                             task_rq_lock(T)
+                                             set_cpus_allowed_common()
+                                               T->cpus_mask = the new CPUs
+                                               mm_update_cpus_allowed(M)
+                                                 M->mm_cid.users == 0: return
+      M->mm_cid.users = 1
+    releases M->mm_cid.lock
 
-"sched/mmcid: Serialize joins and exits with affinity changes by
-pi_lock" relies on this change. It no longer updates the mm of a task
-that has not joined yet, so the join must add the CPUs of the task.
+M misses the new CPUs. Its IDs are then no longer compact, as described
+in that patch.
 
-Fixes: b0c3d51b54f8 ("sched/mmcid: Provide precomputed maximal value")
+Fix both by taking p->pi_lock around mm_cid.lock in sched_mm_cid_fork()
+and sched_mm_cid_exit(). p->mm_cid.active then changes only under
+pi_lock. mm_update_cpus_allowed() takes the task instead of the mm. It
+does nothing when the task is not active. A task leaves the CID
+management of its mm before it switches or drops the mm. It joins the
+new mm after the switch. A kthread never joins. So while pi_lock is
+held, the mm of an active task cannot change. This also closes the two
+windows above: neither a kthread nor an exited task is active. A join
+reads the allowed CPUs under pi_lock, so it sees every earlier affinity
+change. A later change finds the task active and updates the mm.
+
+An affinity change to a task which is not active yet no longer reaches
+the mm. Examples are sched_setaffinity() on a new task, and clone3()
+with CLONE_INTO_CGROUP into another cpuset. The join widens the mm
+instead, and recomputes pcpu_thrs in per CPU mode.
+
+The same model reaches the use after free without this change, and not
+with it. No test of this series reproduces the use after free.
+
+Fixes: 7e019dcc470f ("sched: Improve cache locality of RSEQ concurrency IDs for intermittent workloads")
+Reported-by: Weiming Shi <bestswngs@gmail.com>
+Reported-by: <co+cab19e2ebe4d535a@bugs.sh>
+Closes: https://lore.kernel.org/all/20261110183809.3308868-1-bestswngs@gmail.com/
 Suggested-by: Thomas Gleixner <tglx@kernel.org>
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 Cc: stable@vger.kernel.org
 ---
- fs/exec.c                |  1 -
- include/linux/mm_types.h |  5 ++--
- kernel/sched/core.c      | 52 ++++++++++++++++++++++++++++++----------
- 3 files changed, 42 insertions(+), 16 deletions(-)
+ kernel/sched/core.c | 50 +++++++++++++++++++++++++++++++++------------
+ 1 file changed, 37 insertions(+), 13 deletions(-)
 
-diff --git a/fs/exec.c b/fs/exec.c
-index d188f014871d..20dea1509726 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -892,7 +892,6 @@ static int exec_mmap(struct linux_binprm *bprm)
- 	tsk->active_mm = mm;
- 	tsk->mm = mm;
- 	sched_cache_exec_mmap(tsk, mm);
--	mm_init_cid(mm, tsk);
- 	exec_state = task_exec_state_replace(tsk, exec_state);
- 	/*
- 	 * This prevents preemption while active_mm is being loaded and
-diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
-index 1ed35d258d2e..dd2ecb900c45 100644
---- a/include/linux/mm_types.h
-+++ b/include/linux/mm_types.h
-@@ -1624,14 +1624,14 @@ static inline unsigned long *mm_cidmask(struct mm_struct *mm)
- 	return (unsigned long *)cid_bitmap;
- }
- 
--void mm_init_cid(struct mm_struct *mm, struct task_struct *p);
-+void mm_init_cid(struct mm_struct *mm);
- 
- static inline int mm_alloc_cid_noprof(struct mm_struct *mm, struct task_struct *p)
- {
- 	mm->mm_cid.pcpu = alloc_percpu_noprof(struct mm_cid_pcpu);
- 	if (!mm->mm_cid.pcpu)
- 		return -ENOMEM;
--	mm_init_cid(mm, p);
-+	mm_init_cid(mm);
- 	return 0;
- }
- # define mm_alloc_cid(...)	alloc_hooks(mm_alloc_cid_noprof(__VA_ARGS__))
-@@ -1651,7 +1651,6 @@ static inline unsigned int mm_cid_size(void)
- /* Use 2 * NR_CPUS as worse case for static allocation. */
- # define MM_CID_STATIC_SIZE	(2 * sizeof(cpumask_t))
- #else /* CONFIG_SCHED_MM_CID */
--static inline void mm_init_cid(struct mm_struct *mm, struct task_struct *p) { }
- static inline int mm_alloc_cid(struct mm_struct *mm, struct task_struct *p) { return 0; }
- static inline void mm_destroy_cid(struct mm_struct *mm) { }
- static inline unsigned int mm_cid_size(void)
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 3ad27670d67f..80239800c566 100644
+index 80239800c566..575813b1ae97 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -10889,26 +10889,45 @@ static bool mm_update_max_cids(struct mm_struct *mm)
+@@ -2839,7 +2839,7 @@ int push_cpu_stop(void *arg)
+ 	return 0;
+ }
+ 
+-static inline void mm_update_cpus_allowed(struct mm_struct *mm, const cpumask_t *affmask);
++static inline void mm_update_cpus_allowed(struct task_struct *p, const struct cpumask *affmsk);
+ 
+ /*
+  * sched_class::set_cpus_allowed must do the below, but is not required to
+@@ -2854,7 +2854,7 @@ void set_cpus_allowed_common(struct task_struct *p, struct affinity_context *ctx
+ 
+ 	cpumask_copy(&p->cpus_mask, ctx->new_mask);
+ 	p->nr_cpus_allowed = cpumask_weight(ctx->new_mask);
+-	mm_update_cpus_allowed(p->mm, ctx->new_mask);
++	mm_update_cpus_allowed(p, ctx->new_mask);
+ 
+ 	/*
+ 	 * Swap in a new user_cpus_ptr if SCA_USER flag set
+@@ -10712,6 +10712,11 @@ void call_trace_sched_update_nr_running(struct rq *rq, int count)
+  *			mm_update_cpus_allowed(). Nests in mm_cid::mutex
+  *			and runqueue lock.
+  *
++ * task::pi_lock:	Serializes the updates of task::mm_cid::active
++ *			with mm_update_cpus_allowed(). task::mm_cid::active
++ *			is written with task::pi_lock and mm::mm_cid::lock
++ *			held. task::pi_lock is taken first.
++ *
+  * The mm_cidmask bitmap is not protected by any of the mm::mm_cid locks
+  * and can only be modified with atomic operations.
+  *
+@@ -10891,8 +10896,9 @@ static bool mm_update_max_cids(struct mm_struct *mm)
+ 
+ /*
+  * Add @affmsk to the allowed CPUs of @mm. Return true if the set grew.
+- * Called from mm_update_cpus_allowed() on an affinity change, and from
+- * sched_mm_cid_add_user() when a task joins the MM CID management.
++ * Called from mm_update_cpus_allowed() on an affinity change of an active
++ * task, and from sched_mm_cid_add_user() when a task joins the MM CID
++ * management.
+  */
+ static inline bool __mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
+ {
+@@ -10914,18 +10920,28 @@ static inline bool __mm_update_cpus_allowed(struct mm_struct *mm, const struct c
  	return true;
  }
  
 -static inline void mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
-+/*
-+ * Add @affmsk to the allowed CPUs of @mm. Return true if the set grew.
-+ * Called from mm_update_cpus_allowed() on an affinity change, and from
-+ * sched_mm_cid_add_user() when a task joins the MM CID management.
-+ */
-+static inline bool __mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
++static inline void mm_update_cpus_allowed(struct task_struct *p, const struct cpumask *affmsk)
  {
--	struct cpumask *mm_allowed;
 -	struct mm_mm_cid *mc;
-+	struct cpumask *mm_allowed = mm_cpus_allowed(mm);
-+	struct mm_mm_cid *mc = &mm->mm_cid;
- 	unsigned int weight;
++	lockdep_assert_held(&p->pi_lock);
  
 -	if (!mm || !READ_ONCE(mm->mm_cid.users))
--		return;
-+	lockdep_assert_held(&mc->lock);
-+
- 	/*
- 	 * mm::mm_cid::mm_cpus_allowed is the superset of each threads
- 	 * allowed CPUs mask which means it can only grow.
- 	 */
--	mc = &mm->mm_cid;
--	guard(raw_spinlock)(&mc->lock);
--	mm_allowed = mm_cpus_allowed(mm);
- 	weight = cpumask_weighted_or(mm_allowed, mm_allowed, affmsk);
- 	if (weight == mc->nr_cpus_allowed)
--		return;
-+		return false;
- 
- 	WRITE_ONCE(mc->nr_cpus_allowed, weight);
-+	return true;
-+}
-+
-+static inline void mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
-+{
-+	struct mm_mm_cid *mc;
-+
-+	if (!mm || !READ_ONCE(mm->mm_cid.users))
-+		return;
-+
-+	mc = &mm->mm_cid;
-+	guard(raw_spinlock)(&mc->lock);
-+
-+	/* Apply the update and check whether deferred work if required */
-+	if (!__mm_update_cpus_allowed(mm, affmsk))
-+		return;
-+
- 	__mm_update_max_cids(mc);
- 	if (!cid_on_cpu(mc->mode))
- 		return;
-@@ -11035,6 +11054,15 @@ static void mm_cid_fixup_tasks_to_cpus(void)
- static bool sched_mm_cid_add_user(struct task_struct *t, struct mm_struct *mm)
- {
- 	lockdep_assert_held(&mm->mm_cid.lock);
 +	/*
-+	 * Update allowed CPUs to take any affinity change, which happened
-+	 * before sched_mm_cid_fork() acquired the locks, into account.
-+	 * In per CPU mode, also recompute pcpu_thrs for the wider set, as
-+	 * mm_update_cpus_allowed() does.
++	 * p::mm_cid::active is updated with pi_lock and mm_cid::lock held. So
++	 * pi_lock is sufficient to check the active bit. If the active bit is
++	 * not set then the task is either not involved or exiting.
++	 *
++	 * An active task leaves the MM CID management before it drops or
++	 * replaces p->mm. So while pi_lock is held, p->mm of an active task
++	 * stays valid.
 +	 */
-+	if (__mm_update_cpus_allowed(mm, &t->cpus_mask) &&
-+	    cid_on_cpu(mm->mm_cid.mode))
-+		mm->mm_cid.pcpu_thrs = mm_cid_calc_pcpu_thrs(&mm->mm_cid);
++	if (!p->mm_cid.active)
+ 		return;
  
- 	t->mm_cid.active = 1;
- 	hlist_add_head(&t->mm_cid.node, &mm->mm_cid.user_list);
-@@ -11226,11 +11254,11 @@ static void mm_cid_irq_work(struct irq_work *work)
- 	schedule_work(&mm->mm_cid.work);
- }
+-	mc = &mm->mm_cid;
++	struct mm_mm_cid *mc = &p->mm->mm_cid;
++
+ 	guard(raw_spinlock)(&mc->lock);
  
--void mm_init_cid(struct mm_struct *mm, struct task_struct *p)
-+void mm_init_cid(struct mm_struct *mm)
+ 	/* Apply the update and check whether deferred work if required */
+-	if (!__mm_update_cpus_allowed(mm, affmsk))
++	if (!__mm_update_cpus_allowed(p->mm, affmsk))
+ 		return;
+ 
+ 	__mm_update_max_cids(mc);
+@@ -11081,9 +11097,12 @@ static void sched_mm_cid_fork(struct task_struct *t)
+ 	WARN_ON_ONCE(t->mm_cid.cid != MM_CID_UNSET);
+ 
+ 	guard(mutex)(&mm->mm_cid.mutex);
+-	scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
++	/* Protect against concurrent affinity changes */
++	scoped_guard(raw_spinlock_irq, &t->pi_lock) {
+ 		struct mm_cid_pcpu *pcp = this_cpu_ptr(mm->mm_cid.pcpu);
+ 
++		guard(raw_spinlock)(&mm->mm_cid.lock);
++
+ 		/* First user ? */
+ 		if (!mm->mm_cid.users) {
+ 			sched_mm_cid_add_user(t, mm);
+@@ -11117,6 +11136,7 @@ static void sched_mm_cid_fork(struct task_struct *t)
+ 
+ static bool sched_mm_cid_remove_user(struct task_struct *t)
  {
- 	mm->mm_cid.max_cids = 0;
- 	mm->mm_cid.mode = 0;
--	mm->mm_cid.nr_cpus_allowed = p->nr_cpus_allowed;
-+	mm->mm_cid.nr_cpus_allowed = 0;
- 	mm->mm_cid.users = 0;
- 	mm->mm_cid.pcpu_thrs = 0;
- 	mm->mm_cid.update_deferred = 0;
-@@ -11239,7 +11267,7 @@ void mm_init_cid(struct mm_struct *mm, struct task_struct *p)
- 	mm->mm_cid.irq_work = IRQ_WORK_INIT_HARD(mm_cid_irq_work);
- 	INIT_WORK(&mm->mm_cid.work, mm_cid_work_fn);
- 	INIT_HLIST_HEAD(&mm->mm_cid.user_list);
--	cpumask_copy(mm_cpus_allowed(mm), &p->cpus_mask);
-+	cpumask_clear(mm_cpus_allowed(mm));
++	lockdep_assert_held(&t->pi_lock);
+ 	lockdep_assert_held(&t->mm->mm_cid.lock);
+ 
+ 	t->mm_cid.active = 0;
+@@ -11170,7 +11190,9 @@ void sched_mm_cid_exit(struct task_struct *t)
+ 	scoped_guard(mutex, &mm->mm_cid.mutex) {
+ 		/* mm_cid::mutex is sufficient to protect mm_cid::users */
+ 		if (likely(mm->mm_cid.users > 1)) {
+-			scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
++			/* Protect against concurrent affinity changes */
++			scoped_guard(raw_spinlock_irq, &t->pi_lock) {
++				guard(raw_spinlock)(&mm->mm_cid.lock);
+ 				if (!__sched_mm_cid_exit(t))
+ 					return;
+ 				/*
+@@ -11184,8 +11206,10 @@ void sched_mm_cid_exit(struct task_struct *t)
+ 			mm_cid_fixup_cpus_to_tasks(mm);
+ 			return;
+ 		}
++
+ 		/* Last user */
+-		scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
++		scoped_guard(raw_spinlock_irq, &t->pi_lock) {
++			guard(raw_spinlock)(&mm->mm_cid.lock);
+ 			/*
+ 			 * Ignore mode change. There is nothing to do as the MM
+ 			 * is going away in the common case.
+@@ -11271,7 +11295,7 @@ void mm_init_cid(struct mm_struct *mm)
  	bitmap_zero(mm_cidmask(mm), num_possible_cpus());
  }
  #else /* CONFIG_SCHED_MM_CID */
+-static inline void mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk) { }
++static inline void mm_update_cpus_allowed(struct task_struct *p, const struct cpumask *affmsk) { }
+ static inline void sched_mm_cid_fork(struct task_struct *t) { }
+ #endif /* !CONFIG_SCHED_MM_CID */
+ 
 -- 
 2.47.3
 
