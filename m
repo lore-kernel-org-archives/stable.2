@@ -1,103 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198587;
-	b=aVxNXtKBkkJMggrfcM7cIkAanDQaxtgdE06A5gHEDESgMzpdc2rK3tECFL9kNNhMGWtQ
-	 yklLQAmWo3DfIwwENmVcGbX+lo7LJ8OtnsH5vKwp1uIe2hZ9JbTJiTuVEUDZJB4PNNwqj
-	 NlnyWZ/uhR0oU1F98vlME23e2XC8rbdUz2W4H3+01mY0xe8SadqgAsRkmrgB1p9ua1JDg
-	 89+aX5ShnIpIxdQlbjQl1CHWucSNCh1Fox7rjisscWRXtH7IbQ5mtnSfs9exyuYK0Acwj
-	 6CcPUQ25axK++GGE3soLMs6VfviZa5sOuk+sRPF+0xRYThz33GqSa/f+kpQa6O58VAQ==
+	t=1796198924;
+	b=OdMfOYN2QdZ6pBYFEvE2SCOwt2Ht4c1JeuAJLhxwrIfjldYcuayuB5KyrMQifZhFQi+X
+	 powqjP+eRZiYgSZQv4zgZiw8BNZn3JQsfW2SpNr8660m29/7uDcdWxqE4PdDPAYCWlNXY
+	 ULxlOSFDPWa3U++nC+f10PEM4vXTMUI9eewsxJ9roVCKLrxizbpaCXQ1mcb6iHC903nYF
+	 zr8GMcksqrsFzrWox+hM2kbbBIRu1a7br3jeNy4rOuC7xiX7Qq/4iDROZmyTa01gYwrch
+	 pkK3qZPji4vG8DftujeHj5MD+ebhDeaOhWdd10/mVlitXWypx4j2pocpubg+UMLpOQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198924;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=vlQv37CaWaNnfP63U7NEcGcOE3fKLEIG6Ey9ypDGEy0=;
-	b=lEYEb/HnSJ8alKGoWe/33HXi7SFLCT76XP5xbXLTKv2Bt53WoJcSUd4JiBpYSC2TI98w
-	 C9H+YDBwGEnpSi3PUgF+11hP0bN7Ftxe4/gGAHkeiiUC2Mt8Ofjlr3tiSs3k8npkrLOBT
-	 tSaqW20/kSe9P2Omc04PmWhvpunJmbbfnsHxKmFvdlo6jlGmGfsJYxKRiL/lPiS0M0NNm
-	 tfR+FQLbE8Q1kOBBmCJ+s5pXvcEAZ+Onmymrt9lAa0wHid4gkjz/NcPBWJXLL82SMpXcO
-	 LWzW/PvIHY0/QYHa0n2jYPPWyAdVBF/J1GVbNLi1wsT09mRjz/SnIBqQ/pECADEXn4A==
+	bh=XnSW+hvPTW6E9Gz7NeKuBIZCUCgk/4XCttpxFmmSghA=;
+	b=fSSOrtolGBWQTb/olDY6McqhANj8ACEk/X6B2g7GmwNIfnhuFm0s4U/XkI/piDs7bwat
+	 Ef15q0ulTmuIlncHn9g3P4JziLhcaspQUas1YdEc5prrSqSIwIfuiaoMawhhmxqrOXgQ6
+	 G9CrEgB3YumAPpMbYwErHC4WqSMEPFCZb4Eyspw/aCu1ClKQGi8XmI9G76VubnfqZ+9GL
+	 uJrzbcUIORISH+Ee+N6IwlbAkiUUvP8Eqf/sllM6asJWswBXZwssNBqcS0wx9wmqiS8mh
+	 t2z4Sx0aDz/yuKEGzkctweai7aMg51jrdvF2Osn0H57hOOGt4OKerXKUTN++Ou/G6+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y0HMQd9W;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnbBdmgA;
+	arc=none smtp.remote-ip=74.125.231.134
+Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEA68606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 08:03:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEA68606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F846606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 08:08:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F846606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y0HMQd9W
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso7768420a91.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 00:03:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnbBdmgA
+Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-862990b7bbbso3972118a34.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 00:08:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796198586; x=1796803386; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vlQv37CaWaNnfP63U7NEcGcOE3fKLEIG6Ey9ypDGEy0=;
-        b=y0HMQd9Wq37nxKqUPuIfdQNWcZzoeb4kLMPfjFS9m2Y9xwupNxCQtaqlqhsky9nKbl
-         L4RAE1F/X1D9lhFvU11+Vl58eKPn7gWhzVogqwoUyUNum42+tcJrqKC0Egc9q3GAw8aK
-         t98e+sslPOuR81W9sCU+T4FAnCQZsDESrdnNSE2TSDAOp/8RsWcURa31ALXndk6eeYeX
-         1iDvjk5H15mtfPhbORqbkAwtXYIMJdb+rqCAn89lQBOCw4g/gHyJNc1W7+m7Eb261/kM
-         iVV5ZENVBe3u4uhKwnpOZTjomy7gDDEbWe91cOobvXU4gHHJ2bNvWFW3mEWpa34U810C
-         mvSg==
+        d=gmail.com; s=20260707; t=1796198922; x=1796803722; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XnSW+hvPTW6E9Gz7NeKuBIZCUCgk/4XCttpxFmmSghA=;
+        b=ZnbBdmgAXnWrrz65/DGo6fQM0VaahJBbgKFdBGyL+Y951M4SmH+YWAzAWZDtzdKZxn
+         lLn+4iyhYYqXMEON8LSxupR3lzEWWCFAgr4uKdtW0h726hKLDlYeVwkiQF94oqrLvNs0
+         mahJx6rK9OKG3phxp0J2JQTQXcMOyvnmhWnlz0zrVvocMrorLhADKH/o8zvOWqj4fomG
+         gkGSZG2o2dvQx4Hgsaf1HMCoP6940s9V/nKRqMzaOP/IhkhcGq+r75sXnDRLxuRpamXR
+         lwV+PIUIBKA4e909qFNH4wN97AesoljnmrXhkkifFb5DN5Xmw4kfIdsjJslu1bCcK7mL
+         Qngw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796198586; x=1796803386;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796198922; x=1796803722;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vlQv37CaWaNnfP63U7NEcGcOE3fKLEIG6Ey9ypDGEy0=;
-        b=FiLtjHdKLDuiGqjwXOlQzty+QMZu5tz58IEap9sbfll6SgZ0q+/OWlY6iBBW4ZzD3w
-         7REGnWyY4FXMuIGwy4unBSsLpK0kyN6GB6PbHISPKHIZK/VCt1ySHtlRTP8KJ2kOl3V2
-         lrtRrG5SkrsTtOeGqf+O+zxduk06bFo1UKRQOX8aRPZp1VypZwNF5bUpMtY/SfFtpRVi
-         ihW2fiJChzqmBHVHbvX5sTGQQ4D4PpegyO49tAD0zd1/qcc7UUbsGlSJViKZY/xITHDe
-         qcnBFF13h0ML7sUboDKU/YAu0Zrmtg2kVHO4A3fVgFKFbLCtRz3uIctgbTa9e5TrwOHp
-         qYgw==
-X-Forwarded-Encrypted: i=1; AL+hErGLGi5mPCLhq5Ji/eaTYGCT0ajsrbG9UP0kLl8e39CvihnGBbGBqcWWNj4afLaqtMi20JUcmfY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z98T3KuZt6fIhpb8rRGZrJJBUCzSB4n8WcoigOyb6e0dksOV7Ck
-	Ep0eYQPUM2CWb2wvqzMCspAyaR3D+PWIdAc4/OmviJHL0qBf10lmIFWpD3lHtvVlW9M=
-X-Gm-Gg: AZFdTZfE9/rHivB2ZmOsXit9Zzay7FEPSwVw6Fx8Wbr+s+9I84YC01SOR0PIk4KNV3s
-	PI2eiEEqlyk7nVLUusuAUe0tzHH1Ul/9HqW8iv3E+6DKg/cdkvkDVyG8hRFKVEJltU2HluSVG1e
-	Tur7uQADyUWDkuNIH4u4XjhJkqG4YgneH29k5vy0nE5xyHuN3paDAySljDUVgW8OX0TvkhXnvFI
-	Gi0o5Y4Zg0ae6ptzni38CEUTMmXQEjvlkr/gljGxqIfwnpYoAB/Y6s5OyZPjFotbAI+jvrNdaGR
-	4YgRu7F1JGsx5DHZyjJ+uoAWxWuIqouMhzanWFJHjqSjnpmtPMPN5iooRM2hpNMQ6yLzCHBuEht
-	QcBmJRI9aUXGsOdDRsy4mEHX82KeKJ+iXO5HzObUzx88iNzin8tHC5bEddtj8UL9NvYmqFs/e7F
-	hq2dNQqItZRWZXtFy3AkS6IBCo++HroOxafm2gmwEa9SQ0ofrdIE0zHRBKulqZfKkeikpq3N1U6
-	oRtK6lQ4hDUZaLGaH2GpVv6hqqFRZbCCnIGN+kpY4vMeWhwaY7872jLDVoIqr0fY6IlvVq2Drdt
-	JARR/iM9vujEfYA1itAOWgLJZ/lT7nVDnZLe2o1+SvhiDdbrO+R4wNBjcko=
-X-Received: by 2002:a17:90b:4983:b0:3b0:97b8:d6b7 with SMTP id 98e67ed59e1d1-3b41c931d29mr41262270a91.42.1796198585704;
-        Wed, 02 Dec 2026 00:03:05 -0800 (PST)
-Received: from ysq-QiTianM428-A376 ([111.201.209.250])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0a33fsm62403104a91.6.2026.12.02.00.02.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:03:05 -0800 (PST)
-From: Franklin-Qi <yusq77@gmail.com>
-To: Andreas Hindborg <a.hindborg@kernel.org>,
-	Lyude Paul <lyude@redhat.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>
-Cc: FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	rust-for-linux@vger.kernel.org,
-	Thomas Gleixner <tglx@kernel.org>,
-	John Stultz <jstultz@google.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Anna-Maria Behnsen <anna-maria@linutronix.de>,
-	Georgios Androutsopoulos <georgeandrout13@gmail.com>,
-	stable@vger.kernel.org,
-	Franklin-Qi <yusq77@gmail.com>
-Subject: [PATCH v2] rust: time: keep Instant invariant when adding/subtracting Delta
-Date: Wed,  2 Dec 2026 16:02:27 +0800
-Message-ID: <20261202080227.898512-1-yusq77@gmail.com>
-X-Mailer: git-send-email 2.55.0
+        bh=XnSW+hvPTW6E9Gz7NeKuBIZCUCgk/4XCttpxFmmSghA=;
+        b=Tx4YM4EcmmvbIAS7BZ2fuwwX+8vghbUJ+Ee6k3GTVO1J1WW3bvyJMClA81uRBr8vgY
+         92KjF/+hvYvmnWhRJlLXucv3mw6Klxdcg69jcGYpCTOTb8xfPGMsj2DPJ5cDlHa9OasW
+         ACk0dJgSxibAM+abFG0DQsavXZRNMiZKHgzHntvC1knt9vEBDRdq93XXPHYWTjH7dcXk
+         wYcsrew2sAysCdkWGIpc7OqIPBXXsD0xkxAJbBy0jj5DC6wTkS/CtP5ENsEmNuTuoBIq
+         i1vnpEra9mHCaciJ39UjEWv+U2aSXgLmdmsbTeb+booTmjxywUQGhoUGoJtsXK7Do1/7
+         jing==
+X-Forwarded-Encrypted: i=1; AL+hErGRFZChtipAJK/NGdL8RxrGaX7XYGExb9ZMpspnuXMMxpFHgOiWK0U6f7IqlFkJApktMEa9VRA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/uECf2/VeNGRr34SmSKVYPjADGFC1T1ADn+BW7/bpYuLVDJchz
+	pYCmAk+ko7Mkor2NMPs/IN8zPYcS2PdMjBTWuN2ClNY1+7BIscBR5Lav6l5SYSB0mjsGhA==
+X-Gm-Gg: AZFdTZegw0Hhsa0nI9vS2n0nCXCMnW42HcD4wn/pLgrUPCwuqXRKuvQtFh5TYYcppKf
+	NtUMDOs+VTak1BEQr9wGwr/aFC3o2UwdtR9UXAsUYsj0k6pDwBU8DvR6wdJsbU8m2vvUMB1z3+P
+	ZYJQMhA25PbxQ4CLhwW5TdhQ9cBKjMEW2fQqcEU9JQ5+RTWpru0SWG913+DkE7OIAp1mWkLql8S
+	oxB5gW4IGl59c5k01f6hxWnF6xAUui9C+YvL1WLCo9/XnuiBNiluuzWX699tQJ+r9gt1P+MJEup
+	yqU3Bkj61XL6MZ1vxE23+xU2iYBhJ8mWbbQyB8aaLhP2lntZJB1TpwHTQ6XCktQHFTjy5aizQ9c
+	yb48NFVEO5a96+UGCUKIT+P+A2pTwlhR07seyCUZHh/2oes4nDUqegWZzt/YChSw3pZu6DuDp2K
+	FczHt0lFmduPWqRKuSEeFTPjKM0h6FfjSGZeGKQ6CoVl4Mz+N5WR1aYYfKXJSNvfLs/RuVVW+uy
+	BEzMkAg4TBvrtTAuecCB8ypY1IRNoy3Ui/JavjsDVIsGTJAGBlK1SJ2v4pn7NuUQ4lQsaLAwDAe
+	8wuKXly2+qORZ+TmhfV+yeM/l1edh8/YVE61UX7KUHPFPmaz0x7iKw==
+X-Received: by 2002:a05:6830:b13:b0:862:b3fd:3288 with SMTP id 46e09a7af769-863154ae7ffmr40107673a34.5.1796198922276;
+        Wed, 02 Dec 2026 00:08:42 -0800 (PST)
+Received: from [198.18.0.1] ([2604:a00:101:c:216:3eff:fe2e:ad51])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f6d33sm27994989a34.18.2026.12.02.00.08.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 00:08:41 -0800 (PST)
+Message-ID: <d6adb69e-85b5-4568-ba7a-75e53945683d@gmail.com>
+Date: Wed, 2 Dec 2026 16:08:37 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,155 +92,160 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] reset: core: translate GPIO specifier via of_xlate for
+ reset GPIO devices
+To: Philipp Zabel <p.zabel@pengutronix.de>,
+ Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Linus Walleij <linusw@kernel.org>
+References: <20261128165814.740455-1-cyan2254650260@gmail.com>
+ <63bac83829bb0662340d044a19e4d79cb457a9f6.camel@pengutronix.de>
+ <jqqkkaphpuoxrn2t7xbymoqkgfw5vmp5qi6xfdhhejr2nj4cx7@vl4iym72nwge>
+ <c810e3df80c4b56f3b17575d291953000590a2a4.camel@pengutronix.de>
+Content-Language: en-US
+From: Pufan Jin <cyan2254650260@gmail.com>
+In-Reply-To: <c810e3df80c4b56f3b17575d291953000590a2a4.camel@pengutronix.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Instant documents inner in 0..=KTIME_MAX, but Add/Sub<Delta> only
-asserted non-negativity under CONFIG_RUST_OVERFLOW_CHECKS. With checks
-disabled, a negative result can be returned, and an addition past
-KTIME_MAX silently wraps. A later Instant-Instant subtraction relies on
-the invariant and may no longer be overflow-safe.
+On 12/1/26 9:49 PM, Philipp Zabel wrote:
 
-Keep the existing behaviour under CONFIG_RUST_OVERFLOW_CHECKS and panic
-if the result is out of range. Without overflow checks, saturate the
-arithmetic and clamp a negative result to 0, printing a warning once, so
-the invariant is preserved without crashing the kernel.
+> On Di, 2026-12-01 at 14:27 +0100, Bartosz Golaszewski wrote:
+>> On Tue, Dec 01, 2026 at 10:57:40AM +0100, Philipp Zabel wrote:
+>>> Cc: Linus, Bartosz
+>>>
+>>> On So, 2026-11-29 at 00:58 +0800, Pufan Jin wrote:
+>>>> In __reset_add_reset_gpio_device(), when parsing GPIO arguments from
+>>>> firmware nodes, the code assigns:
+>>>>    offset = args->args[0];
+>>>>    flags = args->args[1];
+>>>>
+>>>> However, this assumes a direct mapping between the devicetree GPIO
+>>>> specifier argument and the driver's internal GPIO chip pin offset. While
+>>>> this holds for controllers using the standard simple 2-cell binding,
+>>>> it fails on GPIO controllers that implement a custom of_xlate() callback
+>>>> (such as Tegra's tegra186-gpio, where GPIOs are addressed as
+>>>> TEGRA186_MAIN_GPIO(port, pin)).
+>>>>
+>>>> This leads to two issues on such platforms:
+>>>> 1. Wrong pin assignment or lookup failure: Since args->args[0] is not
+>>>>     translated through chip->of_xlate, the GPIO hardware offset passed to
+>>>>     PROPERTY_ENTRY_GPIO() does not match the chip-relative pin offset,
+>>>>     causing the driver to request the wrong GPIO pin or fail with -EINVAL.
+>>>> 2. Unparsed or corrupted flags: Devicetree GPIO flags are not parsed
+>>>>     through chip->of_xlate(), preventing drivers from translating or
+>>>>     validating custom cell flags.
+>>>>
+>>>> Fix this by looking up the gpio_device from args->fwnode earlier,
+>>>> retrieving its gpio_chip, and invoking chip->of_xlate() when the node is
+>>>> an OF node. The resulting translated hardware offset and flags are then
+>>>> used for subsequent reset-gpio device registration.
+>>>>
+>>>> Fixes: c721f189e89c ("reset: Instantiate reset GPIO controller for shared reset-gpios")
+>>>> Cc: stable@vger.kernel.org
+>>>> Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
+>>>> ---
+>>>>   drivers/reset/core.c | 35 ++++++++++++++++++++++++++++++-----
+>>>>   1 file changed, 30 insertions(+), 5 deletions(-)
+>>>>
+>>>> diff --git a/drivers/reset/core.c b/drivers/reset/core.c
+>>>> index 1ae7ca1e8..ce524820b 100644
+>>>> --- a/drivers/reset/core.c
+>>>> +++ b/drivers/reset/core.c
+>>>> @@ -1072,6 +1072,36 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
+>>>>   	offset = args->args[0];
+>>>>   	flags = args->args[1];
+>>>>   
+>>>> +	struct gpio_device *gdev __free(gpio_device_put) =
+>>>> +			gpio_device_find_by_fwnode(args->fwnode);
+>>>> +	if (!gdev)
+>>>> +		return -EPROBE_DEFER;
+>>>> +
+>>>> +#if IS_ENABLED(CONFIG_OF_GPIO)
+>>>> +	if (is_of_node(args->fwnode)) {
+>>>> +		struct gpio_chip *chip = gpio_device_get_chip(gdev);
+>>>> +
+>>>> +		if (chip && chip->of_xlate) {
+>>> Please, not more poking into gpiolib-of internals.
+>>>
+>>> This should be a function in gpiolib and also address the TODO above
+>>> (#gpio-cells > 2) and the FIXME below (GPIO flag matching).
+>>>
+>> TBH I don't see much "poking" into GPIOLIB internals in existing code in
+>> reset/core.c.
+> Sorry, the "more" part was hyberbole.
+>
+> What we are currently doing in reset/core.c is not so much "poking" as
+> partially reimplementing GPIO phandle parsing.
+>
+> regards
+> Philipp
 
-Document the panic and clamping conditions in the operators' rustdoc.
 
-Fixes: 22b65a40574e ("rust: time: Implement Add<Delta>/Sub<Delta> for Instant")
-Cc: stable@vger.kernel.org
-Reported-by: Georgios Androutsopoulos <georgeandrout13@gmail.com>
-Closes: https://github.com/Rust-for-Linux/linux/issues/1272
-Signed-off-by: Franklin-Qi <yusq77@gmail.com>
----
-Changes in v2:
-- Follow Andreas' and Miguel's review: panic only with CONFIG_RUST_OVERFLOW_CHECKS (as before);
-  without it, saturate the arithmetic, clamp a negative result to 0 and pr_warn_once() instead of
-  crashing the kernel.
-- Without overflow checks, an addition past KTIME_MAX now saturates to KTIME_MAX instead of
-  wrapping to a negative value (which would otherwise have been clamped to 0).
-- Update the rustdoc `# Panics` sections and the commit message to match.
-- Tested in QEMU with a small test module (x86_64, KASAN): with CONFIG_RUST_OVERFLOW_CHECKS=n,
-  the out-of-range cases are clamped/saturated and in-range arithmetic is unchanged; with
-  CONFIG_RUST_OVERFLOW_CHECKS=y, the out-of-range cases panic as before. Without this patch and
-  with checks disabled, the same cases produce an out-of-range Instant.
+Hi Philipp, Bartosz,
 
-v1: https://lore.kernel.org/rust-for-linux/179610727734.137620.3884652165779521586@gmail.com/
+Thanks for the review and feedback.
 
- rust/kernel/time.rs | 77 +++++++++++++++++++++++++++++++++------------
- 1 file changed, 57 insertions(+), 20 deletions(-)
+Agreed -- calling the deprecated gpio_device_get_chip() and invoking
+chip->of_xlate() directly in drivers/reset/core.c is not the
+right approach.
 
-diff --git a/rust/kernel/time.rs b/rust/kernel/time.rs
-index b6a2aab12a50..c344bfbaecdf 100644
---- a/rust/kernel/time.rs
-+++ b/rust/kernel/time.rs
-@@ -241,6 +241,39 @@ pub(crate) unsafe fn from_ktime(ktime: bindings::ktime_t) -> Self {
-             _c: PhantomData,
-         }
-     }
-+
-+    /// Create an [`Instant`] from the result of an arithmetic operation.
-+    ///
-+    /// `res` must already have been computed without wrapping, i.e. an overflow above
-+    /// `KTIME_MAX` must have panicked or saturated to `KTIME_MAX`.
-+    ///
-+    /// # Panics
-+    ///
-+    /// Panics if `CONFIG_RUST_OVERFLOW_CHECKS` is enabled and `res` is negative.
-+    ///
-+    /// Otherwise, a negative `res` is clamped to 0 and a warning is printed once.
-+    #[inline]
-+    fn from_arithmetic(res: bindings::ktime_t) -> Self {
-+        // INVARIANT: With overflow checks enabled, we verify here that the value is >= 0.
-+        #[cfg(CONFIG_RUST_OVERFLOW_CHECKS)]
-+        assert!(res >= 0);
-+
-+        // INVARIANT: Without overflow checks, a negative value is clamped to 0.
-+        #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+        let res = if res < 0 {
-+            crate::pr_warn_once!("Instant arithmetic produced a negative value, clamping to 0\n");
-+            0
-+        } else {
-+            res
-+        };
-+
-+        // INVARIANT: By the above, `res` is in the range from 0 to `KTIME_MAX`: the upper bound
-+        // holds since `res` is an `i64` that did not wrap.
-+        Self {
-+            inner: res,
-+            _c: PhantomData,
-+        }
-+    }
- }
- 
- impl<C: ClockId> ops::Sub for Instant<C> {
-@@ -258,40 +291,44 @@ fn sub(self, other: Instant<C>) -> Delta {
- impl<T: ClockId> ops::Add<Delta> for Instant<T> {
-     type Output = Self;
- 
-+    /// # Panics
-+    ///
-+    /// Panics if `CONFIG_RUST_OVERFLOW_CHECKS` is enabled and the result is negative or greater
-+    /// than `KTIME_MAX`.
-+    ///
-+    /// Otherwise, the result is clamped to the range from 0 to `KTIME_MAX` and a warning is
-+    /// printed once.
-     #[inline]
-     fn add(self, rhs: Delta) -> Self::Output {
--        // INVARIANT: With arithmetic over/underflow checks enabled, this will panic if we overflow
--        // (e.g. go above `KTIME_MAX`)
--        let res = self.inner + rhs.value;
--
--        // INVARIANT: With overflow checks enabled, we verify here that the value is >= 0
-+        // With overflow checks enabled, this panics if we overflow (e.g. go above `KTIME_MAX`).
-         #[cfg(CONFIG_RUST_OVERFLOW_CHECKS)]
--        assert!(res >= 0);
-+        let res = self.inner + rhs.value;
-+        #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+        let res = self.inner.saturating_add(rhs.value);
- 
--        Self {
--            inner: res,
--            _c: PhantomData,
--        }
-+        Self::from_arithmetic(res)
-     }
- }
- 
- impl<T: ClockId> ops::Sub<Delta> for Instant<T> {
-     type Output = Self;
- 
-+    /// # Panics
-+    ///
-+    /// Panics if `CONFIG_RUST_OVERFLOW_CHECKS` is enabled and the result is negative or greater
-+    /// than `KTIME_MAX`.
-+    ///
-+    /// Otherwise, the result is clamped to the range from 0 to `KTIME_MAX` and a warning is
-+    /// printed once.
-     #[inline]
-     fn sub(self, rhs: Delta) -> Self::Output {
--        // INVARIANT: With arithmetic over/underflow checks enabled, this will panic if we overflow
--        // (e.g. go above `KTIME_MAX`)
--        let res = self.inner - rhs.value;
--
--        // INVARIANT: With overflow checks enabled, we verify here that the value is >= 0
-+        // With overflow checks enabled, this panics if we overflow (e.g. go above `KTIME_MAX`).
-         #[cfg(CONFIG_RUST_OVERFLOW_CHECKS)]
--        assert!(res >= 0);
-+        let res = self.inner - rhs.value;
-+        #[cfg(not(CONFIG_RUST_OVERFLOW_CHECKS))]
-+        let res = self.inner.saturating_sub(rhs.value);
- 
--        Self {
--            inner: res,
--            _c: PhantomData,
--        }
-+        Self::from_arithmetic(res)
-     }
- }
- 
+Before I prepare a v2 series, I would like to check what GPIOLIB
+interface design you would prefer for this use case.
 
-base-commit: 82d8023ec40420ed61d7a96a173ef862741f1753
--- 
-2.55.0
+Looking at what __reset_add_reset_gpio_device() needs from a parsed
+struct fwnode_reference_args *args:
+1. The target struct gpio_device * (to set the reset-gpio auxiliary
+    device's parent via gpio_device_to_device() and obtain parent->fwnode
+    for PROPERTY_ENTRY_GPIO()).
+2. The chip-relative hardware GPIO offset (unsigned int *offset).
+3. The translated Linux lookup flags (unsigned long *lflags, using
+    enum gpio_lookup_flags for PROPERTY_ENTRY_GPIO()).
+
+Would an interface along these lines in gpiolib make sense?
+
+   struct gpio_device *
+   gpio_device_find_by_fwnode_args(const struct fwnode_reference_args *args,
+                                   unsigned int *offset,
+                                   unsigned long *lflags);
+
+Inside gpiolib (with kernel-doc in drivers/gpio/gpiolib.c and prototype
+in include/linux/gpio/driver.h):
+- For OF nodes (is_of_node(args->fwnode)):
+   Convert args to struct of_phandle_args, look up the matching
+   gpio_device via of_find_gpio_device_by_xlate() (which handles
+   custom of_xlate() and arbitrary #gpio-cells cleanly), invoke
+   gc->of_xlate() safely under guard(srcu)(&gdev->srcu) and
+   srcu_dereference(gdev->chip, &gdev->srcu), and convert the resulting
+   of_gpio_flags to Linux lookup flags via of_convert_gpio_flags().
+   This eliminates both the #gpio-cells == 2 restriction (TODO) and the
+   manual flag matching (FIXME) in drivers/reset/core.c.
+- For software nodes (is_software_node(args->fwnode)):
+   Look up via gpio_device_find_by_fwnode(args->fwnode) and extract
+   args->args[0] / args->args[1] (with nargs == 2 validation).
+- Return ERR_PTR(-EPROBE_DEFER) if no matching gpio_device is
+   registered yet, or the corresponding negative errno on invalid args.
+
+Two related details I noticed while checking the surrounding code:
+1. In drivers/reset/reset-gpio.c, reset_gpio_probe() hardcodes
+    priv->rc.fwnode_reset_n_cells = 2, which would trigger
+    WARN_ON(args.nargs != rcdev->fwnode_reset_n_cells) in
+    __fwnode_reset_control_get() once #gpio-cells != 2 is supported.
+    Since drivers/reset/core.c already passes &rgpio_dev->ref_args via
+    adev->dev.platform_data, reset_gpio_probe() can read nargs from
+    platform_data.
+2. In drivers/gpio/gpiolib-shared.c, gpio_shared_dev_is_reset_gpio()
+    compares ref_args.args[0] from the DT consumer (pre-xlate)
+    against aux_args.args[0] from the reset-gpio swnode (post-xlate if
+    translated here), and assumes 2 args. If a shared reset-gpios uses a
+    custom of_xlate() like tegra186-gpio, that comparison would mismatch
+    (though that can be tracked/handled separately if appropriate).
+
+Bartosz, Philipp: does this API shape (name, signature, and header
+placement) look reasonable to you, or would you prefer a different
+naming or design?
+
+Best regards,
+Pufan Jin
 
