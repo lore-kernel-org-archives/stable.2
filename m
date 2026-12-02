@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251853;
-	b=LqmW4ntU8allIQVQ9P5tOmMSf//hhYSwuezRTURhULEHI9S7agpsMsYsUvz/J1UYzjZs
-	 nsR2aDmb3azqTS0jghl7RWas7QkFUGIu+URHMD5yS6iDjy3g6JUKsNgKBO3vOGkprsqIY
-	 ezZ4hXhO2ZTUTZuBBvCsKzIiipyBRfEAdtA4kLmXADwhtZaV4uxwAx4MR8lSspfPGp8c0
-	 3yZAoGJa1ibueakSSNXyhRo76liBam2QkuacHECBaAvP7/oZ/7srMx0hywqo8scqxkWVD
-	 hFOjUaOXjm6duM9S1xD7z5ZJl2wFhRFT3f0FroDZpoihzvhN9jKW2zZ6BYVyfYrKg2Q==
+	t=1796251859;
+	b=5b1H3Ubtho6tn0al3kyjlCnndLsNM4/VsyBJc5gDvXlq63jz0VdR4mrNMtGBw0B6HYYC
+	 CZnQcQF3K5oCsq/ut98fVLXppDv6EW3OjSr168xo9Mxj6lYU51UpDh6B5mQDLUIb02xrh
+	 N41LQ171taA4zBk7tYCix3CutZRNnvJ0nBk/wF4dMd+xffEKahCnLrl0/6Jbw3A1WZfXy
+	 OcWF0i6gedveeduszMTpONhnNCD8xtmdt+0ARSlF2CNMt8uXWvW4dMNgnTdzb7XzzK0ZA
+	 vm0pLHCWbCa/tVCpNNqIzu2vIgInpn51UNlmpEpySvQb9Xl/UsFDu/DjWfwnpvvJd7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251859;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=50zSdsgljzr3qdTJRsWtqGtToRkr4zXxivFSF7Vif8o=;
-	b=tFPdfA23M+N/a+8nu3UaY8SxXfSSbgl1NiE35utoR5BLcI6CR5L9z0YsiwHaS2YTbIhT
-	 YnHTAvIqustTyPlDbh9CK3xtJCq2juOt5Yeyk/JYHPsFXWTSCteOggWACtp71x4l8SKXH
-	 tiTs9zfcF7C3wm7IehE0lq+WFLSitGQylXVzRCJSxomk6kOggiMXm0+L2fFf8/t6JtqpT
-	 9+jD6sABe5KubMgLPs1R1pwheEtc+mMNZ6yEJVcgSF7QZPyzjnXrVRpe3WlyQt9ZezpFL
-	 Jkbpf0XK9qt5tcDyJ1LOsUq3QfUw+FZ7pIhLb/px1Aq4FbvJh7iFCXpQtl1P2heb2Vg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=E28wtJcSiWvo1eyxj6BT0OgcCokqxSXR0RjlWRt6V1s=;
+	b=dbHKvQPQRHUAxKepNlWXQb2CD0AOUv2eP+AC/t0jww1nUZ3XUkT/1xiqVYNanXEquZX+
+	 edMPWbZZGdyEbiwKZznmIFQELRezbzoauHWcq/Ttazh0dzDhwlLkNIWp4v4WZd0/IN6CD
+	 jx1pdJOIodlNETy6ik/5I5j6AdivaDqIUsdBJ86WEp/JDcGXWWPVc3of7+oA8WJx8jW/B
+	 ooDadl6q5rWT/qUKKGkRDz9jocpkvj0/90UVSnMeMm29U/4Gog6qk/gAaV2Ri4uTSQiRc
+	 YYNVliEsJIit1IGjg9eAdbIX65mHxxwRRulIdXQtHAKAes9tO+/t4gVszjNoq+9SXtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudflare.com;
-	spf=pass smtp.mailfrom=cloudflare.com;
-	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=EWW51Uv7;
-	arc=none smtp.remote-ip=209.85.167.176
-Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIkhYqWJ;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E9E7606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 22:50:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E9E7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C5F606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 22:50:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79C5F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=EWW51Uv7
-Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-5722bc8ddc5so4650212b6e.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 14:50:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIkhYqWJ
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb55cda775so2019925e9.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 14:50:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudflare.com; s=google09082023; t=1796251851; x=1796856651; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=50zSdsgljzr3qdTJRsWtqGtToRkr4zXxivFSF7Vif8o=;
-        b=EWW51Uv7TQtOOGxtLM028HOG0M+0nNZ/Ja/+533czX7UGnl3sUcOfywHbVFLRAj5SB
-         EPLYFhBUfXe3s5Cgk9rZfkN6HXVIQzvAVOH2kD35CwOk+Zgf6NU3Uu064dOU5p2wr7Cg
-         uGdL9cOiS/9ys6e9/NUzudTJW0xhu1wIq0C29NSVwyYBK5lq451x9uscfmWIMdzBfkHM
-         tXLrRPqel5T/59PMAkdksQSxgcVK7NI+hlfBIkUUPku68+qPgKHafy8q81W8ffhhsPba
-         LytMppFhf53OtoViyojn7JjAxsaOz655qEfTWb10M1I/DwAgGkYvMRkdy7bywpr3Ynx3
-         LOUA==
+        d=gmail.com; s=20260707; t=1796251857; x=1796856657; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=E28wtJcSiWvo1eyxj6BT0OgcCokqxSXR0RjlWRt6V1s=;
+        b=eIkhYqWJc/e1is3KFOFXjg11S3ADBkOKoJ90aqpesXLvtyI6ZgpZaD42daC+Mo4CGi
+         r/UQHuFNJo0Tn/BHXypu9cZnG4mcfA0eu4WbU7lA66dqeCB0FImhG26oFnEsJMfwPOcc
+         1U66OmYpkR/RDFUBOTIi3+vtUklYx+eOAA4SZNfoT2n6uXoxrTj92SPwwnLwgMtx+BIe
+         VgZdvGQGKsrvHGDD31aMmldHjBM+DAOD8bf8LRIUo/Ln3czZ+IzI1DS4QGP5vfQTSLUR
+         idpO74PCDPVmYd6N3atIsrYORy6w75KJTcGa7Ell/rYneenOAFE1Q5EMfcgusPxzOdy8
+         /loA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796251851; x=1796856651;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=50zSdsgljzr3qdTJRsWtqGtToRkr4zXxivFSF7Vif8o=;
-        b=ELRLQiY5zfeImfEoIHD59Vt0qTrZr2YelM9x1kqSSh9elJ4QNI8a/1U26AIdc+waNL
-         exrO5EvmE6iJbd3ZfxB15Ana2cWCUDI9Mo1jOuBYkcAL8xo/8EEcv6LcFTN3456+Z8p6
-         sMlE+qKj0RF0Qu6oUR7npIegXltji50i5pJdH9ZZyrE6w4LmYq9RsAqyKF4PmlXxrpXM
-         DbCNudJBLKSC7Z7yRYN12d+Ix6vPThnlGTdmwf68SL7U825Qiz5mIr81etdGsX9q3L2/
-         9WE2VrubxOiArnJFlRKOqSbP5Cp/QdZrxUPT03SIOmpcQQf9u/HsHghc0rZIUsKgPql2
-         53UQ==
-X-Gm-Message-State: APuU4Z9YJo6I2H9ED9k2eGvMxAL2iDie3G5pxJ4gTl3AMrcBIt5HM+Bz
-	pLDslchQcNzGBYvZPO7LyDYIs1Fx1Trf2/HylbKOHpIZrCXnKUMGw4KSS5VUBjl0yKhk0nbt1T4
-	UtWFV4maHcg==
-X-Gm-Gg: AZFdTZeIvupO6Bc8g1uqYpslE915MTv0PLaID3XsKp7/sdIhNPUvDswxR63Lhmx4dQW
-	xS7XyOhGcfRRV69Zc4E2PV7kzREzlPf7VupMHG0Sn7KYkZMTq6Lzi+ziHKo/+/8DD8vBCOj5aWl
-	zEW5ISK1Doe3RWP8ByXHQOlibgYo/QOnOH5pTsghCAKaXZosMy3JCu6XstqoomQuh8lfgxhNMfD
-	gB45LqJXYOFyNfgdWvfXW4YZ2ey+mVaEEkJS9j7ulHQQEzF+/DYR5o3i0GvT8bRreCrdSh9SY+y
-	WxXR8FPz5vOCxl88FL4piMWgyGTFb6CIWtyE1tSB9E/8nXPcioGN/fvB4ixQT5I42AIZnpvGyCJ
-	nMq8ToNCNhm9pysUBsWvOZqvqXt2So0iT9qbmjiQGKmimdjrmt1pR8Y5rkURO3At2l0ly9l4OAW
-	cZ1e+5BwS1C6Fo9eYIdMcVe0HH+gGTguJC1f76/Du4tDCHs+JQjLuDQcTGOm63nFxeFEmZ5b4jX
-	ZSytd6L+eJS3nuV1TC3bAmyXZvsIm6yC+wpdCFZYiDzI+GcEtTrdEQKl9V9V2kXaUX9ZtbA1dKJ
-	Ml5q0wWVzJUG
-X-Received: by 2002:a05:6808:1484:b0:4b3:7b31:8df7 with SMTP id 5614622812f47-57a0a93091bmr44748010b6e.14.1796251851385;
-        Wed, 02 Dec 2026 14:50:51 -0800 (PST)
-Received: from 20HS2G4 ([2a09:bac6:bf21:2628::3cd:62])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5ebdc0acsm39708934fac.3.2026.12.02.14.50.48
+        d=1e100.net; s=20260707; t=1796251857; x=1796856657;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E28wtJcSiWvo1eyxj6BT0OgcCokqxSXR0RjlWRt6V1s=;
+        b=A2kCffPtvguNAzzgbOgBBcYpn9EWqT19BgGNeP5gHIulcISX8H5zOSKoBwk1qbRJEB
+         jAk9uqqt+O6x2jTEhGpyzmiv7BUWrnIiPyMWmnncJRO3GQ9aqyF3ndykOCALqlZacNYF
+         uAHXUouBEd8n2nZ/ddoOlnXEqi1RISHUYR+GNg9LaOkRWbKNbDdkTxPDkPOvSipjHjev
+         acmb/Kyopa/neOPmP+K1ZXR/2VioH4UKMeYGOgx6gwC9SYaQ7+PNbdSBL2JjPHpag3UN
+         EnJJMmQGt0qBw8pibS3Q3PHcaWFt0ueD/g+v/6hUEhFRoI/iBIut+9YtEzo3okTfFM7W
+         SnLQ==
+X-Forwarded-Encrypted: i=1; AL+hErEwVn2QToEFtxECSjuzftFgVK8kq9qbddPG0xPujKJqv2vmEDqGHrzA9cXNcSeZ+Z1gV1JiO4U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9etavOuo54Xzy0+X2laIy07LwcoIOb0r+KorHbxpZgC9+PlhfF
+	14kW6G2VpUKx5R+Ud8TEfTd5kdh1FX2mDCBEB6DoHzi6+tqrYLwTCESa
+X-Gm-Gg: AZFdTZcnOslXADkq+whdvvrKSzCn4stxrY9V2MNFluNG7yBdLNbXHT146Mv3ifh0DTf
+	KWmHV6AZi6B6ScVlT7KVMvTm73wIIGj1emPQ+sm0VAXK+wcrfqlm/36xnMrOXN2qY58WfiGNcCW
+	61AuAgYVU8h7gZK2j/xts502uOuo06bI7p0abl0uh3VhpM49nQJrHq1ubsJ0xv5Hy713qt+KMUc
+	AB8v+33m/NMSqmCufVlkcmm41V/N1iK7uFLY9cYdCMCXOU8nT6bPiaCIeqOqaK7m7s/S///b/oN
+	jJEntKsBggyC1o1hXRFDcl0LvZRdjStuECiwWez2qzAu8pHxxcSuynj7ZGSJsxqR+QcmJzuqJcB
+	pNw/2/vPoWAZvg2qJ1xZH8+jDvxHisJ1lMKvvvR1IcZD23p31XzRevjSmkCeJlTLL+OH90dsktD
+	Z2oFq2PWQIt+k6VBmVRQ5otgkH92pik0OQteT7Oxdc1mTTXvVotgOBNrFyYieWzoZYxvoMeqren
+	XELzgW7SLcYhGFR8vK9HnYruiaCy0fMEO067ru7ZgG7uOUyITdyVfxxV4OZjtDy2JKEFA8HT6lc
+	dR08TI196ikDbUMLJDAxsso1Hrpd80i9hi1Gz9tPCN8Q1FtcvjpT+EcUkgqAce8A
+X-Received: by 2002:a05:600c:19d1:b0:49e:65f2:db64 with SMTP id 5b1f17b1804b1-4bbe197221amr3073035e9.5.1796251856751;
+        Wed, 02 Dec 2026 14:50:56 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe007079fsm22041225e9.15.2026.12.02.14.50.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 14:50:49 -0800 (PST)
-From: Chris J Arges <carges@cloudflare.com>
-To: stable@vger.kernel.org
-Cc: Chris J Arges <carges@cloudflare.com>,
-	stable@kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.1.y] net: prevent receive header offset overflow during decapsulation
-Date: Wed,  2 Dec 2026 16:50:34 -0600
-Message-ID: <20261202225036.2467323-1-carges@cloudflare.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120228-uneatable-plastic-08e6@gregkh>
-References: <2026120228-uneatable-plastic-08e6@gregkh>
+        Wed, 02 Dec 2026 14:50:56 -0800 (PST)
+Date: Wed, 2 Dec 2026 22:50:55 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Anthony Pighin <anthony.pighin@nokia.com>, Bjorn Helgaas
+ <bhelgaas@google.com>, linux-pci@vger.kernel.org, x86@kernel.org,
+ linux-kernel@vger.kernel.org, Yazen Ghannam <yazen.ghannam@amd.com>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2] x86/PCI: Work around AMD erratum #1146 on Family 17h
+ root ports
+Message-ID: <20261202225055.4434ef2d@pumpkin>
+In-Reply-To: <e972b506-a4d4-484a-b92d-ec0b776d76dd@amd.com>
+References: <20261201041109.2656367-1-anthony.pighin@nokia.com>
+	<20261202170954.148541-1-anthony.pighin@nokia.com>
+	<e972b506-a4d4-484a-b92d-ec0b776d76dd@amd.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,144 +103,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-[ Upstream commit b10c986f1769287270de248548476f6dc2275d59 ]
+On Wed, 2 Dec 2026 15:42:49 -0600
+Mario Limonciello <mario.limonciello@amd.com> wrote:
 
-Repeated decapsulation can leave skb->data far from skb->head while
-the remaining packet data is still valid. Since the skb header positions
-are 16-bit offsets, a later header update can truncate and make header
-access use unrelated bytes and eventually crash.
+> On 12/2/26 11:09, Anthony Pighin wrote:
+> > AMD Family 17h Models 00h-0Fh processors are affected by erratum #1146,
+> > "PCIe DPC RP PIO Error Reporting May Not Function Correctly". The RP PIO
+> > SysError register in the DPC Extended Capability has inverted enable
+> > bits, so its zero reset value enables System Error reporting of RP PIO
+> > errors on every root port, and the processor may mishandle such a System
+> > Error. No fix is planned. The documented workaround is to program bits
+> > [18:0] of the register to 0x7_0707.
+> > 
+> > With the register at zero, a config read to a root port whose link is
+> > down (e.g. after Link Disable or during an endpoint reset) completes
+> > with an RP PIO error that is escalated even when all RP PIO errors are
+> > masked. When that coincides with MMIO to an endpoint behind another root
+> > port of the same PCIe controller, the system takes a data fabric sync
+> > flood and resets. With the workaround, the same reads return all-ones
+> > and are logged by AER as Advisory Non-Fatal errors.
+> > 
+> > Apply the workaround on Family 17h Models 00h-0Fh to root ports that
+> > implement the DPC RP Extensions, at enumeration and on resume, since the
+> > DPC state saved across suspend does not include this register.
+> > 
+> > Link: https://docs.amd.com/v/u/en-US/55449-PUB-1.21
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
+> > ---
+> > v2:
+> > - Move the quirk to arch/x86/pci/fixup.c and limit it to Family 17h
+> >    Models 00h-0Fh, the family we were able to test on. On a part without
+> >    the inverted register, writing 0x7_0707 would enable the escalation
+> >    rather than disable it.
+> > - Erratum #1146 also appears to affect Family 17h Models 30h-3Fh
+> >    (revision guide 56323), whose root ports are 1022:1483. That ID is
+> >    shared with parts the guide does not cover, and we have no way to test
+> >    them directly, so extending the quirk is left for future work.
+> > 
+> > v1: https://lore.kernel.org/r/20261201041109.2656367-1-anthony.pighin@nokia.com
+> > 
+> >   arch/x86/pci/fixup.c | 27 +++++++++++++++++++++++++++
+> >   1 file changed, 27 insertions(+)
+> > 
+> > diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
+> > index 795d81c7a4de..c3d008e0032a 100644
+> > --- a/arch/x86/pci/fixup.c
+> > +++ b/arch/x86/pci/fixup.c
+> > @@ -1180,3 +1180,30 @@ static void quirk_tuxeo_rp_d3(struct pci_dev *pdev)
+> >   }
+> >   DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1502, quirk_tuxeo_rp_d3);
+> >   #endif /* CONFIG_SUSPEND */
+> > +
+> > +/*
+> > + * AMD erratum #1146 (Family 17h Models 00h-0Fh Revision Guide 55449). The
+> > + * DPC RP PIO SysError register has inverted enable bits, so its zero reset
+> > + * value escalates Root Port PIO errors to a System Error that the processor
+> > + * may mishandle. Write the documented value to disable the escalation.
+> > + */
+> > +static void quirk_amd_dpc_rp_pio_syserror(struct pci_dev *dev)
+> > +{
+> > +	u16 dpc, val;
+> > +
+> > +	if (boot_cpu_data.x86 != 0x17 || boot_cpu_data.x86_model > 0x0f)
+> > +		return;  
+> 
+> My current feeling is we don't need this check.  0x1453 should only be 
+> in this system.
+> 
+> > +
+> > +	dpc = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC);
+> > +	if (!dpc)
+> > +		return;
+> > +
+> > +	pci_read_config_word(dev, dpc + PCI_EXP_DPC_CAP, &val);
+> > +	if (!(val & PCI_EXP_DPC_CAP_RP_EXT))
+> > +		return;
+> > +
+> > +	pci_write_config_dword(dev, dpc + PCI_EXP_DPC_RP_PIO_SYSERROR, 0x00070707);
+> > +	pci_info(dev, "AMD erratum #1146: disable DPC RP PIO System Error escalation\n");
+> > +}
+> > +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);
+> > +DECLARE_PCI_FIXUP_RESUME_EARLY(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);  
+> 
+> Can you do a second commit that adds the other platform you identified 
+> from errata?  I would prefer they're separate so that in case there is a 
+> regression we can revert one without affecting both.
+> 
+>  From what I can tell 0x1483 is used in a system besides 17h/30h, but I 
+> would expect this errata is technically tied to the PCI IP (NBIO) and 
+> the reuse in another system would mean this errata applies to that as well.
+> 
+> By doing a second commit we can at least clean up if that turns out to 
+> be a bad assumption.
+> 
 
-Limit receive headroom to 32 KiB. This is well beyond the headroom of
-normal packets while allowing the networking stack to pull enough
-headers in a single pass without overflowing 16-bit header offsets.
+Even if the workaround isn't actually applied, the list of devices it might
+apply to ought to be somewhere other than just in the email.
+At least that would give someone who hits the issue later a reasonable
+chance of deciding that the fix does affect their device.
+Otherwise the info just gets lost.
 
-Tunnel decapsulation re-enters __netif_receive_skb_core(), so its check
-protects nested IPIP and GRE. FOU and GUE bypass receive core, so check
-their IPv4 and IPv6 resubmission paths too. Together, these checks
-prevent 16-bit header-offset truncation in cases of repeated
-decapsulation.
-
-Report these rejections with the SKB_RX_HEADROOM drop reason.
-
-Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
-Cc: stable@kernel.org
-Suggested-by: Eric Dumazet <edumazet@kernel.org>
-Signed-off-by: Chris J Arges <carges@cloudflare.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261118-prevent_rx_header_offset_overflow-v1-1-92a5be55f994@cloudflare.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ carges: route core drops through drop_reason ]
-Signed-off-by: Chris J Arges <carges@cloudflare.com>
----
- include/linux/skbuff.h   | 1 +
- include/net/dropreason.h | 6 ++++++
- net/core/dev.c           | 7 ++++++-
- net/ipv4/ip_input.c      | 6 ++++++
- net/ipv6/ip6_input.c     | 4 ++++
- 5 files changed, 23 insertions(+), 1 deletion(-)
-
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index c19077b1e18a..e483ecd8edb1 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -273,6 +273,7 @@
- 	SKB_WITH_OVERHEAD((PAGE_SIZE << (ORDER)) - (X))
- #define SKB_MAX_HEAD(X)		(SKB_MAX_ORDER((X), 0))
- #define SKB_MAX_ALLOC		(SKB_MAX_ORDER(0, 2))
-+#define SKB_MAX_RX_HEADROOM	(U16_MAX / 2)
- 
- /* return minimum truesize of one skb containing X bytes of data */
- #define SKB_TRUESIZE(X) ((X) +						\
-diff --git a/include/net/dropreason.h b/include/net/dropreason.h
-index df701ddb8324..7004bfcda485 100644
---- a/include/net/dropreason.h
-+++ b/include/net/dropreason.h
-@@ -69,6 +69,7 @@
- 	FN(IP_INNOROUTES)		\
- 	FN(PKT_TOO_BIG)			\
- 	FN(TC_CHAIN_NOTFOUND)		\
-+	FN(SKB_RX_HEADROOM)		\
- 	FNe(MAX)
- 
- /**
-@@ -301,6 +302,11 @@ enum skb_drop_reason {
- 	SKB_DROP_REASON_PKT_TOO_BIG,
- 	/** @SKB_DROP_REASON_TC_CHAIN_NOTFOUND: tc chain lookup failed. */
- 	SKB_DROP_REASON_TC_CHAIN_NOTFOUND,
-+	/**
-+	 * @SKB_DROP_REASON_SKB_RX_HEADROOM: accumulated receive headroom
-+	 * exceeds the header-offset budget.
-+	 */
-+	SKB_DROP_REASON_SKB_RX_HEADROOM,
- 	/**
- 	 * @SKB_DROP_REASON_MAX: the maximum of drop reason, which shouldn't be
- 	 * used as a real 'reason'
-diff --git a/net/core/dev.c b/net/core/dev.c
-index a06af07f9d36..a3e44619fc3c 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -5449,6 +5449,7 @@ static inline int nf_ingress(struct sk_buff *skb, struct packet_type **pt_prev,
- static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
- 				    struct packet_type **ppt_prev)
- {
-+	enum skb_drop_reason drop_reason = SKB_DROP_REASON_UNHANDLED_PROTO;
- 	struct packet_type *ptype, *pt_prev;
- 	rx_handler_func_t *rx_handler;
- 	struct sk_buff *skb = *pskb;
-@@ -5462,6 +5463,10 @@ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
- 	trace_netif_receive_skb(skb);
- 
- 	orig_dev = skb->dev;
-+	if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
-+		drop_reason = SKB_DROP_REASON_SKB_RX_HEADROOM;
-+		goto drop;
-+	}
- 
- 	skb_reset_network_header(skb);
- 	if (!skb_transport_header_was_set(skb))
-@@ -5638,7 +5643,7 @@ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
- 			dev_core_stats_rx_dropped_inc(skb->dev);
- 		else
- 			dev_core_stats_rx_nohandler_inc(skb->dev);
--		kfree_skb_reason(skb, SKB_DROP_REASON_UNHANDLED_PROTO);
-+		kfree_skb_reason(skb, drop_reason);
- 		/* Jamal, now you will not able to escape explaining
- 		 * me how you were going to use this. :-)
- 		 */
-diff --git a/net/ipv4/ip_input.c b/net/ipv4/ip_input.c
-index e7196ecffafc..4c595f8a6620 100644
---- a/net/ipv4/ip_input.c
-+++ b/net/ipv4/ip_input.c
-@@ -205,6 +205,12 @@ void ip_protocol_deliver_rcu(struct net *net, struct sk_buff *skb, int protocol)
- 		ret = INDIRECT_CALL_2(ipprot->handler, tcp_v4_rcv, udp_rcv,
- 				      skb);
- 		if (ret < 0) {
-+			if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
-+				__IP_INC_STATS(net, IPSTATS_MIB_INDISCARDS);
-+				kfree_skb_reason(skb,
-+						 SKB_DROP_REASON_SKB_RX_HEADROOM);
-+				return;
-+			}
- 			protocol = -ret;
- 			goto resubmit;
- 		}
-diff --git a/net/ipv6/ip6_input.c b/net/ipv6/ip6_input.c
-index 26f57852e81f..41baf45b197b 100644
---- a/net/ipv6/ip6_input.c
-+++ b/net/ipv6/ip6_input.c
-@@ -438,6 +438,10 @@ void ip6_protocol_deliver_rcu(struct net *net, struct sk_buff *skb, int nexthdr,
- 		ret = INDIRECT_CALL_2(ipprot->handler, tcp_v6_rcv, udpv6_rcv,
- 				      skb);
- 		if (ret > 0) {
-+			if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
-+				SKB_DR_SET(reason, SKB_RX_HEADROOM);
-+				goto discard;
-+			}
- 			if (ipprot->flags & INET6_PROTO_FINAL) {
- 				/* Not an extension header, most likely UDP
- 				 * encapsulation. Use return value as nexthdr
--- 
-2.53.0
-
+David
