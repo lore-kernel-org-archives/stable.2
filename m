@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238962;
-	b=1v4zK5YRSRVCoh+UcL91uNcFEqWmk70eqoGQzElyDmG8xBHCH0gr10/AdF8WOylov8JV
-	 5aU2ISIRkH1VRlQg5HFWJzl0CK9ZILh2FHCBRKV/3h1dKNaJyC2k6xfF9qspq/iQ0/q1j
-	 iWRqjvHJfZOzBlQEbSGZEtLdAv47oVnS3viX+T1GG/rltzu5PPe/M10v0JrvMDE+4gSR4
-	 cSQk1mqDSBnFVwlLfisqa2N2XYcP/IEaKm8usZo7HlFjOuikCh2GGn6sReQNNXLODd5mh
-	 aStuGuMuyb70HK8LSs8Da7afOyjAHFAomOiFeX/uMOmVsBhv8bqfQHV7P8GdrkdKQuA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238962;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0KYRZFmFhSwTJP1LTEE6lbn/eZBNTHILT6+Vd37e/Z4=;
-	b=wQq7zX84WuaswfTD6+w9ESlXWYS7bNuPEFGZ8HWCm5+sTdoQqhvOgL4IgfGVjZPB3Szm
-	 V4p/OPmnWdLaESb+7ODRKvQLyrK1J+vu/1xTEBiRhlhx/1iWtCSvwmd7o4x3lg4RFK+iV
-	 tklaMgleqNDWK+zFsGD40WN0BOcK6ciuo3jCVb46h3KgTabW1vvzDl7yGWv8YP9zWwOJi
-	 cKxY0l5teYxwDN6KGvkANSmzQ4vou9dUCRiTXZnc0jMCkfT5RHiZrs5fRfhCwuN5dlapB
-	 2EOuCwYFRgd1zVqgYtBrDoq/H8MFEknWLdQogXhgMRDEyHQB4sRIxDStiqY4rAcJDvQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwGrvMjn;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.59
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796239256;
+	b=D2nWfTFWBIwGxc6tjRG2l+Svg9HFLF6O0wxJAgBcaX58Y70J4w/OQIU+iysOFQMuPUds
+	 B1N0UxFsQdpJjYGPh25wJkqq2O4fPqsACSkS1XWd/gEByeCApfuOFGxRpHY7WOYtwtPeQ
+	 tuK3psdqGD/uuzGeu1w2GynGtKZRNkYmYORVlDHu107hIwZjSW4cJou71Qh7WnbphW6vg
+	 JGdLTW6OhuuI9S5sB08Wtdr1Wxo6CYH87GAqzQ1McpyIIfoXBjw0zv31OfYD/fn7BKrmm
+	 qGrpkaW6cl2ubFoR7eD4q3rhfnuZ1AuF94HtPRj/kIj5FEScZ5DdSbyzpCjwZKGJ+4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239256;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5Z6XP5BhGfs+9kCtTm8XkmjdjRuEuvuyFWbwqqCUGRo=;
+	b=VPJTzDombpUBDXf73flDxtnugCsyMcbtPB5NPFueFGzCLtmJ2A6e8mkR8p+JCkL2C/DW
+	 NetydYjBqTJNSTltzDV3CT70+GmO0GbyVsG+Rx2qqR8NipXYzxyyiglOUytFHgYjjQGuC
+	 3mdQQI2cDyCFQlfUEYSHB08JzSYlDsOAehgcv845eRa0KTNsfQufDFzBIBgdcuahUJaTR
+	 tnsRRscLf+74CNSY2M1C2W/2V6X/5FV+f7xiAV5BRDdjbfHpVXta5Y6+c/VoDI7A6Lxq7
+	 A0heE1+4Hvw6vmcuM0XXGA8IT2TgUnlnV0YcvseDwkGPVc/5NIqAK3CICzRTdvkKKZw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gD58mZd6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.59
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011059.outbound.protection.outlook.com [52.101.57.59])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05571606A333
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 19:16:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05571606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E3A1606A32C;
+	Wed,  2 Dec 2026 19:20:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E3A1606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwGrvMjn
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so104032a91.0
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 11:16:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796238961; x=1796843761; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0KYRZFmFhSwTJP1LTEE6lbn/eZBNTHILT6+Vd37e/Z4=;
-        b=nwGrvMjnjhqw5d9OsbndPjixo5dobNcgMC4cDskfWxRmiYakhbRo7bmvq8a4I9mxQe
-         qI8dRLOZTLWZ235v5xbSLezjNrP6cDIqQo3R+qunha99QLpO2hh37bUtJc8I/4dTP2ZI
-         jz4Im8R52SLsqpInhtzbBLgiQ+5r9HheFZ1wugna+qj6C5nDrJfZemP8ageW3RfUETtT
-         E9YZdZO18FgP3TpXlSPS6I3vvh+tp7Yi9UPfjD4YeGnEePLE0GRsodm0aWa3aA6G/9cN
-         mWV2/PjSvF6xc6dcD6i0k6UENzq5MSCoyIiC9rZ97vukxmBBO3ibOYUUBCuHQzGJfswx
-         BS8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796238961; x=1796843761;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0KYRZFmFhSwTJP1LTEE6lbn/eZBNTHILT6+Vd37e/Z4=;
-        b=c8FMYS00g+7An1MRBX74NUet6yizFonlGVjvRfa4USDSyFmuB3VtKyJU7nPgdNMtbV
-         lppOIuxWvxQY7zUwe6QvzrNTf3yMHySsBe1e7bO6ugluEtFyIcpfcPBpSgf29xUonJga
-         vw7XrAXQagI9YdF4+4FhFMQoOzse0SXb9KqIPCJyfxYp9UTf4ETQIj86Vo8BHPP4Ls1h
-         6Dn0E8uKVwcquGayy130LLfl6+ASwthU6Cm3j7xHgXt9DZqug2+MrqBvsDs8+Qng+eoh
-         0o3cp81wnsJzyxIF1lh5nMDlstuzP42yo4cdcsV3AZ8CmKToUAd4uCfHstAZ21JsGNoI
-         idEw==
-X-Forwarded-Encrypted: i=1; AL+hErEURfzjgwzjMoE7+xP6Lr8C7W1o2fn3ph3Tp0hQkWHZ2JJJRTnPbGYcoA37Uiv0Tr2d2RqR51o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+11S8fO5KmNZSlmfTBp32xZnbZu2Flw1yEVzFH49sDVtqQRXmV
-	qA5iTaeHnJ20Wz6HOo5bdv7fOfG50fBPHj09mEi+ZK+JwHpZ2ghh78w=
-X-Gm-Gg: AZFdTZfUC9SmJjPT99BHB3CGBcLehOxOrxIhZksLho1jkGrOOWOK/r2YTvMZAcA95tB
-	5GA/vssS+c9tQxmFHgWjwukoDuVIzJWpq1HWeQmfJVHDn7lAu27mz3DTPEjHB7QaF8ztFlOX9Fj
-	GP34iTq/0cJZHeCJSoj4PpzMtI8CpvuyrALVpN1kcb98QjGe5D/DUpMcpua1O3UcPv8X9UTbf5M
-	rS6O44dd7vtE1HyPLRA6M6zuDJ+hHoYVeh7eg1p0Ue+Isneukwitku2YhZIixlC6XGwTKOSGC+h
-	3/mMrkVpDcXi6N5VfnQvDbbFknThN0FWu2eV5HUyMZj8ri6hXl7Ds+eUu9RB7KmPd4yEUaeC7p0
-	n8C+oCVIl2iHIDzQSea4ECmk0jQsLWlZ1brwR8hL/zwXosgewNh/Hul9dCtPY1pD8z/WVahDVXL
-	vLWX7n/BkDE4ZpHoriCitSrNQOylNAO/YEHyLRsqyIcDUHW3aIzbUXk2D6jmKJJA+76iUHfylk1
-	ZGbD1m1Mjm+Qxv3hhpMiIesNCZWD0SohmOB5cZ7VmteVM14sttmEztFbTo=
-X-Received: by 2002:a17:90b:5887:b0:3ae:3e9b:5265 with SMTP id 98e67ed59e1d1-3b41c93c24emr26877500a91.26.1796238961284;
-        Wed, 02 Dec 2026 11:16:01 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:f013:a857:4ef9:f8ab])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm496084a91.3.2026.12.02.11.15.58
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 11:16:00 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Paul Cercueil <paul@crapouillou.net>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Sam Ravnborg <sam@ravnborg.org>,
-	linux-mips@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/ingenic: Unbind directly when the IPU port is missing
-Date: Thu,  3 Dec 2026 03:15:55 +0800
-Message-ID: <20261202233911.cc464592b027.ingenic-drm@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gD58mZd6
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KyTNWaNa3o38i9MAgbG6EILvj9xGHcUjh6hUhmhkqrU4NAeaf3cSRChDQx5amhqnEO3hNRF/3XHksdpAIMoGlR9jjwY9PeNW0Aq4ynGdNO8go7UdXuCiGHCFnlYEEBEO6uItWQBjoehRjJTnHGCa/y+Ii0uwFXMlDJIR9hDwjedqvIh9pgUova5Eurg8anuU+5iG3onpv+4rvRKv3ydSF4QmGP45u4pVN2VpYu3bbgpowVUb9ZXIxBDf0uRKIFTn9m4PmUOmntYxh+0qu8LUCEDJGkjdIF06uogFjGxjmh4y1JEuLJXPnLTn3NznoY/2/BPtCd0TLxj6piI4gXqJ8Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5Z6XP5BhGfs+9kCtTm8XkmjdjRuEuvuyFWbwqqCUGRo=;
+ b=QpL2vfQpvQn+f5Xy/4xyMb7D6FDBrgIGP4Lz1iYJXiZW7cAJ1oMW9iLejHF7Xsvl9e6swU+qQhk6bcej5I8bGbe/muRZ/id8MfAqv8FvLszsAmK5Qpm5FTgb+Wq6AIVUVdzIHxYttVkBpRnW5ofkf+DLbb/900SMXfXjwoQj6Qjz8+/oEzei0X7zjHhCHC7YFNkkRL42UI1+pFHbrdPu/2OKcYt3TfIGVOXBlgExW4ohtCHgDu/u3TSci7iaPSQI/mITtVOnvxNpruYnVUPUtwjDH/+UNnNZw3pxJ77Bjdj7ftK37nEqzl2m+Ur267WppkqzYNrFbTO3kQMIm+rb2A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5Z6XP5BhGfs+9kCtTm8XkmjdjRuEuvuyFWbwqqCUGRo=;
+ b=gD58mZd6GFgSiW7HzBcW9uWaVq7tj0pAG/b9r3NTnq3y/F2eXiv6RZr6q3ffEexhV8vLjugT0vRnFcpIgMcFypFC218DoZhj8YIXJeetVt4bXyLc+KJM17aXKk7qB48wRBARxrIT8r2p0kHC+rW3I4fi+gFVpI4l7AsKInbMDuo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com (2603:10b6:408:242::10)
+ by DS7PR12MB9042.namprd12.prod.outlook.com (2603:10b6:8:ed::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 19:20:49 +0000
+Received: from LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0]) by LV8SPRMB0063.namprd12.prod.outlook.com
+ ([fe80::6cb:fff:7dc4:2fc0%4]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
+ 19:20:49 +0000
+Message-ID: <4311f8c2-0802-4fdb-a3b0-de9925c90b16@amd.com>
+Date: Wed, 2 Dec 2026 14:20:47 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/amdkfd: unlink destroyed event waiters from the wait
+ queue
+To: Yaohan Li <shunsheng1218@gmail.com>, alexander.deucher@amd.com,
+ christian.koenig@amd.com
+Cc: airlied@gmail.com, simona@ffwll.ch, oded.gabbay@gmail.com,
+ kent.russell@amd.com, amd-gfx@lists.freedesktop.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261117145406.1092636-1-shunsheng1218@gmail.com>
+Content-Language: en-US
+From: Felix Kuehling <felix.kuehling@amd.com>
+Organization: AMD Inc.
+In-Reply-To: <20261117145406.1092636-1-shunsheng1218@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: YT4PR01CA0309.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:b01:10e::27) To LV8SPRMB0063.namprd12.prod.outlook.com
+ (2603:10b6:408:242::10)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,57 +102,183 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8SPRMB0063:EE_|DS7PR12MB9042:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2db802fc-ad8f-4cec-4398-08df50a95fa2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|5023799004|56012099006|10067099003|261026140227099003|11063799006|261021121427099003|261009223327099003|261026121527099003|261009221727099003|261021123027099003|261009223027099003|261009221227099003|261102123227099003|261022075727099003|261009220027099003|261028144727099003|261022105027099003|6133799003|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info:
+	2xCGleTrenQOu36p9LTvWXvQhxrYO4SZxlVnDSoo/XGDpAI7VBxHdk10Uqg1lv4z+5XSP33Fhr6lLHC3o3qsasfXkxHAm164YMb7J2Cn/RYcX95+RetWTEZR9AqgONeE81BLCFP85JXYCgf7hYQ+pYU75Ck3bUna301W0FsfMSX63UFUQtB7Z4oVF2vaHvhraUMH7nDk6uYXsxh0Sp/YXz095a1NtvLhNrc0b3IF4a1NrGaPo4iAdiIlGOay7gaT/vwRP/nH2Zic+6s8h/rEQ1h9tDz+VLdJilDGiedZG78axryEAptvRBGYSZUwkBfdUuKTrKu9wIYwVwQX0nKJtRUbycg9YFd+XhRW6mT5fMxYYVD3bF+lsV/anLcTonZD1k5C8Ah66Pfq9I5GCwIh82NQTastlOePKdKV0zzeAfoiwcLufMzt5Vb+WkyIXJ1Vu14fmRVxbdfzat8FuroCH2r5DHaimUUKUA9NXb+P2D+UF7Dicvly7iWPejJogUIVcxLpEFJ/R+D3z5mLl93Kt3YVPjY9m6Nstjepwpwz3T3CLzxaR2Yf04YELo1j4yg7ZSMWY5BGNwdHuDtqWVAaNZ67obGrViKYrWG4CJuoyc3pwlGEIF07NYQ7Gy3J++azRq18Eng1s0oStemsD5cMV9YLXQaRBUMEx95K1hm1/00=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8SPRMB0063.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(5023799004)(56012099006)(10067099003)(261026140227099003)(11063799006)(261021121427099003)(261009223327099003)(261026121527099003)(261009221727099003)(261021123027099003)(261009223027099003)(261009221227099003)(261102123227099003)(261022075727099003)(261009220027099003)(261028144727099003)(261022105027099003)(6133799003)(18002099003)(22082099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?bjE3ck53MUVQdnpQaTFKdllkYXhJNHRmcmZvVzAzODlWYU5rZGFEbkFRZVJp?=
+ =?utf-8?B?RGNRNE5ENnlBVVI3K0traG9hcFpIMEQwYXBwVHV4MzhsQ0dzdTNUd1FwRWVE?=
+ =?utf-8?B?bE5HcmxKSlJsVWdBdkVvMXRlT2YvTU44MHRmMjFBVnluVWNiTlZSS2ZnS3c3?=
+ =?utf-8?B?dDI5eGVwdlAxQklGM1dSOUk3ZFgwZ1VxaHNFc3hJMWN3bzFlWXZqbk5TaDZw?=
+ =?utf-8?B?SldMVm9UYmFaQytXNndzNGJVbTE3M0lkdDF4bVV0S2V3QnJvcXNwUDl2UXNr?=
+ =?utf-8?B?Q1lxT1F1TDMyR1NPSjdxbzBUcWxxV1dEbGNkZnovLzNJaUE2cTZ4UXUyUjNL?=
+ =?utf-8?B?R3lVVS9yZksrS2hzMklPbjVtRlE2MHdtVElXRlhUNTNmV2loY0JvL2c1bWp5?=
+ =?utf-8?B?VGJ3K010U08yUWk1Y1BtT1ZxVEhES0R2WXBqQWhZOWlseHFzOGRheDIwSDI0?=
+ =?utf-8?B?M3hwRWY3cmxNeE9oS1NmcUJLUjNiSGZIb2V3ZGYwR0UrOWFrT1RySzNpNU9T?=
+ =?utf-8?B?RGJicjZ1d3djalB4a2xwU3ZvVkdYM1ZUS2NNMHRwNzluVmdpc1JXZForK2xx?=
+ =?utf-8?B?NGVkeXVPYkszMndVU09kY1BKN2VPWTJDdG9aQS9CVXFFTDFhTTdLUnRiSEJ0?=
+ =?utf-8?B?WDJkQXppUktkZVZtc3doTzFpb3FjNExKVTNUT3gvMVJDL1JGQ0lsVkhCemtj?=
+ =?utf-8?B?Vy9wRHFSUSs5N2ZES0dRTDFxTk5BVndqZVJXRDBHckFHU2ppSTJiU2c1aE9K?=
+ =?utf-8?B?WXpIaFpVc1BOM0VYeGdOcm9SQ050d0h1ZlJ4MjhONEw0Q3V0MnVjNmVqQyth?=
+ =?utf-8?B?eTNnOVBzd0Vlcit6TEdrdGJLN0tYUFQ3ZmVqNk5pWGhwdWtKcnRxSS9vUDhm?=
+ =?utf-8?B?OHgzR29aeVh3dktQejg3ZG5meEpmZWpPbWhFRHFPU2h0R2U4SkNlWmtDejc5?=
+ =?utf-8?B?T2w1R0lRdjMrS0l2dXYwdHhWTHI2TGZnN1BmckRIUis5aUFHUVFLdVlPTWg4?=
+ =?utf-8?B?WVRqanF5eFNiMlhrVVdVK3V3bWtWbkFFT24ySlBJek1qeGcrTGRvcUhNMWpp?=
+ =?utf-8?B?TDNVVWVSaWtHcGNqRit5azVMaFFDQWxzVFhIVmV4R2tCVVJSNTNnSG5CU2Mx?=
+ =?utf-8?B?eUFTQStqdy92cTZzalV5Z1VBWmlGN2VrWUhmSWhCYld6Z2hYMVFkc25BSXNM?=
+ =?utf-8?B?MGZvMXJHeGlJMDZiejNOQ0RQVU9NWmVEYTd6YTdPbjkxZjFoWW94b0dDVUdU?=
+ =?utf-8?B?S1hJZlk2UkVyeFgwSTBxMjZFaEUvSExLQ1Vjb0J0cjFTMm5DanVaTTZwUnpX?=
+ =?utf-8?B?Skw2MUhrVTYxVlIrV0p3cXd0S29JWWJSYzR5OUJ6NTJnZ2dsb2ZvMGxkTFYw?=
+ =?utf-8?B?Q28yMnlKOE5Qc1JBQTRuS3F4U0t4YjA2VWZDaHUyaXdIK1J3VndVS3l2SWs1?=
+ =?utf-8?B?Q2tTd1h0VTlDVXJCOCtlWS9mWUw1YTdvZlkzelpnMEZNbERET2hHT1lwQ3Zt?=
+ =?utf-8?B?ZE1paXBuZWpCa2pDUVBxRTRvbXM5U2ZsY3ZLOFp6RDhSMlJ0ZEpVbTFaUFlE?=
+ =?utf-8?B?SGl1M2draHp3QVcxWVhUR0hHSzVqNWJxM0Z2YW56a1BiZXpYaDMyeENINnJW?=
+ =?utf-8?B?WXoxZmJIWGgrT1lpMG1aZ0o4QjZlVW85RFgrSzhmdXpDQUpDeXhDalBFd1dB?=
+ =?utf-8?B?aHhLNkNTMkF1a2RCWExGajFwY0FQRTF1UnBSRFRKMThpM0R3UlJDVC9hUjBo?=
+ =?utf-8?B?Z1VpTXdpM0RZd0FGTzVHUS9ZNDRPWDVsTWVsbGNKWUxSVSs2bW9WenBJRE5v?=
+ =?utf-8?B?Tjh4bzBnRE5VWEN5UjI1ZU45TE5SQk1uYlNESjhBdDFjeXdxbHdlZlhBNHBT?=
+ =?utf-8?B?c3RoWnJqRnJ2VHZUeE9iRXFLN1Zab2dhbXJIM3Y5NkRoRnZaQ3lrVUhQdmM3?=
+ =?utf-8?B?VEpLUTlUWnJDd2JxZ3VXWG5PQXh2YVAzTmtsQjRNaGlOMjNCSnJnWWxjQ0tF?=
+ =?utf-8?B?cE9lOEFZT0tJTkZ0ZkN0TWpIV3JqaCtJMWhDV0lZR2E4SHI4YVZ5ZDBRbE5M?=
+ =?utf-8?B?TmgxTUNuRjRrakRWZjFSZzVHRGZycVNOM1NjVDdGQWZZR0s5UzVwRHVwQlRU?=
+ =?utf-8?B?NVluaHhPMTE1QXI2S1E4Zlo5TEtBaE12eXFCajQxdUJnSFpFdG8xaGF4aUM5?=
+ =?utf-8?B?RG5BZE9PQ1NrcTdlcHdKS0xDQzQwcUROajB3WUJGS2pQU01tRHlWOFZrbkRI?=
+ =?utf-8?B?dDJ1UFZsTHAxSFgyNnB4bTJqci8zZ05sS0hNNWE4TTVTbEZ3SDRzTVJ5UEhK?=
+ =?utf-8?B?Y2l6ejExY21VcnNYNWFxMVF5Y0F1aFBIZ0kyOU9YcTBLVDlJb1R5Zz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2db802fc-ad8f-4cec-4398-08df50a95fa2
+X-MS-Exchange-CrossTenant-AuthSource: LV8SPRMB0063.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:20:49.6437
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: whmmMi0FglJaBmJoW3B/5hWzCxs1p1TQMrBfrXFhXV51kpGzkQtJx/2pB1XtMMDAbZMK3K3x1fgLG6sUpQPi2g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB9042
 
-With CONFIG_DRM_INGENIC_IPU enabled but no IPU at port 8,
-ingenic_drm_probe() calls ingenic_drm_bind() directly. The remove
-callback chooses its cleanup using only the Kconfig symbol and calls
-component_master_del(). No aggregate device was registered, so this
-does not call ingenic_drm_unbind().
+On 2026-11-17 09:54, Yaohan Li wrote:
+> [You don't often get email from shunsheng1218@gmail.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> destroy_event() clears waiter->event and calls wake_up_all() before the
+> event is removed from the IDR.  The waiters use init_wait(), so a
+> successful wake-up already unlinks the wait_queue_entry through
+> autoremove_wake_function().  A waiter that is already runnable, though,
+> is not woken again and stays linked to ev->wq after destroy_event()
+> returns.
+>
+> free_waiters() only calls remove_wait_queue() while waiter->event is
+> still set.  destroy_event() has already cleared that field, so a waiter
+> that is still linked there is freed without being unlinked.
+>
+> ev itself is released with kfree_rcu(), so a reader that reaches it
+> through RCU -- kfd_set_event() or the GPU signal interrupt path -- can
+> take ev->lock afterwards and walk ev->wq in set_event(), writing
+> waiter->activated into memory that has already been kfreed.  The
+> waitqueue_active() test at the top of set_event() reads the same list.
+>
+> destroy_event() used to unlink the waiters here.  That unlink was lost
+> when the code was converted to wait_queue_entry_t by 74e4071665da,
+> which moved the removal into free_waiters() and left the destroyed
+> path without one.
+>
+> Unlink whatever is left on the wait queue after wake_up_all(), while
+> still holding ev->lock, so the wake-up is delivered first and the
+> remainder can no longer outlive its storage.
 
-The clock notifier and DRM device remain registered while devres
-releases the register mapping, clocks and DRM device reference. The
-notifier can subsequently refer to freed driver data.
+Hi Yaohan,
 
-Tear down any aggregate device first. Its unbind callback clears the
-driver data, as do failed bind attempts. If driver data remains after
-component_master_del(), this was a successful direct bind and needs
-to be unbound explicitly. This also handles an aggregate device whose
-components have not bound or have already been removed.
+Thank you for the patch. The problem and explanation is pretty 
+complicated and left me a bit worried that there may be a bigger problem 
+hiding underneath. As I understand it, there is an issue where an event 
+can be looked up from the IDR (partly due to RCU) after the event was 
+torn down. At that time the wait queue is in an inconsistent state where 
+there may be entries in the list that have already been freed.
 
-Fixes: 3b5b005ef7d9 ("drm/ingenic: Fix driver not probing when IPU port is missing")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Based on drm-misc-fixes-2026-11-27.
-Compile-tested on next-20261104: arm64, GCC 14.2.0, W=1;
-baseline and patched objects built without warnings.
-Both CONFIG_DRM_INGENIC_IPU=y and =n were checked.
-The code changes are the same as in that build.
-No hardware or runtime test was performed.
+Your description implies an assumption that the wake_up_all call was 
+meant to clear that list. I'm not convinced that this was ever the 
+intention.
 
- drivers/gpu/drm/ingenic/ingenic-drm-drv.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+That said, I think your patch fixed the very specific problem. But I'd 
+be more comfortable with a more general solution that would completely 
+avoid touching the internals of the struct kfd_event after it has been 
+torn down and is only being kept alive due to the RCU grace period. I 
+believe a more general solution would be to mark the struct kfd_event as 
+"invalid" in destroy_event and check that state in all RCU reader code 
+paths inside the event's spinlock before touching the internals of the 
+struct.
 
-diff --git a/drivers/gpu/drm/ingenic/ingenic-drm-drv.c b/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-index 625ec76cf04d8798d1946249bb3d1305817ff29e..cf7b0f914fc37bf7648d4d35c856911ab3c2e30c 100644
---- a/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-+++ b/drivers/gpu/drm/ingenic/ingenic-drm-drv.c
-@@ -1480,10 +1480,12 @@ static void ingenic_drm_remove(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
- 
--	if (!IS_ENABLED(CONFIG_DRM_INGENIC_IPU))
--		ingenic_drm_unbind(dev);
--	else
-+	if (IS_ENABLED(CONFIG_DRM_INGENIC_IPU))
- 		component_master_del(dev, &ingenic_master_ops);
-+
-+	/* A direct bind is not torn down by the component framework. */
-+	if (dev_get_drvdata(dev))
-+		ingenic_drm_unbind(dev);
- }
- 
- static void ingenic_drm_shutdown(struct platform_device *pdev)
+These code paths already check ev->type through 
+event_can_be_cpu_signaled and event_can_be_gpu_signaled. It would be 
+easy to introduce a new ev->type KFD_EVENT_TYPE_INVALID that wouldn't be 
+exposed through the uAPI. Use that to mark the event as invalid in 
+destroy_event. That would prevent any of the event signaling functions 
+from touching an event that's about to be freed and would also prevent 
+the traversal of the wait queue in that case.
 
-base-commit: bf57105b00e32d37b666c029c8c6b8708391da20
+Regards,
+   Felix
+
+
+>
+> Fixes: 74e4071665da ("drm/amdkfd: Use wait_queue_t to implement event waiting")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+> ---
+> Prepared against v7.4-rc1-1969-g666539eecdf4.
+>
+> AI assistance: the analysis, the change and its review notes were
+> prepared with Claude (Anthropic) as a coding assistant.  The author
+> reviewed the reasoning and takes responsibility for the content.
+>
+> History: fe528c13acc7 unlinked the waiters here.  That unlink was lost
+> when the code moved to wait_queue_entry_t (74e4071665da).
+>
+> Testing: compile tested only (x86_64, gcc 11.4).  No AMD GPU was
+> available, so the race was not run.
+> ---
+>   drivers/gpu/drm/amd/amdkfd/kfd_events.c | 14 +++++++++++++-
+>   1 file changed, 13 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.c b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
+> index 6e32a892d56f..adc27f25af4d 100644
+> --- a/drivers/gpu/drm/amd/amdkfd/kfd_events.c
+> +++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
+> @@ -219,13 +219,25 @@ int kfd_event_init_process(struct kfd_process *p)
+>
+>   static void destroy_event(struct kfd_process *p, struct kfd_event *ev)
+>   {
+> -       struct kfd_event_waiter *waiter;
+> +       struct kfd_event_waiter *waiter, *tmp;
+>
+>          /* Wake up pending waiters. They will return failure */
+>          spin_lock(&ev->lock);
+>          list_for_each_entry(waiter, &ev->wq.head, wait.entry)
+>                  WRITE_ONCE(waiter->event, NULL);
+>          wake_up_all(&ev->wq);
+> +
+> +       /*
+> +        * A wake-up that actually wakes a task detaches its entry through
+> +        * autoremove_wake_function(), but a waiter that was already runnable
+> +        * stays on the list.  free_waiters() only unlinks a waiter while
+> +        * waiter->event is still set, so once that field has been cleared
+> +        * above nothing else will detach the remainder.  Leaving them linked
+> +        * would let a concurrent set_event(), which reaches ev through RCU,
+> +        * walk a list pointing at already freed waiters.
+> +        */
+> +       list_for_each_entry_safe(waiter, tmp, &ev->wq.head, wait.entry)
+> +               remove_wait_queue(&ev->wq, &waiter->wait);
+>          spin_unlock(&ev->lock);
+>
+>          if (ev->type == KFD_EVENT_TYPE_SIGNAL ||
+> --
+> 2.34.1
