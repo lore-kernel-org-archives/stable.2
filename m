@@ -1,73 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224352;
-	b=P04pAQr5KoXZkwfjEeZ2A1qXxwmkcPx+N/t67xjVGIW+Z2VyLf6FCwXMCyy2tHOkQiw2
-	 t6iN2AZ4Skoqq8mKgFVykKGIdyaHUCucjaqM6W6ii4Iu/35ZJH+zXYgKe4rltDabOlX14
-	 wmksSb3W/GWyn6+eGCQZHej/WXH3coD0ulBvIaspWam2DcFcCgcWSs3pgZCqFZSOodAWp
-	 2pfowoOdBudPEhv6IoCFHJbRNQ1kuaPUvxMjCtckDXmGcovdRmFq9711MD4kTYfFHKlf1
-	 7B5dxhckX1LXdO3d8aVGhahiSDZoNBlSpB4l3Gs4QxqX2Y+5Ah8Kv66yWJfFfCo7QZw==
+	t=1796224432;
+	b=HpVEgXXEAiodRIMrJ/7XNy/Z6mqPdd00Hsf3T+hGYgnp4PWHP+S7tHHbKM+4m1brWrOx
+	 PNs8s+nV95y1TAK0ogGyMtaEKeeW/HKYwynttQJ8aYBYmWQsSDiqhMX8bdqCSlcDTvFQz
+	 S5XArF3ojR+EHdqUjoMAHuEWkWIkX2E09vH4gve4wwfnIO+sgMeanp784Gz9cTayq8l33
+	 VZu3Di9lNdYwWWbr2iy1/G2G5Xzd1DL9haqmCqs69WGGPZVP/hcZd5O8eVD4wOpR+bLJp
+	 JaUpS74hygm2SlvKWVytzuOI4TFjV1HwWeXYF3+7qP+2uF0vLfwjOC75/ExRl4oH/LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224352;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=5/2fqq1maSEToR3ylMY39+iBiM4aLUvThsL4OVvtgps=;
-	b=mSAuiV8rICLe/mymb0AhvAQFQiAgaegWnQgmhTdJKIM2Up8cp6PKUQry48TDHLYoForK
-	 extDjhoFrc4Y6Jr5Xb0ggGL0ApJ6OZIIv05Qh0kOEjlIltWkxjARwifg1YGooYeT8N2dN
-	 TpqUhipdfaWB5HgPNA9AF6ohl69IgGuEzUrxbQh5ahH1Sb/a890wwQKfQOqaHI1db/w/9
-	 l312Q4X5l8GvG/0BHmbsE6YxRtBS5P1vtqjlcgFxC5/+KYrJBBa05kWnBjPMZYMBwuwqD
-	 SKAUsCMv2RNRm0KT7LLniWgFOVkyKh42zWVRB4vlc8xcxiL5zenr1Kv5wpjw5UGe2XQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224432;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1wJHpaWuhaFR2t7eB1sBgOkEpN4hzwcGDBK/kqHwS/0=;
+	b=giPF0QTT0G04zdGifOTYPC43BYPAkmtfr37ZvR5DKW5v/k+2tW9MrQQS/wO8401woG43
+	 60QgjatYMkh6LCFMW4VrMC8SP7f5BYfcs2ORHiEbkItDpOjMEbZ+XsCS8CKeWp0xdXol4
+	 gCRFm0+Asbz+hwrb0cRYXXW0D0p7sbRvsm++Rs0MtOLylnCoDWc9iXjexb/GZkMrDpf6d
+	 h9+gjsBgsVMR4xqkiXgAIiD1Y0UzvPBW/DjKe4tbxvtCh+1zPner9tLCRo4/Id6Jr1Gxj
+	 XXfE133VckwOGwCJv8VteLn4hNBNkFLa77kieeDsiB3uf/WvZ/2i5Fl9aTR+qPoTyxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d2L/BacR";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DsERvjlF;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WN3MyAVg;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC2A606A329;
-	Wed,  2 Dec 2026 15:12:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37016606A32D
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:13:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37016606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d2L/BacR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 164861F00896;
-	Wed,  2 Dec 2026 15:12:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224351;
-	bh=5/2fqq1maSEToR3ylMY39+iBiM4aLUvThsL4OVvtgps=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=d2L/BacRua4ZEDc8Ze3sgNkOFoIf0fQmK2Lyc/I3eLBwwk+73QQgc9f0/e++YhQXu
-	 vyFtJWJ6/yghyW+yVtoOku9qQH/JsRAelTS/PyUbxesYUIOM6EpYQW1w14f2ldH90n
-	 AfiX2HmDFxMpwRrN/4AtwGv8q4cBSSf/fVU3ZRxKzhrQ2bfoyl2KPpP+uY3gcnRLWT
-	 Cz5r2tZNdpa4rftePbLrVY5yKyZe3l54UHOVpC8gzTOaQaybkuFXK5Jdr69/TNtH9j
-	 A1C4YIvtlSaNpT5mHz+ubJCsIFb36IkLRXAKiBljASeUcJmGQQYaguvvnj+zgUfOZh
-	 3TzJgUNIQQOYQ==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 35DABF40066;
-	Wed,  2 Dec 2026 10:12:30 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 10:12:30 -0500
-X-ME-Sender: <xms:XjUQawC8URS1UTvvrAvdP1a6GtG0NWctXTigQ4m8I28ZY2_swjKADg>
-    <xme:XjUQa9XfQ0EDIlvieaMtbZ3PZFNp2FhXz2knx5ASRmpsxDyMHmQPAFOlkSvGLRdX5
-    Wc-osicGm9JVFgrEiBXPyrx6wSeJqLHRqR1S6FN9pKgmH2IUO57glnQ>
-X-ME-Proxy-Cause: dmFkZTEVO4XEDZFSYKxYiQCW/41oLYRswHscm3KwG1ZDMj/C/0hpQPWrxJd95zYnPkUirK
-    1WghAeHx34r5qJkfeRnhROa80kPZzNmPgKHhCZhf4QtWj0R0jSx0kr8NBdQ9hBfA5nyHE/
-    7wcd4VXcUm5pyV2byy+YLvjzVaYUgzsf79hk8QN6oN7sxRevVFud0fo9MbTDXbuZTMJgve
-    PS6wKJ710akaUZz0EXIw1R7ZavyUliKG4P90Z/I1z5EoeA+ZGxQeWJoiz77/x0pGcwhhNf
-    /TiAlocBqMT3um825bR+hr0kIhxaL7tOx8rfzDgUBzrjxQpWCAbe9Xy8RcjCI9r1Lw6WDP
-    w/E9mxrbiA1o3Jdt0LqMvSO1nt4wtSXB5EmZ+RmXMvRPTtcSaWBFtUsVPD5jEzfu98lAki
-    BNlMcZPgn8LB2COt0ELvzr0+lEeB+HAVG2NYyR9XkwGrqyN3RqRkrJe2F1tv5HAebmjijC
-    Icby0s9gWeQSV+mvXLU3KI1c1y6NLRQkWm+yI5KvU0TavjGM+zjHJ89610UXnKcmGtTX0S
-    VhsJLO9rVwZeAgGREz/fG3msWQ50bB78bCOnXOnlbTwqfDZ0afSoE5UNLib6Wh6Fp7o2ad
-    kdibOZu9QfU1V1IFp3V65d54q3hMH/Lnc6DUkiFNzr0LP7Htq1WuiAyysEAQ
-X-ME-Proxy: <xmx:XjUQawoWaKh1ULvHyE5dzlOWxJ2JAe7vyP2qBvV2dhA8yUj1t2dh2g>
-    <xmx:XjUQayfJh_LlkSaVZQCLbNF_EfbZvANOZSYaE1iv3VLT2MEYCaZGAA>
-    <xmx:XjUQawnpzkwxYIumUtm7uzAIy4-nogtKrrQDNrYsNt5nb5CvKdyy5A>
-    <xmx:XjUQaxaMcW4hpMhMcCB35mvCUozv-3hQh1Pyk2vraf5CjTLCp9kfHA>
-    <xmx:XjUQa97_Bom_rEDX4aoakUM1UmEeKZ2nIuCruMuDJoor2CXRfUrKT4s9>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 05103780070; Wed,  2 Dec 2026 10:12:30 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DsERvjlF;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=WN3MyAVg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796224432;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1wJHpaWuhaFR2t7eB1sBgOkEpN4hzwcGDBK/kqHwS/0=;
+	b=DsERvjlFSqm/KOYnzbPy4sAHdAfSlRLJ3yDBXW1oPcAB+OMi2hs9GtYcLEZKZ/1+3jU8Jy
+	KBwtoh1+iwXrc4tvgiVO04xf7fUvYmX0wP9Ba/yK1UBV0gZOD+HLa0lniSKmpUM50KHZNA
+	K9QBZMo3MCiVA3PWl4hYP2IibQadlo0=
+Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com
+ [209.85.217.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-149-qjEpk-9dOS-1isXvBSkcog-1; Wed, 2 Dec 2026 15:13:48 +0000
+X-MC-Unique: qjEpk-9dOS-1isXvBSkcog-1
+X-Mimecast-MFC-AGG-ID: qjEpk-9dOS-1isXvBSkcog_1796224428
+Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7cc48fbca26so2658521137.3
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 07:13:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796224428; x=1796829228; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1wJHpaWuhaFR2t7eB1sBgOkEpN4hzwcGDBK/kqHwS/0=;
+        b=WN3MyAVgBPPSrWC/g76Ll3inAoNsE9XLjUogPe4t8H2hARV+swDNHoFDZXBvZMTuLA
+         mbWMHE36e1U8NPRwL0LmfgJ5iSLiM5aJybj9tyZITgAZBKExbdxxCBSnN4/vSGnka5cm
+         lhmFIKKlEBEhf93NycyXspJaXjXeWuextvtj9IaREGod+w9tmxj21zmvBEG7CoU8DMa+
+         32vmHjU3bEU1q10+PMTAl3EJdQFxIVRvWIKYMYbNux2y5DCULC8JX1/dz/DV10eScJ+Y
+         MZTkn7gXKOdDn59CEBqWFYnBvtwtKy9zs5x9v/VAukISDZGppTJdm18GIiw+AZzhDUJj
+         fEAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796224428; x=1796829228;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1wJHpaWuhaFR2t7eB1sBgOkEpN4hzwcGDBK/kqHwS/0=;
+        b=tSkySMHZq806ET3GiVEzoYKHzoBZpH+taore+KhIhqQLf8BFdPIRiMLdxWIxzK022h
+         6zFrjNrRZkzAlDCoGPwLcmGlxK6V/3uGdxb7Qa9JCVy14cSLByTshg+JlL8skgXR2ery
+         kDCtadRSSxvw2flNSAz7bLYFGC7p/UGYnN5zghujYMVX3pZMAd7ImybHQ0s480NWPkEk
+         6PBS43YcgtVGDi9MMoS2b4zkRX7hhRsRI1rGt6OUTkbn1rG6SG/hnWZ1Nc7dQJhgcj31
+         QWREN4SkrFnLBop7s8EKj02QxAl77Jq9VrCFLoo6k50SYYUShnjL7/85Pr4c0GE4uK6W
+         ZNZw==
+X-Forwarded-Encrypted: i=1; AL+hErEUu3kVfIUxv/+1kae93ZFbXetZR3QvY3O0Q6uQP6KyT3ARg15Dq7EBiBM2rl9s8BbdG1B+mLI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ftPeHbpEnJhc3yGvcOFuIf28z9LUBienRcvbOUKf3eDa1qTF4
+	mMcaCz0uT1D5476HASSRS7TBDgEP4h05j9myjGTiNlp9mbGLK6Jbxqqs3YLhGHl+ufeJ2AA6sLE
+	80DWIwU8Hcrne/BPF4aL45kp5cQJvbutGbLd7PStF8OBiVDyTq3PLi7lQEA==
+X-Gm-Gg: AZFdTZfdLTNQYSUA0oK/2MNC3GFzfaiXUN4BvQAcseqmp4r72uwI2voALRniUBpD23j
+	1z/TRUNI+vVMUwT/2rsNiuGNBIHLWWt/Hhy0uDKDzYpqJs8vKK0ZjKW6XGF8khBHYulTegNAh+8
+	jgJ2WR6PN75KpkBZU9BI/po6TUB6sPsZYhkY+JWAGDD9C2WMgWEvc3vFzI4Tm4vYBsPdUHV83FL
+	wK2zQwfR5r0qQafxKgJjri1MeWo5IfQF7nmCwJ7XGdRtCKyQctimjMmuLoMgV0ssqmDEe08mV/c
+	/fMIPizz5b//WDmy7yxaoTCsCKXnTsrtvWuRtWlXYTtfQJQ1W+FvXrR8pAUJiawVSr9lWhx1F3n
+	PLS61iUHiZw2tjw+S1/B+l2ebFLVNGE/PrSlCvZbBgwxI7m+OhbwixVNV7FaoDKoCdCYYRUVVN8
+	dHSnmzx3QOVFrK3kdO/eb7W2+hnPHUZGGLTBF/L2zYTwEbmAlY27Qyf/3iNCCxe9wyY0vAMAPXL
+	P2K/cgenQVFppVYeIfVYEPFUnUVKalBYwYbyRh2dl8qB1uX1WcP
+X-Received: by 2002:a67:e115:0:b0:7ce:6474:7216 with SMTP id ada2fe7eead31-7d7443257cbmr20213933137.36.1796224427528;
+        Wed, 02 Dec 2026 07:13:47 -0800 (PST)
+X-Received: by 2002:a67:e115:0:b0:7ce:6474:7216 with SMTP id ada2fe7eead31-7d7443257cbmr20213866137.36.1796224426856;
+        Wed, 02 Dec 2026 07:13:46 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0a454sm350519526d6.35.2026.12.02.07.13.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:13:46 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Kaho Jiang <kj2864@nyu.edu>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	co+408fcc361565713f@bugs.sh
+Subject: Re: [PATCH v5 2/2] ceph: defer the blocklist and fence off the MDS worker
+Date: Wed,  2 Dec 2026 15:13:43 +0000
+Message-Id: <20261202151343.640309-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202045041.130195-2-kj2864@nyu.edu>
+References: <20261202045041.130195-1-kj2864@nyu.edu> <20261202045041.130195-2-kj2864@nyu.edu>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,108 +125,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AOvPYhUi3_WN
-Date: Wed, 02 Dec 2026 10:12:09 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Ziheng Wei" <zihengw03@163.com>
-Cc: "Trond Myklebust" <trondmy@kernel.org>,
- "Anna Schumaker" <anna@kernel.org>, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- linux-nfs@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Message-Id: <25a33878-e383-4117-8c74-75218ab57e67@slotpi15m67>
-In-Reply-To: <20261201030024.1523501-1-zihengw03@163.com>
-References: <20261201030024.1523501-1-zihengw03@163.com>
-Subject: Re: [PATCH v3] lockd: serialize server host->h_rpcclnt across rebind, async
- submit, and shutdown
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-> diff --git a/fs/lockd/host.c b/fs/lockd/host.c
-> index d572cb27533f..911b3fb57b8b 100644
-> --- a/fs/lockd/host.c
-> +++ b/fs/lockd/host.c
-> @@ -381,6 +381,9 @@ struct nlm_host *nlmsvc_lookup_host(const struct svc_rqst *rqstp,
->
->  	mutex_lock(&nlm_host_mutex);
->
-> +	if (READ_ONCE(ln->nlmsvc_shutdown))
-> +		goto out;
-> +
+Hi Kaho,
 
-Nit: the kernel-doc comment above nlmsvc_lookup_host() still describes it
-as returning a matching host or creating a new one. Could that comment
-mention the NULL returns? Something like:
+Thanks for splitting the bounds fix and moving the fence work off the MDS
+worker. The deferred path still needs to keep the client fenced while it
+handles the error and the blocklist operation.
 
- * Returns NULL if lockd is shutting down in this network namespace,
- * or if a new nlm_host cannot be allocated.
+On kernels where i_state is a struct inode_state_flags, the new I_NEW test
+does not compile; inode_state_read_once() is the accessor used in this
+tree. On a snap-trace failure, discard_new_inode() consumes the target
+reference but leaves r_target_inode pointing to it. It also wakes waiters
+while the incomplete inode is still hashed. iget_failed() marks the inode
+bad, unhashes it before waking waiters, and puts it; it is a candidate for
+a target still being initialized. The request's reference needs to be
+detached safely, with the create, async-create and unsafe-request paths
+retaining the references they need.
 
+A direct writer can pass the shutdown check and wait for snap_rwsem while
+the snap update fails. In try_get_cap_refs(), rechecking the fence after
+taking snap_rwsem and before taking the cached context would stop that
+waiter, provided mount and recovery cannot clear the fence. That check
+alone does not cover writers that already have a context or queued I/O.
+For a wider local gate, ceph_osdc_abort_requests() fails ordinary OSD
+submissions after its abort latch is installed. Its placement in the
+failure paths needs a lock-order check, and a writer can still enqueue
+while the abort is waiting for the OSD-client lock. A wider gate needs
+an ordering shared with submission and resend paths. The abort cannot
+retract a write that has already reached an OSD.
 
-> @@ -453,15 +456,21 @@ void nlmsvc_release_host(struct nlm_host *host)
->   * Create the NLM RPC client for an NLM peer
->   */
->  struct rpc_clnt *
-> -nlm_bind_host(struct nlm_host *host)
-> +nlm_bind_host_locked(struct nlm_host *host)
->  {
->  	struct rpc_clnt	*clnt;
->
-> +	lockdep_assert_held(&host->h_mutex);
-> +
->  	dprintk("lockd: nlm_bind_host %s (%s)\n",
->  			host->h_name, host->h_addrbuf);
->
-> -	/* Lock host handle */
-> -	mutex_lock(&host->h_mutex);
-> +	if (host->h_server) {
-> +		struct lockd_net *ln = net_generic(host->net, lockd_net_id);
-> +
-> +		if (READ_ONCE(ln->nlmsvc_shutdown))
-> +			return NULL;
-> +	}
+One direction for mount and recovery is to keep the corruption state
+sticky for the lifetime of the client, separate from whether fence work
+is queued or running. A matching mount or an already-started clean
+recovery must not make the corrupted client usable again. Coordinate
+recovery with the worker so a nonce reset cannot make it blocklist a
+replacement identity.
 
-After the split, the "Create the NLM RPC client" comment sits on
-nlm_bind_host_locked(), and the nlm_bind_host() wrapper has no comment at
-all. Neither one records that the caller holds h_mutex across a bind that
-can sleep in rpc_create(), or that a server host gets NULL once
-nlm_shutdown_hosts_net() has started on its net. Can both functions get a
-comment that covers the h_mutex requirement and the new NULL return?
+The monitor wait needs a bound on the version request as well as the map
+wait: ceph_wait_for_latest_osdmap() calls ceph_monc_get_version() before
+waiting for the map, and this call uses a zero map timeout.
+wait_generic_request_timeout() may be useful for a bounded version-request
+variant, with cancellation and late replies handled. Separating local MDS
+request wakeups from the remote wait would let local cleanup progress;
+sent and unsafe requests still need their completion and ownership rules.
+Moving the whole ceph_mdsc_force_umount() earlier also requests session
+closes and does not retract writes already sent to OSDs. A denied or timed-out
+blocklist is not confirmation that the OSDs exclude those writes.
 
-nlm_rebind_host() picks up a similar unstated rule. For a server host it
-now runs only under h_mutex, while the client-side callers still call it
-without the lock. Would a Context: line in its kernel-doc, or a
-lockdep_assert_held() conditioned on host->h_server, capture the rule?
+For testing, fail snap-trace allocation after allocating a new target
+inode, with a concurrent I_NEW waiter, and check the inode's lifetime and
+what the waiter receives. Pause a direct writer at snap_rwsem while failing
+a snap-array allocation and check that it cannot submit the old context.
+With a client allowed to blocklist, let the command succeed and then
+withhold the version reply to check request and unmount progress.
 
-
-> diff --git a/fs/lockd/svclock.c b/fs/lockd/svclock.c
-> index 0a6540409ef8..5421e00d2b32 100644
-> --- a/fs/lockd/svclock.c
-> +++ b/fs/lockd/svclock.c
-> @@ -835,7 +835,9 @@ nlmsvc_grant_blocked(struct nlm_block *block)
->  	 * Just retry the grant callback, possibly refreshing the RPC
->  	 * binding */
->  	if (block->b_granted) {
-> +		mutex_lock(&block->b_host->h_mutex);
->  		nlm_rebind_host(block->b_host);
-> +		mutex_unlock(&block->b_host->h_mutex);
->  		goto callback;
->  	}
-
-Is this rebind still needed? The callback label leads to
-
-  nlm_async_call()
-    -> __nlm_async_call()
-      -> nlm_bind_host_locked()
-
-and nlm_bind_host_locked() calls nlm_rebind_host() under the same h_mutex
-whenever h_rpcclnt is set. h_nextrebind turns whichever call runs second
-into a no-op. Dropping the explicit call and its lock and unlock would
-leave nlm_bind_host_locked() as the one place a server host rebinds. The
-"possibly refreshing the RPC binding" comment could then point at the
-bind path instead.
-
-Please send a v4 with these nits addressed. Thanks!
-
--- 
-Chuck Lever
+Thanks,
+Alex
