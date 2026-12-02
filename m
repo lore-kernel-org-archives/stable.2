@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221594;
-	b=3XdAHqk9/493ulDtTcZsOFH0S5mG7i6dVwXo1EATUYjg3+VwGtov7Jd7Xrd1Vv7SqS9N
-	 ATdfuq2LMsnaNBnPVLamo6c2aDZKXKOVBeMOlEIB3ZPiC+rHuRIkPlxju/HXQT9bheYf5
-	 M363hAz2/Qb8WohwNJZuk2s3gLnU3Pxc3Pc/MDpZL8hwQE+wEYZ5ZG9ohHNTgVGIJWd9y
-	 3/3tRGwFNZl9r4DpUZWYI/8Xx2fdggVW50iFc1zQjHJSdnv8jBqBpYvvwuAuTFIPnV6DF
-	 Xw0gVKOTo+3gG3I2WDjporHS5+pPyoVbOqMLj1KZnJzZcTo2kIXurrw1aIdxPpSbNZA==
+	t=1796221597;
+	b=1YcF4QxPQUxCdOuHKnl+A0ui/JcPv5fqtKKvLw/jaTnB6FE/j8Pivq6HTd/WX87WxUL4
+	 eNfwII1WEKkbOsAiCtp75uOvsKgk6dHM9XQSKHLSdiEMEEbEsTr9Ddoolf3Z8qlWAowwp
+	 qK3lQPfz/DxHHTcZWuy2WEAKKzIesaGYWSjrTg/RMFz7MONmKozaFRMxclm3nFhuJiRS5
+	 LsGi5snwBKxSrmZfRok2DMQj8ASMuQLTUCwWvlpJtufxQgHKGrQsKEDvHUEGZxZWer4Y7
+	 zAYz2PjcP6EH4nClF4dUNoYMmgcDTlN73VvT/JQGxYXK72+SddM6PSRGKcqhABaGWNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221597;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=4vJZx6Tw5OodV+kjsymT74X8qxIpMOASynM5q53ZR/0=;
-	b=DkEYD3QVnpFtDFBbnFjD+KiRgl3BEPszeAgtIQMXlACu4BPnmIGcjnlqNZyWoiSb7xSX
-	 2V7wfi8JO/GdBy2+LqezZ/nQRSIRakeNxfvdy2UOk8tySF6qBSbViG49J11RRiIV1Xgd3
-	 YS1G/V7orwIp4r0U2xYr+rBNmxhl+n6mnvwp7K4WayUejNMQtxhRhqDVpwy8wdr/AMYm6
-	 CxfYrTMRQmou2gec/TbRVj+7gPEW1MuX49QJ2t7nV2ngdat6+mGfuJM+P9eksfhCsRkQE
-	 aNwwQllWwTQF2c5vT9d0zTH/f3bnLl+cuBr3t0vLIG4Gok10mQBSYD/5sj9nT61rVQw==
+	bh=vZ0I97ShLHF8rBmZx+qotGyxFyjUA+YN0K98UqWA6fQ=;
+	b=W2crvQPY5Ex3SOqlUBsx9ZaTVokHAJ7uwCFkmEDYis2tuSR1BHcDTzwoc5pHwyVrk0tY
+	 J49mqt8fAxiENydaNaAqyc5STgdPoLXxEkECb1izVlIIYiLrgAPDUSyI8+qlo3niMU9Au
+	 WHSgpnkrZolLuUshPrwJpXC8pXcJazBU94bsMtGcg7sV3mJfaoD6B/Fw2ZOEWbg40EUMl
+	 a7nFRjDPHrUN4sxG8u031XATl/O2QniprFUXhXrwNyFF8/ZUP2He48ozGsCoyeIeQwiHQ
+	 Wpid/4bAe5ORZFek/etP5hMPyXmbiijMB3p55GXvJsoNLL/G7g6YN6Xbo6OU42OLNMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Yw+Oh/u1";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NCq3AbLb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87EBD606A327
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:26:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95FCE606A325
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:26:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yw+Oh/u1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 774DC1F0089A;
-	Wed,  2 Dec 2026 14:26:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NCq3AbLb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D57081F00924;
+	Wed,  2 Dec 2026 14:26:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221594;
-	bh=4vJZx6Tw5OodV+kjsymT74X8qxIpMOASynM5q53ZR/0=;
+	s=korg; t=1796221597;
+	bh=vZ0I97ShLHF8rBmZx+qotGyxFyjUA+YN0K98UqWA6fQ=;
 	h=Subject:To:Cc:From:Date;
-	b=Yw+Oh/u13t4R858NjyuKCjOVSF4P3Qn5X2D5ecGJzg/bPjkeyAfDuo1TNzAIRXT56
-	 dQWDnX3EZgWOLjFOEqFG1AbDPW9GWEa/yiBLiWYd2C+QdlyvEbDLCZBOuOherzpcpL
-	 fxtbQbCpvSDsLamQclvqPDmg5ubQOSTVaxzJDeSQ=
-Subject: FAILED: patch "[PATCH] tracing/filters: Fix MATCH_END_ONLY regex matching for" failed to apply to 6.1-stable tree
-To: mhiramat@kernel.org,rostedt@goodmis.org
+	b=NCq3AbLb72uyx+bDckU48WuyjY/PjO+RC+3tBsn8qT3LjAyux5YLIIUR8XSDA2l/u
+	 RTspDjbEt9/j9UpCQr9Gx6FgUNQsrmAKhOcIL1ByYCpTDwdsCDB/BgbHnOsZ5uxsxr
+	 On2xVmbCsa2v+PE3iKbbQd+v2r52VUp3PJmGYVr8=
+Subject: FAILED: patch "[PATCH] tracing/filters: Treat zero-length dynamic strings as empty" failed to apply to 6.1-stable tree
+To: kylebot@openai.com,mhiramat@kernel.org,rostedt@goodmis.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:57:11 +0100
-Message-ID: <2026120211-rising-candy-cf98@gregkh>
+Date: Wed, 02 Dec 2026 14:57:29 +0100
+Message-ID: <2026120228-pronto-undoing-3e29@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x b82178ad9e282e20c3f3636bde5c52143ed5b933
+git cherry-pick -x 97adb02064c6e3f378523b35563848cedbc23ec7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120211-rising-candy-cf98@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120228-pronto-undoing-3e29@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,102 +79,115 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From b82178ad9e282e20c3f3636bde5c52143ed5b933 Mon Sep 17 00:00:00 2001
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Date: Thu, 29 Oct 2026 10:37:35 +0900
-Subject: [PATCH] tracing/filters: Fix MATCH_END_ONLY regex matching for
- fixed-size strings
+From 97adb02064c6e3f378523b35563848cedbc23ec7 Mon Sep 17 00:00:00 2001
+From: Kyle Zeng <kylebot@openai.com>
+Date: Tue, 6 Oct 2026 15:56:42 -0700
+Subject: [PATCH] tracing/filters: Treat zero-length dynamic strings as empty
 
-regex_match_end() calculates string length as "len - 1", assuming @len
-is the string length including trailing '\0'. For dynamic strings
-(filter_pred_strloc) and pointer strings (filter_pchar), this assumption
-holds and allows O(1) constant-time suffix matching.
+The regex callbacks use a length of zero for NUL-terminated strings of
+unknown size, such as the trailing buffer in a trace_marker record.
+However, filter_pred_strloc() and filter_pred_strrelloc() pass the length
+from a data locator directly to those callbacks. A zero-length locator
+has no data and need not point at a NUL byte.
 
-However, for fixed-size string fields (FILTER_STATIC_STRING) and "comm"
-(FILTER_COMM), the callers pass the buffer capacity rather than the
-actual string length (field->size for filter_pred_string, and
-TASK_COMM_LEN for filter_pred_comm). Because these buffers hold
-null-terminated strings (e.g. prev_comm in sched_switch holding "bash"
-in a 16-byte buffer), regex_match_end() tests against the tail of the
-buffer capacity (typically trailing '\0' padding at offset 13) rather
-than the actual string end. Consequently, suffix matching like
-comm ~ "*sh" or prev_comm ~ "*sh" fails for all strings shorter than
-the buffer capacity.
+In particular, syscall entry events can contain an empty captured array
+or a failed user-string copy. Matching such a field with an equality,
+prefix, or substring filter can read beyond the record. The per-CPU perf
+trace buffer is reused, so an unprivileged counting syscall event can
+disclose bytes left by a previous kernel tracepoint even when raw
+sampling is denied and exclude_kernel prevents counting that tracepoint.
 
-Furthermore, for trace events like ftrace/print (trace_marker), the
-"buf" field is defined with size 0, denoting an unbounded NUL-terminated
-string. regex_match_end() and regex_match_end_str() return 0 when len
-is 0, causing suffix matching to fail on ftrace/print events as well.
+Handle both locator formats through a common helper. For a zero-length
+field, pass an empty string and its actual size to the regex callback.
+This gives all matching modes the empty-string semantics without reading
+the locator's target. Keep nonzero fields and the legacy trace_marker
+unknown-length convention unchanged.
 
-To fix this without penalizing dynamic and pointer strings with an
-unnecessary scan on every event:
-- Introduce regex_match_end_str() using strnlen(str, len) for fixed-size
-  buffers (FILTER_COMM and FILTER_STATIC_STRING with field->size > 0).
-- Introduce regex_match_end_dynstr() using strlen(str) for unbounded
-  strings (FILTER_STATIC_STRING with field->size == 0).
-
-Assign these match callbacks in parse_pred() when MATCH_END_ONLY is
-requested.
-
-Cc: stable@vger.kernel.org
-Fixes: a3291c14ecf0 ("tracing/filters: Fix MATCH_END_ONLY filter matching")
 Fixes: 10f20e9f9da9 ("tracing: Have zero size length in filter logic be full string")
-Link: https://patch.msgid.link/179323785497.740114.7643531772387726730.stgit@devnote2
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261006225642.58778-1-kylebot@openai.com
+Assisted-by: Codex:gpt-6-astra
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 
 diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index 62444db0f78b..d2069ef554d6 100644
+index cd0da148414d..62444db0f78b 100644
 --- a/kernel/trace/trace_events_filter.c
 +++ b/kernel/trace/trace_events_filter.c
-@@ -1092,6 +1092,30 @@ static int regex_match_end(char *str, struct regex *r, int len)
- 	return 0;
+@@ -891,6 +891,25 @@ static int filter_pred_pchar_user(struct filter_pred *pred, void *event)
+ 	return filter_pchar(pred, str);
  }
  
-+static int regex_match_end_str(char *str, struct regex *r, int len)
++static __always_inline int filter_dyn_string(struct filter_pred *pred,
++					     char *str, int len)
 +{
-+	int slen;
++	int cmp;
 +
-+	if (len < r->len)
-+		return 0;
++	/*
++	 * The regex callbacks use zero for an unknown-length, NUL-terminated
++	 * string. A zero-length data_loc or rel_loc field has no bytes at all.
++	 * Match an empty string instead of reading past the end of the field.
++	 */
++	if (!len) {
++		str = "";
++		len = 1;
++	}
 +
-+	slen = strnlen(str, len);
-+	if (slen >= r->len &&
-+	    memcmp(str + slen - r->len, r->pattern, r->len) == 0)
-+		return 1;
-+	return 0;
++	cmp = pred->regex->match(str, pred->regex, len);
++	return cmp ^ pred->not;
 +}
 +
-+static int regex_match_end_dynstr(char *str, struct regex *r, int len)
-+{
-+	int slen = strlen(str);
-+
-+	if (slen >= r->len &&
-+	    memcmp(str + slen - r->len, r->pattern, r->len) == 0)
-+		return 1;
-+	return 0;
-+}
-+
- static int regex_match_glob(char *str, struct regex *r, int len)
+ /*
+  * Filter predicate for dynamic sized arrays of characters.
+  * These are implemented through a list of strings at the end
+@@ -907,13 +926,8 @@ static int filter_pred_strloc(struct filter_pred *pred, void *event)
+ 	int str_loc = str_item & 0xffff;
+ 	int str_len = str_item >> 16;
+ 	char *addr = (char *)(event + str_loc);
+-	int cmp, match;
+ 
+-	cmp = pred->regex->match(addr, pred->regex, str_len);
+-
+-	match = cmp ^ pred->not;
+-
+-	return match;
++	return filter_dyn_string(pred, addr, str_len);
+ }
+ 
+ /*
+@@ -930,13 +944,8 @@ static int filter_pred_strrelloc(struct filter_pred *pred, void *event)
+ 	int str_loc = str_item & 0xffff;
+ 	int str_len = str_item >> 16;
+ 	char *addr = (char *)(&item[1]) + str_loc;
+-	int cmp, match;
+ 
+-	cmp = pred->regex->match(addr, pred->regex, str_len);
+-
+-	match = cmp ^ pred->not;
+-
+-	return match;
++	return filter_dyn_string(pred, addr, str_len);
+ }
+ 
+ /* Filter predicate for CPUs. */
+@@ -1037,7 +1046,8 @@ static int filter_pred_within(struct filter_pred *pred, void *event)
+  *
+  * @str: the string to be searched
+  * @r:   the regex structure containing the pattern string
+- * @len: the length of the string to be searched (including '\0')
++ * @len: the length of the string to be searched (including '\0'), or zero
++ *       for a NUL-terminated string of unknown length
+  *
+  * Note:
+  * - @str might not be NULL-terminated if it's of type DYN_STRING
+@@ -1046,7 +1056,7 @@ static int filter_pred_within(struct filter_pred *pred, void *event)
+ 
+ static int regex_match_full(char *str, struct regex *r, int len)
  {
- 	return glob_match_len(r->pattern, str, len) ? 1 : 0;
-@@ -2031,10 +2055,18 @@ static int parse_pred(const char *str, void *data,
+-	/* len of zero means str is dynamic and ends with '\0' */
++	/* Zero is reserved for a NUL-terminated string of unknown length. */
+ 	if (!len)
+ 		return strcmp(str, r->pattern) == 0;
  
- 		if (field->filter_type == FILTER_COMM) {
- 			pred->fn_num = FILTER_PRED_FN_COMM;
-+			if (pred->regex->match == regex_match_end)
-+				pred->regex->match = regex_match_end_str;
- 
- 		} else if (field->filter_type == FILTER_STATIC_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRING;
- 			pred->regex->field_len = field->size;
-+			if (pred->regex->match == regex_match_end) {
-+				if (!field->size)
-+					pred->regex->match = regex_match_end_dynstr;
-+				else
-+					pred->regex->match = regex_match_end_str;
-+			}
- 
- 		} else if (field->filter_type == FILTER_DYN_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRLOC;
 
