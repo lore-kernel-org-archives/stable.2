@@ -1,87 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212736;
-	b=Er9pTf1crqKo+p5GeDyi7tRB1hRqC1M1L6EcaiW6UjySBcJYFKFyIcMCmDxjEK/lJjGH
-	 Q62y6C4yJ3rDLuCwEsiutU0aDXhqlQ//qSsjBINwmaCz/cNCTOuT1aFQcf8dGhrXZmMc/
-	 9K0MSOn8BzZbNBp6a78rXWkcZZk51RigCjrcU8omw2yVIUkXBznfu2HDYbtzFnI5jQB21
-	 XjNpT8Y86+7xkorAFlFkEV1rqaCUXLuDfOi8mkGtgxB9/kQgsep7Ww/cWEUdXkpkAC/yl
-	 7XNxh+wzrIshR++5kwlEOrjIOHsfG4PHnZlDAPn4SSv+FKT4q+wU6va9z6ao49lTWMg==
+	t=1796212756;
+	b=1VU8oFiENy5vhJ40PD5UPsG2auyNaio6rV+nMhE05A/+2vwND7U2823U0EQlClwGsFt4
+	 nqzxGqfxshupNkxBTX1HG6AeK/tvMb9tCugczmU1kf6bhzQNii43JvuLFZoI4D/KOTSKP
+	 6peeNlkaCcLz0jOlu3WSJJ4frFE1mpy6qZAUBoEQ4MTWYw66as2bAlXxEC1ChO8sZ2pZJ
+	 Yct23VLj80bepxLkRKRZoIQcs8Uvl4KcHfFWTuG+49DDvY8njFbRk8Gc/ptq+ysuRlCip
+	 1n/b2+qumre80cImJ2efmXkPhx7ZAT/ZkBgS35htRrBQT4FN+hfR1oDWZ6gBqkyDhIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212736;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=qfuDHLmQhFDy3F5P52UOedrk2X0Y+dHzLrMiUjgbw8s=;
-	b=WJOzgqhjZHXihXTRJoTqXd/NCwUUpLEOPn0BSfm++MeMPvP+GfVpRsuSyOaM2IOiI5yC
-	 mMsmwCgCZe9phNr6kwSTK9mWVV0jAExzSZNcO9rmbBkjRV9Y6FVwro2Y39KPLsYtwmBL+
-	 DnFf2YEFYDkP9XxM/hi2EMN6mQYX7mp/GUAMc808JmYwLy+X4HT/hx8oHGTvZzyFyRwh9
-	 c6pEp4AbLvAPuiNRtTgBr+XwY28oukfXR7Lp91n2bs63QcwcWPg9ZGn0JDpridAV1IPVa
-	 tyGDGl16r7u+mFSJuj7d36HKJ78a9izrJOTNpumFNswloEKZjJeYJ0X12GC4pA52ZBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212756;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=v2KGkgNUQsfFoicacyKjyU63w+TnA8NPqvP/XO0N1g0=;
+	b=FFfz6gFgXpD1Mx7/c97SSTl4wecqGSQkfsVxlHgWLifFs/oLoNhXY8froW0bwLuHRd3L
+	 dG91Y/Nqtjnx5yDSous1fykTCUrynjR3IZOqL5FuhiR05B9vbvCqUjEX9F7u4W01M70ke
+	 DLEkMDBEN14HjmggJ+2LEiKCUnDwJcxRzjaYuAbmePnh8s7aoLwYMNXm9Ucc6kfWCgTq3
+	 1vDZs0CwZR71Z4HovyzXoMzVoVEqMu4vZSQPMTF+b4jr8MEv/pTG6zeADqaVybVu8V4Ee
+	 rkHgRv5E1C8279YYV+wZjGZuJxzMR3Ya8TpLoqJPeQz+NlJA+uzY6sUII7Fs7/4NiNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F2p7FQE3;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hhu1+lhM;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 319D0606A31A;
-	Wed,  2 Dec 2026 11:58:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 319D0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F19606A32A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:59:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82F19606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F2p7FQE3
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Br3cA1543674;
-	Wed, 2 Dec 2026 11:58:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	qfuDHLmQhFDy3F5P52UOedrk2X0Y+dHzLrMiUjgbw8s=; b=F2p7FQE3KKQWZrXS
-	hmndas+CbEVjL5Z6hl8lDq9gV7Bx8oXcjMmd9F26vYKYscbCHP9bpExwb6GFHls6
-	QdDKJ0mh4F2j5a7F/TCGHsvqCZz+EFQU17g5sfczGv4ekVPJ7/Ivpkszmclhnbz5
-	3TcNSZbQ6kzS+HRFFPPoTNyarKkuUFhPFL5XyORDLl0ymfp7Xp0Oags9R4YGxlvj
-	KfDfe3MMNjoml5Zk0pI+4Ghr5VaFMzdpE97wjj0nzTwIwZGu9iEzUgt293aST8/9
-	sI8756G0WJluWxZTaaQofnO6PIBjZww6+hXuamJCMyDCsADrPOY3AtRqCNfNouHy
-	WmBfrw==
-Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jajuq00p9-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 11:58:46 +0000 (GMT)
-Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BsUG23600761;
-	Wed, 2 Dec 2026 11:54:30 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-mohis-hyd.qualcomm.com [10.147.253.64])
-	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B2BsTuq3600755
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 11:54:30 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4840500)
-	id 03BE266D; Wed,  2 Dec 2026 17:24:29 +0530 (+0530)
-From: Mohit Sharma <mohit.sharma@oss.qualcomm.com>
-To: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: Mohit Sharma <mohit.sharma@oss.qualcomm.com>,
-        Srinivas Kandagatla <srini@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Mark Brown <broonie@kernel.org>,
-        Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
-        Liam Girdwood <lgirdwood@gmail.com>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] ASoC: qcom: q6apm: Guard callbacks until probe data is ready
-Date: Wed,  2 Dec 2026 17:23:54 +0530
-Message-Id: <20261202115354.3297105-1-mohit.sharma@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <9cde423b-e71a-4038-9e89-d6ecd7da5399@oss.qualcomm.com>
-References: <20261022144130.2443667-1-mohit.sharma@oss.qualcomm.com> <20261022144130.2443667-2-mohit.sharma@oss.qualcomm.com> <9cde423b-e71a-4038-9e89-d6ecd7da5399@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hhu1+lhM
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cdb75699c7cso5003168a12.2
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 03:59:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796212756; x=1796817556; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=v2KGkgNUQsfFoicacyKjyU63w+TnA8NPqvP/XO0N1g0=;
+        b=Hhu1+lhMxv8/JHwiAP/LJB8DTKiZgv/qMFSD0noC+IshW+UQjmpNF30Z/luFsHKHku
+         LXrk+oXmiwA2q9xVFvYVa9iFBsQJ51LETQ8NTV0XJC1kOWPi/Gy6loHL5dWzkf1CNaIA
+         k6TKD7GmTAXS9nnMOlF07wL7NPmVahtRqhoLOsMlKnY3f2ZV/glVKEjeWI723PqIPouc
+         k7E0mYx0tB45i951ssAeuVQJma244MuHFgjCAJlHzoC0upyvhKaa3MCngp0Qz9wKIthi
+         zekCk3Ps1a7ECu0BuGV9PQ8ragxweuQVjDlW89nTJeiL4Zir8FON5ylkydaqDRyVmejC
+         T1jQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796212756; x=1796817556;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=v2KGkgNUQsfFoicacyKjyU63w+TnA8NPqvP/XO0N1g0=;
+        b=zFIkkSPrLcCEcFxzSgS4D0VFq3Hv/rvA+awcL4sa8SJbvOIU+kal8TLgfcYpc5Juo1
+         4S7rdjGoJ/jZ23QEzHNxN/jWTXUzViAa7Ap20PL3GKvyb0K4/YHRitlEDOqmM/kvbka5
+         x5aVQLtCdOkQi5buxL9JXeUVXPC/I2MG+qXQJY3gVNXw6thBtYowHAIjyrQCWyYwh0GP
+         zaS1NPM13rsGyVPewpQzo4suN+URBPnN470DRH/tLooTZZWCeTHplmTWUTUHAfcoaMod
+         4QspIlkrbuIJJM1CCvnv6fAddFnaRtKOEuyUBEb+kQqLXMztn8FfRMKGz6UC6aQ/EZi8
+         1+ZQ==
+X-Forwarded-Encrypted: i=1; AL+hErHNvOiKpxS4Ty/xqBCMCD5lA1X8votyT9h3OEwm7+UzZl/shGQN/gBj1ug6YZULoB5AjMOYFKU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Kdg2PoHtz08cYP3m1OIvsOLbQ2xKbZFmPZOoxcQ+HGg6mxKyh
+	ibyC9K+tPkUB1XM5HSo1jj9KtqY78kl0Yac8x0NXAez9jmT7XbNiyavg
+X-Gm-Gg: AZFdTZfS1kQ8jR7iiUUloBqa4Kj7Wkx/4XNWtGma4zJ7HpqM6nCazxquHYvgvUbrRFC
+	F5wDtMTTMYouDUtFAnlL94DMpHw0BgYHA++Hfdoza7ZhMNzoF3zseU4S4KKSwFEDcI1vq8ozfO2
+	Ix79LpxzbhoK4pzPoGy+Wz1zQ0psBfahsJpl9hfkci2L8MZjnwukNeyYJYXBb15U3k7YOuCSjwh
+	CEn0QJVmYBnqMgJWzEqsbsNJlyNJbuOE9TVOTB1KLrtVXy3QPIKLbTgchgtqnJJDgKQd4Bi7+Vn
+	VaQJf+qtE9Z5yRi5W4LzTBmnrRtN63e65pJsquFTE+1ytAUj0si951k9vJbSoUUqMXqD31YE4Vb
+	cJY8cK20rSOAM1P86mU0iA9nKeU5vNvY514CLgaX3Q+9vtIsMTpBwhzLCRs7NoDi7lbihhw6ECi
+	NbD/gUdPCo2AqOwhTB0NzFK+ffktGWNS+0lC7wo1TmX/XxQbUJn6wD9lKOa6rhV+Er5P/FCwug6
+	C3gcnGcciQg/lQC43vr+Y+1NlaAbPIBrtHdfuZd9B1CWv1Xr1UZqii1iOGIJZVuzz0UlODrS3Me
+	04UDsrtXsWR1DqigSdT9PZmNZajKAEkijAx/fXIOHQGIB9dOKnvQe+Jk
+X-Received: by 2002:a05:6300:8095:b0:3f9:f95a:7416 with SMTP id adf61e73a8af0-4014c2519a5mr36205643637.57.1796212755628;
+        Wed, 02 Dec 2026 03:59:15 -0800 (PST)
+Received: from Desktop ([182.161.246.158])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d03adafsm22410362a12.23.2026.12.02.03.59.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 03:59:15 -0800 (PST)
+From: JunYoung Lee <ljyoung04@gmail.com>
+To: peterz@infradead.org,
+	mingo@redhat.com,
+	acme@kernel.org,
+	namhyung@kernel.org
+Cc: mark.rutland@arm.com,
+	alexander.shishkin@linux.intel.com,
+	jolsa@kernel.org,
+	irogers@google.com,
+	adrian.hunter@intel.com,
+	james.clark@linaro.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	JunYoung Lee <ljyoung04@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] perf/core: Don't report a kernel IP for exclude_kernel events
+Date: Wed,  2 Dec 2026 20:59:01 +0900
+Message-ID: <20261202115902.586760-2-ljyoung04@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202115902.586760-1-ljyoung04@gmail.com>
+References: <20261202115902.586760-1-ljyoung04@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,57 +108,81 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Authority-Analysis: v=2.4 cv=B8QsQ+tM c=1 sm=1 tr=0 ts=6b1007f7 cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=U25_ieWMbigu5zmP0sMA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NyBTYWx0ZWRfX8dptGGlQnfbi
- M+yGADbDrD8oMFX2WTPCQdxBAkY7cFjunBcc+rChj4dSkpzQumUrGscdSVA3JxjaHve0dTXIXvn
- S2FPi3wqPtfgr3fHQ4zDmjULBbMdn44=
-X-Proofpoint-ORIG-GUID: TqaBtw30PDKCYHtCn2Da3eQO3cVdY-Cx
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NyBTYWx0ZWRfXwM5cZOECa7g5
- KZD8EQS1dR1nKwL/cQoLQuL/ChKqpY6IpDnah2sv7Kro0QlfS4+Pwwb+/4RLtV1qp+4RczaTcvQ
- LIZIhSPHHoHauR2On9VPfacSir1Oh1+gTIVmgUUyHhxo4fpaiy7HZkfm5Gftg5cvZmkWKwtmx7C
- i2UcuZc/so95VlB0OcxpLUbB12eH69RmKa9DxwNQ7WrRJDZ+gVde3BOGHwClNUkrLXFDCiLiwDW
- haoa4GQVA9JM26BeT2uJHUkYzKQHcBkNUnmqFe1tje0FjBMIISNXJROA6fsGS780Sr/VMuPybVe
- dkY7VEgWFvGJOrn2KHVdWshFGdfDswide9MzEYdK0icr0m59kITThP1CxT3BgDdp35updIYwQZi
- sDx6GhujOHyNkJjdKJipknM4hktl3hrjhz8n1iJ6WB0Z5IAFFqVK3IVS2pBkLgeEQDHgk0LFWn2
- sCavJTIKzMwK/nvke4g==
-X-Proofpoint-GUID: TqaBtw30PDKCYHtCn2Da3eQO3cVdY-Cx
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 bulkscore=0 adultscore=0 malwarescore=0 suspectscore=0
- spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020047
 
-Thanks for reviewing.
+perf_instruction_pointer() hides the IP of an exclude_kernel event only
+when the sampled frame is not in user mode. A user mode frame can still
+carry a kernel IP: a data breakpoint on the memory operand of an indirect
+"jmp *mem" traps after the jump, so the user mode trap frame holds the
+kernel jump target.
 
-There should not be a response belonging to the current driver instance
-while drvdata is NULL. apm_callback() processes responses to SPF-state,
-graph/configuration and shared-memory commands. apm_probe() publishes its
-fully initialized driver data before issuing GET_SPF_STATE and before
-populating command-issuing children.
+PERF_SAMPLE_CODE_PAGE_SIZE then reports the page size of that kernel
+address, which lets an unprivileged user find the kernel image and the
+direct map despite KASLR.
 
-Similarly, prm_callback() only processes hardware-resource request/release
-responses, and q6prm publishes its driver data before exposing consumers
-that can issue those commands. The q6apm_is_adsp_ready() call from
-prm_probe() targets the APM service, not PRM.
+Also return 0 when the IP is a kernel address.
 
-Therefore, a packet received during this interval cannot be a response to
-a command issued by the current driver instance. It would be stale or
-unsolicited, with no valid waiter or initialized client state to which it
-could be delivered. I agree that silently returning makes this reasoning
-unclear, and this should have been explained explicitly in the commit
-message.
+The problem was found with the help of an AI coding assistant (Claude).
 
-Thanks,
-Mohit
+Fixes: 995f088efebe ("perf/core: Add support for PERF_SAMPLE_CODE_PAGE_SIZE")
+Cc: stable@vger.kernel.org
+Signed-off-by: JunYoung Lee <ljyoung04@gmail.com>
+---
+Changes in v2:
+- Filter the kernel IP in perf_instruction_pointer() instead of in
+  perf_get_page_size() (Peter).
+- Move the bad pmd fix to its own patch, 2/2 (Peter).
+- Shorten the changelog.
+
+Tested on 693c2e04e3f1 with the kernelCTF LTS config, KASLR on, in a
+KVM guest on an AMD host, as uid 65534 with perf_event_paranoid=2:
+- Kernel addresses: samples now carry ip=0 and code_page_size=0, and a
+  scan of the kernel image and direct map windows finds nothing.
+- User addresses: IP and page size unchanged.
+- cpu-clock with exclude_kernel: all 7390 samples have a user IP and 4K.
+- exclude_kernel=0 as root: _stext still reports 2M.
+
+Kernels without the generic perf_instruction_pointer() (for example
+v6.12.y) need the same check where perf_prepare_sample() sets data->ip.
+
+ kernel/events/core.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 4ab3919ac..4c7f173d7 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -7858,6 +7858,8 @@ unsigned long perf_misc_flags(struct perf_event *event,
+ unsigned long perf_instruction_pointer(struct perf_event *event,
+ 				       struct pt_regs *regs)
+ {
++	unsigned long ip;
++
+ 	/*
+ 	 * Hardware skid can lead to a scenario where a PMI is
+ 	 * delivered after the CPU has already entered kernel mode.
+@@ -7870,8 +7872,18 @@ unsigned long perf_instruction_pointer(struct perf_event *event,
+ 			0 : perf_guest_get_ip();
+ 	}
+ 
+-	return event->attr.exclude_kernel && !user_mode(regs) ?
+-		0 : perf_arch_instruction_pointer(regs);
++	ip = perf_arch_instruction_pointer(regs);
++
++	/*
++	 * A user mode frame can still carry a kernel IP, for example when a
++	 * debug trap is taken right after a jump to a kernel address, before
++	 * the instruction fetch faults.
++	 */
++	if (event->attr.exclude_kernel &&
++	    (!user_mode(regs) || ip >= TASK_SIZE_MAX))
++		return 0;
++
++	return ip;
+ }
+ 
+ u64 __weak perf_reg_value(struct pt_regs *regs, int idx)
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+-- 
+2.56.1
