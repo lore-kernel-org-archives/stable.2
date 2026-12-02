@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221159;
-	b=YSbDrhMV7poz+ojxdZOkmk2ZHkWXtCKsU/0Jqn/CnEpf/Qzb6wpnM/N6JNqMoTK0Kd8Y
-	 mi5FblU3jg2hJoJmvPoJjmlIem/RJENgg7kpMSK4fU8DlzJ7qKASagxSUOAR52Msc5rsw
-	 extFnermAwYUUcZIEqpcOZoDf7bgRjW0NxtfaTlL1g3g1O7n148fCzhCbIKFyYGDINCAJ
-	 +vdmOYxkpRpeqnD/+PTmlgBNDmnPC/yDc2C7DlQSbJUpGEZoaNmE4VkXghjQULakHqpUz
-	 Oqh3GqBwv3No+QqKpJKMqEUNuTPVa9Wz3PVgqxFz+6AxssAE6Qjv8fl5iTT6cJLGK3g==
+	t=1796221162;
+	b=IU6lAqEjepFyfUPO9ePVw/lBI7Fo0Mc+Gw45pwYi/FL7msD6w7vLQ7QdyvUyFhoC92Pt
+	 0scz6ZZHk0zA7UTW8O0ML0YiprAnxY1d/yASjP6mq+0SOz6T/mXG19eW/ndSoU5L2iCkN
+	 0mS5Ms5wVBfAMEmHSDasKCJeNMrKiiBxi+Ch+Br1Sg0k9KE1+60OdBj8GpmXnlP8Tn0nx
+	 RfDtXW8w69Up3+MVNoUZRCKMp+SFRnidbyuI4u12idLEOn5bZPaIeeG5c25Y/zqc7mOCa
+	 WDNchyicrJt4ylNujTsUJD7EpvW3F2tQMD0HOBR4CigDngxJgQO5LInZCymUl3Am3yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221162;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=v2S+CThrlkjwdDYM6xxE4+8n6YDKlvQgTgw6wOL4AGQ=;
-	b=L9GBrX63Dzzpzyuniorci1sJ4hJtKnM+7QPnxL/5sRH4CYU9xysh/QNDVfaAx4UYNyYc
-	 YDIjnXhZ1ufVp9pEb7Cp5vzoa0Ccl8hxg02/j703iIfJS6SDWpDrbxVHCQi+71IxaMkd9
-	 OxFxsNaLjZETjumvlYL7ODZtDUUHMHNtQDr4bUHMxP+bZrEK9rKOPhjcTsT/SRwuhvLK7
-	 uBE90xIjyjKnjw69jBF6R0QUKuzPDwv8SO33pr4xgrm2UER1PsRL7BIjm1I5jpV5dxUcw
-	 KKI9ZbTxkQi5PKdbp56Oy0sbcwL4ysslXVddEaa6rSoYx8+HqHBdDxNJjo26eyCt/nQ==
+	bh=Y//g/0EH40JYOkXJqD2W5w1PHjUHkvo31Kpn2nOV3zY=;
+	b=ABSclWmfC9YBT/GOHnyFsEc2Uo+/UNqllFuCWj/h3/XEe+DFalJaDdyf7gPJGnqifvbl
+	 vhwDsug8UDn4AQK2vGIZxymhisIHQo8ph9Iaj7NHocz+fSO6QF7K8xsEhbmEtMmfMMAnX
+	 Zo9el04mDy5bqYw11oyhycI2aSB+cnS28IXuhaIudNNlDY4hGMc5vo0OsZRaiJjiB4RA1
+	 yDKUVC3fWVX7ylkSOUrTF65bIytc/fMM+nLlW1gbm1qDiOjCJ2zKo5lJqS32WJ1MXIGCL
+	 4lKVeT9Le9Oee1SVGyzYozn5D6jiuaF+qqT31lUoEmqKhRfH9hn2FLJPtZNk5IWmQBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jfniv4fL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fjgvWxjU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93252606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE1D7606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jfniv4fL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD1171F0089F;
-	Wed,  2 Dec 2026 14:19:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fjgvWxjU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 238B21F0089A;
+	Wed,  2 Dec 2026 14:19:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221159;
-	bh=v2S+CThrlkjwdDYM6xxE4+8n6YDKlvQgTgw6wOL4AGQ=;
+	s=korg; t=1796221162;
+	bh=Y//g/0EH40JYOkXJqD2W5w1PHjUHkvo31Kpn2nOV3zY=;
 	h=Subject:To:Cc:From:Date;
-	b=jfniv4fL757zhYJD0ITII1JkgtvD33bG7ziwoDdF08hPMtsGOONLhUVcioa9mAEQ3
-	 DGj7j9xaKyRlVsSTwV2bWN+Hp/4TIMXe5AkXDEcSQzueMXiG+8xZfymW0C7ZOMROiR
-	 neTZ8QViTSPq9IRZ4YF3txoftDpQc6nZMe+PWMTA=
-Subject: FAILED: patch "[PATCH] maple_tree: update internal warning and bug_on code" failed to apply to 6.18-stable tree
+	b=fjgvWxjUYhOU9UXkm9zjvgUWHjVcLLRtoVyg1Mk3fIMHVF6F+bsuxRVE6O5biKK4W
+	 y0bH8bR5LtiJ2yFKb0k7lvpolhb24m6vfWHUCffv3TgOayCJ0HSrRe/AbkoM0fkDWI
+	 stEjJ/Fm6RKe+7QvB0Ls8EkFnTfc8C4yiamb0X+w=
+Subject: FAILED: patch "[PATCH] maple_tree: update internal warning and bug_on code" failed to apply to 6.6-stable tree
 To: liam@infradead.org,akpm@linux-foundation.org,aliceryhl@google.com,andrewjballance@gmail.com,ljs@kernel.org,mason@kernel.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:12:20 +0100
-Message-ID: <2026120220-ladies-boney-4362@gregkh>
+Date: Wed, 02 Dec 2026 14:12:21 +0100
+Message-ID: <2026120221-stable-earphone-7a9e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x f51d35b81fb572c551e82ff72575d6dbb8e35ba9
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120220-ladies-boney-4362@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120221-stable-earphone-7a9e@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
