@@ -1,88 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206911;
-	b=ub2nrtIMbdquraKSbpifwAiGUp+QprQUyMFuGjT0EV2mau6tddeoETBCagJeOtFTVjLU
-	 VVzOqY8BP3X9qLIYMPP7J7Iv+P8GyYnAu1Cl5+PG9mxizZRL02/QnySjMuXpizYdxcZ0c
-	 2hIPus3VZfINqnfXwtRWcaIYvSE/nn5I+iku8sFvwkAZ114D6+nHs0bwc1ITiL5gJLy97
-	 YH+GYsLyDLKDGNpvg9bA/OY9GWb280ug97XulUKuGiOqMaVfkzW8TMsoy6PnbpELP0V6f
-	 qZjXosl04/0jYNGlkHFdZyP9c6WB/Iqbj8+/ga2riJjwLiEuic1mHqIwGwa86hlF6kA==
+	t=1796207041;
+	b=jQX/++uPe+zjuqPcTq9vErr6BwBarjkD5+mtAbrP9Yst+hQM/BJS7q7C7o9IYYfA7bDb
+	 deXKi5YyO/rZz/yL+5gKS3O27N0dGhLNYJfQlaad5Z6EA1TgvI8b54nmFZSrJfFwF6OBl
+	 mhoISihL7pa4I16oyhsbKGzYB/1rT/H7R1LZ3P9jHq3zMA5UuaaeD2mPnHi+Hj/5niROz
+	 dNTo6EjEgagvFzmD+iNortD52jCbzbSzYtQTN3OMPoBIsIVgFDT5dOSToIVyNDxoV850t
+	 wYNKC58VsSTmDf/zIM+abakEcLmPKD31HpqhECI25dNxGTqQcF9f7a8JfnivxnNDRlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206911;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
-	b=o1HaDnHJoaUSNqrLeE5FZydG4iqNV9BJaX4FvsPpzLe4J4hLJjToHalJvuLwQSzEdHPf
-	 4hZxFhtAt0+8wpOU1xlEheFnUZfgwAftcz1zBZLgmatSqrDY8cfXpm7cdFIMhpq78JQLA
-	 Zp1g94BfykrVqhlG8wvPwvK9xwGesdpOdwR2mhvLutbKZg+cJCCQuJMUpN9kG7u7zveAW
-	 6AdfApm0Ewv/LOyWSMmjt0LdGsuEcLJ8dGj8W5q99fghMb5A2zk9KQUBxUei/jtRJdNcu
-	 51I2DE6k5BKfl31pGTxV15cMfU2zrsfUBPlxWdk/bxDGMPRhH9hgeHz41ZMowfA/nsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207041;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=tEA+eW3gVSLQ36iUZtqzlfT0FNaM/gCwHhR6PkrSegg=;
+	b=c8dHynN1PR/FP1mq0D8ub4FhWb2e7IiWXN/rnwpX6TUN3XCSNLFJJHWceIY55sB16o3c
+	 kFTrXZ7h35urhH6fGOXdu0BUg59+rX8czHkN2bo5oLz1Yg8fE35KTc57iuEfoGRFqh4hc
+	 OBgIPTfU+VbxiiH+ar41QjEyk2htIcXUwhxlqA5fcrKq0galDmIftCNFfMTMe6DTtBiS9
+	 dTX3upK8ouzOf9RTTnSjO0FjUeN6ImFcmUkaAFcRPMo2cRq8UbT5SRV0QRpH+DNEslZxH
+	 Cq7UDcCG8A3//O5pKE5mH5b/a/Csh4xKKwxqn6gLpl3bRLSPEptOEA1k5GdYK3obWXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tuxon.dev;
-	spf=pass smtp.mailfrom=tuxon.dev;
-	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=MDC2Ubn8;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B7D2606A325
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:21:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B7D2606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=MDC2Ubn8
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so18847515e9.1
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 02:21:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tuxon.dev; s=google; t=1796206909; x=1796811709; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
-        b=MDC2Ubn8RHEuxUwMOrYO5kg633q+Vhh/f3zHAA3DnMAy4HrVhp8wuPrcCwq7Uix83T
-         2dOR3Ieebhd8fp7oXU/vIVGTZJI8tHEweuBpeop6GOTKQq7CKxj8asdbVpG7d6ixMrv3
-         lwo23fu1FCps5R/5OZH4/SoHOlPbn/o6hw+ESC4+fFHTKzEDZaO3q8Dud+5F3nLiI3sc
-         s9th7bOAP7vd6Ihs7B7+P/Wv76REIJcZWRbApwEpuxQEy74+UiYoj5ACQzMU+TzvPle7
-         f6799IIjm+aKldvuJeFgLq06OLXzlFh3VienjH2rNZ/Crea55YZpaNTWdBhJKIQWaljx
-         sMwQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69409606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:24:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69409606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-57e469f8312so5688522b6e.1
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 02:24:01 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206909; x=1796811709;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MsZAqv8++J/gUsHpUybuu45lSpPUaNInQcKwOZnsMEk=;
-        b=tfB66+3JuiuvC/GncHRFxmzcPxerKHSd5fMLFqaUWXtBNaVXuDgkfsvJRYCIbiDSxo
-         8xfDvxnBPX2EpE6JjfzBVS4cFaEAbSMCuD0UQ+W+eMzQ1vSELbtQ0BORbe6BFGHhT/fB
-         sV2hOjRs382d4N6SdywtS4Y7xUbXM2HRtI1LyGNnCySjqU6WNIepZJu4IXdNVEunaMLi
-         3syEuyCsCUxYB3bJzXaqyf3xgjJEhB8Ymy524F4rXS84fSoGK/f8v7jFFuigm8ndpqZj
-         YJK9lAuTOIdkljHCjyHnQmbtoP36Syb42pyNDLT+sExIKwgCrGZLpbiR2P2/Wgys20zQ
-         3w3A==
-X-Forwarded-Encrypted: i=1; AL+hErEHoyn3j2yTvaD65sZptGsGUiqTigNt65d9yY2WqdZC8nb4jKxvhiNj37p8t4C30Y/vGy/b/Oc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+g4q2EI9LTVsZBGJc727ntwoFSwEloAoaqhZV7bMgbXONFeEmp
-	2clMTW0OjXQ/QdkggGZtsCmZg4uD/4AeyLo2O19xrApZQ1Yn73lQD758qmVD9ZdHGTA=
-X-Gm-Gg: AZFdTZd+EYpDFjwoqwzVfL5TzrFl+V0CzT75eSp2ebaxEhxc77NLUCh1+4AZNTLBWL9
-	QdkiUG+ZXZ/nN9hhFhkE6oMFO/VnhoRXvz32WgTOlOA83887+FCDb3vXcNUUac6+Xe4s4u5BSix
-	R11eWKXTlr1iDqMipkZe844n2PP8dEVH9BcgoVUkKtLWkV+ZAlnx5tgR1G15V6aCFELdDnydUb+
-	lSyXOJMLAwAd0HmasyEsP+cBBUh0nJXk4DokTP6Ef8kaFKFJE2qZ5fRO+Vj1IaCrr0zWhoX8fgh
-	lLoxkGNcG/9lcmTe0+rMsOT8M9mwnfMKa2qHiRCOuRL3+y9jogRL+XitGV79viiPPtk7uYJVDuX
-	OtBoIA2OXCQ4AbW1+amT9unu8MpXnWjpatpHiw300Pxa7W5nYVjgj3Zp7ma/yjq1gUuqtd1HI5B
-	wK4Ktpt/XJ6E1WguMpofuvLhdY2IKyawMiIOjx6RyyR6vpfTNdSDKyYUYvpBflPpmWSXGxScICE
-	YrkUFR9XeJE5onZBZUqX0VEh8JJLjRiMu9gRA4axMBz7ngg0Kvg2DH7yAL6XF3Fr8EGDNtws7N/
-	MPTUDuHhHq8lxpxYEgYgtIc/+pvhbq6tSYYuOuYQs247TCp+/yDEQDYk
-X-Received: by 2002:a05:600c:6749:b0:4bb:5d38:259f with SMTP id 5b1f17b1804b1-4bb8881099cmr748768165e9.12.1796206908678;
-        Wed, 02 Dec 2026 02:21:48 -0800 (PST)
-Received: from [192.168.50.4] ([82.78.167.114])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884ab091sm1470472875e9.11.2026.12.02.02.21.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 02:21:48 -0800 (PST)
-Message-ID: <5b0fdcb1-aaf1-4b1a-a774-99fc9d403b5a@tuxon.dev>
-Date: Wed, 2 Dec 2026 12:21:46 +0200
+        d=1e100.net; s=20260707; t=1796207040; x=1796811840;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tEA+eW3gVSLQ36iUZtqzlfT0FNaM/gCwHhR6PkrSegg=;
+        b=Gt464ZnU/xj/eGJXw7GsIX0TdvItgPjrjUFjMJ9HQhe/azYYT4Dm2tgbg8keyDcKjh
+         st5xKdJE1ZU/Wjzqg1xmmKw54BqZPNDIaImajRTnI41WGSyMq1TCJO0FCm/KNgydsy25
+         Hlmd5W5OjgylJK8gcifhYypmdQ7UOA2SKFrCrCN1rWbovFdnkuJxw5Z0L2bHONEY/Riz
+         sLg3jf0tmRIXGytZ25eJtqKfhHmDOp7NVEuU7ZwMRjK51Bj9+axvEir/ontF9LHM/vTb
+         AbUpAhzM+lpvTbKwmlQvBZlig01by8pi9Cb73dHZLWmSJovz0BAuGDl3H3zIqtRazC4e
+         +6ZA==
+X-Forwarded-Encrypted: i=1; AL+hErF/FyCL9HEQevOANkNa3ssQzSO2IH3RiSJ4BOg8tfG8y2keu9n11NHzuItNQ+5AkBvewy6I8qI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9iB+y6y7TOfL1s5xVy1WB4cKgb8GOaqC/LHftU1ulJsRQSY8DS
+	zf04bwT1Pn4vMy80yffCXmVxF8rU8Eoruc5JVcOT4xrsbP4BDbrBW16q/pRNGQvCi1tw4bIHqrL
+	v1ver+eqMR0DeG0bN0byUiybPBCElVdovMY8p4LhaasFxsOIaWbOGuGFmog4=
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,103 +58,109 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/7] i3c: renesas: Fix zero I2C SCL rate on pure I3C
- buses
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>,
- Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Geert Uytterhoeven <geert+renesas@glider.be>,
- Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, stable@vger.kernel.org
-References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com>
- <20261026-divo-ssgrlpcsrc-2966-i3c-v2-1-2e76b87209bb@renesas.com>
- <bd8014fe-6a77-445d-b73d-e87404638593@tuxon.dev>
- <d132b7e9-ead1-4f6b-a3c2-7240b89156ae@renesas.com>
-Content-Language: en-US
-From: claudiu beznea <claudiu.beznea@tuxon.dev>
-In-Reply-To: <d132b7e9-ead1-4f6b-a3c2-7240b89156ae@renesas.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:c211:b0:573:6ee8:23b0 with SMTP id
+ 5614622812f47-57a0ac32adbmr38884820b6e.34.1796207040577; Wed, 02 Dec 2026
+ 02:24:00 -0800 (PST)
+Date: Wed, 02 Dec 2026 02:24:00 -0800
+In-Reply-To: <20261126015731.3254689-1-zhanxusheng1024@gmail.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b0ff1c0.8744ccba.1c9cf9.004e.GAE@google.com>
+Subject: [syzbot ci] Re: ntfs: trim the sizes after a short write
+From: syzbot ci <syzbot+ci479ec1d02aa4b42b@syzkaller.appspotmail.com>
+To: ernest.borowski.git@proton.me, hyc.lee@gmail.com, linkinjeon@kernel.org, 
+	linux-kernel@vger.kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev, 
+	stable@vger.kernel.org, zhanxusheng1024@gmail.com, zhanxusheng@xiaomi.com
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi, Diogo,
+syzbot ci has tested the following series
 
-On 11/27/26 15:51, Diogo Ivo wrote:
-> On 11/27/2026 10:12 AM, claudiu beznea wrote:
->> Hi, Diogo,
->>
->> On 10/26/26 13:35, Diogo Ivo wrote:
->>> On a pure I3C bus there are no I2C devices, so the I3C core leaves
->>> bus->scl_rate.i2c at zero if i2c-scl-hz is not specified in DT.
->>> Deriving i2c_total_ticks from that zero rate programs a zero-width
->>> open-drain SCL into the STDBR open-drain fields, which are still used
->>> in pure I3C mode for example in DAA.
->>>
->>> Fall back to the 1 MHz FM+ limit instead, the fastest rate an I2C
->>> device could have, so that a sane open-drain timing is programmed.
->>>
->>> Fixes: d028219a9f14 ("i3c: master: Add basic driver for the Renesas I3C 
->>> controller")
->>> Cc: stable@vger.kernel.org
->>> Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
->>> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
->>> ---
->>> Changes in v2:
->>>   - Substituted if/else with ternary operator
->>>   - Picked up R-b from Wolfram Sang
->>> ---
->>>   drivers/i3c/master/renesas-i3c.c | 10 +++++++++-
->>>   1 file changed, 9 insertions(+), 1 deletion(-)
->>>
->>> diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/ renesas- 
->>> i3c.c
->>> index 8b264f72e55c..78d0a2c4a19e 100644
->>> --- a/drivers/i3c/master/renesas-i3c.c
->>> +++ b/drivers/i3c/master/renesas-i3c.c
->>> @@ -579,7 +579,15 @@ static int renesas_i3c_bus_init(struct 
->>> i3c_master_controller *m)
->>>       if (!i3c->rate)
->>>           return -EINVAL;
->>> -    i2c_total_ticks = DIV_ROUND_UP(i3c->rate, bus->scl_rate.i2c);
->>> +    /*
->>> +     * A pure I3C bus has no I2C devices, so the I3C core leaves
->>> +     * scl_rate.i2c at zero if not explicitly defined in DT. The
->>> +     * open-drain SCL fields of STDBR, which are used for the DAA
->>> +     * pending read, are derived from it though, so fall back to
->>> +     * the 1 MHz FM+ limit instead of programming a zero-width clock.
->>> +     */
->>> +    i2c_total_ticks = DIV_ROUND_UP(i3c->rate,
->>> +                       bus->scl_rate.i2c ?: I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE);
->>
->> The manual (at lest the RZ/G3S, Rev.1.30) mentions on the documentation of 
->> BFCTL.FMPE bit:
->>
->> Set this bit to 1 when using the transmission rate within a range up to 1 Mbps 
->> (Fast-mode Plus [Fm+]) of the I3C-bus specification. Set this bit to 0 when 
->> using the transmission rate at other rates (up to 100 kbps [Sm], up to 400 kbps
->> [Fm]).
->>
->> In case the i2c_total_ticks = I3C_BUS_I2C_FM_PLUS_SCL_MAX_RATE should the 
->> BFCTL.FMPE bit also be set for the operation you mentioned? If so, maybe set 
->> the default to I3C_BUS_I2C_FM_SCL_MAX_RATE to avoid any further changes?
-> 
-> I checked the RZ/G3L manual Rev 1.00 and this same block about FMPE is there. 
-> However, in that case shouldn't this be applied to the whole driver? For example 
-> on a pure I3C bus with a bus speed of 12.5 MHz what
-> this section says is that the bit should be enabled. I checked the driver and 
-> neither the BFCTL register nor the FMPE bit in the register
-> are defined, so if I understand this correctly the FMPE bit seems like
-> something that should be addressed for the entire driver on a separate
-> patch and here we can keep this speed, but please correct me if I am wrong.
-You're right, it should be applied to the entire driver. I overlooked it. Sorry 
-for the noise.
+[v11] ntfs: trim the sizes after a short write
+https://lore.kernel.org/all/20261126015731.3254689-1-zhanxusheng1024@gmail.com
+* [PATCH v11] ntfs: trim the sizes after a short write
 
-Reviewed-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+and found the following issue:
+WARNING in iomap_iter
 
+Full report is available here:
+https://ci.syzbot.org/series/9c5fb049-3646-4d3b-8f57-43553c5c1bb0
+
+***
+
+WARNING in iomap_iter
+
+tree:      torvalds
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux
+base:      19cc08c1a6a650f8e54c0461ff198be6448f425d
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/c617b8a1-6f04-404b-85b6-53eb0e161813/config
+syz repro: https://ci.syzbot.org/findings/5863f4a6-1cfa-469e-8697-d53ff6fdaaa3/syz_repro
+
+------------[ cut here ]------------
+iter->iomap.offset + iter->iomap.length <= iter->pos
+WARNING: fs/iomap/iter.c:39 at iomap_iter_done fs/iomap/iter.c:39 [inline], CPU#1: syz.1.18/5890
+WARNING: fs/iomap/iter.c:39 at iomap_iter+0x541/0xa80 fs/iomap/iter.c:125, CPU#1: syz.1.18/5890
+Modules linked in:
+CPU: 1 UID: 0 PID: 5890 Comm: syz.1.18 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+RIP: 0010:iomap_iter_done fs/iomap/iter.c:39 [inline]
+RIP: 0010:iomap_iter+0x541/0xa80 fs/iomap/iter.c:125
+Code: 0f 0b 90 e9 3b fb ff ff e8 1c 2c 4f ff 90 0f 0b 90 e9 30 fc ff ff e8 0e 2c 4f ff 90 0f 0b 90 e9 61 fc ff ff e8 00 2c 4f ff 90 <0f> 0b 90 e9 c9 fc ff ff e8 f2 2b 4f ff 90 0f 0b 90 e9 fb fc ff ff
+RSP: 0018:ffffc90003e7efd8 EFLAGS: 00010293
+RAX: ffffffff827a33b0 RBX: ffffc90003e7f0c8 RCX: ffff88816a550000
+RDX: 0000000000000000 RSI: 0000000000390000 RDI: 000000000013e000
+RBP: 000000000013e000 R08: ffff8881a84e908f R09: 1ffff1103509d211
+R10: dffffc0000000000 R11: ffffed103509d212 R12: 1ffff920007cfe1f
+R13: 1ffff920007cfe19 R14: ffffc90003e7f0c0 R15: 0000000000390000
+FS:  00007f8c116016c0(0000) GS:ffff8882a77ed000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f5d4f7c8440 CR3: 0000000110226000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ iomap_readahead+0x3e9/0xf20 fs/iomap/buffered-io.c:751
+ ntfs_readahead+0x202/0x270 fs/ntfs/aops.c:251
+ read_pages+0x193/0x5a0 mm/readahead.c:174
+ page_cache_ra_unbounded+0x754/0x9d0 mm/readahead.c:315
+ do_page_cache_ra mm/readahead.c:348 [inline]
+ page_cache_ra_order+0xb47/0xee0 mm/readahead.c:558
+ do_async_mmap_readahead mm/filemap.c:3507 [inline]
+ filemap_fault+0x606/0x12c0 mm/filemap.c:3606
+ __do_fault+0x138/0x2a0 mm/memory.c:5693
+ do_cow_fault mm/memory.c:6174 [inline]
+ do_fault mm/memory.c:6280 [inline]
+ do_pte_missing+0xfc9/0x3570 mm/memory.c:4800
+ handle_pte_fault mm/memory.c:6697 [inline]
+ __handle_mm_fault mm/memory.c:6849 [inline]
+ handle_mm_fault+0x1807/0x2f80 mm/memory.c:7016
+ faultin_page mm/gup.c:1140 [inline]
+ __get_user_pages+0x102b/0x1e90 mm/gup.c:1442
+ populate_vma_page_range+0x311/0x3f0 mm/gup.c:1878
+ __mm_populate+0x25f/0x390 mm/gup.c:1981
+ mm_populate include/linux/mm.h:4513 [inline]
+ vm_mmap_pgoff+0x36e/0x520 mm/util.c:586
+ ksys_mmap_pgoff+0x4dc/0x760 mm/mmap.c:619
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f8c107a9b59
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f8c11601028 EFLAGS: 00000246 ORIG_RAX: 0000000000000009
+RAX: ffffffffffffffda RBX: 00007f8c10a35fa0 RCX: 00007f8c107a9b59
+RDX: 000000000000000b RSI: 0000000000b36000 RDI: 0000200000000000
+RBP: 00007f8c1083a18b R08: 0000000000000005 R09: 0000000000000000
+R10: 0000000000022852 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f8c10a36038 R14: 00007f8c10a35fa0 R15: 00007ffd0fb14638
+ </TASK>
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
