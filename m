@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221333;
-	b=ErkyYZILrkKFDLhJs29FBGDvot3tgSNhyjJC4flyB8tm8S4PNy2i+vPzzB3bUj4YYzcr
-	 CurdNu0EfUZQ1H7LBywdNTux8+jhGS/daKSS52S1RcrlAPoj7GK1PmHeG60TsUqEfXCCa
-	 vrHxfe26LwAiIB7b8jo021cvpZCsvRM5hx+bRbF9j5bFEDG+6XneI7XcJUnCEP5lAvZGb
-	 HSeJG9+wOSmD1RmHN6JwM0/bwlDNKEGz+Ihsvv4yS9D63Wsw1zDSj3cd6mfgSkjedvHKU
-	 eMKyDl/GtasSjxHtzJEyxuPyKNd04ye05/fFxgOiR0UDDBroz9DnFNglB/oGXOO77PQ==
+	t=1796221336;
+	b=uvGirRJyLDA4CYzt2pWg6tIIajO8IPM+vXVsdpXozPmwgfU2+MAyv0Zs1y+fgZeH0kEO
+	 So6T2aiZkEWOIIWe82W1+FT32trSXTGwiVvANhYhdSDbnKb0uxa7Ml97OuYBNjwS0tCM0
+	 jT3nd1RMKBhm8a/xa+zWzpxLwyBEHFxC4Ja+eE8pZ1sdD5KWhxe+euPzSY4stB0Q9MWxy
+	 365n1VCsYv86FjwSfXQcf6MI+c59TxJOLPvALkC8m7q0gjFchIjEu4k65WWGBYX1BHzW4
+	 xYdtZfKpRTdky93eafacXx9Z8mPQauUh/6EfPXjLGbyVIVFJYOz8q2NPP+xThKKdt8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221336;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=OA7wtdxS4xexbsVRKnBiXNJbkRqlTyCUek4t8Ny6yYU=;
-	b=GW8QoYVx44GkKIXxZNzYdgJTpasXDpwl1Mb31ZhIpCvDZM38h46V1/Clk/SstO9G0PFN
-	 uDc/UX/xjITDZTTPXTKIBPxaJs6NIvf2UuxHKQA6z2o3eYeevr693b0fE/vj4BmafEQ7h
-	 Z+3p7bBhF9HyiRTWS5Ozy57D/JwaAilYR6RUT02jJMePPznK00O6rgJibl3X87y8jYkGB
-	 uP1nHZeoa6W/l3Y49epvSdTjhujjrEgSm614AGN4sNVMOlJ2TQ+cuDlMzlrPO+emGqHGk
-	 YmjcC6nDb7Mm1u4mrZL2KHygF+S72lGkE8S1i+Phgw0iQb9WsjUBPEeWQWq5NAqulgA==
+	bh=0stgw7praRrvCZaxLUWST65hF6xT5LOYfU6HtvW9xDk=;
+	b=a1l8K8ABnBPnUtuE68cPs5GjkAP3Wgc1o2uFo525SbfaHPsxcwqyoqu1UbvedTUqSTbr
+	 8TrBK+WjiQ2BEs13A7tOdmMBAgedJV6ELvPju3czFM5DhO/Oy+cON/sc6KV3KIRmg68OW
+	 CeLDhtpKTFqcYZSoe2EZPK0yxd0TOhhoVKEup0KR/Fj65aSgEIrc4bFaXA58s0at9jf4G
+	 ca3EZ+3MCI3WzIYV+xGccU2yEvq8XJvHkb0JAPvEf4BPZSCZ9AJKb9ILZtRo8fNqTEw1x
+	 ptd4SnsKjjmPYiCX3vDcZlAhdbKRC/A60zcHjumjOW70iKnS7GQd52CyJ5dLe2zXq+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IBB16Fhv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2aMHK7b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1FE9606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D103606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:22:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IBB16Fhv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 260201F00897;
-	Wed,  2 Dec 2026 14:22:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H2aMHK7b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 847DF1F000C1;
+	Wed,  2 Dec 2026 14:22:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221332;
-	bh=OA7wtdxS4xexbsVRKnBiXNJbkRqlTyCUek4t8Ny6yYU=;
+	s=korg; t=1796221336;
+	bh=0stgw7praRrvCZaxLUWST65hF6xT5LOYfU6HtvW9xDk=;
 	h=Subject:To:Cc:From:Date;
-	b=IBB16Fhvsz4swwonu6z6jUPZq9X7huo4kYSWFPfD19dWBam22Z6zqCyI30BOONFzI
-	 QVrOcZD5EVv5z7VO5rQOS5Tkc/DsdYuD7tc10Jm7CRc+Nh5HRff/88zUtcAdcP53Fq
-	 9d3gBHikUDiot+Xq+YZ26lPLNhMaTWdGojJf8Z7s=
-Subject: FAILED: patch "[PATCH] ring-buffer: Do not check si_mem_available() before deferred" failed to apply to 6.6-stable tree
+	b=H2aMHK7bMQI04Zoevu5enMF9v74hgaodKvlD8YOdU0tVxBlTgAeM9jrv4D2zCG0X2
+	 tzLg1hPj0lGtYG4kSpmS0WIumOAJo8CF9X69dY5h5nR1SydQub/B9y9xY1eRurv8qC
+	 ANzkoJ091sEBZtQ8Lr5YQk0Nfkt+taVMO3Rk39P8=
+Subject: FAILED: patch "[PATCH] ring-buffer: Do not check si_mem_available() before deferred" failed to apply to 6.1-stable tree
 To: amachhiw@linux.ibm.com,msuchanek@suse.de,rostedt@goodmis.org,vdonnefort@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:40:17 +0100
-Message-ID: <2026120217-sierra-gamma-ce10@gregkh>
+Date: Wed, 02 Dec 2026 14:40:18 +0100
+Message-ID: <2026120218-autism-encrypt-e49e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x abf7185109d3986c1f945641d2fb20e44527f7c6
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120217-sierra-gamma-ce10@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120218-autism-encrypt-e49e@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
