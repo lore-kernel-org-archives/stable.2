@@ -1,73 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220020;
-	b=PaS5OAHsIFXUWUKgbA27feq2yW9eZFVvmA4CW/jtj4iAntYxbqWMMFPFla1ftrOiFMQl
-	 mzMTgIXEEwb6keZGmnlWwnu/vm1VgmWTiiDWVqL365JUgUZRu+UesU9tdUV5j6v2DpiB2
-	 yVaJtRcswgn+RFkQKTGEOYkv8ksmGBnQlBfxKSjXpBnu4lAoOKrctJELUakYUFT4YbyPF
-	 klRiD2I4WBwmOfLhiDELfh5XjPLY543lEhmY/naJheovKDaxl3lPoi1GuJ12J6XzZia03
-	 y+h70GxlBsM+rxD9anCXQPykH7GN2AWvzxTNf5gcthekek4VsmRErEKbc3R0YaFSxcA==
+	t=1796220093;
+	b=X5lBGWh1fhsHEONumcNN6/UlMoOWx7AbpY4FnNOui83D4Jz6CQ7OlGgwnNlTWGDT9N0p
+	 z07lpR70+UmDK5V9aT7Hqfti1CxujqknAtIqtgM0dFCIYnL+A5TZtY8RydR+u2ZptKo3f
+	 GrgnVIfN+IjxV7O55TAsAB1A2WDzK1SvR4BGlqwZHHouhq9jtt5cLmuUg1tBPpNgUy1/g
+	 eIHsdKk8xBr3ZPzOnuAbw4RSXih99ppVldqKlkXeOACFzAPYa+pBN6488U0LvWUxghe6P
+	 NJ3f8WLT80OdK8D8pP1FBlT+iyVIULhWtUSi/TbGaali6vMMar4cq3DXmSI8gv5Hj3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220020;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=LKblIyZ87vPNcAL4KJnA29pasSiDpPDXtGBVTKW+0tY=;
-	b=J60wjGu+NzjA4CINPDMyeBvxXT0JEOSqXG+Y4q3UnDAPsnlpCTcqzG3iXYmtRYrfPZo1
-	 AXRyR2AYB3qRVFvXdiZdh5iUBmtLjTNhmOeogEbMx0sD0YB1QKdj193nxK4nos3V1IJDo
-	 maBXxaeREJBUNYJK6GQHqCq051XJMAV+rfaughDOxIHrER4hQdOMwgtenVdsD4OQJRcyZ
-	 cyvZ0JTEWFmstcGpBrY+WDwEkXtdpgiWMYCrrUTXuM3DDtb3mySXLXN1bIEAzBseK6Dci
-	 Ofk3raXkWiotQcz8RucQvh0nUyc0GNu/vT24hljwIpe/rGypm4rNeM4I/VgL3GguBAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fNd/FT4eIT+PY1/YphKZGEd7U24MhOyn+c1xyGsuP48=;
+	b=dyzp4LuM/BLzBEy55K9jQg++8QM8uaHFuY97VRbbncl3fxBOMFMa/laVuf1iuGglFFVo
+	 Ex7pSTowVJH+fcf5c/MjiGeN72yryEec6d3c8lFTuxM6TarIHgSGK0EsX3r3zIu703elk
+	 OE73AVOzFgCF3x07PbTLYk+vaflnM6EyX0FlKQqIK0xUZGmfOseASFtUd1nKcDv+2TFAF
+	 ClYsiYc6ic3Si7SwOHUVONEb1h/Y+F+9Jt8NgJbUSfdpEtlXXtKWTHG1OQPpyaWTwBF+1
+	 7/3m2ZqA3PGcQZJGFJ1bjyQ2K9wWqv+v1+EmnZKCAoD89T/kV3U8YPv1omjLnvvW11A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1sPz5Nn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y7Xvosn0;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30260606A325
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:00:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF092606A325
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF092606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k1sPz5Nn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDEB81F00924;
-	Wed,  2 Dec 2026 14:00:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796220019;
-	bh=LKblIyZ87vPNcAL4KJnA29pasSiDpPDXtGBVTKW+0tY=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=k1sPz5NnVSZspClXbf4deLxXQN9i/6+cLlGIt/+Z0zfaEgVD/3VhVGv+gR2tPTUDV
-	 mRSxp4SZiQ6+4hRPdTqV4FyHsbgIxPgnYm4abZ3ZFUY2y6eBHmf9Iay6mNBh6b1oEr
-	 +nymUBh7BHxjZVSf0DVxYuOvsEzvTuUvx7OiSrFMg078hUejQGo0OYzibuenazVT/p
-	 0UJi0w0sNFbQFs+e3RYU6AygzHP5x9vCqWjxyuX2lxVk4m4LZWA0tkDbxZ/AADLKtQ
-	 fQpKgQ0Vnit2QP/uJ3/DroLjan5tEkoKYlOXCJp9l+OgyCOKlrfwZHfX0wlBRTbcOm
-	 ZFPlUwHOvOmjQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 19E2F198003A;
-	Wed,  2 Dec 2026 09:00:17 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 09:00:17 -0500
-X-ME-Sender: <xms:biQQa_owZHkwdB4GmCDBD94fii0mQosWZql9GSHkDuNAJ0c1iuX7Mw>
-    <xme:biQQa0dKsIEWztO8YNUJGxIzefbziJZv7vI2i6qcOW7aqcDmbL1ep6K4N11yxWR3c
-    vT4c5GBxuWDdZ4s_jtJ4lMZk7gqaSrYY-ScUe12fE6K9zY0b5upPfU>
-X-ME-Proxy-Cause: dmFkZTGSZGeifPQtFagZCqb+5oc4YG8N8P5+BeCQXfLEpfMRLHQP42heOqwrW1ItQf3cFV
-    6/w2bj8/zkv9ef0CF974cSFXihOZ3vASif+0J8TDsma1Dow3xt/X8zf5R0bDIXMVepzisw
-    bsRYL490472cXPIyqHawdRLEiScst85XvfyVX3Git6mYk3KVLGMbTNeaI45pI7FRL095ZF
-    AFLYdQqa9YD1E95DQcDEgyL/KlYdx8glxpISznqHCKnbuBY2zqfcHgMoE/4G0EWeDtOoKo
-    3caUl+mMvv/wlpumeTl7k2HCFP/cswxk1jeE+uwRgj0ArZOVhR4KbkfQdKxaxqLgji6wVO
-    TQgSfI/5xqJyJQktSztTFvuBnNIvOCNitAcbbXLandlml2LB81k4chfQatvnQqDQ/vaTN2
-    6aBnc3A5WLegBYo0qL9qH70Z4Zfuz6mgSUbsjQHyRRj0jNETg78J7Kbn+lcBhMFw3ft/wn
-    lS4xh8KQYQibOw0xHhidWgNvtTPGthTnCQZXS4IZHK6M0Mqn4153DZaYeV4GhyEK5anSU2
-    HeMv4pa7IF1H8LbOq5PxlRs1ZOilWyryoTXW4hcq2La8Y9cG+B0M+to6OYK7izWLcmnRS9
-    IM1oLmyxE5hWxX41YViHM4gg5SEmK+mm7ZADn5JRqwS6qQ4xp99z5hYtqT2Q
-X-ME-Proxy: <xmx:cSQQa0gSTvlauNC7WAMJJj1B_FHR0MyVEJKmLJECTTaO_D1KF5An7g>
-    <xmx:cSQQa1JKCcD4yLWZXyVJqrnO55fUbd3nUmAgNpf2ZoLtSa1UQ766_A>
-    <xmx:cSQQa7le64UkeFcJ_otdf95ofG07R1g6M0lkPPE5UjmmHIrVl8fX3w>
-    <xmx:cSQQa1MJSI-GMNsrr-XSf1n7YRjWs40q64ecHLd7dTtLqKD7erIzZA>
-    <xmx:cSQQa96rgMlHpR1bcaWuAywuCVXCl_nhdFCwV0UbxGKCFtBx9lO3pmCa>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 1C3CDF80093; Wed,  2 Dec 2026 09:00:14 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y7Xvosn0
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso69062295e9.1
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 06:01:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796220091; x=1796824891; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fNd/FT4eIT+PY1/YphKZGEd7U24MhOyn+c1xyGsuP48=;
+        b=y7Xvosn0g0u1GOOTXBrpPbLjUhH9zxqwsbFinL6MIGdP54Er1ud7v2vxdl+ykhluVw
+         fCFVqJWSi2iOE3E5VlNwPlpCM8ABRik2R4bDY6LMeNZ9YhKZV4GeiQ2+KtDpa0m7OKNw
+         YxTcSDYjFO/tDltZZYjmgA7D5aWGyC3t+5ZowpVixhNzMQ0+OYHr/YtAHS4wC4+gQSeh
+         8ubaZNudnV0yOVtxAgbPOoQhsBkJg0EjJwYzXuw0ah1uFRzuAjeVGy6W9fC/fgWLnlV8
+         /qA+b7c6XcJ1KyEFfEzG6DPeFm3q8OGlXeoQaR1b3Z/ns5nbt+BDcOyV5KMrXf28yL3W
+         v29w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796220091; x=1796824891;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fNd/FT4eIT+PY1/YphKZGEd7U24MhOyn+c1xyGsuP48=;
+        b=CKCVLg4uxNXQ+LFmT7yCLHMDGAh9ITCwRsImIDthY2ddAewCEhT/KTk//s39Hi1RCi
+         8+bvOpDVzY3I6+ZHZVoIu32nbsL3Ghz5XaOubBl641obf+Uy2fzvHwyogsjx4wTLwOVg
+         cOEGsYJ4NcbLb8DXbaYeMofzRHwEkKKEjvvTDGUqVKHt4jYPRAS2FIgso+CFbYbo3I5Y
+         IEUJW4KlC2hKmFMg7Vgux7QCSiuzu7eBKQySfckD8Bcd8iVTeqJaI8/nFMyUUujhbg26
+         fy2tJ0QMaiFIBtzpTfDzdbIAfvWJazcCGMtBXNUhq4a9IEw5ebeAkdDSh32dEh32XVDF
+         iwnw==
+X-Forwarded-Encrypted: i=1; AL+hErHOIw53OyjX4RoExqjgp4BfqVVdvrjEeoo8c2BgLw2BmkiZfGwKiMMeF1Pf2/94LNiOGU0jW8M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+pFbrzv2d7Iz3nCOmQ6EgJY4X+/RQJhsZZeBiZ7o92Ci3DCMS7
+	vBY/P1hEKWOA6loxSObY/uXiA0IEnp+Jr663rt6u+sh43CD9pmBaIjU5
+X-Gm-Gg: AZFdTZcllCwCGRnQOsHbkR3K/YhGFEftDNlxQaehj1fyllnkFtvf5bEIby2zmAc4h/l
+	infxXeTo8t+wzFqctCxYd1GuHQo99y34GSnTOeehg5JxZUn6wqrm/0hLAMPIJhbDKfYVExHu8fh
+	FTSuBlcknGB22KtVU21/rFsiZlY6zbzwC1WizrNVEUPua48LqR0gD7CCGLqT+gCXBcfykiZ0HDo
+	egjMLgOffNlvJsPP9iETDUbTVw0J2vm713aAin1zNds1OoybOW32BmDfj9wWlVY6649gJCVWdAo
+	8YiLvgMkRrMBp2lGB2xctiBW694hn1GEtR3Q6gDSqtKNC5stDJAdp9UdQ50CTuemn9jzQ6Lgucs
+	rJb/kH6ZybfuTEai3mzNUMPpQ0ygBrDqZTxN1oJO6u5X9jk7oiqykhFdS0cTHAV83Iiai4pBw/t
+	YddvO0vXJB/iR4E0BAQ536rr1eucaHeWpReh5ARiYA+JqIBBNO8Pmlc0xDWIunKsauIvLCFh88H
+	orlYq3eWnSb4ZOs3dyWueN5DIPZvyp0tJy82RpjFVXO1qpcu2jyL/V704cYwA3HICm2sQsRoQfc
+	Vt/VajsZzDHPwGlepqJQtd3kQXm6So8xCOjbxYYjJqBVtdKWmoyUNA72bPnRDCkA
+X-Received: by 2002:a05:600c:4f4a:b0:4bb:6752:8413 with SMTP id 5b1f17b1804b1-4bb8880015bmr913998975e9.8.1796220090998;
+        Wed, 02 Dec 2026 06:01:30 -0800 (PST)
+Received: from WIN-11-2.drag-and-code.local ([196.179.202.103])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbab390cf5sm678088995e9.7.2026.12.02.06.01.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 06:01:30 -0800 (PST)
+From: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+To: tiwai@suse.com,
+	perex@perex.cz
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/3] ALSA: pcm: Remove is_oss_stream() bypass of mmap_count check
+Date: Wed,  2 Dec 2026 14:01:15 +0000
+Message-ID: <20261202140117.1164633-2-ahmedabdelmoumen05@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com>
+References: <20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,99 +100,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 02 Dec 2026 14:59:53 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Nikolay Borisov" <nik.borisov@suse.com>, x86@kernel.org
-Cc: naveen@kernel.org, "Dan Williams" <dan.j.williams@intel.com>,
- "Kees Cook" <kees@kernel.org>, "Ingo Molnar" <mingo@kernel.org>,
- "Vishal Annapurve" <vannapurve@google.com>, "Arnd Bergmann" <arnd@arndb.de>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Michael Ellerman" <mpe@ellerman.id.au>,
- "Suzuki K Poulose" <suzuki.poulose@arm.com>, stable@vger.kernel.org
-Message-Id: <1faed4b6-2f4e-473a-a5fb-90f33ca190eb@app.fastmail.com>
-In-Reply-To: <20261130120003.136771-1-nik.borisov@suse.com>
-References: <20261130120003.136771-1-nik.borisov@suse.com>
-Subject: Re: [PATCH v3] x86/devmem: Drop /dev/mem access for confidential guests
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+hw_params_state_check() skips the mmap_count guard for OSS streams via
+the is_oss_stream() condition. This lets hw_params run while userspace
+holds a live VM_PFNMAP mapping obtained through /dev/dsp.
 
-On Mon, 30 Nov 2026, at 13:00, Nikolay Borisov wrote:
-> From: Dan Williams <dan.j.williams@intel.com>
->
-> Nikolay reports that accessing BIOS data (first 1MB of the physical
-> address space) via /dev/mem results in a "crash" / terminated VM
-> (unhandled SEPT violation). See report [1] for details.
->
-> The cause is ioremap() (via xlate_dev_mem_ptr()) establishes an
-> unencrypted mapping where the kernel had established an encrypted
-> mapping previously. The CPU enforces mapping consistency with a fault
-> upon detecting a mismatch. A similar situation arises with devmem access
-> to "unaccepted" confidential memory. In summary, it is fraught to allow
-> uncoordinated userspace mapping of confidential memory.
->
-> While there is an existing mitigation to simulate and redirect access to
-> the BIOS data area with STRICT_DEVMEM=y, it is insufficient.
-> Specifically, STRICT_DEVMEM=y traps read(2) access to the BIOS data
-> area, and returns a zeroed buffer.  However, it turns out the kernel
-> fails to enforce the same via mmap(2), and a direct mapping is
-> established. This is a hole, and unfortunately userspace has learned to
-> exploit it [2].
->
-> This means the kernel either needs: a mechanism to ensure consistent
-> plus accepted "encrypted" mappings of this /dev/mem mmap() hole, close
-> the hole by mapping the zero page in the mmap(2) path, block only BIOS
-> data access and let typical STRICT_DEVMEM protect the rest, or disable
-> /dev/mem altogether.
->
-> The simplest option for now is to revoke memory access via /dev/mem for 
-> confidential guests.
-> Require confidential guest userspace to jettison legacy dependencies on
-> /dev/mem similar to how other legacy mechanisms are jettisoned for
-> confidential operation. Recall that modern methods for BIOS data
-> access are available like /sys/firmware/dmi/tables.
->
-> Now, this begs the question what to do with PCI sysfs which allows
-> userspace mappings of confidential MMIO with similar mapping consistency
-> and acceptance expectations? Here, the existing mitigation of
-> IO_STRICT_DEVMEM is likely sufficient. The kernel is expected to use
-> request_mem_region() when toggling the state of MMIO. With
-> IO_STRICT_DEVMEM that enforces kernel-exclusive access until
-> release_mem_region(), i.e. mapping conflicts are prevented. However,
-> this is left out for relevant series when secure MMIO support starts
-> landing.
->
-> Cc: x86@kernel.org
-> Cc: Kees Cook <kees@kernel.org>
-> Cc: Ingo Molnar <mingo@kernel.org>
-> Cc: Vishal Annapurve <vannapurve@google.com>
-> Cc: Arnd Bergmann <arnd@arndb.de>
-> Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> Cc: Michael Ellerman <mpe@ellerman.id.au>
-> Cc: Suzuki K Poulose <suzuki.poulose@arm.com>
-> Link: 
-> https://sources.debian.org/src/libdebian-installer/0.125/src/system/subarch-x86-linux.c/?hl=113#L93 
-> [2]
-> Reported-by: Nikolay Borisov <nik.borisov@suse.com>
-> Closes: 
-> http://lore.kernel.org/20250318113604.297726-1-nik.borisov@suse.com [1]
-> Fixes: 9aa6ea69852c ("x86/tdx: Make pages shared in ioremap()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Dan Williams <dan.j.williams@intel.com>
-> Signed-off-by: Nikolay Borisov <nik.borisov@suse.com>
-> ---
->
-> Changes in V3:
->  * Only select STRICT_DEVMEM if DEVMEM is also selected (Sashiko, 
-> Naveen)
->  * Remove superfluous check for CONFIG_STRICT_DEVMEM, devmem_is_allowed 
-> is only
->  called when it's enabled
->  * Slightly modify the last 2 paragraphs of the changelog to reflect 
-> that this no
->  longer follows the LOCKDOWN model and simply revokes memory access. And
->  explicilty call out the omission of IO_STRICT_DEVMEM
->  * Removed tags as the patch is sufficiently different now.
->
+remap_pfn_range() mappings (VM_PFNMAP) carry no page reference counts,
+so the kernel cannot revoke them when hw_params reconfigures or
+reallocates the DMA buffer. The buffer can be cleared or freed while
+userspace retains read/write access to it.
 
-Acked-by: Ard Biesheuvel <ardb@kernel.org>
+Removing the bypass restores the intended safety invariant: an OSS
+caller holding a mapping gets -EBADFD on reconfiguration, the same as a
+native PCM stream. Reconfiguring the buffer under an active mapping is
+never safe regardless of stream type.
+
+Fixes: 92ee3c60ec9f ("ALSA: pcm: Fix races among concurrent hw_params and hw_free calls")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+---
+ sound/core/pcm_native.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+index 897975e43..d77045aba 100644
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -784,8 +784,7 @@ static int hw_params_state_check(struct snd_pcm_substream *substream,
+ 	case SNDRV_PCM_STATE_OPEN:
+ 	case SNDRV_PCM_STATE_SETUP:
+ 	case SNDRV_PCM_STATE_PREPARED:
+-		if (check_mmap && !is_oss_stream(substream) &&
+-		    atomic_read(&substream->mmap_count))
++		if (check_mmap && atomic_read(&substream->mmap_count))
+ 			return -EBADFD;
+ 		return 0;
+ 	default:
+-- 
+2.43.0
+
