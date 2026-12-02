@@ -1,54 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179213;
-	b=IUtOzZwDg51r4pIEcI8WcUdSFLUQztlBRyDSyEHz8Kw6W3Mj/F9r2nPIBM9AK4kV2XYF
-	 Y6KRBfPQZMWUQgAqBdj9r1u/Cm5XveSSF21fDuuv9R3PmYqFl2UxnelMR5REztbckZpvJ
-	 iT2eYpTYAaCmnXvPF4s2RThTdUyhLsC0c6gUHxieoIXwz/a6P8d2NIj586U0AuFwUnrBX
-	 2BmxRlcYXhFuC8s7GXuXb9TrXtPUOFBaxlex5Y2xcT9TqALDIRn5GDV1q0cCwGIJ3+hLL
-	 ENppG+zT3oaQgfatmlJ7Ox9FrDvMzKFdZNMUwKdCMe3gG+1ch6ckLWL9SXKPtuEPJ0w==
+	t=1796179473;
+	b=L4dmDewZM/XgfnbSwU1rHaM+aKz63x8BgOT84Ijgpt6UjXUx/7DP1P9/gxCogei90QCL
+	 BHteeXL7GQWl2QOBYqNcVYWwJ7O8QetzRstVXYTmRcoLrlBUeFqrij4xVOcTavhYwuL4R
+	 y1hi5xw6HaR9mtlqTiJdrbsR+PvgcmWvZ4oBC4KN6WNgMfBSc+g+vA4uG2Ka8Y1eeIzfs
+	 +OmUWDlCk0Aygtx2KjUO1aS7R12b3YZbgfNPFYw1JAKTe0Iqc+8m94j5cs6FfbnEBUbEM
+	 9Pxkzi6ukDDRAq0nnxVQswVfkuAfRIbXgbnLFjgMTukNS+p/47cq53Y6OJawBrTf/QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179213;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MxmCwdVjh0D6lgfz0UFz/aotWsmNx7B4zfUxb2G85E0=;
-	b=coXq+QTf7SB6Z/4pSGoBFU5x64eXcEJZYvmncckNi8VJttLI8zlrj0gT8ZUc4Fc5eYTe
-	 N7841Vq+BR4cKFjXbkuqVYnoKVMnXJ8XgPFkdu9a05R46mvC2zjpBOv4IPZ5tQBtVzwE9
-	 mlrJBJT63FZ3j7fudRWTc/RHkU/pOg9Kbab3h3aHkot8PiFO2/o1Xayp35RxDEBXxl1M+
-	 nkAtsHYexNdy5iqmJz5k//ZdRYgLbi848cgQd5aNT0edQGE4ox7aLK7BQ0zed0V+f4SOK
-	 kN0Kz1iEbM3DqEphgE0+ARDnoURYN1a8J6duumYjGCx6+ZZ28JZ6DoxUwVKMDT4vVgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179473;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Nwh4ReyEEw8IsdmEFOh8wX35rzORv4HrEhsGRXK/TzM=;
+	b=5HuDmvNIkJH+rWoSTL3SXGdqxMZ17UgKbyI0vmOf7oENcNDRss4O5MY0sWY22YeOqjP6
+	 pbSjK66s2vOONE77XjP4Pk5oY02C/986aUHyeeHtcWEZzzL6d1XHSj92U7VoPFJVqhOQO
+	 pa6imeFoy8oURLKmrcu9ryShruXlcM3nY2UIBxU+YHnKDfS8ZEHB/suelE3yOeDLvEN4P
+	 PDWMRt2HbtP/cO8JO7DTRAYKTeCzqn2vuF5cRB351hlGpSmqgdKThpycOlz/b40KG5Jog
+	 Bc2BExY0fIh3h45ImJfVF2VegC819w8SCH0S0u7ZFEOSuz9OoUjdqeE7acOTs+AfVbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=btfT+rst;
-	arc=none smtp.remote-ip=91.218.175.29
-Received: from mta0.migadu.com (out-29.mta0.migadu.com [91.218.175.29])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ebv56frj;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DCE606A6B7
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 02:40:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98DCE606A6B7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C46B606A323;
+	Wed,  2 Dec 2026 02:44:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C46B606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=btfT+rst
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zKU9CQQVN3T7IMET2xDluMn9DO+v3uu9XN2/gUoQCzs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796179210; v=1; x=1796784010;
- b=btfT+rstZ/Uppw5uhAwYMozNV2z58UB3dQIa588EVaMoO9QuFYnJlqgRTmJtyiReZ8q57q78
- UfHkUGQgNnPEv/T41V/HMBlcJr3PxAm6Dcy8lz/Dh7kqDdT+KE9dbjIP2uzdIfc6SToPUEJPVrd
- buFbiYZ1UqW19z6+kUpOyWDg=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0398d00fc27f573a;
-	Wed, 02 Dec 2026 02:40:09 +0000
-X-Mizu-Trace-ID: 0398d00fc27f573a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <37360523-462d-42f0-98e0-cf45d4646398@linux.dev>
-Date: Wed, 2 Dec 2026 03:40:08 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ebv56frj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796179473; x=1827715473;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=Nwh4ReyEEw8IsdmEFOh8wX35rzORv4HrEhsGRXK/TzM=;
+  b=Ebv56frj2nro4Dmu6rmyTkYAYXqYcUbnkU1cobe3WG+/d3ckDve1xpE8
+   m8gxuCto4SnqmFirc1MYH07csIn0+LhRmzZNdRhvUfrG0LJA0tKAbcgdW
+   g/ugsXVnvu8QpgZlAOAX5ZNMPnpHYvzZNGvpuxugHq/yehwxdf3UJlX0c
+   25TEt9V8juaoes7X0JWcCDj2t7f7zvf+luCuMzGE1ESsvEmCrLgJjD+ja
+   DiH0W3aefZmK2crUbYQ0mFVQQF7SIKPldddaPLiegg9tUrcMVYLQiA4Fk
+   juZPLMdyl2EUIwuiPgVwWMWcR3v4JhNNIyFUy6pLISHgZjlxdervAZhCt
+   w==;
+X-CSE-ConnectionGUID: e/vlORU4QpuYWexRwE6fAg==
+X-CSE-MsgGUID: XbaZjRnJRFSz7Ml6NicWCA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4928044"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4928044"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 18:44:32 -0800
+X-CSE-ConnectionGUID: uahm68EOSVWwsb70PRK3DA==
+X-CSE-MsgGUID: LS5i2yxOQTWClNDOuECdzg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13566488"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 18:44:28 -0800
+Message-ID: <916096cc-1b9b-404f-b342-f585bb46f05e@linux.intel.com>
+Date: Wed, 2 Dec 2026 10:44:25 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,131 +73,94 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] platform/asus: asus-wmi: Fix NULL deref and integer
- handling in asus_wmi_evaluate_method_buf()
-To: Bartu Alev <bartualev@gmail.com>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
- <luke@ljones.dev>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261202-asus-wmi-eval-buf-v1-0-640c12d437dc@gmail.com>
- <20261202-asus-wmi-eval-buf-v1-1-640c12d437dc@gmail.com>
+Subject: Re: [PATCH 1/2] perf/x86: Prevent races between NMIs and switching
+ LVTPC
+To: Yosry Ahmed <yosry@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Sean Christopherson <seanjc@google.com>
+Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo
+ <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>,
+ x86@kernel.org, Mingwei Zhang <mizhang@google.com>,
+ linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261201171413.2289887-1-yosry@kernel.org>
+ <20261201171413.2289887-2-yosry@kernel.org>
 Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261202-asus-wmi-eval-buf-v1-1-640c12d437dc@gmail.com>
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261201171413.2289887-2-yosry@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
 
-On 12/2/26 00:31, Bartu Alev wrote:
-> acpi_evaluate_object() reports AE_OK and leaves output.pointer NULL when
-> the evaluated WMI method returns no object at all, but
-> asus_wmi_evaluate_method_buf() dereferenced the pointer in
-> switch (obj->type) unconditionally, causing an oops during probe via
-> asus_wmi_custom_fan_curve_init() -> fan_curve_check_present() and on
-> writes to pwmN_enable via fan_curve_enable_store().
+On 12/2/2026 1:14 AM, Yosry Ahmed wrote:
+> perf_event_nmi_handler() checks guest_lvtpc_loaded to skip handling NMIs
+> and unmasking LVTPC on Intel (as it is automasked by hardware on PMI).
+> However, when loading the guest LVTPC, perf_load_guest_lvtpc() updates
+> APIC_LVTPC before setting guest_lvtpc_loaded. If an NMI arrives in
+> between, perf_event_nmi_handler() will observe !guest_lvtpc_loaded and
+> proceed.
 >
-> The ACPI_TYPE_INTEGER case also stored the firmware's u32 reply in the
-> signed int err. A value with bit 31 set therefore aliased a negative
-> errno (0xffffffff became -EPERM) and any other value leaked out as a
-> positive number: a DSTS reply carrying only ASUS_WMI_DSTS_UNKNOWN_BIT
-> (0x2), seen on ASUS hardware for unsupported device IDs, was returned as
-> +2 through fan_curve_enable_store() on writes of 2 and 3 to pwmN_enable,
-> which sysfs treats as a successful write. fan_curve_check_present()
-> swallows the error at probe, so only the NULL dereference is fatal
-> there.
+> On Intel, the NMI handler will unconditionally write APIC_LVTPC to
+> unmask PMIs, overwriting it to APIC_DM_NMI and clobbering the guest PMI
+> vector. The first guest PMI is delivered as an unknown host NMI (which
+> results in a panic if unknown_nmi_panic/panic_on_unrecovered_nmi is
+> set). Subsequent guest PMIs will be completely lost because
+> perf_event_nmi_handler() will observe guest_lvtpc_loaded and bail
+> without unmasking LVTPC. Recovery only happens when
+> perf_put_guest_lvtpc() restores unmasked host NMIs in APIC_LVTPC.
 >
-> Treat a missing object as -ENODATA, decode integer replies via u32 and
-> map ASUS_WMI_UNSUPPORTED_METHOD and 0xffffffff to -ENODEV, matching
-> asus_wmi_get_devstate(), and any other integer to -ENODATA. A survey of
-> 102 ASUS DSDTs and the SMM path of a recent model found unsupported
-> methods answering 0xfffffffe or 0 rather than no object or 0xffffffff,
-> so both defects are latent rather than observed in the field.
+> Set guest_lvtpc_loaded before writing APIC_LVTPC in
+> perf_load_guest_lvtpc() to prevent a racing NMI from clobbering LVTPC.
+> The current ordering of perf_put_guest_lvtpc() is correct,
+> guest_lvtpc_loaded should be cleared before writing APIC_LVTPC to ensure
+> that NMIs immediately start unmasking APIC_LVTPC as needed.  Document it
+> as such.
 >
-> Fixes: 0f0ac158d28ff ("platform/x86: asus-wmi: Add support for custom fan curves")
+> Fixes: 560ac136f25d ("perf/x86/core: Add APIs to switch to/from mediated PMI vector (for KVM)")
 > Cc: stable@vger.kernel.org
-> Link: https://lore.kernel.org/all/228df241-da5e-49cb-b29f-6b9158557f55@gmail.com/
-> Signed-off-by: Bartu Alev <bartualev@gmail.com>
+> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 > ---
->  drivers/platform/asus/asus-wmi.c | 26 +++++++++++++++++++-------
->  1 file changed, 19 insertions(+), 7 deletions(-)
+>  arch/x86/events/core.c | 13 ++++++++++++-
+>  1 file changed, 12 insertions(+), 1 deletion(-)
 >
-> diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-> index 552080ff5be25..4f74fdfd7a0c2 100644
-> --- a/drivers/platform/asus/asus-wmi.c
-> +++ b/drivers/platform/asus/asus-wmi.c
-> @@ -478,6 +478,7 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
->  	struct acpi_buffer output = { ACPI_ALLOCATE_BUFFER, NULL };
->  	acpi_status status;
->  	union acpi_object *obj;
-> +	u32 retval;
->  	int err = 0;
->  
->  	status = asus_wmi_evaluate_method_locked(method_id, &input, &output);
-> @@ -492,6 +493,15 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
->  
->  	obj = (union acpi_object *)output.pointer;
+> diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
+> index 4e344fb1ae3ed..c6608ada06ebd 100644
+> --- a/arch/x86/events/core.c
+> +++ b/arch/x86/events/core.c
+> @@ -2224,15 +2224,26 @@ void perf_load_guest_lvtpc(u32 guest_lvtpc)
+>  {
+>  	u32 masked = guest_lvtpc & APIC_LVT_MASKED;
 >  
 > +	/*
-> +	 * acpi_evaluate_object() reports AE_OK with a NULL buffer when the
-> +	 * method returned no object at all.
+> +	 * Set guest_lvtpc_loaded before writing APIC_LVTPC, otherwise an NMI
+
+I suppose "an NMI" here is a non-PMI NMI, right? If so, we'd better
+emphasize it in the comments. 
+
+
+> +	 * arriving in between will unconditionally write APIC_DM_NMI to
+> +	 * APIC_LVTPC on Intel, clobbering the guest's mediated PMI vector.
 > +	 */
-> +	if (!obj) {
-> +		err = -ENODATA;
-> +		goto out_free;
-> +	}
-
-Hi and thanks for improving this code! I leave my review below.
-
-
-This code, after applying the patch reads as this:
-
-if obj is null and no memory is allocated go to deallocate memory of obj.
-
-I understand that you are preparing for patch 2 and the __free conversion
-here... but probably converting it into __free right away would have been
-better.
-
-You can still split it up, but patches need to have coherent code, if you
-really think the dual patch is the way to go rename out_free into
-asus_wmi_evaluate_method_err and move it below the kfree and
-that way the will be coherent again.
-
-> +
->  	switch (obj->type) {
->  	case ACPI_TYPE_BUFFER:
->  		if (obj->buffer.length > size) {
-> @@ -506,15 +516,16 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
->  		memcpy(ret_buffer, obj->buffer.pointer, obj->buffer.length);
->  		break;
->  	case ACPI_TYPE_INTEGER:
-> -		err = (u32)obj->integer.value;
-> -
-> -		if (err == ASUS_WMI_UNSUPPORTED_METHOD)
-> -			err = -ENODEV;
-> +		retval = (u32)obj->integer.value;
->  		/*
-> -		 * At least one method returns a 0 with no buffer if no arg
-> -		 * is provided, such as ASUS_WMI_DEVID_CPU_FAN_CURVE
-> +		 * ASUS_WMI_UNSUPPORTED_METHOD (0xfffffffe) and 0xffffffff
-> +		 * mean the device or method is not implemented. Any other
-> +		 * integer, such as the 0 some methods return when called
-> +		 * without an argument, is not usable data either.
->  		 */
-> -		if (err == 0)
-> +		if (retval == ASUS_WMI_UNSUPPORTED_METHOD || retval == ~0U)
-> +			err = -ENODEV;
-> +		else
->  			err = -ENODATA;
->  		break;
->  	default:
-> @@ -522,6 +533,7 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
->  		break;
->  	}
+> +	this_cpu_write(guest_lvtpc_loaded, true);
+> +	barrier();
+>  	apic_write(APIC_LVTPC,
+>  		   APIC_DM_FIXED | PERF_GUEST_MEDIATED_PMI_VECTOR | masked);
+> -	this_cpu_write(guest_lvtpc_loaded, true);
+>  }
+>  EXPORT_SYMBOL_FOR_KVM(perf_load_guest_lvtpc);
 >  
-> +out_free:
->  	kfree(obj);
->  
->  	if (err) {
->
+>  void perf_put_guest_lvtpc(void)
+>  {
+> +	/*
+> +	 * Clear guest_lvtpc_loaded before writing APIC_LVTPC, otherwise an NMI
+> +	 * arriving in between will skip unmasking APIC_LVTPC on Intel.
+> +	 */
+>  	this_cpu_write(guest_lvtpc_loaded, false);
+> +	barrier();
+>  	apic_write(APIC_LVTPC, APIC_DM_NMI);
+>  }
+>  EXPORT_SYMBOL_FOR_KVM(perf_put_guest_lvtpc);
