@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235442;
-	b=yz9sgdn7zjyPD/gG/sRYfz82FJ2ja2jnmREg8xEzpdzpw7UqBx7PBTmmS9bDQ7KOkcnB
-	 3koOBpTxq7UC16Vy2wcsGxLsLzl90HiLATqhSUUSJJ322w4+UMXNRiu1ijq+1j1LRqTdZ
-	 5V4jwVIb9DfMrp6CJ9MXCV9IZg522OCWSMxfxDKybrp+Gd8ug/cXk63s04L9zBSNhTQNz
-	 SrBl0eaTUCK2WNcdJEVOhdTcGdRz1/NDhl2S3V8rM5nK0fMaRw69nDoG/OfbTm5uqPOk7
-	 8JUGBvREm74ZlBbLV+w5TA7YJTU8bdMtSROkJqalwc9wtXbGZz1YTuBYR8WIaPAoeWQ==
+	t=1796235940;
+	b=pX4mmhteAQK2sHQfv51KSflTVGSr3VIB2OehfL9d9Z9k55Oiz8Uzc/zJYhJsoUr6fJe8
+	 kogkPzQQBjrPxOgcy1Y3USpXxCuWfXOq0P+9NfSoHEiePpks8sBKKO/HIxrHkaYGJTPhH
+	 ZBkUP46ApJACUdZkBsn9A43aK7kXT23xrqszs1x+Qzs3GJBfa5i65le2UyIn1hibFv7UR
+	 su9Em67pzExtatBXMeinLUztkP8iQUQ0uNwZhUiaPwV6J2yYuIapbWZtHECGWipvFtbU/
+	 btBLBLkMuT8b1wZSJaK2n49nLl9eBszeSWdKdmie059HijxXqtVbVpdrWy8SVOr0BSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235442;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=D/I38RtMFAZE/23rLZSgHWkjXIZbiaNmZI11atF29Zk=;
-	b=2r3SDqOA7QeuNhMUCTHwH5xqUyfzdiOKntw+ITFF0vgBJb68qMoG6Rx5mSdaBcw6z7np
-	 7zNkr/t1x6oIbh0kDtyaRTzf53LyRdxdRgCJ8TznE8Ci995iNJKmDwygJiqkkyPByAaEA
-	 2Rb2nnLVguENtpvMdVDFYGrsfW3T4VWS5Aw2ga8A37k78wBYfbxNNgTKKkBB11hAU1Cd9
-	 aRjXl8cFV8sELJBKt5OJSi/9nz+UbOJjwZM/dv/zGsLe3RwStQtuL6t5gu3qW8g/76eGS
-	 oiVec5Mbqg/6kXGAbUEAfUWlBvJL3sw0MS/BkEspq9mC8LtHzS3ZQQCz3EAuf3KHG/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235940;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=HCZ1qLBd1pzfcq5TNY7FTg1+gEG9/3B3iNlSE6PVi5g=;
+	b=DaaSOxi0G/aFZSJA1QFCL2lCO1Y2sUHHUwNxjVL6n01qgdW96ZbSdhTU2is2ux5zSSs5
+	 lEq/ZupgKD7YDDH3wB1yvgs+im+WlOfHpGmG6jbaQkT9opv0Q94LTWRYIuokQn1o/XKhp
+	 jdcuG0ohNe3zYU9RdZirH4hKYO/aIip4Spq5naIr60bL/ORVsxER0PZWyF41B/eKhkZaV
+	 s0w2novQCpjh0EbFASV/PQA7YYbFJBKc/qDi6g3HsqJ2nEGx1e6SYnDzt/ZVSgGf8vAwF
+	 ovPpKoSiiDgkFNLXb8b/hGMwV941zrqIkzVlhGzVFlEkrfk9OHOcO+1jRLLU9We933w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MmhkdYDI;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UqXODGG3;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACB51606A32D;
-	Wed,  2 Dec 2026 18:17:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACB51606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5271606A339
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 18:25:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5271606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=MmhkdYDI
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I5E9w4114800;
-	Wed, 2 Dec 2026 18:16:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=D/I38RtMFAZE/23rL
-	ZSgHWkjXIZbiaNmZI11atF29Zk=; b=MmhkdYDI0RKmD+qIHanIod6QS1oAZ4RoQ
-	EksPCzEGkFE6kEaKpK1MgExf/Qr0SM/qELxJNlCG2AtcmUZ2HfG8C8RGwMrv1wex
-	9JQJQvwXtUj2e1kXagMDKAEjSrd/SGuYpv7e75z4CaX/sWuCep0lqUiDVYMnOmb0
-	A56sgN0c/37OBieNFbCf1m4yubTSHVImEYVJiaMmJrBzn50c0ACBELhruOiimFn+
-	yQhSo0cxM+DR3ar3dswvTLXotyI3iTekUgIJvC5+lRNLzgbklLHHHzO1pZALSHIx
-	X+8EjgdIQ0dWgZJn2qA69j3ZpZEZwTMe+RZQaJeDGDkOxginkV/wg==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchu55v-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 18:16:56 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2I7WCd737208;
-	Wed, 2 Dec 2026 18:16:56 GMT
-Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4j9u5fxemp-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 18:16:56 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2IGtnX26084072
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 18:16:55 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1EDFA5805A;
-	Wed,  2 Dec 2026 18:16:55 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id E664858052;
-	Wed,  2 Dec 2026 18:16:49 +0000 (GMT)
-Received: from localhost.localdomain (unknown [9.124.213.56])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 18:16:49 +0000 (GMT)
-From: Amit Machhiwal <amachhiw@linux.ibm.com>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
-Cc: Amit Machhiwal <amachhiw@linux.ibm.com>,
-        Gautam Menghani <gautam@linux.ibm.com>,
-        Harsh Prateek Bora <harshpb@linux.ibm.com>,
-        Nicholas Piggin <npiggin@gmail.com>,
-        Michael Ellerman <mpe@ellerman.id.au>,
-        "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-        "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>,
-        Jordan Niethe <jniethe5@gmail.com>, kvm@vger.kernel.org,
-        stable@vger.kernel.org
-Subject: [PATCH 2/2] KVM: PPC: Don't map unclassified guest state IDs onto bit 0
-Date: Wed,  2 Dec 2026 23:46:30 +0530
-Message-ID: <20261202181630.21203-3-amachhiw@linux.ibm.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261202181630.21203-1-amachhiw@linux.ibm.com>
-References: <20261202181630.21203-1-amachhiw@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UqXODGG3
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so3605ad.1
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 10:25:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796235939; x=1796840739; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HCZ1qLBd1pzfcq5TNY7FTg1+gEG9/3B3iNlSE6PVi5g=;
+        b=UqXODGG3rOu7UyPDON8OI17OTXXYtxAc1bXrL2yYWoSWn8A5ULl2ACP2WNZVwAPnCj
+         HQ8vIEBQEaJjFChfjIJNz4L5mst4m7tz2VCt9uCcYKuZOvYqbNm5tP3qcm2Pd6/vlEcA
+         rG+yClxV6ktaEFZJKoZw926GS8TIDBPgFedsMWEtPzqEjS+HnsS30D4H08H+sEM/zKlj
+         Wn6JmrPznNs9nQ1ip8hjO/KoBNw4dlXzmZqY7Qw51uSQbITufDaBj1qehXoMjL/mA97i
+         LQBR6AztajcjW5Mp22pfKB3foLZj0TYboXbVhE7zqVsJ0VBA0D9I4I+xPo14hjfekz9E
+         TnZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796235939; x=1796840739;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HCZ1qLBd1pzfcq5TNY7FTg1+gEG9/3B3iNlSE6PVi5g=;
+        b=FbiQi2MmyamPi9fVxgY/rTDHeGeDnUOM9DAjHA0HM75GDU5m6hHIEvb8jdethpmndf
+         bAbMN5Dvj8zeMrdDo7doY7mtThW+GSqh9FHRD61BaRDxVANmoo825eILdo7imXjIv/57
+         wICTEE6KBSaabmVi8jCtMSgpgFCWYeTW5dDRVfS4dakGECFEJ6EnY1cXFxtC4mtd9rJr
+         MnHHBPzHzVqy2ztQ9aGYMuljeO4RHqeCNgFCVR8GTWIW9z969XgfuBRaHXpKUwTFD0jq
+         De1kBJbAxX2e2GxRclasgjfA463eXJ5Z085TNPS+5FBDsxtjjKhgbHzAVjqw9PPrmhiM
+         9d2A==
+X-Forwarded-Encrypted: i=1; AL+hErFW6irlNCmnmSk2P7AyFvVOCgXtxmoCukGtiy5Vj4OiN4QvdUej0tCrnZn1ekS23rCJnf65o3U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Xrqj4DgclgvPfJXMVmOKuFlpV6kRv7IpdokYjQnDYQ2iSgpLF
+	f2QljN25m+/hirdpAXt/liq1PZ2v3+Lwrx382VLNMsgSwQED8EGSY8q6FSNt9560sg==
+X-Gm-Gg: AZFdTZfWvpaTMwNMAdm5jfmPru02HB0IhU3V05+A0N+ywu2brGDwgKc0FH/E/cv1Fkq
+	bbcGesmjRsVfabeUAvaGNOAoSwoNbI0ALkrj2p5LeVZHZWyTMKVVqBL81RZ18ZOfYxoCPnLiOEZ
+	lnmDQknFYkNWMDcme0+x+lFqcq64sb7EQF7mzBCElTgR3BfOIrTIYske9Isnp8Ax1f5Jj0HbEiu
+	ZhYpB2wGlbWuYiGEPjpL38PUJWTiGEE4YAtAHss/BYeoyeTj6sLK1glWLEXM0XyUdCz64znF8Um
+	8r2iEIM0QRRB31iFt7mI7TsQMtjmN5X3wpBh710vuCiaH6Iel9+WFU53eEkcrm8zWnoGdsfVbJW
+	ZndOSzh055ACy5hYHCxi2bYKm3tlD0QfKydxcqQH34Z0VIKazGMMw+aJG82iT7njVx5t/bgMqh8
+	OSMzvlQRZ2uLMkfWi5f+8ppVY37nKOfVMKeMfa76AZAxP0X0nfA6mh5Ip5Cbv73MmVSRIIRPiwp
+	DGojtAffCT0Xvk9UqADTsYzTmY2KiBGoSRLPeN5SSwAZqTyYOctyOPEwom2ENbTR+FehG6J5sRF
+	5YlJBFriaDC/ITGBMPkZyyqmVxELE07tKKLIyA6oa1pR+blJtrjiCwoRBuiQsahJm5UTTQH035z
+	i0ZwYdZt+Xng5z0fbSnby
+X-Received: by 2002:a17:902:ef06:b0:2f0:94a7:7538 with SMTP id d9443c01a7336-2f192c029bcmr304555ad.2.1796235938531;
+        Wed, 02 Dec 2026 10:25:38 -0800 (PST)
+Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0d537a522sm135519185ad.47.2026.12.02.10.25.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 10:25:37 -0800 (PST)
+Date: Wed, 2 Dec 2026 18:25:34 +0000
+From: Samiullah Khawaja <skhawaja@google.com>
+To: James Widner <jameswidner2@gmail.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Kevin Tian <kevin.tian@intel.com>, 
+	Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, 
+	Robin Murphy <robin.murphy@arm.com>, iommu@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH] iommufd: avoid unsigned wrap at the top of the address
+ space
+Message-ID: <axBcRoKGAAGt0HVl@google.com>
+References: <aw-G094ik8fz3XSO@google.com>
+ <20261202131400.2295591-1-jameswidner2@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,177 +100,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MiBTYWx0ZWRfXwCry9M+hC8PL
- N43NNPIG7Swgv5IDeB0dJWb1GLaRemIkwBILcxRnFKkpboN8qSlJoKjwXztOs5PJ959jeQj8xM5
- BNn1lsVlCLGdBnvNySUYjTgjwM4CzJ/jA9eLGcwWvkOD3wzLfH//bJnoJcvub5LWFd3fc9unoXH
- adY3/WLIGtG8t3bcgDrWU+e1KSQAafVZhS9lfldgeldsKDNYJ2a23BtD63cDBMi2OvvOl/MqUWQ
- 2MIU6JfqvKBW21140nTJ4oXuB5DAgFcuZdHIhVmzEHlexYBPLnU/D5+40WEkKh1MEHW8z6idZrG
- gFjOnoe73XXGpiaF2zqqRYnv1RMSeNI5j1zqjsDubhINEG9fziuj2CUdy38YCD9DlwT5G7ouITN
- Q0U1BKB3wyBCApK3h8m4Tt2fDACYut2/6V2hBctwzqe3Gkr69TUMNblohnDRP+RlA3Y32pS0D//
- Bva33f81DY+TSuwvoOw==
-X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b106099 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=2mjZkt_RJI9fp3Iq1pkA:9
-X-Proofpoint-ORIG-GUID: qmLK0Sy0Q3emegRW7FB25_rh_qEWSwI9
-X-Proofpoint-GUID: rUCuwB2NyhDiApDu1C66YAvdp_enUKGI
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MiBTYWx0ZWRfX0od+pNkcHR3S
- lHJOJK8fduQ+JwkNfkz7JTqzuGEZ8J4nHN3E13wtEoii4TiUlir04yrefNV+3kSQjGgokXeBvdS
- mJyj1jPC36dG283tdibm7iUqHlKZyns=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1015
- adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020072
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261202131400.2295591-1-jameswidner2@gmail.com>
 
-kvmppc_gse_flatten_iden() converts a guest state ID into a bitmap
-position.  For an ID that does not belong to any guest state class it
-returns 0, which is also the valid position of KVMPPC_GSID_BLANK.  A
-caller passing such an ID therefore silently reads or modifies the
-state of an unrelated element, and because ID 0 terminates the
-kvmppc_gsbm_for_each() style iterators, a stray bit 0 also hides every
-other element from them.
+On Wed, Dec 02, 2026 at 01:14:00PM +0000, James Widner wrote:
+>batch_to_domain() computes a PFN run's exclusive IOVA end using
+>last_iova + 1 even though last_iova is the inclusive area end. When an
+>area ends at ULONG_MAX this wraps to zero. The first PFN run can then be
+>extended over the remaining area while later runs are submitted with a
+>zero length. On paths that accept the zero-length continuation, the map
+>succeeds with translations that do not match the pinned PFN runs.
+>
+>Teardown reads PFNs back from the domain. It may consequently put the
+>unintended page installed by the extended first run while retaining the
+>pin on the intended later page.
+>
+>Compute each run size from the remaining inclusive distance instead. Stop
+>after mapping the terminal byte so the IOVA cursor is never advanced past
+>ULONG_MAX.
+>
+>The final change passed an instrumented current-source mock-domain A/B. A
+>semantically equivalent Linux 6.12 backport passed a separate emulated
+>device-DMA A/B. One million randomized arithmetic-model cases also passed.
+>
+>This finding, its tests, this fix, and this changelog were prepared with
+>substantial assistance from language-model-based coding tools.
+>
+>Fixes: f394576eb11d ("iommufd: PFN handling for iopt_pages")
+>Cc: stable@vger.kernel.org
+>Signed-off-by: James Widner <jameswidner2@gmail.com>
+>---
+> drivers/iommu/iommufd/pages.c | 20 +++++++++++---------
+> 1 file changed, 11 insertions(+), 9 deletions(-)
+>
 
-Return -1 for an unclassified ID instead and make the users of
-kvmppc_gse_flatten_iden() cope with it:
+Reviewed-by: Samiullah Khawaja <skhawaja@google.com>
+Tested-by: Samiullah Khawaja <skhawaja@google.com>
 
- - kvmppc_gsp_insert(), kvmppc_gsbm_set() and kvmppc_gsbm_clear() warn
-   once and do nothing.
- - kvmppc_gsbm_test() warns once and returns false.
- - kvmppc_gsbm_next() warns once and ends the iteration if the previous
-   ID is unclassified.  The old "flatten(prev) + 1" form would have
-   turned -1 back into position 0, so check the result first.
- - kvmppc_gsp_lookup() returns NULL, as for an element that is absent.
-
-The guest state buffer is produced by the L0 hypervisor.  PowerVM is not
-expected to send an element that L1 cannot interpret, but other L0
-implementations exist, for example the QEMU TCG nestedv2 model, and L1
-should not depend on that.  Elements received from L0 are already
-rejected by kvmppc_gse_parse() if their ID is unclassified, so they
-never reach these helpers.  The warnings can therefore only be triggered
-by a kernel bug, such as adding a new guest state ID without a class,
-and not by the contents of a guest state buffer.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
----
- arch/powerpc/kvm/guest-state-buffer.c | 40 +++++++++++++++++++++++----
- 1 file changed, 34 insertions(+), 6 deletions(-)
-
-diff --git a/arch/powerpc/kvm/guest-state-buffer.c b/arch/powerpc/kvm/guest-state-buffer.c
-index 21466bc4741e..40966a8b5989 100644
---- a/arch/powerpc/kvm/guest-state-buffer.c
-+++ b/arch/powerpc/kvm/guest-state-buffer.c
-@@ -325,12 +325,19 @@ int kvmppc_gse_parse(struct kvmppc_gs_parser *gsp, struct kvmppc_gs_buff *gsb)
- }
- EXPORT_SYMBOL_GPL(kvmppc_gse_parse);
- 
-+/*
-+ * Returns the bitmap position of @iden, or -1 if @iden does not belong to any
-+ * guest state class. Bit 0 is a valid position (KVMPPC_GSID_BLANK) so an
-+ * unclassified ID must not be mapped onto it.
-+ */
- static inline int kvmppc_gse_flatten_iden(u16 iden)
- {
- 	int bit = 0;
- 	int class;
- 
- 	class = kvmppc_gsid_class(iden);
-+	if (class < 0)
-+		return -1;
- 
- 	if (class == KVMPPC_GS_CLASS_GUESTWIDE) {
- 		bit += iden - KVMPPC_GSE_GUESTWIDE_START;
-@@ -379,7 +386,7 @@ static inline int kvmppc_gse_flatten_iden(u16 iden)
- 		return bit;
- 	}
- 
--	return 0;
-+	return -1;
- }
- 
- static inline u16 kvmppc_gse_unflatten_iden(int bit)
-@@ -442,6 +449,8 @@ void kvmppc_gsp_insert(struct kvmppc_gs_parser *gsp, u16 iden,
- 	int i;
- 
- 	i = kvmppc_gse_flatten_iden(iden);
-+	if (WARN_ON_ONCE(i < 0))
-+		return;
- 	kvmppc_gsbm_set(&gsp->iterator, iden);
- 	gsp->gses[i] = gse;
- }
-@@ -459,6 +468,8 @@ struct kvmppc_gs_elem *kvmppc_gsp_lookup(struct kvmppc_gs_parser *gsp, u16 iden)
- 	int i;
- 
- 	i = kvmppc_gse_flatten_iden(iden);
-+	if (i < 0)
-+		return NULL;
- 	return gsp->gses[i];
- }
- EXPORT_SYMBOL_GPL(kvmppc_gsp_lookup);
-@@ -470,7 +481,11 @@ EXPORT_SYMBOL_GPL(kvmppc_gsp_lookup);
-  */
- void kvmppc_gsbm_set(struct kvmppc_gs_bitmap *gsbm, u16 iden)
- {
--	set_bit(kvmppc_gse_flatten_iden(iden), gsbm->bitmap);
-+	int bit = kvmppc_gse_flatten_iden(iden);
-+
-+	if (WARN_ON_ONCE(bit < 0))
-+		return;
-+	set_bit(bit, gsbm->bitmap);
- }
- EXPORT_SYMBOL_GPL(kvmppc_gsbm_set);
- 
-@@ -481,7 +496,11 @@ EXPORT_SYMBOL_GPL(kvmppc_gsbm_set);
-  */
- void kvmppc_gsbm_clear(struct kvmppc_gs_bitmap *gsbm, u16 iden)
- {
--	clear_bit(kvmppc_gse_flatten_iden(iden), gsbm->bitmap);
-+	int bit = kvmppc_gse_flatten_iden(iden);
-+
-+	if (WARN_ON_ONCE(bit < 0))
-+		return;
-+	clear_bit(bit, gsbm->bitmap);
- }
- EXPORT_SYMBOL_GPL(kvmppc_gsbm_clear);
- 
-@@ -492,7 +511,11 @@ EXPORT_SYMBOL_GPL(kvmppc_gsbm_clear);
-  */
- bool kvmppc_gsbm_test(struct kvmppc_gs_bitmap *gsbm, u16 iden)
- {
--	return test_bit(kvmppc_gse_flatten_iden(iden), gsbm->bitmap);
-+	int bit = kvmppc_gse_flatten_iden(iden);
-+
-+	if (WARN_ON_ONCE(bit < 0))
-+		return false;
-+	return test_bit(bit, gsbm->bitmap);
- }
- EXPORT_SYMBOL_GPL(kvmppc_gsbm_test);
- 
-@@ -503,9 +526,14 @@ EXPORT_SYMBOL_GPL(kvmppc_gsbm_test);
-  */
- u16 kvmppc_gsbm_next(struct kvmppc_gs_bitmap *gsbm, u16 prev)
- {
--	int bit, pbit;
-+	int bit, pbit = 0;
- 
--	pbit = prev ? kvmppc_gse_flatten_iden(prev) + 1 : 0;
-+	if (prev) {
-+		pbit = kvmppc_gse_flatten_iden(prev);
-+		if (WARN_ON_ONCE(pbit < 0))
-+			return 0;
-+		pbit++;
-+	}
- 	bit = find_next_bit(gsbm->bitmap, KVMPPC_GSE_IDEN_COUNT, pbit);
- 
- 	if (bit < KVMPPC_GSE_IDEN_COUNT)
--- 
-2.54.0 (Apple Git-157)
-
+Thanks,
+Sami
