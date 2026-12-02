@@ -1,95 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796205089;
-	b=zHLzZNPPiHURlDMz13nKHjC1TBkiUKlsDK9EsA/ICygCskQuZ6ZVaW98/2h/cVdUa/0s
-	 mocvdazymEMOuEZtgK1ss70OluMvIiUJEoUJx4vqKrLQCyKXznoXByHw6FI2cH68z5KBY
-	 jJ3y9mVdmtpbOdtFpaLDUVP/5hBgVB4uQ5jvQK4li4sUinr6aBv0kX/aB/NJqq0nC437Q
-	 IMjLRxO3BAj56b6ZyQPZwsMc2TFCzgViNUaPudPc/vBfzyxxv+9yN/Z3uQZkgnu8p71s/
-	 Vx2ir896f/zNSn5fY/RTZ9arYj0wEJ+QB1C4JswMlcRqjvWr0CdxChoiZmKX+h1i8WQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205089;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=EU1+YXmq7WLYaVW7AqJcaShfnUC36ibEmP3BblgLE5E=;
-	b=DTbzvm6ZIYruSAnnHjLpSzkv+jxPcXy7ZJ6XL6GfUctR3Z6uOwR4YYqqZ+LgyBAmU2cR
-	 SQkDuUJHPqWPc2265XCgXuRGsHhA7vQamAIp/2vcOCZiHMCu/pHR91tb+UTcnoS0E9bl/
-	 fggRCcvjnHlrSbNHmlEdpRd87kfNlY98ywSkm+bxv9iRhxF0wW7swWFejr3HThQKCOqQo
-	 v0yh/c7jxDZfFw0DDMj5keQyUey3wzgF8sdi69d8UqoAQAcffXsy83zAQCkO4UcE8yv/7
-	 g6PDsOeh4gEVgTZkzjnwVITM69Q9zndV+q3RSViuyFJrwMxOEsxoDjtDnnso6vW4OGg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=IcJVChi5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.52
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013052.outbound.protection.outlook.com [40.93.201.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796205392;
+	b=YRrRP4/u9LoTGzrOGYXun5ukTYJZgp//3b2hqD49jnK/w+7raJqoNur1X8u9TRRo4s3e
+	 CsQC3ZUXJIOq4SC1pCgypTlERbmPOvOn1Jn63r62tPjnfAO7mCu/EJvnY9XrhYHtb3kyo
+	 KK0DXHY1zOQ5Rx16aTgrFRcKVjzvBu05EApIalVRvaRIqbE5D1jsyuyK/8kqhlHDn6JkH
+	 C6/VPrIiUrTuMaHyx+VaTpdvgHMAQP3hK46PqixwMGTvGQdQ+hCdT50Uw/bXNgW9p4gmT
+	 tpVWIQSwKRkZtylceXlMIirOHg9jPbSNfLflX3FZtlhUzODLcA63+9x0Edh2df1PInA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205392;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=94HNsxao765YlKxdyt+hwTtQtJFuEIKsZjyFKzyqEqs=;
+	b=nBnJKcvEVzu2hwJ8PvYpjbHu1FYzXR3W9nQsFY5kwAWE6ZU7M956oHbqarK9spSEEPZ5
+	 yPF4V31/ca/DhCiebTqrHYUcStY/cjDbBU+3Gm/wZ0HWYgCrpX+s0ZNGt22eznO8nV1c5
+	 D0/xdwf/M5f3Os2obrlvu0ZidZj7pj0F2/m76i88Aiuj9X7P4P6gGpwn1eVb2zfsV37s1
+	 t2BhW0EKojWm6RynKKRrCFek2258Fj2iBaaxKeJSdwF0Xt7uEYuhCVstxelKRXN0Zklwc
+	 RWbKKkWbio5DJGEzBE4MTtJgaObSZcWIl9KXxbwngyv4npK8hp3oUVIKKzPAUzLKOoQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kX9AcTa+;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A844606A31A;
-	Wed,  2 Dec 2026 09:51:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A844606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72282606A32D
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 09:56:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72282606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=IcJVChi5
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fHlB45YE+Dv4O37IA+JTQScO7BgslwG4VLwbH7wdx+CvhfnI8XdHRHWZQu9cRDH2qk1zADyO6K+vtQSDfR5TA0GHQNHMIcAcI1A6ZUUMEhhMDiw8EXt6D2CTOG4AvL0OpXVAHdyhKe/hqXvCR34F0fYbB7h/rthRWwTgHB1Gph6L1RGzGDK11vNR86ugbc6DZG/pBaBkZ3w1UwmjMpVvnqqmbth7CFuCK8iOdFuoXyrVYrdRvikSdXi894b+M57XBblyM2iNhxGGsKsVyRKwc5BRM7vBrUsntp2/+4YwzRaVUnpeWAkJmEYfOfKMF5OUEAkMDPAIdBZQ1zbyS2UyLA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EU1+YXmq7WLYaVW7AqJcaShfnUC36ibEmP3BblgLE5E=;
- b=uQ0IRNb8rERcL1J/2mwHZbHXdKP5JV2tmmsKLLUXWZmL2/c4tQcMyZnO8rIWt9gIYCXaP1lLbMEgRVppkGvzVLbljJ25Rjt5zsCm9yu38iUnmD67OKs45ed6rpVIWt2A57sTDo/vDsGrNf0weq59EPVukS4N2mrsaoco5svZHYhtNtsIOF5S9cGLxE5ClxDKn7xouxJMNrzMdZqcA1TKtUqzbfcMiE1hQtowuBtbq398G6Sgox6kO1fP7XczwF0h4tAERiVKs8kX1xjhXZXJX2g8/Imb0aaQlyLJX+cmdNOmi2eAADFP2/MjarhAxJNQX+F7DXmSoj+523p2vBkPSg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EU1+YXmq7WLYaVW7AqJcaShfnUC36ibEmP3BblgLE5E=;
- b=IcJVChi5yGGB92uNuY9AmS39rRsH3gNV9Tk+qyyR/JkZiE27gcp/3LVJHxaLIMJdjv9dIbIGQ8wl8nxJmcjt/G3zetLMJCkRYBw8elGQiXd3l/+0+qoSkqZ5B2fUlNwS5KuSSlKaqGH05019oRE3uWcJqGFRBs8yMzuSEZE3Vtk=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL4PR12MB9505.namprd12.prod.outlook.com (2603:10b6:208:591::16)
- by IA1PR12MB7734.namprd12.prod.outlook.com (2603:10b6:208:422::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 09:51:26 +0000
-Received: from BL4PR12MB9505.namprd12.prod.outlook.com
- ([fe80::73aa:eb8c:a86b:5a83]) by BL4PR12MB9505.namprd12.prod.outlook.com
- ([fe80::73aa:eb8c:a86b:5a83%5]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
- 09:51:26 +0000
-Message-ID: <71491afc-3ddc-45c1-b557-e6dd26d40f9e@amd.com>
-Date: Wed, 2 Dec 2026 15:21:19 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu/amd: Skip the southbridge IOAPIC PCI class check in
- guests
-To: Wei Wang <wei.w.wang@hotmail.com>, joro@8bytes.org,
- suravee.suthikulpanit@amd.com, will@kernel.org, robin.murphy@arm.com,
- artem.anisimov.255@gmail.com
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <JH0PR01MB5779C0E82E9178AFBBDD11D0DC4D2@JH0PR01MB5779.apcprd01.prod.exchangelabs.com>
-Content-Language: en-US
-From: Vasant Hegde <vasant.hegde@amd.com>
-In-Reply-To: <JH0PR01MB5779C0E82E9178AFBBDD11D0DC4D2@JH0PR01MB5779.apcprd01.prod.exchangelabs.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MA0PR01CA0060.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:a01:ac::14) To BL4PR12MB9505.namprd12.prod.outlook.com
- (2603:10b6:208:591::16)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kX9AcTa+
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386c34f07ecso1279262eec.3
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 01:56:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796205391; x=1796810191; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=94HNsxao765YlKxdyt+hwTtQtJFuEIKsZjyFKzyqEqs=;
+        b=kX9AcTa+qrLuXZ5mKa94KCyq9GsStkQSjl1PJ8A4WCu3a+K6BUVTdmTY0D2CXO0EDK
+         KDuteKfm06dR5ii7q4EsDXsXUWOXmxSDDe61ZZzDrdgdAeXO5q46Cptrw4zYV+XtYRjJ
+         eDeAmw/cB/o607weHjghsF6eC7FCPN0uG9yiD0N4GTzarXUISUPgbz5zcX6BjOcfeZfV
+         fmy0tMZztSE0l0O6jJwzERLXvZVlO/NMXs+28rEYOmQWvF22S5ylQfJFQuIVwwIJTFjJ
+         2shzb5o6l+QOFQLRifDT+e7xH1AwDp7rxkz6mAKC2XZkmfMZWP/vyY1JyS0Jmo+vAGR+
+         UE2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796205391; x=1796810191;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=94HNsxao765YlKxdyt+hwTtQtJFuEIKsZjyFKzyqEqs=;
+        b=fMLhksW1mi/eW6AgyYk2GMgbskCxvY2yJC2DMXYjQOcIEp3ypapXTmti35m0AeGgF+
+         EM+FC5Ov097Emqsk8pSHfHHKnQIH/vj8SzyrZS0OCE0jT07AKUgXm2ZKXdjOnzpeRj9O
+         qYOzYUbNZTry8BMWrfXodX6Zhv3uebQ2RXhj79Z4F5MxLVLld24G8phmB5MMpliD/u/R
+         aBhw5SA+lKON9AZ7zVs+njojex8K9USG0DR74zybd2EvMuj/PzN3E/K/tjmt/TjOCOX5
+         dLhRKIPjXsSq8dwgOIwzzsnhlTScOMOJ3ySwMqxIkK8JIr/LTJo00cPTswlKcNLmyhLT
+         B3xA==
+X-Forwarded-Encrypted: i=1; AL+hErHk8ctkSaj8hSdURwqiUPbI6K6+RWjjFqhDztIcb9YTC2IOP4rXvT4Qb6Xzj627fBJG8oEg2ow=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+LxW1syCKRjYCUe4WF5w2e7YT1oaqsJd62w+7DoGFDZsXyOHsG
+	KhQ1CLdVkt+9rfoA4/zsCIm98QVB4QI9UXluwysUxpNM6I4qXBPrAKt8
+X-Gm-Gg: AZFdTZcd70EF7WbdEwRxTzjF9DR2fyjypgOoidh3QObxAuw6gzGq1BCFrJBsGhsxp42
+	I//VMO+DW2RKwssP5IlEr2Q/tqUrzP4tq9wzqFRsdhpCqSeUJrnXsq+z1Lp2WAUXRdwlEL/jqTG
+	060ruqY9dmi2wA6AhWuYJVJ/6zsFou+xH1ZOl5Uu+64tNIn2Ztshbl0Oevyk71tSfuEhdaa3Z6z
+	Icdqdcn2BuOnZQ4QpW9S8D6U5BOA4lbFoC4HVoLcBiGx+tObQvaVF+tYXa/G+TQHFUKS8qLo7UY
+	g+ec9UQk76yEeS2PkBP/ocNQ3aeGsG3876OiOB1XvYAQT9J0zIiiybQPkoGSLu8eXVQwzw/J5Ch
+	IpH15KR0PE/8LCHPQCCTPfojHXjezIdlA8baCuakYrx0OLiX70Hd9c5qHAlk4r3J2VDgQ8K19Hz
+	G6qSLHfbWF8NgWbEOxXz2ejVp8mSwHicAPhQTtqJeydKcedANxVOPHdaupPKsi5E7Fg2c7iVzL2
+	9Kwcz4BB0PcdkWia9auLX0sb2NWnf4FwWrBVKgFfZdM53D2rhjLCsV1JUeOTpTdNa546j/3BZeG
+	abOg59bTzAxQCz0l7DxDcfhaUTnRw4HEcs8s30uLj4T1/UCypSjTPBjsrgj/LEIgx3Jldg==
+X-Received: by 2002:a05:693c:26cb:b0:381:6297:8f99 with SMTP id 5a478bee46e88-3856e748babmr59947242eec.2.1796205391416;
+        Wed, 02 Dec 2026 01:56:31 -0800 (PST)
+Received: from [192.168.1.206] (2607-8700-5500-a805-0000-0000-0000-0002.16clouds.com. [2607:8700:5500:a805::2])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm130803813eec.21.2026.12.02.01.56.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 01:56:30 -0800 (PST)
+Message-ID: <c15ccd98-78b1-4bf3-a9e9-f8bd00935088@gmail.com>
+Date: Wed, 2 Dec 2026 17:56:14 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,95 +90,309 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL4PR12MB9505:EE_|IA1PR12MB7734:EE_
-X-MS-Office365-Filtering-Correlation-Id: f5fd1d81-4c22-48b6-5e64-08df5059d4ce
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|10067099003|56012099006|261028144727099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	OXg5WgYikHmjykRTUVpfHVhZyAAlYJk7lxle4nwZ057Ewg9tR/6HW3mv9buAOMN111ArRVstr/yZ1CumxKENzdDy7kgn2WWMP90LLvR4NQWQwiI8Rg9z0xckoJU6FvzU+hm64MkcoEBr+4hqs/bThPgPzB/N21DfXu2HOnRA7rxzBycDY1sHJBdbhtpRl+RKktCtehmx/cR0y/rW/xGh72fyA0mqyTJa4owfRDSSd9tjoPtfYim5VVAff+Ve4gGG+H+IRO2/cyZ88qyLcP9LuKRece0T2IMe+ahROzsoIjoi0Uzkul6VnmGjcwR2WgHyoLb6aAAQx45hPfjnvn0agcz4F+bH1gugWiudgwCNojt6WS+/WEEPm7krM8Ut0hUrG8n0dFPrQzPj3DQnIp7pRpAE0DrgflDV0fHsr+3yoyXoJyvy0pRxoKyahBqvxWVZJVb6LN9vrElLjGp7e1SWjkWJMpmwoaxtdNRLBYQnDC96pYJQfekMdfT5PsvkQqPosUtg8gN+DH6letynAlEkt7AzoNWInEtCsSgDrwd77NyAxYezHnnnzAQ4I+MYEl9XqbVbFLOGwaMbzUME7lluyoTPoZZ2zQWyx70WRrsZIvQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL4PR12MB9505.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?eUlWOHo0VGhnaFUrU2drdWt1VXc3cTdKL1MwUDZRQUl6dnhnL05UNXEzZlAw?=
- =?utf-8?B?NWdESmxKUWJmWllVNWM0c1hHbVlWYkEyL2M3R3FQNzE4Um1aekFmekRFV3Nn?=
- =?utf-8?B?NXo5MUlBN0F4bHdIamJTWG1YSE54VHZ0dUlGZ1diT1BZWVlZRWNnNVcxcjN0?=
- =?utf-8?B?UlZwcU9wT3B1bGJmZUNWM21GRkhJbUxIOTBNQzJicU0zbDhDekdLcFlpN1RF?=
- =?utf-8?B?Y0tjaVl2dk9seUplbnYyZ1ZLL3VzT0tCYU5XZk1VREY3VkZaL21GNk9VQVdP?=
- =?utf-8?B?LzV6Q0pTZ25rUkN4M3M4cVduczdpNDdoVklzeTRXaEpCZndjVm5MK1A0NWkz?=
- =?utf-8?B?RkRvWDNhRXJ5STRmN2lobFQrZG96VEthNXU2WGpxSTN0d2YyZHphQ1NMdURm?=
- =?utf-8?B?NFFsYytYUEttRFY3bWl2MVA5OWtqbDZDdUdEcHE5ZEpacEw0L3BHaWZPN3hr?=
- =?utf-8?B?a0V3MXo2d1JBMzRORGFLRWdUTVBHcXFQUHJLalh1K3ZoZzVvUGx3NmNoS0RU?=
- =?utf-8?B?MTV4UnBMU0doek1JeFl3dGNQa2hYVXBRbVl2VU9SczRCVWdLOWt3b1U5eUJI?=
- =?utf-8?B?WDJuOFVPSS8vLy84VFRVVTRFUGVmaS9kQmZ6bDg2SnF4TlZEbDM1cXg2MG5R?=
- =?utf-8?B?NXpGWEhKRllhTnpYQ3ltTkIxd2luWlN0T0kyZUtmUVp6TStJQjhXVlF1SFBl?=
- =?utf-8?B?WnE2SldZREpNVWc0ekxRZkZMZEMwV3hzUVhqaEoxQ1RwV2hxL09QbWFvN2NM?=
- =?utf-8?B?djN5azVENXRwQUlRMUtleWtwTVh2Wlk4NWRzV2E2cklEdU92bDJGM0swZjRG?=
- =?utf-8?B?V2xlc01RZnhZMjZPZzgvcHlXazM2S1lLaEJyMytiTUl3QmcwcTVzTTY0ODk5?=
- =?utf-8?B?NmNmSXpOWERZLzFkeEoxUDAzVVJjTENGVUJSci95OENMUWljQUVUaXZnbE5T?=
- =?utf-8?B?T1hSMURUbFBsTk9hRDltbVc3TENPbGk1d2ZSNmFmNVhUSHlWZVV4Y25waUtp?=
- =?utf-8?B?R1VwdCtFTXF0MkU3RXhCb3pXUk9DWW9HeXN3WllOSFhITDVYN1Y4OEVIUXM4?=
- =?utf-8?B?UUpMZytQcGg4L20rbzEwakZOalZUVG4zYkJ0UjhTKzJsSWhmU2pKNXNoTTRz?=
- =?utf-8?B?KzljMytaZ3ZmbmtYNksyQVUzeGJUUDEyZWcxcFF6cG13NVNxV0R3UlF2YTlQ?=
- =?utf-8?B?R3puRmxLTHM1TXJ6TVdXOFd2cXp6Q1lkaWNKZjV0WXJKUEtKcUJTcnBqNi9Q?=
- =?utf-8?B?VC9Dai9ON2NGTlkzU0phcnkyOWZrVmNlVU5XTFp0bFBTcmk3TmFMWlBzUmNk?=
- =?utf-8?B?UmdSbk9zM2creVd1VzhzUzdDVk9xUEhidHJBZjlycGVhNllUdlgyU2JxekJl?=
- =?utf-8?B?NUJsQ3VlS0V3ejZTNVlINndMc1B1OEgzVHhLSXJwRm9aZFZRWGpiVWhzRm0w?=
- =?utf-8?B?M1R3QlNjVEYvNnpBOS9DWXEwa05ZMkVjWmV0NmlOMFoyaVovc2E0cnM3c1Z4?=
- =?utf-8?B?KzE2alNtV2JOUXhqS0NWOHVSLy81TnVnRXpPcmo3SmswUEptWmxIWDJ4NXlC?=
- =?utf-8?B?c2sxWDl3NjZSUmtHci9uOGFzMUx6Q0RJVGwzNDBJdTJocHk1bklDYkxQc3lC?=
- =?utf-8?B?TXBjeUE2L1hSeHJVTHBEb1BDT0ZPYU01cTJ0b0xUaEp3TVE5QVB0d2tJNXFt?=
- =?utf-8?B?R25Nb2NOc3ArWDBuRkx5bHhCV3pCT0tGTFNQNm42R3h5K05kdlZwd1ZUbWxS?=
- =?utf-8?B?RW8yVlZVejc0LzMrSTIydGRNQlkrYjdrSjNKYnRpNEJQY2pnRFBEcVRLZG56?=
- =?utf-8?B?MjZlMkVoaDdEU2preWVYbmUrTDZIUHlyOUhpUVZOemJRYXhheFV4N2k4Ui9O?=
- =?utf-8?B?VUdFTVNQb0lpSVl4WlV5U3pJL29BWVhSb01rdlBuS3NjN0Fpek5taGZ2b2Qw?=
- =?utf-8?B?a0tvamhNY3FkRnUyR242aWVwNTdTbFVObjkreGZYaTFrTTRuR0xCU0ZpL2s5?=
- =?utf-8?B?TkVKeXNvR1ZMZzlmY2krVGNtYTR2UzZaTmd4WGQwb2JtVk1PMFNKcVg3YVhK?=
- =?utf-8?B?NnhoMCs2dmNHWmRpRWpjTGEvVnFlNmVOM0Jxek1MNVdtZm1rR21VUWJqTVhU?=
- =?utf-8?B?NGlBVVdGRDZFMUZjQ1d4RVpWZUVUYy80WmllYW5OdEUzNnFKVFVZTkZXU1dr?=
- =?utf-8?B?VjcxRlN0cXc0TFcxalJ4ZHhHNkRrTU5BT29qczRRUEptQ3hnZkZSK1lOeEhM?=
- =?utf-8?B?d2hDVXowbzMvZVpMV1hqbk1OS1FTTmxPdjNKZ25SMkFqQmVDQmlrZWJSWks4?=
- =?utf-8?B?b21LSkVDZm1tMmxYM1ZwN0pYb3BDUW1SQ3BxRGtwNXczSTFkcTExZz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f5fd1d81-4c22-48b6-5e64-08df5059d4ce
-X-MS-Exchange-CrossTenant-AuthSource: BL4PR12MB9505.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:51:26.3602
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: tLoH+l6qKjC6+8f0svtzhQ7CMpLP235oYIe0aP0DvyvCOAyPIjlfmWXST5N7E+uBhzyyVO7tDYrTlxDPd8IAdw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB7734
+User-Agent: Mozilla Thunderbird
+From: Frank Zhang <rmxpzlb@gmail.com>
+Subject: Re: [PATCH v7] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks
+ with PHY enable/disable
+To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+ hjc@rock-chips.com, heiko@sntech.de, andyshrk@163.com,
+ andrzej.hajda@intel.com, neil.armstrong@linaro.org, rfoss@kernel.org,
+ Laurent.pinchart@ideasonboard.com, jonas@kwiboo.se,
+ jernej.skrabec@gmail.com, luca.ceresoli@bootlin.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch, royalnet026@gmail.com, me@timsurber.de
+Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261112101155.47777-1-rmxpzlb@gmail.com>
+ <93924e13-117a-4ba9-b243-42ae79e86c1d@collabora.com>
+Content-Language: en-US
+In-Reply-To: <93924e13-117a-4ba9-b243-42ae79e86c1d@collabora.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+Hi Cristian,
+Thanks for your comments.
 
-
-On 12/1/2026 1:23 PM, Wei Wang wrote:
-> Linux 7.3 hangs during boot in a VMware ESXi 7.0U3 guest with the virtual
-> IOMMU enabled. IVRS reports 00:14.0 as the source ID for the southbridge
-> IOAPIC, but reading the PCI class at that address returns 0xffff. The PCI
-> class check therefore rejects a valid mapping, causing Linux to disable
-> interrupt remapping.
+On 12/1/26 10:17, Cristian Ciocaltea wrote:
+> Hi Frank,
 > 
-> On bare metal, the PCI class provides a sanity check that the source ID
-> corresponds to a southbridge function. In a VM, the VMM typically supplies
-> both the IVRS mapping and the source ID used by the emulated IOAPIC. That
-> ID need not correspond to a guest-visible PCI function.
+> On 11/12/26 12:11 PM, Frank Zhang wrote:
+>> The following panic was observed during system reboot, it can also be
+>> triggered by the following sequences:
+>>
+>> - Disable the HDMI drm display, open and close the HDMI PCM device.
+>> - Enable the HDMI drm display and start audio stream on the HDMI PCM
+>>    device, then switch the HDMI drm display to disable, stop and close
+>>    audio stream.
 > 
-> Skip the PCI class check when the CPU advertises a hypervisor. The driver
-> still requires a source-ID mapping for each IOAPIC. With the check skipped,
-> the guest boots with interrupt remapping enabled.
+> [...]
 > 
-> Fixes: 16f52863b2ec ("iommu/amd: Dynamically verify Southbridge IOAPIC via PCI config space")
-> Reported-by: Artem Anisimov <artem.anisimov.255@gmail.com>
-> Closes: https://lore.kernel.org/r/d5646630-9f56-4b29-b0e5-56f5052f9f75@gmail.com
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wei Wang <wei.w.wang@hotmail.com>
+>> --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+>> +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+>> @@ -76,6 +76,8 @@ struct dw_hdmi_qp {
+>>   	struct {
+>>   		const struct dw_hdmi_qp_phy_ops *ops;
+>>   		void *data;
+>> +		struct mutex lock;
+>> +		bool enabled;
+>>   	} phy;
+> 
+> I agree the audio callbacks need to be serialized against the atomic
+> enable/disable paths, but I don't think we need a new mutex, nor a new flag.
+> struct dw_hdmi_qp already provides hdmi->mutex (currently guards curr_conn), and
+> could be extended to also guard tmds_char_rate.
+> 
+> The thing is that tmds_char_rate should act as an indicator for the PHY being up
+> in HDMI mode, which is the only case where audio matters (in DVI mode the DRM
+> audio helpers bail out early anyway).
+> 
+> Hence, I'd suggest something like this (untested):
+> 
+> - in dw_hdmi_qp_bridge_atomic_enable()
+> 
+>      hdmi->phy.ops->init(hdmi, hdmi->phy.data);
+>      [...]
+>      drm_connector_get(connector);
+> 
+>      scoped_guard(mutex, &hdmi->mutex) {
+>          hdmi->curr_conn = connector;
+>          hdmi->tmds_char_rate = op_mode ? 0 : conn_state->hdmi.tmds_char_rate;
+>      }
+>      [...]
+>      drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
+> 
+> - in dw_hdmi_qp_bridge_atomic_disable()
+> 
+>      scoped_guard(mutex, &hdmi->mutex) {
+>              if (hdmi->curr_conn) {
+>                      drm_connector_put(hdmi->curr_conn);
+>                      hdmi->curr_conn = NULL;
+>              }
+>              hdmi->tmds_char_rate = 0;
+>      }
+>      [...]
+>      hdmi->phy.ops->disable(hdmi, hdmi->phy.data);
+> 
+> - in audio/infoframe callbacks simply check tmds_char_rate with hdmi->mutex held
+>    around the register accesses.
+> 
 
-Applied. Thanks!
+Reusing `tmds_char_rate` as phy indicator is reasonable, I will remove 
+`phy.enabled` in the next version.
 
--Vasant
+Regarding `hdmi->mutex`, this mutex is not only used in atomic 
+enable/disable, but also used in dw_hdmi_qp_hpd_notify(). Although the 
+lock scope is very small, it still introduces lock condition for audio 
+callbacks, or am I missing something?
+
+To keep the lock scope cleaner, we can use a dedicated mutex (e.g., 
+`hdmi->audio_mutex`) for tmds_char_rate. Does this sound reasonable to you?
+
+>>   	unsigned long ref_clk_rate;
+>> @@ -262,6 +264,10 @@ static int dw_hdmi_qp_audio_enable(struct drm_bridge *bridge,
+>>   {
+>>   	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
+>>   
+>> +	guard(mutex)(&hdmi->phy.lock);
+>> +	if (!hdmi->phy.enabled)
+>> +		return -EOPNOTSUPP;
+> 
+> This is a functional change, as opening the PCM device now fails while the
+> display is disabled.  Commit 247695b19afc ("drm/bridge: dw-hdmi-qp: Return
+> -EOPNOTSUPP in HDMI audio functions") should already handle this, so please
+> rebase.
+> 
+
+This commit(247695b19afc) is on branch: drm-misc-next, right? I will 
+rebase onto this branch in the next version.
+
+>> +
+>>   	if (hdmi->tmds_char_rate)
+>>   		dw_hdmi_qp_mod(hdmi, 0, AVP_DATAPATH_PACKET_AUDIO_SWDISABLE, GLOBAL_SWDISABLE);
+>>   
+>> @@ -275,13 +281,23 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
+>>   {
+>>   	struct dw_hdmi_qp *hdmi = dw_hdmi_qp_from_bridge(bridge);
+>>   	bool ref2stream = false;
+>> +	int ret = 0;
+>> +
+>> +	mutex_lock(&hdmi->phy.lock);
+>> +	if (!hdmi->phy.enabled) {
+>> +		ret = -EOPNOTSUPP;
+>> +		goto err_res;
+>> +	}
+>>   
+>> -	if (!hdmi->tmds_char_rate)
+>> -		return -ENODEV;
+>> +	if (!hdmi->tmds_char_rate) {
+>> +		ret = -ENODEV;
+>> +		goto err_res;
+>> +	}
+>>   
+>>   	if (fmt->bit_clk_provider | fmt->frame_clk_provider) {
+>>   		dev_err(hdmi->dev, "unsupported clock settings\n");
+>> -		return -EINVAL;
+>> +		ret = -EINVAL;
+>> +		goto err_res;
+>>   	}
+>>   
+>>   	if (fmt->bit_fmt == SNDRV_PCM_FORMAT_IEC958_SUBFRAME_LE)
+>> @@ -290,9 +306,13 @@ static int dw_hdmi_qp_audio_prepare(struct drm_bridge *bridge,
+>>   	dw_hdmi_qp_set_audio_interface(hdmi, fmt, hparms);
+>>   	dw_hdmi_qp_set_sample_rate(hdmi, hdmi->tmds_char_rate, hparms->sample_rate);
+>>   	dw_hdmi_qp_set_channel_status(hdmi, hparms->iec.status, ref2stream);
+>> -	drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
+>> +	mutex_unlock(&hdmi->phy.lock);
+>>   
+>> -	return 0;
+>> +	return drm_atomic_helper_connector_hdmi_update_audio_infoframe(connector, &hparms->cea);
+>> +
+>> +err_res:
+>> +	mutex_unlock(&hdmi->phy.lock);
+>> +	return ret;
+>>   }
+>>   
+>>   static void dw_hdmi_qp_audio_disable_regs(struct dw_hdmi_qp *hdmi)
+>> @@ -321,6 +341,10 @@ static void dw_hdmi_qp_audio_disable(struct drm_bridge *bridge,
+>>   
+>>   	drm_atomic_helper_connector_hdmi_clear_audio_infoframe(connector);
+>>   
+>> +	guard(mutex)(&hdmi->phy.lock);
+>> +	if (!hdmi->phy.enabled)
+>> +		return;
+>> +
+>>   	if (hdmi->tmds_char_rate)
+>>   		dw_hdmi_qp_audio_disable_regs(hdmi);
+>>   }
+>> @@ -551,6 +575,7 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
+>>   	if (WARN_ON(!conn_state))
+>>   		return;
+>>   
+>> +	mutex_lock(&hdmi->phy.lock);
+> 
+> This is not quite right as it keeps the lock held across
+> drm_connector_hdmi_enable_scrambling() - which involves SCDC I2C transfers - and
+> PHY init.  Similarly, atomic_disable() holds it across
+> drm_connector_hdmi_disable_scrambling(), which may call
+> cancel_delayed_work_sync().  Only the state update needs to happen under the
+> lock.
+> 
+
+Thanks for the suggestion, I will reduce lock scope in the next version.
+
+>>   	if (connector->display_info.is_hdmi) {
+>>   		op_mode = 0;
+>>   		hdmi->tmds_char_rate = conn_state->hdmi.tmds_char_rate;
+>> @@ -572,10 +597,25 @@ static void dw_hdmi_qp_bridge_atomic_enable(struct drm_bridge *bridge,
+>>   	scoped_guard(mutex, &hdmi->mutex)
+>>   		hdmi->curr_conn = connector;
+>>   
+>> -	hdmi->phy.ops->init(hdmi, hdmi->phy.data);
+>> +	ret = hdmi->phy.ops->init(hdmi, hdmi->phy.data);
+>> +	if (unlikely(ret)) {
+> 
+> This is unrelated to the audio issue, and also incomplete, as scrambling and the
+> SCDC monitoring work are left enabled on the failure path.
+> 
+
+Indeed this unlikely failure isn't critical, we can remove the change 
+until the PHY driver actually has failures to handle.
+
+>> +		dev_err(hdmi->dev, "failed to initialize PHY: %d\n", ret);
+>> +		scoped_guard(mutex, &hdmi->mutex) {
+>> +			drm_connector_put(hdmi->curr_conn);
+>> +			hdmi->curr_conn = NULL;
+>> +		}
+>> +
+>> +		hdmi->phy.enabled = false;
+>> +		hdmi->tmds_char_rate = 0;
+>> +
+>> +		mutex_unlock(&hdmi->phy.lock);
+>> +		return;
+>> +	}
+>> +	hdmi->phy.enabled = true;
+>>   
+>>   	dw_hdmi_qp_mod(hdmi, HDCP2_BYPASS, HDCP2_BYPASS, HDCP2LOGIC_CONFIG0);
+>>   	dw_hdmi_qp_mod(hdmi, op_mode, OPMODE_DVI, LINK_CONFIG0);
+>> +	mutex_unlock(&hdmi->phy.lock);
+>>   
+>>   	drm_atomic_helper_connector_hdmi_update_infoframes(connector, state);
+>>   }
+>> @@ -593,12 +633,14 @@ static void dw_hdmi_qp_bridge_atomic_disable(struct drm_bridge *bridge,
+>>   		}
+>>   	}
+>>   
+>> +	guard(mutex)(&hdmi->phy.lock);
+>>   	hdmi->tmds_char_rate = 0;
+>>   
+>>   	connector = drm_atomic_get_old_connector_for_encoder(state, bridge->encoder);
+>>   	drm_connector_hdmi_disable_scrambling(connector);
+>>   
+>>   	hdmi->phy.ops->disable(hdmi, hdmi->phy.data);
+>> +	hdmi->phy.enabled = false;
+>>   }
+>>   
+>>   static enum drm_connector_status
+>> @@ -689,10 +731,8 @@ static int dw_hdmi_qp_bridge_clear_spd_infoframe(struct drm_bridge *bridge)
+>>   	return 0;
+>>   }
+>>   
+>> -static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
+>> +static int dw_hdmi_qp_clear_audio_infoframe_regs(struct dw_hdmi_qp *hdmi)
+>>   {
+>> -	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+>> -
+>>   	dw_hdmi_qp_mod(hdmi, 0,
+>>   		       PKTSCHED_ACR_TX_EN |
+>>   		       PKTSCHED_AUDS_TX_EN |
+>> @@ -702,6 +742,17 @@ static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
+>>   	return 0;
+>>   }
+>>   
+>> +static int dw_hdmi_qp_bridge_clear_audio_infoframe(struct drm_bridge *bridge)
+>> +{
+>> +	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+>> +
+>> +	guard(mutex)(&hdmi->phy.lock);
+>> +	if (!hdmi->phy.enabled)
+>> +		return 0;
+>> +
+>> +	return dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
+>> +}
+>> +
+>>   static void dw_hdmi_qp_write_pkt(struct dw_hdmi_qp *hdmi, const u8 *buffer,
+>>   				 size_t start, size_t len, unsigned int reg)
+>>   {
+>> @@ -796,7 +847,11 @@ static int dw_hdmi_qp_bridge_write_audio_infoframe(struct drm_bridge *bridge,
+>>   {
+>>   	struct dw_hdmi_qp *hdmi = bridge->driver_private;
+>>   
+>> -	dw_hdmi_qp_bridge_clear_audio_infoframe(bridge);
+>> +	guard(mutex)(&hdmi->phy.lock);
+>> +	if (!hdmi->phy.enabled)
+>> +		return -EOPNOTSUPP;
+>> +
+>> +	dw_hdmi_qp_clear_audio_infoframe_regs(hdmi);
+>>   
+>>   	/*
+>>   	 * AUDI_CONTENTS0: { RSV, HB2, HB1, RSV }
+>> @@ -1129,6 +1184,8 @@ struct dw_hdmi_qp *dw_hdmi_qp_bind(struct platform_device *pdev,
+>>   
+>>   	hdmi->phy.ops = plat_data->phy_ops;
+>>   	hdmi->phy.data = plat_data->phy_data;
+>> +	hdmi->phy.enabled = false;
+> 
+> The explicit false assignment is redundant, as the struct is zero-allocated.
+> 
+>> +	mutex_init(&hdmi->phy.lock);
+> 
+> Please use devm_mutex_init() and check its return value, if we really need a new
+> mutex here.
+> 
+> Cristian
+Thanks for the suggestion, I will modify it if the decision is adding a 
+new mutex in the next version.
+
+Best regards,
+Frank Zhang
 
