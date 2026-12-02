@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207893;
-	b=P4/HfCjdsajUZ8cblrM48b5/OM4PhAqu3TacH/ri6Pej47tNPCKpJL5EDXPbAc1zSiTu
-	 R4kZfULm1pjWc7x8WEB0arWUAK66gXMhNf0ufAYY90EVc6gSUQOXEFcUMhTQL3yapbNhc
-	 2cE8GWdHnTptcB9C1tC8SoCa4NWMSmRabwyU9IAwH4DUbBFpzeHj6ChAWmF3+GacGeten
-	 wJ1+8rAdU3CjKTJT17VmP6wCZMlNTcwhAL38As664iGEAEN8CbQyHxwyZ873Ow5Q85j1E
-	 BDRbkmDTgRN15CVA4YN5Ui2R35FTELdy0aWiI8f+hNqqhCECxJy6IEM9GI//AJpqyPA==
+	t=1796207941;
+	b=ti+c85vt+yB+MPWSdHcG8gkeZR7wOU9Ip0Jrp2G/45PShjrxaY58K58uSqanJEgwhOlK
+	 uJyyHEuI8Y3mAnXsNme17xuhXP1JtJ/4MBc9ZITTs+QugUYUE/9cOaHOdoVcBvNRfiB46
+	 yGiU2C8zVr1lQ9lrJtVWpb6SX0DDGUrxuF/vwYa9NSCsnKUNuv0Snc0NgUjizIwDsgN0s
+	 oWmkDCXZk8bDHPcUOJ2BogmeyN9S8Vs3TT5ZqwEWfZfI4o/ah6Lbf1Lq+azHaE7E1hJ9w
+	 wSCFcdrVn3yDJzaCPKiZ87SZDipXVuCV4u0K8TYNNdnaM0uxV1R2se+nTqvUqAcvH7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207941;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=cvA4QqCTcJedSks+DCu8/b4sFamo78I1TSlghgFsL9E=;
-	b=H/B9+EzANUttg7KKD4+AMC7nlxoW61S9cZhQuL3PovWBaca36/132vRWVguANabhOy2i
-	 K6WnjqeiVyMZ4ZAhy4yZAO09PSfYZ4aeKRgv0R265v2gMjAo3OoFFaLH737bLMAOCzl56
-	 2O0nmiY7jTSY9W7qax2AV5INVCgQZ9i0j+Qwc/I7fzCr1ylchzn2nIoWD06J16dcJ9RWa
-	 sFXepf78vsBn+/SHafknNa0VEZdwe6lRslX2Az0L5ArduqlcDXY8GvgVWJoWBe+qLCP9R
-	 M/Lrh1miZZ2n6uHa0xnFl1olwpvi9iKN5tMwQqTqUBeEdMcq4+rR8BW8D9vX+ACpiFg==
+	bh=xMbqETS4fscA+6/tC3HrzO1T42tgBypoSlronNmTUz8=;
+	b=OS++SdNROiTDW/1ifvspTiTycII3DGiyH5gAmX9TB1cNbglAq+RdElw5mFOQRWCp+RBF
+	 rGCWGs8CMBBBiRry20y2Qt8Z0msxbzeZK1RlqjW8fenU45vQXpeX2hUkwUdYB6DEWpEEz
+	 ua8zgdmMcVyV9vRw4TwVxoNWscPJ+kQ/GQgsizHKilIyiONn4hulakMl+k/GALWzvJuKx
+	 w1d1bSAdQJ4dcb/W1Snkej/QQVQoBLEblkwNWAkNsd9GBzFmqrp1Z95syNN58EGNK2iBc
+	 x3NQt3AVWourK+Lw2hMC/G1TkxMJUQbKYB8iIJpvJ9eU4jGCmIu3xgBT+nUOJOfHtjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2XA+K2+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STn1f84P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB61606A68C;
-	Wed,  2 Dec 2026 10:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C851606A327;
+	Wed,  2 Dec 2026 10:39:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2XA+K2+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6202D1F0089A;
-	Wed,  2 Dec 2026 10:38:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STn1f84P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 760331F00A15;
+	Wed,  2 Dec 2026 10:38:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796207892;
-	bh=cvA4QqCTcJedSks+DCu8/b4sFamo78I1TSlghgFsL9E=;
+	s=k20260515; t=1796207940;
+	bh=xMbqETS4fscA+6/tC3HrzO1T42tgBypoSlronNmTUz8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=g2XA+K2+41dWZrjNWlnWmUcIj0TBggEuviWW6/8eRPk/jr+iR7ZaHkBeagJTeSrQp
-	 /yBpyRkIahuU+zl9d3kpKZrE9Fn91GW1IeGp2vTw1ZGg/OS06SHXKlkpgX5vs7mIvQ
-	 fMZ6UtQFv8T9tECf+HwOWHZQKxv3FGHgGIfhJcp5vX3+WsFG4NawasPYogOBbkIbyy
-	 WIkA+xKBKwHWycGAYrkKQvPsj0kxP/Uyfodeb7jteBSNta5i9UxUqloVN6hS6Y8x4F
-	 lfaBbfAyFjgf0KqxvhPuIVB6pqtFcatyP6XqHLmAlNagjOnnwAC0/v2VKGJwq4Mha4
-	 AX9DGjOYH2bJQ==
-Message-ID: <9c529882-3686-4177-8eca-d76dcc338389@kernel.org>
-Date: Wed, 2 Dec 2026 11:38:07 +0100
+	b=STn1f84PoggrJF/aO2/+dA4sr637B4CLYSPLt/kRXzMPhPA9byeBgmn+TNN819oe/
+	 1q1F4egAaCJUcoA7/G+KJirO6fiSL1uJd0A0wuxNbLCftI+8KF819fE9FFwNbC1Wuh
+	 O9eZ/ZsBLBXjYwh1z470aUAYMzOnvRyC87R8vCcvKE4/ynwfy5qQYDgOdtLE1J624o
+	 Rq3gu4npzYacZaWWOOr0xbzjECYC2EUmL0i6WBDNQXwR9z+zdkF1s7Vh5Jf79Gty8o
+	 T0SuujK2kFfty+T0tPZcOi0HhEdIzLPfTxMfjBzVP5ecWO3aajdFtuBfKthBjn1YRR
+	 zg9nJuMMdhM9w==
+Message-ID: <428f86e0-de8a-4fa7-95ab-46f68bbecd4c@kernel.org>
+Date: Wed, 2 Dec 2026 11:38:56 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,13 +52,14 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/6] w1: Free slave structure in w1_slave_release()
+Subject: Re: [PATCH 2/6] w1: Synchronise thread teardown with netlink
+ callbacks
 To: Lee Jones <lee@kernel.org>, Evgeniy Polyakov <zbr@ioremap.net>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- David Fries <David@Fries.net>, linux-kernel@vger.kernel.org
+ David Fries <David@Fries.net>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
 References: <cover.1796204137.git.lee@kernel.org>
- <04fc999ac2352c9b97aaa284983a2a44bd0c12e4.1796204137.git.lee@kernel.org>
+ <40c82de262ee4eaf8609b99520fc6861206f37d4.1796204137.git.lee@kernel.org>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -104,32 +105,20 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <04fc999ac2352c9b97aaa284983a2a44bd0c12e4.1796204137.git.lee@kernel.org>
+In-Reply-To: <40c82de262ee4eaf8609b99520fc6861206f37d4.1796204137.git.lee@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 02/12/2026 10:36, Lee Jones wrote:
-> w1_unref_slave() calls kfree(sl) immediately after device_unregister(),
-> violating the driver model lifetime rules.  If another thread holds a
-> reference on sl->dev (such as via sysfs or device iteration), the
-> embedded struct device is freed while still in use, causing a
-> use-after-free when w1_slave_release() later runs.  Similarly,
-> __w1_attach_slave_device() calls put_device(&sl->dev) on registration
-> failure, so freeing sl in w1_slave_release() means
-> w1_attach_slave_device() must not touch or free sl afterwards.
+> When __w1_remove_master_device() stops dev->thread via kthread_stop(),
+> a concurrent w1_cn_callback() that already holds a reference on dev can
+> still call wake_up_process(dev->thread) after the kthread task_struct
+> has been freed, causing a use-after-free.  In addition, draining queued
+> netlink commands via w1_process_cb() during teardown can execute
+> W1_CMD_SLAVE_ADD or W1_CMD_SEARCH after the master has already detached
+> all slaves, re-attaching a slave and leaving dev->refcnt permanently
+> non-zero.
 > 
-> Move kfree(sl) and the final atomic_dec(&master->refcnt) into
-> w1_slave_release() so both the slave and its master remain valid until
-> the final device reference is released.  Adjust w1_unref_slave() to
-> decrement dev->refcnt only when refcnt remains non-zero, and update the
-> error path in w1_attach_slave_device() accordingly.
-> 
-> Fixes: 9fcbbac5ded4 ("w1: process w1 netlink commands in w1_process thread")
-> Closes: https://sashiko.dev/#/bug/linux-8d066669-dde3-4c3f-a842-12383edebc99
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
-
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
