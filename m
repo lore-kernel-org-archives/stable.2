@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228139;
-	b=UxFM/7AcUmGQJrr9OeoiJPi7dXHhq447ofeJkwgSXD6vVWrUUz3aAb/sZSPtbc77facJ
-	 WXtxf5fuJSLSijWjIVuJ6FmJ3b2zwPhfcBvrctfIYDpM1sM6fO1M3Qi1ZHP4dpYTQD4He
-	 PnxyCX7DOcjekT9uknVIYqUQ+zJ2/S1mZuDwLc0D1HeBiSdJM5gDW4qg9nVyYuJnduxjf
-	 5b1LqiAOwonw6JVxUAipN9ulV41H4kHOc6BSREhUj+LA49VJjJFqPgwOwVfU6tPTP2far
-	 vTioSDUaOvK/qoeDA0nE1Hlih0YWM+ZP3fUExWYfOM8Cc7hPaP6qnZ2Rgt6KeYzsH+g==
+	t=1796228142;
+	b=XoW6RdWnLABZNzTXye5xYgEn1weu5YgkN7lfLjoGzYuXhIHwgHiCwBL5HCIUVvLYn/5J
+	 2R7Z1N1EP1iva2fOsOnKVn0l9BCDNwUAqy0qZE3U+ZI/0n4mdfjVtodlMejaH3Og+gdzu
+	 +F2ytyzn1kpYTEG+FTdOch+eO6u/8QNl16CWIPmClllAAfKNGBDmzwitHEvGHFEifcY2Q
+	 WofjtreGMbt0WUyZhWP65/NgWh6x64IAIFVUHCYBZVb9aBUk3MSlXh7LWVQ3R819CaAaj
+	 KfB/zDRsVWUD3mxQ/T8csnHJwFKAlmJtoDYgZegOyCq22sC8/arIqR9DHmyoM6ZOc+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228142;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=X059buuEHEinrIoFEk13JXwNvhJDiQj/9bqrflTHuHk=;
-	b=zD81RkZ6AqAxp91SoSpyDbQ2lx9dDkxCrX9Cb1Gl3NIbuiejvi4z+DCXBENgmg7hSRT3
-	 y9skCy7PjDsaSxB6TYV8+wDqGWZ54wbplXfquPMDu/egLZe79gDYIYokFHDp6K5K+sNMe
-	 dSkvhixLgdfIxGGO/9gRtUH1L9nW19cAfSKw4pqHxSGg9mRmIxKiGza96HcMr/AKcYINb
-	 oLIvRLw4A4EYxfOwv+usC9aTiMnyfGbQsWjK12YZxyHerVzdHR0GdYZosargziaTskdea
-	 tkxzDHQrwzaCA8/BUQc9lmGoZFroe84mbphWDLL9Cqbz3Gn8V/Nb4FkPtPiwrt0IArw==
+	bh=PnRxQIBzUMPoc8etbqWvVPNV3UqvIv+ndkmWTnLSg9Y=;
+	b=Iuy9fFMB+H/L1Zd6yKkbMcRWmXA3SHPIIw/eJHWp3q1DfOA7xm+m5vKrV5mjZJ/hMUEl
+	 bd2vyUyPP5ooi2iA8xZiSP8lp420ziJXPg58wncWMSI6RU/3vvQzBvDq3tfzkoi8MNRT1
+	 c6xeXX6ZioE2e41aodDtrPm2ap5BSCAZkp/9Suu3W04Llyrn0a4jdF+/604c2u3WVkkts
+	 7cP6d5NP3TEKSM/6Hfn/KL06ov3n3vQ91uBjXjYG9eaXx4JetH8wgagbaA69GSMv99tbT
+	 Q1gibgMaaguVunyW8e2tEKely/G1TUB/YXb93D9lJZnzTqFzoUuw1sqyT7AKPB5VIjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="1SGC/WU5";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j5OlPzMr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9FB606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:15:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 404AA606A333
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:15:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1SGC/WU5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5DB21F00896;
-	Wed,  2 Dec 2026 16:15:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j5OlPzMr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66CBB1F00923;
+	Wed,  2 Dec 2026 16:15:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796228139;
-	bh=X059buuEHEinrIoFEk13JXwNvhJDiQj/9bqrflTHuHk=;
+	s=korg; t=1796228141;
+	bh=PnRxQIBzUMPoc8etbqWvVPNV3UqvIv+ndkmWTnLSg9Y=;
 	h=Subject:To:Cc:From:Date;
-	b=1SGC/WU5xmUt4mtUBCSEGRWnPFI5weL0FKqtbzoyBEoa+NQfFnLRLxCGJ/xBD/Bzd
-	 PaG0U9e5B8PN5qxtWCGcHmxC3iuyVNrpj1Y1z+ZqmqLxid8fv91kgeGq7iDRcfTv/O
-	 gYcoxgTim1lXO8fv04pDnrZIK5kU1ZoPbptaAWL4=
-Subject: FAILED: patch "[PATCH] sctp: use skb_set_transport_header_careful() in sctp_v6_err()" failed to apply to 6.6-stable tree
-To: edumazet@kernel.org,justin.iurman@gmail.com,pabeni@redhat.com
+	b=j5OlPzMrJArMSGFl3PwVyUDhmS+8Wvkmkd/EHQkBj15H4UmteJ5GCcbIeaRzx+5ON
+	 PHr5I7SJU7Zth2Z2pSgQp5FhNS47DIbB+yaaClolXoOYtmpx/l4j5AWavmxl3xL/oG
+	 0nDqtLlQcMyeb8nj9fZ69PGQk7+dbJe52Sbgu1FY=
+Subject: FAILED: patch "[PATCH] ipv6: mcast: use skb_set_transport_header_careful() in" failed to apply to 6.6-stable tree
+To: edumazet@kernel.org,idosch@nvidia.com,justin.iurman@gmail.com,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 16:08:56 +0100
-Message-ID: <2026120255-scrawny-canola-7dcb@gregkh>
+Date: Wed, 02 Dec 2026 16:10:22 +0100
+Message-ID: <2026120222-lilly-relight-c1c4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x 13391f1a8c584e7c1addaea3fd47105d92cc724c
+git cherry-pick -x 425b1fe50b71628299d33faff28057e7fa4c60c7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120255-scrawny-canola-7dcb@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120222-lilly-relight-c1c4@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,54 +79,51 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 13391f1a8c584e7c1addaea3fd47105d92cc724c Mon Sep 17 00:00:00 2001
+From 425b1fe50b71628299d33faff28057e7fa4c60c7 Mon Sep 17 00:00:00 2001
 From: Eric Dumazet <edumazet@kernel.org>
-Date: Fri, 13 Nov 2026 13:46:24 +0100
-Subject: [PATCH] sctp: use skb_set_transport_header_careful() in sctp_v6_err()
+Date: Fri, 13 Nov 2026 13:46:22 +0100
+Subject: [PATCH] ipv6: mcast: use skb_set_transport_header_careful() in
+ ipv6_mc_check_exthdrs()
 
 skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
 reserved as the "not set" value. skb_set_transport_header() silently
 truncates an offset that does not fit.
 
-sctp_v6_err() stores @offset, computed by icmpv6_notify() from the
-extension headers of the packet embedded in an ICMPv6 error. Should
-the value be truncated, sctp_err_lookup() would read the SCTP header
-at the wrong place.
+ipv6_mc_check_exthdrs() stores the offset returned by ipv6_skip_exthdr(),
+which depends on the extension headers found in the packet. Should the
+value be truncated, ipv6_mc_check_icmpv6() and ipv6_mc_check_mld_msg()
+would then validate and parse the MLD message at the wrong place.
 
 Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
 parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
 (24576 bytes), so this needs a large skb->data - skb->head on top of it,
 for instance after several nested decapsulations, each of them possibly
-pulling its own extension header chain, since @offset is relative to
-the IPv6 header embedded in the ICMPv6 error. No reproducer was written,
+pulling its own extension header chain. No reproducer was written,
 this is hardening.
 
-Use skb_set_transport_header_careful() and ignore the ICMPv6 error if
-the offset can not be stored. Do this before changing the network
-header, so that nothing has to be restored on failure.
+Use skb_set_transport_header_careful() and treat such a packet as
+broken (-EINVAL).
 
-Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
+Fixes: 9afd85c9e455 ("net: Export IGMP/MLD message validation code")
 Cc: stable@vger.kernel.org
 Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261113124625.4010206-5-edumazet@kernel.org
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261113124625.4010206-3-edumazet@kernel.org
 Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
-diff --git a/net/sctp/ipv6.c b/net/sctp/ipv6.c
-index 97390569c4bd..ad5c951efdf0 100644
---- a/net/sctp/ipv6.c
-+++ b/net/sctp/ipv6.c
-@@ -170,8 +170,11 @@ static int sctp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
- 	/* Fix up skb to look at the embedded net header. */
- 	saveip	 = skb->network_header;
- 	savesctp = skb->transport_header;
-+	if (unlikely(!skb_set_transport_header_careful(skb, offset))) {
-+		__ICMP6_INC_STATS(net, __in6_dev_get(skb->dev), ICMP6_MIB_INERRORS);
-+		return -EINVAL;
-+	}
- 	skb_reset_network_header(skb);
+diff --git a/net/ipv6/mcast_snoop.c b/net/ipv6/mcast_snoop.c
+index 04d5fcdfa6e0..7abf79815aa2 100644
+--- a/net/ipv6/mcast_snoop.c
++++ b/net/ipv6/mcast_snoop.c
+@@ -56,7 +56,8 @@ static int ipv6_mc_check_exthdrs(struct sk_buff *skb)
+ 	if (nexthdr != IPPROTO_ICMPV6)
+ 		return -ENOMSG;
+ 
 -	skb_set_transport_header(skb, offset);
- 	sk = sctp_err_lookup(net, AF_INET6, skb, sctp_hdr(skb), &asoc, &transport);
- 	/* Put back, the original pointers. */
- 	skb->network_header   = saveip;
++	if (!skb_set_transport_header_careful(skb, offset))
++		return -EINVAL;
+ 
+ 	return 0;
+ }
 
