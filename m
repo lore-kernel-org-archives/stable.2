@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220793;
-	b=o5mBvJdxOHi9JONou4COImm0wTqOGb+1HYp/eX/oIvGROtEPQD3gPZx2yryMs8u6dTz+
-	 BlHKQwsoEAqrPxSaacPgVWFxP/jnoZehkB8DAG3M3q7z3YyCRvjA0N8TFp0V1dBCMkzez
-	 ZljQW9S5c3dMDh+adSPtzEDObnEPIVwRDtVpwWDug0Vrnf/nT/tIVJWDPUy3/HgISFtCC
-	 p5qNrDC/dL2PK1VeotEmI9II0chik7h7IoOVuG+m/uY71JNhn3Cn69HnpqN0j1Aa/Y5cK
-	 CLmByejbODa9ZFNjXKUqLGxnZ+hi6aShbyL+eW6rrjA5kQrXHgW9JMFVLX4PDaSyoJQ==
+	t=1796220797;
+	b=mpPa1XWNKOO/JTLE1xqgU4nbtWUpa/6KXYRgkiIcWLvFk02XwiJYBwcpCv7gyk+sSBql
+	 T3dabfAozNGskDderNdb2mpmT/YZB9THZPsUWByOCmPvX5VEuvoV4bGo5oeTuupSRvIoZ
+	 RP/AFm09BwH1PHhktNHRYxmhycs7VMwLoLcKrmYjJiPyZhocQyc1H0LYo+E55KJnF1NM5
+	 UNpAE5x1t9jI3uX3demVsg0vfEVKWZBy/0jQh0QbGI0tcqZwlx9o4gsSYmnxq77OW/kSo
+	 R5GBPwnwuf2gYJZINzjL/LAerkDumcLMi44ys9WNDzRMQ+7MvufaIxCBGsAhjyKLzqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220793;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220797;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rL7x9XXPMvmNzJLyS/sUFKJbWxTCCsHfjUGn1R5z76I=;
-	b=qtngrVkZwdy+KYQsks7BcysxwrEQQ7evW6STR0xFLHdgDAJpi7CeN44Ukl/AAh1G3U4G
-	 oWqcm6f1Kf21LNtAHHXpYhv8iciwDZ4s1I+Ae9EinXN1MNrDHAhFPeuZPf/AqmeqEGLaE
-	 gU+0ZHMTBYUaigHX+3gRdl9zCvWOFkgWLg7VaYCKvN/stX2/UiCp8wmbKff0/DwEFaMzR
-	 c2HCaGnpgrfTWhCslwveacPmJD/+IXKqvl7KusB9cFElOqER/ZGhxkYNDh+iY2r4Jh06p
-	 4EQ5GptyDNHR/LE54vCjxYYLw8dHqHKHBlW2JeJqHPNqttMgKPpTOGylsyUysDlyHPw==
+	bh=Vh46Pbuh2SQn9fUNNJoJtN5cgqzux7buKnGbS9bHnaQ=;
+	b=c+b48dWIrTfTiGKxPAObi2chIndfaw/JZvcKnsTIxCK198Vd0hiCRXH/P3hOoUIDUbF8
+	 gTFjEgyOvLWMz7CiM36WobvFAaVJAEQlqg/FN9W45NbfWjNNYHCxX6S+F6+AHtzCLXYRb
+	 M1A1Szi6pm8UN5bdrI/tulrA4yVl7yFcc6+qcyKxbHl52q0XkCJ3VliwdbnMmVKh4V2yS
+	 uk956p8rF+mAL1fLVWwisgQ8xV8bzoUn0iyyXs/5e9LZ/ipkBvNEC6VUgC/5lBI2dwDll
+	 npGF2QrFP2e2vUqRmqkXIK9s/UbdPgXuL8jnYM42aXCr9jqckMgpDBDavFiqz0QXGEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YdUf0PAX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DMoSZKhg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 806F6606A334
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:13:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E3D606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:13:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YdUf0PAX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02BC71F008A0;
-	Wed,  2 Dec 2026 14:13:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DMoSZKhg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAB7F1F00919;
+	Wed,  2 Dec 2026 14:13:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220792;
-	bh=rL7x9XXPMvmNzJLyS/sUFKJbWxTCCsHfjUGn1R5z76I=;
+	s=korg; t=1796220796;
+	bh=Vh46Pbuh2SQn9fUNNJoJtN5cgqzux7buKnGbS9bHnaQ=;
 	h=Subject:To:Cc:From:Date;
-	b=YdUf0PAXySfP2hzBxsQVlBxye2bHHCaHOOQFk6b0IHvc0ud8mBNddb5EIpc+ILVq6
-	 NFF/ampKYEVf5LSta72c+FX1GCIsWzDf+bp55C7lJpl3ce81CwQTr2VFQOQe0uFqAr
-	 udfsLBrDGAMtXg54RQjvYPzVdWWWNp4eg5X1zkrw=
-Subject: FAILED: patch "[PATCH] drm/amd/display: Seed boot clocks to avoid lowering pre-OS" failed to apply to 6.12-stable tree
+	b=DMoSZKhgSxrqlm2kp/coM4dKLLO64Vscfv241AkhS4z+FdTzfLR5ZwMeZPklTCeEL
+	 V2KpNd2tolqUeNgzlPd7oGTWXk2d4FZz1bjpv5a2wRBl3LxKL2rh5Awno/TlrUmWG2
+	 mkNe/hFiNc0RbmVh+jVKBVFlCmGS3RRym+MijFLM=
+Subject: FAILED: patch "[PATCH] drm/amd/display: Seed boot clocks to avoid lowering pre-OS" failed to apply to 6.6-stable tree
 To: Jing.Zhou@amd.com,Wayne.Lin@amd.com,alexander.deucher@amd.com,charlene.liu@amd.com,chiahsuan.chung@amd.com,daniel.wheeler@amd.com,mario.limonciello@amd.com,nicholas.kazlauskas@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:38:05 +0100
-Message-ID: <2026120205-rockstar-ranged-0d71@gregkh>
+Date: Wed, 02 Dec 2026 13:38:10 +0100
+Message-ID: <2026120210-cacti-repeated-6bd3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x eaf4ff850d97eb608482fa3497f1b89b2e628781
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120205-rockstar-ranged-0d71@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120210-cacti-repeated-6bd3@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
