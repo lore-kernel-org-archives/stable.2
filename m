@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220951;
-	b=CPrK1Nhb8mr7+v69y8zmR4HkuzP/tZOX+SAYxdKCBqgDSpnPD+Qd9wiyyxU+gO6uFl4/
-	 gwZqYKk01KwOegwNabWvFpjQEhJDxB7D1FDuE0CABGmO3jCDH04KT+9cD6u7HPgT8LqBE
-	 8EM2iAKYN5H6X7Voltzph9yCjGizm9HRnu+OXWFv+tpsNH/yPNVKuwpfwP/JF3vFjjceG
-	 +iLNWa/WxvZEcx83DfFB84kt+vlxKxoPEkguhZCm9xIyw/TD59dXyAjAFy8vQv86IWrFh
-	 J5uqILOB735CWWUNbdOFNyJgMGyJn6HOhwUuiNk05aP420hqgFgcvCyBiUQPDc6LJtQ==
+	t=1796220955;
+	b=iBs1gr8c09dWB7clTnoyts//tXIFXVVkhxb1XKkMVdOkJMlMhRnXgu+HP4b0Ib7x18Ni
+	 XP3zgwwVBtTDWZ9YawYR3PL8pE8S6HaHYYZQYV07ZKbBqh+QZdzvNbogviQL5R+SWYeId
+	 blPTAZmMcDOdIchE9mOjgyMDJ2hFmd+gDPOZ/mXEO8U3aECjT1F/wq7J/LzUaRjq69QfD
+	 Rvnw+Xny4Wu9F4BujKAGF78i2WKAtrKKJ/tAMUR5x4AGpppWgrFVteaHqwSGvMAMFKdk3
+	 SjKPZfhXx/Qd5B6PUlBFGqogBvLMn7uFHxL0q/82Iu/IrfNw1qRGyEN2+s6rFTpzaHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220951;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220955;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=IWG5aWM2mKGRu7xTz8iYsfyjDjGxD9Y9+vFnZMgdeaE=;
-	b=If/MaeJjHj8CWhiGhiitM2/jvlqIRxX690U2KYlSEejd9pEfCdd3EuzcRASwkH3rIpG8
-	 N0RQ2W30t3ia67KBrYBPlkVkw66Fs9l088Ub+sLPFtUK8A0JsYBUBi57oLyF7TK9kJxyo
-	 U1skHxPbg2Y6pP3+p6ljIQvZMkPHzOnvVqV0ZJNFU1YT0qXjQ1hlyevuWLdYFiMBnFaGE
-	 PD5B0lwx0pa6amPsBbvLQxbfWcM3NwMiyJk61hCg8cUUHA1XN5koihfV943xCMziAi/Jl
-	 EpUpBURAsqQC/Qtmq/Z0ip8iLg7dECVjwy5NXwWn0q0gdMtn1i+FlEScthfZyDmxLnA==
+	bh=lywT9L8dIbgXUkCpXuLD9nE/JDek6GCCr9YEtHzCy2w=;
+	b=HIRBMWahg2EjKr56tf3JXgNcglgOS5vu5/khXJMjIghejCKwkTy5gulb88CetPMaq293
+	 EbvLMDEtMZuZJQHYMGqe8fxWpbb+MSmlixtFz2uGZHydHwzG2lFyzwJ3bL7nDLqke95kU
+	 fKyXAd+8nYBwemx0DzI1cql2TyCMrixCVGwkK987fK4WasRFxyQORuuGqfIGd29XLVL2I
+	 e7fYcZQvQesVYbYlSqlLmDgsyEkRJKq2QKAR9+I4qXic31pjpOLsJ7+0+wsM51HyNBokB
+	 S1/4SNJ686cc22nuX4KzP/DJAarjdmoKitG9MPB2btufaKhd5K0M6FnHS+adhquVUtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mWSjkhUK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dpbVTv0b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E66606A325
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B13A606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:15:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mWSjkhUK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DFF41F00896;
-	Wed,  2 Dec 2026 14:15:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dpbVTv0b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6B2A1F00896;
+	Wed,  2 Dec 2026 14:15:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220951;
-	bh=IWG5aWM2mKGRu7xTz8iYsfyjDjGxD9Y9+vFnZMgdeaE=;
+	s=korg; t=1796220954;
+	bh=lywT9L8dIbgXUkCpXuLD9nE/JDek6GCCr9YEtHzCy2w=;
 	h=Subject:To:Cc:From:Date;
-	b=mWSjkhUKtlvTbG0nMusOIP3/LtGeQp9VVpTO9mtzVrB4BtQaz3KhpBbkBKSL+yZfO
-	 +IjZslEhSAq+CE9pOWeA1N8g1C1prlBlKplztgRl9saY/e/QLOHNhC4ioblO2vNf6J
-	 wDpvcdhBJM0BQuH1ipHAbJ85NRSA726MET0oVewI=
-Subject: FAILED: patch "[PATCH] ASoC: qcom: audioreach: use a 32-bit container for S24_LE PCM" failed to apply to 6.6-stable tree
+	b=dpbVTv0bCOn4ACJ6Wb3QewGfwaqTRWS0s3qm2M4A+OsWWjETEQj0vm6NKcBnPiver
+	 tvsWDEYkfytpv4YlOxVoRu5YIgVfHuSVrvD/AJ3UjLyKvNpajTHye3QrnWKQ0ZTak/
+	 wf5zwl4iqxiVjtJOzlIDANp82rO4Dc8tV4V3T2A0=
+Subject: FAILED: patch "[PATCH] ASoC: qcom: audioreach: use a 32-bit container for S24_LE PCM" failed to apply to 6.12-stable tree
 To: marcht@proton.me,broonie@kernel.org,srinivas.kandagatla@oss.qualcomm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 02 Dec 2026 13:57:24 +0100
-Message-ID: <2026120224-unmasking-obtuse-3dbb@gregkh>
+Message-ID: <2026120224-feeble-fit-4dd8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x feb416ba626e95b12fc238587f8fee93cae66c9c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120224-unmasking-obtuse-3dbb@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120224-feeble-fit-4dd8@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
