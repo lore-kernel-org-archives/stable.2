@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796221545;
-	b=IfPPaNfYmghnMZkBfl1s6jpQBNsTk0ceEA8KomDH/+jzdoUirLIV/s8yEGETya1zz+xC
-	 ftkQywpaSXgqEktax2vEXFoWsrg6zFkL8jDzy/ZSOZCx5cLNvRnP3jWcFaVotaKJZ9BpK
-	 KO7PJ2jtfGhvgkujkV7GWdRlEskdcbkKjrtTrD3spjQyL5uaeIzdRsFe1dV3W7N2CzheA
-	 vV+BRoWfKiOn++aousSV/5GMK/r9xGXvjZv0+2ZeRNCWl1jui/Oc8vgWBhs80wW5xPlTs
-	 JPZoyYXBaLYRJAdD1DRWaQJV4dCr8p0xtkISHryo/hi/TVk6yyvAKM2lAQmX5OoqiQg==
+	b=IwxM+3/Wo2FDgfa8RbIAfxIzyNMQaYXO6BcR864b8YonOCihuAWeYtFFyaWiaZqXZFq4
+	 oHaoJZsuHI8vOzPfoL9j5YZptoiD1IrYeibXXiNsch1wPRuTnwTVTEfaU2LmX+IFbIehq
+	 hD/q7qFvdKCZrekNAHIdxRPPTEWLCKZC+D2MOMhek+xiD2Ax0RCLa0t+o6Hjs3vGyA2NH
+	 0LNz1Gl40oxBPVxjbjG2VYS9Bin11PYLfDgHtCpXbEpXjNK7csaMbu9DJowW1JvoAwh8m
+	 Y8bsVXfg6Og3N1rEOxJCPFTmur4GVimLdkyo+0qAGTOF9MTn4rsh+7oxMXon8oRWh+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796221545;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HRfatLCKeaord6vvLJ2MJ+p9LfkukCu/PKlRSbwxpT0=;
-	b=d7GLWFmdolDO3WHKQ6kdVyeiQjaXsZfPdsju1s35C97d/xE0K3thmcFQbm/nKbiEfCZA
-	 VGBwUauSgrkNUiNIevmOvzmU+uQM5hYrOYtqrIQuoiQkRRP14jCr7TwG/lbbMzjJFIjuV
-	 HTl52SOdWX8aYQycsXg2rF144g4xA32KLotZnRzWdMXJV/XfEon/n8BudEutg4xTTuO4I
-	 m4NI057ZBefOkzlyUD5HpZmI6J0QRUDwNtSqCGUwzN2FjfxjR/x0MDZfGUlng4TIXCFbI
-	 zxtTUWMfmOYvbNFJBCbyNqPwaG0ZmI14SuEgfgM6iGZ7romOkmF3Xaztv6kBia/2DYg==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nyrK0wOxAOymUo40etV9xD9FtXQO4fIjQ37U/Oyt4S4=;
+	b=MmK3HayyFr8m0BRfr2AP/VVd2OKWrq+g/TeAHtIW92ApMzUq+x34BmY6HEDX+M40B6cm
+	 Xu5FEFdEzL7jHlvjRe45eIlANdqIE16AVu4rZgx1Yvh7QkE9UzDgCAI0cWa/HKyCSWg/I
+	 HiSIzPi2gmhBOIwulqRPE0NcoPXdFq8uV9fvRQmJ0TyfSoQ+NwM8T4eB/bqBKWRZR0ddN
+	 4UqG59WDo1nZLKrqLiAhPyogZVkPqrLJTtwUnW2m85IFIDJfqvwCq+UBHBl6qWNa32m/d
+	 hK6v6KYzNPZkerrtqfZyUz5BZgSj1w3CysDWd0V7CnAcjH5WAhTeKIIkm9LwAQEoCIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QuxJTrDb;
-	arc=none smtp.remote-ip=91.218.175.46
-Received: from mta0.migadu.com (out-46.mta0.migadu.com [91.218.175.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQJRlZJL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24016606A32E
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24016606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CECD5606A32D;
+	Wed,  2 Dec 2026 14:25:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QuxJTrDb
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wex8nF26VAdpiiaL6kzLe5HxY1XdrBT42bg3ljN0tOQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796221543; v=1; x=1796826343;
- b=QuxJTrDbkE4z6+ieUhsA66PdewQi/L+ePtP5XuF27jhqsn7zWrMp7xmAnfoTPUQizUVchul8
- /Dp4+esWFeM3WQ2tkg32y+Wno9yvOjplYzS38/vtflwKQPjahuNjyVhbtpa6DVPZmRph/nSKSuq
- B0trTT3dtuQWDTrn2DRq87h0=
-X-Envelope-To: stable@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 4ec764b2c7dfde32;
-	Wed, 02 Dec 2026 14:25:33 +0000
-X-Mizu-Trace-ID: 4ec764b2c7dfde32
-X-Migadu-Flow: FLOW_OUT
-From: Usama Arif <usama.arif@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	willy@infradead.org,
-	jack@suse.cz,
-	david@kernel.org,
-	axboe@kernel.dk,
-	Christoph Hellwig <hch@lst.de>,
-	hannes@cmpxchg.org,
-	jlayton@kernel.org,
-	brauner@kernel.org,
-	tz2294@columbia.edu,
-	ritesh.list@gmail.com,
-	chentaotao@didiglobal.com,
-	ziy@nvidia.com,
-	bigeasy@linutronix.de,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	apopple@nvidia.com,
-	byungchul@sk.com,
-	gourry@gourry.net,
-	joshua.hahnjy@gmail.com,
-	matthew.brost@intel.com,
-	ying.huang@linux.alibaba.com,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev,
-	kas@kernel.org,
-	riel@surriel.com,
-	shakeel.butt@linux.dev,
-	kernel-team@meta.com
-Cc: Usama Arif <usama.arif@linux.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/4] mm/filemap: clear PG_dropbehind on lookup under the folio lock
-Date: Wed,  2 Dec 2026 06:24:37 -0800
-Message-ID: <20261202142513.2951661-3-usama.arif@linux.dev>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261202142513.2951661-1-usama.arif@linux.dev>
-References: <20261202142513.2951661-1-usama.arif@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQJRlZJL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F063E1F00935;
+	Wed,  2 Dec 2026 14:25:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796221545;
+	bh=nyrK0wOxAOymUo40etV9xD9FtXQO4fIjQ37U/Oyt4S4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TQJRlZJL6ST0BAwVi1yaG/QqiudbhLFJzc9HnZcADdAYq3QpN0VGiHu91gf4mbnX3
+	 HwMZHA73hzyfP6xn01f9zC7D746QxCTEG+JleouAZJ5YE/Difo7+MNO8Trf6L5Amsl
+	 72AX+iqkPIfzFlCuKjHgf4fuYjc5n7NTU99+LAS7F0T90m6LCNSQYamR5mk37IaIep
+	 y4TzVT8V/7D9P42g1IeggGlC59oIpYDgGsC8Qvs3d6CQU+eAidg8p3MvXYuXbTZhao
+	 BrUrRXWppY6mG3RRKmAG8qSuiDekjlmVmaQWHquiVxntIQmcF61jCvOTB0x0lE78yV
+	 wdIyqYC9rqBOg==
+Date: Wed, 2 Dec 2026 15:25:42 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
+Cc: Lee Jones <lee@kernel.org>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Werner Gartner <Werner.Gartner@congatec.com>, 
+	mfd@lists.linux.dev, linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+	Markus Haberlander <markus.haberlander@rosenberger.com>
+Subject: Re: [PATCH v8 00/11] Congatec Board Controller: Add storage devices
+ support
+Message-ID: <axApzd_cVguO1VWn@zenone.zhora.eu>
+References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,67 +60,33 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
 
-Lookups without FGP_LOCK clear PG_dropbehind and then test PG_dirty to
-adjust WB_DONTCACHE_DIRTY without holding the folio lock, so they race
-with dirtying and cleaning and the counter drifts. Do it under the folio
-lock and inside the wb transaction, and leave the flag set if the lock
-is contended.
+Hi Thomas,
 
-With a 50us delay widening the race, the counter was left at 25 to 522
-pages after sync in three five-minute runs; with this it was 0.
+> Lee Jones (1):
+>       i2c: cgbc: Propagate hardware errors when polling read status
+> 
+> Markus Haberlander (1):
+>       i2c: cgbc: Fetch the status of a write transfer
+> 
+> Thomas Richard (congatec GmbH) (9):
+>       mfd: cgbc: Fix use of negative error code as valid session handle
+>       i2c: cgbc: Use real I2C bus names
+>       mfd: cgbc: Add I2C platform data
+>       i2c: cgbc: Use plateform data to get bus ID and adapter name
+>       mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
+>       i2c: cgbc: Add support for fixed frequency buses
+>       mfd: cgbc: Add virtual I2C bus support
+>       mfd: cgbc: Add virtual storage devices on the virtual I2C bus
+>       i2c: cgbc: Register known I2C devices on the bus
 
-Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
-Cc: stable@vger.kernel.org
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
----
- mm/filemap.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+How are we going to merge this series?
 
-diff --git a/mm/filemap.c b/mm/filemap.c
-index 64eefcdb24b393..a49cca600f8c3e 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -2104,19 +2104,32 @@ struct folio *__filemap_get_folio_mpol(struct address_space *mapping,
- 
- 	if (!folio)
- 		return ERR_PTR(-ENOENT);
--	/* not an uncached lookup, clear uncached if set */
--	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_clear_dropbehind(folio)) {
--		if (folio_test_dirty(folio) &&
--		    mapping_can_writeback(mapping)) {
-+	/*
-+	 * Not an uncached lookup, clear uncached if set. Dirtying and cleaning
-+	 * normally hold the folio lock; take it to keep WB_DONTCACHE_DIRTY in
-+	 * sync.
-+	 */
-+	if (!(fgp_flags & FGP_DONTCACHE) && folio_test_dropbehind(folio)) {
-+		bool locked = fgp_flags & FGP_LOCK;
-+
-+		if (!locked && !folio_trylock(folio))
-+			return folio;
-+		if (mapping_can_writeback(mapping)) {
- 			struct inode *inode = mapping->host;
- 			struct bdi_writeback *wb;
- 			struct wb_lock_cookie cookie = {};
--			long nr = folio_nr_pages(folio);
- 
- 			wb = unlocked_inode_to_wb_begin(inode, &cookie);
--			wb_stat_mod(wb, WB_DONTCACHE_DIRTY, -nr);
-+			if (folio_test_clear_dropbehind(folio) &&
-+			    folio_test_dirty(folio))
-+				wb_stat_mod(wb, WB_DONTCACHE_DIRTY,
-+					    -folio_nr_pages(folio));
- 			unlocked_inode_to_wb_end(inode, &cookie);
-+		} else {
-+			folio_clear_dropbehind(folio);
- 		}
-+		if (!locked)
-+			folio_unlock(folio);
- 	}
- 	return folio;
- }
--- 
-2.53.1-Meta
+While we agree, can I take patch 2 and 11 through fixes? They
+look to me independent from the rest.
 
+Thanks,
+Andi
