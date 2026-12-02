@@ -1,79 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796241376;
-	b=4PmseSjRXZRxa90UhaVMNQLlzEB+X5Ik+IwqCZkNgEvvCIvrRhh5FvUIUQYtr7z4diS4
-	 BZPNBjoENA+TQaZIGES1mjLVhulwv0Ok4gUlEE55SvrvjiiNm3qvdNDz7ncURftT+aIN3
-	 FIyObuAhCOrXmwnr41UrgO1ywm5b+EnGwIKzE+jjOwy+uwWqnzeKM7q61pI2cIna/Hd0i
-	 NZurvTBqUDKtp6f2/6sg3+GEe9zArDeSpmiamFlyR14c+MO4/8Hic5ICW2CYF/CiRErKm
-	 Nw3QC3FMLbS1k7dFzH32GMCevbGXCnRjLAkpFq7wBe9pypHKtMeqn1gTVjU4zdNdhZQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241376;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mVGTT5EuXklfo8rYAiqrtnkB+ZOAwgP365poxRAYxhI=;
-	b=d164uxhpQ1B4aGgzmW+yQrA2w4mntmg681k0YFSRXI2cpGfaOR7WMWVOJHm7Xlyfh8oF
-	 HfsQz7Q7WtSJVmWiZhmPcCudMEiE/2NwqOcvGQH5E2O11bpqMLvI5MuGyZVv6fQheWPnl
-	 IMNM6dH0/QXNuUN9OLD5iKd7CpTMJE3wULKrlTZ7nZjp+ZBrM537W1GaPl0Y2vScJPNij
-	 ScRKVgyso1T8kXcrIYkGYkMDuSdHarWoYMAJWopoJlVOh604kRsD4q2gQwLRJQNNgEhI1
-	 PdMLU5+8D+mgPuybpmKP9ASovrKyw+hD+cjTr/52f3e4bzdRnTrHYJjasUWAW4ZIkMQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATnDrLGY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 812DB606A335;
-	Wed,  2 Dec 2026 19:56:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ATnDrLGY
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796241375;
-	b=KgKL4TY/7q3NDIfGcSwxXunDEv101t7UTHwGKlOygShFVAsh67w/ZbrvlZcRL3dFjOxc
-	 /PR5DwHULmJD7hJbYt8rvLj+PwtExkBxSFfi7CKmAvQnm3MD4X9x/u7/f52KDAbsU33tn
-	 zpEWNJJB+8rBsSbkRZDHcrw5KB5497N4pvpX+qtj1m8aossM1hPCtNAAfyER84lcLXBU3
-	 ofdtgroSoQNJgfUf9uaJGW+elU7LH5JAgs9F4Mmsrr/ebvajILH5v+jewVtM0g9qWavLX
-	 w3NRdhrQza/cLKe1VvB7Z/3BKENVLTHJf30fM5BcFURM9luI4sii0GhjDI5w/64uhVQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796241375;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mVGTT5EuXklfo8rYAiqrtnkB+ZOAwgP365poxRAYxhI=;
-	b=2NTohEG8zQRHPBLKaxp1C8l/D9wj8EmRVzx3C2sQ47PfpEkQgC2niLBVM1Gzksf5h/9j
-	 6JKckXDbmIPds42coXKy2lbCH7YnFUOSdDiBK2G4pkY3EhRoN/pbLxqcF0SjSKQ9Yk3VP
-	 cnx3GzGL3KAfikAW8a0H3MkZN4FEL1YTPyGVR5nuWjKSdJ8eYXxk7SmqS+5qmUu2eqctM
-	 UBZ7sKZrJ4X6a47pgZSJBkvmZJMXAUDzS0fP7782xx6x7LVSypbbJ309TWPJNalI6C8gA
-	 /P2GnWW2c2Rnts6eE7+o2Y0ICsfphUCo8h+1S78cLe9xzIqm9jrcZg/8u5PLKyQFEEQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.245.196.96
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796241941;
+	b=RL/qmGMkOAt6cSuYftxOh1OQJEyx5vhNZ3QTVhM/xjbPqeUClS7a3i4rCg8x1i4PHWRR
+	 AHJ2jZzZP/v891AIvMLOAAvUnPrrCSMLnHeP0toH12fLO3z3QJk1XxQuGCzUzzVZPIw8/
+	 LdDu33p0wLgYlSeziffgv9rezTpD67DGCwgqZeFVtf1gv5S+hKtwpzQ6gRiGMy9epZnXV
+	 0LJCDLU+pTuTeeLdRyGPVFTs2cS9nVcEFnrbLXutgtNKBI93GjKVWOIJnEzhOFZipTTIB
+	 AjMLgmwSemV/4y9UCoWKWJhd5M6d+r/A77WDLzxGG4eZRuAbkZ6S+xz/Qni0zD8mYRA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241941;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=x4gaJL/JMylWMiBZo7h9PW23sjJB4GB/uF11FEkcHU4=;
+	b=p9/2ILU9zjVNJr1kuXyZWU0tVbkN1nazP++0GMrlrO9BzGrFUCIRqTF+k0J+CuGtEdbn
+	 oKtUD4npshlKEEghWeG15QwKgFXrqsJ8oMjgcL9BIuLn6n+daIAQ7JTEBM6OXv3I0QKnl
+	 289/ShX+9jk34lZ+N5/jrmLgJhPlkkvbgKdxJq6HcM9GulP9X0gaP0LPlxnJSyJGTahCe
+	 oX2pDPMHyxi1M0KcSEw2lkpJmEivRnJlNc83ze8pILYd4St+54keMwxFv5VVW3S4QJCzS
+	 GejMLe7aInTR2tRG5H5U5v5Od1OBAL2jJ2cQAOmgRR6/D1NAOwDfTBViY197xLg23Nw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nod.at;
+	spf=fail smtp.mailfrom=nod.at;
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b="B/8svaDu";
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=VVn+zC+M;
+	arc=none smtp.remote-ip=188.245.196.96
+Received: from calculus.sigma-star.at (calculus.sigma-star.at [188.245.196.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 26A231F00896;
-	Wed,  2 Dec 2026 19:56:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796241375;
-	bh=mVGTT5EuXklfo8rYAiqrtnkB+ZOAwgP365poxRAYxhI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ATnDrLGYeBNSrKrEEIL99lJ9J1Nb+OhgK98lx6rGl8ncb7gkS4p/8M3sY76yRF7AN
-	 5ziBQId/VlyAneex1/AkXuec1XanSI8XIgNFQeioeumjyLa8GffWm1/sglY+lwAw/J
-	 AQQTANfnwe074RDd90/0nHF/lxwBQSw96p/LeSXeny4k3bXCu6/RkFvICPo5qR+lpY
-	 CEDF8lNL+e+5oed43G5R6Axg1JWb4u9hINia4VuyeJoZ98v1Y2wGBjVADXP6aH0mDD
-	 CYN8L9WltOHu+0bMhJO5G+l12SA/NYmWEf58H3uQeidKvGZAi3uf5uRErrhJmbKADw
-	 fhPW9y1IBtQqg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A84124F60A;
-	Wed,  2 Dec 2026 19:56:09 +0000 (UTC)
-From: bob via B4 Relay <devnull+bobmcd.tuta.io@kernel.org>
-Date: Thu, 03 Dec 2026 01:26:08 +0530
-Subject: [PATCH] ksmbd: bound the FileId reads of an unvalidated compound
- request
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137CF606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 20:05:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 137CF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nod.at
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nod.at
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass header.d=nod.at header.i=@nod.at header.a=ed25519-sha256 header.s=v1-ed25519-20260901 header.b=B/8svaDu;
+	dkim=pass (2048-bit key) header.d=nod.at header.i=@nod.at header.a=rsa-sha256 header.s=v1-rsa-20260901 header.b=VVn+zC+M
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260901; d=nod.at; c=relaxed/relaxed; r=y;
+	h=Date:Message-ID:Subject:To:From; t=1796241931; bh=x4gaJL/JMylWMiBZo7h9PW2
+	3sjJB4GB/uF11FEkcHU4=; b=B/8svaDugFjp51QGvlRgQhtyg1KkkopJ28r6n43fmU+bjLxhYg
+	pPw6692G2lwkAr9aB76Fel1uF4Nt9rerT+CQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260901; d=nod.at; c=relaxed/relaxed; r=y;
+	h=Date:Message-ID:Subject:To:From; t=1796241931; bh=x4gaJL/JMylWMiBZo7h9PW2
+	3sjJB4GB/uF11FEkcHU4=; b=VVn+zC+M6czA/5nA64gftxWI7jRTv9w2NQOPswr7gf9czoBtEI
+	Dew+Yw0Xm6qXwDRTqKGhI4flVYXior5XzG/T/FDYMoVreJ/xZbFxYJ8c3i/cyuLkF0exN0jKy1i
+	eohVF4tO7WSYpSTuAdjj90O/j5Fu2i/HRUB5d+1W64/QT96muK/6nGQEocztmKLhagGGVZWNaAy
+	R/CmbxUuGUOSoBdAkJSnSYMRNBZo9Q8iH8cR/N04NaPFE7kpN/BHjWLaUhkhP+tiObEdZ+1wP4a
+	gUpR3xlJo/ILBSF9BdPcVFbN93XWQaIpN2EdoPNG/+KWUKBLunqueS/k73J3tOoXEpg==;
+From: "Richard Weinberger" <richard@nod.at>
+To: "Tristan Madani" <tristmd@gmail.com>
+Cc: "David Woodhouse" <dwmw2@infradead.org>, "Haris Iqbal"
+ <haris.iqbal@linux.dev>, "KaiGai Kohei" <kaigai@ak.jp.nec.com>,
+ <linux-mtd@lists.infradead.org>, <stable@vger.kernel.org>,
+ <syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com>,
+ <sashiko-reviews@lists.linux.dev>
+Subject: =?us-ascii?Q?AW:_[PATCH_v4]_jffs2:_free_xattr_refs_before_deletin?=
+ =?us-ascii?Q?g_inode_cache_in_jffs2=5Fdo=5Fclear=5Finode?=
+Message-ID: <mx6k2gpp.df426abd-d6ba-4ca1-8715-001a9cc0d9dd@nod.at>
+In-Reply-To: <20261202180549.4103211-1-tristan@talencesecurity.com>
+References: <20261202142230.2786265-1-tristmd@gmail.com>
+ <20261202180549.4103211-1-tristan@talencesecurity.com>
+Date: Wed, 2 Dec 2026 20:05:31 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,169 +70,23 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-fix-k2-ksmbd-get-file-ids-bound-v1-1-b8290edd7bcc@tuta.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWNwQ6CMBBEf4Xs2U1oCY3yK8aDbRdYkWK6YEgI/
- +4ixzeZebOBUGYSaIoNMn1ZeEoK5lJA6J+pI+SoDLa0ztiywpZXHCwOMvqIHc0avI+SoJ+WFPH
- W1sFVhvzVOVDLJ5NO/g/3x8my+BeF+dDCvv8ALqtzUoMAAAA=
-X-Change-ID: 20261203-fix-k2-ksmbd-get-file-ids-bound-9f5c631eb866
-To: Namjae Jeon <linkinjeon@kernel.org>, 
- Sergey Senozhatsky <senozhatsky@chromium.org>, Tom Talpey <tom@talpey.com>, 
- ChenXiaoSong <chenxiaosong@chenxiaosong.com>, 
- Steve French <stfrench@microsoft.com>
-Cc: linux-cifs@vger.kernel.org, stable@vger.kernel.org, 
- bob <bobmcd@tuta.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796241368; l=6016;
- i=bobmcd@tuta.io; s=bobkernel; h=from:subject:message-id;
- bh=vZdDgA7RgVjoLRj/Dv6nnVlKuhcov7bWY8Td7MZ/MHQ=;
- b=/MmZA5/T1b3u7cGCmd9JFdokDwKcgxSdCXzupzCYs7vINc7gTrwOGjnjmlhq08MJ8O5XnsWIS
- YI0Ylyf5TlbABC3j4l7mEBSFzn6hoQfyxnnEhSkTLOKW6qCL3HWCxLd
-X-Developer-Key: i=bobmcd@tuta.io; a=ed25519;
- pk=1I3MOmmgXLU7ne0uZsAkBoECke8R/Utq8jOgu673kT8=
-X-Endpoint-Received: by B4 Relay for bobmcd@tuta.io/bobkernel with
- auth_id=1726
-X-Original-From: bob <bobmcd@tuta.io>
-Reply-To: bobmcd@tuta.io
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 
-From: bob <bobmcd@tuta.io>
+Am Wed, Dec 2, 2026, 19:06 schrieb Tristan Madani <tristmd@gmail.com>:
+> Richard,
+>=20
+> Your helper function is a nicer approach.
+>=20
+> I went through the same analysis after sashiko flagged v4 and reached
+> the same conclusion: jffs2_xattr_free_inode() frees the slab objects
+> immediately without obsoleting the raw_node_refs, so using it at
+> runtime (outside put_super) leaves stale pointers for GC to follow.
+> Skipping the deletion and letting jffs2_free_ino_caches() clean up at
+> unmount is the right fix.
+>=20
+> Reviewed-by: Tristan Madani <tristan@talencesecurity.com>
 
-init_chained_smb2_rsp() calls smb2_get_file_ids() on the request that was
-just processed to find the FileId to inherit into the next request of a
-related compound. The function reads the CtlCode of an IOCTL, the
-StructureSize of an oplock break and the 16-byte FileId at a per-command
-offset up to 104 bytes from the start of the SMB2 header, without checking
-that this many bytes are part of the message.
+Feel free to take my suggestion and send it as v5. :-)
 
-For a request that went through ksmbd_verify_smb_message() that is
-implied by the size validation. But __process_request() returns
-SERVER_HANDLER_CONTINUE when check_conn_state() fires, before the
-validation, and the compound is then still chained by
-is_chained_smb2_message(), which only checks that the next 64-byte
-header fits. An element that is, say, a QUERY_INFO with a small
-NextCommand is then only guaranteed to contain its 64-byte header, and
-the FileId is read up to 38 bytes past the end of the request buffer
-(a heap or vmalloc object of the PDU size plus one byte). The value is
-only stored in work->compound_fid and never returned to the client, so
-this is an out-of-bounds read, not an information leak, and it needs the
-connection state to change while the compound is being processed.
-
-Pass the number of bytes left in the request message to
-smb2_get_file_ids() and return false when the fields it needs are not
-inside it. The two callers pass the length from the start of the
-current compound element to the end of the message. Requests that
-passed validation are unaffected, since their fixed size covers the
-FileId.
-
-This issue was found by manual code review with the help of an AI coding
-assistant (Claude Opus 5.5), which also drafted this patch. It has been
-compile-tested with W=1 and smatch on x86_64 allmodconfig (no new
-warnings; smatch reports the same two pre-existing warnings in this file
-before and after). It has not been runtime-tested (no KASAN run) and no
-reproducer was built: the connection state has to flip inside a window of
-a few microseconds, which was not attempted.
-
-Fixes: 318cd7461a7f ("ksmbd: inherit FileIds in related compound requests")
-Fixes: 3f67e624e591 ("ksmbd: propagate failed command status in related compounds")
-Cc: stable@vger.kernel.org
-Signed-off-by: bob <bobmcd@tuta.io>
----
-ksmbd: bound the FileId reads of an unvalidated compound request
----
- fs/smb/server/smb2pdu.c | 38 ++++++++++++++++++++++++++++++++++----
- 1 file changed, 34 insertions(+), 4 deletions(-)
-
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index a5601d170d23..c04435f53485 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -455,8 +455,27 @@ int smb2_set_rsp_credits(struct ksmbd_work *work)
- 	return 0;
- }
- 
--static bool smb2_get_file_ids(struct smb2_hdr *hdr, u64 *volatile_id,
--			      u64 *persistent_id)
-+/*
-+ * Return the number of bytes of the request message that follow, and include,
-+ * the SMB2 header of the current (possibly compounded) request.
-+ */
-+static unsigned int smb2_req_buf_next_len(struct ksmbd_work *work)
-+{
-+	unsigned int len = get_rfc1002_len(work->request_buf);
-+
-+	if (work->next_smb2_rcv_hdr_off >= len)
-+		return 0;
-+	return len - work->next_smb2_rcv_hdr_off;
-+}
-+
-+/*
-+ * @len is the number of valid bytes starting at @hdr. A compounded request
-+ * that was not validated (check_conn_state() skips the validation) is only
-+ * known to contain a full SMB2 header, so do not read the FileId, or the
-+ * fields that decide where it is, beyond @len.
-+ */
-+static bool smb2_get_file_ids(struct smb2_hdr *hdr, unsigned int len,
-+			      u64 *volatile_id, u64 *persistent_id)
- {
- 	unsigned int offset;
- 
-@@ -479,6 +498,10 @@ static bool smb2_get_file_ids(struct smb2_hdr *hdr, u64 *volatile_id,
- 	case SMB2_IOCTL: {
- 		struct smb2_ioctl_req *req = (struct smb2_ioctl_req *)hdr;
- 
-+		if (len < offsetof(struct smb2_ioctl_req, CtlCode) +
-+			  sizeof(req->CtlCode))
-+			return false;
-+
- 		switch (le32_to_cpu(req->CtlCode)) {
- 		case FSCTL_DFS_GET_REFERRALS:
- 		case FSCTL_DFS_GET_REFERRALS_EX:
-@@ -503,6 +526,8 @@ static bool smb2_get_file_ids(struct smb2_hdr *hdr, u64 *volatile_id,
- 		offset = offsetof(struct smb2_set_info_req, PersistentFileId);
- 		break;
- 	case SMB2_OPLOCK_BREAK:
-+		if (len < offsetof(struct smb2_oplock_break, OplockLevel))
-+			return false;
- 		if (((struct smb2_oplock_break *)hdr)->StructureSize !=
- 		    cpu_to_le16(OP_BREAK_STRUCT_SIZE_20))
- 			return false;
-@@ -512,6 +537,9 @@ static bool smb2_get_file_ids(struct smb2_hdr *hdr, u64 *volatile_id,
- 		return false;
- 	}
- 
-+	if (len < offset + sizeof(*persistent_id) + sizeof(*volatile_id))
-+		return false;
-+
- 	/* FileId contains consecutive persistent and volatile opaque values. */
- 	memcpy(persistent_id, (char *)hdr + offset, sizeof(*persistent_id));
- 	memcpy(volatile_id, (char *)hdr + offset + sizeof(*persistent_id),
-@@ -532,7 +560,8 @@ bool smb2_check_compound_fid(struct ksmbd_work *work)
- 
- 	if (!work->compound_fid_missing &&
- 	    !work->compound_fid_present &&
--	    smb2_get_file_ids(req, &volatile_id, &persistent_id))
-+	    smb2_get_file_ids(req, smb2_req_buf_next_len(work),
-+			      &volatile_id, &persistent_id))
- 		work->compound_fid_missing = true;
- 
- 	if (!work->compound_fid_missing)
-@@ -559,7 +588,8 @@ static void init_chained_smb2_rsp(struct ksmbd_work *work)
- 	u64 volatile_id = KSMBD_NO_FID, persistent_id = KSMBD_NO_FID;
- 	bool req_has_fid;
- 
--	req_has_fid = smb2_get_file_ids(req, &volatile_id, &persistent_id);
-+	req_has_fid = smb2_get_file_ids(req, smb2_req_buf_next_len(work),
-+					&volatile_id, &persistent_id);
- 	/* A failed CREATE is handled through compound_status instead. */
- 	work->compound_fid_present = req_has_fid || req->Command == SMB2_CREATE;
- 	if (!work->compound_fid_present) {
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261203-fix-k2-ksmbd-get-file-ids-bound-9f5c631eb866
-
-Best regards,
---  
-bob <bobmcd@tuta.io>
-
-
+Thanks,
+//richard
