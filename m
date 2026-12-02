@@ -1,50 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183464;
-	b=Zdo6IZKf2UFjVDdV8sUhsaSYV+ELAKDzSnAeM4BwvBd4cdXxItiQrr56wDfasLXFIkLL
-	 M1PAr9Svw/dWTkI62NftdzOwqxNaQhBh4C9jdTGSzBmxvY8Vf4uuLc0eUi2QOJMHki8vu
-	 qjLwLil8/dQTyRgoEsLKpVt48yY6uvUe0aWisIEKGS/7Y6/l1U0ZSOC/7GHiz3Onfgcgb
-	 /O0i6QAFdwfoPj+3O4V/P4cXold6MgfjyX4gX8ABpInMq5lEUavPJ98cN5ez1SPkupSUK
-	 8377LPgpHLkDvkDuye1ko7pOqEfh4+oBZaSDeDtDYgNa5v52WxLyScUybSvfmXXJu5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183464;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=zXARlIofiDYxdZbKZk1weGPI4xh7eEObw9I6p6E3LEE=;
-	b=ydDUvqARvseBmQBX9CZ/TEe9SeofYKr3f6x8ga+X8tOFJiTT8b5VawulLS167rVJnwYH
-	 sQvTKTYmWpMqibHe2fwY4eBpFp818XyJ2d9++ZjO5bAZP9yYbY0Sf2uedYpPB3vM78kND
-	 UOqNPs64bluPiKUwDsZMEzoD8+x/Zsptde1HL438OuxuS/7nct+4W++zN5+YW4ZX0Nx0M
-	 hePrvpvOtyVu3l/6IGznyZIHPzIXNshlAf43So7SLjDRzoH/Dwjfzkzz9ezPuuQeYf35Q
-	 O1Nx01DzGIj9RXdOJUJ+kxABGoVPmwlrjDe2U7uJVuUmPorzCLHb9oCDdWP/aUG/A3Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FZMKm2M1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.63
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796183804;
+	b=hP5KKrhZI32hj52kYdWxa2tuVWsVBZCP8CmC9hyHtjXLh4et4kKaiMrRRKdZDpu3qL9c
+	 LUbiC/YCZaTmJD+I2F4yZMyVJi+wXFSNl3F5vZEb8Iuo9VLm7OhOXDGmG0FO/AuXGxROz
+	 v//Xb5dgZU2PPsoSqX39mOj1RZMfq48Y+aIAonybfdLeAdq7g0FxQc9LCUtRjr17qv5Gw
+	 wE3mnZth40ENMrAOMbYipG/8fWGxqVTSvwPVttDtKHYnNrkXCoEuHs2a1NzVvhSQKUGfH
+	 3h4+kSRW4K1byheta4ATFz3smxmmjtRCVL1h6mm5J8cXADigU4jiTs2plhxRiL7mtcw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183804;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=4q2JUSc88TbRLpYfSoy1a/BlJ4Yh21xcOCIIJreFuOg=;
+	b=AMHOS76JULdbS29IM9n8buZZHo48NYRhGHRHKa+nqnMW/cEsbMI+DaDKhWz0xx+HW5Lg
+	 L7Nt6iF5cEvb2pdvbiv1oBBjUMqvuDB5IjSfN2hftHq6K6T1zL1GihoOwVvAQ+TSIJUeE
+	 upQEp+bCXo4yQnN16+/gMNGrbmL7hNQymsjPM5PSsgf2PZ2cLTZEG6I8FK4Cy5ZuiLsmE
+	 tWnxRSdKszcpQuGuez/bKM5fgsV8Kl95wsYblpOSpkhCMEpNnfGe0Qtme4PvKhYYS2ALN
+	 Y8IRT7GOQs0ZVYKeiWNwFEqLtVCrhdu5PlAWfbD1Ig0HSpwZHyyXG35CVaDQ7g8Jlsg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=erX4xRSD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.63
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011063.outbound.protection.outlook.com [52.101.57.63])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D3B4606A322;
-	Wed,  2 Dec 2026 03:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BEFA606A329;
+	Wed,  2 Dec 2026 03:56:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BEFA606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=FZMKm2M1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CBFB1F00893;
-	Wed,  2 Dec 2026 03:51:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796183463;
-	bh=zXARlIofiDYxdZbKZk1weGPI4xh7eEObw9I6p6E3LEE=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=FZMKm2M1z2vPkN14Teq8OVLBRcgGRhAzmstlhUiOiAwHiyJNAUs30xgr2+ivdI27w
-	 cvEuuXWQ183lm4yNLC2TJLtwirK64KFIur/iq8SFMTPIV/0eztCnTqMjsV9GFVXqfG
-	 Qb7Oyfx57hI7qeBqU5vlTsySIxvCJEl75fQ3Vv04=
-Date: Tue, 01 Dec 2026 19:51:03 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,mark@fasheh.com,
-	joseph.qi@linux.alibaba.com,jlbec@evilplan.org,jack@suse.cz,
-	heming.zhao@suse.com,zzjas98@gmail.com,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261130-kbug-l1059-ocfs2-quota-v1-1-ea88bd28639b@gmail.com>
-References: <20261130-kbug-l1059-ocfs2-quota-v1-1-ea88bd28639b@gmail.com>
-Subject: [merged mm-nonmm-hotfixes-stable] ocfs2-dont-free-a-null-chunk-in-ocfs2_local_quota_add_chunk.patch removed from -mm tree
-Message-Id: <20261202035103.8CBFB1F00893@smtp.kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=erX4xRSD
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Gh2zj8ky5rdxAcPkFi0CB3O+9Lh4qVfBkfQOPYffrNdNm/z9Xv2Kek1vk4lLvmh3w/7KbFl+vNuWgH4KX/LOiTmVg3iwHMq9E5L0TB6HMDoa2vsDSqyVFbuwZ5MMhrt7i1oc8ljLghZcD5+QwWtv1iwpAPd0vLIzDFL8QmToz85F8RLNFi9Brk3aDALCB69eq+fksd3uV7kKZAt9uEMGowkGNNgUsuWo4EprJi/HDArJ2Zo0CUZePihrwxHv9WWpXKT7CkaI6BzFzhEoACTkYJTvlME46vU+RALGfb26363VxGXkLbygjGp8/bT5AY8d8VKg2Kogq9w/T0EscX7kQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4q2JUSc88TbRLpYfSoy1a/BlJ4Yh21xcOCIIJreFuOg=;
+ b=LX7tVBfLaw4iVW3ZpNhepC3QqkqcWBvbp3e2xSFbI6wSYTp3g6Px52i1OhCwQnYpIiIwqxd6J3H2o6NhoyCaGhaqhgSqOJ8Rm5FVSp88wcHYnRlCcQlbiD6W/7fLyG81b5ofbpB9JWKOcgkG6KVxW2VFHqe9TkY2DGDVKjI6bnIGbrleQkMkFU+VtJoY3PhgMQCKuDka4Y++GBQydR536AeMWRfOVW27ZAplQVorVhzZ95B/bo4ga6hA+cF+qExhCKaaY/4JGMVVKx19ze8HTm+AJ1XUFKtrLv67+jz556ZXVR7Q9mXBcA5fXGvl2P7gwS8imqEjisScPAgwUtgRTg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4q2JUSc88TbRLpYfSoy1a/BlJ4Yh21xcOCIIJreFuOg=;
+ b=erX4xRSDhc/H+nNSR0iwpAo4jEUdrvACu6c2ca7UuA7o0E9HueOvmtU8huq7TiK4V2r4UyEuop7F0opNVI3J+VLyleIjCGv5jPP+NJCQ8AJk+QCvZcdAdWqoUG1OLGoQG0KrTJaRQSnH+atAsC4DHGxxABlrEVKoD3DM1SPu76kDLr4XiaRmRzxerduqIslVIaCyttbXB/paplrXYFGrIWiSTXyxO6PNT/2ZV5g+zGBPr7LNq5zZToDzlc3x4x3DxvPzuUFdPcVzP1oCDfAUvKEw9aPGhZ0zb/f0Sw9HbZRED+kz3R5UEKD4PrPMxd2pHGg4bDVtoJOhCHLDNKbCRQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
+ by FT1PR12MB268176.namprd12.prod.outlook.com (2603:10b6:170:3b::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 03:56:40 +0000
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
+ 03:56:40 +0000
+From: Mikko Perttunen <mperttunen@nvidia.com>
+To: Thierry Reding <thierry.reding@kernel.org>, Will Deacon <will@kernel.org>,
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, llvm@lists.linux.dev
+Cc: Krishna Reddy <vdumpa@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ linux-tegra@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ irogers@google.com, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org,
+ Elkin Cruz <elkin@google.com>
+Subject:
+ Re: [PATCH] iommu/arm-smmu: Fix use-after-free in nvidia_smmu_impl_init()
+Date: Wed, 02 Dec 2026 12:56:08 +0900
+Message-ID: <5tkbn5f8TCyEvQByV1C01g@nvidia.com>
+In-Reply-To: <20261125222433.1442338-1-elkin@google.com>
+References: <20261125222433.1442338-1-elkin@google.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-ClientProxiedBy: TY4P301CA0049.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:405:36b::7) To SJ2PR12MB9161.namprd12.prod.outlook.com
+ (2603:10b6:a03:566::20)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,88 +100,127 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|FT1PR12MB268176:EE_
+X-MS-Office365-Filtering-Correlation-Id: d55dd611-5f99-4264-681f-08df5028456e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|10070799003|366016|1800799024|376014|7416014|11063799006|18002099003|261009223027099003|22082099003|56012099006|261102123227099003|261021121427099003|261026140227099003|10067099003|261028144727099003|261021123027099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	yCPHV8pWdoMniFKXHTBwvwDBJp51txAi88LudeZBi6HMst0BJOxXi09Bj4oZj2kMv0nktszbXOtFjTTjOoR62wOHssAQ1lgv1ypNmmOOpWTJW7JoFgDEpGVWFACs5ZXa472p3usWaSbDLHL3bPFIZjq0qqAflnKwAw0dPqpoNmSJU8R4ti/xiRdNMM2iToeyvo/cVfWwvK8J0pzmlEDd4vgypeJzNggfkyXNEti1oDZ4hm0oW2QtGIUsCyxAAfcXiqX2nccSqfhEi/Xii8Zu0qmdZd+Pwkd2wLUepFRz935AVjMrFi9Cd3k/0l2i1QP5pG8MJxFl2xTMVwO+FMkG1ALgUoCvh7z66RI6PWPP8Mm1BaxfDfAiSJVQ5lAS+kwc7agmJKR/WkpfP0uwv5x2Yu5SYii+sN70YJo28xQfeXE8zvqSnetou2xp6F88DtKr033xx//9o3vsiD37sW9wy9cb2dj/KQvn82wWt7y7/Gcy4ijzrXQAMLkpfkK5U9vb0PNseOJH+6ajUHey+gTqL4oNZ0YtAYbTkPrx7kdxBJgvl9uadvXClmDT7gSbaBpwq/2VKIq4EEpDY8VPPWobghsOUJakoKo9MYoprG5xxrpXaM51cC0bAPZ9BeHKn8tLExiNL5F618jlsh0xB3tDdFgZa+jpNrrxiBpYwhcs6dM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(366016)(1800799024)(376014)(7416014)(11063799006)(18002099003)(261009223027099003)(22082099003)(56012099006)(261102123227099003)(261021121427099003)(261026140227099003)(10067099003)(261028144727099003)(261021123027099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?RDk4UGRTalJESSsxcVJma0pJSDVJSjFIeDZFK2VFTWIzMy8ycG9oSElpdVdl?=
+ =?utf-8?B?Ym14VTNoUkZZRFdsZThsd21PRW50T0cyVU8vNTlhNmFNWW82U2RBdk90Z0V0?=
+ =?utf-8?B?UG9NMkJKL1pzWDVqZUpINTEwcW83NzNJUEZHc0NXRVRnVFZHQjdvaklLaS9Q?=
+ =?utf-8?B?ZWVqdFAxN0ExVmhWSm5RU2pzK3FJUkttZ24rWW5WenJvaGlKY3g2RUYrQXF4?=
+ =?utf-8?B?M1NVZ2Q2Y2dBcUxiMmVaV25VdWFtbXVMWkFFbHRmblhDaGt1M0d5b0cycmg1?=
+ =?utf-8?B?ZURMcjkvRktGQjIxVmMvekV0MTIyalorZnpnRXB1TzQrS2dIbEVPSXdMS2VU?=
+ =?utf-8?B?Q2crQm9lU25aZ2tnclR6V0xnazZFM0s0T2xKQTdGMFpycGw1YUJ4ejIwVmxk?=
+ =?utf-8?B?R0J2eENIVEpFclZlTVZxZUNLOE4xaVMrbm1HU3MrV0hpUWNTQ0o4cFJTaXBo?=
+ =?utf-8?B?Q0xLVy9PV2xNTDRBamNUVHZsUVFKRDAzT0VjTkJqUkY2cmQwUkFnTWcxSzUx?=
+ =?utf-8?B?ZEdYRmNPK21TN2VCNkZOQnQ2MVVHcmk2bnA5YURqZUszY3ljR2JvdXQreklx?=
+ =?utf-8?B?cjEvWXVuM0tzMU1mU0tBUHl0VjBxQk1SZldESlhhTnd4ZkcrbWNmOEJLZXFU?=
+ =?utf-8?B?K3pIcnYwQXd0U0p2c2Q5RU9uZ1cyTHNIdW1vc2U0T0UzaUZIK3BPQlpFYkNG?=
+ =?utf-8?B?NWRWL0FscUg0b0NGUVJFSHZwSlBMWnZLNEsvcVR3ZFhhdFZNbXl2NnVBOVJv?=
+ =?utf-8?B?SVpXajV5Q3cvbi9tNHg5UkxzTVQ5aGwrRzkvUWxvWTJVeDJFK2Q3MDdHQ2Zx?=
+ =?utf-8?B?R2I5WlloZyt1dm1jb1JLd3NLdmhseDVnK2xEZ2ZyQ3N2Y21RaU5DWFF5MDFs?=
+ =?utf-8?B?bHdHbllEcERhblp1Qk5DUURoRHhWL2kxOGJNQ0hHTW13M1VyWi9iM1c5K1Vz?=
+ =?utf-8?B?Sm9SK2Y2ZWxBVW9TRUUySFc3RzBVRUU4eGNsSGJHVTFTRThsUElXSXVnNDBo?=
+ =?utf-8?B?ZmhjMzd0OGgvWENHM0ZCcWY5T2IrVmZJMjUwZzZpbkVmWVo5NTZyUG8vQmpz?=
+ =?utf-8?B?MFowTitDQXNmSkIrb0V4aEdJM0tFWEVDR2dNZm9Sc1VYU3VObWlJaDdJTDhY?=
+ =?utf-8?B?TDEySXI0K05vdHM1MHRNdWh3K3BOcGdkZ3RTc3VIMXRLODJqcnA0SGVSeU4r?=
+ =?utf-8?B?dkVkYmxvNlJETmNTVXhaQjJSNWVkejN6SWkyQnlBYzBsN1NZZzEvNVQ4c3dY?=
+ =?utf-8?B?WFZoNFlpanlrckViQ2VySGhxV0hBbWtRcjNPSXI2ZUNNTmZTdlZvbFF2LzVX?=
+ =?utf-8?B?NWpsVUhDK1ZFajdRb0lFWnZHUlduZmdlZVRZQytOM0cxYndiWE04S2RTa1lw?=
+ =?utf-8?B?ZVFwUnBHWGtWbzFCYk1mMmR1Z3F0NGEzOEJ1d3RGc1ROVlVvZ3FCK2VzSi9t?=
+ =?utf-8?B?WTk5c3BJMWNya3R2eUs0WjdZZ2JXNGc0Y3UzaGQ4S1ZlS3NZZys2ZFEyd0lv?=
+ =?utf-8?B?WlNKd0hKdm1FdU56MjNSbXcyWjhTc082aDkxZHFsekY3U2R2dTFsb2g2SXhQ?=
+ =?utf-8?B?cmd6R3lPREpyRGdBaG9xeXhIK0RuQlluSElFMXFGYkJreWx3eEkwc3pYNkVp?=
+ =?utf-8?B?YjJvWFZQdFVabU5IWnpCVmx1MEV1WlVtUnBxcURLSVVZbGU4RDYzR2dPaTNL?=
+ =?utf-8?B?V1BYdmxqekpzTnNYeUVZWUFiOG1Bb1V4ZXF6ODc1akd3M0p5NXkwRjBDQTJi?=
+ =?utf-8?B?OWZYaDNGRXN5d2hlVmRSVUpKS1ViN1BFRVVJNC9UY3ltSEswWnZnVU8raFlY?=
+ =?utf-8?B?ZktWZ1BERjRMeDNXeTJmZUtiZUxLUHRiUUIydXhReEZ4R2d3M0xhUDN1RWxh?=
+ =?utf-8?B?anloSG16aFJFeExVdWlFZFRzKzB3S1Z6MmZpZDlDMWMyZHNPK3daSUJGZExq?=
+ =?utf-8?B?dlZiTlJlZ2Z4aUp3RUhleGk1S3ltM2VTUDE4Zy9BaVNkb2pDcmVnOHcvK1FB?=
+ =?utf-8?B?aGJNbVNKUGh6bjRIeDU1Q3ZJQVZhZGp5eVlxcThmUXcxMGY5MFJGbEZ5NThx?=
+ =?utf-8?B?aWNHeTFTOVlaandUeU04SDdUOFQvOXNmcmhmczM0bEFpOTR3Y2Q3NHBrUk5B?=
+ =?utf-8?B?cEJabDhpSTZzcjZMb2NHZlRyZ0Z4QmdGZUJKNWhaZUk4a0hBdEM5bVpmWCtD?=
+ =?utf-8?B?TEtsYWZOeUpmSUpSLzVYZGdseGUwbFVlak1IQ3pmVVF3RVlCSW1SMUVhYTcx?=
+ =?utf-8?B?Qm5FdWtMb2tHZUd0d2JDR1hRVXRualNYamFOdU5TdHRyeCtMdlR0Z0xkdjJa?=
+ =?utf-8?B?M2IrcVNDeFF3NHpRK0hjcDRRaW1IZmxxTWpnNWJpUU84WTNpTFl6SXdEaHVD?=
+ =?utf-8?Q?CYqm8BWD5Qj8kjkoYI++TO2FLWGMG6zz0U0FhjwMdbHfE?=
+X-MS-Exchange-AntiSpam-MessageData-1: VQB25NVl4RpAww==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d55dd611-5f99-4264-681f-08df5028456e
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 03:56:40.6533
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: sPQdWvu4n+zHU6uet1y3dggdrun+5+w9eXgjUz5hpFcfQTEwJSaKq3+sCYeH8c4iAQDvrxPujAu0YQbtZn6kfQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB268176
+
+On Thursday, November 26, 2026 7:24=E2=80=AFAM Elkin Cruz wrote:
+> In nvidia_smmu_impl_init(), smmu is reallocated with devm_krealloc() to
+> embed it within struct nvidia_smmu. When devm_krealloc() moves the
+> allocation, the old smmu pointer is freed, leaving nvidia_smmu->bases[0]
+
+I would add "the assignment to" here, that is:
+
+  leaving the assignment to nvidia_smmu->bases[0] dereferencing the
+  invalid pointer.
+
+Otherwise
+
+Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+
+> dereferencing the invalid pointer.
+>=20
+> Read base from nvidia_smmu->smmu.base instead of the stale smmu pointer.
+>=20
+> Fixes: af9da91493e5 ("iommu/arm-smmu: Use new devm_krealloc()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
+>=20
+> I am trying out new Clang static analysis checks for kernel bug
+> classes, and they flagged this code as possibly buggy. The findings
+> were triaged/fixed and commit descriptions were drafted with help of AI,
+> then checked against linux-next (not runtime-tested on hardware).
+>=20
+> Thanks,
+> Elkin
+>=20
+>  drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c b/drivers/iommu=
+/arm/arm-smmu/arm-smmu-nvidia.c
+> index 2fce4f6d4e1b..a3884966dc29 100644
+> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
+> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
+> @@ -319,7 +319,7 @@ struct arm_smmu_device *nvidia_smmu_impl_init(struct =
+arm_smmu_device *smmu)
+>  		return ERR_CAST(nvidia_smmu->mc);
+> =20
+>  	/* Instance 0 is ioremapped by arm-smmu.c. */
+> -	nvidia_smmu->bases[0] =3D smmu->base;
+> +	nvidia_smmu->bases[0] =3D nvidia_smmu->smmu.base;
+>  	nvidia_smmu->num_instances++;
+> =20
+>  	for (i =3D 1; i < MAX_SMMU_INSTANCES; i++) {
+> --=20
+> 2.56.1.839.g22a8290db9-goog
+>=20
+>=20
 
 
-The quilt patch titled
-     Subject: ocfs2: don't free a NULL chunk in ocfs2_local_quota_add_chunk()
-has been removed from the -mm tree.  Its filename was
-     ocfs2-dont-free-a-null-chunk-in-ocfs2_local_quota_add_chunk.patch
-
-This patch was dropped because it was merged into the mm-nonmm-hotfixes-stable branch
-of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-
-------------------------------------------------------
-From: Zijie Zhao <zzjas98@gmail.com>
-Subject: ocfs2: don't free a NULL chunk in ocfs2_local_quota_add_chunk()
-Date: Mon, 30 Nov 2026 17:56:19 -0600
-
-ocfs2_local_quota_add_chunk() allocates the in-memory chunk only after the
-local quota file has been extended.  If ocfs2_extend_no_holes() or
-ocfs2_simple_size_update() fails, for example with -ENOSPC on a full
-filesystem, or if kmem_cache_alloc() fails, the function jumps to the out
-label with chunk still NULL.  The out label then calls
-kmem_cache_free(ocfs2_qf_chunk_cachep, NULL).
-
-Unlike kfree(), kmem_cache_free() does not accept NULL.  It calls
-virt_to_slab() on the pointer and reads the struct page derived from
-address 0.  This can oops, or warn about freeing an object that is not
-from a slab page.
-
-Allocate the chunk before the file is extended and return right away if
-the allocation fails.  Every jump to the out label then has a valid chunk
-to free.  A failed allocation also no longer leaves the local quota file
-grown by two unused blocks.
-
-Found by a static analysis tool.
-
-The fix and this changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
-
-Link: https://patch.msgid.link/20261130-kbug-l1059-ocfs2-quota-v1-1-ea88bd28639b@gmail.com
-Fixes: 9e33d69f553a ("ocfs2: Implementation of local and global quota file handling")
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Cc: Mark Fasheh <mark@fasheh.com>
-Cc: Joel Becker <jlbec@evilplan.org>
-Cc: Heming Zhao <heming.zhao@suse.com>
-Cc: <stable@vger.kernel.org>
-
- fs/ocfs2/quota_local.c |   13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
-
---- a/fs/ocfs2/quota_local.c~ocfs2-dont-free-a-null-chunk-in-ocfs2_local_quota_add_chunk
-+++ a/fs/ocfs2/quota_local.c
-@@ -1003,6 +1003,13 @@ static struct ocfs2_quota_chunk *ocfs2_l
- 	struct buffer_head *bh = NULL, *dbh = NULL;
- 	u64 p_blkno;
- 
-+	chunk = kmem_cache_alloc(ocfs2_qf_chunk_cachep, GFP_NOFS);
-+	if (!chunk) {
-+		status = -ENOMEM;
-+		mlog_errno(status);
-+		return ERR_PTR(status);
-+	}
-+
- 	/* We are protected by dqio_sem so no locking needed */
- 	status = ocfs2_extend_no_holes(lqinode, NULL,
- 				       i_size_read(lqinode) + 2 * sb->s_blocksize,
-@@ -1018,12 +1025,6 @@ static struct ocfs2_quota_chunk *ocfs2_l
- 		goto out;
- 	}
- 
--	chunk = kmem_cache_alloc(ocfs2_qf_chunk_cachep, GFP_NOFS);
--	if (!chunk) {
--		status = -ENOMEM;
--		mlog_errno(status);
--		goto out;
--	}
- 	/* Local quota info and two new blocks we initialize */
- 	handle = ocfs2_start_trans(OCFS2_SB(sb),
- 			OCFS2_LOCAL_QINFO_WRITE_CREDITS +
-_
-
-Patches currently in -mm which might be from zzjas98@gmail.com are
 
 
