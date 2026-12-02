@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221098;
-	b=ubDDQ+g0nmA4FTNMEV3n0Xsj6bK0tpyiJ4vbv+IUZfeLAqoGvqI3vcI4SIomK0ogYZFm
-	 ioLG1GmusZDpVYaGHBxCLkYL5Jn6K0Y+NZyY1rG9+InEDS2qUdSUySJMhz+mzQwzMepaz
-	 t8ZFQDpovzCUsvdmWaKgUJiyNkA+BhdigzxxScfqmo81n3VO9oi+JVtX8Bw13AfMdSYQg
-	 gTXGWInsOtBKTp/615DV9xTB9lxsIQsxDSpHWUzkKtRCYdSBBlAmDPXWPn9u7U7lk92LN
-	 r8rvq7EUbf0NvccROmvthbOBEElB9515D5g899wb7sSdk9epbddoOcZ9owfZN4VI4cw==
+	t=1796221101;
+	b=P95IRVfyyRSBR1DmMpaMavOyHduaHD+RMftgSzE6zUkYN9LkMyeNwiJqUvZtznbFNSRw
+	 PHO/VtYtotNv5hmWHcv20sC7r5tIYkDLFwG46TYToVtCC2XhHfn9NYzwsank4pcJVXeZT
+	 afZE8le44WW93+Tf0rmxnUBJd402iSpJWCge/ni2kOw73XULN8NjRMBI/HmsBkEld2Wrw
+	 fxXl1ujT/qXWKmkshSA4kvfsPfpPOHoN1601p6TDMyzLGb50vgs9SWgyk4ECgDbAAWiAi
+	 pX/ZK5QaGSjYIbkkslnmTXzyCOkOO0KXnBbanDfNdoS0PgNKbjg3JcNisZxD/6lbUCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221101;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=U2cMVOfW6EsYoVo25H1w7B7ZqQW6S29JwLLLyuwqL8o=;
-	b=DDt3exHHuiyhjLdmoaj+qWwdou50Wkdv0eqzdO2dGS/T0s5nUS5ZFwUknp1y4tGL8/lc
-	 RTI9HalvFvDxvNJrY2LJOuqRKIjFrjFEqzboYU/sap3zlxXJy3XRkYxKE/FJ8ojHk1KxL
-	 CiK2QDps2Vsea4T2+JU6+LJW6g5taTGC7DmWT0C1CKEl3kVz2t7Tmjtqg89a9hfXNa4z2
-	 zRKtqW2s33gZkvdDAgzZ0boNwoQoEWXZMWcGUm63dvfCDlJ7lqdfGiQYN0ojdGlukYnLs
-	 lrbrHAbik7FIikKh04ObT4jbVgUgGOIV4TBnqWc2z0vcMoekmu85z7hMticuSFNySmw==
+	bh=FMuokznK2lvvo/Io05qTof7mhDbnL+h+MxUhELa2Gs0=;
+	b=IDFDOOJ8WeRjDmsSKLMjTFqmun/SHFROnM7Ype+NDJJwyGI7Uf5DiKqeqj5UbWtXos98
+	 WYdmTy5zZjK4oYT2KMkEImTlZLiNu92gYP/KFL8yRDXM5YQ4DTVruNNksUOQpCoTOfRay
+	 WcHFvS9nsSI2Ps556SmFkqGS4f0Rl6ojZn54himKTv9fEXKrb+xUmJyWk5Dbx0v2fxrEG
+	 BMmfYiZSpTovPZaRr6ey4aR+/XlN1WF6koNWZU37OnAV2yigc97X/Bii9EqHdpYhG9JID
+	 Q8EXYB6Cki7gFh356VHKJNhRNr7CpwORjIkSJk2O1S2FiHZjm050blLeXe6nqjZJscA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="k/6KvrId";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bl2xOjlc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E98F1606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A9F606A331
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k/6KvrId
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D44511F0089B;
-	Wed,  2 Dec 2026 14:18:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bl2xOjlc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01BC21F000C1;
+	Wed,  2 Dec 2026 14:18:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221097;
-	bh=U2cMVOfW6EsYoVo25H1w7B7ZqQW6S29JwLLLyuwqL8o=;
+	s=korg; t=1796221100;
+	bh=FMuokznK2lvvo/Io05qTof7mhDbnL+h+MxUhELa2Gs0=;
 	h=Subject:To:Cc:From:Date;
-	b=k/6KvrId4OVCHyBUd64fQD6b78B9DjQNDTqXbaUjJIFfeJJ+EdJzGxoA5uYsl4/5p
-	 ckyizIK5pCAM97aImfjVyR99J3wGnvKy8dSyDTrz6iUMEpH6IU0lTWFRUCDnJsGnau
-	 N9kLCk4/1cHfXqd+4TA1YEOC7G+DMX3a66N9ef4M=
-Subject: FAILED: patch "[PATCH] gpiolib: don't overwrite the entire flags field in" failed to apply to 6.12-stable tree
+	b=Bl2xOjlcWb0qYt8Rah/yZNsEwWLknxJnweYcBK4zZ+EMGJ7iVgWgODzHzR4LAh/bs
+	 GjvN1/+66DQB/aX6BqZU8GuacxtPBRQrnmZreIWBtAfdchfZAuKw2xwfdY4jhslYHJ
+	 v5kbO4NoeXGwR/qqWbuXHHtHkrKu9oBvawnDO/To=
+Subject: FAILED: patch "[PATCH] gpiolib: don't overwrite the entire flags field in" failed to apply to 7.3-stable tree
 To: bartosz.golaszewski@oss.qualcomm.com,warthog618@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:06:27 +0100
-Message-ID: <2026120226-attitude-radial-6af0@gregkh>
+Date: Wed, 02 Dec 2026 14:06:33 +0100
+Message-ID: <2026120233-apron-masculine-33d6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x 8ed87a9adf48703b5729f9d020eb15fa79ffb099
+git cherry-pick -x 63d7aedf6add8a24415af4c010588f63fa7296ab
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120226-attitude-radial-6af0@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120233-apron-masculine-33d6@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,40 +79,62 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 8ed87a9adf48703b5729f9d020eb15fa79ffb099 Mon Sep 17 00:00:00 2001
+From 63d7aedf6add8a24415af4c010588f63fa7296ab Mon Sep 17 00:00:00 2001
 From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Date: Tue, 10 Nov 2026 14:47:01 +0100
+Date: Tue, 10 Nov 2026 14:47:04 +0100
 Subject: [PATCH] gpiolib: don't overwrite the entire flags field in
- gpiod_get_direction()
+ gpiod_free_commit()
 
-gpiod_get_direction() snapshots desc->flags with READ_ONCE(), updates
-FLAG_IS_OUT in the local copy and writes the whole word back with
-WRITE_ONCE(). Any bit that a concurrent user sets or clears atomically in
-between - for instance: FLAG_USED_AS_IRQ from gpiochip_lock_as_irq() - is
-silently lost.
-
-Update FLAG_IS_OUT with a single atomic assign_bit() directly on
-desc->flags. The earlier READ_ONCE() snapshot is only used for the
-open-drain check and stays.
+Use set_mask_bits() to clear all request-related flags in one go
+instead of risking racing with concurrent users and overwriting any
+changes they could have done between READ_ONCE() and WRITE_ONCE().
 
 Cc: stable@vger.kernel.org
-Fixes: 2559f2e09211 ("gpio: reinforce desc->flags handling")
+Fixes: 35b545332b80 ("gpio: remove gpio_lock")
 Reviewed-by: Kent Gibson <warthog618@gmail.com>
-Link: https://patch.msgid.link/20261110-gpio-desc-flags-atomic-v3-1-2f463bce8086@oss.qualcomm.com
+Link: https://patch.msgid.link/20261110-gpio-desc-flags-atomic-v3-4-2f463bce8086@oss.qualcomm.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
 diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index acd3a1710f84..91041ce0fd49 100644
+index dc0f21f1fd3e..a26ea4bfb99f 100644
 --- a/drivers/gpio/gpiolib.c
 +++ b/drivers/gpio/gpiolib.c
-@@ -489,8 +489,7 @@ int gpiod_get_direction(struct gpio_desc *desc)
- 	if (ret > 0)
- 		ret = 1;
- 
--	assign_bit(GPIOD_FLAG_IS_OUT, &flags, !ret);
--	WRITE_ONCE(desc->flags, flags);
-+	assign_bit(GPIOD_FLAG_IS_OUT, &desc->flags, !ret);
- 
- 	return ret;
+@@ -2710,24 +2710,23 @@ void gpiod_free_commit(struct gpio_desc *desc)
+ #ifdef CONFIG_GPIO_CDEV
+ 		WRITE_ONCE(desc->debounce_period_us, 0);
+ #endif
+-
+-		clear_bit(GPIOD_FLAG_ACTIVE_LOW, &flags);
+-		clear_bit(GPIOD_FLAG_REQUESTED, &flags);
+-		clear_bit(GPIOD_FLAG_OPEN_DRAIN, &flags);
+-		clear_bit(GPIOD_FLAG_OPEN_SOURCE, &flags);
+-		clear_bit(GPIOD_FLAG_PULL_UP, &flags);
+-		clear_bit(GPIOD_FLAG_PULL_DOWN, &flags);
+-		clear_bit(GPIOD_FLAG_BIAS_DISABLE, &flags);
+-		clear_bit(GPIOD_FLAG_EDGE_RISING, &flags);
+-		clear_bit(GPIOD_FLAG_EDGE_FALLING, &flags);
+-		clear_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &flags);
+-		clear_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &flags);
+-		clear_bit(GPIOD_FLAG_IS_HOGGED, &flags);
+ #ifdef CONFIG_OF_DYNAMIC
+ 		WRITE_ONCE(desc->hog, NULL);
+ #endif
+ 		desc_set_label(desc, NULL);
+-		WRITE_ONCE(desc->flags, flags);
++		set_mask_bits(&desc->flags,
++			      BIT(GPIOD_FLAG_ACTIVE_LOW) |
++			      BIT(GPIOD_FLAG_REQUESTED) |
++			      BIT(GPIOD_FLAG_OPEN_DRAIN) |
++			      BIT(GPIOD_FLAG_OPEN_SOURCE) |
++			      BIT(GPIOD_FLAG_PULL_UP) |
++			      BIT(GPIOD_FLAG_PULL_DOWN) |
++			      BIT(GPIOD_FLAG_BIAS_DISABLE) |
++			      BIT(GPIOD_FLAG_EDGE_RISING) |
++			      BIT(GPIOD_FLAG_EDGE_FALLING) |
++			      BIT(GPIOD_FLAG_EVENT_CLOCK_REALTIME) |
++			      BIT(GPIOD_FLAG_EVENT_CLOCK_HTE) |
++			      BIT(GPIOD_FLAG_IS_HOGGED), 0);
+ 		gpiod_line_state_notify(desc, GPIO_V2_LINE_CHANGED_RELEASED);
+ 	}
  }
 
