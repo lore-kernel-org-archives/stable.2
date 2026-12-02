@@ -1,50 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.133.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209120;
-	b=gWdp0GN8wDY5MNc0BM2x+4GjxVpWNGVujaVvhsQTfvPRIvxVJNMtLDPMjmrmyXNQS2Yg
-	 BO+/yiTG23iKLm7wPLJJNz9enm3Y1i6Ow/qqQ7yP0lF3yaNFh1TLLFTWDi5KKe3wl7kI6
-	 129VHdbwcZZWcRpDbDmenREf4KfKSfVxLTx3K9PJ7PqC1Go1sizGaNOIuCbhd14S/Sjph
-	 gHskzcOofYgnXWmSUDpVYHzFfsy36Rt5EhlrCqzpLXxLyfOF5hDDLz81PdS5qpSDCNmTi
-	 huKa+/Y12z9dDCMEwpF3gMlXtvCnb8qFwmYa2xSQ5dWj7fWWdtl3MZ5N3CJmSRVXu0g==
+	t=1796209399;
+	b=KdF1E68zJhHCTiW6xoHB5IA+1xVMhDSb39UT0eBE6bTE+KdSJSu5FxfWiqeOAubCM/6f
+	 6gkJl33q+g1vwTkzn4AycGXxY/bQFO9vVMjN5HsMhyJExNYNwibmDa3fIE0UFsSoqBFz7
+	 cOLCLRy1WxcBbPjD7XbYjy3cnBWtLihfaXRufpLVm6yBwIMvqQBb3KPHNEB755ohrxHz5
+	 XV5m1kM8qfEB+/KXO9ORtJHGKO2LQFgbVM82LLd4VIAYCmrYqHJzA9PTMPMQyEAL8EsPF
+	 2wf1mWseuIgs7W9Fv0+oQMjQBw10YmjVi02YyJZbHrE6V9k0jflb209i7t4yOVqynHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209120;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HW0Lm/8DLsgYfY/x7HR7x8rwLPVBy8mZKhvMaaDCV6M=;
-	b=azWgZ9beRW/aoCuovoYVmz3iICKs277zs0ECYq5tH16W+spq5Su1rmeer/wTgmPtU0u7
-	 PPk0CgFVgdSfRq11/ejTzuzFlyt3DZDXR5yEBEmRlOLpOXnP072BOua5YroqFwc/7PTcc
-	 L464g22NmmE++bsNFkZK/f6ZXUNtaiFdiHV22kghT0B2dGNvwEtcso780O676BhLISV1D
-	 QvfwuL5D5m6aEPZrgAfInlqA6JzqP8X5jq4nt2E4Sc11KmJSFziqYlng5G9cTKcT2RZQ9
-	 4yIXU1Ve1MaVWwMoyxCIWik7uh1e9FpSGuW8DWPl57LWIYANzT4isFhpDjreXgx/adQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209399;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=LwKOHEkiKeGRIQHpSd8T3f8dx4P+yVhldxbNTMbKKLk=;
+	b=f+HzA3zV9mng3kOzonGZShYWyMbqAE+2VUwv6TboUfUBMYcBioYPConCMEXH8XLTUw+H
+	 5ngzvRmL4jHZqqmzY7Pcug1hDW5vbT9wNKryFkl9fnar66OvuvcH5hD9zG0kfTf770gGW
+	 SrTWrS+WPiVETzIwgSV18UCIBuLJPk2VHTtB4lnw2TTu11MyPqSSXsrurgMI4FI/xUL4C
+	 UrkXv9UdZykPRJclYkkuRzP8CBQ4MzQg+dkDinmDam0Ok1Cvikdq8DhNvkpiq7psaOpSu
+	 enEU982u83kFAYxLBQ0UCT7GyOJ1WQYz2gINaDP/Ip+aJsNuGVRaZOEOXe82ZmWlUCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=144.76.133.104
-Received: from mailout3.hostsharing.net (mailout3.hostsharing.net [144.76.133.104])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JKTeuCup;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D0F606A31A;
-	Wed,  2 Dec 2026 10:58:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D0F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "GlobalSign GCC R6 AlphaSSL CA 2025" (verified OK))
-	by mailout3.hostsharing.net (Postfix) with ESMTPS id D6CD3D51;
-	Wed, 02 Dec 2026 11:58:36 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id 9A5B260CFB50; Wed,  2 Dec 2026 11:58:36 +0100 (CET)
-Date: Wed, 2 Dec 2026 11:58:36 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: ChunAn Wu <an.wu@canonical.com>
-Cc: bhelgaas@google.com, linux-pci@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] PCI/AER: Keep ANFE masked on Dell Pro Precision 9 R2
-Message-ID: <aw_53Byl1bki8ekl@wunner.de>
-References: <20261202032740.123728-1-an.wu@canonical.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86650606A33B;
+	Wed,  2 Dec 2026 11:03:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86650606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JKTeuCup
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Lw
+	KOHEkiKeGRIQHpSd8T3f8dx4P+yVhldxbNTMbKKLk=; b=JKTeuCup3oQUJrxWZn
+	ZNg5PkRgiOKUKK4V9xo2ijktuk7G22gmXgg8i1M5FP7SO2XgOr+6LMWQVmpzNYFj
+	wQeKkt3R/kJN6AQFDC9XMX+85pw31S6gYQIGMqFx3kZsoCXshn31DMG1J2Jo17dQ
+	aM0yOtCION2XHv/o2ofMMH9Eo=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wCH_qHa+g9rbdpLLg--.41411S2;
+	Wed, 02 Dec 2026 19:02:51 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+Cc: linux1394-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] firewire: core: defer old_rom assignment until kmemdup() succeeds
+Date: Wed,  2 Dec 2026 19:02:50 +0800
+Message-ID: <20261202110250.1641372-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,67 +60,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202032740.123728-1-an.wu@canonical.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wCH_qHa+g9rbdpLLg--.41411S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZrW3JF4xuF4kuFy5Zw1DJrb_yoW8WF13pr
+	WUtFyxZa4UKayrGa1Duayrury5ZwnFyayS9rZ7J3ZIk3W3C34FkryFgry2qwn0qr93tF45
+	JrZxKr1vgryqyr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jp5l8UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RuT42sP+tsYqAAA3z
 
-On Wed, Dec 02, 2026 at 11:27:40AM +0800, ChunAn Wu wrote:
-> Since commit eddba19b8b5f ("PCI/AER: Support Advisory Non-Fatal
-> Errors"), pci_aer_init() unmasks Advisory Non-Fatal Errors (ANFE) on
-> devices with native AER.
-> 
-> On the Dell Pro Precision 9 R2 PW9R2275, enumeration reads absent devices
-> behind some bridges, such as the PLDA PCIe-to-PCI bridge in front of the
-> BMC VGA device and the PCIe switch in front of an AMD GPU.  The bridge
-> returns a UR completion and, with ANFE unmasked, also signals the error
-> through Firmware First.  The firmware reports it as a fatal error even
-> though the hardware severity is non-fatal (bit 20 of the Uncorrectable
-> Error Severity register is clear).
-[...]
-> - Tested on Dell Pro Precision 9 R2 PW9R2275 (BIOS 0.0.8): no GHES
->   fatal records, and both amdgpu and mgag200 probe.
+In read_config_rom(), old_rom is declared with __free(kfree) and assigned
+device->config_rom before calling kmemdup(). If kmemdup() fails and returns
+-ENOMEM during fw_device_refresh(), the cleanup handler frees old_rom while
+device->config_rom still points to the freed buffer. Subsequent config ROM
+reads (via sysfs or refresh retry) then hit a use-after-free, and
+fw_device_release() double-frees device->config_rom.
 
-That's a brand new machine with the latest "Granite Rapids" Xeon CPU.
-The BIOS version looks like it's still in beta.
+Defer the assignment of old_rom until after kmemdup() succeeds, inside the
+fw_device_rwsem write lock where device->config_rom is replaced.
 
-Isn't there a newer BIOS available from Dell?  Do you have an FAE or
-other contact there whom you could ask for the BIOS to be fixed?
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Usually quirks are only accepted if there's no newer, fixed BIOS available
-and the vendor is never going to provide one.
+Fixes: b330f98ff238 ("firewire: core: use cleanup function to release cached configuration ROM")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/firewire/core-device.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> +++ b/drivers/pci/quirks.c
+diff --git a/drivers/firewire/core-device.c b/drivers/firewire/core-device.c
+index a68100d3d..130c15b07 100644
+--- a/drivers/firewire/core-device.c
++++ b/drivers/firewire/core-device.c
+@@ -797,12 +797,12 @@ static int read_config_rom(struct fw_device *device, int generation)
+ 
+ 	device->max_speed = speed;
+ 
+-	old_rom = device->config_rom;
+ 	new_rom = kmemdup(rom, length * 4, GFP_KERNEL);
+ 	if (new_rom == NULL)
+ 		return -ENOMEM;
+ 
+ 	scoped_guard(rwsem_write, &fw_device_rwsem) {
++		old_rom = device->config_rom;
+ 		device->config_rom = new_rom;
+ 		device->config_rom_length = length;
+ 	}
 
-This would better fit in arch/x86/pci/fixup.c so that's it's not compiled
-on other arches that don't need it.  Also it should be #ifdef'ed to
-CONFIG_PCIEAER.
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
-> +static void quirk_dmi_no_aer_anfe(struct pci_dev *dev)
-> +{
-> +	static int dmi_matched = -1;
-> +
-> +	if (dmi_matched < 0)
-> +		dmi_matched = dmi_check_system(no_aer_anfe_dmi_table) ? 1 : 0;
-> +
-> +	if (dmi_matched)
-> +		dev->no_aer_anfe = 1;
-> +}
-
-Why not simply:
-
-	if (dmi_check_system(no_aer_anfe_dmi_table))
-		dev->no_aer_anfe = 1;
-
-?
-
-> +DECLARE_PCI_FIXUP_EARLY(PCI_ANY_ID, PCI_ANY_ID, quirk_dmi_no_aer_anfe);
-
-Applying this to all devices is pretty heavy-handed:  It means a DMI check
-is performed for *every* PCI device on *every* x86 machine.  It would be
-better to constrain it to the Vendor/Device IDs that actually need it.
-
-But again, if Dell can provide a fixed BIOS that would be even better.
-
-Thanks,
-
-Lukas
