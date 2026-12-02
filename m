@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220831;
-	b=XFInsB+lfvog3FxuuX7hTCVwL+g6fGmAnzvLnv12syEOya5G7OmPcGjertNZZyasmm4w
-	 QP5ntGr0RgL9lV9586yQ6CId8UUWMK/gY7t1Xni7cy5yIRBPS0bah5YJ6OQyoSj7Vf6y0
-	 pqBwicTMOWVlE1fgOlS8hJ3fX7mtvJ7OvG/Lig3w0ZoMZYrOwl+jmM6Wq27uvpP2vOwAO
-	 NO1VZsQc0Yw45h2ZUA2PRb7KU6nGTepfi2aeBAcnmIgcS174A8tBk6SULG400djSuGoLL
-	 T0L4VKTqH3NxcgW4kaJCh1AaEfWfemjxKeZDrPC3xdHVVaPl76J5MkQX1CrfuwEQz5w==
+	t=1796220835;
+	b=fTIRkjEPK7YAUQsRd749NCI8R6v7EirqXpkh1y8EXf1pi8p+CCJdDLZWtIbD0fxS4KcS
+	 ZTOplMBqTreuf+kLzbXdH6yi6H3Yqm8Wd4YTuRB9w4GEaT4GOj1ba5RLU4qYcsZhQVdBC
+	 gHyb6xodXsh+Za/Gj9YBH/o3RQZ1vGPH8pNGalqB1u7bkrluSOaBVKJlQ5xkxVM3rm0xR
+	 tq/F5gh/BCyrXxraAuPDVJWyuc1+VNwoC/L2nwCh7Tlg29hXqmerixvKA6BpS5Qfa0icW
+	 8Wxgiu7whCnUx9pSMU9N33jqWAvhNM+2xsptyOfo1EGG2ZMcMBDt/DKi/DCfJm4bNzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220831;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220835;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Unah/N5RQwIdt0Zz5s0o0U0D1f3JRogl91G3ZgA2cro=;
-	b=gKi7Pfl5cB3bhEqsy0XFOvhG2Uqv6vvZFmaV7hgFV1fCsfQukj8MURkAs3xGpYGFCfPO
-	 HQIoO6KzjtnyaNi3G2YKEiwF0S9xr19L8XHaMKXZ8sT4mkwhvvNC8UlyINSCPb/VWjO9C
-	 SsE+yt+Zad//ydKg7VFMmWXRNos8qPBR5lzSBrFM/h1wgfwsU0Ld45O543Ka9O+HvgcbD
-	 hYHQVq0TUmfpHhMVb1R0u4LtOlf1sg0dR7z3XPMdnjoXNT+0jwFF0Bwf/cpDPSXpoFJC4
-	 c3QVjAiyh/i5pOAdDkXKneYrEI3no+0XSWaQmIEX9e+J3GhbZCI2RfnINyDjCJyRFSA==
+	bh=a7uyBJ9z+1McyNAWUqABf4+TVoHZZFYEqip564IixG8=;
+	b=KStJWHPREn00qsq/p5+t6rDkbtTCz01bFtUqf03HTwxwzvJwYBcMKPye6zsGbNO5reje
+	 pfzwW06wNJ/B5X7PBPm1dovNbRPxtnricSPXZO+znZ+agsRmGJrgUVd/lr9d7RgZXGGx3
+	 l86wMZduhWE3A1AgS2BM2EKobSBVrGPVeTheIIOcmidNz+eShtB2J6jQMY/d2lWkQKdNd
+	 7k+VBKcqYK1hYdShBFm4wYn8zBbzQ7z82VBqwxj5ZzBcNv5J4FhbC5SJj2eDhdHFc1HEY
+	 53KLKD3dg9Ka1+5KfOVLG12MvPrnhixBNYCAOydFZntDCjlErH14NnbtyHCiFBc7piw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a63xIc6Y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tI+PAYXB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6352B606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:13:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B566606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:13:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a63xIc6Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DF31F00896;
-	Wed,  2 Dec 2026 14:13:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tI+PAYXB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A6BF1F00896;
+	Wed,  2 Dec 2026 14:13:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220830;
-	bh=Unah/N5RQwIdt0Zz5s0o0U0D1f3JRogl91G3ZgA2cro=;
+	s=korg; t=1796220834;
+	bh=a7uyBJ9z+1McyNAWUqABf4+TVoHZZFYEqip564IixG8=;
 	h=Subject:To:Cc:From:Date;
-	b=a63xIc6YhB+wDNO3tBZcL0R6MDEk13K0ZMv7G5I5eEdsKe92mupUmgfGgKpBvzBrX
-	 SEqY4Jzs5qfsHN3yFecZMUK4kgpjwBtUKtsbemB6rfc0D4uh90t+K6Ic4h59xIVgLz
-	 ms3VxcdoLwLubVX86oVqCijoUO8nNhY9ZmtK/Z5I=
-Subject: FAILED: patch "[PATCH] drm/vc4: Hold a runtime PM reference while allocating the" failed to apply to 6.6-stable tree
+	b=tI+PAYXBSSlNKltITtBPDg1qIJnvwteD5D83PYYDCS1CDnis64IOTn2AnxKl3+Wwg
+	 bScjKo2UalV3EfKkuKods3RqYU17sY1uw2OZuAV34T6eob3oX+lRq9jg4cE8CftOSC
+	 n+yOPlk/AXZ7brZ/m6n0+jiZuDChrAU+6hg/KSvs=
+Subject: FAILED: patch "[PATCH] drm/vc4: Hold a runtime PM reference while allocating the" failed to apply to 6.1-stable tree
 To: mcanal@igalia.com,itoral@igalia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:42:33 +0100
-Message-ID: <2026120232-yapping-carded-0f91@gregkh>
+Date: Wed, 02 Dec 2026 13:42:48 +0100
+Message-ID: <2026120248-italicize-junkman-84ca@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x a7d7a25b566635ac1ee6af1c3ef06484cf752c3f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120232-yapping-carded-0f91@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120248-italicize-junkman-84ca@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
