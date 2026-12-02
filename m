@@ -1,47 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220938;
-	b=VAH9A0VMO4t74fbRZlvGOanIJTI+bMn1ZoXNW1lYrUeUB5/oc9NJSdG2/LogZZLKHInp
-	 wn8mIi8VFrD11S5bfq3aEYEuYlQdDgJVaIRwLvu9K+BTTAWQWIV1xfiuI+hQ8+e8sgglD
-	 dF0bJslBLOigkBh9M43WWDbDq039xWyCIUmooo7P1WEHbNhlvFe6XoMlfgwTBN6CFunK0
-	 eRXrqtgaV+4AFu8UYW6H21Rn6EeRGtrtzbk1X5MVegS11F4AfEztIGsh898Ss7SSYhTDD
-	 oq8pj3kKTzRyyOF8KJ7FN5+44xn4d9PvUVin0Am77jcb1DhJex9K35dsN/ldidX3/1Q==
+	t=1796220941;
+	b=RTBdLgzqd/SESiH1fqS+bmqv5uUGlTsZLWEqpF/j3sikSe/2D1qgfyP7pLg9yfhqBEZb
+	 /nfHSc1DJvGxj8eHlnmTCU7yJ5OovOlV04KMQq7SiziNt0w0UwkuVgQQMumP7wD8YriUS
+	 1FC7o++vlkYycb0/bvoR8pIG5ZmB+DqDXFUl+Z0HojLbgNF47RlGvcVmJP2/7k3VMOEA8
+	 zwexSKPvTIsXG3autOjoU6RsU+hWLinrx+9HqK/uNqlEEP0xmN8zZhJp/RWzjjGZVMM+b
+	 IeHgpm3pCb+FLa55hQYJkub4zRZG9J8pt4RIVMsGue7i0iGBgCtw+DpJMK2ySYRKqqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220938;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=NzdZPh50IxVfCqPC4XjvCkVaGpn4f1RCBbOR8wJ5GEk=;
-	b=SFccsS0TUSoZ1ZXU1GcTefoTP2qgpZoMFMM7d5Axgxm3qoyhfNL82WzanEFcq7YQ2mYr
-	 DD8jBP2k5XEcC3dUDtdCY8AdZ3//8FYX8lI77rB3kldRHpREQAzWTh/8B1+tK4z9DY62X
-	 8aP7ImZ279jM7bdMUmZpSIkGlBsgc3x9RDIm/3Ugl62a5vn6zzpyP9iL7bvxIaxsfETU2
-	 faV+fTfkVt9+R7ww05ONTf5oQZ6InbwyLKxCRAPf4tzoIrIK0sOqn0hkggN3pNtoe5Or+
-	 ZpI9SbcLwsSFHhy0kWKebnqixlr4cXQ+SHSZDF4PBx6HmlG4tH3plcLQ/7qd9Zky4OQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220941;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=Spl8vUvRFfPULTlIxzY84IrnFnUptBuAeVXFifxY4Qg=;
+	b=MQF+G+yXQQRA+oVzxWcwTo1JW+nwbqjjHUVdFANhkF2aqoD8j9jODHKEgsAL/sDB1NAS
+	 FDrMn1Y8/FkkBDeJ2BXh7s3lzp6MeMyYiZ07DemdVxfB0csLlWDBW5eOFUq7oRINODcQO
+	 Rr63dq/9oPR45GM/9W4SfIJhI6PtO9jC8dCmTQcRfE3fsBWcxONOiOpb2b5Q2HJ8Jdjm9
+	 qH6iRklebAEer0plBFkMUtrPR7Vwx7mkE4YBGA3QhYAcCKJkz9fg6E/Av4wb+AUtGguwg
+	 kCtCacKjC6o3kNEjLIDokn4erI+IYHe5nA+c9ou7fDYlMwgE/2vohOSOkY8ogpISKag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yAz3enPE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hsal.es;
+	spf=pass smtp.mailfrom=hsal.es;
+	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b="NcI/jlkO";
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A46C606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:15:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667D8606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:15:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667D8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yAz3enPE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00CFE1F000C1;
-	Wed,  2 Dec 2026 14:15:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220937;
-	bh=NzdZPh50IxVfCqPC4XjvCkVaGpn4f1RCBbOR8wJ5GEk=;
-	h=Subject:To:Cc:From:Date;
-	b=yAz3enPE5U9OIMU9PI0c9U6RvO+MKtF7vwnmFWM/2fR1CuRhWnBq0qBXZEeoKciTE
-	 mo11Yj0aAXLmH1JDIj8wQ98xeWouKId759yaaJLmLpwZEte5KsRQXsk43ej2rEsxSo
-	 BBiJ/LLbTH6X2Ypw5OvJSIyq+YfWxmvzTVJb8a0w=
-Subject: FAILED: patch "[PATCH] drm/vmwgfx: close TOCTOU on guest_memory_bo in surface" failed to apply to 6.1-stable tree
-To: qwe.aldo@gmail.com,sashiko-bot@kernel.org,zack.rusin@broadcom.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:55:28 +0100
-Message-ID: <2026120228-produce-outspoken-1b00@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=NcI/jlkO
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jfftL40H3zKnTl;
+	Wed, 02 Dec 2026 15:15:38 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
+	t=1796220938;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Spl8vUvRFfPULTlIxzY84IrnFnUptBuAeVXFifxY4Qg=;
+	b=NcI/jlkOAJldqiyD7ON4yBskmGBEaH43xV0g00gD2aXHSQJ8VF/8MuxhbTLHG/ffDVqOvf
+	LCDCVx039a9b4GFrBPugPRoDDl3dLn+cYps8/oW0/EONOXJVOWo9MAuKlN9QgtqEIVwym1
+	dYkip3H9kpHpI3Et4YPV6sI5sLyjfBk+NFqc6EsiDfW1LChmyheymrFNfLSzZ8oE1sTcNp
+	DJIG7iCEv8sWScE2OO680tBd51nFDQk/YQO4OopNZG2HNQlVL7hn/+ALIqg9a2NMhjzYpD
+	V/90FUo13B42X62ObRqPhIKDr24XTNIQ6u4jjmjn4R9lieWST+0O20iR4mc9kw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=hugo@hsal.es
+From: Hugo Sales <hugo@hsal.es>
+To: stable@vger.kernel.org
+Cc: Ivan Lipski <ivan.lipski@amd.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.18.y] drm/amd/display: Hold the VRR vblank reference only on active CRTCs
+Date: Wed,  2 Dec 2026 14:15:37 +0000
+Message-ID: <20261202141537.3124615-1-hugo@hsal.es>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <2026120214-skype-ungodly-24b4@gregkh>
+References: <2026120214-skype-ungodly-24b4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,112 +74,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jfftL40H3zKnTl
 
+amdgpu_dm_handle_vrr_transition() takes a vblank reference when a CRTC
+state turns VRR on and drops it when a later state turns it off. It only
+looks at freesync_config.state, and disabling a CRTC keeps that state,
+so a suspend or DPMS off with VRR active keeps the reference
 
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+On resume, drm_atomic_helper_resume() first calls drm_mode_config_reset(),
+which swaps the CRTC state for a zeroed one. The restored state then goes
+from VRR_STATE_UNSUPPORTED to active and takes a second reference, and
+the first is never dropped. The vblank irq stays on for good, so the CRTC
+never idles and PSR is never entered
 
-To reproduce the conflict and resubmit, you may use the following commands:
+A VRR change on a disabled CRTC can't take the reference at all, since
+vblank is off there and drm_crtc_vblank_get() fails with a WARN
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x 30131b82b062180183a09a97183a944fadab72ee
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120228-produce-outspoken-1b00@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+On a Cezanne laptop with VRR always on, each suspend added one to the
+eDP CRTC's vblank refcount, and it stayed at 1 rather than 0 after VRR
+was turned off again
 
-Possible dependencies:
+Treat VRR as active for the reference only while the CRTC is active too.
+Disabling the CRTC then drops it and enabling it takes it again, which
+balances suspend, resume and DPMS, and the get only happens once
+manage_dm_interrupts() has turned vblank on
 
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 30131b82b062180183a09a97183a944fadab72ee Mon Sep 17 00:00:00 2001
-From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Date: Wed, 7 Oct 2026 18:20:49 -0300
-Subject: [PATCH] drm/vmwgfx: close TOCTOU on guest_memory_bo in surface
- reference ioctl
-
-vmw_gb_surface_reference_internal() checks srf->res.guest_memory_bo
-for NULL and reads its vma_node offset and base.size outside the
-cmdbuf_mutex scope that protects the backup pointer.
-
-A concurrent backup switch, e.g. from SVGA_3D_CMD_BIND_GB_SURFACE
-via vmw_resource_unreserve(), drops its reference to the old buffer
-and installs a new one under cmdbuf_mutex. The unlocked check in
-the surface reference ioctl can see a transient NULL. The reads
-after the unlock can return another buffer's offset and size; a
-further switch can drop that buffer's last reference and free it
-while the ioctl reads from it.
-
-Move the NULL check inside the mutex, and read buffer_map_handle
-and buffer_size while still holding it.
-
-Fixes: a97e21923b42 ("drm/vmwgfx: Hook up guest-backed surfaces")
+Fixes: 66b0c973d7f7 ("drm/amd/display: Prevent vblank irq disable while VRR is active. (v3)")
+Reviewed-by: Ivan Lipski <ivan.lipski@amd.com>
+Signed-off-by: Hugo Sales <hugo@hsal.es>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 4232ec2333ab3ef16520b399b30d50f17ceb9c63)
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/20260808233347.209DD1F000E9@smtp.kernel.org
-Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/20261007212051.2574235-3-qwe.aldo@gmail.com
+(cherry picked from commit ad40065dc8bd5a5e16b13523d9fef6ac94cf2b66)
+[ Hugo: the function is in amdgpu_dm.c in this tree, and the KUnit tests
+  are dropped since this tree has no amdgpu_dm tests ]
+Signed-off-by: Hugo Sales <hugo@hsal.es>
+---
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-index 164886a3e62f..3064a2a960e1 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_surface.c
-@@ -1718,23 +1718,32 @@ vmw_gb_surface_reference_internal(struct drm_device *dev,
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+index d3ec5c11abb18..8b5c5940b373e 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
+@@ -9608,8 +9608,16 @@ static void amdgpu_dm_handle_vrr_transition(struct dm_crtc_state *old_state,
+ 					    struct dm_crtc_state *new_state)
+ {
+ 	struct amdgpu_device *adev = drm_to_adev(new_state->base.crtc->dev);
+-	bool old_vrr_active = amdgpu_dm_crtc_vrr_active(old_state);
+-	bool new_vrr_active = amdgpu_dm_crtc_vrr_active(new_state);
++	/*
++	 * A disabled CRTC keeps its freesync state, but drm_crtc_vblank_get()
++	 * fails there because vblank is off. Hold the reference only while
++	 * the CRTC is active as well, which also covers resume, where the
++	 * reset state lost track of the reference taken before suspend
++	 */
++	bool old_vrr_active = old_state->base.active &&
++			      amdgpu_dm_crtc_vrr_active(old_state);
++	bool new_vrr_active = new_state->base.active &&
++			      amdgpu_dm_crtc_vrr_active(new_state);
  
- 	user_srf = container_of(base, struct vmw_user_surface, prime.base);
- 	srf = &user_srf->srf;
-+	metadata = &srf->metadata;
-+
-+	mutex_lock(&dev_priv->cmdbuf_mutex);
-+
- 	if (!srf->res.guest_memory_bo) {
-+		mutex_unlock(&dev_priv->cmdbuf_mutex);
- 		DRM_ERROR("Shared GB surface is missing a backup buffer.\n");
- 		ret = -EINVAL;
- 		goto out_bad_resource;
- 	}
--	metadata = &srf->metadata;
- 
--	mutex_lock(&dev_priv->cmdbuf_mutex); /* Protect res->backup */
- 	ret = drm_gem_handle_create(file_priv, &srf->res.guest_memory_bo->tbo.base,
- 				    &backup_handle);
--	mutex_unlock(&dev_priv->cmdbuf_mutex);
- 	if (ret != 0) {
-+		mutex_unlock(&dev_priv->cmdbuf_mutex);
- 		drm_err(dev, "Wasn't able to create a backing handle for surface sid = %u.\n",
- 			req->sid);
- 		goto out_bad_resource;
- 	}
- 
-+	rep->crep.buffer_map_handle =
-+		drm_vma_node_offset_addr(&srf->res.guest_memory_bo->tbo.base.vma_node);
-+	rep->crep.buffer_size = srf->res.guest_memory_bo->tbo.base.size;
-+
-+	mutex_unlock(&dev_priv->cmdbuf_mutex);
-+
- 	rep->creq.base.svga3d_flags = SVGA3D_FLAGS_LOWER_32(metadata->flags);
- 	rep->creq.base.format = metadata->format;
- 	rep->creq.base.mip_levels = metadata->mip_levels[0];
-@@ -1747,9 +1756,6 @@ vmw_gb_surface_reference_internal(struct drm_device *dev,
- 	rep->crep.handle = user_srf->prime.base.handle;
- 	rep->crep.backup_size = srf->res.guest_memory_size;
- 	rep->crep.buffer_handle = backup_handle;
--	rep->crep.buffer_map_handle =
--		drm_vma_node_offset_addr(&srf->res.guest_memory_bo->tbo.base.vma_node);
--	rep->crep.buffer_size = srf->res.guest_memory_bo->tbo.base.size;
- 
- 	rep->creq.version = drm_vmw_gb_surface_v1;
- 	rep->creq.svga3d_flags_upper_32_bits =
+ 	/* Only DCE gates vupdate on VRR, keep it enabled for DCN */
+ 	bool vrr_gates_vupdate = amdgpu_ip_version(adev, DCE_HWIP, 0) == 0;
+-- 
+2.56.0
 
