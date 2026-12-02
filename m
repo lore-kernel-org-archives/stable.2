@@ -1,100 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229539;
-	b=0iCp7kicrULFaDPyjVJrpjp/0IRNQA1a3eXAirSUsGdTOcdxdyQvD+t63CDeHS6ytJuG
-	 FRP/nIO80BbHv1eHSaRlAgxJ/4S1LGc2h7okOOBibxsy9NQH3v2BlDgpa94yt1pPUZexp
-	 5XXAiciyW5wk9oYET77DlNpXRJ7Gnco9BH0XXpSx7BguHz4hyhXlBgmPSNcOTJx+4cIVm
-	 VxQb3gYwkwZTyfAitH2yNuXCwM+jCN/XKv9MOCJiOUavSzYFG+mbMWKCWzZcbh7n+10QU
-	 s/G4tVwxov/T5mkKhC37VDNenHeilvlWhLeL/BXUkoXcmPLCseRfjZJGY9QkZPYh3TA==
+	t=1796229826;
+	b=x6tvLge1UKQOfqgS1Xk9pJVtUrwrkwWc4WraLxncdH0MzEcWvK9jUikVyD/kUVuD5s10
+	 ZvdwcN9x/PoGUNau3ENpprTVrBrvocOYhYQpmdUcUIDs3gwkxS0qlKDJ/94WnJqEeKq/w
+	 L1dHwQNnc0ddCshikzEAJXprzKsGMqaaAORX0iipy3IPmS8r+q5XRfsJQn7zaxLdX+N5M
+	 1Cn6GSm3x/Di5w+8gHvaG1wK7QPpwIANYKztEjqktbpMsNuLSV/RyhKE6YzL6ivG+we9b
+	 vcwTIE8MGUm8zHeJ7I3Ec9/a9GIyX/7hquIQaOe+1On926am08OtWqgHxQQw6n613Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229539;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AksiAhdb6ChgnobwTwQPYQAr9qMkyPhS7JSqmHIhX/4=;
-	b=jacgHQAcjNwC1bQykeOlBeN5agrUKKBe9TNU1CJmjc+O9/T+p35OyAsop7ym9GdGXaeb
-	 4aFVN6WKZ2adieJ0/j98gLHU1ag+Z8qsQQC9/BxMCkhv1nLnZg+AXUWH0aX2gvQbEwcFr
-	 IBAHKOpU49OdQTEAi33xhKDJA0US4EV2TLhPcM17G2HxAeIGWG5pQJIrPaW+G0YVA+67z
-	 brCbVQumBDE1+bDcA/hNyHR6t68N+KzUecvdkWyUeshAn00tUuIEUutLfPwye5Sedqwlm
-	 lq4187gkiFDLXoWEd+gQmmpoR5ropu3rY8oE4x2QC0TYxUlCGEJRRNlHz2eFJuMA8yQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229826;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=5gnpZGQ2XK0916/Rg+R6Rsv43E6m5JcaQYmhm5GJ+OY=;
+	b=Q3RXH+tqV984+2+r/aBaUZFmD1LftYOrk3tSRnQmikWJu8YVaQ1OBxPj5C9Qk553mU4e
+	 1SpSC3qsuGd4gTyPWNa9UFgP5N+Ed9RUev7U3YLtR9W1Ymfta3vuy5xP4fYubaFVy4tAR
+	 TNlAEggiUvH1cKNHxO2ydBB43LznqCEhLJHxUdqtd154DMTsH6eXPAQwlYDm7cUDcXFZY
+	 +qBdrSN+VejB4qZrvVc9Fp7rPRbXGUmd5CPi8QefdT0MQA/8BWF4W4UqU1TSunFBSRXp3
+	 tUdvMvdFb5HIashoeJIbjddyQULm5rCsoKWnMDCPVbBlgwLUKZdpR5PY/UxjO/iAtig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p3YfkJpI;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=QfDtnV3g;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=kn7+geEC;
+	arc=none smtp.remote-ip=103.168.172.156
+Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E9B606A337
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:38:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E9B606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B6C606A325
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33B6C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p3YfkJpI
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso9437233eec.0
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 08:38:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796229538; x=1796834338; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AksiAhdb6ChgnobwTwQPYQAr9qMkyPhS7JSqmHIhX/4=;
-        b=p3YfkJpIW514gbmm08lEtZh/6wEJ0FVC52GPnLd+XauKaqnzMAoxYQMQcVRmi+0oXY
-         JSyj8uy9jkynmoANsXwlcFYmCr0NDF+31ko9YVGZ3MPtuncj1uFZth3+spu8aAAWNLTd
-         tXxpkAG8MapCWSdO93hgOICecCEh33iNtW7BPT0MpYMYLKwSnzoA8s1Gw+yThuc3rDaN
-         VpzweRQBQ5VDzAX0qjMwu911o6uQt0BLi3MLM7MtbbDwwFFCnDF5dLn5DxJq7il9eFZc
-         YnOqHLkdRwE3xX45KY8yxm/wew1HTgXe7nwOzFBiUwBS/CjDY4l4sVlju/FK1sW5DiDt
-         /S8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229538; x=1796834338;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AksiAhdb6ChgnobwTwQPYQAr9qMkyPhS7JSqmHIhX/4=;
-        b=GUWLT2mWN2kEbM0K9SYB0GxHNXQD9ZEB/KEhO9kS2NEBw60cD8R0LtAWs4wByymi0C
-         i9cG7IDKWOvIITQslwDNPNyxpIrnVUg5N88VS+XOpngN/MJYTWSBB+TDslykAqVXKIAx
-         HoufpBaRfr8RIpdghrD+AueIvpkHuNq+QivVnYMw4dBrp4K6k+Xq0YC+/dUvsKRQ72PO
-         z97NgPUeWJNGHU1HARdb8/wh3Ec9NkJt/iJcvhuE6iM1sKtzhIihp+tHHMoqzb+11+4b
-         CYS5/0yF9INB4MyIu5DqefMFf3HuxWVyOoJuRfbF/eSusvHa3/z7zx90/v1CxALVU07A
-         AHzA==
-X-Forwarded-Encrypted: i=1; AL+hErEAqVsbDDFiBaloo9RAdD/AJdQQvBG1XZjnriDiM6B9JhVcNjoPgLy+tIxpQnys6/5zqdhSfrM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Qa4D8CQAhQ1EoBzukWUqjFfTUJffnTC1z6vgLD5eGQ0vfWF8R
-	iZOsc+c51Fbm+vM4DYoIB6W+B5ZQgRPbpHbt9GUDjIG7C1i+GgCSyRgQ
-X-Gm-Gg: AZFdTZdmsRHsOOsgypn0+Qib894KNz9zKb02+hx0VEWpwcNVBB43etkap15yJJf1aCv
-	cmRaQGeqEAfdvld0zQeAdjcKsP3Ufma+MKzEQr/KwXkN9ZTAQbVf7XKCSlsnI7tiMcEDNKtV7iN
-	ZcZQaNYkCps8k08rztgdgrCzOI/2Sd4l+/ELy7pdgYHSRTVSeQHu5DPuw/oQpZ7CfOoKTDo17BB
-	x7qfhO8k6vm0+bacyLxBp2SWL3hdy6mvE708N8Ueb5baWxstcp9suHPoKG6IBf0nr6ngpnxyKSR
-	CPhtsIsx6nthr7XO0W8pNeoOTzU9XlDvf+x29ikplwOdy8KcM9kaK59H6YFortMiNEefj3UITfl
-	6WqQ3xOkKYxzFB+QBOImKx1d2UmxwSF7wIE/vMqzvneSDZdzvxgY4npSkfSV3OtvHPzhmGwkprz
-	vNRt8UwthMoKVFgZ4wQc5go0mCU9q0RjBLAh5chD0Q0bY2gDXXaJNpPptJ9i5CMJi3e3PrjRH3N
-	ppJbaDKSsQ/+7vX92heXKYHYteFgZIy6GAM2sMGdhxIdvWncbOgtydKj4o4H1osrYwnWT+08TEa
-	dor2r+63TfH4Tp1DYVvzGNC3KcgEv6o51+rPgNzQowE1WyNHpkQnVRFNJx6hNevHtkXjQau8ViE
-	1n1Z9HHyxOnfOJw==
-X-Received: by 2002:a05:7301:c005:b0:386:a0c0:5e59 with SMTP id 5a478bee46e88-386a0c0757fmr38947337eec.20.1796229538019;
-        Wed, 02 Dec 2026 08:38:58 -0800 (PST)
-Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([124.197.199.8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm62969704eec.4.2026.12.02.08.38.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 08:38:57 -0800 (PST)
-From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm2 header.b=QfDtnV3g;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=kn7+geEC
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 7331714000E5
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:43:45 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 11:43:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm2; t=1796229825;
+	 x=1796316225; bh=5gnpZGQ2XK0916/Rg+R6Rsv43E6m5JcaQYmhm5GJ+OY=; b=
+	QfDtnV3gBDFwoW2tlXVRU0p00zIkfhZJ2G5auKPzz3tHE9Mua4OldvIzfSqskzkF
+	JXATa9E2YwivvplRleHophzKUrFgFvVV/WO5NBZIvzRC+AKxK1MYCTVHlT6ofQLm
+	rm7rp0sgaJ7i7XzEJiy0G2WR1AOozHwTfYyrKGryLf5FV+gZP8Tyni9pcLrQ3arA
+	LckgtyXJrwniXMvwHbo3hq3PYYPIjvYsEmeWW8781Ph4n63s3au7auaQyL2W8PiI
+	FdLAuWADX9Uv9x9AD2rImgvj9dWD0mZJd8V29Wu89qR1WpYOEZeZjE+SoOnZ0QPm
+	K/z/sUO9yeB9AkfkVzfWXQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796229825; x=
+	1796316225; bh=5gnpZGQ2XK0916/Rg+R6Rsv43E6m5JcaQYmhm5GJ+OY=; b=k
+	n7+geECbxkrP6IGDDrTVZQGha84ahOmSHo5gbcqeHrNKV/+GFMi/LwRqhiapRjIr
+	dlRBZLv5nkNKcEShmFGHrk7CFybc2xs7qpcaVvaoHQNxuGZU+BWSq1sEP3CKuBH7
+	+Rr2boOMNdXSval4AVyhORICXA/qEFmr/Il2g0mBHoEuaPbkGJ8j5DuxG+TqjxxN
+	eAuoNeuz+SklZMChBzbZNk8lNGhbBk2CnMdZRogqa4QxbczqaE7czNUpgRUTpfc/
+	XTYelyUd9yOWJ7flFbL3eWFeTbkGJ8UN0evrpZEDgGftFB8eEbcxHI23FIkhIyjA
+	qn1Dqo4qnqNkBRyKC17ww==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796229825; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:oK2shbA780UTdW7xGlzZNL0WshmU1cQI3XuBO2Ye6vdTqmR
+	X88ZZOCFAFHDniuvp3pEVsdreh1g3aBpnyUVO/X5xpbn6P5V+I30NhWlpSqe8Np9
+	H25knfnMn9AVKueINwd8ERk3nBQq3xpbOycEURStQ0y6tLPT+Bqzil1N33vHiHss
+	G0qx/5hFdjRYWRah+aNjPiZzm1GsjjZp6AWdASsl/8q/O6ezTznH9ZAxAutUXsW8
+	ZVIh5qrm0GnZ6vngBvCjgq0vkPl4o1VAW6w+IKVMngZqj4IkqmJRVjwlzx4vK6Pw
+	r5spVTCfDXjvfqe5EYpNwVWBtD3RhSP9RbIdRDw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:mxYMC5i7pBGyXgK15jmJ4pVsCF05xbjj/J9f8Lg4sRg=:rzL6nIHYOxAdw1UHGUw8o82/1qluBxL+mi3lF7r1Wng=;
+X-ME-Sender: <xms:wUoQa8EfN4kwG5HzZHAoDsA382NZmVoJXVY_iE2WUfOnvoHva8RC1w>
+    <xme:wUoQa37Ln8n2Fd3PJAduO9Yio_w3XG45ncz7CH_WLc3UL8XjBLi_MhxcNDooBYc7n
+    JZYVW24xn69qOdi8W5Hb8yJnMaJjgOnZ_piYMvVyLX1yjsVTnn72oI>
+X-ME-Received: <xmr:wUoQa5ytIs28_CrmJN1cf2dALNo5EL3MX25AqL603htwpclaEnmZ7aJNwvYolhyBLG_xchGC-orCJhV3mxO0OzMCl54PJH8>
+X-ME-Proxy-Cause: dmFkZTGY4U1jCbStc0947rzBxqpgHQhxpBCeymBvbzI9KR2V862lJ9SmVremAmEv//avsS
+    OGvFrRfOL6geq8YISVmDgpFGdBX1yL5MW7shEFZzKrwnTpD9/l9SH0ffMPtjh4W9TLJOlO
+    udNS4XeezOL4P8uj1zcRCocAevrE+mpZCXE3dO2c9aw/6RfxyzstbB91aNtiy0uOXhRHhD
+    6nDT3ydSFeH3HTETRbf1IyvF1LCkXIoQsvwDjEyt/IlISzfJEYXmpf8LQEymgo8DJ0u5SW
+    cJ0ygBsWRwtpyqD2vfTV2NLh8QQt78OuwBpb8RpEtYguw5LwMTPYeGwTkY6aLEBFzZgGqa
+    F1EFjSdljdtL96zgbxDqK6xfe8XLfrLF9iUDU8zNLf/gF2F7tixoYNpK7xxeFioIjn0LhD
+    sCBJspkcZ7aAOolZ2SP4UxibhIBij8Qp68uBM5I4A8C3tAx9sw+uIaRE6vd3sNLktqqxLu
+    ZdqNCHR/WLeWSgDG4zGeFs2odyCPEzb/RvvdRLV/wn944KIi3wDV8jm/gc09PZKOsNrPKp
+    Z/j51ReaLC0sskDwzkmmvs60OR03BitfKbJircUWPm3WVMcNe0ULmTnPY5oDiNP5qzsqnb
+    lbaaK+l9fqNEOA4llqOSlse9RXsZ5ZohVsPg9DFMvKInP/8YpBDP9e0MCMFQ
+X-ME-Proxy: <xmx:wUoQa-PIGuHb3tJQSJLlWZ00kJbhdVbmbPvkzIbP_Y0yyh7bla4H3g>
+    <xmx:wUoQa3mqp3VFmpOdfHGS8TZRkY624cWV-NrZPM5mRjPRrSsP1IFwEw>
+    <xmx:wUoQa7QBuuJlXKQgaQ5w4Z22eJ8NG9aowNs_D6Z9GgOuZWHkOUqkdQ>
+    <xmx:wUoQa-VtsRlELM9PebgZhf2zTEIC1JJjgoZaVlesbX-_xsooWFs-tQ>
+    <xmx:wUoQa2Ek-0kHgy_Y22So7OuIkWGRdeADcTasqtaxCkMgaYoyWr0hHERC>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 2 Dec 2026 11:43:44 -0500 (EST)
+Date: Wed, 2 Dec 2026 17:43:42 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
 Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] media: rcar-isp: Account for the header in the ConfigDMA bounds check
-Date: Thu,  3 Dec 2026 01:38:31 +0900
-Message-Id: <20261202163831.743683-1-hyeonjunhong330@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202162645.GG3157946@ragnatech.se>
+Subject: Re: [PATCH 1/2] media: rcar-isp: Account for the header in the
+ ConfigDMA bounds check
+Message-ID: <20261202164342.GI3157946@ragnatech.se>
 References: <20261202162645.GG3157946@ragnatech.se>
+ <20261202163831.743683-1-hyeonjunhong330@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,37 +130,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202163831.743683-1-hyeonjunhong330@gmail.com>
 
-Hi Niklas,
+On 2026-12-03 01:38:31 +0900, Hyeonjun Hong wrote:
+> Hi Niklas,
+> 
+> Thanks for the review.
+> 
+> On 2026-12-02 17:26:45 +0100, Niklas Söderlund wrote:
+> > Nice catch, but could you move the magic values to defines, maybe
+> > something like,
+> >
+> > #define RISP_IO_PARAMS_HEADER_SIZE 8
+> > #define RISP_IO_PARAMS_MAX_PAIRS ((RISP_IO_PARAMS_BUF_SIZE - RISP_IO_PARAMS_HEADER_SIZE) / 8)
 
-Thanks for the review.
+d00h this should have been / 16, not / 8. Maybe add a define for that 
+too, RISP_IO_PARAMS_PAIR_SIZE and use that ;-)
 
-On 2026-12-02 17:26:45 +0100, Niklas Söderlund wrote:
-> Nice catch, but could you move the magic values to defines, maybe
-> something like,
->
-> #define RISP_IO_PARAMS_HEADER_SIZE 8
-> #define RISP_IO_PARAMS_MAX_PAIRS ((RISP_IO_PARAMS_BUF_SIZE - RISP_IO_PARAMS_HEADER_SIZE) / 8)
->
-> And use them here?
+> >
+> > And use them here?
+> 
+> Will do in v2. The check then becomes
+> 
+> 	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
+> 		return -ENOMEM;
+> 
+> and I will also update the comment above RISP_IO_PARAMS_BUF_SIZE, which
+> says 2048 pairs.
+> 
+> One related question, also in the cover letter: risp_core_job_prepare()
+> in core.c rejects the buffer if
+> 
+> 	pairs > (RISP_IO_PARAMS_BUF_SIZE - 8) / 16
+> 
+> which is 1023, i.e. it counts 16 bytes per pair. Should that become
+> RISP_IO_PARAMS_MAX_PAIRS as well? If so I can add a patch for it to v2.
 
-Will do in v2. The check then becomes
+Most likely.
 
-	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
-		return -ENOMEM;
+> 
+> Thanks,
+> Hyeonjun
 
-and I will also update the comment above RISP_IO_PARAMS_BUF_SIZE, which
-says 2048 pairs.
-
-One related question, also in the cover letter: risp_core_job_prepare()
-in core.c rejects the buffer if
-
-	pairs > (RISP_IO_PARAMS_BUF_SIZE - 8) / 16
-
-which is 1023, i.e. it counts 16 bytes per pair. Should that become
-RISP_IO_PARAMS_MAX_PAIRS as well? If so I can add a patch for it to v2.
-
-Thanks,
-Hyeonjun
+-- 
+Kind Regards,
+Niklas Söderlund
