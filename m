@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221519;
-	b=tPSHSM9/34ber+GgDPmRA2o2xS+Xq8QgJcZHAJhqHdG2pMBJQg5vojBVzzTtWdXc1ixP
-	 +qNwu9Yzp22yra4/1bwFkF3nNAQeWtzKZYEHVzi8uQlfYAgz/zXPBpwQX+y/zT0q9AUGu
-	 SFG9q4m67eeLnKvJj6uVe/v9EoSOcFys1uaogm1L621bl8r5enirMgKd12Kd44uuBrxRO
-	 rrK8cOqEV7HapBa7Vwl5Ej0WP7+/WI+/4VdRQ+KNljxUft7iBZKpUuEKFZlRIVzym5ttV
-	 sE7Fq+V0VuxifUWI+0M4fgzlciize2Grfb9mzogwqbup5TXRppIS8WLx/kzpOnwBN2Q==
+	t=1796221522;
+	b=YTzZ0kR2jRQKXgecSeJFj5W6Sk+HCou/sH2rudJ6ItPO/zW4bslIIBQ4s0gFzPl5/IpP
+	 sH4pFNejrOFORiMumyOhykmv74veJljgL60DlTr9KceGPuANi9TjWurCdm130SjFyZ1Fj
+	 xIu13OsYtMxDVCrboC61Xv8LrOLPYBLharb3tjFnATDYdzak4R11AbRJVxH6zj7UbBBu1
+	 OMAQZYjuLeXxFxGGkoN++ToU0wiMGg5MkjL4cWMZSzyFLjkUnQYzST8T+psXIObS76MPU
+	 1b/hQSOXbd/yueUXgIF18GXhzBlwDBx6uAuAtncL7banV38hv2JaKrXCZfbObgdPrYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221522;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6mfGhVq2nrnd2rnJQG6KBRXHC6IKJPhBRe4+vCBIj6Y=;
-	b=Ahqg9HRBUtW6K0XgY1AOYSOD2bHF8DOBv15gmYdZIVUxDuWMVQ4C9+s5RuSiW8HNOcAY
-	 pHRoQ+iSVgzMW2X4wp33YVqvhR2cfYHhCv2LFovTasTIbNFAMelhEZOnJNH1n41Rz8rGB
-	 SlgomJHdAsdoHdjjZdwAedeGB8XaPSkL6JTI6yhbhq22n/bmhOFDE9Ixx+gj+idufPwZF
-	 8CHQu9jRLu1pYxUcg5o3lwr/F18Aum5Nuu+jehLIfjhqnHWr6RlkveLqgrhyZpOO0r3WC
-	 Id2LCQ0MnGhOmGKSLx7kRc4hTuoYzIvd31FgC8mgX2VhNcnKUeoPBAh8OM8q2aGxY+w==
+	bh=U8Mj9u0HYZNo/6Qqhvlzry3I7+UiN38O1Eqyq6WHPtU=;
+	b=tEQUgaWE2HT6AgvtzgRyMAvmNQTzXOeBzse7mB2o5J0Xqnw146L2u96NPACkm9VVrnL1
+	 NHD5ZjLIbvSnpkkjbqHEk56Y8og0G3VeJP6SgsY86t22faGa8CPet3rk+BLfnlW5JhsyY
+	 YmTsDy7A2ZlqP4CDqVJ0YVZBDcgPikwwB8q2ZHpDWja0FwLetRNIBl4Ae8WBroui2lrph
+	 8v+fYF0OJ8MDOBOcZ9R8zivXqEOI+BnBtJC2FNGg/XGN1DTil3IWXqVyPVTWsq4SbGcZ+
+	 4QyWAQ605UtnuEP32B/u5adX3VUWlGi/lvNHTpWGnQw1s7/El/F9gTfd5D+pWVFGh4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NNLOZWdC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f5df9Crq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BDB606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD342606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NNLOZWdC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A766E1F00897;
-	Wed,  2 Dec 2026 14:25:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f5df9Crq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9DEB1F00893;
+	Wed,  2 Dec 2026 14:25:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221519;
-	bh=6mfGhVq2nrnd2rnJQG6KBRXHC6IKJPhBRe4+vCBIj6Y=;
+	s=korg; t=1796221522;
+	bh=U8Mj9u0HYZNo/6Qqhvlzry3I7+UiN38O1Eqyq6WHPtU=;
 	h=Subject:To:Cc:From:Date;
-	b=NNLOZWdCLZ2Qt8CMrtdgVd4KUrZzSz7Gy9I3z6DkE+xn9XQFcU/WKeYeU9hwUp+q6
-	 BT1J9lwpAg95GGbQOENlgaBbFoyD3vr44vivBudhVeiarW1Py9omgI+msD3qtXqO2N
-	 6gUGb+vKjpMRWLW0nUFLghMOHMMD0y4Yfe5CxMbE=
-Subject: FAILED: patch "[PATCH] scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper" failed to apply to 6.6-stable tree
+	b=f5df9CrqtgWULgzaV2GUrDTHn3pw7CZdpUBhuhwHlixjPvG2KUzzottJRB+aWQ1TM
+	 gosNUGGu+bzkyZIa7FDeAe9PthXJ8OOgAcTI/7gRyI4iGFdHAJ4wiKUG6RglItE4oE
+	 MaX0ok5V/LygVZ/7TlkyZHU3V/lCINlHuI3lKb+Y=
+Subject: FAILED: patch "[PATCH] scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper" failed to apply to 6.1-stable tree
 To: stanleyjhu@google.com,bvanassche@acm.org,mkp@kernel.org,peter.wang@mediatek.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:54:13 +0100
-Message-ID: <2026120213-scapegoat-fidgety-cb7e@gregkh>
+Date: Wed, 02 Dec 2026 14:54:14 +0100
+Message-ID: <2026120214-pasty-eggplant-a00a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x cbab12e5b4a7f49d5add4301de275351269cd431
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120213-scapegoat-fidgety-cb7e@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120214-pasty-eggplant-a00a@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
