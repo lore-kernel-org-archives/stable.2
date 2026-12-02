@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221426;
-	b=wKy9Vagmro7sxsg70rJGq/1FIj/Wa9ii235Bp7styRuUHM8dNLtoBzDuFzvjY6SQHwPB
-	 831doLdelHT9x+3iV+JMtP+6IkXt1p7E0+RV1rQq+W6A9m44UQJUcypWvSr6fYy3qNMlw
-	 c0FjJbUbL7rSJ0iTIwYM/qhkhQSEv2Ht1xXK0XwFWfYhSdmkWGgO8BI8+7vq0Dun8nei3
-	 xlsgNX7Zpkk+2EWrNm4rkJtMU27kfzCVUH+fgvGKG15jK137ojCeVYdvWbCWEXptsvr/J
-	 3bzEH4GHIXRrOl/e5k47CB29J/KoRkkHYT6Wlw0JPBXDU4yBmM/b4tYn4ZoL2CAREpg==
+	t=1796221429;
+	b=r+reoaTQV96p8aPYgZu44j9mIuAyqEH8ietXQ8DK5jsWcdUQaOuH+qod72zgbcsa5Ey9
+	 WSXpPoTWSXq4tDN3zpv+fvjZteuLcW+PWUn6bvqN262BASRsKiTI8ulAysWFVXe6ERxbo
+	 2mMI7nQMH1vJ691LGE3S60+v5lsupQ73RkQdQ2iN2XXSmKloleV5eIKS7mPqOFi98KVPR
+	 9UHcis7hWm3gdz6h/TfO1cFdL8e/lNKY/obimJ7QrOGfNEstZgeOF05doUG70mrN2rBKK
+	 u5hszULnRHVyDG3TRDDrT75hcHgKzqLmf/BS6/ydM8hcURC3hiSqQucAwNOR4VI29aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221429;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tfgDMfT+TGvLRnj+8pLN4UgV22goZCYQj9MPF4v+5L8=;
-	b=RXpFYbR2NRVMLyP3xvD3BpOhXohG0HyHxR59OUSJyjSpsmgMrBOf4AzlTUwAAGX37UF7
-	 fZDvKMxaSvVxjfkzxSCaVFsM1eU2x2AXUrR/PIIXwA8SRNaV0l1O9iKlD3m/whX1IHDsl
-	 JbRdkREEk5qvUjpb0vhRU+KFNxPG0ZMnE9UQ1zCzoIOqDSLHXWriQbdQ0AvBijfNpLmX6
-	 hyKhCazimZPJKGpkrRbIVHXSCmiJzu3TOcGiCQXNemrYwhbIEhnPvlzSjMFt5O1DekOym
-	 tnfkU90YWz7GcwZt8tSViL1qhnWv3nlM4ZN1j7sa4UhpoqsUvigiUJBBsSyhrUhs4og==
+	bh=ZOtIvTTgiHisj1Zliy/le4pGbFh/wngvgL6Ranyg8Ws=;
+	b=JLAl0ea0GqQ8fWV0oYY7+QTfgHQ05EkoK7lzXl68jrI9VX5auAvy9E7iAblfNZdKl+Sf
+	 idxCn+Xmh7CpkSbcVRXEYvnUWeJ/RB1A5d+qckYs/FXoF0DAeFV23VFhsb/knKnrV05l6
+	 KyE8nuPty23uHrsmsSIyLT5HVISpATIlNt1h1ZjZH1I6817KT4SRUgKx0o4VZDjNTvyYg
+	 FmvSoHYBK+IYmXDAkKVMMQf0aW46VxfpK31aF3BpVC9eaQTbtB0qf6NOfoZgcI9Vr6U6h
+	 WclvsJU1gpP04uXwDBCIlB71jRmH4DrXWg0KWF6Fa70w4EN17Xuy0D4xZJ0gOH/fPmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dpwOo8a5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GwtwjAIy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82789606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69F90606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dpwOo8a5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D470D1F000C1;
-	Wed,  2 Dec 2026 14:23:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GwtwjAIy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC4261F00893;
+	Wed,  2 Dec 2026 14:23:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221426;
-	bh=tfgDMfT+TGvLRnj+8pLN4UgV22goZCYQj9MPF4v+5L8=;
+	s=korg; t=1796221429;
+	bh=ZOtIvTTgiHisj1Zliy/le4pGbFh/wngvgL6Ranyg8Ws=;
 	h=Subject:To:Cc:From:Date;
-	b=dpwOo8a5hUtFc/YXCBJdQrQCxZf8kmBF7oOcV/VgbRjUDPBAatBt8eEaklDlZIVjP
-	 OainvfPIKrclYJ/eG5mVNQIacKQ4IxFIKnTZfi3ae102Z6tAx1CWgakzURJsS+eEjf
-	 gCifpW8BF26a+Wghy01dJGnkkFo5KMsJIRbX2bus=
-Subject: FAILED: patch "[PATCH] virtiofs: fix use-after-free of fs->tag on device removal" failed to apply to 6.6-stable tree
+	b=GwtwjAIyDzjLtv1UITSFVpzX0hAzpo3tHAnablIBlalQYTeVMqqhn4pF6HwizTVIK
+	 EdgpiwcHFR8iSujHLrNrkwzqHx8HFMIMWfc9mey9HVKJtP9lrOmHQ3D0RPRw+AngNd
+	 QK0CKq7/ldEybVPuxx2uuc6RkQa9Y7G8BliKYVI8=
+Subject: FAILED: patch "[PATCH] virtiofs: fix use-after-free of fs->tag on device removal" failed to apply to 6.1-stable tree
 To: mszeredi@redhat.com,sashiko-bot@kernel.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:46:38 +0100
-Message-ID: <2026120238-subsystem-carwash-965b@gregkh>
+Date: Wed, 02 Dec 2026 14:46:39 +0100
+Message-ID: <2026120239-worrisome-slapping-a032@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 6df984631391616dafd9b989a3505d93ca4fd235
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120238-subsystem-carwash-965b@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120239-worrisome-slapping-a032@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
