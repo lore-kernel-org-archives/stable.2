@@ -1,47 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247579;
-	b=vbQglB+nT8IWlKQRszmhJFoeusfzDSZY/2Z2MVuZmrQ0u7ID+mBYqlZKAlb9C4gE3ztP
-	 igM0eMcHGRAV13xbvc4K4zKLcNc/+4LqeaZfWmnwZ7SW2RJBB2AeKoRGX9yOduQjavHnF
-	 WvzFRpvav9jw7Qj5p2TLpl7VTH8/vhyHEXmc1O3QIWJghBE5NYF5enr1xWCad38/55ZpW
-	 3RDlE3xWXbyiNCZTm3rRkeCCqPEzS8+mjOcB5p8lZWjuD4wWCd8uJr4KfhmieIior0PM/
-	 hhOIn3bu7ROcKfOuPOwkcYII57xIQrf6SAY3bbr6NdzIci7++9+xGnmj+wCjeXOFcdg==
+	t=1796247674;
+	b=aCstB9fYqPiWgr1sjE/ayNRiv10D5eWZc3RhwzF+ABXIHMFPbWSh4VuLthe3ikWKWHJl
+	 EcuzvVz4F7JwoZu88rmXZmmua46318CTXoWVpIza3U4YjNCdR7uHpt+oBflROW1QCvDhl
+	 dB8oh8mS/ouGlev+Sp0hFywkTmqJMiZ1w0KV6YDnUtSRn4N4ZuptmCKcLnhAUX/RA6iYx
+	 NcOtRY2/zWN4OXxkzkZOc5uMzF6yULaCB59ltvfUu5DY2sYbST7Ys9j/YNjHJFaqa3Kad
+	 H5BExB5G+S8tCo+hPqxWdnz5eB7J0iZKmEG6MHEY3rxlAsBa0LgxHYrnPcvtywkTdYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247579;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2BY1TWsIGKzoM4c0vKLyB1/98C0BXpzI/GFynGflMq0=;
-	b=N7PPqfFDx/yfwGTtqVUMLr/UKCUnA5UdZmSAt+FCdInGXoNBhBOUyZ/BWnjNV85bdhzo
-	 dNjGQT3WJ0m6kwZalR8XSba/mHcWda0th22giyYabfwQcWAqACGKBDrPjVsMGZmY9YLkN
-	 HSgxg/0WqMs1Bn/mRhuXxz4KcsxboNd2jyE6as3m2eUZKvc3sazO5fKFFp9ntBd46ch5X
-	 GGjdZFcZg4mOuLGPwUYpRDUIGxMszNBJ9tNFVTvN8lUOSqWbJn2VI52tv11un4Sxarb2n
-	 tnTbR9G+YPHdUiseDMSGRsnhIk7PJEq3+IE53BYyhq00d7cSL8636M+GvLVjqutMZ6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247674;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=hSaQpShxk9EjCSZ2FBbLHl2g/kWDCJGAwav2ziMcQ1E=;
+	b=uIH6WnMBu71ED2ZgZpdTKW5pItybRBJQSARqBnpyhLsU2u+wGSjQWh6C7rkrC9trGuIg
+	 VbWirSJo3vhhHVOHM22G5ZMZGLzaV3vvwJ2YqiSHbDZLiSwzAKCyOtcfH3TOWpeDPH5mB
+	 PXTLsKV5s3/T57CmcXcrAZj3Q9HvhrDpcgo0Edpdqj7xIKFDorLPNRdGrWQss62d3bm41
+	 l5EnNqcnA7g86fLNzYYX431wtQSeB7Nw78K2WOrdVF6K2lfLScxNCzecMXtllpLQ7hnWi
+	 PnfMxzAlqp4LWmCSBULAn0h2iIdJYasc9Xu0OQC3TXf2J/tFDL3N+XoAj65jynPPm8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGy84Qpr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=TAIi23Ca;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F9D606A322;
-	Wed,  2 Dec 2026 21:39:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9C5606A33A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 21:41:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A9C5606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGy84Qpr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3124C1F000C1;
-	Wed,  2 Dec 2026 21:39:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796247578;
-	bh=2BY1TWsIGKzoM4c0vKLyB1/98C0BXpzI/GFynGflMq0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XGy84QprYiTPy4IOLnacVkysOvm9RvCqFiFL5KwxKtm8b4z+0/Ot9GPlCCob158Vs
-	 +KAAjSzCPSKl+dzbAh0xP2PhFIWetZiB7wsoI6rTWgfsih9BRdxUu/BnxpcZUA9ixd
-	 m5zYntbRyVWSzKEGzYx1ZBiL3l7FPcH4cRsFiUoUIdBQOVD8X4wDzkGkwzTFXTmoTZ
-	 HVKQAJV0tg1fHCqB2B1IlWggZpcx59KN6a9Aiosk/4ZE1mFbS3PxzhNAGQsjWZKTpw
-	 N6I8RvZ96VhT/wZHW35zZvgrHyjDzf+H4BYrlWbFhkST4wAFQ8Gm71l5X01ogyn1GX
-	 5m26QSsM2bVzg==
-Message-ID: <b03c9034-cfd7-4b5e-b680-1ee37ff0a52c@kernel.org>
-Date: Wed, 2 Dec 2026 22:39:15 +0100
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=TAIi23Ca
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9495d543b91so827071085a.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 13:41:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1796247673; x=1796852473; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hSaQpShxk9EjCSZ2FBbLHl2g/kWDCJGAwav2ziMcQ1E=;
+        b=TAIi23Ca2YD4F1Rs72Z/KciWxyCU18n5MWIoFEAfqPRF7oyPFLtGTVJmcl2jmAZAvH
+         3blBwan21c1YliAOazkOWgTH5SCFFWbV9jVSv0OeY0q8NDQRQuZdJiwcP4S6kCzcjNUT
+         rdIxGKbOEqI3JI/4aCKIkbN0yoGaYDDECpvDkMaX0koWbir35DniSutEsIn7XM/Jt4yl
+         qXaNYVIPwA/D11kkcJl2seW04EIXw2OwUmHaygqoIYoldvPsKA+sRF8hkR0GITxOwZZ4
+         FUVKv9qVwc9No/4Ki2MOl4kLqAhXTihQHr0x2gexli20YFohrFx1ifO7IQO8HwNWpt+y
+         XS9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796247673; x=1796852473;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hSaQpShxk9EjCSZ2FBbLHl2g/kWDCJGAwav2ziMcQ1E=;
+        b=j/o8kov+SG90M2cVennRQ7HfQgZhE5TxdAJTIHZuqddi9O7aLU6XvEHweLFae+Rbyg
+         1Ie/vUx2KG9x6RtlCy3V/OwE54BY5EtCTqx4l20kpcwCmXYDmIXUnk/mYVA6knEi/nJm
+         QfNhpKNfwUKMLAqAbOGnk8rwkeGuDaw5waKavslaa/dCR67n1Xw2uBN+BOTl6n4BanFF
+         6MBygH4bDizHnLrsYJQ5gEy976PnsNMHWP7Uiuw6LDoe06kJX6wiHBwEUqR69Bul34l1
+         6yJ+nPwDVQSyI6c4iYGV5llF/UhaGmCjmD5ejIxOYlrYguNLf3kWgBFyzhBUjMMP9T8F
+         oPyg==
+X-Forwarded-Encrypted: i=1; AL+hErENdpWXtY/Vo3xnbSe0LI0HU+9exa6hAtLKMbAbhoHygOFAost4iXxJGOMg2dV0GotyFw9wfA8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/gjEaq60s6oOhxrClFv2Ec2ez/fpVSq3J3scu9Mi8fElGZzFk8
+	jyuXEP9riLO9Ka0tlD2cDoCfnYn36CjriaRxclttnUjlVKvzUQFz/19E7fY188ez1HQ=
+X-Gm-Gg: AZFdTZecrxTIUUqRNvmbFME3tx9SfkTNWCSTCMvyDxtxCx03o1nF+7OvkNnw6y7Xnoo
+	Tco7302Wa30huyrOj5X4YaX/iZry5fq/u+C1OWXGAZurWmyu+zql6GM3z6C/ZN7k98z19OJmME0
+	tetMo7VFNV5A3qW4s6jl6Zfb7UFDqoqkuuU2N2B5aO4otuExnalXjM2adztvXbNfA8JM659RTBf
+	9Ex8wRVkDKmPZEHvKBUGZHDdjGvCO+JAfwmq8ai7nT3GEERD/w8b2+HOfXrk6yhQseyqfb8ygmD
+	H5RvyKOIx6znXEc34Bqnkhzl2WRRbGq5Tm/UGWPf7veJywOHzDAtkkti8iMR/3aG6sZc+Thz+la
+	9sfwLsaG1Lso1dWsJNZyPiFaeuCec27XQdY5N9z5FzV3NWsIdtbz44wRNrh/btMv0lbjiCUHq4z
+	H0CaRe9VOrJPSQINj3VfaCMjnc0itKgIwQhe4TjVGRuo13HUdQEaonZTC1bwhZ5FVlJLTDURHSL
+	xR4hPMAeL1F8ILijObHOmqSWrEbjc6LU2xjVvUa8PJuWHh2ygnkuEp4FehCOnB0l1wyq0R39pec
+	Vzu/etA+CGLnY0yW6rIb/okGm1wuuaMU7LBLfjRBAg6AOzfGFcIGHJYyBodXxoYDziacGgaLbsc
+	PGvzjGE91
+X-Received: by 2002:a05:620a:2b9a:b0:93c:62c4:e2e2 with SMTP id af79cd13be357-949ba8246e2mr7380654085a.12.1796247673001;
+        Wed, 02 Dec 2026 13:41:13 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3bec3dsm3193207585a.23.2026.12.02.13.41.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 13:41:12 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,143 +89,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 08/32] mm/khugepaged: flush file after unlocking folios in
- collapse_file()
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>,
- stable@vger.kernel.org
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
- <179624712584.2841792.3669492131184045443.b4-reply@b4>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- xsFNBFXLn5EBEAC+zYvAFJxCBY9Tr1xZgcESmxVNI/0ffzE/ZQOiHJl6mGkmA1R7/uUpiCjJ
- dBrn+lhhOYjjNefFQou6478faXE6o2AhmebqT4KiQoUQFV4R7y1KMEKoSyy8hQaK1umALTdL
- QZLQMzNE74ap+GDK0wnacPQFpcG1AE9RMq3aeErY5tujekBS32jfC/7AnH7I0v1v1TbbK3Gp
- XNeiN4QroO+5qaSr0ID2sz5jtBLRb15RMre27E1ImpaIv2Jw8NJgW0k/D1RyKCwaTsgRdwuK
- Kx/Y91XuSBdz0uOyU/S8kM1+ag0wvsGlpBVxRR/xw/E8M7TEwuCZQArqqTCmkG6HGcXFT0V9
- PXFNNgV5jXMQRwU0O/ztJIQqsE5LsUomE//bLwzj9IVsaQpKDqW6TAPjcdBDPLHvriq7kGjt
- WhVhdl0qEYB8lkBEU7V2Yb+SYhmhpDrti9Fq1EsmhiHSkxJcGREoMK/63r9WLZYI3+4W2rAc
- UucZa4OT27U5ZISjNg3Ev0rxU5UH2/pT4wJCfxwocmqaRr6UYmrtZmND89X0KigoFD/XSeVv
- jwBRNjPAubK9/k5NoRrYqztM9W6sJqrH8+UWZ1Idd/DdmogJh0gNC0+N42Za9yBRURfIdKSb
- B3JfpUqcWwE7vUaYrHG1nw54pLUoPG6sAA7Mehl3nd4pZUALHwARAQABzS5EYXZpZCBIaWxk
- ZW5icmFuZCAoQ3VycmVudCkgPGRhdmlkQGtlcm5lbC5vcmc+wsGQBBMBCAA6AhsDBQkmWAik
- AgsJBBUKCQgCFgICHgUCF4AWIQQb2cqtc1xMOkYN/MpN3hD3AP+DWgUCaYJt/AIZAQAKCRBN
- 3hD3AP+DWriiD/9BLGEKG+N8L2AXhikJg6YmXom9ytRwPqDgpHpVg2xdhopoWdMRXjzOrIKD
- g4LSnFaKneQD0hZhoArEeamG5tyo32xoRsPwkbpIzL0OKSZ8G6mVbFGpjmyDLQCAxteXCLXz
- ZI0VbsuJKelYnKcXWOIndOrNRvE5eoOfTt2XfBnAapxMYY2IsV+qaUXlO63GgfIOg8RBaj7x
- 3NxkI3rV0SHhI4GU9K6jCvGghxeS1QX6L/XI9mfAYaIwGy5B68kF26piAVYv/QZDEVIpo3t7
- /fjSpxKT8plJH6rhhR0epy8dWRHk3qT5tk2P85twasdloWtkMZ7FsCJRKWscm1BLpsDn6EQ4
- jeMHECiY9kGKKi8dQpv3FRyo2QApZ49NNDbwcR0ZndK0XFo15iH708H5Qja/8TuXCwnPWAcJ
- DQoNIDFyaxe26Rx3ZwUkRALa3iPcVjE0//TrQ4KnFf+lMBSrS33xDDBfevW9+Dk6IISmDH1R
- HFq2jpkN+FX/PE8eVhV68B2DsAPZ5rUwyCKUXPTJ/irrCCmAAb5Jpv11S7hUSpqtM/6oVESC
- 3z/7CzrVtRODzLtNgV4r5EI+wAv/3PgJLlMwgJM90Fb3CB2IgbxhjvmB1WNdvXACVydx55V7
- LPPKodSTF29rlnQAf9HLgCphuuSrrPn5VQDaYZl4N/7zc2wcWM7BTQRVy5+RARAA59fefSDR
- 9nMGCb9LbMX+TFAoIQo/wgP5XPyzLYakO+94GrgfZjfhdaxPXMsl2+o8jhp/hlIzG56taNdt
- VZtPp3ih1AgbR8rHgXw1xwOpuAd5lE1qNd54ndHuADO9a9A0vPimIes78Hi1/yy+ZEEvRkHk
- /kDa6F3AtTc1m4rbbOk2fiKzzsE9YXweFjQvl9p+AMw6qd/iC4lUk9g0+FQXNdRs+o4o6Qvy
- iOQJfGQ4UcBuOy1IrkJrd8qq5jet1fcM2j4QvsW8CLDWZS1L7kZ5gT5EycMKxUWb8LuRjxzZ
- 3QY1aQH2kkzn6acigU3HLtgFyV1gBNV44ehjgvJpRY2cC8VhanTx0dZ9mj1YKIky5N+C0f21
- zvntBqcxV0+3p8MrxRRcgEtDZNav+xAoT3G0W4SahAaUTWXpsZoOecwtxi74CyneQNPTDjNg
- azHmvpdBVEfj7k3p4dmJp5i0U66Onmf6mMFpArvBRSMOKU9DlAzMi4IvhiNWjKVaIE2Se9BY
- FdKVAJaZq85P2y20ZBd08ILnKcj7XKZkLU5FkoA0udEBvQ0f9QLNyyy3DZMCQWcwRuj1m73D
- sq8DEFBdZ5eEkj1dCyx+t/ga6x2rHyc8Sl86oK1tvAkwBNsfKou3v+jP/l14a7DGBvrmlYjO
- 59o3t6inu6H7pt7OL6u6BQj7DoMAEQEAAcLBfAQYAQgAJgIbDBYhBBvZyq1zXEw6Rg38yk3e
- EPcA/4NaBQJonNqrBQkmWAihAAoJEE3eEPcA/4NaKtMQALAJ8PzprBEXbXcEXwDKQu+P/vts
- IfUb1UNMfMV76BicGa5NCZnJNQASDP/+bFg6O3gx5NbhHHPeaWz/VxlOmYHokHodOvtL0WCC
- 8A5PEP8tOk6029Z+J+xUcMrJClNVFpzVvOpb1lCbhjwAV465Hy+NUSbbUiRxdzNQtLtgZzOV
- Zw7jxUCs4UUZLQTCuBpFgb15bBxYZ/BL9MbzxPxvfUQIPbnzQMcqtpUs21CMK2PdfCh5c4gS
- sDci6D5/ZIBw94UQWmGpM/O1ilGXde2ZzzGYl64glmccD8e87OnEgKnH3FbnJnT4iJchtSvx
- yJNi1+t0+qDti4m88+/9IuPqCKb6Stl+s2dnLtJNrjXBGJtsQG/sRpqsJz5x1/2nPJSRMsx9
- 5YfqbdrJSOFXDzZ8/r82HgQEtUvlSXNaXCa95ez0UkOG7+bDm2b3s0XahBQeLVCH0mw3RAQg
- r7xDAYKIrAwfHHmMTnBQDPJwVqxJjVNr7yBic4yfzVWGCGNE4DnOW0vcIeoyhy9vnIa3w1uZ
- 3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
- CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
- qIws/H2t
-In-Reply-To: <179624712584.2841792.3669492131184045443.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 12/32] mm/khugepaged: check PMD support with the folios
+ locked
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+ David Stevens <stevensd@chromium.org>, 
+ Kefeng Wang <wangkefeng.wang@huawei.com>, 
+ Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
+ Christoph Lameter <cl@gentwo.org>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+ Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261129-fixes_core_3-v1-12-f66094116801@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-12-f66094116801@kernel.org>
+Date: Wed, 02 Dec 2026 16:41:10 -0500
+Message-Id: <179624767073.2841792.12585377635940907983.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On 12/2/26 22:32, Gregory Price (Meta) wrote:
-> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
->> From: Chris Mason <mason@kernel.org>
->>
->> collapse_file() calls filemap_flush() when it encounters a dirty folio in
->> a file that is not open for writing. At that point, source folios earlier
->> in the range are still locked. The writable-open check is racy: a writer
->> can open the file after the check.
->>
->> On ext4, the flush may need a journal handle, while EXT4_IOC_MOVE_EXT
->> takes a journal handle before locking folios, and a journal commit blocks
->> new handles while waiting for existing handles to be released.
->>
->> Consequently, we can deadlock: collapse_file() waits for a handle, the
->> commit waits for extent movement to finish, and extent movement waits for
->> a source folio lock.
->>
->> Let's fix it by deferring filemap_flush() until rollback has unlocked all
->> source folios.
->>
->> This has medium urgency, as it can deadlock ext4 in some scenarios.
->>
->> Fixes: 75f360696ce9 ("mm/thp: flush file for !is_shmem PageDirty() case in collapse_file()")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Chris Mason <mason@kernel.org>
->> [ david: rework code; simplify comments and description ]
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+> From: Chris Mason <mason@kernel.org>
 > 
-> I wasn't actually able to reproduce this deadlock, but i was able to
-> confirm the dangerous ordering in a contrived test at least.  Were you
-> able to produce the deadlock yourself?
+> A collapse that races with chattr +j on an ext4 file can store a PMD
+> folio in a mapping whose maximum folio order no longer allows it, as
+> the maximum folio order can change once the page cache is empty.
+> 
+> ext4_change_inode_journal_flag() empties the page cache and then lowers
+> the maximum folio order under the invalidate_lock. But collapsing only
+> checks early, in file_thp_enabled() under the mmap_lock, and
+> collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
+> triggers:
+> 
+>     madvise_collapse()                ext4_change_inode_journal_flag()
+>     ==================                ================================
+>     mmap_read_lock()
+>     file_thp_enabled()
+>     mmap_read_unlock()
+>                                       filemap_invalidate_lock()
+>                                       truncate_pagecache()
+>                                       ext4_set_inode_mapping_order()
+>                                       filemap_invalidate_unlock()
+>     collapse_file()
+>       page_cache_sync_readahead()
+>       xas_store(new_folio)
+> 
+> Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
+> out of journal credits, resulting in SIGBUS and an ext4 file system error.
+> 
+> Let's fix it by checking again once we have the page cache folios locked,
+> stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
+> the race now fails with -EINVAL, like one that starts after the chattr.
+> 
+> This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
+> 
+> Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [ david: rework code; adjust comment and description ]
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-If my memory serves me right, yes, all things involving ext4 were reproduced.
+reproduced the warn, stopped short of the SIGBUS but looks straight
+forward either way
+
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
 -- 
-Cheers,
+~Gregory
 
-David
