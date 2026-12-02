@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221107;
-	b=RIg60tiQLulTv/LYo59dAYwUwPfTPfpm48HY044r3VoOjOBftGhxBpKFOf5z+uuse8OG
-	 Kyz8YxlE8kbml7bxKkKUamrkP+rF2AYvaynC0Lih2Hvo/5XwrYMWQJAoBcHf0ytAr53bj
-	 YPCjSuPx4MPeQHS3ptYs5gIJpBN/NMp48Z2y103TRDMUD6cmulXWqSOy+12jT0NrkdhgV
-	 JvfLIqNI1M598+duwKSBrc9/nxOk+sUkSz4SUkdj4IehAnpYrTBuZQOGDBItkibtsLAoy
-	 81QHJupFQ9Ig8B8txftwwAzlaJdu2NJfrNnACEkhf+lt/4ojApKuEgLY8Vzznkv4pnA==
+	t=1796221110;
+	b=Mf5JTEgRczTHFivXlbbqUhA2QxlcvV87vFDNeVW+g2g5Kbub0WtLOfeL1lKFC1UxIRQQ
+	 iBSYeAJ33Rm+XPHXgKUR5K1M9ml2+JaBuH/LeJBJkn9+fhBPyA/DTmq965FDDmy4VzDa0
+	 Cye1jzrB2PKJBCG3hYYj4mj8o6V+SAj3Xl0ODn4/6zXVrxmgXkjqrCMs5W0sgsQAS4Hnu
+	 aFi2Yyev5DjhRMe8StSdY4U51TmqVo5sJJszBhJyoOsvYId4v9XTpdPrCxd+8XcrcRpvp
+	 p4uy7DIbN71iIwvaT9MOfyUR8padQ+yNSPYOg1hLuZocYrlRYrKVNmosEd9F8RuqKHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221110;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kNPDvo2FgypHDHMzxYJ2rjSLwqCkv2apNPeSG40EuB8=;
-	b=w9wR7glumRlmYrstI19XLlJxgEa/AsCqUe8V2lT6TKVnTzAIU4lgu7ShSOHewhZIsCTH
-	 5yzVxxCgw1N3lX3apYgmUQfRaBI+486A2zguVfW3pSVSe4F7cUBP9LRP8t1C9KB2lGX/z
-	 l4A4YvQEI/+v/1zGFSqAKAbzMpjyo+j4pljaOFJ2EKFdwnyJbt0YZzJfsKo9znsAVnc4n
-	 1Ui+hc3ooRcTriYErn/RWTqk5k5AJ8VCzwvjyoxytGqu493VQmir7va5A1JEyWX2Ry+va
-	 xW6aVjduHmPXd1APkH17STzvkYQePQ0ZMvepspF4DMsGea/JkFTaxjnqF+Ski0NIFVQ==
+	bh=HYc7q9Gd58mUa95amgMFHk4g5Q9ROBZAVOkumdk7cjc=;
+	b=Gic+iojnQyjkCqvovR93N3Nd7G2B7YplHlSgJITyI0t8S8oGuGLUgQSFFQ0BaOqxesbM
+	 Jib9MefSVuQg8lzDFO60co698vnqmbT2kCIzmxpPS3Y2FPzmY7J8EROu/KofnDojQK/gI
+	 zUC2gT7XnPw2PCfRgefJ+Is6h0mOIlD2FThcFemnyBwzMz3nCE4LTy5lXL3he7M1GZ9kS
+	 Xoy6xxMTKmiGWvFWUdfLu2arbR1j3pbe3PfmzN0/gdkbAkPkq3zrqrUrCIxqejYibfDqy
+	 n38h6Jarbfxd4O6rE4dpBZidyRWFHy+XqWnxKEQsfQLwtlR3xvyQ6af/uxeEqMReLpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hgApk5+l;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FTdxgI1I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D29BC606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3E3606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hgApk5+l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6B871F00929;
-	Wed,  2 Dec 2026 14:18:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FTdxgI1I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A491F00896;
+	Wed,  2 Dec 2026 14:18:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221107;
-	bh=kNPDvo2FgypHDHMzxYJ2rjSLwqCkv2apNPeSG40EuB8=;
+	s=korg; t=1796221110;
+	bh=HYc7q9Gd58mUa95amgMFHk4g5Q9ROBZAVOkumdk7cjc=;
 	h=Subject:To:Cc:From:Date;
-	b=hgApk5+luqdJgl9j4KdyQJfz7RiX8JAnfoHMbnYY6+S83eE2PP5PNXcGHPgF48D+Q
-	 aKEsR3WulOQYPie/GwhNzJin2zMMvQBLgiY2b17ZociqNWsbs4oXRu5lxkBgGc/pKG
-	 m930HgZU+yOSyzJDCwE1yR0p9eBmLBxvKItfUUJ0=
-Subject: FAILED: patch "[PATCH] gpiolib: don't overwrite the entire flags field in" failed to apply to 6.18-stable tree
-To: bartosz.golaszewski@oss.qualcomm.com,warthog618@gmail.com
+	b=FTdxgI1ILxUvVW36/TAxexhJlHWjS1JcSh69rN82rbzfcx+Og43VhUNBUAwS2ruwg
+	 pP14ZFV1IkSgaM6dRpXpm+58Xnjuv7RogVfPhTBrlBR2IwMhODvn3yMuOZGEd4Vluw
+	 toiWdPc8wctuEUmz5a3vr1PdjCBruwczrTXJTJC0=
+Subject: FAILED: patch "[PATCH] gve: fix RX page refcount overflow from INT_MAX pagecnt_bias" failed to apply to 6.12-stable tree
+To: amaan.cheval@gmail.com,hramamurthy@google.com,kuba@kernel.org,maciej.fijalkowski@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:06:34 +0100
-Message-ID: <2026120234-vividness-simplify-5093@gregkh>
+Date: Wed, 02 Dec 2026 14:06:47 +0100
+Message-ID: <2026120247-defender-overlook-0f15@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 63d7aedf6add8a24415af4c010588f63fa7296ab
+git cherry-pick -x 3946899dbeac2397fdd1727d74a3547d2b13caf3
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120234-vividness-simplify-5093@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120247-defender-overlook-0f15@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,62 +79,161 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 63d7aedf6add8a24415af4c010588f63fa7296ab Mon Sep 17 00:00:00 2001
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Date: Tue, 10 Nov 2026 14:47:04 +0100
-Subject: [PATCH] gpiolib: don't overwrite the entire flags field in
- gpiod_free_commit()
+From 3946899dbeac2397fdd1727d74a3547d2b13caf3 Mon Sep 17 00:00:00 2001
+From: Amaan Cheval <amaan.cheval@gmail.com>
+Date: Thu, 12 Nov 2026 14:44:51 +0530
+Subject: [PATCH] gve: fix RX page refcount overflow from INT_MAX pagecnt_bias
 
-Use set_mask_bits() to clear all request-related flags in one go
-instead of risking racing with concurrent users and overwriting any
-changes they could have done between READ_ONCE() and WRITE_ONCE().
+gve's GQI and DQO-QPL RX paths set every RX page's refcount to INT_MAX and
+hand references to the stack by decrementing page_info->pagecnt_bias, to
+avoid an atomic op per packet. This leaves no room for anyone else: while
+a fresh page's buffer sits in an skb its refcount is already INT_MAX, so a
+single get_page() from the stack overflows it to negative.
 
+splice() of received TCP data into a pipe takes such a reference, and the
+onward splice into a socket then fails: skb_splice_from_iter() sees
+page_count() < 1, sendpage_ok() fails and the send returns -EIO (since
+commit 2e910b95329c ("net: Add a function to splice pages into an
+skbuff for MSG_SPLICE_PAGES")). tee() of the pipe fails with -EFAULT via
+try_get_page(). On GQI the reuse check gve_rx_can_recycle_buffer() also
+sees page_count() < pagecnt_bias, WARNs and calls gve_schedule_reset(),
+so a task that merely pins a fresh RX page (e.g. holds spliced data in
+an undrained tee() pipe) can reset the NIC.
+
+Use USHRT_MAX in a u16, as igb, igc, ixgbe, i40e and hns3 do: the bias
+only has to make the per-packet atomic rare, so a small value keeps
+page_count() far below INT_MAX however many references the stack takes.
+Refill by adding a fixed batch and setting the bias to it, which keeps
+the rule `references = page_count() - bias` intact.
+
+Refilling at 0 hands the driver's last reference to the consumer once
+every USHRT_MAX handoffs rather than once every INT_MAX, which is only
+safe because every consumer on these paths holds its reference until
+the driver has recycled the buffer. The previous patch keeps it that
+way by blocking XDP on DQO-QPL, so this one depends on it. Trees before
+6.17, without commit d8a8ca14c937 ("gve: add XDP_TX and XDP_REDIRECT
+support for DQ RDA"), still refuse XDP on every format but GQI-QPL in
+verify_xdp_configuration(), so there this patch stands alone.
+
+Reproduced on gVNIC in GQI-QPL mode (GCE n2-standard-8, 6.12) and in
+DQO-RDA mode (GCE c3-standard-8, 6.12, where DQO-RDA still uses the
+bias) with the help of relay.py -- a small splice(2) TCP proxy --
+relaying a download while the RX ring is refilled with fresh pages:
+
+  ethtool -G eth0 rx 512 && ethtool -G eth0 rx 1024   # fresh RX pages
+  ./relay.py $HOST 8080 &                             # splice()s both ways
+  for i in $(seq 200); do curl -so /dev/null \
+      --connect-to $HOST:80:127.0.0.1:8080 http://$HOST/file; done
+
+Most downloads failed with EIO before the fix (tee() with EFAULT) and
+all completed after it. relay.py is at the Link below.
+
+This bug was found and fixed with the help of an AI coding assistant
+(Claude Code) over an interactive session; it read the driver and
+splice/pipe code and ran the tests above.
+
+Link: https://github.com/amaanc/kernel-bias
+Fixes: 9b8dd5e5ea48 ("gve: DQO: Add RX path")
+Fixes: 58401b2a46e7 ("gve: Add rx buffer pagecnt bias")
+Fixes: 82fd151d38d9 ("gve: Reduce alloc and copy costs in the GQ rx path")
 Cc: stable@vger.kernel.org
-Fixes: 35b545332b80 ("gpio: remove gpio_lock")
-Reviewed-by: Kent Gibson <warthog618@gmail.com>
-Link: https://patch.msgid.link/20261110-gpio-desc-flags-atomic-v3-4-2f463bce8086@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Reviewed-by: Harshitha Ramamurthy <hramamurthy@google.com>
+Tested-by: Harshitha Ramamurthy <hramamurthy@google.com>
+Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
+Tested-by on v2:
+Link: https://patch.msgid.link/20261112091451.22969-3-amaan.cheval@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index dc0f21f1fd3e..a26ea4bfb99f 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -2710,24 +2710,23 @@ void gpiod_free_commit(struct gpio_desc *desc)
- #ifdef CONFIG_GPIO_CDEV
- 		WRITE_ONCE(desc->debounce_period_us, 0);
- #endif
+diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
+index e509488a3d3e..143d8cd595aa 100644
+--- a/drivers/net/ethernet/google/gve/gve.h
++++ b/drivers/net/ethernet/google/gve/gve.h
+@@ -119,7 +119,7 @@ struct gve_rx_slot_page_info {
+ 	void *page_address;
+ 	u32 page_offset; /* offset to write to in page */
+ 	unsigned int buf_size;
+-	int pagecnt_bias; /* expected pagecnt if only the driver has a ref */
++	u16 pagecnt_bias; /* expected pagecnt if only the driver has a ref */
+ 	u16 pad; /* adjustment for rx padding */
+ 	u8 can_flip; /* tracks if the networking stack is using the page */
+ };
+diff --git a/drivers/net/ethernet/google/gve/gve_buffer_mgmt_dqo.c b/drivers/net/ethernet/google/gve/gve_buffer_mgmt_dqo.c
+index 6880d1531ba5..52223baf0303 100644
+--- a/drivers/net/ethernet/google/gve/gve_buffer_mgmt_dqo.c
++++ b/drivers/net/ethernet/google/gve/gve_buffer_mgmt_dqo.c
+@@ -149,8 +149,8 @@ int gve_alloc_qpl_page_dqo(struct gve_rx_ring *rx,
+ 	buf_state->last_single_ref_offset = 0;
+ 
+ 	/* The page already has 1 ref. */
+-	page_ref_add(buf_state->page_info.page, INT_MAX - 1);
+-	buf_state->page_info.pagecnt_bias = INT_MAX;
++	page_ref_add(buf_state->page_info.page, USHRT_MAX - 1);
++	buf_state->page_info.pagecnt_bias = USHRT_MAX;
+ 
+ 	return 0;
+ }
+diff --git a/drivers/net/ethernet/google/gve/gve_rx.c b/drivers/net/ethernet/google/gve/gve_rx.c
+index 81ea800e66e9..3bed19866376 100644
+--- a/drivers/net/ethernet/google/gve/gve_rx.c
++++ b/drivers/net/ethernet/google/gve/gve_rx.c
+@@ -152,8 +152,8 @@ static void gve_setup_rx_buffer(struct gve_rx_ring *rx,
+ 	page_info->buf_size = rx->packet_buffer_size;
+ 	*slot_addr = cpu_to_be64(addr);
+ 	/* The page already has 1 ref */
+-	page_ref_add(page, INT_MAX - 1);
+-	page_info->pagecnt_bias = INT_MAX;
++	page_ref_add(page, USHRT_MAX - 1);
++	page_info->pagecnt_bias = USHRT_MAX;
+ }
+ 
+ static int gve_rx_alloc_buffer(struct gve_priv *priv, struct device *dev,
+@@ -230,8 +230,8 @@ static int gve_rx_prefill_pages(struct gve_rx_ring *rx,
+ 			rx->qpl_copy_pool[j].buf_size = rx->packet_buffer_size;
+ 
+ 			/* The page already has 1 ref. */
+-			page_ref_add(page, INT_MAX - 1);
+-			rx->qpl_copy_pool[j].pagecnt_bias = INT_MAX;
++			page_ref_add(page, USHRT_MAX - 1);
++			rx->qpl_copy_pool[j].pagecnt_bias = USHRT_MAX;
+ 		}
+ 	}
+ 
+diff --git a/drivers/net/ethernet/google/gve/gve_utils.c b/drivers/net/ethernet/google/gve/gve_utils.c
+index caed38cd5f2b..930555ac8fe9 100644
+--- a/drivers/net/ethernet/google/gve/gve_utils.c
++++ b/drivers/net/ethernet/google/gve/gve_utils.c
+@@ -93,15 +93,11 @@ void gve_dec_pagecnt_bias(struct gve_rx_slot_page_info *page_info)
+ {
+ 	page_info->pagecnt_bias--;
+ 	if (page_info->pagecnt_bias == 0) {
+-		int pagecount = page_count(page_info->page);
 -
--		clear_bit(GPIOD_FLAG_ACTIVE_LOW, &flags);
--		clear_bit(GPIOD_FLAG_REQUESTED, &flags);
--		clear_bit(GPIOD_FLAG_OPEN_DRAIN, &flags);
--		clear_bit(GPIOD_FLAG_OPEN_SOURCE, &flags);
--		clear_bit(GPIOD_FLAG_PULL_UP, &flags);
--		clear_bit(GPIOD_FLAG_PULL_DOWN, &flags);
--		clear_bit(GPIOD_FLAG_BIAS_DISABLE, &flags);
--		clear_bit(GPIOD_FLAG_EDGE_RISING, &flags);
--		clear_bit(GPIOD_FLAG_EDGE_FALLING, &flags);
--		clear_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &flags);
--		clear_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &flags);
--		clear_bit(GPIOD_FLAG_IS_HOGGED, &flags);
- #ifdef CONFIG_OF_DYNAMIC
- 		WRITE_ONCE(desc->hog, NULL);
- #endif
- 		desc_set_label(desc, NULL);
--		WRITE_ONCE(desc->flags, flags);
-+		set_mask_bits(&desc->flags,
-+			      BIT(GPIOD_FLAG_ACTIVE_LOW) |
-+			      BIT(GPIOD_FLAG_REQUESTED) |
-+			      BIT(GPIOD_FLAG_OPEN_DRAIN) |
-+			      BIT(GPIOD_FLAG_OPEN_SOURCE) |
-+			      BIT(GPIOD_FLAG_PULL_UP) |
-+			      BIT(GPIOD_FLAG_PULL_DOWN) |
-+			      BIT(GPIOD_FLAG_BIAS_DISABLE) |
-+			      BIT(GPIOD_FLAG_EDGE_RISING) |
-+			      BIT(GPIOD_FLAG_EDGE_FALLING) |
-+			      BIT(GPIOD_FLAG_EVENT_CLOCK_REALTIME) |
-+			      BIT(GPIOD_FLAG_EVENT_CLOCK_HTE) |
-+			      BIT(GPIOD_FLAG_IS_HOGGED), 0);
- 		gpiod_line_state_notify(desc, GPIO_V2_LINE_CHANGED_RELEASED);
+-		/* If we have run out of bias - set it back up to INT_MAX
+-		 * minus the existing refs.
++		/* Out of bias: take another batch. USHRT_MAX keeps this rare
++		 * while leaving page_count() far below INT_MAX.
+ 		 */
+-		page_info->pagecnt_bias = INT_MAX - pagecount;
+-
+-		/* Set pagecount back up to max. */
+-		page_ref_add(page_info->page, INT_MAX - pagecount);
++		page_info->pagecnt_bias = USHRT_MAX;
++		page_ref_add(page_info->page, USHRT_MAX);
  	}
  }
+ 
+diff --git a/drivers/net/ethernet/google/gve/gve_utils.h b/drivers/net/ethernet/google/gve/gve_utils.h
+index bf2e9a0adb36..c686142d37ea 100644
+--- a/drivers/net/ethernet/google/gve/gve_utils.h
++++ b/drivers/net/ethernet/google/gve/gve_utils.h
+@@ -25,7 +25,7 @@ struct sk_buff *gve_rx_copy_data(struct net_device *dev, struct napi_struct *nap
+ struct sk_buff *gve_rx_copy(struct net_device *dev, struct napi_struct *napi,
+ 			    struct gve_rx_slot_page_info *page_info, u16 len);
+ 
+-/* Decrement pagecnt_bias. Set it back to INT_MAX if it reached zero. */
++/* Decrement pagecnt_bias. Top it up by USHRT_MAX if it reached zero. */
+ void gve_dec_pagecnt_bias(struct gve_rx_slot_page_info *page_info);
+ 
+ void gve_add_napi(struct gve_priv *priv, int ntfy_idx,
 
