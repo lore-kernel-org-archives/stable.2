@@ -1,85 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247674;
-	b=aCstB9fYqPiWgr1sjE/ayNRiv10D5eWZc3RhwzF+ABXIHMFPbWSh4VuLthe3ikWKWHJl
-	 EcuzvVz4F7JwoZu88rmXZmmua46318CTXoWVpIza3U4YjNCdR7uHpt+oBflROW1QCvDhl
-	 dB8oh8mS/ouGlev+Sp0hFywkTmqJMiZ1w0KV6YDnUtSRn4N4ZuptmCKcLnhAUX/RA6iYx
-	 NcOtRY2/zWN4OXxkzkZOc5uMzF6yULaCB59ltvfUu5DY2sYbST7Ys9j/YNjHJFaqa3Kad
-	 H5BExB5G+S8tCo+hPqxWdnz5eB7J0iZKmEG6MHEY3rxlAsBa0LgxHYrnPcvtywkTdYg==
+	t=1796247766;
+	b=GaGOpNdTaU+J5ioOCtBpCs4eb3xv34EzzT1P4Q7dyvlYKfsnwo/QXQvtDrCZ05Z2EvDf
+	 PrJ6jJwy72vH3nX39i89+ICiwR/BfQnunvTvHtbImTm5Z7VgbhY/5n/PfypwvJ9PpYmpd
+	 5UMh3doTi3FX7GqrLeM0mlPb4jJbObRqJJHR+1eXF3abuVlhuVRaw3wVrukISm6UW5Uv4
+	 luEYfoJnl6D6xg0P6K9pZbSgftJAEvSZep5qzmrEQAUmep2S7KCkR+UB+QNZwNgZ4YUyo
+	 aQZF/U69UDfti4wX0rBzr2LPhzCojuD/NbTsO8JoUcMZZB0w7Sbkbu1HoFWAOX1fLBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247766;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=hSaQpShxk9EjCSZ2FBbLHl2g/kWDCJGAwav2ziMcQ1E=;
-	b=uIH6WnMBu71ED2ZgZpdTKW5pItybRBJQSARqBnpyhLsU2u+wGSjQWh6C7rkrC9trGuIg
-	 VbWirSJo3vhhHVOHM22G5ZMZGLzaV3vvwJ2YqiSHbDZLiSwzAKCyOtcfH3TOWpeDPH5mB
-	 PXTLsKV5s3/T57CmcXcrAZj3Q9HvhrDpcgo0Edpdqj7xIKFDorLPNRdGrWQss62d3bm41
-	 l5EnNqcnA7g86fLNzYYX431wtQSeB7Nw78K2WOrdVF6K2lfLScxNCzecMXtllpLQ7hnWi
-	 PnfMxzAlqp4LWmCSBULAn0h2iIdJYasc9Xu0OQC3TXf2J/tFDL3N+XoAj65jynPPm8g==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7uLEebXf4xVcSN07PL2/lM2sRIWMivJtUtg0R7RiaWU=;
+	b=K+QBLAdczkEzK1MxynFNs2xErACugBjmj6aIAOcKwgYZDXBisaIcKP4sr0+UWKyBR35S
+	 G6MSN4N3LfFxHsbiCJPnoxZrFBfG9qbQtV0IFb02+DeXWj/8pjf5+cewOAp3Uv449yZz8
+	 Sq3bgxj110roBGeDVS/CnNbu2urFYodIwMu2KEJfp3ZPodst3g9iy4PNP3BuYHDtr26D6
+	 D2lkJQjRVgxaJr0DOF2RlCsGgitIZErY5ZkbULcZor/XjLTtZ9k+MFkrPg33MmvGts6+B
+	 Kzt/JSgNeN2DWTyHQM7y7Gpoc/m2TyJzkeXGo4WLg7+XVVq3grPjZDfn8vQpC6ZJoWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=TAIi23Ca;
-	arc=none smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	dmarc=pass header.from=cloudflare.com;
+	spf=pass smtp.mailfrom=cloudflare.com;
+	dkim=pass header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=CzNGEMN6;
+	arc=none smtp.remote-ip=209.85.167.178
+Received: from mail-oi1-f178.google.com (mail-oi1-f178.google.com [209.85.167.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9C5606A33A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 21:41:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A9C5606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52714606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 21:42:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52714606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cloudflare.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudflare.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=TAIi23Ca
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9495d543b91so827071085a.0
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 13:41:14 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=cloudflare.com header.i=@cloudflare.com header.a=rsa-sha256 header.s=google09082023 header.b=CzNGEMN6
+Received: by mail-oi1-f178.google.com with SMTP id 5614622812f47-55650fe1f0dso7564814b6e.2
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 13:42:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796247673; x=1796852473; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=hSaQpShxk9EjCSZ2FBbLHl2g/kWDCJGAwav2ziMcQ1E=;
-        b=TAIi23Ca2YD4F1Rs72Z/KciWxyCU18n5MWIoFEAfqPRF7oyPFLtGTVJmcl2jmAZAvH
-         3blBwan21c1YliAOazkOWgTH5SCFFWbV9jVSv0OeY0q8NDQRQuZdJiwcP4S6kCzcjNUT
-         rdIxGKbOEqI3JI/4aCKIkbN0yoGaYDDECpvDkMaX0koWbir35DniSutEsIn7XM/Jt4yl
-         qXaNYVIPwA/D11kkcJl2seW04EIXw2OwUmHaygqoIYoldvPsKA+sRF8hkR0GITxOwZZ4
-         FUVKv9qVwc9No/4Ki2MOl4kLqAhXTihQHr0x2gexli20YFohrFx1ifO7IQO8HwNWpt+y
-         XS9w==
+        d=cloudflare.com; s=google09082023; t=1796247765; x=1796852565; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7uLEebXf4xVcSN07PL2/lM2sRIWMivJtUtg0R7RiaWU=;
+        b=CzNGEMN6NGeuzMAXBFvIbrIpTs61wS2KASQpioz2t+AEbYpK6YIIjanl41jJ8g8tMD
+         DsI9RtOWy/HGcMNtUf7dc9qvOO3Kssf224acig0erQQmrSIq0AE2xOakmocgX0GK6kfh
+         x9F1qYTojPes9I18Vh8Hmhi+dssh0NDOpSY8WzNFZHKQhvBobixuKhDbGIsdEmuZy7HU
+         TnIn98lWOYbMAAhc6zh0rDNgjJ3ahVLuuxVk2JM/n4hKwB/fSkY/zQM1qwftGKD2Vc/a
+         1amtmifl6h04WN9UUjsP0II8OUEnUjC4WrADB0cLsZ4TY+gw+jZeuPy+Px8QFYqFblrv
+         e05g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796247673; x=1796852473;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hSaQpShxk9EjCSZ2FBbLHl2g/kWDCJGAwav2ziMcQ1E=;
-        b=j/o8kov+SG90M2cVennRQ7HfQgZhE5TxdAJTIHZuqddi9O7aLU6XvEHweLFae+Rbyg
-         1Ie/vUx2KG9x6RtlCy3V/OwE54BY5EtCTqx4l20kpcwCmXYDmIXUnk/mYVA6knEi/nJm
-         QfNhpKNfwUKMLAqAbOGnk8rwkeGuDaw5waKavslaa/dCR67n1Xw2uBN+BOTl6n4BanFF
-         6MBygH4bDizHnLrsYJQ5gEy976PnsNMHWP7Uiuw6LDoe06kJX6wiHBwEUqR69Bul34l1
-         6yJ+nPwDVQSyI6c4iYGV5llF/UhaGmCjmD5ejIxOYlrYguNLf3kWgBFyzhBUjMMP9T8F
-         oPyg==
-X-Forwarded-Encrypted: i=1; AL+hErENdpWXtY/Vo3xnbSe0LI0HU+9exa6hAtLKMbAbhoHygOFAost4iXxJGOMg2dV0GotyFw9wfA8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gjEaq60s6oOhxrClFv2Ec2ez/fpVSq3J3scu9Mi8fElGZzFk8
-	jyuXEP9riLO9Ka0tlD2cDoCfnYn36CjriaRxclttnUjlVKvzUQFz/19E7fY188ez1HQ=
-X-Gm-Gg: AZFdTZecrxTIUUqRNvmbFME3tx9SfkTNWCSTCMvyDxtxCx03o1nF+7OvkNnw6y7Xnoo
-	Tco7302Wa30huyrOj5X4YaX/iZry5fq/u+C1OWXGAZurWmyu+zql6GM3z6C/ZN7k98z19OJmME0
-	tetMo7VFNV5A3qW4s6jl6Zfb7UFDqoqkuuU2N2B5aO4otuExnalXjM2adztvXbNfA8JM659RTBf
-	9Ex8wRVkDKmPZEHvKBUGZHDdjGvCO+JAfwmq8ai7nT3GEERD/w8b2+HOfXrk6yhQseyqfb8ygmD
-	H5RvyKOIx6znXEc34Bqnkhzl2WRRbGq5Tm/UGWPf7veJywOHzDAtkkti8iMR/3aG6sZc+Thz+la
-	9sfwLsaG1Lso1dWsJNZyPiFaeuCec27XQdY5N9z5FzV3NWsIdtbz44wRNrh/btMv0lbjiCUHq4z
-	H0CaRe9VOrJPSQINj3VfaCMjnc0itKgIwQhe4TjVGRuo13HUdQEaonZTC1bwhZ5FVlJLTDURHSL
-	xR4hPMAeL1F8ILijObHOmqSWrEbjc6LU2xjVvUa8PJuWHh2ygnkuEp4FehCOnB0l1wyq0R39pec
-	Vzu/etA+CGLnY0yW6rIb/okGm1wuuaMU7LBLfjRBAg6AOzfGFcIGHJYyBodXxoYDziacGgaLbsc
-	PGvzjGE91
-X-Received: by 2002:a05:620a:2b9a:b0:93c:62c4:e2e2 with SMTP id af79cd13be357-949ba8246e2mr7380654085a.12.1796247673001;
-        Wed, 02 Dec 2026 13:41:13 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb3bec3dsm3193207585a.23.2026.12.02.13.41.11
+        d=1e100.net; s=20260707; t=1796247765; x=1796852565;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7uLEebXf4xVcSN07PL2/lM2sRIWMivJtUtg0R7RiaWU=;
+        b=yFj6smChNWKChL6fnR+aMOzSoGIdFkZCdiP3phuVmT4oLXwJUBGZRJJCy1sahdSdHv
+         bdAASmd/pyfzBgS8TTdlJPvqhggmxCkf74HCQ/Mw3insa1oEAkXfQpP55sy8+MhjVu/S
+         +SHeUT7g+cITpRXhC93H6F830TA4rilEcSS4NW8bzbBB8dJB1b19/Pb6wgYaOlSx9J7E
+         JsKpldPObekirZqivyrxOdeeUdG72qsmZRNBeRep0S616lUpQ7aPdjyz1cZRxw9x9myL
+         ffSKXX4oqYMfBTM2zo22WpDKweQlRZrVfH80if6wH4U6O4M7cL7zBYsmi7bUNnRdxrVc
+         B9UA==
+X-Gm-Message-State: APuU4Z90eWO5l9+c+1gxb4I88XJSLfEbE0qZMR3p3jqUN+oD01omc8FR
+	eey0pruR7Fm3G3NyG+1BxcCuMcGhmUAksff8KjHtQSVPzn8jJdOb9hACJmbyOVmIYkwiSPPBUhT
+	kevO7kcIhYA==
+X-Gm-Gg: AZFdTZdy8OddeN0NE32AOX1f8jt2c/OVoKEpne0RyQ8jNgh2P7wwdLHU1xkXbT0JPzu
+	BHpkNrRZ12cx2gp0DAqH2taapA5aLHO82ej8s1MtAmuW3k3UtRuu39NEBNMiiblDrNhwNiTgJUI
+	cq+VfXdi6y07+C95yQBJ9F/BvOaMqepBbHbLenHnMT8QqxdYfS5rrB2c5Hr4j6wLNoQmRoRCpHV
+	wVTFyKV0HAcjDD4nLrbbCsq8SALqTuCHvdKXMaZCO8AGSlsl7AmkQBy6MuNYwwNf5b2CQVYPUxI
+	Yw/mG5/fdUIkCNspCdcVGigMMB0ay/5mX/08NP3l6i/lb1sBnQf4rJSw9yJTyWmBC2q/9chWISN
+	PK1PoBKIKUi909MkT1sYTgEboaGy4z3vx/LV8RD5P87vfFqS7ziFnVrqzcA2290QvjOSIzFHd+E
+	g00UjjpIp3eneX5BEqOUgcom4Yj/fJ3LGKgNTnXeNtWkwy5Wh7vMCOa2KMson7546NpjwWuxhJX
+	8a9x1V83nwXlBkk2edO2XfVMZAkYfXSJ6Z7X0N9VD8LA3QzrtoeqFZbfpjvK2SJ5oKZhLaKO1Xy
+	nzo/qRWVEfk=
+X-Received: by 2002:a05:6808:308a:b0:568:185e:e69 with SMTP id 5614622812f47-57a09c10ff0mr48663993b6e.13.1796247765220;
+        Wed, 02 Dec 2026 13:42:45 -0800 (PST)
+Received: from 20HS2G4 ([2a09:bac6:bf21:1923::281:c])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a347636b9sm31919984b6e.7.2026.12.02.13.42.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:41:12 -0800 (PST)
+        Wed, 02 Dec 2026 13:42:44 -0800 (PST)
+From: Chris J Arges <carges@cloudflare.com>
+To: stable@vger.kernel.org
+Cc: Chris J Arges <carges@cloudflare.com>,
+	stable@kernel.org,
+	Eric Dumazet <edumazet@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.6.y] net: prevent receive header offset overflow during decapsulation
+Date: Wed,  2 Dec 2026 15:42:35 -0600
+Message-ID: <20261202214239.2247565-1-carges@cloudflare.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026120227-unsecured-january-d8c5@gregkh>
+References: <2026120227-unsecured-january-d8c5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,112 +100,144 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 12/32] mm/khugepaged: check PMD support with the folios
- locked
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261129-fixes_core_3-v1-12-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-12-f66094116801@kernel.org>
-Date: Wed, 02 Dec 2026 16:41:10 -0500
-Message-Id: <179624767073.2841792.12585377635940907983.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
-> 
-> A collapse that races with chattr +j on an ext4 file can store a PMD
-> folio in a mapping whose maximum folio order no longer allows it, as
-> the maximum folio order can change once the page cache is empty.
-> 
-> ext4_change_inode_journal_flag() empties the page cache and then lowers
-> the maximum folio order under the invalidate_lock. But collapsing only
-> checks early, in file_thp_enabled() under the mmap_lock, and
-> collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
-> triggers:
-> 
->     madvise_collapse()                ext4_change_inode_journal_flag()
->     ==================                ================================
->     mmap_read_lock()
->     file_thp_enabled()
->     mmap_read_unlock()
->                                       filemap_invalidate_lock()
->                                       truncate_pagecache()
->                                       ext4_set_inode_mapping_order()
->                                       filemap_invalidate_unlock()
->     collapse_file()
->       page_cache_sync_readahead()
->       xas_store(new_folio)
-> 
-> Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
-> out of journal credits, resulting in SIGBUS and an ext4 file system error.
-> 
-> Let's fix it by checking again once we have the page cache folios locked,
-> stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
-> the race now fails with -EINVAL, like one that starts after the chattr.
-> 
-> This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
-> 
-> Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: rework code; adjust comment and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ Upstream commit b10c986f1769287270de248548476f6dc2275d59 ]
 
-reproduced the warn, stopped short of the SIGBUS but looks straight
-forward either way
+Repeated decapsulation can leave skb->data far from skb->head while
+the remaining packet data is still valid. Since the skb header positions
+are 16-bit offsets, a later header update can truncate and make header
+access use unrelated bytes and eventually crash.
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Limit receive headroom to 32 KiB. This is well beyond the headroom of
+normal packets while allowing the networking stack to pull enough
+headers in a single pass without overflowing 16-bit header offsets.
 
+Tunnel decapsulation re-enters __netif_receive_skb_core(), so its check
+protects nested IPIP and GRE. FOU and GUE bypass receive core, so check
+their IPv4 and IPv6 resubmission paths too. Together, these checks
+prevent 16-bit header-offset truncation in cases of repeated
+decapsulation.
+
+Report these rejections with the SKB_RX_HEADROOM drop reason.
+
+Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
+Cc: stable@kernel.org
+Suggested-by: Eric Dumazet <edumazet@kernel.org>
+Signed-off-by: Chris J Arges <carges@cloudflare.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261118-prevent_rx_header_offset_overflow-v1-1-92a5be55f994@cloudflare.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ carges: add drop_reason variable ]
+Signed-off-by: Chris J Arges <carges@cloudflare.com>
+---
+ include/linux/skbuff.h        | 1 +
+ include/net/dropreason-core.h | 6 ++++++
+ net/core/dev.c                | 7 ++++++-
+ net/ipv4/ip_input.c           | 6 ++++++
+ net/ipv6/ip6_input.c          | 4 ++++
+ 5 files changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index 6484ac551ec7..8e61f86133c0 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -266,6 +266,7 @@
+ 	SKB_WITH_OVERHEAD((PAGE_SIZE << (ORDER)) - (X))
+ #define SKB_MAX_HEAD(X)		(SKB_MAX_ORDER((X), 0))
+ #define SKB_MAX_ALLOC		(SKB_MAX_ORDER(0, 2))
++#define SKB_MAX_RX_HEADROOM	(U16_MAX / 2)
+ 
+ /* return minimum truesize of one skb containing X bytes of data */
+ #define SKB_TRUESIZE(X) ((X) +						\
+diff --git a/include/net/dropreason-core.h b/include/net/dropreason-core.h
+index 16c140e00cc8..814227a08ee3 100644
+--- a/include/net/dropreason-core.h
++++ b/include/net/dropreason-core.h
+@@ -85,6 +85,7 @@
+ 	FN(PACKET_SOCK_ERROR)		\
+ 	FN(TC_CHAIN_NOTFOUND)		\
+ 	FN(TC_RECLASSIFY_LOOP)		\
++	FN(SKB_RX_HEADROOM)		\
+ 	FNe(MAX)
+ 
+ /**
+@@ -369,6 +370,11 @@ enum skb_drop_reason {
+ 	 * iterations.
+ 	 */
+ 	SKB_DROP_REASON_TC_RECLASSIFY_LOOP,
++	/**
++	 * @SKB_DROP_REASON_SKB_RX_HEADROOM: accumulated receive headroom
++	 * exceeds the header-offset budget.
++	 */
++	SKB_DROP_REASON_SKB_RX_HEADROOM,
+ 	/**
+ 	 * @SKB_DROP_REASON_MAX: the maximum of core drop reasons, which
+ 	 * shouldn't be used as a real 'reason' - only for tracing code gen
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 95beb4b402d0..61033953bd34 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -5508,6 +5508,7 @@ static inline int nf_ingress(struct sk_buff *skb, struct packet_type **pt_prev,
+ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
+ 				    struct packet_type **ppt_prev)
+ {
++	enum skb_drop_reason drop_reason = SKB_DROP_REASON_UNHANDLED_PROTO;
+ 	struct packet_type *ptype, *pt_prev;
+ 	rx_handler_func_t *rx_handler;
+ 	struct sk_buff *skb = *pskb;
+@@ -5521,6 +5522,10 @@ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
+ 	trace_netif_receive_skb(skb);
+ 
+ 	orig_dev = skb->dev;
++	if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
++		drop_reason = SKB_DROP_REASON_SKB_RX_HEADROOM;
++		goto drop;
++	}
+ 
+ 	skb_reset_network_header(skb);
+ 	if (!skb_transport_header_was_set(skb))
+@@ -5697,7 +5702,7 @@ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
+ 			dev_core_stats_rx_dropped_inc(skb->dev);
+ 		else
+ 			dev_core_stats_rx_nohandler_inc(skb->dev);
+-		kfree_skb_reason(skb, SKB_DROP_REASON_UNHANDLED_PROTO);
++		kfree_skb_reason(skb, drop_reason);
+ 		/* Jamal, now you will not able to escape explaining
+ 		 * me how you were going to use this. :-)
+ 		 */
+diff --git a/net/ipv4/ip_input.c b/net/ipv4/ip_input.c
+index 5e9c8156656a..df91d00d7af8 100644
+--- a/net/ipv4/ip_input.c
++++ b/net/ipv4/ip_input.c
+@@ -205,6 +205,12 @@ void ip_protocol_deliver_rcu(struct net *net, struct sk_buff *skb, int protocol)
+ 		ret = INDIRECT_CALL_2(ipprot->handler, tcp_v4_rcv, udp_rcv,
+ 				      skb);
+ 		if (ret < 0) {
++			if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
++				__IP_INC_STATS(net, IPSTATS_MIB_INDISCARDS);
++				kfree_skb_reason(skb,
++						 SKB_DROP_REASON_SKB_RX_HEADROOM);
++				return;
++			}
+ 			protocol = -ret;
+ 			goto resubmit;
+ 		}
+diff --git a/net/ipv6/ip6_input.c b/net/ipv6/ip6_input.c
+index c5ae346e29cf..70a759715220 100644
+--- a/net/ipv6/ip6_input.c
++++ b/net/ipv6/ip6_input.c
+@@ -438,6 +438,10 @@ void ip6_protocol_deliver_rcu(struct net *net, struct sk_buff *skb, int nexthdr,
+ 		ret = INDIRECT_CALL_2(ipprot->handler, tcp_v6_rcv, udpv6_rcv,
+ 				      skb);
+ 		if (ret > 0) {
++			if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
++				SKB_DR_SET(reason, SKB_RX_HEADROOM);
++				goto discard;
++			}
+ 			if (ipprot->flags & INET6_PROTO_FINAL) {
+ 				/* Not an extension header, most likely UDP
+ 				 * encapsulation. Use return value as nexthdr
 -- 
-~Gregory
+2.53.0
 
