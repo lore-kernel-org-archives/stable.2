@@ -1,88 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230409;
-	b=vVy0GSB7JcgFBt4KZ9W2mJPMlBT3nkMxqUb35l1fQ12psYKXEYj5THR85xx6PjkpEp7M
-	 c/s+8AqSuJRAyDa8BrrGimuUGdunD/Q4uPbYsaCYeLcj72hpV2OyB5R1YtPC0QOZ46L9S
-	 XN9ttNBGAawGI4nh2HX1xO9enzix7jnuX2KIdfLYeWpwew2bb8h4JKsNOaaszWtKDh2x+
-	 DCvZNdhItBgGdHAPiYWs8GebiD/XJxGhQEhXW3Dzo8kjhvCZ7Y1kdM0PCgW0QJfKfN2lb
-	 TDH5PUrozvrtQCiDGvWY0BqorL8EGKbJXgSkkKmS11haU5ry2yaKclt3vtha9jDgD8A==
+	t=1796230484;
+	b=beczomvPb6LKB93WYt1TvKOkzRKd6/B+sCzdazj3bg/StU+r4HqP1etxTWgZNst6vHrL
+	 Ui98CXeGWv1P5XGCOK/q3oONOJkD9H6QputgG1jKnzrMvx+hKJ1OxTGMF37uMLnx97rKz
+	 8lym60A2BwzNoiP/D9oEH8ncrjXb+bLMEDmkwtJ88njRmymrpW/dxJCTsWnKmHKsvVGoE
+	 BcwKwSpH1BcoJwP5SNmaKpMpfWVk+8/95x/XSoqd64J9tvdbTN2WbtoJ10AZvcIukF/2Y
+	 C0SnbfB1OFSY5tOufs+q2EN+oEv6oYxrF3nmpbgnjbuvHVuWIDkqMIioDtuTMNzAwoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230484;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=M2K1t7Y94hGGs27RGbVn0gEbyKzdFO959I5bbw1unRc=;
-	b=ahx8nBT00WEoS6F5D5ZksTFQ3X8WWrIrKMNz68eBbBV+HfPnGhsS7erTfjpnwPCL3aYn
-	 Gmss/A7Hv5xtmVcUHV9WCN7MqVYvkHOfuVqUq4VsWcqnEStvbgwelgaT8NlKifGqMOUoJ
-	 1Izev4DWsXbZNxUDOq0qJY1bM4RFrTJpjMUF1pXoo63vdgOl52jXNlxE3e2SCDTGgmZcO
-	 4IU0D7tQeRPY2SYbFE2HU7jwCpxc7GD1k/nW9T3tLYrDYNYCwtwOYp9e2XoNwuEcd/o9A
-	 q7MrXWDaOe8/yryDkAqNZrTeQNek7vOBRrTu8iYmplhuxOWC0wt7p8TjNptzIHnRVbw==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=spAT2xiaAISgCUrTAdeuwvI6yLG8HjePEaLNe1Dk8HU=;
+	b=U2Q41HZ6NCqLgG4uCgCXEAL9ehgJWPhyekP1SYyu68nQOXKdqNFVBFrsZZ3cCmuqRcGb
+	 of1YonrNtIsi7Mk321PdxTniID5uMHBeYqWFtXCTn5BhIBCdEvyZQqHwe/qUro0sWLX3E
+	 GppqhLURvZwFiMPs1HhtVJtNZbzA1poh3U5hg5QJPbjvW6Is/ur+JA/XoUlxXRknm0/1W
+	 zoCtXgOQNAL07oAFCzZpzBcpZsyvuDKzWezBHROkH6Tl49MCXc8ZU/+YtW3wHEWH4fRZF
+	 zY4o6tKLA0AIS2aoX/Fipp6JvwhcFtDQFQWSWLACnI5vpgsU+v4o6hzCoYtcqRt2zIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUcoZXpZ;
-	arc=none smtp.remote-ip=74.125.227.203
-Received: from mail-pi2-f11.google.com (mail-pi2-f11.google.com [74.125.227.203])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDTbhMnu;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572BB606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 572BB606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E46C9606A32C
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:54:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E46C9606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pUcoZXpZ
-Received: by mail-pi2-f11.google.com with SMTP id 41be03b00d2f7-cde795fea95so3699630a12.1
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 08:53:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDTbhMnu
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-386cf1041cdso14473635eec.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 08:54:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796230408; x=1796835208; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=M2K1t7Y94hGGs27RGbVn0gEbyKzdFO959I5bbw1unRc=;
-        b=pUcoZXpZX5rBeVcPSFFhvaH40ICsqQPQWVT5ImhFk1HFjXn357GywTZoqnUjjmEpKE
-         qm/QlEelL+29olG3Ljc/ZfGp/COzayQTxBWR2s6vnNzWQsROrtmNbx9vNcc8JKu4k1RH
-         87SXql0mAWluGo6mchsRxtAnR2g3ZbaOhbfXeg48rqowoQDZJ6Y5nuqKl1X1f6Vu8tep
-         GgDnOz1K1QbQxCKw5VAMpS5dRhqG9oh5G5xF/0cFnOYqVzYa8YULqdwRbHrT70cwzbkn
-         neEZOZbUcpSgI+VmiLv0pGZrmhkQity8sYM/IZ+N5I1C8k8mKY4ziuVI3HTNgph8Ea1a
-         kK8A==
+        d=gmail.com; s=20260707; t=1796230483; x=1796835283; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=spAT2xiaAISgCUrTAdeuwvI6yLG8HjePEaLNe1Dk8HU=;
+        b=UDTbhMnujD4wSlLUBuQO3OhaV8vLAvep3Jzgb9oBPvcUgrHYEct3ofyzr5G6KbdWQp
+         o2hTINldAwGWe5Hi+mXnQxq9jQL/tkUT/aTWSojE9SNmn4zQtFSeOILEMqAZkF9ylnVV
+         Wcg/joAU2uLKsQKaZ/LQi7ospwgOAozWbW9VxvTCmxDu9Luzeu6aLRbxppqpPxFC9NmC
+         WIQ9q4ycTwfHvsk1SrrnzQU/OJhtvwp2zHoiy8YVmagrCXvD2nhzxM8EeCNestlSyEvj
+         h1CD3VPrGih6MkpUkXUT6AKfJ2brR6HH4wipIYiZT0LuKblLScdiqk6t1UOSMHsEOZPL
+         eT7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796230408; x=1796835208;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M2K1t7Y94hGGs27RGbVn0gEbyKzdFO959I5bbw1unRc=;
-        b=DGbG7x6Oi1Q61zDNTnxLEP6IkVr+7eocXB+nrol3n7FzFRroAkwdy57c8egTg2dqq0
-         +JKoKNBwFSe5OkBqumWgn+lAQce1Yb29j1fbpZLzUGzto6FD661ikfybQQ9ky1EAyoyR
-         9dWtS7sy1l7eU642+zNDX6J36KhH1vps72ZIty0LJrPTQ6qwRSNuPaqxk85x9m1U7VWo
-         5QlTvcNURg2DY3PkbajopymnCc2qHQk6wHYLkmf/mhXRmmoLMxW+UHSCXwMqF7FfHjv7
-         fprLiB6VBZQE7yPKvF+UK921tgX+LjqCaWADcPCeJQEq49BCYc8LPkKcDDdsNnNbbU0Z
-         mWOg==
-X-Forwarded-Encrypted: i=1; AL+hErHlZnohr4SM4ku5pQVS6cc/4E7d/PCk8Z8wUAKaCkVojdZrxHyIia/0gpKAZGSxAOXCzUPAYR0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ynchPV40aw5APJYimH/7hNve4DnVUh5UVZjDBfZ611GgKafNH
-	hbjm++ioriIwazfF8+Vs+9f7yO1Dgqa2NgXrc56onS02igcF/6A2DRJL
-X-Gm-Gg: AZFdTZef5KKcNiJgq0W9pzA6yVNIQISLyHJEMgy3IDTs22l8hpxZfpM8VUl2pegiU1v
-	kmNM/r91XJAOZJ5C7++KpkSKG4YFXL88aRu2S0zPTztwfiuOPgen4Ut2fZGm3zxfwttuqsLXb3a
-	ppqhgrgO440kCdWrfA26RwZWbuiiIplZSxqXxobHY5PisdrLVCWpFB9v+N4uo0QeQx0xz6wglgL
-	T8fa1Dc0NLvNDwTyEOh7ywJ5c3rlMCJ9PqOUYUZvhvYNeSXiJJmXF41poYG8NpAXMGuL1TXthhV
-	OAoI0ZEAZAnuEA07qF6e+iYISM4S91WUxhjB0s6Hc+cUJjVk5FPZSQ3wdL7cT9UOOUfPdKA79x6
-	DEQcPm+2aZLk7WS2OUAji8t2ecA6UhCfI71KqLlWk3bVwnsGXe1tqDHbJSuStf4D73J7KlijZ9V
-	zww4Xb9+yTSPEHpR+P006shd7iiAGDFau7JhJ9DoUf9OKXV6QXKyp7ojzl1WJ2XnA4qJqItQvIV
-	2MSxF5dOrr7+3Ba+QEF7Rup2P97bn/4bsfnhi9TwE81Fxbz1nuYROalR97jx2AxpVm7KI6x9E9v
-	FJ9MaKY7g9yrwoYp+xAYK9I3qKgzkiH3tyg=
-X-Received: by 2002:a05:6a21:6812:b0:3e2:8c31:21cf with SMTP id adf61e73a8af0-4014de5bd25mr40309320637.76.1796230408312;
-        Wed, 02 Dec 2026 08:53:28 -0800 (PST)
-Received: from [198.18.0.1] ([64.118.149.232])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdea2aed207sm16005436a12.11.2026.12.02.08.53.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 08:53:27 -0800 (PST)
-Message-ID: <f1e409e6-7a04-4554-92ba-ef15e2e0418a@gmail.com>
-Date: Thu, 3 Dec 2026 00:53:22 +0800
+        d=1e100.net; s=20260707; t=1796230483; x=1796835283;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=spAT2xiaAISgCUrTAdeuwvI6yLG8HjePEaLNe1Dk8HU=;
+        b=cgJui5aETN3nrJI4qUS5aORup8VH0W7fk4XR7Bxz0cc2heAuf/5vKaPpip51eZjSKW
+         M/7HZcCm7qeV8ocPsKkRQcTA88/g2TWxYSvpNkzfL7O7svnQIjXm64/u54x3kLRP0mbW
+         VsU0PYZjexGUbGXU0E1Rkj05zvW8tXEh/BvPGlNajCUH5AiNaIxU3c5Kp359SvMcQ13H
+         JbjwIxhByrlszYdpesOflnpT4uezUFN+Tnl02Oy+lWxBYldwXK7Lxq8tj477zqxCOyt7
+         tLdeOkmLXDB1yOs2MZFCZo/XT5npBZ5Aw6TMkLggqIuT/889aKC1ZFXmPHTF/sU0oBlA
+         n8+w==
+X-Forwarded-Encrypted: i=1; AL+hErHwRygcVQmXl7b6JOW0EsDtXJdrm52IXKCecx0Y5q8EaYyGSpTQQf2ZGNlTYb+uKIIltq86GHY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+amZeI1TmXO0n1yZTy+5lYiZqNOqj3JeA/TonOT3WVRi8OqwPc
+	iZKj3p57FE+iHXpEVv9kwTL7xslHQtx1m/uhP/mNN9hye5YwChcA99p6
+X-Gm-Gg: AZFdTZcztwOYMKg2Z/pU3lZTZaU0U1jUhAtUcM8H7z+9suUOpNyAQyyyovHaDeYmW0H
+	jP3NzLl62mCcetUkDkcQ8nIKYGtPVqWZdjeN9EsppoeKdzRToZkEjCiSq/fonFo4D8GcJCFt78s
+	1kIb8bkRRB8hQ7BXTWgmT/xiKIJt9AlJsdxBjwhiy6274shb7NoUzp1wr/n/3jSJrLJqHWk1Un6
+	vO8ou6KWWMWw5x5G/B8upWNmhSazPZokG1M3zXsnQtDqzbZV5dNxw6grM4PiG2j6bocY2s/lds5
+	XaxFoK2XmYAKERrgjMawxahhbXlL0qFOOmkHtvim3B4P/VLCmyVwqL03vQSP1PKS6wvblPtPyIX
+	lm/xmGMWL6iWTMEDryd93Ph24NJFAPWSNRtFRrX3ZiXRYkaZiOrp1RdgQgTw14TR5wPnhsPooD2
+	0LYaiB3vtai2JdRCfA+eNlwzKOUJJUrXdKPZ7CE7j8m/RpQ9/nwZJGrwpkNa+OsdCEA7abHmPhE
+	l2mlTefNTU8rYfeVW8uHRt/hAHJlH+e9BjsxHQo+H9Vn6+TPmmJY06ldfFk8n1ko99gvZnKBCNQ
+	n3aXLXExoqIhDJoMLud10krQgKHyCS7B1k7UB59lc9XTSLeW3HV73Wjg15/KnRWbaZ0y5j7nYdB
+	S2778BnMQ/XUgMg==
+X-Received: by 2002:a05:7300:c001:20b0:386:d2a2:135b with SMTP id 5a478bee46e88-386d2a213e1mr22655676eec.39.1796230482815;
+        Wed, 02 Dec 2026 08:54:42 -0800 (PST)
+Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([124.197.199.8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm206392559eec.3.2026.12.02.08.54.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 08:54:41 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+Cc: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>,
+	Jai Luthra <jai.luthra+renesas@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Daniel Scally <dan.scally@ideasonboard.com>,
+	linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] media: rppx1: Validate and process a copy of the parameters buffer
+Date: Thu,  3 Dec 2026 01:54:19 +0900
+Message-Id: <20261202165419.750564-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202161251.GF3157946@ragnatech.se>
+References: <20261202161251.GF3157946@ragnatech.se>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,107 +105,37 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] reset: core: translate GPIO specifier via of_xlate for
- reset GPIO devices
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Linus Walleij <linusw@kernel.org>
-References: <20261128165814.740455-1-cyan2254650260@gmail.com>
- <63bac83829bb0662340d044a19e4d79cb457a9f6.camel@pengutronix.de>
- <jqqkkaphpuoxrn2t7xbymoqkgfw5vmp5qi6xfdhhejr2nj4cx7@vl4iym72nwge>
- <c810e3df80c4b56f3b17575d291953000590a2a4.camel@pengutronix.de>
- <d6adb69e-85b5-4568-ba7a-75e53945683d@gmail.com>
- <alerrvj5dpuv36yav4snqrupyuitiziaemuewp63cg64yoou3g@zf2j3pyhyh2l>
-Content-Language: en-US
-From: Pufan Jin <cyan2254650260@gmail.com>
-In-Reply-To: <alerrvj5dpuv36yav4snqrupyuitiziaemuewp63cg64yoou3g@zf2j3pyhyh2l>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/3/26 12:28 AM, Bartosz Golaszewski wrote:
+Hi Niklas,
 
-> On Wed, Dec 02, 2026 at 04:08:37PM +0800, Pufan Jin wrote:
->> Hi Philipp, Bartosz,
->>
->> Thanks for the review and feedback.
->>
->> Agreed -- calling the deprecated gpio_device_get_chip() and invoking
->> chip->of_xlate() directly in drivers/reset/core.c is not the
->> right approach.
->>
-> Sigh... why do I feel like this is an LLM-generated response...
->
->> Before I prepare a v2 series, I would like to check what GPIOLIB
->> interface design you would prefer for this use case.
->>
->> Looking at what __reset_add_reset_gpio_device() needs from a parsed
->> struct fwnode_reference_args *args:
->> 1. The target struct gpio_device * (to set the reset-gpio auxiliary
->>     device's parent via gpio_device_to_device() and obtain parent->fwnode
->>     for PROPERTY_ENTRY_GPIO()).
->> 2. The chip-relative hardware GPIO offset (unsigned int *offset).
->> 3. The translated Linux lookup flags (unsigned long *lflags, using
->>     enum gpio_lookup_flags for PROPERTY_ENTRY_GPIO()).
->>
->> Would an interface along these lines in gpiolib make sense?
->>
->>    struct gpio_device *
->>    gpio_device_find_by_fwnode_args(const struct fwnode_reference_args *args,
->>                                    unsigned int *offset,
->>                                    unsigned long *lflags);
->>
->> Inside gpiolib (with kernel-doc in drivers/gpio/gpiolib.c and prototype
->> in include/linux/gpio/driver.h):
->> - For OF nodes (is_of_node(args->fwnode)):
->>    Convert args to struct of_phandle_args, look up the matching
->>    gpio_device via of_find_gpio_device_by_xlate() (which handles
->>    custom of_xlate() and arbitrary #gpio-cells cleanly), invoke
->>    gc->of_xlate() safely under guard(srcu)(&gdev->srcu) and
->>    srcu_dereference(gdev->chip, &gdev->srcu), and convert the resulting
->>    of_gpio_flags to Linux lookup flags via of_convert_gpio_flags().
->>    This eliminates both the #gpio-cells == 2 restriction (TODO) and the
->>    manual flag matching (FIXME) in drivers/reset/core.c.
->> - For software nodes (is_software_node(args->fwnode)):
->>    Look up via gpio_device_find_by_fwnode(args->fwnode) and extract
->>    args->args[0] / args->args[1] (with nargs == 2 validation).
->> - Return ERR_PTR(-EPROBE_DEFER) if no matching gpio_device is
->>    registered yet, or the corresponding negative errno on invalid args.
->>
->> Two related details I noticed while checking the surrounding code:
->> 1. In drivers/reset/reset-gpio.c, reset_gpio_probe() hardcodes
->>     priv->rc.fwnode_reset_n_cells = 2, which would trigger
->>     WARN_ON(args.nargs != rcdev->fwnode_reset_n_cells) in
->>     __fwnode_reset_control_get() once #gpio-cells != 2 is supported.
->>     Since drivers/reset/core.c already passes &rgpio_dev->ref_args via
->>     adev->dev.platform_data, reset_gpio_probe() can read nargs from
->>     platform_data.
->> 2. In drivers/gpio/gpiolib-shared.c, gpio_shared_dev_is_reset_gpio()
->>     compares ref_args.args[0] from the DT consumer (pre-xlate)
->>     against aux_args.args[0] from the reset-gpio swnode (post-xlate if
->>     translated here), and assumes 2 args. If a shared reset-gpios uses a
->>     custom of_xlate() like tegra186-gpio, that comparison would mismatch
->>     (though that can be tracked/handled separately if appropriate).
->>
->> Bartosz, Philipp: does this API shape (name, signature, and header
->> placement) look reasonable to you, or would you prefer a different
->> naming or design?
-> If you're using an LLM, you may as well have it generate the code an
-> post it, it will make the discussion easier if we're working with an
-> actual implementation.
->
-> Bart
+Thanks for the quick review.
 
-Hi Bartosz,
+On 2026-12-02 17:12:51 +0100, Niklas Söderlund wrote:
+> Can't this be fixed in the v4l2-isp helpers instead of fixing every
+> user?
 
-Sorry, English isn't my first language, so I used an AI tool
-to translate and polish my wording to avoid misunderstandings, though
-the TX2 debugging and ideas were my own.
+Yes, I think it can, and it would be the better end state.
 
-Makes sense to discuss actual code instead. I'll put together the
-gpiolib helper and reset changes, test them on my Jetson TX2 board,
-and post an RFC v2 here.
+Today the copy is the driver's job. The kernel-doc of
+v4l2_isp_params_validate_buffer() says drivers should copy the buffer
+to kernel-only memory after v4l2_isp_params_validate_buffer_size() and
+then validate the copy. rkisp1, mali-c55 and c3-isp do that, rppx1 is
+the only user that passes the vb2 plane directly, so this patch only
+fixes one user. But nothing in the helper enforces it.
 
-Regards,
-Pufan Jin
+A helper that does the size check, the copy and the block validation
+in one call, with the driver passing the destination, would make it
+hard to get wrong.
 
+That is a larger change though: it touches all four drivers and
+overlaps with Dan's "Introduce v4l2-isp reset buffers" series, and I
+can only compile test the other three drivers. So I would suggest
+taking this patch as the minimal fix for now, and I can look into the
+helper rework once Dan's series has landed.
+
+Would that work for you?
+
+Thanks,
+Hyeonjun
