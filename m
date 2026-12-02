@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221101;
-	b=P95IRVfyyRSBR1DmMpaMavOyHduaHD+RMftgSzE6zUkYN9LkMyeNwiJqUvZtznbFNSRw
-	 PHO/VtYtotNv5hmWHcv20sC7r5tIYkDLFwG46TYToVtCC2XhHfn9NYzwsank4pcJVXeZT
-	 afZE8le44WW93+Tf0rmxnUBJd402iSpJWCge/ni2kOw73XULN8NjRMBI/HmsBkEld2Wrw
-	 fxXl1ujT/qXWKmkshSA4kvfsPfpPOHoN1601p6TDMyzLGb50vgs9SWgyk4ECgDbAAWiAi
-	 pX/ZK5QaGSjYIbkkslnmTXzyCOkOO0KXnBbanDfNdoS0PgNKbjg3JcNisZxD/6lbUCQ==
+	t=1796221104;
+	b=e5EeIxJJ9//cGkb8c1JpCO6N/D6Tgev5nHEJ/6/OFJZKv4Dp94IIkQvKCvG4euE4PRRa
+	 Gu5+ojcCzrauAlnGraeTBnL7cpVNgBcrJnnSKvsdioVGUxpu2VU5NW62Od6tNKLGyHRYe
+	 pRSTyadqlJ67IjSLGw/+1EqyWtqcDE8UjV4HN71NdMa/rq/JOxVp4imH88SnyV7hiRmeo
+	 z3pZN7yL0wbQTlUdsxQqCxLoc3a2PpTL6VWjDfXw4H6bUYnXJ7mM1ZFyPf+2r+stVmRt2
+	 Nz9pzg4xFrPfFlMTsbg37szB5Mte4C7UtF24W2otJpnTYcrMNiICnQkB5QkR9HYmK/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221104;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FMuokznK2lvvo/Io05qTof7mhDbnL+h+MxUhELa2Gs0=;
-	b=IDFDOOJ8WeRjDmsSKLMjTFqmun/SHFROnM7Ype+NDJJwyGI7Uf5DiKqeqj5UbWtXos98
-	 WYdmTy5zZjK4oYT2KMkEImTlZLiNu92gYP/KFL8yRDXM5YQ4DTVruNNksUOQpCoTOfRay
-	 WcHFvS9nsSI2Ps556SmFkqGS4f0Rl6ojZn54himKTv9fEXKrb+xUmJyWk5Dbx0v2fxrEG
-	 BMmfYiZSpTovPZaRr6ey4aR+/XlN1WF6koNWZU37OnAV2yigc97X/Bii9EqHdpYhG9JID
-	 Q8EXYB6Cki7gFh356VHKJNhRNr7CpwORjIkSJk2O1S2FiHZjm050blLeXe6nqjZJscA==
+	bh=qYrrp/28aF+ixG1YZ7D8H5S3paYxCNuR5hJjXpvP6EY=;
+	b=LhRQAZRKtkqzCu17WVY6lbSG7WctgSb77CmAxT413L9Ca4pOPCPw260ro41gafjZxvWI
+	 5co+Z9y4XGH3mKPCqHxoMReD53JDm9z2GmZWCYfYziBjYTMZ4NoxsWoSJqRCSMqbUCdui
+	 TgWLVTi00SCjRj6a1XOhvDKAu2ZewfVcEKbkE3f2+RcXUaukOQndxDxvdr5/H97KczFiM
+	 aqNQIWjQUhjSLvPHEJzshYfrwb+EN8RLgMAO4Dflchrx/4OYnm3zVd65VFUGpLGE+pSWF
+	 CXtzX4j9GTBzwmRx8JAZo2slycv5lldf5h9Ce98r8D/wXhoR5el4aFlKYtAIQD0bKqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bl2xOjlc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N+tyE0Um;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A9F606A331
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AA18606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bl2xOjlc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01BC21F000C1;
-	Wed,  2 Dec 2026 14:18:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N+tyE0Um
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57BD11F00926;
+	Wed,  2 Dec 2026 14:18:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221100;
-	bh=FMuokznK2lvvo/Io05qTof7mhDbnL+h+MxUhELa2Gs0=;
+	s=korg; t=1796221103;
+	bh=qYrrp/28aF+ixG1YZ7D8H5S3paYxCNuR5hJjXpvP6EY=;
 	h=Subject:To:Cc:From:Date;
-	b=Bl2xOjlcWb0qYt8Rah/yZNsEwWLknxJnweYcBK4zZ+EMGJ7iVgWgODzHzR4LAh/bs
-	 GjvN1/+66DQB/aX6BqZU8GuacxtPBRQrnmZreIWBtAfdchfZAuKw2xwfdY4jhslYHJ
-	 v5kbO4NoeXGwR/qqWbuXHHtHkrKu9oBvawnDO/To=
-Subject: FAILED: patch "[PATCH] gpiolib: don't overwrite the entire flags field in" failed to apply to 7.3-stable tree
+	b=N+tyE0UmOKevXxg0hmHJ4Hq4EyXiysB436mo2C1H/tMklVaZeH+4eTbLNueFTKLmV
+	 RPHuHCPPi1dNXg1A/Y4mFcceItN6WG1K6YWIzhFu9Zct3hqyh+cHWQ0iOf3J9zbdmz
+	 1zpOCYOBHxNq2QG0zEUTM8Wku8Ahug3FeYU6BOg8=
+Subject: FAILED: patch "[PATCH] gpiolib: don't overwrite the entire flags field in" failed to apply to 6.12-stable tree
 To: bartosz.golaszewski@oss.qualcomm.com,warthog618@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:06:33 +0100
-Message-ID: <2026120233-apron-masculine-33d6@gregkh>
+Date: Wed, 02 Dec 2026 14:06:34 +0100
+Message-ID: <2026120234-hazing-ramrod-aee2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 63d7aedf6add8a24415af4c010588f63fa7296ab
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120233-apron-masculine-33d6@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120234-hazing-ramrod-aee2@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
