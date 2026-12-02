@@ -1,45 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214134;
-	b=S7UK4LDz2E0tAX86Zso8NUkWIQsMgbUCESiMi+7msfjhS645T+P1JRAWxeUbsoNeFOMz
-	 zUEJr6QQz/7x2QQvbNYzaWtRy36Wm6pM0j1Dh+h0TwIS0OMyytdn8B/sMGyd2t8WL0Tt7
-	 mmkvXLU/XDKiaHtYcByGOb/qQ9oIHlhR7JL+SbFjNHJ7d6qjnrTY78L0ZOgLn/lUySNR5
-	 ABfZCUCa3iqlylYXlq4TDdlKprzNLe3JosuKRMbN2dthuPkTcgZVcFeAV/rZyXimmhErb
-	 MI3f87JUeytdSN2NHv0DeEPQJRK4lmYv/HkjEOtYuN4P6Fs/4NkJUeC0bpZz05Ov7Pg==
+	t=1796214347;
+	b=AAc+0rLyueGe/TDF/8+yWNrMEFXt8NqIKRiTXUzNNGtdO8z5KwQeg0LNFYAoCoOCjTgC
+	 usT74ig3NGZut0oq8MkjcJeIsGiwpJBnT4WC8GsEoITdItQ4iN1rsN5UOUKUlXrXcLeyP
+	 6XuHkvygSKh0dr71qNJQ1CvJmU2/J9T5DdNl2G11e0Wnv7cD0EqWhD2tiHDSEtauhjatZ
+	 9kmdoDYGLgeA8nMqYCxSx/h2XV2qeTpP7P2/5Xv8vhZ8S5iL+ukspDtC7pmC45yLFPfkr
+	 qkNFqPCSR99Xnioqm6AnPiJwlpRi6E+FKvky9PNcLee0QgIFb7UDloqAvN8rY9k2QlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214134;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Ejvj49m7ZYgEtqJec+RIWSwG5tatzuEAOjabz830rko=;
-	b=0cDBX/slsMsw3p+gO5cwyCZ6XgIu3S17ucAY8BCoxUm4Grb6h4ucjjhar6TdvHqLrtWH
-	 +leK69YGo9eHDQ2QIEi59tQzDEobp5pWkl52NyU3Mkf5XkW2/U02c15c42GzZeWp7SW74
-	 nPnM4Uxmoqv4wsRScPPvoqvHvxLqi+3gIt/v81kpldoqgDOteWDdaKHh09j5OMB0i8EXg
-	 mApYYpb9vvgvOboBI9iC85/WZf0EFt5jQHxV6EGyHgGB+xr+fQ/51u5UDG5kDjuI/fX/m
-	 0hHwF/CcWGNWQTp1vrL8wKwVLT5/njbzRNTbzDrDqX/9544Kvn+GlvvzVtHNmDHOmQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214347;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=skV42g1XrOMIV4r4kUgaf3CUu01or/cbYTtIh6nqTrs=;
+	b=wXUULRxF1TD8G/7dWylyMqQD9Ay/RgJ1ROw92z7ISUex1UHstsk1FVuZwwkFGF6KEqtf
+	 VENjmQ4BXPGxskMMjYh4xlpGTAl1dLp5mY59ZvmtdMBOJdXc50aOgdTjOOKERaLwyqGBQ
+	 R6H162vvJ01q+fFLQEL8acNoXchjmDYD3jHWYrgQZ0RFVh9tl27JjLEnPbkWZY2mrFUK8
+	 7NabqjrIf+sytcQoi0w0zPEPGR907nXryYtFDx8uVuMAZtqqV0nJbihd8gn2fEhCdChEd
+	 +3Zk2P74T8ydmVJDcJ24xdb1v2Gb6CuOmOpPEIdDuVHOPvYB41pLSOZzGsPGmdTnkZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjnsUqqf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ofs9RFKz;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B7B606A322;
-	Wed,  2 Dec 2026 12:22:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38747606A31A;
+	Wed,  2 Dec 2026 12:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38747606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjnsUqqf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4A71F000C1;
-	Wed,  2 Dec 2026 12:22:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214133;
-	bh=Ejvj49m7ZYgEtqJec+RIWSwG5tatzuEAOjabz830rko=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=IjnsUqqfvazazd65alArsQnIr5WQyqiajd19Jqt80IWjk4g7vZ0i+ZLjCtE+faGpe
-	 Lkr8l+q2d9p56VDwTI+2E3Y/iOioRSq1qOq6N7XJ4eEMM2Q1sXpKQgURL09BY46y2c
-	 /USS3yu8pTeTVIBaI1oUNJiYI6xA8dZ5Wuu+L0LqvS5n4QljtSPyLH8xswaJJXkYYa
-	 s8VLw2ygzNlfAs+kpnZG4I+3Eaa8+VWZe+K7lPYysMj3koDCdI3NDQncVw9ythmw/f
-	 buBXvyaeIIMe6effELYo+3O/fNLqcQ1TleIoUSBSnCBNBjWePizH0Y7GOYR58nhWzY
-	 r5t85KFXV1CZg==
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Ofs9RFKz
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AM38m3160433;
+	Wed, 2 Dec 2026 12:25:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=skV42g1XrOMIV4r4k
+	Ugaf3CUu01or/cbYTtIh6nqTrs=; b=Ofs9RFKzR6NnKJxUlNxWzt4QXbJRGTkw/
+	JS/iLMZLNb9T2a9utm25azzKacHOtB/UqfZByencf0Zbq2xta8JZe6J5Fja10r5+
+	W6MCyfKLpSxn9mJPyz4hzaZFPV+HsQnA8Ms26jKLXmHJBgkwEbnystMdXm5hkMe1
+	fPp1ykzBkDEdjLTF4qsH/atGsNSB6O8vPMe3V8/hyzCe7K1jdFQwygX1wfCOJFsW
+	jr2oeK3eSWTHwvwFP03Kv6UsWrFwS0zZu/DF1efvWDfWUiAq8U3jP0UbUNTW5Szc
+	Su05WOEYyATHzsTB/VXN/B6dE0zTjpdCVJnEm7HSZo5Px8p5HNDRw==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7nchsjty-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 12:25:24 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BUuv42046259;
+	Wed, 2 Dec 2026 12:25:24 GMT
+Received: from smtprelay02.wdc07v.mail.ibm.com ([172.16.1.69])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jaajs9r0h-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 12:25:24 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (smtpav06.wdc07v.mail.ibm.com [10.39.53.233])
+	by smtprelay02.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2CPN9N23200426
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 12:25:23 GMT
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2F0725803F;
+	Wed,  2 Dec 2026 12:25:23 +0000 (GMT)
+Received: from smtpav06.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 98C0F58055;
+	Wed,  2 Dec 2026 12:25:20 +0000 (GMT)
+Received: from li-7897874c-2179-11b2-a85c-c322b68a81ac.ibm.com.com (unknown [9.111.87.152])
+	by smtpav06.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 12:25:20 +0000 (GMT)
+From: Janosch Frank <frankja@linux.ibm.com>
+To: pbonzini@redhat.com
+Cc: kvm@vger.kernel.org, frankja@linux.ibm.com, david@kernel.org,
+        borntraeger@linux.ibm.com, cohuck@redhat.com,
+        linux-s390@vger.kernel.org, imbrenda@linux.ibm.com,
+        Yvan Janssens <yvanj@cyber.gent>, stable@vger.kernel.org
+Subject: [GIT PULL 3/4] KVM: s390: vsie: Rewind the PSW of ESA mode guests in the right format
+Date: Wed,  2 Dec 2026 13:14:09 +0100
+Message-ID: <20261202122437.289764-4-frankja@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202122437.289764-1-frankja@linux.ibm.com>
+References: <20261202122437.289764-1-frankja@linux.ibm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -49,153 +94,104 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re:Re: [PATCH] bus: mhi: host: Only expose controller sysfs
- attributes on the controller device
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Slark Xiao <slark_xiao@163.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <30037a03.15b5.1a23470762a.Coremail.slark_xiao@163.com>
-References: <20261111115659.11943-1-slark_xiao@163.com>
- <826c1746-137b-4a5a-968e-8e0449a25e78@oss.qualcomm.com>
- <3cb75687.54e4.1a1ed794488.Coremail.slark_xiao@163.com>
- <ca6de262-80e3-4c38-8f3c-122712d3f54d@oss.qualcomm.com>
- <179614644105.121678.8972170254912502442.b4-reply@b4>
- <30037a03.15b5.1a23470762a.Coremail.slark_xiao@163.com>
-Date: Wed, 02 Dec 2026 17:52:06 +0530
-Message-Id: <179621412688.121678.17368488975674313839.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5662;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=vCceCqJ4gajq2xokTlGqJiXjXekookJqF+nP/2dAb5U=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrEA1ynHS7s3n8gXyTXSF4mheppC7INJl6An67O
- O4heODDOniJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxANcgAKCRBVnxHm/pHO
- 9aulB/sGybSmQEIe0Z9gDknZTHN1SlM+kt6AxTeNpMKglopfo2StBlekkjQZ/W/kT4stbaZ+EqM
- xqxBPZkQzo3MOmSpMUrpuMXg7nBWcih/qPWpOhk/587SVpBrUgY+N0fJu/iMPpPG6ak8ZVsiD56
- DRELjLjWUd/M2DwPpxw8k7IV0usGwXJiXJmGSgbNuHBrp9V1s+2VDe4+NhVVlMY4x8oPpUNOC8X
- 5C7hKCCiihJn/ZneBUlOJusWmZb8CGrRQ+TQ860e8BUJ9Re1IiGmflhTvC/8/XzXewOr4MtFpYW
- R1ZZu5Bs/ygw7s6ZulBS1rr+c2vnyGk7ajll0lPwFWPf/b8h
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfXzLafLsIehfkB
+ yOFphHrQHCihwYWdRApJj9XFx2rn+EDMCxg/PX8Stq5Z5r9zmoUJOBwuIhb+z+oKalS1uOSS1fr
+ SUDYg2elH6eu9HMAOZR5NFHdp++vGwHCYFo23Q38ZUBqT/BrmdrBTR61lXMMEX+t+tcuIzJiVW4
+ 5gMJEwhepndJsHAr4fEiNtGzOpuqc2hJj4ZxoO1t5Xn48EMbhUU+8dXv6KaPCSQfnpWMG23yonn
+ Tj2uWpvytkF8Te7ajQO5duNQnA2nAxDsrEHrazePltQjctK2IiwQknl80xwGCCwL7dBnsgMS+SY
+ Vl9XGWrYefiGYJOkFiXe7/cffl3hKqobSKDtfzG5Xy74vZA1aYrZJ7ReSkI3Y6A/iVB18S4q/6s
+ NeZ0wUZZvrpuRPqMZ39YevoIzqkH7HoJ0ZV91LG1cDXlQjAaXzOI+droJiV5VlFMoFwa6deaOwX
+ 4wdOicWte7wE+wkovlA==
+X-Authority-Analysis: v=2.4 cv=Tt5zFzXh c=1 sm=1 tr=0 ts=6b100e34 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=l9r1cnm4-fEY1RtK:21 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=z1rVN1QIY2vfavnEKDcA:9
+X-Proofpoint-ORIG-GUID: 21qIScqnGbehyBCOObI4l2wcCjHeDtni
+X-Proofpoint-GUID: 21qIScqnGbehyBCOObI4l2wcCjHeDtni
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0OCBTYWx0ZWRfX1qlp8mBQ8Zqi
+ GwrQqvHLiImj/NkLZ4s8zPD8eEPNBqqS7sfWC/5ABKav7vp+OZcLVor++0IHxNH4SFxv67tnbiT
+ +R4cH4MiklB2dGVTzqFcu5PP+EKYQ6I=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 suspectscore=0 spamscore=0 bulkscore=0 clxscore=1011
+ adultscore=0 malwarescore=0 impostorscore=0 lowpriorityscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020048
 
-On 2026-12-02 09:48 +0800, Slark Xiao wrote:
-> 
-> At 2026-12-02 01:34:01, "Manivannan Sadhasivam" <mani@kernel.org> wrote:
-> >On 2026-11-20 09:45 -0700, Jeff Hugo wrote:
-> >> On 11/18/2026 12:05 AM, Slark Xiao wrote:
-> >> > 
-> >> > At 2026-11-14 02:42:46, "Jeff Hugo" <jeff.hugo@oss.qualcomm.com> wrote:
-> >> >> On 11/11/2026 4:56 AM, Slark Xiao wrote:
-> >> >>> The serial_number, oem_pk_hash and soc_reset attributes are registered
-> >> >>> through mhi_bus_type.dev_groups, so the driver core creates them for
-> >> >>> every device on the MHI bus.  MHI client devices (the per-channel
-> >> >>> devices such as mhi0_DUN or mhi0_MBIM) are also MHI bus devices, so
-> >> >>> each of them ends up with its own copies of these files even though
-> >> >>> they all operate on the same mhi_controller:
-> >> >>>
-> >> >>>     $ ls /sys/bus/mhi/devices/mhi0_DUN/
-> >> >>>     driver  oem_pk_hash  power  serial_number  soc_reset  subsystem  uevent
-> >> >>>
-> >> >>> This is wrong for several reasons:
-> >> >>>
-> >> >>>     - The attributes describe the controller, not the channel.  Their
-> >> >>>       callbacks all dereference mhi_dev->mhi_cntrl and read BHI registers
-> >> >>>       or issue a controller-wide SoC reset, so writing soc_reset through
-> >> >>>       mhi0_DUN resets the whole device while looking like a per-channel
-> >> >>>       operation.
-> >> >>>     - oem_pk_hash reports failures with dev_err(dev, ...), so a single
-> >> >>>       failing controller produces one log line per registered channel
-> >> >>>       device instead of one.
-> >> >>>     - Userspace has no way to tell which copy is authoritative.
-> >> >>>
-> >> >>> Move the attributes off the bus and attach them to the controller
-> >> >>> device only.  mhi_register_controller() now installs the group via
-> >> >>> mhi_dev->dev.groups before device_add(), while the channel devices
-> >> >>> created by mhi_create_devices() are left untouched.  No functional
-> >> >>> change for the controller device; the files stay at the paths listed
-> >> >>> in Documentation/ABI/stable/sysfs-bus-mhi.
-> >> >>>
-> >> >>> Note that trigger_edl was already handled this way, through an explicit
-> >> >>> sysfs_create_file() on the controller kobject, which is why it never
-> >> >>> appeared on the channel devices.
-> >> >> I agree with the rationale, but this does appear to change uAPI. Are you
-> >> >> sure no one is using these on the channel devices?
-> >> >>
-> >> >> -Jeff
-> >> > Hi Jeff,
-> >> > For oem_pk_hash and serial_number, all interface returns same value.
-> >> > I think there is no need to keep these interfaces under the channel
-> >> > devices.
-> >> > 
-> >> > For soc_reset, it write the register directly and it works for the entire
-> >> > device rather than a single channel.
-> >> > 
-> >> > So I think there is no problem to remove them.
-> >> 
-> >> These are uAPI. The golden rule of the kernel is that we do not break 
-> >> userspace. It does not matter that their existence is a "bug", if there 
-> >> is userspace using them, then we must keep them.
-> >> 
-> >
-> >That's certainly true.
-> It seems unrealistic to expect an MHI  contributor to prove that there are
-> no users utilizing it at the user level. I can't guarantee that there isn't someone
-> using the interface under channel device. Instead, I believe the original
-> submitter should clarify the intent behind this design. Unfortunately,
-> the original submitter seems to be unreachable.  His email is no longer
-> valid.
-> 
+From: Yvan Janssens <yvanj@cyber.gent>
 
-He is no longer working with Qcom. But judging from the code, I would assume
-that exposing these attributes from controller devices were an oversight.
+ESA-mode guests in vsie have existed since commit b0ad874d9852 ("KVM:
+s390: vsie: Allow non-zarch guests"); they use the 8-byte short PSW -
+the mask and instruction address share one doubleword.
 
-> >
-> >> I could agree with you assessment that having these items on the channel 
-> >> device is a mistake (and I do), but that does not change the rule.
-> >> 
-> >> So far you have not provided any data to say that userspace is in fact 
-> >> not using these, and therefore removing them would have no impact.
-> >> 
-> >> Without that analysis, I am sorry to say I am uncomfortable proceeding 
-> >> with this change.  Mani is free to ignore my concerns and apply this 
-> >> patch at his own risk.
-> >> 
-> >
-> >No. I didn't suggest dropping the sysfs attributes from the channel devices
-> >altogether. Since these channel attributes are ABIs, they need to be documented
-> >in 'obsolete' directory in the ABI documentation first with a proposed removal
-> >version and then the existing entries in 'stable' needs to be tweaked to be
-> >controller specific. And then we can remove the channel specific attributes
-> >only after the proposed kernel version.
-> >
-> >But now I'm really thinking if it is worth doing or not.
-> >
-> >- Mani
-> >
-> In fact, as a long-term contributor and user of MHI, I have never utilized the sysfs
-> interface under the channel. Additionally, nearly half of the devices that support
-> MHI are products from Foxconn. I haven't heard of any demand for such usage
-> from factories, ODM manufacturers, PC vendors, or end users. While I cannot
-> represent all products, this does reflect some genuine feedback regarding MHI
-> products.
-> 
+vsie's PSW rewind originally still changed the second doubleword, which
+is unused in ESA mode, so the instruction is skipped instead of
+repeated. One visible effect is that the first STFLE after entering SIE
+does nothing in a nested guest.
 
-No matter what, stable ABIs are meant not to be broken. But there is a process
-for marking them obsolete and removing them, which I quoted in my reply.
+This patch adds a vsie-specific rewind function that handles both
+formats; no short-PSW type is introduced - for ESA guests mask and
+address are written into the mask field.
 
-> I have to say that during use, seeing these extra enumerated ports really makes
-> me feel uncomfortable( I am not quite sure if I might be a bit obsessive).
-> 
-> If you still have a  plan to fix this, please let me know.
-> 
+Fixes: b0ad874d9852 ("KVM: s390: vsie: Allow non-zarch guests")
+Cc: stable@vger.kernel.org # 7.1+
+Signed-off-by: Yvan Janssens <yvanj@cyber.gent>
+Reviewed-by: Janosch Frank <frankja@linux.ibm.com>
+Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+[frankja@de.ibm.com: Changed commit message as suggested by Christian]
+Signed-off-by: Janosch Frank <frankja@linux.ibm.com>
+---
+ arch/s390/kvm/s390/vsie.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-Sorry, I don't have a plan to fix it now. I have more boiling issues to fix than
-this ;)
-
-- Mani
-
+diff --git a/arch/s390/kvm/s390/vsie.c b/arch/s390/kvm/s390/vsie.c
+index e2cb9bd411fd..426724830c58 100644
+--- a/arch/s390/kvm/s390/vsie.c
++++ b/arch/s390/kvm/s390/vsie.c
+@@ -958,6 +958,20 @@ static inline void clear_vsie_icpt(struct vsie_page *vsie_page)
+ 	vsie_page->scb_s.icptcode = 0;
+ }
+ 
++static void vsie_rewind_psw(struct kvm_s390_sie_block *scb, int ilen)
++{
++	u64 addr_mask;
++
++	if (atomic_read(&scb->cpuflags) & CPUSTAT_ZARCH) {
++		scb->gpsw.addr = __rewind_psw(scb->gpsw, ilen);
++		return;
++	}
++	/* ESA short PSW: mask and address both live in gpsw.mask */
++	addr_mask = scb->gpsw.mask & PSW32_ADDR_AMODE ? PSW32_ADDR_INSN : 0x00ffffffUL;
++	scb->gpsw.mask = (scb->gpsw.mask & ~PSW32_ADDR_INSN) |
++			 ((scb->gpsw.mask - ilen) & addr_mask);
++}
++
+ /* rewind the psw and clear the vsie icpt, so we can retry execution */
+ static void retry_vsie_icpt(struct vsie_page *vsie_page)
+ {
+@@ -970,7 +984,7 @@ static void retry_vsie_icpt(struct vsie_page *vsie_page)
+ 		if (!ilen)
+ 			ilen = 4;
+ 	}
+-	scb_s->gpsw.addr = __rewind_psw(scb_s->gpsw, ilen);
++	vsie_rewind_psw(scb_s, ilen);
+ 	clear_vsie_icpt(vsie_page);
+ }
+ 
+@@ -1423,7 +1437,7 @@ static int vsie_run(struct kvm_vcpu *vcpu, struct vsie_page *vsie_page)
+ 		scb_s->icptcode = ICPT_PROGI;
+ 		scb_s->iprcc = PGM_ADDRESSING;
+ 		scb_s->pgmilc = 4;
+-		scb_s->gpsw.addr = __rewind_psw(scb_s->gpsw, 4);
++		vsie_rewind_psw(scb_s, 4);
+ 		rc = 1;
+ 	}
+ 	return rc;
+-- 
+2.56.1
 
