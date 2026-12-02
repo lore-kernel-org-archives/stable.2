@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220896;
-	b=sipfK92UXw+F4rW4bXzjrFHqSee/LeLXC6zQVzTSOO/Wq+EI264I5H3aVC4LsBJWjlGj
-	 EOmJH+CizQZCgwOYZgvqZfx3dtkszicWUECIKsxhEycsY0JKcHDz2dXlkpKTrAGFzRN0a
-	 d3lEqLQc9RL3Zat0ExYy9NPr3DzeGGTdSb4o4IGFKnY6V+75V8lonBqk7XQ6AfofHZXyY
-	 1nR2y7HJ8KBlA1sGFUr4LD4XcCPrKvA0jzUtrDlfev7PVt/A/fpNepSYwaguJSRXSc+iC
-	 PXpwVgG+RuWJfSGYCeDugyfzm17sfDWAF5+VSMV2SK2OFFcxF3ieJl86vWoFQUq8gZA==
+	t=1796220899;
+	b=jC24/09L2wWHzRRRX/4m9TYETaJkHCHDwAaNrNLj69ssjkNfk2jn/uBPXSvgKKY15ESr
+	 WvPJnm7RG9ro0+PYtkCgFiFX60rukhX6cGVSOJhLW85/XRysDzifwLzoK/Nw+nlzSn8EU
+	 M0/OAG4RxDbC1Y13zmkDIt1HogfgBJrmmsJ78+BXANPxz4ixo9IubqiePdy2v/XB/bes0
+	 pGD2haE4LcZnGcdq6oCea97tR+VvPdvEesSKTXKq6O0vnCBEN2rlqRF10px1b7c0LeT34
+	 feerzwxoKN2jUfv0ZMqBJADeVWAjSZ2ww43+YynoqcEXSMNn9Ei/l6jDNeSpuzYtJyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220899;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ICIeqvXxSMRlpZHJeOewy1Z2FoLOIZIHWM7vyV/LO7E=;
-	b=C5SSBvHWaVdlRlfS6egy33I5JBIXEl8U2U3jBEhxA0y0YAG7pBoGOXZxh3klKjV3YD1P
-	 mEju7v0Bh1k9Z+GLvtjOAIOtKyM1G9hnDWGxdyHQzQYgQaoWzw12Apc/Z48mZEz6InL8k
-	 J+cmLi3ESbPl9eszMe+x1VcBLJOksvZkJdgCZ6S2vLwgSyPWM75ljV6LiBBcRqfEYDY/X
-	 u8taCc9qu0K7K5A0PkeFWdiYTS0OrRRb7Vkvc4hbnM6gZBVK6DkxxC/D6jr4OrXu/qSqd
-	 w/BtzRiwXe4nSFIS7Sl9mlb4m8kk/HOMP+j8kOkBRmeq/IusqSWioD62N3b3lvPEZGA==
+	bh=YpDCP8HCUnxwpvAFfBEVmQUzAbOQ0v+1IXsIJ6PYG68=;
+	b=zwW9flDvOeTiDJARm+JGvSSnjUtnNnNJRmlLzGljjtNs/CkCqqTQ+6QpR4fZyFiePNCX
+	 rpfSnvLxeX3gjM7XLFjTApuFMCA4ITQy6qi0iZtJjV/JlHtiZXK65pt4xwXcujQ3G9ESL
+	 6af7j/3R5OjXL1rS/DGug5afDHQkg8Is8kb0QoViNFsQf4G8AH1QFDsDC5+AALMM0xEtN
+	 miZ7Yp/lZW2EumNxeIHLIMEk+tHxs7ertAJVcVfOQ6j8peAd40YnMhzwp4xKdJWfIcCXq
+	 At1rgiqmb48BiWZozWavRsp2hUiRYNuk2vp/oxV+3NBPCKPhR8hH9zLFuTg/IgDblzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="O1z3//O7";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MjB6Ku9l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0850E606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4231F606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O1z3//O7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF2641F00899;
-	Wed,  2 Dec 2026 14:14:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MjB6Ku9l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 795CD1F000C1;
+	Wed,  2 Dec 2026 14:14:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220895;
-	bh=ICIeqvXxSMRlpZHJeOewy1Z2FoLOIZIHWM7vyV/LO7E=;
+	s=korg; t=1796220899;
+	bh=YpDCP8HCUnxwpvAFfBEVmQUzAbOQ0v+1IXsIJ6PYG68=;
 	h=Subject:To:Cc:From:Date;
-	b=O1z3//O7KjkiB04sGGTu6+IL0nAA5Z1Lhnd2fwUBzP/WbMq6LG3n2phDnhQPCCfAi
-	 lxjIFTdsnJoH/6YmJM9945c6F+BkqCsaNYjAiYGa2faxlEVy/l5VP7PaHXSGhf/S5W
-	 6/i6ju1NP7twygmJkXh5bJZ9n8O4P9NWUqW6Drug=
-Subject: FAILED: patch "[PATCH] drm/vmwgfx: keep cursor mappings and pins with each plane" failed to apply to 6.12-stable tree
+	b=MjB6Ku9l3PpD5Fj5ZkyP1rZowAx/WVzjIqjQgbAyK6WgRxlBJGjQlt3xHNxTn0+7f
+	 89rZxLjwU0r1d6jeJ7M5hMkI2iteLxgdFnYKKztMBK/aC+zd3PSk/V66Ha1CTEhxvo
+	 d2Rt/U5yO1oed2cI4VrhSSyW6B42VvBehByMNuq8=
+Subject: FAILED: patch "[PATCH] drm/vmwgfx: keep cursor mappings and pins with each plane" failed to apply to 6.6-stable tree
 To: zack.rusin@broadcom.com,maaz.mombasawala@broadcom.com,yunfeng.li.nb@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:51:46 +0100
-Message-ID: <2026120246-speculate-unlisted-ad9a@gregkh>
+Date: Wed, 02 Dec 2026 13:51:52 +0100
+Message-ID: <2026120252-promoter-rebuilt-369e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 556271f0ade9d3f1ed0a386f29d3363be294c1fc
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120246-speculate-unlisted-ad9a@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120252-promoter-rebuilt-369e@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
