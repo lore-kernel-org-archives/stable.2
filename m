@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.240
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796249595;
-	b=31ylw7awiquj3O697SVuL5L0+43v/PSE3qHPkPEb3qF41U9aWN9goQhDEVb9irlZwJeD
-	 P9hZGJGv6d+4KIKKncx9i3bV18re7lxYni5hMdyhNum9GjfH2yS33fR9cfLHP6rmt6XGR
-	 tFT1tKPyWN+DzuYBQrYOgxt3AGY/NIJsdcs6xTcbWNTsFtlMBiN+Ne6e0JriJKQpj4wo8
-	 iHYItRgx4xgKVpY8O2r+DNRADh22VuezeBOjiJ7eYu7hX3KhneNCinVmuGFfldHHU87+d
-	 SfcncbIf7yXlei3X5KxdVx8dURpeGppsmi1HNFeDTUNZ3uRj225eqciINxUX8Whp6sg==
+	t=1796249610;
+	b=NtzJAI2pgO40D8WhffKO8DUttVVzEjhKPhewhqfvqyRtdJqH0AKv2/Ke1iLE6+KhN2Tv
+	 CSh7Ur6hVbz1UGIqbg5PkATKiRyhPBcZkcR4uKNxXV7NuKMZA6nPNNl7RjBUdlBKcGzSb
+	 CUl1VMiANeK1SrKnuRgICnrBZZJqByAoBupP7vOx4/8tbpnSFxhXd6nQTRG/3GXcpKtFM
+	 /ZpiLiCznHLXoWlKrjV4HR5DDv1CKhu216GjbH8qPitCK9VMGbv6JunfSrtp6eVysz2GS
+	 UJiIiUsnBRsuZB6At4h8lpt3r+9MfDBjQQ3t8XW8W1/7vPVN1xWIryJmixoc2NMo++A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249610;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WoVbevUd/yc26Paeg1VVQn2Tq/ZmKHhk6AOY4lbi+74=;
-	b=Z9o8QMstQFRKzMAPxr64nCO3jdqAuyi3vOMYS4sC0eRSPNOUAdEGp1wAEDy91Lj2/Hzn
-	 rpNix1/aAdTjpy2dck9xK67yULCmsDRmrEANrikTDQ+jvEyPLVEjt84ZANUBgdsq/Ha1V
-	 DzMLw33zIQsafGG8H0OPQodtIVWxJHw9AqVNFJk1zj+fJH7AAJaWCO6he926lHPIERyFf
-	 DGQMrvIAgkwYKbOBnd1W21YhKzV/HvVTN62P7UOjWD9v6tYh/uQ0ikdRq0c3UtW10GHKz
-	 vjjU3ZC1TzbKipp4k0DxPL7Lgvu1XjVxggIAcvIeEbt+z9cFKDYJHB6DwGiq73E5HaQ==
+	bh=+/geyUoli4+ytKYe575+7RWbDRX5C8mz9M/GVXonp/o=;
+	b=s9bgypOVEWOuAG++0xaeQpXGKWQgAp41IVDzmjIUMVOlsLEZ2dPgjIiF2HC0DbbhXBTW
+	 KlxRLX18dnA4+kK7fIx27TSXjmCFD7SMnzSDTWWESBqEuN+Ql+Ijk9maf7/rOKJsi2i41
+	 iLsPfsNBmXvhjb7UOUgQqsJ/Y5qe3ejzZYGVcN8WOWFVbd7pOJIzpWBc6f3D8ZyRLtnhb
+	 Mowsobc1CKTDMuG4stjrmxbxfssELY1HmfqJ/4dw0G0fRuGxhg4Y8zbn3Ul8QLiRBJOrs
+	 LQ0nA4WRnH0y73YsduhsG5fFbcGpuofWkrHjrfeah3Fkrykru7N9kRem4yjnz+weRgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cwooper.dev;
 	spf=pass smtp.mailfrom=cwooper.dev;
-	dkim=pass header.d=cwooper.dev header.i=@cwooper.dev header.a=rsa-sha256 header.s=key1 header.b=xs1T3J6F;
-	arc=none smtp.remote-ip=91.218.175.110
-Received: from mta0.migadu.com (out-110.mta0.migadu.com [91.218.175.110])
+	dkim=pass header.d=cwooper.dev header.i=@cwooper.dev header.a=rsa-sha256 header.s=key1 header.b=pFWLUurn;
+	arc=none smtp.remote-ip=95.215.58.240
+Received: from mta1.migadu.com (out-240.mta1.migadu.com [95.215.58.240])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E78B606A681
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 22:13:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E78B606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DBCD606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 22:13:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DBCD606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cwooper.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cwooper.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cwooper.dev header.i=@cwooper.dev header.a=rsa-sha256 header.s=key1 header.b=xs1T3J6F
+	dkim=pass (2048-bit key, unprotected) header.d=cwooper.dev header.i=@cwooper.dev header.a=rsa-sha256 header.s=key1 header.b=pFWLUurn
 X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=V+yk6Hp/WoIHpbXUZtiwRfRC1Keoerg3PW7jNfLZ3Qk=;
+DKIM-Signature: a=rsa-sha256; bh=GeVwI2J7r3E4z4TuG2igh/oTfVNPoyqShvsRMfM+a0A=;
  c=simple/simple; d=cwooper.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796249593; v=1; x=1796854393;
- b=xs1T3J6FyMPvOAexfB8rJCD5XS/ovZlqyLiZ4eMYY+rTqzuacSwrWIwGlC+yjxJu10evKVhb
- vcCYCl9I5S+tuk4MCyuLr9zLjCpdejsAIMKbt0t5tkzAFKoKLcuw98QjCHAwjM72LfLzQS9KwCa
- chNoOfM24E8OfpMjC5BL3CmhWALp0yaXkibAigiS4/V/s8ojr2oZrThp4vr/tyz5rJ7Ud4eyGW+
- naw2jIEjhnSGQR16AbUMhF7SIkUvyOm+tTX4zsMWfMPJAIr+NJycVR0KDFA2LwwRKlJigpJwpJd
- gux0D7Jm6uy0o7k8LeL/DrTMXg76zJ1E3IQLJlGzvSgJw==
+ t=1796249607; v=1; x=1796854407;
+ b=pFWLUurnbxUyi6LuXmH38QfEqJqllFeHYfeYdDci3b6LI/vTPi7vAMMfd95/rt57GsiZkm3W
+ Z3TYggZzF3V9j3Dw5GMy9lEClqQSaJPrn1v/sYETO240GhClhgjazqbf8SUOsWRPphB3hzBjg1+
+ MuAoT2doMJzrBNcX5/p45ukyrmSTr8KE1/ATAPlUwyYyI8n0Yos9RYrXGEQn/0UtTUbku1+ydrO
+ tx8qAeB0AJfWkPHq86aYcrISW2GmjY9zfzgYL5kCXdn9IoJ3R40OXJA3T6GC8yb9/eC4q07FZwL
+ Blxk6nDBfTedVxrJo0zh0z2S0gTMO4Q5gus1hp0AkMFyQ==
 X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ceb72cc743574ab1;
-	Wed, 02 Dec 2026 22:13:12 +0000
-X-Mizu-Trace-ID: ceb72cc743574ab1
+Received: by smtp.migadu.com with ESMTPS id 0e39d1682ed70e7a;
+	Wed, 02 Dec 2026 22:13:27 +0000
+X-Mizu-Trace-ID: 0e39d1682ed70e7a
 X-Migadu-Flow: FLOW_OUT
 From: Cooper Morgan <ext-github@cwooper.dev>
 To: stable@vger.kernel.org
 Cc: Harry Wentland <harry.wentland@amd.com>,
 	Wayne Lin <Wayne.Lin@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.6.y] drm/amd/display: Saturate refresh rates in v1/v2 FreeSync infopackets
-Date: Wed,  2 Dec 2026 14:12:56 -0800
-Message-ID: <20261202221258.1123670-1-ext-github@cwooper.dev>
+Subject: [PATCH 6.1.y] drm/amd/display: Saturate refresh rates in v1/v2 FreeSync infopackets
+Date: Wed,  2 Dec 2026 14:13:13 -0800
+Message-ID: <20261202221314.1124377-1-ext-github@cwooper.dev>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2026120200-bronzing-manliness-bdc7@gregkh>
-References: <2026120200-bronzing-manliness-bdc7@gregkh>
+In-Reply-To: <2026120211-snub-headless-b61c@gregkh>
+References: <2026120211-snub-headless-b61c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,14 +99,14 @@ Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 (cherry picked from commit 8f91c13d9a14085216725f60b55546fce5c2dd19)
 Cc: stable@vger.kernel.org
 (cherry picked from commit 76850a457474a629dc0ceffaafb3aed78ff5f469)
-[ Cooper: Dropped the KUnit test hunks, since 6.6.y has no
+[ Cooper: Dropped the KUnit test hunks, since 6.1.y has no
   amdgpu_dm_freesync_test.c. In freesync.c, resolved a context conflict:
-  6.6.y still has mod_freesync_get_vmin_vmax() and
+  6.1.y still has mod_freesync_get_vmin_vmax() and
   mod_freesync_get_v_position() above build_vrr_infopacket_data_v1(), so
   the new helper goes after them. The code change is unchanged. ]
 Signed-off-by: Cooper Morgan <ext-github@cwooper.dev>
 ---
-I built amdgpu on 6.6.y (x86_64 defconfig, DRM_AMDGPU=m) with no new
+I built amdgpu on 6.1.y (x86_64 defconfig, DRM_AMDGPU=m) with no new
 warnings. The fix is the same on every tree, and I tested it on hardware
 on a 7.2.13-based kernel: an MSI MAG 271QPX32 at 320 Hz shows a correct
 picture and VRR works.
@@ -122,7 +122,7 @@ without Replay.
  1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
-index 0a1932a7e289..af08a896603b 100644
+index e9f64fc72985..19b049180f79 100644
 --- a/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
 +++ b/drivers/gpu/drm/amd/display/modules/freesync/freesync.c
 @@ -564,6 +564,12 @@ bool mod_freesync_get_v_position(struct mod_freesync *mod_freesync,
