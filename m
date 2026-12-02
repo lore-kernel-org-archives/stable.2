@@ -1,50 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183280;
-	b=merxvB8LKRo4ufyJ0uDsHnsZmpMVO8OdQF6pBkXi3QGMul35vo5UNQ2b7rDWG4BEGAw0
-	 FxhI4iNqgmEYUJuEbiYkirZlZPBkZ19N5m32RRsbDYP1uxgeWVSg5SDfwxc7Jigzz91Qz
-	 1E8/iifgFc41ZkZMfq3pNshT5IiMf+2AsgEMSeztJCc5R2f1NbMioRWzwE45p9fDhWj2+
-	 E2wP0uVCvBDD9Ll9pbcQWtS+9XApLesLeB6lPLnOnlgalDFYztBpD/+YJsBwNf7FrhoGk
-	 SAOV6Za1Hm9dosxOyb+ce+xr33RJq8uFpnSTyLaJpBLCRGT0KxjngDwnmB6rXVpYQmA==
+	t=1796183282;
+	b=Al5An6iLOlvil1qlFkQIMiAXGHxX27D97g0d2mk5dTDQYqCwXpIewnGiLluijHxbdbvZ
+	 JSUKDVEHatmMWCGqD97fnGO6HM1O2EqxzD2IJXzXcWBkw6Y77lloC+lUBr8Ehtq+LJqRu
+	 bQYTmYnZP65GVtqKvM6NQu0zqRKrkE3GaxBD2oajeY1ohyn5G+sBjIO0PiShpN8pjCbcf
+	 abwUB0SpKiEwA/HHgBj4ETmZHKp8ps+hoQ4Si8NJnxnN7lEqH0Dwe2fJIUFmtimpPrjk3
+	 pyRgNA3EKW4b4DNFTBnww/3Q+l1EpVTOp6o/M/VqJn8SZaWXu+ZuKXCU/vNCSTHffQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183282;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=/X87We1ZN82e1jH8eR0lRfP0fZLS6VzsK57zxJ8EuPM=;
-	b=fILXuOOq45ykRuVSPCvcqJknka0Fu0By5bMz7EEEYCF8ZNkXFGOIfeUa4fmE5HAUqZRm
-	 QVFXpL7HckJO4Ca9cPgEYfM+1KLG0HfFURnwCy3SK1pp/Sd9YrRRLBpJMUl86OdyLOiMY
-	 naP+GxJ9uuA2WlTGMBfqKpDma1A4fhrQTA7xckI4Qll6KVhxST9QNyFXoVFoMiZF4pYIl
-	 9EbEiwqJ+dFwoBaKVO6XRR9YyeEpOQRxLr9i96MPlOYEL6EyExXopDIZ4R6K2cZprpPKW
-	 8h4wjCvYvcA5UG0d7ER5chg9rNsrC4gXq8YprM6O7jbMUDLQY6vZ/JerbQudf3FFtpA==
+	bh=LG6tZuAmr6dVo9NJYgwc7HcCV8vJqAvf3bPyrNKtpYM=;
+	b=bkiBNyM+GbJwk/b6L6e7oUk7flxhTqIbSrZiiCisAQt9LYZcZwAOUMzWb1Ce/lKVYq6u
+	 oCu6mE2g+//t+QqGRIWjvKVwX/4ps1Ie4F+OAmP4w0e1HcbrkDlwxAkGokf+GatHSlR/j
+	 TpWJsh+nWbCHnpcT6+RUl6+Xnu6ZMds4kHoNByVmF+UzB87izaKL4t+twunXtlTF2VHSU
+	 3SttftxUsB9eP1yiLuv9q3F90C5ZsnNXJcLYiLQrBnDDybS7Nnw4RQYrAV8RsOrAcQEt5
+	 a2568SpmR68ZOP7vUtMLvZSUIQTp47h6ENJd0MbDIv/EVGS+1Y/3FNtMA3nleaUq3uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bk8cIuO7;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=giMbheJj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED01606A325;
-	Wed,  2 Dec 2026 03:48:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F3E6606A329;
+	Wed,  2 Dec 2026 03:48:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bk8cIuO7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B31E1F00899;
-	Wed,  2 Dec 2026 03:48:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=giMbheJj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A231F00893;
+	Wed,  2 Dec 2026 03:48:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796183280;
-	bh=/X87We1ZN82e1jH8eR0lRfP0fZLS6VzsK57zxJ8EuPM=;
+	d=linux-foundation.org; s=korg; t=1796183282;
+	bh=LG6tZuAmr6dVo9NJYgwc7HcCV8vJqAvf3bPyrNKtpYM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=bk8cIuO7Do7GHtPIgwillWRPdOMMZ6ufXGBRviR2fc60aqfWheJgnJLx7BVfhF0/D
-	 H0b5J6kCN6LReAFavuxcRjDbhB2YpvkWWTlkgWHyyB33Im+jwEcvKkx5laIaKY3NNR
-	 Esjfq1feb+VS56O+zNlTNtRkMsLHQReJm8xGQFKo=
-Date: Tue, 01 Dec 2026 19:47:59 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,liuye@kylinos.cn,
-	lirongqing@baidu.com,hdanton@sina.com,dev.jain@arm.com,bhe@redhat.com,
-	urezki@gmail.com,akpm@linux-foundation.org
+	b=giMbheJjH3KPDbrOJ8FovZX6hOxkdZN/IROLLr0YHhM84hqjj8lwO/ZZIyQ0MY958
+	 DMOaKY9WYMGtnCfnwz9StY6XI3Pl3J19sHnnn+0R2ShByvGjYRrtyy8jX93ww5tty9
+	 ZXrTbRCPgUUFbeffnxd65lK4j81Eg/dy1JOsV3fw=
+Date: Tue, 01 Dec 2026 19:48:01 -0800
+To: mm-commits@vger.kernel.org,youngjun.park@lge.com,vbabka@kernel.org,
+	tz2294@columbia.edu,surenb@google.com,stable@vger.kernel.org,
+	shikemeng@huaweicloud.com,ryncsn@gmail.com,rppt@kernel.org,nphamcs@gmail.com,
+	mhocko@suse.com,ljs@kernel.org,liam@infradead.org,kasong@tencent.com,
+	david@kernel.org,chrisl@kernel.org,baoquan.he@linux.dev,baohua@kernel.org,
+	mt4022@columbia.edu,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20260905152717.11711-1-urezki@gmail.com>
-References: <20260905152717.11711-1-urezki@gmail.com>
-Subject: [merged mm-hotfixes-stable] mm-vmalloc-use-dedicated-unbound-workqueues-for-vmap-drain.patch removed from -mm tree
-Message-Id: <20261202034800.5B31E1F00899@smtp.kernel.org>
+In-Reply-To: <20261105-swapin-large-unmapped-v3-1-d5906e4cf18d@columbia.edu>
+References: <20261105-swapin-large-unmapped-v3-1-d5906e4cf18d@columbia.edu>
+Subject: [merged mm-hotfixes-stable] mm-swapfile-drop-a-large-unmapped-swap-in-folio-in-unuse_pte.patch removed from -mm tree
+Message-Id: <20261202034802.01A231F00893@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,203 +59,150 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/vmalloc: use dedicated unbound workqueues for vmap drain
+     Subject: mm/swapfile: drop a large unmapped swap-in folio in unuse_pte()
 has been removed from the -mm tree.  Its filename was
-     mm-vmalloc-use-dedicated-unbound-workqueues-for-vmap-drain.patch
+     mm-swapfile-drop-a-large-unmapped-swap-in-folio-in-unuse_pte.patch
 
 This patch was dropped because it was merged into the mm-hotfixes-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
-Subject: mm/vmalloc: use dedicated unbound workqueues for vmap drain
-Date: Sat, 5 Sep 2026 17:27:17 +0200
+From: Mani Tofigh <mt4022@columbia.edu>
+Subject: mm/swapfile: drop a large unmapped swap-in folio in unuse_pte()
+Date: Thu, 05 Nov 2026 12:19:27 -0500
 
-drain_vmap_area_work() function can take >10ms to complete when there are
-many accumulated vmap areas in a system with high CPU count, causing
-workqueue watchdog warnings when run via schedule_work():
+Since commit f1879e8a0c60 ("mm, swap: never bypass the swap cache even for
+SWP_SYNCHRONOUS_IO"), a fault can read a swapped-out mTHP range into one
+large folio in the swap cache.  The folio only becomes anon once
+do_swap_page() maps all of it, so if the faulting PTE changes in the
+meantime the folio stays in the swap cache while not being mapped or anon:
 
-  workqueue: drain_vmap_area_work hogged CPU for >10000us
+  Task A (fault)                       Task B
+  do_swap_page()
+    /* swaps in large folio F */
+                                       madvise(MADV_DONTNEED)
+                                         /* zaps the faulting PTE */
+    /* PTE changed (F not mapped) */
 
-Move the top-level drain work to a dedicated WQ_UNBOUND workqueue so the
-scheduler can run this background work on any available CPU, improving
-responsiveness.  Use the WQ_MEM_RECLAIM to ensure forward progress under
-memory pressure.
+swapoff then maps it, which marks all of its pages as mapped and
+exclusive, and the next fault on one of the other PTEs crashes in
+do_swap_page():
 
-Move purge helpers to separate WQ_UNBOUND | WQ_MEM_RECLAIM workqueue. 
-This allows drain_vmap_work to wait for helpers completion without
-creating dependency on the same rescuer thread and avoid a potential
-parent/child deadlock.
+  [    6.424485] kernel BUG at mm/memory.c:5195!
+  [    6.424503] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+  [    6.427654] CPU: 0 UID: 0 PID: 67 Comm: swapmthp Tainted: G        W            7.3.0-17087-gd865f2677c44 #1 PREEMPT
+  [    6.432665] RIP: 0010:do_swap_page+0x24eb/0x2fa0
+  [    6.451035] Call Trace:
+  [    6.451567]  <TASK>
+  [    6.453841]  __handle_mm_fault+0x13b5/0x3b40
+  [    6.458525]  handle_mm_fault+0x16f/0x480
+  [    6.461143]  do_user_addr_fault+0x312/0xa30
+  [    6.462044]  exc_page_fault+0x66/0xc0
+  [    6.462846]  asm_exc_page_fault+0x26/0x30
+  [    6.476708]  </TASK>
 
-Simplify purge helper scheduling by removing cpumask-based iteration to
-iterating directly over vmap nodes checking work_queued state.
+do_swap_page() already drops such a folio from the swap cache when it
+can't map all of it.  We move that check into a helper and use it in
+unuse_pte() too, so swapoff drops the folio and swaps the entries in again
+as small folios.  With the fix, the next fault doesn't crash anymore.
 
-Link: https://patch.msgid.link/20260905152717.11711-1-urezki@gmail.com
-Fixes: 72210662c5a2 ("mm: vmalloc: offload free_vmap_area_lock lock")
-Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+This bug was identified and confirmed with the help of a deterministic
+hypervisor currently under development.  The C reproducer below however
+hits it within about 1s.
+
+Link: https://patch.msgid.link/20261105-swapin-large-unmapped-v3-1-d5906e4cf18d@columbia.edu
+Fixes: f1879e8a0c60 ("mm, swap: never bypass the swap cache even for SWP_SYNCHRONOUS_IO")
+Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Li RongQing <lirongqing@baidu.com>
-Closes: https://lore.kernel.org/all/20260319074307.2325-1-lirongqing@baidu.com/
-Reviewed-by: Baoquan He <bhe@redhat.com>
-Reviewed-by: Ye Liu <liuye@kylinos.cn>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Hillf Danton <hdanton@sina.com>
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Kairui Song <kasong@tencent.com>
+Cc: Chris Li <chrisl@kernel.org>
+Cc: Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Tal Zussman <tz2294@columbia.edu>
+Cc: Kairui Song <ryncsn@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- mm/vmalloc.c |   79 ++++++++++++++++++++++++++++++++-----------------
- 1 file changed, 52 insertions(+), 27 deletions(-)
+ mm/memory.c   |   13 ++++---------
+ mm/swap.h     |   10 ++++++++++
+ mm/swapfile.c |    9 +++++++++
+ 3 files changed, 23 insertions(+), 9 deletions(-)
 
---- a/mm/vmalloc.c~mm-vmalloc-use-dedicated-unbound-workqueues-for-vmap-drain
-+++ a/mm/vmalloc.c
-@@ -978,6 +978,7 @@ static struct vmap_node {
- 	struct list_head purge_list;
- 	struct work_struct purge_work;
- 	unsigned long nr_purged;
-+	bool work_queued;
- } single;
+--- a/mm/memory.c~mm-swapfile-drop-a-large-unmapped-swap-in-folio-in-unuse_pte
++++ a/mm/memory.c
+@@ -5222,18 +5222,13 @@ check_folio:
+ 	 * If a large folio already belongs to anon mapping, then we
+ 	 * can just go on and map it partially.
+ 	 * If not, with the large swapin check above failing, the page table
+-	 * have changed, so sub pages might got charged to the wrong cgroup,
+-	 * or even should be shmem. So we have to free it and fallback.
++	 * have changed, so some folio pages might be charged to the wrong
++	 * cgroup, or even should be shmem. So we have to free it and fallback.
+ 	 * Nothing should have touched it, both anon and shmem checks if a
+ 	 * large folio is fully applicable before use.
+-	 *
+-	 * This will be removed once we unify folio allocation in the swap cache
+-	 * layer, where allocation of a folio stabilizes the swap entries.
+ 	 */
+-	if (!folio_test_anon(folio) && folio_test_large(folio) &&
+-	    nr_pages != folio_nr_pages(folio)) {
+-		if (!WARN_ON_ONCE(folio_test_dirty(folio)))
+-			swap_cache_del_folio(folio);
++	if (!swap_cache_folio_mappable(folio, nr_pages)) {
++		swap_cache_del_folio(folio);
+ 		goto out_nomap;
+ 	}
  
- /*
-@@ -1096,6 +1097,8 @@ static void reclaim_and_purge_vmap_areas
- static BLOCKING_NOTIFIER_HEAD(vmap_notify_list);
- static void drain_vmap_area_work(struct work_struct *work);
- static DECLARE_WORK(drain_vmap_work, drain_vmap_area_work);
-+static struct workqueue_struct *drain_vmap_helpers_wq;
-+static struct workqueue_struct *drain_vmap_wq;
+--- a/mm/swapfile.c~mm-swapfile-drop-a-large-unmapped-swap-in-folio-in-unuse_pte
++++ a/mm/swapfile.c
+@@ -2574,6 +2574,15 @@ static int unuse_pte(struct vm_area_stru
+ 	if (!folio_matches_swap_entry(folio, entry))
+ 		return 0;
  
- static __cacheline_aligned_in_smp atomic_long_t vmap_lazy_nr;
- 
-@@ -2357,6 +2360,16 @@ static void purge_vmap_node(struct work_
- 	reclaim_list_global(&local_list);
- }
- 
-+static bool
-+schedule_drain_vmap_work(struct workqueue_struct *wq,
-+		struct work_struct *work)
-+{
-+	if (wq)
-+		return queue_work(wq, work);
++	/*
++	 * A large folio that a fault didn't map can't be mapped one PTE at a
++	 * time here, so drop it and swap in small folios instead.
++	 */
++	if (unlikely(!swap_cache_folio_mappable(folio, 1))) {
++		swap_cache_del_folio(folio);
++		return 0;
++	}
 +
+ 	swapcache = folio;
+ 	folio = ksm_might_need_to_copy(folio,
+ 				       folio_file_page(folio, swp_offset(entry)), vma, addr);
+--- a/mm/swap.h~mm-swapfile-drop-a-large-unmapped-swap-in-folio-in-unuse_pte
++++ a/mm/swap.h
+@@ -464,6 +464,16 @@ static inline void __swap_cache_replace_
+ }
+ #endif /* CONFIG_SWAP */
+ 
++static inline bool swap_cache_folio_mappable(struct folio *folio,
++		unsigned int nr_pages)
++{
++	if (folio_test_anon(folio) || !folio_test_large(folio) ||
++	    nr_pages == folio_nr_pages(folio))
++		return true;
++	VM_WARN_ON_ONCE_FOLIO(folio_test_dirty(folio), folio);
 +	return false;
 +}
 +
- /*
-  * Purges all lazily-freed vmap areas.
-  */
-@@ -2364,19 +2377,12 @@ static bool __purge_vmap_area_lazy(unsig
- 		bool full_pool_decay)
- {
- 	unsigned long nr_purged_areas = 0;
-+	unsigned int nr_purge_nodes = 0;
- 	unsigned int nr_purge_helpers;
--	static cpumask_t purge_nodes;
--	unsigned int nr_purge_nodes;
- 	struct vmap_node *vn;
--	int i;
+ extern const struct swap_ops swap_bdev_ops;
  
- 	lockdep_assert_held(&vmap_purge_lock);
- 
--	/*
--	 * Use cpumask to mark which node has to be processed.
--	 */
--	purge_nodes = CPU_MASK_NONE;
--
- 	for_each_vmap_node(vn) {
- 		INIT_LIST_HEAD(&vn->purge_list);
- 		vn->skip_populate = full_pool_decay;
-@@ -2396,10 +2402,9 @@ static bool __purge_vmap_area_lazy(unsig
- 		end = max(end, list_last_entry(&vn->purge_list,
- 			struct vmap_area, list)->va_end);
- 
--		cpumask_set_cpu(node_to_id(vn), &purge_nodes);
-+		nr_purge_nodes++;
- 	}
- 
--	nr_purge_nodes = cpumask_weight(&purge_nodes);
- 	if (nr_purge_nodes > 0) {
- 		flush_tlb_kernel_range(start, end);
- 
-@@ -2407,29 +2412,31 @@ static bool __purge_vmap_area_lazy(unsig
- 		nr_purge_helpers = atomic_long_read(&vmap_lazy_nr) / lazy_max_pages();
- 		nr_purge_helpers = clamp(nr_purge_helpers, 1U, nr_purge_nodes) - 1;
- 
--		for_each_cpu(i, &purge_nodes) {
--			vn = &vmap_nodes[i];
-+		for_each_vmap_node(vn) {
-+			vn->work_queued = false;
-+
-+			if (list_empty(&vn->purge_list))
-+				continue;
- 
- 			if (nr_purge_helpers > 0) {
- 				INIT_WORK(&vn->purge_work, purge_vmap_node);
-+				vn->work_queued = schedule_drain_vmap_work(
-+					READ_ONCE(drain_vmap_helpers_wq), &vn->purge_work);
- 
--				if (cpumask_test_cpu(i, cpu_online_mask))
--					schedule_work_on(i, &vn->purge_work);
--				else
--					schedule_work(&vn->purge_work);
--
--				nr_purge_helpers--;
--			} else {
--				vn->purge_work.func = NULL;
--				purge_vmap_node(&vn->purge_work);
--				nr_purged_areas += vn->nr_purged;
-+				if (vn->work_queued) {
-+					nr_purge_helpers--;
-+					continue;
-+				}
- 			}
--		}
- 
--		for_each_cpu(i, &purge_nodes) {
--			vn = &vmap_nodes[i];
-+			/* Sync path. Process locally. */
-+			purge_vmap_node(&vn->purge_work);
-+			nr_purged_areas += vn->nr_purged;
-+		}
- 
--			if (vn->purge_work.func) {
-+		/* Wait for completion if queued any. */
-+		for_each_vmap_node(vn) {
-+			if (vn->work_queued) {
- 				flush_work(&vn->purge_work);
- 				nr_purged_areas += vn->nr_purged;
- 			}
-@@ -2493,7 +2500,8 @@ static void free_vmap_area_noflush(struc
- 
- 	/* After this point, we may free va at any time */
- 	if (unlikely(nr_lazy > nr_lazy_max))
--		schedule_work(&drain_vmap_work);
-+		schedule_drain_vmap_work(READ_ONCE(drain_vmap_wq),
-+			&drain_vmap_work);
- }
- 
- /*
-@@ -5639,3 +5647,20 @@ void __init vmalloc_init(void)
- 	vmap_node_shrinker->scan_objects = vmap_node_shrink_scan;
- 	shrinker_register(vmap_node_shrinker);
- }
-+
-+static int __init vmalloc_init_workqueue(void)
-+{
-+	struct workqueue_struct *drain_wq, *helpers_wq;
-+	unsigned int flags = WQ_UNBOUND | WQ_MEM_RECLAIM;
-+
-+	drain_wq = alloc_workqueue("vmap_drain", flags, 0);
-+	WARN_ON_ONCE(drain_wq == NULL);
-+	WRITE_ONCE(drain_vmap_wq, drain_wq);
-+
-+	helpers_wq = alloc_workqueue("vmap_drain_helpers", flags, 0);
-+	WARN_ON_ONCE(helpers_wq == NULL);
-+	WRITE_ONCE(drain_vmap_helpers_wq, helpers_wq);
-+
-+	return 0;
-+}
-+early_initcall(vmalloc_init_workqueue);
+ int shmem_writeout(struct swap_io_ctx *ctx, struct folio *folio,
 _
 
-Patches currently in -mm which might be from urezki@gmail.com are
+Patches currently in -mm which might be from mt4022@columbia.edu are
 
-mm-vmalloc-bail-out-if-in-softirq-context.patch
+mm-memory-failure-dont-unpoison-a-leaked-raw_hwp_unreliable-folio.patch
+mm-hugetlb-clear-the-hugetlb-flag-before-leaking-a-hwpoisoned-folio.patch
 
