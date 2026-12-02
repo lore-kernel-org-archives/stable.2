@@ -1,92 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226313;
-	b=Jk15sDyeuz3lYNIx1ITjbIpmX7wwr1RcO7Io1NJTgRi2ujDyRmvf5MOp8LrghbCfQMQC
-	 3vtE8zUI/hcWKH5+fXAp5HZKQWxv+9hNipEjekAfJydxHqNMb7w8ucRww/aqB/1PeQKua
-	 1TtWIHp0DSnM0g5ITywXU0wkkdMzDoUOloN+pR/TOuvhl5NZMiaPtHBrxdgPvxRL0ejgh
-	 2F6UGnETCIEyUjqBxBI3WCaaMqG3rWvUf/rHZTr2IvQWAEG7lB+J1DoM2kxPHbdPUwFvn
-	 UOCbIxRdPacPT4A7JC48jguqMKAmdoovh3RvAU1WcevKo0UsrL/BHwfk2BbxmY6Ge/Q==
+	t=1796226782;
+	b=IW9G9FNh6wly5KP5VUb9l2aFTDd7GPXSPUfJB0/amGqZRgXFoYiYh29CTelXiwNriZXG
+	 1kLzi52NVn3cJMu/dyaEF8oudLHH3EEUpeiZnUewyuiimkVKnN02jAkeiktgYaNd3jI0t
+	 wm864VR1soTd93KFpJ89X1VcxRn28bVNDiy4toF3/zgcvN8Pzr4HD5F2rEucyZdpVZg5L
+	 FghMNPmJYvCJB+zpR1AfZjkCsl8X8qXYPEdmACRmaamz4bFv2PC7y+cxlKiIuV9WhWtik
+	 Ch+gnGKakRLK8DqI3kH3t3/hvbuaJ9s9gfD8FH5nU88sb9Ejo6VCbp8FCimsWMbrlWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226313;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CuSCp603ILAz2EnAZr0MF0iImhyiTaC0VHGsEcQbl9A=;
-	b=Fp1gSVIeVUVLHZyFPuskCfEsR5XlQcy0gXYq0TZ0gRhVxykaBPTcAXdxnaFoDrTbSHVZ
-	 PZiQOcUEUyuMH2Lrplin/k2yNbT0kdkNzUB3YFWbw2+fPhd3LVi5rCSeM6pW9f7TPZP7L
-	 hWWPYauCWFIFQCaWZ4OjK4iijlLn6bLzJIw+AjxJGxjTeAncw6zyG5T3rmLS9Pr244/6q
-	 cyCUv2Zxq86u5rwqEJF9nGg5vsPWG2Ibdl4KDGU+8Vu/JLx5bDPl+6TXb71C229LHHhZn
-	 CdEub1BL7Xz5/zBm7MePJHqkfD/94jgg8hPKyawn4GhK65rv/5dUncZmpHMhS68slQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226782;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
+	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=JKcYlJMlL6/qCsfkAWghR51/IOcIRmGQcNcG6woApWk=;
+	b=G7+Wgus4F2NAHGZn6tPpPba9LGPemg6OhNAFenygjQANmJqUzXRqOqSUleyzyhvX0HEt
+	 VHyq5yVgtQPHHeKocac87hCiGHoYgaZZF1kVDcjSgKuJTp90dE1Bf76u32oVahrZ9nauC
+	 Edii/3f3Tii1xw0JMzrk8NRWX9aFrfPCSiLIGPTX7bPZij6NV9SDzu9hdJHtjTZgIZ8ug
+	 7gSqVNHxKX7849Gv+tHpw2iy2npSVsglsti3Enjf6jKNWA3oiKy1OK1W1uWMuPYLGAoC3
+	 m3tJLX2xLc35ol+SGukzb6lxBawKzXukADROtTT2AofEdtqDIyDpcbUKPx2u9BxxAug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wH4QMuBg;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=morknet.de;
+	spf=pass smtp.mailfrom=morknet.de;
+	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=TGplEKzP;
+	arc=none smtp.remote-ip=212.227.126.134
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.134])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAA04606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:45:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAA04606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32516606A327
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:53:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32516606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wH4QMuBg
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-3869f03af6aso12538360eec.1
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 07:45:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796226312; x=1796831112; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CuSCp603ILAz2EnAZr0MF0iImhyiTaC0VHGsEcQbl9A=;
-        b=wH4QMuBg/Y8QlSfcNysR8Ms+i0tZyv1tAzMmD1PHnLC+QDqKiWzcca/LmBjjdXpUB1
-         K4mEkrX23Tg0PJoVPu9h5UvcMHc1UDuYXN3r/HOqVt1uDwzm9zwc11zu155Rg00o9vZY
-         JaIKTLwA0eDRA+6iZ/1mfEOvDyr95DdzzWlKw76VaPzVg/inro08GYwEbS4d4Ztr3tsu
-         BfBgKOTOyBkIWJavjZXAC4bqTV77i3jHl+Su3GfoACBRoSSxx+uLPnZgjbXTQK+QS6iD
-         6EO8dUtPnU7mPqg8CMjTTS4i6mk8ZiWgk7037GRhwodHQ7WLg5SUMmEqRWplYx9oBTw4
-         xyXw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796226312; x=1796831112;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CuSCp603ILAz2EnAZr0MF0iImhyiTaC0VHGsEcQbl9A=;
-        b=c5zUw7qQ6D0GL7pCOs6adHPj3KDiegbjFYTUIx1hehj9qa63zRqeFzMACyMTcT+sjx
-         4uU7JPSWQ6JbtSsGlNcZ75sNgz+TSiDHujHrlZbkSNz4eZ9zUSqEJ1kJ21XEUz5aurHq
-         0NTBuUnoB+lZyUgPRDvSUpOLz/aXcCR2+/XaQaBead/RcPwvRmIti03NWp8B99Lqvd4e
-         4IPpVqN82njriL6LaTrCj2hrgLXYbRtm/OeDznyFfNIUUQh+y98jAP0QriHY+qbMG4ga
-         5NoNwOmVmqrkrjwV1AvtQqlrQL32F/k64a+3DLEcyQtfUvJU5hDnLJNeJ72Ayyh1hP8W
-         U5Cg==
-X-Gm-Message-State: APuU4Z+MTq7v9JsZ0LrNcYM3pQMzLhQC8gc1Ii0R9HU3qTAigDl2a+eQ
-	lCTjktGiYW0qEL7vdcNbY2AxIdHjaloi3JzFUqiwd2mP8cWN6N7IxXDiQYLY4TnN
-X-Gm-Gg: AZFdTZcKvHpiLCMrrzHfWiu6abiYsB1jTOhYztXgoTzpvUpQ886nKJT/D4FEbQQv/no
-	Xhu6ox88lqFZ2I3heylt9P3CDyvlXFDfVS/19UJkcWuZzkwxlBNOaZ3+Jeu9dCIyhxFf0EJUkKV
-	JZB3/ZdiC5sSdLXe9Hn3Aj1y+hjEzOKWWqcwCQJbgfka7h1oBy+MoVlls8EuYWkpRFXse4KimJF
-	EhLUT7arKU0JKSvnDqwJLCET5GP4yt2Hsm/ctJjiSZYrApm9zHYM1hCr2Z9Y6PHoV4tSYqTsx4t
-	kxrk6wYER0Bl7SxPbxl9HNA9fGBnIs3fuJRM4E4RE/Xch7oc1tUB8jkp03mlaTgsCmNCVkNZJ0S
-	lwNNxL74fFZqClYGdCAeWkgaO7KDqTAL1xl3FV0RbWaF4zFvDmyL2fhN3iVfGxPyTvfhkcVJPku
-	W/rcjbiEB36MMxeQj2r37A8Nwy/zoo7dd7cjQghNxroWLJoHumRbXo0iPujZwPXW16AvkujQ+KQ
-	TgUU83nXmc8B+q3UNpkjxxkw0F+jxHGWhzHoDri/n8L7iQqYnGYdi2cr3ZjkOr3PnhCk73uN9y+
-	99t2hVjp9pTA/sajzLUuqf/XNi49voRsA7uY
-X-Received: by 2002:a05:7301:3c0b:b0:386:d466:51f1 with SMTP id 5a478bee46e88-386db4e2b51mr31532652eec.4.1796226311481;
-        Wed, 02 Dec 2026 07:45:11 -0800 (PST)
-Received: from rigel.home.arpa ([203.206.255.89])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm42946113eec.12.2026.12.02.07.45.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:45:11 -0800 (PST)
-From: Kent Gibson <warthog618@gmail.com>
-To: stable@vger.kernel.org
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Kent Gibson <warthog618@gmail.com>
-Subject: [PATCH 7.3.y] gpiolib: don't overwrite the entire flags field in gpiod_free_commit()
-Date: Wed,  2 Dec 2026 23:45:02 +0800
-Message-ID: <20261202154502.212029-1-warthog618@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2026120233-apron-masculine-33d6@gregkh>
-References: <2026120233-apron-masculine-33d6@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=TGplEKzP
+DKIM2-Signature:  i=1; m=1; t=1796226779;
+ mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
+ rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+ d=morknet.de;
+ s=s1-ionos:rsa-sha256:og7KXFrrrVR0PU7aQ8cx8a36glJi
+   f6DKILaf3h5uedAqwLwnKznADORC9wJKkAvLsKP/xlmeZBdNlzcaDJG4+eAGW5AcqUpJEpyHnHg
+   cONu2RO3/WnyQB5CsWlJWJbmGfxYW3nGtP2edtxBz8dGgdESJedi00io/o3VtVli4KvkWGS+X1l
+   paDH/mkgEgsWgStnQMZOEEEutOGVvxByDdDH8w2bCvetDCH2lo1mt+C8b8pOiMxu8j7sWpgvG5i
+   HeeQAPO3TR4qVWLxrl+mo7fwU8QCtODtth1oAgoq6tVXno9JgI6XHyDJeQnWgkK9u/pr5K6rh/3
+   5ObqlI+Vhba0Nw==;
+Message-Instance:  m=1;
+ h=sha256:
+   01MEklpRCd/luLLT6xKLRclnlD6g5PuBmlehDu0rErA=:
+   JKcYlJMlL6/qCsfkAWghR51/IOcIRmGQcNcG6woApWk=,
+  sha512:
+   +ax0/Ap0INQDK/un+VP/6AgMsnW2JCCEvJ0OFFIZMlVvCXXjzSyCdP5PuAsI3QUqxl2BE6JznofcDXKn82x0Pw==:
+   IH4+1oOO3v35wZRZe24MzSh/LIlstXKxPYf76t+WWjXVPrJRS4bHL5iHszeqjMIzIL1Y9mkw1Y2A8u6Cp3N+fw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
+	s=s1-ionos; t=1796226761; x=1796831561; i=linux-dev@morknet.de;
+	bh=JKcYlJMlL6/qCsfkAWghR51/IOcIRmGQcNcG6woApWk=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=TGplEKzPAL1ixC2wOrmKQnAZvkDAM/CR7y9LSV7IYVg988s/FUHeXRmYCss7jK1f
+	 pynZrY4yEcevORx5TnMmDoFykoKwbsYWqLrIabyTQECJZryd2V8GwMrGhrOaHBGKB
+	 r3Z27qEecBaDQ27A7WzlGESeNh1iCBIkDgiRtoiG8EmbLbd8ULvAui7cpB9LDDGzo
+	 GHBH5mtXPs3icfsNj2+Dd3FBsx06GPGrRa9nep2+5xqEmL4NX9WGrXLGUgv/Hdem9
+	 2CMI2UktiFdWrbN5z85q4msYV7tEhiWPAM4ipsbNkRQF0ToNqRXSIyWCGImXwfkWc
+	 V0+Ktlf2wIWzdeeTJA==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue012
+ [212.227.15.167]) with ESMTPSA (Nemesis) id 1M8Syu-1xUMn32dIe-00FrFO; Wed, 02
+ Dec 2026 16:52:41 +0100
+Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
+	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B2FqeTc1020007
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Wed, 2 Dec 2026 16:52:40 +0100
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTPS id 6B2FqeIG1024409
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NO);
+	Wed, 2 Dec 2026 16:52:40 +0100
+Message-ID: <0679839b-d603-49a3-a065-9f16f1bbaffd@morknet.de>
+Date: Wed, 2 Dec 2026 16:52:40 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,66 +90,130 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] input: amikbd: fix scancode to key code conversion
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, Geert Uytterhoeven <geert@linux-m68k.org>,
+        linux-m68k@vger.kernel.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+References: <20261201164021.1170152-1-linux-dev@morknet.de>
+ <99f5d4890e592841187d73efeb7f4fa5@gmail.com>
+Content-Language: en-US
+From: "Steffen A. Mork" <linux-dev@morknet.de>
+Autocrypt: addr=linux-dev@morknet.de; keydata=
+ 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
+In-Reply-To: <99f5d4890e592841187d73efeb7f4fa5@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: clamav-milter 1.5.4 at scorpius
+X-Virus-Status: Clean
+X-Provags-ID: V03:K1:66lRA5NP/jP2heTusbxW3twDhEpbdBMNlVNwC56qF5osNoFMntH
+ 2tJiF6QaujCVQ6gyP6iML1gBRLCpP5OEYqQse/s4zVJYoc0QKB5DVYHbZasCTckjBUwBEUR
+ i1YgV7+MLW4Jey5/2XFAt9GaXtbo57um/KfYj4SFnMDUSHeNcTj8gS8L3dj3b9PFRJjO5aC
+ cfio4H/ZyTwxWQhxQwu6g==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:HBgPpSEi7Oo=;zAZUb+9XXzWWIbAeKUcLk9c2kA/
+ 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
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Am 01.12.26 um 23:10 schrieb Dmitry Torokhov:
+> Hi Steffen,
+Hi Dmitry,
 
-Use set_mask_bits() to clear all request-related flags in one go
-instead of risking racing with concurrent users and overwriting any
-changes they could have done between READ_ONCE() and WRITE_ONCE().
+> Commit 5fa28ea42f28 was an intentional change in 2006 to keep 2.4 Amiga
+> console keymaps working, and Roman Zippel pushed back against switching
+> to standard Linux keycodes when this came up again in 2007:
+>=20
+> https://lore.kernel.org/r/d120d5000705031217h64db0644qb1e8bc8d8af6e78c@m=
+ail.gmail.com
+>=20
+> It has been the driver's behavior for 20 years now and changing it will
+> break setups still using existing Amiga keymaps. Unless Geert wants this
+> change, we should leave the driver alone.
+>=20
+IMO we should rethink the 20 year old behaviour since there is no
+scancode mapping in evdev and X11. So X and espacially xterm is unusable
+with the actual amikbd.c
 
-Cc: stable@vger.kernel.org
-Fixes: 35b545332b80 ("gpio: remove gpio_lock")
-Reviewed-by: Kent Gibson <warthog618@gmail.com>
-Link: https://patch.msgid.link/20261110-gpio-desc-flags-atomic-v3-4-2f463bce8086@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-(cherry picked from commit 63d7aedf6add8a24415af4c010588f63fa7296ab)
-Signed-off-by: Kent Gibson <warthog618@gmail.com>
----
- drivers/gpio/gpiolib.c | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
-
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index a16a787c58cb..7587c4a8844b 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -2687,23 +2687,23 @@ void gpiod_free_commit(struct gpio_desc *desc)
- 		if (guard.gc->free)
- 			guard.gc->free(guard.gc, gpiod_hwgpio(desc));
- 
--		clear_bit(GPIOD_FLAG_ACTIVE_LOW, &flags);
--		clear_bit(GPIOD_FLAG_REQUESTED, &flags);
--		clear_bit(GPIOD_FLAG_OPEN_DRAIN, &flags);
--		clear_bit(GPIOD_FLAG_OPEN_SOURCE, &flags);
--		clear_bit(GPIOD_FLAG_PULL_UP, &flags);
--		clear_bit(GPIOD_FLAG_PULL_DOWN, &flags);
--		clear_bit(GPIOD_FLAG_BIAS_DISABLE, &flags);
--		clear_bit(GPIOD_FLAG_EDGE_RISING, &flags);
--		clear_bit(GPIOD_FLAG_EDGE_FALLING, &flags);
--		clear_bit(GPIOD_FLAG_EVENT_CLOCK_REALTIME, &flags);
--		clear_bit(GPIOD_FLAG_EVENT_CLOCK_HTE, &flags);
--		clear_bit(GPIOD_FLAG_IS_HOGGED, &flags);
- #ifdef CONFIG_OF_DYNAMIC
- 		WRITE_ONCE(desc->hog, NULL);
- #endif
- 		desc_set_label(desc, NULL);
--		WRITE_ONCE(desc->flags, flags);
-+		set_mask_bits(&desc->flags,
-+			      BIT(GPIOD_FLAG_ACTIVE_LOW) |
-+			      BIT(GPIOD_FLAG_REQUESTED) |
-+			      BIT(GPIOD_FLAG_OPEN_DRAIN) |
-+			      BIT(GPIOD_FLAG_OPEN_SOURCE) |
-+			      BIT(GPIOD_FLAG_PULL_UP) |
-+			      BIT(GPIOD_FLAG_PULL_DOWN) |
-+			      BIT(GPIOD_FLAG_BIAS_DISABLE) |
-+			      BIT(GPIOD_FLAG_EDGE_RISING) |
-+			      BIT(GPIOD_FLAG_EDGE_FALLING) |
-+			      BIT(GPIOD_FLAG_EVENT_CLOCK_REALTIME) |
-+			      BIT(GPIOD_FLAG_EVENT_CLOCK_HTE) |
-+			      BIT(GPIOD_FLAG_IS_HOGGED), 0);
- #ifdef CONFIG_GPIO_CDEV
- 		WRITE_ONCE(desc->debounce_period_us, 0);
- #endif
--- 
-2.56.1
-
+> Thanks.
+>=20
+=2D-=20
+Steffen
