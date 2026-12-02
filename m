@@ -1,57 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796193910;
-	b=ZvtScDub5ZVZQ4bVNUFqn1CWqmqVrWD0y9CxzS/ieyrd0ZWE/lm5Jop/+S9zZty3RMFo
-	 lJNtpcLHuf+1JoU44LHPYcm2YbQJ9/kvQKkw/SaGpylZOkby54dWCBHzIgwi4qVNh88Si
-	 iUxTdHf37ByCqmtaLUw/AC0boPkr5g5KzaPgx3McB3r4tYhPylxeoYoFND1/6u30qgtjt
-	 2E76kaneveTjK5QOVft8ZE5kMNVwKH2VZnXvBUD0M7n/BetU5pjSO0amq+FIeOlC5DIST
-	 VQGZT3zUszWR2NcmqgVm6CZbUYeuH2qPdFZwdEN/xV3Y0O0uWfnpA6ttSpKxfrMmZAA==
+	t=1796193971;
+	b=XlQcYcrmMAiEvSZ7/OY9AwqT/SRR3WymQggQ4hdSVlaDOlFi+7nrJrzVGl/F952Ck6Ny
+	 m7imt1rxQABGomUFsGBaDD+4mccu/MtIXDCpZW+n+3O7fGymTU2I6b0cwtfLCbSDseGUi
+	 M/cq2+0vfW6ALALktjxmBgjmYni90xEh0BSsWDQz/9xWV6UpwuLhMtc/0H1fGzojOyGsO
+	 7mVIUgEw6ogUd3odly+as1NS0pgbUISFclPvmMx2ljk0elB+UtD9FVq3Ehwacu8fHAG98
+	 vI171IPbj0xM+BSFpRD10F0H2/H1QTThimvHdwesVQ03pswlIElD5jXbk4zGPXJuYjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796193910;
-	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=SQpASlt1G4fYpOe2aRbprxDuu19cGuRLVTsFpXaf6mw=;
-	b=T5h+4djCrB10fAILaufHbXPnFMVk6lU244GHQ4p8ZECpNhJBGyYnKpEEuU6bJWWA29lD
-	 nlpSnYfHuoHLIAIkcwHgtVsJyqsdu/4GjJ0h/1AmTUoOfqX0tC3Dt0hUGGxY7QXnNUsjV
-	 rUq+AwVMhlrehtkWAm0Xz3B/dWVDsUOxC0ZiOwagUWSwbSqLnFBeQ5yKjxooVpsuz84xt
-	 6JJcsIYB0oE3fyMPh2a1Pt5HudB+PTxR5z/dx1dP8FCidszrp7ilL92fQL8KEXSxMUVoh
-	 C/MffmD6Rzy2VJjSUn621j476fwOVlRU35mNxA8e5XPmFTfCaGYMVlNkriyM5t/aVrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796193971;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=2HglomrdhTnDqiLk3U5YlfETGdTygLI7z71DxPwaE7w=;
+	b=L7Pf67/8NBAzvX/aTBQKB/kTpEhUGUugov5h9Xzw4TungcleZa3mJ4p6FJj9zIQ20LyQ
+	 zFY4uwU5uJ2A7eD9YTnDCK/CHGGT0sjjKnYqwT9BqjveLglGV2n5eUq3Qd3fT/vkUkbi/
+	 XDX2qRsQC27W6lTicb68PIehkSowup/TJk55iIgQZH5Bt+1g7yN3F8KnQQHhzgpVbhZ9n
+	 gju3TzO2AUAM0I03XYoDXrSv+emyrUimZF8IPbdb5igAgo2AYDB82uZ7XTXhfA6bjqrX9
+	 k/DJd7epfDeNv4vdoV5zI8MtghVEf07Sw/ua4QiwbIvnX7jhRllwqOxgCrqKfjGPXcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.21
-Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f+jwMoFT;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0BA6606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 06:45:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0BA6606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [120.85.98.99])
-	by APP-01 (Coremail) with SMTP id qwCowADXA_5Ovg9rpZseAg--.43736S2;
-	Wed, 02 Dec 2026 14:44:31 +0800 (CST)
-Message-ID: <943081d16341165cb34ccbc5b3d0f966c6369d44.camel@iscas.ac.cn>
-Subject: Re: [PATCH] drm/loongson: Do not add a devres action on every resume
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-To: arina.kharlamova@mbzuai.ac.ae, Jianmin Lv <lvjianmin@loongson.cn>, 
- Qianhai Wu <wuqianhai@loongson.cn>, Huacai Chen <chenhuacai@kernel.org>,
- Mingcong Bai <jeffbai@aosc.io>,  Xi Ruoyao <xry111@xry111.site>, Maarten
- Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	 <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Philipp Stanner	
- <pstanner@redhat.com>, Bjorn Helgaas <bhelgaas@google.com>, Krzysztof
- =?gb2312?Q?Wilczy=A8=BDski?=	 <kwilczynski@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, stable@vger.kernel.org
-Date: Wed, 02 Dec 2026 14:44:28 +0800
-In-Reply-To: <20261201-s2p-d60-v1-1-d88cf22132ab@mbzuai.ac.ae>
-References: <20261201-s2p-d60-v1-1-d88cf22132ab@mbzuai.ac.ae>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A74A606A31A;
+	Wed,  2 Dec 2026 06:46:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A74A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f+jwMoFT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2H
+	glomrdhTnDqiLk3U5YlfETGdTygLI7z71DxPwaE7w=; b=f+jwMoFTHAeuHf7ZZs
+	X4YVbHtK6yKUn956DF78McB6WJkhirW2UNLq4emxU+Dhv2kSPeU6BmzyZvCSLeLK
+	+Ad9fOLDqwbIOubrGzfpiz+aDOCkGvXXjIKNY88YfkuWaklb96oTr4OY++K19+g1
+	VuyhMYq8LYyqlvi+uP/w+lCD0=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wD3P6aRvg9remMYLg--.36750S2;
+	Wed, 02 Dec 2026 14:45:38 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Sean Wang <sean.wang@mediatek.com>,
+	Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>,
+	Frank Li <Frank.li@oss.nxp.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 1/2] dmaengine: mediatek: mtk-cqdma: fix active descriptor lookup in tx_status
+Date: Wed,  2 Dec 2026 14:45:36 +0800
+Message-ID: <20261202064537.1605363-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,85 +67,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:qwCowADXA_5Ovg9rpZseAg--.43736S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7uFy8uFWUGryUuF45GryUWrg_yoW8Kw4xpr
-	Z7JFy0krWkJFyIka1xJr18uF15AayFy3yfurnrC34Igas8C348tFykJ345Xa48Wry8ZF1I
-	vws3KFy8Wa1rAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvvb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
-	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1l
-	c7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr
-	1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE
-	14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7
-	IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E
-	87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73Uj
-	IFyTuYvjxUqiFxDUUUU
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3P6aRvg9remMYLg--.36750S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZrWrArWkZFW7AFWkKryDWrg_yoW5Gr4UpF
+	WUtw15WrW5tF1xWr4vkwnF9ayfAFn5K390vw45uasxCr45ZrnYqryxCa4a9F9rKrZ3CFn7
+	JrsFqasI93WUA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jXeOAUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RRzw2sPvpR1sQAA3D
 
-=E5=9C=A8 2026-12-01=E4=BA=8C=E7=9A=84 02:56 +0400=EF=BC=8CArina Kharlamova=
- via B4 Relay=E5=86=99=E9=81=93=EF=BC=9A
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->=20
-> lsdc_pm_suspend() disables the PCI device with pci_disable_device() and
-> lsdc_pm_resume() enables it again with pcim_enable_device(). Since
-> commit f748a07a0b64 ("PCI: Remove legacy pcim_release()") the managed
-> variant registers a new pcim_disable_device() devres action on each
-> call, so every suspend and resume cycle leaves one more action on the
-> device. When the driver is unbound, all of them run: the first one
-> drops the enable count to zero, the next one triggers the "disabling
-> already-disabled device" warning, and each further one makes the count
-> more negative.
->=20
-> The device is already managed from lsdc_pci_probe(). Use the plain
-> pci_enable_device() in the resume path so that it only balances the
-> pci_disable_device() done at suspend. lsdc_pm_resume() is also the
-> .restore callback, and .poweroff does not disable the device, so only
-> enable it when it is disabled.
->=20
-> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> ---
-> Found by checks derived from the spec2patch kernel API specifications,
-> with the help of an AI coding assistant (Claude); I reviewed the
-> analysis and the fix.
-> ---
->  drivers/gpu/drm/loongson/lsdc_drv.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/gpu/drm/loongson/lsdc_drv.c b/drivers/gpu/drm/loongs=
-on/lsdc_drv.c
-> index 5a13df31eb90..e5b7b34d739e 100644
-> --- a/drivers/gpu/drm/loongson/lsdc_drv.c
-> +++ b/drivers/gpu/drm/loongson/lsdc_drv.c
-> @@ -428,7 +428,7 @@ static int lsdc_pm_resume(struct device *dev)
-> =20
->  	pci_restore_state(pdev);
-> =20
-> -	if (pcim_enable_device(pdev))
-> +	if (!pci_is_enabled(pdev) && pci_enable_device(pdev))
+mtk_cqdma_issue_vchan_pending() links active descriptors onto pc->queue
+via struct mtk_cqdma_vdesc::node, whereas mtk_cqdma_find_active_desc()
+walks pc->queue using struct virt_dma_desc::node.
 
-Will this lead to -EIO when the device is enabled? The && operator would
-return the false if the first condition is false.
+Because the recovered pointer is shifted inside struct mtk_cqdma_vdesc,
+vd->tx.cookie reads an unrelated field instead of the descriptor cookie.
+In typical runs this fails to match cookie so mtk_cqdma_find_active_desc()
+returns NULL and mtk_cqdma_tx_status() silently reports zero residue,
+which hid the bug; if the misread field happens to match cookie,
+to_cqdma_vdesc(vd)->residue reads past the end of the allocation.
 
-Should it be `(pci_is_enabled(pdev) || pci_enable_device(pdev))` instead?
+In addition, multiple virtual channels share pc->queue and maintain
+independent per-channel cookies, so scanning pc->queue without checking
+cvd->ch == c can match another virtual channel's active descriptor.
 
-Thanks,
-Icenowy
+Walk pc->queue as struct mtk_cqdma_vdesc and check cvd->ch == c.
 
->  		return -EIO;
-> =20
->  	return lsdc_pm_thaw(dev);
->=20
-> ---
-> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-> change-id: 20261129-s2p-d60-877e4d1f97de
->=20
-> Best regards,
-> -- =20
-> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Found by LLM-assisted static analysis and runtime-tested in QEMU+KASAN
+(slab-out-of-bounds before the fix; 0 KASAN findings after).
+
+Fixes: b1f01e48df5a ("dmaengine: mediatek: Add MediaTek Command-Queue DMA controller for MT6765 SoC")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+v2 -> v3:
+- Split the lookup fix and locking fix into two patches (Frank Li).
+- Explain why the wrong list entry type went unnoticed previously
+  (Frank Li).
+
+v2: https://lore.kernel.org/r/20261130134245.1412154-1-zihengw03@163.com
+v1: https://lore.kernel.org/r/20261130103317.1383850-1-zihengw03@163.com
+
+ drivers/dma/mediatek/mtk-cqdma.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/dma/mediatek/mtk-cqdma.c b/drivers/dma/mediatek/mtk-cqdma.c
+index a7000608d..758452c5d 100644
+--- a/drivers/dma/mediatek/mtk-cqdma.c
++++ b/drivers/dma/mediatek/mtk-cqdma.c
+@@ -419,12 +419,12 @@ static struct virt_dma_desc *mtk_cqdma_find_active_desc(struct dma_chan *c,
+ 							dma_cookie_t cookie)
+ {
+ 	struct mtk_cqdma_vchan *cvc = to_cqdma_vchan(c);
++	struct mtk_cqdma_vdesc *cvd;
+ 	struct virt_dma_desc *vd;
+ 
+-	list_for_each_entry(vd, &cvc->pc->queue, node)
+-		if (vd->tx.cookie == cookie) {
+-			return vd;
+-		}
++	list_for_each_entry(cvd, &cvc->pc->queue, node)
++		if (cvd->ch == c && cvd->vd.tx.cookie == cookie)
++			return &cvd->vd;
+ 
+ 	list_for_each_entry(vd, &cvc->vc.desc_issued, node)
+ 		if (vd->tx.cookie == cookie)
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
