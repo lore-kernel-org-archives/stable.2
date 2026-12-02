@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221153;
-	b=TS2VPthO3TTeHRKc70IG0Lojwp6ErtDhG8Pwnd/gTQ3GliO02JBgMUS5DUU1zN5jN6I4
-	 97rVZ/rV08M29+HYrYAR74rBYG9XgKaWJUO2w5PavAmZL7s7DF0Ndc5yswyABT/bB8e5J
-	 kBPF7yIXKJ2Qd1FfeyaTj0U19vm4SMovy/eLDRNgYuHVsveXi7qyVeycjUJsSnzyp0CCX
-	 up5oLt7vBwiji9ZXAtTp72edkm/+sDPBe5W93vKaPamVeKLXzMYSA7eyhj0++sJdRhG03
-	 6X4TU+5uNFMO0oO8EZ53iux/ahzbwld+NhvazFxnUWKj+JcVitZC+L4psxbtFKmsR7g==
+	t=1796221156;
+	b=uaFhTkfjifcWiHlYmJbIr/It+lGH5cHGT3YJhjBm02/RvdaT+ezRAx4V4wcYAbwquXRT
+	 Ph8plqSMofie56CEiXxw8esxvi5IO19OhsorWvV8TiwqSBwMYjMJOLBRZy9x1ZAqkswpy
+	 C42xb6V/ajL2+L1MJ4VoFc2ebmJkxU+NH8+uNYvxGTbev6jllnRNHEN5Zk5ih3C9Qb98D
+	 otcZEM9tPckJp/VKZaMCF9WH3/T+r43jnPSBnkt27Dju+Ilhgfz7RNmCmwCekx3j9J7vm
+	 7BV0gIFX73l+7G6Onqfr0E8JQxC6hYzCDH4CX5ttBa/+Oo/Fp7/CvmXg0KelouWpHDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221156;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xUJ14y+6HaXdXqQ2791lBWwhOYDAhFXNED/KkKyab0E=;
-	b=JL6ca/ZCGWGn7MvNKX6ClMxkRknsWyjGxldOmXGHVJLue0+1E+onrxeOgq51gMX++ZI3
-	 wP3B6WoLnvveLW/RdUAgQDxAZFvJcd/A+sR32L9lcZ/bo/oGdtt1iinAyG1cuiBW0YGuJ
-	 m27mK5l9M4AK6mNzDANRn73Rx32KLcwXH1iurwLmRqd0VlidYB8C1HY81l9XF6K6mEAAO
-	 YAv/vY+iACGw/pM9jvCuDrdZZCKqTyIV5ncxA/Eoyd9dLmMlGdWGH4QVppqfWZ0/awCew
-	 yTNtP25jtx9DXIZglACQgJ7vEtGNcE57kLylusTlaCdqQYDM79I2X9V881ihOfrRvPg==
+	bh=IodvvE4nQ0HE6nH2NrPFB55e2r6PNiwn4ENFnE2pJnM=;
+	b=cN3Ch2jGQ79scYtLwmWqusgroSYicYVkAJ6Adf5S3swNZSzwbRYO0H6V5UBtRjOUc9uM
+	 q06Rtf90vNFuyw5Pk3ez/NXcN86kNHVSG7qeiZyyZdWjCMRUH+iEvo47OfNom1lHyVzjS
+	 yMkezblTPPLn9HdJt1BU37a+OtqH5YCQK2zTAtaiOILpLOSpE+/0p9jkJd9BuqTWrZ1B5
+	 CdTZZvNqHqekAbfDrVspIglGIAL4QP79ls/epP91IPFaqkffvrVfucJA8X2XcYioQzBS+
+	 10Vz3xsj7VEiwc3IeoyZaL4IkyapML5daT8tLS8UorY+4sRWs0ncTOCF54pR4I4LG/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EOjCO7V1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RxsN5jxz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DA6606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9573A606A329
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EOjCO7V1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 358061F0089F;
-	Wed,  2 Dec 2026 14:19:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RxsN5jxz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A5071F00899;
+	Wed,  2 Dec 2026 14:19:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221152;
-	bh=xUJ14y+6HaXdXqQ2791lBWwhOYDAhFXNED/KkKyab0E=;
+	s=korg; t=1796221155;
+	bh=IodvvE4nQ0HE6nH2NrPFB55e2r6PNiwn4ENFnE2pJnM=;
 	h=Subject:To:Cc:From:Date;
-	b=EOjCO7V1YT3vZn+QZqmZDVixpLWhZA0OkGexjpgzJKjQwV8S/DPtKMUf9IkPeABuH
-	 6Tc1X8fDt0DHbSRBU3q5Tb4OZF7z/A6oOaTjgZSYl2qMR8BZ2KiBfVdAnFhj1yLtUW
-	 ZwKNl2WSkjUoHnxT3SVenDIuQ70cM1hFl3REVc30=
-Subject: FAILED: patch "[PATCH] maple_tree: fix rcu reader NULL dereference after the tree is" failed to apply to 6.6-stable tree
+	b=RxsN5jxzaCdhEDnxw1VfBtN98TPb5ZM5WS0jWvJ8AYDqdEI+TuC48ohK7o9UO1kW1
+	 8/K2oCUHDjVLsElZfqkZ7FQ8LAZJBWegKAzhuHH4NWDUoblvrSvMH/fBKQvEk4zQ9x
+	 VebxMKn5egxKkbqfL05d0dsSSMll9ohwk5R1OqdI=
+Subject: FAILED: patch "[PATCH] maple_tree: fix rcu reader NULL dereference after the tree is" failed to apply to 6.1-stable tree
 To: liam@infradead.org,akpm@linux-foundation.org,aliceryhl@google.com,andrewjballance@gmail.com,ljs@kernel.org,mason@kernel.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:12:07 +0100
-Message-ID: <2026120207-cytoplasm-blinking-1328@gregkh>
+Date: Wed, 02 Dec 2026 14:12:08 +0100
+Message-ID: <2026120208-kilogram-wad-1731@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x e8a71f284ba7eeddd9475bb0b65200e95428b497
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120207-cytoplasm-blinking-1328@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120208-kilogram-wad-1731@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
