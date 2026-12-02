@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221584;
-	b=c+79qLKrvsUMuyCjdmHox2asiY9nGlRqj3PqaWGXC2Cy917YL6CWLVXQZneFVh5Ho5Ph
-	 GqMO42XcELyblyfQYH/fufRHJDeNEkznywb3TJp/Y+xXatyd7UNem1tGmc9Lb04koQMHp
-	 gVzjYqMxIHtWbY7XuNDWene7lKLlSzv9ryK8EjF1n82vs2n37mikerFa0b9TzFAKrOYvv
-	 RiB2JFwywIUjsf3Vy+tzHMqjfhVcTg8RBa/Y5YM9rZ9hlkj44UOb3TyeKE3VyIgz1DFT/
-	 CXRHESZP3Ly3y33ho5CJkTc7XjTdM1b6Sx6611mU/92L8L2+KSomfvxfzJHm8pB/9bw==
+	t=1796221587;
+	b=DQhn4Md+XQzbEhnkh1dKr4v9JUl9sGSkMrAc5B+4LoRaFv25Yl43ELucbvnxQNspE3g6
+	 g8xjwWKHhWcQgqMj6OT4nvXeLVJEReB21PtQ4jzHo/DD3jAytoonHkDo2rKEhjO5P6yv5
+	 qf8MZlrd25ttkfTzIphVhZdWfxfJOq2f2fl3o2M1XmNQ5ww/vd+JpADu1eoqW2nBDEAT3
+	 8MAKENLDWSSW6U/PR+jvyWwDcr6beA0PiAl+x7YAsLBSWo9rMvLQnqKWIiZ71pJ65TXHC
+	 SgaDfGyFjrR0W7X72IAwnl46CWtBOp5hgad2zI+2pvEdI7NNR6MBj039GPD6pOKL5+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221587;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=1q3HjePHEuqYtdAFrpdE4jbPEVvRq8J0dF2T96nuQ4g=;
-	b=OyKZxOYchGArz4i7AZ1vY04lyFgOZDLj/qN7GmOabQICtZPDoOtKlKzX7/y0VuOaVOuD
-	 b0dc1n82SSPdx8nrlNXecdx6nw1QHbf3UlNcV4u69dmdsmeeb1Y7UaIxNDDIeRCSuMtK5
-	 HBJy1wHWX5sXeFfpa4ZN5Q0qIDMQJWpyvBVYvehqAcu5rivYnrWA7mn21G2LDdPzPo5sw
-	 e/uPIaS3W3hvp5q6+dgZUGwEVqmcgWvXZpyul/5CNptXHgKfTL5Fhwis4cR2q1lEyrqeA
-	 3YzbOKwt/m9sMO3PEg7BbMjXKn3o+mvAIpFbcHLG2MCwD6rS5kcGIiSHICXw938u0pA==
+	bh=TyF4+kHbW5v4O5IWZ9d22jVPo7srXcH4i3Z9SzF19To=;
+	b=JGJKpzpGdS/M4uO9OVuefhLZZtpMmj6nhBtYCsVrodbBPXcHoIbmfcgj+HygCY2TUgBs
+	 XfFWYjSVrGJpoIcfgyL2UB3VyZzEy3ot+VzK/VvFS9foW/U6V9yoZvPYsZvsqz+thLXgF
+	 h6o40DgHpPn4P0O0JVbOk942NidXLgV9pvl+OnK4p1sKWbhodpVI0k9me8jxn0r/45k2Q
+	 MobQnJgqFbl5x7idVdl4j4+FFTasmLxSsV66B8rEe6BEnZ+flte8sTtaquY1jOaUBp4hG
+	 0+fujvcxcYEL0EoBrCyDEB39Ho+dzIh2lGbrm/tdq4tE/mdVBbm45h7WZ1vqZ7wViKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="VlkwV/wl";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CMKbvxFf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F2A2606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:26:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75A2606A323
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:26:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VlkwV/wl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 487491F0089A;
-	Wed,  2 Dec 2026 14:26:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CMKbvxFf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28711F0089A;
+	Wed,  2 Dec 2026 14:26:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221583;
-	bh=1q3HjePHEuqYtdAFrpdE4jbPEVvRq8J0dF2T96nuQ4g=;
+	s=korg; t=1796221587;
+	bh=TyF4+kHbW5v4O5IWZ9d22jVPo7srXcH4i3Z9SzF19To=;
 	h=Subject:To:Cc:From:Date;
-	b=VlkwV/wlXtudVWEEKnFZggfiS2taQ1bfMhpwkvIc79n+RCUTfPfkmfa8FF9pYUomL
-	 NBlL6a5hZIbEIQV/AcZLX+kX5DAklreRj3s1wvtOEQJ6/LT2JmiQzj04FGOhBXUQxP
-	 wNYdnNjuEp27k9NaTp3ZmKMB3pTcixg3ncxeQkCk=
-Subject: FAILED: patch "[PATCH] tracing/filters: Fix false success return in" failed to apply to 6.6-stable tree
+	b=CMKbvxFfXCxdyvmAnsOawQ49NRoCoPvHz3FbwcNH8t+qafnsJzjSkFfqpNdNY/Sio
+	 tpO6knkzNlxNkBdH8Q7/ilJAXlWx4rfoptyY/mAQc+U9m2IaSHfFpLOcgP9tOO2hL9
+	 uRO2YA69WJykOqYOg5skb6NXqMVI40rwJVDFSAq4=
+Subject: FAILED: patch "[PATCH] tracing/filters: Fix false success return in" failed to apply to 6.12-stable tree
 To: mhiramat@kernel.org,rostedt@goodmis.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 02 Dec 2026 14:56:58 +0100
-Message-ID: <2026120258-hedging-unplowed-3672@gregkh>
+Message-ID: <2026120258-absence-failing-c4f3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5d4eeee1697e63cc0010cf34910a72c0f4776e42
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120258-hedging-unplowed-3672@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120258-absence-failing-c4f3@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
