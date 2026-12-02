@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221392;
-	b=COwFDCXM3BV2l4CekDksUq8t8r9fyR2K/CVc5J1lyZtc0GmZTFQt96OWwV8xNN408c8L
-	 GkBe6mb9mW4SegBwQlzWtg5gpz/d/gWHuT6oI/naRk2pH4qfyPlre+0lGmLLj1ye4Lggf
-	 m/XDxCxVmxpssiQJIhkWr+J72E0TCWGxO1E5YhQzQ/YHGCA0J8F+FKzsKDIVVx9knSENS
-	 QM/FqIxWgxa9AueXZ02tf5gnbRr4IA6FoZSxS31QasGpeOpc++G89uUiNxYjq2GCzRsfL
-	 r7t8fsM+szfZtIbWBUK4lZpnEdf1Spxl0xNJCv7fql0cg/bruDEkZf9S6J8dV+MFMhA==
+	t=1796221395;
+	b=2Qw/PlTaYe46gntjGg5hbYYKhZFVBkvcKZQ7nqYScazmntNBHLLtQYsIw8CaNVhCBr/G
+	 mukG2a22nnSlADhmTjJl4i1UPOEBZJt6hNoUUOtsTz+rpxpX+67HOwhHdvhJq2d3TB++g
+	 hw2ZCm4igEV8fUA/Xr2p0dA7KPoK7HtTxzovucBBev2lXfLayiqcHtLPw2dkOUI6k5ukl
+	 mMkg3fqar2UT1MdCOJh5KcqmMTfE49Hk0N0KVVd+SO2LOhAtiJfc+zqhsANAMqy29aZQ3
+	 6Kwxs4diJRVFobDeMHN3UCXdTgdwKeSEhssOnN0Ihe4Pyb7OE+eRNitEpY02dGUSFIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221395;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=G7RMzHtbKsG3nZJ01qrxTCzo16xY4BOB+Yokm7WqKW8=;
-	b=jpGx0YoQyD7Hp3sgFqdwWGMGlnOW1QD4Rq22l6D34Lxgj6kr8SAiAAlqoRLPJQMiVN82
-	 k5LOXW1XA5FvM88fnmm33JCZ/D/JnhnES6DfVlJoIpWikSNev+ZJQ3461ZCEQQDTdbqgP
-	 3WLGbhP9YcTe2MsNONjMNaQntDNRrycsQbRshTCTrA9+ylVHEZHuSHRgiCsVrJahan6cY
-	 2e4tA4Zqqs2ApyasCduRIn+d+4Ri3wEeiH2QtBFcAjZrZig6ql8w/bDS4Cm01hXbwQkJh
-	 v7fndIR1l5CuYccgz37GSzLgEe5SCK3umqKWkMGYhV7mhJVZ7vXBR6FfsDeqzrfSQCA==
+	bh=4ugEunT9zld9CzetBPmGlDJp8DbReyM8L9xcCslNaYc=;
+	b=qVamLdH0wTy6HaRHiQAHsmNZmEzgxAbM0/5kNQg8gX269wBn+MJjYSgfm6WGhSejF2dt
+	 06/JWuIV1cNLzHy6/3dFjUmstdDKozLX5I18qIHYefqYQR2Ha7SwOlHMHYtNnkTaw/ePj
+	 B2vMa0xQUc6F1aCpAlHFDR0AMX1aM9wgIz/bHRfozBJaQkrbDzvGSQ43gZltHR7zUzPF5
+	 txQsQo1Jjx9cO9xoN6KrzcgZnjAY7JbILzHObNPgKn+Syk9wZx71orG5WfYBZIS9eN+F5
+	 1KeJTPbDbOMvvWeWm1qYeHn59GldgNiGw6dnmquZ7X0PMDp1gt6LhShMXLC3WiEhBoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KE1liD92;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xnjNkOQb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 385C7606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E235606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KE1liD92
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8211D1F00896;
-	Wed,  2 Dec 2026 14:23:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xnjNkOQb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CA281F000C1;
+	Wed,  2 Dec 2026 14:23:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221392;
-	bh=G7RMzHtbKsG3nZJ01qrxTCzo16xY4BOB+Yokm7WqKW8=;
+	s=korg; t=1796221395;
+	bh=4ugEunT9zld9CzetBPmGlDJp8DbReyM8L9xcCslNaYc=;
 	h=Subject:To:Cc:From:Date;
-	b=KE1liD92SrchOfxlTOuT3vRs0/UZ78uktlgSM7Bi5mVBtRlSBKGOCfA03ZN3pHWEX
-	 xLVEKzrxL+DYCDLZdz9zi/pNfWOUJGzYfnJ9qVFE+uVvgwR/dXxJcjh3GRNZE413Bv
-	 8K9NnW/W6sYevw7JNSToTB7GBmATwBa9bl7CzaR8=
-Subject: FAILED: patch "[PATCH] userfaultfd: clear uffd state in child PTEs if uffd is" failed to apply to 6.18-stable tree
+	b=xnjNkOQbG26U5Hyu8FiRJi+LEaCv3jrj3eX9VLa/kwoDLLuJYEe0HuGaRxlirUC8d
+	 rl6tQXbY/cW4TvSUjyI8mqmSYEZeM1emjNZszOmOhFu6hIlAGsCOGtEYw/NODkT7aL
+	 fYfY4TjunPYmgcJbiFgCJK7m0IBfHhG8p/QjZHPk=
+Subject: FAILED: patch "[PATCH] userfaultfd: clear uffd state in child PTEs if uffd is" failed to apply to 6.6-stable tree
 To: rppt@kernel.org,akpm@linux-foundation.org,azpijr@gmail.com,peterx@redhat.com,stable@vger.kernel.org,tz2294@columbia.edu
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:45:48 +0100
-Message-ID: <2026120248-disparity-emphases-d460@gregkh>
+Date: Wed, 02 Dec 2026 14:45:49 +0100
+Message-ID: <2026120249-hermit-kleenex-5fa8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 111894c595a078d8481db34f3355e8531990668e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120248-disparity-emphases-d460@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120249-hermit-kleenex-5fa8@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
