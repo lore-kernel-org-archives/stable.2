@@ -1,98 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229297;
-	b=Ez9gIk+a7UHxHhtG1wo0K1ctFhr5fEY7k0IhZV7Mipo4cs23ROdrK00QW+yXeYwV+gM0
-	 WN3R4bG8PG/Vr2Olniu5Xr0EUcU/6s8cNl4nq2WaNcq2kR2mGjNvWWoAun5YjqZjPzqmD
-	 ++on97NOsNR/9RAH0Vs3mH820XUTNoAG+BRloYX8BUP/LSukMxr6r5bUJ1DSotvxVIYUc
-	 EpDbZvXV807m1oqQCJq7IfvtWctWW4KUu1qs/lMI7lRGwLnLzdtEvE7ailtU+rnZYhQye
-	 a+66ZJWG0Ma6/F+r5/jp1ynD4CwkyPeyFHxEh85s+HMfXosYQUzIzNSup/zoblXo35A==
+	t=1796229298;
+	b=cQvmQzSZmxg7QuMJR5E4uAQH7vuh0SuLHk9Yve+wZuwWVY2zI7aD2svQhcEnXNv+UlFT
+	 5hmdWjY9KBBmjU8HC6rPoSuw0bmun2+PrpAeVBtu1yk4g3Z86y0QuCfSLFiWnhKEs6KOk
+	 FsaqO8CyYqykIhvztk9mgH3Y0k0S3knXzJ/Vz2nL64lSENdgf+0bRs7i2X1kOnHSZKjTr
+	 0O0so04JuF+LG+d6qGIi7h1bRnGZUo11HUwyDBthQcTFMU0lV1KEP9vgNMUvnewfR6ZyO
+	 Vu60gGGRY6N4LitA0JDRjBYOTygHtaAZNDux6Cu1HtHps5CBwRyp0u3yQae8vYtEMIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229297;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MCslCcYXS624EIlYPleShi3LEPIu5A24uMvuCKnSpfc=;
-	b=PfHkV+qCUpGQTiSp3kpnsEHSIkI3ImGRpgAYLti99kb7reMyz521OKTQJ5RNQPRu0QjL
-	 PQD0+PhyBKDar9r6AQbNb/G+BRob4SrOAl5Iwv20KtOageXC7vSyGBifdhDelJtWACVRe
-	 4Md6EKA9invWQldWkB9w/4j9c1Qel7sCHIhTYFmxPK9qBLyGCgDhJ+zi+ernY9kIp5O3r
-	 /9BKiu7QLqjf3j6oAoPPHTeFEXNRyu/IbfVgcd88cTUU7rv6iRKUFU49v8w7h1PLYt62D
-	 Yarj0zRUQsNAv9YiTxGgAIp9kovOQORNRzvIJpkaSm+Z31l5C4ls1c8fxnPJ9BqIW2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229298;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=fjoBev+Gb+7KjTSF8kRI2jI+r1P55XrVQnOE8UH1804=;
+	b=GFPRLWmk/n7+vVuyQIQ41i1yWsNDMPKXHhdsU3ewOIvUqvkN2X4w0us+/JuMXCvW65/x
+	 m7rei4NsNkB8ZZpqD7EHS67yHtWwUAfCjoJoFpqm6hol/6pWAlS+8trIAyvjvk+z0GqfC
+	 b+lryXamU/irofpgeG43+JQdxqGxSGW8m/N6I15Uh91/EAF0WD0XbFtNapXQk++ezrTIF
+	 A3QKRI/KiNwicz2XT6nfjLPTAUz7vDjHdDCTvejSbGHVK4ZmbACKgQ9+Uc68pwCv7185b
+	 Xv8v40IAeaTNqSSWY5tAgn8xMtNnC5lw1cBrqxcD2/GeZst9DPNK5eEZTmZrTpy4bkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yjs1O2hT;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CIm/ldpQ";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56A5606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:34:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D56A5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37A4E606A32A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:34:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yjs1O2hT
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-491971ac844so11583669f8f.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 08:34:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796229295; x=1796834095; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MCslCcYXS624EIlYPleShi3LEPIu5A24uMvuCKnSpfc=;
-        b=Yjs1O2hT3oDDoLRQRMXO02Lq2YQa2m9g/cpJ00heEibiMvuHY8dt651hOYUVFvxcV/
-         TWOXdr+8NX4ctRrK6+pPx/ufz+RBGdBepgxmx3UEjep141VJXgd3UgwHf7nTKuN97JE0
-         VvlAduCQwOeUuvkkxde0a9Z4FmdU8Bk+RSnX6h8rLw+br23D59GPimWqCAru/YinDUo9
-         5rgTBSayyPRqAGx6hFRbE0QAYW/LEYokvvprOveVTJbjY2V5eYAqN0BuiqgPXrIHkKng
-         12/lurh0DRwuTxqvbiTXEtznUmqndk71F27EZR/9df8ijHtJkKSrbmrXWf45k3DxcBAP
-         65Wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229295; x=1796834095;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MCslCcYXS624EIlYPleShi3LEPIu5A24uMvuCKnSpfc=;
-        b=nQz0dQd0LyOYcnXHLNnlPne4kh9uwoFaUobuC3Y12yFKYlXJcrmzFxUrP9nD7sxPaz
-         vA0hJFlzY+i8HnS5kJJDP9V0UPtT56xcJlFpF9gl4afMnfNCz3eVOZEXXZTJzLE0/rxj
-         CGjnPiik3pDluyKUGL0N8HzRG2odGg55z1gPc8Mc1IjxupVcgld3HrtLlDAfO7aqP+9U
-         O9cyDktb/PyQDNFOBV4yllJBLd+z35Oaa87uXocVg7u7bWSwJEKagvP49V5lbTMV8PJt
-         bKOlTCjyGUhPasLfwNb+beuaSQE1wa0hmxyekJ3U9hIAWZhHbAj+apCacBj3EIJ0AGtF
-         AbDg==
-X-Forwarded-Encrypted: i=1; AL+hErFG8M8cLORcpQ0oltOmXcXD8hxz/Ui+Ell3qSUwFSyb7/ChOgAgZAYHP/Sw/sHLTTVb1J8OyTo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UoCe1Ygdn9iIVZw2GNQvcM/RauvcZ4IY3OzSgeqbLigqfku6l
-	WRGskCfysx9ouTd0WTkcMUFoI3IfUvZh67jLyijGRatZJyqhqdNLQIo3Rs0T9A==
-X-Gm-Gg: AZFdTZdHoE3jA+FC/kL7YtsKaj/R0MzCIGjhmX0sCDUKRLGe0jfBXECmHnj9Vg8qVaY
-	5Ds/lyqjiw3xvOG//pWFiXesdar24qenp3zPUAuSFHr93tYKDlXrljxxJtkamlADYUdJrPwnwpR
-	Xyok4Q76jOsPQOys2+BeIv6zpkEaHJTp5DLnLXUkAzuy2QkxEpOWGF1Iawatptlx7WGqtOBYe5X
-	FFZaP1N1HKksyCgwBGkj16TV87WxTNB0gUXBfaMEhDQt0sFzpNjxznett/VufNtRXYIWuOBXuRH
-	SyIIfVY2wHeAgrs6m3Pa3hdxmoVTpZbVrDTmKGw9xFyALFumf4iF4APYK1IYVSc5b6GZ6AQAFci
-	IEvube0ymiNOTfkNaVTMj8bHOjALX+R8EtvDG1Kl8WvIQ/DVTt8scHmhFOav7xMKTkDwYHGmf3L
-	2hYuRhLIxLKgJHwfYR/MgM/ky/zyb+zVrVgr5ztDYxpMiE3AgQHcs8+LMkgrjrsGOGMMaKEP+gc
-	oO9MNSsX0QcaEMkUikn8WNtPSCmvi7jp0veQ3bORV13irAQ2kkpLowH37Tmh8gh0UnzUz94eB6C
-	HhTMfWXXfoErOGAkZIvFGj7jWq/2lFwzP+8R2Uwblj3lfdhh2Mrc6z6imIowpKnSNeQIn2eqkBt
-	uw6fWf7Jk
-X-Received: by 2002:a05:6000:2dc7:b0:4a5:bb9f:9c3c with SMTP id ffacd0b85a97d-4abb4c7ac0dmr91356329f8f.53.1796229295114;
-        Wed, 02 Dec 2026 08:34:55 -0800 (PST)
-Received: from PC-2635.irisgmbh.local (i577B6E91.versanet.de. [87.123.110.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ad644140b5sm74460383f8f.17.2026.12.02.08.34.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 08:34:54 -0800 (PST)
-From: Michael Glembotzki <m.glembo@gmail.com>
-X-Google-Original-From: Michael Glembotzki <Michael.Glembotzki@iris-sensing.com>
-To: linux-serial@vger.kernel.org
-Cc: gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	s.hauer@pengutronix.de,
-	stable@vger.kernel.org,
-	Michael Glembotzki <Michael.Glembotzki@iris-sensing.com>
-Subject: [PATCH v2] serial: imx: disable TX interrupts when already stopped
-Date: Wed,  2 Dec 2026 17:34:25 +0100
-Message-ID: <20261202163424.698658-2-Michael.Glembotzki@iris-sensing.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202111526.664966-2-Michael.Glembotzki@iris-sensing.com>
-References: <20261202111526.664966-2-Michael.Glembotzki@iris-sensing.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CIm/ldpQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147F91F00897;
+	Wed,  2 Dec 2026 16:34:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796229297;
+	bh=fjoBev+Gb+7KjTSF8kRI2jI+r1P55XrVQnOE8UH1804=;
+	h=Subject:To:Cc:From:Date;
+	b=CIm/ldpQpnQjB3ujRI4NLXFo0fJ6Y4OxWDW4QfFkN0eXdE5aJc+gs+MS9xwkEYwwe
+	 EnR4tSyH8FgDSdODjZiONxPrh5cZWIJzXPQ+h1hLESv1yLtt5O3xTOSKAoaMcmAQpV
+	 izOo/FacT9oiUqkNrGGrVD8Fl8dUvDOGJIUePoj4=
+Subject: FAILED: patch "[PATCH] net: stmmac: drop the rest of the frame when napi_build_skb()" failed to apply to 6.12-stable tree
+To: aiyengar1990@gmail.com,kuba@kernel.org,maxime.chevallier@bootlin.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 02 Dec 2026 17:07:13 +0100
+Message-ID: <2026120213-cherub-disarm-03b0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,64 +51,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-On i.MX8MP, watchdog diagnostics captured repeated UART TX-ready
-interrupts with tx_state OFF, an empty transmit buffer and no pending
-x_char. The normal transmit handler calls imx_uart_stop_tx(), but that
-function returns early when the state is OFF without clearing
-UCR1_TRDYEN or UCR4_TCEN. A still-enabled TX interrupt can starve the CPU
-and prevent the watchdog from being serviced.
 
-Clear both TX interrupt enable bits before returning from the OFF branch
-of imx_uart_stop_tx(). This also handles stopped transmission with data
-still queued, a buffer drained by the transmit handler, and platforms
-using a separate TX interrupt handler. Keep the existing DMA and RS485
-handling for other TX states unchanged.
+The patch below does not apply to the 6.12-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-UART and RX remain enabled. Subsequent transmission can enable TX
-interrupts again through the normal start path.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-The origin of the inconsistent state is not yet known. This change
-addresses the observed interrupt loop, not the initial state mismatch.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git checkout FETCH_HEAD
+git cherry-pick -x ece404eac250fc4be7aa4cec82e8c248cca83c28
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120213-cherub-disarm-03b0@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
-Fixes: cb1a60923609 ("serial: imx: implement rts delaying for rs485")
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From ece404eac250fc4be7aa4cec82e8c248cca83c28 Mon Sep 17 00:00:00 2001
+From: Arun Iyengar <aiyengar1990@gmail.com>
+Date: Fri, 13 Nov 2026 17:13:40 +0000
+Subject: [PATCH] net: stmmac: drop the rest of the frame when napi_build_skb()
+ fails
+
+If napi_build_skb() fails on the first buffer of a frame that spans
+several descriptors, stmmac_rx() drops that buffer but goes on with the
+next descriptor of the same frame as if a new frame started there. The
+rest of the frame is then passed up the stack as a frame of its own. A
+frame spans several descriptors when it does not fit in the RX buffers
+of one descriptor.
+
+Mark the frame as errored instead, so that its remaining descriptors are
+discarded like those of a frame with a receive error. The frame is
+counted once in rx_dropped and once against the NAPI budget.
+
+Found while working on the sun8i EMAC jumbo frame series, where frames
+over 2032 bytes span several descriptors. Tested on an Orange Pi Zero2
+(dwmac-sun8i, MTU 4070), w/ jumbo series and error injection.
+
+Fixes: ec222003bd94 ("net: stmmac: Prepare to add Split Header support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Michael Glembotzki <Michael.Glembotzki@iris-sensing.com>
----
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Link: https://patch.msgid.link/20261113-stmmac-rx-skb-fail-v1-1-fcaae89f2d2c@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 
-Runtime-tested on i.MX8MP hardware with an NXP-based Linux 6.6.161
-kernel. Mainline has not been runtime-tested.
-
-Changes in v2:
-- Disable TRDYEN and TCEN in the OFF branch of imx_uart_stop_tx()
-  instead of handling only an empty buffer in the combined IRQ handler.
-- Add the Fixes tag for the commit introducing the early return.
-
-v1: https://lore.kernel.org/linux-serial/20261202111526.664966-2-Michael.Glembotzki@iris-sensing.com/
-
- drivers/tty/serial/imx.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/tty/serial/imx.c b/drivers/tty/serial/imx.c
---- a/drivers/tty/serial/imx.c
-+++ b/drivers/tty/serial/imx.c
-@@ -415,8 +415,15 @@ static void imx_uart_stop_tx(struct uart_port *port)
- 	struct imx_port *sport = to_imx_port(port);
- 	u32 ucr1, ucr4, usr2;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index ee63f5ecf570..9a9c44aab2e4 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -6045,7 +6045,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 							 buf->page);
+ 				buf->page = NULL;
+ 				rx_dropped++;
+-				count++;
++				error = 1;
+ 				goto drain_data;
+ 			}
  
--	if (sport->tx_state == OFF)
-+	if (sport->tx_state == OFF) {
-+		/* Disable stale TX interrupts even when already stopped. */
-+		ucr1 = imx_uart_readl(sport, UCR1);
-+		imx_uart_writel(sport, ucr1 & ~UCR1_TRDYEN, UCR1);
-+
-+		ucr4 = imx_uart_readl(sport, UCR4);
-+		imx_uart_writel(sport, ucr4 & ~UCR4_TCEN, UCR4);
- 		return;
-+	}
+@@ -6081,7 +6081,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 		if (likely(status & rx_not_ls))
+ 			goto read_again;
+ 		if (!skb)
+-			continue;
++			goto next;
  
- 	/*
- 	 * We are maybe in the SMP context, so if the DMA TX thread is running
--- 
-2.56.1
+ 		/* Got entire packet into SKB. Finish it. */
+ 
+
