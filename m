@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218600;
-	b=eI0bVZja/eG1n7LFfA/Oq3ywhT/XFit20dyDW8zXffxRX34HxLE5k4buMeUY7vPT1RKp
-	 LwZ14NDG02I4dOKH6feNWnxL0Cnm2Hnoz/gQ3TO7FK2QnATEbJou6Uvyq8VnONZCEnUpj
-	 /+cv/a9dz9qsCRcAbcJ7C1faDd2Jsea9xstSG2jWVOVnpKrm4VxLxsx25vMC2gFW2vEgn
-	 g6WNuECIsJ9CbxcRFgqWMfL+xNDwjwprrd7XESndt0atx+hFE1F3qVkr9S9E60WokVEV2
-	 bP9UnDEuuHbe0DV0uTxfWIGTHpLEqPTrB/+BVJLZRfKp0KVxWrSVxehx7P5VQQhQ6mg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218600;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=cDrY9RrD7l+aoZCUYJRwDoviHR8zfgBTJfRp4mKnrwo=;
-	b=b8ZPz8buMoBfVDqXkom9O9HfGlOEuLgWrkV0+tjSQT5QR7QzCsCL8x5LlEQHnc5tem91
-	 yVZqk8kPzaKF2SaXMJsyl6AE3lb97Xrcf5tRPIAfTB7GS8KuLcprJH3DO5BLcOf510fp1
-	 DvE2ClCq/VuFeIhpXVw3srGwnKH2/fnF9e+EmN9X8Nncrz4pwaqLojeUeZJv17nuhuaHF
-	 E7L6YG7i22GtzfdReenZZb6/WTzz0QDfHtFuS2MLLp/tcf6aAjSAhXwB4DWpWDcHhIz+Q
-	 VQjAkcl6VJEvVGrXWKXerYO9xLIxDasrC8B+VrxO0b48AaPtAPjVZCT4uwBEGQO6y+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=readmodwrite.com;
-	spf=none smtp.mailfrom=readmodwrite.com;
-	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=d65WfUaw;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.88
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796219219;
+	b=tXBQMusRguIqPiJ1pKWd1sS9GrHH4scZdyBOC5g7ZbUnMNZb/TwQyZDq87FCDmlCN1ym
+	 BHNGj2l190MV6r00tAF70ulAnWDL7FQuuB7ZagSF+X0idiZgMVzzTxSQxF6WVfidp1qsm
+	 gz3dUKoxmAlv3baXAEUYOGMW8MmZ56jfG8+W8iWxDI9ejV2Bu/NGfg4KzwrSnj/028ylE
+	 l/AMmQzs/KGgDZe5ybqvc6H4NRz/udeCnJ34ynOB2YlsTuaOJ5c4YunNQrEIc3NTscYKo
+	 ZRK1J7Ij4lSLiYi/k3hiwNd2V1t/vkNa8Dqi4xd695LOYUAtNxHwDz1OAtyObqcbBcQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219219;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Ltm+w93SmNu7yZGBrmZaoGzGOUHOJFJH86HVZRIeK2o=;
+	b=qai8Oeo8rewvCqoKQjJJR8WjS+iV2pUSWlNJzVPqiikXoJTZXhbsxlsyWTShUxYrCvKH
+	 SN951JImTX6UodORXvIx3vS5uqGkr2Vn6Pysc/q6kgysqznY45Ima/BU2FPADVwi2CjbO
+	 TxdRy7m9Lu15VcwRF/4YpFWwABovnCICPgbP5nAUtk7mZ8VsW6RcFEoNHzOMJDhhEmGOA
+	 F2SMcerTC4CEkdY9i2msdZ1aro7kyXh7J5JflerTS1V5vyefck5DWZxoQEFCt8e2kR+cb
+	 b7M25lc3m7y4FOgrGkV3BN0rUyRxcbxQsg2oxo7IaVCtJB1N32DaJIzXwxyEKs1TyKQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=valinux.co.jp;
+	spf=pass smtp.mailfrom=valinux.co.jp;
+	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=CfjwNA2I;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.74.88
+Received: from OS0P286CU010.outbound.protection.outlook.com (mail-japanwestazon11021088.outbound.protection.outlook.com [40.107.74.88])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A9D606A330
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 13:36:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45A9D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=readmodwrite.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=readmodwrite.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA22606A31A;
+	Wed,  2 Dec 2026 13:46:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAA22606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=d65WfUaw
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c51d158acc6so870272166b.0
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 05:36:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1796218599; x=1796823399; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cDrY9RrD7l+aoZCUYJRwDoviHR8zfgBTJfRp4mKnrwo=;
-        b=d65WfUaw5SZTqPSHgCA0B9qAszv1ZLMCbxy82GVouKyF+hebXfhCPdzvM+GmTnSRrG
-         9Noke1Y5m2SA1LUMaFeWcCuFnWPuDOKZ8HojaKXWiLteWuNDe+n5Yvkb+XtgB3ORMqIB
-         qb5kV03RypPfyBXlz2ZTDcVymjLsVkJnfZlbzXg9reJL5Ld98fwRmnMmLeIFMywsNSmT
-         STmPthIAfIXd2WY0E7PKNKM8jiZIVFXl8BFgJ7M886JP2NzInqqZP/Gz7hrfc+b8E7G+
-         3UOCqgrYyjpLfjmqUD4HZFUiNg/IKRiCeXQAAGnl1bgjQM5znUAWrnIIvmc/Hm8K2Wdx
-         28NQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796218599; x=1796823399;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cDrY9RrD7l+aoZCUYJRwDoviHR8zfgBTJfRp4mKnrwo=;
-        b=o/SZIQGlkF/9JJ2RurwbdP+dQ+jbWr0MINUCqoVq4gheXKzfGmdy2ZozP3xr6jaTEg
-         g3UBskmFnGZT4RkH9umq6EQmmw4I+8ZyBciPgEbt/pzKbkKxF9CSSnHZIbjZ4xY2mZJi
-         hLNOYrhRIkvQRnzwcUnWVjlq8/ZWZMHN3TskwSMpjozVnvPoj49vhx2D3DzLbSRwWzVE
-         yjDHbd4BM0MddDRGhv1nRCfJ1BA8IWr4B7OQwtCXKQ0LwdmXwOmLwCL+r4Zrvgb5ZPEf
-         dN9is1aRf2/5TcQTAghfsiCHSYeXcXozhBrUTdkZ+b84qCkW5fXRuxyvIhwDMzGgJQDU
-         sgAQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCYUHKVytx3ZBNVGYzgUI1Urkg8p2D7S7GKa+n3okmcCutEAPOh9Djb2dK9I2lokZHih22XNA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8XyfpUVduqGU5R9ZbJWt3V31nm9tlDDrHQvHsM2Z15s8k+HZmK
-	A8QvRR6ZN+D2rkb9vSm0lJyKVZPRHWVJNi5KiuXb8UofSi4YpsKrDwds5mNH/6+huIA=
-X-Gm-Gg: AZFdTZeuXhlMbZKaPvh5qNwMZPY2wbsYSuX/SZEmDfFgmznUYdJVEzOxgQJ0sQfEOp3
-	DtKpFdj8aJipCXR0EeU0csPmyTexBJSf1mM+S92mgh7aWDIIeTYG8NTFpLdou3Nqia2ogIabnth
-	vfjPMUK7g8LD16muEmIlbUuzsobxYehQk/VNpeg9n9Wet56m1IoxMvaQdPcll7UE7Vh83t75iWr
-	1FG2oRIANqA0nS5z4xjhtHCRd0CIYmViXXB7uY7IQONs3gQcm5+JwVdRv3v4kH39nPoiWyYBUsA
-	bLPT3YfH0zCBHd3x4oWuWWmkBIzyeD+7KzD1tgPWPK/ie8Oa88dCCSvXBSAtTVUqWUFMz8+sEHS
-	dvjRxqyoBEdgzOF8wAamyRvCoS8Op60NOqslffq7pq8m5CEos/wEm2ieiSdBxxA3xB8/Zshq3xT
-	1Z+vFt9n8eQPMZuJrvdbC1l0Sb4v8fT0BL1y9cjNGMa8m6SDggXSoLGyopM5p1vm2fgpDvduVTN
-	5SrcMxKPMskqSI8/fLYoXXo22rZ1GxsGwkUFc3T3gXEWCSN7FjjskpZXq3pZ+t+tCNccGxMayD7
-	NOln/+b9anJbpg==
-X-Received: by 2002:a17:906:29db:b0:c4c:eb16:4014 with SMTP id a640c23a62f3a-c513a3a0107mr2978018066b.1.1796218598521;
-        Wed, 02 Dec 2026 05:36:38 -0800 (PST)
-Received: from localhost ([2a09:bac6:37a8:3a1e::5ca:24])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8d0dbsm1357033266b.31.2026.12.02.05.36.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:36:37 -0800 (PST)
-Date: Wed, 2 Dec 2026 13:36:36 +0000
-From: Matt Fleming <matt@readmodwrite.com>
-To: choiniere.vincent@hydroquebec.com
-Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>, intel-wired-lan@lists.osuosl.org, 
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Michal Kubiak <michal.kubiak@intel.com>, 
-	Wojciech Drewek <wojciech.drewek@intel.com>, Mateusz Polchlopek <mateusz.polchlopek@intel.com>, 
-	Paul Menzel <pmenzel@molgen.mpg.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, kernel-team@cloudflare.com
-Subject: Re: [PATCH net v4] ice: fix Tx hang dump using stale tx_buf[0].skb
-Message-ID: <awg6SPDYG8JmfzHT@matt-Precision-5490>
-References: <20261112-ice-tx-hang-dump-v4-1-9125f687669b@hydroquebec.com>
+	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=CfjwNA2I
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=g6CPdazx/TO3Fs4nz0+pGUT4cq4vkhMEPqGLv1VDyuytpzhf4rOLyTXBVfMFuL2L3T6iyEZIAQ3wAsoL1WVOwfSdwfhkVtlDQkklgpttNtQToBsxGEAhEx10u8U5zBpZeQ+xAavDJ1mCZQ0EI5jsPz335CB9VRmbVrB7O/SVBO2I8dXsS88ZmKfLFAZ5Hzv9OoajwcoD/MQ0AtrJ5mAfc2oVBfZiEdRsAUyziI0h/qGBAy0KSr3SSqORirEwYfSgucIh7eruO6bljp4pscDyxfKw1IZEi4tkID0CNKZFcBcpUuqsApYPMLx1uvJxNKzNKtsug1wrruRraPxb00D9Og==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Ltm+w93SmNu7yZGBrmZaoGzGOUHOJFJH86HVZRIeK2o=;
+ b=Pjhrk6CafFJbRHVS5NGb5imWIlFVZZ1DRGpaqlDplwVxXTw1CMg6cS0SLbT1+u+jFos+LCOo+Mrsx+b9bIkHxS3owAkLvLRsHKr1yH0LAU51B6vKxbdsXgde9KwQAM5QmXNU8RNBtLT3Qi6la9lGYJD2EzwFaUYLPufUl9JNIvwIqr0WEM7awL4RnAi2D3yiAIX2aBOV6gbnv2IuUy5JzjIFFALcjF3KuQkhltxOvB9nOuF7RZcYqA54caPDO7j+/TQfNQzEaY8eKkGR8Tq5ZYGhy/OhmWoUv/RZ7IidO0htP3mvLTD3sDx3R3ccguQD+/5X91KYbMEmKyLWlr4qgw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
+ header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Ltm+w93SmNu7yZGBrmZaoGzGOUHOJFJH86HVZRIeK2o=;
+ b=CfjwNA2INePgtt1J78jQC5SoXyVCqGsEgjUO0BB1rtzGWniE+Vax7GUXehMWRF2ekqLkrx5nsmWU8EbYavWYjPswT5IHXYREo0nUcDjWp/B+lpA3dDq2emptxqR6lBptgzIgYC1TDEYhxvg3k45IbWGpflh1aJcg7xxrSwhfWOk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=valinux.co.jp;
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
+ by OS9P286MB4285.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:2c6::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 13:46:54 +0000
+Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ ([fe80::cce5:2aa8:53f9:dba9%5]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 13:46:54 +0000
+Date: Wed, 2 Dec 2026 22:46:53 +0900
+From: Koichiro Den <den@valinux.co.jp>
+To: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Cc: linux-pci@vger.kernel.org, stable@vger.kernel.org, 
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Magnus Damm <magnus.damm@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH] PCI: rcar-gen4: Configure bifurcation only on R-Car Gen4
+ SoC PCIe controller
+Message-ID: <aw_BNk1g8aa1qmPS@z790sl>
+References: <20261202030253.135982-1-marek.vasut+renesas@mailbox.org>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202030253.135982-1-marek.vasut+renesas@mailbox.org>
+X-ClientProxiedBy: TYCP301CA0044.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:400:380::6) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:325::11)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,75 +101,156 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261112-ice-tx-hang-dump-v4-1-9125f687669b@hydroquebec.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|OS9P286MB4285:EE_
+X-MS-Office365-Filtering-Correlation-Id: 51657b63-c090-4e3a-1ab0-08df507ab9ea
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|376014|7416014|10067099003|56012099006|261028144727099003|261102123227099003|261022115727099003|261022105027099003|261021123027099003|261021121427099003|261026121527099003|261026140227099003|261009223027099003|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info:
+	myu/FFKBBTKoLUSTP/8KujUWC7u4jesb37uq3Le3eF0gDGD/UMtEOsB1Yq/TEky2zDktCGE5+sJnH2+2gXuABRFU7MmBh60U425SE+BEJTJXZvzzM/c78S3wR5xcGrM8XhchQQlUk0tBE/pznlb76ExwrKvmoQmJ+p1JpS4zlf9XHwgw4xiVgFza0L/f6HSSLgUb0zhxawPIZynwjqoYJDsl4H5tfT0x+7ry44p0mxsI4y6lUGoq0cHIhRSqSoek6W6cCMUfm2pFupGZCv+3KVZiaSX6i+SLfBLm3UejshZwefrH1U/KR+gKC72yTyRJXnwL7Dj+XIAl5dUY4UnEH30fOhg3lw4I3Figuu2/eBNZ0WvPoNuyCc9Ff5bRneYmp+yiZg6ziHpbFOUYa78otogzhZqWxK5gEzO7kY7e6PzQ5WHPYkEX61VzDj0DDqmlPKjfr7saMWQ/3JFJBIkhoHrpjhCXHaFz4rfbrSFoIlhL7ApinfkJAYReLXyDzU9mIV0NDW6lUNRIMul6S1IsElXAyzotSaayMWSgJzzWVO4Rrv+X6fsVHnzI2jtzolru+7INDqbDwCQkTnFawvXJVbUawkesy8PAvs870+tDx7G/wkhrkG3Fsqq7bl0rd2v6Qd9z79leMpcbuiKjAbEm/nl3BO7zCoDDDq9XJb+KivQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(7416014)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261022115727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261009223027099003)(18002099003)(22082099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?N2Fza01JT2I0OStiTXRsRGp6Q3h4ZGxVbjVWdkx4SUpwOWZYc2xwbG9SWGxw?=
+ =?utf-8?B?T3VwUFJSZkdsYmxzT3AyVDBGaHhvZkk4K2FyNVVuZXphTEVESGFZd0JmNDNB?=
+ =?utf-8?B?NUQ1cXhRNHQ5OE4vNUsrc0d1Q2thM2oyc0p6UTlLbHpFWlFENWJlM3RMT2ND?=
+ =?utf-8?B?U0IrUVhIdmNEdWJ3dENYSHRHL3pDK0Q0UmZwZVhIbnFnYlc5VHZxeGgwN21u?=
+ =?utf-8?B?MFFNMkZzMDZkalhMczFXemlZYXE5b0pLVk1HRVJkaGp3QVZUbXlET1pndjJh?=
+ =?utf-8?B?Qnp6Q0xTbmZ0Um1VYmhpWnVaYnNkZ1Y4c3VrVzEvZmpkTHlUK1B3REJRU3d3?=
+ =?utf-8?B?SUZIYWJKeGw2aVBoQmpXN0NROTRqcWhYTklEbG1HTzVLVTJJR21FVGE1S3hN?=
+ =?utf-8?B?ZWFjOTJsRDFkbWNrV1MyL0pzMjQ4N25wdEFNbG9tQ3BybUlyZ2UvZCthRUdD?=
+ =?utf-8?B?Wnh1M21ZR2c3Q2U2WTlrWXlZa3oxREJoSjBuYmg0NDhpajFSd2dOb05Ib3F2?=
+ =?utf-8?B?djFUTk93dldkUjNUc251SDJML09ZTTVhcVFDLzRFOXNwTVVTWHhRdDVDbnVK?=
+ =?utf-8?B?a0ZNNHN1ellkcHZaeTlPbVA0amZvc3VFSXREMjVCU0tqd0Y2eUw1QjlMQmdu?=
+ =?utf-8?B?b05iZktuMEZvSEI5NCtLWi94ZHZMQmZoM0RENFhGWWw1T21vQ25wZ0VWVjhr?=
+ =?utf-8?B?Y0tmQWIxMDQxdHRmU29lN0xPQTRJRml4UHJFMWJsYXZhdWZRUzBnSmtwNnlz?=
+ =?utf-8?B?bngwcGhkdWhmN3BmTG9vaXhGclNpL0R2bEExY21DdjZPRjV4Vkd4VUR5SEFZ?=
+ =?utf-8?B?L1ZoT2FJY3RzckxEc0J0RHZJZUVwYU85WDFIYXdYMlpDT3BpcUtnTDhHdXhr?=
+ =?utf-8?B?UXdKalZvQ0JMSXo2SVpTV0hWdytjOTZLaGg5bzc5VkdIM3Nqdk51cVdWUzRm?=
+ =?utf-8?B?MVhjM2gzNHNaOG1GL1ladVRZN2JTVytnQU1NbGtST0FnS3I1bHlTbkxFODBy?=
+ =?utf-8?B?QVhIYU95VExrNFdoMkJWdGlEaFZtdlRKRGRjWXNiMlh0R002b1JzTFdYMzYw?=
+ =?utf-8?B?Y0tDYUtFY0VCSFdwOUdva0xlNVZ0ekpqK3JPeElySWFJSzdyaFhKcTRyc0lJ?=
+ =?utf-8?B?UHdiSVc2MGhiQjUwVmpQcmJyRkJ5MW91RVdUdVBYRWFQak4xaWFaZ1BhUUoz?=
+ =?utf-8?B?bUdYUWYyU0p6NEwzL2VTQ2YyZHczVjl2ckJoUVZTTzJ4WnltRHpvZVZIeC9O?=
+ =?utf-8?B?a1lFTXhMSVUzbGJkUHdCUHlXVjVPLzN0K0xPQzdyekRqZmhiNmNOZlRPeXZH?=
+ =?utf-8?B?WGdOb2d0MG5jZXY4a3RFbUJjQUM3Y3JVZFh2d0dPbEZHZzZuQkE1REExek1I?=
+ =?utf-8?B?YUlEbVdxZHUrNkVHMnFYTGZwMGxmczhGeWpHaDd0Q055SUJ2bzIreEt3UEw0?=
+ =?utf-8?B?WFMzU2lxS2ZKWWNVVE9qQ1dZckVyQUlHQXdZNkgwSXlWQkhueXpudU9IdlVl?=
+ =?utf-8?B?Yytlakh1ZGE2R21QdDdTdTRXTFYrVUwrVXgwbFJNUHU1WUQzb1BLQ3RnSjN0?=
+ =?utf-8?B?Z1k1bmltMXNpSEhaUWdYa0IvR1hCSkl3eGN4UDZUb21tNFdFZXMxcFlWTnJa?=
+ =?utf-8?B?cmxHelBHbzhHdjhORENOelhoZVMzcDVFVnJnVnZxMUZRR3EvenM3djNMd3NZ?=
+ =?utf-8?B?aU1PQTV2NnJuaG5ycDlTZTcyOVpLbk9HdUY3NDVsS0dIOXB3RXRocFprYXVG?=
+ =?utf-8?B?K0FGbTFqSjMxRmZuRFVkOURtSkgrYy9CWTNGbjNaSkRVQmJRdkMyREkycTgr?=
+ =?utf-8?B?OEJpMkZFZlI1OTlNRlU4cUNmYjRQVC8xMUpscnhZMGNoOHF3a1VzRmpCdWNN?=
+ =?utf-8?B?RmI4a25ZaG5CZ0dkMHlWM2F6OWxiSlNieTdSWnlEYVdRZ0ZEdzFDZ254eitS?=
+ =?utf-8?B?RXpWQTVhQ2hDSFkzTVhuU2wraWpGQlh5SGJLaDlmWFRsajJqQ0x4aVBhREhP?=
+ =?utf-8?B?U2hFcjgydXRRaXVBdm9BcHRnakRpTFRhOU56NnoyUkZHanR3RmQ2YVBndVlP?=
+ =?utf-8?B?NDBDdlJoejhVWWxuT01Nd3kwQTV5T3BMWlVvWEx1Wk0xeUlFOHJhRUM2dnpB?=
+ =?utf-8?B?QmloZURwVThocnhCUTdUcHRpZzZmd2xIRStOVzVaVS9EbWNoNmVkdk9wT2hk?=
+ =?utf-8?B?MER5SmdaZ1VuUlVUdVhOY1dIZ3lFWnJISVJ1cUxLb0IrMGlNbmFKME4xR1ZV?=
+ =?utf-8?B?TUhvelExaE1Lb0lVTk9wOVJsUEhoZlVHVWFmMUlQTzNPTUthQXhVdGIxejN5?=
+ =?utf-8?B?bHJ0RG83Y1dvRGVxeThKdlpFOFllaTRNRkNCSXRXeXhTZ2xLQTV0cEFWR3ZK?=
+ =?utf-8?Q?NFouvZkZQRHwb9UsM5WjHJQE1T0Anx0L8tTMQ?=
+X-OriginatorOrg: valinux.co.jp
+X-MS-Exchange-CrossTenant-Network-Message-Id: 51657b63-c090-4e3a-1ab0-08df507ab9ea
+X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 13:46:54.6452
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nA0IvSjoVUNibtTle5N0J1N5jIAndK4FvKOop5TJ0nMFENDGA28nZ7xfwXU3+L8YQiE0hMs1e2qBmsZvFWjyPw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9P286MB4285
 
-On Thu, Nov 12, 2026 at 01:45:56PM -0500, Vincent Choiniere via B4 Relay wrote:
-> From: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+On Wed, Dec 02, 2026 at 04:02:39AM +0100, Marek Vasut wrote:
+> The R-Car Gen5 SoC PCIe4 controller documentation describes the PCIEMSR0
+> bits 0 and 1 as reserved. The R-Car Gen4 SoC PCIe controller documentation
+> describes the PCIEMSR0 bits 0 and 1 as BFRCTNST, bifurcation mode setting.
+> Set the BFRCTNST bits only on R-Car Gen4 SoC PCIe controllers, and do not
+> configure those bits on R-Car Gen5 SoC PCIe4 controller.
 > 
-> ice_tx_hang_reporter_dump() always reads tx_ring->tx_buf[0].skb,
-> regardless of next_to_clean. The Tx cleanup path frees the skb and
-> marks the buffer empty without clearing the skb pointer, so slot 0 can
-> hold a stale pointer. A NULL check alone does not cover this, and
-> devlink_fmsg_dump_skb() can fault on the freed skb.
-> 
-> Using tx_buf[next_to_clean] alone does not fix the lifetime issues.
-> The dump runs from the service task without synchronization with Tx
-> cleanup or ring replacement:
-> 
-> - ice_clean_tx_irq() can free the skb at next_to_clean while the
->   report is being prepared. It calls napi_consume_skb() before
->   marking the buffer empty.
-> - The ring saved by ice_tx_timeout() can be replaced or freed before
->   the service task runs. ethtool -G replaces the ring contents and
->   frees tx_buf and desc, while ethtool -L can free whole rings.
-> 
-> Record the queue index, next_to_clean and next_to_use at timeout time.
-> Before reporting, take RTNL and check that the timeout was on the PF
-> VSI, that the VSI is up and that the timed-out queue still maps to the
-> saved ring. A freed ring can be reused for another queue, so a pointer
-> match alone is not enough. Copy the descriptors and IRQ name while the
-> ring storage is protected against replacement. If the check fails or
-> the copy cannot be made, report only the values recorded at timeout
-> time.
-> 
-> As before this patch, a successful snapshot shows the ring when the
-> report is generated. A reset of the same queue after the timeout, for
-> example by ethtool -G or an MTU change, is not detected.
-> 
-> Tx cleanup can still run while the ring state is copied, so do not
-> dereference the skb. Retain only its pointer value in the dump and
-> remove the skb contents.
-> 
-> Release RTNL before calling devlink_health_report(), which takes the
-> devlink instance lock. Build the dump from the copied data and free
-> the descriptor copy after reporting.
-> 
-> This leaves devlink_fmsg_dump_skb() without users; its removal is left
-> to a net-next follow-up.
-> 
-> Observed on an E810 PF passed through to a KVM guest with Ubuntu
-> kernel 7.0.0-14 (PREEMPT_RT and a local scheduler patch): a delayed
-> queue IRQ led to a Tx timeout and a page fault in
-> devlink_fmsg_dump_skb():
-> 
->  BUG: unable to handle page fault for address: 0000000004cd0c11
->  Workqueue: ice ice_service_task [ice]
->  RIP: devlink_fmsg_dump_skb+0x2d8/0x5d0
->  Call Trace:
->   ice_tx_hang_reporter_dump+0x1ce/0x210 [ice]
->   devlink_health_do_dump+0xcc/0x190
->   devlink_health_report+0x1d7/0x260
->   ice_report_tx_hang+0x7d/0xa0 [ice]
-> 
-> Fixes: 2a82874a3b7b ("ice: add Tx hang devlink health reporter")
-> Link: https://lore.kernel.org/all/20260327072332.130320-1-aleksandr.loktionov@intel.com/
+> Fixes: 3283c4db6009 ("PCI: rcar-gen4: Add support for R-Car X5H PCIe4")
 > Cc: stable@vger.kernel.org
-> Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
-> Signed-off-by: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+> Suggested-by: Koichiro Den <den@valinux.co.jp>
+> Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-FYI we've been running this patch at Cloudflare for nearly 3 weeks and
-it seems to resolve the crashes we've been seeing during tx timeout.
+Reviewed-by: Koichiro Den <den@valinux.co.jp>
 
-Tested-by: Matt Fleming <mfleming@cloudflare.com>
+Thanks for handling this!
+
+> ---
+> Cc: "Krzysztof Wilczyński" <kwilczynski@kernel.org>
+> Cc: Bjorn Helgaas <bhelgaas@google.com>
+> Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+> Cc: Koichiro Den <den@valinux.co.jp>
+> Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>
+> Cc: Magnus Damm <magnus.damm@gmail.com>
+> Cc: Manivannan Sadhasivam <mani@kernel.org>
+> Cc: Rob Herring <robh@kernel.org>
+> Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+> Cc: linux-pci@vger.kernel.org
+> Cc: linux-renesas-soc@vger.kernel.org
+> ---
+>  drivers/pci/controller/dwc/pcie-rcar-gen4.c | 7 ++++++-
+>  1 file changed, 6 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/controller/dwc/pcie-rcar-gen4.c b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+> index 2e640110e3910..ebc2957f6d322 100644
+> --- a/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+> +++ b/drivers/pci/controller/dwc/pcie-rcar-gen4.c
+> @@ -100,6 +100,7 @@ struct rcar_gen4_pcie_drvdata {
+>  	int (*speed_control)(struct rcar_gen4_pcie *rcar);
+>  	enum dw_pcie_device_mode mode;
+>  	bool mrrs_256b_limit;
+> +	bool bifurcation_supported;
+>  };
+>  
+>  struct rcar_gen4_pcie {
+> @@ -262,7 +263,7 @@ static int rcar_gen4_pcie_common_init(struct rcar_gen4_pcie *rcar)
+>  		goto err_unprepare;
+>  	}
+>  
+> -	if (dw->num_lanes < 4)
+> +	if (rcar->drvdata->bifurcation_supported && dw->num_lanes < 4)
+>  		val |= BIFUR_MOD_SET_ON;
+>  
+>  	writel(val, rcar->base + PCIEMSR0);
+> @@ -1139,6 +1140,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_r8a779f0_pcie = {
+>  	.speed_control = rcar_gen4_pcie_speed_control,
+>  	.mode = DW_PCIE_RC_TYPE,
+>  	.mrrs_256b_limit = true,
+> +	.bifurcation_supported = true,
+>  };
+>  
+>  static struct rcar_gen4_pcie_drvdata drvdata_r8a779f0_pcie_ep = {
+> @@ -1148,6 +1150,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_r8a779f0_pcie_ep = {
+>  	.speed_control = rcar_gen4_pcie_speed_control,
+>  	.mode = DW_PCIE_EP_TYPE,
+>  	.mrrs_256b_limit = true,
+> +	.bifurcation_supported = true,
+>  };
+>  
+>  static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie = {
+> @@ -1157,6 +1160,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie = {
+>  	.speed_control = rcar_gen4_pcie_speed_control,
+>  	.mode = DW_PCIE_RC_TYPE,
+>  	.mrrs_256b_limit = true,
+> +	.bifurcation_supported = true,
+>  };
+>  
+>  static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie_ep = {
+> @@ -1166,6 +1170,7 @@ static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen4_pcie_ep = {
+>  	.speed_control = rcar_gen4_pcie_speed_control,
+>  	.mode = DW_PCIE_EP_TYPE,
+>  	.mrrs_256b_limit = true,
+> +	.bifurcation_supported = true,
+>  };
+>  
+>  static struct rcar_gen4_pcie_drvdata drvdata_rcar_gen5_pcie = {
+> -- 
+> 2.53.0
+> 
