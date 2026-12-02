@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221383;
-	b=FGZrnzF5YUZE1loO0hzDL3FVkpDpw+FqJejFabqEpy2LFmwhC5+vZWadnou0Fzh5yFEn
-	 vkEbNW8XfWkUVKYRgd0HfoysLA45gZFBsSAeg/km4soy1I6K38aJjUVHvsoeZW+TWV4sM
-	 CzncNI29kguq1H7TNns0yQJS2GO3MkwxxgnYmQriEa5yu3iOzZe8/Tnty5J+J84ifxPL4
-	 CFEQPD6pN0iEpcQjAN9fnqNqLjnuaaKOLy0IPc/LvjCGbyzzKLTyvskoCf6diYWw7xzOm
-	 4qWrYKmASTSi01N298BYY7hyNO9MNdplxqlLDyWwEZ8rz1cAn/E5cQySvPQ9CXT/qqA==
+	t=1796221386;
+	b=bVunkeR9XQBhDi55Z/gPnNY5zskdULxjH+YEVwuae8SRHqNVYNBjyqugVgowpmy+aoW7
+	 oE082BIGWSZf64PL0ZAe1AmOaVb+EuFFPHQPSR6ullGvajs2ODTvVkX88Mjh3XhF9yXVY
+	 IYffARfFKZy63vo6t8AYfwLnRNKVRFBtsa1AIsLL429j4Ma24UhXJ8vmO7kvC1YC93A86
+	 MbW+yX3bGUPcSJXsZJL2ia4QNoAJVAe8mlEGCdOZXfVNFnYNlnebnlDxKLnt+CJKTXFB8
+	 b8PKDQcXS9cCE9+/hLTdrycoPnnodfULVwehXOzeQrpB4l1NrBm3WQDjL+zfaknZKeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221386;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+C7QX7kn+wlqrLhYmpYNBlBLvYbaOzazwshogi4ShOQ=;
-	b=jTNddtKQ0E58FYx+KupV9pvLLD7HOmyA+/DVY5bFVZs4EjRmvfNvVLyqnvXExjsCWhvG
-	 Rw/2ScVYJQferIgoNJ7hek6A9kKzqliwL4HQi6GuFfhrrJPiyfG3YlqdLwuOFETpjrZKo
-	 UaJAijvzCR/IZhFTTiC5epjNmd/PnnOX4Yxo5Wiqm6e8XpsSJa9UutJGUDG5GF8jDcSey
-	 ai8c13ILPhElB8tmbFx+7Zi5c+FjsL5/kH0fYmCz922SINCyYrkxZbhICXVRL2lGW+iUq
-	 6tmBcEQp/fXi3f7nMOGgsCv0Htdvama+lPw15xK0dJCBhVB6FRKjtwiuSh44TTGgnTA==
+	bh=duqMOHBtSb48n9Bv1KfGXWoJ7InTsYCFzK4Mt+4ig/I=;
+	b=hW9bo6Zs/mlgRSIeHs3OVnyUs1mOTOiPBUZSoxdPvcjLcfftLNFgfq42xnEy2JgKwVmh
+	 vTYcBdTCA001jayITVSCO72Z6RqMtAtHdmyzJdWlzQk89k5n0E0LTKUl/0Hra409Bb2qV
+	 xZi2iIp3rSiJReh6QNiBaiJRDGa7WR2T0piWPkIsX/cCxDso7vyALfMPuD6T2LrnthoSf
+	 zkcV1MRpLnFhL8upJsj5wIlI0VQ8jEca7qgBZhqQDUNs3AeB/KRK+zfJNTh30DbyDf0Ru
+	 xbfaqQCw1MUU23ouKqCYIDlWNetIEjAHPKSUjW3fA8b6tsw95gtgOGeML0T/yEkFuuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dgaDxW2j;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YqIU6Oct;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D0B606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25EDE606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dgaDxW2j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 985B51F000C1;
-	Wed,  2 Dec 2026 14:23:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YqIU6Oct
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 770571F000C1;
+	Wed,  2 Dec 2026 14:23:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221383;
-	bh=+C7QX7kn+wlqrLhYmpYNBlBLvYbaOzazwshogi4ShOQ=;
+	s=korg; t=1796221386;
+	bh=duqMOHBtSb48n9Bv1KfGXWoJ7InTsYCFzK4Mt+4ig/I=;
 	h=Subject:To:Cc:From:Date;
-	b=dgaDxW2j8NFTmopfOtDirxeoU7Io9yhgKLMOrVw0R4qqzkfVYAQDvIl6Qt/3tblrc
-	 rwqWelIVaQ4xnQEGywpJ83VtbbumjfYvVLr24OOy5fRB+1vwQuxQf6BMloGyLKspkp
-	 mX3ikWobxYC99JDg5vqbScI6aXagAOlttV6BqDsM=
-Subject: FAILED: patch "[PATCH] s390/syscall: Set -ENOSYS return value before calling" failed to apply to 6.6-stable tree
+	b=YqIU6OctDS7zDmuejhdyvaMarK5VBfSUNaBysSsnwkh7bbCs6T7HTvz0F85F79WPh
+	 ub37bZDnd7bDXf+6xOZXL7sWbS5eqRUW03BOmTvCC8tUuyT0gzeidhgsPY571dtMjH
+	 Vzi8Ba6DlM80TYi0eVcU3Eg4XsTKt5NpI5/bVFpY=
+Subject: FAILED: patch "[PATCH] s390/syscall: Set -ENOSYS return value before calling" failed to apply to 6.1-stable tree
 To: hca@linux.ibm.com,agordeev@linux.ibm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:43:01 +0100
-Message-ID: <2026120201-stony-lizard-e692@gregkh>
+Date: Wed, 02 Dec 2026 14:43:02 +0100
+Message-ID: <2026120202-retriever-paparazzi-8c1e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x f3ebe20a4898708bd9617b7eeea0c8c4f66724cb
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120201-stony-lizard-e692@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120202-retriever-paparazzi-8c1e@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
