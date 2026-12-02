@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213117;
-	b=W3+48Menr3YetuOCimAgEvIDxDV434QfXBmv/PLrmI0BbCtadHKLKwucVUBgO6bSFPbl
-	 4MWkq9vaOlJmEo2Oc+kIPaWgWVmgMKjEXZLsCqCApmgTVQwuOx5zoHtlJ6iehkZOrBNav
-	 d/3yllZ3pGlmjg9L+hH5d/Ko7IBM/2JJhMp4kvecBMc/uDqrpsc8uxda4IfEzWrRVzpHq
-	 sTWEsrsze2L91Z3i63vND9Vn2PMxhIlchxmwfgrx7/5hurJ1urvHaVQ4jiHPLbgYgk18x
-	 2OSENpdijA/g5zP0rQMCxI9Ua0kr7USaTqCCSrxiooNkQzzLtbLVZdSFsm8JFIb7V9Q==
+	t=1796213465;
+	b=QM8GD+cAcFyHJLU8JDUP1XgimBJ+nhkGctSbEwiNVLcBETW4yx6nAmXeFwbBFjSh98lq
+	 aufVUsYcvjfAwjir5Ye6JjbUyPnnwtVqGoOpZN8d6wAuRxZ4inRuOet1h5aOc41LmTRZq
+	 wpDXOGOfA57jgQX/eo4g9B3pkIr9vfj1biTN9B9bLX4wsed7zV7VvGwOCQw2GVIDgRGGR
+	 96oLtxwpJknCEAL7a3kOg32skzzBKYijcFQNHmlzNNn9seczB+uEy4ruutVNNDiiO6q8V
+	 kmgaHewgTvFcbAEJkT8KMxKnL5bhj67g/ajO1p+Hjw49DBetphfsRtFMBrSLViO4W7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213117;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=N8k+OfRj5eon3btz938/DXOlrx3cWJLWOhn2VOVNt40=;
-	b=fghHml2U3OpZqNY4XLapQwFIqnaeEWErJSNYRuBCw/pc8mF3tFM67YG7H3yAP+i8+NAW
-	 M09qtmva+K/5VMj0SW+b3wMuAiyxjcYozxw9omW39aiO3tTP1/TAk7pC0l5neqBe4UgNU
-	 rVMBXS1Ph3jngxhZIoZq7LYvZzud9sJSzVBu/K3YJv5XogiQvTijvo+/r0DPbGOvf7NPk
-	 5deD0J7HJ2Ls1GO58oqKBpysuPFM/8EGRCuz9BDL+PBGQQUfnEmcFWwfwhuTOWcUeA9h1
-	 bIFhXoys1vSYc5RaT4XYRGxLa22LspI8KNc3STVHRqaFGrAo6VsGM7fKB8lRW73+ZMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213465;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ehO+7WTY1zUC/isc6D9GXDNRugnJPffnRDL7Y3Ff+JU=;
+	b=JnkcHa7JT3aP4sW8qvsK4MNG718WnIzOpahcBotG9MKfxEj/RKpUI6rOOMWQWQJMzk50
+	 +kaIxJfSTszgO5nLJOsra8rgKz6j+mO/e21MkNR/UIxrq/J5U2HnVRWsge4Dhy78QbO10
+	 L9lXDg9dtSCoz3CgwuEBVSYhciUccTpfAjV2gfIWUlQSi3tnMafF/XsCDJ6NOJf9kQUQN
+	 Eth/Cu/2/KhFlEb0/2X3LYiBhtwkavJpWY8QcPek1u6y8cued3/FYzDzIhWHf42jukv+N
+	 BkSBtRbCf4e99WqoJL+i8dFR6AwoB4iMAHIF4m9wZjYI30O6xYUc3c2r2dntseBh6NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4E624606A31A;
-	Wed,  2 Dec 2026 12:05:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E624606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZMEiKTX;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 885E4606A331
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 12:11:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 885E4606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lZMEiKTX
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38644aedba1so21831513eec.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 04:11:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=N8k+OfRj5e
-	on3btz938/DXOlrx3cWJLWOhn2VOVNt40=; b=d+JOvB3XE4iU6feOB0Mf6dtv+w
-	vsTz9KnLDKyOBOwck1n1V1FEG4eGD0rqCQ4jaCuxdRWnslADNWQACm5VXQiMwBrT
-	fK8f/yGZdz3z02XyNnl95mYNpHPF6GkH9tHIWOxkVuJ/oPpyPyYYp8mFZO7oZ8Jn
-	F5jL/+R3mYPBWOx+Q=
-Received: from q.localdomain (unknown [113.200.174.40])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAGCPtbCRBr+OB2Ag--.3541S2;
-	Wed, 02 Dec 2026 20:04:50 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org,
-	Ming Lei <ming.lei@redhat.com>,
-	Bart Van Assche <bvanassche@acm.org>,
+        d=gmail.com; s=20260707; t=1796213464; x=1796818264; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ehO+7WTY1zUC/isc6D9GXDNRugnJPffnRDL7Y3Ff+JU=;
+        b=lZMEiKTXnXJqYgWlkURDBSiq3tuegWZtArNMF3m6vEle4sWuEZyUBCNX807AnVsf1N
+         Hz4+SK/mBoxajlNkSuEH5IOAY/BaXGXKdwPj52+HygZw0/0zDWonnvXKQyoiW5Sz6Qh5
+         zfqTRep/KOczmfEuix8rjFwgEHrFZcv4Q7hvYA7/9LYcFJLMdUGvw5KVVVQNcpk9PfA6
+         kZp5eaCwOoMMdsfKSlWMy9hC0dMeG0CMjkz29UtWctWvP6cqxAa1GtzHNx7peBxaK/Qg
+         TthOX+R+GmaF7yxmlVbEq0zWA8AzQUVwwkjVk6hWxoNlvPTlPmkI9yxmJJEkThBVYC7f
+         QMYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796213464; x=1796818264;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ehO+7WTY1zUC/isc6D9GXDNRugnJPffnRDL7Y3Ff+JU=;
+        b=TgrOCDUVlflr0RTQrJSo6ushqrko6CLum59IuKDl7/3Om85S+y6qy4vESzgkcBHsOM
+         6R8M3StcBbZZPIEH9HS5Xar+XEant8uygZ4YQjzfy6iS8Yv8d5ftwbMJYiQXIL4pPask
+         nZzUye104tqxVuFLVteDux8FLdLaa0r2JlTWmXH7f3FaTYKDTmzKWQvWk86OZVEzxZxQ
+         m/duHnZ+4c3JtlcEuDC3wMWypZlyXt8nryyheqJLRKmLjjlgrOAVKKd1N42Essvsac3P
+         x3HO12wmDmKKj3wHoQbPoFCOcDFt62JGwZt8VpkyPLsE1l9X7CfIJ2cIjfG/wZ9sRkOB
+         sAOw==
+X-Forwarded-Encrypted: i=1; AL+hErEjbXY6CL089S6p2pRY9HnCm7CptrWgplamVXKz21kUZdornusEOhhvSLXvgrg5LIBUE1hxPgM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9p9FBzKNdfHxIRAJNTaeynmQOSWxnCO52F14t0BODIzvlnYXEt
+	efpy51+JHDrnJ1Trq/PTZPl09ZTtMkNuR/qFYFyiacQApWEIBdMtDVp5
+X-Gm-Gg: AZFdTZdth/FDs0pNcjZzMQ342ee6tHEJHxbaowvzayzvE/Xg739U+HlidRu04UiPmzR
+	/eo/X2dakJcHCDgSF1rM9qbGB0oyNbWqo3BzSKzp8GndZShj44nue0aTxrBPaYh/9fH+fhOKGo8
+	jq765B5o5VXAcKBPzOfk2IFqE1lFBgJ3Qad1Ru3IqHTfQK3oWhCVuU0mbPtmSjoDzgOxmOKKp3J
+	dsQnqwuMGxa7B+RG74MmcNeDm8qSAejBJVpfy3yBIC01GnmxxGbVDiZwBTH4lf231Pn4lSbHSF8
+	+cTGeV3kTOgpVXsMXm39ezSXSn/hPIyiu6A++MK64fLccM7KNDdU1h/Gkwp7vCB90i/wjZ/0SAI
+	aAjEpL2PPb6yKIwzLv2cwFydGBP0ev2bL5reikSSDNoQii8IhT9jU0Gevq/UTMAfj7RbQ0qmccU
+	0fmex6i9UT/m/zeNAtejL3CvB78f+rw5/YCcKr4obGOynk+F9j+R5kxJnTLwIaaUU5nQt/7KZEA
+	PEqcG0DJDDwm7mL632HduBImyxu46Uk6IQATfLXGpBUI9NkoA4UWAbhMKEByXFqcNsVf8PfdSbC
+	ouRc0yqY8cBsi02/F3PH+C5zE/0LILU92OHT8bZxKtVpw6xCD/d+/ulu
+X-Received: by 2002:a05:7301:f02:b0:386:a3a1:6f24 with SMTP id 5a478bee46e88-386a3a17d5fmr33113630eec.24.1796213464441;
+        Wed, 02 Dec 2026 04:11:04 -0800 (PST)
+Received: from Desktop ([182.161.246.158])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e96bdsm110542594eec.7.2026.12.02.04.11.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 04:11:03 -0800 (PST)
+From: JunYoung Lee <ljyoung04@gmail.com>
+To: peterz@infradead.org
+Cc: acme@kernel.org,
+	adrian.hunter@intel.com,
+	alexander.shishkin@linux.intel.com,
+	irogers@google.com,
+	james.clark@linaro.org,
+	jolsa@kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] scsi: core: Protect host_busy reads against tag set teardown
-Date: Wed,  2 Dec 2026 20:04:43 +0800
-Message-Id: <20261202120443.15341-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	linux-perf-users@vger.kernel.org,
+	ljyoung04@gmail.com,
+	mark.rutland@arm.com,
+	mingo@redhat.com,
+	namhyung@kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] perf/core: Don't expose kernel page sizes to exclude_kernel events
+Date: Wed,  2 Dec 2026 21:10:59 +0900
+Message-ID: <20261202121059.589515-1-ljyoung04@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202104456.GH2883950@noisy.programming.kicks-ass.net>
+References: <20261202104456.GH2883950@noisy.programming.kicks-ass.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,80 +109,24 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkAGCPtbCRBr+OB2Ag--.3541S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxur4fXF1UCFyDtFW5Kw4Uurg_yoW5GrWDpF
-	W3Ga4YkrZ8Jr40gwsaqFy7t34F9rs7JFy8CayrGw15Zwn8XF9Fy340ka4UXFyakF4vkr47
-	JFZ8tF45Way5GrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBKb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r
-	17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r
-	yUMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_
-	Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x
-	0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8
-	JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIx
-	AIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8X6pDUUUUU=
-	=
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUPCWsO4trEtAACst
 
-show_host_busy() can race with SCSI host removal. scsi_remove_host()
-drops the host's tagset_refcnt reference and waits for the tag set to
-be freed before unregistering shost_dev. During this interval the
-host_busy attribute is still accessible, but its callback does not
-hold a tag set reference while calling scsi_host_busy().
+On Wed, Dec 02, 2026, Peter Zijlstra wrote:
+> This is a cumbersome long Changelog for what is essentially a simple
+> patch.
 
-The busy iterator dereferences tagset->tags. blk_mq_free_tag_set()
-frees this pointer array before clearing set->tags, so a concurrent
-host_busy read can observe a non-NULL pointer to the freed array.
-The global tags SRCU domain defers freeing internal tag objects and
-request storage, but does not defer freeing this array or pin the
-tag set for the sysfs reader.
+[...]
 
-On older kernels with a per-tag-set tags_srcu, the same missing
-lifetime protection can also allow the reader to enter an already
-cleaned-up SRCU domain. Switching to a global SRCU domain removes
-that failure mode, but leaves the pointer-array lifetime unprotected.
+> This is a separate issue and should therefore be a separate patch.
 
-Take a tagset_refcnt reference before iterating and drop it afterwards.
-Return -ENODEV if teardown has already dropped the last reference.
-Otherwise the existing tagset_freed completion keeps removal waiting
-until the reader has finished with the tag set.
+[...]
 
-Fixes: 8fe4ce5836e9 ("scsi: core: Fix a use-after-free")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/scsi/scsi_sysfs.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+> I'm thinking this is doing things at the wrong level. If exclude_kernel
+> then neither data->addr nor data->ip should be kernel to begin with.
+> You're now randomly fixing up one consumer of that data.
 
-diff --git a/drivers/scsi/scsi_sysfs.c b/drivers/scsi/scsi_sysfs.c
-index fe54792ed69e4f0e91b1203c2f106606ef865154..b435ad46558cd156b3c83bfeec97a9617d649245 100644
---- a/drivers/scsi/scsi_sysfs.c
-+++ b/drivers/scsi/scsi_sysfs.c
-@@ -383,7 +383,16 @@ static ssize_t
- show_host_busy(struct device *dev, struct device_attribute *attr, char *buf)
- {
- 	struct Scsi_Host *shost = class_to_shost(dev);
--	return snprintf(buf, 20, "%d\n", scsi_host_busy(shost));
-+	int busy;
-+
-+	/* scsi_remove_host() frees the tag set before removing this node. */
-+	if (!kref_get_unless_zero(&shost->tagset_refcnt))
-+		return -ENODEV;
-+
-+	busy = scsi_host_busy(shost);
-+	kref_put(&shost->tagset_refcnt, scsi_mq_free_tags);
-+
-+	return snprintf(buf, 20, "%d\n", busy);
- }
- static DEVICE_ATTR(host_busy, S_IRUGO, show_host_busy, NULL);
- 
+Thanks. v2 filters the IP in perf_instruction_pointer(), where data->ip
+is set, splits out the pmd_bad fix and has a shorter changelog:
 
+https://lore.kernel.org/all/20261202115902.586760-1-ljyoung04@gmail.com/
+
+The cover letter has a question about data->addr.
