@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247137;
-	b=taNc2RqN2/b3CnoqebTFnaYONZE+ZIdv8k+KN14PD2KlGTgmjlrk0zocRGf5aKNNWqVO
-	 sfai5kd6vQz4anA6Eqe27GFV5pvFjMf5FlvqkWoBug9w2aoWrgmIJPI9JGCmFrxzYgqe3
-	 hAbMwNyE+H+/DXIMnLunkKd2YO8a3T3v5Fq0FNG8IDdTzpNs+H3pbltNIh7qja3l1ZAJA
-	 HErxq3HQ8Eq/HzgpPMiqGKErKNNG+KT8zNPospubylmX/tQ5ygLovGrAzmz9AKbSY5PDb
-	 wyqIeTQNjGFRpnfjVBicWtaNphgZxwfUuJ6bl4/p0RCYwow0gkovtgOrBHko5goR1zw==
+	t=1796247372;
+	b=PqPsF1VnenEMPwD0BrBTo3r07gNfVTPn0B0SnrLyRw13YrZ1LRsm9Qsys3dVR6yReF3S
+	 5OOlIP9ffemH2wxd9uaWaxVKRQWla8cWJla7CACSSMRoCJqV3YIZia7x2IyA1Q+LvpNjA
+	 UnXaQRnFaMGhYXdKXvKfLRP84cq/siW+I9Bl3JPhhwaea9k/6FOp86USKzG8qcsjjHE1j
+	 gqsBdKA/h33WP7wfxI7lAFC+UqMbqTB/nrNCSzOVrF0WTpXy9kRi9ijqAVWzp8u0wFQlc
+	 BDxJArpOQjZtogRJnr7Q5nDkcYSa4D/hP11qji4N00YTZhczBgmsLfkd6i2ZoWw6fCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247137;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0ANvI99rKQcf0LNeRNLGISp+njNcPfTEXiZ7cLLvQxA=;
-	b=juSCygD7Z7X2E0ZtK1KH2cSBGoB3zopCQ2sdlpKZFSYK0pOBLYY8bY6OgXKyaUWj5iHJ
-	 nJwmE2SWwwXvfa1Q1W9vFhAkuMNr5Fbyqyh5dofnQ+aq6lm4Q4N8ZqSo3vx2UBKIgEO65
-	 dr9DJbDC2kZOKh/oZ2RQN0Y7OFuWHFA23YjOGUQUqrrn5bvUhlPqCbyHDperNaFtDnPXv
-	 2sLj/LUPA2ZzNG3mjryx4Fr7LNJiSrXg5ZnHLYmQN4Us3gPL9niYXxhwUELcNPNn+mma1
-	 si93ZvguyIA+lX6Wj9Nkx8dY/Rh2aZ6KabCP1vnZGexUkxaul539/Uo/nMdh4vHIqbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247372;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=v+D+u4MXvT2WWvJML329LqVMjo4stuEeASFrpIk+Txo=;
+	b=A84g642W+IUysCP06uIXVZ8L2jfQzl4n9zR9wGXLVWaoyFrTYI9ihAfwT2UNJ2hHlM3G
+	 3KIbuiVRyx7Uq3M2M+M3txNKTr6sJbe6pDvqxsNpxQxpXu8MYTykODJbD4tQyb/Ub2KK+
+	 MvvFgucrcKkl6jXjDOuYSzLbjD5+0jAKUnstel0uOOneqITIthWAYi6/H29teAU+3Zs+K
+	 qJOJpbrDytTHilT0R1vyL/e2UupVALK/5qVQCp4LC2DHdxkiv2hf4qKA/Xfmq/3/7naTH
+	 SH5RTKWdP/u1aKaJ0Mn1uQeR99QAa9NbD2Bnce5xjP/u/8KQq5HaWcUfsB5gQnL267w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="STp/ws6e";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcXGpYgb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CC7606A33E;
-	Wed,  2 Dec 2026 21:32:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C43606A322;
+	Wed,  2 Dec 2026 21:36:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STp/ws6e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF0B31F0092A;
-	Wed,  2 Dec 2026 21:32:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcXGpYgb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 166901F00927;
+	Wed,  2 Dec 2026 21:36:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796247137;
-	bh=0ANvI99rKQcf0LNeRNLGISp+njNcPfTEXiZ7cLLvQxA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=STp/ws6eWcoz3/lucWWV6USmB7JPTNTiTOL2lEmtcagZMK11drvbbCkcYC2GNojiL
-	 YOhvsDYelyQGweeshrgHte/cKMJa0+PQoJx3r0TP6pYxkyHK5luJkoe8OjRwg2wSd0
-	 M2n99d4x80ye39EMexEsx+vyJp4byQiwLtti8/C45AzF8yP0F0r/N0UDj6iemE1pGa
-	 3mKXrGxNKNpM9t/yKV6Uacc9Lubfo6SMrtMsyXv8FNLFfGTy3ehfLE10qz46BpvAHL
-	 AVq+wOCyr7/92j2Juf0MoBybf6KUeOw7KTAeodac61tzIU+3MdiyXlEGrOHaHIBM8F
-	 TH0TLxoHrD79A==
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 02 Dec 2026 22:29:39 +0100
-Subject: [PATCH net 9/9] mptcp: don't charge the backlog twice at accept()
+	s=k20260515; t=1796247371;
+	bh=v+D+u4MXvT2WWvJML329LqVMjo4stuEeASFrpIk+Txo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=jcXGpYgbCKm/ufeagx41DMWzbX87dlqDi6jAPoy1udQIlrti1u8q8/+bROOHm249g
+	 W49WXLdtrM5Kx29e8mV2X06eFwfVH/pDgEDNafBWD3qA+MbVURwfeLr89B4w66LpSa
+	 wK+ZdOOd3iJ1cyEAT7/CJjnFnaC73FIvfuhUT6F8d8PWoAgPsIetJo6uvnvJYVDjDb
+	 o5EMQpG6B/bb2GQ8K33ClwEkRdLkNvhjDOLfLcG1guIvG9AQniDPrZ/+7d3QXDdZWc
+	 Cu0Jin4pLNVOeQxchAaEhJKZzR1Ai/k8wuTQE4CNjNe7Ru7dn40X2MX8wJpJW9jnXz
+	 toavkxyzXO8wA==
+Message-ID: <e22f00be-8914-4b42-8377-07bba44a5fd5@kernel.org>
+Date: Wed, 2 Dec 2026 22:35:59 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,163 +51,273 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] mm/vmscan: unlock unmapped folios only after the
+ deferred TLB flush
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, "Borislav Petkov (AMD)" <bp@alien8.de>,
+ =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
+ Zhang Peng <zippermonkey@icloud.com>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+ Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>,
+ Sasha Levin <sasha.levin@oracle.com>, Ingo Molnar <mingo@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Hugh Dickins <hughd@google.com>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
+ <20261201-file_folio_flush-v2-2-994d587aec8e@kernel.org>
+ <axB7IBBaEEbsMrgl@gremlin>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <axB7IBBaEEbsMrgl@gremlin>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-9-9f03efcb1a17@kernel.org>
-References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
-In-Reply-To: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17@kernel.org>
-To: Mat Martineau <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Davide Caratti <dcaratti@redhat.com>
-Cc: netdev@vger.kernel.org, mptcp@lists.linux.dev, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5413; i=matttbe@kernel.org;
- h=from:subject:message-id; bh=JTTVu33PCaZdem1obu6qfXZ8r6czdoRo939zl9L5oeA=;
- b=owGbwMvMwCVWo/Th0Gd3rumMp9WSGLIF+pzjpeYcdlq7yHTBnAxvOw2JxAqd5VUbRNy2mAuJ+
- Fq5P5bpKGVhEONikBVTZJFui8yf+byKt8TLzwJmDisTyBAGLk4BmMj7HEaGpjd/3T87qZk839SR
- 8U5z77SjdqyF8ZbyOwuuT5h6Orcxl+F/7XvWGK3d79l3Fyw2eSB/+N7XWXGBXtcF98h1Hcsoy77
- PDQA=
-X-Developer-Key: i=matttbe@kernel.org; a=openpgp;
- fpr=E8CB85F76877057A6E27F77AF6B7824F4269A073
 
-From: Chris Mason <mason@kernel.org>
+[...]
 
-accept() can permanently overcharge the memory cgroup of an MPTCP
-server, so the server can be OOM killed, if the new connection received
-data while its MPTCP socket was locked.
+>>  (1) Cleanly separate the stages of shrink_folio_list() (see the TODO).
+>>
+>>  (2) Avoid unlocking and locking folios again that do not require a TLB
+>>      flush. But only if it's worth it and doesn't make the code too
+>>      ugly.
+>>
+>>  (3) Remove the remaining try_to_unmap_flush() calls before freeing
+>>      folios; we only free folios that we flushed already or that we
+>>      never unmapped.
+>>
+>>  (4) Remove the now-unused try_to_unmap_flush_dirty() infrastructure.
+>>
+>> Fixes: 72b252aed506 ("mm: send one IPI per CPU to TLB flush all entries after unmapping pages")
+>> Link: https://lore.kernel.org/linux-mm/20261031-batch-tlb-flush-v6-0-190539839eec@tencent.com/ [1]
+>> Cc: stable@vger.kernel.org
+>> Acked-by: Zi Yan <ziy@nvidia.com>
+>> Reviewed-by: Kairui Song <kasong@tencent.com>
+>> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> 
+> Hmm this seems like a really heavyweight and significant change to be
+> backporting, especially so far.
+> > It's like you're implementing a whole new mechanism here, but also backporting
+> it.
+> 
 
-The sockets of an MPTCP connection have no memory cgroup before
-accept(), which then charges the sk_forward_alloc and the sk_rmem_alloc
-of the MPTCP socket (msk) and of each subflow. mptcp_graft_subflows()
-also charges msk->backlog_unaccounted: the truesize of the skbs that
-__mptcp_add_backlog() queued while the socket lock of the msk was held
-and their subflow had no memory cgroup. But the first charge already
-covers each of these skbs that has not been freed, in the sk_rmem_alloc
-of its subflow or of the msk, so no later uncharge matches the extra
-charge.
+No way around fixing it without destroying performance, I'm afraid. I tried and
+it would mean giving up delayed tlb flushing completely for reclaim, which is
+just unacceptable.
 
-The fix used here is to remove msk->backlog_unaccounted, its charge in
-mptcp_graft_subflows() and the warning that tests it in
-mptcp_can_spool_backlog(). An RFC patch [1] removes the same lines, as
-part of another approach.
+It's a slightly biggger fix, yes, but I tried to be as little intrusive as
+possible. That's why I'm not sending it as a hotfix but will give it a bit of
+soaking time in -next.
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-on a kernel with the previous patch: 100,000 connections to an MPTCP
-server in a memory cgroup. Without this patch, about 63 MB stayed
-charged to this memory cgroup once all the connections were closed, and
-to its parent after its removal:
+> I wonder a bit how the net of these backported patches are going to interact
+> honestly. But maybe I worry too much:)
+> 
+> Maybe I'm just a bit frustrated at the rate of change going on ATM and how
+> completely unmanageable it is to keep up with it all.
+> 
 
-  SNAP label=after-100000 rounds=100000 sockets_left_in_srv=0 tcp_mem_pages=0 [...] c_sock=63295488 [...]
-  [...]
-  SNAP label=c-removed rounds=100000 sockets_left_in_srv=0 tcp_mem_pages=0 c=removed [...] p_sock=63295488 [...]
+Yeah. Fortunately we have memory reclaim experts around that know this code
+better than I do.
 
-And about 12 MB with only 50 connections, each getting 20,000 one-byte
-segments before accept(), new for TCP but with the same data sequence
-number, so the msk drops them as duplicates. Bare ACKs with RM_ADDR,
-sent at the same time, make the MPTCP worker take the socket lock, so
-that some of these segments go through the backlog:
+> I fear waking up to an mm with about 20 new mechanisms I wasn't aware of + now I
+> have to figure them out/support them/etc :)))
+> 
 
-  SNAP label=after-50 rounds=50 sockets_left_in_srv=0 tcp_mem_pages=256 [...] c_sock=12881920 [...]
+Yes, same feeling here having to write fixes for serious problems on a weekly basis.
 
-Fixes: 6228efe0cc01 ("mptcp: leverage the backlog for RX packet processing")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20260924080219.1036588-4-caixinchen1@huawei.com/ [1]
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ No comment change: the commit message explains why the backlog is
-  covered. Commit message: refer to the RFC [1] removing the same lines
-  + how the issue was found, and its symptoms. ]
-Reviewed-by: Mat Martineau <martineau@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
----
- net/mptcp/protocol.c | 35 +----------------------------------
- net/mptcp/protocol.h |  1 -
- 2 files changed, 1 insertion(+), 35 deletions(-)
+[...]
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index ed8606fb1a90..cef861ea026e 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -795,12 +795,6 @@ static void __mptcp_add_backlog(struct sock *sk,
- 
- account:
- 	WRITE_ONCE(msk->backlog_len, msk->backlog_len + delta);
--
--	/* Possibly not accept()ed yet, keep track of memory not CG
--	 * accounted, mptcp_graft_subflows() will handle it.
--	 */
--	if (!mem_cgroup_from_sk(ssk))
--		msk->backlog_unaccounted += delta;
- }
- 
- static bool __mptcp_move_skbs_from_subflow(struct mptcp_sock *msk,
-@@ -2334,12 +2328,6 @@ static bool mptcp_can_spool_backlog(struct sock *sk, struct list_head *skbs)
- {
- 	struct mptcp_sock *msk = mptcp_sk(sk);
- 
--	/* After CG initialization, subflows should never add skb before
--	 * gaining the CG themself.
--	 */
--	DEBUG_NET_WARN_ON_ONCE(msk->backlog_unaccounted && sk->sk_socket &&
--			       mem_cgroup_from_sk(sk));
--
- 	if (list_empty(&msk->backlog_list))
- 		return false;
- 
-@@ -4508,8 +4496,7 @@ static void mptcp_graft_subflows(struct sock *sk)
- 		/* Subflows joining after __inet_accept() will get the
- 		 * mem CG properly initialized at mptcp_finish_join() time,
- 		 * but subflows pending in join_list need explicit
--		 * initialization before flushing `backlog_unaccounted`
--		 * or MPTCP can later unexpectedly observe unaccounted memory.
-+		 * initialization by the loop below.
- 		 */
- 		mptcp_data_lock(sk);
- 		list_splice_init(&msk->join_list, &join_list);
-@@ -4541,26 +4528,6 @@ static void mptcp_graft_subflows(struct sock *sk)
- unlock:
- 		release_sock(ssk);
- 	}
--
--	if (mem_cgroup_sk_enabled(sk)) {
--		gfp_t gfp = GFP_KERNEL | __GFP_NOFAIL;
--		int amt;
--
--		/* Account the backlog memory; prior accept() is aware of
--		 * fwd and rmem only.
--		 */
--		mptcp_data_lock(sk);
--		amt = sk_mem_pages(sk->sk_forward_alloc +
--				   msk->backlog_unaccounted +
--				   atomic_read(&sk->sk_rmem_alloc)) -
--		      sk_mem_pages(sk->sk_forward_alloc +
--				   atomic_read(&sk->sk_rmem_alloc));
--		msk->backlog_unaccounted = 0;
--		mptcp_data_unlock(sk);
--
--		if (amt)
--			mem_cgroup_sk_charge(sk, amt, gfp);
--	}
- }
- 
- static int mptcp_stream_accept(struct socket *sock, struct socket *newsock,
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 05bf9c3f11b4..73bd9a3008f6 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -392,7 +392,6 @@ struct mptcp_sock {
- 
- 	struct list_head backlog_list;	/* protected by the data lock */
- 	u32		backlog_len;
--	u32		backlog_unaccounted;
- };
- 
- #define mptcp_data_lock(sk) spin_lock_bh(&(sk)->sk_lock.slock)
+>> +	/*
+>> +	 * Don't wait for synchronous discard I/O while keeping other folios
+>> +	 * locked: there is potential for deadlocks and long delays.
+>> +	 */
+>> +	staged_folios_flush(staged);
+>> +	may_sync_discard = true;
+>> +	return folio_alloc_swap(folio, may_sync_discard);
+>> +}
+>> +
+> 
+> I genuinely do not think I've ever seen a Cc: stable patch add this much before,
+> it's really crazy.
+
+Oh, you didn't see my PAE patches back then? This here is trivial lol.
+
+> 
+> Can we find some way of breaking this up or something? :)
+
+I wrote this fix to minimally impact existing code. We are just adding helpers
+here to make the changes to shrink_folio_list() below as minimal as possible.
+
+I don't see how splitting up the current patch would make any sense.
+
+Doing the full thing with cleanups first would be something different, but there
+is no way we could backport that.
+
+[...]
+
+>> -	while (!list_empty(folio_list)) {
+>> +	/*
+>> +	 * We reclaim folios in batches, in three phases:
+>> +	 *
+>> +	 * (a) Collect: we take folios from folio_list to pre-process them
+>> +	 *     (lock, check, unmap). Then, they move to the staged(unflushed)
+>> +	 *     list. If no TLB flush is pending for a folio, it moves to the
+>> +	 *     staged(flushed) list directly.
+>> +	 *
+>> +	 * (b) Flush: once we collected a batch of staged folios, or there are
+>> +	 *     no more folios to pre-process, we perform a single TLB flush and
+>> +	 *     move the staged(unflushed) folios to the staged(flushed) list
+>> +	 *     after unlocking them.
+>> +	 *
+>> +	 * (c) Reclaim: we take folios from the staged(flushed) list to actually
+>> +	 *     reclaim them, or to activate them if they are still mapped. Once
+>> +	 *     we took all folios of the batch, we start collecting again (a).
+>> +	 *
+>> +	 * Once all lists are empty, we are done.
+>> +	 *
+>> +	 * TODO: the stages of this algorithm should be cleanly separated.
+> 
+> I mean this TODO is I guess you intended this patch to be reworked right? :)
+
+You mean the code? Yes, as also spelled out in the description above. Not this
+patch.
+
+[...]
+
+>> -			/*
+>> -			 * Flush deferred writable TLB entries before we could
+>> -			 * drop the folio lock and others could start writeback.
+>> -			 */
+>> -			if (folio_test_dirty(folio))
+>> -				try_to_unmap_flush_dirty();
+>> +			unmapped = true;
+> 
+> This seems like you're throwing in an optimisation for fun here too, which isn't
+> really great.
+
+I think it's the same thing we effectively had before: if nobody set delayed
+flushes, no flush for the folio was required.
+
+So it's not something new. if we didn't unmap, there is no need to flush for
+this folio.
+
+> 
+> But claude raised the fact that PTE markers rely on this too (e.g. guard regions
+> can be applied to file-backed mappings, but also UFFDIO_POISON) and you'll get
+> writers writing through stale TLB entries this way, which seems like a really
+> bad (TM) thing.
+
+There might be other delayed TLB flushing issues, sure. I would be surprised if
+there wouldn't be some, because it's complicated.
+
+I spelled one out in the cover letter of v1.
+
+We have flush_tlb_batched_pending() to sync against exactly what you describe.
+
+I am pretty sure guard marker installation so far missed to call
+flush_tlb_batched_pending(). They really have to if they want to make sure no
+stale TLB entries can be used.
+
+zapping will call flush_tlb_batched_pending(), but if guard markers don't need
+that, there might be stale tlb entries (which wont cause corruption or anything
+like that).
+
+I had uffd in mind when working on this. But I was able to convince myself
+(well, AI helped) that it's just no something relevant to happen for uffd.
+
+uffd will just fail if something is already mapped. Which is why it's only used
+either after zapping (flush_tlb_batched_pending()) or on unpopulated ranges. so
+the race doesn't matter, in particular, about UFFDIO_POISON.
+
+Even for guard markers, there is only a tiny time window where you could still
+access the stale entries (while the folio is still in the page cache). It's hard
+to believe that that's really relevant in practice.
+
+The right fix would be to throw in a flush_tlb_batched_pending(), if we care.
+
+But that's completely independent of the changes here. That's just "syncing with
+reclaim" in a way people envisioned. Unfortunately.
+
+> 
+> It's gross to have to 'just know' to think about these things here but I think
+> this should be reconsidered?
+
+Yes, a lot of the delayed tlb flushing is "you have to do the right thing". But
+I don't see us changing that in a fix :)
+
+We'll definetly need better docs, and I packed quite some information into my
+recent tlb flushing commit descriptions + cover letters.
+
+[...[
+
+>>
+> 
+> I think the rest of it needs to be chopped up to be really reviewable, or at
+> least it's late here so :)
+
+This is not really the material you're supposed to review after a long day :) .
+
+If Kairui, Zi and others that are familiar with this code give it their
+blessing, it should be good enough as a fix.
 
 -- 
-2.55.0
+Cheers,
 
+David
