@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220943;
-	b=iW4zxRH+B78CuVkSsJfjPvf9aTnwyISy9H1LIod8x/YfaXEYhVBjsHixtyqdfQGom0gE
-	 IiIwdEr4Kr+ei00hXuPi6k1CdjmIMnx2YCts9ZKX6TM8d4CYQd4PVf9vEiTOL/yLYgc0q
-	 86f8RXeetPw6SkfDSBNhPhO70fIH5SHxnTzwx3Xsd8sSJfFOu3IPJaG9dHwkIOxAcStng
-	 essJLY4KHIj9Xt24JbP+B3OSYbUsfwkHhbh55uBfvty6Yq6EeIBJc3Tl7+7jHm+pnNC3R
-	 V9wjuIlMyBFvxw1cF8Jczyqka64VL7tUZut4TyibPJ8MoaHdONK3qMh0h8bR0a5WJjA==
+	t=1796220944;
+	b=DGL88GcQ5arP1TX8KoJihalvJQL0GX1F0XyI2nftnfyccXtlKuXAI25WCaVZwtI06dDp
+	 gv8rPL4z5SQgfcohutAR8wtIkUMMTwBfIR5lJNMGZz/sQZmXElHxL2CUvYT78y3CKFESD
+	 1yg1dY70ES0+2R9jq9OS3WglwedekRuuxbx9YjHgOlUrEviQyyDwrT8DTk/T963X0ncM2
+	 zuDA6e1wn9j4ZGX82rdz05wqGA4346A/UiR7XboeKCJzfddNi7q/PwhW6SCtfbKXkgBr6
+	 mJH2BsVxLtnfRFvLqsOjsrBieUmh5bYTqJekEy8ev9cryciQI8BCA2L2Gw3BNi+PGRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220944;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=OMmpT/7AxW0lBJctoAJoY4Xk9BXBGIVaYLjpgTHbP2M=;
-	b=weGz+vnRi80TPybEGZa76dvTc2JJO627TvjgaxzrdkXx661Nvojw4Q6uGgE5Q3JjBYKr
-	 pCG8XTa+GcYjU9+aJ+XYi0pmkgZz7bOfckfp5ZT9l5pLc5CUOEPgtg8ImBUzjuG7PFA8s
-	 hSop0UIHo5NTpxkXBUGBO/Wq9qF8z+kNL7RwrA0H4P17oK73UeOOGFITtOUkMtePpDGrh
-	 WUAqSMc8TnJO3VPOOzyAWdCgmqIOuqk9uLiNSwneumfPSJEh36FqTFYINfOrDxQW4z1/z
-	 E+/2x2rEJORpDFTm1/sl82xzYweIIWfDR2zdH3Zc+7XZPCTQs18Gnfqhy+boID7/cgQ==
+	bh=SvRep0A5zip2OeDwK4grw5Iyi6W37EIlEy4gzI6BhPE=;
+	b=MEOMnwOOxKGTGbvVDTzTHQRY6WzEN5Pm8/jKLS0Bvq/sgihVDby8Dn2hfe2mAeqUJen5
+	 uNIe7mTpBubUMKBMpzKqwYT56nQTVJLTUbr+dYxQ7YZ6YZoDGsUImCxK0ytojTbtx+qgI
+	 r7plWjSBp84wYiBGXdKGhEx0w4Uvh1xsp6nkDu673qcakiUenalWfQzozANrTCJXx6uZx
+	 sCZ5joH144hDPe5c7fi8nTlQnkkq2C+AJH/XnVnPzXSEVuw//pSW6MXqI1fRkk7s5p1mp
+	 rsOYRp9iA/zcgH2wALQbE4c9oC8oDRZEoeqVQX6Cmui+5eZYHG8HTywKO+AyVX+aybw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hsal.es;
 	spf=pass smtp.mailfrom=hsal.es;
-	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=vuUkJeEB;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dkim=pass header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=pjnhmTZ9;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A379606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:15:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A379606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BB48606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BB48606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hsal.es
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hsal.es
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=vuUkJeEB
+	dkim=pass (2048-bit key, unprotected) header.d=hsal.es header.i=@hsal.es header.a=rsa-sha256 header.s=MBO0001 header.b=pjnhmTZ9
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jfftP2HL3z8vQc;
-	Wed, 02 Dec 2026 15:15:41 +0100 (CET)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jfftQ4tfYzKmlc;
+	Wed, 02 Dec 2026 15:15:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hsal.es; s=MBO0001;
-	t=1796220941;
+	t=1796220942;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OMmpT/7AxW0lBJctoAJoY4Xk9BXBGIVaYLjpgTHbP2M=;
-	b=vuUkJeEBwT2qJNcn032tD8SaVdivcHdz7wo2Z4UrVwjuG7IBrmkr3mMfnZQ/Ha0/BBEDR6
-	TdaGJGtsBkpqwLrUjc79a0NFqr1uWBkzvFepfd9RE2CwumkBkiuSVdlnded8kZyOS0LFh6
-	/86orMhlqwgq+1eH7zcdrdhHsr74POx64DFDGFzSHaLilqLMt46CX8G7LQkYA4lIhNVrjx
-	HZjYDioNhoHhYuVSflciixA/wpngLkTkl5HYTqh1SLl8WZSTtchFGWr7qw8gdNg5Ksabww
-	2/d86CPqZOClvehnzxdoScrquRgZzca+ITkAJppO/RwkvRlUM1tHZ/Egnk2lXw==
+	bh=SvRep0A5zip2OeDwK4grw5Iyi6W37EIlEy4gzI6BhPE=;
+	b=pjnhmTZ97xTiKecWZgbmiREYGqRkBvZZUrHbN/ixOFdBOgUADz6CmtlO5YZoGWLVIkIrEH
+	D0hZK+I+i+iuxVF31kn8kE2IhYTGSWb4LdtFfpvtmFUe+RngtQ0fCCWrltX5OIvjgFJH8w
+	cMrmRH3fhEhzhJk/0zxgyEzOb32MA+DnfobsLzkT71h0QsTSGoIyb85kT/QMwpKxNoSqrr
+	vffRcVBPT5YKC2HCHd8Y9NqbrtjZNAg0c70GpIPqku6ehX5vpMEeG2OFxF9AZB10oC2Ak9
+	YsS+i/KbDrtm1Azmi7HU0aXu5RkOhEGZZQnTWeMsuGX09DcyWSitT9QQtZecaA==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of hugo@hsal.es designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=hugo@hsal.es
@@ -59,12 +59,12 @@ To: stable@vger.kernel.org
 Cc: Ivan Lipski <ivan.lipski@amd.com>,
 	Wayne Lin <Wayne.Lin@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.6.y] drm/amd/display: Hold the VRR vblank reference only on active CRTCs
-Date: Wed,  2 Dec 2026 14:15:40 +0000
-Message-ID: <20261202141540.3124695-1-hugo@hsal.es>
+Subject: [PATCH 6.1.y] drm/amd/display: Hold the VRR vblank reference only on active CRTCs
+Date: Wed,  2 Dec 2026 14:15:41 +0000
+Message-ID: <20261202141541.3124928-1-hugo@hsal.es>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <2026120223-action-pronounce-6103@gregkh>
-References: <2026120223-action-pronounce-6103@gregkh>
+In-Reply-To: <2026120224-dividing-wing-f8f3@gregkh>
+References: <2026120224-dividing-wing-f8f3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,7 +75,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jfftP2HL3z8vQc
+X-Rspamd-Queue-Id: 4jfftQ4tfYzKmlc
 
 amdgpu_dm_handle_vrr_transition() takes a vblank reference when a CRTC
 state turns VRR on and drops it when a later state turns it off. It only
@@ -116,15 +116,15 @@ Signed-off-by: Hugo Sales <hugo@hsal.es>
  1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index de16398e0ca07..d24b06e8c1313 100644
+index 28c164bfb7a50..817cc28ced490 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -8060,8 +8060,16 @@ static void update_stream_irq_parameters(
+@@ -7831,8 +7831,16 @@ static void update_stream_irq_parameters(
  static void amdgpu_dm_handle_vrr_transition(struct dm_crtc_state *old_state,
  					    struct dm_crtc_state *new_state)
  {
--	bool old_vrr_active = amdgpu_dm_crtc_vrr_active(old_state);
--	bool new_vrr_active = amdgpu_dm_crtc_vrr_active(new_state);
+-	bool old_vrr_active = amdgpu_dm_vrr_active(old_state);
+-	bool new_vrr_active = amdgpu_dm_vrr_active(new_state);
 +	/*
 +	 * A disabled CRTC keeps its freesync state, but drm_crtc_vblank_get()
 +	 * fails there because vblank is off. Hold the reference only while
@@ -132,9 +132,9 @@ index de16398e0ca07..d24b06e8c1313 100644
 +	 * reset state lost track of the reference taken before suspend
 +	 */
 +	bool old_vrr_active = old_state->base.active &&
-+			      amdgpu_dm_crtc_vrr_active(old_state);
++			      amdgpu_dm_vrr_active(old_state);
 +	bool new_vrr_active = new_state->base.active &&
-+			      amdgpu_dm_crtc_vrr_active(new_state);
++			      amdgpu_dm_vrr_active(new_state);
  
  	if (!old_vrr_active && new_vrr_active) {
  		/* Transition VRR inactive -> active:
