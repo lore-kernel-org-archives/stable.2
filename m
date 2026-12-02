@@ -1,118 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796244917;
-	b=OEIqIzJoZLzhMOHcxq7aLC39NkuXNL3cl4ajGuwUwyFk4dYUDh+W0fwuguddJMqBIN0N
-	 3Rtcx+cqi/IqcSm1H0EidBQeE6cacN40Tc+W6nqmoZ5Ux4JJv5TBOqy2YiA1tokqdkWJw
-	 x1/rGhEh1uBUuYItQJCwwGMp+/yOkF1E4pLLF8m5h0yMwgNY4sEX9bNVeRLDQo/X4rH48
-	 4egMIQ2cez+LByHmtD/YLraEL7+y2E6wNqYFI0fexM0Sy/C2Vq8OTpFbACGl7jU8K1Sai
-	 097L7WBZYOUXppfnDi8TtE5DQs6skNaNRpB7gi0gCMJXm+sC1oP2moCUOc3Qem4A7iA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244917;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=4iwHnkUonMujYd0R7kxpehZvQ2FzPXKti72CtmgaHQE=;
-	b=Ia5841wghuM9kZb6NglNEpFxyu6oZ5nGw1F4yJdEIvfmc5OhX8dr7n0UnuTjGZBXyMnK
-	 QpUaqK60zJxGiRKVTv9u8NZ7rs2i3/bkN42hM/m5oAYejE/9w6aHduB7RkR+2q0WitZWW
-	 7AvR046HiSUfrCkyofmupBhzMngxcrkXmdsRuKNSHPcRN+szeZeWBrCZrTfJQji4K9q6g
-	 6qTfJb2GlwZJrt864fCVxHxumr8qW4hD0/fwG/+GXnRDu+ZIv+73oTBy5bAP9oEqdB6Kw
-	 m3MTf+ijrwC9rJlJHpIbLNIb1+dYm4jNGbBFJDsmyQqEQt3VbLdmsGl6pVrDVICcwlQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="NF/ZRZqG";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HhPVhSQD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796245011;
+	b=M6y9qnam1iW0oQ0Rza0QiUaqIK61fQQ3zcG3h1NemDK3mKiKjFEZvD8wF29hxuUYhZSs
+	 HyWRRoAPdvhQtklW+v1FbW+UzZ0EzGLjvksws5VnAFT5Lr/ADJS3t7zgYFDa8nttJL1Mx
+	 fOLCEvqCpUIpmsjKelgGszlWmh6rueQbNRHKtyj+w2ySvjRC3V5WcDFZCr4teOaheAykZ
+	 xM3IBAel85ivnasosqjyCoxzsnpSywCmAUGKziG7lr4FM5FfG/n9Cgz8F6HqVW1kyIlX1
+	 ArfriSCQZ8NoLmU6c1hvXeTKLkIaio35jm0AbTGnLu6sz4aW/TfX2w4HWvLaDMjAuyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245011;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8SIcXLvns6rGhSotsiLZCn2QpT066Ez1geT7Xyn9ebc=;
+	b=q/BX/92EDrL7Q6xd5jPhvYHeajAfGrN3iMeFkeb45ee7QNDd1vI4e3G7ARjOMSCyLsWF
+	 /EH4tMzQp4Q4DhLdyzFZlSkXpSbAKl75Six6aceIDnCK+pYOiedoXLsrAt1oNssSKb37q
+	 RWEczevEl+9bZyEbQfDRPw9tVEG304XMggTAi7OYOU18xBhnwSsxxOiHaT7++VGIYqK/T
+	 RPT7kMHZV/ZPTSZneg9urKc82oiUVJcjeJTqw99CJLN9T6Ndhz3TME1iP6hz3HQMrdmUM
+	 J0Lq69Q9iukBceAllFl1K8F4wwiRKORwDeHplKQNSNVYS9Jrv5Fg2Gbd78FDvzDdqRg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GhZQ7r8J;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED4C606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 20:55:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED4C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18889606A32C
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 20:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18889606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NF/ZRZqG;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HhPVhSQD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796244915;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4iwHnkUonMujYd0R7kxpehZvQ2FzPXKti72CtmgaHQE=;
-	b=NF/ZRZqGqI2PKHPHJrsgNCeltv30diLQOu4D8c+RxYe5nVhIWyQiHEdZCVVpYIn8TA2NFo
-	Fc730w5JeL3ira9z0HfrVoJlroTzRICdiOAJ/ISC/FnbivywH5QY3UHiT8E6uIP8eRg/oh
-	K845LXw/ekDEzEBCv4pY3YR6FuPZGG8=
-Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com
- [209.85.128.197]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-385-mt3Z1e3fOQSzJG9mj3zVJw-1; Wed, 2 Dec 2026 20:55:11 +0000
-X-MC-Unique: mt3Z1e3fOQSzJG9mj3zVJw-1
-X-Mimecast-MFC-AGG-ID: mt3Z1e3fOQSzJG9mj3zVJw_1796244911
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b4cc42ac12so173531457b3.0
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 12:55:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796244911; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k3hiSB4lsnvHBY6DHAYXpN+YHysIwBlzzAgMBy9PoXi2ofJW5cNtKgBSJs86mvUKqt
-         AYE362w5YqhFAS1MvpYtV6ruqFHZvdI8CjEMX6OJg512VIrdSBHaJOxoLzTNSHYIUqOF
-         3xdGvBUKvu3O4yhRQuCIbLcwPQiklBLYJicelP2agrky3w5NZ1mKEcYbTs9dbkfdEMSP
-         sAjF6rFG7R3veGfVpOuX2MBrTmSuVLzR85Y/ZMzK+gedJCB2WMr7DRqAyvo8/5bRZOPJ
-         meA5FqUxZYLxrYnYt0OuEVnu/sruBCtYx5RwLV3xvehvTfyDtBwMyanxpIkvuxLCvmRf
-         CwpA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=4iwHnkUonMujYd0R7kxpehZvQ2FzPXKti72CtmgaHQE=;
-        fh=H/Vtod8mSigO2PDJnfg4Z9fnQD4fCbzjepmavqSBASM=;
-        b=Hr7uVhi4dwC+ydMSuNLTBtZpvS6tsQDeyL4HJI0F83dSr6OEJOMgvP/sjg4f3z18T2
-         VOdhk07faWhFOI5ZBDLdGdui2bC+6fcvcZ0yldI1faEjZYOy/yaeiq5cuDSn2mIETEAz
-         hzZSr9mCxl1Z2A8rMAGXxOck5K7lJpSV4TGfxr9isNZL/wncULPxbap0ANOXJsDABX6n
-         I0UOkMO8UHmWrU4TsNGYMQfborAVdM/o66iXjF0mbEBOABj46k8NR17vjZAXtUmoNsVZ
-         eGPtSL0zz8OYNEhnJ9PdNxbo6eB2Y9VDvvKeY+v+s5KfEJvwMNibCBlJZw3fIGPgildW
-         CTew==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=GhZQ7r8J
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so9185739a12.3
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 12:56:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796244911; x=1796849711; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=suse.com; s=google; t=1796245009; x=1796849809; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4iwHnkUonMujYd0R7kxpehZvQ2FzPXKti72CtmgaHQE=;
-        b=HhPVhSQD6K7L82Gbtq8D532OqvBAe65z7xSLK096RFlC0PKakkGLEzHMtOJn9cEeYe
-         VM4PkE73/KkdM2wmY1U4HDyWmioq6BdKBHlSqsXhNXK+Q8Ozo9+IuFvg8QCeJxc7WjmN
-         xxHSI88J7w8W8C7QzQ302wzZ37Vj714LRDhFuhYHtlNOqBVyWU+i1xUkp11DxTp7ahIx
-         h/2BQJJ/151hbJHU9mqaq4HseEBXMu0OJ5dS3W9Js4W+/zo2DtXYqAz3rpa1sqJ7ao/B
-         kUMsQ8EVNVQcmAyEUhPP2ar8QHKrf9tkYSZSw9StxabR/Aqicu9p841XgONJDAMEbW8E
-         ghkg==
+        bh=8SIcXLvns6rGhSotsiLZCn2QpT066Ez1geT7Xyn9ebc=;
+        b=GhZQ7r8JeIvPgg2OD7ao7plQcYxlsjbddPrOP8woyfacRMFTHHuBdf0XeEejOAPcZT
+         nI/Jz7aZdPVKYfp224u0/Wc3u0K9Y+NTziPB1S1l/OINVrOt9AB+gvQ97wNbm+0Oy4MG
+         /oAvTJ89FOVxoCGF9FW2FLrBGWbmMcTI3UCvNH/wtlLdhVsAJFhWtmoZ92SfNm7ktrpF
+         /YqljGFQ4MOYOTPJZNPIhd7v7D9wgouBhgifCFd2HBsV+y6j2RW1vnFL+HGUHK0sdNuu
+         f4aT5J/Ees5/CV+7LGdEYrX0XtF7NyMK1S2gmhrX4mwZpjGnfGYWmmd6RmyV2ESovH8j
+         J2aQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796244911; x=1796849711;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=4iwHnkUonMujYd0R7kxpehZvQ2FzPXKti72CtmgaHQE=;
-        b=GZWP3SJ4kkhCwck3jcAK+PPPIX6GjzRp1qzqW223SG7Wt1b2dTcoufuMkgAsreIxCn
-         k4aoiGepngsXI/T3EF/q4GkJrSfutDeesTvUYwHA6h1y0684mmoSRNHBPnRvtZUuj79h
-         t81tbO3aRn88Qd4IopgxYBZcBM6a1/7FamL4CI0UnXwFXYuIgW2vwhJLAXhg67SA0SGv
-         NHMWx0IV16PwoZtVnA0mX81BtZPC1uy5PEM4t/biINes/UIWaJA8OhRIpUJhI8ipkHya
-         JQnQOMKLJvSMUWYs4ZVNdz/PJBQYgCTzKMEamckML1AEXlzQyFJjA7To81s478PyVB7D
-         wwmQ==
-X-Forwarded-Encrypted: i=1; AL+hErGjFTH7YLwYjKUHzl0FcomclIemPJ+tldcOYLlHDnWqJGLaavaC1jjcPn5Y+yV6jNKgxIwUUHk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/vIFjVdfaiiqMChPLIDpneVS/rSxQcgPBkhssjXnrBtgKF2bP8
-	d5fZ5Rb1QYFZgShaxHmthwqA0LtJ5faDhcpKoxQROHKAoxpYrIFaFLMQzHnOB7h/TV0rQG8Z2Mh
-	BREEZFuUteYK+WqpV0wAWAwvrwAW/Wy1asbRvlmoNoGbWbjxwmASvmOpOrHbZx6nYKFcwe5gNeI
-	huRXgQZjmuMYvTHXIsqhY1COpis2FZf4X3
-X-Gm-Gg: AZFdTZd7b0TTlDVVkI0rYQe8x8HmQM+qeFikTZlkBGiInPsOLG3CrTnUoc8PvtUqF/t
-	Ggo1fspVmqq3dRn5NSnM1eetgS3ZECE5/zTs8EO1yzfJ10gPzu8oQU51rakfyxZS7kNnQu02FI8
-	1Fsac1ZJ0ZmPnp3nRCepEFPJQ8n4sZlYMoBm3xoK6A+lqMNGDOvWOoaFWkxRbwDxn1u007AxDKv
-	jCDqQUZxf+QvWb3LRm24iBi6mNCT6Dhf/mBYtrQxxsP8w==
-X-Received: by 2002:a05:690c:c04:b0:8b4:c8c5:6b11 with SMTP id 00721157ae682-8b5204f087fmr237029187b3.36.1796244911021;
-        Wed, 02 Dec 2026 12:55:11 -0800 (PST)
-X-Received: by 2002:a05:690c:c04:b0:8b4:c8c5:6b11 with SMTP id
- 00721157ae682-8b5204f087fmr237028957b3.36.1796244910513; Wed, 02 Dec 2026
- 12:55:10 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796245009; x=1796849809;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8SIcXLvns6rGhSotsiLZCn2QpT066Ez1geT7Xyn9ebc=;
+        b=OIiF/M342q2X2pqUyXH7RQ+m+pXIIN5k5ZZKqiN0WcSb8N5ceHpBUpmZAqsanxYR1b
+         N4K+pM5URJKPsfGZd5jnV8bvUjzYGgdkR1ZP77Ly0JJXrvqtYMx0svQOo+V5q4h01sTo
+         JuoVec2q9f9wMbVLTX6915lFoPsD8qAeLPfN7j6z88fVIRDZGvfmOLMysaTd1QgoRsca
+         PK3eGowOaFOmgBhjnQIwUi24hNJu8rumUVA3FjqxjMp43R3ey294nuLIP5Y22miT4H6a
+         qaJKy8gtGiSkl+9RQZa6NniCaUqt25/H5SyRyCts+b0OM06j95uy63wyEpbfyA608NPF
+         Qi6A==
+X-Forwarded-Encrypted: i=1; AL+hErEpBRNN7doLej7+UZn/NBjhZJr1fhqGKb9phmez14jB77utLfDmR6oFF4v7YoVJDSToW6Zkvu4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+coLeAeqNBm6LoCgaFDzaKnLBZCTgj/WjqnixF9/woaiGOeNSL
+	B6NzdTeDOFFAy2cdNqX5jIbC1WKLVKNUv6yuKsOI030YNmxdG7nOmOwc+F/ToFsa8LE=
+X-Gm-Gg: AZFdTZfbGBxz6D6YiMVZhprdm1FErdCB9Ua29d3itC3X8b3HdkBezd6E0m6jB7DVl6I
+	tJVyI4SmRMF71BqxvH+MaYcrQaDg8Cdh52z5WJXo8w8rHigAu6nWsnLsQE7/oEYlcB1PQ1/AzFa
+	JTS5VXbh0AmhZCQAJRtVALQGdF1UoHScxmXNrWnpI7Fhmdn+uzXratVKHCfOzGv1sXjYej2TDLH
+	fyQJytp8dVG0NIliSkGOFeu8l3KrMfm7e8GbF86UusllCXrpkBAick1UOIUvAyKQXNUz2KlwFP1
+	Xz8LbohcKeLGz0JlrE5R6c8LTh8qV15v4X8vQyHeqy+ea7eOyvPut1DG68EKwaRrjktFJlnvbZH
+	eCKvi7ExXFX7PJgID3D9nsGzXXYKNx49FAMJy9XeNlMmWPNHF+vOnfav+YxNhWplKyN607Qe3Uz
+	BzTyuuVeZ+v1lEohDbrEFjEKsvBrcuXzmYY6tV4MCHG1KvgOZ2lTVPwiZsF2NnxLRBUah4T306G
+	a9cyaU0jVbmm4eUxt+geCy/wV0nDp7A/1AZKfnCUrQRdZmEig5PYfXOTLd27L3ZZdqPDxb/XsHN
+	/o5ZvK9E8MSG1EW4bAUD
+X-Received: by 2002:a05:6402:440a:b0:6ba:a799:d9b2 with SMTP id 4fb4d7f45d1cf-6baeb8952e8mr21452627a12.25.1796245009327;
+        Wed, 02 Dec 2026 12:56:49 -0800 (PST)
+Received: from [172.16.0.229] ([159.196.52.54])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4d7basm21926157b3a.21.2026.12.02.12.56.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 12:56:48 -0800 (PST)
+Message-ID: <bebe3421-ee68-4871-b755-8d3be8a5a658@suse.com>
+Date: Thu, 3 Dec 2026 07:26:40 +1030
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -122,143 +92,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202141814.668810-1-mark.syms@citrix.com> <20261202155751.690482-1-mark.syms@citrix.com>
-In-Reply-To: <20261202155751.690482-1-mark.syms@citrix.com>
-From: Andreas Gruenbacher <agruenba@redhat.com>
-Date: Wed, 2 Dec 2026 21:54:59 +0100
-X-Gm-Features: Aa3M54oT2sJqynTUJ5rhxHsghKRfS7wyu4hTKlVytFUOOQxYTGY6E52F-B_ZuTc
-Message-ID: <CAHc6FU5qtZa3vwWD8WtPo9Hs9cG6UV14ePCnc2oNKPWutbEihA@mail.gmail.com>
-Subject: Re: [PATCH v2] gfs2: Revalidate the cached writeback mapping after a punch
-To: Mark Syms <mark.syms@citrix.com>
-Cc: gfs2@lists.linux.dev, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] btrfs: fix bytes_may_use underflow after a failed tree
+ block allocation
+To: Vlad Poenaru <vlad.wing@gmail.com>, dsterba@suse.com,
+ linux-btrfs@vger.kernel.org
+Cc: mason@kernel.org, osandov@osandov.com, josef@toxicpanda.com,
+ fdmanana@suse.com, boris@bur.io, quwenruo.btrfs@gmx.com,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, stable@vger.kernel.org
+References: <20261118170332.992625-1-vlad.wing@gmail.com>
+ <20261202203656.3429321-1-vlad.wing@gmail.com>
+Content-Language: en-US
+From: Qu Wenruo <wqu@suse.com>
+Autocrypt: addr=wqu@suse.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
+ FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
+ Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
+ +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
+ WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
+ /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
+ qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
+ rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
+ Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
+ E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
+ vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
+ g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
+ AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
+ SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
+ Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
+ 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
+ os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
+ UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
+In-Reply-To: <20261202203656.3429321-1-vlad.wing@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Mark,
 
-On Wed, 2 Dec 2026 at 16:58, Mark Syms <mark.syms@citrix.com> wrote:
-> gfs2_writeback_range() keeps using the mapping cached in wpc->iomap
-> for every folio it covers, but punch_hole() can free blocks inside
-> that mapping while writeback is still walking the file.
->
-> This happens on an ordinary buffered write. gfs2_file_buffered_write()
-> runs with page faults disabled, so a source page that is not resident
-> makes the write come up short, and gfs2_iomap_end() punches the
-> unwritten blocks it had just allocated. The retry allocates new
-> blocks, but writeback writes the retried folios to the freed ones
-> through the stale mapping. The new blocks are never written and keep
-> whatever they held before, exposing another file's data. On a
-> cluster the freed blocks may already belong to another node.
->
-> Found in XenServer, where suspend images on GFS2 picked up other
-> guests' memory. A reproducer that writes 512 KiB extents from a buffer
-> whose tail is repeatedly dropped with MADV_DONTNEED, with
-> sync_file_range() running alongside, corrupted 11 blocks in 20 rounds
-> before this change and none after.
 
-good catch, thank you.
+在 2026/12/3 07:06, Vlad Poenaru 写道:
+> Hi David,
+> 
+> Gentle ping on this one. It has Reviewed-by tags from Boris and Qu.
+> Is anything else needed before it can go in?
 
-> Count deallocations per inode and reuse the cached mapping only while
-> the count is unchanged. Never reuse a cached hole either: blocks can be
-> allocated inside it without anything being deallocated.
->
-> Cc: stable@vger.kernel.org
-> Fixes: 2164f9b91869 ("gfs2: use iomap for buffered I/O in ordered and writeback mode")
-> Signed-off-by: Mark Syms <mark.syms@citrix.com>
-> ---
-> v2: Also refuse to reuse a cached IOMAP_HOLE, which allocations inside it do
->     not invalidate (sashiko); add Fixes.
+Now merged into for-next.
 
-I think we should track allocations and deallocations, and if only to
-keep things more in line with other filesystems. That way, we won't
-have to make exceptions for holes.
+Thanks for the patch,
+Qu
 
->  fs/gfs2/bmap.c   | 16 +++++++++++++---
->  fs/gfs2/incore.h |  1 +
->  fs/gfs2/super.c  |  1 +
->  3 files changed, 15 insertions(+), 3 deletions(-)
->
-> diff --git a/fs/gfs2/bmap.c b/fs/gfs2/bmap.c
-> index 35b0d8d41b98..9832dcd5132f 100644
-> --- a/fs/gfs2/bmap.c
-> +++ b/fs/gfs2/bmap.c
-> @@ -1999,6 +1999,9 @@ static int punch_hole(struct gfs2_inode *ip, u64 offset, u64 length)
->         }
->
->  out:
-> +       /* Writeback may hold a mapping to the blocks just freed. */
-> +       smp_mb__before_atomic();
-> +       atomic_inc(&ip->i_dealloc_seq);
->         if (gfs2_holder_initialized(&rd_gh))
->                 gfs2_glock_dq_uninit(&rd_gh);
->         if (current->journal_info) {
-> @@ -2515,17 +2518,24 @@ int __gfs2_punch_hole(struct file *file, loff_t offset, loff_t length)
->  static ssize_t gfs2_writeback_range(struct iomap_writepage_ctx *wpc,
->                 struct folio *folio, u64 offset, unsigned int len, u64 end_pos)
->  {
-> -       if (WARN_ON_ONCE(gfs2_is_stuffed(GFS2_I(wpc->inode))))
-> +       struct gfs2_inode *ip = GFS2_I(wpc->inode);
-> +       u32 seq;
-> +
-> +       if (WARN_ON_ONCE(gfs2_is_stuffed(ip)))
->                 return -EIO;
->
-> -       if (offset < wpc->iomap.offset ||
-> -           offset >= wpc->iomap.offset + wpc->iomap.length) {
-> +       seq = atomic_read_acquire(&ip->i_dealloc_seq);
-> +       if (wpc->iomap.type != IOMAP_MAPPED ||
-> +           offset < wpc->iomap.offset ||
-> +           offset >= wpc->iomap.offset + wpc->iomap.length ||
-> +           wpc->iomap.validity_cookie != seq) {
+> 
+> Thanks,
+> Vlad
 
-Can the cookie check go into a gfs2_iomap_valid(inode, iomap) function?
-
-While not strictly necessary, can we then wire that function up to
-.iomap_valid() as well?
-
->                 int ret;
->
->                 memset(&wpc->iomap, 0, sizeof(wpc->iomap));
->                 ret = gfs2_iomap_get(wpc->inode, offset, INT_MAX, &wpc->iomap);
->                 if (ret)
->                         return ret;
-> +               wpc->iomap.validity_cookie = seq;
-
-This can go in __gfs2_iomap_get().
-
->         }
->
->         return iomap_add_to_ioend(wpc, folio, offset, end_pos, len);
-> diff --git a/fs/gfs2/incore.h b/fs/gfs2/incore.h
-> index 1ff19f87d3bd..997c9de9b4de 100644
-> --- a/fs/gfs2/incore.h
-> +++ b/fs/gfs2/incore.h
-> @@ -414,6 +414,7 @@ struct gfs2_inode {
->         struct gfs2_blkreserv i_res; /* rgrp multi-block reservation */
->         u64 i_goal;     /* goal block for allocations */
->         atomic_t i_sizehint;  /* hint of the write size */
-> +       atomic_t i_dealloc_seq; /* bumped when blocks are deallocated */
-
-There is no need for an atomic; see i_es_seq in ext4, for example.
-
->         struct rw_semaphore i_rw_mutex;
->         struct list_head i_ordered;
->         __be64 *i_hash_cache;
-> diff --git a/fs/gfs2/super.c b/fs/gfs2/super.c
-> index c7777b8565a2..f89e18317f5f 100644
-> --- a/fs/gfs2/super.c
-> +++ b/fs/gfs2/super.c
-> @@ -1551,6 +1551,7 @@ static struct inode *gfs2_alloc_inode(struct super_block *sb)
->         RB_CLEAR_NODE(&ip->i_res.rs_node);
->         ip->i_diskflags = 0;
->         ip->i_rahead = 0;
-> +       atomic_set(&ip->i_dealloc_seq, 0);
->         return &ip->i_inode;
->  }
->
-> --
-> 2.56.0
->
-
-Again, thank you for this posting.
-
-Andreas
