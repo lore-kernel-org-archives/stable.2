@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219368;
-	b=jPhGxG8i9UEMfcLlkxNNNT+P6xNBxTXFEpNHQpsyIQcyfE6ZbKHVjj1C4bMdaHM0RuJa
-	 fxHtsZefWoysy2K2n+NDV/Q9+z2LKLYfCubvabyYsj98CCBmktzatF46b5HLhpUrTjG7W
-	 UQfliEKgSldYsOelFmnPYmZeQMc25ucHFzlWY9dE3+c2vpfMrsnHABJFFourXzVKQvOSw
-	 8MGGuooUzDba+aSmcC7xCCxGS6yWyL2dnM+MeD15BMV5b+How2XNzsFdAIswdV8y+kAk3
-	 ulDXv2KioaSwTV+JQj0yZ0E0lhytKtIm+dzCThw5be2QLjNFM+6ipkPo4CGTzCATRvQ==
+	t=1796219371;
+	b=s5QLPGGhfuL/gc8w2t19SmOWM7KSDGGDve7EQX2qfHqZoUYrXwUGDSgTuk0Px3ClAmCE
+	 0Qh3AHhg6VeAftw1ZSURUtfALtkTzPKYUi0N9N8RhIOvNqVlHorOD5QWhl6M/C/i4HJNi
+	 mor9fJ0aVCf11xHY745VMyhgxN9bBYVRfoHTXggnAxgAXij6oktSQ4wP+uJGVgxtSh8kd
+	 EhWWXBb2XFca3pUuAudH90bZ0bFwGiBJ3FLt0kEpA7hTDdeKsPyEBlaNLrnDIm+JkLwNp
+	 DnDhSf5YYFCXUZnxHEvLCzOc3tBlIv9lZaoBith1rvxjOuuHaW3YzS0GwpRY+xwJ2SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219371;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Yx8sSBxbdlo3MOXMgPar30b2NzhX45Srica1gABK5sQ=;
-	b=E3LUsiLEQW8MwF/tzV70ZuvuCoP1v4Evly/q4jVpViPYl2IVGI/4kcLvmWlHdVJr38Ri
-	 BqFjZ/SYrFqKhxo43+gGg9oBmCUIYnza7Ju43Aqlm7GHev3S7RGwOCXe7Zs1L89/4G3dX
-	 D7Vv08ZaDLK3g42X96SWmQ0Vr5wglqJ1Y9mjS2s3w5hWoKe8i84toMH5Us5WMKo1bU74Y
-	 1trtaVeOIZ1pYRR6z6E1JUNyaoWjLd7jYr0LDkuDdUXn9PqE12LumxdBGn9vJe8Odve3P
-	 xswPtiu07c9S20SCegrqCgGGL6ksW082FJK+5K+3wh2yUZh9BDBdyoJ8CnLexw/N0iQ==
+	bh=foJ4HFXHTMuJt9DGEceF/o4jTz060lqDlsqjJSsimoE=;
+	b=LcD8HyXC6YJ2lGK7pBVIOGx7QWFZOiGqiUP5O1wtsH7ZF6h4wwBMn3OXj1e+UM2K6QlW
+	 08SZ51Q/Z9/hScKlOlxm9SvJWRM/7Vg17E+iwFpWQNX36RyEOeNhKzi/FIm7GSseibf0W
+	 tzAqBlt7zfxRV7XuMmSlxE4+b5Ok0TFO3PmKT65lQQhNJvNcvrTYt/oquhFaLS4CLYlpY
+	 v28vkHZtypkTTfMzjFApkbB5lwdLP2u/D7vNIw6jYtsK6KdfywMSf8iuKfL7Bb7qvVHs5
+	 WrUThccr1RspKgRt39friBQonQ4Ag0dilPJG7rWQxYVGVD2mnxDRL8SUezv5YZqSnPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkRZoHyh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Xlr+8/p3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48988606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 13:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F5EF606A68E;
+	Wed,  2 Dec 2026 13:49:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkRZoHyh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDF781F0092C;
-	Wed,  2 Dec 2026 13:49:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xlr+8/p3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 680DA1F00A1F;
+	Wed,  2 Dec 2026 13:49:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219367;
-	bh=Yx8sSBxbdlo3MOXMgPar30b2NzhX45Srica1gABK5sQ=;
+	s=k20260515; t=1796219371;
+	bh=foJ4HFXHTMuJt9DGEceF/o4jTz060lqDlsqjJSsimoE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QkRZoHyh0YE8ppELcngvXAuWQXrXLRGQj39rHRdPcF18sdrkvBhT5Hi+hC5olQ2nd
-	 MvmHO7ghNkXiPzn3MJ/qXOOs8OqjL4/YsHyzldm6wcISCKOnDSuIuceLRE9HvgFjVh
-	 Mdnpw583FTWJ4n19hM8g2kUoENNtWs1l5U88hDmlJK42IYYatV6hbm0P01Koa7FYG3
-	 Ng+MRtOl8ZM/Tn2KCECmkIidXKgBKt3/ZFmCIgQMCu27YR9BwDPRsMmpuTNRB5aMNG
-	 ZF9YgDFVO7Twf0Gw8vKCsTsvsKKg5haKLx2DUGPT4szNYbskvd/NgTunKrQfefIy7E
-	 vzzOqi2dEVbDg==
+	b=Xlr+8/p3PVKs1YTxTTJiroGtTuMn3B1V17y2gKoDWWiMoGgJ26eX+0Yt3i1LOuEbA
+	 JYsC9ZKJI5kzcMzj/8VKxMo4GFhDxekyTsZYbpYTp7jQwbL8fOXOq3wpVXJj4bjsvS
+	 G+Fo37i72fDcynu8913Af5+I5VuXMoFUAe4wsMIiAM/XeohrEnDKETMhWXvsBJxkmo
+	 g/sZ+Gmli05Iy4GO3st3Vd04QD01qoGVaMLlEQPNbbevDpD0XvHIwACwa1il3K/fxQ
+	 PEn+9AB+5mIAy7+UhI4Pri/4sdM7z8dvsyewpzrOkladB8Lk6GCx5L59Q7XzKOYeYI
+	 ttzxUgU4EseSw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	gregkh@linuxfoundation.org,
-	pkshih@realtek.com,
-	phhuang@realtek.com,
-	kvalo@kernel.org,
-	Tanuj Sharma <ertanuj96@gmail.com>
-Subject: Re: [PATCH] wifi: rtw89: modify active scan rule for 6GHz band
-Date: Wed,  2 Dec 2026 08:48:37 -0500
-Message-ID: <2026-12-01-1-daily-reply-0024@kernel.org>
+	Andrea Righi <arighi@nvidia.com>,
+	Tejun Heo <tj@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Kuba Piecuch <jpiecuch@google.com>
+Subject: Re: [PATCH 6.12.y] sched_ext: Enable tick for finite slices on nohz_full
+Date: Wed,  2 Dec 2026 08:48:39 -0500
+Message-ID: <2026-12-01-1-daily-reply-0026@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130133920.36336-1-ertanuj96@gmail.com>
-References: <20261130133920.36336-1-ertanuj96@gmail.com>
+In-Reply-To: <20261201100829.1669582-1-jpiecuch@google.com>
+References: <20261201100829.1669582-1-jpiecuch@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +65,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Remove the cancellation of active scan with specific SSID when receiving
-> beacons/probe responses of that SSID.
+> [ jpiecuch: Adapted path to kernel/sched/ext.c and moved scx_rq_bypassing()
+>   below the !rq->scx.nr_running check in scx_can_stop_tick(). ]
 
-Queued for 7.3, 6.18, 6.12 and 6.6, thanks.
+Queued for 6.12, thanks.
 
 -- 
 Thanks,
