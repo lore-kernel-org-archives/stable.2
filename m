@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221342;
-	b=0SsJhaf4YCr1hrESYD1+JIEzPNki4tyVHf8evpo4iEuYwC1sfYFHmIy7c9PBGrkWbn+h
-	 j5BFJJZR+17RZHgwxMDu7AMxLmoKcP2EU2gLc/5g3T2R1O8fUdt+l4APuvr8r/VUsBHTl
-	 BYBOqvy0sXyPkKPr98Ucev/qOm3MIVI3MUN9vPSxwCBaAAKw4A7IhZp2mUmae4EVuByss
-	 oLV3pSYwPokx6jKtr+A4rUca0XfRroz+1MUt3MLrzeFf9z2bWwavL8XCXjTD3hSxKLPiC
-	 CH/mV7wYaUi+mCBcoksBFbrno1oFJ5KcD47hn1lO0MeiZDHF7lnjhaS8hGbTMZTAIkA==
+	t=1796221345;
+	b=YcJYb0Hh9Oy2HtRW44gwugxk7bzgjkIhkMHngu6qD4uxqHzNmnW6RkWoOARV8kDrdBJh
+	 yQKWzf39brIBhWD8P3T4E3qykQOpc0ZkoeVaXfPG6Dzbg7+dAWMBHNr4ixbOHqMJvltSS
+	 wx4TG09oCqtKfUjD0L40aUVrLfm6fDhQDNYukrfXckm7vnZSmS5gSG/N4idQoOZNhVnm/
+	 yfgsp5v9rJmHY3kTYH4mM1CnwrNGeBzVswVp4O4p8f5oBGi7N5DuritYU9bnnFCJ2d4rk
+	 3Tx3K5etNi7CUwhosxfbvDpDAyXQlhiToxMC10efJaXv3phL8RjBj8DQ64ni86jM7Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221345;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7nmn6uCt7dKWakQ7FZK6kU2KeinRznLQpqgzR/qYiH0=;
-	b=yiy266UG/vViuZYf0DsUhQdQVyIDyUGLAmpNXk/bHRv/0Gy6lMNX63nchH1O19W5kUPq
-	 JkFVzDqdlsVI0oMLt6ED4FpoQtzwBK/eonVhkX7clDuyLscW2IzHAEccvHXznHA0yBy3U
-	 Io104h2/zlNqB4VJQV9ZPVgj/lZdUPNID23aVlyfjm/Zb+ZCldsI2jYkuSyCWUX3wxfWY
-	 dcbRv4XtUJHG+wSwmrrRsEGwGGzBgWQW5rL+w7gBGUQam5ix/q9Q0NL6J9oD0zT0WB4on
-	 XIZ7cl61K5zlhjz+SGpDpnZ3r9gqHqqV34DKDdcNW/P6YhYFUXCe9Hx9LYjJyudb44w==
+	bh=Bd4v5JkWf4Whg0RG2SZOFHEGzp84uqn0AwRRO9+C2kI=;
+	b=u6HavwFEvGHmfeNO8QjPDV4L2eOvY6Yq/OciRvRyh1lYopOMwqK49g9uk757T5vwIylY
+	 +/oaQidpWHcvuQynINg2GJcq1OuMgFsnM25ClEnh1nx1qcm7PgnYyzdVKslMNhRBxraMy
+	 z1h4afJwM/vDwBI5/FH9an1DB1fk8m7B5pXcdLxAdiYJKWL1Cq/nBuimXzzfaHu8LLMvK
+	 IJcQvgLrA4cQLX7H/pZTyy7KUWQbEMN19HMYXISeZvd3XxViPTv3N946tSEJYMvZJiM60
+	 THX1Nvc3pf+VoCEevyvgVU3D0ERXjQSg27zn4b24NiwsGYGUJQLQ71rCK/eNnFHFEpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=moo4xucb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wk/iZk4a";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC18606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:22:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74231606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=moo4xucb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99C191F00899;
-	Wed,  2 Dec 2026 14:22:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wk/iZk4a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF1B01F000C1;
+	Wed,  2 Dec 2026 14:22:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221342;
-	bh=7nmn6uCt7dKWakQ7FZK6kU2KeinRznLQpqgzR/qYiH0=;
+	s=korg; t=1796221345;
+	bh=Bd4v5JkWf4Whg0RG2SZOFHEGzp84uqn0AwRRO9+C2kI=;
 	h=Subject:To:Cc:From:Date;
-	b=moo4xucb7uvZxd4bdiGL+Ee6+NP0uV/3u1E6M3izDEkL8X+9D35xjFaxyeE3jmRVJ
-	 7tThUGyHBC7vBRqbRjs1DSROMdGNpZG2b/ciGqzMOUVh47YrofeTfTJZ/QVV485toF
-	 3Bc8NrEscVMTOzZhKr5EIkCdvHMlwPzMiOInWEX0=
-Subject: FAILED: patch "[PATCH] riscv/mm: fix hotplug page-table destructor handling" failed to apply to 6.18-stable tree
+	b=wk/iZk4aHuh6CUjaIaF/gx+OMmtAOnyfg9G2hcBwYSJySM6b9ycCy8d3u1kHz3Bdt
+	 EgaLbSR+ZP333eYOEyAEaGyNAgpppJgYCB5jNHGMiJfH9uA4FqaKcNxklZTfAZTh7W
+	 DW0xAVIUAIxxXvthcQ2coE4xtnE3GrGG2HlCZxwA=
+Subject: FAILED: patch "[PATCH] riscv/mm: fix hotplug page-table destructor handling" failed to apply to 6.12-stable tree
 To: muchun.song@linux.dev,agordeev@linux.ibm.com,akpm@linux-foundation.org,alex@ghiti.fr,aou@eecs.berkeley.edu,apopple@nvidia.com,bjorn@kernel.org,bjorn@rivosinc.com,catalin.marinas@arm.com,dave.hansen@intel.com,david@kernel.org,kevin.brodsky@arm.com,mark.rutland@arm.com,osalvador@suse.de,palmer@dabbelt.com,pjw@kernel.org,stable@vger.kernel.org,will@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:40:59 +0100
-Message-ID: <2026120259-helium-feminize-79c5@gregkh>
+Date: Wed, 02 Dec 2026 14:41:00 +0100
+Message-ID: <2026120200-attire-reaffirm-b25e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 352fca06aa692848a9b95f43740b4939f495ca4b
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120259-helium-feminize-79c5@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120200-attire-reaffirm-b25e@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
