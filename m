@@ -1,47 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.27
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796221041;
-	b=Duwaw5q1KFTqkRxiPaiOtLJuqRlZNVobiq+RU8lSLo0jQY3baPXt6fSFkO+I8U0+9GS5
-	 HhFsjPRrLQtUl6BTDA4a549rJ4Py2cFDaqUAYzFYKp/7iuYJf6r6TSyXHkvTFkDrYZunl
-	 aPP7s/g6Z7ebP218GeFjH4LtHt0kF3p9u9J2DI/k7mentpsD9/fSaJ2bQmu6h0yTXX8R2
-	 AoTqXkUaUpKjHAUOM/joKkjBepirhBKNsxE8CswpzcQiyZkkbVvCWCg5XmS86LMG4rb8l
-	 +HsuumBjF22uE+VdnuAiAeIwK3sNpuZ8+o809LhvzKMu1DC22TEw75DsfRRYQyypP7g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=agaor3yGC+UQaFow3vnd2lkDl48zF3W2NA2lCdD7YDS68h6VFFVLpWtbyuxgC3OvJ+r3
+	 LE3PHRvU7Rw8Kx/I88aWn9OOPvJjixximvUm5dXlAhNHYK5Z8A1e4gmCRwbsJI47ktnbZ
+	 jgGKMZbzP8Cn65JmQSGAUU9NnFjWL+35c2EZJUpGTcGCtATv/1+9CddijzwqUheBv65J/
+	 ToWAUcKjDp4QGmBptG8X28tieQF+ckJwNeGNOBpAsFaIML6GK/MOz/vmMebu6jReQ9vaR
+	 1Rx05IQgrTpSl7TivgMmYGiYaZQwKSqTD0DZl92tGt+HSp56BXMZQf5BDMrycDnYi7g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796221041;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=HGjTfzXzg2A2vFHmMd+t0ogzQXFQzcyq7jWL2EuJgmU=;
-	b=J9nfnst2RY9tReiGJt+yhC7HBq/7wlPfJv8FIDkXe9yHk8SfcEGpNjCdecsvJvCJ7OTN
-	 GooBGC16ApAmW+TD2Km+AUL1HxCkDjr+cY5+7hZ8urN87BHT+oWmQhb97jaVR86p2A8KA
-	 8PWV/EBM9Ytq28GobbYGLnlDERO6Tl3PLFIZvxR58h5fdGkfGr3tBq1xkhU9BhA4XJ8Kx
-	 GZ/yFBbMD2w8n6EGb8LKMqEyhCSFnYA9KvlrWb5se/pd650fSeSxbcSU61BL64ucaXfcN
-	 t5foo8y+1Ns4UZRzkM0Uatd0Oj7HQnVN96nINI9gJZqBdtwp7Ik3rIQjuyp0LBbw84g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ETb7VTZd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mVuq1+qlaBxL/ptKhR6eydeGtMkvMDjJCv1PN4b3AJA=;
+	b=40lreQduazcYbVPA4j2y8imrpIxRhDm3CSmO0ur8NJYImL1Gu/Kbd4WcdikJaNdfdUOU
+	 HknE52cRcjJQIAOQLUTJoTs+l/bYMuHo+PtMwk+0yeHusIPG0qifBZBIz9cJ8fHWN8oYa
+	 GA4BXhGERVYv9eyCPoP0v64wTT01PG8Rgh3YtcuJLt9jYAifEVfOTOl7QMh0E3WsTZ676
+	 E5FPV2XzfclZNzNl43JsGDkZFa29f5MpGcsx9xkNfTtEntJKb+199zgGNQc1vRv9YsCwP
+	 qdw6HgBovOCIBiWrAxhyaBeMk5YP9dm40xIAc/zCKufuYmgLbQoi3474hxHPj41EylA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b="lb/26i7o";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.27
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013027.outbound.protection.outlook.com [40.107.159.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 648EA606A32A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:17:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D355606A31A;
+	Wed,  2 Dec 2026 14:17:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D355606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ETb7VTZd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CE2D1F00896;
-	Wed,  2 Dec 2026 14:17:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221040;
-	bh=HGjTfzXzg2A2vFHmMd+t0ogzQXFQzcyq7jWL2EuJgmU=;
-	h=Subject:To:Cc:From:Date;
-	b=ETb7VTZdE7VjyvufNGMoLSAQa0EI0OdgbZuVlHegrIJSCe2B/DbBYWfaIOrjpIfuI
-	 8WfteIp2nD1OeI//VKk3C1YRHkl3qEoDlbeLppoO+tAerfgTBbRxPvxlMlpOq4rkS1
-	 9DCXMY0AxlFaC3hBCAByPaZeZK0Vp16BAAO6yAKw=
-Subject: FAILED: patch "[PATCH] fbcon: Avoid cancel_delayed_work_sync() in atomic context" failed to apply to 6.1-stable tree
-To: yaoyiqi3@huawei.com,deller@gmx.de
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:00:59 +0100
-Message-ID: <2026120259-publisher-willed-5e68@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=lb/26i7o
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TYwMfKXrcS9mswoOjd+FEA6BVW9abZA7pM4ytm1/7tybs/3F87FQ1jmb/kykQDzaDdPlCMi0AWmETMJ48+FPJ62bdRxDbAIpCWioXI25gNp5E2WiqmpOU2/5zrE9fhzu+f9ozc4z5HycR7k9wdI0ey69bhuzWZWqdaxl6IuqHds/Ruu2ZjCIGo3LP+BEQCR5UyhC8SkfaRTEGwmca0qDgk+a47dYxj3COjA5zcFdg5z/qeE+IJellGUJgVbi+K6MVdXYYA2Jpiu6lEajbu4kEKuaD+bhzhuQaShMsLgBvHyjv6HTRK+neuAYAkFNaBKLCKG0bSHMxJ37Qq5eOtm32w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mVuq1+qlaBxL/ptKhR6eydeGtMkvMDjJCv1PN4b3AJA=;
+ b=Qz3B1l1LWO5IjROqXIdum6hvw//ftL0GOdhITfBc9iacWoEBwG+lY4MdkVEETaHI37Ipq3X2BD/Ou+NzXI9amJddmp4ddhBtneXqARD3BiW2Mv0SwpySOEl3KLp/MCRuUT+1YzBwyIy5K59TvHeJjyd3pM4gar/7nC+qYeEvxCO4TxuhqQNTvVWkNzX8gf8vLjHs2r3tSxmd9vbM2DzSTLuDCgLtokTY9q2IyPrtunvdYo5zQDFvIYF2gzDCfCW9uB+bIEUa5IOn8II9Nd7CmizLdeubxCrKZg8Si2xnGCShIFoJrJIiZn4C2UG7xbJ+DOnTTwtddfUZQxz8MJNT2Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mVuq1+qlaBxL/ptKhR6eydeGtMkvMDjJCv1PN4b3AJA=;
+ b=lb/26i7oqnvUMLjvjvtaaKmsDKjOUV6YKPjHGrIIRD55RwP1t9fN3DZQ/u6OgYc0XrFA13FTuvn52mjseY/0k+mxsqylwqGgpy8PLTDnJV5CkukARtzsn4MvrZxmXiQ9eztduyCoUxkwiaMVpTJG7qwWXaNmvR1sGCeXjNWy08s8Mu22DtMR7gTbG3xcvBjNKMXGXzXTyal71ggI2tLtebXDA4Vz5d6WysDC9TDOfdpDOSun4YUx+ok3ogAOqYnrwDlkV+N/OqtY+ZBJ31eRA1xWXljakFefjpFbQbjTyVtPQUrXmdFN4/Pdn4x7Ku1G3E6gwL+KU6DEVUfyMzhgSA==
+Received: from MR1P264CA0076.FRAP264.PROD.OUTLOOK.COM (2603:10a6:501:3f::19)
+ by GV2PR10MB6115.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:7e::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 14:17:12 +0000
+Received: from MA3PEPF00000409.eurprd04.prod.outlook.com
+ (2603:10a6:501:3f:cafe::4c) by MR1P264CA0076.outlook.office365.com
+ (2603:10a6:501:3f::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 14:17:12 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ MA3PEPF00000409.mail.protection.outlook.com (10.167.241.154) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Wed, 2 Dec 2026 14:17:10 +0000
+Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 15:18:14 +0100
+Received: from [10.48.87.93] (10.48.87.93) by STKDAG1NODE1.st.com
+ (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 15:17:07 +0100
+Message-ID: <594be3ae-1b5b-4d93-a043-a81494f4ba75@foss.st.com>
+Date: Wed, 2 Dec 2026 15:17:06 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,172 +104,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/8] memory: stm32_omm: Avoid division by zero in req2ack
+ calculation
+To: Lee Jones <lee@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+	<alexandre.torgue@foss.st.com>, Christophe Kerello
+	<christophe.kerello@foss.st.com>, <linux-kernel@vger.kernel.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>,
+	<linux-arm-kernel@lists.infradead.org>
+CC: <stable@vger.kernel.org>
+References: <cover.1796203994.git.lee@kernel.org>
+ <407e9b75952f7c3b59a7ded80a8516da9a58ea2a.1796203994.git.lee@kernel.org>
+Content-Language: en-US
+From: Patrice CHOTARD <patrice.chotard@foss.st.com>
+In-Reply-To: <407e9b75952f7c3b59a7ded80a8516da9a58ea2a.1796203994.git.lee@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
+ (10.75.128.132)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MA3PEPF00000409:EE_|GV2PR10MB6115:EE_
+X-MS-Office365-Filtering-Correlation-Id: 77a99d07-a950-42c4-ed94-08df507ef424
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|82310400026|36860700016|1800799024|23010399003|4143699003|11063799006|6133799003|261009223027099003|18002099003|13003099007|56012099006|10067099003|261021121427099003|261102123227099003|261021123027099003|261022075727099003|22082099003;
+X-Microsoft-Antispam-Message-Info:
+	OaRBIQnDXHkbdvmVq5xPBNsEbvy36lu6FHBS1eJgzLhH85zrisfgGfbOZxUoNWSMeeEKKYIeOvLyDgC/8opKlmAgSZHnF3SYcEnJGcqKwAw6p4LoasIFpTr9rHNze5jtLjbqhBAa4B8IJ0s88CE1nGoHaiwABMnh9cCejC9EnibFKCVSWJu934ixkm3pqBgkEULEkCDeiui1u1Ju2gNYah846eUmEffmRg6N4Duz90GWhN6brYTVwAIUAZOanx3+jMomDbINaUoSs1f1YocMlRWsV4q+RTcfrGLgdgmApiIHmY3yBh+hp86ev+I5+yZmDp5f2QUiNaRCGEpfOyGVlz6VZl3aIE+EGBwhspDj6VCD5ABuVU6e9fxfo8Nm0vE9QDGeu9gQVDn36J/hFo+kh02ZsLpD8rxhXG1NIsbBHdE7wDJaKc2NogEz50hR43TWVow+Xb/8oSbCWIYGStPKhOqtachLg8jvyIjDf46/FVr7CvdS5yS+ks7sH1bafo/aMlNooO8upmXemr4KStHrBwo7Ktti6rWMIncVe9AMozJG2rtQ9/Zuy+JFzzZW6Zan63Efa48ixwgsfdR0ZXwbExjP8PBEilWNSanT2k0QmbrBNCGYXYvUuTS55STM3oJaQ8fyHoL3T6+jF/fInT06Zw==
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(4143699003)(11063799006)(6133799003)(261009223027099003)(18002099003)(13003099007)(56012099006)(10067099003)(261021121427099003)(261102123227099003)(261021123027099003)(261022075727099003)(22082099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	lBR+A5P0s1SVU3yg3AeHxruJJUwDL+1fTE/Ev9pBI3GpF9/uCdek3phTy/8mH9v0S8yLJvTxoD06p2ZUjKGgjxwYXY2vEPGHKAWU0QUWEwldRJclZDKjQ1V5zXXjZGCvZQCLISRI9lFl6Vb/h3bHkuX4Dq67Mq+biLmwY56L62SK7roubSH2KYKglJMeW2GvkK6jIsMPLqlpEwMFFBGglPScu46loWLu2QRTvavlhblZK9h1ojQs2b5+lC1Rfxt2smodc8ib9l+WC9F1IonWH1ozcfgSzzfwD1VLUKc7RfnL+JRPOCTuLLVVaKfwrTkcWA+CgaO04Bs2XKgeitVGRba89+OavnqUL9WofSarlIZy/C0XC2M5kH9TEMlcMukcxwimzZRX+p6nK3ndG4ubeuwMEpXGcxF250yBx/nM9OViqifFoQJqfzktzmHrsp63
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:17:10.0910
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 77a99d07-a950-42c4-ed94-08df507ef424
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MA3PEPF00000409.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR10MB6115
 
 
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
 
-To reproduce the conflict and resubmit, you may use the following commands:
+On 12/2/26 10:33, Lee Jones wrote:
+> stm32_omm_configure() converts st,omm-req2ack-ns into clock cycles via
+> DIV_ROUND_UP(req2ack, NSEC_PER_SEC / clk_rate_max) - 1.  If
+> clk_rate_max exceeds NSEC_PER_SEC (1 GHz), NSEC_PER_SEC / clk_rate_max
+> evaluates to zero and triggers a division by zero.  For lower rates,
+> truncating the clock period to an integer number of nanoseconds also
+> loses precision.
+> 
+> Compute the cycle count directly in 64-bit arithmetic using
+> mul_u64_u64_div_u64_roundup() before subtracting one and clamping to
+> FIELD_MAX(CR_REQ2ACK_MASK).
+> 
+> Fixes: 8181d061dcff ("memory: Add STM32 Octo Memory Manager driver")
+> Closes: https://sashiko.dev/#/bug/linux-18fbeb54-8161-4b1a-a1b9-1556a0bf7999
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
+>  drivers/memory/stm32_omm.c | 9 ++++++---
+>  1 file changed, 6 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/memory/stm32_omm.c b/drivers/memory/stm32_omm.c
+> index 588e67bb1cc9..c6f605531239 100644
+> --- a/drivers/memory/stm32_omm.c
+> +++ b/drivers/memory/stm32_omm.c
+> @@ -8,7 +8,9 @@
+>  #include <linux/bus/stm32_firewall_device.h>
+>  #include <linux/clk.h>
+>  #include <linux/err.h>
+> +#include <linux/math64.h>
+>  #include <linux/mfd/syscon.h>
+> +#include <linux/minmax.h>
+>  #include <linux/module.h>
+>  #include <linux/of_address.h>
+>  #include <linux/of_platform.h>
+> @@ -238,10 +240,11 @@ static int stm32_omm_configure(struct device *dev)
+>  			ret = of_property_read_u32(dev->of_node, "st,omm-req2ack-ns",
+>  						   &req2ack);
+>  			if (!ret && req2ack) {
+> -				req2ack = DIV_ROUND_UP(req2ack, NSEC_PER_SEC / clk_rate_max) - 1;
+> +				u64 cycles;
+>  
+> -				if (req2ack > FIELD_MAX(CR_REQ2ACK_MASK))
+> -					req2ack = FIELD_MAX(CR_REQ2ACK_MASK);
+> +				cycles = mul_u64_u64_div_u64_roundup(req2ack, clk_rate_max,
+> +								     NSEC_PER_SEC);
+> +				req2ack = min_t(u64, cycles - 1, FIELD_MAX(CR_REQ2ACK_MASK));
+>  			}
+>  
+>  			omm->cr &= ~CR_REQ2ACK_MASK;
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x b3a3f241dace3d4a775e1401b53a3f6d304534f0
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120259-publisher-willed-5e68@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
-Possible dependencies:
+Hi Lee
 
+Reviewed-by: Patrice Chotard <patrice.chotard@foss.st.com>
 
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From b3a3f241dace3d4a775e1401b53a3f6d304534f0 Mon Sep 17 00:00:00 2001
-From: Yao Yiqi <yaoyiqi3@huawei.com>
-Date: Tue, 10 Nov 2026 21:59:59 +0800
-Subject: [PATCH] fbcon: Avoid cancel_delayed_work_sync() in atomic context
-
-fbcon_cursor() can be reached from the console printing path, which runs
-in atomic context. When the VT software cursor is enabled
-(vc_cursor_type & CUR_SW), it calls fbcon_del_cursor_work(), which uses
-cancel_delayed_work_sync() and therefore may sleep.
-
-With CONFIG_DEBUG_ATOMIC_SLEEP enabled, the following is reported:
-
-  BUG: sleeping function called from invalid context at kernel/workqueue.c:4722
-  in_atomic(): 1, irqs_disabled(): 1, non_block: 0
-  ...
-  __cancel_work_sync
-  fbcon_del_cursor_work
-  fbcon_cursor
-  hide_cursor
-  vt_console_print
-  console_unlock
-  ...
-
-Make the default helper safe: fbcon_del_cursor_work() only stops
-blinking, using cancel_delayed_work(), which is allowed in any context.
-Every "stop blinking" call site keeps using it, including fbcon_cursor().
-Only fbcon_release(), which is about to free @par and must ensure that no
-callback is still using it, calls the separate
-fbcon_del_cursor_work_sync(). New call sites therefore get the safe
-variant by default.
-
-cancel_delayed_work() does not wait for a callback that is already
-running. Since fb_flashcursor() re-arms itself, a callback that has
-already been dequeued by process_one_work() can queue the work again
-after fbcon_del_cursor_work() returns. Add a cursor_blink_on flag to
-struct fbcon_par: fbcon_add_cursor_work() sets it, fbcon_del_cursor_work()
-clears it, and fb_flashcursor() checks it after taking console_lock and
-returns without drawing or re-arming once blinking has been stopped.
-Keep the requeue inside the console_lock section so that the flag check
-and the requeue are not split by a concurrent stop.
-
-Fixes: 3b0fb6ab25dd ("fbcon: Use delayed work for cursor")
-Cc: stable@vger.kernel.org
-Assisted-by: Opencode:deepseek-v4.1-flash
-Signed-off-by: Yao Yiqi <yaoyiqi3@huawei.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
-
-diff --git a/drivers/video/fbdev/core/fbcon.c b/drivers/video/fbdev/core/fbcon.c
-index 7720dfc80c16..d7890e119dc7 100644
---- a/drivers/video/fbdev/core/fbcon.c
-+++ b/drivers/video/fbdev/core/fbcon.c
-@@ -410,7 +410,8 @@ static void fb_flashcursor(struct work_struct *work)
- 	if (par->currcon != -1)
- 		vc = vc_cons[par->currcon].d;
- 
--	if (!vc || !con_is_visible(vc) ||
-+	if (!par->cursor_blink_on ||
-+	    !vc || !con_is_visible(vc) ||
- 	    fbcon_info_from_console(vc->vc_num) != info ||
- 	    vc->vc_deccm != 1) {
- 		console_unlock();
-@@ -422,25 +423,53 @@ static void fb_flashcursor(struct work_struct *work)
- 	par->bitops->cursor(vc, info, enable,
- 			    get_fg_color(vc, info, c),
- 			    get_bg_color(vc, info, c));
--	console_unlock();
- 
-+	/*
-+	 * Re-arm under console_lock so that a concurrent
-+	 * fbcon_del_cursor_work() cannot race with this requeue.
-+	 */
- 	queue_delayed_work(system_power_efficient_wq, &par->cursor_work,
- 			   par->cur_blink_jiffies);
-+	console_unlock();
- }
- 
- static void fbcon_add_cursor_work(struct fb_info *info)
- {
- 	struct fbcon_par *par = info->fbcon_par;
- 
--	if (fbcon_cursor_blink)
--		queue_delayed_work(system_power_efficient_wq, &par->cursor_work,
--				   par->cur_blink_jiffies);
-+	if (!fbcon_cursor_blink)
-+		return;
-+
-+	par->cursor_blink_on = true;
-+	queue_delayed_work(system_power_efficient_wq, &par->cursor_work,
-+			   par->cur_blink_jiffies);
- }
- 
-+/*
-+ * Stop the cursor blink.
-+ *
-+ * Does not wait for a callback that is already running, so it is safe to
-+ * call from any context.
-+ *
-+ * console_lock serializes this with the requeue in fb_flashcursor();
-+ * otherwise a running callback could re-arm the work.
-+ */
- static void fbcon_del_cursor_work(struct fb_info *info)
- {
- 	struct fbcon_par *par = info->fbcon_par;
- 
-+	par->cursor_blink_on = false;
-+	cancel_delayed_work(&par->cursor_work);
-+}
-+
-+/*
-+ * Stop the cursor blink and wait for a running callback to finish before
-+ * @par is freed.  May sleep, only for teardown paths.
-+ */
-+static void fbcon_del_cursor_work_sync(struct fb_info *info)
-+{
-+	struct fbcon_par *par = info->fbcon_par;
-+
- 	cancel_delayed_work_sync(&par->cursor_work);
- }
- 
-@@ -765,7 +794,7 @@ static void fbcon_release(struct fb_info *info)
- 	if (info->fbcon_par) {
- 		struct fbcon_par *par = info->fbcon_par;
- 
--		fbcon_del_cursor_work(info);
-+		fbcon_del_cursor_work_sync(info);
- 		kfree(par->cursor_state.mask);
- 		kfree(par->cursor_data);
- 		kfree(par->cursor_src);
-diff --git a/drivers/video/fbdev/core/fbcon.h b/drivers/video/fbdev/core/fbcon.h
-index d93a89877d04..6a2f7f6e5a8c 100644
---- a/drivers/video/fbdev/core/fbcon.h
-+++ b/drivers/video/fbdev/core/fbcon.h
-@@ -97,6 +97,7 @@ struct fbcon_par {
- 	int    blank_state;
- 	int    graphics;
- 	bool   initialized;
-+	bool   cursor_blink_on;
- 	int    rotate;
- 	char  *cursor_data;
- #ifdef CONFIG_FRAMEBUFFER_CONSOLE_ROTATION
-
+Thanks
+Patrice
