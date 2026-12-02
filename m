@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221295;
-	b=nlO5jdQlsyHrtxkYV5eNw0L24oiNPADdZzGcHVNZ5qpSKNbefHjQaR4KOoUXF+1Sz87c
-	 WT2xTQJkpu7KojImpcYIk/Wc/1QFOonCB3q+ozs6T63DJ3a3Ormi2XWvCXUFFJTkWMADI
-	 B/dsy8/4cK5YbF8vHZuTJLLJEGyez7bU0ehWd2mVgvpX1C76C4Iu87OR0Ohb7sVDSqRtS
-	 HTBRJC6+m5MV4KeKyVPNycuDE+wY4MeiqeqH1PJx9WuS4vkrzL0LzPV6GsXm7a9pEaaSQ
-	 pLzN4mexn49WfRHGweaW432xQK96Hxm9e5Xs0cq46og9jN3uyfer02Rb7hjiBRXd6sg==
+	t=1796221298;
+	b=JnHlJdQnGC0Ut+9CGIL0hEG/flqUOjPTKkJsKW49lDKLVQtxahboZ8Nz+vrWcw3MU37c
+	 KrI3Qoq5KJfvyjwAESsMgJ06Yd+sDQsFQhKBBTtjEEO5ApjXcSVVAGmvMoz/PqC9cDJAB
+	 PHhDi61OzsvzKmiP6RMKAKLa4coxWDLdsF7CXE4MryPWJLEefw2nyuRaJbTbMDKdiRx2D
+	 /P4FYblceJsWOf7pk1GjhkYRwBdpyR0u/5wn/CMJ6gRRGjkILy+1cPFNXN6IUsZCARRQL
+	 48Aq9GYT0UGE85n+UCLZENh3XdVM0jjDhU/mYdnSn7ln78h5Ew7Vls86+v3BiGL2rqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221298;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cvrAJLOA6HJhBM4h8C1hgGu37YPerYJss+7GiOx9se0=;
-	b=TMN/EBUQMQ9wkWC2tlcHlfyCPnm2pZyssLb+btAe12cl4nXSTdhJqSRk2xt1v6kSTM+C
-	 G3z7N4aBOsVGtaTxoNI2lpK+z98HisayNGJaRZ76jTg5L/SlRgmcF7h1eUCo7Vu2UE9Qq
-	 NO+JJf/8WVAcTT/HA4gb43xW61ZVtFHvKAgeIGGpJbVYQWAZZ+trekNq6MpBPC2Aq3KMu
-	 OqCgEVf+V7OOr+MhDHyRUzwoPSQlqRlhsQUFICl66j76h7VHthGRzUDO2/3WGAcIu30HP
-	 p0JeVl4Kb/WD3AcJ3uYidhD6WlNCtYZa2UYiZuuiwHMZ4SnfURWbI3hBG8XXaUYkRAA==
+	bh=dB9Vqs7HY+kkMBHzmH3eSv+eu0jHuBZIAifOzOQafrA=;
+	b=rH5ecInZM8yDHPNvTjjt5wCdMP7Yv9Q7odvOZ7CaQGVyoeYrsWrgcLR2sElJGD5rLIsw
+	 K56Y+qkBpLwk962U4E/xB0Utw+aQMlhJ33jfsF8U97g/K9dZx9LZ9tXok27degQbJNSPU
+	 H29l+i32CRnMj9P+mW1GK2gOyx/xezMmXIEMrqOzMw6xSGrEVV+hG4R+8OPmBUMNLDEff
+	 Fi56rL60Js5WL2zy91lYvOlvSqLPZ+vwQemZdHe1E3KwLhvo17P0NOeac85G1U8fBrKkH
+	 u6Q5z+9edfB38HpHVqYuqz80sHPebwxZkKFqeBA4ILO3EeuesyKjVSDlBUshvAsQcRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=chxRYVzb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uVuJzeI7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA117606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99683606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=chxRYVzb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 285061F00896;
-	Wed,  2 Dec 2026 14:21:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uVuJzeI7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EADC71F00897;
+	Wed,  2 Dec 2026 14:21:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221295;
-	bh=cvrAJLOA6HJhBM4h8C1hgGu37YPerYJss+7GiOx9se0=;
+	s=korg; t=1796221298;
+	bh=dB9Vqs7HY+kkMBHzmH3eSv+eu0jHuBZIAifOzOQafrA=;
 	h=Subject:To:Cc:From:Date;
-	b=chxRYVzb9Zxw/EAXa0P4jYb/UkzGh9nDOkQUW2gG/pDCgvo5TQhsowCaXEkImhOEr
-	 4SHxFNPF2UvoS2jWbKBl5H25T3GQuTQJs1lNi/Imkpyn6NOUcRWeBrvMgivFyEkHom
-	 WjjD5UB6Jt7LU5FsyTUizOn9Dvw26dNy3AaEWnrY=
-Subject: FAILED: patch "[PATCH] mm/mmu_gather: flush pending references early before the" failed to apply to 6.12-stable tree
+	b=uVuJzeI7gePp8/x+ljCOYJbQJghgnQgp8pnQhbEBBLi+u3PWquDCWhrdcSLaJrdtj
+	 4d7k90+oryIIu/Rn3K+5e1inuHc4oMvyZdP3fEpnEEOg+RqPYa6kmjTL6KMFHomeeR
+	 qY4FvoEOzpEdLfXjPhw7OdY7fCPcDpnQzE7JO5pc=
+Subject: FAILED: patch "[PATCH] mm/mmu_gather: flush pending references early before the" failed to apply to 6.18-stable tree
 To: david@kernel.org,azpijr@gmail.com,lance.yang@linux.dev,mason@kernel.org,pfalcato@suse.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 02 Dec 2026 14:37:53 +0100
-Message-ID: <2026120253-rubbing-deliverer-6dbd@gregkh>
+Message-ID: <2026120253-refurnish-attic-c785@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 317bd7d28b248fd4d4e14614d7c30b17a36ef4d7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120253-rubbing-deliverer-6dbd@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120253-refurnish-attic-c785@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
