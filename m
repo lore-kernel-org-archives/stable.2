@@ -1,88 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208000;
-	b=sWXUayHPD8BieOADc6qGcICC7qIJSnfOUgEJI7WoKshi+bUUwBllWM9b0ST13f6Gsg1z
-	 dIXLlEXYLUU5evCqlZumTLAkcsSUpGMIMlCcJ/5bh6FLuG7Jz0kDdNGQPF7quLU1qfCsb
-	 60Z5tySePCxhEQu/bYs1bidOMsdmnjelclgZNZQHATUfEKyoDOpkPsSK6vAGVfTDFxFsv
-	 q/uiY9JsMaoFtw2agXh1kjcobgbiZSRYpUmYZGPqqxlcKXiPwJ1vYUV3YArPf2Ln9UOto
-	 T3B2ndZSy+FdbW7PJ4OqvrFX2kA81xKwqnb+f/DBa/PqncFCf2yjozDwaeGUnzir3Mw==
+	t=1796208119;
+	b=o4YZFstskXge7jecyiiPRyiSimql9qN0+iEI6aMvTBuvMLFjK7S6ACnqUSrZP9pqRvvs
+	 ARlGUERoIdf2JsZp/BExM4ZXvx0lz4m8oiCbOxtiIRpKO1IUc5rCPdjU/qKTpEtlxtM16
+	 +IUWUrxlTjdz0eZcfuVrrXWx1GApMhN7CHDPSabZvcfz14nyDWdIDKYCjJbVWfU365toQ
+	 dCRn/jehri2Y3KptPcg4hIpCZrvKtASMkUVI+k+RQy/XNASz1k21nBmBuwTh75GIS/53n
+	 txYwLjBV3e9i+B7gC9onhSR2SVJZ2OsTXHEUD/sQMRLbuIthtMrom4xMIGM+rDLJb5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208000;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=3yA2EZIGDPuzQxIGSh1xe9cTZr059OR0a8y2yx4h4tU=;
-	b=BnP+Xwuqqnwqh4xjNaPyNTs9+H3EucLQT2gBtb5V8houtM3+Ncxsr1uGk1E/FViZvVSu
-	 keQtxaO2gVafhOIglGf95RhXJYWxfiExkLfc4nZuMY0fp29UTSoYBtwW5D0TuvApPiXzq
-	 ozDCQW572Ky7iw1LQirTqVpXEjj+InQVHiRj7Y49EEg1xmwkpGBtYZTQF+Ln/cz5kheZH
-	 3Lt1qG+3obc+6xpodGCryz8vNeEssXceRfQKJUQB4NiC5VW/IOf9Z6RmhoPLW0oijdjm5
-	 bblg4Csf9OvkHLTVokVcpPnutjNS5fqhd53A+hQkswtIzm4lGf7peYQAVhroVr3LcmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208119;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=g4WJflX+VXb5phh2NYJDm4hHXT+agwyfTIRMJ891xks=;
+	b=wWv0OU12dLGPC97tmXuhjcT9fQCVvEPjYDXs2GfDHaHC6P0fwnDC5toGxu4wNyYYBZlX
+	 q2CzVBBoDQg12UnMxGV6reSHsC66I5Oq3TpSTsVAvAqRDRHlbaAlIv+D1FNLFWUAuDDwy
+	 3gP2lrJ0QglvEqEUSDsmqnVNS2Lge2020Qfp9xHJNxAseJJ6FKD0vvUvpBjuPibztihNd
+	 5Aam9Rsrsz5ddpn5I4B4ErDsGDDlZE98aGBWtcWHFWE9jRyMD9gN7QW6kG1f6SrTofwfK
+	 wG7RULhA6CkrlMloT40zwhxoIfvUERTo4YDHb2Il83xIg1I6joV8+Q7Kvr2cLTVqnMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gozJz7os;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HoTkzr+w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BF52606A686
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:39:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BF52606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60824606A683;
+	Wed,  2 Dec 2026 10:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gozJz7os
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-491846221ffso11273637f8f.3
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 02:39:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796207996; x=1796812796; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3yA2EZIGDPuzQxIGSh1xe9cTZr059OR0a8y2yx4h4tU=;
-        b=gozJz7osCptnT+V2eU747Kc0nbWDuADfYsfnX4hmq1OihyJ0NhRoRB6kP3cuyKT3eK
-         QBm+/YsDp9g0/b5RywPzeIN/FXUTsIw0SJhNhbHdY8yCla4smI+U/yC947eJSaSOl5qW
-         F7nDHWVzbVfOIre1ZN+GYVAzZ7g5JRm0ONEmRqR6VAFoKkqkGjJPsf6uhQAhApFpov3H
-         MKNP/dXdNNtCB2u8wybhziEfosQHtN3u0EFUqmQN06T4hfDIgIuVA2WbE9moi4UtF/K1
-         Vq6BhUPJdIxiwFroZi8RTWnYBPMVuTjpcjVyxRLsUR5bq3haoTJDzUgR9g8ZTk9nGFgK
-         jLKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207996; x=1796812796;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3yA2EZIGDPuzQxIGSh1xe9cTZr059OR0a8y2yx4h4tU=;
-        b=qovYMNfGIEqXzDCSWHxuos48hOFAwqndHtc020TzOAlpSWJ14rUJS2L0164J1FUJKx
-         RSqPXK3KvFmg5GUHSCjWlfP47C1GzsP3p9sfeb3nX34ktaPYdPdCNEkIWfuGrC+O109R
-         jJStH2VajmwguT4E8WZUfUgxDnkzfZXOTbn2baSnS5CUDi5S6dVXqpUNnc7tYQz7/h0H
-         WEGKH3RI1S0z6aHGtdgJC7OmQvnwF07cyGl4CLkDoeMv+aBPUPoBCVdr4iRyMBdn+3Ji
-         H02QRlKIfcaQV2w3uLT4fiEEegqZESM+6t2J9WALSQipivZxGQmjJlkdJ8Ch3U7RiMZd
-         Dheg==
-X-Forwarded-Encrypted: i=1; AL+hErFtHrnm0Ha2Vk+32OygnWQVgxDoKeeJSsggTBbZJAmMyDI0bVWHGJiyJ0zCUmHzYAQG/V43/X4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/d34rR6FlwPHa3a2eMyZr4ADxlfasK7J2aqsnfwB3P7DhiJqeo
-	6CyZNHSW/j53n/SuKgzXpBiQ06Cul21UfuAx7yVRlCkQeb/b2OQJH3xuvNOGwiGUBVY=
-X-Gm-Gg: AZFdTZdOsN2P8Pi4YWxZJD/RomL5qjN8drCrqB6yi/oxuYra4SWTLdSDbcunDOVuoEc
-	gFCPDu3D347t5k8Xybodmusqmag2mFMT7dOjWGIW8CKvhU8/XOUjf1kVEWoj9rasGMYEF1SUpfw
-	lZ71UnLrdRjEcinLpSvJaj1uTCcNYmEbF+661i+e1P+4iJHkstglLyYu7ZC+7CjyWf458deZFr2
-	Ps245JTSMjlB3/uI/h6oMNIyb2koj/TTbrBs1In30wawc+vosHo3haRwDQMJasv6D57pfhqv1QX
-	c6U/jpW/Pa379K6ljAW2LvcHbv3WaWUEuBG1BTypTRnc3XIrMlzT98PtHBBQ4yQ1XP/KuzAk+Hj
-	lbqiV6lyzE8JFvDaNLnf7ooEYa338CxZ7fqr8pgVyvd/KluePptvj56bCrsl7qOpDVBYefpDYlJ
-	FxFWvBPKlyDHlFrsDGfHQiBirr1ldsTtjSqJsIVQ+4iJJY7deDufmFfwEqb80mgs2iymUPy7Qu5
-	8FfHpfTyzFNHtAQdRfTrzPhueIJfDUc926OD4JUrPebExvTea3HEOtJtzKvHXn1eIhY55FlgRYy
-	RriJ1OCLjReqQPSeTTIE3ddGia0E9AE5MT5iqwamkggRx/BAc8A6qAgJWopmkCTrVvxYd8I=
-X-Received: by 2002:a5d:584f:0:b0:4b9:8ac3:f5fa with SMTP id ffacd0b85a97d-4b98ac3f6d5mr46354431f8f.48.1796207996524;
-        Wed, 02 Dec 2026 02:39:56 -0800 (PST)
-Received: from ?IPV6:2a02:3033:27e:6449:f0e2:6233:74e1:8263? ([2a02:3033:27e:6449:f0e2:6233:74e1:8263])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989eesm75941695f8f.50.2026.12.02.02.39.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 02:39:56 -0800 (PST)
-Message-ID: <500fbfc0-f9f3-412c-bcb5-978f341b8eff@suse.com>
-Date: Wed, 2 Dec 2026 11:39:54 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HoTkzr+w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE7E21F000C1;
+	Wed,  2 Dec 2026 10:41:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796208119;
+	bh=g4WJflX+VXb5phh2NYJDm4hHXT+agwyfTIRMJ891xks=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=HoTkzr+wUnsDqpb81I3oAlMTj+6dLJ7axvtTydk2d5+TdaX/Dn/cZ+jvFINfKUjwv
+	 oZdsRiEZjceiHAnh+NxULkgLq2sjo8NUd6N8U/ieLPKUXVOa95SI4wmJyhOvZlxUHE
+	 blm6idfG8HjYzt3cDFalAuAr84rmDkZg5XdMCZau0REU1jfFcY2u5auZCVSQcMkKNz
+	 U42KLKlGli3ad4MxBsRoZNyBvcaic9OSJZWsz64Ef3dJfPXZnxYbLVJU/meA29oa6L
+	 GwdQQaA5wT70kpySM61c+0ID1GVLTK8aRrcwjNaek3MqgffJ0uPz1CKI/L3Pw1K7V9
+	 22FgbilU1x+NA==
+Message-ID: <b5130a29-2423-4f52-93b7-3a5ba81d368d@kernel.org>
+Date: Wed, 2 Dec 2026 12:41:54 +0200
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,49 +52,76 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] USB: cdc-acm: restore the line coding after a
- reset-resume
-To: Piotr Kubik <piotr@kubik.pl>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- Francesco Lavra <francescolavra@interfree.it>, stable@vger.kernel.org
-References: <20261201164534.340923-1-piotr@kubik.pl>
+Subject: Re: [PATCH v7 02/14] PCI: rzg3s-host: Fix runtime PM handling in the
+ NOIRQ suspend/resume phase
+To: Geert Uytterhoeven <geert+renesas@glider.be>,
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+ Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Philipp Zabel <p.zabel@pengutronix.de>, Magnus Damm <magnus.damm@gmail.com>,
+ claudiu.beznea@tuxon.dev, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>, stable@vger.kernel.org,
+ Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
+ <20261019065025.2146539-3-claudiu.beznea@kernel.org>
+ <179562477303.5580.355686478965853081.b4-reply@b4>
+ <f4805e08-06ac-4668-a081-668b180422f2@kernel.org> <aw0ilS-KC-QhAx9T@debian>
+ <30b8a78e-6c0a-4c82-9992-82db173fda1b@app.fastmail.com>
 Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <20261201164534.340923-1-piotr@kubik.pl>
+From: Claudiu Beznea <claudiu.beznea@kernel.org>
+In-Reply-To: <30b8a78e-6c0a-4c82-9992-82db173fda1b@app.fastmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
+Hi, Geert, Mani,
 
+On 11/30/26 11:59, Geert Uytterhoeven wrote:
+> Hi Mani,
+> 
+> On Mon, Nov 30, 2026, at 08:18, Manivannan Sadhasivam wrote:
+>> On Thu, Nov 26, 2026 at 07:04:28PM +0200, Claudiu Beznea wrote:
+>>> Genpd should also enable the power domain before this driver's probe().
+>>> Genpd calls genpd_power_on() through platform_probe() but the clock power
+>>> domains implemented for the devices that uses this driver [1], [2], don't
+>>> implement genpd .power_on()/.power_off().
+>>>
+>>> On platform drivers probe:
+>>>
+>>> platform_probe() ->
+>>>    dev_pm_domain_attach() ->
+>>>      genpd_dev_pm_attach() ->
+>>>        __genpd_dev_pm_attach(dev, dev, 0, 1, true) ->
+>>>          if (power_on) {
+>>>            genpd_lock(pd);
+>>>            ret = genpd_power_on(pd, dev, 0);
+>>>            genpd_unlock(pd);
+>>>          }
+>>>
+>>>
+>>> pm_runtime_resume_and_get() calls genpd_start_dev(), which is, for [1] and [2]:
+>>>
+>>> genpd->dev_ops.start = pm_clk_resume;
+>>>
+>>> This enable the clocks for us and is what genpd calls on its own though resume.
+>>
+>> Ah, this looks like a broken design. A genpd power domain must power on all
+>> resources required for the consumers to work in its power_on callback.
+> 
+> You are talking about powering the domain, through the
+> 
+>      generic_pm_domain.power_o{ff,n})(struct generic_pm_domain *domain)
+> 
+> callbacks.
+> 
+> Claudiu is talking about starting the device, through the
+> 
+>      generic_pm_domain.gpd_dev_ops.st{art,op}(struct device *dev)
+> 
+> callbacks, which are called from Runtime PM.
 
-On 01.12.26 17:45, Piotr Kubik wrote:
-> A device that loses power during system suspend comes back at its
-> power-on line coding. With USB persist, the USB core then resets the
-> device and calls acm_reset_resume(), but acm->line still holds the line
-> coding that the driver sent last. acm_tty_set_termios() sends
-> SET_LINE_CODING only when the termios differ from acm->line, so an open
-> with the same settings sends nothing. The port then runs at the wrong
-> rate until the termios change or the device is probed again.
-> 
-> Send the cached line coding from acm_reset_resume() of the last
-> interface to resume, which acm->susp_count shows, before acm_resume()
-> restarts the URBs. The USB core calls reset_resume for each interface in
-> the order of the configuration descriptor, so the control interface is
-> not always the last one. Send it with __acm_set_line(), a new variant of
-> acm_set_line() without the autopm reference, because reset_resume also
-> runs in a runtime resume of the device, where usb_autopm_get_interface()
-> would wait for that same resume and never return. Ignore the result, as
-> acm_probe() does, because a device without USB_CDC_CAP_LINE need not
-> support the request.
-> 
-> I saw the fault on my workstation while using serial consoles.
-> Claude Code agent (Opus 5.5) traced the cause to the cached
-> acm->line and wrote the first draft of this patch and this commit message.
-> It also wrote and ran the test: a QEMU guest with the adapter passed
-> through, and a USB power cut while the guest was in S3.
-> Three other Claude instances reviewed the patch, the message and the test
-> record. I reviewed the patch and I understand the change.
-> 
-> Fixes: a91b0c502285 ("cdc_acm: add reset_resume method")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Piotr Kubik <piotr@kubik.pl>Acked-by: Oliver Neukum <oneukum@suse.com>
+That's true!
+
+Thank you for clarifying,
+Claudiu
