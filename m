@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220979;
-	b=p8eL7mBWzV/PTzRcUdQ39VTTJD7ONow5Deu3nV5uHthRZ6Z2pPnT1z6XHKidAbbur4uf
-	 ECahgduPk2UmX6Qgas0M7ngkw87sUa/4lIPLRul06F1dIW1dfOeGKbIVxnW0ZoefjX8Tl
-	 9qlx0tH0do9VS3CmejNcHxDjZPJ4EqGn4rEY+TSg5DaaRyIvn4kGmfp7EcchYFyFt4y6t
-	 Q7Brau6xXiaxpsdQJ2B1H37D+EAVDMbR1W8l5enqtMIWcRCRqG4LvwCLcitB3xCofZ/SS
-	 7CIFVCdlFwlOwtuu+hRHb3pFPHCauynSoPpJB3oMTl2brMCpI31AQUSedlxn8b/sRNA==
+	t=1796220983;
+	b=B2nAVBjXBUMYONgNApOqcIjEAp8kA6GYDKhLCyBs7x36KoYEx4MTw9JNbiTh9TXAQpVu
+	 3OSkSuNZN6hdPCbwpN5IpNlAZjFR3AJVemtSnNj9ZnhMJBS/RWYhYX4U4vl8viNH5DX9z
+	 cBZ5J3OQHYvDQY2xSdvjgh/27MCrOzOZWWRhRpAa2AlGbvx+I3ev06pakc3vyum6J+GC7
+	 e2hx/umRCO6BKf6YfeywSZypoVnppXG0W+JDL+rJ00LVLZBs36xtSI4pGi1nfrt2ZLck4
+	 mmceJrxq7OsWKQ00Z0jyeZyNyku9CpLRXiMrBtgYVItHV323kz7tjiqHLpJsK0WfIZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220983;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zeqYN3lDr1SzxIwaddJuFLILdivtOCjfJxq20bbCQPc=;
-	b=BZwLS+4xpOoSBFhxNxSFpkANqlqs7ZBe4vFftVpMQ56fp8Y0SYluPT2r8gbrRgPosYWm
-	 sH/OnJozaCRdDj3AgflB2IINoDLOA20/g76ISuVPqFIgkP3leU08xgDSvMVlTnfh1j2gO
-	 OvBdfSAvmPIvzS5t7jpDmAE295ILKcbthjF+4ae2lJhhLSPRC9KHIqTptUm99q1QbYoXQ
-	 6sjGan5NnamMFl6Gdo5V6HWYEtAhwRfCBrlmOqdiEHHyw3PtBcgCkywHTlBK8Z65EReQC
-	 IMuGeR8DiPOULp8axEaEZGqOOLwtBbJ7vjk5/B3hF008PTH7s7aH14eOvmZATrJ6OtA==
+	bh=nFUz/u3snBL+1nEEwJ7X2NVD3lAgj53wtY9rpRSiruc=;
+	b=V8n6RbOIGB9goyUqxMAgJxa/TNcELxHaBP0X3pbP3eSNcXS+YnOqcY9Zjx0pJ7ZB1I2n
+	 fVFXEs9DUx6CzACM1rgOMZLp+WyAwNdFJguaE8WoTuwrwiKImtpWHtQGII3GcvvoNxL6S
+	 tofVMH93FpdAQlAioKvFphvDxFBaZCnAsWCJfs2cNuaTIj94n1Lm5HwVYuWTyhIQwTVYb
+	 BwByPGxPWmI9ZmB6MDWRsEkMwHC4EryEmkIbwMff6Y9k6tgr6Erd9G6XMlP5MmWVSBlT4
+	 /ne7PKmBKr0OibTQ5yJXHVU6xugGUHvRsNkzZK5sNYi37UjF9NUlnRdIbPRxZzhrIMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RQBzuexI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fCXMNK7B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE2B606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:16:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07E96606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:16:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RQBzuexI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0319F1F00899;
-	Wed,  2 Dec 2026 14:16:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fCXMNK7B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CB141F00896;
+	Wed,  2 Dec 2026 14:16:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220979;
-	bh=zeqYN3lDr1SzxIwaddJuFLILdivtOCjfJxq20bbCQPc=;
+	s=korg; t=1796220982;
+	bh=nFUz/u3snBL+1nEEwJ7X2NVD3lAgj53wtY9rpRSiruc=;
 	h=Subject:To:Cc:From:Date;
-	b=RQBzuexItv7AlXDwPZZ8qZx1cbY1UABFMHj29Qzv5IIal0H89mcmF3CnkygW1RkAW
-	 9yNjrHGu8yAdR0BHX2e9Sp4jAMOeFVb4aNKNylN3/o0R4/nV5iwDBsJCw2ylRRgdnS
-	 n1lGSyB5acB1yaQkjAMUhHSWBBjtZlZ1RMDLo6ng=
-Subject: FAILED: patch "[PATCH] capabilities: Check PR_SET_SECUREBITS with ns_capable()" failed to apply to 6.6-stable tree
+	b=fCXMNK7BZe14YvqrjGjsrXwSTkqj3QRMuPbLyg49p36DpJaad+LJCA3WyvVUrEsLD
+	 YaPssD1dxf6kZcitg89zA3GtT8UMhwppOiaYyFyhEbmBOKmRbdf0s5+AA+6wR0J8fd
+	 ++2hk+YqCSSmm8CKh6Vg7g4d8K5U3Ll9z+4vPJZg=
+Subject: FAILED: patch "[PATCH] capabilities: Check PR_SET_SECUREBITS with ns_capable()" failed to apply to 6.12-stable tree
 To: mic@digikod.net,brauner@kernel.org,gnoack@google.com,jmorris@namei.org,john.johansen@canonical.com,kpsingh@kernel.org,matt@bobrowski.net,paul@paul-moore.com,serge@hallyn.com,sergeh@kernel.org,stephen.smalley.work@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 02 Dec 2026 13:59:22 +0100
-Message-ID: <2026120222-aspirin-anyplace-2c7d@gregkh>
+Message-ID: <2026120222-gift-uncover-1856@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 2ff5a29db0f542226d5bd029459de9703fc2a2ae
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120222-aspirin-anyplace-2c7d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120222-gift-uncover-1856@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
