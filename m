@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221309;
-	b=OYzXtjgiB21mmWqtqMHH2MlAm416gLDgmNQrwuZwMJj4LAElWqzsoCNAciVpOpPH1GK2
-	 zRmODMb1dHMNtSG/f1PdGxKiP2iifEyGjoZMbkvBM7c7i+CVelmu84sGmSC8yw9nhSVtm
-	 l28NTmSeKtYjpJzyb2jELbm/fPn+KP1l0KOrUftn3tCpPiD/2RBanVUfFYsRB23OUpdMA
-	 gBDfxuQBD4mjGayQHALjtItoNc4CCneEN1BOgfRluKW1CAiWLrEktzBu0CIBsglbcddFZ
-	 erev+V8q3Pf01ZtoQkSJ0AU/pbPAw9vkZuB2yD02+NN7SbwEDVyv3oAznRtb2z9tlEg==
+	t=1796221312;
+	b=jb313kCcZE9bpruLKGtUSY0bywc7Bfq8zF+0DZ0QN90Fofmxi3WjUGFIdNPclrUXmznf
+	 PUgK82G7Es+jNqSDaDt5md0RspbgoB6jmDDfm2HSDHbfKTz/CzrQwCmIErPJKsZW7xkDi
+	 LW6irgB3+3S6dEKAkjotS1cpjV+qMcM/v5wdlPA1BVDE0zqCDUiVUXzgpCFUU7i0PZbqt
+	 YM80ko//tlDpOD0lFmSRXytumRHRGHzTLHlWl9hvfl69r/u7YD8DUwM2E/QcGUOrEpwCk
+	 gnlKukrWh1v+Rkj733dbeqGeg3giTpMbpmuE2Cw4CXxNViaQGBoMxcwnLP8cxR4/SQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221312;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iw+IbO1QaixtXw7lOH/FPrs3STdF/kgiRMK8X/5heZo=;
-	b=vGhuduf32FP3XCukIbuuj+iKJAusnGh/wbEXnHJ0pOdnYCi0LZBzWyun7DuW8joaVKpV
-	 /Y/2klfQqbXjDrZ5NjPd0/m1/UhBgkELY7Kjd1HczvPNdBlOrCmtgHjxeKZ51eI85k+mM
-	 61+vFVZ6bd3LEVjO2twCwGsGtV0sgAzioB4zGdDz7jnOiwTltT0D9IqbWi9a4Mck0abW/
-	 Ah2nTvLv4nay8jNCfczQSb+0V5LZSBNIK9safr09nFMdp9UfP0nEUCI40lwT4zY19U8oU
-	 KIeGL7lFavVVCXfmhoXfQ09Oaj/UvzQTZzdLR4bWrLyHDhKg73mLfgwU4MyC4C8bY/Q==
+	bh=fzUaixK/0cpvwwCobSe0oWyoiYhFYdJgsbT//bUuNMo=;
+	b=w7JFTSMjgEMI6IIuK9s2Wei3JFZvqMsAs9rzEDzckYgHWCraNDM2uQPa2CuLSEOeXQm4
+	 lwzlDJjClf2xDuCygcv7tIIMbDnpZ0Sd2mRr1fCXl+Fh/P1h4xjASzxYWHyQg6gM3Hdit
+	 MmvtyWmPT8hPC/ZXOZk4JsvgcUsJmIqhVbkfXmiSXLBkXJVVQx+86vSV4K15ISnmy1vlk
+	 hWdTEfdYpJS6lR325DfFABd2NiYet0+YI1hlt0WDnZe/b0BxW3dm5pjEDyBvawdfquXub
+	 s+pDThsCoa28cVkXM166NvWS+6DDkmxj6EoWsUhLKG2AKKx9qkwg337gn5Lf3kzJ7PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JAsdCsuD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TqRFVbr9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C413C606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE100606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JAsdCsuD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 220E71F00897;
-	Wed,  2 Dec 2026 14:21:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TqRFVbr9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 059001F000C1;
+	Wed,  2 Dec 2026 14:21:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221309;
-	bh=iw+IbO1QaixtXw7lOH/FPrs3STdF/kgiRMK8X/5heZo=;
+	s=korg; t=1796221312;
+	bh=fzUaixK/0cpvwwCobSe0oWyoiYhFYdJgsbT//bUuNMo=;
 	h=Subject:To:Cc:From:Date;
-	b=JAsdCsuDbEKFzoAp9dwu7UE+OW6xIQdU0M0TvZi8ZY+irpKMIRLLysyrcX0NMuYWY
-	 25Bl/wpqCVwkJoPoGTWUFfXzlNM47UQPYlpCTXZXJA2TxYtZjr5dkyI0lmWkQJ16QS
-	 Ub3BE+I/QxhmNP7NqzkMboOC3DqPjtlorotusgu0=
-Subject: FAILED: patch "[PATCH] rcu/nocb: Avoid unsequenced accesses to jiffies in" failed to apply to 6.12-stable tree
+	b=TqRFVbr9fDMvHdPq8tsdm0p78u7JUO2CCS9SRBL1IU+fKrwBhvlLDI2TwzTJqWKe/
+	 uZHwZpCaLQmqi8Bs74B/l68fPlPJ4G3YFuJN7eoHq0k5ojI2Kdkldm/CFIfNsW/zqZ
+	 D9uAOwYk7eMQ+VX19/X+g5H4T9qmS4Go/7Iw/nZk=
+Subject: FAILED: patch "[PATCH] rcu/nocb: Avoid unsequenced accesses to jiffies in" failed to apply to 6.1-stable tree
 To: nathan@kernel.org,jfern@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:38:27 +0100
-Message-ID: <2026120227-epilogue-disclose-b763@gregkh>
+Date: Wed, 02 Dec 2026 14:38:28 +0100
+Message-ID: <2026120228-uniformed-smartly-46c2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x c3f98ff6309a29979e1867bc3c9d4172755ca122
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120227-epilogue-disclose-b763@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120228-uniformed-smartly-46c2@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
