@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206447;
-	b=UockS33cRmDoHimxZ+yMblCjK4QmVNVRvWsW0uJaHYMV4s5ATOkolzMFBbq9AwhbmxnA
-	 6Rs8dRBqRspCiTMrnhOgmTY9E00316NasVqJc3SrYN3svPUWD1xU0Rc2cLJfCpr9Zrb9Q
-	 mEWoEF2mo655b0gbBdi3jft88uhZnzExxRe2k0Ph5GRAr+IyhG10YKCikL+GJmDcpVioG
-	 csBVe6oeyQzzJlfpvyE1XJOq24miN1ehmCy/yh6cXbiyWdifr3LOT6RZ2/AStnjqGAjmb
-	 Xcgt4QRxQnu02qgdAc6hbjKyRv57lmwgrvyeqCE7xhfPV9XvCBB2EcwiEO9A81je2TQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206447;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rsjPFedBCmOZuNFkfpYQP3oIe3ydPlztzh6YUMJrAfk=;
-	b=tnWsB6ke1oUq6AVKOybaV4Fb6FUJdCFFgvLQUbrcrnjYjqxIexbPWwOLiJwm5COamIYH
-	 +yb3GUl9lDPldrW5NlUXGX+OI9+7ZlHAnIaBHpHFFqI5rbzkUOecda00HFu9NjH4Dxdoi
-	 4iygitAJZTmbP1/Zo1HVza4WaTR3a5cmOkT8h4EtyZPrUCMxz1+Cq4bd5MG6psGh+QszB
-	 8xrb+1iSbrXoXIbDBvhSHB3frfnhDbcCpSg8dEpmeJgS7QumdHTSg6Vb4fusgcqmizAL5
-	 ltaviMsJBmTLT1L6V/NOaZmnyupNGjnRNxFnNyzfppIweT7qeW0CH3nZsALYoQrqXxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BDlN/21f";
-	arc=none smtp.remote-ip=74.125.227.131
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796206516;
+	b=QVwC0IRCEZgxwXSDUu5tyjYIopaiA/xirE4HwkbBlg2D8at5kwk70+42H1sw5nVIRCYE
+	 OhHOJDuLJgIO0scPr4feD0HMCZvJolxZsMBlMnz6JYmyHocgqox/A0XLczB9vCVB1ti+o
+	 YH7fH34U8dgIymYY7bRDzdip6qgrDNKoKB5qWpT8gBFjbJ6FZ9rLAwGQJPZIg5riiHHkZ
+	 jwzJe9xVSValqFlSFdtdgYeOs4fNFsusfGdMJi+o8YuK1KCxlDorrPG9M6tLZ17hMppzn
+	 RlP3tXTYzezLYCLo3MIvRvznrB4FzHyuhB3oS/f5luhegUQuFbWeMazPwSMbKkabWhQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206516;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qN38/tfbERZI7bGLQmYoykoqooEVLYPHYuqrQzjbju8=;
+	b=CCL1vYLz0E0GzPQuiu7AZ6gsYwsqD392ddAzpzel6TszEBFef60tKFDun2c2MGkDM1lu
+	 0sVD88E2cyOdMf5Zp4rPY/7l62q9h4/OgnAN4wTJ8gdwjSk18RzFuuGOqJA4QX1hVoFhC
+	 8G8lawnrc500K4B1E31R9i0j7VT+sZKdHMOTwj1mfYH1dIky0PXmSq9DB1yGaZVKwCx79
+	 hPAZLOCoVwO35KgFQ6V08K1WS/BssV/NR7Fi5XRkXKQaLMkSzgMK1sR5tNSIL4YGq0JL8
+	 IECJlTz6/4xKyN/dtdo+Fq6ez5Bt6sH3rs6uB2YlML9IpApXMHU5LQtYuUbnEx70Cqg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4xJC7+P;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E04D606A333;
+	Wed,  2 Dec 2026 10:15:16 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4xJC7+P
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796206516;
+	b=lGXZo0e5kF9EX19j4yh7bQpBC/3KOXMrtiuDPQOP0gOhzVwV3HMRBDcJPCfu23Y6MifE
+	 qYzhHi9yzNd99BCV8OnwtrTkQo5mpQIbk/lgoX4nFJNiEZx6KmtmQZg9EbCnGoRx/2jks
+	 TCV1T+yvZ0vc8ZWzBoR1Uzh3/U0KzpZ6AQdCOclay7kSOTyQv9wC5RGDTqEGzwOv/WgSf
+	 ZO7bQU1UxzC839BA+itp7BtSINkTs4M/FuHkDrSqxUPGPH/Z9BcgaBw79XW3q4Q45GWaW
+	 Kz/7Ja+YIdqnOthVr4HltC6b28KwPcnTbr/Yaymb636XigPUMAw4cYgTWujpni6zdRQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796206516;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qN38/tfbERZI7bGLQmYoykoqooEVLYPHYuqrQzjbju8=;
+	b=PAzBljIrrXHmgXLnmcgwWNNTb9eCKdx3xdGxIleO5LCh7KTdLtzJt7nuNvMykCqTSbLd
+	 FRwPRDqWDnliDloWrnSSvpSbsrqHvJlt2X5JVX0aFshctfYeq6BnmZjJCPq/TQomru620
+	 KJe9Bn6QhNL4bL8o5MRsfl4gPI62dvACMwu5xOYPF8Ii95SBszz4HMAoLVUpx+Gxmul5g
+	 LGebsg5HImiW6Z1Vku5WUq17Cg0DVsQ4/Dr3Y50TiAcn5PqKh/wj67Urg6GtNHfzve4Y9
+	 +u8DPx1Nax+9ukjcC/eysFxndgaR/0icfqWS+Z7HSI1V+l6242o0/QHHRK5kaZnmjcQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 243AE606A329
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:14:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 243AE606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BDlN/21f
-Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b52896ae66so2678368a91.1
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 02:14:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206445; x=1796811245; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rsjPFedBCmOZuNFkfpYQP3oIe3ydPlztzh6YUMJrAfk=;
-        b=BDlN/21fvurzTOAC3e4egBJZL3VKaOZLw6SwMiNaRtiWwILu1UDnFlmcQ+fypzn+K0
-         uJdu5QmYNbcXEBDBGU2xX0kZFMbuhouaQe9NhS+R1JJV+3QMbhSbrH2BL7Ck2VATQDZu
-         UHOCxEh5U4JBj6eHX0mG8k13LUD17ipjD5U3qPGnOOTg42RzjIqhYWNK64oSgd66NCar
-         N++nAgWYN1c08ZqM45gPw4CR5Z4cOUZ5y8tPHmvc3MqpwJdSrtxTegQVf65Q9FCFgpNN
-         eQwGD/G0qmSLiaI0Vy2YC7Q6z1kAyMdYCdL0lBbqVH/9lyPFq5LSBUHmzBfgtF0UrYGi
-         qdEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206445; x=1796811245;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rsjPFedBCmOZuNFkfpYQP3oIe3ydPlztzh6YUMJrAfk=;
-        b=z9mae4mX5spPMm+qyh4tLmAz4rt4JpRUEEhtbIueMQciw6rHCuDxJ+eQrwpth5YnKP
-         oDV61om+nwmYDnM6Xc7BBUlncRnKB9+kbmxJskGn2f0PsMmeRSBx8uGBbECq8A9ggk1R
-         G82atSYrt7UfdyW60V8zY0BOzgatZYXn5dgNeFr8uxPknTF+jOjV3BeM5RbXwSQP8+Gw
-         dyFtnMHRoJTKYU2RyaQSp65ReNrZV/t5af5rqMIMLWx2j36/tGwdOQPb0rITOIDT+axH
-         NHKGIkUpihnnnEJxpf3E0qzcH04+Vu4G68UXg6l11pipjPkTRQcFRnrbAU0SLi2qwakb
-         7ysw==
-X-Forwarded-Encrypted: i=1; AL+hErFFTWCYkRMDUQr2xn6oY2YhzYYQ3ZsUamdJ4Oq0di5aO38hqRu8ywiwHi599x/BEqEVozf7neQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+5QxadNX1DQdFWOmAEOlNORbBDjc6/qJVVWuh/7O84pvd0Dbz3
-	dOEs8hvBoFC4rYBGQ+SUxXUMMBdun/sS/dYIu4t1VgJqtK8nyCJ/ZKEr
-X-Gm-Gg: AZFdTZc1k4uv3qzgQ682YSSjEP1p98j9JNLCnlGT/asE4C5ofPTyiTqqqyumh4GZs3O
-	/naVLIzWOnU/CpH7zttOVCGHll092qr6IVJOy5RdEWnzZmf7zCztjlqMLT5+q2xgK0t/jH3NhBO
-	oSd6w5FPDeaCpPW0b3w6UNk6dcCmZQpsdcjV3dWTS1xJ6dzCjoVUl28W1YYViSvHb4Q86hRSNz8
-	Yu3788yStODDQPGBkvOtS+W2UOCtq1QX2YmvcmwpbZQBWAFkK2S01lGzMtmx67JoHYKX9wTf5pP
-	qq62nZwpE5R4gKkOL2OwkcrgTvsmNlppSFsyF7vll/H4vgeqfpCCdgqTqGU/rAyYYHlQaBcesYh
-	J/DT6ZFfGXii27WPp7ANpqiBh6ddU0h82wlfUwF3j3+jhXQJxmjL8P15s/0Y+lVCWTXodYiuaZ5
-	xT4qGNs0r2rsa/FWXTpOsKlOQFsiEwZmzh3SAixBEwFuPFb6Zp7SsrQrqxa5/u0ASu/DwABlR1u
-	y/KDmX1zvDexmwwm5+nV5RbzEDaWT9eR0Eb2bTFc9VqhNN/WeqytF3qOlImxv8wbd7pHugR0ab1
-	aW1IjSwy1VvdzYoUvRZkHaQ5Abf43LrDjGs+yEG5IxE6vcrBcy9/Db4A69z+4N8mXWVlYcW9P/c
-	=
-X-Received: by 2002:a17:90b:388c:b0:3b3:c04e:4b74 with SMTP id 98e67ed59e1d1-3b41c9b2becmr42254279a91.15.1796206445219;
-        Wed, 02 Dec 2026 02:14:05 -0800 (PST)
-Received: from BSDHENRYMA-PC1.localdomain ([43.132.141.18])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b21e19fsm24469258a91.0.2026.12.02.02.14.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:14:03 -0800 (PST)
-From: Henry Martin <bsdhenrymartin@gmail.com>
-To: Xin Long <lucien.xin@gmail.com>,
-	Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Simon Horman <horms@kernel.org>
-Cc: linux-sctp@vger.kernel.org,
-	netdev@vger.kernel.org,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net v2] sctp: don't count pending-deleted addresses as survivors on bindx del
-Date: Wed,  2 Dec 2026 18:13:55 +0800
-Message-ID: <20261202101355.540636-1-bsdhenrymartin@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 205501F0092F;
+	Wed,  2 Dec 2026 10:15:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796206516;
+	bh=qN38/tfbERZI7bGLQmYoykoqooEVLYPHYuqrQzjbju8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=P4xJC7+PqTcZ/aV421ONIKfO4YekxdXy8qiYerF550PqeZob9AX0QnLPvbbVJF4ZI
+	 eTWEDLsRfnRq7WjjiKXBZyXIt2wSH6EcREosLd5j6x9Qy0uVOqsplNHPKYqKTmuC1a
+	 u/bLkJyv9wHfQavjnytvpdD7hyLwKqxysLe10JDCLPZ6GRActQw5lQslDZXLF7qzPr
+	 S18SFVuvI6oxXubC7AbiY2ZJqF42bZlfaP776nhN7jofXn9EaUI1SJlJSwUfiv75Ki
+	 OBhM5qRXXkCIaGG9AjgUF/G2sld7KTrrPNavrKoqJRN1ENLuy+zPffQzI5nm2zeh4b
+	 JxSBon6jDWKGA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6ECE74F380;
+	Wed,  2 Dec 2026 10:15:05 +0000 (UTC)
+From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
+Date: Wed, 02 Dec 2026 10:15:05 +0000
+Subject: [PATCH v2] drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0
+ timings preferred
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,143 +83,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-displayid-t7-y420-v2-1-de5f730655d2@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NzQ6CMBCEX4Xs2ZrdAmo88R6GQykLrOEvLRIJ4
+ d0tcPX4TWa+WcGzE/bwjFZwPIuXoQ+gLxHYxvQ1KykDg0Z9I4pRleLH1ixSqumulkSjwvRhEVO
+ kqkAIu9FxJd/D+cpP9p/izXbaRXujET8NbjlOZ9p7p18j/fHPpEJsEtaWUrZxldWdkfZqhw7yb
+ dt+fp8Xd8QAAAA=
+X-Change-ID: 20261130-displayid-t7-y420-058c00501fb0
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jani Nikula <jani.nikula@intel.com>, Yaroslav Bolyukin <iam@lach.pw>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796206505; l=2821;
+ i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
+ bh=dV2zBzlrwIYVsrEcW/96Wl0Gn4EtXwDelyH+vezDAFA=;
+ b=lmEha81BG0VyogoUdthfW2WK6on2AxZOJfnNmcWFCMFJn/wP3dIkcgT0eIJCcUY4954yx1C7i
+ LQRPmBETwQqARGBCk6sIy6Cm1pfNMFXywpCq1iuK1k4pfL8122gJSKH
+X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
+ pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
+X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
+ auth_id=1480
+X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
+Reply-To: aiyengar1990@gmail.com
+Content-Transfer-Encoding: 7bit
 
-sctp_send_asconf_del_ip() uses sctp_find_unmatch_addr() to make sure a
-bindx delete keeps at least one address in the association.  The lookup
-counts entries that are already marked SCTP_ADDR_DEL by a previous
-delete request as survivors.  With a peer that holds back the ASCONF
-acks, two sequential bindx deletes each pass the check while together
-marking every address for deletion.  Once the peer acks both deletes,
-the association's address list is empty.
+From: Arun Iyengar <aiyengar1990@gmail.com>
 
-An empty address list breaks its consumers.  SCTP diag reads the list
-head as an address and returns 16 bytes of association memory in
-idiag_src.  A following bindx add builds an ASCONF from a bogus address
-taken from the empty list head, whose address family matches no sctp_af,
-and dereferences a NULL af pointer.
+In a DisplayID Type VII timing data block of revision 2 or later, bit 7
+of the timing options means YCbCr 4:2:0 support, not preferred timing.
+Only treat it as preferred in Type I and older Type VII blocks.
 
-e.g. on mainline v7.4-rc4 (KASAN build):
+Fixes: 80ecb5d7c0f2 ("drm/edid: Support type 7 timings")
+Cc: stable@vger.kernel.org # v5.18+
+Reviewed-by: Jani Nikula <jani.nikula@intel.com>
+Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
+---
+edid-decode reads bit 7 the same way. Local KUnit case: a Type VII
+revision 2 timing with bit 7 set was preferred before and is not after;
+Type I and Type VII revisions 0 and 1 are unchanged. No such display tested.
 
- Oops: general protection fault (non-canonical 0xdffffc000000000b)
- KASAN: null-ptr-deref in range [0x0000000000000058-0x000000000000005f]
- CPU: 1 UID: 1000 PID: 81 Comm: poc-crash Not tainted 7.4.0-rc4 #1
- RIP: 0010:sctp_make_asconf+0xd9/0x280
- Call Trace:
-  sctp_make_asconf_update_ip+0x243/0x540
-  sctp_send_asconf_add_ip+0x366/0xc90
-  sctp_setsockopt+0x1986/0x9410
-  do_sock_setsockopt+0xb2/0x160
-  __sys_setsockopt+0xdd/0x140
+If "drm/edid: Add the modes of CTA Type VII video timing data blocks"
+lands first, I will send a new version that passes the revision there too.
 
-An address that is already being deleted cannot serve as the remaining
-address, so skip SCTP_ADDR_DEL entries in the survivor lookup.  The
-existing keep-last handling then holds the final address back, same as
-it already does for a single-address delete.
-
-Two more places have to agree with that rule:
-
-  - sctp_asconf_param_success() resets the address state to
-    SCTP_ADDR_SRC on an ADD_IP ack, even when a delete for that address
-    is still queued.  That drops the SCTP_ADDR_DEL mark and lets the
-    next delete count the address as a survivor again.  Keep the mark
-    for an address that is being deleted.
-
-  - the keep-last path sets src_out_of_asoc_ok so that a later bindx add
-    can use the new address as a source while no SCTP_ADDR_SRC address
-    is left.  sctp_process_asconf_ack() clears that flag on any
-    error-free ack, even if asconf_addr_del_pending is still set, which
-    leaves the association with no usable source address.  Clear the
-    flag only once the pending delete is gone.
-
-While there, update the comments that describe the survivor lookup.
-
-This issue was discovered by Tencent CodeBuddy Security.
-
-Cc: stable@vger.kernel.org
-Fixes: f57d96b2e92d ("[SCTP]: Change use_as_src into a full address state")
-Link: https://lore.kernel.org/netdev/20261127065017.2922776-1-bsdhenrymartin@gmail.com/
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+Developed with Claude (Anthropic), which wrote the code and commit message; I reviewed it.
 ---
 Changes in v2:
-- Skip SCTP_ADDR_DEL entries when an ADD_IP ack sets an address to
-  SCTP_ADDR_SRC, so a queued delete is no longer cancelled by the ack.
-- Keep src_out_of_asoc_ok set while asconf_addr_del_pending is non-NULL,
-  so a newly added address can still be used as the source.
-- Update the comments describing the survivor lookup.
+- int block_rev, check the revision before the flag, Cc stable (Jani)
+- Link to v1: https://patch.msgid.link/20261201-displayid-t7-y420-v1-1-da4e2c15ec3f@gmail.com
 ---
- net/sctp/bind_addr.c     | 8 +++++++-
- net/sctp/sm_make_chunk.c | 6 ++++--
- net/sctp/socket.c        | 6 +++---
- 3 files changed, 14 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/drm_edid.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/net/sctp/bind_addr.c b/net/sctp/bind_addr.c
-index 31737f144c7f0..7a5890877ff0e 100644
---- a/net/sctp/bind_addr.c
-+++ b/net/sctp/bind_addr.c
-@@ -427,7 +427,7 @@ int sctp_bind_addr_state(const struct sctp_bind_addr *bp,
- }
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index b8f882a17c8f..93e7b1fb8e46 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -7053,7 +7053,7 @@ static void update_display_info(struct drm_connector *connector,
  
- /* Find the first address in the bind address list that is not present in
-- * the addrs packed array.
-+ * the addrs packed array and is not being deleted.
-  */
- union sctp_addr *sctp_find_unmatch_addr(struct sctp_bind_addr	*bp,
- 					const union sctp_addr	*addrs,
-@@ -445,6 +445,12 @@ union sctp_addr *sctp_find_unmatch_addr(struct sctp_bind_addr	*bp,
- 	 * can't change.
- 	 */
- 	list_for_each_entry(laddr, &bp->address_list, list) {
-+		/* An address already being deleted cannot serve as the
-+		 * one remaining address.
-+		 */
-+		if (laddr->state == SCTP_ADDR_DEL)
-+			continue;
-+
- 		addr_buf = (union sctp_addr *)addrs;
- 		for (i = 0; i < addrcnt; i++) {
- 			addr = addr_buf;
-diff --git a/net/sctp/sm_make_chunk.c b/net/sctp/sm_make_chunk.c
-index ba0474c2a0bc8..877c139c9ed62 100644
---- a/net/sctp/sm_make_chunk.c
-+++ b/net/sctp/sm_make_chunk.c
-@@ -3393,7 +3393,8 @@ static void sctp_asconf_param_success(struct sctp_association *asoc,
- 		 */
- 		local_bh_disable();
- 		list_for_each_entry(saddr, &bp->address_list, list) {
--			if (sctp_cmp_addr_exact(&saddr->a, &addr))
-+			if (sctp_cmp_addr_exact(&saddr->a, &addr) &&
-+			    saddr->state != SCTP_ADDR_DEL)
- 				saddr->state = SCTP_ADDR_SRC;
- 		}
- 		local_bh_enable();
-@@ -3558,7 +3559,8 @@ int sctp_process_asconf_ack(struct sctp_association *asoc,
- 		asconf_len -= length;
- 	}
+ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *dev,
+ 							    const struct displayid_detailed_timings_1 *timings,
+-							    bool type_7)
++							    bool type_7, int block_rev)
+ {
+ 	struct drm_display_mode *mode;
+ 	unsigned int pixel_clock = (timings->pixel_clock[0] |
+@@ -7091,7 +7091,8 @@ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *d
+ 	mode->flags |= vsync_positive ? DRM_MODE_FLAG_PVSYNC : DRM_MODE_FLAG_NVSYNC;
+ 	mode->type = DRM_MODE_TYPE_DRIVER;
  
--	if (no_err && asoc->src_out_of_asoc_ok) {
-+	if (no_err && asoc->src_out_of_asoc_ok &&
-+	    !asoc->asconf_addr_del_pending) {
- 		asoc->src_out_of_asoc_ok = 0;
- 		sctp_transport_immediate_rtx(asoc->peer.primary_path);
- 	}
-diff --git a/net/sctp/socket.c b/net/sctp/socket.c
-index bc68af88e2710..173804240e166 100644
---- a/net/sctp/socket.c
-+++ b/net/sctp/socket.c
-@@ -855,9 +855,9 @@ static int sctp_send_asconf_del_ip(struct sock		*sk,
+-	if (timings->flags & 0x80)
++	/* Type VII block revision 2+ uses bit 7 for YCbCr 4:2:0, not preferred */
++	if ((!type_7 || block_rev < 2) && (timings->flags & 0x80))
+ 		mode->type |= DRM_MODE_TYPE_PREFERRED;
+ 	drm_mode_set_name(mode);
+ 
+@@ -7115,7 +7116,8 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
+ 	for (i = 0; i < num_timings; i++) {
+ 		struct displayid_detailed_timings_1 *timings = &det->timings[i];
+ 
+-		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7);
++		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7,
++						      block->rev & 0x7);
+ 		if (!newmode)
  			continue;
  
- 		/* Find one address in the association's bind address list
--		 * that is not in the packed array of addresses. This is to
--		 * make sure that we do not delete all the addresses in the
--		 * association.
-+		 * that is not in the packed array of addresses and is not
-+		 * being deleted. This is to make sure that we do not delete
-+		 * all the addresses in the association.
- 		 */
- 		bp = &asoc->base.bind_addr;
- 		laddr = sctp_find_unmatch_addr(bp, (union sctp_addr *)addrs,
--- 
-2.53.0
+
+---
+base-commit: c408466a4dfaee4b12587e926c5b85e68c8b3c40
+change-id: 20261130-displayid-t7-y420-058c00501fb0
+
+Best regards,
+--  
+Arun Iyengar <aiyengar1990@gmail.com>
+
 
