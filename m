@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221604;
-	b=cFthZ/ABt4WwFe8ooOwNcgrENX3P3/iEx977QTfLJ3Qt0+icZe4kVQGyrjLkltPU5GZb
-	 SQ+yBwU2axluiWx4S1xPgCmN4UK+5Fdmfd+VoOPaDLdoguobq/9uFJdTqSnA07aHLuI7e
-	 AocO5t2wTSIu47WnAknT5rQaXdwzZ4xYYoJOWmZpsioZRnY61F+ChFSx0IstGXhycllv+
-	 sQKp3KlxDR1dEWXlM6LKTrg2Vw1qnpmzS+i+UmYWeAy3RcLY1NWzsxhC7w6WCvGZLrCPT
-	 arAJZPHWR7F4GpCgYuqy2KavA13mgG/ci6oJzxA8SQnbQVMBqiaKvYrv9DLXagleKhw==
+	t=1796221607;
+	b=UT/YwRTNc+8x2zs/94W7zZ4jOYoBM7Jc7JIAoVtI7IdkY70MXUzxnwSf4eIDGcEzBPvw
+	 ir6hqs6a13jBZJBMmtru/0+3bIRJjMrgPX4W4S2U43kX9efklz3sPzDtUomtRjnknlfJe
+	 /oFgxBHvNt3/lfKZicu85L1iflouQzGY6RgJ1bOQCJZS1ZCWicCzSCJ6zoypFuFruLm8p
+	 My+epVDooR6VYaq+EQKJgstBLAmkTYGnZ2+DG2KFzIqe77gxs7GBSm2TrTquqQeeIbDZy
+	 m7vuQ6SVvnKEtEd5493u1+YgsZmghZwhk1gbHUPGlKj706ztg1NvK0WN8ndmpdL9xNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221607;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fFXQz2yCIQJbsJO/d6lH/fkbLeHxOzI/AoPp4VJQOsg=;
-	b=Zg2hqMJ7JvLOUX9/7lJgyZZ6ZFg5t9sZL5cwm0glcRQaVMmO5aOioQ0yYBG+kMNxt744
-	 O7xq4zYr9qIxyYNVRMRnw25DmDgyPe21YK4grubM+EPRs/aRK65TzjTiYOHEU1Nr7HRnP
-	 bF3bzJb+0rRVvUfy7VCuONW85YZ2VvhlS/2btX0eMpMJlQXvY/Bc6NfQjZ/fkzX/THCF8
-	 HsV71bVnM3rxDMnuGeKPO8+V5mFTx+jorR/nL+HAQR9ZIb19HCarKOaeey3FVOzQFECuU
-	 FfIEwQ7GXizTeEJQmhTNKJaMmvryIPKrkNxnmhTa5fsMB0ErCLl+rjEbXAOPrGfnz5Q==
+	bh=VOahexChK4vQzG3GstkzLYiT8K4qgG56azr54laKG9M=;
+	b=X35xq26E0bTqJLoFvWZjQiTLzgPX2UDqrriOD5p28GOh1J3LgCxArjROxpu3xWxvwgyi
+	 w8M0ciuq6clfLkH4LiivsGGZ4u3gxuJMIIzcNsmebTRq4p537r//efCvAH4SdmvywAX1Q
+	 8RCGHS70EVuR5kpXji92L5xkw9qLDvT0QMVfn/jrb6YY/YtSgTIBxGCzCQwhbP3DF8353
+	 F9tARyryVLuqpHLwfaVMGRGN7TnaOc8TjDa7fcv8U5ClBy1tyr+PaV0EdsQMyG56liD43
+	 V8h0omZkZS1gFu0iLJpk72ZDvaSqdcrSNutZY8g03NJ+OB2djcKSesdwhj8B25edWnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zVkTPVnD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="oweDFV/7";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FE3606A32C
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:26:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC290606A323
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:26:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zVkTPVnD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EEAF1F00924;
-	Wed,  2 Dec 2026 14:26:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oweDFV/7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 055451F00932;
+	Wed,  2 Dec 2026 14:26:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221604;
-	bh=fFXQz2yCIQJbsJO/d6lH/fkbLeHxOzI/AoPp4VJQOsg=;
+	s=korg; t=1796221607;
+	bh=VOahexChK4vQzG3GstkzLYiT8K4qgG56azr54laKG9M=;
 	h=Subject:To:Cc:From:Date;
-	b=zVkTPVnDv47a02UgBfO2F/FS61EACkbruQXsgVuZBPjG5V7pLcITkhbdKouZu8zEA
-	 CIqHdrQmBLXc4EpOEIy1Wm1fAuPfWSinwPFE5dHmQa8wUALFH5AoUMnSdQAnlMmMnm
-	 ExK904RcuP1jbwYZoCb318rcCDQ4VL32crzRP7/k=
-Subject: FAILED: patch "[PATCH] tracing: Drop the synthetic event ref when clearing hist" failed to apply to 6.6-stable tree
+	b=oweDFV/72FwA2YrKMYeEBd2WAVyvsgcfxmIzGiRLA7qmWxULGiU6dCNPVSWI2hv0n
+	 VLcUDv9qmDJWzKFZCIMCWJiEo5sP2XEna+WPGNEqrc8DKDN2raL6csPrIbmy4mu9+/
+	 wdo/UsLOQSg6DJVek/ITrBldpTUuvMR1Z8z3KkSM=
+Subject: FAILED: patch "[PATCH] tracing: Drop the synthetic event ref when clearing hist" failed to apply to 6.1-stable tree
 To: devnexen@gmail.com,rostedt@goodmis.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:58:54 +0100
-Message-ID: <2026120254-paternal-dimmer-9ae7@gregkh>
+Date: Wed, 02 Dec 2026 14:58:55 +0100
+Message-ID: <2026120255-decay-reburial-7040@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 2b3bed9617bb71c9b1893d9f54ef8df59a239224
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120254-paternal-dimmer-9ae7@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120255-decay-reburial-7040@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
