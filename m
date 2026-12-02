@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796185958;
-	b=x9w/9wIJ+vZTeOYBNoz8Y1+O6QpbL9zT7J1K+10lXr54j7D+XkQBQSiw3QztG3rIms5j
-	 2/REaA/GQNdpsnDKN4EguOWtbR648VEbetlJBW8XEc4GsKju+ri+ssJW3+IkiQYmEevf+
-	 lY1ssYSg6fEw1rmMcBvqI2/+qo4u6hivIPaObMR//ZLFLR343RroCJKbsjn2e3LwUwpbi
-	 kzQZ2K4ectedrM7zgulP3XPdDr/KhsAOklArWFEMA59oQaIwJupBgloXNqi3HxFxGMI/v
-	 M6KTZei9qI/FypL6xTwj2mc072qLx+G34H0PeDsO+KuDIPSR+2o74wwbOFDizpPGbtQ==
+	t=1796186639;
+	b=alGtJK20+LQrmHQLrustLDFQnojrD+KzSQ1Sd/fe0cB7FLzubkl9pnJWfkVFdfKmI6nL
+	 KASTd5sbgGT/uEyiwbgxmz/aVsmKGpKfQCJ8dZq5sDxc1XB/LVGt0HwywB7Xb9C2PqyC+
+	 R9JjegTY5EKTJx4vWILvlCr5ar/ljsnKLXTd2XTdJepgKOZhYlI3mimUr0VwVl/aEAaDs
+	 +ZSpdO2UcddmXHJeTq3FDNiSZgBOsE8xLREiNy1IeN4F582C5stna3DrFOtFrNi6lMoHR
+	 zbUmXYmKFnwoCkBZtqpmeT7VxLLozaOm6WILjuIKlpSii7yP7KCn7yP0PTk2ql2NW8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185958;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QiO3Ktgm+8qWGGtQ7AxW5H9ehR2V6uBs8mEdo7pw7KU=;
-	b=GQ8TvJg0twYdyAc0nm0j3jVFgYry8xm6bCXG9BeO8+wcF8vCdR6tZoVThXKSoS39txuo
-	 wOaxT/x87yK29TgPD+gOY2TtCdNaaUBKmtXqNBudgHukWfw4RFJMaK5wITZsLHrg77V/Z
-	 vqnpxbCcrkve2dgaeYV15LC7yvci8Q+mmrAyxd7/IJHDJKkEFLAA6Dhx6t/HpiG1hLS3V
-	 n0fX6x8nSWwgdGY3pCU5cTI6o8G19iQoXOMLt2kwAWkgW/l3/ygSbLlgbFFegRlQhAS9s
-	 iC7q102nCNi0H80sXn2Mj9MvYhWdJ48WtFYLWRisoHCOGs/LGqM+86ucljqdN/Hh+nQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796186639;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=oUKZCtQp30X5jtsvd6NO8EWX9//6jrzr9jT1V0/2+5o=;
+	b=w/QpZ6tP/ruP22uDnSIBAWJbgwx7A+UZ8nbc2lVJZUaEga/ALqmC1S85OOq6NUTkED7t
+	 Z9AiQIw0VVB4Xa/uT5aXs0ocyDMmgnYsl5il9cC9WDzoNuVbhX6V9zxp4NQ6mRm5gZtzd
+	 VnsQ9Azoh/xOZV7diuVV5EYS2QFISPzpqepxamKEsWBAB5ZoMpLKWHgzvJ46MlA6F2dBj
+	 CWjMBQ7jqs1d1GYYJbzTy1sQ51U6FnZ7Go29s27oSTNkfE1o7Y3emhTzz4tPMLXEMWgSa
+	 UFHHhH8Kj4zXEJnpr77fXRcRu475cLYDYopC2CytLlO57/9c94+8u+LBz8IGpgbhiDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iR+MdXxd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzzBTuud;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45837606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 04:32:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B233606A31A;
+	Wed,  2 Dec 2026 04:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iR+MdXxd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2F431F0092F
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 04:32:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzzBTuud
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A4F1F00896;
+	Wed,  2 Dec 2026 04:43:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796185957;
-	bh=QiO3Ktgm+8qWGGtQ7AxW5H9ehR2V6uBs8mEdo7pw7KU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=iR+MdXxdiLwjC1eMQ2pokPb9yjvqgpb4QRePBJ/8bIVp9EwghG7Js3wF53lqWePWN
-	 QHG+pk/ialSAQmLLdXUoeHdApNCLaNmAx8M5BaMBG1hH4mPEd2t0ZUHHKntnu3Dc0C
-	 NHunCTCfAa5wPUXPREyUbPR/ME3NHzSbYU6+Lu3GeyEsDW+npz4w2M4T2AnrJd6o2t
-	 rFse/msQIsAf/cwGHa7ZkvC65nmMGBxS0reLvXMl6JPVAQYf4ue+mYvHW8fOdjnG+M
-	 UfA50MmUxjb9P4r/a0LJgqYJcz78mrYdHFTP6Sff2laTtjXVWHuf5SCk91DlfkL7Js
-	 /iCJhy+94nqcw==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c4d28f75d62so2112377266b.0
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 20:32:37 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEKsFM1YLeUx9YR2HPn23SBv/XxGrXoshCAVulA7p2VZ39WYcpOeIujr3+29itj8+SPdHppHJU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8whANPhFmjZ6skOFsCDpn7m8c4Q+7KptrebnUj7MF5HHDELjcV
-	ESh0xdX09yHpV+0EtSkOQUj1r8rxXraINBr6/lykGemyH4YNH/YuO7RG74mtSwhqWI96Zk5FoE4
-	DAKDhiVI2BO+6T33fRep622sI7u/YEuA=
-X-Received: by 2002:a17:907:a890:b0:c41:266:68a7 with SMTP id
- a640c23a62f3a-c513aacd82cmr3220932566b.10.1796185956766; Tue, 01 Dec 2026
- 20:32:36 -0800 (PST)
+	s=k20260515; t=1796186639;
+	bh=oUKZCtQp30X5jtsvd6NO8EWX9//6jrzr9jT1V0/2+5o=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=XzzBTuudvHwp/RbZ6YjS9jeX2BLE3vGhAhbhktrmsGxE7qOTPcmJwAsSS/itkF5TO
+	 WasQP8Pd7w6sihMcurq3Jzd1GMvT/aY5Ryh9QalqJfj6XLUY8+pmU/UqK1C5OkjAgv
+	 ClDPT/SJQbe1xKDG+9M3EvLzXi7GN2QMxoCBnjEfQis0GAjx2X7TZ+h2iJVfoI7zLh
+	 IQAtNJ2f/lE55/AKicUM30VMS2vJwJVmlNxPkdZd03kqysKEo6oalkWNAxifzlkqQj
+	 ZXzDRAmBk+NRnCFSAKTJourxDfxZHfghtJchQa0M9t7ie208vj3XkafTkwRmFTlog9
+	 3ZnmGNkYT1Xmw==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Alex Elder <elder@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, mhi@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Jiale Yao <yaojiale02@163.com>
+Cc: stable@vger.kernel.org
+In-Reply-To: <20261021110428.4143200-1-yaojiale02@163.com>
+References: <20261021110428.4143200-1-yaojiale02@163.com>
+Subject: Re: [PATCH v2] bus: mhi: ep: cancel reset work during controller
+ teardown
+Message-Id: <179618663653.208077.4443006983641733008.b4-ty@b4>
+Date: Wed, 02 Dec 2026 10:13:56 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,83 +61,30 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-3-yosry@kernel.org>
- <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal> <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
- <aw9w9k2viyG573Km@seanjc-mac.roam.internal> <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
-In-Reply-To: <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 1 Dec 2026 20:32:25 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
-X-Gm-Features: Aa3M54p9lhcWU2KajfZSFlXQkf6czaus5KCLK0dURPBFyNv05-9uj2TRzER1zlE
-Message-ID: <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
-Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
- to guest LVTPC
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-Cc: Sean Christopherson <seanjc@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
-	Mingwei Zhang <mizhang@google.com>, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-On Tue, Dec 1, 2026 at 7:39=E2=80=AFPM Mi, Dapeng <dapeng1.mi@linux.intel.c=
-om> wrote:
->
->
-> On 12/2/2026 9:14 AM, Sean Christopherson wrote:
-> > On Tue, Dec 01, 2026, Yosry Ahmed wrote:
-> >> On Tue, Dec 1, 2026 at 3:50=E2=80=AFPM Sean Christopherson <seanjc@goo=
-gle.com> wrote:
-> >>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
-> >>>> When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
-> >>>> switching to guest LVTPC. Otherwise, the host perf NMI handler may s=
-et
-> >>>> bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Intel,
-> >>>> through __intel_pmu_enable_all()).
-> >>> But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs, n=
-o?
-> >> If I am reading the code correctly, perf_event_nmi_handler() ->
-> >> intel_pmu_handle_irq() -> __intel_pmu_enable_all() will be executed on
-> >> an NMI even if it wasn't a perf NMI (__intel_pmu_enable_all() is
-> >> called in the done label even if status is clear), but I might be
-> >> mistaken.
-> > That feels like a perf bug?  I would expect perf_load_guest_context() t=
-o prevent
-> > trying to enable perf events.
 
-IIUC, perf not clearing PERF_GLOBAL_CTRL after
-perf_load_guest_context() is the reason KVM clears PERF_GLOBAL_CTRL
-here to begin with:
-https://lore.kernel.org/all/aR43LoV1ti5-2WRD@google.com/.
+On Wed, 21 Oct 2026 19:04:28 +0800, Jiale Yao wrote:
+> The doorbell IRQ schedules reset_work on the system workqueue when the
+> host requests an MHI reset. The controller teardown only drains the
+> private MHI workqueue before releasing the controller state, so
+> reset_work can still run after that state has been freed.
+> 
+> Cancel reset_work before destroying the private workqueue and releasing
+> the controller resources. The caller is required to power down the
+> controller first, so the IRQ can no longer queue the work at this point.
+> 
+> [...]
 
-> perf_load_guest_context() schedule out all host events, and
-> perf_event_nmi_handler() should early return and don't touch any PMU MSRs
-> if active_events is 0. While the issue is that active_events currently
-> doesn't really track the active events as what it intends. Instead, it
-> seems to track the created events regardless of it's active. This is a pe=
-rf
-> bug.
->
-> It's intended to clear GLOBAL_CTRL MSR before calling
-> perf_load_guest_lvtpc(), it prevents triggering PMI from hit into
-> perf_load_guest_lvtpc().
->
-> It looks the better way to fix this issue is to make active_events really
-> track the active events (increase/decrease active_events in
-> x86_pmu_add()/x86_pmu_del()).
+Applied, thanks!
 
-If active_events is always 0 while the guest LVTPC is loaded, then we
-can probably drop guest_lvtpc_loaded, right?
+[1/1] bus: mhi: ep: cancel reset work during controller teardown
+      commit: bb2628beff30da28c3c3d59f68c0f0013d21b97d
 
-Having perf clear GLOBAL_CTRL when no events are active (e.g. in
-perf_load_guest_context() and in the NMI handler) would also let KVM
-drop the MSR write completely. It seems like that's what Peter and
-Sean initially expected based on the discussion linked above
+Best regards,
+-- 
+மணிவண்ணன் சதாசிவம்
 
-Anyway, either of the above seems like it may be a more intrusive fix
-for stable, but if Sean/Peter think it's fine then it works for me
-too.
+
