@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221432;
-	b=2Q2NjabDkB48/5hU4b6EUBEtp/LOSgyPbV3XHEEeO4sa7nsm+w54WK9QPsEuW5NpeKZ+
-	 ROO8+F+B2nXl06iSja/en/Iw95GwOVGiS4axsB/zpyzQVh2qyH0mF/i7H/Z08jwy+O3BC
-	 Fk3TAm1w9HuwjtMrCU71kH+s1cNwDNJuPseNS3APxLNO0gHCYHLbhIbttQvXwsuvT4Xaw
-	 4mM55/HIHXdjqmWmvIRzv0XxwmKVXRe1XuTg76BcYiOoy7JcdUQ2nYJU6AOuVEKp3/piw
-	 e6kkcyCKKeYrIORDc+NdHzNYpJH6nYOpYcSYoHOfRv2HWFEFDeHlUCWrE9EgdD/iyPw==
+	t=1796221435;
+	b=PNkzhCFYwjWU+yDVk+U2zZ279ZuhOYK+8ZBdAXaglLOVzI7lhabGEoKyrdDFFsZAz4rR
+	 /76FMyrcyDVq8/sk3OoG0No/MudXx0ZSP/UUISXYCcBGPoIDndDfzWFFRZBUnNsApTYTq
+	 Lh6fitnYToKE/Yz30dk76++E5kIN4O+EJFD7csl8P87ZXXEHqIFyQJFdfMbgSG0qi1GVi
+	 APMebZ0lGy/x+r/7xqmBb1e3XebTwlkQvkfwkHIjPH/2WlIkZhBAEQXv5JmHQD5E9DNUz
+	 20dkOHTXd2Prcm6p0ow+yrPEi5V9iU65zRUinepKVFqS18Cs+WZ0zzRmAOdCD96nWSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221432;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221435;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9moMM4nuLB4oZ8zL4S5jAcFiNh6XabV3k/peTsCqvXM=;
-	b=tQ3Gko0q8lxUcck+RMyftqZ7tNr0hCgDBFK6imrSBJaxAkOsi7DagI8nbMoCV/QUB3i5
-	 MyoGMA93eePwNDohhP64AKHwTX8d9EtjobpUCODLYzADqAh6io9Job+CtWJ+hwpBo5Kdh
-	 V5HIj5Jc3x6K1UP3NZRUnWFs/PGp5YRkh9bot9Zltcj+RMcWtksG0KL0l2Z+L7BKqbXm0
-	 GyO7HovvkmIgPl/CKcJtbHWLDfNhGXrdkwK0d/yZXergmDNs77iWK290AHJQwO2YAFmM7
-	 avg9rhICR1u8NO1E6rpEua2UwyuuJPLK55cPcVwz338eaNXa9n6lHTzZ27GRZiA1uXg==
+	bh=hwTq8Dg+8ZppLTVoyB3j2MPUNyiQat+JTQ/onv49nYM=;
+	b=vQkl0YaOS4jCO6jKe9y7RWKQj6KZ8A7rA6U8zBT9PPaRxCejrf8doExL/IrsOYy9Nk/o
+	 Gv5bWyi2akdOcxlFP2iwiPUXNyV1EIeuJGQMvObO4PFLw88dgJNQ8BKuKfQJlh07X2Vp7
+	 OprZvXOIAeUdjUrgwQ3InD8CuIM/CKlsDxbTihMx3IkJSkOKPLOPy9OLtv0OQxOGPzpQ8
+	 OXOH1s1dQlPjQ3UUHO5Q8O7DGkJzDVNzBJLU2rtCloab11kp0dE4rfQ/Wd3pnGExSZtug
+	 qdeMxAI2vIQ14eSAyEzYtvCGGupN4BNBpMNsgPFpjS2girniojOrGJ2pCbMtQgPbOjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UkNtoYtF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCcE4jKp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CBD5606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C5D606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UkNtoYtF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6A771F000C1;
-	Wed,  2 Dec 2026 14:23:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCcE4jKp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A889D1F000C1;
+	Wed,  2 Dec 2026 14:23:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221432;
-	bh=9moMM4nuLB4oZ8zL4S5jAcFiNh6XabV3k/peTsCqvXM=;
+	s=korg; t=1796221435;
+	bh=hwTq8Dg+8ZppLTVoyB3j2MPUNyiQat+JTQ/onv49nYM=;
 	h=Subject:To:Cc:From:Date;
-	b=UkNtoYtFSA/lOYLW0TBwiWIW4mke7hrDir8nWjxSlyHh4Yjo8OaE7GXbg25V7LH//
-	 8QTyVz9mgZGZsyUih6vevwBCmb1ILMUvfpolwUB971CdflhurjJx+MGeV6gMTGwsBE
-	 TxFOZfn+frLP6njfZFEKon3LucaJDbSxaYoIC8lE=
-Subject: FAILED: patch "[PATCH] x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE" failed to apply to 7.3-stable tree
+	b=FCcE4jKpLmBLJ8IzwITVjMeeq0FTLvWSi9i18t49F4piiJeQecftTCKNx6F0zd5aQ
+	 CFXjvoXL3uh44tAN/KmPF3bqLLZAbaoPXAFHq9d3AmKGBxUnWei0JZgysT5ulLvyM1
+	 9YqiEveNp1sM6KJSI3ecFbgS5IvrpSkh0mevuEXs=
+Subject: FAILED: patch "[PATCH] x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE" failed to apply to 6.18-stable tree
 To: ojeda@kernel.org,bp@alien8.de,kent.overstreet@linux.dev
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:47:30 +0100
-Message-ID: <2026120230-lifter-vowel-c965@gregkh>
+Date: Wed, 02 Dec 2026 14:47:31 +0100
+Message-ID: <2026120231-waltz-poncho-8000@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 1eaa31fa41125db78a50abef7f0a35aa22af40d0
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120230-lifter-vowel-c965@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120231-waltz-poncho-8000@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
