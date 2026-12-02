@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221766;
-	b=bgPlP/b80L1mbXWXhYNDIXA+4DJoQ12NXSj/IcQuO9s5nqH2J7xwnKHBBKJMNL7B5Tdj
-	 J0bVbFEwNKCbKYf8N8LHH0CSC99ig788u1vYlQYrHCiBzJZCPnR7jz9Zi1RAeGJaud2Ba
-	 ybvH8Al2d05Rh7WHMvbdEMvZlClxn4cHEUjjsV8P1BYaG26ysHdaxO0eIilJGXNzGQ3CJ
-	 u9Q5Cmg/KVOSbU4Dt495S7y05D5G/bQ9kF0Y9cMGIGlU7hMRBLfDCJFP1nyTq+S239uPn
-	 os2PUwYolsEkaSIh8VdGXDMv/g47t/IZaAygJ/PifrjhuP/zo+nOswQNkdpNBlGKO7w==
+	t=1796221793;
+	b=gVAWWXRrP8SCLV0vvAbuOhTFxN/0wF71pscjioeL+8oJnpJGhpFmMLrD2oBmlxA8cS/Q
+	 xa19TR5ObD8h7+kS9grg6rzvuBqvVwdrQH2IDoNtQ3/yv79m4yIDjNY8vNANyk52oZR4F
+	 s9cBH4rWj0I31kdTbbsoSJSUihmkHNPWF29ysWlBg/KhDlziG8RqNZU3m10P5gqzy7Zv8
+	 mkNsFM3qYCDhUDmMpoif5MHemsy91B+KFy8wqbXQEDg91JpieooUFiPThTEB3G85KvMF8
+	 sHIKFyc5arOyVCFnFU20TicDBxK4jqeoL8TpXgkw9maQU3PLNswOHo/QCeGp5BbH+Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221766;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BnXY4zt9+KRAmLZCOtMcTioc8GiWqTrCdZsBA/IwMjc=;
-	b=TH0CFLSENxD0BC59/a1EToRCrveEablECZkBppF0MHMQvR+P65rEmhGFY0KYaNIESclX
-	 Tr2B5YPMpWoPlhruWiZGy91+xrB2EWyNdWvmsu/PjOO0cBbtwH2c6cQG4pjvBOS75Rsyk
-	 DuKD28biCPq12oHSmzNaQ7G9Q80/yh1MBBztRG6ZdLgrjr0eA+QM7VQLH5noQTiyREGsX
-	 KfupFsaCwICw7qobA2qtCHOgjMkHyHKqLm+9BGPsV3A4bcUn24xegX0+7Rqb/yDPxy9lc
-	 CQpI5f651KYT7C//w2fqbBGJtDvXk92Umk/H9fHIxyxemNMoK58pQPJ+BvsXLJ/0U5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221793;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=sNQO1+slvCFse9yzNLOtYIUweMKSecPnw0eQwWeddvo=;
+	b=kJe46yrunBuxgUxheu8IkVEIf3J5EcYp/gluzI1B0O1OzT70axhuDfVzC6ucQlWFC1DE
+	 e2Vjjm9uDbgoHlTnL9LSX5Vx38Xxper4v2wWSipywmXRuW27O3HXQxXVyQ0MzRu6uLNPd
+	 RzunZnT4A7zt4kjXx3lxexS+L4bvTc4K6rp8VbBDaRV8dRW4qhtum7Gzhq37bvFpsTpak
+	 vhm/WFa+kKAvaW2cDVql7W9Bh1i4De0vSPpcJ4v2H3nYBwwbF5KGGIFfZ6c23BuZ+gtJ2
+	 L4sTNPl3ysFQqdRhAgRfVmYJnGGSyoSG2g0aEI1YeTg8yMuqhM4o1A8p9L+GwLtXeDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=MWVwgr8g;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OpdrsVDT;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31196606A31A;
-	Wed,  2 Dec 2026 14:29:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31196606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D453606A32D
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:29:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D453606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=MWVwgr8g
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=From:Cc:To:Date:Message-ID;
-	bh=BnXY4zt9+KRAmLZCOtMcTioc8GiWqTrCdZsBA/IwMjc=; b=MWVwgr8gA8tutizGWv6XN8fO/P
-	QYAsru27jzG2RoYoS4TGobxS0TqJhJWsvdFCI0UerTl80PoPW1nSAQX3L+QIrOLeh7LdiNA1HmzFn
-	bDLV3npIANDiDjWDjbeFxHyIT5ihJSVVmxjHSDfNFICsHOH4+oyEpTf4Inx+UCQWO7f6cClie9LaD
-	IVFd5jq+vkkjeiSr7C2GReOh52JMZUQFUF+lq+8EArQ1NfsHgN4tgYEKiUfd0aGEvJ88HXUPJkW9U
-	jPbqfoSwq6GSdIMxpPZjyvmZr/2HmZeHzy8VbWeIPciPhjrUxGFG7htc+6QXc5ke3GbdeN85G/jB7
-	buREs7c3tgkkDVN5Sua6RE4WF4GC23z5geIQwD1QSY0eZ4xwBLYppc06ADOqb7z7rzABGFUXIiQSg
-	9aTe3xi2BkvOX1oGSHQTYcIDGyX+5kWuHidyGd5AcCNAs41zOAbiJy+LUfGpw7DpSTJUCDAVo7S2A
-	sB4aa82yZBdsvnEnvCzg6FHp;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xYlKi-00000000hht-3YnD;
-	Wed, 02 Dec 2026 14:29:20 +0000
-Message-ID: <67f8735a-f827-4733-854d-579787012ec3@samba.org>
-Date: Wed, 2 Dec 2026 15:29:19 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OpdrsVDT
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id CBD621A18E3;
+	Wed,  2 Dec 2026 14:29:49 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 972226075F;
+	Wed,  2 Dec 2026 14:29:49 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8E53811EA1B6B;
+	Wed, 02 Dec 2026 15:29:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796221784; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=sNQO1+slvCFse9yzNLOtYIUweMKSecPnw0eQwWeddvo=;
+	b=OpdrsVDT38imABFyQ3aPpFsNhpo0C9MHuc+iduseeoSQMQ8cutjU9fUQhDSvYsewOpjFIc
+	U7HSRszCzELurbpX4+0iuCjXgy1GUUnZyrrq0Cqs2JjYtuECxLBMBVbQO1GD6NZcU8vzmd
+	fhEL2mIiYOeC4HCLgnBMzrPEyJu6CKU3RnIwneoSpfJnpE/yCtji9zemHx4kDIeYJcUgQa
+	pMDx60k/W9IK+4cmmHbv4Bv8ymF+QQxKQ7L69g+XUYGBxmNg19H3prNQQn1ZEotxCDzoKB
+	4p22m4+c475xIMfLDuJUK2AnQjaDNgzGXLrnimdbCfOmR6JFWXbL4Bret35BHw==
+Message-ID: <a153e246-df84-43bf-b079-b9b28df77636@bootlin.com>
+Date: Wed, 2 Dec 2026 15:29:42 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,70 +63,51 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 3/3] xprtrdma: Wake connect worker on device removal
-To: Chuck Lever <cel@kernel.org>, Ammar Ratnani <ammrat13@gmail.com>,
- Li Xiasong <lixiasong1@huawei.com>
-Cc: Trond Myklebust <trondmy@gmail.com>, Jeff Layton <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>,
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>,
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
- linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org,
- stable@vger.kernel.org, yuehaibing@huawei.com, zhangchangzhong@huawei.com,
- weiyongjun1@huawei.com, Tim Menninger <tmenninger@everpuredata.com>,
- Leon Romanovsky <leon@kernel.org>, linux-cifs@vger.kernel.org
-References: <20261124021842.130141-4-lixiasong1@huawei.com>
- <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
- <f516ede9-fd80-4c02-b4e3-1d2944d0cbd6@slotpi15m67>
- <f491838c-f364-41a3-b886-ec75d281bf03@gmail.com>
- <a200a36d-0fe2-48ed-83bf-8d3ff558f7f7@samba.org>
- <426096d5-42e7-4b67-9e85-f4da470d0a4f@app.fastmail.com>
+Subject: Re: [PATCH v8 00/11] Congatec Board Controller: Add storage devices
+ support
+To: Andi Shyti <andi.shyti@kernel.org>
+Cc: Lee Jones <lee@kernel.org>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Werner Gartner <Werner.Gartner@congatec.com>, mfd@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
+ stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>,
+ Markus Haberlander <markus.haberlander@rosenberger.com>
+References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
+ <axApzd_cVguO1VWn@zenone.zhora.eu>
 Content-Language: en-US
-From: Stefan Metzmacher <metze@samba.org>
-In-Reply-To: <426096d5-42e7-4b67-9e85-f4da470d0a4f@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Thomas Richard <thomas.richard@bootlin.com>
+In-Reply-To: <axApzd_cVguO1VWn@zenone.zhora.eu>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Am 02.12.26 um 15:17 schrieb Chuck Lever:
+On 12/2/26 3:25 PM, Andi Shyti wrote:
+> Hi Thomas,
 > 
+>> Lee Jones (1):
+>>       i2c: cgbc: Propagate hardware errors when polling read status
+>>
+>> Markus Haberlander (1):
+>>       i2c: cgbc: Fetch the status of a write transfer
+>>
+>> Thomas Richard (congatec GmbH) (9):
+>>       mfd: cgbc: Fix use of negative error code as valid session handle
+>>       i2c: cgbc: Use real I2C bus names
+>>       mfd: cgbc: Add I2C platform data
+>>       i2c: cgbc: Use plateform data to get bus ID and adapter name
+>>       mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
+>>       i2c: cgbc: Add support for fixed frequency buses
+>>       mfd: cgbc: Add virtual I2C bus support
+>>       mfd: cgbc: Add virtual storage devices on the virtual I2C bus
+>>       i2c: cgbc: Register known I2C devices on the bus
 > 
-> On Wed, Dec 2, 2026, at 6:11 AM, Stefan Metzmacher wrote:
->> Am 02.12.26 um 09:16 schrieb Ammar Ratnani:
->>>> Ammar, Leon: is DISCONNECTED meant to reach an ID that never reported
->>>> ESTABLISHED? The description of ba88a28b47a7 covers only the
->>>> connected case.
->>>
->>> I can say what was going through my head when I wrote the code in Commit
->>> ba88a28b47a7 ("RDMA/core: Force disconnect if DREP and DREQ fail"). I
->>> assumed that anyone calling rdma_disconnect() on a connected RDMA ID
->>> would be prepared for the disconnect to actually happen, and thus would
->>> be prepared to handle an RDMA_CM_EVENT_DISCONNECTED. I thought that
->>> checking that the current state is RDMA_CM_CONNECT would be a sufficient
->>> guard. I did not consider IDs that never reported ESTABLISHED, to answer
->>> your question, Chuck.
->>>
->>> I'd also like to point out that the reason ba88a28b47a7 exists is
->>> because smbdirect_socket_destroy_sync() waited for the event, and would
->>> hang if it never came. I see that the wait was removed in Commit
->>> 4ca76b89917a ("smb: smbdirect: don't wait for RDMA_CM_EVENT_DISCONNECTED
->>> in smbdirect_socket_destroy_sync()"). Perhaps it would be safe to revert
->>> ba88a28b47a7 altogether? Perhaps that wouldn't be correct though, since
->>> then the event could get dropped.
+> How are we going to merge this series?
 > 
->> I don't think a revert is right. For an established connection the
->> DREQ and the DREP also fail if the link is down or the address was
->> removed, and without ba88a28b47a7 the ID stays in RDMA_CM_CONNECT and
->> the consumer never gets an event. smbdirect doesn't wait for it anymore
->> since 4ca76b89917a, but other consumers rely on it.
-> 
-> I disagree: I think a revert now is correct. There is clearly a regression
-> in v7.4-rc for RPC/RDMA and it is already late in the -rc window.
-> 
-> But then ba88a28b47a7 should be resubmitted for the next merge window with
-> the RPC/RDMA regression addressed properly, to address Metz's concerns.
+> While we agree, can I take patch 2 and 11 through fixes? They
+> look to me independent from the rest.
+11 is independent. But patch 5 depends on 2.
+The read_poll_timeout which is modified in patch 2 is also modified in
+patch 5.
 
-That's also fine, then I'll wait for the revert and post v2 of:
-https://lore.kernel.org/linux-rdma/cover.1796215022.git.metze@samba.org/
-with that patch included again, ok?
-
-metze
-
+Best Regards,
+Thomas
