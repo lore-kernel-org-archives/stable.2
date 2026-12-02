@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796222130;
-	b=wmZnQAtyByUOPSeERb43oEXpQsQX6RX9S3JDsEm7371evcGW/jsIlUhu9dDv6C5n+iZx
-	 XM/lsChasBimtKp1E8avw9OoZS6K65j4vEPticKRzHcCqA+YG7Gsyj43HtSaCq9o5VTFp
-	 A4Uu84h6ci+/fYVaO+lF6Z6Vm82mZqOIwuJ23v9q4t01Ehv0xSlXgDEvM+eW6bnpGKT66
-	 UZOVz4RirUM08z9QBycipA+jlQhwo9YzRgCjiEGO6Q4ait5kqOScZvS5ADhRDJD3J+DO/
-	 GcZ84H0QoD47pWwBx+/w8QnEy1J7FiNuHTKC3rNcI/QeZXW28mBJh5pIe9uIbIeboKg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222130;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vJ/Lk+DD7Av5T7mOc/ffReCVYrfxsmrhApXh/BMFAWs=;
-	b=ZG5vN0Sa+bD42nc7TjLKuAKO2L+nO/PDB2rEEVH6Wa5IU7wPNIzyJQXx79VjHm2U0bey
-	 hwFHs0aRl50OB7nRt/hiZqX4fuoS71N/F2d4n2MZNfC7MVoh4ZhfXmsQZMz9j8FE67y65
-	 g9ukszIZLzOYaTtK8rYlJs/xGkUYXSSxyVff9xZHdRlAWRVHgLAU1bv3dgcgQfZK/Ibti
-	 eeGQc0T/Dm0NR9qaTbyKmbYkjzox69axQ+EmQ+UN7E3DMQV4O23Nzid0dF3eLtLGp68n3
-	 mJ2MsS1AcMd19O/0zci075+0YPJpadfv7Dfs3YDBGzBjwcQYEMi571DqeDeYfHehkQQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOSEemGi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BD25606A6B7;
-	Wed,  2 Dec 2026 14:35:29 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOSEemGi
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796222129;
-	b=JBTuIcQ8SGNpjFxYIkJxpVP6d9Qhbp2KbznhHqfBXWMSkcznRQyf/F86BquVb4AiGdjY
-	 HxO/IWn/RlEqggpr+7oBPWHAYkVlOjSmhLT6NdcYg60TjJNL4wtDkFiyk//JdBChJZUSr
-	 Yy1RzR416T9FSpXgSg/uxqmQBBy75QB7F44Ro2+y3iZh+waxuvWjberipUv4Lv2dilizU
-	 rNlZnP073DN/RTkWgrul3Hdss2hNqixSU6aIlleBoGtmM9T75IANt5mJn4RR6pAVmwOZs
-	 lvKucxQheYJ/WRtqsL7bMwmYB2VMWo0iSru6JkAUfKtAjsNMkRW/icZ2zzSmZo7suDw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796222129;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vJ/Lk+DD7Av5T7mOc/ffReCVYrfxsmrhApXh/BMFAWs=;
-	b=cxadOqbk4gOs3tp7an9aYk8QxBPbGtY8YvyM7sPnG2rSTv5mlSGgQQnk7OGO5gdr5PaR
-	 MKMzi9Hrnp8PwaTKcZRUSAvSX6D9sQUpCE/6VZAKvdv+2rSO0nQqOYzR0WR6VQgFgQtLW
-	 F3u/kV4h6AUBrEpJpoMVLbS+9H1wn8xJKwfvYmZ/zF83dbQS+VSg7UsiBMhh0RlXOtQZF
-	 lLFs+hEbvTqtGZSeZj+nhQbebhou9Ul7QQTmTGVya9USss/ADwcKN5vT80TWvhGS59gJN
-	 3QkzjeU01Fnhfc4Bxvw0rsPaunl+VL+sXJo5TTRdXeLPJm6I/6IqaMVBa2ozaM7vW/w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.185
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796222353;
+	b=qhjx7P3Rlu+nbKYVnVREXr6IdLa3bGKpTj5y33GVd/st4dgi3nSot42/CoGR8WWlJNAV
+	 VPxRrW6wq1BDiY8Tt0RjPGVE50m/ninlbS1dfRSZm+Rv4oejMDgE4SBx7hXvA9U7I9s/6
+	 GPAfzJLiqpR9OxCkZXZqM7+E1eyIVYPRb3lDfHvIy0PJKkhjfvMm1bhAHDkum0L+xO4SI
+	 CwMRG4octZ+MK8DmCzus/hBPnuEfPU4SLZc3aVPe2qjDfhiOUiiPP+4wbijyWsVRRDuRz
+	 IJj7AHjdVwxFadKM1FxuPPJD2FdXbYoF0IDNeypzFkZIWLmpSSMjeA6PoksCHk2u88A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222353;
+	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
+	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
+	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
+	bh=+05arjCPOXRthPhrDd0Ye7ue9vNe5lvwCEfRLTzAq5Y=;
+	b=h+rBI/fXtFzCMf5dPFRhJ5kYau0CdDfu8FtAcsH80HTL2KasspaNilhys2GuZx0mlfhV
+	 t6332FDca3AG4mp4ipVnU54WU9MawkpxMehUyiW/pV0p5/0Yq0RCoQpkITpdxs6jddaF/
+	 bq6pECwPL7Cloyv9hH+z4qLQVgF30Euc7VmwiJw9dGj2PGer0eAbUb+bwAddL2yYOG7Or
+	 JD/HpG5GYIjaLMvfkCaHTWOhpzQWL//znIu43gB8kI98m+gMSiyn7lvvxnP57NjjBbZpJ
+	 UZ32zvRrLl9Ecv+M8cxL0i0B2mGOG3CgL9nPxvEbTgRQstBzfEf/gioxtD8ZDaIf8QA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=vTaqcYi3;
+	arc=none smtp.remote-ip=195.121.94.185
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.185])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B21461F00931;
-	Wed,  2 Dec 2026 14:35:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796222129;
-	bh=vJ/Lk+DD7Av5T7mOc/ffReCVYrfxsmrhApXh/BMFAWs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=bOSEemGiu3bK4/R5AHD5/PvKxKM5y/tPwrphy7pGOTiR7iw32LFnUjqHcywUMcnrM
-	 xq+/GzkNvesqG2h6tWHOkk7pw+oTbRDoGAjWHsrCJrlKWuO8spdPKiH3KX+MtTwVwJ
-	 obaSHu2y+semWETTggu7Y8OMsT5k4BRg+tSoEWY7s7itsyI+0bgvpcSRpazmURuvSh
-	 F5s0SM3HN92SWBCwRVu37x48rYInxDpJC3/BtIVpkbTC3Db9Xs8q/Jg/k0yio3iRqs
-	 TgIc787Rh9BYPCTbtX8OYCVY85HTaOtFUfa+SY0khOZngkUHf/Aeg/YRzxzAXNBjYj
-	 PjI9veizQsaBg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 103774F497;
-	Wed,  2 Dec 2026 14:35:19 +0000 (UTC)
-From: Hugo Sales via B4 Relay <devnull+hugo.hsal.es@kernel.org>
-Date: Wed, 02 Dec 2026 14:35:19 +0000
-Subject: [PATCH RFT] drm/amd/display: Leave IPS alone when VRR turns off
- with the CRTC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47EED606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:39:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47EED606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=vTaqcYi3
+X-KPN-MessageId: 22a4c8dc-ee5e-11f1-964d-005056999439
+Received: from mta.kpnmail.nl (unknown [10.31.161.190])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 22a4c8dc-ee5e-11f1-964d-005056999439;
+	Wed, 02 Dec 2026 15:39:10 +0100 (CET)
+Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
+	by mta.kpnmail.nl (Halon) with ESMTP
+	id 2293859b-ee5e-11f1-92bb-0050569977a2;
+	Wed, 02 Dec 2026 15:39:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xs4all.nl; s=xs4all01;
+	h=content-type:mime-version:subject:message-id:to:from:date;
+	bh=+05arjCPOXRthPhrDd0Ye7ue9vNe5lvwCEfRLTzAq5Y=;
+	b=vTaqcYi3rYbQP/fDI6duy+pYyraD1kGAaeJ12NVfTFshRSQBLMKcxVRoa3GxnFdVihhyAWUPK75gY
+	 q532qlDsTd1yvjWCAPIQOupYuWavT2UzYP3Vv7rdW5G/OViDatiMYUW2NTN4/73FRGdUaYrp7Z9BNq
+	 N/EB2jxFrgc0ip5swCY3LEbxo8a1S3bxKMS6GZ3Zpl7X/JBs6sdebz/5k4RkgXCLDoBTRHBdGy237U
+	 HL4pWbdc0O1hdD2kB7zihwOl/vE+i/pHtLB0RhbtubzU0bH2j0B88bvMtY0tzEfbTt3HUFdu2POw5Q
+	 doysNcErrLr5XHWeW3H5VeH6SGwgX1Q==
+X-KPN-MID: 33|MopagRDs+rS5gXZROsjHcJ7uN5SB4WnoT5Eevtz2lI0Ssk2K8MC1b25ehcnstEt
+ fDTZDkXY+qLze7d9H7huYIYth+34jYwkh9Zve1wn/rCM=
+X-CMASSUN: 33|Cw2Qc//mSzG6xvFxNTZjm6RfWbQBvULFUP8IsogmIYtZ7lWu2FO8OEcjLBRW4de
+ ke4Ku+C7MYGUazARZSRp0aw==
+X-KPN-VerifiedSender: Yes
+Received: from cpxoxapps-mh01 (cpxoxapps-mh01.personalcloud.so.kpn.org [10.128.135.207])
+	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
+	id 228779ce-ee5e-11f1-acfd-00505699eff2;
+	Wed, 02 Dec 2026 15:39:09 +0100 (CET)
+Date: Wed, 2 Dec 2026 15:39:09 +0100 (CET)
+From: Jori Koolstra <jkoolstra@xs4all.nl>
+To: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>, "T.J. Mercier" <tjmercier@google.com>,
+	driver-core@lists.linux.dev, Shakeel Butt <shakeel.butt@linux.dev>,
+	Ian Kent <raven@themaw.net>, Meta kernel team <kernel-team@meta.com>,
+	stable@vger.kernel.org
+Message-ID: <871107479.3496122.1796222349878@kpc.webmail.kpnmail.nl>
+In-Reply-To: <20261120-work-kernfs-delete_self-v1-1-514a35d04431@kernel.org>
+References: <20261120-work-kernfs-delete_self-v1-1-514a35d04431@kernel.org>
+Subject: Re: [PATCH] kernfs: clear i_nlink before deactivating removed nodes
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,267 +82,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-amdgpu-vrr-ips-followup-v1-1-9ee6b801271e@hsal.es>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIKGbmJuSXlCqW1ZUpJtZUKyblp+Tk19eWqCblGJoZmRulGKZYmqhBNR
- dUJSallkBNjlaKcgtRCkWIlhcmpSVmlwCMlOpthYApGyYAYAAAAA=
-X-Change-ID: 20261202-amdgpu-vrr-ips-followup-bd16272d9d58
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Wayne Lin <Wayne.Lin@amd.com>, Ivan Lipski <ivan.lipski@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- Alex Hung <alex.hung@amd.com>, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Hugo Sales <hugo@hsal.es>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9523; i=hugo@hsal.es;
- h=from:subject:message-id;
- bh=BuuaTy3HDn4PjDjLbiUDudzfeTxbkXP4VzMW87dpknE=;
- b=owJ4nJvAy8zAJVbLU7f+5A3TBYyn1ZIYsgV0lskJ7HLj2pd9MlK6MsLVMzN47TvntX1tWx/Ly
- JzqXJK49V1HKQuDGBeDrJgii+4NTwaWiZNn5hQ9XwIzh5UJZAgDF6cATERkIyPD5gltHqrLOF8Y
- Sn2rE0pW6LgkucX9lLp4w5JenTtsCQstGf4KR7/zuby66Vzp5bZtVkdUEr5OTv7TIhdT7vn1m8Q
- mpSIWANr7RzI=
-X-Developer-Key: i=hugo@hsal.es; a=openpgp;
- fpr=193D095149CF7E8737B39064D912B0DB205A91C1
-X-Endpoint-Received: by B4 Relay for hugo@hsal.es/default with auth_id=1417
-X-Original-From: Hugo Sales <hugo@hsal.es>
-Reply-To: hugo@hsal.es
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-
-From: Hugo Sales <hugo@hsal.es>
-
-Since commit ad40065dc8bd ("drm/amd/display: Hold the VRR vblank
-reference only on active CRTCs"), disabling a CRTC with VRR on goes
-through the VRR on->off branch of amdgpu_dm_handle_vrr_transition(). That
-branch calls dc_exit_ips_for_hw_access() before clearing the PSR and
-Replay events
-
-When the last display goes off while VRR is active,
-amdgpu_dm_commit_streams() allows IPS (idle power states), since no
-display is left, but the IPS exit in the VRR transition that follows
-disallows it. DCN 3.5 and later APUs would then stay out of IPS with all
-displays off
-
-A disabled CRTC has no stream, so there are no PSR or Replay events to
-clear. Return after dropping the vblank reference when the new state has
-no stream, which skips the IPS exit as well
-
-The test helper is split into setup and run steps so the new IPS case can
-set up the dc before the transition runs
-
-Fixes: ad40065dc8bd ("drm/amd/display: Hold the VRR vblank reference only on active CRTCs")
-Link: https://sashiko.dev/#/patchset/20261031143351.3222033-1-hugo@hsal.es?part=1
-Cc: stable@vger.kernel.org # 7.3.x: ad40065dc8bd: drm/amd/display: Hold the VRR vblank reference only on active CRTCs
-Signed-off-by: Hugo Sales <hugo@hsal.es>
----
-sashiko-bot found this on v1 of "Hold the VRR vblank reference only on
-active CRTCs" [1], but v1 was applied before I got around to sending the
-v2
-
-I couldn't test it on hardware, since my laptop is DCN 2.1 and has no
-IPS. dm_test_vrr_transition_crtc_off_keeps_ips fails without this patch
-and passes with it. The amdgpu_dm_freesync KUnit suite passes 42/42 on
-v7.4-rc5. Other amdgpu_dm suites fail or panic in amdgpu_dm_hpd_init()
-the same way with and without the patch
-
-Could someone with a DCN 3.5 or later APU confirm that it stays out of
-IPS when the last display goes off with VRR on, and that this patch
-fixes it?
-
-For stable, this only applies on top of ad40065dc8bd, so on 7.3.y it has
-to go in after that commit's backport. The LTS trees don't have the IPS
-exit in amdgpu_dm_handle_vrr_transition(), so they don't need it
-
-[1] https://lore.kernel.org/r/20261031143351.3222033-1-hugo@hsal.es
----
- .../drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c |   8 ++
- .../amdgpu_dm/tests/amdgpu_dm_freesync_test.c      | 107 +++++++++++++++++----
- 2 files changed, 94 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-index f2539bcf824fc..001992111d80b 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-@@ -453,6 +453,14 @@ void amdgpu_dm_handle_vrr_transition(struct amdgpu_display_manager *dm,
- 		drm_dbg_driver(new_state->base.crtc->dev, "%s: crtc=%u VRR on->off: Drop vblank ref\n",
- 				 __func__, new_state->base.crtc->base.id);
- 
-+		/*
-+		 * A disabled CRTC has no stream, so there are no PSR or Replay
-+		 * events to clear. Leave IPS as amdgpu_dm_commit_streams() set
-+		 * it, which allows it once the last display is gone
-+		 */
-+		if (!new_state->stream)
-+			return;
-+
- 		scoped_guard(mutex, &dm->dc_lock) {
- 			dc_exit_ips_for_hw_access(dm->dc);
- 			amdgpu_dm_psr_set_event(dm, new_state->stream, false,
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-index 8f219f08cd55b..a8b3c1febca1c 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-@@ -939,19 +939,19 @@ static void dm_test_handle_vrr_transition_round_trip(struct kunit *test)
- }
- 
- /*
-- * Runs a transition on a CRTC whose vblank is on with two references held,
-- * so a get or put never has to enable or disable it, and returns the
-- * refcount afterwards
-+ * Sets up a transition on a CRTC whose vblank is on with two references
-+ * held, so a get or put never has to enable or disable it
-  */
--static int dm_test_vrr_transition_refcount(struct kunit *test,
--					   bool old_active, enum mod_vrr_state old_vrr,
--					   bool new_active, enum mod_vrr_state new_vrr)
-+static struct amdgpu_display_manager *
-+dm_test_vrr_transition_setup(struct kunit *test,
-+			     bool old_active, enum mod_vrr_state old_vrr,
-+			     bool new_active, enum mod_vrr_state new_vrr,
-+			     struct dm_crtc_state **old_state,
-+			     struct dm_crtc_state **new_state)
- {
- 	struct amdgpu_device *adev = dm_kunit_alloc_adev(test);
- 	struct amdgpu_display_manager *dm = dm_kunit_alloc_dm(test);
--	struct dm_crtc_state *old_state, *new_state;
- 	struct drm_crtc *crtc;
--	int refcount;
- 
- 	KUNIT_ASSERT_EQ(test, drm_vblank_init(&adev->ddev, 1), 0);
- 	adev->ip_versions[DCE_HWIP][0] = IP_VERSION(2, 1, 0);
-@@ -962,30 +962,55 @@ static int dm_test_vrr_transition_refcount(struct kunit *test,
- 	KUNIT_ASSERT_NOT_NULL(test, crtc);
- 	crtc->dev = &adev->ddev;
- 
--	old_state = kunit_kzalloc(test, sizeof(*old_state), GFP_KERNEL);
--	new_state = kunit_kzalloc(test, sizeof(*new_state), GFP_KERNEL);
--	KUNIT_ASSERT_NOT_NULL(test, old_state);
--	KUNIT_ASSERT_NOT_NULL(test, new_state);
--	old_state->base.crtc = crtc;
--	old_state->base.active = old_active;
--	old_state->freesync_config.state = old_vrr;
--	new_state->base.crtc = crtc;
--	new_state->base.active = new_active;
--	new_state->freesync_config.state = new_vrr;
-+	*old_state = kunit_kzalloc(test, sizeof(**old_state), GFP_KERNEL);
-+	*new_state = kunit_kzalloc(test, sizeof(**new_state), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, *old_state);
-+	KUNIT_ASSERT_NOT_NULL(test, *new_state);
-+	(*old_state)->base.crtc = crtc;
-+	(*old_state)->base.active = old_active;
-+	(*old_state)->freesync_config.state = old_vrr;
-+	(*new_state)->base.crtc = crtc;
-+	(*new_state)->base.active = new_active;
-+	(*new_state)->freesync_config.state = new_vrr;
- 
- 	adev->ddev.vblank[0].enabled = true;
- 	atomic_set(&adev->ddev.vblank[0].refcount, 2);
- 
-+	return dm;
-+}
-+
-+/* Returns the refcount after the transition */
-+static int dm_test_vrr_transition_run(struct amdgpu_display_manager *dm,
-+				      struct dm_crtc_state *old_state,
-+				      struct dm_crtc_state *new_state)
-+{
-+	struct drm_vblank_crtc *vblank = &dm->adev->ddev.vblank[0];
-+	int refcount;
-+
- 	amdgpu_dm_handle_vrr_transition(dm, old_state, new_state);
--	refcount = atomic_read(&adev->ddev.vblank[0].refcount);
-+	refcount = atomic_read(&vblank->refcount);
- 
- 	/* drm_vblank_init_release() warns if vblank is still enabled */
--	adev->ddev.vblank[0].enabled = false;
--	atomic_set(&adev->ddev.vblank[0].refcount, 0);
-+	vblank->enabled = false;
-+	atomic_set(&vblank->refcount, 0);
- 
- 	return refcount;
- }
- 
-+static int dm_test_vrr_transition_refcount(struct kunit *test,
-+					   bool old_active, enum mod_vrr_state old_vrr,
-+					   bool new_active, enum mod_vrr_state new_vrr)
-+{
-+	struct dm_crtc_state *old_state, *new_state;
-+	struct amdgpu_display_manager *dm;
-+
-+	dm = dm_test_vrr_transition_setup(test, old_active, old_vrr,
-+					  new_active, new_vrr,
-+					  &old_state, &new_state);
-+
-+	return dm_test_vrr_transition_run(dm, old_state, new_state);
-+}
-+
- /**
-  * dm_test_vrr_transition_crtc_off_drops_ref - Test disabling the CRTC drops the ref
-  * @test: The KUnit test context
-@@ -1031,6 +1056,45 @@ static void dm_test_vrr_transition_crtc_off_keeps_ref(struct kunit *test)
- 			2);
- }
- 
-+static int dm_test_vrr_idle_calls;
-+
-+static bool dm_test_vrr_apply_idle(struct dc *dc, bool allow)
-+{
-+	dm_test_vrr_idle_calls++;
-+
-+	/* Not applied, so dc_allow_idle_optimizations() skips its logging */
-+	return false;
-+}
-+
-+/**
-+ * dm_test_vrr_transition_crtc_off_keeps_ips - Test disabling the CRTC leaves IPS alone
-+ * @test: The KUnit test context
-+ *
-+ * amdgpu_dm_commit_streams() allows IPS once the last display is gone. The
-+ * disabled CRTC has no stream, so there is nothing for the VRR transition
-+ * to program, and it must not disallow IPS again
-+ */
-+static void dm_test_vrr_transition_crtc_off_keeps_ips(struct kunit *test)
-+{
-+	struct dm_crtc_state *old_state, *new_state;
-+	struct amdgpu_display_manager *dm;
-+	struct dc *dc;
-+
-+	dm = dm_test_vrr_transition_setup(test, true, VRR_STATE_ACTIVE_VARIABLE,
-+					  false, VRR_STATE_ACTIVE_VARIABLE,
-+					  &old_state, &new_state);
-+	dc = dm->dc;
-+	dc->caps.ips_support = true;
-+	dc->caps.is_apu = true;
-+	dc->idle_optimizations_allowed = true;
-+	dc->clk_mgr = dm_kunit_alloc_clk_mgr(test);
-+	dc->hwss.apply_idle_power_optimizations = dm_test_vrr_apply_idle;
-+	dm_test_vrr_idle_calls = 0;
-+
-+	KUNIT_EXPECT_EQ(test, dm_test_vrr_transition_run(dm, old_state, new_state), 1);
-+	KUNIT_EXPECT_EQ(test, dm_test_vrr_idle_calls, 0);
-+}
-+
- static struct kunit_case amdgpu_dm_freesync_tests[] = {
- 	/* amdgpu_dm_is_timing_unchanged_for_freesync */
- 	KUNIT_CASE(dm_test_timing_unchanged_null_args),
-@@ -1081,6 +1145,7 @@ static struct kunit_case amdgpu_dm_freesync_tests[] = {
- 	KUNIT_CASE(dm_test_vrr_transition_crtc_off_drops_ref),
- 	KUNIT_CASE(dm_test_vrr_transition_crtc_on_takes_ref),
- 	KUNIT_CASE(dm_test_vrr_transition_crtc_off_keeps_ref),
-+	KUNIT_CASE(dm_test_vrr_transition_crtc_off_keeps_ips),
- 	{}
- };
- 
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261202-amdgpu-vrr-ips-followup-bd16272d9d58
-
-Best regards,
---  
-Hugo Sales <hugo@hsal.es>
+X-Priority: 3
+Importance: Normal
 
 
+> Op 20-11-2026 21:59 CET schreef Christian Brauner <brauner@kernel.org>:
+> 
+>  
+> __kernfs_remove() deactivates the whole subtree first and only clears
+> i_nlink on a node's inodes later, once it unlinks the node from its
+> parent. In between kernfs_dop_revalidate() already fails for the node,
+> so a lookup that runs into one of its cached dentries kills the dentry
+> while i_nlink is still 1. For a file of a cgroup that is being removed:
+> 
+>   rmdir("cg")                          stat("cg/cgroup.events")
+>   css_clear_dir()
+>     __kernfs_remove(cgroup.events)
+>       deactivate the node
+>                                        kernfs_dop_revalidate() == 0
+>                                        d_invalidate()
+>                                        dput()
+>                                          dentry_unlink_inode()
+>                                            i_nlink == 1, no IN_DELETE_SELF
+>       kernfs_unlink_sibling()
+>       kernfs_clear_inode_nlink()
+>         i_nlink == 0, but the inode has no dentry left
+> 
+> The inotify watch keeps the inode alive, so nothing ever sends
+> IN_DELETE_SELF for it and the watch only goes away once the watcher
+> closes the inotify fd.
+> 
+> The window covers everything between the two loops in
+> __kernfs_remove(). kernfs_drain() drops kernfs_rwsem and waits for the
+> active references and open files of the node, and the clear itself
+> waits for kernfs_iattr_rwsem behind every concurrent permission check
+> and stat(). In a VM with a few threads stat()ing a cgroup and one of
+> its files while the cgroup is removed, IN_DELETE_SELF for the watched
+> file got lost in 16 to 33 out of 150 rmdirs, and it didn't show up even
+> after dropping the dcache.
+> 
+> So clear i_nlink in the loop that marks the subtree as being removed,
+> before a node turns inactive. kernfs_rwsem is held for writing there, so
+> no new inode can show up for these nodes while the loop runs, and once
+> a node is inactive kernfs_get_inode_locked() refuses to attach one. Two
+> overlapping removals may clear the same inode twice, which is fine.
+> 
+> Fixes: eea5d2bb34ba ("kernfs: Send IN_DELETE_SELF and IN_IGNORED")
+> Cc: stable@vger.kernel.org # v7.1+
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+>  fs/kernfs/dir.c | 12 +++++++++---
+>  1 file changed, 9 insertions(+), 3 deletions(-)
+> 
+> diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+> index fb1dcf35d900d..aab5f5f12036d 100644
+> --- a/fs/kernfs/dir.c
+> +++ b/fs/kernfs/dir.c
+> @@ -1604,10 +1604,18 @@ static void __kernfs_remove(struct kernfs_node *kn)
+>  
+>  	pr_debug("kernfs %s: removing\n", kernfs_rcu_name(kn));
+>  
+> -	/* prevent new usage by marking all nodes removing and deactivating */
+> +	/*
+> +	 * Prevent new usage by marking all nodes removing and deactivating.
+> +	 *
+> +	 * Clear i_nlink before a node turns inactive.  From then on
+> +	 * kernfs_dop_revalidate() fails and a lookup can kill the node's
+> +	 * dentries, and only a dentry dying with i_nlink at 0 sends
+> +	 * IN_DELETE_SELF.
+> +	 */
+>  	down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
+>  	pos = NULL;
+>  	while ((pos = kernfs_next_descendant_post(pos, kn))) {
+> +		kernfs_clear_inode_nlink(pos);
+>  		pos->flags |= KERNFS_REMOVING;
+>  		if (kernfs_active(pos))
+>  			atomic_add(KN_DEACTIVATED_BIAS, &pos->active);
+> @@ -1638,8 +1646,6 @@ static void __kernfs_remove(struct kernfs_node *kn)
+>  
+>  			down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
+>  
+> -			kernfs_clear_inode_nlink(pos);
+> -
+>  			/* update timestamps on the parent */
+>  			if (ps_iattr) {
+>  				ktime_get_real_ts64(&ps_iattr->ia_ctime);
+> 
+> ---
+> base-commit: ccf2a4692fed0fa77751d32d2690585127a152c5
+> change-id: 20261120-work-kernfs-delete_self-a1fdb64ebcce
+
+So the only change I see is that you mind end up with more ilookup()s when
+you have concurrent removals, but I see no issue with that. Can't imagine
+this is a load-bearing operation.
+
+Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
