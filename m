@@ -1,68 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179473;
-	b=L4dmDewZM/XgfnbSwU1rHaM+aKz63x8BgOT84Ijgpt6UjXUx/7DP1P9/gxCogei90QCL
-	 BHteeXL7GQWl2QOBYqNcVYWwJ7O8QetzRstVXYTmRcoLrlBUeFqrij4xVOcTavhYwuL4R
-	 y1hi5xw6HaR9mtlqTiJdrbsR+PvgcmWvZ4oBC4KN6WNgMfBSc+g+vA4uG2Ka8Y1eeIzfs
-	 +OmUWDlCk0Aygtx2KjUO1aS7R12b3YZbgfNPFYw1JAKTe0Iqc+8m94j5cs6FfbnEBUbEM
-	 9Pxkzi6ukDDRAq0nnxVQswVfkuAfRIbXgbnLFjgMTukNS+p/47cq53Y6OJawBrTf/QQ==
+	t=1796179917;
+	b=pFtfAoePc2PQtr5wzqwTlcqjioy4bRWQ/8wzyw7eRkoKvKUkKUVvmD7IjNq435DmG1Zc
+	 JT4C1lSh6SUDsDsYog/jCNgaTWNVkOg6ZMwlI1D7XWBCs7JYjz+w9irpnquejRr88b/VQ
+	 2wUP9FjVU3ktI1PqzsTWYZQKdJOZUh1TD7LhiD9JD8cEfbi/B9HuhmcOWd10zbMggs4se
+	 1t0s/R/Pbu6sPqPTOfKvy6EWSum0ZitzjwR6w2ZqnN2uEPNe6FTAfZKdMqRbYC5gBjhz6
+	 E1FlyAkUBvMEHVJNgPeWuBAHUAGtANXF+BgEzmL/AImMcYEDz78uX8mfn1EqxvR+c7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179473;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Nwh4ReyEEw8IsdmEFOh8wX35rzORv4HrEhsGRXK/TzM=;
-	b=5HuDmvNIkJH+rWoSTL3SXGdqxMZ17UgKbyI0vmOf7oENcNDRss4O5MY0sWY22YeOqjP6
-	 pbSjK66s2vOONE77XjP4Pk5oY02C/986aUHyeeHtcWEZzzL6d1XHSj92U7VoPFJVqhOQO
-	 pa6imeFoy8oURLKmrcu9ryShruXlcM3nY2UIBxU+YHnKDfS8ZEHB/suelE3yOeDLvEN4P
-	 PDWMRt2HbtP/cO8JO7DTRAYKTeCzqn2vuF5cRB351hlGpSmqgdKThpycOlz/b40KG5Jog
-	 Bc2BExY0fIh3h45ImJfVF2VegC819w8SCH0S0u7ZFEOSuz9OoUjdqeE7acOTs+AfVbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179917;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=3RXDkUqMS2Rn6rg39wpl0jmfxx4CvuVn1QgAoIgCHAQ=;
+	b=guIFM8o5uzUBC5lw19g3teBC3T88K+nwawCTOpeAN4CkW1XrBH6k1IX/QieoqFgT28RJ
+	 i3KiEDitE2+YfSe2fdPG98iakFXMgZeNOjVZI6Idg6k2iaQZ6UosFrfq9O9NiO9T7NOJx
+	 uQVUswLzF2R4KGzrRh+jnN9J70FkKi7zKO2NOE3wMXkAVL6qPB6AFt6ucb6JQxX8oOq+Z
+	 t6SuP07woAn7s1ueR+hZ42+SPMESdvAGdA/BNhX988M1a8tjqQNsgDX5KGLrjrn8AFsdl
+	 NtPdow2M/0vqSR2UYVa/tw9zB3MDJvIQboIhePIucdSBq/KreAEvIwNa5nomMgvWRpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ebv56frj;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3xFeaDEf;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=u4uqQyW6;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C46B606A323;
-	Wed,  2 Dec 2026 02:44:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C46B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C787F606A31A;
+	Wed,  2 Dec 2026 02:51:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C787F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ebv56frj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796179473; x=1827715473;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=Nwh4ReyEEw8IsdmEFOh8wX35rzORv4HrEhsGRXK/TzM=;
-  b=Ebv56frj2nro4Dmu6rmyTkYAYXqYcUbnkU1cobe3WG+/d3ckDve1xpE8
-   m8gxuCto4SnqmFirc1MYH07csIn0+LhRmzZNdRhvUfrG0LJA0tKAbcgdW
-   g/ugsXVnvu8QpgZlAOAX5ZNMPnpHYvzZNGvpuxugHq/yehwxdf3UJlX0c
-   25TEt9V8juaoes7X0JWcCDj2t7f7zvf+luCuMzGE1ESsvEmCrLgJjD+ja
-   DiH0W3aefZmK2crUbYQ0mFVQQF7SIKPldddaPLiegg9tUrcMVYLQiA4Fk
-   juZPLMdyl2EUIwuiPgVwWMWcR3v4JhNNIyFUy6pLISHgZjlxdervAZhCt
-   w==;
-X-CSE-ConnectionGUID: e/vlORU4QpuYWexRwE6fAg==
-X-CSE-MsgGUID: XbaZjRnJRFSz7Ml6NicWCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4928044"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4928044"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 18:44:32 -0800
-X-CSE-ConnectionGUID: uahm68EOSVWwsb70PRK3DA==
-X-CSE-MsgGUID: LS5i2yxOQTWClNDOuECdzg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13566488"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 18:44:28 -0800
-Message-ID: <916096cc-1b9b-404f-b342-f585bb46f05e@linux.intel.com>
-Date: Wed, 2 Dec 2026 10:44:25 +0800
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3xFeaDEf;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=u4uqQyW6
+Date: Wed, 02 Dec 2026 02:51:52 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796179914;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3RXDkUqMS2Rn6rg39wpl0jmfxx4CvuVn1QgAoIgCHAQ=;
+	b=3xFeaDEfr9ZqjoRdkGGLHIJbuoY7tIAMsFvrVxFrOy06R4FhdqdgqVZrkfPjDs/JVxfpqE
+	D2SSwJ2A+gwXsKPSujJbjc1TOjBUK9Q4ylO4TppoM8A6J1oAcJXAzYY7dIZRtswRDxAGVF
+	Tmi9JB6cR0XETqi0dNaZMAAClr4ii3VFitpjBSrVFzom4aHgqftcPSFud4pHDSdm9UaCFp
+	P7HI3qANVZDiNmmozxkYyyEDZfS1SXw/uM32j1ruW4oYoXsFs8p9f91NJ5aWEmt1lTXzbX
+	XS2jId9eTj7OS7H5bV06vpXEOaUpKW8lSCbwyJhsaPI5B0sJMpfCmaD+cK8mgw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796179914;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3RXDkUqMS2Rn6rg39wpl0jmfxx4CvuVn1QgAoIgCHAQ=;
+	b=u4uqQyW68ZK6HhY3MM+WEAjdjyhpk4+7tII1OOHYonu1dRBBwBNMdOGwiIZtELAZJLKDr4
+	lQdgxY8W39p42/BQ==
+From: "tip-bot2 for Ashish Kalra" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: x86/urgent] x86/sev: Handle DR7 accesses in the #VC handler
+ after GHCB teardown
+Cc: Ashish Kalra <ashish.kalra@amd.com>,
+ "Borislav Petkov (AMD)" <bp@alien8.de>, stable@vger.kernel.org,
+ x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: =?utf-8?q?=3C4f8dc645aafd49c65dfa5456f097b4d3122862e4=2E1796158?=
+ =?utf-8?q?168=2Egit=2Eashish=2Ekalra=40amd=2Ecom=3E?=
+References: =?utf-8?q?=3C4f8dc645aafd49c65dfa5456f097b4d3122862e4=2E17961581?=
+ =?utf-8?q?68=2Egit=2Eashish=2Ekalra=40amd=2Ecom=3E?=
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,95 +81,144 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] perf/x86: Prevent races between NMIs and switching
- LVTPC
-To: Yosry Ahmed <yosry@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Sean Christopherson <seanjc@google.com>
-Cc: Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo
- <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>,
- x86@kernel.org, Mingwei Zhang <mizhang@google.com>,
- linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261201171413.2289887-1-yosry@kernel.org>
- <20261201171413.2289887-2-yosry@kernel.org>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261201171413.2289887-2-yosry@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Message-ID: <179617991269.1190409.14893577214317178051.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
+The following commit has been merged into the x86/urgent branch of tip:
 
-On 12/2/2026 1:14 AM, Yosry Ahmed wrote:
-> perf_event_nmi_handler() checks guest_lvtpc_loaded to skip handling NMIs
-> and unmasking LVTPC on Intel (as it is automasked by hardware on PMI).
-> However, when loading the guest LVTPC, perf_load_guest_lvtpc() updates
-> APIC_LVTPC before setting guest_lvtpc_loaded. If an NMI arrives in
-> between, perf_event_nmi_handler() will observe !guest_lvtpc_loaded and
-> proceed.
->
-> On Intel, the NMI handler will unconditionally write APIC_LVTPC to
-> unmask PMIs, overwriting it to APIC_DM_NMI and clobbering the guest PMI
-> vector. The first guest PMI is delivered as an unknown host NMI (which
-> results in a panic if unknown_nmi_panic/panic_on_unrecovered_nmi is
-> set). Subsequent guest PMIs will be completely lost because
-> perf_event_nmi_handler() will observe guest_lvtpc_loaded and bail
-> without unmasking LVTPC. Recovery only happens when
-> perf_put_guest_lvtpc() restores unmasked host NMIs in APIC_LVTPC.
->
-> Set guest_lvtpc_loaded before writing APIC_LVTPC in
-> perf_load_guest_lvtpc() to prevent a racing NMI from clobbering LVTPC.
-> The current ordering of perf_put_guest_lvtpc() is correct,
-> guest_lvtpc_loaded should be cleared before writing APIC_LVTPC to ensure
-> that NMIs immediately start unmasking APIC_LVTPC as needed.  Document it
-> as such.
->
-> Fixes: 560ac136f25d ("perf/x86/core: Add APIs to switch to/from mediated PMI vector (for KVM)")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
-> ---
->  arch/x86/events/core.c | 13 ++++++++++++-
->  1 file changed, 12 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
-> index 4e344fb1ae3ed..c6608ada06ebd 100644
-> --- a/arch/x86/events/core.c
-> +++ b/arch/x86/events/core.c
-> @@ -2224,15 +2224,26 @@ void perf_load_guest_lvtpc(u32 guest_lvtpc)
->  {
->  	u32 masked = guest_lvtpc & APIC_LVT_MASKED;
->  
-> +	/*
-> +	 * Set guest_lvtpc_loaded before writing APIC_LVTPC, otherwise an NMI
+Commit-ID:     a7505e93b280feef120376e17e0c7fd2839c2f42
+Gitweb:        https://git.kernel.org/tip/a7505e93b280feef120376e17e0c7fd2839=
+c2f42
+Author:        Ashish Kalra <ashish.kalra@amd.com>
+AuthorDate:    Tue, 01 Dec 2026 21:00:30=20
+Committer:     Borislav Petkov (AMD) <bp@alien8.de>
+CommitterDate: Tue, 01 Dec 2026 18:37:50 -08:00
 
-I suppose "an NMI" here is a non-PMI NMI, right? If so, we'd better
-emphasize it in the comments. 
+x86/sev: Handle DR7 accesses in the #VC handler after GHCB teardown
 
+machine_kexec() calls hw_breakpoint_disable(), which writes DR7. On
+SEV-ES/SNP guests that do not have DebugSwap enabled, DR7 accesses are
+intercepted and delivered to the guest as a #VC exception, which is
+normally serviced using a GHCB.
 
-> +	 * arriving in between will unconditionally write APIC_DM_NMI to
-> +	 * APIC_LVTPC on Intel, clobbering the guest's mediated PMI vector.
-> +	 */
-> +	this_cpu_write(guest_lvtpc_loaded, true);
-> +	barrier();
->  	apic_write(APIC_LVTPC,
->  		   APIC_DM_FIXED | PERF_GUEST_MEDIATED_PMI_VECTOR | masked);
-> -	this_cpu_write(guest_lvtpc_loaded, true);
->  }
->  EXPORT_SYMBOL_FOR_KVM(perf_load_guest_lvtpc);
->  
->  void perf_put_guest_lvtpc(void)
->  {
-> +	/*
-> +	 * Clear guest_lvtpc_loaded before writing APIC_LVTPC, otherwise an NMI
-> +	 * arriving in between will skip unmasking APIC_LVTPC on Intel.
-> +	 */
->  	this_cpu_write(guest_lvtpc_loaded, false);
-> +	barrier();
->  	apic_write(APIC_LVTPC, APIC_DM_NMI);
->  }
->  EXPORT_SYMBOL_FOR_KVM(perf_put_guest_lvtpc);
+By the time machine_kexec() runs, snp_kexec_finish() (called from
+native_machine_shutdown()) has already converted the per-CPU GHCBs and
+the boot GHCB back to private, set boot_ghcb to NULL and cleared
+sev_cfg.ghcbs_initialized. The DR7 write therefore raises a #VC that
+dereferences a NULL GHCB pointer and kexec fails.
+
+Before
+
+  3645eb7e3915 ("x86/fred: Fix early boot failures on SEV-ES/SNP guests"),
+
+__sev_get_ghcb() returned the per-CPU GHCB in this window. That page had
+already been converted back to private, so the hypervisor could not read
+the request nor write a response, and the guest treated its own stale
+GHCB contents as a successful reply. The DR7 write was silently dropped
+and the kexec only worked by accident. Since that commit, __sev_get_ghcb()
+returns the now NULL boot_ghcb instead.
+
+The GHCB MSR protocol cannot help here: apart from CPUID, it has no
+request that corresponds to an intercepted instruction, so a DR7 access
+cannot be forwarded to the hypervisor without a GHCB.
+
+So, handle the #VC without a GHCB: verify that it is a genuine DR7
+access and complete it locally, returning the reset value for reads and
+dropping writes.
+
+This is safe because, without DebugSwap, the hypervisor only tracks the
+DR7 value and cannot load it into the encrypted VMSA, and the kexec'ed
+kernel writes DR7 again in cpu_init(). Only DR7 accesses are currently
+handled this way; any other #VC in that window terminates the guest with
+a new, specific reason code instead of dereferencing a NULL GHCB.
+
+  [ bp: Massage commit message. ]
+
+Fixes: 3074152e56c9 ("x86/sev: Convert shared memory back to private on kexec=
+")
+Signed-off-by: Ashish Kalra <ashish.kalra@amd.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/4f8dc645aafd49c65dfa5456f097b4d3122862e4.17961=
+58168.git.ashish.kalra@amd.com
+---
+ arch/x86/coco/sev/vc-handle.c     | 35 ++++++++++++++++++++++++++++++-
+ arch/x86/include/asm/sev-common.h |  1 +-
+ 2 files changed, 36 insertions(+)
+
+diff --git a/arch/x86/coco/sev/vc-handle.c b/arch/x86/coco/sev/vc-handle.c
+index f25d302..0daba06 100644
+--- a/arch/x86/coco/sev/vc-handle.c
++++ b/arch/x86/coco/sev/vc-handle.c
+@@ -872,6 +872,39 @@ static __always_inline bool vc_from_invalid_context(stru=
+ct pt_regs *regs)
+ 	return is_vc2_stack(sp) && !is_vc2_stack(prev_sp);
+ }
+=20
++static bool vc_handle_no_ghcb(struct pt_regs *regs, unsigned long exit_code)
++{
++	struct es_em_ctxt ctxt;
++	long *reg;
++
++	/* Without a GHCB, only DR7 accesses are currently handled */
++	if (exit_code !=3D SVM_EXIT_READ_DR7 && exit_code !=3D SVM_EXIT_WRITE_DR7)
++		goto fail;
++
++	if (sev_status & MSR_AMD64_SNP_DEBUG_SWAP)
++		goto fail;
++
++	if (vc_init_em_ctxt(&ctxt, regs, exit_code) !=3D ES_OK)
++		goto fail;
++
++	if (vc_check_opcode_bytes(&ctxt, exit_code) !=3D ES_OK)
++		goto fail;
++
++	reg =3D vc_insn_get_rm(&ctxt);
++	if (!reg)
++		goto fail;
++
++	if (exit_code =3D=3D SVM_EXIT_READ_DR7)
++		*reg =3D DR7_RESET_VALUE;
++
++	vc_finish_insn(&ctxt);
++
++	return true;
++
++fail:
++	sev_es_terminate(SEV_TERM_SET_LINUX, GHCB_TERM_VC_NO_GHCB);
++}
++
+ static bool vc_raw_handle_exception(struct pt_regs *regs, unsigned long erro=
+r_code)
+ {
+ 	struct ghcb_state state;
+@@ -881,6 +914,8 @@ static bool vc_raw_handle_exception(struct pt_regs *regs,=
+ unsigned long error_co
+ 	bool ret =3D true;
+=20
+ 	ghcb =3D __sev_get_ghcb(&state);
++	if (!ghcb)
++		return vc_handle_no_ghcb(regs, error_code);
+=20
+ 	vc_ghcb_invalidate(ghcb);
+ 	result =3D vc_init_em_ctxt(&ctxt, regs, error_code);
+diff --git a/arch/x86/include/asm/sev-common.h b/arch/x86/include/asm/sev-com=
+mon.h
+index 01a6e4d..b0a64a4 100644
+--- a/arch/x86/include/asm/sev-common.h
++++ b/arch/x86/include/asm/sev-common.h
+@@ -209,6 +209,7 @@ struct snp_psc_desc {
+ #define GHCB_TERM_SECURE_TSC		10	/* Secure TSC initialization failed */
+ #define GHCB_TERM_SVSM_CA_REMAP_FAIL	11	/* SVSM is present but CA could not =
+be remapped */
+ #define GHCB_TERM_SAVIC_FAIL		12	/* Secure AVIC-specific failure */
++#define GHCB_TERM_VC_NO_GHCB		13	/* #VC that can't be handled without a GHCB=
+ */
+=20
+ #define GHCB_RESP_CODE(v)		((v) & GHCB_MSR_INFO_MASK)
+=20
