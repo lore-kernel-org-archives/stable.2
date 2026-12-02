@@ -1,74 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203362;
-	b=V/7QMo8BUPSPMTB4rT1efadLasKRST7Mzhy/Jbn9on830lgu9dbhx79qQ2KhdQKNj+jO
-	 K6pRnG3+NZ9+uByRUj3+tmXWpYCSToONnSMXCA6lonkSoWb+aefre+zE6xp7rr+4NfVwM
-	 qRDTn75abWjDrH5TUrzHpqiVh4sYbdpCCkhIk8b1QvcN9VoafVp15bMG6BtcuEd0zXfpu
-	 HycyBbz8kW3zqPOIedq3oQq5pw9DdKdZtg8TqfCYXyEMh5GLx2XMBZfsHXSsHpTRZT/Ha
-	 CnQ6rIKTn2XZ9/RTxXFSTXwtjdhFFxNBPe6OQzZ5fRP+vqSW6tDgTDvnK15I1j3VE2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203362;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=iAcL0eBjYWNpnHbWZQ6VO/WAUzmkSRxtC23eokbed8M=;
-	b=B1GmLKbhZTdw0JwICz7vuVsm3FL0CYaJQn6bY7mXZ4gVVAXulqYUI576K+yU/oiy5fWG
-	 zwDWRhrdbPXHvZUkm/jLwLmgcdoGazMV8jW2UqyCB5QWa1Xib6qXiCgusviB63f7BhamX
-	 SciDb1hH7PzRvaE5b12sh4S6hOTMCnXMhRZXOAlpnzj2mS/1P1YCGoxU/Ur+R91dDR8QQ
-	 Oam4h0qg5DYDRG5ciu+COgA9chGoXvjk5nsJimK82dPfIfuJc/W7iLN51Y3FQ2tTEEBvR
-	 rWZBTfr8pXOGI+leXCX8qZaCye3MwhIvVSLMrUi3rlOClvnLQvz+QF7ZUJMaRc2QLGQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bBOC0oNh;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796203471;
+	b=ZKq6MdtBjh3/FbMZFbruglIlL+yGTdHsml0MIASNB7EEehnpFHkbPetfmQj/t5pHa9dF
+	 eAUFWbwDWc3ida2Wx4QCG830Ycj6BoSGCHy1Ud5BFcasF4NEujGb1lUJCYrWbf7EdUUcJ
+	 K3cwjDyuaH2YPe/B/w8Ht+pMvwBWoMkI1DWl6FPUADvfD+EvuDv2Qyn+MBp/Rm/u9MseZ
+	 I3pMiaBZW8+GHq1fTKIoCmwcbHy3joAJSXxjZNEDV836MCGKI81z89oP1g2tawrJ4uF8M
+	 iZ4D+m1L5UJsCbvm8sR6ZTpT7QlSgLTQcnvGWbqe3YkIAKfCFEX7MMECOtBd1bQCMWg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203471;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=d3axu3pb0zxN7FQ1UBt0iKsKszhNWiCFStT40Ohi7SA=;
+	b=LP4DE8TxKyDzyw4QPxEjxQ2Ci+RIZTjGL7dA8nFyt2OFh23u2U94jq7GRXsY9x1Z7U5v
+	 3c+a6ADLTO8Vy2CMIkJ2FvJaWHC9mHVEYQNdjkpRwSyv2NCddYf5JBCkRNTlIjcaP7SKu
+	 G5UYq1HwrILMGmBAl6dbJk76noOSkzYdxfJN8xNVNJVlRq9wkmHrudv5o3viE7EWQBvzo
+	 G6lYu8aYi52KAxbWPyBlB9L4C85bd7dYYmmmsYwzfVz9OA0aItpc1WGIwfYnY/4xSt0x+
+	 FvQWVx0EFKX0bidBOFsNk9R9/l9jX0LgXwTdfB9052MgYOXXVppU5C4aw9AqncXGZGw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWdco3Dp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5BE8606A31A;
+	Wed,  2 Dec 2026 09:24:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bWdco3Dp
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796203471;
+	b=ExPJi9bOVpQ/ZuCtVwMvgGm8oKakDVpTQAA6M9qnaPl2WlaaZ+bQzJTxjoRSsPHe11PX
+	 s/zBkANfLK5mwjO6WpimHHvB4FpnpIRNEZ3kzEsWiU5Fk0PTYURodyeNAcG91EfdXPnAa
+	 QdmURbcQk3slahKOr9WsfrkwjTeZj6TLfpk2sFWMTtaK0gACni3w7DjyAgcBB/krBTu5q
+	 cATqzz8QvEw4qj8kvF+nB9svwiU9XaM00FCzp04bZYaxaFuQX/9oNGJd9zFafUTiQTENh
+	 Ucan/RgMSZzhf5aR8IsAMuRAQMDfqWUKb1vqHQA+mwtYPpqSLZVSF2Aotx84JOMj1hw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796203471;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=d3axu3pb0zxN7FQ1UBt0iKsKszhNWiCFStT40Ohi7SA=;
+	b=oQpRUrzO9xTkbDt57g1pKyX3V73j4Y4rDnBj2/4H1nj2f7Cw2QOnctVo9NdQKUrm9wOa
+	 Xp8Wbt2lwEqN6CPHg4D4h7l0rlmyfcqRsHDF2RQ9a/Lcs5Nr1g9QxbtrVBzwgkwQk6MiE
+	 s528u7AEgmNCl2O/2NhnV1qO/pF6mqhCIAa6Qun+BwH1bioKg8gzOUDBvu6mExUQ/mJLx
+	 CtLWMLam9IkQeUbwb8uhcto9IbQiomytKJeeRvTftfnjbovmf0teXn/nFQFfOQldZHt2+
+	 cR81KENzUffLAPfKvD237n1zvWvn3cIg6zJ/lxjFvYmsNfh+k6ONPNZzH/D3nRF1aRA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB49606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 09:22:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DB49606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bBOC0oNh
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 7C4DD1A18DA;
-	Wed,  2 Dec 2026 09:22:40 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 44E086075F;
-	Wed,  2 Dec 2026 09:22:40 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 07F1111EA147E;
-	Wed, 02 Dec 2026 10:22:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796203359; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=iAcL0eBjYWNpnHbWZQ6VO/WAUzmkSRxtC23eokbed8M=;
-	b=bBOC0oNh36e27l4p3U6rBLpKIdLsm/ucLtpO+mKR92v+vmoCN05Eu0AtlCRiCu/p4/lamv
-	n4IJf8oszwRr6zM4Ac6bnliJjeLuu1HVm7LTFGoBMhIWSZN3NOivFH7X8MXccpqzo1/BKh
-	W3dacKckvHb0ZNey+8qQiH3tN1GGAUBz+xccYFPdVQuMhVUOcfiy4zDwycm+sdAiHCRquX
-	GIYAU9zPMdgwhPairkPhyKQoSRKQAkyzLYg6MlXZl2MGkiUGj0dIaUCcf0vpcXmyLN1LFB
-	x2ZdnMH1uwTis2nVdGIuPGf3yY7twDYpLyGhQcPcu6IsWwndYXTRbf69PoEs2g==
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Yige Jiang <yigejiang86@gmail.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
- linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <rc-b1-20261110-vc-19-b220c856ecbb@gmail.com>
-References: <rc-b1-20261110-vc-19-b220c856ecbb@gmail.com>
-Subject: Re: [PATCH] drm/exynos: hdmi: put bridge reference on probe
- failure
-Message-Id: <179620335370.894022.18067755472303910799.b4-ty@b4>
-Date: Wed, 02 Dec 2026 10:22:33 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id B7F591F00893;
+	Wed,  2 Dec 2026 09:24:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796203471;
+	bh=d3axu3pb0zxN7FQ1UBt0iKsKszhNWiCFStT40Ohi7SA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=bWdco3DpfpYJvReCLg6zd+0b6bVgvJjUZFxR1FXpIC7vAHDz6pqk/ffMKkmnG9RM4
+	 K5be44F6odUoKn+GgwHwGwpb4P64gqoNNyvIzmP1csAJTsuLV0QYttJF5qU2gIoBDU
+	 /9oaorsxkzKuZaItpsgI1BN8iOrh+QEiNCKDfxLpO6ykW1OZLgbjTkHwqaYlwFfVng
+	 TMQ/oDUIAVuwoL7E7Gh80zod9bUXiPHI7QSFPaiwFJw2ltln0TrLqrF53aGXeEX/Eb
+	 hBrPnS14S6bUDslaRJem3nMndf1BKtLfMxKvgPTc6mDpbUnbG4/pxkU9cr4e0UObYC
+	 JoJB3+sJT7BwA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 470FD4F350;
+	Wed,  2 Dec 2026 09:24:30 +0000 (UTC)
+From: =?utf-8?q?Kry=C5=A1tof_=C4=8Cern=C3=BD_via_B4_Relay?= <devnull+cleverline1mc.gmail.com@kernel.org>
+Date: Wed, 02 Dec 2026 10:24:29 +0100
+Subject: [PATCH] iio: adc: mcp3422: Add the compatibles from the binding
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,30 +83,104 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-mcp3422-compatibles-v1-1-dd8530aabc27@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAMzjD2sC/yXMQQqDMBBA0avIrBtIxiilVyldJOPUTqkaMiqCe
+ HfTdvkW/++gnIUVbtUOmVdRmcYCd6mAXmHs2UhXDGixdQ6vZqBUe0RD05DCLPHDamxrve9cbGI
+ gKGXK/JTtd70//tYlvpnm7wqO4wR40QPTdwAAAA==
+X-Change-ID: 20261128-mcp3422-compatibles-06044d1b5bac
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Angelo Compagnucci <angelo.compagnucci@gmail.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+ Akinobu Mita <akinobu.mita@gmail.com>, Wolfram Sang <wsa@kernel.org>, 
+ Javier Martinez Canillas <javierm@redhat.com>
+Cc: linux-iio@vger.kernel.org, stable@vger.kernel.org, 
+ =?utf-8?q?Kry=C5=A1tof_=C4=8Cern=C3=BD?= <cleverline1mc@gmail.com>
 X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796203469; l=2803;
+ i=cleverline1mc@gmail.com; s=20261121; h=from:subject:message-id;
+ bh=W3b4FODw0ZfRiIO0Yu/8fIZttQgSrEV6SOw0bHoa+AI=;
+ b=iy3NamTncT+qsZ3ix5iLvr7jyE3CkfbEYQewx4WuHSSF+BaPeE+9VY8HJqH4FkEl78YnZ+W/C
+ 7+rdppnU07+C9damIvgGGzRuPT8AH2+ufgb6fpiPdKur4/8QfeYyDKB
+X-Developer-Key: i=cleverline1mc@gmail.com; a=ed25519;
+ pk=2UEUVmQyfsiFZkNS7dkgFg0rUmhbcMIytM6NYhxFt/Y=
+X-Endpoint-Received: by B4 Relay for cleverline1mc@gmail.com/20261121 with
+ auth_id=1594
+X-Original-From: =?utf-8?q?Kry=C5=A1tof_=C4=8Cern=C3=BD?= <cleverline1mc@gmail.com>
+Reply-To: cleverline1mc@gmail.com
+Content-Transfer-Encoding: 8bit
 
+From: Kryštof Černý <cleverline1mc@gmail.com>
 
-On Thu, 26 Nov 2026 13:58:53 +0800, Yige Jiang wrote:
-> hdmi_resources_init() ends with hdmi_bridge_init(), which takes a
-> reference on the next bridge with of_drm_find_and_get_bridge(). That
-> reference is only dropped in hdmi_remove(). When hdmi_probe() fails
-> after hdmi_resources_init(), including the -EPROBE_DEFER returns for
-> the DDC adapter, the PHY and the syscon lookups, the reference is
-> leaked, once per failed probe attempt.
-> 
-> [...]
+The MCP342x binding, first iio/adc/mcp3422.txt and now
+trivial-devices.yaml, documents the compatibles "microchip,mcp3421" to
+"microchip,mcp3428", but the OF match table only has the undocumented
+"mcp3422". A device described as the binding says still binds, because
+the I2C core falls back to the I2C ID table, but its module is not
+loaded automatically: since commit af503716ac14 ("i2c: core: report OF
+style module alias for devices registered via OF"), the uevent of such
+a device carries only the OF modalias, and none of the module aliases
+match it.
 
-Applied, thanks!
+Add the documented compatibles. Keep "mcp3422" so that device trees
+using it keep loading the module.
 
-[1/1] drm/exynos: hdmi: put bridge reference on probe failure
-      commit: 766c402ebe98abf355319ee2fbbaf205f8be5814
+Tested on a Raspberry Pi 4 B board with an MCP3422 described as
+"microchip,mcp3422". Without this patch (on v6.12), the device's uevent
+carries MODALIAS=of:Nmcp3422T(null)Cmicrochip,mcp3422, modprobe finds no
+module for it and the module is not loaded; loading it by hand probes
+the device. With this patch, the module is loaded at boot and the ADC
+reads.
+
+Fixes: af503716ac14 ("i2c: core: report OF style module alias for devices registered via OF")
+Cc: stable@vger.kernel.org
+---
+I added Cc: stable because module autoloading for the documented
+compatibles has been broken since v4.17.
+Please drop it if you don't think it qualifies.
+
+Regarding the old compatible, I was not sure if it should be kept or
+removed, I kept it to keep compatibility with old dtb, as it can be
+removed easily any time in future.
+
+An AI assistant (Claude) helped write the commit message, following the
+commit-message, find-fixes and stable-tag skills from Sasha Levin's
+agents branch (git://git.kernel.org/pub/scm/linux/kernel/git/sashal/linux.git
+agents, d8d07dd58c62).
+
+Signed-off-by: Kryštof Černý <cleverline1mc@gmail.com>
+---
+ drivers/iio/adc/mcp3422.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/iio/adc/mcp3422.c b/drivers/iio/adc/mcp3422.c
+index 36ba00edf3017..c24119bb41529 100644
+--- a/drivers/iio/adc/mcp3422.c
++++ b/drivers/iio/adc/mcp3422.c
+@@ -395,6 +395,14 @@ static const struct i2c_device_id mcp3422_id[] = {
+ MODULE_DEVICE_TABLE(i2c, mcp3422_id);
+ 
+ static const struct of_device_id mcp3422_of_match[] = {
++	{ .compatible = "microchip,mcp3421" },
++	{ .compatible = "microchip,mcp3422" },
++	{ .compatible = "microchip,mcp3423" },
++	{ .compatible = "microchip,mcp3424" },
++	{ .compatible = "microchip,mcp3425" },
++	{ .compatible = "microchip,mcp3426" },
++	{ .compatible = "microchip,mcp3427" },
++	{ .compatible = "microchip,mcp3428" },
+ 	{ .compatible = "mcp3422" },
+ 	{ }
+ };
+
+---
+base-commit: 3dd8c790a7b7027abdd568e36db5e82ffaea7c77
+change-id: 20261128-mcp3422-compatibles-06044d1b5bac
 
 Best regards,
--- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+--  
+Kryštof Černý <cleverline1mc@gmail.com>
 
 
