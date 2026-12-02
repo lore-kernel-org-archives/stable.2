@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221045;
-	b=pR26gWrSPdbQnhwPUUb2lkmOlz6e8hz/PerjSogPkKAwFRytEkNrXCQDT2oF98mzTOFK
-	 zHf+PnJfwqMo7d/tqww1OjtA/zDJ7TMlekJY6gGq4IOXebYTh2RF8PrFgd/ZUP4SwqaSK
-	 KA7XoSqN1mp5aVeH5esyC84oO8nv9yhDCEbNpjeIKodx++v2uoS5fnBq36Zb5UNT3RHm9
-	 03mw37b4kl5b8+jmgwLO1BIujG23u/0EWPVS9FfzlLdWc26uMumTF78fjt7O+8uoGCNZl
-	 g2AzwuoDtJWouV9rn7DMtpuMJlrXGEu0BfGWl3YSnuCVd39fNW310UQ5MGon23CNXrg==
+	t=1796221049;
+	b=k+cmZDDAI19uIxLM7c6BieF0gX8VKPNc39YRZsZ8P4J3CL+qA+WsOZEcHmL2/Cmzx4Ey
+	 W/aKB2OcJVuhZDHi9zFf7JTwX+xK51iz0EXXSYEOHHIp5GOVJUgCBluUEBz7hc7XGZn5S
+	 3oUa0o6kKUm6R2io0PmHnvsne1wic/kFF+xPuaF4TWGtcGh9Mhj+km2d0CoRrgaT097+t
+	 y/4Gp8jjBYhIX9oSX9q+ubbqbNssDNPgayR3KfjiQr0S+pMOfN2+QXrE9U85yLwPSvCIl
+	 X6pCQGm8/DDgliia6XWIcidSGslgjXux3cQcWltagp1xJ8co7AzY0jCzKNxf1lGjHVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221049;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=izgyBfZNgtYd1cV2QkH2lcVkDYNSjb1rUiXY+C8cMzE=;
-	b=MwOWYNbw1XkDn+cCkhuPZee5mEqRdL61Btkuf0He8OJCKrDmlyYULTd86q/B2xUK+BXx
-	 q8dpU3oOs77hfCNUctnhdcbqwFNvbv/qRfmNw1yV3fi9E8yQVBya8TlHfWkbqaB81IL85
-	 WIF+/WCx6WooTjpLelagwVsW7qBm4bKjXFPgL4Wm1DXB8zGyRdJF9h9b8t4PBR4cGKtru
-	 L8XJ17m380Pya0BjpUrIG9WQ8zxInBBqjmU9B8bpIqiaQsmNefUJs6ydUCBo+0Cp72869
-	 0NYPXeUqdnKchJHksvO1gekxgS+qORKbuBT2+/QtVcfiOV7P7V+E/zRrdrYkL5WONRQ==
+	bh=RCyIoM26t7BZDGdQsV0mCcburH0ihxquV9LKwwuvZb0=;
+	b=SDn7YoHU9Lfoo/exdMZEaz8JEZD8NXHUBCc3UohUsHU751J53iUylBxpvK0cUYCnN0eF
+	 U1a599IMK5WaicqBQFtybeKzAp1BlB0d3+PAEtbjx8pqMwsqTCSt+Gf9cm4y0QIedIjhG
+	 VU1IK885aO5HGqe3CcYCQe1QEcE/FzSxFvrgW7ZuiTfcnwM54SsQAF2+xb1whTkHruEFb
+	 50vIRPp78x2db3Qet3ZIzyuZvuTgWlyYbNDJL144UIVOa0qiZP+XUimFkFFGRMwQsxP1g
+	 5JkvjOCcawaQ+i2h0TKr36nHWbHbDrgsDd2m5TnTbfstck4KggUUuRba3NGTsyDZtgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gtVqWxIw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IAJgl2C0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D56606A33E
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:17:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D72B606A332
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:17:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gtVqWxIw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F1751F0092F;
-	Wed,  2 Dec 2026 14:17:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IAJgl2C0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E0821F00896;
+	Wed,  2 Dec 2026 14:17:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221044;
-	bh=izgyBfZNgtYd1cV2QkH2lcVkDYNSjb1rUiXY+C8cMzE=;
+	s=korg; t=1796221048;
+	bh=RCyIoM26t7BZDGdQsV0mCcburH0ihxquV9LKwwuvZb0=;
 	h=Subject:To:Cc:From:Date;
-	b=gtVqWxIwiGEGAHXcrceGnvxtYforWjdG+0aeD9unhI6KNRszx8kCe5WmHbdAI1M1v
-	 VO+zlaCPmnvmesXdr8e+oZzAXg9vrJBopd5r0mXOr6oTwgqC0/VRhTs3faNlfB3gKf
-	 228SLdd5OObA/T0AAhQ0YUsxMuBAGdryc9Ed+/uE=
-Subject: FAILED: patch "[PATCH] fgraph: Allocate shadow stacks inline with GFP_NOWAIT" failed to apply to 6.6-stable tree
+	b=IAJgl2C0yQF5P1t3MhxeE5bdxb4V6u70sceq0xSki3/RJhBY3ENOvbhovKpAiedzG
+	 AkRY0P94PhNwGQ2txmo8y1Q3DBPRTV9ySeYhbvwZMESSHK9J1fgWl79JdJJeRVM6KW
+	 EKceGAr7uC7ELa55K+2VWB6X+XyYku6iLwUA1wcM=
+Subject: FAILED: patch "[PATCH] fgraph: Allocate shadow stacks inline with GFP_NOWAIT" failed to apply to 6.1-stable tree
 To: vineet.gupta@linux.dev,andrii@kernel.org,mhiramat@kernel.org,peterz@infradead.org,rostedt@goodmis.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:01:19 +0100
-Message-ID: <2026120219-varsity-dispense-b420@gregkh>
+Date: Wed, 02 Dec 2026 14:01:21 +0100
+Message-ID: <2026120221-obstruct-preaching-8ff9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 700e5c063fd765fd09c1007ec8a927bddd82798b
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120219-varsity-dispense-b420@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120221-obstruct-preaching-8ff9@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
