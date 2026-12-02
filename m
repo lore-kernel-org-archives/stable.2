@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796232928;
-	b=AbMSN53lc1UfpB4/I0+2bBMiS9Z7ER4tBac4pM6S9KaVHa15DnDphGoAwJb9ymPTL4tb
-	 HmxLjztKlQgVJJtfYGLJbO8etaujCEN7E05kK2/2TnIkt5H+hpFLj6UtVKTvvHhqJ1IfA
-	 6u+1y9BCKLf6wtutn4xeSIT85TxB9aMTfyzfet3qcK4T43ySTY71nqCQk8e1dNwFDGpq+
-	 rz60D9R9o3avMHMLxnYGjHwkYBdx1nyNXhpOkjgSw2DoyvIVqBVf+DPAF70sFaygcfhf7
-	 OUODleLPM+iFNIIgTXnjRayh5R1hvDjbByp5SQMhg79/2h8yjQ8epbkhIOOzjBurlnw==
+	b=GEQeFBAYDS0XBD0Ich5ak/hbf3rLfwtLVuhn5rm8l3WIp5c8i5l88xEm3tKCmY8KLrtS
+	 zVl25FjitTsIElbC6uci4qwsws/FHhLabAeTFQPEW2Iog7OraX9vyAGwxvarBEV3B6REg
+	 rWsvsHdkHVWccFdYt1Hfrg0Ki5vi50kGnxZpkrBgnda4DM5rpPn1u9bAvY63ucep1bcm2
+	 fFgnBHPDNjuqEo8ZHUhddUB3wqp/ozvRgGmgsSPM3ZTuvtDygEymwrrbS/FZEZTVwj5rJ
+	 sQPYkGEzrEstGm4+hrQSkKW7BWU3ulSqMVSe6DiIDtm+EhjuIu/e/mnph66/sypfSfA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796232928;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bx8SDLpvr11uefyizzLLwGV535ScxJN95pxbJB0bFCQ=;
-	b=EyojRnd7HvCAkZIKyoRFA11hjiMJ1jW3nvPH1K2sS24doSxAgSuaF0dvC7zcvZ5hV6sL
-	 fdcpUA30pxScOrk34SwMITcDnbXJ5oDQhoXVKv4duk9iXo0UeYaEjiU2HrEEG2hcqcAaw
-	 lzH4XYPzRQL52r7tLSl2EO+YAvpUrL0ylF4PAercP4DW8soaWbwAMY/J7Je6hTAyUz6Sy
-	 e4kIGAIzN5+kvera30JLbYPSxn8Qum0nFJd9hctPXhQguIwmQ5+8srzRHAI62E5XpQd+8
-	 nF5jacBguAl3p0/8T0Kg6D9+kZKNye95U/QTriSehgGlyDdqItHSWMNgId4308whheg==
+	bh=IcYlFXUvsN7sdYAcEBbMv9O6kMnqBvJLCEE9w7vlJVM=;
+	b=djzJ7iMLTuUz01iq29KG7mUNdE39wWc+nDxouq1xODfjMlaTVKPnbdBEP8AL8EB30aRy
+	 vCGi7sD8iII4IHAEWGIg8U1aOHP2HxGPL0pEIIzq4b/RgK8xI8qYFI21V5eakvqbrVbjp
+	 1btqvOTClRTJdhhM9QDfX8ODSrd2XGSKOxBTQL2AN79Cc/wSES7C1IHEmNmU+uJ9ZQguK
+	 wJBVzxWKux/rX8BGZ7hDmXZdhZch4kxoK9zHkjrt86pW/4KtIvI1kkjvbLwqwY4BbBNM/
+	 42ediLFkIStdrKUvVQQq81B04ayzVxe5s1xQcdIsjPPnTmOvPEQOAJqbN2K4m4PRIGw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvR+A6HK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQppQBXj;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FEF606A325;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A242F606A337;
 	Wed,  2 Dec 2026 17:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VvR+A6HK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQppQBXj
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796232928;
-	b=oBOsw4ZyYi/9xUMXj030GEfG4mTNOpQ558Zg2+KGTobj4Zh33ciuoxjH/Nkdsyt9uqG+
-	 bMHzydFpxntv3jkQWgUtOvG6JMZ5N4pXbKLLtArPO7jWDw8ySXZrQ4MJBiv294Md2fszc
-	 A10mrET1gJfjIuLZWOWwILfLCcC/gc6pc0fD4zHgvLKrB6VT7NecVeaESYcHstZWDNOUQ
-	 SUYE7FY5frt3G0s8LdiM2y7kqdXbHvNgOU2R+/1DEPqXf9bDFiRLnvBlt4H6l44V//5Q5
-	 6hIv5T9TVKWSavxH5LCpVmn0Q5idEU1Pvwweblx910SwD6CIuFp34JVDxRUYxt1BeHQ==
+	b=i0rnAziuGzF5DdKHVcf+ZnBFN84WUclfK74o8qk5lYUYBruwbAtGFyCgvz+XlvuuH5Gq
+	 nJhvB3pov/H/6GFooKzrwzCFZCFxfrpmKWJ0XQ54k/ckCHFP6VBOXTTZQfryUqTOW2mnB
+	 snOEkCfqt9h/a/cpSlrwG1k++fMFFHBa0IhtLggGcmb5bFzt0u9pf1CzGim7a0kdDLBEj
+	 Q7G87tXIQ/jCMYO8cPv0LtQ9wofTLNSoJDPfD9wu6gyo6f5fFvGYnBslHBBQDezeCgKEY
+	 FYL/SwMjDAuSkw8AjS4iUK5wCorX1+YeG2uUN7uF+JhGaTmVhI9ASFnERcJOkMU/Vdw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796232928;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bx8SDLpvr11uefyizzLLwGV535ScxJN95pxbJB0bFCQ=;
-	b=Se5RDNJM/HV8lwpZSLXJ3riVp8NVzgIYeTiWs9d6GgfEF6dVLAnyc8Tub5mpMWaLOOHi
-	 4ylnbP4XRB3T9yzufOCa31HT8JSoFAEW1l2nH1ToFnqwpZuYGtx5R5IA1l1vJbGJj0nvT
-	 2dUz8EBs2wck79/VVhRPKils/d0bzeMVApo5y2CYL5Y9jiYpYYVc82CG6KhlszXKGZXCY
-	 5GJJy+f4UKtKB/BrDbZs0NU+xZbAXAbuDS+hFV4TfAGG43VRmG6onKuyI2QdY6byVEaXc
-	 UBDeT/QFRSKf5DPAJKy5FKlPqIcdkZnKBmqDCIynXyeGtjJqK5/YXmIGRAumtS9dZjA==
+	bh=IcYlFXUvsN7sdYAcEBbMv9O6kMnqBvJLCEE9w7vlJVM=;
+	b=Hu7SAOhhHvGG0yAE6MTu75Lauk3Vj/Ni11RDja6irI+YGg6ksqNg0Gm7ZxZT3xnoJTPH
+	 fB14jGEbe6poeFVkVIAurVVC5GtlxQLNoAmi/c8l2k82hgfjXVM7XHJfWTzovWTPTVneL
+	 VDVR2WldVOueZDNeVJxkZi6Re3awuxBxILfLXNjaqXK3AAUGr4lbBEdgPYDlJJrIcCMT8
+	 3h6gNa/5Hso2Ym3XYWJ4ZIZUSzdEDT1W2Pi+1+AHaLpROTq7OHbvBAYUJGAyU1Pjza8ci
+	 xeiXU4t5rGpLUGtgoDAEkqoD5mQsJy9xXI3tkeg2O8bx9bCxzIuwymGWGUNTLy2wmVA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D0EC51F00925;
+	by smtp.kernel.org (Postfix) with ESMTPS id ACB491F00924;
 	Wed,  2 Dec 2026 17:35:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796232928;
-	bh=bx8SDLpvr11uefyizzLLwGV535ScxJN95pxbJB0bFCQ=;
+	bh=IcYlFXUvsN7sdYAcEBbMv9O6kMnqBvJLCEE9w7vlJVM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=VvR+A6HK4xq4Qi77rvRYs+J6bpVaqJZTGCG7ZsWZHn3ErNlHdXppWEI/McVoD2Hcn
-	 19RBtQpF6ADy0YiopoeyK8mnCRZ3sBEoMLdd5TBqwwU+QYZgF+DlXxTI5qC515r6rx
-	 sgZBwOn37Wzm+W0X2dc1Aip6LnNvcy15r9I2hkqcW0RCXciJBUc9ryu7GmS3QqnIsD
-	 1oveKWTB3W1jmWjTk9kl6e7xa8BadQsUX4SkWl1LCOEO0HUtVde0T9IBosRZQ9hJDW
-	 KACLBtM1/nakGATTWaORo79TMGRayLKazVxwRdHR8i9FOT5rnFxTzj0bmIkYsdSZST
-	 EvQ5jUKA6teAw==
+	b=VQppQBXjNK1i0IYbh4WkMj4naRNz5Vy3osEiilzMjpZn+n9aMxLEABraO9RkTxKsb
+	 W7dGlFsGPJIvrF6PqOgsN+eKsVsrf+rOHNUBP2neWVULHJD5PTE0b1l2TrxYqUqK7K
+	 OWnXxOwtfy4ysuAPhzxtRKcnaXwvFOfCXqL7FnYYcFzW/kzG9lfNSrlJHcXzzJdB1O
+	 wwsDtjVrTWw4yeoxLoXtP4og0aeVhpCrlIGdCm2zSfGI+r2LPDbmDGl/KtOyFJhD97
+	 U4Gw51ojUQofvmtxdmCpJ2AUbkvTiTY3lRmaXgV6hywCGpand+bdRUll71rwU8igPG
+	 gs8lUH2ai1yHg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5E1334F567;
+	by lkml.kernel.org (Postfix) with ESMTP id 38DBD4F56B;
 	Wed,  2 Dec 2026 17:35:16 +0000 (UTC)
 From: Matt Moeller via B4 Relay <devnull+matthew.moeller.kinze.com@kernel.org>
-Date: Wed, 02 Dec 2026 11:34:55 -0600
-Subject: [PATCH 2/2] leds: rgb: leds-group-multicolor: Fix overflow with
- high max_brightness
+Date: Wed, 02 Dec 2026 11:34:54 -0600
+Subject: [PATCH 1/2] leds: is31fl32xx: Fix the IS31FL3293 reset register
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-for-upstream-v1-2-709b6da8706b@kinze.com>
+Message-Id: <20261202-for-upstream-v1-1-709b6da8706b@kinze.com>
 References: <20261202-for-upstream-v1-0-709b6da8706b@kinze.com>
 In-Reply-To: <20261202-for-upstream-v1-0-709b6da8706b@kinze.com>
 To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
@@ -93,11 +92,11 @@ To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
 Cc: linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org, Matt Moeller <matthew.moeller@kinze.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796232915; l=2026;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796232915; l=1650;
  i=matthew.moeller@kinze.com; s=20261202; h=from:subject:message-id;
- bh=SJXehIpsqV+iQImVStely5zJkNszRiMYk2I6KSEgdu4=;
- b=sCQjulfJt89AINsFIcBqcKRKmORmNZDylq76Zmvu/2bf7jj69MYiAbFW/9Sqo4A+9pMGdSYSo
- dgdsbQkUgiYDhsEf9xdJa+jXHUpzZWUvFT++IMMeLIGmQDaa9ocF+GK
+ bh=WmMYKLinl1fBgft4DkaxJmnowFDgPwhCJQ6mZ6QOeqk=;
+ b=HvLuQ2Eo8cBPwe5nCOJgc9wrNAthMDScIFW+olu+8QEcOcGfFpXR684ZPlNvWTzdB5dFAPdyo
+ TN2HeDmN96aAvV/p9bfi+Z7QT8Y+/AtKl+MjosRlUTCmKxF/PMAiZ7D
 X-Developer-Key: i=matthew.moeller@kinze.com; a=ed25519;
  pk=JySOK4I4nq7IdjCTDrJ2bfdeioLfzUkXqkJX1bcv9Hc=
 X-Endpoint-Received: by B4 Relay for matthew.moeller@kinze.com/20261202
@@ -108,51 +107,45 @@ Content-Transfer-Encoding: 7bit
 
 From: Matt Moeller <matthew.moeller@kinze.com>
 
-leds_gmc_set() multiplies brightness, intensity and the monochromatic
-LED's max_brightness in unsigned int, and DIV_ROUND_CLOSEST() then adds
-half the divisor. With 12-bit LEDs (max_brightness 4095, e.g. the
-IS31FL3293) the result passes UINT_MAX as soon as brightness *
-intensity passes about 2^20, and the LEDs get wrapped values: a group at
-4095 with intensities 1605 1284 0 sets red 68 and green 3 instead of
-1605 and 1284, and a group brightness of 256 at full intensity sets 0.
+The IS31FL3293 datasheet (Rev. A, 09/22/2022) lists the Reset Register
+at 3Fh; there is no register at 3Ch. Writing the 0xc5 magic to 0x3c
+does nothing, so is31fl3293_reset() leaves the chip in whatever state
+it was in before probe.
 
-Do the calculation in 64 bits.
+That matters when a bootloader has already set the chip up. On our
+board U-Boot turns the status LED on in current-level mode (register
+0x02 = 0x2a, current level registers at 0xff); the chip then ignores the
+PWM registers this driver writes, and the LED stays white whatever
+brightness is set.
+
+Write the magic to 0x3f. On that board, writing 0xc5 to 0x3c leaves
+every register as it was, and writing it to 0x3f returns them to their
+default values (register 0x02 = 0x00), after which the brightness set
+through sysfs reaches the outputs.
 
 The problem was found and this fix written with help from Claude
 (Anthropic), and tested on hardware.
 
-Fixes: 37d0849ed392 ("leds: rgb: Add a multicolor LED driver to group monochromatic LEDs")
+Fixes: a18983b95a61 ("leds: is31f132xx: Add support for is31fl3293")
 Cc: stable@vger.kernel.org
 Signed-off-by: Matt Moeller <matthew.moeller@kinze.com>
 ---
- drivers/leds/rgb/leds-group-multicolor.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/leds/leds-is31fl32xx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/leds/rgb/leds-group-multicolor.c b/drivers/leds/rgb/leds-group-multicolor.c
-index a707d51c6a4b..797538f73115 100644
---- a/drivers/leds/rgb/leds-group-multicolor.c
-+++ b/drivers/leds/rgb/leds-group-multicolor.c
-@@ -15,6 +15,7 @@
- #include <linux/leds.h>
- #include <linux/led-class-multicolor.h>
- #include <linux/math.h>
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
- #include <linux/property.h>
-@@ -41,8 +42,10 @@ static int leds_gmc_set(struct led_classdev *cdev, enum led_brightness brightnes
- 		 * Scale the brightness according to relative intensity of the
- 		 * color AND the max brightness of the monochromatic LED.
- 		 */
--		mono_brightness = DIV_ROUND_CLOSEST(brightness * intensity * mono_max_brightness,
--						    group_max_brightness * group_max_brightness);
-+		mono_brightness = DIV64_U64_ROUND_CLOSEST((u64)brightness * intensity *
-+							  mono_max_brightness,
-+							  (u64)group_max_brightness *
-+							  group_max_brightness);
+diff --git a/drivers/leds/leds-is31fl32xx.c b/drivers/leds/leds-is31fl32xx.c
+index 513ada8445b4..2abc2d2fb29b 100644
+--- a/drivers/leds/leds-is31fl32xx.c
++++ b/drivers/leds/leds-is31fl32xx.c
+@@ -45,7 +45,7 @@
+ #define IS31FL3293_CL_REG 0x10
+ #define IS31FL3293_COLOR_UPDATE_REG 0x27
+ #define IS31FL3293_COLOR_UPDATE_MAGIC 0xc5
+-#define IS31FL3293_RESET_REG 0x3c
++#define IS31FL3293_RESET_REG 0x3f
+ #define IS31FL3293_RESET_MAGIC 0xc5
+ #define IS31FL3293_MAX_MICROAMP 20000
  
- 		led_set_brightness(mono, mono_brightness);
- 	}
 
 -- 
 2.53.0
