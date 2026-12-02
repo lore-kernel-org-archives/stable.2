@@ -1,110 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225221;
-	b=DOCh25l+TMKIee5kK6BWNFAtV5zxp4BsXCSzsAhI4hovxnsbmhkJtKbDXLQpVmtPHA2i
-	 c3UcPhPJP8HL+BBwetODhZxjIHR5P3S7kshNkjXHYGHUlQsbo0dNTw2sLQGb4Nqd1N8QW
-	 jaUSAfd6GTGPOk9xfAmMB6uZeKLvVhGHjHPE7Hma0+2j4EGITF9WreN6YV6RWO8Gl+G2l
-	 2XPAaEA5ZsCYJ+bfOdvfSwC86+AFmhV+5DrLtxgJhNYuInL2n36KETBmRbiBqo8TQcsUv
-	 lnvMNEAeDLKb1W1xV0ufjyko82i+CTZXMYdYkHnReELLVgq+2Mmt4jTmQSAAjkBx+eg==
+	t=1796225272;
+	b=4/+/mlWb1oacuchFDf5OhPK5/9vJan2n2hLOCDSOIziO/AGSOZiwwSzwSJ9JVeL5HVAO
+	 EVcLNhditcNMqvP3IHLv0YNMxNxUJtbpfhLxHGPufoiUjuRd/kbLgxMqzkCHcy9DmXO+M
+	 ogrSwICnDuFVei1bi1+lICPlKyIZtQiV/P/xHPxFlYZ3SndG0V1D/1yX9Vm60hCD6ztE5
+	 YAhddYYXCeoieiDbersBtrJCrU3882CywuCQdLaqzPy/5SD/3xYK4E+rDlzReUMiPpqjk
+	 BZljluUayyH1/CqPlCCwJ0kyRpu46Ufzgr5DDUq+Aeo7dGIdZmXDg8qMxJf0EwK0NYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225272;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=7QjjZ/HsAzX2StKLbSZeRnaXg8Nf2KLcJ8KTBkN4qB8=;
-	b=K6IYdsc3ZkkXzRghsM5BLYdSUKiLkKn8FNgoOLB1Lsjxz+DDuwXQDvVl0wQQnapiNI/P
-	 XhaTsf2AXuKwQ8b+tX1gIeV625G8qZwFW5qykRDoXBg0zhGNlsqzVHFrhkdO6sUsS4J6y
-	 6ri2FaCqk5mQzql6cMP+g77VvBiOulAQfVovm9nh1vGHIG99Y3OFZVUsRDbXo6u2wc1w2
-	 D+UUS3PLyzMVw9R9vOllqg0dW3JFolCyI8VGH6ie0CtwMBnYF3BndPOZ0JA4R6gsCZ4S2
-	 9CghzGXjAFkoOagnmnF6u21uxIQZWJig+kpflllDuRkdI3wPEAjZlrIvHRLh0JlSt3Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=x+rxLmHm2E3qKYmwgCdyfkeij35Fww9WSn6QIuCpp40=;
+	b=cKNovVQGLlubuHCSW/yZNLh5LsQ4jO35MKHvA9HDpPD+IZEufOX7mRRuAfXAJgjd2uti
+	 QYIxrNYdrzZ9gYpxqix3gtbHwfPWXTO8034JYPmAlZ6x5U24gupFnfq4Vt24UAi7LK00u
+	 jQgxyjp3UdoZOpTpz5Q5WyZpqX46yR4Evo/zMnD1Byrhq1kX80xO2rI1TMW6P5U9slncl
+	 K70PA9nZnc+q3EXstph9CRj9CXC04ilwggew+AG8rQTYkmLkS3tSm9dWbnUZFtNTYRfoG
+	 PHZshabw8+uJovLauSgYDxY9hjVPN9jCa5PBG/ldONF2KoW4+yu3B/mVmrHdmWSmRHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CZY057Fw;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Htz1Nn6T;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD7A8606A32C
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:27:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD7A8606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5184F606A339
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:27:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5184F606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CZY057Fw
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso8547400f8f.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 07:27:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Htz1Nn6T
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b5c3288e6cso5285024b3a.3
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 07:27:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796225219; x=1796830019; darn=vger.kernel.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7QjjZ/HsAzX2StKLbSZeRnaXg8Nf2KLcJ8KTBkN4qB8=;
-        b=CZY057FwNYL887xdHmjNo7/m/1Xq1NkUgJYfO+YvhSGLsoo/LXgtZiyHkFzLOZ22z/
-         2JG1xQgtH1x9i3ctJGkWj/dCx2zA+1PljrvaJ1rJOoJMGh5Fvl0wayqN2qFBkqCUTqnD
-         SHrrVXAEBlcO0cyDB41LVtNE7NwMKpfmh2dO05tEU9jv81yNl7DJdiBaRs3yWQTNNr6d
-         78K8XF6gEDIgJAZ6lNJMJEzWlw7W1TsWz8VNbBNOUDPx7DaO2QjMVewZWd5cqK24VhTJ
-         PffrvnrtSBwuYGsx86aZXEkUd5YvO+nebNjzXnNTD/rb0M8Onc4PuY/wACxpqgeiEkSy
-         BtmA==
+        d=gmail.com; s=20260707; t=1796225270; x=1796830070; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x+rxLmHm2E3qKYmwgCdyfkeij35Fww9WSn6QIuCpp40=;
+        b=Htz1Nn6T7rbZjt+9SIwV6fZLzBdu1PS44e7q+M8yvp8j8vZnrG6xR9MKGUEwvmn4er
+         7wPXAsRRPfTeUWfGKIk55brDN473RSbM2NAVY4dqOxP9ZWVmuZUIqFhTtC2jG00LlYpb
+         UQHZbLzEAxe4+J1Q22+LBCgJzgMYY/ugO5XCM9DEYfyQq7jgJEJIAAAVLWKPi0m6GzJz
+         u9rXxr/JV56EjfllcjJWVz6QTxT35AmAE2JfL0w5SdTZkfZcVqpk+ofOYyUd0z8FgL/g
+         maUl2dbdBlC8YZgXDZ5a0s2XIuUn67aDq0MoV/TSjHE7mYY5piyB7hrDeA/QuLiFzdWG
+         Fuhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796225219; x=1796830019;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7QjjZ/HsAzX2StKLbSZeRnaXg8Nf2KLcJ8KTBkN4qB8=;
-        b=zj6VvrEN9Pm/trMrEoxwk6+zi51TbEwQq2iktob1YY6jXOKs+qBYEuQqjYJnpAAcqD
-         yHjrGTo7Ytrdq/TXbcZi16UN4G3W9+Y7cxEpdzhFKiQfKx8IMjfHNe82yUYG8rbAw/Ry
-         o4B0XICUd3CFSYMD1/gvrROQFSmBuNSduH7IWI68nRDuEQYRm97NXxFvcHPMtE+ZDlkY
-         pBq7HUkNRkxG60IuCF1F0rVJaEXX/8H7dBQzU3vmai388FKsI5FurmqasWafkVnSoIH+
-         YZEuUF9k88BArqNyCG2P6PxkH+7Xx8iaaCchzw8OT0Jninmb6RKtglQPO4BcNxnLASIS
-         1+qQ==
-X-Forwarded-Encrypted: i=1; AL+hErFgBQ4x7MAoGe5Imviab+0TJe6x8TFhkq1y6hswvNoF5HUjPGuhwJs1JXQ+7PInTVo936YoHnw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/1mHsGWmtHDTEC81PnFFBryg0YcUAa4PBoumxDs+2DsM+lquZ
-	hxWyYRtECBG8XLliWqqLSuvt7WznW8MAbCkDg99BXa7o+f+S3PJj/aob
-X-Gm-Gg: AZFdTZeaddK2M6xOPnt/MUn8L848fJh4QUiysw/nIXmbIWK5KSOmAvEeCPDOOJ6VD0H
-	IV8J59dogXJY64z1F4FVI4VVlHW+ZbY1NzBo+Cc0K25cqro6JWdHSBkcpxI7/0UL5zlOGNxSXQY
-	KJ9ROsckYCjUQawKCTmTt1ZlmsfowZxQf5VICzUkqtDwQCh/eENTB84GMkZCzxiPbJxcngQCpoa
-	wCyo43Ir7BwunBNhnjPkDUkfF7+o/VfOrlQt4AbjzWqrj0gfZib+4858FfVc/eOtZVbe62Mccsb
-	XsM4Wc+Iq75r36KWcOV6k36VSjEKqUN2waJzTWvDDTlygBNRR98TMJsAycH6CJVW1ZNaGs0o/5v
-	xKyc2cCWNw76YMzEvMGQ4nNwRHnRqMwR6GsfmzC/0FdJlDHHyP1BSZzSsB8eDdMRlJCvqyDqMJ1
-	pY2rb0I3AI1yA8LW4Tqjepz/KeUYR7hZk54F+vsbGJX5VWEd/8OdWGrKKgJ8FMQJzhp9Pn/rPsh
-	/CD55ZF7X933u+O5HHbNO6E/uqds8e1KRwyyVHIExFjyijLi3PxnLMe3TZp++ufjQNmK+ncBno5
-	CDiXG1+jo37vfhOrjuXBc5oqkbAM767bfFcjju9bQhZ0Hv7V7hpQhqZFn9FKltOd1XRXZwNXzY5
-	jK0YyVGzP9sL6se3bUCBYPZAH495USO8AsG5Jin8D0slLc2dxLykU57j0dWOUxJbaoSBZp1WxTZ
-	DrwlCHNjte5QZvENBgUHI4crt6eV1dxF4euqZnyYvBZ/34Q0+Fee0u1fc6JZOXvYWNPzYg27LMU
-	hSveRzhkUsEOKZ8Zoii3163VfiW8fH1DQqA91UPMLSgxZPItMFm1oytKsx0OaaC
-X-Received: by 2002:a5d:5e85:0:b0:492:b5d9:f627 with SMTP id ffacd0b85a97d-4abb6eed70bmr71067351f8f.46.1796225218914;
-        Wed, 02 Dec 2026 07:26:58 -0800 (PST)
-Received: from jernej-laptop.localnet (77-38-48-93.dynamic.telemach.net. [77.38.48.93])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf61e8sm80646752f8f.11.2026.12.02.07.26.57
+        d=1e100.net; s=20260707; t=1796225270; x=1796830070;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x+rxLmHm2E3qKYmwgCdyfkeij35Fww9WSn6QIuCpp40=;
+        b=IrhSi7VajtRdRdHcrU3JZW36IVxWBVeOm/DWp3oW9Pd0Jv1ayAfkBNLciqrtsPamQj
+         0AyTWhaM8LA69KjeeMnl0dFEfGeyYTdB17k60HXcnaLMhQhTQ89abSoOEMRQk2QC8a2z
+         Ac1WuVcpfdUNrBcwOz+jMHhaS2B48GbpFMSeIhhwP07XXKp9D7aUHf0Q035GT6DHTGGH
+         npUhPU7Lzr11onAvsrd8o7C9zcwJh1OG5f9wAs0H1VTqU+IUHzihW9AGHL65zyop1a9R
+         cPBkMzPkYGkNZpLF80tvyav8ynQYYwCIiyIilOH46koTCiJUntNoNOxJpR5izrb2xadv
+         iiww==
+X-Gm-Message-State: APuU4Z+45t1VUDnbnwcQUQpAVQNvrEBQXJflP4MjATAi2mArnUNiPcw5
+	ptKl0ND0I7PGl03XIHeW8phYMEjPjIb5Pd8JsFp4RzywECwh4xVIpNZjniuq/okS
+X-Gm-Gg: AZFdTZcymLI94/9FE/5hkulgHPRHCyEEQtjGE5Oo54qMcjU+1f+YbWLNRTqiDl/sT23
+	lWKyKmKczohxfu1GpzkH5caY+4kH42lB0F7akJRTsXgjmJRWOmCTtEuJihoZMHMxDF9TLYTwUQc
+	w0bEWWgimco1sKyvqWnvAvL4aK1SbwS7VaSgkSSHcunidPzXwWwbNGM9GnZBSPwNnCaefcxeEn3
+	1EIYXD6/rS0iHeK9x1aoJuiY9GumBaKsEesbvN4QKoa/OIEhYL5gcG6G08aQTP8UtHnX861Gp0o
+	RFoYJVqs0p/sgRqeCW8Y5xG5iaLwWdo1XT/81bx7npks7V4VEMslAeynGOIHn9RZs/yNX0siEDh
+	lA3oXJztuvSZZR7J0NLs5iAgBCykdXKiaM2puhiM/l9P38kItwuvAJAzYdNviMTTVqweBFAvAT9
+	5p2v//wrDUHEogJh4EvZBMGMC3bw10HU8Xag16G3pmKvAaSB37VMu3cAs86BysT9KFytR118ZyX
+	Hg1BFHTHDpDjxUOmbMZpiqpm3ZXqKxBEQ3St8iOxm9UG1X5yXxZzhbQQ6zuML1Rp4jYmQDiebdC
+	MfFtUVsCVPyHx4y8A0PV4YaiKLA7h9ZVcqwm
+X-Received: by 2002:a05:6a20:7348:b0:3de:94b:7e68 with SMTP id adf61e73a8af0-4014a379d3amr46303272637.8.1796225270464;
+        Wed, 02 Dec 2026 07:27:50 -0800 (PST)
+Received: from rigel.home.arpa ([203.206.255.89])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873f16b41sm22129343b3a.56.2026.12.02.07.27.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:26:58 -0800 (PST)
-From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Arun Iyengar <aiyengar1990@gmail.com>
-Cc: Maxime Ripard <mripard@kernel.org>, Paul Kocialkowski <paulk@sys-base.io>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
- Hans Verkuil <hverkuil@kernel.org>, linux-media@vger.kernel.org,
- linux-staging@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
- Emmanuel Gil Peyrot <linkmauve@linkmauve.fr>,
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
- Dmitry Osipenko <dmitry.osipenko@collabora.com>,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>, stable@vger.kernel.org
-Subject:
- Re: [PATCH 0/5] media: staging: cedrus: bound and check the bit reader setup
-Date: Wed, 02 Dec 2026 16:26:57 +0100
-Message-ID: <FAd1yRacTxWZWCQiF0QQjg@gmail.com>
-In-Reply-To:
- <CAEy9hNXVgYK6gWCzrK5eh-_SX8Q-UyHkVn7RLEncGqUszBzJAA@mail.gmail.com>
-References:
- <20261201-b4-cedrus-bitreader-v1-0-678ded51faf1@gmail.com>
- <KlrStotqSi2pajqlEaiobw@gmail.com>
- <CAEy9hNXVgYK6gWCzrK5eh-_SX8Q-UyHkVn7RLEncGqUszBzJAA@mail.gmail.com>
+        Wed, 02 Dec 2026 07:27:50 -0800 (PST)
+From: Kent Gibson <warthog618@gmail.com>
+To: stable@vger.kernel.org
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Kent Gibson <warthog618@gmail.com>
+Subject: [PATCH 6.12.y] gpiolib: don't overwrite the entire flags field in gpiod_free_commit()
+Date: Wed,  2 Dec 2026 23:27:33 +0800
+Message-ID: <20261202152733.137813-1-warthog618@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <2026120234-hazing-ramrod-aee2@gregkh>
+References: <2026120234-hazing-ramrod-aee2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,37 +96,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-Dne torek, 1. december 2026 ob 18:38:02 Srednjeevropski standardni =C4=8Das=
- je Arun Iyengar napisal(a):
-> Hi Jernej,
->=20
-> On Tue, Dec 1, 2026, Jernej =C5=A0krabec wrote:
-> > Which part of stop sending patch series you didn't understand?
-> >
-> > Nothing of this will land in v7.4.
->=20
-> I am looking through my e-mails (me, the actual person, not any LLM)
-> and I am not seeing any such message in my inbox. If I missed this or
-> I accidentally deleted this e-mail, my apologies - it was not
-> intentional.
->=20
-> If you would like this to be dropped, I can re-send later. There were
-> also a few other things I was working on vetting; if you'd prefer I
-> hold off on those too, no issues there.
->=20
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-https://lore.kernel.org/linux-sunxi/dc39a5fb6768ad667c79f004f3ff505ee12fa76=
-0.camel@d-silva.org/T/#m679af3737f6ad2ce3ae21ba3f18ed3f349f0f888
+Use set_mask_bits() to clear all request-related flags in one go
+instead of risking racing with concurrent users and overwriting any
+changes they could have done between READ_ONCE() and WRITE_ONCE().
 
-Jernej
+Cc: stable@vger.kernel.org
+Fixes: 35b545332b80 ("gpio: remove gpio_lock")
+Reviewed-by: Kent Gibson <warthog618@gmail.com>
+Link: https://patch.msgid.link/20261110-gpio-desc-flags-atomic-v3-4-2f463bce8086@oss.qualcomm.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+(cherry picked from commit 63d7aedf6add8a24415af4c010588f63fa7296ab)
+Signed-off-by: Kent Gibson <warthog618@gmail.com>
+---
+ drivers/gpio/gpiolib.c | 27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
 
-> Thank you,
-> Arun
->=20
-
-
-
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index c9dae5cf4db3..ff17237924e4 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -2427,24 +2427,23 @@ static void gpiod_free_commit(struct gpio_desc *desc)
+ 		if (guard.gc->free)
+ 			guard.gc->free(guard.gc, gpio_chip_hwgpio(desc));
+ 
+-		clear_bit(FLAG_ACTIVE_LOW, &flags);
+-		clear_bit(FLAG_REQUESTED, &flags);
+-		clear_bit(FLAG_OPEN_DRAIN, &flags);
+-		clear_bit(FLAG_OPEN_SOURCE, &flags);
+-		clear_bit(FLAG_PULL_UP, &flags);
+-		clear_bit(FLAG_PULL_DOWN, &flags);
+-		clear_bit(FLAG_BIAS_DISABLE, &flags);
+-		clear_bit(FLAG_EDGE_RISING, &flags);
+-		clear_bit(FLAG_EDGE_FALLING, &flags);
+-		clear_bit(FLAG_EVENT_CLOCK_REALTIME, &flags);
+-		clear_bit(FLAG_EVENT_CLOCK_HTE, &flags);
+-		clear_bit(FLAG_IS_HOGGED, &flags);
+ #ifdef CONFIG_OF_DYNAMIC
+ 		WRITE_ONCE(desc->hog, NULL);
+ #endif
+ 		desc_set_label(desc, NULL);
+-		WRITE_ONCE(desc->flags, flags);
+-
++		set_mask_bits(&desc->flags,
++			      BIT(FLAG_ACTIVE_LOW) |
++			      BIT(FLAG_REQUESTED) |
++			      BIT(FLAG_OPEN_DRAIN) |
++			      BIT(FLAG_OPEN_SOURCE) |
++			      BIT(FLAG_PULL_UP) |
++			      BIT(FLAG_PULL_DOWN) |
++			      BIT(FLAG_BIAS_DISABLE) |
++			      BIT(FLAG_EDGE_RISING) |
++			      BIT(FLAG_EDGE_FALLING) |
++			      BIT(FLAG_EVENT_CLOCK_REALTIME) |
++			      BIT(FLAG_EVENT_CLOCK_HTE) |
++			      BIT(FLAG_IS_HOGGED), 0);
+ 		gpiod_line_state_notify(desc, GPIOLINE_CHANGED_RELEASED);
+ 	}
+ }
+-- 
+2.56.1
 
