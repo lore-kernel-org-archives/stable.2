@@ -1,128 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.70
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796250694;
-	b=CHaMOy6NJtP2LvlcIqTbcXb/6Vcn50V5I8ytmfFjH+TKVeEYlRAGA71RXdoOq2jli5bx
-	 IKi1QrBxubVpuzI6M3B08n1WXLmtQQbuJtHPmvctRvoTF8ofuFUDyUchHgtWCnocFgR8K
-	 mwdayTLd1FBC+CLgCJqCPRl3F/C6F2EBoWvpfzoqM8ZK9yql5Ma7A2lwjeRlSp/MyyGey
-	 OWTQ7ZO/yUjtcFJSPDS1oeYJebymht+f6NXYgbQn0HQzCfU9Wc6lK97EEKbC545kA8QpD
-	 ZfA+YHdqJlFwQcZsWS6cNS8hUtEorHyquYGGS5ogbKHuiRxcCLx8zQmqx6coWVk2UJA==
+	t=1796250921;
+	b=JCcrYRM3CIUYudv+22hU6VtUwfAXYNk5nZkKn6EQF4T6xx4S8uk71cYQG5VxCirV9mS7
+	 EZJrRNg/gHuXdMuhiNVwy9e9jlaUm1f5Scph+X4wISklblYzI58UF8x8/oYXyUNgMVSGh
+	 RJvY3K/47u5fYn+OCOpXaJV2odpdth+ouY83sK88AAUKNml0sZT+Nwb0yxA8TqCovYrAH
+	 Naie6yBrAxrCJA0Qp1qCJ2Zoj5eyXzlBnBMuU3PHIZPPBh/XgIqR4QjqpKpb9SlnsIRPS
+	 utdtUlus5WAfT03ylSstRpxtBdXzRUsgP2Zc5OOLKTdCVTAsdn9t2cEJ1ruEoZX4E5A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796250694;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=v7Tfs6YStkUs854cqU9BstCnUQfnK0xU9mIZy90RGlE=;
-	b=MnOAZXRb4nE3vA7ZXRYFK0GJsyBDMTT75Zx+HOJyrq9OIF0ZhBHmfBMF4OXWZNqgIO5s
-	 kqyczI0YfXi4G4km79OiWdRX++kvaz21xIfohlGHbxT4NbtaWhHmwgBeTyKEQx/JnDLef
-	 tIuWnOdLhe30/3yVGnsQGGidvRVg0eDqDHAx/5IcETrCCgCa7YhcAiufqXeN6aIoPM9SZ
-	 t9JDu7nYEu2kQFmp0R9EJQUUUUSo1htS9N9fb8CKRzZd0g+rKZ+lfKZVKBnGRyGeyw7+Q
-	 WAtnb0Fdd8q+JqyrPU/ggNsIR2cT9EN2yW65cr5N2mNcn6gxgPtz/gGqK4NhSGpUuOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796250921;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=0UoX+1B77ivfwAyjUvwur1XLiS3rzQ8dO79SqMb1aUs=;
+	b=0VZEuCx41OEPOupHdRaJuuihg7Xvi5uKqSFnB03B9cNx1BVtvHEhp3LiASwCpkCgmS/E
+	 vfPsxpHtqlXCGj1heC+PnjzpX+bs27ByaRpGMIfEY103ZS5VHIHle2eblK9P+eYdpq5Ql
+	 /3GxCORdxXDZvFSKCSImQNie6NKWzL+20/0NyAWQzEwooLJDIMFyfV2hpcJngXOMsVK5A
+	 kZEMSw+ZtaI8p+bwxXujbBYoPeaAIuLaWpYt3kE8RoU7W5pyCbreDypsxvFClVQOL369i
+	 q+PYK8e7Ze7Ph1zwxh6UHK4SS0E5Md/bSMJCtjMHYBHzzycbpCI2htkAiuUUvq0Cj9Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UNEVi54c;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.70
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010070.outbound.protection.outlook.com [52.101.61.70])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kOvU8EVT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3609E606A322;
-	Wed,  2 Dec 2026 22:31:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3609E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB02606A322;
+	Wed,  2 Dec 2026 22:35:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=UNEVi54c
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mKJegblisBx9uF+Rk83NTexV32AcZl/m8SXLTqLBc4eiG6Jq/iP9Ug7kAfdyXwAq4GuNhJJlJL3+CC1pxU4dN1pF1hCAXjzRDvp4DVETiPCh3Wwo+McTF46OO4VyuSQmcAWRjNG515opj8nk13Ase/sqi+R1DKWkUxETc6ecfP+MgvuPR2easRlZRu8snD4IETA8/czGMizXkrhl4Ti5SXD3JvXT3M6KIJPR4kKnm+luH6MYzmJlH22oKhUzlL76gaHtiUpMO2UltfVO9C8xh9CgT1Y/R6MDvEMlzhnn4Aey8YGPX26NbqrC8JoPFNFa8975rbbBay8ZV/q6U8oDZw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=v7Tfs6YStkUs854cqU9BstCnUQfnK0xU9mIZy90RGlE=;
- b=CBR4wDVDL10Shuai36I3+sEfU7Pwpc3fv6qgrc6UEhBDizcuTwJ0N3a2z9yxFlLMnr7WiVCzjKAdt52EjcGTY0+mJOrZ6ihk3slq0Oa45fuLQ6mA3J3vGa3fvuU8tXCXG+PaogZY7uajIbA98izb/yBtHTmd62fZ5Bj0iHzKqbbJJrPTZQDWqQS/F+RJ7jEyVl8MhyRoPeNHTva86/Xak5GNUGrI3lPfDoedUWtD48TJ+5/b/oBlQjDAkeX1XCgfULEetWOfX7iWvkRllB/duWHKFWAX1qMNxsyn20n1SvuvXx3JLdUVQZzRwUXFffL+C48RoJ1Ei6TENa5cgkiK8A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=v7Tfs6YStkUs854cqU9BstCnUQfnK0xU9mIZy90RGlE=;
- b=UNEVi54c2Qsp12GNMW/9amoEYdlJRrkD3b2tpdCTsOT1u5FqSNIEeDTuHX1Jh+baBZX6pGNr7EYLXm7yTq44TQb0Xg+5rbzYbPqI1n3VJVs4U2dj+o7Dwm9MNcAh5Uj6WxmgZ5Ud1kbut34z3VUyI06NWfLfq+sW3zczhHnUeDEyDeAL8Dc4kX2sI2IjvzBjo1rNc7bvkT7dI/9ZVzKh9qojsafHUxrTi3ZLqIxnjPb11vW2UR53bI+7m9XD2mc4k6ynFFuOztWGi4moqMYBq6+CaXo86HrFu8YDLo+cVYMb3WqcOp0BBLkGWv/nYsTTYuovJItw/Q74DDqHg4hqbg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14) by DS0PR12MB7583.namprd12.prod.outlook.com
- (2603:10b6:8:13f::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 22:31:14 +0000
-Received: from SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
- ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 22:31:14 +0000
-Date: Thu, 3 Dec 2026 09:31:08 +1100
-From: Alistair Popple <apopple@nvidia.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
-	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
-	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
-	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
-	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
-	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
-	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
-	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
-	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
-	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
-	Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 21/32] mm/migrate_device: mark folios leaving device
- memory dirty
-Message-ID: <axCaCUNU1w8XComu@nvdebian.thelocal>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-21-f66094116801@kernel.org>
- <aw-ZHVSvnUWE2zr9@nvdebian.thelocal>
- <2a677bfa-6800-4c83-a5dc-bc791cdbb24a@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2a677bfa-6800-4c83-a5dc-bc791cdbb24a@kernel.org>
-X-ClientProxiedBy: SY5P282CA0031.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:206::6) To SA3PR12MB598757.namprd12.prod.outlook.com
- (2603:10b6:806:52d::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kOvU8EVT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796250920;
+	b=iDMEVBQb4SghZBMqZ4bUAS6WJHkk4sbW2Q2AtbPaUbXEw9vrIXl4MNXrdoDBHkhI9TU6
+	 9SlZzCoNhmJ9qD6tdSnG1nGC6HkmBq5aClu7wJRNRdRI0mR2qQan5oCeb2TmkXhW4zdKD
+	 6ceAe9cZSxSWvVGs9DS+MHAY78LwM4m9fvzZsIFvdoiiZ7BYEZ4oJNQFfOqIgTV+7Jn8W
+	 Dy0zWIQdFCuhIAM4yika9SxkHGY80ssoBHjHxCvYPQ1eQB45nsSBj7maeL+hJZrVU8yCv
+	 boSoNVD35GGND1k1GFSBH8OYOUCYmNLhnwpSXU7gyeli9MVHz8VJMeD0N8toOHIum/A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796250920;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0UoX+1B77ivfwAyjUvwur1XLiS3rzQ8dO79SqMb1aUs=;
+	b=fP1/s1qut6dciXSfICBauCvAFV1YZyEL1JWrVsCKFcfJiadJHW5lserHGpklxpbDCgaB
+	 CvqGgHL/GrG24LxcRG4LT63IaN+9u0seYal6b5PVaa2nSNvDIPzzlpIGT4laNIxbmaStZ
+	 Aiub8AkTTs1uSbrRdJftKUAR6+KaMFvDz6fStjl9ENcptMQSf5+Ezm8xGWbFeDD3F8aUA
+	 EvwR/9BiaZORRnC5FE8x2fWymjlsKVmdX4LPQ7Hij3LRZe5ZZsFGpQaX2KsRFcw41da9u
+	 ZJWfnaBnIhsaSIdf0axUjktOB6CFOV0IlUGBgHbP8bBtDI6A9QoxU1aLrrACXUGNmJg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id E6CE11F0089A;
+	Wed,  2 Dec 2026 22:35:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796250920;
+	bh=0UoX+1B77ivfwAyjUvwur1XLiS3rzQ8dO79SqMb1aUs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kOvU8EVTJm12uCfDZLMaHZB3RTHH+7dJX/k+oCLvGJYkwPiVT3/2+8n+rd5XCltOK
+	 IuMZu6ItOKJCzitt6adCa/RNnctbuqhXELlrDSu7/0MOV6dJECNEhz9iJAoDVHrRip
+	 y6NAU9goWWX9VqrsUpDBd6oM6A+nvtokhq+FktLZn/0XiLNsN0D+L+dcmkmhlyRPR9
+	 zVHuvR/I+zs/Xi25pADe0MF8bkdtz6H9t4KVA6k9oCSgem3RHU008woXthkaexkTgN
+	 7tMBB5vS5u7ayo/NS7v7ElRU0q1fOd45X2wlvDQxooYOTuxoWJa0QO4lPSTK4gz4hT
+	 K+iZj5sgUI8Qg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7B0154F6B7;
+	Wed,  2 Dec 2026 22:35:11 +0000 (UTC)
+From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
+Date: Wed, 02 Dec 2026 22:32:57 +0000
+Subject: [PATCH 6.12.y v3] block: Remove queue freezing from several sysfs
+ store callbacks
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -132,106 +83,225 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|DS0PR12MB7583:EE_
-X-MS-Office365-Filtering-Correlation-Id: dbd3cd8c-94b6-4267-ad0a-08df50c3f93b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|7416014|376014|366016|4143699003|18002099003|22082099003|3023799007|56012099006|10067099003|11063799006|261026121527099003|261028144727099003|261026140227099003|261021121427099003|261022105027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	t591q6VoOnrOabouov5mJunloolRGE+qzx4zk9l7Y3+6EdyAdWP4AZcFHM6Hbdy87vBRTUxTEVD0JNLrSmUZAa3nKDR8eZBcQYB9a0i2qh5qlJ/X92mLkbmRI6D46ij8VxkEjsubfPNfWpLZhtHGoAWsiLsjmPENLLdkmJA/Q4TgnrooQcQMhlLkw5CBgZW+QBPOpA/AyuLCNcgMX28wk6qitzS3ZnpgpphuHqClYrqYK79rO3zeLxIzy3KU3QQR80XtUajNUBW+iXWh980n94lSUQ8pVa9zsA1MRcNMQCbMturnXlU9ccuov1Mk57xfBzhbn69P795Xk+YsxCdzX07JYlms3w73cFC1wrqZwMAPkw9Fl7YDoEu/HIRaj8ZKwZniDUrOdM+WlKWI+k85bKfy7Mbe9VNsFu+IxtqIq7C9BFzd9e7TkQcv+G6TsnR+KQ/gYk1zHM/Tkdq2wXAJjh8eqjepTRJrh+k7CsllEEnHKxdESrowvnhQxSnlBBBGSsQZdsLhyge1XDp6PKuDxyOOpghubKk9OxMdx0StABuyG2ENMXsvoYJuNHR682JHimyv93meo3vdzBVvdryH8TiBoRoT9JpioNnSxS9uv6ccDxlxzwFb/2EFILYeV0Dr++/jRysaOAVVIV05u7dP5AyQTgAvxdyHQnBcUISIjZ8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(7416014)(376014)(366016)(4143699003)(18002099003)(22082099003)(3023799007)(56012099006)(10067099003)(11063799006)(261026121527099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?zBWWM5SLuEm4ktICECWIkz75kkDgagwbL0FlXSFKVpMUmsX2RlhNSeX24vck?=
- =?us-ascii?Q?m6WkUc5qleGiT7t3E9r39dNjR921Z8OnX6S5+p63dYFuKL10ylGE2AIg+JvW?=
- =?us-ascii?Q?WGdspqiE3l31ttsEYrf+7w4jRu8bkpdZUdwY7JCLjXskwameTMdhI1HNAUKc?=
- =?us-ascii?Q?Q8cXtmaBW1mNpHXsHcXqBbuZB4I6Kgs7ehz76Uei77i+R5Z+aS7OKdPOmtUo?=
- =?us-ascii?Q?gnsp3TEumchbW63IPDUpIC0wd5uUWUMSIXXeBACK1j0W9SFYg9UUNG/aks6p?=
- =?us-ascii?Q?yxVQpEMy0NJ6M8RT2s7ADuRbDYxYsziJWPf6oVVhSc4olKqm93igKy+kAOI2?=
- =?us-ascii?Q?WPu8GsR4BUUFM79krCI4NoiK+G/0h8Iq4MJ3rWNS9jms++irJrZKxyOIKh1E?=
- =?us-ascii?Q?kxpaSnSQmSK5YgSkGmsZPsMTrZdIrwpyL6oC1z6uOBwJG0grptPVM4qnU3+N?=
- =?us-ascii?Q?xtd1SklbCT/iwW2NAeodbsVMUlQbqxiAD77Bhah0yoqmqH3Re+rbamhzTxc/?=
- =?us-ascii?Q?++kwCzWAXGyxf3mG7RrT7iOPYZkaW6/yxRB/1ETPwIVHs9m9SfWQWieybkP/?=
- =?us-ascii?Q?CNJrrvX4k4pQHgJNk+s21r9Xt6M/wa4OOQs/Fml6hW1MD1m2CxqBfoFz0eVQ?=
- =?us-ascii?Q?VE9jpRdtY8ocAcgH+0IehD3+7yieWDKXmIYr/I9jqwIvJm1Do+KVlCywZ7gd?=
- =?us-ascii?Q?VnginpAlbOFad+bKX4Pu6LJjzvvM2WDQkxam//Yq8igeX82TgMMs8JSwx8Zm?=
- =?us-ascii?Q?B+I2SuTEVl2wo7Ew6FcJvV3FsYs8iqDUcGXxQ5XMXtLo6cDon999UFcO1z27?=
- =?us-ascii?Q?4w5XI6C/YXqp9q9BwKfQGSTdODXS5Z9o4yleMZ08BFiy4aJ8sBFZKRzidGbp?=
- =?us-ascii?Q?Vm8YfxMgWTtjzf4c/ZOFLXPWVxg6rMGcfQO7n0RSA6+nR3lm3UtbB1sL276Y?=
- =?us-ascii?Q?3of3L8+NMYRTpdzVRfYBczoYBjtRL4OqU4+AauLOYOIw3sS4OmBT1l972Ikd?=
- =?us-ascii?Q?Yu4+g42P47WZBJm+4Vff+7ohkCVkFOA98oL/H50CEudb4FZifERwrdwcRW29?=
- =?us-ascii?Q?2iQ5gldY3Xxo0tqLVpXBo92ZwtbDxEpoAoXIbJbETpqGIc55MvRvbEEmhT7s?=
- =?us-ascii?Q?61DeS4FSv3i/CB/QYHzNlEQjm2BZXTOF3RsAriHWMbQEi/8Ucu5TFk8+4x48?=
- =?us-ascii?Q?3yJu54+NgKPrhCHJ5EjRHZMZL5R1JEvLs7ePEgzL+uRzLkmrYvAy39eIlRb1?=
- =?us-ascii?Q?8ItgoNIy/Komny3963SXWYkCp94UA9dWSnaeP+pjbpr6pzaNfOt3BGHe7F7X?=
- =?us-ascii?Q?+7kGMK0V/AdfnOcRrkpMqrfY3lYbXzjMEr5DYNkXhbnEc02Xj3AP+Ocq6Rgc?=
- =?us-ascii?Q?qiq4BoMOyPGcLe3Pb8LJq16cWX8j9xYnowlCZvn5MxEHBwokydg3/IspWM2a?=
- =?us-ascii?Q?DPMH8jrlJxEsCTCZw8LzaVMqWJeTSmbyQLHDSvcmd6+1yT5mcJ8VICa84Gos?=
- =?us-ascii?Q?7IHTRHdMD25koEYg68NkfpjQxvqxw8yzB4iZFFOYHfRjXgrwH8LwbzxaHSZh?=
- =?us-ascii?Q?HMap00VnM0AkhUnbDvostY0+nVw6L030C8NIR1NIPeTL6DcmElawefzcgb2Y?=
- =?us-ascii?Q?4defduPap0HcaA95gjsQi6BYUYVA6FMNY6hFBkbokWgRM6y8VKyaU6TVOR3a?=
- =?us-ascii?Q?MWqEkQqG8giwgrIexJVPRVQhs74sNhcJouNyNdw/Fs0QW93IKV0TNgpXsMQH?=
- =?us-ascii?Q?VMGx09kx/A=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: dbd3cd8c-94b6-4267-ad0a-08df50c3f93b
-X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 22:31:14.2694
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: n/JAkga4bxD9Ynyry9NRnSAIFYuUrPm2eR8yiwtMjKogjspO6IHT79D5vkF+9tmOhUbffTSPWPCXzTpQorzB5w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7583
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-blk-612v3-v3-1-ac10f766d1b5@certik.com>
+X-B4-Tracking: v=1; b=H4sIAJicEGsC/z2NzQrCMBCEX6Xs2a0mlWB9FfGQn42NlqRka1FK3
+ 91Ewcsw8zHMrMCUAzGcmxUyLYFDiiV0uwbsoOONMLiSQR6kEkXQjA8sbunwJNVRON/7Xjso/Sm
+ TD6/v1gVUK2T7huuP89Pcyc51qDaNZkKTdbRDRUzRzSmNWPn+fwDb9gFSfuoynwAAAA==
+X-Change-ID: 20261202-blk-612v3-82641df9f9ad
+To: stable@vger.kernel.org
+Cc: Bart Van Assche <bvanassche@acm.org>, Jens Axboe <axboe@kernel.dk>, 
+ Nilay Shroff <nilay@linux.ibm.com>, Christoph Hellwig <hch@lst.de>, 
+ Ming Lei <ming.lei@redhat.com>, linux-block@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796250776; l=6788;
+ i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
+ bh=XTph++v1VZ3U4boAEEHrhJ9b2KAR+25YD16aJ6YlzKA=;
+ b=my3ZHHyP+SrnYCC2CAnWZd/nnZ05LM8Zo6usj+SlXCkmPaJ0S+uKC6oxtv5bYtfAzVlLFsBQF
+ vX658s6LVhIDMhcP9+zj4o8xFsjC6uHbkfDVZkiW2/74wS/8LY+/UtR
+X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
+ pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
+X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
+ auth_id=1647
+X-Original-From: Dickson Wu <dickson.wu@certik.com>
+Reply-To: dickson.wu@certik.com
 
-On 2026-12-03 at 02:34 +1100, "David Hildenbrand (Arm)" <david@kernel.org> wrote...
-> On 12/2/26 05:15, Alistair Popple wrote:
-> > On 2026-11-29 at 21:06 +1100, "David Hildenbrand (Arm)" <david@kernel.org> wrote...
-> >> Device-private page table entries are weird: they are non-present page
-> >> table entries, and the device can write to the memory without the CPU
-> >> noticing or the CPU page tables reflecting it.
-> > 
-> > However the device itself could know.
-> 
-> Right.
-> 
-> > 
-> >> So there is no dirty bit on the PTE we could sync to the folio. And
-> >> usually, nobody cares about the dirty bit for these folios, as these
-> >> folios are not on the LRU. Device-coherent memory has the same problem:
-> >> it is mapped through present PTEs, but the device writes through its own
-> >> page tables and does not set the PTE dirty bit.
-> >>
-> >> There is one problem, though: when we migrate such a clean folio back
-> >> to system RAM, the new folio will be clean, and will be mapped through
-> >> clean PTEs.
-> > 
-> > Unless the driver marks it dirty before finalizing migration. So this could
-> > be part of the driver contract - it has to copy a dirty flag into the folio if
-> > the page might be dirty. Of course no driver I looked at actually does that, so
-> > until such a driver comes along I think this fix is fine.
-> 
-> Yeah. But the question is also what it buys us. ZONE_DEVICE doesn't really need
-> the dirty flag. It's only relevant once we move back to anon memory ... so any
-> such change would need a proper motivation in why we should care.
+From: Bart Van Assche <bvanassche@acm.org>
 
-Agreed. The only case I can think of is if the anon memory still existed in swap
-and subsequently needed to be reclaimed. With this everything ever migrated to
-ZONE_DEVICE would need to get written back. I doubt that's a common or important
-use case though. If it was presumably someone would have noticed this bug sooner :-)
+commit 935a20d1bebf6236076785fac3ff81e3931834e9 upstream.
 
-If we ever support migrating non-anon pages it could become more of an issue,
-but that doesn't seem like something anyone wants either so I don't think we
-should care.
+Freezing the request queue from inside sysfs store callbacks may cause a
+deadlock in combination with the dm-multipath driver and the
+queue_if_no_path option. Additionally, freezing the request queue slows
+down system boot on systems where sysfs attributes are set synchronously.
 
- - Alistair
+Fix this by removing the blk_mq_freeze_queue() / blk_mq_unfreeze_queue()
+calls from the store callbacks that do not strictly need these callbacks.
+Add the __data_racy annotation to request_queue.rq_timeout to suppress
+KCSAN data race reports about the rq_timeout reads.
 
-> Thanks a lot for the review!
-> 
-> -- 
-> Cheers,
-> 
-> David
+This patch may cause a small delay in applying the new settings.
+
+For all the attributes affected by this patch, I/O will complete
+correctly whether the old or the new value of the attribute is used.
+
+This patch affects the following sysfs attributes:
+* io_poll_delay
+* io_timeout
+* nomerges
+* read_ahead_kb
+* rq_affinity
+
+Here is an example of a deadlock triggered by running test srp/002
+if this patch is not applied:
+
+task:multipathd
+Call Trace:
+ <TASK>
+ __schedule+0x8c1/0x1bf0
+ schedule+0xdd/0x270
+ schedule_preempt_disabled+0x1c/0x30
+ __mutex_lock+0xb89/0x1650
+ mutex_lock_nested+0x1f/0x30
+ dm_table_set_restrictions+0x823/0xdf0
+ __bind+0x166/0x590
+ dm_swap_table+0x2a7/0x490
+ do_resume+0x1b1/0x610
+ dev_suspend+0x55/0x1a0
+ ctl_ioctl+0x3a5/0x7e0
+ dm_ctl_ioctl+0x12/0x20
+ __x64_sys_ioctl+0x127/0x1a0
+ x64_sys_call+0xe2b/0x17d0
+ do_syscall_64+0x96/0x3a0
+ entry_SYSCALL_64_after_hwframe+0x4b/0x53
+ </TASK>
+task:(udev-worker)
+Call Trace:
+ <TASK>
+ __schedule+0x8c1/0x1bf0
+ schedule+0xdd/0x270
+ blk_mq_freeze_queue_wait+0xf2/0x140
+ blk_mq_freeze_queue_nomemsave+0x23/0x30
+ queue_ra_store+0x14e/0x290
+ queue_attr_store+0x23e/0x2c0
+ sysfs_kf_write+0xde/0x140
+ kernfs_fop_write_iter+0x3b2/0x630
+ vfs_write+0x4fd/0x1390
+ ksys_write+0xfd/0x230
+ __x64_sys_write+0x76/0xc0
+ x64_sys_call+0x276/0x17d0
+ do_syscall_64+0x96/0x3a0
+ entry_SYSCALL_64_after_hwframe+0x4b/0x53
+ </TASK>
+
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: Ming Lei <ming.lei@redhat.com>
+Cc: Nilay Shroff <nilay@linux.ibm.com>
+Cc: Martin Wilck <mwilck@suse.com>
+Cc: Benjamin Marzinski <bmarzins@redhat.com>
+Cc: stable@vger.kernel.org
+Fixes: af2814149883 ("block: freeze the queue in queue_attr_store")
+Signed-off-by: Bart Van Assche <bvanassche@acm.org>
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ adapted: skip store freeze, omit 5e40f4452dc9 lock, fold d23977fee1ee ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+---
+Changes in v3:
+ - Drop q->limits_lock from queue_ra_store() per Sasha Levin's review.
+   6.12 has no sysfs_lock -> limits_lock order. The stable backport
+   of mainline commit c99f66e4084a is 1645cd7fd42c.
+   Omit the lock inherited from 5e40f4452dc9 ("block: protect
+   read_ahead_kb using q->limits_lock") and retain the timeout accesses
+   from d23977fee1ee ("block: remove q->sysfs_lock for attributes which
+   don't need it").
+
+Changes in v2:
+ - Rebased onto the current 6.12 stable queue per Sasha Levin's
+   request: the queue_io_timeout_show() hunk now sits on top of the
+   queued sysfs_emit() conversion and only adds READ_ONCE().
+
+Tested on the mirrored 6.12.119 tip with the 807 released 6.12.120
+patches and all 527 patches in the December 2 6.12 queue. The patch
+applies with git am --no-3way. The base and patched allmodconfig W=1
+builds of blk-sysfs.o and blk-settings.o reported zero diagnostics.
+The patched kernel booted under KVM with lockdep enabled and passed
+24 sysfs checks during NVMe I/O, including io_timeout, nomerges,
+rq_affinity and read_ahead_kb. SCSI disk removal and rediscovery
+passed during read_ahead_kb writes with no lockdep reports.
+
+The backport and the test runs were prepared with AI coding tools
+(OpenAI Codex agents, with review by Claude). I went over the result
+before signing off.
+---
+ block/blk-settings.c   |  2 +-
+ block/blk-sysfs.c      | 19 +++++++++++++++++--
+ include/linux/blkdev.h |  2 +-
+ 3 files changed, 19 insertions(+), 4 deletions(-)
+
+diff --git a/block/blk-settings.c b/block/blk-settings.c
+index d72a283401c3..1a173d443750 100644
+--- a/block/blk-settings.c
++++ b/block/blk-settings.c
+@@ -21,7 +21,7 @@
+ 
+ void blk_queue_rq_timeout(struct request_queue *q, unsigned int timeout)
+ {
+-	q->rq_timeout = timeout;
++	WRITE_ONCE(q->rq_timeout, timeout);
+ }
+ EXPORT_SYMBOL_GPL(blk_queue_rq_timeout);
+ 
+diff --git a/block/blk-sysfs.c b/block/blk-sysfs.c
+index f21de1898ff1..55eff38c19c0 100644
+--- a/block/blk-sysfs.c
++++ b/block/blk-sysfs.c
+@@ -92,7 +92,11 @@ queue_ra_store(struct gendisk *disk, const char *page, size_t count)
+ 	ret = queue_var_store(&ra_kb, page, count);
+ 	if (ret < 0)
+ 		return ret;
+-	disk->bdi->ra_pages = ra_kb >> (PAGE_SHIFT - 10);
++	/*
++	 * bdi->ra_pages reads are not serialized against bdi->ra_pages writes.
++	 * Use WRITE_ONCE() to write bdi->ra_pages once.
++	 */
++	WRITE_ONCE(disk->bdi->ra_pages, ra_kb >> (PAGE_SHIFT - 10));
+ 	return ret;
+ }
+ 
+@@ -342,7 +346,8 @@ static ssize_t queue_poll_store(struct gendisk *disk, const char *page,
+ 
+ static ssize_t queue_io_timeout_show(struct gendisk *disk, char *page)
+ {
+-	return sysfs_emit(page, "%u\n", jiffies_to_msecs(disk->queue->rq_timeout));
++	return sysfs_emit(page, "%u\n",
++			jiffies_to_msecs(READ_ONCE(disk->queue->rq_timeout)));
+ }
+ 
+ static ssize_t queue_io_timeout_store(struct gendisk *disk, const char *page,
+@@ -701,11 +706,21 @@ queue_attr_store(struct kobject *kobj, struct attribute *attr,
+ 	}
+ 
+ 	mutex_lock(&q->sysfs_lock);
++	if (entry == &queue_ra_entry || entry == &queue_nomerges_entry ||
++	    entry == &queue_rq_affinity_entry || entry == &queue_poll_entry ||
++	    entry == &queue_poll_delay_entry || entry == &queue_io_timeout_entry) {
++		noio_flag = memalloc_noio_save();
++		res = entry->store(disk, page, length);
++		memalloc_noio_restore(noio_flag);
++		goto unlock;
++	}
++
+ 	blk_mq_freeze_queue(q);
+ 	noio_flag = memalloc_noio_save();
+ 	res = entry->store(disk, page, length);
+ 	memalloc_noio_restore(noio_flag);
+ 	blk_mq_unfreeze_queue(q);
++unlock:
+ 	mutex_unlock(&q->sysfs_lock);
+ 	return res;
+ }
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index 33f5b16c0fd9..eb60179e3b36 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
+@@ -460,7 +460,7 @@ struct request_queue {
+ 	 */
+ 	unsigned long		queue_flags;
+ 
+-	unsigned int		rq_timeout;
++	unsigned int __data_racy rq_timeout;
+ 
+ 	unsigned int		queue_depth;
+ 
+
+---
+base-commit: 11e8de895f1ebb9bd42824b16be17271cbafa0b5
+change-id: 20261202-blk-612v3-82641df9f9ad
+
+Best regards,
+--  
+Dickson Wu <dickson.wu@certik.com>
+
+
