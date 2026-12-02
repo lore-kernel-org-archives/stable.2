@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209399;
-	b=KdF1E68zJhHCTiW6xoHB5IA+1xVMhDSb39UT0eBE6bTE+KdSJSu5FxfWiqeOAubCM/6f
-	 6gkJl33q+g1vwTkzn4AycGXxY/bQFO9vVMjN5HsMhyJExNYNwibmDa3fIE0UFsSoqBFz7
-	 cOLCLRy1WxcBbPjD7XbYjy3cnBWtLihfaXRufpLVm6yBwIMvqQBb3KPHNEB755ohrxHz5
-	 XV5m1kM8qfEB+/KXO9ORtJHGKO2LQFgbVM82LLd4VIAYCmrYqHJzA9PTMPMQyEAL8EsPF
-	 2wf1mWseuIgs7W9Fv0+oQMjQBw10YmjVi02YyJZbHrE6V9k0jflb209i7t4yOVqynHQ==
+	t=1796209443;
+	b=hnARYHd24IspT7iniQqqMHqW4L0l52Raji8hj8KX8jI96XfYapesIy1GYaXVY/NpK7xW
+	 UXnobDmHLlWPwh/wVfvtHKY39rn6S7ATP0peJgM7IXCldX7IrELK9ZOmc9RkaWInUutGE
+	 sI9kVPp+xWa0A8pxZCkqXc17aZhjdNfIjrkbPzHe5EQ3BNSNgA2XJypwxSJCbXzxtktMY
+	 xs+kItnMC2TJbTpJtbcrMH8KAkBsrdQt8ewt0TwMX/4HS84BR5RQxz4msktzGhezQCbn6
+	 8geYlfweAhbk3TSr+ULadrgUyiioYCUJx6uAm/YDURdUd/FeQPJJSovaoRSNdhvg0gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209399;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209443;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=LwKOHEkiKeGRIQHpSd8T3f8dx4P+yVhldxbNTMbKKLk=;
-	b=f+HzA3zV9mng3kOzonGZShYWyMbqAE+2VUwv6TboUfUBMYcBioYPConCMEXH8XLTUw+H
-	 5ngzvRmL4jHZqqmzY7Pcug1hDW5vbT9wNKryFkl9fnar66OvuvcH5hD9zG0kfTf770gGW
-	 SrTWrS+WPiVETzIwgSV18UCIBuLJPk2VHTtB4lnw2TTu11MyPqSSXsrurgMI4FI/xUL4C
-	 UrkXv9UdZykPRJclYkkuRzP8CBQ4MzQg+dkDinmDam0Ok1Cvikdq8DhNvkpiq7psaOpSu
-	 enEU982u83kFAYxLBQ0UCT7GyOJ1WQYz2gINaDP/Ip+aJsNuGVRaZOEOXe82ZmWlUCA==
+	bh=GLpiY/wQaVVy+FbVhs5GQ/ssVRFnHhrC9K1NDAvyRDI=;
+	b=5XyCoaF0BuXIqlnRYKi2ocm42dIKK5Y5reQunKnZKulf8Bp2/0Ir//1/V1crGT8lip95
+	 8c4y+voODzIDuIIiVEGonxPBHEWZILG71x+83C3OBfuINJ8nbZdsqeLbDZoVsYEKUcKXi
+	 vi6b6r7keGsQjmhv8zbKYEsZvS/4jflA2yVbnD/Qdqxvjl1pJr3OyIdj2cJ5TFSvnOXVI
+	 VXEaSz2tyfBJz232ITVJ6dbA551Fa6IssIrNUIeBRSbVIzUGiDpYRXoranaKENW5pBz2d
+	 W796ZdLTs51ftFWVOuH5iRUfdh0p0t3cyA3ndta34msmLXzdbIQpqsTU1+Ud4IGLtFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JKTeuCup;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cyq5xQUO;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86650606A33B;
-	Wed,  2 Dec 2026 11:03:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86650606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59EA3606A33A;
+	Wed,  2 Dec 2026 11:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59EA3606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JKTeuCup
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cyq5xQUO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Lw
-	KOHEkiKeGRIQHpSd8T3f8dx4P+yVhldxbNTMbKKLk=; b=JKTeuCup3oQUJrxWZn
-	ZNg5PkRgiOKUKK4V9xo2ijktuk7G22gmXgg8i1M5FP7SO2XgOr+6LMWQVmpzNYFj
-	wQeKkt3R/kJN6AQFDC9XMX+85pw31S6gYQIGMqFx3kZsoCXshn31DMG1J2Jo17dQ
-	aM0yOtCION2XHv/o2ofMMH9Eo=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=GL
+	piY/wQaVVy+FbVhs5GQ/ssVRFnHhrC9K1NDAvyRDI=; b=cyq5xQUOwuswdmbO5J
+	gqmhoxUzlzJFohEAtX8mn83LTxOqre+kNjpppPaH+bwzrwbKFlVvmELbcnjzOxd2
+	sir0Fk7RLZVU88ktecVREvqpzLD1bvIOVGII7W4LSk/hio+h0d7ZVUtffir5r/47
+	Cd6nBFI4hjxX5FL417AFJ7IHA=
 Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wCH_qHa+g9rbdpLLg--.41411S2;
-	Wed, 02 Dec 2026 19:02:51 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgCHBI0C+w9rp8XzJQ--.27043S2;
+	Wed, 02 Dec 2026 19:03:30 +0800 (CST)
 From: Ziheng Wei <zihengw03@163.com>
-To: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-Cc: linux1394-devel@lists.sourceforge.net,
+To: Nelson Escobar <neescoba@cisco.com>,
+	Satish Kharat <satishkh@cisco.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] firewire: core: defer old_rom assignment until kmemdup() succeeds
-Date: Wed,  2 Dec 2026 19:02:50 +0800
-Message-ID: <20261202110250.1641372-1-zihengw03@163.com>
+Subject: [PATCH] RDMA/usnic: drop redundant kobject_get() in usnic_ib_sysfs_register_usdev()
+Date: Wed,  2 Dec 2026 19:03:28 +0800
+Message-ID: <20261202110328.1641413-1-zihengw03@163.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -61,50 +64,52 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCH_qHa+g9rbdpLLg--.41411S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZrW3JF4xuF4kuFy5Zw1DJrb_yoW8WF13pr
-	WUtFyxZa4UKayrGa1Duayrury5ZwnFyayS9rZ7J3ZIk3W3C34FkryFgry2qwn0qr93tF45
-	JrZxKr1vgryqyr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jp5l8UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RuT42sP+tsYqAAA3z
+X-CM-TRANSID:PygvCgCHBI0C+w9rp8XzJQ--.27043S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uw4kGFy8CFWDXrW7uryrtFb_yoW8Cr1kpF
+	W8GFWjvFWDGr4jqw4kAa4j9a4j93Z7A34Dua909a4xuw4jqrWUXrnYvr93KFWqqF93Aw47
+	XF1UtFn09ryfWF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jm4E_UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gKd7WsP+wIVrQAA35
 
-In read_config_rom(), old_rom is declared with __free(kfree) and assigned
-device->config_rom before calling kmemdup(). If kmemdup() fails and returns
--ENOMEM during fw_device_refresh(), the cleanup handler frees old_rom while
-device->config_rom still points to the freed buffer. Subsequent config ROM
-reads (via sysfs or refresh retry) then hit a use-after-free, and
-fw_device_release() double-frees device->config_rom.
+usnic_ib_sysfs_register_usdev() takes an explicit reference on
+&us_ibdev->ib_dev.dev.kobj before calling kobject_create_and_add("qpn",
+&us_ibdev->ib_dev.dev.kobj). However, kobject_create_and_add() already
+takes a reference on the parent kobject (and releases it when qpn_kobj is
+cleaned up), while usnic_ib_sysfs_unregister_usdev() only calls
+kobject_put(us_ibdev->qpn_kobj). The extra reference on
+&us_ibdev->ib_dev.dev.kobj is therefore leaked on every successful
+registration, preventing ib_dev release on unregister.
 
-Defer the assignment of old_rom until after kmemdup() succeeds, inside the
-fw_device_rwsem write lock where device->config_rom is replaced.
+Remove the redundant kobject_get() and its error-path kobject_put().
 
 Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-Fixes: b330f98ff238 ("firewire: core: use cleanup function to release cached configuration ROM")
+Fixes: e3cf00d0a87f ("IB/usnic: Add Cisco VIC low-level hardware driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/firewire/core-device.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/infiniband/hw/usnic/usnic_ib_sysfs.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/drivers/firewire/core-device.c b/drivers/firewire/core-device.c
-index a68100d3d..130c15b07 100644
---- a/drivers/firewire/core-device.c
-+++ b/drivers/firewire/core-device.c
-@@ -797,12 +797,12 @@ static int read_config_rom(struct fw_device *device, int generation)
- 
- 	device->max_speed = speed;
- 
--	old_rom = device->config_rom;
- 	new_rom = kmemdup(rom, length * 4, GFP_KERNEL);
- 	if (new_rom == NULL)
+diff --git a/drivers/infiniband/hw/usnic/usnic_ib_sysfs.c b/drivers/infiniband/hw/usnic/usnic_ib_sysfs.c
+index fdb63a8fb..3f3326444 100644
+--- a/drivers/infiniband/hw/usnic/usnic_ib_sysfs.c
++++ b/drivers/infiniband/hw/usnic/usnic_ib_sysfs.c
+@@ -252,13 +252,10 @@ static struct kobj_type usnic_ib_qpn_type = {
+ int usnic_ib_sysfs_register_usdev(struct usnic_ib_dev *us_ibdev)
+ {
+ 	/* create kernel object for looking at individual QPs */
+-	kobject_get(&us_ibdev->ib_dev.dev.kobj);
+ 	us_ibdev->qpn_kobj = kobject_create_and_add("qpn",
+ 			&us_ibdev->ib_dev.dev.kobj);
+-	if (us_ibdev->qpn_kobj == NULL) {
+-		kobject_put(&us_ibdev->ib_dev.dev.kobj);
++	if (!us_ibdev->qpn_kobj)
  		return -ENOMEM;
+-	}
  
- 	scoped_guard(rwsem_write, &fw_device_rwsem) {
-+		old_rom = device->config_rom;
- 		device->config_rom = new_rom;
- 		device->config_rom_length = length;
- 	}
+ 	return 0;
+ }
 
 base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
