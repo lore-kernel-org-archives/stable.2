@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196292;
-	b=uescFdSj2n/wX/j2z4gfXXdmb7584BDWNsg7MXzFCWt6bVZN4yL//v+q7LtJSvn+f54Z
-	 iNrz1i3nnecyqGOOJ4JTmuLH1LstBYt+XJQrA5KThvL83WQV3fIKeaRQk4pXC6TTALgIl
-	 6fUUImCEH6SX/NhgFzT36K+fwB0s6DnMavC8CvvdEsPfSfxHJPkBUlmCjFGu8cmIGqH52
-	 n2+xY6EJRlJFXfLg8d3XW9ZdGBvRnlMyYh/x61QNTN2q6/E5th0puYaJLomansVg32cQL
-	 mF5YIsHP9eaN5xgEGc8DvK7uBLzwAEGYB5Stm4rdH7u8jcRwxY6qIOjfpH0SXIS7V/w==
+	t=1796196441;
+	b=My3WOR3OzL+7g1YmuwjWvBhJag67lCVsoboMWqDeTCE5HMwYV6jHSYDT25snfhYFknKc
+	 bOOFBwPajLqq5QMkSiKDhhwVsgHTX16G+cg+h4wvbrIp6Z1g65F3dQtm1JfEzt2xIZ66j
+	 LwPOZuOb/n8RnyjqEp11x0cvOtrgio3FoHnjALalX8fgG1jxDG4kTm+KYy6PCHYZkORlO
+	 IoqXr1h4ZU9SGaYJ+apIJrHUlz25bru6EWU4ABOwsxLzQaW3ayy0qCf2B5F0ewJID4/3C
+	 abNwKggzuJ7lhKlxsXcOTVypKPVu+eSQEL6r99KDavi8140Fsc6I7c0/pOFOQcNbw/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196441;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XlM3yYUEGkgzIdcvRCkjsu8EAe1ks6nIspB62+s7HL0=;
-	b=fYhwkoXDQcTMIpdKR6qEypKLvHOCTNnYNHBbVpOF87WqBV/dR4a4yVavbJ+TabiWi6Ih
-	 o6nsjbcNWzFEyqdkl4bD8rJjjd8XtKHWaDe7Klpg9PdzKwwAmOXT/4kC9xZtBGJEGbaAG
-	 r9tpOhUPXObPOv+JV3nBl4ee55mIhuEcTLV99i2HnryDlETMa6/UuJJeAZNPhV8TVHM3k
-	 QPjY6JCsubD4fkGdlSIWabgziGdiHyGb7n49dECPRudT6mVixIRXaWsEGEzIHZwaIq0zL
-	 5+T/wjKX9ssVr0tbLRVBjArj0zkBHvmCy1YOD7fQD/Y20GAwzd0sARgF2Zxfl/YIZjg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JFJwC33DnUftZCD5uYkhHWvxday9kwH0VrJR9/khEM8=;
+	b=YzSXuFwROs/v8arTr6FC0cJ5v/tc/CBGKt7+qm+nV+g3d5TWkbF4LlNW71QdHk7U+5gp
+	 pyLtibOpfz2e6W0r+1ozjjzYTX86qsRNnW2ZIIfp6Pce8gXKDmDhS0ln7VOWUm2KoLGp4
+	 LlzGIOu02J7/DZcSsk5A1kbbuzx6/jGYqwo1I7I5Esggo4HkSvsFUOQ+jcH62KdsIo4aB
+	 2X6lMfd2XZHa7d+R3wQMt0rLPIbarZK15KhKWnPi+HPfoTWqzIaeKUFO/iU0mNV3VbiJ5
+	 9abfC+o5sgn/yM3VoUC409L4AKtvWNIPd3fvy8op3XjSD5ZVoiRFGXiR1wUuZvYSJ5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZmwwtN5;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zOszOoJF;
+	arc=none smtp.remote-ip=209.85.210.42
+Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86B0606A325
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 07:24:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B86B0606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9707F606A323
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 07:27:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9707F606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZmwwtN5
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8a594d313a3so8236514b3a.1
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 23:24:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zOszOoJF
+Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-862a19300b7so4175712a34.2
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 23:27:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796196291; x=1796801091; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XlM3yYUEGkgzIdcvRCkjsu8EAe1ks6nIspB62+s7HL0=;
-        b=QZmwwtN5oYMEb7gLjoY57UAyF0eL7jXuMvG2zUURhTgPWtdU6fprDrrZrj4pRv04EE
-         Mm/OrKxNsNNWlpjIykqPshQ/mOHP0mXmndM6QQp6N5W1znw7deoX8gAkXnNZVNcVtKMQ
-         ER0CtUmaIZA6A3iC7UYwZ3Eb010jUFHQ3vVA8c3L2D9bPdT7vCn1WQhXZpCMPdICtLs9
-         3VtvAoCQxcW4kTAe5hU6sGkhNN6b7EUFtGzyNWsNuhlNemWpi//YSMbtEkG6GvJIfxex
-         JmuRDTh5c2eCWhppKChrWKcWcY5chUT9ewtRD4bAwH1NpIM+TM7ZuJnERki8cyo4K96m
-         FqsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796196291; x=1796801091;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796196439; x=1796801239; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XlM3yYUEGkgzIdcvRCkjsu8EAe1ks6nIspB62+s7HL0=;
-        b=g25SmhbaVW/uE6AochbI3Fe4X3WoVu7doTkoOcAOpvgB4bopUUg1O+zU5mpQbKmM5C
-         hvvJpaR3JxkEsaHG2CmgnSeylVbOYkxIEEKNWf0bw+iihhX2/xEJahQ/OtbPAFGkDCF6
-         5wFV9PRytAprcG5E13sA03Eyji3wThNrSVLYW8Rz2ARozbcM3x85vH3z+rS6CHZS4myv
-         XRkdITQI3rtFWRhQABHSIpNXnv/+aeK0VXN8FXhpt/Fs0hmIYXdx/HWSUk2N4E29GwXv
-         OWOvUJME9oFtBWEYJfNFiKgg2RcAr9bC2qhf3ht/CoVskTAojCcVyQsh38Meto0UDi/8
-         KA7A==
-X-Forwarded-Encrypted: i=1; AL+hErFMUoDGpKQ7YB71X8Bj6phZZa5N/StWijTxmZXyfzc1NVlHOdApu7TSPzGckW3MzF5LjgvRYK0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/EOKOO08wN8QD8j/OJDk5ga5CVXpJJYZ62MQL0LDNBj0Pub3wh
-	xN1yizOUyBqIBXQiAmevZGOHtK9tSMFYTs/4LU1NBgsdq50xfgfhqjaK
-X-Gm-Gg: AZFdTZdgvChPtQGzz5XomCEFRxV9GhX3NpVBCbD6dEZZ/q2JNbJq+EkPziVFgLLv7ke
-	J4ymGaegWg+QdXWXULug9gVEWKHjMaMCcNjCOcni8nm42kauFXHBRnfuOCsqPxD/XlRKHQtCVCA
-	1DQQv8+8gZohb+lhsT1WXj/nHkzcsq4iRNnQzFjZqZ3m78R08STsJaeO1puRCzKIhxownQk7mmh
-	532POMzOvi0edG9gRdTxbrslext42JnmdUXU0tK7Za1jQG7Kb0R3QeotE6nEkRB3YcvZo1Xezfa
-	Zw9YBJk2EXixJOS1SfwdyDjlF/wi14ofmazTVOFEeJpXSZbjjWjCIM8kkE1fFQe0v4ULNSWZ8SB
-	N1BWH+hSHnTrmQFigXNfXLtm5rM3A+zvdniIQgrtIWuzFUdH+VjbhGvV+JC/Au6JWiOjuTe4A80
-	ylQnzjDFSDeo02XIdFLLnI6j2A8gqvJsU8mSpRYdon/MzVc2L/+cAuKn3l+Hl1c0iWKICqeQ+38
-	WnrUIs4c5fjuc++C8m6LLCc5ZvtZrEYXI+IwPBLds4FdeZ+NxXkOT6TrdaU3I2rrQTsi7t9waMW
-	O150nqmDwH3iTpjJGhtg62ezT4yiTCOy+71VID91XZbvfCi/zdqFmCeNigvVbcs8nFY=
-X-Received: by 2002:a05:6a00:a01:b0:886:ac28:3bd0 with SMTP id d2e1a72fcca58-8c87ce3298bmr38220244b3a.40.1796196290873;
-        Tue, 01 Dec 2026 23:24:50 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c8707792e8sm21706602b3a.7.2026.12.01.23.24.48
+        bh=JFJwC33DnUftZCD5uYkhHWvxday9kwH0VrJR9/khEM8=;
+        b=zOszOoJFamRfuIPabDN1snkyeuP5TlgrRKbNyJ9BUfVJ3yfCeDynnRbC1kLiuVD/No
+         p8GXNh322KKSt9+fAL9Ie4LVQzYZpliZMAMcMj8w9qY8qvQLj8RELszEOPEAVMx7jeaY
+         K28NWL7Pl1vki9FRiB72Kt6gUBhmySP8M4cTULfw905Qjtbcni134B5UymfstQrTXe5k
+         Wrg+kLkLkMOxxvj4TZEFmtd8A5Ls/RHZUYkTJWftSyJ2+pFmBQ0fZ+p+HhpHcQ3VDF9S
+         tpcA46Scs0h8oBFL2NUZzt9xWd3ieXfI26rgiBs4zgjPNRytLGthWguA0rVZy3G0shVM
+         zKkA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796196439; x=1796801239;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JFJwC33DnUftZCD5uYkhHWvxday9kwH0VrJR9/khEM8=;
+        b=Ag3EXSkdJUafLtmRI3B4mLAD40hCTmfppgz4niUk1Z0PFvwZ55GT6g+zsJOXfP/sIh
+         7BTqF7YBqGF1YmeU6GxXijMlwF8Z38p4EMbYyg4WrggJMRcYlDC8Es4jcn2G0L90mm0h
+         D8W+H9ogcNqaafqVBJWOdlbFm8Eg5/9lGzCtdcJDQZJl4wS+LfF0TEsHlqm26MumDwPM
+         f6OPHzCj2+9kDZUbxkijeNnvh5KCmrDtVaRPLoSU6uLORjOgjlW+J6DNOfi9irP6PZ5g
+         B6S/dJ9wVZrOxxlaXZ0UM0beNsL8fCQ3QOYN+Wqk8NqLSMg4C7uDmrUjlw5+O614LFdT
+         EAWw==
+X-Forwarded-Encrypted: i=1; AL+hErHi06ys+0nFhLUH5QMW2jUVu3UT4oAEQ2l6ZRjvzYu3cNUjDSXDqmMQ8elOW23q7Ox7dstHkGI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z93o2HaPn/lKPT49GJRod19WxDmU6ehr8jH41Qp95hwPANYDk0P
+	ZcF9lT9YFC+nw5XgRIe0zFpsXUMlgiKn3CfCHKbr38Ei0fESzfUuSPyM
+X-Gm-Gg: AZFdTZfFBSEJSqcODZDozkTjwfmjXGKdPIovtac5u4m0QDwhQEURP6/1QT2OndGLA0O
+	AcKMrlAS16DGhWWbA3NCs5z+pIZZBdxDse7W5ZiSUkf8uY6q/123haToEss6wKaRGl2wHytYg2e
+	nlxXwnEF/rz79594A7g4if1habW6dUjL7MIpqJ/fXVwU9yT6xYrKw5AjP6QPwd2TIjJppNMVL+N
+	yDClJPB699ucz/Ls7MJOYTCzpkIK1hTUDDtVp/dcFalv37JfLoji+3YIo36h6xMFuLJ2Nt9jfMw
+	5W0RTx6NX79eT3rWbr4YlupQNMqBz9qvgX6W0whTjjd81xAIdZWfnxuA2DktCc2tcHyAVRcw7uu
+	sgUx8XbPxZMQ/6Af/MrvrPBcnf+uOiL0EkGgC61gkyZZsFkQ7zn3dTrL+9EVKLCRITBdWRwa7NX
+	FJ9VAGoErHhejNQJPkRdBweZvfLKNlTN6rc9Z8vihruDnFCAWcioN0hpfj3LXGRcIVo0OXft3mT
+	A2KROe9mQnF5WXEe+j2VNWgVd5zuNCuEU4rEY8IKG8SC1L8259BPGGB5Cx/hqKgfwSsNRqdWf4n
+	a1/fjlZzOSsaXL9CS1IGWu1ds/AWxaKYwUINUDbAvkAkNoPlJza8c+dUY5Tn0qpcIjMydf2O6IQ
+	N1aL0gg0mRdY7vtUnMUnNbpPN6L2+9/z5ufOcHJxx43Z1uQtyP7EGqxZVpQ==
+X-Received: by 2002:a05:6830:25d1:b0:829:8a9b:de79 with SMTP id 46e09a7af769-863151bb287mr39819556a34.4.1796196439508;
+        Tue, 01 Dec 2026 23:27:19 -0800 (PST)
+Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168bdaf7sm29355597a34.5.2026.12.01.23.27.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:24:50 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	ernest.borowski.git@proton.me,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	zhanxusheng@xiaomi.com,
-	syzbot@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH] ntfs: map a read past the end of the runlist as a hole
-Date: Wed,  2 Dec 2026 15:24:45 +0800
-Message-ID: <20261202072445.1975205-1-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Tue, 01 Dec 2026 23:27:19 -0800 (PST)
+From: Ming Lei <tom.leiming@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	linux-block@vger.kernel.org
+Cc: Ming Lei <tom.leiming@gmail.com>,
+	Caleb Sander Mateos <csander@purestorage.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	stable@vger.kernel.org,
+	Utkarsh Singh <utsingh@redhat.com>
+Subject: [PATCH v3 2/5] ublk: fail READ/WRITE if the result from the server is invalid
+Date: Wed,  2 Dec 2026 01:27:00 -0600
+Message-ID: <20261202072705.1288588-3-tom.leiming@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202072705.1288588-1-tom.leiming@gmail.com>
+References: <20261202072705.1288588-1-tom.leiming@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,68 +105,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+__ublk_complete_rq() passes io->res from the server straight to
+blk_update_request(). If it isn't a multiple of the logical block size,
+the data moves by io->res bytes but the start sector by io->res >> 9,
+so the requeued rest is read or written at the wrong place.
 
-ntfs_read_iomap_begin_non_resident() maps at most the rest of the run
-holding the offset.  At or past the allocated size,
-ntfs_attr_vcn_to_rl() returns the end of the runlist, whose length is 0,
-so the rest of the run comes out negative and is returned as the length
-of the mapping:
+Fail a READ or WRITE with -EIO if io->res isn't a multiple of the
+logical block size or is larger than the request, as is already done
+for a READ that returns 0. Fail a WRITE that returns 0 too, so that it
+can't be requeued forever once a short WRITE is completed by io->res
+again.
 
-  WARNING: fs/iomap/iter.c:39 at iomap_iter
-   iomap_readahead
-   ntfs_readahead
-   read_pages
-   page_cache_ra_unbounded
-   do_page_cache_ra
-   page_cache_ra_order
-   filemap_fault
+The byte count of a READ's data that is copied only in part from the
+server's buffer has the same problem. Fail the READ if that count isn't
+a multiple of the logical block size.
 
-Readahead gets there when the file shrinks after the readahead window
-was sized from i_size.  "ntfs: trim the sizes after a short write"
-makes that easy to hit: a write that runs out of space is rolled back
-to what it wrote while a MAP_POPULATE mmap() of the file faults it in.
-
-Map the range past the end of the runlist as a hole.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Tested-by: syzbot@syzkaller.appspotmail.com
+Fixes: 71f28f3136af ("ublk_drv: add io_uring based userspace block driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+Reviewed-by: Caleb Sander Mateos <csander@purestorage.com>
+Tested-by: Utkarsh Singh <utsingh@redhat.com>
 ---
-Found by syzbot ci on "ntfs: trim the sizes after a short write":
-https://ci.syzbot.org/series/9c5fb049-3646-4d3b-8f57-43553c5c1bb0
+ drivers/block/ublk_drv.c | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-Tested in a VM on ntfs-next 329758f9d73b with the reproducer's image,
-the reproducer's mmap() and write() in a loop of 30 runs: the WARNING
-fires within 12 runs without the patch, in 5 of 5 boots, and not in 4
-boots of 30 runs with it.  The read mapping of 19cc08c1a6a6, the base
-syzbot ci tested, has the same code.  fsx (buffered and O_DIRECT), mmap,
-partial O_DIRECT, insert/collapse range and the short write cases give
-the same results with and without the patch.  No lockdep or KASAN
-reports.
-
- fs/ntfs/iomap.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index ce916707f69b..8124c5f62700 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -248,7 +248,12 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
- 		return -EIO;
- 	}
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 0699f22714fd..1a0cbaf5690a 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -1577,8 +1577,16 @@ static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
+ 	blk_status_t res = BLK_STS_OK;
+ 	bool requeue;
  
--	if (rl_length && length > rl_length - vcn_ofs)
+-	/* failed read IO if nothing is read */
+-	if (!io->res && req_op(req) == REQ_OP_READ)
 +	/*
-+	 * At or past the allocated size, ntfs_attr_vcn_to_rl() returns the
-+	 * end of the runlist and rl_length is not positive: map the rest as a
-+	 * hole.
++	 * The result of READ and WRITE is the number of bytes done. A short
++	 * one has to be whole logical blocks, so that a requeued rest starts
++	 * at the right sector. Fail anything else: more than the request, not
++	 * aligned, or nothing done.
 +	 */
-+	if (rl_length > 0 && length > rl_length - vcn_ofs)
- 		iomap->length = rl_length - vcn_ofs;
- 	else
- 		iomap->length = length;
++	if (unlikely(io->res != blk_rq_bytes(req)) && io->res >= 0 &&
++	    (req_op(req) == REQ_OP_READ || req_op(req) == REQ_OP_WRITE) &&
++	    (!io->res || (unsigned int)io->res > blk_rq_bytes(req) ||
++	     !IS_ALIGNED(io->res, queue_logical_block_size(req->q))))
+ 		io->res = -EIO;
+ 
+ 	if (io->res < 0) {
+@@ -1600,7 +1608,9 @@ static inline void __ublk_complete_rq(struct request *req, struct ublk_io *io,
+ 	 * Re-read simply for this unlikely case.
+ 	 */
+ 	if (unlikely(unmapped_bytes < io->res)) {
+-		if (unlikely(!unmapped_bytes)) {
++		if (unlikely(!unmapped_bytes ||
++			     !IS_ALIGNED(unmapped_bytes,
++					 queue_logical_block_size(req->q)))) {
+ 			res = BLK_STS_IOERR;
+ 			goto exit;
+ 		}
 -- 
-2.43.0
+2.56.1
 
