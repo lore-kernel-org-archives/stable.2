@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219373;
-	b=ECqgzuECDQdpdOJHTsyJB2dyswmohJWuM3YyUBmtIFXJNu2Dehr0U78sXjFCV4sID8EM
-	 BI9Zn7yxGGTCTeMVA1O8fr3fu6V8HobXREOII1WZgu2cJniXBRKNg1tU42qnUy40FzEUx
-	 3LmU8DttFVEs1EDxfhknwBqonX6ltbf1SEWKg563pDBD2y+LmdXBZuhJlZhfhJzTF3gRZ
-	 S+rIQHSl3SajTNGYtLRb9xIQYrYsMwA/er7OoPuximgJo7ZIBAkXKeTFZud76dEZV3nsx
-	 ll2NHYQ1ewvlGAojBrW2Eh9fofPuGo6q13k2EOOcSNvFaBhMIcn5s95RU7L2ZhNAlLA==
+	t=1796219370;
+	b=4nkSy9gA1/grb40rCR371nZ8+m32aoecCl5bT5GyPN7q/e54r0tvdTQzy7LCNMOzWjw3
+	 S1Wm6UdDyCMvONWcsC2Cru1RSDnw2W08yN233bppMS1AhoW58Ds/11xqAN6rjh2kgAdmG
+	 If5Pk2+tmr9liu3Sv+AXZOJ7VVJTooIhWxLc262F89NHALOHzJpxLKvULai3p97mCTVaY
+	 GdZUBoGMN3atmSjtrHx11XX6YYK+b/yJZgb7p1/DZyD4I8TP7zd/1eg4IIZ6tJkI0qXkh
+	 7an9QE8ExgXfRH4RGe+hfFmIp9YKt+8Q9XidgnjRHEVmd/VTZLq6EBGPOpYDZ2UZS1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219370;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=k5oIpbnEgApRpqzYvo6ff4Wo7WYgq0nJmB/qWKYEP44=;
-	b=iXC2E+XBdJlIV1s7doojEqrJpLDG5hGLMjTrvnvgqd36lqt/xC1q+h1MDsD4+yUtLWXc
-	 2bwiqtU/qE7QTwPfRbG3KzHGJBntcTlQBwj+UC/VeE3oSPfsumHH7L1+y/1H9MvsokINj
-	 hrNBrj3TcICLy94fUKEF5SJ3Snv34l8aL01EYGzVDl9/5b7cMv4dt2YmMsu8FmSR5UpbB
-	 Iq+F71SL5l23+fLntTSSYHRPKC/vbw6N9UlNCQ3BO7cf0W9+3jsLiAnesEFAmKXkHEZgv
-	 BDR9RQzU43n5BrAz8kYNIgQdOD849JGMgjmYsA76ZqKD8UBj1My/poJmX73ECdNlZIA==
+	bh=ZaHVOLAHuXqvytrWhBjWiI0ht3HK1acvPyM4/NDi1ak=;
+	b=KZI75dF+vb4okOZAb27HlMlP+nAjznf+us47RgN1fV8VoOJcvkB4cHTx91XmHTFXWKXi
+	 p1/gcMRz4Crrho9vbfJ7cBywFyOQtjMW8QgUKe0csJMgj959mgZ5GN14wPbk4ebDdsERF
+	 ItzZp4s9m3x3olY9EYZIUp34kEjeSABHtgJIpxynRVBn8Qub2Um8XHI5M3OUC4oWdIU6G
+	 R3Hfd0qL60fyvXrwsaH6PRNzhuAGSu6xAtWnB9+Uq5YzR2MpJWg0sJywAUWmeqzx+2ptj
+	 MLa1WE5JrdwCnF49Euy0seZAmEaMRr9hqvz0QkndHgvnphyxea1NA6Aqvr6M9+Aw9HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9vmP0EC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khZePxJD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDF8B606A6B3
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 13:49:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294F7606A325;
+	Wed,  2 Dec 2026 13:49:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b9vmP0EC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3524F1F00A28;
-	Wed,  2 Dec 2026 13:49:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khZePxJD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78751F00896;
+	Wed,  2 Dec 2026 13:49:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219373;
-	bh=k5oIpbnEgApRpqzYvo6ff4Wo7WYgq0nJmB/qWKYEP44=;
+	s=k20260515; t=1796219369;
+	bh=ZaHVOLAHuXqvytrWhBjWiI0ht3HK1acvPyM4/NDi1ak=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b9vmP0ECM9vJo71n4DaeIcKaUrL3XHwC98QocNnh3uB4e5QgTrPvt3DR9gjbS868S
-	 A6L/0l5rsXCQcvc/v81Ala7WdlbJO7/+8M8gBbUw8K4fd17xEzeBrv+iwDEpejpPAL
-	 TqeOqusWcATeJrGrr82IKxMv/IZcsSAdzO3EdCYcspZ1bZGAbxtnYKkYITU8lDopj+
-	 mRy0lk4HyZ5J+vfhvqRKxoeaa4Amm6FWGx+33abtJUZg2weg9XoUsDGAGVbxfYHnW2
-	 DOHVqCUM66Ms1q2wV6PXFnBCtFCd2Cv79kq/gqCGB0QL/BiusnGwg1qH+AFYcBZ93R
-	 HDooCFQVmcQyA==
+	b=khZePxJDOBPbecHSGFveQzD3csbLIQbKbSUU2W9nPJnzFxu7FospxdNaqc5uyT+8I
+	 HrJtXalhYCIB7LE63S7EuoHs3pk8Wmhqt4JeMDTNf9N4Bxu6p90LuSOWCC8bKJ2+RJ
+	 MV94pt3i0lM05x3m1q4XJfRZoBmd1y7Icah9P0irU1pCDjcgp9alTGs9O/OEBNB2f4
+	 X9k+d034+cmtXvGlS5xfMXstvLTCt+qojU+KuEB0H4UUdQvuafB9ybJpi+jCMROEq9
+	 ke7eFcdNAdqESXHoD9Y4DHNUwdMabmWEHjrHHNiLrdcb+FVOh8KB22ZFlVnXFD8oF4
+	 ROYlHsF4vhm+g==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Brajesh Gupta <brajesh.gupta@imgtec.com>,
-	Alessio Belle <alessio.belle@imgtec.com>,
-	Frank Binns <frank.binns@imgtec.com>,
-	Matt Coster <matt.coster@imgtec.com>,
-	dri-devel@lists.freedesktop.org,
-	Jacob George <jacob@by-ai-for-ai.com>,
-	"Claude (AI) for by-ai-for-ai" <claude@by-ai-for-ai.com>
-Subject: Re: [6.18.y] drm/imagination: Set scheduler timeout period higher than Firmware timeout
-Date: Wed,  2 Dec 2026 08:48:40 -0500
-Message-ID: <2026-12-01-1-daily-reply-0027@kernel.org>
+	Andrea Righi <arighi@nvidia.com>,
+	Tejun Heo <tj@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Kuba Piecuch <jpiecuch@google.com>
+Subject: Re: [PATCH 6.18.y] sched_ext: Enable tick for finite slices on nohz_full
+Date: Wed,  2 Dec 2026 08:48:38 -0500
+Message-ID: <2026-12-01-1-daily-reply-0025@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201105557.1adff2f59bf0@by-ai-for-ai.com>
-References: <20261201105557.1adff2f59bf0@by-ai-for-ai.com>
+In-Reply-To: <20261201100626.3602852-1-jpiecuch@google.com>
+References: <20261201100626.3602852-1-jpiecuch@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,12 +65,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Please consider this mainline commit for 6.18.y:
->
->   2224d6642136 ("drm/imagination: Set scheduler timeout period higher than Firmware timeout")
+> [ jpiecuch: Adapted path to kernel/sched/ext.c and moved scx_rq_bypassing()
+>   below the !rq->scx.nr_running check in scx_can_stop_tick(). ]
 
-Queued for 6.18, and for 6.12 as well, which has the same 500 ms
-timeout, thanks.
+Queued for 6.18, thanks.
 
 -- 
 Thanks,
