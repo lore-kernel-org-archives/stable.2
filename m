@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221485;
-	b=4HC9h/7DmCuGNom/jSAsgHtDXcWXyvnFSGgKk4P7po/hOh5mv+wvhenOcMoSnKiKotNQ
-	 1/x0UJ2gTiFcUXkEnHgHaFzTUBvGrPTPYFJxW8nu6E/+ctXokOeiWvc+gQG9HqkNx50vG
-	 uKL1NvqVSjTxZoPSjKXea7ym3rie3uQ7nBClBIJq8r0e2DmxAgiIJ34KjZikq7RFR53dE
-	 kbzk7WIjPR4FP8boz6ZNKdaIjzKSglc678VZQer1DI6H8lqPhG5PT+JR/hLQtBwbVE1cR
-	 6qBn3yVgQRK83dYgipIgWjJQ10oW0w+msTmKk4Fw6inIXUZTPcTMlHuBC9bXra4QjPQ==
+	t=1796221488;
+	b=4F/wMpXJdGXOjl9bBisgrDph77Rcu6meA5wdb+q7TfxeDf8tLRFCtzQSwzv1GxSdwClS
+	 8cQ3zgGtBra9uWQm9fcrhgO0Py7sbD45byTKZwHOekKjhf78ZasVwo7a/NzaUbfqEohWU
+	 IYWGgShCJQHGZzRzBbXh6gsfFHIPYARYYt/nCg19Tzrps5Vqy4EG4xtjAAxk+sTkRYUUL
+	 8/KnylwI4pMk2BdJj3rcrX0Cc0Qvrd2IdmiNrUchCjgbrI3Kd89RMlwxkWPmVFiaolXEy
+	 jW/6eOgM6Vm5yVKF0LYNkXIXuWTn/MB9fR66ya8P9JY9eylRtMKu5pvTw/Ww6Px+HzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221488;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ljCXLad5QKG2mjsg6Kw1NJNuI54HBSEwW9Ktsw/6Ti0=;
-	b=LKl1/IjwsoubYdINNr6SnrviJgFq4XzS9Fxp1pYRHs8Ik7gofZZcTp6M0GIJJGDzbCGc
-	 +ueZ55tQ5eGVdngnuZoqWXV04oejhvczQKf3sS3yXOk8kbzh3IucUIAypeSHHiYgUvA7J
-	 M8N5a08FBHv6k5XJkvEQggbhdINO1obhq+Uu+5XHZjSBJ9GVnqdfQGxcszhXOWu02Foz4
-	 84RSjWc9qFrXmEQJvJ0NMC69dddKKDzxEhvKXSSnVDIWtPSdy6QUkJvWOLYABNokKHUUu
-	 NEgFujfw/Fm08pPpc9hZ3xWYGS5Sszi4e4uRQ+OV6LlP2aHFYzTIX+6syMZQKdHpNNw==
+	bh=GaH+6uQzFwkwMEtdrCsXpOEE28YUVt0KVBFT7dBt26A=;
+	b=ZAZ6Ijq6DDn2fgY9YMIjjocM7H4gvtVpiNOMSW1891Hj2i/oSDJzcVFXtkcHWj5MgFT/
+	 O0ORejoP1D/sjqgYpaO3FvgiK5UwTkeax/O7yEOW/sGp7lDbr6eLpIvp3X2JdGM4eGElb
+	 ujsgyB8Fk6D2nZ6HYqPhQJpo+1oH3dxlJpSJIUaSBPBhe1l/rwstrK9xk4Wx535+0z74d
+	 UtGyl1zaYwBj75iqWGXv1IhuZeludfN4A2vTRiJhgdj1vLS+kAf4mjeqQYxWkCQQWlo6J
+	 Ahe8J6KQP/RHA9Pf72tfXrN9sYeghcYmzwftXUiMfUaiSJvalk7o00kwekFI/nFaziw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aKy9h1wJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qorlMe+b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 168E1606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:24:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA53A606A32D
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:24:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aKy9h1wJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 618001F000C1;
-	Wed,  2 Dec 2026 14:24:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qorlMe+b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45C421F00897;
+	Wed,  2 Dec 2026 14:24:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221484;
-	bh=ljCXLad5QKG2mjsg6Kw1NJNuI54HBSEwW9Ktsw/6Ti0=;
+	s=korg; t=1796221487;
+	bh=GaH+6uQzFwkwMEtdrCsXpOEE28YUVt0KVBFT7dBt26A=;
 	h=Subject:To:Cc:From:Date;
-	b=aKy9h1wJ3XqVx7fWGPqbjmBsxZcH5ZY1dSaHHqTOafjft+Jvg/KPtNyfc8wgf8Bmu
-	 4r3GZNSn+jblCrsjI8gIh+c9+Wafn0MYbiH8cHOaanH9Nz+bEFs3ALiJYJCnsuj4KT
-	 juTX7QNQC0tQMR+Y0sZbpZUQlDdgzZA1DuWNo4QI=
-Subject: FAILED: patch "[PATCH] nvme-tcp: consume TLS records without application data" failed to apply to 6.18-stable tree
+	b=qorlMe+bhK9qG9VXUTE/3QjZ0hmDrr7K8kWVueppteROJJ7f8Vh7ieQCvicm48Vn2
+	 MNqmc4TKyAP8jWqeJYzRY1GRuFhqRFxGBUcocz/htHRCH8HA52+bVxa3t8MnZfJz6w
+	 ONI2SkOp3otUok/SybHNb00embp9zuFCO4WHOv6c=
+Subject: FAILED: patch "[PATCH] nvme-tcp: consume TLS records without application data" failed to apply to 6.12-stable tree
 To: martin.belanger@dell.com,hare@kernel.org,kbusch@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:53:02 +0100
-Message-ID: <2026120202-doorway-voting-def3@gregkh>
+Date: Wed, 02 Dec 2026 14:53:03 +0100
+Message-ID: <2026120203-refined-hungrily-968e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 687e743e4089b2a854982b321cb2d681ae5d6136
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120202-doorway-voting-def3@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120203-refined-hungrily-968e@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
