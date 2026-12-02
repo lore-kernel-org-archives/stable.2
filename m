@@ -1,70 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796190093;
-	b=XwpmB/zeqfBalTQQFFs0njMT5rpADCEQLh170dPzqepEMe+C/eXjl9ccJNYqhGiotR/q
-	 4SXhWDruSdTG3ujPzPh7uPzc2LmhLhj+SZ4IADRdIjMVjjAF+oNRkj9r/+q9EAwkQYEdT
-	 Fd7XtTvCI4pailQqcLBhbguRwCdXg/HFg7D+rZw5CcpFFxYGGIHNQzaazUjjBgzfHByRj
-	 mqVnFE4i+RCrfW4grpAS1m7bS1bHgE9F3xLwoEr4zM2JLW9XBrKgQ94yVhsgQGzN7Tm9q
-	 0to75ogM/R9jrvvgBkTjZJrzUxuBWc+lxTUCqykSh5HuEvSl6D5LC80P8Qy0+KFhM8Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190093;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IdxUNvJHaxxONgg2NUNjJsmcMXuSmHQ8si9BndwKbKk=;
-	b=iObgFYbfe3FExAGV7iso4p9OqcCA48mMgMfVDzXME06dKkR+ZegtMWwslH5s46+JRotj
-	 s0iHWW6xgTHjQFdF7Z66K9Q6w6HYsutcBQn1rZa/BWuOa1ocVrB5IAhIUJveq8JtL/ldq
-	 SWxTNzJi77D07SnKoHF8fo6pKYZf7L9mamGmEjBcqGOWVNSqFsRdzvrW04Ebix6oD/EON
-	 J4H3DyNiBU6qqD8dfp43anXBGVRUVLVy8yyT5zmiv7HiX0/Ti7oERAE0t552wFxhHGyWO
-	 ocDCNY1868A96gBM9kakkds8+lhlL4IkcS1Qik2YkSy8rWMckSts+OK5wR317kvJHEQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796190356;
+	b=O4l68wCYehaykjw7V/HQFG7nnVomcyZDLiuiioaES4QVPYTEKlGk2EEZbtMhH7wVTodO
+	 yG3MtQLcX8+YamYDXC2cWCP1egRvD6N3mze0fGlaTJAuezBtywNSzO5WxllZiSq/uR8qW
+	 id6Mq+3OjplrUQJvesIL762BTSjQ2WxuwPBM+yjrD+h0XsLKMjNzev4YpJF3/DDx8lDRI
+	 AlctDfCXeUgrCjZkW+HSr0NDdryZIIyD2iDZ/1Yxa6kcxvc+LKZk4wkBID/SR3gbkOvlt
+	 LaBKGPbTysaFxjZYSv2sceGyiiFgRRCDaJSpOcOTKbjUM8oebAx5nhNy0PuyFSurpmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190356;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
+	 X-ZohoMailClient;
+	bh=Gwoy+tOK6jZNrjaxIqsZmwIV5695VXPzdi/EX42ACtw=;
+	b=QBqLK4cATStG3GEZB3pY1sldYuP0FCJ+N35hYSlOboJo3lDMuIQae+KGPCVX7ZdP6KeB
+	 eeQ0XB26Enx4Vk//1pyEPEt8LOE34w+l9J3t1tSxI1pVAYwko/dvEafV3z3oYiINiUWMi
+	 pwNAFN1mksTckRo1Dz8/M2AJiApjonM0jsJdukvAI4ShbqgY5Z3EP3AAj1pEVtc0CRwxi
+	 9o+rcz5fIxkvSgicjSRL/46v1V0cptdyt9882wVAnVCVLHuqs0s+Yxft1MOLl9jQQHGNU
+	 SM1UlBlZACeaKd3VIisGUO/E83HUKbY6iOyq1WJG1nbExviW6s6ALb6HJS5nfZOhLuA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=RDerscpP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.12
+Received: from sender5-op-o12.zoho.com (sender5-op-o12.zoho.com [165.173.182.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79306606A6B3;
-	Wed,  2 Dec 2026 05:41:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79306606A6B3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 00cc4620ee1311f19a56ed5b684f684d-20261202
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:47a810bb-925e-4080-8fe0-8d13dafc794d,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:5bb45bf405bf1602ad76e6731375d558,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
-	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 00cc4620ee1311f19a56ed5b684f684d-20261202
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1584428490; Wed, 02 Dec 2026 13:41:21 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com
-Cc: ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v6 6/6] ntfs: read initialized_size under size_lock in the mmap prepare path
-Date: Wed,  2 Dec 2026 13:41:12 +0800
-Message-Id: <20261202054112.1138977-7-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261202054112.1138977-1-zenghongling@kylinos.cn>
-References: <20261202054112.1138977-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB315606A33B;
+	Wed,  2 Dec 2026 05:45:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB315606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=RDerscpP
+ARC-Seal: i=1; a=rsa-sha256; t=1796190348; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=SINe1zWo0PmrNtGDMUZvt25IBtBfKhCw7t9cvQfr9Gk58TSoSpI98c2A6rjI65fz7N+16339zeiE0OLLeb2DQqf6YQvuHqSVfOgFAICZqB6pNGbZA/lcVDXeDdHQkTAb+VGbFbV7XE3UTrttXxnLfhiut1sju1JpaAcCzjcIoz8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796190348; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Gwoy+tOK6jZNrjaxIqsZmwIV5695VXPzdi/EX42ACtw=; 
+	b=S+uoHO6/l1154LUXvn8vr0JUOwetbmVuA9FK7laKn+buonmrvYx8wv9b7dNHd0avnM78sk/QGLmLjp1HDHgucbVgMuBoP+p1pjAgnU8D0JCskmyR5BiHLIIJ66eMKmQZIhB1ywvDaeUt9p07hcoWnWvxf7U5341BJpEpRiDL1QU=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=RDerscpPBrwirK2HvfbPgBGC86zgblCC46BpgzMaZXasbvrlHYxmtuoULiAmUjtW+lsse0MnRIVl+zbkg8yPVRu7i4W0jEg704VK4pFFl7Jmqv5f+ljYrfHUvaJ8NB6MijraCh7EXwU/nqzClzGN/7IcvzTorI+/g1xtbgBx7RE=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=Gwoy+tOK6jZNrjaxIqsZmwIV5695VXPzdi/EX42ACtw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796190345536826.0737380525918;
+	Tue, 1 Dec 2026 21:45:45 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id 97AC4182059; Wed, 02 Dec 2026 03:45:09 +0100 (CET)
+Date: Wed, 2 Dec 2026 03:45:09 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: alex.andries.aa@gmail.com
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, linux-pm@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/3] power: supply: qcom_battmgr: set mAh unit for SM8350
+ and SM8550
+Message-ID: <aw-B3ZCYplTAPd1U@venus>
+References: <20261119-upstream-qcom-battmgr-fixes-v1-v1-0-ca83700c08c1@gmail.com>
+ <20261119-upstream-qcom-battmgr-fixes-v1-v1-1-ca83700c08c1@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,54 +71,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="v5tye7v2awwyal7d"
+Content-Disposition: inline
+In-Reply-To: <20261119-upstream-qcom-battmgr-fixes-v1-v1-1-ca83700c08c1@gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.168.99
+X-ZohoMailClient: External
 
-ntfs_file_mmap_prepare() reads ni->initialized_size without the
-size lock when deciding whether a shared writable mapping needs
-its initialized size extended before the faults start. The field
-is published under size_lock, so the read is a data race on the
-protocol the other readers follow: a stale low value causes a
-redundant call that __ntfs_extend_initialized_size() re-checks
-under the lock, and a stale high value skips the extension and
-leaves it to the write faults.
 
-Take the snapshot under size_lock like the other readers.
+--v5tye7v2awwyal7d
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH 1/3] power: supply: qcom_battmgr: set mAh unit for SM8350
+ and SM8550
+MIME-Version: 1.0
 
-Fixes: 9c87959601e8 ("ntfs: update file operations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
----
- fs/ntfs/file.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Hi,
 
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index f5cad4b043f7..ede31de3cc75 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1232,14 +1232,20 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
- 
- 	if (vma_desc_test_all(desc, VMA_SHARED_BIT, VMA_MAYWRITE_BIT)) {
- 		struct inode *inode = file_inode(file);
-+		struct ntfs_inode *ni = NTFS_I(inode);
- 		loff_t from, to;
-+		loff_t initialized_size;
-+		unsigned long flags;
- 		int err;
- 
- 		from = ((loff_t)desc->pgoff << PAGE_SHIFT);
- 		to = min_t(loff_t, i_size_read(inode),
- 			   from + desc->end - desc->start);
- 
--		if (NTFS_I(inode)->initialized_size < to) {
-+		read_lock_irqsave(&ni->size_lock, flags);
-+		initialized_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
-+		if (initialized_size < to) {
- 			err = ntfs_extend_initialized_size(inode, to, to);
- 			if (err)
- 				return err;
--- 
-2.25.1
+On Thu, Nov 19, 2026 at 12:16:50AM +0100, Alexandru Andrie=C8=99 via B4 Rel=
+ay wrote:
+> From: Alexandru Andrie=C8=99 <alex.andries.aa@gmail.com>
+>=20
+> battmgr->unit is only populated by BATTMGR_BAT_INFO on SC8280XP and
+> X1E80100, remaining QCOM_BATTMGR_UNIT_mWh (0) on SM8350 and SM8550 where
+> firmware reports BATT_CHG_FULL and BATT_CHG_FULL_DESIGN in uAh via
+> BATTMGR_BAT_PROPERTY_GET. Consequently, charge_full and
+> charge_full_design always return -ENODATA, preventing UPower from
+> computing battery energy and health.
+>=20
+> Set battmgr->unit to QCOM_BATTMGR_UNIT_mAh when probing SM8350 and
+> SM8550.
+>=20
+> Tested on a Xiaomi MIX 4 (SM8350): charge_full (4256000) and
+> charge_full_design (4360000) are now reported. SM8550 shares the same
+> property path and was not tested.
 
+I don't really understand your commit message. I *think* you want to
+say:
+
+battmgr->unit is only populated by BATTMGR_BAT_INFO on SC8280XP and
+X1E80100, remaining platforms default to 0 and thus
+QCOM_BATTMGR_UNIT_mWh. Xiaomi MIX 4 (SM8350) returns values in mAh
+and thus doesn't work properly (charge_full and charge_full_design
+are not reported).
+
+You just change the default to uAh API. While this might work for
+your device, it could break other devices using SM8350/SM8550 with
+mWh instead (IDK if that exists). I *guess* there might be some FW
+interface for SM8350/SM8550 similar to the one doing the unit setup
+on SC8280XP. Let's get confirmation from Qcom people how this is
+supposed to work for that generation.
+
+Greetings,
+
+-- Sebastian
+
+> Fixes: 29e8142b5623 ("power: supply: Introduce Qualcomm PMIC GLINK power =
+supply")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Alexandru Andrie=C8=99 <alex.andries.aa@gmail.com>
+> ---
+>  drivers/power/supply/qcom_battmgr.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>=20
+> diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/q=
+com_battmgr.c
+> index 58e238e6fb2a..c07e2db8f242 100644
+> --- a/drivers/power/supply/qcom_battmgr.c
+> +++ b/drivers/power/supply/qcom_battmgr.c
+> @@ -1717,6 +1717,8 @@ static int qcom_battmgr_probe(struct auxiliary_devi=
+ce *adev,
+>  			return dev_err_probe(dev, PTR_ERR(battmgr->wls_psy),
+>  					     "failed to register wireless charing power supply\n");
+>  	} else {
+> +		battmgr->unit =3D QCOM_BATTMGR_UNIT_mAh;
+> +
+>  		if (battmgr->variant =3D=3D QCOM_BATTMGR_SM8550)
+>  			psy_desc =3D &sm8550_bat_psy_desc;
+>  		else
+>=20
+> --=20
+> 2.56.1
+>=20
+>=20
+
+--v5tye7v2awwyal7d
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsPhjEACgkQ2O7X88g7
++ppx7A/+OJ5/hNZgopBc1WTvLkzT/xjudGbZZNe+ASLzdSChB0FuiMSR0pAryccY
+yq62Z2OBbergZM7Xu9yD4Q415xpEowIwCmPQotMSC7VG2hAkH2T1OFFIZwSylq58
+Tx4zTjpLqWbrHlgfuWdYMnSsj/Da6ke+jH7RApIT0DxoOK0FgrklcoknEoEBt8Xj
+sXy6q2+l5WEWsPLy+UVo+HYws72/j3FTqjrLlly9h4/G7EbB3dTU+JcsHhiHrtwP
+hj3ZdTXjVKInky4YSRenF5zyQsqc2y4BFM4brQAN3E2hsYJiQB/3hxpxX5RSmZfw
+68+LTok9JFPom+MrS2kAwdV+w523bDzfNxYfCwp3flhPdpgloeazl/6+pM/P29gw
+XLsUbFjiQXiUlvdztURowmlL6sgwwh9hL/usALN2+oKuSIGZO+uAaaQywM9Wy9X8
+TY4VjmWoLQU3chquQ4YxkwpVqj8Kkbt/BkAgIxDFGyTRAA43dS3Zh5ikbIedDE3Z
+ABDujvBRsr55Me5F26yrvmJTmYe8jbiDpP1PeWxNf4ob2irXLjuCgqJcAEtZzz5N
+AA3VHTEiv3Lg6VnMfDj1MVdvq/iM5KSI0XKXFpNVu7al5f7cObBQF4ImmMZXjS6b
++HIXaGSBybypPfH2zOxVazCDvC95NtzP8RXb+7BVo63l9gEp6Ic=
+=pq+K
+-----END PGP SIGNATURE-----
+
+--v5tye7v2awwyal7d--
