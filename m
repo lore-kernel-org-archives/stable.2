@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179917;
-	b=pFtfAoePc2PQtr5wzqwTlcqjioy4bRWQ/8wzyw7eRkoKvKUkKUVvmD7IjNq435DmG1Zc
-	 JT4C1lSh6SUDsDsYog/jCNgaTWNVkOg6ZMwlI1D7XWBCs7JYjz+w9irpnquejRr88b/VQ
-	 2wUP9FjVU3ktI1PqzsTWYZQKdJOZUh1TD7LhiD9JD8cEfbi/B9HuhmcOWd10zbMggs4se
-	 1t0s/R/Pbu6sPqPTOfKvy6EWSum0ZitzjwR6w2ZqnN2uEPNe6FTAfZKdMqRbYC5gBjhz6
-	 E1FlyAkUBvMEHVJNgPeWuBAHUAGtANXF+BgEzmL/AImMcYEDz78uX8mfn1EqxvR+c7w==
+	t=1796180449;
+	b=HkfsridN6D2EXi4l6KB8yPbcUR1/FfontYvidEinUsFGEzpyjaWo+PMIN+271xMN00nz
+	 YAMRF5Ja+fUjGyhci9YczcdRLMV0kmdgxo8WZdBSC+CPqFRF99k1P1To8agdFLsw/d3g0
+	 8rI0r6VTgjKQ5awUUgDuaV6kPK/oSDP/1tYiLiQ5w/gXEgLpf/5kev0hvnugNPhdWbhAE
+	 fxXWy8oFbp48+1MNrDiTWgTh8Zv3T+zurpK6YTTDrdSXbJETEgpq/0v3+fmrtY5vVlWFR
+	 x28nGhmwDW4TuewngAq7CgIAXquscGazRluFvKb/2RSwOszcAK0MoxLHnTH8fMOU72w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179917;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=3RXDkUqMS2Rn6rg39wpl0jmfxx4CvuVn1QgAoIgCHAQ=;
-	b=guIFM8o5uzUBC5lw19g3teBC3T88K+nwawCTOpeAN4CkW1XrBH6k1IX/QieoqFgT28RJ
-	 i3KiEDitE2+YfSe2fdPG98iakFXMgZeNOjVZI6Idg6k2iaQZ6UosFrfq9O9NiO9T7NOJx
-	 uQVUswLzF2R4KGzrRh+jnN9J70FkKi7zKO2NOE3wMXkAVL6qPB6AFt6ucb6JQxX8oOq+Z
-	 t6SuP07woAn7s1ueR+hZ42+SPMESdvAGdA/BNhX988M1a8tjqQNsgDX5KGLrjrn8AFsdl
-	 NtPdow2M/0vqSR2UYVa/tw9zB3MDJvIQboIhePIucdSBq/KreAEvIwNa5nomMgvWRpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796180449;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=AX3fsHuSZjKv1fDPvtTqJzdW1dAT4KMLVoHaikXC6VA=;
+	b=Q8IZLPkjd0/7FnL3t7qeWkOgfTdBsJw/YaJByE7GJBrKv9dPV6YczDoiluWTD6l+5JlE
+	 3OEusue1rfDvM1n1PQgB+hp8hMIkboFA7T96qFAZYTapwmZokFqQWIsMeGMfha9jebgTs
+	 GaZf3r+CAOMnQSuIJJVZdv3m9Lmx6lyCvzlrWQV4GIwMhGj26d3VTxZLlg2Nb/5PMA0EF
+	 Req3re+6Q4p3YrBEEIG/UM1A23sLjv97eRvw445/3WrUqH9Nj17lcNgUsgdaujnsZQwY1
+	 vEHRZCm2fkfhjuxQxhlKEUjAIx1dM3+weDscV2raNZzLohjHUNx/yTcMDTaJ2WOWgVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3xFeaDEf;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=u4uqQyW6;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OXEp2jlC;
+	arc=none smtp.remote-ip=91.218.175.209
+Received: from mta0.migadu.com (out-209.mta0.migadu.com [91.218.175.209])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C787F606A31A;
-	Wed,  2 Dec 2026 02:51:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C787F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A48B9606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 03:00:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A48B9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=3xFeaDEf;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=u4uqQyW6
-Date: Wed, 02 Dec 2026 02:51:52 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796179914;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3RXDkUqMS2Rn6rg39wpl0jmfxx4CvuVn1QgAoIgCHAQ=;
-	b=3xFeaDEfr9ZqjoRdkGGLHIJbuoY7tIAMsFvrVxFrOy06R4FhdqdgqVZrkfPjDs/JVxfpqE
-	D2SSwJ2A+gwXsKPSujJbjc1TOjBUK9Q4ylO4TppoM8A6J1oAcJXAzYY7dIZRtswRDxAGVF
-	Tmi9JB6cR0XETqi0dNaZMAAClr4ii3VFitpjBSrVFzom4aHgqftcPSFud4pHDSdm9UaCFp
-	P7HI3qANVZDiNmmozxkYyyEDZfS1SXw/uM32j1ruW4oYoXsFs8p9f91NJ5aWEmt1lTXzbX
-	XS2jId9eTj7OS7H5bV06vpXEOaUpKW8lSCbwyJhsaPI5B0sJMpfCmaD+cK8mgw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796179914;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3RXDkUqMS2Rn6rg39wpl0jmfxx4CvuVn1QgAoIgCHAQ=;
-	b=u4uqQyW68ZK6HhY3MM+WEAjdjyhpk4+7tII1OOHYonu1dRBBwBNMdOGwiIZtELAZJLKDr4
-	lQdgxY8W39p42/BQ==
-From: "tip-bot2 for Ashish Kalra" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: x86/urgent] x86/sev: Handle DR7 accesses in the #VC handler
- after GHCB teardown
-Cc: Ashish Kalra <ashish.kalra@amd.com>,
- "Borislav Petkov (AMD)" <bp@alien8.de>, stable@vger.kernel.org,
- x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: =?utf-8?q?=3C4f8dc645aafd49c65dfa5456f097b4d3122862e4=2E1796158?=
- =?utf-8?q?168=2Egit=2Eashish=2Ekalra=40amd=2Ecom=3E?=
-References: =?utf-8?q?=3C4f8dc645aafd49c65dfa5456f097b4d3122862e4=2E17961581?=
- =?utf-8?q?68=2Egit=2Eashish=2Ekalra=40amd=2Ecom=3E?=
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=OXEp2jlC
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=8vUvrypcJTvOuO11ANQrYPTs79r45wV5vFRsavkubh0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796180446; v=1; x=1796785246;
+ b=OXEp2jlCvAAWRNf0GSFpYVnRX1gjxk4k8Ag0pax0WVmMrT5g35x7JuaiTnKDB+ssc/oI01MC
+ dZ1/iUc8XPGxG49NxXAdQFgLnWE6Z3z4EpJkdsT71Rngeor2v4Wps8CJhlhulxTWpexC81W0KzA
+ rlc2WRrpcHgZkI6PdlNSN8JM=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 04c11007b8557aee;
+	Wed, 02 Dec 2026 03:00:25 +0000
+X-Mizu-Trace-ID: 04c11007b8557aee
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -80,145 +57,195 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-ID: <179617991269.1190409.14893577214317178051.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [REGRESSION] 6.18.y: HugeTLB vmemmap restore leaves stale struct
+ pages since v6.18.51
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <67F3ADCC-2F22-4447-9613-470F369B0FA7@linux.dev>
+Date: Wed, 2 Dec 2026 11:00:12 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ stable@vger.kernel.org,
+ regressions@lists.linux.dev,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Sasha Levin <sashal@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Muchun Song <songmuchun@bytedance.com>,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ linux-mm@kvack.org
 Content-Transfer-Encoding: quoted-printable
+Message-Id: <E023D39C-DCE4-4B1A-909F-E41683160918@linux.dev>
+References: <20261201180905.2170289-1-jbaron@akamai.com>
+ <67F3ADCC-2F22-4447-9613-470F369B0FA7@linux.dev>
+To: Jason Baron <jbaron@akamai.com>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-The following commit has been merged into the x86/urgent branch of tip:
 
-Commit-ID:     a7505e93b280feef120376e17e0c7fd2839c2f42
-Gitweb:        https://git.kernel.org/tip/a7505e93b280feef120376e17e0c7fd2839=
-c2f42
-Author:        Ashish Kalra <ashish.kalra@amd.com>
-AuthorDate:    Tue, 01 Dec 2026 21:00:30=20
-Committer:     Borislav Petkov (AMD) <bp@alien8.de>
-CommitterDate: Tue, 01 Dec 2026 18:37:50 -08:00
 
-x86/sev: Handle DR7 accesses in the #VC handler after GHCB teardown
+> On Dec 2, 2026, at 10:21, Muchun Song <muchun.song@linux.dev> wrote:
+>=20
+>=20
+>=20
+>> On Dec 2, 2026, at 02:09, Jason Baron <jbaron@akamai.com> wrote:
+>>=20
+>> Hi,
+>>=20
+>> Freeing a hugetlb page that had its vmemmap optimized (HVO) corrupts
+>> struct pages on stable 6.18.y starting with v6.18.51.  The stale data =
+is
+>> later read as a bogus memcg pointer and the kernel oopses.  v6.18.50 =
+is
+>> fine.  I can reproduce this on a vanilla v6.18.66 build in a VM with =
+the
+>> short program at the end of this mail.
+>>=20
+>> #regzbot introduced: v6.18.50..v6.18.51
+>>=20
+>> Affected
+>> --------
+>> - 6.18.y from v6.18.51 through v6.18.66 (reproduced on v6.18.66; also
+>>  seen on a 6.18.60-based kernel).  v6.18.50 and earlier still have
+>>  reset_struct_pages() and are not affected.
+>> - x86-64 with CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP=3Dy and HVO =
+enabled
+>>  (CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON=3Dy or
+>>  hugetlb_free_vmemmap=3Don).  hugetlb_free_vmemmap=3Doff avoids the =
+problem.
+>> - Trigger: any free of an HVO-optimized hugetlb page to the buddy
+>>  allocator, e.g. shrinking /proc/sys/vm/nr_hugepages, or surplus
+>>  hugetlb pages being released when their users exit.
+>>=20
+>> What goes wrong
+>> ---------------
+>> vmemmap_restore_pte() in mm/hugetlb_vmemmap.c restores the vmemmap =
+pages
+>> that HVO had remapped to one shared read-only page.  In 6.18.y that
+>> shared page is a copy of the head's vmemmap page
+>> (vmemmap_tail =3D vmemmap_head in hugetlb_vmemmap_optimize_folio()), =
+so
+>> entries 0-3 of it hold the head page and the folio's metadata pages.
+>> Entry 1 contains _nr_pages (512 for a 2 MB folio) at offset 0x38, =
+which
+>> overlays memcg_data of an ordinary page.
+>>=20
+>> Up to v6.18.50 the restore did copy_page() followed by
+>> reset_struct_pages(), which turns entries 0-3 of every restored page =
+into
+>> ordinary tail pages.=20
+>>=20
+>> That is correct upstream because 622026e87c40 ("mm/hugetlb: remove =
+fake
+>> head pages") makes the shared tail page a properly initialised tail
+>> template.  That commit, and the rest of that series, is not in =
+6.18.y,
+>> so the shared page here is still the head copy.  Every restored =
+vmemmap
+>> page therefore starts with head metadata: PG_head and a hugetlb
+>> page_type at entry 0, and _nr_pages at +0x38 of entry 1.
+>>=20
+>> Those struct pages go back to the buddy allocator stale.  With page
+>> sanity checks enabled the problem is reported when the hugepage is =
+freed
+>> (splat below).  Without the checks, the next user of a page whose pfn
+>> satisfies pfn % 64 =3D=3D 1 sees memcg_data =3D=3D 0x200, i.e. a page =
+charged to
+>> a memcg at address 0x200, and oopses in the memcg code.
+>>=20
+>> Reproducer
+>> ----------
+>> The program at the end of this mail enables HVO, grows the hugepage =
+pool
+>> and shrinks it back to 0.  Run it as root on a kernel with page =
+checks on
+>> (boot with init_on_free=3D1, or CONFIG_DEBUG_VM=3Dy).  On v6.18.66 it =
+logs
+>> "Bad page state" reports on the first run; it exits 1 when it sees =
+them.
+>>=20
+>> Splat on vanilla v6.18.66 (QEMU VM, init_on_free=3D1, not tainted):
+>>=20
+>> [   51.936217] BUG: Bad page state in process hvo-restore-rep  =
+pfn:381040
+>> [   51.938599] page: refcount:0 mapcount:0 mapping:0000000000000000 =
+index:0x0 pfn:0x381040
+>> [   51.938602] head: order:9 mapcount:0 entire_mapcount:0 =
+nr_pages_mapped:0 pincount:0
+>> [   51.938603] flags: =
+0x17fffe000000040(head|node=3D0|zone=3D2|lastcpupid=3D0x3ffff)
+>> [   51.938607] page_type: f4(hugetlb)
+>> [   51.938609] raw: 017fffe000000040 ffffcdd380bebc98 =
+ffffcdd380bebc98 0000000000000000
+>> [   51.938611] raw: 0000000000000000 0000000000000010 =
+00000000f4000000 0000000000000000
+>> [   51.938612] head: 017fffe000000040 ffffcdd380bebc98 =
+ffffcdd380bebc98 0000000000000000
+>> [   51.938613] head: 0000000000000000 0000000000000010 =
+00000000f4000000 0000000000000000
+>> [   51.938614] head: 017fffe000000009 fffff7664e040001 =
+00000000ffffffff 00000000ffffffff
+>> [   51.938615] head: ffffffffffffffff 0000000000000000 =
+00000000ffffffff 0000000000000200
+>> [   51.938616] page dumped because: corrupted mapping in tail page
+>> [   51.938652] CPU: 21 UID: 0 PID: 3199 Comm: hvo-restore-rep Not =
+tainted 6.18.66 #1 PREEMPT(none)
+>> [   51.938656] Call Trace:
+>> [   51.938669]  <TASK>
+>> [   51.938669]  dump_stack_lvl+0x51/0x70
+>> [   51.938674]  bad_page+0x6c/0x100
+>> [   51.938678]  free_tail_page_prepare+0x65/0x240
+>> [   51.938679]  __free_frozen_pages+0x543/0x6e0
+>> [   51.938682]  update_and_free_pages_bulk+0x1c8/0x240
+>> [   51.938686]  set_max_huge_pages+0x2e3/0x3d0
+>> [   51.938688]  hugetlb_sysctl_handler_common+0xc4/0xf0
+>> [   51.938692]  proc_sys_call_handler+0x183/0x280
+>> [   51.938696]  vfs_write+0x2e1/0x3f0
+>> [   51.938700]  ksys_write+0x52/0xd0
+>> [   51.938702]  do_syscall_64+0x6c/0x1230
+>> [   51.938725] RIP: 0033:0x7fb0d7b14a87
+>>=20
+>> (Module list and remaining frames trimmed.)  The pfn:0x381040 page is
+>> entry 0 of the second vmemmap page of the hugepage and carries the =
+head's
+>> flags and page_type; the 0x200 in the last word of the last "head:" =
+line
+>> is _nr_pages in page 1.
+>>=20
+>> This can lead to an oops later when the pages are allocated. In every
+>> oops the faulting folio was the second struct page (index 1) of
+>> a 64-entry vmemmap page.
+>>=20
+>> Reverting these two commits on v6.18.66 fixes it:
+>>=20
+>>  git revert --no-commit d73f79d1a2c2 daeffb841bb9
+>>=20
+>> daeffb841bb9 mm/hugetlb: refactor code around vmemmap_walk
+>>              (upstream c0b495b91a47) dropped reset_struct_pages(), =
+and
+>> d73f79d1a2c2 mm/hugetlb_vmemmap: fix incorrect vmemmap restore in
+>>              rollback (upstream c7bde43f6daf) then made
+>>              vmemmap_restore_pte() copy_page() whatever page the PTE
+>>              currently maps.
 
-machine_kexec() calls hw_breakpoint_disable(), which writes DR7. On
-SEV-ES/SNP guests that do not have DebugSwap enabled, DR7 accesses are
-intercepted and delivered to the guest as a #VC exception, which is
-normally serviced using a GHCB.
+Of course. I think reworking those two commits is a good option as well.
+I found that daeffb841bb9 was backported because b1b7c045e808 depends on
+it. The fix for b1b7c045e808 should be relatively simple, so it's not
+worth us making such a large change=E2=80=94especially in the case of a =
+single
+patch within a series, which is very prone to problems.
 
-By the time machine_kexec() runs, snp_kexec_finish() (called from
-native_machine_shutdown()) has already converted the per-CPU GHCBs and
-the boot GHCB back to private, set boot_ghcb to NULL and cleared
-sev_cfg.ghcbs_initialized. The DR7 write therefore raises a #VC that
-dereferences a NULL GHCB pointer and kexec fails.
+>>=20
+>> Happy to test patches.
+>=20
+> Hi,
+>=20
+> Does this [1] work?
+>=20
+> [1] =
+https://lore.kernel.org/all/20261130035130.2441486-1-songmuchun@bytedance.=
+com/
 
-Before
+Therefore, I'd rather revert these two commits than merge this fix.
 
-  3645eb7e3915 ("x86/fred: Fix early boot failures on SEV-ES/SNP guests"),
-
-__sev_get_ghcb() returned the per-CPU GHCB in this window. That page had
-already been converted back to private, so the hypervisor could not read
-the request nor write a response, and the guest treated its own stale
-GHCB contents as a successful reply. The DR7 write was silently dropped
-and the kexec only worked by accident. Since that commit, __sev_get_ghcb()
-returns the now NULL boot_ghcb instead.
-
-The GHCB MSR protocol cannot help here: apart from CPUID, it has no
-request that corresponds to an intercepted instruction, so a DR7 access
-cannot be forwarded to the hypervisor without a GHCB.
-
-So, handle the #VC without a GHCB: verify that it is a genuine DR7
-access and complete it locally, returning the reset value for reads and
-dropping writes.
-
-This is safe because, without DebugSwap, the hypervisor only tracks the
-DR7 value and cannot load it into the encrypted VMSA, and the kexec'ed
-kernel writes DR7 again in cpu_init(). Only DR7 accesses are currently
-handled this way; any other #VC in that window terminates the guest with
-a new, specific reason code instead of dereferencing a NULL GHCB.
-
-  [ bp: Massage commit message. ]
-
-Fixes: 3074152e56c9 ("x86/sev: Convert shared memory back to private on kexec=
-")
-Signed-off-by: Ashish Kalra <ashish.kalra@amd.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/4f8dc645aafd49c65dfa5456f097b4d3122862e4.17961=
-58168.git.ashish.kalra@amd.com
----
- arch/x86/coco/sev/vc-handle.c     | 35 ++++++++++++++++++++++++++++++-
- arch/x86/include/asm/sev-common.h |  1 +-
- 2 files changed, 36 insertions(+)
-
-diff --git a/arch/x86/coco/sev/vc-handle.c b/arch/x86/coco/sev/vc-handle.c
-index f25d302..0daba06 100644
---- a/arch/x86/coco/sev/vc-handle.c
-+++ b/arch/x86/coco/sev/vc-handle.c
-@@ -872,6 +872,39 @@ static __always_inline bool vc_from_invalid_context(stru=
-ct pt_regs *regs)
- 	return is_vc2_stack(sp) && !is_vc2_stack(prev_sp);
- }
-=20
-+static bool vc_handle_no_ghcb(struct pt_regs *regs, unsigned long exit_code)
-+{
-+	struct es_em_ctxt ctxt;
-+	long *reg;
-+
-+	/* Without a GHCB, only DR7 accesses are currently handled */
-+	if (exit_code !=3D SVM_EXIT_READ_DR7 && exit_code !=3D SVM_EXIT_WRITE_DR7)
-+		goto fail;
-+
-+	if (sev_status & MSR_AMD64_SNP_DEBUG_SWAP)
-+		goto fail;
-+
-+	if (vc_init_em_ctxt(&ctxt, regs, exit_code) !=3D ES_OK)
-+		goto fail;
-+
-+	if (vc_check_opcode_bytes(&ctxt, exit_code) !=3D ES_OK)
-+		goto fail;
-+
-+	reg =3D vc_insn_get_rm(&ctxt);
-+	if (!reg)
-+		goto fail;
-+
-+	if (exit_code =3D=3D SVM_EXIT_READ_DR7)
-+		*reg =3D DR7_RESET_VALUE;
-+
-+	vc_finish_insn(&ctxt);
-+
-+	return true;
-+
-+fail:
-+	sev_es_terminate(SEV_TERM_SET_LINUX, GHCB_TERM_VC_NO_GHCB);
-+}
-+
- static bool vc_raw_handle_exception(struct pt_regs *regs, unsigned long erro=
-r_code)
- {
- 	struct ghcb_state state;
-@@ -881,6 +914,8 @@ static bool vc_raw_handle_exception(struct pt_regs *regs,=
- unsigned long error_co
- 	bool ret =3D true;
-=20
- 	ghcb =3D __sev_get_ghcb(&state);
-+	if (!ghcb)
-+		return vc_handle_no_ghcb(regs, error_code);
-=20
- 	vc_ghcb_invalidate(ghcb);
- 	result =3D vc_init_em_ctxt(&ctxt, regs, error_code);
-diff --git a/arch/x86/include/asm/sev-common.h b/arch/x86/include/asm/sev-com=
-mon.h
-index 01a6e4d..b0a64a4 100644
---- a/arch/x86/include/asm/sev-common.h
-+++ b/arch/x86/include/asm/sev-common.h
-@@ -209,6 +209,7 @@ struct snp_psc_desc {
- #define GHCB_TERM_SECURE_TSC		10	/* Secure TSC initialization failed */
- #define GHCB_TERM_SVSM_CA_REMAP_FAIL	11	/* SVSM is present but CA could not =
-be remapped */
- #define GHCB_TERM_SAVIC_FAIL		12	/* Secure AVIC-specific failure */
-+#define GHCB_TERM_VC_NO_GHCB		13	/* #VC that can't be handled without a GHCB=
- */
-=20
- #define GHCB_RESP_CODE(v)		((v) & GHCB_MSR_INFO_MASK)
-=20
+>=20
+> Thanks.
