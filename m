@@ -1,62 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242878;
-	b=LYR7sGJ7wr+Ug6T/0lCTCLklPSTDvEYEoqfTVq0yLsFbFkRQj7IIKhynnabwAiwv+H31
-	 qi5qhOpsh/MVI7cAzw1UzDsFD9bPBkJ1p/7vLx7pe59Pp/7dv8QGcKSic9YzEJJM6BoK3
-	 Yi0O9iGAMwjiXrzc5QaRU/eABuDnP1BNB+Y2ssULnmXpGn5uZkwMwngIMf1C3DbfmODrE
-	 dRaxJ3NyDkx1J3ImbTDVXMNFi9cGbijtf9PXG6xG1J4+5IJhoiBnV0GYK6I22OHJ20Go7
-	 tsTZY8IkD2VE5hzlIBfwf6fgPhHG6+atA2Gq+0eWItXF0FAa4w/1vkRDyD7wyQ0nHxQ==
+	t=1796242974;
+	b=BVoszxPBfKg3HOKmbGAmHPhePrur7YtfdYGa+H3YMYz1RdBY3hnHkJzYxKTGjut0ea5W
+	 l03GJz+8rWU4aozqUir48WAt8ILY+yuBSw+cTJZ0ePM2yaMpHhqlTdelv6bU/YTWkIRff
+	 ylg1bp3inISRAFc3GhUG8mfyA4zfyIzk8UpJg9J0aRQWa26hxCVh5hYTsVh7mlFqI8uwi
+	 HVsUt1IIEWsyPTYPVhY1Zxy+CrbxHKqMFzM9FUuED4RRTCRzb79RFYOmHiofAl+EnBWPB
+	 VT7zq9ofbOWeALrRB81i64WAfDDM3LURrEkfps1xVVPbtyt0SNIL9b0SHmNSCseF8Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242974;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=QeoWHI2wJSZdW3GSmHsr+KE5OreXfs4ohnaDNVhXLWY=;
-	b=qi2ltbnQXn1IcIPfjkdY9JSae2Y0TDLEWgJvA05E8Io+HKEBneq+yzH0UL9/Oa6zOM0n
-	 J5CWjnJsNKk7gFIm1UeJBKxh3wwu710htg6M5SbGD209yOK2HJJvYWiADKuc0juW/EXP5
-	 wUck8EkdVoUhvn9U95Eh++QPaVgyRpMkQ/AC78udtJbANWNc2mB99BSCNqyls5zvcRAo3
-	 UzRbxVSr9K2hZmPibX1q2KRWMtkly/KLk6TlQMQ19sNqysWhcUE5t7+wrdcjKxXdfsrH+
-	 jxypDUhWdlPzdIUPtlpiwXCBQgc/XPKv1WKE5kVH9NfykVSI7whBQIej1NJiElWidlg==
+	bh=+zbimnO3D87rQxd+mOheuM6dM1BMTpSi8nCcEmiq4aw=;
+	b=p1jF2rf06QepxBNjOCSK45or1krdK1aETLXoHz93ejmoySolweVAsaCCvxWy4VF7KVjB
+	 QbcVisN8YwFvZckUvmeOEELIRIN3DmX0U5z2smvwqzl/+RdS+Fe+I4fR5Qd1FyjfCvUZ8
+	 kC4aiZqgUYCzCdtIfw7ozwr8JUp27eHWX5CHUOxf+W/37+bn0fRzXqhlvC09CSPEO2s2Y
+	 uAHElMmBQZlGINejpPIMVPDJkasqBd22s5Ztqf5UX1kk72Fb9p4tmQ3ZclwblK0Ybj0gd
+	 qLBa+t6gBBsXkqcjPaInnf/9+RZwE0MT2/JJ4ywhNe7g/+Wo8aHmOyElzw1t7433ouQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUrUQurf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R7HTK/Pq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E08606A336;
-	Wed,  2 Dec 2026 20:21:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8FF5606A32D;
+	Wed,  2 Dec 2026 20:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VUrUQurf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6D1B1F00897;
-	Wed,  2 Dec 2026 20:21:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7HTK/Pq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7EB81F00896;
+	Wed,  2 Dec 2026 20:22:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242878;
-	bh=QeoWHI2wJSZdW3GSmHsr+KE5OreXfs4ohnaDNVhXLWY=;
+	s=k20260515; t=1796242974;
+	bh=+zbimnO3D87rQxd+mOheuM6dM1BMTpSi8nCcEmiq4aw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VUrUQurfCAvpU5I4nQdqZpKJY71yYeOuzwRB+elYdES4DCVVybhxoJ0Fqtzc95+dX
-	 1xVzl+OOwslmz9n//ywds/hHj+u8j16SDHmh+rcgjeNXRSmF9y+APnIuDhE6VmA+l0
-	 mWLMguQgp6zL6HHxymTbBTY9sBNxEvLvvdLA6npbLcYOp7nnkPFEzljQjm9KIy4RnW
-	 H+WxLNtQwDOM+Kb4146kKlE4w8vheRjOpxxKI+ZLE/yauGvJ/aXkUzQhOY+p9LJUYi
-	 ZR/r900rjQ5FAtKakcekujZhApQu2rCR7xryICGYAsypoX3G7hJJY7QlA9ukwjGc4d
-	 vuJUkj3jYMwPw==
+	b=R7HTK/Pq7xa3Vj5sPw25F5ykH4o0jmDf1gipGqQAcKS3thvt3kuMkQU1LpZs1SmDG
+	 0E7wGCA+cgTk6GJ733STfNnzQhyrOb7103fnUZ9AYUG8P0FKXebxUZF9+uHvsU1RXI
+	 ypoq+UHsmtotgu79Dqqojg5ZXxdbXLG0kt0Ez74HanNE97OBNwIGP5XvAkvRsZL2ls
+	 hTD1nUbpcTbUuwiTewhl32mVZx4TB0q6aKI+pUFzO5tweBCzfAAH3okH5mrv3zaMmo
+	 NA8QOhX82WqOoTwVp43mVPK1D05pvgLqeiVlFkwjXpUJ/+eaBI1suSVWJCO+DrTfOR
+	 IQpQuEF8PCEHQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	linux-iio@vger.kernel.org
-Subject: [PATCH v3 1/3] iio: adc: qcom-spmi-adc5-gen3: Free TM auxiliary device wrapper in release callback
-Date: Wed,  2 Dec 2026 20:21:10 +0000
-Message-ID: <f3d2f3071221d2f6f2c36019b8bf5a516af1b2a2.1796242847.git.lee@kernel.org>
+	"Tianping.Fang" <tianping.fang@mediatek.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Eddie Huang <eddie.huang@mediatek.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-rtc@vger.kernel.org,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	Ran Bi <ran.bi@mediatek.com>,
+	Ryan Brue <ryanbrue.dev@gmail.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Yingjoe Chen <yingjoe.chen@mediatek.com>
+Subject: [PATCH v2 02/10] rtc: mt6397: handle non-DT platform device matching in probe
+Date: Wed,  2 Dec 2026 20:22:31 +0000
+Message-ID: <f9beaf6f8001e896baac97978b48dea7017ea8d0.1796242916.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796242847.git.lee@kernel.org>
-References: <cover.1796242847.git.lee@kernel.org>
+In-Reply-To: <cover.1796242916.git.lee@kernel.org>
+References: <cover.1796242916.git.lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,158 +75,87 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-struct tm5_aux_dev_wrapper embeds a reference-counted struct
-auxiliary_device, whose memory must be released from its dev.release
-callback once the final device reference is dropped.
+The parent MediaTek PMIC MFD driver instantiates RTC platform
+subdevices even when the optional RTC child Device Tree node is omitted,
+and devices can also be bound via sysfs driver_override.  In those
+cases, of_device_get_match_data() returns NULL, yet mtk_rtc_probe()
+succeeds with rtc->data left NULL and mtk_rtc_write_trigger()
+subsequently crashes when dereferencing rtc->data->wrtgr.
 
-Allocating the wrapper and its tm_props array with parent-managed
-devm_*() helpers and providing an empty adc5_gen3_aux_device_release()
-causes parent devres teardown to free both allocations immediately when
-the parent unbinds, even if external references to the embedded struct
-device are still held.  It also leaks the OF node reference taken by
-device_set_of_node_from_dev().
+Provide a platform_device_id table covering the MediaTek PMIC RTC cells
+and fall back to platform_get_device_id() when no OF match data is
+present, returning -ENODEV if neither match path provides driver data.
 
-Allocate the wrapper and tm_props array without devm, release them
-together with the OF node reference in adc5_gen3_aux_device_release(),
-and register auxiliary_device_destroy() via devm_add_action_or_reset()
-once the auxiliary device has been added.
-
-Fixes: baff45179e90 ("iio: adc: Add support for QCOM PMIC5 Gen3 ADC")
-Closes: https://sashiko.dev/#/bug/linux-b738d116-f32b-4edf-aa73-77827b79a407
+Fixes: 29ee40091e27 ("rtc: mt6397: Add support for the MediaTek MT6358 RTC")
+Closes: https://sashiko.dev/#/bug/linux-35993d35-d776-4f86-9bd2-42c6ee078f88
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-v2 => v3:
- - Rebase onto fixes-togreg (resolving devm_kzalloc_obj() conversion)
-
 v1 => v2:
- - Include linux/container_of.h (Andy)
- - Move auxiliary_device_init() earlier and drop devm_release_action()
-   unwinding in favour of a single auxiliary_device_destroy() devm
-   action (Jonathan, Andy)
- - Move tm_props allocation out of devm and free it alongside the
-   wrapper and OF node reference in adc5_gen3_aux_device_release()
-   (Jonathan)
+ - No changes
 
-Cc: "Nuno Sá" <nuno.sa@analog.com>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: David Lechner <dlechner@baylibre.com>
-Cc: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Cc: Jonathan Cameron <jic23@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-iio@vger.kernel.org
+Cc: "Tianping.Fang" <tianping.fang@mediatek.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Eddie Huang <eddie.huang@mediatek.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mediatek@lists.infradead.org
+Cc: linux-rtc@vger.kernel.org
+Cc: Matthias Brugger <matthias.bgg@gmail.com>
+Cc: Ran Bi <ran.bi@mediatek.com>
+Cc: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: Sean Wang <sean.wang@mediatek.com>
+Cc: Sebastian Reichel <sre@kernel.org>
+Cc: Yingjoe Chen <yingjoe.chen@mediatek.com>
 
- drivers/iio/adc/qcom-spmi-adc5-gen3.c | 57 +++++++++++++--------------
- 1 file changed, 27 insertions(+), 30 deletions(-)
+ drivers/rtc/rtc-mt6397.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-index 308d431e6217..a9d3f93af6ac 100644
---- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-+++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
-@@ -21,9 +21,11 @@
- #include <linux/kernel.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/property.h>
- #include <linux/regmap.h>
-+#include <linux/slab.h>
- #include <linux/types.h>
- #include <linux/unaligned.h>
+diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
+index d6e156516aa6..248073b22a3e 100644
+--- a/drivers/rtc/rtc-mt6397.c
++++ b/drivers/rtc/rtc-mt6397.c
+@@ -343,6 +343,14 @@ static int mtk_rtc_probe(struct platform_device *pdev)
+ 	rtc->addr_base = res->start;
  
-@@ -597,24 +599,22 @@ static int adc5_get_fw_data(struct adc5_chip *adc)
- 	return 0;
- }
- 
--static void adc5_gen3_uninit_aux(void *data)
-+static void adc5_gen3_aux_device_release(struct device *dev)
- {
--	auxiliary_device_uninit(data);
--}
-+	struct tm5_aux_dev_wrapper *aux_device =
-+		container_of(dev, struct tm5_aux_dev_wrapper, aux_dev.dev);
- 
--static void adc5_gen3_delete_aux(void *data)
--{
--	auxiliary_device_delete(data);
-+	of_node_put(dev->of_node);
-+	kfree(aux_device->tm_props);
-+	kfree(aux_device);
- }
- 
--static void adc5_gen3_aux_device_release(struct device *dev) {}
--
- static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
- {
- 	struct tm5_aux_dev_wrapper *aux_device;
- 	int i, ret, i_tm = 0;
- 
--	aux_device = devm_kzalloc_obj(adc->dev, *aux_device);
-+	aux_device = kzalloc_obj(*aux_device);
- 	if (!aux_device)
- 		return -ENOMEM;
- 
-@@ -623,11 +623,20 @@ static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
- 	aux_device->aux_dev.dev.parent = adc->dev;
- 	aux_device->aux_dev.dev.release = adc5_gen3_aux_device_release;
- 
--	aux_device->tm_props = devm_kzalloc_objs(adc->dev,
--						 *aux_device->tm_props,
--						 adc->n_tm_channels);
--	if (!aux_device->tm_props)
-+	ret = auxiliary_device_init(&aux_device->aux_dev);
-+	if (ret) {
-+		kfree(aux_device);
-+		return ret;
-+	}
+ 	rtc->data = of_device_get_match_data(&pdev->dev);
++	if (!rtc->data) {
++		const struct platform_device_id *id = platform_get_device_id(pdev);
 +
-+	device_set_of_node_from_dev(&aux_device->aux_dev.dev, adc->dev);
++		if (!id)
++			return -ENODEV;
 +
-+	aux_device->tm_props = kzalloc_objs(*aux_device->tm_props,
-+					    adc->n_tm_channels);
-+	if (!aux_device->tm_props) {
-+		auxiliary_device_uninit(&aux_device->aux_dev);
- 		return -ENOMEM;
++		rtc->data = (const struct mtk_rtc_data *)id->driver_data;
 +	}
  
- 	aux_device->dev_data = &adc->dev_data;
+ 	rtc->irq = platform_get_irq(pdev, 0);
+ 	if (rtc->irq < 0)
+@@ -427,6 +435,16 @@ static const struct of_device_id mt6397_rtc_of_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, mt6397_rtc_of_match);
  
-@@ -638,28 +647,16 @@ static int adc5_gen3_add_aux_tm_device(struct adc5_chip *adc, int id)
- 		i_tm++;
- 	}
++static const struct platform_device_id mt6397_rtc_id[] = {
++	{ "mt6323-rtc", (kernel_ulong_t)&mt6397_rtc_data },
++	{ "mt6357-rtc", (kernel_ulong_t)&mt6358_rtc_data },
++	{ "mt6358-rtc", (kernel_ulong_t)&mt6358_rtc_data },
++	{ "mt6359-rtc", (kernel_ulong_t)&mt6358_rtc_data },
++	{ "mt6397-rtc", (kernel_ulong_t)&mt6397_rtc_data },
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, mt6397_rtc_id);
++
+ static struct platform_driver mtk_rtc_driver = {
+ 	.driver = {
+ 		.name = "mt6397-rtc",
+@@ -434,6 +452,7 @@ static struct platform_driver mtk_rtc_driver = {
+ 		.pm = &mt6397_pm_ops,
+ 	},
+ 	.probe	= mtk_rtc_probe,
++	.id_table = mt6397_rtc_id,
+ };
  
--	device_set_of_node_from_dev(&aux_device->aux_dev.dev, adc->dev);
--
- 	aux_device->n_tm_channels = adc->n_tm_channels;
- 
--	ret = auxiliary_device_init(&aux_device->aux_dev);
--	if (ret)
--		return ret;
--
--	ret = devm_add_action_or_reset(adc->dev, adc5_gen3_uninit_aux,
--				       &aux_device->aux_dev);
--	if (ret)
--		return ret;
--
- 	ret = auxiliary_device_add(&aux_device->aux_dev);
--	if (ret)
--		return ret;
--	ret = devm_add_action_or_reset(adc->dev, adc5_gen3_delete_aux,
--				       &aux_device->aux_dev);
--	if (ret)
-+	if (ret) {
-+		auxiliary_device_uninit(&aux_device->aux_dev);
- 		return ret;
-+	}
- 
--	return 0;
-+	return devm_add_action_or_reset(adc->dev, auxiliary_device_destroy,
-+					&aux_device->aux_dev);
- }
- 
- void adc5_gen3_mutex_lock(struct device *dev)
+ module_platform_driver(mtk_rtc_driver);
 -- 
 2.56.1.911.g883d8bcb20-goog
 
