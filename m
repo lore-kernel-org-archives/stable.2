@@ -1,93 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210567;
-	b=Mj0uxplAtD9QKwQu0JLLzV6FXq+cnGtmCMhwgEZ+MeRRzgjOCOo8SFSt14SpFVTFlX+a
-	 2gHlqb6OY4ngYuVPrceo6SQouG1BR3/6MZVkzBAklubghh8WJkGjFz+F9g9UQOXSY2D48
-	 fFxfr2Os/wfr4Iib3OGnh2cA5GlvYgVJ6qaeExPYLiRukcHjjQxlvA3JIi2K+gsAyEYNj
-	 +7RP2jR4ChgvCcAZoPAB6Zppm+SXeeoetRpWhyRzFg86Mtkg0wCxZZNzqJ/+R+kNpkjdo
-	 eNI/0odGmCyA9XZD8vuiCkO9R1AFsohPy0kNttMlQPQ/CC6UAJE6spi0MemRaNmMkSA==
+	t=1796210764;
+	b=CV7B1Kzxvxj8scj6cxC7vtgfCGa5+7idLC3QB3VXlMZvF6AXknl9h6Kko6ZsxKCdEWtJ
+	 CpaPvqHh1dx1pSAvMR4cQCfhWeScv2oN9umrzgTAKj7p8zoIHqNlCp9r/wvNIhHv6HZVo
+	 Oid1nemweNOQ2jTCS29hanZJuEzi4Le7dyINwZQRScngVBxRkIFtImAuExKXCpyYrLY4O
+	 kWJEmzLaAUNSyZbEUs39M6cM8UOeShgpY05SX10+AjyTy7VjWKKF9p51DVwuq5jM2QGQG
+	 zKQaICFEQRWjpsSYUJDGd2sojjCGQVV9IwXGnZuxwBOOPkt+A/Wsl5/S3DfUYP1LItQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210567;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Qp/7AOfsJAUxF9HPk2ibpc3bG8RBjJXXTPHx4m5kNyA=;
-	b=jK06Fn9f5b0BJ3dYlY2eK8GztS70OMJExK6zlJCZ1SE3lpsaOhNovjE2W9oYzBMMso+a
-	 +llpxZdV1sXTskALLvbUuD9gz7dg9HJ0FNCDD6eY0zepRyALOUHyspbnC9N7P2hzgCYDT
-	 ocDVV+U2Mvifv3oscBGm/zCtaLRZkEzEm0jRpzc7f5cPaRK+yugKoiTtEhgswmaYUc4qE
-	 jlUS18u1elVhFkzzNV2UFzMHzuSel/a8zpjFxAf+w0GWAc4RSmhePf2RPiWKgoDgtSamk
-	 b2yV6rFr658Rx4yoVsrRwV08GBTMc7yy8vS01cR4pNAFF9bilbEbiSy3eKGUiAyDKhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210764;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=x4baiFFQZ+PMdJLcB/Dp8uFfMRQCVbl8S2ui6Rs/Kxc=;
+	b=A5S23DasrhIK3XyBPVgM0Phs7PXrk4+HUYL7TK0mRChXToOow7tWLkqBwFOC2I6CNZ7G
+	 O010mAMDjoGfZLeBvJQvsnULdiH/6ehmFkSB944zdqR7mkqMfKIkUAEL+TWABvVQgw3n3
+	 ewFmCRwRgpL6AP/ikOB4BQw0rk/PwxT7jkSzbrjNOpv1wkYyaimFDiWMruHFEGjoABz6i
+	 yb28txlCKZ4HWa1277Mna/EvvVh53Alj1o8hzXg/9VZX5ib2RnL82xDRWR+9Hljk0gEh+
+	 7tjda/iRKmvvsBVv20DJqr0GrRe7+I+nLwO5yuWO6M8dj52PcuLnbogGmpv4Cc0qDbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="v+YoMT/5";
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=q9WlRqZk;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD9FD606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD9FD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA6BB606A322;
+	Wed,  2 Dec 2026 11:26:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA6BB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v+YoMT/5
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso9141598a12.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 03:22:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796210565; x=1796815365; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Qp/7AOfsJAUxF9HPk2ibpc3bG8RBjJXXTPHx4m5kNyA=;
-        b=v+YoMT/58727bahYaMN5IFYtyidslIhFrLpvfOCsxP3cJifqSdlnqiQ+HGraMrq0/k
-         2AbBXMi5xaFIuI2l4jXHkTn6BfDvkSP6JDzIfPywFlX/tOYn3MPjIoBAxnUIt+BzSxKw
-         SP22Ko34fJP2o6Ghfzu0B/ghX6/caj0aA32uP/k0MaEMlYQmeBWiECI5/FFBBeYyIprx
-         g3JryNBsvSO0a6FKi6kd4RAomE6DR/U64uOYpvwiePc2GeNuJciHzyUhOo7usEkD5MKY
-         nlj1DqV5PD/GJczBh85B5HVm3o/sJYV36D9NySrTiUl8d0oMPhcTNYluMvpeik+WnCd+
-         a+KA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796210565; x=1796815365;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Qp/7AOfsJAUxF9HPk2ibpc3bG8RBjJXXTPHx4m5kNyA=;
-        b=YYANRWnGRt3aGAmn2KTLPOlwNEsExbNuAB1bVIVNxpgwi4KAl4s1FLmO+ZR5ksMecR
-         2N0Dh+b+/tK2P2mjvrR6dHxcKdxyPfX8MElSM9E/zOK32kPxzYfefT5hsRUArn3U4wpS
-         mqcfLB4jQ7vTtv+1/SFPpawbJ638qf7ukvLh5CtWhFdCHwPRg7NiYqjw8K556Trf50S+
-         TRvJ7cQMPOVwb+3cMaNnfw29R1rbwQqHHmu2FvhumXFX8e17obSXTBf/Mt6+cPD63COh
-         sFcg0Gv/LVAKUnWi84CyYNXLNsgx9uDb+0WANkall2/aErLbJeJ8s6zmzufvhlKjPiPX
-         OuPA==
-X-Forwarded-Encrypted: i=1; AL+hErExDlK/CLWpit2QaxqM4OGJIGoEmp4B1gF0bQ/p4UxRImGVF76PkDUrbk5ZWfWDl9rH7fqV460=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+pAPyLRGtYvL2SzWp3dL1bKBCEditkT15PJ/2ErVBBeVDPN5Ei
-	TiOGidVPwjOwGz6QwwmnYru0XJGz64d/cddl5sVso/7ov68UMd7p1TfG
-X-Gm-Gg: AZFdTZfpgRWk0oKt/86KK5EK9skWlG1L+YBKc+PJUTPDgqYhmoEPQAb9Q5cjrJA9ljr
-	sAIzbE9el+A7qo6rQ1ynjvXFabzn1XxH82X4r0n8XOJpkyRLudtPheZtrK2UV/KbEBppUs+G0Ow
-	UbAHGFgTJEiMgguHcR6OD37Plbi3MSTng1pI8lKIITrasZC8EWYTejSRyjgXZYNrVbL2JktuVoU
-	rsZS1JPFPccfWtWHVk65w96WqPu4sxGzBfY7Cmh7i0zwjcow7ZK9oNmM6p9ETT+MqBdoIj/23Wq
-	ukHv+KAhld+FkQ8rmr4yO53P3hX+FFWMKqVOMcOxCGbT52E8cyCLDtLbuxvxkhRlonpR/Sml+Tm
-	eyPMBcy2BgeFDchfZ35nH6PhOjanCJC5p9smxE51gBvAIFZg5/+3lwGDDKpRs1dpJQ6r6mYfxgP
-	nmibKZ1WCSxAR+tJzIh17l9RYqOEo03RCkehSg8pmHUABPeQh1UF5yS11tKH1V53MGcf676m3WA
-	hrPWmskoDZ2xuM77/Vok3HwUTdJYSHngge69ha4hYBsZoL2A6YvU32BACgHo/alKtqMRs8VcPHz
-	3dxu4B7KVMWRm2A56/CqRZdezri+FCarFq09/X9u3vc5LNhl
-X-Received: by 2002:a05:6402:1d4d:b0:6ba:860b:b544 with SMTP id 4fb4d7f45d1cf-6ba860bb7fbmr25312435a12.15.1796210564992;
-        Wed, 02 Dec 2026 03:22:44 -0800 (PST)
-Received: from localhost ([188.146.172.182])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370faeeasm16900091a12.22.2026.12.02.03.22.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 03:22:44 -0800 (PST)
-Date: Wed, 2 Dec 2026 12:22:43 +0100
-From: Bart Chronowski <immersa.bartosz.chronowski@gmail.com>
-To: linux-media@vger.kernel.org, mchehab@kernel.org, mkrufky@linuxtv.org
-Cc: linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] media: mxl111sf: initialize state->d and fe_lock in
- probe
-Message-ID: <jufxprtxlzwt32ve4px4w62f2pxezn62cehnrdrfzzq7yiad3s@4wyzko6bbglm>
-References: <xbzvgut6eavjeo3q5cpysxdirlvgatcr7qjkyadz4eolcchfeo@rjhvhba7lvdh>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=q9WlRqZk
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796210755; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=x4baiFFQZ+PMdJLcB/Dp8uFfMRQCVbl8S2ui6Rs/Kxc=;
+	b=q9WlRqZk6dVCM7ico1oRBRQpuoil2pLpfHynaczP2qFcU555gxuG5kK2JoATvNzsBZ7EJJlYfrQEZzoT57a7Ws186YrcbMAHjutJROpvIRrjMZ0c3/6JMCTEvz795LXcwzIuNK2DttlsYnUXOTP0uKULYXOg56ZwnDCVHYb7v6o=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=82;SR=0;TI=SMTPD_---0XG9kMbG_1796210747;
+Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG9kMbG_1796210747 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 19:25:50 +0800
+Message-ID: <d8254720-b966-48ac-b9f9-3e5c75a609aa@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 19:25:47 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,26 +53,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <xbzvgut6eavjeo3q5cpysxdirlvgatcr7qjkyadz4eolcchfeo@rjhvhba7lvdh>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 03/32] mm/shmem: reject userfaultfd fills during hole
+ punch
+To: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+ "David Hildenbrand (Arm)" <david@kernel.org>, Hugh Dickins
+ <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-3-f66094116801@kernel.org>
+ <5172b365-1e9f-45ee-a091-c5692c80b940@gmail.com>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <5172b365-1e9f-45ee-a091-c5692c80b940@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Mauro, Michael,
 
-Could you please review this v3 for the media tree?
 
-Syzbot is still reporting the mxl111sf probe-ordering crash on mainline.
-A report from 28 November is at 7cd8495c0f16 [1].
+On 11/30/26 3:47 AM, Jose A. Perez de Azpillaga wrote:
+> On 11/29/26 11:06 AM, David Hildenbrand (Arm) wrote:
+>> While punching a shmem/tmpfs hole, regular page faults in the range wait
+>> for the hole punch to finish, but UFFDIO_COPY, UFFDIO_ZEROPAGE and
+>> UFFDIO_CONTINUE keep mapping pages into it. The hole punch must then
+>> repeatedly walk the file's VMAs to unmap these pages, while holding
+>> i_rwsem.
+>>
+>> Consequently, punching a hole can become very slow if userfaultfd keeps
+>> filling the range, blocking other writers. Any user that can read the
+>> file can trigger that through a MAP_PRIVATE mapping and UFFDIO_CONTINUE.
+>>
+>> Let's fix it by making UFFDIO_COPY, UFFDIO_ZEROPAGE and UFFDIO_CONTINUE
+>> return -EAGAIN when faults in the range are blocked, so user space can
+>> retry, instead of waiting in the uffd code.
+>>
+> 
+> the -EAGAIN approach looks good to me.
+> 
+> [snip]
+> 
+>> +/* Disallow placing folios while hole-punch or a pin scan is in progress. */
+>> +static bool __shmem_faults_blocked(struct inode *inode, pgoff_t pgoff)
+> 
+> to me this reads weird. I would drop the pin scan part, since only the
+> hole punch sets ->waitq.
 
-In testing on 30 October at c03c1a14507d, the compat C reproducer
-crashed 4/4 unpatched VMs. With the patch, it caused no target crash in
-4 VMs over 240 seconds. Syzbot also reported no crash for the same code
-on 11 November [2]. The code diff in v3 is unchanged. These patched
-results are on that older base; I do not have a matched patched run for
-the 28 November kernel.
++1.
 
-[1] https://syzkaller.appspot.com/x/report.txt?x=175012bd580000
-[2] https://syzkaller.appspot.com/x/bisect.txt?x=162d05a1580000
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
-Kind Regards,
-BART CHRONOWSKI
+> otherwise LGTM:
+> 
+> Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+
+
+
