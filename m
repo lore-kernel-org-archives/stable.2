@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796252615;
-	b=ynxXe1CdhhL3LPDvZDSNRTmODeOwjWv2DL/Z3OMpjByNaNVQy0U5HEMwlmZW+Tfg7RI2
-	 XqpW7kkGA+gt5ywnA97fQNwwagwT//YpDCWOkpWqyY/xik1nUDlcnDTNdHBA6yNxtNuVz
-	 5q6P+jy44YAsPzgvLvedA3t1Rw9x+vjKK+UuY9ekq+YZNizhaVLLyZVfE+svx/KMFnKoQ
-	 X7jW+JdHAPHbJAeKxtl0yVZRhag7Bdf9VK4TaDsDVNVihw/1pDh47xMxPEc/+juTE+3ek
-	 SLUayrFM3gDKwjipn8Irae8EEG7zgKK4dzxsz9RC5Tr5zbX+Kjn8TcUDvAMxe4aDxgw==
+	t=1796252617;
+	b=aAiBEmk5FONqcp9zAdga2E1xoRUUTiVxejvuFBbVk6YdRlfBOMSSSVPZUabrCsihghwF
+	 cD2c3C6Zh/ZJZBZCPc83tbpzc7knkCsBp13QV1QLcvQe4k36ZREg4pig9Yt1+s8AECpys
+	 sJDyhInvIfr2HbCFEIw3isp0xy3J26JW7tnBCbn0srERCHgdCai2IXLQL42lxPczJAkMa
+	 PbtBGtuNz6SC/u/rWs2eEgvkBCCAv2qXdCv182bbt79Dmp39hQRNaeodtWEHKQFop9S8T
+	 tX30OYKYhb+bRCiyvJ88y46vWnz3dQlKdQT+r60hcsa3LyFQEGwKvK6HnedehIJANuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796252615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796252617;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OAV/cajHwcCM34gsjLtoevJ9IzPm5WQZ83GjL8TDOnE=;
-	b=JAB9Xjhd0ysTshkNSyf3D+aR3bdWs23wWaA5XpImjbyDkeMq+A62R8E23pgjF2Qf+l7r
-	 GZrb4LbNAq+5nldCO0bBJCQ/Dti8/6TVxmz4V+1AdLoXEsh7e1tnMaD9iX7RM2hSbswuk
-	 F7pEjXYYKE0FdBSzTiV+B0DXrrcn1uS7z5PWL0wuYFXx9L1tRqGs+sfQdQQAxwPZOoZAM
-	 9ZbzUsQAb+5b6RzIDgs8KzWwJKWljZu7GpHNK9N/dVcP+9u60FRQn7uHewJMhRmjk4OgL
-	 WlN/xowo8O22mMbH+pBzNBNfZ0kQXmG9OTxSB2yavli1rqDAxZVRg6IPXvh0egIzJsA==
+	bh=QQVSJb8VOnA2+z1pNrJBvAxtKedZaXYdLVbw1iXj8/8=;
+	b=Dgvr3SjqCKdITsCqBgmDs6vcScrWftVzlArpd2hpvhawqgBmW/RtvxSSrYC2xwhj7Amm
+	 Fagz7b6qOtyirsSmbNevhiSmMpIYIVU3F5rq/vECp+FZcxNP4bueeUU7WNj9DK/wYmI5U
+	 a93c1pYHciYJchvKZAuVCQxYWhnKy4Jgs5JHyKCxCfewoACbaytlTquIl7B855rSvNxhr
+	 47+xEyrswVuPw+0J1Jd00V5ymYN1jDxx12qzCfL5hlNlwJ7PBYkgR2jSxPeaM7P7dPud9
+	 Fz0AffJqaFowW+51I7Evd6SEZlJKHW/Om4MtB+e3Hn0ET1/4vRcxnHxLjiu/GzgWIxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3pDFqyL;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="mErs/IHi";
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060C6606A69B
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 23:03:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 060C6606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4EA60A2604
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 23:03:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C4EA60A2604
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3pDFqyL
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-49412eb1474so9166433f8f.3
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 15:03:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mErs/IHi
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso11972323f8f.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 15:03:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796252613; x=1796857413; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796252615; x=1796857415; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OAV/cajHwcCM34gsjLtoevJ9IzPm5WQZ83GjL8TDOnE=;
-        b=y3pDFqyLWFjHVrK6mcthXGXBC5WpIgVZxLVlF/fSKtPhzLi5IUriNpGQuBip6wbNca
-         cUjVG1WMOK9qbX2udGLzNyAoY9lIWIzHfLhrRS87xaDUDNnzu0wlYDngNjzNpwdMfCSm
-         dxpqOZwA5wDEtjz/cT8bYXV3kifnb6IEwvAXTlQO0JpXfi2h05bhuA8qpN1xxASTTzku
-         jFF5lKMpFrTplZKWjFG31joB/xRxLDgStXfO7gCNlL4Mkw6DjIQfe2IWIUm1D/F2o/XZ
-         t2YQ6KpJfrnHBur11XzzIvQ5q7WJ9IAeRGE6Ot7XU5gngoXXkcSDiaHy29x6NlyXm6I3
-         yT2w==
+        bh=QQVSJb8VOnA2+z1pNrJBvAxtKedZaXYdLVbw1iXj8/8=;
+        b=mErs/IHixZZHMeEDEQuKXj9u3nSB/lMf5V/Py8MZibV51DZdHv/x5KbM28rtiAB7m7
+         R2STcmcD7lXPWsdi9RfvL3P1SRRQz3xIMdqEOF0vxcGfD1/klG7CYg3TPVzlhhHPceYL
+         tznC+F2tcW438XLNhnljomQbAWOFQitTyrgVUdOc8wzmbPnCTvlMfaCivcaIWn50LfGX
+         8bE3EoFahRhg6dwb7izq6L91J49Z8u0xwnvT3lvQU9F00TWTKGL6KBS37nmH85ENNQAK
+         UScZQx/zF/rF/ipBl+XkjGn2kdNvjZ2IALoiVAhCBSR1vzZ/rS2uchTVWDpZBJ/BXHe0
+         0g9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796252613; x=1796857413;
+        d=1e100.net; s=20260707; t=1796252615; x=1796857415;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OAV/cajHwcCM34gsjLtoevJ9IzPm5WQZ83GjL8TDOnE=;
-        b=TS4G96+d0/zfYe+xV3bCzJOAfByfHVhpHrwcVg/9bkaPIJ7Vf465fB3nuReb6MItDp
-         9CYf8tc6/Bp1raieTrOy1cUIeEZg7YJVQv3MhhICkP8404qhgwB+WyJEV6OUJZoL/QGA
-         QDAVVTKDkpaoB5AejsvPCdv2Ucw+YKhbN/fI78gF7hdHt7xHsMBHJHwhKSxwJ0P/Tylv
-         eynYNM+Qmdyszy+90ua3H5ipyqTDHBSfRFBvt5DOAUZwYzW3JUbz0cDaFZxYEWKsI1s1
-         9gcg9Y1bVcvUgHTdCr6Cdn/AhX29B9tdt4LOogMgjNNYDk9azw2gIyWN3T7SgrOGdOTH
-         AAOA==
-X-Forwarded-Encrypted: i=1; AL+hErGSRo4a/ZueYAtIsTqOaQpFef0deIjI+XRUxPNpH+dfTVPwjN3VXUXi4VMJpspYBWsNp3DQP5c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8kBN010PfGmG3hmQUDdxnRTSriqQna1cLcYi1JkruiP+me/IzX
-	WnQNKOQGh4X7Jdau8/wOtTWZJ2OaCvUKPurZU8YGhywR2G06YWwv0OSE
-X-Gm-Gg: AZFdTZfdLCagg6LaSLlNHoFHOIS4GXte8DCMuZB7Jc4xBnpXsmA26s/Fm8aTP9NHQ0z
-	uQdKZNmcxMVTkptkgtI6TwKU8RxEMS+7mDaqGCWe9m8cZLYHmNoDkwHNmTAYpxEhaMhj9YEL1m2
-	7uW7zRnN2nTWCY0FdUBVeUEA7bHyxfoVa8b4bICQqAMzAIB+y5StKpcJvztpbM0xLe9HUwbLRcc
-	m4hwJNf0PRcZrOnNN7PGZXSHJVyRd8f65t4xSpsu1ao5z+LML9TtFzuW4HPeB0ZEaDoAXuGWbfz
-	5kyojtb/mblzSxg/SOSvyO5P7PhDvocWTVhfGvDGESoSLJKF2FEPXDDeHxajA8GkYo3TiTmwNqO
-	muPJ/KDDbiVHBfLvAVaVTzXvU+58MpxC3hNNCzjhfcONtPYYOZFqFYMIhXdCAutK2L0/98ahD48
-	Hu9d40uCfM2HWQ6p2s7PH5nGDTuvPUErtxn+W2C2VvfbiH9I9JdGKcFF/RdonheTSrrPS8apml/
-	kkRg7b44WhRsyc/huya2/6AxYw+vG77r/XrGPPa/EdEf1MCMB6QbDALlGzDczCoMh8ses5f5sAY
-	IsizQVTQMuOaBQgOpyXk/csTRqhkmOcSMAfjPB5a
-X-Received: by 2002:a5d:64c9:0:b0:4ae:c8ff:2302 with SMTP id ffacd0b85a97d-4aec8ff24c1mr71678840f8f.49.1796252613418;
-        Wed, 02 Dec 2026 15:03:33 -0800 (PST)
+        bh=QQVSJb8VOnA2+z1pNrJBvAxtKedZaXYdLVbw1iXj8/8=;
+        b=I3LiGRqQDuZHNJfm9pvCzLPJapLfjf5oQqrSdVI4mESFqov6iVwd7ABgklxi5KvPK1
+         WljSCzyV0KnjFzZAi9M/geDQut4CkNavfvW/F6fo1nyYf9Oz6AIJOQqY4xuxxi+Y/GUE
+         xKE1jZsxzi2Ni6wEydFbPO1i6zdjDQTb/p7YwJI42J8ewcPk1nkNgq4TFhExKIDbWDBi
+         FpMcDkZUVg+QK/FaLWnmZcofjMXzSEUZtgO1Sbyosm+AOvVbWIrqorS5hXmldTWFGHBu
+         JlgZJRuuGooMKeI8yd4kxwBTq7tZKoVbQPGXOWfYINY3zWqhqG+ZPv3BrzfLjtRkp/ID
+         zggQ==
+X-Forwarded-Encrypted: i=1; AL+hErHlbrgFYhlRym+UVr4W8qNY0DjMjf/neRsOZT3Ssor5iYV57FnC+Q4+1VgTPygFjFh5mNi5gLA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z93iXR9GUmQH/BR2ske6dhkpqanIrvzYSy/smd62ZGiQLOXfcNI
+	L5xC+fmBge7jWBGlTycfWkLdE5glCiTiqorXQAQNLop+Lr7D6elJM57G
+X-Gm-Gg: AZFdTZdgwViOkpg3W5/492aO9bP3h1pg58QRwuV1GNTZ772nPm1zVqFFhXJOrik8JHH
+	5nTWc2UkSayElbdjvWbcKr/zn3wejDwUkHWzObfBTrHnFSqTEFNOJXAne2Nqhw7Ufi621Axeat7
+	PG6Eh+pGuXdzC+D27GKLL6BmvqP/lVtmq/MMkW7wRG0JGJhdPvgksiX8q+STZ8YwU3DdhlRu0As
+	p1/Yy9JAKHC09v8zbkrnjmEu0aMckfzzcsMituy/AO85GFHbXn3vRero2szGkhXzGWI0D94Hyvi
+	xnYeCkHwfRAZhfrqgluu7VIOCuurehZmoHWNeZ85P6wDoCyD1FPuXldb5xU2Bvz0rXxw15bXaeI
+	mC/rr4ewIvKE4AgohRA/dJkIS182THVlSWwfZgOG4v5WqXt/mqnNh6NcF31gW1jY6wzjWx+xuZD
+	xIkTTPE3bCGsQOSBL805e5gRZnPZm7wQQs9ZkoQOiDHnbF3eiONc5l/mY11Sf6CKvYbmg9PUI+2
+	dPhFYjQfuK27zRszqV9oLwMwbtiMME1D3GRVwiEKyOd/UHrE/Ir+yxrs3BPsrf4OBnhjiXxpmRR
+	IJRI15OArpCmn7KadcWIQ9QCjRDVDj1vtlAOvvEB
+X-Received: by 2002:a5d:5888:0:b0:48e:60ed:b012 with SMTP id ffacd0b85a97d-4abb514607bmr79409062f8f.57.1796252614936;
+        Wed, 02 Dec 2026 15:03:34 -0800 (PST)
 Received: from unknown.m0rf30.ray ([2a02:b021:8011:256b:d13a:b0f2:c168:28e9])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm81180838f8f.2.2026.12.02.15.03.32
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm81180838f8f.2.2026.12.02.15.03.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 15:03:32 -0800 (PST)
+        Wed, 02 Dec 2026 15:03:34 -0800 (PST)
 From: Gianluca Boiano <morf3089@gmail.com>
 To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
 	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
@@ -91,9 +91,9 @@ Cc: linux-media@vger.kernel.org,
 	David Heidelberg <david@ixit.cz>,
 	stable@vger.kernel.org,
 	Gianluca Boiano <morf3089@gmail.com>
-Subject: [PATCH v2 4/5] media: ccs: Make the source pad format follow the crop rectangle
-Date: Thu,  3 Dec 2026 00:03:01 +0100
-Message-ID: <0f9570f5b67395eb24bac5cb8958a21ed4ceb482.1796251498.git.morf3089@gmail.com>
+Subject: [PATCH v2 5/5] media: ccs: Apply rule-based manufacturer register blocks at stream start
+Date: Thu,  3 Dec 2026 00:03:02 +0100
+Message-ID: <6d953564d6a05776da4513e7fdbfdaf4132d06c9.1796251498.git.morf3089@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796251498.git.morf3089@gmail.com>
 References: <cover.1796251498.git.morf3089@gmail.com>
@@ -108,90 +108,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The size of the format on the source pad of the pixel array, and on the
-source pad of the sub-device that is the source of the CSI-2 bus, is that
-of the crop rectangle on the same pad: the analogue crop of the pixel
-array and the digital crop at the end of the pipeline, respectively. The
-format was only initialised from the pixel array size or the compose
-rectangle and never updated when the crop was set, so after setting such a
-crop the format did not match what the sensor outputs.
+The static data rule based blocks were parsed but never used. Before
+streaming, write the base manufacturer register set again (undoing any
+earlier rule) and then the manufacturer registers of each sensor and
+module rule whose if-rules all match the current register values, e.g.
+binning_mode, which is already written at that point. This lets one
+static file carry settings that depend on the readout mode.
 
-As the format of a source pad can not be set from user space, and the
-format of the sink pad it is linked to has to match it, link validation
-fails with -EPIPE for any crop other than the full area.
+Tested on a Xiaomi Mi A2 (Sony IMX376) with a static file whose base set
+is the 2x2 binned mode and whose rule on binning_mode 0 holds the full
+resolution deltas: both 2592x1940 and 5184x3880 stream correctly from the
+same file. Without the rule application full resolution output is corrupt.
 
-Update the size of the format when the crop is set. As the size of the
-pixel array format is then no longer its native size, use the native size
-as the bounds for its crop.
-
-Fixes: d8bca3ed1d70 ("media: ccs: Use sub-device active state")
-Cc: stable@vger.kernel.org
 Signed-off-by: Gianluca Boiano <morf3089@gmail.com>
 ---
- drivers/media/i2c/ccs/ccs-core.c | 31 +++++++++++++++++++++----------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ drivers/media/i2c/ccs/ccs-core.c | 72 ++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
 
 diff --git a/drivers/media/i2c/ccs/ccs-core.c b/drivers/media/i2c/ccs/ccs-core.c
-index a4af27de5..acea07d90 100644
+index acea07d90..db98590c1 100644
 --- a/drivers/media/i2c/ccs/ccs-core.c
 +++ b/drivers/media/i2c/ccs/ccs-core.c
-@@ -2541,6 +2541,14 @@ static int ccs_sel_supported(struct v4l2_subdev *subdev,
- 	}
+@@ -1620,6 +1620,72 @@ static int ccs_write_msr_regs(struct ccs_sensor *sensor)
+ 				   sensor->mdata.num_module_manufacturer_regs);
  }
  
-+static void ccs_get_native_size(struct ccs_subdev *ssd, struct v4l2_rect *r)
++static int ccs_rule_matches(struct ccs_sensor *sensor,
++			    const struct ccs_rule *rule)
 +{
-+	r->top = 0;
-+	r->left = 0;
-+	r->width = CCS_LIM(ssd->sensor, X_ADDR_MAX) + 1;
-+	r->height = CCS_LIM(ssd->sensor, Y_ADDR_MAX) + 1;
++	for (unsigned int i = 0; i < rule->num_if_rules; i++) {
++		const struct ccs_if_rule *if_rule = &rule->if_rules[i];
++		u32 val;
++		int rval;
++
++		rval = ccs_read_addr_8only(sensor, CCI_REG8(if_rule->addr),
++					   &val);
++		if (rval)
++			return rval;
++
++		if ((val & if_rule->mask) != (if_rule->value & if_rule->mask))
++			return 0;
++	}
++
++	return 1;
 +}
 +
- static int ccs_set_crop(struct v4l2_subdev *subdev,
- 			const struct v4l2_subdev_client_info *ci,
- 			struct v4l2_subdev_state *sd_state,
-@@ -2556,7 +2564,9 @@ static int ccs_set_crop(struct v4l2_subdev *subdev,
- 	comp = v4l2_subdev_state_get_compose(sd_state, ssd->sink_pad,
- 					     CCS_STREAM_PIXEL);
- 
--	if (sel->pad == ssd->sink_pad) {
-+	if (ssd == sensor->pixel_array) {
-+		ccs_get_native_size(ssd, &src_size);
-+	} else if (sel->pad == ssd->sink_pad) {
- 		struct v4l2_mbus_framefmt *mfmt =
- 			v4l2_subdev_state_get_format(sd_state, sel->pad);
- 
-@@ -2579,20 +2589,21 @@ static int ccs_set_crop(struct v4l2_subdev *subdev,
- 
- 	*crop = sel->r;
- 
--	if (ssd != sensor->pixel_array && sel->pad == CCS_PAD_SINK)
-+	if (sel->pad == ssd->source_pad) {
-+		struct v4l2_mbus_framefmt *fmt =
-+			v4l2_subdev_state_get_format(sd_state, sel->pad,
-+						     CCS_STREAM_PIXEL);
++static int ccs_apply_rule_list(struct ccs_sensor *sensor,
++			       const struct ccs_rule *rules, size_t num_rules)
++{
++	for (unsigned int i = 0; i < num_rules; i++) {
++		int rval = ccs_rule_matches(sensor, &rules[i]);
 +
-+		/* The size of the source pad format is that of the crop. */
-+		fmt->width = crop->width;
-+		fmt->height = crop->height;
-+	} else {
- 		ccs_propagate(subdev, sd_state, V4L2_SEL_TGT_CROP);
++		if (rval < 0)
++			return rval;
++		if (!rval)
++			continue;
++
++		rval = ccs_write_data_regs(sensor, rules[i].manufacturer_regs,
++					   rules[i].num_manufacturer_regs);
++		if (rval)
++			return rval;
 +	}
++
++	return 0;
++}
++
++/*
++ * Apply the manufacturer-specific registers of the matching rule based
++ * blocks. The conditions refer to registers that are already set for this
++ * stream (e.g. binning_mode). The base set is written first, undoing what a
++ * previous stream's rules may have left in the sensor.
++ */
++static int ccs_apply_rules(struct ccs_sensor *sensor)
++{
++	int rval;
++
++	if (!sensor->sdata.num_sensor_rules && !sensor->mdata.num_module_rules)
++		return 0;
++
++	rval = ccs_write_msr_regs(sensor);
++	if (rval)
++		return rval;
++
++	rval = ccs_apply_rule_list(sensor, sensor->sdata.sensor_rules,
++				   sensor->sdata.num_sensor_rules);
++	if (rval)
++		return rval;
++
++	return ccs_apply_rule_list(sensor, sensor->mdata.module_rules,
++				   sensor->mdata.num_module_rules);
++}
++
+ static int ccs_update_phy_ctrl(struct ccs_sensor *sensor)
+ {
+ 	struct i2c_client *client = v4l2_get_subdevdata(&sensor->src->sd);
+@@ -1993,6 +2059,12 @@ static int ccs_enable_streams(struct v4l2_subdev *subdev,
+ 			goto err_pm_put;
+ 	}
  
- 	return 0;
- }
- 
--static void ccs_get_native_size(struct ccs_subdev *ssd, struct v4l2_rect *r)
--{
--	r->top = 0;
--	r->left = 0;
--	r->width = CCS_LIM(ssd->sensor, X_ADDR_MAX) + 1;
--	r->height = CCS_LIM(ssd->sensor, Y_ADDR_MAX) + 1;
--}
--
- static int ccs_get_selection(struct v4l2_subdev *subdev,
- 			     const struct v4l2_subdev_client_info *ci,
- 			     struct v4l2_subdev_state *sd_state,
++	rval = ccs_apply_rules(sensor);
++	if (rval) {
++		dev_err(&client->dev, "applying rules failed (%d)\n", rval);
++		goto err_pm_put;
++	}
++
+ 	rval = ccs_call_quirk(sensor, pre_streamon);
+ 	if (rval) {
+ 		dev_err(&client->dev, "pre_streamon quirks failed\n");
 -- 
 2.56.1
 
