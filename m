@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221052;
-	b=DTNt2y4Ke0FeIzllXeRzVcrUdw2q5MaHImBO78V6nRzqpq5UFWu5xGWuutieadL5T3Ga
-	 BZArN9fUWI7+PUZmFJOAmbxoNr7co/Yjaotf8X5bjFLG+ZjNBC2RokRQqi9Z9IcFtsQw3
-	 9z6Hpvrtz5JMjIspuriiMz5Pa32rkSUapUPcsoJu5HBrhQnj34iqhO7Hoh+vt8jkGMMW1
-	 u6YXohsKp5GmjqOvZnUS9uTiqcIRPtpFOtZWX0Qmc35KB1gHSeZ0HKY5/Ax/2qiF2G5FO
-	 zaZyDieujdZ+Qv9rBogl04ItBdkykM/LODuvZTDxuAUbjDYI9ct0ef+K+FO80w+OcHA==
+	t=1796221056;
+	b=A5jAgJdAQBfDTS4c0wR2yI9/TQtAiocsfgp6rZxLJ6gpUjpQQ0IhzzEVcnNyVEBpucqr
+	 EyoNdwrBY0jKSHcei67iq3cS+rfuvvWGUgHFjX8oTslsZ6cbdCEhsiplCpiTC2A4yLlw+
+	 JhrAo9SErq7KxNNJJ3sbfv46wQ5nqWcOtF3qIBY2vEv1Vz6icCdPjaTMObuZ6v0wY9i/z
+	 BVyTRatdV6rtwZjlzwT9kZW7DVAft8gYcZVm0ZxHsnUe/7SaqjxQXppLYLLJGOFCElVvQ
+	 /TtEGLL0qd+jQMxdDuD2SV9LnR9kVLBuJF7o8oLktS4/LMDtYGdNIEEYn3wUxoMuZDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221056;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jbPFyS7Y5hmqT33qeQE5SmZ6SL7TLYYtDpGEjxpioiQ=;
-	b=ETWwLuJv+abpGkfYKjzmP4JkYWDUX2t7GxglN9TloMkv/ZhHzXFkQQTYym/KKQJeXXav
-	 ZK05keZw5jHEdoh7yfDcXvBpfzT0MgcgQG6p1zAwz5ZU48H3rkTu4AQXAudmqXQzhn9YQ
-	 iOV6PChm70giPbQGk+YhOCKwiWshiDP3in4/8gLxaZt2euaFgFvsXiMqkh5q3BJSTxfKW
-	 tRjFQV5WRMvDIDgO0mEZuU1/WW5Qa8HEJQRGKKbWX/wfPN90rTMRYyRGE1Dd9xqHc3bY2
-	 fV/MwfldhgAwIPT0uKeVdSoXzMljiNBZ1BLKGPvUj+yIONV5Vgj2gLZhLHYkCZ3jkYw==
+	bh=KJMO52q+Fw5RaQXIeGPnj71t4pyucelIK0JOL9wkysU=;
+	b=i2H0t+ZLHNACUpo63frMqvZaGlsahbvPuwwTuciRw6c1tG3daxw65SkPvnLHajg8KXsC
+	 c2mIda/jvLVXjhSIE4W66+WKfdBk+P1FFDqqPHCPii4qKpkXw8aCuEPazZIMH9YnyCN00
+	 IvV7MBV78DBFQzRh2f4xBEwRvha2WpEgJhYH5tTJfTsgW0duz5O9N9JGnSkkL/yumFx+8
+	 4UbYZNe721IfKfCHS28De3KswLFroGZIU6sMg40nKUU2dAB9jHMRt9kiHIkI+ywmyQYrL
+	 bQ1G/EdFpfCU6n8MzUcoMku2shXHYboZBWeBfqYHMYBAD7nn1Li0fTzzO8s/F9G4LNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xB1uXo1b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CPxoMEtI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A53606A330
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:17:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBE9606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xB1uXo1b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 970861F00897;
-	Wed,  2 Dec 2026 14:17:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CPxoMEtI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E4931F00897;
+	Wed,  2 Dec 2026 14:17:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221052;
-	bh=jbPFyS7Y5hmqT33qeQE5SmZ6SL7TLYYtDpGEjxpioiQ=;
+	s=korg; t=1796221056;
+	bh=KJMO52q+Fw5RaQXIeGPnj71t4pyucelIK0JOL9wkysU=;
 	h=Subject:To:Cc:From:Date;
-	b=xB1uXo1bVnLVt5a5FCSQeXvbbsJJ/584mvaA7MtgeO3AogP8UMUSX4dUbT6d5AAMM
-	 p0ePLBrZSpn9dpKiUVn4pLuV3frYk1Xevl+Jq5ZWuzkZ3JX/xesFgp/jAac7KKWIar
-	 Ui7f5aXjH6uEfJR3Cg5hTr+a5DGrJhhLv1gtxCdo=
-Subject: FAILED: patch "[PATCH] fgraph: Do not mark index 0 in every shadow stack frame" failed to apply to 6.6-stable tree
+	b=CPxoMEtI9oXeuc5tj4PyEPKGKUZNM0fshGCyJUWDzPxwiessaKo6LBj6tlNyfvPTg
+	 mrOp1cKE5beciKBBijl6ZvsGwUMwOVToXxOjXjR1vmN4v2Lwod6ZSM6+YiPbtTb3SS
+	 lM08lXtwvJQlFCswTY1j04M4UNMsemENcSRrUbdQ=
+Subject: FAILED: patch "[PATCH] fgraph: Do not mark index 0 in every shadow stack frame" failed to apply to 6.1-stable tree
 To: leitao@debian.org,rostedt@goodmis.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:01:32 +0100
-Message-ID: <2026120232-implosion-popular-ac12@gregkh>
+Date: Wed, 02 Dec 2026 14:01:33 +0100
+Message-ID: <2026120232-facing-dipped-82ab@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 65f42f1fa03829e0ab1473369461a7aabf525cb2
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120232-implosion-popular-ac12@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120232-facing-dipped-82ab@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
