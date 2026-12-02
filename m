@@ -1,47 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796175746;
-	b=zWaL2Ou3QkdY5jCzzgRDrtWcipkSHOk/wnU8pI49v0U45k0iKOtGsYdxheF2GP+x+Wby
-	 uySNjlc3s8MaSpE806Ayd0AGU7t9mWljwoPcDOYXi92ToAK1OzPvKgdWt4wXS7Z9hFx+D
-	 xbVZVdRUNvu56U32KR9C6r1P8oCbdxpWm1ELjuREFaeN4L5WgeqS4rq2xNOZQxfDOXex+
-	 dTSFjbRMFNXZ1USx6aJ0itKQsstIdOa9T0uZiFeWoRftYhNjbC5iiu+EgZHymunnM8blO
-	 2MG+GTO0JkH6MRC6eBrhbjq+cq9nc8QwyVm5+0JP3Me/ZxY75qByuXANm9INUT9d8gA==
+	t=1796176138;
+	b=eGiQycWGMpTdK34NCCgjh2M7gHQniW5yHXacR/gl6SOfYJ0qvR+Eu9llJD6uof/31/j8
+	 +VnmQAnEZbG6zRnlQ95pCj4q2eEx8fUfMP2MDk/Jz4i03ZekDBz9IfHO6J26Ue6oBiWmc
+	 lEIWMps6jDmjrAJiglEnTaH0nUepyw6WBEyLBHQzQiWb9lApREmrJWyspmK6oloD5Lo0l
+	 tejztfBkj2pSMLq9IDNutg3g5x0H4v5eCnszjYx6lAQvJdPhmqAgrsntSVQOWnI7qz+eQ
+	 RioGcPNq6TtLSWcWV6ulVC8Gojb66WnJZVVsPw2QM/kWgv0TiYzgt8hk+fbLhMay8bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796175746;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+FxIMvA5FD8x/RtKoQbzf3t47j7s1zGaWjn5YTxfB5Y=;
-	b=3irwG1ZAeNTcqwMf+zy5uOOixOYZcwI6G06/UPJR6BgjsP7ym1PFC70jGOuFej0XjAuV
-	 a4K2GoEZwTi/v7Au6PQZernv/OC4Z/0czWklipw//62x2amh+Xp5cYAp0yEDwuyqfwqX/
-	 dvy+mTav8+gTN9QyF8aKwZwX3kp/Lx4c1CdzpZSPlYMRcM9lJ1L67y37E9O+0qjiLXQRP
-	 EB1Kc5w2+5XGnmrYJxx7/14Vu+RPfLSqBdFkri++iakfQHEfZZCAr5ul5FX8zVneb6iDW
-	 3f/MO45LSi7AoIgl/3dgQR70HLtSwg69t0gc5SlD75AzOzUSOjcxh+zBuNGJsAF5Crg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176138;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:From:To:
+	 Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:X-NTES-SC:
+	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=qazZ8jFNkVUf6GT3rY0TM2mAWUXhXWWlYhlXIFGQty0=;
+	b=Ez5aYNway7d+6ZiUvR2bPm4RvEhqRQpkbQK3pIy2c/KdKiYbmq9i3VTM0zOTHin7ZegY
+	 xlT3/y0nYpQcfuLG2eotxSHDSIuQrLs7++WsRwxU4/Rb4/HMZDPKdwdKE1/Cj7Mf0Aemq
+	 qiC97uTuGBEptWDMrR055GinkJoD+vzdid8Ia95BpMe2YaQBUo9eK0ZlEB6ti3L1qr7Ky
+	 Gg3PRrLNQoRgrjcwIt/2tSnmljeTc64oa6fJbnQT1zm6ByFEIOIGnTRLA4rXqvKCDxXEL
+	 AhC5uqa6niJcPc+Lb/gdV/TH2bA9CEQBSS/d8yujx11TaZGpdkFLVmSpqlb8mpz75wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHWozIVl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oMZcNKey;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D7C606A31A;
-	Wed,  2 Dec 2026 01:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B6DE606A31A;
+	Wed,  2 Dec 2026 01:48:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B6DE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHWozIVl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8AB21F000C1;
-	Wed,  2 Dec 2026 01:42:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796175746;
-	bh=+FxIMvA5FD8x/RtKoQbzf3t47j7s1zGaWjn5YTxfB5Y=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=kHWozIVlvQ+SK5vt7USNckD06fDTQYJrfG0kbU7d3qmRKbTvtEZD4Lo8iH0KQTXLe
-	 tZrFIyjBKs3N0Kz5JPpyzCOGmjNQ57pU6wC8ecVFAOdRAjYebIJa5+laMGmrznEVMz
-	 sYDoG1Z9VY+5A9mo7wXaQkuHHzk7VO5F3adhy0oX41C/0+TuUzAiYy5AvX/m1wUOIm
-	 nmO3dGwO+cwzMfvBlejCeIwa5wTOlmwFPWRSIadJm1uzrjhkwED6Zxsb5551lXSaVV
-	 sVI/sNWvWFbCjI8AzlixeCHGsbHzi7o3MnTXIosQVKfUOIJ9xuiNgNzcacd1NHPMDF
-	 4mS2cb1BWoxrw==
-Message-ID: <fe72530a-bda9-49b3-8a80-fcbf1bd56dc4@kernel.org>
-Date: Wed, 2 Dec 2026 09:42:23 +0800
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oMZcNKey
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=qazZ8jFNkVUf6GT3rY0TM2mAWUXhXWWlYhlXIFGQty0=; b=o
+	MZcNKeyUqBVc0zRxkd9d1f0EU6DiBuTQ+EMq7KxYqjut1dCFVpcvvLbQi1bneFTR
+	YBdwrQIHC8B9AALQMhTMuOqMAVO5mZd/kcXoXmjiOXOzPWi5nRLbGOidGupLboPB
+	N2LPS5RGQbXJwmi1V33aGiiAn54+i23w2FcD+fIacY=
+Received: from slark_xiao$163.com (
+ [2409:895a:3875:a37f:c825:f731:a05a:c3ef] ) by ajax-webmail-wmsvr-40-135
+ (Coremail) ; Wed, 2 Dec 2026 09:48:35 +0800 (CST)
+Date: Wed, 2 Dec 2026 09:48:35 +0800 (CST)
+From: "Slark Xiao" <slark_xiao@163.com>
+To: "Manivannan Sadhasivam" <mani@kernel.org>
+Cc: "Jeff Hugo" <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re:Re: [PATCH] bus: mhi: host: Only expose controller sysfs
+ attributes on the controller device
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
+In-Reply-To: <179614644105.121678.8972170254912502442.b4-reply@b4>
+References: <20261111115659.11943-1-slark_xiao@163.com>
+ <826c1746-137b-4a5a-968e-8e0449a25e78@oss.qualcomm.com>
+ <3cb75687.54e4.1a1ed794488.Coremail.slark_xiao@163.com>
+ <ca6de262-80e3-4c38-8f3c-122712d3f54d@oss.qualcomm.com>
+ <179614644105.121678.8972170254912502442.b4-reply@b4>
+X-NTES-SC: AL_Qu2SBP2cuUkq4yKbZukckk4WhuY7WcOyuPkg2YZSc98FuyzCyAAgfXZpB1vP6em1CQ2LoQmGeTt1zv5/XYx/sp5bizbFHiYybyq+BbDL+w==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=GBK
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,58 +72,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, Daeho Jeong <daehojeong@google.com>,
- stable@vger.kernel.org
-Subject: Re: [f2fs-dev] [PATCH v2] f2fs: don't run out of free sections in the
- dry run of resize_fs
-To: Daeho Jeong <daeho43@gmail.com>, linux-kernel@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net, kernel-team@android.com
-References: <20261201183649.4162618-1-daeho43@gmail.com>
-Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261201183649.4162618-1-daeho43@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Message-ID: <30037a03.15b5.1a23470762a.Coremail.slark_xiao@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:hygvCgD3v6_zeA9rme1CAA--.5266W
+X-CM-SenderInfo: xvod2y5b0lt0i6rwjhhfrp/xtbC5xP4XWsPePPqLwAA37
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
-On 12/2/26 02:36, Daeho Jeong wrote:
-> From: Daeho Jeong <daehojeong@google.com>
-> 
-> f2fs_resize_fs() migrates the blocks in the range to be shrunk in a dry
-> run before freeze_super(). Checkpoint is blocked there to protect
-> MAIN_SECS, so the space freed in the meantime can't be reused, while GC
-> and other writers keep using free sections in the remaining area. On a
-> busy filesystem, free sections can run out and we hit the below.
-> 
->  kernel BUG at fs/f2fs/segment.c:3020!
->  Call trace:
->   new_curseg+0x9dc/0xa50
->   f2fs_allocate_data_block+0xa2c/0xcb8
->   do_write_block+0xd4/0x2b4
->   f2fs_outplace_write_data+0x78/0xcc
->   f2fs_do_write_data_page+0x564/0x69c
->   do_garbage_collect+0x1668/0x21ec
->   f2fs_gc_range+0x274/0x41c
->   free_segment_range+0x290/0x33c
->   f2fs_resize_fs+0x200/0x530
-> 
-> Without CONFIG_F2FS_CHECK_FS, checkpoint is stopped by
-> STOP_CP_REASON_NO_SEGMENT instead, and writes fail with -EIO.
-> 
-> Stop the dry run before free sections run out. To migrate as much as
-> possible before freeze_super(), write a checkpoint before the dry run,
-> and repeat them as long as the valid blocks in the range decrease. As
-> gc_lock is held meanwhile and keeps other checkpoints waiting, don't
-> start another round after 5 seconds. The rest, if any, is migrated after
-> freeze_super() as before, where no one else allocates blocks.
-> 
-> Shrinking a 4GB filesystem down to 4MB of free space with two writers
-> running hit the BUG in 5 of 12 runs on a 4KB page kernel, and in none of
-> 6 runs with this patch.
-> 
-> Fixes: b4b10061ef98 ("f2fs: refactor resize_fs to avoid meta updates in progress")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Daeho Jeong <daehojeong@google.com>
-Reviewed-by: Chao Yu <chao@kernel.org>
+CkF0IDIwMjYtMTItMDIgMDE6MzQ6MDEsICJNYW5pdmFubmFuIFNhZGhhc2l2YW0iIDxtYW5pQGtl
+cm5lbC5vcmc+IHdyb3RlOgo+T24gMjAyNi0xMS0yMCAwOTo0NSAtMDcwMCwgSmVmZiBIdWdvIHdy
+b3RlOgo+PiBPbiAxMS8xOC8yMDI2IDEyOjA1IEFNLCBTbGFyayBYaWFvIHdyb3RlOgo+PiA+IAo+
+PiA+IEF0IDIwMjYtMTEtMTQgMDI6NDI6NDYsICJKZWZmIEh1Z28iIDxqZWZmLmh1Z29Ab3NzLnF1
+YWxjb21tLmNvbT4gd3JvdGU6Cj4+ID4+IE9uIDExLzExLzIwMjYgNDo1NiBBTSwgU2xhcmsgWGlh
+byB3cm90ZToKPj4gPj4+IFRoZSBzZXJpYWxfbnVtYmVyLCBvZW1fcGtfaGFzaCBhbmQgc29jX3Jl
+c2V0IGF0dHJpYnV0ZXMgYXJlIHJlZ2lzdGVyZWQKPj4gPj4+IHRocm91Z2ggbWhpX2J1c190eXBl
+LmRldl9ncm91cHMsIHNvIHRoZSBkcml2ZXIgY29yZSBjcmVhdGVzIHRoZW0gZm9yCj4+ID4+PiBl
+dmVyeSBkZXZpY2Ugb24gdGhlIE1ISSBidXMuICBNSEkgY2xpZW50IGRldmljZXMgKHRoZSBwZXIt
+Y2hhbm5lbAo+PiA+Pj4gZGV2aWNlcyBzdWNoIGFzIG1oaTBfRFVOIG9yIG1oaTBfTUJJTSkgYXJl
+IGFsc28gTUhJIGJ1cyBkZXZpY2VzLCBzbwo+PiA+Pj4gZWFjaCBvZiB0aGVtIGVuZHMgdXAgd2l0
+aCBpdHMgb3duIGNvcGllcyBvZiB0aGVzZSBmaWxlcyBldmVuIHRob3VnaAo+PiA+Pj4gdGhleSBh
+bGwgb3BlcmF0ZSBvbiB0aGUgc2FtZSBtaGlfY29udHJvbGxlcjoKPj4gPj4+Cj4+ID4+PiAgICAg
+JCBscyAvc3lzL2J1cy9taGkvZGV2aWNlcy9taGkwX0RVTi8KPj4gPj4+ICAgICBkcml2ZXIgIG9l
+bV9wa19oYXNoICBwb3dlciAgc2VyaWFsX251bWJlciAgc29jX3Jlc2V0ICBzdWJzeXN0ZW0gIHVl
+dmVudAo+PiA+Pj4KPj4gPj4+IFRoaXMgaXMgd3JvbmcgZm9yIHNldmVyYWwgcmVhc29uczoKPj4g
+Pj4+Cj4+ID4+PiAgICAgLSBUaGUgYXR0cmlidXRlcyBkZXNjcmliZSB0aGUgY29udHJvbGxlciwg
+bm90IHRoZSBjaGFubmVsLiAgVGhlaXIKPj4gPj4+ICAgICAgIGNhbGxiYWNrcyBhbGwgZGVyZWZl
+cmVuY2UgbWhpX2Rldi0+bWhpX2NudHJsIGFuZCByZWFkIEJISSByZWdpc3RlcnMKPj4gPj4+ICAg
+ICAgIG9yIGlzc3VlIGEgY29udHJvbGxlci13aWRlIFNvQyByZXNldCwgc28gd3JpdGluZyBzb2Nf
+cmVzZXQgdGhyb3VnaAo+PiA+Pj4gICAgICAgbWhpMF9EVU4gcmVzZXRzIHRoZSB3aG9sZSBkZXZp
+Y2Ugd2hpbGUgbG9va2luZyBsaWtlIGEgcGVyLWNoYW5uZWwKPj4gPj4+ICAgICAgIG9wZXJhdGlv
+bi4KPj4gPj4+ICAgICAtIG9lbV9wa19oYXNoIHJlcG9ydHMgZmFpbHVyZXMgd2l0aCBkZXZfZXJy
+KGRldiwgLi4uKSwgc28gYSBzaW5nbGUKPj4gPj4+ICAgICAgIGZhaWxpbmcgY29udHJvbGxlciBw
+cm9kdWNlcyBvbmUgbG9nIGxpbmUgcGVyIHJlZ2lzdGVyZWQgY2hhbm5lbAo+PiA+Pj4gICAgICAg
+ZGV2aWNlIGluc3RlYWQgb2Ygb25lLgo+PiA+Pj4gICAgIC0gVXNlcnNwYWNlIGhhcyBubyB3YXkg
+dG8gdGVsbCB3aGljaCBjb3B5IGlzIGF1dGhvcml0YXRpdmUuCj4+ID4+Pgo+PiA+Pj4gTW92ZSB0
+aGUgYXR0cmlidXRlcyBvZmYgdGhlIGJ1cyBhbmQgYXR0YWNoIHRoZW0gdG8gdGhlIGNvbnRyb2xs
+ZXIKPj4gPj4+IGRldmljZSBvbmx5LiAgbWhpX3JlZ2lzdGVyX2NvbnRyb2xsZXIoKSBub3cgaW5z
+dGFsbHMgdGhlIGdyb3VwIHZpYQo+PiA+Pj4gbWhpX2Rldi0+ZGV2Lmdyb3VwcyBiZWZvcmUgZGV2
+aWNlX2FkZCgpLCB3aGlsZSB0aGUgY2hhbm5lbCBkZXZpY2VzCj4+ID4+PiBjcmVhdGVkIGJ5IG1o
+aV9jcmVhdGVfZGV2aWNlcygpIGFyZSBsZWZ0IHVudG91Y2hlZC4gIE5vIGZ1bmN0aW9uYWwKPj4g
+Pj4+IGNoYW5nZSBmb3IgdGhlIGNvbnRyb2xsZXIgZGV2aWNlOyB0aGUgZmlsZXMgc3RheSBhdCB0
+aGUgcGF0aHMgbGlzdGVkCj4+ID4+PiBpbiBEb2N1bWVudGF0aW9uL0FCSS9zdGFibGUvc3lzZnMt
+YnVzLW1oaS4KPj4gPj4+Cj4+ID4+PiBOb3RlIHRoYXQgdHJpZ2dlcl9lZGwgd2FzIGFscmVhZHkg
+aGFuZGxlZCB0aGlzIHdheSwgdGhyb3VnaCBhbiBleHBsaWNpdAo+PiA+Pj4gc3lzZnNfY3JlYXRl
+X2ZpbGUoKSBvbiB0aGUgY29udHJvbGxlciBrb2JqZWN0LCB3aGljaCBpcyB3aHkgaXQgbmV2ZXIK
+Pj4gPj4+IGFwcGVhcmVkIG9uIHRoZSBjaGFubmVsIGRldmljZXMuCj4+ID4+IEkgYWdyZWUgd2l0
+aCB0aGUgcmF0aW9uYWxlLCBidXQgdGhpcyBkb2VzIGFwcGVhciB0byBjaGFuZ2UgdUFQSS4gQXJl
+IHlvdQo+PiA+PiBzdXJlIG5vIG9uZSBpcyB1c2luZyB0aGVzZSBvbiB0aGUgY2hhbm5lbCBkZXZp
+Y2VzPwo+PiA+Pgo+PiA+PiAtSmVmZgo+PiA+IEhpIEplZmYsCj4+ID4gRm9yIG9lbV9wa19oYXNo
+IGFuZCBzZXJpYWxfbnVtYmVyLCBhbGwgaW50ZXJmYWNlIHJldHVybnMgc2FtZSB2YWx1ZS4KPj4g
+PiBJIHRoaW5rIHRoZXJlIGlzIG5vIG5lZWQgdG8ga2VlcCB0aGVzZSBpbnRlcmZhY2VzIHVuZGVy
+IHRoZSBjaGFubmVsCj4+ID4gZGV2aWNlcy4KPj4gPiAKPj4gPiBGb3Igc29jX3Jlc2V0LCBpdCB3
+cml0ZSB0aGUgcmVnaXN0ZXIgZGlyZWN0bHkgYW5kIGl0IHdvcmtzIGZvciB0aGUgZW50aXJlCj4+
+ID4gZGV2aWNlIHJhdGhlciB0aGFuIGEgc2luZ2xlIGNoYW5uZWwuCj4+ID4gCj4+ID4gU28gSSB0
+aGluayB0aGVyZSBpcyBubyBwcm9ibGVtIHRvIHJlbW92ZSB0aGVtLgo+PiAKPj4gVGhlc2UgYXJl
+IHVBUEkuIFRoZSBnb2xkZW4gcnVsZSBvZiB0aGUga2VybmVsIGlzIHRoYXQgd2UgZG8gbm90IGJy
+ZWFrIAo+PiB1c2Vyc3BhY2UuIEl0IGRvZXMgbm90IG1hdHRlciB0aGF0IHRoZWlyIGV4aXN0ZW5j
+ZSBpcyBhICJidWciLCBpZiB0aGVyZSAKPj4gaXMgdXNlcnNwYWNlIHVzaW5nIHRoZW0sIHRoZW4g
+d2UgbXVzdCBrZWVwIHRoZW0uCj4+IAo+Cj5UaGF0J3MgY2VydGFpbmx5IHRydWUuCkl0IHNlZW1z
+IHVucmVhbGlzdGljIHRvIGV4cGVjdCBhbiBNSEkgIGNvbnRyaWJ1dG9yIHRvIHByb3ZlIHRoYXQg
+dGhlcmUgYXJlCm5vIHVzZXJzIHV0aWxpemluZyBpdCBhdCB0aGUgdXNlciBsZXZlbC4gSSBjYW4n
+dCBndWFyYW50ZWUgdGhhdCB0aGVyZSBpc24ndCBzb21lb25lCnVzaW5nIHRoZSBpbnRlcmZhY2Ug
+dW5kZXIgY2hhbm5lbCBkZXZpY2UuIEluc3RlYWQsIEkgYmVsaWV2ZSB0aGUgb3JpZ2luYWwKc3Vi
+bWl0dGVyIHNob3VsZCBjbGFyaWZ5IHRoZSBpbnRlbnQgYmVoaW5kIHRoaXMgZGVzaWduLiBVbmZv
+cnR1bmF0ZWx5LAp0aGUgb3JpZ2luYWwgc3VibWl0dGVyIHNlZW1zIHRvIGJlIHVucmVhY2hhYmxl
+LiAgSGlzIGVtYWlsIGlzIG5vIGxvbmdlcgp2YWxpZC4KCj4KPj4gSSBjb3VsZCBhZ3JlZSB3aXRo
+IHlvdSBhc3Nlc3NtZW50IHRoYXQgaGF2aW5nIHRoZXNlIGl0ZW1zIG9uIHRoZSBjaGFubmVsIAo+
+PiBkZXZpY2UgaXMgYSBtaXN0YWtlIChhbmQgSSBkbyksIGJ1dCB0aGF0IGRvZXMgbm90IGNoYW5n
+ZSB0aGUgcnVsZS4KPj4gCj4+IFNvIGZhciB5b3UgaGF2ZSBub3QgcHJvdmlkZWQgYW55IGRhdGEg
+dG8gc2F5IHRoYXQgdXNlcnNwYWNlIGlzIGluIGZhY3QgCj4+IG5vdCB1c2luZyB0aGVzZSwgYW5k
+IHRoZXJlZm9yZSByZW1vdmluZyB0aGVtIHdvdWxkIGhhdmUgbm8gaW1wYWN0Lgo+PiAKPj4gV2l0
+aG91dCB0aGF0IGFuYWx5c2lzLCBJIGFtIHNvcnJ5IHRvIHNheSBJIGFtIHVuY29tZm9ydGFibGUg
+cHJvY2VlZGluZyAKPj4gd2l0aCB0aGlzIGNoYW5nZS4gIE1hbmkgaXMgZnJlZSB0byBpZ25vcmUg
+bXkgY29uY2VybnMgYW5kIGFwcGx5IHRoaXMgCj4+IHBhdGNoIGF0IGhpcyBvd24gcmlzay4KPj4g
+Cj4KPk5vLiBJIGRpZG4ndCBzdWdnZXN0IGRyb3BwaW5nIHRoZSBzeXNmcyBhdHRyaWJ1dGVzIGZy
+b20gdGhlIGNoYW5uZWwgZGV2aWNlcwo+YWx0b2dldGhlci4gU2luY2UgdGhlc2UgY2hhbm5lbCBh
+dHRyaWJ1dGVzIGFyZSBBQklzLCB0aGV5IG5lZWQgdG8gYmUgZG9jdW1lbnRlZAo+aW4gJ29ic29s
+ZXRlJyBkaXJlY3RvcnkgaW4gdGhlIEFCSSBkb2N1bWVudGF0aW9uIGZpcnN0IHdpdGggYSBwcm9w
+b3NlZCByZW1vdmFsCj52ZXJzaW9uIGFuZCB0aGVuIHRoZSBleGlzdGluZyBlbnRyaWVzIGluICdz
+dGFibGUnIG5lZWRzIHRvIGJlIHR3ZWFrZWQgdG8gYmUKPmNvbnRyb2xsZXIgc3BlY2lmaWMuIEFu
+ZCB0aGVuIHdlIGNhbiByZW1vdmUgdGhlIGNoYW5uZWwgc3BlY2lmaWMgYXR0cmlidXRlcwo+b25s
+eSBhZnRlciB0aGUgcHJvcG9zZWQga2VybmVsIHZlcnNpb24uCj4KPkJ1dCBub3cgSSdtIHJlYWxs
+eSB0aGlua2luZyBpZiBpdCBpcyB3b3J0aCBkb2luZyBvciBub3QuCj4KPi0gTWFuaQo+CkluIGZh
+Y3QsIGFzIGEgbG9uZy10ZXJtIGNvbnRyaWJ1dG9yIGFuZCB1c2VyIG9mIE1ISSwgSSBoYXZlIG5l
+dmVyIHV0aWxpemVkIHRoZSBzeXNmcwppbnRlcmZhY2UgdW5kZXIgdGhlIGNoYW5uZWwuIEFkZGl0
+aW9uYWxseSwgbmVhcmx5IGhhbGYgb2YgdGhlIGRldmljZXMgdGhhdCBzdXBwb3J0Ck1ISSBhcmUg
+cHJvZHVjdHMgZnJvbSBGb3hjb25uLiBJIGhhdmVuJ3QgaGVhcmQgb2YgYW55IGRlbWFuZCBmb3Ig
+c3VjaCB1c2FnZQpmcm9tIGZhY3RvcmllcywgT0RNIG1hbnVmYWN0dXJlcnMsIFBDIHZlbmRvcnMs
+IG9yIGVuZCB1c2Vycy4gV2hpbGUgSSBjYW5ub3QKcmVwcmVzZW50IGFsbCBwcm9kdWN0cywgdGhp
+cyBkb2VzIHJlZmxlY3Qgc29tZSBnZW51aW5lIGZlZWRiYWNrIHJlZ2FyZGluZyBNSEkKcHJvZHVj
+dHMuCgpJIGhhdmUgdG8gc2F5IHRoYXQgZHVyaW5nIHVzZSwgc2VlaW5nIHRoZXNlIGV4dHJhIGVu
+dW1lcmF0ZWQgcG9ydHMgcmVhbGx5IG1ha2VzCm1lIGZlZWwgdW5jb21mb3J0YWJsZSggSSBhbSBu
+b3QgcXVpdGUgc3VyZSBpZiBJIG1pZ2h0IGJlIGEgYml0IG9ic2Vzc2l2ZSkuCgpJZiB5b3Ugc3Rp
+bGwgaGF2ZSBhICBwbGFuIHRvIGZpeCB0aGlzLCBwbGVhc2UgbGV0IG1lIGtub3cuCgpUaGFua3M=
 
-Thanks,
