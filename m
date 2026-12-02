@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221404;
-	b=dacATKl1Ol6x07ox2r/3o2CwXQZnUN1kLFsz0mFgNrhKnSmGqoOfDbQN4NVT31os2H0F
-	 AX9FP21GY6GR+BEObfCdrOT+FHclO5PsPiJPWcZsXBF32TdqlOIWd7FSMIhkkFx0xtcCH
-	 RdNeFE9efssNmGpQ/Q8Y7HBfxrxF2xdrkVX/V4o4DmrT0EkMcJ3RjeQ21FHnsfsWatMtX
-	 Er3yuJMUyDUaMF9zIWeNviKnIpe5WnnrUMx+CnMTTEB0FDOtFLYqyotUdtoY2k+6Kw5XT
-	 31ZPdLhf/qbnsmyBlAyDMMo529FhSceoe/Q2p4wqFkHpQd7747gZ8DrBUwAQfnQT+TQ==
+	t=1796221407;
+	b=052sjj6f+5vdSO3blHXG3QlL+2CWbmUCdd4K7hgTAiS4najYjqULsYhkROsnJPkcumIw
+	 FzeF3E4MR9ocn6Q+FOEYIt0FA+1kPWDxyMPFzZQGLc2FyWoPNBe++/ZLm0cIEEqqoPTdU
+	 EEYvQLf2+3XoRtA716ufJw7E97EnHQ47Hn6oYpcoPoSFv7HS8UxZWr6fXCP5s2mFr0EJj
+	 PvuHqYz7vVSLuWBvn83aVQwMHgcD+6Ivm6txLaFptBkTrLFNU2Gr83XZny+Gc853tHwj4
+	 Aw4jqSg1sDNo5HEz/WhNRNoI/ReCKqWXjczNrEt+LQjSUtQ40tzxN4hm/bsaWaIXfmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221407;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=B+8lbc0QIxAPRnAyywn9LrGwe3zncRsgE4hjgPQ7pus=;
-	b=eF+ws5wlpiLjhv/xjj5LwXUe58DNd4zQXD7eo0nr3JbyOPphM8MnafLdBDjWKtU/egnW
-	 +s0ZQF/VT3hHUJ8JNCiWerdzxgl3HSmEk8Fspr57J1UZGKELXbKRA3f9GppNHCzsfDssG
-	 V0m+DtqasiJOoVjOtDUAMt6nFBxCUnu7Fsi4IMivxYFs9wKiX1rtPM6yZjqyCA+4RXdtC
-	 EMZoPokrkzwHQoDnw3MyrjegOTOt4qbmtuR9exW0P+q4Q8E5jfhdMBn+ctDKgC0xYgK5f
-	 6qsidxjGDgEt4nHCpi5isookXFG/nUwfAggh05slj2+V7hHWdE9FoOgsmaL7G0TynEw==
+	bh=MThAAYlLjOPUkeA1d+0uIeBr7sEP9u+I1iY7ZI/dKQA=;
+	b=BeoRwLDkKM8SUXnIbpZ7cegRgc2CrkPMhEeG0VLWkkkb4Jxej+vSZBBL+yhUd5UlG54P
+	 O/wTB0e6ETRrFrP1hXM+ync9Q7X6ZP4UmrXvVLegE5LUvJDnZ+vxxbe4eHLR3sJ8TYuJ6
+	 d8RTDcSARO2dSs8ChUPN3KAY9McuhUsSHT/N3nobem/dfHS56iEFhCNsehb0+kNzXlyfr
+	 f19CgZgbXYQ5rY6TwEQiipgfCNA+uUpv50ktbLIwnKwe1fb/3nMgJRbx4ydcJJ+cWndHD
+	 nFos+ioIN+rpT9LGsqrCkGLhcrJCmmTrZ3NOk8LBynmPnH2LKsfLm89peMIUD6msCBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C3F2AVV0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wB5qKbIB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2635606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDFCD606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:23:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C3F2AVV0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B87721F000C1;
-	Wed,  2 Dec 2026 14:23:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wB5qKbIB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFE7D1F000C1;
+	Wed,  2 Dec 2026 14:23:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221404;
-	bh=B+8lbc0QIxAPRnAyywn9LrGwe3zncRsgE4hjgPQ7pus=;
+	s=korg; t=1796221407;
+	bh=MThAAYlLjOPUkeA1d+0uIeBr7sEP9u+I1iY7ZI/dKQA=;
 	h=Subject:To:Cc:From:Date;
-	b=C3F2AVV0X3Ja9qKZADuigGjhfhTR4wlboncQz/DS7L/qLdOJqVUyZLJi1wTEf3dCE
-	 E/3Eu5BO3aagm8HyD2i68lxq+YGU99ngbySzwI0apSy177v2xZpypFifOt4nK7CPZN
-	 /cM800HTR0VIrgLR2AwW5i3UFlRYn/8WUEagzqLg=
-Subject: FAILED: patch "[PATCH] userfaultfd: validate the whole range before changing write" failed to apply to 7.3-stable tree
+	b=wB5qKbIBUmjHsO8o0R7DfeujYYGpy0JOdnHjgeoPu7eqjfhv5nLBiqfS6UbZjCT6q
+	 ADoY/M225ZASoRzKb+lsi9DLAVEgB7ieQ8nO9+GalwEw1NqR1x3brn8xb0Hfb7E+WW
+	 W3CGX/N7l6w/yFGzcjl36fEhA5FHZPDE+JhrGHqc=
+Subject: FAILED: patch "[PATCH] userfaultfd: validate the whole range before changing write" failed to apply to 6.18-stable tree
 To: umangpokhriyall@gmail.com,akpm@linux-foundation.org,david@kernel.org,liam@infradead.org,ljs@kernel.org,mhocko@suse.com,peterx@redhat.com,rppt@kernel.org,stable@vger.kernel.org,surenb@google.com,vbabka@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:45:57 +0100
-Message-ID: <2026120257-hazily-abdomen-f184@gregkh>
+Date: Wed, 02 Dec 2026 14:45:58 +0100
+Message-ID: <2026120258-corrosive-quail-beba@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 28ae0385b638f095109d282b927ac1a51f75c530
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120257-hazily-abdomen-f184@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120258-corrosive-quail-beba@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
