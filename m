@@ -1,79 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796201059;
-	b=BqY7U+XMzPuTlDBPSbzlMDPrGDscyBjYPs+3Q2JRH54YkbPbGmH7WDSQDILFZGji26mY
-	 dNVhrvPKwcC0dkZEnZHY3hamwSzcPQ4o2J2fQHReP8En8BoscHaR/GZbEBGWCEqAdOqjJ
-	 77waBb1agibevhmfAw5RFpyRC3IJ/fc5V1ZWUF6qnMB7idKMSHpjETMiVZVryXsLQ3wdh
-	 OtYa9jMojflefPhTZ0QZ/BH7cGDLdFRAwXhWX5SAzQ6KVqj6VQ46+HCktHGLBQ2gXvw7g
-	 Mt1BYq8I+W0gRaVuo9iqiAKuyU4/1ExCzXq8yASFqFuBA8TrHDotkr9j+zUizFrNdcQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201059;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JrwxbaPlNiY1dYHYVqDOOP3iRL/q56R0gwRB80wABDI=;
-	b=2WG2X2WICazIcO1O5Rz9fuAp+XfgY/h2LvMFstsm3QJZYrtW4J5wYPXdN3ONVud5nQYk
-	 8nOSXaHicTVmZDwpDdtA7vZBm3npxS6/XhdWg8D08HxhQ7MI9L9orTdY1rjtlUtNGI3VL
-	 A9GBO+NpOmbItQge2jzBIjgxiXmM29GfEaFMD0oiiuvDLKV+3LvEfWYp66hPNUHKx3YzJ
-	 OZXBY3gbpyO50O+X8DL7NfWjdN3KBPl0BfcRzAa1LNGVGPhzUY8TCXpvLNj4wozhbfdCY
-	 BIQ5tutSKXaBCOug8u6H9uCVlOgdQjPiLd6UyAt9iNR5b4KaYHsphUFMDT1timo08UQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6ccS7vN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A492B606A327;
-	Wed,  2 Dec 2026 08:44:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6ccS7vN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796201059;
-	b=EEXdijlDnQ27aZPMwb9WPDZlqWDFiqKR2TVHM7+Um5VRuHhyehwUB374RZkp+zt5xLCd
-	 zXx0pUljF+YpZ1CAjTGIRmEzE+gfAPskooF1SRhMxB/8S+60yupcqH7rUtlfVgAO91cr4
-	 IeQg6l7rny8YYK8ifMUOB6iQXEGWJvH9P4ghnHRWG+dK/IBShDQkyL+ypzlQzLYTKSECU
-	 AnjZsByaLn5Khkrh/rRiYydiIyMYx8IXX8rS9IAY/dDTyB5ObvaLlL6q4mq3pEsgxfERo
-	 vhIzbwusTPh6QXfkX/s/yGLrfJQyvjdhg4T9ynOddTYYe0oOvP1DseYqA9uSd/WeZ5g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796201059;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JrwxbaPlNiY1dYHYVqDOOP3iRL/q56R0gwRB80wABDI=;
-	b=OJcRx4bKpfTTemTUXr/7YodSNE/MjSfwRezoJ0ZZpfD+eEnpBkqJDhJ8QpsHkpVHKlIL
-	 8TUL+jsymtAHKqV0C6CERv+/c+J33ZiL+9ij8W4m7lrBj+mAY8gmOvg1WV/4cR55WfMVo
-	 phcZBSP1Wv88OsmdcS8JdCWrdN1CqulJQTKuVDHQ3GA8hEsX9OgwSrIbPAOwUi5qsbBT3
-	 6SgC0nxRfwMUtknae/2X6BYignnXynNgusE/oUrvzJPBYexuWqQ3V/5Krjc2Xjlmz8nWf
-	 ymdVtMu3oW58zkshwmggJe+dPTUPjqT97Srqq118EtvUNFPiJkZMKkxMUDIDmat8FMw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796201101;
+	b=Q9/GgPZd+DwZ0DyQEU60spL2UGFAYKpi5GoXQHAwVuv7otMklIPQ1bIkM5SX7gwEoqsO
+	 j+kzFUY8LHyDgiEFqy6rXeJuWfiDpm8C48PHv8oVoLvMRPtbfZBc5VqFaCH4J9dyHxaZL
+	 YnYVITMNVrwCoD76Qzu9CZou6jMp18GMn8zbXcuwuVEH5UMBi+Qtjo1YXEE5lk0sc9B6q
+	 5S5ITlSy1qR5/DG/NLpmYL9ddJKu0+tt+f0vHPrA6lYglBkzzSZf5bU4Sjfn3bmShtHg9
+	 1bEM2Ggtfhz8Qyv25KAm+duN6yckig+xNP3mTcg7mt8LWIW24nnUyq/t31SNmmFU2rw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201101;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=nSOr9jUiJlMVKSucPrgbQL9RqR2n/4QaT2bBxL71ki0=;
+	b=n0HWQcI93Z2KlKC0FmTIV4zA1ipyk8pwY+GgpnnGuDFniMj4E2Fd8vTC1vucCA1qk3c4
+	 1DWZg/GDxp2HNHPyiE79r2tk1jrDGh6bqDGhu7qnt+ekQsNvMR5lxE8OLZG8Tm3hypSZu
+	 0nXiFweZtzbhqSh5g2b6IS1kfEu6KveO0i9ZKeIox1Y4Up1ggzb8+ExoSWCn6eF+SNvry
+	 j/aisxeMzACpzhqCa/mjwietYlwog3IM2ZxJt96Xt98TtNQTXBdyqui4BIsz431SoGCR9
+	 ShU/rBlPWssOHPh7fTcI8/FsoxGw2AqSlYmQm2zb609dXOWPOeGJfSlIDQCMiPVMJOw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hjG1NhTJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iwKlx+N9;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=o8PsiVpA;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1f7cy0Rh;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C897C1F008A0;
-	Wed,  2 Dec 2026 08:44:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201058;
-	bh=JrwxbaPlNiY1dYHYVqDOOP3iRL/q56R0gwRB80wABDI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=A6ccS7vNU1DT2F+6xT2YfhVJsRYa9sGBE6ZRYn3ono3yL5sEoLqeESfMGf8ngixuo
-	 9ofp1BvZPc0sNDuMh22ntr1Dtt1knzI7WefbW39FmmivfL0KnOtwIoNehpY84TZmBU
-	 n7+EwJgpJhvfRj07C7SSJX6teNf078o0xB4aTRhgC556dqU6UlcIiZEubsfl/7i4VV
-	 XXA/MVbZzS9cw/ghnBqsvl+iawdKZKJNBYCZQcYo1u1nFSrdGK+Qbz66vBo4kFQmaB
-	 pcR/Cyi0M5/GOPsK1XbriTFzubqQfj9Pi0FE/ZaVrxyO2kPXVwzFZlVsRNdSX2ZEAl
-	 19+7myBe/M95A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 55B774F327;
-	Wed,  2 Dec 2026 08:44:04 +0000 (UTC)
-From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
-Date: Wed, 02 Dec 2026 09:43:57 +0100
-Subject: [PATCH 2/2] bus: mhi: host: pci_generic: Use
- mhi_pm_suspend_force() for system suspend
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D741606A323
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 08:45:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D741606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hjG1NhTJ;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iwKlx+N9;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=o8PsiVpA;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1f7cy0Rh
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id E2A99222F7;
+	Wed,  2 Dec 2026 08:44:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796201091; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nSOr9jUiJlMVKSucPrgbQL9RqR2n/4QaT2bBxL71ki0=;
+	b=hjG1NhTJ7VSuJNHCnnMBaZJvA8ip08byq4n2FePK8gxs8AV2V+vsB8piWXgaBxy6/0ejaf
+	J8dgpsVrSedUpf6kWeOCKhDPZwsL/Gb/9FlEm+XxGwjxmfo1+9VxTM8CxtQxt4uIHm3YHL
+	TJ25DvhqskO1+oyaottxNVqoJvUu0gY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796201091;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nSOr9jUiJlMVKSucPrgbQL9RqR2n/4QaT2bBxL71ki0=;
+	b=iwKlx+N9lM0nCdx55mNFWg6cXKwzmOMfZhFp+n3qKjdX94J2MaIe75wUIdxZhoLYyXmm7P
+	4J0leDswPshWTkAw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796201089; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nSOr9jUiJlMVKSucPrgbQL9RqR2n/4QaT2bBxL71ki0=;
+	b=o8PsiVpAzl4r70rjgNBRgTa8bOGDpRCvVYar1rWQAaCFsevqQFt1nZuIj4ktdO9gydvhza
+	OuuRKS+1oz6JQna6OfqPLLSb9lKh4WdQ3bmX7wW9hcljdckpCFn9/2VqdQLVzStv30YU7z
+	8cjrxpv4nEgMc1tqgFnAuXALtW9aa5g=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796201089;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nSOr9jUiJlMVKSucPrgbQL9RqR2n/4QaT2bBxL71ki0=;
+	b=1f7cy0Rh2gWuhMLRAm0tA26Te6yNeofmSMZP5O/TYiNSSJyjMHXEXJ2DbZXT3FHPsVQt4R
+	ZR1ze5Y+JUg21TDg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6275513505;
+	Wed,  2 Dec 2026 08:44:49 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id DKFvC4HaD2uufQAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 08:44:49 +0000
+Date: Wed, 02 Dec 2026 09:44:48 +0100
+Message-ID: <87pkvkxe9r.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Jaegyun Lee <dreams200260@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Neill Kapron <nkapron@google.com>,
+	Takashi Iwai <tiwai@suse.de>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] usb: gadget: midi2: do not repeat a MIDI 1.0 message at a request boundary
+In-Reply-To: <20261129140209.547953-1-dreams200260@gmail.com>
+References: <20261129140209.547953-1-dreams200260@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,125 +112,91 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-mhi-suspend-fix-v1-2-451bdce5733c@oss.qualcomm.com>
-References: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
-In-Reply-To: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
-To: Manivannan Sadhasivam <mani@kernel.org>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
- Len Brown <len.brown@intel.com>, 
- Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3598;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=q3ifJVit24Sm/Z3Obz85uNlKVkY0bGZ/h7BjLLRgm4I=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrD9pSjdTJ6Tw5hEShrlkPV95nPZ796FJrvb303
- 267nhiVzeeJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw/aUgAKCRBVnxHm/pHO
- 9eowB/9xPMLIvte/3Jdi0DbNVsgBTFHYcB3wGlx0s2YdGYYCMrDuWfukzB7cEw9VlFM9np2HHC4
- W1Yu4tsyt4A9B3wyncCf5nyZj+UK932h6YxMbMrM8Tych9uzQu454VlDUeXHY9hfC2OnGZN0pVu
- EdWNV0dhsubvEPM5JBeffN+fdYypWKKX0VhRe6ckr8oRGjhQ5EqEgrM3n1eF969mg3oo17GhRxJ
- 7l26/qgSbYZ+T1pPPlHZzKoghdHRHzlOoBAlMpPVCqyFMcxABoZPNLWzx090xqdSIuUA6n10Moq
- UgVdmF79WOWnX8TLGTE+y1YwQv27oQaTOBQpIEfaQ6pMUjMc
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
-X-Endpoint-Received: by B4 Relay for
- manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
-X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Reply-To: manivannan.sadhasivam@oss.qualcomm.com
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Score: -12.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+On Sun, 29 Nov 2026 15:02:09 +0100,
+Jaegyun Lee wrote:
+> 
+> In MIDI 1.0 mode (altset 0) process_midi1_transmit() converts UMP data
+> from user space into USB-MIDI 1.0 packets through a per-cable byte
+> buffer (midi2->midi1_port[cable].buf/pending). process_midi1_byte()
+> returns true when the packet it just wrote filled the USB request
+> (req_buf_size - length <= 4) and the request was queued:
+> 
+> 	memcpy(req->buf + req->length, p, sizeof(p));
+> 	req->length += sizeof(p);
+> 	...
+> 	if (midi2->info.req_buf_size - req->length <= 4) {
+> 		queue_request_ep_raw(req);
+> 		*req_p = NULL;
+> 		return true;
+> 	}
+> 
+> and process_midi1_pending_buf() then keeps byte c at the head of the
+> buffer:
+> 
+> 	if (process_midi1_byte(midi2, cable, port->buf[c], req_p)) {
+> 		port->pending -= c;
+> 		if (port->pending)
+> 			memmove(port->buf, port->buf + c, port->pending);
+> 		return true;
+> 	}
+> 
+> Byte c has already been turned into a packet, but it is kept at the
+> head of the buffer and the running-status state is not advanced, so on
+> the next pass it is converted again with the same state: the last MIDI
+> 1.0 message of every full request (127 packets = 508 bytes) is sent
+> twice.
+> 
+> Reproduced by having the gadget write 1000 distinct MIDI 1.0 note-on
+> UMPs to /dev/snd/umpC<card>D0 while the host reads the MIDI 1.0 IN
+> endpoint:
+> 
+> host /dev/bus/usb/001/002, gadget /dev/snd/umpC3D0, MIDI 1.0 IN ep 0x81, sending 1000 note-ons
+> DUPLICATE note-on #126 (note 126 vel 1) = packet 127, byte offset 508 of the stream
+> DUPLICATE note-on #252 (note 124 vel 2) = packet 254, byte offset 1016 of the stream
+> DUPLICATE note-on #382 (note 126 vel 3) = packet 385, byte offset 1540 of the stream
+> DUPLICATE note-on #508 (note 124 vel 4) = packet 512, byte offset 2048 of the stream
+> DUPLICATE note-on #638 (note 126 vel 5) = packet 643, byte offset 2572 of the stream
+> DUPLICATE note-on #764 (note 124 vel 6) = packet 770, byte offset 3080 of the stream
+> DUPLICATE note-on #894 (note 126 vel 7) = packet 901, byte offset 3604 of the stream
+> RESULT sent=1000 received_packets=1007 note_on=1007 in_order=1000 duplicates=7 other=0 transfers=11
+> 
+> Advance the state and drop byte c too when the request is full.
+> 
+> Fixes: d6468be779af ("usb: gadget: midi2: MIDI 1.0 interface (altset 0) support")
+> Cc: stable@vger.kernel.org
+> Assisted-by: ZCode:GLM-5.4
+> Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
 
-System suspend reuses the runtime suspend callback, so it inherits the
--EBUSY abort of mhi_pm_suspend() when the device has asserted WAKE or has
-packets pending to be transferred. While aborting works fine for runtime
-suspend, it is a disaster for system suspend, because a single driver
-aborting suspend aborts the entire suspend process. This is what happens on
-Qcom Glymur based laptops and Lenovo Thinkpad T16 laptops, where a failed
-MHI modem suspend aborts the whole system suspend:
-
-  mhi-pci-generic 0006:01:00.0: failed to suspend device: -16
-  mhi-pci-generic 0006:01:00.0: PM: failed to suspend async: error -16
-
-To fix this issue, make use of the new API mhi_pm_suspend_force() during
-system suspend and continue using mhi_pm_suspend() during runtime suspend.
-To achieve this, split the common part of the suspend code into
-__mhi_pci_suspend() helper with the 'force' argument. And set this argument
-to true during system suspend and false during runtime suspend.
-
-If the mhi_pm_suspend_force() API returns an error for any reason, continue
-the system suspend as there is nothing more the driver can do. Later during
-resume, the device will be recovered if needed.
-
-Reported-by: Len Brown <len.brown@intel.com>
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=220020
-Reported-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Fixes: d3800c1dce24 ("bus: mhi: pci_generic: Add support for runtime PM")
-Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Cc: stable@vger.kernel.org
----
- drivers/bus/mhi/host/pci_generic.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
-index b1938c55ffda..9eb7dbb68d2e 100644
---- a/drivers/bus/mhi/host/pci_generic.c
-+++ b/drivers/bus/mhi/host/pci_generic.c
-@@ -1694,7 +1694,7 @@ static const struct pci_error_handlers mhi_pci_err_handler = {
- 	.reset_done = mhi_pci_reset_done,
- };
- 
--static int  __maybe_unused mhi_pci_runtime_suspend(struct device *dev)
-+static int __mhi_pci_suspend(struct device *dev, bool force)
- {
- 	struct pci_dev *pdev = to_pci_dev(dev);
- 	struct mhi_pci_device *mhi_pdev = dev_get_drvdata(dev);
-@@ -1714,11 +1714,14 @@ static int  __maybe_unused mhi_pci_runtime_suspend(struct device *dev)
- 		goto pci_suspend; /* Nothing to do at MHI level */
- 
- 	/* Transition to M3 state */
--	err = mhi_pm_suspend(mhi_cntrl);
-+	err = force ? mhi_pm_suspend_force(mhi_cntrl) : mhi_pm_suspend(mhi_cntrl);
- 	if (err) {
- 		dev_err(&pdev->dev, "failed to suspend device: %d\n", err);
--		clear_bit(MHI_PCI_DEV_SUSPENDED, &mhi_pdev->status);
--		return -EBUSY;
-+		/* For system suspend, sleep anyway and recover on resume */
-+		if (!force) {
-+			clear_bit(MHI_PCI_DEV_SUSPENDED, &mhi_pdev->status);
-+			return -EBUSY;
-+		}
- 	}
- 
- pci_suspend:
-@@ -1728,6 +1731,11 @@ static int  __maybe_unused mhi_pci_runtime_suspend(struct device *dev)
- 	return 0;
- }
- 
-+static int __maybe_unused mhi_pci_runtime_suspend(struct device *dev)
-+{
-+	return __mhi_pci_suspend(dev, false);
-+}
-+
- static int __maybe_unused mhi_pci_runtime_resume(struct device *dev)
- {
- 	struct pci_dev *pdev = to_pci_dev(dev);
-@@ -1780,7 +1788,7 @@ static int __maybe_unused mhi_pci_runtime_resume(struct device *dev)
- static int  __maybe_unused mhi_pci_suspend(struct device *dev)
- {
- 	pm_runtime_disable(dev);
--	return mhi_pci_runtime_suspend(dev);
-+	return __mhi_pci_suspend(dev, true);
- }
- 
- static int __maybe_unused mhi_pci_resume(struct device *dev)
-
--- 
-2.43.0
+Reviewed-by: Takashi Iwai <tiwai@suse.de>
 
 
+thanks,
+
+Takashi
