@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235009;
-	b=oCDwpAz4C7bxODcaBjpBZrN2x7oHpVMIhKoDpTBCn1iNC2QYfsXltB4MCzrSbN+TK6d9
-	 43Vq9Gahf3aEBFCnvbIzUY8SHNwe5Tj3jIN3I/zWFwPa0xkBrb2DggkUca0RMA34HQWmh
-	 4b9U7d4ik44VisEB7Ivg1GrD7E8ZMtxK7CLNgWAvhkoEH5uD3aeoa5YWtrAizpTaP7Gsm
-	 acyQnA7FIep8XdapanuqaBMhhKnuWS7Vfwngm5iSHUua6EI4fSyIOnCkgwHVvoh1HcMUl
-	 OjkSei6nOu2tzdpTykaBnZWci8Cisd2hqtTbdXWMVjTQHEUCTxnkYecx7b/qMKF9GkA==
+	t=1796235166;
+	b=2T+qQVLx93ebGtEqNsskWP02f99IF5GDTOKQ7AV3ms2orVkwFvbQeI7LutRs4R76fHlZ
+	 ENPzT924J7r1aKjbEVJ6yngVCtN+ybS9eI2Ur1pDi48V5vnw7jwxnXqashy2/EXXNGTeN
+	 YuVTA1NDby+aJtP5aYe9/lU6UKJFFPDdGZmLBIag6w+TV/Ya6T0iFrPOUeOslWq8QmN83
+	 nCAwuhXRkFSgxhM14DjFii9dwa+USLA3p3HYpBsTHBFP5Zfak9tMW/+9Mqs395P2dSHIq
+	 O6N+sKnOZG9eb/XaJa0FNen2l7+nhw1wkLiI4g9WPMVggg1evUwOs+dLH7RJPzTc8bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235009;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=5gozpypB6hx8aEGJq5yI/YY7iaCV7fiAD27MNAdgF6g=;
-	b=bwqoGofyTNoijZctVbuL4wVGN0DvdkiHAC4KbgE+hx5t6+KdliICt4RT0bCDwxVj6yEO
-	 j5ENtUNri4hkZEBY28zSPAkUm0WfCzUqCiy4xQ7BArqDwKQNltVPaSiTDBlI0f+o2HfpL
-	 qPKqwf3eadasxPJkIn0HlXOpF+PDgt6ISYnlnH3L248CpgxCNFaYw5iBkJrc2Y7W1Z5KW
-	 fKSDrpSCg6d9TMaedqiHGlhPCcHiNsbAOhUyOgMfB1tOBprTRLf8KerTyIKWs9ymnc8tV
-	 /t3uilPG90gxcTN+76cbzg+RrIYmlf591mait6LybctaXXecmgNybu3p/HSu+Fzc1qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235166;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Last-TLS-Session-Version;
+	bh=N022y/8yJJr2VkMmmRJA/m9VoH/Mzs3CobUwLuxv4ZI=;
+	b=pcEazLYveeNJAy0PsDece439BmERGj6nnMR6YAL5Sy4HVMS90RhfPpTx2pe+C+wVq2At
+	 OyCO0Z118a5cw+qmtsZ6ub0ll9wuPc0dY68Ast+gED/YSrliLklJLRM03BgO6DNPPBx/A
+	 JZtI1+NvcQdCJ9s4Ozo0A5846IMbRkVqnbcEIKEn9d5IC0/O7YUdecAZXpnD0eNWa1CAJ
+	 KqyVuzSK6yGD4XHYN3hJYDoSMMF6Y/pA7SyyIX38n55w1Na7gNppngvVOb/G8iGeMdmWI
+	 DMSor7gbSXYpGVwUBkdUbLt8yURfPo7vI2ouT8Uh+Iyhbhi5Frlywmqc545SvPE9f5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQtuWOd2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=RQQKALAX;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FB0606A686;
-	Wed,  2 Dec 2026 18:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 934F6606A322;
+	Wed,  2 Dec 2026 18:12:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 934F6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kQtuWOd2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D4A21F00896;
-	Wed,  2 Dec 2026 18:10:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796235009;
-	bh=5gozpypB6hx8aEGJq5yI/YY7iaCV7fiAD27MNAdgF6g=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kQtuWOd2YqB8w+Y1gvM5drztd5KPFYSRbn3juBqub6I7uI7k7i6YlIchkEKygMUm8
-	 HZgCWEhiLwr4q8jsAXKysPzviYvMlcS384jUp4f3ZRPNrD7agfZKLG6SNoJa6JkTTF
-	 D2mei1C3wBwVfMnDm+JRErtFKO9K4cfLsVuPFpUCFVkRAsTj7S4HV3gHzGhuTNqhPY
-	 cMutwK6vBWqQQblRFh1MtRT7lUnirFhgTX7vh1Zeh2emeo6L+g+Q5lHaZz1Fu40Wjx
-	 SV0VQl5i3lDUphnubWKoloCkqsxRZAb4QkULZsK1WGthdR15HewO0yANuDnJGGEn70
-	 955ANPpogt6GQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 346733808236;
-	Wed,  2 Dec 2026 18:10:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=RQQKALAX
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 45DEA10D0B7;
+	Wed, 02 Dec 2026 19:12:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1796235153;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=N022y/8yJJr2VkMmmRJA/m9VoH/Mzs3CobUwLuxv4ZI=;
+	b=RQQKALAXL9H/tBetThHE2a5eXlLdVBj7wtYXFkoIcrk2cCsSPrLOAtvg+Q7GWa+1C7ITZm
+	rah9r9laPxxDFk8kpZPObbOMPsRELRaJZ44QEZXq3C9yzx/M02Xl6HPTzKmipdDoHeJGA5
+	6bLOUwmT3yRIDA0o17TqUfBt+YhDpBQsJ3Ay7Uj4L7TxV3bOSxs0G4f25MYdcJ1Fv9S2Nb
+	aoNTmdayP0uiLap02idsPBSci+1+GU9bjTi1PLWfBUs5cfR+t+14qB4MBl/+hB0jZ9aRXz
+	V3If/2Uzh733kBnVLHaf2nxhNMy4I97+axpbj0NuWXvq0l9l2j0SuKcFLFMFQw==
+Date: Wed, 2 Dec 2026 19:12:30 +0100
+From: Pavel Machek <pavel@nabladev.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
+	torvalds@linux-foundation.org, stable@vger.kernel.org, lwn@lwn.net,
+	jslaby@suse.cz
+Subject: Re: Linux 5.10.276
+Message-ID: <axBfjlhZsL8gkbsq@duo.ucw.cz>
+References: <2026120143-straw-chef-ed1e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,64 +62,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
- completely before register_candev()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179623500800.2109052.9930280527279321877.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 18:10:08 +0000
-References: <20261201130450.2195418-2-mkl@pengutronix.de>
-In-Reply-To: <20261201130450.2195418-2-mkl@pengutronix.de>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, kernel@pengutronix.de, mailhol@kernel.org,
- stable@vger.kernel.org
-
-Hello:
-
-This series was applied to netdev/net-next.git (main)
-by Marc Kleine-Budde <mkl@pengutronix.de>:
-
-On Tue,  1 Dec 2026 14:02:55 +0100 you wrote:
-> In gs_usb_probe(), gs_make_candev() is called to allocate and set up the
-> CAN channel, as well as to call register_candev(). However, gs_usb_probe()
-> defers the assignment of dev->parent and parent->hf_size_rx until after
-> gs_make_candev() returns. This opens a race window for the user space to
-> bring up the CAN interface, while it's not completely setup.
-> 
-> To close the race window, initialize all CAN interfaces in a first loop and
-> then register them in a second loop: Don't call register_candev() from
-> gs_make_candev() but explicitly from gs_usb_probe(). Adjust
-> gs_destroy_candev() likewise, move unregister_candev() to
-> gs_usb_disconnect() and the error paths in gs_usb_probe(), to keep it
-> inverse to symmetric to gs_make_candev().
-> 
-> [...]
-
-Here is the summary with links:
-  - [net-next,1/9] can: gs_usb: gs_usb_probe(): init netdev completely before register_candev()
-    https://git.kernel.org/netdev/net-next/c/875041d10f35
-  - [net-next,2/9] can: gs_usb: gs_usb_receive_bulk_callback(): update state even if SKB allocations fails
-    https://git.kernel.org/netdev/net-next/c/047b4a90e688
-  - [net-next,3/9] can: gs_usb: gs_usb_receive_bulk_callback(): check for overflow flag if SKB allocation fails
-    https://git.kernel.org/netdev/net-next/c/4c7232b4d791
-  - [net-next,4/9] can: gs_usb: gs_usb_receive_bulk_callback(): add missing call to can_rx_offload_irq_finish
-    https://git.kernel.org/netdev/net-next/c/95467fe0aec2
-  - [net-next,5/9] can: gs_usb: fix hardware timestamp state for mixed channels
-    https://git.kernel.org/netdev/net-next/c/fbbbea41593a
-  - [net-next,6/9] can: gs_usb: add support for context analysis
-    https://git.kernel.org/netdev/net-next/c/b75689de01ef
-  - [net-next,7/9] can: gs_usb: gs_make_candev(): check can_rx_offload_add_manual() return value
-    https://git.kernel.org/netdev/net-next/c/c607f8879178
-  - [net-next,8/9] can: gs_usb: gs_usb_receive_bulk_callback(): use dev_info_ratelimited() to print re-submit info messages
-    https://git.kernel.org/netdev/net-next/c/046a25b3ebc8
-  - [net-next,9/9] can: gs_usb: gs_usb_receive_bulk_callback(): emit error message on invalid channel instead of disconnecting interfaces
-    https://git.kernel.org/netdev/net-next/c/d899445f970f
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="eP3s0nx6P62h3ny2"
+Content-Disposition: inline
+In-Reply-To: <2026120143-straw-chef-ed1e@gregkh>
+X-Last-TLS-Session-Version: TLSv1.3
 
 
+--eP3s0nx6P62h3ny2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+Hi!
+
+> Note, this is the LAST 5.10.y kernel release.  The 5.10.y kernel tree is now
+> end-of-life.  Please move to a newer kernel tree at this point in
+> time.
+
+CIP project will maintain 5.10.276-cipXX kernel for few more
+years. Note that our scope is limited compared to 5.10-stable. More
+information is at
+
+https://wiki.linuxfoundation.org/civilinfrastructureplatform/start
+
+Best regards,
+								Pavel
+
+--eP3s0nx6P62h3ny2
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaxBfjgAKCRAw5/Bqldv6
+8vQ4AJ9sS0bkSWKLqGbDvBB6pBh4Qu7RUACfeFQOI9mqgMWOV36wkBQURLsn+3U=
+=phno
+-----END PGP SIGNATURE-----
+
+--eP3s0nx6P62h3ny2--
