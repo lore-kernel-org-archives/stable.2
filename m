@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219361;
-	b=QRlgzKdXcyLJK5tZDSUTjZAV6i7JvbLD5BBZfDFHoj39q0GJAcXMYmhhqk/i0VSpWCNR
-	 5nZZgimirQm5WTc9xgzL5oQbSDkgw2Hbv5iW+byEKLFRUZQV+ivau5WRBY2kDdSFAU4+o
-	 WacXg4Kb6ApOn2Jb1Dc+0CMMBuXUluHLhARAKaIB6bUgQEOAm2HyShBIsg/opoWvXDA9+
-	 ONopx4Rq6tbZ4InfXxJtJ6rATYztqYDhk4uRoWWmriPHInJXm17rx0uUQ7HBwL1jtQMqo
-	 KO0QDJ+wNbkBPaycD8BXPJp70LHkkt+WSxJET7aoOlT4LkWRqiNIqwnn22ts1n2ROjg==
+	t=1796219363;
+	b=PO5DaNYaltUmVU9CW2YjhtS6NWSK8Gd7QRhqWzRXJy4uoxwARp+bXWvNUzicmNLPiq9E
+	 GBnmq22prOVpRFyV6h4y6vIgdS2EsWhGuEvJbXLuQ4tedLsecvpGu0misRPDXfQvIZOWE
+	 tBtRKpJbVj6U8so1HrSU9qUFFPoyR5N4Y9ENmlPK3TMt8tJpoaB043RiFKrlPqkw1ROd7
+	 N1n86JwwsBjLKgZnKP+dJqSobhMHE+3I59TopjkMhmdVE9W5D9tyI2OBGRzix4NpqtVnD
+	 /drQBYKBoGmZH91lblJ78nGeqVNf/I0ijIpIV1Ottn8cXdDvjvaXb27iuuQhVk3xGsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219363;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4CMTPQGH5rjKkVC7EJKzfQzUbqPXgoPvzez4h3Aot7w=;
-	b=JcGvUQmhaESjRfB/engRIF571QFjsDN7cCT1XnmCEdwtE9PIr2D0NYUvJfja5A95vCoQ
-	 WNRvT951lYLoYkOn6o0vt5rrAobYQp4efWj+t4ppxmsftsnS9zjHNhIHeY2Ch3k/bDcKM
-	 oY5KHnyVAqnM/mhMqAwAG99Tiiv5fcTsayftTo/j7XXeJsFVKbGmKj9xh9OitmTnjX97r
-	 MtvOcw1sv7OC8ngsCKnO/Hxv+ukFssRssUDscndeSx+lQqPaYOV8QCefRl+e4pYSU2iUH
-	 tfwEiFbVLEls+dA5qcd8uHe/h9UFSKB2DWLYwlEt5rlbqPmNtIgpFa+d/EwLH8S74aQ==
+	bh=ITSUWvZrWRgdvxVt7Evr5dCIUxOgjIh40dQjV2qeUU4=;
+	b=thL+OjkkzHrinGd6GiUAZHsdEmWdAvBUAG6voUHSqE3XHFjh5qX3tWwLaZFGXumxalVN
+	 14XmWc/t5qNe1m+PAmnaiFAzKptBQvMh1f0fTBrFAf1IyofssD/iPT+IDcrveNcOo7puk
+	 CKhZtwuXs9sbvqhPiIPchnvjRcauWC2uYKWF1SO5CnUujANrBjLoG26ByOzFVlbpaUlvK
+	 5/tipYMLpLWz3fLXmXF4NWqHh4vtBenTsWtVFY0vJndylQumOLnC+o4tz1xidv3bNw7w1
+	 asAqKnOpRli2/BWta6j51QesPh7YhlcC9I96lcLaomcdW5zeth39zEw8vOZDahFKdlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhFCKv04;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m393mL2f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C09606A32E;
-	Wed,  2 Dec 2026 13:49:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3189D606A685;
+	Wed,  2 Dec 2026 13:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhFCKv04
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51A071F0089B;
-	Wed,  2 Dec 2026 13:49:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m393mL2f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06B7D1F00897;
+	Wed,  2 Dec 2026 13:49:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219361;
-	bh=4CMTPQGH5rjKkVC7EJKzfQzUbqPXgoPvzez4h3Aot7w=;
+	s=k20260515; t=1796219362;
+	bh=ITSUWvZrWRgdvxVt7Evr5dCIUxOgjIh40dQjV2qeUU4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dhFCKv04wgHER4Cyo8Hh8C1rhrwA/X1tX78i4W9wjKMpd8pm2scWeYKL2cFyieSfO
-	 p09Jx0FFC3ijNK4x1glYNjoXeZp7WGDhfqGlLKi99meMO+jACKwEjrkx4EJY6F2ZkJ
-	 6moH5njWYnY3iqzNqbCLFANXu0ljyUS85rh+4GobBDRU83eEbg/7fisJZsK/45Gv8Z
-	 X7HMvwM3KY6rYg3Bz4oPyUSSjT7K6WgcfyaVxSVc4EEjKj6mHN0RleqNYuOav/1RSr
-	 yRyhEf7YMDijMY/E5r9lP+1zhJebilrt2v2sQZLFliklgtLkhTSN8KwC2fkv4CsLnb
-	 17+U65mDqOA1A==
+	b=m393mL2f0E1Ad86eVnj2RjSVg7L8Qn/FDQFDAZAfeQqAMle2xF520jyJ4lGMLAUoF
+	 zrTlcYBxWCdLvV6IC+rpQ1273BSinJ/w3OXxuq1AfkljhSbzSSFTw46Ftm87p1krey
+	 FOz10Jv3ktQnvKtn7zsLGq6M0FOKnwS608WnRx+kBVc39OeDhnZyISw/jyS3bqjOcd
+	 LdbNPcZl67o296yPtwr/+YwT3WJJ7f/ddpmqmyrnMk218LLTPjwatiFw1AwYyWfLkW
+	 r4//RC8ihqXq8LBA0gqkLO3OMsrd8XjSeroebAjDAw6KFIN2AKhjYT+n3xbi4eZyza
+	 vffTJ0jVwMsnw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
@@ -47,12 +47,12 @@ Cc: Sasha Levin <sashal@kernel.org>,
 	yung-chuan.liao@linux.intel.com,
 	broonie@kernel.org,
 	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>
-Subject: Re: [PATCH stable 6.18.y backport v2] ASoC: SOF: Intel: lnl: Enable offload for UAOL link
-Date: Wed,  2 Dec 2026 08:48:33 -0500
-Message-ID: <2026-12-01-1-daily-reply-0020@kernel.org>
+Subject: Re: [PATCH stable 6.12.y backport v2] ASoC: SOF: Intel: lnl: Enable offload for UAOL link
+Date: Wed,  2 Dec 2026 08:48:34 -0500
+Message-ID: <2026-12-01-1-daily-reply-0021@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130071808.405-1-peter.ujfalusi@linux.intel.com>
-References: <20261130071808.405-1-peter.ujfalusi@linux.intel.com>
+In-Reply-To: <20261130071705.32639-1-peter.ujfalusi@linux.intel.com>
+References: <20261130071705.32639-1-peter.ujfalusi@linux.intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,7 +68,7 @@ Content-Transfer-Encoding: 8bit
 >   commit 978152b2cab5 ("ASoC: SOF: Intel: hda-mlink/lnl: Convert offload
 >   enable functions to void") is not backported.
 
-Queued for 6.18, thanks.
+Queued for 6.12, thanks.
 
 -- 
 Thanks,
