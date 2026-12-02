@@ -1,49 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202812;
-	b=IBuR9v64j8/Ae8Pc2kTbE41mp7RU7lnv277GPUFl0M9FZJerf8aKnK7pDMzAgk8EwBxR
-	 AVzCUNIGOqtTOEsRhvgLEgREtA7/9reL3Lp6VC7uSzTRuwCPkOohMm4r8LdAWhDu8Kb1G
-	 c9ZQRroORu7+1Q1PjQCbdkzpr/wrDnCUZ/tG4RowYlRZcp3UMUvbQ7yhqYQ/p8sEtL0uT
-	 OsOdX6PK0ZGrsgCu4RYYS/0ihWe87FTw8ukVnndUs31xC7/DkIfo1sh5WDzF+otJDSo6V
-	 sMQrxz0CkEZu0LNj8PA0dQDPnL4J4C0xn4mkXkpRjdeTaFXDipSDcaWZX23+h3u0I6w==
+	t=1796202875;
+	b=epoDWJuVsK3yqKkzZeIwLZmrMIARqoHbSMj7PfaI9IlvoE3V1ltUvj1Cr6wqg6Lc5rIS
+	 IS1hOJxpVSrTdXOeG5QzWSTy9xNA8lBfJNx+1Qd+7a8yipm4T9Zme/7NBJ/j/B0PSrEMp
+	 FPqHUUOIfKUoFOxg7lMbHIlrubdBCrSM8oFpzyxAkwXuSbnOg+QlPstTYGCjija6h6xeH
+	 0B3pXbtM6vOMZbEkYptGRZKX5GLZGbowUUjjN41k9sJmZ+c9Zk7W7k7odFsbwQfqmDXth
+	 fN7Q3zj1pims8xhlRcSxBOVQflh9dxkH9MtkLxxtEqz4n6Y4D4o9lYYcLnj5nADvkGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202812;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=t07xegmjlK5YW4/DqBXXyaLkAAx7RnITaYnsW2tISTg=;
-	b=qM+0cJaWWuJEURMH0XHEsdboY/MksGN6CiMPqIOSR//E0teoHl1dQk5HuGQl/dXODeY5
-	 WWNknoK2TV3IqiQZaPR3iBfIlaVicgGSriXxHQncT12KRJ6fvo/BwRdtdEQSSKM3n26KH
-	 31dmYcm1DpCyYYHU3bfSx3EhvmZjFS9J514+8TdXHFcn8+bcfL54Z1w59hYnABVWRn1DK
-	 cilyoH7tqyAG/8SB8ahqr8pGx7MvRpCo2aq3YwZaSJDiNQkfFoovIleekHPExr8MiXK+A
-	 IrK37qLvv8AuiyjR6O6850MgNXYIjO8uwA0s7qymQ2rSZ7IbSaXhvmAM+/P16R+RM0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202875;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MegnQdgRjedNFEPD81wR6urSqCZtoQO2n3JVxpr0Qq4=;
+	b=ZySxqp9GBoTXwaR4vx2qWzZ+efJlbPxMf5NMt7nyTZ2IzgPE+epeJF+VK1c7rMbFqoPN
+	 E3vUX9zrfLcU9wwPgVa0so2YNgyLLrh28DvwX7GQSb2oQwPa/fH6l0qRIxkeZfKbaLjwj
+	 y7/1qeoh0MRk4oUcqKNo/e4WAkZbd0+hwJSmxPq5WNC7M/cXQRKxHXlC/xS0ED1Jhe0By
+	 kNcmta2UUZCLr0YA7rNqmeYVpY06s7XmOs13N7PJmn0g0bYLNSoOhMoTl4tYdvdBvPF0d
+	 pV2pYRRQzlQqKwtYh3D2e83LFqEax04EvIvFGUgXJzAl8Z6ljgPvAYqKgqjg6MIspvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=N1p9WqiI;
-	arc=none smtp.remote-ip=115.124.30.97
-Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IAT+zUKB;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC07E606A31A;
-	Wed,  2 Dec 2026 09:13:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC07E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7194606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 09:14:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7194606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=N1p9WqiI
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796202808; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=t07xegmjlK5YW4/DqBXXyaLkAAx7RnITaYnsW2tISTg=;
-	b=N1p9WqiIodDydETq7O3QDrNanJClZu9YPKwUfzaxHnQxyug6sVl2pVdQFnHUzz2ouCIm7Q3rEjfsSZ8nJct3iz/NjNfoyRLCWlf0ugryt/osB4Sts/TolvUuRaQDUiGbDcs4nVIxf1FSZNK5fvILBJXScqjRhzs0zPFHmSPfCug=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R571e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG8kfrX_1796202800;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8kfrX_1796202800 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 17:13:23 +0800
-Message-ID: <7b18ca6f-3066-4b43-a680-b4a5653ba59e@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 17:13:19 +0800
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IAT+zUKB
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso118260255e9.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 01:14:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796202873; x=1796807673; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MegnQdgRjedNFEPD81wR6urSqCZtoQO2n3JVxpr0Qq4=;
+        b=IAT+zUKBgxahSVpFSVzzJzfjOnw5+sNDzlij41mDQn43mYSs1Qoyu2AQv1Xo2Qtow5
+         5EUGCnmSpis9X77hseTNJYATIcMIGFF27WLJHzfLPYRmhTFYkOjKBFzmXlp1yz088cLU
+         rApRC6xNNf2drmB5gOKAzelnjkLfHPuNlK5pD8KPUr4H5ThTr8cq4AU4BKhSwJppGVRW
+         U68rwUcYRPA3cJqxgAqDiy4uIoY65SzGiMsdkE0jvXAm1rFIxbFTErLu3WDuz/FKJ2R7
+         x9PEoYPIBcLUoe7KDE431bPQm98HF3NZCBqqXphl1jZ7z43isxasKUDHuJ1ZzbLglpeN
+         uZZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796202873; x=1796807673;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MegnQdgRjedNFEPD81wR6urSqCZtoQO2n3JVxpr0Qq4=;
+        b=cCWNlyVGO3A5QwnCRohsnmw8IeSVFKrSYdLxWvNoS5eb/AZTcLD/ajrtMZ9u9b6hJV
+         yGZ8GWF7QbbwqLweeYI2AOYTvCj8PADZ0t06HcwsUfrv6S9yGlxqZxKYUANN0yIU+tvi
+         rL6FQNH2HDWVJ2d31ut5a/k5U8DiPeMnJFR1nFQ4dNSIhVp0v0LLHJzSCsM+zV7IgBHj
+         2X0P1QZu+czbQV3ZqN1X5M19EjoxeUo+uTSr5x895O0W6ZsjryP6FP8BM/8ZeVDoNQhw
+         V9ogPGd/2iVLe65ldajWMKhE1aqmEv4mgH2XjXOilEZQSf5QNLnzaP0opKI4f/WHqE6y
+         6Kwg==
+X-Forwarded-Encrypted: i=1; AL+hErGzXZtwrKMK1wfigJ2/o+msY9MXyDTTrzBmRqC+RMvvnDi19q+AQo2pnHWtZXgfEO9LksGMFaM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Nn6MAUW/8rGE7ENiG6tbZoFh50pQvMldCAiqog+XEgdaliMeH
+	NIxLuPGBH6MRIVwSxapF7jWscXnzZfsqwV/hki7M3cvVnP0yqKurZqCpa5WUTQQmhng=
+X-Gm-Gg: AZFdTZdq3rKK4COI5k6/y+r0EkGEqpnSCmzoxQS6vUnj9c159V4ww1PJqIWXQwTIPcb
+	1DvwA5NCAghtMVZKfMKRNfi7PbYGsNjLydPPOkrnn4dt/iEB2dfhzcRee7/HcQOdtmVGnjC0+yr
+	TaDTB6sTpo8xlsjao9aZbUPwrAfFal0A7cSflnGFZErAwIaesl5306aRM8iZGBGMuNeSAn8bVbi
+	QdSXEBftOCU8YBjW3QnclMeNTXxPG0+3eaYs9hqixkgLnKvnox5wPsXfy+ToSoyY3Vkmkx3oR2B
+	fifi+Xf2TtFIDD3Nd9yXdqHkaTXUW5KTdbkRRDtjqXjYVt5Xpnjwuxt158X/mqMcviMuyvtEhd7
+	7x5fJPAvTcBSJzJ0oBSzDs4iMeN5jCPNC3BIS4AIyo04gzpvSoCFHf8Rs8qdA6GT5ss1PvD2+Bj
+	o9/kpo1+Drkeip17nQ4xFaumuikwEAlefgkPEU+7dtrqSjZ8UGvcBlBZYNdlnQPSqRzffU+UBOR
+	EVWX76jtS68Lt0dtgZd+oc3X0S6e1078n8tD8x4CbjSuyNG0oDtb46oaXZOcvRgNYIolm05qpHc
+	/BpS/vknbJ+eXtZMVXoDmb3ZyP+geF3K42JhogQ/nEsQqNFMa3qjzb0chezplUOTYrIFNJ4XvKf
+	Z7aPL7foy1dTZwMwx
+X-Received: by 2002:a05:600d:82c5:b0:4a3:5aee:2c25 with SMTP id 5b1f17b1804b1-4bb88822642mr902654015e9.31.1796202873192;
+        Wed, 02 Dec 2026 01:14:33 -0800 (PST)
+Received: from ?IPV6:2a02:3033:27e:6449:f0e2:6233:74e1:8263? ([2a02:3033:27e:6449:f0e2:6233:74e1:8263])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbbaeb1e4csm361589785e9.13.2026.12.02.01.14.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 01:14:32 -0800 (PST)
+Message-ID: <ef625d7b-2cd8-44d1-84cb-bbe5545b6ec6@suse.com>
+Date: Wed, 2 Dec 2026 10:14:30 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,90 +94,63 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 08/32] mm/khugepaged: flush file after unlocking folios in
- collapse_file()
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
+Subject: Re: [PATCH net] usbnet: don't lose rx mode updates that arrive during
+ set_rx_mode()
+To: Mahdi Yari <m.yary16@gmail.com>, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
+Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261202060513.660741-1-m.yary16@gmail.com>
+Content-Language: en-US
+From: Oliver Neukum <oneukum@suse.com>
+In-Reply-To: <20261202060513.660741-1-m.yary16@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> From: Chris Mason <mason@kernel.org>
+On 02.12.26 07:05, Mahdi Yari wrote:
+> usbnet_deferred_kevent() tests EVENT_SET_RX_MODE, calls the
+> minidriver's set_rx_mode() and only then clears the bit. set_rx_mode()
+> may sleep in a control transfer. If the rx mode changes meanwhile,
+> usbnet_set_rx_mode() sets the bit and requeues the kevent, but the
+> trailing clear_bit() wipes that request, so the rerun finds the bit
+> clear and the new filter is never sent.
 > 
-> collapse_file() calls filemap_flush() when it encounters a dirty folio in
-> a file that is not open for writing. At that point, source folios earlier
-> in the range are still locked. The writable-open check is racy: a writer
-> can open the file after the check.
+> This was observed on a machine in real use: an OpenWrt router whose LAN
+> port, an ASIX AX88179A (0b95:1790) on cdc_ncm, is bridged with a WiFi
+> AP. After boot or a USB replug, WiFi clients could not reach hosts
+> behind the USB port. The bridge enables allmulti and promisc while the
+> first SET_ETHERNET_PACKET_FILTER is in flight, and usbmon shows that
+> request as the only one, without promisc:
 > 
-> On ext4, the flush may need a journal handle, while EXT4_IOC_MOVE_EXT
-> takes a journal handle before locking folios, and a journal commit blocks
-> new handles while waiting for existing handles to be released.
+>    S Co:1:009:0 s 21 43 000e 0000 0000 0
 > 
-> Consequently, we can deadlock: collapse_file() waits for a handle, the
-> commit waits for extent movement to finish, and extent movement waits for
-> a source folio lock.
+> so the adapter keeps dropping unicast for other MACs. Setting promisc
+> by hand afterwards (ip link set eth1 promisc on) sends 000f and fixes
+> it. The cause was found by reading usbmon traces and the code, with
+> the help of an AI coding assistant (Claude), which also helped write
+> and test this patch.
 > 
-> Let's fix it by deferring filemap_flush() until rollback has unlocked all
-> source folios.
+> Reproducing it needs no kernel changes: add the cdc_ncm port to a
+> bridge, replug the adapter (or reload the usbnet modules) and watch
+> usbmon for "s 21 43" requests. The race does not hit every time.
 > 
-> This has medium urgency, as it can deadlock ext4 in some scenarios.
+> Clear the bit with test_and_clear_bit() before calling set_rx_mode(),
+> so a request made while it runs is handled by the requeued kevent.
+> test_and_clear_bit() is fully ordered, so set_rx_mode() reads the
+> netdev flags only after the bit is cleared. No retry is lost: the bit
+> was already cleared whether or not set_rx_mode() succeeded.
 > 
-> Fixes: 75f360696ce9 ("mm/thp: flush file for !is_shmem PageDirty() case in collapse_file()")
+> Tested with that reproducer on the same hardware (Intel Atom x5-Z8350,
+> AX88179A on cdc_ncm) running OpenWrt 25.12.5, kernel 6.12.94, with
+> this change backported. In runs where the race hit, the unpatched
+> kernel never sent promisc (4 of 4 module reloads) and bridged traffic
+> failed. With the fix the requeued kevent sent it (3 of 3 reloads, 2 of
+> 2 replugs) and bridged traffic worked. Not run-tested on net and not
+> tested with kernel selftests. On net, usbnet.o builds with W=1 for
+> allmodconfig and allyesconfig without new warnings.
+> 
+> Fixes: 1efed2d06c70 ("usbnet: add a callback for set_rx_mode")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [ david: rework code; simplify comments and description ]
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
-
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Signed-off-by: Mahdi Yari <m.yary16@gmail.com>Acked-by: Oliver Neukum <oneukum@suse.com>
