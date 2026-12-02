@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207270;
-	b=0UuALBxbC/guPSE/TCs9lChHyoFDRZ8ScuHO+F21Y0xAjC6EDUcjhKg/el4SAa5eW3bt
-	 dbiKvuAINYdd3IS0NF+tsnAWlsJsieuwOHRzlW91Sewt7TSveZck8wYRT8JhPC3dRzw03
-	 T7k+h5phPSq9fisCtbE6DOLcdTE/1W554QLk/FfAA81XPFjXpet2r0kriE7q9bsiXaxce
-	 Q/JbHmi0R8oTg9HQSbm2tIe0utqv55ljkpqkDg7REXKE43j0fbPly9n24A+W9i47IVP2a
-	 um4BAYzyE6hHTY9V2zkJMiqaM53r2VZI/RmlCEMpwJw8IHc4YmFJxRYLmH8imqiSByg==
+	t=1796207273;
+	b=DRhBJUeUMJ0HMtCw7Vzxp0XVXCdLizH8XGl//MmQJNDawjcfN2hzO2lGPoGGWuqIQ5pA
+	 qxWiJS5kXpyxTJStl+efIOmQTePqXzClLOvxzbJewxdwUESAiV2EA0CQ+XmZATR1x0qXF
+	 u74fNicBzOZHJ9KIkVIduMOtQU5rCoTXpLa35cxtDa/4aQ/Hc8IH4PkvNfYT8uUN2zxF+
+	 Ze+s5h7oOdjlBJ2U1l7QJgAfzlhTx2rCQnZvEsR7MH6r0P4Ae88DIvhIT3mAOt4XLgzpb
+	 Xrol6HwBsRyUZoYaA6A7eTocS1ln7m4iVPEiFnT/N3ZTuKpi27/QzFb1enXpjoOXVhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207273;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XwLNci93FWkxUoE81rjpdLJh9YU1LUzH7n827ZcAzmo=;
-	b=KvMx0gpIBIyInsqHrqLrIHUeP+mHDCCc5kdN9Mtj2srkmy6ldq4EYaL+zG9B0SFW5ktG
-	 /Kc9vjNR/ZKuAKJmH4H/C85pvM6opFGkyezqSNGppOJgNmmNUiemPOyJsVUghzREdBtOr
-	 KGanJMYfGPe3j1W7OtFUbLJRdE97l7adjs2iy53h90HrOXC57Y6GCNXfiH1N3REQ9bDiK
-	 esojHsUgKSDwuhbKoTCvNWTzmc7Ws0+Ev+cq/1FzZ+XCpK3wpCulYaIb0KGv28F0zZDay
-	 7SjfWWT5VO4e7L5hb6kukVpwheynuai07JOJ6O7fHuxJtBs/4jIvuzeJWzHrMw1VbHg==
+	bh=qZW79J5WUSdpopKr3y0HZXgtjPKwtCdvuxLyH977XPs=;
+	b=fANGE/CI+//wvRp1p3819Eq7bgPuGkB4WFWkOce53Tqkj/AE1lH07YMbJCpdlNaNnDf+
+	 eKVoQtV94P8HpjElHqcSFBOhPcNTLh68s+lET0zPCUaQOS60q8YA8agkUruyUPQs/UpV1
+	 jquGv0DqKE3wMYbzFC1/jOYOpT0jvZfxE2RUDS0BD7BIWOmqbao829G2n2vqKhSb3nsk0
+	 DhK8XOtsLHpOBHwzuVS13h3L5MkFa0lK/OUeXLV9iVClfAEHf0Pt4EGPPpZgX9meSCzi7
+	 Kkd8rkxv3+Qwr7mIOAsgQnzwPpwjnKyKwP+J3AjTfwIvOs5Xky3BBKApImAPqxA4+mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0RGgyzOf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fXnmmIgS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E20C606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:27:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1DEC606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0RGgyzOf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFD3E1F0092C;
-	Wed,  2 Dec 2026 10:27:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fXnmmIgS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76A3E1F00897;
+	Wed,  2 Dec 2026 10:27:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796207269;
-	bh=XwLNci93FWkxUoE81rjpdLJh9YU1LUzH7n827ZcAzmo=;
+	s=korg; t=1796207273;
+	bh=qZW79J5WUSdpopKr3y0HZXgtjPKwtCdvuxLyH977XPs=;
 	h=Subject:To:Cc:From:Date;
-	b=0RGgyzOfp7xAPJ0PsGZAirPix2fKGpbgPJCWtXWskR7f6i/lWbf4mkJPXWYI/jYh7
-	 zfg8AGFU6+HfJfPSdLwfptowXtU13iHUJKwuDExt5aarjTs3e3IIROXPksqQHk2iQL
-	 AG1xRG52WWu+le64Pg0iRDW1hAglzp8UYuS/2+Bw=
-Subject: FAILED: patch "[PATCH] drm/i915/psr: Clear CFF state on flip flush" failed to apply to 6.18-stable tree
+	b=fXnmmIgSmFUug26TDw9uijZpxgHr5VIBKGrIIoaPhdEQvWOELqASIEf3USdv/TITD
+	 JSrj8Trv7JZogJChkW1z8AybeIBDKByqhBtHrWUYoP1w03GdPjtjjnRAMUwmQEoUbQ
+	 g+WO0FmmEOC4R12Ttc5uTo2oGtvs8g8/rLMrLXZE=
+Subject: FAILED: patch "[PATCH] drm/i915/psr: Clear CFF state on flip flush" failed to apply to 6.12-stable tree
 To: jouni.hogander@intel.com,joonas.lahtinen@linux.intel.com,mika.kahola@intel.com,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 11:27:46 +0100
-Message-ID: <2026120246-vastness-cider-e4e5@gregkh>
+Date: Wed, 02 Dec 2026 11:27:48 +0100
+Message-ID: <2026120247-shaky-unbutton-2043@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 9bf9ced37e60a6c947a481385cd9ed919f14cf36
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120246-vastness-cider-e4e5@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120247-shaky-unbutton-2043@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
