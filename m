@@ -1,109 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201101;
-	b=Q9/GgPZd+DwZ0DyQEU60spL2UGFAYKpi5GoXQHAwVuv7otMklIPQ1bIkM5SX7gwEoqsO
-	 j+kzFUY8LHyDgiEFqy6rXeJuWfiDpm8C48PHv8oVoLvMRPtbfZBc5VqFaCH4J9dyHxaZL
-	 YnYVITMNVrwCoD76Qzu9CZou6jMp18GMn8zbXcuwuVEH5UMBi+Qtjo1YXEE5lk0sc9B6q
-	 5S5ITlSy1qR5/DG/NLpmYL9ddJKu0+tt+f0vHPrA6lYglBkzzSZf5bU4Sjfn3bmShtHg9
-	 1bEM2Ggtfhz8Qyv25KAm+duN6yckig+xNP3mTcg7mt8LWIW24nnUyq/t31SNmmFU2rw==
+	t=1796201217;
+	b=bTXkNhjMyw4I96s5aS0lbVrEDoiS5EWyrUiwcDnqnUwq7lhVcKfk46sNSRsmM0wIpVgr
+	 rv6j8QvFkONsq5w/b2MJGG/r5QSgLdBKlV1HPBZlOaSwmX0y2+QeaEeEmDuhl3eN6c1JJ
+	 YoDoPp4ecRoHBPFAoWa2+zof82lwBaHSnUKxBCy/2HVPewUWjFmnkCFP7XAKpAR1qOPmL
+	 q85NN2WysQa3u9UPMXJxUS8ZWWlQOUyfCkyacjC9i3VUja7es65K4jpQpfw5sEfKvZd+f
+	 OxzdhrUkhpo6+Gg6HK69549Q8qC4EVFRywFjX/qaYB2Vm84avMUlFqXgi6B99POnzQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201101;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=nSOr9jUiJlMVKSucPrgbQL9RqR2n/4QaT2bBxL71ki0=;
-	b=n0HWQcI93Z2KlKC0FmTIV4zA1ipyk8pwY+GgpnnGuDFniMj4E2Fd8vTC1vucCA1qk3c4
-	 1DWZg/GDxp2HNHPyiE79r2tk1jrDGh6bqDGhu7qnt+ekQsNvMR5lxE8OLZG8Tm3hypSZu
-	 0nXiFweZtzbhqSh5g2b6IS1kfEu6KveO0i9ZKeIox1Y4Up1ggzb8+ExoSWCn6eF+SNvry
-	 j/aisxeMzACpzhqCa/mjwietYlwog3IM2ZxJt96Xt98TtNQTXBdyqui4BIsz431SoGCR9
-	 ShU/rBlPWssOHPh7fTcI8/FsoxGw2AqSlYmQm2zb609dXOWPOeGJfSlIDQCMiPVMJOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201217;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=X9zZtpBTNtwIeKmOEiZ6v6fbm/DBfQrHDFlivSmpwJY=;
+	b=UgWPbeb1oUaxdgZ7sn86403xYE5n4COnUiQQ8xvNhTaB+bEW3+0SMKrmCILmiWOmYa9z
+	 z0Fp63aw5fy4S/x0wjzB6627PDX7kM6lmBFCSjvYQ69gR8UePFugiYMO5mwb0x5tMHE1n
+	 +0qq93r6YcAtuSIpt98Rlj8tok/L5DY2oysarEnUlmz5sYZcvY/v2uaHKzApNhbs/qAu+
+	 esBinATUDTnbyM+W17RZ0+zO9Gx820IqWCcrKmzISoOeeEtNReGbksMOkZmuBrGk4h+yw
+	 hV+LcKVNDFyql2YYSr9SxTI8ANU4Y2moqYFq2qIMTu5W7MvbBXsMAh5N++hYzPfYl+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hjG1NhTJ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iwKlx+N9;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=o8PsiVpA;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1f7cy0Rh;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HdMNyWRb;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D741606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 08:45:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D741606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7CE606A699;
+	Wed,  2 Dec 2026 08:46:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE7CE606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=hjG1NhTJ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=iwKlx+N9;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=o8PsiVpA;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1f7cy0Rh
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id E2A99222F7;
-	Wed,  2 Dec 2026 08:44:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796201091; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nSOr9jUiJlMVKSucPrgbQL9RqR2n/4QaT2bBxL71ki0=;
-	b=hjG1NhTJ7VSuJNHCnnMBaZJvA8ip08byq4n2FePK8gxs8AV2V+vsB8piWXgaBxy6/0ejaf
-	J8dgpsVrSedUpf6kWeOCKhDPZwsL/Gb/9FlEm+XxGwjxmfo1+9VxTM8CxtQxt4uIHm3YHL
-	TJ25DvhqskO1+oyaottxNVqoJvUu0gY=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796201091;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nSOr9jUiJlMVKSucPrgbQL9RqR2n/4QaT2bBxL71ki0=;
-	b=iwKlx+N9lM0nCdx55mNFWg6cXKwzmOMfZhFp+n3qKjdX94J2MaIe75wUIdxZhoLYyXmm7P
-	4J0leDswPshWTkAw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796201089; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nSOr9jUiJlMVKSucPrgbQL9RqR2n/4QaT2bBxL71ki0=;
-	b=o8PsiVpAzl4r70rjgNBRgTa8bOGDpRCvVYar1rWQAaCFsevqQFt1nZuIj4ktdO9gydvhza
-	OuuRKS+1oz6JQna6OfqPLLSb9lKh4WdQ3bmX7wW9hcljdckpCFn9/2VqdQLVzStv30YU7z
-	8cjrxpv4nEgMc1tqgFnAuXALtW9aa5g=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796201089;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nSOr9jUiJlMVKSucPrgbQL9RqR2n/4QaT2bBxL71ki0=;
-	b=1f7cy0Rh2gWuhMLRAm0tA26Te6yNeofmSMZP5O/TYiNSSJyjMHXEXJ2DbZXT3FHPsVQt4R
-	ZR1ze5Y+JUg21TDg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 6275513505;
-	Wed,  2 Dec 2026 08:44:49 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id DKFvC4HaD2uufQAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 08:44:49 +0000
-Date: Wed, 02 Dec 2026 09:44:48 +0100
-Message-ID: <87pkvkxe9r.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Jaegyun Lee <dreams200260@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Neill Kapron <nkapron@google.com>,
-	Takashi Iwai <tiwai@suse.de>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HdMNyWRb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=X9
+	zZtpBTNtwIeKmOEiZ6v6fbm/DBfQrHDFlivSmpwJY=; b=HdMNyWRbCxAzYfsUQx
+	kODcLk6u/o2XD9cG3MH528sqGF8n9DdOK9hBA2L+b/c9JNHuq0N+9pL754g7z+4D
+	vA6KeM0yondnpH3kTfTrnGUIHeJWSmUlkllYCWDXj/IVjotg+bt0JAboWeQDWGiu
+	hUi4WmhYXbr4AytkRYdhTDkvQ=
+Received: from ubuntu.. (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgCnD5DG2g9rP7+kJQ--.38053S4;
+	Wed, 02 Dec 2026 16:46:05 +0800 (CST)
+From: Ma Ke <make_ruc2021@163.com>
+To: davem@davemloft.net,
+	andreas@gaisler.com,
+	o-takashi@sakamocchi.jp,
+	make_ruc2021@163.com,
+	u.kleine-koenig@baylibre.com,
+	bhelgaas@google.com,
+	dakr@kernel.org
+Cc: sparclinux@vger.kernel.org,
+	akpm@linux-foundation.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] usb: gadget: midi2: do not repeat a MIDI 1.0 message at a request boundary
-In-Reply-To: <20261129140209.547953-1-dreams200260@gmail.com>
-References: <20261129140209.547953-1-dreams200260@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+Subject: [RESEND PATCH v2] sparc: Fix leaked platform_device references from of_find_device_by_node()
+Date: Wed,  2 Dec 2026 16:45:56 +0800
+Message-ID: <20261202084556.1829535-1-make_ruc2021@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -112,91 +65,110 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[7];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgCnD5DG2g9rP7+kJQ--.38053S4
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZw1kGw47CFy5WFW5Ww1xXwb_yoW5urWUpr
+	ZrAay3GrW8Wr109r4kXr1kZF4F9r1Iyws3Wr13KF9Ygwn8JryYvr1Fqas2gFW5trWjka1j
+	yFs8tFW8J3yqvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEVyIUUUUUU=
+X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC0w2Ik2sP2s0d5wAA3M
 
-On Sun, 29 Nov 2026 15:02:09 +0100,
-Jaegyun Lee wrote:
-> 
-> In MIDI 1.0 mode (altset 0) process_midi1_transmit() converts UMP data
-> from user space into USB-MIDI 1.0 packets through a per-cable byte
-> buffer (midi2->midi1_port[cable].buf/pending). process_midi1_byte()
-> returns true when the packet it just wrote filled the USB request
-> (req_buf_size - length <= 4) and the request was queued:
-> 
-> 	memcpy(req->buf + req->length, p, sizeof(p));
-> 	req->length += sizeof(p);
-> 	...
-> 	if (midi2->info.req_buf_size - req->length <= 4) {
-> 		queue_request_ep_raw(req);
-> 		*req_p = NULL;
-> 		return true;
-> 	}
-> 
-> and process_midi1_pending_buf() then keeps byte c at the head of the
-> buffer:
-> 
-> 	if (process_midi1_byte(midi2, cable, port->buf[c], req_p)) {
-> 		port->pending -= c;
-> 		if (port->pending)
-> 			memmove(port->buf, port->buf + c, port->pending);
-> 		return true;
-> 	}
-> 
-> Byte c has already been turned into a packet, but it is kept at the
-> head of the buffer and the running-status state is not advanced, so on
-> the next pass it is converted again with the same state: the last MIDI
-> 1.0 message of every full request (127 packets = 508 bytes) is sent
-> twice.
-> 
-> Reproduced by having the gadget write 1000 distinct MIDI 1.0 note-on
-> UMPs to /dev/snd/umpC<card>D0 while the host reads the MIDI 1.0 IN
-> endpoint:
-> 
-> host /dev/bus/usb/001/002, gadget /dev/snd/umpC3D0, MIDI 1.0 IN ep 0x81, sending 1000 note-ons
-> DUPLICATE note-on #126 (note 126 vel 1) = packet 127, byte offset 508 of the stream
-> DUPLICATE note-on #252 (note 124 vel 2) = packet 254, byte offset 1016 of the stream
-> DUPLICATE note-on #382 (note 126 vel 3) = packet 385, byte offset 1540 of the stream
-> DUPLICATE note-on #508 (note 124 vel 4) = packet 512, byte offset 2048 of the stream
-> DUPLICATE note-on #638 (note 126 vel 5) = packet 643, byte offset 2572 of the stream
-> DUPLICATE note-on #764 (note 124 vel 6) = packet 770, byte offset 3080 of the stream
-> DUPLICATE note-on #894 (note 126 vel 7) = packet 901, byte offset 3604 of the stream
-> RESULT sent=1000 received_packets=1007 note_on=1007 in_order=1000 duplicates=7 other=0 transfers=11
-> 
-> Advance the state and drop byte c too when the request is full.
-> 
-> Fixes: d6468be779af ("usb: gadget: midi2: MIDI 1.0 interface (altset 0) support")
-> Cc: stable@vger.kernel.org
-> Assisted-by: ZCode:GLM-5.4
-> Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
+of_find_device_by_node() is documented in drivers/of/platform.c:
 
-Reviewed-by: Takashi Iwai <tiwai@suse.de>
+ * Takes a reference to the embedded struct device which needs to be
+ * dropped after use.
 
+Several functions in arch/sparc/kernel/of_device_common.c look a
+device up that way and never drop the reference:
+irq_of_parse_and_map(), of_address_to_resource(), of_iomap() and
+of_propagate_archdata(). On sparc these are the arch overrides of the
+generic OF helpers, so a reference leaks on every interrupt mapping,
+address translation and ioremap, and of_propagate_archdata()
+additionally leaks one per child node because it recurses.
 
-thanks,
+Release the reference once the value has been read out of the device.
 
-Takashi
+Found by code review.
+
+Fixes: 44266215e3c8 ("sparc: Implement irq_of_parse_and_map() and irq_dispose_mapping().")
+Fixes: 930952af15f8 ("sparc: Implement of_address_to_resource().")
+Fixes: 9889376ab91f ("sparc: Implement of_iomap().")
+Fixes: 5059625ed886 ("sparc: Add OF archdata propagation helper.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ma Ke <make_ruc2021@163.com>
+---
+Changes in v2:
+- Cover irq_of_parse_and_map(), of_address_to_resource() and 
+  of_iomap() as well. They are in the same file and leaked the 
+  reference in the same way, so the subject was widened from "in 
+  archdata propagation" to match, and the Fixes tags are now one per 
+  function.
+- of_create_pci_dev() in arch/sparc/kernel/pci.c looks similar but is 
+  not. It hands the device to pci_init_dev_archdata(), which stores it
+  in sd->op, and keeps using it afterwards, so the reference is 
+  deliberately held there.
+---
+ arch/sparc/kernel/of_device_common.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/arch/sparc/kernel/of_device_common.c b/arch/sparc/kernel/of_device_common.c
+index 7f2f9972b59b..e2e1c1e97f90 100644
+--- a/arch/sparc/kernel/of_device_common.c
++++ b/arch/sparc/kernel/of_device_common.c
+@@ -15,11 +15,15 @@
+ unsigned int irq_of_parse_and_map(struct device_node *node, int index)
+ {
+ 	struct platform_device *op = of_find_device_by_node(node);
++	unsigned int irq;
+ 
+ 	if (!op || index >= op->archdata.num_irqs)
+ 		return 0;
+ 
+-	return op->archdata.irqs[index];
++	irq = op->archdata.irqs[index];
++	platform_device_put(op);
++
++	return irq;
+ }
+ EXPORT_SYMBOL(irq_of_parse_and_map);
+ 
+@@ -32,6 +36,8 @@ int of_address_to_resource(struct device_node *node, int index,
+ 		return -EINVAL;
+ 
+ 	memcpy(r, &op->archdata.resource[index], sizeof(*r));
++	platform_device_put(op);
++
+ 	return 0;
+ }
+ EXPORT_SYMBOL_GPL(of_address_to_resource);
+@@ -40,13 +46,16 @@ void __iomem *of_iomap(struct device_node *node, int index)
+ {
+ 	struct platform_device *op = of_find_device_by_node(node);
+ 	struct resource *r;
++	void __iomem *ret;
+ 
+ 	if (!op || index >= op->num_resources)
+ 		return NULL;
+ 
+ 	r = &op->archdata.resource[index];
++	ret = of_ioremap(r, 0, resource_size(r), (char *) r->name);
++	platform_device_put(op);
+ 
+-	return of_ioremap(r, 0, resource_size(r), (char *) r->name);
++	return ret;
+ }
+ EXPORT_SYMBOL(of_iomap);
+ 
+@@ -70,6 +79,8 @@ void of_propagate_archdata(struct platform_device *bus)
+ 
+ 		if (dp->child)
+ 			of_propagate_archdata(op);
++
++		platform_device_put(op);
+ 	}
+ }
+ 
+-- 
+2.43.0
+
