@@ -1,47 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208298;
-	b=sFCCY+1ZHjEcEZyhYlBSv66A2i2jMh78V97q3Nc7/gXxgG7Iq0a/s5gAIbfhOgdnXDnw
-	 ofEgukIMblXmG0FNSki56WIGd1s867MLqNr1qYvb16ZhXzNB8cABQw8bVthNtWJU0IZz2
-	 jSStrrIGhBrh/OIhu7CZ15wQ2rn0UlOp4TcV+Gf5RuTaH2Bcpuo6KiFo+4bGQ1ESkU1FA
-	 zEqOM2nQn/+lMy/8ferK8TRXsqk5yq/wxvLzqOQr9LAQDimHb9NWY6cNSSBsLtITU06oz
-	 riRROTBujWNgpZagHaszRiMKVrFr/51Pn17MVZrSRwZy0sfuyn7RzqdrcjMcZQBB7cw==
+	t=1796208312;
+	b=z+0NzQaabrsdqX2eyq4gem+VnGC8IHj7TE1HsTWFPFYJIt5+mcfe2anfo7sx5BywOSqM
+	 yPSMb/InxFHFjYqx2mYOO8PV0ImQOwa+oExTcxElkFiBEb8TRWrfshBOQJVK21yxYNpKL
+	 Na+eYcsUYJKO8gfyCZtVEDUeO6e4dqxncKBQgjegBd4c6HCKYxSe7mrT1ONmNmnXYbuTq
+	 lEMkfVGFxRBOa0JkrMdj3Sc4QiWT1bFVwhSiFTGF4TROaRXY8KIltjJS8UG6yG0KQqIgi
+	 vrUI8bQXveS/2w/qg2863zVKijjXZdTIAb8Lac4bnzFHiUWlZcutsCmMUqjB1DaOXHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208298;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eRX4HdIqnIHZ1yW4yaDChdNzZOJziJJrkXdTP6+vF/s=;
-	b=ud7Ooo2TjoFzL3MDLnT+gLelBQ8KRihi/cDWa+BVBwrt9JYzYOXIFL3qS8t4HozwdjxP
-	 jhlpbIWAgeI7MOxCmtgYGw7NUw9ecLH1wO3E4gSFfHU65KgeA5U2Bj+FRz4ybRhX2zswG
-	 zDA8CSEqaiZ21R8LYAqRRjWpomYqFx97PsC1VyAwQTeulCi0uURQzkKNnSAJ75dFNuVGf
-	 TiXukrl6i6mnTiu1zenr06zWqHoHSAdHH14aJn7//GY3jrH1K060Sq/eyfY/s0rzogp7Y
-	 Cucg1hTtjhfz/e4Hk97bvo1OB3vY7e33uuDQp2hj+8tauDIGUjbmN/HQsLwWDmjuafw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208312;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=1pehrSATNGGUSGh/y4BX70Nq5r07orLVICKjEcGjeSU=;
+	b=KuabSUGq6f4NqPlYOGhXPjq6qO/5ec/ELeQDLpNXk1/Qo0KAmyGeMMJef8Zs7qkmwvqN
+	 uQ9MWDVx3CzEwtCZmi5filCIG0HdHdkxZwr53xNIaTLhHiLYf4WjUPUMeBjcDtJL0j2dg
+	 Jn8RefQafyl1D5ENJdEwk4Tk/ZqtLqj+/pw1B5AbpY1lsIMWYFE8s1WeJRHMlkqAVoWq+
+	 aMhlBDcqEOoa2z4ogQMdY/sAYCY2rv8IUkjfzGcpT5b3nE8wEQFu8ka8JdHBWuIm2+Frk
+	 jQmm0/FEZM19FKXwC++FyHYvEHTkfGCXai/my50EY2QRbBEiXj2TVOkb427yjAYzFbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7OlX3Nn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=l5ri2Zrh;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CD4606A681;
-	Wed,  2 Dec 2026 10:44:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D3A606A33F;
+	Wed,  2 Dec 2026 10:45:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D3A606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R7OlX3Nn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2497B1F00893;
-	Wed,  2 Dec 2026 10:44:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796208297;
-	bh=eRX4HdIqnIHZ1yW4yaDChdNzZOJziJJrkXdTP6+vF/s=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=R7OlX3NnkSRIaz7W95o4vfGvJHd4PrivRYhAG3ynS1txf/qUAE/h6sJ3DH2Cs0zmS
-	 kix7P3av/KP/lZMf8IXcOf8lqsCjpyWfssL1ubO9ehENJUonnwlKvQP8R15GMcYiU9
-	 RDZVqML7BtHIi7ZLlE85YJfuesvBzJqsvHRe2ZZnzKZww6VLEu0mc0EZ8bSl2Vj5R4
-	 NUmrjxDfpnb0eW97nHVA2jsNlr1gKskzFVTyqJBtYn7HiYSJ6F7iZ90mB4vJ4avNQl
-	 1E3PtQYZ9y7HJ+CDlFERdBG9OJ/tw8onJHuqrJBRRz0gvU4bFMO/QYO2jIVhM3Vl5g
-	 BnJDoQbC2Ifmg==
-Message-ID: <8de8290d-ffb7-4d85-9be8-2d24a5c925c5@kernel.org>
-Date: Wed, 2 Dec 2026 11:44:53 +0100
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=l5ri2Zrh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=1pehrSATNGGUSGh/y4BX70Nq5r07orLVICKjEcGjeSU=; b=l5ri2ZrhLlCTEiNss65KeNOZkL
+	T8Oe0gmh0LgaR2zVuPDPmWQaIeFSi/3TBobesisf1qHReIkB/YBqTCR7BRczjk/EOSrAR/Cxn2kIc
+	poEaxDNnWIl3KcsBjuG/zL22zfk++sn43L3Gfsw3lGu0sYNXJiJc4kvE8eskMjNEv+Q7KtO2gXYlD
+	8t6UpfQGak2ndBp1qGxZ/o02fVyqJRdTE7TZnCMSRfr2iPveyv9gJ3/FDHmjceXD4wmT+tfQReXA0
+	5zWmuH97gNeD6/unjOb2Ka5fQHDJB0HNsJJwdj5NJJgGKV+1wKeHw7WcqulDG+jSYwmAQrTH4XbIa
+	n8gsoOwQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYhpc-00000008ZGO-2lz8;
+	Wed, 02 Dec 2026 10:45:00 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id A6B0B300428; Wed, 02 Dec 2026 11:44:56 +0100 (CET)
+Date: Wed, 2 Dec 2026 11:44:56 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: JunYoung Lee <ljyoung04@gmail.com>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] perf/core: Don't expose kernel page sizes to
+ exclude_kernel events
+Message-ID: <20261202104456.GH2883950@noisy.programming.kicks-ass.net>
+References: <20261202063433.279947-1-ljyoung04@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,82 +75,128 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/6] w1: Protect w1_masters traversal with w1_mlock during
- removal
-To: Lee Jones <lee@kernel.org>, Evgeniy Polyakov <zbr@ioremap.net>,
- linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-References: <cover.1796204137.git.lee@kernel.org>
- <ee419fefcfc27e4a0bd4dc28793fea0003b72192.1796204137.git.lee@kernel.org>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <ee419fefcfc27e4a0bd4dc28793fea0003b72192.1796204137.git.lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202063433.279947-1-ljyoung04@gmail.com>
 
-On 02/12/2026 10:36, Lee Jones wrote:
-> w1_remove_master_device() and w1_fini() iterate over the global
-> w1_masters list without holding w1_mlock, racing with concurrent
-> w1_add_master_device() and w1_remove_master_device() calls that mutate
-> the list.  In addition, leaving list_del() to
-> __w1_remove_master_device() creates a window in which two concurrent
-> removals can find and tear down the same master device.
+On Wed, Dec 02, 2026 at 03:34:33PM +0900, JunYoung Lee wrote:
+> PERF_SAMPLE_CODE_PAGE_SIZE and PERF_SAMPLE_DATA_PAGE_SIZE make
+> perf_prepare_sample() call perf_get_page_size() on data->ip and
+> data->addr. perf_get_page_size() walks the page tables of the current mm
+> (or init_mm) and returns the leaf size (0, 4K, 2M or 1G) of the mapping.
+> The address comes from the sample and is not range checked.
 > 
-> Hold w1_mlock across lookup and list_del() in both
-> w1_remove_master_device() and w1_fini(), and remove the now-redundant
-> locking and list_del() from __w1_remove_master_device().
+> With the default perf_event_paranoid=2, a user without CAP_PERFMON has
+> to set exclude_kernel, because perf_event_open() calls
+> perf_allow_kernel() whenever exclude_kernel is clear. The overflow path
+> then drops a sample only if exclude_kernel is set and user_mode(regs) is
+> false, so it checks the mode of the sampled frame, not the sampled
+> address. A user-mode frame can still carry a kernel address: a hardware
+> data breakpoint on the memory operand of an indirect "jmp *mem" traps
+> after the jump, so the user-mode trap frame already holds the kernel
+> jump target in RIP. data->ip is then a kernel address and its page size
+> is written into the sample.
 > 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Closes: https://sashiko.dev/#/bug/linux-568be2be-e67b-4b92-8416-512e4968f535
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
+> Reading back the leaf size of chosen kernel addresses is a KASLR oracle.
+> As an unprivileged user (uid 65534, no capabilities,
+> perf_event_paranoid=2) this located the kernel image base and the bases
+> of the direct map, the vmalloc area and vmemmap in about one second,
+> matching the values root can read. Reproduced on v6.12.118 and on a
+> v7.2-rc5 based kernel.
+> 
+> The same unchecked address can also hang a CPU on x86-64. The espfix
+> PMD entries are not writable, so pmd_bad() is true for them. For an
+> address in the espfix area pte_offset_map() rejects the pmd, prints
+> "bad pmd" and returns NULL, and perf_get_pgtable_size() retries. The
+> entry never changes, so the retry never ends, and it runs with
+> interrupts disabled. With the same unprivileged setup this flooded the
+> console with "bad pmd" messages and produced soft lockup and RCU stall
+> reports with the CPU stuck in this loop.
+> 
+> Make perf_get_page_size() return 0 for an address at or above
+> TASK_SIZE_MAX when the event has exclude_kernel set. Such an event is
+> not allowed to profile the kernel. Events with exclude_kernel cleared
+> passed perf_allow_kernel() at open time and still get kernel page sizes,
+> and user addresses are not affected.
+> 
+> Also make perf_get_pgtable_size() return 0 for a bad pmd instead of
+> retrying. pte_offset_map() rejects a bad pmd every time, so the retry
+> cannot make progress, also for events that may profile the kernel.
+> 
+> The problem was found, and this patch drafted, with the help of an AI
+> coding assistant (Claude).
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+This is a cumbersome long Changelog for what is essentially a simple
+patch.
 
-Best regards,
-Krzysztof
+
+>  kernel/events/core.c | 23 ++++++++++++++++++++---
+>  1 file changed, 20 insertions(+), 3 deletions(-)
+> 
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 4ab3919ac..8c93d4bac 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -8698,6 +8698,14 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
+>  	if (pmd_leaf(pmd))
+>  		return pmd_leaf_size(pmd);
+>  
+> +	/*
+> +	 * pte_offset_map() rejects a bad pmd (for example an espfix entry)
+> +	 * every time, so the retry below would loop forever with interrupts
+> +	 * disabled.  Report size 0 instead.
+> +	 */
+> +	if (pmd_bad(pmd))
+> +		return 0;
+> +
+>  	ptep = pte_offset_map(&pmd, addr);
+>  	if (!ptep)
+>  		goto again;
+
+This is a separate issue and should therefore be a separate patch.
+
+> @@ -8711,7 +8719,7 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
+>  	return size;
+>  }
+>  
+> -static u64 perf_get_page_size(unsigned long addr)
+> +static u64 perf_get_page_size(struct perf_event *event, unsigned long addr)
+>  {
+>  	struct mm_struct *mm;
+>  	unsigned long flags;
+> @@ -8720,6 +8728,15 @@ static u64 perf_get_page_size(unsigned long addr)
+>  	if (!addr)
+>  		return 0;
+>  
+> +	/*
+> +	 * Do not reveal kernel mappings to an event that may not profile the
+> +	 * kernel.  The overflow path checks user_mode(regs), not the sampled
+> +	 * value, and a user-mode frame can still carry a kernel address, for
+> +	 * example after a data breakpoint trap on an indirect jump.
+> +	 */
+> +	if (event->attr.exclude_kernel && addr >= TASK_SIZE_MAX)
+> +		return 0;
+> +
+>  	/*
+>  	 * Software page-table walkers must disable IRQs,
+>  	 * which prevents any tear down of the page tables.
+> @@ -8968,12 +8985,12 @@ void perf_prepare_sample(struct perf_sample_data *data,
+>  	 * but the value will not dump to the userspace.
+>  	 */
+>  	if (filtered_sample_type & PERF_SAMPLE_DATA_PAGE_SIZE) {
+> -		data->data_page_size = perf_get_page_size(data->addr);
+> +		data->data_page_size = perf_get_page_size(event, data->addr);
+>  		data->sample_flags |= PERF_SAMPLE_DATA_PAGE_SIZE;
+>  	}
+>  
+>  	if (filtered_sample_type & PERF_SAMPLE_CODE_PAGE_SIZE) {
+> -		data->code_page_size = perf_get_page_size(data->ip);
+> +		data->code_page_size = perf_get_page_size(event, data->ip);
+>  		data->sample_flags |= PERF_SAMPLE_CODE_PAGE_SIZE;
+>  	}
+
+I'm thinking this is doing things at the wrong level. If exclude_kernel
+then neither data->addr nor data->ip should be kernel to begin with.
+You're now randomly fixing up one consumer of that data.
+
+
