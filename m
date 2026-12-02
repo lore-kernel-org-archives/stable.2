@@ -1,47 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290934;
-	b=3TXRVYLVdEuC8nPfqBoViW6RyJKfN2u1p0Jo0pTQ1QqNtvEgL5iOFKSjSExb1OxQaqi9
-	 1vf3PoCgZb2U2tcOLJ1pMsbIG+l7zUTDJiT5Th9pOP6DFOEzmFlRUDOsAl+BR24/Eufed
-	 UVniIWqUysXNQckQPv4xg/SwijBfy0lEpQm8cDodpLO6BqMdVe57566lG8/xPyvetO6uP
-	 x1Wn3tjUzplAFB9L1SmwDeSbmbE7Wv3lWZw++3X9L5FPleYpk/ycnkGtsrnHuhltImxaE
-	 heujxlSZBBdpiU4s6LPaN+UVh0SoU/ss/6aORLxG9e0XJszc0QgA++hYHnGNY8mOVFQ==
+	t=1796290982;
+	b=oA2A38G/IAbde1nd9aWUXiA9sgn1ZSVbpRkuzqXePjU+GCSCO067KWHBM9N4cBm44Tlh
+	 aWNm5HnE0i04aiNbdVM9TCGoH9id5fWW8A9ttS2G2r7lB1wZr3pcpU6+ld+IYEHjJxqGO
+	 KmdP2fxosBYefBsdCcSQhHadpgRfE5k1eagouEw8qxw7PwPa3n7nz3zN8ppPcfDvgl4bn
+	 YGVchOzWMnV6l3tN6c34KiXn6YDlPU+Z0qy2OcYDGBIzXKpgiXTg06UyMRFj5zFta5r2d
+	 MAoek0OB/zXDLO9SzquFb7wCNzyeO0+CaiG6XnHt09ig26OmWn2N7sOx+rWMgduIDKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290934;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LQYN4BXjJnQEvToikOLj0E2ZujV5rPXB4FyTNGTVK1c=;
-	b=Y3IA2dBOSuNcs+dumYONJoxbpMcmajek1CfLGU0kv7/TIgHatLjeIL6jaV1JZGFtHeBh
-	 TS0gD29qXEK0msI3BP18+v07GvLWczoJK7U8Re3xwv0VHFaTYWkDoYfIyd0TH9h7yA/G4
-	 zXkj/F4Wj039UUnQ966Qg2VuUrXmQpsa0j55cYKMh1cDpZnnWTGmVLJ6SNxIky1Y0W71n
-	 Y4V3nxq8jLMvvYOfW/5HdhAL9GCFcl66kZ5XAa0DzD7ldgIm0OCYZgm6PltSlvEPnRjj4
-	 +GqKpsGs+FY/xnx2FbR8++RjfQRvRRQbu8iwu4R2si/qf+FnI10/OQElLKoYe3gF5xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290982;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=zPf0D6fLYrcduI8ZPqB7bc4N7qqsTXvP6Zp61U0juZo=;
+	b=S2EAzwOwoidZo7DPpEmm6LnPm8MJv0eT4BsO+WHCL9FOsUEvf+Ol0OnqO5ODW7fxNxr4
+	 0aSS8S3TFfxFc7UcyXI7n3IQjheTc2a+t/BAUOIbc3a0SZ16NXk+TbKkZFmLe87XJIE7V
+	 HOl4Vts5XrKDgw9GJBnSt/aG8ZzLAvSOWP8hv1q6fugytIRrQKQZQuHPlWT8zfFii/QYK
+	 NR2Kg6G0vF4k5BPDOeRmSyBavjpTWs+On54fVmfEqn7aqdmODK98h9IzsdCichNxdAN05
+	 Sfzpf74hvioriJydMAmbS3eEC2O/dwL+/6M8JGCoNUf9+KzkpNRColnJiV2bHFqDh6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CiLaNWJy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXD73qLx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37906606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 09:42:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94771606A333;
+	Thu,  3 Dec 2026 09:43:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CiLaNWJy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 807D51F000C1;
-	Thu,  3 Dec 2026 09:42:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796290934;
-	bh=LQYN4BXjJnQEvToikOLj0E2ZujV5rPXB4FyTNGTVK1c=;
-	h=Subject:To:Cc:From:Date;
-	b=CiLaNWJyU1+1G1plDjEljtzeDrwL02Jzdj1g9nghXucDxyl2UfnvkNp4Iwy4DGK7+
-	 sjPe7W7YytAoVCCs96BL8FeEr6OvWV8kDt24LrV1qu4yJfbrEYHt5nzNTAjRQtbxI3
-	 iKPnHOPB8lLvonOojEd2+CeYK7B7hvN4PjifMw2M=
-Subject: FAILED: patch "[PATCH] KEYS: trusted: TEE: Synchronize session lifetime" failed to apply to 6.12-stable tree
-To: jarkko@kernel.org,sumit.garg@oss.qualcomm.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Thu, 03 Dec 2026 10:37:50 +0100
-Message-ID: <2026120350-nape-five-95c1@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXD73qLx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CE381F000C1;
+	Thu,  3 Dec 2026 09:43:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796290982;
+	bh=zPf0D6fLYrcduI8ZPqB7bc4N7qqsTXvP6Zp61U0juZo=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=cXD73qLxJsmOTo8svmbRSlxzL4ntTriA1QEVe+UCXcl/Lif4d8T9pltXB9luK3C27
+	 5iasfwstppn5c9Dp8+flICOSWFMRDITMBisdzKjIk5eswg+u/vXNlxyuIMaBXuMhrm
+	 1Oz0XEA6qfbkizKikzb/XWz95rY2UARIciQ/eZLXg4/P+TkcabWkQ/HX3gIGgPaDeA
+	 NNREgr/0/YX4tslnVrT+3GrH7ZyCkgc4M47wTu1/bdaNOAx0jWnavXAnBxZtGsKptI
+	 8PNweP43Bi+uVnWaXbVvMq+GiUuASqmEMcCgz/F8h9qBS99RTgW+Y7i7nv1qnzuPBQ
+	 xIZDwdfJ4W0Gg==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id DA30035717CB;
+	Thu, 03 Dec 2026 09:42:59 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: sbinding@opensource.cirrus.com, hansg@kernel.org, 
+ Ma Ke <make_ruc2021@163.com>
+Cc: linux-spi@vger.kernel.org, akpm@linux-foundation.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261202083152.1807102-1-make_ruc2021@163.com>
+References: <20261202083152.1807102-1-make_ruc2021@163.com>
+Subject: Re: [RESEND PATCH] spi: Fix controller reference leak in
+ acpi_spi_device_alloc()
+Message-Id: <179623196217.888730.5563559077792235625.b4-ty@b4>
+Date: Wed, 02 Dec 2026 17:19:22 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,254 +64,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1129; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=/F6LTpeIhcoC4hWUAawxutV+avCOJTMNOd9EkOy8BWs=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFLRcXriq5q/j10IF9EguaenXWf/gn94JJ9R7vtcRzX
+ Lb5vyc+6ShlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEdvIxMjxb8OP405+90pF9
+ x56abY42vLXekr27w+fJ56ULpt9enfSfkeG1j7SZYE/1y/KGvg2bJ5yT2c8R83x+lrh8dcnCA5n
+ 7HLkB
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
+On Wed, 02 Dec 2026 16:31:52 +0800, Ma Ke wrote:
+> spi: Fix controller reference leak in acpi_spi_device_alloc()
 
-The patch below does not apply to the 6.12-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Applied to
 
-To reproduce the conflict and resubmit, you may use the following commands:
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
-git checkout FETCH_HEAD
-git cherry-pick -x b8d381d5ed7980db0bcdccdb61bb65f10f08f907
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120350-nape-five-95c1@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+Thanks!
 
-Possible dependencies:
+[1/1] spi: Fix controller reference leak in acpi_spi_device_alloc()
+      https://git.kernel.org/broonie/spi/c/eed44f1444bc
 
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-thanks,
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-greg k-h
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
 
------------------- original commit in Linus's tree ------------------
-
-From b8d381d5ed7980db0bcdccdb61bb65f10f08f907 Mon Sep 17 00:00:00 2001
-From: Jarkko Sakkinen <jarkko@kernel.org>
-Date: Thu, 12 Nov 2026 05:44:45 +0200
-Subject: [PATCH] KEYS: trusted: TEE: Synchronize session lifetime
-
-The parent TEE device can remove the client device while live instances
-keep trusted.ko loaded.
-
-Guard session context state with a mutex, publish pvt_data.dev before
-registering key_type_trusted and sanitize pvt_data on probe failure and
-removal.
-
-When an active TEE has not been bound, reject seal, unseal and get_random
-with -ENODEV.
-
-Cc: stable@vger.kernel.org # v5.15+
-Fixes: 0a95ebc91305 ("KEYS: trusted: Introduce TEE based Trusted Keys")
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-
-diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
-index 6e465c8bef5e..ad9c7baddcef 100644
---- a/security/keys/trusted-keys/trusted_tee.c
-+++ b/security/keys/trusted-keys/trusted_tee.c
-@@ -9,6 +9,7 @@
- #include <linux/err.h>
- #include <linux/key-type.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/slab.h>
- #include <linux/string.h>
- #include <linux/tee_drv.h>
-@@ -56,6 +57,8 @@ struct trusted_key_tee_private {
- };
- 
- static struct trusted_key_tee_private pvt_data;
-+/* Do not hold this mutex across key type registration or unregistration. */
-+static DEFINE_MUTEX(trusted_key_tee_mutex);
- 
- /*
-  * Have the TEE seal(encrypt) the symmetric key
-@@ -67,6 +70,12 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 	struct tee_param param[4];
- 	struct tee_shm *reg_shm = NULL;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (!pvt_data.ctx) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
-@@ -74,7 +83,8 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 					      sizeof(p->key) + sizeof(p->blob));
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "shm register failed\n");
--		return PTR_ERR(reg_shm);
-+		ret = PTR_ERR(reg_shm);
-+		goto out_unlock;
- 	}
- 
- 	inv_arg.func = TA_CMD_SEAL;
-@@ -100,7 +110,8 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 	}
- 
- 	tee_shm_free(reg_shm);
--
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
-@@ -114,6 +125,12 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 	struct tee_param param[4];
- 	struct tee_shm *reg_shm = NULL;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (!pvt_data.ctx) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
-@@ -121,7 +138,8 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 					      sizeof(p->key) + sizeof(p->blob));
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "shm register failed\n");
--		return PTR_ERR(reg_shm);
-+		ret = PTR_ERR(reg_shm);
-+		goto out_unlock;
- 	}
- 
- 	inv_arg.func = TA_CMD_UNSEAL;
-@@ -147,7 +165,8 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 	}
- 
- 	tee_shm_free(reg_shm);
--
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
-@@ -161,13 +180,20 @@ static int trusted_tee_get_random(unsigned char *key, size_t key_len)
- 	struct tee_param param[4];
- 	struct tee_shm *reg_shm = NULL;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (!pvt_data.ctx) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
- 	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, key, key_len);
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "key shm register failed\n");
--		return PTR_ERR(reg_shm);
-+		ret = PTR_ERR(reg_shm);
-+		goto out_unlock;
- 	}
- 
- 	inv_arg.func = TA_CMD_GET_RANDOM;
-@@ -189,7 +215,8 @@ static int trusted_tee_get_random(unsigned char *key, size_t key_len)
- 	}
- 
- 	tee_shm_free(reg_shm);
--
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
-@@ -205,50 +232,67 @@ static int optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
- static int trusted_key_probe(struct tee_client_device *rng_device)
- {
- 	struct device *dev = &rng_device->dev;
-+	struct tee_context *ctx;
- 	int ret;
- 	struct tee_ioctl_open_session_arg sess_arg;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (pvt_data.ctx) {
-+		ret = -EBUSY;
-+		goto out_unlock;
-+	}
-+
- 	memset(&sess_arg, 0, sizeof(sess_arg));
- 
--	pvt_data.ctx = tee_client_open_context(NULL, optee_ctx_match, NULL,
--					       NULL);
--	if (IS_ERR(pvt_data.ctx))
--		return -ENODEV;
-+	ctx = tee_client_open_context(NULL, optee_ctx_match, NULL, NULL);
-+	if (IS_ERR(ctx)) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
- 
- 	memcpy(sess_arg.uuid, rng_device->id.uuid.b, TEE_IOCTL_UUID_LEN);
- 	sess_arg.clnt_login = TEE_IOCTL_LOGIN_REE_KERNEL;
- 	sess_arg.num_params = 0;
- 
--	ret = tee_client_open_session(pvt_data.ctx, &sess_arg, NULL);
-+	ret = tee_client_open_session(ctx, &sess_arg, NULL);
- 	if ((ret < 0) || (sess_arg.ret != 0)) {
- 		dev_err(dev, "tee_client_open_session failed, err: %x\n",
- 			sess_arg.ret);
- 		ret = -EINVAL;
- 		goto out_ctx;
- 	}
-+	pvt_data.ctx = ctx;
- 	pvt_data.session_id = sess_arg.session;
-+	pvt_data.dev = dev;
-+	mutex_unlock(&trusted_key_tee_mutex);
- 
- 	ret = register_key_type(&key_type_trusted);
--	if (ret < 0)
--		goto out_sess;
-+	if (!ret)
-+		return 0;
- 
--	pvt_data.dev = dev;
--
--	return 0;
--
--out_sess:
--	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
-+	mutex_lock(&trusted_key_tee_mutex);
-+	tee_client_close_session(ctx, pvt_data.session_id);
- out_ctx:
--	tee_client_close_context(pvt_data.ctx);
--
-+	tee_client_close_context(ctx);
-+	pvt_data.ctx = NULL;
-+	pvt_data.dev = NULL;
-+	pvt_data.session_id = 0;
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
- static void trusted_key_remove(struct tee_client_device *dev)
- {
- 	unregister_key_type(&key_type_trusted);
-+
-+	mutex_lock(&trusted_key_tee_mutex);
- 	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
- 	tee_client_close_context(pvt_data.ctx);
-+	pvt_data.ctx = NULL;
-+	pvt_data.dev = NULL;
-+	pvt_data.session_id = 0;
-+	mutex_unlock(&trusted_key_tee_mutex);
- }
- 
- static const struct tee_client_device_id trusted_key_id_table[] = {
+Thanks,
+Mark
 
