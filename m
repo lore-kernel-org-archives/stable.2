@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220986;
-	b=153rPwqhB6mNsZeYf0tGKQPJDLS/jI8OH5LOwKpNIzxRg7Uiuw6tgu5yB5RoGCO1LSM3
-	 NjSFUKu3tseer0Ih1+gOk7+8TUG6Xndh3XzRgBD2bJDc9bDhHlxH22HRFg+Hpys/WYuCr
-	 +4nkcQSQP5kCdFwM/rdKyVi/htKLasUVusFZWlFXlxj4NkQlOUrgP3oLOgLcNPOkuw+sY
-	 BUwrPf7lZB9gFaso6zGqopk6zcOnrDEyc6fRNTCETsWLfjsP2QDxZWTf+AxxeHgKBl7GI
-	 bR2jCmr/VEyOIVPjOdlNMzLi7LU2LLZyIvi3DMpidhIUik6ZEWRxyM5hwK0wH1i35jw==
+	t=1796220989;
+	b=zwQNzycghIVrQeT/oLxjzo0kmFk3+lScmnqUPRURTBUZMRyoNQabtgIBlj7B2GB9jIgn
+	 kbz1bENDYnlNTLOJ5xAEF3zA9a2XrboHi7J80ON9AoTYUqCFzDRHVp/p+rFXkj4T4qmtl
+	 50tywvxq0LrbKt+AYDOifNnGmZBL/fCoG2ZrwNYvZgGfaaeKyXTj+Rw5HaKrjtzR2Urot
+	 QI+qwQvkuCA294eC7Ybw/TZbxo/VbdRcj7q1xJA9/CUSqretT/eCQe7h+whzHHnycZC47
+	 1uNHf8dSIWvHGoLa5nVtz2kk7NUb3SAiVH4dmD8FFMDPiCcxWOAbatsJDyVvQxZ/HhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220989;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Yt4W7GWV2EHQaNI3qM8EUgKMjOst0vvp9E7JRNnnAjI=;
-	b=Jp7foBbi8ZmxL8QcCU9RPqwQw38XeWyv78i1tinWHsYFbel+3oSG75OpHMn0zUiXdlFC
-	 Nh5lOzTQSZPylRWl9aV9F0wthJPppd4tEYCfwkXS6Ot1UnI3fUnMLsNLGio6rVCEH0ml4
-	 07qZbfzbVe5Pore6UxhFSqY0OLJyVCylk51hLS63FEMkG6bslEyosPHqdMDoUXKzvbrIr
-	 Ec1mZ+YVKXSzNG0nSo6yrTFLM0lVcBvqby2yd+CyQBL3BHiZN4638XzlRxop2PIcHLGLN
-	 xtvFTGQEuyi6vnIE6pGKN8xE27brCQfD1zWyOk5+dgyda20yHyY2SEyg/zWC3RkWOhA==
+	bh=I8Iyph7V6LYiYXGx6EJ3MoQT8MLcak8jlEP7gjpXurk=;
+	b=Agdim45VM6wBgTqXxH6tbzy3PZghMiCnsiZZ362vASGO71SzMST4bmcMZ+UivGaCWzvm
+	 UqXdqNr61Bx+7/LGOaYDrozJb1w+KgFgj3U+P0p7hNYx1y9ftbhYaqKw/US8ya7+6SpTd
+	 9G8o4ljcQncXWNRoaCCysoqc0wZbiDhZTP4MOXeiWmpQEMb+m+WRQK91n0pnUuUzTCfzY
+	 NnRQYUZQ/EWjIuiJLM2pqjZZPZ1Z0kCpM6mW/e7e2w441Z+towv208kO3hoTD3cEg3SrM
+	 8qylXLgvFCrY3T/uNWEoYca6BhiQzw2rcw9iGK72tVvWytRRdc04LwyhOLKMuvCrOtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T0Jq+f14;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1fMMNPDP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E5CD606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:16:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A18CD606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:16:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T0Jq+f14
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97D541F000C1;
-	Wed,  2 Dec 2026 14:16:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1fMMNPDP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E173D1F000C1;
+	Wed,  2 Dec 2026 14:16:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220986;
-	bh=Yt4W7GWV2EHQaNI3qM8EUgKMjOst0vvp9E7JRNnnAjI=;
+	s=korg; t=1796220989;
+	bh=I8Iyph7V6LYiYXGx6EJ3MoQT8MLcak8jlEP7gjpXurk=;
 	h=Subject:To:Cc:From:Date;
-	b=T0Jq+f14dZn4CjHZUMoP2QtaueSpLCH0jlPrLTUmARDHM6iO7UHz3+wyMhE7N2Isw
-	 SyMf3dV6sKhXmWPFpGi+mgUYZr0gpYyXZ6KHoFbOjUbqbgPNC1Vtp76VYp4wC3pM8U
-	 NyRWifj6Lme2Lo03zpiOjV0oXlx13t6Y3Y7lNMOU=
-Subject: FAILED: patch "[PATCH] capabilities: Check PR_SET_SECUREBITS with ns_capable()" failed to apply to 6.1-stable tree
-To: mic@digikod.net,brauner@kernel.org,gnoack@google.com,jmorris@namei.org,john.johansen@canonical.com,kpsingh@kernel.org,matt@bobrowski.net,paul@paul-moore.com,serge@hallyn.com,sergeh@kernel.org,stephen.smalley.work@gmail.com
+	b=1fMMNPDPtzGiCvwScX7yiAOd9UUZP5KVyGcqX/x/kmsF9+zpnnP3be4W9NjDSp+xR
+	 kZ3M+LX9Oh6NI7pJ38Pd9vUiKKQQd1DlEXsAheSG8e9sELdszQph59PEUMn3EioZAY
+	 NPP9suyEA+X4oGrtKltQJNszH8Uwx8DSEAA3AYPs=
+Subject: FAILED: patch "[PATCH] cpufreq: Skip inactive policies in cpufreq_driver_target()" failed to apply to 6.12-stable tree
+To: zhongqiu.han@oss.qualcomm.com,rafael.j.wysocki@intel.com,sashiko-bot@kernel.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:59:23 +0100
-Message-ID: <2026120223-luckless-ultimate-6db0@gregkh>
+Date: Wed, 02 Dec 2026 13:59:46 +0100
+Message-ID: <2026120246-salami-crudely-9a3f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,23 +51,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 2ff5a29db0f542226d5bd029459de9703fc2a2ae
+git cherry-pick -x c5bdb87573726d3a10c58bb3ae09daf017be2297
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120223-luckless-ultimate-6db0@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120246-salami-crudely-9a3f@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,99 +79,68 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 2ff5a29db0f542226d5bd029459de9703fc2a2ae Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-Date: Wed, 18 Nov 2026 15:54:28 +0100
-Subject: [PATCH] capabilities: Check PR_SET_SECUREBITS with ns_capable()
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From c5bdb87573726d3a10c58bb3ae09daf017be2297 Mon Sep 17 00:00:00 2001
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Date: Tue, 10 Nov 2026 21:58:14 +0800
+Subject: [PATCH] cpufreq: Skip inactive policies in cpufreq_driver_target()
 
-PR_SET_SECUREBITS checks CAP_SETPCAP with cap_capable(), which skips the
-LSM capable hooks, so a task can change privileged securebits despite an
-LSM denial.
+A policy obtained with cpufreq_cpu_get() may become inactive before
+cpufreq_driver_target() acquires its rwsem, which may lead to a NULL
+pointer dereference:
 
-Use ns_capable() instead, as PR_CAPBSET_DROP already does.  Move the
-check to a helper that only requires CAP_SETPCAP when needed, so that
-changes limited to the unprivileged securebits still do not reach the
-LSMs or set PF_SUPERPRIV.
+  CPU X                      CPU Y (last CPU in policy)
+  cpufreq_cpu_get()
+                             cpufreq_offline()
+                               __cpufreq_offline()
+                                 ->exit()  /* frees freq_table */
+                                 policy->freq_table = NULL
+  cpufreq_driver_target()
+    __cpufreq_driver_target()
+      __target_index()
+        policy->freq_table[index]  /* NULL dereference */
 
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Günther Noack <gnoack@google.com>
-Cc: James Morris <jmorris@namei.org>
-Cc: John Johansen <john.johansen@canonical.com>
-Cc: KP Singh <kpsingh@kernel.org>
-Cc: Matt Bobrowski <matt@bobrowski.net>
-Cc: Paul Moore <paul@paul-moore.com>
-Cc: Serge Hallyn <serge@hallyn.com>
-Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-Cc: stable@vger.kernel.org
-Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
-Fixes: 3898b1b4ebff ("capabilities: implement per-process securebits")
-Link: https://patch.msgid.link/20261118145431.2551578-2-mic@digikod.net
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
+Before commit 2372784542cb ("cpufreq: Drop 'freq_table' argument of
+__target_index()"), __cpufreq_driver_target() returned an error if
+policy->freq_table was NULL. Since the offline path clears it under the
+policy rwsem, which cpufreq_driver_target() also holds, that check was
+sufficient to prevent the crash.
 
-diff --git a/security/commoncap.c b/security/commoncap.c
-index d47ab3022343..9794a594bdd9 100644
---- a/security/commoncap.c
-+++ b/security/commoncap.c
-@@ -1283,6 +1283,26 @@ static int cap_prctl_drop(unsigned long cap)
- 	return commit_creds(new);
+The race has been reachable in-tree since commit c210063b40ac
+("cpufreq: mediatek: Add opp notification support"), which added the
+first caller of cpufreq_driver_target() that can run concurrently with
+CPU offline.
+
+Address this by making cpufreq_driver_target() return -EBUSY if the
+policy is inactive after acquiring its rwsem, in analogy with the checks
+in cpufreq_get(), refresh_frequency_limits() and the sysfs show() and
+store() callbacks.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261104153042.3987338-1-zhongqiu.han%40oss.qualcomm.com
+Fixes: 2372784542cb ("cpufreq: Drop 'freq_table' argument of __target_index()")
+Fixes: c210063b40ac ("cpufreq: mediatek: Add opp notification support")
+Cc: 5.19+ <stable@vger.kernel.org> # v5.19+
+Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261110135814.621355-1-zhongqiu.han@oss.qualcomm.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+
+diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+index 24319b214d7b..4332cb114070 100644
+--- a/drivers/cpufreq/cpufreq.c
++++ b/drivers/cpufreq/cpufreq.c
+@@ -2452,6 +2452,14 @@ int cpufreq_driver_target(struct cpufreq_policy *policy,
+ {
+ 	guard(cpufreq_policy_write)(policy);
+ 
++	/*
++	 * The last CPU in the policy may have gone offline after the caller
++	 * obtained it, in which case the policy is inactive and must not be
++	 * used for changing the frequency.
++	 */
++	if (unlikely(policy_is_inactive(policy)))
++		return -EBUSY;
++
+ 	return __cpufreq_driver_target(policy, target_freq, relation);
  }
- 
-+/*
-+ * Doing anything with securebits requires privilege (go read about the
-+ * "sendmail capabilities bug"), except for unprivileged bits.  Indeed, the
-+ * SECURE_ALL_UNPRIVILEGED bits are not restrictions enforced by the kernel but
-+ * by user space on itself.  Only checking CAP_SETPCAP when it is needed keeps
-+ * LSMs from seeing (and logging) a capability check for unprivileged changes.
-+ */
-+static bool securebits_need_setpcap(unsigned long old, unsigned long new)
-+{
-+	const unsigned long unpriv_and_locks = SECURE_ALL_UNPRIVILEGED |
-+					       SECURE_ALL_UNPRIVILEGED << 1;
-+	const unsigned long changed = old ^ new;
-+
-+	/* For legacy reasons, a non-change requires privilege. */
-+	if (!changed)
-+		return true;
-+
-+	return changed & ~unpriv_and_locks;
-+}
-+
- /**
-  * cap_task_prctl - Implement process control functions for this security module
-  * @option: The process control function requested
-@@ -1346,28 +1366,9 @@ int cap_task_prctl(int option, unsigned long arg2, unsigned long arg3,
- 			/* cannot change a locked bit */
- 			return -EPERM;
- 
--		/*
--		 * Doing anything requires privilege (go read about the
--		 * "sendmail capabilities bug"), except for unprivileged bits.
--		 * Indeed, the SECURE_ALL_UNPRIVILEGED bits are not
--		 * restrictions enforced by the kernel but by user space on
--		 * itself.
--		 */
--		if (cap_capable(current_cred(), current_cred()->user_ns,
--				CAP_SETPCAP, CAP_OPT_NONE) != 0) {
--			const unsigned long unpriv_and_locks =
--				SECURE_ALL_UNPRIVILEGED |
--				SECURE_ALL_UNPRIVILEGED << 1;
--			const unsigned long changed = old->securebits ^ arg2;
--
--			/* For legacy reason, denies non-change. */
--			if (!changed)
--				return -EPERM;
--
--			/* Denies privileged changes. */
--			if (changed & ~unpriv_and_locks)
--				return -EPERM;
--		}
-+		if (securebits_need_setpcap(old->securebits, arg2) &&
-+		    !ns_capable(current_user_ns(), CAP_SETPCAP))
-+			return -EPERM;
- 
- 		new = prepare_creds();
- 		if (!new)
+ EXPORT_SYMBOL_GPL(cpufreq_driver_target);
 
