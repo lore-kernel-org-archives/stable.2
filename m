@@ -1,72 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216631;
-	b=RNQAaYHx69wL7gvu4En2uIxQIv6OV1BFDd+MI+uNlTe7Dn52z/c3KTdKi/DKl01pwWOl
-	 xeaetnMziypi7AC4/kQOwHpvarMIDBZnjnYQsrG7FkpghOHDFJNy94kqinlHxdw4Gp8lu
-	 pShvYS059yfxWfDC3FkyXLOyzwgwi08z7G9p+cABqOrWqkzGbvWx113hyMh71ZEa7W3Tk
-	 +YalIF/wkRZybooa5hmJ3/jR+BQK2P4Ig+uqOXlOfnYuBJjA64kwmDkEa9N3and5h14yX
-	 n0xCaXmek/YRsuaMp6WAFzOv9wOVswJ7aELdR5+fMagfpZcQAzmYfRfZuo0B33cWL4w==
+	t=1796216895;
+	b=P1GvWvUPL9u1xK5ZV0+330DLrUkcqVCzMg+zkm1mh1P7lb7sb/arauQECFsrZqHL5FRX
+	 osRSgDxjRfNWqzJYGO5mXSYkvrZIIcvxZi2Qga/XCENn5MzhmsMpSCX4h5jiEXq/ROAVW
+	 8+46P2Y+FhNad+Jh/+j6XX1sRccUHCfZmRCHON61U0qAI3WIyiy4NIh+p9o8omZhzGtWJ
+	 YLE9ZXfwqg4TQAQIoPNurD6cW6xEni19B7k9qURkCilsXFpLZ25eusdr0jAOjhnpt2Sbr
+	 64qudBdV7O/p/HlI3C16QXfMH63mwwPwSCHEdXzVNObNcpe978h/5CB60u6TMRerWFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216631;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=VrZzO1TnnqF25/Ep3IvVf/TxYyhu3T1jzJNgGkAbmiQ=;
-	b=TgUaUTYL7jzrZHHRF6stCeB9RloENcLzQtR9tzNjyxwcgoRMdS/R1ysEAMyIrkzyt2PI
-	 +3FHTSGawb1Offn0JjV1aJsHP/1JhIxLcVTkAnT/fefTxb1SnmP01kT5397eyd0c/qRmv
-	 2dD4LZCQlYv9F1vUofAT/snaBReDq8fQbeMf4BVpw3GvYvAkvAT1vs7ZTOFnmv6pXji0t
-	 g9/UYzi0H0lq6DEPg+Qc2zq3hH0cdbT/tYw6QI48mNyxjWOCr42sX8fvbR49LXID8KgO3
-	 nSy+ljpM8bwQdQHKNGXrWOHAxl3D9HKTO8aX+xt0mRtbgaXVwbd9tlYERwMiut6dCCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216895;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mwp0kXxBIsBmEKkoCMFgbuBCwoSuZk+rsrerC3qtXMs=;
+	b=LCYFkO3HAWrkDCoNeeQvxWg4fGJFErd4JOvYNAqP93P4zkyYK/8JWtLhB41XVIc0axGW
+	 jv6nMfEeYpMNXhmXxtAcdK5nUursQoQSMFecLd+jcMZmqsZ8XgStR6MG565BBlD/HBwdo
+	 KUdlHp13nOVCL7tVsoxRnykC2wMVOrPjzrUkgR7MU20dmJRvaCYBnHKRoOOEss8KaHGC/
+	 WuFhnLtK8UGfmQBfel4j4Ng1m01s9EeQumVWTElWACXTweV00mcbbD2yhGmdHLFI2i2kx
+	 b8qUN/mXmZG4NnieIq2tuhlAbfqodMx9WlkjJsMaOcdSGBUSJGrOqO252jdbCAa4H9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jurbanowicz.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=onqj8OzX;
-	arc=none smtp.remote-ip=209.85.218.71
-Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com [209.85.218.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LpUHmzcY;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22857606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 13:03:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22857606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jurbanowicz.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27DEB606A331;
+	Wed,  2 Dec 2026 13:08:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27DEB606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=onqj8OzX
-Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c505ee610feso1059868366b.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 05:03:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796216629; x=1796821429; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VrZzO1TnnqF25/Ep3IvVf/TxYyhu3T1jzJNgGkAbmiQ=;
-        b=onqj8OzXDnpkHd0JAHlWOG3+oOgKEYdnIJPZ2x8QS+jgzZZ3s1U2xvHNjgiceRf9mV
-         251AQrktVafRhdOKAoS78eTFYDOhIR3m8JlrIzFqVjMi3YIWkiuPM2Edi9rKJ886oTqZ
-         sfo1l55JksexBAqD6th+ujzbE+GKnG0JgkXvh8rEsl4U9fVbaROGDNH+orVm/GsLwxPv
-         PivL4/W1A3Qnv4/tYbyM2yjl4H3u2PAqQKPlxPhFQebGp8VRiKn65i+2+bxWjO5azcmj
-         /V3GZqSJFQt+6vi4aByUMC9enB6Ukxs9h1i9r8IaaLgVmQZIZfwAjAXwkdsUxHWYJJng
-         ydag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796216629; x=1796821429;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VrZzO1TnnqF25/Ep3IvVf/TxYyhu3T1jzJNgGkAbmiQ=;
-        b=aq3JlfNDXPIw4rV0qqoq7ZLvUt5r/DNNYSkb27EvziRG6a2IQAjpTkPiHW7ANuYpDX
-         LPWmy+o6zeU7J8dQsIoLurBqhX7MvBRu6HZaEHA0if7NJCCqW8ggGxxus3RHLliogxeE
-         1vWk5eIZKjcRBReJFxPt0USdFJSj8zuIAF1uTgBnpxgxP4x9OfkrmRrqvPeoNXjx9jH9
-         bun4skDwRWyeTjMNqjom5byNhBED0wLvdLq0QE+Sj6GS5xPkThL6nHVP3f1pT+3DsQ6k
-         9jTI/0o/EuerguPoZoBXB0aKgDsLfDYHcb/RQfkakOzYfLCrdMnd+CwQ2CxfS9wToe/C
-         Ws3Q==
-X-Forwarded-Encrypted: i=1; AL+hErGnQ1sg6O/gle9zcTsJFJ0cXDRj4V1rVU+MxaP/DiOJsn1eV/UKyLgR+YVSGDQoaNfrZ/Qi/iE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+x5qhJGZEC9aHmvwqHGb/NpMfQ/6iY7+QrSx46oU50U6SoqKsb
-	il181gY/3ziLfCpDNDA3DyCyZXoP24VSYJb7bU7r1FjAUSy9o4PHvSJxX9hMlThrwxTRLQxemvI
-	9kB+5YruSkbU4tpkEhrzIr3bIzQ==
-X-Received: from edcob24.prod.google.com ([2002:a05:6402:ca18:b0:6b8:94f9:d813])
- (user=jurbanowicz job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6402:4028:b0:6bb:2a86:1a58 with SMTP id 4fb4d7f45d1cf-6bb2a86201emr19234479a12.43.1796216629145;
- Wed, 02 Dec 2026 05:03:49 -0800 (PST)
-Date: Wed,  2 Dec 2026 13:03:24 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=LpUHmzcY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796216892;
+	bh=NkmmmHYWojbTWR/1Dxs04raowCTK+so7S9gSa2tLXII=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=LpUHmzcYI8bVDwS55QuKPxEcAxq5lFyyzM0+tB2ts9as25wfJs38OkaZdZqQJpAh4
+	 M+7WyF8x90DC3Q2FTQ1+kqqiQVOwEWGJTkO5GYeL6coonJ5slhMXmdhBbxM7LTvjYW
+	 LbXtsJC1Tes2Q+PM1Sx41OAbHWP21BrceL/lQTunVvt8XGZM+7oejjm/ZFeVsDCA/V
+	 dI1BUhw/ReT6I8RVe4MTq6sdrPFVRuPbqclAELG9Z8HY9yklbkpMYxa9qhNkoc7LOu
+	 UYXtLySd0FVtzxyYSViWX5lhFt4NlEhJZ1bEKRny1u1c1ngLFi38uW6WYyMHJjZCj6
+	 iN48+qn2Mq/2g==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id C5B5017E03D4;
+	Wed, 02 Dec 2026 14:08:11 +0100 (CET)
+Message-ID: <3d4d1b07-9a8f-4f7b-aadd-d846b60683ca@collabora.com>
+Date: Wed, 2 Dec 2026 15:08:11 +0200
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,63 +60,55 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202130324.1739821-1-jurbanowicz@google.com>
-Subject: [PATCH] media: i2c: ov5675: Use fwnode_graph_get_next_endpoint()
-From: Jacek Urbanowicz <jurbanowicz@google.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Antti Laakso <antti.laakso@linux.intel.com>, 
-	Hans de Goede <johannes.goede@oss.qualcomm.com>, 
-	Daniel Scally <dan.scally@ideasonboard.com>, Hans Verkuil <hverkuil+cisco@kernel.org>, 
-	Ricardo Ribalda <ribalda@chromium.org>, linux-media@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Jacek Urbanowicz <jurbanowicz@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7] drm/bridge: dw-hdmi-qp: serialize HDMI audio callbacks
+ with PHY enable/disable
+To: Frank Zhang <rmxpzlb@gmail.com>, hjc@rock-chips.com, heiko@sntech.de,
+ andyshrk@163.com, andrzej.hajda@intel.com, neil.armstrong@linaro.org,
+ rfoss@kernel.org, Laurent.pinchart@ideasonboard.com, jonas@kwiboo.se,
+ jernej.skrabec@gmail.com, luca.ceresoli@bootlin.com,
+ maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de,
+ airlied@gmail.com, simona@ffwll.ch, royalnet026@gmail.com, me@timsurber.de
+Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261112101155.47777-1-rmxpzlb@gmail.com>
+ <93924e13-117a-4ba9-b243-42ae79e86c1d@collabora.com>
+ <c15ccd98-78b1-4bf3-a9e9-f8bd00935088@gmail.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <c15ccd98-78b1-4bf3-a9e9-f8bd00935088@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Commit c409dea36f00 ("media: i2c: ov5675: Wait for endpoint") replaced
-fwnode_graph_get_next_endpoint() with fwnode_graph_get_endpoint_by_id().
-fwnode_graph_get_endpoint_by_id() requires the remote endpoint to
-resolve to an available device.
+Hi Frank,
 
-On the Redrix Chromebook, the ACPI _DSD graph for OVTI5675 references
-IPU0 port 1, while IPU0 defines port 2. Because port 1 does not exist,
-fwnode_graph_get_endpoint_by_id() returns NULL.
-v4l2_fwnode_endpoint_alloc_parse() then returns -EPROBE_DEFER on every
-probe attempt, and the sensor fails to bind.
+On 12/2/26 11:56 AM, Frank Zhang wrote:
+> Regarding `hdmi->mutex`, this mutex is not only used in atomic enable/disable,
+> but also used in dw_hdmi_qp_hpd_notify(). Although the lock scope is very
+> small, it still introduces lock condition for audio callbacks, or am I missing
+> something?
+> 
+> To keep the lock scope cleaner, we can use a dedicated mutex (e.g.,
+> `hdmi->audio_mutex`) for tmds_char_rate. Does this sound reasonable to you?
 
-Restore fwnode_graph_get_next_endpoint() at the start of
-ov5675_get_hwcfg(). On systems that use ipu-bridge,
-fwnode_graph_get_next_endpoint() returns NULL until the driver attaches
-the software node, so probe defers as before. This change restores
-camera probing and capture on Redrix Chromebook hardware.
+I'd still prefer to reuse hdmi->mutex.  In dw_hdmi_qp_hpd_notify() it only
+covers taking a reference on curr_conn, both read_hpd() and the hotplug
+event handling run outside of it.  Any contention with the audio callbacks
+is therefore negligible, and those are slow-path operations anyway.
 
-Fixes: c409dea36f00 ("media: i2c: ov5675: Wait for endpoint")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jacek Urbanowicz <jurbanowicz@google.com>
----
- drivers/media/i2c/ov5675.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Moreover, curr_conn and tmds_char_rate describe the same thing, i.e. the
+currently active output, and both are published by the atomic enable/disable
+hooks, so keeping them under a single lock ensures they're always seen in a
+consistent state.  A second mutex adds unnecessary complexity and could
+potentially open a window where the two get out of sync.
 
-diff --git a/drivers/media/i2c/ov5675.c b/drivers/media/i2c/ov5675.c
-index a86f7af7798d..3d83a142dc7f 100644
---- a/drivers/media/i2c/ov5675.c
-+++ b/drivers/media/i2c/ov5675.c
-@@ -1182,8 +1182,12 @@ static int ov5675_get_hwcfg(struct ov5675 *ov5675)
- 	if (!fwnode)
- 		return -ENXIO;
- 
--	ep = fwnode_graph_get_endpoint_by_id(fwnode, 0, 0,
--					     FWNODE_GRAPH_ENDPOINT_NEXT);
-+	/*
-+	 * Do not use fwnode_graph_get_endpoint_by_id(). Some Chromebooks ship
-+	 * broken ACPI tables where the remote-endpoint port does not match
-+	 * the host port, so the remote availability check fails.
-+	 */
-+	ep = fwnode_graph_get_next_endpoint(fwnode, NULL);
- 	ret = v4l2_fwnode_endpoint_alloc_parse(ep, &bus_cfg);
- 	fwnode_handle_put(ep);
- 	if (ret)
+So please just update the comment above the mutex to mention it also guards
+tmds_char_rate.
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> This commit(247695b19afc) is on branch: drm-misc-next, right? I will rebase
+> onto this branch in the next version.
+
+Yes.
+
+Cristian
