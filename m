@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228142;
-	b=XoW6RdWnLABZNzTXye5xYgEn1weu5YgkN7lfLjoGzYuXhIHwgHiCwBL5HCIUVvLYn/5J
-	 2R7Z1N1EP1iva2fOsOnKVn0l9BCDNwUAqy0qZE3U+ZI/0n4mdfjVtodlMejaH3Og+gdzu
-	 +F2ytyzn1kpYTEG+FTdOch+eO6u/8QNl16CWIPmClllAAfKNGBDmzwitHEvGHFEifcY2Q
-	 WofjtreGMbt0WUyZhWP65/NgWh6x64IAIFVUHCYBZVb9aBUk3MSlXh7LWVQ3R819CaAaj
-	 KfB/zDRsVWUD3mxQ/T8csnHJwFKAlmJtoDYgZegOyCq22sC8/arIqR9DHmyoM6ZOc+A==
+	t=1796228145;
+	b=z4MGJPbObCDW3AqgTJC88jofbREKDA/fYSMwniRunV20qaKYlE2Y/eYmWqDjcdrmcIwW
+	 PHIAZ5JzdrPskUQ5Y2DlgdDrsST3NolJgF7TDLgOqug2+JNi11SIJFq9cLLATpc6vBni+
+	 R47nDksVcjLpflWWS/NJynA0mw2LMP2TLI1x12m6DxHLr1NwYaLqioSZH10lGF/gdCY2U
+	 rCvFiM4sv5ntSlfEfAWoz2qgIhEQk4zLudBnwBOu3kvnGLRg5YGR1vjiurWiUMWr36L3Z
+	 ry4TJciYP8DWnvt+pY7EXw3QKU96x0JfGE1BZuQo3UwgviHXteYDrAmN2dxYn0HYODA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228145;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PnRxQIBzUMPoc8etbqWvVPNV3UqvIv+ndkmWTnLSg9Y=;
-	b=Iuy9fFMB+H/L1Zd6yKkbMcRWmXA3SHPIIw/eJHWp3q1DfOA7xm+m5vKrV5mjZJ/hMUEl
-	 bd2vyUyPP5ooi2iA8xZiSP8lp420ziJXPg58wncWMSI6RU/3vvQzBvDq3tfzkoi8MNRT1
-	 c6xeXX6ZioE2e41aodDtrPm2ap5BSCAZkp/9Suu3W04Llyrn0a4jdF+/604c2u3WVkkts
-	 7cP6d5NP3TEKSM/6Hfn/KL06ov3n3vQ91uBjXjYG9eaXx4JetH8wgagbaA69GSMv99tbT
-	 Q1gibgMaaguVunyW8e2tEKely/G1TUB/YXb93D9lJZnzTqFzoUuw1sqyT7AKPB5VIjQ==
+	bh=xJrHEvCwX0p1lLPg/lKwRj24Ne1XJKSVuEZvFDApR/4=;
+	b=cg7BPN31DNaA7eaYs7U3xg3oCaANDDIILGaFaEceJmXkvDmLZucQcYmieggMxHMnEbSu
+	 h3f7nY9qytvmuAtimtyH97cKqEnNYsZ/4rZ6iRs+JKBbxR6wZ+k5u3R8FTvK2UgCzmOKX
+	 MN9S/2YBiVTG2Zke67wprV4OEyYBpb7q/7H41BI7+mokQBg9CYSeB97BNbbSvNNCXD9aT
+	 IvRo5xGWPlhKJmrqmhKYSkC74qWAHVzvfrwuyKMjev3mvqaX+OB+VnL/gGTdz7QDZT5oA
+	 yrnRluVoSD9iOGSsWZOu/FDBHz15sOHDRIv5wmDHKDmzxnSAfabI5Ao0dlaFEXevljA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j5OlPzMr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PQu8Gzf2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 404AA606A333
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:15:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4C0606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:15:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j5OlPzMr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66CBB1F00923;
-	Wed,  2 Dec 2026 16:15:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PQu8Gzf2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40B381F0092A;
+	Wed,  2 Dec 2026 16:15:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796228141;
-	bh=PnRxQIBzUMPoc8etbqWvVPNV3UqvIv+ndkmWTnLSg9Y=;
+	s=korg; t=1796228144;
+	bh=xJrHEvCwX0p1lLPg/lKwRj24Ne1XJKSVuEZvFDApR/4=;
 	h=Subject:To:Cc:From:Date;
-	b=j5OlPzMrJArMSGFl3PwVyUDhmS+8Wvkmkd/EHQkBj15H4UmteJ5GCcbIeaRzx+5ON
-	 PHr5I7SJU7Zth2Z2pSgQp5FhNS47DIbB+yaaClolXoOYtmpx/l4j5AWavmxl3xL/oG
-	 0nDqtLlQcMyeb8nj9fZ69PGQk7+dbJe52Sbgu1FY=
-Subject: FAILED: patch "[PATCH] ipv6: mcast: use skb_set_transport_header_careful() in" failed to apply to 6.6-stable tree
+	b=PQu8Gzf2iilAcIxMNB6duzc4Vp7SkIsuLOc4pTItpC/lRE3FKBlol37XkOOuz68O/
+	 o2VeJrAOP2uyVkr535TVr/+jeiILkCA2FHm3phwYnE3bv/nmM60bMMqEC47ADc18c1
+	 J7GkKuMhWmW+zNL7hBEN9DlMs8NaB51BIyLF4XbA=
+Subject: FAILED: patch "[PATCH] ipv6: mcast: use skb_set_transport_header_careful() in" failed to apply to 6.1-stable tree
 To: edumazet@kernel.org,idosch@nvidia.com,justin.iurman@gmail.com,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 16:10:22 +0100
-Message-ID: <2026120222-lilly-relight-c1c4@gregkh>
+Date: Wed, 02 Dec 2026 16:10:23 +0100
+Message-ID: <2026120223-thud-skimpily-4afd@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 425b1fe50b71628299d33faff28057e7fa4c60c7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120222-lilly-relight-c1c4@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120223-thud-skimpily-4afd@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
