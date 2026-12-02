@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796189782;
-	b=jwG4fl4rT4RWOBPa+HUoxckMuUZM8yrgiGPWGgdyh8w4dwZWaH+zp44FfT6LRJjvZTr9
-	 xRImTC4okDXnAzhOn3rISClhS4zysSAg4FaLvapxQ8EIuAXkZqiI2nrYxrJh6OeMuEgfD
-	 H5YAcxK7F1yMCFd9kCc7N5sy/62ZMo2Py4FBDKkVEKx7bNkJ2cGVv3iZ7CoW55LeBJkVG
-	 aG686j4Rmsr1Qbw2fD7kTjOqQugpHtYIuko9weduPMwPPKnzAiguc4mjpln5qdL5MaGtz
-	 cUJJ6egeDj5O10VS+KskD7xEHxNfNmEU7oQbr1Z6HqoETyFmrnd9OIcRMHIU40+nqWQ==
+	t=1796189892;
+	b=3lrAb7OVMmrK8YI0tQIq89cz8Nqkz6pDBhsL9AOGo2mcpmk9Kq4zzbhdxf3jTScosXeg
+	 89Ahqt2Qy4yeprq8zQnQa81QnYQBdC/Zj7qIwe3l/XdH+P2h2rHuPaXYEIvbVEzq2WrIy
+	 qD0GQvWwstBs+FkIzKXrpr7KzTq5YApGtp4iaYuFS3CD9LwItvPD6l0uChuZSQtyAjDQk
+	 Iru2a6bgCa/KSXnFtCY/Rkc2FURnR2Lugj34ZvN1qW0b2C13txRm9KluPcULjyXW5JmRy
+	 BJtWBYOQ8ak13Dj/Q3PyVlywUht8YMIl8BdB/vauWPJpz08/8KZTvDYblxsH0bM7C2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796189782;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=zPqzRGauaqg6OUDSp3QUrid+PnKHr99xxwPoOcqxzO4=;
-	b=uNwF4ElBo4ObpFqCyF8MlaFcoKDO2G785rDo+nO86fp8Bstrs+iWAW/gPeggQTxOh1yc
-	 WyhmcYARODcglAYS2qVE0N8ND2GWNBxIMAgf9I7NNNqR2t0xTrCzFbA2aC38Va4Y6CtLe
-	 uF8lt5CLtqu50dxVf30DpPdIIUEIKr81EM1XSWXNQnm8CQb7kQznunPnGef7AR3ok/C1c
-	 0OhCqNN1S3RfMLWoQqdVFMF9pDwvRM2zJNWqFpQAH4T6/IJV+hKPPg31rnZuXbNgfVbMF
-	 oEtNvS2BLJ3m8+x9pmcKIverpBn9d2K2HuOezrtqtotWxDMCLPjAupAuFwUNT3efF9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796189892;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pCmaDa4vJgZNTlDcGsf/2RK+XSvcIZa8/Pm5ItbEXr4=;
+	b=C1WTfLmKItwyv4//Q8r7Dqj0FnZQpbX/ICcFPA3vVGrlz6fnHKo8Rp/qoj0KuckTPg6G
+	 baZ8MIrIj1MqtDZyvpUYh9xSKzgWhCgXLwHegjId+ffDL8YtnyooXM6uA7Gbz+5d5IgI/
+	 uJ/buDV6WIVMIerv4cs4nB5erBhVh6fp++ziABHOJ6Xcn+JHLTidR83KBNI7yEMgjNI5b
+	 bnagwYRjDDYt61jSQcGJUqvSVIMiXa0CZXnBllk2dzuoq+i7eFlWpkmg7swXdv8DetMWX
+	 SORzBoqEqWguLMCG3whmKwafQlvOsV/oXwUcU92Y76SYDlbBEwRC4b1Si67taavWsAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b="cT/SZ8Gj";
-	arc=none smtp.remote-ip=209.85.160.181
-Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=1g4.org;
+	spf=pass smtp.mailfrom=1g4.org;
+	dkim=pass header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=IZWTJ5UM;
+	arc=none smtp.remote-ip=185.70.43.17
+Received: from mail-4317.protonmail.ch (mail-4317.protonmail.ch [185.70.43.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FAE9606A325
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 05:36:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FAE9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC4D606A32F
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 05:38:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAC4D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=1g4.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1g4.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=cT/SZ8Gj
-Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-53639b8903bso152704701cf.0
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 21:36:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796189781; x=1796794581; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=zPqzRGauaqg6OUDSp3QUrid+PnKHr99xxwPoOcqxzO4=;
-        b=cT/SZ8GjVUZOq8mBd69DYBJ9Zxjt57yWb9NH7Ryhb8edJsRPPoDe3eTCHhkepfNp3m
-         AkZz+Q7rkSh1hykjieHEe6IlRQp4EfqXm23tlrPFOid/jI5cN8RWfX2ePurjEyvA+eFy
-         cXM/gs2zA6KHUm40LhZz9uAhXidCHnutUy7LmhjxyCZs7NsjMtvDjthCygdYLAvMRS0T
-         bNYn3PVLh2HgjQdSeqmGunVapihssRFKxnyu6LNl3+VCQc1n3T8SYZz1eJ0IHngqRYPo
-         LdgnMjATi4Q6fecYtHeOUGf6aYktKp+S8r0tdzxSVI3btQfG5Ulq7jmild4nDP9Lqjuo
-         CODg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796189781; x=1796794581;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zPqzRGauaqg6OUDSp3QUrid+PnKHr99xxwPoOcqxzO4=;
-        b=OKm1i3/KqRk3dyNI8rHG8flJih84jcPQ5J+HJQiiTTWrSNLIw0fPbd6LQeronmM+zZ
-         zGAmqQXjHidYJhAQt/tzjl4RYIxgt+SCE9jys/I9oBO5+U9GoeNHvjPdZFqpX/22otRG
-         5dr6S5bcmc2cfvXR6cm+Hc2FNWDlmPxkFVGPJOOdYIb/qcyLq7afhgwsBlSmhMJ3LSsb
-         ApZYhoG/4KLImugCuYjNn46PWFE6ntyKSvCF3OjexQSTPPQymU9y6jN9FGD5zHHj7LM7
-         iYhiOq9sETt3Nz/r+JciJrw/hKq003V3SPtv5OvRlsWCVyd9So3qdHx5KXu1YgTxDA+8
-         wo5g==
-X-Forwarded-Encrypted: i=1; AL+hErEt065jWOgO3y3uNxcJ3CgxD/pTDWoDjCl/Nftu2w6OubdCg6nbyRvFTdUU8QRQBgVBkWQFM7Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+oYYBq72XIRtl5lPlSeG/XLbYu6rFWIW76Bi3EjUS/lWST1W1o
-	aelSDZaHRwnfmwAiNW4U6p3Clolr3lpBhjiE7s+h9uxx8ipTO+wx7abV5nuAzNBXSTs=
-X-Gm-Gg: AZFdTZfy6vz2wwgs+Pona3cZ17lQZ94n6h5FG+d4ojS2JL8espRE4HxcBMz15Hejv2w
-	k6XxDShdh/ZTkl/lnSH/BugzSfsST+nEkuvFxa4aHXfpp90CPVbXJGyN+P8XhsI6bVh0QLWFu4d
-	oeKzOzdIdoTFrjrl0vz4gIGATQT716RiRQHWEdvtS5HJt9ZwdklIDdKcSrmlL6ef8Hyynz0WcTq
-	cVnlCnpYtr6rs3HuYRrCidjKgP2VJZvi+jroBv+VmKp8YxhcsZo2m6RxGiHUWUShRmslHblCxLI
-	+1bdYh1e1nvscAFNLusnMhkO5OG7gep3qUG5nI2IwUDA0ZZc45hP1k2Hav4MDwu/8EIYgNuatAP
-	jlysBl6XWzcvPOnbQ3wCiWqH15NKNRxi6VWRUORdRhwCGi3rOEw1Vbi2Zt5iLypqruBj6xE7ADv
-	Qp6vTraS9SJW7im6AWPiMbUtzT+2qOxGnxcKoIqkxP/YL+sjyMGhA1RXPH9KhndztWEeUGw+M8s
-	C/Vf5+FB/ZZfgHmqMtZjZYzMMocGYtuGXKQgoZR8r7/ncZz9XnASD2P/81Xy8vfcOrFxoxbXaXC
-	vZhpZ94b1IKY4yPSI7CAw+PiwHkqHhf4BjcWrIyrJLxfJgWpBvzM8kBDQnAEtEStr3yUxyNRCmE
-	hZDpQb6I=
-X-Received: by 2002:a05:622a:a38e:b0:55d:3576:dfe1 with SMTP id d75a77b69052e-55d6fce27f9mr601919781cf.19.1796189781434;
-        Tue, 01 Dec 2026 21:36:21 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921645f50f3sm241148926d6.24.2026.12.01.21.36.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 21:36:21 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=1g4.org header.i=@1g4.org header.a=rsa-sha256 header.s=protonmail header.b=IZWTJ5UM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1g4.org;
+	s=protonmail; t=1796189887; x=1796449087;
+	bh=pCmaDa4vJgZNTlDcGsf/2RK+XSvcIZa8/Pm5ItbEXr4=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=IZWTJ5UMGuehIlQvzxij125V1jv75hpXqqixMwrKH1yXL3c5ckFPk/5evsQxF8kre
+	 902BuG8aJ+rgAjBCVhm0oAVwfj0LcdaoIHjrD4AJohTqQiQFxUpgm0IXgDYUU9TyXU
+	 M7agjcDC5gZHtsfByEH1YUNt0bEMmQFhp2zPIO6M0w9inopjQZrRZ4ByVyhJxoNHwb
+	 a6HMAkXvRZIH9BUF3XJYl7fYfCthi/84Ene6IE6uTBMGngd1OVtFPv8wgnTJUcMf+A
+	 QVBBzKqYz9JGwMkjVyp9XyoxHKPeMRFuin6DiGBsYQIpg8mFtjmC726z4s3Kdr1YYD
+	 +P93Z2IuGHkVg==
+Date: Wed, 02 Dec 2026 05:38:01 +0000
+To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
+From: Paul Moses <p@1g4.org>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Kui-Feng Lee <kuifeng@meta.com>, Paul Moses <p@1g4.org>, stable@vger.kernel.org
+Subject: [PATCH bpf] bpf: Skip same map struct_ops link updates
+Message-ID: <20261202053703.938201-1-p@1g4.org>
+Feedback-ID: 8253658:user:proton
+X-Pm-Message-ID: 4d183b76233bf73e5f75892b8b2c5adfa298d986
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,105 +61,133 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 09/32] mm/khugepaged: check for uffd outside the
- i_pages lock
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-9-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-9-f66094116801@kernel.org>
-Date: Wed, 02 Dec 2026 00:36:18 -0500
-Message-Id: <179618977885.1767256.10130010747849968545.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> collapse_file() walks the VMAs mapping a shmem range to check for UFFD
-> missing registrations before filling holes. It does this with the
-> i_pages lock held and interrupts disabled.
-> 
-> Consequently, a large number of mappings can cause excessive interrupt
-> latency.
-> 
-> Let's fix it by moving the walk before taking the i_pages lock. Hold
-> i_mmap_rwsem for read until the retry entries are stored, and take it for
-> write when registering UFFD missing mode on a file-backed VMA. This
-> prevents new missing-mode registrations between checking the VMAs and
-> installing the retry entries.
-> 
-> Move hole counting and retry-entry insertion into
-> collapse_file_mark_holes().
-> 
-> Also pass end - 1 to mapping_rmap_tree_foreach(), which takes an
-> inclusive last index. Otherwise, a UFFD missing-mode registration
-> immediately beyond the collapse range can incorrectly prevent collapse.
-> 
-> This has medium urgency, as unprivileged users can trigger it.
-> 
-> Fixes: ac492b9c70ca ("mm/khugepaged: skip shmem with userfaultfd")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+bpf_struct_ops_map_link_update() invokes the subsystem update callback
+even when the link already uses the new map. For TCP congestion control,
+tcp_update_congestion_control() then adds and removes the same list
+entry, which can corrupt tcp_cong_list.
 
-Was able to reproduce/validate that adjacent entries in that off-by-one
-overlap can now collapse without EBUSY.  Also validated that actual
-overlaps can still return EBUSY.
+Skip the callback when the maps are identical.
 
-Hammered on the exact conditions dealt with here so decent confidence
-this change is correct.
+Fixes: aef56f2e918b ("bpf: Update the struct_ops of a bpf_link.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Paul Moses <p@1g4.org>
+---
+CAP_BPF/CAP_PERFMON required.
+---
+list_del corruption, ffff000001e82a78->prev is LIST_POISON2 (dead0000000001=
+22)
+WARNING: lib/list_debug.c:61 at __list_del_entry_valid_or_report+0x100/0x15=
+4, CPU#1: fun2/47
+CPU: 1 UID: 1000 PID: 47 Comm: fun2 Not tainted 7.4.0-rc4 #1 PREEMPT=20
+Hardware name: linux,dummy-virt (DT)
+pstate: 60400005 (nZCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=3D--)
+pc : __list_del_entry_valid_or_report+0x100/0x154
+lr : __list_del_entry_valid_or_report+0xfc/0x154
+sp : ffff800080ef3cf0
+x29: ffff800080ef3cf0 x28: ffff0000011e6200 x27: 0000000000000000
+x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+x23: 00000000020a0001 x22: dead000000000122 x21: dead000000000122
+x20: ffff800080c158c0 x19: ffff000001e82a78 x18: 0000000000000000
+x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
+x14: 000000000000009c x13: 0000000000000003 x12: ffff80003ee6e000
+x11: ffff0000bf9cc508 x10: 0000000000000001 x9 : ffff800080b86cd0
+x8 : 0000000100000001 x7 : 505f5453494c2073 x6 : 0000000000000029
+x5 : ffff800080c3bd8f x4 : 0000000000000000 x3 : ffff800080ef3988
+x2 : 0000000000000000 x1 : 0000000000000000 x0 : 0000000000000000
+Call trace:
+ __list_del_entry_valid_or_report+0x100/0x154 (P)
+ tcp_unregister_congestion_control+0x24/0x5c
+ bpf_tcp_ca_unreg+0xc/0x14
+ bpf_struct_ops_map_link_dealloc+0x30/0x4c
+ bpf_link_dealloc+0x34/0x40
+ bpf_link_free+0xb0/0xbc
+ bpf_link_put_direct+0x20/0x4c
+ bpf_link_release+0x10/0x1c
+ __fput+0x50/0x1cc
+ fput_close_sync+0x38/0xec
+ __arm64_sys_close+0x34/0x70
+ do_el0_svc+0x88/0xcc
+ el0_svc+0x20/0x54
+ el0t_64_sync_handler+0x40/0xfc
+ el0t_64_sync+0x154/0x158
+=20
+ ...
+=20
+Unable to handle kernel NULL pointer dereference at virtual address 0000000=
+000000000
+Mem abort info:
+  ESR =3D 0x0000000086000006
+  EC =3D 0x21: IABT (current EL), IL =3D 32 bits
+  SET =3D 0, FnV =3D 0
+  EA =3D 0, S1PTW =3D 0
+  FSC =3D 0x06: level 2 translation fault
+user pgtable: 4k pages, 48-bit VAs, pgdp=3D00000000412cf000
+[0000000000000000] pgd=3D0800000041ec8403, p4d=3D0800000041ec8403, pud=3D08=
+00000041ec9403, pmd=3D0000000000000000
+Internal error: Oops: 0000000086000006 [#1]  SMP
+CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Tainted: G        W           7.4.0-rc=
+4 #1 PREEMPT=20
+Tainted: [W]=3DWARN
+Hardware name: linux,dummy-virt (DT)
+pstate: 20400005 (nzCv daif +PAN -UAO -TCO -DIT -SSBS BTYPE=3D--)
+pc : 0x0
+lr : tcp_enter_loss+0x16c/0x2dc
+sp : ffff800080cc3dc0
+x29: ffff800080cc3dc0 x28: ffff800080cc3eb8 x27: 0000000000000000
+x26: dead000000000122 x25: 000000000000001b x24: 0000000000000000
+x23: ffff0000012981c0 x22: ffff800080c95b00 x21: 0000000000000060
+x20: 0000000000000000 x19: ffff000001efd340 x18: 000000008cf6d33d
+x17: 000000009de3d1c8 x16: 0000000037b1d58d x15: 000000001f98cc76
+x14: 00000000fd3a0fac x13: 00000000b211991d x12: 00000000c73d125d
+x11: 000000009518c73b x10: 0000000000000007 x9 : ffff000001e82a00
+x8 : 0000000000000000 x7 : 00000000e1575f02 x6 : 00000000bde17e00
+x5 : 000000000d8e05e2 x4 : 0000000077937876 x3 : 0000000037f0c725
+x2 : 00000000863de794 x1 : ffff0000012981f0 x0 : ffff000001efd340
+Call trace:
+ 0x0 (P)
+ tcp_retransmit_timer+0x600/0x860
+ tcp_write_timer_handler+0xf4/0x1e0
+ tcp_write_timer+0x78/0x130
+ call_timer_fn+0x20/0x80
+ run_timer_softirq+0x290/0x2f4
+ handle_softirqs+0x10c/0x250
+ __do_softirq+0x10/0x18
+ ____do_softirq+0xc/0x14
+ call_on_irq_stack+0x30/0x4c
+ do_softirq_own_stack+0x18/0x20
+ irq_exit_rcu+0x40/0xc0
+ el1_interrupt+0x3c/0x58
+ el1h_64_irq_handler+0x14/0x1c
+ el1h_64_irq+0x78/0x7c
+ default_idle_call+0x20/0x28 (P)
+ do_idle+0x5c/0xb4
+ cpu_startup_entry+0x30/0x34
+ secondary_start_kernel+0x128/0x148
+ __secondary_switched+0x74/0x78
+---
 
-Otherwise seems pretty reasonable to me.
+ kernel/bpf/bpf_struct_ops.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+diff --git a/kernel/bpf/bpf_struct_ops.c b/kernel/bpf/bpf_struct_ops.c
+index 5461e0ebab2b..0985854d169a 100644
+--- a/kernel/bpf/bpf_struct_ops.c
++++ b/kernel/bpf/bpf_struct_ops.c
+@@ -1409,7 +1409,7 @@ static int bpf_struct_ops_map_link_update(struct bpf_=
+link *link, struct bpf_map
+ =09mutex_lock(&update_mutex);
+ =09old_map =3D st_link->map;
+ =09err =3D bpf_struct_ops_link_update_check(new_map, old_map, expected_old=
+_map);
+-=09if (err)
++=09if (err || new_map =3D=3D old_map)
+ =09=09goto err_out;
+=20
+ =09old_st_map =3D container_of(old_map, struct bpf_struct_ops_map, map);
+--=20
+2.56.0.lol.gf7de81456940
 
--- 
-~Gregory
 
