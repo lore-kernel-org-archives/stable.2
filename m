@@ -1,60 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229931;
-	b=stM+BJwdaXVX7Ce0+foUeET2ArlgbbhpzB5UJ3+BM1lhWGTOlOE9+EVJ6p5Nb8SRt1vZ
-	 vxZSGTkp2hCGC2N02TTHwiP9INppZhNk76Z/167B9QjzeEdipgGy1pWuAgROVu5T/GZVo
-	 QSOvOyPR3HE/0Ydk8u7LV0/83dnO2tfsvzXQtkFNAe0uqEM4OwVtUiu7vZD5BU88xeqDk
-	 PTayDlFnlG79z1G6DiiVAwVrCKJoQJF/S7amNE+H3ci2zY+OV6a9d0rWMYQwU0SsahlmS
-	 LLwi4G+XbAmFCLMHyWCkVfdSRlaNRb9gljw7hErDCMSPk9TQSwYCMG5qIK5lNCF9fOw==
+	t=1796230028;
+	b=foLT82ozdnOurhYuwOS/QuUX/dNvOBlCSeXg7PWtjKN73lLlK9Ez94Am9Ztp8OPJar4i
+	 w7C5zWKKSpKufXkAxy031GUJTEOkD0lVlVX4Y3+qHjA9AWA3a1nuVqCVFkoOBgLkYE+jU
+	 JOxUbzBTnLvCyrebxpXBPUAwdrAq/SLYSo7+Zah8AP+hqSTsOaXU3TcDbNWicgIxMEj+T
+	 R6nN8Nsuh55Zi7UShedI5VDeL9p8SWrF7M333xJcprjoGFeFgEhabURDD5Fio8Zc2zXob
+	 68qfYeo3Y7sLaSex62FYvovohBbF+2LFdH8cSjeOyww2gxvsu2zC4FBGKyYMaownz+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229931;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=hxs7UYq7FL1Ns93Vx+s6eY2Ct9ExhULWdZifYFDcyHU=;
-	b=QVkdbVQVxqT76UbKtSfF0UQ00pDCRXyNuUHovqkqxfCkAp2hQAD/Kkf+1L2wwfXArmoA
-	 MySH6ihtXVdkqBzfhTixSi/+8FHD8IVH/qrsp8/g2uHp3dcRrsVHNCCMqSI0ZpYsKIA2p
-	 jvXhNMQ/o6b5PuGn6Ns4z72RdwDLoznrLOxOfJGP8Ko2367GIc2QGo8/OIRG7QWbWRAyb
-	 SIT5isdJuq+7uUXri4QbMVpGtePx/mF1tMjgC6nbnIThqbHRIVafa5o4fD4sIabTk4xGU
-	 ocM3Lu69bTvooySkfYSgMnRTQToKmfyMDgVahXFwbdpuavNNUlE0LUpfEqVG30nweEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230028;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=+4ZI+OUyr4QkhiTMTD9EHvlOTMl0QoT/aQNgXa4STO0=;
+	b=j7Tv/zeW+4PxhzIvkD0O/e2yrOhOHhxIKkq4P1708j+3C1+KDV6EQtuhdKmKnC7PV4SH
+	 2DFmyQuTLRpFaIfo2JhSswkeUWw7fnHAJfL6pVV0NkuMmrrEhl2vWEab7IH2EXLaFoE7/
+	 FRQUtfdXv17EuFk2K0onnY3DGGUHUerxJhYn1XodJjMGG7ApyHadAWdZVWCIJt2eE89YH
+	 fVUDf3JGN8egsOswTWZ6R8FwWwvoQ2kvI1xU1cSiVu+LSnY7uyUsoseUdDI86y+b6tNIQ
+	 6Ej4Yfd/XiZn2kKVUKded6svIdqmg+eYxBIN6+TgttanRoAhL6dbNFA1yArCIKG9CHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=D2sRgDk1;
-	arc=none smtp.remote-ip=79.135.106.28
-Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x42csU40;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF5E606A322;
-	Wed,  2 Dec 2026 16:45:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDF5E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D879606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 16:47:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=D2sRgDk1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796229921; x=1796489121;
-	bh=hxs7UYq7FL1Ns93Vx+s6eY2Ct9ExhULWdZifYFDcyHU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=D2sRgDk1nTr2O9g4QxSlpJ8CQ6gV2FEgdwmzFt6mJaflgpwrUrEehwMI9eYudpXun
-	 mUmPviDq02mtm5GAt33pshgkCB5HV2vl0dE5/0UUD4vsFUvsLD2XEV7tX+rftCDYl8
-	 NDy5+T6dDqF/ou6lPhYrXwreiXYplL6MrTVwvMk1g7xgayu5FlHPy3KxvvjEhRo1go
-	 AapAX1qif27rMBPtMO3zcRCCgDPNz4KuYvtRREBe93FJQuVg1yPcGx0c15vWaCcp+i
-	 XTuBeRkE7uhARFdHsi57JOzSebfwKH7FeFeoDPp3mtUoGJPrJmPWuBCEL/4ZH0JbhC
-	 1g1pAvYDIuWJw==
-Date: Wed, 02 Dec 2026 16:45:13 +0000
-To: Jason-JH Lin <jason-jh.lin@mediatek.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Matthias Brugger <matthias.bgg@gmail.com>, Fei Shao <fshao@chromium.org>, Jassi Brar <jassisinghbrar@gmail.com>, Paul-PL Chen <paul-pl.chen@mediatek.com>, Zi-Hao Huang <zi-hao.huang@mediatek.com>, Olivia Wen <olivia.wen@mediatek.com>, Chen-yu Tsai <wenst@chromium.org>, Project_Global_Chrome_Upstream_Group@mediatek.com, linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] soc: mediatek: mtk-cmdq: Keep the low address in client_reg->offset
-Message-ID: <OHOcNBeqt_gfai_K4MMvFlfBr9SkhkKkQrxrRHuLfVV3av4Rs4yUoiHbSiG0dLlEI6ElouiLa9kaBfkHC2uT2YR_WGIL6X9hw7SJbM2IzwM=@protonmail.com>
-In-Reply-To: <20261202151352.1541964-1-jason-jh.lin@mediatek.com>
-References: <20261202151352.1541964-1-jason-jh.lin@mediatek.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 1490c56bed89da8860ca53c8334c73d78176129f
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x42csU40
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 828301F00897;
+	Wed,  2 Dec 2026 16:47:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796230028;
+	bh=+4ZI+OUyr4QkhiTMTD9EHvlOTMl0QoT/aQNgXa4STO0=;
+	h=Subject:To:Cc:From:Date;
+	b=x42csU40k/aGryLwqQ3FyL5HLdYN+8ujArBO2OFDaCKiZTr0hnB1kctPNUO8DEhXH
+	 RXKlw78BzAbQxsbckBlaF6Tg1OpKNUw9UKKtb2bjkdnar5xRrLDXQKjTxNfyUhhVxN
+	 YWF6WJJ6gB4avrOdMx37rnHv8K78+oZXRnrY6FL4=
+Subject: FAILED: patch "[PATCH] tracing: Take trace_access_lock() in tracing_buffers_ioctl()" failed to apply to 6.12-stable tree
+To: vdonnefort@google.com,kyuwoncho18@gmail.com,mhiramat@kernel.org,rostedt@goodmis.org
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 02 Dec 2026 17:18:15 +0100
+Message-ID: <2026120215-unreal-halved-1b75@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,166 +51,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
-Hi,
 
-On Wednesday, December 2nd, 2026 at 5:14 PM, Jason-JH Lin <jason-jh.lin@med=
-iatek.com> wrote:
+The patch below does not apply to the 6.12-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-> From: Jason-jh Lin <jason-jh.lin@mediatek.com>
->=20
-> The subsys ID of a GCE client stands for bits [31:16] of its register
-> address, and the write instruction carries the low 16 bits as the
-> offset. cmdq_dev_get_client_reg() parses both from the DT:
-> the subsys ID, and the low 16 bits into client_reg->offset, which
-> clients add their register offset to before they call pkt_write().
->=20
-> cmdq_pkt_write_pa() and cmdq_pkt_write_mask_pa() work the same way for
-> a client without a subsys ID: pa_base replaces the subsys ID and gives
-> bits [31:16], and offset gives the low 16 bits.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-Nit: it might be clearer to mention that under the hood pa_base[31:16]
-is loaded into an SPR and GCE uses that SPR as the high-address source
-in indirect WRITE_S encoding. 'pa_base replaces the subsys ID' is a
-bit incorrect, because subsys ID encoding has only 5 bits.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git checkout FETCH_HEAD
+git cherry-pick -x 2891516d90b4dc9d41aa55fde08882e40c7c0336
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120215-unreal-halved-1b75@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
->=20
-> But the no-subsys path of cmdq_dev_get_client_reg() leaves
-> client_reg->offset at 0, so a client that passes
-> client_reg->offset + reg_offset like it does with a subsys loses the low
-> 16 bits of its base. When the base isn't 64K aligned, as the OVLSYS
-> display components of some SoCs, the packet writes to
-> (base & ~0xffff) + reg_offset and still runs to EOC without error.
->=20
-> Set client_reg->offset to the low 16 bits of the base there, which is
-> what the DT holds for a subsys, so that clients can use both paths the
-> same way. Document pa_base and offset of the _pa helpers and of struct
-> cmdq_client_reg accordingly.
->=20
-> Fixes: 4bf783d8415c ("soc: mediatek: mtk-cmdq: Add pa_base parsing for ha=
-rdware without subsys ID support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jason-jh Lin <jason-jh.lin@mediatek.com>
-> ---
-> Changes in v2:
-> - Drop the fold of pa_base + offset in cmdq_pkt_write_pa() and
->   cmdq_pkt_write_mask_pa(), which would break callers that already pass
->   the low 16 bits of the address in offset. Fix the cause in
->   cmdq_dev_get_client_reg() instead, so the title changes as well.
-> - Drop the Reviewed-by tags of v1, as the patch is different.
->=20
-> v1: https://lore.kernel.org/all/20261201112523.643035-1-jason-jh.lin@medi=
-atek.com/
->=20
->  drivers/soc/mediatek/mtk-cmdq-helper.c |  7 +++++++
->  include/linux/soc/mediatek/mtk-cmdq.h  | 23 +++++++++++++++++++----
->  2 files changed, 26 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/soc/mediatek/mtk-cmdq-helper.c b/drivers/soc/mediate=
-k/mtk-cmdq-helper.c
-> index fb82f2a85a21..22f179b37b6b 100644
-> --- a/drivers/soc/mediatek/mtk-cmdq-helper.c
-> +++ b/drivers/soc/mediatek/mtk-cmdq-helper.c
-> @@ -9,6 +9,7 @@
->  #include <linux/mailbox_controller.h>
->  #include <linux/of.h>
->  #include <linux/of_address.h>
-> +#include <linux/wordpart.h>
->  #include <linux/soc/mediatek/mtk-cmdq.h>
->=20
->  #define CMDQ_WRITE_ENABLE_MASK=09BIT(0)
-> @@ -104,6 +105,12 @@ int cmdq_dev_get_client_reg(struct device *dev,
->  =09=09client_reg->pkt_write =3D cmdq_pkt_write_pa;
->  =09=09client_reg->pkt_write_mask =3D cmdq_pkt_write_mask_pa;
->=20
-> +=09=09/*
-> +=09=09 * Keep the low 16 bits of the base, as the DT does for a
-> +=09=09 * subsys, because the base isn't always 64K aligned.
-> +=09=09 */
-> +=09=09client_reg->offset =3D lower_16_bits(res.start);
-> +
->  =09=09return 0;
->  =09}
->=20
-> diff --git a/include/linux/soc/mediatek/mtk-cmdq.h b/include/linux/soc/me=
-diatek/mtk-cmdq.h
-> index 03bb85462566..73024fd705bc 100644
-> --- a/include/linux/soc/mediatek/mtk-cmdq.h
-> +++ b/include/linux/soc/mediatek/mtk-cmdq.h
-> @@ -52,6 +52,17 @@ struct cmdq_operand {
->  =09};
->  };
->=20
-> +/**
-> + * struct cmdq_client_reg - GCE client register information from the DT
-> + * @subsys:=09the CMDQ sub system code, CMDQ_SUBSYS_INVALID if there is =
-none
-> + * @pa_base:=09the physical address of the client registers, only its bi=
-ts [31:16]
-> + *=09=09are used, as the subsys ID stands for them
+Possible dependencies:
 
-I'd also briefly mention that pa_base applies only to GCEv2* and v3.
-Legacy (used in mt65xx and early mt81xx) have no PA writes at all.
 
-* - I believe that mt6595 is GCEv2, which has PA write in the hardware.
-Feel free to correct me if it's only GCEv3, since I'm familiar only with
-the latter.
 
-> + * @offset:=09the low 16 bits of @pa_base. Add the register offset to it=
- to
-> + *=09=09get the offset argument of @pkt_write and @pkt_write_mask
-> + * @size:=09the size of the client registers
-> + * @pkt_write:=09cmdq_pkt_write_subsys() or cmdq_pkt_write_pa()
-> + * @pkt_write_mask: cmdq_pkt_write_mask_subsys() or cmdq_pkt_write_mask_=
-pa()
-> + */
->  struct cmdq_client_reg {
->  =09u8 subsys;
->  =09phys_addr_t pa_base;
-> @@ -139,8 +150,10 @@ int cmdq_pkt_write(struct cmdq_pkt *pkt, u8 subsys, =
-u16 offset, u32 value);
->   * cmdq_pkt_write_pa() - append write command to the CMDQ packet with pa=
-_base
->   * @pkt:=09the CMDQ packet
->   * @subsys:=09unused parameter
-> - * @pa_base:=09the physical address base of the hardware register
-> - * @offset:=09register offset from CMDQ sub system
-> + * @pa_base:=09the physical address of the hardware register, only its b=
-its
-> + *=09=09[31:16] are used, as the subsys ID stands for them
+thanks,
 
-Nit: this is a bit hard to read. Maybe reword it to make the high/low
-16-bit split explicit? For example: 'the physical address of the hardware
-register, only bits [31:16] are used, while bits [15:0] must be supplied
-in @offset'. This also applies to the change below.
+greg k-h
 
-> + * @offset:=09the low 16 bits of the register address, as for the subsys
-> + *=09=09variant
->   * @value:=09the specified target register value
->   *
->   * Return: 0 for success; else the error code is returned
-> @@ -178,8 +191,10 @@ int cmdq_pkt_write_mask(struct cmdq_pkt *pkt, u8 sub=
-sys,
->   * cmdq_pkt_write_mask_pa() - append write command with mask to the CMDQ=
- packet with pa
->   * @pkt:=09the CMDQ packet
->   * @subsys:=09unused parameter
-> - * @pa_base:=09the physical address base of the hardware register
-> - * @offset:=09register offset from CMDQ sub system
-> + * @pa_base:=09the physical address of the hardware register, only its b=
-its
-> + *=09=09[31:16] are used, as the subsys ID stands for them
-> + * @offset:=09the low 16 bits of the register address, as for the subsys
-> + *=09=09variant
->   * @value:=09the specified target register value
->   * @mask:=09the specified target register mask
->   *
+------------------ original commit in Linus's tree ------------------
 
-Other than these doc nits, this looks fine to me.
+From 2891516d90b4dc9d41aa55fde08882e40c7c0336 Mon Sep 17 00:00:00 2001
+From: Vincent Donnefort <vdonnefort@google.com>
+Date: Tue, 17 Nov 2026 08:29:32 +0000
+Subject: [PATCH] tracing: Take trace_access_lock() in tracing_buffers_ioctl()
 
-Reviewed-by: Roman Vivchar <rva333@protonmail.com>
+tracing_buffers_ioctl() calls ring_buffer_map_get_reader() without
+trace_access_lock, breaking concurrent readers. Take trace_access_lock()
+around ring_buffer_map_get_reader(), matching the other consuming
+readers.
 
-Best regards,
-Roman
+Cc: stable@vger.kernel.org
+Fixes: cf9f0f7c4c5b ("tracing: Allow user-space mapping of the ring-buffer")
+Reported-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Closes: https://lore.kernel.org/all/179485165154.2547186.6129837870360499372@gmail.com/
+Link: https://patch.msgid.link/20261117082932.3441173-1-vdonnefort@google.com
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index 70b3c11ac166..65b9d67647e5 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -7415,8 +7415,12 @@ static long tracing_buffers_ioctl(struct file *file, unsigned int cmd, unsigned
+ 				return err;
+ 		}
+ 
+-		return ring_buffer_map_get_reader(iter->array_buffer->buffer,
+-						  iter->cpu_file);
++		trace_access_lock(iter->cpu_file);
++		err = ring_buffer_map_get_reader(iter->array_buffer->buffer,
++						 iter->cpu_file);
++		trace_access_unlock(iter->cpu_file);
++
++		return err;
+ 	} else if (cmd) {
+ 		return -ENOTTY;
+ 	}
+
