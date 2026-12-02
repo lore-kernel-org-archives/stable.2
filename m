@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796175635;
-	b=kSxzxpTiVEnA7Fi7ofvMfDPG/GsweLZZc3sIJRIlCc1iy8/mLXHqcYe9PA4yr02Qn01r
-	 J5ndl6g1XdwRspHfbU+VqlOH4kj9oy+8DXn9Q2sdxtLH2lJK1ozqDMa+ny0TZEB9uXMvh
-	 Jatao/3qDg5WwSBHycIgRuBUoJuTByzW0C0Sx2jyoO9v8JI6NGo42qD5difHacBtqMqU3
-	 i2cfaDPCfPe6ShB+iLlcP4EDkbOsaAS1yYTRn3m93gOjae6irL1JCjU+STUL3HlvAel+z
-	 A8FcuFOBUGRL83dYGu+/8GGxIBPHpJhKpRuQ4iyCIEhQ1hvLeaY0YWrqBzLJfubdzNA==
+	t=1796175746;
+	b=zWaL2Ou3QkdY5jCzzgRDrtWcipkSHOk/wnU8pI49v0U45k0iKOtGsYdxheF2GP+x+Wby
+	 uySNjlc3s8MaSpE806Ayd0AGU7t9mWljwoPcDOYXi92ToAK1OzPvKgdWt4wXS7Z9hFx+D
+	 xbVZVdRUNvu56U32KR9C6r1P8oCbdxpWm1ELjuREFaeN4L5WgeqS4rq2xNOZQxfDOXex+
+	 dTSFjbRMFNXZ1USx6aJ0itKQsstIdOa9T0uZiFeWoRftYhNjbC5iiu+EgZHymunnM8blO
+	 2MG+GTO0JkH6MRC6eBrhbjq+cq9nc8QwyVm5+0JP3Me/ZxY75qByuXANm9INUT9d8gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796175635;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kPRupaD33W4qRSQ8sT40Wv46/ED0OIz38gj0qIydZiU=;
-	b=zCDNLLyqst/G+sZYM44p0Mh4szyZ8qRin21f5QpOup0aNKhQF+fV3y0/6iSNp3GXSgMQ
-	 VV3bu4T4y/LioBrkjOX2vw69ksuVp0uQSz05o7XN3qeHvX4iuqk3L0vMz+V67XGWL16rj
-	 lgqFkp46L/6/35S6fBIlvVnQNQMPyzo/uKI8Z/mpgi8RfwFzsJkbG3ZL1NjZx3GRHfrZf
-	 R1O2carrJWOtvzRWpJjwag/Ew7Hds75jn9x9dAQdcjJV4BFP+0gbjt3cPnK8nnr78wnHD
-	 fBSYxq/9+ikJNxuznaO35wOlF1tJQvQZamHHQItlE0m4loA+yLXqYV0rVHU3BF82K7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796175746;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+FxIMvA5FD8x/RtKoQbzf3t47j7s1zGaWjn5YTxfB5Y=;
+	b=3irwG1ZAeNTcqwMf+zy5uOOixOYZcwI6G06/UPJR6BgjsP7ym1PFC70jGOuFej0XjAuV
+	 a4K2GoEZwTi/v7Au6PQZernv/OC4Z/0czWklipw//62x2amh+Xp5cYAp0yEDwuyqfwqX/
+	 dvy+mTav8+gTN9QyF8aKwZwX3kp/Lx4c1CdzpZSPlYMRcM9lJ1L67y37E9O+0qjiLXQRP
+	 EB1Kc5w2+5XGnmrYJxx7/14Vu+RPfLSqBdFkri++iakfQHEfZZCAr5ul5FX8zVneb6iDW
+	 3f/MO45LSi7AoIgl/3dgQR70HLtSwg69t0gc5SlD75AzOzUSOjcxh+zBuNGJsAF5Crg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lhVWQVFn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHWozIVl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D75606A32A;
-	Wed,  2 Dec 2026 01:40:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D7C606A31A;
+	Wed,  2 Dec 2026 01:42:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lhVWQVFn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7A9B1F00931;
-	Wed,  2 Dec 2026 01:40:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHWozIVl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8AB21F000C1;
+	Wed,  2 Dec 2026 01:42:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796175635;
-	bh=kPRupaD33W4qRSQ8sT40Wv46/ED0OIz38gj0qIydZiU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=lhVWQVFnDG9i5GTNZbnbbsUSszJtY9gbmLau5ZsxZSKk6m8xLpxz81nV6oOIW8m2C
-	 6CV36YG6OiVVCdum0VP8G7YCnrLzQyuH2XEzppjoLSqfpbzHkZCRrSXpbK0ovNMoF8
-	 HRsumac5HDcDtoy0svorYiGPJSzNxRicl8LXFKVk7tsojJRYQOuLKOKXBfEtM557cd
-	 /0wahE4gaGzSy6eTmkvvh4q59Wy+pkD+QXbyIgttPfe06aMew8KV0br/mcqSJxn1FC
-	 dwmL1lqikFACDCWGxG1dwIZ51Nh07EPkw+rE6Hs22RF2MrtZqAWm4f4kxxRqCPlzMm
-	 d6H4RHVy5YufA==
-Message-ID: <2bbaa7c4-0772-4ad1-b09b-b4958e301856@kernel.org>
-Date: Tue, 1 Dec 2026 18:40:34 -0700
+	s=k20260515; t=1796175746;
+	bh=+FxIMvA5FD8x/RtKoQbzf3t47j7s1zGaWjn5YTxfB5Y=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=kHWozIVlvQ+SK5vt7USNckD06fDTQYJrfG0kbU7d3qmRKbTvtEZD4Lo8iH0KQTXLe
+	 tZrFIyjBKs3N0Kz5JPpyzCOGmjNQ57pU6wC8ecVFAOdRAjYebIJa5+laMGmrznEVMz
+	 sYDoG1Z9VY+5A9mo7wXaQkuHHzk7VO5F3adhy0oX41C/0+TuUzAiYy5AvX/m1wUOIm
+	 nmO3dGwO+cwzMfvBlejCeIwa5wTOlmwFPWRSIadJm1uzrjhkwED6Zxsb5551lXSaVV
+	 sVI/sNWvWFbCjI8AzlixeCHGsbHzi7o3MnTXIosQVKfUOIJ9xuiNgNzcacd1NHPMDF
+	 4mS2cb1BWoxrw==
+Message-ID: <fe72530a-bda9-49b3-8a80-fcbf1bd56dc4@kernel.org>
+Date: Wed, 2 Dec 2026 09:42:23 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,69 +52,57 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] ipv6: do not wait for a running gc in ip6_dst_gc()
-Content-Language: en-US
-To: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org
-Cc: Ido Schimmel <idosch@nvidia.com>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Chris Mason <mason@kernel.org>,
+Cc: chao@kernel.org, Daeho Jeong <daehojeong@google.com>,
  stable@vger.kernel.org
-References: <20261201015652.38202-1-willemb@google.com>
-From: David Ahern <dsahern@kernel.org>
-In-Reply-To: <20261201015652.38202-1-willemb@google.com>
+Subject: Re: [f2fs-dev] [PATCH v2] f2fs: don't run out of free sections in the
+ dry run of resize_fs
+To: Daeho Jeong <daeho43@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, kernel-team@android.com
+References: <20261201183649.4162618-1-daeho43@gmail.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <20261201183649.4162618-1-daeho43@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 6:55 PM, Willem de Bruijn wrote:
-> From: Chris Mason <mason@kernel.org>
+On 12/2/26 02:36, Daeho Jeong wrote:
+> From: Daeho Jeong <daehojeong@google.com>
 > 
-> With more than net.ipv6.route.gc_thresh cached routes, CPUs that
-> allocate an IPv6 route while the route garbage collector runs can stall
-> for as many gc runs as there are CPUs waiting, with bottom halves
-> disabled.
+> f2fs_resize_fs() migrates the blocks in the range to be shrunk in a dry
+> run before freeze_super(). Checkpoint is blocked there to protect
+> MAIN_SECS, so the space freed in the meantime can't be reused, while GC
+> and other writers keep using free sections in the remaining area. On a
+> busy filesystem, free sections can run out and we hit the below.
 > 
-> While more than net.ipv6.route.gc_thresh cached routes exist,
-> dst_alloc() calls ip6_dst_gc(), which starts a gc run, fib6_run_gc(),
-> unless the last one ended less than gc_min_interval ago. A gc run holds
-> fib6_gc_lock with bottom halves disabled, and sets ip6_rt_last_gc, the
-> time at which the last gc run ended, only at its end. But ip6_dst_gc()
-> tests ip6_rt_last_gc before it takes the lock, so each CPU that passes
-> the test during a gc run spins for the lock and then starts a gc run of
-> its own.
+>  kernel BUG at fs/f2fs/segment.c:3020!
+>  Call trace:
+>   new_curseg+0x9dc/0xa50
+>   f2fs_allocate_data_block+0xa2c/0xcb8
+>   do_write_block+0xd4/0x2b4
+>   f2fs_outplace_write_data+0x78/0xcc
+>   f2fs_do_write_data_page+0x564/0x69c
+>   do_garbage_collect+0x1668/0x21ec
+>   f2fs_gc_range+0x274/0x41c
+>   free_segment_range+0x290/0x33c
+>   f2fs_resize_fs+0x200/0x530
 > 
-> Commit 2ac3ac8f86f2 ("ipv6: prevent fib6_run_gc() contention") in v3.11
-> fixed this contention, which it reported as soft lockups on a
-> high-traffic router with many processors, by having ip6_dst_gc() only
-> try the lock unless the number of entries exceeded max_size. Commit
-> 14956643550f ("ipv6: slight optimization in ip6_dst_gc") in v3.16 made
-> ip6_dst_gc() wait for the lock again in all cases, on the premise that
-> the number of entries always exceeds max_size at that point. That does
-> not hold once gc_min_interval has passed since the last gc run.
+> Without CONFIG_F2FS_CHECK_FS, checkpoint is stopped by
+> STOP_CP_REASON_NO_SEGMENT instead, and writes fail with -EIO.
 > 
-> The fix used here is to give ip6_dst_gc() a variant of fib6_run_gc(),
-> fib6_try_run_gc(), which returns at once if another CPU holds
-> fib6_gc_lock, and repeats the test of ip6_rt_last_gc under the lock.
+> Stop the dry run before free sections run out. To migrate as much as
+> possible before freeze_super(), write a checkpoint before the dry run,
+> and repeat them as long as the valid blocks in the range decrease. As
+> gc_lock is held meanwhile and keeps other checkpoints waiting, don't
+> start another round after 5 seconds. The rest, if any, is migrated after
+> freeze_super() as before, where no one else allocates blocks.
 > 
-> Found and fixed with an LLM; reproduced on an unmodified kernel with an
-> LLM-generated reproducer in a 16-CPU KVM guest. Verified with the
-> reproducer and IPv6 route selftests (fib_tests.sh, fib_nexthops.sh).
+> Shrinking a 4GB filesystem down to 4MB of free space with two writers
+> running hit the BUG in 5 of 12 runs on a 4KB page kernel, and in none of
+> 6 runs with this patch.
 > 
-> Fixes: 14956643550f ("ipv6: slight optimization in ip6_dst_gc")
-> Cc: <stable@vger.kernel.org> # 6.18.x: 12eddc685744: ipv6: annotate data-races around sysctl.ip6_rt_gc_interval
-> Cc: <stable@vger.kernel.org> # 6.18.x
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> [willemb: add lockdep_assert_held() and WRITE_ONCE() on ip6_rt_last_gc,
->  expand commit message]
-> Signed-off-by: Willem de Bruijn <willemb@google.com>
-> ---
->  include/net/ip6_fib.h |  1 +
->  net/ipv6/ip6_fib.c    | 44 +++++++++++++++++++++++++++++++++++--------
->  net/ipv6/route.c      |  4 +++-
->  3 files changed, 40 insertions(+), 9 deletions(-)
-> 
+> Fixes: b4b10061ef98 ("f2fs: refactor resize_fs to avoid meta updates in progress")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Daeho Jeong <daehojeong@google.com>
+Reviewed-by: Chao Yu <chao@kernel.org>
 
-Reviewed-by: David Ahern <dsahern@kernel.org>
-
-Local sashiko instance back by gpt-6.1-sol found no issues.
-
+Thanks,
