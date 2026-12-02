@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221447;
-	b=lCjDHSKwbTZ4RV/zEbiWwyrz2Y55PA9k+jIiAGyDVaN/5Y45sBr7rx6uN6rTYYvb+SFC
-	 /k5oasie49tPIznGpMI406y/reMxeissf2SYItxFmvBXgMCkmLWd274pZwYSbDJh2Cg0o
-	 OznFsM+BHU219MXkVOhQ5WzkM1gN7lkRqYg+0axhETHGlank+FaVDZoK4seW3yqjrMahG
-	 WqY/tmpWa818R946VHkNmR/Tw3eYtWomppeOVp3xnrDaJwU9t2YXf9zBKHXgoIv39NtLO
-	 J4GpNlvc27ENQ/SpW6DaXXEtZUWkoNO6Hh5FF1IILtIfG1MlG6HlW2WBhNVFqc0sWhg==
+	t=1796221449;
+	b=tI270N0SIPAXhzLrcJpm3/UevMGzICFoFfIK/bBMMpWk069TmcXxnSgckpKoFmM8E1do
+	 LmO665NunP8MMpeQR+/8vlCu1YO6+yvgMswPuIiePLxjzXCYw09vERWgjLf+bCjk73zID
+	 5Mo4j+7IPUGvNpnvulpO8qQwcIyMIfGM2mF4H5W8tnLt04jEFLlDWSLUl8B+UACPhmfha
+	 I3dNsmd5opMnni/NeAgG8YJWqIlf5C91adS6i+YifDl0ylQYHM3S0Mw7ly1nMhU40OweD
+	 3rHcl1SK1b6TnvU6I9yhhlGq74wwAlz8ZhlrqHZ8wPueLzvyHDNCVtAxWv8mbXy6uFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221447;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221449;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=thyxKOFH3Mu8da/sml7yXg7j3btKtx4pDdYYeJ7Xhlo=;
-	b=CoNYlRVGfi4qZhI+KimFk60ApRr2sdUV1ucDwdwftHr4Pwq4VtZZ4dbbcGvRudQcXzvS
-	 c6B3BsPG3biMYCMNeY0IOeDoOBICtH2RF4Pd8sG0gTSOV9oZ3mlVsQz8YyZg3x9veqwJi
-	 /U1GWO53YRCgisbcDbdH7OqRX1DYfsSheVShGGWdfdlZ4IOqdSXA5j02ObX6fORVa8LGL
-	 YRJbJ+k+E0rC/6OcWpoULj9XxNWjEkJyAgUSMlZrFtVz6gVvXnhndGrfoD202qhqfZhXg
-	 I9m+z8KOlpxGPtPsIWc8gJ+6gi9elLXQx0YiwC5SfEQpIIqNrV9hpA9xFsZ/iKLDUxQ==
+	bh=74R3KqzicfMIPLFxmqLc7oeaueohxlD+YZCpKISWrjE=;
+	b=3RS5ggnqj8LRu/ixb0Iyqsqbk2JYsd6QueQTi3ZpLEU/VfHbqo0lOEb/sjWfTdKPg+PM
+	 N28mlBQjN0Ce/bXfnJluuXXI7HXyOkZnqhBFpeBy7N06WuJfPz6E8Pv/7xxfIlsRcYSiP
+	 OkXJiNTscor5hslOLP2vTrvqYGW/nIOfEtZCd3kKTN2uC19vo6DmH83OcImMw1CpBYBdK
+	 uZ6OUakp3je8ajnbeZ8c8uIrIK9hRDekkaUxtc8LAyrgf/1rscXP3UojMJ+Bpu4PSisge
+	 o3VDjHyihDcckOZiGvbMdEq3QX3zjGoqREd9hh+LvR7c2Iwp9xXHRB2SxxUaCN68XOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trQwk6Xp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ySRJeKOy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC692606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:24:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3627606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:24:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trQwk6Xp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A3471F000C1;
-	Wed,  2 Dec 2026 14:24:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ySRJeKOy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302D21F00893;
+	Wed,  2 Dec 2026 14:24:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221446;
-	bh=thyxKOFH3Mu8da/sml7yXg7j3btKtx4pDdYYeJ7Xhlo=;
+	s=korg; t=1796221449;
+	bh=74R3KqzicfMIPLFxmqLc7oeaueohxlD+YZCpKISWrjE=;
 	h=Subject:To:Cc:From:Date;
-	b=trQwk6XpI3xh3sBoYrT+AESFJQ6M7aA6QkugUxNTZo1jDd+5su2TjKFfa+lwP+D3v
-	 FceHE9wuzI80LQpvecqZH07JGCxjLATjfGmfMMcfNqZ/SzrfOrL7N1pXx1CBG2C1Ub
-	 lnU1ZRfAEeRFwtfNW/H2KU+dt5P3B+4FjdVS5nkg=
-Subject: FAILED: patch "[PATCH] net: prevent receive header offset overflow during" failed to apply to 6.6-stable tree
-To: carges@cloudflare.com,edumazet@kernel.org,idosch@nvidia.com,pabeni@redhat.com
+	b=ySRJeKOydltv+mOFpSjT672wc6e1E4PwAP2/Hfx3hW/vR4oqdvHvSoAvAQ4wnTYkH
+	 zjZ6wdEgpVCTYYGMoeWUEmSwS8eqpipSsDF/jKgMlL3alni6hv89251RrwPYosiZcJ
+	 eAmc753h49By/P6l1eYhllqx8DsHBBCtNLxVOecQ=
+Subject: FAILED: patch "[PATCH] net: stmmac: dwmac1000: stop hardware from dropping" failed to apply to 6.18-stable tree
+To: opensource@grische.xyz,maxime.chevallier@bootlin.com,pabeni@redhat.com,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:49:28 +0100
-Message-ID: <2026120227-unsecured-january-d8c5@gregkh>
+Date: Wed, 02 Dec 2026 14:49:51 +0100
+Message-ID: <2026120251-removable-backrest-2b6a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x b10c986f1769287270de248548476f6dc2275d59
+git cherry-pick -x 2dd48c4615a67ebb1762c2b0d79801be1949fcfb
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120227-unsecured-january-d8c5@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120251-removable-backrest-2b6a@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,118 +79,80 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From b10c986f1769287270de248548476f6dc2275d59 Mon Sep 17 00:00:00 2001
-From: Chris J Arges <carges@cloudflare.com>
-Date: Wed, 18 Nov 2026 08:32:27 -0600
-Subject: [PATCH] net: prevent receive header offset overflow during
- decapsulation
+From 2dd48c4615a67ebb1762c2b0d79801be1949fcfb Mon Sep 17 00:00:00 2001
+From: Christian Schmidbauer <opensource@grische.xyz>
+Date: Sat, 14 Nov 2026 14:36:39 +0100
+Subject: [PATCH] net: stmmac: dwmac1000: stop hardware from dropping
+ checksum-error packets
 
-Repeated decapsulation can leave skb->data far from skb->head while
-the remaining packet data is still valid. Since the skb header positions
-are 16-bit offsets, a later header update can truncate and make header
-access use unrelated bytes and eventually crash.
+When the checksum offload engine (CoE) is enabled, the dwmac1000 MAC
+silently drops any frame for which the engine detects a checksum error,
+before the driver sees it.
 
-Limit receive headroom to 32 KiB. This is well beyond the headroom of
-normal packets while allowing the networking stack to pull enough
-headers in a single pass without overflowing 16-bit header offsets.
+This breaks VXLAN over IPv6 with zero UDP checksums, which RFC 6935 and
+RFC 6936 allow for tunnels.
 
-Tunnel decapsulation re-enters __netif_receive_skb_core(), so its check
-protects nested IPIP and GRE. FOU and GUE bypass receive core, so check
-their IPv4 and IPv6 resubmission paths too. Together, these checks
-prevent 16-bit header-offset truncation in cases of repeated
-decapsulation.
+Set DMA_CONTROL_DT so that such frames are delivered instead of dropped,
+as commit fe4042797651 ("net: stmmac: dwmac4: stop hardware from
+dropping checksum-error packets") did for dwmac4. CoE remains enabled,
+so the driver still sees the error status and marks the skb
+CHECKSUM_NONE for the stack to verify.
 
-Report these rejections with the SKB_RX_HEADROOM drop reason.
+Set the bit only with enhanced descriptors. The normal descriptor parser
+does not report a checksum-only error to the stack, so cores that use
+it keep dropping such frames in hardware anyway.
 
-Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
-Cc: stable@kernel.org
-Suggested-by: Eric Dumazet <edumazet@kernel.org>
-Signed-off-by: Chris J Arges <carges@cloudflare.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261118-prevent_rx_header_offset_overflow-v1-1-92a5be55f994@cloudflare.com
+Tested on an Aruba AP-325 (ipq806x-gmac-dwmac) with Rx checksum offload
+on.
+
+Link: https://lore.kernel.org/all/20250625132117.1b3264e8@kernel.org/
+Link: https://github.com/freifunk-gluon/gluon/issues/3783
+Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
+Cc: <stable@vger.kernel.org> # 6.6.x: ee0aace5f844: net: stmmac: Correctly handle Rx checksum offload errors
+Cc: <stable@vger.kernel.org> # 6.6.x
+Signed-off-by: Christian Schmidbauer <opensource@grische.xyz>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Link: https://patch.msgid.link/20261114133640.3285413-4-opensource@grische.xyz
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index 6787fcf6ac3e..adc61f5e3e85 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -268,6 +268,7 @@
- 	SKB_WITH_OVERHEAD((PAGE_SIZE << (ORDER)) - (X))
- #define SKB_MAX_HEAD(X)		(SKB_MAX_ORDER((X), 0))
- #define SKB_MAX_ALLOC		(SKB_MAX_ORDER(0, 2))
-+#define SKB_MAX_RX_HEADROOM	(U16_MAX / 2)
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h b/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h
+index 1de1f929d61c..55d9c39287f1 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000.h
+@@ -162,7 +162,7 @@ enum rx_tx_priority_ratio {
+ /* DMA CRS Control and Status Register Mapping */
  
- /* return minimum truesize of one skb containing X bytes of data */
- #define SKB_TRUESIZE(X) ((X) +						\
-diff --git a/include/net/dropreason-core.h b/include/net/dropreason-core.h
-index fa2fe8990557..903d6a3a0ff1 100644
---- a/include/net/dropreason-core.h
-+++ b/include/net/dropreason-core.h
-@@ -128,6 +128,7 @@
- 	FN(PSP_INPUT)			\
- 	FN(PSP_OUTPUT)			\
- 	FN(RECURSION_LIMIT)		\
-+	FN(SKB_RX_HEADROOM)		\
- 	FNe(MAX)
+ /* DMA operation mode defines (start/stop tx/rx are placed in common header)*/
+-/* Disable Drop TCP/IP csum error */
++#define DMA_CONTROL_DT		0x04000000	/* Disable Drop of TCP/IP csum errors */
+ #define DMA_CONTROL_RSF		0x02000000	/* Receive Store and Forward */
+ #define DMA_CONTROL_DFF		0x01000000	/* Disaable flushing */
+ /* Threshold for Activating the FC */
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c
+index 3ac7a7949529..31d5f79ef560 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_dma.c
+@@ -15,6 +15,7 @@
+ #include <linux/io.h>
+ #include "dwmac1000.h"
+ #include "dwmac_dma.h"
++#include "stmmac.h"
  
- /**
-@@ -612,6 +613,11 @@ enum skb_drop_reason {
- 	 * itself.
- 	 */
- 	SKB_DROP_REASON_RECURSION_LIMIT,
-+	/**
-+	 * @SKB_DROP_REASON_SKB_RX_HEADROOM: accumulated receive headroom
-+	 * exceeds the header-offset budget.
+ static void dwmac1000_dma_axi(void __iomem *ioaddr, struct stmmac_axi *axi)
+ {
+@@ -129,6 +130,13 @@ static void dwmac1000_dma_operation_mode_rx(struct stmmac_priv *priv,
+ {
+ 	u32 csr6 = readl(ioaddr + DMA_CHAN_CONTROL(channel));
+ 
++	/* Deliver checksum-error frames only with enhanced
++	 * descriptors, because the normal descriptor parser does not
++	 * report a checksum-only error.
 +	 */
-+	SKB_DROP_REASON_SKB_RX_HEADROOM,
- 	/**
- 	 * @SKB_DROP_REASON_MAX: the maximum of core drop reasons, which
- 	 * shouldn't be used as a real 'reason' - only for tracing code gen
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 3c58db732761..6140fd9d11cd 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -6223,6 +6223,10 @@ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
- 	trace_netif_receive_skb(skb);
- 
- 	orig_dev = skb->dev;
-+	if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
-+		drop_reason = SKB_DROP_REASON_SKB_RX_HEADROOM;
-+		goto drop;
-+	}
- 
- 	skb_reset_network_header(skb);
- #if !defined(CONFIG_DEBUG_NET)
-diff --git a/net/ipv4/ip_input.c b/net/ipv4/ip_input.c
-index 9860178752b8..c74886b1f445 100644
---- a/net/ipv4/ip_input.c
-+++ b/net/ipv4/ip_input.c
-@@ -207,6 +207,12 @@ void ip_protocol_deliver_rcu(struct net *net, struct sk_buff *skb, int protocol)
- 		ret = INDIRECT_CALL_2(ipprot->handler, tcp_v4_rcv, udp_rcv,
- 				      skb);
- 		if (ret < 0) {
-+			if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
-+				__IP_INC_STATS(net, IPSTATS_MIB_INDISCARDS);
-+				kfree_skb_reason(skb,
-+						 SKB_DROP_REASON_SKB_RX_HEADROOM);
-+				return;
-+			}
- 			protocol = -ret;
- 			goto resubmit;
- 		}
-diff --git a/net/ipv6/ip6_input.c b/net/ipv6/ip6_input.c
-index d332ec60f915..6dc1211eade6 100644
---- a/net/ipv6/ip6_input.c
-+++ b/net/ipv6/ip6_input.c
-@@ -479,6 +479,10 @@ void ip6_protocol_deliver_rcu(struct net *net, struct sk_buff *skb, int nexthdr,
- 		ret = INDIRECT_CALL_2(ipprot->handler, tcp_v6_rcv, udpv6_rcv,
- 				      skb);
- 		if (ret > 0) {
-+			if (unlikely(skb_headroom(skb) > SKB_MAX_RX_HEADROOM)) {
-+				SKB_DR_SET(reason, SKB_RX_HEADROOM);
-+				goto discard;
-+			}
- 			if (ipprot->flags & INET6_PROTO_FINAL) {
- 				/* Not an extension header, most likely UDP
- 				 * encapsulation. Use return value as nexthdr
++	if (priv->plat->enh_desc)
++		csr6 |= DMA_CONTROL_DT;
++
+ 	if (mode == SF_DMA_MODE) {
+ 		pr_debug("GMAC: enable RX store and forward mode\n");
+ 		csr6 |= DMA_CONTROL_RSF | DMA_CONTROL_DFF;
 
