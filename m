@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796177280;
-	b=FUpYtpuv8fU7vJK/w16Ih0Kuz3l3wKsEWY1FWbMookyLvNBcvZjAZYCltuF27bMGBKLq
-	 bSgvSQxhmSW7e2Gmn35FXtSEx+CfWMYIIXFzJ0G1AZy1xc7Hmoc7xmn7r7kIuIXdvTULf
-	 JwPpze6tkf6z7hF1323vwn3IU4edm9uWJs0799oPBeOSHIi9SE0QKKW65aTN1617t4o2V
-	 Zf/CUXn5b1BJZuAawximabngma6kgjD0Vb5Lfzs87kRCGF+NFCSU51MeCHbiXOkcqrRI9
-	 HC/PuB+qbaq7Mre13O1ew4fJp5RsA9jJDx9zepDbi4vauE62IYl7gG+RJYPRQPuCjsg==
+	t=1796178026;
+	b=CPseFfKZlnI/YgIbnIJkC43xaQtAB0DwVIGsfAS7hsQp0LfS0nJgDKlb0j75+3WN6COh
+	 4CnYmoA+kkv19MwLg2yPMyEX03NHLj+lyXYP+dwkaROFINn2sOUJHt1uQ+w2ViH0shltn
+	 CIeyD5+6eb1VGaC1KsBjbpnl6v7ws29go3zTbQ45VQGaMi1s0jeMGLQcqDS8oKcDmXZFf
+	 Vz7PPd8qkXFYczcl/Kmwij74MnRfAfKAnoVsv2G5BE0QVG+Gtm6/Xb4xs6P/Wnfn7mjdp
+	 xi2ChiAK5TvFBKVGTfalbpJK6WNOuraOhaUFX6nzNq0+5LHAVduUhoU97ukwwKkSDQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796177280;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=WJ/GLG8t0x6P1Fp/olg1GI6JfGxGVJR1VhXjcXyijhk=;
-	b=QrBEGAv3dVKhOKMvLUpCiYywCRh2zJYyUvPtlkRqFyEZdEiOkWq7Q+BrlvpArAB9ZhIg
-	 2CZWGarats7O5kX/LxxhVKjjodwRqcTnxpxIFWKbqvdK5msa/Gqr8C4TJlOUlNIa94BuS
-	 O+S46hXelimVXwaePmql1NMGoSRW/pvPV+0uWTmmGro2bsw2s1vmZYfv5wuoDczr0kbzO
-	 rdKrlyjeXoBFY0qhvm8Bz12/RMlaGtQFatxuP/6ZH3hFwSzn0Qj+PRu/2N5iPpivTVFlF
-	 sTXZ//Jt3ZvdeYdPGJWDSN5Jvxy+5Vd/aPESG6J55G5zLwHEDqRgOU4Z6wC6+bn/8kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178026;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=dm3LGeBwlyWWbsL2c5ruJTULPsxDbGOpDi3vUwcNpMY=;
+	b=azigkRZRjmX2EJfH57EdQXCe5rYZMwHF9cZd3k4lQOOqM4S1fuUS8hubqX0gxl34j23i
+	 J0GDaK9mdF4EQis2KjzqB0CMC3Oa3zbjGOJ31jlRRHU6eu9LXVd8eNMgXVlwTusnpOQW0
+	 oIK0NtCW3k6GSpeaHdzwG6o3vJtUVZ5UXYK3U9kbqlA6LqfppVAwMwX3MFxTp9bAcJpUN
+	 lkNYfxx8yXmfQAJYLc5ADmZondwoyc2r9AYLKTN9+IlQiAyqOPMYfQoaYQGEV1b/v8XJH
+	 mLcA1mQomKdLuFfaIXxnGdTymOlH8rOmXre/FlHVZa2SJEDhYIQfxE+xAOp6YsKeSUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kb6h0mhR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=NmBtftpm;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A68606A31A;
-	Wed,  2 Dec 2026 02:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47460606A322;
+	Wed,  2 Dec 2026 02:20:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47460606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kb6h0mhR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EC131F00896;
-	Wed,  2 Dec 2026 02:07:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796177280;
-	bh=WJ/GLG8t0x6P1Fp/olg1GI6JfGxGVJR1VhXjcXyijhk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Kb6h0mhR3UWK8/OLPguJGSP2grZulPARzW6tbBm+CbQ8V12JAuCjFd98vwF7X8Vfo
-	 CcKBXmectkxtPQ7M++UvjufL0AAOxVcYtzBqaB0h5WYiMkCdWLTJxEMsCbyo9zn15h
-	 SynO3lTt1C6muCvwALujKuiKYQYeHVpwgwERtWPrgAnt44aEIBRtla+beoCV7h1Ei+
-	 dkIFe/8Ubfff8FHPNaN8i4pgsVmSsDcwS22dCdgcjhh9vj01x+pMmej1YZjLGsomVy
-	 OkTymA0BCF0rGm30sqbO6Ekojf5cUC0e4OH/bLnubyHJ3uXNqFG4xkfuhKhepYdPkS
-	 /qBfgtXbZZ1aA==
-Subject: Re: [PATCH can-next v3 6/6] can: bittiming: can_fixup_bittiming():
- reject too high values for prop-seg/phase-seg1
-From: netdev-bot+sashiko@kernel.org
-To: mkl@pengutronix.de
-Cc: mailhol@kernel.org, socketcan@hartkopp.net, wg@grandegger.com,
- davem@davemloft.net, kernel@pengutronix.de, linux-can@vger.kernel.org,
- 25031212351@stu.xidian.edu.cn, stable@vger.kernel.org, byu@xidian.edu.cn,
- wencheng@xidian.edu.cn, kuba@kernel.org
-Date: Wed, 02 Dec 2026 02:07:59 +0000
-Message-ID: <179617727910.3142.15270467182950792777@kernel.org>
-In-Reply-To: <20261130-bittiming-fix-conversion-v3-6-e61f92dc76d0@pengutronix.de>
-References: <20261130-bittiming-fix-conversion-v3-6-e61f92dc76d0@pengutronix.de>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=NmBtftpm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796178018;
+	bh=MussHfnoCzVm/dch2BXd7+QiTUMujWyXhd+PMVOZ+uk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=NmBtftpmkOdoNdnBJvsZmsYutevj6xU4dvDp3RuxHavEglzYqM9jkBuWNITnkdKRH
+	 yFEQODr78zmz6j+DzumNfc9MyOIIJXGBPWqQdum6UTMukxvx4CkwKzgQLRPhx+hZ+9
+	 cREaJPCOsJhBYWXnIVxk1LUbyJYsiGYhSRgDpu9jSAvEl1Uxdk3yx8gMuHWhrCSsbr
+	 bk7up8UNIHFkIVDbJXyGElpNQM2kO2byYHJT6TtktkOqVghcgUkaifArcgxEyVi3lp
+	 W1yiEzceHexfrdk06PSZ5yOjLzZR5QSzZSamdxjlONqZ2WJs9b+o0bPxhgZKiavHFf
+	 SwMUIjfJkgbLg==
+Received: from localhost (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id BA74E17E0883;
+	Wed, 02 Dec 2026 03:20:18 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Date: Wed, 02 Dec 2026 04:19:55 +0200
+Subject: [PATCH v2 01/25] video/hdmi: Copy SPD vendor/product with
+ strtomem_pad()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,67 +63,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-drm-conn-hdmi-cleanup-v2-1-ba7d32550ea4@collabora.com>
+References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
+In-Reply-To: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
+To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Sam Ravnborg <sam@ravnborg.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+The HDMI specification defines the SPD InfoFrame Vendor Name and Product
+Description as fixed-size fields, padded with zeros and left without any
+trailing NUL when a name spans the whole field.
 
-Low priority / nit picks for your consideration:
+Mark the fields as non-strings, so that the copies can be handed over to
+strtomem_pad(), which implements precisely the required semantics.  This
+also bounds the reads from the source strings, whereas the open-coded
+strlen() could run past the end of the buffer in the
+hdmi_spd_infoframe_unpack() path, where the names come straight from the
+wire and are not NUL-terminated.
 
-- [Low] The commit fixes an unsigned wrap in can_fixup_bittiming()
-  (drivers/net/can/dev/bittiming.c) that user space can trigger.
+Fixes: 35bed3fa9ec5 ("drivers/video: Fix -Wstringop-truncation in hdmi.c")
+Cc: stable@vger.kernel.org # v6.1+
+Reviewed-by: Maxime Ripard <mripard@kernel.org>
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+---
+ drivers/video/hdmi.c | 11 +++++------
+ include/linux/hdmi.h |  4 ++--
+ 2 files changed, 7 insertions(+), 8 deletions(-)
 
---
-
-can: bittiming: can_fixup_bittiming(): reject too high values for prop-seg/phase-seg1
-
-This commit replaces the unchecked prop_seg + phase_seg1 sum in
-can_fixup_bittiming() in drivers/net/can/dev/bittiming.c with
-check_add_overflow(). User supplied values whose sum wraps around can then
-no longer pass the tseg1_min and tseg1_max checks.
-
-Closes: https://sashiko.dev/#/bug/linux-afe8ea64-0e1f-42a4-a82c-6275ddeeaebc
-
-> Closes: https://sashiko.dev/#/bug/linux-afe8ea64-0e1f-42a4-a82c-6275ddeeaebc
-> Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
-
-[Severity: Low]
-
-Should this commit carry Fixes: and Cc: stable tags?
-
-The unchecked sum dates back to the original CAN netlink interface in
-39549eef3587 ("can: CAN Network device driver and Netlink interface"),
-where drivers/net/can/dev.c did:
-
-    tseg1 = bt->prop_seg + bt->phase_seg1;
-
-Both values come straight from user space. can_changelink() in
-drivers/net/can/dev/netlink.c copies IFLA_CAN_BITTIMING unchanged:
-
-    memcpy(&bt, nla_data(data[IFLA_CAN_BITTIMING]), sizeof(bt));
-
-can_dbt_changelink() does the same for the data bit timing. The only
-validation is can_get_bittiming()->can_fixup_bittiming().
-
-Take prop_seg = 0xFFFFFFFF and phase_seg1 = tseg1_min + 1. The sum wraps
-to tseg1_min and passes both tseg1 checks. The sjw checks only look at
-phase_seg1 and phase_seg2, so they pass too.
-
-The bogus prop_seg is then stored in priv->bittiming and passed to the
-driver's do_set_bittiming(). It is also reported back to user space, and
-the request succeeds instead of returning -EINVAL.
-
-Other patches in this series that fix the same kind of IFLA_CAN_BITTIMING
-overflow carry these tags. One example is "can: bittiming:
-can_calc_bittiming(): fix potential divide-by-zero":
-
-Fixes: 39549eef3587 ("can: CAN Network device driver and Netlink interface")
-Cc: stable@vger.kernel.org
-
-Without them, stable kernels will not pick up this fix automatically.
-
-Could the commit message also say what happens without the fix? An
-out-of-range prop_seg is accepted and programmed into the controller.
+diff --git a/drivers/video/hdmi.c b/drivers/video/hdmi.c
+index 45b42f14a750..cd18121afa20 100644
+--- a/drivers/video/hdmi.c
++++ b/drivers/video/hdmi.c
+@@ -217,23 +217,22 @@ EXPORT_SYMBOL(hdmi_avi_infoframe_pack);
+  * @vendor: vendor string
+  * @product: product string
+  *
++ * Both strings are copied into the fixed-size infoframe fields,
++ * truncated if too long and padded with zeros otherwise.
++ *
+  * Returns 0 on success or a negative error code on failure.
+  */
+ int hdmi_spd_infoframe_init(struct hdmi_spd_infoframe *frame,
+ 			    const char *vendor, const char *product)
+ {
+-	size_t len;
+-
+ 	memset(frame, 0, sizeof(*frame));
+ 
+ 	frame->type = HDMI_INFOFRAME_TYPE_SPD;
+ 	frame->version = 1;
+ 	frame->length = HDMI_SPD_INFOFRAME_SIZE;
+ 
+-	len = strlen(vendor);
+-	memcpy(frame->vendor, vendor, min(len, sizeof(frame->vendor)));
+-	len = strlen(product);
+-	memcpy(frame->product, product, min(len, sizeof(frame->product)));
++	strtomem_pad(frame->vendor, vendor, 0);
++	strtomem_pad(frame->product, product, 0);
+ 
+ 	return 0;
+ }
+diff --git a/include/linux/hdmi.h b/include/linux/hdmi.h
+index b80a5ee63bb2..08922d5330d6 100644
+--- a/include/linux/hdmi.h
++++ b/include/linux/hdmi.h
+@@ -271,8 +271,8 @@ struct hdmi_spd_infoframe {
+ 	enum hdmi_infoframe_type type;
+ 	unsigned char version;
+ 	unsigned char length;
+-	char vendor[8];
+-	char product[16];
++	char vendor[8] __nonstring;
++	char product[16] __nonstring;
+ 	enum hdmi_spd_sdi sdi;
+ };
+ 
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-bittiming-fix-conversion-v3-0-e61f92dc76d0%40pengutronix.de
+2.56.0
+
