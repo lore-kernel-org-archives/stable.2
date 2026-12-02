@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.47.171.185
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213774;
-	b=rDNLGbXwoTJMjWMDX83ZOMN7zZzjStoBxUjmZgASzH+tNYuUutWgmo4vPNQDitMsCUkb
-	 gF31HpbTn6v+ZjA7UY6LQja8IRy8R3C1wIYXQH6t+JJg2yHHMmSHwBZrwzoH+oIPomhUS
-	 wnoe1C552lCJ21vGXbGq/yzu08B0lVi6GYECC3MiRN+JdMR5Jq5BPBgw5uuKrdKMjGUds
-	 Y8X8vhJRG/61+1omQ2jnCxA+uvrqoivusuAHy7QlKaLxye6kkwrYoGhFWlptAJ0FIi+MW
-	 7qUsCxiBxOxDGREm0jTxpZ9+H4+I8iBI15RibPUPzYG7ZHLZXAnY2K7oAb7U1iWOsXA==
+	t=1796213782;
+	b=nFK0PSXURM40mWHJQC/CgocATbgLS8RI7NSeDFUJ3NnMSDX3cjtsokowsBe+q2a5/q3K
+	 51r2FM+OdShqNMtlwHY2F4lGRxMMFVuyIhsEwhyZYwG0d/Fn4seEXCVEn3Z0H/e6wimQH
+	 jihRjSfWL9W3HVYtKnw4YatE9wEI8kOUcNPRwOoHgIVX/gV8cUkvoml21EGIaqBpsD/59
+	 TBnXbhpOgZAuvSxmWCiGCz8RyoXmqw8W74UGarJ+IsLsW+51rUF6aw34JT1Ecsatg6PW4
+	 rCOWq6+72+83UCtMBg2jPtlyqZzsk2K8Fx50x4dZFzqBf9iW1HqOYFJzBqnBZyfeb4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213774;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+/+E0ayGvktuL+B4zoX61McPsEoIewdFKpfzUJ74/bM=;
-	b=AJuj1LwTjVekP7aafVpmwTNT32WH/YhMrLK/KJSlWPoQszPQlgPlYfIjcOf1mEfsQCVn
-	 L/Ku/PIEgxStYmzbr2I46nHTom7RlkRm7pkZKMajYHaoJzzeYhpxRgRxirpDEszmjs9sJ
-	 l8ELNN2mbGWWJ+A0EnHVf07h6ybSp84YGb5AfXcrE6jxNzzQNEoEpRp7jVqkxjaUKY8e8
-	 mROwyfsGsev7LFaCxUfDBb7EXbP4QgDg9VlfozJuq4KclQcMOMo0Bq6odIQW72eLk+rsY
-	 GEZzxaYCq5VhynZXhHMxTtrFPGEUpKpYW15YbKV8trfYaeo53+iitxWWeLqu2ect6aA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213782;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:
+	 X-Flowmailer-Platform:Feedback-ID;
+	bh=XhDLLIu1M15RUOXegr2IxRDkDb7dSKkg69HxpYeu2GQ=;
+	b=WcGiWtd+UEXTh9yYBWC1y0PAK8iXeqh6kZoMOk9oTNS4ZixQyS8mxJRpIZHEu6DgG9A2
+	 /0u9BRfyKUDqGDu+uKu2lxctMn0hn9G/uJgHnc07YVQrC6VpHHoO3sNdKGBzB4ZzJnY2a
+	 EDzDSOB20lAPdx9Rkr3jUzN2v8QRzkmgO8xVqboXs4zO5wRW/SmZGANOcpoPpY40vPtBR
+	 R+2rUKCAVR458JFgYRJt4+c2jeN1tkDhEwmVZVZyCC1lXHaNNg6bNc4//UABBUR2ZZ0Ic
+	 4Wnyj66MqtTC4EfdDOpxsGipVu42f6YcCGRwKgT2dV46cFZzA7tlNK5J8iGf5Pacr+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=datenfreihafen.org;
-	spf=pass smtp.mailfrom=datenfreihafen.org;
-	arc=none smtp.remote-ip=78.47.171.185
-Received: from proxima.lasnet.de (proxima.lasnet.de [78.47.171.185])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
+	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=hV1cb3vs;
+	arc=none smtp.remote-ip=185.136.64.227
+Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24F8606A325;
-	Wed,  2 Dec 2026 12:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D24F8606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=datenfreihafen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=datenfreihafen.org
-Received: from work.datenfreihafen.local (unknown [46.253.254.165])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: stefan@sostec.de)
-	by proxima.lasnet.de (Postfix) with ESMTPSA id 7DF50C0338;
-	Wed,  2 Dec 2026 13:16:11 +0100 (CET)
-From: Stefan Schmidt <stefan@datenfreihafen.org>
-To: Alexander Aring <alex.aring@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Hui Peng <benquike@gmail.com>
-Cc: Stefan Schmidt <stefan@datenfreihafen.org>,
-	linux-wpan@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB811606A329
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 12:16:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB811606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=hV1cb3vs
+Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 202612021216087799cdc58100020769
+        for <stable@vger.kernel.org>;
+        Wed, 02 Dec 2026 13:16:08 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=alexander.sverdlin@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=XhDLLIu1M15RUOXegr2IxRDkDb7dSKkg69HxpYeu2GQ=;
+ b=hV1cb3vst/oT4hse+OxOBDagsZUpqgAe3c3zNaA2y2nwb5VeJB9osXIIFxu0qlF1AbN/Hd
+ rFHWy3/gon3TtvEtd89oEZu3rY0BjDTn0mmok+MJy+nu63oubJQs5suggZKtWt2cw+L8pMnT
+ UkpHkd6AImixr5zTBmk0Ce893C/Vl8ckWUg6pqk3BfW6pMNrM+5cETa5KBFpSm8BQtH1YsUd
+ p/W7DjnH7yhwS55MVfblwRJFPHbcJzWFANN+LUSYWPt5Jh5YZJs5CMwd5dLm234IDXoE/gy0
+ Hv7JtQd8AOcxrHYG2PWJOVjKCf5aSfUA05MhiaV5F93wqYhaXWPoNbbw==;
+From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
+To: linux-mm@kvack.org
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net v2 1/4] ieee802154: cc2520: ensure tailroom before skb_put() in promiscuous TX
-Date: Wed,  2 Dec 2026 13:16:05 +0100
-Message-ID: <179621376050.4008582.1804800093169027009.b4-ty@datenfreihafen.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260921074207.2289391-1-benquike@gmail.com>
-References: <20260919213639.3316625-1-benquike@gmail.com> <20260921074207.2289391-1-benquike@gmail.com>
+Subject: [PATCH] mm/mmu_notifier: convert !CONFIG_MMU_NOTIFIER range_init stubs to inline
+Date: Wed,  2 Dec 2026 13:15:59 +0100
+Message-ID: <20261202121602.3159289-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,38 +65,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-456497:519-21489:flowmailer
 
-Hello Hui Peng.
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-On Mon, 21 Sep 2026 07:42:04 +0000, Hui Peng wrote:
-> In cc2520_tx(), when priv->promiscuous is enabled, skb_put(skb, 2) is
-> called unconditionally to append the 2-byte software CRC without checking
-> whether the skb has at least 2 bytes of tailroom, triggering
-> skb_over_panic when skb_tailroom(skb) < 2:
-> 
->   skbuff: skb_over_panic: text:ffffffffc080071a len:386 put:2
->   kernel BUG at net/core/skbuff.c:214!
->   Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
->   RIP: 0010:skb_panic+0x170/0x172
->   Call Trace:
->    <TASK>
->    skb_put.cold+0x23/0x23
->    cc2520_tx.constprop.0.isra.0+0x8a/0x1d0
-> 
-> [...]
+Without CONFIG_MMU_NOTIFIER, mmu_notifier_range_init() and
+mmu_notifier_range_init_owner() are macros which discard all arguments
+except range, start and end. A local variable which is only passed to
+them is therefore reported as unused, but only in !CONFIG_MMU_NOTIFIER
+builds.
 
-Applied to wpan/wpan.git, thanks!
+Callers must not care whether these are macros. Turn them into static
+inline functions with the same prototypes as in the CONFIG_MMU_NOTIFIER=y
+case, so that all arguments are consumed and type-checked. No change in
+generated code.
 
-[1/4] ieee802154: cc2520: ensure tailroom before skb_put() in promiscuous TX
-      https://git.kernel.org/wpan/wpan/c/07cea87df087
-[2/4] ieee802154: cc2520: flush fifop_irqwork before destroying buffer_mutex in probe
-      https://git.kernel.org/wpan/wpan/c/3b5b47d6c91c
-[3/4] ieee802154: mcr20a: drop corrupted RX frames instead of reading 125 stale bytes
-      https://git.kernel.org/wpan/wpan/c/7e81761c90c9
-[4/4] ieee802154: mcr20a: fix 1-byte out-of-bounds read in mcr20a_handle_tx()
-      https://git.kernel.org/wpan/wpan/c/3e55353ea9c7
+Cc: stable@vger.kernel.org # 6.1.x
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+---
 
-regards,
-Stefan Schmidt
+On 6.1.y, the backport of commit 92daa8652f88 ("mm/hugetlb: fix mremap
+deadlock when PMD sharing is possible") left such a variable in
+__unmap_hugepage_range(), breaking -Werror builds. Mainline and newer
+stable trees are not affected.
+
+Build failure on v6.1.193 with CONFIG_MMU_NOTIFIER=n:
+
+  mm/hugetlb.c: In function '__unmap_hugepage_range':
+  mm/hugetlb.c:5509:27: error: unused variable 'mm' [-Werror=unused-variable]
+         struct mm_struct *mm = vma->vm_mm;
+                           ^~
+
+6.1.y still has the vma argument removed by commit 7d4a8be0c4b2
+("mm/mmu_notifier: remove unused mmu_notifier_range_update_to_read_only
+export"), so this will need an adapted backport.
+
+ include/linux/mmu_notifier.h | 23 ++++++++++++++++++-----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
+
+diff --git a/include/linux/mmu_notifier.h b/include/linux/mmu_notifier.h
+index 5db78e5761c5c..e5c57af2bc181 100644
+--- a/include/linux/mmu_notifier.h
++++ b/include/linux/mmu_notifier.h
+@@ -570,11 +570,24 @@ static inline void _mmu_notifier_range_init(struct mmu_notifier_range *range,
+ 	range->end = end;
+ }
+ 
+-#define mmu_notifier_range_init(range,event,flags,mm,start,end)  \
+-	_mmu_notifier_range_init(range, start, end)
+-#define mmu_notifier_range_init_owner(range, event, flags, mm, start, \
+-					end, owner) \
+-	_mmu_notifier_range_init(range, start, end)
++static inline void mmu_notifier_range_init(struct mmu_notifier_range *range,
++					   enum mmu_notifier_event event,
++					   unsigned int flags,
++					   struct mm_struct *mm,
++					   unsigned long start,
++					   unsigned long end)
++{
++	_mmu_notifier_range_init(range, start, end);
++}
++
++static inline void
++mmu_notifier_range_init_owner(struct mmu_notifier_range *range,
++			      enum mmu_notifier_event event, unsigned int flags,
++			      struct mm_struct *mm, unsigned long start,
++			      unsigned long end, void *owner)
++{
++	_mmu_notifier_range_init(range, start, end);
++}
+ 
+ static inline bool
+ mmu_notifier_range_blockable(const struct mmu_notifier_range *range)
+-- 
+2.56.1
+
