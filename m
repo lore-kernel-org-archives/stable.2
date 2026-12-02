@@ -1,49 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202453;
-	b=csfMM5NW/cd0J/qgcydq8vnkUFAeXxmVoEISHphEIvKA2C5Q7Wi4TyKD2T+Yppl/DQ66
-	 eDUQ415TyyxL1/gEkNYMswLMoRC2e30jYSUUkQouoEBXv1BLQl+rRTFWdVOM+wh3YRPGH
-	 8xMgORzVb49s9kqSBQ8Ywe329IpyXeu69ITt4fsWbiNsR99px0TxXtNOvHTQu16NiPU1x
-	 Gm1YJPUGqKyoR0JyUuDXyea1H7GTOi1Uo7OZxyqDatkaaUxNSgiOLYjYZbriceWh8Bqd5
-	 HalMurs+Ek5JcCA9mOKZyahZRoGIWpD+ycGRsQkfE2DTSS3f5OXSic/DIR7WAM4kA8Q==
+	t=1796202573;
+	b=oYqDmEX4l5tF98thasgP7RMysK/QYGSFTkokNLVeX10yQLxb+kgrdoYVygaVt6WoPmTr
+	 D+qy3zwu/YRU8MmgGsXztEBZgn6cWCwzBlPbbFhqIRnUaJ3IbBMB7Drzd048KRUzvBijT
+	 cUXYdKuCre9QEphhG2DmKQb39VX5kUuQz4dE6ytcbQS0FIOBPeYJhGWO3L5NC6uJ6KRrf
+	 3r2mnZ2IfUi06c+lQg5hyn7JjsQU8t7eiWyTqeNKjJi/VrLXt1UUCaAw3fcqep3fowRhq
+	 O2xC6Cil5UofgdTKMpk+BQj7vQ1N+JEVUrm+UTAHvNlAdMZ5B8SAsVuec/cncMQSASg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202453;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=YLPqfHoO21lJVpZDLFi0Da6jQzesoK5I1oDo94TZDok=;
-	b=XsoooayTMCDDZKEkc+MBS1S6hQRFu6UUGgCMe6aY76308ALMxVfoTzVyOU1baetJoSOL
-	 UAmRvhzSOd0qZcThY0pIZrqW9uyhHBhiHUdaI29NhcXVH0VqvKL/lztHssBjeUIaunvnj
-	 7x9dCvgxh8eFH59/8Di2jH9EY304wpoEGuVNoEt7Lk46hEsHXmSw79DyCYnP+k+PQgypu
-	 hZYxKGB0wjf3mv88NW9ubWOnaoAs37911ddqJ+b88/8LOSMZ3nR2ChtYSXuyt1kqdrKAf
-	 qZhS2uEaezyP2UaxKTqGwCuhx0Vhu27Tc8E3X1vhXc89u+GRi43GXsTx5QoSNCJREJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202573;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=xYeVSYg1spV9Ci6NmKZJ8KUlvNRsxCxpD3Bqo+7XdrA=;
+	b=teNACoDS/wCARabwll9zKD6ntmLubwK7pnCx0dIrqIbWZ5iE7cWbdySR+9A8+yVB6AgL
+	 tNkazhyOnYPG2RQmU5hTNw5seLQ9heuGt8+LOY6IygmpROW9sjjR+ie92tc2yThldej+J
+	 3cr2KdtWD6rL+H8hmXHhyuewDj61+KhUB8WwDgKx58t4yQ2OKna6Fukxcxgttn72O5wCl
+	 5yDwzFdHCHZdTZ9I5LkjDlDQpB2vpYm+BeoDExWxald8x3ILNeJVK9b7byEVytdwBvqBS
+	 JnvzosuqKAS7N8Cdx5qSt+PXwtqhd4lvDQdCMHQ3IntchwuCNAOHeBX6oyw7GG6heNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="c6/d+xjf";
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 656C6606A322;
-	Wed,  2 Dec 2026 09:07:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 656C6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=RVuXm7za;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76FD7606A322;
+	Wed,  2 Dec 2026 09:09:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76FD7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=c6/d+xjf
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796202450; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=YLPqfHoO21lJVpZDLFi0Da6jQzesoK5I1oDo94TZDok=;
-	b=c6/d+xjfTqiVh8Er7N1JLFKJFOAAhv2ZO6cIa/N2EZYX51EcOkq9ZssfqdoPO7PolsnglZbmjF07jaLhnSer/LP/zldrn+mQA4lqQNqPbi8xXr+CTOm67mnUjGlm+LV6Ms4CrLeukwGMpV9M4pFkUcAnNQcxNMnvbI4J/fy5/90=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG8ycE9_1796202441;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8ycE9_1796202441 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 17:07:24 +0800
-Message-ID: <b802190f-17eb-48bc-a8b9-9dd2be984546@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 17:07:20 +0800
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=RVuXm7za
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=xYeVSYg1spV9Ci6NmKZJ8KUlvNRsxCxpD3
+	Bqo+7XdrA=; b=RVuXm7zaPHbgSwWMexOOhGXeM1nu8myQgWCCvf6UaHSZ69I/yc
+	edwl1/Jl7EvdF+DGfTAxoxe2qvKyAgjIKwFQgBLckaupb/GGNFFnLOF/k/y05OIV
+	Hp3LLYqvWJ6ElUUmsa4ZSxLCLmcNgRGeiEWjG012poKyEzPoGEYArDrms=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDHST434A9rIyQcAQ--.752S4;
+	Wed, 02 Dec 2026 17:09:17 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 2/4] drm/panel: novatek-nt36536: finish setup before attaching DSI devices
+Date: Wed,  2 Dec 2026 17:09:09 +0800
+Message-ID: <20261202090911.3987891-3-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202090911.3987891-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261202090911.3987891-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,91 +67,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
- tables when collapsing
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgDHST434A9rIyQcAQ--.752S4
+X-Coremail-Antispam: 1UD129KBjvJXoW7ZrWrZF43tryxuFykAw15XFb_yoW8KFWUpF
+	48ZFyayryrXr1xtanIy3Z7WF1fAw4IqFyfKFWDG3Z7uFnrZr4j9ryDJ3yayF43Kry8uw13
+	ZFsrAFyrAa4fZ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
+	02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVW8JVWxJwAm72CE
+	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7
+	CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l
+	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
+	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IY
+	x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
+	Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI
+	43ZEXa7IU0xwI3UUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAAysR
 
+Attaching a DSI device can bind the DRM bridge and immediately prepare
+the panel. Two things must be ready by then: the backlight device, which
+prepare() enables, and the MIPI DSI format/mode flags of every DSI
+device of a dual-DSI panel. Resolve the backlight before
+drm_panel_add()/attach, and configure all DSI devices in a separate loop
+before attaching any of them.
 
+Fixes: 75a5dbd1f4f7 ("drm/panel: Add Novatek NT36536 panel driver")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ drivers/gpu/drm/panel/panel-novatek-nt36536.c | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
-> through find_pmd_or_thp_or_none() before verifying that the VMA is still
-> as expected.
-> 
-> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
-> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
-> a pointer to a PMD table.
-> 
-> Consequently, we can end up interpreting the memory mapped by a PUD leaf
-> as a PMD table.
-> 
-> Let's fix it by performing the thp_vma_allowable_order() check before
-> the page table walk.
-> 
-> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
-> by rejecting any pgd/p4d/pud leaves.
-> 
-> This has high urgency, as unprivileged users can trigger it, although
-> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
-> in most setups.
-> 
-> Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+index 003e8561dc45b..7aa26796e2a90 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+@@ -439,6 +439,18 @@ static int novatek_probe(struct mipi_dsi_device *dsi)
+ 	ctx->dsi[0] = dsi;
+ 	mipi_dsi_set_drvdata(dsi, ctx);
+ 
++	/* Resolve suppliers before attachment can bind DRM and prepare the panel. */
++	if (desc->has_dcs_backlight) {
++		ctx->backlight = novatek_create_backlight(ctx);
++		if (IS_ERR(ctx->backlight))
++			return dev_err_probe(dev, PTR_ERR(ctx->backlight),
++					     "Failed to create backlight\n");
++	} else {
++		ret = drm_panel_of_backlight(&ctx->panel);
++		if (ret)
++			return dev_err_probe(dev, ret, "Failed to get backlight\n");
++	}
++
+ 	ctx->panel.prepare_prev_first = true;
+ 
+ 	ret = devm_drm_panel_add(dev, &ctx->panel);
+@@ -450,23 +462,15 @@ static int novatek_probe(struct mipi_dsi_device *dsi)
+ 		ctx->dsi[i]->format = desc->format;
+ 		ctx->dsi[i]->mode_flags = desc->mode_flags;
+ 		ctx->dsi[i]->dsc = &ctx->dsc;
++	}
++
++	for (i = 0; i < num_dsi; i++) {
+ 		ret = devm_mipi_dsi_attach(dev, ctx->dsi[i]);
+ 		if (ret < 0)
+ 			return dev_err_probe(dev, ret,
+ 					     "Failed to attach to DSI host\n");
+ 	}
+ 
+-	if (desc->has_dcs_backlight) {
+-		ctx->backlight = novatek_create_backlight(ctx);
+-		if (IS_ERR(ctx->backlight))
+-			return dev_err_probe(dev, PTR_ERR(ctx->backlight),
+-					     "Failed to create backlight\n");
+-	} else {
+-		ret = drm_panel_of_backlight(&ctx->panel);
+-		if (ret)
+-			return dev_err_probe(dev, ret, "Failed to get backlight\n");
+-	}
+-
+ 	return 0;
+ }
+ 
+-- 
+2.53.0
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
