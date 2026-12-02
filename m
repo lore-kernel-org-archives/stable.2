@@ -1,54 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796174342;
-	b=S8vvF/mUDjShMTsTiByBF0PFlvs5GmwWfDCIdfPggxDg+BUThFFulpb//l2gbIMVygrk
-	 aHmji8sGqXL4wsr/+PrM55zTtvRRi2J9OzNwQuJig3HhVEdZYGxmtmK4Z/58BKJUUPRxw
-	 PvXnRRzp1uRTaCKvdeu7tmBki7woxALsfZYeJd7nYABk69PwyruFmh51YYNcdQfl9bU6+
-	 mVMorAo4vaCi1vQH7l920IryZJ1uItwlXKj5vJJt1L2739kSpjo/pwH+ZxRhmhAdm/DJk
-	 xijxWmdUS6Xphsupd4H5Bt5yxD2uppZNYlIavrc5mtQCWnh8YK+RWpPbj5pjUp1Kxrg==
+	t=1796174359;
+	b=Db4DcrxW/jeMihhJAB+GAU/F+4hUQuUzoMDkFIj2pe2FIBMe4y1uhjJ2iR2wjsEr8acf
+	 QHO99QRASBtj0MPTOLE28ACRKJgmORRmdBnPFQw0piY4HWnfnwc/blMGgQUMFoWrOQmd2
+	 DOWENIhGfAhrQSjwmuqBOdw89pJDE6KTSweCLRXr0R7zLjUT2E6YwiS5o2fGS+Zh4Znb1
+	 0+462qd6lCCvXHit6t+UZ06YmzCUNJnEeoB7/brUGDcQMd3Ps1Wfc1skUZ8DqD1P7APLD
+	 LwLh0yvVW7TiKyP0v0M5vngYuFL2loDm45tllIs4kfcYh/Z4X8IkYE8UQ0ojST5hH0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796174342;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=57m2aRe5sbhBo8YvC+YUDqjP6lI5kT+4gO5iP110Ujs=;
-	b=ceNJRyRiMET+ZftjpcXDdM/tZiooJtM/FjXrMLJl8RyCSjDmlb32n9UTBO7F0NsRC2i6
-	 HcMD7m6mG+TwuuYeAtYqf+OGdYeMzDBkSkm8pyx6WN1Gsk7ergToVR1RMrlc29SkrznAw
-	 uIyzIbalMBP9S36lDXQNJH1/ogSaLR2qByyncsGUggD3HJFylz/5BNbDW44HGKzciDoCl
-	 cOGfPjsZwbC/jool9mOuXoyNAYj7XSFmmP2qqc4QeO7xYb5jsTyupgI0x2fj/N9GTgG1o
-	 oZivSBvDmeePt0woGdlrC3f3PtaotO61jnvKMTNc1PX3fxYU0wXuJjvQvv4wSTbcMEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174359;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UHMH91WaWbavqIzagZe+TkfnL2CiZE9vXGDG4hsw3I8=;
+	b=rBvlQMleu/XcV40ySdXMLKv1X1vd7ciH7xdUmnwEtPYe7FejQhgJ7zu3MqH1VI+hFVKc
+	 UuISFZ4jMzLQZ/6S5D6qhIWRPWmg2eDtDI0lKDgnnipaiXYgpbWbkIz6PLMrdvWcC7mme
+	 1UzUvAgOMB53tkJVv2MH+Gb0CMfxouruk5gaTfdQuGh3gODs4rMcCxgpN907qYI2XUAvH
+	 X1n+8UJ0jMBENc8KLKuzVRlS4JH2mr6n9mzCMi9eC/iLmOZy8JRheCcs0U8Jznjw+rcfH
+	 uH2J9apC5ihUJttBt0GzolgyK9spyZVn6Vb7XX2RT81XS6KHLoG3iKurLkXcIRPLi8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z4tGvxAN;
-	arc=none smtp.remote-ip=91.218.175.141
-Received: from mta0.migadu.com (out-141.mta0.migadu.com [91.218.175.141])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=SOMaWo5S;
+	arc=none smtp.remote-ip=115.124.28.76
+Received: from out28-76.mail.aliyun.com (out28-76.mail.aliyun.com [115.124.28.76])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2308D606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 01:19:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2308D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D482F606A31A;
+	Wed,  2 Dec 2026 01:19:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D482F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z4tGvxAN
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=HfQVmGNyiWmFEVgpcGZ/FAKp39T3M+L+eYu+XQnVCfs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796174340; v=1; x=1796779140;
- b=Z4tGvxANtWezNyRl0yVebM5CtLqcXOX0+qwPl0aXAbwidcO6/q+Vzfg31M+kBCWySM3s50eu
- 0k/+b9uU6DP04cb69n1x5gR6Fle175XWT6bO0n7SaTNWzyUQQtnaUeOxrIzz91/NIJ9QaO3drED
- pDsrFf5hbFj7s+ZIRFMSIm/Y=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c5a5d7cad2492226;
-	Wed, 02 Dec 2026 01:18:59 +0000
-X-Mizu-Trace-ID: c5a5d7cad2492226
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <6fd8cc9d-57e7-46ee-ba38-df4e8e3132dd@linux.dev>
-Date: Wed, 2 Dec 2026 02:18:57 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=SOMaWo5S
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796174355; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=UHMH91WaWbavqIzagZe+TkfnL2CiZE9vXGDG4hsw3I8=;
+	b=SOMaWo5SioYo4mTn8RP3TZO6RKGUKyRjLAyEVH5EWmrGtANOSCdqy5WMjjxkIRprWVvYzeWp3YSo4DmXaxWGd87o6HpOGXwo121EISq9fuE4gaCOlDUGpBaOjqu1Xx36sWtC+XKCugFM/GnEZ05pOqeEt4dQbc2qeUTpUn+ynzA=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04512517|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00208775-0.0009193-0.996993;FP=11219675093824791770|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034184;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kEXzHnX_1796174353;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kEXzHnX_1796174353 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 09:19:14 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Qunqin Zhao <zhaoqunqin@loongson.cn>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	linux-crypto@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Lin Qiaojie <linqj@xiaopeng.com>
+Subject: [PATCH v2] tpm: loongson: bound the response by the shared buffer size
+Date: Wed,  2 Dec 2026 09:19:13 +0800
+Message-ID: <20261202011913.65166-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,99 +65,106 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] jffs2: clean up xattr refs in jffs2_del_ino_cache
- instead of BUG_ON
-To: Richard Weinberger <richard@sigma-star.at>,
- David Woodhouse <dwmw2@infradead.org>, Richard Weinberger <richard@nod.at>,
- linux-mtd@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Tristan Madani <tristan@talencesecurity.com>,
- syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com,
- Tristan Madani <tristmd@gmail.com>
-References: <20260501110246.50647-1-tristmd@gmail.com>
- <20260501110246.50647-2-tristmd@gmail.com>
- <5hmscKuSR3ughce1aoesBg@sigma-star.at>
-Content-Language: en-US
-From: Haris Iqbal <haris.iqbal@linux.dev>
-In-Reply-To: <5hmscKuSR3ughce1aoesBg@sigma-star.at>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+tpm_loongson_recv() reads the response length from the SE engine's
+command_ret->data_len and copies that many bytes out of the engine's
+shared data buffer into the caller's buffer.  The length is checked
+against the caller-supplied count but not against
+tpm_engine->buffer_size, which is the size of the source window the
+copy reads from.  A faulty or compromised engine can report a length
+larger than its own window.
 
+A reported data_len above buffer_size makes memcpy() read past the
+end of the TPM engine's DMA window into subsequent portions of the
+shared SE DMA region.  The over-read bytes are copied into the
+caller's response buffer, and the returned length makes the TPM
+core treat them as response payload.  Large values can also run off
+the end of the entire DMA region.  In addition, data_len sits in
+DMA-coherent memory the engine can rewrite; without a single-read
+discipline, the value that passes the bounds checks and the value
+that reaches memcpy() or the return can differ.
 
-On 12/1/26 23:45, Richard Weinberger wrote:
-> On Freitag, 1. Mai 2026 13:02 Tristan Madani wrote:
->> From: Tristan Madani <tristan@talencesecurity.com>
->>
->> jffs2_del_ino_cache() triggers BUG_ON(old->xref) when an inode cache
->> entry still has xattr references.  This can happen during unmount:
->> generic_shutdown_super() calls evict_inodes() before put_super(), but
->> jffs2_evict_inode -> jffs2_do_clear_inode -> jffs2_xattr_delete_inode
->> only clears xrefs when pino_nlink == 0.  For inodes with nlink > 0
->> at unmount time, xrefs survive past eviction, and the subsequent
->> jffs2_del_ino_cache() hits the BUG_ON.
->>
->> Replace the BUG_ON with a call to jffs2_xattr_free_inode(), which
->> walks the xref list and frees each entry without writing delete markers
->> to flash.  This is appropriate during unmount since the flash state
->> will be reconstructed by the next mount scan anyway.
->>
->> jffs2_xattr_free_inode() already exists for this purpose and is used
->> by jffs2_clear_xattr_subsystem() in the put_super path, but that
->> runs too late -- after jffs2_del_ino_cache has already been called
->> from evict_inode.
->>
->> Reported-by: syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com
->> Closes: https://syzkaller.appspot.com/bug?extid=44664704c1494ad5f7a0
->> Fixes: aa98d7cf59b5 ("[JFFS2][XATTR] XATTR support on JFFS2 (version 5)")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
->> ---
->>   fs/jffs2/nodelist.c | 3 ++-
->>   1 file changed, 2 insertions(+), 1 deletion(-)
->>
->> diff --git a/fs/jffs2/nodelist.c b/fs/jffs2/nodelist.c
->> index b86c78d178c60..9af269b78b241 100644
->> --- a/fs/jffs2/nodelist.c
->> +++ b/fs/jffs2/nodelist.c
->> @@ -459,7 +459,8 @@ void jffs2_del_ino_cache(struct jffs2_sb_info *c, struct jffs2_inode_cache *old)
->>   	struct jffs2_inode_cache **prev;
->>   
->>   #ifdef CONFIG_JFFS2_FS_XATTR
->> -	BUG_ON(old->xref);
->> +	if (old->xref)
->> +		jffs2_xattr_free_inode(c, old);
-> 
-> jffs2_del_ino_cache() can get called under a spinlock, but jffs2_xattr_free_inode() down's a semaphore.
-> 
-> Thanks,
-> //richard
+Read data_len once with READ_ONCE() so the bounds checks, the copy
+length and the returned value refer to the same number, and bound
+data_len against tpm_engine->buffer_size on the receive path,
+matching the check the send path already applies against the same
+buffer.
 
-I was able to reproduce the above BUG_ON hit described.
+Fixes: 5c83b07df9c5 ("tpm: Add a driver for Loongson TPM device")
+Cc: stable@vger.kernel.org
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+Changes v1 -> v2:
+- Read cmd_ret->data_len once via READ_ONCE() into a local so the two
+  bounds checks, the memcpy() length and the return value all operate
+  on the same number; the field lives in DMA-coherent memory the SE
+  engine can rewrite between reads (sashiko-bot, Medium).
+- Commit message: third paragraph now describes both actions; second
+  paragraph notes the double-fetch consequence alongside the
+  over-read.
 
-One alternate way to solve it would be to move the free into 
-jffs2_do_clear_inode().
+Base: d998a300b881 (mainline).
 
-diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
-index 1caabff9dc91..9ff780e5f65f 100644
---- a/fs/jffs2/readinode.c
-+++ b/fs/jffs2/readinode.c
-@@ -1439,8 +1439,10 @@ void jffs2_do_clear_inode(struct jffs2_sb_info 
-*c, struct jffs2_inode_info *f)
+v1 discussion:
+  https://lore.kernel.org/all/20261130122041.59360-1-fangxy@xiaopeng.com/
+  sashiko review:
+  https://sashiko.dev/#/patchset/20261130122041.59360-1-fangxy@xiaopeng.com?part=1
 
-         if (f->inocache && f->inocache->state != INO_STATE_CHECKING) {
-                 jffs2_set_inocache_state(c, f->inocache, 
-INO_STATE_CHECKEDABSENT);
--               if (f->inocache->nodes == (void *)f->inocache)
-+               if (f->inocache->nodes == (void *)f->inocache) {
-+                       jffs2_xattr_free_inode(c, f->inocache);
-                         jffs2_del_ino_cache(c, f->inocache);
-+               }
-         }
+The receive path is unchanged from the code introduced by
+5c83b07df9c5.
 
-         mutex_unlock(&f->sem);
+Boundary analysis: data_len is loaded once from the shared DMA
+reply region via READ_ONCE(), so both bounds checks, memcpy() and
+the return value refer to the same number; the engine rewriting
+cmd_ret->data_len after that load cannot cause a value that
+passed a check to differ from the value used at the sink.  With
+the checks in place, data_len <= count and data_len <= buffer_size
+hold before memcpy() runs, so the copy reads [0, data_len) inside
+the TPM engine's own DMA window and writes [0, data_len) inside
+the caller's buffer.  READ_ONCE() addresses the CPU-side repeated
+load of the length field; it does not stop the engine from
+rewriting data_buffer contents during the copy, which is outside
+the scope of this fix.
 
+Testing: the over-read source (tpm_engine->data_buffer) is
+dmam_alloc_coherent() memory rather than a KASAN-tracked slab, so
+a KASAN harness would only fire by mocking the buffer with
+kmalloc(), which would be weaker evidence than the real allocation
+path.  No QEMU device model of the Loongson Security Engine
+exists.  Verified by the static bound analysis above; the driver
+builds cleanly for ARCH=loongarch with W=1 (loongson64
+defconfig) with the fix applied, and no new warnings appear.
 
-> 
+ drivers/char/tpm/tpm_loongson.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/char/tpm/tpm_loongson.c b/drivers/char/tpm/tpm_loongson.c
+index 9e50250763d1..2dc3c9270873 100644
+--- a/drivers/char/tpm/tpm_loongson.c
++++ b/drivers/char/tpm/tpm_loongson.c
+@@ -19,13 +19,17 @@ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+ {
+ 	struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
+ 	struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
++	u32 data_len = READ_ONCE(cmd_ret->data_len);
+ 
+-	if (cmd_ret->data_len > count)
++	if (data_len > count)
+ 		return -EIO;
+ 
+-	memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
++	if (data_len > tpm_engine->buffer_size)
++		return -EIO;
++
++	memcpy(buf, tpm_engine->data_buffer, data_len);
+ 
+-	return cmd_ret->data_len;
++	return data_len;
+ }
+ 
+ static int tpm_loongson_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz, size_t count)
+-- 
+2.50.1
 
