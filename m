@@ -1,59 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.189.121.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238144;
-	b=jtWe93aDNy4kyHmU8keysosgM9OyXIQpWceGT/NGClyhk/EeTR5F0+vsvK0Bm73OXfVF
-	 btXIaU+UNZJEymwR1rbAfTccFPfBCw7QBaFbZDjv/7ifJ+U0LTLMVpTSTkYoYoNotlMCU
-	 PBAUOzQ2aSBiPkohyldrBRAwbPMa+V6b6BK8BEwSxMPqim5hKemiToc0WdhhipR4MbBg7
-	 Rxb+SgZatp+e4fMuTfwjcWgHdJj11o3zPAGRG1xH1UBD9YOyutRhuIMPRpbWvE9GLr5F2
-	 xaCDzQOP0vIgLckrQRNltBY1cSMLdDfZCvZLrn6NJFpqyaqK4q9uFYejQAUy7b8uPPA==
+	t=1796238239;
+	b=OxqBhfHV8QF2pEu7q74ClfdLciVhlLjO1hH3m4qG1K2YCnUvcjImFq2lliyCXiLUtCxJ
+	 H6OkNIfTKFsWgJ5FPGW3jRwXKJ88AHko5VqOUfX1Jgx3ebrXoJM1FPKcob4ZttOUu/P+f
+	 gK8TRPZZBKyosNGPktvf5XVl67T8Z8qqcJkzUtZBWPYyWt4w00jCjZtrbvbqxUG9lktOK
+	 /nUKpCTm5BZ71L4Pxtk5lN8/AEKFhjdt65Xr1CjowvXZMo+myoITSVTPvgbPy2YCDzQLs
+	 8JH4OurZM5GdR1L8vv84mqyf6OFOjaItGGuS7oyJaFbraQApWGKHQo/wiTLwh/QREig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238144;
-	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5hsbOFsd4rZmNZPUd09tNu2I6Zl9BbEvxtIEVrLLnwM=;
-	b=pqT6DFdXhwayQmL1rkXlo4g8hCS2qBOuOTiYy2a6MbNt3pHECOjwpC1oICnMgn7Sqo5P
-	 oCC9G6dqykzEwz17703QUSmDAl2Hz2pn5LBnHetbdddG1QF6snL7udFHmpDkoVHDMZvjb
-	 XAEHO1sVwgEPee12yjKv32TadmFgeyRJbZCoOx1sw8hJrS02KgePnOoPxVxOvR/+X3Z2H
-	 qmKmzhHjSEkbMQOko/J4QDC+0Iczql7Fs1EnK5oZ4h4ygWKKTIgk4a8mZQCBVHoqCz9nX
-	 brRMwBswcapXuhwbb0E5YdZwUDhb2J02wB3gzpoECG3ObeSYQu99nizCeD3g2GIumUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238239;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=jS4/YZazaEEtgNDlZRE+wVf6LJHEbfl3hEmHrmQMmtw=;
+	b=CczXS0tnAZ0ZQRGPWxfYC15pmozjdvBUJmnZFuTDVpsuZZSu5xQPYlaISmxOFoOYcabj
+	 I7Pij00Xrc+dNDnOqXDZi195x5uM6OxAU7qmsDMP4uhV88tPlG8MLzwlw7YxaGmKtIgXx
+	 VWr8UDFZpCgFrlp2AwkI1JdMn6JQym+EPvDnoKEWYDF8nNy8hy8Zlc+pMMAb+ByCDEiU7
+	 Msek2Y9Cr1CMUnnzelKCZL5uB0xsuU13Eep4K4o7v2VDtvWrmKhsR7GeQAdnNKixCN98h
+	 6n3yeS0jKyPdPQQlJC1G+/n/VecoY+CDYdJz8VOc1oVRiOJTGGEa2wPUryqu9G+8NBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=itx.no;
-	spf=pass smtp.mailfrom=itx.no;
-	dkim=pass header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b="j/LZnuEG";
-	arc=none smtp.remote-ip=91.189.121.228
-Received: from mx.itxnorge.no (itx-kvm-14.itxnorge.no [91.189.121.228])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JBkpnoxC;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4547606A32C;
-	Wed,  2 Dec 2026 19:02:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4547606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=itx.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=itx.no
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFD8606A32D
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 19:03:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FFD8606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=itx.no header.i=@itx.no header.a=rsa-sha256 header.s=mx.itx.no header.b=j/LZnuEG
-From: Stian Halseth <stian@itx.no>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=itx.no; s=mx.itx.no;
-	t=1796238141;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=5hsbOFsd4rZmNZPUd09tNu2I6Zl9BbEvxtIEVrLLnwM=;
-	b=j/LZnuEGrdcIPpOtiHsG87CXB/4taGHLHpan7PoNUa1Tk8RHrzYk1iRA1pLzJKlgl6VpCu
-	M5WAiNXK9cWq+c3ZBOVTEnbM67WTToXhWfIWjUhIiN7LlxVEDDLNqHuxs+xYTdQzemb6my
-	o6lyp3/afIvriWArZ/C0UAZ/rya0s04=
-To: cem@kernel.org
-Cc: linux-xfs@vger.kernel.org,
-	djwong@kernel.org,
-	dgc@kernel.org,
-	sparclinux@vger.kernel.org,
-	Stian Halseth <stian@itx.no>,
-	Jan Engelhardt <jengelh@inai.de>,
-	Christoph Hellwig <hch@infradead.org>,
-	stable@vger.kernel.org
-Subject: [PATCH v4] xfs: mark union xfs_btree_key 4-byte aligned
-Date: Wed,  2 Dec 2026 20:02:11 +0100
-Message-ID: <20261202190211.1241960-1-stian@itx.no>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JBkpnoxC
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6b88bc47e23so17238301a12.2
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 11:03:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796238237; x=1796843037; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jS4/YZazaEEtgNDlZRE+wVf6LJHEbfl3hEmHrmQMmtw=;
+        b=JBkpnoxC/exktxzpv91AJDOTDnCRlRkILpogSw3WudfUPO5gKNVkXxGcaMrmgY0DRc
+         mmFiHwpK5c1Wm7zDhMHwbFxYI2tp8jylX1GaHo6XC32eKm/u7DdpB9SB7VexWaav9gJ8
+         Qn83HPcKGHVlj05luuAhPwenCYOQM56wQN8aj2J9JER9DwL02JLaT/ETtblZnaEQ9tqG
+         7Pys8G+HiudsltdGNzh+/6KuQsW7QwSdRT+XTS0kEW2bwhd9UrEADIvF4Z8Ch2RNNJ9v
+         Pgxoms7w/uSmU7Z+Qf7w2UZu/mkZ9529ian2qFzEdC/MnaAJqazobIZyJwNfXTWeljr/
+         88cw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796238237; x=1796843037;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jS4/YZazaEEtgNDlZRE+wVf6LJHEbfl3hEmHrmQMmtw=;
+        b=dAM0qYbDyAQ7mf0EKAg2eZPtXIPsoFsWNPMbOetR/sJjeCNr2I10dVE+90DMARE6ol
+         y2okDrIORJB1iRl0RJIQkIJE7rdHQnVaW6Su9lcU6LkTYIH4ZgtGkPsoRcf0/RVy1Tgl
+         BVlsz15PTxbFKE8r3vgpe+4Cz3glYWq+ZlqU56ra5Yqzluo17jUivGqQn7692cT9G5ZH
+         jC/+dmIs38FW2oXE1WG6wwLuQViunVsE3DXFWPMWtNfDJhob8Z+aTzJAIBucKDYBX7WM
+         Ebafd5lRD/d4+HykxNXG6ajzRdbd567PfHjNzy6GZf715ER2TIRmmhYFs8e1qaZ5IFms
+         6tgA==
+X-Forwarded-Encrypted: i=1; AL+hErEYWwquY0Nl20fQ5qDpz8MUkvj3c7uMGQrTWM2qdPLD7octCFbpO/mP465zmoWl9gplD9iGoRI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/pUvG1HdmzeJn72gu5/3h4QbWH/wZA1+JR2cFX+XVejs6S7Kpb
+	5IF0o0v8B2VRGTkmGMD1p0xjm1LVJKFlo5Up0okVsAL/9ini+FemK/O2z7EaO0ulTvI=
+X-Gm-Gg: AZFdTZcx0E7n1WbVDt2xbHlnxwUVytGOShz6C5TFgJUQ5wSPANcbrJmxnNRPH95E4yP
+	jRw/i3xORPkUwuFY7kbaLdC5uI4D+xhriIQWUxG8RejNFP4C7EyhZ/1J7qgUu1EVWQRUh0++RcV
+	VvGolZT2lnDKRzF5NLvH2fI5Lz4OurqxILh2Uc5g7WsTVbs9Ar2hu/w4HDUSsoL0zt1xe4rFrwS
+	McePadUSh1xft4w+pwGgKAPXV1qBQx+p5nRhakUdcqIDymWSQ9utWreK3QnUyYpaKcL37oMtnTl
+	yHdy1GvPSo1cltDi4Gh2qhwAUSJa7gvYBZ/Zo8t2VTF+B1Vq6SNmuW+RsN0HzMvxGR9DPpLMC6h
+	pp3JnBqxp3fg1oke6injsxalBRfUanAmUI5O/tEWqVIdFDmdO/jRudxKdLxDkPywU6xtHf5aqKg
+	yi9XEu7GHlRxjn4ezy78hEkvbXcjCfChV723/bT0jL+ODXQ3ovylMk5RVxIOKid4PeiqNvgVDRW
+	fiASeVh2HKbbzZ2neFmeMvDzEbjy0vKREZJ42xfRMJFyRwWHNqliOrd+GVjwnE0pA/cpctqVNKy
+	oNNI2WKw/K5n4zL016+OkIy/40oTUHhm8tYc1plaYp4ssRLXqb2NdzemiWbbDt2OHlx0sw==
+X-Received: by 2002:a17:906:88d:b0:c49:91a9:c7e4 with SMTP id a640c23a62f3a-c513ab0430amr2323916966b.27.1796238236837;
+        Wed, 02 Dec 2026 11:03:56 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aeca720sm1369261966b.53.2026.12.02.11.03.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 11:03:56 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,69 +89,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH 05/10] clk: rockchip: cpu: Allocate rate_table before
+ registering notifier
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Thomas Abraham <thomas.ab@samsung.com>, 
+ Doug Anderson <dianders@chromium.org>, linux-clk@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <20261130145138.GB90630@joneslee-mac.roam.internal>
+References: <20261127192620.3443537-1-lee@kernel.org>
+ <20261127192620.3443537-6-lee@kernel.org>
+ <mv1weFx4Tu6q87HJMrFzKA@sntech.de>
+ <20261130145138.GB90630@joneslee-mac.roam.internal>
+Date: Wed, 02 Dec 2026 20:03:48 +0100
+Message-Id: <179623822878.3767986.14190863098513127419.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=889; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=rbwLqRBFMNU7bcPH6+54Ny9ZEAnfGMh8E4lR+27hYKA=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNkC2VPtgiNfTlbLP5Qp0Cn85k1zrqHAkZcObgZBldv/v
+ Eze/vpvRykLgxgXg6yYIksNd7X4O0mtL7Om69yGmcPKBDKEgYtTACZyhYORYUWm0sEf+uf0Dep7
+ vmrZijPt/9R+lmfK45ux65aksc9WimX4X3DvxEWemTv8J3CdY1Bo/KxTHMe3KexepVVWrcd2r7e
+ /mQA=
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-The high keys in a rmapbt node block are only 4-byte aligned, but
-union xfs_btree_key is 8-byte aligned because of its 64-bit fields.
+On 2026-11-30 14:51:38+00:00, Lee Jones wrote:
+> On Sun, 29 Nov 2026, Heiko Stuebner wrote:
+> 
+> > Am Freitag, 27. November 2026, 20:25:29 Mitteleuropäische Normalzeit schrieb Lee Jones:
+> > 
+> > nothing against this patch, but it's interesting that sashiko did not
+> > notice that rockchip_clk_register_cpuclk_multi_pll() has a similar
+> > pattern?
 
-xchk_rmapbt_check_unwritten_in_keyflags() reads rm_offset through the
-union. The compiler may use an 8-byte load, and on sparc64 each high
-key takes an unaligned access trap:
+Those and the other pre-existing issues can addressed with followups.
+The rockchip changes are the only one that would normally go through a subtree.
 
-  Kernel unaligned access at TPC[105a54d8] xchk_rmapbt_check_unwritten_in_keyflags+0xb8/0x160 [xfs]
+Heiko do you prefer to handle these 2 changes yourself ? it might be best if you
+have other changes for us in this cycle. Otherwise I can pick this up directly.
 
-Mark the union __packed __aligned(4). Every btree key in a block is at
-least 4-byte aligned. The compiler now reads the 64-bit fields with two
-4-byte loads. A plain __packed would force byte loads for every key.
+> 
+> I have 59 clk fixes to work my way through.  Perhaps it's one of those?
 
-Fixes: 38384569a2a8 ("xfs: detect unwritten bit set in rmapbt node block keys")
-Reported-by: Jan Engelhardt <jengelh@inai.de>
-Closes: https://github.com/sparclinux/issues/issues/115
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Cc: stable@vger.kernel.org # v6.4+
-Signed-off-by: Stian Halseth <stian@itx.no>
----
-Tested on sparc64 (T4-1, 7.3.7) with a 3-level rmapbt on a loop image.
-200 rmapbt scrubs went from 23.7M alignment faults to none. Writing a
-file with 20000 extents took the same time as before. With a plain
-__packed it was 17% slower.
+Awesome. Could you please group those by SoC family for submission ?
+It would help with such questions. Thanks
 
-When this reaches xfsprogs through the libxfs sync, it will need an
-__aligned() define, for example next to __packed in include/xfs.h.
-
-v4: mark the union instead of changing scrub (Christoph).
-v3: https://lore.kernel.org/all/20261111103047.604541-1-stian@itx.no/
-v2: https://lore.kernel.org/all/20261110223927.558557-1-stian@itx.no/
-v1: https://lore.kernel.org/all/20261109134853.1659991-1-stian@itx.no/
-
- fs/xfs/libxfs/xfs_btree.h | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/fs/xfs/libxfs/xfs_btree.h b/fs/xfs/libxfs/xfs_btree.h
-index c4337ab24..1fe1137a9 100644
---- a/fs/xfs/libxfs/xfs_btree.h
-+++ b/fs/xfs/libxfs/xfs_btree.h
-@@ -28,6 +28,11 @@ union xfs_btree_ptr {
-  * The in-core btree key.  Overlapping btrees actually store two keys
-  * per pointer, so we reserve enough memory to hold both.  The __*bigkey
-  * items should never be accessed directly.
-+ *
-+ * Keys in a btree block may be only 4-byte aligned.  Without the
-+ * attributes, the 64-bit fields make the union 8-byte aligned.  The
-+ * compiler may then use 8-byte loads, which trap on strict-alignment
-+ * architectures.  __aligned(4) needs __packed to lower the alignment.
-  */
- union xfs_btree_key {
- 	struct xfs_bmbt_key		bmbt;
-@@ -37,7 +42,7 @@ union xfs_btree_key {
- 	struct xfs_rmap_key		rmap;
- 	struct xfs_rmap_key		__rmap_bigkey[2];
- 	struct xfs_refcount_key		refc;
--};
-+} __packed __aligned(4);
- 
- union xfs_btree_rec {
- 	struct xfs_bmbt_rec		bmbt;
 -- 
-2.56.1
+Jerome
 
