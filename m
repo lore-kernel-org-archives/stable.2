@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796175630;
-	b=KjXf0qu3T774X5aMQpO8Y5wqV/8lF7DcAoqW9TWiG5t+WegRr+vQ0fpGakZadhuyrox0
-	 QokMygwKnM2dQqk+oSFVZwPXNe4eSzoUjqb1aGnBmi1Njz3YJEPxzxK/CllX0Yl7ZOi4h
-	 kC6A4RTBaVh939W7GF6vIxF3/XgTjGhOZ4C2pzcITAb1mZoOMHWqL8O3rGnK3tq8Ri9o4
-	 /jr7T9QXww0iV8GKfJYCpcSpf18SeIHToAwYPALPGbHflbh/3TFbodZkMwQIxbgivQNly
-	 rItyZjEGZ3Lvy6LL/a4Rr6Z+C1acUC90hoykbpVld0QoWA+O0GEk+d8ODjTgT4gJcuA==
+	t=1796175635;
+	b=kSxzxpTiVEnA7Fi7ofvMfDPG/GsweLZZc3sIJRIlCc1iy8/mLXHqcYe9PA4yr02Qn01r
+	 J5ndl6g1XdwRspHfbU+VqlOH4kj9oy+8DXn9Q2sdxtLH2lJK1ozqDMa+ny0TZEB9uXMvh
+	 Jatao/3qDg5WwSBHycIgRuBUoJuTByzW0C0Sx2jyoO9v8JI6NGo42qD5difHacBtqMqU3
+	 i2cfaDPCfPe6ShB+iLlcP4EDkbOsaAS1yYTRn3m93gOjae6irL1JCjU+STUL3HlvAel+z
+	 A8FcuFOBUGRL83dYGu+/8GGxIBPHpJhKpRuQ4iyCIEhQ1hvLeaY0YWrqBzLJfubdzNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796175630;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
-	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jq7KbQM2vgWFT8Mi/wCi9pDqMm9OQUo9KvUDLhzG+2E=;
-	b=dKam3dNeEPnePTc6BgAfqiSGqi0ZXWuORvDk4PyvJdenhDVUz9pklZ4/w9i17/prwq70
-	 xIVJNC++R5K7H4Tsd0F/y1sk01xQAUtpZwfn0mcLae01E/2Rbk/2eRZ4sFS545bnN9Qv2
-	 o/9xECw5vhAgHWw5B1Pqpyr0frKgKL3GFmhseun+/3ynfCiWUfsBf/jergooPuNyYQbvV
-	 cENUrm1L2lBiGa09v5sBXc5xsO3ATYT0MXbG3S3hcv0grIXorEdu3yMEJG/oOSjGpje66
-	 kL7eYjPjAri+MZWzGyJHtjjorEh9HziDr20Q2ZD/DLfk/nxqUaGSbdN4jLGHREMTljg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796175635;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kPRupaD33W4qRSQ8sT40Wv46/ED0OIz38gj0qIydZiU=;
+	b=zCDNLLyqst/G+sZYM44p0Mh4szyZ8qRin21f5QpOup0aNKhQF+fV3y0/6iSNp3GXSgMQ
+	 VV3bu4T4y/LioBrkjOX2vw69ksuVp0uQSz05o7XN3qeHvX4iuqk3L0vMz+V67XGWL16rj
+	 lgqFkp46L/6/35S6fBIlvVnQNQMPyzo/uKI8Z/mpgi8RfwFzsJkbG3ZL1NjZx3GRHfrZf
+	 R1O2carrJWOtvzRWpJjwag/Ew7Hds75jn9x9dAQdcjJV4BFP+0gbjt3cPnK8nnr78wnHD
+	 fBSYxq/9+ikJNxuznaO35wOlF1tJQvQZamHHQItlE0m4loA+yLXqYV0rVHU3BF82K7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B0VtID/M";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lhVWQVFn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CC66606A325;
-	Wed,  2 Dec 2026 01:40:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D75606A32A;
+	Wed,  2 Dec 2026 01:40:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0VtID/M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0FF1F00A2B;
-	Wed,  2 Dec 2026 01:40:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lhVWQVFn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7A9B1F00931;
+	Wed,  2 Dec 2026 01:40:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796175629;
-	bh=jq7KbQM2vgWFT8Mi/wCi9pDqMm9OQUo9KvUDLhzG+2E=;
-	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=B0VtID/Mr3atdSHD85QxrIfTc3MzqlzP4Atn5oEUqj02yDr2+2Hcue2zmy1lpu6VB
-	 AqRrJhuzt4fReTmXAGnNoJUADJ/4F6u2QtJtUx56edkVHCKgrEpP50+PaOxf8Hy6AL
-	 +ValCOl8/z82RDV/7Jo7vOA3jaLN8i8N4sMQV3/FywISCc3+NJlpVkffc8iP7FLKfa
-	 yxM7DETYstcPiBH+PkmlIOh2/w2twHIdTnIhtc6gxrIBk6gtPX5dJzxu+9Fz1ym3G9
-	 ijHizgjxBXIJl5aXKk7ohzhqcpooXA7MGTPayCOUCBIBCIiOXkmgK9jYGz1qbpRZ/t
-	 A2AdlwzyHRljw==
-Message-ID: <81d32e17-80f3-4792-8ef8-430d9b62867a@kernel.org>
-Date: Wed, 2 Dec 2026 09:40:27 +0800
+	s=k20260515; t=1796175635;
+	bh=kPRupaD33W4qRSQ8sT40Wv46/ED0OIz38gj0qIydZiU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=lhVWQVFnDG9i5GTNZbnbbsUSszJtY9gbmLau5ZsxZSKk6m8xLpxz81nV6oOIW8m2C
+	 6CV36YG6OiVVCdum0VP8G7YCnrLzQyuH2XEzppjoLSqfpbzHkZCRrSXpbK0ovNMoF8
+	 HRsumac5HDcDtoy0svorYiGPJSzNxRicl8LXFKVk7tsojJRYQOuLKOKXBfEtM557cd
+	 /0wahE4gaGzSy6eTmkvvh4q59Wy+pkD+QXbyIgttPfe06aMew8KV0br/mcqSJxn1FC
+	 dwmL1lqikFACDCWGxG1dwIZ51Nh07EPkw+rE6Hs22RF2MrtZqAWm4f4kxxRqCPlzMm
+	 d6H4RHVy5YufA==
+Message-ID: <2bbaa7c4-0772-4ad1-b09b-b4958e301856@kernel.org>
+Date: Tue, 1 Dec 2026 18:40:34 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,47 +52,69 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, Daeho Jeong <daehojeong@google.com>,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2] f2fs: cover the checkpoint of device aliasing ioctls
- with gc_lock
-To: Daeho Jeong <daeho43@gmail.com>, linux-kernel@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net, kernel-team@android.com
-References: <20261201171944.3919669-1-daeho43@gmail.com>
+Subject: Re: [PATCH net] ipv6: do not wait for a running gc in ip6_dst_gc()
 Content-Language: en-US
-From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261201171944.3919669-1-daeho43@gmail.com>
+To: Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org
+Cc: Ido Schimmel <idosch@nvidia.com>, "David S . Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Chris Mason <mason@kernel.org>,
+ stable@vger.kernel.org
+References: <20261201015652.38202-1-willemb@google.com>
+From: David Ahern <dsahern@kernel.org>
+In-Reply-To: <20261201015652.38202-1-willemb@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/2/26 01:19, Daeho Jeong wrote:
-> From: Daeho Jeong <daehojeong@google.com>
+On 11/30/26 6:55 PM, Willem de Bruijn wrote:
+> From: Chris Mason <mason@kernel.org>
 > 
-> f2fs_ioc_reserve_dev_alias() and f2fs_ioc_release_dev_alias() write the
-> checkpoint at their end after they released gc_lock. All the other
-> callers of f2fs_write_checkpoint() on a mounted filesystem hold gc_lock,
-> so only these two checkpoints can run while another task holds gc_lock.
+> With more than net.ipv6.route.gc_thresh cached routes, CPUs that
+> allocate an IPv6 route while the route garbage collector runs can stall
+> for as many gc runs as there are CPUs waiting, with bottom halves
+> disabled.
 > 
-> f2fs_ioc_reserve_dev_alias() is such a task: it moves the cursegs out of
-> the range of the alias device with gc_lock held, before it takes
-> f2fs_lock_op(). do_checkpoint() copies the positions of the cursegs into
-> the checkpoint first and writes their summaries later. If the checkpoint
-> of another alias ioctl is in progress and a curseg is moved in between,
-> the checkpoint does not match it.
+> While more than net.ipv6.route.gc_thresh cached routes exist,
+> dst_alloc() calls ip6_dst_gc(), which starts a gc run, fib6_run_gc(),
+> unless the last one ended less than gc_min_interval ago. A gc run holds
+> fib6_gc_lock with bottom halves disabled, and sets ip6_rt_last_gc, the
+> time at which the last gc run ended, only at its end. But ip6_dst_gc()
+> tests ip6_rt_last_gc before it takes the lock, so each CPU that passes
+> the test during a gc run spins for the lock and then starts a gc run of
+> its own.
 > 
-> Hold gc_lock for the checkpoint in both ioctls, as the other callers do.
+> Commit 2ac3ac8f86f2 ("ipv6: prevent fib6_run_gc() contention") in v3.11
+> fixed this contention, which it reported as soft lockups on a
+> high-traffic router with many processors, by having ip6_dst_gc() only
+> try the lock unless the number of entries exceeded max_size. Commit
+> 14956643550f ("ipv6: slight optimization in ip6_dst_gc") in v3.16 made
+> ip6_dst_gc() wait for the lock again in all cases, on the premise that
+> the number of entries always exceeds max_size at that point. That does
+> not hold once gc_min_interval has passed since the last gc run.
 > 
-> Test: two alias files, with a debug patch which makes do_checkpoint()
-> of the release ioctl sleep after it copied the curseg positions. A
-> reserve ioctl on the other alias file moved the warm data curseg during
-> that sleep, and the checkpoint recorded the segment the curseg had left.
-> With this patch, the reserve ioctl waits for the checkpoint and moves
-> the curseg after it.
+> The fix used here is to give ip6_dst_gc() a variant of fib6_run_gc(),
+> fib6_try_run_gc(), which returns at once if another CPU holds
+> fib6_gc_lock, and repeats the test of ip6_rt_last_gc under the lock.
 > 
-> Fixes: eae3faf210bd ("f2fs: support dynamic reserve/release for device aliasing")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Chao Yu <chao@kernel.org>
-> Signed-off-by: Daeho Jeong <daehojeong@google.com>
-Reviewed-by: Chao Yu <chao@kernel.org>
+> Found and fixed with an LLM; reproduced on an unmodified kernel with an
+> LLM-generated reproducer in a 16-CPU KVM guest. Verified with the
+> reproducer and IPv6 route selftests (fib_tests.sh, fib_nexthops.sh).
+> 
+> Fixes: 14956643550f ("ipv6: slight optimization in ip6_dst_gc")
+> Cc: <stable@vger.kernel.org> # 6.18.x: 12eddc685744: ipv6: annotate data-races around sysctl.ip6_rt_gc_interval
+> Cc: <stable@vger.kernel.org> # 6.18.x
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> [willemb: add lockdep_assert_held() and WRITE_ONCE() on ip6_rt_last_gc,
+>  expand commit message]
+> Signed-off-by: Willem de Bruijn <willemb@google.com>
+> ---
+>  include/net/ip6_fib.h |  1 +
+>  net/ipv6/ip6_fib.c    | 44 +++++++++++++++++++++++++++++++++++--------
+>  net/ipv6/route.c      |  4 +++-
+>  3 files changed, 40 insertions(+), 9 deletions(-)
+> 
 
-Thanks,
+Reviewed-by: David Ahern <dsahern@kernel.org>
+
+Local sashiko instance back by gpt-6.1-sol found no issues.
+
