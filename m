@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221254;
-	b=3ycRg/zS8rgWqRDSi6e4j/kk1/UMvy9qrirqGHaVYQnDpzc/lx6lm38i9bcs/XX/Pxcv
-	 simR3IJLcJvUSPwqp2S59PxAmLWkf76gZ88iQnCDlFln2DYxNMMZ5pKkOlZ53ELZa2q8U
-	 KHw8JZd58DH0jDl9dL0khAWwuXPIEdC8TgDbmR0aKQ5rZvSlAqJgJt7lHQG2QOnhPT8+6
-	 75ldkMfZEgzXgRcfudjot0ZetgthwxNtDOSOsbzckKLxdIIfRi4DrBP6xJgm0GDrea7rH
-	 /iIwwJCJ5qLxo5OXzUOq6+sOn04/tsYL/quf2GzuDiqfiNcashH60+SG3IUXzjuACZQ==
+	t=1796221257;
+	b=rHds3wf+qU4WWOALR+3fbBs6cXmC/uS2LuiJghRSHu9oclFEVZC5y2NF3tuiF3UPIbkL
+	 /PdxkpFzoSo70lb8AT8A1wpS/RaFvdAyXyd9gpHpc1jk6nt/AXvF7zZNiKZpruhesvPuf
+	 Rk0SGdzl5T/RHk+6X6oxhl6hQG8yksNXxQ3WlKLWVUemWYt+wesSBvFtat3qXmlAw8fSR
+	 Bzq3VOrp/FpimwWU1r2qYW8YAwwfoBFOM+zQjoNdqdynRzIsSpZis++n9dor6NlY3zNpe
+	 yI0pyTJNq4c0mcI6YCmxxZ4kho9JWq0e1/FqR3C7/ODZwhkcAT5m4+9fzceuIWj8uFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221257;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=la45hwHPzqjr3WF7dWEXK4RJ99HhGn4hV55CD1vjApo=;
-	b=dgcDlhrpNBf6oQVtg06EiobVb/190GES6dVELU1XuoEKROGN0ySlAeCdonwf4p8VwExF
-	 /tohF8BxzW8SS6hQ1+ZjXGlZQG3HPs/jErgHSWQPl4n1EyXSTrKHLVu2fm1sIFRuRNMHd
-	 aba2LE+A/UFOM68xWJlFwizGdVFNxulM+FRpegZ7ALNge8HX0kUpuPFgGSBxdPmANxkEp
-	 AjZXg2d+um9S1v5kPEaxiLnAKMdEal5AMLoryTrLyO0CqseI1l51HpQkaBc4wz/emNBi5
-	 /kVe+e3s+QY61dacLAVSXG+OslsopLkCC73SNbpBLgAY5wbL+B2ocwPmjFan/vOxjdw==
+	bh=Gpw7cTHU9pzhAs+oNhrhpLKFPrRDv995sT4g+i7T7Gw=;
+	b=JqdVjo47Avaz9QNz/R13sJquOI9jLtV9BO0FbYMu0Znt+z4IKre/XYxLCixvXcdVLdof
+	 aVT/gwkEQxwStO1jvTmTtMOVSefxPdjLD0RBnn7viRx7McU0JR2/+KqILx5QW7UjFp3fH
+	 VVreaKyM1ZObzDb9drs7RxmZhhwX9bNSKINuZq2zJoZdg4WIFqbXVtSDOMNCX2cdLAdBS
+	 G1ozaQE/1UaZ/5mnv85QCU/HbUdcY4db/vKirYqdkMlNe26/luxZHfzlZPlUf1GYS8uxw
+	 vmXLVMeXTkpYi4YWRoe1f1rUEMDmHLDBOdWoqQDP3pyMbgv1jo5KV+Zia7BHYqcVA6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NzVLlqZ+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bzn73G2o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 732B1606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:20:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A665606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:20:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NzVLlqZ+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A040D1F00927;
-	Wed,  2 Dec 2026 14:20:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bzn73G2o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0F6C1F00924;
+	Wed,  2 Dec 2026 14:20:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221254;
-	bh=la45hwHPzqjr3WF7dWEXK4RJ99HhGn4hV55CD1vjApo=;
+	s=korg; t=1796221257;
+	bh=Gpw7cTHU9pzhAs+oNhrhpLKFPrRDv995sT4g+i7T7Gw=;
 	h=Subject:To:Cc:From:Date;
-	b=NzVLlqZ+vs16Ru4U8d1aq6AJt/utAoOxclEZ0j6CK2/SbLSHLmspjmDxNod/JioXR
-	 UJ6QMh8Urm/YrKKjdN1dtPiPq6vxt6bJsqx/Lo7DPeGqGMmmfK62/GPBjMHZm5lFAT
-	 su55OEmWoYbqRtY6seHglVyFbimLSWxuGkiFUg2U=
-Subject: FAILED: patch "[PATCH] mm/vma: undo userfaultfd unmap preparation when unmapping" failed to apply to 6.12-stable tree
+	b=bzn73G2oaQA6PhPWJMjez10pnfMUuySmnl/DdyrkeGZWMHM0Eq469/xUxV8bRHIC5
+	 QKataW595EuKvmzS4qx4aYiLXMT5KqMDwMmLDpEpitlpBeCbVxOdtQku3ttthgm/zw
+	 wxujTPK582cVy/mWNDg06GcwrGVhNebBM7ygEXeA=
+Subject: FAILED: patch "[PATCH] mm/vma: undo userfaultfd unmap preparation when unmapping" failed to apply to 6.6-stable tree
 To: rppt@kernel.org,NoahWeinberger2003@proton.me,akpm@linux-foundation.org,david@kernel.org,jannh@google.com,liam@infradead.org,ljs@kernel.org,peterx@redhat.com,pfalcato@suse.de,stable@vger.kernel.org,tz2294@columbia.edu,vbabka@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:36:46 +0100
-Message-ID: <2026120246-headed-thirsty-da7d@gregkh>
+Date: Wed, 02 Dec 2026 14:36:47 +0100
+Message-ID: <2026120247-utility-counting-b91d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x f987d9f38a46216d45326b7a61c619c574b45837
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120246-headed-thirsty-da7d@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120247-utility-counting-b91d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
