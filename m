@@ -1,96 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225527;
-	b=QpC8e7an5i7jS+5q2uPdga2ZSkhliaI9vwRq/a+8fMZlYwfgymNDVkBPjGXfepx05i1i
-	 PTCcgkGUkPN5rkwrftqk6VZB8OcUuvFcT1juEQ0aIijPU0hrI+yRSE08HX9oe7VAOBJvV
-	 ullxB8GCdbuHDZna79Q2PR6l8QSWp3Rus8Ug4kgw9Noynhw2IGp/q+Q0QLXMQerQreZLD
-	 tTlPcjscPylUz0Gx3wYJUQaz3KC8cSlSLJhtvFnw9mfh0RubUFiPSHnXJLNxiMA75oDl8
-	 1aUyOMBj+2h/vBdIu3v5TtOdmGdSLqBWZxsRQM0Q/ayNwA9yeknkj4j1kvFEZSwsHAw==
+	t=1796225536;
+	b=xgRTsqubQGhzsKPm4iJnWdMVvjIduaG4ecD5Loyy6dp5c1//KRgSaLM4qmY+qAwqW/ND
+	 jk+DTJKaMqZLow8KP2hH2WJchtTGjYrarYqWk6vJlo0MaXqfFkPJxrxEjI75xX1SR87Ej
+	 DJDJzxqKDe7UMieehGNjlfZOIsxcojyTnvgVsAKHfPg2L4wmyhasTeOjCt2+0VM7T7fXM
+	 D2fm+BGpQBNYU7wacc0awwKgY3nN4lHduoDXUJi2l05+cv28hBQkrrhHlGEJSce1cqNRy
+	 Yxp4/sJ3dlz7dGBMcAKobYjQ3YSLA/CScy4ICPCWffMAgN2S2D4Z/MtYJWwt03a8cmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225527;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wLlOt5BqAudSBvCLwms4UVeNEtVGtQJzGXsy/KkAsNQ=;
-	b=xAxXPo0fHBlV6Gp2E5dYdJPYjbR1d2h/C7LQGohk6mrV+UMTSY3qn2UYmB8bGOcrDsV/
-	 cF7I8/hzfbSnwVMAwW9s/1SkbhGI8DyuUyWa6u0AQYq4Ol26V7RRWZGOHD1HxJM/L3/Lt
-	 cKlr4bYipFjYyXVxh6L9NXrJdoPpdSb0NSo9+3j8qOm7HMyIHNnGZ9YwA29a53YLvCZHF
-	 Yh03kTX0g7b2U+xBwmturywwaH2ME7ct47otP0rSR3BtLNbdUQy5nkSGGpfTba9vjr5EU
-	 nrJc8kObc8m17IPOYTu8FDQu3i+ZPdKb1s42XIESQW3ITNnTH73XCwZMT32ty4uwBQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225536;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Lks1J8a3N2apKgV2pD74oFWmp9oajRaxH9CdTODFF7Y=;
+	b=lVvYX0XrNi4/t/G70h/XoBhLphD2lpxDrisdHMZ8rCgqO5OP8elC2A62TTAsdM1Y1ZX7
+	 g9Pc/V2eD2Hsvm9+MJO2cLlbXH46EaD8hnZZZkhp712MUhfWMQmT0O+DnSyE3DSxAysDX
+	 wNk2ufFTzIUP1iStOeE1yHQe2BjdIFa5p1aaAL+w/C8d+ViA2YYDBDnSMfWKcQpLOq/jc
+	 r48ZD6PdFrReN1UvIlF35RLbtIk5cVrl/NMPgyb0hiExbHJ08I8zPiQzqnw2xVnsseAgT
+	 RQ/ooInb1fh6MGWQ95GVn3iZGjp/ihDw1hmvY1fiVlJ4Ae/vk2i1KxRn9zSw4IpaxyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="g+dp/QUl";
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i42nNJtd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3CCA606A325
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3CCA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE348606A31A;
+	Wed,  2 Dec 2026 15:32:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g+dp/QUl
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3866a784546so18317134eec.0
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 07:32:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796225525; x=1796830325; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wLlOt5BqAudSBvCLwms4UVeNEtVGtQJzGXsy/KkAsNQ=;
-        b=g+dp/QUlXYqCGFGm6gPKQ4nVC9oTMYuwIin2lcvQF4EsnyahCHCfXEXsE0Rmx5NiQg
-         AY/sMcBjStf6G6N40rHDfRx4PGY6z0IB/OQRBDYLYg5hG6Uk2wnuY2SpbsOG6/Shz4je
-         vprBUF4J02+LCe4SUb4vTGTfYitbqZedNbhRVsB/4qSdzcBgIR5zKDPqD+eXH6t2FkcH
-         s0kkFIdUK90NvgF5Tn0Oco/nFRKga02KxwPY45KRTzcjlehd9zaPlzLhWcRNtOQFkd6G
-         nDerg6cSpYT9VMDm1kdpH7LUjb77kKP+N06vBXI1JEpOK1q85PwxSyuqHCW2p5PshD2A
-         YzSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796225525; x=1796830325;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wLlOt5BqAudSBvCLwms4UVeNEtVGtQJzGXsy/KkAsNQ=;
-        b=oqie+ieKqthcBzJKtys5w/gYqwJeuab0/jbWBOiBnK3KATrEXi9krHV3jUojJqltzF
-         3y95scWZfoxBnlq4jn/HmB/gKGE/q91Z2uYry9v0Zj5GNwo6nrczb5wI3zGEj9+Fwl7W
-         isusTQmdjmWWEWWif66kr/Wcaz7efg3h9Tgud8XujG3NIpMHaa6Zfe3+Obiq3UeeBie/
-         xKf6SCeKUuEt19T0etwTJInX7nUM75+M28VIIwc1TWBHmQEmTxOSZSqs6Dd7Xl70paSj
-         s+RLNIxWL4W4rJn8ycjlxZTwMIQOxZtUu3eAyKuvjtWwpWpyNGjohqFzl/7fPqscBGpK
-         R14g==
-X-Forwarded-Encrypted: i=1; AL+hErE8fIZE6mY9Fe/hk5Vb28ni8lIQAVfT2vTaS4YmBLns64idFpUkMVipEqLzLwatvMaBwuiTcnk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8EpTc5iHg2T+SEynY6fVcEt70xUAebs5Ty73AoFvbtgwNlszwc
-	1veNydls8uKmQ3H9SLUCxZH2E8z3+XKSHyeF3XRjZw88le+eF+d8AqwU
-X-Gm-Gg: AZFdTZeplDnJOXTNqb89r9YYYza6WuLTWP9RsGnIxgsCeZRU/SFRWWLwzYvJVtoJh/X
-	nfOmL6yl8MkMLHlnf/7gTNvTqxRzYRaPkRXOGQqfM6BAILmSKDNfG5C2P9N92q+GLUVdlVK3RXX
-	gQONTWQKXJjYu+FZMlU2VLRGC8cUiL1TGW6wfElzbWsa/SRK+qmt35vn0VJKP7+BSO1gIHnkX9G
-	qpFxhczlzcLJ2PPeS+amTU03EWo+PbdnlC9Sw+I7yQafaCwahNuNESz9byuCorVNJuHyrwfbWOC
-	rCKvx3GgoH39+8AsmP4nC5sgzn1/EoiGwrhEBFbJNUw62hQxBZffBmY+t0i4yx4xng0OWgtFE8c
-	8HnY1UaR+ieytRleCv7MeRHDMnM4U5dLXQVOIYEBoTZ7DmQDhHELX0uvawHcEbUnLn90dEE5sUL
-	WoxIwZ+B3GsMNiQfpD8hP2DbGwtVkLssgZMbU9bmhe0jyZ41QBWeyUZKn+rmAAtIm8g6KnuXFfc
-	UV4NQShVe4BuOGvtZrkn6cH+UWrWnI8YvdUTqLPUcTxKpjOj4Iz1Uv/CqoCEYt7pjMlN7DEc/4l
-	aObQAcpIqm14K4+suOKd4oOdEtCKiMz0jL9ckqntZSkYDdKlplADk54FMmmhb2U6QGTf9pFMglr
-	gbmHR/yEa3ljiig==
-X-Received: by 2002:a05:693c:60d4:b0:369:fe81:a575 with SMTP id 5a478bee46e88-3857111f203mr49152198eec.35.1796225524324;
-        Wed, 02 Dec 2026 07:32:04 -0800 (PST)
-Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([124.197.199.8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm106507398eec.8.2026.12.02.07.32.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:32:03 -0800 (PST)
-From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-To: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>,
-	Jai Luthra <jai.luthra+renesas@ideasonboard.com>,
-	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: rppx1: Validate and process a copy of the parameters buffer
-Date: Thu,  3 Dec 2026 00:31:37 +0900
-Message-Id: <20261202153137.701735-1-hyeonjunhong330@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i42nNJtd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18AC91F00896;
+	Wed,  2 Dec 2026 15:32:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796225536;
+	bh=Lks1J8a3N2apKgV2pD74oFWmp9oajRaxH9CdTODFF7Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=i42nNJtd+y4AUd2y3ZmgZ++C6ddhYXcwfvS2ryiqBFbPGe6DfFaQHxmC3J6A6z2Nq
+	 Z5pfpzXho56HVWB/fOIEMlJmQjsHUKVl8a3vb89Uhv2MPPvC6KwGwk1QM55ER7unuQ
+	 CRoxK0fKrzCoSvqVxxaQUrEg5JwJwfrOw8YGMUkYK2pIS9KrwEXH9dB9IfuFj9wOTw
+	 rY4o1I9Q1dg0leYW3L4Bwjvglmp3YaV8bYJgKDgwQOVMSOZzhODjMyTYcugBgx6Z2f
+	 hXCNeft+NT8cI5sr2uM/AIc1eVdLh6XFGlv4lWcq+aZ1nGNFOluhYjQZDRRJXQOMZO
+	 0h8z5ztkfSUzQ==
+From: Simon Horman <horms@kernel.org>
+To: xuyuqiabc@gmail.com
+Cc: Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	oe-linux-nfc@lists.linux.dev,
+	david@ixit.cz,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	stable@vger.kernel.org,
+	vega@nebusec.ai,
+	weir@nebusec.ai,
+	xuyq21@lenovo.com,
+	mgreer@animalcreek.com,
+	u.kleine-koenig@baylibre.com,
+	ian.ray@gehealthcare.com,
+	dmitry.torokhov@gmail.com,
+	thierry.escande@linux.intel.com,
+	sameo@linux.intel.com
+Subject: Re: [PATCH net v3 1/1] nfc: digital: fix use-after-free in unregister
+Date: Wed,  2 Dec 2026 15:31:36 +0000
+Message-ID: <20261202153135.109610-2-horms@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261121181620.57904-1-xuyuqiabc@gmail.com>
+References: <20261121181620.57904-1-xuyuqiabc@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,121 +76,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rppx1_params() validates the parameters buffer in place and then walks
-it again to process the blocks. The buffer comes from a vb2 queue that
-supports VB2_MMAP and VB2_DMABUF, so userspace can keep a mapping and
-modify the content while the driver is using it.
-
-Everything that was validated can therefore change before it is used.
-The loop in rppx1_params() reads data_size again on each iteration and
-advances by a header.size that it reads again, so a larger data_size
-makes the driver read past the end of the buffer, and a header.size of
-0 in a block that is not handled keeps the loop from advancing.
-v4l2_isp_params_validate_buffer() itself reads data_size more than once.
-
-The other users of the v4l2-isp helpers, rkisp1, mali-c55 and c3-isp,
-copy the buffer first and only use the copy. Do the same here.
-
-Fixes: b562e72bdb98 ("media: rppx1: Add framework to support Dreamchip RPPX1 ISP")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+This is an AI-generated review of your patch. The human sending this
+email says "This review does seem to be a legitimate concern, I'd
+suggest dropping the duplicate call to cancel_delayed_work() in
+trf7970a_abort_cmd()"
+Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261121181620.57904-1-xuyuqiabc@gmail.com?part=1
 ---
-How this was found and tested:
+nfc: digital: fix use-after-free in unregister
 
-- Found by comparing the callers of the v4l2-isp helpers, with the help
-  of an LLM (Claude). Same review pass as
-  https://lore.kernel.org/all/20261202151718.694973-1-hyeonjunhong330@gmail.com/
-  but independent of that series.
-- I do not have R-Car hardware. Tested only in a userspace model that
-  compiles the unmodified function bodies of rppx1_params() and the
-  v4l2-isp validation helpers with AddressSanitizer, while a second
-  thread flips data_size in the shared buffer.
-  Before: heap-buffer-overflow READ of size 2 right after the buffer,
-  in v4l2_isp_params_validate_buffer(), within the first second. I
-  could only reproduce it at -O0; at -O1 the compiler merges the reads.
-  I have not checked how many reads the arm64 kernel build ends up
-  with.
-  After: 400 million iterations without a report.
-- Compile tested for arm64 with W=1.
-- Not tested on hardware.
+This patch makes nfc_digital_unregister_device() abort the in-flight
+driver command and drain the completion works before it frees the queued
+commands. It also stops new commands from being queued or submitted once
+the device is shutting down. The port100, nfcsim, st95hf and trf7970a
+drivers are updated so that no completion callback can run after abort or
+removal.
 
-This conflicts with "[PATCH 0/7] Introduce v4l2-isp reset buffers",
-which changes the same function. I can rebase on top of it if that
-series goes in first.
+> diff --git a/drivers/nfc/trf7970a.c b/drivers/nfc/trf7970a.c
+> index 001748d91ec1c..bf3567c146fff 100644
+> --- a/drivers/nfc/trf7970a.c
+> +++ b/drivers/nfc/trf7970a.c
+> @@ -652,6 +652,12 @@ static void trf7970a_send_upstream(struct trf7970a *trf)
+>  	dev_kfree_skb_any(trf->tx_skb);
+>  	trf->tx_skb = NULL;
+>  
+> +	/*
+> +	 * A timeout handler may already be running and waiting for trf->lock.
+> +	 * It must not deliver another completion after this one.
+> +	 */
+> +	trf->ignore_timeout = true;
+> +
 
-The copy is allocated per call to keep the fix local to rppx1_params().
-The other drivers allocate it once in buf_init; that would need a
-change in how rcar-isp and rppx1 share the buffer, which I can do in a
-follow-up if preferred.
+[Severity: High]
+This is a pre-existing issue, but with this change, can
+trf7970a_issue_eof() leave the driver stuck with a stale cb_arg when
+trf7970a_cmd() fails?
 
- .../platform/dreamchip/rppx1/rpp_params.c     | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+trf7970a_issue_eof() does not return after it completes the command on an
+error:
 
-diff --git a/drivers/media/platform/dreamchip/rppx1/rpp_params.c b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
-index 44b0c2e673b7..241b92366a9d 100644
---- a/drivers/media/platform/dreamchip/rppx1/rpp_params.c
-+++ b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
-@@ -5,6 +5,8 @@
-  * Copyright (C) 2026 Ragnatech AB
-  */
- 
-+#include <linux/slab.h>
-+
- #include <media/v4l2-isp.h>
- #include <media/videobuf2-v4l2.h>
- 
-@@ -49,13 +51,20 @@ int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
- 	if (ret)
- 		return ret;
- 
--	cfg = vb2_plane_vaddr(&vbuf->vb2_buf, 0);
-+	/*
-+	 * The buffer is shared with userspace, which can modify its content
-+	 * at any time. Validate and process a copy.
-+	 */
-+	cfg = kmemdup(vb2_plane_vaddr(&vbuf->vb2_buf, 0),
-+		      vb2_get_plane_payload(vb, 0), GFP_KERNEL);
-+	if (!cfg)
-+		return -ENOMEM;
- 
- 	ret = v4l2_isp_params_validate_buffer(rpp->dev, vb, cfg,
- 					      rppx1_ext_params_blocks_info,
- 					      ARRAY_SIZE(rppx1_ext_params_blocks_info));
- 	if (ret)
--		return ret;
-+		goto out_free;
- 
- 	/* Walk the list of parameter blocks and process them. */
- 	block_offset = 0;
-@@ -63,7 +72,6 @@ int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
- 		const union rppx1_params_block *block =
- 			(const union rppx1_params_block *)&cfg->data[block_offset];
- 		struct rpp_module *module;
--		int ret;
- 
- 		block_offset += block->header.size;
- 
-@@ -107,13 +115,16 @@ int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
- 			dev_err(rpp->dev,
- 				"Error processing RPPX1 block type: 0x%04x\n",
- 				block->header.type);
--			return ret;
-+			goto out_free;
- 		}
- 	}
- 
- 	/* Trigger update of shadowed registers after frame is done. */
- 	write(priv, RPPX1_RPP_HDR_UPD_REG, RPPX1_RPP_HDR_UPD_REGS_GEN_CFG_UPD);
- 
--	return 0;
-+out_free:
-+	kfree(cfg);
-+
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(rppx1_params);
+drivers/nfc/trf7970a.c:trf7970a_issue_eof() {
+	ret = trf7970a_cmd(trf, TRF7970A_CMD_FIFO_RESET);
+	if (ret)
+		trf7970a_send_err_upstream(trf, ret);
 
-base-commit: 62dfd7c0e599b6f02392b117ee77a070796ad765
+	ret = trf7970a_cmd(trf, TRF7970A_CMD_EOF);
+	if (ret)
+		trf7970a_send_err_upstream(trf, ret);
+
+	trf->state = TRF7970A_ST_WAIT_FOR_RX_DATA;
+	...
+	schedule_delayed_work(&trf->timeout_work,
+			      msecs_to_jiffies(trf->timeout));
+}
+
+The first trf7970a_send_err_upstream() calls trf->cb(), which is
+digital_send_cmd_complete(). That queues cmd_complete_work, which frees
+the digital_cmd.
+
+If the EOF command fails as well, the second call passes the same cb_arg
+again. digital_send_cmd_complete() can then write cmd->resp into a freed
+digital_cmd and queue cmd_complete_work again.
+
+In both cases the state goes back to TRF7970A_ST_WAIT_FOR_RX_DATA and a
+new timeout is armed for a command that has already completed.
+trf->cb_arg is never cleared.
+
+Before this patch, the re-armed timeout delivered that stale completion.
+With the unconditional ignore_timeout = true above,
+trf7970a_timeout_work_handler() now only clears the flag:
+
+	if (trf->ignore_timeout)
+		trf->ignore_timeout = false;
+
+The device then stays in WAIT_FOR_RX_DATA. trf7970a_send_cmd() and
+_trf7970a_tg_listen() reject every new command with -EIO ("Bogus state"),
+so cb_arg is never refreshed.
+
+What happens on the next event in that state? An SRX IRQ would reach
+skb_tailroom(skb) in trf7970a_drain_fifo() with trf->rx_skb == NULL. An
+error IRQ, or trf7970a_shutdown() on suspend or remove, would call
+trf->cb() through trf7970a_send_err_upstream(trf, -ECANCELED) with the
+freed digital_cmd as cb_arg.
+
+Should trf7970a_issue_eof() return after each trf7970a_send_err_upstream()
+call?
+
+[ ... ]
+
+> @@ -1903,7 +1909,9 @@ static void trf7970a_abort_cmd(struct nfc_digital_dev *ddev)
+>  		trf->aborting = true;
+>  		break;
+>  	case TRF7970A_ST_LISTENING:
+> -		trf->ignore_timeout = !cancel_delayed_work(&trf->timeout_work);
+> +	case TRF7970A_ST_LISTENING_MD:
+> +		if (!cancel_delayed_work(&trf->timeout_work))
+> +			trf->ignore_timeout = true;
+>  		trf7970a_send_err_upstream(trf, -ECANCELED);
+
+[Severity: Low]
+The commit message says:
+
+    Preserve an ignore_timeout already set by the IRQ path, and cancel the
+    timeout work synchronously after shutdown and before unregister
+
+Does this conditional store change anything?
+trf7970a_send_err_upstream() calls cancel_delayed_work() again and then
+calls trf7970a_send_upstream(). That function now sets
+trf->ignore_timeout = true unconditionally.
+
+So ignore_timeout ends up true whichever branch is taken here. The same
+is true of the new LISTENING_MD hunk in trf7970a_shutdown().
+
+The store that actually stops a running timeout handler from completing
+the command a second time is the one added to trf7970a_send_upstream().
+
+This is tagged for stable. Could the commit message say that the abort and
+shutdown hunks depend on the trf7970a_send_upstream() change, so a
+backport does not take one without the other? Alternatively, could the
+redundant cancel_delayed_work() and conditional store be dropped?
 -- 
-2.34.1
-
+pw-bot: changes-requested
