@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247372;
-	b=PqPsF1VnenEMPwD0BrBTo3r07gNfVTPn0B0SnrLyRw13YrZ1LRsm9Qsys3dVR6yReF3S
-	 5OOlIP9ffemH2wxd9uaWaxVKRQWla8cWJla7CACSSMRoCJqV3YIZia7x2IyA1Q+LvpNjA
-	 UnXaQRnFaMGhYXdKXvKfLRP84cq/siW+I9Bl3JPhhwaea9k/6FOp86USKzG8qcsjjHE1j
-	 gqsBdKA/h33WP7wfxI7lAFC+UqMbqTB/nrNCSzOVrF0WTpXy9kRi9ijqAVWzp8u0wFQlc
-	 BDxJArpOQjZtogRJnr7Q5nDkcYSa4D/hP11qji4N00YTZhczBgmsLfkd6i2ZoWw6fCw==
+	t=1796247579;
+	b=vbQglB+nT8IWlKQRszmhJFoeusfzDSZY/2Z2MVuZmrQ0u7ID+mBYqlZKAlb9C4gE3ztP
+	 igM0eMcHGRAV13xbvc4K4zKLcNc/+4LqeaZfWmnwZ7SW2RJBB2AeKoRGX9yOduQjavHnF
+	 WvzFRpvav9jw7Qj5p2TLpl7VTH8/vhyHEXmc1O3QIWJghBE5NYF5enr1xWCad38/55ZpW
+	 3RDlE3xWXbyiNCZTm3rRkeCCqPEzS8+mjOcB5p8lZWjuD4wWCd8uJr4KfhmieIior0PM/
+	 hhOIn3bu7ROcKfOuPOwkcYII57xIQrf6SAY3bbr6NdzIci7++9+xGnmj+wCjeXOFcdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247579;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=v+D+u4MXvT2WWvJML329LqVMjo4stuEeASFrpIk+Txo=;
-	b=A84g642W+IUysCP06uIXVZ8L2jfQzl4n9zR9wGXLVWaoyFrTYI9ihAfwT2UNJ2hHlM3G
-	 3KIbuiVRyx7Uq3M2M+M3txNKTr6sJbe6pDvqxsNpxQxpXu8MYTykODJbD4tQyb/Ub2KK+
-	 MvvFgucrcKkl6jXjDOuYSzLbjD5+0jAKUnstel0uOOneqITIthWAYi6/H29teAU+3Zs+K
-	 qJOJpbrDytTHilT0R1vyL/e2UupVALK/5qVQCp4LC2DHdxkiv2hf4qKA/Xfmq/3/7naTH
-	 SH5RTKWdP/u1aKaJ0Mn1uQeR99QAa9NbD2Bnce5xjP/u/8KQq5HaWcUfsB5gQnL267w==
+	bh=2BY1TWsIGKzoM4c0vKLyB1/98C0BXpzI/GFynGflMq0=;
+	b=N7PPqfFDx/yfwGTtqVUMLr/UKCUnA5UdZmSAt+FCdInGXoNBhBOUyZ/BWnjNV85bdhzo
+	 dNjGQT3WJ0m6kwZalR8XSba/mHcWda0th22giyYabfwQcWAqACGKBDrPjVsMGZmY9YLkN
+	 HSgxg/0WqMs1Bn/mRhuXxz4KcsxboNd2jyE6as3m2eUZKvc3sazO5fKFFp9ntBd46ch5X
+	 GGjdZFcZg4mOuLGPwUYpRDUIGxMszNBJ9tNFVTvN8lUOSqWbJn2VI52tv11un4Sxarb2n
+	 tnTbR9G+YPHdUiseDMSGRsnhIk7PJEq3+IE53BYyhq00d7cSL8636M+GvLVjqutMZ6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcXGpYgb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGy84Qpr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C43606A322;
-	Wed,  2 Dec 2026 21:36:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F9D606A322;
+	Wed,  2 Dec 2026 21:39:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jcXGpYgb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 166901F00927;
-	Wed,  2 Dec 2026 21:36:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGy84Qpr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3124C1F000C1;
+	Wed,  2 Dec 2026 21:39:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796247371;
-	bh=v+D+u4MXvT2WWvJML329LqVMjo4stuEeASFrpIk+Txo=;
+	s=k20260515; t=1796247578;
+	bh=2BY1TWsIGKzoM4c0vKLyB1/98C0BXpzI/GFynGflMq0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jcXGpYgbCKm/ufeagx41DMWzbX87dlqDi6jAPoy1udQIlrti1u8q8/+bROOHm249g
-	 W49WXLdtrM5Kx29e8mV2X06eFwfVH/pDgEDNafBWD3qA+MbVURwfeLr89B4w66LpSa
-	 wK+ZdOOd3iJ1cyEAT7/CJjnFnaC73FIvfuhUT6F8d8PWoAgPsIetJo6uvnvJYVDjDb
-	 o5EMQpG6B/bb2GQ8K33ClwEkRdLkNvhjDOLfLcG1guIvG9AQniDPrZ/+7d3QXDdZWc
-	 Cu0Jin4pLNVOeQxchAaEhJKZzR1Ai/k8wuTQE4CNjNe7Ru7dn40X2MX8wJpJW9jnXz
-	 toavkxyzXO8wA==
-Message-ID: <e22f00be-8914-4b42-8377-07bba44a5fd5@kernel.org>
-Date: Wed, 2 Dec 2026 22:35:59 +0100
+	b=XGy84QprYiTPy4IOLnacVkysOvm9RvCqFiFL5KwxKtm8b4z+0/Ot9GPlCCob158Vs
+	 +KAAjSzCPSKl+dzbAh0xP2PhFIWetZiB7wsoI6rTWgfsih9BRdxUu/BnxpcZUA9ixd
+	 m5zYntbRyVWSzKEGzYx1ZBiL3l7FPcH4cRsFiUoUIdBQOVD8X4wDzkGkwzTFXTmoTZ
+	 HVKQAJV0tg1fHCqB2B1IlWggZpcx59KN6a9Aiosk/4ZE1mFbS3PxzhNAGQsjWZKTpw
+	 N6I8RvZ96VhT/wZHW35zZvgrHyjDzf+H4BYrlWbFhkST4wAFQ8Gm71l5X01ogyn1GX
+	 5m26QSsM2bVzg==
+Message-ID: <b03c9034-cfd7-4b5e-b680-1ee37ff0a52c@kernel.org>
+Date: Wed, 2 Dec 2026 22:39:15 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,35 +52,57 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] mm/vmscan: unlock unmapped folios only after the
- deferred TLB flush
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, "Borislav Petkov (AMD)" <bp@alien8.de>,
- =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
- Zhang Peng <zippermonkey@icloud.com>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Andrew Morton <akpm@linux-foundation.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>,
- Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>,
- Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
- Youngjun Park <youngjun.park@lge.com>, Mel Gorman <mgorman@suse.de>,
- Sasha Levin <sasha.levin@oracle.com>, Ingo Molnar <mingo@kernel.org>,
- Peter Xu <peterx@redhat.com>, Hugh Dickins <hughd@google.com>,
- Axel Rasmussen <axelrasmussen@google.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>,
- Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+Subject: Re: [PATCH 08/32] mm/khugepaged: flush file after unlocking folios in
+ collapse_file()
+To: "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: Hugh Dickins <hughd@google.com>,
  Baolin Wang <baolin.wang@linux.alibaba.com>,
- Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
- <20261201-file_folio_flush-v2-2-994d587aec8e@kernel.org>
- <axB7IBBaEEbsMrgl@gremlin>
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>,
+ stable@vger.kernel.org
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-8-f66094116801@kernel.org>
+ <179624712584.2841792.3669492131184045443.b4-reply@b4>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -127,195 +149,43 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <axB7IBBaEEbsMrgl@gremlin>
+In-Reply-To: <179624712584.2841792.3669492131184045443.b4-reply@b4>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-[...]
-
->>  (1) Cleanly separate the stages of shrink_folio_list() (see the TODO).
+On 12/2/26 22:32, Gregory Price (Meta) wrote:
+> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
+>> From: Chris Mason <mason@kernel.org>
 >>
->>  (2) Avoid unlocking and locking folios again that do not require a TLB
->>      flush. But only if it's worth it and doesn't make the code too
->>      ugly.
+>> collapse_file() calls filemap_flush() when it encounters a dirty folio in
+>> a file that is not open for writing. At that point, source folios earlier
+>> in the range are still locked. The writable-open check is racy: a writer
+>> can open the file after the check.
 >>
->>  (3) Remove the remaining try_to_unmap_flush() calls before freeing
->>      folios; we only free folios that we flushed already or that we
->>      never unmapped.
+>> On ext4, the flush may need a journal handle, while EXT4_IOC_MOVE_EXT
+>> takes a journal handle before locking folios, and a journal commit blocks
+>> new handles while waiting for existing handles to be released.
 >>
->>  (4) Remove the now-unused try_to_unmap_flush_dirty() infrastructure.
+>> Consequently, we can deadlock: collapse_file() waits for a handle, the
+>> commit waits for extent movement to finish, and extent movement waits for
+>> a source folio lock.
 >>
->> Fixes: 72b252aed506 ("mm: send one IPI per CPU to TLB flush all entries after unmapping pages")
->> Link: https://lore.kernel.org/linux-mm/20261031-batch-tlb-flush-v6-0-190539839eec@tencent.com/ [1]
+>> Let's fix it by deferring filemap_flush() until rollback has unlocked all
+>> source folios.
+>>
+>> This has medium urgency, as it can deadlock ext4 in some scenarios.
+>>
+>> Fixes: 75f360696ce9 ("mm/thp: flush file for !is_shmem PageDirty() case in collapse_file()")
 >> Cc: stable@vger.kernel.org
->> Acked-by: Zi Yan <ziy@nvidia.com>
->> Reviewed-by: Kairui Song <kasong@tencent.com>
+>> Signed-off-by: Chris Mason <mason@kernel.org>
+>> [ david: rework code; simplify comments and description ]
 >> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 > 
-> Hmm this seems like a really heavyweight and significant change to be
-> backporting, especially so far.
-> > It's like you're implementing a whole new mechanism here, but also backporting
-> it.
-> 
+> I wasn't actually able to reproduce this deadlock, but i was able to
+> confirm the dangerous ordering in a contrived test at least.  Were you
+> able to produce the deadlock yourself?
 
-No way around fixing it without destroying performance, I'm afraid. I tried and
-it would mean giving up delayed tlb flushing completely for reclaim, which is
-just unacceptable.
-
-It's a slightly biggger fix, yes, but I tried to be as little intrusive as
-possible. That's why I'm not sending it as a hotfix but will give it a bit of
-soaking time in -next.
-
-> I wonder a bit how the net of these backported patches are going to interact
-> honestly. But maybe I worry too much:)
-> 
-> Maybe I'm just a bit frustrated at the rate of change going on ATM and how
-> completely unmanageable it is to keep up with it all.
-> 
-
-Yeah. Fortunately we have memory reclaim experts around that know this code
-better than I do.
-
-> I fear waking up to an mm with about 20 new mechanisms I wasn't aware of + now I
-> have to figure them out/support them/etc :)))
-> 
-
-Yes, same feeling here having to write fixes for serious problems on a weekly basis.
-
-[...]
-
->> +	/*
->> +	 * Don't wait for synchronous discard I/O while keeping other folios
->> +	 * locked: there is potential for deadlocks and long delays.
->> +	 */
->> +	staged_folios_flush(staged);
->> +	may_sync_discard = true;
->> +	return folio_alloc_swap(folio, may_sync_discard);
->> +}
->> +
-> 
-> I genuinely do not think I've ever seen a Cc: stable patch add this much before,
-> it's really crazy.
-
-Oh, you didn't see my PAE patches back then? This here is trivial lol.
-
-> 
-> Can we find some way of breaking this up or something? :)
-
-I wrote this fix to minimally impact existing code. We are just adding helpers
-here to make the changes to shrink_folio_list() below as minimal as possible.
-
-I don't see how splitting up the current patch would make any sense.
-
-Doing the full thing with cleanups first would be something different, but there
-is no way we could backport that.
-
-[...]
-
->> -	while (!list_empty(folio_list)) {
->> +	/*
->> +	 * We reclaim folios in batches, in three phases:
->> +	 *
->> +	 * (a) Collect: we take folios from folio_list to pre-process them
->> +	 *     (lock, check, unmap). Then, they move to the staged(unflushed)
->> +	 *     list. If no TLB flush is pending for a folio, it moves to the
->> +	 *     staged(flushed) list directly.
->> +	 *
->> +	 * (b) Flush: once we collected a batch of staged folios, or there are
->> +	 *     no more folios to pre-process, we perform a single TLB flush and
->> +	 *     move the staged(unflushed) folios to the staged(flushed) list
->> +	 *     after unlocking them.
->> +	 *
->> +	 * (c) Reclaim: we take folios from the staged(flushed) list to actually
->> +	 *     reclaim them, or to activate them if they are still mapped. Once
->> +	 *     we took all folios of the batch, we start collecting again (a).
->> +	 *
->> +	 * Once all lists are empty, we are done.
->> +	 *
->> +	 * TODO: the stages of this algorithm should be cleanly separated.
-> 
-> I mean this TODO is I guess you intended this patch to be reworked right? :)
-
-You mean the code? Yes, as also spelled out in the description above. Not this
-patch.
-
-[...]
-
->> -			/*
->> -			 * Flush deferred writable TLB entries before we could
->> -			 * drop the folio lock and others could start writeback.
->> -			 */
->> -			if (folio_test_dirty(folio))
->> -				try_to_unmap_flush_dirty();
->> +			unmapped = true;
-> 
-> This seems like you're throwing in an optimisation for fun here too, which isn't
-> really great.
-
-I think it's the same thing we effectively had before: if nobody set delayed
-flushes, no flush for the folio was required.
-
-So it's not something new. if we didn't unmap, there is no need to flush for
-this folio.
-
-> 
-> But claude raised the fact that PTE markers rely on this too (e.g. guard regions
-> can be applied to file-backed mappings, but also UFFDIO_POISON) and you'll get
-> writers writing through stale TLB entries this way, which seems like a really
-> bad (TM) thing.
-
-There might be other delayed TLB flushing issues, sure. I would be surprised if
-there wouldn't be some, because it's complicated.
-
-I spelled one out in the cover letter of v1.
-
-We have flush_tlb_batched_pending() to sync against exactly what you describe.
-
-I am pretty sure guard marker installation so far missed to call
-flush_tlb_batched_pending(). They really have to if they want to make sure no
-stale TLB entries can be used.
-
-zapping will call flush_tlb_batched_pending(), but if guard markers don't need
-that, there might be stale tlb entries (which wont cause corruption or anything
-like that).
-
-I had uffd in mind when working on this. But I was able to convince myself
-(well, AI helped) that it's just no something relevant to happen for uffd.
-
-uffd will just fail if something is already mapped. Which is why it's only used
-either after zapping (flush_tlb_batched_pending()) or on unpopulated ranges. so
-the race doesn't matter, in particular, about UFFDIO_POISON.
-
-Even for guard markers, there is only a tiny time window where you could still
-access the stale entries (while the folio is still in the page cache). It's hard
-to believe that that's really relevant in practice.
-
-The right fix would be to throw in a flush_tlb_batched_pending(), if we care.
-
-But that's completely independent of the changes here. That's just "syncing with
-reclaim" in a way people envisioned. Unfortunately.
-
-> 
-> It's gross to have to 'just know' to think about these things here but I think
-> this should be reconsidered?
-
-Yes, a lot of the delayed tlb flushing is "you have to do the right thing". But
-I don't see us changing that in a fix :)
-
-We'll definetly need better docs, and I packed quite some information into my
-recent tlb flushing commit descriptions + cover letters.
-
-[...[
-
->>
-> 
-> I think the rest of it needs to be chopped up to be really reviewable, or at
-> least it's late here so :)
-
-This is not really the material you're supposed to review after a long day :) .
-
-If Kairui, Zi and others that are familiar with this code give it their
-blessing, it should be good enough as a fix.
+If my memory serves me right, yes, all things involving ext4 were reproduced.
 
 -- 
 Cheers,
