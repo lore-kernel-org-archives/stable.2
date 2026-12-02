@@ -1,47 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796221060;
-	b=xAG2LO5ZYyUsR+CeLydH32PpvXWYYmRnlHFy9XSfBuZr6fS23q09F9ToA5R/EQRugi6f
-	 7/GLo8foUzS95BMAzm78otihse5FUCCJfM1dFKVR+p4uXbi2sdMnKkZvpoxncNQjqOz/8
-	 Z1thYWqaHdt6TKPvgBaUb/h65REiAwuwpBUJh//+Ikw0Uaj4Yo1vKOnlh6n3dp9s1b6w6
-	 QlqtWr3TFqOl6XY/aoqgZa7DLn48B1Cy5F0y2Qy5FJZ1ueqav+2ubwwsmPQeH/qymSIu0
-	 g8KRj+mrZ+SBuWYVdCwNqB2BnttGu2RCvlekfvyyEr4et3I3vB4R/KJabkOq7W9yoAQ==
+	b=DBy5h5BXds61eSJNeqgbvOiv+HxotW6BL48uD1Pw7JcANsXeo+LwmuuEW2yHAyrylNnk
+	 zJKWXzKMbHOkFQgKSyMV6EK4GgDdbgFpCfL3ZrmXRUz9dtmYcMr/oTcRepgePwO0th5LW
+	 eiT/0p4XsXSij/u26LK9AiUv4aTzQ2JlYYyoux/7Hu06X7SHInj04a4fGJYFxutAI95vP
+	 9fHPvFV/Ky1+rNYHq8ocLCTaZNwNzU1o83LlHIxKpEKCaj0Ub5D5WTA/Ans1WDF+VF7ZP
+	 oJE5qPU5rYhd4vzx0Iw6o4n29U0gi7GxZS1K8+kkszFJZe6T1DKzqusu8k/xYNRpV2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796221060;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ueu28GoFj65wFlKtmpNt1bQr2ysUcPavGsd549hgwRs=;
-	b=ShMOoTKAaIyZVYrXyzSAQUAb7StT3VRE1ThZYLR1ulgXiu37lhNPn4eraQHVOxPQRXak
-	 felQTT0IyItGQmuY3gOETGh5m1Zvfln8lt6WUwdCIqEDKMntmOAm0JEkhw7+5mzN0O7MH
-	 C2ff2Zxq2xhQxTUlForZJ8JWKtxBgPVPWEwEWgwcxlE+wTA3y91CIZ0hiwoTKPvHtpjrU
-	 wN3U1welxbGq+YPT7uXaXXz3vr/3/QIgSkgQzb6BDQM/0H7jgX3YaWx1xLblLGEO+x4eG
-	 Vd5sff0CqbLHw4RBURL6ILBEci79CRaRRoxazYoG0doyFh/51H+vM4xPd0EZOweap9A==
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=oW5SF3Yox9XZxyA7zMVW9mpdibcJtvJbVaRJ3IzWZB0=;
+	b=J6dauNj5yNQvHUcCUx+IjXO2F7Zc5oh3YGSLf1SHfmFHlhbdKt/x7l5QhMCL7BkPzETc
+	 p7ROaDs6O5GIQzQ0ziL8P9FP+0QbjdKHwbPDM7uv059Kdta3aW+/Uf/bv7B4tvqta886/
+	 yR7ig8WNib+V9AG83GARKeKkwLpWBAX0wFR4Q5DJgQxRt0YbFvh32JJYpe6n8+FNS0sx+
+	 entrTEThxO3YiNZ/e+XkaBjK77ajJXtW2aKkmdSq+SUmHyZiY5Yis7wmQl4sVLS9h6cEt
+	 3dlpEmrIU4kVN+JGwqV2yKbwchJYS+b3dN4H+wVkaz9/1WSkO6hvvz4e9BiVK8wqhKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=izsbcInF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsWSm9sR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 616F9606A327
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:17:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00BE606A322;
+	Wed,  2 Dec 2026 14:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=izsbcInF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EF981F0089A;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsWSm9sR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9A01F00923;
 	Wed,  2 Dec 2026 14:17:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221059;
-	bh=Ueu28GoFj65wFlKtmpNt1bQr2ysUcPavGsd549hgwRs=;
-	h=Subject:To:Cc:From:Date;
-	b=izsbcInFNLvMnBeiOOfXO2vcD/BBqroEU6tt512va5NBRHv06mfrw1nGg8I288qph
-	 V0lkoz3rOEAKX88c3x/eVamoKDJAOdPQijP8AyFbmJ4e9WS8CN9v9lHb9huYIMEbke
-	 BJRr4ygG/TLVsc6ElW0OX4Kb/xVhQtSYuofoYW9E=
-Subject: FAILED: patch "[PATCH] fgraph: Do not mark index 0 in every shadow stack frame" failed to apply to 6.12-stable tree
-To: leitao@debian.org,rostedt@goodmis.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:01:36 +0100
-Message-ID: <2026120236-tripping-outlast-4f1d@gregkh>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796221060;
+	bh=oW5SF3Yox9XZxyA7zMVW9mpdibcJtvJbVaRJ3IzWZB0=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=FsWSm9sR0k6WMphZVUMp09b0W4VnqcM7D9zUAf2eSh9jLUvWXh6wYwlGV9nr1FTvT
+	 lrrLKeG7kMTy/Dj8X2OnT8g5byAGtQ8ApuX1OxFedwHViuM1qI1hJH4OYX7oKf6kqV
+	 y5Ql0s+uul40r3Fnl+INaw6eQSTmOR/LQ66V7V/5IgCXzakxXiOyw0Nwq8YyP+jj2B
+	 mPFVbUHdIfzetWmkeOfdGdfmECwe7uw6XmWIz8Ggm+E09byW4V2e54Q80KbX2DtoGG
+	 FSBvTuDrgd2N1p892/89YBZ3forznIt4jx/7Uchf88nh76N7RF9qZtAOEQaCzvcO65
+	 tJcaefC0wJ+SA==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 1F121F40066;
+	Wed,  2 Dec 2026 09:17:39 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 09:17:39 -0500
+X-ME-Sender: <xms:gygQa5HApexFeNfjEuDcEMxGVW5yfgVw_Rj3Q-LXs9sp_5bPYe7DUw>
+    <xme:gygQa5IX0MxcMNy60_aRmFxFnlJDxjD717KJs4Lp5u1bUlgaSteSmPbAKO4aLosll
+    uwom-zHq6RN0WErdox5PQ04fXMSuvlSxmtVfIxQCmPRw6VD-qQF9_N0>
+X-ME-Proxy-Cause: dmFkZTEUOz9wRu/oOf3W1Wny+MEdCtQPKZlv2Ny0RVl7B54JXsNybkuB8MxpIkNtPPqK9H
+    qZvOOU5gEI5OP0IDI9ENDP+LfL/GhJYHf81qAj7cvrZgNOl5l4LSQqxDKechJ4LJnMbinA
+    C71rF4s2QYy23SkjHWHis0Ma9ZsqcNAd6gV7BjniVXfUDEMJkNb77iBwhW6QvAlzSnbVDy
+    lLdOnH0eMdQL3P2Vk9PoyY+zNYyMyhWwM7JXoSY4Tg/9vurlpWxvbqglZiWJfQm3qsx3Bc
+    jmTjjcfOjnGTFtHaF85p9xU1aJqwOa7A9qzgsf52KQhlXsdBGvw47R67JmYlvKHIlJjIIx
+    NClC5GmlCQDP019xTAFXxwtge3/WRXJHDDuUeusSlc1qqCdlsIj6qWQTbpaMer63YJFRh3
+    wCtVeU7osQqQVFQNfzzTzI15RfDLqxcNgBYxwWBfaurF9nMv10kaxfKVSlH96lWV9Q70lE
+    y+9P+DJDdvgVtc1752lQ03Rr9X++mW9qu3CVFKp7Kvu5YgFxZw4pA2qYowDUKt1iIq8yha
+    NASW6acmVUj9ayijWxubBXyEPmJsmmf7t8/QQPXsl78tKQzvnM10fNMGyTIhI1szn0vdFv
+    na9jT8/nDw124b2k5XbaUkjkByFIZmpJUgFgIbLApEV7Z6zmbtKof8ZW/qXw
+X-ME-Proxy: <xmx:gygQa0KP3f9x7S2P6MusDjSqjq4EX7pV3kV9EYMkGPP5emZCKc6quQ>
+    <xmx:gygQayg1VqBRI8qofPJibwNuJasuk9GVa0_C-JOf7uu597F1SEguow>
+    <xmx:gygQawtLwuSnIV34JAp4J_w7pJxwrPjbsBBQUasBN0KhsJItKDp0VQ>
+    <xmx:gygQa0hspW4ws7g9MQhgeHcTv9rOEzEy0xHuHwpfdwrIURQRgdydDw>
+    <xmx:gygQazfs4QeSluA12-bjDGWtcfGI-oum1D9qv4LRGknbsCpb2bS8ycg7>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id DE594780075; Wed,  2 Dec 2026 09:17:38 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,90 +77,67 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A_umGGPHPaig
+Date: Wed, 02 Dec 2026 09:17:18 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Stefan Metzmacher" <metze@samba.org>,
+ "Ammar Ratnani" <ammrat13@gmail.com>, "Li Xiasong" <lixiasong1@huawei.com>
+Cc: "Trond Myklebust" <trondmy@gmail.com>, "Jeff Layton" <jlayton@kernel.org>,
+ NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>,
+ linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org,
+ stable@vger.kernel.org, yuehaibing@huawei.com, zhangchangzhong@huawei.com,
+ weiyongjun1@huawei.com, "Tim Menninger" <tmenninger@everpuredata.com>,
+ "Leon Romanovsky" <leon@kernel.org>, linux-cifs@vger.kernel.org
+Message-Id: <426096d5-42e7-4b67-9e85-f4da470d0a4f@app.fastmail.com>
+In-Reply-To: <a200a36d-0fe2-48ed-83bf-8d3ff558f7f7@samba.org>
+References: <20261124021842.130141-4-lixiasong1@huawei.com>
+ <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
+ <f516ede9-fd80-4c02-b4e3-1d2944d0cbd6@slotpi15m67>
+ <f491838c-f364-41a3-b886-ec75d281bf03@gmail.com>
+ <a200a36d-0fe2-48ed-83bf-8d3ff558f7f7@samba.org>
+Subject: Re: [PATCH v3 3/3] xprtrdma: Wake connect worker on device removal
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
 
-The patch below does not apply to the 6.12-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
 
-To reproduce the conflict and resubmit, you may use the following commands:
+On Wed, Dec 2, 2026, at 6:11 AM, Stefan Metzmacher wrote:
+> Am 02.12.26 um 09:16 schrieb Ammar Ratnani:
+>>> Ammar, Leon: is DISCONNECTED meant to reach an ID that never reported
+>>> ESTABLISHED? The description of ba88a28b47a7 covers only the
+>>> connected case.
+>> 
+>> I can say what was going through my head when I wrote the code in Commit
+>> ba88a28b47a7 ("RDMA/core: Force disconnect if DREP and DREQ fail"). I
+>> assumed that anyone calling rdma_disconnect() on a connected RDMA ID
+>> would be prepared for the disconnect to actually happen, and thus would
+>> be prepared to handle an RDMA_CM_EVENT_DISCONNECTED. I thought that
+>> checking that the current state is RDMA_CM_CONNECT would be a sufficient
+>> guard. I did not consider IDs that never reported ESTABLISHED, to answer
+>> your question, Chuck.
+>> 
+>> I'd also like to point out that the reason ba88a28b47a7 exists is
+>> because smbdirect_socket_destroy_sync() waited for the event, and would
+>> hang if it never came. I see that the wait was removed in Commit
+>> 4ca76b89917a ("smb: smbdirect: don't wait for RDMA_CM_EVENT_DISCONNECTED
+>> in smbdirect_socket_destroy_sync()"). Perhaps it would be safe to revert
+>> ba88a28b47a7 altogether? Perhaps that wouldn't be correct though, since
+>> then the event could get dropped.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
-git checkout FETCH_HEAD
-git cherry-pick -x 65f42f1fa03829e0ab1473369461a7aabf525cb2
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120236-tripping-outlast-4f1d@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+> I don't think a revert is right. For an established connection the
+> DREQ and the DREP also fail if the link is down or the address was
+> removed, and without ba88a28b47a7 the ID stays in RDMA_CM_CONNECT and
+> the consumer never gets an event. smbdirect doesn't wait for it anymore
+> since 4ca76b89917a, but other consumers rely on it.
 
-Possible dependencies:
+I disagree: I think a revert now is correct. There is clearly a regression
+in v7.4-rc for RPC/RDMA and it is already late in the -rc window.
+
+But then ba88a28b47a7 should be resubmitted for the next merge window with
+the RPC/RDMA regression addressed properly, to address Metz's concerns.
 
 
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 65f42f1fa03829e0ab1473369461a7aabf525cb2 Mon Sep 17 00:00:00 2001
-From: Breno Leitao <leitao@debian.org>
-Date: Thu, 12 Nov 2026 07:18:42 -0800
-Subject: [PATCH] fgraph: Do not mark index 0 in every shadow stack frame
-
-We are seeing this warning on an arm64 host:
-
-  WARNING: kernel/trace/fprobe.c:676 at fprobe_return+0x260/0x2c8, CPU#16: FuncSched/3281330
-  Call trace:
-   fprobe_return+0x260/0x2c8 (P)
-   ftrace_return_to_handler+0x2bc/0x5a8
-   return_to_handler+0x20/0x48
-   futex_wait+0xa4/0x218
-   do_futex+0xb4/0x1d0
-   __arm64_sys_futex+0x15c/0x278
-
-The theory is that function_graph_enter_regs() sets BIT(0) in the bitmap
-of every frame, a leftover of an old tail-call check, while the return
-path calls the retfunc of every set bit.
-
-A reproducer on linux-next supports the theory. On a fresh boot, with no
-other fgraph user yet:
-
-  cd /sys/kernel/tracing
-  echo 'f:fpexit vfs_read%return' >> dynamic_events
-  echo 1 > events/fprobes/fpexit/enable	# fprobe_graph_ops: index 0
-  echo vfs_write > set_ftrace_filter
-  echo function_graph > current_tracer	# function_graph: index 1
-  echo x > /dev/null			# WARN on vfs_write return
-
-Removing the bit was agreed in the review of the series that added it
-[0], but the line stayed. Drop it now.
-
-[0] https://lore.kernel.org/all/20240527093436.7060d358a64cc2ea3213b07b@kernel.org/
-
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261112-fgraph-bit0-v1-1-695ad14f4b1e@debian.org
-Fixes: 7aa1eaef9f42 ("function_graph: Allow multiple users to attach to function graph")
-Signed-off-by: Breno Leitao <leitao@debian.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-
-diff --git a/kernel/trace/fgraph.c b/kernel/trace/fgraph.c
-index 1d900445d23a..d1f79a85ed2e 100644
---- a/kernel/trace/fgraph.c
-+++ b/kernel/trace/fgraph.c
-@@ -698,11 +698,7 @@ int function_graph_enter_regs(unsigned long ret, unsigned long func,
- 	if (!bitmap)
- 		goto out_ret;
- 
--	/*
--	 * Since this function uses fgraph_idx = 0 as a tail-call checking
--	 * flag, set that bit always.
--	 */
--	set_bitmap(current, offset, bitmap | BIT(0));
-+	set_bitmap(current, offset, bitmap);
- 	ftrace_test_recursion_unlock(bit);
- 	return 0;
-  out_ret:
-
+-- 
+Chuck Lever
