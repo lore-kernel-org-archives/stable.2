@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221194;
-	b=pdwkI6vDffOSTppLwZRXpTUkllyAuKQ0GR4j9DCM1vmYs/Ee7C/oiclmzKLGIb4VtdoI
-	 FPjLtjHey/DmweTXhhJSxid7kejX56edt1S/hsUCY+pxeoNQsV8UhpS3mM6/scyWLfB/i
-	 9mj2w43rXpnlKDuHdxdVhqNxvDaH+WUHCsFgh07YeqHrfBvDDHyXEj1MT03GTCEaT6nV1
-	 t0nU7Sl/CsfZUycWZamQC5mbCm+KUbuRRqXEDW8MgtcqCNu/4zfhfASnp9EJ69BTpPpbc
-	 pqlZrCHLGTxcX0WcrA+glECWpC/hBaRf0I5dDqRCX5HFxdbjgXrUF0cp8pkmVrv1+Zg==
+	t=1796221196;
+	b=Ynu7kz57FMpWAHYc08xGWkFhsYVCeIzX9SE8vNaO5zFvEqBRKb3y0ef9RVVIFuXDCWNY
+	 n70UwCSp5wqyZAuG5sCidll77eenX2K20i+0ndc0ezYyANH2BWt/q0WNSOpTw+/N0tB2A
+	 t8c8oEVGQSKVGUroqoUeKROTFfUaMFSLBc1P2MGqqE9N1mZtaItJysvayrwqLDeTPPGoZ
+	 NiPN5r/WB62U7akaGx2ffWX4bkU/+uh3p9vFP2nm5PBZcxawPx7xlxA+R5DBhSpP4mzAV
+	 NC96oC7+z9v9vGFBvCtvKU9lvDrrIrunuMaBrdrBw9dMvdqh2wqqYtNZ9P5CCIFLZGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221196;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+ZAdHUXOPexvOST5S0qPw9pXY8J98cTdaPTI7jFAj5Y=;
-	b=RX3qnAU3g1+XZ3emS4u7K+4bvKhJxLI4e/zeQ1R56zeG0Dx/bim3+dMaHLdiBMvHsJGa
-	 jod+ASxw1cMLJT6JFKyZAu2v2JTJdWsJTrVSBDAGznsLRIFXVzANiU1rC61eefz8Cbh9b
-	 8UkDycWSb+zzGTSuJLGlidxVBfTbz9Hso+OssRmAj+n6VR8EOlSd/3EzzC0/45tVcF7pE
-	 835A7ADKYZ0yAvzwbwEHZt1q/pyOX6CT4a2htlVeh3EWHneKXjR6Bo7yjif+sEXR8xoe8
-	 IVa94IM1DxYkQa/clxZEeukGovkw+ep3YW9/tT66IAhmxbEzpdehiDBQBhwAHR1nPNQ==
+	bh=pGl6F88u1XmttgXcoVZOrYdA9kHodmIou8XSvt2SF+Y=;
+	b=nj8M/vGocioUiVO+HzdR/hviZlHyiEi6wt/OXKmXDO8xt18kZH66fVdVnFUAk3Dh+9H8
+	 4TMNKNORBRzonPrsRif/j9wF01N7LQKR/pMEFbTGefGIE10NcdjWW8XoCEcjjTxWgqdP5
+	 KwFcS5LOlIJcwF7b9SMK9DI9Yud/N9q47ix4V8dKM8HAW32hG1QOM7Rzk7bpKzywL0Pps
+	 igbBH7LyfAVRMz2PX3Hg7xv24mFxFqkwZRvp5glJ/trmDYfKmsdc2sOuEHf04bSHRCuGQ
+	 hD0TamdrEUPcY2tgu0Hxya7840EojL7OBhZQhxFESKLQoAuXFibAtTkml64Sys8/vVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MmJ1+mQr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDETHxV5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2788606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF449606A338
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MmJ1+mQr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B2041F00896;
-	Wed,  2 Dec 2026 14:19:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDETHxV5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360FB1F00897;
+	Wed,  2 Dec 2026 14:19:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221193;
-	bh=+ZAdHUXOPexvOST5S0qPw9pXY8J98cTdaPTI7jFAj5Y=;
+	s=korg; t=1796221196;
+	bh=pGl6F88u1XmttgXcoVZOrYdA9kHodmIou8XSvt2SF+Y=;
 	h=Subject:To:Cc:From:Date;
-	b=MmJ1+mQrlj36BQ5npjGxuWJi7hkZShanCtk8zSZPx5FPlKMmy1lBnx163uH0mcS6d
-	 ytqhqGzSUgp2jDM5oGomk/HBFsDevn2dCKAhRP38oDTIiD4NPzP5t9tAi5Lp2H+g8W
-	 fBuMk4fiUKNmAxmnP/gfRmbbSCmshqR3SfyLksb4=
-Subject: FAILED: patch "[PATCH] ipvs: avoid stack overflow from recursive connection" failed to apply to 6.6-stable tree
-To: zihanx@nebusec.ai,ja@ssi.bg,pablo@netfilter.org,root@tr0jan.top,vega@nebusec.ai
+	b=nDETHxV5PKBeXF3jef02GdxHqAssu4Vg5jqr99EZf1UK/XE498ew5Qak/0DvtSxPG
+	 SJd5OPlwXB3sXpfuisEBRli49YpmeSOoUcxyqILWFRqAb8WjPB1wLiplakYBNfUoqY
+	 pxquHreHR/Mgmj7TqzqjRv6d6VcaFiS0CvZuR2cw=
+Subject: FAILED: patch "[PATCH] ipvs: skip cport 0 connections in ip_vs_conn_out_get()" failed to apply to 6.12-stable tree
+To: axel.mierczuk@1password.com,ja@ssi.bg,pablo@netfilter.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:14:14 +0100
-Message-ID: <2026120214-criteria-chokehold-f625@gregkh>
+Date: Wed, 02 Dec 2026 14:14:22 +0100
+Message-ID: <2026120222-onstage-thinness-4a55@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x d4e4cd04de2c47ed05f837a26edd20c56be3f097
+git cherry-pick -x 5c8d6e2596e0935e2ace0b94e86ffb99e8434cd9
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120214-criteria-chokehold-f625@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120222-onstage-thinness-4a55@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,136 +79,46 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From d4e4cd04de2c47ed05f837a26edd20c56be3f097 Mon Sep 17 00:00:00 2001
-From: Zihan Xi <zihanx@nebusec.ai>
-Date: Mon, 5 Oct 2026 13:06:18 +0000
-Subject: [PATCH] ipvs: avoid stack overflow from recursive connection
- expiration
+From 5c8d6e2596e0935e2ace0b94e86ffb99e8434cd9 Mon Sep 17 00:00:00 2001
+From: Axel Mierczuk <axel.mierczuk@1password.com>
+Date: Tue, 3 Nov 2026 11:57:46 -0500
+Subject: [PATCH] ipvs: skip cport 0 connections in ip_vs_conn_out_get()
 
-When a controlled IPVS connection expires, its controller may be expired
-synchronously if it has no remaining controlled connections. A chain of
-controlled connections can then recurse through ip_vs_conn_expire() and
-exhaust the kernel stack during namespace cleanup.
+ip_vs_conn_out_get() does not filter templates. A template with
+cport 0 is matched by a packet sent to client port 0 that traverses
+the out hook, and handle_response() then runs ip_vs_set_state() and
+the timeout update on a connection that must never see packets. A
+backup server receives such templates over the unauthenticated sync
+protocol. An ordinary connection scheduled for a client that uses
+source port 0 has cport 0 as well and is matched the same way.
 
-Continue expiration with the controller after the current connection has
-been fully cleaned up instead of calling ip_vs_conn_del() recursively. Keep
-the expiration walk under RCU, preserve the immediate-drop timeout for a
-controller with its own controller, and switch to deletion mode before the
-next iteration.
+Apply the rule used by __ip_vs_conn_in_get(): a lookup for client
+port 0 matches only connections flagged IP_VS_CONN_F_NO_CPORT, which
+still wait for their cport, and a lookup for a nonzero client port
+matches only connections without this flag. Test p->vport, which was
+already compared with cp->cport, instead of reading cp->cport again.
 
-This keeps controlled-connection cleanup synchronous while using one stack
-frame for the whole chain. The timer callback race during connection
-deletion is handled by the preceding connection-deletion fix.
+ip_vs_ftp_out() relies on the first case: it looks up the data
+connection with client port 0 to find the IP_VS_CONN_F_NO_CPORT entry
+created for an earlier PASV or EPSV reply. That lookup keeps working.
 
-This patch depends on "ipvs: fix problems during connection deletion" to
-protect the iterative controller cleanup from the timer callback race.
-
-Fixes: f9200a52eedf ("ipvs: avoid expiring many connections from timer")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Co-developed-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
-Signed-off-by: Julian Anastasov <ja@ssi.bg>
+Suggested-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Axel Mierczuk <axel.mierczuk@1password.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 
 diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
-index 86c5e6c7b5af..27db8d558a03 100644
+index 66fcdc00ef37..83d8a9153a34 100644
 --- a/net/netfilter/ipvs/ip_vs_conn.c
 +++ b/net/netfilter/ipvs/ip_vs_conn.c
-@@ -1336,9 +1336,23 @@ static void ip_vs_conn_rcu_free(struct rcu_head *head)
- 	kmem_cache_free(ip_vs_conn_cachep, cp);
- }
- 
--/* Try to delete connection while not holding reference.
-+/* Try to steal the reference from the pending timer.
-  * It can be called concurrently and always under RCU lock
-  * to protect from connection deletion from others.
-+ */
-+static bool ip_vs_conn_del_reference(struct ip_vs_conn *cp)
-+{
-+	/* Steal reference from the pending timer */
-+	if (!timer_delete(&cp->timer))
-+		return false;
-+
-+	/* Drop cp->control chain too */
-+	if (cp->control)
-+		cp->timeout = 0;
-+	return true;
-+}
-+
-+/* Try to delete connection while not holding reference.
-  * Used when we need to remove the connection immediately
-  * and without overloading the timer processing.
-  * OTOH, we use ip_vs_conn_expire_now() when we prefer to
-@@ -1347,13 +1361,8 @@ static void ip_vs_conn_rcu_free(struct rcu_head *head)
-  */
- static void ip_vs_conn_del(struct ip_vs_conn *cp)
- {
--	/* Steal reference from the pending timer */
--	if (timer_delete(&cp->timer)) {
--		/* Drop cp->control chain too */
--		if (cp->control)
--			cp->timeout = 0;
-+	if (ip_vs_conn_del_reference(cp))
- 		ip_vs_conn_expire(&cp->timer);
--	}
- }
- 
- /* Connection is removed in the following steps:
-@@ -1366,6 +1375,9 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 	struct ip_vs_conn *cp = timer_container_of(cp, t, timer);
- 	struct netns_ipvs *ipvs = cp->ipvs;
- 
-+	rcu_read_lock();
-+
-+repeat:
- 	/*
- 	 *	do I control anybody?
- 	 */
-@@ -1375,19 +1387,18 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 	/* Unlink conn if not referenced anymore */
- 	if (likely(ip_vs_conn_unlink(cp))) {
- 		struct ip_vs_conn *ct = cp->control;
-+		bool next = false;
- 
- 		/* does anybody control me? */
- 		if (ct) {
--			rcu_read_lock();
- 			ip_vs_control_del(cp);
- 			/* Drop CTL or non-assured TPL if not used anymore */
- 			if (!cp->timeout && !atomic_read(&ct->n_control) &&
- 			    (!(ct->flags & IP_VS_CONN_F_TEMPLATE) ||
- 			     !(ct->state & IP_VS_CTPL_S_ASSURED))) {
- 				IP_VS_DBG(4, "drop controlling connection\n");
--				ip_vs_conn_del(ct);
-+				next = ip_vs_conn_del_reference(ct);
- 			}
--			rcu_read_unlock();
- 		}
- 
- 		if ((cp->flags & IP_VS_CONN_F_NFCT) &&
-@@ -1414,7 +1425,11 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 		else
- 			call_rcu(&cp->rcu_head, ip_vs_conn_rcu_free);
- 		atomic_dec(&ipvs->conn_count);
--		return;
-+		if (next) {
-+			cp = ct;
-+			goto repeat;
-+		}
-+		goto out;
- 	}
- 
-   expire_later:
-@@ -1429,6 +1444,9 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 		ip_vs_sync_conn(ipvs, cp, sysctl_sync_threshold(ipvs));
- 
- 	__ip_vs_conn_put_timer(cp);
-+
-+out:
-+	rcu_read_unlock();
- }
- 
- /* Modify timer, so that it expires as soon as possible.
+@@ -590,6 +590,8 @@ struct ip_vs_conn *ip_vs_conn_out_get(const struct ip_vs_conn_param *p)
+ 				    ip_vs_addr_equal(p->af, p->vaddr,
+ 						     &cp->caddr) &&
+ 				    ip_vs_addr_equal(p->af, p->caddr, saddr) &&
++				    (!p->vport ^
++				     (!(cp->flags & IP_VS_CONN_F_NO_CPORT))) &&
+ 				    p->protocol == cp->protocol) {
+ 					if (__ip_vs_conn_get(cp))
+ 						goto out;
 
