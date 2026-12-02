@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796249803;
-	b=hGD3cwxn+ImlNZFSyE4A8Ew3W5VW/m1/JMTadoawsUy3H7EF0crzwaIyDYAGnLxjarW0
-	 knYGfbzXbxWTV1+aY7HTlJI9CYUV6Afavrvmln3otyBLLgBPHUtpxgo40Sn+y3qEiN8T3
-	 /OAKfUV4Kzi4sBG5GfJt9FuYEweezBT2qZzEnj3+H0msha64BJH7Wgdra2ZV0ivhrJw4e
-	 KkVnR+4fbGBgZU9Xfc3qrg+kjgVsEJkOgUmFZxRoFGuKuAtZ4w9K8+B5jnEuMaeyz8DCP
-	 aitoA2CCdOaWRkehVTCzLuh072vjT8gzDIsWSRqkt5DAvciTkFF/UcrKsftqewxWLAQ==
+	t=1796249857;
+	b=Ik6whcauqf4pIv19F1YnaEQPDZTk5J3c2IKFDuAc7fbOI0/R6laDoFczEb+1PZST1nCT
+	 cpkYy7CxKlwTNiLJs+il3XGsk+zPpJZUMQsEvHCvQp0vOY1fzJTy6mBVZByFOUE0+bYBE
+	 RNIw207CCnJYP+kOWdbBqGYTgQ8EnwPhIejXnsjGvMxHpb3FkkfRNtNWUnG7b/+Lnt5wj
+	 pwwb+hElsfczLXflNrmykTMaJNn+bKlU3s+oRiYgefIR5au94lc4i0SOCwczZN3mD1qN1
+	 0FqSCCmYLhKrpHpRfn5ZPGqHZVDBVaoBOlDDalbBdT5GiW6iuewGyE6tNUdXqwbZ8Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249803;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=fIDnQi/O5IWynoNV2OAVd+S5KNhogIQpXVWSkHDZTKc=;
-	b=3wbr02xGys1EgLBsXGBDvE3UNyQLCJH4UsdDmZfqPBTcTcr29GadnrHPEwSnTjkjd/zL
-	 e0EshFBwnHZV6ltsfdVKQS11vLzj7yUEi352acs//eMmLO4wDTqnx1XrH1fxbZw/8iV0d
-	 xx8WWyE42gZPoMtXkaaCV9Hs0MXcAMmRNSLqymKmh22SAvzJ/1oYPoKwNeOZDk1lGtCzz
-	 eLtoxXDfEeYcpHK9wtGlWas6SEBmNDFyfwqvk5JJsZXBP7kRWMCrjqb22TgQJvrGI9OtO
-	 +MrjzoZGQn3Mnn13tvci1PA85GkiRHPY7tQ3bPDcy39FtPaDagzJ7qrRQabhbFTUO3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249857;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=hUQWcL3HSpEJRcniHdeB2kinJrMFMGnrhj2LxC83hoc=;
+	b=B/BaBnhWqr5AvQe2KC94FRvgJC4rZQnruGcWzRl1KwtKguiMqu8tLUy8MxanB+O2l3tC
+	 L8Y3GCnbIbcayUD1BKD/sJd6HG+0StsJgqcVhLTk4xnTGvGBdEqDAWQOe2njgjZ28+kfN
+	 2wIcK7IxH0c72UuoDKATnyH/jUSn2hraRgFHpz3eApx5UyA/YjetrCxin6fvqXM9jXKlc
+	 Oedj6CsW7Jj+UTfkHsz9Zqrv0jqR9laasLAFO+las2WRWqN48ayUREVqmy3x5w1uw9rlR
+	 Yr1IgKVp0B7A4dA96dQLSzJkSGaagBGyrhqiAU/lK+JnhNHLNTIQQZaufGLgJpw6cWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s49j1Ad5;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffHoj5Gh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FD72606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 22:16:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FD72606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43B97606A322;
+	Wed,  2 Dec 2026 22:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s49j1Ad5
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id AD7CC4E41850;
-	Wed,  2 Dec 2026 22:16:41 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7C8AE6075F;
-	Wed,  2 Dec 2026 22:16:41 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0C3A611EA1E05;
-	Wed, 02 Dec 2026 23:16:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796249801; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=fIDnQi/O5IWynoNV2OAVd+S5KNhogIQpXVWSkHDZTKc=;
-	b=s49j1Ad5VzW85HFxjsHys2hBst3cmVL3X6LR/ZTHU78JhytTu1Z1/TsitO8be/yROqSYhw
-	e9YeQVBjWBvFJ5rmh5+vU5AXR+o8DDIwFAARl0B7slzsvwdSx95+NQ8LzPJPrf9DiymJpZ
-	EguJTRWD+IXI4ZUhzMYzyH8Kz31yeqxwtvWP8mmJFdp1fsyKdek0D+n6MjgUBwRTkuLyPo
-	VLnDriXN7+VbNjw4Cr1RUWH9JW3Y+RJGYTe4h1eL5TulmJeXizmq9Y4hnbUfPLv8Otzsgf
-	W8aV3gcH8lzQfpQmOB8fU3tOXG/R1vHeetRKFe7mg4pCcEgUTahwRx4n6J2+pw==
-Date: Wed, 2 Dec 2026 23:16:39 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Frank Li <Frank.Li@nxp.com>, Peter Yin <peteryin.openbmc@gmail.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] i3c: master: mark OF bus child nodes OF_POPULATED to
- avoid legacy I2C rescan
-Message-ID: <179624979372.692182.9948185706712579871.b4-ty@b4>
-References: <20261202-i3c-master-of-populated-v3-1-68d504643bdf@aspeedtech.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ffHoj5Gh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A42DF1F00893;
+	Wed,  2 Dec 2026 22:17:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796249856;
+	bh=hUQWcL3HSpEJRcniHdeB2kinJrMFMGnrhj2LxC83hoc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ffHoj5Gh3JCMawkTKQ0EgvBZw8GboORt3Tz5sLvIS1rHZyOYp8KiXdC/8Ix+W9dfC
+	 zkmemqdvC0ah2U/PUJVRAPgDewhW5opSjCu4TDWa1EKygZFOWosy0yn0w6qs0nkE97
+	 w9tNEPfJB8G2pADAbacB6zH4JqcbZcg0kvmnSD8GUq5t2+j2FDUWUL9CqkFbdsOWiM
+	 b2kIxtUFcUUmKhWl4fnbIKi9pujOem/bP2mdpmhCPF41xks1kFspquh9rZJw3/Vqct
+	 skASBX8QBP+lMpfKHj8Itd/fwFrzjbUhAmllc0g89PG8n3fjX8Gr+cCyvKSz5wN2EK
+	 +RcBAlKDP5O4w==
+Date: Wed, 2 Dec 2026 17:17:34 -0500
+From: Hamza Mahfooz <hamza@kernel.org>
+To: Laurence Oberman <loberman@redhat.com>
+Cc: linux-hyperv@vger.kernel.org, Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Jake Oshins <jakeo@microsoft.com>, linux-pci@vger.kernel.org,
+	Michael Kelley <mhklinux@outlook.com>, stable@vger.kernel.org,
+	Asher Kariv <askariv@microsoft.com>,
+	Mukesh R <mrathor@linux.microsoft.com>, njavali@marvell.com,
+	GR-QLogic-Storage-Upstream@marvell.com, linux-scsi@vger.kernel.org
+Subject: Re: [PATCH v3] PCI: hv: Hardwire PCI_INTERRUPT_LINE and
+ PCI_INTERRUPT_PIN to 0
+Message-ID: <axCY/jX7dfT4AwUf@linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net>
+References: <20261202144345.275647-1-hamza@kernel.org>
+ <5eb3294725c5b0be0d397aa830baec13341320ca.camel@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,30 +68,119 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261202-i3c-master-of-populated-v3-1-68d504643bdf@aspeedtech.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <5eb3294725c5b0be0d397aa830baec13341320ca.camel@redhat.com>
 
-On Wed, 02 Dec 2026 16:23:53 +0800, Billy Tsai wrote:
-> Commit f26ecaa0f0ab ("i3c: master: dw-i3c: Fix missing of_node for
-> virtual I2C adapter") made the DesignWare I3C master's virtual legacy
-> I2C adapter reuse the I3C bus platform device's of_node, so consumers
-> can resolve the adapter by phandle. i2c_register_adapter() reacts to
-> any adapter with a non-NULL of_node by unconditionally calling
-> of_i2c_register_devices(), which walks every child of that node and
-> requires a "compatible" property to build a modalias.
+On Wed, Dec 02, 2026 at 04:06:19PM -0500, Laurence Oberman wrote:
+> On Wed, 2026-12-02 at 09:43 -0500, Hamza Mahfooz wrote:
+> > Hyper-V Discrete Device Assignment (DDA) does not support legacy
+> > (INTx)
+> > interrupts.
+> > 
+> > The current code recognizes PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN
+> > reads and forces a zero value, but only for 8 bit reads. If a 16 or
+> > 32
+> > bit read overlaps these fields, they may be returned as a non-zero
+> > value. Fix this by recognizing such overlap, and forcing the
+> > PCI_INTERRUPT_LINE and PCI_INTERRUPT_PIN bytes to zero while
+> > retaining
+> > the adjacent bytes returned by the host/HW.
+> > 
+> > Cc: stable@vger.kernel.org
+> > Fixes: 4daace0d8ce8 ("PCI: hv: Add paravirtual PCI front-end for
+> > Microsoft Hyper-V VMs")
+> > Co-developed-by: Asher Kariv <askariv@microsoft.com>
+> > Signed-off-by: Asher Kariv <askariv@microsoft.com>
+> > Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
+> > Signed-off-by: Wei Liu <wei.liu@kernel.org>
+> > Signed-off-by: Hamza Mahfooz <hamza@kernel.org>
+> > ---
+> > v2:
+> > - Fix a compilation error
+> > v3:
+> > - Capitalize "Hardwire" in the subject. (Michael)
+> > - Add description/comment clarifications. (Michael)
+> > - Also hardwire PCI_INTERRUPT_LINE to 0 for 16 and 32 bit reads.
+> > (Michael)
+> > - Emulate 16 bit reads of PCI_INTERRUPT_LINE/PCI_INTERRUPT_PIN, and
+> > clear
+> >   the low 16 bits of 32 bit reads instead of writing through a char
+> >   pointer.
+> > ---
+> >  drivers/pci/controller/pci-hyperv.c | 11 +++++++++--
+> >  1 file changed, 9 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/pci/controller/pci-hyperv.c
+> > b/drivers/pci/controller/pci-hyperv.c
+> > index 824cf27e85e6..05a528df7a51 100644
+> > --- a/drivers/pci/controller/pci-hyperv.c
+> > +++ b/drivers/pci/controller/pci-hyperv.c
+> > @@ -1213,8 +1213,7 @@ static void _hv_pcifront_read_config(struct
+> > hv_pci_dev *hpdev, int where,
+> >  		   PCI_CAPABILITY_LIST) {
+> >  		/* ROM BARs are unimplemented */
+> >  		*val = 0;
+> > -	} else if ((where >= PCI_INTERRUPT_LINE && where + size <=
+> > PCI_INTERRUPT_PIN) ||
+> > -		   (where >= PCI_INTERRUPT_PIN && where + size <=
+> > PCI_MIN_GNT)) {
+> > +	} else if (where >= PCI_INTERRUPT_LINE && where + size <=
+> > PCI_MIN_GNT) {
+> >  		/*
+> >  		 * Interrupt Line and Interrupt PIN are hard-wired
+> > to zero
+> >  		 * because this front-end only supports message-
+> > signaled
+> > @@ -1256,6 +1255,14 @@ static void _hv_pcifront_read_config(struct
+> > hv_pci_dev *hpdev, int where,
+> >  			mb();
+> >  		}
+> >  		spin_unlock_irqrestore(&hbus->config_lock, flags);
+> > +
+> > +		/*
+> > +		 * Make sure PCI_INTERRUPT_LINE and
+> > PCI_INTERRUPT_PIN are
+> > +		 * hard-wired to 0, since they may be included in a
+> > 32 bit
+> > +		 * read, which is skipped by the above emulation.
+> > +		 */
+> > +		if (where == PCI_INTERRUPT_LINE)
+> > +			*val &= ~0xffff;
+> >  	} else {
+> >  		dev_err(dev, "Attempt to read beyond a function's
+> > config space.\n");
+> >  	}
+> Hi Hamza,
 > 
-> [...]
+> No objection to this change.
+> 
+> For the record, it affects qla2xxx under DDA. The driver uses
+> PCI_INTERRUPT_PIN to identify the physical port of a multi-port HBA,
+> which selects that port's NVRAM and WWPN. With the pin reading 0 and
+> every function presented as function 0, all ports get port 0's WWPN.
+> I described this earlier in [1].
+> 
+> Nilesh (Marvell, Cc'd) has a qla2xxx fix that reads the physical port
+> from the ISP control/status register in the HBA's MMIO space instead of
+> from PCI config space, so it is not affected by this patch. I tested it
+> today on an ISP2281 with the DDA conditions simulated (pin and function
+> forced to 0): with the fix each port gets its own WWPN; without it both
+> ports report port 0's WWPN and the second port never comes up on the
+> fabric. Nilesh will post it to linux-scsi.
+> 
+> Since this patch is tagged for stable, the qla2xxx fix should go to
+> stable as well. Otherwise multi-port QLogic HBAs in DDA guests on
+> stable kernels will end up with duplicate WWPNs.
+> 
 
-Applied, thanks!
+That sounds reasonable to me, espesically if you have hit the qla2xxx
+issue on stable kernels.
 
-[1/1] i3c: master: mark OF bus child nodes OF_POPULATED to avoid legacy I2C rescan
-      https://git.kernel.org/i3c/c/7e0cef0dcbe0
+Hamza
 
-Best regards,
-
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+> [1] https://lore.kernel.org/linux-hyperv/<your RFC message-id>/
+> 
+> Thanks,
+> Laurence
