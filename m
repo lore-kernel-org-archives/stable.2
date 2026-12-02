@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218330;
-	b=m7U4ihG/VYc4zHrJLmiz/hfES/GX5xAhWzVRt7IEwvxZXuvjxESJtTjkVAE/Qn9jK8gf
-	 w6XRTCimQ65RDMR/ljuEj8FBQG2zkSejVOdILZjvMjMWIFGXowr6czn5a5iH17UVkrKo6
-	 0o8FrX0ZWQ5FmRnfzzJg8els/PTsVDC6k4Y07+mL4I0DRjS7CV/ufoj4Gdcvol0+fKEgs
-	 ETEIOvRyAEtO/8I0BZfEnFsJwDaqAuMKk0/KAvOXzJO0wrnNkkdgDfpbYXDfrGw74K3zp
-	 UJeCNUStVJUtCrv5x2/jQM2BdU8HOO2k3ODhpUrEMJpU8R0m58Y/GGxTrHDtyx5mUoA==
+	t=1796218475;
+	b=HTvO1ARuneQxTiaA3DiQLIDWPzRu7HpgcYsG2LNO7iF6PDveomnfQnyfl3zlhPWZ24Oi
+	 8TRo3WpR0awvqeTJ7UrmWX3Aaepeo5Qb+jksNAdF0lMDqQrwC+uv134M+lTBpjxm1tKeD
+	 bYateznYYpPbIB+ZTwBOkWRmoBKQ2rZJcp+Th3XSyBYECTfx3tGHE1oKrz4WCGLe9t+Ao
+	 wyBz81GAeIbAbh/nnm9v8JC3Dsla4oQ4UuhFfNLLhFe5q5d64bUMJ1z3wgvFR1o66dGZT
+	 cImnmafQ4605xsYjUrAQJflgUGm18aUuix8CtpabPyTjow8XBnNrUvXmG6tPqVrNweg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218475;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=1ZckVtxB2F/6KiCAmc7lY4t6qOr76T9BMDMEpdyb7yk=;
-	b=Ju97Fe7kwWaf14k5ba+aDhxDbdWF1S0wm3KT3boMfbBLB7zn+TmeJk/IKw7laKrz8WEd
-	 rLHHf4Mk+bd/LHzQfAJwAuFI5ujqxZ/HNixQzViF9nB/6cxAOgwvJOVyZfBOoik+KfX9w
-	 XBY5C6Qvu4Oep1wpLnOBp2wzG8aRXp2vKYoIkhF2/ZEACIumSjT2/O503pnXCV4aUmV2u
-	 GdLvOXA5KYLvXKj/+EMVjC6e84jnTyTBugbDSMqysXHarf9nEQYwjPHOG5iS6ZQqDECDG
-	 SgW64kPiz7fPnAYF4+LV8+Bxwo2p0ZmD0eu+PadVOJF/Oo2Ot7FVhDm6c4DXvODAB3Q==
+	bh=LeIx6ZQQ4Pb9u2gaQ+yrK3Ymlz6Y5gfUXQeOTOmlbjc=;
+	b=lkDi3zYO+4i55pxXJ/P5q2ZnYvmFhMPH3y/mQs1dssaH62Mke+BxCembLcs7ZQ1+/RX8
+	 Ye3xxmFRSHP8kbWZutxO6wCVWHueR6BJ6hzjXAajXeSfXRuRpZDjDpc9hJwzsKpAxltTb
+	 +rZ9HD9WmLBFX0XCpG6pNXbI1X+NjuJEO8GKbiC3VQtJV4RkwGbJnATu3DTsPHf0Vuaow
+	 MsEJYPyJXat2IGtGvRa6jEr/iWfKgPJ4LA7r/FtEm5GdpTVmjYD2ASZGj552gVn5XvxSp
+	 nWu7LPzTbai2NpYtJt7OnmbYEYQjZrTvswBrc5WbjLrMjWHyTGOFDt4kLLkc6Uy2frg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNm+0ko;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuaUdsh7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E38CD606A323;
-	Wed,  2 Dec 2026 13:32:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F25606A31A;
+	Wed,  2 Dec 2026 13:34:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKNm+0ko
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C6001F0092C;
-	Wed,  2 Dec 2026 13:32:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuaUdsh7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EA711F00896;
+	Wed,  2 Dec 2026 13:34:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796218329;
-	bh=1ZckVtxB2F/6KiCAmc7lY4t6qOr76T9BMDMEpdyb7yk=;
+	s=k20260515; t=1796218475;
+	bh=LeIx6ZQQ4Pb9u2gaQ+yrK3Ymlz6Y5gfUXQeOTOmlbjc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=UKNm+0komaAvExvGa8Z7SlqVY85zJufeJHnEO75yKNaiZDjk9lDqzMaDIlH80k/wW
-	 bh2yQkjPZ/UE5xCJR5nVMfhAq4ongaKk/TCcZSOR8oIeHaEPad0U46EbQbO/7hkxz2
-	 2OJQQYpmN4uixdIVOENb2tXDS8Eselubg8evDin6BSTY4J9Kfez5M/dIv2UuKELD1A
-	 p4wd6YkxKdIwLUDnk8M+vpD+hJIE2nRRPTSnlUegjOSPyHQz7gS1+CWztOXZvqb70D
-	 2qFDiRSU9GNAYvLrME0Rm08Vm9Ou2YmBtm77vL/nxIk7g0g+D7z8AbAswUCf1lqTpO
-	 sie5YxXQ012fA==
-Message-ID: <097ad610-8aac-4af3-8d86-f15fd96a59d0@kernel.org>
-Date: Wed, 2 Dec 2026 14:32:02 +0100
+	b=VuaUdsh7ZSw4S6jLowYA5Ru1QSnsgERzV7XAVGv6dlhhLz/QMNgl7yXVEFw8QGsCH
+	 UtW5ZfUx1N0fY+9JaIGG4WodzlO3wSpMawxuyXF4tfpcMYC6zTbXR5b36g5I7e7Tq6
+	 R8+MxHg12ckQq97TNvZ0Q2R304lJQUNPf+dDwaC+a/Kcsu3NyB0eDkBOXz6ZI7pZ1u
+	 4oNNkHCiIIhtQd1A/JJeME6nAl+hFpk7eZB+6zB4SkQT74L1BGyFTi0HgCFNvETgd6
+	 C6u4gn9Yp0p9QgEeRh1/LfNFlkWb2jQzqvapNf7atkwoer/1oJRy6OmeOUdt5tzRPH
+	 alSI3Hm6o91OA==
+Message-ID: <6fccf0ce-e686-44e1-955d-965c53d32b4c@kernel.org>
+Date: Wed, 2 Dec 2026 14:34:26 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,17 +52,22 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/maccess: Check nmi_uaccess_okay() in user nofault
- helpers
-To: James Houghton <jthoughton@google.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: stable@vger.kernel.org, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, Ingo Molnar <mingo@kernel.org>,
- Andrii Nakryiko <andrii@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, linux-mm@kvack.org,
- bpf@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-References: <20261201211926.3463573-1-jthoughton@google.com>
+Subject: Re: [PATCH] mm/huge_memory: check VMA end bounds in insert_pmd() and
+ insert_pud()
+To: Elkin Cruz <elkin@google.com>
+Cc: Zi Yan <ziy@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ irogers@google.com, stable@vger.kernel.org
+References: <20261125221911.1425213-1-elkin@google.com>
+ <6afabd96-1888-43d2-9ccb-73ca6702a004@kernel.org>
+ <CAC_6YktVNFdtDLsNHgPEy-8_2YfZ42mUsuXJ6OKkm=T7zFnxHg@mail.gmail.com>
+ <53788190-634b-4766-99ea-92f1b54c0964@kernel.org>
+ <CAC_6Yku6CwKcKVzCskXKVtbzLf1nA8-f+OFZEobyBAriugfa9g@mail.gmail.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -109,46 +114,34 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261201211926.3463573-1-jthoughton@google.com>
+In-Reply-To: <CAC_6Yku6CwKcKVzCskXKVtbzLf1nA8-f+OFZEobyBAriugfa9g@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/1/26 22:19, James Houghton wrote:
-> Unlike copy_from_user_nofault(), which checks nmi_uaccess_okay() before
-> accessing user memory, copy_to_user_nofault(), strncpy_from_user_nofault(),
-> and strnlen_user_nofault() do not.
+On 12/2/26 02:52, Elkin Cruz wrote:
+> On Thu, Nov 26, 2026 at 3:23 AM David Hildenbrand (Arm)
+> <david@kernel.org> wrote:
+>> For the code here, couldn't we do something like
+>>
+>>         if (addr < vma->vm_start ||
+>>             addr + HPAGE_PMD_SIZE >= vma->vm_end )
+>>
+>> ... not sure if we'd have to care about overflows.
 > 
-> On x86, nmi_uaccess_okay() verifies that cpu_tlbstate.loaded_mm matches
-> current->mm. Even when current->mm is non-NULL, the active CR3 can point to
-> a different address space in several windows:
+> Sorry for the belated reply.
 > 
->  - during context_switch() between switch_mm_irqs_off() and switch_to(),
->  - during kthread_use_mm() between assigning tsk->mm and completing
->    switch_mm_irqs_off(), and
->  - while a temporary mm (such as text_poke_mm or efi_mm) is loaded via
->    use_temporary_mm().
+> I have checked with help of an AI agent and they argue that
+> vma->vm_end is exclusive
+> (addr + HPAGE_PMD_SIZE == vma->vm_end). Thus ">= would reject the
+> last PMD/PUD of every aligned VMA with VM_FAULT_SIGBUS", so it has
+> to be >.
 > 
-> When an NMI, kprobe, tracepoint, or BPF tracing program invokes
-> strncpy_from_user_nofault() or strnlen_user_nofault() (for example via
-> bpf_probe_read_user_str() or fetch_store_string_user()) during one of these
-> windows, the access proceeds against the wrong page tables. While
-> bpf_probe_write_user() already checks nmi_uaccess_okay() itself,
-> copy_to_user_nofault() is exported and should provide the same guarantee as
-> the rest of the user nofault helpers.
+> I can send a new v2 if you want with:
 > 
-> Check nmi_uaccess_okay() in copy_to_user_nofault(),
-> strncpy_from_user_nofault(), and strnlen_user_nofault(), failing with
-> -EFAULT (or 0 for strnlen_user_nofault()) if the loaded mm does not match
-> current->mm.
-> 
-> Fixes: 3d7081822f7f ("uaccess: Add non-pagefault user-space read functions")
-> Fixes: 1d1585ca0f48 ("uaccess: Add non-pagefault user-space write function")
-> Cc: stable@vger.kernel.org
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/bug/linux-5fcfa8c4-b00c-4ee4-95c6-4b24ec497bca
-> Signed-off-by: James Houghton <jthoughton@google.com>
+>         if (addr < vma->vm_start ||
+>             addr + HPAGE_PMD_SIZE > vma->vm_end )
 
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Yeah that's what I meant.
 
 -- 
 Cheers,
