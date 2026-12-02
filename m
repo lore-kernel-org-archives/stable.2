@@ -1,64 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203920;
-	b=PvEP+clzy36MF0c8dsB+OVTDfDo4lugGuGYpTx6MjtOPmcVdUBmtM6BkByOp6THiUxyD
-	 j8tOGHuvBU9LDi2zMluhGiQprk/+r3OQ/q0JsU5rzDepr+83gafwpR5Q++58zk6yt+zkR
-	 c9BwWzjOH2uvKuL7MFuMAH8J1/71kCtL6PQFzkljiOuG2Xet4MME1yzxewyYE7dCGrfAO
-	 s5MfoHZUrnTvLZCWxK5Kemjib1IJugaNhMnHzdkvMl/zS+SvCtPFPx6YGnOGRTp4FHyYm
-	 iGUfo6HRo4XnamhVJjk/jBAcFzpDymxYuVCXEQ/tzOC5f4l50M7MYY0lz+PH7a8RkiA==
+	t=1796203927;
+	b=lQxiw/lAemzZb6imUB2nOdi65wlnNUWNKzW3YiQu0IDorbyLFzTW+6jCZJyfCq+F9qnr
+	 d3fjk4huqfjHQJOZF+7rh+0NXHDZkSJGLaSl4cxKe0ERqA8mUFmq1BJG5DcOhQ95VHDUK
+	 RPe2WJG3+ItPBICclvJaIPdCXoRAo/Tc+sPI0XUpe9/x/K0ljU6ytIUStCb6x6wbzkQ03
+	 J6gVuuscWd7xKwg7yDmhQN3yV0b0UPQEek4D3U+jGqZ+krn05FjlR1XtHAhVHohSgFA4f
+	 6Dyfl16UZz8RBd63dafhKEAxxDtBRCh/QrzJld7WrfczwASpLDfZ5sMKbH9up8BbOng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203927;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0DfBa23iKlYdmEl3SiSgnN+fa2V4amzQsI/+rrvTCgQ=;
-	b=E8g1rYU4qniBgJ8mzFQ7hslL8ytAYqAtK9F7zsOMwwSuY1aFZp0OA8xbz11wzN9szCUB
-	 sjjPc6vY4Z0iN3ecrvxc9FKxP7GOMBBi/m7ut3vjiwKhjoWqbqnmUhLZe7BstbFqBMJv6
-	 +7wDcu7Dr1n6MvRCF0EzVozQ6lMFNPOBg6ZnANu4LU/DGd1Uu5e0ryoMmRNvYl44CkSM/
-	 lIyHX6qaNlElp/kyN82Pu8M1qBPLJVmoDFHOgPcfuk9L/4OsqfOIn1qIH3EAa31DKWWzr
-	 DooOGRi16s0HhZrpzE3q1tcF0ZXviGEauUP39bwIT6Ce1VD5dp60X6qdosd/RyAV3sw==
+	bh=73OO3QDWGDtTlh32piAy7563JdmT+ICFw8/oN1tKjCo=;
+	b=rVuj7vbqxdzpW3ldTrO2QO3GICRwiE7e/7I2xAhuc8wBxMk5KIJRC5UXDoaknV6VaIpR
+	 PzzAoPNvoAbGBNRtOkquzA2jVcul5/o/IlA37xov5jpkw9IiqLZ6ZkcobHf/QjF2czeBZ
+	 MHNFGtmb16N3QwGQBI0unEswexk8UIuziuhMfv3C3n4nRQfpFvBwF4TZhc5X8x+AlmCVQ
+	 LsknYJx67ArHgouoniUar/W/nq1hQYv7OEff7XMXxNomNn4a9tFJf4tlGT4vzuDxu/h8a
+	 BnxNRkYbjuUTDuSZhFD0PcuJZ04rSgGyFPmhwYGJlDn/BTvXS01jND3+SHtCdvvv8Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCMOhCuR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8ZVJW+Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B0BE606A332;
-	Wed,  2 Dec 2026 09:31:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 090D5606A333;
+	Wed,  2 Dec 2026 09:32:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCMOhCuR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 441CA1F00927;
-	Wed,  2 Dec 2026 09:31:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8ZVJW+Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF6541F00897;
+	Wed,  2 Dec 2026 09:32:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203919;
-	bh=0DfBa23iKlYdmEl3SiSgnN+fa2V4amzQsI/+rrvTCgQ=;
+	s=k20260515; t=1796203926;
+	bh=73OO3QDWGDtTlh32piAy7563JdmT+ICFw8/oN1tKjCo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NCMOhCuRHD2v18H5xu4hQyCZJbBi5OO3tN6GaFUnqp9tVYXjdPWaowOcN3rQ4zpWb
-	 9ItQsjvDgjy1T8LZs7amcpntQcx9JaTqqLrqb8IDllNigFKq16TYOfAnDSQqKeDGG5
-	 p0SL1C9S1dle64xe+oT0zM0DPjOfJtSjF0NxEMnMRQm+iHlw7I8dLGRbAyRbWSyCEB
-	 FDDa74TOb+eXKcMzOcBRnahsYCKuUpAmvORTtbg+R+otDF7jJQWH3yklNtTKtafAOR
-	 +b3mmSKk0VHA6daQqB8PS5qGpPClcxsdx+7kPwhMQDyRRpp4xKE5LLEXml3koNzOmf
-	 JdxiuSchgm/Pw==
+	b=d8ZVJW+QgQmZ5wP3x118uL8yWYBOOttIQTyWvBS9Q73Xi61ot3qFmUFI+40TnOZHr
+	 jDTEYN+Ti+z9FGZ1Qc9cAoOBU6JBzqPUervKBRhmbqI1+Rfx+QaSmLIV5o7VhaPoJ1
+	 YPblrNiJ3pshslM0lo6euEIoFZ56jru2+X1qG/dLDli6Ew8LdIPfdXi70wjVu+k/1v
+	 0Kp4H18zfxZGIFVGTWQs9uK59o8nLUkM3cPyrP6k+u/pEsy9MeUCCkus9fOyOwyNWy
+	 5si6gDR+fiQj8lomcwnudOgwlXYV6vmNu8c0VWT6jVy1vTgAC2uUZSzgNBvNmMCKwc
+	 GX7vI1Av6KZkg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Jacky Bai <ping.bai@nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	NXP S32 Linux Team <s32@nxp.com>,
 	Linus Walleij <linusw@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	Gary Bisson <gary.bisson@boundarydevices.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Dmitry Osipenko <digetx@gmail.com>,
+	Sowjanya Komatineni <skomatineni@nvidia.com>,
 	linux-gpio@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
+	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 04/12] pinctrl: imx: Propagate DT parsing errors in imx_pinctrl_probe_dt()
-Date: Wed,  2 Dec 2026 09:29:58 +0000
-Message-ID: <de2872a5a06de4bb480cbbc0b284f7327844f397.1796203691.git.lee@kernel.org>
+Subject: [PATCH 05/12] pinctrl: tegra: Require at least one register bank in tegra_pinctrl_probe()
+Date: Wed,  2 Dec 2026 09:29:59 +0000
+Message-ID: <925fe53121a55db9d17afa509c97886ef5f7e93b.1796203691.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796203691.git.lee@kernel.org>
 References: <cover.1796203691.git.lee@kernel.org>
@@ -73,97 +68,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-imx_pinctrl_parse_functions() inserts each group descriptor into
-pctl->pin_group_tree before calling imx_pinctrl_parse_groups() and
-ignores the return value of imx_pinctrl_parse_groups().  Likewise,
-imx_pinctrl_probe_dt() ignores the return value of
-imx_pinctrl_parse_functions().  If a device tree group node is malformed
-or a memory allocation fails, partially initialised group descriptors
-with NULL data pointers remain registered in the radix tree and cause a
-NULL pointer dereference when the pinctrl core or debugfs accesses the
-group.
+tegra_pinctrl_probe() counts IORESOURCE_MEM resources without checking
+that at least one memory bank is present.  If a device tree node omits
+the reg property, pmx->nbanks is 0, pmx->regs is allocated as
+ZERO_SIZE_PTR, and tegra_pinctrl_resume() unconditionally dereferences
+pmx->regs[0] to flush writes.
 
-Parse each group before inserting it into pctl->pin_group_tree and
-propagate errors from imx_pinctrl_parse_groups() and
-imx_pinctrl_parse_functions().  Return 0 when a function node has no
-groups so boards with empty controller nodes continue to probe as
-before.
+Return -ENODEV from tegra_pinctrl_probe() if pmx->nbanks is 0.
 
-Fixes: e566fc11ea76 ("pinctrl: imx: use generic pinctrl helpers for managing groups")
-Closes: https://sashiko.dev/#/bug/linux-70c60bc4-5868-4c94-b1bb-7073f7a3316c
+Fixes: a4873accca05 ("pinctrl: tegra: Flush pinctrl writes during resume")
+Closes: https://sashiko.dev/#/bug/linux-dc81d6b3-2c40-4253-b0f9-393c796e6adb
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/pinctrl/freescale/pinctrl-imx.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ drivers/pinctrl/tegra/pinctrl-tegra.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/pinctrl/freescale/pinctrl-imx.c b/drivers/pinctrl/freescale/pinctrl-imx.c
-index 0a825f58448f..b1114dce3485 100644
---- a/drivers/pinctrl/freescale/pinctrl-imx.c
-+++ b/drivers/pinctrl/freescale/pinctrl-imx.c
-@@ -658,7 +658,7 @@ static int imx_pinctrl_parse_functions(struct device_node *np,
- 	func->ngroups = of_get_child_count(np);
- 	if (func->ngroups == 0) {
- 		dev_info(ipctl->dev, "no groups defined in %pOF\n", np);
--		return -EINVAL;
-+		return 0;
+diff --git a/drivers/pinctrl/tegra/pinctrl-tegra.c b/drivers/pinctrl/tegra/pinctrl-tegra.c
+index 51684c5dda34..62a19c6eda3a 100644
+--- a/drivers/pinctrl/tegra/pinctrl-tegra.c
++++ b/drivers/pinctrl/tegra/pinctrl-tegra.c
+@@ -903,6 +903,8 @@ int tegra_pinctrl_probe(struct platform_device *pdev,
+ 		backup_regs_size += resource_size(res);
  	}
+ 	pmx->nbanks = i;
++	if (!pmx->nbanks)
++		return -ENODEV;
  
- 	group_names = devm_kzalloc_objs(ipctl->dev, *group_names, func->ngroups);
-@@ -679,6 +679,10 @@ static int imx_pinctrl_parse_functions(struct device_node *np,
- 		if (!grp)
- 			return -ENOMEM;
- 
-+		ret = imx_pinctrl_parse_groups(child, grp, ipctl, i++);
-+		if (ret)
-+			return ret;
-+
- 		mutex_lock(&ipctl->mutex);
- 		/*
- 		 * FIXME: This should use pinctrl_generic_add_group() and not
-@@ -687,8 +691,6 @@ static int imx_pinctrl_parse_functions(struct device_node *np,
- 		radix_tree_insert(&pctl->pin_group_tree,
- 				  ipctl->group_index++, grp);
- 		mutex_unlock(&ipctl->mutex);
--
--		imx_pinctrl_parse_groups(child, grp, ipctl, i++);
- 	}
- 
- 	return 0;
-@@ -718,7 +720,6 @@ static int imx_pinctrl_probe_dt(struct platform_device *pdev,
- 				struct imx_pinctrl *ipctl)
- {
- 	struct device_node *np = pdev->dev.of_node;
--	struct device_node *child;
- 	struct pinctrl_dev *pctl = ipctl->pctl;
- 	u32 nfuncs = 0;
- 	u32 i = 0;
-@@ -743,16 +744,21 @@ static int imx_pinctrl_probe_dt(struct platform_device *pdev,
- 		pctl->num_groups = of_get_child_count(np);
- 	} else {
- 		pctl->num_groups = 0;
--		for_each_child_of_node(np, child)
-+		for_each_child_of_node_scoped(np, child)
- 			pctl->num_groups += of_get_child_count(child);
- 	}
- 
- 	if (flat_funcs) {
--		imx_pinctrl_parse_functions(np, ipctl, 0);
-+		return imx_pinctrl_parse_functions(np, ipctl, 0);
- 	} else {
-+		int ret;
-+
- 		i = 0;
--		for_each_child_of_node(np, child)
--			imx_pinctrl_parse_functions(child, ipctl, i++);
-+		for_each_child_of_node_scoped(np, child) {
-+			ret = imx_pinctrl_parse_functions(child, ipctl, i++);
-+			if (ret)
-+				return ret;
-+		}
- 	}
- 
- 	return 0;
+ 	pmx->regs = devm_kzalloc_objs(&pdev->dev, *pmx->regs, pmx->nbanks);
+ 	if (!pmx->regs)
 -- 
 2.56.1.911.g883d8bcb20-goog
 
