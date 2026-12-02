@@ -1,99 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.55
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796220524;
-	b=eZQLcn5vC2JqdEBDTbhAgE85dhx7JdzdgusjmCZsQEDdXG28WeoxFBRFJFEnGnp+SykV
-	 PoILIctbRp/5+K6vuelncIp4IdnkZVhuDWetHifUhID9hBTfsSFBMdFOVXpAeApGvK4GJ
-	 7YQA+TDCD2szMzcKYXIx25Nx3gk4CjVBbjq++QtWSryb6Y6gW11ELQW6PYuRjhD6AgQrQ
-	 V2lbpjC1+gjfYolMGK6a7wINa1snxRA5jLWHIjiR94yPX95M5l1Nojz2G6wBZ1MObNWxN
-	 +V6nY8/TOvm4oEX9kYzny8V2se6vJ4ezRBSteySNC6Xv+Jx6Isc1oUHIf7pa5959Fsg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220524;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=h4jTP4clin5JtG0y12mtp0RsvTaMXmGrl4lNXvAPlgM=;
-	b=U7iDAwsq0KHReXLHP1kYq/I+Z67r4U+DnEGFx8gANuKIfMWfr0t653XQyYa4oT2gNB7I
-	 nkJMuxyMNYcchsqmQkoGxpUf0nO5fAXrX/9SBDI2Gk5UFFWfs2p20XCCpT7Dhf51DZjOA
-	 QlDX6C3SOkWC7hPHi2HBfkkX0UdfRaAIu/9UGreyGvxdyQV4pIwZTwzkEASd2tkJrWMab
-	 1h+5LJ2+8MjC9Uq0PvhT8hWl537PZ6Y7xMR6/krde29UkIWh7n2VZ9ZnxHF+eX2Dd6APd
-	 SDJsMQA9ObdR20R5+CPD0JjWzvGMYrXvmRZo2HsAJRaCDdjVhfuUgjQdTFFH06w/kEA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Ok4k9iMv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.55
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011055.outbound.protection.outlook.com [52.101.70.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796220785;
+	b=eGW2giEcWo+r9ncXnsXgvmebtvkr4ZcSqiYdmBP2eHhuS9rOLl9ULjHwXxyPfWJ8A3vN
+	 3dRPHU2qUNGTdda59Gf3FQroekIMNEwRaiGrAW9Rh56k/sB+KGS2smZhMZgVudTbE0o6I
+	 t+l2iO9e4TDoM1RxKlenWuGSmvhpfFkWDYQPQjkO0OZHm/BQAxnonXLgC0xA5UmKCe+QQ
+	 LQE3/UZErNyA9pQtpgy7mkUBVh+PCWLzEQllQG+P8QAiD5CTLc/7PzX92icm66Xzmnm5z
+	 qUPF9lt6ey3UxasGFwj88IS9VLe61EGROFCPfP/8xuTU/yGG/Ws0656v9X/NpbBIpBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220785;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=glpuYwoPzeXuXzivX0EEjYs/KeJ9fp6kUb0Zo0KZ+x8=;
+	b=LovYj7i2tCFVLI3E8M2fr2xrEedfOm/88wFdXoEQWWDml5bHmY4OW+n4XYcCTB4SK25B
+	 ku7sfFYJM/5saCmFFY3WFcNbq6rl9ik8Ijq/si5jWhh2P2x05KdRNIckMFi/AD7ZEi7G+
+	 kfxbu4caSBLdvQhtYctNahrS1tZGCqXzr2mGuvs7nQBi3F5cCysATkvsdumBeko1WBLHC
+	 7St3p5nkpMYCmvjdwMddyf5eiE/DeCb/JoKe1QhLXTkj6Ag15di2WB93+8YGQxi6+IeIQ
+	 oOlfpcBtISUU1qChN3oVJcnklQ9KI1vOZKQmo01X/qwpbwrh88835uI9L10tuV1OIuA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0AvtwCmu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BC7F606A683;
-	Wed,  2 Dec 2026 14:08:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BC7F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B485606A680
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:13:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=Ok4k9iMv
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IEk9xXZ9cjD/VrQyYhcw1+9i9KodmWNp8SjL26xzRbNIX5UeP3fD3CbF8EfHq5P/NNlvTU+GSk9N6LAhz5510L0k4AusYyE405RK/2C1ckrTjjHnuIB0e1N5bfK0zV5zfSW9wJNf+EWiD8TJcwxYTCcdn3gtYa54NzZjwmno6RRwp/lHYs2HLwJN7NH8v2fIZvxaL6lzCJrJYLKH7i2krnNt9glYVMNEupZsY5QDM4eJp7ZycnIfTAUBkBiKtaCe0906GhgW8x9RRWVtOiZ5AlDHjxrXOkipoMv9/9MqDaoHnVkbBrENEN5GdACqm3WnQ7PPirA0dUJ4V80tjU/qZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=h4jTP4clin5JtG0y12mtp0RsvTaMXmGrl4lNXvAPlgM=;
- b=b6AVFghsZDwsoLavxS9m88vQIUqj8KtUZDInSuQpAAn+K02rutCfI6etPU7aZIAsrnJdoEfMzKcbAHiEMlxPuz4Eq5Ga94BL18Vls4nuwqsLD0DO4ib1GdEpC8I7ybsNnLdJlqbTv3X5CdsKmawBqqi3Sc/6njMvBXh8jjN4phyvkqHSQh6ZhlN++A8rJOhKMJiretHy6buZffZiF37whfeqHkRuCB/lKYT7Tmpm/sVydtEMKQlbpNJQDl1gupPP0aQUP42WtXfsd3TQo/AtxbYs0S4zlzvyb2jcZJ2YeQ7p9OMuYNcOyH91QxvTfkTWPHsNCDatwc7/Ujw+llMu4w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=h4jTP4clin5JtG0y12mtp0RsvTaMXmGrl4lNXvAPlgM=;
- b=Ok4k9iMvqBYyX9ddU+tG5BRYJbUm1zELN4huAkZRslc3o2sweBxzvGUieLQRQ/BcQCjQelol6t81yZkWn36jdbvaGuGKPxhkWMxq3zPP909RMb2We3xVgsS0qK9I5rOLJdOwNdF3eXbJN5Sy0VAE8Wh6UvSfY54hqUIcTS5iVIfM7eH5XEPKf5IT+JsqReIswsjdxcxotI04BaIZ/UgRNd7BvleVS1HWiITO5QlafyxrGOil5nQZNb+loS3s+mLL1/OlxTWU8n6nZw33eBcvl2O+ESn0jClSglPKyz9MbCSYcc5aRjUxeATpt60h7JNX/kRnGuvUjfHgxiCdi1dzqw==
-Received: from LN2PEPF0002025F.GBRP265.PROD.OUTLOOK.COM (2603:10a6:608:1::569)
- by GV2PR10MB6574.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:b5::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 14:08:39 +0000
-Received: from ZR1PEPF0000E6B3.eurprd05.prod.outlook.com (2603:10a6:918::15a)
- by LN2PEPF0002025F.outlook.office365.com (2603:10a6:608:1::569) with
- Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id
- 15.21.688.10 via Frontend Transport; Wed, 2 Dec 2026 14:08:39 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- ZR1PEPF0000E6B3.mail.protection.outlook.com (10.167.241.90) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:08:39 +0000
-Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 15:09:45 +0100
-Received: from [10.48.87.93] (10.48.87.93) by STKDAG1NODE1.st.com
- (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 15:08:38 +0100
-Message-ID: <08505260-64d9-439a-bcf9-c673f45a2587@foss.st.com>
-Date: Wed, 2 Dec 2026 15:08:36 +0100
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0AvtwCmu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 513321F00919;
+	Wed,  2 Dec 2026 14:13:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796220784;
+	bh=glpuYwoPzeXuXzivX0EEjYs/KeJ9fp6kUb0Zo0KZ+x8=;
+	h=Subject:To:Cc:From:Date;
+	b=0AvtwCmu6ZtyQCk/D4PSgyzvaZ/ipOelGbSN67lDkc3X3jRBKlD3cEf84sVm1It6d
+	 IyXu7dVdoqx3hzgQegTjkcds8fPwEtrdqlI5c3niKGgBvuhyhb/Oq/+vzx8nMwGcK9
+	 reID1+rjLgnK89rzfODK9qpTa+4DNJ/fckWNdmPo=
+Subject: FAILED: patch "[PATCH] drm/amd/display: Seed boot clocks to avoid lowering pre-OS" failed to apply to 7.3-stable tree
+To: Jing.Zhou@amd.com,Wayne.Lin@amd.com,alexander.deucher@amd.com,charlene.liu@amd.com,chiahsuan.chung@amd.com,daniel.wheeler@amd.com,mario.limonciello@amd.com,nicholas.kazlauskas@amd.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 02 Dec 2026 13:37:52 +0100
+Message-ID: <2026120251-strength-outrank-ea4c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,95 +51,141 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/8] memory: stm32_omm: Fix double FIELD_PREP() and clamp
- for REQ2ACK
-To: Lee Jones <lee@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, "Maxime
- Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
-	<alexandre.torgue@foss.st.com>, Christophe Kerello
-	<christophe.kerello@foss.st.com>, <linux-kernel@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>
-CC: <stable@vger.kernel.org>
-References: <cover.1796203994.git.lee@kernel.org>
- <7fe1628eee5eebf1cd584af822dfd423aadd2083.1796203994.git.lee@kernel.org>
-Content-Language: en-US
-From: Patrice CHOTARD <patrice.chotard@foss.st.com>
-In-Reply-To: <7fe1628eee5eebf1cd584af822dfd423aadd2083.1796203994.git.lee@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
- (10.75.128.132)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZR1PEPF0000E6B3:EE_|GV2PR10MB6574:EE_
-X-MS-Office365-Filtering-Correlation-Id: d83e6d3d-ece6-4638-c699-08df507dc375
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|10067099003|56012099006|261021123027099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261022105027099003|261022075727099003|261009223027099003|22082099003|18002099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	32bRcJMp3M1zZ3FO3Irn8mK8/JGJzlekhrrP2I0S6qKbjHmJEZ+sAI41OzhGVkeYhXTnv6xr+A6lOR/tCfvYqaDk+cGCtv5smeYY0qqKu7LobHXwRZMj47nEQpoFH2rkXA69zXrDhLOnVOFDo/Yr6cP45WcicmeAcnBg1dHZetsgFqBCaKeYZwHJlvvr3wywqNCLG5LniZcqY19PXiUKiRpam55EWv4IV+/9I52AQTwDlD8lKOiwyCKY7VOGPump95YOz8QJRfu68nTIqcWJI2ZGLJPQaEU+KguuzIU5eGGSnsGMSiHVYbHKA0TqebmrtQEl87FVABGBpQUgCQBuwb1egpqmprpj2Wbd95SByQMWV/sz1V4/pStKl5Jxuiy1lcZFAnOK/7/w3nMYC+yKZqNhvB4RiC355/55WvfqDV9pam5YyxcQc/bs78t7M5qqvI64RdhV4m67UOtdRzjaVQXc3s8FHW2s5Zhfel5Y5wGjhYLkm5M9oMd0mqJHI9j3kLuxam8kNcqLDLbSeCyEeMz0E2dF2C74Jid8CwgK7hKfw1thEbrI9zRC+saqJgiR2PhRfZLPjn7hb2sZ2gkrN+DJRIgWfAkfaqQUNNwdLaKSjevo4ryU05DFWdSD3pG0urMHQh8NcQFAtiTGWPYpEA==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(10067099003)(56012099006)(261021123027099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022105027099003)(261022075727099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	7JI3qj1jzm+ouGc5PYVCtQk6T21C3cPfJdM42yDiMMj5XEWybXpck94P68bWQJyrGRWkcZhSGV3H1jSAg6mUShcSpGjIFelWdCJx6Nz53E8YdhhPUwhtDIgn0G/eCNcy383p5+KlXYaA2HU9rv6SXrhytxOHHgpbN6u09BmRy5Tt/AHQ61EL3ciDyJQpj00DwyfRtLovBb+8yo7hdnYi6+mVvFYUPZm2Upu1V0Mncbavl0zk5o+zh9A566LDdCrUTaZw9QWDCtz+38MSeFThKGOcoybIkUq3CYPASA6canWLwKavHEQUnrAPn0skE9vSoyaWfrqWatuRmol/5mhNCREfeQkyjPB+OoWF5q+pSdMfcLFDTLo+9/agJ7Q1IsWPRf+x3fQGMY72YSGsVb+7f8Vx5L1Mo8+R4vlRs+Nh1MdKbsMqz/pNIkhio31bTi7B
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:08:39.0010
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: d83e6d3d-ece6-4638-c699-08df507dc375
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	ZR1PEPF0000E6B3.eurprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR10MB6574
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
+
+
+The patch below does not apply to the 7.3-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
+
+To reproduce the conflict and resubmit, you may use the following commands:
+
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git checkout FETCH_HEAD
+git cherry-pick -x eaf4ff850d97eb608482fa3497f1b89b2e628781
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120251-strength-outrank-ea4c@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+
+Possible dependencies:
 
 
 
-On 12/2/26 10:33, Lee Jones wrote:
-> stm32_omm_configure() applies FIELD_PREP(CR_REQ2ACK_MASK, req2ack)
-> twice in succession.  The first call shifts the value into bits 23:16
-> leaving bits 7:0 zero, so the second FIELD_PREP() always masks and
-> writes zero into OMM_CR.  In addition, CR_REQ2ACK_MASK is an 8-bit
-> field (maximum value 255), so clamping req2ack to 256 overflows the
-> field mask.
-> 
-> Drop the redundant FIELD_PREP() call and clamp req2ack against
-> FIELD_MAX(CR_REQ2ACK_MASK).
-> 
-> Fixes: 8181d061dcff ("memory: Add STM32 Octo Memory Manager driver")
-> Closes: https://sashiko.dev/#/bug/linux-92be9e12-b6dd-44b3-8d8a-00635a3c1527
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/memory/stm32_omm.c | 6 ++----
->  1 file changed, 2 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/memory/stm32_omm.c b/drivers/memory/stm32_omm.c
-> index 5ff63870421f..588e67bb1cc9 100644
-> --- a/drivers/memory/stm32_omm.c
-> +++ b/drivers/memory/stm32_omm.c
-> @@ -240,12 +240,10 @@ static int stm32_omm_configure(struct device *dev)
->  			if (!ret && req2ack) {
->  				req2ack = DIV_ROUND_UP(req2ack, NSEC_PER_SEC / clk_rate_max) - 1;
->  
-> -				if (req2ack > 256)
-> -					req2ack = 256;
-> +				if (req2ack > FIELD_MAX(CR_REQ2ACK_MASK))
-> +					req2ack = FIELD_MAX(CR_REQ2ACK_MASK);
->  			}
->  
-> -			req2ack = FIELD_PREP(CR_REQ2ACK_MASK, req2ack);
-> -
->  			omm->cr &= ~CR_REQ2ACK_MASK;
->  			omm->cr |= FIELD_PREP(CR_REQ2ACK_MASK, req2ack);
->  
-Hi Lee
+thanks,
 
-Reviewed-by: Patrice Chotard <patrice.chotard@foss.st.com>
+greg k-h
 
-Thanks
-Patrice
+------------------ original commit in Linus's tree ------------------
+
+From eaf4ff850d97eb608482fa3497f1b89b2e628781 Mon Sep 17 00:00:00 2001
+From: Jing Zhou <Jing.Zhou@amd.com>
+Date: Thu, 5 Nov 2026 23:20:58 +0800
+Subject: [PATCH] drm/amd/display: Seed boot clocks to avoid lowering pre-OS
+ display clocks
+
+[WHY]
+USB4 DPIA HPD can arrive early in boot, before the first stream commit.
+Its link detection runs prepare_phy_clocks(), which goes through
+clk_mgr_exit_optimized_pwr_state() and clk_mgr_optimize_pwr_state()
+and calls update_clocks(dc->current_state).
+
+At that point both dc->current_state->bw_ctx.bw.dcn.clk and
+clk_mgr->clks are still zero, because init_clocks() memsets them. On the
+safe_to_lower path, dcn42_update_clocks() clamps the requested DPPCLK to
+the 100MHz floor and programs it. This drops DPPCLK below what the
+GOP-lit eDP pipe needs, and the panel flashes white.
+
+[HOW]
+1. In dcn42_init_clocks() and dcn42b_init_clocks(), seed clk_mgr->clks
+   dispclk/dppclk from the boot snapshot(10kHz units, x10).
+2. Add a DC core helper, sync_current_state_clocks_from_clk_mgr().
+   After every hwss.init_hw() call (legacy_hardware_init, D0 entry in
+   dc_set_power_state, and dc_reinitialize_hardware), it copies
+   clk_mgr->clks into dc->current_state->bw_ctx.bw.dcn.clk for DCN.
+   A later update_clocks() before the first commit then sees the real
+   pre-OS clocks and does not lower them. Raising clocks is still
+   allowed and does not cause a flash.
+
+Cc: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
+Cc: Charlene Liu <charlene.liu@amd.com>
+Cc: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>
+Reviewed-by: ChiaHsuan Chung <chiahsuan.chung@amd.com>
+Signed-off-by: Jing Zhou <Jing.Zhou@amd.com>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 2f289740a04f08a5ce4b5e3c69af6e32ab4a540e)
+Cc: stable@vger.kernel.org
+
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c
+index 405145889ba2..ae3d762955a9 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_clk_mgr.c
+@@ -643,6 +643,9 @@ DC_LOGGER_INIT(clk_mgr_base->ctx->logger);
+ 	DC_LOG_SMU("dp_dto_source_clock %d, dprefclk %d\n", clk_mgr_base->dp_dto_source_clock_in_khz, clk_mgr_base->dprefclk_khz);
+ 	dcn42_dump_clk_registers(&clk_mgr_base->boot_snapshot, clk_mgr);
+ 
++	/* Snapshot is in 10kHz units; seed clks so update_clocks() does not lower the pre-OS clocks */
++	clk_mgr_base->clks.dispclk_khz = clk_mgr_base->boot_snapshot.dispclk * 10;
++	clk_mgr_base->clks.dppclk_khz = clk_mgr_base->boot_snapshot.dppclk * 10;
+ 	clk_mgr_base->clks.ref_dtbclk_khz =  clk_mgr_base->boot_snapshot.dtbclk * 10;
+ 	clk_mgr_base->clks.dtbclk_en = clk_mgr_base->boot_snapshot.dtbclk > 59000;
+ }
+diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c
+index d500a3210eed..6aacc4f77ae7 100644
+--- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c
++++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42b/dcn42b_clk_mgr.c
+@@ -242,6 +242,10 @@ DC_LOGGER_INIT(clk_mgr_base->ctx->logger);
+ 
+ 	DC_LOG_SMU("dp_dto_source_clock %d, dprefclk %d\n", clk_mgr_base->dp_dto_source_clock_in_khz, clk_mgr_base->dprefclk_khz);
+ 	dcn42b_dump_clk_registers(&clk_mgr_base->boot_snapshot, clk_mgr);
++
++	/* Snapshot is in 10kHz units; seed clks so update_clocks() does not lower the pre-OS clocks */
++	clk_mgr_base->clks.dispclk_khz = clk_mgr_base->boot_snapshot.dispclk * 10;
++	clk_mgr_base->clks.dppclk_khz = clk_mgr_base->boot_snapshot.dppclk * 10;
+ }
+ 
+ static struct clk_bw_params dcn42b_bw_params = {
+diff --git a/drivers/gpu/drm/amd/display/dc/core/dc.c b/drivers/gpu/drm/amd/display/dc/core/dc.c
+index 348e8991f870..422612da44d3 100644
+--- a/drivers/gpu/drm/amd/display/dc/core/dc.c
++++ b/drivers/gpu/drm/amd/display/dc/core/dc.c
+@@ -1663,12 +1663,25 @@ static void detect_edp_presence(struct dc *dc)
+ 	}
+ }
+ 
++static void sync_current_state_clocks_from_clk_mgr(struct dc *dc)
++{
++	if (!dc->current_state || !dc->clk_mgr)
++		return;
++
++	if (!(dc->ctx->dce_version == DCN_VERSION_4_2 || dc->ctx->dce_version == DCN_VERSION_4_2B))
++		return;
++
++	dc->current_state->bw_ctx.bw.dcn.clk = dc->clk_mgr->clks;
++}
++
+ void legacy_hardware_init(struct dc *dc)
+ {
+ 
+ 	detect_edp_presence(dc);
+-	if (dc->ctx->dce_environment != DCE_ENV_VIRTUAL_HW)
++	if (dc->ctx->dce_environment != DCE_ENV_VIRTUAL_HW) {
+ 		dc->hwss.init_hw(dc);
++		sync_current_state_clocks_from_clk_mgr(dc);
++	}
+ 	dc_dmub_srv_notify_fw_dc_power_state(dc->ctx->dmub_srv, DC_ACPI_CM_POWER_STATE_D0);
+ }
+ 
+@@ -6312,6 +6325,7 @@ void dc_set_power_state(struct dc *dc, enum dc_acpi_cm_power_state power_state)
+ 		dc_dmub_srv_notify_fw_dc_power_state(dc->ctx->dmub_srv, power_state);
+ 
+ 		dc->hwss.init_hw(dc);
++		sync_current_state_clocks_from_clk_mgr(dc);
+ 
+ 		if (dc->hwss.init_sys_ctx != NULL &&
+ 			dc->vm_pa_config.valid) {
+
