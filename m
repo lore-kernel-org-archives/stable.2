@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221165;
-	b=EfHSyk1l90oR5p4tkHJ3fVp3qezJN/90/VM1cHA67EKNDJjPPaUhF28r0ECv8oUmnS95
-	 45Q39CJwYUKMxBgrnoh9ra32q2mC1M6dxS45ttOG/JipDtVLLnPf1MMuBy8T1Aort5UOj
-	 FZZo9Uqdi9cVi2FvOX4nTFY314g+IRhuPKzFzxnSwqOScb3DxQ1lKZqXhnHDRKaHX3uNb
-	 D+QaaZrEHaV3ggRaS9eC4YYqn+VMOcDL3MgGnxnIHDeqSr3PX+PlPXjySqmVclB8ZcZX1
-	 e2o2ijzsefx5534ocXqfgdtorGs8hpbV7RRND86nyuAfuDScfQTWKPJTWClAVihGmOw==
+	t=1796221168;
+	b=WOUKS4skdzX9xHph89hlW/uOeLXfKkZWk+p77OHm7C5ejcds1wDTLnUnne/J843ILZZa
+	 r7qU5F3afPczwy7CNutL5QBbuk+AMxFeCwSI0guk++WcZpxyxDP82kfqS6YRNfEFo3EsC
+	 tjPBON7N+IKqTCdSoHGnE/H/c2z/ErPbgZkmvvfS02yj5twdNDwlNRIMGsMbkzOfi2PH7
+	 A68zMqV8N6WU0h119BEHnkk6sn8qUlzl544CeVA1Ln92p7AfLNXeWApBLfOxGYP52J5KN
+	 vPMNiS4AWZNx23Co/6CgmwF2PN3D4QOTvynS4yr0LOaOWgRfw5f1CKL9kQACAtjASow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221168;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UmoHUnLxfDeM34aY9/irM1GT+HI9a9l8OnO7WVLH8OM=;
-	b=uNAIlU6d8LGci5vsR7uTatfNij9RhPvojjI1p8LDUYD8a1nN0QS5+ViZBKt606NjoMIF
-	 fsWIUwLQzOPiw5YekyWTHZljbfGGuD6rR6WT5lkrzSy6DGqB5LxNG+eSIpHoS0f2u1hPV
-	 x7Py4hc6iXWU9OSlL2bkxbKEFOqgNBirBN4YbjkV6yDVWFqwjyu5GsXDmL8IMJPYxXGZi
-	 E5Wwp9MQXjL7vX0G7JlIs2uP0FH7Fx3aObHwUJEH2izsUbVTthwlMk8MxwiPqWPhVuAAj
-	 Pa1E2ikHgpj50ZBHSAZcYnJA9ktYOcLfttdeKsEBddH3+pJbYBOFDGjXsOdHpu+D80Q==
+	bh=MURwAp3mheMU2Bi3UF+8gTWSLR/8fuoP1O57uozXBsA=;
+	b=ZC8ibTrDaq4oobJqfr4Y1NctIZDYXywfeP0VdSuj6vN87zCv9w6MZSULJRm6tUlYnCzr
+	 dJxiBX6Ss7DrS3w2lcOTQfznkESQR7gytGmosYWRycj1CNCjJ3FzyGJcH8PxWvL3Ggszo
+	 Sus07gJcScDyXWBmm+EpXVOkf3lP3LHDIOqrBm8PJBkOMdbBHWZbV1DTgtfFfSneVF75H
+	 t29GmUFrxKKfG1xiNjJUImMbmEyy8A5YhaTxeiF/+93iRfgm9PmeHpzAn6CbqSoq3jzna
+	 nQdCjKXBY9CrA+WfsUek3zROqP+4YlFyuIXUvdr8suYubiCyJGpxao3KNsb5jefRAbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T4xoun3n;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="gfea/kuF";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD43B606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98EF8606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T4xoun3n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB5411F000C1;
-	Wed,  2 Dec 2026 14:19:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gfea/kuF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8E481F000C1;
+	Wed,  2 Dec 2026 14:19:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221165;
-	bh=UmoHUnLxfDeM34aY9/irM1GT+HI9a9l8OnO7WVLH8OM=;
+	s=korg; t=1796221168;
+	bh=MURwAp3mheMU2Bi3UF+8gTWSLR/8fuoP1O57uozXBsA=;
 	h=Subject:To:Cc:From:Date;
-	b=T4xoun3nZdjsKh+NIs1y/33mIvZsp2WkaRuNp2j2mcNjfcH0Y1FYHY644CNdmKsFT
-	 g3UsmukJMXG05ToERuLn1ndmTohAWDShuDCVaeMx+94PPO+TlkRt60qQbZe5NZk7ut
-	 jAWbrekgRW2rfYXOS5johYt594ttj3D5rTNmO4jo=
-Subject: FAILED: patch "[PATCH] maple_tree: update internal warning and bug_on code" failed to apply to 6.12-stable tree
-To: liam@infradead.org,akpm@linux-foundation.org,aliceryhl@google.com,andrewjballance@gmail.com,ljs@kernel.org,mason@kernel.org,stable@vger.kernel.org
+	b=gfea/kuF2SM0U76RpNfCmdseVqfDxOlu5Wmem2m3QIpRixP14H6JBHxCJQrB3ChLk
+	 gzafL8D5Xq6lwL0QiXgerw8QsfgUaYfC/ywqmpf3P9Ni6RamWT2ypBU9lSl89cXwyO
+	 AX07t8q++uDURw1nsjkN+rbS9gQKrHPeUqe1siSA=
+Subject: FAILED: patch "[PATCH] landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER" failed to apply to 7.3-stable tree
+To: gnoack3000@gmail.com,me@dw1.io,mic@digikod.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:12:21 +0100
-Message-ID: <2026120221-brisket-jaunt-0540@gregkh>
+Date: Wed, 02 Dec 2026 14:12:46 +0100
+Message-ID: <2026120246-game-askew-4ecc@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,23 +51,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x f51d35b81fb572c551e82ff72575d6dbb8e35ba9
+git cherry-pick -x 0ad8ea7fa7dc0f0d0e45f7ed4933d5433dac4291
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120221-brisket-jaunt-0540@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120246-game-askew-4ecc@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,233 +79,91 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From f51d35b81fb572c551e82ff72575d6dbb8e35ba9 Mon Sep 17 00:00:00 2001
-From: "Liam R. Howlett (Google)" <liam@infradead.org>
-Date: Mon, 2 Nov 2026 21:07:24 -0500
-Subject: [PATCH] maple_tree: update internal warning and bug_on code
+From 0ad8ea7fa7dc0f0d0e45f7ed4933d5433dac4291 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>
+Date: Fri, 13 Nov 2026 21:23:23 +0100
+Subject: [PATCH] landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-When CONFIG_DEBUG_MAPLE_TREE is set, call WARN_ON() once per site after
-the custom information is dumped about the tree.  Without using the
-kernel's WARN_ON calls, syzbot will not catch issues detected by this
-code.  The BUG_ON variants now stop instead of dumping and continuing.
+In landlock_get_fs_access_mask(), only add the
+LANDLOCK_ACCESS_FS_REFER right if any filesystem access rights are
+handled at all.  This prevents us from accidentally treating
+non-filesystem layers as if they handled LANDLOCK_ACCESS_FS_REFER.
 
-Update the non-debug code to call WARN_ON_ONCE() as well.
+landlock_get_fs_access_mask() is used when initializing the layer
+masks for doing access right checks, so this bug meant that we
+unintentionally denied "refer" (e.g., link, rename) operations in
+layered cases, where the same operation would have been accepted if
+only either one of the two layers had been enforced.  If the rulesets
+individually allow an operation, the composition of these rulesets
+should also allow it.
 
-The userspace tests asserted on dump_stack() but only print on
-WARN_ON(), so make WARN() fatal in maple-shared.h and have the maple
-test exit with the result of maple_tree_seed().
+The bug only manifests as soon as one other layer handles filesystem
+access rights.  Otherwise, Landlock filesystem path walk is guarded by
+an early exit for the case that no filesystem-enforcing layer exists.
 
-Link: https://lore.kernel.org/20261103020724.2614498-4-liam@infradead.org
-Fixes: f0a1f866aba1 ("maple_tree: add debug BUG_ON and WARN_ON variants")
-Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Lorenzo Stoakes <ljs@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Cc: Chris Mason <mason@kernel.org>
-Cc: Alice Ryhl <aliceryhl@google.com>
-Cc: Andrew Ballance <andrewjballance@gmail.com>
-Cc: <stable@vger.kernel.org>
+Reported-by: Dwi Siswanto <me@dw1.io>
+Closes: https://github.com/landlock-lsm/linux/issues/67
+Closes: https://github.com/landlock-lsm/go-landlock/issues/66
+Fixes: fff69fb03dde ("landlock: Support network rules with TCP bind and connect")
+Cc: stable@vger.kernel.org
+Signed-off-by: Günther Noack <gnoack3000@gmail.com>
+Link: https://patch.msgid.link/20261113-b4-landlock-refer-nonfs-layer-v3-1-02d7e42bcdfd@gmail.com
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
 
-diff --git a/include/linux/maple_tree.h b/include/linux/maple_tree.h
-index 691f6012daea..3892201d7efd 100644
---- a/include/linux/maple_tree.h
-+++ b/include/linux/maple_tree.h
-@@ -684,7 +684,7 @@ void mt_cache_shrink(void);
- 		pr_info("Pass: %u Run:%u\n",				\
- 			atomic_read(&maple_tree_tests_passed),		\
- 			atomic_read(&maple_tree_tests_run));		\
--		dump_stack();						\
-+		BUG_ON(1);						\
- 	} else {							\
- 		atomic_inc(&maple_tree_tests_passed);			\
- 	}								\
-@@ -700,7 +700,7 @@ void mt_cache_shrink(void);
- 		pr_info("Pass: %u Run:%u\n",				\
- 			atomic_read(&maple_tree_tests_passed),		\
- 			atomic_read(&maple_tree_tests_run));		\
--		dump_stack();						\
-+		BUG_ON(1);						\
- 	} else {							\
- 		atomic_inc(&maple_tree_tests_passed);			\
- 	}								\
-@@ -717,7 +717,7 @@ void mt_cache_shrink(void);
- 		pr_info("Pass: %u Run:%u\n",				\
- 			atomic_read(&maple_tree_tests_passed),		\
- 			atomic_read(&maple_tree_tests_run));		\
--		dump_stack();						\
-+		BUG_ON(1);						\
- 	} else {							\
- 		atomic_inc(&maple_tree_tests_passed);			\
- 	}								\
-@@ -726,16 +726,16 @@ void mt_cache_shrink(void);
- #define MT_WARN_ON(__tree, __x)  ({					\
- 	int ret = !!(__x);						\
- 	atomic_inc(&maple_tree_tests_run);				\
--	if (ret) {							\
--		pr_info("WARN at %s:%d (%u)\n",				\
--		__func__, __LINE__, __x);				\
-+	if (!ret) {							\
-+		atomic_inc(&maple_tree_tests_passed);			\
-+	} else if (__ONCE_LITE_IF(ret)) {				\
-+		pr_info("WARN at %s:%d\n",				\
-+		__func__, __LINE__);					\
- 		mt_dump(__tree, mt_dump_hex);				\
- 		pr_info("Pass: %u Run:%u\n",				\
- 			atomic_read(&maple_tree_tests_passed),		\
- 			atomic_read(&maple_tree_tests_run));		\
--		dump_stack();						\
--	} else {							\
--		atomic_inc(&maple_tree_tests_passed);			\
-+		WARN_ON(1);						\
- 	}								\
- 	unlikely(ret);							\
- })
-@@ -743,17 +743,17 @@ void mt_cache_shrink(void);
- #define MAS_WARN_ON(__mas, __x) ({					\
- 	int ret = !!(__x);						\
- 	atomic_inc(&maple_tree_tests_run);				\
--	if (ret) {							\
--		pr_info("WARN at %s:%d (%u)\n",				\
--		__func__, __LINE__, __x);				\
-+	if (!ret) {							\
-+		atomic_inc(&maple_tree_tests_passed);			\
-+	} else if (__ONCE_LITE_IF(ret)) {				\
-+		pr_info("WARN at %s:%d\n",				\
-+		__func__, __LINE__);					\
- 		mas_dump(__mas);					\
- 		mt_dump((__mas)->tree, mt_dump_hex);			\
- 		pr_info("Pass: %u Run:%u\n",				\
- 			atomic_read(&maple_tree_tests_passed),		\
- 			atomic_read(&maple_tree_tests_run));		\
--		dump_stack();						\
--	} else {							\
--		atomic_inc(&maple_tree_tests_passed);			\
-+		WARN_ON(1);						\
- 	}								\
- 	unlikely(ret);							\
- })
-@@ -761,18 +761,18 @@ void mt_cache_shrink(void);
- #define MAS_WR_WARN_ON(__wrmas, __x) ({					\
- 	int ret = !!(__x);						\
- 	atomic_inc(&maple_tree_tests_run);				\
--	if (ret) {							\
--		pr_info("WARN at %s:%d (%u)\n",				\
--		__func__, __LINE__, __x);				\
-+	if (!ret) {							\
-+		atomic_inc(&maple_tree_tests_passed);			\
-+	} else if (__ONCE_LITE_IF(ret)) {				\
-+		pr_info("WARN at %s:%d\n",				\
-+		__func__, __LINE__);					\
- 		mas_wr_dump(__wrmas);					\
- 		mas_dump((__wrmas)->mas);				\
- 		mt_dump((__wrmas)->mas->tree, mt_dump_hex);		\
- 		pr_info("Pass: %u Run:%u\n",				\
- 			atomic_read(&maple_tree_tests_passed),		\
- 			atomic_read(&maple_tree_tests_run));		\
--		dump_stack();						\
--	} else {							\
--		atomic_inc(&maple_tree_tests_passed);			\
-+		WARN_ON(1);						\
- 	}								\
- 	unlikely(ret);							\
- })
-@@ -780,9 +780,9 @@ void mt_cache_shrink(void);
- #define MT_BUG_ON(__tree, __x)		BUG_ON(__x)
- #define MAS_BUG_ON(__mas, __x)		BUG_ON(__x)
- #define MAS_WR_BUG_ON(__mas, __x)	BUG_ON(__x)
--#define MT_WARN_ON(__tree, __x)		WARN_ON(__x)
--#define MAS_WARN_ON(__mas, __x)		WARN_ON(__x)
--#define MAS_WR_WARN_ON(__mas, __x)	WARN_ON(__x)
-+#define MT_WARN_ON(__tree, __x)		WARN_ON_ONCE(__x)
-+#define MAS_WARN_ON(__mas, __x)		WARN_ON_ONCE(__x)
-+#define MAS_WR_WARN_ON(__mas, __x)	WARN_ON_ONCE(__x)
- #endif /* CONFIG_DEBUG_MAPLE_TREE */
- 
- /**
-diff --git a/tools/testing/radix-tree/maple.c b/tools/testing/radix-tree/maple.c
-index bfe4b8626c42..846c67e20e82 100644
---- a/tools/testing/radix-tree/maple.c
-+++ b/tools/testing/radix-tree/maple.c
-@@ -36502,22 +36502,27 @@ static void regression_tests(void)
- 	test_spanning_store_regression();
- }
- 
--void maple_tree_tests(void)
-+int maple_tree_tests(void)
+diff --git a/security/landlock/domain.h b/security/landlock/domain.h
+index 935e18b12b3c..d9ebf4857fce 100644
+--- a/security/landlock/domain.h
++++ b/security/landlock/domain.h
+@@ -262,9 +262,16 @@ static inline access_mask_t
+ landlock_get_fs_access_mask(const struct landlock_domain *const domain,
+ 			    const u16 layer_level)
  {
-+	int ret;
+-	/* Handles all initially denied by default access rights. */
+-	return domain->layers[layer_level].handled.fs |
+-	       _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
++	access_mask_t handled = domain->layers[layer_level].handled.fs;
 +
- #if !defined(BENCH)
- 	regression_tests();
- 	farmer_tests();
- #endif
--	maple_tree_seed();
-+	ret = maple_tree_seed();
- 	maple_tree_harvest();
-+	return ret;
++	/*
++	 * Handles all initially denied by default access rights, but only for
++	 * layers handling filesystem accesses.
++	 */
++	if (handled)
++		handled |= _LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
++
++	return handled;
  }
  
- int __weak main(void)
- {
-+	int ret;
+ static inline access_mask_t
+diff --git a/security/landlock/errata/abi-4.h b/security/landlock/errata/abi-4.h
+index fe11ec7d7ddf..9784ca645073 100644
+--- a/security/landlock/errata/abi-4.h
++++ b/security/landlock/errata/abi-4.h
+@@ -20,3 +20,24 @@
+  * that rely on these protocols while using Landlock network restrictions.
+  */
+ LANDLOCK_ERRATUM(1)
 +
- 	maple_tree_init();
--	maple_tree_tests();
-+	ret = maple_tree_tests();
- 	rcu_barrier();
- 	if (nr_allocated)
- 		printf("nr_allocated = %d\n", nr_allocated);
--	return 0;
-+	return ret ? EXIT_FAILURE : EXIT_SUCCESS;
- }
-diff --git a/tools/testing/shared/maple-shared.h b/tools/testing/shared/maple-shared.h
-index 2a1e9a8594a2..5f827709773a 100644
---- a/tools/testing/shared/maple-shared.h
-+++ b/tools/testing/shared/maple-shared.h
-@@ -8,6 +8,7 @@
- #include "shared.h"
- #include <stdlib.h>
- #include <time.h>
-+#include <assert.h>
- #include "linux/init.h"
- 
- void maple_rcu_cb(struct rcu_head *head);
-@@ -20,5 +21,37 @@ do {                                            \
-     call_rcu(&((_p_struct)->_memb), rcu_cb);    \
- } while(0);
- 
-+/* Make WARN() fatal */
-+#undef WARN
-+#undef WARN_ON
-+#undef WARN_ONCE
-+#undef WARN_ON_ONCE
-+#define WARN(condition, format...) ({				\
-+	int __ret_warn_on = !!(condition);			\
-+	if (unlikely(__ret_warn_on)) {				\
-+		__WARN_printf(format);				\
-+		assert(0);					\
-+	}							\
-+	unlikely(__ret_warn_on);				\
-+})
-+#define WARN_ON(condition)					\
-+	WARN(condition, "assertion failed at %s:%d\n", __FILE__, __LINE__)
-+#define WARN_ONCE(condition, format...)	WARN(condition, format)
-+#define WARN_ON_ONCE(condition)		WARN_ON(condition)
-+
-+/* Once state for the debug macros */
-+#ifndef __ONCE_LITE_IF
-+#define __ONCE_LITE_IF(condition)				\
-+	({							\
-+		static bool __already_done;			\
-+		bool __ret_once = false;			\
-+								\
-+		if ((condition) && !__already_done) {		\
-+			__already_done = true;			\
-+			__ret_once = true;			\
-+		}						\
-+		__ret_once;					\
-+	})
-+#endif
- 
- #endif /* __MAPLE_SHARED_H__ */
++/**
++ * DOC: erratum_5
++ *
++ * Erratum 5: Denial of ``LANDLOCK_ACCESS_FS_REFER`` in layered domains
++ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++ *
++ * This fix addresses an issue where ``LANDLOCK_ACCESS_FS_REFER`` was implicitly
++ * handled in domain layers that handle no filesystem access rights.
++ *
++ * With this fix, a reparenting operation is allowed in a layered Landlock
++ * domain if and only if each layer, enforced on its own, would allow it.
++ *
++ * Impact:
++ *
++ * In kernels without this fix, if a domain combined a layer that handles
++ * filesystem access rights with a layer that doesn't, the resulting layered
++ * domain would deny all ``LANDLOCK_ACCESS_FS_REFER`` operations, even when the
++ * filesystem layer granted these operations with a rule.
++ */
++LANDLOCK_ERRATUM(5)
 
