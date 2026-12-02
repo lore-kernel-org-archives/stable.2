@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209880;
-	b=McOFhht/VmiFnJ9ee5CV/epZHd534igkC+ZtTgJUrA2kxSFteUUoYm8S/N8/mDprG7FF
-	 VAVpCL+EcCQZPWXC4L5YO8uvE+yS1EOL9/wLETenPCk0IUFDXKSPKoD/M0uNP6I8RJWUP
-	 WwVQ6KT2Yfycp0ZKVsdoRFTU5Bj+Lcme0w0fNPbzed01qj/plhrsurZNmNRsgv1ebwwJS
-	 XRfraVqGLAIqhw82jVaP9V6uALHXGVPbuEaBWTVEE+iL7dTfnhSSIEm5javI9ASoXQqgh
-	 5PYK4Pv0dDuw1zF2rlJez8JQUpqtZ8n1uNtfLINDUK+PdOpVYGg0aA4+21okrIS4W1g==
+	t=1796209884;
+	b=G9pnxq/0wW43lmfsW5ItBsrr3SuFBQlyT+GEmwDHAamvs9hOiUw6iqdFNlFzBRPDlRo/
+	 +JUGgYLZgmu/0IeVTPEpwmEGco2SxGWjfvsREc1ZLlOnLHBSq4j1O4+iRb/cfxcuG3VhT
+	 S6pZL43M5EsN5AEvtmAKChRABqhW867y/SMAf7AVm0hoZSgQiRLDIBlChtMJmb6uCizCC
+	 OKjhhqiIil9XacpbLpsKv3lefAf9eX+haYNsXDVrbHYLtHmPv3K2lc8lv5kZglgMLtLD6
+	 d6FPvWoPC8/LDLXvKozqwwMnzeZyg6qlpij/jXa2kiz0onyz1nbAZC/6hcIeeX/DEYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209884;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9AgejtihmP8zotYmMYUndJ/qEqV5LS7Hnks08c9C2Uk=;
-	b=40cLYQMYA++tsx3r7WKTFuUdvSVFwjvP7cAZcgSJtBtlUkbwfDUBVdHRq6i5yPs826X7
-	 i6gXyR3gRW0VViP34KgQYL9f+XSEcWWuPUV8wDfeg/f41M66Eq9cGzPIBLydv6/dK5CV/
-	 uYxY2vx7AiGC0wz1P7M2ya58mdU3KeJYVF3r1kZ4QlXT3UZPU/qoZYFL6OgB+CJQumREK
-	 cADUSV7+DM985or4AAVxLg/e5yFK5epRlrB65Musk9IIueh1VnVnMQPEVz8KOX7tEvGW6
-	 N8+MvSCm8PgB4Hev/BD48yVT+kh1PQSqBynBLn/IezArw3ANA8wzLEctyGg3YZltCLg==
+	bh=+myhBv0ZGsl5IlZc7twfEq/G+NHiarDfdh7cm4EpySg=;
+	b=gixHavlf67NcRUTRhWvYr6I5RpwGIgCvM4XM+MblVLi4pwZKe7J+PnzsBcJ8qv/bAj8O
+	 sanKQgSsPbEr2e3KMPpsEUROQReF9UcKdi/WGvBlOjnyHiNwEOOH97D7hr/1ei5JlVG1D
+	 WC4B+LUsn6ve1GrjPtuEde5ccja2mysP8sckfn123CLR6sidQUp8YpzsUJ08cAnkE3RWo
+	 vm9gqK7kxYZSmT3H0QQctpnbBv7Ncxd6aogRUVVuWWujMyG2LWlTXpku3Ml4rdlHPgmzI
+	 iK13vKc1r7O/pnH/RfqUN/yrzM7TWu8Cmqg7pMjb8zkT8VQ7oD+i7WJoa+qnugg1NiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WOAPrdFO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p2FhBetR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A750E606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:11:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6AD606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:11:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WOAPrdFO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00B141F00893;
-	Wed,  2 Dec 2026 11:11:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p2FhBetR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE9EB1F000C1;
+	Wed,  2 Dec 2026 11:11:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796209880;
-	bh=9AgejtihmP8zotYmMYUndJ/qEqV5LS7Hnks08c9C2Uk=;
+	s=korg; t=1796209884;
+	bh=+myhBv0ZGsl5IlZc7twfEq/G+NHiarDfdh7cm4EpySg=;
 	h=Subject:To:Cc:From:Date;
-	b=WOAPrdFOs9TuBMwbIBNFe1OxmZYHgDEmvIUGS0vwzoT0VY3FNhPxTpk7KLLMXT+Ak
-	 o8g6wf2bu7qR2h3GT084gyF0LvWVMgw1Pn3sMwzydRgzImBbvc0bHj7aq7a78pEsWY
-	 bA2wZczrsigygK8C0AvZ9IukFO2hHjg2gu7cbP3w=
-Subject: FAILED: patch "[PATCH] drm/amd/display: Keep FreeSync flip timing across plane" failed to apply to 6.6-stable tree
+	b=p2FhBetR0FB1YPkTkX5jBuI7/aCZj19qDa/l8dMtdTsz0OXfadYDl1HilXodcSKu7
+	 rgmenb0vzQ/eSHT3X/8xuViDxcynS7Jyul3s9IQDLo5QdGYZWWz1Rm169sagflENun
+	 J1TnH/fNZAUu1UBvP5GXRnPJ6nS+8+5DM+n0rtvU=
+Subject: FAILED: patch "[PATCH] drm/amd/display: Keep FreeSync flip timing across plane" failed to apply to 6.1-stable tree
 To: davidralphhughes@gmail.com,Wayne.Lin@amd.com,alexander.deucher@amd.com,harry.wentland@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 12:11:15 +0100
-Message-ID: <2026120215-protector-guts-cb53@gregkh>
+Date: Wed, 02 Dec 2026 12:11:16 +0100
+Message-ID: <2026120216-omission-washtub-8d4d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x fff46a322847a54cf11d5af3d7fc7fa07bc71b29
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120215-protector-guts-cb53@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120216-omission-washtub-8d4d@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
