@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221221;
-	b=216vygJICiOD6CiBN9Fc2dyCilBBC9+a7pD4ZMdQevEbPHd6Day8JEGOkZRQ7Ody4SgW
-	 +CUl/EltMC2uU9JXucepJVr8eLWbc0H79dhfneOCHjnZQX5SbTUeIvjFFEjmOdFuKF7S2
-	 seRRm3F1U0MY0lWjoDOvP1pveVQ6aBWh/TO+sdX6+rlWM4gb3Z0CGuwpqMtGctJXievOG
-	 BTxLtm13+jwy4QGNJZFk16Vn6VujIbNX9/zv8xTpY8DlmONhYoB7y46KDjo8IIB4cDuKu
-	 zQsNSVTheH9b2LeOow0rdmy0zWx1qZzB+0Ymj3+87p7WRU2DNAU11/in++362mjA7LA==
+	t=1796221225;
+	b=hKTzh16tjVRSGEl1bZ1ty+PApCBsoyxp2KpUqyzf/MJShqlKuFMrydOwPoi9b0Q3HJen
+	 g86AAbn9ZfKBQGjpay2UQuwi4FWA51s6gaQnM+ylTDynEZGNwuKlg5YxNcNT/DQp8TZxR
+	 FI3lIWjApQkVU7oHwHOBRpPcAF91x3Ch+zRIQ1Yc/gLv52LiolEeXEnPLNVZkqCxfZiS0
+	 5Ugaf62B0Wk1MXGxeunuZ2iqZ01grPgZ1rcsO4GjGPiV2TuvAGOiGpZxR2dGymrYkp3x3
+	 AyqFn5mxVIArU416crjNzYMbLjpwt3dg9zgkYRvU4mWHGp/FitMRVNgSSPtrB2osP/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221225;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zfxKBA5lPwqUSXetJwiJuabj2eWm+wCtwiHg5MRLjNQ=;
-	b=KCmEWZmHWUugrlnQvS9lIZc7Pn8T0nabxE5XqeE7UaYipoelOS3EEH3TsTS7P0MXueqA
-	 ETd5fJ9wY4fCo8r2hBgWIBhWzeB1YDGX8bUOjOfn7SJVNy04jd2gvXuKP3C4LrnXhYLzK
-	 BurO1vTlP8Wa5ekmFX2lkBSQitZcdKiTn4d4wbh4PiU2S+jInPJxAPBUV3NyfHtDBYzVC
-	 uneHADAZbt1P6OaLQcnKPdOmqPiI6q4Zra9HUlDIfkDWOJ0WE8lldm0EhQKPH4hQ6/qTO
-	 ZXANZ459x4h2M5Lfm1hDDfP9D5jmB0U5uoCqVsswQPPmkxTBWcNFX60f9M7du8ss3HA==
+	bh=9d2wZibm6ZrtU2/25xsMsXvRzmg5Mz84NDo2n4EBGx4=;
+	b=oqVM1auOJu9nVNPFziiHwrjzlo8Lv8XkVpH7BwrbrDzTVhsHvjFo83RhoUjYHHAJdIxJ
+	 6UdWBXvKUu9x3uezZ6mWK//mLR5Ee7XYiRkzl8Emnnh45rrqqRLUFS2COp+kKsOJLjqu6
+	 HKTQ+PLHWUHZXhULgTAse11enq0qW7a3+ZUs/LKLOXtUhNWBPJ+DrwnvR+0+BIBo7hWCY
+	 DsxiuQTuACgFE5iuvAC8ZbBYUqrlGvydOd3njG28G9f4D/5PP27GrCXYxl+F9pV/L3f8M
+	 Hu1Fpdc9bO8xhOn6t8z1AJe3sYqCY+B0DDJcEhWjnTzGCCkTwk8bUvi4O5IaAxW6lkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KnnyQ8v2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x43ukkE4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE4B3606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:20:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B54A606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:20:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KnnyQ8v2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D483C1F0089A;
-	Wed,  2 Dec 2026 14:20:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x43ukkE4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BA821F00923;
+	Wed,  2 Dec 2026 14:20:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221221;
-	bh=zfxKBA5lPwqUSXetJwiJuabj2eWm+wCtwiHg5MRLjNQ=;
+	s=korg; t=1796221224;
+	bh=9d2wZibm6ZrtU2/25xsMsXvRzmg5Mz84NDo2n4EBGx4=;
 	h=Subject:To:Cc:From:Date;
-	b=KnnyQ8v2uWyis7Abo5OcoOVFOpakkXeDskek+kzLnm8cfWWy87caglpF7SmRVdImp
-	 CzZ+W2uARxr9RhybOuzc0bVYfBAdkgLPmZDjJxm83PZUa4PNCXg88f9xcrxYz4BUW6
-	 mCghmxgv2skbwWgjanPzCesXNLDDkOhbPUTQc1Jg=
-Subject: FAILED: patch "[PATCH] mm/huge_memory: prevent losing PG_waiters in" failed to apply to 6.18-stable tree
+	b=x43ukkE4hIX6NLAMUmUhYamYTDs+62ZB9mfzULk9B3zo/5JGYiKIAsBzz41DF4LQU
+	 w7mqnPlRuROnYrsAPLz+Kof8QSY+S8/gvnp4vNpO33TWJVqJc71P2iaj6hRc2BIR2a
+	 VisIMTaS/3N92MLdcCaVis4NRs/QMU0wrT+UF8mw=
+Subject: FAILED: patch "[PATCH] mm/huge_memory: prevent losing PG_waiters in" failed to apply to 6.12-stable tree
 To: ziy@nvidia.com,baolin.wang@linux.alibaba.com,david@kernel.org,kas@kernel.org,liuye@kylinos.cn,ye.liu@linux.dev
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:16:14 +0100
-Message-ID: <2026120214-jolt-buffalo-cdb4@gregkh>
+Date: Wed, 02 Dec 2026 14:16:15 +0100
+Message-ID: <2026120215-fetal-threaten-7c70@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 7183af7f01c839ecef87840a90c0d8c5843f37d7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120214-jolt-buffalo-cdb4@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120215-fetal-threaten-7c70@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
