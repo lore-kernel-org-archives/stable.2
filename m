@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214997;
-	b=CuC89D1+OfrR0owr1vtb7r5N7+gOMQX2WjJEJUGus6jZYTYffL2ezXBXuz43ze9e82LL
-	 v/80C4KbuD4i5SqbJjAzzAP8e9f6lGuAu9gH8q9bK1cE9EozCVohGjbUCgeUrCWfvzfZQ
-	 9EkHfzGqCQvJLwhiSv85bES1j0KCRp/hxj3XRui0vFq5RcNawNEoXbOQELCnvUAZvBWaY
-	 HmLUeYSDrXIzPfzazL5xdEptI/gG7iSoBvZs6nkziz0q3Gud1D2Atq2nIb5cAUQbYnJnN
-	 U1P1Tpq6dVL0MAY9Gl4YyIVw47qE/i1iNwdwPQ34tcsIQKz0Jw4kIU4iRqy2CORaB5w==
+	t=1796215040;
+	b=hJ9Ww3Y3NmNCsDE9N23o7XkpKUvKF9mchsJ689irH8GG004jn0YONNG600Pydg330zkA
+	 DsrminCyV7j4/it6l5K/q0P7lnE0gxIbRNdQZF/JleFRY5yIewnvlpLy7g/5a+UzGWOM+
+	 lMEqGqKbQBqXL26ZZTtCkSUOHhQpPsHHmpQn0JBopmNCh1jNBEuozj9cIPzcIyvDwgfXE
+	 nxzty2jQbhdhsMNJfPD5/M5Yu4os53ThBOCYucP9zUl3KaMJalYE6MJPMkFebQYtPFW9E
+	 j+ziP7DUJ5Dtj1Dg4j9E57wGZwUvuTguh2TMmYsanSelIuDqfAdcrqpUj+6udXLU+2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215040;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=uolXV8/OVN2gnQnZTf1yDsFvfN2ddfd6t2RraOEceDY=;
-	b=aZiSj5Qh2aDGI/NYfm4pyTA7/ZAd0RXLHFvOGiaBAV3y7X1E2I2Ygj2ibs5QUkJajNvs
-	 who6HS0IxhwRde2BkcTgLSlkmmuXkGHwH8DIb8ZToiuUBNWqQOxzaWa30fr/MYy10P/2a
-	 EVvrOv4iZtOWz+C34FF6JUemEl3gkvH3wqlenPK3D8hUxeegpVmPHnQWDsbJZ8/7zRuUm
-	 UmM4fmeyWgTd74MW+ZGJMWPHYE+u0yQs3FHQMy+19n8/3LKcUabnyVotcES9IaIK0Q/Jb
-	 UnUjoA4Vm8+ejrvhsbmmFV78w5LZ7sS59cyny8psXc3mF8D4IzfVhc09eAFqTHy9NAg==
+	bh=01KFxOC+KDw/bJ7cFgYZivF91TR4kUW8Ci8sRYVyR7g=;
+	b=2Sa6460v6wlUip1nwvdnlTuHGVvzZsKIx5ECuXzLpjfVZiTFUbfeyqod6p69DlTBr8h1
+	 3PdbQt5G4lBLyu+3f0WXwzxNaOFKkunuKz/EG97tAd1yQN9aiWF4V3TuO7G5TMLAqH9yQ
+	 ORJnvRXsNUAYSih7o5Hpddki9kgjpLh8RsgBtYjUYhRXYxoIpSSPA5CR08/RGurnLA4Lx
+	 JH1tszZDQv3E76MQK3xXT+bJoMoJPhbhATSL/izghlLxBhvvs0gAZyx3e+iAie1fESOVs
+	 Y0mcvubvEZHpv3/tayF+5ozu7vNsVFmVoQwmkNmMUCMzVJsG1gXSOOPC/gcpFMXhqEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8p27To6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wLedmU/I";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F367606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 12:36:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E267A606A32E
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 12:37:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8p27To6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0E01F000C1;
-	Wed,  2 Dec 2026 12:36:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wLedmU/I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3241F000C1;
+	Wed,  2 Dec 2026 12:37:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796214996;
-	bh=uolXV8/OVN2gnQnZTf1yDsFvfN2ddfd6t2RraOEceDY=;
+	s=korg; t=1796215039;
+	bh=01KFxOC+KDw/bJ7cFgYZivF91TR4kUW8Ci8sRYVyR7g=;
 	h=Subject:To:Cc:From:Date;
-	b=r8p27To6nvbc8FgnK/gwlHw4i44pXzDmJ7/EphvkAz97NeqlcD0W6kzo2VYI/vjmd
-	 rYMWn55zJA7aGEWzV9VW6UPCJO4r2pCLcwFOcZ5hLS7KLgovjCzkaZ13ub8XIAP0L8
-	 BKitreDUxXSQqhsfoFjlFN3zpdWmSY0TKZQWVQxA=
-Subject: FAILED: patch "[PATCH] drm/amd/display: Hold the VRR vblank reference only on active" failed to apply to 7.3-stable tree
+	b=wLedmU/IzIz/Aou688JEg88X3C1DpSIIoWCFQFiy98hKoXLeWL1+ymiP4PIjIjewp
+	 Ah/qsvFTQqNL3Nsj+7x94Dq6onltkSfUUFsHnv9o8vdwZweH+81t1z7ztly8UsKLDe
+	 x+2taxdnuBQpDZw0o6P9ObBmT8URygry7aphUvOo=
+Subject: FAILED: patch "[PATCH] drm/amd/display: Hold the VRR vblank reference only on active" failed to apply to 6.18-stable tree
 To: hugo@hsal.es,Wayne.Lin@amd.com,alexander.deucher@amd.com,ivan.lipski@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:34:45 +0100
-Message-ID: <2026120245-early-dyslexia-23e5@gregkh>
+Date: Wed, 02 Dec 2026 13:36:14 +0100
+Message-ID: <2026120214-skype-ungodly-24b4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x ad40065dc8bd5a5e16b13523d9fef6ac94cf2b66
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120245-early-dyslexia-23e5@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120214-skype-ungodly-24b4@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
