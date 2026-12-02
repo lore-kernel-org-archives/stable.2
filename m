@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219336;
-	b=XP2lIGQWPOqeZliGlNXs0hMbW4pKtMUWMFwNNW6ilKG3kDGx8VOILGTivzlRMMAj4H5f
-	 rqvWZmgIA6qjhZAlLv/lUJY4akDdCVtMdQ/vjs2SKPWqQYP5nCQshZLIRmihWcbffGybV
-	 MnAGdOlaO3Hf/TtldzP8PV8rTS9EZWRrjWp1TOi3z0HDC2t2y3lU19e2Ex/tr4mH9uZU1
-	 KIP6/b8elUn9hMmV/MtSUnbG5TGnpUAngCSw5N6EGsZgIYjheBhH2wmXU3K38hFGGmHgH
-	 p6r3lBRh1sUb14PG7IJBhyJGp0AW6hwQRfGZxbTHasoC9AxBSCMfzaL4lXkRUaPo6Fw==
+	t=1796219338;
+	b=hhiMJOD4C3FFwBj8E/fb6FqxdnH7vsx+d3go2qYvgvy3+5w5oZajGQXUpoZjVINwL+lO
+	 dx/3fQCSmTv+rwbn5ddtTMCOikl4dscmIyKBO34KUl1LRLZ9X3Ow0HVvJ6SZVX2QxmfIu
+	 Qer7SQ5fizHapU/QioO+b3oBYbyX8u1Nnhm5unFIKlXftie0ZaHgpCZKYm5ftvS1N65XE
+	 gY2gvUNwy7Elfp7/So22qPqchZFSNUbuXqpL08B7HEnawXffvnH7Ic9aZ2hUBkzA9JucP
+	 3gDBK+YKY6RLVcym9nmQT5GK3mu7/pvRv9fsLV3WMVPGgutuEEo544HWiCiq87UP+5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219336;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219338;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=G/6WTJFzXLe+V3eRk5nRxHQ+bYwIWDJvVkf/5/9W+RQ=;
-	b=43eDjTzrbIoT3UxUKqb6If+5LWqH0hQijOdQJqlGehKQQ6UPpdm0Xo1WCAWIzO2may5s
-	 0Ud2yqFf38Q2txr/JnTS2Qtoe2FIJROOIxLPqUag7OCKQ85JtrlEcy7ihIealhDxy1JJe
-	 uImEgR70q1At2ePL43W2cjeMUNLTSwaqrHV/MJ7MMyIuZElxDg6XrBr+FuFo2JijLPeF/
-	 2hZF7pfNYpUcvr0EwSWRNzvjN9Ijna+M8myyeCVJPCg3qnPuPndSf2r40CqS5/NkdDB+g
-	 W5il5QMrVAG1jNykX67N1yW2gzBONAx87XmiwSFlDpCrq5qm8CMTvBmku+ceDPFl5mA==
+	bh=aJvM9e280o1ukCkMF630zYUAl0pH3gG7asuRn8kYwzk=;
+	b=Qx7FcRkvsLQSUZPV/g9uSpYeskTb1SaXhe8JVFbORswn5UaggqwlKhVvJrHN2LBGSN6m
+	 ie9P/sWsYvig+DepoTaN6U/juwjetUgna41XRIwsBMvgJxmmaDEGnKOOqkxFZdqltXzqf
+	 Z3vppA6Wk1cEfoKkBBbAqFpFLXKkIotj8zvQv00VxF3f+rCVKpjFtM+8+JgwGhSBEzZo7
+	 Iz4I/J3jDbwOlSZuXIBsEqj5mvwQBpY0eLgr1/JrqLkxSg1kv7vvXBVQjevm7EdbbgH7i
+	 x4rII3dli7LJFoobazjEiXgUHs6c0TJULo+JrszVs41akV+8XOHKH+x+PlF+CdxdFTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2212JoK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Cfpn/TEx";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02124606A330;
-	Wed,  2 Dec 2026 13:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1C98606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 13:48:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V2212JoK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94C791F00923;
-	Wed,  2 Dec 2026 13:48:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cfpn/TEx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4DF1F000C1;
+	Wed,  2 Dec 2026 13:48:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219335;
-	bh=G/6WTJFzXLe+V3eRk5nRxHQ+bYwIWDJvVkf/5/9W+RQ=;
+	s=k20260515; t=1796219337;
+	bh=aJvM9e280o1ukCkMF630zYUAl0pH3gG7asuRn8kYwzk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V2212JoKwF9zDStyVjWwFQSKzHqXJVdg4RlEe1HbjjJWnO4XppJJGtK1cxaG9T5Jt
-	 5uB9ZWS1Tnal+rPmm6rNNxBR+irv4XGyl8eS2tb9UFGXvn6I9BwszXMknf1R5AWOuL
-	 FZ5wQZ7oqFLN1HbM7PeEO/BbEF3TV+ZDr8eTltnRHIyjcHwPbQ1b+q3l9sZZrEMO+X
-	 Xlw4fnZVCh7rUAHPfdd/d8CNYuTxMgTDnAEKxvWZAJeg2PO5Drr1US47le4uefbP5G
-	 OSzEgWvY0dm4Elz9E/E6+LJUgxbchy5TbS7/7Qk0J3Ccn9tfpxUkraOj682lxC4O0o
-	 LxUjccL7iwb4w==
+	b=Cfpn/TExE06lxcSx/iosJuMe57yU0EWi8y7ShUVscBZceikVU+n4bB6Cm9BYLoSPX
+	 gdE/HSJI+PzoUfeGdOe/Xgv3LfoknwdMnfvadcOe1MWO3hmA+o0sWI/Vm2n5vq2QNz
+	 Lbn6p5kkFZ3moHg5Eefx08PzF+oQNPlMrE/mFb4KKzleMva421KjSaJJ4lRkr3yL2P
+	 TtIRrB8nVN6dsxSJ6m+lYoYIaBmKbey9Ixg/Tv5LofXk3he5BGLVoqjc+ZVQhyrOhe
+	 DNXDE7mFkuTUd2dqHVTtLkK1HYjmohEck0EWuHl6u/AqUKE/NAuj/tAck3SNu5TUbL
+	 S4042Aoz+xhPw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	hdanton@sina.com,
-	birenpandya@gmail.com,
-	hverkuil+cisco@kernel.org,
-	linux-media@vger.kernel.org,
+	dhowells@redhat.com,
+	jiayuan.chen@linux.dev,
+	imv4bel@gmail.com,
+	torvalds@linux-foundation.org,
+	linux-afs@lists.infradead.org,
 	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
 	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.6.y] media: cec: disable delayed work before freeing an interrupted transmit
-Date: Wed,  2 Dec 2026 08:48:18 -0500
-Message-ID: <2026-12-01-1-daily-reply-0005@kernel.org>
+Subject: Re: [PATCH 6.1.y] rxrpc: Also unshare DATA/RESPONSE packets when paged frags are present
+Date: Wed,  2 Dec 2026 08:48:19 -0500
+Message-ID: <2026-12-01-1-daily-reply-0006@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129-cec-xmit-66-v1-1-16e56acc44be@certik.com>
-References: <20261129-cec-xmit-66-v1-1-16e56acc44be@certik.com>
+In-Reply-To: <20261129-rxrpc-frag-61-v1-1-49b8e1820511@certik.com>
+References: <20261129-rxrpc-frag-61-v1-1-49b8e1820511@certik.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,9 +66,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [ adapted to 6.6.y: detach blocked transmit before draining timeout ]
+> [ adapted to 6.1.y: copy DATA at input; RESPONSE already private ]
 
-Queued for 6.6, thanks.
+Queued for 6.1, thanks.
 
 -- 
 Thanks,
