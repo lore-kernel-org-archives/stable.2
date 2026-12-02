@@ -1,120 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201053;
-	b=xusnh34QsQ8lpQ+cOgo2d2j2hMmmJdFmuuF3a3pNkib+YL8ctmwGEaDQgWW7YmJjDuMN
-	 Hq7GOtMcHqAj2QhWBkH+Lc1NJAW+JkaoiIvlXvfamQjzNjXALQJSVoBviWtdhx8NA8KWA
-	 qLk1L306M29dSfXuNPU1y3Vn9dgw74XH8IrnkLEJ3eI1Iz43hJ3mwYRbCa2VlUzw5mA4s
-	 fTI0VsIRORjLENiWIAOH0YeeBEWcBW6dAUFGBWIbVDmsL8SFe9iEw11DrzzpcfzBuwU3a
-	 bkW9siJpFE409Wq9lAiazEVnJuzCfra7gd9cwev2fT1eAWRoG4JjzO5NYpHcg8kYzCA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201053;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=6R4xH0SnTclyUOB+CTKyMGicFNmj0DkrHn+gHK0aKto=;
-	b=iUe57fcy9ax0b7l5ViXrGb5JYjMTRfH7Qn546XbEs7x1YcnlY+FuebsSXHM9PRLE2Ikm
-	 bKiJhDVJ9K48F5M77I1ByzFMaI5FM0GpUlK/BBvdjvcr5O/InuHVrGnnq6JtIdZME55lL
-	 nqnQ5SbsNbhWfP8ZO9ULt/EP8JVUHG0bLAAEppmFdWgXHRy521SwR9BWeWh6F1oMdV23X
-	 a2gwSNLCld/CBV2X1ajIGncBeS9MV1kzPNl1MDp9G2RMbf4OfdJCtYmUJoNys5GRYMgUl
-	 6y8SwMJb0j4lBKzVht8/m6D6HmBsKjNieLaLgY9UtRs/kmtw4QsrwlYmHZIIdszssXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SdTC1OnX;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WMjt2sLt;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796201056;
+	b=n/1Df8Vbsrm1rp/+saawy+cMvIZG9U1tR9KNkvuSWJwYmSo7BKlObav29hy6jVDQEkNc
+	 bYo5HJoKVR4grGrUqmSXJ9vNFUK6XPDIKsbeKERrzbu8eikooRC3vcJ8T1XjMkDPYecMP
+	 8hK25T4tK00fQYbHO8FsYtRO1B/OgnQHqW9XtSJxfIO7NpPQeJyiMjXRl6uDIcSxfqidU
+	 l+CTsDqWpTiDi/UB1hepyFomlQQyDWdzvAosjT2RsonNDfPhABG+omAf3dRFlyrwgYoo6
+	 eYOWD4JXrgnqL4cQDdKgJIBoHTzqYPRhgPCfjwPKIZ3zqMd4M8r8oQ/l3CPoWXsRarA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201056;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fxI2OOUTJNQ6fcjoN1xF7Mh9H0L8+BaoGy0Gj66kb+Q=;
+	b=ShEA08bzjfOwCIEsAOXEvLyQCsrMcX/1kYCXK/1hXamY+pH/Hug+q49A2uXBat0jg8se
+	 +pnzyY5hY9cohbQxuV9IGJgqZTzChwDOJTrDthRlJziE8zfr8QU/ArkY2TjlQGcdnhXFN
+	 cXEtrRd+c6FNezhndZnX2Y/pcqAdOPozgfeDhNalGfauNbXrj4KDmjfhdr2vbt8x9qEHd
+	 Klk2/kO/7ho1zhKMeUeSjVwS9stA/xvV7jjuVm83KitZmej5YRK31jeoxfZvfsZfmLp0H
+	 zZwEaa5vUuBoh81jddC7IyzQd0K8NjrJRVB10kAwvM2WYm+94AaAyOeq/mFBw/zi3SA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkwS9vI0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C274606A683;
+	Wed,  2 Dec 2026 08:44:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SkwS9vI0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796201055;
+	b=GrJA2lvjoB/B2Wlx793gpYhlq697B4e9+Mmc6995NIyRHty+SQAmnk2qCHY2nY2ApfrV
+	 akFd36X5dvZRo9KIWT8r8BPll0IYLsEM0o6lsQt4jUfxWJRQmF7dsgG5yCuQRw++p7JcC
+	 NEBsrHEk8sNTmgVqOiJcM9wKrigJab6q9+k5SHvUkM39dM9pJViX6Hf86t2iakp8urGGY
+	 7uvLikxPEbsGLhYVPbszKftHgDa4YGrVDGzx4HiaRGi7X1xitqCewJNLjqX+70/zJzVJa
+	 V0TBUnpWiRi+q/QUH0bbgcQoDWMCB/K6dDCb5x0HrP2/udFRzHXvhJvq1ldqG0N36Xg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796201055;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fxI2OOUTJNQ6fcjoN1xF7Mh9H0L8+BaoGy0Gj66kb+Q=;
+	b=oQlqacMiBceMgivyWGiPdzJGUE6xSSMrSCKDnFtM8SYD5CZE4IzXVpl2WWrZPTVya1Vk
+	 XHNuqvTXfygx68Bf3c5ZZFwzW2+25YxllQH6LQU/3/rVHY4plSJqlL8kej+WpX+J2nLb6
+	 y8MdcSDciHhnsjC/PmaLCUcxjFmMPARMfFrePLMLjr3fM4evYWmSfWZpopFAAtHSsZpoZ
+	 JJSQUL82xZ87+/ilxdl5Ay5b4EBk/I7ar3zRncQF4MgdJWSYp4zBpHJ/JmoL506gY5rDz
+	 My3V5yMA/dA90881uy+OwSKhx2DWvStMIJfYJA/Bzpc9VMm5zOjYKQmfvoUkwyaz+4g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49987606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 08:44:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49987606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SdTC1OnX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WMjt2sLt
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pBal3684840
-	for <stable@vger.kernel.org>; Wed, 2 Dec 2026 08:44:12 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	6R4xH0SnTclyUOB+CTKyMGicFNmj0DkrHn+gHK0aKto=; b=SdTC1OnXn3Mi14DK
-	SPM4VZBqutdjUzN41NwW/JDs8ktAcpY0StFA2xedoOqMfg6tmYdDNhcZyKC0x8kX
-	/5p18d8xbNTgWd7yNH0G+dFNJ6d6vkUB3m2GS6Tgjlu87XdkkBOW7ireskjkuB8W
-	R1jm4X4EXZ+Nn6Muwz0TvL1B+c0ushAwKfXVeokXK9/EwMcBuM4TyohowyezD33f
-	/vJawBVIuhJBkbR5gjnLJmOgODitTv1+jrd927D6cAwFZ4fQBqZY4AQwPolTzE5T
-	RKCBlXnID69d0DSUS5ZAjXTw15OW3Z12j7+PS8mdJOJaTY5GLBuVhustt+ZMvBMG
-	JTY+XA==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k1anbs-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Wed, 02 Dec 2026 08:44:11 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93cb7f9bb86so2429924585a.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 00:44:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796201051; x=1796805851; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6R4xH0SnTclyUOB+CTKyMGicFNmj0DkrHn+gHK0aKto=;
-        b=WMjt2sLtd5EmIPeGcbodai9d32VWrBo75tiFmoor3wn/SKeRw8xbU8qNRAOKxOzPTI
-         AafYr1+S4YFwqoGCJSIii9vWen3lBx9vaU9RnIedHs/vV+z2+Omf1icyulDbnmtKIjyf
-         +yzT6zAhBT1qTmQeTeAwUhAL9yHNPvQMrzQZCz9aNcNk79fP5vHomCi/or8z8EMWoV7s
-         4kKlKilgYvU9yjpeoxJkFIDXhQm+HjLj54PpuCIMvT2uSTQDf9ECQ8nhugBh3Pr4dFcM
-         KRqZeCHZkpu6V8PMfu4BSzT3FWPUwghFPlAUeYpk58mxv+Pvn7OdUSQaBb/G3dL/BRvg
-         WcoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796201051; x=1796805851;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6R4xH0SnTclyUOB+CTKyMGicFNmj0DkrHn+gHK0aKto=;
-        b=xKuLbE/yTTrRfBzmXRy0fw23X6PrM+lp0EbqoEdhtroOkynZsyh04ebrixiDClEOHO
-         YolW4Ze0k962RZoK4Oim2K08VRfMxAmg362AK+f7xC/RsgdU0RRdbr9lN5hET81lyI3w
-         8lswsoOXKLf74YxrKwzjq2CERxTaAs5XmjN0kj41jJqJJWeHISEMSEXC3N92xYl+KhfB
-         rQs+oaIQRGSfiUdQJcN1eUrzw25tD64cesdr0tsL7iF2XhWDtim3+zv0NneZqZdAi83m
-         bqAopmRc5oNxxxu2eJrPRZUfAN/bO+58i05qfmXS+mHr7AkaTkoe0+mGz2kDJLPiPiDo
-         yQ6A==
-X-Forwarded-Encrypted: i=1; AL+hErFGepBV5YZpzk0vt0O1FvTktLoqyL+78YVCCyWEIf4C1FI1+Ve+FgapPH01Qv4NxTwkrIWmNl8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9zY5H3Wbf4aqTi18thcPN96DMu59+GgatjqN40/jD6JfaO109C
-	fq5WPkKhsBUS/K3z7C3Eh4n/EFjl9gfCvKpJ/Tql+/7E68DvQU2zqQwO8uUNtPK6+kCKfS1hYdE
-	RPAOvPzQe4yYzn6vx9iNuBmRX7mb2/4qiMdc7WClfpX0m+HjFVI5xt2SqZjA=
-X-Gm-Gg: AZFdTZe5YMiuLn0HPO5Da3f4jSDAeD+R/kZqIR/DEKStrTagKEoyOmQ8+/HRc/5FWmY
-	tmzPqV0Edu2y9JYUTQROM2S73ITPfvsxfCOppAPYWUofimLKCgLQUUcBQZi97DeUkFEr3GiIDNc
-	yJUe4PTDbTLgKd1CepjGkvFW2OGGFqOv+aBjJb/DTVeJiXCECeAIEV+A8DFy+aLXYrNcVRVQWdV
-	56vZBCKo70rVS4+ruLdjL3swTssT7WtGjUqF0arKbiWiPY7lP1dBVAihDuFIWK9CIzwCoYq7N5C
-	eGMRTamy33hID13/SUVct2d09y0KaPrPXgmnA4NfeLVZXOK5MC9QSRiq4eKe5rr87y2CUNGFgxH
-	flZtHP6xzvt/3ph7VVSzH6rX+o02NrOYkQr8YHR+PwEoyev0VUY+mfYqjVp/fPsagAx7W82Omjy
-	ZaHGDDIIfa/0en1CN7zBCDbW3U8ETqF4UNjnQK1j1LEqKFWAsAWNlQNw8kMFgA6A==
-X-Received: by 2002:a05:620a:6487:b0:949:9a8c:7052 with SMTP id af79cd13be357-949bab1577cmr6362723285a.70.1796201051439;
-        Wed, 02 Dec 2026 00:44:11 -0800 (PST)
-X-Received: by 2002:a05:620a:6487:b0:949:9a8c:7052 with SMTP id af79cd13be357-949bab1577cmr6362720385a.70.1796201050991;
-        Wed, 02 Dec 2026 00:44:10 -0800 (PST)
-Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1702283465e9.14.2026.12.02.00.44.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:44:10 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
-        Lin Tzu Yang <rongh7426@gmail.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org
-Subject: Re: [PATCH] gpio: virtuser: fix one-byte overflow in lookup entry key show
-Date: Wed,  2 Dec 2026 09:44:08 +0100
-Message-ID: <179620104642.5811.13679014746531220694.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201024151.872725-1-rongh7426@gmail.com>
-References: <20261201024151.872725-1-rongh7426@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id A94E41F00893;
+	Wed,  2 Dec 2026 08:44:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796201055;
+	bh=fxI2OOUTJNQ6fcjoN1xF7Mh9H0L8+BaoGy0Gj66kb+Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=SkwS9vI0foypWIuMldx2BCmTW3rDLdPjvKHEr6MThQqvsL09N/G0/KZGyFL5VLa75
+	 kYBjWePSxOVTaWSiuy0naSRFve1KceAY/3bBy8knD/BwRPt7B2KQx3piMcHabfXyx4
+	 aw1Vt9na7oWYdb+UZvr3zEMUPrpdQ8EsxntKmkPDECGTuH9Epg85kAIsSqP3/fwRW6
+	 q9GpZLz//QGITQmM16MaMXeRCm4t8HQg/1UpIYWupgYMhhq8C4MPXjON6CSeeCeGON
+	 2XO2LZjfbJEyldXgtfDA4PWzP1d55kP+WOdeIDm4nt9BAnHjNP+aEebLC/4rJ7PQ0t
+	 qfsCGfT/x8NtQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 31FBC4F319;
+	Wed,  2 Dec 2026 08:44:04 +0000 (UTC)
+From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
+Date: Wed, 02 Dec 2026 09:43:56 +0100
+Subject: [PATCH 1/2] bus: mhi: host: Add mhi_pm_suspend_force() API
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -125,55 +83,182 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: FsHDgFsp3pIx22pT187eACmJZlMocZw5
-X-Proofpoint-ORIG-GUID: FsHDgFsp3pIx22pT187eACmJZlMocZw5
-X-Authority-Analysis: v=2.4 cv=F5DC5ahN c=1 sm=1 tr=0 ts=6b0fda5c cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=qhrrS3U9tUgfuVyvZU8A:9 a=QEXdDO2ut3YA:10
- a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzNCBTYWx0ZWRfX5u5SAhWucWpM
- 7MR92MhJXZWRDrV73Nb1BA/nAu/Ao7QJ+S4//96eZCh+LF3lw/13OqO7lG3ygpow/a8HlaFV8BZ
- +1y2o78PKs5iXHB9zqCJsujLFvM/a/UYs4urF3QOLgLwtGOm3W8ALT7miQhQFFZiDbjDpZcnPoc
- fjy3ITJIDyQfIqd0FM6w6Ih35gGK4glb692MjmLRGyB0qMXiq9e3wxgD0SJk20LOzDmxXS7Agcp
- B7VBPyZpU6YhWE6wnO5QxLUO+x7CtgOhOKywCi987y+NLn1tJGr+QpNCTW/lEcvix3ps2GVCWeG
- uPtEMZ0kifdSnp5rSZAZS2xm+15YqtQCpJaZKrMPpF2enU9AAHwaSq+Qcu18RWi/EV9R6qlLTLJ
- h/D4CbBrDNRnFOMTBVj0esvc6iji9juiCZ61eMHxVSIsOQYjZp7/IaRk+tYocfy2eJpq02AjqEX
- jPA1HQvxF7DTYtDVolA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzNCBTYWx0ZWRfX5kqeaPMJPvpU
- hbEBrIKhNE55fKH5YlobAc8qwwKIhXPuC0pLpuaaV/QMTRa+1hcnhd3c5H419Y8i33t8InO9l3S
- Jv0j/iJvFIsxQWZlPXJuDKLqml+0a5E=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 impostorscore=0
- phishscore=0 priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020034
+Message-Id: <20261202-mhi-suspend-fix-v1-1-451bdce5733c@oss.qualcomm.com>
+References: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
+In-Reply-To: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
+To: Manivannan Sadhasivam <mani@kernel.org>, 
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
+ Len Brown <len.brown@intel.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5294;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=/0Ru0EYeY1o1/Vp6UVuN6dYK4IUrJZP3b2z6oWC+tLM=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrD9pSPe0GDfu4ZuoxDeZMqF9fsZRVV1jekWIOb
+ TD+6CdE5OCJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw/aUgAKCRBVnxHm/pHO
+ 9TfTCACenmJ4KxnyfRdlTJu1zv2IJnEJ/n1nWp2JusyGQMe6kicnlmjr8d/cwry112m5ZMzrf6A
+ x1HqvnTXBts5EqqsScE1iVRYVgxZQ7937tGnVFjnP1IhMU3J3yPlvedeq6THdEP+eFn80pWi+0x
+ 7LhJpKuaQrm+N1e1+ldTw1pnHb/Z0OhWRSagyFsiE8ZpR2mIX6zI0NO745DvBOCmdhFS53AlO35
+ fWoKh+S+Q8kq9fK39UbDNoizPXxyPq6RO0wQLOYQbK+Ka58CfUMjCm5ySCoQiBRmG0rEXiLVu2Z
+ 8bcrEH3hfHjUCWGjIYBgAcsqPVClYb/dmiPGhj6l8ETA3yrT
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
+X-Endpoint-Received: by B4 Relay for
+ manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
+X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reply-To: manivannan.sadhasivam@oss.qualcomm.com
+Content-Transfer-Encoding: 7bit
 
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-On Tue, 01 Dec 2026 10:41:51 +0800, Lin Tzu Yang wrote:
-> The key attribute of a lookup entry is a configfs simple attribute, so
-> its store callback accepts up to 4095 bytes and keeps them in
-> entry->key. The show callback then prints it with
-> 
-> 	sprintf(page, "%s\n", entry->key ?: "");
-> 
-> With a 4095-byte key this writes 4095 characters, the newline and the
-> terminating NUL, 4097 bytes in total, into the 4096-byte page buffer.
-> KASAN reports it as a slab-out-of-bounds write in vsnprintf() when the
-> attribute is read back.
-> 
-> [...]
+Currently, mhi_pm_suspend() returns -EBUSY when suspend is not completed
+due to device asserting WAKE or packets pending to be transferred to the
+device. While this suspend abort works fine for runtime suspend, it is a
+disaster for system suspend, because a single driver aborting suspend
+aborts the entire suspend process.
 
-Applied, thanks!
+So to fix this issue, introduce a new API mhi_pm_suspend_force(), which
+forces the MHI stack to trigger suspend instead of bailing out. It does so
+by waiting 100ms for the pending packets to be drained and ignoring device
+WAKE. Even if the device is wakeup capable, suspend can proceed and the
+device can wakeup the system later.
 
-[1/1] gpio: virtuser: fix one-byte overflow in lookup entry key show
-      https://git.kernel.org/brgl/c/b300b1532925ead6b1faed7f952c738dec2b9f68
+If the packets are not drained within the 100ms timeout, -EIO is returned
+to the caller and the caller is expected to handle that failure
+accordingly.
 
-Best regards,
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Cc: stable@vger.kernel.org
+---
+ drivers/bus/mhi/host/internal.h |  3 +++
+ drivers/bus/mhi/host/pm.c       | 38 ++++++++++++++++++++++++++++++++------
+ include/linux/mhi.h             | 14 ++++++++++++++
+ 3 files changed, 49 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/bus/mhi/host/internal.h b/drivers/bus/mhi/host/internal.h
+index 7b0ee5e3a12d..a11a00b2eda5 100644
+--- a/drivers/bus/mhi/host/internal.h
++++ b/drivers/bus/mhi/host/internal.h
+@@ -292,6 +292,9 @@ struct mhi_chan {
+ /* Default MHI timeout */
+ #define MHI_TIMEOUT_MS (1000)
+ 
++#define MHI_PKT_DRAIN_POLL_US (1 * USEC_PER_MSEC)
++#define MHI_PKT_DRAIN_TIMEOUT_US (100 * USEC_PER_MSEC)
++
+ /* debugfs related functions */
+ #ifdef CONFIG_MHI_BUS_DEBUG
+ void mhi_create_debugfs(struct mhi_controller *mhi_cntrl);
+diff --git a/drivers/bus/mhi/host/pm.c b/drivers/bus/mhi/host/pm.c
+index ced83fbb1a51..847774f19161 100644
+--- a/drivers/bus/mhi/host/pm.c
++++ b/drivers/bus/mhi/host/pm.c
+@@ -9,6 +9,7 @@
+ #include <linux/dma-direction.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/interrupt.h>
++#include <linux/iopoll.h>
+ #include <linux/list.h>
+ #include <linux/mhi.h>
+ #include <linux/module.h>
+@@ -856,7 +857,7 @@ void mhi_pm_st_worker(struct work_struct *work)
+ 	}
+ }
+ 
+-int mhi_pm_suspend(struct mhi_controller *mhi_cntrl)
++static int __mhi_pm_suspend(struct mhi_controller *mhi_cntrl, bool force)
+ {
+ 	struct mhi_chan *itr, *tmp;
+ 	struct device *dev = &mhi_cntrl->mhi_dev->dev;
+@@ -869,10 +870,24 @@ int mhi_pm_suspend(struct mhi_controller *mhi_cntrl)
+ 	if (MHI_PM_IN_ERROR_STATE(mhi_cntrl->pm_state))
+ 		return -EIO;
+ 
+-	/* Return busy if there are any pending resources */
+-	if (atomic_read(&mhi_cntrl->dev_wake) ||
+-	    atomic_read(&mhi_cntrl->pending_pkts))
+-		return -EBUSY;
++	if (force) {
++		int pkts;
++
++		ret = readx_poll_timeout(atomic_read, &mhi_cntrl->pending_pkts, pkts,
++					 !pkts || MHI_PM_IN_ERROR_STATE(mhi_cntrl->pm_state),
++					 MHI_PKT_DRAIN_POLL_US, MHI_PKT_DRAIN_TIMEOUT_US);
++
++		if (ret || MHI_PM_IN_ERROR_STATE(mhi_cntrl->pm_state)) {
++			dev_err(dev, "Could not drain pending packets, PM state: %s\n",
++				to_mhi_pm_state_str(mhi_cntrl->pm_state));
++			return -EIO;
++		}
++	} else {
++		/* Return busy if there are any pending resources */
++		if (atomic_read(&mhi_cntrl->dev_wake) ||
++		    atomic_read(&mhi_cntrl->pending_pkts))
++			return -EBUSY;
++	}
+ 
+ 	/* Take MHI out of M2 state */
+ 	read_lock_bh(&mhi_cntrl->pm_lock);
+@@ -897,7 +912,7 @@ int mhi_pm_suspend(struct mhi_controller *mhi_cntrl)
+ 
+ 	write_lock_irq(&mhi_cntrl->pm_lock);
+ 
+-	if (atomic_read(&mhi_cntrl->dev_wake) ||
++	if ((!force && atomic_read(&mhi_cntrl->dev_wake)) ||
+ 	    atomic_read(&mhi_cntrl->pending_pkts)) {
+ 		write_unlock_irq(&mhi_cntrl->pm_lock);
+ 		return -EBUSY;
+@@ -959,8 +974,19 @@ int mhi_pm_suspend(struct mhi_controller *mhi_cntrl)
+ 
+ 	return 0;
+ }
++
++int mhi_pm_suspend(struct mhi_controller *mhi_cntrl)
++{
++	return __mhi_pm_suspend(mhi_cntrl, false);
++}
+ EXPORT_SYMBOL_GPL(mhi_pm_suspend);
+ 
++int mhi_pm_suspend_force(struct mhi_controller *mhi_cntrl)
++{
++	return __mhi_pm_suspend(mhi_cntrl, true);
++}
++EXPORT_SYMBOL_GPL(mhi_pm_suspend_force);
++
+ static int __mhi_pm_resume(struct mhi_controller *mhi_cntrl, bool force)
+ {
+ 	struct mhi_chan *itr, *tmp;
+diff --git a/include/linux/mhi.h b/include/linux/mhi.h
+index 65e8a397cc50..63823214f3fb 100644
+--- a/include/linux/mhi.h
++++ b/include/linux/mhi.h
+@@ -674,6 +674,20 @@ void mhi_unprepare_after_power_down(struct mhi_controller *mhi_cntrl);
+  */
+ int mhi_pm_suspend(struct mhi_controller *mhi_cntrl);
+ 
++/**
++ * mhi_pm_suspend_force - Force MHI into a suspended state
++ * @mhi_cntrl: MHI controller
++ *
++ * Like mhi_pm_suspend(), but instead of returning busy as soon as the device
++ * has pending work, it waits a bounded time for the uplink transfers to drain
++ * and ignores the device WAKE vote. A wakeup capable device can still wake the
++ * system up later. This API is intended for system suspend, where one driver
++ * refusing to suspend aborts the whole transition.
++ *
++ * Return: 0 if the suspend succeeds, a negative error code otherwise
++ */
++int mhi_pm_suspend_force(struct mhi_controller *mhi_cntrl);
++
+ /**
+  * mhi_pm_resume - Resume MHI from suspended state
+  * @mhi_cntrl: MHI controller
+
 -- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+2.43.0
+
+
