@@ -1,65 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796249724;
-	b=RpCSBu1igmDi8gNnevf5Pu52x/eb4YAcl0ziFLg5KUWJaA+GJ+3Svc4+Qdz6U0Ox04XQ
-	 E+u1xmP/Vu4BWXVy18Ie+nhCqRP7fQamiOqsM+j3li91jUqJEpvSJEhSepwgjabkX0UAH
-	 xaunxvQq9GLCbp9pUuDa0WZlR1NxTj0Bl4vlJcYfwVO358PxjwnqzPNcsQw0hJh60DRfh
-	 CHNFbAygTW03yIykEZ0Plf4MNapvojv6ddMyA4eAkfqRPskqkDvdCGP4/6eNk/dBn6tDa
-	 crYIIswJ9EF5HxTC22M+yGpFrth/6hgM944R/LNhbUzZ6lraED2KKYhhsP0trdDSp/Q==
+	t=1796249803;
+	b=hGD3cwxn+ImlNZFSyE4A8Ew3W5VW/m1/JMTadoawsUy3H7EF0crzwaIyDYAGnLxjarW0
+	 knYGfbzXbxWTV1+aY7HTlJI9CYUV6Afavrvmln3otyBLLgBPHUtpxgo40Sn+y3qEiN8T3
+	 /OAKfUV4Kzi4sBG5GfJt9FuYEweezBT2qZzEnj3+H0msha64BJH7Wgdra2ZV0ivhrJw4e
+	 KkVnR+4fbGBgZU9Xfc3qrg+kjgVsEJkOgUmFZxRoFGuKuAtZ4w9K8+B5jnEuMaeyz8DCP
+	 aitoA2CCdOaWRkehVTCzLuh072vjT8gzDIsWSRqkt5DAvciTkFF/UcrKsftqewxWLAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249803;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
 	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=x5BwiB2QuILROl0ik+Xam3njTZ2HJBJwsrA8O3732Vo=;
-	b=pnpEg4uptq2bvDp0fMrtZO+AgV9zD/vEBYCYScVPuN97RrfEZqmDqwfiwqDX9JjfGMwd
-	 imotpffshBwxnI/K3kbPspX9NkGifbS4hHJD1FRsr/63vhCZ0ONsgVxVW/G/9M95OXEmj
-	 U8C1mq7Etx+u2/V5jswSJzrIB21FLbwWbBKLupsWH4v37f1tfUzvFD6os9jFeIB4wOX1s
-	 GPJCPetUxxe8EZUfjuinEiRWYut1utAuss3lz4W7bQX22+kmJnttUm0fX7juF1Wuc87D6
-	 6kOs7MK7WsZLLpuZ8S7GkYQCdVBxUZxSLgSZJ62x6ccMtT9ClRyuX7qLCrOv46sJskQ==
+	bh=fIDnQi/O5IWynoNV2OAVd+S5KNhogIQpXVWSkHDZTKc=;
+	b=3wbr02xGys1EgLBsXGBDvE3UNyQLCJH4UsdDmZfqPBTcTcr29GadnrHPEwSnTjkjd/zL
+	 e0EshFBwnHZV6ltsfdVKQS11vLzj7yUEi352acs//eMmLO4wDTqnx1XrH1fxbZw/8iV0d
+	 xx8WWyE42gZPoMtXkaaCV9Hs0MXcAMmRNSLqymKmh22SAvzJ/1oYPoKwNeOZDk1lGtCzz
+	 eLtoxXDfEeYcpHK9wtGlWas6SEBmNDFyfwqvk5JJsZXBP7kRWMCrjqb22TgQJvrGI9OtO
+	 +MrjzoZGQn3Mnn13tvci1PA85GkiRHPY7tQ3bPDcy39FtPaDagzJ7qrRQabhbFTUO3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eP5oyrUA;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s49j1Ad5;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A86F8606A32C
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 22:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A86F8606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FD72606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 22:16:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FD72606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eP5oyrUA
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=s49j1Ad5
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 109651A18F6
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 22:15:22 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id AD7CC4E41850;
+	Wed,  2 Dec 2026 22:16:41 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C3B2E6075F;
-	Wed,  2 Dec 2026 22:15:21 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DB88811EA1E07;
-	Wed, 02 Dec 2026 23:14:53 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 7C8AE6075F;
+	Wed,  2 Dec 2026 22:16:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0C3A611EA1E05;
+	Wed, 02 Dec 2026 23:16:39 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796249717; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=x5BwiB2QuILROl0ik+Xam3njTZ2HJBJwsrA8O3732Vo=;
-	b=eP5oyrUAQtSTOE5E6fu/5AePrsAqv9JID64dXC+zw/RUDjmUyYKn2z/jjTIyeNfQC4pPSE
-	u1anVoibqouCp6KUhuU3nV02c1t1S83gvXJbqau5baj4BvOTHdcuRCfPr5f/vx6dDhoYt9
-	M7AysS5jFKgTQL2SPvTX91dxQGgkyuZCk4qzmmB4OJDtUKklU/NILpM+3BidIObYN4Zmo5
-	ZTmcBCDKi3o6j595OB8jeilFCTgzShYhbJjZN58GCMYdkffQVPXoH+ehM/Qlj6zJ9YVoC0
-	FgjXksUU/biXVWL1FEEDhXajQlkp6wjg+I/tIZv59FZQW+9MZ5h7y126RfshSg==
-Date: Wed, 2 Dec 2026 23:14:53 +0100
+	t=1796249801; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=fIDnQi/O5IWynoNV2OAVd+S5KNhogIQpXVWSkHDZTKc=;
+	b=s49j1Ad5VzW85HFxjsHys2hBst3cmVL3X6LR/ZTHU78JhytTu1Z1/TsitO8be/yROqSYhw
+	e9YeQVBjWBvFJ5rmh5+vU5AXR+o8DDIwFAARl0B7slzsvwdSx95+NQ8LzPJPrf9DiymJpZ
+	EguJTRWD+IXI4ZUhzMYzyH8Kz31yeqxwtvWP8mmJFdp1fsyKdek0D+n6MjgUBwRTkuLyPo
+	VLnDriXN7+VbNjw4Cr1RUWH9JW3Y+RJGYTe4h1eL5TulmJeXizmq9Y4hnbUfPLv8Otzsgf
+	W8aV3gcH8lzQfpQmOB8fU3tOXG/R1vHeetRKFe7mg4pCcEgUTahwRx4n6J2+pw==
+Date: Wed, 2 Dec 2026 23:16:39 +0100
 From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Frank Li <Frank.Li@nxp.com>, linux-i3c@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] i3c: renesas: Fix MDYAD(x) field length
-Message-ID: <2026120222145313ce2484@mail.local>
-References: <20261001-divo-ssgrlpcsrc-2966-i3c_mdyad-v1-1-2250225e6d20@renesas.com>
- <a394e1f4-1a4e-4dda-a39a-5ae7322dc849@renesas.com>
+To: Frank Li <Frank.Li@nxp.com>, Peter Yin <peteryin.openbmc@gmail.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>
+Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] i3c: master: mark OF bus child nodes OF_POPULATED to
+ avoid legacy I2C rescan
+Message-ID: <179624979372.692182.9948185706712579871.b4-ty@b4>
+References: <20261202-i3c-master-of-populated-v3-1-68d504643bdf@aspeedtech.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,48 +70,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <a394e1f4-1a4e-4dda-a39a-5ae7322dc849@renesas.com>
+In-Reply-To: <20261202-i3c-master-of-populated-v3-1-68d504643bdf@aspeedtech.com>
 X-Last-TLS-Session-Version: TLSv1.3
 
-On 25/11/2026 10:15:48+0000, Diogo Ivo wrote:
-> Hi all,
+On Wed, 02 Dec 2026 16:23:53 +0800, Billy Tsai wrote:
+> Commit f26ecaa0f0ab ("i3c: master: dw-i3c: Fix missing of_node for
+> virtual I2C adapter") made the DesignWare I3C master's virtual legacy
+> I2C adapter reuse the I3C bus platform device's of_node, so consumers
+> can resolve the adapter by phandle. i2c_register_adapter() reacts to
+> any adapter with a non-NULL of_node by unconditionally calling
+> of_i2c_register_devices(), which walks every child of that node and
+> requires a "compatible" property to build a modalias.
 > 
-> On 10/1/2026 4:10 PM, Diogo Ivo wrote:
-> > Fix the length of the MDYAD(x) macro to be 7 bits as it represents an
-> > I3C address, which is 7 bits. The length of this field was confirmed on
-> > the documentation of the RZ/G3{E,L,S} SoCs.
-> > 
-> > Fixes: d028219a9f148 ("i3c: master: Add basic driver for the Renesas I3C controller")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
-> > ---
-> >   drivers/i3c/master/renesas-i3c.c | 2 +-
-> >   1 file changed, 1 insertion(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/i3c/master/renesas-i3c.c b/drivers/i3c/master/renesas-i3c.c
-> > index 28c0927a0179..8b264f72e55c 100644
-> > --- a/drivers/i3c/master/renesas-i3c.c
-> > +++ b/drivers/i3c/master/renesas-i3c.c
-> > @@ -37,7 +37,7 @@
-> >   #define  BCTL_BUSE		BIT(31)
-> >   #define MSDVAD			0x18
-> > -#define  MSDVAD_MDYAD(x)	FIELD_PREP(GENMASK(21, 16), x)
-> > +#define  MSDVAD_MDYAD(x)	FIELD_PREP(GENMASK(22, 16), x)
-> >   #define  MSDVAD_MDYADV		BIT(31)
-> >   #define RSTCTL			0x20
-> > 
-> > ---
-> > base-commit: 66b734f67a4a0a4c2313afb89033d5ab8b8f7523
-> > change-id: 20261001-divo-ssgrlpcsrc-2966-i3c_mdyad-0ba701c9add9
-> > 
-> > Best regards,
-> > --
-> > Diogo Ivo <diogo.ivo.sx@renesas.com>
-> 
-> Gentle ping on this patch.
+> [...]
 
-This doesn't apply, please rebase.
+Applied, thanks!
 
+[1/1] i3c: master: mark OF bus child nodes OF_POPULATED to avoid legacy I2C rescan
+      https://git.kernel.org/i3c/c/7e0cef0dcbe0
+
+Best regards,
 
 -- 
 Alexandre Belloni, co-owner and COO, Bootlin
