@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221215;
-	b=1oExjAKZipDo2umtzxRjvJUzkmQApC/TBF60CINVdu2FV8Hhptn9r52il3ThFpk659Rp
-	 Pv/iL7A1Fipy62XCJOD5qCNJNY4Hx5K4EewlZmfp6GVNv+G4J8JRFDrO9jDexda5+qmjt
-	 sb+/wJh47G69iyn8MxU5vyEt9+ZqFSQ4wg2Bs9puBiwVIPH20jNZa8wddUoCmS/0IjuJp
-	 JkMtrWCTh+QXwRS+ocaDZfJrIjMcrxq/FLN+jJOnKZZQEHbKkjeJ/PTgX++Eqc8xxUqR8
-	 N6iqu7z/LljyBD3do1OHDxo5YxmuZpNWEVHlFzjrflMuCwbZu5dAX8V2dAHtoyeeSXQ==
+	t=1796221218;
+	b=eOZxrcDOERO1sz9zA5jRMM9VF/WGYXDjWHpJkFSIgb8rkBXWusVEqKTJ2kK3F/zqU5rB
+	 PT1YQ/m7j9BlYorRIEQOZk3POiEjLgQHnpomJ3bftqh9QiYBpePjsXLnuSEY1elOem3ok
+	 wufueNumLibfwKTyMdbQgDLkv/r+9cksKZjhk6x7rtswC5atR4mtEeSjYxiRDHqmbDe72
+	 0SQSjIF/sYq01+FwrkfxSV+eHyYXQ4mj4iwvF8/nGTNegcdVDunDvI0CjBujvalI2yk9c
+	 u4cOk6VSd62sR3Q9zv347qjSVvU7bVFE9UVb7sLKpdQeKyq2Nc5L1SBpxy2mjlO4o2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221218;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=c4252LmI7Ju25XmKwhO07PkPBVA8bQPcFPc5Y/wFE/U=;
-	b=kCOGQxDWcZ7tPfsrvAEzRVkO2WawJTUrs64mSwLu5VqlzIgvQkVTWO+UY7IoEd0N6WC5
-	 UsiimDAfjVm+Z8eHSDR5lTDeemp9b9au5bmypiGRbTKX9O2XwfGgyIEy66HZV3qTiVo16
-	 TddCvlTaMNIg+/7LYpxrpqQRbqm2LfVU4Lw1vyXSJZAVQTSq7UVpDagnXxW7b/P0TzOAw
-	 TWCsHZats0CJ3ZmCfykxFJbSED2Jh0fA2hZNhnkauhoMIMDTxR3eP+eGPACTN3/lAc9cn
-	 mQWKp/KQ0d8YRF9tTpRlRBFKFTjVeRW7jmpCgMZcnujbSnjeeAM+EZxp74frIlLe4sQ==
+	bh=E23MCsTJoyafhDe2yvtqTaibwZhXgggsIxyc8W4ZK0w=;
+	b=Ydl30/eDr8+0dMYw2b/IT9CEoE6kUzSlKHfke5W4KSGbZ1TYx2TbRkQKORNajVC7wkQ7
+	 wG44Ejok1jBEBkxThn88/oC0hnSujQ+D2awVmWhQd7SMPeMpJTjq4myogtFQBOWsa25RL
+	 nXadhBBiuOs2ebYNWiQugQfxRDUGvdbPdoLv4lxZTt9v8+hkFxImu5mwkliYi0OxdVMH8
+	 9dLnyt5nKsSIokGMERR1SF86x0P8o7oyHBfZWykFOkYAYQU2y86Sb9D1FL/UI5xPGv35L
+	 aGS62S0NUcg/Y4gPJAO9GNeI+KETvE/7Tc6yke7FU/xN4gsl5vjtJ3qMSmdVYikDwCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TZpUVHSs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WrFy5PUt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDE31606A32C
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:20:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60FD606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:20:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TZpUVHSs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76E911F0089F;
-	Wed,  2 Dec 2026 14:20:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WrFy5PUt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 080A41F0089F;
+	Wed,  2 Dec 2026 14:20:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221215;
-	bh=c4252LmI7Ju25XmKwhO07PkPBVA8bQPcFPc5Y/wFE/U=;
+	s=korg; t=1796221218;
+	bh=E23MCsTJoyafhDe2yvtqTaibwZhXgggsIxyc8W4ZK0w=;
 	h=Subject:To:Cc:From:Date;
-	b=TZpUVHSs3Xg4+hSMMaZZdus5vofPyZ3Owe+wKnTSDW29eqzHXQKWCptoGow3e2sgu
-	 GqxV7AMN7kOU5fnffehA9iyvAJqis6Kpp75PwM0WcuN8GMdZFvr1juUSZ9qITm4znW
-	 h9/AczjH9KK2qfigxWd/tJuxInAqSXmhvUo/VXZ0=
-Subject: FAILED: patch "[PATCH] ipvs: wait grace period before reusing destinations" failed to apply to 6.6-stable tree
+	b=WrFy5PUtLVYum4SIX/af4jqm4IXJVTHtQRsUgGo+Iem9orYHviqtC09Ttg3GlklTO
+	 8mLT7QdrAkFYGmoamkqA5n6SZrQkbBiwTTLk0Lj2YELZQS8BuTMU7ktaU8PVb1rZBj
+	 epazS4cE4a5RKR4LTkzzTwguchLEV+AwVmjckNqo=
+Subject: FAILED: patch "[PATCH] ipvs: wait grace period before reusing destinations" failed to apply to 6.1-stable tree
 To: zzyy19904204639@163.com,ja@ssi.bg,jiayuan.chen@linux.dev,pablo@netfilter.org,vega@nebusec.ai,weir@nebusec.ai
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:14:34 +0100
-Message-ID: <2026120234-gumdrop-maternal-c2e8@gregkh>
+Date: Wed, 02 Dec 2026 14:14:35 +0100
+Message-ID: <2026120235-utopia-unsettled-bb0a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5367e14e92bbb0779612d36cce7c6e95d3bc5e68
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120234-gumdrop-maternal-c2e8@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120235-utopia-unsettled-bb0a@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
