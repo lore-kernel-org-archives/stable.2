@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221276;
-	b=KA3oufnWcM7mSnDXIgZ9oyNstPXO24gfhFy2X5x2Ba25Gr8NUKaxCT5TVJoedCYdp/xL
-	 Gl92Sb/BnqzLiCYSRcrNp+8GaPugo2o0Hj0dgzcPe+nCQuVY28d6D6FagpRCosZi5B+3b
-	 H3UqWzOZ9nZB5agWUQX7594X6G0W02VuvtJHHfW5+Cbyxqt6iAQvV0MSqWK4JXnqG/E2m
-	 C/j9nUvSOMhS9gQ72VnpR7WkqFRDX93bQzPCNOgoDn3Fxn3bhF1h9CErybrytlL0F3tVg
-	 7tKwnMoOC8IlbvJ0ZtmsvwDE84zv94iIDHWWqxxR+j3VoR4czgCkAWAs67v/oSpjP2g==
+	t=1796221279;
+	b=aCy6PbngbTbVowsyjhkUKM6sLhdSPnW5WK2mNO/FLwm7wsspyyAsS2iEE0sydfhBFHHr
+	 bYpKJZIyMxwPSIh5/SS7gBsj6qNvWJKMPOvHOoENJG8ShY/3kHVWkghNwfFX3MTULTrcx
+	 Uap5EJunNCs6M4QHhjxJenX8lwximo3cCIutymjncumGFdITCYOrhnyXT2483ctkJrk2M
+	 IEfGTuKJpSijGLCVCrk1szdt7h6tFkIquJIUcXF5wSswbX7bJrosE3RtWA1WmQ6uloIFM
+	 om08NtrKQgy4AXuJyQAu+VT9vHW5+9jkvhqRDYVtNo1T+ndx/HnYM3LPEbTV2U5HDUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221279;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7V04M+zYcN278GWrnDPIUdpha4yLgrxsjLaHi4ezkiE=;
-	b=HmtNtgbROs9Re503K2r2uPl5Qgv8TQsGl9NFbYAdZvpK5ju+xczZsbUEkecKBfJXmFSv
-	 1VV4hoEO1+x30608fOFA2DWMWdqgOUzpYeomU6cnDCio4n/e0iumsCKJ3HY08o/5N9um5
-	 zPrJNMi+ARR8M8NhD8lO3kORyy0oakgGBVhyCDAUq6lT/v7+XZ0068zRAxXjUu9yxAASh
-	 8g9Qp88iadTtkOTfbGjm3e7qqKRojgkksTGqtsaujXfsU9RwPcUimn9jmUTzX43+dqd8C
-	 z+3p7H6K3VkzORXKKZE8Kd1pThhaIjg78F89oEgujjcu0NDkexxRJ0Ox5L5qODLPwoA==
+	bh=H8d7faqq7W1fN4f4KFzaR+3LjbPkIwVFC8ZjQ9keNIg=;
+	b=sB16wohac6pcTzb9Vw0QfZrcSk9SHGxY0blEDoC4gU5vMbkSrtT31oTfhsJ4N4ApdaHf
+	 cI231C+u1H1T4lHYadATim7cPVZLfmuw28ad0NJwU25qDPuRxVtqx7KFCimzALJpvBGbc
+	 vQqMFOcyAUo+1YU2/Z5YGngYjzjy5i2Oyd95VRUgZKpKcJqN5d3w30We5dkdxNCvNyzEJ
+	 CLqWhSr1XbmnklZ/RO44vMcQdDEEnDdZGpkHMAkc3lkj6Z1+pk8KXGuk6AHjVhVqebp6z
+	 SVVST+Ofpdr7p2zXqfVviwJzydSeqotvuexZsGEv6XaCllE6ujdM6DCjH+NLT7YM7HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NSjQnno0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G1kIl0yJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02014606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09968606A32C
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NSjQnno0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54AB31F00896;
-	Wed,  2 Dec 2026 14:21:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G1kIl0yJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 119CB1F00896;
+	Wed,  2 Dec 2026 14:21:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221275;
-	bh=7V04M+zYcN278GWrnDPIUdpha4yLgrxsjLaHi4ezkiE=;
+	s=korg; t=1796221278;
+	bh=H8d7faqq7W1fN4f4KFzaR+3LjbPkIwVFC8ZjQ9keNIg=;
 	h=Subject:To:Cc:From:Date;
-	b=NSjQnno0NtuL5/8bhfECZ2jq0rSeT62Wf62yCe7epYpvhq5ugV11uOHjmjoYIdOfj
-	 TrqKXU8ZlxAwJ+GwZLIHLZ+Nw3kedUd4kN3PTGgXbkmv6DOhVR1V3x2+dml7qpNtAH
-	 GN+YKxp3NhdrWutMfsQ45t/clalX2/WOMBIGgBfA=
-Subject: FAILED: patch "[PATCH] mm: limit pagecache folio refcount when splicing into pipes" failed to apply to 6.12-stable tree
+	b=G1kIl0yJfxoxeDDehJFBVhxBHdG9ZnrGTQNL2VDG4H2wODzr6rwUFqtnJGumlMaxZ
+	 IBmeZXAOS7lGLF382tLT7X4aIH/bXsCoJNL4K4yhRmckroLdGjYHGhycT4KW+xqfHT
+	 x0c07jNB10F/WTbyZMNNcOXgxSe8sBXLIj+6YHyc=
+Subject: FAILED: patch "[PATCH] mm: limit pagecache folio refcount when splicing into pipes" failed to apply to 6.6-stable tree
 To: david@kernel.org,azpijr@gmail.com,pfalcato@suse.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:37:28 +0100
-Message-ID: <2026120228-approval-sampling-1b5e@gregkh>
+Date: Wed, 02 Dec 2026 14:37:29 +0100
+Message-ID: <2026120229-stopwatch-swivel-fe89@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x c6c9a4c1c9a1669693330205cb9d86fafd3cf235
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120228-approval-sampling-1b5e@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120229-stopwatch-swivel-fe89@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
