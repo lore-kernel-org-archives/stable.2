@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221150;
-	b=lYM6wk3GMebDZOXurXhgSqEkrUbR1Ziwv7psOOC90ZIFbLvRqTGGbZkvvQOevApjwb0G
-	 InTfjkYxJFYprLnYzbtkjBETgo13QiNuByn+BJYpgGSg1KL7pC0hEzfQSj+u633t9pTNG
-	 QBfHbnmWcLcVilZ3gPjgv6ocWAE9Xtr+S2Qkmxh27GlFe9sdDpfYiFKSFZ/imV0Mk9ZR0
-	 s+nSbR352o3+dz2LTpDD4tv3JL35rQ8MQlutLxhMQ4YYkiw0yKfDqIp4jQOqP+RYWAwaT
-	 Ex9i4IUmp8VNcLPBBOMpcJvaPQBGW0qRYnVxU+bEXtHVWZ8mIQ1YS07cm+eJuFjPUUg==
+	t=1796221153;
+	b=TS2VPthO3TTeHRKc70IG0Lojwp6ErtDhG8Pwnd/gTQ3GliO02JBgMUS5DUU1zN5jN6I4
+	 97rVZ/rV08M29+HYrYAR74rBYG9XgKaWJUO2w5PavAmZL7s7DF0Ndc5yswyABT/bB8e5J
+	 kBPF7yIXKJ2Qd1FfeyaTj0U19vm4SMovy/eLDRNgYuHVsveXi7qyVeycjUJsSnzyp0CCX
+	 up5oLt7vBwiji9ZXAtTp72edkm/+sDPBe5W93vKaPamVeKLXzMYSA7eyhj0++sJdRhG03
+	 6X4TU+5uNFMO0oO8EZ53iux/ahzbwld+NhvazFxnUWKj+JcVitZC+L4psxbtFKmsR7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221153;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rWyA1kn/V/3aDytS5cY3cydtCvYWWZSEstea1QtySww=;
-	b=KAO99zPqbGJaZkroDwO/6RRskc4O9BTLmNbX+XK4D2UzQ/uYu3f5utkux2gC4WsKMKPR
-	 TqLvoHGy1+AWFkIj221aU0uFh8FChDJqJkr9qF2W4V/5V55mLUDGa5dlBt36LXBeeS2Ur
-	 mxWb73fOuWzJb5Ccq7kdpEgw3qha9terbTffS2UeZpIGiJCHQ0OUMQ1digFZF42ILxVIS
-	 x/D+cLK0dnBZmuSHBgEw5uvkLzUKsn8OyT5aQzP1JhrSLk/1Wib9RCLqwa0lLHZS9/wFN
-	 SbwXE09wFYrm3CkS4eQANG2/oVDqa1lU6Tg9SMz6gLIDJ5TgDviafBwDm8j2zxbv/Cw==
+	bh=xUJ14y+6HaXdXqQ2791lBWwhOYDAhFXNED/KkKyab0E=;
+	b=JL6ca/ZCGWGn7MvNKX6ClMxkRknsWyjGxldOmXGHVJLue0+1E+onrxeOgq51gMX++ZI3
+	 wP3B6WoLnvveLW/RdUAgQDxAZFvJcd/A+sR32L9lcZ/bo/oGdtt1iinAyG1cuiBW0YGuJ
+	 m27mK5l9M4AK6mNzDANRn73Rx32KLcwXH1iurwLmRqd0VlidYB8C1HY81l9XF6K6mEAAO
+	 YAv/vY+iACGw/pM9jvCuDrdZZCKqTyIV5ncxA/Eoyd9dLmMlGdWGH4QVppqfWZ0/awCew
+	 yTNtP25jtx9DXIZglACQgJ7vEtGNcE57kLylusTlaCdqQYDM79I2X9V881ihOfrRvPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mEMIgBhO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EOjCO7V1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 106B4606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DA6606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mEMIgBhO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E659C1F0089B;
-	Wed,  2 Dec 2026 14:19:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EOjCO7V1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 358061F0089F;
+	Wed,  2 Dec 2026 14:19:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221149;
-	bh=rWyA1kn/V/3aDytS5cY3cydtCvYWWZSEstea1QtySww=;
+	s=korg; t=1796221152;
+	bh=xUJ14y+6HaXdXqQ2791lBWwhOYDAhFXNED/KkKyab0E=;
 	h=Subject:To:Cc:From:Date;
-	b=mEMIgBhOUQzne5I7U/Bi8Msev/qdRwxOtkQ8hlgqYqvZIS51pza5gZKjiBAdA54dK
-	 I5Qyk20+uQ0UUJurHEKU3CZ25Uoyusn2n9uiVi1X2T/BvnU9dRMr8DPlJO/VmymHPD
-	 MJrvXs1al+WQBKPv7Byk3cGLiGIe19bZOiyO1Hvs=
-Subject: FAILED: patch "[PATCH] hwmon: (nct6775) Fix target temp and tolerance for" failed to apply to 6.6-stable tree
-To: linux@roeck-us.net,glance@ac2.se,sashiko-bot@kernel.org
+	b=EOjCO7V1YT3vZn+QZqmZDVixpLWhZA0OkGexjpgzJKjQwV8S/DPtKMUf9IkPeABuH
+	 6Tc1X8fDt0DHbSRBU3q5Tb4OZF7z/A6oOaTjgZSYl2qMR8BZ2KiBfVdAnFhj1yLtUW
+	 ZwKNl2WSkjUoHnxT3SVenDIuQ70cM1hFl3REVc30=
+Subject: FAILED: patch "[PATCH] maple_tree: fix rcu reader NULL dereference after the tree is" failed to apply to 6.6-stable tree
+To: liam@infradead.org,akpm@linux-foundation.org,aliceryhl@google.com,andrewjballance@gmail.com,ljs@kernel.org,mason@kernel.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:09:42 +0100
-Message-ID: <2026120242-pacifism-dropper-efea@gregkh>
+Date: Wed, 02 Dec 2026 14:12:07 +0100
+Message-ID: <2026120207-cytoplasm-blinking-1328@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x 73d857b33cdfaf35f8d3f833b36745d91c18db13
+git cherry-pick -x e8a71f284ba7eeddd9475bb0b65200e95428b497
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120242-pacifism-dropper-efea@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120207-cytoplasm-blinking-1328@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,67 +79,259 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 73d857b33cdfaf35f8d3f833b36745d91c18db13 Mon Sep 17 00:00:00 2001
-From: Guenter Roeck <linux@roeck-us.net>
-Date: Mon, 9 Nov 2026 17:54:35 -0800
-Subject: [PATCH] hwmon: (nct6775) Fix target temp and tolerance for
- NCT6106/6116/6126
+From e8a71f284ba7eeddd9475bb0b65200e95428b497 Mon Sep 17 00:00:00 2001
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+Date: Mon, 2 Nov 2026 21:07:22 -0500
+Subject: [PATCH] maple_tree: fix rcu reader NULL dereference after the tree is
+ emptied
 
-In nct6775_probe(), the nct6106, nct6116, and nct6126 chip cases leave
-target_temp_mask, tolerance_mask, and speed_tolerance_limit
-zero-initialized.
+Patch series "maple_tree fixes for 7.3", v2.
 
-As a result, reading pwm*_target_temp from sysfs always returns 0,
-writing to pwm*_target_temp, pwm*_temp_tolerance,
-pwm*_crit_temp_tolerance, or fan*_tolerance clamps user-supplied values
-to 0, and pwm_update_registers() fails to clear existing tolerance bits
-in REG_FAN_MODE when updating fan control modes.
+Two bugs found by an LLM review, and one problem Lorenzo Stoakes
+reported off list.
 
-Initialize target_temp_mask to 0xff, tolerance_mask to 0x07, and
-speed_tolerance_limit to 63 for NCT6106, NCT6116, and NCT6126, matching
-the hardware register layout shared with NCT5525 and NCT6776+.
+An RCU reader that restarts after its node dies can dereference NULL if
+the tree was emptied, or holds a single entry in the root pointer.
+Patch 1 fixes it and patch 2 adds a test.
 
-Fixes: 6c009501ff20 ("hwmon: (nct6775) Add support for NCT6102D/6106D")
-Fixes: 29c7cb485b32 ("hwmon: (nct6775) Integrate new model nct6116")
-Fixes: 437b3c2a4bdc ("hwmon: (nct6775) Add support for NCT6126D")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-76f191d0-4c79-4982-887e-e5c9a2ed7136
-Cc: Anton Lundin <glance@ac2.se>
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+With CONFIG_DEBUG_MAPLE_TREE, MT_WARN_ON() and the other WARN macros
+print the tree and call dump_stack() rather than WARN(), so syzbot never
+sees them.  Patch 3 makes them WARN once per call site, after the dump,
+and makes the BUG macros BUG() after theirs.  The userspace tests make
+WARN() fatal to keep failing as they did on dump_stack().
 
-diff --git a/drivers/hwmon/nct6775-core.c b/drivers/hwmon/nct6775-core.c
-index ac6f3f0ca2b3..123d62a87a43 100644
---- a/drivers/hwmon/nct6775-core.c
-+++ b/drivers/hwmon/nct6775-core.c
-@@ -3572,6 +3572,9 @@ int nct6775_probe(struct device *dev, struct nct6775_data *data,
+
+This patch (of 3):
+
+RCU readers may hit a NULL dereference if the tree is emptied while the
+walker is restarted from a dead node.  Avoid the NULL dereference by
+checking for an emptied/pointer tree (0->ptr, 1-ULONG_MAX -> NULL) and
+set the maple state limits correctly.
+
+A reader of /proc/<pid>/maps racing with an munmap() of the whole
+address space can hit this.  The first implementation has the same
+problem in both directions.
+
+Initial fix was generated by LLM and sent by Chris Mason in private.
+
+[akpm@linux-foundation.org: fix reverse iterator state when the root disappears]
+  Link: https://lore.kernel.org/20261104104137.2058705ac29734a7ab5666c1@linux-foundation.org
+Link: https://lore.kernel.org/20261103020724.2614498-1-liam@infradead.org
+Link: https://lore.kernel.org/20261103020724.2614498-2-liam@infradead.org
+Fixes: 54a611b60590 ("Maple Tree: add new data structure")
+Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Alice Ryhl <aliceryhl@google.com>
+Cc: Andrew Ballance <andrewjballance@gmail.com>
+Cc: <stable@vger.kernel.org>
+
+diff --git a/lib/maple_tree.c b/lib/maple_tree.c
+index 0b0036c9f848..f7f51f1b40d9 100644
+--- a/lib/maple_tree.c
++++ b/lib/maple_tree.c
+@@ -3891,14 +3891,64 @@ static __always_inline void mas_rewalk(struct ma_state *mas, unsigned long index
+ 		goto retry;
+ }
  
- 		data->fan_from_reg = fan_from_reg13;
- 		data->fan_from_reg_min = fan_from_reg13;
-+		data->target_temp_mask = 0xff;
-+		data->tolerance_mask = 0x07;
-+		data->speed_tolerance_limit = 63;
+-static __always_inline bool mas_rewalk_if_dead(struct ma_state *mas,
+-		struct maple_node *node, const unsigned long index)
++/*
++ * mas_next_no_node() - Finish a next walk that restarted into a tree without
++ * nodes.
++ * @mas: The inactive maple state (ma_none or ma_root)
++ *
++ * The arrival here is either because there is a root value or nothing.  Either
++ * way, the next entry is nothing.  So set the limits and overwrite the status.
++ *
++ * Return: NULL
++ */
++static inline void *mas_next_no_node(struct ma_state *mas)
+ {
+-	if (unlikely(ma_dead_node(node))) {
+-		mas_rewalk(mas, index);
+-		return true;
++	if (mas_is_ptr(mas))
++		mas->index = 1;
++	else
++		mas->index = 0;
++
++	mas->last = ULONG_MAX;
++	mas->status = ma_none;
++	return NULL;
++}
++
++/*
++ * mas_prev_no_node() - Finish a prev walk that restarted into a tree without
++ * nodes.
++ * @mas: The inactive maple state (ma_none or ma_root)
++ * @index: The start of the range the walk left
++ * @min: The lowest index to return
++ *
++ * The arrival here is either because there is a root value or nothing.  With
++ * nothing, leave the limits mas_walk() sets for an empty tree.  A root value
++ * sits at 0: stop on it as mas_prev_setup() does, unless the walk was at 0.
++ *
++ * Return: The root entry if @index and @min allow it, NULL otherwise.  A node
++ * if the root changed again since the walk; the caller restarts.
++ */
++static inline void *mas_prev_no_node(struct ma_state *mas, unsigned long index,
++		unsigned long min)
++{
++	void *entry;
++
++	mas->index = 0;
++	if (mas_is_none(mas)) {
++		mas->last = ULONG_MAX;
++		return NULL;
+ 	}
+-	return false;
++
++	mas->last = 0;
++	if (!index || min)
++		return NULL;
++
++	entry = mas_root(mas);
++	if (!entry) {
++		mas->status = ma_none;
++		mas->last = ULONG_MAX;
++	}
++
++	return entry;
+ }
  
- 		data->temp_label = nct6776_temp_label;
- 		data->temp_mask = NCT6776_TEMP_MASK;
-@@ -3648,6 +3651,9 @@ int nct6775_probe(struct device *dev, struct nct6775_data *data,
+ /*
+@@ -4006,14 +4056,14 @@ static void *mas_prev_slot(struct ma_state *mas, unsigned long min, bool empty)
+ 	node = mas_mn(mas);
+ 	type = mte_node_type(mas->node);
+ 	pivots = ma_pivots(node, type);
+-	if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
+-		goto retry;
++	if (unlikely(ma_dead_node(node)))
++		goto dead;
  
- 		data->fan_from_reg = fan_from_reg13;
- 		data->fan_from_reg_min = fan_from_reg13;
-+		data->target_temp_mask = 0xff;
-+		data->tolerance_mask = 0x07;
-+		data->speed_tolerance_limit = 63;
+ 	if (mas->min <= min) {
+ 		pivot = mas_safe_min(mas, pivots, mas->offset);
  
- 		data->temp_label = nct6776_temp_label;
- 		data->temp_mask = NCT6776_TEMP_MASK;
-@@ -3725,6 +3731,9 @@ int nct6775_probe(struct device *dev, struct nct6775_data *data,
+-		if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
+-			goto retry;
++		if (unlikely(ma_dead_node(node)))
++			goto dead;
  
- 		data->fan_from_reg = fan_from_reg13;
- 		data->fan_from_reg_min = fan_from_reg13;
-+		data->target_temp_mask = 0xff;
-+		data->tolerance_mask = 0x07;
-+		data->speed_tolerance_limit = 63;
+ 		if (pivot <= min)
+ 			goto underflow;
+@@ -4028,10 +4078,8 @@ static void *mas_prev_slot(struct ma_state *mas, unsigned long min, bool empty)
+ 		if (mas->index <= min)
+ 			goto underflow;
  
- 		data->temp_label = nct6776_temp_label;
- 		data->temp_mask = NCT6776_TEMP_MASK;
+-		if (mas_prev_node(mas, min)) {
+-			mas_rewalk(mas, save_point);
+-			goto retry;
+-		}
++		if (mas_prev_node(mas, min))
++			goto dead;
+ 
+ 		if (WARN_ON_ONCE(mas_is_underflow(mas)))
+ 			return NULL;
+@@ -4045,8 +4093,8 @@ static void *mas_prev_slot(struct ma_state *mas, unsigned long min, bool empty)
+ 
+ 	slots = ma_slots(node, type);
+ 	entry = mas_slot(mas, slots, mas->offset);
+-	if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
+-		goto retry;
++	if (unlikely(ma_dead_node(node)))
++		goto dead;
+ 
+ 	if (likely(entry))
+ 		return entry;
+@@ -4063,6 +4111,17 @@ static void *mas_prev_slot(struct ma_state *mas, unsigned long min, bool empty)
+ underflow:
+ 	mas->status = ma_underflow;
+ 	return NULL;
++
++dead:
++	mas_rewalk(mas, save_point);
++	if (likely(mas_is_active(mas)))
++		goto retry;
++
++	entry = mas_prev_no_node(mas, save_point, min);
++	if (unlikely(xa_is_node(entry))) /* The root changed again */
++		goto dead;
++
++	return entry;
+ }
+ 
+ /*
+@@ -4176,8 +4235,8 @@ static void *mas_next_slot(struct ma_state *mas, unsigned long max, bool empty)
+ 	node = mas_mn(mas);
+ 	type = mte_node_type(mas->node);
+ 	pivots = ma_pivots(node, type);
+-	if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
+-		goto retry;
++	if (unlikely(ma_dead_node(node)))
++		goto dead;
+ 
+ 	if (mas->max >= max) {
+ 		if (likely(mas->offset < mas->end))
+@@ -4185,8 +4244,8 @@ static void *mas_next_slot(struct ma_state *mas, unsigned long max, bool empty)
+ 		else
+ 			pivot = mas->max;
+ 
+-		if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
+-			goto retry;
++		if (unlikely(ma_dead_node(node)))
++			goto dead;
+ 
+ 		if (pivot >= max) { /* Was at the limit, next will extend beyond */
+ 			mas->status = ma_overflow;
+@@ -4208,10 +4267,8 @@ static void *mas_next_slot(struct ma_state *mas, unsigned long max, bool empty)
+ 			return NULL;
+ 		}
+ 
+-		if (mas_next_node(mas, node, max)) {
+-			mas_rewalk(mas, save_point);
+-			goto retry;
+-		}
++		if (mas_next_node(mas, node, max))
++			goto dead;
+ 
+ 		if (WARN_ON_ONCE(mas_is_overflow(mas)))
+ 			return NULL;
+@@ -4226,8 +4283,8 @@ static void *mas_next_slot(struct ma_state *mas, unsigned long max, bool empty)
+ 
+ 	slots = ma_slots(node, type);
+ 	entry = mt_slot(mas->tree, slots, mas->offset);
+-	if (unlikely(mas_rewalk_if_dead(mas, node, save_point)))
+-		goto retry;
++	if (unlikely(ma_dead_node(node)))
++		goto dead;
+ 
+ 	if (entry)
+ 		return entry;
+@@ -4244,6 +4301,13 @@ static void *mas_next_slot(struct ma_state *mas, unsigned long max, bool empty)
+ 	}
+ 
+ 	return entry;
++
++dead:
++	mas_rewalk(mas, save_point);
++	if (likely(mas_is_active(mas)))
++		goto retry;
++
++	return mas_next_no_node(mas);
+ }
+ 
+ /*
+@@ -5450,7 +5514,9 @@ void *mas_find(struct ma_state *mas, unsigned long max)
+ 	/* Retries on dead nodes handled by mas_next_slot */
+ 	entry = mas_next_slot(mas, max, false);
+ 	/* Ignore overflow */
+-	mas->status = ma_active;
++	if (mas_is_overflow(mas))
++		mas->status = ma_active;
++
+ 	return entry;
+ }
+ EXPORT_SYMBOL_GPL(mas_find);
 
