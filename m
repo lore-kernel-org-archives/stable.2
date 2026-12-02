@@ -1,94 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209839;
-	b=ThJjmsfkGj8fiSQG9eWEGk4x5uKPHDOgHMVk/LRO+j640qa0QcSls5bY7kiJGhq81QQu
-	 JyM+yZSIliNyvf061Tgjr9aC0VFfIvnseqZWF3x84k527qdvoEB0ClIe1tP7/lUjUL8o7
-	 9w7MCkdRQLLxwe0OM2TZmnqQU6zXy9MZ+JO3/j44uTxP1sA96KKcLmrLpqi3WDMOa7zL1
-	 plp0zY9EBqp3OQHSAIp65s7N7/TK/tVpDy4KzSxiqc6fgZvO6TO1BAgcxUZbJZY4HcevS
-	 xg160/MLRffC5tCnNJhXVO1UuAbpLarVnu8+4Km5ee+P+Y3hMebvnw7ri5TzHnkNKhw==
+	t=1796209840;
+	b=iMRnrVN9RrR4yphzzCneljXlOh2eDloQ4GHugvERssl2/VAyyClJ/rcrJx6SIDj1qVjS
+	 Q04b2Qpii+OUXYYJUYxG+wu0UStk7K6FhYImP1y/qiXZTOOkBp3aU0pJZQsOOev1fGAms
+	 b1pHdT+YzMBI9Y/FQeqcjRk3IXoFNFSUUDu5kat+oeE/U2wjel3B33wN83htgqBTf6WVE
+	 8I6LfCA7nIN5MrBY5Umi9J6+CI92oor+xMQwAxvkR7DVn1bj2wepHvJWfhbxEkjSpwO3n
+	 +h44zopkKIEChXrE+iYoAr41Sv/jeBWSm9jko578kagmgRKfNuwPn1TvaSxpRPKMH5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209839;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+WlEWgAcbjVCG91JAprwlZvxOQ7a3usFdX7A6qhKdEQ=;
-	b=su0lj7ZFkxMOLoze2EO1XLgqXDwcqDyXuZO0f5YhX3zzIgETS0oEZRnqkBA7wHGSfzQ6
-	 Lzso2IXC7GRdQaXtlcqVRmydolP2hx3FASzjvjr/maCZqciR/aS4W0oClmyAc5yTfsqLj
-	 Bu4OMyqqyAjdbReB7KjLgcva4BrLQdfgWzfCWq7I0k4YA7CUN1+//6KkNY3QjIZXeoewk
-	 AzG46JXU2Af++PV1KpYusb2tv9GvmFyV4dDQN0AlxND7Xst7xm/E//j8Y3Rs3h3nGiKEV
-	 h98vVZ2HYVkuJtM14QZME8VOvvGAr53QXR8f726f7GEBSY52T1j1X40f36R2cwjiJpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209840;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=eBv80xSd98fAq8rACWKYW/wp07R7C+1moweXxjqtrME=;
+	b=ZGogCu7pzwPH6cNbZQusIM30JSaXn4dHxzIJjO0Kt95JCPvEmHnAZx4ZoYXfSlNdG7GR
+	 q7aiN9CrkC7MluCd2Co/OBd7Z2egTVoepWoVTa8c/c1uV8So9KgEWi+M1jCdRjETLNFaM
+	 Zg3bcgByYNb4IyhUHB1bDbJDSwgYkye0xEHo6AGegbNitBdzDN0cQfM24q8i5nuNtHC64
+	 MPqihmQsClqrQIgc/9Rk6W1CUbmMgnyrFvai65sqXy8CsBVm4Gn4yc0iontptcVDHf71r
+	 H/JyUziSC78uPxf6N1Z/mRgvBztsaKCYPqsR4JrF0OqDNaI70QQkLtqMJoCGGIunKsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HsQotapA;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DdrEQI5r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B609606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:10:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B609606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8154606A334
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:10:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HsQotapA
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so65938025e9.3
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 03:10:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796209837; x=1796814637; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+WlEWgAcbjVCG91JAprwlZvxOQ7a3usFdX7A6qhKdEQ=;
-        b=HsQotapALnMMvCUC0OOqISf5PlqiDW4/jYTX/NOwgS5qh95b7I776xmhndooTSuvFI
-         2A/SKA9HTiL8aEtY/jtK+c3SaqmgI1Tyc0gZH9VmE20aNNwggzQhH7/uPCbFFBbsmGWP
-         PuWo7FnbpO6n3O4VMP38Cnt6A2YxAZkrwh18RACkNbJatRRoYbXA9L+UBWr4SU9V3rh3
-         EHn8FnKO2fbHTVL7yQ+6KHoPTxozSSnK8dwHsbiHtA/f72aLuBRbXNYHd9hN50zY7UZD
-         daPhVIb6Fc7KbU+ssfXOwHbGbBxoYULAD6gGIrDyuMprcFYYF/jwuBVBfyEqeUhzEBe4
-         g15w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796209837; x=1796814637;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+WlEWgAcbjVCG91JAprwlZvxOQ7a3usFdX7A6qhKdEQ=;
-        b=sOFGVASYGj8WNcJ4iOkoqTnfumnYGTcIueMG4GzoE+GP3R65JY6/IOY4aFHaacYeNf
-         V2U6ujHfXELbMvsNC18tk1vJ6ETwFZ+0wVIUZBTT0z9DEsnGb3QoAF+f0rZIoFxWLfbA
-         2pPAT3KzFNAyi+UUz+d1qtdBODTA1oTePIyNgE+QNK8CeXNMAwk8hud1A3c/s/Dv27Oa
-         jLNzSIY7jnhC8gMwj2/3c1U3ih14dp4V1FgIbGvXipEAJsW+EGUO6N/kto4mUUOc7nn5
-         xsISgd9hfaNFX+7dOvd77bR6mhMFwTm6pYi45aCoD3hKSyIwnbRtRr16e3uvHAOw3FA6
-         Fcow==
-X-Forwarded-Encrypted: i=1; AL+hErEHtnoUm4SPgI+gjHicGzUNg2usjpxbikBh7a/xGO3j1i5aUA89vNp9ntAKOUdgPg8FcxpMIjg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+LyRfi8I1vHbQrqo4MBGJY3piOe7ei5Pn+AxLuY05FFNQxN4em
-	0FotvW2F4g2Y/uUBEB5UMTIui3uDXRvmcSIVuCbwyLQ941tRxVgxfrzCMT+reeBsSJecug==
-X-Gm-Gg: AZFdTZdGubS/em+jNCWKwRGgDmDTTJtUE8lXlsCiz5RvTR44Ctc7CIEz/0IsNFWa73/
-	wz6iXpiRz88LjljbhFl3rY8TdEhOXP6O10Rvb3f3liPhdRpMGfhP9FXO4Fzhk84U3KFuVeK03YY
-	k46aEtE3W2QlWYQgonLIkX4SQ1eqCpSseelrpD4dERPgOiaMrOQoq5VNUOblyofV17QmeJu0JIY
-	YnkJKjcsZrGXP64Akmy6PxyEXr6HHNNwpn35H1TRNw90gfkXa6ytPS5DbMTegQ/Bh1+BVGnXN3G
-	36YrpowG0c9p+BdZ6Ej8zYxSyRbYEjhGMsNlORqcwlx563KBS4C9BpKot+bpAlKsu7xmzBj0vHB
-	2obI+aoh176ETz/MLhpYIqgmhwhLqGIynoGOTPH17W9EZo/59Oi4Y2AruOplj/wCN+IZzQjaS70
-	b3LJz/gwzaZT7MDE1bglrsPUwut4u7vwVIF+eRXKWPvQP12EKX2FhRz2JkcIRuuNWu0607TqLmG
-	gPMyFrt4Eovy1iQzI/W3XWq51DjdH6lVvqaQ0NzRvCjERUrjmpyVJ0fEYYFv7uZ99wM9t4FE9+X
-	eqhtQYg/lOLemPgfNKietOKhykSV0JGwbFggVOLT0R4ofsZU2gEi1AuQs8ZH8kZf16qTS8+7JHv
-	1PBmuB2odDwfLVoMi0O3dv0oe/779037UXqd/T2eVvxrYGD5SpXfJvGty
-X-Received: by 2002:a05:600c:5493:b0:4bb:d8fc:22f9 with SMTP id 5b1f17b1804b1-4bbd8fc239dmr23054285e9.8.1796209837369;
-        Wed, 02 Dec 2026 03:10:37 -0800 (PST)
-Received: from MYL150-3871.blob.core.windows.net (57.11.28.93.rev.sfr.net. [93.28.11.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8533579csm922138365e9.2.2026.12.02.03.10.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 03:10:36 -0800 (PST)
-From: Nicolas Thibert <nithibert@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Heiko Schocher <hs@denx.de>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] serial: 8250_of: set UART_CAP_NOTEMT for ports with rts-gpios
-Date: Wed,  2 Dec 2026 12:10:32 +0100
-Message-Id: <20261202111032.981532-1-nithibert@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DdrEQI5r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FF5B1F0089A;
+	Wed,  2 Dec 2026 11:10:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796209839;
+	bh=eBv80xSd98fAq8rACWKYW/wp07R7C+1moweXxjqtrME=;
+	h=Subject:To:Cc:From:Date;
+	b=DdrEQI5rKrwkkeIWkLbHwhPAsE+fvyWl16EZGgeOu/5ZwCWi9YD/4cvlXs/Uf41IF
+	 OrxtGD8GZafRuSDgbSbG2ZwfpdU5Tsc12o/R08WAYv5SWfycNAGnztHt5HxaGKK6JR
+	 CKKicqGEWBCtZNyDzuPodERIs0HV76QgMpCL0S8I=
+Subject: FAILED: patch "[PATCH] drm/amd/display: Don't warn about vendor infoframe for" failed to apply to 6.18-stable tree
+To: pmenzel@molgen.mpg.de,Wayne.Lin@amd.com,alexander.deucher@amd.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 02 Dec 2026 12:10:37 +0100
+Message-ID: <2026120237-zebra-frequency-1ce0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,70 +51,88 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-Since commit 0c11b88883db ("tty: 8250_of: Use software emulated RS485
-direction control"), 8250_of uses the software RS485 emulation (em485).
-At the end of a transmission, em485 releases the direction line only
-once the transmitter is empty (TEMT). A 16550 has no interrupt on TEMT,
-so when the last THRE interrupt comes before the shift register is
-empty, __stop_tx() returns and nothing releases the direction line
-later: it stays asserted and the board cannot receive the answer from
-the other RS485 node.
 
-8250_dw solves the same problem by setting UART_CAP_NOTEMT, which makes
-__stop_tx() release the line one frame time later instead. Do the same
-in 8250_of for ports whose direction line is a GPIO (rts-gpios).
+The patch below does not apply to the 6.18-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-UART_CAP_NOTEMT is only used by the em485 stop path, so ports without
-RS485 are not affected.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-Tested on a QCA9531 board (ns16550a UART) with a CA-IS2092A RS485
-transceiver whose DE/RE pins are driven by a GPIO (rts-gpios,
-linux,rs485-enabled-at-boot-time). Without this patch the GPIO stays
-high after the first transmission and no answer is received. With it,
-the GPIO goes low after each transmission and the answers are
-received.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git checkout FETCH_HEAD
+git cherry-pick -x 2b784f5e78694d4d852053b3eef3de3f0ff1d02e
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120237-zebra-frequency-1ce0@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
-The problem was analysed and this patch written with the help of an AI
-coding assistant (Claude, Anthropic); the tests were run on hardware.
+Possible dependencies:
 
-Fixes: 0c11b88883db ("tty: 8250_of: Use software emulated RS485 direction control")
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 2b784f5e78694d4d852053b3eef3de3f0ff1d02e Mon Sep 17 00:00:00 2001
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+Date: Tue, 27 Oct 2026 21:52:22 +0100
+Subject: [PATCH] drm/amd/display: Don't warn about vendor infoframe for
+ non-infoframe sinks
+
+With an EIZO EV2781 connected over HDMI to an AMD Ryzen 3 2200G (Raven)
+on an MSI B350M MORTAR (MS-7A37), Linux logs at every boot since v6.16:
+
+    amdgpu 0000:30:00.0: [drm] Failed to setup vendor infoframe on connector HDMI-A-1: -22
+
+Commit 6027cbee1900 ("drm/amd/display: Add error check for avi and
+vendor infoframe setup function") started to log the return value of
+drm_hdmi_vendor_infoframe_from_display_mode(). With `frame` and `mode`
+being non-NULL, the helper only fails with -EINVAL, if the sink does
+not support HDMI infoframes, that means, if
+`connector->display_info.has_hdmi_infoframe` is false, and its
+kernel-doc says, that this error can be safely ignored.
+drm_parse_hdmi_vsdb_video() only sets `has_hdmi_infoframe`, if the HDMI
+VSDB has HDMI_Video_present set, and drm_parse_hdmi_forum_scds() sets
+it for sinks with an HF-SCDB. So an HDMI sink, whose VSDB lacks
+HDMI_Video_present, triggers the warning, although nothing failed.
+
+The EIZO EV2781 is such a sink. Its HDMI VSDB has a payload of only
+seven bytes (source physical address, Supports_AI, and a maximum TMDS
+clock of 250 MHz), so the byte with HDMI_Video_present is absent, and
+the EDID has no HF-SCDB:
+
+    67 03 0c 00 10 00 80 32
+
+Only warn, if the sink supports HDMI infoframes. The infoframe setup
+itself is unchanged.
+
+Fixes: 6027cbee1900 ("drm/amd/display: Add error check for avi and vendor infoframe setup function")
+Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/5025
+Reviewed-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 2abfc667f622eb7132b139db2e175642713662f8)
 Cc: stable@vger.kernel.org
-Signed-off-by: Nicolas Thibert <nithibert@gmail.com>
----
-v2:
-- Rewrite the commit message.
-- Drop the code comment.
-- Put Signed-off-by last.
 
-Answers to the review of v1:
-- What changes on existing systems: UART_CAP_NOTEMT is only checked in
-  the em485 stop path, so only RS485 ports whose direction line is a
-  GPIO are affected. If the transmitter is already empty at the last
-  THRE interrupt, nothing changes. Otherwise the direction line is now
-  released one frame time later, instead of staying asserted.
-- How it was tested: see the last paragraph of the commit message.
-- v1 was sent twice by mistake, first with a mail client, then with
-  git send-email.
-
- drivers/tty/serial/8250/8250_of.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/tty/serial/8250/8250_of.c b/drivers/tty/serial/8250/8250_of.c
-index b41ca604083f..b58535f73cb8 100644
---- a/drivers/tty/serial/8250/8250_of.c
-+++ b/drivers/tty/serial/8250/8250_of.c
-@@ -292,6 +292,9 @@ static int of_platform_serial_probe(struct platform_device *ofdev)
- 			&port8250.overrun_backoff_time_ms) != 0)
- 		port8250.overrun_backoff_time_ms = 0;
- 
-+	if (of_property_present(ofdev->dev.of_node, "rts-gpios"))
-+		port8250.capabilities |= UART_CAP_NOTEMT;
-+
- 	info->uport = serial8250_register_8250_port(&port8250);
- 	if (IS_ERR(info->uport)) {
- 		ret = PTR_ERR(info->uport);
--- 
-2.34.1
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+index 69421a3bfc05..8a039ef6e4b7 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
+@@ -942,7 +942,8 @@ STATIC_IFN_KUNIT void fill_stream_properties_from_drm_display_mode(
+ 		err = drm_hdmi_vendor_infoframe_from_display_mode(&hv_frame,
+ 								  (struct drm_connector *)connector,
+ 								  mode_in);
+-		if (err < 0)
++		/* Sinks without HDMI infoframe support make it fail with -EINVAL. */
++		if (err < 0 && info->has_hdmi_infoframe)
+ 			drm_warn_once(connector->dev, "Failed to setup vendor infoframe on connector %s: %zd\n",
+ 				      connector->name, err);
+ 		timing_out->hdmi_vic = hv_frame.vic;
 
