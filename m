@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171926;
-	b=i+514TSsefY1scqfGNaU2CabEctAOhrhRAv4AdSg3V5dd27UA1SfamZzYWFIOxp1Gek4
-	 FMjSjOTXnTT7538YrocIL59eS2EO/JpgvuvZefcMi2rgk1DS98CcUAPy33b57cttOvaPH
-	 RJEJUXBjkmUvvlkGQT8SVnuTB02du2rD8cHpVhfr+KZ+m4b+nveo+7MZmFwdZM2qqA7vr
-	 HgDxLHnpk9rKcwFTP79APYtT6sKLAcmgb4fdf/Mqdj1xJX2XqyU3MwrjwfaVma0LY9Y6N
-	 fhekSBNvBlqWUM+T+rKepLE5LtZ6s/YfIDtsRDR3oIkpWM7JMNY+8gCUuHffn8jGUDA==
+	t=1796171973;
+	b=3yvH1rCby7t03fwv/wqKerPxe3wtmmd7LucYFFxh4PiMcTOVFi2T4jceD4DQrbdyEbjh
+	 AE3O/F2M/ZD87oWCGUnez9pi+kOdkmH4+lSIcIbjkmOdRlufI5smvmyB/8IY4xWd7vK0Q
+	 x5qTWQdQDJZnevdEPOdXp/MrhtnccOYd1U/cJS5Z30o5XaNpnVKkAL5Pwsc/BqvL7xmrA
+	 aUMbRupApAmIWezSKQQuDpdPOeVBu+Ry7YBqVYsrnQqNMnVILxHVHHUlBQd3ud9jqVtqo
+	 TEXKoYIl4WA2TbTNHHsQNqidExWz0FRIaHm6NcoQLDeZhjrVlh94fz/gYMSzStXbm6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171926;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=3yxt6ou1RtuLHIPP9LKHKA219ZimRpG06c1A6yR0xPk=;
-	b=Rrljz2lJgdNH9t3VN2vOojj5Mxp5zg8UPEri8s1WMu9lYrXUh/69VYh1yYOeA8fivq5q
-	 Uqv3nlbgX8HCE/LZD1Hr2SYqWZvVhEherX9RHfrzBxX6afYTmbv7uX4pOrZWMWNFw7GFA
-	 p2g04h9W2zbsb/HHJ8I6Kqjl98iLoRNj7q1YwmDfw3/2MYa5rMlvZ5jGcnJjJ7Z9mcrh2
-	 W0Jo/1PnPW3IZrMkWF9YnMerSiVRFOZiFrtDt8l5QATrHIaFhoz4XY/mUYGVZ3BVSYLPs
-	 7ys8lR7C8A5YLxC5zz1HGZTp3SUkvm+OrLuoWcU+uvwpV1n5y6lgwYWO0PmRzfTzo4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171973;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=723IRzbwLwGQ5Dr29KTHLlPdY86RpZsyGfKPB2xA4tE=;
+	b=HiqHpGIccjeySNms5eEIJFXcf0HG6rUtoflQEy2TOH5piCKN2VN0z97pk3JqpmQIuNHD
+	 G69WMELy3TvZr3EHG1h4t7zP7Mm9dL7BRMJbPMZOB/cs2PoyU1kRdIoUQQ9pnUWr0N8f1
+	 vUMn3w/crYnzFgekxyFodmW69oasWQ1qy8IOkEDU48vEmkRLO89/NqJk3gyrxF0AD+Iy5
+	 86gG4BTHHLVKF354iAeVg6tmRpqDRmYUAC1kd2Mr9ldwPS9y8if6AAiz/po0h/wOEdN93
+	 EIDlqxGwRaH4pVOAeg1YE8ZN/PPcHvQRVGb9lxlCtqtQDjyfidyxGb52lnsbjMSUDJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aNFqUKjn;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="We/SOKYP";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D72606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 00:38:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0D72606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D610606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 00:39:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aNFqUKjn
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38531c1a566so13141917eec.1
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 16:38:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796171925; x=1796776725; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3yxt6ou1RtuLHIPP9LKHKA219ZimRpG06c1A6yR0xPk=;
-        b=aNFqUKjnyzGZctmatH4yPHHoPnDB4QiCZyI9V4ml/w7nwh9ig7rv1VAj5ag2nj0HT/
-         /EeGQhcCfMp+cfBiF78T5xlX3JiRumFi95E68oq/Qy+hGyprzesz1LyK+6hUVumNglrD
-         9RhvMWGhqFxMOksO0FjqDTD6IeI+HRXzTnfX/CHVnwtUXweRrhIEVcksS3kcWdsvNbu1
-         7xZxYebOatkAm2GAueBtht/eBOxKvXs8nPotEc5fcXFDmDk43HNX1kc30HGiI4pdtPeW
-         L+SManZKgrVd7NV1J0EN15xceN+5mXl/kuaDjQSHcjaxP2qFx/Vdw2VwIK/6uBmnr6pC
-         Am6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796171925; x=1796776725;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3yxt6ou1RtuLHIPP9LKHKA219ZimRpG06c1A6yR0xPk=;
-        b=pHufC4nwtwoRYsxhRbsFNd/nkh5BXuULxIwU276VKlgqhNerf7GkRtyvkZeGYEZXRJ
-         ZAmsOKN/sSfMm44wkeZ+AfPvDWNPSaND/rrca1bmrujbPpl1Z/gUvvUIDC6Ud5o0p/LV
-         hHTUwFlkTzsGA0JMKZTs2Nyr/S6WP24TNAd2ZEo0mzRqkU/1EWSST9/RMTuUaNLP1zGL
-         49aethLui7BoeNS42CgLVA0m+eKcNLFLW7oBikQHYLnauFESPcT92LPe1sMt8kCv0NdL
-         MK2l3d1Q4Y0Msk6RDegSwhOHVZavZoxVrW2Jyzuw2i3gi10ZYGkk6ihA3LloFfES0F9M
-         GJiw==
-X-Forwarded-Encrypted: i=1; AL+hErGhlPqL3mdM67G8pN9Hod5EY8A7klp16Wp46+JIrQwmNscJQXICe24k2Wtr0/hAE6lJMc3gVqU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+GSPj67EnogKg5G4xUgjv0dVls6/5av3JGECKIanlZcwivaoiH
-	uKMv2W0UNcjsTvFht1KOxhLAzdpN5mF5Ra1pPmk1CxYFPyrmErDFNyoOFgqMLQzPldDdH8XH5/C
-	NoA==
-X-Received: from dycmv8.prod.google.com ([2002:a05:693c:2808:b0:386:c2e4:36b6])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:cf1e:b0:36c:b138:651e
- with SMTP id 5a478bee46e88-3857093fd1cmr43853301eec.22.1796171924642; Tue, 01
- Dec 2026 16:38:44 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:38:10 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=We/SOKYP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0CB1F0089F
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 00:39:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796171973;
+	bh=723IRzbwLwGQ5Dr29KTHLlPdY86RpZsyGfKPB2xA4tE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=We/SOKYPwxAPvyf9pixCyySgGkHufQ1JTSWtC21wPlpzDTF6ip5G3sbbsJcz1uHBa
+	 9DIfkHp/8VpoHgC1ViqKpRGFR2fY1zgdQNb5mhXAPzvC8qipSJp20cwy67EJh42gWO
+	 b2gaybg8B1bwTO4ffaFxwPB3b6Fsli68FviRUWiAFxVK1XLbhP0URhL9JFKZz59vby
+	 8Vitn0kkuxhDYh18x4N+udVfwrgFneq4NcM9ocpIFz4xyrMOZ4WF7AkzXQpJRa341J
+	 Zs6xqj53LtiCnptPho/3vK73Zuksj7mvqgsyRYCEL3qXr/T5NeKfgROm41WcdTjd1z
+	 O8/gRX7ZW4t7Q==
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c4d28f75d62so2085045566b.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 16:39:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGV2WkwsKhmBdsUJSfMynEYOarBPUjTug4cPORYewGQLBgG8u25ZjlfCj6XTWSwuRNsO/vzw3g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Et6HDxgv1cVrT/L+6MQ7jLR5NEZR91B4cpNrEY2xeH8rYLBoX
+	n3/THZHtd1PvwUylZ5IBgx6WI/uMPsx7DnbCs+p3nuGQddX98MlwWbeAd3cMeLfipdQgoOyW90e
+	inaAckv65i+lVWD5wFNXswU1lZPQlSBE=
+X-Received: by 2002:a17:907:b053:20b0:c49:8fa2:4a22 with SMTP id
+ a640c23a62f3a-c513acaefdfmr2167646666b.41.1796171972224; Tue, 01 Dec 2026
+ 16:39:32 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,60 +58,107 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202003810.3419327-1-elkin@google.com>
-Subject: [PATCH v2] scsi: fcoe: Fix use-after-free after pskb_may_pull() in fcoe_rcv()
-From: Elkin Cruz <elkin@google.com>
-To: Hannes Reinecke <hare@suse.de>, 
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, irogers@google.com, Elkin Cruz <elkin@google.com>, 
-	stable@vger.kernel.org
+MIME-Version: 1.0
+References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-2-yosry@kernel.org>
+ <aw9eywBC7BaplLV0@seanjc-mac.roam.internal>
+In-Reply-To: <aw9eywBC7BaplLV0@seanjc-mac.roam.internal>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 1 Dec 2026 16:39:20 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOViigS986ZwYKFgurRxTBNbYw3CAFuasm=bQaFOGiggA@mail.gmail.com>
+X-Gm-Features: Aa3M54o7ntMkmJpsFnMOo_2nfv6mZrcSTXysJfY82himzin3xsF5yjnLzzgz_mE
+Message-ID: <CAO9r8zOViigS986ZwYKFgurRxTBNbYw3CAFuasm=bQaFOGiggA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] perf/x86: Prevent races between NMIs and switching LVTPC
+To: Sean Christopherson <seanjc@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
+	Dapeng Mi <dapeng1.mi@linux.intel.com>, Mingwei Zhang <mizhang@google.com>, 
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In fcoe_rcv(), eh = eth_hdr(skb) is cached before pskb_may_pull(). If
-pskb_may_pull() reallocates skb->head, eh is left pointing to freed
-memory when validating eh->h_dest against the FC frame header.
+On Tue, Dec 1, 2026 at 3:57=E2=80=AFPM Sean Christopherson <seanjc@google.c=
+om> wrote:
+>
+> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+> > perf_event_nmi_handler() checks guest_lvtpc_loaded to skip handling NMI=
+s
+> > and unmasking LVTPC on Intel (as it is automasked by hardware on PMI).
+> > However, when loading the guest LVTPC, perf_load_guest_lvtpc() updates
+> > APIC_LVTPC before setting guest_lvtpc_loaded. If an NMI arrives in
+> > between, perf_event_nmi_handler() will observe !guest_lvtpc_loaded and
+> > proceed.
+> >
+> > On Intel, the NMI handler will unconditionally write APIC_LVTPC to
+>
+> Unconditionally writing APIC_LVTCP is fine.  The issue is specifically th=
+at
+> it does a straight write, not a read-modify-write operation.  That's kind=
+a
+> sorta mentioned below, but it really should be the focus of the changelog=
+.
 
-Re-evaluate eh = eth_hdr(skb) after pskb_may_pull() succeeds.
+Ack, will clarify in the next version.
 
-Fixes: 0ee31cb5df4b ("[SCSI] fcoe: Fix broken NPIV with correction to MAC validation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
----
+>
+> > unmask PMIs, overwriting it to APIC_DM_NMI and clobbering the guest PMI
+> > vector. The first guest PMI is delivered as an unknown host NMI (which
+> > results in a panic if unknown_nmi_panic/panic_on_unrecovered_nmi is
+> > set). Subsequent guest PMIs will be completely lost because
+> > perf_event_nmi_handler() will observe guest_lvtpc_loaded and bail
+> > without unmasking LVTPC. Recovery only happens when
+> > perf_put_guest_lvtpc() restores unmasked host NMIs in APIC_LVTPC.
+> >
+> > Set guest_lvtpc_loaded before writing APIC_LVTPC in
+> > perf_load_guest_lvtpc() to prevent a racing NMI from clobbering LVTPC.
+> > The current ordering of perf_put_guest_lvtpc() is correct,
+> > guest_lvtpc_loaded should be cleared before writing APIC_LVTPC to ensur=
+e
+> > that NMIs immediately start unmasking APIC_LVTPC as needed.  Document i=
+t
+> > as such.
+> >
+> > Fixes: 560ac136f25d ("perf/x86/core: Add APIs to switch to/from mediate=
+d PMI vector (for KVM)")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+> > ---
+> >  arch/x86/events/core.c | 13 ++++++++++++-
+> >  1 file changed, 12 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
+> > index 4e344fb1ae3ed..c6608ada06ebd 100644
+> > --- a/arch/x86/events/core.c
+> > +++ b/arch/x86/events/core.c
+> > @@ -2224,15 +2224,26 @@ void perf_load_guest_lvtpc(u32 guest_lvtpc)
+> >  {
+> >       u32 masked =3D guest_lvtpc & APIC_LVT_MASKED;
+> >
+> > +     /*
+> > +      * Set guest_lvtpc_loaded before writing APIC_LVTPC, otherwise an=
+ NMI
+> > +      * arriving in between will unconditionally write APIC_DM_NMI to
+> > +      * APIC_LVTPC on Intel, clobbering the guest's mediated PMI vecto=
+r.
+> > +      */
+> > +     this_cpu_write(guest_lvtpc_loaded, true);
+> > +     barrier();
+>
+> I doubt the barrier() is necessary, though it doesn't harm anything eithe=
+r.  WRMSR
+> (for x2APIC) and MMIO accesses (xAPIC) are both volatile asm().
 
-Changes in v2:
-- Move eh = eth_hdr(skb) right before the h_dest check and add a comment
-  that skb->head may have been reallocated (thanks Hannes for the review).
+I was on the fence, so I thought I'd include it and see what others
+think. I am fine either way.
 
-v1: https://lore.kernel.org/r/20261125221921.1425747-1-elkin@google.com
-
-I am trying out new Clang static analysis checks for kernel bug
-classes, and they flagged this code as possibly buggy. The findings
-were triaged/fixed and commit descriptions were drafted with help of AI,
-then checked against linux-next (not runtime-tested on hardware).
-
-Thanks,
-Elkin
-
- drivers/scsi/fcoe/fcoe.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/scsi/fcoe/fcoe.c b/drivers/scsi/fcoe/fcoe.c
-index a2cf65fac297..2ad52241f103 100644
---- a/drivers/scsi/fcoe/fcoe.c
-+++ b/drivers/scsi/fcoe/fcoe.c
-@@ -1368,6 +1368,8 @@ static int fcoe_rcv(struct sk_buff *skb, struct net_device *netdev,
- 	skb_set_transport_header(skb, sizeof(struct fcoe_hdr));
- 	fh = (struct fc_frame_header *) skb_transport_header(skb);
- 
-+	/* Re-fetch eh as pskb_may_pull() may have reallocated skb->head. */
-+	eh = eth_hdr(skb);
- 	if (ntoh24(&eh->h_dest[3]) != ntoh24(fh->fh_d_id)) {
- 		FCOE_NETDEV_DBG(netdev, "FC frame d_id mismatch with MAC:%pM\n",
- 				eh->h_dest);
--- 
-2.56.1.911.g883d8bcb20-goog
-
+>
+> >       apic_write(APIC_LVTPC,
+> >                  APIC_DM_FIXED | PERF_GUEST_MEDIATED_PMI_VECTOR | maske=
+d);
+> > -     this_cpu_write(guest_lvtpc_loaded, true);
+> >  }
+> >  EXPORT_SYMBOL_FOR_KVM(perf_load_guest_lvtpc);
