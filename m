@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220989;
-	b=zwQNzycghIVrQeT/oLxjzo0kmFk3+lScmnqUPRURTBUZMRyoNQabtgIBlj7B2GB9jIgn
-	 kbz1bENDYnlNTLOJ5xAEF3zA9a2XrboHi7J80ON9AoTYUqCFzDRHVp/p+rFXkj4T4qmtl
-	 50tywvxq0LrbKt+AYDOifNnGmZBL/fCoG2ZrwNYvZgGfaaeKyXTj+Rw5HaKrjtzR2Urot
-	 QI+qwQvkuCA294eC7Ybw/TZbxo/VbdRcj7q1xJA9/CUSqretT/eCQe7h+whzHHnycZC47
-	 1uNHf8dSIWvHGoLa5nVtz2kk7NUb3SAiVH4dmD8FFMDPiCcxWOAbatsJDyVvQxZ/HhQ==
+	t=1796220993;
+	b=Z972d4W5bTUKjKKlM3wfQy5zlVgMXpdIKk7VriVLHAYhkKXILlen+UF7J0LOYB1OEEvn
+	 nUToYv9FiNO45GCaZzBC97uXTtEofk7wqYtGn7TF5aI1dzqx+IUC/TIhf81RCRGBewJpj
+	 SlLNMdTKRr2+ipU/hN1UOWCB05NNF+5y2hv3D4kuALF18pj9e7TJyngVQGLzLNfgWj9Yw
+	 bgtcS98cOy/FzlahderP3wD1PDH8AqWBMxAy9ojEPJH6TS6bxgPilcUNLcyXoxSidl9Lq
+	 kTe82jvfrCTe5AMBhgM9KqHxTaeJRWTAxG4kvsQv3x42nRmXJ0ktoOWSAamJ9r7uIZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220993;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=I8Iyph7V6LYiYXGx6EJ3MoQT8MLcak8jlEP7gjpXurk=;
-	b=Agdim45VM6wBgTqXxH6tbzy3PZghMiCnsiZZ362vASGO71SzMST4bmcMZ+UivGaCWzvm
-	 UqXdqNr61Bx+7/LGOaYDrozJb1w+KgFgj3U+P0p7hNYx1y9ftbhYaqKw/US8ya7+6SpTd
-	 9G8o4ljcQncXWNRoaCCysoqc0wZbiDhZTP4MOXeiWmpQEMb+m+WRQK91n0pnUuUzTCfzY
-	 NnRQYUZQ/EWjIuiJLM2pqjZZPZ1Z0kCpM6mW/e7e2w441Z+towv208kO3hoTD3cEg3SrM
-	 8qylXLgvFCrY3T/uNWEoYca6BhiQzw2rcw9iGK72tVvWytRRdc04LwyhOLKMuvCrOtA==
+	bh=0DRTzmmvyhTsifmd3yLLJI31Q17OkH1cuZRntHiVOFg=;
+	b=a9UIPRb2Pzuf+FpOQl/NB5GCx8yR8YD79aTM8IVheqN3hcdkh+aFaVYjumGQK+CXyhYx
+	 CJgnLMCYNXktTT4G0SOIfyds9D6C2Iz0tzZPoaetv7se2Wy05VU/7lajY8hbTA8DjJTPm
+	 87L/TVi8DaKXFvXJ/qHCZvGYKFoCg/0U2nwfmNSp4jZIw7bJ9jWHQlIaFlgcPrlQJq2+M
+	 0M4m1zMJ/D3pEiAbt1sioISywXIMgaNp7DEVkUH2pxBsNnrOu7OfU8a1rqBFUq/eeL3Nj
+	 HKJerFwP/7ZTpdSr7ZUy0TM5Jm8HaRtIkyrIKxLlWixY3JJHxWXoLfKTXeBXOS+ekLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1fMMNPDP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="oJOx/uzi";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A18CD606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34053606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:16:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1fMMNPDP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E173D1F000C1;
-	Wed,  2 Dec 2026 14:16:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oJOx/uzi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37D4F1F000C1;
+	Wed,  2 Dec 2026 14:16:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220989;
-	bh=I8Iyph7V6LYiYXGx6EJ3MoQT8MLcak8jlEP7gjpXurk=;
+	s=korg; t=1796220992;
+	bh=0DRTzmmvyhTsifmd3yLLJI31Q17OkH1cuZRntHiVOFg=;
 	h=Subject:To:Cc:From:Date;
-	b=1fMMNPDPtzGiCvwScX7yiAOd9UUZP5KVyGcqX/x/kmsF9+zpnnP3be4W9NjDSp+xR
-	 kZ3M+LX9Oh6NI7pJ38Pd9vUiKKQQd1DlEXsAheSG8e9sELdszQph59PEUMn3EioZAY
-	 NPP9suyEA+X4oGrtKltQJNszH8Uwx8DSEAA3AYPs=
-Subject: FAILED: patch "[PATCH] cpufreq: Skip inactive policies in cpufreq_driver_target()" failed to apply to 6.12-stable tree
+	b=oJOx/uziz8oFNTF98O4HGLrIJHGQEup5gw+3HhMcaUCxFjq0Mt1hD6REpuCjCyXxz
+	 Fx+1A+/lUSPTmKZW49cpJDqWBhrIsv+cTdQoThZEhzohvMS33UzQEIapFjZab9kDN/
+	 cZrpYYrtdAGVqhv6TLwdVie8w+2LrYomdbspgKjw=
+Subject: FAILED: patch "[PATCH] cpufreq: Skip inactive policies in cpufreq_driver_target()" failed to apply to 6.6-stable tree
 To: zhongqiu.han@oss.qualcomm.com,rafael.j.wysocki@intel.com,sashiko-bot@kernel.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:59:46 +0100
-Message-ID: <2026120246-salami-crudely-9a3f@gregkh>
+Date: Wed, 02 Dec 2026 13:59:47 +0100
+Message-ID: <2026120247-residency-drab-33a4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x c5bdb87573726d3a10c58bb3ae09daf017be2297
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120246-salami-crudely-9a3f@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120247-residency-drab-33a4@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
