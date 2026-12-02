@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200745;
-	b=Y1JoALXEbIFE9JflMP9pcX8XKpCN4PqFpxD4dA405uMVyKgBvcoH95sOSNbNQJFVRXdu
-	 vOlW64g8/NuZX9RLheEALnky37/Is9MXQ+fvUPY8gxruoGr6GncbWktBhnnAW2EYu60R8
-	 2BOs5/XTHDz4gy3PGvhqnx4bbMwvSAYwpksxGOLOYiumcC7kaxCfigpU4VKp1fRRFL+jc
-	 PYuU+dJfNw5dp8x3kvW/Uvb/C6SFPkN51LFVGmvPzoodYVQBYos+OeWMtL5IR2nZWIDZy
-	 9WG4OmbfLOi76VmXbYBMqu3NcD52Lk87pZ1VaCsdjp/RZgXvy+yIFm68X/uTpb5Budw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200745;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=2No19gjcCAleHLbC1vC1puofCJ/6DkwtwmQE8K5mKWk=;
-	b=Nobb0d2rltllSGteb/dAQcdcfjsByZ4BNM1TK0O3MH7RqgGSjasGsyPMIKQgT2TseJR7
-	 cxBrRHXiyxisuy4z6ne45vhQo4cJgSeKOcm7LtgCukVvE+RNSBeNLOyGUaX2dOYGsShpk
-	 XW5UeepOWmq9pJyWZT05+WH/qYW9+hbYfLFSq1qybmfuPneYNvMtxwB3+V22cOY1Jj1tq
-	 eLNuJp4y4XqSyjJ884lKGiVhIOlea3vo8Iq0ubHth4Xuj0cbCiuZ0hmydltyw8yIYL/WV
-	 C6GrjtBTNeGw3jkU7eZFAKfZM1boAlkKqt5q9zUA0f4vfPZc+rtVhGPl5/LUpqJidpw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eTtd+FYQ;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796201053;
+	b=L4aXocin2JcaSUjzJC70i1qnMJNsac1kYdjmffJXYt9Y9+FqvLmajILRkXVzvkZlCaTt
+	 b9OWrm703o/uydNfqlFJCU2yIPEnMgoE70RHp0+lXCOcOrpZfto/zEopeuH5nXMgih2Sr
+	 +V8oFIWRlO7uphP5kjEBTr/W9Ot1bXkaB1MCehmOm0xOXIzEVxj1BN8Cs5hpzouMGB7fc
+	 DKSE70+m9KJrsrL10tPF/TZsaTZdAaX4jl5Fgb3HNDtPw2grELIZTdHrtl+4eRVN+q6oT
+	 RM2cSGq4AT5u0fsDa7QTq9MMIDTLd7lOP+pUZE5/cf+ZgamFo7PlUd0qVmEZdnVNDdw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201053;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=5iDuFr3g72Bv4xR3UDv1vW3Vgt2BCduz8ZvJPpW3bEs=;
+	b=dR4a+AS0D8q0VN7bsMwXjB7ACHTB58wYF/w9eF+m+j28zs0eKdiH6YLzsBS0rHZ6+/nf
+	 mSQMltG0VQr+BLaMxcq7jzqa5ZFPy4QoAKLUvdaG6svRcs6dEkiuonK/pQRWL00f/tRhb
+	 jPF7gpi6kJX+1AkEY60S3sd4T5Td1c3bx3XAUL8Kh4tGc3c9g+lLUnDH8vyJvfRSlgrk2
+	 82iNEe6GFl88hctrzAmNlpjQpdgJNRrBVErRG0XsJFA3iVZOo+AgbpLp4rHyPRv9KMJA2
+	 h09xT63iY/deUgdP5dyLmx8S8daK6g7YC+TnFoEdGepTEGq1/rVdHoMjK4hl7wPODvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFc58Qxx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B81606A322;
+	Wed,  2 Dec 2026 08:44:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFc58Qxx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796201052;
+	b=B8QByVeNWdGIXhaXSgbu3gfdyOTJ1qB4YNK7Fza0Cn7ehKrxhZpE4KCk5et63pIJuc3m
+	 tdRzOpCyFQomE5MaFz+5jwlUBIzmft3w4dd3jwhBtHoGUiJk4as44ZQEeYzlGzXrM4Obd
+	 XlPYvD0J/lHuMWInDX4n3dNCIKjgnx28IeJ8yK8Fq8suX6vRsUWSDQMXxJGXCQw5ByLL8
+	 iU3sCDmZgJjOSW5GmMxQR1HXyYS6OQYgXcuz0IjKkVCSaRmyo2xQ4b/4mPkScoDlQs4AL
+	 nMkAa0sMoGbeJ7aMKs0YvWdt6/yjWfIxb7jEVm7ztDA39VFkEB0ytUVgrAKyfoK+QQQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796201052;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=5iDuFr3g72Bv4xR3UDv1vW3Vgt2BCduz8ZvJPpW3bEs=;
+	b=pnlawePkVuCuGQkdNK1tKMVva1Og2cMxDpFwC7lL0vmx8Tw4iE/tUvVytMAncPNFqKs2
+	 GSvICm8fbUKmIn4osOknrnmWZUsHejB763XwdFL1wMcijSjXR3qIMsZSysD25Ba4aE1Ai
+	 LC7rsd+/pn+ehh0B5M+zenmieeK8qLNMGhoeZYERv7CvCcM8TYZJxveC1x1hu7NYQT87V
+	 mZr5AinVvvAzNdkBMSZCteUUlJLp61JiwRC2U9WpF/ehMqgN7eRm4KqQ5ssD3alQA8zp3
+	 5Rqy5n1TqShhQ5Pbwn88G9sv2VZQ0JOPeURP/vzZx2BFQfjC0YrYCI1fqofG94oOVtA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC911606A322;
-	Wed,  2 Dec 2026 08:39:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC911606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=eTtd+FYQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2N
-	o19gjcCAleHLbC1vC1puofCJ/6DkwtwmQE8K5mKWk=; b=eTtd+FYQOwxQWOIVDQ
-	huMz0leWJG8V6Z9ofUw1qPvHwwa0Wde7TjSXV/6AA7Q9h/fszaUTtcGM2/DV9V+2
-	ab9KTZ7tDc/oO3Uz15E1ed1rHep6OmW1PFZoYdwxKdMS/ynTZd2BSUuiwqGqeTo/
-	DtAkfUpnU3rzN75OK4iZqWabs=
-Received: from ubuntu.. (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgCnIHIF2Q9rBg_WIQ--.33600S4;
-	Wed, 02 Dec 2026 16:38:39 +0800 (CST)
-From: Ma Ke <make_ruc2021@163.com>
-To: davem@davemloft.net,
-	andreas@gaisler.com,
-	make_ruc2021@163.com
-Cc: sparclinux@vger.kernel.org,
-	akpm@linux-foundation.org,
-	stable@vger.kernel.org
-Subject: [RESEND PATCH] sparc64: Fix leaked platform_device reference in schizo_register_error_handlers()
-Date: Wed,  2 Dec 2026 16:38:27 +0800
-Message-ID: <20261202083827.1817564-1-make_ruc2021@163.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id A94FC1F00896;
+	Wed,  2 Dec 2026 08:44:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796201052;
+	bh=5iDuFr3g72Bv4xR3UDv1vW3Vgt2BCduz8ZvJPpW3bEs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=dFc58Qxxwayn2/pu7mlLqL6PXIaw00MRIdvzYXwfj23zlmPJ2arUSe8SrwlB49gJi
+	 OtUvzRxJz794GQNIYJQhwRBMewuBau0CRHR5sRz5ngpcAFjRXDnWqaVy9ZENuM4pg+
+	 EOrUIz+AQtfeaOXc0YHk9X8KREoeaVN6qFWPXsL4DyJLBwXO7jNmA4jHJavTl/iYYM
+	 +Ru3XCH6UkXXy+Rb4SDjZS/wKK5tdmMR9XXnFCu2g25nhjDwf3VIXPjFc2uXtfj76q
+	 6rJZ8l72Byf4QF3X3qGhkMkyq1S19tE4xkBbKdH5D9gExfjupOs7XVH7Rn8YmIMu5E
+	 6Gy/8sO2jYL4Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0910B4F323;
+	Wed,  2 Dec 2026 08:44:04 +0000 (UTC)
+From: Manivannan Sadhasivam via B4 Relay <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org>
+Subject: [PATCH 0/2] bus: mhi: host: Do not abort system suspend when the
+ MHI device is busy
+Date: Wed, 02 Dec 2026 09:43:55 +0100
+Message-Id: <20261202-mhi-suspend-fix-v1-0-451bdce5733c@oss.qualcomm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,47 +84,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgCnIHIF2Q9rBg_WIQ--.33600S4
-X-Coremail-Antispam: 1Uf129KBjvJXoWrZrW5ZFyrZry7WFWrJFW3Awb_yoW8JryUpr
-	Z8C3ZxJF4UWFy0kayDZFy0vFWDAFnIvrWfur18Ka4Iqw15GFyFqrWDXF1vg348trWkta18
-	tanaqr40qay8A3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zErWFUUUUUU=
-X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC9g8YI2sP2Q-JewAA3C
+X-B4-Tracking: v=1; b=H4sIAEvaD2sC/yWMQQqDQBAEvyJzdmDXg0S/EnIwO504ghvZiSEg/
+ t1JvDRUQ9VGhqIw6quNCj5q+soOsa4ojUN+glWcqQlNG314HpVttQVZ+KFfHi4BEpGCSEduLQV
+ +/4vX28m23iek9y9D+34ApVCA4nMAAAA=
+X-Change-ID: 20261202-mhi-suspend-fix-a80ed1ec0dd9
+To: Manivannan Sadhasivam <mani@kernel.org>, 
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: mhi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
+ Len Brown <len.brown@intel.com>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1713;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=2VVmi4atJdKbt06tYU+GCm9g+0MK8JEjcYGIxW1aUKs=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrD9pRj+Aiu70wXKcGjzuQWIxZWsNX5hF7hcR5+
+ ZkOH8z1DA2JATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaw/aUQAKCRBVnxHm/pHO
+ 9W4fB/9zN1Cj4WPe5TVnsev51MVMrotgRXjVXOhzsW42tgiP65yironXCXletBC5A+NkFPFM/4f
+ 1CUJT4+hSdu4pWquM5uHXwDFAavbNNkHqFU1/XOMprmZa6Mpw99qaRoqWbJ4GdeOqDz9GKMjD4M
+ VoLn8iXkZ8Qz83tWLDmOBMjHTYoVBUP9ToszPs+QM867yQErITCKvmbziLDqpKmHRhTSJ8NYLFU
+ cwqJxaHqdFhFFbN/LJynSJy/PcltyeFdLRhNQVFGqDkOO0R9q34h4uVkuPVcT8ikUa7uZbS2X+q
+ qPhtq7eeU6afzhDYywuIMkCp5nkmuU3Mw6aY9CBDQ09MmHCq
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
+X-Endpoint-Received: by B4 Relay for
+ manivannan.sadhasivam@oss.qualcomm.com/default with auth_id=461
+X-Original-From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reply-To: manivannan.sadhasivam@oss.qualcomm.com
 
-of_find_device_by_node() is documented in drivers/of/platform.c:
+Hi,
 
- * Takes a reference to the embedded struct device which needs to be
- * dropped after use.
+This series fixes the system suspend issue reported on both Qcom Glymur based
+laptops and Lenovo Thinkpad T16. The MHI driver was preventing the system
+suspend by erroring out the suspend callback if the device was busy. But now,
+the series tries to drain the in flight uplink transfers and proceeds with the
+system suspend upon timeout. During resume, the resume callback will recover
+the device if needed.
 
-schizo_register_error_handlers() looks up the platform device backing
-the PBM and never drops that reference.
-tomatillo_register_error_handlers() in the same file has the leak.
+This series supersedes the series from Len Brown [1], which just ignored the
+error returned by the suspend callback. That lets system suspend proceed, but
+the failed suspend has already cleared MHI_PCI_DEV_SUSPENDED, so the resume
+callback bails out early and never recovers a device that lost power while
+suspended.
 
-Release the reference once the error interrupts have been registered.
+[1] https://lore.kernel.org/mhi/20261113151940.2922539-1-lenb@kernel.org
 
-Found by code review.
+Testing
+=======
 
-Fixes: 22fecbae4446 ("sparc64: Record OF device instead of device node pointer in pci_pbm_info.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ma Ke <make_ruc2021@163.com>
+I've tested this series on Glymur CRD. But testing needs to be done on Lenovo
+Thinkpad T16. I hope Len can test it on his machine.
+
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 ---
- arch/sparc/kernel/pci_schizo.c | 2 ++
- 1 file changed, 2 insertions(+)
+Manivannan Sadhasivam (2):
+      bus: mhi: host: Add mhi_pm_suspend_force() API
+      bus: mhi: host: pci_generic: Use mhi_pm_suspend_force() for system suspend
 
-diff --git a/arch/sparc/kernel/pci_schizo.c b/arch/sparc/kernel/pci_schizo.c
-index 4348ca2c4a3f..a8db997675cc 100644
---- a/arch/sparc/kernel/pci_schizo.c
-+++ b/arch/sparc/kernel/pci_schizo.c
-@@ -1050,6 +1050,8 @@ static void schizo_register_error_handlers(struct pci_pbm_info *pbm)
- 
- 	upa_writeq((SCHIZO_SAFERRCTRL_EN | err_mask),
- 		   pbm->controller_regs + SCHIZO_SAFARI_ERRCTRL);
-+
-+	platform_device_put(op);
- }
- 
- static void pbm_config_busmastering(struct pci_pbm_info *pbm)
--- 
-2.43.0
+ drivers/bus/mhi/host/internal.h    |  3 +++
+ drivers/bus/mhi/host/pci_generic.c | 18 +++++++++++++-----
+ drivers/bus/mhi/host/pm.c          | 38 ++++++++++++++++++++++++++++++++------
+ include/linux/mhi.h                | 14 ++++++++++++++
+ 4 files changed, 62 insertions(+), 11 deletions(-)
+---
+base-commit: c1d8ed37bf1b82c83c10a390890609e1165bdca4
+change-id: 20261202-mhi-suspend-fix-a80ed1ec0dd9
+
+Best regards,
+--  
+மணிவண்ணன் சதாசிவம்
+
 
