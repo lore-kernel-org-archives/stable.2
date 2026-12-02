@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796173660;
-	b=wkXhwBHOjektBSeuoG1IGPKBkzOLpiKC8enJRL0PefVZ/hQiIlssS3QWGyMPZYNenXF9
-	 DTtf98n8Xf1psQRZgH+PpNgByN56o9hYoHv0iEUeT6TPW9FUk5jS5Fz35BfBrYterzAZs
-	 0gfAz/lRlRFZ/YF3ZnSqQmiV86dvF9aNJMNSTtH6ebFMlqhHs+R6Lh1zZOuv9YnMn4C/9
-	 AdshyMZaEEx0/rjZRm0Psjk2xRzfB3pbclmEog7za1C2Fty5kiQCSNGFCIiDhkXqNn6QL
-	 Uy+4+Z8qnvM0MP97pm1NXbBvtygRF/+VZ0yeQ/qWvgl9nCf8WzBKA4SDh0JaTGYKnRg==
+	t=1796173661;
+	b=VqLkfWBmqh4v7DkpG6bZYTt8DoCMPTYVjhyplao5Jo3I7bgWdD4Y3F+LOBV9wDDffEAz
+	 seY0RTKytB7qB/fs2Ach0z2XNO+pr9pAWhBU1M+FPjJdxfIgmsdWhC672DGqfAr8AeMKJ
+	 I1peSpIKCy3VmTqibtC6o4rV+AjYA6/CtA5egyni4Wn+Dthjnbc4Q+785qSU+rTANf//f
+	 hjnJVaGFvTHSbxCU5hYT81C9EA48IszBkHf78bAvbT9c2I0mhOnnH5o39dpdmP88TQ0fI
+	 qIqU0d4tQqdXLBjBtaPogctcRJDtFalmtdLK6D3TyGjsvITlqUqu35YYuFb7HOyWZxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796173661;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=NsHNKzftoAde8QbMEuuvH3TAuTIY81QnaPCNEOwZjI0=;
-	b=l0kl8T+C/1pEkGcw0RV7zAwDQT8hT6sk1J9a43CTiSLBVFz6FHUDrYItcQK1IX7Ek0SP
-	 85CNjSE4nca+Ge379c7q9iyftNT0HnHrs3ecqlNHzWIqokILZRpyJGaQ13TPPmIpJHklu
-	 e3Frd7Oo1UrsZ4711dZbzgRImGCtJhUqx3n5s/8k3f5NESk0IQHipSK5ZgvrBsDZvijbJ
-	 /t60UZuJqEk2WxWS6OfDilzrgsbh4AMLgFfu5PleTfLFbtX66mte3m+fJ71+3BC9Pe73C
-	 EEfkUMj8GhAp46A0wCJR4Yzud73US1TqJKysXMIntHVUg0pzjkF6LhWRuYCHcL0A1EA==
+	bh=CAzmJSrCgybnVMLrHugHI6nxUDaxTnL/YA8CvfUXWKE=;
+	b=E9MaJRkz1qNr6SM/ONxaoc/9eXAJAJCEuNvzZ5ZmlZ7KvLFaxB19ojvNPripi4K42vbD
+	 tMV7vwI5YalstNK2jSoQhDZZ2AYJ0+JJROplCne3BAbZiEVUMbPs2+JY8KEyUBfkDQS7L
+	 O0MgGO2S95ehANJeae//dBLemQTFi3F1LsHOV07mzIQjf0eH7N8F6w5HRpZDJtK9Vn3lR
+	 Zu3xlmsKHRzqIfvWMR7aAidrpjefv7/ALRrVfdKMJ5r+D9ov4B7CYXQrPKh86Nk5SBQx6
+	 GJPEfEpV0nvPWNunUGIVyinGNG8dMWJyFcQY7ml4ENa7/97/1lsYXa8m/u2DT3MULsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hItwxKU5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QKXm1/qo";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C49D606A31A;
-	Wed,  2 Dec 2026 01:07:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4AD3606A323;
+	Wed,  2 Dec 2026 01:07:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hItwxKU5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C7271F000C1;
-	Wed,  2 Dec 2026 01:07:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKXm1/qo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68A431F000C1;
+	Wed,  2 Dec 2026 01:07:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796173659;
-	bh=NsHNKzftoAde8QbMEuuvH3TAuTIY81QnaPCNEOwZjI0=;
+	s=k20260515; t=1796173661;
+	bh=CAzmJSrCgybnVMLrHugHI6nxUDaxTnL/YA8CvfUXWKE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hItwxKU5LpgoieJ0z4dkVbq746/5Bhzr5haUZpiD1jLTNvHMJk+25DOjFTcCG9/NE
-	 56NkZIUVe28QzdyZwJ0ND18ATeC7PwWvHobX8oLVf9hZfEGYGOzo0/uyRA7hIzXCnc
-	 nKNKmUI3khyHxg4xncsm8haNc0hJFOZ4KqTyEBAk5RtG6Y60V0OvaJbD1m34Z1wS0H
-	 M7SEyJsb1YXed8zpPAUCwXxemnURkgTCv4U4C+zNDCarYWedui6xBV9YvEjFZyry3c
-	 oSLH1/vb7jSVylV+1ix3jNR/ahQQrYG1NsFIGiyWbSHBIB6AjnZcsgUsBaku9ePT6S
-	 SHn2zznYZlkBw==
-Subject: Re: [PATCH can-next v2 3/4] can: bittiming:
- can_update_sample_point(): fix sample point error calculation on unsigned
- operands
+	b=QKXm1/qoqpYe71EVxSQ80fyOjIM2/rki0bKB9YP8AR8gvxlqm5iqrxkMEVKLrKiar
+	 1VuuAyd1esVm7shkH/MEMusvgGAeINPg6PiqKpsklIId32eLbuwtP+uc/ziKCYDSx2
+	 ueVM2f8uxB/8lwuSSH74zauMvTz9hxf+a23WkhslT5rFgul/wmDeL6M84jWLIQf1mx
+	 RHT6BokJMVOQTdrf7sgRrunVONhxW9iIIEktRRiLpqQyzoaPhdWunWhQKYZ/jZ3QQp
+	 E+ORdzHTirElMo1M4+1PI6KnSHWysCIVGKUkJgrzPivi0CUosbNKlsbnFmgAmu16ZX
+	 BA41J/2N7Zzwg==
+Subject:
+ Re: [PATCH can-next v2 4/4] can: dev: reject unusable bit-timing constants
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: mailhol@kernel.org, socketcan@hartkopp.net, wg@grandegger.com,
  davem@davemloft.net, kernel@pengutronix.de, linux-can@vger.kernel.org,
  ssureshmsd7@gmail.com, 25031212351@stu.xidian.edu.cn, stable@vger.kernel.org,
  byu@xidian.edu.cn, wencheng@xidian.edu.cn, kuba@kernel.org
-Date: Wed, 02 Dec 2026 01:07:38 +0000
-Message-ID: <179617365866.3142.11965848914227822369@kernel.org>
-In-Reply-To: <20261130-bittiming-fix-conversion-v2-3-36e8a0275923@pengutronix.de>
-References: <20261130-bittiming-fix-conversion-v2-3-36e8a0275923@pengutronix.de>
-X-sashiko-severity: Low
+Date: Wed, 02 Dec 2026 01:07:39 +0000
+Message-ID: <179617365997.3142.9105066348742797062@kernel.org>
+In-Reply-To: <20261130-bittiming-fix-conversion-v2-4-36e8a0275923@pengutronix.de>
+References: <20261130-bittiming-fix-conversion-v2-4-36e8a0275923@pengutronix.de>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -66,80 +65,139 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-- [Low] The commit message claims a bug that does not exist.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The patch says it rejects device-supplied bit-timing constants
+  so that a bad USB device "fails to probe instead of taking the kernel…
 
 --
 
-can: bittiming: can_update_sample_point(): fix sample point error calculation on unsigned operands
+can: dev: reject unusable bit-timing constants
 
-This commit changes the sample point error calculation in
-can_update_sample_point() from abs(sample_point_reference - sample_point)
-to abs_diff(sample_point_reference, sample_point). The commit message
-says the old code turned a wrapped unsigned difference into a small
-positive value instead of a large error.
+This commit extends can_bittiming_const_valid() so it also checks the tseg,
+brp and brp_inc constants, and it limits the bit time to
+CAN_MAX_BIT_TIME_TQ. It adds can_pwm_const_valid(). register_candev() now
+rejects a zero clock frequency and validates the FD, XL and PWM constants
+along a dependency chain, so a USB device that reports unusable values
+fails to probe.
 
-> Both operands are unsigned int, so the subtraction wraps instead of
-> becoming negative, and abs() resolves an unsigned int argument to its
-> int branch. A wrapped difference is therefore reinterpreted as a small
-> positive value instead of the large error it actually represents.
+> diff --git a/drivers/net/can/dev/dev.c b/drivers/net/can/dev/dev.c
+> index 3207c0e08712c..67cd0d29c5f23 100644
+> --- a/drivers/net/can/dev/dev.c
+> +++ b/drivers/net/can/dev/dev.c
 
-[Severity: Low]
-This isn't a bug, but is this description accurate for
-can_update_sample_point()?
+[ ... ]
 
-For an unsigned int argument, abs() in include/linux/math.h does this:
-
-    ({ signed type __x = (x); __x < 0 ? -__x : __x; })
-
-So a wrapped result such as 875 - 880 becomes (int)-5, and abs() returns
-5. That is the correct magnitude, not a misrepresented error. The
-magnitude would only come out wrong if the real difference were larger
-than INT_MAX.
-
-> diff --git a/drivers/net/can/dev/calc_bittiming.c b/drivers/net/can/dev/calc_bittiming.c
-> index 2789b99ab6a83..f081819fd8f90 100644
-> --- a/drivers/net/can/dev/calc_bittiming.c
-> +++ b/drivers/net/can/dev/calc_bittiming.c
-> @@ -73,7 +73,7 @@ can_update_sample_point(const struct can_bittiming_const *btc,
+> @@ -595,15 +596,55 @@ static int can_get_termination(struct net_device *ndev)
+>  	return 0;
+>  }
 >  
->  		sample_point = 1000 * (tseg + CAN_SYNC_SEG - tseg2) /
->  			(tseg + CAN_SYNC_SEG);
-> -		sample_point_error = abs(sample_point_reference - sample_point);
-> +		sample_point_error = abs_diff(sample_point_reference, sample_point);
+> +/* Upper bound for the bit time in time quanta. The bit times of the
+> + * currently supported CAN controllers are well below it, the limit keeps the
+> + * time segment scan in can_calc_bittiming() bounded.
+> + */
+> +#define CAN_MAX_BIT_TIME_TQ 1024
+> +
+>  static bool
+>  can_bittiming_const_valid(const struct can_bittiming_const *btc)
+>  {
+> -	if (!btc)
+> -		return true;
+> +	u32 bit_time;
+> +
+> +	/* Controllers may read the bit timing constants via USB, check the
+> +	 * minimum/maximum values and avoid divide by zero in the calculation.
+> +	 */
+> +	if (!btc->tseg1_min || btc->tseg1_min > btc->tseg1_max)
+> +		return false;
+> +
+> +	if (!btc->tseg2_min || btc->tseg2_min > btc->tseg2_max)
+> +		return false;
 >  
->  		if (sample_point <= sample_point_reference &&
->  		    sample_point_error < best_sample_point_error) {
+>  	if (!btc->sjw_max)
+>  		return false;
+>  
+> +	if (!btc->brp_min || btc->brp_min > btc->brp_max || !btc->brp_inc)
+> +		return false;
+> +
+> +	if (check_add_overflow(btc->tseg1_max, btc->tseg2_max, &bit_time) ||
+> +	    check_add_overflow(bit_time, CAN_SYNC_SEG, &bit_time) ||
+> +	    bit_time > CAN_MAX_BIT_TIME_TQ)
+> +		return false;
 
-Also, sample_point_error is only used inside this guarded branch. There,
-sample_point <= sample_point_reference holds, so the unsigned subtraction
-cannot wrap. When sample_point > sample_point_reference, the value is
-thrown away. Only best_sample_point_error is written to
-*sample_point_error_ptr.
+[Severity: High]
+Can the divide by zero still be reached with constants that pass these
+checks? brp_max is only compared against brp_min and has no upper bound.
+bit_time can still be a power of two, up to 1024.
 
-sample_point_reference is also always below 1000. It comes either from
-bt->sample_point, which can_validate_bittiming() rejects when it is
->= 1000:
+gs_usb takes both brp_max and the clock frequency from the device in
+gs_usb_probe():
 
-    if (bt->sample_point >= 1000) {
+    dev->bt_const.brp_max = le32_to_cpu(bt_const.brp_max);
+    ...
+    dev->can.clock.freq = le32_to_cpu(bt_const.fclk_can);
 
-or from the constant tables in can_calc_sample_point_nrz() and
-can_calc_sample_point_pwm().
+The FD dbrp_max in gs_usb and brp_max in ucan also come from the device.
 
-So in every case where the result is used, the old and new code give the
-same value. The switch to abs_diff() looks like a correct cleanup that
-matches the earlier bitrate error change. The rationale from that change
-does not seem to carry over here.
+The bitrate calculations multiply brp by the bit time as a 32-bit
+unsigned int and then divide by that product. One example is
+can_fixup_bittiming():
 
-Could the subject and body say this is a consistency cleanup with no
-functional change, rather than a fix? That would avoid stable or AUTOSEL
-picking it up as a bug fix. It would also avoid suggesting that sample
-point selection was broken before.
+    bt->bitrate = priv->clock.freq / (bt->brp * can_bit_time(bt));
+
+Take fclk_can = 48 MHz, tseg1_max = 767, tseg2_max = 256 (bit time 1024,
+which passes the new check), brp_max = U32_MAX, brp_inc = 1 and
+sjw_max >= 128. A user then sets:
+
+    tq 87381333 prop-seg 383 phase-seg1 384 phase-seg2 256
+
+This rounds to brp = 2^22, and 2^22 * 1024 wraps to 0.
+
+can_calc_bittiming() has the same problem:
+
+    bitrate = priv->clock.freq / (brp * tsegall);
+
+Assume bitrate = 1 (bitrate_max is only checked after can_get_bittiming()
+returns) and clock.freq is between 2^32 - 1024 and 2^32 - 1. On the first
+loop iteration tsegall is 1024 and brp is 2^22, so brp * tsegall wraps
+to 0.
+
+The final real bitrate calculation in the same function has the same
+32-bit product:
+
+    bt->bitrate = priv->clock.freq /
+        (bt->brp * can_bit_time(bt));
+
+can_bit_time_tqmin(), which can_calc_pwm() uses, computes the same
+product. Today only dummy_can uses CAN XL, and its constants are fixed.
+
+Both paths run from can_changelink() with RTNL held. A bad USB adapter
+plus a bitrate change by a CAP_NET_ADMIN user would still oops the kernel.
+The commit message says this case is covered:
+
+    "Reject unusable values during registration, so that a device or
+    driver handing out such values fails to probe instead of taking the
+    kernel down later."
+
+Could this also reject constants where
+brp_max * (tseg1_max + tseg2_max + CAN_SYNC_SEG) overflows u32, for
+example with check_mul_overflow()? Alternatively, these products could be
+computed in 64-bit.
+
+> +
+> +	return true;
+> +}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-bittiming-fix-conversion-v2-0-36e8a0275923%40pengutronix.de
