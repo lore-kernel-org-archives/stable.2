@@ -1,65 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251667;
-	b=rhoXRTgIlL+IJLSVSSaSI5xP0m6ZhzKkoV8dx3fm6f4+8iHKtrII13FD4tevE0z0Jh4r
-	 CIfWFJ30dneRn2el8hz8m9vEt4sIERBVdrvaoWT7C90hrKtBf7RIOJ7X77O+cYFu2c1to
-	 +XhJALccavLm91LhpB6LlDO4iFv1p/QRyJ+9UoD6TNZYBYE7j/xYnu5QSX9fWI0Ulpx+7
-	 RbCDN5nebId3sYO0c/WDswHQI0Paf515Ijwotz7M6b5tlPHI9TtDJE+rhzQDW7+0OIcDS
-	 Jq8ctAntunonpbTVxdqK12MpMLn0LoaUVKpMkQ77omTMgeo6Cnb1rNZThkcsSl4/oGg==
+	t=1796251743;
+	b=DvvOzfONFiXSSXbiGBArx0/em1ik4HWGwc7B8OTRKOd2lyNp4ZpNeq9E7GhB5FeP5WKu
+	 +AgC/LRAtcHGs1D1i43bPC4iDeuU17undwR2Zs7apnJfLYnZPrQVw2YHj6FBdO0ULsJG5
+	 DQBBbVAA9sEbEtDiWboHajvXjWnKUM5gEXMjXg/0I3yA67QibK4j3uPKmVDiwQW74gbHo
+	 K1AlrLO26OB9fi4RrreFw5P2b/5qiGdbErYeGCxWYY2RvL7vUa1dY4+gihVucpz/2gTmV
+	 p8Com96U5ejDik0+Wn54VBipxaVW36lxWfZLzMXAuObLGOZLEdXYxHEomAq+4kNUxKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251667;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251743;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tJLS5wOXb3JHPLC5HV058EnLei8CVVumvwd0ErP7aJY=;
-	b=izRMUP8ZCmZU6dT/L2nEZ9kpn/uc2PaNerYDr2kwLw7EIWMYYSb685TZ2xarjbf6OAnX
-	 TzZeOqrcCPY+n5K8sz7RJt8+iP7wH+U9erIoe+6iMMpfOU5v9zB1IWiiQBgBps/br3Dud
-	 7vbU4mHPQ2kgXGHj19K8UnFuKve03+6mrornzzKC/0WOiJXfp2W3PhGRwjIo6kqklwlYV
-	 hAyBEHtHDr57pT9uRFgl1CpchneeMMtnNW1ukRzVBSvdbWb1X8Zq52w/Ioi8//qKtd2cd
-	 PzZOen/d6cTYiO4uhYbpKja/H0e06upET/kSRQCgfhPYZn3PxzM79QPQ9xp5WwW3QTg==
+	bh=Cgw0Gtf5y4mfh1CQiaytjGiGngspBHhIaPR2/eEUoW0=;
+	b=WL0RWwPbSVUvjQ0iLX89ivjF5rZXZbExUGjlC9+OSTwesQpRp91A5OIcpiMDJVhd1irp
+	 3gSr4zkYbHoB5FUExN9lh++JH4qGcizs6qhTKs2MpeZJ0g3NLif48lC1EtscmpiKtKn5O
+	 ui8c2e/3yIYlGRrKrNPlXhieUghE/Z54/YgjJWHuKlpigVdNpBosBdT3jgr9DDrQbIQHA
+	 EQXAWJFJyIoy0E+wF7tMqNUXUUQuG/yjFnePc/tYbWRxhvjqGhnLIks+J74njxkPsKFDX
+	 mUB0XhSKiKUXHd60bRaOu+MuulBukiNBnM3ZezgzonAYEtyRlEDrFFgP2tCuxJI1lAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXBzri56;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VmIhIN1a;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22802606A6A5;
-	Wed,  2 Dec 2026 22:47:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD58606A32C
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 22:49:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CD58606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TXBzri56
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69971F0093A;
-	Wed,  2 Dec 2026 22:47:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796251666;
-	bh=tJLS5wOXb3JHPLC5HV058EnLei8CVVumvwd0ErP7aJY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TXBzri568ihJSnsDYWXYEWqu1/JtRsGwei0tybptAxe5cYIMPsWfTrzE3ShTs0wcl
-	 7FrDIgkTkGd5TsqMAL8J6Vxjxotu0lz2v9EWyA24hTEMjVGxGqWokdOuJfWlFyOUpJ
-	 7tQkeGLKZNMK6IR280+g6e0Ouf5FuGtBssee9FNeMhoPKAgMHCKUURoBkDaj17tow9
-	 4ho7OlZqU3JPl58La5FIy02AlLiziKoYGgcUCzhCGSeK5wNuxleshYatlYlJmB0ajc
-	 2RxIlK4Vjc0qb74kgDgGTQjo7+bGOzp6cx0UTpgOw9H5+TwdNEY9NEixJZQfRZGxRE
-	 5moxe6zhCcRfA==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Chen-Yu Tsai <wenst@chromium.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	linux-usb@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: qcs6490-rb3gen2: Fix GL3590 USB hub port numbers
-Date: Wed,  2 Dec 2026 16:47:22 -0600
-Message-ID: <179625164005.296460.83212562277213489.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130113021.611298-1-wenst@chromium.org>
-References: <20261130113021.611298-1-wenst@chromium.org>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=VmIhIN1a
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38644aedba1so22979198eec.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 14:49:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1796251741; x=1796856541; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Cgw0Gtf5y4mfh1CQiaytjGiGngspBHhIaPR2/eEUoW0=;
+        b=VmIhIN1aag9eil9XwgLUoPYmIU9hVbl1musS1Q+0kS1zZLgM4BciSObVc84yYoqlFF
+         yRvHQcCBSmefC0DKLwWHpmb+SADU5PbXat3shd9J1cWijUqjWBeZXkymd77t9EP/s2/a
+         b3cMqUEEEQkn7zxtJ6wWwlfZAYnTNDIV7iWSki/GsmAsvQVbuuiTtmhT9fO0qmt/ED0O
+         iiD/DOLKhAuEd9wari7HkB+WfJGux1SBuYksqEjhzEpc8oiLdZalA2F/hny7o5K2M1T/
+         QvfBYDnK5T8Q5Ej3ZT6gDlXSRh81I3weBAZnAG7KssJ9PL1E+Xmt3VA2iq+nywtwoanU
+         IMvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796251741; x=1796856541;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Cgw0Gtf5y4mfh1CQiaytjGiGngspBHhIaPR2/eEUoW0=;
+        b=MfId6N7/zynIjlls9KNbu/IYoxpOlVnvVWL/48McDqZ52Tg6sgznQxgOAT2tp2uYPg
+         zu86A4GkXCYlejHK/D+gdN+8YHRP1RLWKO6Lt/aVjWYFFYNUG4Id+D5t7drphXlSdxGV
+         ofhZxxSYDcF7smMpGSghoNBEPEOMfL1b+cTXSZDpbkYQOSgwruF+tIf9cQp2qhIBI1PF
+         +mULPBcKPYK5N6M1Zw/Dd4QKq3i1N1RDeW6LWzyjCrU0QjHRsvd4hbr70Chk44zBzdq6
+         eUqW4Sj7ISQnMjo6UiPZ3Z2TYZFjU2a1dkwkBNAtQiuKaQ6eSKe5PY927lRmtpijOYeV
+         9PMw==
+X-Forwarded-Encrypted: i=1; AL+hErEg8+m0sUZzUBo2PgOEkZIadyOs0X/XEcujzpoVcNtFqm1f6d8o//Prec7TM4j3876wsJj8QyI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5bD4IKU2qJ3bEfiaUnxTXE0ZcpwLHTvRitiyv6Tx2/bEFIVFl
+	N5/VihM+9Zv48dd9Xl5CKr4xCRPMlBaIqHv8J8VvVByH4gwQ4UkUqwQemRvHUTRcbTs=
+X-Gm-Gg: AZFdTZeel1BrCKSqqcj7Sa+cAE3WGFDZ/x4DlKX1ZMbt6DQo2c4aoUliphMMVSYVtss
+	m6lJC/a6JhVcoDFFXz937phNpbFujL/uG9Wj02Dkj9H68EX4afsE8KE0i+drblWBXO1RtM5fupQ
+	udhkXnA+oHXgLBzalxtMuDpyOJmgkdQ8/YhUDGXPuRQzMY00zBRkkCUW/lvPl5+j2at6o7SlJIb
+	Cg+82Qf+aeTYhL+++xTx8toOtEX2fQp1qnVPbxHGqYh275sTUiRn9XHSH85Kty2sgIlokEiKOQi
+	XDEg86TNigxqf5NjD6IVU6Bto6iMs4SHhtoklIr3a4n4Z71KKj/xJ8yvzCSevC+DluWCMh0i+Xv
+	8XkAtzrNMQNAUJRP4+wBhd2ClBjXR+VZPw4rHPEaR7SbNzcXBg+AmIhL/4q0tHaAg7EhdAz+Ud7
+	Eh4MazjzpZgCK+cm4PnEiHCJQCJbcYLZ0cU3zvRtc+pkyJh9C2sfbYouQZcngz4ABFnLDLuLzu5
+	pdk0LymMl1ItlpwDBaJAtS+ny4b96+54P92UiQc/CjnVb4kEYGyhhiqYsLDD1jyqKt9O+5UlHDZ
+	FxwrLQdQQFnRfhEp/4Q6/dhaIGJ+tZp2DolJwL/f2mqOnbP6KVBNX/0SZomOl7xs/1Fw92EqTj4
+	hHnFfirc/HSsn0pjAIzl+bI1QCx6XNXQxIbKBstS8WaJbXoh2fcuJ+RqPeTTdZf0Uog9F8g==
+X-Received: by 2002:a05:7300:7316:b0:386:c5d3:7300 with SMTP id 5a478bee46e88-386c5d37603mr38265763eec.12.1796251740794;
+        Wed, 02 Dec 2026 14:49:00 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672c6f31sm119520673eec.15.2026.12.02.14.48.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 14:48:59 -0800 (PST)
+Message-ID: <fcd94d7a-4514-4b46-b070-2d7011f8a52a@kernel.dk>
+Date: Wed, 2 Dec 2026 15:48:58 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,31 +93,118 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] blk-mq: fix null-ptr-deref in blk_mq_run_hw_queues
+To: Peiyang He <peiyang_he@smail.nju.edu.cn>
+Cc: ming.lei@redhat.com, fengnanchang@gmail.com, linux-block@vger.kernel.org,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <F5E00FBB97BC76D9+20261202151340.2228227-1-peiyang_he@smail.nju.edu.cn>
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <F5E00FBB97BC76D9+20261202151340.2228227-1-peiyang_he@smail.nju.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-
-On Mon, 30 Nov 2026 19:30:20 +0800, Chen-Yu Tsai wrote:
-> Per the USB device DT binding (usb-device.yaml), the reg property of a
-> child node under a USB host controller specifies the host-controller
-> port number to which the device is attached. On an xHCI controller,
-> ports are numbered 1..MaxPorts across both USB 3.0 and USB 2.0
-> protocols.
+On 12/2/26 8:13 AM, Peiyang He wrote:
+> blk_mq_run_hw_queues() iterates over q->queue_hw_ctx via
+> queue_for_each_hw_ctx() without synchronizing against concurrent
+> __blk_mq_update_nr_hw_queues(). While the queue is frozen,
+> __blk_mq_realloc_hw_ctxs() can set entries in q->queue_hw_ctx to NULL
+> when shrinking nr_hw_queues or when hctx reallocation fails. A
+> concurrent caller such as blk_mq_unquiesce_queue() can then get a NULL
+> hctx from queue_hctx() and dereference hctx->state in
+> blk_mq_hctx_stopped(), causing a NULL pointer dereference.
 > 
-> According to the Renesas uPD720201 User's Manual (Hardware, Rev. 2.00,
-> sections 3.4.8, 3.7.2, and 5.2), the controller exposes 8 root hub
-> ports with USB 3.0 SuperSpeed on ports 1-4 (USB3 Compatible Port
-> Offset = 1, Count = 4) and USB 2.0 on ports 5-8 (USB2 Compatible Port
-> Offset = 5, Count = 4), paired across connectors C1-C4 as (1, 5),
-> (2, 6), (3, 7), and (4, 8).
+> Acquire q->q_usage_counter via percpu_ref_tryget() in
+> blk_mq_run_hw_queues() and release it with blk_queue_exit(), similar
+> to blk_mq_queue_tag_busy_iter(). This serializes the hctx iteration
+> with queue freezing and hctx reallocation. If the queue has been fully
+> frozen and q_usage_counter has reached zero, blk_mq_run_hw_queues()
+> returns early without accessing q->queue_hw_ctx.
 > 
-> [...]
+> Fixes: d0c98769ee7d ("blk-mq: use array manage hctx map instead of xarray")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+> ---
+> Found by our research tool based on Syzkaller when fuzzing the nbd driver;
+> we manually write the PoC, confirm this bug exists in the latest Linux
+> and the fix is valid:
+> 
+> BUG: KASAN: null-ptr-deref in instrument_atomic_read include/linux/instrumented.h:82 [inline]
+> BUG: KASAN: null-ptr-deref in _test_bit include/asm-generic/bitops/instrumented-non-atomic.h:141 [inline]
+> BUG: KASAN: null-ptr-deref in blk_mq_hctx_stopped block/blk-mq.h:242 [inline]
+> BUG: KASAN: null-ptr-deref in blk_mq_run_hw_queues+0x1bd/0x390 block/blk-mq.c:2426
+> Read of size 8 at addr 0000000000000050 by task syz.0.132/9244
+> 
+> CPU: 1 UID: 0 PID: 9244 Comm: syz.0.132 Not tainted 7.1.0 #14 PREEMPT(full) 
+> Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+> Call Trace:
+>  <TASK>
+>  dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+>  kasan_report+0x117/0x150 mm/kasan/report.c:595
+>  check_region_inline mm/kasan/generic.c:-1 [inline]
+>  kasan_check_range+0x3c7/0x3f0 mm/kasan/generic.c:200
+>  instrument_atomic_read include/linux/instrumented.h:82 [inline]
+>  _test_bit include/asm-generic/bitops/instrumented-non-atomic.h:141 [inline]
+>  blk_mq_hctx_stopped block/blk-mq.h:242 [inline]
+>  blk_mq_run_hw_queues+0x1bd/0x390 block/blk-mq.c:2426
+>  nbd_clear_que drivers/block/nbd.c:1054 [inline]
+>  nbd_clear_sock+0xb6/0x170 drivers/block/nbd.c:1428
+>  nbd_clear_sock_ioctl drivers/block/nbd.c:1575 [inline]
+>  __nbd_ioctl drivers/block/nbd.c:1603 [inline]
+>  nbd_ioctl+0x341/0xe60 drivers/block/nbd.c:1663
+>  blkdev_ioctl+0x5e8/0x750 block/ioctl.c:797
+>  vfs_ioctl fs/ioctl.c:51 [inline]
+>  __do_sys_ioctl fs/ioctl.c:597 [inline]
+>  __se_sys_ioctl+0x101/0x170 fs/ioctl.c:583
+>  do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
+>  do_syscall_64+0x15f/0x560 arch/x86/entry/syscall_64.c:94
+>  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> RIP: 0033:0x7f5c289a6dcd
+> Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
+> RSP: 002b:00007f5c273f70a0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+> RAX: ffffffffffffffda RBX: 00007f5c2979ffe0 RCX: 00007f5c289a6dcd
+> RDX: 0000000000000000 RSI: 000000000000ab04 RDI: 0000000000000008
+> RBP: 00007f5c273f70f0 R08: 0000000000000000 R09: 00007f5c273f76c0
+> R10: 0000000000000000 R11: 0000000000000246 R12: 00007f5c273f76c0
+> R13: ffffffffffffffb0 R14: 000000000000000e R15: 00007f5c2979fdd0
+>  </TASK>
+> ==================================================================
+> 
+>  block/blk-mq.c | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+> 
+> diff --git a/block/blk-mq.c b/block/blk-mq.c
+> index 54ccfc43c27c..bf129a6a77b5 100644
+> --- a/block/blk-mq.c
+> +++ b/block/blk-mq.c
+> @@ -2412,6 +2412,14 @@ void blk_mq_run_hw_queues(struct request_queue *q, bool async)
+>  	struct blk_mq_hw_ctx *hctx, *sq_hctx;
+>  	unsigned long i;
+>  
+> +	/*
+> +	 * __blk_mq_update_nr_hw_queues() updates nr_hw_queues and queue_hw_ctx
+> +	 * while the queue is frozen. So we can use q_usage_counter to avoid
+> +	 * racing with it.
+> +	 */
+> +	if (!percpu_ref_tryget(&q->q_usage_counter))
+> +		return;
+> +
+>  	sq_hctx = NULL;
+>  	if (blk_queue_sq_sched(q))
+>  		sq_hctx = blk_mq_get_sq_hctx(q);
+> @@ -2427,6 +2435,7 @@ void blk_mq_run_hw_queues(struct request_queue *q, bool async)
+>  		    !list_empty_careful(&hctx->dispatch))
+>  			blk_mq_run_hw_queue(hctx, async);
+>  	}
+> +	blk_queue_exit(q);
+>  }
+>  EXPORT_SYMBOL(blk_mq_run_hw_queues);
 
-Applied, thanks!
+That's a hard pass, adding overhead to a fast path for a corner case in one
+driver. Yes we use this in tag iteration, but that's not at all a fast path.
+Please rethink this approach.
 
-[1/1] arm64: dts: qcom: qcs6490-rb3gen2: Fix GL3590 USB hub port numbers
-      commit: eba979cb2d943ed1b4a3c60e6294ac6b563c7905
-
-Best regards,
 -- 
-Bjorn Andersson <andersson@kernel.org>
+Jens Axboe
+
