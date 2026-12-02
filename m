@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796173661;
-	b=VqLkfWBmqh4v7DkpG6bZYTt8DoCMPTYVjhyplao5Jo3I7bgWdD4Y3F+LOBV9wDDffEAz
-	 seY0RTKytB7qB/fs2Ach0z2XNO+pr9pAWhBU1M+FPjJdxfIgmsdWhC672DGqfAr8AeMKJ
-	 I1peSpIKCy3VmTqibtC6o4rV+AjYA6/CtA5egyni4Wn+Dthjnbc4Q+785qSU+rTANf//f
-	 hjnJVaGFvTHSbxCU5hYT81C9EA48IszBkHf78bAvbT9c2I0mhOnnH5o39dpdmP88TQ0fI
-	 qIqU0d4tQqdXLBjBtaPogctcRJDtFalmtdLK6D3TyGjsvITlqUqu35YYuFb7HOyWZxg==
+	t=1796174073;
+	b=hIksG+XB8Zv806MORRRivPJeBMt9mMYpN/4a/yCLWZdgPMubvQYETBkboo0CUadF5dnc
+	 /AJZdNV5487DYGQfyRdUdWOpr6qJDegVhCWIgrM2JBjg07Sg06L2B6h9J4PeVLRkrPFwD
+	 /SUq/pRS4HD7690Xrl85Nn9yoY9ROYpZvuaukmpjbtIQUH+vvr4D7Z8aiELbQ0nddvOri
+	 jeKCpjPiNVjMWc9hJ6BlxOk5e702MjMvkw/hdQf3OlgdbQpjcFnc94KXDgXFjEI5OlktP
+	 bF2GmQYR3BD1KS1Sb5JstfxgZXRfQQ3SinWtJgebU+mpNfFDlh3M7VZ1iV0jEPDarmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173661;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=CAzmJSrCgybnVMLrHugHI6nxUDaxTnL/YA8CvfUXWKE=;
-	b=E9MaJRkz1qNr6SM/ONxaoc/9eXAJAJCEuNvzZ5ZmlZ7KvLFaxB19ojvNPripi4K42vbD
-	 tMV7vwI5YalstNK2jSoQhDZZ2AYJ0+JJROplCne3BAbZiEVUMbPs2+JY8KEyUBfkDQS7L
-	 O0MgGO2S95ehANJeae//dBLemQTFi3F1LsHOV07mzIQjf0eH7N8F6w5HRpZDJtK9Vn3lR
-	 Zu3xlmsKHRzqIfvWMR7aAidrpjefv7/ALRrVfdKMJ5r+D9ov4B7CYXQrPKh86Nk5SBQx6
-	 GJPEfEpV0nvPWNunUGIVyinGNG8dMWJyFcQY7ml4ENa7/97/1lsYXa8m/u2DT3MULsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174073;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=XMYyFrYu6yMHnR8NiN8qNQlOvaBPnfJLQt9xY2jpfCs=;
+	b=o82MEWI2Ry2gS9D1zyGwYUwgPD3B8YWxr5f+qXzYdhYszsQatIX4HVDgVGsebo841Vaw
+	 f3GltAOcb26ALvbzdPsPoEV83Cn5HrdCntLJWxo4laQrpr/htVvRpWyhhOwh5PEkXH9M4
+	 0wF6GW6spyW6OhCkhSpA7v40ahKW5BVtVkPJ33t6uG+KChGa4VK4D2jzx+4GecizbgT6H
+	 yPO8ZrbZKxXhAi3fvlBRAm04dOUCg0G/JKfuIVjQGMVFDug46OTr41QCKSpne8HHeojV+
+	 TLcxTcV4Y5MGiXgaIY3U9ahNzHdR1Qy+tIkHKDOarcLoLPoo/vTXZ5nlpXgOxGK1KCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QKXm1/qo";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pEXGnl1y;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4AD3606A323;
-	Wed,  2 Dec 2026 01:07:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1017606A323
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 01:14:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1017606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QKXm1/qo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68A431F000C1;
-	Wed,  2 Dec 2026 01:07:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796173661;
-	bh=CAzmJSrCgybnVMLrHugHI6nxUDaxTnL/YA8CvfUXWKE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QKXm1/qoqpYe71EVxSQ80fyOjIM2/rki0bKB9YP8AR8gvxlqm5iqrxkMEVKLrKiar
-	 1VuuAyd1esVm7shkH/MEMusvgGAeINPg6PiqKpsklIId32eLbuwtP+uc/ziKCYDSx2
-	 ueVM2f8uxB/8lwuSSH74zauMvTz9hxf+a23WkhslT5rFgul/wmDeL6M84jWLIQf1mx
-	 RHT6BokJMVOQTdrf7sgRrunVONhxW9iIIEktRRiLpqQyzoaPhdWunWhQKYZ/jZ3QQp
-	 E+ORdzHTirElMo1M4+1PI6KnSHWysCIVGKUkJgrzPivi0CUosbNKlsbnFmgAmu16ZX
-	 BA41J/2N7Zzwg==
-Subject:
- Re: [PATCH can-next v2 4/4] can: dev: reject unusable bit-timing constants
-From: netdev-bot+sashiko@kernel.org
-To: mkl@pengutronix.de
-Cc: mailhol@kernel.org, socketcan@hartkopp.net, wg@grandegger.com,
- davem@davemloft.net, kernel@pengutronix.de, linux-can@vger.kernel.org,
- ssureshmsd7@gmail.com, 25031212351@stu.xidian.edu.cn, stable@vger.kernel.org,
- byu@xidian.edu.cn, wencheng@xidian.edu.cn, kuba@kernel.org
-Date: Wed, 02 Dec 2026 01:07:39 +0000
-Message-ID: <179617365997.3142.9105066348742797062@kernel.org>
-In-Reply-To: <20261130-bittiming-fix-conversion-v2-4-36e8a0275923@pengutronix.de>
-References: <20261130-bittiming-fix-conversion-v2-4-36e8a0275923@pengutronix.de>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pEXGnl1y
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b45655b428so12291301a91.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 17:14:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796174072; x=1796778872; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=XMYyFrYu6yMHnR8NiN8qNQlOvaBPnfJLQt9xY2jpfCs=;
+        b=pEXGnl1yH78g5ciqIGThLHR9SSlzCmIKwaJJr8H1hPvrNkLn1zuF5xXXDzYjHdn35P
+         WxQg0/hafG/o4X6Ckxs+suqFEf2RdZrqstw8JtpBnuyrxk2/5L9B3dzbIUwQenO+aX1j
+         1ztjNkOEL9H7DhSVUzNGU/mFImsKjrSuHPUv+lXYmYtFYGOmM+nfBLj5cALiCI4URJfi
+         hxOSBFjl+POy6RA09DdLvPoLyna9/qNkZ5FiQ7rtQQeqeDxP3qPidq5QQUgwak1xuq4L
+         FnBcuYVWQXeFs7mA5tcPFqPi/DcuFClPy6wIdS6vpr+FvijQXsCPDoMkEAsfDPm4sJMe
+         4fBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796174072; x=1796778872;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XMYyFrYu6yMHnR8NiN8qNQlOvaBPnfJLQt9xY2jpfCs=;
+        b=vcr0/7gTMpCRnyqRWEGj7Q7lc8hB+V5QNrVw863ww/L+WXxdwbB6BY7bDSXZbrhYlA
+         nXs8XGj6jaBx7sWsiJBTjr5Nc7If0lKtLk1NmuNTAHewQvWirFe8izimO/lbqMIs1ipm
+         O6EDRYfhAmgXc3e98BCrU2bqbaNTMghMcBleNbuHCNuX5X4v6qZIlFq+CUvS8DQX8ECO
+         gHmKPMbSvXRbSBK05XwULNLViE1PCwtdoxwxRFo63ciw/aWwp4tP26HwiURygN2ZyEqF
+         ThRrTYNBHDYDfhDbhTGLmhQmCj0uF70Z4QVJKwnPuBwM327kMrI6+R6e8wznkT95IRoY
+         RLLg==
+X-Forwarded-Encrypted: i=1; AL+hErFNkctGYvz4bD7jcIyCdqsV73+5zOHezaqkQT5EBYG6Yv93h4mjDm7IyG1awJoVIxYStZklRPc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/zIGht6gPK+mKIcujTzvm958belQmailFmz4EIxUNXF/qSdDcR
+	jNksUpugcCKA5J060C/QahRFu4xwF040Fsqx0091s9w8rMGDmZziogVkgqDaKYBvMjtyUiiqR70
+	wUQsiZA==
+X-Received: from pgni19-n2.prod.google.com ([2002:a05:6a02:6a53:20b0:cd6:aee6:763e])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4483:b0:3b4:1877:8d30
+ with SMTP id 98e67ed59e1d1-3b41cb4fd23mr37734185a91.62.1796174071700; Tue, 01
+ Dec 2026 17:14:31 -0800 (PST)
+Date: Tue, 1 Dec 2026 17:14:30 -0800
+In-Reply-To: <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,141 +79,45 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-3-yosry@kernel.org>
+ <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal> <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
+Message-ID: <aw9w9k2viyG573Km@seanjc-mac.roam.internal>
+Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
+ to guest LVTPC
+From: Sean Christopherson <seanjc@google.com>
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
+	Dapeng Mi <dapeng1.mi@linux.intel.com>, Mingwei Zhang <mizhang@google.com>, 
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+> On Tue, Dec 1, 2026 at 3:50=E2=80=AFPM Sean Christopherson <seanjc@google=
+.com> wrote:
+> >
+> > On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+> > > When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
+> > > switching to guest LVTPC. Otherwise, the host perf NMI handler may se=
+t
+> > > bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Intel,
+> > > through __intel_pmu_enable_all()).
+> >
+> > But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs, no?
+>=20
+> If I am reading the code correctly, perf_event_nmi_handler() ->
+> intel_pmu_handle_irq() -> __intel_pmu_enable_all() will be executed on
+> an NMI even if it wasn't a perf NMI (__intel_pmu_enable_all() is
+> called in the done label even if status is clear), but I might be
+> mistaken.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The patch says it rejects device-supplied bit-timing constants
-  so that a bad USB device "fails to probe instead of taking the kernel…
-
---
-
-can: dev: reject unusable bit-timing constants
-
-This commit extends can_bittiming_const_valid() so it also checks the tseg,
-brp and brp_inc constants, and it limits the bit time to
-CAN_MAX_BIT_TIME_TQ. It adds can_pwm_const_valid(). register_candev() now
-rejects a zero clock frequency and validates the FD, XL and PWM constants
-along a dependency chain, so a USB device that reports unusable values
-fails to probe.
-
-> diff --git a/drivers/net/can/dev/dev.c b/drivers/net/can/dev/dev.c
-> index 3207c0e08712c..67cd0d29c5f23 100644
-> --- a/drivers/net/can/dev/dev.c
-> +++ b/drivers/net/can/dev/dev.c
-
-[ ... ]
-
-> @@ -595,15 +596,55 @@ static int can_get_termination(struct net_device *ndev)
->  	return 0;
->  }
->  
-> +/* Upper bound for the bit time in time quanta. The bit times of the
-> + * currently supported CAN controllers are well below it, the limit keeps the
-> + * time segment scan in can_calc_bittiming() bounded.
-> + */
-> +#define CAN_MAX_BIT_TIME_TQ 1024
-> +
->  static bool
->  can_bittiming_const_valid(const struct can_bittiming_const *btc)
->  {
-> -	if (!btc)
-> -		return true;
-> +	u32 bit_time;
-> +
-> +	/* Controllers may read the bit timing constants via USB, check the
-> +	 * minimum/maximum values and avoid divide by zero in the calculation.
-> +	 */
-> +	if (!btc->tseg1_min || btc->tseg1_min > btc->tseg1_max)
-> +		return false;
-> +
-> +	if (!btc->tseg2_min || btc->tseg2_min > btc->tseg2_max)
-> +		return false;
->  
->  	if (!btc->sjw_max)
->  		return false;
->  
-> +	if (!btc->brp_min || btc->brp_min > btc->brp_max || !btc->brp_inc)
-> +		return false;
-> +
-> +	if (check_add_overflow(btc->tseg1_max, btc->tseg2_max, &bit_time) ||
-> +	    check_add_overflow(bit_time, CAN_SYNC_SEG, &bit_time) ||
-> +	    bit_time > CAN_MAX_BIT_TIME_TQ)
-> +		return false;
-
-[Severity: High]
-Can the divide by zero still be reached with constants that pass these
-checks? brp_max is only compared against brp_min and has no upper bound.
-bit_time can still be a power of two, up to 1024.
-
-gs_usb takes both brp_max and the clock frequency from the device in
-gs_usb_probe():
-
-    dev->bt_const.brp_max = le32_to_cpu(bt_const.brp_max);
-    ...
-    dev->can.clock.freq = le32_to_cpu(bt_const.fclk_can);
-
-The FD dbrp_max in gs_usb and brp_max in ucan also come from the device.
-
-The bitrate calculations multiply brp by the bit time as a 32-bit
-unsigned int and then divide by that product. One example is
-can_fixup_bittiming():
-
-    bt->bitrate = priv->clock.freq / (bt->brp * can_bit_time(bt));
-
-Take fclk_can = 48 MHz, tseg1_max = 767, tseg2_max = 256 (bit time 1024,
-which passes the new check), brp_max = U32_MAX, brp_inc = 1 and
-sjw_max >= 128. A user then sets:
-
-    tq 87381333 prop-seg 383 phase-seg1 384 phase-seg2 256
-
-This rounds to brp = 2^22, and 2^22 * 1024 wraps to 0.
-
-can_calc_bittiming() has the same problem:
-
-    bitrate = priv->clock.freq / (brp * tsegall);
-
-Assume bitrate = 1 (bitrate_max is only checked after can_get_bittiming()
-returns) and clock.freq is between 2^32 - 1024 and 2^32 - 1. On the first
-loop iteration tsegall is 1024 and brp is 2^22, so brp * tsegall wraps
-to 0.
-
-The final real bitrate calculation in the same function has the same
-32-bit product:
-
-    bt->bitrate = priv->clock.freq /
-        (bt->brp * can_bit_time(bt));
-
-can_bit_time_tqmin(), which can_calc_pwm() uses, computes the same
-product. Today only dummy_can uses CAN XL, and its constants are fixed.
-
-Both paths run from can_changelink() with RTNL held. A bad USB adapter
-plus a bitrate change by a CAP_NET_ADMIN user would still oops the kernel.
-The commit message says this case is covered:
-
-    "Reject unusable values during registration, so that a device or
-    driver handing out such values fails to probe instead of taking the
-    kernel down later."
-
-Could this also reject constants where
-brp_max * (tseg1_max + tseg2_max + CAN_SYNC_SEG) overflows u32, for
-example with check_mul_overflow()? Alternatively, these products could be
-computed in 64-bit.
-
-> +
-> +	return true;
-> +}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-bittiming-fix-conversion-v2-0-36e8a0275923%40pengutronix.de
+That feels like a perf bug?  I would expect perf_load_guest_context() to pr=
+event
+trying to enable perf events.
