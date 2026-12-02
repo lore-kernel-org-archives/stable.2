@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221196;
-	b=Ynu7kz57FMpWAHYc08xGWkFhsYVCeIzX9SE8vNaO5zFvEqBRKb3y0ef9RVVIFuXDCWNY
-	 n70UwCSp5wqyZAuG5sCidll77eenX2K20i+0ndc0ezYyANH2BWt/q0WNSOpTw+/N0tB2A
-	 t8c8oEVGQSKVGUroqoUeKROTFfUaMFSLBc1P2MGqqE9N1mZtaItJysvayrwqLDeTPPGoZ
-	 NiPN5r/WB62U7akaGx2ffWX4bkU/+uh3p9vFP2nm5PBZcxawPx7xlxA+R5DBhSpP4mzAV
-	 NC96oC7+z9v9vGFBvCtvKU9lvDrrIrunuMaBrdrBw9dMvdqh2wqqYtNZ9P5CCIFLZGw==
+	t=1796221199;
+	b=fOjdX0gugRBk+ZqQ5yY2qC6FQRdCtGby0NI7oJbfyyCBAnAplblxQlg5dTAm43Jnw5PC
+	 dtbJAARcC7Z/DRzJJ00whqXhyzzXqBMqrFwunHj2rYy+5klCwbIzhP2JkAftR7wktk6Ie
+	 Wisee8LSwN41ARzuVFP0Z8jfvjec/D0J9k+Uy3vIELEuFXUxvL198WeyV4o/dFFq+eys1
+	 vSIh9xhlVnO72DRFO1na+BHPGBKagmIEn2LxUIqNjtSOM2kY42fLyqYNdTDXjUC/Zue0O
+	 c4wMcOLDO+g+668nGl9yy+PJ//+AnaozG9uR4YX7ryMgdMa/fes0GnjeBhfDl5QRsYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221199;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pGl6F88u1XmttgXcoVZOrYdA9kHodmIou8XSvt2SF+Y=;
-	b=nj8M/vGocioUiVO+HzdR/hviZlHyiEi6wt/OXKmXDO8xt18kZH66fVdVnFUAk3Dh+9H8
-	 4TMNKNORBRzonPrsRif/j9wF01N7LQKR/pMEFbTGefGIE10NcdjWW8XoCEcjjTxWgqdP5
-	 KwFcS5LOlIJcwF7b9SMK9DI9Yud/N9q47ix4V8dKM8HAW32hG1QOM7Rzk7bpKzywL0Pps
-	 igbBH7LyfAVRMz2PX3Hg7xv24mFxFqkwZRvp5glJ/trmDYfKmsdc2sOuEHf04bSHRCuGQ
-	 hD0TamdrEUPcY2tgu0Hxya7840EojL7OBhZQhxFESKLQoAuXFibAtTkml64Sys8/vVQ==
+	bh=yk/zZ4D6VHaoOlmEWcsQt54YHJ9PhZmhXJOecc0RwqY=;
+	b=c5FhR7l2busG4gcmYK5Rl4KCheZXaK4GF9VXqXnuMhe0Iuk5aVzwpUAsE2gJjmBPT1ZB
+	 B3DYcqoLVw4YtQqPH+58IaFNKwO0ZnL3u1ZRI60tARBZ3IfHa+ppFzuW9yF83L6xQqA+/
+	 Ru35JrLuzjYUWjiIlSu95vTc+NK6F7nB77QnFGVeCDyexlEGTgMkQE38k/2PqXMEX3zGX
+	 vHsgiwftKx7oI2fQJ/aGULYi18sNDnyvZ1jzSRWfjTCUSUYoQzncMJp7JJgiu1cy+wGxz
+	 wKLxdGeIOP8cjHu6HSj0wuBWlcFxXpAiGifLjgot2ZpF6BxyWa6F65HtlNFuEpJyEiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDETHxV5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=02DGBxm5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF449606A338
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3520606A32E
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDETHxV5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360FB1F00897;
-	Wed,  2 Dec 2026 14:19:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=02DGBxm5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CA9F1F00896;
+	Wed,  2 Dec 2026 14:19:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221196;
-	bh=pGl6F88u1XmttgXcoVZOrYdA9kHodmIou8XSvt2SF+Y=;
+	s=korg; t=1796221199;
+	bh=yk/zZ4D6VHaoOlmEWcsQt54YHJ9PhZmhXJOecc0RwqY=;
 	h=Subject:To:Cc:From:Date;
-	b=nDETHxV5PKBeXF3jef02GdxHqAssu4Vg5jqr99EZf1UK/XE498ew5Qak/0DvtSxPG
-	 SJd5OPlwXB3sXpfuisEBRli49YpmeSOoUcxyqILWFRqAb8WjPB1wLiplakYBNfUoqY
-	 pxquHreHR/Mgmj7TqzqjRv6d6VcaFiS0CvZuR2cw=
-Subject: FAILED: patch "[PATCH] ipvs: skip cport 0 connections in ip_vs_conn_out_get()" failed to apply to 6.12-stable tree
+	b=02DGBxm5t69271WCdfvn21sPChQiX6PlQCZ1P3+V/TSmhRgiBj2/9SV4hFFq0/6fv
+	 /w18wqYrio1MT1I0s4TSLGIbDJBF9mGqzsqSscp+OCyfFGJWggDqS9o3o09IvAWrYl
+	 ozKObFNQub8Sad5KdX4XY1kyFrWG6IkZgTHS9V2k=
+Subject: FAILED: patch "[PATCH] ipvs: skip cport 0 connections in ip_vs_conn_out_get()" failed to apply to 6.18-stable tree
 To: axel.mierczuk@1password.com,ja@ssi.bg,pablo@netfilter.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 02 Dec 2026 14:14:22 +0100
-Message-ID: <2026120222-onstage-thinness-4a55@gregkh>
+Message-ID: <2026120221-blank-breeches-c72b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5c8d6e2596e0935e2ace0b94e86ffb99e8434cd9
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120222-onstage-thinness-4a55@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120221-blank-breeches-c72b@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
