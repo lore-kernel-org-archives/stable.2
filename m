@@ -1,105 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207674;
-	b=VPlFAj4BFbYoQ8reCVl9M9/vaG9YwhBDKqxdDzsGfKf1scSkAuMPXjUlh6IDiqGilkWO
-	 mnxIe8nfdwUG2mfFfWnOKfsnZK788aoE1jYd2YKClP3HbaktUBZJzWL0x07sx9+cyT221
-	 qvLHSkvk/enxdipc//djkkSTuu362yohKWUc6YDIu4c3odls12UoqomApgqOQVvtzlvVw
-	 nAHApw85B81dmRsgp8j/1z8GGUHeFW7GmCN9vZxX0w8vos1R0msxzNvp5W0m1Oi7LeuYH
-	 ZoydVtMINHo6u0+JwLirEGWWk3pYlYVm8/4zx1IyeDVE3SkKGadP2w1TkwZC8M3Dzpg==
+	t=1796207893;
+	b=P4/HfCjdsajUZ8cblrM48b5/OM4PhAqu3TacH/ri6Pej47tNPCKpJL5EDXPbAc1zSiTu
+	 R4kZfULm1pjWc7x8WEB0arWUAK66gXMhNf0ufAYY90EVc6gSUQOXEFcUMhTQL3yapbNhc
+	 2cE8GWdHnTptcB9C1tC8SoCa4NWMSmRabwyU9IAwH4DUbBFpzeHj6ChAWmF3+GacGeten
+	 wJ1+8rAdU3CjKTJT17VmP6wCZMlNTcwhAL38As664iGEAEN8CbQyHxwyZ873Ow5Q85j1E
+	 BDRbkmDTgRN15CVA4YN5Ui2R35FTELdy0aWiI8f+hNqqhCECxJy6IEM9GI//AJpqyPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207674;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 To:Cc:Subject:In-Reply-To:References:From:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=6mP5PT1/54ajMNgM4b2s2/DYSkAzObgL05ZO9rfxS9Q=;
-	b=G4LrEXqsFIV/j0i+qODDPWRFRxUhYl/7l22xQPwquPFgInJMK9abDdwJxlOjyJmXu9z1
-	 i2rHbiy4e+sViLP2ILHZQ8PVYbgA9tcCgipl4cm/e11uZrIkJ81REunq6bj6OmfBUB9sa
-	 kwtnzhONaffUIRAYkS6iFTc1TFL73zzSxsK9BajOr+4aEqNwF8ABkKX3XEcSs5+lxsTT4
-	 c+ImZCtslxRXt6YgGISQHnDARXYRs0BkWlJmSBqL0EkFQUd54+1hJms0ejvRwe3YJEg3U
-	 RdlV7eEsaWrWE4ok1o13om8Xp3Cg/ZBAANbkqVGQnwtV/9DEEPngrJyTrUCpA41Scvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207893;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cvA4QqCTcJedSks+DCu8/b4sFamo78I1TSlghgFsL9E=;
+	b=H/B9+EzANUttg7KKD4+AMC7nlxoW61S9cZhQuL3PovWBaca36/132vRWVguANabhOy2i
+	 K6WnjqeiVyMZ4ZAhy4yZAO09PSfYZ4aeKRgv0R265v2gMjAo3OoFFaLH737bLMAOCzl56
+	 2O0nmiY7jTSY9W7qax2AV5INVCgQZ9i0j+Qwc/I7fzCr1ylchzn2nIoWD06J16dcJ9RWa
+	 sFXepf78vsBn+/SHafknNa0VEZdwe6lRslX2Az0L5ArduqlcDXY8GvgVWJoWBe+qLCP9R
+	 M/Lrh1miZZ2n6uHa0xnFl1olwpvi9iKN5tMwQqTqUBeEdMcq4+rR8BW8D9vX+ACpiFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m+vJKqKf;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2XA+K2+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 946D0606A32E
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:34:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 946D0606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB61606A68C;
+	Wed,  2 Dec 2026 10:38:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m+vJKqKf
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso1552684f8f.1
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 02:34:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796207673; x=1796812473; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :from:references:in-reply-to:subject:cc:to:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6mP5PT1/54ajMNgM4b2s2/DYSkAzObgL05ZO9rfxS9Q=;
-        b=m+vJKqKfvgDZ5HnTuhtyxjfvFlC2nG7OBvpKXBY39eZJxmdOI46kzmUi2tTa6P29k1
-         HvVJRf8bnYAh+FHEcr0+PTJGUIo/l2RApTA12emGS/xFM6eLRg4/xPkzka8LpDxwFX60
-         LrEZnHbUMNPUlYt14m0bGSNv0zfkAJmR4nsbo29qtE3VpMCqO3PZ2DpL1v3u/N67qas8
-         ROrY+BlVekAMF9X3fdYFs7B8gjfR2VgxUc/KqHXrIet4YVQXbhJMCGORHsywXi/yKbp8
-         8IP8k7vI2sKDYoB3Mcis7dtKXZaXchX56JgXzctjFnsLTXu2KRAWcCDXOs65O7E1zwR+
-         BKaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207673; x=1796812473;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :from:references:in-reply-to:subject:cc:to:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6mP5PT1/54ajMNgM4b2s2/DYSkAzObgL05ZO9rfxS9Q=;
-        b=XqryMOMwObWF/ph6xmPBuZFgiEBiyOBVI5VKk5xoNVF1MFvUc8aamo0K/6B4vYpvlM
-         cFitE5lrAPdIIC4QXQYvZje/tARuYb1JNET2XPtqNgq97JoPJKo/S3+8eojQSEsRQxyC
-         czMA0TsCBs0OBrA9SqVb4pGIy0iw7eL67/TX3BJAUQtfPjkYIn/zHbiegwDZ+ECt2pDw
-         d7xTsVrNscgI5oXzNRVOLmEbN8SpUuhNuLt4DE68GmKlh628xnKcZcqKfiBECT0OLyIv
-         6yII3PF0kt3pl2lTNgpgypGwllnWAHJgBlPhKJRDTy0FRIFz1P1GMNqT/8tfVAc8VCs3
-         GYYg==
-X-Forwarded-Encrypted: i=1; AL+hErGCDPn03aNM/6s9c0tLMe14j1Om5TNYqzBPxH74YwmHtGSjmxo59Ivrq+SlW6/WdtsA4HEfyTs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9BWmO3oD098tPp2S5IZkdWg0fy5TD5xRj8JPzJYNgBGstuFuKr
-	tCVk/SX/bWeTEo7fLtCxA1qZju6mhFePhsswhcHLwEKA1/XkvAPFTM9+
-X-Gm-Gg: AZFdTZdOA7FuiVQXPrYr7gr/wZhjiYv9gfJz0EcqZEgqk+2o7xN/4YQf6wBco/bCNNH
-	I68Y7SlmV1nrNId+c51Y8ZpX1+e3/A04hpPYR1V0yybvykfLhTHYup24SS9Mj6wfz7lntOmj0yF
-	342pO4FqPYEPyv6M6RWliYfeQ76zHlVmOxF1IpQypA8avidasbkQ+ZuxR/OKDQdWD1PxUoHBtAh
-	ADj+syDs5kBnawEnDrBrX0Jz232qHYYKkb87HtJTQtqBLZba/ppR3Q/4lIff3X8r3YNQxBbUq8d
-	hpA24SxnNkW97cQX65//+Gg0CC+VQRdfuX2Phd5OPOReNwIQAfiPjz1Jvjl1pFl5jpg4L1VxDBY
-	WIw4aJSF/A8bCVHSaruuqWt37VZE71nWGpCk3rerT+cLpx3kXHr8Z2RqsaZaLC5Bs6wOtwrOlGI
-	Inhh9PedOzBpA3cq0GYi8hmyMpH2GeNL8lYZ1viOeYe7DQ+Ez7DJtgt1LmJOUq590azvTL1R29e
-	qrSeUibB6CdLMrU+W9gTGPq4cL04JIW6zCphLMOZAsskx6iEXmxFNG2e7WaW7RFidgptBvHtifo
-	Y9Hjuy2Nb0T2s578P31AnWhfc00cFVqA00dBpAu2+cAzcdCUVsp8gbno2gDIwEyTbn6zMdbZ7RJ
-	wWf+3rPTAPzQ/yOES3w==
-X-Received: by 2002:a05:600c:3b10:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bbdb7730b9mr7156465e9.22.1796207672426;
-        Wed, 02 Dec 2026 02:34:32 -0800 (PST)
-Received: from [192.168.1.86] (93-51-0-189.ip298.fastwebnet.it. [93.51.0.189])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1454688125e9.13.2026.12.02.02.34.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:34:31 -0800 (PST)
-To: Andreas Haerter <ah@foundata.com>, Gris Ge <cnfourt@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- stable@vger.kernel.org, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>,
- Ming Yen Hsieh <mingyen.hsieh@mediatek.com>,
- Devin Wittmayer <lucid_duck@justthetip.ca>,
- Stella Liu <yu-ching.liu@mediatek.com>, Leon Yen <leon.yen@mediatek.com>,
- linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH] wifi: mt76: mt7925: fix NULL dereference in CSA worker
-In-Reply-To: <20261106055710.222567-1-ah@foundata.com>
-References: <20261025140123.12056-1-cnfourt@gmail.com>
- <20261106055710.222567-1-ah@foundata.com>
-From: Mattia Rombi <mattyro96@gmail.com>
-Date: Wed, 02 Dec 2026 11:34:30 +0100
-Message-ID: <179620767096.34185.3417221790955648382@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2XA+K2+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6202D1F0089A;
+	Wed,  2 Dec 2026 10:38:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796207892;
+	bh=cvA4QqCTcJedSks+DCu8/b4sFamo78I1TSlghgFsL9E=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=g2XA+K2+41dWZrjNWlnWmUcIj0TBggEuviWW6/8eRPk/jr+iR7ZaHkBeagJTeSrQp
+	 /yBpyRkIahuU+zl9d3kpKZrE9Fn91GW1IeGp2vTw1ZGg/OS06SHXKlkpgX5vs7mIvQ
+	 fMZ6UtQFv8T9tECf+HwOWHZQKxv3FGHgGIfhJcp5vX3+WsFG4NawasPYogOBbkIbyy
+	 WIkA+xKBKwHWycGAYrkKQvPsj0kxP/Uyfodeb7jteBSNta5i9UxUqloVN6hS6Y8x4F
+	 lfaBbfAyFjgf0KqxvhPuIVB6pqtFcatyP6XqHLmAlNagjOnnwAC0/v2VKGJwq4Mha4
+	 AX9DGjOYH2bJQ==
+Message-ID: <9c529882-3686-4177-8eca-d76dcc338389@kernel.org>
+Date: Wed, 2 Dec 2026 11:38:07 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,35 +51,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/6] w1: Free slave structure in w1_slave_release()
+To: Lee Jones <lee@kernel.org>, Evgeniy Polyakov <zbr@ioremap.net>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ David Fries <David@Fries.net>, linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+References: <cover.1796204137.git.lee@kernel.org>
+ <04fc999ac2352c9b97aaa284983a2a44bd0c12e4.1796204137.git.lee@kernel.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <04fc999ac2352c9b97aaa284983a2a44bd0c12e4.1796204137.git.lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 06, 2026 at 05:57 UTC, Andreas Haerter wrote:
-> It has happened once. Two earlier channel switches on this machine
-> completed normally, and the log does not show what tore the context
-> down.
+On 02/12/2026 10:36, Lee Jones wrote:
+> w1_unref_slave() calls kfree(sl) immediately after device_unregister(),
+> violating the driver model lifetime rules.  If another thread holds a
+> reference on sl->dev (such as via sysfs or device iteration), the
+> embedded struct device is freed while still in use, causing a
+> use-after-free when w1_slave_release() later runs.  Similarly,
+> __w1_attach_slave_device() calls put_device(&sl->dev) on registration
+> failure, so freeing sl in w1_slave_release() means
+> w1_attach_slave_device() must not touch or free sl afterwards.
+> 
+> Move kfree(sl) and the final atomic_dec(&master->refcnt) into
+> w1_slave_release() so both the slave and its master remain valid until
+> the final device reference is released.  Adjust w1_unref_slave() to
+> decrement dev->refcnt only when refcnt remains non-zero, and update the
+> error path in w1_attach_slave_device() accordingly.
+> 
+> Fixes: 9fcbbac5ded4 ("w1: process w1 netlink commands in w1_process thread")
+> Closes: https://sashiko.dev/#/bug/linux-8d066669-dde3-4c3f-a842-12383edebc99
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
+> ---
 
-I hit the same oops in normal use on a ThinkPad with MT7925 (14c3:7925),
-running Bazzite's 7.3.5-ogc3.1.fc45 kernel (tainted G S OE; its
-mt7925_csa_work() disassembles to the upstream v7.3.5 code):
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  Workqueue: phy0 mt7925_csa_work [mt7925_common]
-  RIP: 0010:mt7925_csa_work+0x83/0x160 [mt7925_common]
-  RAX: 0000000000000000 RCX: 0000000000000fa0
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-In my log a disconnect falls in the middle of a channel switch, and a
-second switch follows the reconnect:
-
-  10:27:28.49 CTRL-EVENT-STARTED-CHANNEL-SWITCH freq=5500 (80 MHz)
-  10:27:30.08 CTRL-EVENT-DISCONNECTED reason=3 locally_generated=1
-  10:27:32.84 CTRL-EVENT-CONNECTED, same BSS on 5500 MHz
-  10:27:34.12 CTRL-EVENT-STARTED-CHANNEL-SWITCH freq=5180 (80 MHz)
-  10:27:34.24 oops
-
-The aftermath was the same as yours: WiFi never came back, the reboot
-hung on services that ignored SIGKILL, and the machine needed a forced
-power-off.
-
-I have no reproducer and have not run the patch, so no Tested-by.
-
-Thanks,
-Mattia Rombi
+Best regards,
+Krzysztof
