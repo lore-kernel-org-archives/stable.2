@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231364;
-	b=bcjKwPmtufOtZG/tjVmNJJSPotKEZNZRwNWYPLjoeOY9bTbH7mbk+HmJ8N9Ru3KL8riI
-	 rnVFANb3poLx9+oYMgsDuZsIZEJGS4W0eSwkZVnMz1pvBy0vNjDTsMf+cHpQn6UgZmiru
-	 WZmDvGFeKfL7zp4TWmSAo49uKp2e0QPWm892oT/ch7HwBZvfOj6BIZhaSHoEWvQyDKh3y
-	 buVBm2bChB2sRyZbaVeZVsC+E6T6zR9ragByIivo91ZRrt+aA8iRlZu4gj1cyUIb3ToPU
-	 5mtP1i24p2QtR2clWZFjs+yoNG6utX+Xmfe9N2K6bXQWFCSYJ8j2tlXnZAv48B/zQbg==
+	t=1796231367;
+	b=K4+6fD3Ye1S14rNC6cRIvTWBhO0rIhK21jl6qp5UtwJ0V8EQuZBnZacnSRHdwmiiCk0z
+	 XlKSsOZBtFQER+rhnUYS4mdXQrqOrp2SdIEed9syTveiVuxQEI5OuIhGIq5fE0Y6EFKMF
+	 XYoDfsqrEr4kGPcgwfDY5p73Y9SshLqVMZp7z3E/0Ekm4ovVttA3Ll2UGA9ffZ4pLChSb
+	 ljJjAhnlCWWTeUB+oLLNQid8800PHPHTzFNjIyTUpjwH2F28Q+UVLbXJy3L5JT4N6bH3J
+	 pEtrJZA9IXHwooe7vEorv/6euoDeUE4/Nez5xre2mJ94Wx3lrHm+S4gD0XSQrlYDv2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231367;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JNxA2w/2CcQ9Ikd8+Bro/w4Ql/K+4f07VgdRL7wxK9o=;
-	b=qhOE6NcAuGHmLD/Jv7PCvdEBHkDt5FXVLQ1DtlMx/R4icRTUXYvOg7Vg1kCZBfZsbwU4
-	 He6xd1KoZvGwAyJp1oXZUnGT/khqtNHeSrrtWBmIORcImPhVpTUVO/lCsFym+B8IOxmOr
-	 90oFlOKHQJYzkgly+kcrKwfgh3CIZZdpIYGFtwKBzsaUFYU7UHOY4j006EHMbg7KngbQr
-	 eeTsxAHZ95HMUL40J53Xtjyq/Rvrv6hZ6EEKxeq+KS8PgM3LXEB0KDXaKW6YrNklGhxrt
-	 s8X8Yv/BnE7pzV+gGnfnyWsXeDrcmTT9upNyDLZ0VPAKxN3dgFsFmNU61WzcU4r3T7Q==
+	bh=/DHO3uYiFyF5Hk3aHfZ+746oU8Bn09It1dwqzURzW9U=;
+	b=wr5TYpJt7xuhIkyLlf6nRwH3vwsHTiu3hGfZGiMQPBM3Fe3UcGEib15gkm06SET96lP/
+	 uKWQSHyGzUiDiiZh3DIqRZsxYM4QGQ1Th8TBE7awnQqLw8dQM6doDye9E/oOIae/I4QZW
+	 FFgNSgTRPcpp4LHVLbO43r5W+Woo/2sfrt+mJjPt3pl+gmRvfxcpzGGpWeGbCb/BA7p2Y
+	 TiLta6L8J+XAhsql5a6DvUaXiuc3GvBLXg9wVFoTn5mpNqRHr1IYCG2Fo3ZcwYS/TkzT0
+	 VoPgnMPNzKEZEjrOWsGofp1S4/145HobYULrUNYOcdhbHdk1Aq82Dghzh2JyRC4df3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GkQK38Jr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IXPPp76C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E41606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 17:09:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF3F606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 17:09:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GkQK38Jr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C6D31F000C1;
-	Wed,  2 Dec 2026 17:09:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IXPPp76C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E1471F000C1;
+	Wed,  2 Dec 2026 17:09:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796231363;
-	bh=JNxA2w/2CcQ9Ikd8+Bro/w4Ql/K+4f07VgdRL7wxK9o=;
+	s=korg; t=1796231366;
+	bh=/DHO3uYiFyF5Hk3aHfZ+746oU8Bn09It1dwqzURzW9U=;
 	h=Subject:To:Cc:From:Date;
-	b=GkQK38JrJpl6tNN+DCTId+CeVxOJyQSZMq4FWVwkytJ+a35BgFrbGxGcN3xnBlWS1
-	 LTIn6y+sGvmyHHnUuzlfMdQlpewNn8hBqAlzBj1LBpu9RgzAtmjnF8Eyxco+N1ggAg
-	 93QEcWOYHP1oQlvR+PrwE79R5OAYO0XHSDL5YNH8=
-Subject: FAILED: patch "[PATCH] ocfs2: fix kernel BUG in ocfs2_page_mkwrite() when write_end" failed to apply to 6.6-stable tree
+	b=IXPPp76Cz+R81l7PyHsX3p8sJB5aIzh9kvVZt2fEe8dmeATi9NwFw9/LpEkvh6FbG
+	 2zodmBWe9bsc9Vs5OcabMXrSYbVLtwwQxAp5jD7GLHWW0XgPR6mjJ0hX90ThNjYaZx
+	 i7sePkMsdxnJR8mLtYjbtxlyF0doRTIN1OVRHSe8=
+Subject: FAILED: patch "[PATCH] ocfs2: fix kernel BUG in ocfs2_page_mkwrite() when write_end" failed to apply to 6.1-stable tree
 To: zhiyuanzhang912@gmail.com,akpm@linux-foundation.org,heming.zhao@suse.com,jlbec@evilplan.org,joseph.qi@linux.alibaba.com,mark@fasheh.com,stable@vger.kernel.org,syzbot+42984127d45ad96219de@syzkaller.appspotmail.com,vicky.yangwenfang@huawei.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 17:29:47 +0100
-Message-ID: <2026120247-upload-whole-d8f1@gregkh>
+Date: Wed, 02 Dec 2026 17:29:48 +0100
+Message-ID: <2026120248-imaging-satisfied-0f11@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5158f371faceb185235ba42882e67a840cfd7f48
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120247-upload-whole-d8f1@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120248-imaging-satisfied-0f11@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
