@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221110;
-	b=Mf5JTEgRczTHFivXlbbqUhA2QxlcvV87vFDNeVW+g2g5Kbub0WtLOfeL1lKFC1UxIRQQ
-	 iBSYeAJ33Rm+XPHXgKUR5K1M9ml2+JaBuH/LeJBJkn9+fhBPyA/DTmq965FDDmy4VzDa0
-	 Cye1jzrB2PKJBCG3hYYj4mj8o6V+SAj3Xl0ODn4/6zXVrxmgXkjqrCMs5W0sgsQAS4Hnu
-	 aFi2Yyev5DjhRMe8StSdY4U51TmqVo5sJJszBhJyoOsvYId4v9XTpdPrCxd+8XcrcRpvp
-	 p4uy7DIbN71iIwvaT9MOfyUR8padQ+yNSPYOg1hLuZocYrlRYrKVNmosEd9F8RuqKHQ==
+	t=1796221114;
+	b=XksJjxvg/ccyRIpGy8QvQAgxohhrNEjhMZvgJo6yio6ET2ZaD4A/IR1BYtvwBOL2b0CK
+	 XQaEYUEdHQToz8+hn4uQMYNU1f/UM0YjccgIoRT+uF8RnbsGCSyqypXGqPt8lMlV0a5Iw
+	 2FPQuyxRByaMsXuVUZyPxZqj3C+XEtkpilmFl2ukC1VjncC4fuNLkiI9/s7Fc2B2N3+uH
+	 04+6Nj25/Ybes5pzoC8U3mWaLhgijWcHEER2z/h0XMs5uuUsq9XrSoQxjScb/bWpAiA1L
+	 xqgwsDuZ9diMIB6wCG83TZIfrKeqTo/AQFDmOEDDpuAmwTnCtvDy5ehsx52G6ic5vjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221114;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=HYc7q9Gd58mUa95amgMFHk4g5Q9ROBZAVOkumdk7cjc=;
-	b=Gic+iojnQyjkCqvovR93N3Nd7G2B7YplHlSgJITyI0t8S8oGuGLUgQSFFQ0BaOqxesbM
-	 Jib9MefSVuQg8lzDFO60co698vnqmbT2kCIzmxpPS3Y2FPzmY7J8EROu/KofnDojQK/gI
-	 zUC2gT7XnPw2PCfRgefJ+Is6h0mOIlD2FThcFemnyBwzMz3nCE4LTy5lXL3he7M1GZ9kS
-	 Xoy6xxMTKmiGWvFWUdfLu2arbR1j3pbe3PfmzN0/gdkbAkPkq3zrqrUrCIxqejYibfDqy
-	 n38h6Jarbfxd4O6rE4dpBZidyRWFHy+XqWnxKEQsfQLwtlR3xvyQ6af/uxeEqMReLpA==
+	bh=emsn76L0Zof+7upiBY07ro5+vTAUxHnKNFORsL/xw0Y=;
+	b=qElx+TH0CBAxExNxDSRo6o8T4U0ceW8OgXJ5q04KL5pEY4vV6fOqqXLCXnLNCUVugzTp
+	 +5e4nrfQES6fg9jPNr/RAyPGZuDwmYn6bY9NsGCPOJg2Msen4sxuBa9tQ4CyETadnIqmF
+	 /rT16pn3w2UoGnrTf3uEhT2ADElznQi1AmmarQRF2h2rYLsgm4B8Nhg7bU6XVCJcchRLA
+	 ovDkyqGVJL0BU29gxO8jrwjVg4sWWrYoup3bUtSfhojCUZinbpCqX7DuDHUC3K0rc88/+
+	 kh5OUA8U46H4mGDsE0TZOUMcbBlA4ZPYnVv01fwdB8V6elKXm4uxqiXuk2lYFUbrcVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FTdxgI1I;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="aeJtT/16";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3E3606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06484606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FTdxgI1I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A491F00896;
-	Wed,  2 Dec 2026 14:18:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aeJtT/16
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 126971F00896;
+	Wed,  2 Dec 2026 14:18:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221110;
-	bh=HYc7q9Gd58mUa95amgMFHk4g5Q9ROBZAVOkumdk7cjc=;
+	s=korg; t=1796221113;
+	bh=emsn76L0Zof+7upiBY07ro5+vTAUxHnKNFORsL/xw0Y=;
 	h=Subject:To:Cc:From:Date;
-	b=FTdxgI1ILxUvVW36/TAxexhJlHWjS1JcSh69rN82rbzfcx+Og43VhUNBUAwS2ruwg
-	 pP14ZFV1IkSgaM6dRpXpm+58Xnjuv7RogVfPhTBrlBR2IwMhODvn3yMuOZGEd4Vluw
-	 toiWdPc8wctuEUmz5a3vr1PdjCBruwczrTXJTJC0=
-Subject: FAILED: patch "[PATCH] gve: fix RX page refcount overflow from INT_MAX pagecnt_bias" failed to apply to 6.12-stable tree
+	b=aeJtT/16dsexnuc6f04jFX46b7TVeddNa+tJ1Lo6mxCkhqfg/brDWLv/1LbcjnZgT
+	 Ttj+UGH9My+0MdFQEwPnZfSzkLV+S248iRnToM4EjwRZef2xidRLsFhz/M/gOiwlp5
+	 VZKoSSfeMsxOXzpvBU5uTTPMd7V5UHM8PCiE4GhE=
+Subject: FAILED: patch "[PATCH] gve: fix RX page refcount overflow from INT_MAX pagecnt_bias" failed to apply to 6.6-stable tree
 To: amaan.cheval@gmail.com,hramamurthy@google.com,kuba@kernel.org,maciej.fijalkowski@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:06:47 +0100
-Message-ID: <2026120247-defender-overlook-0f15@gregkh>
+Date: Wed, 02 Dec 2026 14:06:49 +0100
+Message-ID: <2026120249-dimple-marauding-f68a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 3946899dbeac2397fdd1727d74a3547d2b13caf3
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120247-defender-overlook-0f15@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120249-dimple-marauding-f68a@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
