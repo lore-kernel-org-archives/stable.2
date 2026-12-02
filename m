@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208335;
-	b=wyGzqi3ggPSLvMz41AtFU/h9IqyUUSOw4yVnHw47Jgjo1hCCVOFatoty7DY4FglmHYdp
-	 zzAkR/Fc3Y9NkXWa4QX3mDtiL01YW/TjtE7PaeCR8+U98PiHnR3aNuk0dJsuPJLid5HQq
-	 Ze0rtu1SzaV20L9Md7qaY7rs9lVWFwlB5dd+ijAfCIdeRa2yRHPQKHYqVFdNt1PF6M+bQ
-	 UVjTWbNE0gOVJxVL71jqn3CgP0uQNkbk5D+fDxST0HfYVWbpUZFxY2N+GHhzC3OXKG+1P
-	 hy7bE5vBQdsOKSuHovdRolphEHyM525AtLuTirhnV9LspS6FeXfiXJWAloIkHvPY9Uw==
+	t=1796208770;
+	b=wle8tdMBLTyzMT5P+mc1FHeBggbOCnk+K5Xdy5SlLO6ZXErdsr9b2k8lGL2Ac7Ic3bf6
+	 xBjPvkXG56LUvhhQ7Q9ude5MkJ3T7DxOM4Kw3spuCpVAd9YeJhi0+/OeemD1U2kMDaaNS
+	 OURJdHAA57O3v5Ew/+a1C1xh997bIItnlAfOf2VQ8PFaTyipEw0FnPbH2akUoBUPI9CYM
+	 +YXLgotKM2BmbLHF7NI3D5OHBvba9/uOgVDmj4L1Cm3BjAHCtcmsLEV/etgw3uk0xggb9
+	 N3aJzN8+tYs7lxFUtONFhFz9txdeblmSq+33DTUmWABBdtXlf/Ej656/CMAY3VIFi6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208335;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VK9Zhz/yY6xA9njWvzK36dOpX1C5rpT95gPLzgvrVco=;
-	b=4o1oM3UnXbzXBlnmg/emBbGHLTkr5Wj6MlZIdTfene9LsR/sOiZxUbmTCIgW2SCnJIDx
-	 1Qebh0aqM2jUxSqEwreOlVWXq8j0R96xIm/WxN61XhH7eMtCRnvq4aB7ycVwuQJad5+rP
-	 FX9ca2k58Ce+p7YY0Whza7v8J1QUBT+ji0FsjMYZTOPZIdZDmaWIdjtV2Z3szxFO0eyLQ
-	 XSoYmSZ8qn4Np2aDnoJgtoeUH6/oXUMH53evSVTqRxsaAKIypKzJAJZEf/mqqdd1kOJ13
-	 fwwYHOnLH3YVKOqJDv3+F80SYByYNGj6fxMJZw/WXDJ5RflcSh+pxHQE64wI5kD7gMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208770;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=5e4NC7ZcaqZaPu1XiKsWiR4u35wQFULr4OTe+xpKMM4=;
+	b=N+YsC/pWPdEwmqiglTmRK4LqERgxwp2kTxbOEBlNHFPrJvPXB09/zJD2wz1dMh9BF4iw
+	 MIehM0GHffDPjY/wMgluus5NnLQ9CfHEp8q38axkoBOOskri2t3tSJwNA9G/+aCuLOr2V
+	 bHwGD93oQ2FgHA7Rw/k4Ylvyx9P4Bics4f5kSC42V//XK988zdFRK+2JyB10P0jQPjevA
+	 OMLAI7OK/GdaQ6/T21hzKj0R6Hb0WKrwnNS1s6ExHogO2/gSSuFL3AmNOIqcht8D8TFRP
+	 KvKdtjIbAQf63PNRHTl/1G6+DtRHdvR4g9xMjMMuU211+KDAcEuont1tGnduX12PEiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWQHpRjw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JfC2C93o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1840D606A33F;
-	Wed,  2 Dec 2026 10:45:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDEA1606A339
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWQHpRjw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9B61F00924;
-	Wed,  2 Dec 2026 10:45:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796208334;
-	bh=VK9Zhz/yY6xA9njWvzK36dOpX1C5rpT95gPLzgvrVco=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=RWQHpRjwWbTtG6aFBHex8Czi1L22cGpncDDDfNR9FHZ98TdUg4oPtTXEfBW0Rl3fY
-	 8JKlL09m6VOaqGGT3U/NCpRSisEGevMDCEegwZScuF2Vn/Mu02e2N7ut9Qno214y+l
-	 ZUEiyyuFhcEXyQa2RkGM4SWoYsIGSeSjeLEKFfpC7UlDHyaTMJLNTaVuL/LSEv6cqg
-	 qwygi6VjcQPMnHqT7wn7rHjisseqVxEJ8CIj72hMRxEX8djHFvZ2J4+ZRfOPlnRVbf
-	 ZtmZcOQL+G37j6+JFXrr0KNRGe2a3xxkW1UbtrARvR7g8gtGucbaf11Q1/YQLBSYtb
-	 MsOdO6YyvV7tw==
-Message-ID: <ee0e81e9-6a23-4641-a024-4609ca56c45e@kernel.org>
-Date: Wed, 2 Dec 2026 11:45:29 +0100
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JfC2C93o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D2BC1F000C1;
+	Wed,  2 Dec 2026 10:52:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796208770;
+	bh=5e4NC7ZcaqZaPu1XiKsWiR4u35wQFULr4OTe+xpKMM4=;
+	h=Subject:To:Cc:From:Date;
+	b=JfC2C93o1Z3jAw/O+ZSxeXuYpNa1Zkgt4qtf9EmyGJ9AJnaxfVWGMKEe5Qm+6T6it
+	 2cUFY7AdE4Fms266M65kWjHXmBWratjUNQKnweS7Mw1yXOpm1fXSbVjHe8POEwh05Q
+	 VNK51fVp9ehPiVdPWEdH25zDix3gvevCUz9hNMd4=
+Subject: FAILED: patch "[PATCH] drm/nouveau/gsp: only handle GSP interrupts routed to the" failed to apply to 6.12-stable tree
+To: joe@sudmix.de,airlied@redhat.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 02 Dec 2026 11:52:47 +0100
+Message-ID: <2026120247-debit-emergency-54eb@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,83 +51,126 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/6] w1: ds28e04: Always allocate family data to avoid
- NULL dereference
-To: Lee Jones <lee@kernel.org>, Markus Franke <franke.m@sebakmt.com>,
- franm@hrz.tu-chemnitz.de, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
+
+
+The patch below does not apply to the 6.12-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
+
+To reproduce the conflict and resubmit, you may use the following commands:
+
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git checkout FETCH_HEAD
+git cherry-pick -x 54d3ff1b5ac08d0e28029b93a1719ddd9ff670a4
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120247-debit-emergency-54eb@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 54d3ff1b5ac08d0e28029b93a1719ddd9ff670a4 Mon Sep 17 00:00:00 2001
+From: Joe Finzel <joe@sudmix.de>
+Date: Fri, 23 Oct 2026 11:38:05 +0200
+Subject: [PATCH] drm/nouveau/gsp: only handle GSP interrupts routed to the
+ host
+
+The GSP's interrupt handler takes every pending interrupt the RISC-V
+IRQMASK enables as its own, without looking at IRQDEST, which says
+whether an interrupt goes to the host or to the GSP itself. One that
+belongs to GSP-RM, pending when the host's handler runs for the message
+queue, is reported as unknown, cleared and masked off with IRQMCLR,
+taking it away from the firmware:
+
+  nouveau 0000:01:00.0: gsp: intr 00040000
+
+NVIDIA's driver reads the interrupts routed to the host as
+IRQSTAT & IRQMASK & IRQDEST (kflcnRiscvReadIntrStatus_TU102() and
+_GA102()). Do the same, with IRQDEST from NVIDIA's register headers
+next to IRQMASK on each falcon.
+
+Seen once in a few boots on an RTX 3070 Ti (GA104, GSP-RM 570.144),
+before the login prompt. There IRQMASK reads 0x01049042 and IRQDEST
+0x01000040: 0x00040000 is enabled but routed to the GSP.
+
+Fixes: 830531e94712 ("drm/nouveau/gsp/r535: add interrupt handling")
 Cc: stable@vger.kernel.org
-References: <cover.1796204137.git.lee@kernel.org>
- <3e5017163c7ead0b39fb65a1245583bf62aa7c8a.1796204137.git.lee@kernel.org>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <3e5017163c7ead0b39fb65a1245583bf62aa7c8a.1796204137.git.lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Signed-off-by: Joe Finzel <joe@sudmix.de>
+Reviewed-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Dave Airlie <airlied@redhat.com>
+Link: https://patch.msgid.link/20261023-nouveau-gsp-irqdest-v1-1-5dd6131faa14@sudmix.de
 
-On 02/12/2026 10:36, Lee Jones wrote:
-> w1_f1C_add_slave() only allocates sl->family_data when
-> w1_enable_crccheck is enabled at attach time.  Because
-> w1_enable_crccheck can be toggled at runtime through the crccheck sysfs
-> attribute, enabling it after a slave has attached causes subsequent
-> EEPROM reads and writes to dereference a NULL sl->family_data pointer.
-> Conversely, writing while crccheck is disabled skips invalidating
-> f1C->validcrc, leaving stale cached pages if crccheck is later
-> re-enabled.
-> 
-> Unconditionally allocate sl->family_data in w1_f1C_add_slave() and
-> always invalidate the page CRC cache entry in w1_f1C_write().
-> 
-> Fixes: fbf7f7b4e2ae ("w1: Add 1-wire slave device driver for DS28E04-100")
-> Closes: https://sashiko.dev/#/bug/linux-2eaa9a0e-9abb-4060-9da4-7d85a0bb8f0a
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+diff --git a/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h b/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h
+index 341f133dc38c..eb8adaf07fe5 100644
+--- a/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h
++++ b/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h
+@@ -63,6 +63,7 @@ struct nvkm_falcon_func {
+ 	int (*select)(struct nvkm_falcon *);
+ 	u32 addr2;
+ 	u32 riscv_irqmask;
++	u32 riscv_irqdest;
+ 	bool reset_pmc;
+ 	int (*reset_eng)(struct nvkm_falcon *);
+ 	int (*reset_prep)(struct nvkm_falcon *);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c
+index d5126fe39d27..10e2813a0163 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c
+@@ -27,6 +27,7 @@ ga100_gsp_flcn = {
+ 	.enable = gm200_flcn_enable,
+ 	.addr2 = 0x1000,
+ 	.riscv_irqmask = 0x2b4,
++	.riscv_irqdest = 0x2b8,
+ 	.reset_eng = gp102_flcn_reset_eng,
+ 	.reset_wait_mem_scrubbing = gm200_flcn_reset_wait_mem_scrubbing,
+ 	.bind_inst = gm200_flcn_bind_inst,
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c
+index b6b3eb6f4c00..96fa26fa6122 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c
+@@ -140,6 +140,7 @@ ga102_gsp_flcn = {
+ 	.select = ga102_flcn_select,
+ 	.addr2 = 0x1000,
+ 	.riscv_irqmask = 0x528,
++	.riscv_irqdest = 0x52c,
+ 	.reset_eng = gp102_flcn_reset_eng,
+ 	.reset_prep = ga102_flcn_reset_prep,
+ 	.reset_wait_mem_scrubbing = ga102_flcn_reset_wait_mem_scrubbing,
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
+index 63aa30f94747..fe590a045d70 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
+@@ -64,7 +64,9 @@ r535_gsp_intr(struct nvkm_inth *inth)
+ 	u32 intr = nvkm_falcon_rd32(&gsp->falcon, 0x0008);
+ 	u32 inte = nvkm_falcon_rd32(&gsp->falcon, gsp->falcon.func->addr2 +
+ 						  gsp->falcon.func->riscv_irqmask);
+-	u32 stat = intr & inte;
++	u32 dest = nvkm_falcon_rd32(&gsp->falcon, gsp->falcon.func->addr2 +
++						  gsp->falcon.func->riscv_irqdest);
++	u32 stat = intr & inte & dest;
+ 
+ 	if (!stat) {
+ 		nvkm_debug(subdev, "inte %08x %08x\n", intr, inte);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c
+index 11a37963bd4e..823532758afd 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c
+@@ -420,6 +420,7 @@ tu102_gsp_flcn = {
+ 	.enable = gm200_flcn_enable,
+ 	.addr2 = 0x1000,
+ 	.riscv_irqmask = 0x2b4,
++	.riscv_irqdest = 0x2b8,
+ 	.reset_eng = gp102_flcn_reset_eng,
+ 	.reset_wait_mem_scrubbing = gm200_flcn_reset_wait_mem_scrubbing,
+ 	.bind_inst = gm200_flcn_bind_inst,
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
