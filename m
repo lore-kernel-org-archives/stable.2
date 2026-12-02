@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209884;
-	b=G9pnxq/0wW43lmfsW5ItBsrr3SuFBQlyT+GEmwDHAamvs9hOiUw6iqdFNlFzBRPDlRo/
-	 +JUGgYLZgmu/0IeVTPEpwmEGco2SxGWjfvsREc1ZLlOnLHBSq4j1O4+iRb/cfxcuG3VhT
-	 S6pZL43M5EsN5AEvtmAKChRABqhW867y/SMAf7AVm0hoZSgQiRLDIBlChtMJmb6uCizCC
-	 OKjhhqiIil9XacpbLpsKv3lefAf9eX+haYNsXDVrbHYLtHmPv3K2lc8lv5kZglgMLtLD6
-	 d6FPvWoPC8/LDLXvKozqwwMnzeZyg6qlpij/jXa2kiz0onyz1nbAZC/6hcIeeX/DEYQ==
+	t=1796209886;
+	b=HIjOLKCm5GOExV2yVGrWc3XuTsJ7mzRzOri9S+PqWiObrx7Qt557Uyemx/dw2u5SSdUe
+	 vDvVcbb61yUH6PwWBhtVVp5g3LeUcvf+8La5ap5QbmGaAEr2ArozAW/wrXw8eHCiktFwy
+	 NahW+A5C8tqyqdEjWBDVRkVIcF7wuQXLXiWTtSp5Wps1p/273POeIo2OBsw53oL81SGUr
+	 anTSSFRq2/ogVNdIx4Qv+RczXoDTtUft2Igq9mBGJ4VrB0QEF9d+VeEbo7BUprX5NzNEk
+	 j+sv+4pcPEs9CwuXS5HtYKfIzMIYcUo/FKKvbU+bxmkL2zbyHvkMyi5194rtHVOw1Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209884;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+myhBv0ZGsl5IlZc7twfEq/G+NHiarDfdh7cm4EpySg=;
-	b=gixHavlf67NcRUTRhWvYr6I5RpwGIgCvM4XM+MblVLi4pwZKe7J+PnzsBcJ8qv/bAj8O
-	 sanKQgSsPbEr2e3KMPpsEUROQReF9UcKdi/WGvBlOjnyHiNwEOOH97D7hr/1ei5JlVG1D
-	 WC4B+LUsn6ve1GrjPtuEde5ccja2mysP8sckfn123CLR6sidQUp8YpzsUJ08cAnkE3RWo
-	 vm9gqK7kxYZSmT3H0QQctpnbBv7Ncxd6aogRUVVuWWujMyG2LWlTXpku3Ml4rdlHPgmzI
-	 iK13vKc1r7O/pnH/RfqUN/yrzM7TWu8Cmqg7pMjb8zkT8VQ7oD+i7WJoa+qnugg1NiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209886;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=l2CDL1c65/lqXKWRRoc+Il6YrIxSWaeH3s8RNvb795c=;
+	b=arGkMqQWbG+kYQ4FBMr9+bYRam9LYfLvDD05QpWFWzAUJRuqr8iuRWDLTA1fjgbNSukP
+	 YaI8jxuNZd0bhqTlVMfvxjf9jXq+MdhBG2E1kbfFdbwDcKGCqsIR0u28D3meDImrmqypB
+	 sgBfAW0+gplmZd0XVTSjEJP+LDHl4Sn8rQexGMMNHNxHh3OqF2olnJkrk9C/Bxlxt+4js
+	 mQFdHqrVaqKuU4Q2EOkQVIpYT/iznrfwWSy3lNKD4ZyYiO086LkA2BOYNty2tzmXvvIvN
+	 he2rF6FAJcc2scVs2mL6aH8mpszs363T8dyd+MeKxktJCVcXhfj4NePVwUT26DHh2FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p2FhBetR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=T7ZZdcf3;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6AD606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 11:11:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C4C606A322;
+	Wed,  2 Dec 2026 11:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75C4C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p2FhBetR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE9EB1F000C1;
-	Wed,  2 Dec 2026 11:11:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796209884;
-	bh=+myhBv0ZGsl5IlZc7twfEq/G+NHiarDfdh7cm4EpySg=;
-	h=Subject:To:Cc:From:Date;
-	b=p2FhBetR0FB1YPkTkX5jBuI7/aCZj19qDa/l8dMtdTsz0OXfadYDl1HilXodcSKu7
-	 rgmenb0vzQ/eSHT3X/8xuViDxcynS7Jyul3s9IQDLo5QdGYZWWz1Rm169sagflENun
-	 J1TnH/fNZAUu1UBvP5GXRnPJ6nS+8+5DM+n0rtvU=
-Subject: FAILED: patch "[PATCH] drm/amd/display: Keep FreeSync flip timing across plane" failed to apply to 6.1-stable tree
-To: davidralphhughes@gmail.com,Wayne.Lin@amd.com,alexander.deucher@amd.com,harry.wentland@amd.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 12:11:16 +0100
-Message-ID: <2026120216-omission-washtub-8d4d@gregkh>
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=T7ZZdcf3
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=From:Cc:To:Date:Message-ID;
+	bh=l2CDL1c65/lqXKWRRoc+Il6YrIxSWaeH3s8RNvb795c=; b=T7ZZdcf3nVR2cOO79dOAmMhv1a
+	9xf0zOkUH39TChddnqIIq9Rv16LG8cfK5ls7OosNxUm+8q+cx2i64DwEv8OizR1f3taLv88OR4NI1
+	mlGrhASG5VooPibM5td/9RUMz00ut2isUONyD+SquxbVR3pBzwCLhkVoZUoCvp0Un/GtV8/G++kdz
+	ZQNzxMSJXbq7wU/CW/FgLpCDrCOgzP4gz+Y0xaFzI2aMaE/aIBPyP8c0lqLiUituqLBisaT30HSIU
+	4HREy01fUVbQo1O1L2pCW2dAK7rgq4PmFMd7PhyrJwFRPV4K1/LjISRxVI6uhakod9syrLaAtHzby
+	QrBf9a+uFAwd+jRurSH35JYvPNwPZcqhJNMNHCsqychI/RfWAbsCi7kck9UErQ1F7JDCpdGU+fQqI
+	HPn7B1i8nOQh2oyExpI2m5FxqgTxVnlDf22FJHTM6bwNsve8YgDK8xRD8Xnw6VQHYXm4Fu+cdqj80
+	7UGQRqOZasou/+4jhY7GSs0M;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xYiF7-00000000d8b-2318;
+	Wed, 02 Dec 2026 11:11:21 +0000
+Message-ID: <a200a36d-0fe2-48ed-83bf-8d3ff558f7f7@samba.org>
+Date: Wed, 2 Dec 2026 12:11:19 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,118 +59,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 3/3] xprtrdma: Wake connect worker on device removal
+To: Ammar Ratnani <ammrat13@gmail.com>, Chuck Lever <cel@kernel.org>,
+ lixiasong1@huawei.com
+Cc: trondmy@gmail.com, jlayton@kernel.org, neil@brown.name,
+ okorniev@redhat.com, Dai.Ngo@oracle.com, tom@talpey.com, trondmy@kernel.org,
+ anna@kernel.org, linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org,
+ stable@vger.kernel.org, yuehaibing@huawei.com, zhangchangzhong@huawei.com,
+ weiyongjun1@huawei.com, tmenninger@everpuredata.com, leon@kernel.org,
+ linux-cifs@vger.kernel.org
+References: <20261124021842.130141-4-lixiasong1@huawei.com>
+ <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
+ <f516ede9-fd80-4c02-b4e3-1d2944d0cbd6@slotpi15m67>
+ <f491838c-f364-41a3-b886-ec75d281bf03@gmail.com>
+Content-Language: en-US
+From: Stefan Metzmacher <metze@samba.org>
+In-Reply-To: <f491838c-f364-41a3-b886-ec75d281bf03@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
-
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x fff46a322847a54cf11d5af3d7fc7fa07bc71b29
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120216-omission-washtub-8d4d@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From fff46a322847a54cf11d5af3d7fc7fa07bc71b29 Mon Sep 17 00:00:00 2001
-From: Davey Hughes <davidralphhughes@gmail.com>
-Date: Wed, 28 Oct 2026 15:54:12 -0700
-Subject: [PATCH] drm/amd/display: Keep FreeSync flip timing across plane
- resets
-
-dm_update_plane_state() replaces the DC plane with a newly allocated one
-whenever the plane is reset. The new plane's flip timing is zero, and
-mod_freesync_handle_preflip() runs before DC stores the new plane's
-first flip timestamp, so FreeSync takes the 32-bit microsecond timestamp
-itself as the last render time: the monotonic clock modulo about 71.6
-minutes.
-
-On a panel with below-the-range compensation (BTR), that engages BTR and
-pins the frame time at the BTR mid-point (13.447 ms on a 48-165 Hz
-panel). A panel without BTR (max refresh below twice the min) goes
-through the fixed refresh path instead and locks to its max refresh
-after six frames.
-
-It takes a reset on every flip to keep the panel there, and color
-management changes reset the plane. DRM sets color_mgmt_changed whenever
-a color property is given a different blob, even one with the same
-contents, and KWin 6.8.1 with HDR enabled and its color accuracy setting
-at "Prefer efficiency" sets a new GAMMA_LUT blob on every commit
-(current KWin master no longer does). Plane resets for CRTC color
-changes, added by
-commit 7316c4ad2996 ("drm/amd/display: Reset planes for color management
-changes"), and later for plane color properties and colorops, made this
-reachable on every flip.
-
-Copy the flip timing from the old DC plane into the new one when the
-plane stays on the same CRTC. Do it in amdgpu_dm_commit_planes() before
-the preflip, after drm_atomic_helper_wait_for_dependencies() has waited
-for the previous commit, so the copy holds that commit's flip and does
-not race with DC writing it. This covers both the BTR and the fixed
-refresh path. A plane that is newly enabled or moved to another CRTC
-still starts without history.
-
-Fixes: 180db303ff46 ("drm/amd/display: Add below the range support for FreeSync")
-Reviewed-by: Harry Wentland <harry.wentland@amd.com>
-Signed-off-by: Davey Hughes <davidralphhughes@gmail.com>
-Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 4acf82d2a2dcca2d7df8649ecafb3da6c1245003)
-Cc: stable@vger.kernel.org
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 1b9f830b1c75..5d1b010bec9b 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -3858,6 +3858,25 @@ STATIC_IFN_KUNIT void dm_arm_vblank_event_pre_programming(struct amdgpu_crtc *ac
- }
- EXPORT_IF_KUNIT(dm_arm_vblank_event_pre_programming);
- 
-+/*
-+ * FreeSync times each frame from the plane's previous flip, and a plane
-+ * reset gives the new DC plane zeroed flip timing, so copy it over. Do
-+ * this at commit time, not in atomic check: by then the previous commit
-+ * has finished writing it.
-+ */
-+static void
-+dm_plane_inherit_flip_time(struct dc_plane_state *dc_plane_state,
-+			   struct drm_plane_state *old_plane_state,
-+			   struct drm_plane_state *new_plane_state)
-+{
-+	struct dc_plane_state *old_dc_plane_state =
-+		to_dm_plane_state(old_plane_state)->dc_state;
-+
-+	if (old_dc_plane_state && old_dc_plane_state != dc_plane_state &&
-+	    old_plane_state->crtc == new_plane_state->crtc)
-+		dc_plane_state->time = old_dc_plane_state->time;
-+}
-+
- static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
- 				    struct drm_device *dev,
- 				    struct amdgpu_display_manager *dm,
-@@ -3962,6 +3981,9 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
- 		if (!dc_plane)
- 			continue;
- 
-+		dm_plane_inherit_flip_time(dc_plane, old_plane_state,
-+					   new_plane_state);
-+
- 		bundle->surface_updates[planes_count].surface = dc_plane;
- 		if (new_pcrtc_state->color_mgmt_changed || new_plane_state->color_mgmt_changed) {
- 			bundle->surface_updates[planes_count].gamma = &dc_plane->gamma_correction;
-
+QW0gMDIuMTIuMjYgdW0gMDk6MTYgc2NocmllYiBBbW1hciBSYXRuYW5pOg0KPj4gQW1tYXIs
+IExlb246IGlzIERJU0NPTk5FQ1RFRCBtZWFudCB0byByZWFjaCBhbiBJRCB0aGF0IG5ldmVy
+IHJlcG9ydGVkDQo+PiBFU1RBQkxJU0hFRD8gVGhlIGRlc2NyaXB0aW9uIG9mIGJhODhhMjhi
+NDdhNyBjb3ZlcnMgb25seSB0aGUNCj4+IGNvbm5lY3RlZCBjYXNlLg0KPiANCj4gSSBjYW4g
+c2F5IHdoYXQgd2FzIGdvaW5nIHRocm91Z2ggbXkgaGVhZCB3aGVuIEkgd3JvdGUgdGhlIGNv
+ZGUgaW4gQ29tbWl0DQo+IGJhODhhMjhiNDdhNyAoIlJETUEvY29yZTogRm9yY2UgZGlzY29u
+bmVjdCBpZiBEUkVQIGFuZCBEUkVRIGZhaWwiKS4gSQ0KPiBhc3N1bWVkIHRoYXQgYW55b25l
+IGNhbGxpbmcgcmRtYV9kaXNjb25uZWN0KCkgb24gYSBjb25uZWN0ZWQgUkRNQSBJRA0KPiB3
+b3VsZCBiZSBwcmVwYXJlZCBmb3IgdGhlIGRpc2Nvbm5lY3QgdG8gYWN0dWFsbHkgaGFwcGVu
+LCBhbmQgdGh1cyB3b3VsZA0KPiBiZSBwcmVwYXJlZCB0byBoYW5kbGUgYW4gUkRNQV9DTV9F
+VkVOVF9ESVNDT05ORUNURUQuIEkgdGhvdWdodCB0aGF0DQo+IGNoZWNraW5nIHRoYXQgdGhl
+IGN1cnJlbnQgc3RhdGUgaXMgUkRNQV9DTV9DT05ORUNUIHdvdWxkIGJlIGEgc3VmZmljaWVu
+dA0KPiBndWFyZC4gSSBkaWQgbm90IGNvbnNpZGVyIElEcyB0aGF0IG5ldmVyIHJlcG9ydGVk
+IEVTVEFCTElTSEVELCB0byBhbnN3ZXINCj4geW91ciBxdWVzdGlvbiwgQ2h1Y2suDQo+IA0K
+PiBJJ2QgYWxzbyBsaWtlIHRvIHBvaW50IG91dCB0aGF0IHRoZSByZWFzb24gYmE4OGEyOGI0
+N2E3IGV4aXN0cyBpcw0KPiBiZWNhdXNlIHNtYmRpcmVjdF9zb2NrZXRfZGVzdHJveV9zeW5j
+KCkgd2FpdGVkIGZvciB0aGUgZXZlbnQsIGFuZCB3b3VsZA0KPiBoYW5nIGlmIGl0IG5ldmVy
+IGNhbWUuIEkgc2VlIHRoYXQgdGhlIHdhaXQgd2FzIHJlbW92ZWQgaW4gQ29tbWl0DQo+IDRj
+YTc2Yjg5OTE3YSAoInNtYjogc21iZGlyZWN0OiBkb24ndCB3YWl0IGZvciBSRE1BX0NNX0VW
+RU5UX0RJU0NPTk5FQ1RFRA0KPiBpbiBzbWJkaXJlY3Rfc29ja2V0X2Rlc3Ryb3lfc3luYygp
+IikuIFBlcmhhcHMgaXQgd291bGQgYmUgc2FmZSB0byByZXZlcnQNCj4gYmE4OGEyOGI0N2E3
+IGFsdG9nZXRoZXI/IFBlcmhhcHMgdGhhdCB3b3VsZG4ndCBiZSBjb3JyZWN0IHRob3VnaCwg
+c2luY2UNCj4gdGhlbiB0aGUgZXZlbnQgY291bGQgZ2V0IGRyb3BwZWQuDQpJIGRvbid0IHRo
+aW5rIGEgcmV2ZXJ0IGlzIHJpZ2h0LiBGb3IgYW4gZXN0YWJsaXNoZWQgY29ubmVjdGlvbiB0
+aGUNCkRSRVEgYW5kIHRoZSBEUkVQIGFsc28gZmFpbCBpZiB0aGUgbGluayBpcyBkb3duIG9y
+IHRoZSBhZGRyZXNzIHdhcw0KcmVtb3ZlZCwgYW5kIHdpdGhvdXQgYmE4OGEyOGI0N2E3IHRo
+ZSBJRCBzdGF5cyBpbiBSRE1BX0NNX0NPTk5FQ1QgYW5kDQp0aGUgY29uc3VtZXIgbmV2ZXIg
+Z2V0cyBhbiBldmVudC4gc21iZGlyZWN0IGRvZXNuJ3Qgd2FpdCBmb3IgaXQgYW55bW9yZQ0K
+c2luY2UgNGNhNzZiODk5MTdhLCBidXQgb3RoZXIgY29uc3VtZXJzIHJlbHkgb24gaXQuDQoN
+ClRoZSBwcm9ibGVtIGlzIHRoYXQgUkRNQV9DTV9DT05ORUNUIGFsc28gY292ZXJzIGEgY29u
+bmVjdCB0aGF0IGlzIHN0aWxsDQpwZW5kaW5nLCBzbyBjaGVja2luZyB0aGUgcmRtYV9jbSBz
+dGF0ZSBkb2Vzbid0IGRpc3Rpbmd1aXNoIGl0LiBJIGhhdmUNCnBhdGNoZXMgdGhhdCBsb29r
+IGF0IHRoZSBpYl9jbSBzdGF0ZSBpbnN0ZWFkOiBhIGNvbm5lY3Qgc3RpbGwgd2FpdGluZw0K
+Zm9yIHRoZSBSRVAgaXMgcmVqZWN0ZWQgd2l0aCBpYl9zZW5kX2NtX3JlaigpIGFuZCByZXBv
+cnRlZCBhcw0KUkRNQV9DTV9FVkVOVF9DT05ORUNUX0VSUk9SIHdpdGggLUVDT05OQUJPUlRF
+RC4gSWYgdGhlIFJFUCBpcyBhbHJlYWR5DQpiZWluZyBwcm9jZXNzZWQsIG9ubHkgdGhlIFJF
+SiBpcyBzZW50LCBhcyB0aGUgUkVQIHVwY2FsbCByZXBvcnRzIHRoZQ0KZmFpbGVkIGNvbm5l
+Y3QgaXRzZWxmLiBPbmx5IGFuIGVzdGFibGlzaGVkIGNvbm5lY3Rpb24gZ2V0cyB0aGUNClJE
+TUFfQ01fRVZFTlRfRElTQ09OTkVDVEVEIGZyb20gY21hX2ZvcmNlX2Rpc2Nvbm5lY3QoKS4g
+QSBwcmVwYXJhdGlvbg0KcGF0Y2ggbGV0cyBpYl9zZW5kX2NtX3JlaigpIGNhbmNlbCBvdXIg
+b3V0c3RhbmRpbmcgUkVRLCBvdGhlcndpc2UgYQ0KZm9sbG93aW5nIHJkbWFfZGVzdHJveV9p
+ZCgpIHdhaXRzIGFib3V0IDc2IHNlY29uZHMgZm9yIGl0cyByZXRyaWVzLg0KDQpUaGVzZSB0
+d28gcGF0Y2hlcyBmb3IgSUIvUm9DRSBhcmUgaGVyZToNCmh0dHBzOi8vZ2l0LnNhbWJhLm9y
+Zy8/cD1tZXR6ZS9saW51eC93aXAuZ2l0O2E9c2hvcnRsb2c7aD1yZWZzL2hlYWRzL2Zvci03
+LjUvY21hLXBlbmRpbmctY29ubmVjdA0KDQpJJ2xsIHBvc3QgdGhlbSBzaG9ydGx5Lg0KDQpP
+biB0b3Agb2YgdGhlbSB0aGVyZSdzIGEgbGFyZ2VyIHNlcmllcyB0aGF0IGxldHMgcmRtYV9k
+aXNjb25uZWN0KCkNCmFib3J0IGEgY29ubmVjdGlvbiBzZXR1cCBmb3IgaVdhcnAgYXMgd2Vs
+bCAoaXdfY20sIGN4Z2I0LCBpcmRtYSwgc2l3KQ0KYW5kIGFkZHMgc2VsZnRlc3RzIGZvciBy
+eGUgYW5kIHNpdzoNCmh0dHBzOi8vZ2l0LnNhbWJhLm9yZy8/cD1tZXR6ZS9saW51eC93aXAu
+Z2l0O2E9c2hvcnRsb2c7aD1yZWZzL2hlYWRzL2Zvci03LjUvaXdhcnAtYWJvcnQtY29ubmVj
+dA0KDQpJJ2xsIHBvc3QgdGhhdCBvbmUgd2hlbiBJIGZpbmQgdGhlIHRpbWUgaW4gdGhlIG5l
+eHQgd2Vla3MuDQoNClRoYW5rcyENCm1ldHplDQo=
