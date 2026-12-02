@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796192868;
-	b=h0/h4zyun9M6g8o+G7p7TAjDhrs55b1Ij4K8nPEenut6qe0ofHG19Fc0SbZXtPbM5bNi
-	 M7FQ0Bx/rDqpx6ChS2zrHll1GbAuSQf6bE18hC5jCNLmyE95h1JfA6GdcQbPV5S3iSZu4
-	 yKGw0y5m4OJNc/x3fPOKitKneE3Pp6OlYsV4GW2HMsWtpd0Me9r/1gxiFIxaHb3wkTqXB
-	 fI/kredBcbYOvexT7W2XUKZ8h6P/uMsOWUze1dJ+A09Kx7edefY4jXQ4Xmo+5kNvmIDLu
-	 32NAfbye1mBzKC0CstjetA7briN2zlXQeiQuDlqpX4K6cZuTyBzEG8N35gadghcV63g==
+	t=1796193289;
+	b=hhL9TSFJ6maWoVAaKmtvjvV2G/u6nYspODzaJHyY4hEfVpzY0OFXMj0Q2gM+O3HVu7t3
+	 oacM/yj22S8iqU4Y5isKuQnig74VoH7nowRegyLGM9t7+uQKHleesRkI65nu1BmLHu5Qk
+	 5exnCCLcIjoFMMjDsfXrhJs443l28SfA6cSpT9lY0bPhk3dliyEZWI3w+gwOZvkYAvqPR
+	 q3KgtJFDykMNW6FA7zkJffW93KHA638yY5zNVPIpXUhP2vB2P/43eGfC8pSMkEg+4c4BF
+	 knszEXiLjuSji/wVHfyN7X6d48C3QD+JbyInud+QQLjlutsKUCm8OvcY28cK8eaDULA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192868;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=AT8YbzANYLbHvkPq32Rte4SyePqJc3LvDJz3vZrEN5o=;
-	b=B+iTQNRpJgfNDoWKW7+2qk0Pz6EyLPtwWuOzILxzpkzIElP2Kum28PKcfUo3ksBafbp7
-	 YylwA3V9IYMnqlVypp9nRks0NT38tPwRs9MKbDtHMJO2IR34Rt9lq5CUrTO0r2/qY/svJ
-	 +Nv/TtwLdZDHFbCve+ZSNnZvEwmSap1+/S4JKsjtF77yBiElVmnucReP8XjAx5DX6zJ3L
-	 qHRRf/DLXK1PTAuAyOamL0ooXIY5m22WY/M3vp+9RFyRdltuBSavNx1Kw91xhyPkLvRLC
-	 PuYMrZ5M0HMoyy7le6ZZKI92an7E+dPPV/a3bVpvRN0svFwMJUM6qilhr+2N1nAPOfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796193289;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BkaNMw1nNRWOBDLPLZLS9fm4LyhudnCiSgSFr6pv7fk=;
+	b=WaIFbhbg6EKIS7OYbV5/NaPLVzaSnlcytPYBQdXpmOAmUKge/ZpqAgxgIqY/C86y1XkZ
+	 8f67eoDwY21sQ/qtoMN9fct0ZpT9PdgNAPiif1kcdB8wuXBatF5ttW4IExfe0DgtHfdX3
+	 ZTL6c2hj7nYI4FfSMvaRuEgXNVXisxsC99By6AymibPZDwz2/VIJ35fhRdOlOp03R4OY+
+	 HSJ8yEbHrhXZ61WpKFo16PDNkMDob3pZQrMWptINNsDqd5kzlT4PLnxSz064XYyVhQBK2
+	 4I8BqJiH45JeK/BrMp+yKct+njtivEBmpclIqujV//VLQZLJcpn/onnREtEXyDm1w9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=yVnRWSAf;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lu2zlTpP;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F12606A31A;
-	Wed,  2 Dec 2026 06:27:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3F12606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D5D606A325
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 06:34:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49D5D606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=yVnRWSAf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796192824;
-	bh=AT8YbzANYLbHvkPq32Rte4SyePqJc3LvDJz3vZrEN5o=;
-	h=From:Date:Subject:MIME-Version:Message-Id:To;
-	b=yVnRWSAfgoi32QTPfjXP5pbKkdLQwp4ELlxs0KWBFXuJFWCEpkcWKsKmMu5nUdS1S
-	 OxOt3UzCwm4sNXUkZSqa7OwNQREctS1nUpv48iFmUAC8J2OIl+hR1zg3mNyacuZf8N
-	 /Iyweye9+u4N4TlLMrDfH4jEoYxToGowXmtme7AI=
-X-QQ-mid: zesmtpgz7t1796192819t4ca0b601
-X-QQ-Originating-IP: ljw6ASjfRgvtBnATKEyu+DQBRs2NZOz14hjISQLE/Ns=
-Received: from [127.0.1.1] ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 02 Dec 2026 14:26:56 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 13635085942873492102
-EX-QQ-RecipientCnt: 17
-From: Peixin Xie <peixin.xie@linux.spacemit.com>
-Date: Wed, 02 Dec 2026 14:26:36 +0800
-Subject: [PATCH v2] riscv: cpu: Fix incorrect cached machine IDs on
- secondary harts
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lu2zlTpP
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386d1859e1cso6522924eec.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 22:34:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796193287; x=1796798087; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BkaNMw1nNRWOBDLPLZLS9fm4LyhudnCiSgSFr6pv7fk=;
+        b=lu2zlTpPCbgdqLO3Pn3i2s1S/UmpFR23CF4trLBUzEbJcsQpQZ6wl2ckNF9Qxpw0qY
+         TywXClzHWyxzig+F3L08d1VATlEPorj46a/ZMhAh92EpJ+XW7jn5XFmwkWL0V9/wWeoO
+         XXqGLAhAVMquYnEPpG9vAngmHhlm1CVIxcAVs05NjsKFogFeDUSU00aZXnLMelH7AlBi
+         gjYQ2xDMoZbq+D5a0zfrrn+E12GjVA2JS6pi34m2AgtZrjXrKoH/tjMZVTtLjhEoDnPL
+         cJyXlSunGFpdWsAloK7LXbugk92jfG7XbxCFmG6bkH6ShZjb1kp4LCWKvoCShLUmcHYT
+         bJUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796193287; x=1796798087;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BkaNMw1nNRWOBDLPLZLS9fm4LyhudnCiSgSFr6pv7fk=;
+        b=wZLTq9YgH1vLiCwoD/Ujhmg15x1bjY3hAI4AKtGoW4dgEfxv29qQ7CQkat1LtUqKjE
+         47VIQtC1u1dzjhVTGgbcXBy/O84gAT14d+5Ox//EdMUNiMYnxzKRZjPFjrv0p1ECuBjm
+         0bhbyDGwgZthRQX95lQ3uqtBTuAjP9/KFd3dXlHsEZmNxzOxR0RLCU9PfRKsGRJMcXzy
+         wadcV+1sz1z5Qohl5Uttn+z6O7uOEYcTtnh282WXQTwnn/CE+Z95bN9prs7xwinQW1FN
+         mhnsiBVAQd1LDoz9EVLz2yPqxOwC+XR67DHiCwn5EnsPIhrArZgQ0/ndxUBwB+UDir42
+         4IdA==
+X-Forwarded-Encrypted: i=1; AL+hErFUm+pTYRruZmEdIZcDFdUOpbgjkQoKf0NreYil7buNQrhn9ajD5KWI81HxDwUSfV5LDnOlKsk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/SZO3+q9LhRdvoxHjLaJPsZQF3YG4hWOpLY5e/TRLJnWKwVpgf
+	vZQn0sZ4XZ41J3SPFBU5q41hg2NGD1cUN1OchCIqGpBvCDGK6l2LW9GJ
+X-Gm-Gg: AZFdTZdbuTsVpbYij/vtV+mV7FPUiN9HnN+gbPiXP5sJBipPQWdJQuUbou7OsP+OYtu
+	Fm3cY7ONwOwZBJbphOc0p9mhcHmtLk1l0u4OTG4nDIycJq9fbJ+A/5Kcp7rD3ONiCA80TqDORpH
+	kS8sWAD4KIFvEESzZV/xS7mOP4ymQE5/lRrZBLpTP25cSwf1UUYAiU5w9UscrdaYKACQTdL6tAC
+	jg0vSAEJAOpYYMvSXFh5odh99RqHTqLugVnmC8AXkuB6778SPthmb9WH99fv5iR0zmCjzI3nrwM
+	CbJ6mf3jQ+PpTc0VzG1cLhTQ85WHA7BltUtQGvAG4r7vW2zC63z2rP17Sf2LzsGYBU2r8pbdr00
+	dDyj5OhmTLHTcKVBBjjrlaDWb76su9e3nS0TEUNKkzqMgwh8bo2Hbl/3SaDCKhlQgLFgzLigeaV
+	NHZmDXHNFNvzlBH/mWtLc1GWqMiRDcZ4nzjhjZ4ltO1kqBoJxeaz915ANHmanAiAjn3PNaBUwul
+	CqOkOAa43YI8bJihFX4AX6uC64EdOseX++3rdG/FKkSz3Cxk0G/fqTP2ZSBIKqFIqGdMA8bv0Dm
+	Z26KhxvO+FGmKype6XjUVT8uHb27+yRbi9HyZr+zdvxAyhXPB8oGgFpO
+X-Received: by 2002:a05:7301:5098:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-3856c6b010amr38897558eec.1.1796193287181;
+        Tue, 01 Dec 2026 22:34:47 -0800 (PST)
+Received: from Desktop ([182.161.246.158])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm121177821eec.6.2026.12.01.22.34.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 22:34:46 -0800 (PST)
+From: JunYoung Lee <ljyoung04@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	JunYoung Lee <ljyoung04@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] perf/core: Don't expose kernel page sizes to exclude_kernel events
+Date: Wed,  2 Dec 2026 15:34:33 +0900
+Message-ID: <20261202063433.279947-1-ljyoung04@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,112 +105,149 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-riscv-marchid-fix-v2-1-df424036f330@linux.spacemit.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBCEX8X07BK2aDGefA/DobaLrJGfdKHBE
- N7dgneP32Tmm0UJBSZR18OiAkUW7rsE+nhQrrHdk4B9YqVzbRDxAoHFRWhtcA17qHmGgmxhSu2
- RclJpNwRK8e68Vz+W6fEiN26irdGwjH347KcRt94/f0RAMN6UZe38+WTw9uZumjMZrKOWx8z1r
- arWdf0CkJLCdc0AAAA=
-X-Change-ID: 20261118-riscv-marchid-fix-3ea3672d1e0e
-To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Guo Ren <guoren@kernel.org>, Conor Dooley <conor.dooley@microchip.com>, 
- Charlie Jenkins <thecharlesjenkins@gmail.com>, 
- Inochi Amaoto <inochiama@gmail.com>
-Cc: Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
- linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
- stable@vger.kernel.org, Troy Mitchell <troy@kernel.org>, 
- Peixin Xie <peixin.xie@linux.spacemit.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796192817; l=2271;
- i=peixin.xie@linux.spacemit.com; s=20260727; h=from:subject:message-id;
- bh=q2LdxfaH2ZD6MxKQ9IXdBNQpp4h50bdjb2KyPOd+Ui8=;
- b=1skyGy2z3Fd6rZtcqn9G7Wh9ZFNAhKUNP2HoNHMG98Iz4oUY0/KZszImMgHBcwfolbESv4Mts
- xoIBZjM8NFgBIkJd9kWJsikCmjeFfBkuwFomqwzLB836Z92Ny7Jwf2f
-X-Developer-Key: i=peixin.xie@linux.spacemit.com; a=ed25519;
- pk=jczO0FmEQZBoClfXslkwCsHKDmSRchQ1hQr8W7yiiXg=
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MGQsPUAtswmvK2QjJHuZMDzhjlOU8tVrVXy29dDGrIAwwCGWefW20HdW
-	Uf68uNRdL7Jc4agfKxVToNUiTgT1+j+Vc+fQ8Kpg8fJqzXwZxmiekg9ObtS3s2o4YnTUbDt
-	4tJfa6HuqI99WnJ2uvUCovNI//hfN/PmKwHciSD733TUp2AZcrPPlNk0tVr48hT54t6IAkC
-	a/Dq2//RHb9XwMG8QTxtKf4MnfET6cLsY3YMABxTPmjPC71atBJsuIGEEs5dqZd3Z/PvRM0
-	6dwn7B2mInsRrumjS/ehxFOFPEMny4vZnnPddRziu6f/JgZ2kyO08ZkFSzdWrYtmgLqKe6D
-	wPgzyzQ0oYMaIU6JmOKxYwS48bWtBl62mJGl9FqBc+wJNbxns9h+3QW9b6T6P+MN6HQOEfX
-	EbZGZsZ+hPMRgUFWAy5nzJ3iTzBtl9RMp99PB4aI9fImb+fetIV/MPTH/kflmOO7Z/z6iYw
-	DkRSBw1bvLB5trf9VpQhOw86crqaFUU2ByGj79+QqWuKFZBhdbNAgD5/LXMiXOFWob59jdT
-	d4VHJStgMe0SJEcKxWOXIBMAVvI6cWU3tCt0HuNIfEt7MK2d7wvSq4/Y1DIe9P0omaaoMbg
-	FEOrd1F5v1quHtxDpE2gz8VyHGzMMHcn7USVKPxg+dZpSDkcwDLPGpLO8SRieDjNB6VbKP3
-	Vjje4p58jtY8Y2v43R9mDElPV5vIHFo+JtZ8np8cZxfFRaO1VDSjjQNtZFOhW317TouHgLg
-	i5rMg5LsRJEuxU4fLTroH+Z/KrHkWqBxrY21YO8TkurAZz2hDlBEsSp5dDqgIlXnuOb1Ss6
-	KyuisIZxVVyQRyhI1jmo8wS2WIlnzlLGkAGpRzzZKnG1NgBmzG+DZwHYYQ+bRelAkkB1M93
-	ol6+ySW0ypcLVplGhdfEqH2elhtrGY0t3VT0H8QcdJv8g5IeYLFNiObZtQKMmz8RweBMzzt
-	R6loBi8Q1rXuiBSARSQUaUcPPAOH3sQqvd50H7XBtXxYiGFTqCt/zDqdMJiEUqApgyxAIlY
-	g5ECwJ0iQwgHGlZQ8IbxWy3vqfXCbBGqRf5dKkXdJnkyh3xqv6RdRArfTorLI+9MFNcFowx
-	saMY42xDxbMH4vzpqRHLwXf3fcZyiwhl0EUYEosnr3XgVloKSqCF8V4tz7chrZRWTbKDKhP
-	f0Uw
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-RECHKSPAM: 0
+Content-Transfer-Encoding: 8bit
 
-During early ISA-string parsing, the boot hart stores its mvendorid
-and marchid in riscv_cpuinfo. This happens before setup_per_cpu_areas(),
-which copies the static per-CPU data to each CPU's allocated area.
+PERF_SAMPLE_CODE_PAGE_SIZE and PERF_SAMPLE_DATA_PAGE_SIZE make
+perf_prepare_sample() call perf_get_page_size() on data->ip and
+data->addr. perf_get_page_size() walks the page tables of the current mm
+(or init_mm) and returns the leaf size (0, 4K, 2M or 1G) of the mapping.
+The address comes from the sample and is not range checked.
 
-When riscv_cpuinfo_starting() runs on the other harts, the copied IDs
-are already nonzero, so it skips reading their own IDs. As a result,
-secondary harts can retain the boot hart's IDs.
+With the default perf_event_paranoid=2, a user without CAP_PERFMON has
+to set exclude_kernel, because perf_event_open() calls
+perf_allow_kernel() whenever exclude_kernel is clear. The overflow path
+then drops a sample only if exclude_kernel is set and user_mode(regs) is
+false, so it checks the mode of the sampled frame, not the sampled
+address. A user-mode frame can still carry a kernel address: a hardware
+data breakpoint on the memory operand of an indirect "jmp *mem" traps
+after the jump, so the user-mode trap frame already holds the kernel
+jump target in RIP. data->ip is then a kernel address and its page size
+is written into the sample.
 
-Read mvendorid and marchid unconditionally on each hart, as already
-done for mimpid.
+Reading back the leaf size of chosen kernel addresses is a KASLR oracle.
+As an unprivileged user (uid 65534, no capabilities,
+perf_event_paranoid=2) this located the kernel image base and the bases
+of the direct map, the vmalloc area and vmemmap in about one second,
+matching the values root can read. Reproduced on v6.12.118 and on a
+v7.2-rc5 based kernel.
 
-Fixes: e482eab4d1eb ("riscv: cpufeature: Fix thead vector hwcap removal")
+The same unchecked address can also hang a CPU on x86-64. The espfix
+PMD entries are not writable, so pmd_bad() is true for them. For an
+address in the espfix area pte_offset_map() rejects the pmd, prints
+"bad pmd" and returns NULL, and perf_get_pgtable_size() retries. The
+entry never changes, so the retry never ends, and it runs with
+interrupts disabled. With the same unprivileged setup this flooded the
+console with "bad pmd" messages and produced soft lockup and RCU stall
+reports with the CPU stuck in this loop.
+
+Make perf_get_page_size() return 0 for an address at or above
+TASK_SIZE_MAX when the event has exclude_kernel set. Such an event is
+not allowed to profile the kernel. Events with exclude_kernel cleared
+passed perf_allow_kernel() at open time and still get kernel page sizes,
+and user addresses are not affected.
+
+Also make perf_get_pgtable_size() return 0 for a bad pmd instead of
+retrying. pte_offset_map() rejects a bad pmd every time, so the retry
+cannot make progress, also for events that may profile the kernel.
+
+The problem was found, and this patch drafted, with the help of an AI
+coding assistant (Claude).
+
+Fixes: 8d97e71811aa ("perf/core: Add PERF_SAMPLE_DATA_PAGE_SIZE")
+Fixes: 995f088efebe ("perf/core: Add support for PERF_SAMPLE_CODE_PAGE_SIZE")
+Fixes: a92cbb82c8d3 ("perf/core: allow pte_offset_map() to fail")
 Cc: stable@vger.kernel.org
-Reviewed-by: Troy Mitchell <troy@kernel.org>
-Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
-Reviewed-by: GUO Ren (XuanTie) <guoren@kernel.org>
-Signed-off-by: Peixin Xie <peixin.xie@linux.spacemit.com>
+Signed-off-by: JunYoung Lee <ljyoung04@gmail.com>
 ---
-Changes in v2:
-- Collect Reviewed-by tags; no code changes.
-- Link to v1: https://patch.msgid.link/20261118-riscv-marchid-fix-v1-1-6d677fcd5461@linux.spacemit.com
----
- arch/riscv/kernel/cpu.c | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+Affected versions: the page size oracle since v5.11 (8d97e71811aa,
+995f088efebe) and the espfix hang since v6.5 (a92cbb82c8d3), up to
+mainline 693c2e04e3f1 (v7.4-rc5), which this patch is based on. The
+patch also applies to tip perf/core 86a52e8d105f and to v6.12.118.
 
-diff --git a/arch/riscv/kernel/cpu.c b/arch/riscv/kernel/cpu.c
-index af84b97af3a1..64c0c83eff76 100644
---- a/arch/riscv/kernel/cpu.c
-+++ b/arch/riscv/kernel/cpu.c
-@@ -197,16 +197,12 @@ static int riscv_cpuinfo_starting(unsigned int cpu)
- 	struct riscv_cpuinfo *ci = this_cpu_ptr(&riscv_cpuinfo);
+Testing:
+- An unprivileged reproducer (uid 65534, no capabilities,
+  perf_event_paranoid=2, KASLR on) was run before and after the patch on
+  v6.12.118 and on a v7.2-rc5 based kernel, in KVM guests on an AMD
+  host. Before: kernel addresses report their leaf sizes, and a probe in
+  the espfix area hangs the CPU. After: every kernel address reports 0,
+  the espfix probes return, and user addresses still report their page
+  size.
+- With exclude_kernel cleared (as root), a kernel text address still
+  reports 2M after the patch (v7.2-rc5 based kernel).
+- W=1 build of kernel/events/core.o, defconfig, x86_64 (gcc 13.3) and
+  arm64 (clang 19): no warnings.
+
+Not tested: the patched mainline kernel itself was only built, not
+booted; Intel CPUs; architectures other than x86-64 at run time; other
+ways of getting a kernel address into a user-mode sample.
+
+The reproducer is not posted here; I can send it privately to the
+maintainers.
+
+ kernel/events/core.c | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 4ab3919ac..8c93d4bac 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -8698,6 +8698,14 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
+ 	if (pmd_leaf(pmd))
+ 		return pmd_leaf_size(pmd);
  
- #if IS_ENABLED(CONFIG_RISCV_SBI)
--	if (!ci->mvendorid)
--		ci->mvendorid = sbi_spec_is_0_1() ? 0 : sbi_get_mvendorid();
--	if (!ci->marchid)
--		ci->marchid = sbi_spec_is_0_1() ? 0 : sbi_get_marchid();
-+	ci->mvendorid = sbi_spec_is_0_1() ? 0 : sbi_get_mvendorid();
-+	ci->marchid = sbi_spec_is_0_1() ? 0 : sbi_get_marchid();
- 	ci->mimpid = sbi_spec_is_0_1() ? 0 : sbi_get_mimpid();
- #elif IS_ENABLED(CONFIG_RISCV_M_MODE)
--	if (!ci->mvendorid)
--		ci->mvendorid = csr_read(CSR_MVENDORID);
--	if (!ci->marchid)
--		ci->marchid = csr_read(CSR_MARCHID);
-+	ci->mvendorid = csr_read(CSR_MVENDORID);
-+	ci->marchid = csr_read(CSR_MARCHID);
- 	ci->mimpid = csr_read(CSR_MIMPID);
- #else
- 	ci->mvendorid = 0;
++	/*
++	 * pte_offset_map() rejects a bad pmd (for example an espfix entry)
++	 * every time, so the retry below would loop forever with interrupts
++	 * disabled.  Report size 0 instead.
++	 */
++	if (pmd_bad(pmd))
++		return 0;
++
+ 	ptep = pte_offset_map(&pmd, addr);
+ 	if (!ptep)
+ 		goto again;
+@@ -8711,7 +8719,7 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
+ 	return size;
+ }
+ 
+-static u64 perf_get_page_size(unsigned long addr)
++static u64 perf_get_page_size(struct perf_event *event, unsigned long addr)
+ {
+ 	struct mm_struct *mm;
+ 	unsigned long flags;
+@@ -8720,6 +8728,15 @@ static u64 perf_get_page_size(unsigned long addr)
+ 	if (!addr)
+ 		return 0;
+ 
++	/*
++	 * Do not reveal kernel mappings to an event that may not profile the
++	 * kernel.  The overflow path checks user_mode(regs), not the sampled
++	 * value, and a user-mode frame can still carry a kernel address, for
++	 * example after a data breakpoint trap on an indirect jump.
++	 */
++	if (event->attr.exclude_kernel && addr >= TASK_SIZE_MAX)
++		return 0;
++
+ 	/*
+ 	 * Software page-table walkers must disable IRQs,
+ 	 * which prevents any tear down of the page tables.
+@@ -8968,12 +8985,12 @@ void perf_prepare_sample(struct perf_sample_data *data,
+ 	 * but the value will not dump to the userspace.
+ 	 */
+ 	if (filtered_sample_type & PERF_SAMPLE_DATA_PAGE_SIZE) {
+-		data->data_page_size = perf_get_page_size(data->addr);
++		data->data_page_size = perf_get_page_size(event, data->addr);
+ 		data->sample_flags |= PERF_SAMPLE_DATA_PAGE_SIZE;
+ 	}
+ 
+ 	if (filtered_sample_type & PERF_SAMPLE_CODE_PAGE_SIZE) {
+-		data->code_page_size = perf_get_page_size(data->ip);
++		data->code_page_size = perf_get_page_size(event, data->ip);
+ 		data->sample_flags |= PERF_SAMPLE_CODE_PAGE_SIZE;
+ 	}
+ 
 
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261118-riscv-marchid-fix-3ea3672d1e0e
-
-Best regards,
---  
-Peixin Xie <peixin.xie@linux.spacemit.com>
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+-- 
+2.56.1
 
