@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796188624;
-	b=LOcztbu+qdkLFRtqCkVTQliiGPI4Z52paoM40EcXz+zcIB1IdbyQ4y3GEh/+XCq63JoZ
-	 qRMOV5QNgwWvl9lD4+bbO5il1KufrTFzBkyd6yh4ykc3nXawBPqD1Qa/+O82nsGGpCx5x
-	 35WguxbeaqRoHuYC0OkypWKRbOUOkNBQtaTzy5QpWEpQBSwkKRHCA29d5JwX20dOsJn9Z
-	 67M7nXcy/NDgnN4ICUXkZwMO2Q5XNJB8Q7UQutU0dHSF4ONbX6mSRLDmOx628xHggnyOR
-	 tviFBVd4LslmtyPqdlawDCpSYf+WyX7H6ccTWr1eVdZWODEAcyJH8nZHsQPHvFSfVVg==
+	t=1796188743;
+	b=TU3R2uWb74njRTamsvbcWyc5U9R5hHEMEBSpevVSvV4o6/rWg3C7xHfy3a4o0VtVHIir
+	 fwWobJToEpqc7jrNXzcgVo1nT1ac5tPH7Nm9E1dZsUQr/hVc7hCA1pT2Uw5kVm4cAgk/D
+	 9Gocq8P1aDDYjDpINuzOcSQL9MXQ6kIbpmm+s7bzY8EemauztvTHZFN54m+uNY+LdNHY7
+	 7QQYwDR4tAZoo+VEUrampPIdNuwhWdg13hy2wbp2PsYnk8+AjjMn6eoqD/lg4ewfsoMco
+	 BB7uHBdqUNup/d0Q2AT7wMWHzFyoEX28xzzYWoFU0zizqVmNbfjnultdP28f6vvq23w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796188624;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=kmgD6jyUlPj2PFvD3/+oogqxWdC0GgQFyfHVMwwVz8Y=;
-	b=qiZk5s2XP5bjJEbtT9aYLmorbbfh2UNsm5WJX0KFKFcvSuTx+HF6PhwSya7sGiAIAS2q
-	 aWo90GyeYegFhRRf1mP/YA5y8fxhrAh9rVuL56PYHEgfqRZ1yRPQ2pBEETPfGe05tw+62
-	 oq3OG6osUDciW9F60welAv5TVV9fdWNW2EHPxbjThtp4OPp5pJZ5+4WkQDeVv0pYKdy1K
-	 uYNX/FU25ilAaads2uo9KeZyFP+amgUDLslLzBwJi+skmksyegaAxUD0E+O6Si/wdIPIB
-	 HAfE90gdLYSm89MEnli4S0CABWOwzZKFl2K2GYvMdA5aLuRIHdPZdpeibzRkZ7OvpIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796188743;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NJQmqdHuUdDhDr0frRGhOW1roy4JICMoYUMvJ3jtmB0=;
+	b=QEOTaXdZNgpstyfInsiTLzNbKucA2eOx3/5voSQaukfIZwZrm/AtsPdUqtUV0/0C7IBX
+	 ONcycHNkaY1Fm0gFfcGxy9ZxQmVKI5Ddwxe8UDS2DA3h5BEe9C44l4gX1UE9+MfjMv8VG
+	 nkBS6d0aHeI2CFtTGiKvEKwEYRVFrQBFqVLDCDylUJAK+Ir8g14Iwn15M/7LOPn2GJsZP
+	 KBBCzx1zWax9WweAM3Opvvsn5+KiXSd2MjzODa3OEL+AWwe/daTZ+s0EWZEzmCGvfIV22
+	 juIOw8iBsp8wmfYsnBOG5PQxnHuYx4RWZZlh6dvHTtHTHIm6SKAowmA8kHOxy+lclAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvkIF5Yy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E98606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 05:17:04 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bP6UTyuX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3C0A2606A322;
+	Wed,  2 Dec 2026 05:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C0A2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvkIF5Yy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F5CD1F00896
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 05:17:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796188624;
-	bh=kmgD6jyUlPj2PFvD3/+oogqxWdC0GgQFyfHVMwwVz8Y=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=LvkIF5Yytkem5zTYhn+mvHyc6wnpg1Mf4J+kshAzeyb8uNOg8k/x/k/82o7qHdqhy
-	 H3qIeRI9/ajHLPzZvabA2m5qQ7baweanfiRzN9E7s3uxbdJf3Et0Zi5XaLhSncdR71
-	 JA8IgYI2V/DGAiyokdNu4upmBz0yIKhHQeA7uckxLFlm7aTN2p02+v4kusC/2gQZam
-	 QZtEa4hBauAaZQOSaxre7rEhWLiLKrBaoQOBP+jc498A7NqU+kLV4LTdKSCjGC0zfe
-	 909U9lM4Ixjn2ZZnHmStj4qKjArMQF6/tKcT4SyxPaMR0AYGRXtrDq0A+10J+LAnVJ
-	 L6QygbbsPtlnw==
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c51d158acc6so808755666b.0
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 21:17:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFi/6U7tMqchsRkS0dpwGrkb61kdFDDUdZDNJZ4eijB8pRXFSqvv2ZvJJ0CP5UroNq+19n7ylw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/sZAN7EaHK2if2Xf38YBs3F4FWDVixTKdQOQ7dHiLBpoTcllh
-	I1JzLgRDuZhLDOTRcOGgLXL1XwHK8uvRsZlcZE1/m5xPj7QkL5vw1d2pzK/VmO0oq7nP0y02ZTO
-	MOCCL1kH02nFBeKRq4q5PCpR4KjC3lxM=
-X-Received: by 2002:a17:906:7c2:b0:c50:f0fe:438a with SMTP id
- a640c23a62f3a-c513a5e2526mr2641772066b.8.1796188623270; Tue, 01 Dec 2026
- 21:17:03 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=bP6UTyuX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 321531682;
+	Tue,  1 Dec 2026 21:18:58 -0800 (PST)
+Received: from [10.164.148.53] (MacBook-Pro-3.blr.arm.com [10.164.148.53])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id F01723F632;
+	Tue,  1 Dec 2026 21:18:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796188741; bh=ZnnpoR5Ggt1GFRvs2Q6LMkFAidHEex8WkhFDMrHDdGw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=bP6UTyuX3DRJ7rsWzmqM5gN7jbsZlfuDYtIO6+v9yVBB3S8CUHufs2WrVYAGFC+6k
+	 1kAOug1ZYhCOc4iTEwNkE4iYLz1j0+8MuFobG5f6QDg+bpeL8UgleECL4Zf+2K40Of
+	 Lgs+lQEfk1aGP/Px/MvY4ZWkpD33WEipDZ4vU2L4=
+Message-ID: <adf6227a-cd3b-4e08-9aab-a321b4de215b@arm.com>
+Date: Wed, 2 Dec 2026 10:48:34 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,53 +53,156 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125182703.1694998-1-yosry@kernel.org> <20261125182703.1694998-3-yosry@kernel.org>
- <aw8AaM0HwfvUINaL@seanjc-mac.roam.internal> <aw8B4sRhtLpqM9mF@google.com> <aw9cgai0_KE3pV55@seanjc-mac.roam.internal>
-In-Reply-To: <aw9cgai0_KE3pV55@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 1 Dec 2026 21:16:51 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOznZstNRN5xQY2S+EcUXk-1_Btd4K5TWOztPh8iH6FMA@mail.gmail.com>
-X-Gm-Features: Aa3M54oyi5_f4gKegteivGOrrvA5zaj2WDmRB-yAM4tWR8NaxPydTPpf2zwB31w
-Message-ID: <CAO9r8zOznZstNRN5xQY2S+EcUXk-1_Btd4K5TWOztPh8iH6FMA@mail.gmail.com>
-Subject: Re: [PATCH 2/3] KVM: x86/pmu: Always defer PMU reprogramming on SVM
- nested transitions
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
+ tables when collapsing
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
+ Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
+ Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
+Content-Language: en-US
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> > > I strongly prefer we fix the immediate SRCU issue and then do the more agressive
-> > > cleanup.  I don't want to get into a game of whack-a-mole with stable@ backports,
-> > > e.g. if it turns out there's a flaw with always deferring updates.
-> >
-> > Yeah I figured you might prefer this (and called it out in the cover
-> > letter).
-> >
-> > >
-> > > IIUC, it would be this?
-> >
-> > Actually what I had was more localized, in kvm_pmu_handle_event(). It's
-> > consistent with kvm_pmu_trigger_event(), and avoids hiding other bugs.
->
-> Well, kvm_pmu_trigger_event() is very different, as it's used from the fastpath
-> run loop and we explicitly want to support that.  For kvm_pmu_handle_event(),
-> its caller(s) really should acquire SCRU.
->
-> I'm not opposed to a more precise fix, though if we go that route, I'd vote to
-> make it *extremely* precise, e.g. put it in svm_leave_nested() or something.
->
-> > I think we generally don't want to hold the SRCU read lock more than
-> > needed?
->
-> Eh, only if we care about letting flows run in parallel.  I suppose it's possible
-> userspace would configure memslots and/or I/O buses concurrently with restoring
-> vCPU state, but I doubt it's a high priority.
->
-> > I can add this as patch #1 in the series for a stable fix, not sure if
-> > you'd prefer that we keep it anyway or revert it later in the series:
->
-> If we go with a precise fix, revert it.  If we smack all of KVM_SET_SREGS, leave
-> it there.
 
-I will take your KVM_SET_SREGS patch (and add your SoB), I tested it
-and wrote a changelog for it.
+
+On 29/11/26 3:36 pm, David Hildenbrand (Arm) wrote:
+> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
+> through find_pmd_or_thp_or_none() before verifying that the VMA is still
+> as expected.
+> 
+> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
+> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
+> a pointer to a PMD table.
+> 
+> Consequently, we can end up interpreting the memory mapped by a PUD leaf
+> as a PMD table.
+> 
+> Let's fix it by performing the thp_vma_allowable_order() check before
+> the page table walk.
+> 
+> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
+> by rejecting any pgd/p4d/pud leaves.
+> 
+> This has high urgency, as unprivileged users can trigger it, although
+> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
+> in most setups.
+> 
+> Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+
+So for retract_page_tables(), when we use the struct address_space to traverse
+the VMAs, we cannot get a hugetlb or DAX VMA.
+
+But for the case described here, vma_lookup() can perhaps get a completely new
+VMA.
+
+Reviewed-by: Dev Jain <dev.jain@arm.com>
+
+
+>  mm/khugepaged.c | 10 +++++-----
+>  mm/rmap.c       |  6 +++---
+>  2 files changed, 8 insertions(+), 8 deletions(-)
+> 
+> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+> index 93d4a6f159e81..b133c378dac72 100644
+> --- a/mm/khugepaged.c
+> +++ b/mm/khugepaged.c
+> @@ -1894,11 +1894,6 @@ static enum scan_result try_collapse_pte_mapped_thp(struct mm_struct *mm, unsign
+>  	    !range_in_vma(vma, haddr, haddr + HPAGE_PMD_SIZE))
+>  		return SCAN_VMA_CHECK;
+>  
+> -	/* Fast check before locking page if already PMD-mapped */
+> -	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
+> -	if (result == SCAN_PMD_MAPPED)
+> -		return result;
+> -
+>  	/*
+>  	 * If we are here, we've succeeded in replacing all the native pages
+>  	 * in the page cache with a single hugepage. If a mm were to fault-in
+> @@ -1909,6 +1904,11 @@ static enum scan_result try_collapse_pte_mapped_thp(struct mm_struct *mm, unsign
+>  	if (!thp_vma_allowable_order(vma, vma->vm_flags, TVA_FORCED_COLLAPSE, PMD_ORDER))
+>  		return SCAN_VMA_CHECK;
+>  
+> +	/* Quick check if already PMD-mapped before locking the folio. */
+> +	result = find_pmd_or_thp_or_none(mm, haddr, &pmd);
+> +	if (result == SCAN_PMD_MAPPED)
+> +		return result;
+> +
+>  	/*
+>  	 * Keep pmd pgtable while the uffd bit is in use; see comment in
+>  	 * retract_page_tables().
+> diff --git a/mm/rmap.c b/mm/rmap.c
+> index 81a97b94ca4b9..e7e2a0df1780b 100644
+> --- a/mm/rmap.c
+> +++ b/mm/rmap.c
+> @@ -883,15 +883,15 @@ pmd_t *mm_find_pmd(struct mm_struct *mm, unsigned long address)
+>  	pmd_t *pmd = NULL;
+>  
+>  	pgd = pgd_offset(mm, address);
+> -	if (!pgd_present(*pgd))
+> +	if (!pgd_present(*pgd) || pgd_leaf(*pgd))
+>  		goto out;
+>  
+>  	p4d = p4d_offset(pgd, address);
+> -	if (!p4d_present(*p4d))
+> +	if (!p4d_present(*p4d) || p4d_leaf(*p4d))
+>  		goto out;
+>  
+>  	pud = pud_offset(p4d, address);
+> -	if (!pud_present(*pud))
+> +	if (!pud_present(*pud) || pud_leaf(*pud))
+>  		goto out;
+>  
+>  	pmd = pmd_offset(pud, address);
+> 
+
