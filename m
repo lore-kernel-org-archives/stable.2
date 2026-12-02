@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796183006;
-	b=N9OCdaYfi5+u6xr+S9es7EETgNRP8voc17xHnVR2y8NdjEiI5lee6ZOS8Z+KiWQZ1boB
-	 Rop4f5xcztIgf31edx4ewJol5jrHqbXien0q44Zk+ZghNiiwVPH6RdjpjniFOVmD7cWm7
-	 MUyYYbePNwfx5+sEAVGo0QYUEDnx4wHCOkEDVzxCP11GAXc4tWrznQkvyL3KewxGf9nXf
-	 iim7jEMO7/S0KGaTojH3oppcIvojVFaFI8dsrpmp8IavIXqmaVq16bwZs+gmwBLoXomYP
-	 QOQy+Ii73+ZL0BTOYsUAQECu8dJJADUGvEFnHChIswdyTU90o/GmXIEa1Gnu0gSukiA==
+	t=1796183146;
+	b=YrjadLLcCJQ/3nMKcUfCqOU+/PSOig5Eoc8kJ3TjHePSHNdn6pKwCSyi/OgLLXrsVi6t
+	 zrjy5Sm4boOeSt+RglMTkUMkLs2ZqqoWEtijbQD3BCf/SZRotFkjK6G5IbKfEY81OB5tC
+	 z3hSlurzmHGhvH3sPHaW6HSoHqJpkYNX7nJsZnSgc2D4jyVtdIKzax67z7ChqvqqSk6D1
+	 6WxIv7/O8YF9+3LHGQNODLSQp8HI9eemI7cY/LiYR98XC8my0BDWNXq1JiGYuOUROO3tm
+	 vWSYnXwPramduYMGKjIrmMbvQwu8YvS2XxZBgxGo+l0KFyuAAEuig3kWcQLS57eDNow==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183146;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+PgY5XeRMiNcxqUNhqwVcqh3EvCzpGENnF4ujh/QegY=;
-	b=wr6eMKLEqVtMceonfDGdf9ud2N0nFWYdzBa4kmz8VpP9YfsTkLmRXJYKFvx2a7UUFTPT
-	 vWJX0D0djV/94JuqkmbxnZYa/x3MwJI05M+k6k0Uwb2ELF9pW2jAqNeNA5Kfr2DgT2E1i
-	 WRdUtknLT8bqSCC6g9GlgEv5KaFp1hgq1wFcwjAOnY+MGYtuHNjSh0iEOdgban5p1ZlI9
-	 D7YGbpn7g7A3JG6HrVcVIeBC/qqDpRtVN2G+Av0sSkBPTfM/+alqm2sBw/nTMtQewZzH0
-	 zteIeHZo45e9b6RcBHcOn7jY56WJGiHy1RxLJRLRuMNLpKhuDH0ZJD2X48Oe+laFHgg==
+	bh=zKjHzUtNhuxk/BMwE/IBsZ3hs61DJjRAs7wFkzicb/U=;
+	b=dwA0BejlD4MIm5+7EIGmsxg1Uv9EqfANJ53bz0Jmmg51gyahEEtdI0O7GTg0OHf75ApZ
+	 2eDr853tV/ZlmceCi0F2izYIXmjd6Xsj6pDpJqvVGmEugcNXF+ZUIqF8Ce0qSZ2E1JSTP
+	 VFTZ/EG+Nf2Hz2I580SNzrUMk9emVFshiwL3gPcNztKHr3EtWecpX9qiNAYUgMRZyEjiE
+	 12MErjB7zTuUgN2B0icNkS/SB5nhizDO936QutIDIhtpeOgaBvAAExzlumdRADx1Lwsd7
+	 dq0h1lSQiBCjtW8juRFoHx2NpdLzdJ6KNYBK8BUOcrH1iZ1HaDSAfqCIXiXCLHZMJLg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aPJ/J4vp";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6myc+4c;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB27606A31A;
-	Wed,  2 Dec 2026 03:43:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F412606A325;
+	Wed,  2 Dec 2026 03:45:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPJ/J4vp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6myc+4c
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796183005;
-	b=i3lt5N1oLQCzoh5hRK7DGLEv38HY2IrXF1Y08v5ifelTZC/oyUvv5/aeqZeToeKJs7W5
-	 Rf+MfPkMpGkyg7jNDnzUmWCHm3wUVpx7RVKQ2Lf3boHLszUMi4J7fHYgshbiDDeah2/cv
-	 TKgc44p6DrkY9Wv3g4rC7IPNR1GmAQTGcuMOSZcXCDRm9kbCgCTWA5RRTyj9vpcsLKdm+
-	 xGKWimyOas6Cy16ODweYdk7mLGT/7PFI25o3RFuhdmtu6MsZi7ap1eWlWoSTtusz26QwW
-	 aimC5HVnv7QsT3FYYt6kQMsXUibpHaKFa8TAKm3/ifSN3zMqR7TopjXryhgdi2MJbjA==
+	t=1796183146;
+	b=W8PBj7g2aW4IRV/cpZqf+A4P3Q3q9Wx4RNQE/Tjwq3ouJdvN7uIBGYoje/3p5I/LFfpN
+	 hECaveL6OWw71pJn6nDyQuAjBRKwF1g8uBcdJQcwJLVao5n4Dlty2c2tAPshp33bPQ3HB
+	 vTcyxsHW0yA3fwHkVhnfk5ZTgEKksXW0gKYN/CqT+iYzTPvt1tsoizaFPBN5F7eAK9uKV
+	 mG7ZC4+9OrPfp3zc1Vvk4186wGUIwM1fAd0AW1oFZj1EnRb//hksmp+Hxk3FeoUfU8icD
+	 0oixCc3I1alVRQ3qt/3YzlsvEPgq9S9mYP0qGv5kkKG+9s46yOkzurtqSHeF+52vIqQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796183005;
+	c=relaxed/relaxed; t=1796183146;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+PgY5XeRMiNcxqUNhqwVcqh3EvCzpGENnF4ujh/QegY=;
-	b=JzGPCI8Iy5fbykwarc7B1CkYKMSFzSpatH/5RiiMjfnPz2z+k6zjZPo4HIWlovl1kk1U
-	 jk8VQA3yg2wf9UCbkhTph6lUM7JWkJBq65AGAxFVnHzh/ziTcS1Xu8c6uac9dbl1owBZC
-	 rNiI6aXl67R+Ie/yXd9fv/K2D65nIC9X9vhP6jXLT9v4j3tyn+6p96g4Zbei65axV2u6z
-	 PjTFo9G+2Cb5Gijy6JDvF4+0DDt+IUpniPXclsE66RWLeaYsycVQcD153p+dvouSnhlWO
-	 3xEXYYUGyFhc3fjSO7+ECiOP0M/jeOu8ODsYX4WcdR34Huk9dsTio08VSZO+TAWaBRQ==
+	bh=zKjHzUtNhuxk/BMwE/IBsZ3hs61DJjRAs7wFkzicb/U=;
+	b=Y8zHpJGwxxNizA7pxGWG21xrUJ19NI23yJMDbrwiYlxSXhnMljYDoggQqgfdWWtK+lK1
+	 5CjygSPArr72FW9orUueQvPD6TQ/6KeNDdfJOU7ugb8U6rj3qvulT6wSon6FciJbmHjNb
+	 oxinwdtyny5fFNHY9/q4h0lrxuHuIpq3GPjw0bP/q0fAMeGIv+L3hK924aN0mOyubeEpW
+	 qMuSBRG8P1zfOTbyFIWkOIOxeeRvIKN3qAKIBxhUqRdKq3SODAhbMkA+wGM8TsuWFNW1M
+	 cfAaYVDr3hsFcypEVxJoLn8KUSMGhB2ix7GPoQUhtYJC/1hwNJfFJ6uRJ1sLwZdsqvA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 30EFE1F00893;
-	Wed,  2 Dec 2026 03:43:25 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E342C1F0089A;
+	Wed,  2 Dec 2026 03:45:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796183005;
-	bh=+PgY5XeRMiNcxqUNhqwVcqh3EvCzpGENnF4ujh/QegY=;
+	s=k20260515; t=1796183146;
+	bh=zKjHzUtNhuxk/BMwE/IBsZ3hs61DJjRAs7wFkzicb/U=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=aPJ/J4vpyUkTdjGkMLQcWPaRO6IGP8l88Hnw2D5TLqLxdnlrWvFvhWtsAkvKN/+Ju
-	 vSR0D0X/8ozjIgbenv9VQTJY19vChZmfobnSK5a2Nx9ASxukHVAP0uu5TLJRuM3eVE
-	 n6HqB9wDf+paU++Ks26OEqWMwnMiOt83ky9MdZ6n/FseLn5YkfdKIwa6H9eGORB14k
-	 oFL+/YzyLFnItyfDKHdGC5+VuK++JpmVRl61NKua4a2DWhG+vIINJUWw6pojitRhnO
-	 XGmm2B7Ev3UAw/Es32BECaTp46J3H5N5OTBVfGXNilHBXw5wE2AcB1WGqE2/2/zJz+
-	 vTXKVSJasv0Mg==
+	b=U6myc+4cmJ/YpyA1KF9RWKMbjIg0GfsbiiJzXYcLplYe75wvLjqC6RQI+a3yqGAml
+	 fenMkuJOqgKfjr+gt1UeJ34blrWkyRp/qHePpDzfTc9KTmlwKjNWLiCYiDs/28DnUm
+	 OwfIUcUdHvHZG9DFwPlT7BE/YFvZ8w4tVJIDcdzZLu0OJkSrEp+yRAW/PpETlvYe3a
+	 n4uKyIHhqrsBNQ4LJMOyM6iAACY4zyT0P3DLWnuurdGj7gOHsdkXB9RgQXaIy28LBD
+	 SoibJRaDum/Lu+frtVem0n+7KTqtLMSfYD8cfDhLxE6E4GTBW6aOyIHkqLqc9nQAyG
+	 lPI68eChZRPeA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AFFDA4F22B;
-	Wed,  2 Dec 2026 03:43:24 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 21:43:25 -0600
-Subject: [PATCH net] devlink: fix bus name copy size in notify filter set
+	by lkml.kernel.org (Postfix) with ESMTP id 5F9AD4F237;
+	Wed,  2 Dec 2026 03:45:40 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Tue, 01 Dec 2026 21:45:40 -0600
+Subject: [PATCH v2] fbdev: cirrusfb: Fix overflow in the video memory check
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,107 +83,133 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-kbug-l1233-v1-1-e42766f6d4d9@gmail.com>
-X-B4-Tracking: v=1; b=H4sIANyTD2sC/yWMwQqDMBAFf0XeuQE3i6X0V6SHJK52W4kl0VIQ/
- 91YjzMwsyJLUsm4VyuSfDXrFAvQpUJ4ujiI0a4wbG2vZGsyb78MZiTLbJrAHZNj7+iGEnyS9Pr
- 7z1pEmfE4ZV78S8J8bLBtO2xLbvdzAAAA
-X-Change-ID: 20261201-kbug-l1233-5c3d31a3ba18
-To: Jiri Pirko <jiri@resnulli.us>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>
-Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
- stable@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Message-Id: <20261201-c4-n053-v2-1-e18ac50a32cf@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAGOUD2sC/2WNQQ6CMBREr0L+2pq2gBRX3sOwqO1HviEtaaHRE
+ O5uwaWZ1UvezKwQMRBGuBYrBEwUybsM8lSAGbR7IiObGSSXFyGEZKZijtclk02rtLKKy1ZDtqe
+ APb2PpXv347g8Xmjmvb4bA8XZh89xlcTu/a8mwXKwqrFv6pJX5kbjSM5TPKNdoNu27Qv0qf29s
+ wAAAA==
+X-Change-ID: 20261112-c4-n053-2798a8d8029a
+To: Helge Deller <deller@gmx.de>
+Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Helt <krzysztof.h1@wp.pl>, 
+ Andrew Morton <akpm@linux-foundation.org>, stable@vger.kernel.org, 
+ Zijie Zhao <zijie4@illinois.edu>, Weidong Wang <weidongw@illinois.edu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796183004; l=3303;
- i=anhnh.4work@gmail.com; s=20261127; h=from:subject:message-id;
- bh=CEDQTCGFq+jCAuN4Rv5CMp3K+MBb6mT2C7XFl1dbhIM=;
- b=Yn6D02lh0VdxxCYX7hQTEByzJOFM0carsyoEGVw5yr5PLfJGy+683NSaaelOmK9Nvdl/0EiIB
- ahbvzug92teCNMAywS9Kyi2tvfRT+Yg7acQhRHCvcOCTImM9o6OtuYc
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=9NJ/0SKqaFZmt1/I5XY11TZSNY2ys6RWB3gvqzrLHmI=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261127 with
- auth_id=1662
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796183140; l=4627;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=GP8rfyilCv/Jq6gP4gNVpBBKvDVaQb2EoN2cbSAXEko=;
+ b=ClCKsH0FquEGidipy7anFU5zZLmxNvoYINj36+7vwOrJCO+CWdbJ35He1B8NoePyrE60ZeLaB
+ LQYJA6/sdBdC0OrkkX7MCgb7ea9cp8d1YiOKXN5HNMAJbPQotNAuBT7
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
 Content-Transfer-Encoding: 7bit
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+From: Weidong Wang <weidongw@illinois.edu>
 
-devlink_nl_notify_filter_set_doit() stores the bus name and the device
-name in one buffer of data_size bytes, the sum of both attribute lengths
-plus their terminators. The bus name is copied with nla_strscpy() using
-the whole data_size as the destination size, and the return value plus
-one is added to data_offset without checking it.
+cirrusfb_check_var() raises xres_virtual to xres and then checks
+xres_virtual * yres_virtual against the video memory in 32-bit
+arithmetic. fb_set_var() checks the product for overflow, but only for
+the values passed in, before the driver raises xres_virtual. A mode with
+xres 65536, xres_virtual 640 and yres_virtual 65536 passes that check,
+becomes 65536 x 65536 here, and the product wraps to 0, so the mode is
+accepted on a 4 MiB card. The framebuffer console then draws far past
+the end of the video memory mapping.
 
-The policy does not limit the length of either string, so the sum can
-exceed U16_MAX. nla_strscpy() then triggers WARN_ON_ONCE() and returns
--E2BIG without copying. Adding -E2BIG + 1 to data_offset, a size_t,
-makes pos point 6 bytes before flt->data, inside the filter header. The
-device name copy fails the same way and flt->dev_name is set to the bad
-pos. The command still returns 0 and attaches the broken filter. It
-does not require any capability, so an unprivileged user can trigger:
+Reject an xres_virtual above 16384 and a yres_virtual above 65536, which
+keeps the product below 2^30, and cap the yres_virtual the driver picks
+for -1 ("use highest possible virtual resolution") at the same limit.
+The yres_virtual limit is above 16384 because at 1 bpp a 4 MiB card
+holds 52428 lines of 640 pixels, which the driver picks today.
 
-  WARNING: lib/nlattr.c:779 at nla_strscpy
-  Call Trace:
-  devlink_nl_notify_filter_set_doit
+Found by an AI code review agent. Reproduced on x86_64 under QEMU with
+-vga cirrus (GD5446, 4 MiB), KASAN and video=cirrusfb:noaccel: the mode
+above was accepted and fbcon faulted in cfb_imageblit(). With this patch
+it is rejected, and 1024x768x8 and 640x480x1 with yres_virtual -1
+(640x52428) are still accepted.
 
-Pass the size of the bus name's own part of the buffer to nla_strscpy()
-and advance by that size. Each copy is now bounded by one attribute
-length plus one, which never exceeds U16_MAX, so nla_strscpy() cannot
-fail.
+The reproducer, fix and changelog were drafted with AI assistance
+(Claude), then reviewed and tested by the submitter.
 
-Found by an automated code-checking tool. The warning was reproduced
-in QEMU with an unmodified kernel by sending the command with two 40000
-byte names as an unprivileged user. With the fix the same request
-returns 0 without a warning or KASAN report, and filtering of netdevsim
-notifications by bus and device name works as before.
-
-Fixes: 13b127d25784 ("devlink: add a command to set notification filter and use it for multicasts")
+Fixes: 09a2910e5464 ("cirrusfb: check_par fixes")
 Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Cc: Zijie Zhao <zijie4@illinois.edu>
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
-An alternative is to limit DEVLINK_ATTR_BUS_NAME and DEVLINK_ATTR_DEV_NAME
-in the notify-filter-set policy. That changes the netlink spec and starts
-rejecting requests accepted today, so the copy is fixed locally instead.
+Tested on v7.4-rc1 (05441d697f7f), x86_64, KASAN, QEMU/KVM -vga cirrus
+(GD5446, 4 MiB), video=cirrusfb:noaccel. FBIOPUT_VSCREENINFO:
 
-Tested on net 250b42eb17b7, x86_64 defconfig + NETDEVSIM + KASAN, in QEMU:
-as uid 1000, two 40000 byte names gave the nla_strscpy warning before the
-patch and none after. Sockets filtered to netdevsim10 and netdevsim99 got
-2 and 0 notifications for netdevsim10 add/del, before and after the patch.
+                                       unpatched           v2
+  65536x128x8, virtual 640x65536       accepted as         rejected
+                                       65536x65536, fbcon
+                                       faults, panic
+  640x480x1, yres_virtual -1           640x52428           640x52428
+  640x200x8, virtual 16384x200         accepted            accepted
+  640x200x8, virtual 16385x200         accepted            rejected
+  1024x768x8                           accepted            accepted
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1): net/devlink/netlink.o;
-  no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
+No KASAN/UBSAN reports with v2; checkpatch clean. The code is the same
+in linux-next. The reproducer is not attached (AI-found issue, see
+security-bugs.rst) and can be shared on request.
 
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+Changes in v2:
+- Bound xres_virtual (16384) and yres_virtual (65536) instead of doing
+  the multiplication in 64 bits, as suggested by Helge. yres_virtual
+  gets the higher limit so that 1 bpp modes that work today still do.
+- Cap the yres_virtual the driver picks for -1 at the same limit.
+- Fixes: 09a2910e5464, which added this check (pointed out by Sashiko).
+- Shorter changelog.
+- Link to v1: https://patch.msgid.link/20261112-c4-n053-v1-1-1e45ef75304c@illinois.edu
 ---
- net/devlink/netlink.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/video/fbdev/cirrusfb.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/net/devlink/netlink.c b/net/devlink/netlink.c
-index a8eda727bff1..75fe1074609c 100644
---- a/net/devlink/netlink.c
-+++ b/net/devlink/netlink.c
-@@ -62,9 +62,8 @@ int devlink_nl_notify_filter_set_doit(struct sk_buff *skb,
+diff --git a/drivers/video/fbdev/cirrusfb.c b/drivers/video/fbdev/cirrusfb.c
+index 2693b5cc053f..8e6fca3b2fed 100644
+--- a/drivers/video/fbdev/cirrusfb.c
++++ b/drivers/video/fbdev/cirrusfb.c
+@@ -527,6 +527,10 @@ static int cirrusfb_check_pixclock(struct fb_var_screeninfo *var,
+ 	return 0;
+ }
  
- 	pos = (char *) flt->data;
- 	if (attrs[DEVLINK_ATTR_BUS_NAME]) {
--		data_offset += nla_strscpy(pos,
--					   attrs[DEVLINK_ATTR_BUS_NAME],
--					   data_size) + 1;
-+		data_offset = nla_len(attrs[DEVLINK_ATTR_BUS_NAME]) + 1;
-+		nla_strscpy(pos, attrs[DEVLINK_ATTR_BUS_NAME], data_offset);
- 		flt->bus_name = pos;
- 		pos += data_offset;
- 	}
++/* keep xres_virtual * yres_virtual below 2^30 */
++#define CIRRUSFB_MAX_XRES_VIRTUAL	16384
++#define CIRRUSFB_MAX_YRES_VIRTUAL	65536
++
+ static int cirrusfb_check_var(struct fb_var_screeninfo *var,
+ 			      struct fb_info *info)
+ {
+@@ -579,7 +583,8 @@ static int cirrusfb_check_var(struct fb_var_screeninfo *var,
+ 		var->xres_virtual = var->xres;
+ 	/* use highest possible virtual resolution */
+ 	if (var->yres_virtual == -1) {
+-		var->yres_virtual = pixels / var->xres_virtual;
++		var->yres_virtual = min(pixels / var->xres_virtual,
++					CIRRUSFB_MAX_YRES_VIRTUAL);
+ 
+ 		dev_info(info->device,
+ 			 "virtual resolution set to maximum of %dx%d\n",
+@@ -588,7 +593,9 @@ static int cirrusfb_check_var(struct fb_var_screeninfo *var,
+ 	if (var->yres_virtual < var->yres)
+ 		var->yres_virtual = var->yres;
+ 
+-	if (var->xres_virtual * var->yres_virtual > pixels) {
++	if (var->xres_virtual > CIRRUSFB_MAX_XRES_VIRTUAL ||
++	    var->yres_virtual > CIRRUSFB_MAX_YRES_VIRTUAL ||
++	    var->xres_virtual * var->yres_virtual > pixels) {
+ 		dev_err(info->device, "mode %dx%dx%d rejected... "
+ 		      "virtual resolution too high to fit into video memory!\n",
+ 			var->xres_virtual, var->yres_virtual,
 
 ---
-base-commit: 250b42eb17b7986e9a2cf7f1de6142aced72b64f
-change-id: 20261201-kbug-l1233-5c3d31a3ba18
+base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
+change-id: 20261112-c4-n053-2798a8d8029a
 
 Best regards,
 --  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Weidong Wang <weidongw@illinois.edu>
 
 
