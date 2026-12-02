@@ -1,47 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796221555;
-	b=B1q1+sXZWWpE/4bKhs9E8rFRghqZKccX4Tw9zpNhMU+SuryMF0EDf/DZqhVdB2brpeyE
-	 /p258mqrJtkURoj8fHEylAgkcbXZ+xLfea4BzDuJkhNJPLjdBKon+8gjBw07QOSiD1CJV
-	 DChMAV9tXi5DbXLcBHxRDhLWIt9+0446Pwk5vgKuK8ZvxjoZlbghslVy8bTMdpPnMHH17
-	 ndiVkxlye1DFIFnk6P2SoaWOD5M9mC3lRx/RBJRYUaF0caCLF1ehYDKQA8Y0vYacxa3Sm
-	 4QnwYyTsVtrIDXf1eQBFxGEMdYIfVwrW0QPxGCtWsF+ZX1XO1uQZkMLF8ciyGr38YiQ==
+	b=iEEApY4Ao/EIqggmDFJEZKh9HmfFVtC7rSRWIC4cf/zhw4Fhit0ThjvzFwKJTbI+Bb8j
+	 IkXEL9NZg/yF4bvlCK0KN9Q2Xb6X55Pivk3ABF7KHEGFqCN5ZklA4MFVjqpKCqentZoqu
+	 aoAc01xSbpKtZeLAt4gUSbR+qn+5hV0XejM2DheH0XVKe4cYUB/zdyrI7/m/FarPeE6lJ
+	 zgeIcRTCWQOA9Xvu/lzUkbb+BNx2gP+XlvFl0rvE460K4I4baKHB++kLPdN2dpUcreo2g
+	 2+pJZfVG06y5UJQBkcNahi2qn46YQj95uLHh45xW+mHgXuZtDbK/JkPOgItkLNzCIIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796221555;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=U3N4Oziw0is/sms5QYJ8MY/4vzeh13nBy2kNQqaXXAY=;
-	b=HXKWGlziAY4odVYte3jePUfaYS7lKDMh9AnnwZWLrOPLM2tbMbxB/KLKlxfpN8Mf+PJc
-	 yic+wHZnjhFOfcpwXjd/BQakBcH0yNSjU9uG9eDX+9RNI65CMOLiTCnAegc9IsuHTFKDa
-	 CugbhKnHRvb/PuusuU8r4Pr0nPDkBrYsqlGm0GeCJUzxDAFzYII51LpmKGziObsbGNC7a
-	 9HNL1Z03GQ3WF0wd8IBkGzkd5np4c/AxfrlLi+AgX0kdQEEqms360SIVSUbEhg1+1Vqw4
-	 6LuinwmyJ8Fzll6VZ9qERYAsb5flST/a/nevd8/ZMtpMi1MbhEvdzTHrlDGWKtsc4hQ==
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fMkJYWI/wqtpQP/XiBhObjpDipgoOhKIZtj1mmYC2hw=;
+	b=UAY6Ha1mUUmcyqRhqE3D7ObqA5mDoOfj/hL+8EDpVyBPWWfG1uswdcaU0zNmBhnV+0QR
+	 /LwVoHJRZ3DO55O5pP0wfQu81/lVnbXFy2qCIa9A75QmidNtLgDmKq4np2GpknchhgkIi
+	 QpsGEeQeL2Wd5f+d4sibKWvlb6ncp4My3y2sD5dkX/ZoApxCSDxQsV92O4y5yWjUgijc1
+	 E/ceWBOqfh9XDH+n/jU4Zsqx0fLaiujFaVnunUWeoOhuoclfnzKrNxfQZTBELSP2EfVus
+	 Gg1dEw/MuccABzA+897EQI2WiJwN/oIayajJHYkmvFQtkhawllKSsma401RK6o7IN+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0eVniy6i;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="M/Y3QeWU";
+	arc=none smtp.remote-ip=91.218.175.65
+Received: from mta0.migadu.com (out-65.mta0.migadu.com [91.218.175.65])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A36F606A325
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B68606A32D
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26B68606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0eVniy6i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 482C11F000C1;
-	Wed,  2 Dec 2026 14:25:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221554;
-	bh=U3N4Oziw0is/sms5QYJ8MY/4vzeh13nBy2kNQqaXXAY=;
-	h=Subject:To:Cc:From:Date;
-	b=0eVniy6iFC65ApYoCvkoGGRvVdq3uBZo3RXdndBM3JjCEZHLFYc6BMXuZBRnY/ELU
-	 ZKJzjz3SNu9acH4wBwkOTX5867EGTvhIiqTyU/S0hzku2TmNx/88/XT5oGRsjsoQ7D
-	 1b7gPfbX8x2ys9XO3clJO2EVLc5TRneTcbdWzi44=
-Subject: FAILED: patch "[PATCH] smb: client: fail SMB2 responses with a bad signature" failed to apply to 6.6-stable tree
-To: stevewong@hust.edu.cn,daniel.birtwhistle@gehealthcare.com,kaixuan.li@ntu.edu.sg,pc@manguebit.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:55:33 +0100
-Message-ID: <2026120233-yearning-glare-104e@gregkh>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M/Y3QeWU
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=2S6Y7RWoz8RSdQ4diYnHuQodgCKx7+pHR8YjCIEb0S4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796221553; v=1; x=1796826353;
+ b=M/Y3QeWUrSlMsuvqhcxQTfVkF2TpdmKOtbXtb62iaVgxvVB51pGdgxunc8VU+hR1TvVkZ5Kf
+ qjsrTDBDLy3YLxNhvIh5UGLNmUdeDfpFSIxaAkWN9pzZ47UkMmcu69yXOZfElxSVFxzDec3cLlB
+ 5Dur9gxXO/T748iiI1aV9JU8=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 34be4ec6d8f8db3a;
+	Wed, 02 Dec 2026 14:25:44 +0000
+X-Mizu-Trace-ID: 34be4ec6d8f8db3a
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	willy@infradead.org,
+	jack@suse.cz,
+	david@kernel.org,
+	axboe@kernel.dk,
+	Christoph Hellwig <hch@lst.de>,
+	hannes@cmpxchg.org,
+	jlayton@kernel.org,
+	brauner@kernel.org,
+	tz2294@columbia.edu,
+	ritesh.list@gmail.com,
+	chentaotao@didiglobal.com,
+	ziy@nvidia.com,
+	bigeasy@linutronix.de,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	rppt@kernel.org,
+	mhocko@suse.com,
+	apopple@nvidia.com,
+	byungchul@sk.com,
+	gourry@gourry.net,
+	joshua.hahnjy@gmail.com,
+	matthew.brost@intel.com,
+	ying.huang@linux.alibaba.com,
+	clrkwllms@kernel.org,
+	rostedt@goodmis.org,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-rt-devel@lists.linux.dev,
+	kas@kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com
+Cc: Usama Arif <usama.arif@linux.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH 3/4] mm/filemap: don't drop dropbehind folios with interrupts disabled
+Date: Wed,  2 Dec 2026 06:24:38 -0800
+Message-ID: <20261202142513.2951661-4-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261202142513.2951661-1-usama.arif@linux.dev>
+References: <20261202142513.2951661-1-usama.arif@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,117 +98,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
+Forced-threaded interrupt handlers pass the in_task() check in
+folio_end_dropbehind() but run with interrupts disabled on !PREEMPT_RT,
+and invalidating the folio turns them back on. ext4 RWF_DONTCACHE
+overwrites hit this with threadirqs until commit 7d7c9c83c822 ("ext4:
+complete dropbehind writeback in task context"), and folios marked
+dropbehind after their writeback was submitted still can.
 
-The patch below does not apply to the 6.6-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Skip the drop when interrupts are disabled. The folio stays cached, as
+it does when the completion runs in hardirq context.
 
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
-git checkout FETCH_HEAD
-git cherry-pick -x 2a5bd7a2bbb787483cd69ecf099e2b591e3633b2
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120233-yearning-glare-104e@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 2a5bd7a2bbb787483cd69ecf099e2b591e3633b2 Mon Sep 17 00:00:00 2001
-From: Suyuan Wang <stevewong@hust.edu.cn>
-Date: Mon, 16 Nov 2026 04:06:23 +0000
-Subject: [PATCH] smb: client: fail SMB2 responses with a bad signature
-
-smb2_check_receive() checks the response signature when signing is on,
-but a failed check is only logged:
-
-    rc = smb2_verify_signature(&rqst, server);
-    if (rc)
-            cifs_server_dbg(VFS, "SMB signature verification returned ...",
-                            rc);
-    ...
-    return map_smb2_to_linux_error(mid->resp_buf, log_error);
-
-The status from the response is returned as usual, and the caller goes
-on to use a response whose signature is wrong. This is the path for
-synchronous and compound requests and for smb2_writev_callback(). On a
-signed but unencrypted connection, anyone who can modify the traffic
-can change e.g. a directory listing or file attributes, and the client
-accepts it.
-
-Return the verification error instead. That alone is not enough for
-compound_send_recv(), which still hands the response buffer to the
-caller after check_receive() fails. smb2_compound_op() then maps the
-status from that buffer again and copies the payload out, and other
-callers look at the buffer on error too, e.g. smb2_open_file() parses
-a symlink target out of a STATUS_STOPPED_ON_SYMLINK response. So also
-mark the mid MID_RESPONSE_MALFORMED, and have compound_send_recv() handle
-it like a mid in a bad state: mark the earlier mids cancelled, so that a
-CREATE which did succeed gets its handle closed, and don't pass any
-response on.
-
-Unlike the SMB1 fix in commit dc96f01d54cc ("smb: client: terminate
-session upon failed client required signing"), don't reconnect: this
-runs in the thread that sent the request, and only cifsd should call
-cifs_reconnect(). And fail the request whichever side required signing,
-since a response with a bad signature can't be trusted either way.
-
-Found with a static analysis tool and checked by hand.
-
-Reported-by: Daniel Birtwhistle <daniel.birtwhistle@gehealthcare.com>
-Closes: https://lore.kernel.org/linux-cifs/SN4PR22MB28883DAF57E0B4D4BFB1C22AEEC42@SN4PR22MB2888.namprd22.prod.outlook.com/
-Fixes: 3c1bf7e48e9e ("CIFS: Enable signing in SMB2")
+Fixes: ae21c0c0ac56 ("ext4: support uncached buffered I/O")
 Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
+---
+ mm/filemap.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/fs/smb/client/smb2transport.c b/fs/smb/client/smb2transport.c
-index 080864b24a0c..c63d66b01bda 100644
---- a/fs/smb/client/smb2transport.c
-+++ b/fs/smb/client/smb2transport.c
-@@ -711,9 +711,12 @@ smb2_check_receive(struct mid_q_entry *mid, struct TCP_Server_Info *server,
- 		int rc;
- 
- 		rc = smb2_verify_signature(&rqst, server);
--		if (rc)
-+		if (rc) {
- 			cifs_server_dbg(VFS, "SMB signature verification returned error = %d\n",
--				 rc);
-+					rc);
-+			mid->mid_state = MID_RESPONSE_MALFORMED;
-+			return rc;
-+		}
+diff --git a/mm/filemap.c b/mm/filemap.c
+index a49cca600f8c3e..6674c4ef8fe036 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -1663,9 +1663,10 @@ void folio_end_dropbehind(struct folio *folio)
+ 	 * but can happen if normal writeback just happens to find dirty folios
+ 	 * that were created as part of uncached writeback, and that writeback
+ 	 * would otherwise not need non-IRQ handling. Just skip the
+-	 * invalidation in that case.
++	 * invalidation in that case, and also when interrupts are disabled,
++	 * as they are in forced-threaded interrupt handlers.
+ 	 */
+-	if (in_task() && folio_trylock(folio)) {
++	if (in_task() && !irqs_disabled() && folio_trylock(folio)) {
+ 		filemap_end_dropbehind(folio);
+ 		folio_unlock(folio);
  	}
- 
- 	return map_smb2_to_linux_error(mid->resp_buf, log_error);
-diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index c51f99d7be4b..375b821ab3ea 100644
---- a/fs/smb/client/transport.c
-+++ b/fs/smb/client/transport.c
-@@ -1124,6 +1124,11 @@ compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
- 
- 		rc = server->ops->check_receive(mid[i], server,
- 						flags & CIFS_LOG_ERROR);
-+		if (mid[i]->mid_state != MID_RESPONSE_READY) {
-+			cifs_mark_compound_mids_cancelled(mid, i);
-+			num_processed = 0;
-+			goto out;
-+		}
- 		num_processed = i + 1;
- 	}
- 
+-- 
+2.53.1-Meta
 
