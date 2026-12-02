@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221284;
-	b=CA0pX9u/7BLPs48VBYST6M5NpvYt8O4f/U/HFY8S7Ih30aq12skccDFtFmDBDd75PoNC
-	 guRFisp5EgCLSyobvO7WH1iDR3AKpju8pV4ueVRJglO3ISNhXHmZr7weFwkwZZplUTot6
-	 QfVhbu/Y9cs3oAGI32V0ykFltARrqYg8H9JXZ9pqgE1fSM8JPvPXsYXp40MZ1WPtMhoso
-	 DuMd87nQ4vkjoxAZqCcqqOtP36xz8IdkLJQBbcxnS1g9jS0i20mzeKtLWL66jpeWSGkwX
-	 1nlmdkZQTGiOWlfrOcsihuGFdxBeC5I/J3f9QpRjZzr9tcu9BJALZOzB4oQ5VJADFyg==
+	t=1796221287;
+	b=YYsn0i8QGJgIfRMtT+EIpxul1i8B6u7edtRxbiY28/Cy0om6acoTtwEcCWkno3kYpQZ+
+	 ABN9/lsAdOf2WLN6fjgX9tsOC20azZ8fs1qsvIBx7ocP4D0+YGx4aTMEi2KccChMtD/wb
+	 vc3ivWTsIkC+BmnoWF1I9NMNxGgZjIA8tDfKx6oGRgfxaHm/bl9pqO8wAbot2vL4rkuwI
+	 KWSOZ/ceGB3Qf4VKQe3aymmfHo/kV3uz9Guc2OpNXwrDxEKy2K5BSpjMriYj4O42iMoU8
+	 8ulEk0NqRv0mwNHpRJUGlcudTVBlCerxhXHKcWtHPpBBIK9VHLckPNlq8yQGmeMmeXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221287;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=eONiJAWfk1H3djbaVY3bG0lpxFjTSYFkFsb7FbEByms=;
-	b=OzqqBO3WlDxxoDESMCXefarvLBoaUcTJ3K7P1JiBIcY03v9uiUoWGrOuKX8TbVJxOler
-	 vOL3eVirI9mpDg6siOMLdBmg8SUK5vZpZqN7Qw09Ke7Av3HFMFgbaGEcFvm8nn9iApA8b
-	 e2rcJ01BaiKhY/mGG0Jq7iybnRlq1hqj2H0MZqZlb8Rz61M9ZewQISWWStrsXErrBF91N
-	 SZPge3GUznqDvJDrfLg1xH89Nxb1uVNjs6B77hyywE6TC6+La7nxYDZhUacbvUfhK3iu7
-	 bawpa2n7rtugRuTE6NQXimb1Iwn1eeOnG9t95XEgrk5ks4Ve31skVB4Ns51EPPFyQJA==
+	bh=x7Y+oVUDhh5wqdF3rO97nw5tI0eRKQ7nWUmA073AmLk=;
+	b=yt0alxIDvAzJ3mP5HmtGWFo4beRuZR4UvBbctVhtCOtAlUC6Di9HLnOiIaSfK5/lKBDN
+	 qn9M30v0Bt/u3S00QDIUyWlR07/RsUg6rrVMv6Krb+41dq9twa7j1egV0I1r8qkpxiFPl
+	 wBrfOeylhBo8q7rGc2dvEqFSIjFG6OkoNXr5atfvrlzPsc0o/+IHfl1lqXyXG5kb1wf9R
+	 YNzmsUStVIp8/8+cZNN4dgP+0bN0jZhUBMNMKJPwVltS80i1s/TpuZyDozdWzKT7ulKr+
+	 suPCjW/IRODmm+CakjSRimo7kDOl1fgDsCsWcwgKTcDw0tOMPrYbFewh1yqZXFvYr2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wK8j3gCY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=abxtY2VC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3671606A33A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4A2606A32D
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wK8j3gCY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 128431F00896;
-	Wed,  2 Dec 2026 14:21:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=abxtY2VC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C21F21F00896;
+	Wed,  2 Dec 2026 14:21:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221284;
-	bh=eONiJAWfk1H3djbaVY3bG0lpxFjTSYFkFsb7FbEByms=;
+	s=korg; t=1796221287;
+	bh=x7Y+oVUDhh5wqdF3rO97nw5tI0eRKQ7nWUmA073AmLk=;
 	h=Subject:To:Cc:From:Date;
-	b=wK8j3gCYUWnWz6Vx7r+vVkwWrEUUfMUZa/8X98uqxbKgnxiuGgS/5/jgnOUlnUBNr
-	 zivsHDZ3qX9l6NKl6PcE6hMSi90A8OkRrNhAPdjLzruNIEWj2QPfGzcQdZk60vzEQm
-	 qzKIR51idszmaTEtxApEskLjtq/7SIdWTHz5Umhg=
-Subject: FAILED: patch "[PATCH] mm/gup: limit pagecache folio refcount when grabbing" failed to apply to 6.18-stable tree
+	b=abxtY2VCH1f0+vtVEFgJeh48sk05IAnhov2OiBAVOIHgLQwU5ljalI7tx+/4yqN2b
+	 qkFYMiR5lCVa8QNO4qS5xZYFQnp/oik2GCBIYeYuZgMg8CKb/DWZHHtBJGcxN/dfvk
+	 xfjhq1in9EsLhegpG2ry00CBiiaKtpe2E7SvjDNw=
+Subject: FAILED: patch "[PATCH] mm/gup: limit pagecache folio refcount when grabbing" failed to apply to 6.6-stable tree
 To: david@kernel.org,azpijr@gmail.com,pfalcato@suse.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:37:41 +0100
-Message-ID: <2026120241-unbend-ignore-b00d@gregkh>
+Date: Wed, 02 Dec 2026 14:37:42 +0100
+Message-ID: <2026120242-glare-undercut-5607@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 2d9bcd380585abc436f055fbb618b34f98882004
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120241-unbend-ignore-b00d@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120242-glare-undercut-5607@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
