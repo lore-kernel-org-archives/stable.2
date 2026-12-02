@@ -1,61 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.120.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224084;
-	b=L5iF+owovY1DITEKwhNtrY9CeOSkIHENlqRMYgELLtrI2RPMhjUEIklKyEm0i3PBOtSk
-	 hnty2CgBipOEq36mQxnmK2hN6Fv1fgkW6ve9JFZ40X/ZMZSA8rkLcSf/YI8UdEB3H36um
-	 UNbOCumdac18TQhXpLjNENz49jfS9PWX3Y0jmS5KmIlNwIrNZrarcemwjgoOpocNNno16
-	 vDiWlH3raGhoBFf43tM3Mkw/hpIL6rd0x6FXYNtLSOf4F+mKJUlKOm+8mLXP7ZVABZyr5
-	 VGCz010udPjPoqKuUYPoltIzWTT3xvbP1Ujg38fpeesyUqGC4eb84hYZJ6U1BDTCYtg==
+	t=1796224100;
+	b=SaClURhh3oP7pEHjACoZyQXqaItz8lg86HYRctpmkj3MTkQGNU/9shUizvKgUFOwHrbq
+	 /Uos0sNJ7M5FmgM5CNRQo9T2oq//osNNGYxfJOaQLriI+W88jnCDfAAoiQegl8iGNsukF
+	 7gsns23YCaDs4Rfp0v8xIbxUNdFl8oWxuiFnU5+TMHYxek9TnuQ4uYC642KhSLhh8K7BS
+	 CDFDxg5CzgGEvF32CVtuV0Awu72S3nxO05Szn9XvAlaHpSh1dj/lXZoh5KF1uQc2DuHOJ
+	 /PbLxYF4qrFGce3ni3eIOcQ6tTdo4pT6cs/oaaMCH93cIWxoiBekNzULtLkCVqlnCbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224084;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-Id:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Spam_score:X-Spam_bar;
-	bh=zXBs6YDtC1ttfoDZAANIBsSo2n1+VjX89slZRMmDjAU=;
-	b=GpPKYS8S33a8SFKV2szZRVQ2dqfpNdft0c5dCWCqD9A37qmm6n812rP6UBzwT+iWaGBC
-	 vRhcA9BAassYXqYAnAmDJKMF2VtTWjl6uyfDuOp/rpIGMT+u7xtkniIiggyXEjKYqyult
-	 r4vU2XA57x3GAnYH07MAIz7urCLu4gkbt0DjX/o1qLKpGnrH9e9DpQMI0ipMH0eAWB8zC
-	 12IfXviCcwACcHtzrT+vPYLB0TE3u7NITnwCu7WNx7wDe6VqXghFeoELa2vE3xJQbMw0x
-	 n7DWgdjzaP5MLZNBcZOm7CSEJr2eCCFHC0dRWie7bYfHbVrMhRR9Ofx2FgkusQMO9WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224100;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=A7zoj6v8rwekYOak1HnTStSxquS/9tKrJExgSTdDbHU=;
+	b=N6goRgkYb8OtSUz17b8z7rnSaH1LEG4jTMRRr3Uz5x8oCAJChqDEtEfBnb92BwFo16dX
+	 8+kWg8fGqroTuKo0Mo6fhfsTDZTMXUeT8fvzutC0r1lr4TkzhelckDfQjCVxK8mRavEMM
+	 aOJBFtBfJ9N9DjP17CmQVIc9rtyxrwOXNBOYCmX21RP1ReSYjkqMh9PmtJcsi8BqXsRhD
+	 HE4D2zbFQN9CdWb0tP59GduOkf1khXWiJEph4aaLQnJZboc+wmzD79fTWrQ4wSAsOQy2l
+	 UwoHzdXqcenXu3r7ftr+xj/brJzJOgxDfxffdrifGUCpxHCSLPyaF126E6WRFMEd5iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hugovil.com;
-	spf=pass smtp.mailfrom=hugovil.com;
-	dkim=pass header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=fz1EvlBd;
-	arc=none smtp.remote-ip=162.243.120.170
-Received: from mail.hugovil.com (mail.hugovil.com [162.243.120.170])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGDPOlGz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE24A606A31A;
-	Wed,  2 Dec 2026 15:08:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE24A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hugovil.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hugovil.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8846E606A31A;
+	Wed,  2 Dec 2026 15:08:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=fz1EvlBd
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hugovil.com
-	; s=default; h=Content-Transfer-Encoding:Mime-Version:Message-Id:Subject:Cc:
-	To:From:Date:subject:date:message-id:reply-to;
-	bh=zXBs6YDtC1ttfoDZAANIBsSo2n1+VjX89slZRMmDjAU=; b=fz1EvlBdecxi0dJU4WELKXOggl
-	DPSH4uV8o2xwNZZ7CN3Nw/qx18YQAboEZaAaYxaflgBwjjXAPRcpvFHqKdv5t9OvlDoS6lhQypsaz
-	zVo9kMVQ2JlIPn770Wf/8kSKdGNpymVgPvTS3uG0HOeJLc9+64ZOTs69sYMkgzqJxPbc=;
-Received: from modemcable168.174-80-70.mc.videotron.ca ([70.80.174.168] helo=chambers)
-	by mail.hugovil.com with esmtpa (Exim 4.98.2)
-	(envelope-from <hugo@hugovil.com>)
-	id 1xYlw9-000000003G3-36DG;
-	Wed, 02 Dec 2026 10:08:02 -0500
-Date: Wed, 2 Dec 2026 10:07:59 -0500
-From: Hugo Villeneuve <hugo@hugovil.com>
-To: Akshat Rawat <akshatrawat095@gmail.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, Elena Popa
- <elena.popa@nxp.com>, linux-rtc@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] rtc: pcf2127: fix regmap_config corruption across
- probes
-Message-Id: <20261202100759.2f329920e2a76ed312baad7e@hugovil.com>
-In-Reply-To: <20261125151108.423-1-akshatrawat095@gmail.com>
-References: <20261125151108.423-1-akshatrawat095@gmail.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OGDPOlGz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7637A1F000C1;
+	Wed,  2 Dec 2026 15:08:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796224099;
+	bh=A7zoj6v8rwekYOak1HnTStSxquS/9tKrJExgSTdDbHU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=OGDPOlGzJCo0kZdgq3cte1OKZvkDJ3pZVEHPc2rIovIUIIsHDIx3L5JwIHUhVqoxf
+	 Jtt+oec/+k6fuRYzpG1fFXncOg3FHHLpmOhBpRxF/ZfE/UcmDEA1QluHHQCjklYVBz
+	 dNMVR2fN1oF0YdaCn/lhYDOxkOlns/C8V8Zhv3UWEbWfgBb4eHHYqnfoIbfZp5c8rL
+	 +e3SG41wDn8YHWz+ul8eYdWTKfEXyWJDxPHt5mBm39Sf/fDr8GXJxxc2GiflQSCU65
+	 WoxcTmcac8wJZCD0AvYvMOIbux7NGuRXm0AcRDilnsCmZd6suT3YjdKn0m0vATHQWY
+	 UOmzy6xVevK+w==
+Message-ID: <3f646827-97e8-4b18-93cb-901c57158560@kernel.org>
+Date: Wed, 2 Dec 2026 16:08:05 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,80 +50,112 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/4] mm/migrate: preserve PG_dropbehind across folio
+ migration
+To: Usama Arif <usama.arif@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>, willy@infradead.org,
+ jack@suse.cz, axboe@kernel.dk, Christoph Hellwig <hch@lst.de>,
+ hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org,
+ tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com,
+ ziy@nvidia.com, bigeasy@linutronix.de, liam@infradead.org,
+ vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com,
+ byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com,
+ matthew.brost@intel.com, ying.huang@linux.alibaba.com, clrkwllms@kernel.org,
+ rostedt@goodmis.org, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com
+Cc: stable@vger.kernel.org
+References: <20261202142513.2951661-1-usama.arif@linux.dev>
+ <20261202142513.2951661-2-usama.arif@linux.dev>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261202142513.2951661-2-usama.arif@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Spam_score: -2.0
-X-Spam_bar: --
 
-On Wed, 25 Nov 2026 15:11:08 +0000
-Akshat Rawat <akshatrawat095@gmail.com> wrote:
-
-> Both pcf2127_i2c_probe() and pcf2127_spi_probe() declare config as a
-> static struct regmap_config and update it in place based on the chip
-> variant.
+On 12/2/26 15:24, Usama Arif wrote:
+> Migration moves PG_dirty to the new folio but not PG_dropbehind, so a
+> migrated dirty dropbehind folio is cleaned without decrementing
+> WB_DONTCACHE_DIRTY. The counter leaks, and every later RWF_DONTCACHE
+> kick asks the flusher for that many more pages. Copy the flag along with
+> PG_dirty, before the new folio becomes visible.
 > 
-> In pcf2127_spi_probe(), if a PCF2131 probes first, read_flag_mask and
-> write_flag_mask are overwritten to 0 and never restored. Any PCF2127 or
-> PCF2129 probed later reuses those zeroed masks instead of 0xa0/0x20,
-> breaking SPI register access. Modifying static max_register and flag
-> masks also races if multiple instances probe concurrently.
+> With RWF_DONTCACHE writes and compaction running for five minutes, 1313
+> to 1709 pages leaked, all of them migrated.
 > 
-> Remove the static qualifier from config in both probe functions so each
-> device gets its own initialized copy on the stack.
-> 
-> Fixes: fd28ceb4603f ("rtc: pcf2127: add variant-specific configuration structure")
-> Fixes: fa78e9b606a4 ("rtc: pcf2127: fix SPI command byte for PCF2131")
+> Fixes: 88d6f128d06d ("mm: track DONTCACHE dirty pages per bdi_writeback")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Akshat Rawat <akshatrawat095@gmail.com>
-
-Reviewed-by: Hugo Villeneuve <hugo@hugovil.com>
-
-
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
 > ---
-> Changes in v2:
-> - Reword commit title to state the bug fixed rather than the implementation
-> - Simplify to dropping static from config in pcf2127_i2c_probe() and
->   pcf2127_spi_probe(), as suggested by Hugo Villeneuve (note: checkpatch.pl
->   warns that struct regmap_config should normally be const)
+>  mm/migrate.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index 96b66a272379f9..81a8e46778610f 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+> @@ -663,6 +663,9 @@ static int __folio_migrate_mapping(struct address_space *mapping,
+>  		folio_clear_dirty(folio);
+>  		folio_set_dirty(newfolio);
+>  	}
+> +	/* WB_DONTCACHE_DIRTY counts pages that are both dirty and dropbehind */
+> +	if (folio_test_dropbehind(folio))
+> +		folio_set_dropbehind(newfolio);
 
-Not a problem since regmap copies the struct.
+I think I assigned Jan a Sashiko report about this yesterday :)
 
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
-> 
-> Compile-tested (x86_64 gcc 15.2.0, W=1, CONFIG_WERROR=y) with
-> I2C+SPI, I2C-only, and SPI-only configs; not tested on hardware.
-> 
->  drivers/rtc/rtc-pcf2127.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/rtc/rtc-pcf2127.c b/drivers/rtc/rtc-pcf2127.c
-> index 27c5fb9b2aaa..d9ac2dbb4023 100644
-> --- a/drivers/rtc/rtc-pcf2127.c
-> +++ b/drivers/rtc/rtc-pcf2127.c
-> @@ -1455,7 +1455,7 @@ MODULE_DEVICE_TABLE(i2c, pcf2127_i2c_id);
->  static int pcf2127_i2c_probe(struct i2c_client *client)
->  {
->  	struct regmap *regmap;
-> -	static struct regmap_config config = {
-> +	struct regmap_config config = {
->  		.reg_bits = 8,
->  		.val_bits = 8,
->  	};
-> @@ -1520,7 +1520,7 @@ static const struct spi_device_id pcf2127_spi_id[];
->  
->  static int pcf2127_spi_probe(struct spi_device *spi)
->  {
-> -	static struct regmap_config config = {
-> +	struct regmap_config config = {
->  		.reg_bits = 8,
->  		.val_bits = 8,
->  		.read_flag_mask = 0xa0,
-> -- 
-> 2.56.1.windows.1
-> 
-> 
-
+I assume I can pick this independent of the other ones (this through my tree,
+the other stuff through Andrews tree)?
 
 -- 
-Hugo Villeneuve
+Cheers,
+
+David
