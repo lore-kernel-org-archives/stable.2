@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224175;
-	b=uMARLtbfG12+53BEyGPpQXeaKuRQuHyUvfvwNBzDrtph5phZaCD9ZM/L9U0ZsJ0Cm5/x
-	 DH9QBP2aDMaIFjGMdUkgG7phdJIcPik7FVdMZrIiJIqGdRES38+/SONSpkTJf8Fah3wGt
-	 om4gkLFV/JjEBzrXbG+rxawrRzrQx6Lpd4J4e1ckmf0CpynIRDMQZue/po8HL75Uyn9vE
-	 by5FNE+HCwfni3NpXXeBdc7+Roc2gbHCwxpu8GWupjYaNaSVyilD2FdLKNlSTr/AIcu0b
-	 EqUhZcJW0xth5rWRYtaBMyxGCijhyPi9Nnxvj3DF0Lm4oD5kfF5oxiZGPnG0/pOyJfg==
+	t=1796224188;
+	b=tYawdJrO10sR+6H9Flnpk6AV0K31I9T/NVJpVg9b3JUngWLJg6wG0o/cwAX+O2RpPhm1
+	 bEiEZdMIejLJ1iMS2sIUzOtKulsNYmsqEUCgODjiif4kLV7mRkM4gayt3N69P4PzeV8lL
+	 YfjgwID+9122Ra5iZmMqUAkXgO3qNJ7G529oOovMgRaMc2ca25bWc5EyzlfW/FrnRf2nE
+	 b0GYQ/DF4fhXPyo995k0/sD5/5nlKOsF5gaKaJesSQnmyOvRZ+O2sHVY6Vm43xxt/EEnQ
+	 ZzLnBV1ViVBsDrjLFqEX9o0RCRPskPeZB9spTyc4/wc5x098lryRKqL1QutM4fWRaAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224188;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=K28KlBMa9i5lS9tMpnrNsVB548dcDpSfh+g1r9MyvvI=;
-	b=xvQFO8g2yvAjQhWDwZccil2uW3R6Z7CCEpYzCx8wGjRaozhOKbh50b3X82u7QHwpu+KN
-	 hToYj4No8kaWGvblA8YcAM77a1BnQqSmIenFtn/Y6HBjsxoTDpOD647JXORQMhgpDB9Ir
-	 /hVgMYd4sc6K6l0jdt+/7SESYgp9/oBGCTIV9xO+Nfq/2Easw4cOSnXpYzdpOe3Rdj7//
-	 FjW1RqephoFevu4VJ8O2xBU9YcwCf4O/n0ky+vBMNsVvHaeKAEkQVsMzAUaTCR+cDaLfF
-	 6MeoS0X8QglUR24Lt3VwxR1cT9p1sxdALFjxp213+wnY/h0iuEZjudFHKoPk7M1KyJg==
+	bh=spXOf1kJDtgClXNoQlNEaof3tBmAEN5ZsIgLIeOrAGI=;
+	b=l/7fqZIKf/Sd/wo2Y3XkhmdQbWCjxIaeclKU5NfbIZ5GUAwRFF/2bqzFxooMQ9diXLoG
+	 hO+Pscl+kBZUGd8M2b8We90Fap+VJ9JGtsyTubrxF8sjHG//9svRdB3sSx7ONisIGiLDa
+	 +bVFFx/VQNx+md60PwQ3awei+BeCdJFQxx73VrrbvBf830FZklPs1uAdualTHsuqynbZo
+	 MKfQWHrJ7Cv++cwwo2ymDixLR+jKlctNj584AQRJHgJbg8qE9wzUcqH4A1dabEhwCNX8q
+	 QOM/foscDHwr10fxpd2pVuCAa9rynib8gNcwpZI3Y+V/1Y5FtZ3l4IMssP093I7941A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=B2qmLL+e;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Qfu79lpa;
 	arc=none smtp.remote-ip=185.246.85.4
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E391606A329
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:09:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E391606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C793606A32C
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:09:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C793606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=B2qmLL+e
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Qfu79lpa
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id BE42C4E4184A;
-	Wed,  2 Dec 2026 15:09:33 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id F1CE24E41835;
+	Wed,  2 Dec 2026 15:09:45 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8B2C56075F;
-	Wed,  2 Dec 2026 15:09:33 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 253A811EA1BE8;
-	Wed, 02 Dec 2026 16:09:25 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C3E2D6075F;
+	Wed,  2 Dec 2026 15:09:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 42DA811EA1BEC;
+	Wed, 02 Dec 2026 16:09:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796224170; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796224182; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=K28KlBMa9i5lS9tMpnrNsVB548dcDpSfh+g1r9MyvvI=;
-	b=B2qmLL+eu0TZBfAR5UsS+g6aZ/bQ48laqxJD2g8uJFcnk+WzCz0Em9TRAXZFWnfr7fRCe8
-	0GpjOzEryH3rOq8/dhaYGs7AE7ghJfVEjQgwsTJP6s/E1OHuLeAmNQn34OTj2LHSYpVC3r
-	OeYAcKPRi+FFCd1WETqDjvKtLsbEkTiBgsJLbJkwY9mR8zT7h6071DCPa3F+aVfG6nZB/G
-	i4B3OBynDtEXCwVIT4jR3uLwlEIHv/Zj900746AcAjiSPTmOI/iaVsLZwiNAjb+Wb7bXYa
-	VA455nvUCuIa2uoe/PXDs6joApZ58C+TcK4GhWeET6OnaWl7v57vY91H+TPjiQ==
+	bh=spXOf1kJDtgClXNoQlNEaof3tBmAEN5ZsIgLIeOrAGI=;
+	b=Qfu79lpaU/rmzhXYhzSX7Fhffrmf8HElKVV/t9r/k2nbprKjPeQFIYiu7yZKdIDNVoM/V5
+	sN5f8/mRdMrk5XsFQ4wIC+Mk+x838ihJhanWfjOmvu/5XUvQw5CKNFAB7hzA7c31KClko0
+	Z2/WVGKQTmA6mOpqrFOSSRwQhygg/cI0B0lC/9Mflf0tPFnbjpxqN6frjRDcWOCLPIQBQH
+	ueTnSvframhcD1pjcsaYcMztoi9bxyaxueQJw4DPcybajJHZoDZlTNraG5anUu7UUQ6F9h
+	RqrJekJ+Qyh8RfKAVAwg3XqlUUvOLfNJAoPLZM5Fyv5RGpCQbz0w2HOzDBm0UQ==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Wed, 02 Dec 2026 16:08:48 +0100
-Subject: [PATCH v2 03/22] dt-bindings: phy: cadence-torrent: make
- cdns,num-lanes optional again
+Date: Wed, 02 Dec 2026 16:08:50 +0100
+Subject: [PATCH v2 05/22] phy: cadence-torrent: make cdns,num-lanes
+ optional again
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-phy-cadence-torrent-ng-v2-3-0b493387347b@bootlin.com>
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-5-0b493387347b@bootlin.com>
 References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -103,24 +103,40 @@ Make the cdns,num-lanes property optional again by defaulting to 4 lanes
 when it is absent from the PHY node, restoring the behavior before it
 was made mandatory in a previous commit.
 
-Fixes: 074e99153594 ("dt-bindings: phy: cadence-torrent: Update Torrent PHY bindings for generic use")
+Fixes: d09945eacad0 ("phy: cadence-torrent: Check total lane count for all subnodes is within limit")
 Cc: stable@vger.kernel.org
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-index 9af39b33646a..827f76e5edba 100644
---- a/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-+++ b/Documentation/devicetree/bindings/phy/phy-cadence-torrent.yaml
-@@ -129,7 +129,6 @@ patternProperties:
-       - resets
-       - "#phy-cells"
-       - cdns,phy-type
--      - cdns,num-lanes
+diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
+index 1e178aa2ffd7..42d60102c0f8 100644
+--- a/drivers/phy/cadence/phy-cadence-torrent.c
++++ b/drivers/phy/cadence/phy-cadence-torrent.c
+@@ -27,6 +27,7 @@
+ #define REF_CLK_100MHZ		100000000
+ #define REF_CLK_156_25MHZ	156250000
  
-     additionalProperties: false
++#define DEFAULT_NUM_LANES	4
+ #define MAX_NUM_LANES		4
+ #define DEFAULT_MAX_BIT_RATE	8100 /* in Mbps */
+ 
+@@ -3033,13 +3034,8 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 			goto put_child;
+ 		}
+ 
+-		if (of_property_read_u32(child, "cdns,num-lanes",
+-					 &cdns_phy->phys[node].num_lanes)) {
+-			dev_err(dev, "%s: No \"cdns,num-lanes\"-property.\n",
+-				child->full_name);
+-			ret = -EINVAL;
+-			goto put_child;
+-		}
++		cdns_phy->phys[node].num_lanes = DEFAULT_NUM_LANES;
++		of_property_read_u32(child, "cdns,num-lanes", &cdns_phy->phys[node].num_lanes);
+ 
+ 		total_num_lanes += cdns_phy->phys[node].num_lanes;
  
 
 -- 
