@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204124;
-	b=W0gq2l4fO6wNiroHnMEzs6bjMLBImR1l7Z7iVer70iVdMPpnYSPG36h1QZpGRlAfddl6
-	 bDg239G878FWuK3TZjZ9I6jwreixrJXjoaGvBzas1mHLF+ngbjZ0StNlu2Dd9dcTsUUot
-	 sRslLsTZzTzU7yDT1cPnfdI57UjJJv1Fv3WR5xSjUXhtgA0sYZ4gQRB+PLRtNRXbJ4gai
-	 p+muPgPTP0JEmxbZChFMb3XZPYJF85Hi2IqvVeSGq/rn7o6LwiAckCSUbIj+JNegLAak3
-	 SZ46Ct696N3GgVDJ2GYfHDnOHrQN0XqUPPvR0/EcE+4XCSC3YrGlVBx41P7F4g556QA==
+	t=1796204130;
+	b=mbZjcMRuhuHAg/2i6sV0/duDgNvDxvmB6ElhGq31mveHYDBIwcU9Xn/dof8JNn9voW4Y
+	 rc+zNZnZQtzZ0MmkUIfkOXFV5lRdjb2GkhPxGswbsnYPbt8OfuGZ13DR09itYFoOoFQHu
+	 ft6AoGNwSwTfis0fXnEp39V6U/6W9573VCg67/J+uXIQg+D56ga2v5Wqvclph5Mfcb6iL
+	 xOHmfxCg93kAsQzUyD+G9s5M0QOaUyyjqfCK6sHUeXOWTzuQmulj1B+ebpd4fuWo6fBxh
+	 5sUW+APAf9qD7Shp2cPheG8PozGo24wghyR4HHlqF4Mh6ortJTKpGs1tWCjPdHcmpIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204130;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=OFKH3FBbgkk008Pzq2rGSG6qkKsFlg7X+eE30uy/ElY=;
-	b=ECzhJf2oUP1D4/pCWdYrlV7LxKQvfXoTC2ZWIGQHi/HNeBgXtX5s9l0R8FGnP7MGfJ7c
-	 l73v4MKvxswmxKTWe4leddbhf1Bi0r49pNKMMQpZz8MLXrH6X3NjcBENY9eswksPh8mGW
-	 Xj2+FCqazVLdfAu6qHY7vfl8ZmvyB8/1FKbt0XvkeIzpGZLehULMmM660ugVdVVKIfczU
-	 GEm8SvzQievj4N2U94AtQLnUtp4o5mzXi4DrFQYU9uJyHOtcMos4BtDc8JTtqnqYPXPOn
-	 KtdXSzw1Opl29tI59DqvVhWP6OiyKxdOCVVZ9pEd9O9f5yEdIqXaaSv5Ssc7x9h7YNA==
+	bh=dUR46Ii1YTkqRoAr+HPzpQFUnVpOOGLVmGvcm1zRqto=;
+	b=uSy4riGOjt/HiR6oqi+4BoVmKsn9k3J4Ob0fcdP2Y2YI/v3JzcMcewJPct0DKvdyVOYS
+	 1zOARbYDdH1rs8K9r28NJOzEOIN6Hla4/NK4KO5+KNpB4hinYxIoryQxH+MlXBfs1V2q/
+	 obpnOeT//+UrL5ON7l1CfE7rcY5wkuhqzEgv5LerzEujMC03+XR783pc5avyliYn77pdO
+	 5oz72xZVHQk31L7vXACYDDizXTA7pB75rnP1qYTzGaB5f2Iix/Jyvbl8bXH9uckU5CD8b
+	 DMccMOurDmchW3WMTnAORhJjzHOZn9xUil8ObqIJ1ULlOgKwDoJ/P3acmcaR6DtW+IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UOvVX8L6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/snhsoJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 035EA606A338;
-	Wed,  2 Dec 2026 09:35:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 732D5606A31A;
+	Wed,  2 Dec 2026 09:35:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UOvVX8L6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3B751F00923;
-	Wed,  2 Dec 2026 09:35:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/snhsoJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643E31F0089C;
+	Wed,  2 Dec 2026 09:35:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204123;
-	bh=OFKH3FBbgkk008Pzq2rGSG6qkKsFlg7X+eE30uy/ElY=;
+	s=k20260515; t=1796204129;
+	bh=dUR46Ii1YTkqRoAr+HPzpQFUnVpOOGLVmGvcm1zRqto=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UOvVX8L6kkgumarEArQjDEhWQcBn6DbCQbun8lSDvIbAW42Tepe7dhXRDNOWE0mce
-	 iTQi/4XBMRq36j0eiH/7GZYTgp4wzpw+zW1yYmyQWsxpPOgAL2hIX0333gHwTvzikc
-	 hNDRZsruGpCxxy9+8VRBXY0z/JdrLcc7IthosweuneAct+TqVcDjrsKJYPdF7s3mm8
-	 kLPr98vJvBxyrxDG1xZma3/bFv0T8r7koNaZee+SIMWXWMOPlnqy2kmvfgYF1TmUt4
-	 U+e7jky2SOJfhKqPKwBZnMEEApwXsyBRs9xxPPUWejwxp7n+LKIeL2YsDXyY3zmci8
-	 go/KDI773XYgg==
+	b=W/snhsoJluyNy++x+uYsgFxhnvFos3LBJ5JtYhIrv6stb0giC4qcZmMz66BkC85Pb
+	 ZhhoM0lvGUPk6MqZ/4m0+lrG4wcuWk2jzbtxpDL58FECBFxdZG3zCHqrqIU9ld6AOb
+	 eMxk4EHX3i0IaGICaQ/cEZ+Eht5P12sVjLegj/tj1RHbVwRzXKy0I6nrB87h6QSDJF
+	 QXLkI5rv+OjIUNIdD466bs89BznqLTFaSwf+ns0n5/LIihhq99wfDLboOM/lJ4gBwz
+	 3diXj1GbqrbzsIG6KiON4bQb4mzqe/eBO+ObEOS0XvhVsaPeeEvlFBsKrB09H8Pi0B
+	 nHjgFbdRJIPbw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Patrice Chotard <patrice.chotard@foss.st.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
 	Krzysztof Kozlowski <krzk@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Christophe Kerello <christophe.kerello@foss.st.com>,
-	linux-kernel@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org
+	Aneesh V <aneesh@ti.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Grant Likely <grant.likely@secretlab.ca>,
+	Benoit Cousson <b-cousson@ti.com>,
+	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH 6/8] memory: stm32_omm: Shift and mask AMCR value in stm32_omm_set_amcr()
-Date: Wed,  2 Dec 2026 09:33:53 +0000
-Message-ID: <38de9a4431c4d997fc56cefda75ca8d6ae01c56c.1796203994.git.lee@kernel.org>
+Subject: [PATCH 7/8] memory: emif: Avoid __fls(0) and underflow in of_get_ddr_info()
+Date: Wed,  2 Dec 2026 09:33:54 +0000
+Message-ID: <144a9050516939f090b0e7e176b24e0e9ededaad.1796203994.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796203994.git.lee@kernel.org>
 References: <cover.1796203994.git.lee@kernel.org>
@@ -67,61 +66,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-stm32_omm_set_amcr() passes the unshifted amcr value to
-regmap_update_bits() and reads back the register without masking
-against syscon_args[1] before shifting right.  In addition, if
-syscon_args[1] is zero, ffs(syscon_args[1]) - 1 evaluates to -1 and
-causes an undefined shift.
+of_get_ddr_info() uses `x & (x - 1)` to test whether the "density" and
+"io-width" device tree properties are powers of two before calling
+__fls().  When either property is missing or zero, `0 & -1` evaluates
+to zero and __fls(0) is called, which has undefined behaviour.  Small
+power-of-two values (density < 64 or io-width < 4) also underflow when
+subtracting 5 or 1 from the bit index.
 
-Reject a zero AMCR mask, shift amcr by ffs(syscon_args[1]) - 1 when
-updating the register, and mask read_amcr with syscon_args[1] before
-shifting it right.
+Use is_power_of_2() and check the minimum valid values (64 Mb for
+density and 4 bits for io-width) before calling __fls().
 
-Fixes: 8181d061dcff ("memory: Add STM32 Octo Memory Manager driver")
-Closes: https://sashiko.dev/#/bug/linux-c5113484-83da-4bf2-9016-a95d3bd37a5b
+Fixes: e6b42eb6a66c ("memory: emif: add device tree support to emif driver")
+Closes: https://sashiko.dev/#/bug/linux-c8a6e639-7c1a-4114-99be-f6df07f04fb4
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/memory/stm32_omm.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/memory/emif.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/memory/stm32_omm.c b/drivers/memory/stm32_omm.c
-index c6f605531239..211ef9bc59b6 100644
---- a/drivers/memory/stm32_omm.c
-+++ b/drivers/memory/stm32_omm.c
-@@ -49,7 +49,7 @@ static int stm32_omm_set_amcr(struct device *dev, bool set)
- 	struct resource res, res1;
- 	unsigned int syscon_args[2];
- 	int ret = 0, idx;
--	unsigned int i, amcr, read_amcr;
-+	unsigned int i, amcr, read_amcr, shift;
+diff --git a/drivers/memory/emif.c b/drivers/memory/emif.c
+index 886c2ca0dc19..cb2c49028d6c 100644
+--- a/drivers/memory/emif.c
++++ b/drivers/memory/emif.c
+@@ -10,6 +10,7 @@
+ #include <linux/cleanup.h>
+ #include <linux/err.h>
+ #include <linux/kernel.h>
++#include <linux/log2.h>
+ #include <linux/reboot.h>
+ #include <linux/platform_data/emif_plat.h>
+ #include <linux/io.h>
+@@ -892,13 +893,13 @@ static void of_get_ddr_info(struct device_node *np_emif,
+ 	of_property_read_u32(np_ddr, "io-width", &io_width);
  
- 	for (i = 0; i < omm->nb_child; i++) {
- 		idx = of_property_match_string(dev->of_node,
-@@ -105,14 +105,21 @@ static int stm32_omm_set_amcr(struct device *dev, bool set)
- 		return dev_err_probe(dev, PTR_ERR(syscfg_regmap),
- 				     "Failed to get st,syscfg-amcr property\n");
+ 	/* Convert from density in Mb to the density encoding in jedc_ddr.h */
+-	if (density & (density - 1))
++	if (!is_power_of_2(density) || density < 64)
+ 		dev_info->density = 0;
+ 	else
+ 		dev_info->density = __fls(density) - 5;
  
-+	if (!syscon_args[1]) {
-+		dev_err(dev, "Invalid AMCR mask\n");
-+		return -EINVAL;
-+	}
-+
-+	shift = ffs(syscon_args[1]) - 1;
- 	amcr = mm_ospi2_size / SZ_64M;
- 
- 	if (set)
--		regmap_update_bits(syscfg_regmap, syscon_args[0], syscon_args[1], amcr);
-+		regmap_update_bits(syscfg_regmap, syscon_args[0], syscon_args[1],
-+				   amcr << shift);
- 
- 	/* read AMCR and check coherency with memory-map areas defined in DT */
- 	regmap_read(syscfg_regmap, syscon_args[0], &read_amcr);
--	read_amcr = read_amcr >> (ffs(syscon_args[1]) - 1);
-+	read_amcr = (read_amcr & syscon_args[1]) >> shift;
- 
- 	if (amcr != read_amcr) {
- 		dev_err(dev, "AMCR value not coherent with DT memory-map areas\n");
+ 	/* Convert from io_width in bits to io_width encoding in jedc_ddr.h */
+-	if (io_width & (io_width - 1))
++	if (!is_power_of_2(io_width) || io_width < 4)
+ 		dev_info->io_width = 0;
+ 	else
+ 		dev_info->io_width = __fls(io_width) - 1;
 -- 
 2.56.1.911.g883d8bcb20-goog
 
