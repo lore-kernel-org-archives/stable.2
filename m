@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219357;
-	b=uGW9Xvi+b37B40QaaFXOtVWp73OfkbPaeCFmkfh6GjrfriW6/iUasuDwDKmZbUXtN6Uv
-	 IUli5JMUxhAO7EvPhpTERPHkOwEWLUnUFAZbk95mARdZK1K101lgrU5bLohsx57wkicO5
-	 TPrrVnktYOt+FLGmovUwpizUXL+CGLc/j/du/TGjSDUr4ZfNeBcffjI1Dqcnw5ke8ETcx
-	 6oilxlrOK6170pv24yS1V5maHwv90uAFruOTg7dGQ+qUK+QW7JB2b+XXjP1Q9iZqwP5rt
-	 aw1tUhvvrfIJvkv0RwAnu/gDrzufsMPloe4W8mEF4X3M3/v5ipDGJUbIHgfxJoi0WFg==
+	t=1796219360;
+	b=G/sT/KgV3dNoekcnGZ2iqxXAsTbmvACxsYqcVuDvkXFW7sHftaol0QExA9r4FKC6i6Lz
+	 Ikxc1dpiJ7DK9NIp5eDVDsyQ3RWhyrwDibDqTEBK6Qr1acx2V3HWSLbaw9krfdxJosy81
+	 /oN1ud8rsLLsPzJsSjN5kV6HiFjb5QC5Qt4ZD2LfqmBlGuDS5nkF1i7xJeSEVyNc+8mo3
+	 KmnGIb68b4yJveDGI33hQC3BFOuBNlzbc9tvgYl67GwRLKQzARjDEwRY974wzyX6UmHfS
+	 TfoItd6cEL6xHz47Ix/3Ue9NzzBC2MwGmgLpLZYFvYLO4hWgRn6yuC+Z9l42R3h3MkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219360;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8XvYR42G700DMIPOD/KF4FdYoeMugRqDPQD9HpRxM64=;
-	b=YyeOjAX6kWrqCmG/+VorCZhCohUqk5/WjAsNBSFkYxrOkGd9PiyJaZpyiTTLKT6+JQ2D
-	 BD6CPiCBbrkCRaiSHI3xtv0uofvM0bCiLb6tH8trfWh05HcxTpplqV33HjzpO1j/CTDbR
-	 6rOe25gfgBh6VxcxHGwpV6dQ+QvcsbKH3fe6ByaUP8zxPbJ/YY+4KscH+fJ0mssF0F+XD
-	 h6ZCiG9RxLcOEWHjq+gBKVHe6vYSb4XEl+pgn3gH/Q4PeIYWR98jRk8jvu+QnIPRv5/pR
-	 2ciXLzGgnd0lia/mU9mRfb/J49J8pGrn+YxFoTkeLkQrI7hEmhvUxoN5XJCx76dC2Yw==
+	bh=GmM6r2eJFMUk/+sw7gETHBDi3zrTC7kGAHxBLph+fe4=;
+	b=t++KkqaLNIfEiDAsnl9jyJbaLnhm8HAaJQuVyhLo3yUy6RcKfUVYZES9e2sAvaVDjAfM
+	 KqFzZbLCn2v+zbhM1bvritoLtbOFGgocfKCzw+g2+SOzYjRbHrPzT8enRXnZ4ibmi5XDa
+	 tAoi9gj56cAYPlbxZeTl3eXC1sWfR2X3YpnmlkZQlHPIDZqSGwweV1g+35OiK8Q/sJHlw
+	 n+6+Ckeh1fj5gTRpHMCyfkGwu+3F1/ia7ktd63+OqGs+cayIvb1V8lKp2SSnrAMkmwSx4
+	 sHB2qT3BpwpDqpiqLqRGBdCzycXXmxS2u1KC658EWuwWNbWdY2souo/bFDn7vY541FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=boioFCF4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwCBw23E;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD556606A32E;
-	Wed,  2 Dec 2026 13:49:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD66606A327;
+	Wed,  2 Dec 2026 13:49:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=boioFCF4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 355331F00932;
-	Wed,  2 Dec 2026 13:49:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iwCBw23E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60C261F00893;
+	Wed,  2 Dec 2026 13:49:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219357;
-	bh=8XvYR42G700DMIPOD/KF4FdYoeMugRqDPQD9HpRxM64=;
+	s=k20260515; t=1796219359;
+	bh=GmM6r2eJFMUk/+sw7gETHBDi3zrTC7kGAHxBLph+fe4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=boioFCF4w/JL89OcyGMZXAgoGSTmJP8rslc+cTqfo68BxnzhdTDi1y0bXp2zx+xPh
-	 LDZIuDSCpr9QCfiZpONmMG9WGtb+ZAbEeps6yFaXOPK0xcoJqK1OpGSgKii2iZXwce
-	 Whh3DASqGOK1JdpWXPEELRjL2tLwsIwleGCInfvs2XZqgCwG66pspc5YwHLh23R2uz
-	 pHMjZt4bomYPO+o3B6l6n1ZFvb5UOO9+KjvJpgCRYau9LU2OGwfO64neWcPs3i7dxV
-	 4TUJqGmTtzeVxw2Kf3xJvqJJZhL28GIGfJlP+1cb6JNIjXLR5YB51+2q3jLdUKpa5B
-	 4scdWFK7mi5hw==
+	b=iwCBw23EzzkuZtrFMirRWrMovsh/PZ8x6BZcVpSWbX4DBBTw5AUtCOfibQ6lU+FFp
+	 IBf4yKZJdID0AQnyEgo5indWabqlI1wbLQotghy577C188xK4i9yNLFbegp4Ro0C0x
+	 Bw8tp2M3tzZRA6jDjZDY+mvTVVj24BBcrvwFYGA5K/oA4uMbXjg8ttCc2y8Er1zz+j
+	 e735f2KasVTeUujxoXSTLK/cr2wQpYxkBUrFupKuRkqonAT0XnXJjv9xFfmg/oYHd4
+	 mNTZuk4vBTjVyAARSB7AIeUwFo38ry9PX/eow+Wg+lfcdeh8BkZbvS87GvoP9gATK8
+	 lDMyTcpGNXxCw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Ming Lei <ming.lei@redhat.com>,
-	linux-block@vger.kernel.org,
-	Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>
-Subject: Re: [PATCH 6.12.y v2] block: Remove queue freezing from several sysfs store callbacks
-Date: Wed,  2 Dec 2026 08:48:31 -0500
-Message-ID: <2026-12-01-1-daily-reply-0018@kernel.org>
+	regressions@lists.linux.dev,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Muchun Song <muchun.song@linux.dev>,
+	Muchun Song <songmuchun@bytedance.com>,
+	Oscar Salvador <osalvador@suse.de>,
+	David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	jbaron@akamai.com,
+	linux-mm@kvack.org
+Subject: Re: [REGRESSION] 6.18.y: HugeTLB vmemmap restore leaves stale struct pages since v6.18.51
+Date: Wed,  2 Dec 2026 08:48:32 -0500
+Message-ID: <2026-12-01-1-daily-reply-0019@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130-blk-612v2-v2-1-135ec32566d4@certik.com>
-References: <20261130-blk-612v2-v2-1-135ec32566d4@certik.com>
+In-Reply-To: <20261201180905.2170289-1-jbaron@akamai.com>
+References: <20261201180905.2170289-1-jbaron@akamai.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,22 +69,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> +	mutex_lock(&q->limits_lock);
-> +	WRITE_ONCE(disk->bdi->ra_pages, ra_kb >> (PAGE_SHIFT - 10));
-> +	mutex_unlock(&q->limits_lock);
+> Reverting these two commits on v6.18.66 fixes it:
+>
+>    git revert --no-commit d73f79d1a2c2 daeffb841bb9
 
-This takes q->limits_lock while queue_attr_store() still holds q->sysfs_lock.
-6.12 has no sysfs_lock -> limits_lock order today, c99f66e4084a ("block: fix
-queue freeze vs limits lock order in sysfs store methods") removed it. With
-sd_revalidate_disk() entering the queue under limits_lock and del_gendisk()
-taking sysfs_lock while it holds the queue's usage counter, lockdep sees a
-cycle.
+The revert of the c7bde43f6daf ("mm/hugetlb_vmemmap: fix incorrect vmemmap
+restore in rollback") backport is already queued for 6.18 and 6.12. Could you
+test 6.18 with only that revert, keeping the c0b495b91a47 ("mm/hugetlb:
+refactor code around vmemmap_walk") backport?
 
-queue_ra_store() on 6.12 took no limits_lock before, so could you send a v3
-that drops the lock (keep the WRITE_ONCE()) and names the two folded commits in
-the backport note, 5e40f4452dc9 ("block: protect read_ahead_kb using
-q->limits_lock") and d23977fee1ee ("block: remove q->sysfs_lock for attributes
-which don't need it")?
+Once you confirm, Muchun's adapted fix
+<20261130035130.2441486-1-songmuchun@bytedance.com> will be queued for 6.18 and
+6.12.
 
 -- 
 Thanks,
