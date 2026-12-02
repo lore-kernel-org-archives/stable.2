@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221473;
-	b=IYUmWMEgnC5Hou3OXzTzUZ4DLcJ1OlvCSo2IqlYS+6xKGFV1Wn/OLqpU54piSGrcF+5M
-	 R91MQLXL80/nbjxZD3NlvPn0aJPN1FoZezyV0IghzVQH6km+kWPuG2ln04Cp7J2VUl33w
-	 9r6dh50z58IF7sP5JVmTRE79V6PF9qHCxZghJkC+uhottOZWiribaUPNzrSkgbTVmFLfv
-	 pO1Z1+q6uNheigoxQaxdKXV527+FK1RE81uhWCePzN8iyxYnOnUc4/eggmLbQzhut5CCP
-	 7GV5NYteJicbjvGbt6ZaFj6K7LJfvDsatsBhGcLEWw+Wu6CjQ3FmBDFbN9FA6HdwLMA==
+	t=1796221476;
+	b=aAk7bYdXPSwboiGM/F5QYApoPvTqbsL69h/XAZVbN1rIMB0d0M3oxik9ug6wOeZ8Qj3s
+	 IDRls0Kcs9rLA15GJs3s/wl5noRe04iViSrU5Nhq6w12FUQAL9W9QywxTzEYUqDbqveaD
+	 XXzJuUAwvpv42LIsIsG9GeNMO4Ea10vYWuKwKQ+VVr1tzinnMRi9LAnHkGv+j1iX3DaGz
+	 7qy7otaOFhOFhpW9yMd9b3baESyePADjQFOW+VsvlD8qhcaFXRXBuwhE1C3zilmIedltN
+	 /CUqEauOWeHMnjRoQBBCsfqcwgMX832NNYnT+iGxTJFws+NJs0XbmDLoPtwngQ197dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221476;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=1FiKoqDGMNgGvegQhQ3RzEHbHol4YH622IWcAv79iXE=;
-	b=UbM4lRKIVGrmZjkuNV4dbFWCm+foiX8a80KV29vdpaqxMPNQb3ETku0A4dMGLzXLXX8N
-	 b5SoMqxQwMkeP0pSfHkrtWSLYCoOusFS6fJ7xXOqIXHzKd/9G2yOYx92PiElcihHVufiH
-	 BvILKqxT7QC5rZUvm8TL8WdDb7N8DIXkgIzCvj/4YeECVKQCIJYX2eOxjFcYWRWH8huLC
-	 SxmLj2R/Ydkrki71DxA+F1wRV8v6zvXCIEgZKUfSjk2afhgF7otjBuxtPlRZHvfWDE5+E
-	 OUFLaIEm6YomUjQIL6K58OtAUxhlk7iAxHsk4EnZe9jhV3h0jQHpP1snilDxvekBsdQ==
+	bh=9p2gZH7PdjwVQ0EUClceDRjPR1C4mojC+zsi/gfOnRE=;
+	b=ptOIlL9pJWevW2Iax7yrOeht7bymZ5KYdsJ3VW5615jjNiSZEjifIU9iKe4TfzHvHsoH
+	 oyaP2mptqWlwRZthN++ynVrO1wct1y4Zi6/VUeF4u7s0OkgEEb21A+r3+0VUNhbybTBg5
+	 tfbYC0Qn9abpTAjn9IgXNRasE5UYT0wiOC/MYd+c8bADARWRgcr0viopG148A0Y/M7Vsu
+	 pmyawwqlaih8V/F7vF6CH7cu2Kgk43FkM2qOG7JYZW7wJfwgj/L7rlV/e1/pkGMNGZjlp
+	 zS762XaJUzEoYikR2xmXAm/WMK8g1MKtTQcIKsWLC4yq8Z6/0y54BlP9KhHpEM02pWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w7Lm3cdP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OTaEhBg4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647EF606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:24:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9D2606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:24:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w7Lm3cdP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4FCB1F00893;
-	Wed,  2 Dec 2026 14:24:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OTaEhBg4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A89C91F00893;
+	Wed,  2 Dec 2026 14:24:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221473;
-	bh=1FiKoqDGMNgGvegQhQ3RzEHbHol4YH622IWcAv79iXE=;
+	s=korg; t=1796221476;
+	bh=9p2gZH7PdjwVQ0EUClceDRjPR1C4mojC+zsi/gfOnRE=;
 	h=Subject:To:Cc:From:Date;
-	b=w7Lm3cdPK3LmC+9mZXu2axeTNfviqzF9/Kmbyl0IV3Mp/yu6Y0NgdLDobNrMRhpwq
-	 D7dPIspFjZBTV6yqOZPxsxm/wBwf7kzBXrO9rPxBxyG4U/zw3u4IO2kVFeyDmweCVA
-	 EiqPDHiXcSCXRYcyt4pKr17odc4QxEZCS2UZduLg=
-Subject: FAILED: patch "[PATCH] nvme: stop asynchronous event work before ANA teardown" failed to apply to 6.1-stable tree
+	b=OTaEhBg4954hAW693lHW+80GHaptldIiPqdPiEIo8YlWW+tEKfG6pIzsUr4RN90uj
+	 LPs5NdsNo/4YI2mMIb9mUetdfbB3Z1DxFhMX19S9meFSmAPh5OfZkc5LtKYdehryzy
+	 VJpt64CRlnouiAZ8L8c7k8dDepw9e+8yAT0nsVCA=
+Subject: FAILED: patch "[PATCH] nvme: stop asynchronous event work before ANA teardown" failed to apply to 6.6-stable tree
 To: shunsheng1218@gmail.com,hch@lst.de,kbusch@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 02 Dec 2026 14:51:51 +0100
-Message-ID: <2026120251-paramedic-gauntlet-fe36@gregkh>
+Message-ID: <2026120251-gaming-frenzied-7095@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 9b657c565984f28976b1e471e3ce2f81cc269238
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120251-paramedic-gauntlet-fe36@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120251-gaming-frenzied-7095@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
