@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221137;
-	b=EJId1FGqst6MRFM5d4qneO2c0VApChL76IguAzwjzwicVsra/+cPRjJkSpAduZLyxLd6
-	 1yL03nVe+4577QrKiH7Io/vFGp5jgi9LZgOsfPLrko6ywIv2dMyns6RyQHgdGw3y2l/wU
-	 CASJb4ITvzGG2PcrjSI2Q4GOE/IqucsZJr1albVzbM82ssOIcQDcW2s+gQCNgMiqFj/Hc
-	 OcmrlY44MfAqMLhTCVsh+gTZ4KGbXQlfXN2IWMWKoO9Z/2OafesAjSpoBuB7KG+tGPP5k
-	 UfsyDwwitjl5Le4I62PEWPjXLlWIECCTySwvBm7NQgSv0uKW29sHmtxNp2KIfn+tJwQ==
+	t=1796221140;
+	b=yBRp8nmlpnAKicnwS77S2gsJu8coWZuh/RDYiIaFtagY5cmXtIdxIIqw718TKkvBamH0
+	 zfObNbjMinxm4dpbRJ/no19KswCzMW72+ADDAzzIcxDotKUYmMjee6Ydo8LFodYBw3wmW
+	 6Q2yB3oX7lqoksX3hpRg9kuNBfSbUanzlSU7PWu8EB55MeJV2tWU5Hs4dmIxi0T2BSgDx
+	 YTNrRCAUkJp0M2CO7aNPMUOd58AQRf8AP5j40UGk0LIO3sRgsH5bVxfBPvBnfAw4NV0Hk
+	 ELUHGh54eayGJ+r8l6pum4DOOc5+AE+x/GCve4G9RkbjKtP1+vpieYzhRXBL5fwLsMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221140;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AR0UBAcDm1rMVIewecfxL4xbQ2aEN03Xb9Pg7PS0yPE=;
-	b=5KlYXYs16X7VaSrx8yPvl/Sf83AXbOl6prQUH65RGjgljIHg8j1bqtm66dYeRa3ZcvOo
-	 jgZJxcGyzyi50pOeYj7ZzMqA5JYyXjLAg7+H8bXYcqBiwE9FYHwG7cVTuY29u53m5r7ul
-	 tPmE/BiinOfTCJMBzwvtiFKEN5sf1iotInjQ/E25Aai9wrdEMB1HOxHp0GWmBTp+o1Y0o
-	 1916AnNsWAqs7i1h7dHdBg+X3IoAuwDKMBKd+n7FRS1/2W34CwuSNhjm5nwFqwoyz9SGr
-	 184fAhvyrTaa0MCaEVBbKJKeuV+dx+SYBoXH5DmseUuJSzKRu20glO6KnP6ih0FYtXw==
+	bh=wPWu3kZw2Lfv3k/OvkL61kMVg+OkpEqUwMWKybMP/Cw=;
+	b=l99xzWwbJxWTOoXG8BEzQUQH6fXtRxwe+aj6/izafZZtFkLIi3guKz0+VZMNa8orM/+U
+	 kxj1E2d1KOXl8gTilHgIQuW/oWtK8NUjO4J/nNUrG2n6KQKRoc8aK8/H7f8QkL7+tRxw+
+	 3IyGCSGNF3eHsE192QOMoh2rVBp5ChDKUr9+exrslyGBIVO6oQ99c1vMeOkx69hM+ly4P
+	 +e4pr0u+5UGzjlJRwdIFJwq9k8+JXSBpcIrLZarY7HnkZ8ZLVuf0Fp88FBAj57g4nGHcj
+	 ZXSvjPhy66QLYsR0jhzZ+XRw+fo7L68+ev2DEPgtHTbTF7te0PrIqx4FECoKie3uycw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LK0oZVi5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZNDLIWKM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B65606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5C2606A325
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LK0oZVi5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28A71F00896;
-	Wed,  2 Dec 2026 14:18:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZNDLIWKM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ACF11F0089B;
+	Wed,  2 Dec 2026 14:18:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221136;
-	bh=AR0UBAcDm1rMVIewecfxL4xbQ2aEN03Xb9Pg7PS0yPE=;
+	s=korg; t=1796221140;
+	bh=wPWu3kZw2Lfv3k/OvkL61kMVg+OkpEqUwMWKybMP/Cw=;
 	h=Subject:To:Cc:From:Date;
-	b=LK0oZVi5v7Nj0mA4kFUZ+XDufq9Gt6cAo8F8wUd4LQP5piBFnvU91galFMH/RkU2n
-	 SpwfX9cUoNJyVOkIwpCZSHMnuBd1AL6tNetCkvSnJLfwSH622FqJGThV6Gp6UHRyIM
-	 4XzFKQ0w49g9b+90P2Ff5UpGXwCDKNrxO6NPe5cs=
-Subject: FAILED: patch "[PATCH] hwmon: (nct6775) Fix target temp and tolerance for" failed to apply to 7.3-stable tree
+	b=ZNDLIWKMfL9caOiHL1h7Oh8ramu9BPw8S1ZukxDr0vLiWfoGZu7+8g1anwZoRv70Y
+	 nF7HHeXkqwLflLnkB+fUnaDNgr+WA/f7OZKS7WIBLkJEtuhXXTxsGuacy3HN2/wP7H
+	 FUug/4G6oeozDX1Qxbbj88SPQb6Iq/z/Rqgd+Nh0=
+Subject: FAILED: patch "[PATCH] hwmon: (nct6775) Fix target temp and tolerance for" failed to apply to 6.12-stable tree
 To: linux@roeck-us.net,glance@ac2.se,sashiko-bot@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:09:40 +0100
-Message-ID: <2026120240-citrus-penpal-283b@gregkh>
+Date: Wed, 02 Dec 2026 14:09:41 +0100
+Message-ID: <2026120241-halt-blouse-82a4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 73d857b33cdfaf35f8d3f833b36745d91c18db13
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120240-citrus-penpal-283b@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120241-halt-blouse-82a4@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
