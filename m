@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221516;
-	b=ek43QjO71yXXvSRmoB9RXRfeVW7Mn+jS+fvjJgjRuqQHWhV9hI8r20LCgtdMTzfatq0F
-	 dSpPue0ik9dhc+iyUvs9/qDvXCfM+axvfWoprIL2DprncLz0Ob2u+cfAD58uwaaVQfKKu
-	 yA2ufm6JtzAy2q2nLPH1AI/3a2aJU0KNGvPUNHuRN7mO18CVpI7wa3gFiM1oT8Yk6a+fN
-	 pOOHpHImnYVOLDxN1732YvZivuMC2yE6K23NKtBpRQaw6Mr+d9u8+YlvjS84OCNnOxSYU
-	 G7boY/CBBcRCEsxu7hFoo9UdAS+7rxJnFzJlY2YJF56wfSv3pJy2uUSf6K4bSGBDmAg==
+	t=1796221519;
+	b=tPSHSM9/34ber+GgDPmRA2o2xS+Xq8QgJcZHAJhqHdG2pMBJQg5vojBVzzTtWdXc1ixP
+	 +qNwu9Yzp22yra4/1bwFkF3nNAQeWtzKZYEHVzi8uQlfYAgz/zXPBpwQX+y/zT0q9AUGu
+	 SFG9q4m67eeLnKvJj6uVe/v9EoSOcFys1uaogm1L621bl8r5enirMgKd12Kd44uuBrxRO
+	 rrK8cOqEV7HapBa7Vwl5Ej0WP7+/WI+/4VdRQ+KNljxUft7iBZKpUuEKFZlRIVzym5ttV
+	 sE7Fq+V0VuxifUWI+0M4fgzlciize2Grfb9mzogwqbup5TXRppIS8WLx/kzpOnwBN2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221519;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6VVcCT94P7pxfR9z//Lb6CzQa+Bvst+MttwkuiMj4bY=;
-	b=XBR5YOb/+cFL29338COupCLCevUpHTOMso/yJuSkFs/C5f/S95n5vLMUFUPpuCWZBnhr
-	 GF4dQSu1RQKvWssF8t3D8+YUgQwNfMFN7OYrWdJj38mQ7kP6ZagNbQ9GupnXkAn3B5KI4
-	 kym2msIuw39kZFpE0FgbTCuoDpZg1dWxUwrGQG4XVVxqZXEz88uLlUZd2UmEYz1M5ZU78
-	 QRqO1scGwUR6fzPXamcGCORG208iAtl+dr3hKZ97IvtS6ZlVYuyawZeLqUaAD6qnaSXdz
-	 rb7UbJcR2FgI+fvjJ8uok182u4/9SypXaaEzFgR3e5+pVVID3f9wgZ4St5OIR81QMXQ==
+	bh=6mfGhVq2nrnd2rnJQG6KBRXHC6IKJPhBRe4+vCBIj6Y=;
+	b=Ahqg9HRBUtW6K0XgY1AOYSOD2bHF8DOBv15gmYdZIVUxDuWMVQ4C9+s5RuSiW8HNOcAY
+	 pHRoQ+iSVgzMW2X4wp33YVqvhR2cfYHhCv2LFovTasTIbNFAMelhEZOnJNH1n41Rz8rGB
+	 SlgomJHdAsdoHdjjZdwAedeGB8XaPSkL6JTI6yhbhq22n/bmhOFDE9Ixx+gj+idufPwZF
+	 8CHQu9jRLu1pYxUcg5o3lwr/F18Aum5Nuu+jehLIfjhqnHWr6RlkveLqgrhyZpOO0r3WC
+	 Id2LCQ0MnGhOmGKSLx7kRc4hTuoYzIvd31FgC8mgX2VhNcnKUeoPBAh8OM8q2aGxY+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1mxyrq5I;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NNLOZWdC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8AA606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1BDB606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1mxyrq5I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D8271F00893;
-	Wed,  2 Dec 2026 14:25:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NNLOZWdC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A766E1F00897;
+	Wed,  2 Dec 2026 14:25:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221516;
-	bh=6VVcCT94P7pxfR9z//Lb6CzQa+Bvst+MttwkuiMj4bY=;
+	s=korg; t=1796221519;
+	bh=6mfGhVq2nrnd2rnJQG6KBRXHC6IKJPhBRe4+vCBIj6Y=;
 	h=Subject:To:Cc:From:Date;
-	b=1mxyrq5IMz1A31GR7Wz9pQIpuStdhuvrKpa+uVCDGSJvdR/jbd1Q5PiWoHr3kii5/
-	 RgCqJNhmOf000VDYFyhLfFiNbHyuGYno/g/DK1AiqBMDfOdRwN+FIwQKfzluHNYeyR
-	 QnQttsK9Qc6HX16fkN0LqMFQpbkXCjbjdrW/aSJQ=
-Subject: FAILED: patch "[PATCH] nvmet-auth: store the DH-CHAP key offset instead of" failed to apply to 6.6-stable tree
-To: shao.mingyin@zte.com.cn,hch@lst.de,kbusch@kernel.org
+	b=NNLOZWdCLZ2Qt8CMrtdgVd4KUrZzSz7Gy9I3z6DkE+xn9XQFcU/WKeYeU9hwUp+q6
+	 BT1J9lwpAg95GGbQOENlgaBbFoyD3vr44vivBudhVeiarW1Py9omgI+msD3qtXqO2N
+	 6gUGb+vKjpMRWLW0nUFLghMOHMMD0y4Yfe5CxMbE=
+Subject: FAILED: patch "[PATCH] scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper" failed to apply to 6.6-stable tree
+To: stanleyjhu@google.com,bvanassche@acm.org,mkp@kernel.org,peter.wang@mediatek.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:53:24 +0100
-Message-ID: <2026120223-dating-dinner-6f7b@gregkh>
+Date: Wed, 02 Dec 2026 14:54:13 +0100
+Message-ID: <2026120213-scapegoat-fidgety-cb7e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x 62dae895f986f7459fea1deebd89a0bce76a886f
+git cherry-pick -x cbab12e5b4a7f49d5add4301de275351269cd431
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120223-dating-dinner-6f7b@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120213-scapegoat-fidgety-cb7e@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,104 +79,89 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 62dae895f986f7459fea1deebd89a0bce76a886f Mon Sep 17 00:00:00 2001
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
-Date: Mon, 9 Nov 2026 22:59:21 +0800
-Subject: [PATCH] nvmet-auth: store the DH-CHAP key offset instead of
- hardcoding it
+From cbab12e5b4a7f49d5add4301de275351269cd431 Mon Sep 17 00:00:00 2001
+From: Stanley Jhu <stanleyjhu@google.com>
+Date: Thu, 29 Oct 2026 15:08:37 +0800
+Subject: [PATCH] scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper
 
-nvmet_auth_set_key() accepts variable-width hash identifiers, but
-nvmet_setup_auth() always skips ten bytes before extracting the key.
-For "DHHC-1:1:" this starts one byte past the allocated string's NUL
-terminator, causing an out-of-bounds read in nvme_auth_extract_key().
-Other nonstandard prefix widths also select the wrong key bytes.
+ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() resume the
+UFS device W-LUN with ufshcd_rpm_get_sync() and ignore its return value.
 
-Use %n to validate the complete prefix and record its actual length
-for both host and controller secrets.  Keep the offsets as int, matching
-the scan result, so whitespace or leading zeroes in the hash identifier
-do not truncate the saved offset.
+For clkscale_enable:
 
-Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
+ 1. The W-LUN is runtime suspended and clock scaling is disabled.
+ 2. User space writes 1 to clkscale_enable.
+ 3. ufshcd_clkscale_enable_store() calls ufshcd_rpm_get_sync().
+ 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
+ 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
+ 6. ufshcd_clkscale_enable_store() enables clock scaling and resumes
+    devfreq while the W-LUN is still suspended.
+
+For auto_hibern8:
+
+ 1. The W-LUN starts a runtime suspend.
+ 2. User space writes a new value to auto_hibern8.
+ 3. ufshcd_auto_hibern8_update() sees that the W-LUN is not yet
+    suspended and calls ufshcd_rpm_get_sync().
+ 4. ufshcd_rpm_get_sync() waits for the runtime suspend to finish and
+    then runs the W-LUN runtime resume.
+ 5. The W-LUN runtime resume fails and the W-LUN stays suspended.
+ 6. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
+ 7. ufshcd_auto_hibern8_update() writes REG_AUTO_HIBERNATE_IDLE_TIMER
+    while the W-LUN is still suspended.
+
+Add ufshcd_rpm_resume_and_get() wrapping pm_runtime_resume_and_get() so
+failed resumes drop the usage reference automatically, and return early in
+ufshcd_clkscale_enable_store() and ufshcd_auto_hibern8_update() when it
+fails.
+
+Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for wlun")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Link: https://patch.msgid.link/20261029040003.2100003-3-stanleyjhu@google.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 
-diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-index 8ca5a061d565..a4a2a5cfd823 100644
---- a/drivers/nvme/target/auth.c
-+++ b/drivers/nvme/target/auth.c
-@@ -24,6 +24,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
- {
- 	unsigned char key_hash;
- 	char *dhchap_secret;
-+	int offset = 0;
+diff --git a/drivers/ufs/core/ufshcd-priv.h b/drivers/ufs/core/ufshcd-priv.h
+index e55c2a02c1f5..99f654b79035 100644
+--- a/drivers/ufs/core/ufshcd-priv.h
++++ b/drivers/ufs/core/ufshcd-priv.h
+@@ -388,6 +388,11 @@ static inline int ufshcd_rpm_get_sync(struct ufs_hba *hba)
+ 	return pm_runtime_get_sync(&hba->ufs_device_wlun->sdev_gendev);
+ }
  
- 	if (!strlen(secret)) {
- 		down_write(&nvmet_config_sem);
-@@ -31,15 +32,18 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
- 			kfree(host->dhchap_ctrl_secret);
- 			host->dhchap_ctrl_secret = NULL;
- 			host->dhchap_ctrl_key_hash = 0;
-+			host->dhchap_ctrl_key_offset = 0;
- 		} else {
- 			kfree(host->dhchap_secret);
- 			host->dhchap_secret = NULL;
- 			host->dhchap_key_hash = 0;
-+			host->dhchap_key_offset = 0;
- 		}
- 		up_write(&nvmet_config_sem);
- 		return 0;
- 	}
--	if (sscanf(secret, "DHHC-1:%hhd:%*s", &key_hash) != 1)
-+	if (sscanf(secret, "DHHC-1:%hhd:%n", &key_hash, &offset) != 1 ||
-+	    !offset)
- 		return -EINVAL;
- 	if (key_hash > 3) {
- 		pr_warn("Invalid DH-HMAC-CHAP hash id %d\n",
-@@ -54,10 +58,12 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
- 		kfree(host->dhchap_ctrl_secret);
- 		host->dhchap_ctrl_secret = strim(dhchap_secret);
- 		host->dhchap_ctrl_key_hash = key_hash;
-+		host->dhchap_ctrl_key_offset = offset;
- 	} else {
- 		kfree(host->dhchap_secret);
- 		host->dhchap_secret = strim(dhchap_secret);
- 		host->dhchap_key_hash = key_hash;
-+		host->dhchap_key_offset = offset;
- 	}
- 	up_write(&nvmet_config_sem);
- 	return 0;
-@@ -186,14 +192,16 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq, bool reset)
- 	 * Skip the 'DHHC-1:XX:' prefix. Keep the old keys until the new ones
- 	 * are there: a controller without a host key needs no authentication.
- 	 */
--	host_key = nvme_auth_extract_key(host->dhchap_secret + 10,
-+	host_key = nvme_auth_extract_key(host->dhchap_secret +
-+					 host->dhchap_key_offset,
- 					 host->dhchap_key_hash);
- 	if (IS_ERR(host_key)) {
- 		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
- 		goto out_unlock;
- 	}
- 	if (host->dhchap_ctrl_secret) {
--		ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret + 10,
-+		ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret +
-+						 host->dhchap_ctrl_key_offset,
- 						 host->dhchap_ctrl_key_hash);
- 		if (IS_ERR(ctrl_key)) {
- 			nvme_auth_free_key(host_key);
-diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index 2c2460ef5e2b..e33884a81efc 100644
---- a/drivers/nvme/target/nvmet.h
-+++ b/drivers/nvme/target/nvmet.h
-@@ -401,6 +401,8 @@ struct nvmet_host {
- 	struct config_group	group;
- 	u8			*dhchap_secret;
- 	u8			*dhchap_ctrl_secret;
-+	int			dhchap_key_offset;
-+	int			dhchap_ctrl_key_offset;
- 	u8			dhchap_key_hash;
- 	u8			dhchap_ctrl_key_hash;
- 	u8			dhchap_hash_id;
++static inline int ufshcd_rpm_resume_and_get(struct ufs_hba *hba)
++{
++	return pm_runtime_resume_and_get(&hba->ufs_device_wlun->sdev_gendev);
++}
++
+ static inline int ufshcd_rpm_get_if_active(struct ufs_hba *hba)
+ {
+ 	return pm_runtime_get_if_active(&hba->ufs_device_wlun->sdev_gendev);
+diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
+index b85b88e4c308..9cb009a6acbe 100644
+--- a/drivers/ufs/core/ufshcd.c
++++ b/drivers/ufs/core/ufshcd.c
+@@ -1864,7 +1864,9 @@ static ssize_t ufshcd_clkscale_enable_store(struct device *dev,
+ 	if (value == hba->clk_scaling.is_enabled)
+ 		goto out;
+ 
+-	ufshcd_rpm_get_sync(hba);
++	err = ufshcd_rpm_resume_and_get(hba);
++	if (err)
++		goto out;
+ 	ufshcd_hold(hba);
+ 
+ 	hba->clk_scaling.is_enabled = value;
+@@ -4792,7 +4794,8 @@ void ufshcd_auto_hibern8_update(struct ufs_hba *hba, u32 ahit)
+ 
+ 	WRITE_ONCE(hba->ahit, ahit);
+ 	if (!pm_runtime_suspended(&hba->ufs_device_wlun->sdev_gendev)) {
+-		ufshcd_rpm_get_sync(hba);
++		if (ufshcd_rpm_resume_and_get(hba))
++			return;
+ 		ufshcd_hold(hba);
+ 		/*
+ 		 * Serialize with the host driver's AHIT control. Skip the
 
