@@ -1,61 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219345;
-	b=Fa8g4RMiixEhI6tfK7BMKPqaR6GAunLfn8Mwuf0gr7V0e73lNwXpK2cUSA40EPxrIBBq
-	 kyIxgIC6hVjOPNzG7nsGrsqZj4K4mTYvVHH5HHynhi667u9jbmbk/OaEW9jDhKtNs9+xC
-	 bbUKVyvbe8s/vk2UZB8sj8E/9no2e87X94Uh7tr9YthCVh6DZdc+RVWqx6GS4JfCKXMCV
-	 EA+BSQFT/TDpjqaF6PQeLemr4F61DA/SGBjww8NBEP6MXcYWs4ZXgo48Inz3cej7P1use
-	 /5A0c+NVee5EI6MqUrPFkJvoM+TtNDGQ3IIP0JUIL58jSDeXvApEVjkrnFBWZQVEImQ==
+	t=1796219346;
+	b=oJfzhBaP2pfM+0RJQdOegaIev7QRtEV4O8+yBDKqGrPwF1OmhdmSUQOiylpzq7Xc6JLB
+	 dj8aknBkBIYiHWgGt8nKKYKgEV3e25i4XVVfRhRpmiXNOxtPYYHKKzNKbLCcuL7n+fQ3c
+	 GPydClF5VZyPNXEV/MCo5R/W65bWM2noE+4XBvP0MJS4nScHUvXbQ0rmWNFwJyskfAjdK
+	 YYGgAJxrv93bzZ2GruLgf2hn41Ge075oUqNubZp3kXPzjluUykiHYWLj59uOI3w0xNm/m
+	 fi5pG+DZN4isyL7SE3ns1f0xF/PYkuSQhOHOWhF+Uqe23pNm+32Z0qYQHDLqOeJ8HoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219346;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WaC6z6q0buRoHbpxZwaX3sX8lHrdYHHJd1gbJfr9BY4=;
-	b=iBCxEwJsDYo4xSeSGz8caLWfOnVGmC+67iDBgX3N8s7g/OJJAf3zJb362ZV5XuqWlFob
-	 /alv+emTgB8P6kQ2drjdnHGfa1+FX7uMMz7N19F841d4Vl1v2MGylzyAXYC3rcilKzuVQ
-	 AtLygjVUztv2Qfj64AnrT4laaI9cCEaBVfce8ZOTRZJ7R5GQWXHsF7v3lwI8S6wRS2N4i
-	 nmOBVEYuzrcoNay9TsTs7cju1dSlKPejyT66TScrbv3PFarUrOA0g4EG8syCZJidJCrP/
-	 6cMVK5QftLBgNiAfdGUtx32HIl55b5oKAprYWP0eu7xlExiAXBgEYQIVVwWf50/7RRQ==
+	bh=vDW6Yii/iYRkWoISz2HU8048lnYoiS+MNQWwJAKoCYs=;
+	b=qzmhqhYqplvmme07wXxFrSUkB/V9mphutGwKqcUza85McaYK1/sAPRUE7OPM2UkhFqvY
+	 eB65f7HXg06egBMMivPbUmh5a96S6I/NS813oJRPgRq4pU8exhcQRbOGW0KSa5PIWy5lk
+	 oGob61c8VKw5kv4qhWjgIXtmx3d15hX1hpnX3Yn/v1OwUNvB5UifBe3uxWE1jVAKC9Fqb
+	 WFlIONefxhFfHbQxrzW+5NgeTXGF+3uBg7Eh/yBVB9ii279Cc91bylg3kmHrp5g+fLnAy
+	 i6sARR10j5g1Q4kMPktr+aZ7x3zPUubFP+2u0ydLNzjBYJ5DVPm7NFB3UCXkZiuDRzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EziWrM/W";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGxn3j5W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E28606A32A;
-	Wed,  2 Dec 2026 13:49:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32108606A32E
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 13:49:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EziWrM/W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCB791F000C1;
-	Wed,  2 Dec 2026 13:49:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mGxn3j5W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 446991F000C1;
+	Wed,  2 Dec 2026 13:49:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796219345;
-	bh=WaC6z6q0buRoHbpxZwaX3sX8lHrdYHHJd1gbJfr9BY4=;
+	bh=vDW6Yii/iYRkWoISz2HU8048lnYoiS+MNQWwJAKoCYs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EziWrM/WkKFZir7TNdGW1tiIbzijTqyQBi3gMwrdp/DsK8sv4Ld6ljMSmtsqhMR8C
-	 ADxdGwR2oAlrfTmYfywquGO9ryJ53cjJwYQLPmXhCHS58jvBcCbrfoAORcu9XMFF1Z
-	 GynEwtWSzV+EntOL7PXe90PpS008pakyaw1nCqSGRdRHpQYY9cxNjL7+x1/UXisOcd
-	 ZkHQ02Of58KawQX66Nz3ocg9o99n2pDimJl4NvlLdA89Qv8Sk1DfhEv30i5EkZIOf/
-	 rz31B+v8Rj6BvqIHpI7xG+cYSGPxBa3O20DzEw//A4p8JpG+FIof6YSya65+zuGY0e
-	 3UTbeVSP+sfEQ==
+	b=mGxn3j5WLTYEZzPEfj2dTl7F0y8tqrh4wmqnY01nGsUtHqkuJzo+AjEW4/0ASEhdd
+	 6h3lTWvf3vKlN8kp3zuVbv2+fbT+HYexIpqaNcCF6D3tS5juvlaO+Dw3lUImNZ1S1C
+	 cijAKkPhVavgKqZphJpJnv+1QryXW7nAT5sMp62E43teyGoNiS+oFceCRkIwP4MJxw
+	 ppaFN2lgiD/SoNzzPTAL+PO0LGMVvVtWaBIQxMKQ8V4KCfLq1WfKXiHWRfu5uiexOR
+	 q3y5KmoUQC5t5uazBy85z62L0kN7VYp33OSLoaQLLxgNT5/lpVACr6EK3BwKiGlTSz
+	 150sUrMgTlArQ==
 From: Sasha Levin <sashal@kernel.org>
-To: gregkh@linuxfoundation.org
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	david.laight.linux@gmail.com,
-	patches@lists.linux.dev,
-	stable@vger.kernel.org,
-	tglx@kernel.org,
-	thomas.weissschuh@linutronix.de,
-	zhanxusheng@xiaomi.com,
-	glaubitz@physik.fu-berlin.de,
-	Geert Uytterhoeven <geert@kernel.org>
-Subject: Re: [PATCH 7.3 1970/2651] vdso/math64: Add and use __iter_div64_u64_rem()
-Date: Wed,  2 Dec 2026 08:48:23 -0500
-Message-ID: <2026-12-01-1-daily-reply-0010@kernel.org>
+	Pedro Falcato <pfalcato@suse.de>
+Subject: Re: [PATCH 7.3 0/5] Backport of "mm: limit pagecache folio refcount"
+Date: Wed,  2 Dec 2026 08:48:24 -0500
+Message-ID: <2026-12-01-1-daily-reply-0011@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130091652.1797360-1-geert@kernel.org>
-References: <20261130091652.1797360-1-geert@kernel.org>
+In-Reply-To: <20261130130150.389514-1-pfalcato@suse.de>
+References: <20261130130150.389514-1-pfalcato@suse.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,11 +60,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> OPTIMIZER_HIDE_VAR() needs #include <linux/compiler.h>, which was added
-> in commit c1b910b270fee893 ("vdso/math64: Use OPTIMIZER_HIDE_VAR() in
-> __iter_div_u64_rem()"), and thus should be backported, too.
+> here's the backport of the "mm: limit pagecache folio refcount" (or part of
+> it) to v7.3.
 
-Queued for 7.3 and 6.18, thanks.
+Queued the series for 7.3, thanks.
 
 -- 
 Thanks,
