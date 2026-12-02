@@ -1,127 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796254280;
-	b=LLPthhwA2+UffBJfJJwU+qri3pxCRMbPSik4SJSbXCB2pE2OjaIq2IlSsdmpXScLqzK+
-	 S6qsZ97f2jM60FvfmsfABtUbxqmJJgOdvc/s1kEBPpam8uRdjom8/CQJ7GC1B/bRLf9Lr
-	 r06PKklJab5c0YuSZY+ABe1f7OKe5AVACnHHbAXb798DKvBR3beS5Xq4VUSEl0yLITjCN
-	 Jn5l5S/FbCZiyI0+VQfVFa7bQNIocEwL69nfB1RLv/DAYcOD+5dlktenZKuTwg+TH+38e
-	 TUtjrEeYBJRHh4dsNFRm6xXqBjMXmwSii402DWN9SKnCESK5OTq91Rm8qzYbt7wYhNQ==
+	t=1796254419;
+	b=E1J7OL9ijo0pUfCAwXTgfOQfqFkM32WZkq6ANRgv6BNZm9a5EFXqmP2A/bcnA6Q5Qerv
+	 awcGiP3eI/yaoVxIMvX9vGiDMBoy11P5TnOVuginkd99OzsSqPs7ISn2CsRCwyno8G0Th
+	 I3l7D9R7vLKb2yOJNGWuEDQJyrG6G44H/gw1748lLLIwtxmt3AvMvPNd9mdiyWpLz94UZ
+	 9jyrgVPKXS0dRupioVO2JusVep5zLD4ofShdDIw1BG4PoL+d+BNRKu89amYjcTIINZJ7E
+	 KxUFKsPaPbzqom737zA2cVsaTF3klnlth10CumWwyUtH6MVanafmo4l7hO6zRNJdSkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796254280;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=43AEp9G+KAs6bwMDlKS114X3BWfvWj3yV3UwP3IRAHU=;
-	b=mFteJHulnFjqRtN8OmIAFg78Ye0hdwmiOfmXcJYW4vNSq87U1zZPUhiNpBLqBmzHu9Jt
-	 UEyCn0rxy2KgiBS9EsZ0P3S03sf+utMkWMmuxCkzvMmK7+oA8SV4o5Icto8KD1C+vg6K/
-	 Z5b+aCfgKENpoLSq9qcNgFIZRYJmgLPzy6vNyhhyIGi9QDJQrkeZ2N/Aq35j978wB9Wrp
-	 K5Hpz8eSMgGUWBoCivhdAGAO9wKEb3Kd77vsfaDNIjGnFpcJ7UzvBy9pe7JSAOdfS3l59
-	 qxBVy48+WzW3Jtml3CYwbKeKjYE9Eak/klbVh9NrEoPRYw49tQEYAIFFn59cza3/QrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796254419;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mpQCWB9dsJFJOU0cit9ym3pvfZ0+du+xBBbaYBHJs4M=;
+	b=pWJeqlwM4p6ThHM6cBwMbBhRf+6DbwLDodhGQYC+oB8/um2x+4qW7FkJF51yQLXLRPED
+	 60qPUw8zhV6LaeK/svrCszfh+9wbTwTMQpQfMGnx/eVe5SGL14S/27T8mZYGE/FprywOO
+	 qXLgErSd/lIyFDcNCRJ3JmmZcMBpswklqPSvGvkW66cQynpVwUEQitM1Da26GqW/e69ym
+	 QOGyL70gBhHFotNDyFW1Q2RFiZJBbOHzB78zVB05htQ7D5qzPN+gciGOdguSLuPhO8hXG
+	 itsH4u0o0Ettdy8q0yiRpPWzd8ceKX4dMNdZKqOVQ88PrJuG1IFVNwX+cbibh0NJOwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=YpFMZECr;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Qvk+TJag;
-	arc=none smtp.remote-ip=202.12.124.150
-Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I92Gjg0M;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4CE606A32C
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 23:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E4CE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E3E606A69D
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 23:33:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48E3E606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=YpFMZECr;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Qvk+TJag
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.stl.internal (Postfix) with ESMTP id 9F7B81D0021E
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 18:31:19 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Wed, 02 Dec 2026 18:31:19 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796254278; x=
-	1796340678; bh=43AEp9G+KAs6bwMDlKS114X3BWfvWj3yV3UwP3IRAHU=; b=Y
-	pFMZECrFnjf8+mW7YjRylxCGu1TbzUtEvjXhTzHSTSRfo7pyiFyEh0UX0uIh2hAs
-	Tt4dJ1xma1OZQJdse3hVY448RdaBK/SPyrJ1nN21xf3vZYFXzmC3yd6akinfELVG
-	80DC3rEj/S0DZAMyDTZV9JHbUzCaGTdKb2WogBZz474V6kACwxxBuGzB6jitV5Hk
-	LIQxXE780VVUscPS5vokbAU7fQngFWiWENKm7L3sYZ3hqgKzl7Jovy6DUrysKR4d
-	z/AFoS/eUsVR1hpA70l7FFHpR2QXtGFhFIbnhO3NGfDMkfoPpPmbHJS/hgrqV9sJ
-	eUfl8KsBAKS5zTItXoqrQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796254278; x=1796340678; bh=4
-	3AEp9G+KAs6bwMDlKS114X3BWfvWj3yV3UwP3IRAHU=; b=Qvk+TJagm1hMJ3tvm
-	ph32FjruRwppJd1psVbkSO7GVMHQMqx30PlgQ7E5XJIdGHOKtY5XKqQl4V7VfmG9
-	/2MpKcae/KHABLTSchQyaxCncyemA3aXRSedju1rT8bEhZgN3TgWsSDVVp7VYLK7
-	Z8Q9hsjFQl0CnZAdMsCexzkfl7g2Mqu29r9tiWWKiAj0Z15ox/p7aT+5H03VJxPF
-	AtPRl2Lj38VbU8NkkWFv0F+vzUl9lchxAMRkKFdIcPy4bxoHv2CjKK7LVoYkU14+
-	GDEe2SWRfd3QNlKH0Uvn5J+0/299Bs0y3DgPns8U3NXxrEBisgQGwQza94+b1IAh
-	crdPA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796254278; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:uAjikx0h8ClSwgd4lnMMwASOc270wY0fb/Ah1i+xDkElQLy
-	Wpp/lXjPQuZbbkaevopsyqUBzD6sIkPgr0e8LmWlGjOzsZarJhwdbp0uFC5k+aVa
-	3tSDQaYjNkKxOnx/KV9H5/fbPB7nlCPQSXf6XofC/NmcBca4EZjYj3wNCs60QR6u
-	93sSxOP8h+vTBxtTfzxcahnMVK84uMRycTHbaRIJUbjnG0tjj7t7uxJoqa/jd4Yl
-	HWf1cY/nlqlBCgeuBn6kY4/PkCUbuH3zNOUTv9or0WKwFlJq/yL8RKjkNEJZKi6T
-	nzXW2vkhE0YfWJtOuZr9LzpNI3iScG2lejPDlJA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:SBI78RcQ/ayCKHRX8ih8yzhNUd5yETHOYPjni2yUjYY=:43AEp9G+KAs6bwMDlKS114X3BWfvWj3yV3UwP3IRAHU=;
-X-ME-Sender: <xms:RaoQa9REE4y86PQ5VyzR2eiCyqw4G2kuVZurss7iy2txOOTjgl5TbA>
-    <xme:RaoQa7t7B03EGjDxDiivK_9QgWc6y607mpq58CR-LUUondfshFEaWi9iRmoRneStB
-    2aueASmlROBL4t7TTyEOcoGYQz-5J-_8fB0UiretrXpfuP5vx54Twx7>
-X-ME-Received: <xmr:RaoQa3HgPUHdsQlTBOoW6M9jIh3_xJ_VUBVNUqiHFWE3febbymOCzLABaRU0Z_X3>
-X-ME-Proxy-Cause: dmFkZTF/VJo43jVhFqLsWPUzL/y/xEw/VHi20Y+X5AfzplYq1OOQ6dJnayIpKcdC3gqWxI
-    SQ30J73bbEqXpu9qgj1SJITCjJ3ee22Pb6UoaPpunY/S0IJhQoJiovEPfvPIhKTooZYhAi
-    18pHnL626JnTE8PZsqILTJ66Pco+X8UelW4HCOC/nYKrzopPyDSTk/lmNcC61Vy/U3id3h
-    oxyPrlI9qHydqavKLoBwFkokn1G43Yp1gFOzXJ4px3tsbD7s1HCXXuu399Mm23hYH1SvJF
-    G50e8p+1oodbvYvxEg02pDOq7cw6shu7HMolgqC/8m8NggVDAI8FX2onxzel9VU6V+oQEv
-    WmLLe2S/yPokPhdjgBv/2Ycy/9S57MRp1PHz+qxNUAsnvvzXbO0lUsAIcXs75UxEyHgNQx
-    4lun5Mko/RqIuTroYwNTIoeol9DboLv09nF6Yu36pNuupO1VnQvmhb4uj1vOOSMT0k19D0
-    iQ4UT7w1frf1z0d7qcs7y9KVE4N5qgN7KrDRt///D+3k8ZVZtvaLalGhWUHXl/RDa5cilr
-    4EtZ2p7kQTMfeuDjukHW3o7Wd+DXGktfkcx8e4ofUo3cjrWoCuq8XRFZ5CCsVCUnGDI2v0
-    eCb5bsRgumVkaKdc7xuqo2rnuWofe/oMVVfMRzBnj8eNEPzs90yd3qQQu11g
-X-ME-Proxy: <xmx:RaoQa0zMy1aiFYXCtexJcgx4gScJCt6ook0rHzNIRJsbOTvDCEgGyQ>
-    <xmx:RaoQa51AaRXCzy3320KmlsnAVEzDo4TPnVHPLxYDjG7N68wKVMt-7g>
-    <xmx:RaoQa8p3ZdwcBK8ZlqtarYViT7BmL_2sDlycnqr8WgTron6pWXOTJQ>
-    <xmx:RaoQa-W1sQ7bJzsW6DD2IWr8FxRugDSlT4_QIsed3tEquU32C3o5Lw>
-    <xmx:RqoQa5Wlgm_8TUiu0OYdp82fcWnEq75wEbU3IG0ihBlKVbTo2rGMU70t>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 18:31:16 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: bobmcd@tuta.io
-Cc: linkinjeon@kernel.org,
-	senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	andreas@aclaesson.com,
-	linux-cifs@vger.kernel.org,
-	stable@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH] ksmbd: bound the FileId reads of an unvalidated compound request
-Date: Wed,  2 Dec 2026 17:31:12 -0600
-Message-ID: <20261202233112.2584223-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203-fix-k2-ksmbd-get-file-ids-bound-v1-1-b8290edd7bcc@tuta.io>
-References: <20261203-fix-k2-ksmbd-get-file-ids-bound-v1-1-b8290edd7bcc@tuta.io>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=I92Gjg0M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796254420; x=1827790420;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=mpQCWB9dsJFJOU0cit9ym3pvfZ0+du+xBBbaYBHJs4M=;
+  b=I92Gjg0MMjwM1yQXSLuAkdhapf0/1BR+4fj+D4F5osY5ny6MxY1G4MiC
+   Os5JLp09HCTgsUtF74M4mf6YMJzw/v0ZStdi8CY0PH++vzNU4wWR7vrIx
+   toPj0QTponJpeJdB4/1MOgW8yMXR1Q+r9GpMuR1dsbK8vhTke5akN5Lv9
+   G4nljbN4Iv9Efi9DW7MhT5wuR9AXxkuyqATWx6Dn0JF5VM//aKX9jiyU7
+   FqAncDgtgsTT3VKplAsLeHlyc5kI9Y2OWqxZAgWmSvKmJ9xH2c+BCjXlA
+   jL9UfSWIIFQRPnJLpY6ycLh6tr3tZxFdUtMxaqhqWSX/iwFlT2CuDgubp
+   A==;
+X-CSE-ConnectionGUID: 0XDAvT3aQ2eT/vwIGATE/g==
+X-CSE-MsgGUID: cj6TKHwoQbuE+AaOIjmPmw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203278"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5203278"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:31 -0800
+X-CSE-ConnectionGUID: kk0zI2JIRb2St2mGzoXQCg==
+X-CSE-MsgGUID: ARpXLjmbRZeRldj0R0zhqA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13484099"
+Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:30 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: intel-xe@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Matthew Auld <matthew.auld@intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v5 26/36] drm/xe: Don't DMA map tt pages after device unplug
+Date: Wed,  2 Dec 2026 15:33:13 -0800
+Message-Id: <20261202233323.3743190-27-matthew.brost@intel.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
+References: <20261202233323.3743190-1-matthew.brost@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -131,33 +82,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Andreas Claesson posted a fix for the same check_conn_state() path:
+xe_bo_pci_dev_remove_all() drops all DMA mappings on device removal:
+non-exported bos are purged and exported dma-bufs are moved out to
+system. However, nothing prevents an exported dma-buf from being moved
+back to TT afterwards, e.g. via DMA_BUF_IOCTL_SYNC ->
+xe_dma_buf_begin_cpu_access() -> xe_bo_migrate(bo, XE_PL_TT), which
+re-establishes a DMA mapping for a device that is going away. Once the
+pci device has been removed from its IOMMU group, unmapping that tt on
+dma-buf release dereferences a NULL iommu group.
 
-https://lore.kernel.org/linux-cifs/20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com/
+Refuse to DMA map tt pages once the device is unplugged. drm_dev_unplug()
+completes before xe_bo_pci_dev_remove_all() evicts bos under their dma-resv
+lock and the map runs under the same lock, so a mapping created before
+the unplug is evicted, and any later map attempt sees the unplugged
+device. begin_cpu_access() already ignores migration failures, leaving
+CPU access in the system placement.
 
-With it, __process_request() returns SERVER_HANDLER_ABORT when
-check_conn_state() stops a command. The stopped command then never
-reaches init_chained_smb2_rsp(), so that patch closes this read too.
-The two patches apply together on ksmbd-for-next 030c481c019b.
+Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: stable@vger.kernel.org # v6.16+
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+---
+ drivers/gpu/drm/xe/xe_bo.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-I think this patch should go in as well. smb2_get_file_ids() reads
-fixed offsets and trusts its callers to have checked the size of the
-command. With the other patch that still holds only because every early
-exit in __handle_ksmbd_work() and __process_request() stops a command
-before it is chained. This patch makes the read safe on its own, so a
-later change to those paths cannot bring the bug back.
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index 41092e2810b4..8ff92b2c9176 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -499,6 +499,16 @@ static int xe_tt_map_sg(struct xe_device *xe, struct ttm_tt *tt)
+ 	if (xe_tt->sg)
+ 		return 0;
+ 
++	/*
++	 * Once the device is unplugged, xe_bo_pci_dev_remove_all() has dropped
++	 * (or is about to drop, under each bo's lock) all DMA mappings. Don't
++	 * create new ones, e.g. when an exported dma-buf moved out to system
++	 * is migrated back to TT by begin_cpu_access(): such a mapping would
++	 * outlive the device's IOMMU group and crash on unmap.
++	 */
++	if (drm_dev_is_unplugged(&xe->drm))
++		return -ENODEV;
++
+ 	ret = sg_alloc_table_from_pages_segment(&xe_tt->sgt, tt->pages,
+ 						num_pages, 0,
+ 						(u64)num_pages << PAGE_SHIFT,
+-- 
+2.34.1
 
-A command with a FileId only gets past smb2_check_user_session() while
-the connection is still good. So the state has to change between that
-check and check_conn_state() in the same worker. I could not hit that
-window in about 15000 tries with KASAN, on the base or with either
-patch.
-
-I tested this on ksmbd-for-next 030c481c019b on x86_64 with KASAN.
-smbtorture gives the same results as on the base, and KASAN reported
-nothing.
-
-Reviewed-by: Ian Bridges <icb@fastmail.org>
-Tested-by: Ian Bridges <icb@fastmail.org>
