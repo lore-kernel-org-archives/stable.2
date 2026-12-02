@@ -1,83 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796175405;
-	b=QkM+UXIOe5vOJQHYrjKH1mpJkqTOWXd9mZkNEGTPIKLBnd8qUaKQKiBonbLGJttAdKNp
-	 uS8pEEKcSs0KlZwAw5V8o3y7FZHvhWFJXMXEBXvvGabSxsw1cD0sUeyuW9icGEJULoE7v
-	 8J0kCeHcY36zoZeYs74bgThpPZaspP/3PxMlVnII2OruNJFaFPep7fkcZXJ4EoGHoc5Ye
-	 OHobqJfpy0ejEQ6S2rn8Qyenva1tPoQhrLSHnNE1nQG12D2LD5lpvAf3ox9TvqGFGZ0RZ
-	 PJU8+XdKq0nROkD9tb2Xl9ME0CI+I4rPnHA5UTRZfoh2Opk/NKDt+PjrCJ4/f9kUWjw==
+	t=1796175630;
+	b=KjXf0qu3T774X5aMQpO8Y5wqV/8lF7DcAoqW9TWiG5t+WegRr+vQ0fpGakZadhuyrox0
+	 QokMygwKnM2dQqk+oSFVZwPXNe4eSzoUjqb1aGnBmi1Njz3YJEPxzxK/CllX0Yl7ZOi4h
+	 kC6A4RTBaVh939W7GF6vIxF3/XgTjGhOZ4C2pzcITAb1mZoOMHWqL8O3rGnK3tq8Ri9o4
+	 /jr7T9QXww0iV8GKfJYCpcSpf18SeIHToAwYPALPGbHflbh/3TFbodZkMwQIxbgivQNly
+	 rItyZjEGZ3Lvy6LL/a4Rr6Z+C1acUC90hoykbpVld0QoWA+O0GEk+d8ODjTgT4gJcuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796175405;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
-	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Originating-IP:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version;
-	bh=LSlXtPPq6bp3lZC0DfwFSkZxRJAlJquEu0dwJ78AYPk=;
-	b=BHBmrJ5F1eKNzhkgQAuN5GOYLtUPVdCxiJxqse+/+PONrhXyY9G1OQZnM49HbfxTtciC
-	 2XYVPbM/1XftJuXuX8/UCH8ZmuNNTNhRlqfnWVW4EBsqrB7N6FHs9US7Qu6sGzS2epJBb
-	 uMJi5Ib9QWDqU8kmqdPQzSA3ipZFtIIFh9LgJyDTN5sTyKnZ80Tu7CE9Tr2Vk35jhElyP
-	 xSXn2Hpxuv1mTskzATXhhNPLKCQ7dnYaKScGMHi/Fh/EPVwG0XX2rKfWPIdWITN5vWWkm
-	 1T6ailM39gODXWCY+joq8uvxWVY57wMNqUAu9GdIdEulvQZmnh5od6ENiuQjiY6Wctg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796175630;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jq7KbQM2vgWFT8Mi/wCi9pDqMm9OQUo9KvUDLhzG+2E=;
+	b=dKam3dNeEPnePTc6BgAfqiSGqi0ZXWuORvDk4PyvJdenhDVUz9pklZ4/w9i17/prwq70
+	 xIVJNC++R5K7H4Tsd0F/y1sk01xQAUtpZwfn0mcLae01E/2Rbk/2eRZ4sFS545bnN9Qv2
+	 o/9xECw5vhAgHWw5B1Pqpyr0frKgKL3GFmhseun+/3ynfCiWUfsBf/jergooPuNyYQbvV
+	 cENUrm1L2lBiGa09v5sBXc5xsO3ATYT0MXbG3S3hcv0grIXorEdu3yMEJG/oOSjGpje66
+	 kL7eYjPjAri+MZWzGyJHtjjorEh9HziDr20Q2ZD/DLfk/nxqUaGSbdN4jLGHREMTljg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="Pc/mJKO4";
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B0VtID/M";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38075606A31A;
-	Wed,  2 Dec 2026 01:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38075606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CC66606A325;
+	Wed,  2 Dec 2026 01:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Pc/mJKO4
-Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NV2PN389392;
-	Tue, 1 Dec 2026 17:36:26 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=pps82601-s2048-2026-q3; bh=LSlXtPPq6bp
-	3lZC0DfwFSkZxRJAlJquEu0dwJ78AYPk=; b=Pc/mJKO4VML7/VQnJA0nVfraj8l
-	mvEAxwZgaxPerCKjbpGvV5p3JmpqvgACrk96mXekd20u29Wb5YTkKUbGGh/cne9z
-	/OwvQR2rChnZI/HJaan66X+pKr6b2bBYphfj3jVwBooGGZJBsrjUQsR9+SxIbY19
-	qzsMbg2qg4o40d50TrZcchk1pkcTz4nW4ko6ViJ+32d3vVjz7MkODr8R27a15BMi
-	4Lhkqlj2hTnWlcjVf0yKFZFyR4RkEElZl8eL/SJ9tqjCEjJmq7RUUjdbxSNqWsyt
-	owEJOpak/2q7vBR+dAq8Gb6mdBFzdwe6A9QDn6ZGkKjcUNr2/czy1zorFxA==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4j9x5bwt1x-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Tue, 01 Dec 2026 17:36:26 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::4) by mail.thefacebook.com
- (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 2 Dec
- 2026 01:36:25 +0000
-Date: Tue, 1 Dec 2026 17:36:24 -0800
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-To: <jrmmhm.kernel@eldare.de>
-CC: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Willem de Bruijn
-	<willemb@google.com>,
-        Simon Horman <horms@kernel.org>,
-        "Michael S. Tsirkin"
-	<mst@redhat.com>,
-        Alexei Starovoitov <ast@kernel.org>, Michal Luczaj
-	<mhal@rbox.co>,
-        <linux-kernel@vger.kernel.org>, <virtualization@lists.linux.dev>,
-        <netdev@vger.kernel.org>, <bpf@vger.kernel.org>,
-        Sashiko <sashiko-bot@kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net] vsock/bpf: do not count psock->ingress_skb as data
- to read
-Message-ID: <aw92GP5n9ydBzM8x@devvm29614.prn0.facebook.com>
-References: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0VtID/M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0FF1F00A2B;
+	Wed,  2 Dec 2026 01:40:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796175629;
+	bh=jq7KbQM2vgWFT8Mi/wCi9pDqMm9OQUo9KvUDLhzG+2E=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=B0VtID/Mr3atdSHD85QxrIfTc3MzqlzP4Atn5oEUqj02yDr2+2Hcue2zmy1lpu6VB
+	 AqRrJhuzt4fReTmXAGnNoJUADJ/4F6u2QtJtUx56edkVHCKgrEpP50+PaOxf8Hy6AL
+	 +ValCOl8/z82RDV/7Jo7vOA3jaLN8i8N4sMQV3/FywISCc3+NJlpVkffc8iP7FLKfa
+	 yxM7DETYstcPiBH+PkmlIOh2/w2twHIdTnIhtc6gxrIBk6gtPX5dJzxu+9Fz1ym3G9
+	 ijHizgjxBXIJl5aXKk7ohzhqcpooXA7MGTPayCOUCBIBCIiOXkmgK9jYGz1qbpRZ/t
+	 A2AdlwzyHRljw==
+Message-ID: <81d32e17-80f3-4792-8ef8-430d9b62867a@kernel.org>
+Date: Wed, 2 Dec 2026 09:40:27 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,108 +51,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261201-kup7-ingress-skb-send-v1-1-54ae8d4bf0a7@eldare.de>
-X-Proofpoint-GUID: BVz87zRfKgU_8EECDsViNBES0LmYRy_E
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAwNiBTYWx0ZWRfX8WtE/MDAgSJf
- MOJQJ1ZtK4rmpXRqNAP85N2TS50svdyc8pSLo15/C2dJQjFcNQamS4YChvKkwjAESqBYd/8XjIV
- oGcttDHhi67YOlzEyFc0NKWDvueUsD8=
-X-Proofpoint-ORIG-GUID: BVz87zRfKgU_8EECDsViNBES0LmYRy_E
-X-Authority-Analysis: v=2.4 cv=U9sHnuru c=1 sm=1 tr=0 ts=6b0f761a cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=JnKecZnUtZousrUlYMGU:22 a=VwQbUJbxAAAA:8
- a=VabnemYjAAAA:8 a=8JYbACKAH1ird3OfTwoA:9 a=CjuIK1q_8ugA:10
- a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAwNiBTYWx0ZWRfX1e7QuzdcIs3/
- SsEAQ10CRFPEG4wwQ1Z/IOWV+WjnFIC6c5Bp4fg+ZKeMwXr+MQaItNEI+0uLa4N/WkEvyyIiUe4
- dft5jbnAmEuz5YPcPvaUmT26MgeUpIR657mXGnIO0WrDbW3fiZ56YDKtIvm9MHnZCEMnJFJxlFn
- bomsWJpPLPz2L95ex6VPAWCVRe4J+5Mm9L7Po4l/O1xRsHcWwUJMliYKSK0GdDGXfRuXrxAvm96
- xp9gKnSjU40azAxvJhDlhzSlK9+9JvSFy1bTfYVwH+wOBUP18/Pucn0IulRE7gKXCurnOABciwb
- 43QnY0A4y0hT5QMcwQlXdpC/rsPtmDEoZKm8tZtjEr6kqiycd6CAsLhJha9RANQnDWNMxGwBuLU
- dUH6UC4iMi5cN7KjJjsLdoI5QEQPdtQ1wJwiW5/gjGSs9qaSwAqKfWWG1aM2U3uFymzrkpgAA+y
- 3zSgFdeTNHs3d3T8g0w==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_05,2026-12-01_01,2025-10-01_01
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, Daeho Jeong <daehojeong@google.com>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2] f2fs: cover the checkpoint of device aliasing ioctls
+ with gc_lock
+To: Daeho Jeong <daeho43@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, kernel-team@android.com
+References: <20261201171944.3919669-1-daeho43@gmail.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <20261201171944.3919669-1-daeho43@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 09:32:33AM +0100, Jerome Mohm via B4 Relay wrote:
-> From: Jerome Mohm <jrmmhm.kernel@eldare.de>
+On 12/2/26 01:19, Daeho Jeong wrote:
+> From: Daeho Jeong <daehojeong@google.com>
 > 
-> A blocking recv() on a vsock socket in a sockmap can keep sleeping
-> after its data has become readable, until its timeout or a signal.
+> f2fs_ioc_reserve_dev_alias() and f2fs_ioc_release_dev_alias() write the
+> checkpoint at their end after they released gc_lock. All the other
+> callers of f2fs_write_checkpoint() on a mounted filesystem hold gc_lock,
+> so only these two checkpoints can run while another task holds gc_lock.
 > 
-> vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg
-> cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to
-> __vsock_recvmsg(), which waits for transport data and never looks at
-> ingress_msg, where a verdict program puts the data. This happens when
-> the socket is the target of an egress redirect and its peer does not
-> read: the socket's own data queues behind the redirected skbs.
+> f2fs_ioc_reserve_dev_alias() is such a task: it moves the cursegs out of
+> the range of the alias device with gc_lock held, before it takes
+> f2fs_lock_op(). do_checkpoint() copies the positions of the cursegs into
+> the checkpoint first and writes their summaries later. If the checkpoint
+> of another alias ioctl is in progress and a curseg is moved in between,
+> the checkpoint does not match it.
 > 
-> Do not count ingress_skb (tcp_bpf does not either), so the reader
-> stays in vsock_msg_wait_data() until the backlog has moved the data to
-> ingress_msg. Before the prerequisite named in the stable tag that wait
-> held the socket lock, so this must not be backported without it.
+> Hold gc_lock for the checkpoint in both ioctls, as the other callers do.
 > 
-> One behaviour change, read in the code and not run: a stream read of
-> at least the buffer size with MSG_WAITALL (or with SO_RCVLOWAT that
-> high) got -ENOMEM at once while skbs sat only in ingress_skb. It now
-> waits for data, as it already does when ingress_skb is empty.
+> Test: two alias files, with a debug patch which makes do_checkpoint()
+> of the release ioctl sleep after it copied the curseg positions. A
+> reserve ioctl on the other alias file moved the warm data curseg during
+> that sleep, and the checkpoint recorded the segment the curseg had left.
+> With this patch, the reserve ioctl waits for the checkpoint and moves
+> the curseg after it.
 > 
-> Found by the netdev Sashiko review of an earlier patch to this file.
-> A way to trigger it, an egress redirect to a socket whose peer does
-> not read, was found with the help of Anthropic's Claude. Reproduced on
-> an unmodified kernel in a VM over vsock loopback, with stream and
-> seqpacket sockets: the reader got -EAGAIN when its SO_RCVTIMEO ran out
-> with its data queued. With the fix it gets the data. The vsock
-> vmtest.sh single-VM tests and the BPF sockmap_basic, sockmap_listen
-> and sockmap_redir tests pass but do not reach this case. I did not run
-> this case over the virtio transport and did not test a tree without
-> that prerequisite.
-> 
-> Fixes: 634f1a7110b4 ("vsock: support sockmap")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://lore.kernel.org/netdev/179123556339.434549.8635789838298158117@kernel.org/
-> Cc: stable@vger.kernel.org # cfd56c8720f8: vsock/bpf: release sock lock while waiting for data in recvmsg
-> Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
-> ---
-> The review named an ingress redirect as the way into ingress_skb. For
-> vsock that returns SK_DROP since commit 9c5bd93edf7b ("bpf, sockmap:
-> SK_DROP on attempted redirects of unsupported af_vsock"); hence the
-> egress redirect above.
-> 
-> Also run: with skbs in ingress_skb the read still ends on timeout,
-> signal, shutdown and socket error. The test programs are available
-> on request.
-> ---
->  net/vmw_vsock/vsock_bpf.c | 1 -
->  1 file changed, 1 deletion(-)
-> 
-> diff --git a/net/vmw_vsock/vsock_bpf.c b/net/vmw_vsock/vsock_bpf.c
-> index 41307759da99..c1bc4ed04680 100644
-> --- a/net/vmw_vsock/vsock_bpf.c
-> +++ b/net/vmw_vsock/vsock_bpf.c
-> @@ -14,7 +14,6 @@
->  
->  #define vsock_sk_has_data(__sk, __psock)				\
->  		({	!skb_queue_empty(&(__sk)->sk_receive_queue) ||	\
-> -			!skb_queue_empty(&(__psock)->ingress_skb) ||	\
->  			!list_empty(&(__psock)->ingress_msg);		\
->  		})
->  
-> 
-> ---
-> base-commit: 656683f2e292a8ab28b1863a9a8aa0f9417b58a5
-> change-id: 20261201-kup7-ingress-skb-send-2a76d115d76b
-> 
-> Best regards,
-> --  
-> Jerome Mohm <jrmmhm.kernel@eldare.de>
+> Fixes: eae3faf210bd ("f2fs: support dynamic reserve/release for device aliasing")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Chao Yu <chao@kernel.org>
+> Signed-off-by: Daeho Jeong <daehojeong@google.com>
+Reviewed-by: Chao Yu <chao@kernel.org>
 
-I remember modeling this after unix (and I think udp?) which seems to
-still use ingress_skb too. I wonder if the issue exists there too?
-
-Anyway, definitely not right for vsock. Thanks for the fix!
-
-Reviewed-by: Bobby Eshleman <bobbyeshleman@meta.com>
+Thanks,
