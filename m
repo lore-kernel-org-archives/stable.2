@@ -1,54 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.243
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207584;
-	b=y40mTA3I+4tC+hM/tuHi5ITCP8CgS8NWyUiaHmu5H+Fd/5IS5qlEkvoM1hybSgzp+nrf
-	 4BkHBjdEWWO3ehWjX3xKDdHtPib8hKk2vqIAgjEa8CS7Ehd1OWEHs2fj7tfBmXZqfWX3S
-	 CXH+ruiL5dfRNUiRaMqfQC6QmKwTLePs9nzxKC13PNyeWFFPGpTdtf4tg6BtigsGilVhx
-	 OD8btKZnYl8zsQR2wufKC2jqEXxdzdbh1SOKjhJv3Q2hu1BaNY3IBSaoHVv0M3gmPTih1
-	 yFsItpNZTZiyln/ihOtZLGWvkxxrydcVU5yfN+UqnqFvBfoxIBZxG7RXKpFls7j6LmQ==
+	t=1796207674;
+	b=VPlFAj4BFbYoQ8reCVl9M9/vaG9YwhBDKqxdDzsGfKf1scSkAuMPXjUlh6IDiqGilkWO
+	 mnxIe8nfdwUG2mfFfWnOKfsnZK788aoE1jYd2YKClP3HbaktUBZJzWL0x07sx9+cyT221
+	 qvLHSkvk/enxdipc//djkkSTuu362yohKWUc6YDIu4c3odls12UoqomApgqOQVvtzlvVw
+	 nAHApw85B81dmRsgp8j/1z8GGUHeFW7GmCN9vZxX0w8vos1R0msxzNvp5W0m1Oi7LeuYH
+	 ZoydVtMINHo6u0+JwLirEGWWk3pYlYVm8/4zx1IyeDVE3SkKGadP2w1TkwZC8M3Dzpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207584;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MNpPldhannw+BEUuziFmOdaTTrITCJIH+cA/lr7Nl14=;
-	b=OV1eLQEgTZNvlgLaQCsn+gQdRiKSx5IPZflC8q1jWEQH0x6rxMLC/5g0+7gdjxikkOvz
-	 SN8Uv3h2WUvezcgtjl2L6mg4WBXPEbkm3Bumf6+E0b7/XbA4/Y1HlMwlBs1yw6r10rBrv
-	 RHj8u5lfcD2AVTZuoLbfd5VKE93xpp+SiCkzTRwyEI0MR6aGglKFjXYKhXOA6iIBw1/zs
-	 XeZSuNMLqzTwxL6ZeqqiW/Gl3DUxd45kPgzDPchB0UOStgyG6b8pXI6RskKAKkafzhAmm
-	 NHpVvPldowLSEuBiT9laSozgeATRPM7HZgaOki42/WLtfAWt/trlMAnILNzUc8xnurQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207674;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 To:Cc:Subject:In-Reply-To:References:From:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=6mP5PT1/54ajMNgM4b2s2/DYSkAzObgL05ZO9rfxS9Q=;
+	b=G4LrEXqsFIV/j0i+qODDPWRFRxUhYl/7l22xQPwquPFgInJMK9abDdwJxlOjyJmXu9z1
+	 i2rHbiy4e+sViLP2ILHZQ8PVYbgA9tcCgipl4cm/e11uZrIkJ81REunq6bj6OmfBUB9sa
+	 kwtnzhONaffUIRAYkS6iFTc1TFL73zzSxsK9BajOr+4aEqNwF8ABkKX3XEcSs5+lxsTT4
+	 c+ImZCtslxRXt6YgGISQHnDARXYRs0BkWlJmSBqL0EkFQUd54+1hJms0ejvRwe3YJEg3U
+	 RdlV7eEsaWrWE4ok1o13om8Xp3Cg/ZBAANbkqVGQnwtV/9DEEPngrJyTrUCpA41Scvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d94kjxOh;
-	arc=none smtp.remote-ip=95.215.58.243
-Received: from mta1.migadu.com (out-243.mta1.migadu.com [95.215.58.243])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m+vJKqKf;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D05B0606A325
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:33:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D05B0606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 946D0606A32E
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 10:34:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 946D0606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d94kjxOh
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Dr6rGUc1UOX66+tCTGh+/5cib5xqiRAJLGvlmtdbtps=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796207580; v=1; x=1796812380;
- b=d94kjxOhanRF53TvsQpVgLVar7wCetLP20L4RplaC51X5FzHmSnrvivLz5z6HNwGK/WghcQs
- 0Mou0IyH1nvLEkY1hCPG+bDLEr7sCSHGAQPHSJoDPwGX561gDGsJJGLanGBPKEsPLdDflSFE7hC
- b2UtwSYn6z71KSN16l5yKC58=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f94f4352d214dc83;
-	Wed, 02 Dec 2026 10:33:00 +0000
-X-Mizu-Trace-ID: f94f4352d214dc83
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <8a328f18-1735-4114-924a-73ccda4d1aa0@linux.dev>
-Date: Wed, 2 Dec 2026 18:32:52 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m+vJKqKf
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso1552684f8f.1
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 02:34:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796207673; x=1796812473; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :from:references:in-reply-to:subject:cc:to:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6mP5PT1/54ajMNgM4b2s2/DYSkAzObgL05ZO9rfxS9Q=;
+        b=m+vJKqKfvgDZ5HnTuhtyxjfvFlC2nG7OBvpKXBY39eZJxmdOI46kzmUi2tTa6P29k1
+         HvVJRf8bnYAh+FHEcr0+PTJGUIo/l2RApTA12emGS/xFM6eLRg4/xPkzka8LpDxwFX60
+         LrEZnHbUMNPUlYt14m0bGSNv0zfkAJmR4nsbo29qtE3VpMCqO3PZ2DpL1v3u/N67qas8
+         ROrY+BlVekAMF9X3fdYFs7B8gjfR2VgxUc/KqHXrIet4YVQXbhJMCGORHsywXi/yKbp8
+         8IP8k7vI2sKDYoB3Mcis7dtKXZaXchX56JgXzctjFnsLTXu2KRAWcCDXOs65O7E1zwR+
+         BKaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796207673; x=1796812473;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :from:references:in-reply-to:subject:cc:to:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6mP5PT1/54ajMNgM4b2s2/DYSkAzObgL05ZO9rfxS9Q=;
+        b=XqryMOMwObWF/ph6xmPBuZFgiEBiyOBVI5VKk5xoNVF1MFvUc8aamo0K/6B4vYpvlM
+         cFitE5lrAPdIIC4QXQYvZje/tARuYb1JNET2XPtqNgq97JoPJKo/S3+8eojQSEsRQxyC
+         czMA0TsCBs0OBrA9SqVb4pGIy0iw7eL67/TX3BJAUQtfPjkYIn/zHbiegwDZ+ECt2pDw
+         d7xTsVrNscgI5oXzNRVOLmEbN8SpUuhNuLt4DE68GmKlh628xnKcZcqKfiBECT0OLyIv
+         6yII3PF0kt3pl2lTNgpgypGwllnWAHJgBlPhKJRDTy0FRIFz1P1GMNqT/8tfVAc8VCs3
+         GYYg==
+X-Forwarded-Encrypted: i=1; AL+hErGCDPn03aNM/6s9c0tLMe14j1Om5TNYqzBPxH74YwmHtGSjmxo59Ivrq+SlW6/WdtsA4HEfyTs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9BWmO3oD098tPp2S5IZkdWg0fy5TD5xRj8JPzJYNgBGstuFuKr
+	tCVk/SX/bWeTEo7fLtCxA1qZju6mhFePhsswhcHLwEKA1/XkvAPFTM9+
+X-Gm-Gg: AZFdTZdOA7FuiVQXPrYr7gr/wZhjiYv9gfJz0EcqZEgqk+2o7xN/4YQf6wBco/bCNNH
+	I68Y7SlmV1nrNId+c51Y8ZpX1+e3/A04hpPYR1V0yybvykfLhTHYup24SS9Mj6wfz7lntOmj0yF
+	342pO4FqPYEPyv6M6RWliYfeQ76zHlVmOxF1IpQypA8avidasbkQ+ZuxR/OKDQdWD1PxUoHBtAh
+	ADj+syDs5kBnawEnDrBrX0Jz232qHYYKkb87HtJTQtqBLZba/ppR3Q/4lIff3X8r3YNQxBbUq8d
+	hpA24SxnNkW97cQX65//+Gg0CC+VQRdfuX2Phd5OPOReNwIQAfiPjz1Jvjl1pFl5jpg4L1VxDBY
+	WIw4aJSF/A8bCVHSaruuqWt37VZE71nWGpCk3rerT+cLpx3kXHr8Z2RqsaZaLC5Bs6wOtwrOlGI
+	Inhh9PedOzBpA3cq0GYi8hmyMpH2GeNL8lYZ1viOeYe7DQ+Ez7DJtgt1LmJOUq590azvTL1R29e
+	qrSeUibB6CdLMrU+W9gTGPq4cL04JIW6zCphLMOZAsskx6iEXmxFNG2e7WaW7RFidgptBvHtifo
+	Y9Hjuy2Nb0T2s578P31AnWhfc00cFVqA00dBpAu2+cAzcdCUVsp8gbno2gDIwEyTbn6zMdbZ7RJ
+	wWf+3rPTAPzQ/yOES3w==
+X-Received: by 2002:a05:600c:3b10:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bbdb7730b9mr7156465e9.22.1796207672426;
+        Wed, 02 Dec 2026 02:34:32 -0800 (PST)
+Received: from [192.168.1.86] (93-51-0-189.ip298.fastwebnet.it. [93.51.0.189])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1454688125e9.13.2026.12.02.02.34.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:34:31 -0800 (PST)
+To: Andreas Haerter <ah@foundata.com>, Gris Ge <cnfourt@gmail.com>
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Ryder Lee <ryder.lee@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ stable@vger.kernel.org, Shayne Chen <shayne.chen@mediatek.com>,
+ Sean Wang <sean.wang@mediatek.com>,
+ Ming Yen Hsieh <mingyen.hsieh@mediatek.com>,
+ Devin Wittmayer <lucid_duck@justthetip.ca>,
+ Stella Liu <yu-ching.liu@mediatek.com>, Leon Yen <leon.yen@mediatek.com>,
+ linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH] wifi: mt76: mt7925: fix NULL dereference in CSA worker
+In-Reply-To: <20261106055710.222567-1-ah@foundata.com>
+References: <20261025140123.12056-1-cnfourt@gmail.com>
+ <20261106055710.222567-1-ah@foundata.com>
+From: Mattia Rombi <mattyro96@gmail.com>
+Date: Wed, 02 Dec 2026 11:34:30 +0100
+Message-ID: <179620767096.34185.3417221790955648382@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,94 +109,35 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: panic for md ddf (14disks/raid6) on kernel 6.6.161 but not on
- kernel 6.12.115
-To: Wang Yugui <wangyugui@e16-tech.com>, linux-raid@vger.kernel.org,
- "stable@vger.kernel.org" <stable@vger.kernel.org>, Song Liu
- <song@kernel.org>, yukuai@fygo.io, magiclinan@didiglobal.com,
- xiao@kernel.org, dannyshih@synology.com
-References: <20261109080740.EF23.409509F4@e16-tech.com>
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
-In-Reply-To: <20261109080740.EF23.409509F4@e16-tech.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
+On Fri, Nov 06, 2026 at 05:57 UTC, Andreas Haerter wrote:
+> It has happened once. Two earlier channel switches on this machine
+> completed normally, and the log does not show what tore the context
+> down.
 
+I hit the same oops in normal use on a ThinkPad with MT7925 (14c3:7925),
+running Bazzite's 7.3.5-ogc3.1.fc45 kernel (tainted G S OE; its
+mt7925_csa_work() disassembles to the upstream v7.3.5 code):
 
-On 11/9/26 8:07 AM, Wang Yugui wrote:
-> Hi,
-> 
-> I noticed a panic for md ddf(14disks/raid6) on kernel 6.6.161,
-> but not happen on kernel 6.12.115.
-> 
-> Call Trace:
->  <TASK>
->  percpu_ref_kill_and_confirm+0x39/0xc0
->  __mddev_suspend+0x5c/0x1e0
->  ? __kmem_cache_alloc_node+0x1bb/0x320
->  ? _kstrtoull+0x3b/0x90
->  raid_disks_store+0x4a/0x190
->  md_attr_store+0x84/0x100
->  kernfs_fop_write_iter+0x13b/0x1d0
->  vfs_write+0x2bf/0x3e0
->  ksys_write+0x63/0xe0
->  do_syscall_64+0x62/0x90
-> 
-> Do we need some backuport for kernel 6.6.y?
-> any advice please.
-> 
-> Best Regards
-> Wang Yugui (wangyugui@e16-tech.com)
-> 2026/11/09
+  BUG: kernel NULL pointer dereference, address: 0000000000000000
+  Workqueue: phy0 mt7925_csa_work [mt7925_common]
+  RIP: 0010:mt7925_csa_work+0x83/0x160 [mt7925_common]
+  RAX: 0000000000000000 RCX: 0000000000000fa0
 
-+Cc stable
+In my log a disconnect falls in the middle of a channel switch, and a
+second switch follows the reconnect:
 
+  10:27:28.49 CTRL-EVENT-STARTED-CHANNEL-SWITCH freq=5500 (80 MHz)
+  10:27:30.08 CTRL-EVENT-DISCONNECTED reason=3 locally_generated=1
+  10:27:32.84 CTRL-EVENT-CONNECTED, same BSS on 5500 MHz
+  10:27:34.12 CTRL-EVENT-STARTED-CHANNEL-SWITCH freq=5180 (80 MHz)
+  10:27:34.24 oops
 
-Anyone noticed it?
+The aftermath was the same as yours: WiFi never came back, the reboot
+hung on services that ignored SIGKILL, and the machine needed a forced
+power-off.
 
-I'm not an expert on md, but we hit the same panic on 6.6.160, at boot,
-on a box with Intel VROC (IMSM): 
+I have no reproducer and have not run the patch, so no Tested-by.
 
-  # mdadm --detail-platform
-         Platform : Intel(R) Virtual RAID on CPU
-          Version : 9.0.0.1240
-      RAID Levels : raid0 raid1 raid10 raid5
-   I/O Controller : /sys/devices/pci0000:1f/0000:1f:17.0 (SATA)
-            Port7 : /dev/sdb
-            Port6 : /dev/sda
-
-  # cat /proc/mdstat
-  md126 : active raid1 sdb[1] sda[0]
-        937687040 blocks super external:/md127/0 [2/2] [UU]
-
-  md127 : inactive sda[1](S) sdb[0](S)
-        10402 blocks super external:imsm
-
-
-
-
-The array uses external metadata, same as your ddf case. For such
-arrays mdadm writes raid_disks via sysfs before the array is running.
-
-
-Since 1362a246c12a6 ("md: suspend array while updating raid_disks via
-sysfs"), that write goes into:
-    raid_disks_store()
-      mddev_suspend_and_lock()
-        __mddev_suspend()
-          percpu_ref_kill(&mddev->active_io)    <-- panic
-
-
-In 6.6.y active_io is initialized here, which has not run yet:
-    md_run()
-      percpu_ref_init(&mddev->active_io, ...)
-
-Mainline (and 6.12.y) does not panic because active_io is initialized
-when the mddev is allocated:
-    mddev_init()
-      percpu_ref_init(&mddev->active_io, ...)
-
-
-Is 1362a246c12a6 suitable for 6.6.y? Or am I missing something?
-
+Thanks,
+Mattia Rombi
