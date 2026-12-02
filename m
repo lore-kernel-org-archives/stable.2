@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221071;
-	b=fXaXSt6mRKFicAR9W/MmB732ygXYDcQaWT+2UxU3NrhjZJ5uy22FaJYN8VIPzfEcTa/R
-	 wIyMnqWROhEtsec58H1NeyBQ4+d0qRbior71kOnmrDOmYGJDIobyRtl/BevsBZFlzquuB
-	 0zG9oJUNbmSYvbo6+0lbECvEfbyHwRFHQy73lroLb0+L12HJjlfVgDdPkdV0u8Mp7AH0s
-	 v4rW/uQINeI5M+ln0YWvgSBdimO6VQ9byAgiGiRNQiUJH9GxW+rSqQOkQADaXOfX9uggw
-	 9JLPYnt26UVdEmqif6OUbwy2xG+XFAhOivMU9DIXzkznGi69+2VHnv+YUaeOVrTmf8A==
+	t=1796221075;
+	b=fo8xvPk2AjCh0yiJWk3wzm6qOBuFOP58KA+2LuhEcztdMjeCduqPnBLNo/7o9aJnR5mY
+	 kktQ19FILojRySq/FY9fT9K3jnpGzzWnFnvaWPBo4+QlClQ9MPQABRLNQYxi893JDhZgP
+	 pP2CxGl/f0YZlqqAyebCViTRnBmbCbMmOf8m4JK8zZ6IZ42hwt7ZNc3ezpAF7BIP6zEuM
+	 1aUGJgf4G6lq6rGMOGHKvQJI3uHMTODeMx+bMxTNQMsUL4NSQWUYiMVE0jxZ5RBOqLPEX
+	 wL6kQ5K5CWMjb/VYK4ZTdsY4uBvs8pe/v4MyUPHDm3Tcrbh3O/vGala/wF3I4vfZJdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221075;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zCOHiR3dKn6WyIqss5SMa1X5PRlcX6uLQmrFphTlBmA=;
-	b=XxE1JcJn21cERRFEikCvCch+BFVq9S4IJMXM/8clIFDPetv38L60xxUzBfbnfiSklI/W
-	 3O0a39oUJZ9YILYaE9FbSwQh3hOBGfntDKsDYfkUxfk4BCRRWjxm/CxO15+bVUG/uDjs5
-	 4aBc3dmS6d2CothyqXTN8ltCrdoCOY5hnqWVGSIqGdcIg9xdi9/vSIpLYcPaaSub6UROo
-	 0s0Z2qRVSKsgm81LOY/tW1bPLjJc9un/Om7g0toXdGLz52EVooUEZqzUaen7ONGO6GvRH
-	 0PGsX24RyP4CdDd0s6pLibFRq0hHE3m5Q02tyFsc8aidn2M524EQGsYLbWseY7CHfzg==
+	bh=YAqBNJ4XC2bDSjy5FNhBjQi+0BYxd6k/eU8k4taR4dI=;
+	b=giQOHE/hNgNhKzp2hpzImQi21Mpmu8pZO34zgnuYtY61r3KxtfcTbXdC74MGQlblkj7w
+	 /iO/mlBf1l+tmY9NgKJuCpAvfPz2fOLbuZBSAKJTka/XlERV4pYVCjtyHfD7F7Tn2CvDl
+	 gqqM4J6nB7iuz6s/dyysSbpqFkIIT9xMlxd6iYRKRoyEPQqjRmGcEm/fSRK9YZHEGPLVd
+	 CQO5Gm8O+7rE/xcfoVW34kki9urN2EUGGLjC+8QjlSWBVWGxfUB+uU3gge7O7NxNHFog/
+	 xaMbHjUe7TijtCgXBN3dD34uBekB+8KO1CB1mVloqm5WLHh46VNAhbio/JQYhAjp1XA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uMHnQfVu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y9bH+tym;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A0F606A32F
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:17:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29874606A32C
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uMHnQfVu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A34891F00899;
-	Wed,  2 Dec 2026 14:17:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y9bH+tym
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7AC21F000C1;
+	Wed,  2 Dec 2026 14:17:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221071;
-	bh=zCOHiR3dKn6WyIqss5SMa1X5PRlcX6uLQmrFphTlBmA=;
+	s=korg; t=1796221074;
+	bh=YAqBNJ4XC2bDSjy5FNhBjQi+0BYxd6k/eU8k4taR4dI=;
 	h=Subject:To:Cc:From:Date;
-	b=uMHnQfVuDFjB6g/NCNOOFOaLjTx0tjMDdTBnMVw78WY7PH7f/VooTYWBArh95Y99W
-	 v98gCtYK/QfodRTGSy3x8DbeHADgCpxhddvjpdvWspnG/99XxdciXcDz0yeK+aE0K+
-	 edxUZ4r2hFAavICimSDoohH6s98CYZte/US69Vf4=
-Subject: FAILED: patch "[PATCH] fuse: clear the old EOF tail before writeback-cache writes" failed to apply to 6.1-stable tree
+	b=Y9bH+tymxN5f4Nw9fSj3tkmp5MCNLbzSUu4yqpNjLRqjsMboaItbyvuq9m8i6Dd4p
+	 yTSD/cWA+d/PmQ7C91p7AhbXusaUq8GqmlMv13WbU2qNnYGZDz5h/odfzdx/sQ7PwU
+	 2K9qCL9rJC2Hhxhm7zArkqcYse7OPDm/y+gQKfqM=
+Subject: FAILED: patch "[PATCH] fuse: clear the old EOF tail before writeback-cache writes" failed to apply to 6.6-stable tree
 To: dennylin0707@gmail.com,mszeredi@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 02 Dec 2026 14:03:07 +0100
-Message-ID: <2026120207-drippy-elevate-f12b@gregkh>
+Message-ID: <2026120207-occupant-screen-0076@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x d9013d15b9379b323f1bcdfff7e7d96df537268a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120207-drippy-elevate-f12b@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120207-occupant-screen-0076@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
