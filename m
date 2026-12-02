@@ -1,138 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796186999;
-	b=cADDYOGsZFq4rUh6ADj/+gPH87opoLnqlD5uh+JJONa7vkAnK2oyjVaA6o8b4hyAN2g9
-	 8B8UHO571tJbC3Rx+qOk80n2VP/RX0gA2Qxqjkz0/KdukiVErAqncm3+Ww79ztPw1Ulj/
-	 XBpCKJamuvA5wklzIuJ0LrIVnQXfb5Sf/ZyLCZVq59PDYGGxhx8G1DUTfXIvTusPb6Y7c
-	 b3QlWs0dODYpeZoMfTyQSc6JllboYus91n0K15vEuZKaD3yxZgr/cZd5GZceLg7X6mF8n
-	 2QuS92fG0bSp8s1RuGeZE9ADgPnr8nSUQ+NVUs+l3NqiRejV+fzI6HvxiqIDLhfPoXw==
+	t=1796187068;
+	b=TKOebwwzf6GY/ZxrgPBXKrVagMQJt9uaFhekEMiCn+r1vCPZE4cxBnHUPQgaXuFeQr42
+	 2eC/Dsm8g0Ww9mZIl5Og7mY2m6TcNdXMCUSAAkXchk10Ei8Fr7iTf8RvOwNQjRHnblHnb
+	 oluTwZH/tyJLYBkNKLuFCCxmRkSS8TejhZX6ZjWHUApPhH5nqja6QM+EL+aIGLPYHg4jv
+	 3vdHWA6dHX929IQyWTSvHu+LKpQlnh7VY25Sc40dJ6Su4SQa3ekkkwQhGAv10NyYhwN5+
+	 hULhdEWGUV633D4dFtLowCaXNZumILc9WgarUa2rwTzvRXRaS/Mk5WDURT8+Y0kNQFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186999;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rbFXT5t0LDU699iyLKxCtH15pUlx7hl+N3VCb7b7RTA=;
-	b=TzWkMTT23/rmDiX36pKo7piuPhunYwhJqZ8OMWm+xXF3x7vFsNLy0o9cl147iRcL3W2c
-	 zOHHhM32d/rPRpvjo8iP9PdWHevjHz0XGhIu+KdekXSZpYwv0Xe3DLeAkQdqDPEeZq1WS
-	 FZNl8S0Lz5HaP5NuMygVS94eF8SOQ6n8KaiM3t1/+UhFrbGELn/9d2mO/xnpgg6/SAXPe
-	 t1O1AYTllpfrUfFRWmhXCm2LoKzmkcbtNlbkusUjH0bb4NvAZqjHULQLBbNl3MmplL8om
-	 xoELKtkSTIleOWvQ3DJmKDorzX67c11z/iykPlvWL+tbRPX04RUaVKjeZFaqemLzznA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796187068;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Orig-IP:X-Proofpoint-Spam-Details;
+	bh=/rCxsVb4LZ+bAGmLZk5t3iTGvn1Qr3wfS2EqMDbpob4=;
+	b=er93YX063pEun79UuI0eOllFsOo8tY9t8uqj59Gz5F6v+P24xPxuqoUptm2E/JiNbXf7
+	 hycdzS6xU9/E4Ho+icTQYCYDsklYWDhGewYeTkJR/M2UJN25hNTkkFQwJbWbc8X4D1FGx
+	 t32L9FxMhFDGmteY8ymmgo5fDn1nbTPS4iNgx0FqbWeG7oG/WAw7z+TbYyKdNQH4dQxF7
+	 EFlDBME0RLPoIoo+6nofaHuqah6ZFdGdw1Fa30L49TKG9BxC843VB57H2vCzqWw3lIcEC
+	 +X1FOaCxaoOBubEtOer/k0OeVCsIv9z1OjtII0Ry4qL0wgnVVtRRitxBqGBxv1P1z5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=flapping.org;
-	spf=pass smtp.mailfrom=flapping.org;
-	dkim=pass header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=MnP4iN0T;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=5s3A7GTO;
-	arc=none smtp.remote-ip=202.12.124.157
-Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
+	dmarc=pass header.from=nyu.edu;
+	spf=pass smtp.mailfrom=nyu.edu;
+	dkim=pass header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=20180315 header.b=gleF0SlO;
+	dkim=pass header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=nyu-googleapps1 header.b="si/PXFzp";
+	arc=none smtp.remote-ip=67.231.153.242
+Received: from mx0b-00256a01.pphosted.com (mx0b-00256a01.pphosted.com [67.231.153.242])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A5F9606A330
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 04:49:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A5F9606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=flapping.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flapping.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F99606A32A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 04:51:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50F99606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nyu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nyu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=flapping.org header.i=@flapping.org header.a=rsa-sha256 header.s=fm2 header.b=MnP4iN0T;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=5s3A7GTO
-Received: from phl-compute-09.internal (phl-compute-09.internal [10.202.2.49])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 9D2E67A00E4
-	for <stable@vger.kernel.org>; Tue,  1 Dec 2026 23:49:58 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-09.internal (MEProxy); Tue, 01 Dec 2026 23:49:58 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=flapping.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to; s=fm2; t=1796186994; x=1796273394; bh=rbFXT5t0LDU699iyLKxCt
-	H15pUlx7hl+N3VCb7b7RTA=; b=MnP4iN0TMQ96GoOtMrRZMv+abV+/eOX4Ryk16
-	UW/IQtNluMATy3qPdkc4tDoLiGhGBNFbsQ6gr8PZgEG6WWQDYE9FaTUYU5U2vThr
-	GBXsM6Q3Lho5+lBSZ6yZXwMmVEhqqMoAnI/PtN7MaU+xlCU7QqdgIqXf+WpEGU5R
-	EfimVnVVojwdW+6pttsbiJrSHBaqHujFnY5nHLqMq8+av+/UYTtnFlBAfP9GGSdS
-	Ai7k/NTxuq0AMRQUruLT5gwFIaEP7Sf37BHGkVllDG3sTHjrr/v58YkO/w85cJtf
-	AZwR5jutIUuPQq1mLa5E/0dEH3ULBK/DZN6Ss1JWARPULEuTw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796186994; x=1796273394; bh=rbFXT5t0LDU699iyLKxCtH15pUlx7hl+N3V
-	Cb7b7RTA=; b=5s3A7GTOC3DBFzYcJf122q+bm5OIXZ1e5gNOc033STDZATy5RVT
-	MAcm4Oc5MabNsat4xtLezZTcpFd0Ayt0teFuWQ9EqrnAso7VFjBxrDQxx1zpg0TW
-	ttEbDwQ99uurAHaTgJJJtSoQRIPvsApNCOM3SYhl6iZop2feb/jbUm0jhmVVjyx+
-	mh9HSWLIR222K+B9EK0zO1bu4zKZV6rPlK6lRFepwfhC8aFSI6oysJwcE+VLnfts
-	z7HKtRZH0HgXtTYWcX7KSPgw92o3wCB4p6aUTwCFQFUD3RHx1A1Anl6Ae+a/2YU0
-	yh5KmjNBONKwAoOO7Hsxcxz2sGJKszbEhsQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=flapping.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796186994; d=flapping.org;
-	mf=PHRvbW9AZmxhcHBpbmcub3JnPg==;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:dz38BQoE7yRDOALI7CkzbkGmwvcOZY5gs4XwLwv3kWXrhcc
-	BazU2kW/LAR6+oQboGZ1gv8UkZcjgBq42a498fisNH8VZEu3mRYdyFS0Dui7WhMV
-	TxYbcysbsJOPvD0ZulSgq4Q2JPwPUwPASfpKJLxZo83YCnpRXQZvBHIwr8pTO4mt
-	HqX8BabDNwXLwdXgbcazpQRQADStWlsagAkTl/jO2rItw3GlVU7zM2ER2zLZzFB8
-	+2Njk48ArkcKQ/Z132PpPzU1UE7P98VeezSe38p0frpvXRP/p9EB5qipumDIQshP
-	K1I9ZSOY4CH+hcCKiWB88CgIn2FZtDFbVughHBQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:d0bqbQVujxAU1gRJE9xmr7KIqO44/04ra8sc77cX8r0=:+e3N8PJCCBNqCUMH/VBCiQO9bgWciCO5u7dWmCq2siw=;
-X-ME-Sender: <xms:caMPa_3tOdlVGficKw_xNUHTkVpOMF7ZQKotQkxLfU8e4-AEKZFzFA>
-    <xme:caMPa98hmnVeCVkQ-SeSq9mpr_Y9znhThNvfQ-kFv2PFsSAOobFl46mLfbyDWU4vc
-    fxcNAiq8_EkBD4jYvRC45uwh6LEb2tePoyUqSLr2YrCUmJ4qlJIGIc_>
-X-ME-Received: <xmr:caMPa9PMen9_Ub_mfHslNgSGnFwJyRk5W1kIonuPo2OWL_14jfX0S9qsuW1OvQ6G_KoNHdQhdA23vEsBUpI>
-X-ME-Proxy-Cause: dmFkZTFahoMMV8IcBu3choQ+suFmfbp7yZd6guthAB5DgcTcHx7dA3Rz2Pl4ljWdTg+MBv
-    W1aQ0KjjeHr8u8VVxf0O0dFiGbcsJhD0EEqBr2rp9Yuw5ly79NZyaxMGByCbl/kB9GRMa7
-    UNDQcCj/H68q0pvqf5DWDwmWNU/IhzzHpsvjk3v0gguvtAPdgdoXdkNB3wkV0/Lbz9mkr0
-    f7Fji3gKEjSm8cD+rXilx7IoxTCic/ETXH3OnkQEfHhmb6ad08nt1JpX0aVGqP6xCanQBN
-    2MMCU2G9f+nIEAF6u55S+Ah8i7lkIWS8Gq88FvRCG1tcieRTpGpNT35SuE9ulkuS1KyWX+
-    0ywrA57HRUmt95lu9KHWTysw0f0BiTEyXogpPFNzkgpgQ2uh2OMS3yiEP9Xm76iyUPswY9
-    f1Gb745E/lkL+qf/tigxxjaRov+oQ6P6We7PNEJuhXxq3KIdYeJEEXbQW0RiBBedLZD/eo
-    MRtldjqGYrATxTB6bj3KNlY2cpYn/aOmmy6E1d/SiB/3upyrsLPN9BsOmdHJxUa07QXIii
-    4apUa4DTfLtFJkxav6+7GVQeybtUCiefExse5f0KkFHQiOIRNQ1lXLclYAfFmR/Ai7g8sb
-    wi+m/r4TRO13CtZT3C0HiywXBCvNCw1NgP4kEg0kB6e6uXs64DhZB4+5zUdw
-X-ME-Proxy: <xmx:caMPaxB_g0-0vBojbNVtsF67-e9J7oDksETENDE8PTQYyEALG9bgnA>
-    <xmx:caMPa_NObTg66UAoV9SdOBbv3ZVAz87JYPY5GjLaUMuyaEP5uoPqqg>
-    <xmx:caMPa3Y1VxCPlZ7ip85JKYavDcBDcwkzjtYFGtcjYmULqhyBfHUTeg>
-    <xmx:caMPa-OCQgrIKjbGYm42p0ne2_sb8QFzBYhyR2ne2n7J0Fn1BHGoLw>
-    <xmx:cqMPa7OUmbzOiSJRXU-OjOHRUG85X7CPt_G0IaPZMtMX8bUsAHbtfIRt>
-Feedback-ID: i51fe4b43:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 1 Dec 2026 23:49:48 -0500 (EST)
-From: FUJITA Tomonori <tomo@flapping.org>
-To: ojeda@kernel.org
-Cc: a.hindborg@kernel.org,
-	acourbot@nvidia.com,
-	aliceryhl@google.com,
-	bjorn3_gh@protonmail.com,
-	boqun@kernel.org,
-	chleroy@kernel.org,
-	dakr@kernel.org,
-	daniel.almeida@collabora.com,
-	gary@garyguo.net,
-	linkmauve@linkmauve.fr,
-	linuxppc-dev@lists.ozlabs.org,
-	lossin@kernel.org,
-	maddy@linux.ibm.com,
-	mkchauras@gmail.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com,
-	tamird@kernel.org,
-	tmgross@umich.edu,
-	work@onurozkan.dev,
-	rust-for-linux@vger.kernel.org,
-	FUJITA Tomonori <fujita.tomonori@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v1] rust: bug: use the WARN_ON() helper on powerpc
-Date: Wed,  2 Dec 2026 13:49:15 +0900
-Message-ID: <20261202044915.1463133-1-tomo@flapping.org>
+	dkim=pass (2048-bit key) header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=20180315 header.b=gleF0SlO;
+	dkim=pass (2048-bit key) header.d=nyu.edu header.i=@nyu.edu header.a=rsa-sha256 header.s=nyu-googleapps1 header.b=si/PXFzp
+Received: from pps.filterd (m0119691.ppops.net [127.0.0.1])
+	by mx0b-00256a01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NZhcV2292891
+	for <stable@vger.kernel.org>; Tue, 1 Dec 2026 23:51:01 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nyu.edu; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=20180315; bh=/rCxsVb4LZ+bAGmLZk5t3iTGvn1Qr3wfS2Eq
+	MDbpob4=; b=gleF0SlO3Qmq85+soPJO5Xz8ciSJrZ4EKvRkoJj07/hGxJJhk84x
+	L+CZ+n/vKWkEZf77sNn6+91e7iSM9f+xHvbdsiWx0YPHyzYkpfk6enZv4AxjOii1
+	9iLu+2Tz85HeIZl4kZUswmAI0xZuB9FPfxnpsYK1a1EuvqsljMVeAKCNqMB85mjE
+	IjXOhGtlRVLrWG6bNsXHR3J5mzIC3pVK92i9FvnHJT3smmiiWdmGVrO+J1XFfe9f
+	T4Jty5oKvKGheP8Uzu6t8gytLS7A+jtcBsvobA2hY7GLHx70NXc0VogACHrQbDik
+	7Bw2xQ4BmW4BjU0bU0VNIohHJ3/KNzzfog==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0b-00256a01.pphosted.com (PPS) with ESMTPS id 4ja81vbesj-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Tue, 01 Dec 2026 23:51:00 -0500 (EST)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94967c6d4f4so1441974285a.2
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 20:51:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=nyu.edu; s=nyu-googleapps1; t=1796187060; x=1796791860; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/rCxsVb4LZ+bAGmLZk5t3iTGvn1Qr3wfS2EqMDbpob4=;
+        b=si/PXFzpSzEz91eKxWV5lQ5D5HDf7/fLsR+jhZu1frCGmiZx7aNzZcxeIDPEKi3YxP
+         vAKtsss3a1Mb/n56t8FQ3Fte6mXXP+3bhcj6h0j17rwzhy8tO2yb0o61e2TqbF83N/Q1
+         sjNPOdagtyb96n7t3MshYJSReD5rZVFBxC7Ul4FQ39LIc5XxuCOGi5zvbB2bVM4I2xF4
+         j1AEcHMzyJMdJoQ9s23+gURzTFd+wkmHgeUIuB9R0pklaZJzUcgUCoBBVGTHb5FMJLIx
+         fy9nOjnSHP9I7BC/N+oGy2IAaFObBTTf6WjSI3iPnowhhV5OZtKr9YSMYTpVuxU2D4Hv
+         TnFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796187060; x=1796791860;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/rCxsVb4LZ+bAGmLZk5t3iTGvn1Qr3wfS2EqMDbpob4=;
+        b=Z0B1bYQqR8rvgC/RqxgINoWsBv8qbbixnIWM2/uTvQPKzjOxf5in511ICUmNwuC8Ga
+         z3mYBTQOlacT9KCLNT98rMh/O1+XEEzRWD+ulMcHpfZjd2Hv+tDPoJmaJCnk17rtpWb5
+         h/Yq9ZhyEjlaPK5pxuzPil7zL5Jy8cPKZzAdcc0CtwHTJK1BM6gyw+2RjQA0dT8gxXPL
+         0fMwXgh6FuxuQQa6no7+qlZGM/Lh0oG8aJiJQEZcIHp1oxXZOq0bbsGYn+m3o/ppDNUG
+         EPM3OYTtw/nb3ljfrVZxdqDqfhd+TuiEcpB6klqjymVjm+JgSKeNjUp4k2sZxX73er2w
+         XhvQ==
+X-Forwarded-Encrypted: i=1; AL+hErEwmEpfFE3MSqrhYtwA4qZpKEEgmFeZ87jSP/LSvT5Z479gGY5xQtqUgaW+JpqJID8k5Yc2hac=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9CaLbQBxTcZdWvHGKIKhqgxR/MGIeapdlgI60HANjTVHddTjqy
+	AhuwVZfIm7VGhAKef7GbsdZ0h0FWoUVu41cLaqd/Ven6gDuql5Dyt2cwv49GGbmXggZw9nzwGFy
+	O9QJUvASGfAqxkJpCjcZ9IdZue6Qj7i5j7nbbjXOTUFTO2e/5iuAzQ/4=
+X-Gm-Gg: AZFdTZfWVB67AAtgJyC41vGA3ZVsO+DdYQpWD3bJWHm8GdiZwa8MVTZNq69MYVeHGIq
+	8ckD/x0ksZ0GJIb7xZyJGJhiyYN93ms5LSbPtKTwHZDvkRhlddwYDl2Zdd166qymTR+rJnsQqBK
+	aAn/PcEk8XizC60GmhiVg8SlyUpOEDSwQjZLT1sbFdgxxP0H5r8EVtFq1Z9CUOA3FIc3sx+fyxh
+	4FqQbiv0bkerUTfflyTJwCyBK6h/M9FtbyebKCmknd8uiIw7U40KirMYCyI/utR1cABJRZoMFbC
+	NaBD3RG4lVX5a8JJXduVaGTZPWSk1KaMjUL8uSW4vo1dLpL4Y7sMab6AAz7gI5GAlMsVtxCuyns
+	Ot74ATcvrz3AjDeRpMaH3PQ/BCCfJ50IIVTGN8X/ssnzfJQm3Qq6F59EqhbC0asZ1/JGU1xRkrA
+	race7D8fgbtA==
+X-Received: by 2002:a05:620a:17aa:b0:93f:232f:658c with SMTP id af79cd13be357-949bab69207mr7651600285a.71.1796187060029;
+        Tue, 01 Dec 2026 20:51:00 -0800 (PST)
+X-Received: by 2002:a05:620a:17aa:b0:93f:232f:658c with SMTP id af79cd13be357-949bab69207mr7651597985a.71.1796187059436;
+        Tue, 01 Dec 2026 20:50:59 -0800 (PST)
+Received: from jerrythepro.nyu.edu (216-165-95-171.natpool.nyu.edu. [216.165.95.171])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a0189dbcesm1945973685a.13.2026.12.01.20.50.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 20:50:59 -0800 (PST)
+From: Kaho Jiang <kj2864@nyu.edu>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
+        Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org, co+408fcc361565713f@bugs.sh,
+        Kaho Jiang <kj2864@nyu.edu>
+Subject: [PATCH v5 1/2] ceph: Use unsigned types for snapshot split counts
+Date: Tue,  1 Dec 2026 23:50:40 -0500
+Message-ID: <20261202045041.130195-1-kj2864@nyu.edu>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -143,82 +118,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=C7F8WgP+ c=1 sm=1 tr=0 ts=6b0fa3b4 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=KedNMhGAb3LEZ+tc39L0GQ==:17
+ a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10 a=S0S_EcBMpFAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=Se5WoFf3ZZRiLcel0nel:22 a=tr4woWNwjDflhTIOjkZU:22
+ a=VwQbUJbxAAAA:8 a=09FrV-9A3yaSbjUTAGAA:9 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-ORIG-GUID: 1vAq-mAbM5-0lN3-w0nqW8POp1RXwcvC
+X-Proofpoint-GUID: 1vAq-mAbM5-0lN3-w0nqW8POp1RXwcvC
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAxOCBTYWx0ZWRfX8ogrn+ylrtL2
+ LjibQERNoI1MrX34SVWQvB+sgwrcuRBexW9rFF4zDhzkbnnpP59pof4KqFtswVAyx7+5jkn5coR
+ z1iAwH5jQWIlRdxgVFVfQV+3Qo7Q97Q=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAxOCBTYWx0ZWRfX8B7hkb6Fqhma
+ L3IvlfG3QBkQbqVfnq/OsLFoiXFQSE52aBHbOKLooxJOGFJH4/SMUfR12JcTK+2gSSNPlXba3A6
+ 2sGT/YtAGXNFAcAaWLoNoFjSnWx4gM7D2VEw5QH3jjGMRzcmiB9bY81UWd/+eq9blXq+ndHeDUa
+ EWFd7CLtdGpl1LyNPsf7atuEYPJEAUgrYW+3GK0PneCL/oFpN6ti7YFa3fEZBFjNfxprjKQ1CVL
+ vTkAU0TPBgr28ISlofglyXUWDCfCC6yPvIPqFjilo0sJh+jpY2Tjqg3XpmUoCyAIe5mgBoBoFCc
+ QeAZlTT+K+Yy2UHF2572J9VcFfSwJr6FuBXsvWO/59Vi061Ta6Fn0BgYWFDk1bYrWR0ADy87kjm
+ reCQ467rgZJPUyj4he0VMrNnz+bTjxoJTYnbHwUgaRGrsM83xFldrZmjC3nDoXG5x+YMeugmtKp
+ KYrhsDSsmBWYRou2PkA==
+X-Orig-IP: 209.85.222.199
+X-Proofpoint-Spam-Details: rule=outbound_bp_notspam policy=outbound_bp score=0
+ spamscore=0 bulkscore=0 suspectscore=0 malwarescore=0 phishscore=0
+ priorityscore=1501 adultscore=0 lowpriorityscore=0 clxscore=1015
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020018
 
-From: FUJITA Tomonori <fujita.tomonori@gmail.com>
+ceph_handle_snap() stores the unsigned 32-bit split counts from the
+message header in signed integers. Values with the high bit set become
+negative and, on 64-bit systems, cause the subsequent pointer arithmetic
+to move backwards before the message buffer.
 
-Commit 73b741adb264 ("rust: Add PowerPC support") allows CONFIG_RUST=y
-on powerpc. But powerpc does not define ARCH_WARN_ASM and
-ARCH_WARN_REACHABLE, which warn_on! needs, so the build fails:
+BUG: KASAN: slab-out-of-bounds in ceph_update_snap_trace (fs/ceph/snap.c:815)
+Read of size 8 at addr ffff888024f45478 by task kworker/1:3/2220
+CPU: 1 UID: 0 PID: 2220 Comm: kworker/1:3 Not tainted 7.4.0-rc2-g7475ea8b5861 #1 PREEMPT(full)
+Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Workqueue: ceph-msgr ceph_con_workfn
+Call Trace:
+ <TASK>
+ dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+ print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+ ceph_update_snap_trace (fs/ceph/snap.c:815)
+ ceph_handle_snap (fs/ceph/snap.c:1057)
+ __pfx_ceph_update_snap_trace (./include/linux/list.h:172)
+ down_write (kernel/locking/rwsem.c:1350 kernel/locking/rwsem.c:1356 kernel/locking/rwsem.c:1632)
+ __pfx_down_write (kernel/locking/rwsem.c:602)
+ ceph_handle_snap (fs/ceph/snap.c:1158)
+ mds_dispatch (fs/ceph/mds_client.c:7298)
+ find_held_lock (kernel/locking/lockdep.c:5401)
+ ceph_con_process_message (net/ceph/messenger.c:1413)
+ ceph_con_process_message (net/ceph/messenger.c:1424)
+ ceph_con_in_msg_alloc (net/ceph/messenger.c:2094)
+ ceph_con_v1_try_read (net/ceph/messenger_v1.c:1434)
+ ceph_con_workfn (net/ceph/messenger.c:1576)
+ process_one_work (kernel/workqueue.c:3495)
+ worker_thread (kernel/workqueue.c:3578 kernel/workqueue.c:3659)
+ kthread (kernel/kthread.c:436)
+ ret_from_fork (arch/x86/kernel/process.c:158)
+ ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
+ </TASK>
+Kernel Offset: disabled
 
-  error: no rules expected `ARCH_WARN_ASM`
-     --> rust/kernel/generated_arch_warn_asm.rs:1:28
+Use u32 for both counts and validate both split arrays against the
+remaining message buffer before advancing the decode pointer. Use
+size_mul() to detect multiplication overflow on 32-bit systems, and
+ceph_decode_skip_n() for checked skips in the non-split branch.
 
-Until commit 59cf3a5bda61 ("rust: sync: add SRCU abstraction") added
-a user in the kernel crate, only binder used warn_on!, so the default
-build worked. Now every powerpc build with CONFIG_RUST=y fails.
-
-Use the WARN_ON() helper on powerpc, as LoongArch and ARM already do.
-
-Fixes: 73b741adb264 ("rust: Add PowerPC support")
+Fixes: 963b61eb041e ("ceph: snapshot management")
 Cc: stable@vger.kernel.org
-Reported-by: Link Mauve <linkmauve@linkmauve.fr>
-Closes: https://lore.kernel.org/all/as08wgiYOGOx5Jzo@desktop/
-Signed-off-by: FUJITA Tomonori <fujita.tomonori@gmail.com>
+Reported-by: co+408fcc361565713f@bugs.sh
+Assisted-by: LLM
+Signed-off-by: Kaho Jiang <kj2864@nyu.edu>
 ---
-A patch that adds ARCH_WARN_ASM for powerpc was posted [1], but
-it has not been merged yet. This patch makes the build work until then.
+ fs/ceph/snap.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-[1] https://lore.kernel.org/all/20260922054311.906816-1-mkchauras@gmail.com/
-
- rust/kernel/bug.rs | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
-
-diff --git a/rust/kernel/bug.rs b/rust/kernel/bug.rs
-index 3b40b0bd37b5..4e4e370237f7 100644
---- a/rust/kernel/bug.rs
-+++ b/rust/kernel/bug.rs
-@@ -9,7 +9,13 @@
- #[macro_export]
- #[doc(hidden)]
- #[cfg(not(testlib))]
--#[cfg(all(CONFIG_BUG, not(CONFIG_UML), not(CONFIG_LOONGARCH), not(CONFIG_ARM)))]
-+#[cfg(all(
-+    CONFIG_BUG,
-+    not(CONFIG_UML),
-+    not(CONFIG_LOONGARCH),
-+    not(CONFIG_ARM),
-+    not(CONFIG_PPC)
-+))]
- #[cfg(CONFIG_DEBUG_BUGVERBOSE)]
- macro_rules! warn_flags {
-     ($file:expr, $flags:expr) => {
-@@ -49,7 +55,13 @@ macro_rules! warn_flags {
- #[macro_export]
- #[doc(hidden)]
- #[cfg(not(testlib))]
--#[cfg(all(CONFIG_BUG, not(CONFIG_UML), not(CONFIG_LOONGARCH), not(CONFIG_ARM)))]
-+#[cfg(all(
-+    CONFIG_BUG,
-+    not(CONFIG_UML),
-+    not(CONFIG_LOONGARCH),
-+    not(CONFIG_ARM),
-+    not(CONFIG_PPC)
-+))]
- #[cfg(not(CONFIG_DEBUG_BUGVERBOSE))]
- macro_rules! warn_flags {
-     ($file:expr, $flags:expr) => {
-@@ -106,7 +118,7 @@ macro_rules! warn_flags {
- #[macro_export]
- #[doc(hidden)]
- #[cfg(not(testlib))]
--#[cfg(all(CONFIG_BUG, any(CONFIG_LOONGARCH, CONFIG_ARM)))]
-+#[cfg(all(CONFIG_BUG, any(CONFIG_LOONGARCH, CONFIG_ARM, CONFIG_PPC)))]
- macro_rules! warn_flags {
-     ($file:expr, $flags:expr) => {
-         if false {
-
-base-commit: 82d8023ec40420ed61d7a96a173ef862741f1753
+diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+index 54c022d1fd68..3a1b3beaacf5 100644
+--- a/fs/ceph/snap.c
++++ b/fs/ceph/snap.c
+@@ -1039,7 +1039,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 	void *p = msg->front.iov_base;
+ 	void *e = p + msg->front.iov_len;
+ 	struct ceph_mds_snap_head *h;
+-	int num_split_inos, num_split_realms;
++	u32 num_split_inos, num_split_realms;
+ 	__le64 *split_inos = NULL, *split_realms = NULL;
+ 	int i;
+ 	int locked_rwsem = 0;
+@@ -1076,8 +1076,10 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 		 * child.
+ 		 */
+ 		split_inos = p;
++		ceph_decode_need(&p, e, size_mul(num_split_inos, sizeof(u64)), bad);
+ 		p += sizeof(u64) * num_split_inos;
+ 		split_realms = p;
++		ceph_decode_need(&p, e, size_mul(num_split_realms, sizeof(u64)), bad);
+ 		p += sizeof(u64) * num_split_realms;
+ 		ceph_decode_need(&p, e, sizeof(*ri), bad);
+ 		/* we will peek at realm info here, but will _not_
+@@ -1156,8 +1158,8 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 		 * positioned at the start of realm info, as expected by
+ 		 * ceph_update_snap_trace().
+ 		 */
+-		p += sizeof(u64) * num_split_inos;
+-		p += sizeof(u64) * num_split_realms;
++		ceph_decode_skip_n(&p, e, size_mul(num_split_inos, sizeof(u64)), bad);
++		ceph_decode_skip_n(&p, e, size_mul(num_split_realms, sizeof(u64)), bad);
+ 	}
+ 
+ 	/*
 -- 
 2.43.0
 
