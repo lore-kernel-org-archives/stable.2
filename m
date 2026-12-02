@@ -1,49 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201949;
-	b=GWePXLMSyaVhBgKLtOLz/9BcWsdGxqwKOFiblRcs6nkmWEaYwX4svpcSJ0gSzpg0X43T
-	 XrG/ys0xaemmJbe4MK7aXgZjGJO6cYqneoVXfKoSEWVxbFbdAPpKz6PJxCsDLNiS3rFFt
-	 dvDPCJhspwIgU7ckttjVvJL6HyCdYNJ9zFWdPJt2g1BFWxgsOin0Ga5j2EXnaeZoI5VQn
-	 zjcougULorxORwEk2LpdkhlPfOdYB/edP1v+3WVFpANtTKDwNeCj4qnHi+2dg93pLcKC2
-	 UuHsxLImPphw+Yw/nPV8A7IFp1hSr78J/VPKJAKh9kCLODHowiRgwkDQDGroAS75rjg==
+	t=1796202183;
+	b=IjnDkzRPBX0toUPVvImf5yu267Bu4RKqyhfSpKfmlUCdxHyeKrFAdtYwgeTrOyeUeR1O
+	 FdzuhxZa8jFWcRH9Zc60ylpHn1AqKJOFZf/lNCVacGgViOeoA6RNj0zdAcvRaGh7W5cuj
+	 IsIHdNiL/wIe835jjGZonjRKeiLh4f3C2/4TOZJ6gTZa974JgCbrRhpc48Obrh/eGr3x5
+	 DwPk68nKrXP9cih2Q8zGRAVgOVlpXahGdU7mEl82S8iHkph/ZGbkd3VHz72hNVmFABFiG
+	 Ia8vku1LRlBqrZ7GihnasdAyzVZeed2DPyguzUhRoKiov88ZlQQZdzk2WeSiLyf6G+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201949;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Pdt04Q+lP75LEv98gsQarQnrKp2EgQoWKPkV0LudkTA=;
-	b=fpsbFX8y8dOB4bAMnmiayIiHF+nXwypPE4cE2PeJG5qJ8qLNnr0ZMb8L6jRwn9Dilldy
-	 O8QXU6vG8ZMFDJ/015lyt9IfLFaNQ0MX1syQUcJHUb1ZRZNytwtkXX/49vMfT5KN314jb
-	 wG1bmmeUGeH7dcFsr5mZHZF4O/F0JTo2kCjzLEhAnj2v0HCmT1FLpK4JQcCjp6H3IEDIw
-	 h3McUwSXOeOaVXZ1qPPCMWHDdLgILDIJ1MC82NF9n0pnSYvxwNXJP1wH9q3AScWEWj2ep
-	 fIb1yjXljZ4W5drjhc+R3wbVczHR99y9jhb0nNoyWri+S/e4IjCb0p27+OwkA9AQ+gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202183;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=eZue3mAhWCpLKF+B7Zv8V04hllif+Qth0swcsuJc5Ng=;
+	b=4zgIj6Myan1bTlgu6yJdG/MULBx2JOjH+zGlTC0E6feA9glctbM9eG7vKR7TwwS03XcZ
+	 rV3ViV4d9myjT5RkcjKOtZi5Snh4McSXsRcmWR3d6hxASXo6CIkBiyfiNXvN1JYHZJ0up
+	 T2+URxibhlil4V6E5Vr1H4s5NnEpEEOdgEx5lR5vbqzv7U9Q6t+exwBgV256ZgxIWqT3O
+	 fLsrAPEKikxF7iPoTajnyxyjKKo1Rce01nra0rnkD5krTe12+bqTNkAKNEOrQbw+j/oaS
+	 DXL3p4MPqzzqAX1QJQ3wNivqzGLzadbAB4rp9LpvS1UM7NMfAI/N/O5jR4OWNZOS74w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=CPwGrUXE;
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOi1iHex;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3B7E606A327;
-	Wed,  2 Dec 2026 08:59:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3B7E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D4D4606A31A;
+	Wed,  2 Dec 2026 09:03:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=CPwGrUXE
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796201944; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=Pdt04Q+lP75LEv98gsQarQnrKp2EgQoWKPkV0LudkTA=;
-	b=CPwGrUXE8Hkafc6+FLo7TiYH9SMzkj2UXLPEFE71l6MVH3F+IJEZT0H2thXv4Uc7iYwWwIOvmb5vMpjPMFjRFpdlgFksSOoV6ja5DNhFi+yGqBixCtBtwIwWsim6qtwmF+wQ+uomUpd6JiKB2yYpgIY8Of89oeO1kRsziLXTf9o=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG95GVL_1796201935;
-Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG95GVL_1796201935 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 16:58:58 +0800
-Message-ID: <1bdd5934-39e1-44c6-b9c5-6bbac87eeb24@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 16:58:55 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BOi1iHex
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3612B1F00893;
+	Wed,  2 Dec 2026 09:03:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796202183;
+	bh=eZue3mAhWCpLKF+B7Zv8V04hllif+Qth0swcsuJc5Ng=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=BOi1iHexve1TcOxqVi9uQmgdfT0YAPdGTh17l+LUxEFMbSdqv0CEBpFYje83Ew8de
+	 W6AFggyh3tpbs7JxYcBbvrvuTyH4ottd5f0e5TyBU4hTTrx+ezukWKMWsnJjimHQ+s
+	 RFLro7mzYXN4LvpWM2VmgufL+ZF9fcTTsN/ZJfCUDt6d/AlmuLbh9tz7c42yyiJfQR
+	 MrhxUAWZotdnqM74cTjqSy9XEuP67qp28EiR3Op6xhoDmBUDbHZ2Tc+3OasE6+b5pU
+	 yxzPFfxELFSZsIi2lL1M1c4ZoSVnvDvdYdL7/nPhXIZqwFMW5iJRH3KSO8fhb8FtkS
+	 V68NEoVd0rwBg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xYgEu-0000000600b-3yqO;
+	Wed, 02 Dec 2026 09:03:01 +0000
+Date: Wed, 02 Dec 2026 09:03:00 +0000
+Message-ID: <86fqwgxdff.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Brad Fitzpatrick <bradfitz@tailscale.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] KVM: arm64: GICv3: Keep active LPIs in the LRs
+In-Reply-To: <CAMkNuKBqUQfxujoOxJ5VEUCmJx8km5YyX1jFVJoDQswr2Gju1g@mail.gmail.com>
+References: <20261126-bradfitz-kvm_lpi_active-v1-1-9ff28176bf66@tailscale.com>
+	<86y0agx9om.wl-maz@kernel.org>
+	<CAMkNuKA0ogr-1pkL8Zg+cS_pwsF37mL=He7V-XowhvtUpWL5DA@mail.gmail.com>
+	<CAMkNuKBqUQfxujoOxJ5VEUCmJx8km5YyX1jFVJoDQswr2Gju1g@mail.gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,105 +80,81 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 06/32] mm/shmem: seal the size of SysV and shared anon
- files
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261129-fixes_core_3-v1-6-f66094116801@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: bradfitz@tailscale.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
+On Wed, 02 Dec 2026 05:27:40 +0000,
+Brad Fitzpatrick <bradfitz@tailscale.com> wrote:
+>=20
+> On Thu, Nov 26, 2026 at 3:15=E2=80=AFPM Brad Fitzpatrick <bradfitz@tailsc=
+ale.com> wrote:
+> >
+> > On Thu, Nov 26, 2026 at 12:45=E2=80=AFAM Marc Zyngier <maz@kernel.org> =
+wrote:
+> > >
+> > > Hi Brad,
+> > >
+> > > On Thu, 26 Nov 2026 01:42:04 +0000,
+> > > Brad Fitzpatrick via B4 Relay <devnull+bradfitz.tailscale.com@kernel.=
+org> wrote:
+> > > >
+> > > > From: Brad Fitzpatrick <bradfitz@tailscale.com>
+> > > >
+> > > > Since commit 73c9726975af ("KVM: arm64: GICv3: Drop LPI active state
+> > > > when folding LRs"), the active state of a virtual LPI is discarded =
+on
+> > > > every exit. If the guest has acknowledged an LPI but not yet EOI'd =
+it
+> > > > when an exit happens, the LPI is then pruned from the ap_list, and =
+the
+> > > > guest's subsequent EOI targets an INTID that is not in any LR. KVM =
+then
+> > > > relies on the virtual CPU interface performing the priority drop
+> > > > regardless.
+> > > >
+> > > > That doesn't hold for Apple's emulated GICv3 interface, as exposed =
+by
+> > > > macOS Virtualization.framework to a Linux guest running with nested
+> > > > virtualization (M3 and later, e.g. "tart run --nested"). There, an =
+EOI
+> > > > of a vLPI that has no LR leaves the corresponding ICH_AP1R0_EL2 bit=
+ set.
+> > > > The running priority of the vCPU stays at the LPI's priority foreve=
+r,
+> > > > and since Linux uses the same priority for all of its interrupts,
+> > > > nothing is ever delivered to that vCPU again. The nested guest's CPU
+> > > > spins on WFI, with KVM seeing pending interrupts and waking it up o=
+ver
+> > > > and over (about 30k WFI exits per second), while the guest itself
+> > > > reports a hard lockup on that CPU. With a 2-vCPU Debian guest, this
+> > > > happens within the first minute of boot, every time.
+> > >
+> > > [...]
+> > >
+> > > This is a known bug on Apple HW running MacOS, which has been reported
+> > > a number of times to Apple (both directly and through hypervisor
+> > > vendors), and resulted in a deafening silence.
+>=20
+> To close this thread, I heard from contacts at Apple that it's fixed
+> in macOS 27.2, which I've confirmed (in macOS 27.2.1). The tests in
+> https://github.com/bradfitz/pve-on-macos-nested-virt-fix now pass. I
+> now see VM firmware version 2167.0.0.0.0. And Proxmox (Debian) boots
+> under macOS and started a nested Linux guest as well now.
 
+Ah, that's excellent news! I'm glad they finally addressed it.
 
-On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
-> A process can resize the underlying shmem file of a SysV shm segment or of
-> a shared anonymous mapping through /proc/<pid>/map_files.
-> 
-> We account these files by their size when creating them and unaccount
-> them by their size when destroying them, so resizing them can underflow
-> vm_committed_as and the RLIMIT_MEMLOCK count of SHM_LOCK, and add pages
-> that are charged to neither.
-> 
-> Consequently, an underflowed vm_committed_as lets the whole system commit
-> memory beyond the limit of vm.overcommit_memory=2, and the RLIMIT_MEMLOCK
-> underflow triggers a WARN_ON_ONCE().
-> 
-> Since commit 77142517990f ("shmem: update memory reservation on truncate")
-> we adjust the commit charge on truncation, but not when writing or
-> fallocating beyond EOF, and we never adjust the RLIMIT_MEMLOCK count.
-> 
-> Let's fix it by sealing these files against growing and shrinking when
-> creating them instead, similar to what is being done for SysV segments on
-> hugetlbfs [1].
-> 
-> Truncating such files and writing or fallocating to them beyond EOF will
-> now fail with EPERM, and F_GET_SEALS will now report these two seals.
-> As udmabuf requires F_SEAL_SHRINK, it will now accept these files, which
-> shouldn't matter, as obtaining an fd for them requires
-> CAP_CHECKPOINT_RESTORE.
-> 
-> It's highly unlikely that any user would rely on this: e.g., CRIU only
-> maps and reads these files through /proc/<pid>/map_files, and only
-> resizes memfds. A search didn't reveal any other relevant cases.
-> 
-> This has low urgency, as it requires CAP_CHECKPOINT_RESTORE.
-> 
-> [1] https://lore.kernel.org/all/20261125-hugetlb_fixes_2-v1-17-db27fd2f71a8@kernel.org/
-> 
-> Fixes: 640708a2cff7 ("procfs: introduce the /proc/<pid>/map_files/ directory")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> ---
+> (with same proxmox versions that failed prior)
+>=20
+> Sorry for the distraction!
 
-Make sense to me.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Not at all, thank you for letting us know!
+
+	M.
+
+--=20
+Without deviation from the norm, progress is not possible.
