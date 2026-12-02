@@ -1,62 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201217;
-	b=bTXkNhjMyw4I96s5aS0lbVrEDoiS5EWyrUiwcDnqnUwq7lhVcKfk46sNSRsmM0wIpVgr
-	 rv6j8QvFkONsq5w/b2MJGG/r5QSgLdBKlV1HPBZlOaSwmX0y2+QeaEeEmDuhl3eN6c1JJ
-	 YoDoPp4ecRoHBPFAoWa2+zof82lwBaHSnUKxBCy/2HVPewUWjFmnkCFP7XAKpAR1qOPmL
-	 q85NN2WysQa3u9UPMXJxUS8ZWWlQOUyfCkyacjC9i3VUja7es65K4jpQpfw5sEfKvZd+f
-	 OxzdhrUkhpo6+Gg6HK69549Q8qC4EVFRywFjX/qaYB2Vm84avMUlFqXgi6B99POnzQA==
+	t=1796201267;
+	b=yzcGcBvVV1PiGsP3lHYOC6adVCWl/HCO5lUe+btt/j4QZqLJHlQIa5+OFvWeJ57pSsa6
+	 tkIZEhFslwSTd/Yh43oPyjVHNw/+M5Qrl3yfCFEuV19uZq1Mf29biBdOZKrmd/4GLNLg0
+	 Y1854L31aA/ONjrgph+CD55A5WpZQTUQxPWlFGRvjthNbDXbMALjms9g7P/7OunBlsV/o
+	 O4rzzNmAfHxOEAiBX9rxYDjvz3czvhLJk1HAbMw0dN8wcS+UFGStH4aSC7W3fnEQ6zLhj
+	 AWdd2W4XcfTZ5Lu+maWOG+VIVraCSzPe2tvgDyjxmVQPOZ770aIG4sCn7JP24vZbRDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201217;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=X9zZtpBTNtwIeKmOEiZ6v6fbm/DBfQrHDFlivSmpwJY=;
-	b=UgWPbeb1oUaxdgZ7sn86403xYE5n4COnUiQQ8xvNhTaB+bEW3+0SMKrmCILmiWOmYa9z
-	 z0Fp63aw5fy4S/x0wjzB6627PDX7kM6lmBFCSjvYQ69gR8UePFugiYMO5mwb0x5tMHE1n
-	 +0qq93r6YcAtuSIpt98Rlj8tok/L5DY2oysarEnUlmz5sYZcvY/v2uaHKzApNhbs/qAu+
-	 esBinATUDTnbyM+W17RZ0+zO9Gx820IqWCcrKmzISoOeeEtNReGbksMOkZmuBrGk4h+yw
-	 hV+LcKVNDFyql2YYSr9SxTI8ANU4Y2moqYFq2qIMTu5W7MvbBXsMAh5N++hYzPfYl+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201267;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Kch9ac3GLPv1ldPVndLz9jmJYoyPqJcBNq8aPaX2nGc=;
+	b=nXk5Lw/PHWd+KmJJXTlIbP30P8tcBs5RmA7uD4jJbmPGLTZkY/AKMbmCYm20Gx/Jmwyd
+	 BhEolvamCYzy0LbIGFPXUhSSLuKo0vnicdxMY/hXRS2IqMeaWkcrp8FcibGTUYkFMf9un
+	 sN2r86dxXP3a3/RPnXFtSw8C+FrmYYIVU18aWeIpXgGUNAsbL080gRS9edw/ID5A7Be72
+	 jWlNWsFgksLZTpPvdumTyClc6A3Ri8f10GVogXy/J7SYcaJtR02PjxRMGtm22W+W/NXZ1
+	 h83j339CvkoD9zB7CDkgoIDNp6iB0sFwz40aJuoX7Qo9SEkrThE2rsIbErSK06wOi5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HdMNyWRb;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=EaObXy7V;
+	arc=none smtp.remote-ip=115.124.30.97
+Received: from out30-97.freemail.mail.aliyun.com (out30-97.freemail.mail.aliyun.com [115.124.30.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7CE606A699;
-	Wed,  2 Dec 2026 08:46:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE7CE606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E78E606A330;
+	Wed,  2 Dec 2026 08:47:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E78E606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HdMNyWRb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=X9
-	zZtpBTNtwIeKmOEiZ6v6fbm/DBfQrHDFlivSmpwJY=; b=HdMNyWRbCxAzYfsUQx
-	kODcLk6u/o2XD9cG3MH528sqGF8n9DdOK9hBA2L+b/c9JNHuq0N+9pL754g7z+4D
-	vA6KeM0yondnpH3kTfTrnGUIHeJWSmUlkllYCWDXj/IVjotg+bt0JAboWeQDWGiu
-	hUi4WmhYXbr4AytkRYdhTDkvQ=
-Received: from ubuntu.. (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgCnD5DG2g9rP7+kJQ--.38053S4;
-	Wed, 02 Dec 2026 16:46:05 +0800 (CST)
-From: Ma Ke <make_ruc2021@163.com>
-To: davem@davemloft.net,
-	andreas@gaisler.com,
-	o-takashi@sakamocchi.jp,
-	make_ruc2021@163.com,
-	u.kleine-koenig@baylibre.com,
-	bhelgaas@google.com,
-	dakr@kernel.org
-Cc: sparclinux@vger.kernel.org,
-	akpm@linux-foundation.org,
-	stable@vger.kernel.org
-Subject: [RESEND PATCH v2] sparc: Fix leaked platform_device references from of_find_device_by_node()
-Date: Wed,  2 Dec 2026 16:45:56 +0800
-Message-ID: <20261202084556.1829535-1-make_ruc2021@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=EaObXy7V
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796201261; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=Kch9ac3GLPv1ldPVndLz9jmJYoyPqJcBNq8aPaX2nGc=;
+	b=EaObXy7VAHHDH29cJY1L+9qpxDtN3yCIRVx11Fzu4Lnd7BuAy9/m67obtkV4ScSDTpErXzbMXtePq2ZTEPsjXog59BBmpaxBjmjyBpGM5i/uU84thP66Pmb+rtGenC7L+TEyaNDkHxM2lMtvakcmQ1zJLEohTJDUyT/9PVYR6Q0=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=81;SR=0;TI=SMTPD_---0XG8V3Jp_1796201250;
+Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8V3Jp_1796201250 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 16:47:35 +0800
+Message-ID: <fdf57538-5cfb-4427-9b9c-96595285af6c@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 16:47:30 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,109 +53,107 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgCnD5DG2g9rP7+kJQ--.38053S4
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZw1kGw47CFy5WFW5Ww1xXwb_yoW5urWUpr
-	ZrAay3GrW8Wr109r4kXr1kZF4F9r1Iyws3Wr13KF9Ygwn8JryYvr1Fqas2gFW5trWjka1j
-	yFs8tFW8J3yqvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pEVyIUUUUUU=
-X-CM-SenderInfo: 5pdnvshuxfjiisr6il2tof0z/xtbC0w2Ik2sP2s0d5wAA3M
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 05/32] mm/shmem: don't pin inodes with eviction held off
+ in the huge shrinker
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ stable@vger.kernel.org, Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-5-f66094116801@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261129-fixes_core_3-v1-5-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-of_find_device_by_node() is documented in drivers/of/platform.c:
 
- * Takes a reference to the embedded struct device which needs to be
- * dropped after use.
 
-Several functions in arch/sparc/kernel/of_device_common.c look a
-device up that way and never drop the reference:
-irq_of_parse_and_map(), of_address_to_resource(), of_iomap() and
-of_propagate_archdata(). On sparc these are the arch overrides of the
-generic OF helpers, so a reference leaks on every interrupt mapping,
-address translation and ioremap, and of_propagate_archdata()
-additionally leaks one per child node because it recurses.
+On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
+> shmem_unuse() disallows eviction of an inode while swapping in its
+> pages, and shmem_evict_inode() waits until eviction is allowed again.
+> 
+> However, swapping in folios will end up allocating memory with __GFP_FS,
+> possibly triggering direct reclaim, where the superblock shrinkers can
+> drop the last reference to that very inode.
+> 
+> For example, shmem_unused_huge_shrink() takes and drops an inode reference
+> to split large folios beyond i_size:
+> 
+>      swapoff                             another task
+>      =======                             ============
+>      shmem_unuse()
+>        shmem_disallow_eviction()
+>        shmem_swapin_folio()
+>          direct reclaim
+>            shmem_unused_huge_shrink()
+>              igrab()
+>                                          unlink(), close()
+>              iput()
+>                shmem_evict_inode()
+>                  waits for eviction to be allowed
+> 
+> Consequently, swapoff can deadlock against itself.
+> 
+> Let's fix it by not pinning inodes whose eviction is disallowed in
+> shmem_unused_huge_shrink(), effectively skipping them in this reclaim pass.
+> Within shmem, shmem_unused_huge_shrink() is the only place where reclaim
+> takes and drops a temporary reference to a shmem inode.
+> 
+> We could also avoid the deadlock by swapping in under NOFS scope in
+> shmem_unuse().  However, allocating a lot of folios under NOFS does not
+> sound like the right approach.
+> 
+> This has low urgency, as the race is hard to hit and swapoff is
+> privileged.
+> 
+> Fixes: af53d3e9e040 ("mm: swapoff: shmem_unuse() stop eviction without igrab()")
+> Cc: stable@vger.kernel.org
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
-Release the reference once the value has been read out of the device.
-
-Found by code review.
-
-Fixes: 44266215e3c8 ("sparc: Implement irq_of_parse_and_map() and irq_dispose_mapping().")
-Fixes: 930952af15f8 ("sparc: Implement of_address_to_resource().")
-Fixes: 9889376ab91f ("sparc: Implement of_iomap().")
-Fixes: 5059625ed886 ("sparc: Add OF archdata propagation helper.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ma Ke <make_ruc2021@163.com>
----
-Changes in v2:
-- Cover irq_of_parse_and_map(), of_address_to_resource() and 
-  of_iomap() as well. They are in the same file and leaked the 
-  reference in the same way, so the subject was widened from "in 
-  archdata propagation" to match, and the Fixes tags are now one per 
-  function.
-- of_create_pci_dev() in arch/sparc/kernel/pci.c looks similar but is 
-  not. It hands the device to pci_init_dev_archdata(), which stores it
-  in sd->op, and keeps using it afterwards, so the reference is 
-  deliberately held there.
----
- arch/sparc/kernel/of_device_common.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
-
-diff --git a/arch/sparc/kernel/of_device_common.c b/arch/sparc/kernel/of_device_common.c
-index 7f2f9972b59b..e2e1c1e97f90 100644
---- a/arch/sparc/kernel/of_device_common.c
-+++ b/arch/sparc/kernel/of_device_common.c
-@@ -15,11 +15,15 @@
- unsigned int irq_of_parse_and_map(struct device_node *node, int index)
- {
- 	struct platform_device *op = of_find_device_by_node(node);
-+	unsigned int irq;
- 
- 	if (!op || index >= op->archdata.num_irqs)
- 		return 0;
- 
--	return op->archdata.irqs[index];
-+	irq = op->archdata.irqs[index];
-+	platform_device_put(op);
-+
-+	return irq;
- }
- EXPORT_SYMBOL(irq_of_parse_and_map);
- 
-@@ -32,6 +36,8 @@ int of_address_to_resource(struct device_node *node, int index,
- 		return -EINVAL;
- 
- 	memcpy(r, &op->archdata.resource[index], sizeof(*r));
-+	platform_device_put(op);
-+
- 	return 0;
- }
- EXPORT_SYMBOL_GPL(of_address_to_resource);
-@@ -40,13 +46,16 @@ void __iomem *of_iomap(struct device_node *node, int index)
- {
- 	struct platform_device *op = of_find_device_by_node(node);
- 	struct resource *r;
-+	void __iomem *ret;
- 
- 	if (!op || index >= op->num_resources)
- 		return NULL;
- 
- 	r = &op->archdata.resource[index];
-+	ret = of_ioremap(r, 0, resource_size(r), (char *) r->name);
-+	platform_device_put(op);
- 
--	return of_ioremap(r, 0, resource_size(r), (char *) r->name);
-+	return ret;
- }
- EXPORT_SYMBOL(of_iomap);
- 
-@@ -70,6 +79,8 @@ void of_propagate_archdata(struct platform_device *bus)
- 
- 		if (dp->child)
- 			of_propagate_archdata(op);
-+
-+		platform_device_put(op);
- 	}
- }
- 
--- 
-2.43.0
-
+Make sense to me.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
