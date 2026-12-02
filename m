@@ -1,73 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221060;
-	b=DBy5h5BXds61eSJNeqgbvOiv+HxotW6BL48uD1Pw7JcANsXeo+LwmuuEW2yHAyrylNnk
-	 zJKWXzKMbHOkFQgKSyMV6EK4GgDdbgFpCfL3ZrmXRUz9dtmYcMr/oTcRepgePwO0th5LW
-	 eiT/0p4XsXSij/u26LK9AiUv4aTzQ2JlYYyoux/7Hu06X7SHInj04a4fGJYFxutAI95vP
-	 9fHPvFV/Ky1+rNYHq8ocLCTaZNwNzU1o83LlHIxKpEKCaj0Ub5D5WTA/Ans1WDF+VF7ZP
-	 oJE5qPU5rYhd4vzx0Iw6o4n29U0gi7GxZS1K8+kkszFJZe6T1DKzqusu8k/xYNRpV2g==
+	t=1796221064;
+	b=3tkHrF35H1xnp2HaSHnrFrr0EcuEaeqUG1j4NKHYWmt/UUnXOQbfYGi7Y53Y+D7o1a8k
+	 VkPI5Xdnx3p7pFFHjGplNyWQdXEWuaeZgmYDfW2+aRg5ab9EhfA4tzuER8nq7eTjbrLPB
+	 uOVxFvV4Yu3bxtl+uNC4OaXe01KEkvCAzVFcwKmgxc1Hna/KLuI2bT3XjiJe3Xrc8SIpE
+	 PLxBGk+WGU4QkNKPSWFnXjVQ5Q2YS6yVRFSCpTNhpeF7G0hMhSavq729Otsk/JaG9MLsw
+	 f+YamZ/UC4eh22nZ+oX1Rofl1v4HyouONMzI01vb1HlQ8HERcgB4V6ipJ6fiXkY80Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221060;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=oW5SF3Yox9XZxyA7zMVW9mpdibcJtvJbVaRJ3IzWZB0=;
-	b=J6dauNj5yNQvHUcCUx+IjXO2F7Zc5oh3YGSLf1SHfmFHlhbdKt/x7l5QhMCL7BkPzETc
-	 p7ROaDs6O5GIQzQ0ziL8P9FP+0QbjdKHwbPDM7uv059Kdta3aW+/Uf/bv7B4tvqta886/
-	 yR7ig8WNib+V9AG83GARKeKkwLpWBAX0wFR4Q5DJgQxRt0YbFvh32JJYpe6n8+FNS0sx+
-	 entrTEThxO3YiNZ/e+XkaBjK77ajJXtW2aKkmdSq+SUmHyZiY5Yis7wmQl4sVLS9h6cEt
-	 3dlpEmrIU4kVN+JGwqV2yKbwchJYS+b3dN4H+wVkaz9/1WSkO6hvvz4e9BiVK8wqhKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221064;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=riGEQgKG8yMNQETT+Tmbl0mSlK7fX7ICI3O4sSZsbRs=;
+	b=ZgOGPNfVOweQJEMPdH9T+kC3YNFojPGyyZ7XqMC7c5HSoP7z+/GPbYGfiGBj6O9L0Ppv
+	 pBP/N6Wq1Ziw0+8P+0G9Y88/8RUpJYoe+yqEpYT9Ck2lz7uvIWxr4cN7jvd2hplCaB+QK
+	 eIuWAu4TESbOw6dSylY25iRCrchwl3Gq0ogyXsk51I/ZkkaNxBk82MGKfzGrnNNGt/MBF
+	 0vRSG7b8ww75udzazErkw44hcmMfAdFCpPBDJLqt0bSJTgBkKkoq3gLp/NVRpyIhrFNru
+	 yDFRasIx/JrRTiO88XT5lpPNHMI7Re1uy+kIfaqBt3tk3S29wnj30P9Dl/gpFBmF5jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsWSm9sR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G6c8cvti;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00BE606A322;
-	Wed,  2 Dec 2026 14:17:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E5A606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:17:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FsWSm9sR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD9A01F00923;
-	Wed,  2 Dec 2026 14:17:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221060;
-	bh=oW5SF3Yox9XZxyA7zMVW9mpdibcJtvJbVaRJ3IzWZB0=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=FsWSm9sR0k6WMphZVUMp09b0W4VnqcM7D9zUAf2eSh9jLUvWXh6wYwlGV9nr1FTvT
-	 lrrLKeG7kMTy/Dj8X2OnT8g5byAGtQ8ApuX1OxFedwHViuM1qI1hJH4OYX7oKf6kqV
-	 y5Ql0s+uul40r3Fnl+INaw6eQSTmOR/LQ66V7V/5IgCXzakxXiOyw0Nwq8YyP+jj2B
-	 mPFVbUHdIfzetWmkeOfdGdfmECwe7uw6XmWIz8Ggm+E09byW4V2e54Q80KbX2DtoGG
-	 FSBvTuDrgd2N1p892/89YBZ3forznIt4jx/7Uchf88nh76N7RF9qZtAOEQaCzvcO65
-	 tJcaefC0wJ+SA==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 1F121F40066;
-	Wed,  2 Dec 2026 09:17:39 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Wed, 02 Dec 2026 09:17:39 -0500
-X-ME-Sender: <xms:gygQa5HApexFeNfjEuDcEMxGVW5yfgVw_Rj3Q-LXs9sp_5bPYe7DUw>
-    <xme:gygQa5IX0MxcMNy60_aRmFxFnlJDxjD717KJs4Lp5u1bUlgaSteSmPbAKO4aLosll
-    uwom-zHq6RN0WErdox5PQ04fXMSuvlSxmtVfIxQCmPRw6VD-qQF9_N0>
-X-ME-Proxy-Cause: dmFkZTEUOz9wRu/oOf3W1Wny+MEdCtQPKZlv2Ny0RVl7B54JXsNybkuB8MxpIkNtPPqK9H
-    qZvOOU5gEI5OP0IDI9ENDP+LfL/GhJYHf81qAj7cvrZgNOl5l4LSQqxDKechJ4LJnMbinA
-    C71rF4s2QYy23SkjHWHis0Ma9ZsqcNAd6gV7BjniVXfUDEMJkNb77iBwhW6QvAlzSnbVDy
-    lLdOnH0eMdQL3P2Vk9PoyY+zNYyMyhWwM7JXoSY4Tg/9vurlpWxvbqglZiWJfQm3qsx3Bc
-    jmTjjcfOjnGTFtHaF85p9xU1aJqwOa7A9qzgsf52KQhlXsdBGvw47R67JmYlvKHIlJjIIx
-    NClC5GmlCQDP019xTAFXxwtge3/WRXJHDDuUeusSlc1qqCdlsIj6qWQTbpaMer63YJFRh3
-    wCtVeU7osQqQVFQNfzzTzI15RfDLqxcNgBYxwWBfaurF9nMv10kaxfKVSlH96lWV9Q70lE
-    y+9P+DJDdvgVtc1752lQ03Rr9X++mW9qu3CVFKp7Kvu5YgFxZw4pA2qYowDUKt1iIq8yha
-    NASW6acmVUj9ayijWxubBXyEPmJsmmf7t8/QQPXsl78tKQzvnM10fNMGyTIhI1szn0vdFv
-    na9jT8/nDw124b2k5XbaUkjkByFIZmpJUgFgIbLApEV7Z6zmbtKof8ZW/qXw
-X-ME-Proxy: <xmx:gygQa0KP3f9x7S2P6MusDjSqjq4EX7pV3kV9EYMkGPP5emZCKc6quQ>
-    <xmx:gygQayg1VqBRI8qofPJibwNuJasuk9GVa0_C-JOf7uu597F1SEguow>
-    <xmx:gygQawtLwuSnIV34JAp4J_w7pJxwrPjbsBBQUasBN0KhsJItKDp0VQ>
-    <xmx:gygQa0hspW4ws7g9MQhgeHcTv9rOEzEy0xHuHwpfdwrIURQRgdydDw>
-    <xmx:gygQazfs4QeSluA12-bjDGWtcfGI-oum1D9qv4LRGknbsCpb2bS8ycg7>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id DE594780075; Wed,  2 Dec 2026 09:17:38 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G6c8cvti
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF29C1F0089A;
+	Wed,  2 Dec 2026 14:17:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796221063;
+	bh=riGEQgKG8yMNQETT+Tmbl0mSlK7fX7ICI3O4sSZsbRs=;
+	h=Subject:To:Cc:From:Date;
+	b=G6c8cvti1ASYlPGj3bNr+R0/WKTBA9La27igaq45BGpg9DNgtD4/0+zLR+PUGImOz
+	 7Snl3HkW7NSEC/Ia1JUrGr11Q9tEMGNkR6zg+M81KGa9O1EYtawKhpYFfYkdY8unTv
+	 NiDT8lJ+X9z1Ol4ZmXQzAbCjI1dNF3Yy85KAid3A=
+Subject: FAILED: patch "[PATCH] fscrypt: Initialize ->ci_master_key before publication" failed to apply to 6.1-stable tree
+To: ebiggers@kernel.org,adasmithgt@gmail.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 02 Dec 2026 14:01:48 +0100
+Message-ID: <2026120248-commotion-crazily-371e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,67 +51,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A_umGGPHPaig
-Date: Wed, 02 Dec 2026 09:17:18 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Stefan Metzmacher" <metze@samba.org>,
- "Ammar Ratnani" <ammrat13@gmail.com>, "Li Xiasong" <lixiasong1@huawei.com>
-Cc: "Trond Myklebust" <trondmy@gmail.com>, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
- "Trond Myklebust" <trondmy@kernel.org>, "Anna Schumaker" <anna@kernel.org>,
- linux-nfs@vger.kernel.org, linux-rdma@vger.kernel.org,
- stable@vger.kernel.org, yuehaibing@huawei.com, zhangchangzhong@huawei.com,
- weiyongjun1@huawei.com, "Tim Menninger" <tmenninger@everpuredata.com>,
- "Leon Romanovsky" <leon@kernel.org>, linux-cifs@vger.kernel.org
-Message-Id: <426096d5-42e7-4b67-9e85-f4da470d0a4f@app.fastmail.com>
-In-Reply-To: <a200a36d-0fe2-48ed-83bf-8d3ff558f7f7@samba.org>
-References: <20261124021842.130141-4-lixiasong1@huawei.com>
- <308f5aff56453bbaaff95d79a1cd78e45f0dc93b.camel@gmail.com>
- <f516ede9-fd80-4c02-b4e3-1d2944d0cbd6@slotpi15m67>
- <f491838c-f364-41a3-b886-ec75d281bf03@gmail.com>
- <a200a36d-0fe2-48ed-83bf-8d3ff558f7f7@samba.org>
-Subject: Re: [PATCH v3 3/3] xprtrdma: Wake connect worker on device removal
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
+
+
+The patch below does not apply to the 6.1-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
+
+To reproduce the conflict and resubmit, you may use the following commands:
+
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git checkout FETCH_HEAD
+git cherry-pick -x 2de253924266eeedb798fb662173726c90b0cf04
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120248-commotion-crazily-371e@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+
+Possible dependencies:
 
 
 
-On Wed, Dec 2, 2026, at 6:11 AM, Stefan Metzmacher wrote:
-> Am 02.12.26 um 09:16 schrieb Ammar Ratnani:
->>> Ammar, Leon: is DISCONNECTED meant to reach an ID that never reported
->>> ESTABLISHED? The description of ba88a28b47a7 covers only the
->>> connected case.
->> 
->> I can say what was going through my head when I wrote the code in Commit
->> ba88a28b47a7 ("RDMA/core: Force disconnect if DREP and DREQ fail"). I
->> assumed that anyone calling rdma_disconnect() on a connected RDMA ID
->> would be prepared for the disconnect to actually happen, and thus would
->> be prepared to handle an RDMA_CM_EVENT_DISCONNECTED. I thought that
->> checking that the current state is RDMA_CM_CONNECT would be a sufficient
->> guard. I did not consider IDs that never reported ESTABLISHED, to answer
->> your question, Chuck.
->> 
->> I'd also like to point out that the reason ba88a28b47a7 exists is
->> because smbdirect_socket_destroy_sync() waited for the event, and would
->> hang if it never came. I see that the wait was removed in Commit
->> 4ca76b89917a ("smb: smbdirect: don't wait for RDMA_CM_EVENT_DISCONNECTED
->> in smbdirect_socket_destroy_sync()"). Perhaps it would be safe to revert
->> ba88a28b47a7 altogether? Perhaps that wouldn't be correct though, since
->> then the event could get dropped.
+thanks,
 
-> I don't think a revert is right. For an established connection the
-> DREQ and the DREP also fail if the link is down or the address was
-> removed, and without ba88a28b47a7 the ID stays in RDMA_CM_CONNECT and
-> the consumer never gets an event. smbdirect doesn't wait for it anymore
-> since 4ca76b89917a, but other consumers rely on it.
+greg k-h
 
-I disagree: I think a revert now is correct. There is clearly a regression
-in v7.4-rc for RPC/RDMA and it is already late in the -rc window.
+------------------ original commit in Linus's tree ------------------
 
-But then ba88a28b47a7 should be resubmitted for the next merge window with
-the RPC/RDMA regression addressed properly, to address Metz's concerns.
+From 2de253924266eeedb798fb662173726c90b0cf04 Mon Sep 17 00:00:00 2001
+From: Eric Biggers <ebiggers@kernel.org>
+Date: Tue, 10 Nov 2026 13:20:11 -0800
+Subject: [PATCH] fscrypt: Initialize ->ci_master_key before publication
 
+fscrypt_prepare_setflags() assumes that if the key for an inode with a
+v2 encryption policy has been set up, then ->ci_master_key is non-NULL.
+This is a reasonable assumption, but it does not take into account the
+very short gap in fscrypt_setup_encryption_info() between the inode's
+fscrypt_inode_info being set and ->ci_master_key being initialized.
+Thus, a NULL pointer dereference was possible.
 
--- 
-Chuck Lever
+Fix this by closing the gap: make fscrypt_setup_encryption_info()
+initialize ->ci_master_key before publication.  If it loses the cmpxchg
+race afterwards, set it back to NULL so that put_crypt_info() continues
+to have the same behavior.
+
+Fixes: b1c0ec3599f4 ("fscrypt: add FS_IOC_REMOVE_ENCRYPTION_KEY ioctl")
+Cc: stable@vger.kernel.org
+Reported-by: Ada Smith <adasmithgt@gmail.com>
+Link: https://patch.msgid.link/20261110212011.35487-1-ebiggers@kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+
+diff --git a/fs/crypto/keysetup.c b/fs/crypto/keysetup.c
+index a77b889d7578..0beec01c0418 100644
+--- a/fs/crypto/keysetup.c
++++ b/fs/crypto/keysetup.c
+@@ -621,6 +621,13 @@ fscrypt_setup_encryption_info(struct inode *inode,
+ 	if (res)
+ 		goto out;
+ 
++	/*
++	 * Preemptively initialize ->ci_master_key, even though we don't know
++	 * whether we'll win the race below yet, because if we do win the race
++	 * then other tasks can see it right away and need ->ci_master_key.
++	 */
++	crypt_info->ci_master_key = mk;
++
+ 	/*
+ 	 * For existing inodes, multiple tasks may race to set the inode's
+ 	 * fscrypt info pointer.  So use cmpxchg_release().  This pairs with the
+@@ -634,7 +641,6 @@ fscrypt_setup_encryption_info(struct inode *inode,
+ 		 * crypt_info.  Now link it into the master key's inode list.
+ 		 */
+ 		if (mk) {
+-			crypt_info->ci_master_key = mk;
+ 			refcount_inc(&mk->mk_active_refs);
+ 			spin_lock(&mk->mk_decrypted_inodes_lock);
+ 			list_add(&crypt_info->ci_master_key_link,
+@@ -642,6 +648,12 @@ fscrypt_setup_encryption_info(struct inode *inode,
+ 			spin_unlock(&mk->mk_decrypted_inodes_lock);
+ 		}
+ 		crypt_info = NULL;
++	} else {
++		/*
++		 * Lost the race, so we won't be taking an active reference to
++		 * the master key.  Clear ->ci_master_key accordingly.
++		 */
++		crypt_info->ci_master_key = NULL;
+ 	}
+ 	res = 0;
+ out:
+
