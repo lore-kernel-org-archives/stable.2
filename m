@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796178852;
-	b=Pn0IjIdIBeDaQVXylz24B0QbsfRDLXasL560Xd+1hbbablen6BIflaMvc3WA+dlvTLdf
-	 m19VICf5yRdlAnnGS/WYnqX3QDP8/7V+5mooBkvpa8v4h6kVR+7CvV7VfmqFY+3lB/MoU
-	 HRNdC1wRnTCruGddRJa2HWG/Ekax7Of1yaWSAZj7q6jmIFGiF5ltIuHvCSSSz6ZJllawy
-	 FIrn6uUeKn7YfVgHrpqmhsw1znJ9H6cNxFwnsyk0iCE8/QMBxoRjmGn3FcCQ8MqIVaTZa
-	 yG7EGaI4CxnQcQM23NCXYiJbjM+8n5pDjRxY+FJJEJaTmJQWlYjladr+I8HSD5riqeA==
+	t=1796178888;
+	b=QUJFP/RpYmAGjWNDVJMKxQMl40Hg2figl/fZcQS3am/UTVthiwJvOe0xEpQMIhi8NIvh
+	 xebRZmwkdg4IrxABiw2D46BWjszPaIzGufBL3stpSOG64SWNm2zaB0/iGcn2VE4f6C/ih
+	 BKPdiJ7wqtCOIWZq+SwPX30b7STe7U5goDSFNhbsxbyMU9i3bw+vRA+REbKcamFYFxvNm
+	 vKO1xKG8aUQiFBiwQF+ZLLELmVv4OenD7+uHSRNBb7sCf650c3RDAAbuyo2MSLGlJNjQq
+	 tCcneh9LeThN0l+n2W8rFP2EZCHIgZzeSvuvLRIt9fZTu/DBw6zjpmgr3I9+IV1jNHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178888;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
 	 Date:Message-ID;
-	bh=yLvQhSD8e4wMnBVoqMGjix4h996tQ8+XtARDKEsybxQ=;
-	b=CugO68vOgp6QC8MAnoT/e6JXoB2D/mLedwecs0iUy88HWI76BFMIPZ/F1IOWlr+BSFri
-	 sNG9LlOgdATIIAx7y1SfOt1X/N4mHHCvOMl7SD5AEWFFf/8SSOHgN8PmzRt8uNlhowafY
-	 uZ6cqGqG7MwluRA8YUIoLu6eiuFHIWMAHrQde3ih/5fYuLoTTFrRe1cuZ6nT8tfezC1Hu
-	 BklxEJMEvTWHYuhwjJ9+0u4hKK0uxO2i0B6VO6Zl7vjEp39kbKEp69ER12npqwkzugah1
-	 5flCw7Ls5wQySOn4xuyYtAHi69LPp1I3OREH5XXlZTZXADQ2dmi2pV27vpKZroRK+cQ==
+	bh=VXCYOc0qbJQa/EfloqgX+AF7uYjUFbpD1/cVZ1TCfbY=;
+	b=Jb9uqzipuWIqvct2kbHgnhwl4P70ylDyiIWmqp4EGZiK3RRr/r61wcvQlZ2mWF7MHWZI
+	 Z2eyHn4cfHKqg9d89F5iCooJyvgbilYYZ2nBQ0LChd3fQTs4JRC5zuK9/5vGJXcNVRqcL
+	 1h0k+2ijFZ3b++cRaTt+qt7a7cGxteJNz8V0afKhXOoQCA4WNn2M2g86Qvnl7m23on8Ch
+	 OOWaRHmeKUSTVYzYypVndNQwvDWJIe47GTcfeGjaHGUFkjsOlpkznzDvSWVMHw1/1+5r2
+	 NG6FTknPoKXL9x1qMXnPeJio2v3cny7ZgNFhpbGcmCLwS66838eHb2okxR2ki54Ussg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernelci.org;
 	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=M8GAnmK3;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=S0S8gIYS;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF483606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 02:34:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF483606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32342606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 02:34:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32342606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=M8GAnmK3
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-385c497bf94so727801eec.1
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 18:34:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=S0S8gIYS
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-15ea896ddc8so20408295c88.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 18:34:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1796178851; x=1796783651; darn=vger.kernel.org;
+        d=kernelci.org; s=google; t=1796178887; x=1796783687; darn=vger.kernel.org;
         h=message-id:date:reply-to:cc:to:from:subject
          :content-transfer-encoding:mime-version:content-type:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=yLvQhSD8e4wMnBVoqMGjix4h996tQ8+XtARDKEsybxQ=;
-        b=M8GAnmK37WDOktARq1xQnzoKW6wP9Tin3FMftRO/VPbzbr3u0wFSMS/D+jcvvhecVr
-         UNvrzL2aCuGlfwfKpJd/XoQinfVY8dMjFucJ6WalP36mfrc7H1VkYiZFK6TeATsFHc1L
-         wz+PvnYb/mT3ZGDgXeV9o/ZBXYBrD/2KGPzJ6pAItvp+ZKyX8R+XK+0GMehD4gjvIqb0
-         tnFV7B7iNpSBAnbMagCYScn5bzYaCbUU/62gcbla8ga3ff8jUfAaBk767RoxnqXGc7Lw
-         saAg+fP2go9sTSHTwYQBLtZETvib2HweHsQat63FBsW4NJd7JNnyZHBgcJTiWV4Ug/nx
-         oXFQ==
+        bh=VXCYOc0qbJQa/EfloqgX+AF7uYjUFbpD1/cVZ1TCfbY=;
+        b=S0S8gIYSNkgrbeE2kYxQxFjNqQqVy+3LombVy7F/WjGq1xEgFGqJYlEiIzUn9X9fcD
+         lvMbSmJGk83tVYHE6MY725C79DC9jgEXKP3yJL+pb46eq8YtJkpmy3ikE6ignXcsQZUd
+         Je5OL7ns8kqkNSXgobWL6IXhNkJkclsxqy42oIsqZkQ02kJ5n1EGME9RroAUBYqOuSfh
+         5rLkMsloztDiukAUGQms0hpGayE9cOUICRllhxIdhs96Gm+S4cEnn1Sz4xr1SfCT/dWM
+         yOqrL4YIEr10//c3yA5JE2Yq/dgx7Cq+YRsi5FRiGHdeZsqnLRj8D9OTKZnEn2W2CxwN
+         x8qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796178851; x=1796783651;
+        d=1e100.net; s=20260707; t=1796178887; x=1796783687;
         h=message-id:date:reply-to:cc:to:from:subject
          :content-transfer-encoding:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yLvQhSD8e4wMnBVoqMGjix4h996tQ8+XtARDKEsybxQ=;
-        b=NQI+kOfOSAMnWEhAA1aal5hZ/rco+CD68/Ontls1OB9D7VEeIcClr6HiV6NN0rlfGg
-         5ukRLDbIE4aZGf3PSQ6lRS5Yi4sZ8opRJQUReucw3ytrxbhFu9A/wfR0t4Fozj+tbA6k
-         KSEwIUbGIExHjxQVGImMn6ATBnu5WUYWA/addsoYK2lYH+c/QGbHJu6fqLL6ktJjzsbY
-         ryXz5MksLwbZDWeLQqMixwtpV0kFTtIJ4ASQMIT8clPTufar6uw4vKezFr9IeXz7k7A4
-         62sPq4MXTNNtR7d7/u+p8LqTFh9GhIFMOVR2Rvt0np63m8orinfbNwwZpxjOqN2FAoui
-         gSRA==
-X-Gm-Message-State: APuU4Z/tl6Xb8T2VUJBb6/YFV5rlhjABdQ1DliRk8Myh0oqWAwyeu4Lc
-	Kx2JK0W6x9u+xwR0VlUB4bQ9RLiSVC9qCy6njdH/CHrIX30qNhtN5nx/fxP0awsXnwk=
-X-Gm-Gg: AZFdTZdLZFYQjxypulAHHyj43kS3WtTFehCAP843/mRFTQOc3CFq/wtHzu+pBxvjpaZ
-	iuQZpmI5dac1XLukhQN8E3b5ydLAo7fkrjN3IX+rLMaDeD73TfrGILq5jNL9W81W6chpAH7f/yH
-	MIPljw14EUQoo3TpBLUD1+ItUmMN0ThFYBRTVBiVGeb5jUGYO8HitxN0LOrpCfwL9tyQse7ABcT
-	0AJINwkxGQP0X0G1uC9JVnrgTgP/oII+rD3DL4KH1AwcUjEoT/BNfEoxlTdOqEHTPnbH9W88OC/
-	F3QneZOf6l8V6DrR/7KoIeVmbQlR98QzbThzFBgi/q7DJS1fLxp1BmkuSQ+0dXMHMIWPwZNUI2+
-	lEvdJzRuevZuZ/ZtgGEd7VV+ole+zomRIVf1AM6PhiK3LJxl6YAht+7jTX36cKquJBkZQEjm3Qx
-	FnmYZ7uFYO8QTf4eRKhaPeuzNvrj8C0NN6vc/N14/3d1gb6D+tZiD1dQCt9wuAAutvE8PMNA4en
-	RCu2NIPD6nzLGmhvJkZKsI1vsElZ77JHW7C5MUAV3S516ZM8Ch25bmdseSpsKbhVwy0puHMG8Fv
-	RpZS0HF4GC3r6ZlbYB8yTw==
-X-Received: by 2002:a05:7301:4718:b0:380:9c6f:ad0a with SMTP id 5a478bee46e88-3856e63b224mr37834485eec.10.1796178850654;
-        Tue, 01 Dec 2026 18:34:10 -0800 (PST)
+        bh=VXCYOc0qbJQa/EfloqgX+AF7uYjUFbpD1/cVZ1TCfbY=;
+        b=H52n2mX7WidqAEOspRda4yp6N+CRHiONim7gMg8zYuhQOHacXGqpZx089SvynP0NvD
+         UB5FZKmxY5piG5ZeBVkRrL98Hcua2TAv62ys14B2RRXDux9dxXBbN2CK3LXx/8ubpHu/
+         eAuO7CNFvziHrq008J+amgbDnEy4lMzte1MLGyXk5vVPK4dWSRgfOAjE0CgQVytc6L6J
+         V3t+QEVBruzRW1/CJLeJfcCQTNMHH7zkiqH30dU0cv3+zdUYxyA/nAdjIL7q8DBWkS5f
+         mdEhsZ1Bq0prg4zRkF87tx1XTC8FJw2o+z9p5ntXjSp/tfmlW3qkIxTKa+eaSiWBQ9ad
+         aPDg==
+X-Gm-Message-State: APuU4Z9u0WGYTAst/zAbY5Di0swc0bSkpiF2M3IFkIR9lF0Bw6AawKr1
+	dCdm5qdG1UgqRVjREqBKzcOM1YL5GF8j8+G9gEM9fE3FlA6bit5hHevZNH7fq57pYvv2mgATdHs
+	VLBzC
+X-Gm-Gg: AZFdTZfra1GFdbj7qTTSyBivf6ckD8yC4c/7Y1JM7rl5sFF7fm2ikZX0v/mBhRur/Sm
+	+51PSGWT478B348UPM2pRDp8Hw6l7PxdFlLMHDPHag33e2NCq0f5u9gaV6LiMnvNKOv135JPLgm
+	7YLtJuMtmlG4rSv8zU8QhwNTO3HLlq8yU9XfK5HLU5lp2zfVwDMPnmsI5EGLpHx9PFFxvgCXhRD
+	JzM8GYFGMBUlVEHSeP4mS5qEAA2Nguwfx1weuVapB4GIlFuggGWgFcGKKXeekGHQN5qMDijI9gc
+	zafVLPMIDBAIwpjB1fzfE7aVtBpey05kUT2ywQoHsgWkMDX83GyIZcvMC5+0i8ZVkKldtGqRcDK
+	965N0WdfBo0oKqtdXxfvRDmd+zTni+HE+tvlyUwklfD4AkcVR/fP3UmEN6gbx75qC5kp6YXoWwO
+	EoTTgoGyP50krh8+9lzoOVqQDsdUJO8DJ9sYCgt/J1VMfcXjcB7ootXJiaOzfFhhTLKb1b7b38n
+	hYDziDpZnRuf2sEOo6YWhW56j+fkBVAn+26PoIqivTO8Q6eVPkbtUywY9WGCVCU5uIFRzGU1r1R
+	zfMt4FuZvLe0oiOkD1ZA7A==
+X-Received: by 2002:a05:693c:60d7:b0:386:a01f:a31e with SMTP id 5a478bee46e88-386a01fa8a5mr37179209eec.29.1796178887137;
+        Tue, 01 Dec 2026 18:34:47 -0800 (PST)
 Received: from 52d83ede7c60 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386ffc4ab65sm27393336eec.22.2026.12.01.18.34.09
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm139482422eec.10.2026.12.01.18.34.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 18:34:09 -0800 (PST)
+        Tue, 01 Dec 2026 18:34:46 -0800 (PST)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -89,47 +90,37 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: [STATUS] stable/linux-5.10.y -
- 07cb8213d114e4f92a680fdc0c8466a7f4cb23e7
+Subject: [STATUS] stable/linux-5.15.y -
+ 9bdc23a21e3dd189f7352bc41f3c7f225a21ec07
 From: KernelCI bot <bot@kernelci.org>
 To: kernelci-results@groups.io
 Cc: stable@vger.kernel.org
 Reply-To: kernelci@lists.linux.dev
-Date: Wed, 02 Dec 2026 02:34:09 -0000
-Message-ID: <179617884918.451670.7017340377928328248@52d83ede7c60>
+Date: Wed, 02 Dec 2026 02:34:46 -0000
+Message-ID: <179617888632.451670.13685946714195210549@52d83ede7c60>
 
 
 
 Hello,
 
-Status summary for stable/linux-5.10.y
+Status summary for stable/linux-5.15.y
 
 Dashboard:
-https://d.kernelci.org/c/stable/linux-5.10.y/07cb8213d114e4f92a680fdc0c8466a7f4cb23e7/
+https://d.kernelci.org/c/stable/linux-5.15.y/9bdc23a21e3dd189f7352bc41f3c7f225a21ec07/
 
 giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-branch: linux-5.10.y
-commit hash: 07cb8213d114e4f92a680fdc0c8466a7f4cb23e7
+branch: linux-5.15.y
+commit hash: 9bdc23a21e3dd189f7352bc41f3c7f225a21ec07
 origin: maestro
-test start time: 2026-12-01 06:44:04.955000+00:00
+test start time: 2026-12-01 07:46:12.045000+00:00
 
-Builds:	   45 ✅    0 ❌    0 ⚠️
-Boots: 	   41 ✅    0 ❌    0 ⚠️
-Tests: 	 5047 ✅  552 ❌ 1629 ⚠️
+Builds:	   44 ✅    0 ❌    0 ⚠️
+Boots: 	   38 ✅    0 ❌    0 ⚠️
+Tests: 	 3292 ✅  345 ❌  656 ⚠️
 
 ### POSSIBLE REGRESSIONS
-    
-Hardware: bcm2711-rpi-4-b
-  > Config: defconfig+netdev+nfs-root-boot+ltp+crypto+ima
-    - Architecture/compiler: arm64/gcc-15
-      - ltp.msgstress01
-      last run: https://d.kernelci.org/test/maestro:6b0edfa8286e1965ecf30461
-      history:  > ✅  > ❌  
-            
-      - ltp.shmget03
-      last run: https://d.kernelci.org/test/maestro:6b0edfa8286e1965ecf303a6
-      history:  > ✅  > ❌  
-            
+
+  No possible regressions observed.
 
 
 ### FIXED REGRESSIONS
@@ -142,31 +133,27 @@ Hardware: bcm2711-rpi-4-b
 Hardware: bcm2711-rpi-4-b
   > Config: defconfig+netdev+nfs-root-boot+ltp+crypto+ima
     - Architecture/compiler: arm64/gcc-15
-      - ltp
-      last run: https://d.kernelci.org/test/maestro:6b0e9c47286e1965ecef8453
-      history:  > ❌  > ✅  > ❌  > ✅  > ✅  
-            
       - ltp.AD002
-      last run: https://d.kernelci.org/test/maestro:6b0e9b93286e1965ecef2cef
-      history:  > ⚠️  > ✅  
+      last run: https://d.kernelci.org/test/maestro:6b0ed458286e1965ecf2ad44
+      history:  > ✅  > ⚠️  
             
       - ltp.AD004
-      last run: https://d.kernelci.org/test/maestro:6b0e9b93286e1965ecef2ced
-      history:  > ⚠️  > ✅  
+      last run: https://d.kernelci.org/test/maestro:6b0ed458286e1965ecf2ad42
+      history:  > ✅  > ⚠️  
             
       - ltp.AD006
-      last run: https://d.kernelci.org/test/maestro:6b0e9b93286e1965ecef2ceb
-      history:  > ⚠️  > ✅  
+      last run: https://d.kernelci.org/test/maestro:6b0ed458286e1965ecf2ad40
+      history:  > ✅  > ⚠️  
             
       - ltp.AD008
-      last run: https://d.kernelci.org/test/maestro:6b0e9b93286e1965ecef2ce9
-      history:  > ⚠️  > ✅  
+      last run: https://d.kernelci.org/test/maestro:6b0ed458286e1965ecf2ad3e
+      history:  > ✅  > ⚠️  
             
 Hardware: qemu-arm64
   > Config: defconfig+netdev+nfs-root-boot+ltp+crypto+ima
     - Architecture/compiler: arm64/gcc-15
       - ltp
-      last run: https://d.kernelci.org/test/maestro:6b0e7e03286e1965ecee5dc6
+      last run: https://d.kernelci.org/test/maestro:6b0e83cd286e1965ecee938b
       history:  > ✅  > ✅  > ❌  > ✅  > ❌  
             
 
