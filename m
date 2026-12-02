@@ -1,70 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225536;
-	b=xgRTsqubQGhzsKPm4iJnWdMVvjIduaG4ecD5Loyy6dp5c1//KRgSaLM4qmY+qAwqW/ND
-	 jk+DTJKaMqZLow8KP2hH2WJchtTGjYrarYqWk6vJlo0MaXqfFkPJxrxEjI75xX1SR87Ej
-	 DJDJzxqKDe7UMieehGNjlfZOIsxcojyTnvgVsAKHfPg2L4wmyhasTeOjCt2+0VM7T7fXM
-	 D2fm+BGpQBNYU7wacc0awwKgY3nN4lHduoDXUJi2l05+cv28hBQkrrhHlGEJSce1cqNRy
-	 Yxp4/sJ3dlz7dGBMcAKobYjQ3YSLA/CScy4ICPCWffMAgN2S2D4Z/MtYJWwt03a8cmw==
+	t=1796225572;
+	b=R53J2Bi3Pg+kliVHGATrE+WiD52jBTXBqoSX8HupGYvka3v0sLfT5xr0FEbNmtTsEq0c
+	 zMMZYur1rMkm3AXoVd9lta0kTGJeG/5ksJB3mV3JbKu7WnPRsdRob1en/Zzg7EVDM0wJ1
+	 FmKJePF/TYoOGz/fTQ+POoscrrSexvvFP3Tf2e075RJODn0g3w8UJxTUwqlm4DwYa5Pa+
+	 6tEw14Q144yEKRj56CMHKqhPI7MPaLqsPzQAT/rS8xi7Ll391oXX+qgXLExCkVQ1LntPw
+	 Jx+3h8oESslrS3lGAjjm2R3WPD09v6eWNqOOoi5HdrSNV6geZ2Ih5a4RteB/QLSCNBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225536;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Lks1J8a3N2apKgV2pD74oFWmp9oajRaxH9CdTODFF7Y=;
-	b=lVvYX0XrNi4/t/G70h/XoBhLphD2lpxDrisdHMZ8rCgqO5OP8elC2A62TTAsdM1Y1ZX7
-	 g9Pc/V2eD2Hsvm9+MJO2cLlbXH46EaD8hnZZZkhp712MUhfWMQmT0O+DnSyE3DSxAysDX
-	 wNk2ufFTzIUP1iStOeE1yHQe2BjdIFa5p1aaAL+w/C8d+ViA2YYDBDnSMfWKcQpLOq/jc
-	 r48ZD6PdFrReN1UvIlF35RLbtIk5cVrl/NMPgyb0hiExbHJ08I8zPiQzqnw2xVnsseAgT
-	 RQ/ooInb1fh6MGWQ95GVn3iZGjp/ihDw1hmvY1fiVlJ4Ae/vk2i1KxRn9zSw4IpaxyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225572;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=jP6b7TpfEFH0Su8VEue+WEMFG26AcqFfaPYWI5kpYeg=;
+	b=s1vepg/GQ0H0sFR2O4KnQhe6RlU2rLkYbH2xw2djVfU1PoDXytpAnosD8Se9AbkSkrDd
+	 8JgaL9UxccqyR5B0rhIPukF9ZYGFjcyIGo2NOJvu71euugo9iqRGZsJs+hAFD93SkacxI
+	 6AgRzlLsvAHxTynyD/G6QMoQODnjmWdErWATJWuzNPMMA9MFjqb07QEYTC12odWlAzdwg
+	 jh50uUSkJbMAMPXixGkL6foRmmMquw2vJZngFUY2OX3Lmq/NaTPfIovnjCUl41zbiUti/
+	 SCwlKUQtSbIAA1lmrJZzK07HMcMfPXh2fEYGo8882teRi5ZfSDlJzdBV/uIrzLfLNig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i42nNJtd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fvHVAbP/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE348606A31A;
-	Wed,  2 Dec 2026 15:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92750606A32D
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:32:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i42nNJtd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18AC91F00896;
-	Wed,  2 Dec 2026 15:32:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvHVAbP/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D885F1F00927
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:32:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225536;
-	bh=Lks1J8a3N2apKgV2pD74oFWmp9oajRaxH9CdTODFF7Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i42nNJtd+y4AUd2y3ZmgZ++C6ddhYXcwfvS2ryiqBFbPGe6DfFaQHxmC3J6A6z2Nq
-	 Z5pfpzXho56HVWB/fOIEMlJmQjsHUKVl8a3vb89Uhv2MPPvC6KwGwk1QM55ER7unuQ
-	 CRoxK0fKrzCoSvqVxxaQUrEg5JwJwfrOw8YGMUkYK2pIS9KrwEXH9dB9IfuFj9wOTw
-	 rY4o1I9Q1dg0leYW3L4Bwjvglmp3YaV8bYJgKDgwQOVMSOZzhODjMyTYcugBgx6Z2f
-	 hXCNeft+NT8cI5sr2uM/AIc1eVdLh6XFGlv4lWcq+aZ1nGNFOluhYjQZDRRJXQOMZO
-	 0h8z5ztkfSUzQ==
-From: Simon Horman <horms@kernel.org>
-To: xuyuqiabc@gmail.com
-Cc: Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	oe-linux-nfc@lists.linux.dev,
-	david@ixit.cz,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	stable@vger.kernel.org,
-	vega@nebusec.ai,
-	weir@nebusec.ai,
-	xuyq21@lenovo.com,
-	mgreer@animalcreek.com,
-	u.kleine-koenig@baylibre.com,
-	ian.ray@gehealthcare.com,
-	dmitry.torokhov@gmail.com,
-	thierry.escande@linux.intel.com,
-	sameo@linux.intel.com
-Subject: Re: [PATCH net v3 1/1] nfc: digital: fix use-after-free in unregister
-Date: Wed,  2 Dec 2026 15:31:36 +0000
-Message-ID: <20261202153135.109610-2-horms@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261121181620.57904-1-xuyuqiabc@gmail.com>
-References: <20261121181620.57904-1-xuyuqiabc@gmail.com>
+	s=k20260515; t=1796225571;
+	bh=jP6b7TpfEFH0Su8VEue+WEMFG26AcqFfaPYWI5kpYeg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fvHVAbP/yRwu4gNDnYqBxwVq099Orx3W0dXJjy7F/GLkeDk+HknAl3xA5Tnl9I94S
+	 4AnmG87Gt/Q3PgNSt3KVJmX9dGzNLmr2rphV5gyAbqp8yyF5g1hc3/CXpYx+dNOmiq
+	 ElhMFsnSSdZTdqQ6fbyFM0vyaSDkH2ZHUL2Eu6YOtwnI1eRswiZmbY039mJ9nI3KlQ
+	 CY6YDF8X8CxsqjBEdeNP1d7GNMp2qQdX8zUoKwe0eQHb4VXxr2xwoZIzByOx0iJlH/
+	 Jo+1h9k8VUPG1wRpoNqO9R4Gbiyk+8Pyr0jtxVVaQLH9tK8OMEF0YfzJkQAx0O1Ewm
+	 Q7KaqKopu+VIw==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c14a204305so8903623e87.3
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 07:32:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGapkO/n/b/uFqVwj6LdDYf9klebY+qJUgPXTPRyx/Sn8+N/RUz713ROhb+gtNhEh18LJdw2DY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/scYj275onjElLX2ONH/zMoKmcPQgfVRCijPEnItStAF+uEJuq
+	PaqG5T1oBQ0ntZV/HhAbx4n/yfnJ05TJzng5EylWTHI9qMPZCiM6YvdmWgJtTgqk/cbjoU0BfYb
+	Ti+M99uJb2i+oo0ubbtSaJ17r1IbqAvA=
+X-Received: by 2002:a05:6512:3401:b0:5c1:5b62:8bc8 with SMTP id
+ 2adb3069b0e04-5c36e6c053cmr690540e87.35.1796225570267; Wed, 02 Dec 2026
+ 07:32:50 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,125 +59,140 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20260923022511.24932-1-navonjohnlukose@gmail.com>
+In-Reply-To: <20260923022511.24932-1-navonjohnlukose@gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Wed, 2 Dec 2026 16:32:37 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0jDYcCR=w3yoFtcwsHZAy4umHJ1-8gYW_Fifg+o8aeFWw@mail.gmail.com>
+X-Gm-Features: Aa3M54ryO3QosdUtvG0CwahBBXQqgXRtHl0cvtbiWFt3TkbYaHO9PdIuNRW3NfQ
+Message-ID: <CAJZ5v0jDYcCR=w3yoFtcwsHZAy4umHJ1-8gYW_Fifg+o8aeFWw@mail.gmail.com>
+Subject: Re: [PATCH] PCI/PM: Skip the suspend_noirq config save if runtime-suspended
+To: Navon John Lukose <navonjohnlukose@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Mika Westerberg <mika.westerberg@linux.intel.com>, 
+	Mario Limonciello <Mario.Limonciello@amd.com>, linux-pci@vger.kernel.org, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: multipart/mixed; boundary="0000000000000d84390661a85b3b"
 
-This is an AI-generated review of your patch. The human sending this
-email says "This review does seem to be a legitimate concern, I'd
-suggest dropping the duplicate call to cancel_delayed_work() in
-trf7970a_abort_cmd()"
-Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261121181620.57904-1-xuyuqiabc@gmail.com?part=1
----
-nfc: digital: fix use-after-free in unregister
+--0000000000000d84390661a85b3b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-This patch makes nfc_digital_unregister_device() abort the in-flight
-driver command and drain the completion works before it frees the queued
-commands. It also stops new commands from being queued or submitted once
-the device is shutting down. The port100, nfcsim, st95hf and trf7970a
-drivers are updated so that no completion callback can run after abort or
-removal.
+On Wed, Sep 23, 2026 at 4:25=E2=80=AFAM Navon John Lukose
+<navonjohnlukose@gmail.com> wrote:
+>
+> pci_pm_suspend_noirq() saves config space unconditionally when the driver
+> of the device has no PM callbacks, which includes unbound devices.  If
+> such a device is runtime-suspended, the bridge above it may be in a
+> low-power state with the link down.  Depending on the platform, the
+> config reads then either hang the CPU or return all ones, which overwrite
+> the snapshot taken at runtime suspend and are written back to the device
+> on resume.
 
-> diff --git a/drivers/nfc/trf7970a.c b/drivers/nfc/trf7970a.c
-> index 001748d91ec1c..bf3567c146fff 100644
-> --- a/drivers/nfc/trf7970a.c
-> +++ b/drivers/nfc/trf7970a.c
-> @@ -652,6 +652,12 @@ static void trf7970a_send_upstream(struct trf7970a *trf)
->  	dev_kfree_skb_any(trf->tx_skb);
->  	trf->tx_skb = NULL;
->  
-> +	/*
-> +	 * A timeout handler may already be running and waiting for trf->lock.
-> +	 * It must not deliver another completion after this one.
-> +	 */
-> +	trf->ignore_timeout = true;
+In the first place, there was a time when unbound PCI devices were
+never runtime-suspended.  There even are comments in the code to that
+effect.
+
+This must have changed at one point, I'm not sure when.  [Which means
+that the comments mentioned above are stale and need to be updated.]
+
+But if they are now allowed to runtime-suspend at least sometimes, it
+is better to simply runtime-resume them upfront during system suspend
+because dealing with suspended unbound devices during system suspend
+(or hibernation for that matter) and resume properly would require
+more work than just avoiding to save their config spaces.  Which means
+something like the attached patch (please test).
+
+> Skip the save if the device is runtime-suspended, as pci_pm_freeze()
+> does, since pci_pm_runtime_suspend() has already saved the config space.
+> Use pm_runtime_status_suspended(), because runtime PM is disabled by the
+> noirq phase and pm_runtime_suspended() would always be false.
+>
+> Fixes: 931ff68a5a53 ("PCI PM: Restore config spaces of all devices during=
+ early resume")
+
+No, it's not this one.   This commit is from March of 2009, before the
+introduction of runtime PM.
+
+> Cc: stable@vger.kernel.org # v6.19+
+> Signed-off-by: Navon John Lukose <navonjohnlukose@gmail.com>
+> ---
+> Found on a Lenovo Yoga 83KF (Arrow Lake-H).  A driverless O2 Micro SD
+> reader at 57:00.0 with power/control=3Dauto lets its root port 00:1c.0
+> runtime-suspend to D3hot.  The port then swallows the ECAM reads in
+> pci_save_state(), and the forward-progress watchdog raises a fatal machin=
+e
+> check at the ECAM load in pci_mmcfg_read().
+>
+> The same port returns all ones for CF8/CFC reads.  A local quirk hid the
+> reader's extended config space so the save did only those reads, and it
+> was tried once on each kernel.  The unpatched kernel still died, and the
+> patched one resumed with no "restore config" writes for the reader.
+>
+> !pci_dev->state_saved would only work for one cycle per boot, because
+> pci_restore_state() clears it and pci_pm_runtime_suspend() does not run
+> again for a device left in RPM_SUSPENDED.
+>
+> Stable starts at v6.19 because the fix relies on a2f1e22390ac2 ("PCI/ERR:
+> Ensure error recoverability at all times").  Older trees still return
+> early from pci_restore_state() when state_saved is false, so a backport
+> there also needs "pci_dev->state_saved =3D true;" on the skip path.
+>
+> Tested on 7.2.5 with the root port in D3hot, three suspend/resume cycles
+> in one boot.  The unpatched kernel dies on the first.  W=3D1 and sparse
+> clean.
+>
+>  drivers/pci/pci-driver.c | 10 +++++++++-
+>  1 file changed, 9 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
+> index e16aa59dd..bdc8bad57 100644
+> --- a/drivers/pci/pci-driver.c
+> +++ b/drivers/pci/pci-driver.c
+> @@ -915,7 +915,15 @@ static int pci_pm_suspend_noirq(struct device *dev)
+>                 return pci_legacy_suspend_late(dev);
+>
+>         if (!pm) {
+> -               pci_save_state(pci_dev);
+> +               /*
+> +                * The bridge above a runtime-suspended device may be in =
+a
+> +                * low-power state with the link down, which makes the de=
+vice's
+> +                * config space inaccessible.  pci_pm_runtime_suspend() h=
+as
+> +                * saved it already.
+> +                */
+> +               if (!pm_runtime_status_suspended(dev))
+> +                       pci_save_state(pci_dev);
 > +
+>                 goto set_unknown;
+>         }
+>
+> --
+> 2.55.0
+>
 
-[Severity: High]
-This is a pre-existing issue, but with this change, can
-trf7970a_issue_eof() leave the driver stuck with a stale cb_arg when
-trf7970a_cmd() fails?
+--0000000000000d84390661a85b3b
+Content-Type: text/x-patch; charset="US-ASCII"; name="pci-pm-no-driver.patch"
+Content-Disposition: attachment; filename="pci-pm-no-driver.patch"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mx6a4mf40>
+X-Attachment-Id: f_mx6a4mf40
 
-trf7970a_issue_eof() does not return after it completes the command on an
-error:
-
-drivers/nfc/trf7970a.c:trf7970a_issue_eof() {
-	ret = trf7970a_cmd(trf, TRF7970A_CMD_FIFO_RESET);
-	if (ret)
-		trf7970a_send_err_upstream(trf, ret);
-
-	ret = trf7970a_cmd(trf, TRF7970A_CMD_EOF);
-	if (ret)
-		trf7970a_send_err_upstream(trf, ret);
-
-	trf->state = TRF7970A_ST_WAIT_FOR_RX_DATA;
-	...
-	schedule_delayed_work(&trf->timeout_work,
-			      msecs_to_jiffies(trf->timeout));
-}
-
-The first trf7970a_send_err_upstream() calls trf->cb(), which is
-digital_send_cmd_complete(). That queues cmd_complete_work, which frees
-the digital_cmd.
-
-If the EOF command fails as well, the second call passes the same cb_arg
-again. digital_send_cmd_complete() can then write cmd->resp into a freed
-digital_cmd and queue cmd_complete_work again.
-
-In both cases the state goes back to TRF7970A_ST_WAIT_FOR_RX_DATA and a
-new timeout is armed for a command that has already completed.
-trf->cb_arg is never cleared.
-
-Before this patch, the re-armed timeout delivered that stale completion.
-With the unconditional ignore_timeout = true above,
-trf7970a_timeout_work_handler() now only clears the flag:
-
-	if (trf->ignore_timeout)
-		trf->ignore_timeout = false;
-
-The device then stays in WAIT_FOR_RX_DATA. trf7970a_send_cmd() and
-_trf7970a_tg_listen() reject every new command with -EIO ("Bogus state"),
-so cb_arg is never refreshed.
-
-What happens on the next event in that state? An SRX IRQ would reach
-skb_tailroom(skb) in trf7970a_drain_fifo() with trf->rx_skb == NULL. An
-error IRQ, or trf7970a_shutdown() on suspend or remove, would call
-trf->cb() through trf7970a_send_err_upstream(trf, -ECANCELED) with the
-freed digital_cmd as cb_arg.
-
-Should trf7970a_issue_eof() return after each trf7970a_send_err_upstream()
-call?
-
-[ ... ]
-
-> @@ -1903,7 +1909,9 @@ static void trf7970a_abort_cmd(struct nfc_digital_dev *ddev)
->  		trf->aborting = true;
->  		break;
->  	case TRF7970A_ST_LISTENING:
-> -		trf->ignore_timeout = !cancel_delayed_work(&trf->timeout_work);
-> +	case TRF7970A_ST_LISTENING_MD:
-> +		if (!cancel_delayed_work(&trf->timeout_work))
-> +			trf->ignore_timeout = true;
->  		trf7970a_send_err_upstream(trf, -ECANCELED);
-
-[Severity: Low]
-The commit message says:
-
-    Preserve an ignore_timeout already set by the IRQ path, and cancel the
-    timeout work synchronously after shutdown and before unregister
-
-Does this conditional store change anything?
-trf7970a_send_err_upstream() calls cancel_delayed_work() again and then
-calls trf7970a_send_upstream(). That function now sets
-trf->ignore_timeout = true unconditionally.
-
-So ignore_timeout ends up true whichever branch is taken here. The same
-is true of the new LISTENING_MD hunk in trf7970a_shutdown().
-
-The store that actually stops a running timeout handler from completing
-the command a second time is the one added to trf7970a_send_upstream().
-
-This is tagged for stable. Could the commit message say that the abort and
-shutdown hunks depend on the trf7970a_send_upstream() change, so a
-backport does not take one without the other? Alternatively, could the
-redundant cancel_delayed_work() and conditional store be dropped?
--- 
-pw-bot: changes-requested
+Rml4ZXM6IDg5NGY0NzVmODhlMCAoIlBDSS9QTTogUmVpbnN0YXRlIGNsZWFyaW5nIHN0YXRlX3Nh
+dmVkIGluIGxlZ2FjeSBhbmQgIVBNIGNvZGVwYXRocyIpCi0tLQogZHJpdmVycy9wY2kvcGNpLWRy
+aXZlci5jIHwgICAgNCArKy0tCiAxIGZpbGUgY2hhbmdlZCwgMiBpbnNlcnRpb25zKCspLCAyIGRl
+bGV0aW9ucygtKQoKLS0tIGEvZHJpdmVycy9wY2kvcGNpLWRyaXZlci5jCisrKyBiL2RyaXZlcnMv
+cGNpL3BjaS1kcml2ZXIuYwpAQCAtNzM2LDYgKzczNiw4IEBAIHN0YXRpYyBpbnQgcGNpX2xlZ2Fj
+eV9yZXN1bWUoc3RydWN0IGRldmkKIAogc3RhdGljIHZvaWQgcGNpX3BtX2RlZmF1bHRfc3VzcGVu
+ZChzdHJ1Y3QgcGNpX2RldiAqcGNpX2RldikKIHsKKwlwbV9ydW50aW1lX3Jlc3VtZSgmcGNpX2Rl
+di0+ZGV2KTsKKwlwY2lfZGV2LT5zdGF0ZV9zYXZlZCA9IGZhbHNlOwogCS8qIERpc2FibGUgbm9u
+LWJyaWRnZSBkZXZpY2VzIHdpdGhvdXQgUE0gc3VwcG9ydCAqLwogCWlmICghcGNpX2hhc19zdWJv
+cmRpbmF0ZShwY2lfZGV2KSkKIAkJcGNpX2Rpc2FibGVfZW5hYmxlZF9kZXZpY2UocGNpX2Rldik7
+CkBAIC0xMTE0LDggKzExMTYsNiBAQCBzdGF0aWMgaW50IHBjaV9wbV9mcmVlemUoc3RydWN0IGRl
+dmljZSAqCiAKIAlpZiAoIXBtKSB7CiAJCXBjaV9wbV9kZWZhdWx0X3N1c3BlbmQocGNpX2Rldik7
+Ci0JCWlmICghcG1fcnVudGltZV9zdXNwZW5kZWQoZGV2KSkKLQkJCXBjaV9kZXYtPnN0YXRlX3Nh
+dmVkID0gZmFsc2U7CiAJCXJldHVybiAwOwogCX0KIAo=
+--0000000000000d84390661a85b3b--
