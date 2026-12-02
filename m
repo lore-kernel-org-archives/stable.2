@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221270;
-	b=zQNKbBfSA63029TbUk0wpnaFJ1smyyrgwrBfAoNJaS5UCNxcWH/cYGEqQWG/eLYf4UuE
-	 R+HWcR4Y8vym2zj96+A+AFrDb/Ml3k18yo+QyNSDWvVCYW5RC09oRhNBostb53h7J3qdI
-	 EYUnZhWzsDnusRoqAvtWh/1epJ7gmjJHq5jQey0nXUedfoRbOKlpHVEeG+L5C2rC49W01
-	 Qqbj0cVB2hCIwLuyZTwDV1VSEOwFKWDO/99tAFEalB5N9EtRg2KucngDQ3m0fwthNPdtl
-	 fmHOXF72UK5GPho6gDL7GdMZpVdGrM8n1YURqyjFkTKQ17Xqms1TLTniYGNkBJNxPcw==
+	t=1796221273;
+	b=4hTjVren6QzX4vPC+VCS/HRdvkZfAKOLshvfWw6t7I9mPn7QkMqXpNA3unvKFY37F7qr
+	 fga7RfwFCl8Tf4wmGAOJWabqgXquKcwPJn4jVtstJ3glOi11BEKLtCQoXlakhQk9ko/sA
+	 cyDaTOngYcPw1sOv2zkPg8nMmj/7UEDvFQiHnvrFO8V9QSCwngjawaXIUSfte/Js1MWBl
+	 pNHMd+R6l0Eeq7X1OVJHDNpgkLqi+vXPZjVkRg19GmPtEeK6Y9Pi3CjTMgs7sy1rs9zJQ
+	 fCHoUYu0Y+RR6RLE2epJ17xDMSnEjAyPfSBTvmGTqcxEqHZHFTnotDopt3BVR3DcoVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221273;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=IV8a2fHMGEqqs+vam4XtaEdZidnnTvoKZTDG0X1S00Y=;
-	b=ZaE3gauiVWJe84jSACR6lLuOtiKnX4KZNGwE9t9kr98vQwhlPVq8kJhJwhNYupWmHZu/
-	 wJWTu0wep9FXrnJ4wOadLoFJO+mzhwwxByaDpHEZtFYEiHv13PoP08pvo5zicUqImY81E
-	 uO0SM4AfjDe7IRB3nIP2/6MT5U9l8nQSMFeIcurNO8i5j6POoymLautEwOEbLLEilq1LS
-	 7Ovv4NLbxPREoq6Pd2Ccx68xuL1IHX/1ivriP039XLcFHXR/9i3ez4Dw4k7ntsMvj6XZZ
-	 IzR4ApBZ3DsxI/d/Fv70MGmqLSm3aIMLD3HJnhyV9fERzFq219v4Fwpx70MiDkrjdwg==
+	bh=h2m37zFtkl1FykC2yRdcSjwxHCgPtuZIOESTnIIcDS4=;
+	b=3ZV2/+PNGTOxlyrjFBPZWWucnGa4cGKj680mOtmPuFRvQY4uhkXm7vvxSscPbsk3m3xH
+	 Tg1dUBCVKO45JKSP18rDeExsV0SdN4bZU/T3i38hMT9kEGPXKOPz790DKPYpdBg3IPtFI
+	 KTR0PcIfrIBebakg0VfwQDn7QbugP72W5cUTYs3cHrIPUHH/l8acYKLkkjORq80R+Jcct
+	 yUghg5hjt9JMoHjILhVGEVJ3oFidokBFqL9HKmuXzxSWlarctDV5NcHjL+4c6hZZ/1DQw
+	 SLz8Du4ehiWp0oleOxM6Pb8ULtQfPfWIw7vfFzUL2/JTyvNLmC6/MoIwQ/dHjC3fN+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zzpPOzN5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bbkCA92z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64588606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 394E6606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:21:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zzpPOzN5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77A3F1F00926;
-	Wed,  2 Dec 2026 14:21:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bbkCA92z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AD6F1F00896;
+	Wed,  2 Dec 2026 14:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221270;
-	bh=IV8a2fHMGEqqs+vam4XtaEdZidnnTvoKZTDG0X1S00Y=;
+	s=korg; t=1796221273;
+	bh=h2m37zFtkl1FykC2yRdcSjwxHCgPtuZIOESTnIIcDS4=;
 	h=Subject:To:Cc:From:Date;
-	b=zzpPOzN5aVumBN1jLtH0WOT7AhBdZsshfrE6VHgeDL3yBZw1FegaQV612TMXTLU4k
-	 o7sTEQJ3KV0z75jIQizTeGtJA1QICA+pp8nEEX/ArBvBzUkUpAxO2zjqK66xRw+KYz
-	 pn02T4K2aToR/3IiD+580pP4IMhQAeDWoWzuf4I4=
-Subject: FAILED: patch "[PATCH] mm: limit pagecache folio refcount when mapping pages" failed to apply to 6.1-stable tree
-To: david@kernel.org,azpijr@gmail.com,mason@kernel.org,pfalcato@suse.de,ziy@nvidia.com
+	b=bbkCA92zctYMr4Dq8uUYDOiZz3MegYljO85WMKbZfScAeEn2rNdtc5358Dazvqk4S
+	 mr0IJC1/tnNXSPkNOUK5UDZxndyRb1lXPCb4cbyZO3Jz27pJZiJQCOkNjb7SC+DJY6
+	 nVA9momswOG/r8sZsythA9Lqw8xjOp/8kf6XB+0w=
+Subject: FAILED: patch "[PATCH] mm: limit pagecache folio refcount when splicing into pipes" failed to apply to 6.18-stable tree
+To: david@kernel.org,azpijr@gmail.com,pfalcato@suse.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:37:16 +0100
-Message-ID: <2026120216-manicotti-survey-3468@gregkh>
+Date: Wed, 02 Dec 2026 14:37:27 +0100
+Message-ID: <2026120227-copious-corncob-beb8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 26b8f029ce5224dd5c5f45a4bc964a209c259914
+git cherry-pick -x c6c9a4c1c9a1669693330205cb9d86fafd3cf235
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120216-manicotti-survey-3468@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120227-copious-corncob-beb8@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,417 +79,270 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 26b8f029ce5224dd5c5f45a4bc964a209c259914 Mon Sep 17 00:00:00 2001
+From c6c9a4c1c9a1669693330205cb9d86fafd3cf235 Mon Sep 17 00:00:00 2001
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 12 Nov 2026 23:53:20 +0100
-Subject: [PATCH] mm: limit pagecache folio refcount when mapping pages
+Date: Thu, 12 Nov 2026 23:53:21 +0100
+Subject: [PATCH] mm: limit pagecache folio refcount when splicing into pipes
 
-With large file folios, overflowing the folio mapcount and refcount
-became possible more easily. For anon folios it is currently not really
-an issue: each large anon folio can only be mapped once into a process; on
-4k kernels it would be more processes than usually allowed on a system,
-and on 16k or 64k kernels the processes alone would consume hundreds of
-GiB. Something to be sorted out at some point, but it's not as urgent.
+Similar to mapping pagecache folios into page tables, let's reject
+additional references when splicing folios into a pipe if the refcount
+is at its limit.
 
-Being able to overflow the refcount is not really big news, but it's about
-time that we do something about it because some modern technology might
-find ways to abuse it :)
+This will prevent more cases of possible folio refcount overflows with
+large pagecache folios.
 
-One of the enablers for that was commit ddc58f27f9ee ("mm: drop tail page
-refcounting"), however, file thp support was added later.
+Introduce folio_get_checked() for checked reference acquisition when
+the caller already holds a reference. It warns and fails on a non-positive
+refcount and rejects additional references at the limit.
 
-File folios can be mapped multiple times into the same process, allowing
-for processes to hold many references to the same folio.
+Add __folio_ref_count_over_limit() so folio_get_checked() can reuse the
+refcount instead of having to read it a second time.
 
-As a short-term solution, let's introduce two folio refcount limits:
-one for ordinary consumers and one for admins. Leave some headroom
-before the refcount goes negative, which we really don't want (having
-the mapcount go negative is also not expected).
+Use folio_get_checked() in splice_folio_into_pipe() and
+fuse_ref_folio(), returning -EFAULT on failure, like we already do for
+pipe-buffer duplication. Similarly, make try_get_page() use it instead.
 
-Start reporting SIGBUS and a ratelimited warning if we run into limits.
-When restoring mappings from migration entries, instead zap the pte/pmd
-entry. We allow for slightly exceeding the limit to keep things simpler.
+Likely try_get_page() should be renamed (or removed) later, as it doesn't
+match the folio_try_get() semantics and is confusing.
 
-During fork(), prefer not copying page table entries over failing fork.
-For fault-around, check in next_uptodate_folio() before trying to lock
-the folio.
+If we hit the limit after splicing some data, return the number of bytes
+already spliced. Teach the callers to handle errors, and stop
+filemap_splice_read() if we only spliced part of a folio, so we don't
+skip ahead to the next folio: note that we wouldn't run into this
+scenario before as we always spliced the requested range.
 
-Export folio_ref_count_over_limit_slowpath() using EXPORT_SYMBOL_GPL
-right away so modules can use it through try_get_page(), where we will
-use it next.
+The check in try_get_page() also covers pipe-buffer duplication by tee()
+and partial pipe-to-pipe splicing.
 
-Use has_capability_noaudit(current, CAP_SYS_RESOURCE),
-so filesystem credential overrides do not affect access to the admin
-reserve, and to not generate auditing messages simply because we access
-optional reserves.
+Note that we deliberately will not fall back to the slow path of copying
+the folio, particularly as the folio might have an invalid refcount. If
+it is ever really required, we can revisit.
 
-Don't grant access to the admin reserve from kernel threads, from
-interrupt context, where "current" is just the interrupted task, or with
-IRQs disabled, as even unaudited capability checks can take locks.
-
-This is far from ideal, but better than all easy alternatives we can
-backport comfortably. For now it fixes the big problem: letting
-the refcount (+mapcount) go negative and cause trouble.
-
-This is only a temporary fix. Keep the mapping checks explicit and
-separate from reference acquisition: most are expected to disappear when
-we rework the underlying refcounting.
-
-Check order 0 folios as well for consistency: each
-folio_add_file_rmap*() and folio_dup_file_rmap*() needs a prior check.
-
-Adjust the check in folio_get() to just check for invalid refcounts and
-drop folio_ref_zero_or_close_to_overflow(): we really don't want
-negative refcounts or negative mapcounts. Convert to VM_WARN_ON_FOLIO as
-we touch it.
-
-Also, just document -EHWPOISON for copy_present_ptes() while at it.
-
-Note: When zapping file migration entries, uffd-wp is preserved using PTE
-markers, but uffd-rwp protection is lost because there is no corresponding
-marker. try_to_unmap() already has the same problem when unmapping file
-folios, so we'll happily ignore it.
-
-Reported-by: Chris Mason <mason@kernel.org>
 Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
 Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
 Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
 Cc: stable@vger.kernel.org
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Acked-by: Zi Yan <ziy@nvidia.com>
 Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-1-ad3deef0bd23@kernel.org
+Link: https://patch.msgid.link/20261112-refcount_overflow_stable-v4-2-ad3deef0bd23@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
+diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
+index 3641abb90d6b..50f41bb28783 100644
+--- a/fs/fuse/dev.c
++++ b/fs/fuse/dev.c
+@@ -1230,7 +1230,9 @@ static int fuse_ref_folio(struct fuse_copy_state *cs, struct folio *folio,
+ 	if (cs->nr_segs >= cs->pipe->max_usage)
+ 		return -EIO;
+ 
+-	folio_get(folio);
++	if (!folio_get_checked(folio))
++		return -EFAULT;
++
+ 	err = unlock_request(cs->req);
+ 	if (err) {
+ 		folio_put(folio);
 diff --git a/include/linux/mm.h b/include/linux/mm.h
-index 6af3b7008f1a..e948aea60d19 100644
+index e948aea60d19..95d5e9a13e51 100644
 --- a/include/linux/mm.h
 +++ b/include/linux/mm.h
-@@ -2249,9 +2249,37 @@ vm_fault_t finish_fault(struct vm_fault *vmf);
-  *   back into memory.
-  */
+@@ -2257,8 +2257,9 @@ bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
+ 		unsigned int ref_count);
  
--/* 127: arbitrary random number, small enough to assemble well */
--#define folio_ref_zero_or_close_to_overflow(folio) \
--	((unsigned int) folio_ref_count(folio) + 127u <= 127u)
-+/* Leave separate reserves for administrators and concurrent reference gains. */
-+#define FOLIO_REF_COUNT_LIMIT		(INT_MAX - (1U << 26))
-+#define FOLIO_REF_COUNT_ADMIN_LIMIT	(INT_MAX - (1U << 25))
-+
-+bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
-+		unsigned int ref_count);
-+
+ /**
+- * folio_ref_count_over_limit - Check whether to refuse more folio references.
++ * __folio_ref_count_over_limit - Check whether to refuse more folio references.
+  * @folio: The folio.
++ * @ref_count: The sampled folio reference count.
+  *
+  * Check before adding page table mappings or other significant refcount users
+  * to pagecache folios (!hugetlb), either before acquiring references or
+@@ -2272,15 +2273,27 @@ bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
+  *
+  * Return: True if the caller should refuse the operation, false otherwise.
+  */
+-static inline bool folio_ref_count_over_limit(const struct folio *folio)
++static inline bool __folio_ref_count_over_limit(const struct folio *folio,
++		unsigned int ref_count)
+ {
+-	const unsigned int ref_count = folio_ref_count(folio);
+-
+ 	if (likely(ref_count < FOLIO_REF_COUNT_LIMIT))
+ 		return false;
+ 	return folio_ref_count_over_limit_slowpath(folio, ref_count);
+ }
+ 
 +/**
 + * folio_ref_count_over_limit - Check whether to refuse more folio references.
 + * @folio: The folio.
 + *
-+ * Check before adding page table mappings or other significant refcount users
-+ * to pagecache folios (!hugetlb), either before acquiring references or
-+ * afterwards with rollback if the operation is refused.
-+ *
-+ * Checking other folios does no harm.
-+ *
-+ * This check is an approximation; we leave some headroom such that concurrent
-+ * increments, batches, temporary references, or other bounded refcount
-+ * consumers are not a problem.
++ * See __folio_ref_count_over_limit().
 + *
 + * Return: True if the caller should refuse the operation, false otherwise.
 + */
 +static inline bool folio_ref_count_over_limit(const struct folio *folio)
 +{
-+	const unsigned int ref_count = folio_ref_count(folio);
-+
-+	if (likely(ref_count < FOLIO_REF_COUNT_LIMIT))
-+		return false;
-+	return folio_ref_count_over_limit_slowpath(folio, ref_count);
++	return __folio_ref_count_over_limit(folio, folio_ref_count(folio));
 +}
- 
++
  /**
   * folio_get - Increment the reference count on a folio.
-@@ -2263,7 +2291,7 @@ vm_fault_t finish_fault(struct vm_fault *vmf);
-  */
- static inline void folio_get(struct folio *folio)
- {
--	VM_BUG_ON_FOLIO(folio_ref_zero_or_close_to_overflow(folio), folio);
-+	VM_WARN_ON_FOLIO(folio_ref_count(folio) <= 0, folio);
- 	folio_ref_inc(folio);
+  * @folio: The folio.
+@@ -2305,13 +2318,33 @@ static inline void get_page(struct page *page)
+ 	folio_get(folio);
  }
  
-diff --git a/mm/filemap.c b/mm/filemap.c
-index b04be64a5069..453d88db5ee2 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -3774,6 +3774,8 @@ static struct folio *next_uptodate_folio(struct xa_state *xas,
- 			continue;
- 		if (!folio_try_get(folio))
- 			continue;
-+		if (unlikely(folio_ref_count_over_limit(folio)))
-+			goto skip;
- 		if (folio_test_locked(folio))
- 			goto skip;
- 		/* Has the page moved or been split? */
-diff --git a/mm/folio.c b/mm/folio.c
-index 35e242b48870..38046a40a9db 100644
---- a/mm/folio.c
-+++ b/mm/folio.c
-@@ -107,6 +107,32 @@ void __folio_put(struct folio *folio)
- }
- EXPORT_SYMBOL(__folio_put);
- 
-+bool folio_ref_count_over_limit_slowpath(const struct folio *folio,
-+		unsigned int ref_count)
++/**
++ * folio_get_checked - Try to acquire a reference to a live folio.
++ * @folio: The folio.
++ *
++ * The caller must already hold a reference to @folio. Warn and fail on a
++ * non-positive refcount, and refuse additional references at the limit.
++ *
++ * Use folio_try_get() for speculative reference acquisition where the
++ * refcount can legitimately be zero.
++ *
++ * Return: True if the refcount was incremented, false otherwise.
++ */
++static inline __must_check bool folio_get_checked(struct folio *folio)
 +{
-+	if (ref_count >= FOLIO_REF_COUNT_ADMIN_LIMIT)
-+		goto over_limit;
-+	/* Background threads must not consume admin reserves. */
-+	if (current->flags & PF_KTHREAD)
-+		goto over_limit;
-+	/* Neither must interrupt contexts on behalf of the interrupted task. */
-+	if (!in_task())
-+		goto over_limit;
-+	/* Capability checks are not safe with IRQs disabled. */
-+	if (irqs_disabled())
-+		goto over_limit;
-+	/* Use the task's credentials, which filesystem overrides cannot change. */
-+	if (has_capability_noaudit(current, CAP_SYS_RESOURCE))
-+		return false;
++	const int ref_count = folio_ref_count(folio);
 +
-+over_limit:
-+	pr_warn_ratelimited("folio:%p refcount:%d mapcount:%d mapping:%p index:%#lx reached refcount limit\n",
-+			    folio, (int)ref_count, folio_mapcount(folio),
-+			    folio_mapping(folio), folio->index);
++	if (WARN_ON_ONCE(ref_count <= 0))
++		return false;
++	if (unlikely(__folio_ref_count_over_limit(folio, ref_count)))
++		return false;
++	folio_ref_inc(folio);
 +	return true;
 +}
-+EXPORT_SYMBOL_GPL(folio_ref_count_over_limit_slowpath);
 +
- typedef void (*move_fn_t)(struct lruvec *lruvec, struct folio *folio);
- 
- static void lru_add(struct lruvec *lruvec, struct folio *folio)
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 2e7f4e4c13d2..7791872f14af 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -1626,6 +1626,7 @@ static vm_fault_t insert_pmd(struct vm_area_struct *vma, unsigned long addr,
+ static inline __must_check bool try_get_page(struct page *page)
  {
- 	struct mm_struct *mm = vma->vm_mm;
- 	pgtable_t pgtable = NULL;
-+	vm_fault_t ret = VM_FAULT_NOPAGE;
- 	spinlock_t *ptl;
- 	pmd_t entry;
+-	page = compound_head(page);
+-	if (WARN_ON_ONCE(page_ref_count(page) <= 0))
+-		return false;
+-	page_ref_inc(page);
+-	return true;
++	return folio_get_checked(page_folio(page));
+ }
  
-@@ -1662,6 +1663,10 @@ static vm_fault_t insert_pmd(struct vm_area_struct *vma, unsigned long addr,
- 		if (is_huge_zero_folio(fop.folio)) {
- 			entry = pmd_mkspecial(entry);
- 		} else {
-+			if (unlikely(folio_ref_count_over_limit(fop.folio))) {
-+				ret = VM_FAULT_SIGBUS;
-+				goto out_unlock;
+ /**
+diff --git a/mm/filemap.c b/mm/filemap.c
+index 453d88db5ee2..f9e34144c53c 100644
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -3047,10 +3047,11 @@ generic_file_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+ EXPORT_SYMBOL(generic_file_read_iter);
+ 
+ /*
+- * Splice subpages from a folio into a pipe.
++ * Splice subpages from a folio into a pipe. Return the number of bytes spliced,
++ * or -EFAULT if we cannot splice from the folio.
+  */
+-size_t splice_folio_into_pipe(struct pipe_inode_info *pipe,
+-			      struct folio *folio, loff_t fpos, size_t size)
++ssize_t splice_folio_into_pipe(struct pipe_inode_info *pipe,
++			       struct folio *folio, loff_t fpos, size_t size)
+ {
+ 	struct page *page;
+ 	size_t spliced = 0, offset = offset_in_folio(folio, fpos);
+@@ -3063,13 +3064,15 @@ size_t splice_folio_into_pipe(struct pipe_inode_info *pipe,
+ 		struct pipe_buffer *buf = pipe_head_buf(pipe);
+ 		size_t part = min_t(size_t, PAGE_SIZE - offset, size - spliced);
+ 
++		if (!folio_get_checked(folio))
++			return spliced ? spliced : -EFAULT;
++
+ 		*buf = (struct pipe_buffer) {
+ 			.ops	= &page_cache_pipe_buf_ops,
+ 			.page	= page,
+ 			.offset	= offset,
+ 			.len	= part,
+ 		};
+-		folio_get(folio);
+ 		pipe->head++;
+ 		page++;
+ 		spliced += part;
+@@ -3094,9 +3097,10 @@ size_t splice_folio_into_pipe(struct pipe_inode_info *pipe,
+  * Return: On success, the number of bytes read will be returned and *@ppos
+  * will be updated if appropriate; 0 will be returned if there is no more data
+  * to be read; -EAGAIN will be returned if the pipe had no space, and some
+- * other negative error code will be returned on error.  A short read may occur
+- * if the pipe has insufficient space, we reach the end of the data or we hit a
+- * hole.
++ * other negative error code will be returned on error; -EFAULT will be returned
++ * if acquiring a folio reference fails and no data has been spliced.
++ * A short read may occur if the pipe has insufficient space, we reach the
++ * end of the data, hit a hole or hit a folio refcount limit.
+  */
+ ssize_t filemap_splice_read(struct file *in, loff_t *ppos,
+ 			    struct pipe_inode_info *pipe,
+@@ -3154,7 +3158,7 @@ ssize_t filemap_splice_read(struct file *in, loff_t *ppos,
+ 
+ 		for (i = 0; i < folio_batch_count(&fbatch); i++) {
+ 			struct folio *folio = fbatch.folios[i];
+-			size_t n;
++			ssize_t n;
+ 
+ 			if (folio_pos(folio) >= end_offset)
+ 				goto out;
+@@ -3170,13 +3174,15 @@ ssize_t filemap_splice_read(struct file *in, loff_t *ppos,
+ 
+ 			n = min_t(loff_t, len, isize - *ppos);
+ 			n = splice_folio_into_pipe(pipe, folio, *ppos, n);
+-			if (!n)
++			if (n <= 0) {
++				error = n;
+ 				goto out;
 +			}
- 			folio_get(fop.folio);
- 			folio_add_file_rmap_pmd(fop.folio, &fop.folio->page, vma);
- 			add_mm_counter(mm, mm_counter_file(fop.folio), HPAGE_PMD_NR);
-@@ -1688,7 +1693,7 @@ static vm_fault_t insert_pmd(struct vm_area_struct *vma, unsigned long addr,
- 	spin_unlock(ptl);
- 	if (pgtable)
- 		pte_free(mm, pgtable);
--	return VM_FAULT_NOPAGE;
-+	return ret;
- }
- 
- /**
-@@ -1759,6 +1764,7 @@ static vm_fault_t insert_pud(struct vm_area_struct *vma, unsigned long addr,
- 		pud_t *pud, struct folio_or_pfn fop, pgprot_t prot, bool write)
- {
- 	struct mm_struct *mm = vma->vm_mm;
-+	vm_fault_t ret = VM_FAULT_NOPAGE;
- 	spinlock_t *ptl;
- 	pud_t entry;
- 
-@@ -1784,6 +1790,10 @@ static vm_fault_t insert_pud(struct vm_area_struct *vma, unsigned long addr,
- 	if (fop.is_folio) {
- 		entry = folio_mk_pud(fop.folio, vma->vm_page_prot);
- 
-+		if (unlikely(folio_ref_count_over_limit(fop.folio))) {
-+			ret = VM_FAULT_SIGBUS;
-+			goto out_unlock;
-+		}
- 		folio_get(fop.folio);
- 		folio_add_file_rmap_pud(fop.folio, &fop.folio->page, vma);
- 		add_mm_counter(mm, mm_counter_file(fop.folio), HPAGE_PUD_NR);
-@@ -1799,7 +1809,7 @@ static vm_fault_t insert_pud(struct vm_area_struct *vma, unsigned long addr,
- 	update_mmu_cache_pud(vma, addr, pud);
- out_unlock:
- 	spin_unlock(ptl);
--	return VM_FAULT_NOPAGE;
-+	return ret;
- }
- 
- /**
-@@ -2095,6 +2105,14 @@ int copy_huge_pud(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma
- 	if (page) {
- 		struct folio *folio = page_folio(page);
- 
-+		if (unlikely(folio_ref_count_over_limit(folio))) {
-+			/*
-+			 * VM_MIXEDMAP may contain driver-inserted pages with no
-+			 * fault handler to reconstruct the mapping.
-+			 */
-+			ret = (dst_vma->vm_flags & VM_MIXEDMAP) ? -ENOMEM : 0;
-+			goto out_unlock;
-+		}
- 		folio_get(folio);
- 		/*
- 		 * TODO: once we support anonymous pages, use
-@@ -5239,6 +5257,16 @@ void remove_migration_pmd(struct page_vma_mapped_walk *pvmw, struct folio *folio
- 	if (!(pvmw->pmd && !pvmw->pte))
- 		return;
- 
-+	if (!folio_test_anon(folio) && unlikely(folio_ref_count_over_limit(folio))) {
-+		/* Leave the file mapping absent so it can be faulted in. */
-+		pmd_clear(pvmw->pmd);
-+		if (arch_needs_pgtable_deposit())
-+			zap_deposited_table(mm, pvmw->pmd);
-+		update_hiwater_rss(mm);
-+		add_mm_counter(mm, mm_counter_file(folio), -HPAGE_PMD_NR);
-+		return;
-+	}
-+
- 	entry = softleaf_from_pmd(*pvmw->pmd);
- 	folio_get(folio);
- 	pmde = folio_mk_pmd(folio, READ_ONCE(vma->vm_page_prot));
-diff --git a/mm/memory.c b/mm/memory.c
-index ee792a2c0cce..115b994cabfd 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -1168,7 +1168,10 @@ static __always_inline void __copy_present_ptes(struct vm_area_struct *dst_vma,
-  * consecutive pages of the same folio by copying them as well.
-  *
-  * Returns -EAGAIN if one preallocated page is required to copy the next PTE.
-- * Otherwise, returns the number of copied PTEs (at least 1).
-+ * Returns -ENOMEM if the file folio refcount is too high and the PTE must
-+ * be copied.
-+ * Returns -EHWPOISON if copying a page fails.
-+ * Otherwise, returns the number of processed PTEs (at least 1).
-  */
- static inline int
- copy_present_ptes(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma,
-@@ -1186,6 +1189,20 @@ copy_present_ptes(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma
- 
- 	folio = page_folio(page);
- 
-+	if (!folio_test_anon(folio) && unlikely(folio_ref_count_over_limit(folio))) {
-+		/*
-+		 * VM_MIXEDMAP may contain pages inserted by a driver at mmap
-+		 * time, with no fault handler to restore a missing PTE.
-+		 */
-+		if (dst_vma->vm_flags & VM_MIXEDMAP)
-+			return -ENOMEM;
-+		if (userfaultfd_pte_rwp(dst_vma, pte))
-+			return -ENOMEM;
-+		/* Preserve uffd-wp protection when faulting the page back in. */
-+		cond_install_uffd_wp_ptes(dst_vma, addr, dst_pte, pte, 1);
-+		return 1;
-+	}
-+
- 	/*
- 	 * If we likely have to copy, just don't bother with batching. Make
- 	 * sure that the common "small folio" case is as fast as possible
-@@ -1367,9 +1384,9 @@ copy_pte_range(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma,
- 		/*
- 		 * If we need a pre-allocated page for this pte, drop the
- 		 * locks, allocate, and try again.
--		 * If copy failed due to hwpoison in source page, break out.
-+		 * Other errors abort the copy after releasing the page table locks.
- 		 */
--		if (unlikely(ret == -EAGAIN || ret == -EHWPOISON))
-+		if (unlikely(ret < 0))
- 			break;
- 		if (unlikely(prealloc)) {
- 			/*
-@@ -1399,7 +1416,7 @@ copy_pte_range(struct vm_area_struct *dst_vma, struct vm_area_struct *src_vma,
- 			goto out;
+ 			len -= n;
+ 			total_spliced += n;
+ 			*ppos += n;
+ 			in->f_ra.prev_pos = *ppos;
+-			if (pipe_is_full(pipe))
++			if (pipe_is_full(pipe) || *ppos < folio_next_pos(folio))
+ 				goto out;
  		}
- 		entry.val = 0;
--	} else if (ret == -EBUSY || unlikely(ret == -EHWPOISON)) {
-+	} else if (ret == -EBUSY || ret == -ENOMEM || unlikely(ret == -EHWPOISON)) {
- 		goto out;
- 	} else if (ret ==  -EAGAIN) {
- 		prealloc = folio_prealloc(src_mm, src_vma, addr, false);
-@@ -2474,6 +2491,8 @@ static int insert_page_into_pte_locked(struct vm_area_struct *vma, pte_t *pte,
- 	if (unlikely(is_zero_folio(folio))) {
- 		pteval = pte_mkspecial(pteval);
- 	} else {
-+		if (unlikely(folio_ref_count_over_limit(folio)))
-+			return -EOVERFLOW;
- 		folio_get(folio);
- 		pteval = mk_pte(page, prot);
- 		if (mkwrite) {
-@@ -5747,6 +5766,9 @@ vm_fault_t do_set_pmd(struct vm_fault *vmf, struct folio *folio, struct page *pa
- 	if (unlikely(folio_test_has_hwpoisoned(folio)))
- 		return ret;
  
-+	if (unlikely(folio_ref_count_over_limit(folio)))
-+		return VM_FAULT_SIGBUS;
-+
- 	/*
- 	 * Archs like ppc64 need additional space to store information
- 	 * related to pte entry. Use the preallocated table for that.
-@@ -5801,6 +5823,9 @@ vm_fault_t do_set_pmd(struct vm_fault *vmf, struct folio *folio, struct page *pa
-  * @page: The first page to create a PTE for.
-  * @nr: The number of PTEs to create.
-  * @addr: The first address to create a PTE for.
-+ *
-+ * For file mappings, the caller must check folio_ref_count_over_limit()
-+ * before installing PTEs.
+diff --git a/mm/internal.h b/mm/internal.h
+index a0e0c4f91020..85cf7becf858 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -1274,8 +1274,8 @@ struct migration_target_control {
+ /*
+  * mm/filemap.c
   */
- void set_pte_range(struct vm_fault *vmf, struct folio *folio,
- 		struct page *page, unsigned int nr, unsigned long addr)
-@@ -5967,6 +5992,10 @@ vm_fault_t finish_fault(struct vm_fault *vmf)
- 		goto fallback;
- 	}
+-size_t splice_folio_into_pipe(struct pipe_inode_info *pipe,
+-			      struct folio *folio, loff_t fpos, size_t size);
++ssize_t splice_folio_into_pipe(struct pipe_inode_info *pipe,
++			       struct folio *folio, loff_t fpos, size_t size);
  
-+	if (!is_cow && unlikely(folio_ref_count_over_limit(folio))) {
-+		ret = VM_FAULT_SIGBUS;
-+		goto unlock;
-+	}
- 	folio_ref_add(folio, nr_pages - 1);
- 	set_pte_range(vmf, folio, page, nr_pages, addr);
- 	type = is_cow ? MM_ANONPAGES : mm_counter_file(folio);
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 875079464930..e6cd83cf32aa 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -385,6 +385,17 @@ static bool remove_migration_pte(struct folio *folio,
- 		    try_to_map_unused_to_zeropage(&pvmw, folio, old_pte, idx))
- 			continue;
+ static inline bool vma_is_single_threaded_private(struct vm_area_struct *vma)
+ {
+diff --git a/mm/shmem.c b/mm/shmem.c
+index b8399bb71997..4d73fbf081f9 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -3744,7 +3744,8 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
+ 	struct inode *inode = file_inode(in);
+ 	struct address_space *mapping = inode->i_mapping;
+ 	struct folio *folio = NULL;
+-	size_t total_spliced = 0, used, npages, n, part;
++	size_t total_spliced = 0, used, npages, part;
++	ssize_t n;
+ 	loff_t isize;
+ 	int error = 0;
  
-+		if (!folio_test_anon(folio) && !folio_test_hugetlb(folio) &&
-+		    unlikely(folio_ref_count_over_limit(folio))) {
-+			/* File contents remain available for a later fault. */
-+			pte_clear(vma->vm_mm, pvmw.address, pvmw.pte);
-+			cond_install_uffd_wp_ptes(vma, pvmw.address,
-+						  pvmw.pte, old_pte, 1);
-+			update_hiwater_rss(vma->vm_mm);
-+			dec_mm_counter(vma->vm_mm, mm_counter_file(folio));
-+			continue;
+@@ -3830,8 +3831,10 @@ static ssize_t shmem_file_splice_read(struct file *in, loff_t *ppos,
+ 			n = splice_zeropage_into_pipe(pipe, *ppos, part);
+ 		}
+ 
+-		if (!n)
++		if (n <= 0) {
++			error = n;
+ 			break;
 +		}
-+
- 		folio_get(folio);
- 		new = folio_page(folio, idx);
- 		pte = mk_pte(new, READ_ONCE(vma->vm_page_prot));
-diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
-index 57650e6f040d..14fdbf217f00 100644
---- a/mm/userfaultfd.c
-+++ b/mm/userfaultfd.c
-@@ -373,6 +373,10 @@ static int mfill_atomic_install_pte(pmd_t *dst_pmd,
- 		goto out_unlock;
- 
- 	if (page_in_cache) {
-+		if (unlikely(folio_ref_count_over_limit(folio))) {
-+			ret = -ENOMEM;
-+			goto out_unlock;
-+		}
- 		folio_add_file_rmap_pte(folio, page, dst_vma);
- 	} else {
- 		folio_add_new_anon_rmap(folio, dst_vma, dst_addr, RMAP_EXCLUSIVE);
+ 		len -= n;
+ 		total_spliced += n;
+ 		*ppos += n;
 
