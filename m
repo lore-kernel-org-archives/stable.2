@@ -1,47 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215094;
-	b=EHAMiM3Fi1yN6r2TYvuW+QB3VxoxE/LlfaQFIpWkeCJlO59zW0i72zJkx7ImgSBDuBWs
-	 OGc5q2WpWl9edIh3XowxOLQntoyYtBAviSe3IxhUSuyJQiBW4vKySkp/WxGVS0YMEI64d
-	 YTURm+HLswua8O1AxGR7nOaCjN/qwEw9QwG7F6+0nMZJOFY5wEoIh+iD0x+Guc5Bct0u0
-	 LzsMqIQWxOw+N+CxDAcJb+luuCTmbC4pWhJJVsHx6QgUWAIxkY2Fr1MxcpQbuZrOsXTA6
-	 R0RU6LuXD5F4ioOcDDVwyOmmf+B0T0K4sm5Oe9C0mjUBxgLEk/j0nPNKGvruacCYRkw==
+	t=1796215109;
+	b=s2FtRpV5iFj2a6XzF4FQ7TJQgxol/DhNpOFYbEsyHOlvms7WgC6PsucpFrfjDCH3G66H
+	 JRm8dyRrNGhuaRBQbqCZkYl85jkK1DP1+F5cq4uVRAKEmgjlAe7kEDGJZmbYL/UXIUEMY
+	 BtIX0WLVdrSW68JQ2/iPQF0QXaifz6U1192GNzU937cW6E8CXWI92f6kjY91ZSE9aODzA
+	 t/ePC2QDiYR8OT8XCIiwxjIGdmXbjVodTKoYlDt9o+Cv1skR27ktPjGiSjCw5HZ1XRsuS
+	 76x5x/SNlC48mTO6HQMaxKo6O0tRR8iAQ4D08TNRjZzATVvhZn+kZatfZMNnnJrcFDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215094;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8iD72c3/1k9Zk+S/h8f20IzI6h8undF9ELH5LCYC1cQ=;
-	b=Tdz3sf5634AkHBmhRmCAqs2l6WLl9gtg8I3kTaCEVJMRyFMG6dShbc0Lx1E6cggjpvi3
-	 99JkUTU9Us1n+YlPo/1z8OFg5Cq7Gi81bSYM3bKqe9Sdf+jXnLJGbe0B63Lxm5sAcHi+I
-	 2OEhwGqAdRxP8otwNaxfOQfv9tfek27BHfCkLF/SQNFeXwEMfsf/xR1RQixtKHDtoXCYG
-	 jM0pffwhyUIMRzu1QkM+NloGyADrN2XwB/Bo2elaWLJjxbumehVKTJ5OHtGYZtgFctojs
-	 en8Mw2l/cpZXeugI6xVJC5plw6Y2GR5LiGTtIHdkNNSmZjYruwx/csvQUHk39uATP3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215109;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=UO4P+981qXKwlkfiJ+gCHjiH9RxglId1iF4p/KIebcg=;
+	b=GBEoC9RVz9Kr3TccD0zb3rfHaKGcI1807GlOxXWKyZwvMnVcW1H7GHewGRGMOHgcbK9E
+	 EexDMZr9/vI2QjLPZUcEqbMYNcQu1iKZCR16LEqaUL+phqhdhGUuH4sgM/aNyDMTHMs+U
+	 O5G0f0qAkFblaCIa/F6Qy6MX0Bv14H7QDd/+IbnR6eaPOGhy5ZXEd2MCbzkLuOtgn8IfB
+	 RFj6AMOBrUfnEVUbGHy54LeUkHTI5TAfaDiQlxtep7+egMhvq0zSSL8YkYVu+z3TM2P4P
+	 S7Dg0H9MZcosnbyhG9XRBiyqTsVC6mx5rCjn1k07sasZQT9bxOa6UzyDmNWfPD+sj8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j6+W8EA4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="xCSFZ/iZ";
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A69606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 12:38:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76DDD606A682;
+	Wed,  2 Dec 2026 12:38:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76DDD606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j6+W8EA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69BED1F00893;
-	Wed,  2 Dec 2026 12:38:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796215094;
-	bh=8iD72c3/1k9Zk+S/h8f20IzI6h8undF9ELH5LCYC1cQ=;
-	h=Subject:To:Cc:From:Date;
-	b=j6+W8EA4Yie1HMkK5xWK/XYTDQtgzYStZFHxSmDJA0qnM9GRZTNb3tVGoasxyFzFx
-	 cntlt9jsfLVc4nbBYha6yoRXQYomqpEQT8xOHvIcaNwhueZY+U1RhswRRnwwdR9czo
-	 GzAp3qgHELl1zVN0C2i5zPpOXI+hjwEiWo8548nQ=
-Subject: FAILED: patch "[PATCH] drm/amd/display: Hold the VRR vblank reference only on active" failed to apply to 6.6-stable tree
-To: hugo@hsal.es,Wayne.Lin@amd.com,alexander.deucher@amd.com,ivan.lipski@amd.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:36:23 +0100
-Message-ID: <2026120223-action-pronounce-6103@gregkh>
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=xCSFZ/iZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=UO4P+981qXKwlkfiJ+gCHjiH9RxglId1iF4p/KIebcg=; b=xCSFZ/iZuzS1T+wbSPyCKVT1Z4
+	hh0Cs8H7ZfyMmfjjpXlEzocjCO2CzmrLF1gyu6furm6RkaYnL6qvamWovzUMuXTseWKOF44NyOAz1
+	nWVaMPn29G8y2qvziQI45KHQ/7ppEykHHRMMVi8fZGRwoSq7ZvHXt/lFkskpJMA845w6YGH4ozuvC
+	/ahmt/wnDDYhmkNPi1nC24EnSnwNJj1XECxN8pLOCWnWCHA5PImRCGPYd6e0cHd9Kmy+EsEkIaDUx
+	Hx0oi8xFINeQlGgChkWTqFO9udTPvnniB4YMCqMkaRPucQWLwV4iVe18C8EsJi5bRdZqFr8ZDieSO
+	9gijPbzAAXWmWUng0/xV0P8utfIFWm2iDWbDQ33HG9CJZGJQQ3qWXYYmVm+WDp7kbmQ2NdCcGytNw
+	6uwNSaMpJWvLIOr0UBi/l235SOxyqHlbDEA5QaSUUm+95FEoSej4r/cRu0txv//uBD9PCJKctrjhi
+	0uL+i62gSISY7xWp6VGK5BD0;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xYjbK-00000000fgt-0Dyi;
+	Wed, 02 Dec 2026 12:38:22 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: metze@samba.org,
+	Ammar Ratnani <ammrat13@gmail.com>,
+	Chuck Lever <cel@kernel.org>,
+	Bernard Metzler <bernard.metzler@linux.dev>,
+	Yunseong Kim <yunseong.kim@est.tech>,
+	Yunseong Kim <yunseong.kim@ericsson.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Anna Schumaker <anna@kernel.org>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Li Xiasong <lixiasong1@huawei.com>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Tim Menninger <tmenninger@everpuredata.com>,
+	Tom Talpey <tom@talpey.com>,
+	Trond Myklebust <trondmy@gmail.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Wei Yongjun <weiyongjun1@huawei.com>,
+	Yue Haibing <yuehaibing@huawei.com>,
+	Zhang Changzhong <zhangchangzhong@huawei.com>,
+	linux-cifs@vger.kernel.org,
+	linux-nfs@vger.kernel.org
+Subject: [PATCH 0/3] RDMA/cma: reject a pending IB/RoCE connect in rdma_disconnect()
+Date: Wed,  2 Dec 2026 13:38:10 +0100
+Message-ID: <cover.1796215022.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,217 +89,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
+Hi,
 
-The patch below does not apply to the 6.6-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+if rdma_disconnect() is called while an active IB/RoCE connect is still
+waiting for the REP, ib_send_cm_dreq() and ib_send_cm_drep() fail, as
+the connection is not established. Since commit ba88a28b47a7
+("RDMA/core: Force disconnect if DREP and DREQ fail") the caller then
+gets RDMA_CM_EVENT_DISCONNECTED for a connection that was never
+established, while the REQ is still pending in ib_cm. RDMA_CM_CONNECT
+covers both a pending and an established connection, so the rdma_cm
+state doesn't distinguish them.
 
-To reproduce the conflict and resubmit, you may use the following commands:
+  - The first patch lets ib_send_cm_rej() cancel our outstanding REQ
+    (or REP), otherwise a following rdma_destroy_id() waits about 76
+    seconds until all retries of the REQ timed out.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
-git checkout FETCH_HEAD
-git cherry-pick -x ad40065dc8bd5a5e16b13523d9fef6ac94cf2b66
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120223-action-pronounce-6103@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+  - The second patch adds ib_cm_reject_pending_connect(), which
+    rejects a pending active connect and returns the former state,
+    with the check and the REJ done atomically, so the caller knows
+    whether a REP arrived in between.
 
-Possible dependencies:
+  - The third patch uses it in rdma_disconnect(): a connect still
+    waiting for the REP is rejected and reported as
+    RDMA_CM_EVENT_CONNECT_ERROR with -ECONNABORTED. If the REP is already being processed, only the REJ
+    is sent, as the REP upcall reports the failed connect itself.
+    Without a QP (rdma_ucm), the caller keeps getting
+    RDMA_CM_EVENT_DISCONNECTED as before. If ib_cm is already idle, a
+    pending REJECTED or UNREACHABLE event reports the failed connect,
+    so no second event is forced. An established connection still
+    gets the forced RDMA_CM_EVENT_DISCONNECTED.
 
+This came up in the discussion about ba88a28b47a7 with Ammar and Chuck:
+https://lore.kernel.org/linux-nfs/f491838c-f364-41a3-b886-ec75d281bf03@gmail.com/
+A larger series lets rdma_disconnect() abort a connection setup for
+iWarp as well, on top of these two patches, I'll post it later.
 
+These patches were developed with the help of Claude (Anthropic),
+which was used for code analysis, writing parts of the code and the
+commit messages. I reviewed all changes and take full responsibility
+for them.
 
-thanks,
+Testing: two hosts with rxe, Intel E810 (irdma) and ConnectX (mlx5) in
+RoCEv2 mode: SMB over RDMA (cifs.ko/ksmbd.ko) connects against a
+listener that never answers, aborted after about 5 seconds and by
+killing the mounting processes, without waiting for the REQ retries,
+and a user space rdma_cm test that aborts pending connects with
+rdma_disconnect() or by destroying the QP or the rdma_cm_id first.
+The established case (address removed or link down while connected)
+works as before.
 
-greg k-h
+Base: linux-rdma/for-next (a8671ee9bde1).
 
------------------- original commit in Linus's tree ------------------
+Stefan Metzmacher (3):
+  RDMA/cm: cancel the outstanding REQ or REP in ib_send_cm_rej()
+  RDMA/cm: add ib_cm_reject_pending_connect()
+  RDMA/cma: reject a pending IB/RoCE connect in rdma_disconnect()
 
-From ad40065dc8bd5a5e16b13523d9fef6ac94cf2b66 Mon Sep 17 00:00:00 2001
-From: Hugo Sales <hugo@hsal.es>
-Date: Sat, 31 Oct 2026 14:33:51 +0000
-Subject: [PATCH] drm/amd/display: Hold the VRR vblank reference only on active
- CRTCs
+ drivers/infiniband/core/cm.c        |  45 +++++++++++-
+ drivers/infiniband/core/cma.c       | 110 ++++++++++++++++++++++++++++
+ drivers/infiniband/core/cma_trace.h |   1 +
+ include/rdma/ib_cm.h                |  17 +++++
+ 4 files changed, 171 insertions(+), 2 deletions(-)
 
-amdgpu_dm_handle_vrr_transition() takes a vblank reference when a CRTC
-state turns VRR on and drops it when a later state turns it off. It only
-looks at freesync_config.state, and disabling a CRTC keeps that state,
-so a suspend or DPMS off with VRR active keeps the reference
-
-On resume, drm_atomic_helper_resume() first calls drm_mode_config_reset(),
-which swaps the CRTC state for a zeroed one. The restored state then goes
-from VRR_STATE_UNSUPPORTED to active and takes a second reference, and
-the first is never dropped. The vblank irq stays on for good, so the CRTC
-never idles and PSR is never entered
-
-A VRR change on a disabled CRTC can't take the reference at all, since
-vblank is off there and drm_crtc_vblank_get() fails with a WARN
-
-On a Cezanne laptop with VRR always on, each suspend added one to the
-eDP CRTC's vblank refcount, and it stayed at 1 rather than 0 after VRR
-was turned off again
-
-Treat VRR as active for the reference only while the CRTC is active too.
-Disabling the CRTC then drops it and enabling it takes it again, which
-balances suspend, resume and DPMS, and the get only happens once
-manage_dm_interrupts() has turned vblank on
-
-Fixes: 66b0c973d7f7 ("drm/amd/display: Prevent vblank irq disable while VRR is active. (v3)")
-Reviewed-by: Ivan Lipski <ivan.lipski@amd.com>
-Signed-off-by: Hugo Sales <hugo@hsal.es>
-Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 4232ec2333ab3ef16520b399b30d50f17ceb9c63)
-Cc: stable@vger.kernel.org
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-index 0be4506e9ae5..2255ee5f8341 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-@@ -400,8 +400,16 @@ void amdgpu_dm_handle_vrr_transition(struct amdgpu_display_manager *dm,
- 				     struct dm_crtc_state *new_state)
- {
- 	struct amdgpu_device *adev = dm->adev;
--	bool old_vrr_active = amdgpu_dm_crtc_vrr_active(old_state);
--	bool new_vrr_active = amdgpu_dm_crtc_vrr_active(new_state);
-+	/*
-+	 * A disabled CRTC keeps its freesync state, but drm_crtc_vblank_get()
-+	 * fails there because vblank is off. Hold the reference only while
-+	 * the CRTC is active as well, which also covers resume, where the
-+	 * reset state lost track of the reference taken before suspend
-+	 */
-+	bool old_vrr_active = old_state->base.active &&
-+			      amdgpu_dm_crtc_vrr_active(old_state);
-+	bool new_vrr_active = new_state->base.active &&
-+			      amdgpu_dm_crtc_vrr_active(new_state);
- 
- 	/* Only DCE gates vupdate on VRR, keep it enabled for DCN */
- 	bool vrr_gates_vupdate = amdgpu_ip_version(adev, DCE_HWIP, 0) == 0;
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-index 5ad50bc31613..658b2630923d 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-@@ -813,8 +813,10 @@ static void dm_test_handle_vrr_transition_round_trip(struct kunit *test)
- 	mutex_init(&adev->dm.dc_lock);
- 
- 	old_state.base.crtc = &acrtc->base;
-+	old_state.base.active = true;
- 	old_state.stream = stream;
- 	new_state.base.crtc = &acrtc->base;
-+	new_state.base.active = true;
- 	new_state.stream = stream;
- 	new_state.freesync_config.state = VRR_STATE_ACTIVE_VARIABLE;
- 
-@@ -825,6 +827,99 @@ static void dm_test_handle_vrr_transition_round_trip(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, atomic_read(&vblank->refcount), 0);
- }
- 
-+/*
-+ * Runs a transition on a CRTC whose vblank is on with two references held,
-+ * so a get or put never has to enable or disable it, and returns the
-+ * refcount afterwards
-+ */
-+static int dm_test_vrr_transition_refcount(struct kunit *test,
-+					   bool old_active, enum mod_vrr_state old_vrr,
-+					   bool new_active, enum mod_vrr_state new_vrr)
-+{
-+	struct amdgpu_device *adev = dm_kunit_alloc_adev(test);
-+	struct amdgpu_display_manager *dm = dm_kunit_alloc_dm(test);
-+	struct dm_crtc_state *old_state, *new_state;
-+	struct drm_crtc *crtc;
-+	int refcount;
-+
-+	KUNIT_ASSERT_EQ(test, drm_vblank_init(&adev->ddev, 1), 0);
-+	adev->ip_versions[DCE_HWIP][0] = IP_VERSION(2, 1, 0);
-+	dm->adev = adev;
-+	mutex_init(&dm->dc_lock);
-+
-+	crtc = kunit_kzalloc(test, sizeof(*crtc), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, crtc);
-+	crtc->dev = &adev->ddev;
-+
-+	old_state = kunit_kzalloc(test, sizeof(*old_state), GFP_KERNEL);
-+	new_state = kunit_kzalloc(test, sizeof(*new_state), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, old_state);
-+	KUNIT_ASSERT_NOT_NULL(test, new_state);
-+	old_state->base.crtc = crtc;
-+	old_state->base.active = old_active;
-+	old_state->freesync_config.state = old_vrr;
-+	new_state->base.crtc = crtc;
-+	new_state->base.active = new_active;
-+	new_state->freesync_config.state = new_vrr;
-+
-+	adev->ddev.vblank[0].enabled = true;
-+	atomic_set(&adev->ddev.vblank[0].refcount, 2);
-+
-+	amdgpu_dm_handle_vrr_transition(dm, old_state, new_state);
-+	refcount = atomic_read(&adev->ddev.vblank[0].refcount);
-+
-+	/* drm_vblank_init_release() warns if vblank is still enabled */
-+	adev->ddev.vblank[0].enabled = false;
-+	atomic_set(&adev->ddev.vblank[0].refcount, 0);
-+
-+	return refcount;
-+}
-+
-+/**
-+ * dm_test_vrr_transition_crtc_off_drops_ref - Test disabling the CRTC drops the ref
-+ * @test: The KUnit test context
-+ *
-+ * Disabling the CRTC keeps the freesync state, as on suspend or DPMS off.
-+ * The reference must still be dropped, since resume restores the state from
-+ * a reset one and takes a new reference
-+ */
-+static void dm_test_vrr_transition_crtc_off_drops_ref(struct kunit *test)
-+{
-+	KUNIT_EXPECT_EQ(test,
-+			dm_test_vrr_transition_refcount(test, true, VRR_STATE_ACTIVE_VARIABLE,
-+							false, VRR_STATE_ACTIVE_VARIABLE),
-+			1);
-+}
-+
-+/**
-+ * dm_test_vrr_transition_crtc_on_takes_ref - Test enabling the CRTC takes the ref
-+ * @test: The KUnit test context
-+ *
-+ * Covers resume, where the old state is a reset one, and DPMS on
-+ */
-+static void dm_test_vrr_transition_crtc_on_takes_ref(struct kunit *test)
-+{
-+	KUNIT_EXPECT_EQ(test,
-+			dm_test_vrr_transition_refcount(test, false, VRR_STATE_UNSUPPORTED,
-+							true, VRR_STATE_ACTIVE_VARIABLE),
-+			3);
-+}
-+
-+/**
-+ * dm_test_vrr_transition_crtc_off_keeps_ref - Test no ref change while off
-+ * @test: The KUnit test context
-+ *
-+ * A disabled CRTC has vblank off, so a VRR change there must neither take
-+ * nor drop a reference
-+ */
-+static void dm_test_vrr_transition_crtc_off_keeps_ref(struct kunit *test)
-+{
-+	KUNIT_EXPECT_EQ(test,
-+			dm_test_vrr_transition_refcount(test, false, VRR_STATE_UNSUPPORTED,
-+							false, VRR_STATE_ACTIVE_VARIABLE),
-+			2);
-+}
-+
- static struct kunit_case amdgpu_dm_freesync_tests[] = {
- 	/* amdgpu_dm_is_timing_unchanged_for_freesync */
- 	KUNIT_CASE(dm_test_timing_unchanged_null_args),
-@@ -867,6 +962,9 @@ static struct kunit_case amdgpu_dm_freesync_tests[] = {
- 	/* amdgpu_dm_handle_vrr_transition */
- 	KUNIT_CASE(dm_test_handle_vrr_transition_inactive),
- 	KUNIT_CASE(dm_test_handle_vrr_transition_round_trip),
-+	KUNIT_CASE(dm_test_vrr_transition_crtc_off_drops_ref),
-+	KUNIT_CASE(dm_test_vrr_transition_crtc_on_takes_ref),
-+	KUNIT_CASE(dm_test_vrr_transition_crtc_off_keeps_ref),
- 	{}
- };
- 
+-- 
+2.43.0
 
