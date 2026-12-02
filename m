@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221500;
-	b=lYUseLQBoJSYEFCpA1yfI1P9KrsspdzcuzZbHHgK38PKRoL9bA8/P8evB1CdlvDZls/y
-	 ONcGywzEI3UZRvD4U/1jPPuYEVpemS5O1CrdHpQCQe2opdooVf2zTATYlBlIPz4/20frD
-	 h1ZsiBOS8tGER5cqgaOv/wPuFoqtDwqVqeHQdFC4eoe4j6wTmbE9faJc1K7KoeSh4dzK5
-	 p3RA/X7mkrBfj55SlpcFcS+1qvDDcJfod47DUcRZh8v1nkmU2Gqj9xDGqXxTAPoA9DvUp
-	 zMhPMftI2r0KnMjYQ+3IJwEodabGLiyALlKTRh1Wd1D1Ur3BVWctG0LLiz8BmDy/IpQ==
+	t=1796221503;
+	b=5TkCSp/VPKYDUzni+cSjXSoVcpb/Ek9b5xMTVK+5cASI+13mg8DhyPI6IUSAsiiX88w0
+	 V1qGb8ajjco4Gvt3c5LB7YjD+ChdBrV7+WyqLt/I6EXhHV5/0oEwaz/a/eVhK+EfLnnHc
+	 GoYOJmAm1i9dMKeT7+XDM2UIvKPIsW8utpAHjlbNCax9kZizgt4ofsb/b9F6/U8+gaX5W
+	 EMXYri3B+Uge0Vz90ozHM9SdSv5DpaAsc/pk34bcG4pQWbVi2fJgsWMHLEw9+DprxLq6I
+	 YuL+1DclsIniH/PqOI/4QO/hz/+VAU75SQ1Ztjuk4coyEuRJldQjMXSxJd/LOSq1/BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221503;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=wZIEYAwpWwGzeOzRgkH3g/gRMYustoMz1rRjit9/wCw=;
-	b=dN838cb9s00Hsl3my5ZB1Y/UDQrNQH4H/D54DT7qg2jldLD5Z2O3S/eEbp0eXiFlgMsa
-	 dlrW6KHiqek0goObDbXG0wCXTXKaRVfXW88M/VOZ2SkN19Er4uyKMt+2pDkS+7IQeJkaD
-	 IgYextPGs6KgAjLsNGBY0Yyi/b2LioigYqS67Jju8ofG9TnBDJG0twlmJ7iVv2KAQu+g8
-	 HNOGibuxl4ja5ec4+j2v0SdKsEjW0OwUL8BBPfABW9SEJaKnG8N1P24qrxXE6cY3yfGP2
-	 qnvuShexNLNjKYo/r8p4QDnqrPPixxh5GNqjC9l0B7XfOrxC+HSp6bFeY0sIVHFdnYw==
+	bh=N3GPlDTBAlGccNgzMwUQ6SNy66kpFFanjZ2JKIumNX0=;
+	b=RDKPLzdWCQOvQfJ2fA5jSNalAJeUu1FwKKNUSDKrly+BCuyUBnJfUyT+RzEQiOi7SmFN
+	 2wHW3koIxsjnEuqMK7t+whInHv/QKEbtSHNbs/c2ViF9h2XCFrr9J26zJ5G1FidN3NySa
+	 CzPF7xEJiom8Vg3bgcs6dILYFK9+3zJ0R3M47QLxATyvjU+BIQIyi5pmsl2iahTE4yGro
+	 hOGZbK4Eknj/IJSjSW/wegVyZKeYAYKrSiPSAxQnXIYy5yM+iiw5IWc14AcDFxm+5Pz3v
+	 eNZP8TIwFvSIjxFtTydpfmidic4jee++w4S+qxIL6vf9zaCHhFg0crYrEYR2Frj2JpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PNWmI1jj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zuEzjKa7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A10606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64347606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PNWmI1jj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 629561F000C1;
-	Wed,  2 Dec 2026 14:24:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zuEzjKa7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C9511F000C1;
+	Wed,  2 Dec 2026 14:25:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221499;
-	bh=wZIEYAwpWwGzeOzRgkH3g/gRMYustoMz1rRjit9/wCw=;
+	s=korg; t=1796221502;
+	bh=N3GPlDTBAlGccNgzMwUQ6SNy66kpFFanjZ2JKIumNX0=;
 	h=Subject:To:Cc:From:Date;
-	b=PNWmI1jjYl+uoU0G+j9eOCJt7TukkKXuZc76YxvbGFsj83djrBUBoOWHFQD4PBQVB
-	 E0tjuFXaRT5jQsV4v1HptW+NBY8lq7KwTHeec5OgBPeCSXldklTlcYvOa0rMBehCnT
-	 ANyBiKjXH3h3ULRYzj1xIS++jyEJsgBPHBVlJXz4=
-Subject: FAILED: patch "[PATCH] nvme-tcp: use an aligned buffer for the TLS record type" failed to apply to 6.18-stable tree
-To: martin.belanger@dell.com,hare@kernel.org,kbusch@kernel.org
+	b=zuEzjKa7GKmq2nyTq6ADksv2BGWGXR5pE9nNBXLRskDLojqpdrOUEagWwwbI6R/s+
+	 c1Wk1+skuOr9H2BHsZDBamErbowQRNujdOeZXighEuzYWI0sHx6Lses/726sLVzd9u
+	 ai2VKzKbMs2LTse1QrXATWB8dlp9LBn6bRH1iisY=
+Subject: FAILED: patch "[PATCH] nvmet-auth: store the DH-CHAP key offset instead of" failed to apply to 7.3-stable tree
+To: shao.mingyin@zte.com.cn,hch@lst.de,kbusch@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:53:15 +0100
-Message-ID: <2026120215-unfiled-unbalance-a039@gregkh>
+Date: Wed, 02 Dec 2026 14:53:22 +0100
+Message-ID: <2026120222-egotistic-jurist-7adf@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x 1193566c35ead643e954ff8356bb54b1cd78378a
+git cherry-pick -x 62dae895f986f7459fea1deebd89a0bce76a886f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120215-unfiled-unbalance-a039@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120222-egotistic-jurist-7adf@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,89 +79,104 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 1193566c35ead643e954ff8356bb54b1cd78378a Mon Sep 17 00:00:00 2001
-From: Martin Belanger <martin.belanger@dell.com>
-Date: Thu, 12 Nov 2026 16:13:34 -0500
-Subject: [PATCH] nvme-tcp: use an aligned buffer for the TLS record type
+From 62dae895f986f7459fea1deebd89a0bce76a886f Mon Sep 17 00:00:00 2001
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
+Date: Mon, 9 Nov 2026 22:59:21 +0800
+Subject: [PATCH] nvmet-auth: store the DH-CHAP key offset instead of
+ hardcoding it
 
-The buffers that receive the TLS record type are char arrays.
-put_cmsg() and tls_get_record_type() access them as struct cmsghdr,
-which needs a stricter alignment than a char array has.
+nvmet_auth_set_key() accepts variable-width hash identifiers, but
+nvmet_setup_auth() always skips ten bytes before extracting the key.
+For "DHHC-1:1:" this starts one byte past the allocated string's NUL
+terminator, causing an out-of-bounds read in nvme_auth_extract_key().
+Other nonstandard prefix widths also select the wrong key bytes.
 
-Use a union with struct cmsghdr, sized with CMSG_SPACE(), as
-svc_tcp_recv_cmsg() and xs_tls_read_record() in sunrpc do.
+Use %n to validate the complete prefix and record its actual length
+for both host and controller secrets.  Keep the offsets as int, matching
+the scan result, so whitespace or leading zeroes in the hash identifier
+do not truncate the saved offset.
 
-Fixes: 2837966ab2a8 ("nvme-tcp: control message handling for recvmsg()")
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
 Cc: stable@vger.kernel.org
-Signed-off-by: Martin Belanger <martin.belanger@dell.com>
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 
-diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-index 2587db92a3a2..2be355315df2 100644
---- a/drivers/nvme/host/tcp.c
-+++ b/drivers/nvme/host/tcp.c
-@@ -77,6 +77,12 @@ MODULE_PARM_DESC(tls_handshake_timeout,
- /* TLS records read while waiting for the ICResp, the ICResp included */
- #define NVME_TCP_ICRESP_MAX_RECORDS 8
- 
-+/* control message buffer for the TLS record type */
-+union nvme_tcp_tls_cmsg {
-+	struct cmsghdr	cmsg;
-+	u8		buf[CMSG_SPACE(sizeof(u8))];
-+};
-+
- static int nvme_tcp_cpu_queues[NR_CPUS];
- static DEFINE_SPINLOCK(nvme_tcp_cpu_queues_lock);
- 
-@@ -1653,11 +1659,11 @@ static int nvme_tcp_skip_tls_record(struct nvme_tcp_queue *queue,
- 			.iov_base = buf,
- 			.iov_len = sizeof(buf),
- 		};
--		char cbuf[CMSG_LEN(sizeof(char))] = {};
-+		union nvme_tcp_tls_cmsg u = {};
- 		/* kTLS fails a control record read without a cmsg buffer */
- 		struct msghdr drain = {
--			.msg_control = cbuf,
--			.msg_controllen = sizeof(cbuf),
-+			.msg_control = &u,
-+			.msg_controllen = sizeof(u),
- 		};
- 
- 		ret = kernel_recvmsg(queue->sock, &drain, &iov, 1, sizeof(buf),
-@@ -1682,7 +1688,7 @@ static int nvme_tcp_skip_tls_record(struct nvme_tcp_queue *queue,
- static int nvme_tcp_recv_icresp(struct nvme_tcp_queue *queue,
- 				struct nvme_tcp_icresp_pdu *icresp)
+diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+index 8ca5a061d565..a4a2a5cfd823 100644
+--- a/drivers/nvme/target/auth.c
++++ b/drivers/nvme/target/auth.c
+@@ -24,6 +24,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
  {
--	char cbuf[CMSG_LEN(sizeof(char))];
-+	union nvme_tcp_tls_cmsg u;
- 	struct msghdr msg;
- 	struct kvec iov;
- 	u8 ctype;
-@@ -1690,12 +1696,12 @@ static int nvme_tcp_recv_icresp(struct nvme_tcp_queue *queue,
+ 	unsigned char key_hash;
+ 	char *dhchap_secret;
++	int offset = 0;
  
- 	for (i = 0; i < NVME_TCP_ICRESP_MAX_RECORDS; i++) {
- 		memset(&msg, 0, sizeof(msg));
--		memset(cbuf, 0, sizeof(cbuf));
-+		memset(&u, 0, sizeof(u));
- 		iov.iov_base = icresp;
- 		iov.iov_len = sizeof(*icresp);
- 		if (nvme_tcp_queue_tls(queue)) {
--			msg.msg_control = cbuf;
--			msg.msg_controllen = sizeof(cbuf);
-+			msg.msg_control = &u;
-+			msg.msg_controllen = sizeof(u);
+ 	if (!strlen(secret)) {
+ 		down_write(&nvmet_config_sem);
+@@ -31,15 +32,18 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+ 			kfree(host->dhchap_ctrl_secret);
+ 			host->dhchap_ctrl_secret = NULL;
+ 			host->dhchap_ctrl_key_hash = 0;
++			host->dhchap_ctrl_key_offset = 0;
+ 		} else {
+ 			kfree(host->dhchap_secret);
+ 			host->dhchap_secret = NULL;
+ 			host->dhchap_key_hash = 0;
++			host->dhchap_key_offset = 0;
  		}
- 		msg.msg_flags = MSG_WAITALL;
- 		ret = kernel_recvmsg(queue->sock, &msg, &iov, 1,
-@@ -1703,8 +1709,7 @@ static int nvme_tcp_recv_icresp(struct nvme_tcp_queue *queue,
- 		if (ret <= 0 || !nvme_tcp_queue_tls(queue))
- 			return ret;
- 
--		ctype = tls_get_record_type(queue->sock->sk,
--					    (struct cmsghdr *)cbuf);
-+		ctype = tls_get_record_type(queue->sock->sk, &u.cmsg);
- 		if (ctype == TLS_RECORD_TYPE_DATA)
- 			return ret;
- 
+ 		up_write(&nvmet_config_sem);
+ 		return 0;
+ 	}
+-	if (sscanf(secret, "DHHC-1:%hhd:%*s", &key_hash) != 1)
++	if (sscanf(secret, "DHHC-1:%hhd:%n", &key_hash, &offset) != 1 ||
++	    !offset)
+ 		return -EINVAL;
+ 	if (key_hash > 3) {
+ 		pr_warn("Invalid DH-HMAC-CHAP hash id %d\n",
+@@ -54,10 +58,12 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+ 		kfree(host->dhchap_ctrl_secret);
+ 		host->dhchap_ctrl_secret = strim(dhchap_secret);
+ 		host->dhchap_ctrl_key_hash = key_hash;
++		host->dhchap_ctrl_key_offset = offset;
+ 	} else {
+ 		kfree(host->dhchap_secret);
+ 		host->dhchap_secret = strim(dhchap_secret);
+ 		host->dhchap_key_hash = key_hash;
++		host->dhchap_key_offset = offset;
+ 	}
+ 	up_write(&nvmet_config_sem);
+ 	return 0;
+@@ -186,14 +192,16 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq, bool reset)
+ 	 * Skip the 'DHHC-1:XX:' prefix. Keep the old keys until the new ones
+ 	 * are there: a controller without a host key needs no authentication.
+ 	 */
+-	host_key = nvme_auth_extract_key(host->dhchap_secret + 10,
++	host_key = nvme_auth_extract_key(host->dhchap_secret +
++					 host->dhchap_key_offset,
+ 					 host->dhchap_key_hash);
+ 	if (IS_ERR(host_key)) {
+ 		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
+ 		goto out_unlock;
+ 	}
+ 	if (host->dhchap_ctrl_secret) {
+-		ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret + 10,
++		ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret +
++						 host->dhchap_ctrl_key_offset,
+ 						 host->dhchap_ctrl_key_hash);
+ 		if (IS_ERR(ctrl_key)) {
+ 			nvme_auth_free_key(host_key);
+diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+index 2c2460ef5e2b..e33884a81efc 100644
+--- a/drivers/nvme/target/nvmet.h
++++ b/drivers/nvme/target/nvmet.h
+@@ -401,6 +401,8 @@ struct nvmet_host {
+ 	struct config_group	group;
+ 	u8			*dhchap_secret;
+ 	u8			*dhchap_ctrl_secret;
++	int			dhchap_key_offset;
++	int			dhchap_ctrl_key_offset;
+ 	u8			dhchap_key_hash;
+ 	u8			dhchap_ctrl_key_hash;
+ 	u8			dhchap_hash_id;
 
