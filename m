@@ -1,47 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225055;
-	b=W+3OyExlwb7jKwdNJQDCjCCNnr77JZ32b/jkNrZECu1nB/YVLckjgab0N3eWguyTNJXd
-	 TQP/MpzuNNSZIRIY9WPVwKzivYCzLb56D9TgkOXETH2dws6tXc35K3tRw4lwonhwQqmKV
-	 8/vk/ALDBqVO5/PRP4cvBSK2gURke81f6/aQPL0j0Ye3KTEaK0RC1U2rx2i9a9Vodkh9/
-	 3X3K7elFKSLITy5fwc2veiZ++wc5HWsWNZDWSlf8zA5MR5uC/CmTuREhCP7of9XnDE1W6
-	 U3odFXqlIbeZMpm3/5caPj+4xeZiG7lSpJc5rylPtazbVa+yH6qRm4jdlppiWITLiIg==
+	t=1796225147;
+	b=vRx30wKle/NYgEADwhWxrYN194z/OjOYWEqTtf7CR1jWbRCZKPxphMy2Fy83UJfY7o5/
+	 wnuDUEmuWQnLlUJP/QrNQIShtMtOvan7VjyXNx2Cav7xhalQ0thcegqvsril7h91y7v94
+	 1yfwAGu1ROoyIid7i+DXEPOa/hAZrVWhfjPlkXJz3Kgep/3cnsxYhQCLA1XzubjGpg59X
+	 oHATfajm6Gf6wt4Los2QCnVbdw0jvqTPKIubi74CqHew30NnNrcrfkpq3TXehjFwTaLNc
+	 EmefXxEcz/mWJETwlkiPN2kyegbZm0wfDsqrde+K5Cbw+OdkPlH9+HXDYds1dmnSunA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225055;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=hFhydpvw9Vdhn7WGChzhhH/QohnNIOagQ3tcy59GFQU=;
-	b=kXbIrwujW16/aUhtMp7h4CS1GEyXJmdK1dXSxG4E/xZWbs060BuH/2UE556Cj2CUPdef
-	 L5imrIrfwTZff9EuiBCNKIhBe70mh+0xQO/C97BrE0qMl6TEj8rExUYgJekevXMFbfT7L
-	 yzkDkDEJjgcMc+yu6zltbGyIKCYGxuVEL4I/JShuxJdQAIptBFIRa2Ty1hMcV+ZnvtuO4
-	 bpYFOJc4ENDsuEn9tmunZKiuLGabXaBNWKpiMwtnkfnigmk6bBD/oLIRPy2koCu/gtJrA
-	 /jsT2h4PdKEywO+1p2YaqRJV4o1fX7RrD0ugBB3UNHfQUFtBwRjlPwrjs+d3keL84hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225147;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=PYHPdotXEsaowoVt+omlHvj2tN3B+6TF/1nc1tJwkVc=;
+	b=4yU6iLb8MUCof+p+vrAKj0Lagdj6PVqHqzkEu5ppVZi6RsOloH7DZ3lh/tKzy5a1czHy
+	 YyGm9MVWxE0UY9Xd/qu9aW8HdpWA+Yx4AI4QbgGFDdMBI/x4UvvhLxC0YvlypekGQAgcn
+	 pHIGLxAdQPV5dujhUwhCXFFQaj7yke4cPozswPbphJ/IuEp1FxVoNUsSdUmx8WWdvJW1K
+	 05fC9fGEnk1b/9WMPXsVNYwLkSxjGKrlWq1BELMlBVeOpu2e/dHUplHivXpMBGKQfn0ml
+	 Nj58PFpvH27FF70sMrnWg8dilRUekv40x1nZKGD2gBLHQRdDk23CVaQ8sid7vBbXxMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MH7Hg1yE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=hallyn.com;
+	spf=pass smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=GDS2CnmB;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F29606A333;
-	Wed,  2 Dec 2026 15:24:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF355606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:25:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF355606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MH7Hg1yE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54F11F00896;
-	Wed,  2 Dec 2026 15:23:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225055;
-	bh=hFhydpvw9Vdhn7WGChzhhH/QohnNIOagQ3tcy59GFQU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=MH7Hg1yE9jhcgQfeKcWZ3z/yN93u0I3sxzHkUC4k2eRWnc+ffuCLCljHxYBXBoHvQ
-	 KH6hK7APDD+bnop+3dNRDSteC3bYJCugdCH5nnir56kMRGVDvSgLbLk4WQ01UtOSbM
-	 Zq2H5Pd9IpgwzZSBJYHvbRpEKOaelmzkOaMPDzTDPXZ9cMaZTK8mK4W9ffRrCP1Ias
-	 CMPsrcoEAiNGaYEecjUIoFum7UEWgSsXU27a1uzzgAimVOE0xui3cGGa8AAuiCPnRR
-	 S378bvVnM4OdjwSRfslFBajtxWKZwOABux8io2KuaHMPj1LTRDF9brUvaKJFV/gCmf
-	 vzgy2XimFgkeA==
-Message-ID: <ed0707dd-16c0-4f65-acd9-f6f779671fcf@kernel.org>
-Date: Wed, 2 Dec 2026 16:23:52 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=GDS2CnmB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1796225137; bh=R5ZDSsWk595bh6GDM01Ik92Rd50SyMBsgwlGNQbbBso=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=GDS2CnmBmmaT554BHOLxtJ2V/RmFWhUAnwzI+GQ2F/GuqpgM2U7iAk29VFO3lsILL
+	 dYyYRsbEJPdfLGhMIlb3xwwzUuM2WYwCifW427D2exHLffPOOBh89xxPDREMO8L3KJ
+	 3HeaXwL+Th72k6YWQjQf8gdE7SwCOhMzun8RGIUSfOjx6c+5I004M/8dDhKAnLb5oN
+	 QwlR8EvdH2q6stS7KbNFEzuFdu66EqVJNxa0InIc2JIwLenP5G12aWGYqHvlvXFpSU
+	 dPRV4tx8D4kErLee3/U2Zg8tMSa7OPojvcyeKROdoBBGR5N8bRqiNqnbFEC5gN5lP0
+	 rUHVMyOCCv5rw==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id 1A663195A; Wed,  2 Dec 2026 09:25:37 -0600 (CST)
+Date: Wed, 2 Dec 2026 09:25:37 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: gregkh@linuxfoundation.org
+Cc: mic@digikod.net, brauner@kernel.org, gnoack@google.com,
+	jmorris@namei.org, john.johansen@canonical.com, kpsingh@kernel.org,
+	matt@bobrowski.net, paul@paul-moore.com, sergeh@kernel.org,
+	stephen.smalley.work@gmail.com, stable@vger.kernel.org
+Subject: Re: FAILED: patch "[PATCH] capabilities: Check PR_SET_SECUREBITS
+ with ns_capable()" failed to apply to 6.6-stable tree
+Message-ID: <axA4cUecKrtHzg7r@hallyn.com>
+References: <2026120222-aspirin-anyplace-2c7d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,147 +64,131 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 07/32] mm/khugepaged: check the VMA before walking page
- tables when collapsing
-To: Dev Jain <dev.jain@arm.com>, Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
- Rik van Riel <riel@surriel.com>, Vlastimil Babka <vbabka@kernel.org>,
- Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
- Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
- Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-7-f66094116801@kernel.org>
- <adf6227a-cd3b-4e08-9aab-a321b4de215b@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <adf6227a-cd3b-4e08-9aab-a321b4de215b@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <2026120222-aspirin-anyplace-2c7d@gregkh>
 
-On 12/2/26 06:18, Dev Jain wrote:
+On Wed, Dec 02, 2026 at 01:59:22PM +0100, gregkh@linuxfoundation.org wrote:
+> 
+> The patch below does not apply to the 6.6-stable tree.
+> If someone wants it applied there, or to any other stable or longterm
+> tree, then please email the backport, including the original git commit
+> id to <stable@vger.kernel.org>.
+
+Hm, yeah, Mickaël, is this really needed for stable?
+
+> To reproduce the conflict and resubmit, you may use the following commands:
+> 
+> git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+> git checkout FETCH_HEAD
+> git cherry-pick -x 2ff5a29db0f542226d5bd029459de9703fc2a2ae
+> # <resolve conflicts, build, test, etc.>
+> git commit -s
+> git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120222-aspirin-anyplace-2c7d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+> 
+> Possible dependencies:
 > 
 > 
-> On 29/11/26 3:36 pm, David Hildenbrand (Arm) wrote:
->> MADV_COLLAPSE and khugepaged can end up traversing page tables of a VMA
->> through find_pmd_or_thp_or_none() before verifying that the VMA is still
->> as expected.
->>
->> Calling find_pmd_or_thp_or_none() on a mapping with PUDs
->> (hugetlb/dax/PFNMAP) is invalid, as it treats every present PUD entry as
->> a pointer to a PMD table.
->>
->> Consequently, we can end up interpreting the memory mapped by a PUD leaf
->> as a PMD table.
->>
->> Let's fix it by performing the thp_vma_allowable_order() check before
->> the page table walk.
->>
->> Further, let's also make find_pmd_or_thp_or_none() harder to get wrong
->> by rejecting any pgd/p4d/pud leaves.
->>
->> This has high urgency, as unprivileged users can trigger it, although
->> getting relevant PUD mappings (e.g., hugetlb) should be rather uncommon
->> in most setups.
->>
->> Fixes: 58ac9a8993a1 ("mm/khugepaged: attempt to map file/shmem-backed pte-mapped THPs by pmds")
->> Cc: stable@vger.kernel.org
->> Reported-by: Chris Mason <mason@kernel.org>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->> ---
 > 
-> So for retract_page_tables(), when we use the struct address_space to traverse
-> the VMAs, we cannot get a hugetlb or DAX VMA.
+> thanks,
 > 
-> But for the case described here, vma_lookup() can perhaps get a completely new
-> VMA.
-
-Yes, quite scary ... :)
-
--- 
-Cheers,
-
-David
+> greg k-h
+> 
+> ------------------ original commit in Linus's tree ------------------
+> 
+> >From 2ff5a29db0f542226d5bd029459de9703fc2a2ae Mon Sep 17 00:00:00 2001
+> From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+> Date: Wed, 18 Nov 2026 15:54:28 +0100
+> Subject: [PATCH] capabilities: Check PR_SET_SECUREBITS with ns_capable()
+> MIME-Version: 1.0
+> Content-Type: text/plain; charset=UTF-8
+> Content-Transfer-Encoding: 8bit
+> 
+> PR_SET_SECUREBITS checks CAP_SETPCAP with cap_capable(), which skips the
+> LSM capable hooks, so a task can change privileged securebits despite an
+> LSM denial.
+> 
+> Use ns_capable() instead, as PR_CAPBSET_DROP already does.  Move the
+> check to a helper that only requires CAP_SETPCAP when needed, so that
+> changes limited to the unprivileged securebits still do not reach the
+> LSMs or set PF_SUPERPRIV.
+> 
+> Cc: Christian Brauner <brauner@kernel.org>
+> Cc: Günther Noack <gnoack@google.com>
+> Cc: James Morris <jmorris@namei.org>
+> Cc: John Johansen <john.johansen@canonical.com>
+> Cc: KP Singh <kpsingh@kernel.org>
+> Cc: Matt Bobrowski <matt@bobrowski.net>
+> Cc: Paul Moore <paul@paul-moore.com>
+> Cc: Serge Hallyn <serge@hallyn.com>
+> Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
+> Fixes: 3898b1b4ebff ("capabilities: implement per-process securebits")
+> Link: https://patch.msgid.link/20261118145431.2551578-2-mic@digikod.net
+> Signed-off-by: Mickaël Salaün <mic@digikod.net>
+> 
+> diff --git a/security/commoncap.c b/security/commoncap.c
+> index d47ab3022343..9794a594bdd9 100644
+> --- a/security/commoncap.c
+> +++ b/security/commoncap.c
+> @@ -1283,6 +1283,26 @@ static int cap_prctl_drop(unsigned long cap)
+>  	return commit_creds(new);
+>  }
+>  
+> +/*
+> + * Doing anything with securebits requires privilege (go read about the
+> + * "sendmail capabilities bug"), except for unprivileged bits.  Indeed, the
+> + * SECURE_ALL_UNPRIVILEGED bits are not restrictions enforced by the kernel but
+> + * by user space on itself.  Only checking CAP_SETPCAP when it is needed keeps
+> + * LSMs from seeing (and logging) a capability check for unprivileged changes.
+> + */
+> +static bool securebits_need_setpcap(unsigned long old, unsigned long new)
+> +{
+> +	const unsigned long unpriv_and_locks = SECURE_ALL_UNPRIVILEGED |
+> +					       SECURE_ALL_UNPRIVILEGED << 1;
+> +	const unsigned long changed = old ^ new;
+> +
+> +	/* For legacy reasons, a non-change requires privilege. */
+> +	if (!changed)
+> +		return true;
+> +
+> +	return changed & ~unpriv_and_locks;
+> +}
+> +
+>  /**
+>   * cap_task_prctl - Implement process control functions for this security module
+>   * @option: The process control function requested
+> @@ -1346,28 +1366,9 @@ int cap_task_prctl(int option, unsigned long arg2, unsigned long arg3,
+>  			/* cannot change a locked bit */
+>  			return -EPERM;
+>  
+> -		/*
+> -		 * Doing anything requires privilege (go read about the
+> -		 * "sendmail capabilities bug"), except for unprivileged bits.
+> -		 * Indeed, the SECURE_ALL_UNPRIVILEGED bits are not
+> -		 * restrictions enforced by the kernel but by user space on
+> -		 * itself.
+> -		 */
+> -		if (cap_capable(current_cred(), current_cred()->user_ns,
+> -				CAP_SETPCAP, CAP_OPT_NONE) != 0) {
+> -			const unsigned long unpriv_and_locks =
+> -				SECURE_ALL_UNPRIVILEGED |
+> -				SECURE_ALL_UNPRIVILEGED << 1;
+> -			const unsigned long changed = old->securebits ^ arg2;
+> -
+> -			/* For legacy reason, denies non-change. */
+> -			if (!changed)
+> -				return -EPERM;
+> -
+> -			/* Denies privileged changes. */
+> -			if (changed & ~unpriv_and_locks)
+> -				return -EPERM;
+> -		}
+> +		if (securebits_need_setpcap(old->securebits, arg2) &&
+> +		    !ns_capable(current_user_ns(), CAP_SETPCAP))
+> +			return -EPERM;
+>  
+>  		new = prepare_creds();
+>  		if (!new)
