@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796170158;
-	b=QQ0HuLYl71NXbaQ9e6zN5CAECvhP3VECSC1So8HjSxLTai+D398UKUTYUt6qTRcArMA2
-	 KvfqcfGZfCzDKAiz7EiytQ28gF4o9MlXi4DbriyengqP+u4MCQ6CNdY5tgM/9AFbQUcgK
-	 eV3p+VHbdU/kntBzDmnaaocI3Wx4YVhZYHhPpWQDXFyFffpek55m/WLzZe2XyOIhvGBfo
-	 IbbrLL6U0eU3z9GqThlz2uovrvNV+OdaWr4+ZmPARVpOgZBHJgO0b8RfRjA8Fl4ynp9/d
-	 lqMAbF3UYhH+ftbfUOyok2TI43onG1uG2uGYGqQxOerxOxb4EtysS9DsydBrH0U0wlQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170158;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796170216;
+	b=jBv9mF0j/Knb4RsL/raVEGAZclqkC7ZYtYJKI5RuuC9BMWFMqfXyun45qdwPC/SYU4Lt
+	 GlA7qhOb3sy9AV/pQBLyOWcQtfxdBCcljyUnrbcE7EnSbPwLCTiz9OXO8IGKNADpDp8Ae
+	 jtKbFc/NqSdOSGyDJQJ14Etpd/DowoavPIfEOfK+tfX91/7vSRu30YP6i08zNHb4T0IqY
+	 m+mPlyo7gdlBEbFIThSXwaUEMlHPQxYDxC4tZXono7ma/NMi61kL9QyZiel7IMdPkrZQY
+	 N3/sewEPLDEh9KgzwrxGnNQKFrgjYGRv9s3ODKfOUM3fzUZ0TFD56+eJbCTKUIF4B4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170216;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
-	b=jLtRG+a48pQro2InDD/ZnwI9Zm6SK3xfzVwk8tCbSgSYRFUmpVysJUutFVbbaBvXxNnA
-	 7y0lc4ecWF58e548sSXz08s/Tf+uoEnjChmtH7ULFDJhbgrxAWSSVwPybNm3j6GcvKx92
-	 4HTFOQ2S006Q0+Ve+0wkuBDtCsuU4BA20tzZhJkcSZ7UXmE/kmSkGfmlWg4OXjGdOyPvU
-	 ndo/MBPsdGLUQ93D1F/rHKQ68rAe5NvpqMmaSujO8z3G+7FBlQ5AQrVqdZjjmPCTCMJFv
-	 sL0Zcso3X3GYCifH139O6GN0+I1Z7yY6Hi8+F3DRzF67aUVQr1df6Fjj1sGAdZGLyjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=APMG7U5t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=VKu5zzZhdcw3Tv8rTURaD3NnoaxPTIGwX383ipZZWEA=;
+	b=vX9ep/W7kwqau4vS1VIST+G0BusZmErWtVA6oWnk4hG7IES2mXg+Wsu6vz09fbNgA42D
+	 EcSuYSzv8uKf3fDVYF/jA825/3WAY9MpLtL5F0Q5ZUoXiQPF9huc/gHKiAv/xsrFjemkQ
+	 PWEvoSFaSIpLEdZDRTcEEplx3rrhvvc+5CRRU+JCaaxE30nlu9F9BV+b5hUGAMpA2CW4g
+	 Vcg7a2KSSQu08o1U1qu2wPi+P1z7xXnnAckl4Lm4Xftyk77VmRxZSf1f3+YtzenEYXjY7
+	 2xQUwosfMXM7KkA12v/kRD6OWW6tpdiJpBoq8J//MPfJNB1pVZdnlCq+/If9jFOQc9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sXEkGhZN;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F19606A320
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 00:09:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77F19606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B58BC606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 00:10:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B58BC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=APMG7U5t
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b405d8f1cfso6041461a91.3
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 16:09:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796170157; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TqjruLburH/g89/TWyadJXGvCiIXtUb3pXWSkN4ry9linJ8NA5Y6dfu0de1JiF87ry
-         lnddMmSkdyx4/HXduymLeZxW5o7kZuP9xU0m8zvV6YEYUVb0K/5UVt94iJeAF9VTZwQP
-         KKoRlSt13BbIDJxWW6O3GuVRUn1NfAWqEiWg8w2chhthEnN1KV3ICJI7HkLIbSgtKuGB
-         RTRMsQ9QgEh0vEy3hFZkFF+BHBRkEm0arPcYEa3Geo1b2Co2tgp913weyWJZwgFAbr1A
-         zTh0yt3+IhjXzxC0Lz98XdfydYxvkvF1wklaQiv4rUkE8DIw2uDQL1i7oUcg6yeDYST5
-         WvIA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
-        fh=OUDqba4y3ccrzER4JuheJgLcuWVRolSf+wnO1LLHB4I=;
-        b=SaYaVQOwJSV/G3VSZB4XzajUhEPXCPtlyIkjhMhVUEPVWU4y73pU6U1RURgJtf+/YY
-         7EOzWCwUM/CZF3s9JZiiZ5I+yXDdSBK5tXKIvOeFy7CYahiYP3cpP0zOph0Is30s0UqE
-         uQY6ODrZxq7Oc4mgwc5FofDLsRzLcDd75sAvO/zPJ97Ksm1BTUl08b0BXWfOhHyVRw0i
-         taAx6pbrxK1fY2w+0RuwhqN+TcmTXSEOQ674djPfZOhmSWx9BWT6LQQsyOWsikOkBUJR
-         +HSPbn+B7Mktq9hldoFQPjnfEPYcqju4GOK4p6mpyR/M1j1q7fV+YHcWElCf45K7XXy8
-         1tLg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sXEkGhZN
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso8658814a91.2
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 16:10:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1796170157; x=1796774957; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796170215; x=1796775015; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
-        b=APMG7U5ttnU1ETjmeXf5nQpYW4dhpbwXi1hqYuiR/Su1c7RqVr4cjxGUiTjvJJWSQ8
-         UxlsDuHB3CwwWf0clAgHqnyx1gFgEfwCEFdbXxaieehuU9kRva+mWg9baVMLyvnr4x4q
-         rCul4Z35jc9SScWtVHdAzRUjpqe4AoJDFhLet/4hNrWqYQqNQKGLXjd/gmhEpbEzJgyP
-         mzCV+tofcgrlqnqIxXdTFmMVPec3mhlyqhvWBKH357CGDCp4jI0qOD90yokLVScD32Km
-         WZLgOJRnP6KjBoFeVptZRm6PidfJoi8AKZFMBRKwXnpyN4MMFkurkoewYZcgZX66dEcU
-         WEUw==
+        bh=VKu5zzZhdcw3Tv8rTURaD3NnoaxPTIGwX383ipZZWEA=;
+        b=sXEkGhZNjoVoAC3IA9F1atUqv9zwxElGT1x9BoTxSOrOaIsnlswkYkd4DDwAuGnbWL
+         +A78/rYwQU90XTDBIoAVST26tJ7f56xOQyUE/+JKWa26r5Jb44NO0u3WsRRu3opeumXf
+         nh89Y1YCaVSQDAAHYW7IIrtVtxsL0qt8MjWk76ggG1DjZ44zEx9id/0XnFSXlRHBy6nB
+         0eVVNtVAXuSpjb83s3dF4mQyxIUlA920C6yom7ViTs3MdvJTYoEze4a5GAViF+bSiZQh
+         bHGVK7z1UyN9//z/9KdKKB9DCQtop/93Onn1gD3AJsNAIqTSur10xss2xPx7p+fl2F1T
+         4EZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170157; x=1796774957;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796170215; x=1796775015;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tYlmG2KVRLZA32xZtGQKeGgYxS5YCGPaEhVANvV+u6o=;
-        b=tW7kWWaq/dIpUVScdyONufPGZfNmBs5/qikYP9fcerq2XfAFJCjpdpFnLxrKZuvjfG
-         jkdQOZVzB0w47sAoRrG6Lop/cWboH32oXf41QQcQrLSyJdfYW8G5q4DsrEJooLIvA31m
-         FJc2w12qLfQKPFyxn3Un5GrLaqL0yvVzfFGB6p0FbGbVoube80Pk2TK/ExqvlgWIUQCz
-         Ey6Cndo7qExxGuu38DJYMCdL59F0JuBAZnPh8HfmzWlkUY7ZdAKcKO+cEmWtS+nHqkQy
-         v4SWhFf0apNM0u1pOIUwlrBUtsI3g+GnAX+ez5ejUCG7xFad/TYAgARWgssfv2FgaYc3
-         IVZQ==
-X-Forwarded-Encrypted: i=1; AL+hErHqR9eG4JWgPsWQ13NnxFfMN7hcsI+0hw3HsABWIcu1tur445/E+SulyVJiErukuQcS3pPV6Rg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9wxDaAmLhV3LqXLNjOM+Fiyh1z9+e4x963wnzSmsnhy0U6VJ+b
-	adpHY3U8I2c5+o3OMNFjfYC3edMg49PrGesv6xUlZH1AoFVfvCdbjXlRQkrnr5X7Whwdp+7ziK7
-	9fOB9tx+aFwK2TD39KjaYP/oHRsGC0JXPBjQmrvV2
-X-Gm-Gg: AZFdTZf5Tr8t4E1jfiZks20QX8x84Z5zs8wuIcKI0Wi/pc5gkzy3n171JRQgLQ4ecgV
-	i/AyEFA00a6Tx3px97IkmqoSQZOaTtBwM8UC7nODVq1Q5VYmvkVWf8urIzki/OsT5Am2Ygpe751
-	4+Blx4SgEFLCgCK8+aig4eVr131D1pc50b7s9hzFR2KfkjZHCO1nkmeELHJ0Dz4zQ5NTU6kjuc4
-	B4fxysIwJK2UClFIpSWTgOu+YNnvIh7NJH/ouf/fYZjWg7Q/+uxiruU+jyux3lHOZUIKV+EdBkG
-	jxotGY68VYyqKh8woDCc/F3qND4mNKm1YaTOWUvO+7r604QnHSpWW2ctTeCL9tLoM2tQdPWCoFr
-	0lzhJ9OUrBb4oxjBkELDJDViAG1sixzjmTVmd+o+zw7zxZ2syrgmCLwBfOsa/oAYbSWEVhVR5Zo
-	NSPxv590kEMvbA0A==
-X-Received: by 2002:a17:90b:4b85:b0:3b0:96b4:ceb7 with SMTP id
- 98e67ed59e1d1-3b41c7c2384mr39523306a91.8.1796170156684; Tue, 01 Dec 2026
- 16:09:16 -0800 (PST)
+        bh=VKu5zzZhdcw3Tv8rTURaD3NnoaxPTIGwX383ipZZWEA=;
+        b=XGzPuHr/gBrW2vKkDKn+a1VEdoL26nG0gL137DjYNOrNwiNl19DWzaabtOH1XYUoOd
+         M8NGUoF4GRdzsisTKGy+WKqS0OwEBqtiD/AzBjDsrn3izuGJFTi4mEfQTsAP+XUCpfAs
+         va/XCsyJISQFI3up+V3tIo7nCzRdOLzZwBkiEf6q0SO/dBMW0PR6lCJJDLaFu06JzxqG
+         uohMabY9vO92p5ssQJ5WGrNb7+5XG4IhzUSYhBLZXyfnnXsti3pAspk7FefbRVz2KPqJ
+         p9keqfMwNGl9DfR7cRArKD0MFjK9Bru+ZLRAMmf1FQhDVBQdXS6Oh7rmvjp0kR3Mdts0
+         sPJg==
+X-Forwarded-Encrypted: i=1; AL+hErHaV3iIdHn3wp0sHKY8mzkRHKzGs+FLjelpXp9aT3Q+bEukK7uzO58OHPgnTfdaDvcqNZ0PQU8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8QM0qwILqP6/3/vj9H+cPIorDRNmTkQCITkNwIdLOIY3199LyV
+	/j8RhgiWkgZ68mirYhpy9PQAUX4JrPNAPx/TaXSEMkZSmSQ2pOSJVZ10
+X-Gm-Gg: AZFdTZeOiKXFdAyCrZ+3yX0fvkwlYxpz9xSGjJyGcuMQO405dnNXP14483wN7PLYBRA
+	tkvrrjfIOlz8u67XP0jvBja1pRV3c/RxxiTbi94FaQN51bRypou6eOnYQswr42QhUlkvA39h8h/
+	7OsjW/PNmZdK/ubxWg73TUdtkvAAFdnmzdJ30D7gINSBmCTacTRRxC+zgx9GgSL8asTARc2B+xd
+	8UPqk9c4YzAI9pTaLRO0/qTv7oc+xAdC775iAtXzi0HHno4+s2/gOvKuMSGeUoGpLXtZ8YgMsDw
+	9o30KHJ4GgNhlRG7VJXz4tX8ZGxd6fozD25L+hIEgUYfUZpoRULNUpcfPr04htN02y2h+ZChb5m
+	X0iNI2NdobYarL+uas3Q86FiIr6adFnFrXv4mtTLDTah/uk3E+MZGU1A922tVSx7k33taiG200b
+	aY1itGA09g/euBzXpRBmbePFJbsrmhazaUT+k+ehLwRlltJz0fs5xS5yCi15Wu8XnLqMRJfnI5p
+	xKCKE84I3024J0gkO/jpHa9cpd3FL/Spt006RzWspTwQb15JX1nz+78CIbAI/Bz9ux9+1STQGjY
+	Fi4ZarNp8tKha0v22Q==
+X-Received: by 2002:a17:90b:258e:b0:3b4:fd89:5f99 with SMTP id 98e67ed59e1d1-3b4fd896a22mr23934679a91.17.1796170214702;
+        Tue, 01 Dec 2026 16:10:14 -0800 (PST)
+Received: from localhost ([27.122.242.71])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b3c71192sm44234600a91.5.2026.12.01.16.10.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 16:10:14 -0800 (PST)
+Date: Wed, 2 Dec 2026 09:10:11 +0900
+From: Hyunchul Lee <hyc.lee@gmail.com>
+To: Hongling Zeng <zenghongling@kylinos.cn>
+Cc: linkinjeon@kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	Baolin Liu <liubaolin@kylinos.cn>
+Subject: Re: [PATCH v5 2/6] ntfs: roll back the size update when the
+ attribute lookup fails
+Message-ID: <aw9h4xSFE9uxTUyR@hyunchul-PC02>
+References: <20261201111321.747420-1-zenghongling@kylinos.cn>
+ <20261201111321.747420-3-zenghongling@kylinos.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,85 +99,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124-work-exec-update_lock-v1-11-e489035395b8@kernel.org> <cd715ed46deb14d0a7becc6defb029b6862024758c2392d1cd203e806446fdca@mail.kernel.org>
-In-Reply-To: <cd715ed46deb14d0a7becc6defb029b6862024758c2392d1cd203e806446fdca@mail.kernel.org>
-From: Paul Moore <paul@paul-moore.com>
-Date: Tue, 1 Dec 2026 19:09:05 -0500
-X-Gm-Features: Aa3M54qyPay8QCCB4uzKqa9VeProNDBx1Y_Jb57-rotGOC3Czujre5K1kYLbi_A
-Message-ID: <CAHC9VhRzqXoZfVV63Feag1h6qG+m69+HHXV_8DKbXP29OP+mkw@mail.gmail.com>
-Subject: Re: [PATCH RFC 11/19] selinux: revalidate inherited files before
- taking exec_update_lock
-To: brauner@kernel.org
-Cc: bot+bpf-ci@kernel.org, jannh@google.com, torvalds@linux-foundation.org, 
-	linux-fsdevel@vger.kernel.org, acme@kernel.org, 
-	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org, 
-	selinux@vger.kernel.org, kees@kernel.org, linux-mm@kvack.org, 
-	linux-security-module@vger.kernel.org, apparmor@lists.ubuntu.com, 
-	david@kernel.org, stable@vger.kernel.org, ast@kernel.org, andrii@kernel.org, 
-	daniel@iogearbox.net, martin.lau@kernel.org, eddyz87@gmail.com, 
-	yonghong.song@linux.dev, mason@kernel.org, ihor.solodrai@linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261201111321.747420-3-zenghongling@kylinos.cn>
 
-On Tue, Nov 24, 2026 at 6:49=E2=80=AFPM <bot+bpf-ci@kernel.org> wrote:
->
-> > selinux: revalidate inherited files before taking exec_update_lock
->
-> TL;DR: Moving flush_unauthorized_files() earlier changes the comm logged =
-in
-> SELinux AVC denials to the pre-exec name instead of the new program's; as=
-ks
-> whether that is intended and, if so, to note it in the commit message.
->
-> > diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> > --- a/security/selinux/hooks.c
-> > +++ b/security/selinux/hooks.c
->
-> [ ... ]
->
-> > +/*
-> > + * Close files for which the new task SID is not authorized. Called be=
-fore
-> > + * exec_update_lock is taken as closing files may block in the filesys=
-tem.
-> > + */
-> > +static void selinux_bprm_revalidate_files(const struct linux_binprm *b=
-prm)
-> > +{
-> > +     const struct cred_security_struct *new_crsec =3D selinux_cred(bpr=
-m->cred);
-> > +
-> > +     if (new_crsec->sid =3D=3D new_crsec->osid)
-> > +             return;
-> > +
-> > +     flush_unauthorized_files(bprm->cred, current->files);
-> > +}
->
-> Moving this call changes what the resulting AVC denial records contain.
-> Denials from flush_unauthorized_files() go through match_file() ->
-> file_has_perm() -> avc_has_perm() and are formatted by
-> dump_common_audit_data(), which logs the program name from current->comm:
->
->     audit_log_format(ab, " pid=3D%d comm=3D", task_tgid_nr(current));
->     audit_log_untrustedstring(ab, get_task_comm(comm, current));
->
-> Previously this ran from selinux_bprm_committing_creds() in
-> begin_new_exec(), after __set_task_comm(me, kbasename(bprm->filename), tr=
-ue),
-> so the record carried the new program's comm together with the new
-> scontext.
->
-> The new hook is called right after close_cloexec_files(), well before
-> __set_task_comm(), so a denial for a revoked fd or controlling tty now
-> reports the pre-exec comm (for a fork+exec, the parent's name such as "sh=
-")
-> while scontext is already the new domain.
+> +/* Undo the deferred size update like ntfs_write_rollback() does. */
+> +static void ntfs_inode_rollback_enlarge(struct inode *vi,
+> +		struct ntfs_inode *mrec_ni, s64 new_data_size,
+> +		s64 old_data_size, s64 old_alloc_size)
+> +{
+> +	struct ntfs_inode *ni = NTFS_I(vi);
+> +	bool stream = ntfs_inode_is_named_stream(ni);
+> +	unsigned long flags;
+> +	s64 current_data_size;
+> +	int rollback_err = 0;
+> +
+> +	if (stream)
+> +		truncate_setsize(vi, old_data_size);
+> +
+> +	mutex_lock(&mrec_ni->mrec_lock);
+> +	read_lock_irqsave(&ni->size_lock, flags);
+> +	current_data_size = ni->data_size;
+> +	read_unlock_irqrestore(&ni->size_lock, flags);
+> +	if (current_data_size == new_data_size) {
+> +		/* Free only what the write allocated. */
+> +		s64 keep = max(old_data_size, old_alloc_size);
+> +
+> +		if (ni->allocated_size > keep)
+> +			rollback_err = __ntfs_attr_truncate_vfs(ni, keep,
+> +					keep);
+> +		if (!rollback_err && ni->data_size != old_data_size)
+> +			rollback_err = ntfs_attr_set_data_size(ni,
+> +					old_data_size);
 
-While the "comm=3D" field in the audit record isn't a perfect tool, in
-practice it proves to be rather useful and changing this behavior will
-likely confuse users and admins.  We really need to make sure that
-current->comm is set to the new value prior to calling into the new
-LSM hook.
+I think this part can be extracted into a helper so that both this 
+rollback path and ntfs_write_rollback() can share it.
 
---=20
-paul-moore.com
+Other than that, this series looks good to me.
+
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
+
+-- 
+Thanks,
+Hyunchul
