@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220857;
-	b=VBL9B414z13y18eabXzamGmsfS2PDqXtxR0Yie8XoTxok8HssC2rTwV5Id0sYpQPjMX8
-	 DmA9Dmmvb1DM1J/w9S+Dk3O8R3bpFZ+oB1TR13cl1D38zAAs6pMvO0m3T6GCy/U0hVnH4
-	 IITZSQ4OiovkHQd4jWXf5zB+Jkp4IqzZPPJtB6GnsO/1rYXQUGeSlVudxEbm0epyfaw36
-	 drjjyDRNyLekb8+ivlr1LEAmxulq7EQ4z8ZeIlyrr3gKQMp1IGZWSoa8jpS9bhJO9nfCs
-	 Oo+1LEgFzSbpPQsUiD18O8wO5yR53PWUtr4gcKeU4f7ckjGCOsaoRLQCO9cm8/BEu9g==
+	t=1796220861;
+	b=Y/z+w7zVxIm/dVYp0/GrH6RAwQyyP+2r4tmwTPVMkqWUMsmmZpi7Si6LrojjRf+4hpSO
+	 LLIUDVZcu2uefHfdTAzeHGTsfUpcOvoX+1Jl6aFqw9dWdoTOGiXyD33dECEgPnw0x3J66
+	 zDSIJ0pdtGZ/Zw67bQX/ijDclTtJiqU9Ui53qHr7zGUNhAI9uKJL7D8HtNA7IufQjZZTa
+	 bAC3mX881PEl8V0BMzBXCF2YXhKUq8LlPr543F3Y80riYS8Ri+EcaYAHsgx8nYelJ9mkp
+	 XNiLqyoedv8UUfvIdrhaqtiBYdmtlikbEjjtS4vDEtzjgj3bCaDtF3PGoSrsjyLbTBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220861;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=es8Zmugeyz0yEsN8UzKzdrB64gHDZ9oKCMmd2IxVjeg=;
-	b=jkPucozEE+0Mw3Zsx/PUoNpxHR25Py6SVyQweNCjzATLWe+zED+CsYjx1eYgKSFChIAm
-	 f+L7vbeqOiDG2H+KxJ+guxmnH2rtABOPfCpgL2QcJfRRWzeoF1tfCjv5DGW2UWdIsr7u9
-	 DtHQOwOn3djvSQu3URVBrlXTIGEt7NNkV0FLQR2dnY8/lPF17hdSQbymY9nBR12D0EbXz
-	 qinSTpDtuwWuE1Kkw2VGhXM+A44npw9FdlnZa86OgdNsw037sH49kOodeM2pZe1KIiMFZ
-	 0+e9B3fWoLCQutOk7STrVyPpCb9ZOlS1avRZ7VeTU5v6k7dW47QEe2etDnO29HBX3ww==
+	bh=gC1IMxuy4BBaOTDktPxmTLpX/m9kXfTL97PRGIJEs1I=;
+	b=l9wdbyqK0Z+fJpv3iuimnHyY43hmcZMNl/t7aCH8ya9uEI+rMxou28LSorEO9rNhGlWu
+	 ifeyz/cKHsPqNv+LdMhxYl3orpw6/8qDdgnSCBXdtluiPN5osvQIseLm4crpGnUYhqllG
+	 6ez2ifAlisRjufGGhzLuu9zVzgUwKRcbavrKdvxSa8Ix651j/bD633jg035wDsnbQoEif
+	 QOdFz0xT0GNlu4DWbXZGIqLD1Wl+iosfyrg7wksJtw3xEu0F9j4rl3Qsroh67z3Da+0cF
+	 EMpvf8Ek9bv1MonP0u1HWYhtJ/y2HCErcFj5i1cOjeNtF2nFcTQjma3DsjCpkdgXBJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2F5DTSPz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="dO4/UXoq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB662606A327
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58229606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2F5DTSPz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C7F1F0089C;
-	Wed,  2 Dec 2026 14:14:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dO4/UXoq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365E61F00896;
+	Wed,  2 Dec 2026 14:14:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220857;
-	bh=es8Zmugeyz0yEsN8UzKzdrB64gHDZ9oKCMmd2IxVjeg=;
+	s=korg; t=1796220860;
+	bh=gC1IMxuy4BBaOTDktPxmTLpX/m9kXfTL97PRGIJEs1I=;
 	h=Subject:To:Cc:From:Date;
-	b=2F5DTSPz1gFguIhsGNR0rUoX2SZa8zitkvdHqL3VBP78m5yx3DtFlqcExFhuaWW25
-	 zLDi++kq8D2/2kGuYjHyB/vvuOyeSKHvYqf/a0ZsG1U2oIR5Wuvt7JCym8h2lVcN8A
-	 NoWtOblS7KCpQhvCwgOfU/8xYCcIeEkMTTcjZ0Cw=
-Subject: FAILED: patch "[PATCH] drm/vc4: Look up the async page flip fence before committing" failed to apply to 6.6-stable tree
+	b=dO4/UXoqfDUd1RlFCt+Vv3OtjPFjnkDIcc+w7dBeusgnpR0kU/gEvwOOYXess4a2a
+	 DRiyRtNz8CbxVs+C2SJYwTGcOrbRHVdJQWAot85PkrBk0tyxZtOu0D0rErAtGn8a/J
+	 w4H2IaPv3aV0E5JJof0tLTox5KB5LBWxWZz1W1xI=
+Subject: FAILED: patch "[PATCH] drm/vc4: Look up the async page flip fence before committing" failed to apply to 6.1-stable tree
 To: mcanal@igalia.com,itoral@igalia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:46:33 +0100
-Message-ID: <2026120233-outgoing-surfer-edf9@gregkh>
+Date: Wed, 02 Dec 2026 13:46:39 +0100
+Message-ID: <2026120239-gangway-daunting-8a46@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x f9fc6da01a290609428d308033143f1d96ab658f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120233-outgoing-surfer-edf9@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120239-gangway-daunting-8a46@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
