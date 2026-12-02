@@ -1,93 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171016;
-	b=dIEAwfNDU1JMaHkydtWNhpqMxRDrzI+L1HqjRKZHMGNoNB5397/gB0msb96t+DlXzLxz
-	 RimVSL0ecNeiUyST6yJyYnMGjctHl0NBEigi8DUxY8GL3a3nPZIEVkfl3fnfEb00C7h6x
-	 wl3Ky6C0sPJfdLQ6Lnxa6d+tisV21OR7vdPZ1IDjRsa9ZbYnD+J7McvfO30BcSZjPNOp9
-	 GA3YSDdfLKe8BmMQZTymaSfJ3usJaq1IuNyyH3rd5L/QBV2ZuRDBkHDed9rhks2HW0yPn
-	 51vKcgar0nkoBr3dgFU6ue+0CKC0WD5hbtc+AvDpi50/wwuhjvZY7f62LAPN3/ed9gg==
+	t=1796171287;
+	b=zMmokpEdqbw3lc1xo+xdA9GY9DjZWrYC3rNia0FocthRocrdZRZbk4PNQAz4gHZpXeBZ
+	 /85wVJEjuClmbWOtBGw53xcerSz1oRuFrE8DFONUDQpafrTcxskDUizrYIdC8L5JZRWi7
+	 qw+AT/6ZcvmmeOK6FJg5osJp3zLynKrRMD7deo5EBaazdRONFaSza5dDWSgd9Ohcv57dd
+	 68Xnp78lw8w0EahbZhpRo8I62L7hh9F3Np0M7/LlDOehGmodnpV+ovjdT2krS/LFqWOKp
+	 6BPOEfsNFY5/HYWxDErqL2gC0KqwO2iIdcrwAHiMoGao2T9DiaHg3nfrET088vTrEww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171016;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171287;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=TNdkQ+XJF3XtgKhh/DLr5PTZHQVKuNewYGiu2wV9tIw=;
-	b=gVEvXQJcERIfy1cAfWqqBsFPKGL0yrfYpSHUu3jqUeozMlyTNdPRksolxwEnWveIDHGW
-	 bQ+pg/IAhOHqrSXSAKrN541/EcJmTjdteXeqMFt6GIPDyFY1rNAA17z2NZ6drW31CaH74
-	 0UGAD18lWAfjLMyjG2ge89EkXHPP6bxPumO/Bg6hlHP/VMvGKzenFRHIv/BRLq7feITmg
-	 FL6Iv3L8Ra3Nq4vPnNhv8H2zMrzLaUWxZjY3PVWDANk8PE363OsiO/F8JX6dn1V9E/2Bs
-	 MFCq0O1ngcXVLOPXjNP4D5mnDdpwfW0qE8FsSpbaSCSHf5rFEWD3U7kVsc3pVXydF5w==
+	 Content-Transfer-Encoding;
+	bh=aOJJxRNrH7OOJkC5NvHS9Nme/wtPZzsydxwUONV8Bqk=;
+	b=iz63obtAdu6JT2LB1ZSYD7U2rBWY9telynVqkbuB7eDkefOscfLGT9pmtAIGcpoY2TDG
+	 jBTilNP4hSpdJ75R2ON8jyqhQfiVx8qNZNW6mTpMQVw+w2yXXn6g7oGUSQo/3akf5fzOb
+	 LQqz1W4Vu7UXUwNuE0b2W977Jp1FCtvedvQVVzXMI8ra7iIWc6UH0lkiSExJf4lYM/Md4
+	 b/SjWuq0NxOq1XF+KPHp6e5RNpuFBh1wYMS6+tEf7D6sK2t2EEJk3vRMVfm1jtcZNEyNI
+	 EPz7QArXUOQQhBnN6oL1urz4aTsaexnGGpuToeu4aUQash4g6AZmJ1x9vKmefDhH4ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=w0AAZMN6;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=qC1p3M8x;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C44606A33B;
-	Wed,  2 Dec 2026 00:23:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97C44606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B31B6606A325;
+	Wed,  2 Dec 2026 00:28:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B31B6606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=w0AAZMN6
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jfJQ54g49zKnfL;
-	Wed, 02 Dec 2026 01:23:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796171005;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TNdkQ+XJF3XtgKhh/DLr5PTZHQVKuNewYGiu2wV9tIw=;
-	b=w0AAZMN6opPN8vOgtA76fy2NuD3sRZIrKs05DJqZxRkGEExiumnRxHaTLm+lO5XQbVwwa+
-	PWuwB/h78OYlgwDXul5ccv8YQLrm4/DoqYbNqsmKog3Vc6Qhf6LrxNuYWBJSxoyOZcV3Bl
-	TkVML8ER0mo+3Jx3a/NkTCpEijic+emi1mQxmvZG4zO1b9n0NXCiQnmXdGMRdarXY0rUAS
-	5mL8UxGeTB3qUaNwAQuaJMo8KtDItu07MKM7ARIazzJjx7Dstdud4LWiFjiD2ioYxD4BPF
-	ckP+ElOJhlRtKRas+rmbk5JnQHwR8osWiSOHKdbWmJk0TA6IjlSm7iRrRydBUA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Janis Edvarts Lacis <janislacis06@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Joe Damato <joe@dama.to>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Auhagen <sven.auhagen@voleatech.de>,
-	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=qC1p3M8x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1796171285;
+	bh=aOJJxRNrH7OOJkC5NvHS9Nme/wtPZzsydxwUONV8Bqk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=qC1p3M8xp1F9Gt8E93kTjRW59YZPemOkg4SMc/EmbhsxhhKFlTOwXSHS1cw3atksQ
+	 xm/Z81yPErI2YqWUVJlAfWk9hhbESaW/sU8oH2eyGamIOvrgYT+2vEv8U+UxjzZyEa
+	 yAJOxZVGftWI82MRmF1jE5gFoUB4hQdCFIVaiyixopDY628f48tuBx2GQoJSEI2nKA
+	 7atFXnHW17qbmCXK8gpkwa2S9owZ9EiyyDsOm4QJcgcgLotP/qtWyll+y6OOrNvnE0
+	 UF202hIU7YQSGyvLmmP+pa0fhFYoHsTalHqRwyl/pOLoRZyyLFdm2tOz/BfGy8V+vf
+	 h5BOkdCrv8DjA==
+Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWT4k9PzYgy;
+	Tue, 01 Dec 2026 19:28:05 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: tglx@kernel.org,
+	peterz@infradead.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
+	mingo@redhat.com,
+	juri.lelli@redhat.com,
+	vincent.guittot@linaro.org,
+	dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	paulmck@kernel.org,
+	boqun@kernel.org,
+	shuah@kernel.org,
+	kees@kernel.org,
+	viro@zeniv.linux.org.uk,
+	brauner@kernel.org,
+	jack@suse.cz,
+	oleg@redhat.com,
+	bestswngs@gmail.com,
+	xmei5@asu.edu,
+	xujiakai24@mails.ucas.ac.cn,
+	linux-mm@kvack.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	kmehltretter@gmail.com,
 	stable@vger.kernel.org
-Subject: [PATCH net v7 4/7] igb: keep the stack's Rx queues that still have an XSK pool
-Date: Wed,  2 Dec 2026 01:23:12 +0100
-Message-ID: <20261202002317.3140591-5-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202002317.3140591-1-antonio@mandelbit.com>
-References: <20261202002317.3140591-1-antonio@mandelbit.com>
+Subject: [PATCH v2 01/13] sched/mmcid: Move the execve() hooks into exec_mmap()
+Date: Tue,  1 Dec 2026 19:27:49 -0500
+Message-ID: <be70a178db85ef74c1c8366e235ed43ecfeac546.1796169827.git.mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
+References: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,96 +92,194 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jfJQ54g49zKnfL
 
-When igb lowers its queue counts by itself, after a fallback from MSI-X
-to MSI on resume or when enabling VFs, xsk_get_pool_from_qid() doesn't
-find the pool of a socket bound to a removed queue anymore. Disabling
-it then fails ("Failed to disable zero-copy!") and the pool's DMA
-mappings are never unmapped.
+bprm_execve() makes the task leave the CID management of its mm at the
+start of execve(). The task joins again at the end: the new mm on
+success, the old one on failure.
 
-ethtool refuses to remove a queue that still has an XSK pool, but igb
-can't refuse a VF enable or a resume fallback. Keep the real Rx queue
-count up to the highest queue that still has a zero-copy XSK pool
-instead, so that the pool can still be disabled, and lower it at the
-next open. Copy mode pools don't need the driver to be disabled. The
-Tx count follows the device: an XSK pool is always bound to both an Rx
-and a Tx queue, and the lookup finds it through the Rx one.
+sched_mm_cid_fork() handles the join. It is written for a fork() child,
+which does not run yet. In per CPU mode the child gets no CID there. It
+takes the CID of its CPU when it is scheduled in. When the join
+switches the mode, the forking task runs the fixups. These are
+mm_cid_fixup_tasks_to_cpus() and mm_cid_fixup_cpus_to_tasks(). A
+successful execve() fits this design. The task is the first user of a
+new mm, and the first user gets its CID at once.
 
-Tested with the 82576 emulated by QEMU and a zero-copy AF_XDP socket,
-bound to queue 2 when enabling a VF, and to queue 1 across a runtime
-resume forced to use MSI with a single queue (with a test hook): closing
-it warned and leaked before, not anymore.
+A failed execve() does not fit. The task rejoins its old mm while it
+runs. A failure before de_thread() leaves the other threads alive. The
+CPUs can also still own CIDs of the old mm. This has three effects:
 
-Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
-Cc: stable@vger.kernel.org # 6.14+
-Reported-by: Janis Edvarts Lacis <janislacis06@gmail.com>
-Closes: https://lore.kernel.org/netdev/xupy6jbpnziq2qji54zjbvm7neggrwkxg3sfrhlolmrd6ysifl@zptk6ynkbu5f/
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+1. In per CPU mode, the task returns to user space with no CID. It
+   reads an mm_cid of 0x80000000 until its next context switch. A
+   program that indexes per-CID data with it would read out of bounds.
+   mm_cid_execve_test of this series found it.
+
+2. Per CPU mode can last down to one user. This happens with two or
+   three possible CPUs, or when the mm counts one allowed CPU. The mm
+   can count one allowed CPU while its task runs on other CPUs.
+   mm_update_cpus_allowed() ignores an affinity change while the mm has
+   no user, as inside a failed execve(). When that last user leaves,
+   sched_mm_cid_exit() frees only the CID of its own CPU. Other CPUs
+   keep theirs. The rejoin then takes a new CID, and a CID leaks. Case 2
+   of mm_cid_execve_test of this series shows it: a single thread reads
+   mm_cid 1. The comment above run_child_widened() in that test has the
+   sequence as a diagram. On an earlier tip, a guest with two CPUs
+   locked up after such a leak. This was not reproduced on tip
+   sched/urgent.
+
+3. The rejoin can switch the mm to per CPU mode. If the other users
+   hold every CID, only the fixups can free one. The task runs them
+   itself, and it can be preempted before them. A and B are two threads
+   on CPUs 0 and 1 of a machine with two possible CPUs. The mm is in
+   per task mode. C is the vfork() child of B:
+
+   CPU 0                                CPU 1
+   A: execve()
+      sched_mm_cid_before_execve(A)
+      users 2 -> 1, frees the CID of A
+                                        B: vfork()
+                                           sched_mm_cid_fork(C)
+                                           users 1 -> 2, C takes a CID
+                                           B and C hold both CIDs
+   A: execve() fails
+      sched_mm_cid_after_execve(A)
+      sched_mm_cid_fork(A)
+      users 2 -> 3, switch to per CPU mode
+   A: is preempted before
+      mm_cid_fixup_tasks_to_cpus()
+   A: is scheduled in again
+      mm_cid_schedin(A)
+      no CID on A or on CPU 0
+      mm_get_cid() loops
+
+   A model in the Spin model checker found this. A reproducer makes a
+   SCHED_FIFO task wake every 50us to preempt A. On tip sched/urgent,
+   it hung each of four guests with two CPUs. On a fifth guest, the
+   QEMU monitor showed a CPU in mm_get_cid() under __schedule().
+
+Fix this by moving both hooks into exec_mmap(). The task leaves the old
+mm after mm_exit_exec_release(). By then, de_thread() has killed the
+other threads. Another process may still share the old mm: a vfork()
+parent, or a task created with CLONE_VM and without CLONE_THREAD. The
+leave is then an ordinary exit of one user. The task joins the new mm
+once it is installed.
+
+In between, only down_write_killable() and mmap_read_lock_killable()
+can fail, and only with a pending SIGKILL. The task then dies. A tracer
+cannot cancel a SIGKILL. It could cancel the SIGSEGV which
+bprm_execve() forces on other failures past the point of no return. So
+a task never rejoins its old mm. The last user no longer needs to free
+the CID of its CPU in sched_mm_cid_exit().
+
+Karl Mehltretter found that earlier versions of this change broke under
+ptrace and with vfork(). He proposed the placement in exec_mmap().
+
+With this change, mm_cid_execve_test, mm_cid_transition_test and
+mm_cid_window_test no longer read 0x80000000 on guests with 2 to 64
+CPUs. Case 2 of mm_cid_execve_test no longer leaks a CID. The
+SCHED_FIFO reproducer completed 20000 attempts on each of four guests
+with two CPUs.
+
+Fixes: 653fda7ae73d ("sched/mmcid: Switch over to the new mechanism")
+Suggested-by: Thomas Gleixner <tglx@kernel.org>
+Suggested-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/all/awyrCYBrJS-CuBE8@gmail.com/
 ---
-v7: no changes
-v6: only zero-copy pools keep a queue: copy mode pools don't need the
-driver to be disabled (Sashiko); dropped Janis's Reviewed-by
-v5: new patch (Janis)
+ fs/exec.c           | 13 ++++++++++---
+ kernel/sched/core.c | 12 ++++++------
+ 2 files changed, 16 insertions(+), 9 deletions(-)
 
- drivers/net/ethernet/intel/igb/igb_main.c | 30 +++++++++++++++++++----
- 1 file changed, 25 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index bf24768..8b8e8c3 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -4129,6 +4129,29 @@ static int igb_sw_init(struct igb_adapter *adapter)
+diff --git a/fs/exec.c b/fs/exec.c
+index 8d2b14e1d455..d188f014871d 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -858,6 +858,15 @@ static int exec_mmap(struct linux_binprm *bprm)
+ 	/* Clean up futexes and release the mm */
+ 	mm_exit_exec_release(tsk, old_mm);
+ 
++	/*
++	 * The below lock acquisitions can only fail due to a SIGKILL. In
++	 * that case the task will die and even PTRACE won't be able to
++	 * resurrect it. So this is the safest place to leave MM CID
++	 * management as there is no way that this will go back to user
++	 * space.
++	 */
++	sched_mm_cid_before_execve(current);
++
+ 	ret = down_write_killable(&tsk->signal->exec_update_lock);
+ 	if (ret)
+ 		return ret;
+@@ -908,6 +917,7 @@ static int exec_mmap(struct linux_binprm *bprm)
+ 	} else {
+ 		mmdrop_lazy_tlb(active_mm);
+ 	}
++	sched_mm_cid_after_execve(current);
+ 	futex_exec_done(tsk);
  	return 0;
  }
- 
-+/* ethtool refuses to remove a queue that still has an XSK pool. igb can't
-+ * refuse when it lowers its queue counts by itself, so keep the stack's Rx
-+ * queue instead, or a zero-copy pool couldn't be disabled anymore: lower the
-+ * count once it's gone, at the next open.
-+ */
-+static int igb_set_real_num_queues(struct igb_adapter *adapter)
-+{
-+	struct net_device *netdev = adapter->netdev;
-+	unsigned int rxq = adapter->num_rx_queues;
-+	struct xsk_buff_pool *pool;
-+	unsigned int i;
-+
-+	for (i = netdev->real_num_rx_queues; i > rxq; i--) {
-+		pool = xsk_get_pool_from_qid(netdev, i - 1);
-+		if (pool && pool->umem->zc) {
-+			rxq = i;
-+			break;
-+		}
-+	}
-+
-+	return netif_set_real_num_queues(netdev, adapter->num_tx_queues, rxq);
-+}
-+
- /* Some settings need RTNL, which isn't held when resuming from runtime
-  * suspend: apply them from here instead, if the device is still up.
-  * Resuming the device first waits for a resume or suspend in progress.
-@@ -4142,9 +4165,7 @@ static void igb_rtnl_resume_task(struct work_struct *work)
- 	pm_runtime_get_sync(&adapter->pdev->dev);
- 	if (!test_bit(__IGB_DOWN, &adapter->state) &&
- 	    netif_running(adapter->netdev)) {
--		if (netif_set_real_num_queues(adapter->netdev,
--					      adapter->num_tx_queues,
--					      adapter->num_rx_queues))
-+		if (igb_set_real_num_queues(adapter))
- 			netdev_err(adapter->netdev,
- 				   "error setting real queue count\n");
- 	}
-@@ -4214,8 +4235,7 @@ static int __igb_open(struct net_device *netdev, bool resuming,
- 	 * runtime resume igb_rtnl_resume_task() does it.
+@@ -1853,7 +1863,6 @@ static int bprm_execve(struct linux_binprm *bprm)
  	 */
- 	if (rtnl_held) {
--		err = netif_set_real_num_queues(netdev, adapter->num_tx_queues,
--						adapter->num_rx_queues);
-+		err = igb_set_real_num_queues(adapter);
- 		if (err)
- 			goto err_set_queues;
+ 	check_unsafe_exec(bprm);
+ 	current->in_execve = 1;
+-	sched_mm_cid_before_execve(current);
+ 
+ 	sched_exec();
+ 
+@@ -1866,7 +1875,6 @@ static int bprm_execve(struct linux_binprm *bprm)
+ 	if (retval < 0)
+ 		goto out;
+ 
+-	sched_mm_cid_after_execve(current);
+ 	rseq_execve(current);
+ 	/* execve succeeded */
+ 	current->in_execve = 0;
+@@ -1885,7 +1893,6 @@ static int bprm_execve(struct linux_binprm *bprm)
+ 	if (bprm->point_of_no_return && !fatal_signal_pending(current))
+ 		force_fatal_sig(SIGSEGV);
+ 
+-	sched_mm_cid_after_execve(current);
+ 	rseq_force_update();
+ 	current->in_execve = 0;
+ 
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 07ec834d54fd..3ad27670d67f 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -11060,7 +11060,7 @@ static void sched_mm_cid_fork(struct task_struct *t)
+ 		if (!mm->mm_cid.users) {
+ 			sched_mm_cid_add_user(t, mm);
+ 			t->mm_cid.cid = mm_get_cid(mm);
+-			/* Required for execve() */
++			/* Required for execve() as the task is running */
+ 			pcp->cid = t->mm_cid.cid;
+ 			return;
+ 		}
+@@ -11158,10 +11158,10 @@ void sched_mm_cid_exit(struct task_struct *t)
+ 		}
+ 		/* Last user */
+ 		scoped_guard(raw_spinlock_irq, &mm->mm_cid.lock) {
+-			/* Required across execve() */
+-			if (t == current)
+-				mm_cid_transit_to_task(t, this_cpu_ptr(mm->mm_cid.pcpu));
+-			/* Ignore mode change. There is nothing to do. */
++			/*
++			 * Ignore mode change. There is nothing to do as the MM
++			 * is going away in the common case.
++			 */
+ 			sched_mm_cid_remove_user(t);
+ 		}
  	}
+@@ -11178,7 +11178,7 @@ void sched_mm_cid_exit(struct task_struct *t)
+ 	cancel_work_sync(&mm->mm_cid.work);
+ }
+ 
+-/* Deactivate MM CID allocation across execve() */
++/* Deactivate MM CID allocation across execve() switching the MM */
+ void sched_mm_cid_before_execve(struct task_struct *t)
+ {
+ 	sched_mm_cid_exit(t);
 -- 
-2.56.1
+2.47.3
 
