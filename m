@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221539;
-	b=4xF4rGkcHKxYu16y9aK98c9G52QMtcSPEKmwlU7m55sNonNGS19DTnlqwzLThWajdqLQ
-	 mQr8XHby1+a4H4oaILXyVqpxFrJDqeX+RpZB6rsmZ9sExBoNI4cQuXxK4YAIYx+xuj/8i
-	 CQVCTvKNw1ibUEPci2WS/z92r7SkII972h4jKoZprGpnHMxKwBYnOa1w1pItQiLgEVglH
-	 m6MZLuYYLs2/Yhw5sAJ5uPmKRRPVb1X7p67ThPH674pqUb7+LiCkYM6bFE488qJwjF/55
-	 38wBR3uJj7juXva79nxH0wtiIUN7VI8fmYu1PRLurv08Vc4TRSMyW8c+/VQpZK3Qk9g==
+	t=1796221541;
+	b=4c9RcnZXgcotm1zkCWQZ1P/K5KNLdcHIk5GaYOY3MoPeFa079fcEdRvM4vwiY/9eDaNO
+	 UCfpR5rZS8RV18AJ8PCTgPjTOE+atdLzsRgXMCvQ5QSGQNfNVqqyHYx9DGQbVGKVJxu0w
+	 AcGrzP4wh1oQE1CMitxmRKbiX5ygZOih94uzvJpgs++8x4GTwnIGMmoMvGYxril1z7qv+
+	 Soe8k66qiCHPCTZw/tL/ie6OvjF/qQPCffwDlPq+nDVMTApEYoN6Bia2l51GSDjeecgfq
+	 3bt4i3t1tl0Cz3MKJVMF5HLtgaJCqvzc5dJ8HTSjAGwP1G2yR2HideLYJeJ0uIKjmgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221541;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=yC7qUOxi06HETUQtgxHogiK/3qEpJYtkZHa3D9x7i7A=;
-	b=NVxZ/OHIgxPD2kqphyDgQ18eF8H5dHRUfqMRCr8AyZB5UlsDVBOw1QC0PeEC0V6Xl3UK
-	 KsCRBFuPe7b00LJ/AWH8TbqigJoYn5mEAl4F/lvYk0trU8etGBz6JX3peNc73/nw/OOfS
-	 JnRZ0bTofznXc1RrytHCKcJFkzAeodMiHTDDizFVBRp0sEW5LzvS8aYDQBj7sDx2KCu8Z
-	 4P2nKHcOXIgYbj0+inBUngsdbFdakxsrGVGwN9Vwrk4seg2xmE1gPXvosZRfNnb4J7ija
-	 DxjN1oIcCxKQzXSISunLsdqUiBmNaW+vp2aHZVe99DZxkDAldTnXiUAVTieBAbTx7ag==
+	bh=cno+XWerBQpySLn55r0mM30lA/ravv4YE5FcrATVhZU=;
+	b=NyJ9yXv6NW56OYWT1wwnKi3LYeA6yErkXgSmkJP913sQst27XOcjS6G9gNmoKkQ1CERS
+	 QaViMempE6WKwClztfS3VRa4nwjJAi35SAxtMfwrzwOeUiDAp8JEprIvbC+is82ZHoLO8
+	 HqP5P6mqiSOjF48NeWN54541m+6VlDYx2jvToupKv6a3birOZr8z3IjSgo0hlsexGRoNU
+	 lMH3U+NbbA8tSY+myX61jewSuwnlH59JyJpCXk5lO1wVrWkZUCrM4/MA8FR5D26iZ9uyf
+	 ed5rhS00TrzGwvmVc9EIScFM9ongi4thULPTJI5sYZbdJfFBNzEFCUbhCOR0FvLjM0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sNymgPPK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vj3SpwPu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7C82606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7102606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sNymgPPK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8CC41F00896;
-	Wed,  2 Dec 2026 14:25:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vj3SpwPu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DE7A1F00923;
+	Wed,  2 Dec 2026 14:25:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221538;
-	bh=yC7qUOxi06HETUQtgxHogiK/3qEpJYtkZHa3D9x7i7A=;
+	s=korg; t=1796221541;
+	bh=cno+XWerBQpySLn55r0mM30lA/ravv4YE5FcrATVhZU=;
 	h=Subject:To:Cc:From:Date;
-	b=sNymgPPKoQpZGzjOZAsUEEk6RVMRlJn+Oty+bIdA1EbNjEts3f7GHZt0AbvBqfgKX
-	 gI4iDRmbmhw4CU1Yewdxspzw0jWLidN9DgUrlqaNEt3FOlxhamKT7dDjYxjDzGqg5M
-	 y+srj5OczTQoph7aqvxFGhtfgCztPLyHpRBWvN3U=
-Subject: FAILED: patch "[PATCH] smb: client: do not let the server grow a write subrequest" failed to apply to 6.18-stable tree
+	b=vj3SpwPu1zhAoUACO2c9JSKqzFnQlfBT+nrJeELqaYzz5kX++LZB5ObOCJoypc5OW
+	 CkbuzcP7en5gXwpjUXOFkXX9+3V/byCX4G986Utu0eI10jT87nYWseXrN2ssvxQiL+
+	 4EH1XQbq8FTrIC0kR4j2duEEcAXO9alxTDdgFMQ0=
+Subject: FAILED: patch "[PATCH] smb: client: do not let the server grow a write subrequest" failed to apply to 6.12-stable tree
 To: ozgunkultekin@gmail.com,linkinjeon@kernel.org,pc@manguebit.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:55:11 +0100
-Message-ID: <2026120211-barge-cope-7560@gregkh>
+Date: Wed, 02 Dec 2026 14:55:12 +0100
+Message-ID: <2026120212-silk-envoy-584c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x f834c81f108f8bdb0e3aa8375a536fb6dda56c70
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120211-barge-cope-7560@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120212-silk-envoy-584c@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
