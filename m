@@ -1,65 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796192071;
-	b=BaHjPkN3rCQdxFYuthTcv7qA6pWh60TL9q4g8a3MXB0EvLn9OYsX/LvnsBYbNEk7ZAhk
-	 bywGqhvz5na6Un7STyna8uqU4nCnJSHJnAVOaXbyICm5zvv33F1U4aDh6O1Sw0icL8JXr
-	 kf6HN0Zcn54UT6C9cqlUlaz8603trCL+d6kJiiMrFBZlG3a/ywazo0BZ/lO6HKAgB2YOn
-	 GdPJYJvG+c4QvMbSSisgqZOTYFzzlk+HWBkPuMqWdpplYpMXU7zl1vS0pdtGeZ9fgHVpt
-	 1n9pfvPaTP5Q7C67VBhFxLJmsXRkHcKYHBkB0tck7NvUNcKyWhcNxqHz7MN9jAJwmIw==
+	t=1796192387;
+	b=vKKBzjyAb8jQBMGS8sWZmD6D2N+ACdUoy8lE1FtdoCVRJR79zW86kFzo5kPWtijRd5TR
+	 QNKW8ZG9kTumdEyS0bkP/wIpVA8SwpVb241JgedpxnLClQ8vxR509DyVwKGEDAg8c0wu8
+	 lzjVCYWJzyQ9GcYItL9LspQzR8C5wR1D57QxOI2NFLid9gRw7/mFdgXiJ2DWi+Q7xWeGK
+	 yYnwFtLiDKSLW/AMuQSsaaYcAem2JP40Eg0V5JSemgj4kBmLODGf6U48q1K9IO2IpJaJb
+	 myiHHmKpR1pxQPJv5o6MgQXXjAKwNq2/G95JQHGLO569utXGeBTQyohpQqkxsd5Ilog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192071;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info;
-	bh=in2NGPRXztZG+RP8ZooLfqhRW1/k0yvvXisii7Yv0+g=;
-	b=cC/7Gm8c3BAiwlM9r9S7mvndqJvTcPd3CiSKNhPvSH6x9M5tI2XUt+aRfzqd4h+uut60
-	 g68IxRjPSXCcd4TyvOIw88U57PV6taZkD1+WkgL0JcF9Jfd1jEggtp8HKjJmPI630mT7r
-	 9hdixREy9b2Cye0Ds2zw+8GMicyIdLZKy2nmNsVtuoUOeB7WiQgHBaiHNkAMDzEsxi+VI
-	 EkfaXfRgVkovslwX5E74fngc1LFC4WdCVZZp4GAoplf3BXBJRZLFNJKEcBwCUWNQe+pxu
-	 VQybMeslqe6GydptbrMQt+vLCzukbClq6Czd/ZhzNCApKjVsj8DGf1ASihnIzAdsfEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796192387;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=zxauBBAshA9oDMdAc2uuvXc8ulnxVOJQ7qgXPkQ/D4k=;
+	b=U5klDv4VMKQzwzn3EC8uxgP7Yq6CESlJgtXlJd+u5HF925QVXAEr9kNqEiELVfJY3xOz
+	 Wjsj2MItAsFjhEX5JYSn6Lyat18BQ5t6qGqS5siNppYJxUhyu1uvMAfZCAPO/2FB6iUiQ
+	 pBEAbqc02XNSAK9ivM35IVIt2wgjwDINRP3NbOtGWzWKXCA+6YH1bT+9cv4dt+fDaTPxc
+	 k/4umMy7Dlv112sY3b8LX8ndp6LIRGL9J4zspRwmOiHDDI7OBnNZaGoPsg6w3HiX3zc0Z
+	 CRlJ47V3g/u2WXAzGUtE05JAgBR5rWgE7hubEf8sXiz5Z4GtU5SMLZy4ZiVesOZgGTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=imgtec.com;
-	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b="vMavr/Hh";
-	arc=none smtp.remote-ip=91.207.212.86
-Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SPf82+05;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5580A606A338;
-	Wed,  2 Dec 2026 06:14:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5580A606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814E3606A31A;
+	Wed,  2 Dec 2026 06:19:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 814E3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=vMavr/Hh
-Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
-	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B25RBGb3291345;
-	Wed, 2 Dec 2026 06:13:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=dk201812; bh=in2NGPRXztZG+RP8ZooLfqh
-	RW1/k0yvvXisii7Yv0+g=; b=vMavr/HhOFJjUAyN4xP+Zzd7heyyMI91aDRX0h3
-	k4c164JWU/TTq13g/bYW7JnoMB+BBlLTM1pKCWBO5iI5O7ZgHOfOGU2Qc5Zlvha2
-	XFFAaCsuE6K0kKKlPGxsRgXjVQsAEr5kQIkYTQZUWlJduJTFwlVcvQqge5H8uAJb
-	/Qb1SRckPdmn/tv6dABYIllYueJW7ogFidiOpE3m9wRXwNPrMW7SuD4I81VMx8kx
-	9Bxa4SfpvSsdQXCyHeLEMGMzkypEClNRTYtHu9+ZeNg2Vfj8LMsfn6Mr5LiNVoZO
-	VVjHrwaiRw/oXiGTH4inrV8b+OUe05A3zHP2wahthyGFyYQ==
-Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4j7p3utntg-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Wed, 02 Dec 2026 06:13:52 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.128.158) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 06:13:48 +0000
-From: Brajesh Gupta <brajesh.gupta@imgtec.com>
-Date: Wed, 2 Dec 2026 11:42:51 +0530
-Subject: [PATCH] drm/imagination: Add padding field check for GPU info
- query
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SPf82+05
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=zxauBBAshA9oDMdAc2uuvXc8ulnxVOJQ7qgXPkQ/D4k=;
+	b=SPf82+05joGtDBcylaKJ1zCPs0EV3aqx92Dy6hn7PfoWtndKMgN/Lz3fxMqePE
+	9akM22nc2QbckYOUw7M8Zk2+I6OHAtrhKkC/unie6fT14CPyZlAKTTQHox05gAAu
+	Yf6Cx1Aawr/C1YhhJ7eac7Rhj5/qQ3C/zjyU1ZSa1YqOM=
+Received: from [IPV6:2409:8900:1eca:984c:5a33:8f8e:f516:436c] (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3v0RUuA9rUUPqLw--.19757S2;
+	Wed, 02 Dec 2026 14:19:02 +0800 (CST)
+Message-ID: <c8d7c2d8-3128-46de-8f98-0ed6331d0fef@163.com>
+Date: Wed, 2 Dec 2026 14:19:00 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,98 +54,199 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261202-dev_query_ioctl_fix-v1-1-853cc03874b7@imgtec.com>
-X-B4-Tracking: v=1; b=H4sIAOK2D2sC/yWM3QpAQBBGX0VzbctuCK8ibazBSH52Ecm7G9x8d
- b465wKHltBB5l1gcSdH08ggfQ9MV44tCqqZQQUqljyixl0vG9pT02TWQTd0iCAxqUrLSMZhCGz
- OFvn+qnnxs9uqHs36puC+Hw6yzK53AAAA
-X-Change-ID: 20261202-dev_query_ioctl_fix-08c929a51644
-To: Alessio Belle <alessio.belle@imgtec.com>,
-        Luigi Santivetti
-	<luigi.santivetti@imgtec.com>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Frank Binns <frank.binns@imgtec.com>,
-        "Matt
- Coster" <opensource@mtcoster.net>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>,
-        Brajesh Gupta
-	<brajesh.gupta@imgtec.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1093;
- i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
- bh=pIINtyI+HBeNkmlLJ2539560cmbMbw6sSZSOhNiycWk=;
- b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrD7ccx0ixg6gLkqxDGsPGD7MZ/pS3bsY7vRPfv
- icPhYxBfPqJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCaw+3HAAKCRDQJndZfgLx
- cDnKD/4kSv+GLGZqbJOKUDWc7aGj+M6eLUPbrALlkQxig/vA4VAFsgwDbf5RUq/pgzk56K3J/dK
- MOdGKiNdey4QuEH35wJxxjUlbEo60RtNSY8CR2WUgT1pfzo+0ljFNCJiyN/OLi6VK0LVLn0SS78
- KYQ/EnHKf7vvPmiAlHVEhBQ2MkRZiOPytZkUDomXG/AOn/cnTwJFVqTrWgN0kRM8JaodW0LcWYs
- iu62zZGt1j6V0dZLnreJHUyUgB3YKdb35m9Jqo0cgEXrnDEHfNSDdX4mRydbxveTIk0YOiMIREu
- Qkwiw+Z4ADcN/LIpU3bDXzz9aAvVyr960bjiXcWVGhlSPxQRIVgbv7scmc3EF58i0s51ue9Dcsy
- 7kNBS+44eCDnxHuAqFsCxxvAqM1mhcJFb91MEo+KULaNeBzHz568RC9cRY3ki+SO0Ddj054X+oO
- LVD9SxpP2u1fxxO1Bi5WbIj+gj/N+GV0FWbsxAc3xS4qXkO70iISxZ3g8Ost0Zc17Rnc3Z1/lHc
- sdk4d5x2Pjk3apvSZ7/cZ27qSi7bsarHg8cYr4ADXX39Q5Rjv6OpD4lJaxPlfdVvv/rIqOEXSTW
- kbE1+59nZwYChWx70e1J8DSL6L/6e69d6st18LNqClwTC4b1Zp5KZE7EqlPIep5KreVLMQKRZ51
- 08G+DWzdUm/w5aw==
-X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
- fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
-X-Proofpoint-ORIG-GUID: J-FdUhPJQPERJzZqq4Ta5u_bkXmqblQ5
-X-Authority-Analysis: v=2.4 cv=HItWhYtv c=1 sm=1 tr=0 ts=6b0fb720 cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=x1VBDH5lXswA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=r_1tXGB3AAAA:8 a=UomxNyvIUvY7Kk8kaWEA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-GUID: J-FdUhPJQPERJzZqq4Ta5u_bkXmqblQ5
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNCBTYWx0ZWRfX5ETD8IFeHjQj
- r+K8cZZ0zxnkm3q9VWy34RbsnmicdJp3tEW+bNvDjs8Dch4wGYVbSzenLjDfWwYTlVxyW/Xv5Xf
- jS9P4bAWKEJFM1F6fgfcGeBslA8fE4CFzjPyNNn+pjyjCKAJ5ZCk7SF4zxNXcUKRy2dAFJfmfaS
- h7cJa1uK26V7VFtYmsyxKTFLDWTH7vQL+JqtCzWSIqKgCKU+tZVwjKQnva2RC1A+EjeDbAgY5yE
- zcgY10ymCPu0TvVHGtjcYG3LOnSuUshOODlxuJhpqYb3VFX7ms+tEsED1ARkfrxS0/8biJ8hhGR
- 9w+Gxh4YL0UkRUii2jGMT4JntgPMC9wugP99Q1d/PX0Y7LSHffrejUstAq19t30jJQKx245g21A
- HlbHixji9YuNtSdtFGklt+5XFKWwnF9N42VU8ZNmtErvK9sA2Ij94neYvt25Mosfuhh/z9yyywX
- kemIlpRMXUdClvcq7Dw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNCBTYWx0ZWRfXx8XzOgwVormX
- 45JyEn/jAdpffs2EYvEdI3girYnJmGNXgQenK2nlJ3WixCBkPGIe/NV/UzhnNWTCyXH8ColPaU6
- XNZrRamaFD+sAwYWpPlW8/cA+yXb51A=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/11] ntfs: delayed allocation accounting and stale
+ data fixes, part 1
+To: ernest.borowski.git@proton.me, Namjae Jeon <linkinjeon@kernel.org>,
+ Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>,
+ "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>,
+ stable@vger.kernel.org
+References: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261201-b4-ntfs-delalloc-fixes-v4-0-e5dd6f77016a@proton.me>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3v0RUuA9rUUPqLw--.19757S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxKF4UtrW5Ww1rAryfZr1fJFb_yoW3tw48pr
+	W3Kr15JrsrAr9rJrsakw10qF1Fka1rJ34UJF4xX3sF9wn8Zr4IgF4vg3Z0vr9IkrWSqay2
+	qF4UZ34xur90y3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U5nYwUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6hfhrGsPuFe2XgAA3T
 
-Update pvr_dev_query_gpu_info_get to check and handle the non zero
-padding field.
 
-Fixes: f99f5f3ea7ef ("drm/imagination: Add GPU ID parsing and firmware loading")
-Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
----
- drivers/gpu/drm/imagination/pvr_drv.c | 6 ++++++
- 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imagination/pvr_drv.c
-index 2d522a8e46ad..566d5d373862 100644
---- a/drivers/gpu/drm/imagination/pvr_drv.c
-+++ b/drivers/gpu/drm/imagination/pvr_drv.c
-@@ -365,6 +365,12 @@ pvr_dev_query_gpu_info_get(struct pvr_device *pvr_dev,
- 		return 0;
- 	}
- 
-+	err = PVR_UOBJ_GET(gpu_info, args->size, args->pointer);
-+	if (err < 0)
-+		return err;
-+	if (gpu_info._padding_c)
-+		return -EINVAL;
-+
- 	gpu_info.gpu_id =
- 		pvr_gpu_id_to_packed_bvnc(&pvr_dev->gpu_id);
- 	gpu_info.num_phantoms = rogue_get_num_phantoms(pvr_dev);
+在 2026/12/2 01:42, Ernest Borowski via B4 Relay 写道:
+> A write/truncate/punch-hole stress test on a 128 MiB volume showed the
+> free space reported by statfs() falling from 79 MB to zero within 80
+> seconds, after which writes failed with ENOSPC or came back short, while
+> $Bitmap stayed correct.  The delalloc reservations in
+> vol->dirty_clusters were not given back on several paths.  The same
+> paths also had buffered writes into holes that exposed old disk
+> contents.
+> 
+> The series has four groups:
+> 
+> Patches 1-2 (iomap) are small prerequisites for patches 8 and 10.  ntfs
+> reserves delalloc space in whole clusters, and a cluster can be smaller
+> than a folio (1 KiB or 2 KiB clusters with 512-byte blocks).  Patch 1
+> passes each run of clean blocks to ->punch() in one call, so that ntfs
+> sees a whole clean cluster and can release it.  Patch 2 adds
+> iomap_dirty_folio_range(), which patch 10 uses to dirty part of a folio.
+> For XFS and ext4 the only effect of patch 1 is fewer ->punch() calls,
+> and patch 2 changes nothing for them.
+> 
+> Patches 3-6 fix reservations that were lost or dropped: on truncate
+> (3), when fallocate(), direct I/O or page_mkwrite() fill a hole (4),
+> when a cluster allocation fails (5), and when a named stream is removed
+> or an inode is evicted (6).
+> 
+> Patches 7-8 handle a buffered write that fails after ->iomap_begin()
+> reserved its clusters, which left delalloc runs that no data covers.
+> Patch 7 fixes the runlist split helpers, which turned such a run into
+> real clusters when it was punched or collapsed, and so corrupted
+> $Bitmap.  Patch 8 turns the clusters the write did not use back into
+> holes, so that no such run is left.
+> 
+> Patches 9-11 fix buffered writes into holes that showed old disk
+> contents or lost data written through a shared mapping:
+> - patch 9: the zeroing of a new cluster's edges gave up as soon as
+>    writeback allocated the cluster;
+> - patch 10: a copy that stopped inside a new cluster left the rest of
+>    the cluster unzeroed;
+> - patch 11: when a write fault or writeback allocated the clusters
+>    during the copy, the write zeroed blocks instead of reading them,
+>    which overwrote data written through a shared mapping.
+> 
+> All patches are Cc stable.  Dependencies:
+> - patches 1, 2, 3, 4 and 7 apply on their own;
+> - 5 needs 4, 6 needs 3, and 8 needs 6;
+> - 9 needs 8, 10 needs 9 and 2, and 11 needs 9;
+> - 8 also needs 1 to release clusters smaller than a folio.
+> 
+>    3 --> 6 --> 8 --> 9 --> 10 <-- 2
+>                ^     |
+>                1     +--> 11
+>    4 --> 5
+>    7
+> 
+> The series is based on ntfs-next, which now has Zhan Xusheng's "ntfs:
+> trim the sizes after a short write" [1].  Patch 10 uses the helper
+> that [1] added, which zeroes from a worker when the writer has a fatal
+> signal pending (iomap_zero_range() refuses to run then).  Part 2
+> follows with five more patches: st_blocks of delalloc data, and the
+> remaining stale data windows of write faults, writeback and direct I/O
+> into holes.
+> 
+> Each bug fixed here has a reproducer that fails before and passes after
+> its fix.  The reproducers run in QEMU on a kernel with KASAN, lockdep
+> and UBSAN, at 512 B, 1 KiB, 2 KiB, 4 KiB, 16 KiB and 64 KiB clusters,
+> with ntfsck -n after every case, on Ubuntu 26.04 and Arch Linux.  On
+> ntfs-next 329758f9d73b the nine reproducers of these bugs
+> (short_copy_stale, delalloc_accounting, delalloc_alloc_failure,
+> delalloc_failed_write, delalloc_zero_race, stale_wb_race,
+> delalloc_partial_fail, stale_write_mapping, delalloc_tail_zero_failure)
+> pass with this series, except for the st_blocks check of
+> delalloc_alloc_failure, which part 2 fixes.  Every test that passed
+> before still passes.
+> 
+>    tests:                    https://github.com/xerrni/linux-ntfs
+>    ntfs-next:                https://github.com/xerrni/linux-ntfs/actions/runs/46674620717
+>    ntfs-next + this series:  https://github.com/xerrni/linux-ntfs/actions/runs/46674607930
+> 
+> [1] https://lore.kernel.org/all/20261127031053.3695758-1-zhanxusheng1024@gmail.com/
+> 
+> ---
+> Changes in v4:
+> - Patch 10: when zeroing the rest of the cluster fails, also record
+>    the error with mapping_set_error(), so that fsync() reports it
+>    (Baolin Liu).  New reproducer: delalloc_tail_zero_failure.
+> - Patch 10: use ntfs_zero_range_unkillable() from [1] instead of a
+>    second copy of it, with the lockdep check of the invalidate lock
+>    that the copy had.
+> - Rebased onto ntfs-next 329758f9d73b, which adds [1], with no
+>    conflicts.
+> - Link to v3: https://patch.msgid.link/20261130-b4-ntfs-delalloc-fixes-v3-0-874d34a6f1fe@proton.me
+> 
+> Changes in v3:
+> - Patch 1: split an overlong line by storing the punch start in a local
+>    variable (Christoph).
+> - Patch 2: iomap_dirty_folio() now calls the same helper as
+>    iomap_dirty_folio_range() instead of duplicating its code;
+>    iomap_dirty_folio() still passes the mapping argument it receives,
+>    since ->dirty_folio can run without the folio lock (Christoph).
+> - Rebased onto ntfs-next 0d9dc4ba9089, which is based on v7.4-rc4, with
+>    no conflicts.  The new base includes 6fe08320c3 ("iomap: don't punch
+>    delalloc under a dirty EOF block"), which touches the same function
+>    as patch 1; that commit does not affect ntfs, since ntfs's ->punch()
+>    keeps every partly punched cluster.
+> - The tests ran on ntfs-next 1975aab5bdb0, which differs from the new
+>    base only by f11d0178f3 ("ntfs: avoid lock inversion when stream base
+>    is the containing directory").
+> - fstests on XFS and ext4 (buffered_iomap) with 1k and 4k blocks give
+>    the same results with and without patches 1 and 2: XFS passes 156
+>    (1k) and 158 (4k) tests, ext4 passes 97 (1k) and 99 (4k).  The only
+>    failure is generic/223 on ext4 with both block sizes, which also
+>    fails without the patches.
+> - [1] now points to v12 of Zhan Xusheng's short write fix.
+> - Link to v2: https://patch.msgid.link/20261124-b4-ntfs-delalloc-fixes-v2-0-f394c800ec03@proton.me
+> 
+> Changes in v2:
+> - New patch 1 (iomap): one ->punch() call per run of clean blocks, so
+>    that 1 KiB and 2 KiB clusters of a dirty folio are released after a
+>    failed or short write (Hyunchul).
+> - New patch 2 (iomap) and patch 10 (was 7): after a short copy, dirty
+>    only the rest of the cluster, so the clusters the write did not reach
+>    in the same folio are still released.
+> - New patch 5, moved here from part 2: keep the reservations when a
+>    cluster allocation fails, instead of resetting every file's
+>    reservation or leaving a delalloc run with none (Hyunchul's question
+>    on v1 patch 1).
+> - New patch 11: revalidate the delalloc mapping when a write fault or
+>    writeback allocated its clusters during the copy, instead of zeroing
+>    data written through a shared mapping (Hyunchul).
+> - Patches 3-4 and 6-9 are v1 patches 1-6, unchanged.
+> - Cc the iomap maintainers and lists for patches 1 and 2.
+> - Link to v1: https://patch.msgid.link/20261122-b4-ntfs-delalloc-fixes-v1-0-0726f0dce403@proton.me
+> 
+> ---
+> Ernest Borowski (11):
+>        iomap: punch out a run of clean blocks in one call
+>        iomap: add a helper to mark a range of a folio dirty
+>        ntfs: release delalloc reservations cut off by truncate
+>        ntfs: do not consume delalloc reservations when filling holes
+>        ntfs: keep delalloc reservations when a cluster allocation fails
+>        ntfs: release the delalloc reservations of an evicted inode
+>        ntfs: do not shift the cluster number of a delalloc run on split
+>        ntfs: punch out the delalloc reservation of a failed buffered write
+>        ntfs: zero new delalloc clusters even when writeback allocates them
+>        ntfs: zero the rest of a new cluster after a short buffered write
+>        ntfs: revalidate a buffered write's mapping after its clusters were allocated
+> 
+>   fs/iomap/buffered-io.c |  45 +++++--
+>   fs/ntfs/attrib.c       | 130 +++++++++++++++++++-
+>   fs/ntfs/attrib.h       |   2 +
+>   fs/ntfs/file.c         |   5 +-
+>   fs/ntfs/inode.c        |  13 +-
+>   fs/ntfs/inode.h        |   3 +
+>   fs/ntfs/iomap.c        | 321 +++++++++++++++++++++++++++++++++++++++----------
+>   fs/ntfs/iomap.h        |   1 +
+>   fs/ntfs/lcnalloc.c     |   1 -
+>   fs/ntfs/runlist.c      |  13 +-
+>   include/linux/iomap.h  |   1 +
+>   11 files changed, 452 insertions(+), 83 deletions(-)
+> ---
+> base-commit: 329758f9d73b0ec537302c23c0507bbb2d495263
+> change-id: 20261122-b4-ntfs-delalloc-fixes-5ba9d4e97353
+> 
+> Best regards,
+> --
+> Ernest Borowski <ernest.borowski.git@proton.me>
 
----
-base-commit: c88084027d0e922dd925b96e5a0d184ba04a8f43
-change-id: 20261202-dev_query_ioctl_fix-08c929a51644
+The series looks good to me.
 
-Best regards,
---  
-Brajesh Gupta <brajesh.gupta@imgtec.com>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
 
