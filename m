@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220820;
-	b=KrmtTEvmWIY0jLz/F1SiIWRuwJyi03F7nRXBG/YbdBe0Oywtq/WtIhh6naOq1+A7Tfue
-	 bXGXXsJIIFLyaQZf1utaNhU3bhHW3mu9+gz4LeWl9gJCd3EfUx7CCKRisgf9zZftly+TP
-	 912TFiR/Th66hmf5vbRDGyldznoMy78rBJRbzYJXrmufbhKzx6Ape4JX32H8NNvHoLWGj
-	 IvfA+AaHMd4PE5xVFGHa8dtcgViZPxaazaOaxTcujbkXvjB6ZOGwWZeC/JzVmGPxRG6Jy
-	 TqVnNNOElhyZ7o/KLOBmUlsLAQtQZ8ht+QqskvKYcJKyIsjHxRHxg7dZ8iaZJvwzodg==
+	t=1796220823;
+	b=kd8ze/wy8nP1r5RlQI3zz+SZjnoPo31LwDbel6/v4UMsP69x998yKwy24PKvPV6CCDMy
+	 /8qx3Lqsgr5zuemOMB7blfGW9o3P5Z2a6T9u/s1ULL7eVzKhpPYgZdZFW3t6jFvrkmNI8
+	 jPJdEPsfHIMF193RT7XsdoBbkIoNcPdYPgMajSzZmOQVWzaF6IS1n3TdvCwUniukn8ax2
+	 +96hU8Y1UbJFdDmt3K+m2Tv8fC62aWdXpOLCDV+JNKv+su/vIgNa/wsCsaAeq+PuquMb2
+	 q0k8Gkh/IOTICKgAzOmPJUBFITk0HKnNdGG7J++uLRAu3KeO1BRaLW2bY5MM1UwkfUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220823;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FKZxejArOluZdY0KvIJVZuR167NSi5HsDyNGCb19Gmk=;
-	b=nvLgnbA+Cm8xGIb8GDLnhYcCwdLxU58gEolzdN1xWlE/Mr/hNXhBYNFuvUjzrlWkFeQW
-	 MYKEHe3+NXHkwBxrfe4YlkT6i8IvLu8wzuSiVjZKWlcAvp0kFZok+FffnI507/JysRQOu
-	 DI4zUg8WzTHkns4BSr85y4D2qZv3RtvDc6M/o3sqJQlIX2tuaIjA9Z/9Rz8vmigHFpqta
-	 37mDLC8LWDnskty/93YC0epfmZw0hII5LCK6NBFB0HZcUXCbCCneIYSNTe6XTYi1JK8lN
-	 bdoJyfOjAC/8Qsq0Nzn95OL/Yl2arlovCZgnb+rxf7N1hFntfxqLQZ15NyFZgAc9OVA==
+	bh=a7zZsGxZ6tyf/eqOjtFQc97BvCtYiqpYb7dYoQAWEss=;
+	b=GPi5qAUDGReih5jte46pwzvji1vaGumW2hNJNzqUIk74XhDQrM8Lr2Q7L7Lp8v6a9aQX
+	 OPw5Av14jNQ/Cf0LhlAfxX6omkLNM76WP3gjZhapdvbDvmB6e8mWZrF8uKhlnPugPE8Fl
+	 d3PNdQypptNDDtA0ntyInyeYXeD6BNT4ftsB9QT74d9uDloOgYhpmYlRd49W5DhDDmOO1
+	 KsgY+7IGFDQwh4G2mJHT3avT3jeoZwvQCk80IX5/uhYThXyplPajTVeidUXCGfv683I/S
+	 C1wHsBOvsGtGyMYkx+88Qqyf9ZBCTD3zhMvbW98Omp1SBGvjMAelWAa0CuJzgXmc8aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=05kXN7w4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dBR7woen;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D58606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:13:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A27606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:13:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=05kXN7w4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB2DF1F00896;
-	Wed,  2 Dec 2026 14:13:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dBR7woen
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9343D1F00897;
+	Wed,  2 Dec 2026 14:13:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220819;
-	bh=FKZxejArOluZdY0KvIJVZuR167NSi5HsDyNGCb19Gmk=;
+	s=korg; t=1796220823;
+	bh=a7zZsGxZ6tyf/eqOjtFQc97BvCtYiqpYb7dYoQAWEss=;
 	h=Subject:To:Cc:From:Date;
-	b=05kXN7w4iItQp3U9YZ8Yy8/oiBfxPmv3tP84TMb1eS1mr9a8tm8BBQmpnNCywrmLl
-	 Zc5gm6O52/X3v6W/4KRuZVq6pm4K3vP0VlM9f5LJBzV6yY/EPWoy2oDoNZ0F9jZsZ9
-	 DtHhMIR5/RWm5vHphuv1NvRt0I3FAarTJR2Mnfhc=
-Subject: FAILED: patch "[PATCH] drm/amd/display: Use FreeSync v3 infopacket for sinks above" failed to apply to 6.1-stable tree
-To: ext-github@cwooper.dev,Wayne.Lin@amd.com,alexander.deucher@amd.com,harry.wentland@amd.com
+	b=dBR7woenD8OgzysfTx6ffyc95wc+OiWPSB0LIzgTMK4a8QcNJwr84gZL/hqwYRp1G
+	 /QH5uYN36oCpcPyLMpSDzUdJzVx1GDs0eh8dx0xBvlhPWq53shdDQjLKYUOoBycCMb
+	 CXMGqoVrQzcKAA1IonrJgkY01gnNqjGw1HZq9qc0=
+Subject: FAILED: patch "[PATCH] drm/vc4: Fix firmware reference leak in vc4_hvs_bind()" failed to apply to 6.12-stable tree
+To: vulab@iscas.ac.cn,mcanal@igalia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:39:17 +0100
-Message-ID: <2026120217-handsfree-sinner-a38b@gregkh>
+Date: Wed, 02 Dec 2026 13:41:45 +0100
+Message-ID: <2026120245-tag-sculptor-57d0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,23 +51,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 6a9d5e2f06cd6f5c6aa0acb223a1c0a9dbadfce6
+git cherry-pick -x af200e91c7b996177aa90981b2f0e794b085d43a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120217-handsfree-sinner-a38b@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120245-tag-sculptor-57d0@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,132 +79,68 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 6a9d5e2f06cd6f5c6aa0acb223a1c0a9dbadfce6 Mon Sep 17 00:00:00 2001
-From: Cooper Morgan <ext-github@cwooper.dev>
-Date: Fri, 30 Oct 2026 21:18:26 -0700
-Subject: [PATCH] drm/amd/display: Use FreeSync v3 infopacket for sinks above
- 255 Hz
+From af200e91c7b996177aa90981b2f0e794b085d43a Mon Sep 17 00:00:00 2001
+From: Wentao Liang <vulab@iscas.ac.cn>
+Date: Fri, 6 Nov 2026 09:20:16 +0000
+Subject: [PATCH] drm/vc4: Fix firmware reference leak in vc4_hvs_bind()
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Native DP, eDP, and HDMI sinks get the v1 FreeSync infopacket unless
-they are a whitelisted PCON or support Replay. v1 holds each refresh
-rate in one byte, so a sink whose range goes above 255 Hz cannot be
-told its real maximum. The v3 packet carries the high bits in
-PB11/PB12.
+The firmware reference taken via rpi_firmware_get() is leaked when
+either of the devm_clk_get() calls for the core or display clocks
+fails, as both error paths return without releasing it.
 
-The AMD VSDB version is already stored for every DP, eDP, and HDMI
-sink. Send v3 when the sink advertises AMD VSDB v3 and its maximum
-refresh rate is above 255 Hz. The choice follows the sink's maximum
-rather than the current mode, so such a sink gets v3 at every mode
-and the packet version stays fixed per sink. Sinks whose maximum is
-255 Hz or less are unchanged.
+Fix it by moving the firmware lookup below the clock lookups, so that
+the reference is taken right before the firmware property is read and
+released immediately afterwards.  The rpi_firmware_find_node() call
+moves with it: the device node reference it returns would otherwise be
+leaked by those same error paths.
 
-Tested with this series backported to v7.2.13 on an MSI MAG 271QPX32
-(AMD VSDB v3, 48-320 Hz) over DP 1.4 on an RX 9070 XT: 320 Hz shows a
-correct picture, and with VRR active the refresh rate tracks frame
-caps of 300, 270, and 100 Hz. At 240 Hz, where the sink now gets v3
-instead of v1, the picture is correct and VRR tracks a 100 Hz cap.
+The candidate was found by our static analysis tooling, and this change
+was prepared with assistance from DeepSeek-V4.1-Flash and GPT-6.1-Sol.
 
-Link: https://gitlab.freedesktop.org/drm/amd/-/issues/5988
-Reviewed-by: Harry Wentland <harry.wentland@amd.com>
-Signed-off-by: Cooper Morgan <ext-github@cwooper.dev>
-Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit e1c2682397f2f8f40eada17c817b5d3b300124b6)
+Fixes: 2a001ca00ad5 ("drm/vc4: hdmi: Rework hdmi_enable_4kp60 detection code")
 Cc: stable@vger.kernel.org
+Suggested-by: Maíra Canal <mcanal@igalia.com>
+Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+Link: https://patch.msgid.link/20261106092016.2282805-1-vulab@iscas.ac.cn
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-index 2255ee5f8341..f2539bcf824f 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-@@ -251,6 +251,13 @@ void amdgpu_dm_update_freesync_state_on_stream(
+diff --git a/drivers/gpu/drm/vc4/vc4_hvs.c b/drivers/gpu/drm/vc4/vc4_hvs.c
+index b1fb096858cc..537aaa992129 100644
+--- a/drivers/gpu/drm/vc4/vc4_hvs.c
++++ b/drivers/gpu/drm/vc4/vc4_hvs.c
+@@ -1677,15 +1677,6 @@ static int vc4_hvs_bind(struct device *dev, struct device *master, void *data)
+ 		struct device_node *node;
+ 		unsigned int max_rate;
  
- 		mod_build_adaptive_sync_infopacket(new_stream, aconn->as_type, NULL,
- 					&new_stream->adaptive_sync_infopacket);
-+	} else if (aconn && aconn->vsdb_info.amd_vsdb_version == 3 &&
-+		   aconn->max_vfreq > 255) {
-+		/*
-+		 * v1 saturates at 255 Hz. Keyed on the sink's max, not the mode's
-+		 * rate, so the packet version stays fixed per sink.
-+		 */
-+		packet_type = PACKET_TYPE_FS_V3;
- 	}
+-		node = rpi_firmware_find_node();
+-		if (!node)
+-			return -EINVAL;
+-
+-		firmware = rpi_firmware_get(node);
+-		of_node_put(node);
+-		if (!firmware)
+-			return -EPROBE_DEFER;
+-
+ 		hvs->core_clk = devm_clk_get(&pdev->dev,
+ 					     (vc4->gen >= VC4_GEN_6_C) ? "core" : NULL);
+ 		if (IS_ERR(hvs->core_clk)) {
+@@ -1700,6 +1691,15 @@ static int vc4_hvs_bind(struct device *dev, struct device *master, void *data)
+ 			return PTR_ERR(hvs->disp_clk);
+ 		}
  
- 	app_tf = dm_dp_in_hdr_mode(new_stream) ?
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-index bbd2b74f8eaa..8f219f08cd55 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_freesync_test.c
-@@ -678,6 +678,61 @@ static void dm_test_update_freesync_state_dp_v2_saturates(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, p.sb[8], 255);
- }
- 
-+/**
-+ * dm_test_update_freesync_state_dp_v3_above_255 - Test v3 for a VSDB v3 sink above 255Hz
-+ * @test: The KUnit test context
-+ */
-+static void dm_test_update_freesync_state_dp_v3_above_255(struct kunit *test)
-+{
-+	struct dc_info_packet p =
-+		dm_test_freesync_packet(test, SIGNAL_TYPE_DISPLAY_PORT, 3, 320, 320);
++		node = rpi_firmware_find_node();
++		if (!node)
++			return -EINVAL;
 +
-+	KUNIT_EXPECT_EQ(test, p.hb3, 3 << 2);
-+	KUNIT_EXPECT_EQ(test, p.sb[8], 320 & 0xff);
-+	KUNIT_EXPECT_EQ(test, p.sb[12], 320 >> 8);
-+}
++		firmware = rpi_firmware_get(node);
++		of_node_put(node);
++		if (!firmware)
++			return -EPROBE_DEFER;
 +
-+/**
-+ * dm_test_update_freesync_state_dp_v3_mode_240 - Test v3 follows the sink max, not the mode
-+ * @test: The KUnit test context
-+ */
-+static void dm_test_update_freesync_state_dp_v3_mode_240(struct kunit *test)
-+{
-+	struct dc_info_packet p =
-+		dm_test_freesync_packet(test, SIGNAL_TYPE_DISPLAY_PORT, 3, 320, 240);
-+
-+	KUNIT_EXPECT_EQ(test, p.hb3, 3 << 2);
-+	KUNIT_EXPECT_EQ(test, p.sb[8], 240);
-+	KUNIT_EXPECT_EQ(test, p.sb[12], 0);
-+}
-+
-+/**
-+ * dm_test_update_freesync_state_dp_v3_at_255 - Test a VSDB v3 sink at 255Hz keeps v1
-+ * @test: The KUnit test context
-+ */
-+static void dm_test_update_freesync_state_dp_v3_at_255(struct kunit *test)
-+{
-+	struct dc_info_packet p =
-+		dm_test_freesync_packet(test, SIGNAL_TYPE_DISPLAY_PORT, 3, 255, 255);
-+
-+	KUNIT_EXPECT_EQ(test, p.hb3, 0x04);
-+	KUNIT_EXPECT_EQ(test, p.sb[8], 255);
-+}
-+
-+/**
-+ * dm_test_update_freesync_state_hdmi_v3_above_255 - Test v3 for a VSDB v3 HDMI sink
-+ * @test: The KUnit test context
-+ */
-+static void dm_test_update_freesync_state_hdmi_v3_above_255(struct kunit *test)
-+{
-+	struct dc_info_packet p =
-+		dm_test_freesync_packet(test, SIGNAL_TYPE_HDMI_TYPE_A, 3, 320, 320);
-+
-+	KUNIT_EXPECT_EQ(test, p.hb1, 3);
-+	KUNIT_EXPECT_EQ(test, p.sb[8], 320 & 0xff);
-+	KUNIT_EXPECT_EQ(test, p.sb[12], 320 >> 8);
-+}
-+
- /* Tests for amdgpu_dm_update_stream_irq_parameters() */
- 
- /**
-@@ -1009,6 +1064,10 @@ static struct kunit_case amdgpu_dm_freesync_tests[] = {
- 	KUNIT_CASE(dm_test_update_freesync_state_pcon_v3),
- 	KUNIT_CASE(dm_test_update_freesync_state_pcon_default),
- 	KUNIT_CASE(dm_test_update_freesync_state_dp_v2_saturates),
-+	KUNIT_CASE(dm_test_update_freesync_state_dp_v3_above_255),
-+	KUNIT_CASE(dm_test_update_freesync_state_dp_v3_mode_240),
-+	KUNIT_CASE(dm_test_update_freesync_state_dp_v3_at_255),
-+	KUNIT_CASE(dm_test_update_freesync_state_hdmi_v3_above_255),
- 	/* amdgpu_dm_update_stream_irq_parameters */
- 	KUNIT_CASE(dm_test_update_stream_irq_parameters_no_stream),
- 	KUNIT_CASE(dm_test_update_stream_irq_parameters_invalid_timing),
+ 		max_rate = rpi_firmware_clk_get_max_rate(firmware,
+ 							 RPI_FIRMWARE_CORE_CLK_ID);
+ 		rpi_firmware_put(firmware);
 
