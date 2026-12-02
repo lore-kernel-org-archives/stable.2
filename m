@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221168;
-	b=WOUKS4skdzX9xHph89hlW/uOeLXfKkZWk+p77OHm7C5ejcds1wDTLnUnne/J843ILZZa
-	 r7qU5F3afPczwy7CNutL5QBbuk+AMxFeCwSI0guk++WcZpxyxDP82kfqS6YRNfEFo3EsC
-	 tjPBON7N+IKqTCdSoHGnE/H/c2z/ErPbgZkmvvfS02yj5twdNDwlNRIMGsMbkzOfi2PH7
-	 A68zMqV8N6WU0h119BEHnkk6sn8qUlzl544CeVA1Ln92p7AfLNXeWApBLfOxGYP52J5KN
-	 vPMNiS4AWZNx23Co/6CgmwF2PN3D4QOTvynS4yr0LOaOWgRfw5f1CKL9kQACAtjASow==
+	t=1796221171;
+	b=szIk3qW2nuLQFa3vMyIZ3nCM1tXpTnQcExgyHSXx4mf5bU/NjUJIXEqMuUFgaJ1cUo4X
+	 LkCXVEntvvJx4wK7B9fE2be0bZ5mU3U3nLv8/UNHpbnUHq51KnlEf+yN75IMJu23VgjM2
+	 1yjv6w45/ZjspRtGm9NhdODeCVLwwf2lftHn06F7fJQA5+hbJzJvQzZhYTmUA53jVMSMI
+	 /D3HpHu9kCzzFY/4c7SpCe+y21c9LbnsZhE56nwh9QI+ugxkt20CsAWe4zXpdSozOuPCc
+	 fwY/hTtjBgkqsNLZV7GDIDaBH2MV5nQH8F00fp69355K0t5jla+c5UkMLuPc3bA4r2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221171;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=MURwAp3mheMU2Bi3UF+8gTWSLR/8fuoP1O57uozXBsA=;
-	b=ZC8ibTrDaq4oobJqfr4Y1NctIZDYXywfeP0VdSuj6vN87zCv9w6MZSULJRm6tUlYnCzr
-	 dJxiBX6Ss7DrS3w2lcOTQfznkESQR7gytGmosYWRycj1CNCjJ3FzyGJcH8PxWvL3Ggszo
-	 Sus07gJcScDyXWBmm+EpXVOkf3lP3LHDIOqrBm8PJBkOMdbBHWZbV1DTgtfFfSneVF75H
-	 t29GmUFrxKKfG1xiNjJUImMbmEyy8A5YhaTxeiF/+93iRfgm9PmeHpzAn6CbqSoq3jzna
-	 nQdCjKXBY9CrA+WfsUek3zROqP+4YlFyuIXUvdr8suYubiCyJGpxao3KNsb5jefRAbg==
+	bh=Le4sQqCSvc2QaTeOCy/jIYpo5y7ixNfJGE9vtHKjodg=;
+	b=e5FuyyUWEC+utokxQXx4J+OCH0oIUQiBOpGTFAk+OMvrv7KT0A9HE8b2o1wtgW+GXuRL
+	 SMMu0fU2zy2XjCyC01tY24AZJIaE/XiK1EwqUyvVSiKfj69st6Jss7FRJnA/4yKi6+Wh+
+	 /CZxoO7uoBPvj6agSrpqk1X4qg2hCCR7o8Dng463zhtZfJ+xdik9UJxgFdeCwebJ0xpfQ
+	 YXbvVeY/8Pcq2ihCJSZx4Xrw/0ubi1syf/jhZ8NJucFwFEdPVFfRKWvFRoFU7R4wEPQ/7
+	 IpS9WhDJOhysrqFxmppsly6l5v5x50UvMijg6sgTUgzOkglKmvp0VvCwa+oAg+bj7Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="gfea/kuF";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D0+hvcG1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98EF8606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFAC606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:19:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gfea/kuF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8E481F000C1;
-	Wed,  2 Dec 2026 14:19:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D0+hvcG1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 973741F00896;
+	Wed,  2 Dec 2026 14:19:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221168;
-	bh=MURwAp3mheMU2Bi3UF+8gTWSLR/8fuoP1O57uozXBsA=;
+	s=korg; t=1796221171;
+	bh=Le4sQqCSvc2QaTeOCy/jIYpo5y7ixNfJGE9vtHKjodg=;
 	h=Subject:To:Cc:From:Date;
-	b=gfea/kuF2SM0U76RpNfCmdseVqfDxOlu5Wmem2m3QIpRixP14H6JBHxCJQrB3ChLk
-	 gzafL8D5Xq6lwL0QiXgerw8QsfgUaYfC/ywqmpf3P9Ni6RamWT2ypBU9lSl89cXwyO
-	 AX07t8q++uDURw1nsjkN+rbS9gQKrHPeUqe1siSA=
-Subject: FAILED: patch "[PATCH] landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER" failed to apply to 7.3-stable tree
+	b=D0+hvcG1EE8pLdg8/xAUOYadNi3ephHtAT7AzsUGjOkScKJcmnhSN3xZU5DzdT/Hn
+	 SekfthokX2JJ0h2g1c8LqkclYOFFPynDLL0l42zJ2De+hROOl7wPiTNJDHNzjFc32e
+	 9MtB2wNPQy8kFgxtU8fx+4swg3hilVi6NYEPy9Bs=
+Subject: FAILED: patch "[PATCH] landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER" failed to apply to 6.18-stable tree
 To: gnoack3000@gmail.com,me@dw1.io,mic@digikod.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:12:46 +0100
-Message-ID: <2026120246-game-askew-4ecc@gregkh>
+Date: Wed, 02 Dec 2026 14:12:47 +0100
+Message-ID: <2026120247-washcloth-paprika-566b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 0ad8ea7fa7dc0f0d0e45f7ed4933d5433dac4291
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120246-game-askew-4ecc@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120247-washcloth-paprika-566b@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
