@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220811;
-	b=k6xuzxnxqBfk1EgiYNCAB245I+XTbqncPVTRCyOj9xgiIoHbQzoDMNmEIh2qbf2hIoE/
-	 yRGQv7ZYuxxDTCTWxOR4ZMaWPg1AQ8CmXi8WAPhkLnKrQCa+/jLfg7/05SH+9Be1Brq4D
-	 36y+DprUe/xHcy/jE2cvB1R+OGLupyGdVojDSzJMASatwkXfJ6L1qekf9bX4LVTtN4BmL
-	 N870XfbqVgQe97zQyblKJhYp8Y62nMu6wrgaG+YfCkbQwu76F1qQKevTjK00uoChO/gAY
-	 b5DO8FkFzxrB5N9NRYaBgVXdzV+bDdvXwa7LCINLVlxTK5YwkLiFtcGIlPIWTLq4c9g==
+	t=1796220816;
+	b=YyB1EFCWn6uXRWsCbgVVuxx3g036PMgrWX9nbpNhUNTYSmvvv9vZ+TLAudJEzqJXy279
+	 CAf1I0XhEkRYWWDI1lJsPJ5TEgfOZvh44XvgP9q/hcEqO1R5x8cB677Xp5XUbUV3kgOKF
+	 JRZpr+D9nlEBpQbgfNvsDR6y3z9d170LmcoK6VDUUc3E/8IS3TmWWBPOonGL8NtMQWg6z
+	 HIkYA9HetgKp9ufYWGJ1NWxibOerWSK6E96HU0dovqtHS/PGpyPZWzRdljr+YR1Xfqfyv
+	 hc1AxQjIDuOWAwOwcnufdCljMnBHupE3IB9A6Be9qO9XZJ8kzto1loHPBBLNEh1CeUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220816;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WJru3ZJYaJUKrzb3GYT/d0+c5lnXsxGLokbIrm4jC6g=;
-	b=tvcCTbeB45cHeZvuKVl5WC1nLSyvru1q297LVrYbLDM7TorbY8VavRfqrdg1IQZaB7aE
-	 tFYH9ow8AO8/BTGRyvmnOxC1QS+GOSiHvd6k4mDQjisQqEFANrMYvqGu/08cHd0XVXE/D
-	 Djm3ggL5E1EAFeIA18Cc/QnkHOiiIG6xhZIIo3XeKYjg3ZGEuBWGaVVdQtKKwTh1CIG8e
-	 JscmWq6RXXxbvfcPcqVIcjiRuj45waXICHEWAdx5z8MUdBs4ib8Gu5rX1EEJzEF+C1OgN
-	 57vSXNwLsAl+uqHOn3s166wCWFruACMIGdq7inR3V38PwDgiaBWrdNoR16CgU/aQaAg==
+	bh=QBFK4/0Zvpzw/4Rj0uf5qFu5B3nkT4AqLnEJ9sBZUfc=;
+	b=GyLnW4nmfDCq95UUpyFmMAXucvhfAr6qZVMB6aV4G9wsqWRVIh7Juduxp5eSg5x9ffEK
+	 P3JtxD1pLFrR6PrMm70Vi8pbQVc8NhBaHY4q5RScuUX96qczl0Cys6BOp7OfTMUNxkt5R
+	 vk4F0Of40c6bcuaWGLvRFR1lSfMMcaVGgwuElO5/0GTGtCnW/0+ry7/T9LD3IuovzAECS
+	 VomOtQyJVybUDnXkoEAzt0JE6nOKlk1Coz2Y2q6VKya6iXy3ENGHuS+UziYFUSYvj7ee1
+	 SodOaHNX7MyO/FDzPIQ67nJrgeUxgsgP6zAl179b35B4xX8sW/6KbyTupVLeCS5m/5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ujk4n8dq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=myax3lbM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6010606A332
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:13:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51143606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:13:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ujk4n8dq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7C151F00919;
-	Wed,  2 Dec 2026 14:13:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=myax3lbM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC6531F0089A;
+	Wed,  2 Dec 2026 14:13:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220811;
-	bh=WJru3ZJYaJUKrzb3GYT/d0+c5lnXsxGLokbIrm4jC6g=;
+	s=korg; t=1796220815;
+	bh=QBFK4/0Zvpzw/4Rj0uf5qFu5B3nkT4AqLnEJ9sBZUfc=;
 	h=Subject:To:Cc:From:Date;
-	b=Ujk4n8dqZm2oK4jGLHkJzcffIV87rPqrQUgt2wPn4oKcv4UvpovNFWtis81Jqpobu
-	 /WQJu1zPGBrWuFGGwRT787cYkf6UgoJBBDWwcApbwsXnOMLOINqjqwTXsrZfFYyE/e
-	 UhV5Uv7hBCjfNADqk+fckEi7CsyZE+3AIWM1RP/M=
-Subject: FAILED: patch "[PATCH] drm/amd/display: Use FreeSync v3 infopacket for sinks above" failed to apply to 6.12-stable tree
+	b=myax3lbMhIJuDCmVjhCqhkzfmQG6cMuiA918Z9LAfVwffvfEfK08StR5i4RuJdtDZ
+	 qLQXPfQ5Y35+/SfCOayOjf3KV2wE4dVfwiBmQSSjJ1/EWlEEghimFC8g0pmmXCEYJJ
+	 TWcKDe7JfLcuUrIpxvdfoE3NEH/W0XjsBgCSyCnA=
+Subject: FAILED: patch "[PATCH] drm/amd/display: Use FreeSync v3 infopacket for sinks above" failed to apply to 6.6-stable tree
 To: ext-github@cwooper.dev,Wayne.Lin@amd.com,alexander.deucher@amd.com,harry.wentland@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:38:56 +0100
-Message-ID: <2026120256-demanding-extinct-bce8@gregkh>
+Date: Wed, 02 Dec 2026 13:39:09 +0100
+Message-ID: <2026120209-trace-august-7f8b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 6a9d5e2f06cd6f5c6aa0acb223a1c0a9dbadfce6
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120256-demanding-extinct-bce8@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120209-trace-august-7f8b@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
