@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220879;
-	b=obd9XFbPUZVqsy6GZ2pahxZ9uN2OEovX78YK8qi2mUEMVH509CiySfTYx9vMSzZk2An/
-	 c2RfU+FNkV2GP42d/QLlM83xYHCOflcp2Rg1ZLSnZbByen7X0mCDY9lGjTBDRgfhcV3Wg
-	 Z1n6DzMPGcx/vVCOr8N2P3RxhbFLCkQCMS6sMonMYTzPF7QE0hW+A8XIVSyaRgs33Z9+C
-	 E/xZeT55dsKBn6JfEWom1WRAAy1JDBba0Ozal/FSe8+Uai5HCa55BH9FksiByjEyJ/tGI
-	 oj3gTEMTJTGfLYwWj1SnDmvwcszcuCobS8U+y+dlo1ae0jb66SM6+Fc37ZGEyP6obIg==
+	t=1796220882;
+	b=bE4Cbqrzfq3wnDHupLx9Hi6mWhrAaaNDTJltdZvRtu/44vONyWlyRMb58RVhVETh5q8l
+	 B9A7J8gm8jG37wyIo+UCPVXwtzGqECv2L82josOfEp5r8ReAPtS9pIKSHvgJldejAGQUq
+	 3i1JG/PprnnTIaU8a1bU1JaymVG/jwoveNj+cZhV3YiZfCmHbFUTT6jntqHIgT/iKfLkQ
+	 pI9VPsyrgVPjrJUmkh4id+q5UMYKWu9kClYL6kqS5Hu21CK9TX/MmFzWs0LLREQ0t14gd
+	 thvAv/UoGMZYybdZ5WIYHcJ1FNNfXSmHh5AYJ4ToqswMI5YuUHj4WbrwxdLNTI9n/XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220882;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BScNdHh7i1bbVqmmFmoQp8t6wpQj4zGC5d999N1/EfA=;
-	b=PTCvQs6ZnXXcp+Ny7tQpeExa1BRJnevd3fduIIcwF5dwrSLHU7qwBE8R9mLV4ZO1Z3NL
-	 oaSyDchpfyUyhEEAFp+l8iaFj/SZLYWgsBXN8qeC8HnykBt+t/cleaX9frHzI/y2JduOp
-	 ZayyKqkYSvjVAuXs/DLgw6DgBTnoUchAqoJ7d1TFVbgaEUjAIYvogthWh4VNfUmiH+cfq
-	 tJxrMZBXmXc5MBBWFtHmMmZ08+rqxhveNbti3/rn8ThZ7m+pX52KpZBvrCJSRv4FqZhbB
-	 gsrTIvzn6z2GTrsnZ4KfWBb+UUXpJ6bwi3Xvf/n/QHNW/peJABdudfj+qyFfxs53Xtw==
+	bh=uurjttnh5+JD53v7lThZHasnkra6QDaAzAh1SzcBaXY=;
+	b=ZrLxm8lMT2HRGHHFCiPHkDYUDInK0WJbeRvoK4yaH/4Ztw7qMhS0Cg/PSZT3rcwUFzia
+	 lEaeKRVs+OW1iNH4OMkUxYkilOlNFk8bJFiAsQE2dUpV2YX0V8u/JA48dSvhOZVyvQUeB
+	 90lPR6H3l1m5LOROKFTI2309FWEwrg+ZnzDtJH/GjCOtsWAqwPmNWVMqYqnqhr85mFGGy
+	 OJisTybUpkawacChtan9xF8cGjztxcw8g2F9eW1sOPPrnGBxOfBtHIGHMxMhG7ZYA2WOP
+	 A56gZmMkx5/okSFM8oKvLcrQ3nu3RFOzgvupw7kn1bScvehu/VyClUiE+u8In//eGiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="odJ2/6nI";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=baolIfpk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E54B1606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55035606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=odJ2/6nI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A8901F00896;
-	Wed,  2 Dec 2026 14:14:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=baolIfpk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 503A11F000C1;
+	Wed,  2 Dec 2026 14:14:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220878;
-	bh=BScNdHh7i1bbVqmmFmoQp8t6wpQj4zGC5d999N1/EfA=;
+	s=korg; t=1796220882;
+	bh=uurjttnh5+JD53v7lThZHasnkra6QDaAzAh1SzcBaXY=;
 	h=Subject:To:Cc:From:Date;
-	b=odJ2/6nIEQbqon7y5yKAWDKnyaitXrel6FjUOixopq+vv9rxfpkT2xbLJHgJkRN1R
-	 6KUbHC1nE1VE/h3BkXrv6lG0yiBmvR+et3zg9vmctaoUMb7DFqp0BqMOszkgWYM8Z5
-	 OuR3GjwztYYgzToBj0RLLK7UukXvl7Ci30k65oJY=
-Subject: FAILED: patch "[PATCH] drm/vc4: Rebuild the V3D interrupt mask on every power" failed to apply to 6.1-stable tree
-To: mcanal@igalia.com,itoral@igalia.com
+	b=baolIfpk24qp02P7zsuQzhi2VGnlE21CjuVoc43WVBbfTd6Luwibl6LaJgdd1duLY
+	 V1BuYGmwt4WZCGR8AMaEMDMOUk0XuFqaU7BZmtALqxt/lC96A0XzOy2Lyi1xn/Gb4J
+	 N3x68TiuptSTA+kELl+dZ1l/tfj4PCVetcwkz+Do=
+Subject: FAILED: patch "[PATCH] drm/vmwgfx: bound MKSSTAT lengths before rounding to pages" failed to apply to 6.1-stable tree
+To: zack.rusin@broadcom.com,maaz.mombasawala@broadcom.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:49:38 +0100
-Message-ID: <2026120238-monotone-dwelling-f29b@gregkh>
+Date: Wed, 02 Dec 2026 13:50:36 +0100
+Message-ID: <2026120236-drool-cupbearer-6389@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,7 +51,7 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 83dd19480c105c8bf96c93fb18b2ea554b44445d
+git cherry-pick -x 9725b0454e65f15ae76788f2004a7ba8b493362a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120238-monotone-dwelling-f29b@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120236-drool-cupbearer-6389@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,121 +79,70 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 83dd19480c105c8bf96c93fb18b2ea554b44445d Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-Date: Wed, 11 Nov 2026 12:05:20 -0300
-Subject: [PATCH] drm/vc4: Rebuild the V3D interrupt mask on every power
- transition
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From 9725b0454e65f15ae76788f2004a7ba8b493362a Mon Sep 17 00:00:00 2001
+From: Zack Rusin <zack.rusin@broadcom.com>
+Date: Thu, 29 Oct 2026 10:45:07 -0400
+Subject: [PATCH] drm/vmwgfx: bound MKSSTAT lengths before rounding to pages
 
-The out-of-memory interrupt is armed once, by bin_bo_alloc(), when the
-binner BO is allocated. vc4_irq_disable() masks it on the way down,
-vc4_irq_enable() brings back only the render bits, and bin_bo_alloc() does
-not run again for a binner BO that is still referenced. An overflow after
-an autosuspend therefore raises nothing and the binner stalls, until the
-hangcheck resets the GPU and arms the interrupt again.
+vmw_mksstat_add_ioctl rounds the user-supplied 64bit lengths to page
+counts before comparing them with the descriptors page arrays. PFN_UP
+can wrap for lengths near U64_MAX. On 32bit kernels, storing a large page
+count in size_t can also truncate it to a value that passes the checks.
 
-Therefore, derive the out-of-memory bit in vc4_irq_enable() from whether a
-binner BO exists, which is the condition bin_bo_alloc() was standing in
-for.
+A render-node client can therefore register a descriptor with lengths
+that exceed its pinned page arrays, including nonzero lengths with no
+backing pages.
 
-While here, clear the complement of the wanted mask while enabling.
-V3D_INTENA and V3D_INTDIS are set/clear registers and the driver only ever
-set bits, so a source left enabled will stay enabled and can reach
-vc4_irq(), which returns IRQ_NONE for anything outside the three bits it
-handles.
+Compare each byte length with its page array's capacity before rounding
+or narrowing it. Compute those capacities in 64 bits and calculate the
+page counts only after all three lengths have passed validation.
 
+Sashiko reported this while reviewing the i386 hypercall changes.
+
+Fixes: 7a7a933edd6c ("drm/vmwgfx: Introduce VMware mks-guest-stats")
 Cc: stable@vger.kernel.org
-Fixes: 35c8b4b2c0fe ("drm/vc4: Allocate binner bo when starting to use the V3D")
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261111-vc4-irq-cleanup-v2-2-aa757bb742f2@igalia.com
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
+Closes: https://sashiko.dev/#/patchset/4ab10678a8f50053934b62b56af81f881c1d3798.1788414669.git.zack.rusin%40broadcom.com
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Link: https://patch.msgid.link/20261029215738.3010276-2-zack.rusin@broadcom.com
 
-diff --git a/drivers/gpu/drm/vc4/vc4_irq.c b/drivers/gpu/drm/vc4/vc4_irq.c
-index c00a3e7c1358..d7aa698526dc 100644
---- a/drivers/gpu/drm/vc4/vc4_irq.c
-+++ b/drivers/gpu/drm/vc4/vc4_irq.c
-@@ -53,10 +53,6 @@
- #include "vc4_regs.h"
- #include "vc4_trace.h"
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
+index 49e04a50c6ed..58da332486bd 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_msg.c
+@@ -939,9 +939,12 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
  
--#define V3D_DRIVER_IRQS (V3D_INT_OUTOMEM | \
--			 V3D_INT_FLDONE | \
--			 V3D_INT_FRDONE)
--
- static void
- vc4_overflow_mem_work(struct work_struct *work)
- {
-@@ -249,6 +245,7 @@ void
- vc4_irq_enable(struct drm_device *dev)
- {
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
-+	u32 mask = V3D_INT_FLDONE | V3D_INT_FRDONE;
+ 	struct vmw_private *const dev_priv = vmw_priv(dev);
  
- 	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
-@@ -256,10 +253,18 @@ vc4_irq_enable(struct drm_device *dev)
- 	if (!vc4->v3d)
- 		return;
+-	const size_t num_pages_stat = PFN_UP(arg->stat_len);
+-	const size_t num_pages_info = PFN_UP(arg->info_len);
+-	const size_t num_pages_strs = PFN_UP(arg->strs_len);
++	const u64 max_stat_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_STAT_PPNS * PAGE_SIZE;
++	const u64 max_info_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_INFO_PPNS * PAGE_SIZE;
++	const u64 max_strs_len = (u64)MKS_GUEST_STAT_INSTANCE_MAX_STRS_PPNS * PAGE_SIZE;
++	size_t num_pages_stat;
++	size_t num_pages_info;
++	size_t num_pages_strs;
+ 	long desc_len;
+ 	long nr_pinned_stat;
+ 	long nr_pinned_info;
+@@ -965,11 +968,15 @@ int vmw_mksstat_add_ioctl(struct drm_device *dev, void *data,
+ 	if (!arg->description)
+ 		return -EINVAL;
  
--	/* Enable the render done interrupts. The out-of-memory interrupt is
--	 * enabled as soon as we have a binner BO allocated.
-+	/* Arming the OOM interrupt before there is a binner BO would raise an
-+	 * interrupt nothing can clear.
- 	 */
--	V3D_WRITE(V3D_INTENA, V3D_INT_FLDONE | V3D_INT_FRDONE);
-+	if (vc4->bin_bo)
-+		mask |= V3D_INT_OUTOMEM;
+-	if (num_pages_stat > ARRAY_SIZE(pdesc->statPPNs) ||
+-		num_pages_info > ARRAY_SIZE(pdesc->infoPPNs) ||
+-		num_pages_strs > ARRAY_SIZE(pdesc->strsPPNs))
++	if (arg->stat_len > max_stat_len ||
++	    arg->info_len > max_info_len ||
++	    arg->strs_len > max_strs_len)
+ 		return -EINVAL;
+ 
++	num_pages_stat = PFN_UP(arg->stat_len);
++	num_pages_info = PFN_UP(arg->info_len);
++	num_pages_strs = PFN_UP(arg->strs_len);
 +
-+	/* Clear any pending interrupts someone might have left around for us. */
-+	V3D_WRITE(V3D_INTCTL, mask);
-+
-+	/* Enable our set of interrupts, masking out any others. */
-+	V3D_WRITE(V3D_INTDIS, ~mask);
-+	V3D_WRITE(V3D_INTENA, mask);
- }
- 
- void
-@@ -274,14 +279,14 @@ vc4_irq_disable(struct drm_device *dev)
- 		return;
- 
- 	/* Disable sending interrupts for our driver's IRQs. */
--	V3D_WRITE(V3D_INTDIS, V3D_DRIVER_IRQS);
--
--	/* Clear any pending interrupts we might have left. */
--	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
-+	V3D_WRITE(V3D_INTDIS, ~0);
- 
- 	/* Finish any interrupt handler still in flight. */
- 	disable_irq(vc4->irq);
- 
-+	/* Clear any pending interrupts we might have left. */
-+	V3D_WRITE(V3D_INTCTL, ~0);
-+
- 	cancel_work_sync(&vc4->overflow_mem_work);
- }
- 
-@@ -324,15 +329,12 @@ void vc4_irq_reset(struct drm_device *dev)
- 	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
- 		return;
- 
--	/* Acknowledge any stale IRQs. */
--	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
--
--	/*
--	 * Turn all our interrupts on. Binner out of memory is the only
--	 * one we expect to trigger at this point, since the reset cleared
--	 * the overflow memory address and none has been supplied yet.
-+	/* bin_bo_alloc() may arm OUTOMEM between the bin_bo check and the
-+	 * INTDIS write in vc4_irq_enable(), which would then mask it again.
- 	 */
--	V3D_WRITE(V3D_INTENA, V3D_DRIVER_IRQS);
-+	scoped_guard(mutex, &vc4->bin_bo_lock) {
-+		vc4_irq_enable(dev);
-+	}
- 
- 	spin_lock_irqsave(&vc4->job_lock, irqflags);
- 	vc4_cancel_bin_job(dev);
+ 	/* Find an available slot in the mksGuestStats user array and reserve it */
+ 	for (slot = 0; slot < ARRAY_SIZE(dev_priv->mksstat_user_pids); ++slot)
+ 		if (!atomic_cmpxchg(&dev_priv->mksstat_user_pids[slot], 0, MKSSTAT_PID_RESERVED))
 
