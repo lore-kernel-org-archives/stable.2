@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221513;
-	b=VKFCbSqOg3Rj5uGLKTqC0x+FOZkymdlb7u161XYMdSBGgwPydz1ps1fJfkjPzwK0yRtI
-	 s7wcwGMun8aIgOWBekfHLQSHg5pDryUPjVUoyfJ3gFI7e8Pu4hC6Yxnbo28nEqMfCe/PE
-	 Zy3D9exLUCZgHIlxpBLB47I03Gwsc3aUmd1PVji6NPm9nNNpInAOoBFdGs+StOCAqYMhJ
-	 w0HGuoeDvqujXa2VKIxX8rTjswRCn5XyjNbcv+Q8+kqD3GapRYxrZLp2rMCLPZUdS6x92
-	 UPSYsMvfnlwLJnXLpL1TOA26/XGj+bmYMRbSg9aFx4orJ5eWJJFAfK9O+fIs06cii8Q==
+	t=1796221516;
+	b=ek43QjO71yXXvSRmoB9RXRfeVW7Mn+jS+fvjJgjRuqQHWhV9hI8r20LCgtdMTzfatq0F
+	 dSpPue0ik9dhc+iyUvs9/qDvXCfM+axvfWoprIL2DprncLz0Ob2u+cfAD58uwaaVQfKKu
+	 yA2ufm6JtzAy2q2nLPH1AI/3a2aJU0KNGvPUNHuRN7mO18CVpI7wa3gFiM1oT8Yk6a+fN
+	 pOOHpHImnYVOLDxN1732YvZivuMC2yE6K23NKtBpRQaw6Mr+d9u8+YlvjS84OCNnOxSYU
+	 G7boY/CBBcRCEsxu7hFoo9UdAS+7rxJnFzJlY2YJF56wfSv3pJy2uUSf6K4bSGBDmAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221516;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=M1o3LFwiWiVASmeG0lgNiPCzl+2A4g3ytrax5+YjUT0=;
-	b=rTG28xwHGAD0lIkrAcz6U8OdPym9q96UXIjAbfZjfo2qxvJB5StUEkSWE99syKpSBO7/
-	 lEdqQrfgjQ/iuu54kH4S7f2zQi7Pk/OF+G4Ipu+ie1nP9JAi+Bo8iOOBHLgXmYNqnIMbe
-	 AFylmO+/kmAdrTxM8IGdML2Oy6sYagqnOWU85OY2RNCB1JhplGt6ojzdwkmGDDAITxQAt
-	 0vWC/7JDsEMch5Jbwzu0/qr4CZ/1Y3fzOZfGTSLsSQtPjbd9+8IUXphsofEvirzSDOm2w
-	 8GwLn8fsNxR2dcvRsSSnTU1YzOkqSNDiek+fMYo6I1MzWrmz5BaqqSIC80nK8s5t9Wg==
+	bh=6VVcCT94P7pxfR9z//Lb6CzQa+Bvst+MttwkuiMj4bY=;
+	b=XBR5YOb/+cFL29338COupCLCevUpHTOMso/yJuSkFs/C5f/S95n5vLMUFUPpuCWZBnhr
+	 GF4dQSu1RQKvWssF8t3D8+YUgQwNfMFN7OYrWdJj38mQ7kP6ZagNbQ9GupnXkAn3B5KI4
+	 kym2msIuw39kZFpE0FgbTCuoDpZg1dWxUwrGQG4XVVxqZXEz88uLlUZd2UmEYz1M5ZU78
+	 QRqO1scGwUR6fzPXamcGCORG208iAtl+dr3hKZ97IvtS6ZlVYuyawZeLqUaAD6qnaSXdz
+	 rb7UbJcR2FgI+fvjJ8uok182u4/9SypXaaEzFgR3e5+pVVID3f9wgZ4St5OIR81QMXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PmzCtk5A;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1mxyrq5I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 267FC606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8AA606A31A
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:25:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PmzCtk5A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF3B01F00897;
-	Wed,  2 Dec 2026 14:25:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1mxyrq5I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D8271F00893;
+	Wed,  2 Dec 2026 14:25:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221512;
-	bh=M1o3LFwiWiVASmeG0lgNiPCzl+2A4g3ytrax5+YjUT0=;
+	s=korg; t=1796221516;
+	bh=6VVcCT94P7pxfR9z//Lb6CzQa+Bvst+MttwkuiMj4bY=;
 	h=Subject:To:Cc:From:Date;
-	b=PmzCtk5AyWTSCEt9URfvBJf3H8MlzRhEUfaSdVDgl4fTg4s82yzDlwboy2GSv4xg7
-	 OzIbMFzgcnPwxmyb3NPjd/66uFPTPPKjStahjkESRYgmlCI4yl/ZHOeAbp2ROHwGuG
-	 oSay502leRszW5+LP53SQMdsYL0ESwTOm7cLH+wY=
-Subject: FAILED: patch "[PATCH] nvmet-auth: store the DH-CHAP key offset instead of" failed to apply to 6.1-stable tree
+	b=1mxyrq5IMz1A31GR7Wz9pQIpuStdhuvrKpa+uVCDGSJvdR/jbd1Q5PiWoHr3kii5/
+	 RgCqJNhmOf000VDYFyhLfFiNbHyuGYno/g/DK1AiqBMDfOdRwN+FIwQKfzluHNYeyR
+	 QnQttsK9Qc6HX16fkN0LqMFQpbkXCjbjdrW/aSJQ=
+Subject: FAILED: patch "[PATCH] nvmet-auth: store the DH-CHAP key offset instead of" failed to apply to 6.6-stable tree
 To: shao.mingyin@zte.com.cn,hch@lst.de,kbusch@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 02 Dec 2026 14:53:24 +0100
-Message-ID: <2026120224-saddling-reboot-6034@gregkh>
+Message-ID: <2026120223-dating-dinner-6f7b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 62dae895f986f7459fea1deebd89a0bce76a886f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120224-saddling-reboot-6034@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120223-dating-dinner-6f7b@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
