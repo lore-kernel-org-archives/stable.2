@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224503;
-	b=yq4EsmWrGr06kB5ew7noUEy8IMmlsdjPxMTCLPkuzYWpVSKGClkch+tjXsJ/FvPum6C9
-	 IAXSkaSNS8b4niZ8Tkk9lZOG7WCQPn1V9RMjIIbROV+P0wuUwMAHygBmmftwK7djdkfI2
-	 sesjhyVsDjafhZGqOiCFMgV+dSychJGPP8eHcxGJ1ZpMP6maKCiY/QArWwf6KI9g32QCs
-	 ec+OzVHSjXKRafYeZdda8N+gBKCafdPu4GAIDo/pJzu4vkvHmIDngTYYOSe4Ws7qp2Mlf
-	 Z6VAxPhd0GRxJEQP6ukFy+IqqVUg4WEkxyo69yNZhRFE36X/V1eYPrrLLCJtzZo+fnA==
+	t=1796224510;
+	b=MkgT4rEKcSGcFrxIAnb41jrRJYBCpOyu4OFtXmMD7QFHGMY/A31JN19ddExNQcrjM2W5
+	 Pek4vQHeYGesqUhBm/fBJZKJ4vQ4Ah+epWMHJu+pdvocVHs6lOOrjlaEAOdAKRV+f7Kt6
+	 oj9/wwNr1A3x/z8xXJYdJagyICFP/gPzUr+vhL0ouvFCKRoC5c59Ru+qMMQnARc4iOr8b
+	 l6tHLfw1fsjFZRI2qxd4QGRZeWEvtRRsfGpIBIoK2USKttnr0488Wco5oEpvsNXVOvTaS
+	 NcevCDerMy3U7BhYGbMc3Qt054ej3saKyZ5kZuUxz34oaMkZDJ7Ag4Vk2HAQm5dM53w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224503;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=byeYkmOqsUOmQzNGQrm897jexEWL9t6oJ2DZonTj6a4=;
-	b=nts6usnk5fnxlDklfLetRTXOQNIssYAQtpfjY3NtNrg0S46+PJU0L4N7yJ50eDNqiOxZ
-	 MFsrMh5lJvJeSxKSDpO15Al2Cxb4L2h9fAilAqhmd3+PkmYSwSNeWi6ZLrTdAlxbdcVk0
-	 a1EYjM+kkvyow77vFYWq59uSjaN7lbrmfnXXruJmwaiWOT31EuzRhAlKKBFl55F7SeT88
-	 Ngwfslb/AlORZ+6kYFHqRfIR3ES3vjbO4qlp/Ps9+dtUR+UZy04ubM6oryGhXjxG6BESd
-	 R3q4UpJCI2xcoQV7uNqu9EuNZhLXd3EMB/Kh5iKhD751rXDX/2i8PtBgb95Y6uSFjTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224510;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=j3fjOSHIPQPFu9LaD/0oldJ7PayH6hOKcEXU11zYlxA=;
+	b=gbveG0S2D3rNax5Sn7iqZRPvjbHK2w4eELdqfxq8B07JGgGwz8WO1S8AaLmDmY3SC7z7
+	 ObFd5PetFEq3K4NtWrupoTWWe16KOSK6vG7Yp0v8Qre5grnQBf2Gxn31eUJ02qGBlKmPi
+	 tYi8L9LbE1yRPk5VjMKhAZqy6uREcpx+sM7yUQGSWdoF2x5Tu5DfLN8lAXl0B6bwAjhmI
+	 lnE2iWklVWDrns/68A8Z8gug77c/Gmkl4U9N7C4MTw4uN2C7xzArxI+Y2mESoe9AKrsRB
+	 4Hv9Grnx0Cogk0g0ksyjYSYlpp7jKfIXus61QVejbHSaZ1i5LPVy10qn7To3rBnhEPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LhwID97x;
-	arc=none smtp.remote-ip=162.62.57.49
-Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJDJnPdW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C24A606A327;
-	Wed,  2 Dec 2026 15:14:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C24A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B36606A323;
+	Wed,  2 Dec 2026 15:15:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LhwID97x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796224495; bh=byeYkmOqsUOmQzNGQrm897jexEWL9t6oJ2DZonTj6a4=;
-	h=From:To:Cc:Subject:Date;
-	b=LhwID97xIKhXdwe9pApEuhw2J8HkYYzgNt/V3EqG5gPt3dh9TzfLwEml8ZllR4/hS
-	 3nmOKWEf2lfar54gSLrH2g/oMB6SF3EKN1R5LugrYn7CTpcBaGbAaMB2xyBt79dedD
-	 xpJwtA4NANt0gU5vpMfgp1LXR9eqHouKLA6Q4fjE=
-Received: from ikun.localdomain ([221.176.157.242])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 3AB3FCCD; Wed, 02 Dec 2026 23:14:43 +0800
-X-QQ-mid: xmsmtpt1796224483tmfb4udkn
-Message-ID: <tencent_9246D288C7818FCDAA2F130315D73AFDEE05@qq.com>
-X-QQ-XMAILINFO: MRMtjO3A6C9XOn9nIv5MPQmy6L9WTjvB/YphB1YhoWmmmK7jOzCujowoU+C1vM
-	 47y2wOfILGQv6ZP0mNabJIOcrAHPDR+JlopfIossVlMLqtnyzixq2UJ1EuZ6Jv6o/WyL5Wz8sKR9
-	 2ryEwtHkHjILdcFPCJuncBZ27eUywv5QyUqnzLm2jFs3cj2+K0QxKIyLFIiNgVbZmcS0zHQO7VtD
-	 qQa8SJOwnXTfKq4jsGV6d7ilzsupwlTfZsxQs5P+xcYoG2lYGHzumpAOjUBz9djBq2MhFg1sjm4j
-	 tRqcOOgEmJJWuJ/0tOg++hqEs9PnFjm0AyW1VUtPfBTyQrM00oogKLhUUXGJGs4J2LKxv1lQe+eY
-	 vFHCIRfu8lEg6yK6bZjWRLLt3U1mrRTVEPbaiBahPMo7HW0FzgMQYUkbzPZ4foUUGQqpYUW1IUur
-	 NJ6RzNNu58EjBKCbmFzpMeLv/qr7oLyy8yVJ4U9ISLnVsTrr3V/HhXn5hooBQuWcW92UqsbCf2Np
-	 ucONhOHij6DsU8MUQsMp/TnTwzk/VdF3uxHyg4C37UbiBLvpkSwuhzFNo9i9IALBWCZJ6qfBsZmE
-	 DbWKQr2oQvATWO2sQ+cIP3uVmntes9uF6GZapkicoCB96GvjktNyWLFZ1BYcvoTeQG9AkjB6ONlA
-	 Zn+H2SPre3rY6X8zJOJqF7VieUzm4lHnyiVsMLCc2ZtVGhJPtJuwGWEd0oG6GW03uh+Uwe4nOXXv
-	 x4HEtpIPZ2zyIPZRMh1Z1GpuI8k3MH6IUfotiJs4v3dhTtlIsz2szchlLFOAZz8mEsfhDIhly7XI
-	 Wzj4BBACFLzSi4acDKJPVMp6PrAVeG5TXWUPZve3SYaoAcVH0Bwg05w5X4Qm1wSk0WhSVhI4ibe/
-	 /8fv8XVhbZN2z/pQKnc26NPCYePkJTJs9DvTyJe8zg2eUnhbNGFLcUEoj1b9lhfZNPG6VSHsF6lm
-	 qAsvht1gAtNEKcCVgaYwLXDwED7mRT1kF6jv6vq/Rg6gnvQ6D/+IMy27q4jdt1jruHGW70gOgojN
-	 hy126yOagccHBilA2FNKEBNHdEcPs=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Alan <3164729207@qq.com>
-To: tytso@mit.edu
-Cc: adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	jack@suse.cz,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	linux-ext4@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ext4: restore the old mode if the ACL update fails
-Date: Wed,  2 Dec 2026 23:14:40 +0800
-X-OQ-MSGID: <20261202151441.148824-1-3164729207@qq.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJDJnPdW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0D5F1F0089A;
+	Wed,  2 Dec 2026 15:15:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796224509;
+	bh=j3fjOSHIPQPFu9LaD/0oldJ7PayH6hOKcEXU11zYlxA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DJDJnPdWU5B35pMmzgxJZhWcF4pLUoeiAbRLWzh9PN10+2ZPm3kRkPBWQ2BarXDKX
+	 KR6Vk3+ZMUQuvTF7gOOYJObNazWyc21Ul+AaTfn3P6GHvHVK6IRGXDuu5Rb2qEbdwi
+	 F0MKJTSKkGIsO8chGgyb8piAm+x61iIKrPeGhKKZTXO/W/0va+qd4YO7MF00qdfnEz
+	 xP08GwOLrEKWQJFyBhnZEBd/+iGrCd4oA/0PlufeJZoP08O/JJo4d1Rw8GgfHYJlcX
+	 L8P0WENuXZf/yoaB3hr+XrjoRMf0hOAWVrGq8uCoeOnD07I0nvLtznns8EoGHHPJQO
+	 SyxViahli111Q==
+Date: Wed, 2 Dec 2026 16:15:06 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Thomas Richard <thomas.richard@bootlin.com>
+Cc: Lee Jones <lee@kernel.org>, 
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Werner Gartner <Werner.Gartner@congatec.com>, 
+	mfd@lists.linux.dev, linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
+	Markus Haberlander <markus.haberlander@rosenberger.com>
+Subject: Re: [PATCH v8 00/11] Congatec Board Controller: Add storage devices
+ support
+Message-ID: <axA1iEruty8uQSYr@zenone.zhora.eu>
+References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
+ <axApzd_cVguO1VWn@zenone.zhora.eu>
+ <a153e246-df84-43bf-b079-b9b28df77636@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,66 +62,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a153e246-df84-43bf-b079-b9b28df77636@bootlin.com>
 
-ext4_setattr() applies setattr_copy() and mark_inode_dirty() before
-posix_acl_chmod().  When chmod() only changes the mode, the new mode is
-already dirty when the ACL update fails (for example with ENOSPC).  The
-syscall returns an error, but the inode mode is persisted while the access
-ACL still describes the old mode, violating the ACL/mode invariant.
+On Wed, Dec 02, 2026 at 03:29:42PM +0100, Thomas Richard wrote:
+> On 12/2/26 3:25 PM, Andi Shyti wrote:
+> > Hi Thomas,
+> > 
+> >> Lee Jones (1):
+> >>       i2c: cgbc: Propagate hardware errors when polling read status
+> >>
+> >> Markus Haberlander (1):
+> >>       i2c: cgbc: Fetch the status of a write transfer
+> >>
+> >> Thomas Richard (congatec GmbH) (9):
+> >>       mfd: cgbc: Fix use of negative error code as valid session handle
+> >>       i2c: cgbc: Use real I2C bus names
+> >>       mfd: cgbc: Add I2C platform data
+> >>       i2c: cgbc: Use plateform data to get bus ID and adapter name
+> >>       mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
+> >>       i2c: cgbc: Add support for fixed frequency buses
+> >>       mfd: cgbc: Add virtual I2C bus support
+> >>       mfd: cgbc: Add virtual storage devices on the virtual I2C bus
+> >>       i2c: cgbc: Register known I2C devices on the bus
+> > 
+> > How are we going to merge this series?
+> > 
+> > While we agree, can I take patch 2 and 11 through fixes? They
+> > look to me independent from the rest.
+> 11 is independent. But patch 5 depends on 2.
+> The read_poll_timeout which is modified in patch 2 is also modified in
+> patch 5.
 
-Save the old mode and restore it (and mark the inode dirty again) when
-posix_acl_chmod() fails, so a failed chmod() leaves both the mode and the
-ACL at their old values.
+If I take patch 2 now it would be merged in -rc6, so that you, or
+whoever will take the patch, will just need to rebase on top of
+mainline.
 
-Tested on Linux 6.12.1 and 7.4-rc3 with two files sharing an access ACL on
-a full filesystem.  chmod(A, 0700) returns ENOSPC.  Before the change A's
-mode was 0700 while the ACL mask remained r-x; after the change A's mode
-remains 0650 with the same ACL.  The control file B is unchanged and
-e2fsck -fn passes in both cases.
+Let me know what's your preference.
 
-Fixes: 64e178a7118b ("ext2/3/4: use generic posix ACL infrastructure")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alan <3164729207@qq.com>
----
- fs/ext4/inode.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index b4d581aa5ee1ae..9de412540ddef1 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -7029,6 +7029,7 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		 struct iattr *attr)
- {
- 	struct inode *inode = d_inode(dentry);
-+	umode_t old_mode = inode->i_mode;
- 	int error, rc = 0;
- 	int orphan = 0;
- 	const unsigned int ia_valid = attr->ia_valid;
-@@ -7173,8 +7174,19 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	if (orphan && inode->i_nlink)
- 		ext4_orphan_del(NULL, inode);
- 
--	if (!error && (ia_valid & ATTR_MODE))
-+	if (!error && (ia_valid & ATTR_MODE)) {
- 		rc = posix_acl_chmod(idmap, dentry, inode->i_mode);
-+		if (rc) {
-+			/*
-+			 * The mode was already copied into the inode and marked
-+			 * dirty.  If the ACL update failed, chmod() returns an
-+			 * error but the new mode must not remain on disk while
-+			 * the ACL still describes the old mode.
-+			 */
-+			inode->i_mode = old_mode;
-+			mark_inode_dirty(inode);
-+		}
-+	}
- 
- err_out:
- 	if  (error)
-
-base-commit: d135ab453a7400a34930bdda1ef4bdc8acfac80e
--- 
-2.53.0
-
+Andi
