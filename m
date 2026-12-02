@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796174824;
-	b=UVVmi5qk117pOVUOGbbBiqVMQvNX/dtvJ547EO3jJGG2w4NawEjlwJACJ13lrcm+pgbQ
-	 6JSCkG5CSh405Ob6A5C8fYzaQvvcLHC5PnXKto99772AeXkLfJ8J/PJ/M81Ml43F/5QMy
-	 aISpT4o+P568zZqiHUGGPpOBkegzbQz3Z4ugdJ7snFJ37MVLCN99lE4eJfkBeLCr+KdNr
-	 M+2PVFjqKEV2Bb7EPDHUP4/TseEcvcXuU2iNoLG2kZZtlVmIOIsdrSq07sfmzWFF98Vey
-	 ul3p7yRbe7A7WboDJmiJyiumoWgbFjPfHfaz5JDYdqw5p92HbUuEgfjR+L7omX9guRw==
+	t=1796174965;
+	b=n+kU+dEh6QhCi7sT7A7mSKiDjbxwbKafzjqirs0CSCHIovXLVNfGy3VOI3OWWARemOLU
+	 /BoXcR3/6oAf7YwXkKAh00Lt8rVXV5r7NWNxvRVvEFjGPHSQ5EAA9vcAD1Xlyg2d7eTUB
+	 di7WXWd9ErYj/gD46hmlPRC/hhW7Z5brb+wUCdldAYIXMcM/KkGosvHE/BR2f6dtZEkhK
+	 UryJNqpwq8IuKQ1sM/q8j3o+0Bl+tIJSY3+46JCUx+fAKjpNrh9xYW8n8RLb5qbkqkpNa
+	 e0O+iFfs9c0KE/ujKYBMsM8n9fL/lxbMgJrCdyR18gIwhFC7zrhmh9fG2ajLxY96fHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796174824;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qIHuPiU+hF9NSTDPx7Q0P4GZi1Qj7oBj9eild/f1GeE=;
-	b=CjEDJQTTPktg8Est2D+wGJW3g1pO0MG6WKrDX6rw4/Cjip0IogJ2U5e0nTT4X663vG3i
-	 38cj98Be/ROoQMKvtTcD6Qlr2wy5FeIPccTCfmW1Ma7G92ORBpYo0Tx4bpKr2F+E6yCV+
-	 +YJLbUpWUAWv042OIAjDGqYov0ZNcN+cnlsdhuJHwAVQNJd1CO51cBWdhPQb9vde3UVaX
-	 pohAoX8U0vHqUoFuoNBnLcYECjrhwkL2JiKDcNb0GRaUVuWLNhcQ0faLU4BKClV909iaf
-	 9TBt0FPNDMqnQQSNNDrwCWOwJ29xk7T52M2SOUj8LfZVh3Dq5z06CoiTJ54xmUXO90g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174965;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=s0zghSW7Sa6aPIPeTOF1b3U3efZpf5cmcqnOrkYbdqI=;
+	b=M63I6sPKa4O+8B6WpIMqk57TYS80HviIfWLxnVy9LBJNa3bm0OwHQJN74E4LU5IVIYJn
+	 VrkDwTmHr4LWiTaGjLmHdCPJ9kzb+TKkFyDn2Yu0a9a9oO5E3/2XXyZUSWmP2Bsb+jILd
+	 IqfOl/YarStrSmykjMtWjUIWakwUoGTNGmsMGxzJoJHZqzqqcY/bsg2ZotXPEu7I8GkKf
+	 Pjt8pRsJi7MiYnwJrXQoMWlqKiX5p9Ja/lqi4T2DMI1FLqPpBX0g0gc+OnF+sNZU9qAP2
+	 rtqwqNLZK5orDHm+tjPWQOu6B7pM99dh+sx6WBqxvFs5yOXMUEeREYK8QkVFrQ7QS1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chenxiaosong.com;
-	spf=pass smtp.mailfrom=chenxiaosong.com;
-	dkim=pass header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=uHtK5WL1;
-	arc=none smtp.remote-ip=95.215.58.80
-Received: from mta1.migadu.com (out-80.mta1.migadu.com [95.215.58.80])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=a8hcuTep;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2F8E606A323
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 01:27:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2F8E606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chenxiaosong.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chenxiaosong.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B69606A31A;
+	Wed,  2 Dec 2026 01:29:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B69606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=chenxiaosong.com header.i=@chenxiaosong.com header.a=rsa-sha256 header.s=key1 header.b=uHtK5WL1
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=LtNPBvdr6ArphzCAAEpesOY2i9FyYsMVg8blxTAVu9Q=;
- c=simple/simple; d=chenxiaosong.com;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796174820; v=1; x=1796779620;
- b=uHtK5WL1f66DmSfcsiSKLFxlYdJcyvE2F0vUi00tB7Fvp0g/hXQHfpxCmcXNnXrLB6yLkmJa
- UvM/2AiVdas302eSO/TN/nPNYFOYWZzTRcD1hCTybJVfc0JLFoa989/98DIWROjEzQDtrm3c6wA
- xGd0lgImJ5NsSwQxjoh40Jp1r1aD4NuvC35aZsRV/uLHy72N+9pxW5g8gsKEHD3pDepVpxQ6IKQ
- qFVFlBquqhfoB71uvkOPhcfsOLduk8zYHcrB/EoNYBtwoqNh1M1Qo0DHR/jMK9nJSCqZf4apiHu
- OR7kVCa6ZobIJ3kNJIwblNOW4GHE1uRbg7QGXGvSTIZ9Q==
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b4af0f804f2a3878;
-	Wed, 02 Dec 2026 01:26:59 +0000
-X-Mizu-Trace-ID: b4af0f804f2a3878
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <6f16bbf8-b8d5-47cb-9969-3d9233bb0453@chenxiaosong.com>
-Date: Wed, 2 Dec 2026 09:26:56 +0800
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=a8hcuTep
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=s0zghSW7Sa6aPIPeTOF1b3U3efZpf5cmcqnOrkYbdqI=; b=a8hcuTep0VGHc5BW0JyQxKzYD8
+	/6dgM9tP61oncimXNUMOOZMLuKuataAC454EgffHm4GsCzepKCRQ+oVpp1GqjA9Nb3HY09R+WEnp+
+	xxKR1WzKHpplHyxl1LjP5bvhv9NyVwpvd4pTqqhqf/n3Jd08EEUbV6xLYYgKTSPu5/jE=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xYZ9j-002j1m-J7; Wed, 02 Dec 2026 02:29:11 +0100
+Date: Wed, 2 Dec 2026 02:29:11 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: "Wiholm Willie, Tritech Solutions AB" <willie.wiholm@tritechsolutions.se>
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Thomas Haemmerle <thomas.haemmerle@wolfvision.net>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: Re: [PATCH RFC net 1/2] net: phy: dp83867: set INT_OE when enabling
+ Wake-on-LAN
+Message-ID: <538ae920-2aa5-4b86-94f8-8b716ad59588@lunn.ch>
+References: <20261127-wol-net-v1-0-769a2aff91df@tritechsolutions.se>
+ <20261127-wol-net-v1-1-769a2aff91df@tritechsolutions.se>
+ <8abecae4-8a6d-4608-bf97-45423d69541c@lunn.ch>
+ <MM0SPR01MB62788E40E924E4B7BF92EFF76F94F2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
+ <fc0234cd-f01b-4e9d-b25e-e496b95ced55@lunn.ch>
+ <MM0SPR01MB627881224EA83DA8251516DA7F94D2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,31 +73,15 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ksmbd: delete only the stream whose handle has
- delete-on-close
-To: Namjae Jeon <linkinjeon@kernel.org>, Ian Bridges <icb@fastmail.org>
-Cc: senozhatsky@chromium.org, tom@talpey.com, gael.blivet@gmail.com,
- linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261201041029.2181504-1-icb@fastmail.org>
- <CAKYAXd-Hw_kA9mQ4iYcwvqxEXofS02gkwkDVeOtBHJSV8Vh+_w@mail.gmail.com>
-Content-Language: en-US
-From: ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-In-Reply-To: <CAKYAXd-Hw_kA9mQ4iYcwvqxEXofS02gkwkDVeOtBHJSV8Vh+_w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <MM0SPR01MB627881224EA83DA8251516DA7F94D2@MM0SPR01MB62788.SWEP280.PROD.OUTLOOK.COM>
 
-That makes sense, but it seems to require substantial changes.
+> One last question: the PSE GbE INT input is active-high and the PHY
+> is active-low, so the PHY2MAC_INTR_POL bit in GCR must be set. On my
+> board the firmware does not set it. Should that be handled by the
+> firmware, or can it be set in dwmac-intel for EHL?
 
-On 12/1/26 22:34, Namjae Jeon wrote:
-> With this patch, closing a handle opened with FILE_DELETE_ON_CLOSE
-> removes the stream xattr even if another handle to the same stream is
-> still open. The stream should be deleted only when the last handle to
-> that stream is closed.
+I try to avoid any dependencies on firmware.
 
--- 
-ChenXiaoSong <chenxiaosong@chenxiaosong.com>
-Chinese Homepage: https://chenxiaosong.com
-English Homepage: https://chenxiaosong.com/en
-
+  Andrew
