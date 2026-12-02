@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221133;
-	b=cCLKO0Yq6DGr7E/xCD3/9jlnR3d4ANu8Yai02ZrLkdQhgDxoWXJ3wKbF91em49sIh/eJ
-	 B5WKFir/MHzZxv7ceJ+7ZSSaAlyd7vCYktWGwRe8EwTf9KKQgpM5bZ4WO9DJ2lHM0N7Xp
-	 ryDZL6G39F1NSw7f2Ls36sXIk5iAIUhmzpgD/+MhVLHjwINQ9DOOkBs3bW8A2JL15r1GV
-	 I3G2Ye7Ny9ETJcsIKsUOhki8V+dBsZdCqMF8xHslyp/uHaU/HpnbnZJw1arcDunZ0Vlvk
-	 gshVVkbSlUXa+eM5RogUl6Ck8UoZ1syljXkQoHFVTooHLipiOEhZwNrcoa+Dr3byk6Q==
+	t=1796221137;
+	b=EJId1FGqst6MRFM5d4qneO2c0VApChL76IguAzwjzwicVsra/+cPRjJkSpAduZLyxLd6
+	 1yL03nVe+4577QrKiH7Io/vFGp5jgi9LZgOsfPLrko6ywIv2dMyns6RyQHgdGw3y2l/wU
+	 CASJb4ITvzGG2PcrjSI2Q4GOE/IqucsZJr1albVzbM82ssOIcQDcW2s+gQCNgMiqFj/Hc
+	 OcmrlY44MfAqMLhTCVsh+gTZ4KGbXQlfXN2IWMWKoO9Z/2OafesAjSpoBuB7KG+tGPP5k
+	 UfsyDwwitjl5Le4I62PEWPjXLlWIECCTySwvBm7NQgSv0uKW29sHmtxNp2KIfn+tJwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221137;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=mp1D25yfVav5j3Oq2uRqnzq3yHNmID2Cxww202fFjTk=;
-	b=VhAN5CpYvhTxkV1pGn4NmpZD9eK8QiBKg0l1GTn7reILzebLHj3vuuRzKRw8lQdtXXcx
-	 JaGp6mhB729WnwtTb4o6gDLxM1pviSOag4K8eirgipg+v1ieQ+I9oSNyol/e/zPlbaso7
-	 H0h6uT7luZ+sUqNKQmA8096f4rwdgUGYhsStTMEdQIu+7mOMtLi6cIF/5JE41FGTo4SSU
-	 KsSbA5pCHiEkXuSIUm6eIEcZZMYb3MZPzPEO93xrTmQQw7GTZbk8wbObs/M4SN/xdRAJ9
-	 je9qlD+fIRAmSaUWgv9B83T/O3gE+8VXngl37qtPAdEX7rfaKYqFO5enNM1OoUMhBfg==
+	bh=AR0UBAcDm1rMVIewecfxL4xbQ2aEN03Xb9Pg7PS0yPE=;
+	b=5KlYXYs16X7VaSrx8yPvl/Sf83AXbOl6prQUH65RGjgljIHg8j1bqtm66dYeRa3ZcvOo
+	 jgZJxcGyzyi50pOeYj7ZzMqA5JYyXjLAg7+H8bXYcqBiwE9FYHwG7cVTuY29u53m5r7ul
+	 tPmE/BiinOfTCJMBzwvtiFKEN5sf1iotInjQ/E25Aai9wrdEMB1HOxHp0GWmBTp+o1Y0o
+	 1916AnNsWAqs7i1h7dHdBg+X3IoAuwDKMBKd+n7FRS1/2W34CwuSNhjm5nwFqwoyz9SGr
+	 184fAhvyrTaa0MCaEVBbKJKeuV+dx+SYBoXH5DmseUuJSzKRu20glO6KnP6ih0FYtXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w4atDAhP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LK0oZVi5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 890D0606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B65606A323
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:18:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w4atDAhP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FFF61F00896;
-	Wed,  2 Dec 2026 14:18:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LK0oZVi5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28A71F00896;
+	Wed,  2 Dec 2026 14:18:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796221133;
-	bh=mp1D25yfVav5j3Oq2uRqnzq3yHNmID2Cxww202fFjTk=;
+	s=korg; t=1796221136;
+	bh=AR0UBAcDm1rMVIewecfxL4xbQ2aEN03Xb9Pg7PS0yPE=;
 	h=Subject:To:Cc:From:Date;
-	b=w4atDAhPZKXieWUVCDq4jxVQ5vDthAsTDB1iYEgBmtbAKXLjDmWwE/UBuPGiuXnlF
-	 CgzsJn6DX6fA/gf3bobdCP9VDhf+fTUINHvVULBlY9TW8J+1KAq8BOEFFj3xXpA17L
-	 jlJihMn4FCDlBUo3Yq8CRJnBfEhgY3e5AGrquI7A=
-Subject: FAILED: patch "[PATCH] i40e: avoid resetting BQL state when freeing temporary Tx" failed to apply to 6.1-stable tree
-To: aleksandr.loktionov@intel.com,alexander.nowlin@intel.com,anthony.l.nguyen@intel.com,kuba@kernel.org
+	b=LK0oZVi5v7Nj0mA4kFUZ+XDufq9Gt6cAo8F8wUd4LQP5piBFnvU91galFMH/RkU2n
+	 SpwfX9cUoNJyVOkIwpCZSHMnuBd1AL6tNetCkvSnJLfwSH622FqJGThV6Gp6UHRyIM
+	 4XzFKQ0w49g9b+90P2Ff5UpGXwCDKNrxO6NPe5cs=
+Subject: FAILED: patch "[PATCH] hwmon: (nct6775) Fix target temp and tolerance for" failed to apply to 7.3-stable tree
+To: linux@roeck-us.net,glance@ac2.se,sashiko-bot@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 14:08:12 +0100
-Message-ID: <2026120212-passivism-scrambled-ac6d@gregkh>
+Date: Wed, 02 Dec 2026 14:09:40 +0100
+Message-ID: <2026120240-citrus-penpal-283b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x e3916fa03f4d300be91468a7b7a608d38b6b3277
+git cherry-pick -x 73d857b33cdfaf35f8d3f833b36745d91c18db13
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120212-passivism-scrambled-ac6d@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120240-citrus-penpal-283b@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,93 +79,67 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From e3916fa03f4d300be91468a7b7a608d38b6b3277 Mon Sep 17 00:00:00 2001
-From: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Date: Thu, 12 Nov 2026 16:45:57 -0800
-Subject: [PATCH] i40e: avoid resetting BQL state when freeing temporary Tx
- rings in set_ringparam
+From 73d857b33cdfaf35f8d3f833b36745d91c18db13 Mon Sep 17 00:00:00 2001
+From: Guenter Roeck <linux@roeck-us.net>
+Date: Mon, 9 Nov 2026 17:54:35 -0800
+Subject: [PATCH] hwmon: (nct6775) Fix target temp and tolerance for
+ NCT6106/6116/6126
 
-Temporary Tx rings built by i40e_set_ringparam() while resizing
-descriptor counts are shallow struct copies of the live vsi->tx_rings[]
-entries, so they retain the same ring->netdev and ring->queue_index as
-the live ring they are staged to replace.
+In nct6775_probe(), the nct6106, nct6116, and nct6126 chip cases leave
+target_temp_mask, tolerance_mask, and speed_tolerance_limit
+zero-initialized.
 
-If an error path frees one of these clones with
-i40e_free_tx_resources() before i40e_down() has run - either the
-i40e_setup_tx_descriptors() failure unwind loop, or the free_tx: error
-label - i40e_clean_tx_ring() will call netdev_tx_reset_queue() on
-txring_txq(tx_ring), which resolves to the *same* netdev_queue as the
-live ring because netdev/queue_index alias. That call resets the
-queue's BQL/dql state (dql_reset(): num_queued = num_completed = 0)
-while the live ring is still actively transmitting and completing
-Tx on that same queue.
+As a result, reading pwm*_target_temp from sysfs always returns 0,
+writing to pwm*_target_temp, pwm*_temp_tolerance,
+pwm*_crit_temp_tolerance, or fan*_tolerance clamps user-supplied values
+to 0, and pwm_update_registers() fails to clear existing tolerance bits
+in REG_FAN_MODE when updating fan control modes.
 
-The next time the live ring reports completions for bytes that were
-queued before the reset, dql_completed() can underflow its own
-sanity check and hit:
+Initialize target_temp_mask to 0xff, tolerance_mask to 0x07, and
+speed_tolerance_limit to 63 for NCT6106, NCT6116, and NCT6126, matching
+the hardware register layout shared with NCT5525 and NCT6776+.
 
-	BUG_ON(count > num_queued - dql->num_completed);
-
-i.e. a guaranteed kernel panic, not just a warning, given a queue with
-outstanding (queued but not yet completed) Tx traffic at the moment
-the clone is freed.
-
-Reproduced on real hardware by forcing i40e_setup_tx_descriptors() to
-fail partway through building tx_rings[] while flooding real Tx
-traffic on the affected queues:
-
-    kernel BUG at lib/dynamic_queue_limits.c:99!
-    RIP: 0010:dql_completed+0x285/0x2a0
-    Call Trace:
-     <IRQ>
-     i40e_napi_poll+0x74b/0x1700 [i40e]
-     __napi_poll+0x10a/0x200
-     net_rx_action+0x2f7/0x380
-     handle_softirqs+0xcc/0x270
-
-Confirmed the same trigger no longer panics with this fix applied,
-including repeated resize/traffic cycles.
-
-Clear the clone ring netdev before freeing it in both error paths, so
-i40e_clean_tx_ring()'s existing `if (!tx_ring->netdev) return;` guard
-skips the netdev_tx_reset_queue() call for the clone. This mirrors the
-same idiom i40e already uses for XDP Tx rings, which also have no
-netdev_queue of their own (ring->netdev = NULL in i40e_vsi_setup_tx()).
-Only the temporary, about-to-be-freed clone is touched; the live ring
-in vsi->tx_rings[] keeps its netdev.
-
-Fixes: 9f65e15b4f98 ("i40e: Move rings from pointer to array to array of pointers")
+Fixes: 6c009501ff20 ("hwmon: (nct6775) Add support for NCT6102D/6106D")
+Fixes: 29c7cb485b32 ("hwmon: (nct6775) Integrate new model nct6116")
+Fixes: 437b3c2a4bdc ("hwmon: (nct6775) Add support for NCT6126D")
 Cc: stable@vger.kernel.org
-Signed-off-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
-Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
-Signed-off-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-Link: https://patch.msgid.link/20261113004602.129864-4-anthony.l.nguyen@intel.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-76f191d0-4c79-4982-887e-e5c9a2ed7136
+Cc: Anton Lundin <glance@ac2.se>
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 
-diff --git a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-index ef756487d668..58d842d67642 100644
---- a/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-+++ b/drivers/net/ethernet/intel/i40e/i40e_ethtool.c
-@@ -2143,6 +2143,8 @@ static int i40e_set_ringparam(struct net_device *netdev,
- 					i--;
- 					if (!i40e_active_tx_ring_index(vsi, i))
- 						continue;
-+					/* not live yet, skip its BQL reset on free */
-+					tx_rings[i].netdev = NULL;
- 					i40e_free_tx_resources(&tx_rings[i]);
- 				}
- 				kfree(tx_rings);
-@@ -2248,8 +2250,11 @@ static int i40e_set_ringparam(struct net_device *netdev,
- 	/* error cleanup if the Rx allocations failed after getting Tx */
- 	if (tx_rings) {
- 		for (i = 0; i < tx_alloc_queue_pairs; i++) {
--			if (i40e_active_tx_ring_index(vsi, i))
-+			if (i40e_active_tx_ring_index(vsi, i)) {
-+				/* not live yet, skip its BQL reset on free */
-+				tx_rings[i].netdev = NULL;
- 				i40e_free_tx_resources(&tx_rings[i]);
-+			}
- 		}
- 		kfree(tx_rings);
- 		tx_rings = NULL;
+diff --git a/drivers/hwmon/nct6775-core.c b/drivers/hwmon/nct6775-core.c
+index ac6f3f0ca2b3..123d62a87a43 100644
+--- a/drivers/hwmon/nct6775-core.c
++++ b/drivers/hwmon/nct6775-core.c
+@@ -3572,6 +3572,9 @@ int nct6775_probe(struct device *dev, struct nct6775_data *data,
+ 
+ 		data->fan_from_reg = fan_from_reg13;
+ 		data->fan_from_reg_min = fan_from_reg13;
++		data->target_temp_mask = 0xff;
++		data->tolerance_mask = 0x07;
++		data->speed_tolerance_limit = 63;
+ 
+ 		data->temp_label = nct6776_temp_label;
+ 		data->temp_mask = NCT6776_TEMP_MASK;
+@@ -3648,6 +3651,9 @@ int nct6775_probe(struct device *dev, struct nct6775_data *data,
+ 
+ 		data->fan_from_reg = fan_from_reg13;
+ 		data->fan_from_reg_min = fan_from_reg13;
++		data->target_temp_mask = 0xff;
++		data->tolerance_mask = 0x07;
++		data->speed_tolerance_limit = 63;
+ 
+ 		data->temp_label = nct6776_temp_label;
+ 		data->temp_mask = NCT6776_TEMP_MASK;
+@@ -3725,6 +3731,9 @@ int nct6775_probe(struct device *dev, struct nct6775_data *data,
+ 
+ 		data->fan_from_reg = fan_from_reg13;
+ 		data->fan_from_reg_min = fan_from_reg13;
++		data->target_temp_mask = 0xff;
++		data->tolerance_mask = 0x07;
++		data->speed_tolerance_limit = 63;
+ 
+ 		data->temp_label = nct6776_temp_label;
+ 		data->temp_mask = NCT6776_TEMP_MASK;
 
