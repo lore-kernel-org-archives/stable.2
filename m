@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220846;
-	b=lOFykX0LN80KUejEaih/m4K4bxV6XX3/JHObrN4sVD5031cAj/jPP8XJdFlGlhnxiVKj
-	 HAektVADGtonG3S/psixPb6ej5fuyKUBXay+vCakz+l9fjoxksQA0yqG17Pj2atW65584
-	 D8Y5sEVaV31MnSHAc2SwU4ESyI7izJSQpO1hJOFUw9vRmJR2x0m/rOOTps+PzoVZysR8j
-	 a6wJjpfO1EnEk7bL6pNHZq0B4j4pawpNoqDtfqatfHUb8jWr1f4JgfZg8fEP0kPuPq3CO
-	 6rlOs9/nZhn/NSZR9MlOnvyBp+4eIEu3V1vZaqnzi08Nq1o18yVxo6WWSER8UDQFjGw==
+	t=1796220849;
+	b=ZWfaP2+XoqIdT1V3X2fdSWoiH5TtjiyB2RdciKuYyRMFzmi02Kg1X3ehRQBkFeVBZnwQ
+	 mDxEVjo7a+i3IwFaF2F6UqphZgjDmr1JGe8LpLepv95ABl9uajXaVdQd1iutYtIL8aSEf
+	 IS5vcsADuLsHwm0HhrOIettJ2N4GxON8BaqOXjOj5WOQx2EgoKYmTeWyyBnGRNdoCvluV
+	 wZTHsWFSYHtkE5hFLCguwKF9MvL8hP5UtAAMyNwFsv/P8i/nD82LRJuY5mofQNESgpiBW
+	 nJjt2v5FDvc8jg+dTvfhqyeoszYgdVF+oFqW706N0SHNaC9c1BhdPGj4UkoY6vEmhlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220846;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220849;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RY7GcgKKBL2+iy49Q0s5ibyPmIEk3U+fjcUYl9rMYvw=;
-	b=CkPjsSFmvqWmDEgZJiUQF2tU2HhHj+5UbN1njVUkUGkkxH2/zmBojd4QX6p20Qd+6dqE
-	 QqJgyEMtOhXjspqCkkwbGdaLCW1LJ8JZxQgYfJD5EYN9CVEHarND+/i1XKODhWyV0JVD7
-	 3oDgfRKY+onelquLKExdAL831IgpCX0NfuO9aM2KgqTVxXwUcO765kwog+VFUVcGnN1VQ
-	 DYptxzD/ZXbzTUR4ntndvaJDCdGxeNIbI2BDKxVFMcWuQRJIc+mc6ikqu/F6+JIKFjC3n
-	 UOA4a0ejUuCnaK3AFkTiQMg8IHiUPlRqRwyFgdgF6JAHn02N6zqbKgVZszrm/nAIOQg==
+	bh=ssX4nsuBVSSPCvmsEok2h8vopX3izWjdYLdVEujYkOU=;
+	b=C7k/BSL7UMCPXEwSwB0glUz557cwiXLnVuVM6Y4F/C7AAims6LGXPFdb1NgWO+5i7l8B
+	 /xnW9/Umvh1q4WrDzkUGxMhcNnLo0AOsKM3ccYR8c3D2vzIqwNrJbTajDj+PojIi49m46
+	 XKp972Amv92gbY0hPOdSQeKlgpJct9usP8tYXlsYF6Isn0uynL31K8txIJ6rtAC0QKX4W
+	 ORcC2ix1nVgQwmZ3VbBYXwb+zHEV0Xh8UALiGyUdWIKQRYf801TuWTTcPwIS021oBxUVE
+	 q+ueFSgy3yP+SULZtKngKnqTf1leqmW8r0ebgsChvClagxe3JcZdRYebetNDHyHt2rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=15yGV20k;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EQczvHPV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9CE606A33B
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B0E1606A336
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 14:14:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=15yGV20k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097DD1F0089F;
-	Wed,  2 Dec 2026 14:14:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EQczvHPV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF1A01F00899;
+	Wed,  2 Dec 2026 14:14:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796220845;
-	bh=RY7GcgKKBL2+iy49Q0s5ibyPmIEk3U+fjcUYl9rMYvw=;
+	s=korg; t=1796220849;
+	bh=ssX4nsuBVSSPCvmsEok2h8vopX3izWjdYLdVEujYkOU=;
 	h=Subject:To:Cc:From:Date;
-	b=15yGV20kxqbBr902cPjhX5zLYQLInTWNZckRppQKISeyFkgr1Wc5ONT4jhrBxtu9Y
-	 91+tH7K8BB3AjTwAzZCWglEjIhdVvOwu3F3Y5H43UQZVbvhvLqYuLln1uNKeRtCGLo
-	 0sIXkUgheltfuFgVnRuPmlduihflqsfnyOAq2LLI=
-Subject: FAILED: patch "[PATCH] drm/vc4: Drop BO usecnt before releasing the old FB" failed to apply to 6.1-stable tree
+	b=EQczvHPVne84XpjCIQi0w+ztlq3Ti8u2AoAuJ4otgFWhq+om1Up9RzwzSpzm7zQRk
+	 vpl7o/zOhvnFSX7LVp44yVIeyMXlk3e6CPn5DchCQ7dkHJFqUtWieEoyLJ/s0TNb+s
+	 OUHigthD/UpyyCZxLXfh4M8+ra87AfcSTt00Ttr4=
+Subject: FAILED: patch "[PATCH] drm/vc4: Look up the async page flip fence before committing" failed to apply to 6.18-stable tree
 To: mcanal@igalia.com,itoral@igalia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 02 Dec 2026 13:44:55 +0100
-Message-ID: <2026120255-smokiness-navigator-6032@gregkh>
+Date: Wed, 02 Dec 2026 13:45:52 +0100
+Message-ID: <2026120252-corner-overreact-fdda@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 43b85636ea0d33152bf16816b7601e785723596d
+git cherry-pick -x f9fc6da01a290609428d308033143f1d96ab658f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120255-smokiness-navigator-6032@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120252-corner-overreact-fdda@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,149 +79,100 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 43b85636ea0d33152bf16816b7601e785723596d Mon Sep 17 00:00:00 2001
+From f9fc6da01a290609428d308033143f1d96ab658f Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>
-Date: Sat, 14 Nov 2026 16:16:50 -0300
-Subject: [PATCH] drm/vc4: Drop BO usecnt before releasing the old FB
+Date: Sat, 14 Nov 2026 16:16:52 -0300
+Subject: [PATCH] drm/vc4: Look up the async page flip fence before committing
+ the flip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The async page flip completion drops the old FB reference before
-decrementing its BO usecnt. If that was the last reference, the BO is
-already freed or recycled into the BO cache when vc4_bo_dec_usecnt()
-runs, leading to a use-after-free or a refcount underflow. For example,
-while running glmark2-es2-drm in the Raspberry Pi 3, the following
-warning appears:
+vc4_async_page_flip_common() ignores dma_resv_get_singleton() failures.
+By then the plane state already points at the new framebuffer, so the
+flip is never completed. So, its state leaks, the vblank reference is
+never dropped and the event is never sent.
 
-[  459.078834] ------------[ cut here ]------------
-[  459.078855] refcount_t: underflow; use-after-free.
-[  459.078952] WARNING: lib/refcount.c:96 at refcount_dec_not_one+0xa0/0xa8, CPU#0: swapper/0/0
-<snip>
-[  459.079316] Call trace:
-[  459.079323]  refcount_dec_not_one+0xa0/0xa8 (P)
-[  459.079335]  vc4_bo_dec_usecnt+0x30/0x118 [vc4]
-[  459.079371]  vc4_async_page_flip_complete_with_cleanup+0xa0/0xc4 [vc4]
-[  459.079395]  dma_fence_signal_timestamp_locked+0xb0/0x12c
-[  459.079408]  dma_fence_signal+0x3c/0x6c
-[  459.079416]  vc4_irq_render_job_done+0x24/0xbc [vc4]
-[  459.079440]  vc4_irq+0x120/0x138 [vc4]
-
-This could happen when userspace removes the old FB and closes its GEM
-handle while the flip is still pending.
-
-Decrement the BO usecnt before releasing the old FB reference. Do this
-by unifying the two fence callbacks and only decrementing the BO usecnt
-in VC4_GEN_4.
+Look up the fence before changing any state, so the error can be properly
+returned to userspace.
 
 Cc: stable@vger.kernel.org
-Fixes: 4d12c36fb73b ("drm/vc4: crtc: Move the BO handling out of common page-flip callback")
+Fixes: d19e00ee06a9 ("drm/vc4: crtc: Fix out of order frames during asynchronous page flips")
 Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-1-d33cbe99ed5d@igalia.com
+Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-3-d33cbe99ed5d@igalia.com
 Signed-off-by: Maíra Canal <mcanal@igalia.com>
 
 diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
-index f42cd5353230..c558b527c7e6 100644
+index 177ee27ab6d1..4b6d4a5f7bc9 100644
 --- a/drivers/gpu/drm/vc4/vc4_crtc.c
 +++ b/drivers/gpu/drm/vc4/vc4_crtc.c
-@@ -895,6 +895,7 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
+@@ -948,33 +948,22 @@ static void vc4_async_page_flip_fence_cb(struct dma_fence *fence,
+ 	queue_work(vc4_crtc->async_flip_wq, &flip_state->work);
+ }
+ 
+-static int vc4_async_set_fence_cb(struct drm_device *dev,
+-				  struct vc4_async_flip_state *flip_state)
++static void vc4_async_set_fence_cb(struct vc4_async_flip_state *flip_state)
  {
- 	struct drm_crtc *crtc = flip_state->crtc;
- 	struct drm_device *dev = crtc->dev;
-+	struct vc4_dev *vc4 = to_vc4_dev(dev);
+-	struct drm_framebuffer *fb = flip_state->fb;
+-	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
+ 	struct vc4_crtc *vc4_crtc = to_vc4_crtc(flip_state->crtc);
+-	int ret;
+ 
+ 	INIT_WORK(&flip_state->work, vc4_async_page_flip_work);
+ 
+-	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ,
+-				     &flip_state->fence);
+-	if (ret)
+-		return ret;
+-
+ 	if (flip_state->fence &&
+ 	    !dma_fence_add_callback(flip_state->fence, &flip_state->cb,
+ 				    vc4_async_page_flip_fence_cb))
+-		return 0;
++		return;
+ 
+ 	/* No fence or the fence has already signaled. Complete the flip
+ 	 * immediately, after earlier queued flips.
+ 	 */
+ 	flush_workqueue(vc4_crtc->async_flip_wq);
+ 	vc4_async_page_flip_work(&flip_state->work);
+-
+-	return 0;
+ }
+ 
+ static int
+@@ -983,14 +972,22 @@ vc4_async_page_flip_common(struct drm_crtc *crtc,
+ 			   struct drm_pending_vblank_event *event,
+ 			   uint32_t flags)
+ {
+-	struct drm_device *dev = crtc->dev;
++	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
  	struct drm_plane *plane = crtc->primary;
+ 	struct vc4_async_flip_state *flip_state;
++	int ret;
  
- 	vc4_plane_async_set_fb(plane, flip_state->fb);
-@@ -909,39 +910,27 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
- 	drm_crtc_vblank_put(crtc);
- 	drm_framebuffer_put(flip_state->fb);
+ 	flip_state = kzalloc_obj(*flip_state);
+ 	if (!flip_state)
+ 		return -ENOMEM;
  
--	if (flip_state->old_fb)
--		drm_framebuffer_put(flip_state->old_fb);
--
--	kfree(flip_state);
--}
--
--static void vc4_async_page_flip_complete_with_cleanup(struct dma_fence *fence,
--						      struct dma_fence_cb *cb)
--{
--	struct vc4_async_flip_state *flip_state =
--		container_of(cb, struct vc4_async_flip_state, cb);
--	struct vc4_bo *bo = NULL;
--
- 	if (flip_state->old_fb) {
--		struct drm_gem_dma_object *dma_bo =
--			drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
--		bo = to_vc4_bo(&dma_bo->base);
-+		/*
-+		 * Decrement the BO usecnt in order to keep the inc/dec
-+		 * calls balanced when the planes are updated through
-+		 * the async update path.
-+		 *
-+		 * FIXME: we should move to generic async-page-flip when
-+		 * it's available, so that we can get rid of this
-+		 * hand-made cleanup_fb() logic.
-+		 */
-+		if (vc4->gen == VC4_GEN_4) {
-+			struct drm_gem_dma_object *dma_bo =
-+				drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
++	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ,
++				     &flip_state->fence);
++	if (ret) {
++		kfree(flip_state);
++		return ret;
++	}
 +
-+			vc4_bo_dec_usecnt(to_vc4_bo(&dma_bo->base));
-+		}
-+
-+		drm_framebuffer_put(flip_state->old_fb);
- 	}
+ 	drm_framebuffer_get(fb);
+ 	flip_state->fb = fb;
+ 	flip_state->crtc = crtc;
+@@ -1016,7 +1013,7 @@ vc4_async_page_flip_common(struct drm_crtc *crtc,
+ 	 */
+ 	drm_atomic_set_fb_for_plane(plane->state, fb);
  
--	vc4_async_page_flip_complete(flip_state);
--	dma_fence_put(fence);
--
--	/*
--	 * Decrement the BO usecnt in order to keep the inc/dec
--	 * calls balanced when the planes are updated through
--	 * the async update path.
--	 *
--	 * FIXME: we should move to generic async-page-flip when
--	 * it's available, so that we can get rid of this
--	 * hand-made cleanup_fb() logic.
--	 */
--	if (bo)
--		vc4_bo_dec_usecnt(bo);
-+	kfree(flip_state);
- }
+-	vc4_async_set_fence_cb(dev, flip_state);
++	vc4_async_set_fence_cb(flip_state);
  
- static void vc4_async_page_flip_fence_complete(struct dma_fence *fence,
-@@ -959,30 +948,23 @@ static int vc4_async_set_fence_cb(struct drm_device *dev,
- {
- 	struct drm_framebuffer *fb = flip_state->fb;
- 	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
--	dma_fence_func_t async_page_flip_complete_function;
--	struct vc4_dev *vc4 = to_vc4_dev(dev);
- 	struct dma_fence *fence;
- 	int ret;
- 
--	if (vc4->gen == VC4_GEN_4)
--		async_page_flip_complete_function = vc4_async_page_flip_complete_with_cleanup;
--	else
--		async_page_flip_complete_function = vc4_async_page_flip_fence_complete;
--
- 	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ, &fence);
- 	if (ret)
- 		return ret;
- 
- 	/* If there's no fence, complete the page flip immediately */
- 	if (!fence) {
--		async_page_flip_complete_function(fence, &flip_state->cb);
-+		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
- 		return 0;
- 	}
- 
- 	/* If the fence has already been completed, complete the page flip */
- 	if (dma_fence_add_callback(fence, &flip_state->cb,
--				   async_page_flip_complete_function))
--		async_page_flip_complete_function(fence, &flip_state->cb);
-+				   vc4_async_page_flip_fence_complete))
-+		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
- 
+ 	/* Driver takes ownership of state on successful async commit. */
  	return 0;
- }
 
