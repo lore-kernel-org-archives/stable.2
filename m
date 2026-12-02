@@ -1,47 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796193793;
-	b=zLCsZZn8YE2UDFjpmHQZHoW8KgQAUlzL2y8onT396M3sEoYIFQEOo4fg/HOQAkvZOEqA
-	 8US11+ukugw70grlwLiVK5mnw6LMZtt0MCgBxFUoIXdZOD4wNaONqjduwueTIAucfydPF
-	 wPbWvgXVxp/1xIEhaWN8AQt7l6iv02wlFlUYGlay7NDlZGc4VhZQOHfcAig1olgZmHc7r
-	 088jtYuJKvlCqEHBPfW8tWj5W8YL4YmpY3ylGmoUjyva42+pTpL3VX4tu6U/m2rIocry7
-	 LQXm/ZzkypcVeeTFja8F2+zfxfbToXiY5ERW9PclyhOiIEvX5lEsrvcmh369BZpEOhg==
+	t=1796193910;
+	b=ZvtScDub5ZVZQ4bVNUFqn1CWqmqVrWD0y9CxzS/ieyrd0ZWE/lm5Jop/+S9zZty3RMFo
+	 lJNtpcLHuf+1JoU44LHPYcm2YbQJ9/kvQKkw/SaGpylZOkby54dWCBHzIgwi4qVNh88Si
+	 iUxTdHf37ByCqmtaLUw/AC0boPkr5g5KzaPgx3McB3r4tYhPylxeoYoFND1/6u30qgtjt
+	 2E76kaneveTjK5QOVft8ZE5kMNVwKH2VZnXvBUD0M7n/BetU5pjSO0amq+FIeOlC5DIST
+	 VQGZT3zUszWR2NcmqgVm6CZbUYeuH2qPdFZwdEN/xV3Y0O0uWfnpA6ttSpKxfrMmZAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796193793;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=oqW3FL6jNCzSRgN22eXeAmXfaZAC6bcng3TTABa+GRU=;
-	b=QheaIP72Q418ERR3OhccRKRMJLewNrYFPaMnZeJ5WwqzHFEdxRyJULOnLwokF/+GBpgs
-	 KxGmB86jXhxuV84KoQq8DKpvtAthNxWDtBxw5IETRxNNmiiEjSCGuI7Y4NKVezm7G0UU/
-	 8zYdiWEWGIVP3xzoukCTWq3SsRfFD/x8KmGkg8i05MF+n9bODzkXD+tEI4Fhoe8ggvn1C
-	 PAKE3mbHm3Yz8Zc/lZhWcwP2xu2nMu2MmcFQoPmkbhvTLwV9quUuFpH8XR7GcIu9KCoQi
-	 XUTZpxYRlituC978ShP34BPt9XHJq/V0ZWW8W6HnteTrfmqVklyBBsqO3idNJX0NtXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796193910;
+	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:In-Reply-To:
+	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
+	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
+	 X-CM-SenderInfo;
+	bh=SQpASlt1G4fYpOe2aRbprxDuu19cGuRLVTsFpXaf6mw=;
+	b=T5h+4djCrB10fAILaufHbXPnFMVk6lU244GHQ4p8ZECpNhJBGyYnKpEEuU6bJWWA29lD
+	 nlpSnYfHuoHLIAIkcwHgtVsJyqsdu/4GjJ0h/1AmTUoOfqX0tC3Dt0hUGGxY7QXnNUsjV
+	 rUq+AwVMhlrehtkWAm0Xz3B/dWVDsUOxC0ZiOwagUWSwbSqLnFBeQ5yKjxooVpsuz84xt
+	 6JJcsIYB0oE3fyMPh2a1Pt5HudB+PTxR5z/dx1dP8FCidszrp7ilL92fQL8KEXSxMUVoh
+	 C/MffmD6Rzy2VJjSUn621j476fwOVlRU35mNxA8e5XPmFTfCaGYMVlNkriyM5t/aVrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Au5dznJ5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.21
+Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E396606A338;
-	Wed,  2 Dec 2026 06:43:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Au5dznJ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9E951F0089B;
-	Wed,  2 Dec 2026 06:43:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796193793;
-	bh=oqW3FL6jNCzSRgN22eXeAmXfaZAC6bcng3TTABa+GRU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Au5dznJ5sV6o7yU89tuNaa4M9OkH/vkatG+bXJibZpWYOi7xTWwq2kYhf3ODc4cql
-	 1JWNe55mZObbsrWq/NZQZe9DQxMxAkGBM6zASXNJlXtb8S3ubZCsqN1eOZwZwyZ3Fq
-	 v++Nt26qow5jtgNyayFqT6qbNempxAZJe6AVgVHnABdVQuUjkAF++QununI4ema3BG
-	 nglFKico307Bt4wMfPaSBsyiyKX0vVHXuI88pTpQNIgKqfYP1Er83oMvDDXk0OAOje
-	 0v0WS7L76zEnEaARf7Ec4jadEUn/ri4JbDO+DMdsrZgvcrcIdeBA9c2v23iW6sbaZE
-	 gIeom+FQGzT8Q==
-Message-ID: <89e33f59-1103-4cd5-8666-dce77102c472@kernel.org>
-Date: Wed, 2 Dec 2026 15:43:10 +0900
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0BA6606A323
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 06:45:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0BA6606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from edelgard.fodlan.icenowy.me (unknown [120.85.98.99])
+	by APP-01 (Coremail) with SMTP id qwCowADXA_5Ovg9rpZseAg--.43736S2;
+	Wed, 02 Dec 2026 14:44:31 +0800 (CST)
+Message-ID: <943081d16341165cb34ccbc5b3d0f966c6369d44.camel@iscas.ac.cn>
+Subject: Re: [PATCH] drm/loongson: Do not add a devres action on every resume
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+To: arina.kharlamova@mbzuai.ac.ae, Jianmin Lv <lvjianmin@loongson.cn>, 
+ Qianhai Wu <wuqianhai@loongson.cn>, Huacai Chen <chenhuacai@kernel.org>,
+ Mingcong Bai <jeffbai@aosc.io>,  Xi Ruoyao <xry111@xry111.site>, Maarten
+ Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	 <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Philipp Stanner	
+ <pstanner@redhat.com>, Bjorn Helgaas <bhelgaas@google.com>, Krzysztof
+ =?gb2312?Q?Wilczy=A8=BDski?=	 <kwilczynski@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, stable@vger.kernel.org
+Date: Wed, 02 Dec 2026 14:44:28 +0800
+In-Reply-To: <20261201-s2p-d60-v1-1-d88cf22132ab@mbzuai.ac.ae>
+References: <20261201-s2p-d60-v1-1-d88cf22132ab@mbzuai.ac.ae>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,64 +61,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] dm zoned: validate the metadata layout in the
- superblock
-To: Yingjie Wang <x-professor@outlook.com>, Alasdair Kergon <agk@redhat.com>,
- Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Hannes Reinecke <hare@suse.de>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261201105558.117053-1-x-professor@outlook.com>
- <20261201105617.117226-1-x-professor@outlook.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261201105617.117226-1-x-professor@outlook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:qwCowADXA_5Ovg9rpZseAg--.43736S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7uFy8uFWUGryUuF45GryUWrg_yoW8Kw4xpr
+	Z7JFy0krWkJFyIka1xJr18uF15AayFy3yfurnrC34Igas8C348tFykJ345Xa48Wry8ZF1I
+	vws3KFy8Wa1rAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvvb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1l
+	c7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr
+	1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE
+	14v26r4a6rW5MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7
+	IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E
+	87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73Uj
+	IFyTuYvjxUqiFxDUUUU
+X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
 
-On 12/1/26 19:56, Yingjie Wang wrote:
-> dmz_check_sb() does not check all the superblock fields that describe
-> the metadata layout:
-> 
->  - nr_map_blocks is used to allocate zmd->map_mblk[], which
->    dmz_load_mapping() then fills according to nr_chunks.  If there are
->    not enough mapping blocks for nr_chunks, it writes past the end of
->    the array:
-> 
->      BUG: KASAN: slab-out-of-bounds in dmz_ctr_metadata
->      Write of size 8
-> 
->  - nr_bitmap_blocks is not used to locate the bitmap of a zone.
->    dmz_get_bitmap() assumes that there is a bitmap for every zone.
->    This is not the case if the device has grown since it was formatted.
->    The bitmaps of the new zones are not part of the metadata sets then,
->    and the data in these zones can be lost after a set was recovered.
-> 
->  - The mapping and bitmap blocks may exceed nr_meta_blocks, so that
->    metadata accesses go past the end of the metadata set.  This can
->    overwrite the data of other chunks.
-> 
->  - nr_reserved_seq is checked against the number of zones that remain
->    after subtracting one metadata set, but nr_data_zones is calculated
->    by subtracting both sets.  The result can underflow, which defeats
->    the check of nr_chunks.
-> 
-> Add the missing checks.  dmzadm creates one bitmap for every zone,
-> including metadata, read-only and offline zones, so that volumes it
-> formatted are not affected unless the device has grown.
-> 
-> Fixes: 3b1a94c88b79 ("dm zoned: drive-managed zoned block device target")
+=E5=9C=A8 2026-12-01=E4=BA=8C=E7=9A=84 02:56 +0400=EF=BC=8CArina Kharlamova=
+ via B4 Relay=E5=86=99=E9=81=93=EF=BC=9A
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>=20
+> lsdc_pm_suspend() disables the PCI device with pci_disable_device() and
+> lsdc_pm_resume() enables it again with pcim_enable_device(). Since
+> commit f748a07a0b64 ("PCI: Remove legacy pcim_release()") the managed
+> variant registers a new pcim_disable_device() devres action on each
+> call, so every suspend and resume cycle leaves one more action on the
+> device. When the driver is unbound, all of them run: the first one
+> drops the enable count to zero, the next one triggers the "disabling
+> already-disabled device" warning, and each further one makes the count
+> more negative.
+>=20
+> The device is already managed from lsdc_pci_probe(). Use the plain
+> pci_enable_device() in the resume path so that it only balances the
+> pci_disable_device() done at suspend. lsdc_pm_resume() is also the
+> .restore callback, and .poweroff does not disable the device, so only
+> enable it when it is disabled.
+>=20
+> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> ---
+> Found by checks derived from the spec2patch kernel API specifications,
+> with the help of an AI coding assistant (Claude); I reviewed the
+> analysis and the fix.
+> ---
+>  drivers/gpu/drm/loongson/lsdc_drv.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/loongson/lsdc_drv.c b/drivers/gpu/drm/loongs=
+on/lsdc_drv.c
+> index 5a13df31eb90..e5b7b34d739e 100644
+> --- a/drivers/gpu/drm/loongson/lsdc_drv.c
+> +++ b/drivers/gpu/drm/loongson/lsdc_drv.c
+> @@ -428,7 +428,7 @@ static int lsdc_pm_resume(struct device *dev)
+> =20
+>  	pci_restore_state(pdev);
+> =20
+> -	if (pcim_enable_device(pdev))
+> +	if (!pci_is_enabled(pdev) && pci_enable_device(pdev))
 
-Looks good.
+Will this lead to -EIO when the device is enabled? The && operator would
+return the false if the first condition is false.
 
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Should it be `(pci_is_enabled(pdev) || pci_enable_device(pdev))` instead?
 
--- 
-Damien Le Moal
-Western Digital Research
+Thanks,
+Icenowy
+
+>  		return -EIO;
+> =20
+>  	return lsdc_pm_thaw(dev);
+>=20
+> ---
+> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+> change-id: 20261129-s2p-d60-877e4d1f97de
+>=20
+> Best regards,
+> -- =20
+> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
