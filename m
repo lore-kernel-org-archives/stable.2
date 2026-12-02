@@ -1,91 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796185383;
-	b=MblutQMZk81aWBqSpIP92ebjU8eHy4b7XAHbMEHRS8Y96pHvjgpRxffl1UgTFCPI1s9Q
-	 BYx7E4jEsGC5lUVvbA878UHl4u9Ll4ms303UeWiaOA32rf+iRALz3KjsXNJ54BK8GVuDY
-	 B8cYrwk0Wjd5N1GP9i31W2yZbmuTX2o4OI0GIpjZS/iWq1D0xLk9urBqdrRLVc4NSRpep
-	 imwtPVibQa5uKFsqSczz9SnGkjgR3tH1VpVmihaoc8bM1GGC4S8/RV7XM8Z/rO0HmdWQO
-	 rCOFbu8YCWQx3hLwbShNOpm0nNxeZNchugJXMyrYb+2gFsRReVh0w6vOyCpClmf6BVw==
+	t=1796185958;
+	b=x9w/9wIJ+vZTeOYBNoz8Y1+O6QpbL9zT7J1K+10lXr54j7D+XkQBQSiw3QztG3rIms5j
+	 2/REaA/GQNdpsnDKN4EguOWtbR648VEbetlJBW8XEc4GsKju+ri+ssJW3+IkiQYmEevf+
+	 lY1ssYSg6fEw1rmMcBvqI2/+qo4u6hivIPaObMR//ZLFLR343RroCJKbsjn2e3LwUwpbi
+	 kzQZ2K4ectedrM7zgulP3XPdDr/KhsAOklArWFEMA59oQaIwJupBgloXNqi3HxFxGMI/v
+	 M6KTZei9qI/FypL6xTwj2mc072qLx+G34H0PeDsO+KuDIPSR+2o74wwbOFDizpPGbtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185383;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=KVIuH0j+U5MruzWUsyT4Ku3W/P377XKHbICOU1JvJls=;
-	b=EB8G9+eL/OY8su3DwBcm+tpvy4gYjzrPVotmBA4myVaRKhgLxMmOD8kMPqbgvjSKx1VK
-	 SBGTvBOhtOGZwXNQHGwNtnBGg/dWCDMUiQGAU2vmdO/YmVjwbV7uD7ROtjqoMtyMMKITb
-	 1SuxG3lkAl3I5MGyf0glKaC3wAVIIRSr6A6nfwwm7WZ6MJgDGrCur081Ph8DkVnKOCxjH
-	 zyFTIEAAml+ZpZLs8vdTK78ww3aqs/VwyKd91e8hHspZkrGLBhUmLvLM9tArbfsMXWUFR
-	 kJaZQD1JuurOsPbdUSBmxINlxUWS8mAnmFAjiwxk6OR1XYlOpz3MGSH/sM43IQEnJQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796185958;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QiO3Ktgm+8qWGGtQ7AxW5H9ehR2V6uBs8mEdo7pw7KU=;
+	b=GQ8TvJg0twYdyAc0nm0j3jVFgYry8xm6bCXG9BeO8+wcF8vCdR6tZoVThXKSoS39txuo
+	 wOaxT/x87yK29TgPD+gOY2TtCdNaaUBKmtXqNBudgHukWfw4RFJMaK5wITZsLHrg77V/Z
+	 vqnpxbCcrkve2dgaeYV15LC7yvci8Q+mmrAyxd7/IJHDJKkEFLAA6Dhx6t/HpiG1hLS3V
+	 n0fX6x8nSWwgdGY3pCU5cTI6o8G19iQoXOMLt2kwAWkgW/l3/ygSbLlgbFFegRlQhAS9s
+	 iC7q102nCNi0H80sXn2Mj9MvYhWdJ48WtFYLWRisoHCOGs/LGqM+86ucljqdN/Hh+nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eEZdiAGs;
-	arc=none smtp.remote-ip=209.85.161.41
-Received: from mail-oo1-f41.google.com (mail-oo1-f41.google.com [209.85.161.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iR+MdXxd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 833F2606A31A
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 04:23:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 833F2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45837606A322
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 04:32:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eEZdiAGs
-Received: by mail-oo1-f41.google.com with SMTP id 006d021491bc7-71ab5e64742so7611516eaf.3
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 20:23:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796185382; x=1796790182; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KVIuH0j+U5MruzWUsyT4Ku3W/P377XKHbICOU1JvJls=;
-        b=eEZdiAGsaIl2L+VKBHI7LN2pdYJJNkxM9iTcWS13dRpl6Lvczd+wFCKvFRvizCXRuv
-         uD1atbUYDC0aldKMiTkHLm8uDvq+rqvy0WhsLCz9+B5dc1v/Al3KOliVPUfPw+ZABzNr
-         MnS1Q4XMjXv70BocuN+SHwVrXvskWa0tsLTA4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796185382; x=1796790182;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KVIuH0j+U5MruzWUsyT4Ku3W/P377XKHbICOU1JvJls=;
-        b=QG7HAHJLO8fa4etlOo+XHVoCyQW5JGnxsCsLRixqUVD9nm9tRZ3PEcTeeRgFebpQTL
-         pvwJDesnhVAcFo44lI33XTfl3Tr8Sg7VxzPt8ruIcYr4jm36em49a7c5VnAMmThYFZcL
-         B5J1+k6k3MIOt+IS0iFEGxH57x18bYG06oB2l/aO6eRZl7u/wVYeUbo8wsOw8FZt6n7K
-         WP1gFnWC9U11Q9vhJRKiRrbOxj/piwAL5gcl9eFMSNvyZIU6noCVh0dS1+vDyhseKGTo
-         8Y+Oap/j6gxnfyrb9OmjkWcPRDNitAL4zBjVkZWFdon3qg/HwzcNaGSEOkvqt4M983M0
-         2x+Q==
-X-Forwarded-Encrypted: i=1; AL+hErGXsDMiJn209aOxvirn/8JIWIykIzWQWUJmAgDpF0tce0vbHGb7GrQxhQHQCvnWkT+vQDxPqUk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/q99LFrE7KUmlE98HrAlgr8OkRW8FuqXOhBGnZilcjBpgf1Z0U
-	dB7Rj99IsoPpLuvlf/S0qZ6BOFr0XMd5WYxGS1lNsuTKdbvon0bNHtCzvgRhjbDMfbgHhEyRmU3
-	Le5A=
-X-Gm-Gg: AZFdTZc2t1FBVggLWADmZHl+OyFZYBUmYzjs0NkITUBlJIx7zAt3Wukjvl3REUBcJlm
-	htOQyVr783mZf90o8CQ0skSSo6WCPG8lkJs1IsAoFtJZP0O94UEvD/mmvReSdHCJhqFGPvwxCwY
-	kwzP/HgvE5nmZmBT90HIKkgVDY1rbBGbj51ylnN2J9ejWUO5oWx8sIhjwM6+cR9N7AN6Qjf2kcK
-	zRJobbhjbfPNf5fCFXgIIHk5wAGsjRlwyaeZxFcMt+hBZwdd3E0YA4hDmBXMM3kgqBBkiMuAeMk
-	aYHukLSyayyvkCN2n7gTn0OhnuwbK5H7GOxyiiVLdwXt4uZwQ8B2Qk6PbRhh+UxXWrxRwIbLTTq
-	lSwhL8KgDYt/l74nrFR+RS4tUZAE53FAehBHCX3YhDVaiADBSrhsC8ZmmEvoj1U8PjWLKCKIBHR
-	jrj480Lwx0ph93kXVe1RJtxXFHDdWzA6Orl1i95IRJkVvSIJkaEFbEoYb8FXXMoFIWEblMpr+RF
-	cfzVhwTruLEZpbyI6haIxIFLeRRAuVveWJxx8d6VVcCAq6m23XaC35uQMMOAuzF6CITdFH1XlGb
-	xXgHvZWiEQfm2nCVFjkJURm2bPkpQAGdkNiRshBskAAAGM2xsueKG8C+UmLYveALnFuqGyB9neF
-	NpuTK16+q
-X-Received: by 2002:a05:6820:2204:b0:715:453:c6e2 with SMTP id 006d021491bc7-71b3956c219mr35479303eaf.33.1796185382459;
-        Tue, 01 Dec 2026 20:23:02 -0800 (PST)
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com. [209.85.161.52])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5edc52aasm36389242fac.4.2026.12.01.20.23.01
-        for <stable@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 20:23:01 -0800 (PST)
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-71ac798b8bbso7484943eaf.1
-        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 20:23:01 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEFbelJ/f+JeHganmhFxm9yR6KEJ9c3TSC6RIF58SfC5xiPpHgjHQqD89AuGeSusw1IucrI2TM=@vger.kernel.org
-X-Received: by 2002:a05:7301:923:b0:36a:1709:458 with SMTP id
- 5a478bee46e88-3856f859121mr41729196eec.27.1796184956334; Tue, 01 Dec 2026
- 20:15:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iR+MdXxd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2F431F0092F
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 04:32:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796185957;
+	bh=QiO3Ktgm+8qWGGtQ7AxW5H9ehR2V6uBs8mEdo7pw7KU=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=iR+MdXxdiLwjC1eMQ2pokPb9yjvqgpb4QRePBJ/8bIVp9EwghG7Js3wF53lqWePWN
+	 QHG+pk/ialSAQmLLdXUoeHdApNCLaNmAx8M5BaMBG1hH4mPEd2t0ZUHHKntnu3Dc0C
+	 NHunCTCfAa5wPUXPREyUbPR/ME3NHzSbYU6+Lu3GeyEsDW+npz4w2M4T2AnrJd6o2t
+	 rFse/msQIsAf/cwGHa7ZkvC65nmMGBxS0reLvXMl6JPVAQYf4ue+mYvHW8fOdjnG+M
+	 UfA50MmUxjb9P4r/a0LJgqYJcz78mrYdHFTP6Sff2laTtjXVWHuf5SCk91DlfkL7Js
+	 /iCJhy+94nqcw==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c4d28f75d62so2112377266b.0
+        for <stable@vger.kernel.org>; Tue, 01 Dec 2026 20:32:37 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEKsFM1YLeUx9YR2HPn23SBv/XxGrXoshCAVulA7p2VZ39WYcpOeIujr3+29itj8+SPdHppHJU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8whANPhFmjZ6skOFsCDpn7m8c4Q+7KptrebnUj7MF5HHDELjcV
+	ESh0xdX09yHpV+0EtSkOQUj1r8rxXraINBr6/lykGemyH4YNH/YuO7RG74mtSwhqWI96Zk5FoE4
+	DAKDhiVI2BO+6T33fRep622sI7u/YEuA=
+X-Received: by 2002:a17:907:a890:b0:c41:266:68a7 with SMTP id
+ a640c23a62f3a-c513aacd82cmr3220932566b.10.1796185956766; Tue, 01 Dec 2026
+ 20:32:36 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,49 +59,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201112523.643035-1-jason-jh.lin@mediatek.com>
-In-Reply-To: <20261201112523.643035-1-jason-jh.lin@mediatek.com>
-From: Fei Shao <fshao@chromium.org>
-Date: Wed, 2 Dec 2026 12:15:18 +0800
-X-Gmail-Original-Message-ID: <CAC=S1njmYg27DqJ3VkhSHUN8gGG+jz0USqqYLfM=X=JKTw0dGA@mail.gmail.com>
-X-Gm-Features: Aa3M54oB3SNvRWXVxMB1wJWw_QSZJdD9KZvUHLWHP-KyCJv0ZbljXelYq5XMSQs
-Message-ID: <CAC=S1njmYg27DqJ3VkhSHUN8gGG+jz0USqqYLfM=X=JKTw0dGA@mail.gmail.com>
-Subject: Re: [PATCH 1/1] soc: mediatek: mtk-cmdq: Fold the PA low half in
- write_pa helpers
-To: Jason-JH Lin <jason-jh.lin@mediatek.com>
-Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, Jassi Brar <jassisinghbrar@gmail.com>, 
-	Paul-PL Chen <paul-pl.chen@mediatek.com>, Zi-Hao Huang <zi-hao.huang@mediatek.com>, 
-	Olivia Wen <olivia.wen@mediatek.com>, Chen-yu Tsai <wenst@chromium.org>, 
-	Project_Global_Chrome_Upstream_Group@mediatek.com, 
-	linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
+References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-3-yosry@kernel.org>
+ <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal> <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
+ <aw9w9k2viyG573Km@seanjc-mac.roam.internal> <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
+In-Reply-To: <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 1 Dec 2026 20:32:25 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
+X-Gm-Features: Aa3M54p9lhcWU2KajfZSFlXQkf6czaus5KCLK0dURPBFyNv05-9uj2TRzER1zlE
+Message-ID: <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
+Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
+ to guest LVTPC
+To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+Cc: Sean Christopherson <seanjc@google.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
+	Mingwei Zhang <mizhang@google.com>, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 7:25=E2=80=AFPM Jason-JH Lin <jason-jh.lin@mediatek.=
-com> wrote:
+On Tue, Dec 1, 2026 at 7:39=E2=80=AFPM Mi, Dapeng <dapeng1.mi@linux.intel.c=
+om> wrote:
 >
-> From: Jason-jh Lin <jason-jh.lin@mediatek.com>
 >
-> cmdq_pkt_write_pa() and cmdq_pkt_write_mask_pa() build the WRITE_S
-> target address as SPR << 16 | (arg & ~BIT(1)), but only load the SPR
-> with CMDQ_ADDR_HIGH(pa_base) and pass only the register offset as the
-> WRITE_S argument. When pa_base is not 64K aligned, its low 16 bits are
-> lost and the write lands at (pa_base & ~0xffff) + offset, while the
-> packet still runs to EOC without error.
->
-> Fold pa_base + offset into both halves, so the SPR gets
-> CMDQ_ADDR_HIGH(pa_base + offset) and the WRITE_S argument gets
-> CMDQ_ADDR_LOW(pa_base + offset).
->
-> Fixes: 40dc5bbad63b ("soc: mediatek: mtk-cmdq: Extend cmdq_pkt_write API =
-for SoCs without subsys ID")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jason-jh Lin <jason-jh.lin@mediatek.com>
-> ---
->  drivers/soc/mediatek/mtk-cmdq-helper.c | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
+> On 12/2/2026 9:14 AM, Sean Christopherson wrote:
+> > On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+> >> On Tue, Dec 1, 2026 at 3:50=E2=80=AFPM Sean Christopherson <seanjc@goo=
+gle.com> wrote:
+> >>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+> >>>> When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
+> >>>> switching to guest LVTPC. Otherwise, the host perf NMI handler may s=
+et
+> >>>> bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Intel,
+> >>>> through __intel_pmu_enable_all()).
+> >>> But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs, n=
+o?
+> >> If I am reading the code correctly, perf_event_nmi_handler() ->
+> >> intel_pmu_handle_irq() -> __intel_pmu_enable_all() will be executed on
+> >> an NMI even if it wasn't a perf NMI (__intel_pmu_enable_all() is
+> >> called in the done label even if status is clear), but I might be
+> >> mistaken.
+> > That feels like a perf bug?  I would expect perf_load_guest_context() t=
+o prevent
+> > trying to enable perf events.
 
-Reviewed-by: Fei Shao <fshao@chromium.org>
+IIUC, perf not clearing PERF_GLOBAL_CTRL after
+perf_load_guest_context() is the reason KVM clears PERF_GLOBAL_CTRL
+here to begin with:
+https://lore.kernel.org/all/aR43LoV1ti5-2WRD@google.com/.
+
+> perf_load_guest_context() schedule out all host events, and
+> perf_event_nmi_handler() should early return and don't touch any PMU MSRs
+> if active_events is 0. While the issue is that active_events currently
+> doesn't really track the active events as what it intends. Instead, it
+> seems to track the created events regardless of it's active. This is a pe=
+rf
+> bug.
+>
+> It's intended to clear GLOBAL_CTRL MSR before calling
+> perf_load_guest_lvtpc(), it prevents triggering PMI from hit into
+> perf_load_guest_lvtpc().
+>
+> It looks the better way to fix this issue is to make active_events really
+> track the active events (increase/decrease active_events in
+> x86_pmu_add()/x86_pmu_del()).
+
+If active_events is always 0 while the guest LVTPC is loaded, then we
+can probably drop guest_lvtpc_loaded, right?
+
+Having perf clear GLOBAL_CTRL when no events are active (e.g. in
+perf_load_guest_context() and in the NMI handler) would also let KVM
+drop the MSR write completely. It seems like that's what Peter and
+Sean initially expected based on the discussion linked above
+
+Anyway, either of the above seems like it may be a more intrusive fix
+for stable, but if Sean/Peter think it's fine then it works for me
+too.
