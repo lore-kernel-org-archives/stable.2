@@ -1,60 +1,140 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225147;
-	b=vRx30wKle/NYgEADwhWxrYN194z/OjOYWEqTtf7CR1jWbRCZKPxphMy2Fy83UJfY7o5/
-	 wnuDUEmuWQnLlUJP/QrNQIShtMtOvan7VjyXNx2Cav7xhalQ0thcegqvsril7h91y7v94
-	 1yfwAGu1ROoyIid7i+DXEPOa/hAZrVWhfjPlkXJz3Kgep/3cnsxYhQCLA1XzubjGpg59X
-	 oHATfajm6Gf6wt4Los2QCnVbdw0jvqTPKIubi74CqHew30NnNrcrfkpq3TXehjFwTaLNc
-	 EmefXxEcz/mWJETwlkiPN2kyegbZm0wfDsqrde+K5Cbw+OdkPlH9+HXDYds1dmnSunA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225147;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=PYHPdotXEsaowoVt+omlHvj2tN3B+6TF/1nc1tJwkVc=;
-	b=4yU6iLb8MUCof+p+vrAKj0Lagdj6PVqHqzkEu5ppVZi6RsOloH7DZ3lh/tKzy5a1czHy
-	 YyGm9MVWxE0UY9Xd/qu9aW8HdpWA+Yx4AI4QbgGFDdMBI/x4UvvhLxC0YvlypekGQAgcn
-	 pHIGLxAdQPV5dujhUwhCXFFQaj7yke4cPozswPbphJ/IuEp1FxVoNUsSdUmx8WWdvJW1K
-	 05fC9fGEnk1b/9WMPXsVNYwLkSxjGKrlWq1BELMlBVeOpu2e/dHUplHivXpMBGKQfn0ml
-	 Nj58PFpvH27FF70sMrnWg8dilRUekv40x1nZKGD2gBLHQRdDk23CVaQ8sid7vBbXxMQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=pass smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=GDS2CnmB;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=67.231.157.127
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796225220;
+	b=w0Q53wHWJfAage/S1p3FbDymBKCTcRqHcTpxzt50jnjesRRTYBgzbzeOYdQltq3mcTcd
+	 LdF9iD5bEq2oEAPNX3HethuQ60XTIyUq+IdM4yVIDu1KBIf3NUmN9EOWG4Q1DNeOb/Dcm
+	 QDrQ5JAzWKAitNceQb+A4ddGvMUpSjBD+LrfVFnnUN3oj3+i5KVdEZaPydtZVATBM9my5
+	 t85gbyWfFykkWoPwhCgxtgwi0MMORVcgJR46mOs+oA2Xpf53nfes0aErgt5KCuGvzUHq1
+	 PxDsmMA9Gql5MMYHQh1Dsjwq3MLBMlhfR9mDFUTLYG7A4B9Q/szHDslaR14TFLJlCmQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225220;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:CC:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=oEeIAVZPy74uCxd3xlMeE7XwHO0jvfHZ/n0YRXlduZQ=;
+	b=khMdNZrxw/ZtErs0unjgChd5P2DYvGQdsyiYJ6n/MtSPmme6cycApgQXD19vDUeTZdb3
+	 Prns3Fb9hEkkzuLeFien3ZdZUe6nniblfstmpEpy1aNNbV5FTIZRJ1xhgY07dDiJvH5a1
+	 furNBY3txHkC2Qwxh1DaL3I4br9nnHktEf8ZXx9/nzTUtwP3ux2mG+8XUFdV10kOJM5vt
+	 dPFy9c6RwmROLT5AdktBV++YOQvrHAO8co4+RoPzFtIiPxrc+7QyxYfP5dpGHIQyPNz4S
+	 Qk4xcIA5guAee4pWY8OWNmgkw98Qi6eqQbivwyZpYP6mhNzREgv3BrwadYHHQGBLKPQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=akamai.com;
+	spf=pass smtp.mailfrom=akamai.com;
+	dkim=pass header.d=akamai.com header.i=@akamai.com header.a=rsa-sha256 header.s=apr2026.eng header.b=jMkJWg26;
+	arc=fail smtp.remote-ip=67.231.157.127
+Received: from mx0b-00190b01.pphosted.com (mx0b-00190b01.pphosted.com [67.231.157.127])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF355606A322
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:25:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF355606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662B7606A323
+	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 15:27:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 662B7606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=akamai.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=akamai.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=GDS2CnmB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1796225137; bh=R5ZDSsWk595bh6GDM01Ik92Rd50SyMBsgwlGNQbbBso=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=GDS2CnmBmmaT554BHOLxtJ2V/RmFWhUAnwzI+GQ2F/GuqpgM2U7iAk29VFO3lsILL
-	 dYyYRsbEJPdfLGhMIlb3xwwzUuM2WYwCifW427D2exHLffPOOBh89xxPDREMO8L3KJ
-	 3HeaXwL+Th72k6YWQjQf8gdE7SwCOhMzun8RGIUSfOjx6c+5I004M/8dDhKAnLb5oN
-	 QwlR8EvdH2q6stS7KbNFEzuFdu66EqVJNxa0InIc2JIwLenP5G12aWGYqHvlvXFpSU
-	 dPRV4tx8D4kErLee3/U2Zg8tMSa7OPojvcyeKROdoBBGR5N8bRqiNqnbFEC5gN5lP0
-	 rUHVMyOCCv5rw==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id 1A663195A; Wed,  2 Dec 2026 09:25:37 -0600 (CST)
-Date: Wed, 2 Dec 2026 09:25:37 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: gregkh@linuxfoundation.org
-Cc: mic@digikod.net, brauner@kernel.org, gnoack@google.com,
-	jmorris@namei.org, john.johansen@canonical.com, kpsingh@kernel.org,
-	matt@bobrowski.net, paul@paul-moore.com, sergeh@kernel.org,
-	stephen.smalley.work@gmail.com, stable@vger.kernel.org
-Subject: Re: FAILED: patch "[PATCH] capabilities: Check PR_SET_SECUREBITS
- with ns_capable()" failed to apply to 6.6-stable tree
-Message-ID: <axA4cUecKrtHzg7r@hallyn.com>
-References: <2026120222-aspirin-anyplace-2c7d@gregkh>
+	dkim=pass (2048-bit key) header.d=akamai.com header.i=@akamai.com header.a=rsa-sha256 header.s=apr2026.eng header.b=jMkJWg26
+Received: from pps.filterd (m0050102.ppops.net [127.0.0.1])
+	by m0050102.ppops.net-00190b01. (8.18.1.11/8.18.1.11) with ESMTP id 6B2BqJuJ1741859;
+	Wed, 2 Dec 2026 15:25:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=akamai.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=apr2026.eng;
+	 bh=oEeIAVZPy74uCxd3xlMeE7XwHO0jvfHZ/n0YRXlduZQ=; b=jMkJWg26V7cp
+	61LNOA9ge6H6QV1gAbimxnggc2fTPqt3P+Gha6oWgSRjLMAl5NruKApee/x6epgc
+	IhDkAqr6QM64gV/rxcgN/J8tsho2on/PMXBvELhh86RVyi355F2kB0dmMEzcWqVe
+	I+d+r84/+PHhSP31gA6m0BQrh24OWTPlQ1KT1KsPtx6XqNAHE9ex50a7mTPpe6Af
+	F1ix22gLLmDd/d7GN4jFptbd1tzItOVJRGFgf5nqOLzysMZTJON5KeJVWVMbUmmO
+	kRaofTtHvRwPzHjOfMhjRVyCbVKqXh9CThS+P/kvGT242UkA9rTL4IPRTBYcUbqa
+	+07fHWUhYA==
+Received: from prod-mail-ppoint7 (a72-247-45-33.deploy.static.akamaitechnologies.com [72.247.45.33] (may be forged))
+	by m0050102.ppops.net-00190b01. (PPS) with ESMTPS id 4ja8sbhacw-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 15:25:19 +0000 (GMT)
+Received: from pps.filterd (prod-mail-ppoint7.akamai.com [127.0.0.1])
+	by prod-mail-ppoint7.akamai.com (8.18.1.7/8.18.1.7) with ESMTP id 6B2FMWOV012279;
+	Wed, 2 Dec 2026 10:25:18 -0500
+Received: from email.msg.corp.akamai.com ([172.27.50.220])
+	by prod-mail-ppoint7.akamai.com (PPS) with ESMTPS id 4ja83771y1-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 10:25:18 -0500 (EST)
+Received: from ustx2ex-exedge3.msg.corp.akamai.com (172.27.50.214) by
+ ustx2ex-dag5mb3.msg.corp.akamai.com (172.27.50.220) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 2 Dec 2026 07:25:18 -0800
+Received: from ustx2ex-exedge4.msg.corp.akamai.com (172.27.50.215) by
+ ustx2ex-exedge3.msg.corp.akamai.com (172.27.50.214) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 2 Dec 2026 09:25:18 -0600
+Received: from BYAPR08CU003.outbound.protection.outlook.com (72.247.45.132) by
+ ustx2ex-exedge4.msg.corp.akamai.com (172.27.50.215) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56 via Frontend Transport; Wed, 2 Dec 2026 07:25:17 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vAiSEAZ+SsYaI94Gu5TgbmXIwLlKcMFHreTEkCgStFoksQDvJQtL4CGpYSMZF+UpaxE+/erC5Kno51kcUzAq5Pdyg+OvhbpF4gbrbA+dRt8TkV+Ealy72e8lY8IGpGyFPoY+0uOg3hqzTivo98eIZSE38senJg+vqKZ9UfFGZsP45H0BCxsUgTCSXqx3aUzivb2+OWFwC419OWeP5hYm5gQR3Q/sv7jB+8kZGnq2ZqP5aorBhxtIGIl3/tBtux+ZYMNNsBuUzDOODuvc4uhN7S93D2s6HnIfWijYXRDqTVA/l9YzKOZ0qHiCO5/UtKXGqR81vl9+9GPLj65Z+fo6nw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=oEeIAVZPy74uCxd3xlMeE7XwHO0jvfHZ/n0YRXlduZQ=;
+ b=VJaqEq+JgUu3bhmdEI5IVDOIiEZL4oc0gd9Rp0h4uJFo4RqSViXTNH4b3YIuSKyduzAJaoOf94mWec/whjpfPGL+6BXnipDTkWjascUv83wC40TveuH233ucfSo35I1hUcQz0G43mtiG/LtBKLNpg40iYZTdZb3tYN+/FuaFm7mSEnwZcpdUlX0z7W25DFZhAP3mwKwVH4GlSpa3kr7IYxP7WrSA8iAMFVzmQK0CSvo6srhM9NBFkWtVe9PMYU/A+TqkQC2BCMB/2RNxIgu8WJA99OlBO9MXcwNRrOoC6c77kjKx/+4sMkQcRIcj4+b9zNZpG5IdVBaFIxhvvdDXmw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=akamai.com; dmarc=pass action=none header.from=akamai.com;
+ dkim=pass header.d=akamai.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=akamai.com;
+Received: from EA3PR17MB469859.namprd17.prod.outlook.com
+ (2603:10b6:303:30b::15) by SJ0PR17MB6497.namprd17.prod.outlook.com
+ (2603:10b6:a03:4e5::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 15:25:11 +0000
+Received: from EA3PR17MB469859.namprd17.prod.outlook.com
+ ([fe80::5e6:9cf9:9ca6:ea34]) by EA3PR17MB469859.namprd17.prod.outlook.com
+ ([fe80::5e6:9cf9:9ca6:ea34%2]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 15:25:11 +0000
+Message-ID: <fbf6a8b3-5e02-4661-93c7-eec45b243f16@akamai.com>
+Date: Wed, 2 Dec 2026 10:24:43 -0500
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] 6.18.y: HugeTLB vmemmap restore leaves stale struct
+ pages since v6.18.51
+To: Sasha Levin <sashal@kernel.org>, <stable@vger.kernel.org>
+CC: <regressions@lists.linux.dev>,
+        Greg Kroah-Hartman
+	<gregkh@linuxfoundation.org>,
+        Kiryl Shutsemau <kas@kernel.org>, Muchun Song
+	<muchun.song@linux.dev>,
+        Muchun Song <songmuchun@bytedance.com>,
+        "Oscar
+ Salvador" <osalvador@suse.de>,
+        David Hildenbrand <david@kernel.org>,
+        "Andrew
+ Morton" <akpm@linux-foundation.org>, <linux-mm@kvack.org>
+References: <20261201180905.2170289-1-jbaron@akamai.com>
+ <2026-12-01-1-daily-reply-0019@kernel.org>
+Content-Language: en-US
+From: Jason Baron <jbaron@akamai.com>
+In-Reply-To: <2026-12-01-1-daily-reply-0019@kernel.org>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CH2PR04CA0001.namprd04.prod.outlook.com
+ (2603:10b6:610:52::11) To EA3PR17MB469859.namprd17.prod.outlook.com
+ (2603:10b6:303:30b::15)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,131 +144,137 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2026120222-aspirin-anyplace-2c7d@gregkh>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: EA3PR17MB469859:EE_|SJ0PR17MB6497:EE_
+X-MS-Office365-Filtering-Correlation-Id: 97c6d866-d624-43d6-6620-08df5088747c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|376014|7416014|23010399003|22082099003|18002099003|261009223027099003|261022075727099003|261022105027099003|261028144727099003|261026140227099003|4143699003|56012099006|10067099003;
+X-Microsoft-Antispam-Message-Info: pln2TPcDWoMFK/W4v/ENsUOgDBKmKEwadkds0sV3/emxPScIBuwLQIJsJB9RtqkJsO/kcaehqkuOvlk/yqrkk07eUtL6vuPQl2u5FMib7+muKkN4VNQxN1lZzQuaXSWCWB6H8os9bmeou3+5k8QEa7JHNyib+bJivKaSY74eGI5Be7k5JVBBzkzQdnL2GRT2mFGyCwmaMZadOlb78U77Ez6EIEyHSD88mU7oBrsEDzqmwBl6PamO/qtPZGvmQOZ18jU/tQntlG+bxiJvyGzJxHKM/tRBGk97NPGocDoSq6J+vVqwZVek0wX7AP8TSP/1hzm0FUtcmj5YIwG9DQQ99mihs5i2pLLcJdX7uGWDvQT1/VlK61VDdRDOwEarcM8ParJJumh1AMfqmLVi8TyvwAOBZJQYQU1fb8hBgLrOnpdm6g3H1nBZ1uGBnfAZtabLYEpDRA83w9LwWyHNfWEDxTBONLZBbKAWszuhYrKhSQ9/0GlC9nBSuOV/CnkQbukpRiIUobx+/h2QZOHifJ1bRWk9ot9DOgTsQMEtnTG4GzQsiptuWX27V64Mc7UhNq8RUFQhSpaSmH4G4JhpLQNRIaoOHmP9ReIzFZsHGJ9vUqSscDE87H1icWAD6bZm15Ut2D7Lz6eYXOnoFOwehIuA5fcF1a2Hpf1Nj/Ay2ns5U44=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:EA3PR17MB469859.namprd17.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(7416014)(23010399003)(22082099003)(18002099003)(261009223027099003)(261022075727099003)(261022105027099003)(261028144727099003)(261026140227099003)(4143699003)(56012099006)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZmJub05qTnFIQ1h1TUxmVjY0M0Q1K01DQUg0TitMT2lFRGNuL3REdDY5OWJk?=
+ =?utf-8?B?RXE5NDM3QTZnN2tPM1ZCYXhHUzdkSnNGcGovSGk0WTBFMzB3MDh4d2tjRDNs?=
+ =?utf-8?B?YXVHS1k5bi9yRmJMRTh0L1liRDd3SXhGYWU1WlV4cGZEQlVFQnJGOHVObll5?=
+ =?utf-8?B?S1dIZ084ZjBFbGthaG43RHR6Sk1LdVI3TElFZjcvN243SzZsUld2bXcvYmhD?=
+ =?utf-8?B?MWM1cmJFaUhFSWJMUnN2ZmZTcExRVlhqNHpHY3B4TWFpZk9NaXBWVDdHSVpZ?=
+ =?utf-8?B?TkdEbFE2ank4UXliaVhHdEo1QnAwQ0NoWHZIM0M2L29mb1MwSXdEejRUc2Fh?=
+ =?utf-8?B?dStYNHB6TGR5SHZHS2JiQ1EraUloaEttWmZVSkMzRGg3YTdjZ1lWcnJpRE9H?=
+ =?utf-8?B?aUxoV0h2bHpCbnF4ZWFmcWExenlrQlZMNkpyWFUxY3NSQnRCZHVoWHhSZXZM?=
+ =?utf-8?B?MGxzNFl0QnpSdGRUelIrSmFBR0xTUEd6S1dGMFNGckFWb0wzSHJhZ25sQXcw?=
+ =?utf-8?B?QVUxbHZMaStQQWVPTlNxTUhuZElFUmJkNEpjUWU4V1Q1YUdFcTRhbWF0NkpP?=
+ =?utf-8?B?NzFDK2RBRWlnUm9hVDhsdG5VQVZYMWMrMXE0UXg5K2sxbmVJZ0h0NmFTSWJk?=
+ =?utf-8?B?azl1cHowQUt1U0d3S0ZSUmhYckRRU2hadXVFWVdzWkdWNm1Eb2ZZQy9YUCtS?=
+ =?utf-8?B?R2JFMEhuUjkvZnZ2eVA2aGFsV0VacjNjRkFRT0h3ZUxMbENnS0xQSDJxRUht?=
+ =?utf-8?B?RFlqbXBqbG5YNmJhbWFrVmx4eHFqVjdvUGxVaFprZkxGcmN0V1gzYmN6L1hG?=
+ =?utf-8?B?TmhNMnBuVVBiUVlPd2cvU1VicDFzeVk3elZlNmt3VUdjVGlNRUQxT2plZUZ5?=
+ =?utf-8?B?dCtsWnNrTEdkQ1J6R2dxd3RabkZ6Vk9ZRjVMRGhJNFFSVDdjTExubDRYSW9L?=
+ =?utf-8?B?dnBOQmpMQkdUWGgrdCt0aHVjK0Y4TmV1L0dZWjN5blNhMmJ2TlAvaWV3RVVG?=
+ =?utf-8?B?eDh0V3hXTlY3SER3Y1ZpS085Q3lBK21ia0RZcUFsSjVZWmlJSWtjaXJlM0I0?=
+ =?utf-8?B?Q0VBdldONG9FWFhaVDd5dCtJUmdwaU96WEF5UGdHQWVFNXhDQmxjTDBYYTFB?=
+ =?utf-8?B?YjV1ZzZNbUV2OSt3Zi82N2JNRjM3Rlo5YmlObk9RYUozRWU2cjJUc1oxdkVX?=
+ =?utf-8?B?c0ZPM3JNYXBETkc3SitDaENJWjArOFBZYXAwaVZob21RWEJMS3hnYUxCcXJj?=
+ =?utf-8?B?WE9nKytGWWVyZDJOaG9ZN1J3K09LMElNcWV4MW1MWE9aaVVINEhBUlZLVWwy?=
+ =?utf-8?B?ZGR1UkZuZ1B5SWZMMW5tQzg0RVBzU1VITG1jL0ZVZjlSakkvUWtRekFRODBC?=
+ =?utf-8?B?UWRGbFhXb3JKSlJGTUhEKzhCaHpYZXpORHgzRmErdWx2NzdZdmZZdnduTXQ4?=
+ =?utf-8?B?QkFJdW9ISVoxK0RML2tmQmJDMEZUSEx2c0JZOGRJS0pFTmt3Y29HemdUcDk3?=
+ =?utf-8?B?T1RpTzdCN2ZiU0g5Y0xpZlByZHFhMUVjUXRHSTNScnNOVDZvakFlQmo3T3RE?=
+ =?utf-8?B?UUxOSHpGWkNsUThHWGxxL2QwdFd4Ny9zNGVub1hGaHBhMXFRRy9ZSEowOU5J?=
+ =?utf-8?B?OXpkVVJNSUVBMG85RVpwYXF1MnFnZnhoZHVYRDhqNk5VVjM1VjBJc3ZNTXgw?=
+ =?utf-8?B?enFDdWhPR0RLYm1YYmpyWUR6a2drZXJTSk5xR3E5LzdteTQ4OTBNV3pnOENv?=
+ =?utf-8?B?bjVvMVNIdHpqYk1ra1NURXAvdHBZZ0tMMHdjOTMxVzdKdVdESjcxV1NvZnps?=
+ =?utf-8?B?Y0h2QmpQcVl3Vm5CUWRWZzVYcTBmanplSE4xY1lGdFpCK0ZTeFJ2NW1OYmUw?=
+ =?utf-8?B?RGtheldFZi8xYk5UYkNiM0pFME1XVW1XVTYzbWxZdTBma2pZaDVwNUdWSjVk?=
+ =?utf-8?B?UjVIOXJ6eWlEZHBNczdRb0VWalRTbEZ1SWRGa0pqK0F3YWxad3JEckFtdUtq?=
+ =?utf-8?B?bWQ2U1ZyaGN5bUw1QmZmNDdWMkVjUjRSSmJqdUpkdEtiTmk0aitYK3cxRENo?=
+ =?utf-8?B?WkxyRHVDcHFLdjhZd2M5YVY0bVN3d1BRVHF1ZXVaRG9PQlRmb2dxeVZiWEkx?=
+ =?utf-8?B?NlQ4NEtuYjZ2N1ZjeVpQY2doVFJuUldvTnZBVWlvdHFhcWswVUgyTkVOWXVI?=
+ =?utf-8?B?UGp3dVlwTWtLSkM2WFZ3eTlkUitRaERKVDlqRWRjK1FrRHlocnhwTWF1RFlV?=
+ =?utf-8?B?cDFZZmpydW9XcDdhTHhOZ3Bmc2tPRFpDa3VoNlZ4YzFtdFQ5WjZUREdyR1ly?=
+ =?utf-8?B?dFN5cXg4dzl6M2tObXpBcDlTdGdPVGVaZWZWQ2Y1UWI1OXVyY0EyUT09?=
+X-Exchange-RoutingPolicyChecked: op2Nl0JuW5CWRnlc1ExtYCYUR5/RUICN2v5pCzr/boi8qcy9L1/XMBrKkh9r6rsIvidasZ43GXv8QE1g12XXZBihX7KBi5HGzCKQQAEEUw1ZD2bhIFdU4uhO3tLHToyE6W9DPmDTnzju9RGgFRtzf0lmu6AskzhiKKCbVoX+s+bTCB98OCazHNwfnY7jtdC4KvEL/Gf6BnE5mKMkDM/NMgFg/dv88N0Ei5NjppJZelPsz1I0rOs6eKPt+kGBXdkE0KmPLn0xR5ItrzDlBDldMJXUp+34m1c95lSE6O3pWXK+Sgsdz5et58xPwhXWtwvdADxYCa3QT7PDZYGokE2qaA==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 97c6d866-d624-43d6-6620-08df5088747c
+X-MS-Exchange-CrossTenant-AuthSource: EA3PR17MB469859.namprd17.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:25:11.1182
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 514876bd-5965-4b40-b0c8-e336cf72c743
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MglAybhSqoQkiREQ4UHOjjVEgBVn0aldlK/NCX7Ns4A1d+/iBTsuoxMOQEqX0UIwCIicBYe/X6d4FmXQJRdFgQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR17MB6497
+X-OriginatorOrg: akamai.com
+X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=11984
+ signatures=596817
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
+ bulkscore=0 spamscore=0 malwarescore=0 adultscore=0 suspectscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.19.0-2611040000
+ definitions=main-2612020061
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MSBTYWx0ZWRfXy7WYmSJT+zay
+ dC1rnHmXmjkVyl+Q3lzXD2Gaviq/9Vt5zyeEJRwxIQvyvwRFEVBrJzq40jH9lKUGwz9tHtucRSe
+ mSlChZJkFKz5JSr2vvvM/T4txBed6bg=
+X-Proofpoint-GUID: v0ci1WqMt3x5_PJRybG_p4bqsKHLydKE
+X-Proofpoint-ORIG-GUID: v0ci1WqMt3x5_PJRybG_p4bqsKHLydKE
+X-Authority-Analysis: v=2.4 cv=ROcmjIi+ c=1 sm=1 tr=0 ts=6b10385f cx=c_pps
+ a=3lD5tZmBJQAvN++OlPJl4w==:117 a=3lD5tZmBJQAvN++OlPJl4w==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=Ifg-1AOnLHOf1gn6spyb:22
+ a=Pq72nHwyFlvh3xMh7ENp:22 a=968KyxNXAAAA:8 a=zZ1lGP458JNaOKxFhD4A:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MSBTYWx0ZWRfXy18y49Rc0gr1
+ /LkLyA39JM98Y10DrPB7Tw0RLnZfA5Qd/KYSo7i9/IeXa8+t9e+LfftTAPvcepsIuBBDz5u8ewd
+ 1Tt6KZZPE0Qp4QTRo04H5EHeUWAM6RH34zXU1rGkRMbBSInD88hzJ0KWQkMJzvwnAB3qKyaCK55
+ TKuLMmXcDmCTeE/AJ8WakXWD3klaPVOVOssZgQmahqj57QrFAfi47Wt4OFqoDFWqRmrBZT+v/yy
+ EnBZWK8XGnZsecuQ/+RHzkap2LDQP5eO6z/p8Bqn1Lxkdm8NcG80kg5ODcoKxJTgTl1M81xiLGA
+ vnJ+hY0cvcZ/eUaQ9e2XYbidYmGDNzD0/wm6SpfcW2C6qDE481bXC1mOS2/NijlQptlJoTgSmJS
+ o6H1o3V2P1N3VK0Jzy5ovS6+YboCMwu19Ppv/dGuMieD1XxE3Ei7g4dUdanI4fqspvvsRBPsWaf
+ 4bpSLS4xvfHnzWwuzKw==
+X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=11984
+ signatures=596817
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
+ lowpriorityscore=0 adultscore=0 clxscore=1015 priorityscore=1501
+ malwarescore=0 bulkscore=0 suspectscore=0 impostorscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612020061
 
-On Wed, Dec 02, 2026 at 01:59:22PM +0100, gregkh@linuxfoundation.org wrote:
-> 
-> The patch below does not apply to the 6.6-stable tree.
-> If someone wants it applied there, or to any other stable or longterm
-> tree, then please email the backport, including the original git commit
-> id to <stable@vger.kernel.org>.
 
-Hm, yeah, Mickaël, is this really needed for stable?
 
-> To reproduce the conflict and resubmit, you may use the following commands:
+On 12/2/26 8:48 AM, Sasha Levin wrote:
+> !-------------------------------------------------------------------|
+>    This Message Is From an External Sender
+>    This message came from outside your organization.
+> |-------------------------------------------------------------------!
 > 
-> git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
-> git checkout FETCH_HEAD
-> git cherry-pick -x 2ff5a29db0f542226d5bd029459de9703fc2a2ae
-> # <resolve conflicts, build, test, etc.>
-> git commit -s
-> git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120222-aspirin-anyplace-2c7d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+>> Reverting these two commits on v6.18.66 fixes it:
+>>
+>>     git revert --no-commit d73f79d1a2c2 daeffb841bb9
 > 
-> Possible dependencies:
+> The revert of the c7bde43f6daf ("mm/hugetlb_vmemmap: fix incorrect vmemmap
+> restore in rollback") backport is already queued for 6.18 and 6.12. Could you
+> test 6.18 with only that revert, keeping the c0b495b91a47 ("mm/hugetlb:
+> refactor code around vmemmap_walk") backport?
 > 
+> Once you confirm, Muchun's adapted fix
+> <20261130035130.2441486-1-songmuchun@bytedance.com> will be queued for 6.18 and
+> 6.12.
 > 
-> 
-> thanks,
-> 
-> greg k-h
-> 
-> ------------------ original commit in Linus's tree ------------------
-> 
-> >From 2ff5a29db0f542226d5bd029459de9703fc2a2ae Mon Sep 17 00:00:00 2001
-> From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-> Date: Wed, 18 Nov 2026 15:54:28 +0100
-> Subject: [PATCH] capabilities: Check PR_SET_SECUREBITS with ns_capable()
-> MIME-Version: 1.0
-> Content-Type: text/plain; charset=UTF-8
-> Content-Transfer-Encoding: 8bit
-> 
-> PR_SET_SECUREBITS checks CAP_SETPCAP with cap_capable(), which skips the
-> LSM capable hooks, so a task can change privileged securebits despite an
-> LSM denial.
-> 
-> Use ns_capable() instead, as PR_CAPBSET_DROP already does.  Move the
-> check to a helper that only requires CAP_SETPCAP when needed, so that
-> changes limited to the unprivileged securebits still do not reach the
-> LSMs or set PF_SUPERPRIV.
-> 
-> Cc: Christian Brauner <brauner@kernel.org>
-> Cc: Günther Noack <gnoack@google.com>
-> Cc: James Morris <jmorris@namei.org>
-> Cc: John Johansen <john.johansen@canonical.com>
-> Cc: KP Singh <kpsingh@kernel.org>
-> Cc: Matt Bobrowski <matt@bobrowski.net>
-> Cc: Paul Moore <paul@paul-moore.com>
-> Cc: Serge Hallyn <serge@hallyn.com>
-> Cc: Stephen Smalley <stephen.smalley.work@gmail.com>
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Serge Hallyn (AMD) <sergeh@kernel.org>
-> Fixes: 3898b1b4ebff ("capabilities: implement per-process securebits")
-> Link: https://patch.msgid.link/20261118145431.2551578-2-mic@digikod.net
-> Signed-off-by: Mickaël Salaün <mic@digikod.net>
-> 
-> diff --git a/security/commoncap.c b/security/commoncap.c
-> index d47ab3022343..9794a594bdd9 100644
-> --- a/security/commoncap.c
-> +++ b/security/commoncap.c
-> @@ -1283,6 +1283,26 @@ static int cap_prctl_drop(unsigned long cap)
->  	return commit_creds(new);
->  }
->  
-> +/*
-> + * Doing anything with securebits requires privilege (go read about the
-> + * "sendmail capabilities bug"), except for unprivileged bits.  Indeed, the
-> + * SECURE_ALL_UNPRIVILEGED bits are not restrictions enforced by the kernel but
-> + * by user space on itself.  Only checking CAP_SETPCAP when it is needed keeps
-> + * LSMs from seeing (and logging) a capability check for unprivileged changes.
-> + */
-> +static bool securebits_need_setpcap(unsigned long old, unsigned long new)
-> +{
-> +	const unsigned long unpriv_and_locks = SECURE_ALL_UNPRIVILEGED |
-> +					       SECURE_ALL_UNPRIVILEGED << 1;
-> +	const unsigned long changed = old ^ new;
-> +
-> +	/* For legacy reasons, a non-change requires privilege. */
-> +	if (!changed)
-> +		return true;
-> +
-> +	return changed & ~unpriv_and_locks;
-> +}
-> +
->  /**
->   * cap_task_prctl - Implement process control functions for this security module
->   * @option: The process control function requested
-> @@ -1346,28 +1366,9 @@ int cap_task_prctl(int option, unsigned long arg2, unsigned long arg3,
->  			/* cannot change a locked bit */
->  			return -EPERM;
->  
-> -		/*
-> -		 * Doing anything requires privilege (go read about the
-> -		 * "sendmail capabilities bug"), except for unprivileged bits.
-> -		 * Indeed, the SECURE_ALL_UNPRIVILEGED bits are not
-> -		 * restrictions enforced by the kernel but by user space on
-> -		 * itself.
-> -		 */
-> -		if (cap_capable(current_cred(), current_cred()->user_ns,
-> -				CAP_SETPCAP, CAP_OPT_NONE) != 0) {
-> -			const unsigned long unpriv_and_locks =
-> -				SECURE_ALL_UNPRIVILEGED |
-> -				SECURE_ALL_UNPRIVILEGED << 1;
-> -			const unsigned long changed = old->securebits ^ arg2;
-> -
-> -			/* For legacy reason, denies non-change. */
-> -			if (!changed)
-> -				return -EPERM;
-> -
-> -			/* Denies privileged changes. */
-> -			if (changed & ~unpriv_and_locks)
-> -				return -EPERM;
-> -		}
-> +		if (securebits_need_setpcap(old->securebits, arg2) &&
-> +		    !ns_capable(current_user_ns(), CAP_SETPCAP))
-> +			return -EPERM;
->  
->  		new = prepare_creds();
->  		if (!new)
+
+Hi,
+
+I've tested v6.18.66 with only d73f79d1a2c2 reverted (git revert 
+d73f79d1a2c2), x86-64, CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP=y with HVO 
+enabled, booted with init_on_free=1 so the page sanity checks are on.
+
+The reproducer from my first mail now exits 0 and dmesg has no "Bad page
+state" reports. Unmodified v6.18.66 reports on the first run.
+
+I only exercised the normal restore path (shrinking nr_hugepages). I
+did not test the vmemmap_remap_free() rollback path that d73f79d1a2c2 
+was written to fix.
+
+Thanks,
+
+-Jason
+
