@@ -1,54 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269151;
-	b=Xzzg2pasxAmRCQsHxWE94bpDG0LPa2C9zrILAJrg1fTqD2kT7sgDJlBUg8xl0wr8GQAP
-	 zgj8yB4OCoXiy8KrsG76NEw6Vby8hrbiy2D/zCIDl7RvGjCo/QaqoWhj7TFH7qPJ3VQtd
-	 SClBC08HJk/UyB5j8INNMQqsW2AybVQ5ImvYHF2av+R2QkyZTYuk2JmlS8SkhHEQ2tTB1
-	 BadC8sz6KH7jUDOAuWMnEf8VJY3n0cs5a+N10xdiOvF2XQaXodMqii+BnOOl7RFPOGRSd
-	 pNwXHALZmG6ZkR2fooIj8YECnrwnulOdk2vuDdBkNZWowArhzpIC1wr+Tr2gFs2NYWg==
+	t=1796269455;
+	b=p/7FmLClfHI85loSJ34xFJ8hjI7pfTsrn82dbEvf1ynzdSjkQKoOTDF/BwAAelSNqRFy
+	 ZG+zXCDUedc9Vy8kqSNzsnsdw6Yf5hnOZrlRTf7rCMVD0El3aONHgmCaobP7S6ytr99R8
+	 Rv5NfDpgAhO5h5kA1hy5TVE7e46NT0WCCPeUD5EyfKVFhd1DfkagTsiL2zxOZoyh+IhVv
+	 QpgxYuPY43vNLH+zUlASlUC83ND6v7YJ5AiJcD66xyMROSzvvEe9E+g+BB1Uk0sRwc1FL
+	 8g8Irh1mtma7Ckqu8okUSkuO3f5OGNMh5/zj5lMkfBOPxiO3OhKp3o2/8oCoHI3avPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269151;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=blEO32N6p+D18qnZp4Cbyw2MjATQb+MOP28gHLBkiM8=;
-	b=AHYxLO/4z2ha1ft5OdkNSeCewvL1qY9pxRT0kuZBszntmo/DiZAU+t7064+/GxR3COmG
-	 Iwbtp/+i4bNk7JEYnocqpN4tPQyLUoXGgUDqtpCj0dKFTssfX+S5OFrDo9TKN7MZq4V4f
-	 WdX1tjyP7zzE5rGKqIZQ0jsSYCi1Lc7ODqTBCYxssF/Y8TgrdWQvacQL10LyffnnXhvJB
-	 ONq+rtVCpmGLL1bZkm62wGjK/uUgKKUSS01D5jU4bIyAiBs+JTr5abrBoE4PRdo9SaeqX
-	 h7f1RaFRaFFVmZRJEt6Ja5Oz5J6eAHcyK6S6vkbagmL5LA8I7ZyqDdlkVjUeJc+r5SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269455;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=sb1azQpr1q6o1NSjpdjznnMGXRIRoQNpp6NFvhGx00c=;
+	b=0hVSmBTvDxE+oCYpj4Eoa+NPrNQK7/oTiroOrqitkh0i56zPxm7yG6sLagSX0UeJzmmj
+	 8BP2O3G42DrKTfLt0INbtS1S9SFkRzDOAgXSiKby8TWF75ZIxU9SS8nw2uBL0DMsTBNGc
+	 WgMWaxlGqAMvUBpKRlmeLLCpMvQ00x7OYJ/L95O2ALMOgWx8yn6DViyls4neWHN6ovFgU
+	 e5MXS2nJpgXwFTn/iSqE5w1lirWIb30WE8itzLha2YMnXhqW7BUyjrnLaegXZC1DF4j2B
+	 ybIAS0Q3YSVQxErWt/L+iL8+UOyjo7g05M0dS34ifux+m+cLdha2ybw3dOjuJiwRDVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fR4OULus;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A6B9606A32D;
-	Thu,  3 Dec 2026 03:39:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A6B9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowAB3f5BW5BBrQaVFAg--.18528S2;
-	Thu, 03 Dec 2026 11:39:02 +0800 (CST)
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: Nishanth Menon <nm@ti.com>
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Tero Kristo <kristo@kernel.org>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hari Prasath G E <gehariprasath@ti.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] pmdomain: ti-sci: skip unrepresentable power-domain IDs
-Date: Thu,  3 Dec 2026 11:39:00 +0800
-Message-ID: <20261203033900.60325-1-pengpeng@iscas.ac.cn>
-X-Mailer: git-send-email 2.50.1
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A17606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 03:44:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36A17606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fR4OULus
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8a05b210703so6568558b3a.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 19:44:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796269454; x=1796874254; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sb1azQpr1q6o1NSjpdjznnMGXRIRoQNpp6NFvhGx00c=;
+        b=fR4OULusreYG3S0SnfYJs6KuJuEMtAARWPEW/B0jfvIWGdBh+bvUbqvqFAYk4C1FXe
+         QDY0vuirC/CG3VrwBOiFlKoKNd7xxVKU63JygUaabxt4omfa7Gp/cqeXcvkLsBfvCtRg
+         UbrxqXfLVRhoIcX1VKhsGrJ8O2VX2bbdD9VwZAi/js5oMgv5X4bIKE7ieCiWwpza6SaT
+         faTbqrjg25C/7pCMGZqN3kmZU3D4ian4J0fKIKseVQHLpzMQzbI7cAe9EbRW26Z8AlYW
+         szJ5ZmjDVO3799rTgLy28kQ7lXGDKadZOvodjTmENCTizDwjNtW30XfmodNAnnhkUSgl
+         1U7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796269454; x=1796874254;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sb1azQpr1q6o1NSjpdjznnMGXRIRoQNpp6NFvhGx00c=;
+        b=rt5Vyb8oa/tT4hrw0+J3xZPDcZ27tb+59W8GlwJ7kq6Bthbg0VrkKh7EWVA3mOwchC
+         m9QtfglVanJQt77PuJ/Y5+OKRXW0KPN/LQ7J7nKhnbK6K04oMVVo545/9ITV9JPXUhDe
+         fqN2CqXYMDd3W+wi9Hns1d+7YM2hvureCx8lK6jEwEUFM7I+/YUaQsjiBuNdqh1MpMSy
+         ZYSERLUlQ7DsdIwbq4iGNwFu1XEt0IAqapUNnQKGr8zK5F8V75M2XnSXnzvPeE2x0Leg
+         KnUYUqmi1DTCdgNgPEYWl6v+iG1RNT0anoXIQc0Mmae7z1bQwd+dcTawIvZo2lUzb8iF
+         pj1w==
+X-Forwarded-Encrypted: i=1; AL+hErG4SSfMS0F1JuK5pumZsBMPptQcOid0r5T3634kSW9dxf6UaFi5NZ65+38lZa7zFSVjPZamhec=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9keCD7awJ+kp8mPqsFieZ7J8ufPNiVMo5Q9tFeT+A1ZQmDeh6O
+	LMSqbhlTq94Hcu8AhrL014cGN1XmhMupvyYrZbGninzCGHd18zSxRcuw
+X-Gm-Gg: AZFdTZfT67BvJZkaNpunq9/lRGfwKFgEzzmqQ9ZzQraE5qfrPStdyzAtY76LgNtUwf1
+	NHvGTQtzUvk0ZQjzZKwYAMB3Nkts8SXbLqr0LpWUEtpyAI792/ue4RhoReqzXhFlvczo+fmZhkx
+	dG3D86W8eIIL1HdnSpoCnaM+tsOOTn11RPDxnecIT3nfyqPri1BFC59czs7rVx5xoyFDu4UT47H
+	+A7xzVz5CTg8PqXHY/TwrQAIHIVYW7xSFB+qhQkXbmfBz5ImRU3o23IUGTqmxRD+eiqkghG0uYF
+	kBLqdiQTDtdbm8z7EeRwWm0erhflgXEvVsqo+xpIRaou028HCklrZB16TgJZM7C5lZF9Ni+h4NU
+	3vihhHfplcOmKJCpSPN4yezJgs4X9fTzFyT3l4Q9wRcVFMj6hDVTqk1ooQcN3th5UD3SW8tynWI
+	YCnZKvIdkCxnBfosP0O+G8ASAJoRz8mQbE1xwMaSb5Sne1h/4ISA4Tq2m765Nqn172sjY1P4+kM
+	zBnkCKz0SB7saoTG5Gg7urVY5047Fte1Tn2JDtCjg6ErAZ1rPATshgpEemYMZ7Mcb6YrOM9c8Sl
+	HX3edk27hdhwxbSH5NPSb84D4rRKeUW/a8caGMtAhaqkpYt9rwwihUJbObR4u3IFfNGcKyn7qVU
+	WauQg0M7K5eJN6SuIfEM8FjUw6MsEG4p8d5DoxH5hpx4Ne4Ba9DJr2N4=
+X-Received: by 2002:a05:6a20:2f98:b0:3fa:43b:3b86 with SMTP id adf61e73a8af0-4014bc4a0c2mr44925142637.47.1796269453979;
+        Wed, 02 Dec 2026 19:44:13 -0800 (PST)
+Received: from localhost ([153.61.198.247])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873f16b41sm22900920b3a.56.2026.12.02.19.44.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 19:44:13 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 03:44:12 +0000
+Message-Id: <DNASDMQJJZTS.3JOB8WIUNZKRX@gmail.com>
+Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
+ "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Kui-Feng Lee" <kuifeng@meta.com>,
+ <stable@vger.kernel.org>
+Subject: Re: [PATCH bpf] bpf: Skip same map struct_ops link updates
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Paul Moses" <p@1g4.org>, <bpf@vger.kernel.org>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>
+In-Reply-To: <20261202053703.938201-1-p@1g4.org>
+References: <20261202053703.938201-1-p@1g4.org>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,64 +106,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowAB3f5BW5BBrQaVFAg--.18528S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZFWkWw4kur48tr47AF48Xrb_yoW8ArWxpa
-	yDta1Svr4kXF4Utay8Ca48uFy7Kayftry7Ca48Gw4jvr1DXryDWrsYqFW29rnFyrW8tF45
-	ZFnIqFy8Zr1q9FJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9214x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
-	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
-	6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr
-	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E
-	8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFV
-	Cjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWl
-	x4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r
-	1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_
-	JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYx
-	BIdaVFxhVjvjDU0xZFpf9x0JUyMKtUUUUU=
-X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-The domain count is the largest DT ID plus one. U32_MAX cannot be
-represented by that scheme: it wraps the count to zero, but the list
-still carries the ID for the final table fill.
+On Tue, Dec 01, 2026 at 09:38 PM Paul Moses <p@1g4.org> wrote:
+> Skip the callback when the maps are identical.
 
-Skip that reference during collection. Valid domains can still be
-registered, and the existing xlate range check rejects a later lookup of
-the skipped ID.
+> @@ -1409,7 +1409,7 @@ static int bpf_struct_ops_map_link_update(struct bpf_link *link, struct bpf_map
+>  	mutex_lock(&update_mutex);
+>  	old_map = st_link->map;
+>  	err = bpf_struct_ops_link_update_check(new_map, old_map, expected_old_map);
+> -	if (err)
+> +	if (err || new_map == old_map)
+>  		goto err_out;
 
-Fixes: efa5c01cd7ee ("soc: ti: ti_sci_pm_domains: switch to use multiple genpds instead of one")
-Cc: stable@vger.kernel.org
-Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
----
-Changes since v1:
-Add Fixes and stable Cc. Skip just the invalid reference rather than fail
-probe after other domains have been initialized.
-Previous version: https://lore.kernel.org/r/20260722041142.95204-1-pengpeng@iscas.ac.cn
+This changes sched_ext too.
+bpf_scx_update() always returns -EOPNOTSUPP. The patch skips it.
+BPF_LINK_UPDATE with the map that the link already has:
 
-Codex assisted with patch preparation and the changelog.
-Current review: Codex (Assisted-by: gpt 5).
-Static review only; this revision was not built.
+  struct_ops              bpf/master      with the patch
+  ----------------------  --------------  --------------
+  tcp_congestion_ops      0, broken list  0
+  sched_ext_ops           -EOPNOTSUPP     0
+  Qdisc_ops, hid_bpf_ops  -EOPNOTSUPP     -EOPNOTSUPP
 
- drivers/pmdomain/ti/ti_sci_pm_domains.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+sysrq-S disables the scheduler, but the link keeps the map.
+User space gets 0 for a scheduler that doesn't run.
 
-diff --git a/drivers/pmdomain/ti/ti_sci_pm_domains.c b/drivers/pmdomain/ti/ti_sci_pm_domains.c
-index 50898dc43310cf998660cd93e3b9f5488cc827d4..ca7444a5259d67eb55b4dce78729cac7d3e60f09 100644
---- a/drivers/pmdomain/ti/ti_sci_pm_domains.c
-+++ b/drivers/pmdomain/ti/ti_sci_pm_domains.c
-@@ -248,7 +248,8 @@ static int ti_sci_pm_domain_probe(struct platform_device *pdev)
- 						   "#power-domain-cells",
- 						   index, &args)) {
+The bug is in tcp_update_congestion_control(). Fix it there.
+
+diff --git a/net/ipv4/tcp_cong.c b/net/ipv4/tcp_cong.c
+index e3f462f..5658f24 100644
+--- a/net/ipv4/tcp_cong.c
++++ b/net/ipv4/tcp_cong.c
+@@ -148,6 +148,9 @@ int tcp_update_congestion_control(struct tcp_congestion_ops *ca, struct tcp_cong
+ 	struct tcp_congestion_ops *existing;
+ 	int ret = 0;
  
--			if (args.args_count >= 1 && args.np == dev->of_node) {
-+			if (args.args_count >= 1 && args.np == dev->of_node &&
-+			    args.args[0] != U32_MAX) {
- 				bool is_on;
++	if (ca == old_ca)
++		return 0;
++
+ 	ca->key = jhash(ca->name, sizeof(ca->name), strlen(ca->name));
  
- 				of_node_put(args.np);
+ 	spin_lock(&tcp_cong_list_lock);
 
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
-
+pw-bot: cr
