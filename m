@@ -1,55 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278501;
-	b=p0RVEddnI6+miCGtwQD92qr094/QP9i8AfNNxWYgrBQkkd4d7D9GTraXxykATe7ilzuc
-	 gSfm/VmIUwC7elsI7oDRLfKub6W73yMuyN86v1B1l+XbOf9ZgXM6niyQxkfZlwSd4rhG9
-	 0NZPszeHPQl4KfkBy3BHrHlpQU1+7b3IUbQmVo2OfBag6EjKmHdbuuUolXnkpzbFAxy+z
-	 UGKj39rtQaMfxe2wlqHm7Ep93fSkfrC1//eMANc7wVgrlpnef5lLduxA1n2qWhQC/nI4k
-	 gdBXmInwqX3H9GoBdQtdYhzzPWtk40qAafo2trYYmOI4f0qcXJgVGfjC4yftLADylow==
+	t=1796278610;
+	b=sHazyuKFsK1hMapII3jT1tYNxly1ckMBUb5zOLF2b2SQHqoYjR5AyrKb9QL6rQVPF1p2
+	 o1qPtTkInQkD040dLlq+d+5NR1n0l49U9xbgJIDwiYAcJ2loFPkNGNYSYo7HgiYvCOV7D
+	 ZGZ0fhmaorYLq6p6li3Py51VcTbX8zSPzdRGei4xdncoPUm+vUXShRujbmVrld0eewUge
+	 mIWtU85VSH6yal2ngf9LQD4fJpodqh4dVV7kgid13yb/fFPvt9HlwIu8drrQi/EG25AAM
+	 Qv/aIoME+5PI4v6ksXARtC1pTSBT9sUITzwTmzE/CQ5tk3Ej12pYrbFacGiNKktfkrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278501;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=bVQtDPdDjt2zgzktUHLnuUHIpdNlSRPZQFZ1E9O/kVM=;
-	b=qnHdVk3gD3+s7wv0Im7VKbGi+R8r+TWXv9flAonGP3/cbrkQlay66OXFRo9olMXhLe6M
-	 QgEo5cWjXwaucT/opLXrAoUhCSOpPSFPDfZSBSwc/3739zn/u/+41o7oNw9Wwzu9FKx0+
-	 IVrzi84fKrS8DFvtN6Qw821UWyYgWUeYFT8g0wzjJv8LZxG5E2c1tyLWz6RSmx1wSabIA
-	 nmXEEqKQkvt5JL3RA0KlhasS9J/S2OgqTYSgiFkEQcPXwyjsbmMi1ZxTCu7RVLhgq2E8+
-	 4mxO+0YR3SETY1O5s5ijadXIYDzRhOaEMw8FqfHlOUFNwJI0hrrPrYpwvjfdYpNbYOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278610;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ot02C+xm0HVt7vnuYPcZDlhjBH6tY/jnf/RI2+ACEaY=;
+	b=40BJZ1X8ZKgReXWEfKldpCB5L3YRYJP+TeB7nzdf0B80Rj2sbFVPO1eqU2nKP5wRqO0c
+	 v/lryAcHpGIQbqJ1i2QtaFFjdEmf5qilvZgmSvECK1FGKKEhhmDLQcDteBb1ubJX16b0+
+	 wTedo7/2Ve8sVF7NTncBE9HJsZ2sIipghIbpM1KMLQoCucTPZyohmPo95o4EkUC4JTEe5
+	 s6iGwONOB+bbqMLKQhzm+rmQJnOU17mKYFuDFvds7fsyuMryX9wIzSWjzkHSi/0WTNTW7
+	 Zlog/yBPjwn+PdYaMUzXzTS+INJIwdpDdj07CLqB1/ywy2JwcrGSSM9jNgiYpZ+yTNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q55SOXc0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fastmail.org;
+	spf=pass smtp.mailfrom=fastmail.org;
+	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b="OLrSRnl/";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=5GCK5y8K;
+	arc=none smtp.remote-ip=103.168.172.156
+Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEEFB606A335
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 06:15:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4552D606A32C
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 06:16:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4552D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q55SOXc0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 956F41F000C1
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 06:15:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796278500;
-	bh=bVQtDPdDjt2zgzktUHLnuUHIpdNlSRPZQFZ1E9O/kVM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Q55SOXc0l6aVbbRep9DX63veX+7k1vq7W5KYzxyQp22htuG5fXhy2H2Ua4isqGAbS
-	 Cf5+E/IV+ziwhuNh0hCETAWNkQve9nD+I7zyplRlFmlIl7p4IfXwu8dAmAw7oGEEYR
-	 CvrYBqmSxi9DS9fmGU1moOuvv/VwtP63GyIrOZzvS4/0TklD8NNaRZ/kEuEy0buJ3h
-	 Qju3cS7i9l4hc1BPeYF4FxBxArUk7vEBiQy/N5+MBuC895PP4KuMAEDnfX2pYG5X98
-	 k/rgC7ayk7iB5Z4kIDHdjFkDlRnraLkycE8oavFpS4YGMOUFf+1EM0w2fJJIACaEhh
-	 BS7Suv/FuMPMQ==
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so2219505366b.2
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 22:15:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHWeobEiXYyELKO+A+XxpfcSwBoEsvOVT9FcJA1C7Ik3yesQutZZ/HVBAFOpOjQDv4xafO0JCE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8dVMQ9Xp+fNyFUl8MBaT2SJV22C0buq40TnrqIfJeqF4LAVAL4
-	VRMAgHRx3FwpDoGS0cAJULC37fozdoEXuDRfsLPt83PWKqsNZX0YzZfGWPpKp4j8X60053okesA
-	oupDdjOESxu0maKrpsF+52yjZzmTCBvk=
-X-Received: by 2002:a17:906:5908:b0:c3f:d8f2:f08e with SMTP id
- a640c23a62f3a-c513aad1aa7mr2550082366b.44.1796278499310; Wed, 02 Dec 2026
- 22:14:59 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=OLrSRnl/;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=5GCK5y8K
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 442F31400171
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 01:16:48 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Thu, 03 Dec 2026 01:16:48 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm3; t=1796278608; x=1796365008; bh=ot02C+xm0HVt7vnuYPcZD
+	lhjBH6tY/jnf/RI2+ACEaY=; b=OLrSRnl/AR+OaBcixwihhBvg62aQxcq+r9RB5
+	K1KHdYo8WGPZVgJa4vPqQElj5UApLX/ixw1S7+vzsxPCzTEBhUaWKn0NSrv31B5A
+	6SrbXFqo+D3qx8erhY5W69hx6tPJYgAsQ1zoffIpGroaMHNJnJTV/yEIsnvUgg5o
+	MNB0c6J33qKAXtbWvmCih1TE6MLk4N2Myg+O1nF9MAD1ultoVIhjxhkOWDpJ2zqc
+	Abck2xFWj2PqEcxwKXK226kJVwMcFN1M2p/yecD0Dc1eZrGKwxoc7ZqMt8do9W9R
+	KW2iIIFgP4945L8IKrfn0sDFnJWhl5bJKcikPMOIoKMHjbXdQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796278608; x=1796365008; bh=ot02C+xm0HVt7vnuYPcZDlhjBH6tY/jnf/R
+	I2+ACEaY=; b=5GCK5y8K8nx5DFMimVPN61/fcBhWMEtSwn1y1x+Iwk8MOqCHZ1j
+	mtnfhspExynVYe81Q88Tet4VcwOFy39pIHf+z93NZrchW/ewKENWeKcTkLzwHWN9
+	TisqwK29fuO9KfEIFr1mYVIXb9mHr1zU5RfTVL6ZdILMdYVrK6LOUuFYi9fPu02/
+	Dw8JyirJgj3n+xPzyvoGiS+qxyzcn2Ih69A4W/SbT1ll26P2nBL1NnyRNjYeZ1K0
+	ACPhOfpJyOPKt9p3E8m9jG4MEiW+s7rDIutCqa4qkp49PUSc9pigaBH8vd79f8/E
+	hSETJNo0exrhbhplg2Gf9lHSCCknlLxbxLA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796278608; d=fastmail.org;
+	mf=PGljYkBmYXN0bWFpbC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:t/F4Hij5AjfAc9ZeFfi4cxLbwOULleTDndYaGGtrfzw5++z
+	OXorwW9cHkMz0dwTG3itg0feU0Yx25DVledZ/5Y/0gkzPzTvwnU6zoirnLc9K5fv
+	8uRHGgDsKOiHOfBRTvNzaPSVQiK3hQliUY+pFxoFO+o0Get0BlN62xbtFlOPTgKi
+	SViB5lmoDoo9Z8BDttUm0gMXsGicnqfoDKWAbTbQCSPAH1ndDo/ZfURqzKBJU38e
+	6WFGXf5WIfEog0IggF26XFhJovTIzOfi+Cg1UtIG/nEk2ghu1rzwta9neXNtYtHI
+	FV4tF3qvo4M/SB9XlCBYwP0dtrOyYnmrZ7z08VA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:nPJiN7Ugakjhnz3cOD5ihrz02brcGhDAW5qrOOO17/M=:683BzjReP566Pr3GgQRwuUzqa/SyVSjrXc4w1kx3MpI=;
+X-ME-Sender: <xms:TwkRa6U-bsLhjNn7WKwDZOvf6rpu_OVLj814ptky1TcfHoK5Jrd5_Q>
+    <xme:TwkRa3RYBDp5iD5zf8C2LqJpMQrKGgyEAXhelgyiJiJBh43TO94ScSa4PhdNrN0O2
+    Y3HwS7g2m68jaXsCdVpv4jeaALV8oEdiCtzrWta5GdmBIxeokGxY0mzpw>
+X-ME-Received: <xmr:TwkRa8m19gUGLw7ZzYgCNp9enGgEqJtyNzJXxDXtr4dpifqI3dMv2JQHWezi7qS6>
+X-ME-Proxy-Cause: dmFkZTGl2XMVflgap77JxhuGYiihEgXS8kXKO7x0nJMrdgSeOuEoq3GE9S4yHH/EJiemQI
+    0mnZQrqEVckKUGjBcSgoRIs1+v4nu0i2/s3HKwdWr7Bg1IfgkaVZFVaa+cwmyT96i0HF14
+    U3j55U2UihA9x6xQw/gqBuVwZJgJ8ITFnT7YEJHfBP5Bq/gd0dxMMxAFsY3usv/dcDsGC1
+    3juvdtB6dZ19OO/0KHEROqo43e+oQiKvH6Kq4a0gHIWKFQEzoJIjVLc6WH0unxLbcnu1aZ
+    EPB3nsT2N15b6f/uYwyO1lSWI4tGxDZRzhAyeAZ8gz7Zp44WkQ/eLBzQlzbbXx0lcEMebq
+    suIk7aYX7ONNtf34MMUWHk9ujB/V372v2tGN+/NwLKII+bjUWv/3EfyLxDIqLn/+1T56na
+    pcnEH6yZBIpWqUnh79O9bXXsEb0oBHM97KnHVNZLsK92rSE79P/GqMzDou4va7o1IaWZo/
+    Lw4jdTo9IqSPD2oSEsxl25kFdk0ChqA2l/ThKra5d6bYz3Q4xQOPjNw7MShOeXoqkcJQMk
+    SWIMvYGI4aTX5J4mUwbyiNCM5UuK1Jxuomf1SzLgLJroZ6pz+pvoPcxkcZpi16G+lhdJXG
+    +e2XuTnvqLXyPVZWzSVqBygviIv+lZ7b8LR21CQ64JpzYB/L/RjG3EPPy07g
+X-ME-Proxy: <xmx:TwkRa15c92a59Jee34zULJNfnXyL5kJCBeWeIdDNmQOc-b_1msLSSQ>
+    <xmx:TwkRa6gj0TJb_d1khmA51mo0P_IRhhfAGdlid9lkjy8IWoag3WUMfw>
+    <xmx:TwkRa6EZXqaj9BSgPFczPZba9carTTmk30LhKWR2uulCYp3rbFi3KQ>
+    <xmx:TwkRa4RNEDMsPutFFmWZxmRnfnmqSGJXaVxxV3T2LC4KEXJDN8F3yA>
+    <xmx:UAkRaxKCy6i-Ak9w0nIZ7mCMnMTOsHRthBbY_4dI-2Vz1BP2j8_E5avN>
+Feedback-ID: ib53e4b78:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 01:16:46 -0500 (EST)
+From: Ian Bridges <icb@fastmail.org>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	linux-cifs@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] ksmbd: use wrap-safe durable handle deadlines
+Date: Thu,  3 Dec 2026 00:16:36 -0600
+Message-ID: <20261203061636.3016138-1-icb@fastmail.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,30 +125,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202012941.2332340-1-icb@fastmail.org> <20261202012941.2332340-2-icb@fastmail.org>
-In-Reply-To: <20261202012941.2332340-2-icb@fastmail.org>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Thu, 3 Dec 2026 15:14:46 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd8Z90HksbnP3SZnOPq3b5WJWdd-keATQp5DcHophkTs2Q@mail.gmail.com>
-X-Gm-Features: Aa3M54qm_Vd48Yja02flFOBjmpoXwjPC2Znem5Rr5BBuyuIFB_ry1TeGSpsQvo4
-Message-ID: <CAKYAXd8Z90HksbnP3SZnOPq3b5WJWdd-keATQp5DcHophkTs2Q@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] ksmbd: share one stream object between the handles
- of a named stream
-To: Ian Bridges <icb@fastmail.org>
-Cc: senozhatsky@chromium.org, tom@talpey.com, chenxiaosong@chenxiaosong.com, 
-	gael.blivet@gmail.com, linux-cifs@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
->                 /*
->                  * Attach the stream only on success, so that a failed lookup
->                  * or creation cannot delete a stream when fp is closed.
->                  */
-> -               fp->stream = stream;
-> +               rc = ksmbd_stream_get(fp, xattr_name, xattr_size);
-If ksmbd_stream_get() fails with -ENOMEM, the xattr is left behind.
-Please allocate the stream object before storing the xattr.
+Durable handle deadlines are stored as 32-bit millisecond counts
+and compared with ordinary integer comparisons. If a timeout crosses
+the counter wrap, the handle appears expired immediately. Reconnect
+then fails with STATUS_OBJECT_NAME_NOT_FOUND, and the scavenger can
+close the handle before its timeout expires.
 
-> +               if (rc)
-> +                       goto err_out;
->                 file_info = FILE_CREATED;
->         }
+With HZ of 100, 250 or 1000, the millisecond count first wraps five
+minutes after boot because of the initial jiffies value, and then
+every 49.7 days.
+
+Store the deadline in jiffies and use wrap-safe time comparisons.
+Use durable_timeout to identify timed handles, since zero is a valid
+deadline.
+
+Fixes: 520da3c488c5 ("ksmbd: avoid reclaiming expired durable opens by the client")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Bridges <icb@fastmail.org>
+---
+Tested on ksmbd-for-next 030c481c019b, on x86_64 with KASAN, in freshly
+booted guests. On the base, a durable handle whose timeout ran past the
+first wrap after boot could not be reconnected. With the patch, the
+same reconnect succeeded, and a reconnect after the wrap succeeded too.
+Before the wrap, the durable handle tests now give the results that the
+base gives after the wrap. Otherwise smbtorture gives the same results
+as on the base, and KASAN reported nothing.
+
+This also affects smbtorture. Its durable handle tests ask for the
+maximum timeout of five minutes, so on the base they fail when they run
+within five minutes of boot.
+
+This patch was developed with LLM assistance.
+
+ fs/smb/server/vfs_cache.c | 17 ++++++++---------
+ fs/smb/server/vfs_cache.h |  2 +-
+ 2 files changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/fs/smb/server/vfs_cache.c b/fs/smb/server/vfs_cache.c
+index 7db0a52dd4ae..b157aabc7828 100644
+--- a/fs/smb/server/vfs_cache.c
++++ b/fs/smb/server/vfs_cache.c
+@@ -1234,9 +1234,8 @@ struct ksmbd_file *ksmbd_lookup_durable_fd(unsigned long long id)
+ 	fp = __ksmbd_lookup_fd(&global_ft, id);
+ 	if (fp && (fp->durable_reconnect_disabled ||
+ 		   fp->conn ||
+-		   (fp->durable_scavenger_timeout &&
+-		    (fp->durable_scavenger_timeout <
+-		     jiffies_to_msecs(jiffies))))) {
++		   (fp->durable_timeout &&
++		    time_after(jiffies, fp->durable_scavenger_timeout)))) {
+ 		ksmbd_put_durable_fd(fp);
+ 		fp = NULL;
+ 	}
+@@ -1408,7 +1407,7 @@ int ksmbd_invalidate_durable_fd(unsigned long long id)
+ 	}
+ 
+ 	fp->durable_timeout = 1;
+-	fp->durable_scavenger_timeout = jiffies_to_msecs(jiffies);
++	fp->durable_scavenger_timeout = jiffies;
+ 	ksmbd_put_durable_fd(fp);
+ 	if (waitqueue_active(&dh_wq))
+ 		wake_up(&dh_wq);
+@@ -1916,8 +1915,8 @@ static int ksmbd_durable_scavenger(void *dummy)
+ 					continue;
+ 
+ 				found_fp_timeout = true;
+-				if (fp->durable_scavenger_timeout <=
+-				    jiffies_to_msecs(jiffies)) {
++				if (time_after_eq(jiffies,
++						  fp->durable_scavenger_timeout)) {
+ 					__ksmbd_remove_durable_fd(fp);
+ 					/*
+ 					 * Take a transient reference so fp
+@@ -1934,8 +1933,8 @@ static int ksmbd_durable_scavenger(void *dummy)
+ 				}
+ 
+ 				durable_timeout =
+-					fp->durable_scavenger_timeout -
+-						jiffies_to_msecs(jiffies);
++					jiffies_to_msecs(fp->durable_scavenger_timeout -
++							 jiffies);
+ 
+ 				if (min_timeout > durable_timeout)
+ 					min_timeout = durable_timeout;
+@@ -2111,7 +2110,7 @@ static bool session_fd_check(struct ksmbd_tree_connect *tcon,
+ 
+ 	if (fp->durable_timeout)
+ 		fp->durable_scavenger_timeout =
+-			jiffies_to_msecs(jiffies) + fp->durable_timeout;
++			jiffies + msecs_to_jiffies(fp->durable_timeout);
+ 	atomic_dec(&conn->stats.open_files_count);
+ 	write_unlock(&global_ft.lock);
+ 	up_write(&ci->m_lock);
+diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
+index bc1955b87855..26e10093b2ae 100644
+--- a/fs/smb/server/vfs_cache.h
++++ b/fs/smb/server/vfs_cache.h
+@@ -152,7 +152,7 @@ struct ksmbd_file {
+ 	bool				stream_del_pending;
+ 
+ 	unsigned int			durable_timeout;
+-	unsigned int			durable_scavenger_timeout;
++	unsigned long			durable_scavenger_timeout;
+ 	/* CREATE action returned when this durable handle was established. */
+ 	__le32				create_action;
+ 
+
+base-commit: 030c481c019bec1fcb3fd66287ad80dfbdc1b62f
+-- 
+2.47.3
+
