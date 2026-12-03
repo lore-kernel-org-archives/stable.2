@@ -1,65 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299380;
-	b=gdhMS7vAIPiu3Zd0+TyQPw8iS4FMwHnoheNQtLmoqF0EapxfClZtI/yVfk+HZLg8mxub
-	 ud8VRYG7EwVlz+FgW44AevBjuACfYIiUnacgrs9EGsVC2KXJPAThfUfgF4Nmhxw/Je/v3
-	 Q/d6e+kwc4+sS1GjaAziXuZob7OEQ/sg2AtL1Ppj0Yn4ni/CfwB+7QdeEnTTwcVqrP0Of
-	 E/nLQl3AXSouq8jyLSTknEvxSdtY2rtjdnuIERd4goISNZoWdeE+x1wYHLC+EVQym+Ulw
-	 Gi/zcRcuLv0qIEFhyphRQeXqLwjIH66TJB9R1YKZztkxffUvyNqE3hJGnPNPgUWEW4w==
+	t=1796299541;
+	b=Ayng64rpKnYRSiyN7qkkfQ+cKwQ9MWN6iXfDjPLHxDusyXrKbSWigxQ4X4oFjVfw3gMF
+	 zfCBd4/KUuXiJ15z5CYL4bdwUPcnfxVfOMmsoh5WcRyOZiBqPXDAzwnaWVuP3ghc5fJJg
+	 jizuY2ow+sNxI539CT8Ake4BG3sHdvZ7pTm5RQ0wGmJc7p0eNX7oSK1EdoXpaMAOOBdrn
+	 df63m6Tq5s/t/ItUCx9zZVvN4ixz0sfbEuv8BrkIkj+HLwepvOI5Il3AFzkPLQjOfoi/X
+	 sZCV6zWgKMu837J1A0NJAMf5kTd4f041dSl1NKV2o15SeCg3J+Tf/3LCs3dqmaFBX1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299380;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=gDn8NvoOQj2OKA2vFO7EELB5vVtUAs7VjU1ml85U20Y=;
-	b=mOVpchHsNErYYIT5PAXvy89IPYduMcfyUglz/ry9MNOl+drTx/77MZM6KaNbglz3Yl9z
-	 rw7WhspMWde2Ze/xe6MMhcl+x/Hg3Bs8j2nMDBXA0DqyFfS63Pmkl2Pgb4AOhl4Xs37VS
-	 5U9e8/s3j5QVcmGiJ5dS06xDMFNkqaHRXGEdL23uI6uQgEIcMooDcZK7/R355YPizBjOr
-	 ckkViFPa6OVhjAvtDpBIGVMOBp4xuGQ4JB3PS3E3bj3GIgW+wUypReTmAHj55qe8PszHo
-	 eNknvo+gZO1R/ix0IEYfc+Mf6iWwwcYHnDxLGZjRhmQI43kZMSK3AeJdxR8vUbqMmOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299541;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=QR4nnYMYWj31wBSB34r4nob6vDGvg78oP9qiy6EULDY=;
+	b=tJoeTsQQwOudukZ30P1yWqi4fjxmTzeTcD9ZAQWmY7HqxH5HL4dsjlDwfCSjAxsR+Y7C
+	 HPXBLIEgXMA1QOPO/0zvMmY02NK861i5CDbUAdey9o1VQG6vT+8o4I0JXmkJdILVBQCgP
+	 IPkZcI7MhzK/iy5QLoSv1dg5l7VFXzcjirbO22EXp8U+nJde98Tq24ee4Sr3OdX9ajLzl
+	 4WDF3honBk3XH4QVvy0SyD3ZeEj45wM9at4gyvB/kEFOH5/b+vtHDGJ2DP6tfVxHZY3jB
+	 MD9s8WRDt1a/mmXazd1qMFl+/wUJf3kiJEig/WVDMTIDrzOMn4PAz8pibatiqEyCAzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sondrup.io;
-	spf=pass smtp.mailfrom=sondrup.io;
-	dkim=pass header.d=sondrup.io header.i=@sondrup.io header.a=rsa-sha256 header.s=protonmail3 header.b=WKECWUFb;
-	arc=none smtp.remote-ip=79.135.106.113
-Received: from mail-106113.protonmail.ch (mail-106113.protonmail.ch [79.135.106.113])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+gtGVym;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94211606A32D;
-	Thu,  3 Dec 2026 12:02:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94211606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sondrup.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sondrup.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 550716079CF5;
+	Thu,  3 Dec 2026 12:05:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sondrup.io header.i=@sondrup.io header.a=rsa-sha256 header.s=protonmail3 header.b=WKECWUFb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sondrup.io;
-	s=protonmail3; t=1796299375; x=1796558575;
-	bh=gDn8NvoOQj2OKA2vFO7EELB5vVtUAs7VjU1ml85U20Y=;
-	h=From:To:Cc:Subject:Date:Message-ID:From:To:Cc:Date:Subject:
-	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=WKECWUFbi7wA4XEFTFC8FtNsPP/PXaHuNQyRApjY4GPdR07OqLw19nrVSpAKoMd3+
-	 PhcITzj8iLNuk0WNDDvvCirdTNCGFW6GpmvpdG5eWpr14+Ka0LPUX4OsiRhrhkTMUB
-	 FKBfEzRNHJY4NCtk4QBqMrRagG6objJqIhltp7K1Uz8dtyGaW4cKoNvrM7wpOMscav
-	 HL2VgS2nuqagvjinYAblFtnbwnWGAdfQFly0ncBD79+sr5UZj9KSFHE3BMNpP8ty91
-	 bWVWeZKAFBGeH4sL06jD7yxef/aPXKLDKwtNOEBLsIwR0jc3ucJdqH73bbTi6OHEVD
-	 bVJridMvQSt9w==
-X-Pm-Submission-Id: 4jgCtk0grwz1DDXX
-From: Kim Sondrup <kim@sondrup.io>
-To: David Howells <dhowells@redhat.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
-	netfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	selinux@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] cachefiles: Use the cache's credentials for reads and writes
-Date: Thu,  3 Dec 2026 12:02:10 +0000
-Message-ID: <20261203120210.2-1-kim@sondrup.io>
-X-Mailer: git-send-email 2.52.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+gtGVym
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB3B81F00923;
+	Thu,  3 Dec 2026 12:05:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796299541;
+	bh=QR4nnYMYWj31wBSB34r4nob6vDGvg78oP9qiy6EULDY=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=J+gtGVymVWMCckQUSQvaM6xveyRemeJDvCWrWL041wbP7PgTashKFWCTIrLV7SWRh
+	 JZKgGd/8o2tZvEsD/Qhb1yKySO2v0H0fniTY2vN9n97zHBPVwvoGKyO/vbBmma+Z4z
+	 GRhWRJpKJyt+sPB9t1FcxJ9jINQErRMUnbpyNnuu6ohnirMWTWcFf/+tKflar51wWr
+	 K0Opl+oltjqqujRCKPFctw30xn78Hg9zelZTdKmImdFHAqCPDFT6q2AccGLkksFiGT
+	 7QqYcno+91Ikkt1CDNCz+Oo7St7HbdYB97olBlN7qNIRh3DVXAv63epiIjOtg+AlfL
+	 Dtz5LTo9LIeqQ==
+From: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+To: Jason Xing <kerneljasonxing@gmail.com>, willemb@google.com,
+ magnus.karlsson@intel.com, maciej.fijalkowski@intel.com, sdf@fomichev.me,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, Jason Xing
+ <kerneljasonxing@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH net v4 2/2] xsk: fill in header offsets for TX checksum
+ offload
+In-Reply-To: <20261201075731.36746-3-kerneljasonxing@gmail.com>
+References: <20261201075731.36746-1-kerneljasonxing@gmail.com>
+ <20261201075731.36746-3-kerneljasonxing@gmail.com>
+Date: Thu, 03 Dec 2026 13:05:37 +0100
+Message-ID: <871p7y36y6.fsf@all.your.base.are.belong.to.us>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,126 +62,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-When a confined task (such as a container or VM running under
-container_t) reads from a network filesystem with fscache under SELinux
-enforcing, every cache read fails and data is refetched from the server.
-Furthermore, since commit e2d46f2ec332 ("netfs: Change the read result
-collector to only use one work item"), in-task copy-to-cache writes
-(such as through memory mappings) are denied as well. Each failure logs
-an SELinux denial:
+Jason Xing <kerneljasonxing@gmail.com> writes:
 
-  avc:  denied  { read } for  pid=... comm=...
-    scontext=system_u:system_r:container_t:s0:c355,c657
-    tcontext=system_u:object_r:cachefiles_var_t:s0 tclass=file
+> An XDP_TXMD_FLAGS_CHECKSUM request is turned into an skb carrying
+> CHECKSUM_PARTIAL by xsk_skb_metadata() where csum_start/csum_offset/
+> ip_summed are set.
+>
+> However skb->protocol stays 0, the offload never actually reaches
+> the hardware and checksum ends up being computed in software:
+> 1. harmonize_features() strips the checksum features on devices.
+> 2. ice_features_check() rejects the frame on NETIF_F_HW_CSUM capable ice.
+>
+> The frame layout comes from user space, and request.csum_start is
+> already the offset of the L4 header from the start of the frame. It is
+> checked against the L3 header length found in the frame, and the L4
+> protocol has to be TCP or UDP with a matching csum_offset, so the
+> transport header is known exactly.
+>
+> Only the L2 length has to be found, by parsing the Ethernet header and,
+> when present, the VLAN tag stack. skb_header_pointer() is used for that,
+> so it works for frames whose data is not in the linear part of the skb.
+>
+> skb->protocol is set to the outer ethertype, as the rest of the stack does
+> for in-band VLAN tags, so skb_vlan_tagged() and vlan_features_check()
+> keep seeing the tags. can_checksum_protocol() and the drivers get the L3
+> type through vlan_get_protocol(). The mac header is anchored by the
+> previous commit ("net: reset the mac header in __dev_direct_xmit()").
+>
+> A frame whose L2 header cannot be parsed, whose L3 type is not IPv4 or
+> IPv6, whose csum_start does not match the L3 header length, or whose L4
+> protocol and csum_offset disagree is left untouched, so
+> validate_xmit_skb() keeps deciding between hardware offload and software
+> checksum as before.
+>
+> The patch is based on Maciej suggestion: 1) do not rely on mac header that
+> probe in AF_PACKET uses, 2) use skb_header_pointer and walk vlan tags to
+> inspect the accurate location of each field that existing drivers
+> possibly use.
+>
+> [1]: https://lore.kernel.org/all/arKm5gCaERk6MaGA@boxer/
+>
+> Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload suppo=
+rt")
+> Cc: stable@vger.kernel.org # depends on "net: reset the mac header in __d=
+ev_direct_xmit()"
+> Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+> Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
 
-Cachefiles opens backing cache files with the cache's credentials, and
-Documentation/filesystems/caching/cachefiles.rst ("Security Model and
-SELinux") specifies that it should switch to those credentials when
-accessing the cache. However, cachefiles_read() and __cachefiles_write()
-do not switch, so vfs_iocb_iter_read() and vfs_iocb_iter_write()
-revalidate access against the calling task's SID via
-security_file_permission(), which gets denied.
+Thanks, Jason! The skb path is... tricky. :-)
 
-Switch to the cache's credentials around the read and write operations,
-matching cachefiles_prepare_write() and cachefiles_issue_write(). Primary
-access checks remain enforced on the network filesystem inode, so the
-task gains no unauthorized access. With this change, cache reads and
-writes succeed under SELinux enforcing with zero denials.
-
-Fixes: 047487c947e8 ("cachefiles: Implement the I/O routines")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kim Sondrup <kim@sondrup.io>
----
-Notes:
-
-- Testing: Tested on an NFS server VM and client VM running SELinux
-  enforcing with cachefilesd, mounting with -o vers=4.2,fsc. A podman
-  container (container_t) reads a file twice, dropping the page cache
-  in between.
-
-  On 7.4.0-rc5 (Fedora Rawhide):
-  1) Reading 512 MiB with dd (readahead):
-                         cache reads  failed  NFS READs  AVC denials
-     without the patch        1022      1022      1024        1022
-     with the patch           1023         0         1           0
-
-  2) Reading 64 MiB through a MADV_RANDOM mapping (netfs_read_folio):
-                          first read            second read
-                          cache writes  failed  cache reads  NFS READs
-     without the patch        16384      16384          0       16384
-     with the patch           16384          0      16384           0
-
-  On CentOS Stream 9 (5.14.0-769.el9): 1024 of 1024 cache reads failed
-  without the patch, 0 with it.
-
-  On the Fedora debug kernel (PROVE_LOCKING, KASAN, DEBUG_ATOMIC_SLEEP),
-  both tests pass with no KASAN or sleeping-in-atomic reports.
-
-- Note on netfs ordering & dependencies: Moving the cache write into the
-  reading task also allows a confined reader to reach a pre-existing netfs
-  bug where a truncated cache write (e.g. from an unaligned RLIMIT_FSIZE)
-  causes a NULL pointer dereference in netfs_retry_write_stream().
-  That fix stands independently and has been posted to:
-  https://lore.kernel.org/netfs/20261203104718.2-1-kim@sondrup.io/
-
-- AI disclosure: Tracked down, investigated, and drafted with AI
-  assistance (Claude, Gemini). I have reviewed the code change myself; it
-  cleanly follows the existing cachefiles_begin_secure() /
-  cachefiles_end_secure() pattern already used elsewhere in cachefiles.
-
- fs/cachefiles/io.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/fs/cachefiles/io.c b/fs/cachefiles/io.c
-index d05059822..3f68faf19 100644
---- a/fs/cachefiles/io.c
-+++ b/fs/cachefiles/io.c
-@@ -83,6 +83,7 @@ static int cachefiles_read(struct netfs_cache_resources *cres,
- {
- 	struct cachefiles_object *object;
- 	struct cachefiles_kiocb *ki;
-+	const struct cred *saved_cred;
- 	struct file *file;
- 	unsigned int old_nofs;
- 	ssize_t ret = -ENOBUFS;
-@@ -159,8 +160,11 @@ static int cachefiles_read(struct netfs_cache_resources *cres,
- 	trace_cachefiles_read(object, file_inode(file), ki->iocb.ki_pos, len - skipped);
- 	old_nofs = memalloc_nofs_save();
- 	ret = cachefiles_inject_read_error();
--	if (ret == 0)
-+	if (ret == 0) {
-+		cachefiles_begin_secure(object->volume->cache, &saved_cred);
- 		ret = vfs_iocb_iter_read(file, &ki->iocb, iter);
-+		cachefiles_end_secure(object->volume->cache, saved_cred);
-+	}
- 	memalloc_nofs_restore(old_nofs);
- 	switch (ret) {
- 	case -EIOCBQUEUED:
-@@ -310,6 +314,7 @@ int __cachefiles_write(struct cachefiles_object *object,
- {
- 	struct cachefiles_cache *cache;
- 	struct cachefiles_kiocb *ki;
-+	const struct cred *saved_cred;
- 	unsigned int old_nofs;
- 	ssize_t ret;
- 	size_t len = iov_iter_count(iter);
-@@ -351,8 +356,11 @@ int __cachefiles_write(struct cachefiles_object *object,
- 	trace_cachefiles_write(object, file_inode(file), ki->iocb.ki_pos, len);
- 	old_nofs = memalloc_nofs_save();
- 	ret = cachefiles_inject_write_error();
--	if (ret == 0)
-+	if (ret == 0) {
-+		cachefiles_begin_secure(cache, &saved_cred);
- 		ret = vfs_iocb_iter_write(file, &ki->iocb, iter);
-+		cachefiles_end_secure(cache, saved_cred);
-+	}
- 	memalloc_nofs_restore(old_nofs);
- 	switch (ret) {
- 	case -EIOCBQUEUED:
-
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
-prerequisite-patch-id: f31e2ece0968c9e7f898df7223a32b9a39fa7f79
--- 
-2.55.0
+Reviewed-by: Bj=C3=B6rn T=C3=B6pel <bjorn@kernel.org>
