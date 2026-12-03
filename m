@@ -1,59 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286511;
-	b=Xfmq6XRKhRoLolhRf97afvznkYs1V8I2ER9hh2NgmbLxRefu9Kk3u2YyRSo4rPnLLJDy
-	 oOrlKYc74obWboGs7D3ph7djq+fv/wdidEIB1hU/FzWHu7NAGIlkFaNqZfE1LpiJpuKcF
-	 VKy0jczxH7lxm6E/R9e0uiiF0VtzytmqOqf7Y5Obnr1z7JflNigc44DlK+7R23c/BPeEp
-	 tFgRLD7Up+ZhhIHCKH0BTKk3ZKm8xPrYFZDtTSlno8zsH5une66jMngF4FBqEwwLhbzEu
-	 fVdQR3tIHOuhb4pp0LVzld2E6WYmEz06fiTsyuXAv87+If+gXzDBgCM+I4SqEIBQdcA==
+	t=1796286512;
+	b=VP/ViMje+EB7RLiDoKNH3MLV10K7wxHM+RK7UQ+H7Q80CEe6tWo3wGBb3Eu3KMERPy8F
+	 aru0uvqA8FS7tUnptBKwyn7nsX4lCO/wcekby+5BL0FwAQsGaNUTejFtvGEF51nfz8V5D
+	 oPlqOix+NBCCOg2DtoM4Og23FoL1GFyuE22T8a86A/xVY4i/gyJXTRWpgU6WTC/i/kK5h
+	 zBIs5uQRFW11ciZubj/3bIY2oHNM8QCsgW11lx7kN5oH2uHzNtqoEOOw5bmAW1mW9MRcO
+	 W6UAkLaV4ik26hpLld247BCl5Z0DTeQe13dIr1auOCk8GbcJkvffJAw4SKVbYvVaQzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286512;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=AMtrj1s+Ea9N0NJyGrmikOVvUHqulkVuJ8Lth7CY/OQ=;
-	b=rQAs10x7db3uzBZ2PiVps2rwbw51xeuksYJbfLlVyQw3T6tGimzMzfZ/O5fsGdIUggz/
-	 N7VVfZh7uoZyNHk8Vw8z9hQZ4BEq42rSa1ZMFPKzeOV3SyHp7srkV9YbuXsVOK12Ulm9K
-	 odr6IhF4XxmemJW48L4jpfVB0TT/Q4tW8tFVy2JzD9VI34B88U1pTO+PNu5blkEVTq4DR
-	 HehTdCZ+HxdKGQABI76jDWJOdaNDKsJGalT8lS4R/HvFekt9d1jDP/1lqq6a8NbqVvCbg
-	 PyVoeNxd54TqUxYDVzeKYDtfdsP+VIIxf3XSpQOL7vFp8pkMsq8qUxlpg8iIV4si8BA==
+	bh=OHHxTT/9Y1B1h+0FduedyiG8SGRCgh37xD+Uk3cWjVI=;
+	b=ScI90n63VpOoulqmBX5j1N1mBKKrCKmEaYRdi5r7H2Hx8VTSVflN64m448n710V7VIyb
+	 qZM0t+qC40GzYfU9YTveeoJF5Uap7wu2NW0QsCVJWnMw7nkx1UlHKr28zKwaZm8Ik5CwH
+	 bvcUAQrONqVQlpalyn6yyZjWgh4HxgZTz+oGPPyGqCJbFI1az7+TfM2Aqy3HfaBgNNQuX
+	 X9flotreAf+B2qfypDqALwPF9w14x032FwGQXO87ERq1uGL53y0IfcZhwI8fU6L2RzwLq
+	 tBEHd4cD/Xw7VP8JjUOEUd9d4GRO6qYBdcxYICxgVsL3tGHgZpqJmsFYenkB9IBi+BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbKLF8w+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUrnxMAe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59275606A33A;
-	Thu,  3 Dec 2026 08:28:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE01D606A336;
+	Thu,  3 Dec 2026 08:28:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YbKLF8w+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C36D1F0089F;
-	Thu,  3 Dec 2026 08:28:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fUrnxMAe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D9F51F00893;
+	Thu,  3 Dec 2026 08:28:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286511;
-	bh=AMtrj1s+Ea9N0NJyGrmikOVvUHqulkVuJ8Lth7CY/OQ=;
+	s=k20260515; t=1796286512;
+	bh=OHHxTT/9Y1B1h+0FduedyiG8SGRCgh37xD+Uk3cWjVI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YbKLF8w+EIL3DT0z+MS+4dITMNCzzObrdjfrhHAPLR04ocmz/3HkWhB8rjr8siVTV
-	 0Kxj913cmva02RIenTDg6i5mLUdarvYE6ZkxU8uCWFHBNcfRKsZMCfQ7YYplQ+nxs6
-	 mVJWF7oke1dti0ok5eeljIr1fPepcdFn+YLv+uaeTUG3Lgd53kxykFdowP5T1WdbWl
-	 p3YjuBWoYQn5KRqsTDzJNThWcxCWdBaSxZt8As5DMIO4/UFH6ujPhCEDgceqS6DO6m
-	 e14kle9Wj1xmRw+Gu72PneIm99UytfVMhdOX3Jarkfl/I+VunsIWvpzyY5nD5A1l2M
-	 hBGuKGQ/+7zcw==
+	b=fUrnxMAeOMsrDhUCmm4lP7muhaLTNoysvbvU8P3aXXRPXL3LPRup+40+8ok/SySkt
+	 8736JRfk0EGQRR7i1JeDZYTCwLFcfqSdHGhW6ONNgCGyutvsgtBBTqVhGfKvHjfQrz
+	 ba/UVRWnuhu7KbCbW5DYP9ju3wmzznLWbKz71JOBqHf7ORew4h4/TelsVWJm5GE8VL
+	 qMHDysj331C2NMSCrK03Lqe9zbnlgdM2WCq94xBHA1xC/AcBmtHHctYwRSPw/bhVhR
+	 5QKxSu2gm2x/mqkimQAzucFV2zVa+jQiUfpDZ1BZdVWsbfu1jx0GBZ9xdK5IL4BfXK
+	 jI+xZMg9GuJQg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Chen-Yu Tsai <wens@kernel.org>,
 	Jassi Brar <jassisinghbrar@gmail.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Samuel Holland <samuel@sholland.org>
-Subject: [PATCH 08/10] mailbox: sun6i-msgbox: Synchronise IRQ during channel shutdown
-Date: Thu,  3 Dec 2026 08:28:08 +0000
-Message-ID: <3de6323c3365658d81976170b9ea1460d9033f39.1796286447.git.lee@kernel.org>
+	Sudeep Holla <sudeep.holla@kernel.org>
+Subject: [PATCH 09/10] mailbox: arm_mhu_db: Initialise channel registers before controller registration
+Date: Thu,  3 Dec 2026 08:28:09 +0000
+Message-ID: <248005d026eba0c9fae441bf8032588ba85dc2b6.1796286447.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796286447.git.lee@kernel.org>
 References: <cover.1796286447.git.lee@kernel.org>
@@ -69,47 +64,67 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sun6i_msgbox_shutdown() disables the channel receive interrupt and
-immediately flushes the receive FIFO and returns to mbox_free_channel()
-without waiting for an already-executing sun6i_msgbox_irq() on another
-CPU.  Both contexts can concurrently read MSG_DATA_REG(n) and underflow
-the FIFO, and the ISR can invoke mbox_chan_received_data() after the
-client is torn down.
+mhu_db_probe() registers the mailbox controller via
+devm_mbox_controller_register() before populating mhu->mlink[].irq,
+rx_reg, and tx_reg.  A client binding immediately after controller
+registration can therefore dereference NULL rx_reg or tx_reg pointers
+in mhu_db_startup() or mhu_db_send_data().
 
-Call synchronize_irq(mbox->irq) after disabling the channel receive
-interrupt and before flushing the FIFO.
+Populate mhu->mlink[].irq, rx_reg, and tx_reg before calling
+devm_mbox_controller_register(), while keeping
+devm_request_threaded_irq() after registration so devres continues to
+free all IRQs before unregistering the controller on unbind or probe
+failure.
 
-Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
-Closes: https://sashiko.dev/#/bug/linux-bdac10dc-aab3-41b2-a13a-eb012e1fd2f9
+Fixes: 7002ca237b21 ("mailbox: arm_mhu: Add ARM MHU doorbell driver")
+Closes: https://sashiko.dev/#/bug/linux-2f1b809f-5c0c-4cd3-b99e-53265de37a3f
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-Cc: Chen-Yu Tsai <wens@kernel.org>
 Cc: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-sunxi@lists.linux.dev
-Cc: Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Samuel Holland <samuel@sholland.org>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>
 
- drivers/mailbox/sun6i-msgbox.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/mailbox/arm_mhu_db.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/mailbox/sun6i-msgbox.c b/drivers/mailbox/sun6i-msgbox.c
-index 4c5669035420..0d941b2bda6a 100644
---- a/drivers/mailbox/sun6i-msgbox.c
-+++ b/drivers/mailbox/sun6i-msgbox.c
-@@ -148,6 +148,9 @@ static void sun6i_msgbox_shutdown(struct mbox_chan *chan)
- 		       mbox->regs + LOCAL_IRQ_EN_REG);
- 		spin_unlock(&mbox->lock);
+diff --git a/drivers/mailbox/arm_mhu_db.c b/drivers/mailbox/arm_mhu_db.c
+index 9f1c7bcfdcb4..c825f4ec43cf 100644
+--- a/drivers/mailbox/arm_mhu_db.c
++++ b/drivers/mailbox/arm_mhu_db.c
+@@ -297,12 +297,6 @@ static int mhu_db_probe(struct amba_device *adev, const struct amba_id *id)
  
-+		/* Wait for any in-flight ISR to finish before flushing. */
-+		synchronize_irq(mbox->irq);
+ 	mhu->mbox.ops = &mhu_db_ops;
+ 
+-	err = devm_mbox_controller_register(dev, &mhu->mbox);
+-	if (err) {
+-		dev_err(dev, "Failed to register mailboxes %d\n", err);
+-		return err;
+-	}
+-
+ 	for (i = 0; i < MHU_CHANS; i++) {
+ 		int irq = mhu->mlink[i].irq = adev->irq[i];
+ 
+@@ -313,6 +307,19 @@ static int mhu_db_probe(struct amba_device *adev, const struct amba_id *id)
+ 
+ 		mhu->mlink[i].rx_reg = mhu->base + mhu_reg[i];
+ 		mhu->mlink[i].tx_reg = mhu->mlink[i].rx_reg + TX_REG_OFFSET;
++	}
 +
- 		/* Attempt to flush the FIFO until the IRQ is cleared. */
- 		do {
- 			while (sun6i_msgbox_peek_data(chan))
++	err = devm_mbox_controller_register(dev, &mhu->mbox);
++	if (err) {
++		dev_err(dev, "Failed to register mailboxes %d\n", err);
++		return err;
++	}
++
++	for (i = 0; i < MHU_CHANS; i++) {
++		int irq = mhu->mlink[i].irq;
++
++		if (irq <= 0)
++			continue;
+ 
+ 		err = devm_request_threaded_irq(dev, irq, NULL,
+ 						mhu_db_mbox_rx_handler,
 -- 
 2.56.1.911.g883d8bcb20-goog
 
