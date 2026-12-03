@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796300060;
-	b=gxtXcZeIeezBuy6Z/MwozCYoYDm3sqEUxACE6fo0Zb0EJiJ+Ftup+5/QAs446dvEYyN2
-	 5d9kVVj/UsGyATGg2xESa1+Eu0DyhLwrZa1yYpuPURfheGHYgMLbXmwrktbWmvzwoPW8t
-	 UW719R3wfQC16ReN3l+VMQ4XncsanEroJ2aWpfwKH3pJo5hbla3BaIoOMdR20NhZif/M3
-	 0V2Vx5sQU7C+y0OjOA1NdLIBeRfyQD8CrCFf9G9gVGsRpD9Gsvuo2ovChGviwBIr+Yfto
-	 mgOg/ebqxlxXmYSitgbxg2TOSblygo3YrVv13O1In4EZv4xF7lHVDEXtbJxIm+9L4NA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300060;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gfVEpIp4VJ4g+RnrKs2Q5TjrNwOfRx1wa5PtOY55YP8=;
-	b=q7VP0MSD8qzP3aAJsLvQ7c6iwma4MZ/11izAWgN5XtQiCzmxCpgEiBLKnZvqK0RFQNcO
-	 Xshqm0UMbDHCfZZaTTXl3LEDMitX0O+amf9n5uRW0p9vRfauZ2HgDiVMG+1xzS4rr2/h0
-	 omMH9c4rVRy9RQi6E++u+e+gXW93XSq+gqySSvoYfoiIOYoEBB/cMdn50nYChzkkxHUUs
-	 rb8+7Nm11Gq7cKy7C+Aox4IjzB7cDLwG/ZurJrlAjQFNoGY6La+9i+7JzTNQl99bbn1Ya
-	 S2czzWCCX7j2KE71M2OkJrYpoawbBrxwutAYfJszsqkOHe42GZEyhoTdEMRCu0dezsA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFe6JbD1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796301125;
+	b=zapfbjrZeuaxoFd7Y6Mw93TqhEmMeWNUNBw4/A9fP7lKmADvMM1ydOK7z06j/5cbcl2G
+	 zoVsTrI+OzZgbFyuVci3+SXna0HtGOD8NwK0nROCvgp6tsJhDBHdDr1WLUUjSbQwkgiM+
+	 4cBpqp7RQhs+LwQa6KIV0cSKD8kpW2N+PFmJVCRsazeTBaQK0lVEVplvSDi6FLbtUVT8+
+	 UY4/a14DpgZdFZ8hBVXwziAqpRCWc4EuEraHWZnhDN+l2ZJblepB+IVm+sYRzQ8iOG5fj
+	 92rFtNkiP2dN9fnz7vf83ZQH87RtTkaGW5Jg9mAwnU8G6PrZavBfPRICkfUE2hxqg5Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301125;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=OOPO8Z8V89os1qPVt7VsNfxBdTN2pZBfAEX4rTIdIQY=;
+	b=ql5ON/VOWNmPrCV9wgKscDy/OIUP5dNsV66YWyhaRqTLAgBWt9ixocTa1DRI09dXYLi7
+	 n58v8lXBgdF7S5b0tu3E0MjdpLKcTUg3rBWMZ7UPmhnp4ldat9Ftki+fyR3xPU5KM0z+R
+	 vdxCKjUb1ROZ4lKpFQofoBiDFhu+2gpMMsseYNFGdqIxSmij59Y3UGI/4R3mbgaGpvpJx
+	 oAcEvDXJcS+QEARPmZYvVL3mWkJJpNhAAeMtxAyQkpWofI7TXR0CDQ3zxj54ZRInomL4G
+	 +U6hMP1xj5/i8+vF7xaxWc5g8msQyrpCALtME+YkUGTdoT/69tAm5Mln+s5A5qljFIQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="aJ4kqt/+";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB15606BCF2;
-	Thu,  3 Dec 2026 12:14:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A14E606A684
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 12:32:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XFe6JbD1
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796300059;
-	b=mU1kEODf+nxo1L3XLuKCQMMH7PLyr3hPL1L2IkTufLMtZB05ZXXxwAjcMRumh/tEDRI2
-	 LTonRptVpTu+sxX+G0OeG7TyK1i4UiIOFEvLggsdWtCQYTnjvRLyJits1lDiSV9vrXIPS
-	 7+gSpulCjz3iAYZI0paDTRPDdsKvurMY7qxoCZlqWwuEF0vQKd2dtuzzCOEqlAP/g+BN6
-	 FthcTQlV7784PRJXweMnHray638+EimyzxXkFRpKx9MA8KKLXnj+72v5SyzySHlED8H0n
-	 t/1gaJyDBR4b5T93tgYEexfZyBecrQhxbo0nbcB5JSGD/3rjdOfbuTuowPVo1smmw2w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796300059;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gfVEpIp4VJ4g+RnrKs2Q5TjrNwOfRx1wa5PtOY55YP8=;
-	b=RarDmKwI8wIT3QFQQ9w2KghF9uTDlT+KGoUW2EVNpQlvP671CxZ+3LrHFyPqDCU4UjxC
-	 pL036ZVESwasmdGBFeEPK8W+kRL8JgtWarim1khV5OMbA+CPsqaxgtAx4+XyG97T0tpRo
-	 fV3iWLohzU1nDHxLfICdGhXvWwPVDNCb/yWt0ysoQ7vXZbj0avTibLKIKPXgMcoL1j2ok
-	 eVmHCgt8OMLagfI67zIW8AkY2qmotf7TO6OXreIRCxCajNKoJUKy9zkCeiJU6Ib1Yj8Xg
-	 FCAFJQ9qQVxR3luDZHvApb9e9mYIugT5jQMArOeeHMoLfW58rDoBXaRkyVI0FUV64Qw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DF3ED1F00A1F;
-	Thu,  3 Dec 2026 12:14:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJ4kqt/+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC6A51F008A0
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 12:32:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300059;
-	bh=gfVEpIp4VJ4g+RnrKs2Q5TjrNwOfRx1wa5PtOY55YP8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=XFe6JbD1aMLOc4NRK1cKa4Ee63L51XlYXFFvXUGBtLGD4GAP9ruR2AAUcWtBkZJ/f
-	 AYHKa9ThP5e1aUJIHmmeQAlV5gEoZEcO+bQudQQd9QLk7tpDmg/vIjyUakvhMH9kMY
-	 RR04HoPLzmER7NOAIF1+e3ewEfY8ykt7AQdVWy/SsilMaejrozcr5DNxNseAq40faC
-	 OvMVYApfpnE4IyXH9/g98rHMeeFFLV6jfdbDBxSUs3L/M5wi2oY3y5dLlYvPQ8uno4
-	 cInhvpLJmbxxEFxyAcUXylXCiHWjRNBVzvRYsSQwQITkkOZc8qIfVJ0InkW4tNHEvX
-	 3rBG91fm7FHWg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6CC814F970;
-	Thu,  3 Dec 2026 12:14:18 +0000 (UTC)
-From: Manuel Janocha via B4 Relay <devnull+manuel.janocha.amperfied.com@kernel.org>
-Date: Thu, 03 Dec 2026 12:14:15 +0000
-Subject: [PATCH net v4 1/4] net: netcp: do not disable interrupts in the
- VLAN callbacks
+	s=k20260515; t=1796301125;
+	bh=OOPO8Z8V89os1qPVt7VsNfxBdTN2pZBfAEX4rTIdIQY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=aJ4kqt/+7g72MmC7D+aroESZe8ZSMvW3ghSU1V1uoXj9+l3f3nn1iQPNhtrM93BZD
+	 xcL8otV1hLPAb06KPt1qrkxB0HOvXnKnKBu9yrGNsfN+8pK244pq7X7zNDFykRB/lK
+	 iq6vwfaXXEAOsyjJn7kV9830r1eKs5zROnzYX92fb0499fHb5plyQQFiPtgxFJUAmP
+	 sIaJae8PGL3Sc3BORSERJxFDKAB1KV9vlIaOZ8VIPifmtMjeCSlViTXXm14mxkY49W
+	 EHcEkQLS9O9mLupBqONwCPRb1wU8CUzlakz2bLyRjYPa+DuZkvMn0GaJQzQGZ31p+k
+	 rr76ctbJsGOhg==
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c10dc41270so14716611e87.2
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 04:32:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFwyf2aOVY+ilxiqG/y0r1+/PvOg0OSBNPmcLboIw+gMEpmQtlTCl/+fNjFaSp2V+0tnjfAGLw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2Lw3JedLScAq90giN0IjIx08qSQMzKXshd+flq8tbTcYm/rKl
+	6enq4XmSmxyuhUoMleZyNxSJbwWWxYPlgvs3pw9HIHbIcTVcCjsGqbSJ2XNteB7ctfGSQ1AxU7f
+	zKwPxmfcRK/WJaOgOBUVz94hOPaI2fxc=
+X-Received: by 2002:a05:6512:b1d:b0:5c3:3af7:6d86 with SMTP id
+ 2adb3069b0e04-5c33af76d9amr6625844e87.11.1796301123395; Thu, 03 Dec 2026
+ 04:32:03 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,124 +59,171 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-cpsw-ale-lock-v4-1-4ecfbc4bb042@amperfied.com>
-References: <20261203-cpsw-ale-lock-v4-0-4ecfbc4bb042@amperfied.com>
-In-Reply-To: <20261203-cpsw-ale-lock-v4-0-4ecfbc4bb042@amperfied.com>
-To: Siddharth Vadapalli <s-vadapalli@ti.com>, 
- Roger Quadros <rogerq@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>
-Cc: linux-omap@vger.kernel.org, netdev@vger.kernel.org, 
- Kuniyuki Iwashima <kuniyu@google.com>, 
- Manuel Janocha <manuel.janocha@amperfied.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796300057; l=3599;
- i=manuel.janocha@amperfied.com; s=20261127; h=from:subject:message-id;
- bh=nhj7OC44yOo7VuLuw0zBb+Uym7VEq7tOt9LJ+PwE4RU=;
- b=y5zX0iwkjS5ZzHIWyDKxuKtziNxqV9pS7jliRep1ANbmcfp1MvSmHD2SIaJeogeSCzKymKt8k
- +LaV6b8fCGgAmACxc7bvzQz91NL3BfAfP8TlNsqFFgVeZufwAMcB8YF
-X-Developer-Key: i=manuel.janocha@amperfied.com; a=ed25519;
- pk=DEqXiAa78UfHuuvMWJsylc0F41gl8N+i7WtqrDb4xCQ=
-X-Endpoint-Received: by B4 Relay for manuel.janocha@amperfied.com/20261127
- with auth_id=1666
-X-Original-From: Manuel Janocha <manuel.janocha@amperfied.com>
-Reply-To: manuel.janocha@amperfied.com
-Content-Transfer-Encoding: 7bit
+References: <20261203115053.300760-1-ulf.hansson@oss.qualcomm.com>
+In-Reply-To: <20261203115053.300760-1-ulf.hansson@oss.qualcomm.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 3 Dec 2026 13:31:50 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iNyhmnDFfXUWU2h7xQorGGj+u9hru81BPAmduKRD_Vcw@mail.gmail.com>
+X-Gm-Features: Aa3M54p5XeUc9UETRgkorFRdfNLq1E1clRIQPJTkKgpKzcqkbBr95kPuzMwWpXg
+Message-ID: <CAJZ5v0iNyhmnDFfXUWU2h7xQorGGj+u9hru81BPAmduKRD_Vcw@mail.gmail.com>
+Subject: Re: [PATCH] driver core: Fix potential use-after-free for devs in
+ deferred_sync list
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
+	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Manuel Janocha <manuel.janocha@amperfied.com>
+On Thu, Dec 3, 2026 at 12:51=E2=80=AFPM Ulf Hansson
+<ulf.hansson@oss.qualcomm.com> wrote:
+>
+> In case sync_state has been temporarily paused, a supplier device may be =
+put
+> on the deferred_sync list to be handled when sync_state is resumed. The
+> device could be removed before that happens, which would lead to a
+> use-after-free.
+>
+> Fix this by holding a reference to the device while it's on deferred_sync
+> list. Let's drop the reference when it's removed from the list in
+> device_links_supplier_sync_state_resume() or from
+> device_links_driver_cleanup().
+>
+> Now as dev->links.defer_sync is shared between deferred_sync and the
+> transient lists used to call sync_state, the two cases can't easily be
+> distinguished when deciding who owns the reference for the device. Let's
+> therefore add a separate list node, links.sync_list, for the transient
+> lists, so each node and its reference have a single owner.
+>
+> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+> ---
+>  drivers/base/core.c    | 25 ++++++++++++++-----------
+>  include/linux/device.h |  2 ++
+>  2 files changed, 16 insertions(+), 11 deletions(-)
+>
+> diff --git a/drivers/base/core.c b/drivers/base/core.c
+> index 44f79f427b6b..693c5d645f83 100644
+> --- a/drivers/base/core.c
+> +++ b/drivers/base/core.c
+> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
+t device *dev,
+>          */
+>         dev_set_state_synced(dev);
+>
+> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
+> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
+>                 return;
+>
+>         get_device(dev);
+> -       list_add_tail(&dev->links.defer_sync, list);
+> +       list_add_tail(&dev->links.sync_list, list);
+>  }
+>
+>  /**
+> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
+t_head *list,
+>  {
+>         struct device *dev, *tmp;
+>
+> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
+> -               list_del_init(&dev->links.defer_sync);
+> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
+> +               list_del_init(&dev->links.sync_list);
+>
+>                 if (dev !=3D dont_lock_dev)
+>                         device_lock(dev);
+> @@ -1278,12 +1278,9 @@ void device_links_supplier_sync_state_resume(void)
+>                 goto out;
+>
+>         list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
+nc) {
+> -               /*
+> -                * Delete from deferred_sync list before queuing it to
+> -                * sync_list because defer_sync is used for both lists.
+> -                */
+>                 list_del_init(&dev->links.defer_sync);
+>                 __device_links_queue_sync_state(dev, &sync_list);
+> +               put_device(dev);
 
-netcp_rx_add_vid() and netcp_rx_kill_vid() take netcp->lock with
-spin_lock_irqsave(). The lock only protects the module list walk and
-is otherwise taken in netcp_set_rx_mode() with spin_lock() under
-netif_addr_lock_bh(), and with spin_lock_irqsave() in the hook
-registration functions, which run in process context. It is never taken
-from hard interrupt context. Both callbacks are ndo_vlan_rx_add_vid and
-ndo_vlan_rx_kill_vid, which the VLAN core calls in process context.
+Sashiko has feedback on this change:
 
-The callbacks end up in gbe_add_vid() and gbe_del_vid(), which call
-cpsw_ale_add_vlan() and cpsw_ale_del_vlan(). These scan the whole ALE
-table with MMIO accesses and run with interrupts disabled for that
-time.
+https://sashiko.dev/#/patchset/20261203115053.300760-1-ulf.hansson%40oss.qu=
+alcomm.com
 
-Use spin_lock_bh() instead. This keeps the exclusion against
-netcp_set_rx_mode() and does not disable hard interrupts.
-
-The next patch, "net: ethernet: ti: cpsw_ale: serialize ALE table
-accesses", makes cpsw_ale_add_vlan() and cpsw_ale_del_vlan() take a
-lock with spin_lock_bh(). With netcp->lock still taken by
-spin_lock_irqsave(), spin_unlock_bh() would then run with hard
-interrupts disabled, which trips lockdep_assert_irqs_enabled() in
-__local_bh_enable_ip() and can run pending softirqs with interrupts
-off. That patch needs this one to be correct, so this one carries the
-same Fixes tag and both are backported together.
-
-Testing: compile-tested only (arm, multi_v7_defconfig with the netcp
-drivers enabled, W=1). No hardware with netcp was available.
-
-Tooling: this patch and its changelog were prepared with an AI coding
-assistant (Claude).
-
-Fixes: 1767bb2d47b7 ("ipv6: mcast: Don't hold RTNL for IPV6_ADD_MEMBERSHIP and MCAST_JOIN_GROUP.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Manuel Janocha <manuel.janocha@amperfied.com>
----
- drivers/net/ethernet/ti/netcp_core.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/ethernet/ti/netcp_core.c b/drivers/net/ethernet/ti/netcp_core.c
-index f5e093dc983b..09fa4c732155 100644
---- a/drivers/net/ethernet/ti/netcp_core.c
-+++ b/drivers/net/ethernet/ti/netcp_core.c
-@@ -1881,12 +1881,11 @@ static int netcp_rx_add_vid(struct net_device *ndev, __be16 proto, u16 vid)
- 	struct netcp_intf *netcp = netdev_priv(ndev);
- 	struct netcp_intf_modpriv *intf_modpriv;
- 	struct netcp_module *module;
--	unsigned long flags;
- 	int err = 0;
- 
- 	dev_dbg(netcp->ndev_dev, "adding rx vlan id: %d\n", vid);
- 
--	spin_lock_irqsave(&netcp->lock, flags);
-+	spin_lock_bh(&netcp->lock);
- 	for_each_module(netcp, intf_modpriv) {
- 		module = intf_modpriv->netcp_module;
- 		if ((module->add_vid) && (vid != 0)) {
-@@ -1898,7 +1897,7 @@ static int netcp_rx_add_vid(struct net_device *ndev, __be16 proto, u16 vid)
- 			}
- 		}
- 	}
--	spin_unlock_irqrestore(&netcp->lock, flags);
-+	spin_unlock_bh(&netcp->lock);
- 
- 	return err;
- }
-@@ -1908,12 +1907,11 @@ static int netcp_rx_kill_vid(struct net_device *ndev, __be16 proto, u16 vid)
- 	struct netcp_intf *netcp = netdev_priv(ndev);
- 	struct netcp_intf_modpriv *intf_modpriv;
- 	struct netcp_module *module;
--	unsigned long flags;
- 	int err = 0;
- 
- 	dev_dbg(netcp->ndev_dev, "removing rx vlan id: %d\n", vid);
- 
--	spin_lock_irqsave(&netcp->lock, flags);
-+	spin_lock_bh(&netcp->lock);
- 	for_each_module(netcp, intf_modpriv) {
- 		module = intf_modpriv->netcp_module;
- 		if (module->del_vid) {
-@@ -1925,7 +1923,7 @@ static int netcp_rx_kill_vid(struct net_device *ndev, __be16 proto, u16 vid)
- 			}
- 		}
- 	}
--	spin_unlock_irqrestore(&netcp->lock, flags);
-+	spin_unlock_bh(&netcp->lock);
- 	return err;
- }
- 
-
--- 
-2.34.1
-
-
+>         }
+>  out:
+>         device_links_write_unlock();
+> @@ -1300,8 +1297,10 @@ late_initcall(sync_state_resume_initcall);
+>
+>  static void __device_links_supplier_defer_sync(struct device *sup)
+>  {
+> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+)
+> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+) {
+> +               get_device(sup);
+>                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
+> +       }
+>  }
+>
+>  static void device_link_drop_managed(struct device_link *link)
+> @@ -1587,7 +1586,10 @@ void device_links_driver_cleanup(struct device *de=
+v)
+>                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
+>         }
+>
+> -       list_del_init(&dev->links.defer_sync);
+> +       if (!list_empty(&dev->links.defer_sync)) {
+> +               list_del_init(&dev->links.defer_sync);
+> +               put_device(dev);
+> +       }
+>         __device_links_no_driver(dev);
+>
+>         device_links_write_unlock();
+> @@ -1867,7 +1869,7 @@ static int fw_devlink_dev_sync_state(struct device =
+*dev, void *data)
+>         dev_warn(sup, "Timed out. Forcing sync_state()\n");
+>         dev_set_state_synced(sup);
+>         get_device(sup);
+> -       list_add_tail(&sup->links.defer_sync, data);
+> +       list_add_tail(&sup->links.sync_list, data);
+>
+>         return 0;
+>  }
+> @@ -3249,6 +3251,7 @@ void device_initialize(struct device *dev)
+>         INIT_LIST_HEAD(&dev->links.consumers);
+>         INIT_LIST_HEAD(&dev->links.suppliers);
+>         INIT_LIST_HEAD(&dev->links.defer_sync);
+> +       INIT_LIST_HEAD(&dev->links.sync_list);
+>         dev->links.status =3D DL_DEV_NO_DRIVER;
+>         dev_assign_dma_coherent(dev, dma_default_coherent);
+>         swiotlb_dev_init(dev);
+> diff --git a/include/linux/device.h b/include/linux/device.h
+> index 6b082c638d45..ba6879502b60 100644
+> --- a/include/linux/device.h
+> +++ b/include/linux/device.h
+> @@ -485,12 +485,14 @@ enum device_removable {
+>   * @suppliers: List of links to supplier devices.
+>   * @consumers: List of links to consumer devices.
+>   * @defer_sync: Hook to global list of devices that have deferred sync_s=
+tate.
+> + * @sync_list: Hook to a transient list of devices queued for sync_state=
+.
+>   * @status: Driver status information.
+>   */
+>  struct dev_links_info {
+>         struct list_head suppliers;
+>         struct list_head consumers;
+>         struct list_head defer_sync;
+> +       struct list_head sync_list;
+>         enum dl_dev_state status;
+>  };
+>
+> --
+> 2.43.0
+>
+>
