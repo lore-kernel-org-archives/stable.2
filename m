@@ -1,68 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294940;
-	b=iqYJehpZflADW5FT59vp7JayvbGoTTpXDD7dFLC2Wfv+ZsbaKfKGouginSf+ZkYP0/vJ
-	 0skzuXACZOU3+p7+mFLRa4antJ5n19m6qHdrr3or7E38u4I/Kbr1dkE1uWnxs0F4sPrSc
-	 g14f9fzZ6MJKmK4kHO+e/bBiSghDrbUYB89l/fmYrUhNIKo7Wi5VMZmrd0oEQ5s1E/0IS
-	 NypQMSx6JgfVNYx5TbHSt7eYqeL09cU4MZgNu8F1VhvBgqCv6EaYLGA8bV19P7cqop5F7
-	 p+WZb2pf2DneN7T+HbIh/JB9eYKSUUT17xe5r4qY95WUZ6pmPQlnKVC96IiwUsNOUvw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294940;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=sR2adctQbMOSgAMqvCzeC7vNGczwokSdrTupNOrimx0=;
-	b=p9CZM3+W4WoR/8zP+o6h/f5no2IXzCcav1k2nznq3oduBWqUx7bt5oCB/Mp5Ab9HDXi2
-	 QfQVbjh4trs4gMsVxXI8NxLNzNm2v+FX2fC/kGEFmfCnsDXM+U0RBug6frtzSfsTYA6kh
-	 PCBNLRBQjxgmQtyOmaZ2IbURov7eQBfNU2M7wvJskYN+JoI9OYglsZS/61VzDvBUYdQ82
-	 RmOuxMTlctBJeQbMi6KDMpAlqf4WVIZAkfy1BPLGDXNmMGM0Xib8Vvnlu8dZ7fZGclOZT
-	 IXcbrcQhPg82VNOlGL9c9iRCvfdvrRxeSrMefTVrfcsRPNidalGufddJsQDYOOViOjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4oK2X7c;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796295001;
+	b=yKQwyExuURxuCWZhcT/9LWqldEJT65yWcrhC5Deh0bXxh1gBfrOhyMsgc2FogV7oaH1y
+	 x0E1EFFgLJ1y2OAMUxNwq6vrocEA0V/0UEo3wPbmVk4eRIENP13I3g4Tdwo/GGBZRewG9
+	 baYVh81V8cNbIRWdjF8Ub/C/eyktgXN90WG/FwlvR6udqkOJSNxJf3X1mpWybUBdz1WG1
+	 KayQtnTmwk7oJCt3UnZ3/3ANUy4KvHjjvLDmPSSRooMhSX4nOt7F8TR7Pm0G/qpuC+sSX
+	 w5ArkLqCHSeaZ1WK+V/wchs1AOZcuGkzxhRtym0Wn9YXm+NsyABkFmDtUjYShuVEyTQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295001;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
+	b=c0Edg9ImyJ2Ff0XzrCK/zFzJvjeSiURC+rMtHe0m1KUTRxt8zRr5fHQuwV2rrCS4YxRq
+	 YbpqIMV3gDGODctYGvr4/45Y4LHnjLhDli/bDydsxX46I4yzq6j5rpPa9hQ9RXbD9kej4
+	 9FytrbQhSMslk/RUtiWBEPvqY2Sq29kQGFexD+nm5NmVjW/HTXptfM78yDNQ14h7Ww7E8
+	 4R0bIZWExeVjT2nolqkTT5xsYgBfxlDwl95fzKpvuZ64N1I90b6Sq/CVZWw6mAXaCD/7A
+	 eyOV4Z07yTO0AA2CHl3OW4xMcSvlUYksp+Njvxh7vDWliTSPNMwmZIRMrNPuSlF2fwQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ND2yDU9J;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
+Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15358606A32C;
-	Thu,  3 Dec 2026 10:48:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15358606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20EE2606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 10:50:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20EE2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=f4oK2X7c
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ND2yDU9J
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c154a41f8aso1220905e87.2
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 02:50:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796294999; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XMcnKVOABLRDLnQ00NGEsfNLT9Eu6Qafm7BBlB7z1keKKyqRrWfWwBW6CiJDI6hYMQ
+         cKJgqd/lD0biyY5JbkhbLRkRgLa4jIQG7JEBw2VECbmId/QVhBE9uDbfaItDl34rWNPn
+         60l/7AKezT9HpwyCtEC+nHE8pX5Y7oF1HgKzAkBNcQTeiHSmODkJzRq8fj7qgm27tjs0
+         AiDk1tCwMxEKhvI3HbjB8k2yhh6kBY1bbW6+7ZAILLAf3ySsPVKYQiMu57tL/zGTtQH/
+         pwD2vdtvrGWBStu1Ur+iwaGpOCE4ycQiYnvGmneCq5kWLGWCEhfwL/XFwepx0w6NfqtT
+         2iVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
+        fh=BrgBjYNziHX0edZd9qndcZHT7IlpeAAmYQt+9HBrBPc=;
+        b=ADQaZO6RrA2qW/ZVyQRMbkuuIwgJ9ZL/ytx08pj37GIuK9pEn85zscoPKAISIrhidd
+         GapNABGelCK6s7Ls9z95ypoy5n86R7cdGSrn39mBZ6RLfpqW5a1OuhgIfuuPOKQwIRk6
+         UvTYCBPbeU0Y2ddaipFmaJH5IeGAASrFJxdkKM+G++L1TLpeL2u5Yn0HLRxNmZO15LO6
+         eGmfrn4LDAOtHDHSCNmXUW/tArhQW1FJwmnXg9/mcGaAjtYBqZel1nHc+96I7xREWnTY
+         v3iAZBwiJnbSPiy8nkdec+D3fIiSKzWGUuYEBgQlB72Lg2q3/h1S2b/fVcLjwLxcsRrq
+         dwBQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796294941; x=1827830941;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=sR2adctQbMOSgAMqvCzeC7vNGczwokSdrTupNOrimx0=;
-  b=f4oK2X7ctJAcCK3LaBq9zj/pwZEkbRyQ6AAdmGyixLhPUwonER8aegEZ
-   GDkf7H+6loCiKpoN5lBSKw6zGmYVle09rlg4C5EgpeFT+klqWgNqhpZks
-   1ZDzGLAiJ1Etlw52OoQyJ/C4mTkhK87Cc0zvMQlA0x/liM6cs7XwZvUFM
-   1O/Y1RJD3Nsw7yYoy1HBX5bl8Jx1qO9Z3PLmtMOSOrwg7fwl4W4Ir4zJd
-   AgGeskCOVoX87SrhHQDxgGY3KdG31YQDPigmuFGdR2Ge+SWhZsRUNhZK0
-   Ib4tpuFxlqN/u/zh96u/pjJmjlZiSzFrdoo2x7AV1HQdA/qwUhpfIHsA/
-   A==;
-X-CSE-ConnectionGUID: 5wuEheyLTT2v1PyxuMoEyA==
-X-CSE-MsgGUID: iLP1KvqLRASNh3qkZB5y6Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5149495"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5149495"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:49:00 -0800
-X-CSE-ConnectionGUID: VazRgu4AQ6mquRXCrJjuVA==
-X-CSE-MsgGUID: FiJAKyFOSjqwn5MxTED1fg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13915171"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO [10.245.244.95]) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:48:57 -0800
-Message-ID: <beafce26-aeb4-4d69-ae9f-74510d603d3e@linux.intel.com>
-Date: Thu, 3 Dec 2026 12:48:55 +0200
+        d=gmail.com; s=20260707; t=1796294999; x=1796899799; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
+        b=ND2yDU9JgrAWBDkEy5IXZLSUMILvMn6auvzp5PAXj1wPwZhrq7Q/cLOyXDjg9yQDvd
+         7WvBChHPkc+wNymQbrnHP9Nv/Y2hOBNEtzh1I84GgcXWwBI29Usn9dtFKOetBpdi3djj
+         0IFdWc8DQhju7Q3P+r92E7uPA8C1SHwcdpx+b/LGqla3QnAWBowdMbzERmsvIzcWja+S
+         RZec7XbYA2quAlDGDaubOppqkYcG+YU1+rdtE/opKc3j+XxrfAcIVIRY6yGVJWAWo6KS
+         xHnBGmP3sVpWEmqGlwslskigSRJNNaQxmXHCiwczbYHwqzezdv7CQtxQxBGCItml/8Zs
+         tvnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796294999; x=1796899799;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
+        b=LDPasCZVIZULxXLho2mBBAYk4TnfhMndbwjVH721LWVzSmLBH1mez7t7eWabx4ZBIp
+         QElC/g0I+7wgOKHDfD3Zm4C3KPw7Tznqut+aIC76pqCx99Q55hUDqEaZVvFsE80jXbwM
+         JZxoMYBkza6GtciOG24T+xiUvTV5Y0g6AW3Du5Ecj3PyC3vDQPU5hfK93FAScSSol0j1
+         pFIxAlMFdrf85JTDrlUD9c/EBgHk9YmLdJNAKa5W2nVVPuDD6CnrCgZuB38T3NDo6Rk6
+         DbUr3lfSCTvEQfzFXRo5I3qpCVn7YDFmaLX9LivxPPPcvbKorpGFLnJEEA4NTRw3uDLy
+         ubRA==
+X-Forwarded-Encrypted: i=1; AL+hErHgh/ddNu1G2WjwsvmbonsyLk4rYbhl6tkDUXUdQD5y3/jwczxtLthK/NTuCGJOObi4SADWKhA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+20kfe8b6APr42gtEgj6O891PRfbUdFoZaZuKEfuwKHR7IxrDF
+	CfejKyIdBPMLi1wVP/5NHCUEjFDwwWUZIcNhMpgbJCDo6WmLkE76X6Y0Q8aecw0HmRcsHgvQSuK
+	8F5OSkc4sQ20jbKxBevVUaR2Y9InN8vM=
+X-Gm-Gg: AZFdTZfrnIRdagnsTzVnz4qMth2BPz1V9zXrjlX1elVJQNBjTnl+Oznlg9Vy5rrGdrn
+	2XB3lzGVCC0qIAKMu7Z65Jos5KynXnsnvPsXSFj1Wq9hel1JovaTD5MSuLtcUmSDAI9LQUFImTQ
+	f8W107i7pQASbuzWUEZ7+y3+zcKNL1bbJ+CqhsQ4Ag9b3/47yaz5eZhcefHMoOuTcG0VV/ZB6NN
+	RJKk75mwMBoZmBfdJk7TciDAvryc9pClfZMsOBmSIQbHeyk3BZa/VkImlyZPsJZ6JgRU+SxQPaj
+	67CiOSWijsuLeC6KhUEK0/9cZpV/3ZpNepjCf0YNpzTswzOeEp+0JdCSQZEC2CqtlX27FZ3rXLv
+	TrB9+1+AxMvrdMejPJuUXTtupEKE/l/iMduOU7d98qY1OHgjucp+6BE5cqhAJRoEYDTEk+SmBDA
+	O0UdaeRxyXXcRFhZYHEfzfx0koJ28Sfbj68TKcScQrDZDs0ONUF3MPWIbExPDbOhzeYoyQZUQi4
+	69eSEt6n3N7JC6p9WkAZJLpx3OKLXoVqItpPNQEoT+U/kr7jHhnvoylIkkRQ9L52/U4rUEW
+X-Received: by 2002:a05:6512:608c:b0:5c3:2506:4c1 with SMTP id
+ 2adb3069b0e04-5c37b31a6c3mr391925e87.4.1796294999172; Thu, 03 Dec 2026
+ 02:49:59 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,91 +106,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Fwd: [PATCH] usb: xhci: dbc: advance transfer ring dequeue
- pointer on completion
-To: matthew Boyle <mcboyle1865@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Niklas Neronin <niklas.neronin@linux.intel.com>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Michal Pecio <michal.pecio@gmail.com>
-References: <CAD858L_rFUTS_63uBFb=HytY+U1DKSVtNTttKqXWSPf0Ba4TRA@mail.gmail.com>
- <CAD858L_iB6zkTXk4czOfen3+PbGc2VjBNHio4y42L0k73vk0Uw@mail.gmail.com>
- <CAD858L9Tq__bcFvEUHSTWyA=GQ8nJGq45L1F6vfwtZEEV4+4tg@mail.gmail.com>
-Content-Language: en-US
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
-In-Reply-To: <CAD858L9Tq__bcFvEUHSTWyA=GQ8nJGq45L1F6vfwtZEEV4+4tg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261123-fix-schedstats-bindgen-layout-v3-1-ef7e83c32b42@gmail.com>
+In-Reply-To: <20261123-fix-schedstats-bindgen-layout-v3-1-ef7e83c32b42@gmail.com>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Thu, 3 Dec 2026 11:49:47 +0100
+X-Gm-Features: Aa3M54qnDIKihrkskEsusZ2RfDZ72DBIpBwWyUq8zh-RlELQG6taddMopIpNzM0
+Message-ID: <CANiq72=+Y02RQXgxSSm2T_TqHYdE7r=TWVnhbxQgTY5GLsk73A@mail.gmail.com>
+Subject: Re: [PATCH v3] rust: bindgen: Preserve sched_statistics alignment
+To: peder.bergan@gmail.com
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Carlos Llamas <cmllamas@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	=?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
+	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
+	Jules Mercier <jules@les-mercier.fr>, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/2/26 18:32, matthew Boyle wrote:
-> Good Morning,
-> Commit 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free'
-> tracking") removed ring->num_trbs_free and switched
-> xhci_dbc_queue_bulk_tx() to xhci_num_trbs_free(ring), which computes
-> free space from ring->enqueue and ring->dequeue.
-> 
-> However, DbC transfer rings never updated ring->dequeue on transfer
-> completion; previously only ring->num_trbs_free was incremented in
-> dbc_handle_xfer_event(). As a result, ring->dequeue remains stuck at
-> the start of the single-segment ring while ring->enqueue advances.
-> After exactly 254 TRBs (254 * 1024 B = 260,096 B on a 256-TRB segment
-> with one link TRB and the xhci_num_trbs_free(ring) <= num_trbs guard),
-> xhci_num_trbs_free() drops to 1 and every subsequent bulk transfer
-> fails permanently with -EBUSY ("failed to queue trbs").
+On Mon, Nov 23, 2026 at 5:43=E2=80=AFPM Peder Bergan via B4 Relay
+<devnull+peder.bergan.gmail.com@kernel.org> wrote:
+>
+> From: Peder Bergan <peder.bergan@gmail.com>
+>
+> With CONFIG_SCHEDSTATS disabled, struct sched_statistics is empty but
+> still cache-line aligned. Bindgen omits the alignment of the empty
+> type. Bindgen 0.73.2 also stopped forcing padding before over-aligned
+> fields, so fields following stats can be misplaced in the generated
+> task_struct. On the reported arm64 build, Rust Binder reads the wrong
+> pointer via CurrentTask::mm() and rejects mmap() with -EINVAL.
+>
+> Make sched_statistics opaque so bindgen uses the C size and alignment.
+> Rust has no callers that access the fields of this type.
+>
+> Reported-by: Jules Mercier <jules@les-mercier.fr>
+> Closes: https://github.com/Rust-for-Linux/linux/issues/1269
+> Link: https://github.com/rust-lang/rust-bindgen/issues/3549
+> Tested-by: Jules Mercier <jules@les-mercier.fr>
+> Cc: stable@vger.kernel.org # 6.12.x
+> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
 
-nice catch, thanks
+Applied (it has been a couple days in -next) to `rust-fixes` -- thanks ever=
+yone!
 
-> 
-> Add a dbc_inc_deq() helper mirroring xhci_dbc_queue_trb()'s link-TRB
-> wraparound and call it in dbc_handle_xfer_event() before giving back
-> completed and stale stalled requests (while dbc->lock is still held,
-> before completion callbacks can re-queue new TRBs).
-
-The transfer event contains the dequeue TRB DMA address, how about setting
-the ring->dequeue directly based on it instead.
-
-Does this work for you:
-
-diff --git a/drivers/usb/host/xhci-dbgcap.c b/drivers/usb/host/xhci-dbgcap.c
-index 48ee6a4f9e1c..a9c011194cd8 100644
---- a/drivers/usb/host/xhci-dbgcap.c
-+++ b/drivers/usb/host/xhci-dbgcap.c
-@@ -835,6 +835,7 @@ static void dbc_handle_xfer_event(struct xhci_dbc *dbc, union xhci_trb *event)
-  	/* Match the pending request: */
-  	list_for_each_entry(r, &dep->list_pending, list_pending) {
-  		if (r->trb_dma == event->trans_event.buffer) {
-+			ring->dequeue = xhci_dma_to_trb(ring->deq_seg, r->trb_dma, NULL);
-  			req = r;
-  			break;
-  		}
-diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index 7ccd89a4b995..bc9a162617dd 100644
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -85,7 +85,7 @@ dma_addr_t xhci_trb_virt_to_dma(struct xhci_segment *seg,
-  	return seg->dma + (segment_offset * sizeof(*trb));
-  }
-  
--static union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg,
-+union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg,
-  				       dma_addr_t dma,
-  				       struct xhci_segment **match_seg)
-  {
-diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index 6201b6b24252..42cc7e592ccd 100644
---- a/drivers/usb/host/xhci.h
-+++ b/drivers/usb/host/xhci.h
-@@ -1963,6 +1963,8 @@ void xhci_cleanup_command_queue(struct xhci_hcd *xhci);
-  void inc_deq(struct xhci_hcd *xhci, struct xhci_ring *ring);
-  unsigned int count_trbs(u64 addr, u64 len);
-  unsigned int xhci_num_trbs_free(struct xhci_ring *ring);
-+union xhci_trb *xhci_dma_to_trb(struct xhci_segment *start_seg, dma_addr_t dma,
-+				struct xhci_segment **match_seg);
-  void xhci_process_cancelled_tds(struct xhci_hcd *xhci, struct xhci_virt_ep *ep);
-  void xhci_update_erst_dequeue(struct xhci_hcd *xhci,
-  			      struct xhci_interrupter *ir,
-
-   
-Thanks
-Mathias
+Cheers,
+Miguel
