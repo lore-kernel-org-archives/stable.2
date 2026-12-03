@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327107;
-	b=01vJbz3xVl2wA6/BY0qc7vGKWdqsi5usx0ReFEXewWHZipfdavCND5ia0xXnMmRVUNJV
-	 nRb0iHeP742PEA/wl/Nk9yEad2gTEktlqsohEP0FA56Q8RWOC/IEidsf5cqeDL2jop1YY
-	 hsxuBSIO7ReLycIQyUVCvgppwO7eVoyw2nIckiLmn6DxQindZ47vyH4elwUUe179IIASg
-	 DTKmmzIoVSqQI5hZNL6jGBueseSAityeZtxPOBeAZ4ub464baLVNbJnNCN9NwjlbSuXYI
-	 FT2a1lA13Omc3eJceRXC77qz/suIcxKozOR+FmxStxvQ5YIpA/U9wvSi7z0WlN1puww==
+	t=1796327499;
+	b=JPRhNdJAeyGEyDeH97sqKYcy/YmMG7Mdxjk+1VdQgCPS819rpaerXNRDqLcCygp/KM3Z
+	 5U8OCLgHZVQUYR7n6bz2ZVbxz6Hfwydt/O8tJauvvZ8n8wodkXaz8mX6SB/f0W3Izwg4E
+	 fSbD1AQBCBXG0mpYm5um/9CXkInQxOVa8NuzO7GsLYeaj+fA5vlY+ytjXq13bEx7PBflq
+	 G+k5bsPwjdnB4OqZQ3WbveeWycUBm3/P2MUoUDTwMXzygLv/q8RP+b4nsIG/mVRMI6P8t
+	 8AnU9HBJP8hmHBwR904fKXwssaGT9VBBQwr5vQuF2UbZQY6KLAQwDI8cFfvuO3gxGCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327499;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=eqHQouWu51bIfuoliTLgGHcv7xDHlWOO4JtSuG0eo8o=;
-	b=C8HkOeyk8iS1lS/oqnoCCBUARdBChD9hxZd23h0BlKC4EEvIiPQgdefTMp1T0Ms7pmHR
-	 un9ey7fN3BCMEQxGSGRRGUssCAK15evj7SCmVGxRkJGC1ruNw2BdmJjSgCCA+8tVpixqd
-	 SBUjXibLcQ4hxHR1JhJEPTs7zjKpCXztmAbh8VT+xXboWv5fK5TEAjLPhN1NLPA6A0CYi
-	 e9Gcn1lLWjb82G8+w+rl/WDG7U6h/06OIgd13YXHcssOJJOlOiDh+SXAFwmd8i07+nTJb
-	 B2V0vc9VW5Wcj5WR8SECl6aSSIAB/M6F2fVKeVX9JaVPtTHLT1ouLXbionHYkRYipZQ==
+	bh=EMJmJd5SE0b48acRmE9cZJJnsu3wLVa2PWUVesgjerQ=;
+	b=0XegEVNS2vb9P08RY4TdcO4UHC5Cwvi2FDJgwVLB1BCHP5AWJdEgO0kCDqtxOuDrzvJu
+	 0h5iAehqGIEQlOv3Yx2HPQJThdUGUESoSFTQbp4xNg+N50tEu71G8GvhMLXHLKxzaMl2S
+	 6q9LeuJZ0Y9bEuwbJ/62skPo4urwBWBX82eEuPIbWe44BHNnwDUxVi50axqN5NkzimhDT
+	 4tLwcJBnDgcleVJP//b+3jnuD5LLgrWfUdCL7ohTGuTouELckKdEGxitGhORXYy7sfOiY
+	 Hpb3pDcqLPVfQ/NGOGeDnL2UMYk88hAHsE8pUa8VVoUyQTWK/AAVgnyjM3xBMmYjnLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHU4BJTs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojHQxzJR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1449F606A337
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:45:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64EB7606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:51:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHU4BJTs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1664B1F00934;
-	Thu,  3 Dec 2026 19:45:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojHQxzJR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79DC81F0092C;
+	Thu,  3 Dec 2026 19:51:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796327106;
-	bh=eqHQouWu51bIfuoliTLgGHcv7xDHlWOO4JtSuG0eo8o=;
+	s=k20260515; t=1796327499;
+	bh=EMJmJd5SE0b48acRmE9cZJJnsu3wLVa2PWUVesgjerQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VHU4BJTsOaWsQCWngaq82xqQyBtBkrKPd2FW7plHzdM1TMs9Az5TKSLuCG7w8oxLO
-	 CsIvgmGnPnst+kyOKAR3CjwOwwUeFGDwaF3ENnV/nMfODK0kYSeiZNqoO0Oq6Ox4L5
-	 GYXrCnTpzPNU7W0o+SnrgTpmtslSLCv7mK4iN+doCrqMGmV8A3njB5jJGF+fu4SHr/
-	 DRfYAfMf3iL9sAmIWJ+2n+En62B/Rn5LSC2tdr764J5EpgYF9/BkEHZjhERIw6Rv+7
-	 aSNRQEIneLmNqo2fdM5vYwLUEtILfSdHlqGMPUV5MsGWPuURxxBCCr0aIVui28RTix
-	 epqmNHpZsAMdQ==
+	b=ojHQxzJRJbjrVh+npUSlsbburtELMcvYE46FXysRYrpefk/8QE4LQL8FxQNzJbYZb
+	 iM3y0EqRIw3hfXg2Ux1yqE8tmN5lLt2xwSAla4IiYSpWbxkbkTD8qLaIjI0nM/QDIM
+	 UsIARNyQ6nJLjB4kfkTHq5GxW4MTBjWAJtn1vMt9U3NxX2l5OCQ27yMMNuWKrIMl8R
+	 v8UjR8wCmdC+3q5BfekMceYz1+gyvRgS5xnDtlHBJwWZl3zMPlB/OmDu/zh4Z8MEJW
+	 /uG8eTCR9/VgxEm9engnuuCN6ZnK2B9xN3XizzkgCaIAoBd+omjbnPYgBvC7QGWfgm
+	 b9SPggkcSnLRg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Yao Yiqi <yaoyiqi3@huawei.com>,
 	Helge Deller <deller@gmx.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] fbcon: Avoid cancel_delayed_work_sync() in atomic context
-Date: Thu,  3 Dec 2026 14:45:04 -0500
-Message-ID: <20261203194432.710315-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] fbcon: Avoid cancel_delayed_work_sync() in atomic context
+Date: Thu,  3 Dec 2026 14:51:37 -0500
+Message-ID: <20261203195104.725395-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120258-dropbox-wasabi-d35b@gregkh>
-References: <2026120258-dropbox-wasabi-d35b@gregkh>
+In-Reply-To: <2026120258-task-ovary-7d3b@gregkh>
+References: <2026120258-task-ovary-7d3b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,7 +106,7 @@ Cc: stable@vger.kernel.org
 Assisted-by: Opencode:deepseek-v4.1-flash
 Signed-off-by: Yao Yiqi <yaoyiqi3@huawei.com>
 Signed-off-by: Helge Deller <deller@gmx.de>
-[ sashal: Kept the older par->cursor(... get_color ...) call and the inverted fbcon_cursor_noblink check in place of the newer bitops/fg-bg-color call and fbcon_cursor_blink check used upstream. ]
+[ sashal: Adapted to the older fbcon API: the blink flag is fbcon_cursor_noblink (inverted checks), and par->cursor(... get_color ...) replaces par->bitops->cursor(... get_fg_color ...). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  drivers/video/fbdev/core/fbcon.c | 41 +++++++++++++++++++++++++++-----
@@ -114,10 +114,10 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
  2 files changed, 36 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/video/fbdev/core/fbcon.c b/drivers/video/fbdev/core/fbcon.c
-index eabe5cc227457..f0a426b6e0676 100644
+index 72c39eafecbdb..b4b926af21041 100644
 --- a/drivers/video/fbdev/core/fbcon.c
 +++ b/drivers/video/fbdev/core/fbcon.c
-@@ -388,7 +388,8 @@ static void fb_flashcursor(struct work_struct *work)
+@@ -374,7 +374,8 @@ static void fb_flashcursor(struct work_struct *work)
  	if (par->currcon != -1)
  		vc = vc_cons[par->currcon].d;
  
@@ -127,9 +127,9 @@ index eabe5cc227457..f0a426b6e0676 100644
  	    fbcon_info_from_console(vc->vc_num) != info ||
  	    vc->vc_deccm != 1) {
  		console_unlock();
-@@ -399,25 +400,53 @@ static void fb_flashcursor(struct work_struct *work)
- 	enable = par->cursor_flash && !par->cursor_state.enable;
- 	par->cursor(vc, info, enable, get_color(vc, info, c, 1),
+@@ -386,25 +387,53 @@ static void fb_flashcursor(struct work_struct *work)
+ 		CM_ERASE : CM_DRAW;
+ 	par->cursor(vc, info, mode, get_color(vc, info, c, 1),
  		    get_color(vc, info, c, 0));
 -	console_unlock();
  
@@ -185,7 +185,7 @@ index eabe5cc227457..f0a426b6e0676 100644
  	cancel_delayed_work_sync(&par->cursor_work);
  }
  
-@@ -725,7 +754,7 @@ static void fbcon_release(struct fb_info *info)
+@@ -707,7 +736,7 @@ static void fbcon_release(struct fb_info *info)
  	if (info->fbcon_par) {
  		struct fbcon_par *par = info->fbcon_par;
  
@@ -195,7 +195,7 @@ index eabe5cc227457..f0a426b6e0676 100644
  		kfree(par->cursor_data);
  		kfree(par->cursor_src);
 diff --git a/drivers/video/fbdev/core/fbcon.h b/drivers/video/fbdev/core/fbcon.h
-index b22c33e278c19..b583a5338d8f4 100644
+index 95d2399fe8fc5..834a6ced12a93 100644
 --- a/drivers/video/fbdev/core/fbcon.h
 +++ b/drivers/video/fbdev/core/fbcon.h
 @@ -77,6 +77,7 @@ struct fbcon_par {
