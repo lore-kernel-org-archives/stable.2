@@ -1,70 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.209
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796302601;
-	b=H2PK3VZKbYYnjiRzkzPGzSBL8gkLvCMKXSDCgfiKOpIIHRKwWJX31WLCvEw/BjTaw5YX
-	 O7RU8OtnXVTSXq4kdAlOahoYWC/yatWK6xLEAuzxKgY6Rc6hvuBvJLbqaPKXOqdYcVSf8
-	 g8RKb5ocYC2Jxoj4GpQnd7O8mVevHTb9GGJE+vCYcD/0NZ4OdDCXxGEiPr/PSMAp+/31c
-	 zF2LdK5GMX8+t1+Qvg68r8I1Wx+WlRheIqd5UrHKRBj6AOu99VZ1c0W+2zbTmVNj8pRjA
-	 pnHyJqRRx0Ywp6HuPiYg1oVrbFEJLrkHCmCe1OAJBN02w4Xwc57kgbOAL5LiRUrlSWQ==
+	t=1796302843;
+	b=L/RaTaYc3ygo1bmC3Eha6tY5iw+5/iCGtNhjxexy2jxMGWlvUWI0PnaIj/FI+8e4AEbm
+	 mxYc5KUtL4c7aH3isPGlu6ZHfP0NbpY6lkVFP3Gp6tYQEaTXhMiV4tMvfQYrQozdygJUi
+	 bq4aQaHHmRwd1nKYvicWp+QThLVhZnEyn7M5MxdE6NQ0ahjbVV0KICwv6OcgtbOSrlnyT
+	 SRo0VGYLBRZaMJZLLt7JEFsl5nCthGRexCpif6yD3xiNZNFcw8K8gZqZC2SRsv1mY39LJ
+	 laVpiXlqqlFKNqIRa5YfJKu/Ir1F9iA7acKg9fibc2VmT/OmYKFyLPfJXjxe01OpeXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796302601;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Subject:To:CC:
-	 References:From:Message-ID:Date:User-Agent:MIME-Version:In-Reply-To:
-	 Content-Type:Content-Language:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=N+xtaDXQ5v4P+iFUfO6coe+CsS7BDqlNhJ702/BGdxM=;
-	b=j1UKwicUXsX1155b/8lPlUviYiK+MtlYnxgGxlgSYw1gXpk8oLfUB/cWXY/4fgEYRE74
-	 MsKPlmuPgMRW/Mt6nYrsVFUroSy3LPSLz4gKVaWCVE6yUaA6qk8A9Squ6Yu+EpAPIYP+/
-	 Wlao+Ve29hiI4O/hE2lfKST5iL/zGPovsJeXlqUO7wPa6VYq+md6TPik9XSbALeouiHpP
-	 awpNTTogUHqqJA/qKKTiGUcA6kHPf3gyrXTP620e5krSersusJ+IvBquStgYfedlGIkKn
-	 xOa8k3yrYarC4TFDgx+obWR30QbmeVPSDrJPuLXgnRAsIwqtyXIYt9+Vja/dvGlTdQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796302843;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=1zav2tsWK1RACeeqoPAbRdFHzAX6xygqCU7XNF2amJ0=;
+	b=4gAwEN9/d7aWezYaX2UDTztvaBdxWah+utRaM8wS8+t2XeOf3VayIfkPY0ph5vdamznZ
+	 lz0GnKgNUHf2iTgyyWvU/z2E2KR3liZrUnufOL4keWiJ8KDJ10+Vlw+wrOc1hiE+xeMWu
+	 W7nPw/h/+mHTR7ImRWBUt8HAzFxwhU93sJd5kZ4NZiNDSqYqlygaxLBVKAO/qqfANUKAL
+	 gGSBqCfoQRTjn+LkTfuZKdX+ZPgouXiKNyxi0g8DSC202nyBfuAkSlqUAXMk+FfYQHyqF
+	 hhaZpPPFj/tc2cFT5d/thQcUrfdD4fCcMQ+8QM+o4AoAnyTc6/82GTOHTYRHTmr1Phg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="nTTXQ/pO";
-	arc=none smtp.remote-ip=113.46.200.216
-Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W6u2S+Rn;
+	arc=none smtp.remote-ip=95.215.58.209
+Received: from mta1.migadu.com (out-209.mta1.migadu.com [95.215.58.209])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C174606A32C;
-	Thu,  3 Dec 2026 12:56:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C174606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37080606A32F
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 13:00:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37080606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=nTTXQ/pO
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=N+xtaDXQ5v4P+iFUfO6coe+CsS7BDqlNhJ702/BGdxM=;
-	b=nTTXQ/pOGyUgcLnH1xitCckp9V7gphhmbLoMIMn6Nmg4TBL7dv7c7FPnVIdB3klxdiOTuS/g4
-	x2iq+kXg4Fmf+B8o35ugAl/2YW1guJvcXR7BAtiJ9KDR4pneRlZZRCPOrrp3z8HugYGYNtAixwq
-	eIaFx9mbLfru1ug+mae3hCQ=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jgF3N6ymbz1T4Fd;
-	Thu,  3 Dec 2026 20:55:28 +0800 (CST)
-Received: from whupemk200014.china.huawei.com (unknown [7.152.185.79])
-	by mail.maildlp.com (Postfix) with ESMTPS id 5930D40561;
-	Thu,  3 Dec 2026 20:56:30 +0800 (CST)
-Received: from [10.174.179.24] (10.174.179.24) by
- whupemk200014.china.huawei.com (7.152.185.79) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.45; Thu, 3 Dec 2026 20:56:28 +0800
-Subject: Re: [PATCH] ACPI: APEI: Don't disable HEST for a disabled IA-32 CMC
- structure
-To: <me@ahmedabdelfattah.dev>, "Rafael J. Wysocki" <rafael@kernel.org>, Tony
- Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Mauro Carvalho
- Chehab <mchehab@kernel.org>, Shuai Xue <xueshuai@linux.alibaba.com>, Len
- Brown <lenb@kernel.org>, Will Deacon <will@kernel.org>
-CC: <linux-acpi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-References: <20261119-acpi-hest-cmc-disabled-v1-1-87644a1bf0ca@ahmedabdelfattah.dev>
-From: Hanjun Guo <guohanjun@huawei.com>
-Message-ID: <1ad32efd-8e1c-c0a7-205e-bd3ff4912554@huawei.com>
-Date: Thu, 3 Dec 2026 20:56:28 +0800
-User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:68.0) Gecko/20100101
- Thunderbird/68.6.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W6u2S+Rn
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=6ENR+qaBLcyKyLk3r5eej1yBKZWOpXYvpn4gACI5ujM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796302840; v=1; x=1796907640;
+ b=W6u2S+Rnvt90XxQ1dBfXyV+h15sNvmGboc2075RKt+9V56fJDrZGVpIKKwcwfhgRVqXSMLJs
+ M18I1OIwbeEM++WJvvq8BOPsKGlAtY2mDmSOZZD8IDns+GCIwrzgxlpU2O+927aErf3Q75ylvO9
+ 5etKF94m82AHyL/oHlzyARmQ=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 936803bbff5e718a;
+	Thu, 03 Dec 2026 13:00:36 +0000
+X-Mizu-Trace-ID: 936803bbff5e718a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <72aa22d6-9212-4778-9657-c52bdca3f159@linux.dev>
+Date: Thu, 3 Dec 2026 21:00:25 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,86 +58,278 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261119-acpi-hest-cmc-disabled-v1-1-87644a1bf0ca@ahmedabdelfattah.dev>
-Content-Type: text/plain; charset="utf-8"; format=flowed
-Content-Language: en-GB
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- whupemk200014.china.huawei.com (7.152.185.79)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 02/11] mm/kmsan: undo the shadow mapping when the
+ origin mapping fails
+From: Hao Ge <hao.ge@linux.dev>
+To: Suren Baghdasaryan <surenb@google.com>
+Cc: Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>,
+ Alexander Potapenko <glider@google.com>, Marco Elver <elver@google.com>,
+ Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>,
+ Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ kasan-dev@googlegroups.com, linux-mm@kvack.org, stable@vger.kernel.org
+References: <20261116071325.263682-1-hao.ge@linux.dev>
+ <20261116071325.263682-3-hao.ge@linux.dev>
+ <CAJuCfpHOZS6mp_no3wKmU3-S4HKspnbriUw8Mwtxf3nmw0-pfw@mail.gmail.com>
+ <CAJuCfpFv=sCeib+SDWJNW6oqbNnhT+m3YjnfKh8jNkquzuYORg@mail.gmail.com>
+ <793d63ff-c48b-431d-8a2a-4044feb45721@linux.dev>
+ <81b05a10-1b20-4132-8cc6-c71b88f21414@linux.dev>
+ <b63bc354-0f29-49fb-84ec-313bf4283360@linux.dev>
+Content-Language: en-US
+In-Reply-To: <b63bc354-0f29-49fb-84ec-313bf4283360@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On 2026/11/20 2:35, Ahmed Abdelfattah via B4 Relay wrote:
-> From: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-> 
-> On x86, a HEST whose IA-32 Architecture Corrected Machine Check
-> structure has Enabled = 0 makes acpi_hest_init() give up on the whole
-> table. hest_disable is set to HEST_DISABLED, no GHES device is
-> registered, and every other error source in the table is ignored. The
-> only trace of it is "GHES: HEST is not enabled!".
-> 
-> arch_apei_enable_cmcff() returns 0 for a disabled structure and 1
-> otherwise. hest_parse_cmc() returns the negation, so a disabled
-> structure stops apei_hest_parse() with 1, which acpi_hest_init() takes
-> as an error. Enabled = 0 is a valid value: ACPI 6.5, Table 18.5, says
-> that the error source is then not to be enabled. It does not make the
-> table invalid.
-> 
-> Before commit 9f9a35a7b654 ("ACPI / APEI / ARM64: APEI initial support
-> for ARM64"), the result of this walk was ignored. That commit inverted
-> the callback's return value and started checking the result.
-> 
-> There is nothing to report from hest_parse_cmc(), and the spec allows
-> only one structure of this type, so ignore the return value of
-> arch_apei_enable_cmcff() and let the walk go on.
-> 
-> Fixes: 9f9a35a7b654 ("ACPI / APEI / ARM64: APEI initial support for ARM64")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ahmed Abdelfattah <me@ahmedabdelfattah.dev>
-> ---
-> I hit this with a hand-built HEST in a QEMU guest: clearing Enabled in
-> its IA-32 Corrected Machine Check structure also took away the generic
-> error source next to it.
-> 
-> Tested on v7.4-rc3+ (4405c18c95d2) with a HEST loaded through
-> -acpitable that holds two error sources, an IA-32 CMC structure
-> (FIRMWARE_FIRST, bank 8) and a polled GHESv2:
-> 
->    CMC structure   without the patch               with it
->    Enabled = 1     HEST initialized, "Enabling     the same
->                    Firmware First mode for
->                    corrected errors", GHES.1 bound
->    Enabled = 0     "GHES: HEST is not enabled!",   HEST initialized,
->                    no GHES device                  GHES.1 bound
->    Enabled = 0,    HEST initialized, GHES.1        the same
->    acpi=nocmcff    bound
-> 
-> Every boot also prints "GHES: Failed to enable APEI firmware first
-> mode", because the guest's firmware has no APEI _OSC; that is the same
-> with and without the patch.
-> ---
->   drivers/acpi/apei/hest.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/acpi/apei/hest.c b/drivers/acpi/apei/hest.c
-> index 20d757687e3d..881dd0b25939 100644
-> --- a/drivers/acpi/apei/hest.c
-> +++ b/drivers/acpi/apei/hest.c
-> @@ -185,7 +185,7 @@ static int __init hest_parse_cmc(struct acpi_hest_header *hest_hdr, void *data)
->   		return 0;
->   
->   	if (!acpi_disable_cmcff)
-> -		return !arch_apei_enable_cmcff(hest_hdr, data);
-> +		arch_apei_enable_cmcff(hest_hdr, data);
->   
->   	return 0;
->   }
+Hi Suren
 
-Looks good to me.
+On 2026/11/25 16:20, Hao Ge wrote:
+> Hi Suren
+> 
+> 
+> On 2026/11/23 18:15, Hao Ge wrote:
+>>
+>>
+>> On 2026/11/23 16:12, Hao Ge wrote:
+>>> Hi Suren
+>>>
+>>> On 2026/11/21 05:49, Suren Baghdasaryan wrote:
+>>>> On Fri, Nov 20, 2026 at 9:14 PM Suren Baghdasaryan <surenb@google.com> wrote:
+>>>>>
+>>>>> On Mon, Nov 16, 2026 at 7:13 AM Hao Ge <hao.ge@linux.dev> wrote:
+>>>>>>
+>>>>>> kmsan_vmap_pages_range_noflush() first maps the shadow pages and then
+>>>>>> the origin pages. If the second mapping fails, the first one is left
+>>>>>> mapped, and the callers do not roll it back. The next vmap of the
+>>>>>> same metadata range hits the stale PTEs again and fails with a
+>>>>>> WARN_ON() and -EBUSY in vmap_pages_pte_range().
+>>>>>>
+>>>>>> Undo the shadow mapping on that error path, the same way
+>>>>>> kmsan_ioremap_page_range() cleans up after a partial failure.
+>>>>>> __vunmap_range_noflush() only clears the PTEs; nothing has touched
+>>>>>> the shadow mapping, so no TLB flush is needed.
+>>>>
+>>>> After a second thought, kmsan_ioremap_page_range() does not skip TLB
+>>>> flushing. __vunmap_range_noflush() comment at
+>>>> https://elixir.bootlin.com/linux/v7.4-rc1/source/mm/vmalloc.c#L497
+>>>> says:
+>>>>
+>>>> The caller is responsible for calling flush_cache_vmap() before
+>>>> calling this function, and flush_tlb_kernel_range after it has
+>>>> returned successfully ...". There are no mentions of guarantees that
+>>>> mapped PTEs require explicit access to be cached. Please double-check
+>>>> if this is safe.
+>>>
+>>> That's a subtle detail. I've looked up the relevant documentation.
+>>> You are right, and my "no TLB flush is needed" was wrong.
+>>>
+>>> The Arm "Learn the architecture" AArch64 memory management guide says it
+>>> in "TLBs and Changing translations":
+>>>
+>>> https://support.arm.com/documentation/101811/0106/TLBs-and-Changing-translations
+>>>
+>>> If you change a translation table entry, or the controls that affect how entries
+>>> are interpreted, then you need to invalidate the affected entries in the TLB. If
+>>> you do not invalidate those entries, then the processor might continue to use the
+>>> old translation.
+>>>
+>>> The undo changes the shadow PTEs, so the TLB has to be invalidated.
+>>>
+>>> I also checked the Arm Architecture Reference Manual:
+>>> https://support.arm.com/documentation/ddi0487/md/-Part-D-The-AArch64-System-Level-Architecture/-Chapter-D8-The-AArch64-Virtual-Memory-System-Architecture/-D8-16-Translation-Lookaside-Buffers
+>>> rule R SQBCS:
+>>>
+>>> If a stage of translation is enabled for a translation regime that is not out-of-context,
+>>> any translation table entry for that stage that does not cause a Translation fault,
+>>> an Address size fault, or an Access flag fault is permitted to be cached in a TLB or
+>>> intermediate TLB caching structure as the result of an explicit or speculative access.
+>>>
+>>> So it may already be cached by speculative access even if there was no explicit access.
+>>>
+>>> For the kernel side,  Documentation/core-api/cachetlb.rst
+>>> https://elixir.bootlin.com/linux/v7.4-rc1/source/Documentation/core-api/cachetlb.rst
+>>> says that The "TLB" is abstracted under Linux as something the cpu uses to cache
+>>> virtual-->physical address translations obtained from the software page tables.
+>>> Meaning that if the software page tables change, it is possible for stale translations
+>>> to exist in this "TLB" cache. Therefore when software page table changes occur, the kernel will
+>>> invoke one of the following flush methods _after_ the page table changes occur:
+>>>
+>>> The condition there is the page table change, not whether the range was accessed.
+>>>
+>>> Likewise, I believe flush_cache_vmap() is also required.
+>>> The sequence in cachetlb.rst is
+>>> flush_cache_range()
+>>> change_range_of_page_tables()
+>>> flush_tlb_range()
+>>> so the cache flush has to happen before the unmap.
+>>> This is exactly the contract that the __vunmap_range_noflush() comment you quoted spells out,
+>>> the caller is responsible for calling flush_cache_vmap() before the call and flush_tlb_kernel_range()
+>>> after it.
+>>>
+>>> The code will do:
+>>>
+>>> --- a/mm/kmsan/shadow.c
+>>> +++ b/mm/kmsan/shadow.c
+>>> @@ -258,6 +258,13 @@ int kmsan_vmap_pages_range_noflush(unsigned long start, unsigned long end,
+>>>                                             o_pages, page_shift);
+>>>         kmsan_leave_runtime();
+>>>         if (mapped) {
+>>> +               /* Undo the shadow mapping set up above. */
+>>> +               flush_cache_vmap(shadow_start, shadow_end);
+>>
+>> Sorry, this should be flush_cache_vunmap.
+>>
+>>> +               kmsan_enter_runtime();
+>>> +               __vunmap_range_noflush(shadow_start, shadow_end,
+>>> +                                      gfpflags_allow_blocking(gfp_mask));
+>>> +               kmsan_leave_runtime();
+>>> +               flush_tlb_kernel_range(shadow_start, shadow_end);
+>>>                 err = mapped;
+>>>                 goto ret;
+>>>         }
+>>>
+>>> Thanks a lot for catching this, I learned quite a bit about the TLB
+>>> along the way. 
+>>>
+> 
+> Let's revisit this. Unless I'm missing something, the unmap counterpart,
+> kmsan_vunmap_range_noflush(), appears to be missing its TLB flush.
+> 
+> Taking vmalloc as the example:
+> 
+> vmalloc
+>     __vmalloc_area_node()
+>         vmap_pages_range()
+>             vmap_pages_range_noflush()
+>                 kmsan_vmap_pages_range_noflush()
+> 		    installs the shadow/origin and flushes
+> 		    their TLB at the tail /* flushed */
+> 
+> vfree
+>     remove_vm_area
+>         free_unmap_vmap_area
+>             vunmap_range_noflush /*shadow/origin PTEs cleared,
+> 				   no TLB flush */
+>             free_vmap_area_noflush() /* area -> lazy list
+> 
+>     ... later, when the lazy list is settled: 
+>     __purge_vmap_area_lazy
+>         flush_tlb_kernel_range(start, end);
+>         /* no shadow/origin tlb flush */
+> 
+> So unlike the normal paths, KMSAN performs the TLB flush when the range
+> is reused and re-mapped, rather than flushing it immediately after unmap.
+> 
+> I'm not sure this is safe. Reading the documentation, this should not be safe,
+> perhaps I have misinterpreted the documentation.
+> If this was intentional, maybe a TLB flush is not required here, but if so I would
+> expect it in the purge instead, together with the main range. After all, vmalloc is
+> frequently called, and lazy TLB flushing is an existing optimization for vmalloc.
 
-acpi_disable_cmcff will always be 1 on ARM64 and ARM64 is not using CMC,
-we should keep the code as same behaviour as before on x86,thanks for
-the fix.
+Update this point. While the logic is shown here, this change is not present in v6.
+I originally expected this to be relatively straightforward, so I've spent the past
+few days working on it. The code change is not large.
 
-Reviewed-by: Hanjun Guo <guohanjun@huawei.com>
+However, I've noticed one subtle detail about the x86 TLB.
+
+static void init_flush_tlb_info(struct flush_tlb_info *info,
+				struct mm_struct *mm,
+				unsigned long start, unsigned long end,
+				unsigned int stride_shift, bool freed_tables,
+				u64 new_tlb_gen)
+{
+	/*
+	 * If the number of flushes is so large that a full flush
+	 * would be faster, do a full flush.
+	 */
+	if ((end - start) >> stride_shift > tlb_single_page_flush_ceiling) {
+		start	= 0;
+		end	= TLB_FLUSH_ALL;
+	}
+
+	info->start		= start;
+	info->end		= end;
+	info->mm		= mm;
+	info->stride_shift	= stride_shift;
+	info->freed_tables	= freed_tables;
+	info->new_tlb_gen	= new_tlb_gen;
+	info->initiating_cpu	= smp_processor_id();
+	info->trim_cpumask	= 0;
+}
+
+On x86, when we call flush_tlb_kernel_range, a full TLB flush will be performed
+if the range exceeds tlb_single_page_flush_ceiling (which defaults to 33).
+
+void kmsan_flush_tlb_range(unsigned long start, unsigned long end)
+{
+
+	flush_tlb_kernel_range(vmalloc_shadow(start), vmalloc_shadow(end));
+	flush_tlb_kernel_range(vmalloc_origin(start), vmalloc_origin(end));
+}
+
+@@ -2447,6 +2448,7 @@ static bool __purge_vmap_area_lazy(unsigned long start, unsigned long end,
+
+        if (nr_purge_nodes > 0) {
+                flush_tlb_kernel_range(start, end);
+		kmsan_flush_tlb_range(start, end);
+
+If the lazy region being purged actually exceeds 33 pages, we will end up issuing three consecutive
+full TLB flushes, two of which are unnecessary. I still need to think about how to optimize this,
+so I will defer this part for now.
+
+That said, it has been a really good learning process for me.
 
 Thanks
-Hanjun
+Best Regards
+Hao
+
+> 
+> Would you mind taking a look at this concern, or letting me know who I could ask?
+> This would be a good opportunity for me to brush up on my TLB knowledge, and I would
+> greatly appreciate your input.
+> 
+> Thanks
+> Best Regards
+> Hao
+> 
+>>> Thanks
+>>> Best Regards
+>>> Hao
+>>>>
+>>>>>>
+>>>>>> Fixes: 47ebd0310e89 ("mm: kmsan: handle alloc failures in kmsan_vmap_pages_range_noflush()")
+>>>>>> Cc: stable@vger.kernel.org
+>>>>>> Suggested-by: Suren Baghdasaryan <surenb@google.com>
+>>>>>> Signed-off-by: Hao Ge <hao.ge@linux.dev>
+>>>>>
+>>>>> Reviewed-by: Suren Baghdasaryan <surenb@google.com>
+>>>>>
+>>>>>> ---
+>>>>>>  mm/kmsan/shadow.c | 5 +++++
+>>>>>>  1 file changed, 5 insertions(+)
+>>>>>>
+>>>>>> diff --git a/mm/kmsan/shadow.c b/mm/kmsan/shadow.c
+>>>>>> index 0c88d89bf0d6..212449db34a1 100644
+>>>>>> --- a/mm/kmsan/shadow.c
+>>>>>> +++ b/mm/kmsan/shadow.c
+>>>>>> @@ -258,6 +258,11 @@ int kmsan_vmap_pages_range_noflush(unsigned long start, unsigned long end,
+>>>>>>                                             o_pages, page_shift);
+>>>>>>         kmsan_leave_runtime();
+>>>>>>         if (mapped) {
+>>>>>> +               /* Undo the shadow mapping set up above. */
+>>>>>> +               kmsan_enter_runtime();
+>>>>>> +               __vunmap_range_noflush(shadow_start, shadow_end,
+>>>>>> +                                      gfpflags_allow_blocking(gfp_mask));
+>>>>>> +               kmsan_leave_runtime();
+>>>>>>                 err = mapped;
+>>>>>>                 goto ret;
+>>>>>>         }
+>>>>>> --
+>>>>>> 2.25.1
+>>>>>>
