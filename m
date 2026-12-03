@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796331406;
-	b=EDcjmmfYyKyrMF44wVKvxVfzAgloy9m5Khwg/nAFTduRQjc1NTB7J/+b6LS0DQCzpE1B
-	 2zsef+VGGCTp3Q0fa4Q7LHBGNYGaSD943E+Hu3/jY61o8b4KgZT+VY8QyjBkt8g5lX1oh
-	 u3SY7wvHTzSOGjz5Pj3mGmA8xebvaodGEcqNErDJKw7kk7BWE+1BY95gC0obyxSNSTZD4
-	 Og0uRcyjcBGGNbN3vSD29sXOHikVkVaMigvsbY9QrxNmottq7oiZZdLTyO3bnml+FxXRg
-	 2gTu3MwKjjcgmAReHQcma2N4FW/ii9MY+gO7g6XcT0PjTAqjVfu6pq4BkZ1M/KcKUDg==
+	t=1796331412;
+	b=xDXElJaLKUqE6LY5uj+d6ca9DOzDZ+gUGsj/AUJF48mCUFv5ogOMuj1ibiRBZsy76bva
+	 Dnhjj4wdGuLqxn820tDv2zhNUpvpA04uMfWOok5RtEkS+wqJJVRZltIEz63LOrezW/cZv
+	 gTTb62EswBXNp7kk7gBBMAce4zRmksj/hrn8FFGKH2ywYH+thRg62yOXJwyH/UnOJKDST
+	 tB316ZMSZxC/LlIYrU1a8mxSVZXz7fur5h/bJenFbfW3rORuS7Y8oWSntxlcnOJEYZEpx
+	 w8+GvhXdOyWPCYQz3bnaqY3PNNTSvicjGCYNoL5hmWjEz45wBbNQD75LXO+Ko88drKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331412;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Dv7MoYd2av95bX2yATZmzEDm5hzGxE94Dj9TJWNT0mM=;
-	b=LQLjLt222rGaJwQWIcWEJwTysvRpwKq1YKS1pniHWJltf/fy06bVkLCHO9J90Ir1kc1b
-	 LeP9/yb/xV7EbQAE8N/uet86sEz5KXV3fb+4MmUQxmMgGOpI0YMrgHPi2vQwRV6ZSsSXG
-	 AnPGbgup6HMCj6B6i5jkOp1/nJYO3MwF+kGq+xG+TkqubejnDeMvbFS8zeZooYcT1VovA
-	 p9FJs/Tt/s3AUhK0kHwAIjjhcISDqd8mNUMuXHUTgVy+tuwvnjzbt4mvN5/kR3j2r434N
-	 jqUTh5fio6C5AKA2VXEHPziVLEF6KeD4sOO93JIVD9Wf7fLgFVONJAOPDJR/iZHBiWg==
+	bh=o8sl/3IvuiBdECTjdvtjkGarZGiaZuuNsHHX8RRWGR8=;
+	b=MaN8RJk3HB0qqa8WQMsFhCvErxcNkFWXrEos8dfGcffbjtDphIOY7seBAm3+ZDfr9Wao
+	 4p+CIfXIX93rkQGU45aCdUxjiZ6kFQ7qW/nDdmyyYcSL3n8SMd5Fof0zV82qLKqYI+cw+
+	 mi78k/T8Qitl2fnJyDCS5zGZnhmSjXSk8uP5I0BTlihn2chDeV59/VtH0+G7aD7BxArhp
+	 BA41WCFXMZqHhvNo4NFLSFR21MPfKbdwzZwDLSTUelehVqAhdcKvuhGpDuV0rg0z4ZfRu
+	 fDacJIEA9Mmp0bdpV790gOogXOUINcT/c+XD6LLG71KJS7Zhf1gr+Y1Ey/aym3NCmxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jahS3jNN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy1yIvh5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0C6606A322;
-	Thu,  3 Dec 2026 20:56:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE99606A33C;
+	Thu,  3 Dec 2026 20:56:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jahS3jNN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 965A01F000CE;
-	Thu,  3 Dec 2026 20:56:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy1yIvh5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982251F000C2;
+	Thu,  3 Dec 2026 20:56:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796331405;
-	bh=Dv7MoYd2av95bX2yATZmzEDm5hzGxE94Dj9TJWNT0mM=;
+	s=k20260515; t=1796331412;
+	bh=o8sl/3IvuiBdECTjdvtjkGarZGiaZuuNsHHX8RRWGR8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jahS3jNNeoAOlzvjk5fC8SW14muHq8v4vY0XHTRoLbxywgQrT7UlyYUt7u4fRJgf4
-	 WE9+WICRGYSavPCO45e7OhbIE2lv9b7J3jhnLHY7daGepgJ3LPuaRe0MJX+qgVgMfo
-	 dDOCSot9MTmFx9nSZdnJ/Wi+x+obUXyIzOViZLKTIbbzRE+5c21jVqG9JgKZf/GJxz
-	 DQ2e+SlTtgbV1uLi5yH9R8VXplkgpARsvuWO4GBN9gg7wapE3mig7DjBr09w5PqwFt
-	 yFQfkxQDJT1NO43+I0Sidxrt75gbX/P4eGDrDzAd6gPa6sYnMmL9IiCKw6gNi7oF9I
-	 nVoK6D2zYrsxg==
+	b=hy1yIvh5KWvRY6rT1LkmqCa/6oFsX6WBToN4vyYmJjQ4e10TyX+0ezODxs4eDJxi6
+	 OcLN0C2IljVk71qcmNfWT5Nk6HSbBud06x/TC74Z+aj/KdkFAFe1EsAZgHnbHrWMbA
+	 F2ZwFakXpUb+5ZEIvMnOyrcroMJQiXWPS+QfemsD3YCpOCwx6rUGWp0KwtxO18ewp1
+	 btxxf6h6zvUbyR02ajJWdy8hq6obVpSM47iewy3jym4wUSXUH02yAzztc0QN7NyUeT
+	 QzYM6cCeXmhTnH9QVRXWZoCMTFrdgbwflSXEfy/Sl8wBZk21MiZR9vptiJblXiHnRZ
+	 bVv4jXpkp9yiA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
-	Rosen Penev <rosenp@gmail.com>,
-	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Jason Cooper <jason@lakedaemon.net>,
-	linux-gpio@vger.kernel.org
+	Heiko Stuebner <heiko@sntech.de>,
+	Jianqun Xu <jay.xu@rock-chips.com>,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 03/10] gpio: mvebu: Clear chained IRQ handlers on unbind
-Date: Thu,  3 Dec 2026 20:55:01 +0000
-Message-ID: <20261203205606.3905705-4-lee@kernel.org>
+Subject: [PATCH 04/10] gpio: rockchip: Unregister gpiochip on pin-range lookup errors
+Date: Thu,  3 Dec 2026 20:55:02 +0000
+Message-ID: <20261203205606.3905705-5-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261203205606.3905705-1-lee@kernel.org>
 References: <20261203205606.3905705-1-lee@kernel.org>
@@ -69,57 +67,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mvebu_gpio_probe() installs chained IRQ handlers pointing to the
-devm-allocated mvchip structure, but neither sets suppress_bind_attrs
-nor removes the chained handlers on unbind.  Unbinding the device tears
-down mvchip->domain and frees mvchip while mvebu_gpio_irq_handler()
-remains registered.
+After gpiochip_add_data() succeeds in rockchip_gpiolib_register(), the
+fallback path when gpio-ranges is absent returns -ENODATA or -ENODEV
+directly when the parent pinctrl node or device cannot be found,
+skipping the fail label that calls gpiochip_remove().
 
-Register a devm cleanup action after installing the chained handlers to
-clear each bank IRQ handler before the IRQ domain, GPIO chip, and
-mvchip are torn down.
+Jump to the fail label on both error paths so the GPIO chip is properly
+unregistered on probe failure.
 
-Fixes: fefe7b092345 ("gpio: introduce gpio-mvebu driver for Marvell SoCs")
-Closes: https://sashiko.dev/#/bug/linux-de993bd0-1753-40e6-bd77-aa0fb133120b
+Fixes: 936ee2675eee ("gpio/rockchip: add driver for rockchip gpio")
+Closes: https://sashiko.dev/#/bug/linux-d336bb33-7381-45ac-868f-1124190c27a1
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/gpio/gpio-mvebu.c | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ drivers/gpio/gpio-rockchip.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 6c2bcc5d749c..2f0a6cecd52a 100644
---- a/drivers/gpio/gpio-mvebu.c
-+++ b/drivers/gpio/gpio-mvebu.c
-@@ -1181,6 +1181,17 @@ static void mvebu_gpio_remove_irq_domain(void *data)
- 	irq_domain_remove(domain);
- }
+diff --git a/drivers/gpio/gpio-rockchip.c b/drivers/gpio/gpio-rockchip.c
+index 714604c11d78..a620c98718de 100644
+--- a/drivers/gpio/gpio-rockchip.c
++++ b/drivers/gpio/gpio-rockchip.c
+@@ -613,13 +613,17 @@ static int rockchip_gpiolib_register(struct rockchip_pin_bank *bank)
+ 		struct device_node *pctlnp = of_get_parent(bank->of_node);
+ 		struct pinctrl_dev *pctldev = NULL;
  
-+static void mvebu_gpio_remove_chained_handlers(void *data)
-+{
-+	struct mvebu_gpio_chip *mvchip = data;
-+
-+	for (unsigned int i = 0; i < ARRAY_SIZE(mvchip->bank_irq); i++) {
-+		if (mvchip->bank_irq[i] > 0)
-+			irq_set_chained_handler_and_data(mvchip->bank_irq[i],
-+							 NULL, NULL);
-+	}
-+}
-+
- static int mvebu_gpio_probe(struct platform_device *pdev)
- {
- 	struct mvebu_gpio_chip *mvchip;
-@@ -1370,7 +1381,9 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
- 		mvchip->bank_irq[i] = irq;
- 	}
+-		if (!pctlnp)
+-			return -ENODATA;
++		if (!pctlnp) {
++			ret = -ENODATA;
++			goto fail;
++		}
  
--	return 0;
-+	return devm_add_action_or_reset(&pdev->dev,
-+					mvebu_gpio_remove_chained_handlers,
-+					mvchip);
- }
+ 		pctldev = of_pinctrl_get(pctlnp);
+ 		of_node_put(pctlnp);
+-		if (!pctldev)
+-			return -ENODEV;
++		if (!pctldev) {
++			ret = -ENODEV;
++			goto fail;
++		}
  
- static struct platform_driver mvebu_gpio_driver = {
+ 		ret = gpiochip_add_pin_range(gc, dev_name(pctldev->dev), 0,
+ 					     bank->pin_base, bank->nr_pins);
 -- 
 2.56.1.911.g883d8bcb20-goog
 
