@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286395;
-	b=d1TTbT+rYv6SiKTnjeFs5w4JB/McaxnWPtdvcBFjYUA3R+erhMty4cKBaZ8LaeKzixAX
-	 QwYqG6tAqs1UDWxyKJJ6tPf1TB3mxFaVmrOYFn2tPDOxCOYVKwwUnq0+cP9K1Lmhe9CTg
-	 8CtgTPTrvUHTcTURHM8Rsf0qkroJBgmDODEux7grWu+Z7CfKvAE+keyjgMmIkyJwEwWPF
-	 ca/gwOBa0zLn7hzmqXNYK3DQ/X1aNm/nancME7winm9mpFkgJzc8Hj+/DW8s82qt0MKb1
-	 WACyd1aGiUfWXowcOebtfMmgmKGOJeDyCf/UQCr1PQ9m2JlK/zUG76MSFa4UekD2a7Q==
+	t=1796286396;
+	b=ZRxnlF0I3cRG/ufjeZ94SHYRc+P/ED5Mxhj4KwQncbHXf/U7UDvG8n4zY6pfaF2dqf0N
+	 +GIG/nebO1YbZxzNsiTum7/WIV74DnBHOnUqWHSZoVV+vtUEPeHy8qRTnva8t1+5u8FjU
+	 FBrDfP1fKxEvEcrpqBIuGC5BL3Qtlsu6scMKrK5TbNkJtVOYoKHJ9+j1RyEuo3q/fVv7h
+	 sSBXhEg6GG7t0d5SUGTGok8rPJVMF8C0fwU2uFB5q5pNRBWza7Of65iQgvSYhZxf860LU
+	 hkloGoPP5uMPpv0eQ7GGA3ax82wiBze0ITsOoF3cWj/+hyZQBgndb1B6+RBaKFf6NdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286396;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=cOKElgjvbLTIxE1aF6JMGcAxph+gY2e8OXsJv2FxiWs=;
-	b=pVKlcVu+3ZDp9QGS65yJHDW7ZApqkauQXj9DiDisUAQ5E3KiusOkHUcH/rYFwmZd1eVs
-	 ebm2wimKJBEUuUQAld/4ouThDDkLUmVhg+XNbCEEC6mQnbJbXpO6Nei2nU9heYNOE7cGS
-	 Z/ycWi3Mou+sf1KthLIMlz+0QzwHSzP+ZkgP6HCgPr9jbNHpr0J1Mhw4z57IRIVi8+yIq
-	 /Vw2D7/Sn7az0GZIdwqQWPHz0rylpk9mwXG1d2NyQWuL2NXWw7DFT37cW9wZTE6fxT25D
-	 O9okp3fAbANrxD57Ln3NtSpYGTY8MaEKBkTEb+k9cm8tSe1Ki0OO5nttr0cdNUijjvA==
+	bh=oxCjKHPknQxJ0lBdEseis/WgFRsnDlZEueXp+r2PMrU=;
+	b=03E8ajiyuJjWTs5Ia8urvrlB1vrM1hyhPtgqx0frwPAV3Ru/bk3sr7PJ8MVEfqpphOHI
+	 Xna3cmPcPiR07xgYbVF0DWB4T2uRWc619iq1A/hk5AyrNBgqxLG+cfcosluSwMg1i1xDn
+	 d2NoJC21Qha19kAOazwtp8z0ObmwQHHwhAHvveAxMPN/W3DfpD3hM90oxcrpjg0Lx/1fv
+	 gwUjDR8HlyR3SyT7C6+n26MegxOvMmzhT6RCH9nEvMvA9hzWQ5NpRQt47r6quaDbI2JA5
+	 WMRWW9LFmHwpL7n+l1ZcMpxnz7srwz36cuUT2lGInWcXd+7cKkjcsFPJ7w1hyUnMh+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZLrQLFJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YelwwY2b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1C2D60A263F;
-	Thu,  3 Dec 2026 08:26:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F8E606A6B0;
+	Thu,  3 Dec 2026 08:26:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZLrQLFJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 715DC1F00893;
-	Thu,  3 Dec 2026 08:26:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YelwwY2b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E77A71F00926;
+	Thu,  3 Dec 2026 08:26:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286394;
-	bh=cOKElgjvbLTIxE1aF6JMGcAxph+gY2e8OXsJv2FxiWs=;
+	s=k20260515; t=1796286396;
+	bh=oxCjKHPknQxJ0lBdEseis/WgFRsnDlZEueXp+r2PMrU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nZLrQLFJiBtx5MhzPweaBUIe4qDXQImHAlCALmzGHol7ik5R0ydeTYMZ8NPRYpU4l
-	 jzYC9lhj3b23IZC2ysFlSlyWULmK4Q/TIY9TJN3J/jhJ/KZBc67s99Ld0AibmVwfyR
-	 IuRj4Xp1mB1xFH9/0ZPF7z5ksKPvwIh5kH8snkDauCw/nCF0F2A9XP15in6l6i7COX
-	 CN6Fnu3SiGYP/Fz9YwqOiQjkEMwYHUFKCy1pmphKWlVhZt6/J2fnh3x7peP7rUYloI
-	 00af9UHkvwQtu3PvwCTxsWtlhEp6ha5WO9rRy0w2lDLT708z/rnOmg6JcxgpkwFqA7
-	 RYVO5gp4bVCWg==
+	b=YelwwY2b11NKLiecX1Z7dvzME6YSzyGuI88s8kP7v5qVw5w6BU9974LoOQSv+PFJa
+	 rs105xrp6Mb7tPUS5av5z3z9YFtfTJIwi0vc/gslvb9J2YSZCtfdT8FSDAuOZG/FDs
+	 SSiyTBCkLOq2d+vWbeHQd89pzRkDF4T+yXyeiwPRG1/J+XbcKtSvPIqhbhwsuoos1g
+	 VVBv9jbcB5bLgCWQKV7d6L4I86M+dXJAvaBqJ2gClkUlNLQ9Jr0LghD2Mn6jw6X7Su
+	 rcdK2xnXV9RRuvCYpP05HRnsPjzNP2m4fKO1n0WKD3MXuam6p8bIV6mmuuE1z5P6Bm
+	 FtGVskeVtcjbg==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Carlo Caione <carlo@endlessm.com>,
-	Dan Carpenter <error27@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Etienne Carriere <etienne.carriere@linaro.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Joy Chakraborty <joychakr@google.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	linux-amlogic@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Patrick Delaunay <patrick.delaunay@foss.st.com>,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 09/10] nvmem: meson-efuse: Detect short reads and writes from Secure Monitor
-Date: Thu,  3 Dec 2026 08:26:10 +0000
-Message-ID: <320c7649745541c0954f2590db10bd186c3ccd75.1796286324.git.lee@kernel.org>
+Subject: [PATCH 10/10] nvmem: stm32: Avoid OP-TEE session leak on unaligned writes
+Date: Thu,  3 Dec 2026 08:26:11 +0000
+Message-ID: <f53e9d28b35c2d6d6564d651a87074e602aa7223.1796286324.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796286324.git.lee@kernel.org>
 References: <cover.1796286324.git.lee@kernel.org>
@@ -73,68 +70,55 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meson_efuse_read() and meson_efuse_write() treat any non-negative byte
-count returned by meson_sm_call_read() or meson_sm_call_write() as
-success and return 0, silently hiding partial reads or writes.
+stm32_bsec_optee_ta_write() opens a TEE session via
+stm32_bsec_ta_open_session() before validating that offset and bytes
+are 4-byte aligned.  Because the parent NVMEM device registers with
+word_size and stride set to 1, an unaligned write reaches this function
+and returns -EINVAL directly without closing the opened TEE session.
 
-Return -EIO when meson_sm_call_write() reports a byte count other than
-bytes, or when meson_sm_call_read() returns a non-zero byte count that
-does not match bytes (preserving the 0 return convention documented by
-meson_sm_call_read()).
+Validate offset and bytes alignment before opening the OP-TEE session.
 
-Fixes: 7a0a6d0a7c80 ("nvmem: meson-efuse: Fix return value of nvmem callbacks")
-Closes: https://sashiko.dev/#/bug/linux-990a1e10-e629-4b29-956e-2b2d39ac8f4a
+Fixes: 6a0bc3522e74 ("nvmem: stm32: add OP-TEE support for STM32MP13x")
+Closes: https://sashiko.dev/#/bug/linux-b95e4408-6d2d-4b55-a422-f96cba011647
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-Cc: Carlo Caione <carlo@endlessm.com>
-Cc: Dan Carpenter <error27@gmail.com>
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Etienne Carriere <etienne.carriere@linaro.org>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Joy Chakraborty <joychakr@google.com>
-Cc: Kevin Hilman <khilman@baylibre.com>
-Cc: linux-amlogic@lists.infradead.org
 Cc: linux-arm-kernel@lists.infradead.org
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Patrick Delaunay <patrick.delaunay@foss.st.com>
 Cc: Srinivas Kandagatla <srini@kernel.org>
 
- drivers/nvmem/meson-efuse.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/nvmem/stm32-bsec-optee-ta.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/nvmem/meson-efuse.c b/drivers/nvmem/meson-efuse.c
-index e8f384098be5..383ee9281693 100644
---- a/drivers/nvmem/meson-efuse.c
-+++ b/drivers/nvmem/meson-efuse.c
-@@ -22,8 +22,12 @@ static int meson_efuse_read(void *context, unsigned int offset,
+diff --git a/drivers/nvmem/stm32-bsec-optee-ta.c b/drivers/nvmem/stm32-bsec-optee-ta.c
+index f89ce791dd12..7ffeaa4258a1 100644
+--- a/drivers/nvmem/stm32-bsec-optee-ta.c
++++ b/drivers/nvmem/stm32-bsec-optee-ta.c
+@@ -211,14 +211,14 @@ int stm32_bsec_optee_ta_write(struct tee_context *ctx, unsigned int lower,
+ 	int ret;
+ 	u32 session_id;
  
- 	ret = meson_sm_call_read(fw, (u8 *)val, bytes, SM_EFUSE_READ, offset,
- 				 bytes, 0, 0, 0);
-+	if (ret < 0)
+-	ret = stm32_bsec_ta_open_session(ctx, &session_id);
+-	if (ret)
+-		return ret;
+-
+ 	/* Allow only writing complete 32-bits aligned words */
+ 	if ((bytes % 4) || (offset % 4))
+ 		return -EINVAL;
+ 
++	ret = stm32_bsec_ta_open_session(ctx, &session_id);
++	if (ret)
 +		return ret;
-+	if (ret && ret != bytes)
-+		return -EIO;
++
+ 	memset(&arg, 0, sizeof(arg));
+ 	memset(&param, 0, sizeof(param));
  
--	return ret < 0 ? ret : 0;
-+	return 0;
- }
- 
- static int meson_efuse_write(void *context, unsigned int offset,
-@@ -34,8 +38,12 @@ static int meson_efuse_write(void *context, unsigned int offset,
- 
- 	ret = meson_sm_call_write(fw, (u8 *)val, bytes, SM_EFUSE_WRITE, offset,
- 				  bytes, 0, 0, 0);
-+	if (ret < 0)
-+		return ret;
-+	if (ret != bytes)
-+		return -EIO;
- 
--	return ret < 0 ? ret : 0;
-+	return 0;
- }
- 
- static const struct of_device_id meson_efuse_match[] = {
 -- 
 2.56.1.911.g883d8bcb20-goog
 
