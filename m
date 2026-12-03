@@ -1,59 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356139;
-	b=yF4Fn6Vx6PLnGWsSTJurwI/Qnh6SkuPhXKxKwi+4oqNNmrPSSugR4jT+4O1Us/YlPbtp
-	 kUA8KmiFGxS1OZTF6ylXiMniGq1q0HnasVc/JWp3AUPx6W2R4Kvo+bmVPGp39x5vb9OUz
-	 5l9nay5otFoFKRRlJwAvDB7vYci0kUBH0iOJlT7A0hHNdYoD3uMgYXSD10D7T17R5LYGs
-	 iM8YvqsIQloQuPrYm4o0rEnBbWkFZ+e4flkb4spNKwpDVVwTKJmmNsV+ZE1BRhlnYAW3H
-	 gX5XsWoEiZmWTCYKtQ68HuyZEN4WdamnLMXEp36KoEu9eZMeBy4Xxj1KN0zbKagPBYA==
+	t=1796356149;
+	b=ZS9VZr3Ntk1ai2QHiHKRQo8L2nsTSm3eZlSFEwogNpCsKtJHmyZf5j8D2HoIBbah9IQr
+	 Sb/vdDhfBs4icI7VLJKAUFbEfLogyQhAj+nOjOQommokRaQagwxcFnRGImdAz8iV9Eipp
+	 wngEDgmlwSe4Z/qGO1YOcenGSYJnqjgJN3PPdTgcx2olOti9VILSkKPVFUMCnXgqURibC
+	 tFkUqbXS08/sE58yFT5lkU5Gdu+ayGEeVcYQGBu+DJEEQ9eh4whxj026zzAIUAf3dEvET
+	 kFX9vRL90OFyq7IsVt7JPVDHAdH922J227m08Nr3xlVe7Bf1ooPnmhr6C+XYMwPwW0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356139;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=say6faP8vjlmAFWhYq9QfgM838KajBM2clNiOnWWdZc=;
-	b=Pe8R19kaIj+UOjIG1SHwDZyJPhhGQVNUsbmIf4bRlwsqqxdHBnW7YwUTat0beyM7au48
-	 v40Gu6nBcPZsZ83Kyxj5qPoMG6mimrpRZwKpT63zZ9ZtKscTK7DDvuqodenbxE305GT/4
-	 lllkU+5hpqlZ9n8rSl4NiXosQecXsHo0p5fduzADqlVabBn+l9/xLe8e14uNeLHMdBTty
-	 5hv6jDticv6N3RIqtouVE06+woOt1Ug7LJg80OSR28vSPb7BQmr/92qlTRQTc8xsRGCXd
-	 t8nosibn/POLykEiTjeK2WtPoi6BV3PgZULzGphRUJvV3+qizqjyEer+HsVPoYbeeEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356149;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ySU0zTHshVt37EEGcAvZW5KyJtlmRAVhtXNjUM6+oIs=;
+	b=yxfSZxrN6c8px9KLVr2brRJugj+E4V7ol/P4IAvMAVUL2E3ojDb4JgJW2AW4KMKsmLOB
+	 y0zbmBiC68EmYGCVq4T+sDbs+maEImB+KzKNyw3rJPclpcJppROpCEaQi036Pe3aaSlc9
+	 dBi94W2u8QnCfffUx+RJzsJqXs5xU3hJkmsbyvdd/ND1DTnaUBRTxU4mIBaK1rweWldd8
+	 zWuhpdL1uEa2peXGNbjxxxw/1NQzEjWO5NbXPP1emZSwZo/27v7uziYEgs72mSwIAbX7R
+	 iS/mD9CxNDkp+FR6xXDh8qWY2l7kbY71bgGSrz3x558aklsRObknymtii8m3rfOlSLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IUx/G+b7";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="bhxjq/Ox";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0133F606A322
-	for <stable@vger.kernel.org>; Fri,  4 Dec 2026 03:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54DC6606A322;
+	Fri,  4 Dec 2026 03:49:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUx/G+b7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E4451F000C2;
-	Fri,  4 Dec 2026 03:48:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796356138;
-	bh=say6faP8vjlmAFWhYq9QfgM838KajBM2clNiOnWWdZc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IUx/G+b7AA6tIHGgniEh7Y6vld+X0IeHY/MIYbWI9fqh7V6v7akOzv/4eJt8LYYQy
-	 2Cj6HbFSWQ7L7oJzNu43cd5+px08PLPNMEdZsQ1vl1tH9KvwIN+h2tM3n3hITTlFZq
-	 C5hAFbuvC9EE5W66StRDcQIxiSfns49a/1vM7LR9POGthKCQEnBeXpvbf5JZqIa1EJ
-	 YTXSazzOGYwG24VkeNRJmliG6n7dnUGIA224RmFSHMKw6NKtijXSBEcKEsa6f7E3g7
-	 mwhJuO/9WWkISQfzkDy9vHbnq81/ugD9YzcZOtIAfCkNeleZFVSxeNouiz5MFmZIp+
-	 DqIF/o0C8x79w==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Zi Yan <ziy@nvidia.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Ye Liu <ye.liu@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ye Liu <liuye@kylinos.cn>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] mm/huge_memory: prevent losing PG_waiters in __split_folio_to_order()
-Date: Thu,  3 Dec 2026 22:48:56 -0500
-Message-ID: <20261204034828.2496862-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120214-jolt-buffalo-cdb4@gregkh>
-References: <2026120214-jolt-buffalo-cdb4@gregkh>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bhxjq/Ox
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275C81F000C2;
+	Fri,  4 Dec 2026 03:49:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796356148;
+	bh=ySU0zTHshVt37EEGcAvZW5KyJtlmRAVhtXNjUM6+oIs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bhxjq/OxiIeYMUCRRSwi/h7pKxnDHAHVs9B4MH4XYMj5bDb63kqzSh0u0Oj8oIOar
+	 cUR/fi8Lcqv2VeSuD/G9ubG+udrg0Ivt9Mv9kxriVLY5U9mNBa+F2lzP1ftXekq03k
+	 csdtw5RoTar9L9oVvoEjdKBZLlxXjuucKeL+fa4c=
+Date: Thu, 3 Dec 2026 23:10:42 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Oliver Neukum <oneukum@suse.com>
+Cc: Piotr Kubik <piotr@kubik.pl>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Francesco Lavra <francescolavra@interfree.it>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] USB: cdc-acm: restore the line coding after a
+ reset-resume
+Message-ID: <2026120333-wriggly-stowaway-0e69@gregkh>
+References: <20261201164534.340923-1-piotr@kubik.pl>
+ <500fbfc0-f9f3-412c-bcb5-978f341b8eff@suse.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,200 +57,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <500fbfc0-f9f3-412c-bcb5-978f341b8eff@suse.com>
 
-From: Zi Yan <ziy@nvidia.com>
+On Wed, Dec 02, 2026 at 11:39:54AM +0100, Oliver Neukum wrote:
+> 
+> 
+> On 01.12.26 17:45, Piotr Kubik wrote:
+> > A device that loses power during system suspend comes back at its
+> > power-on line coding. With USB persist, the USB core then resets the
+> > device and calls acm_reset_resume(), but acm->line still holds the line
+> > coding that the driver sent last. acm_tty_set_termios() sends
+> > SET_LINE_CODING only when the termios differ from acm->line, so an open
+> > with the same settings sends nothing. The port then runs at the wrong
+> > rate until the termios change or the device is probed again.
+> > 
+> > Send the cached line coding from acm_reset_resume() of the last
+> > interface to resume, which acm->susp_count shows, before acm_resume()
+> > restarts the URBs. The USB core calls reset_resume for each interface in
+> > the order of the configuration descriptor, so the control interface is
+> > not always the last one. Send it with __acm_set_line(), a new variant of
+> > acm_set_line() without the autopm reference, because reset_resume also
+> > runs in a runtime resume of the device, where usb_autopm_get_interface()
+> > would wait for that same resume and never return. Ignore the result, as
+> > acm_probe() does, because a device without USB_CDC_CAP_LINE need not
+> > support the request.
+> > 
+> > I saw the fault on my workstation while using serial consoles.
+> > Claude Code agent (Opus 5.5) traced the cause to the cached
+> > acm->line and wrote the first draft of this patch and this commit message.
+> > It also wrote and ran the test: a QEMU guest with the adapter passed
+> > through, and a USB power cut while the guest was in S3.
+> > Three other Claude instances reviewed the patch, the message and the test
+> > record. I reviewed the patch and I understand the change.
+> > 
+> > Fixes: a91b0c502285 ("cdc_acm: add reset_resume method")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Piotr Kubik <piotr@kubik.pl>Acked-by: Oliver Neukum <oneukum@suse.com>
+> 
 
-[ Upstream commit 7183af7f01c839ecef87840a90c0d8c5843f37d7 ]
-
-__split_folio_to_order() calls prep_compound_page() on each new head page
-to create a compound page after clear_compound_head(). prep_compound_page()
-uses non atomic __SetPageHead(). It is mostly OK, since the folio is locked
-and frozen and no one else is supposed to modify the folio's flags.
-
-However, code calling migration_entry_wait() can reach the folio by PFN,
-then access its flags. It is because softleaf_entry_wait_on_locked() used
-by migration_entry_wait() sets PG_waiters concurrently without taking a
-reference and the frozen refcount during split cannot block it. Meanwhile,
-__SetPageHead() does a plain read and write, so PG_waiters atomically set
-by softleaf_entry_wait_on_locked() will be lost if the set happens after
-__SetPageHead()'s read and before its write.
-
-One example code interleaving:
-
-CPU0: __split_folio_to_order(new_order>0)  CPU1: do_swap_page()
-
-1. clear_compound_head(new_head)
-   new_head->compound_info = 0
-   (page_folio(new_head) == new_head now)
-
-                                           2. migration_entry_wait()
-                                             softleaf_to_folio(entry)
-                                             page_folio() -> new_head
-                                             (not the old head any more)
-
-3. prep_compound_page(new_head, new_order)
-     __SetPageHead(new_head)
-       tmp = new_head->flags.f  <-- load; PG_waiters == 0 in tmp
-
-                                           4. folio_set_waiters(new_head)
-                                             set_bit(PG_waiters, &flags.f)
-                                             enqueue on waitqueue, sleep
-
-5.     new_head->flags.f = tmp | (1UL << PG_head)
-       <-- store; overwrites step 4, PG_waiters == 0 again
-
-Later, folio_unlock(new_folio) sees no PG_waiters, skips folio_wake_bit(),
-and CPU1 can remain blocked indefinitely.
-
-Fix it by setting PG_head along with other flags in new_folio->flags before
-smp_wmb() and clear_compound_head(). The remaining compound page metadata
-is set after clear_compound_head(). In that way, after
-clear_compound_head() makes new_folio visible, nothing overwrites the
-PG_waiters from softleaf_entry_wait_on_locked() by modifying
-new_folio->flags non-atomically.
-
-While at it, use data_race() to suppress the KCSAN issue reported by Ye
-Liu's patch (the second Closes) on reading folio->flags in
-__split_folio_to_order().
-
-Suggested-by: Kiryl Shutsemau <kas@kernel.org>
-Reported-by: David Hildenbrand <david@kernel.org>
-Closes: https://lore.kernel.org/all/DMHE8BEEER1H.2BIY52NXATPIA@nvidia.com/
-Reported-by: Ye Liu <ye.liu@linux.dev>
-Closes: https://lore.kernel.org/all/20261029-data_race_huge_mem-v1-1-112e331291c1@linux.dev/
-Fixes: c010d47f107f6 ("mm: thp: split huge page to any lower order pages")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Reviewed-by: Ye Liu <liuye@kylinos.cn>
-Link: https://patch.msgid.link/20261110-fix-split_folio_to_order-race-v4-1-cc5042f33408@nvidia.com
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Dropped the PG_dropbehind mask line absent from this tree and adapted prep_compound_tail() to its two-argument form, with the __prep_compound_page() declaration placed at a different spot in mm/internal.h. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- mm/huge_memory.c | 32 ++++++++++++++++++++++++++++----
- mm/internal.h    |  2 ++
- mm/page_alloc.c  | 17 +++++++++++++++--
- 3 files changed, 45 insertions(+), 6 deletions(-)
-
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 52b8c33859ace..371816a68a28a 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -3493,6 +3493,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
- 		 * Don't pass it around before clear_compound_head().
- 		 */
- 		struct folio *new_folio = (struct folio *)new_head;
-+		memdesc_flags_t new_flags;
- 
- 		VM_BUG_ON_PAGE(atomic_read(&new_folio->_mapcount) != -1, new_head);
- 
-@@ -3509,8 +3510,15 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
- 		 * unreferenced sub-pages of an anonymous THP: we can simply drop
- 		 * PG_anon_exclusive (-> PG_mappedtodisk) for these here.
- 		 */
--		new_folio->flags.f &= ~PAGE_FLAGS_CHECK_AT_PREP;
--		new_folio->flags.f |= (folio->flags.f &
-+		new_flags.f = new_folio->flags.f & ~PAGE_FLAGS_CHECK_AT_PREP;
-+		/*
-+		 * data_race() is used because folio->flags is only read here,
-+		 * but a reference-less writer can still write to it, e.g.,
-+		 * PG_waiters update from softleaf_entry_wait_on_locked().
-+		 * The flag is not transferred to new_flags as it is
-+		 * folio specific, so it is not lost.
-+		 */
-+		new_flags.f |= data_race(folio->flags.f) &
- 				((1L << PG_referenced) |
- 				 (1L << PG_swapbacked) |
- 				 (1L << PG_swapcache) |
-@@ -3527,7 +3535,19 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
- 				 (1L << PG_arch_3) |
- #endif
- 				 (1L << PG_dirty) |
--				 LRU_GEN_MASK | LRU_REFS_MASK));
-+				 LRU_GEN_MASK | LRU_REFS_MASK);
-+
-+		/*
-+		 * Set PG_head before smp_wmb() and clear_compound_head().
-+		 * After clear_compound_head() marks new_head as a folio of its
-+		 * own, new_head->flags must not be modified by plain RMWs.
-+		 * A plain RMW can cause a loss of atomic PG_* updates from
-+		 * a reference-less writer, e.g., setting PG_waiters via
-+		 * softleaf_entry_wait_on_locked().
-+		 */
-+		if (new_order)
-+			new_flags.f |= 1L << PG_head;
-+		WRITE_ONCE(new_folio->flags.f, new_flags.f);
- 
- 		new_folio->mapping = folio->mapping;
- 		new_folio->index = folio->index + i;
-@@ -3555,7 +3575,11 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
- 		 */
- 		clear_compound_head(new_head);
- 		if (new_order) {
--			prep_compound_page(new_head, new_order);
-+			/*
-+			 * PG_head is set above, so only set up the remaining
-+			 * metadata on head page and tail pages.
-+			 */
-+			__prep_compound_page(new_head, new_order);
- 			folio_set_large_rmappable(new_folio);
- 		}
- 
-diff --git a/mm/internal.h b/mm/internal.h
-index f70b3264c971c..998057064acc8 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -900,6 +900,8 @@ void memmap_init_range(unsigned long, int, unsigned long, unsigned long,
- 		unsigned long, enum meminit_context, struct vmem_altmap *, int,
- 		bool);
- 
-+void __prep_compound_page(struct page *page, unsigned int order);
-+
- #if defined CONFIG_COMPACTION || defined CONFIG_CMA
- 
- /*
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 9c4d5650f47d0..e280185877805 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -739,18 +739,31 @@ static inline bool pcp_allowed_order(unsigned int order)
-  * This usage means that zero-order pages may not be compound.
-  */
- 
--void prep_compound_page(struct page *page, unsigned int order)
-+/*
-+ * Set up the metadata on head page and tail pages.
-+ * Caller must set PG_head before this.
-+ */
-+void __prep_compound_page(struct page *page, unsigned int order)
- {
- 	int i;
- 	int nr_pages = 1 << order;
- 
--	__SetPageHead(page);
- 	for (i = 1; i < nr_pages; i++)
- 		prep_compound_tail(page, i);
- 
- 	prep_compound_head(page, order);
- }
- 
-+/*
-+ * PG_head is set non-atomically. It should be used when no one else can modify
-+ * @page's flags.
-+ */
-+void prep_compound_page(struct page *page, unsigned int order)
-+{
-+	__SetPageHead(page);
-+	__prep_compound_page(page, order);
-+}
-+
- static inline void set_buddy_order(struct page *page, unsigned int order)
- {
- 	set_page_private(page, order);
--- 
-2.53.0
-
+Can you put your acked-by on a new line please?
