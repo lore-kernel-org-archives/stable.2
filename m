@@ -1,92 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796274135;
-	b=o9mftf8fw0ZehuyHPI10vBbV3TXv9zFvrM5d9Eepdn06jymy1g4vPR1JACRjQ6A9TBzJ
-	 6oxllXdn/SXQbfi3AW2Bqvar3IsfQgMJhv6OQ1x9HJJ1MiZlXlSR4dgtC6zjqltjM6dWI
-	 KVs9We97gvH9fvEjOFkj40+PiOKMdlq4tKZEq0Qw+grvlJDh4W5efcQlCIXAYhNtT+u+H
-	 pGEDKmQPhXGN6r209QdXXWoBYNbwO7u5GXZc3Secm++fhk/iXHOfCWVtI2Z2KOB8/ZVay
-	 dOimRSVtk5rKBFG+WQsaoZFDyNF+hPZsHa9mEnwmQod8nZtPHM76BRBOQSRpP+XpvGw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274135;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+iB3ykVdsd1a5ZbtES7SfH+DmRD7LqHI5+Jlvuxjbik=;
-	b=PKw8Cm1yYJ3gPp+PheGVXnv0MPIqlJ89p/Jy5WlPeCMqBSGbj+vxMgi6nPaYChmVIlV3
-	 eqZgfHGBqtBlvWeUXBVbreSm8yjg+HLYHDUO192s6ULvB2PLhXWcDrvmNQH5+uMwnsuY9
-	 UsyDksUpFaWCBvrJLzPa8vmqjNR8mey0fY1o0FwztDhAlRlDdtPv17+EAv1sAlSbTJFO6
-	 6oGR+HBh+y9a7vPmwsn/JGmzIbeRT0k/LaZIcLV32Bmbs77sARIPu3k/2Ddd8XXz76jsK
-	 bb4tHxBwk6z58hT8n6HyQ1IM6tYYuUn8E+2RK0FSiIIpyXNAFMEtGaIjilkyFHITB/g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Au5qJlJv;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.34
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796275821;
+	b=MthMKc9lDr9CK29HyzMgG+KLo72zlXutTrtG5NFchO1KXmgN++WiBsypmO1rZu0Rymvx
+	 ltxY6e4MQM4Mz673YOP5vyPRTs9Dr/tmAjBfPn3sFjQVUTwB0JAp/1S9wSfBqwocJJMBP
+	 TEoR9Cqa6fGHCNfNZyw3Wgh+Ksj6lTInd21efpSNaoMc2lgj9K3AdVUruxyme7LA/BgrR
+	 0DKo6v46ce+zFpuqclE1X93+fERS/KPQViy3xfSOe7ACspKC2T6mpITeQ4mHooyv6AGYs
+	 L+SnRT1yxpteqls5ahyR2bpvSHm00cjqsMcnnUEBo7fOFTm+ZZ4Imtb7X34zfZ28RIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796275821;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=2AXVdM9qdHxQFvmMgOzL9Q4n7QLQ+ljx6KEHL6b3QOs=;
+	b=bdmqUL6g3qd/s7BiRJY6k2CpgAgaOdNJ7GAJT9qLHqJWmpjDO6nG4sQZeXvU66wtWEVd
+	 gCtYt/529IEOxcKzcxAdqHVb9/E72t/JDrkbdNENA4mwZzhdx2ItEL5FbCQlvklEx2znD
+	 ZvQh2obnypj2cAmFdBKUQLw7V/nrjCVYvu0FT0zLR6Wih+wBQs8FUWcRkXjY4I2rh8Gls
+	 6NiiQkqFC/89gRNYV+bralaCxp5bPSe+h6mLfVQhHLYCSOr6yx3Qxv2eAQgGj++esS6fZ
+	 T7DDjG9XUwivpLc8OWv4gw7JxrLWgOgDIwkUUCBvf8ECSOEq1QpOFL7Gbq3zDF893TQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dKAmLLyQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.34
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011034.outbound.protection.outlook.com [52.101.57.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4254C606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 05:02:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4254C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1BF4606A32C;
+	Thu,  3 Dec 2026 05:30:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1BF4606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Au5qJlJv
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso6093690a12.3
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 21:02:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796274134; x=1796878934; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+iB3ykVdsd1a5ZbtES7SfH+DmRD7LqHI5+Jlvuxjbik=;
-        b=Au5qJlJv34L9d3axA43lFmTlMxXu7c+4pRqG1aO5Njtm3w4llL5KzFS56r/g9bm7Gs
-         TuCSXxZHeP/8UGUKMpf05bBohLvMPadSn+z7KFRS1rJwROQyCfFD0at32qSzngFdoiFe
-         Wd65POs/VSf6gn7+07JhUmcosThphGQWfjshMZc5/vB1/9tLU4Ota6CX5xWFCLhYwXjC
-         D/1AOfV9sR3+Bmwl+sDMKQHaup89w7i3gGJsf98Z7LUKiCqMrVjvOxkWyyGsD9G5A57V
-         YCl6kMxxSEyL+4yNdX8QjaN588NCdEJ7al/uL31Rns9c86JiNOvlOLstR0tEqqY6qME4
-         Xb5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796274134; x=1796878934;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+iB3ykVdsd1a5ZbtES7SfH+DmRD7LqHI5+Jlvuxjbik=;
-        b=LZNGFJmYEAQW1yCjq4EcuOqmuERLB8Bap12YcYleY4LExwK/AE8HNJk+kRfJEE6lPu
-         a9FndZgfpRUyGrPzfyRKVj/xlKOz3vFkrofeiKKS20pJGCFaTsrSdUgDn7SKCP6+Mv6e
-         C8HEINpD7S757PvwhbQ6uFG2H2sNPo7DbSHYwttWG0XWZD12nXemY4sHYwVwdn5gJ3AB
-         qVKqLcdjneLvzSjVHkpozh5HWGpsE/5SjRPhEWq1G/rStCOPKxj3GPy3Q5kXEvqcwTaB
-         TmWg7JxtoH4VaJQgMWy+/KRBHscexLHnslIj4+J/YoOZi6LnWuUqSafXcEUR8CoOVd7P
-         CS2g==
-X-Forwarded-Encrypted: i=1; AL+hErEl3sW+ij4tvvPTbgQcP/V88C8s41AIpq/q3FWvYlBpmz31xOpA23bO/8ixbjvIOeuOR0GXtHY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z80SNbJYxBa2McaqPsd2thGICSrORhtyaQk2ivKfgU8jTRyd6Mf
-	OLcRT9aIYm35rObpSYqZd5PblP8F22salhym8h6Z57DtqkgvNHE0poke
-X-Gm-Gg: AZFdTZcVPW49a+UDj5M+t6RY2ooJOOPzyWW8tuSKtEoyxAbsFyHj1bgQLgbSY86GZWz
-	9f33gwtzF2fnqaQyXK8jVMQ2RdO7kL5StTbRrPodkVHryMjdZj2TpaywTxDn4dkRTcjpKoSivj+
-	Jn7QKBXJh9/+PGfTvivMWqTp357uw9R6NLZYUo7DSkbR8sPGzaOi4gGV/P8lCTr3L57rv48qB4Y
-	C68UgyJVd2J4/WEb5KKzTg/38ck0jHH+etOtvG8SpXzR1hfErMM9EdQob3sXmRlflPlqR0VMD9D
-	yWCm7HOuZyEgBqdMRBE8+TzosXOrOgBNsLYJF1ETAP3+HmL6m8VqUtyXI02FXMHoqoUDo+6Vi62
-	J/r/TJTExAivdcdTIPXO3pmeUW4cfXPY7VFygvyKnkP1IADu/OWV0XdXBebQauuDiaqreWwVXar
-	j9vSwNPDHOmD5/nlhVM1nTWsq5I+FP6TpE86mWLzV7FPPmu14kn14tHWiaGy5tIqYCo/uPusYsB
-	SBNruZbG/0Iaj8316cmQgJP/7NWLDsUEJvd7Dlm3vwOGSqs9H8Y20tIZwziUOSH2crJgPAZPod8
-	BsvQz94YNoHr8ysvBCVianrTDVOMmdFTJYIdYkoPnvD5VFHRc43jYCWlYUbveXr8gIbmPg==
-X-Received: by 2002:a17:90b:1646:b0:3b5:35eb:5ea2 with SMTP id 98e67ed59e1d1-3b535eb6010mr20105754a91.0.1796274134373;
-        Wed, 02 Dec 2026 21:02:14 -0800 (PST)
-Received: from eric-N-A (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c78561fesm2356200a91.8.2026.12.02.21.02.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 21:02:13 -0800 (PST)
-From: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
-To: Corey Minyard <corey@minyard.net>
-Cc: openipmi-developer@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] ipmi: ssif_bmc: keep received bytes inside the part buffer
-Date: Thu,  3 Dec 2026 13:01:34 +0800
-Message-ID: <20261203050134.3568574-1-ericyunlinchiang@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dKAmLLyQ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JHWySJ0O/yx81B3DMCjnqaInvj3l3NfLH7ZfBpwqQO8BB+Kt949UTyriJGB+FxMyMZJAzu/z++81gwG1inhfuSfNDOuD+UN5Hltc9C1n179ZwlK41BVum341DpYDP+CI9ZqmB2huKfD11R2mej6G/gQYXF5Jr5Zdq4Il7uZLJV4BF5uP2wAyHueiyKuPLv1nVoHLzySstIzs+pRqntF8QqWi+qwPMCs7KFdK+m/vfCSnfeA1cJF39KNKAdTQ/LnPp2TXfn8JqVElueyngnCZj0GnBTT0vuuTsM5dZ/QmPtO5mr5izfHB6gxgqzt33z83yhyQqmF4l6qm6B7PWyw/RQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=2AXVdM9qdHxQFvmMgOzL9Q4n7QLQ+ljx6KEHL6b3QOs=;
+ b=a7qm+rtJIUlC+xX43MHE+4Yc1nU+seGS0ITwxn6NFsGEqXRl4cz8Jjrj513O7JLIFgJ7JwECQu8zjBfMIX/T9QtEV8aRV1iWTGEqL9nZf8I15BPyVkkSVExFexBfhKczK9d/9uz+MFFxvroJLLVkmhRMrNIapUKQHa7eiyNHMr/Clzy5xiOsx5AFZrbxuhoHLoe2Fo0ytQbn5ZeUjBvs9xhiycMXhkVNHzCQPsK2J5ZsOcWqny5OsGRN8E1iO6nURmTvp+dtrp0uSjx6HISyk7wDpJshVsCTXCd7qEaBiEBdqEujS6aP/lKIRkTru8acTZWToRLF97IR6ndHNXO2Tg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=2AXVdM9qdHxQFvmMgOzL9Q4n7QLQ+ljx6KEHL6b3QOs=;
+ b=dKAmLLyQ4CMiElXmtJFQ4T0oY/ZQkOn5NWoHdxcM1yolRv5l9Ed3/Ga67qck3ANI1472XLlAH08TIPLLk9yon/m9y2gVv6oXnBDReO17PW3cHYsAcKYHuf5J4ltcxtm65HvEzpJ3wsUOHrDaqR/YPGNdGt59YyG/7+1re74r9pbmpC5DjbOJloy/+UgpZRN1PSo9hVqafhCKKzoAyzvKJk9jwoLnc+dpmb/w2nyOXNbL9AYuUKLLKDkoYKZDG6LCgNra9gK8TF71s/mLrf7MaUHSDe/3FAG5Cpz1r1ps680AtjPk9pIUPAYTdfNX3usO3W8KLWJ2tYkix7D/oVE0bQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14) by LV3PR12MB9214.namprd12.prod.outlook.com
+ (2603:10b6:408:1a4::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 05:30:17 +0000
+Received: from SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777]) by SA3PR12MB598757.namprd12.prod.outlook.com
+ ([fe80::e206:100:5946:a777%5]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
+ 05:30:17 +0000
+Date: Thu, 3 Dec 2026 16:30:13 +1100
+From: Alistair Popple <apopple@nvidia.com>
+To: Amit Prasad <amit@modal.com>
+Cc: brauner@kernel.org, viro@zeniv.linux.org.uk, jack@suse.cz, 
+	willy@infradead.org, djwong@kernel.org, alison.schofield@intel.com, 
+	nvdimm@lists.linux.dev, linux-fsdevel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] fsdax: check the mapped length for all
+ dax_iomap_direct_access() callers
+Message-ID: <axD8D6x5X4D9ErU7@nvdebian.thelocal>
+References: <20261201174324.5991-1-amit@modal.com>
+ <20261201174324.5991-2-amit@modal.com>
+ <axC4nR6158JWFbQ6@nvdebian.thelocal>
+ <CAOZ=hg7G4367_TH8anNZfWOV2=xdNQpEh4FnEN1OacsxZx52Ww@mail.gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAOZ=hg7G4367_TH8anNZfWOV2=xdNQpEh4FnEN1OacsxZx52Ww@mail.gmail.com>
+X-ClientProxiedBy: SY6PR01CA0005.ausprd01.prod.outlook.com
+ (2603:10c6:10:e8::10) To SA3PR12MB598757.namprd12.prod.outlook.com
+ (2603:10b6:806:52d::14)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,94 +100,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA3PR12MB598757:EE_|LV3PR12MB9214:EE_
+X-MS-Office365-Filtering-Correlation-Id: fe262738-ae95-42e4-c3a7-08df50fe841a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|23010399003|366016|1800799024|10067099003|56012099006|261022105027099003|11063799006|261009223027099003|261021121427099003|261102123227099003|261028144727099003|261022113327099003|261026121527099003|261026140227099003|10063799003|18002099003|22082099003|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	0o8ybG4frEcFV4XWs0Cjp1WIM8gQdzRNzrK7NHyI3FjdItEl93MSjw3mSdhYcuGl9FBv0e2/DNhPe7luKlPH/D5dPbzws12prPczV7U3ajUpDw/5Kjyf5huPrWAikvTDta5OafblPMqW/ypkfCbL1YOMi0jvb5BjNi8kMWkO/0lBBMVPd6YMN3biN1ZP2CFVsgpIhIifKHexnP4tStJvK10X76X876PWxO3y8BwCVolNkmjvBPyvom5s2Slz1bwq7e4I1+GeyfAWe7zlWCnn4WZdFFlEdXG1uBCnqZDLoH40/48rKH0jhClqpgGqx1XIiLCUUQ6csm9gbKZVGXjtJzVLVFzBkFvEjlHsFVHdn0hcCLsImARjRmUfQOQ7Net2/k1W8YmKSA3N86lYXjJK2FLNQ/kIzIp4PT/4wsiNzW3eFfs9djfO5abGkYIWhTTDSB3d2keXRbO7QkQGRUGjRyu5LNaJg/0oc/1it36vGrbBEN/nkGMHfQEVNmhQR+qsN9Q4lLGX3HBcr/kdkyVgkOSyMl714waFbHj28aWDr0oL+at4Hp1qFfRyJsRt3XOEikuT4LqQiTEyfU4TwTx+g+2rFzAM9UqDWFykcEra967uZ0U9ocXSQneBbmM7IdwEL47FjyEcyGD3eYNu5fik44n6Trsvg63YU2+jRxpA+bE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR12MB598757.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(366016)(1800799024)(10067099003)(56012099006)(261022105027099003)(11063799006)(261009223027099003)(261021121427099003)(261102123227099003)(261028144727099003)(261022113327099003)(261026121527099003)(261026140227099003)(10063799003)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?LbK/4JibGdiDHuKySKoglChkSopFgb2mkjDM6gcmI37GVQFxFhAbE/4COQFT?=
+ =?us-ascii?Q?Wj0GV8yKdfoxgPIGQ13Kf0qMcyJU1fgH7ggFZQH6FA2y+cVR4YoDP8fOx3ue?=
+ =?us-ascii?Q?W8odR82ACBTF0ScamBYpMcFBSWovarucAMqRG5YC1bm7JnpA6oK19HkATSWp?=
+ =?us-ascii?Q?E87Elk5sACzck+0hrQwpDnMlBpXUd7sLBKxNbBz7iWHP5fw6C80vRN786rjh?=
+ =?us-ascii?Q?fWYGEmQUai/DY6T5ZNbnjCATE2YMj4iZ4gAK1yzjERmsFibbATmDoLdq8IEE?=
+ =?us-ascii?Q?pMgRCWkBw8nzouXvhfLtu8kccdCcEP0eUUCZ4cocXnEuP7Pw6uL/X7WJW0Zw?=
+ =?us-ascii?Q?+IwdWEtL9LMh2myp3rezT9Jx1DV1ZZpai2kybiatWCS5KHcbz2LEQ1AVOV5k?=
+ =?us-ascii?Q?IkAtIOrlYmMkSRlHhZM0veJz0+3UzxJG7Sl29sLtjAAM8i7nvSoPQnP/tDJe?=
+ =?us-ascii?Q?wBSs34Z7elG02DunoWV+V+OiI9uG8Q62+lgejvMqc1YtcQ+1fJBo6fPlCVRY?=
+ =?us-ascii?Q?sgItCuueIUv17Ad5rcizfQZIBDS5nA6R7N4OwTIbd9RToDxKwuTpA91rz3Et?=
+ =?us-ascii?Q?B7rZejUPEJclsMO0cWUhsKilzOAnfJKrVvHnCvc62O50Ubvl3yy0YXjZoDld?=
+ =?us-ascii?Q?2uEzrDGqweTPdNiTxK9/Z6E6N0RVSzSY3SBkHxkmuedmMPMSupT08p7Xkimm?=
+ =?us-ascii?Q?HYvmiMXRpLny8eoUJU4qV6zXoForI3NBghcqev3wZ/OaAoo4KVA1fpuNjhnr?=
+ =?us-ascii?Q?+KdMiO6Yo5hv68HS1cpSo4PRH0lxLJ8HfMwlvZiCSVFkH0ejV7uVunikux8a?=
+ =?us-ascii?Q?N3U3qn5KZwZN2hxgeoWFM3tJPE4aASSvVjemq/8VJ9YqteqFH3J9qf3nB2zY?=
+ =?us-ascii?Q?b7ynhCatHoXVgVTGxaqNbuSyqd43HJfvTfQKoeZV34Z6b5utNTKlaGQFOc3u?=
+ =?us-ascii?Q?xRCNMzNVp7356sqERNY0be+4+Iqh9e2zA+eZtQX3n0ODb14ZvX0tb/pzi0Qo?=
+ =?us-ascii?Q?bbuMB0JLlON+mbCe73g/F0DaaBEenomeSJMCN7wWo4pbnoZamKHXRwmO3sMW?=
+ =?us-ascii?Q?7/4ynSxNL2wZsyZSCeVhVJEx4maRch3IrZuxXV69MRGHRsnLRayijgcpaYzY?=
+ =?us-ascii?Q?HEyAVXL2qSZNCY7yuQI+6UVzdS/VS1s7uWTUjoeS6LZY2ptcOqvYLpDTFhi7?=
+ =?us-ascii?Q?cCxRyP5mKzhB2N1KyQuDK4jbRnnEr42WrO6pnCtUwZFCE1k7RmOvEYdIb07J?=
+ =?us-ascii?Q?90vBDzyMEBZvosFwR3vdgmus+9m/yOklvqV59tdhLLsersTkpbP5IWvf0zvV?=
+ =?us-ascii?Q?ndyfTqBlEII9jT6qPJl+928VbMqD55fCuciyoB4pjKX0PLwpYh3ySXC6Pd3u?=
+ =?us-ascii?Q?pfGXCbl58VfIfXl74olBNJk8NYdZSP/rWED5exh00kr/5XGaCR15kyuotNpW?=
+ =?us-ascii?Q?ko4mIqlPcA71T0AlmQp1n+NBc+RpmPzmUyTAhheyVm22JVTIrs5yvGbAVR0e?=
+ =?us-ascii?Q?42JudwKpHfR2FTOHlfuPUWBI6oWdqOygH9Ypp3w5m8kf359V/IWesNOFYnAd?=
+ =?us-ascii?Q?as9S7UakL6nnMcV88a4JQvfaTD1Nrj7VKJ/YBg4337qNgXi5vsG2o7TAsBHE?=
+ =?us-ascii?Q?UpbN9jeJb7pSww2O9Kle5s/BGgIlSAcUIj7aeOy1AQB3ZOkRyEsaCjL9BNCc?=
+ =?us-ascii?Q?4OzQT3+aF4xKQJJ2ee+Vf7timySNjBnnwBknHfLHylZ6eNZTIZz2BYPaiaHj?=
+ =?us-ascii?Q?LjGOC5YRMg=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fe262738-ae95-42e4-c3a7-08df50fe841a
+X-MS-Exchange-CrossTenant-AuthSource: SA3PR12MB598757.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 05:30:17.8920
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: kShNuU3Ytj9/k/6dhbWuLtFN4N+BdWMMHnJfbEZs6E5TKmI6XYyqDWTlHDr7keR/JPN9A84LMgoKTC1khGF9TQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR12MB9214
 
-The handle_write_received() stores every byte after the length byte
-into part_buf.payload[] for as long as msg_idx is at most
-MAX_TRANSACTION (36). msg_idx is 1 on the length byte, so up to 35
-bytes go into the 32-byte payload: the 33rd lands in the pec field,
-the 34th in part_buf.index itself, and the next one at payload[index],
-where index is now the value the SMBus master just sent. A master that
-writes a few bytes more than the protocol allows can therefore place a
-byte up to 255 bytes past the payload, in the response and request
-buffers that follow part_buf in struct ssif_bmc_ctx.
+On 2026-12-03 at 13:33 +1100, Amit Prasad <amit@modal.com> wrote...
+> > This does have a user visible side-effect - specifically a PMD sized
+> > copy-on-write fault could now cause an application to crash with SIGBUS rather
+> > than silently corrupting data.
+> 
+> Thanks for the prompt review! I've updated the message and submitted a v2:
+> 
+> https://lore.kernel.org/nvdimm/20261203022139.1022927-1-amit@modal.com/
+> 
+> > Just a nit for future - I don't think this is required as responsibility for the
+> > patch lies with the author regardless of the tools used to generate it.
+> 
+> Makes sense; I wasn't sure what the disclosure policies/standards are (this is
+> the first patch I've submitted upstream). Updated!
 
-A valid 32-byte part with a PEC relies on the same layout: the PEC is
-stored in payload[32], which is the pec field, and
-validate_request_part() reads it back from there.
+Welcome! The policies are here:
 
-Give the PEC its own slot in payload[]. Stop storing once the buffer
-is full but keep counting, so a part longer than its length byte still
-fails validation. Reject a length larger than
-MAX_PAYLOAD_PER_TRANSACTION before the payload is used, since the
-count alone no longer catches it.
+https://docs.kernel.org/process/generated-content.html
 
-Fixes: dd2bc5cc9e25 ("ipmi: ssif_bmc: Add SSIF BMC driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Yun Lin Chiang <ericyunlinchiang@gmail.com>
----
-Notes (not for the changelog):
+And actually I should have re-read them before making that comment (it's been a
+while) as it turns out my opinion doesn't match the recommendations there :)
 
-- Testing: KUnit on UML with KASAN (CONFIG_SSIF_IPMI_BMC_KUNIT_TEST),
-  with three new cases that are kept out of this patch and are
-  available to the maintainers on request:
-  - a 32-byte part followed by four more bytes: before, the bytes after
-    part_buf change and part_buf.index ends at 49; after, unchanged;
-  - a length byte of 34 followed by 34 bytes: before, rejected only
-    because the index had been overwritten; with the storage change
-    alone it is accepted and copied out of a 33-byte buffer; with the
-    length check, rejected;
-  - a full 32-byte part with a valid PEC: accepted before and after.
-  The nine existing cases pass. KASAN reports nothing before or after,
-  since every write stays inside struct ssif_bmc_ctx.
-  Built for ARM (aspeed_g5_defconfig plus SSIF_IPMI_BMC) with W=1, no
-  new warnings. Not run on hardware.
-- Tool use: found, and this change and its test drafted, with the help
-  of an AI coding assistant (Claude).
+ - Alistair
 
- drivers/char/ipmi/ssif_bmc.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/char/ipmi/ssif_bmc.c b/drivers/char/ipmi/ssif_bmc.c
-index 545c9cb78..b21a09b5e 100644
---- a/drivers/char/ipmi/ssif_bmc.c
-+++ b/drivers/char/ipmi/ssif_bmc.c
-@@ -53,7 +53,8 @@ struct ssif_part_buffer {
- 	u8 address;
- 	u8 smbus_cmd;
- 	u8 length;
--	u8 payload[MAX_PAYLOAD_PER_TRANSACTION];
-+	/* room for the PEC byte that follows a full part */
-+	u8 payload[MAX_PAYLOAD_PER_TRANSACTION + 1];
- 	u8 pec;
- 	u8 index;
- };
-@@ -500,7 +501,12 @@ static void handle_write_received(struct ssif_bmc_ctx *ssif_bmc, u8 *val)
- 		ssif_bmc->part_buf.length = *val;
- 		ssif_bmc->part_buf.index = 0;
- 	} else {
--		ssif_bmc->part_buf.payload[ssif_bmc->part_buf.index++] = *val;
-+		struct ssif_part_buffer *part = &ssif_bmc->part_buf;
-+
-+		/* Keep counting past the buffer so validation sees the length mismatch. */
-+		if (part->index < sizeof(part->payload))
-+			part->payload[part->index] = *val;
-+		part->index++;
- 	}
- 
- 	ssif_bmc->msg_idx++;
-@@ -513,6 +519,11 @@ static bool validate_request_part(struct ssif_bmc_ctx *ssif_bmc)
- 	u8 cpec;
- 	u8 addr;
- 
-+	if (part->length > MAX_PAYLOAD_PER_TRANSACTION) {
-+		ret = false;
-+		goto exit;
-+	}
-+
- 	if (part->index == part->length) {
- 		/* PEC is not included */
- 		ssif_bmc->pec_support = false;
--- 
-2.53.0
-
+> Amit
