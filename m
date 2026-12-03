@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796295001;
-	b=yKQwyExuURxuCWZhcT/9LWqldEJT65yWcrhC5Deh0bXxh1gBfrOhyMsgc2FogV7oaH1y
-	 x0E1EFFgLJ1y2OAMUxNwq6vrocEA0V/0UEo3wPbmVk4eRIENP13I3g4Tdwo/GGBZRewG9
-	 baYVh81V8cNbIRWdjF8Ub/C/eyktgXN90WG/FwlvR6udqkOJSNxJf3X1mpWybUBdz1WG1
-	 KayQtnTmwk7oJCt3UnZ3/3ANUy4KvHjjvLDmPSSRooMhSX4nOt7F8TR7Pm0G/qpuC+sSX
-	 w5ArkLqCHSeaZ1WK+V/wchs1AOZcuGkzxhRtym0Wn9YXm+NsyABkFmDtUjYShuVEyTQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
-	b=c0Edg9ImyJ2Ff0XzrCK/zFzJvjeSiURC+rMtHe0m1KUTRxt8zRr5fHQuwV2rrCS4YxRq
-	 YbpqIMV3gDGODctYGvr4/45Y4LHnjLhDli/bDydsxX46I4yzq6j5rpPa9hQ9RXbD9kej4
-	 9FytrbQhSMslk/RUtiWBEPvqY2Sq29kQGFexD+nm5NmVjW/HTXptfM78yDNQ14h7Ww7E8
-	 4R0bIZWExeVjT2nolqkTT5xsYgBfxlDwl95fzKpvuZ64N1I90b6Sq/CVZWw6mAXaCD/7A
-	 eyOV4Z07yTO0AA2CHl3OW4xMcSvlUYksp+Njvxh7vDWliTSPNMwmZIRMrNPuSlF2fwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ND2yDU9J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.124.96
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796295314;
+	b=uBB2R773uqbSK55kZKW+k0CRbiBA3SlvmBnVyfNdOt6IGRIfBXZEB2CSHgGJ+xXZ70YN
+	 FEKHaCZs/lArlcskw7Q7WeXvuYTr82rWwoGUkUqnHUhHqATLYReT9DBCxJVukOfFCb5mS
+	 W8zhUf+qoXLPjPo7eW9UJ3qGuBbRT/XwEbUfb+fmK2I82TuGtajQ2h9M0hcIsLqzy1bBJ
+	 QZsw34p1AqsR35Skmn1gm6Mz8tjpcEpeoEo4SlqLbF6uA49FN1+i8kj+BLDeoT/2BfcfI
+	 5FqEeRaipdzge9AMMZwhm1Kc6rkQXXNkBZoT309hcqQQpUZkYsySiNpnnA1+UzQOAYQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295314;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=k2vofVI08nYuxo+x2JOoVA2efw+uSSZ7fbRnmPhAmbI=;
+	b=XSZRndIGLh+lMGXl4KwMCMU3mF0713T0+CO61+OsWNtQIARzqoco5NulNuUlEif1QZGu
+	 QAJuVVxvC7DmZq6ajpRTM9+dnrrLJSJL7KKpJeBHCg3FUW48TLp/YdhiNizUiS4cCK2ZJ
+	 0XfNGM+SjLFYbVg7cj+X6KuKPWGClkX9L0fmBLZwlrS+3qNpCuF56FzEPHDwKiAQv+/Q6
+	 y/SQit4DW3glcuUayD+kLJGojljDTCqredRL6uRhURfs/xaxvYfkuHKM66UOh+QMdDqut
+	 Kx7lrU5hflF7y2cExKH1mn8LaimHfU/kGD3OBzH/B54LvNXKICUvxTk2xoRBDZoIpdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yandex.ru;
+	spf=pass smtp.mailfrom=yandex.ru;
+	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=v3eUxDu7;
+	arc=none smtp.remote-ip=51.250.124.96
+Received: from forward100a.mail.yandex.net (forward100a.mail.yandex.net [51.250.124.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20EE2606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 10:50:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20EE2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B517606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 10:55:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B517606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ND2yDU9J
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c154a41f8aso1220905e87.2
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 02:50:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796294999; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XMcnKVOABLRDLnQ00NGEsfNLT9Eu6Qafm7BBlB7z1keKKyqRrWfWwBW6CiJDI6hYMQ
-         cKJgqd/lD0biyY5JbkhbLRkRgLa4jIQG7JEBw2VECbmId/QVhBE9uDbfaItDl34rWNPn
-         60l/7AKezT9HpwyCtEC+nHE8pX5Y7oF1HgKzAkBNcQTeiHSmODkJzRq8fj7qgm27tjs0
-         AiDk1tCwMxEKhvI3HbjB8k2yhh6kBY1bbW6+7ZAILLAf3ySsPVKYQiMu57tL/zGTtQH/
-         pwD2vdtvrGWBStu1Ur+iwaGpOCE4ycQiYnvGmneCq5kWLGWCEhfwL/XFwepx0w6NfqtT
-         2iVg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
-        fh=BrgBjYNziHX0edZd9qndcZHT7IlpeAAmYQt+9HBrBPc=;
-        b=ADQaZO6RrA2qW/ZVyQRMbkuuIwgJ9ZL/ytx08pj37GIuK9pEn85zscoPKAISIrhidd
-         GapNABGelCK6s7Ls9z95ypoy5n86R7cdGSrn39mBZ6RLfpqW5a1OuhgIfuuPOKQwIRk6
-         UvTYCBPbeU0Y2ddaipFmaJH5IeGAASrFJxdkKM+G++L1TLpeL2u5Yn0HLRxNmZO15LO6
-         eGmfrn4LDAOtHDHSCNmXUW/tArhQW1FJwmnXg9/mcGaAjtYBqZel1nHc+96I7xREWnTY
-         v3iAZBwiJnbSPiy8nkdec+D3fIiSKzWGUuYEBgQlB72Lg2q3/h1S2b/fVcLjwLxcsRrq
-         dwBQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796294999; x=1796899799; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
-        b=ND2yDU9JgrAWBDkEy5IXZLSUMILvMn6auvzp5PAXj1wPwZhrq7Q/cLOyXDjg9yQDvd
-         7WvBChHPkc+wNymQbrnHP9Nv/Y2hOBNEtzh1I84GgcXWwBI29Usn9dtFKOetBpdi3djj
-         0IFdWc8DQhju7Q3P+r92E7uPA8C1SHwcdpx+b/LGqla3QnAWBowdMbzERmsvIzcWja+S
-         RZec7XbYA2quAlDGDaubOppqkYcG+YU1+rdtE/opKc3j+XxrfAcIVIRY6yGVJWAWo6KS
-         xHnBGmP3sVpWEmqGlwslskigSRJNNaQxmXHCiwczbYHwqzezdv7CQtxQxBGCItml/8Zs
-         tvnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294999; x=1796899799;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rE6SJ/Bwpim8z4oOvB4YqoWDvcUTGHhX0SazcEnQtNg=;
-        b=LDPasCZVIZULxXLho2mBBAYk4TnfhMndbwjVH721LWVzSmLBH1mez7t7eWabx4ZBIp
-         QElC/g0I+7wgOKHDfD3Zm4C3KPw7Tznqut+aIC76pqCx99Q55hUDqEaZVvFsE80jXbwM
-         JZxoMYBkza6GtciOG24T+xiUvTV5Y0g6AW3Du5Ecj3PyC3vDQPU5hfK93FAScSSol0j1
-         pFIxAlMFdrf85JTDrlUD9c/EBgHk9YmLdJNAKa5W2nVVPuDD6CnrCgZuB38T3NDo6Rk6
-         DbUr3lfSCTvEQfzFXRo5I3qpCVn7YDFmaLX9LivxPPPcvbKorpGFLnJEEA4NTRw3uDLy
-         ubRA==
-X-Forwarded-Encrypted: i=1; AL+hErHgh/ddNu1G2WjwsvmbonsyLk4rYbhl6tkDUXUdQD5y3/jwczxtLthK/NTuCGJOObi4SADWKhA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+20kfe8b6APr42gtEgj6O891PRfbUdFoZaZuKEfuwKHR7IxrDF
-	CfejKyIdBPMLi1wVP/5NHCUEjFDwwWUZIcNhMpgbJCDo6WmLkE76X6Y0Q8aecw0HmRcsHgvQSuK
-	8F5OSkc4sQ20jbKxBevVUaR2Y9InN8vM=
-X-Gm-Gg: AZFdTZfrnIRdagnsTzVnz4qMth2BPz1V9zXrjlX1elVJQNBjTnl+Oznlg9Vy5rrGdrn
-	2XB3lzGVCC0qIAKMu7Z65Jos5KynXnsnvPsXSFj1Wq9hel1JovaTD5MSuLtcUmSDAI9LQUFImTQ
-	f8W107i7pQASbuzWUEZ7+y3+zcKNL1bbJ+CqhsQ4Ag9b3/47yaz5eZhcefHMoOuTcG0VV/ZB6NN
-	RJKk75mwMBoZmBfdJk7TciDAvryc9pClfZMsOBmSIQbHeyk3BZa/VkImlyZPsJZ6JgRU+SxQPaj
-	67CiOSWijsuLeC6KhUEK0/9cZpV/3ZpNepjCf0YNpzTswzOeEp+0JdCSQZEC2CqtlX27FZ3rXLv
-	TrB9+1+AxMvrdMejPJuUXTtupEKE/l/iMduOU7d98qY1OHgjucp+6BE5cqhAJRoEYDTEk+SmBDA
-	O0UdaeRxyXXcRFhZYHEfzfx0koJ28Sfbj68TKcScQrDZDs0ONUF3MPWIbExPDbOhzeYoyQZUQi4
-	69eSEt6n3N7JC6p9WkAZJLpx3OKLXoVqItpPNQEoT+U/kr7jHhnvoylIkkRQ9L52/U4rUEW
-X-Received: by 2002:a05:6512:608c:b0:5c3:2506:4c1 with SMTP id
- 2adb3069b0e04-5c37b31a6c3mr391925e87.4.1796294999172; Thu, 03 Dec 2026
- 02:49:59 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=v3eUxDu7
+Received: from mail-nwsmtp-smtp-production-main-67 (mail-nwsmtp-smtp-production-main-67.yp-c.yandex.net)
+	by forward100a.mail.yandex.net (postfix) with ESMTPS id 81A7DC042F;
+	Thu, 03 Dec 2026 13:55:03 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-67 with ESMTPSA id 0tJZUJ8W6Ko0-FQQZ3Ex9;
+	Thu, 03 Dec 2026 13:55:03 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1796295303; bh=k2vofVI08nYuxo+x2JOoVA2efw+uSSZ7fbRnmPhAmbI=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=v3eUxDu74iUp4lB3LeK6k4jUhAMtT1YdE7bUaNWNb6XtfgZmZ2zlkZJ/clMdcANkU
+	 es1l5dX/u1gOQm+W4gh2N9/t/E0CdbaCekSmV0wBtiyhmhcjHdlZOjXLQ2+xJOEcFP
+	 HA2UJFKFnuP06L+yjRFbG2VQMR2RgxNXYAHlKqmU=
+Authentication-Results: mail-nwsmtp-smtp-production-main-67; dkim=pass header.i=@yandex.ru
+From: Dmitry Antipov <dmantipov@yandex.ru>
+To: stable@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: lvc-project@linuxtesting.org
+Subject: [PATCH 6.12] mm/slab: Allow cache creation to proceed even if sysfs registration fails
+Date: Thu,  3 Dec 2026 13:55:00 +0300
+Message-ID: <20261203105500.1097034-1-dmantipov@yandex.ru>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,53 +63,128 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123-fix-schedstats-bindgen-layout-v3-1-ef7e83c32b42@gmail.com>
-In-Reply-To: <20261123-fix-schedstats-bindgen-layout-v3-1-ef7e83c32b42@gmail.com>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Thu, 3 Dec 2026 11:49:47 +0100
-X-Gm-Features: Aa3M54qnDIKihrkskEsusZ2RfDZ72DBIpBwWyUq8zh-RlELQG6taddMopIpNzM0
-Message-ID: <CANiq72=+Y02RQXgxSSm2T_TqHYdE7r=TWVnhbxQgTY5GLsk73A@mail.gmail.com>
-Subject: Re: [PATCH v3] rust: bindgen: Preserve sched_statistics alignment
-To: peder.bergan@gmail.com
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Carlos Llamas <cmllamas@google.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	=?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
-	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
-	Jules Mercier <jules@les-mercier.fr>, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 23, 2026 at 5:43=E2=80=AFPM Peder Bergan via B4 Relay
-<devnull+peder.bergan.gmail.com@kernel.org> wrote:
->
-> From: Peder Bergan <peder.bergan@gmail.com>
->
-> With CONFIG_SCHEDSTATS disabled, struct sched_statistics is empty but
-> still cache-line aligned. Bindgen omits the alignment of the empty
-> type. Bindgen 0.73.2 also stopped forcing padding before over-aligned
-> fields, so fields following stats can be misplaced in the generated
-> task_struct. On the reported arm64 build, Rust Binder reads the wrong
-> pointer via CurrentTask::mm() and rejects mmap() with -EINVAL.
->
-> Make sched_statistics opaque so bindgen uses the C size and alignment.
-> Rust has no callers that access the fields of this type.
->
-> Reported-by: Jules Mercier <jules@les-mercier.fr>
-> Closes: https://github.com/Rust-for-Linux/linux/issues/1269
-> Link: https://github.com/rust-lang/rust-bindgen/issues/3549
-> Tested-by: Jules Mercier <jules@les-mercier.fr>
-> Cc: stable@vger.kernel.org # 6.12.x
-> Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+commit 2420baa8e0460b1c35008d6bf21b4e6bff023867 upstream.
 
-Applied (it has been a couple days in -next) to `rust-fixes` -- thanks ever=
-yone!
+When kobject_init_and_add() fails during cache creation,
+kobj->name can be leaked because SLUB does not call kobject_put(),
+which should be invoked per the kobject API documentation.
+This has a bit of historical context, though; SLUB does not call
+kobject_put() to avoid double-free for struct kmem_cache because
+1) simply calling it would free all resources related to the cache, and
+2) struct kmem_cache descriptor is always freed by cache_cache()'s
+error handling path, causing struct kmem_cache to be freed twice.
 
-Cheers,
-Miguel
+This issue can be reproduced by creating new slab caches while applying
+failslab for kernfs_node_cache. This makes kobject_add_varg() succeed,
+but causes kobject_add_internal() to fail in kobject_init_and_add()
+during cache creation.
+
+Historically, this issue has attracted developers' attention several times.
+Each time a fix addressed either the leak or the double-free,
+it caused the other issue. Let's summarize a bit of history here:
+
+  The leak has existed since the early days of SLUB.
+
+  Commit 54b6a731025f ("slub: fix leak of 'name' in sysfs_slab_add")
+  introduced a double-free bug while fixing the leak.
+
+  Commit 80da026a8e5d ("mm/slub: fix slab double-free in case of duplicate
+  sysfs filename") re-introduced the leak while fixing the double-free
+  error.
+
+  Commit dde3c6b72a16 ("mm/slub: fix a memory leak in sysfs_slab_add()")
+  fixed the memory leak, but it was later reverted by commit 757fed1d0898
+  ("Revert "mm/slub: fix a memory leak in sysfs_slab_add()"") to avoid
+  the double-free error.
+
+  This is where we are now: we've chosen a memory leak over a double-free.
+
+To resolve this memory leak, skip creating sysfs files if it fails
+and continue with cache creation regardless (as suggested by Christoph).
+This resolves the memory leak because both the cache and the kobject
+remain alive on kobject_init_and_add() failure.
+
+If SLUB tries to create an alias for a cache without sysfs files,
+its symbolic link will not be generated.
+
+Since a slab cache might not have associated sysfs files, call kobject_del()
+only if such files exist.
+
+Signed-off-by: Hyeonggon Yoo <42.hyeyoo@gmail.com>
+Signed-off-by: Vlastimil Babka <vbabka@suse.cz>
+Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+---
+ mm/slab_common.c |  3 ++-
+ mm/slub.c        | 23 ++++++++++++++++-------
+ 2 files changed, 18 insertions(+), 8 deletions(-)
+
+diff --git a/mm/slab_common.c b/mm/slab_common.c
+index 12d0f5a2b9ff..a0e1634777fa 100644
+--- a/mm/slab_common.c
++++ b/mm/slab_common.c
+@@ -264,7 +264,8 @@ __kmem_cache_alias(const char *name, unsigned int size, slab_flags_t flags,
+ 	s = find_mergeable(size, flags, name, args);
+ 	if (s) {
+ 		if (sysfs_slab_alias(s, name))
+-			return NULL;
++			pr_err("SLUB: Unable to add cache alias %s to sysfs\n",
++			       name);
+ 
+ 		s->refcount++;
+ 
+diff --git a/mm/slub.c b/mm/slub.c
+index aeb9fdd76ef9..d0112638df7c 100644
+--- a/mm/slub.c
++++ b/mm/slub.c
+@@ -6131,15 +6131,18 @@ int do_kmem_cache_create(struct kmem_cache *s, const char *name,
+ 	if (!alloc_kmem_cache_cpus(s))
+ 		goto out;
+ 
++	err = 0;
++
+ 	/* Mutex is not taken during early boot */
+-	if (slab_state <= UP) {
+-		err = 0;
++	if (slab_state <= UP)
+ 		goto out;
+-	}
+ 
+-	err = sysfs_slab_add(s);
+-	if (err)
+-		goto out;
++	/*
++	 * Failing to create sysfs files is not critical to SLUB functionality.
++	 * If it fails, proceed with cache creation without these files.
++	 */
++	if (sysfs_slab_add(s))
++		pr_err("SLUB: Unable to add cache %s to sysfs\n", s->name);
+ 
+ 	if (s->flags & SLAB_STORE_USER)
+ 		debugfs_slab_add(s);
+@@ -7209,7 +7212,8 @@ static int sysfs_slab_add(struct kmem_cache *s)
+ 
+ void sysfs_slab_unlink(struct kmem_cache *s)
+ {
+-	kobject_del(&s->kobj);
++	if (s->kobj.state_in_sysfs)
++		kobject_del(&s->kobj);
+ }
+ 
+ void sysfs_slab_release(struct kmem_cache *s)
+@@ -7238,6 +7242,11 @@ int sysfs_slab_alias(struct kmem_cache *s, const char *name)
+ 		 * If we have a leftover link then remove it.
+ 		 */
+ 		sysfs_remove_link(&slab_kset->kobj, name);
++		/*
++		 * The original cache may have failed to generate sysfs file.
++		 * In that case, sysfs_create_link() returns -ENOENT and
++		 * symbolic link creation is skipped.
++		 */
+ 		return sysfs_create_link(&slab_kset->kobj, &s->kobj, name);
+ 	}
+ 
+-- 
+2.56.1
+
