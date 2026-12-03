@@ -1,56 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299728;
-	b=ovrMK3QSZ+pS2jUAsZl2Q8FmfzPOe27/y2It/1y4EcN1krlpWN3cNIEoM5zFZYBmR5kh
-	 Jk49CaZacuaFUe0abHNBoPtRAcHNIzTwZSCYJ2NCkXM9fWdC2aWluKqtFD52zY4RCRyHc
-	 Ws5+71G9m0YZnj5rX1ap0HLFiXTMV8QfaboYhlG+yVwMjP0dyFq3kG6aa6fv9JcLq5+/1
-	 3lw6ai5og6HGtNZguOuggyHAS12MgvGLsx/KQ1IDIiIX7JOfBGRYJd9D2dZH/NVz3eqsb
-	 Y+QQMDtSagfXY9WnZhqYE722p95DtuWXjhOwtnrv2B0waFuP+ykTcf+NMdgjxhGsEzA==
+	t=1796299806;
+	b=tTxHOY4tRNvaDt9kGnkHaw+u8h28GmENaC+BNKhmxUwT7UIkGhBkIEIRxXZlmqkLcUQx
+	 W6kdiW4G5pOdJ/ePk1jPz8sAZl+uDYSseVDw/zFSRnraA7a3ohkdLL6WbdzZh707krk//
+	 sZbG79WUAiSvhoWb/O5xIjcB3i+i3qtoMaszsLt2d/t3kdkCeMXt2qm7PB0rTuYk4BOTT
+	 7HgEmtURtBYSgELW0QZCSf2g7p7pY5NCvTNs+k6F7LSlYQz3wQHPxbu50jOxe3l3QJsix
+	 sGkA6p+0XQrSNQiwQrQtL4nYsDox+qwhWaSnhxB3ieF4Z/vJBIxsZWPqFGlh+tEY/+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299728;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=i5FJZSgWsJ/xdk//2s+tax0kAVmIBXxwIsUDbh97BHA=;
-	b=npXD39aRTkWVlNCq9/y6iMynfsxd5ldYZk48BjHO+LO5uULnC6lIg4uF67g9ah2J8gEy
-	 19m0NC8Du1KGocyGItG82S9S2bCr9xN1l4dEUeYjWMpPlS2wUm2CcxobHom4acgKSiCMh
-	 dLb5HvbgpwrKlMiiXX8/iqXkV4/AfFfeScL//lJHPQhNQg0ydsOoznFS2V7ZES/9uYGh7
-	 FtbN5f4x+hyH4hP5WQRwVOJRrV2Nw6V2+KHiMCFsZcAajvwnJsOraYO9gW8JAdl4WygO+
-	 odh67TM+KMzDuPCoinPWVpbdM/B4b4O4VnGC+aTmpkqEjFCV9gzsKSiWaXMkpqIqFTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299806;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=LsKXGhE2DQFVp4ypyp2cyBJAdxCX8qTMTc+XsU6BErU=;
+	b=1yLAN+H9Ulo4uifkI8pMYeaz1qcyRtSWzLhOAA020qFFbc2s0T9uYdsZtdCX3HutQbTM
+	 CAlvb+hq/oP0vF+FOXqm9X/rXR9QbtUrq8EuLLF/hJ0iX2Fgum+cpJJNuVld/dPrznRY2
+	 AEADcqGbI5JaxaL9TO5nRQfW4krWhAm4pPbDTFepyhHNEVUK8TrZOCDeshdkPHSHVh9jq
+	 xPIU8LEE5mU/8u0VhyqVVEyIBP6ZAIp1loTVnuIPHFRLhe9EU9I2JnbxBih99PZa2rKB9
+	 zvcXp93zKFbMUgc0kpbWpO+UlAYbfBZPg7X8Wz1cX1V5Yxs3Yc2RZEzhWoB+qxac7Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNWM1V89;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ukil7rPz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 499AD606A322;
-	Thu,  3 Dec 2026 12:08:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AFF0606BEA6;
+	Thu,  3 Dec 2026 12:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNWM1V89
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F5661F0089A;
-	Thu,  3 Dec 2026 12:08:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ukil7rPz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E9D21F00893;
+	Thu,  3 Dec 2026 12:10:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299728;
-	bh=i5FJZSgWsJ/xdk//2s+tax0kAVmIBXxwIsUDbh97BHA=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ZNWM1V899CKhG6TJ80cT72jztrXTAxbwhD3U2qPEUVZ0ngqhHWPS6qZ1R10J2XwWc
-	 6tH3u7IDKQ2y7UkVNDf4upYne9BHg/y46f1zygkBG6BWKFYoqn4YW0UJJy4EK4SfKl
-	 eZteX1uep2bt3yV/a6wCgbyob4H24OWksFFxJ6rqpe8LAfUYYire8CV0g1lR48eUtr
-	 /usiLU3OBpYq1d/eFIXIPCvuo5wRvxy0Xj0wwpOr/it+O1B/E4vwlzrnnqKitwgGGt
-	 mXo1ZkDu8iGmtUz3MTNAM7Vq54Yl5iZc+OLdwjvm+ZiUyrPWtCJwAkGDwnIW0SIKQW
-	 YmmNyatKQntGw==
-From: Leon Romanovsky <leon@kernel.org>
-To: Nelson Escobar <neescoba@cisco.com>, Satish Kharat <satishkh@cisco.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Ziheng Wei <zihengw03@163.com>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261202110328.1641413-1-zihengw03@163.com>
-References: <20261202110328.1641413-1-zihengw03@163.com>
-Subject: Re: [PATCH] RDMA/usnic: drop redundant kobject_get() in
- usnic_ib_sysfs_register_usdev()
-Message-Id: <179629972492.973483.2751279671294796194.b4-ty@b4>
-Date: Thu, 03 Dec 2026 14:08:44 +0200
+	s=k20260515; t=1796299806;
+	bh=LsKXGhE2DQFVp4ypyp2cyBJAdxCX8qTMTc+XsU6BErU=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Ukil7rPz6KYUZuqnjsKEkuSyPmrFnLAjquxSqr5id30mKefQIlQxIAW8dJ+ivggow
+	 5JDftfFBcuWUVhRaovEH2+BlXnrUco1dVD8g5mK3ULSo+7qcLP1QOfXEfjUpgfKDFG
+	 Pm+4E4sA7YpY7XGQxXIKJ+G29BWnxfGp4GMtRma8oKf1PBsIRabR8ecUBzwJyGmDWZ
+	 wDVfsrNoG0QZ9prH8VQAPj7jWRorGNO5yd9Fu5hAJsnsVKarAzKzWjM94XV9cKjNAj
+	 Ovb0pHWtdzml3NGxvR5krnFPBV1d4+7ooTkE5dfdSc7kCHCg92/NoJhJh+qMSW4L4P
+	 FZxPxWTyoeHhg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3474A38068C5;
+	Thu,  3 Dec 2026 12:10:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,29 +53,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v3] r8169: clear RxOverflow before unmasking
+ interrupts
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179629980501.2574891.1724684244624465832.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 12:10:05 +0000
+References: <20261126083755.1530514-1-jure.rebernik@luxonis.com>
+In-Reply-To: <20261126083755.1530514-1-jure.rebernik@luxonis.com>
+To: Jure Rebernik <jure.rebernik@luxonis.com>
+Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, netdev@vger.kernel.org,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, sgoutham@marvell.com,
+ jacob.e.keller@intel.com, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
 
+Hello:
 
-On Wed, 02 Dec 2026 19:03:28 +0800, Ziheng Wei wrote:
-> usnic_ib_sysfs_register_usdev() takes an explicit reference on
-> &us_ibdev->ib_dev.dev.kobj before calling kobject_create_and_add("qpn",
-> &us_ibdev->ib_dev.dev.kobj). However, kobject_create_and_add() already
-> takes a reference on the parent kobject (and releases it when qpn_kobj is
-> cleaned up), while usnic_ib_sysfs_unregister_usdev() only calls
-> kobject_put(us_ibdev->qpn_kobj). The extra reference on
-> &us_ibdev->ib_dev.dev.kobj is therefore leaked on every successful
-> registration, preventing ib_dev release on unregister.
+This patch was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
+
+On Thu, 26 Nov 2026 09:37:55 +0100 you wrote:
+> When the RTL8125B runs out of RX descriptors it sets RxOverflow
+> (RxDescUnavail in the vendor driver) and stops receiving until
+> RxOverflow is cleared in IntrStatus, even after the driver has returned
+> the descriptors. Since commit 6994520a3328 ("r8169: disable interrupt
+> source RxOverflow") nothing may clear it:
+> 
+>  1. The ring fills. The chip completes the last frames (RxOK), then
+>     sets RxOverflow and stops receiving.
+>  2. rtl8169_interrupt() read IntrStatus before RxOverflow was set, so it
+>     clears only RxOK.
+>  3. NAPI empties the ring and unmasks the interrupts.
+>  4. The stopped receiver raises no new RxOK, and RxOverflow is not an
+>     interrupt source, so reception stays stopped until another event,
+>     such as TxOK, makes the handler clear all status bits.
 > 
 > [...]
 
-Applied, thanks!
+Here is the summary with links:
+  - [net,v3] r8169: clear RxOverflow before unmasking interrupts
+    https://git.kernel.org/netdev/net/c/9d71a9bfd9cb
 
-[1/1] RDMA/usnic: drop redundant kobject_get() in usnic_ib_sysfs_register_usdev()
-      https://git.kernel.org/rdma/rdma/c/3bd41caf564c58
-
-Best regards,
+You are awesome, thank you!
 -- 
-Leon Romanovsky <leon@kernel.org>
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
