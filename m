@@ -1,106 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294397;
-	b=rT/oq1X8ZtHBh2hyuHdSgVUeM8SJPqfKkwQMhegWhWKFVMgzNEek4yS5hb4oW21vW6Vl
-	 /KuvppAmOb9RkfGYCT1CTAXqW9D3RQcsC0Ej/tC04qiCHygT4QsKK2grbO9FOt7bPJPNp
-	 bZISJawJyVl8kzoEmZlHEnUuvAjTvrJuBsA7ynDIzIJE/VHZnh1mtg0grOF5lZ0kU5QKq
-	 LI7ex2l+/RwJY5mkh0ehYndv5RkXunEyKYJ+3vxWJi9rixOOLl6Equ3fdQNBGzq2oK3pR
-	 mcc6RJKoF1ykj42BKqOhaFATaY7zL83Fu9nRelNfYLF/CysoTc1g29BvIzZo9ePHo9A==
+	t=1796294567;
+	b=PJ5d7S50K0JvFw16ZtFzOVFaTVE4QtFl0p/5VK6YAq2O6AB0A+Npwz5GtmCMC7N4DTu6
+	 nYq6bNCTP+juIa71u8l6rSyubHR9vHy5w3xcLOpN0pNwCM2WK5KtcVTZjIq/9+pd2i3Gd
+	 86+I8GJDloCWUfNbg/DZVaWEWpFPgihaf1wIs7ZuSUaWewOX0cJSezHFel/1xITKErkft
+	 4GMMPM5hHzUa8bm2C3zHE374QH1oWd9LuGYO2Fwclnrn2679g9tdS5aMCi+b/bffm7tXo
+	 PLVR+CAFSKIO2XBsQBV+KdN0GWpxDD9qCPRPCCD0uMy6B27CVhdViJ5UVwnTvUZlVpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294397;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:
-	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=zs44xswR1MFQOMroUYz8tzMyiafISZ0LJWHL1DZ52d0=;
-	b=N9d23Q6tAIGTHzFdn9AN3UTNV7gsJGUB3IMBV3NoR8W5+rNZhlpbSv3Ky0DEIjzPoY3B
-	 os1O/QtkaEqVDoJuswhtbfrTS5OFrXgMLo6E8sVfqDCo7irwD8o+PwIzULFfJaQVGVssH
-	 0XZ4Lsmt12Utbe0ChPRwHfABjImARFwkulgpFhIS8+Z768bOvotFdH7+i81dTFFPOKC6H
-	 lw5/E6tY5wuuZeqnhZGWa3V9anQ+6gWeYzRjm1BuJSs/HxEO8Fz5yjRCJ1WH+pmIHPOMe
-	 JLt4IH+XMj3zQGpghRN8Tdl3qEojjVQt13xs2FcM4LF1apSErtMGtu2MOFMzxIiu69Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294567;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uMjdYHLifjHTrutwSwJOvpGMvTRY0UofBzMcqnnEzeQ=;
+	b=IvuNXE1+blUqsLyosFOeKxNuXLsm930urH9aH39hTfyVano+j4JXpu1uwevQHvGnlclE
+	 oSdyGbenNXonRIsSgKKovbN6GkqflMAxxmmyNF91I6M67HYR1tPqJxa5/9x6WFs/niKFu
+	 dSbh7mWFUz7te5yjfEVuxMasgZdbu3kpdST7g8Lxqjd6gS4swMZp8Djocqi/w9SwFTbqg
+	 1XHLiQIyUDgZHUARjPlz42HePLgG3uZbKuO0wybT5cMiS8JKf7PGn/pDMYzEAEjg7Edwe
+	 yn3UswhuYknVL4jOSCZfDXnXsDvH76un7KMSzVX9KKPZp8YXLcHA3WjN9HkrEVWWyJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=e3uZmR3x;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TiL+zKcv;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=T9WmTJ+6;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LmzPB6uK;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E7a8qRsz;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282AA606A32C;
-	Thu,  3 Dec 2026 10:39:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 282AA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE22B606A338
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 10:42:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE22B606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=e3uZmR3x;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TiL+zKcv;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=T9WmTJ+6;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LmzPB6uK
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id DDFF134F57;
-	Thu,  3 Dec 2026 10:39:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796294395; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:  in-reply-to:in-reply-to;
-	bh=zs44xswR1MFQOMroUYz8tzMyiafISZ0LJWHL1DZ52d0=;
-	b=e3uZmR3xQh13SnnM32nyT4leQuGAIQ2+iXkIhiW9zEmve6ucByeHNUpzaNdYh+AEliAlub
-	0snK8e9N0DNPxvu/rOucmj+aJ5gnoCyiqn6Rz2qsETtep+kT0FgT0aFetxyb8Hga/UilaM
-	lwy9J2UV1+5+Zm6OmNgCZhBKxwqZ2Ac=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796294395;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:  in-reply-to:in-reply-to;
-	bh=zs44xswR1MFQOMroUYz8tzMyiafISZ0LJWHL1DZ52d0=;
-	b=TiL+zKcvUJYdAt7dv7EAkwF4amF/ouW01PxNJbjLpsGaSeAiP4OdFFfVc/kdqkSez2QFj6
-	NJgRdpQjMmkwDIBQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=T9WmTJ+6;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=LmzPB6uK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796294394; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:  in-reply-to:in-reply-to;
-	bh=zs44xswR1MFQOMroUYz8tzMyiafISZ0LJWHL1DZ52d0=;
-	b=T9WmTJ+6ntbkPJDlzjqTYGApgnGxqifOc2OrMHtfPD3wYSiquKEomHc++l4kR71bkEhQfO
-	hVROP6Ql2LxC2ukQZ0O5cnYDHRM0YhPhSHCp0j7iogak5rUzzh5a99tOM4BSaU7m6Le6AJ
-	A1UThrygTYcUWz6YAKCEOYXNDNws+sw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796294394;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:  in-reply-to:in-reply-to;
-	bh=zs44xswR1MFQOMroUYz8tzMyiafISZ0LJWHL1DZ52d0=;
-	b=LmzPB6uKGMAVT9WRFdqdT6bExUi/iTAVBF9JbNdyxJQNOiBwXDZgf9+f5VryaGYiw3XqmF
-	V/ts7q0s607qA6Aw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B3393134F6;
-	Thu,  3 Dec 2026 10:39:54 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id HN2VJfpGEWuvLAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Thu, 03 Dec 2026 10:39:54 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 4C0EB8D7FC; Thu, 03 Dec 2026 11:39:54 +0100 (CET)
-Date: Thu, 3 Dec 2026 11:39:54 +0100
-From: Jan Kara <jack@suse.cz>
-To: Ramon Nogueira <ramon@echophase.com>
-Cc: Matthew Wilcox <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shiyang Ruan <ruansy.fnst@fujitsu.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	linux-fsdevel@vger.kernel.org, nvdimm@lists.linux.dev, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, Alistair Popple <apopple@nvidia.com>
-Subject: Re: [PATCH] fs/dax: do not replace existing shared DAX entry on read
- faults
-Message-ID: <q3sijbzofypvmknyzwd6ueljld55kj7jd5g736af5vq7gk7d5x@ome65pz6af5k>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E7a8qRsz
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso5960225ad.0
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 02:42:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796294566; x=1796899366; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uMjdYHLifjHTrutwSwJOvpGMvTRY0UofBzMcqnnEzeQ=;
+        b=E7a8qRszUmLXtuicTgohQfO3sMCGyb7myf10UfipCHknV6zQfA5ilJz0qGpdmnH3mw
+         ReBc8w5z8PzyxDJseuJ72bvPye3vtuK+ue4vo9CsctArsaKCxwL5L7vN4c2oSUmhOkCx
+         zhDOo80Rn5bi0lbDxiC+7WBSv4HgeM9u16qKmBfCdvTRyOQnJA6cfbIMVq2oJ4Hdfrap
+         biQxcu3eKA1JZdDaDt1ooaBZsfy/Dxyl1iDYtfskbnyQlc/dcsS1iEyo3sZ/ns4D/u0t
+         FFj/uI/oAhjq7QA6YR4jMDhenlrJwrOHntF7tedkGV0pv6JJ9LB6iybmjIJH0Z5QxByC
+         FYmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796294566; x=1796899366;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uMjdYHLifjHTrutwSwJOvpGMvTRY0UofBzMcqnnEzeQ=;
+        b=TGsFPpaCIjLmxVO1Fl2C9Tk+yOLZkkx73Zc9xPjj2S7sUBtPKxSilA8FhpaEQ8nvki
+         y+C69h9g9jEbVo1d915r0+hJ31yc05j3yUo18BsH29098YmG9jRCJvDoigfZQGAwy1Lx
+         RhCSYeTHWT77bIvPZshbeXlxwtMVZHKcfEs351apSN0RBIGyPvliHfJ/vnRBibV16hbF
+         fGb5RT2QCgWXoZ5BU2IbyE3dN9MGCsaQZ5t7rB0RL+2VWkAY7PN0g2JHT2D/tPJ3+fZ3
+         1irvJhTO9Zrb5otWETBCWDVaE0EyXJ6J4P/3su56r7mcjgkSC2ZzH3IYhVTqLWcwl0SE
+         5VVg==
+X-Forwarded-Encrypted: i=1; AL+hErHNRaa01E1eaMnp8/U14y569qpK7QKCjQU6e3Ljf9SW3qfksTyun07ZEiZZMJGHB7VjLPBZUCA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/uMTivoXOIO2cJGBWdXzJiYXlA7mFoACUi5Y+4qgQD+1ERcoGv
+	KPF+kPJ/iUCr3NulPOt8BIVZFyVC630yEFC18psiQU1T+BclESv24zs=
+X-Gm-Gg: AZFdTZcd3F4HvsgmX4daNeakRvjE0XYa98gCdyIyrLZJfV8GD8TKwQg17WnuweAxoSZ
+	tXxjYaYRWSxObBLKycQKHgJ22DqcAqQdkKECRYC7MY0vzee0mo05jIhnkx5q+UhaeyS7U0Tl8J9
+	e7hZHHTd/0J8GDVqOouQFglZZiXUgMeTGuxBZEfJv94gIKahjr/dqUnod4GbJMka2i5GxwmHni6
+	v31aURGiFPYcfbYtGU66WHpbTkdqSIJBAg1nwY6XM57uOT+BQg7UcCmWEgUoS4EywLE/zFEziZV
+	sg+3H29c0ucVnWzyX9FaTgBPTfNfq6/ifreW2SndKvDjIHmCMldfe8nF/dPDwO2bZAgwuS6cmAP
+	V6iQk2dqV/6HfeQ7rvWFYfBBPb+IScc+GIeyFqVaF0qyojyAVg9I9ciY8UmMMsJnpdWVIdpFYBI
+	/5Gd98fxoZYV1QUjMOaV7/g930vpNPED95eKzYx4akDbA2MTYDWYakm+tyUNH/MH+XZ171f7Dau
+	/7sCP8Um64L+IwMATnlFtYx6LNmA66jEohmWajcx31oyx29u9VayUm6rh4DN8mv1/e/AlXtRS5z
+	TQXQ+Y9ZnVckqb8MvJ6p5FRGuJ70z3dJBvh1AnekzeLZNjzILWBdoiWyQb0a9+mRHUPg
+X-Received: by 2002:a17:902:f685:b0:2f1:3f2a:d2a8 with SMTP id d9443c01a7336-2f1970dbf05mr13669135ad.29.1796294565957;
+        Thu, 03 Dec 2026 02:42:45 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:f013:a857:4ef9:f8ab])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1542d2db2sm60132705ad.36.2026.12.03.02.42.42
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 02:42:45 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Sergio Paracuellos <sergio.paracuellos@gmail.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] PCI: mt7621: Release port reset controls on probe failure
+Date: Thu,  3 Dec 2026 18:42:38 +0800
+Message-ID: <rc-b1-20261110-vc-184-61b6257957f3@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,151 +106,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAMM96J2Ma3gSwZAtF2S2XNWxP4wBtN5VxYRY_KQO3fqNGztrEA@mail.gmail.com>
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	URIBL_BLOCKED(0.00)[suse.com:email,echophase.com:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:email,suse.cz:dkim];
-	FROM_HAS_DN(0.00)[];
-	ARC_NA(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[13];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_THREE(0.00)[3];
-	RCVD_TLS_LAST(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	FROM_EQ_ENVFROM(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	MISSING_XM_UA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,suse.cz:email,suse.cz:dkim,suse.com:email]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -13.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: DDFF134F57
+Content-Transfer-Encoding: 8bit
 
-Alistair is now taking care of DAX. Adding to CC.
+mt7621_pcie_parse_port() takes an exclusive reset control for each
+root port and adds the port to pcie->ports. If a later port then fails
+to parse, for instance because its PHY or reset GPIO returns
+-EPROBE_DEFER, mt7621_pcie_probe() returns without putting the reset
+controls of the ports already on the list. A failure of
+mt7621_pcie_register_host() returns without putting them as well.
 
-On Fri 27-11-26 08:32:51, Ramon Nogueira wrote:
-> Commit c6f0b395b211 ("fsdax,xfs: set the shared flag when file extent is
-> shared") replaced the write-only cow check in dax_insert_entry() with
-> shared = iter->iomap.flags & IOMAP_F_SHARED so that
-> dax_associate_entry() receives shared=true on read faults of shared
-> extents as well as CoW write faults.
-> 
-> However, unmap_mapping_pages() and XArray entry replacement were also
-> switched from cow to shared. As a result, whenever a filesystem sets
-> IOMAP_F_SHARED on DAX read faults (such as XFS on reflinked extents via
-> xfs_read_iomap_begin()), every read fault on an already-populated entry
-> zaps all mappings of this file for that range and replaces the XArray
-> entry with an identical one.
-> 
-> Two processes (or distinct VMAs) reading the same page of a reflinked
-> DAX file then ping-pong: each read fault unmaps the other VMA's PTE,
-> causing repeated page faults, XArray entry lock contention, and TLB
-> shootdowns. Furthermore, a PTE read fault hitting an existing shared PMD
-> entry unmaps and overwrites the PMD entry with a PTE-flagged entry.
-> 
-> Keep shared for dax_associate_entry(), and restore cow = write && shared
-> to gate unmap_mapping_pages(), entry replacement of existing real
-> entries, and PAGECACHE_TAG_TOWRITE. First read faults on empty or zero
-> entries still enter the insertion branch and pass shared=true to
-> dax_associate_entry(), while subsequent read faults leave the existing
-> PTE or PMD entry and other mappings intact.
-> 
-> Fixes: c6f0b395b211 ("fsdax,xfs: set the shared flag when file extent
-> is shared")
-> Cc: stable@vger.kernel.org # v6.2+
-> Signed-off-by: Ramon Nogueira <ramon@echophase.com>
+On the next probe attempt, of_reset_control_get_exclusive() for an
+earlier port finds its reset control still acquired, warns and returns
+-EBUSY. mt7621_pcie_parse_port() only treats -EPROBE_DEFER as fatal, so
+probe continues with an error pointer as that port's reset control, and
+the later assert and deassert calls warn and fail.
 
-This looks sensible to me so feel free to add:
+Jump to remove_resets in both cases, as the mt7621_pcie_enable_ports()
+failure path already does.
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+Fixes: 2bdd5238e756 ("PCI: mt7621: Add MediaTek MT7621 PCIe host controller driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Based on linux-next next-20261109 (630059a5a632).
+Compile-tested: arm64, GCC 14.2.0, W=1, CONFIG_PCIE_MT7621=y, COMPILE_TEST=y; baseline and patched pcie-mt7621.o, no new warnings.
+No hardware or runtime test was performed.
+Hit when a later root port's PHY or reset GPIO defers (or its DT node is malformed) after an earlier port took its reset, or when pci_host_probe() fails.
 
-								Honza
+Independent of Sreeraj S Kurup's "PCI: mt7621: Fix reset control leak on PHY initialization failure" (now in linux-next as db7c929526a3), which covers the mt7621_pcie_init_ports() path; this patch applies on top of it (checked against next-20261111).
 
-> ---
->  fs/dax.c | 20 +++++++++++---------
->  1 file changed, 11 insertions(+), 9 deletions(-)
-> 
-> diff --git a/fs/dax.c b/fs/dax.c
-> index 9d161d7ef..de3931788 100644
-> --- a/fs/dax.c
-> +++ b/fs/dax.c
-> @@ -1078,11 +1078,12 @@ static void *dax_insert_entry(struct xa_state
-> *xas, struct vm_fault *vmf,
->  	bool write = iter->flags & IOMAP_WRITE;
->  	bool dirty = write && !dax_fault_is_synchronous(iter, vmf->vma);
->  	bool shared = iter->iomap.flags & IOMAP_F_SHARED;
-> +	bool cow = write && shared;
-> 
->  	if (dirty)
->  		__mark_inode_dirty(mapping->host, I_DIRTY_PAGES);
-> 
-> -	if (shared || (dax_is_zero_entry(entry) && !(flags & DAX_ZERO_PAGE))) {
-> +	if (cow || (dax_is_zero_entry(entry) && !(flags & DAX_ZERO_PAGE))) {
->  		unsigned long index = xas->xa_index;
->  		/* we are replacing a zero page with block mapping */
->  		if (dax_is_pmd_entry(entry))
-> @@ -1094,7 +1095,7 @@ static void *dax_insert_entry(struct xa_state
-> *xas, struct vm_fault *vmf,
-> 
->  	xas_reset(xas);
->  	xas_lock_irq(xas);
-> -	if (shared || dax_is_zero_entry(entry) || dax_is_empty_entry(entry)) {
-> +	if (cow || dax_is_zero_entry(entry) || dax_is_empty_entry(entry)) {
->  		void *old;
-> 
->  		dax_disassociate_entry(entry, mapping, false);
-> @@ -1102,12 +1103,13 @@ static void *dax_insert_entry(struct xa_state
-> *xas, struct vm_fault *vmf,
->  					vmf->address, shared);
-> 
->  		/*
-> -		 * Only swap our new entry into the page cache if the current
-> -		 * entry is a zero page or an empty entry.  If a normal PTE or
-> -		 * PMD entry is already in the cache, we leave it alone.  This
-> -		 * means that if we are trying to insert a PTE and the
-> -		 * existing entry is a PMD, we will just leave the PMD in the
-> -		 * tree and dirty it if necessary.
-> +		 * Only swap our new entry into the page cache on a CoW write
-> +		 * fault, or if the current entry is a zero page or an empty
-> +		 * entry.  If a normal PTE or PMD entry is already in the cache
-> +		 * on a read fault, we leave it alone.  This means that if we
-> +		 * are trying to insert a PTE and the existing entry is a PMD,
-> +		 * we will just leave the PMD in the tree and dirty it if
-> +		 * necessary.
->  		 */
->  		old = dax_lock_entry(xas, new_entry);
->  		WARN_ON_ONCE(old != xa_mk_value(xa_to_value(entry) |
-> @@ -1120,7 +1122,7 @@ static void *dax_insert_entry(struct xa_state
-> *xas, struct vm_fault *vmf,
->  	if (dirty)
->  		xas_set_mark(xas, PAGECACHE_TAG_DIRTY);
-> 
-> -	if (write && shared)
-> +	if (cow)
->  		xas_set_mark(xas, PAGECACHE_TAG_TOWRITE);
-> 
->  	xas_unlock_irq(xas);
-> 
-> base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
-> -- 
-> 2.54.0 (Apple Git-157)
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+ drivers/pci/controller/pcie-mt7621.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/pci/controller/pcie-mt7621.c b/drivers/pci/controller/pcie-mt7621.c
+index 79f973f8a605..2e5f42cbefb0 100644
+--- a/drivers/pci/controller/pcie-mt7621.c
++++ b/drivers/pci/controller/pcie-mt7621.c
+@@ -495,7 +495,7 @@ static int mt7621_pcie_probe(struct platform_device *pdev)
+ 	err = mt7621_pcie_parse_dt(pcie);
+ 	if (err) {
+ 		dev_err(dev, "parsing DT failed\n");
+-		return err;
++		goto remove_resets;
+ 	}
+ 
+ 	err = mt7621_pcie_init_ports(pcie);
+@@ -510,7 +510,11 @@ static int mt7621_pcie_probe(struct platform_device *pdev)
+ 		goto remove_resets;
+ 	}
+ 
+-	return mt7621_pcie_register_host(bridge);
++	err = mt7621_pcie_register_host(bridge);
++	if (err)
++		goto remove_resets;
++
++	return 0;
+ 
+ remove_resets:
+ 	list_for_each_entry(port, &pcie->ports, list)
+
+base-commit: 630059a5a632377b9b7b487baccde92b7ae1dd47
