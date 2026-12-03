@@ -1,60 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796334717;
-	b=3YOPYF3wQJgsT9r08K87QLZRNs2iWR25VjIibru8IeXyqMNoFUaBa3VBCRT9Hz+CljK9
-	 +kShbX7k5tHoin3OSbYfkc+ZSweujoN4B5gNZS0efsIzOzZ/OX1FRomikRF3w/dTe0zJH
-	 9RXl1CHUeIDOMvyFpV39WteDNn1jyCVG98BfG8wfQf70Y1S+Cbp0dZ2vtqTwgK6EC5JpG
-	 fprsbJ6VHhhPV0N1E/pUnoN/eLinwDPFdiQEAepQoI1BmT2vF0xnHDbxeLayzRWy6cKz8
-	 Gh7knaiWn4BszoGE6Pti6xC07T3XUnWGFlUDPImi2YVHK2jbUQYYll9JaEziCi6Ltyw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334717;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=emWUqLKxWAqrUoAwCctTmJmedWRlM+xHsCr0ozIeTvg=;
-	b=BMCPRR+T5LxaKABLcxw8WM4r6jMSLPOtSHX0sA3NwJZo+Gb5oyBZvDs7YQzbN8cXJDI5
-	 3DP2wTUUUXeRH7HZfdEbZE4C1n6OGGfi57TtUGCXArsE3GE+fP+Fdsh+Yrr2nLpfHw1hY
-	 GLnA2wmAkX3sxugZ7xud5hq2vkuvOd5Er5cRNDvGlRJ24ZUbLd4CSFvibt5PS6FX+kesC
-	 7NQGcUkH4+bryA90wEijy98oxN0LneddtCpbaX0ZIn48hfQyXjsaTYqks0wjliPuVvYwo
-	 0kxuB5u7G4fM4GPt958ezaeZuHhkLBJzPhGi8vTInqx5HVc9ILp3ZxJ92m5XyPVQabQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KE32cS4F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796334743;
+	b=C2TVNlvUhU+mJULfJauU16/05EU/g3tCOF7TwL8Su0tgdGfScNXkblzzdZ698FEtmKSw
+	 lVa1Eae6vgmBQmxlWgKAdnUC3k/fKVtovpkLW7FMAk9cUEDopP+dgxo9g9TPIKgxSrN0B
+	 06VzOC4T4RXtEjQRI+DgUSL9sU7VIbzeGMOiFo4wi2lAkgiCyaqm0UtfzsWRq6JuUI0pp
+	 G3dr98wS8SCTQPg6ey7ay8OJ3oPdGV7f28xHMbiQy5ucOvIn2ZboqLIO5B606FkqVfdB3
+	 qpeg88dMB/GWeLDkOCUh5TxGEANPXUCR2vNv2Kf+571iZSabNmcTS2DtmymqcSy0MSg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334743;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=I+SIOkiXdHnXS7+YXu03AssP3csbgQ3gl6WVWnYzgJ4=;
+	b=JRF1LFtvtiBYNQzCKHSvc9+mLwBvvSuxmC1dGR0q5KBWb+nDe1ps8Re1wWDF4l+MDC+l
+	 GLN6e8bVL5Xh2yswzdNWO0Bv4/93MfjgzQgnKqKGHWYfQoHJ8Its0dgy/AU3zZsanUaQn
+	 6A+K7yC6Yam6bjFTO6Zt/iyCeaX28cp9yCSKMjkNrUnVsk/hJ2TsmpIrkH9qL4JUe4uCX
+	 XKU/aFwloOFlG3ViJP8BSexOWN08z+xhrmRPLomlE17Hwm+6COZkZfI4u+OlYRctgnYs+
+	 vquq9ICB5MjvXJtiS/v0wWg+7BEXY2ECM3UM+bMP4MXEKv3BU4gZGtt6hl6zj0exCrw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=RScnBT9x;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.16
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010016.outbound.protection.outlook.com [52.101.69.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A02606A322;
-	Thu,  3 Dec 2026 21:51:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B3B0606A322;
+	Thu,  3 Dec 2026 21:52:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B3B0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KE32cS4F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62A811F000CE;
-	Thu,  3 Dec 2026 21:51:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796334717;
-	bh=emWUqLKxWAqrUoAwCctTmJmedWRlM+xHsCr0ozIeTvg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KE32cS4FMwArPq56j/xuM/eYjdbEVEKesCepWUorcI+VOY0H8sZeImhRoM9MEW4Zk
-	 bFdUioVjODoMsVl8lsva0ZP00bLw6cVf7qdioZYcAc2qJbzI/+aZ+RlqRIQJRF0/VK
-	 DemAf5GkYaMncUzZHhpMtexz0FU2GyGxOVwBzOWY2F4BbYi7N8TligoemhI7CPabTR
-	 IlrUOIAevonmyU0R9i0son0D7d5knQ+8i69a6OuREQODY7z403/m5hGZCYaNKnvs6t
-	 gwD54t14sKoirUNTVEvjuWgDkOu9FFjqXl6I88NaCbqtQnaIGbShCWLUrANSmQ5Jae
-	 V2rgTnUJeTS2w==
-Subject:
- Re: [PATCH net 7/9] mptcp: reclaim forward memory after coalescing skbs
-From: netdev-bot+sashiko@kernel.org
-To: matttbe@kernel.org
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, dcaratti@redhat.com, netdev@vger.kernel.org,
- mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
-Date: Thu, 03 Dec 2026 21:51:55 +0000
-Message-ID: <179633471597.3146.16650809270259188045@kernel.org>
-In-Reply-To: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-7-9f03efcb1a17@kernel.org>
-References: <20261202-net-mptcp-misc-fixes-7-4-rc7-v1-7-9f03efcb1a17@kernel.org>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=RScnBT9x
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=iyMUPkxW675c62CIKD/BEZmjt/UMAbFN3WpyH5Im6ruzlvq2lmrv1mzlcBO/jY25XESBQD3cinr5xRfF3FpDqyAep7lBTydMdzH+LbWkAzA8IOcst8IDSpdEQDFUjJMhuJavJ5XXi1J+NjT7IDXZrk9qZur44yO2jCZ34XHorHMKwnmBGyPrIZRUTeEr75oz5uf7r452JQXHmVyxhAqC3/4df58WETzYttzLtpe13oXlYJtdg+0zYN8Ful7HVNYzUrdGUuT9u0SRoNA+4wM0A2da8u3gfzZKC1MgWE0VCAAtBpVXxhQtxiavd6sN9BAhd1rOn8Ohs4LJnWZLFnXITA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=I+SIOkiXdHnXS7+YXu03AssP3csbgQ3gl6WVWnYzgJ4=;
+ b=TjvqMb8tAcnIXMBrKVz6HvAMKTxXqWFvXViQ5E24SD4JQ0gDfdyyRBrm4eFlL3VJx6JgP6hPhWZV7WvjhX7TlTJ1N6Fg50IbgfjyXCiiNBIOYbq+Jq55yrCZdpm4FCRsbU/c2ZoS232rw5+N9P8HgAVqiuA+0JbQwU8TPD3UFgkx3NuAE2nWQV4FlbueTWwTefcZxq4tmsHHIpWvwaEzg58LQFdBxeSnM30nwo4HvTXjgHL7itrUqMEYozP+VKCRZyMyyDcS9m4eK9v6C+pbDF7I4awsAv9pNLmu5KJu3JKYgXbXxUHoLinD8U6GuboxEDWBB5dOYjnEakS7ilr3HQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=I+SIOkiXdHnXS7+YXu03AssP3csbgQ3gl6WVWnYzgJ4=;
+ b=RScnBT9x6q+MX5d40uRRaC/JX4Fi1Nel1TWPHev2v/OVh5WH4EGaEmIxdz92Ol8yn5kzwtKamzl0/oQOb2QPD6BxBbk1wH9qM2O7xWzrgmZeLJUJmpwrW4a8khN0IBYEdbphyaHiwGV+58t7rIRDk46rJ9+VeonTMEsBQcEEhUr0ObbQ8hV4zfphQHAswsqYncOswedNSDY2EK5fkVWzbwJyGgASVsI1wVUI2hqK14WSCdOYl2wiCir7aSujwIAzVf6imOTKdPDT+QQfCO1KhDyTSv9SigAqS1Amtmeg5+Zp7rMGBxeLlFynHKRjpfd2nmNGk0/U0sogT4BHxO5zeQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM7PR04MB6902.eurprd04.prod.outlook.com (2603:10a6:20b:107::20)
+ by AMDPR04MB912755.eurprd04.prod.outlook.com (2603:10a6:20b:749::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 21:52:20 +0000
+Received: from AM7PR04MB6902.eurprd04.prod.outlook.com
+ ([fe80::6d09:9d2a:f8c2:25e6]) by AM7PR04MB6902.eurprd04.prod.outlook.com
+ ([fe80::6d09:9d2a:f8c2:25e6%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 21:52:19 +0000
+Date: Thu, 3 Dec 2026 23:52:15 +0200
+From: Vladimir Oltean <vladimir.oltean@nxp.com>
+To: Anthony Pighin <anthony.pighin@nokia.com>
+Cc: Madalin Bucur <madalin.bucur@nxp.com>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, Claudiu Manoil <claudiu.manoil@nxp.com>, 
+	Camelia Groza <camelia.groza@nxp.com>, linuxppc-dev@lists.ozlabs.org, 
+	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before
+ enabling QMan and BMan
+Message-ID: <axHal0I1elB82tF_@lxl00025.wbi.nxp.com>
+References: <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
+ <20261203185901.1734264-1-anthony.pighin@nokia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203185901.1734264-1-anthony.pighin@nokia.com>
+X-ClientProxiedBy: AS4PR10CA0013.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:5dc::20) To AM7PR04MB6902.eurprd04.prod.outlook.com
+ (2603:10a6:20b:107::20)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,86 +99,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AM7PR04MB6902:EE_|AMDPR04MB912755:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4fe8be17-82da-4474-5bfa-08df5187b3c5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|10070799003|376014|1800799024|366016|23010399003|11063799006|4143699003|22082099003|18002099003|56012099006|10067099003|261022075727099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	0S8rZcp0WM5FCUMBngJJoi9TvCLj/m3qdyIBhUmqj91O+VlL+ch95VBlspL0Y7KY9fPnEyo0sJmx8aXjK91F7jaTe8Hj1XE0DWLwn5WIwZ7J7Akh8/qTskS/5bNvkCbRAr+H34q+Zm25FFUqpU/DlizlDaoTeKIxDGtvYRF+kWRL32TJaWhAFlDp/KGR/arpnyB0j2RgAQ00hmEaJwK2VFJvTSgVmz95FcQFfz/CbJ/SwElL6Ba2uAxFXQ0xlaLmmSxUpwGx1+rzHnE8kGH2D9Ih9pfNaQenFBoiDZZOIssvWET5wxnaKtKwaVMHiRBeNSO2hEWj8657TjcLWd+qyrS6YUA0SCIUsLYffcKDqfU5ucsZH984sjYy7nXZF3fNlvSwyqxa3nf/MD96HTU0krynQ/KhnuH+wbTVPK/Teff6ya3aCdQRH3rpAzU0tPl9GuQwXo3grgxaP7JLS6Sx+eCOxwjzXJZpu3gkA8rc072Y6/8U5IfdSrD7Tt8YXs3cPNosafn/sHQ6Ao8l63glPxnOznhT6Cu7s9ySf8CcDmQKi9tQMaa6nRfG0XHTtIXOTTIq0PlRe2Lst9eOYVndJ6x0koJI7zq5KMLyIBtQR/CUtX2+P4J5gb3zcuNDGKsNRGHuNFwRnxTo8PJGOCVm1SN3W52dqr7QF67R9YCZTa8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM7PR04MB6902.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(10070799003)(376014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(22082099003)(18002099003)(56012099006)(10067099003)(261022075727099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?o8fg/Is1pTJN3+hmJ9FiXrBdLcPEjZxBnO+sYrcMptx6cWfU0f1dnzfYl0lv?=
+ =?us-ascii?Q?Gt49Xg11xApPMZQu8aU13QrJsVf3Z9oqLnhU/28CuXOKkwPihfSZt6NZoXVd?=
+ =?us-ascii?Q?mrhm5F4e9ovym51BJ7zY5v2/1WUwi8vWkde0XUvkLc3smlNiYm/djsN47/T1?=
+ =?us-ascii?Q?RkcshvvW+WeqpjfmOuNv234ryhNiO+LN00FLnPBPg8kjBDr7vUMUZf8KUtu7?=
+ =?us-ascii?Q?MomDD1UmClJiSbQ8Ccc3jbdnERhpGYIs5y+CBgepfKzYKIMD9KdcCpybIerl?=
+ =?us-ascii?Q?ai5JuA+YC65LhakZtiwssvYfJ4HsXeiRMcGjXsN6V1eLqYmMjN09/PX4LHNK?=
+ =?us-ascii?Q?gBxABOnXx9F333NvUAoOYrQsQIOxrOSqmdqsS5bKr3LXsbkZqPxWXgC7ZKuy?=
+ =?us-ascii?Q?JKOdQHzwRTCZBlrBuRn4vFx9Xe33crdVcRxcqVT++RuUhU3B9LKjCsOexXTv?=
+ =?us-ascii?Q?BM5+YRa5RKj/HmlOKCgyey6plqqsKBWK2SzcG3JQa2ysxdQrF/j2v7kXy8XX?=
+ =?us-ascii?Q?VSOAPsyh1c4fW2fyazjNdj16EHEuK1BRH7+C6S2w8qbNWVwDWm5diMOe+h3F?=
+ =?us-ascii?Q?LX8w7HxMiT3u+qxH49eZnN/GQzqBa6sjh5QPNMsTCHWt3tVhjshDdRedtiV5?=
+ =?us-ascii?Q?yhj92IhvWrRny6NMXGyaSCCB/abynlgVGduA/SsKCRiEutoOZJOru9NL1qAm?=
+ =?us-ascii?Q?1tXcKqaCfq0HVF01MY3Ep41thcRMR8PqkDee9OJLeWml4jhCuKQzGD1L4/bH?=
+ =?us-ascii?Q?Uno4v4xD8+Tx4CjK4+KQAOQTO/z7lKDRvQrXdVLYb1iy2Vd9uXHTrOZoa/va?=
+ =?us-ascii?Q?AS4Mp47MPyleIM7eS8TZOIRNJM4q2DmdGBO06Ur2mebltKJij2oIE/hj7nQX?=
+ =?us-ascii?Q?FvVjdjPDC9I1Or1eyTR/dLwquvQ9tVrprRsfsR5cIKTrmAQQC32+KRa6xLtm?=
+ =?us-ascii?Q?z7Y+62mGuBnjzBobyyEofe+4MrZfB2edGKqs+1mrvfVF1xLYj3SPIqrYXndj?=
+ =?us-ascii?Q?TU6Wa+0MeDHFQZQ/lC+Qy0TovWjwxk++b7MOI8ZY8gLBCA5dansvXW8kC60S?=
+ =?us-ascii?Q?vxUY2I87C0y8EUmvc6J9yoV+NM++/UiPM9Gz8lr0g61qPMrDXMipnKGLgrFN?=
+ =?us-ascii?Q?a8G0JjJ05vN0tL2Rd2WlFmzeSkVqb8Ib10f4hM0XHB1XdfQK8HJTxu6l6ZCb?=
+ =?us-ascii?Q?Zn188TIH6GPYK80ArYueBQeIPsbC7pZ0QjBc4n0pmkzaiGvgtLVC4/J4+mcW?=
+ =?us-ascii?Q?zZIxCtEnbMBUk/rTHaLfKJMPNwpN6Q3iPxaP2E3U397dvFfKR5TqvRrZvTW6?=
+ =?us-ascii?Q?0B9/Do9hr4wPJaB9IjG+VpuNNsYIRxXRZqVtcqFMOkE591awGwc75emsCiN3?=
+ =?us-ascii?Q?33ePW0j0cp4t8TRChbrH6gJ0nvVVD3adCTxh27Jdp6lbRwJMo/YRFvArqm+r?=
+ =?us-ascii?Q?YNtZcAK7Cg64Id13aRXrxiRLc4MYYZRMnVex3fsYha4VuHfGAuH6UgwtPVJ2?=
+ =?us-ascii?Q?XTjEfZhqTlbgjSctZDsvX7BxiazHuYN5xltggEe0aNFY9xkUyJzAXRMVtf1K?=
+ =?us-ascii?Q?VHfSounn5P3MWwsPK2tkTz4zVeA7JEoqTAptQ28JLRpNhI8YzAZQqPxXGNhJ?=
+ =?us-ascii?Q?/lOw7h0hm23/jLXl1W9oFVsJO27QVIBUb7CmJd35SZW2FYbUIPEDzkP6IRVQ?=
+ =?us-ascii?Q?zX/qa28aDPcIAeTIR/DX5ptph8T7D2WxJc6dzDR9/gJBnUEjNu9lOnNI+/M6?=
+ =?us-ascii?Q?HWH2Rpf+OSvfEkg1rZAguVNM1EqErJ7KSLvr3opwpgJR0Cs5cC4tX1NAl2kL?=
+X-MS-Exchange-AntiSpam-MessageData-1: dH6z8QEcW4EBKcrMCa65ggjnXr6SFPp/7SA=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4fe8be17-82da-4474-5bfa-08df5187b3c5
+X-MS-Exchange-CrossTenant-AuthSource: AM7PR04MB6902.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 21:52:19.6213
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1Yh1nVDHNq8GqIJJjxFb4K5UvLdXzH8zMbbn9RwNEwd/MpRg0T4fqQMNRVv2l6ayygwOI0/spY4y/Tl4tTZ70A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMDPR04MB912755
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Hi Anthony,
 
-Low priority / nit picks for your consideration:
+On Thu, Dec 03, 2026 at 01:59:01PM -0500, Anthony Pighin wrote:
+> Yes. Only a dirty line written back over data the hardware has stored
+> does harm. Clean lines are never written back, and the CPU does not read
+> these regions.
 
-- [Low] After this patch, mptcp_try_coalesce() in net/mptcp/protocol.c
-  has two comments next to each other that disagree about the 'from'…
+You're not being clear. Does your UEFI boot firmware actually produce
+such a dirty cache line for FBPR? It means the firmware has also written
+in the FBPR DRAM area, it's not sufficient to have mapped it.
 
---
-
-mptcp: reclaim forward memory after coalescing skbs
-
-When an MPTCP socket takes an skb from a subflow, mptcp_borrow_fwdmem()
-credits skb->truesize to the msk forward allocation. Only part of that
-credit moves to sk_rmem_alloc when the skb is coalesced or condensed, so
-the rest builds up in sk_forward_alloc. This patch adds sk_mem_reclaim()
-calls in mptcp_try_coalesce() and mptcp_data_queue_ofo() to release that
-leftover memory.
-
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index e89ed0b1e4218..8649e739ae500 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -196,6 +196,9 @@ static bool mptcp_try_coalesce(struct sock *sk, struct sk_buff *to,
->  	sk_mem_charge(sk, delta);
->  	kfree_skb_partial(from, fragstolen);
->  
-> +	/* release what is left of the borrowed 'from' truesize */
-> +	sk_mem_reclaim(sk);
-> +
-
-[Severity: Low]
-This isn't a bug, but after this change the two comments in
-mptcp_try_coalesce() disagree about the 'from' skb. Each one is wrong for
-one kind of caller.
-
-The existing comment just above says:
-
-	/* note the fwd memory can reach a negative value after accounting
-	 * for the delta, but the later skb free will restore a non
-	 * negative one
-	 */
-
-For the borrowed callers, __mptcp_move_skb() and mptcp_data_queue_ofo()
-via mptcp_ooo_try_coalesce(), mptcp_subflow_lend_fwdmem() has cleared
-from->destructor. mptcp_borrow_fwdmem() has also already added
-from->truesize to sk_forward_alloc.
-
-Since delta can't exceed from->truesize, sk_mem_charge(sk, delta) can't
-push the forward allocation negative. kfree_skb_partial() also runs no
-destructor, so the later free restores nothing. That is the reason this
-patch needs the explicit sk_mem_reclaim().
-
-The new comment assumes 'from' is always borrowed. That doesn't hold for
-__mptcp_ofo_queue():
-
-	if (!tail || !mptcp_ooo_try_coalesce(msk, tail, skb)) {
-
-On that path 'from' is an out-of-order queue skb. skb_set_owner_r() already
-gave it sock_rfree at the end: label of mptcp_data_queue_ofo(), so
-kfree_skb_partial() ends up calling sock_rfree()->sk_mem_uncharge(). That
-already returns from->truesize and reclaims. There the old comment is the
-accurate one, and the new reclaim is redundant but harmless.
-
-mptcp_drop() states this borrowed vs owned split explicitly:
-
-	if (!skb->destructor)
-		sk_mem_reclaim(sk);
-
-Could the comments in mptcp_try_coalesce() be updated to cover both cases?
-For example, drop the stale "later skb free will restore" text and say the
-reclaim is needed for borrowed skbs that have no destructor.
-
->  	return true;
->  }
->  
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-0-9f03efcb1a17%40kernel.org
+What problem were you actually seeing that led you to send this patch?
