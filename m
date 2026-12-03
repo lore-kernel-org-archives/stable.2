@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286387;
-	b=xoPRQ8SpbBmejlIHodCruSfl4pnaSAd624cGLA6UQ17XkDplIgLjIk7EPbsEk6dVFXzX
-	 nGi0BYvaJ9PnIHnuH1PYmuSQmxQtlyQ4X8UJ5DlLsEpbipH16zJZm1bPPdWB/OE+LFRoP
-	 TMvAGjBJQ9Xfl6H9yP7r3wE8CKMEx/Jcn3eYfogBXCmhiw/NFHGiYJ4JVilrgAnTVYmCY
-	 rnhN8LzmljU7aBD7/n1Lbu1soZiFrggWrMa1a46foRmITImbMAIZpEqodnrfTY5TqZ8pQ
-	 I7Kvb4UDQTXGnIWPVhMVG6+M1y0o5iRq2Kms9NOUKAa6r+yFBKDuENFVqBbtewid//g==
+	t=1796286389;
+	b=sWWCul09eTxjzbiUHnqVh18ro9gmE5eF7FUXBKmRSj/ZVStOH/W70TzPS6knLSvYxIkz
+	 M2O/9pJskQGgiYSpoNMee79mPDJIqEzagrF8hL6+4Dhj8EOkOTS+irB4Cy/nlG3w2PXVY
+	 x7HoyZ7YtgyGQvs6nFuAO12QrgRc1Hebkk0CULBMKKZZIQZFRInrcNRQfiOXK4aauUxSa
+	 Dc2wca1+nzAzus36U0WKhsndK73YkD49uqSJ3lGwrWkJFXlPxn4xKzXhI9NUY5ddbRaoc
+	 aFSxQ5vagOgHVdCmqFLGnetOE+rUYCyZpCbPeRL1qGiheReTKzN2a1njES7mNjrK67A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286389;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Uynm+798LFpp2CrX4SMpj8cudLKGZwF1UcT5ZKRCr68=;
-	b=WExiRAV6uBnKv1KArBktbHaadUARDg99O18p0PBHxoc/cEWsK8U8n6oSz/ePaTzdKUO5
-	 wcpAU0TgkY9sjZtdtQUpPhaYT8KeO4lZ115RPmM5meYdM7na2jmUOtWhrsiLTkDWyTY/0
-	 r9Br6ydJ9RzbFAKvN+prO6KpZ2AhXGA5ui++f0cNQ48Zy3DGw0zb8yYYVuon0KVf70107
-	 9U8GaJRvWL3WV2KRkL2HoTlVeLqefkiTTcNyDqPfZrDor15sVlDd+NKaPBr5NvK4+xdht
-	 0fHtRqU3rW/CoC7q4J/eFOA685WQVZAYvWWFX4ALjBnt4Bomsz/9nkAo1fLnlLN2bKA==
+	bh=B09zDhjYzpmW+2pOkifaksArgfOzr1X8iNHt4mHASyE=;
+	b=0zDNDj+R51koUsrMOxW7RGIfTv7lhH1KNZ8cTer4Zzz215JFiP2yiI689wUn0ihnici7
+	 kbApX4oWZNU2rtsObXzpleOMTOUReAkE86k5FONYgdrrSPKQ0L71a62sUmNUl2koWoUKo
+	 HRRgTuoZrjOUQ9NJxyhC9Ew5SAOWDLHjllw8SCbNJ3mWr3bx0Fllkt1SiRygCGeADFBED
+	 VfCBY4gRXVO4vFuNZXEVUeubWp9h31jnFLtDnD5/pVF1iPQl0M0DwtdkIlA/LJmSJXeH8
+	 DENbHpySF660LyFj/2wydWMjZNzhRDj2EmsWjY+7s5gnORAptvGactkh1UxoK9fVMGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cy3pIo+8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nq9x5IhN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B668C606A6B5;
-	Thu,  3 Dec 2026 08:26:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24068606A68B;
+	Thu,  3 Dec 2026 08:26:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cy3pIo+8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25CF51F00893;
-	Thu,  3 Dec 2026 08:26:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nq9x5IhN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECBED1F00926;
+	Thu,  3 Dec 2026 08:26:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286387;
-	bh=Uynm+798LFpp2CrX4SMpj8cudLKGZwF1UcT5ZKRCr68=;
+	s=k20260515; t=1796286389;
+	bh=B09zDhjYzpmW+2pOkifaksArgfOzr1X8iNHt4mHASyE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cy3pIo+8TjVHwfzeL8CdEoAaZzXwUT+C7kfuv/hw6amHYCfl0JXj8xqitZ6PtcdE3
-	 RLWPbunDM4szhfRWx3Abdj69fjwrrvDS1JUutdFgKEEuJRBX1YElVKEMWAYyLH1c6G
-	 mZQO1RRmnuPfelFQn9hxNFXVfqnp8SEhgcODWfVyxBeBRsDBkoKOSEWDy9V4cr8I0u
-	 /Ag5FAN+x+QmTEQc5qwneAXvXvREdkjRWi+QgSnTKM4Q2y4HtwHiPzajXjY65WL5x6
-	 0McVBx+br3fooYIg4h5k7LLHpue67xtL+TghLLwwsK45nKtJ7AY4QpnGvkf8DtFSXz
-	 LfkUpl+bkOadw==
+	b=Nq9x5IhN75tIW2kecHow6hUrOY1zgUOd0NMzzmVNt30+jxHnubOPnc6kqFpKwtTva
+	 yCr+z2hJJXDEC9bhUVBv5+vVwJZ6h1bVaCbIhy4KLH+KhfY3xDoJNGSV7MD1mmmiVo
+	 U6Ndh3ZOWH5xYAJqaQYNoMnIm7tZ+XCl3FatHaNSlm5Ee6Y+DQtWc/HwK273BMxs+F
+	 +ErMHR4UDHRBzvmMtE0qCwlqOPuTw7tAu/l5D/Fxc/0qSmfkguy8oyEqrqFFhJhKfd
+	 I6QdE4wX/X4x0C6ha76gE/YifugAhtWHQi1joXRMhzF1Kl8EbsU7aIO7v1eF1F+u9X
+	 4IOZD8Sv9Pi8g==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Anatolij Gustschin <agust@denx.de>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Khouloud Touil <ktouil@baylibre.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 05/10] nvmem: core: Serialise writes when toggling the write-protect GPIO
-Date: Thu,  3 Dec 2026 08:26:06 +0000
-Message-ID: <e5b42495cbacbac740476fa383a26f80eee7bac5.1796286324.git.lee@kernel.org>
+Subject: [PATCH 06/10] nvmem: eeprom_93xx46: Reject unaligned writes on 16-bit devices
+Date: Thu,  3 Dec 2026 08:26:07 +0000
+Message-ID: <b890bde52c395a2ee9cf649cb1f051118d5d0412.1796286324.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796286324.git.lee@kernel.org>
 References: <cover.1796286324.git.lee@kernel.org>
@@ -68,85 +65,56 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvmem_access_chunk() deasserts nvmem->wp_gpio, calls ops->reg_write(),
-and re-asserts nvmem->wp_gpio while callers hold only the shared SRCU
-read lock.  Concurrent writers can therefore overlap, allowing one
-writer to re-assert write protection while another writer is still
-executing ops->reg_write().
+eeprom_93xx46_probe() hardcodes nvmem_config.word_size to 1 even for
+16-bit (EE_ADDR16) devices, while eeprom_93xx46_write() silently masks
+off the low bit of count and returns 0 on success.  A 1-byte write
+therefore silently writes nothing and reports success, and an odd
+offset is shifted down by eeprom_93xx46_write_word(), overwriting the
+adjacent byte.
 
-Add a per-device wp_lock mutex to struct nvmem_device and hold it
-across the WP GPIO deassert, ops->reg_write(), and WP GPIO re-assert
-sequence whenever nvmem->wp_gpio is present.
+Set nvmem_config.word_size to 2 for EE_ADDR16 devices and reject odd
+offsets or byte counts in eeprom_93xx46_write() with -EINVAL.
 
-Fixes: 2a127da461a9 ("nvmem: add support for the write-protect pin")
-Closes: https://sashiko.dev/#/bug/linux-d7d845df-786a-40cf-b43c-f4ce2e295c82
+Fixes: a8ab316ab125 ("nvmem: 93xx46: remove nvmem regmap dependency")
+Closes: https://sashiko.dev/#/bug/linux-2aded405-6835-472f-bb94-d76d40cc2d96
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Anatolij Gustschin <agust@denx.de>
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Khouloud Touil <ktouil@baylibre.com>
-Cc: Linus Walleij <linusw@kernel.org>
-Cc: Maxime Ripard <mripard@kernel.org>
 Cc: Srinivas Kandagatla <srini@kernel.org>
 
- drivers/nvmem/core.c      | 7 +++++++
- drivers/nvmem/internals.h | 2 ++
- 2 files changed, 9 insertions(+)
+ drivers/nvmem/eeprom_93xx46.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index e7c687cb6ce6..2ba1ab037907 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -70,6 +70,11 @@ static int nvmem_access_chunk(struct nvmem_device *nvmem,
- 	if (!ops->reg_write)
- 		return -EOPNOTSUPP;
+diff --git a/drivers/nvmem/eeprom_93xx46.c b/drivers/nvmem/eeprom_93xx46.c
+index f9c3ab52c2f9..6b159d5fa08e 100644
+--- a/drivers/nvmem/eeprom_93xx46.c
++++ b/drivers/nvmem/eeprom_93xx46.c
+@@ -282,10 +282,11 @@ static int eeprom_93xx46_write(void *priv, unsigned int off,
+ 	if (unlikely(!count))
+ 		return count;
  
-+	if (!nvmem->wp_gpio)
-+		return ops->reg_write(nvmem->priv, offset, val, bytes);
-+
-+	guard(mutex)(&nvmem->wp_lock);
-+
- 	ret = gpiod_set_value_cansleep(nvmem->wp_gpio, 0);
- 	if (ret)
- 		return ret;
-@@ -574,6 +579,7 @@ static void nvmem_release(struct device *dev)
- 	nvmem_device_remove_all_cells(nvmem);
- 	ida_free(&nvmem_ida, nvmem->id);
- 	of_node_put(nvmem->dev.of_node);
-+	mutex_destroy(&nvmem->wp_lock);
- 	cleanup_srcu_struct(&nvmem->srcu);
- 	kfree(nvmem);
- }
-@@ -983,6 +989,7 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
- 		return ERR_PTR(rval);
+-	/* only write even number of bytes on 16-bit devices */
++	/* only write even offsets and counts on 16-bit devices */
+ 	if (edev->pdata->flags & EE_ADDR16) {
++		if ((off & 1) || (count & 1))
++			return -EINVAL;
+ 		step = 2;
+-		count &= ~1;
  	}
  
-+	mutex_init(&nvmem->wp_lock);
- 	rcu_assign_pointer(nvmem->ops, ops);
+ 	/* erase/write enable */
+@@ -513,7 +514,7 @@ static int eeprom_93xx46_probe(struct spi_device *spi)
+ 	edev->nvmem_config.reg_write = eeprom_93xx46_write;
+ 	edev->nvmem_config.priv = edev;
+ 	edev->nvmem_config.stride = 4;
+-	edev->nvmem_config.word_size = 1;
++	edev->nvmem_config.word_size = (pd->flags & EE_ADDR16) ? 2 : 1;
+ 	edev->nvmem_config.size = edev->size;
  
- 	device_initialize(&nvmem->dev);
-diff --git a/drivers/nvmem/internals.h b/drivers/nvmem/internals.h
-index bc7a99f5aefb..3d59ac799170 100644
---- a/drivers/nvmem/internals.h
-+++ b/drivers/nvmem/internals.h
-@@ -4,6 +4,7 @@
- #define _LINUX_NVMEM_INTERNALS_H
- 
- #include <linux/device.h>
-+#include <linux/mutex.h>
- #include <linux/nvmem-consumer.h>
- #include <linux/nvmem-provider.h>
- #include <linux/srcu.h>
-@@ -34,6 +35,7 @@ struct nvmem_device {
- 	const struct nvmem_keepout *keepout;
- 	unsigned int		nkeepout;
- 	struct gpio_desc	*wp_gpio;
-+	struct mutex		wp_lock;	/* serialises WP GPIO writes */
- 	struct nvmem_layout	*layout;
- 	struct nvmem_operations __rcu *ops;
- 	void *priv;
+ 	edev->nvmem = devm_nvmem_register(&spi->dev, &edev->nvmem_config);
 -- 
 2.56.1.911.g883d8bcb20-goog
 
