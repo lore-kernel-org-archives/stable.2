@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299181;
-	b=KfmCvrtyKNVFXsQeOOLxv1Pd7XmiFLoRm+IXgsDztq7yheCVwUW4KghVkEOOVEOcuNd8
-	 wTW4oIo1FfNqyrcvjh3JbS8+AIQagtuB/qX6zUZM51ItTHByEBn9NtmcxbQPdU78hXe3I
-	 4n0SHx82AZIKmUHkeUZGqCr3Gdsxj0fnVm3ZZ5WiwkYkiqbg9d+JnZWRWtF3ggmNg4YKt
-	 In1wMoNReq1bI92Uk9GqykYs3u0HAf53R03FThF+f9emeFWa4IDk/dBw/1TxzSehQ6Q/X
-	 U6MrYIC1tD9Zp32kIpDRjksoWGz4ZCbB0Swhl+tYYIavdQU2KMy+YMb+G4VG08sA2Ug==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299181;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=k43GzZMyc52pjtG7jkv+wTKKaVci2xy+DwP2XPsBYI8=;
-	b=fwADtFQl1ctkHU6mTzw/LPmIq4ZSpI2h0TlvgghaAlexgAKI90py3MnskmL7AHmVNElg
-	 wJpQhWSunOy+lVD4wp0xYdsi5xCw7Px/Z5WArqPlG2+E3a0UUj0YEfiDhxRJ+/ex4EXuU
-	 oVbc6oNvK73kxmoq8ACfleO4hep8s0FWszfQMWaGwp43Ibpu6bmndwkLtPmzlSsdWA4m3
-	 2o6NrFTKE2o6PIVrckXA/loR6aEGlZwk7bC6zVhnpEAzD0XnDVohYL9qOUHhkC92PyPny
-	 DtLaNHKVmHDpKXS6IHDMNCRgt+doKtaedG6FgJsC20aEHshoU7opBeywrrZGrCrm5Kg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEOJdvhQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796299239;
+	b=SKLpSM2QfMGdjS5WqWBk/BvW0/EAXK1XXsKJJRyxlrmoytOjDVxDzy2EqIMrIhkTvlo2
+	 46s9HA4HXDT4Fg26H71B781B9iCTcvIhNeCN3INtevS9newh37vp4HD+4riWZZmLSbfdR
+	 OOA3ZpgzGFBybk1gHeoGGbCSscErYUr95OD+pgp1F/4jeVG4vMFKXvlHN3JN7RsKaauYF
+	 uYoCOLw0R+r8NaWYkee2ttgEUv1MnvqJHXCAaIOXkobmlk9PQskjidncFJm6vor4a2yOH
+	 wsKPAVTwYw3PbrKhbKxrZlPB5q4QEOPSt0X+DNMyuJwgMcd97hNBc4LxtaDOZpxIRpw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299239;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Bp30JWWf/7BTTqAuTVOvTg1Opg/+Lo+jTsO1HSrICcs=;
+	b=b/3y6dLSbV21zykavgzbO9WsFNKV6iE8voTYnfNOnUcZmMHk4I+of243Xhh8eropp5aB
+	 1rA6IOc1a68LTy1dOf2oQLBGMDmmccLguf3mTcRMvnXHXKYaiCIsmLMTe1xaLxLt/K2p1
+	 Qb+f6HMQMlwlQMsvQyE9Zi8O9783dufXlu9TrwTtxCNm4Y601doonLhxajoeX1+nPs3kn
+	 84uaGSXhIQYqTz3+h82ydOfvb3qq9flv1tTAEbFKq5dfw5nAlUKdhZ30qXTzZnOihK1F+
+	 H682k2JomwbamHk1YWOudoPvfnikfUzdd7Xs9xwZ7idf7n5giFbgLm0YmLGBRSey6KA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cRGmr9hB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D3F606A32C
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 11:59:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B49606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 12:00:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05B49606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PEOJdvhQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBB591F0089F
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 11:59:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299180;
-	bh=k43GzZMyc52pjtG7jkv+wTKKaVci2xy+DwP2XPsBYI8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=PEOJdvhQuudWpuirbkktdKpu/YT7XOKuqCudoM2NJuoz6JaMnZww3WNlMpClClnn7
-	 I9oap5in/zpsXAjeIwipkjds6QGXJRh+2d8XTaXVsoSk6xJSbzLUH0C6HPDkcPpsAi
-	 NHXrWc/XqNRkxarjpDwRM74clEo2PbG28m/h1Lkf51jRjr7xp1n/Q/y1LMZOHu8prm
-	 MlP9AKcpVAGjEznsLPAMGOja3hhRA+IHjMvk2uWz6BfcMnCvm5EC8E+5gMd0gI2h86
-	 VYQfPupFp1TWSmNFIdxnBunRE4f1EiR8CCyf5LWGqQ8XsbakzPVzp7bgjTXcME9JAq
-	 m+5e+fNdBcR2w==
-Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67db0791748so16169146d50.1
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 03:59:40 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGa0rGkrPXh+QF/ZOduv6aKhJyBPdEu4a5B0mhumHITWqItp/D0m3sxmhvl536pBMYHjkE+6g4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9RiuktoJHEh7OS1XPJtnMSY6j9eVAZZVXMcQMPSFR1TO/R85VE
-	tfDxqq+RU6LfJ9/DgTG53NkNl0ZdezfYbApm6YlF6GKFzz+Jev1z5kHf4V/NKrCaDmvVz91oor2
-	UsbRWq3viZRv6Ljo4bZnaqSw68x7eTw4=
-X-Received: by 2002:a05:690e:169f:b0:67c:1da0:6bd5 with SMTP id
- 956f58d0204a3-67df42bcd33mr22831416d50.13.1796299180119; Thu, 03 Dec 2026
- 03:59:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cRGmr9hB
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55d6deecef6so141196991cf.2
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 04:00:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796299238; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GtFSIsleRo/ECKtvUVDMPoonrjJs4T4Do/MtX6BQq3OAa2lkU71YszonayvWGW4ZFQ
+         D1xcirrxmOqLaFtTVRsE/aQLVh6uGxSrMFBUdMZLGqoHJNtT9lcHnWt26bFCGUjQHN0v
+         WjFdCAIBGdWuEV3r4oyonFKDrFIk0AUFg+UvwRiozRT06TLscttSmyeX9cHbJQmrvT4K
+         1lMMa01ZBaW81VwaXVRmnWkZ4HIfzPnoaKQ7ugWl8KGYLU/jBgwjRg6YDEi4uP2zb5/8
+         0++tgur7yjBf6hYqclrvkypvbB9VDvZeEka6jP0z8ROn+dygeMAhfpnQIhlmR/RyQngR
+         UiYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Bp30JWWf/7BTTqAuTVOvTg1Opg/+Lo+jTsO1HSrICcs=;
+        fh=GdETOcn4f7XEbmuZvMPsCJfMyvyfYCdUZR0kugcw10I=;
+        b=ZUqTfhdmLuEfSej/txv+H/Ev9kxdIjbjns21HiZpRg7EtIntAXegJ3g/NOluElvuC7
+         ZBBnxNqj06SDxbb273vf/pyFoGHl2FtSbpknBt2GwWhuU3uL9eYh6l5vqF5w2wP9uWfd
+         9fn238as4dsCXyAH/U7BB2qlJfFsT9JiJWQwrNbNKTI38bIfqz+sXi5VCARiPQDNytr2
+         RgZ2b9Z+xAUinK8lI/rA3WsIyFVBbDGg3Jg8ks3fEOBipyhO8740S6hhRu8DxixFgWKb
+         536rNpQYKtuT/ltN/nnFQKadAHQ771MPe4/cqLngBa7UFqm1VLmovD/v2cdLeJ6qOhRG
+         E14w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796299238; x=1796904038; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Bp30JWWf/7BTTqAuTVOvTg1Opg/+Lo+jTsO1HSrICcs=;
+        b=cRGmr9hBZTu/7ebOrQpBSE1NUjOedEpUAnA0AYCu5PftM08Nn08F6MG2OUMCiExfjo
+         XEnQIzAMPdvfq1I4EQnXRKkwNUsnuoyrpnjZyjKzsq/6bK813YERvngdeuwvitz+pES2
+         pVMwaNGBhofHBK3so/T7mjVANJ0J6KZjlBh3G57f66CaYIFlvo95kfTxKc+6M7pjxgT3
+         UPm2ZjpSplCl0xTuXQPNmTJlbawCWSiKuhH13EQ9lSmQueyesUjuYrZssKDhIAp8c5vT
+         P03YBH2TuTcQy+zH5gWEFUUAMALe18aVn+AogYVTUm4wjV9FDyURbgtZdH1DSmBi2gCc
+         PEFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796299238; x=1796904038;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Bp30JWWf/7BTTqAuTVOvTg1Opg/+Lo+jTsO1HSrICcs=;
+        b=W7s+2RapDiIcncOCOkQ7l+umSr+P/rgzDV9erG9kWXv+/xzrdB46mMzJRHlqNZ38VM
+         nIossTWTnM1+CIu3702prpH2AHcLiZTFWMJR7ngwD1fCDBo8tstLOc/TvZ7Q1m/82DV2
+         b9IF1jKKxJbbPIQ3tqYrLMQbWTbjPchsQqJ71sl7muY47X9v6PagCJ7vdbbjF0EQ3C1w
+         tqQabRPXzwdWmsbYS3xF3sQ2Q7GANSBYiOY6Cf3E711piQ7dLMwbVxskwKf1DtdDvaqL
+         JIXIN16unp/biaKf5NsR6Wwf8rzCoNRX4scr3zFbxclChyiru/065jmq8rdTAYy60faF
+         Xmnw==
+X-Forwarded-Encrypted: i=1; AL+hErFgNvwFbW944OrJRv/2Kg6pO3duwqJQFdkgGImTmlGnSaotyGu3dRDziGJp/R/zx6sBhVG+aAw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+idviT4+lC3mh77f6UQY5TuuVA2Lr+RRy+JbfeVITKIHBgs1Yw
+	1URdllQrbNr7sO+Rm4H5K2pDFCfahtGX/EZUjrc6NqLEO+p+npy0dFjkT45qktmAg/XQ+fozQvc
+	OzlkEceVTzfgC1/iMRMGnbhi8l7SAO4s=
+X-Gm-Gg: AZFdTZePhSDxrT0VtKcowcxI2j509Wv2o1LCxV4b0rLbI8nUV9qjMemmjR1nGdecv+m
+	/A4LcgMn/FvElYA9+fxCzHs00LcZrrCvfKC7sC2m/eeFocVk/gluBWGMqw9Vfon+Mzfgi38aq/A
+	UhYnspUCC3Jnxo6ecDbqVojF/H2BYi9CJsYFT0f8IjMnIffHnjh1eBXUAfiBcMk2gyNJNFvcaEU
+	8x+3tPDhJQYDGg0cJkHjLIaHNACEouI89fDfyEItwVplIw+NRZL0Rz+Z+OCLiysPfwGxWbKbmK5
+	Ulo+N3PmOZD2DnmWUXYI7ZVYK9a5UfAQQClnESx6G+muOuiNmGqzPUfXp22t8RvxgTGqoC6xX0k
+	tJW+/C16QBmjsBsQe7C42Q/kqlgoHyoQc61MhqUOfnu5P1DM=
+X-Received: by 2002:a05:622a:4d93:b0:55d:32ed:38c0 with SMTP id
+ d75a77b69052e-55d76ac6dc1mr845094321cf.67.1796299237809; Thu, 03 Dec 2026
+ 04:00:37 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,124 +104,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201125126.1651071-1-zhanxusheng1024@gmail.com>
-In-Reply-To: <20261201125126.1651071-1-zhanxusheng1024@gmail.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Thu, 3 Dec 2026 20:59:25 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd_dMqW4_E3-NjeRgQKVZVn46=WRhYL=EGQjPWijyD3S_Q@mail.gmail.com>
-X-Gm-Features: Aa3M54r0l-Gleds-hhNCBEjsA3S7C7UBwpcZma6bKAy2vG8saOUqhqudX2yCSq8
-Message-ID: <CAKYAXd_dMqW4_E3-NjeRgQKVZVn46=WRhYL=EGQjPWijyD3S_Q@mail.gmail.com>
-Subject: Re: [PATCH v2] ntfs: zero up to a page that a shared mapping makes writable
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>
-Cc: hyc.lee@gmail.com, liubaolin12138@163.com, ernest.borowski.git@proton.me, 
-	ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com, 
+References: <20261126-ymc-82yl-v3-0-e30842671ec3@rong.moe> <179613667111.15932.13185881523363199742.b4-ty@b4>
+In-Reply-To: <179613667111.15932.13185881523363199742.b4-ty@b4>
+From: Mahir Faisal <mahirfaisalantiq33@gmail.com>
+Date: Thu, 3 Dec 2026 18:00:26 +0600
+X-Gm-Features: Aa3M54oIPjxTrl9wXix7JcdhueZRWhmzDJMJ1DZ65NDhJlcU5Idf8qrcs9kHZnU
+Message-ID: <CAGAHqH7ZwT4ymjLnYFM+2YqXDVWbgDV_kSbWQFYL0wHMydTNbA@mail.gmail.com>
+Subject: Re: [PATCH v3 0/8] platform/x86: ideapad-laptop: Trigger the EC on
+ YMC events following Windows behavior
+To: Rong Zhang <i@rong.moe>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+	Hans de Goede <hansg@kernel.org>, Gergo Koteles <soyer@irl.hu>, Ike Panhc <ikepanhc@gmail.com>, 
+	Andrew Kallmeyer <kallmeyeras@gmail.com>, Eduard Aliman <edialiman20@gmail.com>, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 9:51=E2=80=AFPM Zhan Xusheng <zhanxusheng1024@gmail.=
-com> wrote:
->
-> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
->
-> A page fault that makes a page of a shared mapping writable moves the
-> initialized size to the end of that page.  If the page starts past the
-> initialized size, nothing zeroes the range in between, and the
-> allocated tail of the cluster holding the old initialized size becomes
-> readable with whatever the disk held before.  This needs clusters larger
-> than a page.
->
-> For example, with 64K clusters, write 4K to a new file, map it 4M
-> MAP_SHARED, grow it to 4M with ftruncate() and store 8 bytes at 2M
-> through the mapping.  After msync() and a remount, [4K, 64K) reads back
-> the old contents of the cluster.
->
-> Zero the gap with ntfs_extend_initialized_size() before the fault takes
-> the invalidate lock, as a write past the initialized size does.  A
-> truncate can shrink the file between the fault and the zeroing, so have
-> ntfs_extend_initialized_size() check the file size under that lock, or
-> the initialized size ends up past the end of the file.
->
-> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-> Cc: stable@vger.kernel.org
-> ---
-> v2: check the file size under the invalidate lock, as a truncate
-> between the fault and the zeroing left the initialized size past the
-> end of the file (Baolin).  The check is in
-> ntfs_extend_initialized_size(), so it also covers
-> ntfs_file_mmap_prepare(), which reads the file size without the lock as
-> well; that path is not tested.
->
-> v1: https://lore.kernel.org/all/20261130030220.1100209-1-zhanxusheng1024@=
-gmail.com/
->
-> Tested in a VM on ntfs-next 329758f9d73b, with all free space filled
-> with a known pattern first.  The example above, bytes of old data in
-> [0, 64K) after remount:
->
->                    ntfs-next  v2
->   4K clusters      0          0
->   64K clusters     61440      0
->
-> With a test-only msleep() before the zeroing, the store at 2M waiting
-> there and the file shrunk to 64K meanwhile, the store gets SIGBUS in
-> both versions.  After remount, v1 leaves "initialized size 2097152,
-> data size 65536" and the inode cannot be read; v2 leaves 65536 for
-> both.
->
-> Shared mappings made writable with mprotect(), the killed and stalled
-> writer cases, fsx (buffered and O_DIRECT), insert/collapse range and
-> the partial O_DIRECT cases give the same results with and without the
-> patch.  No lockdep or KASAN reports.
->
->  fs/ntfs/file.c  | 15 +++++++++++++++
->  fs/ntfs/inode.c |  9 +++++++--
->  2 files changed, 22 insertions(+), 2 deletions(-)
->
-> diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-> index 31ff35176e05..213a867dd2a4 100644
-> --- a/fs/ntfs/file.c
-> +++ b/fs/ntfs/file.c
-> @@ -1177,6 +1177,7 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct =
-vm_fault *vmf)
->         struct inode *inode =3D file_inode(vmf->vma->vm_file);
->         struct address_space *mapping =3D inode->i_mapping;
->         bool stream =3D ntfs_inode_is_named_stream(NTFS_I(inode));
-> +       loff_t pos;
->         int err;
->         vm_fault_t ret;
->
-> @@ -1195,6 +1196,20 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct=
- vm_fault *vmf)
->                 file_update_time(vmf->vma->vm_file);
->         }
->
-> +       /*
-> +        * Making the page writable moves the initialized size up to its =
-end.
-> +        * If the page starts past the initialized size, zero what lies b=
-etween
-> +        * first, as a write there would, or the tail of the last initial=
-ized
-> +        * cluster becomes readable with whatever the disk held.
-> +        */
-> +       pos =3D (loff_t)vmf->pgoff << PAGE_SHIFT;
-> +       if (NInoNonResident(NTFS_I(inode)) &&
-> +           pos > NTFS_I(inode)->initialized_size) {
-> +               err =3D ntfs_extend_initialized_size(inode, pos, pos);
-> +               if (err)
-> +                       goto out_error;
-> +       }
-Can this race with an O_DIRECT read? iomap_zero_range() zeroes the gap
-in the page cache. __ntfs_extend_initialized_size() then advances
-initialized_size before those zeroes have been written back. The
-direct read holds i_rwsem shared, and this fault uses invalidate_lock.
-The read can therefore complete its kiocb_write_and_wait() check
-before the gap is dirtied, then see the new initialized_size at iomap
-lookup time. That can map the still unwritten gap as IOMAP_MAPPED and
-return stale disk contents.
+Hi Rong and Ilpo,
+I tested the v3 series (patches 1-8/8) on my Lenovo Yoga 7 14IRL8
+(82YL, BIOS LHCN30WW), built as modules on top of Fedora 45's 7.3.6
+kernel, with my userspace workaround disabled and without
+ymc_ec_trigger=3D1 (relying on the DMI quirk added in patch 7/8).
 
-And please check Sashiko's review comments:
-https://sashiko.dev/#/patchset/20261201125126.1651071-1-zhanxusheng1024%40g=
-mail.com
-Thanks.
+- Folding into tablet, tent and stand modes turns off the keyboard
+backlight and disables the keyboard and touchpad; unfolding to laptop
+mode restores all three.
+- Changing the posture during suspend is picked up correctly on
+resume, in both directions (folded during sleep, and unfolded during
+sleep).
+
+Thanks a lot for working on this!
+
+Tested-by: Mahir Faisal <mahirfaisalantiq33@gmail.com>
+
+Best regards,
+Mahir
+
+On Tue, Dec 1, 2026 at 8:51=E2=80=AFPM Ilpo J=C3=A4rvinen
+<ilpo.jarvinen@linux.intel.com> wrote:
+>
+> On Thu, 26 Nov 2026 02:08:18 +0800, Rong Zhang wrote:
+>
+> > Currently, the ideapad-laptop driver triggers the EC with YMC command
+> > 0x01, which is necessary for existing devices in the DMI quirk table to
+> > clear the pending event to allow further events to be emitted.
+> >
+> > Newer models do not require command 0x01 anymore (writing it is a
+> > no-op), but some of them require other commands to properly synchronize
+> > and set the hardware state.
+> >
+> > [...]
+>
+> Thank you for your contribution, it has been applied to my local
+> review-ilpo-next branch. Note it will show up in the public
+> platform-drivers-x86/review-ilpo-next branch only once I've pushed my
+> local branch there, which might take a while.
+>
+> FYI [if applicable to your patch], as per Linus' policy change, also
+> fixes are mostly routed through for-next unless the fix is for a
+> commit introduced in the most recent cycle or is clearly a regression
+> fix.
+>
+> The list of commits applied:
+> [1/8] platform/x86: lenovo-ymc: Use enumeration to represent device postu=
+re
+>       commit: c1075fdb1fa1d78f7658f753cdcc168acfdd15b7
+> [2/8] platform/x86: lenovo-ymc: Serialize WMI event handling
+>       commit: 8a09da0490129ca685e2e6098d2c3372bae3bb8d
+> [3/8] platform/x86: lenovo-wmi-events: Modernize WMI event handling
+>       commit: 65ad5ca4fe497cab6768f2ae3f3b10b6820b1921
+> [4/8] platform/x86: lenovo-ymc: Modernize WMI driver and factor out event=
+s
+>       commit: 421a6666611a4ec778585ec16bc2b00a0ea08acc
+> [5/8] platform/x86: lenovo-ymc: Refresh posture on resume
+>       commit: c4ae0f20a3f050d5599a5de5ec11ff4caab1b689
+> [6/8] platform/x86: ideapad-laptop: Trigger the EC on YMC events followin=
+g Windows behavior
+>       commit: 538a23992110791865e060ba4dcfc515fc612797
+> [7/8] platform/x86: ideapad-laptop: Enable ymc_ec_trigger for Lenovo Yoga=
+ 7 14IRL8
+>       commit: c221c3b17288b96bed8bf04ddff753acf7d4094a
+> [8/8] platform/x86: ideapad-laptop: Enable ymc_ec_trigger for Lenovo Yoga=
+ 7 14ARP8
+>       commit: 802a116f3ff7ae26b4ce79758e15b9ee7322ddc5
+>
+> --
+>  i.
+>
