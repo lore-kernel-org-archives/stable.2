@@ -1,101 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796321349;
-	b=p3ICXzErFuRxmfFFVm4coGhzzD0lhXy5dL5w+9jgQ5Cbv8UU9uTBH+kRFIQZOvslmhPY
-	 cnAAc1TGpthLIpynco4N4Ca2rITHlxLTH4c0cmfDbXZbVHAFBxhBYycnHBU7JrCOzPova
-	 3rFzQuzJXwHFrcBLcvbD889J9ad+Gmh0FkVjnkUGlkh8wQ94mpqppiSbKXTDCrwlrxy0o
-	 HufOKf4+hgAn3rs8aPGqWLB5/jr2rbtyiTU2VIDkgC4CoV+0P0Qb7diWKwIMisesWJgbE
-	 gaazgkSSxjd+bJ28Hs4MXgVFkq/Z14Pz+pSQuNM4XQME2Bv7gIZI93x88h7wmrQLbyw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321349;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796322190;
+	b=VZQIdDeZSTjL1dGsdeja3QMJOqKcjqRzE8U5Cu1j2xOQ2JbEb2wgT40XdSusmeqNn1M0
+	 t2RqhxC2YC7pJB9jA/S8AAntrsapqjwaL1WVe18sDgHH8w0rkTVU/+ta1J1z6AWkLYbMv
+	 YgwPzjrLvdApwQGNjZBVNEiR4lnLQSaMX7Xud/KWC0SHYTKTqKtPsfpKejt+5JZ+RMOq9
+	 uoo6iU7A+MjxYfZDl6ul47KWXlaziWidu5RSzUpVH/5VLDh6NRR/bt2MaiZwiNKzmMtqm
+	 /PmdHEAWM3VHDZhFJQD1g5DvyyHbjtxQAkt6yBtpyoxnGXGgmTd/m6dySYgB1t0OT9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322190;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FLNdYJCodj6dKBPvR2gT0+2g4M99ak79FTaHdQ55WIE=;
-	b=5NGrQuII2K9sz6kuoUUCmP3aYYiaV73NYP5LpOAGjufkRXlb0XCMmR80S2UfCedzlUy8
-	 1IObyxpsPJ+qTQfeOLJQfw7n2NxZX8Ufjx06xp2bb9W3ns4NikDX6Aw7kvIjqtlXrIwly
-	 QHaQmjvf94hkKvogWZpS7a9cU1HF2y5FWABhyALA2lfwHLEESVPmxC1dpAy5t+IHC8EBj
-	 iEOpkPn7ImCjdMcZIpYG3ccIbe8+w4qNhNUuHsA/EeO2YPIYw8FNycJqpr8MBgr6eK7Nr
-	 e0TGLxpqjoS1zzRglfjLPoweAPN9Q5DJr6uWo7UqEOUwu5QUY44wRncKOIwrWyecy2g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCqIc4s7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=dmqTTL+KuiBrV8RmBMmqQfTqi/CnUwf6U/JSrUe1llc=;
+	b=H+blQJ907rVYxhl4sTWT3gHlxjZSHVCeeRJKq8FaQH52LYaQptnNJgla6bYqcFK4lyI7
+	 9UxIfz7WJIOLsVnoOPt/9v9XKckSzn0SxNiNHYmwd/MyV8LzdetAx8Ll1FBRd23U5hQYL
+	 jfUkgRCn/nFdSpIHVa5A7wkT9Ic2pm2KMnuXbYHlfnHOuJ1lfm6pwsFUDOFhwqexvLs0n
+	 pGUJXpiNLobiHiDDSK/aBRt/g/PSOE8hK5ziRJ5g1CsLIv5CYblDGaYijGGePJsNyUR5p
+	 6+DYRkCphcQWmotrFQIDfojAuQAdf7WjCyl9UxwTpIxJ2H8//JXSg8NSMqVNItffojA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--joshwash.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f7lrVYZq;
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC035606A334
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 18:09:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC035606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E589606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 18:23:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E589606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--joshwash.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bCqIc4s7
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8c5ebbc5150so70127b3a.3
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 10:09:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796321347; cv=none;
-        d=google.com; s=arc-20260327;
-        b=FAeGUdkruWUgGKhIEGJ+SGvjyPqDl1Hklf9ZgQNwjRsDREkV4cVb1nIGfbYMLuSI0S
-         vP0jAjMxT3o4JmOf4yzWDg9WoW8cogvN428njmd0JZp5Fly4XbrrBKcgND5Snlhz9M0O
-         c82B4XYuEtM0UbwkWcryCKiMNQN2V6BR/M59EQT+YS+HwiZdSRBqAwzgRZ6R16npnjqS
-         43pPqKPxQq10xoyoNl95V32wFDhaAL9NWURvku4RA/pGTDIIWUdCMb6PoTA3IfwvgQEZ
-         b5gdEvSKL/EP7oAY6I5aY0odGKdE6S23wNxSKyXOmgzV7Mp4gN2KXQ5yWkuey4e32VMk
-         e5xg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FLNdYJCodj6dKBPvR2gT0+2g4M99ak79FTaHdQ55WIE=;
-        fh=DAdXzvlou+bU0VFljj/9nrBlMCnjEf5Wm0exOpsQvOY=;
-        b=LRtHCvXGdFbtlTSlZFfT/WkGLJxKztPXHaKJsEEs/EsGZSNrBml0f1C6GOu/oNBIv5
-         DDO5LMVzrzyxlfcEzI5ZodUGAgeVLNBztYoM7fgBLXJJOxzFbc384VHfEbRR7nhiUaX8
-         Xs+ZyqctBw46lvc8Yp3wv7k3XI7KhuOChz6yZSFIKLndLffixyBV+5ts8QWxcWetY4R5
-         yrVm7LltvU2sNdZIN7W/GhI7AMsb1rC6NnXRXF4tsS1FINAgNER8yhnqbSzIAIDLeWNy
-         wakTUasDBFCXzX+sF7oDPig+RIPeiGygCZSXRiVDSa3eFhREx1DDQjj2+YjmtTaQLEBY
-         K62Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=f7lrVYZq
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-47cfa971c9eso1928872fac.0
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 10:23:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796321347; x=1796926147; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FLNdYJCodj6dKBPvR2gT0+2g4M99ak79FTaHdQ55WIE=;
-        b=bCqIc4s7hXsKhL0kEZtfZHYShciG5obNRyWy+WpuLBdtNqNtQZS35ZHU+HZ3dTvxhS
-         2Jw0L77QisnckvpUJSkelJCpZaHe/PqxoFjxhjCpFYi7AzE/jJIHtprE5iVrSgtRnR7z
-         vIUOVznbO8eLMXr2idMwufbh0WiyLclzsRTvhjOYEgU1F/jh6fVQMsJZDeCtzKsd81/t
-         MZVj9cnTiMc14zjidx+0pWE/tA0wy10jGFhzJ7UtYqoshR4fzjQt0r6M1eb3aC3XnVgG
-         CRCF5Zyt/RzXDc6myEp3miizviIXLUgBak70Uw6V5LyqZ5+xElpKCOJZVKYGy7bRCOfO
-         DAnw==
+        d=google.com; s=20260707; t=1796322189; x=1796926989; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dmqTTL+KuiBrV8RmBMmqQfTqi/CnUwf6U/JSrUe1llc=;
+        b=f7lrVYZqWqMktdSsSForAMndQJ+Sqnr3L9eE+czNy21Mie3PMoesTI5O9jvzm2NxeZ
+         U8mXu5ssrMwesbWCsXGyPePG/bsGuXWte9HIkYw31pqr1Ma9PmhecfprvmBQkAWgYrcM
+         +zB42UMUenPw5MEFSzt8N14omGrhh0FEeDtJV0fWLWo/8cuNtoQML1umEBNsE1XI07pu
+         XvXJMhAIJSp9SrZe0QcvGAVcc5YFv5BoevVho3NIYWrVOxawvYB8W2pfNQ01/SW/+It5
+         wQK+kCujtRso2azistUVgV88a1bQqk/7NR43NnE3ihPDzmdgJDsjfP0lhn4k8KaLnqkR
+         bxRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796321347; x=1796926147;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796322189; x=1796926989;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FLNdYJCodj6dKBPvR2gT0+2g4M99ak79FTaHdQ55WIE=;
-        b=ZaaMA8QHxlD62zMxlmFiDW7VBDi41Ti/7bWuD0c/YTX7bVksQLkzxW18VnLR/Vkfl5
-         IjnvoVxuo/WnjO/xVpJicnuaT3jtHd5cSAmWlPryVjf7OSoTE7FJR4vN6aEdT2MPAgim
-         Fqfrhrn41BlUeAdcMlFCJ2q8EImYPjkVx7OrDUyECvBWg4g6jDSSC3e+YUTaLv0K8zrI
-         +KMMkQEGsBW40bvbc5lHgi40MSon24aA08q4NuQAs5WPPFkZ2abUKeip0yd5WzMNEuGp
-         ehFxciUGyN28Hau9n7OLCQy1GubucbWePSuFvJEV4vBuKGyi9HoRcgEPFv8K2UP2PPjd
-         ctEg==
-X-Forwarded-Encrypted: i=1; AL+hErFrKIOndRKqNgbO8++xEfDsmhlp0kbNnIBy2Z6kGnpiQDiv97y5ISm7Xj/29CPR8l9EyOb1IZ8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9A84g3kTmEvAEoQYH9gJvvbrrV4GX617gENA1H1NwXGO2UQXWN
-	7kfp090MPVMGJn92AAMATBScZjadB4YjIltpVrtTw/ivukNxf5Y1iBF9ryNksb/zmAG1O9SFOPk
-	5sRQHKLNg+WjTUB96WvWkc6/nYFoSwqA=
-X-Gm-Gg: AZFdTZeQqajV+PbtHvkPRqtGfgMGP3KXehahoM1I84xvmB60fCTf/X/3efow6PXE4MB
-	RuIM1c+p+DDmTtEskOyopI+N9B77PQYVi+xHbj1TZdfQ22cMwikhVRIeWcGWHjDgjFrrl78+9vT
-	5beXhWwhaE7dJicck2nrMpC02XVCjr+VDxXkS8PVLGFYmLE7gV10Jg0Vg32Hr6bNAJTRl3GuSa+
-	G2pxzUioKquVYGCDjA0Ge+NRdCTUs7dJlU61nGmgrVhlQMYXqO+a35emSeIldb/YEDKLb8zLsUR
-	l2znSIS6+hi7UMnvN6qjgtAw+K5EZ3U62L2x52o/CMqiwmPeT+10rddO3AZqJQA8q913CsBvof3
-	P5/Vai0qaLg+866CafkAq75AeGtnbZu2XQGIkX9Law2T5ZmumXrCs9aVd4cuHHSn+TzTx1QOnJe
-	jebpU0RBlRjxIGF/V8t3TgxIM=
-X-Received: by 2002:a05:6a20:2448:b0:3dd:a197:ede6 with SMTP id
- adf61e73a8af0-4014dd64312mr54106597637.53.1796321346858; Thu, 03 Dec 2026
- 10:09:06 -0800 (PST)
+        bh=dmqTTL+KuiBrV8RmBMmqQfTqi/CnUwf6U/JSrUe1llc=;
+        b=Da7Zaf5qRjx7w5KquQPd+BTsAoL7lA/XUUB//B79lsGTMpA0ZGEeUHAUqHMq2ZHRI7
+         zxNWwLvE25jospWm/xfZ+xqD4ajr9gGs1ECekIVU/3yqxCZdD3CRHAwBZaxGWbJ/ixyH
+         MPrbi0kEX+c0TRwlrq1Mb4zeC3hUWfMl2O70ItVJrbA5FhMYWSeSBKTFBIONsuAwyKP/
+         MMUov7lcic5tA9WS9jBC84/D1Aq/LtKFfL91+SZ2l6NcN4WYurf88bl7/aXanT8ZxSEc
+         hzT75zHFEnpjYI5N6Hu3gNCinr7Rf25tKU3LA9ZULHo4TNUqvScn8nww6dNGBLAWlXhC
+         uSRw==
+X-Forwarded-Encrypted: i=1; AL+hErELXURBy5NYpf0Q874Mw4QIEkiL7usN/J2UfA4KKT5EN30bseFlmHIXfRLjo0CchLon7ATv5rU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+uctfcCh4HwZD77OAeTLPSDpBMEHGXgSZMychw2sw+ZR35ug0g
+	m5EHGu+FS5qJDc8e/cJAdA18dB4N5bUT3eBl4HBOSa00P/fqbslwFN4pxEZGzHN8clidO4w2RLU
+	USlktmf5df2iLgQ==
+X-Received: from jarw16.prod.google.com ([2002:a02:cf90:0:b0:620:1989:fc1c])
+ (user=joshwash job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:4df2:b0:71a:e0db:7131 with SMTP id 006d021491bc7-71bdf76f422mr2166668eaf.63.1796322189071;
+ Thu, 03 Dec 2026 10:23:09 -0800 (PST)
+Date: Thu,  3 Dec 2026 10:23:05 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,157 +75,183 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261201110842.1825797-7-chao@kernel.org> <20261201110842.1825797-12-chao@kernel.org>
-In-Reply-To: <20261201110842.1825797-12-chao@kernel.org>
-From: Daeho Jeong <daeho43@gmail.com>
-Date: Thu, 3 Dec 2026 10:08:50 -0800
-X-Gm-Features: Aa3M54rxGWXPnAQdtLcGgUxhV3At95NnN3h0mAMZd1Hfd1FUvNxEJ_5erKBSQMU
-Message-ID: <CACOAw_w2SJMeKaf6B+=7OEYjfzPpF2rBiyX0HZwN726j5mFbyA@mail.gmail.com>
-Subject: Re: [f2fs-dev] [PATCH 6/6] f2fs: atomic: fix to disallow shrinking
- atomic file via truncate
-To: Chao Yu <chao@kernel.org>
-Cc: jaegeuk@kernel.org, Daeho Jeong <daehojeong@google.com>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203182305.3688004-1-joshwash@google.com>
+Subject: [PATCH net] gve: Move XPS configurations to preserve user settings
+From: Joshua Washington <joshwash@google.com>
+To: netdev@vger.kernel.org
+Cc: Joshua Washington <joshwash@google.com>, Harshitha Ramamurthy <hramamurthy@google.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Jordan Rhee <jordanrhee@google.com>, Willem de Bruijn <willemb@google.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, Matt Olson <maolson@google.com>, 
+	Ankit Garg <nktgrg@google.com>, Amaan Cheval <amaan.cheval@gmail.com>, 
+	David Awogbemila <awogbemila@google.com>, Catherine Sullivan <csully@google.com>, 
+	Eugene Lee <eugenehlee@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 3:09=E2=80=AFAM Chao Yu via Linux-f2fs-devel
-<linux-f2fs-devel@lists.sourceforge.net> wrote:
->
-> From: Chao Yu <chao@kernel.org>
->
-> In f2fs_setattr(), truncating an atomic file to a smaller or the same siz=
-e
-> calls f2fs_truncate() on the original inode, which can't be rolled back b=
-y
-> aborting the atomic write:
->
-> 1. It zeroes and dirties the partial last block via the original inode,
->    while the folio may hold uncommitted data and have lost its atomic fla=
-g
->    after it was written back to the COW inode, and it frees committed
->    blocks beyond the new size:
->
->    write 10000 bytes of 0x41, fsync       committed data
->    ioctl(F2FS_IOC_START_ATOMIC_WRITE)
->    pwrite(904 bytes of 0x55, 4096)        uncommitted data
->    sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
->    ftruncate(5000)
->    sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
->    ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
->
->    After the abort, the original file has 904 bytes of aborted 0x55, and
->    one 4KB block of zeroes, w/ 4KB or 16KB blocks.
->
-> 2. In atomic replace mode, i_size only covers the new data, so even
->    truncating to the current i_size frees committed data:
->
->    write 512KB, fsync                     committed blocks 0..127
->    ioctl(F2FS_IOC_START_ATOMIC_REPLACE)   i_size =3D 0
->    pwrite(0, 100000)                      written to COW inode
->    ftruncate(100000)                      frees committed blocks 25..127
->    ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
->
->    After the abort, 103 of 128 blocks of the original file are zeroes,
->    w/ 4KB blocks.
->
-> SQLite, the major user of atomic write, never shrinks the database file
-> in an atomic write, it only shrinks it after commit. So let's return
-> -EOPNOTSUPP for shrinking an atomic file, as commit 06dfe4a7eb69 ("f2fs:
-> disallow mmap write and data-modifying fallocate on atomic files") does
-> for FALLOC_FL_PUNCH_HOLE and FALLOC_FL_COLLAPSE_RANGE, and skip
-> f2fs_truncate() when truncating it to its current size. Extending an
-> atomic file is still allowed. Then ftruncate() returns -EOPNOTSUPP in 1.,
-> and the original data is intact in both cases.
->
-> Fixes: 3db1de0e582c ("f2fs: change the current atomic write way")
-> Fixes: 41e8f85a75fc ("f2fs: introduce F2FS_IOC_START_ATOMIC_REPLACE")
-> Cc: stable@vger.kernel.org
-> Cc: Daeho Jeong <daehojeong@google.com>
-> Signed-off-by: Chao Yu <chao@kernel.org>
-> ---
->  fs/f2fs/file.c | 15 ++++++++++++++-
->  1 file changed, 14 insertions(+), 1 deletion(-)
->
+From: Eugene Lee <eugenehlee@google.com>
 
-Hi Chao,
+User XPS settings are lost when the GVE driver performs a soft reset
+because the driver overrides the user XPS settings with the default
+mappings.
 
-Shrinking is rejected w/ this patch, but extending has the same problem as
-1.: f2fs_setattr() calls f2fs_zero_post_eof_page() w/ writeback, so
-fill_zero() dirties the EOF block via the original inode w/o the atomic
-flag, and do_zero_post_eof_page() writes it back. If the folio holds
-uncommitted data and has lost its atomic flag, the data is written to the
-original inode:
+Remove default XPS configuration when the driver performs a soft reset
+and configure default XPS mappings only during driver initialization and
+when the TX queue count is adjusted.
 
-  write 10000 bytes of 0x41, fsync       committed data
-  ioctl(F2FS_IOC_START_ATOMIC_WRITE)
-  pwrite(904 bytes of 0x55, 8192)        uncommitted data
-  sync_file_range(0, 16384, WAIT_BEFORE | WRITE | WAIT_AFTER)
-  ftruncate(20000)
-  ioctl(F2FS_IOC_ABORT_ATOMIC_WRITE)
+Store the CPU affinity mask assigned to each notify block in
+gve_setup_notify_blocks() and reuse it when configuring XPS rather than
+duplicating the CPU affinity calculation logic.
 
-After the abort, the original file has 904 bytes of aborted 0x55 at 8192,
-and still has them after a remount. This is on dev-test w/ this series
-applied, w/ 4KB blocks, and it is the same w/o the series. W/o the
-sync_file_range() or the ftruncate(), the data is intact.
+This issue was hit on GCE VMs when modifying queue counts or ring
+parameters with custom XPS mappings, and the fix was tested on GCE gVNIC
+VMs using both GQI and DQO queue formats.
 
-So how about rejecting any size change of an atomic file here, as in [1]?
-SQLite doesn't seem to need to extend it via truncate either, as it extends
-the database file by writing the last page.
+Fixes: 4edf8249bcd1 ("gve: Add netif_set_xps_queue call")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jordan Rhee <jordanrhee@google.com>
+Signed-off-by: Eugene Lee <eugenehlee@google.com>
+Signed-off-by: Joshua Washington <joshwash@google.com>
+---
+ drivers/net/ethernet/google/gve/gve.h       |  1 +
+ drivers/net/ethernet/google/gve/gve_main.c  | 42 +++++++++++++++++++--
+ drivers/net/ethernet/google/gve/gve_utils.c |  4 --
+ 3 files changed, 39 insertions(+), 8 deletions(-)
 
-[1] https://patchwork.kernel.org/project/f2fs/patch/tencent_13F84AEDEBCC170=
-BE121ADA2D44EA69CEA07@qq.com/
+diff --git a/drivers/net/ethernet/google/gve/gve.h b/drivers/net/ethernet/google/gve/gve.h
+index 143d8cd595aa..6180434d5776 100644
+--- a/drivers/net/ethernet/google/gve/gve.h
++++ b/drivers/net/ethernet/google/gve/gve.h
+@@ -673,6 +673,7 @@ struct gve_notify_block {
+ 	struct gve_priv *priv;
+ 	struct gve_tx_ring *tx; /* tx rings on this block */
+ 	struct gve_rx_ring *rx; /* rx rings on this block */
++	const struct cpumask *affinity_mask;
+ 	u32 irq;
+ 	bool irq_requested;
+ };
+diff --git a/drivers/net/ethernet/google/gve/gve_main.c b/drivers/net/ethernet/google/gve/gve_main.c
+index 35cf0f06a0f2..074ccbbf449c 100644
+--- a/drivers/net/ethernet/google/gve/gve_main.c
++++ b/drivers/net/ethernet/google/gve/gve_main.c
+@@ -624,8 +624,8 @@ static int gve_setup_notify_blocks(struct gve_priv *priv)
+ 		}
+ 		block->irq = priv->msix_vectors[msix_idx].vector;
+ 		block->irq_requested = true;
+-		irq_set_affinity_and_hint(block->irq,
+-					  cpumask_of(cur_cpu));
++		block->affinity_mask = cpumask_of(cur_cpu);
++		irq_set_affinity_and_hint(block->irq, block->affinity_mask);
+ 
+ 		cur_cpu = cpumask_next(cur_cpu, node_mask);
+ 		/* Wrap once CPUs in the node have been exhausted, or when
+@@ -1935,6 +1935,27 @@ int gve_adjust_config(struct gve_priv *priv,
+ 	return 0;
+ }
+ 
++static void gve_set_xps_mapping(struct gve_priv *priv, int old_num_tx,
++				int new_num_tx)
++{
++	struct gve_notify_block *block;
++	int ntfy_idx;
++	int i;
++
++	/* Clear XPS mappings for removed queues in case the queue count was
++	 * reduced while the interface is down.
++	 */
++	for (i = new_num_tx; i < old_num_tx; i++)
++		netif_set_xps_queue(priv->dev, cpu_none_mask, i);
++
++	for (i = old_num_tx; i < new_num_tx; i++) {
++		ntfy_idx = gve_tx_idx_to_ntfy(priv, i);
++		block = &priv->ntfy_blocks[ntfy_idx];
++
++		netif_set_xps_queue(priv->dev, block->affinity_mask, i);
++	}
++}
++
+ int gve_adjust_queues(struct gve_priv *priv,
+ 		      struct gve_rx_queue_config new_rx_config,
+ 		      struct gve_tx_queue_config new_tx_config,
+@@ -1942,6 +1963,7 @@ int gve_adjust_queues(struct gve_priv *priv,
+ {
+ 	struct gve_tx_alloc_rings_cfg tx_alloc_cfg = {0};
+ 	struct gve_rx_alloc_rings_cfg rx_alloc_cfg = {0};
++	u16 old_num_tx = priv->tx_cfg.num_queues;
+ 	int err;
+ 
+ 	gve_get_curr_alloc_cfgs(priv, &tx_alloc_cfg, &rx_alloc_cfg);
+@@ -1954,7 +1976,10 @@ int gve_adjust_queues(struct gve_priv *priv,
+ 
+ 	if (netif_running(priv->dev)) {
+ 		err = gve_adjust_config(priv, &tx_alloc_cfg, &rx_alloc_cfg);
+-		return err;
++		if (err)
++			return err;
++
++		goto config_xps;
+ 	}
+ 	/* Set the config for the next up. */
+ 	if (reset_rss) {
+@@ -1965,6 +1990,11 @@ int gve_adjust_queues(struct gve_priv *priv,
+ 	priv->tx_cfg = new_tx_config;
+ 	priv->rx_cfg = new_rx_config;
+ 
++config_xps:
++	/* Update default XPS mappings for added or removed TX queues
++	 * while preserving custom XPS mappings of existing TX queues.
++	 */
++	gve_set_xps_mapping(priv, old_num_tx, priv->tx_cfg.num_queues);
+ 	return 0;
+ }
+ 
+@@ -3085,9 +3115,10 @@ static int gve_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	if (!gve_is_gqi(priv) && !gve_is_qpl(priv))
+ 		dev->netmem_tx = NETMEM_TX_DMA;
+ 
++	gve_set_xps_mapping(priv, 0, priv->tx_cfg.num_queues);
+ 	err = register_netdev(dev);
+ 	if (err)
+-		goto abort_teardown_device;
++		goto abort_clear_xps;
+ 
+ 	dev_info(&pdev->dev, "GVE version %s\n", gve_version_str);
+ 	dev_info(&pdev->dev, "GVE queue format %d\n", (int)priv->queue_format);
+@@ -3095,6 +3126,9 @@ static int gve_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	queue_work(priv->gve_wq, &priv->service_task);
+ 	return 0;
+ 
++abort_clear_xps:
++	gve_set_xps_mapping(priv, priv->tx_cfg.num_queues, 0);
++
+ abort_teardown_device:
+ 	disable_work_sync(&priv->service_task);
+ 	gve_teardown_device(priv);
+diff --git a/drivers/net/ethernet/google/gve/gve_utils.c b/drivers/net/ethernet/google/gve/gve_utils.c
+index 930555ac8fe9..2750c8c18fbe 100644
+--- a/drivers/net/ethernet/google/gve/gve_utils.c
++++ b/drivers/net/ethernet/google/gve/gve_utils.c
+@@ -26,16 +26,12 @@ void gve_tx_remove_from_block(struct gve_priv *priv, int queue_idx)
+ 
+ void gve_tx_add_to_block(struct gve_priv *priv, int queue_idx)
+ {
+-	unsigned int active_cpus = min_t(int, priv->num_ntfy_blks / 2,
+-					 num_online_cpus());
+ 	int ntfy_idx = gve_tx_idx_to_ntfy(priv, queue_idx);
+ 	struct gve_notify_block *block = &priv->ntfy_blocks[ntfy_idx];
+ 	struct gve_tx_ring *tx = &priv->tx[queue_idx];
+ 
+ 	block->tx = tx;
+ 	tx->ntfy_id = ntfy_idx;
+-	netif_set_xps_queue(priv->dev, get_cpu_mask(ntfy_idx % active_cpus),
+-			    queue_idx);
+ }
+ 
+ bool gve_rx_was_added_to_block(struct gve_priv *priv, int queue_idx)
 
-Thanks,
+base-commit: c1c39137dcc3134010566ff29a81c93124efa539
+-- 
+2.56.1.915.g69d5ec7298-goog
 
-
-> diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-> index 5ad772a41f9b..fcf326e3d19b 100644
-> --- a/fs/f2fs/file.c
-> +++ b/fs/f2fs/file.c
-> @@ -1279,6 +1279,14 @@ int f2fs_setattr(const struct mnt_idmap *idmap, st=
-ruct dentry *dentry,
->                                 F2FS_BLK_TO_BYTES(sbi, CAP_BLKS_PER_SEC(s=
-bi))))
->                                 return -EINVAL;
->                 }
-> +
-> +               /*
-> +                * Shrinking an atomic file would change the original ino=
-de,
-> +                * which can't be rolled back by abort, as for fallocate(=
-).
-> +                */
-> +               if (f2fs_is_atomic_file(inode) &&
-> +                   attr->ia_size < i_size_read(inode))
-> +                       return -EOPNOTSUPP;
->         }
->
->         if (is_quota_modification(idmap, inode, attr)) {
-> @@ -1338,7 +1346,12 @@ int f2fs_setattr(const struct mnt_idmap *idmap, st=
-ruct dentry *dentry,
->                 }
->                 truncate_setsize(inode, attr->ia_size);
->
-> -               if (attr->ia_size <=3D old_size)
-> +               /*
-> +                * Nothing to truncate for an atomic file w/ the same siz=
-e, and
-> +                * f2fs_truncate() would change the original inode.
-> +                */
-> +               if (attr->ia_size < old_size ||
-> +                   (attr->ia_size =3D=3D old_size && !f2fs_is_atomic_fil=
-e(inode)))
->                         err =3D f2fs_truncate(inode);
->                 /*
->                  * do not trim all blocks after i_size if target size is
-> --
-> 2.49.0
->
->
->
-> _______________________________________________
-> Linux-f2fs-devel mailing list
-> Linux-f2fs-devel@lists.sourceforge.net
-> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
