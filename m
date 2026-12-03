@@ -1,64 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796333811;
-	b=fveqHXY4C8McMo3iG67OslMbjwkYNBE1ThX5cPRvGZBD7u5EtD+3wEAl31So0VvgPq5K
-	 5pLF5Djl63ENEhDsvq7l23ZyK14wphEn3h48IuPQcZUmIokNtulPMlv61vOkyz/aGmmxq
-	 wCpwFTAj1a4GeMDWDxIgmcl3AzwVgn1hVovX67ynPisJamC5TAd9tf4bvsFcEFKRzhAlM
-	 iTPRbAuArRE7UGhOSD4LPxzjotACXHGh4qcTDMmOZqzJ7qAOdI0z81YZks3a/J5XvoAIt
-	 TeLd119KICjgIJRoegtobK17/rMDX3yNAE09SNum4Nl1C+g+YTi31XdeFxWjIDj1arA==
+	t=1796334337;
+	b=H1XajUyacF782AcxhbFHA0cwR7MHz2gj9BzzeZQzJ19rp9rwqIc888HRDf6XEu9Ey14Z
+	 lIKFgE+MeXU79MPiFazpPQSDxVVuFTpFMt42t2Rgewc7JeM5vZF3rogxbATGUQOaZUwik
+	 wP/sF+QeaaCD4gRXjpFTOnJ2jgVaUQfLiL84Jg/N+doNIGnUv0zlgTcQPmQ3MpBoi6PYm
+	 CEjL2tSaW+bKkllk6W0G2/w8sgY4F6VR1CoeI0K2xu/F7JVsfWTOgWJJZpa5M3qOiTrNE
+	 3TTGYvfquC7ZjxxCIZiyOxjhan2/u4BmMm+QSOge4ma5j6EjUYQUT4uJHD76Gs07h1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796333811;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
-	 Date:Message-Id:From:To:Subject:Cc:References:In-Reply-To:
-	 X-Scanned-By;
-	bh=Vfp2kYf8/L0aUgsr0lCIn5Ih/W8SIShCdvdXrqzCQnc=;
-	b=NOZXP5A18SokZz3whX9PpPniIAVH110v1mh5rdXlvR9F6W0mU/Se5MYIt4vFtGVEth/G
-	 Ulxh7e4QzNj3Sfdc6R3DEPOH5FT12RuM+mPbdb9vX4T/9AUu96xIvVWlGj0NF96pHXxuc
-	 HJc5Kc+qWh7osUdJv7Oy3IS0KpA+VDODVvhNX/Ho2g4BSZFWIQbRWY4f4Ut2VYkmJ7NjP
-	 PQZ3JxgREBAJUvthlLQqmdK7673SbPWd1G8/l2LTZpQxP0kMoTyKzJAFEatfHbJWoDBCm
-	 B9U6EAdLWPHyq3tA4ynZk5XNiipUjfqpLSbJm42He/HtwrPLYZnge2O1Oj45QUADBrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334337;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=CxHlVcu4mORmoQO75ZojOTXWdA7N4OTGAhuwKpZDsHQ=;
+	b=qHX1QgjXZj47haMOwf9yz18l0H7Kl4PWHFtQBIM0cyczfIUFJTjVOVv0WoE5HzwD3/V9
+	 F4TND96TWHl5qRZxpAIetuhS4m74T76FIix38XGusgMsVLLga4yuIoyIekN+yZ/UJCIU5
+	 Pk2HAUElmHZ4mzAp5+gzGDRGsEKzETwc7ncYvsO9YSMHNwyJJkb3hekkLf5jzzWqkuxGr
+	 oKoGdSZnHmIK3kMhtoR/rlXNKGMMOSsFdY/7Idx6VE58WzE9Af/yuo2FPnHJJDZxf0qH9
+	 bXt3eezITM4VQm5KaY9YGvhltvCDHibRvvCfqb8huL3cnmrUPW8iYWkl2DvF/oltdMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=REoaWz4g;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Xedc5rai;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80E6F606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 21:36:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E6F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99D3606A32F;
+	Thu,  3 Dec 2026 21:45:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C99D3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=REoaWz4g
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796333809;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Vfp2kYf8/L0aUgsr0lCIn5Ih/W8SIShCdvdXrqzCQnc=;
-	b=REoaWz4gvleByc/MSn6hUd5U799HZSvTMGaBbN3CLJyh6WldtQd2i5MZuU/GHqsybJotB2
-	tF211z92tMPlaMaRRn4El9nhMxlCvxP76spRXPq3J0kAr59E2ceIbRGPFc91fA31smH/Qd
-	z3Eu/dOV2L7o/VuByZwI+gXau6TlI7g=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-426-0YXBaEc4N2-5Icv3JprwLw-1; Thu,
- 3 Dec 2026 21:36:43 +0000
-X-MC-Unique: 0YXBaEc4N2-5Icv3JprwLw-1
-X-Mimecast-MFC-AGG-ID: 0YXBaEc4N2-5Icv3JprwLw_1796333801
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5A47D18FE266;
-	Thu,  3 Dec 2026 21:36:41 +0000 (UTC)
-Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5A1C03002D1F;
-	Thu,  3 Dec 2026 21:36:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Xedc5rai
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3LYhip473058;
+	Thu, 3 Dec 2026 21:45:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=CxHlVcu4mORmoQO75
+	ZojOTXWdA7N4OTGAhuwKpZDsHQ=; b=Xedc5raicBsQ++NGDMaYVFCGTuAKW3dmd
+	nfmBxJLTZMgqlIIS68eluGcjbc5J1wfGfHzgzdtK3pZf94V30QdBDE1wK0mxli0J
+	WgTaH74TO80pFYQOA15MkBESCmAoYWGCkprpy8wvAtitEpSvfop2B9vpTupGPQxg
+	s2Km6RRDae2jC+CTVRMoTf55WWD5RdSLTE+MSUyLBiYcZIfdHvCsL6lpRKHXt7Tl
+	LDM47aj0Dfnuo2VQvjbVjOYp1t356Ii2hLu0Qk8VLhoXW2N+OmXoA6lMwgf3TFqp
+	IZ5cClfKALeQIkhoWbOc9wnqltY8IX1yNlLqhVErqE57sMI2T5cPA==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbgfcg0u8-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 21:45:35 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3IKh3N944729;
+	Thu, 3 Dec 2026 21:45:35 GMT
+Received: from smtprelay03.wdc07v.mail.ibm.com ([172.16.1.70])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jb7h9a555-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 21:45:35 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
+	by smtprelay03.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3Lie5j31785674
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 21:44:41 GMT
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2B24358067;
+	Thu,  3 Dec 2026 21:45:33 +0000 (GMT)
+Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 61EE958056;
+	Thu,  3 Dec 2026 21:45:32 +0000 (GMT)
+Received: from li-2227244c-2a68-11b2-a85c-fc811bb24bca.ibm.com (unknown [9.61.13.210])
+	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu,  3 Dec 2026 21:45:32 +0000 (GMT)
+From: "Jason J. Herne" <jjherne@linux.ibm.com>
+To: linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
+        borntraeger@linux.ibm.com, agordeev@linux.ibm.com, gor@linux.ibm.com,
+        hca@linux.ibm.com, mjrosato@linux.ibm.com, frankja@linux.ibm.com,
+        imbrenda@linux.ibm.com, jrossi@linux.ibm.com, stable@vger.kernel.org
+Subject: [PATCH 1/5] s390/vfio-ap: Prevent passing unreset queues
+Date: Thu,  3 Dec 2026 16:45:27 -0500
+Message-ID: <20261203214531.1395796-2-jjherne@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203214531.1395796-1-jjherne@linux.ibm.com>
+References: <20261203214531.1395796-1-jjherne@linux.ibm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,118 +93,128 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Thu, 03 Dec 2026 18:36:38 -0300
-Message-Id: <DNBF6QTUHJ47.1DKL5YSHI4K2V@redhat.com>
-From: "Bruno Meneguele" <bmeneg@redhat.com>
-To: "Eric Biggers" <ebiggers@kernel.org>
-Subject: Re: [PATCH] crypto: cmac,xcbc,ccm - accept CRYPTO_ALG_REQ_VIRT in
- template type check
-Cc: <linux-crypto@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <herbert@gondor.apana.org.au>, <davem@davemloft.net>,
- <stable@vger.kernel.org>
-References: <20261203210119.42352-1-bmeneg@redhat.com>
- <20261203211816.GA601100@google.com>
-In-Reply-To: <20261203211816.GA601100@google.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4NiBTYWx0ZWRfX8MXTrE4PUjLN
+ IeGHIGV+fmJOts/zi/5Pt3XAYEjNgsTghDoUYyt6GExcDYRnBXFOpUh+gJuGGlc2Hb5OXDvx/Gw
+ pTY4gT77NQ2YjoVkI/+VePH9MIpV4KhHojYO80I5q5xXN9v3/YvUOUQlcpmLJEw/XaS+6CXMqET
+ T+lKkMFI1XWqelYQIZkrLNKeUd1LMvFVzi1hPP3t/F2zC1LTHY929mqg4vZIYypU+hH04xCnfXy
+ ErCZuHAYSXtn+AZ8zOv3og0Kx1oWQT3S1cCBQL3llDSshZkI2brgy1ifT48dkHgufTfkldNzFo1
+ ky3hTmcGkHh41jPM0ViUjHmri+BSPewQ+bp5dJgFaN30rXP7nyz3M3iu/bBpYt7RGE5KFMXSGu1
+ +tbNId+yvD4oQbnbDe1NxG0LPdROFnv/EYyesHBq6N0jSZsPNKbS52I3rZhguKVjlgo8BCpqGAb
+ V/zrrVC3fx7L2nmccQg==
+X-Authority-Analysis: v=2.4 cv=M9TYuCws c=1 sm=1 tr=0 ts=6b11e2ff cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=g14zBiJ9FvnqYZMaanIA:9
+X-Proofpoint-ORIG-GUID: 3QeecJ8bFyb85voQFPLgAOn8IaQmDm8q
+X-Proofpoint-GUID: 3QeecJ8bFyb85voQFPLgAOn8IaQmDm8q
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4NiBTYWx0ZWRfX25dZAun8h0qn
+ gNfK/FGNfWbJC/MwKFk69JQAWfiWyrmGzHpncYovPvWWgubmKYmqo3c+tJ7vrCvx6heeTC83QRK
+ +Eqrc+kiOaQRxoKeAlXxUtQIs2LRJG8=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 phishscore=0 clxscore=1011 impostorscore=0
+ lowpriorityscore=0 adultscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612010000
+ definitions=main-2612030086
 
---cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8; format=Flowed
+vfio_ap_mdev_reset_queues() and _queue_passable() use q->reset_status
+to decide whether a queue was reset and may be passed to a guest.
+apq_reset_check() can leave the status from the initial ZAPQ (usually
+AP_RESPONSE_NORMAL) in place when the reset is not confirmed, so an
+unreset queue looks reset. Fix the cases where this happens:
 
-On Thu Dec 3, 2026 at 6:18 PM -03, Eric Biggers wrote:
-> On Thu, Dec 03, 2026 at 06:01:19PM -0300, Bruno Meneguele wrote:
->> Since commit 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API=
-"),
->> crypto_ahash_init_tfm() allocates a fallback for every async driver by s=
-etting
->> CRYPTO_ALG_REQ_VIRT flag in both type and mask.
->>
->> However, the cmac, xcbc and cbcmac templates validate the request with:
->>
->>   crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask)
->>
->> which compares the whole flag word, including the previously set
->> CRYPTO_ALG_REQ_VIRT flag, which is now missing during comparison, causin=
-g it to
->> return -EINVAL.
->>
->> The error propagates to crypto_ahash_init_tfm(), even before a driver's =
-own init
->> runs, causing the driver to fail on its self-test.  For instance, on NVI=
-DIA
->> Tegra:
->>
->>   alg: hash: failed to allocate transform for tegra-se-cmac: -22
->>   alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=3D-22)
->>
->> With this commit these templates pass CRYPTO_ALG_TYPE_SHASH|CRYPTO_ALG_R=
-EQ_VIRT
->> instead, so requests that need REQ_VIRT set are accepted, and requests t=
-hat need
->> it clear, are still rejected.
->>
->> Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
->> ---
->>  crypto/ccm.c  | 3 ++-
->>  crypto/cmac.c | 3 ++-
->>  crypto/xcbc.c | 3 ++-
->>  3 files changed, 6 insertions(+), 3 deletions(-)
->
-> The "Handle partial blocks in API" design is still a bit perplexing to
-> me.  But I *think* a better for this issue would actually be
-> crypto_check_attr_type() itself:
->
->     if (type =3D=3D CRYPTO_ALG_TYPE_SHASH || type =3D=3D CRYPTO_ALG_TYPE_=
-SCOMPRESS)
->             type |=3D CRYPTO_ALG_REQ_VIRT;
->
-> That would be consistent with the documentation for
-> crypto_check_attr_type()'s type parameter, which says it's the algorithm
-> type.  It doesn't say that you can pass other flags too.  It would also
-> ensure that other templates like hmac-shash aren't missed.
->
+ - TAPQ returns an invalid response code (-EIO), or
+   AP_RESPONSE_Q_NOT_AVAIL (-ENODEV, e.g. ZAPQ rc 00 then TAPQ rc 01):
+   the worker returns without saving the TAPQ status. Save it. In the
+   -EIO case the AQIC resources are still intentionally leaked, since
+   it is unknown whether the queue can still write to the NIB. Not
+   saving the status on -EIO predates the DECONFIGURED and
+   CHECKSTOPPED handling below.
 
-Well pointed and agreed.
-I'll prepare a v2.
+ - AP_RESPONSE_DECONFIGURED and AP_RESPONSE_CHECKSTOPPED are treated
+   as success by apq_status_check(), but neither confirms a zeroize:
+   all status bits are zero for these codes and a checkstop resets the
+   queue rather than zeroizing it. Return -ENODEV for them so the
+   worker frees the AQIC resources (the queue can no longer write to
+   the NIB) and saves the status.
 
-> Of course, if we take a step back, this issue also makes it clear that
-> ~6 drivers in drivers/crypto/ (the ones that register one of the
-> affected algorithms) haven't been tested in the last 18 months.  Such
-> untested crypto drivers do not belong in the kernel in the first place.
->
+Make _queue_passable() accept only AP_RESPONSE_NORMAL, so deconfigured
+and checkstopped queues are no longer passed to a guest. This drops
+the earlier policy of passing such queues through to avoid possible
+data leaks.
 
-I found it while testing NVIDIA Tegra Secure Engine driver and made me wond=
-er
-the same thing (I do have another patch to submit specifically for this dri=
-ver).
+Fixes: c51f8c6bb5c8 ("s390/vfio-ap: allow deconfigured queue to be passed through to a guest")
+Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue reset to complete")
+Fixes: a681226c675c ("s390/vfio-ap: handle hardware checkstop state on queue reset operation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
+---
+ drivers/s390/crypto/vfio_ap_ops.c | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-
-
---
-Bruno Meneguele
-PGP Key: http://bmeneg.com/pubkey.txt
-
-
---cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsR4OYSHGJtZW5lZ0By
-ZWRoYXQuY29tAAoJEGHUZBUfkaJDQl8H/A2GstHfnoI4pl9qQFqulrr8stI4ixa6
-PtycfaAVoK3CDu2AC7YySwRIJ+llTIoh29nIyQHFFQdT8XAIG1Jo+n3ckfKDDtCm
-1AvDderOgV4pRb6FNE3HClpTl/ehtr98MA4+FauXuCrFxa6RBKoOLbMANVZlkXm2
-8vRl9stWEj//We2E/+t9AcjIzkaqox6a5DUCEIIJFUQ1AiXgYObNGNf5+spm5SPz
-PCkqqxRnDe6MJTz9PaiXeaF4gRJb+ceuMD79GpOGJ5Vojr6RzIBo8EPr/iTk5T12
-qlSf0lzdXhUjBS9npMOEM1w6izc+itPkrSsifcNXeSKgjuvJi1wttU8=
-=EFkd
------END PGP SIGNATURE-----
-
---cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee--
+diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
+index 373ce574c431..10430b9446db 100644
+--- a/drivers/s390/crypto/vfio_ap_ops.c
++++ b/drivers/s390/crypto/vfio_ap_ops.c
+@@ -694,8 +694,6 @@ static bool _queue_passable(struct vfio_ap_queue *q)
+ 
+ 	switch (q->reset_status.response_code) {
+ 	case AP_RESPONSE_NORMAL:
+-	case AP_RESPONSE_DECONFIGURED:
+-	case AP_RESPONSE_CHECKSTOPPED:
+ 		return true;
+ 	default:
+ 		return false;
+@@ -1927,9 +1925,20 @@ static int apq_status_check(int apqn, struct ap_queue_status *status)
+ {
+ 	switch (status->response_code) {
+ 	case AP_RESPONSE_NORMAL:
++		/* TAPQ => AP_RESPONSE_NORMAL means reset/zero complete. */
++		return 0;
+ 	case AP_RESPONSE_DECONFIGURED:
+ 	case AP_RESPONSE_CHECKSTOPPED:
+-		return 0;
++		/*
++		 * The queue is non-operational: interrupts are not possible so
++		 * AQIC resources can be safely freed. However, zeroization
++		 * cannot be confirmed because all status bits are zeroed when
++		 * these response codes are returned. There is no way to
++		 * distinguish a zeroized queue from one that has not been
++		 * zeroized. Return -ENODEV to signal that AQIC resources should
++		 * be freed but that zeroization has not been confirmed.
++		 */
++		return -ENODEV;
+ 	case AP_RESPONSE_RESET_IN_PROGRESS:
+ 	case AP_RESPONSE_BUSY:
+ 		return -EBUSY;
+@@ -1969,9 +1978,19 @@ static void apq_reset_check(struct work_struct *reset_work)
+ 		elapsed += AP_RESET_INTERVAL;
+ 		status = ap_tapq(q->apqn, NULL);
+ 		ret = apq_status_check(q->apqn, &status);
+-		if (ret == -EIO)
++		if (ret == -EIO) {
++			/*
++			 * Invalid TAPQ response code. It is unknown whether the
++			 * queue can still write to the NIB, so leak the AQIC
++			 * resources rather than let the NIB page be reused.
++			 * Record the status so the queue is not passable.
++			 */
++			memcpy(&q->reset_status, &status, sizeof(status));
+ 			return;
++		}
+ 		if (ret == -ENODEV) {
++			/* Record the status so the queue is not passable. */
++			memcpy(&q->reset_status, &status, sizeof(status));
+ 			vfio_ap_free_aqic_resources(q);
+ 			return;
+ 		}
+-- 
+2.56.1
 
