@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326714;
-	b=5KETzmYBfmeO9ncydbeTY4U2hHD7ka70vHG6Sy40k5ymVKpilFchNskHFl0BAGxkWIAt
-	 Ozx4xxt7CqBcIxZStgXKwifI1eTfpUeyrQlw6+1ozA2hBO4BAB6xxlNPtQzu4bUyIFb9P
-	 hgw/pP0YEb3ysiQZyIWXsrOayHt7L/Sh5HdKliyRc+Hryig1UIBYJdF3lFplF/Ec1x3RU
-	 pVnkt1a+whY+DCZ5rVCpskw+cqRIKIxLQSaAAR0njGr76CS6nkir2yiUluLH+/jJma2go
-	 Flg8vVAyMDROgBstuBniVKaY+w5+5mWx2D7N8PxpVDNPqoS6MAnByolr+rom3FuV3bg==
+	t=1796326826;
+	b=4R9+jI1fABAihAOAVRjhq6wOhgNSAcWIWW3FUi4kLe1dKT1k1IkiL18EezaMzRNDY2RI
+	 RB0QAN6biNv55uclQNgD8+ymEYOTKHYNkal+s1bixD5mC/+cO13whjp2Lf/nhg0fFtoOo
+	 g0fMbtbyyVcZl5sDMNyhxEsQmxp9Z9E+614feJ0IG1eoaSoZQ5/E6EkphnTvsUUERlSjc
+	 0vafgHnzIXip4WQ8UeFdazPKRQzErURVr7hZHDX+rH/1HVxyat8mKOyEZqk4uCr99ri+G
+	 hdmto3E1/HXmKmVYGhJes6vb/Ewq5jGIxpsdXnc9hwjkYaKXyDYWNdbBOFfgVFB7LHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326826;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=etmkE5SfsjDALVgXRXdsM96NucfUcST0ngJAbHmxqqM=;
-	b=Dt+kE5AJZ2obYY+84CZFKhOGFDEI6myM42ZgF/L41d5IHQwn+YCwZsJABBaKSFly/Ncd
-	 yeNp4ui/nwsgYmV71nnJSRGuF6dOJoEi85Ra+qSE8l1+4v4pXZxLGL9L8lgTRnJ5JoYhD
-	 M5cKmAQd9DFa9ZuDaR9MD9JXFBXza7fGh3zo1ORgkzZKfWTyLGYtQSBBdFZUU5l+CU7AN
-	 h2sOd8PqzDxgiKfczf5NbS0ecmz1FTZdkpfe1xuILjo8unLRC9y/jXLiqdHw7mdnqhliF
-	 SOcX4ZgiJc6ENDvRoMic0/gh2zTfeW1wg6ufttszJ7d8KtTf0X6fUcdzofbvohlbOuw==
+	bh=5EB0pU1LE41/qnU2hMHgQH23H6GnD5bklH81fckwbL8=;
+	b=OvniMtIY7l6x2kBN+Vlj6r8WBwtqshvhiz0eeBllc298RRyO+XiyiojGIXKVxlA5IddE
+	 8OewcwgqLyhNhVzG7kEGgSMU1w4FkNJNp18pNX8ifFbXnsmubxfWO8ywV4dXAMK/u2TeZ
+	 t2aARWEJW0BH9H/2sT2mExWUp6ei6V6+rjVm1aKiPlwejtG18phvIhzNUW0S15LOWqVXu
+	 NXkNgT9ce4c6B+shwJlxBXjDoJHWl6fFU1Y925aUoc1Azd9wqgqCx5czazPke2kE1upjb
+	 FQ0UBvyKxEL3PidDNy/se02E0R9Zh+GEXwD6zjpJE/OlyWOSKADSV1LuN+sAcjw22pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9IOFGyz;
-	arc=none smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t4fXPTHG;
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D7860A3808
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:38:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70D7860A3808
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16BBB60A3808
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:40:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16BBB60A3808
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9IOFGyz
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-92130d3ee15so2302376d6.3
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 11:38:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t4fXPTHG
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55e18e70eb3so1404421cf.2
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 11:40:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796326713; x=1796931513; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796326825; x=1796931625; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=etmkE5SfsjDALVgXRXdsM96NucfUcST0ngJAbHmxqqM=;
-        b=P9IOFGyz8myheLyD89uwKElX1ppExGegsa+67QzVH5KXtY4fst9wBwp2giH+A/ofUQ
-         FbjFAI5uFsTfq1h0cbWrwqL7CVqEG1jOTbGKdhcv/kWdMpEKIRAg+D6uPLqF5r4z+yPC
-         Tib75FzvELcl38aTExzMUmeeRRWwcdCZiX5+frgex9cVnkgoddHSNsgqvyU6w7dw69Wt
-         yVXaoEJ33iIy4NqXwTY8/0eF2nwE0tQmOcVUme/F3Dkg7J3HR+PvR/LfcUwHzbVz/K9x
-         QnqqzFY4u63SNLeqVabSxinH8wUorG11K4Y3mbOUC+6WEVV+JBfZLPLAhSzUIJBbsUeD
-         BfxQ==
+        bh=5EB0pU1LE41/qnU2hMHgQH23H6GnD5bklH81fckwbL8=;
+        b=t4fXPTHGxrJATKYyQ4DijQ5qURZO76j6Z4Iyk8z3edxXtFVqrkiTnGVFbX6o1wUuRQ
+         /7KeSthKXvQOh5d7s/klrDtrzafvl2e6N51gMGprh1eeJcozL9f5bz5uFWMPShSQGZwC
+         kKx9v3N8QVOsbDxFgMDTxe8MM3uL1zHu4X++F1RoVBuxuK8GKV9gTdNf0wMJFT8w6tP3
+         aRUeatf046bwGeyFFlwNZiR0WCJ3jMMcYC/8ZjNi8e1gPZ8WLSHop7CDDYB4DXmIRS0T
+         pHDKB4TiSO3PjDpk9wZplGS5bz5FeufPcXFtx6JiZ1IpxqxXI1ZwMdpcjgBpSb2WKk3q
+         zTVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326713; x=1796931513;
+        d=1e100.net; s=20260707; t=1796326825; x=1796931625;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=etmkE5SfsjDALVgXRXdsM96NucfUcST0ngJAbHmxqqM=;
-        b=tIMdfbmzYdzYi2+PVm2VRPn4oZjoBJ01sTC9Z7usLcTrTA4x3YCF/njipGCdrsFipD
-         4zQara/l1kECeYt+Z7kOxisAIEm0Q5nAjhoyZehlreV1U9SsV7xOpc0IBtMWIf9mRZ3w
-         zQRRpQydtE78OcSN0jPuDvK9AwyK+Ab2rpe61NRQgOj+ru+U2zDrxJQxRA0qADbsBn0s
-         BAK1OWWSD+98yloLLRCvYBg2GyHrgY4MAf+IbnCdf5V6mstB3G44GGUzNUkVq4qV7RpV
-         njynBEuJ87c2KOlP2Q1rnsHCE4n5crIffRpoudXzpc1eH7oabaO9KiwkL47uJjtZ8E1/
-         Etxg==
-X-Forwarded-Encrypted: i=1; AL+hErHzZ7PjV6G5yC5MCFHryTxnkHLgBejsWfQ1uK78YEgeFwOAGcQjywNs6KzFGWnjBuRbJvnZsGE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8HR+jPRovSZD5Levft5M8mVfqzh09/c4i6/eK//wLD3yE30rQs
-	VCS0z0MYZ3l8geP94DsgWIGGLt07pJsr+6sNjpJnP+Moi3ucKrl68dkdPcU00skQ
-X-Gm-Gg: AZFdTZfz+b7KsZkaJDlNK0LAc1m/gdnJfwwQF32ecYNy65+hHfigkDj8fWAcPotO6bK
-	IAlq53gddx/GMy8w+feu6LD6/Uj36g4gHW5I9oT3FgXG6iROQGkpXFf40wdSOZdEIytuhRsXUY6
-	jztsfBx35SAhSNy7a88PjxV6R6TBvVse2n7as9Tz2P9NfJ6xlE33ibgz9WpKl+e31QH1XW6EByn
-	iQpI952vD2zXdUsHI22DqVBjnvnuDM/PpOaOYfOIis4gE15Zu+QC9KMFeDZXMgDrl2YLkqXki2q
-	oj8ZDcv/HDlW/xxBbqgq9rnEluhPtkX98chlNmIAcBr+pQXnyqSAlRshbUaAUINLP568JxcSM2O
-	EYSuZfWbgYzW7HR2nhWcwA1BalnVkEWQjNNo9PKV6+qCqwAmaiV6AxCo9o5BlQoQTS4QDosoOju
-	YYrckVSj/Bns6qOcbpkF6zgJGepGQG+187GCD+QFK3re8ugWbio3C9gxOaC6GN2rOiyfPGAv2Ly
-	bCvDLaqWt+J/oydzFZvGK4gtOdymncE71oUi+O2Iae/AAmIz+7P6zIjwRqcZ0GMhoaNaFaDnfAL
-	Z9qRsAJHzMrYe7gsY+3BX/14HBOUMZxymnKHOooS
-X-Received: by 2002:a05:7300:d212:b0:387:46bf:8df4 with SMTP id 5a478bee46e88-38746bfa172mr1903776eec.28.1796326373745;
-        Thu, 03 Dec 2026 11:32:53 -0800 (PST)
+        bh=5EB0pU1LE41/qnU2hMHgQH23H6GnD5bklH81fckwbL8=;
+        b=Zp3pAf2hi9HLIgIZSQ1wpQfDNLxPY5SUNI0zatunMoBl3eA68+GRAMZYM4HKrobog/
+         h2YBhQ3t92GIomPNm2tXAo3W2Dyc01W5HauP6m1lGEKq2YZ5vYVW+5+Sy/2MIvh911AG
+         JHf7iV3xQnXRLSqqPDx9KwzoshaElHw+5jn+iQPLxCTXlCsA5YFAsmdiV6d5ZnOCluO7
+         dRlcIA9CtJ0zIX3sfFZd5yx0DS/MgHO1ASDp+nKzfewTcc/jgnrkaErz9dZSjrM+lnt8
+         PRgPYdyeX666kJUA1I8ZA9XqhrSNFgwdh/qyKozqDTEdKwa25611HX1sGfm5CtH6v6h5
+         n7ww==
+X-Forwarded-Encrypted: i=1; AL+hErGt311LSHcl5HZygOIw22QTlmDRkZhwxisBpegzapm+MOudugV7/7synacW2KpyhFKXw7O+4RA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8lr3nG11xq2qjVAEN9cbhSQuD6u2BMuDnqI43ZnEFbW/ykB+A3
+	L6ZU5dyqFcXzROmTmwR+OZSk0Riy2fs2gPJT2FBPgdt7930eUFKnxgdruqU9aLTJ
+X-Gm-Gg: AZFdTZfc5JcCDusatr6klZ8aVcHkp5JLdDW0uVwz7ST3xaAF7Bwok/hcLRhTz+TlA1a
+	QtyZU+dma64eRCgf97a1SbNnDAKk84Sz1KhJwpY6bkyxxTCSpfGRgMYEV0y443J3ryUtfu3Z4Sz
+	h/O0mrR1mb2Zw8VF8/6TX2xY1kYCTSsKSrRHx9FU8R/CJJ1i09TPEl4N+9IjUniqA3Sdu4iTRCW
+	ZzXIySEjfaTJnF19h4D4g+moMFmqrWy0gOQJv5lzG66FTjxCt/70Wh88zsYFmH4mN9nAWA6O1uT
+	TX+vqgvrkj8Ps1rb6Hi11a3dTBHcV7waEqZkpjGkQI8m22CSTzTUSXJjvDRHMIXTm56u+pwtTgr
+	I7Lt/El0T/4DIYwecJ0V0vRQD8OYLHPVqS5SiZjYdikTOT+6ad7RPKFTZ4vzegnU9bE3+9phk/G
+	04/imrkUjIFrsta8eA8L2k9PNNlQChBv6Eq6x+z66f/Worr4gzXXFmyKIP9UgGzob2O6Za9/dQW
+	or1MHEzC1TiwZ0B/d3iZc85TxFayyeJNNOlYLjN12R4iaIOaQKkutbw0Xj0/7PhBHoPuCuquHd8
+	8u9euEmxWHAFDfbgHTI+1lbXa9NZggBYMbXDn4gyyGbxD/3zNExAx9LmcM19fA==
+X-Received: by 2002:a05:693c:83cb:20b0:387:44b1:3b3b with SMTP id 5a478bee46e88-38744b13c86mr2500989eec.42.1796326386533;
+        Thu, 03 Dec 2026 11:33:06 -0800 (PST)
 Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672ce402sm124002972eec.16.2026.12.03.11.32.50
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672ce402sm124002972eec.16.2026.12.03.11.33.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 11:32:53 -0800 (PST)
+        Thu, 03 Dec 2026 11:33:06 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Neill Kapron <nkapron@google.com>
@@ -86,9 +86,9 @@ Cc: Ruslan Bilovol <ruslan.bilovol@gmail.com>,
 	linux-usb@vger.kernel.org,
 	Vineet Thakran <vineet789thakran@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/4] usb: gadget: f_uac2: use per-instance feature unit IDs in control requests
-Date: Thu,  3 Dec 2026 19:32:14 +0000
-Message-ID: <20261203193217.465889-2-vineet789thakran@gmail.com>
+Subject: [PATCH 3/4] usb: gadget: f_uac1: use per-instance feature unit IDs in control requests
+Date: Thu,  3 Dec 2026 19:32:16 +0000
+Message-ID: <20261203193217.465889-4-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203193217.465889-1-vineet789thakran@gmail.com>
 References: <20261203193217.465889-1-vineet789thakran@gmail.com>
@@ -105,123 +105,153 @@ Content-Transfer-Encoding: 8bit
 
 The class-specific control request handlers look up the feature unit
 IDs through the file-scope in_feature_unit_desc/out_feature_unit_desc
-pointers. These pointers are shared by every f_uac2 instance, but each
-instance allocates its own descriptors in afunc_bind() and
-afunc_unbind() frees them and sets the pointers to NULL.
+pointers. These pointers are shared by every f_uac1 instance, but each
+instance allocates its own descriptors in f_audio_bind() and
+f_audio_unbind() frees them and sets the pointers to NULL.
 
 So once one instance unbinds, every other instance that is still bound
 dereferences a NULL pointer on the next feature unit control request
-from the host. With two gadgets, each with a uac2 function on its own
+from the host. With two gadgets, each with a uac1 function on its own
 UDC, unbinding the first gadget and connecting the second to a host
 gives:
 
   Unable to handle kernel NULL pointer dereference at virtual address 0000000000000003
-  pc : afunc_setup+0x2f8/0x568
+  pc : f_audio_setup+0x364/0x64c
 
-afunc_bind() already stores each unit ID in agdev->params.p_fu.id and
-agdev->params.c_fu.id, which live as long as the instance. Make the
+f_audio_bind() already stores each unit ID in audio->params.p_fu.id and
+audio->params.c_fu.id, which live as long as the instance. Make the
 USB_IN_FU_ID()/USB_OUT_FU_ID() macros read those per-instance values
-instead, and fill them directly from the descriptors in afunc_bind().
+instead, and fill them directly from the descriptors in f_audio_bind().
 
 This also means nothing uses the feature unit descriptors after bind,
 which the following patch relies on.
 
-Fixes: eaf6cbe09920 ("usb: gadget: f_uac2: add volume and mute support")
+Fixes: 0356e6283c71 ("usb: gadget: f_uac1: add volume and mute support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
- drivers/usb/gadget/function/f_uac2.c | 30 ++++++++++++++--------------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+ drivers/usb/gadget/function/f_uac1.c | 42 ++++++++++++++--------------
+ 1 file changed, 21 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/usb/gadget/function/f_uac2.c b/drivers/usb/gadget/function/f_uac2.c
-index a5f3d4d6c34b..dca8c6d7640c 100644
---- a/drivers/usb/gadget/function/f_uac2.c
-+++ b/drivers/usb/gadget/function/f_uac2.c
-@@ -31,8 +31,8 @@
-  */
- #define USB_OUT_CLK_ID	(out_clk_src_desc.bClockID)
- #define USB_IN_CLK_ID	(in_clk_src_desc.bClockID)
+diff --git a/drivers/usb/gadget/function/f_uac1.c b/drivers/usb/gadget/function/f_uac1.c
+index 7539817cd407..6a5c00d3a8e6 100644
+--- a/drivers/usb/gadget/function/f_uac1.c
++++ b/drivers/usb/gadget/function/f_uac1.c
+@@ -23,8 +23,8 @@
+ /* UAC1 spec: 3.7.2.3 Audio Channel Cluster Format */
+ #define UAC1_CHANNEL_MASK 0x0FFF
+ 
 -#define USB_OUT_FU_ID	(out_feature_unit_desc->bUnitID)
 -#define USB_IN_FU_ID	(in_feature_unit_desc->bUnitID)
-+#define USB_OUT_FU_ID(_agdev)	((_agdev)->params.c_fu.id)
-+#define USB_IN_FU_ID(_agdev)	((_agdev)->params.p_fu.id)
++#define USB_OUT_FU_ID(_audio)	((_audio)->params.c_fu.id)
++#define USB_IN_FU_ID(_audio)	((_audio)->params.p_fu.id)
  
- #define CONTROL_ABSENT	0
- #define CONTROL_RDONLY	1
-@@ -1340,7 +1340,7 @@ afunc_bind(struct usb_configuration *cfg, struct usb_function *fn)
- 			sizeof(agdev->params.p_srates));
- 	agdev->params.p_ssize = uac2_opts->p_ssize;
- 	if (FUIN_EN(uac2_opts)) {
--		agdev->params.p_fu.id = USB_IN_FU_ID;
-+		agdev->params.p_fu.id = in_feature_unit_desc->bUnitID;
- 		agdev->params.p_fu.mute_present = uac2_opts->p_mute_present;
- 		agdev->params.p_fu.volume_present = uac2_opts->p_volume_present;
- 		agdev->params.p_fu.volume_min = uac2_opts->p_volume_min;
-@@ -1352,7 +1352,7 @@ afunc_bind(struct usb_configuration *cfg, struct usb_function *fn)
- 			sizeof(agdev->params.c_srates));
- 	agdev->params.c_ssize = uac2_opts->c_ssize;
- 	if (FUOUT_EN(uac2_opts)) {
--		agdev->params.c_fu.id = USB_OUT_FU_ID;
-+		agdev->params.c_fu.id = out_feature_unit_desc->bUnitID;
- 		agdev->params.c_fu.mute_present = uac2_opts->c_mute_present;
- 		agdev->params.c_fu.volume_present = uac2_opts->c_volume_present;
- 		agdev->params.c_fu.volume_min = uac2_opts->c_volume_min;
-@@ -1586,11 +1586,11 @@ in_rq_cur(struct usb_function *fn, const struct usb_ctrlrequest *cr)
- 				"%s:%d control_selector=%d TODO!\n",
- 				__func__, __LINE__, control_selector);
- 		}
--	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
+ #define EPIN_EN(_opts) ((_opts)->p_chmask != 0)
+ #define EPOUT_EN(_opts) ((_opts)->c_chmask != 0)
+@@ -496,11 +496,11 @@ in_rq_cur(struct usb_function *fn, const struct usb_ctrlrequest *cr)
+ 	u8 control_selector = w_value >> 8;
+ 	int value = -EOPNOTSUPP;
+ 
+-	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
 -			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
-+	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev))) ||
-+			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(agdev)))) {
++	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(audio))) ||
++			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(audio)))) {
  		unsigned int is_playback = 0;
  
 -		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID))
-+		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev)))
++		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(audio)))
  			is_playback = 1;
  
  		if (control_selector == UAC_FU_MUTE) {
-@@ -1675,11 +1675,11 @@ in_rq_range(struct usb_function *fn, const struct usb_ctrlrequest *cr)
- 				"%s:%d control_selector=%d TODO!\n",
- 				__func__, __LINE__, control_selector);
- 		}
--	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
+@@ -547,11 +547,11 @@ in_rq_min(struct usb_function *fn, const struct usb_ctrlrequest *cr)
+ 	u8 control_selector = w_value >> 8;
+ 	int value = -EOPNOTSUPP;
+ 
+-	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
 -			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
-+	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev))) ||
-+			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(agdev)))) {
++	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(audio))) ||
++			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(audio)))) {
  		unsigned int is_playback = 0;
  
 -		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID))
-+		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev)))
++		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(audio)))
  			is_playback = 1;
  
  		if (control_selector == UAC_FU_VOLUME) {
-@@ -1765,11 +1765,11 @@ out_rq_cur_complete(struct usb_ep *ep, struct usb_request *req)
+@@ -594,11 +594,11 @@ in_rq_max(struct usb_function *fn, const struct usb_ctrlrequest *cr)
+ 	u8 control_selector = w_value >> 8;
+ 	int value = -EOPNOTSUPP;
+ 
+-	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
+-			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
++	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(audio))) ||
++			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(audio)))) {
+ 		unsigned int is_playback = 0;
+ 
+-		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID))
++		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(audio)))
+ 			is_playback = 1;
+ 
+ 		if (control_selector == UAC_FU_VOLUME) {
+@@ -641,11 +641,11 @@ in_rq_res(struct usb_function *fn, const struct usb_ctrlrequest *cr)
+ 	u8 control_selector = w_value >> 8;
+ 	int value = -EOPNOTSUPP;
+ 
+-	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
+-			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
++	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(audio))) ||
++			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(audio)))) {
+ 		unsigned int is_playback = 0;
+ 
+-		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID))
++		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(audio)))
+ 			is_playback = 1;
+ 
+ 		if (control_selector == UAC_FU_VOLUME) {
+@@ -693,11 +693,11 @@ out_rq_cur_complete(struct usb_ep *ep, struct usb_request *req)
  		return;
  	}
  
 -	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
--		(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
-+	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev))) ||
-+		(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(agdev)))) {
+-			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
++	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(audio))) ||
++			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(audio)))) {
  		unsigned int is_playback = 0;
  
 -		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID))
-+		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev)))
++		if (FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(audio)))
  			is_playback = 1;
  
  		if (control_selector == UAC_FU_MUTE) {
-@@ -1819,8 +1819,8 @@ out_rq_cur(struct usb_function *fn, const struct usb_ctrlrequest *cr)
- 			req->complete = uac2_cs_control_sam_freq;
- 			return w_length;
- 		}
--	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
+@@ -742,8 +742,8 @@ out_rq_cur(struct usb_function *fn, const struct usb_ctrlrequest *cr)
+ 	u8 entity_id = (w_index >> 8) & 0xff;
+ 	u8 control_selector = w_value >> 8;
+ 
+-	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID)) ||
 -			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID))) {
-+	} else if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(agdev))) ||
-+			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(agdev)))) {
- 		memcpy(&uac2->setup_cr, cr, sizeof(*cr));
- 		req->context = agdev;
++	if ((FUIN_EN(opts) && (entity_id == USB_IN_FU_ID(audio))) ||
++			(FUOUT_EN(opts) && (entity_id == USB_OUT_FU_ID(audio)))) {
+ 		memcpy(&uac1->setup_cr, cr, sizeof(*cr));
+ 		req->context = audio;
  		req->complete = out_rq_cur_complete;
+@@ -1452,7 +1452,7 @@ static int f_audio_bind(struct usb_configuration *c, struct usb_function *f)
+ 			sizeof(audio->params.c_srates));
+ 	audio->params.c_ssize = audio_opts->c_ssize;
+ 	if (FUIN_EN(audio_opts)) {
+-		audio->params.p_fu.id = USB_IN_FU_ID;
++		audio->params.p_fu.id = in_feature_unit_desc->bUnitID;
+ 		audio->params.p_fu.mute_present = audio_opts->p_mute_present;
+ 		audio->params.p_fu.volume_present =
+ 				audio_opts->p_volume_present;
+@@ -1465,7 +1465,7 @@ static int f_audio_bind(struct usb_configuration *c, struct usb_function *f)
+ 			sizeof(audio->params.p_srates));
+ 	audio->params.p_ssize = audio_opts->p_ssize;
+ 	if (FUOUT_EN(audio_opts)) {
+-		audio->params.c_fu.id = USB_OUT_FU_ID;
++		audio->params.c_fu.id = out_feature_unit_desc->bUnitID;
+ 		audio->params.c_fu.mute_present = audio_opts->c_mute_present;
+ 		audio->params.c_fu.volume_present =
+ 				audio_opts->c_volume_present;
 -- 
 2.43.0
 
