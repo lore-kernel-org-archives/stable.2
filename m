@@ -1,59 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305693;
-	b=ovX5KaMt/1JIdDRBakO90sHZMxBPk8xXQ3VjPe8FboxGq0a6iJEMbLeo04RltVJ9YRmR
-	 jrPGOtwmEkdnx6Z9Woe2Y6nUNyrWDp26eWF3gZT2RJp6BkOjjTBhLMIFi+F65gAbE546d
-	 +NJjhxpUir1+ZZYRhXb56DyNwgd/Sz+eKEjrHfvwKWVL8vBGpMwaezTnd81q3KDUf7Mtv
-	 GBbxemljvw+gbcUNtsmSBX9bPDgZw4Ym/Fy5BElx6FgKXjaGVdJf9mteWbpAcu8zctvLw
-	 M9v6M99wm3mV2fiinOMA4txuOZM9COhW16COILSbK9pa4CKhUWeoTZtvuuJsXPJ+TOw==
+	t=1796305696;
+	b=bO9WVEM3mUaDXlZcZELeFc/ggeifroND3B/Lf5FqBskNGsBGotO7vz11SlnsMdyGNm/O
+	 tdmR3rVGdA6AFAl8cHCX0uadFYyhyJQ5zkGCcQRUROYxm0DBUw+NrCG6uvGeoaWa+ZjzM
+	 hFjgCs6UmoBAWhjTg6tT7wgI84lmn8iRyiEtQ4QRoImr45d3+eOEQPnV1KwGAJhmwcU9l
+	 cInFmuR7xxmVfpQlgqOPeZQKWDtkx/O351UzUtz3FywnJBoQlP1awcLd6CiNDTqfrPVNZ
+	 kuHpYjwOSS41KDMHTQ//+sXhYyOFJmittjseyKOQcKA7gvenz0runcL7OM5h2MMcS8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305696;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tAQ9WnWHnp+x9B4CojeAKkJyGVrcjBIuEfQylsCuzZo=;
-	b=kkj/OFTJnRdowEeHbCBTAnY6b1W4XMC5JtpxRozgozZOc0gqrZCVyizUi1ALVA0kenlm
-	 CkRQmXRhsTPc9V5zp/X5mwCVHC+PfRAKsBl7qx/KgqnlBn8Pp07/In2AWTBT+T9Uy6jYS
-	 +nGf2ycHbBzvJcZM+mlQBb0CHsThWb6Y29r+8HQrN4Q0b4YMZ1Sm6K8g4W6LUJ41vnAIX
-	 GVhOADGE242S4LBbpzp1yh7Oa48tWT2yH9dmut+JnGUPZHArnxpZ7kk7pGr1PQDJZPXU8
-	 UZIP+Szl5Ujk76jpNsYq3y0qvJAY5HDlWh8XbJEOj9sSJaOV0f/2oNXwQj/cD3rejzg==
+	bh=ggGTWE2G/QEbvwWEBMuvxBxdbUhYTFAS2zFYnP2+JR8=;
+	b=sMhUfk9c3vc9mlbhbt1T9wzj2hcfBZJPUSA+c/8M+hKHpm38+gITkdIML/X1HdAoVlcL
+	 0eLJoFZZTSMuZZ/Qiz7XqyWY7WIJb5o4Gp0KhQNZYkNS7mxEmKI6jSU6qRlx/vGF3or+n
+	 edXQ5bPbMHX57cpnSytpck1LBzHt+zlv0CDbtmuIOeYWyob5kcpG3BFvNbW7pdjf0+k89
+	 c/5RF9tF+5gbrBCUX0oRrR3StFrkge1ySMs2aR5dLEM4BUjX5/xurc1aLlxvCDLhJcxPK
+	 B6bdyY2Kb3gK+yiGs6JIVKcqzGyLV884O9Ol3WQ6BoorzZaCHEJIVT2K/bdlMb23S7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JuDMHSf/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGLoD99r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECC8606A322;
-	Thu,  3 Dec 2026 13:48:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C5A8606A32F;
+	Thu,  3 Dec 2026 13:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JuDMHSf/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CD8F1F0089B;
-	Thu,  3 Dec 2026 13:48:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGLoD99r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D957F1F00896;
+	Thu,  3 Dec 2026 13:48:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305693;
-	bh=tAQ9WnWHnp+x9B4CojeAKkJyGVrcjBIuEfQylsCuzZo=;
+	s=k20260515; t=1796305696;
+	bh=ggGTWE2G/QEbvwWEBMuvxBxdbUhYTFAS2zFYnP2+JR8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JuDMHSf/bfNUyRvequI1zOSG0UjJd0wk6zERwdsqW0DzaguvGel8e3vv3BsOADU68
-	 4Bl8Gbg2lvHkHqzUSvG6Zz0b1OFtIqnKVqiI7B1SaBgM26CWoONhhSqSdYtwQ2Kxrd
-	 tdzIK7vZK/uEUc4X6HLwGHblgiDqNP3W6WtpJldZX00I7GZxKsZZvSM4upxfJvI8X3
-	 9Z9JpLpfGA0txhDQtkh67xPxcBmfyCTXMmPp3ONY/nQEZ8oSx+uMfdffZ1LtmbwUPx
-	 uPvIcyaX+ar9cZyiO771IXEBhu8Qp3oHLFKFHw0uWTsNxUBkMffJNvTwR0uYsG+/Ha
-	 ctzi8O0oxMUyw==
+	b=fGLoD99rZVW0z9hIafXbpsy2PefuaW3mROnhCJmXXYMyGDG7D/QbNHrTOuTq5RlvM
+	 P4fSoM49mdtKkGA8NrW0XcTn9LrFEs/MhLMNBHA0gcYM7HUAWS5o8PI6/cvR6tqe17
+	 OoE5Fytr7hU6w7cafBSgAm4VLWdJnJImF3Np4uVgj1kH+Z7t6Cv/I+1yDkykXG6vYG
+	 ObHDT5QTtL7JYuDbW1K3cCCLIn8bjOxtwY0DHaahDxQb7Ax2KCNoEH/7xXZIxNbVyb
+	 xDLbeAwFBAa2QfLh3UlqnNIDFeKIMy1Ms1tvqTzlsZiqgMqMDD2n7x2VL6/AmAUYCa
+	 V94yPo2hx1Vug==
 From: Sasha Levin <sashal@kernel.org>
-To: "stable@vger.kernel.org" <stable@vger.kernel.org>
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	"hch@lst.de" <hch@lst.de>,
-	"axboe@kernel.dk" <axboe@kernel.dk>,
-	"joseph.qi@linux.alibaba.com" <joseph.qi@linux.alibaba.com>,
-	"heming.zhao@suse.com" <heming.zhao@suse.com>,
-	"ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>,
-	Nico Schmidt <nico.schmidt@pegaprox.com>
-Subject: Re: Request: 38273e7b153d ("direct-io: remove IOCB_NOWAIT support") for 6.1, 6.6, 6.12 and 6.18
-Date: Thu,  3 Dec 2026 08:47:44 -0500
-Message-ID: <2026-12-03-1-daily-reply-0016@kernel.org>
+	Andy Yan <andy.yan@rock-chips.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	Sandy Huang <hjc@rock-chips.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 6.18] Revert "drm/rockchip: dw_hdmi_qp: remove now-redundant call to drm_connector_attach_encoder()"
+Date: Thu,  3 Dec 2026 08:47:45 -0500
+Message-ID: <2026-12-03-1-daily-reply-0017@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <a6_KAB8dr0nt5Rr12p7PC4oQGAoMGRbPSMJtzv8LX1g0lNo9wUL4uPv_6TIcs6K3-Rwu494KFDwYk9kSlrd0eNrSmnrfr83BPAsX4hUBoww=@pegaprox.com>
-References: <a6_KAB8dr0nt5Rr12p7PC4oQGAoMGRbPSMJtzv8LX1g0lNo9wUL4uPv_6TIcs6K3-Rwu494KFDwYk9kSlrd0eNrSmnrfr83BPAsX4hUBoww=@pegaprox.com>
+In-Reply-To: <DNAJJ36A1DGA.1NG018837Z919@bootlin.com>
+References: <DNAJJ36A1DGA.1NG018837Z919@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,10 +75,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> please consider 38273e7b153d ("direct-io: remove IOCB_NOWAIT support")
-> for the 6.1, 6.6, 6.12 and 6.18 trees.
+> So an alternative option would be instead taking patch 1, aka commit
+> dcad6dd16e87 ("drm/display: bridge-connector: attach the encoder to the
+> created connector"), so that any of patches 2-41 won't regress, if applied
+> to sable branches.
 
-Queued for 6.18, 6.12, 6.6 and 6.1, thanks.
+Queued patch 1 for 6.18 as well, and kept the revert, thanks.
 
 -- 
 Thanks,
