@@ -1,47 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280134;
-	b=w31l7Y93Mt6DWNvon58Rz5mdVCABEiO5qmkAzM3y6Wah80y3jfikDbtSJLz4iV2/H1Je
-	 uBDSLkslv2t43eqbi0qs3GjqDZy7Y6yypnPvhfKPr4bqy2I3PgL12AuYWA7A5kqLKcvnb
-	 qCc+FXsGmcgWNpONf9YP/Ua1nJAe7MiK8J/LfRQIEoTTEP/I2KTXX3rxhmMdRaE0sXrK0
-	 RpgogeFE6+toSlnXR0qiQBCeu1mtq6awqrXGXD0zNreqYJygz+hUUOs6Sdtx5CIN0XVMy
-	 dvbbpjp5pavkAlyz1JDBWJwRWkEoQZhSD5p4MnqKLoLDGnned1/Vh6JnmDj/SpfGwYw==
+	t=1796280279;
+	b=HOjLFlcUQsKz8t9u9p8dfVFKLkkXqsyhET/AwoT9aU905bQ1mY8TuudLRo7N89coYjof
+	 AFXvcHkwqRbro+HyffNLT7YrmM121qfImVZI3iTGa4zKGaEv0vvcI1mesMCri0t1bucKQ
+	 YWVTJSs7wLmZnq1uWoj5s55Zzaf7FSiSp0qo2ji414EOxZWALYLDWYHQBkbQ/n60hzutW
+	 hMIR7Q357sj/t58tcaFEP2W6qjKINHLMhoXvsTrzlR98JigN9kBUedBOEm3ah2FvgvViS
+	 qTNYzIHy2ZSIwytwTH2/mYwPzCkdoSBx0ifDhP3rqz7+SKmQfLHcnjmOBS0uRaqJp0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280134;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=7oEZtfxbnd69cFdmn4aHfpxqdJttsPACfch5UNYvdbQ=;
-	b=3MyeoOd4bVcaqWErHdjAlkUf3wqBu8SyotSOc7izIKsTguj6cFee4kWzdOeSRYtuqzi2
-	 9nKTrJfn5Z/WaLlhmi0rj9Jf7PjW6uZ7WU+LVYl23nLuqP8qEcty2m/6lCgxwS8Lv8CMt
-	 RV23JOisbOuGKY61NIcU2xOr82y3/3DCEA0gypGH3UUT7KS22biYduT+QFkV2c72MzJp3
-	 C7gIm+TZa0ZzRCDqAxhzLTlgNj/xc/uer+pUsrbetD3V3ebviSNjhB1lg+Wiuzhw841cj
-	 uIbW61UFOdQlAZpl9dzkPzfTO5Yq0eqJaDSvSSuF1QtyhAl1QdVoPs6pA/6co4IsPeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280279;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DYqT1QPmFJEYloZjH761/2z/3T2tcDeZMm5/5cjZy4A=;
+	b=0XohyYg73BVBL4by0V06oHV88+mCs6W9ku3kilbLdh6b5Ssxyy9VQs+QwN+UTCw3JW75
+	 9/s+fCWZklWdONDVRUwT3jork681HHW1PHq4JeHpb11XdBlt0Gqg8mBWOm09j6Y3llh1v
+	 wEBfuKD1Og//ezkMi7FmSF+GRl39QeHFDLu8fgfBViIusdXcsRxd4fEN32cu6z/OlIc7h
+	 5YzSnywRnEabb47C5aIcMgJZVwbhh4kjKFlQXsbhWN1i03bdndd78ahno4MhuAKXIJqqL
+	 nZi1Jmaonr+suBIRPTSWk9PAU6qjs+pgjUC1LsU6F+2KfpZZyR/YuWU4HjV9v+8yjXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Gqf5yJ/x";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/yOa6rL";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02C0F606A322;
-	Thu,  3 Dec 2026 06:42:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC946606A322;
+	Thu,  3 Dec 2026 06:44:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gqf5yJ/x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC1E1F00893;
-	Thu,  3 Dec 2026 06:42:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/yOa6rL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4041F000C1;
+	Thu,  3 Dec 2026 06:44:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796280133;
-	bh=7oEZtfxbnd69cFdmn4aHfpxqdJttsPACfch5UNYvdbQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Gqf5yJ/xSAMeOJre6eRigPxA6R9uNBs1tWM/LnRfxrh1OUibyeyKOnqYE3Lg7YcQk
-	 MhRu9XxpMYfv4K4aJ2eechFJhbD0RxIiVG/ZYBjPpqpOsXONA0j2ZrCH5g/uNcnkkt
-	 sNWOY9dCdgx1S86GBXpRxEgHCE+bod4qettV7MjMTyKwmi3tsFxXEYjKxFumvbVA2k
-	 1ntt6RMK2yW8AFhgUMH94CPO6IMqvfRQnnbk7ZplSnYmaaZu5DT45ESBMfrwsUEban
-	 82avdwOTtni8otYmV9YEBLLn3lYzLqoPujlPcR8sM0zCDh1YOjuhnbV4NJdK5jNsGB
-	 SLN4iZJAOB8Sw==
-Message-ID: <a3495d62-7bee-4e8a-8b7c-dc1e4f46538c@kernel.org>
-Date: Thu, 3 Dec 2026 15:42:09 +0900
+	s=k20260515; t=1796280279;
+	bh=DYqT1QPmFJEYloZjH761/2z/3T2tcDeZMm5/5cjZy4A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=K/yOa6rLWyaZaFmC6N0lKnTi0Lo4vIjhVnMwiBTe4LkaTp5XpsBItgQuQj32Utuk4
+	 /nzFknYNg+JFQmfG47XRv22Z4P3p+JHoBCf1tmBVYgRylz6hg8NcR3dYyt6O6Ujtzf
+	 0Y1ahBBKkgoLTMestjh4vi3ZfnXy8sYDCG43Xdwq1SbS7GrVANn/BRtLzMJgZTOFBT
+	 H7evriVNTp2qYvHB+DLwXEejIg9uA7djTOcfUhDoi4DGJdp4bfaqCBIYJJnti8Q/9b
+	 sibgrWgKQ/aChDfzGTETrsk4ak5cwK+2vIQl6w/EqYwmaXmEJlVvqvdD+RYxuVQHM5
+	 E39WQWSLlQ3lQ==
+Date: Wed, 2 Dec 2026 22:44:37 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Nicolai Stange <nicstange@gmail.com>, Mimi Zohar <zohar@us.ibm.com>,
+	Karthik Bhargavan <karthik@pereq.eu>,
+	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	linux-crypto@vger.kernel.org, linux-integrity@vger.kernel.org,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
+Message-ID: <20261203064437.GA69004@sol>
+References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
+ <20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
+ <axEJzXaPNmEYtgSG@stanley.mountain>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,64 +65,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] dm zoned: handle labels that are not NUL-terminated
-To: Yingjie Wang <x-professor@outlook.com>, Alasdair Kergon <agk@redhat.com>,
- Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Hannes Reinecke <hare@suse.de>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261201105558.117053-1-x-professor@outlook.com>
- <20261201105625.117301-1-x-professor@outlook.com>
- <3f39a119-bbb2-40ed-8107-a20f8ea87fd9@kernel.org>
- <20261201121502.229596-1-x-professor@outlook.com>
- <bd0bb336-a8f8-42dc-863e-1432e1107572@kernel.org>
- <20261202163137.843291-1-x-professor@outlook.com>
-From: Damien Le Moal <dlemoal@kernel.org>
-Content-Language: en-US
-Organization: Western Digital Research
-In-Reply-To: <20261202163137.843291-1-x-professor@outlook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axEJzXaPNmEYtgSG@stanley.mountain>
 
-On 2026/12/03 1:31, Yingjie Wang wrote:
-> Hi Damien,
-> 
-> On 12/2/26 14:53, Damien Le Moal wrote:
->> No, I think the extra byte is still needed to be able to honor a device name up
->> to BDEVNAME_SIZE with a NUL terminating character. That needs to stay.
-> 
-> OK, but then I'm not sure the check is still wanted.  With the extra
-> byte, a label that uses all 32 bytes is NUL-terminated in zmd->label,
-> so it can be supported.  If labels without a NUL in the 32 bytes on
-> disk are rejected, a label has at most 31 characters, and the extra
-> byte is never used.
+[ +Cc linux-crypto@vger.kernel.org and linux-integrity@vger.kernel.org ]
 
-Yeah, good point. With the extra byte added, the last byte is always NUL and so
-the check can go away. That is better than the alternative as we can honor the
-max name size of BDEVNAME_SIZE, that is, 32 characters.
+On Thu, Dec 03, 2026 at 09:18:53AM +0300, Dan Carpenter wrote:
+> On Wed, Dec 02, 2026 at 12:57:16PM -0800, Andrew Morton wrote:
+> > On Wed, 02 Dec 2026 15:20:27 +0300 Dan Carpenter <dan@pereq.eu> wrote:
+> > 
+> > > Pereq is doing formal verification work.  These are some bugs we found.
+> > > 
+> > > * Dereferencing an error pointer on the error path
+> > > * Not implementing the RFC correctly
+> > > * Allowing garbage bytes after a signature
+> > > 
+> > > Fixing the last two bugs is just about correctness and they don't
+> > > actually affect real life.
+> > > 
+> > >  lib/digsig.c | 11 +++++++++++
+> > 
+> > Thanks.
+> > 
+> > hp2:/usr/src/mm> scripts/get_maintainer.pl -f lib/digsig.c 
+> > Andrew Morton <akpm@linux-foundation.org> (maintainer:LIBRARY CODE)
+> > linux-kernel@vger.kernel.org (open list:LIBRARY CODE)
+> > LIBRARY CODE status: Supported
+> > hp2:/usr/src/mm> 
+> > 
+> > Someone please change this!!
+> 
+> Someone needs to summon Greg.  Say his name three times.  :P
+> 
+> Realistically, it's probably going to fall to Mimi or maybe we could put
+> it under crypto?
+> 
+> regards,
+> dan carpenter
 
-> 
-> So which do you prefer?
-> 
-> 1) Accept such labels: keep the extra byte, and print at most 32
->    characters of the label read from disk, as in v1.  Volumes created
->    by dmzadm 2.0.0 to 2.1.3 with long device names can still be loaded.
-> 
-> 2) Reject them: add the check.  These volumes then have to be
->    relabeled with dmzadm 2.2.0 or later.  The extra byte doesn't hurt,
->    but it isn't needed.
-> 
-> I'm fine with either, and will do v2 accordingly.
-> 
-> 1/3 and 2/3 don't depend on this patch, in case they can go in first.
-> 
-> Thanks,
-> Yingjie
+lib/crypto/ is for standalone cryptographic algorithm implementations.
 
+lib/digsig.c is a high-level keyring consumer (using the keyrings
+subsystem, which lib/crypto/ has no dependency on) that implements
+support for the IMA/EVM-specific obsolete v1 IMA/EVM signature format,
+hardcodes SHA-1 hashing, and uses a bespoke implementation of RSA PKCS#1
+v1.5 on top of the MPI library.  Only that last part is a cryptographic
+algorithm implementation (of an obsolete algorithm, of course).
 
--- 
-Damien Le Moal
-Western Digital Research
+I think it should be moved to be alongside its only caller in
+security/integrity/ and renamed to digsig_v1.c.  That would make it be
+owned by "INTEGRITY MEASUREMENT ARCHITECTURE" in MAINTAINERS.  Likewise,
+include/linux/digsig.h should be a local header in security/integrity/.
+Documentation/security/digsig.rst should just be deleted, I think.
+
+Mimi, Roberto, Dmitry: does that sound good to you?
+
+Note: at some point I'd like to fix the kernel's RSA code, in which case
+digsig_v1.c would have something better to call than the MPI library.
+But security/integrity/ is still the right place for this file.
+
+- Eric
