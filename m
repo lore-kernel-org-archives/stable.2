@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286381;
-	b=uyPMqR+27eI8czYtEE6ACLE3VJ+Wnqs35SE67975LbTHetO7QI4s/1GUBu7yP4Z09jUX
-	 81B86QZr6HkR/71wGkvFy5QOfx5/REHgmnxudvudSocdqYS1pj+yYq5e3yISdf73rbJ+b
-	 UTJ0+CLycx6IUnyGhouzfXJnBIs5Chwudr4+iaYirfiX5WVSf3S6pUDACCBdKGOD5SvJi
-	 Y0wy6pgzoSTlUM5ajMUqktmCQCh3NPpaLKWE/yu3QW7jxptQUKKlauHpC8oCXNB1C1Nk5
-	 1pR5+brTIK/3XhzVg8YGkuJMLvGpOQ90pFIDIVYHV2Lrhz+BKFColNRN0wPRyyL5vOA==
+	t=1796286382;
+	b=ns22sE478zq0NrHltsIl+l/fQtPwvcMk7UovTkkiY9M70RWli8tJf9b6/4kGhIvKPDfU
+	 KJaF72qEFj0DRQasuRhDBnOyxniW8vq1r4nRUC46aBjifYXTmRU8JhMKFcpLDqGtRVvJJ
+	 p125xlVe9TsUhFEUIS5NudnftJQAKEauaWlfH+h2blI5Ie4fsC3GKhldvnHTj5XHL/Ng0
+	 E94yNXlRPbmddMVZfpz7dOV66AkPpwZlrdmj+H0r7pYq5gh81BhHMEJGp0k39p+pKhZZm
+	 0iDuxHICMkVuVS/39oSbS24lgm9tMFXxIK73TcvI5Fse5+a+Tza23iBYj+8BOSmDotg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286382;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=jOgIiSMPKgLnFFX+SBIKQLR067D/OXtYRfGGww5gYR4=;
-	b=JUu3pYTP2/ekvUrkC6VJR+vFn1uXPsWXXyWqlxLaUWmR7/0h5uBdOH+rflQithmMNl8V
-	 QnhIovi0cOB3Rnmy4FUSF/EwpgwqRlc2O9tEaNjFKOko5vjPQT9bVsMG+3FQ44b6NVdv9
-	 HZTVrP0QO2oHFNdGm+xpfL/Ss7yqx5f42RTmgN1jUqtoerdBJfXDNsxZZJqQVRqdKqD4/
-	 /R86tUzOuvyavXvo6AA5SR6dqg4JsEUxyQ2VWwmlcVtLM28mMxaSoCW32vIpXZcy68TXb
-	 feBG6vuDs93fhZjpXOu9hGqeYTTUIURky82c9qi8Qr2vSpNV9gHGGEMhBJH77/UK6Jg==
+	bh=wwNF2iYLxQ2FLIO4S2zJyq3O3TFebWgE+CBT/V5K/fI=;
+	b=CLV+zwRP5XiuEsRwgwnuwr2za4/HlJT0uzdzObETayzFQLwPgaZtWebPAHM5SE6nhzI0
+	 nexv/hwzY8zGRdAn7fraSZFy/WxS5CbifiXi7/i6D8ouUWNVLzWb3T1fevhK4nxzLZQKh
+	 EuleHLuJ3mBsQgaA3tFWzrbs94boVGv5N9lYpPARbLn6nmVaAZB1KFr6g3XZygIFUnJTg
+	 0pldehJMdgC8zfZ/BJFWL3Y2ApILiXzVop50K/FkUlJkmDaq8uVMa0bzkTuKydQovRrSh
+	 DLMYmDTSTElAnoq1QGbEZI6hVmBQD2czyPM2gKeBRJK+YzgQtiNF4JkSgkpQS554Scw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOD1urdy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llQSDPor;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C99F606A33A;
-	Thu,  3 Dec 2026 08:26:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD323606A322;
+	Thu,  3 Dec 2026 08:26:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XOD1urdy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A39C1F00896;
-	Thu,  3 Dec 2026 08:26:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llQSDPor
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DE5F1F00896;
+	Thu,  3 Dec 2026 08:26:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286380;
-	bh=jOgIiSMPKgLnFFX+SBIKQLR067D/OXtYRfGGww5gYR4=;
+	s=k20260515; t=1796286382;
+	bh=wwNF2iYLxQ2FLIO4S2zJyq3O3TFebWgE+CBT/V5K/fI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XOD1urdyEpY6E7AZbZ37LXr1UmNrttPXuTjGj8d7/QEgtfA1l/SoFMGmC11QPBYKo
-	 sXcZ4FsZFvxj9nM9+aH6hkZX8rvQq9vKEFSC31Wc2WFAmYmyRbk6t7UyERnhi2Eewh
-	 HO6P0wPtZOOT0BBuS6meMYkLAworZz42a6j6eUu358N+0HPtuM5piuYmFB5bgA06SM
-	 fxrBoUj4MenSAeDjsV5Uoyn/OYsS2W0xg/HjeTQ0Ck6BTNV1RWp0WYPmwShjjnThhR
-	 H7H7kqGUwSSRN4tFvni54huzbUdSphLO3V8r3e1DBf2UpwFq4jCVw0SUUwNscfRO1M
-	 LVH7Nl9tgpvvQ==
+	b=llQSDPorcRMH5eqpm/c8+niFIDRuLbSZm7D/wuZKfEtKVFx5Fl2QO7IdhwJZxKuyx
+	 n0aKFsJflZFV676yJCSoX0Y6Yz9wSzVQSBenOfNXgrXwC+doEIHuIKdrnBLRQjpcgF
+	 w2A4fU/zAFJdg2FSnLkIFcdxDMPN9nrYLa6BoIU9cp/e8o0Y4VB0WeZmTq98QlD54J
+	 yhdLEqGQoB5T1Ee5vDJ2bD2LukeI4Da8KcgdOE3IvUdgPy0mE9HekGuiq9H286zxbx
+	 Pw42t3567L2s3P3jH6IeEpdbJQ41c1Yqz61/DRFeMFmuZ09zVMR1QzigUGh89KEW2i
+	 tYc0iEkpkdT7Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Carlo Caione <carlo@endlessm.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 01/10] nvmem: meson-efuse: Reject negative or zero SMC size in meson_efuse_probe()
-Date: Thu,  3 Dec 2026 08:26:02 +0000
-Message-ID: <cad4c44a40b888575f1978d2245d40af6b9d8121.1796286324.git.lee@kernel.org>
+Subject: [PATCH 02/10] nvmem: core: Prevent integer underflow in nvmem_cell_attr_read()
+Date: Thu,  3 Dec 2026 08:26:03 +0000
+Message-ID: <d52d92bf8280bd77ac04612af783a954be98e8a5.1796286324.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796286324.git.lee@kernel.org>
 References: <cover.1796286324.git.lee@kernel.org>
@@ -70,58 +66,48 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meson_sm_call() writes the signed Secure Monitor return value into its
-s32 output pointer and returns 0 whenever the command ID is valid.
-meson_efuse_probe() passes an unsigned int pointer to meson_sm_call()
-and only checks for a negative return value from meson_sm_call() itself.
-If firmware returns a negative SMC error code (such as
-SMCCC_RET_NOT_SUPPORTED), size wraps to a large unsigned value and is
-assigned to econfig->size.
+sysfs_kf_bin_read() skips its pos >= size check when the binary
+attribute has i_size == 0.  For a zero-length NVMEM cell, a userspace
+read with a non-zero offset therefore reaches nvmem_cell_attr_read(),
+where cell_sz - pos underflows as unsigned int, causing memcpy() to
+dereference ZERO_SIZE_PTR + pos.
 
-Change size to s32 and reject negative or zero values from
-SM_EFUSE_USER_MAX with -EINVAL.
+Check whether pos is negative or at least cell_sz before computing
+read_len and copying into buf, returning 0 bytes when out of range.
 
-Fixes: ad855eae6caf ("nvmem: amlogic: Add Amlogic Meson EFUSE driver")
-Closes: https://sashiko.dev/#/bug/linux-0667e60b-53c5-4a5a-b9b4-bb6f8d7eb500
+Fixes: 0331c611949f ("nvmem: core: Expose cells through sysfs")
+Closes: https://sashiko.dev/#/bug/linux-d9f2bf28-bfff-430b-88b3-f5d6e0263229
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-Cc: Carlo Caione <carlo@endlessm.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Kevin Hilman <khilman@baylibre.com>
-Cc: linux-amlogic@lists.infradead.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>
 Cc: Srinivas Kandagatla <srini@kernel.org>
 
- drivers/nvmem/meson-efuse.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/nvmem/core.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvmem/meson-efuse.c b/drivers/nvmem/meson-efuse.c
-index d7f9ac99a212..e8f384098be5 100644
---- a/drivers/nvmem/meson-efuse.c
-+++ b/drivers/nvmem/meson-efuse.c
-@@ -51,7 +51,7 @@ static int meson_efuse_probe(struct platform_device *pdev)
- 	struct nvmem_device *nvmem;
- 	struct nvmem_config *econfig;
- 	struct clk *clk;
--	unsigned int size;
-+	s32 size;
- 	struct device_node *sm_np __free(device_node) =
- 			of_parse_phandle(pdev->dev.of_node, "secure-monitor", 0);
- 
-@@ -68,7 +68,8 @@ static int meson_efuse_probe(struct platform_device *pdev)
- 	if (IS_ERR(clk))
- 		return dev_err_probe(dev, PTR_ERR(clk), "failed to get efuse gate");
- 
--	if (meson_sm_call(fw, SM_EFUSE_USER_MAX, &size, 0, 0, 0, 0, 0) < 0) {
-+	if (meson_sm_call(fw, SM_EFUSE_USER_MAX, &size, 0, 0, 0, 0, 0) < 0 ||
-+	    size <= 0) {
- 		dev_err(dev, "failed to get max user");
- 		return -EINVAL;
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index cf263633a4a2..83ed6d4e3c5f 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -384,8 +384,12 @@ static ssize_t nvmem_cell_attr_read(struct file *filp, struct kobject *kobj,
+ 		goto destroy_cell;
  	}
+ 
+-	read_len = min_t(unsigned int, cell_sz - pos, count);
+-	memcpy(buf, content + pos, read_len);
++	if (pos < 0 || pos >= cell_sz) {
++		read_len = 0;
++	} else {
++		read_len = min_t(size_t, cell_sz - pos, count);
++		memcpy(buf, content + pos, read_len);
++	}
+ 	kfree(content);
+ 
+ destroy_cell:
 -- 
 2.56.1.911.g883d8bcb20-goog
 
