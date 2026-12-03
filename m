@@ -1,64 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308694;
-	b=FAXxwh7VuO9Vv8hPnZZpsmUlNp8ViFWHsMoWvw+memjbVM53bcemdIHDVyux9AaG/cQb
-	 OrOLdEq7YIXnW001UBV0VNKUWuHyaoXeK9eSj412jM15Q/DlGX5MpL3nscxCN2CdijyXl
-	 F/5LLQwYCfArU2GQZ1Uv+xQmRPvuNVUdwfraAEHPgJ2hYtATNhO0nHpeshQI6ODSaprfW
-	 gbKMMUEk3gQRq3IgKGfJi8ySrkNi3I47yn+C/Y3T2ELAU9igtebJAAeLv7E3pqF2yF94k
-	 Ll9Pv8boUC7fP/LSpxfpAnryviGQTu4+Jz/m2khQrO+Z8l8VXGZLlKZ9HH6N0vuMG0w==
+	t=1796308697;
+	b=RlGcy69TnzQKXionEJ0DE37c+6ed+VvCv0vOU+2mFc4bwf3NBTC6JdzBNyYgmG8T0Hzg
+	 HVDYmyFauUgHs7AJjljmadk/IT2BN0vaCsOq8jpsy0eiPGiMgjDu+RHIJUdxb3tT3M8wu
+	 Bca1I70YZCBcJ3agV9GyG6JeYq2pRctgvkkt4OtHp9m9KY5Fa3zEbm62fXjPvG54GCsx1
+	 k+xMJIXm9SgaWyvTK4hTZkUyyYc1+uyFdRQ9IfYA4IyyzjkUvzI2ttX9ExK5WAl5MC9I/
+	 j2TM1+njNG+9ZfN1VbXYBgtAJtXQSLy7vOowrtGzvz/MdNnksR0C8SpLWt7TsqGHY4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308694;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308697;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=9GFqhxXtKvFY0spupMM7VSFaBKG2LkZ/yFd5HRG+K4k=;
-	b=Ck6+75RDQxf8T+vVv4Oq9d2EAcTAx00ed0ArGsybOp4hQYAsWs+sd0NQdS+EITcyhDbL
-	 cFv2LUG6HlXMVYaoIf102A9s0riPrDNz75v7XJIiPInGhVhUS+xOtCGJC+qWPFzVOFCJL
-	 w+p0DC2OHp+kjmo0+Nw49sZwyo8Tbl8MevWFTS7FB7rRZYR45byxlwhEJejrM/f28z3BO
-	 RVbv3vRBTJz4p8NgbZUIf2TifgQAVI1pyTp9keSLQOFtEgC0zp5FBzL1ihwNDeGJuEiWx
-	 h+/O76C6ijhW6xY+3AYHscopJcKDuD4HKy1QkEYw+h7AMiv69L8U8hAhTJxLyL08Drg==
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=BhgVFh0LP/2NLhUJ+ORZcZc0HgFgeN//wgvrumjzfv4=;
+	b=cZEudDGA0eaUMKXaMeSGZB2dJNqjgMCtfppdBOhdaYdUJSKz6f3EbHcR1o8uwIGl/1+/
+	 1wfPA8RSi4rMcAUP7x+vQMXMQ6/gJqrs4olfyAfskHB3Vgc//nU+OPnbVQdXga42TN/Cx
+	 IJdES0iWjrz9EfGJpj56hhMna7eakal10SbSDe1oWJl7xf9o9hwRBwd8yVzKub9ZDaoP6
+	 pg041PO11MpK1OHknWv81lX/xig+Vm46dwnyd8mgRDxOiTRMKGRuTnee4lbWirucCo15T
+	 gD0qK2J4lrOjMVR/Ay5xhR/qZ59Ar8CQxy0wubejvrdHrOggRl7dGDeHFqGVFFdYsuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=V2TpAe7D;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FD2F606A322;
-	Thu,  3 Dec 2026 14:38:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FD2F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=rl0Ct0b+;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 77F2F606A332;
+	Thu,  3 Dec 2026 14:38:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77F2F606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=V2TpAe7D
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	Cc:To:From:From:Reply-To; bh=9GFqhxXtKvFY0spupMM7VSFaBKG2LkZ/yFd5HRG+K4k=;
-	t=1796308693; x=2111668693; b=V2TpAe7DlC7bsXk2HqJl1LfnWj/s+gt7SvP3a6KmFTVuqos
-	rgo+ctkntnhJj5qDTK/7HZYoJ4z1s4EVLzJuoWGKgFxoAmWZ8/wTth0fT80kSZezFEvG6mKDsDnmC
-	9ZUVqYCIx6pTECgnF4rnfm7c6CcfCugde16IvwBqHwuBFBu2OoQv5IK8aIBmdQTebePCMXdwtuVdZ
-	DdfhyeTNvW5YNyw4rhhNfolw5p4fHtI3hk/47/Gok6dT25LzyLWBEiVcHT3A2OlvFHuHs0PIDOuHu
-	bwsiReAIVNRMYLSMHsntydQa6WWrKEJL3VGGcqHnOUy7nVpU7a0NSxxx4dgISJLg==;
-Received: from [81.79.79.1] (helo=localhost)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <tvrtko.ursulin@igalia.com>)
-	id 1xZ7wn-00000001gYs-2zBr;
-	Thu, 03 Dec 2026 15:38:09 +0100
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-To: dri-devel@lists.freedesktop.org
-Cc: kernel-dev@igalia.com,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	freedreno@lists.freedesktop.org,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/msm: Check drm_sched_entity_init() return value
-Date: Thu,  3 Dec 2026 14:38:07 +0000
-Message-ID: <20261203143807.7404-1-tvrtko.ursulin@igalia.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=rl0Ct0b+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=BhgVFh0LP/2NLhUJ+ORZc
+	Zc0HgFgeN//wgvrumjzfv4=; b=rl0Ct0b+XKvgZ9iGBlRqCQ/uB9Uv9V8q3JJqk
+	8nzc+DCCgBewhCw56TVBAlLNriIDfHbZ0WSrhVamDZ9QJ2H30464OFalHsTcf5r2
+	iVXmwaKHFOPkzXVHC/7PFefw52Pue35+vC6+cuoDcm6lW8ADGWdjGlDpnqCoYCIE
+	Jsmz34=
+Received: from [127.0.1.1] (unknown [114.214.181.162])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAnlCi3fhFrcIMjAQ--.684S2;
+	Thu, 03 Dec 2026 22:37:43 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3 4/4] drm/panel: novatek-nt36536: reject enable when
+ prepare failed
+Date: Thu, 03 Dec 2026 22:37:43 +0800
+Message-ID: <179630866361.3175134.11453698336357849006@mail.ustc.edu.cn>
+In-Reply-To: <9dd703d1-af65-444f-adc1-e07fc281a5d7@linaro.org>
+References: <20261202090911.3987891-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261202090911.3987891-5-xiaqinghuan@mail.ustc.edu.cn>    
+ <9dd703d1-af65-444f-adc1-e07fc281a5d7@linaro.org>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,46 +68,38 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgAnlCi3fhFrcIMjAQ--.684S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7Gr17XFyxWr1UJrW7trW8WFg_yoWxZrbE9a
+	y0qw17W3ZFqFsrZ3ZrCw4jvr4UCr18Aa4qy340vr1Syr13GrZrWr4kWa1Fka4xGa90k3s8
+	J3Z8Aw4jg3sF9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbs8YjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
+	1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8Jw
+	C20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAF
+	wI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjx
+	v20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2
+	jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43
+	ZEXa7IU84v3UUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AAUss
 
-Check drm_sched_entity_init() return value since ever since commit
-fd177135f0e6 ("drm/sched: Account entity GPU time")
-drm_sched_entity_init() can fail with -ENOMEM regardless of the sanity of
-the input parameters.
+Hi Neil,
+You are right, and I am withdrawing 4/4. Patches 1/4 to 3/4 are unchanged
+and can be picked up as they are.
 
-Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Fixes: fd177135f0e6 ("drm/sched: Account entity GPU time")
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: freedreno@lists.freedesktop.org
-Cc: <stable@vger.kernel.org> # v7.2+
+For the core side: drm_panel_prepare() is void and returns early when
+funcs->prepare() fails, and drm_panel_enable() then calls funcs->enable()
+regardless, with panel->prepared still false. The fix is to keep the
+failed state in the core and not enable the panel afterwards.
+
+I will write that as a separate change against drm-misc-next, after going
+through the in-tree callers of drm_panel_enable(), and post it on its own
+so this series is not held up by it.
+Regards, Qianhui
 ---
-Compile tested only.
----
- drivers/gpu/drm/msm/msm_submitqueue.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/msm/msm_submitqueue.c b/drivers/gpu/drm/msm/msm_submitqueue.c
-index 8d550d281704..16852cf0c081 100644
---- a/drivers/gpu/drm/msm/msm_submitqueue.c
-+++ b/drivers/gpu/drm/msm/msm_submitqueue.c
-@@ -227,8 +227,13 @@ int msm_submitqueue_create(struct drm_device *drm, struct msm_context *ctx,
- 
- 		queue->entity = &queue->_vm_bind_entity[0];
- 
--		drm_sched_entity_init(queue->entity, DRM_SCHED_PRIORITY_KERNEL,
--				      &sched, 1, NULL);
-+		ret = drm_sched_entity_init(queue->entity,
-+					    DRM_SCHED_PRIORITY_KERNEL,
-+					    &sched, 1, NULL);
-+		if (ret) {
-+			kfree(queue);
-+			return ret;
-+		}
- 	} else {
- 		queue->ring_nr = ring_nr;
- 
--- 
-2.56.0
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
 
