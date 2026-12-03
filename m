@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796329446;
-	b=2fbiXgDL+Zkbwr94H5kpJFemJW8NcnETaayK1Kux5tkzxYVuo/fuHq7k1mfMscbmJ8EI
-	 KfvsqNTOrg9+GUAM50cW4NB6hUnlTThv2SbAPpRQWMpp+jHqCbwPhKBwF4BJ19sqwMLUZ
-	 5y+NL0ppqz2zfVYBnC1NS+1OFC/FJvp+vLy9R5Ml7OWVIeoOQTf0NmzQOZFlU3Q1W5P5P
-	 u8O5FLlXyWuLiXIGiH0pJ5oAB/lVeQDWYYAjzXNG6SGo8dEgMe34oQdRLaRpQzsakj7h5
-	 PMPiKDNN6Zp5VqDODzq1cBN2hA0aQOy/AzUUfIUiKBZTZKQUCebD4KzSwmrpEq0GnyA==
+	b=pgMNYCU9Na2fZ/+cM+22IKt7/Tz0B64Odgh+Q2xWbkCRcnxGgArsfvqcn+s+eOeMk1Zx
+	 2JHY9Xi8XzbOIloW0waGc8ljlHu5W7VQDNLCS3kX8Q/Ad05ANmkBtIoVFekqSTvEc/TfA
+	 g0ytjX2g+yjduzbOnkgLqDNNIs4eC3eiOSOJH76rUomTMdp1pfVWAAZePPw47ZEB7mOU4
+	 ull3aGsx2ctyhPykDvZu8FyAkjBSRfCIPPbI9WDU2vuS53cGEuYwIUKoi0p/uDvgmlpAX
+	 qiDphKHJ9pD+vGzdEsSKpDAeLlzwRicnqJdT5hwe0BpJgsCpb91NpEe75YZYWtHJeAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796329446;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,52 +13,52 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=p1+W6+YLBiRv0Zj9i5r1qQEAo739JH/cV54Solw4l/o=;
-	b=QSoWQBBjmP4Yih1aFn9GDaYEWnJ+HMCWgAm9ZLTm2ymNTYl6EWpVWCdjPUhJvydfZSNY
-	 uGjUSOQaw8oAzH3Y4GIzPkqCEtTU5lAz01pu23FP3bs//IFsoP+TraxmOJlVLKRu26vRh
-	 vhpCh4zL6OFWL7XmYngOw118CwfoEXjKGgp2A+/2TGBjl5033XmPvkOxMtb9jPKG3KLue
-	 xZ8nhCvMtTtGQCVWu0sne4eRZdRT8WUGnxSAZr6Qil4vQxbryIih7zhecH8sfE/2mApwT
-	 dm6IEHuCmftTXYeZLuV9WSD7DjnnZxMnnqgvDLZX+RGNJEXd304gHDfzoEHQPLwI+9Q==
+	bh=dpJw01qFPpmImQXy1d5BTb9pf2gFSqKfWhq5SXztvU8=;
+	b=CeKoOSW6F7mt6/ox/qEO+FobAzb52W6gvSo6VjEDFOCKH6EavRJy3zvoSN4lzKxA4DdB
+	 XeuWzstbwin9HR6wgUoiI3Ys+su+hVU9yYI/uJkTSayIlnHncMDr9WH2+90ybIqeMi53C
+	 l6jFMDwHTWOF4GRwO4mlPJ1qwTltY+dHxQ7kzf87m0OmwQ2A8Yzhn2S9K63Ir7l/ODvtl
+	 gDWBHBwrhDiu/e3WDE7+g3W2sQHRQf5HOZ9kcdN8sk73zIjN8vPn2jiXrlxc08s7G2+5k
+	 Jb09uDZi1u9f2FEnnjGug5Hfpi4kLi9wXr8Q19Soz1Sq45EMq11OHNlpz3LBaUjqFGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KYWB1F6W;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MKuKVGVC;
 	arc=none smtp.remote-ip=198.175.65.20
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC7E60A6F54
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD3C60A6F63
 	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 20:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BC7E60A6F54
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BD3C60A6F63
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KYWB1F6W
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MKuKVGVC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796329447; x=1827865447;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=p1+W6+YLBiRv0Zj9i5r1qQEAo739JH/cV54Solw4l/o=;
-  b=KYWB1F6WrrpHseR5Jr5xeOppJegV4aZp/YECo6ebAqAaBAEgrDm9t4po
-   GHsD1pp3+GCK84/oDVZpJLrOjKTi7myaPG7iDnjr9UitLssf1DXzKoJbq
-   6ArfJgjHLiOW+ms2zGcJDhFzNasX6B9IX3Nx4jtOWEFbixweFxvYnJmFN
-   sL9wSwholZJwy3Z0yis9TR+vtyv3Ehvb6cP3lpdU9bCiMIg/xU8reuYfH
-   YIi57fdkuQ66wcCUpllCG10u+fBc5F77ujl/npbwoJNCS6rd0Cyy/0wOt
-   bOYLKExgjQ98LvUeoZNHh95wy4MUjpOH70WeQElHLf9rB4rgtdRLOhZBL
-   g==;
-X-CSE-ConnectionGUID: 9Qb7Y9z8Q3eLODOIddrIvw==
-X-CSE-MsgGUID: /SXizsNhTeyMLp6XkvcjvQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5351201"
+  bh=dpJw01qFPpmImQXy1d5BTb9pf2gFSqKfWhq5SXztvU8=;
+  b=MKuKVGVCypKGcgOLIDP1FspUTkiQ+Co258ZOD9tORL87JLhuZlaCzZIk
+   nAfPI+rkkFj45SHTSkJjCJG8xC39OaH6PgBr/t4wPlD7+5yVm1VGiI4ZN
+   ZlHOD5OLiSE79+SH+TUegaqZ7/oz0LXE5mYopENljrtPMay8kVDXXTs1e
+   mcqfA38AOqWDRkF+4v+e+US6dHPDrQcQFftm6OVKhel/QSiCkwv3OLJAH
+   jOkjtFerzb+gi3o4CaISr6mIxkc4ea5ndiismZ0RSAZ/1L4dzjz3UxsbA
+   OQuPPxkKfS+khcYkCGD55m5I9Xzd75b4ryEC8voMG+AeY63HbJcrMqw4N
+   A==;
+X-CSE-ConnectionGUID: 6YNtrCigSFi/q6VYatdCgA==
+X-CSE-MsgGUID: 0Mu/rKe7Re60xfMXByRr8g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5351204"
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5351201"
+   d="scan'208";a="5351204"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
   by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:24:06 -0800
-X-CSE-ConnectionGUID: fEagf87pQfaP/UxJhXz25g==
-X-CSE-MsgGUID: zNQSzItAT5OkTwzsfUUnWg==
+X-CSE-ConnectionGUID: 21Xpbel2Sw2QPFvgXqFxXQ==
+X-CSE-MsgGUID: l450TbOhTHiuigS2Hd2FqA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="15862510"
+   d="scan'208";a="15862515"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:24:06 -0800
 From: Matthew Brost <matthew.brost@intel.com>
@@ -67,9 +67,9 @@ To: intel-xe@lists.freedesktop.org,
 Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
 	Matthew Auld <matthew.auld@intel.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v6 26/35] drm/xe: Don't DMA map tt pages after device unplug
-Date: Thu,  3 Dec 2026 12:23:43 -0800
-Message-Id: <20261203202352.4153159-27-matthew.brost@intel.com>
+Subject: [PATCH v6 27/35] drm/xe: Lock the bo in xe_bo_dma_unmap_pinned()
+Date: Thu,  3 Dec 2026 12:23:44 -0800
+Message-Id: <20261203202352.4153159-28-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261203202352.4153159-1-matthew.brost@intel.com>
 References: <20261203202352.4153159-1-matthew.brost@intel.com>
@@ -85,63 +85,56 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xe_bo_pci_dev_remove_all() drops all DMA mappings on device removal:
-non-exported bos are purged and exported dma-bufs are moved out to
-system. However, nothing prevents an exported dma-buf from being moved
-back to TT afterwards, e.g. via DMA_BUF_IOCTL_SYNC ->
-xe_dma_buf_begin_cpu_access() -> xe_bo_migrate(bo, XE_PL_TT), which
-re-establishes a DMA mapping for a device that is going away. Once the
-pci device has been removed from its IOMMU group, unmapping that tt on
-dma-buf release dereferences a NULL iommu group.
+xe_bo_apply_to_pinned() drops xe->pinned.lock before invoking the
+callback with only a bo reference held. Unlike the other pinned
+callbacks, xe_bo_dma_unmap_pinned() does not take the bo's dma-resv lock,
+so on device removal it can race with an importer unpinning an exported
+bo (xe_bo_unpin_external()) followed by an eviction that unmaps the same
+tt, resulting in a double DMA unmap and sg table free. The imported-bo
+branch also calls dma_buf_unmap_sgt(), which asserts that the dma-resv
+lock is held.
 
-Refuse non-eviction moves to TT once the device is unplugged.
-drm_dev_unplug() completes before xe_bo_pci_dev_remove_all() evicts bos
-under their dma-resv lock and the move runs under the same lock, so a
-mapping created before the unplug is evicted, and any later move to TT
-sees the unplugged device. Evictions stay allowed:
-xe_bo_pci_dev_remove_all() itself moves exported dma-bufs VRAM -> TT ->
-SYSTEM, where the copy out of VRAM needs the TT mapping and the final
-TT -> SYSTEM pass drops it. begin_cpu_access() already ignores
-migration failures, leaving CPU access in the system placement.
-
-v6:
- - Allow eviction moves to TT after unplug, xe_bo_pci_dev_remove_all()
-   needs them to move exported dma-bufs out of VRAM (Sashiko)
+Take the bo lock around the unmap.
 
 Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Cc: Matthew Auld <matthew.auld@intel.com>
 Cc: stable@vger.kernel.org # v6.16+
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/gpu/drm/xe/xe_bo.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 5d6b9a5cbdb2..855c3e62763f 100644
+index 855c3e62763f..8549a3157716 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -1844,6 +1844,20 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 		return 0;
- 	}
+@@ -2629,8 +2629,15 @@ int xe_bo_restore_pinned(struct xe_bo *bo)
+ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
+ {
+ 	struct ttm_buffer_object *ttm_bo = &bo->ttm;
+-	struct ttm_tt *tt = ttm_bo->ttm;
++	struct ttm_tt *tt;
  
 +	/*
-+	 * Once the device is unplugged, xe_bo_pci_dev_remove_all() has dropped
-+	 * (or is about to drop, under each bo's lock) all DMA mappings. Don't
-+	 * create new ones, e.g. when an exported dma-buf moved out to system
-+	 * is migrated back to TT by begin_cpu_access(): such a mapping would
-+	 * outlive the device's IOMMU group and crash on unmap. Evictions are
-+	 * exempt: xe_bo_pci_dev_remove_all() itself evicts exported dma-bufs
-+	 * VRAM -> TT -> SYSTEM, the copy out of VRAM needs the TT mapping and
-+	 * the final TT -> SYSTEM pass drops it again.
++	 * The caller only holds a reference: without the lock, a concurrent
++	 * unpin followed by eviction or destruction may unmap, or free, the
++	 * same tt.
 +	 */
-+	if (ttm_bo->type != ttm_bo_type_sg && new_mem->mem_type == XE_PL_TT &&
-+	    !evict && drm_dev_is_unplugged(&xe->drm))
-+		return -ENODEV;
-+
- 	/* Bo creation path, moving to system or TT. */
- 	if ((!old_mem && ttm) && !handle_system_ccs) {
- 		if (new_mem->mem_type == XE_PL_TT)
++	xe_bo_lock(bo, false);
++	tt = ttm_bo->ttm;
+ 	if (tt) {
+ 		struct xe_ttm_tt *xe_tt = container_of(tt, typeof(*xe_tt), ttm);
+ 
+@@ -2645,6 +2652,7 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
+ 				       &xe_tt->ttm);
+ 		}
+ 	}
++	xe_bo_unlock(bo);
+ 
+ 	return 0;
+ }
 -- 
 2.34.1
 
