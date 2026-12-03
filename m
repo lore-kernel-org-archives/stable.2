@@ -1,80 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308999;
-	b=3Cw6fpSvSSYsD8M7dCXw9pYX6MC/OVICI1s9gp3NwZZXx6oyLcPglEbfN3Uvcj5qk/6F
-	 5Zc2uqsb/PniGoBVX0U0J51Nla3dQz5X4ybQ2YXAQdru/ovpOFWECJr0PDGfljnPgQs0U
-	 T4N6TLShv4ZMwcw0r4arSPstKKDwBigSYipYUZNSffe3hB7aOrW+1wNUjkSvply7YvAp5
-	 Wkwu66fYtcNOkotvxj1oh/X1Lu5FzADaGUxmLgFx2rO27FoTFfAyPaHKMrhDCUzEpliOA
-	 u1F1cTciNN0vhNHvdVZhuBMAc1OTnqTVh20BHLhbAaNJwf340CDxP5UH61CF9r5Tgaw==
+	t=1796309304;
+	b=oplhCdVUPsiwjV7F4DtPF7yE5JAstnTwke45C4jaTKF8JdBpBde33DY6svyjMuLgeWxb
+	 dePW93Pb4fz7lghmch08ffPSLHapzNSP/keqt3zOOsH9UykhJYtFmmVl0L6xB1T0mQwbx
+	 dhNpQYGEbjkLm07ZzFdyFMguHUfdFjHfv/29li6LvLzhgb4AFxvZqj3tKLyvbf5DkfyB6
+	 8LIsuiqNwKncTkCo+ub5PJWjYIYplDSEO9w01Cm1z0mV3ZyY1HbQ5BSuw4/cPoEAtXe4x
+	 dT8Xvp790t5sVsFavUEmbZuMIlgTGkntOqUC97OzNVy5FddTzYqSptk3BRHxUNWh3VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308999;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HkdsEQ8kMzI97HeEFmGv2l7S3YVPevaeWOMbQIWxnv4=;
-	b=fcPguM46z11jcvZ8DKbqMgx0PApFgMEwWfxyT5hFgPQzKzX83edp+xBpDkHaZStp/49G
-	 JKnLMxOtUb2QcmbXs/1i6U7+1X/AZpS2aP4cfKq8A4RL2q7d6lUJeeLuyqF9IROn6MNHP
-	 hZSeday4ANL5lf7EqVlUiG0qzlS9ZoIkIUgckWk+bIgSSrDdO28sLKE6F0CtMqWbKBprj
-	 JbGOudNr0uBeQk8oiitqbAMmZR/V/ld77dBr8IoCFrMPt/8X+fZdzoEkzrkXiAZQ6Taqy
-	 1Vcow7eb6R2mDgh1ucefQVplrFWpf2txzs+zeZlBJnrFSLIpbSmFodsh6hHQSD29k/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309304;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QUT7nCfoLiFXDILbE4WvZQJqDxtsoJXEyvTXJSv3Qrg=;
+	b=GIjvXctLBLFyROMZX1Gy/O1joKvb5mCsL9FPm2iJeTtymM9LxsyAtCEa11YSRW74OxOn
+	 7A1kOl3Cw73BpSMbz3C2S+2v/IOyuhB8EuWfhMrxWVIh+iAxoS0HS9QEUkXoudb4hXLnk
+	 E/iSeDLQIwOvVk53qwQ0nHGXMEU5d5bj17b6O5dQAjp0NOB0MKc29yFLWnsDCjr/nb3NP
+	 PjV38L3EmNwQOcITjSXyWJi+h7oxwS2MsOF275yRrAT+JGFmYHDiYaPlHTrkHZSNwgSW8
+	 FWgbvHK9dhJLF/4jD6QkqH+3tTD8Xs0ZAY/uDUvVgMAdaj6Hq5WYi5t6U93IzFIGRxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=b202iCYA;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2yB5STP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD14606A322;
-	Thu,  3 Dec 2026 14:43:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD14606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD1E606A32C
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 14:48:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=b202iCYA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796308999; x=1827844999;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1WosrzdSK5E/LIrjiPAtCU5dG7m8g1bRyjhskELx+7c=;
-  b=b202iCYAL+TeoOjsXu6VUwPMFTDe4Lg0I70OOLv+/n6NbEZIcyWQuOQz
-   9zEiVHlGajKpQO7w74IB7O7Xrgr6zzh914JVZsMx0SuerzNBd12HjFA2v
-   47kxaxCryLotKT7QX1jQ1ZDyL3sBri/E2/z71SIorgSteFoAR2azqcrW7
-   Dm6Dzv64Hn/B4RaosJh9hb6ePrINIeeNAqElzTn/bpTnYmep6amlJF9Ff
-   a3gImyu4NIuub8VTRvCfPidYVTaNmXA6ZwmUHMJRde56VB95/2I3mdx6g
-   X30cTmNtjiPhKOA+0Vqn8rDp/xqLbETC4Ncb7pfd3SvasMqznTrElSPBd
-   g==;
-X-CSE-ConnectionGUID: 3mQw8cJKTx2bmDbUkPkKYA==
-X-CSE-MsgGUID: V3f1gsgeS+GgKrjeyNaZBg==
-X-IronPort-AV: E=Sophos;i="6.29,248,1794898800"; 
-   d="scan'208";a="67412863"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 07:43:18 -0700
-Received: from chn-vm-ex04.mchp-main.com (10.10.87.151) by
- chn-vm-ex2.mchp-main.com (10.10.87.31) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Thu, 3 Dec 2026 07:43:17 -0700
-Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Thu, 3 Dec 2026 07:43:14 -0700
-Date: Thu, 3 Dec 2026 15:43:13 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Ziheng Wei <zihengw03@163.com>
-CC: Sunil Goutham <sgoutham@marvell.com>, Geetha sowjanya
-	<gakula@marvell.com>, Ratheesh Kannoth <rkannoth@marvell.com>, Subbaraya
- Sundeep <sbhatta@marvell.com>, Bharat Bhushan <bbhushan2@marvell.com>, Andrew
- Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, <netdev@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net v2] octeontx2-pf: propagate ME IRQ registration
- failures
-Message-ID: <20261203144313.cyw45qatjscfolba@DEN-DL-M70577.microsemi.net>
-References: <20261130134151.1412009-1-zihengw03@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f2yB5STP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8894E1F00899
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 14:48:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796309303;
+	bh=QUT7nCfoLiFXDILbE4WvZQJqDxtsoJXEyvTXJSv3Qrg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=f2yB5STPbeO6jiTYYg2gTr/v6AOJQ2AtcGtoPFxgDg4/XPAgq//UDtbftCiv990fR
+	 hdLvg2vJkR85t0/bkVdB6T8RiynJHWNYvm5Qo6304Z9VlYLTNqDhkyh0UKinKuCDNa
+	 3z/J+qEYMJzAhq3dLddDuud9lRe1jEtv0266VzPvY4d+p2zQSnNYMXosFTAQUOyf7z
+	 gsCcq/MJyzyAWV8tH8/QQ3VRK7K1keQh4iz38193J5O+u3yRakPguENK7oCs8u3ZN8
+	 XFQxIefhh5YXGrsEF1LBIxP2KILiFsSji/YIDTXRd37ijAtlt5vvq4QcqeiqJ41eSF
+	 0jLPdhOJvWELQ==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c523a954b36so271423566b.3
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 06:48:23 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEhU9b9nShu4tNXqXPsP+T6qQU3KYNYtnEF7lTe8kOOxlN9R8Lw+8BAojISZCsY72HH+HXiArM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1sW0FMtMz5eboJFTbRJPT9SPQfRsDu5sttVS6uFMbq9MQIGmZ
+	Vgyh1cIJrFpbuJ9ngWYUq5cDejld7DXVcKNoaWZ6KkMfvs/j5Z+BGV3Krm0D9NKpjDJwCWN9Jhr
+	lBHe1tRt4NN59f25GESDIhsc8K+Jinq8=
+X-Received: by 2002:a17:907:9627:b0:c52:1ac1:9cbb with SMTP id
+ a640c23a62f3a-c521ac1b6ffmr1044327466b.0.1796309302194; Thu, 03 Dec 2026
+ 06:48:22 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,21 +59,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261130134151.1412009-1-zihengw03@163.com>
+References: <20261202072445.1975205-1-zhanxusheng1024@gmail.com>
+In-Reply-To: <20261202072445.1975205-1-zhanxusheng1024@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 3 Dec 2026 23:48:08 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd8o+9qTZNs8fBqTY9-3NurWe17n44zaZALdGuTsD9_cQg@mail.gmail.com>
+X-Gm-Features: Aa3M54oWa97hVJNKSKXmBwwEb_O0sE5LW1mWtelnQ708SLfI2o6I3Co_h70hFT0
+Message-ID: <CAKYAXd8o+9qTZNs8fBqTY9-3NurWe17n44zaZALdGuTsD9_cQg@mail.gmail.com>
+Subject: Re: [PATCH] ntfs: map a read past the end of the runlist as a hole
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>
+Cc: hyc.lee@gmail.com, liubaolin12138@163.com, ernest.borowski.git@proton.me, 
+	ntfs@lists.linux.dev, linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com, 
+	syzbot@syzkaller.appspotmail.com, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> ME request_irq() failures are only logged. The next request overwrites
-> ret, so SR-IOV is enabled without its ME handler.
-> 
-> Return ME errors like FLR errors and unwind all IRQs already registered
-> by the failing call.
-> 
-> Found by LLM-assisted static analysis. Build tested with allmodconfig;
-> no runtime fault-injection test.
-> 
-> Fixes: 547d20f10dc5 ("octeontx2-pf: Handle VF function level reset")
+On Wed, Dec 2, 2026 at 4:24=E2=80=AFPM Zhan Xusheng <zhanxusheng1024@gmail.=
+com> wrote:
+>
+> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+>
+> ntfs_read_iomap_begin_non_resident() maps at most the rest of the run
+> holding the offset.  At or past the allocated size,
+> ntfs_attr_vcn_to_rl() returns the end of the runlist, whose length is 0,
+> so the rest of the run comes out negative and is returned as the length
+> of the mapping:
+>
+>   WARNING: fs/iomap/iter.c:39 at iomap_iter
+>    iomap_readahead
+>    ntfs_readahead
+>    read_pages
+>    page_cache_ra_unbounded
+>    do_page_cache_ra
+>    page_cache_ra_order
+>    filemap_fault
+>
+> Readahead gets there when the file shrinks after the readahead window
+> was sized from i_size.  "ntfs: trim the sizes after a short write"
+> makes that easy to hit: a write that runs out of space is rolled back
+> to what it wrote while a MAP_POPULATE mmap() of the file faults it in.
+>
+> Map the range past the end of the runlist as a hole.
+>
+> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+> Tested-by: syzbot@syzkaller.appspotmail.com
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
-
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Applied it to #ntfs-next.
+Thanks!
