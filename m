@@ -1,49 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298108;
-	b=yONTNhVzNzjfJu55AoEqQcMKWAvBeBf+tDmSxdYx28oaJbvfCqNLhKXHHTAk3keGkMM6
-	 mpajm+XheFvJH9xfAVkI/gyBhIwQfXmFiOiYQjWxOKJaovEx2IIyCCA3EsLVVyGHvON3g
-	 f1tOwqh0a+Eol/2blLmDXg0B/umuRzPkRJ8Og+9CdoCuHjbrVjPN9A70xKIkQ8CxE/v64
-	 Ie87bW3ZuIjdMufWwwaWFmCizYMm50M+p058Bu3zqW+FM/GJblTB/D3DJG+Wo9VBEI/dB
-	 +3CALMrbubx64LL87/da2nQUCWhJkhMjMebeA8Y6Kn3IZPeTcF0judY8fC8oXO8YupQ==
+	t=1796298131;
+	b=HX6RWu9Acgkm1S4dAXt1Y6akiGjGf986PtpyN5nxgr+vzZNYVDypwRsikoJJMqcyuejH
+	 21+l1oRaKk+KzbfFo5mSbAXDyhqFjcGKoYQn7+SWl4OLuiULXNASayyTcYdomjh+uWUxv
+	 nFMCNYXkLurR5sjgkORjklyXF3QwV0lpYDMt3LFmPB4E+erRZepDgvMq70swTsb5FH/ld
+	 RodLfd8Aq+F8NNcREh2n4bg+gzWczT6ueJvMQmYMYWACPsB+H242MxifJUBkaPqPA7SVu
+	 BFLOUJ9tdtl3uML/m8v4TG+yOWnD1HZs094vIDlrY/VCtT9K20FCjcNRZaSGGg6hurw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298108;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=d6EPRkR4rMGlVupW/jlEbrBVNeMfKmPD1DfyLYwAMaI=;
-	b=ZPMBQAboB4eXBQ1XdWBQ8Blu7iuplCuYUcDGwH/GaVyOtX+HGTWEAz3wpI/j+vSph9BY
-	 vSjxTodm7i1IgBtQvSoXogRTQaLPpVSytsz/6vVpnLaIx7g6sz3HyzEH4H/xDRQm1FcRF
-	 U7ABv54h41aU8fYGSHtVXHQx1okATAGUIGYuDS8/j9Y3w9a2gPTCrgdKZN/uN70XnF2zn
-	 pgHy0hfYkEKOTloTVXGxDnEaUoLyJoPZZ16eZjVbS0C1x1afgkd4SpImNnPvPEo6I4sxE
-	 0saUSWINLXIeOB/Kp9KeRWp9wUHNNTK1nLvA+cnUYzN5LLjzkCMOif5BXdgUw/HYEVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298131;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=nNw86f0FHiEE0bONuwJtub5+RVXBPgsNLoUpW2ERZ70=;
+	b=jYsN+XcnYjnjL2wWn0x5TsDNIj1+BusDi3Rrj+3FF4zgJCGPrQW/sS7euHTiDopPqX/u
+	 WZEu3ZMyYtVemsIToOCevWWTPMzIrBoVF8wh0J+rT1i6lkcol8dfUgbkg2nC3T7481DDY
+	 lxKIWPDz/Ay9TGnzmPp2cv0LImCMDM70zr37RmXG1rx6/qsHEeW3j1L2Bv60VIvCIw8HE
+	 bUghUIvoo9kSbmWDppchmR00KAogsFVq527rGqUSgQ4Rm9fJgbJWMIn8txr10mEucftUO
+	 uJS/SoMoROeoTW2WAaWcu82NM+elSk1XJx50wETw5XAArNIse4KMOfthRs1iOFplErQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSDp7KPb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSkQD5R+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DED606A322;
-	Thu,  3 Dec 2026 11:41:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3188B606A33C
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 11:42:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSDp7KPb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3611F00893;
-	Thu,  3 Dec 2026 11:41:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSkQD5R+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2CFB1F0089B
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 11:42:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796298108;
-	bh=d6EPRkR4rMGlVupW/jlEbrBVNeMfKmPD1DfyLYwAMaI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=aSDp7KPbcD/mcRyl38i5imKxIVItwOPE34atiji6io48Iep+mEqaRWoXftIkk9vXU
-	 NNU8OzDK7c4PBowQKwLAvecd3TwjYeWGvJuTJZmBx0y03RqS20ni3wPhf6RgQDdWP+
-	 vROzhfyr4f0tYVpL4lVRXFTSYxRug0mU/ISLicncmjB1AQtqjh2QGDlV2bY8qOzaf7
-	 zY0SW0xnS/8Rma7WzuLhwfAqOhFpuhyFbfXCB7CM3VhkPzfsQarrBlhYASx58D+25u
-	 oFYqac2SO+QKUYDmTZixqVqaJ9x5Rc2g6QqiIitUrkLEo/Wh2u/rSoxmGL+2Rj3EKa
-	 N+0GSLecizAfA==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 12:37:39 +0100
-Subject: [PATCH v2 16/35] hugetlbfs: fix deadlock between hole punching and
- memory failure
+	s=k20260515; t=1796298130;
+	bh=nNw86f0FHiEE0bONuwJtub5+RVXBPgsNLoUpW2ERZ70=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=jSkQD5R+4bQMUlNpQ0pJshIqxCQpQkyLV9xkAgTJAPvtUcizztT0lRXvTfrJxqagz
+	 vji7H+OrC+1Mxb7jUtOEAWpiDq7AmvATgecvitnn3sZqjVMQ3QVpW1hFGdgFFcKY0y
+	 k/okVnEX03sCsYStnR/tAnCMStiL1xn5vTPYCgz81RraN5xZX0XIIoHTUEd9ySaYpp
+	 qsGIbZu/JXDGK0AnEVsDYfxqVAui3VHfLSzo95gZUwpMQ7l2pN/mQbM/ARgrY/hdLM
+	 SR4NlhyXrrYDXwV4eTQSy+dOHtCLlgtWv8IZ4uIQ3GnwpVE3/rgvGtzmCtLpD8IgpG
+	 ETpNQgnrAlKuw==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3afeb9b1549so12228941fa.3
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 03:42:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHMpL3WxxDXq5yvIoSBKI7mJB39oQNNEIPNpjeSW2WgdyFtJTsYRS84NOlJ8DfhXwqDGFmOOmQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ycidBTaGMpFgDhQj1XtSYMjPVHaERFt0vKKv93179L0H+dB4s
+	boGyPRAqreN1Kd0IsL/S4MLGQ2qdVPp1xxNuUNLQK4vhNr5Gz9bz9TVFgD52Md1pmnLFpSM1RLI
+	QAQzVSpGNIBrxzPjgfrfue2FLOpwEILg=
+X-Received: by 2002:a05:6512:2313:b0:5c1:a403:60f with SMTP id
+ 2adb3069b0e04-5c1bc802107mr14362204e87.39.1796298129182; Thu, 03 Dec 2026
+ 03:42:09 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,187 +59,65 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hugetlb_fixes_2-v2-16-9bbeabb555d2@kernel.org>
-References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
-To: Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@kernel.org>, 
- Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
- Jinmeng Zhou <jinmengzhou22@gmail.com>, 
- Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
- Naoya Horiguchi <nao.horiguchi@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
- Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Andy Whitcroft <apw@canonical.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
- Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
- Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
- Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, 
- Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
- Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
- Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
- Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
- Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
- Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
- David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
- Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
- Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
- stable@vger.kernel.org, "David Hildenbrand (Arm)" <david@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5106; i=david@kernel.org;
- h=from:subject:message-id; bh=pqt8gklumECIsP3Zwuv/H2jN9lYLa/gUH84NSE2TUws=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6rVbJauFygLd/sevsBx5qK2JUtvN+fO22W8ctqf6
- V2M26ZzdJSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjARjjMMf2VOt91LjvL5YbyW
- dauL68Simjr2TT9lUrm2ubkePxnUtYORoZ9H1Khzx5IqufproonzQphvKK85ayXDbqyTm9XW9zO
- JAwA=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+References: <CAGyO31sRCoq3LXVAM2fMbQR5HUv5X0_g+NMW3poOEVqc2h9=4g@mail.gmail.com>
+ <2026-12-01-1-daily-reply-0028@kernel.org> <CAGyO31viq_3Eh1hq_4EEOL24WHZNomH8P=9HojzSoJbVdpBZGA@mail.gmail.com>
+ <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
+In-Reply-To: <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 3 Dec 2026 12:41:56 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gTmDTNnRTaqH_v=KQQwHZB7AP6scRCA2HTA=5CCZGgMw@mail.gmail.com>
+X-Gm-Features: Aa3M54pG3fP4NmW7vpJvgDEmBZGmSVTzoPNL1uS5PcIk71l_IzdH9K1MnhF3Fxc
+Message-ID: <CAJZ5v0gTmDTNnRTaqH_v=KQQwHZB7AP6scRCA2HTA=5CCZGgMw@mail.gmail.com>
+Subject: Re: [REGRESSION] linux 7.3.6 adds +8.03s stall before start_kernel()
+ / first printk on MSI Modern 15 H AI C1MG (worked in 7.3.5)
+To: V SS KARTHIK <vsskartheek@gmail.com>
+Cc: Sasha Levin <sashal@kernel.org>, Greg KH <gregkh@linuxfoundation.org>, 
+	linux-efi@vger.kernel.org, stable@vger.kernel.org, x86@kernel.org, 
+	regressions@lists.linux.dev, rafael@kernel.org, linux-acpi@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Chris Mason <mason@kernel.org>
+On Thu, Dec 3, 2026 at 5:27=E2=80=AFAM V SS KARTHIK <vsskartheek@gmail.com>=
+ wrote:
+>
+> Hi all,
+> The full dmesg report is attached below.
 
-Punching a hole that isn't aligned to the huge page size can deadlock
-against memory_failure() on a mapped folio at the edge of the hole.
+Did you apply b91ad39f29ce on top of 7.3.6 as Sasha asked?
 
-hugetlbfs_punch_hole() locks and zeroes the partial folios with
-i_mmap_rwsem held for write, following the hugetlbfs locking order
-documented in mm/rmap.c: i_mmap_rwsem before the folio lock.
+If so, please send a boot log from the same kernel with dyndbg=3D"file
+device_pm.c +p" in the command line.
 
-However, try_memory_failure_hugetlb() locks the folio first, and then
-collects the processes to kill under i_mmap_rwsem:
-
-    hugetlbfs_punch_hole()              try_memory_failure_hugetlb()
-    ======================              ============================
-    i_mmap_lock_write()
-                                        folio_lock()
-    hugetlbfs_zero_partial_page()       hwpoison_user_mappings()
-      filemap_lock_hugetlb_folio()        collect_procs_file()
-        waits for the folio lock            i_mmap_lock_read()
-                                              waits for the writer
-
-In fact, the documentation is outdated: hugetlbfs_punch_hole() is the
-*only* one that still takes i_mmap_rwsem before the folio lock. All
-other scenarios always take the folio lock before the i_mmap_rwsem.
-
-Only memory failure can deadlock with the hole punch:
-
-* truncation and hole punching of full folios are serialized against it
-  through the inode lock
-* unmap_ref_private() holds the lock of an anon folio, not of a page
-  cache folio that the hole punch zeroes
-* migration only tries to take the i_mmap_rwsem.
-
-There is no need to zero the partial folios under i_mmap_rwsem. The lock
-only protects the VMA tree and PMD table sharing, nothing about zeroing;
-the inode lock and the folio lock are sufficient.
-
-Let's fix it by only holding i_mmap_rwsem while unmapping the full
-folios of the hole.
-
-Update the documented locking order in mm/rmap.c and the function
-comment above hugetlb_folio_mapping_lock_write().
-hugetlb_folio_mapping_lock_write() could now take the lock
-unconditionally, but we leave that for a separate change.
-
-The order of the folio lock and i_mmap_rwsem now matches the one for
-other folios, which is nice.
-
-This has low urgency, as the race shouldn't really happen all that often
-in practice (never seen).
-
-Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: adjust comment and description ]
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- fs/hugetlbfs/inode.c | 6 ++----
- mm/hugetlb.c         | 3 +--
- mm/rmap.c            | 4 ++--
- 3 files changed, 5 insertions(+), 8 deletions(-)
-
-diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index dd0cc0384a181..4290e88f23c5b 100644
---- a/fs/hugetlbfs/inode.c
-+++ b/fs/hugetlbfs/inode.c
-@@ -689,8 +689,6 @@ static long hugetlbfs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
- 		return -EPERM;
- 	}
- 
--	i_mmap_lock_write(mapping);
--
- 	/* If range starts before first full page, zero partial page. */
- 	if (offset < hole_start)
- 		hugetlbfs_zero_partial_page(h, mapping,
-@@ -698,10 +696,12 @@ static long hugetlbfs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
- 
- 	/* Unmap users of full pages in the hole. */
- 	if (hole_end > hole_start) {
-+		i_mmap_lock_write(mapping);
- 		if (mapping_mapped(mapping))
- 			hugetlb_vmdelete_list(mapping,
- 					      hole_start >> PAGE_SHIFT,
- 					      hole_end >> PAGE_SHIFT, 0);
-+		i_mmap_unlock_write(mapping);
- 	}
- 
- 	/* If range extends beyond last full page, zero partial page. */
-@@ -709,8 +709,6 @@ static long hugetlbfs_punch_hole(struct inode *inode, loff_t offset, loff_t len)
- 		hugetlbfs_zero_partial_page(h, mapping,
- 				hole_end, offset + len);
- 
--	i_mmap_unlock_write(mapping);
--
- 	/* Remove full pages from the file. */
- 	if (hole_end > hole_start)
- 		remove_inode_hugepages(inode, hole_start, hole_end);
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 0d242ebfb07d2..72d912f488fdc 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -1878,8 +1878,7 @@ void init_new_hugetlb_folio(struct folio *folio)
-  * Find and lock address space (mapping) in write mode.
-  *
-  * Upon entry, the folio is locked which means that folio_mapping() is
-- * stable.  Due to locking order, we can only trylock_write.  If we can
-- * not get the lock, simply return NULL to caller.
-+ * stable. If we cannot get the lock immediately, we simply return NULL.
-  */
- struct address_space *hugetlb_folio_mapping_lock_write(struct folio *folio)
- {
-diff --git a/mm/rmap.c b/mm/rmap.c
-index fe354fa6cc43a..f35b671d26514 100644
---- a/mm/rmap.c
-+++ b/mm/rmap.c
-@@ -49,8 +49,8 @@
-  *   hugetlb_fault_mutex (hugetlbfs specific page fault mutex)
-  *     vma_lock (hugetlb specific lock for pmd_sharing)
-  *       mapping->invalidate_lock (when allocating page cache folios)
-- *         mapping->i_mmap_rwsem (also used for hugetlb pmd sharing)
-- *           folio_lock
-+ *         folio_lock
-+ *           mapping->i_mmap_rwsem (also used for hugetlb pmd sharing)
-  */
- 
- #include <linux/mm.h>
-
--- 
-2.56.1
-
+> On Wed, Dec 2, 2026 at 9:03=E2=80=AFPM V SS KARTHIK <vsskartheek@gmail.co=
+m> wrote:
+> >
+> > Hi Sasha,
+> > I will look into it
+> >
+> > Thanks
+> > Karthik
+> >
+> > On Wed, Dec 2, 2026 at 7:19=E2=80=AFPM Sasha Levin <sashal@kernel.org> =
+wrote:
+> > >
+> > > > git bisect between v7.3.5 and v7.3.6 points to:
+> > > >
+> > > >   d201427d0319 ("ACPI: scan: Stop calling acpi_bus_init_power() ear=
+ly")
+> > > >   (upstream 2f4ddf2bd1ba)
+> > >
+> > > b91ad39f29ce ("ACPI: PM: Avoid initializing power management for abse=
+nt
+> > > devices") is a fix for the commit you bisected to, and it is queued f=
+or
+> > > the next 7.3.y release. Could you test it on top of 7.3.6?
+> > >
+> > > If the delay is still there with it, please send the full dmesg of a
+> > > boot with initcall_debug (the journal log doesn't show where the 8
+> > > seconds go), and try mainline as well.
+> > >
+> > > Adding Rafael and linux-acpi.
+> > >
+> > > --
+> > > Thanks,
+> > > Sasha
