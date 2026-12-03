@@ -1,78 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796254420;
-	b=xgMcY7Zd5o7V5CqFvQdygDxS7JO2iQWrDoiYAo7FM/P8aqIborhecxQ0N+m6DMpAbqiP
-	 CkBuKZoIb9cCETKn2bAOEa0FSIdnNcRIWukHZ6JSaEu9hNX4pWmRF+WoN1uROcydex+Io
-	 VGq9C5hErPgn6c8V9jXQZJ1WZMRe3gwoNHLcAx1XfMBI8P9/Iv3NjWq9gESAV7nvqSaWu
-	 DBYZgrI8oU2ATwDONBCeD7XeBuJHxWpnDE10JuV1vNaTKtnj1PdcVP3vJHGO9egkDudYU
-	 Hs9CMiO9qgzgoUXvLuO8MxA1eGk9wusMix6B6DLmzY+jOztr2omeSc7MMTKP68sxvkQ==
+	t=1796256626;
+	b=xIeBG+l5Q4j+dDKGRKujN61HNLEEkL8F1S87kPnYSjjBhyF79xfzao9NhFcLYsa5pUCn
+	 KA6QmztRcBNwlZHKOSWjuqcOM1mb8j1tLXK0TbSyNU0CnTkHtWDZzP/vjQXnhpWr8jcd+
+	 9XWxyLNfyGKsqbSf6GJ9yTcx+B/zmOrSGXnprstUwu+I/jjlpn9dKeuyjGltelvpU8uSb
+	 8gQSiJxS6o9A98fJO8l7AAQryGrCpVpf8SdUqTMqd9osYHDbzney7cvQ4HTiNE5rJ06dx
+	 XFvPKHu9N+Xh4oeI85copeXMS0icI2ryB1TNr+yjqAMkV7WpNgkeup7lRJROz1Youbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796254420;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QwLdL2Wdf8jJzUoxJ9gJDOVajAqJm7hb4QaLQOWynNE=;
-	b=XOiDo9rI5GmxYv7ZAd09IJRD1gvqX4/L9CuP/2Vg8b7yjEYLkXe0dwKcKkzb3i4ApqUH
-	 AORo377R2um/jmsW5PumByL0GknQP0VENA3Vu9zH5qBiFLORrc6wKZeIkgxh6GMqxCKT0
-	 R12AEqcQOkFvsWBv1FY4G2h4RFP3LIx7HRd8rehE/hG4R0tu+rFmLVFkwOJEZodGIhJIl
-	 JhdgiaT1pJF7Mohmry9D2yh0TwLgXJ1au1XjDl0aPrftU6zQw89iEnYX32cNh7zrISLEP
-	 kKpyhkWDRSY9gn2+mPSuIoCFkSvCT3eHx2mtJSdhgbFR4HYsBED5o/vxFx5TGw6tZFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796256626;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=AlHe+xRGiYDeRBcP+7uOEoMYvQh+XwFNN9JliiaUveg=;
+	b=N5EMH/+P5uUzNivww4Fi4wYH4huK28Dejc36Is4BmElJVvvLB1WjxP8g1hH0gHz7BNmx
+	 zTs82qMeEKQjf7yX6z3i6ciZakmxNdZEjaPxefoL1tHp2MZImKnJZxP3Or1NDZRMuZWRj
+	 1DItxL4uq2y9ZlYeXRNXsbVIc8V/V4sE2Eka5r0JH2K7sAOKL/YXKwA4sOiYfwPFLMEtX
+	 r+HqR+Rq4Dp/tpyd3FncKih+F5Q8Sg2136Df0Uz4WRgTZ2LyVtsbjqlUDFSE+64D+eeGa
+	 ZsBZAZuI2QVN23M6hStoJ8LuUCXLWZk3EZ298+gc909I+SMfuWfZ+JT5dHbk8Enrf+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nlHh4NFM;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=TpHKBeyR;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5CE060A6F7F
-	for <stable@vger.kernel.org>; Wed,  2 Dec 2026 23:33:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5CE060A6F7F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50E0606A322;
+	Thu,  3 Dec 2026 00:10:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A50E0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nlHh4NFM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796254420; x=1827790420;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=QwLdL2Wdf8jJzUoxJ9gJDOVajAqJm7hb4QaLQOWynNE=;
-  b=nlHh4NFMDZUXhCgsfejAWm/UohiVVbUVmlsKs7vfPoyQHgsQjvgHXRe4
-   ozHLtKBSvyyywji1FxXNkK2cLyWzU1JZca42hF9wLzI+4HimltUlyQ7U5
-   0O6xGQTHREN0jI6WdoJf5JeXVeyAJFeUx0UaJF624vRRs5i3/JWpbp7NW
-   bDKgePswkf8cFLuBfQxv/sVrz2FjIb0HqcI58lSX9NmdIJwJR4tiVZpHy
-   8GRgihHo+PcPn8GX4ZAUo3hQFX0sJ2UaABTu4UhdTmOlvFmGHDVtMzDlH
-   Pe0KpkzN+r8hlrf3CtyC4KpKFme5nQRBJT3GiwPB6j7IFUhR6h/63sH7+
-   A==;
-X-CSE-ConnectionGUID: RjYaiHxxSDCgbzeAgLwgCg==
-X-CSE-MsgGUID: MazCuoO3SB6mgwfzfFGEMw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203287"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203287"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:31 -0800
-X-CSE-ConnectionGUID: 3fcvpIyqQJq2KdfyT3x5OQ==
-X-CSE-MsgGUID: vtGCZfAAQvqNgjx8hV3/uA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13484105"
-Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:30 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v5 28/36] drm/xe: Lock the bo in xe_bo_dma_unmap_pinned()
-Date: Wed,  2 Dec 2026 15:33:15 -0800
-Message-Id: <20261202233323.3743190-29-matthew.brost@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
-References: <20261202233323.3743190-1-matthew.brost@intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=TpHKBeyR
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jfw4d0xRGz1XLwXS;
+	Thu,  3 Dec 2026 00:10:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1796256622; x=1798848623; bh=AlHe+xRGiYDeRBcP+7uOEoMY
+	vQh+XwFNN9JliiaUveg=; b=TpHKBeyRzWENI/qWvgfEhkdR2qGgQswBlUSQn2HP
+	iAUEw097bgKkTZrK4MATnsZHw9BTob+Mf81WlnnyxPURZ6ZnQkO1XUsKZEVCsxJs
+	wwwKR9nB7+1KDLUVotPQg26PQPd/k9mqMDuQ4kOmrP7Ee/Yzntgb2nflryRVGRUA
+	bPWJOai0hYh7U4netw1E+IBXxJ3I3NqMIt2RoBpJ7ZEheidmzs17147wnZ8K9sJD
+	/FXfZBzA0pcYw5YN+85fTB9KyZ69SHx+Hrfx8aaRK5kvrfm0hxXF6NR6FjyOHaA9
+	AoXO6Fs+wwxvhFSran6RHcP1fAHBUFqzmbZlkR+7cwBLPw==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id mrNbnRdBJKLJ; Thu,  3 Dec 2026 00:10:22 +0000 (UTC)
+Received: from [IPV6:2a00:79e0:2ed2:d:8501:d30d:dfc2:7f37] (unknown [104.135.182.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jfw4Z0938z1XLyP5;
+	Thu,  3 Dec 2026 00:10:21 +0000 (UTC)
+Message-ID: <dd98adc0-9019-4134-998e-2af8a83e02d7@acm.org>
+Date: Wed, 2 Dec 2026 16:10:21 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,58 +70,79 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] blk-mq: fix null-ptr-deref in blk_mq_run_hw_queues
+To: Jens Axboe <axboe@kernel.dk>, Peiyang He <peiyang_he@smail.nju.edu.cn>
+Cc: ming.lei@redhat.com, fengnanchang@gmail.com, linux-block@vger.kernel.org,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <F5E00FBB97BC76D9+20261202151340.2228227-1-peiyang_he@smail.nju.edu.cn>
+ <fcd94d7a-4514-4b46-b070-2d7011f8a52a@kernel.dk>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <fcd94d7a-4514-4b46-b070-2d7011f8a52a@kernel.dk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-xe_bo_apply_to_pinned() drops xe->pinned.lock before invoking the
-callback with only a bo reference held. Unlike the other pinned
-callbacks, xe_bo_dma_unmap_pinned() does not take the bo's dma-resv lock,
-so on device removal it can race with an importer unpinning an exported
-bo (xe_bo_unpin_external()) followed by an eviction that unmaps the same
-tt, resulting in a double DMA unmap and sg table free. The imported-bo
-branch also calls dma_buf_unmap_sgt(), which asserts that the dma-resv
-lock is held.
+On 12/2/26 2:48 PM, Jens Axboe wrote:
+> On 12/2/26 8:13 AM, Peiyang He wrote:
+>> diff --git a/block/blk-mq.c b/block/blk-mq.c
+>> index 54ccfc43c27c..bf129a6a77b5 100644
+>> --- a/block/blk-mq.c
+>> +++ b/block/blk-mq.c
+>> @@ -2412,6 +2412,14 @@ void blk_mq_run_hw_queues(struct request_queue *q, bool async)
+>>   	struct blk_mq_hw_ctx *hctx, *sq_hctx;
+>>   	unsigned long i;
+>>   
+>> +	/*
+>> +	 * __blk_mq_update_nr_hw_queues() updates nr_hw_queues and queue_hw_ctx
+>> +	 * while the queue is frozen. So we can use q_usage_counter to avoid
+>> +	 * racing with it.
+>> +	 */
+>> +	if (!percpu_ref_tryget(&q->q_usage_counter))
+>> +		return;
+>> +
+>>   	sq_hctx = NULL;
+>>   	if (blk_queue_sq_sched(q))
+>>   		sq_hctx = blk_mq_get_sq_hctx(q);
+>> @@ -2427,6 +2435,7 @@ void blk_mq_run_hw_queues(struct request_queue *q, bool async)
+>>   		    !list_empty_careful(&hctx->dispatch))
+>>   			blk_mq_run_hw_queue(hctx, async);
+>>   	}
+>> +	blk_queue_exit(q);
+>>   }
+>>   EXPORT_SYMBOL(blk_mq_run_hw_queues);
+> 
+> That's a hard pass, adding overhead to a fast path for a corner case in one
+> driver. Yes we use this in tag iteration, but that's not at all a fast path.
+> Please rethink this approach.
 
-Take the bo lock around the unmap.
+Hi Jens,
 
-Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: stable@vger.kernel.org # v6.16+
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
----
- drivers/gpu/drm/xe/xe_bo.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Would wrapping the blk_mq_run_hw_queues() body with
+__blk_mq_run_dispatch_ops() be acceptable? The implementation of that
+macro is as follows:
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 8ff92b2c9176..878a1b0e7dac 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -2585,8 +2585,15 @@ int xe_bo_restore_pinned(struct xe_bo *bo)
- int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- {
- 	struct ttm_buffer_object *ttm_bo = &bo->ttm;
--	struct ttm_tt *tt = ttm_bo->ttm;
-+	struct ttm_tt *tt;
- 
-+	/*
-+	 * The caller only holds a reference: without the lock, a concurrent
-+	 * unpin followed by eviction or destruction may unmap, or free, the
-+	 * same tt.
-+	 */
-+	xe_bo_lock(bo, false);
-+	tt = ttm_bo->ttm;
- 	if (tt) {
- 		struct xe_ttm_tt *xe_tt = container_of(tt, typeof(*xe_tt), ttm);
- 
-@@ -2601,6 +2608,7 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- 				       &xe_tt->ttm);
- 		}
- 	}
-+	xe_bo_unlock(bo);
- 
- 	return 0;
- }
--- 
-2.34.1
+/* run the code block in @dispatch_ops with rcu/srcu read lock held */
+#define __blk_mq_run_dispatch_ops(q, check_sleep, dispatch_ops)	\
+do {								\
+	if ((q)->tag_set->flags & BLK_MQ_F_BLOCKING) {		\
+		struct blk_mq_tag_set *__tag_set = (q)->tag_set; \
+		int srcu_idx;					\
+								\
+		might_sleep_if(check_sleep);			\
+		srcu_idx = srcu_read_lock(__tag_set->srcu);	\
+		(dispatch_ops);					\
+		srcu_read_unlock(__tag_set->srcu, srcu_idx);	\
+	} else {						\
+		rcu_read_lock();				\
+		(dispatch_ops);					\
+		rcu_read_unlock();				\
+	}							\
+} while (0)
 
+Please note that this change by itself is not sufficient - code that
+modifies the number of hardware queues will have to be modified too.
+
+Thanks,
+
+Bart.
