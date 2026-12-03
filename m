@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305684;
-	b=bfB2pEjs1CnvWRQmXpkbtyI5ejCE/rUn01P1kVTm/HhBwIKVZBMiv8bBwY4TRjpxky0x
-	 OEu+iz6ogiKnjSjYMB1CMrIqRIzL8qb8SfWXe1haInyGcR3NqdH8XzyP13m9YJAdjovom
-	 lN5+Hbsgd9gP1XgH4faHhfeIa8l6sjFNpUboXPYxCJPeN1abNUi1s1MV4WMm6p0AYhqRL
-	 UWj+Mbf0Kbjb6vsWDtooMt3UziRr9sz+WdCUXHYzeOCsCdduinXX0u4NsIv+7a5wycQYV
-	 /XgII8dwUYYpDKpFpvIBCEV4TvySNDwZENVG12HsQpz7TCUzgHNe8F8NdU7SnXZ1ZAg==
+	t=1796305685;
+	b=wk0IBdUan/9dw+z5la8AJHkLZjKqSWeTjWD03Tv5drPgPgS7n9eRV+so2DFPpkA6W4Xc
+	 7pn8neKQX1V3oweokYy9uW9Iyk2L5OCcXLFTG4FHXvdMJbVQOSn3nJE8cQSJpjiQTn82w
+	 2BRQSTGP/qwSFY0ii/qiVhOVXgWjHM+mDAr8OJzhuhb+sTh88VSiStpP+7wOY+BLM2sQC
+	 BiWGupdR4fLAA4n6yz1DpnFTz4YQvieEMYNYij5QR1tSwskOkruNoRE7EQXeDtoL6qI65
+	 yihP3ysUw9GJMbmKSMsCI+mqIn5YivUN68pZPZlJqWI8SuZELu0Kt5WhIqtgEUYw3wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305685;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/bRdnEB0qepC8OVhg5f7y+w+ddUbVg6eSVB9QK2ajBI=;
-	b=MV9U+NWiqDF+bO8Pl38D6O4oViPysj5Id01xkJMTlCY9dptlK+cXSbe6/LmuCqxbSKfM
-	 KBuEJBzjexpyExEO2+Y6uxJRTGV/yO3HSjFQKPrr3q6JlUUzFQgu6LwpYiYWha76nNDj1
-	 TTERmlM3imQoPnmeWhfVryXZmAfxFeiXPBoSzOOM52hbD5WXPwT9LwFKkWgHZZXFgLB+/
-	 GeZow4NHe3GXXst6CB1b+rv2jkZ/AMUU1MKacFHT5n9cvg6o6zCFoh4RO6u3OyXdr+dU8
-	 atAl2lGFYOBglRHwZa1FlpyIrSvh1tttG+2ExghTvddNAAzwnr+PygY3S3Myn6WU+6Q==
+	bh=heY5ESmANz9Ay5hHROUevrftEpmVPeK4AlRxosYB4II=;
+	b=Q4MAYKjFX6tZzPzVwb4LIpYWZ+K1nvXVY1WiV7M1zKbLeiRkNo8Ij5+gdXy8/wESpZyK
+	 /95qcIzA9cGxpHn47sdCjVek2ROQJBv+t10WgSdqSI6qMNdQgZXNXtI4WkZ+IKfxwlann
+	 Jx96oOaOEYKf0HqeWnYUG5XyqMsIYrMUQx/rkT4Aq65DFg3jj4+0QJQvkbwP0NL5KrWdw
+	 N20o4opDH1nbKDOAWA45DWyNlyxpUiYDfLmIg6nKAG8TG0XFaVcRVVlG/0L8eK/Uxi27f
+	 9OJbcxu1BsmIe2rJjksDlGlstO7/iJ33nKQvSeKsdjQB2c4bOwonwdoxu1hTgnS2PIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1y+GuNX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="j/EiAH30";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14DBA606A322;
-	Thu,  3 Dec 2026 13:48:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 445F1606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 13:48:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1y+GuNX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFF621F000C1;
-	Thu,  3 Dec 2026 13:48:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j/EiAH30
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 027931F00896;
+	Thu,  3 Dec 2026 13:48:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305683;
-	bh=/bRdnEB0qepC8OVhg5f7y+w+ddUbVg6eSVB9QK2ajBI=;
+	s=k20260515; t=1796305684;
+	bh=heY5ESmANz9Ay5hHROUevrftEpmVPeK4AlRxosYB4II=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g1y+GuNXegijOt0VG+gVHwtRvb2WoNqnt/V1KP4WezjiMBcs+C3ufKCjDI5cv/spZ
-	 vfQqMNruEn17X7VgKheU5L88M9OMMIXPV/T2pvXLLX2DatajYihMyziwuhUbhfyuP1
-	 OIXo/UjupOnwmFo66ADUP9TLj5T4fHZgU1qCbNfH/zhN4w9FPgRt6oGslMUIL0RQpu
-	 EsJg1ZLT5zm1pjj2AZddg2ylQqc7ZtfoEigUlvIQM+xRsZUx8UiBgKeswC7FkHa09D
-	 1KtdHiiaO2C205akMWtx9rbRyX/pbiA+Jwh3Rqk6NzcvoD0jAUDtcEGVqAQonx4NOs
-	 wk5r+VgjsF9iw==
+	b=j/EiAH30T5zHQLYYtMqiJCDkYUbb0ef2EcqLS3Jge/kA/hk7n7vzYjHu9iMgCJdkY
+	 RGS8t4YYCMWpOSsz7I09BODM58UWHBP0yRM7r0vocgqBCe11hhZbSwHzbkjECXpukj
+	 9ISrQ0HbSn5dw6/JizPK5GuQpVPELRud141H0QUf03AlvBzBeQ5F4FM8ST/1H8nXeN
+	 jXga+qKmS/Lan4bFddm2AjxdCKrWDcZ4lVnhaqj5t+YXe/mKFWMN6tb27cJV38MBKm
+	 YgMkjTFRyvpX9IU+9ivwFgHRhqSI1sbUERezIN5d1qAMEBQVBdyIz11UTsZDzNH/vI
+	 rXXjfktFSlWWQ==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	regressions@lists.linux.dev,
-	Mark H Weaver <mhw@netris.org>
-Subject: Re: [REGRESSION] 6.12.y: broken USB since "ACPI: scan: Stop calling acpi_bus_init_power() early"
-Date: Thu,  3 Dec 2026 08:47:36 -0500
-Message-ID: <2026-12-03-1-daily-reply-0008@kernel.org>
+	Ray Wu <ray.wu@amd.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Hugo Sales <hugo@hsal.es>
+Subject: Re: [PATCH 6.18.y] drm/amd/display: Add the AUX backlight minimum once on the custom curve
+Date: Thu,  3 Dec 2026 08:47:37 -0500
+Message-ID: <2026-12-03-1-daily-reply-0009@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <874icvjqzl.fsf@netris.org>
-References: <874icvjqzl.fsf@netris.org>
+In-Reply-To: <20261202114303.2379180-1-hugo@hsal.es>
+References: <20261202114303.2379180-1-hugo@hsal.es>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,17 +63,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Git bisect between v6.12.118 and v6.12.119 indicates commit 4c20b872f666
-> "ACPI: scan: Stop calling acpi_bus_init_power() early" as the first bad
-> commit.  Reverting that commit on top of v6.12.119 or v6.12.120 fixes
-> the problem.
+> Rescale the curve's output to 0..user_max and leave the offset to the
+> caller
 
-b91ad39f29ce ("ACPI: PM: Avoid initializing power management for absent
-devices") fixes that commit and is queued for the next 6.12.y release.
-Could you test v6.12.120 with that fix applied, and current mainline as
-well?
-
-Rafael, does this need anything beyond that fix?
+Queued for 6.18, thanks.
 
 -- 
 Thanks,
