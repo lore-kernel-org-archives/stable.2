@@ -1,102 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294567;
-	b=PJ5d7S50K0JvFw16ZtFzOVFaTVE4QtFl0p/5VK6YAq2O6AB0A+Npwz5GtmCMC7N4DTu6
-	 nYq6bNCTP+juIa71u8l6rSyubHR9vHy5w3xcLOpN0pNwCM2WK5KtcVTZjIq/9+pd2i3Gd
-	 86+I8GJDloCWUfNbg/DZVaWEWpFPgihaf1wIs7ZuSUaWewOX0cJSezHFel/1xITKErkft
-	 4GMMPM5hHzUa8bm2C3zHE374QH1oWd9LuGYO2Fwclnrn2679g9tdS5aMCi+b/bffm7tXo
-	 PLVR+CAFSKIO2XBsQBV+KdN0GWpxDD9qCPRPCCD0uMy6B27CVhdViJ5UVwnTvUZlVpw==
+	t=1796294586;
+	b=zh+1D4zYJ4jwC7NuqqVkYf0fZvowEWiimfaLPiI/ANCLw9QQUKg74gnUEWRn81ovo9/L
+	 XkCclOP/8NEQ1AcO6TaLxwrlNWzUYQxxpSQRDzToi9QI9PyBCAWxhjrus0UZeQlAPnwZt
+	 ao/aLM/6zT4SIGB9G+aa1TTtFlhPj35rSZ+y/MVhU2C4u6IK/H2lTHw0XD0LYUqDXx1uX
+	 FJv8Embild1lgR1VI4GKN3ER6laiQoN3Yq3nmauJvWv5gAejTGvob8gKHFsHBIML1/XTO
+	 ClbJAGWZS1HNSNQpAvEZf20rACc/htuHYq1PkNFM6C+0UAfzUc6dReLZuJjmQf8XMVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294586;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uMjdYHLifjHTrutwSwJOvpGMvTRY0UofBzMcqnnEzeQ=;
-	b=IvuNXE1+blUqsLyosFOeKxNuXLsm930urH9aH39hTfyVano+j4JXpu1uwevQHvGnlclE
-	 oSdyGbenNXonRIsSgKKovbN6GkqflMAxxmmyNF91I6M67HYR1tPqJxa5/9x6WFs/niKFu
-	 dSbh7mWFUz7te5yjfEVuxMasgZdbu3kpdST7g8Lxqjd6gS4swMZp8Djocqi/w9SwFTbqg
-	 1XHLiQIyUDgZHUARjPlz42HePLgG3uZbKuO0wybT5cMiS8JKf7PGn/pDMYzEAEjg7Edwe
-	 yn3UswhuYknVL4jOSCZfDXnXsDvH76un7KMSzVX9KKPZp8YXLcHA3WjN9HkrEVWWyJA==
+	bh=hvT/YtVg50iPB9ZwOUsFQB/alyiNqpAg3iplSrbKjuE=;
+	b=D8Z6H7RfmOOPIcy1Ha6pnIA/MO6r7V7TloyfjEnEuMWTZO87ZtxcYVzONgDKrRsW9PGk
+	 Q9Gjwvv1jncPUzwsCXynP6N25N1ZM5jnKEbBzc12tT2+FMuchMdWdbQjxSPqZhX1QtuqC
+	 2DZK+x6RwXhfwwe/N3s2bJAkgOBccLQdZYQkmkfLYWmZYTgRySvrp0sB01fwXj21trWk1
+	 UCb71S4TWcpYJkipKwV10R/FMs3erKdstMijpgNXSsx7tPFCie4cTzFFyl7bMij5h1mLD
+	 MrVP4F9MVN7WPjXcmG+wlK2SdCLjfvA7ckpul4T0nSVc456dh39+PmyowjZpMkE0cwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E7a8qRsz;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P8TJl3J+;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE22B606A338
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 10:42:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE22B606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F08606A32D
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 10:43:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62F08606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E7a8qRsz
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso5960225ad.0
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 02:42:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P8TJl3J+
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ccca948203aso9740965a12.3
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 02:43:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796294566; x=1796899366; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796294585; x=1796899385; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uMjdYHLifjHTrutwSwJOvpGMvTRY0UofBzMcqnnEzeQ=;
-        b=E7a8qRszUmLXtuicTgohQfO3sMCGyb7myf10UfipCHknV6zQfA5ilJz0qGpdmnH3mw
-         ReBc8w5z8PzyxDJseuJ72bvPye3vtuK+ue4vo9CsctArsaKCxwL5L7vN4c2oSUmhOkCx
-         zhDOo80Rn5bi0lbDxiC+7WBSv4HgeM9u16qKmBfCdvTRyOQnJA6cfbIMVq2oJ4Hdfrap
-         biQxcu3eKA1JZdDaDt1ooaBZsfy/Dxyl1iDYtfskbnyQlc/dcsS1iEyo3sZ/ns4D/u0t
-         FFj/uI/oAhjq7QA6YR4jMDhenlrJwrOHntF7tedkGV0pv6JJ9LB6iybmjIJH0Z5QxByC
-         FYmQ==
+        bh=hvT/YtVg50iPB9ZwOUsFQB/alyiNqpAg3iplSrbKjuE=;
+        b=P8TJl3J+fBc+u02G/ZVthbNv0P8UPlQrsujQ8HOwgwxC8Kt6aTQ5mZA3ruDCQlh6Wk
+         SD5S3X2fRgTZGaH0PDQqC6bt1Ry+/9eJX7uygJSUqi+kLbMy8Rgl3siO+uIRG/DfTgU6
+         h/iT/PYTXvHTW0MsgmBxsbSe178mHKhQTTIm7MADxSxlDvA8xiczuVE/C6zGNJnUaHu3
+         yzoKR+9fkhuGtkP1lyq2zpNpfydMs3JxSxQEbog7Aqm0QgvcuawmFC5XrU8nQ5JXbTDM
+         NmFpv74tQar5UOyCp10ByMOmEHkTymDIMjqfOS0w88iQf4psEuPUw4TaBYtfFKBynwqR
+         7B9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796294566; x=1796899366;
+        d=1e100.net; s=20260707; t=1796294585; x=1796899385;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uMjdYHLifjHTrutwSwJOvpGMvTRY0UofBzMcqnnEzeQ=;
-        b=TGsFPpaCIjLmxVO1Fl2C9Tk+yOLZkkx73Zc9xPjj2S7sUBtPKxSilA8FhpaEQ8nvki
-         y+C69h9g9jEbVo1d915r0+hJ31yc05j3yUo18BsH29098YmG9jRCJvDoigfZQGAwy1Lx
-         RhCSYeTHWT77bIvPZshbeXlxwtMVZHKcfEs351apSN0RBIGyPvliHfJ/vnRBibV16hbF
-         fGb5RT2QCgWXoZ5BU2IbyE3dN9MGCsaQZ5t7rB0RL+2VWkAY7PN0g2JHT2D/tPJ3+fZ3
-         1irvJhTO9Zrb5otWETBCWDVaE0EyXJ6J4P/3su56r7mcjgkSC2ZzH3IYhVTqLWcwl0SE
-         5VVg==
-X-Forwarded-Encrypted: i=1; AL+hErHNRaa01E1eaMnp8/U14y569qpK7QKCjQU6e3Ljf9SW3qfksTyun07ZEiZZMJGHB7VjLPBZUCA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/uMTivoXOIO2cJGBWdXzJiYXlA7mFoACUi5Y+4qgQD+1ERcoGv
-	KPF+kPJ/iUCr3NulPOt8BIVZFyVC630yEFC18psiQU1T+BclESv24zs=
-X-Gm-Gg: AZFdTZcd3F4HvsgmX4daNeakRvjE0XYa98gCdyIyrLZJfV8GD8TKwQg17WnuweAxoSZ
-	tXxjYaYRWSxObBLKycQKHgJ22DqcAqQdkKECRYC7MY0vzee0mo05jIhnkx5q+UhaeyS7U0Tl8J9
-	e7hZHHTd/0J8GDVqOouQFglZZiXUgMeTGuxBZEfJv94gIKahjr/dqUnod4GbJMka2i5GxwmHni6
-	v31aURGiFPYcfbYtGU66WHpbTkdqSIJBAg1nwY6XM57uOT+BQg7UcCmWEgUoS4EywLE/zFEziZV
-	sg+3H29c0ucVnWzyX9FaTgBPTfNfq6/ifreW2SndKvDjIHmCMldfe8nF/dPDwO2bZAgwuS6cmAP
-	V6iQk2dqV/6HfeQ7rvWFYfBBPb+IScc+GIeyFqVaF0qyojyAVg9I9ciY8UmMMsJnpdWVIdpFYBI
-	/5Gd98fxoZYV1QUjMOaV7/g930vpNPED95eKzYx4akDbA2MTYDWYakm+tyUNH/MH+XZ171f7Dau
-	/7sCP8Um64L+IwMATnlFtYx6LNmA66jEohmWajcx31oyx29u9VayUm6rh4DN8mv1/e/AlXtRS5z
-	TQXQ+Y9ZnVckqb8MvJ6p5FRGuJ70z3dJBvh1AnekzeLZNjzILWBdoiWyQb0a9+mRHUPg
-X-Received: by 2002:a17:902:f685:b0:2f1:3f2a:d2a8 with SMTP id d9443c01a7336-2f1970dbf05mr13669135ad.29.1796294565957;
-        Thu, 03 Dec 2026 02:42:45 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:f013:a857:4ef9:f8ab])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1542d2db2sm60132705ad.36.2026.12.03.02.42.42
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 02:42:45 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Sergio Paracuellos <sergio.paracuellos@gmail.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Rob Herring <robh@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] PCI: mt7621: Release port reset controls on probe failure
-Date: Thu,  3 Dec 2026 18:42:38 +0800
-Message-ID: <rc-b1-20261110-vc-184-61b6257957f3@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        bh=hvT/YtVg50iPB9ZwOUsFQB/alyiNqpAg3iplSrbKjuE=;
+        b=XqlchE2uZYhR/jF1lJPVx/m3v+jaD4wRYOIb1VgV7y22pjRnJOxe5Gp0v/IGgq4o8G
+         DonHzgmCj/Roi2hVW3yR+6PK3PLpdzm9YjYHPlaOYz6A7HnQmlavy9UDgtP81d99bpEq
+         Gb6Q8e/Nox5B9BHUJg1cEsM8CokjKgFTHXOaEKD5dveuKOh1MpjKrthsFT3XBZ3aLioX
+         RdByTXUbMlgONqFZhg7vr/xxy54Nlx6AylkCg/sJ+hGPpa9b9mfMra4tILzR40tK/2hd
+         yxqP4JfCVuc5y/Rw3Z4NYdRSrsan/L1qh389XzTmSXEiMEBP2zvnumRDzoohA0MGvRxr
+         W+bA==
+X-Forwarded-Encrypted: i=1; AL+hErE5huH/FBEQcRaI1JHASemmiwX8jkAaPi0RV83wpNxiOzfGEBUTGbd67ptkOvbCd9zgaMUCtXM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z964gwxNwfSHUzFn2GoVcvIhK/dGFUwD9vUEBk2GFGLGFSxDOu7
+	XQDvQfEIgEdCKBSWHFdamxyRnO/HdjvUaqzTKa97rtOl4TzftmUGXCLV
+X-Gm-Gg: AZFdTZfVkaxuF7Co2Q3Hw2Kc2HuhGcP2/grSyx+KyBXrlNJC70l8F+K8ZrxUTbWgObH
+	V1HKzig/bk6lqYDlk1KBxZ4zYHf+SnkS5SxVWm0FkMMtxScEbUWxzCFIsSWvOr0gKCNmqpvg8gH
+	lc03S0OGVf/EFrB95bi7RHl13ZOsAByFDcqvLO/MQxkthZlivK2j8nW/QpYjV5x7ormHnPqnqq9
+	O0XHOwO887m8CJVgQWMwawoKDHX7JlWzPZADptfXRTG2lGxSEfpTdTQsYAxoyvJwc9eYFwtiGwa
+	wivKazlvriQSFRi6hs0p43dMVGzMwBJ4oXP+zfHix2J6tAFk61LUBb8r1HZRO/rq460vFkzZCE/
+	fDIA54HTQuNpiDxkVP0wUBhnHjO551Sz/X/ov59zxohM1KFW2uLOHqJ7kVEI7cU4JHXf7tIbVYS
+	Fu+oGGv5KUdRwwUASRaMFaz7AUKxw6nuxDQ4pGRIQoQ6RyEjZq6UQ5am539oyYPOoDlVdhVbE4q
+	0d0HOtI6mIhPOFKD6dQ3pqkUIJncFfRidubMVxXOuBT1GZ/TFuEQHxNXmhW2/8NzLlQ1rjbCQwO
+	0+e7WlKD+vnjOlSRvAyzsEuK4e0aEGEGbm6GTLxQWdWRwObXRKw3X1M6bTw=
+X-Received: by 2002:a17:90b:2f8f:b0:3b0:ad59:7199 with SMTP id 98e67ed59e1d1-3b41c942629mr39418768a91.32.1796294585322;
+        Thu, 03 Dec 2026 02:43:05 -0800 (PST)
+Received: from ysq-QiTianM428-A376 ([111.201.209.250])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7649b90sm3723709a91.4.2026.12.03.02.42.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 02:43:04 -0800 (PST)
+From: Franklin-Qi <yusq77@gmail.com>
+To: Michal Wilczynski <m.wilczynski@samsung.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	linux-pwm@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org,
+	Franklin-Qi <yusq77@gmail.com>
+Subject: [PATCH] rust: pwm: remove unsound Device::chip helper
+Date: Thu,  3 Dec 2026 18:42:41 +0800
+Message-ID: <20261203104241.101453-1-yusq77@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,61 +112,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mt7621_pcie_parse_port() takes an exclusive reset control for each
-root port and adds the port to pcie->ports. If a later port then fails
-to parse, for instance because its PHY or reset GPIO returns
--EPROBE_DEFER, mt7621_pcie_probe() returns without putting the reset
-controls of the ports already on the list. A failure of
-mt7621_pcie_register_host() returns without putting them as well.
+Device::chip::<T>() is a safe API that forges &Chip<T> for an
+arbitrary PwmOps type, after which Chip::drvdata() reinterprets the
+chip private allocation as &T. Callers can therefore type-confuse
+drvdata from safe Rust; with a larger forged T this is a slab
+out-of-bounds read under KASAN.
 
-On the next probe attempt, of_reset_control_get_exclusive() for an
-earlier port finds its reset control still acquired, warns and returns
--EBUSY. mt7621_pcie_parse_port() only treats -EPROBE_DEFER as fatal, so
-probe continues with an error pointer as that port's reset control, and
-the later assert and deassert calls warn and fail.
+PwmOps callbacks already receive a correctly typed &Chip<Self>, and
+there are no in-tree callers of Device::chip. Remove the helper.
 
-Jump to remove_resets in both cases, as the mt7621_pcie_enable_ports()
-failure path already does.
-
-Fixes: 2bdd5238e756 ("PCI: mt7621: Add MediaTek MT7621 PCIe host controller driver")
+Fixes: d8046cd50879 ("rust: pwm: Add complete abstraction layer")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Closes: https://github.com/Rust-for-Linux/linux/issues/1274
+
+Signed-off-by: Franklin-Qi <yusq77@gmail.com>
 ---
-Based on linux-next next-20261109 (630059a5a632).
-Compile-tested: arm64, GCC 14.2.0, W=1, CONFIG_PCIE_MT7621=y, COMPILE_TEST=y; baseline and patched pcie-mt7621.o, no new warnings.
-No hardware or runtime test was performed.
-Hit when a later root port's PHY or reset GPIO defers (or its DT node is malformed) after an earlier port took its reset, or when pci_host_probe() fails.
+ rust/kernel/pwm.rs | 8 --------
+ 1 file changed, 8 deletions(-)
 
-Independent of Sreeraj S Kurup's "PCI: mt7621: Fix reset control leak on PHY initialization failure" (now in linux-next as db7c929526a3), which covers the mt7621_pcie_init_ports() path; this patch applies on top of it (checked against next-20261111).
-
- drivers/pci/controller/pcie-mt7621.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/pci/controller/pcie-mt7621.c b/drivers/pci/controller/pcie-mt7621.c
-index 79f973f8a605..2e5f42cbefb0 100644
---- a/drivers/pci/controller/pcie-mt7621.c
-+++ b/drivers/pci/controller/pcie-mt7621.c
-@@ -495,7 +495,7 @@ static int mt7621_pcie_probe(struct platform_device *pdev)
- 	err = mt7621_pcie_parse_dt(pcie);
- 	if (err) {
- 		dev_err(dev, "parsing DT failed\n");
--		return err;
-+		goto remove_resets;
- 	}
+diff --git a/rust/kernel/pwm.rs b/rust/kernel/pwm.rs
+index 8aa47304bec3..4cb5a15d0d8e 100644
+--- a/rust/kernel/pwm.rs
++++ b/rust/kernel/pwm.rs
+@@ -101,14 +101,6 @@ pub fn hwpwm(&self) -> u32 {
+         unsafe { (*self.as_raw()).hwpwm }
+     }
  
- 	err = mt7621_pcie_init_ports(pcie);
-@@ -510,7 +510,11 @@ static int mt7621_pcie_probe(struct platform_device *pdev)
- 		goto remove_resets;
- 	}
- 
--	return mt7621_pcie_register_host(bridge);
-+	err = mt7621_pcie_register_host(bridge);
-+	if (err)
-+		goto remove_resets;
-+
-+	return 0;
- 
- remove_resets:
- 	list_for_each_entry(port, &pcie->ports, list)
+-    /// Gets a reference to the parent `Chip` that this device belongs to.
+-    pub fn chip<T: PwmOps>(&self) -> &Chip<T> {
+-        // SAFETY: `self.as_raw()` provides a valid pointer. (*self.as_raw()).chip
+-        // is assumed to be a valid pointer to `pwm_chip` managed by the kernel.
+-        // Chip::from_raw's safety conditions must be met.
+-        unsafe { Chip::<T>::from_raw((*self.as_raw()).chip) }
+-    }
+-
+     /// Gets the label for this PWM device, if any.
+     pub fn label(&self) -> Option<&CStr> {
+         // SAFETY: self.as_raw() provides a valid pointer.
+-- 
+2.55.0
 
-base-commit: 630059a5a632377b9b7b487baccde92b7ae1dd47
