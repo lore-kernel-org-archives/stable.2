@@ -1,132 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796259479;
-	b=FAdEUl7/f4PPES7Qfw9tiztSCv9y0zqQZ4Y1xc5yG/niIt37IhftB9pB1RFZiXCVCsjR
-	 MQtU9riMxirje6cvSpomdq4K0WP22kV2pLJO0j0HhGYkuG1zBMyrSADdDdsmH7Jzhj/wp
-	 90JVrS/TIAWxmtRtbRQprItsbOwsh/fFW2ZrAuT484FzI9mWRsyyBQzwkuJcQ7rMysPYW
-	 CfzKxlKd/6KygrrNnv48E363qT4ErVyRlWvtEAjNNJJbcY8Z3aLWb2BfqoYltojz67835
-	 5De04QmhIeI5SqcU+g8TlqvEfM39H/MRogP9ziYCgcNwNqO7/9g8xno5ZpF4AUMkexg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796259479;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=A+LbW48m68D0O4oVHzrWrvkalmuYuCe16FUBGyre5Ho=;
-	b=Z+Me1mFjmCDvQYbZbZYK1XNcr7VXqSO0VJ08WfguCRiUIqJTOBFnBc8kkM7lb3I5kglD
-	 PpGeBhRb7C6YKeDMF6XKvZx8A8aMTwpZHOAwQn4xJrtM4UuEiRVkeR5QyL0GGsgqOxjsh
-	 nC0m09j6ZXLiRYEca4WZRWuW7U5BmqkPBoGVegWG/uE8cYhVzrhXocfZCrKHaygj/W7ov
-	 nh7I3ox1QjTH4WY1YXkDUFK4pz5LZqRR3uRcRlyGsCAcMsEAfGUe60RWJyH1VUgwYZ52R
-	 cfJfbT9ClXHhBGUAnrXevKyheGHmlTaomMOUDgHphGdEPAu/pb/i5gv9+GBAh2JenYw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oo5kYcYk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796259852;
+	b=Fp2qXvSQBaVf1Si2rA0Ft6Ymd+1h1KgBHOH2YtA7G4W8wZxEO6Ak9lv0y0mNIIjqOOcT
+	 g9jekU1U+Ub9gEqvPoTWnRQ2q3iBar2+numXYIvZwBkyRg2Qwuzp65EMk6WQt9gE4MBfx
+	 7dk2JxkA/OidGrV/4jJ1CG+/zv2krN6Mwt2NVzKYzy4wuKgJ2KuS7wwminknyIw75p3v7
+	 DHRhM8glBunC/ORKjnmxvqhyAXUudDdCFnck5Pwo/vEGeWDGpIHXPTSWj+O1JQZML2H4T
+	 cY5BWaIJHG+TylVs+C7FU8WZft7rm8kWONfAVq5bgjfv+LdibqBXi7BI5O8NYUymTBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796259852;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=jA6886b4KkKz4Hbjfu5BVWpwZiOhtpym0OZMyw7Utpo=;
+	b=PeISRUx2KNE027V2B6/szknthyt7o6CObonEb/QolXFGkFh+8DnDoJSDyROsgSNrE59C
+	 Kc3Harq5kOECjfwpaWWAVqizeFF5gyi8wGMeDK/y9bK1TEt9bUE9bpIcfc3rvfReIvj4Z
+	 HH1EAC5gB8QHFyuYmANSn0iRqNwgEEAb7pffmctoH+IfUa72xKeCdEk//hJcBdWg3QpYD
+	 sBNfhskRFYiRWGurzSDFFhNqIfVqK8RBRoCaUN6ewAnknZ9GwRAsfwbt4PwlJMCaAnTUk
+	 wOedly23sF0AwRRzzfxCwnc1R9mWyyNMupbf6rZ+cIy8NKUDQZ1zQYPEjinI1KAV9uQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5hJLvtf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175AC606A322;
-	Thu,  3 Dec 2026 00:57:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 175AC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03564606A322;
+	Thu,  3 Dec 2026 01:04:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oo5kYcYk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796259480; x=1827795480;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=A+LbW48m68D0O4oVHzrWrvkalmuYuCe16FUBGyre5Ho=;
-  b=Oo5kYcYkau+50rr3IYMuMIDBAxGKxTdtKBP8R2d8L7XwBi1nDPA5dizn
-   xOhUEijoR/JKc3sdobHQ/dp32XYfdYrOz019zjM0L4h7WQDfiOSvt0vLO
-   6cgHauAmqrdqSXFCMRSPyn5XopQzbYGyga+ghVFruFWRHyXU+MhQgPFqC
-   9UbjgaNNmQqfxeolciGdvmsNn+MwI42zGw4gTsZL0ELtMyQikFwQqqYit
-   KwL8yFlEtwzPJCPZW+sLNya+3lmGSGbElfGkTm/c58c2tfibF9oOxYm2K
-   lbifxH3IEuYVlsaYFfrIend+eCv4CBdmp2N99TZKBwlMPOesq8Wv9YnD4
-   g==;
-X-CSE-ConnectionGUID: HMOo0MrJQj6s8vNUd4OdpA==
-X-CSE-MsgGUID: 16S5ak5QRO29Wy4+cWdFxA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5172547"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5172547"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:57:59 -0800
-X-CSE-ConnectionGUID: DA3pVgj+Rue5uVRAGIemQQ==
-X-CSE-MsgGUID: YRwq8HOATMSRkxONef+NIQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13705320"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 16:57:59 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 16:57:57 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 16:57:57 -0800
-Received: from MW6PR02CU001.outbound.protection.outlook.com (52.101.48.64) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 16:57:57 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f04ws0BhwE0n6QGJk/1FaLOUXVMeSttQ94dUxa+bUHjv0FMM4VYDBDzu0sAGgPYFMO6u19Y5OQSOIYdeq16w3QWwcbvyQGQ65u/S+8Gcjl/HqWar9MmgUZKRSGRHM432+jm9dQWFEBd2PcMOcMsyQGIwTCB58euaVv2vptq47jNI2KD+cT/yf7WbBqDEr8AUmvyd3xMD/JwolgoFDTDACaXggy3yBFHiFZGCXg2ZuttJOw9bxt6ek/BrJd52zvm6UN6MJi7FXccX81LlthBinNe2FhSs+Agcjoz5DutCuQ8NQAIVPGrGzdeCIZx88P2eBvNTii+mx9QzvLsXe7SP5A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=A+LbW48m68D0O4oVHzrWrvkalmuYuCe16FUBGyre5Ho=;
- b=kZ88EXS8Qpk9m7Yl3nr9HCkjqT8ZW2iXTM2FA/Wfaaj+94debFcmqeJvwnWE65OS/EpRHG8i+csxke2aYfOxcwKhPTf6CHEkC8qjcocrmidAh9btz/EZn7dkvHyewz2/Gr1szz+t5ECnRQLgyDHm7rpPh+b/KHensW/1FV04XVUn2lDxtV99YGv/IL9rTJwTEf/uTSsTff6/M0bnlM5RMqse2Rw6zFhGbImsAHShX+y8xiAt8UJTLWPP/Iv0bSw6MmZpxbh4Fd0AjRQt3zNuekNx0v8KQHfmy0q01ly3La0lQ+krp7Qp8WnyfSUwdJ41Qn2+dZMCEVRmfEB7O0APVA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com (2603:10b6:f:fc02::9)
- by CHBPR11MB796188.namprd11.prod.outlook.com (2603:10b6:610:40e::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 00:57:55 +0000
-Received: from DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7]) by DS4PPF0BAC23327.namprd11.prod.outlook.com
- ([fe80::a1fc:97e0:329a:4aa7%6]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 00:57:55 +0000
-Date: Wed, 2 Dec 2026 16:57:51 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: Muchun Song <songmuchun@bytedance.com>
-CC: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>, Andrew Morton <akpm@linux-foundation.org>,
-	Joao Martins <joao.m.martins@oracle.com>, Ritesh Harjani
-	<ritesh.list@gmail.com>, Pavithra Prakash <pavrampu@linux.ibm.com>, "Muchun
- Song" <muchun.song@linux.dev>, <stable@vger.kernel.org>,
-	<nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2] dax/pmem: fix unaligned compound devmap initialization
-Message-ID: <axC-j2KkdoNK_fYj@aschofie-mobl2.lan>
-References: <20261107030126.90894-1-songmuchun@bytedance.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261107030126.90894-1-songmuchun@bytedance.com>
-X-ClientProxiedBy: SJ0PR03CA0386.namprd03.prod.outlook.com
- (2603:10b6:a03:3a1::31) To DS4PPF0BAC23327.namprd11.prod.outlook.com
- (2603:10b6:f:fc02::9)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5hJLvtf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CC831F00896;
+	Thu,  3 Dec 2026 01:04:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796259851;
+	bh=jA6886b4KkKz4Hbjfu5BVWpwZiOhtpym0OZMyw7Utpo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=i5hJLvtfusn580p2MmpXgehZ5EejbVDdyPThSw2ALiwcQ2h4dIqZsK6gk/y+2BlgF
+	 P1zAqzlCruYt9rarlu5pamUbzQuq48dMCiqmYTV0hLAOKIt/XnfWtwNLtrVsFw7MT0
+	 6zZ+N18Q3SiltU3k1C6sLIR9CwCTTcXftraFa8O4GkzSFnQWXkYgLSU3BfO5yP0JGg
+	 m0j5Av7LFT8wAaRU3cqOeEdM+x9dt5noVJf65HluemgqsyDg1dYdR/YgCjaDNn3xul
+	 yTpEre8XOlenz2A9r8PEVISlX31/XZz9Rs1SH5RYDeTfQ0GURINjnrjhuYpT18TZHK
+	 aFZ5mFafNKrbA==
+Subject: Re: [PATCH net v7 2/7] igb: don't touch rings that don't exist when
+ disabling an XSK pool
+From: netdev-bot+sashiko@kernel.org
+To: antonio@mandelbit.com
+Cc: intel-wired-lan@lists.osuosl.org, anthony.l.nguyen@intel.com,
+ przemyslaw.kitszel@intel.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ janislacis06@gmail.com, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, sriram.yagnaraman@ericsson.com,
+ kurt@linutronix.de, maciej.fijalkowski@intel.com, hkallweit1@gmail.com,
+ joe@dama.to, rafael@kernel.org, sven.auhagen@voleatech.de,
+ netdev@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, bpf@vger.kernel.org, stable@vger.kernel.org
+Date: Thu, 03 Dec 2026 01:04:09 +0000
+Message-ID: <179625984965.3146.15250464225643049078@kernel.org>
+In-Reply-To: <20261202002317.3140591-3-antonio@mandelbit.com>
+References: <20261202002317.3140591-3-antonio@mandelbit.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -136,84 +69,288 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS4PPF0BAC23327:EE_|CHBPR11MB796188:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4563e8c3-b8db-47f2-6b18-08df50d8773f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021121427099003|261102123227099003|261022105027099003|261021135927099003|261028144727099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: inFGCY9zU+JlGXC3aAjaTewjDgWmqLBX8Yk6FBFiaVNlvnwBDA0idYjT2JrUfQfUFqY38KESr2E+KD0O4WW/VrMzHT8y59DzZsODP3gCapaHVir1FDsfhsQRISX75LVNlx9aGbMAq0BvGq/Ngo3YYlEYhxJM/X1Mb9NiMQ2OqwtqoDS10lBiEEh++HKU/N1hj3/m9aUa2SgkR/rF2S+FvF5Zozu3etQMnDvYsR/0HIkNUA7tr4XVSEvfrrxTaJ2tAIcG+QNoxagzAqmhQ5dAitct3IVA7oJmOT3S2HWb/nwe9JknTn0OYKZWOu06jIGInR8GkojkRtnZPAOj2Hj+F8jMWchtPY+VwKZtvIbNuwHHL9rwflexGDyZOM//33lvSBgSIM0eYl0J9S7ekD+LP7CtMFq9WfdGvBfJU8fmHSj0PNO3GK6P8kj0qn47L6Rrg3GXJwE5K0iaf3imq8h6k5nT+iJ7pzztZ4mL/yQPDlJYiuF6zY2LIi2DnUvRc7B7WH0kuSFi3vIOnjoY0U2mRWr/QCK2AxSRuiAETF0cdRO+FgQDhw5eMdRvnKQVAe9isX7LzmYlz3+zPrfdf1fHSsX4NFDbGmGTrmFZJy2nAsPIpfLEaVLZKEkh3+uMklje
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PPF0BAC23327.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021121427099003)(261102123227099003)(261022105027099003)(261021135927099003)(261028144727099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?KV2l5lrlScw0q7glsF1oijah3vCrR9uuchWFJT7DStCLon0jXP3TfdPuQrUv?=
- =?us-ascii?Q?bE5yBVDd0W0InUibOkLyRSDwcMCSnv6fPmyEEhF/7X4gln3B3RWJvWV8NL0j?=
- =?us-ascii?Q?Xck/TQLshgRpnzX187oLusA9LYqDoGZJFsEjGXdhzIPOCyrUhQtG/k7mcFPf?=
- =?us-ascii?Q?PpFdp1mvMvrA86AClvu/EvujbSgVEpnPdGiOpyY1h2R3cTy5EQisaijo1nDd?=
- =?us-ascii?Q?L2cgTXdJIxM4vueym+3WTIhhev5eBmid5V6MUaIDvIVXYXc737O92plHjNwb?=
- =?us-ascii?Q?iScsdzx9qS01XUIWnOBkIOHwdU3jzJrCbCZJIi8mB+DVyYrG/9CVTYbe4CW3?=
- =?us-ascii?Q?r4Y5/ew5ueGmotjM3JctCxP3jKUt7TzmpAqW1w2C/Bt0nyEpYiM8CRFa0pUz?=
- =?us-ascii?Q?wpZNUlWAGYCZwAO2pm1nXizItB8J4s6+WZh+rfanbjNjV/AYUuQFxtI7qv8g?=
- =?us-ascii?Q?X+lhjG/x8N1yk3wNYVBoo28z6Yf2lYDIxazLyQW21Q/IOmk5fBtl9s8E/TiF?=
- =?us-ascii?Q?UmCXePBkaFb7+gcl3mX91FDAtjzm24cqvZqRIJYG83ZiTeO4jJf07mEiZKX5?=
- =?us-ascii?Q?IvKp+69n/RNcclw5rw1yanQhoDFngfHjZmU7U0vGdc/Adsl68kUvkCELknfo?=
- =?us-ascii?Q?yOEj0Ayyp2CxdBAMBh2+QZh05J+rLAmt+rpwIaxvVseHgeIC8e5udJSWIR7Z?=
- =?us-ascii?Q?VKPTfW1qZQruBXc0yKgQ2fivhst6IaNBAWO4QotIuB94FbsbLgvC3cQlDpXX?=
- =?us-ascii?Q?ciBe6DHCV1KmLdSL5Jgi/ofQ7zi24xFpoaehJSztadaXIOFoFAh8IyInvVUw?=
- =?us-ascii?Q?w6Fv1Mr8VX/awAcm8LKtcRvW28dcoUTL2EQ/gWhE39UaRc18d4pklhjjZd1V?=
- =?us-ascii?Q?tPc6EZE0/NV4z/R+gPGw/xENsx/GcYNCLLjCVuFTpWabLuqd/+OLG21NY4XY?=
- =?us-ascii?Q?vpfAvCw2waBFyI4klBo5okJX0uktJ5Iwf3VZHOSmp8v0NqR43W7bV6gCfDNs?=
- =?us-ascii?Q?vCJ8rJtUDtDEvR/WnLu4v4WWBtm/bvm/j4R+6aF/TDNqd4jBppSTxvLjiQV+?=
- =?us-ascii?Q?FMc3B2rP+5sq8XmEshcLAr5qd/Aj0rdcZ2KxV6hDk6vWaRF0c5vL0on+QOl7?=
- =?us-ascii?Q?04+bUOoPToDnxotvpprJ5P+gDPPKwYx4gRdyd3LD5rBBNmNv5C+g9QR/XG+p?=
- =?us-ascii?Q?Dk2JsIrNizSNaqxcXaQU+xeLWMqMpwqxCKJ0YewRSqFbNgI0LZnfpaSHhUwa?=
- =?us-ascii?Q?DXGh+bnYJSODgqA5KxU1Svhei5VfE4FhWTHSNnPNuoH03Fa01DWzEOgO7IsM?=
- =?us-ascii?Q?aVOmk6tkJIRTKOVCagdg++lX9bDeie/4ekajxBQ6cxevd4xIMkHhHoLtVXAe?=
- =?us-ascii?Q?TYfov6TWnlDFJE/1c8fUvtBBAMkPe66HwxRKITHyf/7KkUaGy0KicYTX7BZf?=
- =?us-ascii?Q?xlY/qqiZNzvqfetFNR0GquafFXW616o91IpnvtA9wG+Tiaq+Uxv08ac1Epvs?=
- =?us-ascii?Q?ZlD8FCKBKlHSmN31t0XqohOx98E2Okn/GyikVzwJfkb+2rAKekCa1RN5lcaa?=
- =?us-ascii?Q?gCphtpuTruXpJJ+z5y0uy/1q2iysOaCg0JHgaFPVvHRrOvgjnc253IVw4ky1?=
- =?us-ascii?Q?kd/X16EphTQ/x4xzcLXh9Qt9Y8p6wk+Lw8z5vZGQkFhfr09JlnDaeGrBxIkL?=
- =?us-ascii?Q?tO8ZlLJcpM2leX+sfwJPjPhrgIUyE8ZCsghoBRhvCyK4SghgxhMLAWqgFLDn?=
- =?us-ascii?Q?+QGqK3Kilw=3D=3D?=
-X-Exchange-RoutingPolicyChecked: LDqMcdzAYxaTQDNys3dxkIkT3mze47uwT2FgfAk6ZgIaUXf3yWg1gZqJX9GrjHmfDJVld6kXiHVge359jv+eznJG1ad6RsGebzTeBOJPCDUUgrdaVNxZgIclrrCf4hLkJkWpU2UDoRDEqQ25omM96kKtXHDhc7aMrQ+Iaf1P1s1wtMLql6jAD+V+P06bQp/Y5hTCop6/f8COliygJwtPsZIYkKCom3+ex6DTvkCPLNMZqm6V7Y1AHMJNHvv2VUC5f1V8cuoulwbEWD+9KU++A6SWJvwsfJaMRXvPmVSiDKiqIvbPWooTSYNK5nbWJMzRE1+FpjBqteOzeqqxjYlKRA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4563e8c3-b8db-47f2-6b18-08df50d8773f
-X-MS-Exchange-CrossTenant-AuthSource: DS4PPF0BAC23327.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 00:57:55.5512
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: GXS2JDuT4DIn92RgqBuXSRoi52IX4TYpAJHQ9dlGEWWfzO5FXNZl1iWIzl2U00bZzdyDNpSNCrm+w+7WI2NnPi4Uf2XRxOx45E4Gf013QUQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CHBPR11MB796188
-X-OriginatorOrg: intel.com
 
-On Sat, Nov 07, 2026 at 11:01:26AM +0800, Muchun Song wrote:
-> Static pmem Device DAX namespaces reserve space for namespace metadata
-> before the user-visible data range, and may also include padding needed
-> to satisfy the Device DAX alignment. __dax_pmem_probe() adjusts the
-> dax_region range to start at the data range, but the dev_pagemap range
-> still starts at the beginning of the namespace.
-> 
-> That is not valid for compound devmap mappings whose memmap is stored in
-> system RAM. Compound page initialization requires the start PFN to be
-> naturally aligned to the compound page size, because the head and tail
-> struct pages are initialized according to that geometry. If the pgmap
-> starts before the aligned data range, memmap_init_zone_device() can build
-> compound page metadata from an unaligned PFN.
-> 
-> The resulting struct page layout is inconsistent with the Device DAX
-> mapping. A later mmap fault can then resolve the user-visible PFN through
-> invalid compound page metadata and hit a kernel panic while inserting the
-> DAX folio.
-> 
-> Fix this by rounding the pgmap start up to the Device DAX alignment for
-> non-altmap mappings. This gives compound mappings the required naturally
-> aligned start while retaining full-section vmemmap savings when the
-> original start is already aligned. The altmap path remains unchanged
-> because memmap_init_zone_device() skips the altmap reservation itself.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
+Critical: 0 · High: 0 (1) · Medium: 1 (4) · Low: 0
 
-Thanks! Reviewed and applied to libnvdimm-for-next:
-https://git.kernel.org/nvdimm/nvdimm/c/1f7a1d26280b
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+- [Medium] At this commit, the new `qid < adapter->num_rx_queues` guard
+  in igb_xsk_pool_disable() and the num_tx_queues check in…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch
+  rewrites these exact blocks and keeps the faulty assumption.
+- [Medium] At this commit, igb_xsk_pool_disable() decides whether to tear
+  down and rebuild the queue with only `netif_running() &&…
+- [Medium] This problem wasn't introduced by this patch, but
+  igb_xsk_wakeup() rejects any qid >= adapter->num_tx_queues and…
+- [Medium] This problem wasn't introduced by this patch, but in
+  igb_xsk_pool_disable(), if igb_realloc_rx_buffer_info(rx_ring, false)…
+- [Medium] This problem wasn't introduced by this patch, but
+  igb_txrx_ring_disable() clears RXDCTL/TXDCTL with posted MMIO writes.
+
+--
+
+igb: don't touch rings that don't exist when disabling an XSK pool
+
+This patch adds igb_xsk_tx_ring(), which returns NULL for a qid beyond
+num_tx_queues. igb_txrx_ring_disable() and igb_txrx_ring_enable() now
+skip the Tx part when there is no Tx ring. igb_xsk_pool_disable() also
+skips the ring teardown entirely when qid >= num_rx_queues, which covers
+82576 with VFs and the runtime suspended case.
+
+Link: https://lore.kernel.org/netdev/20261116153041.3002666-2-antonio@mandelbit.com/
+
+> diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+> index ce4a7b58cad2f..b6234e349ef20 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_xsk.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+> @@ -31,15 +31,22 @@ static int igb_realloc_rx_buffer_info(struct igb_ring *ring, bool pool_present)
+>  	return 0;
+>  }
+>  
+> +/* With VFs, the device has a single Tx queue but can have more Rx queues */
+> +static struct igb_ring *igb_xsk_tx_ring(struct igb_adapter *adapter, u16 qid)
+> +{
+> +	return qid < adapter->num_tx_queues ? adapter->tx_ring[qid] : NULL;
+> +}
+
+[Severity: Medium]
+This is a pre-existing issue, but with this helper an Rx-only queue can
+now keep a zero-copy pool. How does igb_xsk_wakeup() handle such a queue?
+
+igb_xsk_wakeup() {
+    ...
+	if (qid >= adapter->num_tx_queues)
+		return -EINVAL;
+
+	ring = adapter->tx_ring[qid];
+
+	if (!READ_ONCE(ring->xsk_pool))
+		return -EINVAL;
+    ...
+}
+
+Take the scenario from the commit message: a pool is bound to queue 1,
+then VFs are enabled, so num_tx_queues == 1. igb_configure_rx_ring()
+re-attaches the pool to rx_ring[1].
+
+But every ndo_xsk_wakeup for queue 1 returns -EINVAL before the
+XDP_WAKEUP_RX branch. Does that mean the Rx need_wakeup kick never
+reaches rx_ring[1]->q_vector?
+
+The two paths also check the qid against different counters.
+igb_xsk_pool_enable() uses netdev->real_num_tx_queues and
+adapter->num_rx_queues, while igb_xsk_wakeup() uses
+adapter->num_tx_queues. Should these agree?
+
+> +
+>  static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+>  {
+> -	struct igb_ring *tx_ring = adapter->tx_ring[qid];
+> +	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
+>  	struct igb_ring *rx_ring = adapter->rx_ring[qid];
+>  	struct e1000_hw *hw = &adapter->hw;
+>  
+> -	set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
+> -
+> -	wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
+> +	if (tx_ring) {
+> +		set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
+> +		wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
+> +	}
+>  	wr32(E1000_RXDCTL(rx_ring->reg_idx), 0);
+>  
+>  	synchronize_net();
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but these queue disables are
+posted MMIO writes that are never flushed or polled. Are synchronize_net()
+and napi_disable() enough to make sure the queue has stopped DMA? The rings
+are cleaned right after, and igb_xsk_pool_disable() then calls
+xsk_pool_dma_unmap().
+
+igb_down() in the same driver does this after disabling Rx and Tx:
+
+	/* flush both disables and wait for them to finish */
+	wrfl();
+	usleep_range(10000, 11000);
+
+igb_rx_fifo_flush_82575() also polls RXDCTL.
+
+If the queue hasn't actually stopped, could a late descriptor write-back
+or packet DMA land in a UMEM buffer already returned to the pool? Could it
+hit an IOVA that was just unmapped?
+
+> @@ -47,24 +54,27 @@ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+>  	/* Rx/Tx share the same napi context. */
+>  	napi_disable(&rx_ring->q_vector->napi);
+>  
+> -	igb_clean_tx_ring(tx_ring);
+> +	if (tx_ring) {
+> +		igb_clean_tx_ring(tx_ring);
+> +		memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
+> +	}
+
+[Severity: High]
+This is a pre-existing issue, but since these blocks are being rewritten:
+does the "Rx/Tx share the same napi context" assumption hold when
+IGB_FLAG_QUEUE_PAIRS is clear?
+
+igb_set_flag_queue_pairs() never sets the flag on 82575/i211. On
+82576/82580/i350/i354/i210 it clears the flag when
+rss_queues <= max_rss_queues / 2.
+
+With the flag clear, igb_set_interrupt_capability() reserves separate Tx
+vectors. igb_alloc_q_vectors() then puts rx_ring[qid] and tx_ring[qid] on
+different q_vectors.
+
+The driver's own igb_xsk_wakeup() treats the sharing as conditional:
+
+		/* If IGB_FLAG_QUEUE_PAIRS is active, the q_vector
+		 * and NAPI is shared between RX and TX.
+
+Only rx_ring->q_vector->napi is disabled here. Can the Tx vector keep
+running this:
+
+igb_poll()
+  igb_clean_tx_irq(q_vector, budget)
+
+while this path runs igb_clean_tx_ring(tx_ring) on the same ring?
+IGB_RING_FLAG_TX_DISABLED only stops igb_xmit_zc() and
+igb_xmit_frame_ring(), not the completion loop.
+
+Both loops start from tx_ring->next_to_clean. Could skbs or xdp frames be
+freed twice, or the same DMA mapping be unmapped twice? Could
+netdev_tx_reset_queue() race netdev_tx_completed_queue() and hit this
+BUG_ON in dql_completed():
+
+	BUG_ON(count > num_queued - dql->num_completed);
+
+There is a related problem in igb_txrx_ring_enable().
+igb_configure_tx_ring() resets TDH/TDT and memsets tx_buffer_info while
+the Tx NAPI is still live.
+
+Could this also napi_disable()/napi_enable() tx_ring->q_vector->napi when
+it differs from the Rx one? This is unchanged at the end of the series.
+
+[ ... ]
+
+> @@ -148,7 +158,13 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
+>  		return -EINVAL;
+>  
+>  	rx_ring = adapter->rx_ring[qid];
+> -	if_running = netif_running(adapter->netdev) && igb_xdp_is_enabled(adapter);
+> +	/* The stack can know more queues than the device has, e.g. while
+> +	 * runtime suspended, which frees the rings: skip the rings it
+> +	 * doesn't have.
+> +	 */
+> +	if_running = netif_running(adapter->netdev) &&
+> +		     igb_xdp_is_enabled(adapter) &&
+> +		     qid < adapter->num_rx_queues;
+
+[Severity: Medium]
+This is a pre-existing issue rather than something introduced here. The
+new gate catches a missing ring, but not a ring that exists and has no
+resources.
+
+What happens if __igb_open() failed earlier? That can happen in
+__igb_resume(), or after igb_close() in igb_xdp_setup(),
+igb_sriov_reinit() or igb_reinit_queues().
+
+The __igb_open() unwind frees ring->desc and the tx/rx buffer_info arrays.
+It leaves these in place:
+
+  - num_rx_queues > 0
+  - the ring structs, still allocated
+  - __LINK_STATE_START, still set
+  - the NAPI, never enabled
+
+Closing a zero-copy socket in that state still calls
+igb_txrx_ring_disable(). netif_napi_add() left SCHED|NPSVC set, so
+wouldn't napi_disable() spin forever with RTNL held?
+
+If it got past that, igb_txrx_ring_enable() would dereference NULL in two
+places:
+
+  - igb_configure_tx_ring(), in the memset of tx_buffer_info
+  - igb_configure_rx_ring(), at IGB_RX_DESC(ring, 0)
+
+igb_xsk_pool_enable() has the same gap.
+
+The later patch in this series, "igb: resume the device before changing
+XDP or XSK settings", seems to fix both paths:
+
+  - it adds "&& rx_ring->desc" to this gate
+  - igb_xsk_pool_enable() returns -ENODEV when
+    !adapter->rx_ring[qid]->desc
+  - a runtime PM reference is held across igb_xdp()
+
+[Severity: Medium]
+Can this check, and the num_tx_queues check in igb_xsk_tx_ring(), change
+under a concurrent runtime resume?
+
+This path holds only RTNL. __igb_resume() with rpm=true does not take
+RTNL. It rebuilds num_rx_queues, num_tx_queues and
+adapter->rx_ring[]/tx_ring[] through igb_init_interrupt_scheme().
+
+igb_set_interrupt_capability() publishes the count first:
+
+	adapter->num_rx_queues = adapter->rss_queues;
+
+The ring pointers are only filled in later by igb_alloc_q_vector(), and
+NAPI is enabled later still, in __igb_open(). rx_ring is also loaded
+before num_rx_queues is checked.
+
+Suppose a zero-copy socket is closed during that window. Could this check
+pass and the code still dereference a NULL rx_ring? Could it call
+napi_disable() on a NAPI that isn't enabled yet and spin with RTNL held?
+
+The later patch in this series, "igb: resume the device before changing
+XDP or XSK settings", appears to close this. It calls
+pm_runtime_get_sync() in igb_xdp() before igb_xsk_pool_setup().
+
+>  	if (if_running)
+>  		igb_txrx_ring_disable(adapter, qid);
+>  
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but look further down in
+igb_xsk_pool_disable():
+
+	if (if_running) {
+		err = igb_realloc_rx_buffer_info(rx_ring, false);
+		if (err)
+			return err;
+
+		igb_txrx_ring_enable(adapter, qid);
+	}
+
+When igb_realloc_rx_buffer_info() fails, igb_txrx_ring_disable() and
+xsk_pool_dma_unmap() have already run, but igb_txrx_ring_enable() is
+skipped. Doesn't that leave the queue in this state?
+
+  - RXDCTL/TXDCTL at 0
+  - IGB_RING_FLAG_TX_DISABLED set
+  - the q_vector NAPI disabled
+  - rx_ring->xsk_pool and tx_ring->xsk_pool pointing at a pool that the
+    XSK core then frees
+
+The next igb_down() would then disable the same NAPI again:
+
+igb_down()
+  napi_disable(&adapter->q_vector[i]->napi)
+
+That call never returns, and RTNL stays held. igb_xsk_pool_enable() has the
+same pattern: on a realloc failure it only unmaps the pool and returns.
+This is unchanged at the end of the series.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202002317.3140591-1-antonio%40mandelbit.com
