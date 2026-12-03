@@ -1,129 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796312446;
-	b=LXkDBzQe+TrGWWxmNSJENEx6sFQ0cN58nJK8Rsz3t26NfStOCqgchXStENYOziw8lmVk
-	 JaSXLxNAqZfIzrSoYm7h4pjaDYOtcN40xtQzNZA2fGr28pfejO2YuK88dVukw73ZdN2O2
-	 hAeOnUP5HzxTHAsVefDbXePZvvaAxofeUxukUmzBE7sJ0of9it/Gc690qhBX7+suIhkfn
-	 qZ1IUwmPSHGMpd6PUyo8uzbEhqQw9vKKW38MKHwX3p+IbIEel4D9nPoklqszhkRiBP53a
-	 JRkZInOc0ekVt4WuDRMVTsTBOWgsGMbfHRTxPOmAKE1FA5GLHyn8+VAMV7rnIBBVDvg==
+	t=1796312472;
+	b=BFjsZwnDv5wGy16ERd7lXttQcjz6k/v3qVUY3cuVH1iR5pQFYqumoMNaqgCu6Q63TIgu
+	 xpmNviRXDxyqenSSNwTUZWWwkjPUTSx2wwNQvmZGEEpg83KtQa4HaYTRkVOIj2YReCU1j
+	 HgIr+hb61s7T/z/MCxk+9BTTg67nigqiUCbw/YdcV5d7GyMOhmBK7qSesX1ryjcTHAoLI
+	 hruP2xV0ItEBnspVVWzuelNlRQlSnxmLEWcayXY8iVF6b5N0QTF6VbqkhmP8RedOia/oT
+	 QOA4j2kEAb9oq6OJarbozmNZxycl0f+RzNK7ePG+RZS7UlYtCB9u/2b3eAXPivZtGOg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312446;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=vA9iuKo0FiAIwRMeglLyyXE+/y0namQhghzC7nDHpIo=;
-	b=YThZbYwBWtiaCSzzm1Cbe3GkU1bjNUJsXdlQFcH9TEhyqBQL7lpY6+DA+t8HSYiqrtEM
-	 BIQXOljIB5QtycFsFobs8QGvtDBSUC7VGuPCAVI/6U0oBJ0rBVAcoKlJHNZ/EzSNKAP/L
-	 Rc6dUfojsC2m0RhQvOFbbSZX5CBgVDBp+uL+7xeO2fIGUXZ5cDvOK4XqZeiK4Z/sg7ogH
-	 +AbfgIO1/gDyDs+JIrvIx3fKKuPcxDUytrOizVHkZ2Z1LEx8zRx1vT4hWyhdZV8t8rz8K
-	 p3nt7iIZdrtdES3YKVNDtyl49lb56i7oDa1mtv0JPhB8dexehu8DJkbaRIJnq3bUGkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312472;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ZeKq800ywprCskAGivlaolg0M1A+rrCgJsbA5cC7Osc=;
+	b=3Qz4dG6Cq6HQ5R4az7xF+MB/5+81Qk7L5uIQX4HmA3d/XM3UC8Ru9ZrZRhv637uFdNNO
+	 MJIQpsAaQboqW6upnJes5uC0AFbwvkCy4IzvqyvIjrtIs8j4ZllrJvCmXoevY7o0FwVX/
+	 ObgO/rcn0Zjfm/nuMQUmkbcs9Scvjc+WhizdH85HTqlWp/FZdUQ/LZJLA03aZoatevQMh
+	 wdNwdrm0vqtObY1GmZHbf7yZ6lmKJpQf0sefbchAvyBDqyOf6FJEaEwGvoHj0fyvMhrgE
+	 29m50XmyVxq2NT+pKNI8H3A8MpUcVTT8WR8CuDjBmryiQmJStfvZbRY5RMAYNFQqCJw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b="GlZmEjz/";
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=XD+jT51L;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gDCweiXI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 620EA606A32C;
-	Thu,  3 Dec 2026 15:40:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 620EA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25929606A32D
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 15:41:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25929606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=GlZmEjz/;
-	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=XD+jT51L
-Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3EtjH61604969;
-	Thu, 3 Dec 2026 09:40:26 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=vA9iuKo0FiAIwRMeglLyyXE+/y0namQhghzC7nDHp
-	Io=; b=GlZmEjz/azQuCSzsItMzCGmCawjWiIPf8ZYKDyibUOPfBuKUAtNXm1pBm
-	+xToGRzC7PR/a1GTA6F2PIXZbVXq/flHD9q0e4IBBbxLMQS/BK3pwm1NK/gl12Q8
-	+6gPRka2vnaHJLP5DuFrg8yikBpO3ekSrA3eHbZiTcm6G3Y13teV/Y6B3ZZQm72M
-	FmWWx3Fyr/l0EoSwmDjd+uZu6gDibRC51ZR12NpUdXhUgvDQ3VfcAygD2UeG6cNl
-	rOxyRH4z6PF8+1z69p15m4zD+0/HTDhT/Xyg7xR012GPD984W+4KBkP5u8HlXNu1
-	cgEDMFW2YEfH6o+Kn3jyQreYznFRA==
-Received: from ch4pr04cu002.outbound.protection.outlook.com (mail-northcentralusazon11013054.outbound.protection.outlook.com [40.107.201.54])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jay943w8u-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 09:40:25 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hcnHMLk5COvyi3y1MDJ6HlgQVawQY2dzXHfMaTM7O+pN8JrQMM2Kb6qafA6qgOGfCCIETms+3qp1ger84+M3BXUHLGba/I7bj3n6js0VbE5wthrjYaFog2pLlRxpL8fnEw1d3ZV7BxNn3xY4NUbZMAewDDg4X72s62BcP84ovRNDjOoQ2ba1IgUyI3ocnHDrL5HqZqyHwo3mYrhuHPVswk2kdpfYt6bPbR29nxmuqGtzbheUAzLi9hWAVRShoGZDgTBLvth07bANzs3FYWVhVTPup7AsCDPp1XVgXBp50oVgrkaEJra5CVARdbnOfBEk+UjeEHx4/MqrNlfRGaDKbw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vA9iuKo0FiAIwRMeglLyyXE+/y0namQhghzC7nDHpIo=;
- b=LErCcrt8+wQL+XxRQFo+56PpVipoXrnU6UVtaUQDIN/ShwwKhPD6MLB+CuZHYPomDuu4qADw9Wq01mwHvXVd4vnA3GvF0uhVPBfVBbkjhGVKeDOlhtw3s6+d3h1+Fy3xUy5xrSZYiDmPwWkKUK76sRTHZXLgML7C+6FgrkUNTflbQmin17hFjQa3zRbtbF9cBhB4mleuvpeBL7rEB5212/fIRNKEcX298tDgVy6zgJ1wtQNuBpZrwXe9GnNK8aArfh5olm2YQmZo1mbs6nqF3ePf6U4+hUflo8KL+oMVeavPI/Nx9CEvH2ppaHxkSIyJOi0EjsM5h5fqUNq9W3tXzg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.195) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gDCweiXI
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so14687715a12.0
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 07:41:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796312470; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gQZ0B01ffidpN6z2RxJuz0yC4jEXXGceBwQ8CXgUscxcdFzqk9D8KJz5vZ1B88fvrU
+         +oixwdUFJpy7QHFbNMW/ujm6qxqJ2wS/AZZcGm1nUTvxsrCx7leONMzZj+rv0Z3cQI7Z
+         mBXTPOdTb51O7hzTb9fuv7mNF2l0hS2T2d8xgKOH8XPGoNfxBvi/89H45HFHBNvmoEJ4
+         HIlbpHtjlhY/Z/eksi9woAfgrji42oMCOdT0HelJgcQY6/Q+bsImBbufe8AZWiCmZWDY
+         tHF/YTgE3iOz+I1JkRaSttb+XlmLM6IadQl9OKc08tGwQHCNXCEjtgCUxuKcV35jrZeh
+         vbmg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ZeKq800ywprCskAGivlaolg0M1A+rrCgJsbA5cC7Osc=;
+        fh=ko8w0n7s804rCwAgA5UP/e0CbnOOULN4rVL3sE1jL90=;
+        b=HElGlG+HkVzpHvEgHqKd/gSyQKhFoRyREzWz49336OOgsi+J2zV7PqvMHVmm5hFgH1
+         4ltwstueqcDVXfs1vJsS+COiPpMuoQfTYgCGYajwDlpqxGovMVEV9xrioVkV7J50KWUi
+         tUbXUFnmf4uOPm45CsX93spaf9YDTrBCtUqg6rFrm9V182+mjCseJpYHZBEj5eRLOXT7
+         aurilbnb8IgxonFfmr2bV7tckCBUqrHcdCZwfw7oYlfTLvtYhFuITUaL0puDeeR7ILqn
+         gV6pF3lyT0MCN9u31/QG/iDst+Wbej9CxWdIagQShShsNEBWgV+Q88aaAWEa5II8xTsO
+         fxSg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vA9iuKo0FiAIwRMeglLyyXE+/y0namQhghzC7nDHpIo=;
- b=XD+jT51LKrZjoqRoORMW2Gf1oYYmTZJ7+Zv6Zb+XrLoQFa/0wywvqts3KfkoLTqIiVY3X4KpTvpmO1SZBJeQ7M6G95I3TU1snJoab7nw9vUwAwD+rL+NFLIGFOR51bY6PZ2Gfu3DMHoE5OpmoViuIGhUfjDN7eSZrpUoLM7cTlw=
-Received: from MW4PR03CA0078.namprd03.prod.outlook.com (2603:10b6:303:b6::23)
- by IA3PR10MB8705.namprd10.prod.outlook.com (2603:10b6:208:583::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 15:40:18 +0000
-Received: from SJ1PEPF00002318.namprd03.prod.outlook.com
- (2603:10b6:303:b6:cafe::88) by MW4PR03CA0078.outlook.office365.com
- (2603:10b6:303:b6::23) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 15:40:17 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
-Received: from lewvzet201.ext.ti.com (198.47.23.195) by
- SJ1PEPF00002318.mail.protection.outlook.com (10.167.242.228) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 15:40:17 +0000
-Received: from DLEE214.ent.ti.com (157.170.170.117) by lewvzet201.ext.ti.com
- (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 09:39:49 -0600
-Received: from DLEE210.ent.ti.com (157.170.170.112) by DLEE214.ent.ti.com
- (157.170.170.117) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 09:39:49 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE210.ent.ti.com
- (157.170.170.112) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Thu, 3 Dec 2026 09:39:49 -0600
-Received: from [10.249.32.128] ([10.249.32.128])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3FdmoE3828280;
-	Thu, 3 Dec 2026 09:39:48 -0600
-Message-ID: <cb290ad3-b88b-4917-9561-57948f3ee1da@ti.com>
-Date: Thu, 3 Dec 2026 09:39:48 -0600
+        d=gmail.com; s=20260707; t=1796312470; x=1796917270; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZeKq800ywprCskAGivlaolg0M1A+rrCgJsbA5cC7Osc=;
+        b=gDCweiXI8k5LfevoNBrHajpL4X7e4eSUJ/A3KR0HHGMyJ/hrS01kqH5dGwubReVZ7j
+         gMPAW2LiVLVYbpx2LO4S3MHF+mZIhIywqUwowiwNmtcJuMh/853Bi5d+j2XDZ30KQ9xQ
+         zEoKSXkLaB9Q5gqYTTzZB7JTXWNYP+nxDP80S1KqUIHUn/3gwgv++HYezEI2SHU2jJ9W
+         D3hJolovElGfBX8U5poPWPyD95q3jvUeBcCq+0QL/zyBHhI8Lf3TzpjA9u4uIrdbgOxX
+         afqBSiJ+kByEHzf2CXqCH4r0QWBUKC2rFElBJCrOQFdmGwDPJEvH4w/HZ5W/qifygLKx
+         /rnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796312470; x=1796917270;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZeKq800ywprCskAGivlaolg0M1A+rrCgJsbA5cC7Osc=;
+        b=E5K9sHa+4/8NujqwNvRTOHoFVjnwoldbXS+xLtPi0EMJsY1CMCu3mfJbmoDQYEVH4E
+         9vyRGNCSN8EmE+AimSQroaEWCpiQSq544FL1IOl4iAcoDtr8fCoywaro6tK3tYyaioYn
+         7zUZrdAzZa10udtsihe8T3X97ABHU17HSFeeI89HFbp4YQnDPDdIcd0pOPofs6FBLmtT
+         n2Zpuy2n+FYiqaIojo+U0GOwT2qWhuumUfvuLta4/KyYGzDkV6Mx3QrfGioB709PuOC+
+         T0J+upd7I8RfJeCZfGzvLvnKYwjPtLIihISDtXiJb1U8gGq9BGpFGUtMYw4nPkgyBPUN
+         V74A==
+X-Forwarded-Encrypted: i=1; AL+hErHi4cghg3O3SBD6KJAVvZ7oBF4yv4APqQkF+5c6qpkQKbJf/gpjjrnNHhreeFPgYO7YyIfQ/CY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+FSfaKpyXfzopp8T8NGl8PF5dQpn3igtmeDHIpKHL3tISLjqBB
+	oYks1abMhLBicixFRSvmmNMWkkGlJLbY8F4yn8HWnI39BVfXU9LGaKopJk0fvMsWmnRc5qvn7Gt
+	xw71dxAAhBfYi6tFogY/HKXbfv2emHdo=
+X-Gm-Gg: AZFdTZfcKdknyOe/10GwYaGLOnI38sRdfSvo36brRTj4vfjrL9wdYzt3tVqZbPAmlXq
+	UY9mcs4iNL+pvATQLSY7A7VJJWHvAkjnQYFkavzGa/zZJm2OqiEcMrlovptqIXtUgrsS8SwbBu7
+	Ne1uT4XMDHNNmQb42jlQEBtXqKG+SX8SlEPBlFGR9OWf7iDNCkCpaDjHQB1JCBgq2kqO30X5CZD
+	PS6Rc+tjNTyjUhJn0TK/ANzj2qLzSumbZSRMCXC0uogK+0oLC/Jdd123OMdPE2zxajMFxAnZbCm
+	9axDFzYT9yGZ2cJMjvNuTwABk+Bj8XeAWFM1PuZZVmlKtzgtbxiRqdk2HmgQivLuHR8FHfPFsRi
+	L49EuuGUg0BhpGWSRRQu4CpjDv5xCQW1GBv4q9yzrNdhlkOg43qRj4hphNcbrYm/tsQ==
+X-Received: by 2002:a05:6402:1d4f:b0:6bc:a904:b39f with SMTP id
+ 4fb4d7f45d1cf-6bca904b9b6mr1132818a12.0.1796312470071; Thu, 03 Dec 2026
+ 07:41:10 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -133,198 +104,316 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soc: ti: wkup_m3_ipc: Use the device's own state in
- remove()
-To: Nhat Tran <nhat.tranminhk2@gmail.com>, Nishanth Menon <nm@ti.com>,
-        "Santosh Shilimkar" <ssantosh@kernel.org>
-CC: <linux-arm-kernel@lists.infradead.org>, <linux-omap@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-References: <20261120141139.55783-1-nhat.tranminhk2@gmail.com>
-Content-Language: en-US
-From: Andrew Davis <afd@ti.com>
-In-Reply-To: <20261120141139.55783-1-nhat.tranminhk2@gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF00002318:EE_|IA3PR10MB8705:EE_
-X-MS-Office365-Filtering-Correlation-Id: 64ea4fab-255e-49ec-8c69-08df5153bb13
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|376014|82310400026|1800799024|10067099003|56012099006|261009223027099003|261022105027099003|261021121427099003|261102123227099003|261102130727099003|261026140227099003|261028144727099003|261026121527099003|18002099003|22082099003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	logy2urEV9HaYONIhwMKaLdqEGAts5j0VkmYFGgtAe9xU6a13+qaRZ3hMESDtaFAZzdkRyFXSn+pdFStdirqdhZWX+nA9aVtlfhm11RIn38WkWSDob5OusHZrLJbwD+XAgAVlNR8aAK88eDEpUtPOWFmv4Tuu/QorXiPwvXN3QK85kp/weADMyJ28jwKgq6CqSXbQwDupzt+qiQBzAWITjD0RgJUl+netnTltx7qHNTeSsbN+nqItEHTEXh4mvGHwMNMdxEs7Icq4UdkRnXsAmwgWc13fdSR84Jiut8kP2K4Pwj156IYrV95IWtRttKu3+bdGj/QbO6t0l57eJ/OaJYpTcvV2UFemA5LW8IwBOx6U98AWBnSqXXoEbh06bVsceyWAEI3mApiY0p9a4HYyQnQCu6wGYRpD0a68s2wiCwok1f/iHOnaJJOvOTX5cgTuNYm1f0VMHlp96Qgt60nrWnh97TIWq4y1xJch4Zi39NJsatHztM0xLM5pROCKSPTAJ+bL34KhS17xbeAAqw59CMA6/vNikuvE8iAGEwAJdVqWcYygM9zntM6meGL+cKpOH4/dR+jAGmyRC3G3EWFT4xj1ZeSeJZsbm1U8NHQWpUAlhGePEUpzyXeA3O1KZyg/8nDjhnDdRUcWW4LQaxFUbpJs4cbDzSiHvr7pngipUF7TODYDAP6xEXjyNhiFNhVxYQIPs0JD6dM2SyS+CMOCQ==
-X-Forefront-Antispam-Report:
-	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(376014)(82310400026)(1800799024)(10067099003)(56012099006)(261009223027099003)(261022105027099003)(261021121427099003)(261102123227099003)(261102130727099003)(261026140227099003)(261028144727099003)(261026121527099003)(18002099003)(22082099003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	j6i3fIRGoaT6IdWIemnpW8CnSnf5d4f9QE5HI722KLhuSVSYtczpo5F2irZ3RvqUWeSDkSpdZKrkpIwpxPwpXETtcEYe9Att8nu12gnHRCR4bmTZ6bOpJFACsCMHieKhdH4qgoparyifNnxHshihVy4Frbt+/q4vQ5okkwKSxYST56s6KU28jWGQDxsAa/SwaEHpm/GCVmfG+soznUWsCGh4DJ/agV/N50UgcvFQXr8wKzCDwPRMNimk6jpiwbhn55c5sEoFQexA9hceoruYbsd3AoWdze7OG37XgHgwUP43FpiH7BvNFoomvTP5YMFoUL531BY8/CcoWnNpu0SDgBvZSXpYzvZJNWeVQZrUJdTvDaWoAbTAn3c9uNbA+8H9eT1nedXJYF9HVSpN8uPRB7psNodkbG6wniew/zONZMlDJzOxw6hOI4YEDKUY8ztm
-X-Exchange-RoutingPolicyChecked:
-	Im3dq2b9jxgMTZF+chRFs2q8DB/8olsxhWqur/w4VfGUnNy3o0NL5X/wHG7rfcffssJoC3hXu4us9Ge1gpn1CElb47/EoFq/NWKIpmdAjsW7DQnbnvmS+u6oAnS63G4UD6l5xRqhW7XebvnOte0A5eFkOEOHj/dugVik5ByI03bfl6pIiZ79aAkQizM/lmyPBU2PRsj0Gj3z4TQ8iE5qV22KchFrDY6jJFF0UvEPFH1jNqgLVsSOsW9+KVqjmjX2j/h+RRl3vps45dsvHH5CPjvk4CbkBAoM6DRUCCu8RGJzOP15jZ6y7I7BTcmVDdIiyljZPPEeC5D/J1g6QiFVTg==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 15:40:17.1292
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 64ea4fab-255e-49ec-8c69-08df5153bb13
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF00002318.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR10MB8705
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MiBTYWx0ZWRfX0XTltuDQILay
- WpBNDJs1WKpHYP4UWB/7Cr+Vy1YpO+fC+Hz65rsDBr1+sskurgnMnkA9fSvYwj1F/6HgoCVBog7
- dvGZws+RczXXHx9Dkhq83QccsusSVKM=
-X-Proofpoint-ORIG-GUID: wKxJECZBD2are3ta2BXNHwe9KdRMZxeX
-X-Authority-Analysis: v=2.4 cv=XNil2ghE c=1 sm=1 tr=0 ts=6b118d6a cx=c_pps
- a=ikWRpWbkSoEIfbFFe8At+Q==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=dzBAFaJc3rahMIb3_dMA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MiBTYWx0ZWRfX+f9pJ418TUz1
- Nso0C02Xh0mug7TjQSCiM5EAb0+28zpvE+w3yc0ZWqaPl02L0D7gUS5LRVsE7PKiT/k32GFHtOy
- QNRFKs6mTyZNPe8rOCJI/EY0QrEzZMd60sQf8LzRj0H/+xGoBr5tn82MGtcpCyogQLM8122w+ju
- uQDkGqsdd7kfEhZaUM2O5tBqWr7Iwe/bjYsr4i0wqBnxX7mAjaTKMUoU9kzdmpU6KR/DArojZAI
- uTQLClArUNSoLurzZV4DtAHtUIU5sNTxeIS+arbOkMvFDrvaAUXsCf1b/mCF/celW8KLkkrXJqC
- YzDw8LU+rdSEd3nZegio7q7Oe5Wi370tMJNR5SyvgfNEr8Olabq2GngOUqgjCoWenXEW7fAXLxc
- Mgp35aVcS6AZEOwT3V+UlS7csR4aPRXzL8SOlg84a1Xr36v2tiN15lN/gqM8TKH/3Wav4AfKcTY
- scruftuJbWu8PaBd0RQ==
-X-Proofpoint-GUID: wKxJECZBD2are3ta2BXNHwe9KdRMZxeX
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
- impostorscore=0 adultscore=0 clxscore=1011 spamscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030062
+References: <CA+m4KrCh1XOQ7GzVYtUYaZ43TzXbQBf7tzhypxwVi4Mr24qYmA@mail.gmail.com>
+ <CA+m4KrANgBTDgyKsnNHw-DKsqASBi6o=rBLJhXtCGyPa+tPr9Q@mail.gmail.com>
+In-Reply-To: <CA+m4KrANgBTDgyKsnNHw-DKsqASBi6o=rBLJhXtCGyPa+tPr9Q@mail.gmail.com>
+From: Pengyu Luo <mitltlatltl@gmail.com>
+Date: Thu, 3 Dec 2026 23:40:17 +0800
+X-Gm-Features: Aa3M54rWsTpFDeJI-ZBQF8F20PGlorb6Tycq6g9CRhGz_KclHLox0yfif7o6fNY
+Message-ID: <CAH2e8h6mC0e_RThptXvwNe6WKqq-Dqk=YFszRR++g_Lrze2=mQ@mail.gmail.com>
+Subject: Re: [PATCH v3 1/2] usb: typec: ucsi: gaokun: Distinguish empty
+ updates from EC errors
+To: Lee Youngjoon <getfeus@gmail.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans de Goede <hansg@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, platform-driver-x86@vger.kernel.org, 
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 11/20/26 8:11 AM, Nhat Tran wrote:
-> wkup_m3_ipc_remove() tears down the driver through the global
-> m3_ipc_state pointer. That pointer is only set by the rproc boot thread
-> once rproc_boot() succeeds, while probe returns success regardless of
-> the boot result. If the wkup_m3 firmware cannot be loaded, for example
-> because the driver is built in and probes before the root filesystem
-> holding am335x-pm-firmware.elf is mounted, m3_ipc_state stays NULL and
-> unbinding the driver dereferences it.
-> 
-> On a BeagleBone Black (AM335x):
-> 
->    wkup_m3_ipc 44e11324.wkup_m3_ipc: rproc_boot failed
->    # cd /sys/bus/platform/drivers/wkup_m3_ipc
->    # echo 44e11324.wkup_m3_ipc > unbind
->    Unable to handle kernel NULL pointer dereference at virtual address 00000064 when read
->    Internal error: Oops: 5 [#1] SMP ARM
->    PC is at wkup_m3_ipc_remove+0xc/0x48
->    LR is at device_release_driver_internal+0xbc/0x144
->    Call trace:
->     wkup_m3_ipc_remove from device_release_driver_internal+0xbc/0x144
->     device_release_driver_internal from unbind_store+0x50/0x74
->     unbind_store from kernfs_fop_write_iter+0x11c/0x1d4
->     kernfs_fop_write_iter from vfs_write+0x2a8/0x3f8
->     vfs_write from ksys_write+0x60/0xe0
->     ksys_write from ret_fast_syscall+0x0/0x54
-> 
-> The same happens when the mailbox the driver depends on is unbound.
-> 
-> Store the per-device state as driver data in probe and use it in
-> remove(), so the debugfs entries, the mailbox channel and the rproc
-> reference taken in probe are released whether or not the M3 was
-> booted. rproc_shutdown() already returns -EINVAL for a remote processor
-> that is not running.
-> 
-> Tested on a BeagleBone Black with the firmware not loaded at probe
-> time: unbinding the driver directly or through the mailbox no longer
-> oopses, and repeated unbind/bind cycles rebind and boot the M3 again.
-> 
-> Fixes: cdd5de500b2c ("soc: ti: Add wkup_m3_ipc driver")
+On Tue, Dec 1, 2026 at 6:52=E2=80=AFPM Lee Youngjoon <getfeus@gmail.com> wr=
+ote:
+>
+
+Hi, Youngjoon. Patch did not apply cleanly with the base commit you provide=
+d.
+
+> A failed port-register read returns the same sentinel as an empty update
+> mask. The USB notification handler then acknowledges an update without
+> valid register contents. Refresh also overwrites the port count used to
+> bound the array allocated at probe.
+>
+> Validate the port count reported by the EC against the space for port
+> records in the D3 reply. Use that count for the lifetime of the device.
+> Reject inconsistent counts and out-of-range update bits before using a
+> port. On a connector timeout, consume only an update for that connector.
+>
+
+Please use the register name or 0xd3, I was just a bit confused about
+the only _D3_.
+
+> Build the PAN acknowledgment mask in the UCSI driver after selecting a
+> valid port. Write zero for a genuinely empty USB event. This also avoids
+> shifting by the negative no-update sentinel in the EC driver. Passing
+> the mask to the EC driver leaves it with no need for a second port count
+> or another D3 read.
+>
+> Fixes: 00327d7f2c8c ("usb: typec: ucsi: add Huawei Matebook E Go ucsi dri=
+ver")
+> Fixes: 7636f090d02e ("platform: arm64: add Huawei Matebook E Go EC driver=
+")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
+> Signed-off-by: Lee Youngjoon <getfeus@gmail.com>
 > ---
-
-Good find, but this fix is incomplete. You'll end up with the same NULL
-dereference in `wkup_m3_ipc_resume()` should we go into suspend before
-firmware is loaded, same for debugfs access before firmware.
-
-The core issue is that `m3_ipc_state` being set is used both to signal
-the core is available, and access the device structure in functions that
-can't get it through other means. It would be betterto split these two
-which also solves the issue here. Basically after probe `m3_ipc_state`
-should always be set to prevent NULL dereference and a different signal
-variable added/used for available check, something like:
-
-
-> diff --git a/drivers/soc/ti/wkup_m3_ipc.c b/drivers/soc/ti/wkup_m3_ipc.c
-> index eb6074a67ba3b..b351623079f16 100644
-> --- a/drivers/soc/ti/wkup_m3_ipc.c
-> +++ b/drivers/soc/ti/wkup_m3_ipc.c
-> @@ -547,7 +547,7 @@ static const char *wkup_m3_request_wake_src(struct wkup_m3_ipc *m3_ipc)
+>  drivers/platform/arm64/huawei-gaokun-ec.c     | 16 ++---
+>  drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c   | 64 ++++++++++++-------
+>  .../linux/platform_data/huawei-gaokun-ec.h    |  4 +-
+>  3 files changed, 47 insertions(+), 37 deletions(-)
+>
+> diff --git a/drivers/platform/arm64/huawei-gaokun-ec.c
+> b/drivers/platform/arm64/huawei-gaokun-ec.c
+> index ac21f732d..ed9a1deee 100644
+> --- a/drivers/platform/arm64/huawei-gaokun-ec.c
+> +++ b/drivers/platform/arm64/huawei-gaokun-ec.c
+> @@ -445,27 +445,21 @@ int gaokun_ec_ucsi_get_reg(struct gaokun_ec *ec,
+> struct gaokun_ucsi_reg *ureg)
+>  EXPORT_SYMBOL_GPL(gaokun_ec_ucsi_get_reg);
+>
+>  /**
+> - * gaokun_ec_ucsi_pan_ack - Ack pin assignment notifications from EC
+> + * gaokun_ec_ucsi_write_pan_ack - Ack pin assignment notifications from =
+EC
+>   * @ec: The gaokun_ec structure
+> - * @port_id: The port id receiving and handling the notifications
+> + * @mask: Bit of the port being acknowledged, or zero for an empty updat=
+e
+>   *
+>   * Ack pin assignment notifications (used by UCSI subdriver).
+>   *
+>   * Return: 0 on success or negative error code.
 >   */
->  static void wkup_m3_set_rtc_only(struct wkup_m3_ipc *m3_ipc)
+> -int gaokun_ec_ucsi_pan_ack(struct gaokun_ec *ec, int port_id)
+> +int gaokun_ec_ucsi_write_pan_ack(struct gaokun_ec *ec, u8 mask)
 >  {
-> -       if (m3_ipc_state)
-> +       if (m3_ipc_state->available)
->                 m3_ipc_state->is_rtc_only = true;
+> -       u8 ec_req[] =3D MKREQ(0x03, UCSI_REG_WRITE, 1);
+> -       u8 data =3D 1 << port_id;
+> -
+> -       if (port_id =3D=3D GAOKUN_UCSI_NO_PORT_UPDATE)
+> -               data =3D 0;
+> -
+> -       refill_req_byte(ec_req, &data);
+> +       u8 ec_req[] =3D MKREQ(0x03, UCSI_REG_WRITE, 1, mask);
+>
+>         return gaokun_ec_write(ec, ec_req);
 >  }
->  
-> @@ -569,7 +569,7 @@ static struct wkup_m3_ipc_ops ipc_ops = {
->   */
->  struct wkup_m3_ipc *wkup_m3_ipc_get(void)
+> -EXPORT_SYMBOL_GPL(gaokun_ec_ucsi_pan_ack);
+> +EXPORT_SYMBOL_GPL(gaokun_ec_ucsi_write_pan_ack);
+>
+
+Then should you update your another series? This conflicts with your
+another series. BTW, I didn't read the cover, it is overly verbose, I
+think this series is not so complicated, could you please write a
+concise one?
+
+>  /* ---------------------------------------------------------------------=
+-----
+> */
+>  /* EC Sysfs */
+> diff --git a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+> b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+> index 56f8bbab9..ebb58d4f4 100644
+> --- a/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+> +++ b/drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
+> @@ -33,6 +33,9 @@
+>  #define GAOKUN_HPD_STATE_MASK  BIT(4)
+>  #define GAOKUN_HPD_IRQ_MASK    BIT(5)
+>
+> +#define GAOKUN_UCSI_PORT_DATA_SIZE     2 /* DCC and DDI bytes per port *=
+/
+> +#define GAOKUN_UCSI_ANY_PORT           (-1)
+> +
+>  #define GET_IDX(updt) (ffs(updt) - 1)
+>
+>  #define CCX_TO_ORI(ccx) (++(ccx) % 3) /* convert ccx to enum
+> typec_orientation */
+> @@ -217,7 +220,7 @@ static void gaokun_ucsi_port_update(struct
+> gaokun_ucsi_port *port,
+>                                     const u8 *port_data)
 >  {
-> -       if (m3_ipc_state)
-> +       if (m3_ipc_state->available)
->                 get_device(m3_ipc_state->dev);
->         else
->                 return NULL;
-> @@ -584,7 +584,7 @@ EXPORT_SYMBOL_GPL(wkup_m3_ipc_get);
->   */
->  void wkup_m3_ipc_put(struct wkup_m3_ipc *m3_ipc)
->  {
-> -       if (m3_ipc_state)
-> +       if (m3_ipc_state->available)
->                 put_device(m3_ipc_state->dev);
+>         struct gaokun_ucsi *uec =3D port->ucsi;
+> -       int offset =3D port->idx * 2; /* every port has 2 Bytes data */
+> +       int offset =3D port->idx * GAOKUN_UCSI_PORT_DATA_SIZE;
+>         unsigned long flags;
+>         u8 dcc, ddi;
+>
+> @@ -273,23 +276,29 @@ static void gaokun_ucsi_port_update(struct
+> gaokun_ucsi_port *port,
+>         spin_unlock_irqrestore(&port->lock, flags);
 >  }
->  EXPORT_SYMBOL_GPL(wkup_m3_ipc_put);
-> @@ -601,7 +601,7 @@ static int wkup_m3_rproc_boot_thread(void *arg)
+>
+> -static int gaokun_ucsi_refresh(struct gaokun_ucsi *uec)
+> +/* Return a one-based connector number, zero for an empty mask, or an er=
+rno. */
+> +static int gaokun_ucsi_refresh(struct gaokun_ucsi *uec, int expected)
+>  {
+> -       struct gaokun_ucsi_reg ureg;
+> +       struct gaokun_ucsi_reg reg;
+>         int ret, idx;
+>
+> -       ret =3D gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
+> +       ret =3D gaokun_ec_ucsi_get_reg(uec->ec, &reg);
+
+ureg =3D> reg, this adds three lines dummy changes. Please revert it.
+
 >         if (ret)
->                 dev_err(dev, "rproc_boot failed\n");
->         else
-> -               m3_ipc_state = m3_ipc;
-> +               m3_ipc_state->available = true;
->  
->         return 0;
->  }
-> @@ -695,6 +695,8 @@ static int wkup_m3_ipc_probe(struct platform_device *pdev)
->                 goto err_put_rproc;
->         }
->  
-> +       m3_ipc_state = m3_ipc;
-> +
->         wkup_m3_ipc_dbg_init(m3_ipc);
->  
->         return 0;
-> @@ -708,6 +710,8 @@ static int wkup_m3_ipc_probe(struct platform_device *pdev)
->  
->  static void wkup_m3_ipc_remove(struct platform_device *pdev)
->  {
-> +       m3_ipc_state->available = false;
-> +
->         wkup_m3_ipc_dbg_destroy(m3_ipc_state);
->  
->         mbox_free_channel(m3_ipc_state->mbox);
-> diff --git a/include/linux/wkup_m3_ipc.h b/include/linux/wkup_m3_ipc.h
-> index 5e1b26f988e22..f4a8ab45ee306 100644
-> --- a/include/linux/wkup_m3_ipc.h
-> +++ b/include/linux/wkup_m3_ipc.h
-> @@ -29,6 +29,7 @@ struct wkup_m3_ipc {
->         int isolation_conf;
->         int state;
->         u32 halt;
-> +       bool available;
->  
->         unsigned long volt_scale_offsets;
->         const char *sd_fw_name;
+> -               return GAOKUN_UCSI_NO_PORT_UPDATE;
+> +               return ret < 0 ? ret : -EIO;
+> +       if (reg.num_ports !=3D uec->num_ports)
+> +               return -EIO;
+>
+> -       uec->num_ports =3D ureg.num_ports;
+> -       idx =3D GET_IDX(ureg.port_updt);
+> +       if (!reg.port_updt)
+> +               return 0;
+> +       if (reg.port_updt & ~(BIT(reg.num_ports) - 1))
+> +               return -EPROTO;
+>
+> -       if (idx < 0 || idx >=3D ureg.num_ports)
+> -               return GAOKUN_UCSI_NO_PORT_UPDATE;
+> +       idx =3D expected >=3D 0 ? expected : GET_IDX(reg.port_updt);
+> +       if (idx < 0 || idx >=3D uec->num_ports || !(reg.port_updt & BIT(i=
+dx)))
+> +               return -ENODATA;
+>
 
+I think this is over-checked, is the i2c communication so unreliable?
+
+> -       gaokun_ucsi_port_update(&uec->ports[idx], ureg.port_data);
+> -       return idx;
+> +       gaokun_ucsi_port_update(&uec->ports[idx], reg.port_data);
+> +       return idx + 1;
+>  }
+>
+>  static void gaokun_ucsi_handle_usb_mode(struct gaokun_ucsi_port *port)
+> @@ -305,7 +314,7 @@ static void gaokun_ucsi_handle_usb_mode(struct
+> gaokun_ucsi_port *port)
+>         port->state.mode =3D port->mode;
+>         port->state.alt =3D &port->dp_alt;
+>
+> -       if (idx >=3D uec->num_ports) {
+> +       if (idx < 0 || idx >=3D uec->num_ports) {
+>                 dev_warn(uec->dev, "altmode port out of range: %d\n", idx=
+);
+>                 return;
+>         }
+> @@ -321,23 +330,23 @@ static void gaokun_ucsi_handle_usb_mode(struct
+> gaokun_ucsi_port *port)
+>                                           connector_status_connected :
+>                                           connector_status_disconnected);
+>
+> -       gaokun_ec_ucsi_pan_ack(uec->ec, port->idx);
+> +       gaokun_ec_ucsi_write_pan_ack(uec->ec, BIT(idx));
+>  }
+>
+> -static void gaokun_ucsi_usb_notify_ind(struct gaokun_ucsi *uec)
+> +static void gaokun_ucsi_usb_notify_ind(struct gaokun_ucsi *uec, int expe=
+cted)
+>  {
+> -       int idx;
+> +       int num;
+>
+>         if (!uec->ucsi->connector) { /* slow to register */
+>                 dev_err_ratelimited(uec->dev, "ucsi connector is not init=
+ialized yet\n");
+>                 return;
+>         }
+>
+> -       idx =3D gaokun_ucsi_refresh(uec);
+> -       if (idx =3D=3D GAOKUN_UCSI_NO_PORT_UPDATE)
+> -               gaokun_ec_ucsi_pan_ack(uec->ec, idx); /* ack directly if =
+no update */
+> -       else
+> -               gaokun_ucsi_handle_usb_mode(&uec->ports[idx]);
+> +       num =3D gaokun_ucsi_refresh(uec, expected);
+> +       if (!num && expected =3D=3D GAOKUN_UCSI_ANY_PORT)
+> +               gaokun_ec_ucsi_write_pan_ack(uec->ec, 0);
+
+I hardly remember the hardware behaviors. So the empty event is only
+passed from the USB event? You can explain this in the commit message
+in concise instead of the verbose count and range check explanation.
+
+> +       else if (num > 0)
+> +               gaokun_ucsi_handle_usb_mode(&uec->ports[num - 1]);
+>  }
+>
+>  /*
+> @@ -366,10 +375,13 @@ static void
+> gaokun_ucsi_handle_no_usb_event(struct gaokun_ucsi *uec, int idx)
+>  {
+>         struct gaokun_ucsi_port *port;
+>
+> +       if (idx < 0 || idx >=3D uec->num_ports)
+> +               return;
+> +
+
+If we validate the data from EC all the time, then why don't we write
+a wrapper and put the basic check in it.
+
+Best wishes,
+Pengyu
+
+>         port =3D &uec->ports[idx];
+>         if (!wait_for_completion_timeout(&port->usb_ack, 2 * HZ)) {
+>                 dev_warn(uec->dev, "No USB EVENT, triggered by UCSI EVENT=
+");
+> -               gaokun_ucsi_usb_notify_ind(uec);
+> +               gaokun_ucsi_usb_notify_ind(uec, idx);
+>         }
+>  }
+>
+> @@ -383,7 +395,7 @@ static int gaokun_ucsi_notify(struct notifier_block *=
+nb,
+>         switch (action) {
+>         case EC_EVENT_USB:
+>                 gaokun_ucsi_complete_usb_ack(uec);
+> -               gaokun_ucsi_usb_notify_ind(uec);
+> +               gaokun_ucsi_usb_notify_ind(uec, GAOKUN_UCSI_ANY_PORT);
+>                 return NOTIFY_OK;
+>
+>         case EC_EVENT_UCSI:
+> @@ -411,8 +423,14 @@ static int gaokun_ucsi_ports_init(struct gaokun_ucsi=
+ *uec)
+>         int i, ret, num_ports;
+>         u32 port;
+>
+> -       gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
+> +       ret =3D gaokun_ec_ucsi_get_reg(uec->ec, &ureg);
+> +       if (ret)
+> +               return ret < 0 ? ret : -EIO;
+>         num_ports =3D ureg.num_ports;
+> +       if (!num_ports || num_ports > ARRAY_SIZE(ureg.port_data) /
+> GAOKUN_UCSI_PORT_DATA_SIZE)
+> +               return -EINVAL;
+> +       uec->num_ports =3D num_ports;
+> +
+>         uec->ports =3D devm_kzalloc_objs(dev, *uec->ports, num_ports);
+>         if (!uec->ports)
+>                 return -ENOMEM;
+> diff --git a/include/linux/platform_data/huawei-gaokun-ec.h
+> b/include/linux/platform_data/huawei-gaokun-ec.h
+> index faa15d315..9e7b8ab93 100644
+> --- a/include/linux/platform_data/huawei-gaokun-ec.h
+> +++ b/include/linux/platform_data/huawei-gaokun-ec.h
+> @@ -13,8 +13,6 @@
+>  #define GAOKUN_UCSI_READ_SIZE  (GAOKUN_UCSI_CCI_SIZE + GAOKUN_UCSI_MSGI_=
+SIZE)
+>  #define GAOKUN_UCSI_WRITE_SIZE 24 /* 8B CTRL, 16B MSGO */
+>
+> -#define GAOKUN_UCSI_NO_PORT_UPDATE     (-1)
+> -
+>  #define GAOKUN_SMART_CHARGE_DATA_SIZE  4 /* mode, delay, start, end */
+>
+>  /* ---------------------------------------------------------------------=
+-----
+> */
+> @@ -74,6 +72,6 @@ int gaokun_ec_ucsi_write(struct gaokun_ec *ec,
+>                          const u8 req[GAOKUN_UCSI_WRITE_SIZE]);
+>
+>  int gaokun_ec_ucsi_get_reg(struct gaokun_ec *ec, struct gaokun_ucsi_reg =
+*ureg);
+> -int gaokun_ec_ucsi_pan_ack(struct gaokun_ec *ec, int port_id);
+> +int gaokun_ec_ucsi_write_pan_ack(struct gaokun_ec *ec, u8 mask);
+>
+>  #endif /* __HUAWEI_GAOKUN_EC_H__ */
