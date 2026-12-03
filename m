@@ -1,53 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325238;
-	b=dGXu5VPXQC3pONcQb5tVnxO9DlHrLo2TtqM0O3bgGMtQ8qTn8Kq8UI7uh1geD785/8rU
-	 NNEjdsv6Su54FsPIy6qC77zvKo2RXQy23NHimp0x4+Nzt/sA8P24HvpA7UiaIv02Uhes7
-	 lidAXO3EvlCglmKnF7rM0HKl4nWU5debpq1TY5YdUcTsZJrWEdqE6d0EgcUo6k1aI5+cN
-	 3G8rTBNqVPgUTVJwT4MLkeNJQw6PK46+PPEDNMwGud2GrnELp2u3k3pJ79Eyy2ph7Pyhg
-	 i9X2/clFaUm9nPieG+BLH+f0vJkjDyZ6Zhl7ZrvXrnETHKmjklk0kkN39fDi4IcEu2Q==
+	t=1796325254;
+	b=0UOy5X/UKEOSw+g3VBa98h9aXnhbASVwhjIF0WLZEx3a5eEsQuUmbM1M30mJoidLXIsh
+	 WNTitaJ4Gi7KpOBbgHwZ6uVe27tlmoIav+kbDoE2W0pTg2qPwmCqUS4JHuOr9bhcb+a5+
+	 Oh3o3MG4HPSwGfYzYrgEdcmVxf620J4EZza4I3t6rVg7QN8ojvcth4ZKGP7OQh2wp4GyB
+	 1R6+rPYBxsV8lQi9wPvSRtncBw9Kg4WoADedmTPXstw/tFbQidc/FHp6nK7GDFM0pwAGd
+	 /diy15uH+wDF3R1M1Mdd6nbwmktvU2gd0gkuVj6lPWB8nbluQjm7byHDRlDxS3RvHMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325238;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CKnK6yVpFdPnKEebpy7s8jbhAGoC6UFJWcOBkVAIQiY=;
-	b=xFpaCPLNFCqCgypNPCNMXYQKRcjrxK1hCprAMo9wkXFWUziFz6irXsHR9cz9SxNAXnzh
-	 28oOHD4daeSlKALdqKLGDUQDyAPgbwkQb7ZFv54khjLxlTe6jFYlFUHUj3cIYYF0yhrm/
-	 B72xi5kQwnHdmdSp7B5OZuwvvxRiPIk7kaOTps0ZSLWukFy3+TdI4DJPmjva4k80W8Zy6
-	 Bi7KXfT/oMxZk/6jY2cg6nRqnTnWiz4C0y26WjGvJJSX/5qp2wQveiroVTsrL3Vn58VI7
-	 4ghuObKqI/QADutCXbOKBsg0h7KKJJ+TlUiInDhm19+8BKYcG6b9l1Y71W9ujaysLQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325254;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EzSKZ9IC7OVHidoHxX1hRNfNzNT0301u7mQdEmySCUE=;
+	b=OudbKsRNpZDP5eWvYiE8Qq91AnKdCfS/z49uDl8K6yFt8EM0L5Yzmg7jGWMQKdnqLc7F
+	 r9HMR7dkXBHj3mKceHONeVlr2SZsG3gcJgajmeTyEIeMW2tE3+IH4NG4vhfpdJJ9dmxLQ
+	 y33Ywf5rn/2xhHgQycA+Vq+AA8kcvPRmwsgzaMPTv1rPUURiHbDAebNHfyqdTrDLV4koI
+	 ok4dFI6xcDZ8YozuOOEcy+InJRcJ23USS4WNHcH7woj3pxxb3kO13qtXmrTprBJDCQThU
+	 3qSNUDcabA82L4Tm6o2ljERS49wvlSD7WxLMMYSjPZ8Xf5FRmD2H8K59Eh0YPpwWxwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ou3jI4TD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMFQyhvJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5075606A33C;
-	Thu,  3 Dec 2026 19:13:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE0BF606A32D;
+	Thu,  3 Dec 2026 19:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ou3jI4TD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 610D71F0092C;
-	Thu,  3 Dec 2026 19:13:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMFQyhvJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C1901F000C2;
+	Thu,  3 Dec 2026 19:14:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325238;
-	bh=CKnK6yVpFdPnKEebpy7s8jbhAGoC6UFJWcOBkVAIQiY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ou3jI4TDnl03d9m9wSW8jqLS3iHhVNJsf0yAWxslzH7V3hWP5sSkNTyfTFJLQ12Ky
-	 1LW36Ooj7BqtqAOg9gxGzrwzvSf4+qWyPzC+xt712Pwuw37TLz6d8j+ylPjbMMtT70
-	 Me3OFtipGSwa+4HpoXLiNON2Kd+vR+SzOg++DN2Q8SqlXy1D74nStfDNDHIJxlIHIy
-	 2XOP1ZwGKgctYHEW1QVlx+iIjEEvo8XMgT/rjnd9TUMltlqLiRLshH3N5uuzg6Dd6t
-	 BgJYylIY+cO1BCIHsl+4s09crxplZAOE60nvCDWOJBrEAK14Lectmxptw5NOikZzCK
-	 liLR1LmBH+waA==
-Date: Thu, 03 Dec 2026 09:13:57 -1000
-Message-ID: <2c277706a4a46a7540dbdfeef8a1d225@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Christian Brauner <brauner@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, Chengming Zhou <zhouchengming@bytedance.com>, Johannes Weiner <hannes@cmpxchg.org>, Reinette Chatre <reinette.chatre@intel.com>, Babu Moger <babu.moger@amd.com>, driver-core@lists.linux.dev, linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, stable@vger.kernel.org
-Subject: Re: [PATCH] kernfs: check the active count only before a node's first activation
-In-Reply-To: <20261203113949.1415267-1-shakeel.butt@linux.dev>
-References: <20261203113949.1415267-1-shakeel.butt@linux.dev>
+	s=k20260515; t=1796325254;
+	bh=EzSKZ9IC7OVHidoHxX1hRNfNzNT0301u7mQdEmySCUE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=mMFQyhvJrD1rqUiNPYOr5o6pcozHjgl216hHWsdCWVrYdD0+y7LXc9WiHbbah1Tm3
+	 ieSKPhx4dGCHHZLS0unWxpTGK8NmrTnTKIN/gOKx/7z1XELXmXZCJ2R1GpJ+0R+gU7
+	 qyIhIg8IV0gEjQhC1dzWyLk3cq3YXyoBR86R3C0s7SF98AQiOILWaYkZfBF5DHo9jb
+	 oVvkDVWslkjape9rO6ybDgvb7HYyPIcPFuJPLi0NaO+MqI9I1MZ+RXLVHvP45zAjdc
+	 aV2oM3uc12ClQoDLR0jzesdRYGmw7UcYNpScnc3U443Tp/xMhrXWu5y5Q5tACL9y0D
+	 SjPU9VYt3FJoA==
+Message-ID: <1e16caf1-c4ee-4af5-bcf6-5faacd987703@kernel.org>
+Date: Thu, 3 Dec 2026 20:14:07 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,54 +51,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling
+ QMan and BMan
+To: Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Anthony Pighin <anthony.pighin@nokia.com>
+Cc: Madalin Bucur <madalin.bucur@nxp.com>,
+ Claudiu Manoil <claudiu.manoil@nxp.com>,
+ Camelia Alexandra Groza <camelia.groza@nxp.com>,
+ "linuxppc-dev@lists.ozlabs.org" <linuxppc-dev@lists.ozlabs.org>,
+ "linux-arm-kernel@lists.infradead.org"
+ <linux-arm-kernel@lists.infradead.org>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>,
+ lkml <linux-kernel@vger.kernel.org>
+References: <20261203160158.766599-1-anthony.pighin@nokia.com>
+ <AM0PR04MB119140B526AAAD4A5DC387C19EC4B2@AM0PR04MB11914.eurprd04.prod.outlook.com>
+ <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 03:39:49AM -0800, Shakeel Butt wrote:
-> Writing 0 and then 1 to cgroup.pressure hides a cgroup's pressure files
-> and shows them again with kernfs_show(). If a PSI trigger is written to
-> one of these files at the same time, the show can hit this warning:
->
->   WARNING: fs/kernfs/dir.c:1480 at kernfs_activate_one+0xe6/0xf0
->   Call Trace:
->    kernfs_show+0xa8/0xe0
->    cgroup_pressure_write+0x17c/0x220
->    cgroup_file_write+0x17f/0x440
->    kernfs_fop_write_iter+0x20c/0x2d0
->
-> The trigger writer breaks its active protection in cgroup_kn_lock_live()
-> and waits for cgroup_mutex. The hide cannot wait for the writer, because
-> it holds cgroup_mutex. The writer then takes its reference back with
-> kernfs_unbreak_active_protection(), so the hidden node has one active
-> reference. If the show runs before the writer drops it,
-> kernfs_activate_one() warns. The count is still correct: the writer
-> drops the reference when it finishes.
->
-> Nothing can hold an active reference before a node's first activation,
-> so check the count only then, before the early return, which also
-> covers a node that is hidden at that point. resctrl can hit the same
-> warning since commit 2d77f9768850 ("fs/resctrl: Prevent deadlock and
-> use-after-free in info file handlers"): its info file handlers break
-> active protection on files it hides and shows. Commit 071d8e4c2a3b
-> ("kernfs: Relax constraint in draining guard") relaxed the same check in
-> kernfs_should_drain_open_files().
->
-> Tested in a VM with commit 8996b7c8174a ("kernfs: recheck of->released
-> after acquiring the active reference") applied, which fixes a separate
-> crash in the same test. Six threads write PSI triggers while another
-> thread writes 0 and 1 to cgroup.pressure for 15 seconds. Without this
-> change the warning fired in all 8 runs, also when an unprivileged user
-> does all of it in a delegated cgroup. With it, there was no warning in
-> 11 runs, though a debug counter showed the show still found the extra
-> reference. The kernfs and cgroup selftests pass.
->
-> Fixes: 783bd07d095b ("kernfs: Implement kernfs_show()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 
-Acked-by: Tejun Heo <tj@kernel.org>
 
-Thanks.
+Le 03/12/2026 à 18:01, Vladimir Oltean a écrit :
+> Hi Anthony,
+> 
+> On Thu, Dec 03, 2026 at 06:41:07PM +0200, Madalin Bucur wrote:
+>>> -----Original Message-----
+>>> From: Anthony Pighin <anthony.pighin@nokia.com>
+>> <snip>
+>>> Subject: [PATCH] soc: fsl: qbman: flush the private memory before enabling
+>>> QMan and BMan
+>>>
+>>> QMan and BMan do not snoop the CPU caches when accessing their private
+>>> memory (FQD, PFDR and FBPR). The LS1043A DPAA reference manual
+>>> describes
+>>> these as non-coherent regions owned by QMan and BMan, and says that
+>>> BMan
+>>> starts writing its free list as soon as FBPR_AR[SIZE] is set.
+>>>
+>>> On arm64 the driver never cleans the FBPR area from the CPU caches, so
+>>> stale dirty lines remain there. A line written back after BMan has
+>>> stored an FBPR at that address overwrites it. A zeroed FBPR yields eight
+>>> zero-address buffers and loses the link to the next one, truncating the
+>>> pool. A frame received into such a buffer crashes the DPAA Ethernet
+>>> driver (x4 is phys_to_virt(0)):
+>>>
+>>>    Unable to handle kernel paging request at virtual address ffff4bcd800000f8
+>>>    Internal error: Oops: 96000005 [#1] PREEMPT SMP
+>>>    pc : rx_default_dqrr+0x30c/0x530 [fsl_dpa]
+>>>    lr : rx_default_dqrr+0x2fc/0x530 [fsl_dpa]
+>>>    x5 : 0000000000000000 x4 : ffff4bcd80000000 x3 : ffffdec2e49fe008
+>>>    Call trace:
+>>>     rx_default_dqrr+0x30c/0x530 [fsl_dpa]
+>>>     __poll_portal_fast+0x190/0x1b0
+>>>     qman_p_poll_dqrr+0x1c/0x30
+>>>     dpaa_eth_poll+0x30/0xc0 [fsl_dpa]
+>>>    PHYS_OFFSET: 0xffffb43280000000
+>>>
+>>> Commit 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
+>>> setup")
+>>> started zeroing FQD and PFDR through a cacheable mapping and flushed it
+>>> because QMan's accesses are non-coherent, but only on PPC. On arm64,
+>>> memunmap() leaves the dirty lines in place, so QMan is also exposed.
+>>>
+>>> This was reproduced on an LS1043A by dirtying a line over a record that
+>>> BMan had just written, letting it be written back and acquiring the
+>>> buffers again. Groups of eight zero-address buffers came back and the
+>>> pool chain was cut short.
+>>>
+>>> Clean and invalidate the private memory to the point of coherency before
+>>> handing it to QMan or BMan, on arm64 as well as PPC.
+>>>
+>>> Fixes: e868adf21c0a ("soc/fsl/qbman: Enable FSL_LAYERSCAPE config on
+>>> ARM")
+>>> Fixes: 97777078d695 ("soc/fsl/qbman: Rework QBMan private memory
+>>> setup")
 
---
-tejun
+
+>>> +/*
+>>> + * QMan and BMan access their private memory without snooping the CPU
+>>> + * caches, so no line of it may be held in a cache once the hardware is
+>>> + * given the region.
+>>> + */
+>>> +static inline void dpaa_flush_private_mem(void *ptr, size_t size)
+>>> +{
+>>> +#if defined(CONFIG_PPC)
+>>> +     flush_dcache_range((unsigned long)ptr, (unsigned long)ptr + size);
+>>> +#elif defined(CONFIG_ARM64)
+>>> +     dcache_clean_inval_poc((unsigned long)ptr, (unsigned long)ptr +
+> 
+> Technically here, dcache_clean_poc() is sufficient, correct? Cache flush
+> is what we need, not necessarily invalidate (there are no subsequent reads).
+> 
+> Note that we already have this distinction in the existing dpaa_flush()
+> and dpaa_invalidate() macros. These are only implemented for PPC, however.
+> I am not requesting you to reuse these macros on arm64, because that
+> would create a larger change than the minimal fix for the issue.
+> But once cache maintenance operations are also implemented on arm64,
+> dpaa_flush_private_mem() should be replaced by dpaa_flush(), not by
+> dpaa_invalidate(). And while on PPC they map to the same primitives
+> (hence the latter being mapped to the former), on arm64 they don't.
+
+On powerpc, shouldn't dpaa_invalidate() call invalidate_dcache_range() 
+instead ?
+
+Christophe
+
