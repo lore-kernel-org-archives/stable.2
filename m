@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796264558;
-	b=ovLkBeLYq1+w+614XBgFfT76LZnAMIIqX4R5Lx2CMkXd6uhaEFJqGXLV5DONWqT9pRMm
-	 bgJih3tx2ob1TnRlBC4FD1W8em8E0soJYjiUQd7KohyRnFMqMkBvX5j5afr9iAtVoBfS4
-	 yw8Wdlhv6YbyMYBQE++tMRjHz7aKCClh3jHmqCmCeQ+ErlWB/wu63aI5BQFt9/YeeuRCC
-	 pZhLytZw9C40CNPLSFDjIm0VvxY4axmfAGArDLrxy+wNzSDn43WwtPh72fqxqux6RW2Mn
-	 6EV/jpK8DkQyQRCRjkmP70SrwtZQ2Fkp074DYODo8kidLXjpi+fiuVUWpibf2JGo+JA==
+	t=1796264706;
+	b=frhovWeFhRIJ73c5R+bBvoGSxO4PAS82kzucUNTWxqtE96noNFLPRg191+Tz7WcjriJQ
+	 Q6LNCSnqoXEAX0+Ghp3GxvVWlG/q8l1KzrzqBmeQTL526TuJI1y5KHCxpmlbsZ73VXZ/y
+	 QnkIRPBMcWBtzye3F1F/3j0Fn0XRw1AXfeEKrv2f6imWVDJdUPb9bQRsjKPBu887NjFYh
+	 OIyObpIvnnogAG8WHXeM4m8hCbhg+HdpV9IBQwumSbIJ3EMCv6lv+VIj9rH8JvmdK3Ndk
+	 2GPzuIS4alQkA89D4kDiacJVZW4EdBHfWp8CUe1FmpC1AbDcux7FY89McHQyMYeeVlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796264558;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Nf9B5rCzKwz3WUSOD7YGwv5Qsox3KwOQb7Qhe6YzPNs=;
-	b=klZypr9kAWkucJWmHQRpu3T8jn5di8YMClcKTUKgnmbydPNIlLH5MJz4oguibRzvZlFv
-	 IVCAqmOo3Yy67D7B8c6sXoADKSn6mn43l31jg1BKw/Mx0bgQ39HlUa7Fq4A43zkAiS7oH
-	 Nisr2lMBodc+WSU3GaKBXf829CB45SxxKJCMMkEb4wiZ/kKU6FwPM7TXHh4WXN4/nWdZf
-	 5szMQpNjbMeslUpL4n6Y9j+EEsiPRRhltE2bO+vBrfUcxAWcO5ZVP+1Q1ccodApPq9Xwh
-	 MDrevFR0Je0yteasvKMzSnakxUf4Ei6YgtSHuTtDQ9ZmUspIbj8yjJM39qWxlzNcLkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264706;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=kkatH1QAX02pFKcY0FPLTAVE6oZBHUoogOatU1zmR2c=;
+	b=XJ9MAJYWy0p82cXkFwr7pJho66mH1x0wQ0yh6uTZjWN5ABAzp8sgQcgxxWEjO8cFESPg
+	 nCBg8kMqH1G2/dnL7WqsRTT7CtYuNIY0Ih1RIlCDnuzB7OAcd6HC7w0ZFk68JRyRX4xf+
+	 rAABCMim2LfXtzYY1d8deAcUUGRkS21X5TDfF9xxVPIEpf2BLxrTvAg3XCiTCgdZbXthm
+	 QOsDIOiRDwKEDjNpgeRQmdl0mGOYgulCSOix2uKFdabpHywsUCkB9EOB8LYl+4fWn9Xi9
+	 HR14/aUJuIc9hurcuKeEGUnt9MN2WUZCUyFpkiiyKS1YTu+m6h7KiYVMs6gosdr0ODA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=modal.com;
-	spf=pass smtp.mailfrom=modal.com;
-	dkim=pass header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=LXhqHQvu;
-	arc=none smtp.remote-ip=209.85.219.48
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7192A606A337
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 02:22:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7192A606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=modal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=modal.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=modal.com header.i=@modal.com header.a=rsa-sha256 header.s=google header.b=LXhqHQvu
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-9213922de73so133589956d6.1
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 18:22:37 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B04C606A322;
+	Thu,  3 Dec 2026 02:25:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B04C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=modal.com; s=google; t=1796264556; x=1796869356; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Nf9B5rCzKwz3WUSOD7YGwv5Qsox3KwOQb7Qhe6YzPNs=;
-        b=LXhqHQvuIev0kt1OKhZbKGIbrhgq+5+wzaWwrXvhx3vPGV9o4yqWz84Y/qE939agGN
-         ZRlk/+2kSmlHixcmtwxMyhvnpLvUPktOV77c0RZVlBViWl7lBvh133C5OLCfGOba3Yy7
-         5NqPJBjd4yTI5WUWk4wdtQbfc8nbEB+0SJ8lKo6+RF+eYS3XPwrQOvNamNQlv3EpFPBp
-         gOFjJADQx1TA8iFyarGfNsUrVb4hLwBHO54URpc/EPVZoEkaNYdh4i8N0blVma7aMWgi
-         eep1OE+BeLey6KVk9oOw2yBoynpyjpnSKbDOMnh2SztUpM15qT67xVZrH96QO/B4L9u+
-         g+XA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796264556; x=1796869356;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nf9B5rCzKwz3WUSOD7YGwv5Qsox3KwOQb7Qhe6YzPNs=;
-        b=voh/48v4ziLYWV367v9SKSMNKDQHPQov0TXZ0KgMA57jLsjvDBFjtT2gj05sPWs8Mw
-         aUU5BwZjvHN33vl34lKcvkHOGsmv4Cgmd366WANvCXqNseCryHoHpMq1hgojdkYEFGV5
-         fFfo/ECVYoZbv0qpZLeDqAuEXK5cxcLcgGqohtStkPBTlAnhZ1N3QE+YMxE4FvQamoS9
-         fHslubbuz7UeZDI2W0JlB28JEMFCZ+k5OCC1GzGWHCAEnj2PFKdWvHjIFbkhbSWO0bzU
-         Bi+fcHGGk7kqYuDTo+6ynYcT5kgIlNU/0WmQ1tryms5zF3ugNKdjKj8+pIYXM4Xjdjq7
-         2d1Q==
-X-Forwarded-Encrypted: i=1; AL+hErFp9dPVcNxUXauunASVmjyCEp54Aqj1uo5SR1pFjk3Kshkfoz+sUQ8KN6drmr3Td+Rkz40mYZc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+7zPSRiGwHJstq4PyR8wJLI46ILpBwCrI1BpSSxn1J3Fpq6Xye
-	lm4SUPIGQvCYhT3XbhKK8k19iKQkGigPEv7polUnZfTq48gv+2aVyFtdN+csnHvxFic=
-X-Gm-Gg: AZFdTZdDHosPrMkzB4POL7f69TX254U8wnID4ahnrVdI+SxEKCaDRrLya2Fo1lkAlo0
-	NSTUKCeJbOJM5vghcLZ/wSlVOOtFaJ13uQKicFBfRxljlHVO68rPICUkxHf7K8d+8LnWaXBxAky
-	zCq/QuVe1GRHlYmC23k5xI18DFV9N7xm6pBPE6fkxu90Du2mHg6PI+JSyp7feLechyAsUjLZvIO
-	2KheV3J4OHZAC+7BDjqD7LH3WmKmHihz4J5GMVV1bPAH+IZZiqgX57COo40xmxEphGyyKuZGIrs
-	NeqEk6WsnmviYbuwHFexmv6I+MXI7O7w+c3rJ24Am53BUaq58UUE3+ZC0lF/1JZscxkV26Y+hNh
-	VxrWoFnhkhcnDmcOo5mdGF4nmB3Na0nu05ZISlqcaXLAC6ii3BQ+DCJGECr75JA+9Zw1BApgAz9
-	bNdCbnboz195UkjMk76X8yf9+++HGZkmBF6ob4Cfs/RmEVgo6B/xY1XFrkFqyAPumnWu+iohXUt
-	ORt9BcUEK8fQ7U0v4t/Sbp+FyoJPS0FzfRbTNRgxuBtX/lygOXC7uyXPDq/aiz+l4g1/aQGkpkw
-	ntN9QR+qqHPoNHPwM4BeFtiBueBmhF56JS9WHQ4XJrJSM69Htq8CLeEWmKbNCgyiY89FWPEAPlT
-	YpqYN1D2lZiYZgmocRw==
-X-Received: by 2002:a05:6214:41a0:b0:921:b98f:7b7e with SMTP id 6a1803df08f44-921b98f7ba6mr162115816d6.36.1796264556259;
-        Wed, 02 Dec 2026 18:22:36 -0800 (PST)
-Received: from devbox-amit-63ec.ec2.internal (ec2-44-214-141-241.compute-1.amazonaws.com. [44.214.141.241])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9217fd18b2asm211195766d6.21.2026.12.02.18.22.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 18:22:35 -0800 (PST)
-From: Amit Prasad <amit@modal.com>
-To: apopple@nvidia.com,
-	brauner@kernel.org,
-	viro@zeniv.linux.org.uk
-Cc: jack@suse.cz,
-	willy@infradead.org,
-	djwong@kernel.org,
-	alison.schofield@intel.com,
-	nvdimm@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	Amit Prasad <amit@modal.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] fsdax: check the mapped length for all dax_iomap_direct_access() callers
-Date: Thu,  3 Dec 2026 02:21:38 +0000
-Message-ID: <20261203022139.1022927-2-amit@modal.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261203022139.1022927-1-amit@modal.com>
-References: <20261203022139.1022927-1-amit@modal.com>
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=kkatH1QAX0
+	2pFKcY0FPLTAVE6oZBHUoogOatU1zmR2c=; b=5Ry4jgdc7JH07AOicJ2WING6jv
+	qLu4LAfL9wtGk5C2Mf6u8xOQYwN0+eaFv00eQx8HtX3HBDgsHN5zgxFql6ho6diP
+	UtzRCVVJTvFYDDIPGW3yb7VYR0KqKmkqQ6juB2pbSyoV4Zg8EHlWiSmhD2hRQzXr
+	SF0cS6zx+pohMbkRs=
+Received: from q.localdomain (unknown [113.200.174.40])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkAWOwHY0hBrb39+Ag--.89S2;
+	Thu, 03 Dec 2026 10:24:48 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Bluecherry Maintainers <maintainers@bluecherrydvr.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH v2] media: tw5864: Keep video state alive until the last file is closed
+Date: Thu,  3 Dec 2026 10:24:24 +0800
+Message-Id: <20261203022424.22126-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,80 +60,183 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkAWOwHY0hBrb39+Ag--.89S2
+X-Coremail-Antispam: 1UD129KBjvJXoW3GF1Utry3GFW5Xw4fCFy8Zrb_yoWxGrW5pa
+	95JFyYyay7tF4DCanrJw42gF95uan3X3yrGFWUGw10qrsxWFy8JrWfXFyUXFy8Xa97Cayj
+	qFyYga1DWr45uF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvvb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4j6r4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGw
+	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	MxkF7I0En4kS14v26r126r1DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r
+	4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
+	67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
+	x0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
+	z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73Uj
+	IFyTuYvjxUgaL9DUUUU
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUQCWsQNsxXfwAAs3
 
-dax_direct_access() may map fewer pages than asked for, e.g. when a
-device-mapper target ends the range early. dax_iomap_direct_access()
-checks the length only for callers that also ask for a pfn, so the
-dax_iomap_copy_around(), dax_unshare_iter(), and
-dax_range_compare_iter() methods may use memory outside the device's
-returned range. Additionally, dax_iomap_iter() passes
-dax_iomap_copy_around() the remaining length of the write instead of the
-length the device mapped.
+Unbinding a TW5864 device while a video file is open can leave that file
+pointing to freed driver state. The input, video_device, VB2 queue and
+control handler are embedded in a devres allocation. Unregistering the
+video nodes does not wait for all open files to be closed, but remove
+frees the control handlers immediately and devres then frees the inputs.
+Closing an old file or registering a new video node can consequently
+access freed memory.
 
-Thus, unshare, dedupe, and copy-on-write writes which cross these
-boundaries can read/write to out-of-range data and corrupt it.
+Allocate the parent independently of devres and free it from the
+v4l2_device release callback. The references taken for registered video
+nodes then keep the parent alive until all files have gone away. Release
+each control handler and input mutex from the video_device release
+callback, after file-handle and event cleanup has finished. Hold a PCI
+device reference for the same lifetime.
 
-Check the length in dax_iomap_direct_access() for every caller, and
-limit the length that dax_iomap_iter() passes to dax_iomap_copy_around()
-to the mapped range, so that these out-of-range operations fail with an
-error instead.
+Keep the initial V4L2 reference until probe failure or remove has finished
+cleaning up the hardware, queues and buffers. Explicitly free the managed
+IRQ before cancelling frame work so the handler cannot queue new work
+after the work has been drained or outlive the parent allocation.
 
-A PMD-sized copy-on-write fault with a short source now fails with
-SIGBUS instead of silently copying out-of-range data.
-
-Fixes: e28cd3e50f30 ("fsdax: output address in dax_iomap_pfn() and rename it")
-Fixes: ff17b8df224b ("fsdax: introduce dax_iomap_cow_copy()")
+Fixes: 34d1324edd31 ("[media] pci: Add tw5864 driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Amit Prasad <amit@modal.com>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
- fs/dax.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/fs/dax.c b/fs/dax.c
-index 9d161d7ef3ef..0bb029e6a1eb 100644
---- a/fs/dax.c
-+++ b/fs/dax.c
-@@ -1281,11 +1281,13 @@ static int dax_iomap_direct_access(const struct iomap *iomap, loff_t pos,
- 		rc = length;
- 		goto out;
+Notes (codex-tw5864-lifetime-v2-final):
+    Changes in v2:
+    - Rebase onto media-committers.git next at d99d0a5a82f5 to address the
+      Media CI application failure reported for v1. That tree still uses
+      devm_kzalloc() in the code being replaced, while v1 was generated
+      against a tree using devm_kzalloc_obj().
+    - Keep the resulting driver source unchanged from v1. The target tree
+      already provides kzalloc_obj(); only the patch base/context changes.
+    
+    v1: https://lore.kernel.org/r/20261202120303.15306-1-23159100078@stu.xidian.edu.cn
+    
+    Validation: strict checkpatch, git am without three-way fallback, tree
+    comparison, and an x86_64 W=1 build of drivers/media/pci/tw5864/ with
+    KASAN and lock debugging enabled. No hardware runtime test was performed.
+    
+    OpenAI Codex assisted with source analysis, fix preparation, rebase,
+    commit-message drafting and validation commands. The requested work was
+    to keep TW5864 state alive across unbind with open files and to rebase
+    the fix for the Media CI target tree.
+
+ drivers/media/pci/tw5864/tw5864-core.c  | 25 +++++++++++++++++++++----
+ drivers/media/pci/tw5864/tw5864-video.c | 11 +++++++++--
+ 2 files changed, 30 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/media/pci/tw5864/tw5864-core.c b/drivers/media/pci/tw5864/tw5864-core.c
+index 6ec8bce4ac4fef522fd7fe4522548348530527b4..1fd6e9ba256a2da413e046ba40f947044658f2cb 100644
+--- a/drivers/media/pci/tw5864/tw5864-core.c
++++ b/drivers/media/pci/tw5864/tw5864-core.c
+@@ -238,25 +238,35 @@ static void tw5864_timer_isr(struct tw5864_dev *dev)
  	}
--	if (!pfnp)
--		goto out_check_addr;
- 	rc = -EINVAL;
- 	if (PFN_PHYS(length) < size)
- 		goto out;
-+	if (!pfnp) {
-+		rc = 0;
-+		goto out_check_addr;
-+	}
- 	if (*pfnp & (PHYS_PFN(size)-1))
- 		goto out;
+ }
  
-@@ -1688,18 +1690,19 @@ static int dax_iomap_iter(struct iomap_iter *iomi, struct iov_iter *iter)
- 			break;
- 		}
- 
-+		map_len = PFN_PHYS(map_len);
-+		map_len -= offset;
-+		if (map_len > end - pos)
-+			map_len = end - pos;
++static void tw5864_release(struct v4l2_device *v4l2_dev)
++{
++	struct tw5864_dev *dev =
++		container_of(v4l2_dev, struct tw5864_dev, v4l2_dev);
 +
- 		if (cow) {
--			ret = dax_iomap_copy_around(pos, length, PAGE_SIZE,
-+			ret = dax_iomap_copy_around(pos, map_len, PAGE_SIZE,
- 						    srcmap, kaddr);
- 			if (ret)
- 				break;
- 		}
++	pci_dev_put(dev->pci);
++	kfree(dev);
++}
++
+ static int tw5864_initdev(struct pci_dev *pci_dev,
+ 			  const struct pci_device_id *pci_id)
+ {
+ 	struct tw5864_dev *dev;
+ 	int err;
  
--		map_len = PFN_PHYS(map_len);
- 		kaddr += offset;
--		map_len -= offset;
--		if (map_len > end - pos)
--			map_len = end - pos;
+-	dev = devm_kzalloc(&pci_dev->dev, sizeof(*dev), GFP_KERNEL);
++	dev = kzalloc_obj(*dev);
+ 	if (!dev)
+ 		return -ENOMEM;
  
- 		if (recovery)
- 			xfer = dax_recovery_write(dax_dev, pgoff, kaddr,
--- 
-2.54.0
+ 	snprintf(dev->name, sizeof(dev->name), "%s:%s", DRIVER_NAME,
+ 		 pci_name(pci_dev));
+ 
++	dev->pci = pci_dev_get(pci_dev);
++	dev->v4l2_dev.release = tw5864_release;
+ 	err = v4l2_device_register(&pci_dev->dev, &dev->v4l2_dev);
+ 	if (err)
+-		return err;
++		goto free_dev;
+ 
+ 	/* pci init */
+-	dev->pci = pci_dev;
+ 	err = pcim_enable_device(pci_dev);
+ 	if (err) {
+ 		dev_err(&dev->pci->dev, "pcim_enable_device() failed\n");
+@@ -308,6 +318,11 @@ static int tw5864_initdev(struct pci_dev *pci_dev,
+ 	tw5864_video_fini(dev);
+ unreg_v4l2:
+ 	v4l2_device_unregister(&dev->v4l2_dev);
++	v4l2_device_put(&dev->v4l2_dev);
++	return err;
++free_dev:
++	pci_dev_put(dev->pci);
++	kfree(dev);
+ 	return err;
+ }
+ 
+@@ -317,13 +332,15 @@ static void tw5864_finidev(struct pci_dev *pci_dev)
+ 	struct tw5864_dev *dev =
+ 		container_of(v4l2_dev, struct tw5864_dev, v4l2_dev);
+ 
+-	/* shutdown subsystems */
++	/* Drain the IRQ handler before cancelling the work it can schedule. */
+ 	tw5864_interrupts_disable(dev);
++	devm_free_irq(&pci_dev->dev, pci_dev->irq, dev);
+ 
+ 	/* unregister */
+ 	tw5864_video_fini(dev);
+ 
+ 	v4l2_device_unregister(&dev->v4l2_dev);
++	v4l2_device_put(&dev->v4l2_dev);
+ }
+ 
+ static struct pci_driver tw5864_pci_driver = {
+diff --git a/drivers/media/pci/tw5864/tw5864-video.c b/drivers/media/pci/tw5864/tw5864-video.c
+index 0a08708e52b08283074db66611969312762182a8..593c01641c081c6c35e70209e4936a9052e71b94 100644
+--- a/drivers/media/pci/tw5864/tw5864-video.c
++++ b/drivers/media/pci/tw5864/tw5864-video.c
+@@ -918,11 +918,19 @@ static const struct v4l2_ioctl_ops video_ioctl_ops = {
+ #endif
+ };
+ 
++static void tw5864_video_release(struct video_device *vdev)
++{
++	struct tw5864_input *input = video_get_drvdata(vdev);
++
++	v4l2_ctrl_handler_free(&input->hdl);
++	mutex_destroy(&input->lock);
++}
++
+ static const struct video_device tw5864_video_template = {
+ 	.name = "tw5864_video",
+ 	.fops = &video_fops,
+ 	.ioctl_ops = &video_ioctl_ops,
+-	.release = video_device_release_empty,
++	.release = tw5864_video_release,
+ 	.tvnorms = TW5864_NORMS,
+ 	.device_caps = V4L2_CAP_VIDEO_CAPTURE | V4L2_CAP_READWRITE |
+ 		V4L2_CAP_STREAMING,
+@@ -1190,7 +1198,6 @@ static int tw5864_video_input_init(struct tw5864_input *input, int video_nr)
+ static void tw5864_video_input_fini(struct tw5864_input *dev)
+ {
+ 	vb2_video_unregister_device(&dev->vdev);
+-	v4l2_ctrl_handler_free(&dev->hdl);
+ }
+ 
+ void tw5864_video_fini(struct tw5864_dev *dev)
+
+base-commit: d99d0a5a82f54a169b45b81a5da8a0985008a205
 
