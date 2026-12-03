@@ -1,64 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326621;
-	b=qXGFgvFfai6DFStju+JdvC1DGtNovh1/O2ky3+cSCEd2Jf6pVdQGZ85K5uRlbpatZhHh
-	 8HZose4OOIX+0Y0pGHbENOKSpPPFJ7ec6f/O0WtRwaRd28Zwb2TBJduc2HI0peja8WMvf
-	 Ot7BDyfcMGrPySxV+kOeIxkN2y0we/FzXLLfkiew/2pfig9TbO8Q9xBrcFysjeARpIqvy
-	 qtLF/Kx6XAyPDSdwgw/Kh9qdFeyHDYY49/Gy/77HYU1wOk/KtpmmXKxn/Pzw7BcAZfL9k
-	 vELJU9wrbSHwwHhflInCfR6/NU4dM7krlsq7f7jHs3WxkkcReDCfMZfHSNyYeWzdHIA==
+	t=1796326630;
+	b=OK62txd//mldgSXYehn76zj4Fhb2HCirMCvh8JgH6GICw06dTF7kShV2f0O2VRH0rU0a
+	 OW8mNk5LDnM/pu57mzRT4CAWxAYTgijK8W29qWbmAkWDFvDRr+/FartHCp6ibiLnPXawL
+	 jWaLewH5NRJLXiS9V2QYsmvGOUA/bxRPaPLIA4o0qlfxanXFGsyplkQScQve9vaGRfQ7m
+	 10f3S1j1WuQ4SeP7DRad9X01ZzuAIgujfjJ4OLsno60jeOOtIJo0KwlmdFauABstFDeM+
+	 Mjaqsq9UehaTaMcMsOOvWPU4+YGlaBLj8qu18n4gaVNdxqiJ4AHr7pU71MAUiwWHQ1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326621;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jLMWOlaTWn48PeDz+fLHEvdE4q6wHP+yYmAZkK+gV/w=;
-	b=QazEW06yPBxDGYD1LLcEG2Qbbg1ON9nBwYHGlItCl8QKp2mwUgm2OD/ihRtQn169Q3k9
-	 uMba8Y+7QP2z+Z7tGToSNWaMVz2cgjI4mUa/8wk+htZqKvA+5JwdZchF1iycKjvLuaEFM
-	 q1Ubma1OEiB1WnkLj8RGrYNhaV4MQfkSwOO6zn9mSV6SfzszrR88CoRjWXs2spKWfqxzQ
-	 4ySA+ZIJP+2bdkXh0ZRdM8iM0HqBQRugIaFzuFXP8uBoZBVWczhchagoBScqb51dGqgVK
-	 RNztuh5HOOjEwW9pdgBHbhj4v0IbS9opcFaZSZY6oooI+w6c83hNDdLCXQkClCBYHvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326630;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=B1a+tg/XTMfK7G2ftDBxNEg2pwJ+ejl43CsOkrkuk1Y=;
+	b=oVr24xOGYjbXP/hw9UXnpLjyYsS0wwiRcMR2MDKWo75ZqkMRqQoZtRkK6jx8iF3/Z3YZ
+	 Xr65PcRF8c9PBykJmCoVZs5KvAOf5SHQEQhSyAoXdvzZaz1ZuhKrAB+5heUz8URtIGDAP
+	 CRBJFwzUL3FzvKDwC5/ClUcwM93WbtBRGlEt9/YJFXoQUz9vZFH8dMsEC10Hc+fgnbL8b
+	 3dK/uidErbycMEfvG4ThsthXTYnSSdmphQRsBjC6162PA/RL5FSt7he0K9A6at6UHeFbW
+	 XfTy+JL4hiY4g6QIXH5LdiesAgxokvHLQ+i0Fx91+Fc93XlDSFo3UqI/cMN6mabQYSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BF36haVO;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QEPm8caA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3598360A261A;
-	Thu,  3 Dec 2026 19:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C971960A3808;
+	Thu,  3 Dec 2026 19:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BF36haVO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FD6D1F000CE;
-	Thu,  3 Dec 2026 19:37:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=QEPm8caA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8667B1F000CE;
+	Thu,  3 Dec 2026 19:37:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796326620;
-	bh=jLMWOlaTWn48PeDz+fLHEvdE4q6wHP+yYmAZkK+gV/w=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BF36haVOnqbVrtt5iIX9FIR1s77WgdCNJbLhlcKwfwKlOAo+Ax8Q05aj9/P7LJadY
-	 BjbflPPljg42LBgTK+CCOsRt36iMlR9hzbS4TztdnZ40OVTbvHX0UW8OexHZmcKHAH
-	 Q+ltJio9qzwabo8gLPrjrbbLZbDA3cbsI5QNRNO4=
-Date: Thu, 3 Dec 2026 11:36:59 -0800
+	d=linux-foundation.org; s=korg; t=1796326630;
+	bh=B1a+tg/XTMfK7G2ftDBxNEg2pwJ+ejl43CsOkrkuk1Y=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=QEPm8caAEuVYIJbqAj7JG72WT0J4/JiwjIKSu+SL5uAYBkvB0V0ogrTucsXbjn8Kg
+	 lNxANbbylE7Sl8KEa+JsYKuVuBVSEs8tLcZv+3/Gnkud+aybKYU2nY4O5ONpdK/3jY
+	 aMJR9nEUcN93jp+XgbwoPqPy1p3rnw+GjM1rZ0r4=
+Date: Thu, 03 Dec 2026 11:37:10 -0800
+To: mm-commits@vger.kernel.org,zohar@us.ibm.com,stable@vger.kernel.org,
+	nicstange@gmail.com,karthik@pereq.eu,herbert@gondor.apana.org.au,
+	ebiggers@kernel.org,dmitry.kasatkin@gmail.com,clement@cryspen.com,
+	dan@pereq.eu,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Mimi Zohar <zohar@us.ibm.com>, Dan Carpenter <dan@pereq.eu>, Herbert Xu
- <herbert@gondor.apana.org.au>, Nicolai Stange <nicstange@gmail.com>,
- Karthik Bhargavan <karthik@pereq.eu>, =?ISO-8859-1?Q?Cl=E9ment?= Blaudeau
- <clement@cryspen.com>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>, "stable@vger.kernel.org"
- <stable@vger.kernel.org>, "linux-crypto@vger.kernel.org"
- <linux-crypto@vger.kernel.org>, "linux-integrity@vger.kernel.org"
- <linux-integrity@vger.kernel.org>, Roberto Sassu
- <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
-Message-Id: <20261203113659.a6384cb3f8c412a754d9ab57@linux-foundation.org>
-In-Reply-To: <20261203184528.GD2267@sol>
-References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
-	<20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
-	<axEJzXaPNmEYtgSG@stanley.mountain>
-	<20261203064437.GA69004@sol>
-	<dc14dcfbd1a0ff17aabc36593276341fe78e3cf4.camel@us.ibm.com>
-	<20261203184528.GD2267@sol>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+In-Reply-To: <20261202-digsig_send-v1-1-2797f094dac3@pereq.eu>
+References: <20261202-digsig_send-v1-1-2797f094dac3@pereq.eu>
+Subject: + lib-digsig-fix-error-pointer-dereference-in-digsig_verify_rsa.patch added to mm-nonmm-unstable branch
+Message-Id: <20261203193710.8667B1F000CE@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,25 +54,85 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Thu, 3 Dec 2026 10:45:28 -0800 Eric Biggers <ebiggers@kernel.org> wrote:
 
-> > Eric, that sounds fine. At some point, the original IMA v1 signature format
-> > should be deprecated and removed. It played an important role at the time, but
-> > was replaced relatively quickly with sigv2 to support other hash algorithms.
-> > 
-> > Would you be willing to review Dan's fixes?
-> > 
-> 
-> For the series:
-> 
-> Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+The patch titled
+     Subject: lib/digsig: fix error pointer dereference in digsig_verify_rsa()
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     lib-digsig-fix-error-pointer-dereference-in-digsig_verify_rsa.patch
 
-Thanks.  I'll grab this series as presumably any new arrangements will
-take a bit of setup.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/lib-digsig-fix-error-pointer-dereference-in-digsig_verify_rsa.patch
 
-As usual, if someone else merges this material I'll drop the mm.git
-copy.
+This patch will later appear in the mm-nonmm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
+
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: Dan Carpenter <dan@pereq.eu>
+Subject: lib/digsig: fix error pointer dereference in digsig_verify_rsa()
+Date: Wed, 02 Dec 2026 15:20:28 +0300
+
+Patch series "lib/digsig: fix some bugs in digsig".
+
+Pereq is doing formal verification work.  These are some bugs we found.
+
+* Dereferencing an error pointer on the error path
+* Not implementing the RFC correctly
+* Allowing garbage bytes after a signature
+
+Fixing the last two bugs is just about correctness and they don't
+actually affect real life.
+
+
+This patch (of 3):
+
+This error path calls mpi_free() with an error pointer which will
+crash.  Set the "in" pointer to a NULL instead.
+
+Link: https://lore.kernel.org/20261202-digsig_send-v1-0-2797f094dac3@pereq.eu
+Link: https://patch.msgid.link/20261202-digsig_send-v1-1-2797f094dac3@pereq.eu
+Fixes: 03cdfaad491e ("lib/mpi: mpi_read_from_buffer(): return error code")
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>
+Cc: Nicolai Stange <nicstange@gmail.com>
+Cc: Mimi Zohar <zohar@us.ibm.com>
+Cc: Karthik Bhargavan <karthik@pereq.eu>
+Cc: Clément Blaudeau <clement@cryspen.com>
+Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+Cc: <stable@vger.kernel.org>
+
+ lib/digsig.c |    1 +
+ 1 file changed, 1 insertion(+)
+
+--- a/lib/digsig.c~lib-digsig-fix-error-pointer-dereference-in-digsig_verify_rsa
++++ a/lib/digsig.c
+@@ -131,6 +131,7 @@ static int digsig_verify_rsa(struct key
+ 	in = mpi_read_from_buffer(sig, &nret);
+ 	if (IS_ERR(in)) {
+ 		err = PTR_ERR(in);
++		in = NULL;
+ 		goto err;
+ 	}
+ 
+_
+
+Patches currently in -mm which might be from dan@pereq.eu are
+
+lib-digsig-fix-error-pointer-dereference-in-digsig_verify_rsa.patch
+lib-digsig-reject-a-signature-larger-than-the-modulus.patch
+lib-digsig-reject-garbage-bytes-after-the-signature.patch
+
