@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796340012;
-	b=G/ahRUmZl26FSA6oUjho8TuUMLsYh2gzmChM5G08z/pxuyFzj2hhh+nphaM72JDe9gnQ
-	 6bMkwnppaLhFxPWZDqIXsJsHpdrGmZr/ar/vZRl9XncI98vgKtR1oh2rNlMUX9Tf5vR9J
-	 H32+6TDztec19W0M1Lf5qOVsx3qalCSbBONTgQJq87tgc3TZioTgEfXI8nNW+j0vZ3ucw
-	 BtdwT7E3mgnrdyQ6Xw4hOdJ9AMY4vaAlK5A+EGNty/Jvqzhtzgg4pbTSZk9YYzV3Hflz7
-	 RuKl1LAeQHrkohYXru3No+w8IexXMfc4xf3olssnGvQo4hphs61QH44rtwbHn8LpF2g==
+	t=1796340018;
+	b=u8NbmbGXRlDx1U/L5fkDSfBnluWxMvNY56WcCnN8wAVdBk0zBwlwauRwHEMaHjCoJVdq
+	 R5XSgdZYYxVC1zGPiGYT7HJami4+qMfz2TBpX6krW7RKUnEi5a1LAq8mCW8qs/EOIIYP7
+	 MJy+Bo/+RH3gPlJizI7hvDo5JGip/KpERGZ2q/jpnfXmDN5gCYzQMjH0evdeWJTaAM5Mq
+	 eatLf+4FlnCMuuImVAvkqnXLsrAQ7R3xDei/a+zBM6zMZo6eRgBNeZiVr5JAooUeA8nz2
+	 0ZN20bTnPDXn11xRLYkRCAaoebluGCsbdhos1/Dt2eBIvOE7moZK23L0GliJsUY5Q7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796340012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796340018;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=FqUjW16kNwObLGeXnjuBpWjS/aZZnHY6elF7AFkOhfA=;
-	b=g++Fr7NC3vNnguQeheB5JJc9KgSMC8ukQIOT7VLGrk3s5wCg7M/wgUsiptH9JXr1MJPS
-	 X2uFB3caX7hmySZwLEf8CR6735u0LVuGqMJDKJLKiMl95LGDXpUyfnP2MUJp3IfGAnJ37
-	 U+9aWa6FAwFqnngy381d6CnBuDapQHHnR+51ICRdo2Jra50BgdntNnF+iAPD/SQCV8BGj
-	 B38p/U4wyuBb8rCcqdFNkotKhSLXKGvs5zD331dtd62gKO74rWHnDMSvTLTPZm+fwBI0Z
-	 81VRRAoD3H7M0P17UJrbA5hF5CqkWwXFtsymuGPbup8CZxb4fA3O7jTWg3YkR2fGMWw==
+	bh=6mFxFcLS7h1XmlJ/BXZc7Qz3uk1Mm5yLxeik2a66Vbw=;
+	b=kNuQ5KIPcgKqUAyZ+7qHjp9e9wGoyRH3COHkkEDiUv7WACi0oSJPAiY3TMl8Qvd4TKxe
+	 OHC3kbaPV8eoJk5V1+1VbaTxK/8mpTtmK9dHEQoi79G2a7AZ+rL5HCd8/Ym6jAOC257LC
+	 aqYUds8iugM8j+Smwelb87HZvtX/gUtzj85xp+WftdkWcMjorthpa2kI/3vqPe36VuOrO
+	 h/n1vfxqv2ryhzJ9GE6+WLx6/kRFR9x3Fn2TxDt0GMaW6Gn9Go5s27ROeUsB6zRazFH7F
+	 nEBq+f4RHe0DtKsFQ1yR6iCm86TBVLVeoAbonkDyZgtzeJU9URZXU93Isk63CePwW/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHnwY3sr;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qi2eBuyx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F97606A32C;
-	Thu,  3 Dec 2026 23:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F36BE606A335;
+	Thu,  3 Dec 2026 23:20:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHnwY3sr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0C071F000C2;
-	Thu,  3 Dec 2026 23:20:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qi2eBuyx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F51E1F00934;
+	Thu,  3 Dec 2026 23:20:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796340011;
-	bh=FqUjW16kNwObLGeXnjuBpWjS/aZZnHY6elF7AFkOhfA=;
+	s=k20260515; t=1796340017;
+	bh=6mFxFcLS7h1XmlJ/BXZc7Qz3uk1Mm5yLxeik2a66Vbw=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=IHnwY3sr/yxT/ReZrjL6N41s9kLQpOLTSRcgy/ji0cA73YgvdC0wbOFiPs5qIbzK+
-	 Myh9Vm+hl7GaF/kmVL2kVt4jnsH8pFnzOx2DIXan8wVSMQAQLGgk4zsvhnt2q8IqW9
-	 bv8NfdktRL/NjGLUyWLsZ5T3phiMVF3fx/8P3KeJVwGbk7hDTE6MrUHMHSwjgXqM+0
-	 iK+4nGS6YmFoQ23ykVv6hmJ+YMEE8GIOlf4uVZgT9EyQGgxhvYzrL0RNnf2LmYfYqn
-	 etoz2Dikz0LQ5D62M03kyEVQ70HvCEro0UpQlaiZL2Pm6sJq7lLDVQhtv60J34WLKp
-	 yeOx9Im3BLxGw==
+	b=Qi2eBuyxawQ2QAqQULSGPq+osnWBsgN6zTo9yv522rYOtP9DTySYA6D09Mc+eWk2J
+	 WPbBNJnL1C+Y+oQVfWGBvoXAxWI7cES1hCyuxSg5/RSw6XLE2q4BUrpCK5DKooFC65
+	 hMSg2wrGGuR5j10XPty6/YB6nktoO086g5L+zo2B85dwjMSIIbNSBZ8wr8nUuTFm2B
+	 FqUkWHsMZfpyiFhHJeg57uule2mLGxVWFJsEUOlwPjiu8O5ytiZByp+bpvMmDiQSD6
+	 OIYzf/RyThAT8kzYUG+jSAx5VkQz9Wn5ylM4Z+U5KIEe3whrFZ8+9hhjUPA+b0HWSg
+	 B3cU/IJvSiCdQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B04391B141;
-	Thu,  3 Dec 2026 23:20:11 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 969D5391B141;
+	Thu,  3 Dec 2026 23:20:17 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -54,42 +54,40 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [f2fs-dev] [PATCH] f2fs: fix to reject inline_data inode which
- has
- blocks
+Subject: Re: [f2fs-dev] [PATCH v2 1/3] f2fs: fix to account entry_cnt for all
+ write bios
 From: patchwork-bot+f2fs@kernel.org
 Message-Id: 
- <179634001028.710291.16568275158263146663.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 23:20:10 +0000
-References: <20261122153636.2731348-1-hengyul@cs.unc.edu>
-In-Reply-To: <20261122153636.2731348-1-hengyul@cs.unc.edu>
-To: Hengyu Liang <hengyul@cs.unc.edu>
-Cc: jaegeuk@kernel.org, chao@kernel.org, kth5965@gmail.com,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ <179634001614.710291.2152586153306505582.git-patchwork-notify@kernel.org>
+Date: Thu, 03 Dec 2026 23:20:16 +0000
+References: <20261127105640.537608-4-chao@kernel.org>
+In-Reply-To: <20261127105640.537608-4-chao@kernel.org>
+To: Chao Yu <chao@kernel.org>
+Cc: jaegeuk@kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org,
  linux-f2fs-devel@lists.sourceforge.net
 
 Hello:
 
-This patch was applied to jaegeuk/f2fs.git (dev)
+This series was applied to jaegeuk/f2fs.git (dev)
 by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-On Sun, 22 Nov 2026 10:36:36 -0500 you wrote:
-> Commit c240c87bcd44 ("f2fs: fix to do sanity check on blocks for
-> inline_data inode") made f2fs_sanity_check_inline_data() return false,
-> i.e. "sane", as soon as an inline_data inode has blocks or node ids.
+On Fri, 27 Nov 2026 10:56:41 +0000 you wrote:
+> From: Chao Yu <chao@kernel.org>
 > 
-> However, the function returns true for a corrupted inode, and that
-> commit meant to detect exactly this state. The early return also skips
-> the older checks that reject inline_data on a directory and on a
-> compressed, encrypted or verity file. As of now, such an inode on a
-> corrupted image is loaded, and setting this one bit in i_inline of an
-> inode is enough for the following:
+> Commit f32744a8b83d ("f2fs: introduce max_atc_write_bio_entry_cnt")
+> tracks the number of entries queued to a write bio via entry_cnt, so
+> that f2fs_write_end_io() can offload the completion of a write bio with
+> too many entries to sbi->wq if it is called in atomic context.
 > 
 > [...]
 
 Here is the summary with links:
-  - [f2fs-dev] f2fs: fix to reject inline_data inode which has blocks
-    https://git.kernel.org/jaegeuk/f2fs/c/ba463915425f
+  - [f2fs-dev,v2,1/3] f2fs: fix to account entry_cnt for all write bios
+    https://git.kernel.org/jaegeuk/f2fs/c/bf4e3b1933a0
+  - [f2fs-dev,v2,2/3] f2fs: introduce max_write_bio_{folio, entry}_cnt module parameters
+    https://git.kernel.org/jaegeuk/f2fs/c/f34fa193cfa8
+  - [f2fs-dev,v2,3/3] f2fs: remove max_atc_write_bio_size
+    https://git.kernel.org/jaegeuk/f2fs/c/a15dccf1aeeb
 
 You are awesome, thank you!
 -- 
