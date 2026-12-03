@@ -1,83 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797010077;
-	b=b+aX81VoW6CtVfvCBBUqm+mAggtnAPZ7KExKVroe6uY+a3rOhLJLVpKbnzs76j1dKAOd
-	 0M81IwexhlwuTYvloS19XIvjJNfe1yLoRmKXTNGlnixaoMZWV3VTDmAxQIig0c2uJK/jc
-	 +lahKwV+RPWZD0544kkMQFyw+04v1Xawmk1kHr13o60QT1dPkLV/YhV+Ztr2KB/prs5zk
-	 BUkCW4YNpmQRojhe8avEl/QXRm9BNnmVDIpotfzIWXMK+IEo8HuGg1hD8pvvZc+4tsURg
-	 N7qZgQRbPChg7YzTEIUlb00NaOov+rF2Byp7n+0VjIoY1B+at+bDKx+sJIYmkgwJWiQ==
+	t=1797010468;
+	b=mWuWqd/q5KsWGPo5Hl/1x9yF9auvGfaytq6kSJh1e/Ym+6AjZNrd3UZR6mu1sf4NGsoT
+	 oVynmI/BHdzVTE9G6FOVoUOIpRn4t0TPoX2XmkDa+vwh7CQ7bTMgIW46DvQkPm+Idp2BJ
+	 X03zdkHKT0kQSEYgXzDTQ4FWx9u2fb4A47FyYpC8gPwdIKTSwBwT2HrkxOMbRoLo1YSkU
+	 TS3PPin0sJ7WqNikReGB4biAEa0q/Tjnu4OtzCqEUpeeX92bZDNCGDAO10Ay2Qas1iBfX
+	 xKCBV7e/pRibOPVCL8hGjgMdInem39QjiqpATJuy+ZeETKlkBdzvgK6osl4aFRMnN7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797010077;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=S/kvSQrwOAj4EBUVUSf+zyT908G0lgyb3XECalqJ/rk=;
-	b=2HCwEOiwc5E2/Q/YzoncP0s6wjM7pUOReAhdCIIiu8M3L9X89WiSo3L2v/g2ScM4OVIe
-	 V7Kx76r5Qgiw8+NCzRfcrGSxx/AlFGAFwoqwXSYLz1PyOA1+aBvGLiY6zxD+w6/sVChQk
-	 DAASzZNP4Qu7+pVrkvEBxm7T39wfl4XudbmY2B7lEBoj48XNqReurxJd84ZQFuhSUoYhs
-	 R5r+kIBu30vyXYMs3MyTPG88kTRqwnumNcM7nnI4UI80u//gHVuVQ54kEMalvIV54GoKe
-	 kcqsfORI/2MAL6Hfbehe2DLEPdL863N5vys/1AEFq7CxZkzJXd+xRmmxZz84WEbNE3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010468;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=u3Tyk8JKb5f/IHfSY5rqHzZ17AUA/Y8fve5OkRYYS6M=;
+	b=5Dh/0hjKfagHJQBl1OZB90bpKX4AVw7ehgP08Mp+fTIVAPumxrGAQGW2P0aDN6Vk+Gjm
+	 JTWEbMh8fY8EMzna5XNX8Hku6JTfK+ZjzHcWGq7UTMvEYdfVxsmcVLnH9Lyt88Qa/zD7B
+	 lK/gSFXvBEg7T0wjkhSnKRuasnM1Q50dr4y9gFpce0h9vqPiuSLxGKICEevONZW9e9UY/
+	 W/uF7/gg20IyRzNyFH9Z5WK+NfXhGXnVkXLNfBz9Pdtav0bpk5aRPKoNm3KD2D3f6dAno
+	 QbjyNHiYJ5NKTB/jfnKOZZQAkS6qHGNyLeOcMsCAz5yYlwzypbvoAs3neffBK9BUFtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=Jhh80cGy;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yv53CC6h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF54606A31D;
-	Fri, 11 Dec 2026 17:27:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DF54606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94315606A31A;
+	Fri, 11 Dec 2026 17:34:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=Jhh80cGy
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1797010013;
-	bh=S/kvSQrwOAj4EBUVUSf+zyT908G0lgyb3XECalqJ/rk=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=Jhh80cGywcLmcDZabbiaPpQeQytXxkJfF1KdfgAdR+7KWguBoka/HtDYilDswOUXh
-	 /Nf+PEv/nRkor6Y1xdAH48HnBb0rQM7Td3EBiLTTnrXpndQKjFz5Mra6A8Qg+v7cxn
-	 cAlRL6NxxfXhk8YZReIcBgXJIObMFhvZCKVOGUVQ=
-X-QQ-mid: esmtpgz11t1797010007tdebb4917
-X-QQ-Originating-IP: 5PbKht9tD+lnqQlLB8rwF85S4EmB1xzRGZldkZAurRY=
-Received: from localhost.localdomain ( [113.57.152.160])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Sat, 12 Dec 2026 01:26:31 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 16424782326033488967
-EX-QQ-RecipientCnt: 21
-From: Wentao Guan <guanwentao@uniontech.com>
-To: gregkh@linuxfoundation.org
-Cc: achill@achill.org,
-	akpm@linux-foundation.org,
-	broonie@kernel.org,
-	conor@kernel.org,
-	f.fainelli@gmail.com,
-	hargar@microsoft.com,
-	jonathanh@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	lkft-triage@lists.linaro.org,
-	patches@kernelci.org,
-	patches@lists.linux.dev,
-	pavel@nabladev.com,
-	rwarsow@gmx.de,
-	shuah@kernel.org,
-	sr@sladewatkins.com,
-	stable@vger.kernel.org,
-	sudipm.mukherjee@gmail.com,
-	torvalds@linux-foundation.org,
-	Wentao Guan <guanwentao@uniontech.com>
-Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
-Date: Sat, 12 Dec 2026 01:26:23 +0800
-Message-ID: <535A10E915C1AEDB+20261211172623.268245-1-guanwentao@uniontech.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211105211.123655142@linuxfoundation.org>
-References: <20261211105211.123655142@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yv53CC6h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1291F01562;
+	Fri, 11 Dec 2026 17:34:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797010468;
+	bh=u3Tyk8JKb5f/IHfSY5rqHzZ17AUA/Y8fve5OkRYYS6M=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Yv53CC6h1+NrJ8FeAIzkdrqS3gAfE08e9swS1f4Xx4yYUX0DbXuJ7goXfxEZ14vjF
+	 J94n0woHY3T8nRHnEZRp6aRk5NbvfRM5WmRD3qj/lar/tkXZDFANL4PdelRyLQ1mnH
+	 Zzly00XN7H1hDCDh1O7UiFoQcqvqLEKqCDmgY3YYOx6x1O4t017ADht5jj2Z7CY5vZ
+	 JCnRVZ+HlY1atbBPv0OjgtKs+/vzitL98ZF+HQdhnU4EGNvcQb6Wk5qoJ9/InL27Eq
+	 HpcDa7r4xALwB338TbrMfyktKzpfRsezlcLRvI2nY64hbhJSo6nkKVkjutmyJlmnvO
+	 wEOzB+oUvO27w==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id AB6B035E0A66;
+	Fri, 11 Dec 2026 17:34:24 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Matheus Barbosa <code@matheusmbar.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Matheus Barbosa <matheus.barbosa@toradex.com>
+In-Reply-To: <20261201-nau8822-sequential-play-v1-1-7d79b093f0ac@toradex.com>
+References: <20261201-nau8822-sequential-play-v1-1-7d79b093f0ac@toradex.com>
+Subject: Re: [PATCH] ASoC: nau8822: reprogram PLL after it has been
+ disabled
+Message-Id: <179629523011.888730.17541178499723783325.b4-ty@b4>
+Date: Thu, 03 Dec 2026 10:53:50 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,38 +63,38 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: M9JuRt4Rc2r2iMBFDGUgVDXQYtptz8DBhPla6GUlZD+TvUU64FWHnvy1
-	KANDOZqFRFQmEbEegMwXegYenCx3Th6uOfP/uTjbnvCCvPcQK8tc7v6e+Zu7wta3gAJG+oV
-	OdPpXUEVGrdAKpX2SF77ieWgXHS6EiZEuMFqruaKhOm4ZIiWZDcvsdzZh1oAWaO4YDV5O5p
-	LYcNrIbo+0RAjce8cMR0XHOZTNv8bIxD/X0TfzW2Bt+FuxfJ1mQRy/P+KQ0dbZTQPfq93IB
-	B3sK42SbsuFDmwTkt0ghTvwwwUsSVI5gLjnH5AhWjeXUYAMxjYu3/Ap4eUoEC7VowgBs2Ni
-	/z/wCQqkx0h/RjTpBtexJo8elYgqSz5d/KmWrCCk82sF9klxPepnjsbge+dXz6/rVAnws0F
-	iLDydr6sKbwU/c8KYT1o2PUvtqoDNLRcnX2qm1JN/aVXFFwRj2drpEBOEUSzM7RrayYutTA
-	cAPPnb7WJpUUSKIuBxVfL3qHlfE8hGVsp/3OmIYGfiGmxUdv1hpP0T6mjcyX9xEU1HU36ys
-	jU2XB8kvE4yhZYy5/YkONHOfYh1BLNyMOoSslC4xuYZDuiXbxNxk3cMwvTruwWoDXoWNH9V
-	p3DSl2fhjues9iqlnAVOfIAM93nUX1G7UTXERN3vQLzQNQFu2S9yfpjEsPDNJUTnes86gdO
-	RFJKTrNrUJl/3Kd6KpghHC+3cPL98JR3V2uNg3LYlFzgmhNi9R7vZYhUJtkEi+lALDxNH/F
-	cCQdyvjcpXytekJanifVCbLMtw4rAu6WUu9vaqfjl889Yl4q9LiY1Yl5Bof+oD7y92GYvLn
-	jhFp2fshgszeYaGX8ceLWfgQTBmeRjkApNdLENslC0zmw8tlXzvHeTXXg0gqjV5H3HtzC8+
-	UfcdbIKrUhx94wjdEN1p9+wFq88et32q0+psDz16Hk1ucekWnM9q7UI9ywvWNhx8PrqIeEy
-	hrVCuWtZk/B8zQ/VrakyI6eexG3V8DxnHibza9Yonhv54bGRwtooOYD2o2dAAe7U1zyfOEG
-	wqQCEHfrWU5+qlROudYwqakLwz+BgMpbzWd1A1UXBiRqvspzwSXo7X+DO/wKMfqk11j1MfZ
-	UY0yPJGmdc2GmX1cTH4mOyyOyBuqjFC0QpeWUEfD0VYcade/pxR9VM=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
 
-Build tested in our x86,arm64,loongarch,riscv config successfully without error.
+On Tue, 01 Dec 2026 11:17:19 -0300, Matheus Barbosa wrote:
+> ASoC: nau8822: reprogram PLL after it has been disabled
 
-Tested-by: Wentao Guan <guanwentao@uniontech.com>
+Applied to
 
-Best Regards
-Wentao Guan
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.4
 
-Log:
-Linux version 6.18.68-rc2-g7493f3943d0d (guanwentao@uos-PC) (aarch64-linux-gnu-gcc-12 (Deepin 12.3.0-17deepin8) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #2 SMP PREEMPT_DYNAMIC Fri Dec 11 23:45:14 CST 2026
-Linux version 6.18.68-rc2-g7493f3943d0d (guanwentao@uos-PC) (loongarch64-linux-gnu-gcc-12 (Deepin 12.3.0-17deepin8) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #3 SMP PREEMPT_DYNAMIC Sat Dec 12 00:02:51 CST 2026
-Linux version 6.18.68-rc2+ (guanwentao@uos-PC) (riscv64-linux-gnu-gcc-12 (Deepin 12.3.0-17deepin8) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #4 SMP PREEMPT Sat Dec 12 00:20:08 CST 2026
-Linux version 6.18.68-rc2-g7493f3943d0d (guanwentao@uos-PC) (gcc (Deepin 12.3.0-17deepin18) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #1 SMP PREEMPT_DYNAMIC Fri Dec 11 23:24:25 CST 2026
+Thanks!
+
+[1/1] ASoC: nau8822: reprogram PLL after it has been disabled
+      https://git.kernel.org/broonie/sound/c/390cdd61a947
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
