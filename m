@@ -1,97 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796257220;
-	b=3VGHz2iA6WJzWxZW0EKmNy+b9/+5rHa3mC59uOdPVzFtS74oHKsIo2yX5XY0g0EBcAIE
-	 kou/m6JF0hgqYAaMlXU92ch4HbVgFGngYXBN9yCeVgeiPldFHLuM3WdpF5s8FbLokUZj9
-	 hc1eKPGGaGccsAeDgc1VYmMexDQU97vifu7veq/1Piw8nYrCJaCEBeHaMU/dwCklN+ewL
-	 bVB7SdNWVIq/1IBj/dXkUK+9peZ8ZIhhcWjlfdYjn9s1ccfRNk+njG/5GwqtKBLZYDIuo
-	 IlVa94uz8TPAXVHiCV/JfjrKNok9qeQyRZsxaKYXC6q7TCWZTP7xcutc+tLQSrH9yPQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796257220;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796257386;
+	b=vSIooAqoOlAoFYxN0AGfXEtwFvl/tiNb3xJBAvVO0W22Ffy/kcVIAlrX4UFE661NEGGF
+	 k7OBkTqeZFZxrlTqnlQkMbMFcckgB16Czg4MN6LwfQxJzOvwvXsB7nuI8R81Kh8KI2CHz
+	 XcueDbH476CQaxBomjWXXJFXSJTJUs0FOk6ALPZlEtV8xYOEq7WkE9182h/pxiunfWlSp
+	 K19tlAMJqqVmIt4tM09IxgY6E51P2ufz87PPUdVmDQmjEZJl/7ZbifbNx4Dt2w6etmT/O
+	 Yo1HTrGz4SZyWoKjHSJXtBd1PwkaRu8uJCR8tm6U2mHez8VMQPMD66iftaFjPDETpgg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796257386;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oKSpT16ePnFMWi6S9XVrOYpOPZsg1ZOMv7aWnBLRSlg=;
-	b=JnNAUn0CkIWo3AbRzWq+JUvcKQwQfaNs800Q/Rt/y733AovNm+wlNj7wCQqAVd6+jcre
-	 t1uR4tIMMCaluxqqxjvm5ZXYnTQOoQfMOvYDwEL7g5iJZkFLcQfs5bSPSimuPTVyfIScU
-	 HDa7NvvBYr5sJG2H9e23ALuJaY+LHkQo1eTd6EOPROX78WOCYfBBqPZVgAIQLXAtAcXbp
-	 B3ApjwJmtAe4+RgfIX1/8PJt8yo2PUijw43awneGX09ahZ2mJtSGc8mfJRRhR3aAFkeVM
-	 fBQxvCNWZHyuVobNUKVooZ5EruYDPSBTvp9sRACCE03R7P4I2qAZ1pLQbmMMtndby0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fv8s2SXf;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=lPlFgvhEhBOw99BZ8Od+CHyPMGL6/hqKERyeHum25PU=;
+	b=PklPrzPl4oMJtkhdaGXtBFS6VC224wleQvAgP3foBI3S1e9mRcfpnu8joXs3FlfNmo8c
+	 KgB2p0sCkUWnG0cWAC1+Y7n4KFXyQqBiTxhVNBIRiZkZ600HLG3/iMZxVoWaR3tJsh7Wh
+	 mQGHvDtu4zIHcPMLeUALH3SPnqb6D24pwO/cVzNu6Tl/7Rs7qwbn+pkQNi2KDYhbi4x7e
+	 GD8PHu4RipC77ZTIbEhhC3zlCYzpuHvBws3AW4LJ3Pgak82foXLh9kt/pNHnoXcYlrUp7
+	 5mW+DGPaoHq2CCA4Ecxvf/UYdPGxAyVuKqq6Kkb9uGiigEkMSBKRT72/vt+r/lvRVmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mbdu56a2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A7F606A32D
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 00:20:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68A7F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 371BA606A337
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 00:23:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 371BA606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fv8s2SXf
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3866a784546so19006025eec.0
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 16:20:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=mbdu56a2
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c523a954b36so176229266b.3
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 16:23:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796257383; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jSS+CG6HoZcQKqzyB5NyEvvh2KxxE676QVdYHZ981nRDbrF03g03xchTPt+8qtwgTN
+         Pc96UgRHMRIYCL3EO25xS1ZSdkANOwTxOdAFGc15Mn1a7rXw1Jv49hPa8S7HmAe/3jHt
+         6rdghO3PF/zWJcYwAl8Wib8oER0asvncE8qvqw+Z9ZENvIQCjif8tsQWl6AHFfE6Vo85
+         qMYxvJ/D0ZLO9gK0hDlHgMlxXEwA7wnQ8mWXw9NzYQuNaBkoWvcfPQaEnk/IVM1D4/2W
+         xhg07AwW4LgS3kGRGf11q5m6LgFTot/b20g2XZ0YXsi7PphtfgUb1eAfFEUZ4SRLk0ga
+         l7HA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=lPlFgvhEhBOw99BZ8Od+CHyPMGL6/hqKERyeHum25PU=;
+        fh=mIMRooizyZW7ohpxqmRnRJuCPd9KsWBYwq0UhWyPox8=;
+        b=XqsCVHrvjIR3Qic8C/lNHvVQuD4iFva+dniewdTYUip1NQEdrLpUJuQius7IhdKkVZ
+         /nQ6v3UwJsghwAWL5EAKRfF6IiKigQwwoZlgQAEpI3r4tSTcTg5HQxiaahJSdOIA037S
+         bgR8MLe4jFfLJPd59gsi3ib/sHTOGe1q7CElma4spVAfqrmNvl1rNQqLILA82Ijtd4hR
+         ifWk0ZO1iVY2MTKsb31ZZewRmLfRxZBzqCr/8xca+R+w7Trif8NK0YZS9Jx15iSrfjc1
+         4XCP2IZcOmtLaQk7lmI3KWRFcDG3sDNBCQntGyf3pD6XfNc/zAfX0uAPch1Zdigfo8Nz
+         xoZg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796257218; x=1796862018; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oKSpT16ePnFMWi6S9XVrOYpOPZsg1ZOMv7aWnBLRSlg=;
-        b=Fv8s2SXftmEn1xJcqhesyMa8SMdsVgidGpStNRMrEV4vio+M4DvqqzjgKYGbcS5U1L
-         JKTXsejxTFFDqyFRnk5Mx7rZ3ziqd14iVXbeXygR6ErcfCsZu6kFi9Ko6ZDL1jisMQsm
-         cjcUd4SMsv3DTqJmtjlYusG4bwafQlZfEg4dFGLpvUXiIaR8azVHxlxMRq11nOBCfrkI
-         F/OaRMctHsaTd/k1L7B8DMQcHxOfV50/8fUEJm0o9e9eUjSAu+hPUWDS3QRiAuwH0jrt
-         y8/mukQwTnxV7Srrg6GadL5FTnc/0y+ldXfjdjTdDRZNTP5BwYqRHQyQ/QKZLNC2lHs6
-         XLLA==
+        d=clyso.com; s=google; t=1796257383; x=1796862183; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lPlFgvhEhBOw99BZ8Od+CHyPMGL6/hqKERyeHum25PU=;
+        b=mbdu56a2CF24Sak1gzmtHeyH5iVcfgclhgBcmszUKcC5VCoeJA+RThZ6LZobEK6dpX
+         p+d+CUWQx1fYUgiNJ6AVpG7m0I7sfi4XjDNkS07RdcpMp8z6Kkb2U57irCW+n8TpYmDo
+         cdbhC8IXhrQLQva6aW+U5HW6cbB+7R/1JMlXZnAWinlLNbZxL7ujSDVX07e79iStsPOV
+         ARca47m5rZF68Kwy59nNK6AO2AORVoWCwASpMarBjYP1ScHn4dYJOAxAjmQqO2x/ujfc
+         HyL2j6/33zsHA9EoFfhG2mt0tikzkE/ie+O+QGgUOttAZLXUvAg07xCAxGyB1NLfaBbh
+         omUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796257218; x=1796862018;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oKSpT16ePnFMWi6S9XVrOYpOPZsg1ZOMv7aWnBLRSlg=;
-        b=ieRsJ9hZN+ZK9cjCfJGesbeVelS72X/j1Zji8ya+mm/jqoXUj2EPTvfunRB76VG2sz
-         5LWZvhvlqR90q9dt38LJUNTQJrt4IEfu7eBfS1bXCl7TXLsQsyAYb8Ofc1k2ASxZ/Gih
-         A/XwvPcSLqRBlo+pMntLrv2JRdWBHVWQ05CTn4wcETMP9G9X+4RkC0MQ1r0fX64ZCnkW
-         8hgdBOjLQkYBHP6/fsso9/tK6ROCc2OezgG3o0a8QbCZsUp4ubtIGgjO3vL2hMDqOUYK
-         E6VaNI3PS6sDvWkTQmjQlbwV8esvdyv8/CHhtflcUrRU58gh3q+U4i0J9sEiyg9Pi6+k
-         o4fg==
-X-Forwarded-Encrypted: i=1; AL+hErHnc9xzbYr1QiYCZ/Q+rWLo9RzVJ7oluXw56+TVr9dSh6AvC7plNHD0FV4xyvTk7/R+rpfRf6s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8fJOLF1mT0mYKFdfKBF/kDprkq+wGdtrUekDC9cQvyzyk/AkTk
-	BE6LI8T7iqiWs1Cd/fRM3cWKIb3gF+L/Vilt8mNmx6B50dY48rmUnwp2
-X-Gm-Gg: AZFdTZepjXCkdS8tUTyjm9NUrmCKhQjxBdjwNphGN/WmtYBypi2LzzhRnfonGc6JsSK
-	etYa2qdKT40OBgmL8M/BGU5QWtT+WaXW8hVXJx6WUNdxSYLZmiHk+joZk4TWk//eY+0WHllXJ+X
-	/tScJsOtmiUga5l79TtPE61sktK580SUvqAjZZJUc96gtTEy+UCF40LSuXHkp0EdJ0XgM/nGVC2
-	D7cEjh2RgojH3pdqcFr6LnQRBXKXw6vqSClbxVlPl3CSG6QCiAVnUbhc+Nj7WQQnQTt6tzjlTkn
-	5S8EUNA/LEmSa8TFzTGp8ygFmjU905LXYcPFwmZI8TC1DkGQlEmBjJsVNyL2dzP88x59lvrpWz9
-	jMrSiJV7kh82kwqlTWqoWYu7bIylEWN0X/LegycrtafQTSyBFD5heAb3cpQJgtau61F38RiROqG
-	D+Y7D6HiMPkZTtAB2PjOfLSn2qPsE8zNYRxC/9Gg3wIC1CBK9h0BC/txSCH5elC8uIkGSPTDoYc
-	D999gXfe049C9QtEJi70lLD73vqezH9qusYtSPcsQHeb/9laScJG5KMXno1W57lrfLHwp3POxFi
-	eS19qvyJq06/hTNWw9ixkOVAOx2tPloiTbxHz/kOmRGqdQacB+4rirr6yrmBQI1XCxgZ+K+1Mzz
-	iai+E4EUFom6j6H2cghWsiuKt2UbcYION3n9TOaLu9M62V6iYaH/EfcQMpg==
-X-Received: by 2002:a05:7301:7e07:b0:36f:9d8:4a33 with SMTP id 5a478bee46e88-38570e21c39mr43411701eec.31.1796257217934;
-        Wed, 02 Dec 2026 16:20:17 -0800 (PST)
-Received: from ssslab.. (ssslab.skku.edu. [115.145.172.159])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm104921440eec.1.2026.12.02.16.20.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 16:20:17 -0800 (PST)
-From: Jaegyun Lee <dreams200260@gmail.com>
-To: gregkh@linuxfoundation.org,
-	Neill Kapron <nkapron@google.com>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jaegyun Lee <dreams200260@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] usb: gadget: f_printer: take dev->lock on copy_from_user() failure
-Date: Thu,  3 Dec 2026 09:20:08 +0900
-Message-Id: <20261203002008.1704433-1-dreams200260@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <2026112917-starship-petty-26cf@gregkh>
-References: <2026112917-starship-petty-26cf@gregkh>
+        d=1e100.net; s=20260707; t=1796257383; x=1796862183;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=lPlFgvhEhBOw99BZ8Od+CHyPMGL6/hqKERyeHum25PU=;
+        b=wtw7VTvlfkXobnPRmJAYpT/3mmfILL7p3/ECeasH0+0dunVV41cnASCx1mvGbiWtyQ
+         UfK4wUBqmmew38wULb3P+txCidsf57FgttaD/+8Cmi/RFNGZQ2m+yOoKhXFcrF3jc2E3
+         Dl/1NBGricGJL2+FI039W61DJDQMOYbPT90zSBCrrOtGPr17Iwh0DdI3fCUthYkjQUwh
+         cYwytWDqYl6Ug+j3L0DNjwL9Wu2QntXVIh27kuEoKbIS6yyH4w5V1hyz220JCHxdjCAL
+         LXJPW5wH6i+2QmF2UCK9wbBOISi9AY9kM+1N8jtD6ON3q2sER2JFAOVNbp7B21i+6NiR
+         YjXw==
+X-Forwarded-Encrypted: i=1; AL+hErEtZz+7vW1Q6aSUvPN+TxR9dR7IK5AH9MPHzmW2A2I/ACwQWq/bTJ5ge2jlj/8VoVwGzM6cph4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8t8f41WTUbhJCP/WBi9DeZ0+LqZkkq6zwdeZDJv2WDBtfs5Fck
+	pzJKh02uZ1yeW/qQf7NyK3dRURW6Urepty/yQwIoanhpn7Tt3H+vZZEl/GlBSK3peHzA6WuWBUj
+	iqDsbhC/uhPJw1AQ/Vt5kbQd/sH2pG6N9lV6nTpWurA==
+X-Gm-Gg: AZFdTZdT1liNvLN1haJUGJWm5bvIY4utRUuhWkm3/p0NVYLSErzk4wZ+dMInCdZXi4q
+	IocdFrGmf5Th1ItWmrP0vjru1zifUZVRtZmh7VJsoGOt3tVPCbdhMu830vbR+ue7Cq+VpzPOymN
+	/RuGkYjIPyCcvG+IKHfyHJXrQTJJQvmBTNpusW4gZu/41XjuN0qD8+Ev7nu/QsRh8r5JaMJAMjZ
+	l18XklVFPLc+LPxTi9xbFIE806a1WWNGzERbRbbvgTQyado0xTMack2/Lwvu/iutfMsvvq34gJ4
+	p5yUh2zNpqW590H3Ehg1r4mrTFVs5J50JUqXywAMnHJj9MQEEMLdomtax4OuBt/kthfbyqJ0G5x
+	I3sprmEPRsj9qzwC5vLN3QzTBtKvqkjeZmYe4WmhIo42uxAEuVc79Iv23q0GeyY6h3P40RZn5a4
+	0OwIC5NLSyWvZduZR/QUuZRocWu1I=
+X-Received: by 2002:a17:906:8e17:b0:c51:8c15:7eba with SMTP id
+ a640c23a62f3a-c518c15902bmr2422533366b.16.1796257383446; Wed, 02 Dec 2026
+ 16:23:03 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,113 +104,167 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261202045041.130195-1-kj2864@nyu.edu>
+In-Reply-To: <20261202045041.130195-1-kj2864@nyu.edu>
+From: Xiubo Li <xiubo.li@clyso.com>
+Date: Thu, 3 Dec 2026 02:22:51 +0200
+X-Gm-Features: Aa3M54q8eNRHHk-iL0UDs-W2qaA4PITNnL1Nphb02023aHBmCOjFQ9bjlQmdoCM
+Message-ID: <CAOJNxRKcWrQ1QjY8qWNn4ZXZF4F+oEX+sqHJaECGo5LuBsDZqA@mail.gmail.com>
+Subject: Re: [PATCH v5 1/2] ceph: Use unsigned types for snapshot split counts
+To: Kaho Jiang <kj2864@nyu.edu>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+	Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	co+408fcc361565713f@bugs.sh
+Content-Type: text/plain; charset="UTF-8"
 
-In printer_write(), dev->lock is dropped before copy_from_user().
-When copy_from_user() fails, the error path returns the request to
-dev->tx_reqs without retaking dev->lock:
+Hi Kaho,
 
-	spin_unlock_irqrestore(&dev->lock, flags);
+On Tue, Dec 01, 2026 at 11:50:40PM -0500, Kaho Jiang wrote:
+> ceph_handle_snap() stores the unsigned 32-bit split counts from the
+> message header in signed integers. Values with the high bit set become
+> negative and, on 64-bit systems, cause the subsequent pointer arithmetic
+> to move backwards before the message buffer.
 
-	if (copy_from_user(req->buf, buf, size)) {
-		list_add(&req->list, &dev->tx_reqs);
-		mutex_unlock(&dev->lock_printer_io);
-		return bytes_copied;
-	}
+I tested this on ceph-client/testing (3f90412e989c) with a KASAN kernel
+and a test-only module param that overrides num_split_inos in
+ceph_handle_snap() before the decode.
 
-dev->lock_printer_io only serializes userspace I/O calls and does not
-protect dev->tx_reqs from tx_complete(), which concurrently appends
-completed requests to the same list under dev->lock from UDC giveback.
+Without this patch, with num_split_inos = 0xfffffff0 on an UPDATE:
 
-Reproduced on dummy_hcd with one thread streaming writes to
-/dev/g_printer0 while another writes from a PROT_NONE buffer to make
-copy_from_user() fail:
+  BUG: KASAN: slab-use-after-free in ceph_update_snap_trace+0xdf0/0x12a0 [ceph]
+   ceph_update_snap_trace
+   ceph_handle_snap
+   mds_dispatch
+   ceph_con_process_message
 
-[   40.986249][    C1]  slab kmalloc-128 start ffff888024617600 pointer offset 88 size 128
-[   40.986284][    C1] list_add corruption. next->prev should be prev (ffff88802afa9170), but was ffff888024ee6d58. (next=ffff888024617658).
-[   40.986774][    C1] ------------[ cut here ]------------
-[   40.986779][    C1] kernel BUG at lib/list_debug.c:29!
-[   40.986795][    C1] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-[   40.990506][    C1] CPU: 1 UID: 0 PID: 0 Comm: swapper/1 Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full) 
-[   40.991508][    C1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-[   40.992428][    C1] RIP: 0010:__list_add_valid_or_report+0xf0/0x1a0
-[   40.993076][    C1] Code: 00 00 00 00 fc ff df 48 c1 ea 03 80 3c 02 00 0f 85 a6 00 00 00 49 8b 54 24 08 4c 89 e1 48 c7 c7 a0 bc 66 8c e8 31 46 a3 fc 90 <0f> 0b 48 89 f7 48 89 34 24 e8 72 7e 17 fd 48 8b 34 24 48 b8 00 00
-[   40.994976][    C1] RSP: 0018:ffffc900001f8c10 EFLAGS: 00010086
-[   40.995575][    C1] RAX: 0000000000000075 RBX: ffff888024617e10 RCX: 0000000000000102
-[   40.996356][    C1] RDX: 0000000000000000 RSI: ffffffff81a10b90 RDI: 0000000000000005
-[   40.997138][    C1] RBP: ffff88802afa9000 R08: ffffffff81a092f1 R09: 0000000000000000
-[   40.997917][    C1] R10: ffffffff8fcfa1ab R11: 0000000000000000 R12: ffff888024617658
-[   40.998695][    C1] R13: ffff888024617e58 R14: ffff888024617660 R15: ffff88802afa9170
-[   40.999474][    C1] FS:  0000000000000000(0000) GS:ffff8880e9493000(0000) knlGS:0000000000000000
-[   41.000346][    C1] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-[   41.000995][    C1] CR2: 0000561c51e97730 CR3: 0000000050d84000 CR4: 0000000000350ef0
-[   41.001767][    C1] Call Trace:
-[   41.002107][    C1]  <IRQ>
-[   41.002392][    C1]  tx_complete+0x16d/0x340
-[   41.002839][    C1]  dummy_timer+0x19a3/0x35c0
-[   41.003308][    C1]  ? find_held_lock+0x2b/0x80
-[   41.003781][    C1]  ? find_held_lock+0x2b/0x80
-[   41.004255][    C1]  ? __pfx_dummy_timer+0x10/0x10
-[   41.004747][    C1]  ? _raw_spin_unlock_irqrestore+0x5a/0x70
-[   41.005337][    C1]  __hrtimer_run_queues+0x17f/0xa00
-[   41.005859][    C1]  ? __pfx_dummy_timer+0x10/0x10
-[   41.006358][    C1]  hrtimer_run_softirq+0x1c9/0x360
-[   41.006872][    C1]  handle_softirqs+0x20e/0x9e0
-[   41.007359][    C1]  __irq_exit_rcu+0x184/0x240
-[   41.007829][    C1]  irq_exit_rcu+0x9/0x30
-[   41.008262][    C1]  sysvec_apic_timer_interrupt+0xa8/0xc0
-[   41.008823][    C1]  </IRQ>
-[   41.009121][    C1]  <TASK>
-[   41.009413][    C1]  asm_sysvec_apic_timer_interrupt+0x1a/0x20
-[   41.010011][    C1] RIP: 0010:pv_native_safe_halt+0x1e/0x30
-[   41.010581][    C1] Code: 90 90 90 90 90 90 90 90 90 90 90 90 f3 0f 1e fa 0f 1f 44 00 00 eb 0c 0f 1f 44 00 00 0f 00 2d 29 f8 15 00 0f 1f 44 00 00 fb f4 <c3> cc cc cc cc 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 00 90 90 90 90
-[   41.012330][    C1] RSP: 0018:ffffc9000047fdf8 EFLAGS: 00000202
-[   41.012855][    C1] RAX: 0000000000011ba1 RBX: ffff8880404b0000 RCX: ffffffff8bd63249
-[   41.013541][    C1] RDX: 0000000000000000 RSI: 0000000000000001 RDI: 0000000000000000
-[   41.014227][    C1] RBP: ffffed1008096000 R08: 0000000000000001 R09: ffffed100fdc6825
-[   41.014906][    C1] R10: ffff88807ee3412b R11: 0000000000000001 R12: dffffc0000000000
-[   41.015591][    C1] R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
-[   41.016279][    C1]  ? ct_kernel_exit+0x1d9/0x240
-[   41.016705][    C1]  default_idle+0xe/0x20
-[   41.017086][    C1]  default_idle_call+0x6c/0xb0
-[   41.017505][    C1]  do_idle+0x3c1/0x5c0
-[   41.017866][    C1]  ? __pfx_do_idle+0x10/0x10
-[   41.018281][    C1]  ? _raw_spin_unlock_irq_enable+0x120/0x160
-[   41.018806][    C1]  ? lockdep_hardirqs_on+0x7d/0x110
-[   41.019272][    C1]  cpu_startup_entry+0x4f/0x60
-[   41.019691][    C1]  start_secondary+0x21d/0x2d0
-[   41.020122][    C1]  ? __pfx_start_secondary+0x10/0x10
-[   41.020585][    C1]  common_startup_64+0x13e/0x158
-[   41.021034][    C1]  </TASK>
-[   41.021301][    C1] Modules linked in:
-[   41.021644][    C1] ---[ end trace 0000000000000000 ]---
+On a SPLIT the same value makes the client decode the realm info from
+memory before the message buffer.  KASAN did not catch that one because
+it landed in a live object.
 
-Take dev->lock with scoped_guard() around list_add(&req->list,
-&dev->tx_reqs) on the copy_from_user() failure path.
+With the patch, both UPDATE and SPLIT are rejected with "corrupt snap
+message from mds0" and no KASAN report.
 
-Fixes: 25a010c8c1a5 ("USB: add Printer Gadget Driver")
-Cc: stable@vger.kernel.org
-Assisted-by: ZCode:GLM-5.4
-Signed-off-by: Jaegyun Lee <dreams200260@gmail.com>
----
-Changes in v2:
-- Use scoped_guard(spinlock_irqsave, &dev->lock) as requested by Greg.
-- Clarify that dev->lock_printer_io does not serialize against tx_complete().
+> @@ -1076,8 +1076,10 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>               split_inos = p;
+> +             ceph_decode_need(&p, e, size_mul(num_split_inos, sizeof(u64)), bad);
+>               p += sizeof(u64) * num_split_inos;
+>               split_realms = p;
+> +             ceph_decode_need(&p, e, size_mul(num_split_realms, sizeof(u64)), bad);
 
- drivers/usb/gadget/function/f_printer.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+One thing to consider, since this patch is tagged for stable and 2/2 is
+not: "bad" drops the SPLIT and leaves the mount writable.  The inodes
+that should have moved to the new realm stay in the old one and keep
+writing with the old snap context, so the snapshot gets overwritten.
 
-diff --git a/drivers/usb/gadget/function/f_printer.c b/drivers/usb/gadget/function/f_printer.c
-index 10eeeed..2bf3e5b 100644
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -665,7 +665,8 @@ printer_write(struct file *fd, const char __user *buf, size_t len, loff_t *ptr)
- 		spin_unlock_irqrestore(&dev->lock, flags);
- 
- 		if (copy_from_user(req->buf, buf, size)) {
--			list_add(&req->list, &dev->tx_reqs);
-+			scoped_guard(spinlock_irqsave, &dev->lock)
-+				list_add(&req->list, &dev->tx_reqs);
- 			mutex_unlock(&dev->lock_printer_io);
- 			return bytes_copied;
- 		}
+I checked it: hold a file open in a directory, create .snap/s1 with the
+SPLIT dropped by this path, then append to the file and read it back
+from a second mount:
+
+  f2:           x y
+  .snap/s1/f2:  x y      <- should be "x"
+
+With 2/2 applied the client is fenced instead.  The append fails with
+ESTALE, and the snapshot still reads "x".
+
+Other malformed messages already went to "bad", so this patch does not
+make anything worse.  Still, a stable kernel that takes only this patch
+gets the drop.  Could you either fence here as well, or tag 2/2 for
+stable too?
+
+With that addressed:
+
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+
+Thanks,
+Xiubo
+
+On Wed, 2 Dec 2026 at 05:51, Kaho Jiang <kj2864@nyu.edu> wrote:
+>
+> ceph_handle_snap() stores the unsigned 32-bit split counts from the
+> message header in signed integers. Values with the high bit set become
+> negative and, on 64-bit systems, cause the subsequent pointer arithmetic
+> to move backwards before the message buffer.
+>
+> BUG: KASAN: slab-out-of-bounds in ceph_update_snap_trace (fs/ceph/snap.c:815)
+> Read of size 8 at addr ffff888024f45478 by task kworker/1:3/2220
+> CPU: 1 UID: 0 PID: 2220 Comm: kworker/1:3 Not tainted 7.4.0-rc2-g7475ea8b5861 #1 PREEMPT(full)
+> Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+> Workqueue: ceph-msgr ceph_con_workfn
+> Call Trace:
+>  <TASK>
+>  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+>  print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+>  ceph_update_snap_trace (fs/ceph/snap.c:815)
+>  ceph_handle_snap (fs/ceph/snap.c:1057)
+>  __pfx_ceph_update_snap_trace (./include/linux/list.h:172)
+>  down_write (kernel/locking/rwsem.c:1350 kernel/locking/rwsem.c:1356 kernel/locking/rwsem.c:1632)
+>  __pfx_down_write (kernel/locking/rwsem.c:602)
+>  ceph_handle_snap (fs/ceph/snap.c:1158)
+>  mds_dispatch (fs/ceph/mds_client.c:7298)
+>  find_held_lock (kernel/locking/lockdep.c:5401)
+>  ceph_con_process_message (net/ceph/messenger.c:1413)
+>  ceph_con_process_message (net/ceph/messenger.c:1424)
+>  ceph_con_in_msg_alloc (net/ceph/messenger.c:2094)
+>  ceph_con_v1_try_read (net/ceph/messenger_v1.c:1434)
+>  ceph_con_workfn (net/ceph/messenger.c:1576)
+>  process_one_work (kernel/workqueue.c:3495)
+>  worker_thread (kernel/workqueue.c:3578 kernel/workqueue.c:3659)
+>  kthread (kernel/kthread.c:436)
+>  ret_from_fork (arch/x86/kernel/process.c:158)
+>  ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
+>  </TASK>
+> Kernel Offset: disabled
+>
+> Use u32 for both counts and validate both split arrays against the
+> remaining message buffer before advancing the decode pointer. Use
+> size_mul() to detect multiplication overflow on 32-bit systems, and
+> ceph_decode_skip_n() for checked skips in the non-split branch.
+>
+> Fixes: 963b61eb041e ("ceph: snapshot management")
+> Cc: stable@vger.kernel.org
+> Reported-by: co+408fcc361565713f@bugs.sh
+> Assisted-by: LLM
+> Signed-off-by: Kaho Jiang <kj2864@nyu.edu>
+> ---
+>  fs/ceph/snap.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
+>
+> diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+> index 54c022d1fd68..3a1b3beaacf5 100644
+> --- a/fs/ceph/snap.c
+> +++ b/fs/ceph/snap.c
+> @@ -1039,7 +1039,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>         void *p = msg->front.iov_base;
+>         void *e = p + msg->front.iov_len;
+>         struct ceph_mds_snap_head *h;
+> -       int num_split_inos, num_split_realms;
+> +       u32 num_split_inos, num_split_realms;
+>         __le64 *split_inos = NULL, *split_realms = NULL;
+>         int i;
+>         int locked_rwsem = 0;
+> @@ -1076,8 +1076,10 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>                  * child.
+>                  */
+>                 split_inos = p;
+> +               ceph_decode_need(&p, e, size_mul(num_split_inos, sizeof(u64)), bad);
+>                 p += sizeof(u64) * num_split_inos;
+>                 split_realms = p;
+> +               ceph_decode_need(&p, e, size_mul(num_split_realms, sizeof(u64)), bad);
+>                 p += sizeof(u64) * num_split_realms;
+>                 ceph_decode_need(&p, e, sizeof(*ri), bad);
+>                 /* we will peek at realm info here, but will _not_
+> @@ -1156,8 +1158,8 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+>                  * positioned at the start of realm info, as expected by
+>                  * ceph_update_snap_trace().
+>                  */
+> -               p += sizeof(u64) * num_split_inos;
+> -               p += sizeof(u64) * num_split_realms;
+> +               ceph_decode_skip_n(&p, e, size_mul(num_split_inos, sizeof(u64)), bad);
+> +               ceph_decode_skip_n(&p, e, size_mul(num_split_realms, sizeof(u64)), bad);
+>         }
+>
+>         /*
+> --
+> 2.43.0
+>
