@@ -1,49 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295606;
-	b=DL4zHcDcx7IbGknVk2ArCgHQHbFZ5+kOt6kr3fqqYWHcVa/Su5LxxF7vkpXghTP/wP7p
-	 +GGSW4EzmHepax/FYf/dhVGzjitQ8xesH87snsHLqiwgkVlskJCHICc9HIS2yXSRSLz0B
-	 AfEBdTImYhcZfSJ8AwiD54V9t6+yrGKrslS7TYxnCw1ZL2bGoXWEF0qqUlvBHm+XpXKKA
-	 NLGL9VVWx+GEGBQg+xidew7z7ixKmW63P+Cb9reBcp85Z0244VusyX2Z+NG4EC8SqwlmH
-	 pXkPsHlADJrc8zonyl9gcbklmp5p0vP0v5K9IbUDjPHd2u2RXc8ZtLu1a3yo5VYB8Gg==
+	t=1796295860;
+	b=ZQ5PjpdVh6oidLAk0lukXRVteWSaATcdYkqDOR6c0mvPaQcwnsaTHQ3oan7mCm5pMinW
+	 3J/eWHkTexINh2GQkkx3qg6/ESI23mstyWzx4IGtkzGhZeB+A6SnoQPxgFwUXejp2qWRw
+	 P4Fa87rclbSqXSupYG8ENOJg4maaIR9TdK+KPXyAUfwVFnhQ7TrTCU8UInTN7oNbtEfMB
+	 x8ci64Na7dcI+Ri+G05t9B3iNJhXXIIF8x4fmwGdLe44zPfDRngCY5O7u5iRzcWPsC8OI
+	 EfY5A8BgaoSdKoLaOFsVg+eM5BsnNvQnh7zAIQOja4LC9JDGQiLv7lTw8s4BxEZ9vgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=CqXX0j8k8I0OCqyr2d5PMFNOxGcSVHcqbF42RLIjszw=;
-	b=GVWZ3ptrShe1+oiY14gYIgpdxN5eKTFioFSd+eb6slylaIJNT5ZHr72k/4YRICmhZ3mJ
-	 T7YFEF/rSB17c/AHlqvctEQNNbYbI3OsBjFQSrtPLmMFBd0fPVDZ/6S+TZ0uaXMqwBfrL
-	 R8aRZsakd4yAdaYQXHFe8zL6NSssDTHNP/ulT7O1qkhNwc09h1AjdzZVP4KkU3Kj2JWr0
-	 gftNpKZZc6iFIXcP2ao9QKQ3A6xe+SWKKnSY1o2zwn4ZjF5tcE2b+u4+rO9JW817ry9Od
-	 PGPgSZY10efhONe4cXXsuYKgpOEOYkTs4oycVVSPYbLfB1cYHa1T7E7KvM/xs4nCOkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295860;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=iE0t+31N2H/xmfS/CZ9lR7kJsah8WT2UxPRdTTPWHEE=;
+	b=4AE8x9bNiva0AoftJlOHPW+fUOZDjWWD+MEm2KKPTkP6BOfm0Re5kp/tXU21usdLAOOP
+	 Ebm4KI77vw+bfEvIxXqXLTtD6QdFLQsJpu07Bc1BcyLW4HTyhSm9wkzpPiCT80N9oDoD1
+	 R7FmnUyU3InFhnv514T1sg5MTs15j/qC/Qd+1JEBWEpR36zvLHoBHRyWr49gbmXUdtbno
+	 RGm57NlK/QZEzsDKigld3t+0GbXUSj2zxQ3oohWxq8lxLjW7kEW9qJ2l6OcHjS1z9AHQj
+	 NBqX/5ow+41LjvFws3mS+c45KDBrxRz6bVaA0F8gIRxkh0XyUnza+cjjlpBh5/bnUcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewDWePpj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fxbpg2jc;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A370D606A32F;
-	Thu,  3 Dec 2026 11:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51429606A322;
+	Thu,  3 Dec 2026 11:04:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51429606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ewDWePpj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CB761F000C1;
-	Thu,  3 Dec 2026 11:00:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796295606;
-	bh=CqXX0j8k8I0OCqyr2d5PMFNOxGcSVHcqbF42RLIjszw=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ewDWePpjrqV6kwDMBduXHjsQJgg6+9VMQ3WB+ndhj6Gnumb9BKSj4UcrFCAgeWZa2
-	 8NjM2RLq0+lOcrvZ6T8ri/Mw/dlFYW+AiNZ47dtokm3YKAYB6Q5alQEJtQb5KSx8c1
-	 MDepCEX01epgmDcR5U0Gi0MYnLXf95Ti8sCdn09gJ1nyOMa1SFJbqgGgxBg0VXIS9e
-	 r/zCOAWXseI/a0vyP4FAUiB9NtWWuN/z2AzXPdiZVkQjeLrrd0jiUD6+RrBlaWXcZN
-	 826Q/JpGhtYqC86kg1crHHWAZttjy51F9bRO+Vf9xHk3Vy9Vyx0tUxf0/3FnRYptTU
-	 aNoA4IOW7853Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 7179D3808236;
-	Thu,  3 Dec 2026 11:00:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fxbpg2jc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796295860; x=1827831860;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=iE0t+31N2H/xmfS/CZ9lR7kJsah8WT2UxPRdTTPWHEE=;
+  b=fxbpg2jcDmc5EjvGSpHgMGZEShPAwlScpOja5TAE28CrYHqBAB/ATtFJ
+   jcK5einRSD1g2JbI1RxqYxVx+GOrn06eZvrbaHHVFhZPu9R+bAe70yu0+
+   9CW+MEZLndtktCahQ+ocAh6hTugJklWpbIcIbvmm/rLBGX2YngzWXWjfH
+   svb80tX+3acfjpK46ZogD/c4ejSHJ9IYaXkTx06BGJwDLA9JuohI3PV1R
+   eFAMtQNDCIKbgOBCeSflJEsVFRl98Z77wwJmICaen9Z883QE8dp+TWGfw
+   vy+YNZdADci7K+lA0dNSY5oKXH45Z5cy6WfSdJRJWoVFXEn9gk1Sk/4q2
+   Q==;
+X-CSE-ConnectionGUID: DBnngKy9QfeOEXAc0ltblQ==
+X-CSE-MsgGUID: taH2Ia/HRm+/hx96n95uMg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5189224"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5189224"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:04:19 -0800
+X-CSE-ConnectionGUID: 78B1o5q8RbOfszobla5+bA==
+X-CSE-MsgGUID: 0Iy2ZvPjTyiEWIDMiPuOGQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="15756672"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:04:18 -0800
+Date: Thu, 3 Dec 2026 13:04:15 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: arina.kharlamova@mbzuai.ac.ae
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Rui Miguel Silva <rui.silva@linaro.org>, linux-iio@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] iio: gyro: fxas21002c: Get the regulators from the
+ sensor device
+Message-ID: <axFMr_Re5D01glOk@ashevche-desk.local>
+References: <20261201-s2p-lpr-iio-v1-1-dd9309a0c65d@mbzuai.ac.ae>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,46 +83,29 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: atl1c: cancel the common_task work in
- atl1c_remove()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179629560499.2531119.11523213602234918701.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 11:00:04 +0000
-References: <20261125113141.99792-1-federico@rimpianto.com>
-In-Reply-To: <20261125113141.99792-1-federico@rimpianto.com>
-To: Federico Musto <federico@rimpianto.com>
-Cc: chris.snook@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-s2p-lpr-iio-v1-1-dd9309a0c65d@mbzuai.ac.ae>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Paolo Abeni <pabeni@redhat.com>:
-
-On Wed, 25 Nov 2026 12:31:41 +0100 you wrote:
-> atl1c_remove() frees everything the common_task work item needs - the
-> register window, the netdev and with it the adapter - without ever
-> cancelling the work.  A link-change interrupt can queue it right up
-> until unregister_netdev() runs atl1c_close(), and even the
-> cancel_work_sync() there is not the last word: it runs before
-> atl1c_down() frees the IRQ, so an interrupt in between queues the work
-> again.  Nothing then prevents the queued work from running after
-> iounmap() and free_netdev(): atl1c_common_task() dereferences the freed
-> netdev and reaches the unmapped register window through the link
-> handler and atl1c_irq_enable().
+On Tue, Dec 01, 2026 at 11:27:02PM +0400, Arina Kharlamova via B4 Relay wrote:
 > 
-> [...]
+> fxas21002c_regulators_get() passes dev->parent to
+> devm_regulator_get(). dev is the I2C client or SPI device, so its
+> parent is the bus adapter or controller. The vdd-supply and
+> vddio-supply properties of the sensor node are never used, and the
+> regulator references are added to the bus device. They are not
+> dropped when the sensor driver is unbound or its probe fails, so each
+> probe adds two more.
+> 
+> Pass the sensor device.
 
-Here is the summary with links:
-  - [net] net: atl1c: cancel the common_task work in atl1c_remove()
-    https://git.kernel.org/netdev/net-next/c/3b4d7f44a61b
+Sounds legit as this is not part of MFD.
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 
-You are awesome, thank you!
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+With Best Regards,
+Andy Shevchenko
 
 
