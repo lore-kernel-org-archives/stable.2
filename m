@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270594;
-	b=wjuHzNUf3dGEUvdUI0HukXlZ/L2k4K4BljucASKpCSRiqCoCOt3J1a+eq2g0LH1ugLZa
-	 YtNOQ79xtdiPZIce/2GbxVIizhqgIYNq81lBveFJ6/bz73IXWeMy25Jushd4KcfKtLF/k
-	 WAQr2ala7BmSXDS63ikz77YMnCxzTaklSyS4Kp90xbw2WfIsEAQ847DhCpsgd+/Tf9BJo
-	 RPFBhosZ4RuhZ8UodI1QWI28t6MjHlgcCbmGiSg2uIOclN7fEGdhK8v6NjZSxcrDz5lGm
-	 st8+Wp3xiMRlDJkEVPY58OL3QgMl/jMJ2q7r2duFTU3YvIRV7Fmd97ae0Grc+eEwfkA==
+	t=1796270597;
+	b=D3+naGwFFRjwE3+FFTHlfSbtf4p5C4W+a/c9utzBGdiXm3mATXuZpvu7OozDYoglEH98
+	 QQ2Eh3FnKZ/K/5TtSsi8ww2EsG6SKQfREL5rJe5nvXilUhpljI3NwIbu670+vxgNJi5Gp
+	 XaYKe6ArrUan0MDEDEt9NMRKs1/FZM8q9nxPYbxOKuy/G1ejVRJAjkK279z4KIU6MIdrP
+	 Am3xJgl3TVkARj4kpexBF4Xt9GE6jQ3ZWHuGrp8umIAh3eYv9ItIVIo+A8FOrctRAbKx8
+	 9TmI0ly55liWwrOqv+7H1rV4c8H9g6dhPenjIWtU/Fkubtl4n5V8+F8gYN0XcRNmKFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270597;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LJJrz4cLjE5G2iaB9+HodcxwCg2Z+qvv+iBT0oFWml8=;
-	b=otY6u2EJLax/dYm84pIpS+ERr2AIeyx/Y9Tk1oDlpJ7KVmLYDO8d1FE9XpdtUDEEIAGl
-	 e+X74SZljFlG3vkLK/GKSKQfs0xRMJiEU5llyRQrR+leifPehB6eK4AeCiPVYDfYkkEJs
-	 20XrIhbm+bIM+WWqFaa390znpjPARdMXOBEaNgiWEQyyXI+hPWU1W2eupbvL1OBVK29xU
-	 O7xjBucD5ED47OUJu8yscoamQEheECg3r4eGtNmOPviSMI5MO4mSUMx8RybA5csZ308+J
-	 x0ZxTWs3yfVgf9ADrI3ZVxOd6BNg09snu+lVXeGdKc2ENTUU17z03plVJu1uvp8eeug==
+	bh=7Es50RzjLV2s1Jv3sGSnzPYqHwAK8oJwgYJy1ri8FRY=;
+	b=u8qm7y/lty3J9pm7UNEoI7el9L/GaVIwquaolaBs2YWhJW6MZ1mQIVhWYl2wbnS8CffF
+	 FlOICGYVVBkA4PzvC9pS21tv4IupnbJA9q+BydVqgSu2M9PGdfxqnwi3RQTdHoqEF+93f
+	 V41mYQ8JL447zB4e4kpCxcSElXRzOVz0WpRvAw9JEMoJH7RFGJq5hsnvx7Dofq6/qyTfY
+	 PMB5FPHygik4gH2dhJ2Su4tjBch/iaek+Ns+lyhytR3lQ7rCnWy1aW4OVxqL1QHbJkUQo
+	 bJZp83jGX01VSMYxZgPwYlCHMLlUDnpbQldINdezbrJV4LjvYzeBzT5J1glfUMu+y6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="t5BG/M2r";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZSyIldo3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7A9606A689
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 04:03:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 701BE606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 04:03:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t5BG/M2r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F20EF1F0089A;
-	Thu,  3 Dec 2026 04:03:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZSyIldo3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2C4A1F000C1;
+	Thu,  3 Dec 2026 04:03:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796270594;
-	bh=LJJrz4cLjE5G2iaB9+HodcxwCg2Z+qvv+iBT0oFWml8=;
+	s=korg; t=1796270597;
+	bh=7Es50RzjLV2s1Jv3sGSnzPYqHwAK8oJwgYJy1ri8FRY=;
 	h=Subject:To:Cc:From:Date;
-	b=t5BG/M2rA/AmSUlng8nDp4xLi4j55Na0FJW1lzEqYk/WUG+1ZL/sAaaRAqBk3LCdF
-	 OT/c3WJhGKyd4lcZpvQLkZOiAU3vWCTZ9WNPQo8RonUZg5kN32M25rrcPh0rNUKNB5
-	 flqUSNo5MC5Kp6Gvzk4N1cY4zEmgGwjUmwu6Mv5I=
-Subject: FAILED: patch "[PATCH] ALSA: hda/realtek: Fix headset mic on ASUS Zenbook S 13" failed to apply to 6.12-stable tree
-To: oleg.b.antonyan@gmail.com,tiwai@suse.de
+	b=ZSyIldo3ysy4L0AD0Iia72rQWpCeEkcjASaSrMQnwvlsxiJ63oNzejYoQAbPYxC4+
+	 hIe4xqOyJF0yRfu3jLj7luKi6NrSSnxi99IAuyFzrv7qEeNIpgX+kvXew9MwiWlCKM
+	 wqUsK0GhMSxPZSzPyZbLsr0oyiQj/IrDa3h3zGXo=
+Subject: FAILED: patch "[PATCH] ALSA: hda/realtek: Enable mute LEDs on HP Envy x360 15-ew0xxx" failed to apply to 6.12-stable tree
+To: parmjotsinghrobot@gmail.com,tiwai@suse.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 03 Dec 2026 04:44:47 +0100
-Message-ID: <2026120347-endocrine-unstaffed-393e@gregkh>
+Date: Thu, 03 Dec 2026 04:45:04 +0100
+Message-ID: <2026120304-subfloor-volley-db26@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 896ec6bbe7dd2f29aff1a12eb318a6828be1edd8
+git cherry-pick -x 2c2f36d275fefdea7e1dfc251b4fee246298dedc
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120347-endocrine-unstaffed-393e@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120304-subfloor-volley-db26@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,39 +79,42 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 896ec6bbe7dd2f29aff1a12eb318a6828be1edd8 Mon Sep 17 00:00:00 2001
-From: Oleg Antonyan <oleg.b.antonyan@gmail.com>
-Date: Sun, 22 Nov 2026 14:18:37 +0100
-Subject: [PATCH] ALSA: hda/realtek: Fix headset mic on ASUS Zenbook S 13
- UX5304MA
+From 2c2f36d275fefdea7e1dfc251b4fee246298dedc Mon Sep 17 00:00:00 2001
+From: Parmjot Singh <parmjotsinghrobot@gmail.com>
+Date: Sun, 22 Nov 2026 19:19:08 +1300
+Subject: [PATCH] ALSA: hda/realtek: Enable mute LEDs on HP Envy x360 15-ew0xxx
 
-The ASUS Zenbook S 13 UX5304MA (1043:1c33) uses an ALC294 codec with
-CS35L41 amplifiers over SPI. Its BIOS leaves pin 0x19 unconfigured, so
-the headset mic on the combo jack does not work.
+The HP ENVY x360 2-in-1 Laptop 15-ew0xxx (103c:8a2a) has speaker and
+mic mute LEDs that are left unconfigured by the existing two-amplifier
+quirk. On its ALC245 codec the speaker LED uses coefficient 0x0b bits
+3:2 and the mic LED uses active-low GPIO 2.
 
-Use ALC294_FIXUP_ASUS_SPI_HEADSET_MIC like the UX3405MA and UX3402VA.
-It configures the headset mic pin and chains to
-ALC245_FIXUP_CS35L41_SPI_2 to keep the speakers working.
+Select the existing combined CS35L41 I2C and x360 mute LED fixup for
+this board. On an equivalent Arch Linux 7.2.14 backport, both physical
+LEDs responded, both native ALSA LED triggers followed the onboard
+mixer switches, and both CS35L41 amps loaded their protection firmware.
 
-Tested on a UX5304MA: headset mic, internal mic and speakers work.
+Codex helped trace the ALSA LED controls, prepare the change and
+write the commit message. The LEDs were verified on the laptop.
 
-Fixes: 61cbc08fdb04 ("ALSA: hda/realtek: Add quirks for ASUS 2024 Zenbooks")
+Fixes: aa8e3ef4fe53 ("ALSA: hda/realtek: Add quirks for various HP ENVY models")
 Cc: stable@vger.kernel.org
-Signed-off-by: Oleg Antonyan <oleg.b.antonyan@gmail.com>
-Link: https://patch.msgid.link/20261122-ux5304ma-headset-mic-v1-1-80589ae749a8@gmail.com
+Signed-off-by: Parmjot Singh <parmjotsinghrobot@gmail.com>
+Link: https://patch.msgid.link/20261122061908.130239-1-parmjotsinghrobot@gmail.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 
 diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 508bcfd3afea..dfdcf8b98c9e 100644
+index c746aa3a5c11..bcbd7edac415 100644
 --- a/sound/hda/codecs/realtek/alc269.c
 +++ b/sound/hda/codecs/realtek/alc269.c
-@@ -8266,7 +8266,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1043, 0x1bbd, "ASUS Z550MA", ALC255_FIXUP_ASUS_MIC_NO_PRESENCE),
- 	SND_PCI_QUIRK(0x1043, 0x1c03, "ASUS UM3406HA", ALC294_FIXUP_ASUS_I2C_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x1c23, "Asus X55U", ALC269_FIXUP_LIMIT_INT_MIC_BOOST),
--	SND_PCI_QUIRK(0x1043, 0x1c33, "ASUS UX5304MA", ALC245_FIXUP_CS35L41_SPI_2),
-+	SND_PCI_QUIRK(0x1043, 0x1c33, "ASUS UX5304MA", ALC294_FIXUP_ASUS_SPI_HEADSET_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x1c43, "ASUS UX8406MA", ALC245_FIXUP_CS35L41_SPI_2),
- 	SND_PCI_QUIRK(0x1043, 0x1c62, "ASUS GU603", ALC289_FIXUP_ASUS_GA401),
- 	SND_PCI_QUIRK(0x1043, 0x1c63, "ASUS GU605M", ALC285_FIXUP_ASUS_GU605_SPI_SPEAKER2_TO_DAC1),
+@@ -7912,7 +7912,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8a26, "HP Victus 16-d1xxx (MB 8A26)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
+ 	SND_PCI_QUIRK(0x103c, 0x8a28, "HP Envy 13", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8a29, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
+-	SND_PCI_QUIRK(0x103c, 0x8a2a, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
++	SND_PCI_QUIRK(0x103c, 0x8a2a, "HP ENVY x360 2-in-1 Laptop 15-ew0xxx",
++		      ALC287_FIXUP_CS35L41_I2C_2_HP_MUTE_LEDS),
+ 	SND_PCI_QUIRK(0x103c, 0x8a2b, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8a2c, "HP Envy 16", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8a2d, "HP Envy 16", ALC287_FIXUP_CS35L41_I2C_2),
 
