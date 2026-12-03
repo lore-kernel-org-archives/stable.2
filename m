@@ -1,65 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323530;
-	b=5Vj+jNfuCpDKd7hphLR6xjKpjqJXli+uW8EYPVdRPiM8yDqmG+2Ph1kw1LJHrCmwQmOf
-	 jQnalkQN+8dAPzkWS+2v//l6ICOKCXEovaCmxFC8BHrr1ol6kwqrw35yJTyl4FDcTdYW9
-	 ohparZZ62CpYaz7pOB81pfMT6XdJ4C59gI3mKfzuMH4wacdehaiKj4Qk8VWyxR4BU0Oys
-	 0CXDR4IsCGnyhWh0+CCB7+IpDtSWUxLSGafK4ILXZ4vf8D2M6bKRciyT63JG96+hVrqon
-	 VSxU9gs9nOgRDTY1OWc66q5MMKWLziC+ITXCzXLpIzFrRSeWgSd6vqh5Q0qJHkYG89A==
+	t=1796323536;
+	b=rJ3xVnB6LTARRpPLZ3MAA+YDhtEQMnBst2h1N5Flfye2P1f0zYrQTp4deQ3VgkpKcpL2
+	 uhAJgQjohozW9ubY8/+JAjd/EqcOEN65WFgPtIQ3RzveEZPBFD2E10pmcjgdnAQ0DRf5q
+	 DpqwbQjf+UBcq9zGdH5g0phGi1JG+FyaL5eSlWZP59MKBHK7xWWGfq6j9CXdiei3hRnhf
+	 8LgZHmzWTpi8xgz9KhYeVBluo5oQAiJLysORDrLLCxUMHkw5VQ1MD/NzdxdPee4RhPnzJ
+	 z28nabN96E4EatGEPzUyR67TDMMyRD4YO5a9n7NonEgOAAIkptF3jQlIQQhVwUxENhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323530;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WDtP2eJDic29vc+z05sBOgFcRdd72GY9G0bfFKa2uhg=;
-	b=VncFU6CY/1Aowp/V/khYQPVYg7DKj3ox4gmHdIaHMSEjd01pg/gMCQwakaihHNQcWof7
-	 fXjL1tj6TjBNZe1QE+X/eC3Gr1F6otAFU4wWSMvH7IUNx9ciER0KOoLQZ7fBrUH2B8Fq2
-	 JpJDaeWXgGnu4SYtZmKU7MJ/my79JLRdex/R+eJpo6xyZN3BOModnPA4R5BqK5fTQTRKQ
-	 DI8uzrSek/RoIunLM79aGcq7C8Dhy0GGqcl3sDgvqUxK62kPP7oXb023xtymRB+0qLZGR
-	 dTpv6QMOMury7h1mBWQD+/kyuC3SxhBIjOnFcGy8v0L3kUw8uFjAwRQHecAL3oMBoAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323536;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=pgPHlhv0pOKciX1us8AZEfQoM/9UguQz1wUUKzdSCLI=;
+	b=xEkbM7K8UaOZfFSW57CJsAKKftbDyyOrVxNnVTwCRhMTt9heFVHqWizWWhishsvNsGeB
+	 4ZMOPeXSOMulGtrgijKFt7q8Kj/4zMDLANOT07G9AK+KDE+y9Pyx2exVWA7mbaeqvyV9Y
+	 cAvba3Nwq3WHGbeqOZfeuAjfVKdZTy0TjODSbZMcoKfZegypGiUQsQHhEGiG0t6CZMtpC
+	 c7xQvlkULsnyzwuWe3Gj5TnEUt5XA1IzsVAsETPXNQONCOp60z/vubJ63G6ZKMOVXRQTr
+	 97OmVKSpNPPT0lU277kLg/9pvPO9ngOMzJ0obkBHPAmGGeEm+D2PUQzMPy1O7fZdg+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIerTD32;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw5IBcPK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2BD606A33B;
-	Thu,  3 Dec 2026 18:45:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DD7606A686
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 18:45:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIerTD32
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A22A1F000C1;
-	Thu,  3 Dec 2026 18:45:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw5IBcPK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30A401F00896
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 18:45:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796323530;
-	bh=WDtP2eJDic29vc+z05sBOgFcRdd72GY9G0bfFKa2uhg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WIerTD32qo4+bvf5w9CRSyuFkhuIQCxw1HSeBeErq/ABvW2Scpo0WeQDmgby4lmm2
-	 tiGRzUveAZX/f9PXy3yXiayDBe4xq0iG60NnRjCpKbqz3XRvC9VHVGDu5y+uRq3A32
-	 ijbMVnA2JyqPkZf6tzCV5W24Ha0HY5XkXn0Xs/Ex8618aThm1rq+GybYA/CiQtx/C+
-	 L7VsZxhlyOwjgQfwgwf/mqqlRX1OGJwlAf+g5Gt3A3wq2CDwqvuVTUdRClnanR0xqp
-	 JeOvx+LM5uCYSGv8wsgj++qhuChG4jeFOM9mc6D8UMunzdOR3c/eBgnMOSweixskeU
-	 XPlLILEyJJglw==
-Date: Thu, 3 Dec 2026 10:45:28 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Mimi Zohar <zohar@us.ibm.com>
-Cc: Dan Carpenter <dan@pereq.eu>, Andrew Morton <akpm@linux-foundation.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Nicolai Stange <nicstange@gmail.com>,
-	Karthik Bhargavan <karthik@pereq.eu>,
-	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>,
-	"linux-crypto@vger.kernel.org" <linux-crypto@vger.kernel.org>,
-	"linux-integrity@vger.kernel.org" <linux-integrity@vger.kernel.org>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
-Message-ID: <20261203184528.GD2267@sol>
-References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
- <20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
- <axEJzXaPNmEYtgSG@stanley.mountain>
- <20261203064437.GA69004@sol>
- <dc14dcfbd1a0ff17aabc36593276341fe78e3cf4.camel@us.ibm.com>
+	s=k20260515; t=1796323536;
+	bh=pgPHlhv0pOKciX1us8AZEfQoM/9UguQz1wUUKzdSCLI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Hw5IBcPKXjPV5HSDtVyvErTC9ukN31O+Q0tFTfAf2H9h5HZFFyo88OwSCO5dQez5n
+	 cAV0YtAeRJ7XA2OXW7ky6+SyPoXt9YaZ7lrqkj92t5KRezshg0pu0sMN4Bvi6f+0eV
+	 Z0z/nDrLZ8V+zRSi/gYHCGxSE3xfQUTmB9L7ipZA9BdSVQi9Aqr/g8sH5UkXbH0lQY
+	 etpAG9EPVoiY3+EZFEPk3q3nSTwf0UAumujhUnb2A5g6jhkMJuA3qYSRQy2Ew1voNo
+	 YT/yBEgT8UNb06+n2YNzmuKxXc5zqMWDvtfxkIITETsNDoJttE81PVyte4+PeX19wB
+	 atbpjd9fODJSA==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c14a204305so34701e87.3
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 10:45:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGJuPD57Cts0uk7BMpBnzqS1ya9zZTPxlJ394navP4YFxtdn6+jWDr1NieQcTtmv02CMBhrVl0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z97+EAwXuRBW+TXPzq/OUIz4p5p30NnXaVJO/uXS4l0wTPeH56z
+	FMnO/jjeCCP/y9CIlbhqO0h7vL/xR+sVsOQQxNE3WxDq7R/MOTz1oZKOepqhO5Ta+DpFh/BozCF
+	KAjW/ST3UcEC4eleADXY1Gp22t7AZf6Y=
+X-Received: by 2002:a05:6512:3d9f:b0:5c1:ad16:2100 with SMTP id
+ 2adb3069b0e04-5c1bc6912a7mr12855168e87.8.1796323534513; Thu, 03 Dec 2026
+ 10:45:34 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,80 +59,219 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <dc14dcfbd1a0ff17aabc36593276341fe78e3cf4.camel@us.ibm.com>
+References: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
+In-Reply-To: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 3 Dec 2026 19:45:21 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gUL67FTgpF4uSt+FhwwHrP9gKeHA=fht-MYU3iHDZ4cg@mail.gmail.com>
+X-Gm-Features: Aa3M54phVzqNj0s9vLG1uM2D1kcESspgd4oUpuFZWJiGi7PZeR25U4Gfk6US64Y
+Message-ID: <CAJZ5v0gUL67FTgpF4uSt+FhwwHrP9gKeHA=fht-MYU3iHDZ4cg@mail.gmail.com>
+Subject: Re: [PATCH v2] driver core: Fix potential use-after-free for devs in
+ deferred_sync list
+To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
+	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
+	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026 at 12:09:49PM +0000, Mimi Zohar wrote:
-> On Wed, 2026-12-02 at 22:44 -0800, Eric Biggers wrote:
-> > [ +Cc linux-crypto@vger.kernel.org and linux-integrity@vger.kernel.org ]
-> > 
-> > On Thu, Dec 03, 2026 at 09:18:53AM +0300, Dan Carpenter wrote:
-> > > On Wed, Dec 02, 2026 at 12:57:16PM -0800, Andrew Morton wrote:
-> > > > On Wed, 02 Dec 2026 15:20:27 +0300 Dan Carpenter <dan@pereq.eu> wrote:
-> > > > 
-> > > > > Pereq is doing formal verification work.  These are some bugs we found.
-> > > > > 
-> > > > > * Dereferencing an error pointer on the error path
-> > > > > * Not implementing the RFC correctly
-> > > > > * Allowing garbage bytes after a signature
-> > > > > 
-> > > > > Fixing the last two bugs is just about correctness and they don't
-> > > > > actually affect real life.
-> > > > > 
-> > > > >  lib/digsig.c | 11 +++++++++++
-> > > > 
-> > > > Thanks.
-> > > > 
-> > > > hp2:/usr/src/mm> scripts/get_maintainer.pl -f lib/digsig.c 
-> > > > Andrew Morton <akpm@linux-foundation.org> (maintainer:LIBRARY CODE)
-> > > > linux-kernel@vger.kernel.org (open list:LIBRARY CODE)
-> > > > LIBRARY CODE status: Supported
-> > > > hp2:/usr/src/mm> 
-> > > > 
-> > > > Someone please change this!!
-> > > 
-> > > Someone needs to summon Greg.  Say his name three times.  :P
-> > > 
-> > > Realistically, it's probably going to fall to Mimi or maybe we could put
-> > > it under crypto?
-> > > 
-> > > regards,
-> > > dan carpenter
-> > 
-> > lib/crypto/ is for standalone cryptographic algorithm implementations.
-> > 
-> > lib/digsig.c is a high-level keyring consumer (using the keyrings
-> > subsystem, which lib/crypto/ has no dependency on) that implements
-> > support for the IMA/EVM-specific obsolete v1 IMA/EVM signature format,
-> > hardcodes SHA-1 hashing, and uses a bespoke implementation of RSA PKCS#1
-> > v1.5 on top of the MPI library.  Only that last part is a cryptographic
-> > algorithm implementation (of an obsolete algorithm, of course).
-> > 
-> > I think it should be moved to be alongside its only caller in
-> > security/integrity/ and renamed to digsig_v1.c.  That would make it be
-> > owned by "INTEGRITY MEASUREMENT ARCHITECTURE" in MAINTAINERS.  Likewise,
-> > include/linux/digsig.h should be a local header in security/integrity/.
-> > Documentation/security/digsig.rst should just be deleted, I think.
-> > 
-> > Mimi, Roberto, Dmitry: does that sound good to you?
-> > 
-> > Note: at some point I'd like to fix the kernel's RSA code, in which case
-> > digsig_v1.c would have something better to call than the MPI library.
-> > But security/integrity/ is still the right place for this file.
-> > 
-> 
-> Thanks, Dan, Eric.
-> 
-> Eric, that sounds fine. At some point, the original IMA v1 signature format
-> should be deprecated and removed. It played an important role at the time, but
-> was replaced relatively quickly with sigv2 to support other hash algorithms.
-> 
-> Would you be willing to review Dan's fixes?
-> 
+On Thu, Dec 3, 2026 at 5:51=E2=80=AFPM Ulf Hansson <ulf.hansson@oss.qualcom=
+m.com> wrote:
+>
+> In case sync_state has been temporarily paused, a supplier device may be =
+put
+> on the deferred_sync list to be handled when sync_state is resumed. The
+> device could be removed before that happens, which would lead to a
+> use-after-free.
+>
+> Fix this by holding a reference to the device while it's on deferred_sync
+> list. Let's drop the reference when it's removed from the list in
+> device_links_supplier_sync_state_resume() or from
+> device_links_driver_cleanup().
+>
+> Now as dev->links.defer_sync is shared between deferred_sync and the
+> transient lists used to call sync_state, the two cases can't easily be
+> distinguished when deciding who owns the reference for the device. Let's
+> therefore add a separate list node, links.sync_list, for the transient
+> lists, so each node and its reference have a single owner.
+>
+> Note that, the put_device() calls are done outside device_links_lock to
+> prevent a potential deadlock, in case it triggers the release path to run
+> for the device.
+>
+> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+> ---
+>
+> Changes in v2:
+>         - Move the calls to put_device() outside of device_links_lock. Sa=
+shiko.
 
-For the series:
+Now it complains about something else:
 
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+https://sashiko.dev/#/patchset/20261203165132.455351-1-ulf.hansson%40oss.qu=
+alcomm.com
 
-- Eric
+> ---
+>  drivers/base/core.c    | 44 ++++++++++++++++++++++++++++--------------
+>  include/linux/device.h |  2 ++
+>  2 files changed, 31 insertions(+), 15 deletions(-)
+>
+> diff --git a/drivers/base/core.c b/drivers/base/core.c
+> index 44f79f427b6b..1c394714d6b1 100644
+> --- a/drivers/base/core.c
+> +++ b/drivers/base/core.c
+> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
+t device *dev,
+>          */
+>         dev_set_state_synced(dev);
+>
+> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
+> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
+>                 return;
+>
+>         get_device(dev);
+> -       list_add_tail(&dev->links.defer_sync, list);
+> +       list_add_tail(&dev->links.sync_list, list);
+>  }
+>
+>  /**
+> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
+t_head *list,
+>  {
+>         struct device *dev, *tmp;
+>
+> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
+> -               list_del_init(&dev->links.defer_sync);
+> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
+> +               list_del_init(&dev->links.sync_list);
+>
+>                 if (dev !=3D dont_lock_dev)
+>                         device_lock(dev);
+> @@ -1265,7 +1265,7 @@ void device_links_supplier_sync_state_pause(void)
+>
+>  void device_links_supplier_sync_state_resume(void)
+>  {
+> -       struct device *dev, *tmp;
+> +       struct device *dev;
+>         LIST_HEAD(sync_list);
+>
+>         device_links_write_lock();
+> @@ -1274,16 +1274,20 @@ void device_links_supplier_sync_state_resume(void=
+)
+>                 goto out;
+>         }
+>         defer_sync_state_count--;
+> -       if (defer_sync_state_count)
+> -               goto out;
+>
+> -       list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
+nc) {
+> -               /*
+> -                * Delete from deferred_sync list before queuing it to
+> -                * sync_list because defer_sync is used for both lists.
+> -                */
+> +        /* Stop if sync_state got paused while unlocked. */
+> +       while (!defer_sync_state_count) {
+> +               dev =3D list_first_entry_or_null(&deferred_sync, struct d=
+evice,
+> +                                              links.defer_sync);
+> +               if (!dev)
+> +                       break;
+> +
+>                 list_del_init(&dev->links.defer_sync);
+>                 __device_links_queue_sync_state(dev, &sync_list);
+> +
+> +               device_links_write_unlock();
+> +               put_device(dev);
+> +               device_links_write_lock();
+>         }
+>  out:
+>         device_links_write_unlock();
+> @@ -1300,8 +1304,10 @@ late_initcall(sync_state_resume_initcall);
+>
+>  static void __device_links_supplier_defer_sync(struct device *sup)
+>  {
+> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+)
+> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
+) {
+> +               get_device(sup);
+>                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
+> +       }
+>  }
+>
+>  static void device_link_drop_managed(struct device_link *link)
+> @@ -1565,6 +1571,7 @@ void device_links_no_driver(struct device *dev)
+>  void device_links_driver_cleanup(struct device *dev)
+>  {
+>         struct device_link *link, *ln;
+> +       bool put =3D false;
+>
+>         device_links_write_lock();
+>
+> @@ -1587,10 +1594,16 @@ void device_links_driver_cleanup(struct device *d=
+ev)
+>                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
+>         }
+>
+> -       list_del_init(&dev->links.defer_sync);
+> +       if (!list_empty(&dev->links.defer_sync)) {
+> +               list_del_init(&dev->links.defer_sync);
+> +               put =3D true;
+> +       }
+>         __device_links_no_driver(dev);
+>
+>         device_links_write_unlock();
+> +
+> +       if (put)
+> +               put_device(dev);
+>  }
+>
+>  /**
+> @@ -1867,7 +1880,7 @@ static int fw_devlink_dev_sync_state(struct device =
+*dev, void *data)
+>         dev_warn(sup, "Timed out. Forcing sync_state()\n");
+>         dev_set_state_synced(sup);
+>         get_device(sup);
+> -       list_add_tail(&sup->links.defer_sync, data);
+> +       list_add_tail(&sup->links.sync_list, data);
+>
+>         return 0;
+>  }
+> @@ -3249,6 +3262,7 @@ void device_initialize(struct device *dev)
+>         INIT_LIST_HEAD(&dev->links.consumers);
+>         INIT_LIST_HEAD(&dev->links.suppliers);
+>         INIT_LIST_HEAD(&dev->links.defer_sync);
+> +       INIT_LIST_HEAD(&dev->links.sync_list);
+>         dev->links.status =3D DL_DEV_NO_DRIVER;
+>         dev_assign_dma_coherent(dev, dma_default_coherent);
+>         swiotlb_dev_init(dev);
+> diff --git a/include/linux/device.h b/include/linux/device.h
+> index 6b082c638d45..ba6879502b60 100644
+> --- a/include/linux/device.h
+> +++ b/include/linux/device.h
+> @@ -485,12 +485,14 @@ enum device_removable {
+>   * @suppliers: List of links to supplier devices.
+>   * @consumers: List of links to consumer devices.
+>   * @defer_sync: Hook to global list of devices that have deferred sync_s=
+tate.
+> + * @sync_list: Hook to a transient list of devices queued for sync_state=
+.
+>   * @status: Driver status information.
+>   */
+>  struct dev_links_info {
+>         struct list_head suppliers;
+>         struct list_head consumers;
+>         struct list_head defer_sync;
+> +       struct list_head sync_list;
+>         enum dl_dev_state status;
+>  };
+>
+> --
+> 2.43.0
+>
+>
