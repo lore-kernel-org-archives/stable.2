@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796276226;
-	b=eAsPaYmufqfVLZhyWqlDWiVT3wC4ktXYmD8BUFc/u2NabkP3EA9HmcJDf1nBYFQ42w8r
-	 Ijob9wx3FyQeXx7AnBzU+kDn/HbX8wq46qSu/5+ufW+E/h8m6BXo0bdCbB/2KtPadmszC
-	 My59v7F5X1MC9qzxXt6bVIhLdwKAV5Ooyef4Sivz+c0hxokUCRhMAq8byCrJzmw8XJlW5
-	 Q+qna6cI1e83uI7uQGKjKIPpMPq4dYORgHO6dIAezHwNDWui9pqOnCq5LADrObvDDCzAF
-	 C0yNiDdq7148a+Jp+vfWxBddmzIvVvqj1uhwwErKHSj2HxovDWN7LjKo7K/WkXiBz5g==
+	t=1796276239;
+	b=ndPv6rApN58EDltB7YWjjEK2Nw3X5TcxSF6/quOOVxWcMQ6X7QsxuDPnVItEcAnI+GdJ
+	 z8dY0VZbUjFjTfIpVjGmky+4RxoUDYYLAyEnqQjByYIWN0HmQgbj49+3MsUuN2fwlnQer
+	 5OmX8OpPO2paksoQesUxPfQ5R6ytmOy8gSrbf2xwEtESfqc1f57m6o4dSDngVY3+hdliv
+	 DkV51FlJ3Nrw5wLHSoU3nYRsj6xAfKhh5gy/BiYa0Q8X0nreh2u2b+OqeEic1nckuUxvE
+	 wdg0usHalQi9o0UPc3WnWuEc5ktbZpx705YRTCUcATG5XKcvpWhYarvO7Djlw6DVUnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796276226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796276239;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=TXHzx+BlMzpfngbQZBKKbQvA4lPMyK/msKqZhd80AT8=;
-	b=wqNF0qlsIHifkkoleWguxq8WG5fDCR7h7swZfeeUCaN1q7sFFCcwK5+3+6Bcdt221uVL
-	 alxjjeZyMX314Ci7tM3eAIyfjtclECJdlQKKNcQMDtXKCcxXmCoyRenW2d+Xmfn87Xu1/
-	 PyteHN+EO9KUyh6yF+thB2Q3PbC0LksufV8QC7y2SV+9znwPwJF2NEJ6NWvDALq71xbSc
-	 2cehJV4NzE58kocjfw6l9M6+rwAyoWI8rIZqECuoMg+XwXrguUKLezaIwtVrdZbSyRbbU
-	 +b27tHWj83Vp1iFkgvd8IThK0I1nVVJtVNkxNzl6xlVEAHIUiJx7vfZhydYwa1Tq96Q==
+	bh=KAwHSefgB3IgOasygwhUWdf6GmzppALjeH8B1KHMQYo=;
+	b=TIuaUYftM9E4F6YeOsnYB/bz2qRbAoF1P7dg24nVM2sa7WxLm9F65dq4DKvVgCSONJ5h
+	 0nYiXwy72eOm5ThwuWCkt1vmHJ7INMZ4MiW2ZiPLa/ggeO30WNSlt2Ok/LB9ZY9dkddB1
+	 pXHJOKBTY5yfDO9XgT/RK9HEUrTvaEYBQzrgEpqO/seyvq8DT+LPn75aLat8xGtrjRVwm
+	 X4mMJ5LhxUzIoPOiUmDS2oKDTA/F4wO5+ZYyc9ozSWlQFKxohTQEsSrGAG3d4xO+z4sYD
+	 f7O/rNSuPFZAANXhUJ8TkhL5m8nZ2HxMwqd/TfjeuVxC+jZY80q6gpF0JXsYKCRBCJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zEh2UL62;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dzYW5Yei;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC27606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 05:37:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 348C3606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 05:37:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zEh2UL62
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 947431F00896;
-	Thu,  3 Dec 2026 05:37:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dzYW5Yei
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 136F81F000C1;
+	Thu,  3 Dec 2026 05:37:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796276226;
-	bh=TXHzx+BlMzpfngbQZBKKbQvA4lPMyK/msKqZhd80AT8=;
+	s=korg; t=1796276238;
+	bh=KAwHSefgB3IgOasygwhUWdf6GmzppALjeH8B1KHMQYo=;
 	h=Subject:To:Cc:From:Date;
-	b=zEh2UL62CIzdcMZhWBtx5uNYYInl7k56XlgheGxiGH8yUgDBSJrh+jhBWv0smxXyT
-	 1yBTzqnzdlDzkaKRWTAtW74AmqI2kHOQmEtn+CTZrZayX/ioJGdZ9x1VK+xTy5V2RE
-	 gtXUs6fAHKdBe7gHBfRt8imIQV2uf6o589+CjRow=
-Subject: FAILED: patch "[PATCH] hwmon: (dell-smm) Reject a fan_max that the BIOS cannot take" failed to apply to 6.6-stable tree
+	b=dzYW5YeiWZmHWi/gEyooYCRXpKKBnpu1Tjvp3d+L7hXL6wILrb2GuzRoeS/Le4xah
+	 78ypOFQ62twwOUROJypYFO1HP1Pb7IgN2V+HD5fknNmseOPqW+z05AlCcYewX4YN8P
+	 nf5GiD/gU4sgp5P0u7Lncay2GqphwcDQFwY6n0jY=
+Subject: FAILED: patch "[PATCH] hwmon: (dell-smm) Reject a fan_max that the BIOS cannot take" failed to apply to 6.1-stable tree
 To: rosenp@gmail.com,linux@roeck-us.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Thu, 03 Dec 2026 06:36:38 +0100
-Message-ID: <2026120338-primal-sublevel-2691@gregkh>
+Date: Thu, 03 Dec 2026 06:36:40 +0100
+Message-ID: <2026120340-germless-unfold-0b35@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 69624d7d821ec7d3f9801e86acf555a8edc82f99
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120338-primal-sublevel-2691@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120340-germless-unfold-0b35@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
