@@ -1,68 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301129;
-	b=tBviOB8o82srFcKw/92zQUvAqSGH1vn55bvVsjL26Mbk3sYE4loq1E62ls8AoIS/8Bvb
-	 E5f2FBCCaG+058MWBaKTHatRZ+joHSRvOTimwILF8raehMWrlHUAebkPH8ruttbHgqqqQ
-	 nnZDEHFcc/R3ZBWCDadbqmUxFFKSUjrVVAPk83mwHlJkOdXtkrSGrSOvBULvIIazW4yS8
-	 NHopaOGFp0edYGKDncQMfuej1DARDt+jEs5Gjsd4BvtNACMEkt9d0D+mh6q0kg4bfzTCu
-	 Iwvbypkp5Dfy0NcF7wtWTGL+3MW+BKD5rsL4387DdO3gka1yV4aT/cU5HNYDIGnC3ag==
+	t=1796301181;
+	b=KJ80dLlwncKYg4ja6ywcmJRVo1qm5GdoBVCZu9bFUT4eQV5MDbsojDrdIZZdz5aFgEJr
+	 Afwmxe6QTRQWkgSGI7v/4lisjS+iSVcE/8RdaQkSLYM9WaQGViXw7kX81PrPwBnm5ZkYR
+	 exMrJHjgPEyqFRbGdWfmwFl9FMAhZeJ0mtJLodb5NQUNAZYVUrtuLvFynj+O5W8Wlgoa5
+	 ld9ytA3BMgbpKxbxCPIfQfQT/WnB12JoRX93MrytFSikBMplrHGBEBZ8lcTJe2G5FPYsr
+	 cfcCHBaHp6znumyNWIJ6VJx/Pgm8KO+W/VHSrnyxt1jIjBN8f48pxX98kxexRRbJRPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301129;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301181;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=6XhCN1BKBeA3QvzAA31GQ+WMQx0kunnSQfBKNu87he0=;
-	b=fltsanCSf+QPKzWud32Ie9QeVEg3QVaFJgmseDOK3GSuIuxCBHjAN5BAdwGb1LLowyPs
-	 7Rvhva+2zX46VgFj0tyw3ZJPcl2OdBohc70/xeadeyvQMybFiqlansMHeG1ZjCiqnkUzC
-	 E4gi/bZWcENDE0lIcM9HHmAVomKoTqpPkMeQtMjZN3RoheDIdMx2SY7P94lQQpx4EhvtL
-	 90hVddLnlAU//AwDKs35b0vT/wKcEfLAHHUKjA1EnL+AOuWfBWXyjmpRnEBAIbvkPyvdM
-	 OJA97yRZ2YOpHwoKxWWx6djqqv2bdCb/WbcTAJo9l1r27MB7amKf7ywS65CFL+fzquQ==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=kI/wRQVT/fzoNb0wYRW/+wXO09VmrWKf5ftkdBLXP90=;
+	b=AtwXRQLWzkjr+GEb0V9XLLDrR4b0hMdRFD1bix4uoPqRZ1NGjkKYFfBIxT6037E7SNgb
+	 8zMtmf3wOJ01hk7ZadjSrK2GZ0KiOGOHjc3ccsEhq5mNaYK5+rv4SjZrm7MsFZnYUi1qg
+	 ZkGSxjHmdaAow+LpyIaanoxFfJvHZ4HzXpCFmUbUnrncfnoeoKRJgMAAYtu+kFK7KFgTX
+	 Qi9bMKkx2AfPDieAcml2IT/0+JH2wTxqM4yDGn85mCnoZKhVLd5y+AkR0Y3oNMWWJvmaz
+	 JhRDgUGMqNbqELd6tvXcunONxlaaApEg6M3GzFYeY87cqOTgGYpyGjC21YaEJQhx1Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ATWcu4ET;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iVNbXZ3l;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E18E606A32F;
-	Thu,  3 Dec 2026 12:32:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E18E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5298B606A32F;
+	Thu,  3 Dec 2026 12:33:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5298B606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ATWcu4ET
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iVNbXZ3l
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796301128; x=1827837128;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=6XhCN1BKBeA3QvzAA31GQ+WMQx0kunnSQfBKNu87he0=;
-  b=ATWcu4ETlXSOtkFWXyJy7BQyeh480wEgEC0nYyu+TLv9Q5qrzN3L9F3J
-   k0CWJ7u3N9OsLfyR/svE2wpjhCKmLJddHTm7wTatw5hK4e7nalWmQuFPY
-   uQ8NNWXB9XYEWFkCPPEBK91S4cCabw84uZAS7TaeeZo6mVrOY71xfizW+
-   KRL3FMSPyu9Vz9zhG+vZV+fU4kuR/9NY6tQIlnrdlqxUXsMtGprsi6m5A
-   hEzfPJKVGPzZQE+jQl/GA4g/s3g4Iz99PnJGDP5FcujgOI5XRU0h2wVAQ
-   I2igGRAjKuIfTIepZjID6V2nJnR7Ls+tSFELO27U+4YTc4wNT6657Jc1k
-   g==;
-X-CSE-ConnectionGUID: V790D0u1Q6qAcXn7O4i/UA==
-X-CSE-MsgGUID: gDcEGTBwRDmiDBmWQF+flQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5162204"
+  t=1796301182; x=1827837182;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=kI/wRQVT/fzoNb0wYRW/+wXO09VmrWKf5ftkdBLXP90=;
+  b=iVNbXZ3l6hgmG5xGsD8g1D2UIxGANzfT+RRz4H7GwMwuYmnRbULE/jlc
+   O36hIgz6wLGFgEAllSLXij5ZPkNQO9C9NJM5RlRYfdK31GKvM4ZCzaLIV
+   RXyr/z63QrA72gD/iFOMMdP0lbkdq2XL5EherAQTVdeVkNh9hgWoi/c8i
+   bgXXnY0iW6nuY1IGL60oEB8qLZsi/RtgYh8DkdfHsAEydqKFrebJviOBd
+   oSXd9KbXciamE9obDxScr3bemo3kY+WOViww4YTy2bOA+g28G1+ViPgDK
+   7iOiCtLQb63cFQ6IrPyD6BH6KS0fI56UR26VaoSP+VAJ1JHZ0V5KbAtbL
+   Q==;
+X-CSE-ConnectionGUID: BCl8zECqTE2EvFnpr6djdg==
+X-CSE-MsgGUID: FT4JF9h6RGenY9yPcv+NqA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5267603"
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5162204"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:32:08 -0800
-X-CSE-ConnectionGUID: meh9aruxR52m2CJXMj0rlA==
-X-CSE-MsgGUID: MK8Y8xbxQmu4VHeCVlKjlQ==
+   d="scan'208";a="5267603"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:09:48 -0800
+X-CSE-ConnectionGUID: kmtw26CyTluoLoXGs+Fa5A==
+X-CSE-MsgGUID: uIWZIpFjT1ydM7xWRU1BnQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14308124"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO [10.245.244.95]) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:32:07 -0800
-Message-ID: <a9848931-c991-44bf-bcef-a5741c1164d3@linux.intel.com>
-Date: Thu, 3 Dec 2026 14:32:04 +0200
+   d="scan'208";a="13728167"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:09:45 -0800
+Date: Thu, 3 Dec 2026 14:09:43 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Benson Leung <bleung@chromium.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	Stephen Boyd <swboyd@chromium.org>, patches@opensource.cirrus.com,
+	linux-gpio@vger.kernel.org, chrome-platform@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 0/6] gpio: fix firmware node reference count underflows
+Message-ID: <axFcB-FEomsVgqOe@ashevche-desk.local>
+References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,79 +83,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] usb: xhci: dbc: advance transfer ring dequeue pointer on
- completion
-To: Michal Pecio <michal.pecio@gmail.com>
-Cc: matthew Boyle <mcboyle1865@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Niklas Neronin <niklas.neronin@linux.intel.com>, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <CAD858L_rFUTS_63uBFb=HytY+U1DKSVtNTttKqXWSPf0Ba4TRA@mail.gmail.com>
- <CAD858L_iB6zkTXk4czOfen3+PbGc2VjBNHio4y42L0k73vk0Uw@mail.gmail.com>
- <CAD858L9Tq__bcFvEUHSTWyA=GQ8nJGq45L1F6vfwtZEEV4+4tg@mail.gmail.com>
- <beafce26-aeb4-4d69-ae9f-74510d603d3e@linux.intel.com>
- <20261203120504.59ff2fca.michal.pecio@gmail.com>
-Content-Language: en-US
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
-In-Reply-To: <20261203120504.59ff2fca.michal.pecio@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 12/3/26 13:05, Michal Pecio wrote:
-> On Thu, 3 Dec 2026 12:48:55 +0200, Mathias Nyman wrote:
->> On 12/2/26 18:32, matthew Boyle wrote:
->>> Good Morning,
->>> Commit 7ee645963075 ("usb: xhci: remove legacy 'num_trbs_free'
->>> tracking") removed ring->num_trbs_free and switched
->>> xhci_dbc_queue_bulk_tx() to xhci_num_trbs_free(ring), which computes
->>> free space from ring->enqueue and ring->dequeue.
->>>
->>> However, DbC transfer rings never updated ring->dequeue on transfer
->>> completion; previously only ring->num_trbs_free was incremented in
->>> dbc_handle_xfer_event(). As a result, ring->dequeue remains stuck at
->>> the start of the single-segment ring while ring->enqueue advances.
->>> After exactly 254 TRBs (254 * 1024 B = 260,096 B on a 256-TRB segment
->>> with one link TRB and the xhci_num_trbs_free(ring) <= num_trbs guard),
->>> xhci_num_trbs_free() drops to 1 and every subsequent bulk transfer
->>> fails permanently with -EBUSY ("failed to queue trbs").
->>
->> nice catch, thanks
->>
->>>
->>> Add a dbc_inc_deq() helper mirroring xhci_dbc_queue_trb()'s link-TRB
->>> wraparound and call it in dbc_handle_xfer_event() before giving back
->>> completed and stale stalled requests (while dbc->lock is still held,
->>> before completion callbacks can re-queue new TRBs).
->>
->> The transfer event contains the dequeue TRB DMA address, how about setting
->> the ring->dequeue directly based on it instead.
->>
->> Does this work for you:
->>
->> diff --git a/drivers/usb/host/xhci-dbgcap.c b/drivers/usb/host/xhci-dbgcap.c
->> index 48ee6a4f9e1c..a9c011194cd8 100644
->> --- a/drivers/usb/host/xhci-dbgcap.c
->> +++ b/drivers/usb/host/xhci-dbgcap.c
->> @@ -835,6 +835,7 @@ static void dbc_handle_xfer_event(struct xhci_dbc *dbc, union xhci_trb *event)
->>    	/* Match the pending request: */
->>    	list_for_each_entry(r, &dep->list_pending, list_pending) {
->>    		if (r->trb_dma == event->trans_event.buffer) {
->> +			ring->dequeue = xhci_dma_to_trb(ring->deq_seg, r->trb_dma, NULL);
->>    			req = r;
->>    			break;
->>    		}
+On Wed, Dec 02, 2026 at 10:45:45PM -0800, Dmitry Torokhov wrote:
+> Several GPIO platform drivers attach a parent MFD or underlying protocol
+> device's firmware node to their own platform device using
+> device_set_node() without taking a reference. On platform device
+> teardown, platform_device_release() drops a firmware node reference and
+> removes any attached software node, underflowing the parent or protocol
+> device's reference count and prematurely tearing down an attached
+> software node.
 > 
-> Not familiar with DBC, but I suspect you actually want:
-> 
-> ring->dequeue = xhci_dma_to_trb(ring->deq_seg, r->trb_dma, &ring->deq_seg);
+> Assigning gpio_chip.fwnode avoids mutating a registered platform device
+> during probe. Calling device_set_node() with fwnode_handle_get() leaks a
+> reference on re-probe (unbind/rebind, module reload, or deferred or
+> failed probe). Using platform_device_set_fwnode() (introduced in commit
+> 8877c06885ce) triggers a WARN_ON() when a secondary or software firmware
+> node is already attached (such as an ACPI MFD parent with a secondary
+> software node, or any re-probe on a software-node parent) and does not
+> exist in older stable kernels. Taking a reference on a shared primary
+> node alone also does not prevent device_remove_software_node() during
+> platform_device_release() from detaching and putting a shared secondary
+> software node on kernels lacking a shared-primary driver core fix.
 
-Yes, that would be more future proof.
+> Commit 6dbe6c07f94f replaced gpio_chip.of_node one week before
+> gpio_chip.fwnode was added in commit 990f6756bb64, making
+> gpio_chip.fwnode the direct mechanism for passing a firmware node to
+> gpiolib. Leaving the platform device's of_node unset also keeps its
+> uevent MODALIAS as platform:<name> and avoids pinctrl_bind_pins()
+> conflicts on rebind.
 
-Right now it doesn't matter as dbc uses one segment rings
+I'm not sure how it's possible. If you look at the Git history you can
+see that 990f6756bb64 was the first one followed by 6dbe6c07f94f.
 
-Checking return value =! NULL before assigning ring->dequeue would also be good
+> Update arizona, tps6586x, tps65910, twl6040, and wm831x GPIO drivers to
+> pass the firmware node directly via gpio_chip.fwnode while keeping the
+> platform device as gpio_chip.parent, since MFD core already propagates
+> any parent ACPI companion to those direct children. Because cros-ec
+> sits behind an intermediate cros-ec-dev device that does not propagate
+> an ACPI companion, set gpio_chip.fwnode explicitly in cros-ec and keep
+> attaching the protocol device's firmware node with a devres-managed
+> reference cleared on unbind to preserve acpi_gpiochip_add() behavior.
 
-Thanks
-Mathias
+As for the series, 5 out of 6 are the culprit of my single commit (sorry
+for the troubles), would it make sense to combine? Otherwise it's easy
+to have one in some (custom) kernel and not others.
+
+Nevertheless, I am okay with this approach for backporting, but I think
+the problem should be solved in MFD core or platform driver core.
+
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
