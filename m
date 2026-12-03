@@ -1,55 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323536;
-	b=rJ3xVnB6LTARRpPLZ3MAA+YDhtEQMnBst2h1N5Flfye2P1f0zYrQTp4deQ3VgkpKcpL2
-	 uhAJgQjohozW9ubY8/+JAjd/EqcOEN65WFgPtIQ3RzveEZPBFD2E10pmcjgdnAQ0DRf5q
-	 DpqwbQjf+UBcq9zGdH5g0phGi1JG+FyaL5eSlWZP59MKBHK7xWWGfq6j9CXdiei3hRnhf
-	 8LgZHmzWTpi8xgz9KhYeVBluo5oQAiJLysORDrLLCxUMHkw5VQ1MD/NzdxdPee4RhPnzJ
-	 z28nabN96E4EatGEPzUyR67TDMMyRD4YO5a9n7NonEgOAAIkptF3jQlIQQhVwUxENhQ==
+	t=1796323533;
+	b=MwRYCqbcgMf7dTVAjUz/4y/1OY4r0e/nL6mqinElu7sFNugXtZOyPT7/qTqWwPNlFwXh
+	 pVI8U4Pksg8ZDDzOnV7AaOaoXcT3UOOKy2jYFwPkMsl1cz5FNrs9bXq/kY/CAzpuaeBXY
+	 qb3xr/v/ytheUBNInRsBANWXR+PvLEIwSXSpXH1N1kjjIVyVkdPunycZiK8qCsWk2eWo9
+	 ipXBWMqGXEZJf044jqDKRESHGxr5evqX95ytrLm7vSoZC+QLGLjxh7I7rR80DaRkZkIoz
+	 UCOXLA3eO+a6JGKrqt5MTCIqH5MYbf+qwSjhpcB0DEb070whJoFgvsua/UffDf1c8pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323536;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pgPHlhv0pOKciX1us8AZEfQoM/9UguQz1wUUKzdSCLI=;
-	b=xEkbM7K8UaOZfFSW57CJsAKKftbDyyOrVxNnVTwCRhMTt9heFVHqWizWWhishsvNsGeB
-	 4ZMOPeXSOMulGtrgijKFt7q8Kj/4zMDLANOT07G9AK+KDE+y9Pyx2exVWA7mbaeqvyV9Y
-	 cAvba3Nwq3WHGbeqOZfeuAjfVKdZTy0TjODSbZMcoKfZegypGiUQsQHhEGiG0t6CZMtpC
-	 c7xQvlkULsnyzwuWe3Gj5TnEUt5XA1IzsVAsETPXNQONCOp60z/vubJ63G6ZKMOVXRQTr
-	 97OmVKSpNPPT0lU277kLg/9pvPO9ngOMzJ0obkBHPAmGGeEm+D2PUQzMPy1O7fZdg+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323533;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=9fN1imcPNMA9sa7LQ5xbkmQgu0GosUB8v3s58QPXWTw=;
+	b=DMep8MTHU49pyH7Dr8scbBp1Q13Gzz2JRNGiDL0pI0juWnSAen3/NJHB8UvyGDpE4eUu
+	 /+8q/Oaxj5uleD/2ekk8ZBGjUGn6Ya9lfcnSnz+UhCLPug/+9KSu2T9NAlJh9D3r5WAxU
+	 PidsfwelyxIAjdM4OWc9y4MB4vEZuF2vPXFgPnWu1ZWSDvM1n5q7VPI3YTsighV1z1VG2
+	 mTNEk6E3YuNQ7t17azf8jyke2xewrmm4afnVsA15nDhptbgUYxdoW3DChNWEWt3NzkeiM
+	 yv6afjUm7s3JvX/W2Y882ko1nAokF87sWFBB6EMY7P7pXkv1zBwSWvrMnsQ93uZPSeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw5IBcPK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm3Ir11R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DD7606A686
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 18:45:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 993A3606A32D;
+	Thu,  3 Dec 2026 18:45:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw5IBcPK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30A401F00896
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 18:45:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hm3Ir11R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9A201F00893;
+	Thu,  3 Dec 2026 18:45:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796323536;
-	bh=pgPHlhv0pOKciX1us8AZEfQoM/9UguQz1wUUKzdSCLI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Hw5IBcPKXjPV5HSDtVyvErTC9ukN31O+Q0tFTfAf2H9h5HZFFyo88OwSCO5dQez5n
-	 cAV0YtAeRJ7XA2OXW7ky6+SyPoXt9YaZ7lrqkj92t5KRezshg0pu0sMN4Bvi6f+0eV
-	 Z0z/nDrLZ8V+zRSi/gYHCGxSE3xfQUTmB9L7ipZA9BdSVQi9Aqr/g8sH5UkXbH0lQY
-	 etpAG9EPVoiY3+EZFEPk3q3nSTwf0UAumujhUnb2A5g6jhkMJuA3qYSRQy2Ew1voNo
-	 YT/yBEgT8UNb06+n2YNzmuKxXc5zqMWDvtfxkIITETsNDoJttE81PVyte4+PeX19wB
-	 atbpjd9fODJSA==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c14a204305so34701e87.3
-        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 10:45:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGJuPD57Cts0uk7BMpBnzqS1ya9zZTPxlJ394navP4YFxtdn6+jWDr1NieQcTtmv02CMBhrVl0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z97+EAwXuRBW+TXPzq/OUIz4p5p30NnXaVJO/uXS4l0wTPeH56z
-	FMnO/jjeCCP/y9CIlbhqO0h7vL/xR+sVsOQQxNE3WxDq7R/MOTz1oZKOepqhO5Ta+DpFh/BozCF
-	KAjW/ST3UcEC4eleADXY1Gp22t7AZf6Y=
-X-Received: by 2002:a05:6512:3d9f:b0:5c1:ad16:2100 with SMTP id
- 2adb3069b0e04-5c1bc6912a7mr12855168e87.8.1796323534513; Thu, 03 Dec 2026
- 10:45:34 -0800 (PST)
+	s=k20260515; t=1796323533;
+	bh=9fN1imcPNMA9sa7LQ5xbkmQgu0GosUB8v3s58QPXWTw=;
+	h=From:Date:Subject:To:Cc;
+	b=Hm3Ir11R511GOeDsSkhj73xI0ovGFzDw3fJZFOK2VrOqjJgA4tM4b8qR5w5qnCu4S
+	 CeVkzmAZn9A/ICOZscvUL2ofFM6paB6Zo1zA5MEnAZPQJSpPmm7M/djT3R0aMoGw7x
+	 nKwWlZ2vOMUcfwrkfXt2av8GJ7otKC733yRAB4V7yoJ3nrFSZrhOLUqAPVYyZkNCbC
+	 v+wEQohKr4BK+J9kSLbFRtN6CKJL0J9tFbvngfN5BFQ2F2RkE0yeyeFkL8TTzkiKT0
+	 ibv53pVurQFqEmaOknAB5DUH57DgsPEyqjs5jEHXH8WMRY/xo5B7iAUg1feQSo7THf
+	 cqAGVpjpAw2uw==
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Date: Thu, 03 Dec 2026 18:45:24 +0000
+Subject: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on
+ user fault
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,219 +53,145 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
-In-Reply-To: <20261203165132.455351-1-ulf.hansson@oss.qualcomm.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 3 Dec 2026 19:45:21 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gUL67FTgpF4uSt+FhwwHrP9gKeHA=fht-MYU3iHDZ4cg@mail.gmail.com>
-X-Gm-Features: Aa3M54phVzqNj0s9vLG1uM2D1kcESspgd4oUpuFZWJiGi7PZeR25U4Gfk6US64Y
-Message-ID: <CAJZ5v0gUL67FTgpF4uSt+FhwwHrP9gKeHA=fht-MYU3iHDZ4cg@mail.gmail.com>
-Subject: Re: [PATCH v2] driver core: Fix potential use-after-free for devs in
- deferred_sync list
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
-	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBBFr0Jm7RhmNBVccQ/DopYpNJqWtNhoC
+ He3cgCX7+f/91dIEp0kuFYrRMkuueAL8KECM2k/CrqhMHDNiogVWvdGn9FoMwkuYX7N2Oo72aH
+ htqYzlOEcpbR26a0vPLm0hPjZPzL90r+6TEiomU17Us2FrXQPiV6exxBH6Ldt+wJTduu8tQAAA
+ A==
+X-Change-ID: 20261126-fix-nv-cache-topup-9ab1fd829014
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>, 
+ Christoffer Dall <christoffer.dall@linaro.org>, 
+ Jintack Lim <jintack.lim@linaro.org>, Leonardo Bras <leo.bras@arm.com>, 
+ Wei-Lin Chang <weilin.chang@arm.com>, Yanan Wang <wangyanan55@huawei.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, Usama Arif <usama.arif@linux.dev>, 
+ ljs@kernel.org, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4336; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=JX4vhZgYY/8ESPnWKBO7wfMj+B4G9plTxEuMqJe5Vuk=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIFd5zwjw1/XxqWc+nbu5Z2fw39BWJinPc7BI/x9mgEc
+ x7ofqHfUcrCIMbFICumyPL8i/j+IJGweZ0X/N1g5rAygQxh4OIUgInIOTEybEr9zmgrmjrZdp3e
+ AyOrl4cMP9atNbtzj73g6R1ZzfCck4wMPep7H+up/ju8ryXgTY8El8rxHadSBU4dD1mudI292fA
+ GLwA=
+X-Developer-Key: i=ljs@kernel.org; a=openpgp;
+ fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-On Thu, Dec 3, 2026 at 5:51=E2=80=AFPM Ulf Hansson <ulf.hansson@oss.qualcom=
-m.com> wrote:
->
-> In case sync_state has been temporarily paused, a supplier device may be =
-put
-> on the deferred_sync list to be handled when sync_state is resumed. The
-> device could be removed before that happens, which would lead to a
-> use-after-free.
->
-> Fix this by holding a reference to the device while it's on deferred_sync
-> list. Let's drop the reference when it's removed from the list in
-> device_links_supplier_sync_state_resume() or from
-> device_links_driver_cleanup().
->
-> Now as dev->links.defer_sync is shared between deferred_sync and the
-> transient lists used to call sync_state, the two cases can't easily be
-> distinguished when deciding who owns the reference for the device. Let's
-> therefore add a separate list node, links.sync_list, for the transient
-> lists, so each node and its reference have a single owner.
->
-> Note that, the put_device() calls are done outside device_links_lock to
-> prevent a potential deadlock, in case it triggers the release path to run
-> for the device.
->
-> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-> ---
->
-> Changes in v2:
->         - Move the calls to put_device() outside of device_links_lock. Sa=
-shiko.
+The S2 user fault path tops up the MMU memcache (used for page table
+pre-allocation as the point at which page tables are installed may not
+allocate) except when:
 
-Now it complains about something else:
+* It's a permission fault AND
+* dirty page logging is disabled AND
+* pKVM is disabled
 
-https://sashiko.dev/#/patchset/20261203165132.455351-1-ulf.hansson%40oss.qu=
-alcomm.com
+At which point it is assumed no page table will be allocated.
 
-> ---
->  drivers/base/core.c    | 44 ++++++++++++++++++++++++++++--------------
->  include/linux/device.h |  2 ++
->  2 files changed, 31 insertions(+), 15 deletions(-)
->
-> diff --git a/drivers/base/core.c b/drivers/base/core.c
-> index 44f79f427b6b..1c394714d6b1 100644
-> --- a/drivers/base/core.c
-> +++ b/drivers/base/core.c
-> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
-t device *dev,
->          */
->         dev_set_state_synced(dev);
->
-> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
-> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
->                 return;
->
->         get_device(dev);
-> -       list_add_tail(&dev->links.defer_sync, list);
-> +       list_add_tail(&dev->links.sync_list, list);
->  }
->
->  /**
-> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
-t_head *list,
->  {
->         struct device *dev, *tmp;
->
-> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
-> -               list_del_init(&dev->links.defer_sync);
-> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
-> +               list_del_init(&dev->links.sync_list);
->
->                 if (dev !=3D dont_lock_dev)
->                         device_lock(dev);
-> @@ -1265,7 +1265,7 @@ void device_links_supplier_sync_state_pause(void)
->
->  void device_links_supplier_sync_state_resume(void)
->  {
-> -       struct device *dev, *tmp;
-> +       struct device *dev;
->         LIST_HEAD(sync_list);
->
->         device_links_write_lock();
-> @@ -1274,16 +1274,20 @@ void device_links_supplier_sync_state_resume(void=
-)
->                 goto out;
->         }
->         defer_sync_state_count--;
-> -       if (defer_sync_state_count)
-> -               goto out;
->
-> -       list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
-nc) {
-> -               /*
-> -                * Delete from deferred_sync list before queuing it to
-> -                * sync_list because defer_sync is used for both lists.
-> -                */
-> +        /* Stop if sync_state got paused while unlocked. */
-> +       while (!defer_sync_state_count) {
-> +               dev =3D list_first_entry_or_null(&deferred_sync, struct d=
-evice,
-> +                                              links.defer_sync);
-> +               if (!dev)
-> +                       break;
-> +
->                 list_del_init(&dev->links.defer_sync);
->                 __device_links_queue_sync_state(dev, &sync_list);
-> +
-> +               device_links_write_unlock();
-> +               put_device(dev);
-> +               device_links_write_lock();
->         }
->  out:
->         device_links_write_unlock();
-> @@ -1300,8 +1304,10 @@ late_initcall(sync_state_resume_initcall);
->
->  static void __device_links_supplier_defer_sync(struct device *sup)
->  {
-> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-)
-> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-) {
-> +               get_device(sup);
->                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
-> +       }
->  }
->
->  static void device_link_drop_managed(struct device_link *link)
-> @@ -1565,6 +1571,7 @@ void device_links_no_driver(struct device *dev)
->  void device_links_driver_cleanup(struct device *dev)
->  {
->         struct device_link *link, *ln;
-> +       bool put =3D false;
->
->         device_links_write_lock();
->
-> @@ -1587,10 +1594,16 @@ void device_links_driver_cleanup(struct device *d=
-ev)
->                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
->         }
->
-> -       list_del_init(&dev->links.defer_sync);
-> +       if (!list_empty(&dev->links.defer_sync)) {
-> +               list_del_init(&dev->links.defer_sync);
-> +               put =3D true;
-> +       }
->         __device_links_no_driver(dev);
->
->         device_links_write_unlock();
-> +
-> +       if (put)
-> +               put_device(dev);
->  }
->
->  /**
-> @@ -1867,7 +1880,7 @@ static int fw_devlink_dev_sync_state(struct device =
-*dev, void *data)
->         dev_warn(sup, "Timed out. Forcing sync_state()\n");
->         dev_set_state_synced(sup);
->         get_device(sup);
-> -       list_add_tail(&sup->links.defer_sync, data);
-> +       list_add_tail(&sup->links.sync_list, data);
->
->         return 0;
->  }
-> @@ -3249,6 +3262,7 @@ void device_initialize(struct device *dev)
->         INIT_LIST_HEAD(&dev->links.consumers);
->         INIT_LIST_HEAD(&dev->links.suppliers);
->         INIT_LIST_HEAD(&dev->links.defer_sync);
-> +       INIT_LIST_HEAD(&dev->links.sync_list);
->         dev->links.status =3D DL_DEV_NO_DRIVER;
->         dev_assign_dma_coherent(dev, dma_default_coherent);
->         swiotlb_dev_init(dev);
-> diff --git a/include/linux/device.h b/include/linux/device.h
-> index 6b082c638d45..ba6879502b60 100644
-> --- a/include/linux/device.h
-> +++ b/include/linux/device.h
-> @@ -485,12 +485,14 @@ enum device_removable {
->   * @suppliers: List of links to supplier devices.
->   * @consumers: List of links to consumer devices.
->   * @defer_sync: Hook to global list of devices that have deferred sync_s=
-tate.
-> + * @sync_list: Hook to a transient list of devices queued for sync_state=
-.
->   * @status: Driver status information.
->   */
->  struct dev_links_info {
->         struct list_head suppliers;
->         struct list_head consumers;
->         struct list_head defer_sync;
-> +       struct list_head sync_list;
->         enum dl_dev_state status;
->  };
->
-> --
-> 2.43.0
->
->
+However this is not safe - if the mapping size differs from that at which
+the permission fault was taken, we must install a new mapping, which may
+require a page table. This can happen when:
+
+* A guest hypervisor replaces a block in its own S2 with a table without
+  issuing a TLBI (likely due to a bug) - the shadow S2 mapping size is
+  clamped to that of the guest's S2, so the shadow block has to be
+  collapsed.
+
+* A guest hypervisor does issue the TLBI, but races with another vCPU
+  which has already taken a permission fault on the shadow block.
+
+* Nested virtualisation isn't in use at all, but the VMM replaces a THP
+  with 64K hugetlb pages while a permission fault on it is in flight.
+
+With the memcache empty, kvm_mmu_memory_cache_alloc() hits its
+guest-triggerable WARN_ON(!nobjs) and falls back to a GFP_ATOMIC allocation
+under mmu_lock, with a BUG_ON() if that fails.
+
+Therefore, top up the memcache unconditionally. This is cheap, as the top
+up does nothing if the cache already holds enough objects.
+
+Note that dirty logging had a similar issue, addressed in
+commit 56fd1fc526e6 ("KVM: arm64: Top up stage-2 memcache for dirty
+logging faults").
+
+Local testing with dirty logging disabled indicated no performance
+impact.
+
+kvm_page_table_test was modified to take 65,536 permission faults with
+dirty logging disabled, and run on an Apple M2 with the kernel under test
+running as an NV guest. The median time across ~70 runs was 1.059s without
+this patch and 1.062s with it.
+
+A control stage in the same runs, whose code this patch does not touch,
+showed a similar level of variation so this is clearly within noise levels.
+
+Fixes: 7d894834a305 ("KVM: arm64: Add usage of stage 2 fault lookup level in user_mem_abort()")
+Fixes: fd276e71d1e7 ("KVM: arm64: nv: Handle shadow stage 2 page faults")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Leonardo Bras <leo.bras@arm.com>
+---
+v2:
+* Switched to always topping up as per Usama.
+* Got performance numbers as per Leo.
+* Tweaked commit message to be more succinct.
+* Retitled the patch as it is no longer NV-specific.
+* Added a Fixes tag for the non-NV case, which predates NV support.
+
+v1:
+https://lore.kernel.org/r/20261126-fix-nv-cache-topup-v1-1-a22c936872fe@kernel.org
+---
+ arch/arm64/kvm/mmu.c | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
+
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index a0d4981ebb99..4ef32bedb327 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -2248,28 +2248,15 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+ static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
+ 			  struct kvm_s2_fault_result *result)
+ {
+-	bool perm_fault = kvm_s2_fault_is_perm(s2fd);
+ 	struct kvm_s2_fault_vma_info s2vi = {};
+ 	enum kvm_pgtable_prot prot;
+ 	void *memcache;
+ 	int ret;
+ 
+-	/*
+-	 * Permission faults just need to update the existing leaf entry,
+-	 * and so normally don't require allocations from the memcache. The
+-	 * only exception to this is when dirty logging is enabled at runtime
+-	 * and a fault needs to collapse a block entry into a table.
+-	 * Under pKVM a permission fault can also collapse pages into a block,
+-	 * which needs a fresh mapping object, and the hypervisor requires the
+-	 * min-pages memcache even when the install allocates nothing.
+-	 */
+ 	memcache = get_mmu_memcache(s2fd->vcpu);
+-	if (!perm_fault || memslot_is_logging(s2fd->memslot) ||
+-	    is_protected_kvm_enabled()) {
+-		ret = topup_mmu_memcache(s2fd->mmu, memcache);
+-		if (ret)
+-			return ret;
+-	}
++	ret = topup_mmu_memcache(s2fd->mmu, memcache);
++	if (ret)
++		return ret;
+ 
+ 	ret = kvm_s2_fault_pin_pfn(s2fd, &s2vi);
+ 	if (ret == -EHWPOISON) {
+
+---
+base-commit: 012e4bc01e339a65dc7c59181b5efb33b171d12c
+change-id: 20261126-fix-nv-cache-topup-9ab1fd829014
+
+Cheers,
+-- 
+Lorenzo Stoakes (ARM) <ljs@kernel.org>
+
