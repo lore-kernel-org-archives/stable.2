@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305677;
-	b=vjXT9LFMJI+vrFN5XTnyvF7qF3zeAYW3BzlKS9WLBTeNCYmIHTYWkT+hpPVxihmktCjd
-	 X1uleVgXq4gsZ9cyil2D4J8sH879P1w/ozCrv+HZndzL7GMY596DmZxU+PCDyG+Bs9u/4
-	 i0867k7cKNquWw/CO/Zgx+yS6JfW33Oyg7mp0OgQlGRSIrbRGuG9wKZUAkxi9Nq2XxjjB
-	 hNplkEfGC6CdjMvU1QaagKBuPj7pmhmn0fhWuZILlo7cMWlZtIMz3bJ4pkXqXMt708wck
-	 kJE8MRlYMJoBWFXnlnbv57bv+wglKeOvwp51qf+8bheLSugHg3zEoa+LxrSdd7lQCfg==
+	t=1796305679;
+	b=fg6ilt3fwXiKgjE9sH5ejZDbD+ofg67df7ItC9ApOIxCFLZIOyLeAeoUKFAXnZ9WInkQ
+	 UZca7HhyagSvmc/JwVGCZxSIcdOOpLVRvsrKD680RNZoSPW1lH0xzmLUq0NhfTd1bupVP
+	 pnfxLOXUTvTGkYyO1VxkB8NAqnpWgawHJo2R7DcMS8YUwavWO3pYA+8LqVuuCafLpkKhV
+	 1Wr9FxE8aoKsM7m1XYfFBdRUr0MbdIsxaFGsr7BZ7kcee4SK+1Ht3BhIVk2B4LjUHJJlX
+	 IELtCA4cJAqc6Cdyzl+fy1iJI3MVUPG43cFDRBE/ObbNMfttSy9cK/otuwGIUzE9KZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305679;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wLkcfjnctMJwQA0s/JUwHl6jnHg4JGWvmfDkdhv/tgA=;
-	b=lfJXeh2birgprHi7cqofSSdagYDFgydYk++Gef4PZJOav1lTrrtj24XPXCVG+cthi7id
-	 6ZW6Mqo9Uk2YmRAGgqGxA9mT0Wea7qPk132Vd0OxFmoTVlvicwIG52tBoNoSR+jK+w9yn
-	 phlxtVH/t4GtXMAROW61ctt0UiaByj7PMBltwX7S/QUZODWC/uIlyPENnfvibLu+Bt5qX
-	 MfJ6K+xRDilApWIHoAXPMhGv3WOWuHAgROBN4mR8klhpuSgLOXjFSy60CNeh3UmT2v6qZ
-	 +uMRK2zabI1qfSV2pEJMjsuhXq90MR9R80e3+tUqVSA42YVkJGKcFR1wAECoePcYDEg==
+	bh=ph56sQ10Mw12z/o6JE5GB0kXG/0nw23JKwubStOGTNM=;
+	b=fPauLIymQVnfTq+NrpkHfarCJ6hO0UIeGt/DM8LfBlnQ3+heUHPXLua1NcLC4biy2NCt
+	 lt7wJWM/bFR4j60tElAbHVW47489qlWDquT6iinCkYDzufpfFpDZ7LWroQRN7k/BQh82f
+	 GGcRCkjQlDQCkDvLANwyLXe8WGLqYWCVRxYUecpjFv3A8J6Hhn1HiVZy7F5jkQEFSAiC0
+	 KvihmQHIleAJI88oAxAHOep7lRTL6rUXfGotBtTJhQ7PptcGQf0zwf7REZ3LPgiBQLCRX
+	 AsQUi9Twp6GK9Fp/XEvatbdRFAycXNzzSzC5S3BcdJKp6OuQL/El+Exv/ogXEXhJ13g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtdDQScT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxXOQOJy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD063606A322;
-	Thu,  3 Dec 2026 13:47:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F062B606A32C
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 13:47:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtdDQScT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887041F000C1;
-	Thu,  3 Dec 2026 13:47:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxXOQOJy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3BF11F00896;
+	Thu,  3 Dec 2026 13:47:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305677;
-	bh=wLkcfjnctMJwQA0s/JUwHl6jnHg4JGWvmfDkdhv/tgA=;
+	s=k20260515; t=1796305678;
+	bh=ph56sQ10Mw12z/o6JE5GB0kXG/0nw23JKwubStOGTNM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GtdDQScTlyukYZ0GJnjQSzl9+uYMjRjHIg+sI6QkJMkOJQ9NEB0ghP6PtqYmxkDeG
-	 tsnsOpki+3QxsdTnwEtXfH8dW/JopzhLdNjKLbslH7LSiDxOTUYhfOEYp/K+eCCKpT
-	 VdWRgDb30DPr1OobcKhYg9+P674/T6iZXK6M3T2S0VvwWPTiVkj/bU0asIzChlfgT4
-	 /+aIA6vaTqksCbZ3+rVvoHMR3JnsKm7J5Ax15g9EVEMDvEtvrDQilY5eMaz/OFfhZL
-	 T6r2gDIR8QN8SOJJOzagH2l7eB1RPa0dDA7i7G6gvAWqIV7XfFvu2T/UHPvXWMu0OZ
-	 HqK7CxmFNqMNQ==
+	b=FxXOQOJyYmzccPf+erzXBtTfpPXmZVA0LpzLscmVfn7Zhhp1AoShpLW11GRuYq4pM
+	 FNVrtBwqk8wZ+BEXmAJFhyOWBUFoFD+Qsrh2WJmhpGhVD1tSOKqfEh8XM9IZmHPfyt
+	 3qcoGVmzozqoB/v4Tu9JnsP9V1yL/cRgttZXcHhy+lt5ZawXa/mThGNw78JME4qB78
+	 3RyZEP8doNepqVvyLbBrgCtnUzwrD3dLZMGOr4M4WaSUV/1rUiqpHNR7F4W1m3ZqM6
+	 Q/m2w8rbDMMAlzXvy3VbYLG1GumO3yEhZqmQUpNj0ztF0nU3QfUjhu2v26ETgFjUKr
+	 nINn+qAGoUA+g==
 From: Sasha Levin <sashal@kernel.org>
-To: "stable@vger.kernel.org" <stable@vger.kernel.org>
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Carlos Bilbao <carlos.bilbao@kernel.org>,
-	Dmitry Bogdanov <d.bogdanov@yadro.com>,
-	"Martin K. Petersen" <martin.petersen@oracle.com>,
-	"target-devel@vger.kernel.org" <target-devel@vger.kernel.org>,
-	"linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>,
-	James Sawyer <jamessawyer@outlook.com>
-Subject: Re: Request: 2f3835771dff ("scsi: target: iscsi: reject invalid size Extended CDB AHS") for 6.12.y and 6.18.y
-Date: Thu,  3 Dec 2026 08:47:31 -0500
-Message-ID: <2026-12-03-1-daily-reply-0003@kernel.org>
+	Guangshuo Li <lgs201920130244@gmail.com>,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Gyeyoung Baek <gye976@gmail.com>
+Subject: Re: [PATCH 7.3.y 1/2] accel/rocket: put IOMMU domain on BO creation failure
+Date: Thu,  3 Dec 2026 08:47:32 -0500
+Message-ID: <2026-12-03-1-daily-reply-0004@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <DU4P194MB2971C69E19F58BC6E04576E9A74C2@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-References: <DU4P194MB2971C69E19F58BC6E04576E9A74C2@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+In-Reply-To: <20261202143107.620649-1-gye976@gmail.com>
+References: <20261202143107.620649-1-gye976@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,10 +62,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Please consider 2f3835771dff ("scsi: target: iscsi: reject invalid size
-> Extended CDB AHS") for 6.12.y and 6.18.y.
+> Drop the domain reference explicitly on the BO creation error path before
+> freeing the shmem object.
 
-Queued for 6.18, 6.12, 6.6 and 6.1, thanks.
+Queued both patches for 7.3 and 6.18, thanks.
 
 -- 
 Thanks,
