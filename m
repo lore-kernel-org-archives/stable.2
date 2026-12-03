@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796334337;
-	b=HEUn1oR4czsAqxvM82ALxLlQfnQE1BK++JD5PQY2MM541qhYZgTIcmLHSoopSHTMD883
-	 VpB6V/2rjNQMtuXw8dIxT5kNaMNvMZ+CPrKc8TKTeGyZ1nXf3VETdMj2UH8POeNxxvoH1
-	 xJXoCyQfziSFE3nj6fJdpY794DCuJdi3goygwcv+HUqacxzr+FStecgjqo+TGfapBmJys
-	 mKyAhzSnZ8QSN+qTt545KFYoAX1jKPMK4s3XHHGStafb1Nbls3hjYXJRg+uFB/8rUW/+p
-	 CXBLMqBglU9ZPXokIglsiKUAVtNDsAvsbXxRbF3RdnQ5H1ppjCpPtKocKDG5IMB2kPQ==
+	t=1796334339;
+	b=iM0q3ebYpKEGABk0BdIfkrHioYXJFflh4h14CNHlDibFYQ77AEZvgheKyNIkQ4uAMeco
+	 EFPGVXIZWEjcFYo9L0LANqZxZ4rXQuuzDG+fZ+ZkuQX1Pmc5cBfuNf9yHBGAvzAMWScLO
+	 1qryXcre2CrJojO3oYl8PFAfKVs3wqTL0X7gBwhKrQ9/GX0jrTUOGLC6JbbaU8oYEgqYd
+	 uVkqPI6x1J47KF3KoO2bHKtpN1kBl0MqeXSHDxGbROhEOj2FN+166PHT5E5KR8vu/Jopf
+	 v6ryqK+ZPG9wQD8RDKCF1pNjCcoA/5C4wbRIwavAr8Qxm2LSqp54oqWAcTCV585Q3ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334339;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=aj61xSfAigtohGjBF+7yDm9n2JXfEMP9FeiXzow7RTg=;
-	b=xufgL4Y17ApOUmMhv7d12DZ1xmbMHHFuKWt00w7jndFiVrgXsWPnaZnfKRPsTdwuakZ1
-	 XkzkdiC4JOROgf2OE+jZZlf4yhqXf+jVagLXK5zXbmTOHPKZzgFeVjVSJWodw4M/XW6dU
-	 35rcyHEeGO+xn9rzZBxADX/qUEpc8fNNSWRJKP5VBDr/qH6z62DuNfOuwM1zORo2R8Gb9
-	 ItH1IRSNuqf+mdw9a+F74/NE7ZnWPTaBkKt1RWNwIkI6AT9+3xv53nt/S5pCRqgKtIQiR
-	 jptJT3lbD5ePxgjfYIsPxN6WRUayx46uUO8YyVPPZT4Obh8XCHazi3icVWAGRxESi8Q==
+	bh=ySeQbdOMgUhGL7gNCh9FmDHq2k4tVnMYye2qPW4Yd4Y=;
+	b=VTve3cvI0NRiRMupJnL5h7fD7q3fQJMnirLR3b/xJSLynrdrv83cfTjGgQwvMqZh31O5
+	 lOIPriG5sggQhdd61mUXNC5w5prV/JDHBJRdoVCfSLqVIyVZNKx/zMmtuVwBOVvVuViap
+	 cmnAUfTgeo1SmNIc4lAyYF3VsSjVH95/fJjPPmPGtdoqVbRUcj5FTqtzxVh3inwEkvknF
+	 6PVVzawgIFgJqHVcMRhq9cMMueyGnbDBbjEesv6rYp2haSxG9+/tiN3xdP4AryjYVnX3E
+	 ABerAvtl8bB8T8T1lw/k7ddJav5Qx3k9h2EY5eCNysu1G1gLwk0t2b0nJzQhcdraluA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="CNm/XfZE";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=cL8Uva67;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5598C606A334;
-	Thu,  3 Dec 2026 21:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5598C606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A92F606A691;
+	Thu,  3 Dec 2026 21:45:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A92F606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CNm/XfZE
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3LYljR341466;
-	Thu, 3 Dec 2026 21:45:36 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=cL8Uva67
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3LYt603258427;
+	Thu, 3 Dec 2026 21:45:38 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
 	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=aj61xSfAigtohGjBF
-	+7yDm9n2JXfEMP9FeiXzow7RTg=; b=CNm/XfZEM/f13QfcIh+JcPiIjiLHfEs5N
-	lkkldemhK0P5v92pmEAUoj7LtfKyDNNN0jDCwsBfVCXtA8CmKeIMO/MKQANPoK0J
-	ZfIMZz+Be9TabMA6yWldwVlTbNYRv/fv+9A6qwwmKNex6xQQ3lD17RKumsMam3KR
-	OM1A2kBLSvPowqI0vOUbfY6xROiwTZt96vixteWvZeZMXdp4c4a4Ga1Wok7ftj1C
-	CAeRZKSYn5cdgi6C/HXLajYmx4GtONxrUDrczKJMRB0oaERRO8/RRvtQtun/djt8
-	/8GADsXU9nTb8jrx1sj62nm5+O4hWNjVb1WBwJ8ZD5rbkx+lmF2oA==
+	:mime-version:references:subject:to; s=pp1; bh=ySeQbdOMgUhGL7gNC
+	h9FmDHq2k4tVnMYye2qPW4Yd4Y=; b=cL8Uva67Pt7H9+3+ucXQaUKJnuEaUlNkt
+	CL9PP4QyNVTC5bibe+gL32Ydiow6ZCrw+ZAh4QFBKF5fmnDU9cuGJ5KHApL+nZ24
+	xz39i+pZQv+caho3LU98q6lKebCmpwSV1HT50c/jtY4lZe685Y5jn3CzMGEzXaOy
+	mhCQqQJJnbbKhXjSJp3DrUu8JIYi302PY8U+WVnDhlB30enZvDynmwtDTSksmFoa
+	Q+hQ94Y03cS3ryegfT+xQ+RrhGHbW531LAorkuSP85x5eke1zdrFsYKgWkhOIZNv
+	a2GPGnFAdbT+tSV/TL2yhE2YeULMmCKCBKOjJ1w186kuQS/UMYSYg==
 Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbgfd00uf-1
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jbgfdg0tj-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 21:45:36 +0000 (GMT)
+	Thu, 03 Dec 2026 21:45:37 +0000 (GMT)
 Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3IKjk22008571;
-	Thu, 3 Dec 2026 21:45:35 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv9t0t-1
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3IKjjG2008568;
+	Thu, 3 Dec 2026 21:45:37 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv9t0w-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 21:45:35 +0000 (GMT)
+	Thu, 03 Dec 2026 21:45:37 +0000 (GMT)
 Received: from smtpav05.dal12v.mail.ibm.com (smtpav05.dal12v.mail.ibm.com [10.241.53.104])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3LjYqG33620616
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3Ljagp23921162
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 21:45:34 GMT
+	Thu, 3 Dec 2026 21:45:36 GMT
 Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 1008A58065;
-	Thu,  3 Dec 2026 21:45:34 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id D37A458052;
+	Thu,  3 Dec 2026 21:45:35 +0000 (GMT)
 Received: from smtpav05.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 460FB58056;
-	Thu,  3 Dec 2026 21:45:33 +0000 (GMT)
+	by IMSVA (Postfix) with ESMTP id 1789C5805D;
+	Thu,  3 Dec 2026 21:45:35 +0000 (GMT)
 Received: from li-2227244c-2a68-11b2-a85c-fc811bb24bca.ibm.com (unknown [9.61.13.210])
 	by smtpav05.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Thu,  3 Dec 2026 21:45:33 +0000 (GMT)
+	Thu,  3 Dec 2026 21:45:35 +0000 (GMT)
 From: "Jason J. Herne" <jjherne@linux.ibm.com>
 To: linux-s390@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
         borntraeger@linux.ibm.com, agordeev@linux.ibm.com, gor@linux.ibm.com,
         hca@linux.ibm.com, mjrosato@linux.ibm.com, frankja@linux.ibm.com,
         imbrenda@linux.ibm.com, jrossi@linux.ibm.com, stable@vger.kernel.org
-Subject: [PATCH 2/5] s390/vfio-ap: bound the wait for queue reset verification
-Date: Thu,  3 Dec 2026 16:45:28 -0500
-Message-ID: <20261203214531.1395796-3-jjherne@linux.ibm.com>
+Subject: [PATCH 4/5] s390/vfio-ap: clear matrix_mdev link for queues not reset on unassign
+Date: Thu,  3 Dec 2026 16:45:30 -0500
+Message-ID: <20261203214531.1395796-5-jjherne@linux.ibm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203214531.1395796-1-jjherne@linux.ibm.com>
 References: <20261203214531.1395796-1-jjherne@linux.ibm.com>
@@ -96,98 +96,145 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4NiBTYWx0ZWRfXyXr5D4bRcBum
- fp5IVCHiWnacrT7o5Pbd3GTywauM4Eptt4t3tbpLbheOE0kEOINfUGDkJobVcLoIj0PbS9onEUw
- JgU5izNATF4EJKVAxnJE94od6T8soE0uf6W69a35x3rcz5RjEMLU1qIPPnM3c7N51IzBaUHzqiq
- mBAlwZRN4nVbYOJLbsQaR6b0alYyiB/9VBdA8d6s17x55qAVfJ2r7LXt2xplvlg7ym0CKgMXPdE
- 8f1ihz/HoxhLLUrAcZnDJWLX804VSaSyQ/cHwOYPDFFN5E/rtCwSxQW4fY/DDKadLIKwZEXV6ef
- F7VXfaVsnsC3cGWy8/tDZqYaZbw28FS3xfGbTSoBpH/C1TIqV0KSt6kNRHULBbB6HKos8TWBOK/
- 1Lz+XtfkR7kofmnuEe+68+DkLQSUqZzu2ffVPu/AKYlbL5pYbKH7Iwd7v5TW5wpH8zxvShBclNm
- keUrP+Q3OhQibzljpfQ==
-X-Proofpoint-GUID: 8zDsusskB4pPZ8kI5YENWwUaYI242Ood
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4NiBTYWx0ZWRfX+SM3VAmra4wU
- lqbdK0Tz7rlnVWrl/aVooD4aHbm6I/oOL1nX2kep6gdDYaPHTZ2laZs60EnagvYWxnjRtIiWAlb
- GDDluSYiUdS+48JfYekiQzVfDudUvsY=
-X-Proofpoint-ORIG-GUID: 8zDsusskB4pPZ8kI5YENWwUaYI242Ood
-X-Authority-Analysis: v=2.4 cv=I9zw19gg c=1 sm=1 tr=0 ts=6b11e300 cx=c_pps
+X-Proofpoint-ORIG-GUID: zU1xMP8r9aKQH6KErMB-xFdDxxoZU2MP
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4NiBTYWx0ZWRfX4MoDLcsiLCrI
+ Q3nY3CXJ+ZSutk97ODstnIEXItTH8smSUJl1oIjLwIXWj2x0gfH2j/Js6Ed2V/UTcgHW6xdJjCw
+ DtMOUV21uK/HxRUvKRjb8vXnMQeVYxI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4NiBTYWx0ZWRfX2y6VnaXmrHPT
+ kqjbru4+mnNKVjfdcHOGV9semN0KLcdTKlXudNyMvI8c1bxoi6+XPZ/qzSCDtTk9a8peGo/PnMf
+ P6iVK+FTrrKB/xa9TDVII1Ie6cB1Ro0R/TY0/mO1QV5Y2/zA5g39bkcyiepRd4h6qee1BJn7Jbd
+ cjMsLoJ5t2J0Bc9Ta6fjhbv57O3fSB0o3Ap7nAsgqFpBNB1BX7n3KO8kjzwNJllVXlTL38AB0dw
+ uAKzpjLeOY+is7aSbjIQn9ciNAkQKgKNn+qZQhh5NlsLZA5Mic3FmxeLW/JE1eNGsPWpegMhXLx
+ WPGgq0Zci3xMhlDb3FIACCUQ2a0iZRKsdinpoTxHiIqbi1f9V+zRBWMAjewqxXkU8CaHucYTnjk
+ SlT5G26zk5RCUOEaHN0zhUyeCtKxfrEEi1FAFsaMja9higlbDPOH8GmSgXA6ieMZDoF5vOWOyxu
+ HE6frdKjJ1fYQGmoa7g==
+X-Proofpoint-GUID: zU1xMP8r9aKQH6KErMB-xFdDxxoZU2MP
+X-Authority-Analysis: v=2.4 cv=DaKCOftW c=1 sm=1 tr=0 ts=6b11e301 cx=c_pps
  a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=j4RBNGjmOu7nNenJ9P4A:9
+ a=V8glGbnc2Ofi9Qvn3v5h:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=5l8Vr2Tizv7YdC9F_TgA:9
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 bulkscore=0 impostorscore=0 phishscore=0
+ impostorscore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0 phishscore=0
+ malwarescore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612030086
 
-apq_reset_check() TAPQ polls the queue until reset/zeroize is confirmed.
-Commit dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue
-reset to complete") removed the time limit, because the architecture
-defines no upper bound for a RAPQ/ZAPQ and giving up early and freeing the
-AQIC resources could let a still-active queue write to a reused NIB page.
+When an adapter or domain is unassigned from a matrix mdev,
+vfio_ap_mdev_unlink_adapter() and vfio_ap_mdev_unlink_domain() remove
+each affected queue from the mdev's hash table. Only queues that are in
+the guest's APCB are added to the reset list. A queue that was already
+filtered from the APCB is unlinked but never added to that list, so
+vfio_ap_unlink_mdev_fr_queue() is never called for it. Its
+q->matrix_mdev keeps pointing at the mdev.
 
-That left the loop with no exit if the reset never completes. This can
-happen when TAPQ keeps returning a busy/reset-in-progress response, or
-when the ZAPQ is repeatedly rejected with reset-in-progress or
-state-change-in-progress (or the queue keeps reporting an asynchronous
-association failure) and is reissued on every pass. The work item then
-spins forever, and anything that flushes it, such as
-vfio_ap_mdev_reset_queues() and vfio_ap_mdev_reset_qlist(), waits
-forever with it.
+The mdev's matrix.apm/aqm no longer include the adapter or domain at
+this point, so vfio_ap_mdev_unlink_fr_queues() called from
+vfio_ap_mdev_remove() will not visit the queue either. When the mdev is
+freed, q->matrix_mdev is left dangling. Later paths that dereference it,
+such as vfio_ap_mdev_remove_queue(), can then access freed memory.
 
-Give up after 2 seconds. A timeout does not confirm the queue was
-reset, so do not free the AQIC resources, which leaks the pinned NIB page
-rather than risk a write to memory that has been reused.
-Record the last TAPQ status in q->reset_status, substituting
-AP_RESPONSE_BUSY if it was AP_RESPONSE_NORMAL, so the queue is not
-considered passable and the reset callers report -EIO.
+Clear the link for these queues in an else branch. Queues that are added
+to the reset list keep their link until the reset completes, as before.
 
-This keeps the original safety property (never free resources for a queue
-whose reset is unconfirmed) while removing the hang.
+Clearing the link has a side effect. vfio_ap_free_aqic_resources()
+needs q->matrix_mdev to unpin the NIB page and unregister the ISC, and
+vfio_ap_mdev_remove_queue() calls it for queues that are no longer in
+the host's AP configuration. Such a queue can still hold AQIC resources.
+This happens when the adapter or domain is removed from the host
+configuration while a guest is using AP interrupts. That path only
+clears the shadow APCB bits and does not reset the queue. If the
+adapter or domain is then unassigned before the AP bus removes the
+queue device, the link is cleared first. The later cleanup hits
+WARN_ON(!q->matrix_mdev) and leaks the pinned page and the ISC
+registration.
 
-Fixes: dd174833e44e ("s390/vfio-ap: remove upper limit on wait for queue reset to complete")
+A queue outside the host configuration is deconfigured, so it cannot
+write to the NIB. Release its AQIC resources before clearing the link.
+Queues still in the host configuration that were filtered from the APCB
+have already been reset, or had their resources released or leaked by
+the reset, so they have nothing left to free here.
+
+Also drop the "qlist" NULL check. Both helpers have a single caller, and
+that caller always passes a freshly initialized list.
+
+Fixes: 70aeefe574cb ("s390/vfio-ap: reset queues after adapter/domain unassignment")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
 ---
- drivers/s390/crypto/vfio_ap_ops.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ drivers/s390/crypto/vfio_ap_ops.c | 40 +++++++++++++++++++++++--------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
-index 10430b9446db..fba6f256ce77 100644
+index d460337e365f..836551e9f65b 100644
 --- a/drivers/s390/crypto/vfio_ap_ops.c
 +++ b/drivers/s390/crypto/vfio_ap_ops.c
-@@ -31,6 +31,7 @@
- #define AP_QUEUE_IN_USE "in use"
+@@ -1173,6 +1173,22 @@ static struct vfio_ap_queue
+ 	return q;
+ }
  
- #define AP_RESET_INTERVAL		20	/* Reset sleep interval (20ms)		*/
-+#define VFIOAP_RESET_TIMEOUT		2000	/* Max wait for reset to complete (2s)	*/
++/*
++ * Unlink a queue that is not being reset. If it is no longer in the host's AP
++ * configuration it is gone, but vfio_ap_mdev_remove_queue() can't release its
++ * AQIC resources once the mdev link is cleared, so release them here.
++ */
++static void vfio_ap_unlink_mdev_fr_unreset_queue(struct vfio_ap_queue *q)
++{
++	if (!test_bit_inv(AP_QID_CARD(q->apqn),
++			  (unsigned long *)matrix_dev->info.apm) ||
++	    !test_bit_inv(AP_QID_QUEUE(q->apqn),
++			  (unsigned long *)matrix_dev->info.aqm))
++		vfio_ap_free_aqic_resources(q);
++
++	vfio_ap_unlink_mdev_fr_queue(q);
++}
++
+ /**
+  * vfio_ap_mdev_unlink_adapter - unlink all queues associated with unassigned
+  *				 adapter from the matrix mdev to which the
+@@ -1191,12 +1207,14 @@ static void vfio_ap_mdev_unlink_adapter(struct ap_matrix_mdev *matrix_mdev,
  
- static int vfio_ap_mdev_reset_queues(struct ap_matrix_mdev *matrix_mdev);
- static int vfio_ap_mdev_reset_qlist(struct list_head *qlist);
-@@ -1974,6 +1975,20 @@ static void apq_reset_check(struct work_struct *reset_work)
- 	q = container_of(reset_work, struct vfio_ap_queue, reset_work);
- 	memcpy(&status, &q->reset_status, sizeof(status));
- 	while (true) {
-+		if (elapsed >= VFIOAP_RESET_TIMEOUT) {
-+			/*
-+			 * Reset timed out. The queue could still be active so
-+			 * leak AQIC resources rather than risk wild DMA write.
-+			 */
-+			pr_warn_ratelimited("Reset timed out for APQN %02x.%04x: leaking NIB page to prevent host crash\n",
-+					    AP_QID_CARD(q->apqn),
-+					    AP_QID_QUEUE(q->apqn));
-+			memcpy(&q->reset_status, &status, sizeof(status));
-+			if (!q->reset_status.response_code)
-+				/* Record BUSY status so queue is not passable. */
-+				q->reset_status.response_code = AP_RESPONSE_BUSY;
-+			return;
-+		}
- 		msleep(AP_RESET_INTERVAL);
- 		elapsed += AP_RESET_INTERVAL;
- 		status = ap_tapq(q->apqn, NULL);
+ 	for_each_set_bit_inv(apqi, matrix_mdev->matrix.aqm, AP_DOMAINS) {
+ 		q = vfio_ap_unlink_apqn_fr_mdev(matrix_mdev, apid, apqi);
++		if (!q)
++			continue;
+ 
+-		if (q && qlist) {
+-			if (test_bit_inv(apid, matrix_mdev->shadow_apcb.apm) &&
+-			    test_bit_inv(apqi, matrix_mdev->shadow_apcb.aqm))
+-				list_add_tail(&q->reset_qnode, qlist);
+-		}
++		if (test_bit_inv(apid, matrix_mdev->shadow_apcb.apm) &&
++		    test_bit_inv(apqi, matrix_mdev->shadow_apcb.aqm))
++			list_add_tail(&q->reset_qnode, qlist);
++		else
++			vfio_ap_unlink_mdev_fr_unreset_queue(q);
+ 	}
+ }
+ 
+@@ -1392,12 +1410,14 @@ static void vfio_ap_mdev_unlink_domain(struct ap_matrix_mdev *matrix_mdev,
+ 
+ 	for_each_set_bit_inv(apid, matrix_mdev->matrix.apm, AP_DEVICES) {
+ 		q = vfio_ap_unlink_apqn_fr_mdev(matrix_mdev, apid, apqi);
++		if (!q)
++			continue;
+ 
+-		if (q && qlist) {
+-			if (test_bit_inv(apid, matrix_mdev->shadow_apcb.apm) &&
+-			    test_bit_inv(apqi, matrix_mdev->shadow_apcb.aqm))
+-				list_add_tail(&q->reset_qnode, qlist);
+-		}
++		if (test_bit_inv(apid, matrix_mdev->shadow_apcb.apm) &&
++		    test_bit_inv(apqi, matrix_mdev->shadow_apcb.aqm))
++			list_add_tail(&q->reset_qnode, qlist);
++		else
++			vfio_ap_unlink_mdev_fr_unreset_queue(q);
+ 	}
+ }
+ 
 -- 
 2.56.1
 
