@@ -1,96 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.20
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796320220;
-	b=YbvVmkbspJLaQv4VOw+mB8+N5zFoeC3WRjf/H2+WT6Ab+Mu7liaLUEuX/fMEulPv+urw
-	 nt31VEzzjI3r4SsTZbWv1REK8uW0V4kaqCSu6OU9jjiEoRBSwGBrhfHFhwEHhjvm6gjVu
-	 DkEep0o8xUzVOaIXk5CziL38SF2OsWsFxFUBp6zjwuSDRq1gS/R0QlYom7PVNCjAemXoQ
-	 0VMJYdJFDPM93PWCd4D76SX+g9lki82Jny0DKLG+bpr0Saq9kT5iA4gyAOcuKUovoFec6
-	 qM//yGH+IRT/ALAV36PlWAkzlQM9qPqYJUcToanv2CDdUSd1KTU6icoyCNnVKLacBOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796320220;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=FZyrcNCo+ceO3iTz1oUTsWzJTzxr5Sl7YITkE+0qxY0=;
-	b=tcn0vi10gnQ099YNtf/Ik7lzPOEs2a2wxpDzU+PDqcI3ErfaTqXhZU3rB/V0yrqmtHfE
-	 PEO84ayP/C61kqBrbn21TDB/022O7OkNqgrM6zG9b6pqQdJYdLVc5KMPp1Yw13QUdLC0g
-	 Ck6ClfQuWfulU4/fFW5Wwfm7PTa6TfwSKWuPhkEwYw0BmyA5Rb2lrV9G7QRgx8SSYTMqS
-	 /izo0TeV7dDnMIblbeXYmKUOTngh1tmlhink6wSKkjW1gR5Ra1Cj5MkmYSv5OMCH+OUYE
-	 jSwE1k286tg8aADsX3jh0S3ZR7M47mQ81hE6h/R8eMqzQP5zHipT/E8VBsxjxP2U1ow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=MANPhvIu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.20
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011020.outbound.protection.outlook.com [52.101.70.20])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796320362;
+	b=aVFfoQxkI5t9vHA+yCF99v5IQzgHu/P0BoHf4bRB7K4BWURmDh+XpIrBo6ssqXB1gM2h
+	 3gRBiyoRxzgKKMz683xtiEXQ6b4BP0fX87V9Sue0ZVTzfHFXYRSeqQi9zQbWptCLRnRO+
+	 c2VlkHFp0xNi3Jgw4+p3J47/o9GXWfKywZKFvKeJ72Q0ZjjtWvxrdtpESRpGec7zP1Rur
+	 SdF8GsGJW8uNYEgQx3bjkkMCubtGsq9bshGqup2WDjgr+Y+eQyPz7bLGV9skMgrb7NiQX
+	 U64YYh239H2+yRjkL5/A9rEdP6Osj/LqWa3saGahSGBnj0HTNW4HPhvt3H68D164rtw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320362;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TGM7y2jaSZtwube5QZ2lrvUbkoQteBLda3yScoPGKgs=;
+	b=pLTxx76eta9LvScFnbS1Et3wBiM9IlQSAPSg4dFwylIZeJos6v+/P2zTTiYIdUMDVxWB
+	 l3gtGHF0scq+GjDDU0OqSj5bTVbv5HbNnC8q+VC014jz3bHkypWM8+PKgW0opiEB865W1
+	 Cb0JS87ijkdsbH4xJqLyeQ6sNWv0tKjJKtjk3fg+4INY5e0SR9h5RS4/MdJFmRMBxB1ff
+	 EMlYQWIiPFX7RVAAxrB7wPZR4/j1xncO/ucHLEzUa5Tha7r0iW3UEDvjbafw0P9gyzj5o
+	 yJRUrE3wMft2/qspHMCv6w8IlL1s0apPkChzsrSAWF0oNPrsShMnpIt99hIenOhUcug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j3UEfH9J;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA638606A322;
-	Thu,  3 Dec 2026 17:50:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA638606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF27B606A32D
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 17:52:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF27B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=MANPhvIu
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Eek6617NoDZSof5fH4S9FCCmAqVJGF2KhDxJ8st15reNw4jYtrYBovxDgJy7mSo15CnSaFnwzkkk6hiWbO6obIjzygEkBSqZngkmqEgFQ5iGvUEA8E6V+9OtjQ70SmWopsVj1IW/XWrKHcOLdf8sXom9cFIwVbnVME/3daTcAmqcqz8megbJpcw6wRNX0RKUqxnGkNWtT7LSJlKMLYllSr85YcwmzQoWbcfu70XMdxiNWl+DXTIkjFVMqzrfw7+B4srqG7RTN8las2ItvGmqMlmHDVVZ0Nr04BQHdp6NX41W6wwVgpjXrg2oXuBVm74rinuhPzO4eJWyUp7QQluzEg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FZyrcNCo+ceO3iTz1oUTsWzJTzxr5Sl7YITkE+0qxY0=;
- b=fcHnQvBG0XiHl1BPp4Lj9V3y2hZqY7E/ahrV747wdqeWCzv91aTNFDPhZjNSeczvxaiD3unOoEhw2VglIrEAy1FQi60o7b+LOgkk43WbVprNXQXSfY1cTXno83E4Esmr2iipDym5c9hbOQzUaYY4zb4B+4cX1BXLFkTizDns6BUjvrDAJnE2YeyHOe/8fFPdvZyFOLo2i2241fDbT04OrZwv0/b7WJE1sF8tbkCVEZviWPVkUMJmD5MFWqSfP7jUfabwZ5Y7bod69216VRqJaRpt8B8GpM7Sq31/uGNZYjKInOgsZav+hCkBy1bsmZqLdc2rtip6D6e6022tX+9xnw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FZyrcNCo+ceO3iTz1oUTsWzJTzxr5Sl7YITkE+0qxY0=;
- b=MANPhvIupH92QV72K64J8OfkmMCYBDQFFP78rfv73o9zE+2FinOelNHmuHZLaScg+N3Ldem/fqBcNzCxvaUj1x/Yvzn7VV56FhzuIimDkcEIY3bvo/9PWAMkz+w8sxcT9G3mN1wxOyzg1T0b8CmjdXflg2LuVKuosPIsh1YWyzrwnelsK5Dqo4GLEqzQw7PQqmVtgtaJK61p6vpcZIyTd91Au2azG0wdiy1smhTG86R5cUFYYTMVNgj2O3TAtWCbUpPOkJ4eoCBL2IdzX64V09A1P0ftmDr26FJTzQqQRzG5sk08At19VeksWnxfp4h6IzUCkRZE582y5edH8PTljw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AS8PR04MB8626.eurprd04.prod.outlook.com (2603:10a6:20b:429::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 17:50:17 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 17:50:17 +0000
-Date: Thu, 3 Dec 2026 11:50:10 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Daniel Byrne <daniel1.byrne@intel.com>
-Cc: Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>, Frank Li <Frank.Li@kernel.org>,
-	Fenghua Yu <fenghuay@nvidia.com>, Dan Williams <djbw@kernel.org>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 08/10] dmaengine: idxd: read the event log size under
- its lock in the setup
-Message-ID: <axGr0kJbfS8v3uIV@SMW015318>
-References: <20261130194721.1900266-1-daniel1.byrne@intel.com>
- <20261130194721.1900266-9-daniel1.byrne@intel.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130194721.1900266-9-daniel1.byrne@intel.com>
-X-ClientProxiedBy: CPAP307CA0001.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:3::10) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j3UEfH9J
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cdeaf4ea5e0so32445a12.1
+        for <stable@vger.kernel.org>; Thu, 03 Dec 2026 09:52:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796320361; x=1796925161; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TGM7y2jaSZtwube5QZ2lrvUbkoQteBLda3yScoPGKgs=;
+        b=j3UEfH9JIf0r8OW7XsNYPt7GYcXKZMefuWxUXYt9qwkssooX5ZiGPIzYrCt1jQNAln
+         ufjTHr4dYICeiqDH9MW8ynzUr4Cd5Egh2h0xOGMrXsl0BWTrCQZcJ/r36XYdXG1F+3EV
+         y4FymPxpabE4ohzgAj+S7vGUrZKmfCRB6MN5EeFAr2MJAhklAFZpHkBbJOMs2cPiPptH
+         ps8Hex44Brdg9nSzNWCcxX9aBi7Lh2ZvlsEbD0laRD1hxVJEp8qgjutwdZY8Qr2vuQaS
+         tKtlEM+gzXtvlEkmSxpTq7+NuTPrqbPIDIHcVPto+w78BGDpp5AwhLjbyiNRhvyim/Vm
+         9C4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796320361; x=1796925161;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TGM7y2jaSZtwube5QZ2lrvUbkoQteBLda3yScoPGKgs=;
+        b=Li17Njw8DKKLbSEwd1fWKvDf0wamHZhpr93vrFj1eYc04KO9FZc8gyW9mqJQVuOXxq
+         wp+lMLofYqUrVFuX1rw0/Cq3Dr1fzxOfjZi/PHAiIDT6hPFBvaNVbt+uhpZ2lXxFxLKl
+         +e1BW54Lx42cOMBl2ZVY3t/Ynqj84DNNRwZnYBXTxRocdRARmrJnWBbiDssnTpIQyoJ+
+         hSbAen54NoD7uLTr6xwjNrFPxaswb2BkBDeMM9FVvBH7J36Sgup3OcjZi+6L6FQDESk9
+         iifEsRUIUkTWpQ29VffpZ5p8sF5xeKPmLVcBJW/73hT++AIHttaOJmg96mgzJ55mcSIN
+         s79w==
+X-Forwarded-Encrypted: i=1; AL+hErHUCoBFF2cfVVEwWhJOi44ypdjwb3V0eUk/p0Q1dteMWZyKNyweZ3aVFU2lUrOqLTVpK4IbzHQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+laOsw3POZVUzVy0HGp5PTsDahftolWaGr+JyxCcNoGzz7U7gf
+	Hy8ZDEVwWJgCjLVIRSWoeQ1l0IEcjsmP/0xCPK+ZMYPLRzvT8MlQOKZd
+X-Gm-Gg: AZFdTZfz7skwzhEJxWsIKRY9XgfZXEs3qvAV2FkGhQeo/ODpg5SAWKenm1TwDnr4oTl
+	RoAFpUMuli2z5A6jtC1fMDys4TPxqW8xIixd4AiJFay8fyghh9A7Xx2rN8jhomwcL70RjDpyR0O
+	he4r5Uah04FJp5tHsaVDitj74xNCGvTFXh70JNWp7jMwiasdHv5nvaSafNcSnSxJI2R2eAFHRUA
+	uksv74m+uUj9v1Q2dPqr0Fqhpui5LYS/UBpEASsEXXyhTzX3BPeBanN0yUZPa9OIT/Su4APPHq5
+	LCOcsKyuYvrxwggQ87EzNWWHhhC6MTXpThm9QE/t3PrHps1/O+ZJ6cyqsH+cuSaSd0hY2nw5jRV
+	FKZwCuhT7avsuLGnxSjfWo8AnvWVMW+mG0ElCICPvyPyZCUlNo5iFMWzN5DUW05+mZ1clBdFg+z
+	BtazjdNcgKwRtrgBFlgvcfvkKOd6q3My+0m2btwmo1bRWyvLM5GIX99NHDQ2jzCDP3DPvjVOsdc
+	lc8i4NDh+Ezja962ubOkuep3bE7wrL1PZRpAJj/PFTP8fBo3xZfAZFyUOkhxpRZBHShLkE6BeAV
+	6XMkuwEWDjdCaol45b8d872fP0hzR6LY/6PuPci0QBJ3Zh1ApA==
+X-Received: by 2002:a17:90b:4c86:b0:3b0:9bfa:72ac with SMTP id 98e67ed59e1d1-3b5cb6a5761mr1749552a91.21.1796320360784;
+        Thu, 03 Dec 2026 09:52:40 -0800 (PST)
+Received: from localhost.localdomain ([115.73.20.187])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm5597590a91.3.2026.12.03.09.52.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 09:52:40 -0800 (PST)
+From: Nhat Tran <nhat.tranminhk2@gmail.com>
+To: afd@ti.com
+Cc: nm@ti.com,
+	ssantosh@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] soc: ti: wkup_m3_ipc: Use the device's own state in remove()
+Date: Fri,  4 Dec 2026 00:52:32 +0700
+Message-Id: <20261203175232.57338-1-nhat.tranminhk2@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <cb290ad3-b88b-4917-9561-57948f3ee1da@ti.com>
+References: <cb290ad3-b88b-4917-9561-57948f3ee1da@ti.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,144 +101,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS8PR04MB8626:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5430d36b-977c-461e-f3d0-08df5165e400
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|23010399003|7416014|1800799024|19092799006|10067099003|56012099006|11063799006|261021123027099003|261022105027099003|261021121427099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|261022075727099003|18002099003|22082099003|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	FRcPlCzh+Dvh7xwgJGdM+81PwpYXZkFGRAXpjbu2jRCe6OVCDW5azqfIcVkNH0+hcnfrmUkbVmf3pTMSJDcFOzpOIv72MEE4JStwUayrN59Hx09rhYlJL+A9rUE8uQEW6LekmTtz0TMplmlbxmx7QdI7AecRx8oa2J6mGiRJw5IddQhegwCqlHmEpg8jXmhpfCSvisN6rKXv89oFCHs++0mdnimZfDzU82YI1rDt8M+nFszcrrf2SxusFVCl3UBTmfcKDWhjCE392lCf/uyfzejqJb9CIjvHAB5KQaUya/qFVqA9WZC9wUTyoErDu0Kfxzt7wMd1saQ7H8CVAp9hEIiqwAM49EFertqhuespID0yt6NdzGpojTKl96q6wuNg/Ydzm2SY1QJHnFfOzDoHUpXjY85WJQu/cIiWEmu0N3PquMz2BOmcYntDNqgr6cviFL46rVCxxtHPL/Xl055QWlwEXBOjJIMbdcXZuebIg4hbA6nCpwNAvU35kIrx7ykI83Ho66OmPqItdrWwfVqe+W+Ah0mcF98X2MIu5k/AdCBAsui666sIV2qjvvtf0ybvRbhMGnIq95OpwrN03K/TXDjeaTqGQydIakDvqGEWhwXvKmtgI6IaKGdNntYbRcFgwvLSktgquLJMCQbwn89HMdqa4kXMgyWQwJditXZEq+8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(7416014)(1800799024)(19092799006)(10067099003)(56012099006)(11063799006)(261021123027099003)(261022105027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261022075727099003)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?k4S1qoL0iTNU7ZcaHjPgKRLoYGUwiTx3eMtb0TynmBj0u8aFg8v4G7TOblXF?=
- =?us-ascii?Q?NbKWfkQkhW0ZM2jz1ZFdva34n/CjzHYGfQfuzky1zbQBC44hfBMqnsVuLfvZ?=
- =?us-ascii?Q?mUvVlWzdiKjQUTfvVKSXTA4k5nKdatQJCrBudVqgISppWsU7ApkMNG4Llz9C?=
- =?us-ascii?Q?GBMC7LddSNJaIUfrR+eNoihrdgVQDLZgOSFGqE9cE+FDIQgNCRlTIMYK/RgK?=
- =?us-ascii?Q?Vu2av1IVFVAc5vlwJhWXuZC17uIIvTieP7EsILGsvyBemB999V/ppoz6bve4?=
- =?us-ascii?Q?5XaqKgHCZnA8BRY7x/VtWti1kaemPufIsxu2uMS8SVUqSrCv/NGoqiVUPxed?=
- =?us-ascii?Q?zgv7ikXN+SSt+IsGc+NLTtZBQJCXbeAkvKn9IN40sBRpi/LSfszd0PWdEjV8?=
- =?us-ascii?Q?1CFgLPcnDIvaq1Og4Vn/6zDG3Irr8JXNDEeiAOiTpH8N184g+9HEhTxlG+p3?=
- =?us-ascii?Q?sciIHrrnpcn4wModvL+CmXl5O14PM1socQXpIVIr4VxfKeV8l8zeh3c+V7bt?=
- =?us-ascii?Q?+OsLf29wFSQ/u2f9XSv8LJEpjE+WxB7JwvX/0DwBhBiuV1iDWlgqvGqlfq9m?=
- =?us-ascii?Q?7OF+X112H70E/KX7xhHbREb9jIVqHVAUk8EOoEBTfl6dNT/U3PxhzBiMbwgS?=
- =?us-ascii?Q?BBoPTtT4BTbkk/SCMZdgDtqrFiJhAvHlxAPI7uqcCcDM0RS1w3Zs+rii3AdJ?=
- =?us-ascii?Q?pc2vX1BuFZgBMEsJOHy+aWhmglH9H1cUMjt6aSP6xTzV6vNrv2n5n+ncSedI?=
- =?us-ascii?Q?Ha9RJoKzqqf2S5pESd8mpY4YJzDXfwgaE/XnBLXVO0P9xSSi6YsETknceVJ/?=
- =?us-ascii?Q?Lyk5/HeOcfmQ7GvM+fB+P/0nqPxzlD8LiCAm+HY9e+tsj44oHaySu9P6kwvo?=
- =?us-ascii?Q?5oshNQs+F5ifrSRlWtW++fyjaIIo9GFbZlfQQ6QRPlFVJOmBDLt6qOgDBuWW?=
- =?us-ascii?Q?dUMPLvJLsheEMyLkl+Tn/ODQBwJSx0OKobDd+VltgM/QZOFMFDi/vcC6CJFP?=
- =?us-ascii?Q?MVS3F7X1YAjNZzTur71ysaI8ErXL+TBiYGNkvQ+kZt+UeYaYaEMH1WXg4ZFj?=
- =?us-ascii?Q?+aOVP2X2wLOsFYR76DKdMIDJqlMT/2qzTaVLpPiW68obP5k7tvUT09f+9KCF?=
- =?us-ascii?Q?9MtvnNn/wpx5SNK7r2JEb07KVJMN0Cqhd9PldQ660xD/enpYTUlx3gTtHvZW?=
- =?us-ascii?Q?xbCC/eujLbE/Q0+BlwduDgwokYn1mywaDy41tfmeWCMCCkBKc46W86nNf18/?=
- =?us-ascii?Q?yZZjr6YQlZcEB2mZfRXQ0ntpr7yD07ZLPzd50pDIEHhSPoGNsiSrN8EcT/Tt?=
- =?us-ascii?Q?FkpZM+CnFpDf3T5nMLEwXyiYp59XBScc4bPblVTgrANh/ceVKoUxAk1xDFoU?=
- =?us-ascii?Q?FeG6lx2TSbwfyAKM8zIRPvjw3Bs17EL71D8Hsdy6k/EVNCgYgU8Ns4Ekf0BM?=
- =?us-ascii?Q?FA0/rmUVgIDmNYwe2Nx4b9hFBmh96Yr0fQTElixSWA9apY5mYdV+Sgl/1h2A?=
- =?us-ascii?Q?E/hcglYrhdDdLmgN9mV6Vl6N6jj4LTa6EfM09eF6iVQ3HFkAbEFMr+VGI9cK?=
- =?us-ascii?Q?iWwayRBiWhnUDO6B+ePJ7daZP7UJzar2sBNgx5Kl7yBLMh2sP2dCzVR8n6iX?=
- =?us-ascii?Q?ILePJiZA6GerM4jSQ64cuYqHE090xRoAs4m8jX/4wXHygRcjyXzmaoewZ+lG?=
- =?us-ascii?Q?pc7r/j8hvpQXTDfmw0APeA5U9ZhJehAFcrgoOOnTQMVtX6izfX1DKJ744lxr?=
- =?us-ascii?Q?v2XMBE63tJtu/cGScvaiJ8QWYz7LnP8/WiGLYYTUkh9nEOoD7XU2?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5430d36b-977c-461e-f3d0-08df5165e400
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:50:17.0887
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: s2xQaNqOV5+deMlO7JCI3zfDBPVCJsuKZg6Rgxn1cFS44TciB/8zRVyO5dDUDIA20ayFX73U/MZGWAPblz0BYz1eRzKqN3m7M5i1lk1/oVVm16lN7U0P3/w6tdxi6J5N
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8626
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 11:47:19AM -0800, Daniel Byrne wrote:
-> idxd_device_evl_setup() allocates the event log and its bitmap by
-> evl_size(), which it reads before it takes the event log lock, and then
-> gives the device evl->size, read again under the lock. event_log_size
-> can be written until the device is enabled, which comes after the
-> setup, and the store takes no lock. A write between the two reads gives
-> the device a log larger than the memory behind it, which it writes past
-> once it has logged more entries than the old size holds. A write after
-> the setup changes the size by which the log is walked.
->
-> Take the lock before the size is read and hold it to the end of the
-> setup, write the size under the same lock, and refuse the write with
-> -EBUSY once there is a log. The log keeps the size it was allocated
-> with until idxd_device_evl_free() takes it away.
->
-> Fixes: 244da66cda35 ("dmaengine: idxd: setup event log configuration")
-> Cc: stable@vger.kernel.org # 6.4+
-> Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
-> ---
+Dear Andrew,
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Good find, but this fix is incomplete. You'll end up with the same NULL
+> dereference in `wkup_m3_ipc_resume()` should we go into suspend before
+> firmware is loaded, same for debugfs access before firmware.
 
-> New in v2.
->
->  drivers/dma/idxd/device.c |  8 +++++++-
->  drivers/dma/idxd/sysfs.c  | 10 ++++++++++
->  2 files changed, 17 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
-> index 83665f7d8d6f..d1a8ccc14bb4 100644
-> --- a/drivers/dma/idxd/device.c
-> +++ b/drivers/dma/idxd/device.c
-> @@ -773,6 +773,12 @@ static int idxd_device_evl_setup(struct idxd_device *idxd)
->  	if (!evl)
->  		return 0;
->
-> +	/*
-> +	 * event_log_size_store() writes the size under this lock, and only
-> +	 * while there is no log. So the size read here is the one the log
-> +	 * is allocated by and the one the device is given.
-> +	 */
-> +	mutex_lock(&evl->lock);
->  	size = evl_size(idxd);
->
->  	bmap = bitmap_zalloc(size, GFP_KERNEL);
-> @@ -791,7 +797,6 @@ static int idxd_device_evl_setup(struct idxd_device *idxd)
->  		goto err_alloc;
->  	}
->
-> -	mutex_lock(&evl->lock);
->  	evl->log = addr;
->  	evl->dma = dma_addr;
->  	evl->log_size = size;
-> @@ -818,6 +823,7 @@ static int idxd_device_evl_setup(struct idxd_device *idxd)
->  err_alloc:
->  	bitmap_free(bmap);
->  err_bmap:
-> +	mutex_unlock(&evl->lock);
->  	return rc;
->  }
->
-> diff --git a/drivers/dma/idxd/sysfs.c b/drivers/dma/idxd/sysfs.c
-> index 6d251095c350..bcd74b1d948e 100644
-> --- a/drivers/dma/idxd/sysfs.c
-> +++ b/drivers/dma/idxd/sysfs.c
-> @@ -1708,7 +1708,17 @@ static ssize_t event_log_size_store(struct device *dev,
->  	    (val * evl_ent_size(idxd) > ULONG_MAX - idxd->evl->dma))
->  		return -EINVAL;
->
-> +	/*
-> +	 * idxd_device_evl_setup() reads the size under this lock. Once a
-> +	 * log is set up it keeps the size it was allocated with.
-> +	 */
-> +	mutex_lock(&idxd->evl->lock);
-> +	if (idxd->evl->log) {
-> +		mutex_unlock(&idxd->evl->lock);
-> +		return -EBUSY;
-> +	}
->  	idxd->evl->size = val;
-> +	mutex_unlock(&idxd->evl->lock);
->  	return count;
->  }
->  static DEVICE_ATTR_RW(event_log_size);
-> --
-> 2.43.0
->
+Thanks, you're right. I tested it on v1 and resume crashes too when
+the firmware is missing.
+
+> The core issue is that `m3_ipc_state` being set is used both to signal
+> the core is available, and access the device structure in functions that
+> can't get it through other means. It would be betterto split these two
+> which also solves the issue here.
+
+I sent v2 with this approach:
+https://lore.kernel.org/r/20261203174139.55646-1-nhat.tranminhk2@gmail.com
+
+I changed a few small things from your diff:
+
+>>  struct wkup_m3_ipc *wkup_m3_ipc_get(void)
+>>  {
+>> -       if (m3_ipc_state)
+>> +       if (m3_ipc_state->available)
+>>                 get_device(m3_ipc_state->dev);
+
+m3_ipc_state can still be NULL here, e.g. if pm33xx probes before
+wkup_m3_ipc. So I kept the NULL check:
+
+	if (m3_ipc_state && m3_ipc_state->available)
+
+>>  void wkup_m3_ipc_put(struct wkup_m3_ipc *m3_ipc)
+>>  {
+>> -       if (m3_ipc_state)
+>> +       if (m3_ipc_state->available)
+>>                 put_device(m3_ipc_state->dev);
+>>  }
+
+I left put() as it was. It should drop the reference even if the M3 is
+no longer available. Also m3_ipc_state is NULL again after remove(), so
+this would crash if pm33xx is removed after wkup_m3_ipc.
+
+>> @@ -601,7 +601,7 @@ static int wkup_m3_rproc_boot_thread(void *arg)
+>>         if (ret)
+>>                 dev_err(dev, "rproc_boot failed\n");
+>>         else
+>> -               m3_ipc_state = m3_ipc;
+>> +               m3_ipc_state->available = true;
+
+The thread starts before probe sets m3_ipc_state, so I used
+m3_ipc->available here instead.
+
+Best Regards,
+Nhat Tran
