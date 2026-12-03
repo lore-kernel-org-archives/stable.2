@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796282126;
-	b=wiReLAwLTqp+9iNRPDXJ3NGj4fMydsYA4O7fN9ZIDA5ct23SWA6/8hi3QZxMoWk60jKU
-	 qElhu7MoPJADqUzJ4//c5PMMMId8jJ5pp5V0Uo1a0wg/lhotIcEwzRNEJBDXjBU1Bid6Y
-	 zIGZ+N0p5OE0MIKyOngQDuA7rZkBC4DKfu5S9F08wUVCida7nR2IgTH8WVnRzA7LDla9A
-	 l6zYtYWigf72zBa+ekIX+gcbx4xfa/fqkOAoWt/M+sH7/EzHKYsb16frIIfBbzwfwxASg
-	 CEPiZaTYzgP9HHe/nnNjTG5P7ndbj7LoJGgTZI5eP3usREEYH2zJkxzpRKvDiHv2/sg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282126;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.196
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796282678;
+	b=fDWZf2lY4SKhlZi8x+m5Ke/yZAVgZoSXe5fFPKUFraa1/Z0M+j40Tctdk1SWMYD2FXrQ
+	 apVdvBm/RMpUZFlIfIkE8oaCFCdeYEnveYY4lBi6973nWEftn1+5iYSQQre1CqtojRzGI
+	 ReFLebEc47qTtoNbglMzoqv772L6gH1iz4EKT2CMnpOOFuhgap0mONDiAq3kV9dGZKMiF
+	 oXpMw/IuzQZ33XDN211oXMNXSZOuFrDxEjUzcn+cuojMjdzJPlBwdT05B/wYBz6PgiVTZ
+	 d+AoQq/IQwYkNLUSKtdtcUxuXgybIqHoljY50ygIjE4OK27OJZ1lJZjYhAs7CxtX7yg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282678;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=mnEv9LvRYRV/MH+GYwFzwc6B6TacGtwZuPLooICkcYE=;
-	b=w0xd9DHUFAbpeUViuvdX8Pbq/VpaA7kAaAKKj/u7mSkM3jGEiVCmcZReg9XTlebHBNoF
-	 pWaGNzMJvs6DtIAZBaJZHsE1gtvrLyTwiXqjXflqrJSjModE1ZGZQYWw/ItfB1gQNaqAU
-	 KL8lDYOiNtQb2oiGm16ZRS9cRa3vYZ8MfjqKm4OuJ+wIE+aqjlZKBCS/Z8zNnewsuPd6k
-	 k5VpoA/lxhZmBK6UlM2ohs5TqTZZ0ZYov54q6OIRM+gIJWKckwn4EMl5xyipUVYQCv1Eu
-	 MEJqdgVo+I3/r4smeed1EQZTliWYecfMh4cnsHBHKoPJoUhWuPUZBy0BJ/VSRcdYiSg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sft0GIyt0emind+GD+qyj6pXNzHmm2/7Df279St87vE=;
+	b=V+XZrMuo0+F2wZBNfNILLkMvNSZnxm8w/es073zfZqX7vxkhmOGx1Mk1QDcNjgwsApbc
+	 FR1OciPD/EIwhTyh4LnbB3aMt4mDcDeL/OTdvGnvwW+Kuixmm/y/+kE/FEQfLXK1iInNG
+	 1NU1hMSxCC55xAvKhuyWhiTR/YEoEFKHlwBwdG80XIBzSFiwSLpD5L2jc9hlgzmBsihNR
+	 T1TXBQE4PusEnFDhSMVBhcuwoAWjDDENXDwCrIiGVr7K1iHjUXt0t2DSyghlgzqOpuXSN
+	 bso4kUaLlQqU6zioaHONotMQls4nQF8pERc3zVvO1PlG5893NghV3Gop9A3lzB+BfAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kD7OH5gu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
-Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DLkX854t;
+	arc=none smtp.remote-ip=209.85.167.196
+Received: from mail-oi1-f196.google.com (mail-oi1-f196.google.com [209.85.167.196])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA169606A33D
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 07:15:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA169606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59766606A32C
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 07:24:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59766606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kD7OH5gu
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3aff2ab0808so2429041fa.0
-        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 23:15:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796282124; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JiEIp63bqyRRhDxw6XIMxdOoFTnMP2FC4Vs0mVdQPI4zUsqeOTjd8oRwzzz0BfSi77
-         0GX5xXI8VJQJOUjcCZbIblCYPde3+kDSXuFaDXyHhWBFtnAwKQ+idJLXU+mgMOHarEof
-         SaA76B4bAqSB352FxGqS3tfiNE4kcrxGV+7pRbG/FkLp16aP07xogNedZjgnZaFSxsFY
-         UP9DxvXrubrk7YL+8Z9DMfHmH90GN+knggb4IQB2n4tKb+bGMnB77VlkMkUSdiA7QOXK
-         r1VSCbr1cyzhsreS9MvYSfEfvHkOe9PSSTrCOPpHr+uehUWGih2clCpgbH8MfyjJN5Ug
-         iH8Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=mnEv9LvRYRV/MH+GYwFzwc6B6TacGtwZuPLooICkcYE=;
-        fh=314YMVWRYImwkF9dQEsekclkzaWgh5A6Qz4OOzRuBnA=;
-        b=mxenpWBZ1BzYIU2mWpOKJtFgkr/eIJk94k/mwlGRdMsAO2KiaXuGKy+T5+mtfY1lBT
-         1jwfXreCwuIzKJ1gq4XWytJOB63EQhjpw9+koxg+00a8E+Sk1oITpDeICHJy/T9ff7jq
-         nJcyFn7GuXpDPJ9iFC+08QCOzfqXVhHBfFlOZXgsaddjHuNus4W8bb3oww/69YLqZ3/b
-         L1Z+hzElgDdrkvEI9meNZPCOBSjki9o/dUjUmyIh87eIsnQCztFKYXXTCDlMZYM559my
-         VJFqjgOyCw/Qk+qj8A+YVOrOpreZSbXvepEDgVtFovuf//qjYqLlagQ65rmGFKMmN0Ws
-         8IcA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DLkX854t
+Received: by mail-oi1-f196.google.com with SMTP id 5614622812f47-4b28d9537bcso563929b6e.0
+        for <stable@vger.kernel.org>; Wed, 02 Dec 2026 23:24:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796282124; x=1796886924; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mnEv9LvRYRV/MH+GYwFzwc6B6TacGtwZuPLooICkcYE=;
-        b=kD7OH5gu90JvBQ0rE6QnAbsIafesVe5gwzI5/IyRbwtArLjQfnSBrP/HCLCcCXrHkc
-         hYsqSaoSlxIqMS+Ex4ei7EcXoLXvIT9yjYfHt3GhkY4EVlrAwsjBI0qQb8nvgDUneDfc
-         sK/1+iUnBbWtV7wgeHa6uesJnxRM1a6wNrsCMOmzRTNiVOp0SJbjy51DfsQukthBX2VW
-         EkylIZ0WW2340CbynCAHOGoVAVBGRcyxcB0IVjo9fZ2bg5UuU+Kw+QgziUip0zPCXJ2p
-         vsKV/3vl8gCTMifIvwaMSg5RXZ9uxa6lYarnkVA2exIHQP0iMBLhyn1QRiLxfkUxE2Cn
-         KaiQ==
+        d=gmail.com; s=20260707; t=1796282677; x=1796887477; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sft0GIyt0emind+GD+qyj6pXNzHmm2/7Df279St87vE=;
+        b=DLkX854tUQnqogYRbtwT2+mC2o6QRIF5e7Wzui3rUfJAg4U1aMC88qJq6ya04eeeUm
+         g15PLMPrkrS3KHrZYV9IdQVqyJPtGU+s5GG561L3HkQxAVk9CpCw7TpQszEWs7VVD7Zx
+         0FOnmfW5aqil/h2WiD4/nDL/xvvBWuxlvSpCr52jUEd3vgUHjkoIylJryeZWL04ItYs3
+         pQSTtdqovVmlQGDxX8yKfTC5wEbqTUAh5DU39EIYu66DOzUImQs7JGArBvkUwqkRVQrN
+         U6sbn3pueNFS8ilgLlBfCEnsB8CiJmIhKPDtAVpmxQBJOIXItc1iZVBXeeakgjG+BK08
+         3O/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796282124; x=1796886924;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=mnEv9LvRYRV/MH+GYwFzwc6B6TacGtwZuPLooICkcYE=;
-        b=VYivgYkzHwlagqpImI8dYd/xQedXio4iae/ixPXP2+Oq3+3mdK4n/FrsNvHX4D8NPo
-         boYhHveMI1ZIUkiW2sn6hqdJhwi8Q0VqQbR+/aDzQ5fWYdLGUi8scVlvGiA10pMWgq6w
-         jW+mGFERlQu/tiCOogqZUXudD9Rrw3lD/ATiZF1c3ifIbmo0MwpJIY3G8fhm0b4aD4o3
-         bd5IXMuepxm9pilbT+dCPuRca0vW6F9yoVGgMMYUNJWmVUszvXja8VGMLyy4Epbrz7fT
-         YlsFaDBzzHyYKgxKCdtayjXZRyWFGI2p3j3S3n1yeZhuR3xrRId2WqDHMutApsKMmiqJ
-         jt3A==
-X-Forwarded-Encrypted: i=1; AL+hErFSwaHMuOd+fswdxNfl1H7ls81ex/PZPqM6HqeN7Dnwk2ayU7dNDbxVXnkDrrs/oUm7m8vk5Ec=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/ZFjHWDBmbETkldeyyQrXUj4Mvu7GpQ3Ub8pfRlJULEUL77vm0
-	TcFrTY8T8RZPnowHTVyHUce3fk7QJtneZ0MOSrSJrMTD4ugfjoNABtQcnY5RXhs6qi40yms5qtf
-	+XxWcbm8CJqm+dUzaARf8Tng3hdntAfc=
-X-Gm-Gg: AZFdTZfa8GaNai6hVpNrQhfOwQXzo35eG5ii5FCwRRSjrd/IUzueDmiLsbi1kOL/E/j
-	hIW+r62tUw6MqDbvu8IzMwPAkJdnCpxt8mLab+GB5W7x/qcHeoCryA1MlSyuXIRYOPOXuj2uRlT
-	LmFo/cI025ls7MOlZPrI3t/PDm0iaejmdjEWFaXHwSIRgHrC+TTPDWpWQXFsioC6E5vBBvSEaIu
-	xQT4TMXxdaB9pl2U8rR+smWBw76PY8hxBCcvLg/TcNsxIEG+MhF52N6nAZWS+41WCFn+VvVlYGd
-	+As4MJaBAvFX1WNlHjuurg7NkI6goyfmbGMKP9NqRp20QXIRgiM1K9hRfDP6RtJfU70YgtkkntN
-	RLWxilzxihn0KvBQohyh368OweIdDk2K3oq1DAdBnpu3wKjOazEBb+jj34gIYRiafjw56G96B0/
-	yJLivv7lpdHrzVfkfoyYHo4cZL+CpAkBccvlMo/RE64q75Bu6a8zn4lzO9WU8ifmFW5le31OafG
-	/V1bVxezHFB/0Jm3Xm3P98=
-X-Received: by 2002:a2e:be87:0:b0:3ae:bb4:ce36 with SMTP id
- 38308e7fff4ca-3ae7fa43839mr126468151fa.24.1796282123777; Wed, 02 Dec 2026
- 23:15:23 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 2 Dec 2026 23:15:23 -0800
+        d=1e100.net; s=20260707; t=1796282677; x=1796887477;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sft0GIyt0emind+GD+qyj6pXNzHmm2/7Df279St87vE=;
+        b=mBzmxds3P0jKrg56ysLUAb45BjzGIFVsh7iPahbk0cJ8AyhuvX69CyE+TplTGEJpDE
+         SR3+PJXflBI99HHZ7636Jn6Vx81gX4H8SdjHmbKOdbuKXwRvpdto1qqtl+2YdhijqTQ5
+         KkfXJnIj8AXH+uoP8yNiuNntBmYLbkvMUjj5DNSPCKGufdIpDlnasUp+4CQX9jLlhAxt
+         /FotWnj0Kxip+zYrG2cPUDa7xUtsQVMRy8zVQVnzMnez9zjRztXuI4Mbus6O3PjAIMvJ
+         ynz8O8LTbArksx5+RJpt9crBFF1UHINqwhZfK0TB+UjT+VVFN7F89n+gAjUUQ8bA7NGk
+         RTMw==
+X-Forwarded-Encrypted: i=1; AL+hErHEv5yGQZ7OJAhaPz44ZPfuSj3PPnC7DFzNAnPEqiPjbxL4Zwq+rKY97sXGduaxFvSwT9yqeh8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z80KdhIRBpHR2YykagqHrrLGvRaZpt6ZiO5X+x/mxGso0MGl3e6
+	jyUugxEQIzOXONe4JEwk6sjVxe9vmJRtGuvgOqjl9vI6HxUNFeSkBsi7
+X-Gm-Gg: AZFdTZeSa8XiJiGiQTRd52YBtjqgO27euZsQonJ1heZ1iU5IuOjl9Zl/vbiM7515EaX
+	ilYqI2RoOSkiHh4lYluYTAjABszNFCb75HpyC2+9MhcFK7Uliq18sngKJ9jPSLppbaF0RDyvUkk
+	gkAfTzx20FQLe8qbps5jKpbkt3iL4GK7aMS5M2f1TIrfnj+hbuBVLj173X+3a+Te/1QfXgaVAv5
+	krJZUTpLGPwDEKMJx0MpnGSEpZZSq/G4wDQVq/4jQC7faP7PQ1J03tCm8zOTBeJ+ZCvisMJwvxQ
+	vmiYf3uzm/pxtK8q6a3m1/7rOCGuQOeYp2HHOOhOy1B4+D1Rf7WRdnQr9weJIsWokba0KKfy1pB
+	3v0Ldyp5PcAlFXzuiCgXSJFAkjYRiaFXvc1/afsjwEjjCek/kTem7a+dm2Hbl26fplKS1CzA3FJ
+	XCLq+0KmjnNj/E2n1LHYSWYdImPGSTMP5YixxAj7z4lACjakQrFGtq0n5fwGXseYqMXwZ9xMVKF
+	C4tq2fEEUcjHvn5iL0Su8/FWqf6cyuSEaUhi4s20ClCTQIQ/sUIYlIVUJldu0YEkVrB6Sx0hlj2
+	JTDcpu3zRVnYNUuYNZjVG+2U5OC4j3AZD/1vDjPsULqka5hKM0ksvQWxvjclrpG5EKo+
+X-Received: by 2002:a05:6808:c2aa:b0:4dd:f8bb:e1bd with SMTP id 5614622812f47-57f07b89b5bmr1067236b6e.13.1796282677201;
+        Wed, 02 Dec 2026 23:24:37 -0800 (PST)
+Received: from localhost.localdomain ([14.116.239.40])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a347636b9sm33125756b6e.7.2026.12.02.23.24.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 23:24:35 -0800 (PST)
+From: Henry Martin <bsdhenrymartin@gmail.com>
+To: dsahern@kernel.org,
+	idosch@nvidia.com,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	yanhaishuang@cmss.chinamobile.com
+Cc: horms@kernel.org,
+	netdev@vger.kernel.org,
+	Henry Martin <bsdhenrymartin@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net v5] net: fix stale header length after erspan version change
+Date: Thu,  3 Dec 2026 15:24:22 +0800
+Message-ID: <20261203072423.147308-1-bsdhenrymartin@gmail.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,86 +102,226 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bin luo <luob87709@gmail.com>
-Date: Wed, 2 Dec 2026 23:15:23 -0800
-X-Gm-Features: Aa3M54paqU6MmpoQOucMvwPDW665TYmDHjxcRZJB4EE09M1mCriANnshvlDI-p0
-Message-ID: <CALa7h7EC9DV_3Y_gbQFZPKp4twti4=jPsvYFPfwwsMBPS0KXOQ@mail.gmail.com>
-Subject: [PATCH net] nfc: nfcsim: stop link and works before unregistering
- digital device
-To: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
-	pabeni@redhat.com, horms@kernel.org
-Cc: krzk@kernel.org, oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo (University of Electronic Science and Technology of
-China) <luob87709@gmail.com>
+erspan_changelink() can switch an existing tunnel between erspan
+versions, but the GRE header length is only computed once in
+erspan_tunnel_init().  After a downgrade to version 0, tun_hlen stays 8
+while the version 0 transmit path clears the SEQ and KEY flags, so the
+upper 4 bytes of every pushed header are uninitialized skb headroom sent
+to the tunnel peer.  An upgrade leaves tun_hlen at 4, so the version 1
+transmit path writes the GRE sequence field over the GRE base header,
+and the ERSPAN header grows without growing needed_headroom.
 
-Commit 5e7b30d24a5b ("nfc: nfcsim: fix use after free during module
-unload") partially addressed a use-after-free in
-digital_send_cmd_complete() by returning early in nfcsim_recv_wq() when
-!dev->up, but it did not close the race completely: nfcsim_device_free()
-still calls nfc_digital_unregister_device() before setting
-dev->up = false, shutting down link_in, and stopping recv_work.
+Triggered with a version 1 tunnel switched to version 0: the four bytes
+above the GRE base header carried the heap marker sprayed into skb
+headroom instead of the GRE sequence number.
 
-While nfc_digital_unregister_device() drains and frees every pending
-struct digital_cmd from ddev->cmd_queue, dev->up is still true and
-nfcsim_recv_wq() can wake up on an incoming frame from the peer device
-(or timeout) and invoke dev->cb() -> digital_send_cmd_complete() on the
-freed struct digital_cmd:
+Recompute the header lengths in erspan_changelink() on every change,
+mirroring the IPv6 side.  Sample the old length before
+ipgre_newlink_encap_setup() resets t->hlen, recompute after
+erspan_netlink_parms(), and restore the old length, version, index,
+direction and hwid on every error path, so a rejected change leaves the
+device unchanged.  Apply the
+needed_headroom/mtu delta only when the link did not change, since
+ip_tunnel_bind_dev() recomputes both when it did.
 
-  BUG: KASAN: slab-use-after-free in digital_send_cmd_complete+0x76/0xa0
-  Write of size 8 at addr ffff888007d9bb20 by task kworker/3:4/66
-  Workqueue: events nfcsim_recv_wq [nfcsim]
-  Call Trace:
-   digital_send_cmd_complete+0x76/0xa0
-   nfcsim_recv_wq+0x30a/0x6c0 [nfcsim]
-  Freed by task 64:
-   kfree+0x308/0x530
-   nfc_digital_unregister_device+0x1e9/0x2e0
-   nfcsim_device_free+0x2d/0x1c0 [nfcsim]
+erspan_xmit() always sets the sequence flag for v1/v2: those versions
+emit an 8-byte GRE header, and a device created with only IFLAGS=SEQ|KEY
+passes erspan_validate() while o_flags carries no SEQ, in which case the
+sequence word would never be written.
 
-Mark dev->up = false, shut down dev->link_in, and permanently stop
-send_work and recv_work with disable_delayed_work_sync() and
-disable_work_sync() before calling nfc_digital_unregister_device().
+Verified on v7.4-rc5 (KASAN, uid 1000): unpatched, 704 post-switch
+frames carry the sprayed heap marker; with the patch the tag hits drop to
+0, and a failed changelink no longer changes the MTU.
 
-Triggered in QEMU KVM testing without kernel delay injection while
-unloading nfcsim during active LLCP traffic, and verified fixed across
-200 nfcsim load/unload cycles with KASAN, LOCKDEP, and DEBUG_OBJECTS
-enabled.
+This issue was discovered by Tencent CodeBuddy Security.
 
-Fixes: 5e7b30d24a5b ("nfc: nfcsim: fix use after free during module unload")
-Fixes: 204bddcb508f ("NFC: nfcsim: Make use of the Digital layer")
 Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo (University of Electronic Science and
-Technology of China) <luob87709@gmail.com>
+Fixes: f989d546a2d5 ("erspan: Add type I version 0 support.")
+Link: https://lore.kernel.org/netdev/20261123062752.27920-1-yanhaishuang@cmss.chinamobile.com/
+Link: https://lore.kernel.org/netdev/20261124014646.7954-1-yanhaishuang@cmss.chinamobile.com/
+Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
 ---
- drivers/nfc/nfcsim.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+v4 -> v5: set the sequence flag for v1/v2 in erspan_xmit(); adjust
+          needed_headroom/mtu only after a successful changelink and skip
+          the delta when ip_tunnel_bind_dev() already recomputed them;
+          restore t->hlen on every error path; limit IFLA_GRE_ERSPAN_VER
+          to 0..2 in the netlink policy; use READ_ONCE()/WRITE_ONCE() for
+          needed_headroom.  From sashiko review.
+v3 -> v4: fix the placement of the int hlen; declaration: the hunk
+          matched the identical declaration block at the top of
+          ipgre_changelink(), leaving an unused variable there and
+          breaking the build of erspan_changelink() with -Werror.
+          Declare it in erspan_changelink() and order the declarations
+          per reverse christmas tree.  No functional change.
+v2 -> v3: move the recompute block right after erspan_netlink_parms()
+          and run it before checking its error (reported by Haishuang
+          Yan on v2).  Fix the changelog wording: the sequence number
+          overwrites the GRE base header, not the ERSPAN base header.
+v1 -> v2: sample hlen before ipgre_newlink_encap_setup() and recompute it
+          on every changelink (reported by Haishuang Yan).
+---
+ net/ipv4/ip_gre.c | 55 ++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 50 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/nfc/nfcsim.c b/drivers/nfc/nfcsim.c
-index f8e5c4d..f3ddae6 100644
---- a/drivers/nfc/nfcsim.c
-+++ b/drivers/nfc/nfcsim.c
-@@ -411,14 +411,14 @@ static struct nfcsim *nfcsim_device_new(struct
-nfcsim_link *link_in,
-
- static void nfcsim_device_free(struct nfcsim *dev)
+diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
+index 5485586fa0e6..4d7b43b1a0f9 100644
+--- a/net/ipv4/ip_gre.c
++++ b/net/ipv4/ip_gre.c
+@@ -744,16 +744,19 @@ static netdev_tx_t erspan_xmit(struct sk_buff *skb,
+ 				       tunnel->dir, tunnel->hwid,
+ 				       truncate, true);
+ 		proto = htons(ETH_P_ERSPAN2);
+ 	} else {
+ 		goto free_skb;
+ 	}
+ 
+ 	__clear_bit(IP_TUNNEL_KEY_BIT, flags);
++	/* v1/v2 always emit an 8-byte GRE header with a sequence word. */
++	if (tunnel->erspan_ver)
++		__set_bit(IP_TUNNEL_SEQ_BIT, flags);
+ 	__gre_xmit(skb, dev, &tunnel->parms.iph, proto, flags);
+ 	return NETDEV_TX_OK;
+ 
+ free_skb:
+ 	kfree_skb(skb);
+ 	DEV_STATS_INC(dev, tx_dropped);
+ 	return NETDEV_TX_OK;
+ }
+@@ -1346,28 +1349,35 @@ static const struct net_device_ops gre_tap_netdev_ops = {
+ 	.ndo_set_mac_address 	= eth_mac_addr,
+ 	.ndo_validate_addr	= eth_validate_addr,
+ 	.ndo_change_mtu		= ip_tunnel_change_mtu,
+ 	.ndo_get_stats64	= dev_get_tstats64,
+ 	.ndo_get_iflink		= ip_tunnel_get_iflink,
+ 	.ndo_fill_metadata_dst	= gre_fill_metadata_dst,
+ };
+ 
+-static int erspan_tunnel_init(struct net_device *dev)
++static void erspan_calc_hlen(struct net_device *dev)
  {
--	nfc_digital_unregister_device(dev->nfc_digital_dev);
--
- 	dev->up = false;
-
- 	nfcsim_link_shutdown(dev->link_in);
-
--	cancel_delayed_work_sync(&dev->send_work);
--	cancel_work_sync(&dev->recv_work);
-+	disable_delayed_work_sync(&dev->send_work);
-+	disable_work_sync(&dev->recv_work);
+ 	struct ip_tunnel *tunnel = netdev_priv(dev);
+ 
+ 	if (tunnel->erspan_ver == 0)
+ 		tunnel->tun_hlen = 4; /* 4-byte GRE hdr. */
+ 	else
+ 		tunnel->tun_hlen = 8; /* 8-byte GRE hdr. */
+ 
+-	tunnel->parms.iph.protocol = IPPROTO_GRE;
+ 	tunnel->hlen = tunnel->tun_hlen + tunnel->encap_hlen +
+ 		       erspan_hdr_len(tunnel->erspan_ver);
++}
 +
-+	nfc_digital_unregister_device(dev->nfc_digital_dev);
-
- 	nfc_digital_free_device(dev->nfc_digital_dev);
-
++static int erspan_tunnel_init(struct net_device *dev)
++{
++	struct ip_tunnel *tunnel = netdev_priv(dev);
++
++	erspan_calc_hlen(dev);
++	tunnel->parms.iph.protocol = IPPROTO_GRE;
+ 
+ 	dev->features		|= GRE_FEATURES;
+ 	dev->hw_features	|= GRE_FEATURES;
+ 	dev->priv_flags		|= IFF_LIVE_ADDR_CHANGE;
+ 	dev->lltx = true;
+ 	netif_keep_dst(dev);
+ 
+ 	return ip_tunnel_init(dev);
+@@ -1493,38 +1503,73 @@ static int ipgre_changelink(struct net_device *dev, struct nlattr *tb[],
+ 
+ static int erspan_changelink(struct net_device *dev, struct nlattr *tb[],
+ 			     struct nlattr *data[],
+ 			     struct netlink_ext_ack *extack)
+ {
+ 	struct ip_tunnel *t = netdev_priv(dev);
+ 	struct ip_tunnel_parm_kern p;
+ 	__u32 fwmark = t->fwmark;
++	u32 old_index = t->index;
++	u8 old_ver = t->erspan_ver;
++	u8 old_dir = t->dir;
++	u8 old_hwid = t->hwid;
++	bool relink;
++	int hlen;
+ 	int err;
+ 
+ 	if (!rtnl_dev_link_net_capable(dev, t->net))
+ 		return -EPERM;
+ 
+ 	if (data && data[IFLA_GRE_COLLECT_METADATA] && !t->collect_md) {
+ 		NL_SET_ERR_MSG(extack,
+ 			       "Enabling collect_md on an existing device is not supported");
+ 		return -EOPNOTSUPP;
+ 	}
+ 
++	hlen = t->hlen;
++
+ 	err = ipgre_newlink_encap_setup(dev, data);
+ 	if (err)
+ 		return err;
+ 
+ 	err = erspan_netlink_parms(dev, data, tb, &p, &fwmark);
+-	if (err < 0)
++	if (err < 0) {
++		/* A rejected change must not touch the device. */
++		t->erspan_ver = old_ver;
++		t->index = old_index;
++		t->dir = old_dir;
++		t->hwid = old_hwid;
++		t->hlen = hlen;
+ 		return err;
++	}
++
++	relink = t->parms.link != p.link || t->fwmark != fwmark;
++
++	/*
++	 * ipgre_newlink_encap_setup() reset t->hlen without the ERSPAN part.
++	 * Recompute it before ip_tunnel_changelink(): ip_tunnel_bind_dev()
++	 * consumes it when the link changes.
++	 */
++	erspan_calc_hlen(dev);
+ 
+ 	err = ip_tunnel_changelink(dev, tb, &p, fwmark);
+-	if (err < 0)
++	if (err < 0) {
++		t->hlen = hlen;
+ 		return err;
++	}
++
++	hlen = t->hlen - hlen;
++	if (hlen && !relink) {
++		int headroom = READ_ONCE(dev->needed_headroom) + hlen;
++
++		WRITE_ONCE(dev->needed_headroom, max_t(int, headroom, 0));
++		if (!tb[IFLA_MTU])
++			WRITE_ONCE(dev->mtu, max_t(int, dev->mtu - hlen, 68));
++	}
+ 
+ 	ip_tunnel_flags_copy(t->parms.i_flags, p.i_flags);
+ 	ip_tunnel_flags_copy(t->parms.o_flags, p.o_flags);
+ 
+ 	return 0;
+ }
+ 
+ static size_t ipgre_get_size(const struct net_device *dev)
+@@ -1678,17 +1723,17 @@ static const struct nla_policy ipgre_policy[IFLA_GRE_MAX + 1] = {
+ 	[IFLA_GRE_ENCAP_TYPE]	= { .type = NLA_U16 },
+ 	[IFLA_GRE_ENCAP_FLAGS]	= { .type = NLA_U16 },
+ 	[IFLA_GRE_ENCAP_SPORT]	= { .type = NLA_U16 },
+ 	[IFLA_GRE_ENCAP_DPORT]	= { .type = NLA_U16 },
+ 	[IFLA_GRE_COLLECT_METADATA]	= { .type = NLA_FLAG },
+ 	[IFLA_GRE_IGNORE_DF]	= { .type = NLA_U8 },
+ 	[IFLA_GRE_FWMARK]	= { .type = NLA_U32 },
+ 	[IFLA_GRE_ERSPAN_INDEX]	= { .type = NLA_U32 },
+-	[IFLA_GRE_ERSPAN_VER]	= { .type = NLA_U8 },
++	[IFLA_GRE_ERSPAN_VER]	= NLA_POLICY_MAX(NLA_U8, 2),
+ 	[IFLA_GRE_ERSPAN_DIR]	= { .type = NLA_U8 },
+ 	[IFLA_GRE_ERSPAN_HWID]	= { .type = NLA_U16 },
+ };
+ 
+ static struct rtnl_link_ops ipgre_link_ops __read_mostly = {
+ 	.kind		= "gre",
+ 	.maxtype	= IFLA_GRE_MAX,
+ 	.policy		= ipgre_policy,
 -- 
-2.43.0
+2.43.7
+
