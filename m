@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284975;
-	b=zzQbl3KxgXc3MEmYmIZD3Uu4EHa9yhq6o/RDiv1FH7l/qNhhHEwiVOM/a7EOIoEzj/o3
-	 b78bTywg7PjTnhXCiCgarWqFhLPrPM6i9Lg5mbBWyeoUgY1aBkRkxrG7sF6eU9cAPYEE0
-	 ISQ1QqpmN1oJJGwH191rMmS3pIdDDB9I8u/SlyE4J6tqonTJjy8mmwL50XoJfaDw1C3vf
-	 xHXK0fbdqqKeoKVUyfJPi7iBtqlLouH5/APXmuo0qXUORArljFMbKrI0TppWhT1fFi6/B
-	 LfgLAZuijgn0wEfz4KwruWpSQ8IxYGZKSDnybj5B0B7yw5zkGcXR7bZKwWm7sIM+fGA==
+	t=1796284976;
+	b=p3L0wxy0q52n+w09SJeyj9C09m+qq7k+zDIvQVLEMqvwbHT615UioI42+ryJGfG8vl9X
+	 j5w/KiYWuDD/P93fb8Sc3z+xYFOTdB8fTJSB7s3NBrixit7Jgdcky8nFu/pXtix5E6qfm
+	 JZLhp9FbLZ/eB4NPO7CDJzENcCjPde9CQQflxHYhYrEnmmkOWiHaxyUPk+pFY3pQy5Avq
+	 syP5vIuj2EPa8SAytXb/w95klARJXHsHLDkUyqAsKgXF7zRq+WagqvgO1Hw46AuHNF8MD
+	 v5Ub7VqtExJk4TuF9MVHlB40jc1rOjXMZf+J5WnYSQbax7FSiIxT4jtTUeu1v2zKEPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284976;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
-	bh=cwCRzbtn33tAjEePhsjQpOXN3WgqLMPirznxpHbgx7A=;
-	b=cgDTh+JzUa3MWUGCaOpD/rB7hUz7QOplCG+RmhW2xR3hHD7jo5jpeIoQhMYOBpBxmgoE
-	 reAPIxetktg4WXJxHrGri8RxX8uNpV24bvQMT2sKcZUubW0GCc++spQmrZlNOS6W0q0Wc
-	 RZGpsWWhgNvoJdTd1itsgqTz2ayJetDnjKGtxx+YgNsXGsRUYRQhAsIqnKGzwiiLY7JkQ
-	 +MrZHc68mhO4+Y2ISosd2eWBTE0Bh2KImU1fabZr3iv51sWkYHp/JJlTP4ewE9j9y7hRa
-	 LUun3TcTyOzfp/lnnjX0jhPW6Uho79U/bGPWEqteFfuRphjjtKkvg6tPV837sgK2Tag==
+	bh=rfemuDmRGfWPF5VgVBzXnLd/inKd7ft4Gln9sK0sffQ=;
+	b=JoxA66vZsuzEzAcYVL1qn88c3kVTaKrNm6JH+b3we3FtFI0lhDjiheO8TfIkjrftzo1I
+	 kbgpKHf7vn5VrblrM+aR4+lwL/X7SN6OOzxuxaUOinEnhJ80xH4J78aDih5CihWCYtlqL
+	 AdpLZb2L3oo6HyJzVs1jZEbH8hFH34azoAu4OIIdiZ3V7XK2HQDtIbLWs/B7jNgWnuCcu
+	 cuvZlQMfaCXcfwx9gCUd1PYVZ11lrAYmKPZiq4rj2F/Q2BzCN3OSdePG5K/iklT8d+P5T
+	 NhdwiNAcHpA9mh/nqmSCWsbCNPGz+PC/m6vCQQHACK/C2LlEEsU9edfIy5xbsMafm6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=L6nSJVv0;
+	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=EICiAwiO;
 	arc=none smtp.remote-ip=185.136.65.226
 Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CD60606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 08:02:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CD60606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A1DA606A33C
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 08:02:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A1DA606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=L6nSJVv0
-Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 202612030802500870358b3e0002075b
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=EICiAwiO
+Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 20261203080251b71730442f000207eb
         for <stable@vger.kernel.org>;
-        Thu, 03 Dec 2026 09:02:50 +0100
+        Thu, 03 Dec 2026 09:02:51 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
  d=siemens.com; i=alexander.sverdlin@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=cwCRzbtn33tAjEePhsjQpOXN3WgqLMPirznxpHbgx7A=;
- b=L6nSJVv0fIjHUSLYbSwEgUCr7fDNGHLq2FkIoc0GYNPOiO6HgSifHxB86/gAzdGMYDteSL
- bnFwlvsx6DMRsSwg1B3oRcT/MOmcubc8QPZXTSllklUoAxDoV7OGJTGOE1xBA8cMPqFkGMHq
- GncagC2D1Qa3H9u8egjHeQtzLuFK0As34qoqkmynkEuPDZm6dqHFfdiI9i6gZX8so9bnNPRt
- 5n1fERZP2jUJWgp3IRHHM2tasRWS4JyWuQIXMBU5Bf+YFejO513XjSLWjqFEUgDUSalTlfsa
- rVJ6X9JLaoGFIxfOZH4tH4A6+km8G1JPcaV/WiWaKJ8yvSePKSRZJVZA==;
+ bh=rfemuDmRGfWPF5VgVBzXnLd/inKd7ft4Gln9sK0sffQ=;
+ b=EICiAwiOHOOERhsB1XPeYjY44Q05D1OEVIP3ukw3Eo5hUEGRBJAqLuoERSZ4yDzzBrZL5o
+ G7pCn0VWoOnwbdEOlHo7fAzirDqMAzTf+AFbyqUoC9Wl9HzAosKtV2v25iTD5TMufnC/68uC
+ LHWy40JtQ9GLJMsPWohk2PwRRcL1vlnupZaVgAdoNhaiNTqRTvG+oEIBZhVxzAgnnQfFB3//
+ 2xcX6xparht/VTCJclk/iiAPOmR5Ek0xDnqA3LhE3bmLszUI4579BhKdmp1IMOygog3qO2ty
+ Avj44ZgQKFFbm+Ih62398u8IhYXN5EJVYFicfRg08mkhn6VukyHGWBqA==;
 From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
 To: linux-i2c@vger.kernel.org
 Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
@@ -62,9 +62,9 @@ Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
 	linux-omap@vger.kernel.org,
 	Lukas Stockmann <lukas.stockmann@siemens.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 2/4] i2c: omap: Never move more bytes than the message has
-Date: Thu,  3 Dec 2026 09:02:38 +0100
-Message-ID: <20261203080245.572992-3-alexander.sverdlin@siemens.com>
+Subject: [PATCH 3/4] i2c: omap: Fail the message on too much work in one IRQ
+Date: Thu,  3 Dec 2026 09:02:39 +0100
+Message-ID: <20261203080245.572992-4-alexander.sverdlin@siemens.com>
 In-Reply-To: <20261203080245.572992-1-alexander.sverdlin@siemens.com>
 References: <20261203080245.572992-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: stable@vger.kernel.org
@@ -82,181 +82,44 @@ Feedback-ID: 519:519-456497:519-21489:flowmailer
 
 From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-omap_i2c_receive_data() and omap_i2c_transmit_data() trust the caller's
-byte count and don't look at buf_len, which is a size_t and wraps
-around. On RDR the remaining buf_len bytes are read regardless of how
-many the FIFO holds. After a disturbance on the bus this was observed
-on AM335x when a 128 byte read timed out:
+When omap_i2c_xfer_data() gives up after 100 iterations, it returns 0
+(or whatever error bits were collected so far). The IRQ thread then
+completes the message, usually without an error, so a partially
+transferred message is reported as successful, and the status bits
+that kept the loop busy are still pending and fire again.
 
-  CON=8402 RAW=0180 (AERR, BF) CNT=001c receiver=1 buf_len=0
+This has been the case since commit 66b929887874 ("i2c: omap: switch
+over to do {} while loop"). Despite "No functional changes otherwise"
+in its message, it replaced the plain break out of the loop with
+omap_i2c_complete_cmd(). Before, the ISR returned without completing
+the message, which then timed out and the controller was reset, as
+i2c-davinci with the same loop limit still does.
 
-The driver had consumed all 128 bytes while the controller still had 28
-to receive: 28 reads hit the empty FIFO (AERR), and any further RRDY
-would have written past the end of the buffer.
+Disable the controller interrupts and fail the message, which resets
+the controller and returns -EIO without waiting for the timeout.
 
-Both were done right once. The FIFO support read the RDR byte count
-from BUFSTAT.RXSTAT on all IPs, until commit 6d9939f65141 ("i2c: omap:
-split out [XR]DR and [XR]RDY") replaced it with buf_len, assuming that
-buf_len "will always contain the correct amount of data to be
-transferred". Commit ccfc86635667 ("i2c: omap: fix i207 errata
-handling") brought RXSTAT back for the i207 affected OMAP2430/OMAP3
-only. The buf_len checks in the data movers were dropped by commit
-dd74548ddece ("i2c: omap: resize fifos before each message") for the
-same reason. Restoring them was proposed in 2014 [1], but the RFC was
-never resent. The trace above shows that the assumption doesn't hold
-on AM335x either, which is not affected by i207.
-
-- On RDR, drain the number of bytes the FIFO reports in BUFSTAT.RXSTAT
-  on all IPs with a FIFO. This is what the register is meant for.
-- Stop at the end of the message in both directions. If the controller
-  asks for more, disable its interrupts, which would otherwise keep
-  firing, and fail the message with -EIO after resetting the controller.
-- Don't report success if a message completes with bytes outstanding:
-  in that case the read buffer was not completely filled.
-
-Link: https://lore.kernel.org/all/1417294803-14729-2-git-send-email-al.kochet@gmail.com/ [1]
-Fixes: 6d9939f65141 ("i2c: omap: split out [XR]DR and [XR]RDY")
-Fixes: dd74548ddece ("i2c: omap: resize fifos before each message")
+Fixes: 66b929887874 ("i2c: omap: switch over to do {} while loop")
 Cc: stable@vger.kernel.org
-Cc: Alexander Kochetkov <al.kochet@gmail.com>
 Reported-by: Lukas Stockmann <lukas.stockmann@siemens.com>
 Tested-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Co-developed-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Signed-off-by: Lukas Stockmann <lukas.stockmann@siemens.com>
 Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 ---
- drivers/i2c/busses/i2c-omap.c | 60 +++++++++++++++++++++++++++--------
- 1 file changed, 47 insertions(+), 13 deletions(-)
+ drivers/i2c/busses/i2c-omap.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-index 4488b777a0359..1c7ddc447ecdb 100644
+index 1c7ddc447ecdb..af8364df32582 100644
 --- a/drivers/i2c/busses/i2c-omap.c
 +++ b/drivers/i2c/busses/i2c-omap.c
-@@ -765,8 +765,14 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
- 		return -ETIMEDOUT;
- 	}
- 
--	if (likely(!omap->cmd_err))
--		return 0;
-+	if (likely(!omap->cmd_err)) {
-+		if (likely(!omap->buf_len))
-+			return 0;
-+
-+		dev_err(omap->dev, "Transfer ended %zu bytes short\n",
-+			omap->buf_len);
-+		omap->cmd_err |= OMAP_I2C_CMD_ERR_RESET;
-+	}
- 
- 	/* We have an error */
- 	if (omap->cmd_err & (OMAP_I2C_STAT_ROVR | OMAP_I2C_STAT_XUDF |
-@@ -1012,12 +1018,26 @@ static int errata_omap3_i462(struct omap_i2c_dev *omap)
- 	return 0;
- }
- 
--static void omap_i2c_receive_data(struct omap_i2c_dev *omap, u8 num_bytes,
--		bool is_rdr)
-+/* The controller wants to move more data than the message has */
-+static int omap_i2c_data_mismatch(struct omap_i2c_dev *omap)
-+{
-+	dev_err(omap->dev, "%s beyond the end of the message\n",
-+		omap->receiver ? "Receiving" : "Transmitting");
-+	omap_i2c_disable_irqs(omap);
-+	omap->cmd_err |= OMAP_I2C_CMD_ERR_RESET;
-+
-+	return -EIO;
-+}
-+
-+static int omap_i2c_receive_data(struct omap_i2c_dev *omap, u8 num_bytes,
-+				 bool is_rdr)
- {
- 	u16		w;
- 
- 	while (num_bytes--) {
-+		if (!omap->buf_len)
-+			return omap_i2c_data_mismatch(omap);
-+
- 		w = omap_i2c_read_reg(omap, OMAP_I2C_DATA_REG);
- 		*omap->buf++ = w;
- 		omap->buf_len--;
-@@ -1026,11 +1046,14 @@ static void omap_i2c_receive_data(struct omap_i2c_dev *omap, u8 num_bytes,
- 		 * Data reg in 2430, omap3 and
- 		 * omap4 is 8 bit wide
- 		 */
--		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
-+		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
-+		    omap->buf_len) {
- 			*omap->buf++ = w >> 8;
- 			omap->buf_len--;
- 		}
- 	}
-+
-+	return 0;
- }
- 
- static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
-@@ -1039,6 +1062,9 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
- 	u16		w;
- 
- 	while (num_bytes--) {
-+		if (!omap->buf_len)
-+			return omap_i2c_data_mismatch(omap);
-+
- 		w = *omap->buf++;
- 		omap->buf_len--;
- 
-@@ -1046,7 +1072,8 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
- 		 * Data reg in 2430, omap3 and
- 		 * omap4 is 8 bit wide
- 		 */
--		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
-+		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
-+		    omap->buf_len) {
- 			w |= *omap->buf++ << 8;
- 			omap->buf_len--;
- 		}
-@@ -1153,28 +1180,35 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
- 
- 		if (stat & OMAP_I2C_STAT_RDR) {
- 			u8 num_bytes = 1;
-+			int ret;
- 
--			if (omap->fifo_size)
--				num_bytes = omap->buf_len;
--
--			if (omap->errata & I2C_OMAP_ERRATA_I207) {
-+			if (omap->errata & I2C_OMAP_ERRATA_I207)
- 				i2c_omap_errata_i207(omap, stat);
-+
-+			/* Drain what is in the FIFO, not what we expect */
-+			if (omap->fifo_size)
- 				num_bytes = (omap_i2c_read_reg(omap,
- 					OMAP_I2C_BUFSTAT_REG) >> 8) & 0x3F;
--			}
- 
--			omap_i2c_receive_data(omap, num_bytes, true);
-+			ret = omap_i2c_receive_data(omap, num_bytes, true);
-+			if (ret < 0)
-+				break;
-+
- 			omap_i2c_ack_stat(omap, OMAP_I2C_STAT_RDR);
- 			continue;
+@@ -1143,6 +1143,8 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
+ 		dev_dbg(omap->dev, "IRQ (ISR = 0x%04x)\n", stat);
+ 		if (count++ == 100) {
+ 			dev_warn(omap->dev, "Too much work in one IRQ\n");
++			omap_i2c_disable_irqs(omap);
++			err |= OMAP_I2C_CMD_ERR_RESET;
+ 			break;
  		}
  
- 		if (stat & OMAP_I2C_STAT_RRDY) {
- 			u8 num_bytes = 1;
-+			int ret;
- 
- 			if (omap->threshold)
- 				num_bytes = omap->threshold;
- 
--			omap_i2c_receive_data(omap, num_bytes, false);
-+			ret = omap_i2c_receive_data(omap, num_bytes, false);
-+			if (ret < 0)
-+				break;
-+
- 			omap_i2c_ack_stat(omap, OMAP_I2C_STAT_RRDY);
- 			continue;
- 		}
 -- 
 2.56.1
 
