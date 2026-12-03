@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324609;
-	b=4Pqi/iBmO869eJnM2tOb0DGMK8t5/s3ZAr/SOBkn6yEvnt7R+UPW3F4Ak35DCHlEwNPv
-	 pVtH45d8+EzjBvwtk+paWaAMjrk5v86JSxbyk+Yt4SPXx15gstkpqyTcJe/rZVlYNVJo2
-	 DtOoA+Qdyj1PnyH99tiylG4sJGgn/o/1fdv1VF3m8dtyRJQ+NFQte4cNW9pIL/PVZtA9a
-	 cE1GD2mFELhOOmDVYeSAXOwGNXX/8dQWEBiiGiMF2NS0xmqOE2AvYiR1cdHq5k7n0V2wg
-	 DWsOMJeWF6lUjmmk6lYq/R2u68H6K9AnCn1FqG6YJQSRbwbFfHHD0r8NtHqLsucHmwQ==
+	t=1796324647;
+	b=b8b952aTy6o21lSAk0QH7DVlzLoErOpbcA/IFa4ZjLbTh8KQCcgEPeVqswQ+LmbjcuUz
+	 4ObCW9vLRRlAxr9rpv+bWkrgNG3amtRv4nZRU7zKWgDM3an42Sx6Hl5n77BtMLNrdKzU1
+	 teorWSYAW30Vy1mzeBt2bF/O2YLWsxIpAOZsho/pshjd7A4umQt8HU6LYJNGwRHFTtBJs
+	 evESTsAHGK8p6dhp1C7DvsX4pi2j72WyVELWc1ZZae6sLU1vkxxBt+2vXNor4xRhK8fmw
+	 H/QTviQRQ0qHXUpaSXmrGIDABu/Vx+4fCOodURNgWXqMds7w0YuGdEOwX1T4g7Fq/Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324609;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324647;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XG2ZrIDSy1Yfm+OSl0AqaoOWJspNcdMb4HVl/NHh6ew=;
-	b=1Qo9lQwTP4geJ3aHtWwqo0HmlfEzR+P5wTHq8d8OHZE0HziyQOiNeblR2kXyQco/b7p2
-	 pvJdJimMEXSlTrGOp1Wykw9IOnHvYPdq1ldJk/cABG/CDsf8n0Fh/z9dQscs+yppcTzYW
-	 o2SQblbcn3NKqiH5JaMcRA1RoaeRa4hzt+Xn/gShgxeJqiaEOq46F+JyCIrwLcIEN8Xxf
-	 QAfgLRQaryzaT7RFn3XLCwBDksZqfadoJQnybEXMIkQsz3+4SqXKjCbvW+Dx4znB2TzCb
-	 6J6b8JVt8MLGgaVkxKP22Z6WliT0yurIrS5jEKXLhPtAUFTG2v9qExe9WOZL87PM6XQ==
+	bh=OoLA2gDKziB63WCQYBJ/vUE13orKsNqs232VUQSJaEM=;
+	b=fmazb3/kPZTXtfiCfKqv9CjzwFT8fxG0cXqKjTPtbAjizh/68nAREV6dNQG9JPktDiH3
+	 H/pEl5A+wPz4uMdgR3pyhfYgdqQOsRNFKjYlXzTvOkdDRxRmgGYvvUrhxBNwA8iTTCXY8
+	 8j1HSYC6AxfUiUKN7xz5aM97RQGbuaa0P9u+j5XjNPAEWWDVKjXKp6sQ7wGEdRVTO34Ke
+	 XhRvXF2d06NSd2019dvBEl0sjZ+n+4aLlw0AMq40grHV61RAbpxXo/KEp7f9Tgqxuaqql
+	 6yTGsCv1FphICjLkoh2tCBFP4BdRsowPdR8pPhXJiJngC2fSPY61FG3xadwj0CyHBOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FK3HBM0w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTM3edpT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE90606A322
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:03:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5285606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:04:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FK3HBM0w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B04CD1F000CE;
-	Thu,  3 Dec 2026 19:03:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hTM3edpT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B51D1F000C2;
+	Thu,  3 Dec 2026 19:04:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324609;
-	bh=XG2ZrIDSy1Yfm+OSl0AqaoOWJspNcdMb4HVl/NHh6ew=;
+	s=k20260515; t=1796324647;
+	bh=OoLA2gDKziB63WCQYBJ/vUE13orKsNqs232VUQSJaEM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FK3HBM0wuS/yFdxCAp3wVjrKcwlAbi4qk5blOJGGOznIUDZ8kcGhYkO+SPJOdmVNQ
-	 bFm5gws4QxYeTVFVs1ajP/AtgfrmCSXoN0wfOcqAJNYE00mgo5HY/Gn8hFfY222tLs
-	 jpb5hIulieZS8fz4nrO3DBEfpbWiwbVT17TwpB4g7/3LB/JbVpoxJ9aDmoYJm/RTgs
-	 VKbfyrMhjmVZIaT1AvyCza/PhUyqqoBUKN+uVS2O5tvYrXhL1h6auXY3bw5ZFywkzI
-	 Gg2K+dMYpm4l9JNqVQMYHPI9w+RjBt6cMwzHGrsxrnArFOhZB1Z/1bOn0KDGZmWCRg
-	 a05570yl1Ai/w==
+	b=hTM3edpTdbRRcFO19EZI5nKV0z4wrBtBWRLR3xJpUhMhVapwWjWttitGwjyuZj0rT
+	 QNVy3XTlPxKxt/WoHlWtuwivg/vEXMiQ9xUwEEcYYREJbAi9u6SQN40LZ8gUxOeid+
+	 aRr32qmDJCFT7dAtaSKeZviNe1YcN+0AV/Lbly9e3wYD9TsHb/YBqXsCFh+AWskWuF
+	 hDnJCqXiRdMr4URySDrbItiAMRT5ywc4LhtjjjfpcsTJ2Ab4Nd25+Drgep+2isfPVB
+	 1KvPcfkMzNBGARH8DdleZ2YOafb6dMqWtgbfLoFx/CXdpI+Zio2RfCaBfF1eoVTige
+	 mstuNGCv2gB6A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Marc Herrero <marcht@proton.me>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	CKI Project <cki-project@redhat.com>,
+	James Morse <james.morse@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] ASoC: qcom: audioreach: use a 32-bit container for S24_LE PCM
-Date: Thu,  3 Dec 2026 14:03:27 -0500
-Message-ID: <20261203190252.572012-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 1/2] arm64: avoid executing padding bytes during kexec / hibernation
+Date: Thu,  3 Dec 2026 14:04:03 -0500
+Message-ID: <20261203190353.570026-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120223-railing-comic-6f19@gregkh>
-References: <2026120223-railing-comic-6f19@gregkh>
+In-Reply-To: <2026120258-brunt-heaviness-372e@gregkh>
+References: <2026120258-brunt-heaviness-372e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,73 +65,140 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Marc Herrero <marcht@proton.me>
+From: Mark Rutland <mark.rutland@arm.com>
 
-[ Upstream commit feb416ba626e95b12fc238587f8fee93cae66c9c ]
+[ Upstream commit dc4824faa265db1bc93449e8ec386a0245404fa6 ]
 
-SNDRV_PCM_FORMAT_S24_LE carries 24 valid bits in a 32-bit container, but
-audioreach_shmem_set_media_format() and audioreach_pcm_set_media_format()
-set bits_per_sample = bit_width = 24 in PARAM_ID_MEDIA_FORMAT and
-PARAM_ID_PCM_OUTPUT_FORMAT_CFG, which tells the DSP that the samples are
-packed 3-byte words.
+Currently we rely on the HIBERNATE_TEXT section starting with the entry
+point to swsusp_arch_suspend_exit, and the KEXEC_TEXT section starting
+with the entry point to arm64_relocate_new_kernel. In both cases we copy
+the entire section into a dynamically-allocated page, and then later
+branch to the start of this page.
 
-q6apm-dai advertises S24_LE, so with a topology that allows it on a
-playback front end the DSP walks the buffer with the wrong stride. On
-QCS6490 (Radxa Dragon Q6A) this crashes the ADSP audio_process:
+SYM_FUNC_START() will align the function entry points to
+CONFIG_FUNCTION_ALIGNMENT, and when the linker later processes the
+assembled code it will place padding bytes before the function entry
+point if the location counter was not already sufficiently aligned. The
+linker happens to use the value zero for these padding bytes.
 
-  PDM: service 'audio_process' crash: 'EX:audio_process:0x2:...'
-  q6apm-lpass-dais ...: Failed to start APM port 113
-  remoteproc remoteproc0: crash detected in adsp: type fatal error
+This padding may end up being applied whenever CONFIG_FUNCTION_ALIGNMENT
+is greater than 4, which can be the case with
+CONFIG_DEBUG_FORCE_FUNCTION_ALIGN_64B=y or
+CONFIG_DYNAMIC_FTRACE_WITH_CALL_OPS=y.
 
-Use the container size (32) for 24-bit data and keep bit_width = 24,
-alignment = PCM_LSB_ALIGNED and q_factor = 23. With this change S24_LE
-playback works on the headphone path (codec DMA RX -> LPASS RX macro ->
-WCD9385), tested with the back end at S16_LE, S24_LE and S32_LE and at
-48, 96 and 192 kHz.
+When such padding is applied, attempting to kexec or resume from
+hibernate will result ina crash: the kernel will branch to the padding
+bytes as the start of the dynamically-allocated page, and as those bytes
+are zero they will decode as UDF #0, which reliably triggers an
+UNDEFINED exception. For example:
 
-The DSP then reads each 32-bit word as Q23, so S24_LE samples must be
-sign-extended into the top byte, as alsa-lib's conversions do.
+| # ./kexec --reuse-cmdline -f Image
+| [   46.965800] kexec_core: Starting new kernel
+| [   47.143641] psci: CPU1 killed (polled 0 ms)
+| [   47.233653] psci: CPU2 killed (polled 0 ms)
+| [   47.323465] psci: CPU3 killed (polled 0 ms)
+| [   47.324776] Bye!
+| [   47.327072] Internal error: Oops - Undefined instruction: 0000000002000000 [#1] SMP
+| [   47.328510] Modules linked in:
+| [   47.329086] CPU: 0 PID: 259 Comm: kexec Not tainted 6.2.0-rc5+ #3
+| [   47.330223] Hardware name: QEMU KVM Virtual Machine, BIOS 0.0.0 02/06/2015
+| [   47.331497] pstate: 604003c5 (nZCv DAIF +PAN -UAO -TCO -DIT -SSBS BTYPE=--)
+| [   47.332782] pc : 0x43a95000
+| [   47.333338] lr : machine_kexec+0x190/0x1e0
+| [   47.334169] sp : ffff80000d293b70
+| [   47.334845] x29: ffff80000d293b70 x28: ffff000002cc0000 x27: 0000000000000000
+| [   47.336292] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
+| [   47.337744] x23: ffff80000a837858 x22: 0000000048ec9000 x21: 0000000000000010
+| [   47.339192] x20: 00000000adc83000 x19: ffff000000827000 x18: 0000000000000006
+| [   47.340638] x17: ffff800075a61000 x16: ffff800008000000 x15: ffff80000d293658
+| [   47.342085] x14: 0000000000000000 x13: ffff80000d2937f7 x12: ffff80000a7ff6e0
+| [   47.343530] x11: 00000000ffffdfff x10: ffff80000a8ef8e0 x9 : ffff80000813ef00
+| [   47.344976] x8 : 000000000002ffe8 x7 : c0000000ffffdfff x6 : 00000000000affa8
+| [   47.346431] x5 : 0000000000001fff x4 : 0000000000000001 x3 : ffff80000a0a3008
+| [   47.347877] x2 : ffff80000a8220f8 x1 : 0000000043a95000 x0 : ffff000000827000
+| [   47.349334] Call trace:
+| [   47.349834]  0x43a95000
+| [   47.350338]  kernel_kexec+0x88/0x100
+| [   47.351070]  __do_sys_reboot+0x108/0x268
+| [   47.351873]  __arm64_sys_reboot+0x2c/0x40
+| [   47.352689]  invoke_syscall+0x78/0x108
+| [   47.353458]  el0_svc_common.constprop.0+0x4c/0x100
+| [   47.354426]  do_el0_svc+0x34/0x50
+| [   47.355102]  el0_svc+0x34/0x108
+| [   47.355747]  el0t_64_sync_handler+0xf4/0x120
+| [   47.356617]  el0t_64_sync+0x194/0x198
+| [   47.357374] Code: bad PC value
+| [   47.357999] ---[ end trace 0000000000000000 ]---
+| [   47.358937] Kernel panic - not syncing: Oops - Undefined instruction: Fatal exception
+| [   47.360515] Kernel Offset: disabled
+| [   47.361230] CPU features: 0x002000,00050108,c8004203
+| [   47.362232] Memory Limit: none
 
-Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
-Cc: stable@vger.kernel.org
-Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Marc Herrero <marcht@proton.me>
-Link: https://patch.msgid.link/20261116-q6apm-fixes-v2-1-ea89fb43316a@proton.me
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Adapted the PCM hunk to the older context, keeping the existing single memcpy for channel mapping instead of the newer logical-mapping loop. ]
+Note: Unfortunately the code dump reports "bad PC value" as it attempts
+to dump some instructions prior to the UDF (i.e. before the start of the
+page), and terminates early upon a fault, obscuring the problem.
+
+This patch fixes this issue by aligning the section starter markes to
+CONFIG_FUNCTION_ALIGNMENT using the ALIGN_FUNCTION() helper, which
+ensures that the linker never needs to place padding bytes within the
+section. Assertions are added to verify each section begins with the
+function we expect, making our implicit requirement explicit.
+
+In future it might be nice to rework the kexec and hibernation code to
+decouple the section start from the entry point, but that involves much
+more significant changes that come with a higher risk of error, so I've
+tried to keep this fix as simple as possible for now.
+
+Fixes: 47a15aa54427 ("arm64: Extend support for CONFIG_FUNCTION_ALIGNMENT")
+Reported-by: CKI Project <cki-project@redhat.com>
+Link: https://lore.kernel.org/linux-arm-kernel/29992.123012504212600261@us-mta-139.us.mimecast.lan/
+Signed-off-by: Mark Rutland <mark.rutland@arm.com>
+Cc: James Morse <james.morse@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Reviewed-by: Ard Biesheuvel <ardb@kernel.org>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Stable-dep-of: b059e957d07b ("arm64: kexec: use a typed entry to fix kCFI oops")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/qcom/qdsp6/audioreach.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ arch/arm64/kernel/vmlinux.lds.S | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 2365424a9b42b..8c15856543ad0 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1143,7 +1143,12 @@ static int audioreach_pcm_set_media_format(struct q6apm_graph *graph,
- 	media_cfg->interleaved = module->interleave_type;
- 	media_cfg->num_channels = mcfg->num_channels;
- 	media_cfg->q_factor = mcfg->bit_width - 1;
--	media_cfg->bits_per_sample = mcfg->bit_width;
-+	/*
-+	 * bit_width is the number of valid bits in a sample, bits_per_sample
-+	 * the size of the container it is stored in. S24_LE keeps 24 valid
-+	 * bits in a 32-bit container, so it is 24/32, not packed 24/24.
-+	 */
-+	media_cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
- 	memcpy(media_cfg->channel_mapping, mcfg->channel_map, mcfg->num_channels);
+diff --git a/arch/arm64/kernel/vmlinux.lds.S b/arch/arm64/kernel/vmlinux.lds.S
+index a2fb4241f5fbe..1eadea9aa758a 100644
+--- a/arch/arm64/kernel/vmlinux.lds.S
++++ b/arch/arm64/kernel/vmlinux.lds.S
+@@ -93,6 +93,7 @@ jiffies = jiffies_64;
  
- 	rc = q6apm_send_cmd_sync(graph->apm, pkt, 0);
-@@ -1197,7 +1202,8 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
- 		cfg->sample_rate = mcfg->sample_rate;
- 		cfg->bit_width = mcfg->bit_width;
- 		cfg->alignment = PCM_LSB_ALIGNED;
--		cfg->bits_per_sample = mcfg->bit_width;
-+		/* S24_LE: 24 valid bits in a 32-bit container, see above */
-+		cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
- 		cfg->q_factor = mcfg->bit_width - 1;
- 		cfg->endianness = PCM_LITTLE_ENDIAN;
- 		cfg->num_channels = mcfg->num_channels;
+ #ifdef CONFIG_HIBERNATION
+ #define HIBERNATE_TEXT					\
++	ALIGN_FUNCTION();				\
+ 	__hibernate_exit_text_start = .;		\
+ 	*(.hibernate_exit.text)				\
+ 	__hibernate_exit_text_end = .;
+@@ -102,6 +103,7 @@ jiffies = jiffies_64;
+ 
+ #ifdef CONFIG_KEXEC_CORE
+ #define KEXEC_TEXT					\
++	ALIGN_FUNCTION();				\
+ 	__relocate_new_kernel_start = .;		\
+ 	*(.kexec_relocate.text)				\
+ 	__relocate_new_kernel_end = .;
+@@ -343,6 +345,8 @@ ASSERT(__idmap_text_end - (__idmap_text_start & ~(SZ_4K - 1)) <= SZ_4K,
+ #ifdef CONFIG_HIBERNATION
+ ASSERT(__hibernate_exit_text_end - __hibernate_exit_text_start <= SZ_4K,
+        "Hibernate exit text is bigger than 4 KiB")
++ASSERT(__hibernate_exit_text_start == swsusp_arch_suspend_exit,
++       "Hibernate exit text does not start with swsusp_arch_suspend_exit")
+ #endif
+ #ifdef CONFIG_UNMAP_KERNEL_AT_EL0
+ ASSERT((__entry_tramp_text_end - __entry_tramp_text_start) <= 3*PAGE_SIZE,
+@@ -369,4 +373,6 @@ ASSERT(swapper_pg_dir - tramp_pg_dir == TRAMP_SWAPPER_OFFSET,
+ ASSERT(__relocate_new_kernel_end - __relocate_new_kernel_start <= SZ_4K,
+        "kexec relocation code is bigger than 4 KiB")
+ ASSERT(KEXEC_CONTROL_PAGE_SIZE >= SZ_4K, "KEXEC_CONTROL_PAGE_SIZE is broken")
++ASSERT(__relocate_new_kernel_start == arm64_relocate_new_kernel,
++       "kexec control page does not start with arm64_relocate_new_kernel")
+ #endif
 -- 
 2.53.0
 
