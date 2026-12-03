@@ -1,81 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299938;
-	b=2VLHJCkQhlqATAC5vm6xSm/Yq84/fgoOMZRymVt0ucRyvycwJ0wJW3gqkXfNSYjzyS0s
-	 B+lkU3SQBA47HtmWK9rK8t2q6z/ga9engjSzHtRy2d0PM513qnUStmB7GehkrIkdyqKZH
-	 qTrklowZdxuKIqe7gc+zBh+og2F5V1zesip7KCBQiGKoBKZM1lcPGAIwFBpaJ3YdrujNh
-	 rohH1L1TD+92NeCRl4yhqa97SdzAu/qiXSKdZP0dvQM2oEonsPI01EWFGM77XHkUY6H65
-	 0da7367ItXja36BDcZnHtpt84Gx1SfMTOG9EWwc9dM6gVa5AK79wLrC0nTa+BybW9WQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299938;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Yz64wNd9211T22zSgzRqMxZtZyML1NnfAcQc1d8J6w8=;
-	b=D7LQfYVgKDjMGdWXULCTBfe2+u3GgIAX5/qxBZALe3vwn6YyQ+hhnC1zFyANdJ9BgtDb
-	 5vk/Lgxsvlx59yJR78PIBHxCuENlrdwqkj+TjyNKAlP+VhinyM8Q5LsRXVzD8uxuNYYKr
-	 OLYKZJpT/UNwNh0X+7iZCuJFWjOyU9fqKsFWWZZgnDFzQtX0mJjFNhFzPuWdf7fjfRDpm
-	 LH+7/1zf1tGnrVcw01W7JOYpPHG3L/3NM4AhQcBhEwsC5CwWZZQkMNRZXpKV9m/12doOp
-	 bpc76GNfDBLSejP6gFcNtBzxicUEd+YiVk9FZRQNf4vOuVshj9MLevHLgsLf6+4ZO1Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QSPPlaAi;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796300060;
+	b=Bbw4rn6kaINtdyKxhWNiR1tPxZyrZvIdwBY3hRVw+xS1zXuvwaigUTZblobRD8vFTWKy
+	 vSM9f/Nzv3DGuMEnu3gTr6S6uNkaPZk8ZrAKFGxduBtu3P8lUbzx6QPXCR1+WsnSg+c9l
+	 vWzxWlf4QG7jhC3vl8GboNQDSwHL7okxmCmDPZOP01GZsDkLESZtppxPFIMMt6Y1Y/P7N
+	 vPR+Q5+arqCFNi1p5AZHl6Ra4p89npom8BZCWG5K7Ntx9wpUifF1+uzpqGBdtznxNjnAt
+	 bV1xmwQy6MqScqGr+SjTXEVFBj8UpmkJciNxmtPicxIhMWzbDSzR93VYzLsbna1623g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300060;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=rn7WkztKgzoZ5WoEX+LXMieU6vwv+tg5ABw6UQRivkA=;
+	b=SeO724N3hT4IdsL6Mlf3+P8JbVjS5UsnRXO2Po4+pFREXp+Y9v+f7+EY/Hc5SZj/bbSM
+	 Y/H0w3pJwalW1aUkU7tH0R+wyUvSg1xP337r1/77ltLENuKKTh6ngYzUMEBnfxe/eQCUo
+	 QD8hZVE8njphQ+hJVNI5saKCmJq4j8ZXWYQNJBDFKRHzzDlYPQ1PAEQME1lNie+EYI3ei
+	 M3vvx3sSplC/OtL2mlLCP2wwbRyi26MoDPZClMqW7m/nV6RtYG8iagIgWL+8gJ6WxaUKT
+	 89OiRzhKy3KtBECII6mB+OlkiDLoAU+U+tgrBIiHijH+iTWIAEeYSsSaBiO6QNvI/FQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtLxunqs;
+	arc=fail smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3258606A6BA;
-	Thu,  3 Dec 2026 12:12:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3258606A6BA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DAC1606BCE9;
+	Thu,  3 Dec 2026 12:14:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QSPPlaAi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796299938; x=1827835938;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Yz64wNd9211T22zSgzRqMxZtZyML1NnfAcQc1d8J6w8=;
-  b=QSPPlaAiMLyrfSdEyiRSlj63hfmicYAFrj8A0rwHBAkDwq5MALqcDS7w
-   +4wBKEFTWjo8LjhG4ppxNZC0+KfJT/lQCHyWHOoDN3lug7ZTlYizQAW/v
-   VcDvgF483obF9hvHW590ANFaV0GZMJ9E8eKu2np6ieaZIngB+G9yp0wjn
-   kTpQO6iVl8rvF1Y4pWDiTjezaszSB2hesK5rXE3yrGShKPpxH3GipOWtE
-   QyXfumsnP0Dv4I4xGuuiImv0J0uc1irQnNC2+pIO73xLwSjD4pp4qTqqq
-   AeY6T32Fv8zFjJ3R+atrghh452Rpj7mt4yxhxPJShIU+/bam/qShhyQJQ
-   Q==;
-X-CSE-ConnectionGUID: d0BboAv9Q8SfAWXMu0zuvA==
-X-CSE-MsgGUID: votc8uVxT06X//rrgAksPQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5107306"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5107306"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:12:02 -0800
-X-CSE-ConnectionGUID: XOxfBP6nTsGfzdesPwHR4w==
-X-CSE-MsgGUID: 8gHB8TI6TSGVkNR5MHMuGQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14189812"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 04:11:59 -0800
-Date: Thu, 3 Dec 2026 14:11:56 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Stephen Boyd <swboyd@chromium.org>, patches@opensource.cirrus.com,
-	linux-gpio@vger.kernel.org, chrome-platform@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 6/6] gpio: cros-ec: Fix firmware node reference count
- underflow
-Message-ID: <axFcjECOAf9rg5Fu@ashevche-desk.local>
-References: <20261202-gpio-arizona-fwnode-fix-v1-0-3899179bf9d1@gmail.com>
- <20261202-gpio-arizona-fwnode-fix-v1-6-3899179bf9d1@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BtLxunqs
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796300059;
+	b=b9J2wirekHsB1BV+Vqyijv/IlZMSQZslKeOQpg4xIlTp13/RJRTj62RaVb2gAztzyINQ
+	 fZt85Zicfipbx3CfUBq4hy5+vMQEZq2+f3o0F+uk78wS0dbGYCORarKqaOKfDBljKMOYg
+	 G6cJaDFN99JFBhmvXFWfxMnMKaUf3++UKQyxLWVs0fDUWToT7dJ/eZRQBAUag8LtJnUlR
+	 vxJVIYW0T1xOHrFXWsYwt2q/eB3/3g8rtCLRZ0dWnWkaAYqmd05ca4YklKCtmx+fpS+on
+	 n+/JmU2pWtOWVcrX6evuPly7KqaDFYHxVctPnCFVprUiC6J9yYkepTrh50lBdZiTvNg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796300059;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=rn7WkztKgzoZ5WoEX+LXMieU6vwv+tg5ABw6UQRivkA=;
+	b=XnV7Zq5MiaR5XJmjzPM1i6PDjdSvU3Q6xigOIzlGzw2W6U+h0n0Fjxp9i9pHOm8wSVJI
+	 9Wtwg1MCQOaHYDYJcb/GKg0AcruYVzDAPK53aJQMS3MU/F9lqp3+35PMaPRP4RA78wU4q
+	 +bI8qnaui1mnHBJljGgMFite0+Porf1dH7dZlIiQHner+VIbUdqN4199Jo/evyXKQjPpe
+	 k585KZ1q2S6+vu9Cjy9lyw+p9+gJ9DtGrirW4uxr4o6WYCOToKy4o7w2vmaU+NSrN/+/z
+	 ig3NuNcRBQxNWr5g1UQXJ35gfxnsRCrgR7FpzOvOWYFzGTlRwhVTXTYc/BrxkfTMD9A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AA85F1F00A1E;
+	Thu,  3 Dec 2026 12:14:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796300059;
+	bh=rn7WkztKgzoZ5WoEX+LXMieU6vwv+tg5ABw6UQRivkA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BtLxunqs+e2iTdmPoGqQUIbCOXzX5XDKSSBX9rDkfjcnj26lctbTLkEZj6NPzuco8
+	 KG5ImNuDZlKZVybOy/jafLCOciytM2VwdnMxrYhx7TG61e7NwOAXuMSlbP4u0RG9vT
+	 ZQdSe54hWzn+lmqGbHws/BpLeWfoiCyPq+H2H6jmG9I6yDI4IYxqB3G04ST8zd0rrp
+	 eiA0s6LZsmUcHgrwmrevcCYQFgt2DWzMimS/LvosWYIv6hXsxzKag7ov+nk4UR7dF2
+	 4yu58+oRGfpkEw3IL+rmXxrDXPL5R5F3+oyn4w8w1U7De1V/vVTDlQYDSYiq+fuaF7
+	 6/53G3dal5Njw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3AF834F968;
+	Thu,  3 Dec 2026 12:14:18 +0000 (UTC)
+From: Manuel Janocha via B4 Relay <devnull+manuel.janocha.amperfied.com@kernel.org>
+Subject: [PATCH net v4 0/4] net: ethernet: ti: cpsw_ale: fix lost ALE
+ entries
+Date: Thu, 03 Dec 2026 12:14:14 +0000
+Message-Id: <20261203-cpsw-ale-lock-v4-0-4ecfbc4bb042@amperfied.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,50 +84,158 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-gpio-arizona-fwnode-fix-v1-6-3899179bf9d1@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABZdEWsC/23Nyw6CMBAF0F8hXVvTlkfFlf9hXEzbQaq80iJqC
+ P9uQRMNcTPJTO6cOxKPzqIn+2gkDgfrbduEJdlERJfQnJFaE3YimMg4FxnVnb9TqJBWrb5SrVl
+ qUoUggZHw0zks7GPxjqTBnpzeR39TF9T9LM2x0vq+dc+ldeBL+FMgVwUDp5yCFFIKk0MKeIC6Q
+ 1dYNFvd1os/iB8hZmtB0HCSkOZGcLlT6p8Qf4Uw1kIcBJUwo+OMm0zla2GaphcT/YiGSQEAAA=
+ =
+X-Change-ID: 20261126-cpsw-ale-lock-cc05d5bea7a0
+To: Siddharth Vadapalli <s-vadapalli@ti.com>, 
+ Roger Quadros <rogerq@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>
+Cc: linux-omap@vger.kernel.org, netdev@vger.kernel.org, 
+ Kuniyuki Iwashima <kuniyu@google.com>, 
+ Manuel Janocha <manuel.janocha@amperfied.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796300057; l=6204;
+ i=manuel.janocha@amperfied.com; s=20261127; h=from:subject:message-id;
+ bh=4Dc26cmjHh4Zvg1Fty3BjPTsNsBD2N88hya1JrwED9Q=;
+ b=XO1EFQwxNXPEpk/nN2eHbvHua9FmFQMsfG8EWeXvImfhcppWgZzNAltwbCt+v7qGUOO4pTTFd
+ ZwbljwnP+DgAoHc7t1C1vuzGTbedTPhACqyeCimkgkQFR/i3K1iNhmP
+X-Developer-Key: i=manuel.janocha@amperfied.com; a=ed25519;
+ pk=DEqXiAa78UfHuuvMWJsylc0F41gl8N+i7WtqrDb4xCQ=
+X-Endpoint-Received: by B4 Relay for manuel.janocha@amperfied.com/20261127
+ with auth_id=1666
+X-Original-From: Manuel Janocha <manuel.janocha@amperfied.com>
+Reply-To: manuel.janocha@amperfied.com
 
-On Wed, Dec 02, 2026 at 10:45:51PM -0800, Dmitry Torokhov wrote:
-> cros_ec_gpio_probe() attaches the underlying EC protocol device's
-> firmware node to the child platform device using device_set_node()
-> without taking a reference. On teardown, platform_device_release() drops
-> a firmware node reference and removes any attached software node,
-> underflowing the protocol device's reference count and prematurely
-> tearing down an attached software node.
-> 
-> Take a reference with fwnode_handle_get() when attaching the protocol
-> device's firmware node if the platform device does not already have one,
-> and register cros_ec_gpio_put_fwnode() via devm_add_action_or_reset()
-> before devm_gpiochip_add_data() to clear the platform device's node and
-> drop the reference. Because devres runs in LIFO order, the GPIO chip and
-> acpi_gpiochip_remove() on the parent device finish before the node is
-> cleared, and device_del() unbinds the driver before
-> device_platform_notify_remove() and platform_device_release().
-> 
-> This preserves ACPI companion attachment for acpi_gpiochip_add(), which
-> inspects the parent device while cros-ec-dev does not propagate it,
-> while gpio_chip.fwnode is also assigned explicitly.
+On AM62x/AM625 with both CPSW3G ports in dual EMAC mode and VLAN
+interfaces on top, reception of untagged frames on a port can stop. The
+port VLAN entry at ALE index 0 had been overwritten by an IPv6
+multicast entry (33:33:...). Only link down/up recovers the port.
 
-...
+Two independent causes were found:
 
-> +		ret = devm_add_action_or_reset(dev, cros_ec_gpio_put_fwnode,
-> +					       dev);
+1. The ALE table is accessed through an index register and three data
+   registers. The read-modify-write sequences in cpsw_ale.c run
+   concurrently from different contexts, for example ndo_set_rx_mode()
+   of one port against VLAN add/kill on the other, without any lock.
+   Entries get lost or mixed. Patch 2 adds a lock to struct cpsw_ale
+   and patch 3 extends it to the control register updates. Patch 1 is
+   a prerequisite of patch 2: netcp calls into the ALE with interrupts
+   disabled, which does not work with the lock taken by
+   spin_lock_bh().
 
-Don't hesitate in such a case to use longer line.
+2. Even with the lock held, a table read occasionally returns the
+   content of another index or all zeros. Reading the data words again
+   without rewriting the index stays wrong, rewriting the index and
+   reading again returns the right entry. Either of two consecutive
+   reads can be the bad one. If the VLAN entry reads as free, its
+   index is handed out as a free slot and overwritten. Patch 4 reads
+   every entry twice, rewriting the index each time, and retries until
+   both reads match. It is enabled for the am64-cpswxg ALE, on which
+   the problem was seen; am65-cpsw-nuss also uses that ALE for the J7
+   CPSWxG instances.
 
-		ret = devm_add_action_or_reset(dev, cros_ec_gpio_put_fwnode, dev);
+The AM62x TRM (SPRUIV7) says that after a write to ALE_TBLCTL any ALE
+register access is stalled until the table operation completes, so the
+access sequence in the driver is as documented. TI lists a matching
+unresolved issue for the J7 CPSW in its public tracker as EXT_EP-12856
+(workaround: trigger the read twice); AM62x is not listed there.
 
-is only 2 characters longer than 80. It's allowed in order to improve
-readability.
+Measured on a PHYTEC phyCORE-AM62x (CPSW3G, two ports in dual EMAC
+mode, VLAN sub-interfaces). Stress: multicast joins and leaves on
+both ports plus VLAN add/remove, 120 seconds per run.
 
-> +		if (ret)
-> +			return ret;
+ - net v7.4-rc3, table lock only: 2 of 19 runs failed
+ - net v7.4-rc3, table lock and read verification: 60 runs passed,
+   lockdep enabled, no warnings
+ - TI/PHYTEC 6.18 vendor kernel, table lock only: 1 of 29 runs failed
+ - same kernel, read verification only (no lock): failed in the first
+   run, with torn entries
+ - same kernel, lock and read verification: 400 runs passed;
+   mismatching reads were caught and corrected by the retry (seen at
+   index 0 and index 64)
+ - a 6.6 based kernel without the patches also fails (run 8); it does
+   not have the commit named in patch 2, which points to cause 2
+ - net v7.4-rc3, v3 of this series (all four patches): 60 runs
+   passed, lockdep enabled, no warnings, the read verification never
+   gave up
 
--- 
-With Best Regards,
-Andy Shevchenko
+All results except the last one are from v1 and v2 of the patches
+(table lock taken with spin_lock_bh() in v1 and spin_lock_irqsave() in
+v2, read verification for all ALE variants).
+
+Test coverage: the table lock and the read verification together were
+run-tested on net v7.4-rc3 and on the 6.18 vendor kernel, which has the
+same cpsw_ale.c table access code. The legacy cpsw, cpsw_new and netcp
+users of the ALE, the netcp change in patch 1, the control register
+lock in patch 3 and the suspend error path added to patch 4 in v4 are
+compile-tested only.
+
+Signed-off-by: Manuel Janocha <manuel.janocha@amperfied.com>
+---
+Changes in v4:
+- Patch 1: changelog names the patch that depends on it and why; it
+  carries the Fixes tag of patch 2 so both are backported together
+- Patch 2: lock comment says that only the writers of
+  p0_untag_vid_mask are serialized and the RX path reads it without
+  the lock
+- Patch 4: cpsw_ale_dump() returns -EIO if an entry could not be
+  verified; am65_cpsw_nuss_suspend() then fails instead of saving the
+  entry for cpsw_ale_restore()
+- Patch 4: changelog says that am65-cpsw-nuss uses the am64-cpswxg ALE
+  for the J7 CPSWxG instances too
+- Link to v3: https://patch.msgid.link/20261202-cpsw-ale-lock-v3-0-b40dc361d6b9@amperfied.com
+
+Changes in v3:
+- New patch 1: netcp VLAN callbacks use spin_lock_bh() instead of
+  spin_lock_irqsave()
+- Patch 2: take the ALE lock with spin_lock_bh() instead of
+  spin_lock_irqsave(), so hard interrupts stay enabled during the table
+  scans; lock comment names what the lock protects
+- New patch 3: the locking of cpsw_ale_control_set() is split out of
+  the table lock patch, with its own Fixes tag
+- Patch 4: verify reads only for am64-cpswxg through a feature flag,
+  Fixes tag changed accordingly
+- Patch 4: return -EIO if a read cannot be verified; the callers leave
+  the entry alone
+- Link to v2: https://patch.msgid.link/20261130-cpsw-ale-lock-v2-0-c7a59d2178bb@amperfied.com
+
+Changes in v2:
+- Patch 1: use spin_lock_irqsave() instead of spin_lock_bh(): netcp
+  calls cpsw_ale_add_vlan()/cpsw_ale_del_vlan() with interrupts
+  disabled
+- Patch 1: also lock the read-modify-write in cpsw_ale_control_set()
+- Patch 1: correct the changelog: affected drivers (cpsw/cpsw_new are
+  already serialized by their rx_mode work item), accessors are the
+  _relaxed variants; test results updated
+- New patch 2: verify ALE table reads (hardware read glitch seen with
+  the lock in place)
+- Link to v1: https://patch.msgid.link/20261127-cpsw-ale-lock-v1-1-a72772d9a5ae@amperfied.com
+
+---
+Manuel Janocha (4):
+      net: netcp: do not disable interrupts in the VLAN callbacks
+      net: ethernet: ti: cpsw_ale: serialize ALE table accesses
+      net: ethernet: ti: cpsw_ale: serialize control register updates
+      net: ethernet: ti: cpsw_ale: verify ALE table reads
+
+ drivers/net/ethernet/ti/am65-cpsw-nuss.c |   5 +-
+ drivers/net/ethernet/ti/cpsw_ale.c       | 199 +++++++++++++++++++++++++------
+ drivers/net/ethernet/ti/cpsw_ale.h       |   8 +-
+ drivers/net/ethernet/ti/netcp_core.c     |  10 +-
+ 4 files changed, 176 insertions(+), 46 deletions(-)
+---
+base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
+change-id: 20261126-cpsw-ale-lock-cc05d5bea7a0
+
+Best regards,
+--  
+Manuel Janocha <manuel.janocha@amperfied.com>
 
 
