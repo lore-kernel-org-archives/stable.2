@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290928;
-	b=VYA8KcHhXGQp4HJ0VU1ejU5zQL9pdUPaKGzwkWU0KLQmagC93Q7L01SqdogYaDyxx/lz
-	 nNsyThnIbhSBAH8jMUDZyKTZB/0I4mdDJgGFgnTfUJLA3sDZ6BRjpeYVtz8kuXT6s+ccE
-	 2XoupuXD7EzFkgSIiUNbW55QRve4URXCNg+fuyDpxGl4MrB1HqQku/Q/hEdbClQNev0CD
-	 /nv/sk5mnKXc5I6rGYE1OsMoAeXFHL+C0ivRCAphfBLpGA2e43z1gyiStpgy3akbIRcGQ
-	 yQmEkK8CIPZDwIJ58xDYs3FgTaAyDAVxvAM8kN1oyGLQyxAE7Kd5ORPr1ut49sNtg4A==
+	t=1796290931;
+	b=y54lVY+YjP+B/qV24DtNLvXTvwvSF9HCd2OSkaDnFcrWblQib5PU96PUd7zYNVpVxmb5
+	 EQzGFucDEMUGu66TjXkIRXTlhviwvZunBL76RxrteSgcq9esNNLMZIKZNWYWda6ync7uu
+	 WDSKSpw/wlfLqoZE7sMK1DWxkyFc9T/0y0x6YXPe9IBppv//qf66i9UPkLYzvTuNFWbls
+	 6qMcmbFrSX/tbRFxKAQ5XV/gQmvcuj1j52Br1O/s1k0aODG7zvurLPryHROzDqiSr9f0l
+	 10InQDweopOGvTCGV9Nm4oGPn38IxYi9a/86Ttx92rmZ6cDuBZp4HtSfJmgCHvPZQbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290931;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7a2X4Z5XnHNtWHgE98aR/DBXPQZCu2Jaq0TjBMYeEtw=;
-	b=bNuKxVOUesR8AIjYmmDR88BWYwRp6F4BYdet96MhlEWzZoiB+2TKB9VmYFuGHx+lRTsa
-	 KPbQ5wurdwmv4/WS+Aj/icwbWKpTTY55TfQKVV+KkxS9zDuO5PoqBhbruedJLI+0RlVL9
-	 6v0paK56lWDbYpyXnpR88t5SW1azPxvYxWgCj+ofo7i0zicwoDRxvYzzz2lyD9qYkz3X1
-	 8RCK5gC3h0Fe8CFVArqZo6CWylBiz1SmXzN4/dHRlIeTIwgxSbWUrpCLDE+KZMiNsFcWo
-	 fCkS9gQQAa42KuGWZtSJ1PavDwtt3QjtVio3+zQTjA/2sfgdHsDu/BM2fqq4TPI0jig==
+	bh=zHuZAztZKHBefiX1oJtuRGPZxlwd1WZ1x4Y0UCqTfE4=;
+	b=nsN2W3Ulg33oSV4MJaCqrTxIVnaeP5jEGzEkm+LfmowBZQefXBg9d3hg+ZOIejZCEJ/S
+	 ezf/WXYp6ejfOrC7B5rBOPsZ2/sad/BQmnM77Oq07JLSqIOH/I2mgJTCbnrfz5h1jsK0C
+	 9v4EX9nMmlFC8q/fYWBO+l5ppN4dxz1BWfdXNqfD1hzWBBL/6axCozYDLtaq1FVetpJzf
+	 U+hivJNCPCsJ3tzNdEko5O1qZdSpRQKXPALV3PmvhqBzu5UzYGmnTNRAeho0zE2oeFU4+
+	 iUY11MRF5zbob/Glqj9d7OF/DJZwWlOJBh/Tnr0vSlbOXupurKLeV+fsaGFuT/sv9IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jvFNNRth;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=as1pxFNb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A5B4606A32C
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 09:42:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34246606A322
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 09:42:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jvFNNRth
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55F5B1F00893;
-	Thu,  3 Dec 2026 09:42:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=as1pxFNb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73BD91F00893;
+	Thu,  3 Dec 2026 09:42:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796290927;
-	bh=7a2X4Z5XnHNtWHgE98aR/DBXPQZCu2Jaq0TjBMYeEtw=;
+	s=korg; t=1796290931;
+	bh=zHuZAztZKHBefiX1oJtuRGPZxlwd1WZ1x4Y0UCqTfE4=;
 	h=Subject:To:Cc:From:Date;
-	b=jvFNNRthDcRlFzNvwmQRzSgrmXcNs08kXNg02AVh5RWOq0LDme/YwVQa0vspvrXLD
-	 v4N3I9dOiApzgMOTl2WHQETpswVkIuSwmfyllpDWkYefosAL4SnEuyo3lRD1/P319N
-	 LSTk/ekZ7jzeWNy/hh7lW+yHjgugHWsJFova+QaQ=
-Subject: FAILED: patch "[PATCH] KEYS: trusted: TEE: Synchronize session lifetime" failed to apply to 6.6-stable tree
+	b=as1pxFNb7Tsp0/CIz+6EKbIMxpDJIMTD70rJj6r6AdEBGPWjxw5N2oVsnErB7kC85
+	 UB7+IUNrpD6DAW2Nxl0Yb8xfklNXAo/HEIt3u3YyNMdOiXIwjZluikm4mm0NwuzzzG
+	 cklz+U61cHg6kS70peQAn5fQgtAdF4Lch9yDaCpc=
+Subject: FAILED: patch "[PATCH] KEYS: trusted: TEE: Synchronize session lifetime" failed to apply to 6.1-stable tree
 To: jarkko@kernel.org,sumit.garg@oss.qualcomm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Thu, 03 Dec 2026 10:37:50 +0100
-Message-ID: <2026120350-catnip-lumpish-9043@gregkh>
+Message-ID: <2026120350-willpower-outlast-f81c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x b8d381d5ed7980db0bcdccdb61bb65f10f08f907
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120350-catnip-lumpish-9043@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026120350-willpower-outlast-f81c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
