@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326634;
-	b=JX2Q+py/fKy7pVdIOPgTZz2MJav3dQx2OKrquI7WiYI/gQGiQ2GyJMTITRVLON9JlKBg
-	 TVJWcV2wpBHD/5osVMU6wdx8cvLbKXK5EIOtQG84rh4sTXu6q8L9E+USSRwJjxC/v6j1c
-	 KYtFoCaNAP0HrdDp+A4OH/KagmIWjbb33RUjqVzZzxciwahoKzGe2qEHAMfXW7CGNwEMe
-	 nkElM0ISRkfTmy6D+vxbeLE3SCCJWbf2U6YPkSe82FQdOUiT1dWxNscBsIyyxBDPAL8cp
-	 zXfBpDkXFSmkpDHXk89KMAt/SiMpR0Ah4ZwgcgQCVnIYuwHS0bztXNjorsbW59z76Mg==
+	t=1796326701;
+	b=dDguE9RgQDQ+SH8L/kF0Uit/c9SM+Wlg+U08RHK00+xp9x5L1r+xs2r4T1seYWpf1XuN
+	 IYfzWEXZSaJHFfukldTnEjrCKnVRd0c8gDMiIv7sB0o5OGX11kw1NCJbw37HBh7/i7Azr
+	 JDdJKdYDQq9o7xs0FHrMXtCcXZN8MyfnmrqVFXEm05css115GcYQIFbAdkYCGnbAZf9MN
+	 1RuwoXiHNrGaww0mf1MgnscgUOvec4vrDMkfx6WriAcKZs9U/IQ4bEZvo2Ygpi/AyLZe/
+	 mfPvFvtJ1q4qG2tAP6wJDLCmHWlD/y4dosOkv4QRRmnLDWrkKi14wlhjZgP0YNflKGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326701;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VI592aggMbhkz9G+t+1Q00pwD0sU+a5P8JGtbonhBdY=;
-	b=vmjqDzZupIT7ZmqEZfwOg5ctmpsmJulYUmJ1EF6RiyM1+5PD3LCHmqiMT6ZBDnNTt0yC
-	 miOjCWqlSqfvOqlfEYlA6SX0J058O7Ut/OOkXPh2EEVcU1QSLrG2wsaCyjImKbQ1J7iiO
-	 ew8eBWPD2UiFuKDJq97IK5ql89jsJ6jtWeedyf1BCi1opkdBYtkWrLh6r1GzkJ0u6DV2f
-	 tqmhTCznPoqJpL8Ehnpq+4UABZ3DC35PLCoN5jYxly/UokymgcX6eLxlPR6FrBfZxpF5V
-	 B2YzgNGBUqZK+7es2MT4WkqF9UTmiXndMOp0vjXG9WT3rlsZX0Nc522qWkJAVJlykDQ==
+	bh=blrB5/2vcEeiHTBI6PHYdAx0vlNI2yWMb9ZSytorhZc=;
+	b=UDdQTHO+A7bmNvyFq+RGSjerXOnknLjzny4CUJrB4uZObw/vItpQVwhuw8mllq/JMt12
+	 LOxhb3Ephq9OqjD1qnUGHmhU2cIB+CN5VTsEvxv+8syDAC/logECzB0wXsAuR1+80gQw0
+	 cZKQbrF2Y9opEQywLqQleRG5Uv8ygNGxOUN+doUnJ4sMMYy1aWYuBcOgpUrlCNacfym6x
+	 1zd6oLl6NbAnAtCjebMiWGmS7+rzPAJ19u+zQGF0TSdR8xjzoMzZUJ2LZgXIN5HCsqCew
+	 /R//jHeFUqFoXZfK48eTcY6DPUXoJubxgADcc7T36mxDd9R3EyHLLW7Nbi/Z3NXDPRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWdJ0Dgj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCjMJ5NW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B17E560A3808
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:37:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3F0460A3808
+	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 19:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fWdJ0Dgj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26DA1F000C2;
-	Thu,  3 Dec 2026 19:37:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hCjMJ5NW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C74CF1F000C2;
+	Thu,  3 Dec 2026 19:38:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796326634;
-	bh=VI592aggMbhkz9G+t+1Q00pwD0sU+a5P8JGtbonhBdY=;
+	s=k20260515; t=1796326701;
+	bh=blrB5/2vcEeiHTBI6PHYdAx0vlNI2yWMb9ZSytorhZc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fWdJ0DgjSsA5jYxjyFBnwX8Il1CCU78/vjrJgtrm89twD845isVwXAmZDABXbwcZr
-	 ut27rYh8fWhk2010kLuCvePdI4LlpnUsnVoMDN0lZOlTtPefcO+dpEZcc1A1PdERjw
-	 7+yYbPhh8uEIgUrU26kp/3hTrw+gUNprPqXWsCCeMSoAfCR7O2M19NFpNsbdJ2ekip
-	 DIt+2Rrne08jwpjegeFCBHfYCo0P7PuYj9GBRw0/YIQMrqsIzFwGbK/KEN/rO+zbmY
-	 PYLiAos8c9jAZxSHSh/kr+dcx4s5AlsdxCcFGDT2+WC41Rz0grsb/OMFraJRx9tbMs
-	 aJtRVdiqM4jww==
+	b=hCjMJ5NW4SLYxjsJqixhKfu4u99mrrbygZsIFDXG9KgQuajDInwLQ/Vq3fgaYYxdW
+	 kK+A8u2zyKmA11dZ+LXUyAGiduZMNmroLhB4WeG2obIWh4eKvZjRuQ3GPvPHLPzQYw
+	 BiAMcacIA5o1u15zZLTIx8PyitZGXq36XJSAoAB5fhZrvi3GN8LPDaBdzouqJDu2Pw
+	 eFiJCz7vR/CQjgQ3zaX/kQTse5sP+ke3xo2VnZ8TF2B/xkTseC16/FUUbiXA9PA7il
+	 tMTjZkzlJ0BuhNunJGs+sVgs/K6X6kXnkBJyiZR8tW6Tdp6FhBwe3DcvBSBv1qNu1j
+	 1YNWo3uZv0rQw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Yao Yiqi <yaoyiqi3@huawei.com>,
-	Helge Deller <deller@gmx.de>,
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
+	Giorgi Kobakhia <gkobakhi@asu.edu>,
+	Michael Kelley <mhklinux@outlook.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] fbcon: Avoid cancel_delayed_work_sync() in atomic context
-Date: Thu,  3 Dec 2026 14:37:12 -0500
-Message-ID: <20261203193637.662584-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] dma: swiotlb: Round restricted DMA pool size down to IO_TLB_SEGSIZE
+Date: Thu,  3 Dec 2026 14:38:19 -0500
+Message-ID: <20261203193743.667075-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026120257-hurling-subject-d5e0@gregkh>
-References: <2026120257-hurling-subject-d5e0@gregkh>
+In-Reply-To: <2026120224-send-each-3f44@gregkh>
+References: <2026120224-send-each-3f44@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,151 +62,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yao Yiqi <yaoyiqi3@huawei.com>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit b3a3f241dace3d4a775e1401b53a3f6d304534f0 ]
+[ Upstream commit 5b4b87935bf9c6c81b603558c2e167fc27c22a1b ]
 
-fbcon_cursor() can be reached from the console printing path, which runs
-in atomic context. When the VT software cursor is enabled
-(vc_cursor_type & CUR_SW), it calls fbcon_del_cursor_work(), which uses
-cancel_delayed_work_sync() and therefore may sleep.
+All other paths creating a swiotlb pool ensure that nslabs is a multiple
+of IO_TLB_SEGSIZE, and the swiotlb code relies on that. Since commit
+0b84e4f8b793 ("swiotlb: Add restricted DMA pool initialization") a
+restricted pool can have an arbitrary size taken from the device tree.
 
-With CONFIG_DEBUG_ATOMIC_SLEEP enabled, the following is reported:
+If the pool size is not a multiple of IO_TLB_SEGSIZE, the last segment is
+partial and swiotlb_release_slots() reads mem->slots[index + nslabs],
+which is one past the end of the slots array when the freed buffer ends
+at the end of the pool:
 
-  BUG: sleeping function called from invalid context at kernel/workqueue.c:4722
-  in_atomic(): 1, irqs_disabled(): 1, non_block: 0
-  ...
-  __cancel_work_sync
-  fbcon_del_cursor_work
-  fbcon_cursor
-  hide_cursor
-  vt_console_print
-  console_unlock
-  ...
+ BUG: KASAN: slab-out-of-bounds in swiotlb_release_slots
+ Read of size 2
 
-Make the default helper safe: fbcon_del_cursor_work() only stops
-blinking, using cancel_delayed_work(), which is allowed in any context.
-Every "stop blinking" call site keeps using it, including fbcon_cursor().
-Only fbcon_release(), which is about to free @par and must ensure that no
-callback is still using it, calls the separate
-fbcon_del_cursor_work_sync(). New call sites therefore get the safe
-variant by default.
+Round the pool size down to a multiple of IO_TLB_SEGSIZE, wasting a bit
+of memory, and warn about it.
 
-cancel_delayed_work() does not wait for a callback that is already
-running. Since fb_flashcursor() re-arms itself, a callback that has
-already been dequeued by process_one_work() can queue the work again
-after fbcon_del_cursor_work() returns. Add a cursor_blink_on flag to
-struct fbcon_par: fbcon_add_cursor_work() sets it, fbcon_del_cursor_work()
-clears it, and fb_flashcursor() checks it after taking console_lock and
-returns without drawing or re-arming once blinking has been stopped.
-Keep the requeue inside the console_lock section so that the flag check
-and the requeue are not split by a concurrent stop.
-
-Fixes: 3b0fb6ab25dd ("fbcon: Use delayed work for cursor")
-Cc: stable@vger.kernel.org
-Assisted-by: Opencode:deepseek-v4.1-flash
-Signed-off-by: Yao Yiqi <yaoyiqi3@huawei.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
-[ sashal: Replaced par->bitops->cursor(...) in the patch context with this tree's par->cursor(...) call, since the bitops indirection doesn't exist here; the fix itself is unchanged. ]
+Reported-by: Giorgi Kobakhia <gkobakhi@asu.edu>
+Closes: https://lore.kernel.org/all/20261026032007.1957949-1-gkobakhi@asu.edu/
+Fixes: 0b84e4f8b793 ("swiotlb: Add restricted DMA pool initialization")
+CC: stable@vger.kernel.org
+Reviewed-by: Michael Kelley <mhklinux@outlook.com>
+Link: https://lore.kernel.org/r/20261103155016.1107958-1-m.szyprowski@samsung.com
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+[ sashal: Backported by rounding the pool to whole segments in the first-init branch, adapted to the older code that has no separate pool struct and a plain set_memory_decrypted() call without a return check. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/video/fbdev/core/fbcon.c | 41 +++++++++++++++++++++++++++-----
- drivers/video/fbdev/core/fbcon.h |  1 +
- 2 files changed, 36 insertions(+), 6 deletions(-)
+ kernel/dma/swiotlb.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/video/fbdev/core/fbcon.c b/drivers/video/fbdev/core/fbcon.c
-index 51860796f4364..2f45253f96a39 100644
---- a/drivers/video/fbdev/core/fbcon.c
-+++ b/drivers/video/fbdev/core/fbcon.c
-@@ -391,7 +391,8 @@ static void fb_flashcursor(struct work_struct *work)
- 	if (par->currcon != -1)
- 		vc = vc_cons[par->currcon].d;
- 
--	if (!vc || !con_is_visible(vc) ||
-+	if (!par->cursor_blink_on ||
-+	    !vc || !con_is_visible(vc) ||
- 	    fbcon_info_from_console(vc->vc_num) != info ||
- 	    vc->vc_deccm != 1) {
- 		console_unlock();
-@@ -403,25 +404,53 @@ static void fb_flashcursor(struct work_struct *work)
- 	par->cursor(vc, info, enable,
- 		    get_fg_color(vc, info, c),
- 		    get_bg_color(vc, info, c));
--	console_unlock();
- 
-+	/*
-+	 * Re-arm under console_lock so that a concurrent
-+	 * fbcon_del_cursor_work() cannot race with this requeue.
-+	 */
- 	queue_delayed_work(system_power_efficient_wq, &par->cursor_work,
- 			   par->cur_blink_jiffies);
-+	console_unlock();
- }
- 
- static void fbcon_add_cursor_work(struct fb_info *info)
- {
- 	struct fbcon_par *par = info->fbcon_par;
- 
--	if (fbcon_cursor_blink)
--		queue_delayed_work(system_power_efficient_wq, &par->cursor_work,
--				   par->cur_blink_jiffies);
-+	if (!fbcon_cursor_blink)
-+		return;
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index 6df331909a3b5..28542069edf79 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -1069,6 +1069,20 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
+ 	guard(mutex)(&rmem_swiotlb_mutex);
+ 	mem = rmem->priv;
+ 	if (!mem) {
++		unsigned long aligned_nslabs = ALIGN_DOWN(nslabs, IO_TLB_SEGSIZE);
 +
-+	par->cursor_blink_on = true;
-+	queue_delayed_work(system_power_efficient_wq, &par->cursor_work,
-+			   par->cur_blink_jiffies);
- }
- 
-+/*
-+ * Stop the cursor blink.
-+ *
-+ * Does not wait for a callback that is already running, so it is safe to
-+ * call from any context.
-+ *
-+ * console_lock serializes this with the requeue in fb_flashcursor();
-+ * otherwise a running callback could re-arm the work.
-+ */
- static void fbcon_del_cursor_work(struct fb_info *info)
- {
- 	struct fbcon_par *par = info->fbcon_par;
- 
-+	par->cursor_blink_on = false;
-+	cancel_delayed_work(&par->cursor_work);
-+}
++		if (aligned_nslabs != nslabs) {
++			dev_warn(dev, "Restricted DMA pool size %zu is not a multiple of %lu, rounding down to %lu bytes\n",
++				 (size_t)rmem->size,
++				 (unsigned long)IO_TLB_SEGSIZE << IO_TLB_SHIFT,
++				 aligned_nslabs << IO_TLB_SHIFT);
++			nslabs = aligned_nslabs;
++		}
++		if (!nslabs) {
++			dev_err(dev, "Restricted DMA pool is too small\n");
++			return -EINVAL;
++		}
 +
-+/*
-+ * Stop the cursor blink and wait for a running callback to finish before
-+ * @par is freed.  May sleep, only for teardown paths.
-+ */
-+static void fbcon_del_cursor_work_sync(struct fb_info *info)
-+{
-+	struct fbcon_par *par = info->fbcon_par;
-+
- 	cancel_delayed_work_sync(&par->cursor_work);
- }
+ 		mem = kzalloc(sizeof(*mem), GFP_KERNEL);
+ 		if (!mem)
+ 			return -ENOMEM;
+@@ -1088,7 +1102,7 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
+ 		}
  
-@@ -729,7 +758,7 @@ static void fbcon_release(struct fb_info *info)
- 	if (info->fbcon_par) {
- 		struct fbcon_par *par = info->fbcon_par;
- 
--		fbcon_del_cursor_work(info);
-+		fbcon_del_cursor_work_sync(info);
- 		kfree(par->cursor_state.mask);
- 		kfree(par->cursor_data);
- 		kfree(par->cursor_src);
-diff --git a/drivers/video/fbdev/core/fbcon.h b/drivers/video/fbdev/core/fbcon.h
-index b22c33e278c19..b583a5338d8f4 100644
---- a/drivers/video/fbdev/core/fbcon.h
-+++ b/drivers/video/fbdev/core/fbcon.h
-@@ -77,6 +77,7 @@ struct fbcon_par {
- 	int    graphics;
- 	int    save_graphics; /* for debug enter/leave */
- 	bool   initialized;
-+	bool   cursor_blink_on;
- 	int    rotate;
- 	int    cur_rotate;
- 	char  *cursor_data;
+ 		set_memory_decrypted((unsigned long)phys_to_virt(rmem->base),
+-				     rmem->size >> PAGE_SHIFT);
++				     (nslabs << IO_TLB_SHIFT) >> PAGE_SHIFT);
+ 		swiotlb_init_io_tlb_mem(mem, rmem->base, nslabs, SWIOTLB_FORCE,
+ 					false, nareas);
+ 		mem->for_alloc = true;
 -- 
 2.53.0
 
