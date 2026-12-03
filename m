@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305682;
-	b=zW4WIA3UPrtN80VwjAZL43ULe/D95S+2RuTUHzNEpy9ZKST5qm/4WkUlxdsUKlDMGXbG
-	 at2oZMI30beRlNjfTXKsooAoC1h9JdeLogQojj0FU6V2RkfE69SF6g2EkdZHyB3HwVgdv
-	 ugTMCC/ez/RZPxauQOmC/BPil7ob4HqMdTKwSfTwK4AX/BsWaATBn3d07nrLWtIw9iDBW
-	 kmycucRzYzH251JR9Dbwzw+6zEDJ+afCkBHttBf4quK1hNr3vFtaO9XgzFGhIpiCDw8fU
-	 Ab/DhIYz1cokx8Tz2GDvDIC5EYl8fjPE+dajmCccS8znXugf/71/P8FdbDUbVawm1Ow==
+	t=1796305684;
+	b=bfB2pEjs1CnvWRQmXpkbtyI5ejCE/rUn01P1kVTm/HhBwIKVZBMiv8bBwY4TRjpxky0x
+	 OEu+iz6ogiKnjSjYMB1CMrIqRIzL8qb8SfWXe1haInyGcR3NqdH8XzyP13m9YJAdjovom
+	 lN5+Hbsgd9gP1XgH4faHhfeIa8l6sjFNpUboXPYxCJPeN1abNUi1s1MV4WMm6p0AYhqRL
+	 UWj+Mbf0Kbjb6vsWDtooMt3UziRr9sz+WdCUXHYzeOCsCdduinXX0u4NsIv+7a5wycQYV
+	 /XgII8dwUYYpDKpFpvIBCEV4TvySNDwZENVG12HsQpz7TCUzgHNe8F8NdU7SnXZ1ZAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305682;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305684;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0uWBD4bbyn7EV5zeSShduSVqoFeBg25uElO7TNKuUWM=;
-	b=tPejgsfTFYOrhZdQ8AzEvUsCFOuG/QhGJkXmuyD1pRuTJCcKfm+kWey6Ti82Gs5xPZAp
-	 vy42a8e2ilDC0YHAetOdKxT4h3jUsp7b5tVu9jLbQ91PIXNG11BAeAY6svI1wQKrnUGgb
-	 SYI63KzW4inL8OE7SVdhByDc5wwKdbNrNkd7i9TeRm2j/M5e0xxLeO2NdYiJVWl29UfrA
-	 WmVCa7RBeCbuy6GRvQsANyafzgPs+S3E6od+T+bsg7eSnJDKs5nIl+XhYAub4B8ySjtCv
-	 t6qDuSAIN/b33DYbaIvI6REvnuhe8fo0FkMREuPOsJuO/cFLY5v7ZgLtRrEPRufrNeg==
+	bh=/bRdnEB0qepC8OVhg5f7y+w+ddUbVg6eSVB9QK2ajBI=;
+	b=MV9U+NWiqDF+bO8Pl38D6O4oViPysj5Id01xkJMTlCY9dptlK+cXSbe6/LmuCqxbSKfM
+	 KBuEJBzjexpyExEO2+Y6uxJRTGV/yO3HSjFQKPrr3q6JlUUzFQgu6LwpYiYWha76nNDj1
+	 TTERmlM3imQoPnmeWhfVryXZmAfxFeiXPBoSzOOM52hbD5WXPwT9LwFKkWgHZZXFgLB+/
+	 GeZow4NHe3GXXst6CB1b+rv2jkZ/AMUU1MKacFHT5n9cvg6o6zCFoh4RO6u3OyXdr+dU8
+	 atAl2lGFYOBglRHwZa1FlpyIrSvh1tttG+2ExghTvddNAAzwnr+PygY3S3Myn6WU+6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ur2+eWX9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1y+GuNX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA817606A32C
-	for <stable@vger.kernel.org>; Thu,  3 Dec 2026 13:48:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14DBA606A322;
+	Thu,  3 Dec 2026 13:48:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ur2+eWX9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C6371F000C1;
-	Thu,  3 Dec 2026 13:48:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g1y+GuNX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFF621F000C1;
+	Thu,  3 Dec 2026 13:48:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305682;
-	bh=0uWBD4bbyn7EV5zeSShduSVqoFeBg25uElO7TNKuUWM=;
+	s=k20260515; t=1796305683;
+	bh=/bRdnEB0qepC8OVhg5f7y+w+ddUbVg6eSVB9QK2ajBI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ur2+eWX9NiS7x+qEjSyu/yQwxhrbnJ8rVbyqmWw/M5cVLwOL1jhPwHyLLMnNmjQt6
-	 xt3gv5uPp0fBniJGdS/E2cuNZRMGN9RESR0h48g6Qr8/z4FY8JmU2tXuACF433s1KC
-	 OvTHC5PpLUvZIp8MXcNQLzMLJ6DHA00le4g1G4dGgKq76qMgx1/c3gQOmsqHGW5GBZ
-	 6sV3q4KbsE0d6kW/rVs8m0UfczrXiC80qKp7BdqTnI4/DBIbbikKIIxebG5j6cGCM0
-	 Im2r8QmWjTb27FZ1FdS83WCW4n3HVYuVgSFZsQz7Z2T7y0FqDbb+K7FwtU2On+5uPJ
-	 UbIM6R/rHvgIw==
+	b=g1y+GuNXegijOt0VG+gVHwtRvb2WoNqnt/V1KP4WezjiMBcs+C3ufKCjDI5cv/spZ
+	 vfQqMNruEn17X7VgKheU5L88M9OMMIXPV/T2pvXLLX2DatajYihMyziwuhUbhfyuP1
+	 OIXo/UjupOnwmFo66ADUP9TLj5T4fHZgU1qCbNfH/zhN4w9FPgRt6oGslMUIL0RQpu
+	 EsJg1ZLT5zm1pjj2AZddg2ylQqc7ZtfoEigUlvIQM+xRsZUx8UiBgKeswC7FkHa09D
+	 1KtdHiiaO2C205akMWtx9rbRyX/pbiA+Jwh3Rqk6NzcvoD0jAUDtcEGVqAQonx4NOs
+	 wk5r+VgjsF9iw==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: stable@vger.kernel.org,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 Cc: Sasha Levin <sashal@kernel.org>,
-	Chris J Arges <carges@cloudflare.com>,
-	idosch@nvidia.com,
-	pabeni@redhat.com,
-	gregkh@linuxfoundation.org,
-	edumazet@kernel.org,
-	stable@kernel.org
-Subject: Re: [PATCH 6.12.y] net: prevent receive header offset overflow during decapsulation
-Date: Thu,  3 Dec 2026 08:47:35 -0500
-Message-ID: <2026-12-03-1-daily-reply-0007@kernel.org>
+	regressions@lists.linux.dev,
+	Mark H Weaver <mhw@netris.org>
+Subject: Re: [REGRESSION] 6.12.y: broken USB since "ACPI: scan: Stop calling acpi_bus_init_power() early"
+Date: Thu,  3 Dec 2026 08:47:36 -0500
+Message-ID: <2026-12-03-1-daily-reply-0008@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202-backport-b10c986f1769287270de248548476f6dc2275d59-v1-1-0cc052ae3eee@cloudflare.com>
-References: <20261202-backport-b10c986f1769287270de248548476f6dc2275d59-v1-1-0cc052ae3eee@cloudflare.com>
+In-Reply-To: <874icvjqzl.fsf@netris.org>
+References: <874icvjqzl.fsf@netris.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,11 +62,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Limit receive headroom to 32 KiB. This is well beyond the headroom of
-> normal packets while allowing the networking stack to pull enough
-> headers in a single pass without overflowing 16-bit header offsets.
+> Git bisect between v6.12.118 and v6.12.119 indicates commit 4c20b872f666
+> "ACPI: scan: Stop calling acpi_bus_init_power() early" as the first bad
+> commit.  Reverting that commit on top of v6.12.119 or v6.12.120 fixes
+> the problem.
 
-Queued for 6.12, 6.6 and 6.1, thanks.
+b91ad39f29ce ("ACPI: PM: Avoid initializing power management for absent
+devices") fixes that commit and is queued for the next 6.12.y release.
+Could you test v6.12.120 with that fix applied, and current mainline as
+well?
+
+Rafael, does this need anything beyond that fix?
 
 -- 
 Thanks,
