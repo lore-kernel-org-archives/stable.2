@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796331412;
-	b=xDXElJaLKUqE6LY5uj+d6ca9DOzDZ+gUGsj/AUJF48mCUFv5ogOMuj1ibiRBZsy76bva
-	 Dnhjj4wdGuLqxn820tDv2zhNUpvpA04uMfWOok5RtEkS+wqJJVRZltIEz63LOrezW/cZv
-	 gTTb62EswBXNp7kk7gBBMAce4zRmksj/hrn8FFGKH2ywYH+thRg62yOXJwyH/UnOJKDST
-	 tB316ZMSZxC/LlIYrU1a8mxSVZXz7fur5h/bJenFbfW3rORuS7Y8oWSntxlcnOJEYZEpx
-	 w8+GvhXdOyWPCYQz3bnaqY3PNNTSvicjGCYNoL5hmWjEz45wBbNQD75LXO+Ko88drKQ==
+	t=1796331420;
+	b=xqP1xD8hNiLAKZL5Sfuv4KoQoA0R05eKRHHu4USWDW7hfWA7zSGoSAL8+Pi/UlO7w7Fx
+	 kS2XdWN3PfvHM73kR7AlpYJcA2cVTMk4uhTZqKih4lfDI9MOMqX4svz03Y03IzTTCwVLW
+	 JumA0mieADTD7VW6PbcLaxK8nKpx+1p5l4FefuHka6EHfO5viR1jKkusl5k68pZzFVAdG
+	 1C7kJ78y4+7izjKGYH1G4k9i4SE2WlrheupvmPvMkTz/UvInn0wlSArqgomDqKUtMemzr
+	 GeRvn3mav77fRwDkB1AjrvSrRMm0OTaVNGNLLCAaSiABUjbMEJW/6ZGKOZSVlkZpDLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331420;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=o8sl/3IvuiBdECTjdvtjkGarZGiaZuuNsHHX8RRWGR8=;
-	b=MaN8RJk3HB0qqa8WQMsFhCvErxcNkFWXrEos8dfGcffbjtDphIOY7seBAm3+ZDfr9Wao
-	 4p+CIfXIX93rkQGU45aCdUxjiZ6kFQ7qW/nDdmyyYcSL3n8SMd5Fof0zV82qLKqYI+cw+
-	 mi78k/T8Qitl2fnJyDCS5zGZnhmSjXSk8uP5I0BTlihn2chDeV59/VtH0+G7aD7BxArhp
-	 BA41WCFXMZqHhvNo4NFLSFR21MPfKbdwzZwDLSTUelehVqAhdcKvuhGpDuV0rg0z4ZfRu
-	 fDacJIEA9Mmp0bdpV790gOogXOUINcT/c+XD6LLG71KJS7Zhf1gr+Y1Ey/aym3NCmxg==
+	bh=jobOMiSXVHtMvWtC4ralVNT5N6MbAQyliScvf+Zhb0w=;
+	b=THLmcrfftLG/oyLnEC/5eze3+pC51CWD/RkaFCFnFh46+yFSnmJJ+Pv1hVxEJojlfJXi
+	 A3ac7D44S+vU/+rrbZt7zmYf251+JbGyKX8eLJwuHWNapPH7eXcHm3e8v+2vRtq7W6G6F
+	 W1ZClFoI42aTWoEMeuB5FD5ZVSAx5N4IMTaBPrq4RjGMd1yP7CRbI+r1mEpYAuS3sUk5P
+	 DFkgGaXb534BYPcu7Q/tqsURkh2G3CFQuspFUO792y1ntFE2h3sH0gRqK+NW4H5uKruns
+	 MZtq7fi9e86QWXZd76ZZdQIyZ53D6NAlCrwWBR9YwQX1LMVORxl8rJF3KvVpR/SO/qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy1yIvh5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHSuprWt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE99606A33C;
-	Thu,  3 Dec 2026 20:56:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571E8606A322;
+	Thu,  3 Dec 2026 20:57:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hy1yIvh5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982251F000C2;
-	Thu,  3 Dec 2026 20:56:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHSuprWt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3A271F0092B;
+	Thu,  3 Dec 2026 20:56:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796331412;
-	bh=o8sl/3IvuiBdECTjdvtjkGarZGiaZuuNsHHX8RRWGR8=;
+	s=k20260515; t=1796331420;
+	bh=jobOMiSXVHtMvWtC4ralVNT5N6MbAQyliScvf+Zhb0w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hy1yIvh5KWvRY6rT1LkmqCa/6oFsX6WBToN4vyYmJjQ4e10TyX+0ezODxs4eDJxi6
-	 OcLN0C2IljVk71qcmNfWT5Nk6HSbBud06x/TC74Z+aj/KdkFAFe1EsAZgHnbHrWMbA
-	 F2ZwFakXpUb+5ZEIvMnOyrcroMJQiXWPS+QfemsD3YCpOCwx6rUGWp0KwtxO18ewp1
-	 btxxf6h6zvUbyR02ajJWdy8hq6obVpSM47iewy3jym4wUSXUH02yAzztc0QN7NyUeT
-	 QzYM6cCeXmhTnH9QVRXWZoCMTFrdgbwflSXEfy/Sl8wBZk21MiZR9vptiJblXiHnRZ
-	 bVv4jXpkp9yiA==
+	b=lHSuprWt6kWovLPBBAIiM/FYHdGDnYZnUeZV+27guzxPUBHSj1MOATf5QZDAPYQp0
+	 VsQDDtwNITGrap0UwXYpgFG9Imo5IEegI2N/YOnqOYqkwF69UJIkKsZu19Ka8t37HH
+	 Lkj2bBd2+/Wq1Afl5G1/zVV1Lkxd40YWgKW5D5NtoxGb/PoYjPeeGkMFVtOJzq17Ii
+	 157zOOusJItEAvzj42tMp0bGo1dcurhmhSIuzj7/Wx4wuWZjcVbFU6fCYSgSVQ3ky2
+	 2+0yufDyJu+NFiVt0RPuj3JjjLkLs0WNqvHTldeYvlMSI0jypjuUowa8FonAoEA8By
+	 1SETSkUi3p85g==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Jianqun Xu <jay.xu@rock-chips.com>,
-	linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	linux-gpio@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 04/10] gpio: rockchip: Unregister gpiochip on pin-range lookup errors
-Date: Thu,  3 Dec 2026 20:55:02 +0000
-Message-ID: <20261203205606.3905705-5-lee@kernel.org>
+Subject: [PATCH 05/10] gpiolib: Avoid undersized array bitmap in set fastpath
+Date: Thu,  3 Dec 2026 20:55:03 +0000
+Message-ID: <20261203205606.3905705-6-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 In-Reply-To: <20261203205606.3905705-1-lee@kernel.org>
 References: <20261203205606.3905705-1-lee@kernel.org>
@@ -67,48 +64,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-After gpiochip_add_data() succeeds in rockchip_gpiolib_register(), the
-fallback path when gpio-ranges is absent returns -ENODATA or -ENODEV
-directly when the parent pinctrl node or device cannot be found,
-skipping the fail label that calls gpiochip_remove().
+gpiod_set_array_value_complex() passes the caller's value_bitmap
+directly to gpiochip_set_multiple() whenever array_size <=
+array_info->size.  When the GPIO chip spans more unsigned long words
+than value_bitmap (BITS_TO_LONGS(gdev->ngpio) >
+BITS_TO_LONGS(array_size)), drivers operating across gc->ngpio bits
+read past the end of value_bitmap.
 
-Jump to the fail label on both error paths so the GPIO chip is properly
-unregistered on probe failure.
+Require BITS_TO_LONGS(array_info->gdev->ngpio) <=
+BITS_TO_LONGS(array_size) before taking the fastpath, mirroring the
+corresponding check in the get fastpath.
 
-Fixes: 936ee2675eee ("gpio/rockchip: add driver for rockchip gpio")
-Closes: https://sashiko.dev/#/bug/linux-d336bb33-7381-45ac-868f-1124190c27a1
+Fixes: b17566a6b08b ("gpiolib: Implement fast processing path in get/set array")
+Closes: https://sashiko.dev/#/bug/linux-9966f9bb-49bb-49d3-b955-762062db0725
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/gpio/gpio-rockchip.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/gpio/gpiolib.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpio-rockchip.c b/drivers/gpio/gpio-rockchip.c
-index 714604c11d78..a620c98718de 100644
---- a/drivers/gpio/gpio-rockchip.c
-+++ b/drivers/gpio/gpio-rockchip.c
-@@ -613,13 +613,17 @@ static int rockchip_gpiolib_register(struct rockchip_pin_bank *bank)
- 		struct device_node *pctlnp = of_get_parent(bank->of_node);
- 		struct pinctrl_dev *pctldev = NULL;
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index 8843b2175caf..7785be3e2de9 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -3922,7 +3922,8 @@ int gpiod_set_array_value_complex(bool raw, bool can_sleep,
+ 	 */
+ 	if (array_info && array_info->desc == desc_array &&
+ 	    array_size <= array_info->size &&
+-	    (void *)array_info == desc_array + array_info->size) {
++	    (void *)array_info == desc_array + array_info->size &&
++	    BITS_TO_LONGS(array_info->gdev->ngpio) <= BITS_TO_LONGS(array_size)) {
+ 		if (!can_sleep)
+ 			WARN_ON(array_info->gdev->can_sleep);
  
--		if (!pctlnp)
--			return -ENODATA;
-+		if (!pctlnp) {
-+			ret = -ENODATA;
-+			goto fail;
-+		}
- 
- 		pctldev = of_pinctrl_get(pctlnp);
- 		of_node_put(pctlnp);
--		if (!pctldev)
--			return -ENODEV;
-+		if (!pctldev) {
-+			ret = -ENODEV;
-+			goto fail;
-+		}
- 
- 		ret = gpiochip_add_pin_range(gc, dev_name(pctldev->dev), 0,
- 					     bank->pin_base, bank->nr_pins);
 -- 
 2.56.1.911.g883d8bcb20-goog
 
